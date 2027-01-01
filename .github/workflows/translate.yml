@@ -88,10 +88,12 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: translations
-          path: ${{ runner.temp }}
+          # its own folder: the artifact comes from the job that runs npm code, and can hold
+          # other files than the patch (for example runner files in RUNNER_TEMP)
+          path: ${{ runner.temp }}/translations
 
       - name: Apply changes
-        run: git apply --index "$RUNNER_TEMP/translations.patch"
+        run: git apply --index "$RUNNER_TEMP/translations/translations.patch"
 
       - name: Check changed paths
         # The patch comes from the job that runs npm code: accept only translation files,
