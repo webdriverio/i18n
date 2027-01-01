@@ -24,7 +24,8 @@ const EMPTY_DESCRIPTION_REGEX = /^\s*description\s*:\s*(?:null|~|""|'')?\s*$/i
 const EMPTY_FRONTMATTER_FIELD_REGEX = /^\s*(id|title|description|sidebar_label|custom_edit_url)\s*:\s*(?:null|~|""|'')?\s*$/m
 const REQUIRED_FRONTMATTER_KEY_REGEX = /^\s*(?:id|title)\s*:\s*\S+/m
 const MAX_TOKENS = 128 * 1000
-const BATCH_CHECK_INTERVAL = 5000 // 5 seconds
+// I18N_BATCH_CHECK_INTERVAL: a shorter interval, for tests
+const BATCH_CHECK_INTERVAL = Number(process.env.I18N_BATCH_CHECK_INTERVAL ?? 5000) // 5 seconds
 
 interface CacheEntry {
     hash: string
@@ -198,7 +199,7 @@ async function translateFile(sourcePath: string, targetPath: string, language: s
     }
 }
 
-async function translateContent(content: string, language: string, extension: string): Promise<string> {
+export async function translateContent(content: string, language: string, extension: string): Promise<string> {
     try {
         const { input_tokens } = await client.messages.countTokens({
             messages: getMessages(language, content, extension),
@@ -385,6 +386,15 @@ async function checkBatchStatus () {
 
         const resolvedBatches = Array.from(batchStatuses.values()).filter(({ resolved }) => resolved)
         console.log(`Batches processing ${resolvedBatches.length}/${batchStatuses.size} (${batchStatuses.size - resolvedBatches.length} processing)`)
+
+        /**
+         * stop checking when no batch is pending: waitForBatchToFinish starts it again,
+         * so an idle timer does not keep the process running
+         */
+        if (resolvedBatches.length === batchStatuses.size) {
+            clearInterval(batchCheckIntervalId)
+            batchCheckIntervalId = undefined
+        }
     } finally {
         isCheckingBatchStatus = false
     }
