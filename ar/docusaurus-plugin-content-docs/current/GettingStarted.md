@@ -4,19 +4,19 @@ title: البدء
 description: أنشئ مشروع WebdriverIO باستخدام npm init wdio@latest، وشغّل اختبارك الأول، واعثر على الدليل التالي المناسب لمنصتك.
 ---
 
-أعدّ WebdriverIO في مشروع قائم أو جديد بأمر واحد، ثم شغّل اختبارك الأول. يسألك معالج الإعداد عمّا تريد اختباره (الويب، أو الأجهزة المحمولة، أو تطبيقات سطح المكتب، أو إضافات VS Code)، وعن إطار العمل والمُبلِّغات (reporters) التي تريد استخدامها، ثم يثبّت كل شيء نيابةً عنك.
+قم بإعداد WebdriverIO في مشروع موجود أو جديد بأمر واحد، ثم شغّل اختبارك الأول. يسألك معالج التكوين عمّا تريد اختباره (الويب أو الهاتف المحمول أو سطح المكتب أو إضافات VS Code)، وعن إطار العمل والمُبلِّغات (reporters) التي تريد استخدامها، ثم يثبّت كل شيء نيابةً عنك.
 
 :::info
 هذه هي وثائق WebdriverIO __v10__. هل ما زلت تستخدم v9؟ استخدم [وثائق v9](https://v9.webdriver.io) أو اتبع [دليل الترحيل إلى v10](/docs/v10-migration).
 :::
 
 :::tip هل تستخدم وكيل برمجة؟
-وجّهه إلى [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) أو اربطه بخادم MCP الخاص بالوثائق على `https://webdriver.io/mcp`. راجع [WebdriverIO لوكلاء البرمجة](/docs/ai-agents).
+وجّهه إلى [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) أو اربط خادم MCP الخاص بالوثائق على `https://webdriver.io/mcp`. راجع [WebdriverIO لوكلاء البرمجة](/docs/ai-agents).
 :::
 
 ## بدء إعداد WebdriverIO
 
-تضيف [مجموعة أدوات WebdriverIO للبدء](https://www.npmjs.com/package/create-wdio) إعدادًا كاملًا لـ WebdriverIO إلى مشروع قائم أو جديد. في المجلد الجذر لمشروع قائم، شغّل:
+تضيف [مجموعة أدوات WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) إعدادًا كاملًا لـ WebdriverIO إلى مشروع موجود أو جديد. في المجلد الجذر لمشروع موجود، شغّل:
 
 <Tabs
   defaultValue="npm"
@@ -42,6 +42,18 @@ npm init wdio@latest ./path/to/new/project
 </TabItem>
 <TabItem value="yarn">
 
+:::note
+
+مع Yarn 2 أو الإصدارات الأحدث، لا يتم دعم Plug'n'Play. قبل تشغيل المعالج، أضف `nodeLinker: node-modules` إلى ملف `.yarnrc.yml` الخاص بالمشروع:
+
+```sh
+echo 'nodeLinker: node-modules' >> .yarnrc.yml
+```
+
+لا يتم دعم Yarn 1.
+
+:::
+
 ```sh
 yarn create wdio .
 ```
@@ -65,6 +77,8 @@ pnpm create wdio@latest .
 pnpm create wdio@latest ./path/to/new/project
 ```
 
+مع pnpm 11 أو الإصدارات الأحدث، يحفظ المعالج `strictDepBuilds: false` في ملف `pnpm-workspace.yaml` الخاص بالمشروع: عندها يتخطى pnpm سكربتات البناء الخاصة بالحزم المثبتة بدلًا من الفشل بسببها. لا يحتاج WebdriverIO إلى هذه السكربتات. عندما يحتوي مجلد أصل فقط على ملف `pnpm-workspace.yaml`، لا يغيّر المعالج أي ملف ويخبرك بالمكان الذي يجب أن تضيف فيه هذا الإعداد.
+
 </TabItem>
 <TabItem value="bun">
 
@@ -81,11 +95,11 @@ bun create wdio@latest ./path/to/new/project
 </TabItem>
 </Tabs>
 
-يقوم هذا الأمر الواحد بتنزيل أداة سطر الأوامر الخاصة بـ WebdriverIO وتشغيل معالج إعداد يساعدك على تهيئة مجموعة اختباراتك.
+يقوم هذا الأمر الوحيد بتنزيل أداة WebdriverIO CLI وتشغيل معالج تكوين يساعدك على تكوين مجموعة اختباراتك.
 
 <CreateProjectAnimation />
 
-سيطرح المعالج مجموعة من الأسئلة التي ترشدك خلال عملية الإعداد. يمكنك تمرير المعامل `--yes` لاختيار إعداد افتراضي يستخدم Mocha مع Chrome باتباع نمط [Page Object](https://martinfowler.com/bliki/PageObject.html).
+سيطرح عليك المعالج مجموعة من الأسئلة التي ترشدك خلال عملية الإعداد. يمكنك تمرير المعامل `--yes` لاختيار إعداد افتراضي يستخدم Mocha مع Chrome باستخدام نمط [Page Object](https://martinfowler.com/bliki/PageObject.html).
 
 <Tabs
   defaultValue="npm"
@@ -104,6 +118,8 @@ npm init wdio@latest . -- --yes
 
 </TabItem>
 <TabItem value="yarn">
+
+مع Yarn 2 أو الإصدارات الأحدث، أضف أولًا `nodeLinker: node-modules` إلى ملف `.yarnrc.yml` الخاص بالمشروع: لا يتم دعم Plug'n'Play.
 
 ```sh
 yarn create wdio . --yes
@@ -126,12 +142,12 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### الإجابة عن أسئلة المعالج باستخدام الخيارات
+### الإجابة على أسئلة المعالج باستخدام العلامات (flags)
 
-لكل سؤال في المعالج خيار (flag) مقابل في سطر الأوامر. يجيب الخيار عن سؤاله، ولا يطرح المعالج إلا الأسئلة المتبقية. وعند استخدامه مع `--yes`، يستخدم المعالج القيم الافتراضية لبقية الأسئلة ولا يطرح أي سؤال على الإطلاق، وهذا ما يحتاجه وكيل البرمجة أو مهمة CI:
+لكل سؤال في المعالج علامة مقابلة في سطر الأوامر. تجيب العلامة على سؤالها، ولا يسأل المعالج إلا عن الباقي. وعند استخدامها مع `--yes`، يستخدم المعالج القيم الافتراضية للباقي ولا يطرح أي سؤال أبدًا، وهذا ما يحتاجه وكيل البرمجة أو مهمة CI:
 
 ```sh
-# Cucumber بلغة JavaScript، مع مُبلِّغَي spec و JUnit
+# Cucumber بلغة JavaScript، مع المُبلِّغين spec و JUnit
 npm init wdio@latest . -- --yes --framework cucumber --no-typescript --reporters spec,junit
 
 # Firefox و Edge بدلًا من Chrome
@@ -140,21 +156,21 @@ npm init wdio@latest . -- --yes --browsers firefox,edge
 # تطبيق Android مع Appium
 npm init wdio@latest . -- --yes --mobile-environment android
 
-# اختبارات مكوّنات React
+# اختبارات مكونات React
 npm init wdio@latest . -- --yes --runner component --preset react
 
-# كتابة ملف الإعداد، مع تثبيت الاعتماديات بنفسك
+# اكتب ملف التكوين، لكن ثبّت الاعتماديات بنفسك
 npm init wdio@latest . -- --yes --no-npm-install
 ```
 
-مع Yarn و pnpm و bun، مرّر الخيارات بدون الفاصل `--`، على سبيل المثال `pnpm create wdio@latest . --yes --framework cucumber`.
+مع Yarn و pnpm و bun، مرّر العلامات بدون الفاصل `--`، على سبيل المثال `pnpm create wdio@latest . --yes --framework cucumber`.
 
-الخيارات الأكثر شيوعًا:
+العلامات الأكثر شيوعًا:
 
-| الخيار | القيم |
+| العلامة | القيم |
 | --- | --- |
 | `--runner` | `e2e` (افتراضي)، `component`، `desktop`، `vscode`، `roku` |
-| `--framework` | `mocha` (افتراضي)، `jasmine`، `cucumber`، `serenity-mocha`، `serenity-jasmine`، `serenity-cucumber` |
+| `--framework` | `mocha` (افتراضي)، `jasmine`، `cucumber`، `vitest`، `serenity-mocha`، `serenity-jasmine`، `serenity-cucumber` |
 | `--typescript` / `--no-typescript` | TypeScript هو الافتراضي عندما يحتوي المشروع على `tsconfig.json` |
 | `--browsers` | قائمة مفصولة بفواصل من `chrome` (افتراضي)، `firefox`، `safari`، `edge` |
 | `--mobile-environment` | `android`، `ios` |
@@ -165,29 +181,37 @@ npm init wdio@latest . -- --yes --no-npm-install
 | `--agent-support` / `--no-agent-support` | كتابة قسم `AGENTS.md` ومهارة `wdio-session` (مفعّل افتراضيًا) |
 | `--npm-install` / `--no-npm-install` | تثبيت الاعتماديات (مفعّل افتراضيًا) |
 
-يعرض الأمر `npm init wdio@latest -- --help` جميع الخيارات، والقيم التي يقبلها كل منها، والسؤال الذي يجيب عنه. تقبل الخيارات المنطقية (Boolean) البادئة `--no-`. وتعمل الخيارات نفسها مع `npx wdio config`.
+يعرض الأمر `npm init wdio@latest -- --help` كل علامة، والقيم التي تقبلها، والسؤال الذي تجيب عنه. تأخذ العلامات المنطقية (Boolean) البادئة `--no-`. تعمل العلامات نفسها مع `npx wdio config`.
 
-يتحقق المعالج من كل خيار مقارنةً بإعدادك. فإذا كانت هناك قيمة غير معروفة، أو خيار لسؤال لن يطرحه، أو قيمة لن يعرضها لإعدادك، فإنه يتوقف برمز الخروج 2 قبل أن يكتب أي ملف:
+يتحقق المعالج من كل علامة مقابل إعدادك. أي قيمة غير معروفة، أو علامة لسؤال لن يطرحه، أو قيمة لن يعرضها لإعدادك، تؤدي إلى إيقافه برمز الخروج 2 قبل أن يكتب أي ملف:
 
 ```
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## تثبيت أداة سطر الأوامر يدويًا
+## تثبيت CLI يدويًا
 
-يمكنك أيضًا إضافة حزمة سطر الأوامر إلى مشروعك يدويًا عبر:
+يمكنك أيضًا إضافة حزمة CLI إلى مشروعك يدويًا عبر:
 
 ```sh
 npm i --save-dev @wdio/cli
 npx wdio --version # يطبع على سبيل المثال `8.13.10`
 
-# تشغيل معالج الإعداد
+# تشغيل معالج التكوين
 npx wdio config
+```
+
+يوقف pnpm 11 عملية التثبيت مع الخطأ `ERR_PNPM_IGNORED_BUILDS` بسبب سكربتات التثبيت الخاصة بـ `edgedriver` و `geckodriver`. تقوم هذه السكربتات فقط بتنزيل برامج التشغيل مسبقًا، ويقوم WebdriverIO بتنزيل أي برنامج تشغيل مفقود عند بدء الجلسة. لتخطيها، أضفها إلى `allowBuilds` في ملف `pnpm-workspace.yaml` الخاص بك. أو اضبط الإدخال على `true` بدلًا من ذلك للإبقاء على التنزيل المسبق:
+
+```yaml
+allowBuilds:
+  edgedriver: false
+  geckodriver: false
 ```
 
 ## تشغيل الاختبار
 
-يمكنك بدء مجموعة اختباراتك باستخدام الأمر `run` والإشارة إلى ملف إعداد WebdriverIO الذي أنشأته للتو:
+يمكنك بدء مجموعة اختباراتك باستخدام الأمر `run` والإشارة إلى ملف تكوين WebdriverIO الذي أنشأته للتو:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -199,15 +223,15 @@ npx wdio run ./wdio.conf.js
 npx wdio run ./wdio.conf.js --spec example.e2e.js
 ```
 
-أو تعريف مجموعات (suites) في ملف الإعداد الخاص بك وتشغيل ملفات الاختبار المعرّفة في مجموعة معينة فقط:
+أو تعريف مجموعات (suites) في ملف التكوين الخاص بك وتشغيل ملفات الاختبار المعرّفة في مجموعة معينة فقط:
 
 ```sh
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## التشغيل داخل سكريبت
+## التشغيل داخل سكربت
 
-إذا كنت ترغب في استخدام WebdriverIO كمحرك أتمتة في [الوضع المستقل](/docs/setuptypes#standalone-mode) داخل سكريبت Node.JS، يمكنك أيضًا تثبيت WebdriverIO مباشرةً واستخدامه كحزمة، على سبيل المثال لالتقاط لقطة شاشة لموقع ويب:
+إذا كنت ترغب في استخدام WebdriverIO كمحرك أتمتة في [الوضع المستقل](/docs/setuptypes#standalone-mode) داخل سكربت Node.JS، يمكنك أيضًا تثبيت WebdriverIO مباشرة واستخدامه كحزمة، على سبيل المثال لإنشاء لقطة شاشة لموقع ويب:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd5991339d4591/getting-started/run-in-script.js#L2-L19
@@ -217,16 +241,16 @@ __ملاحظة:__ جميع أوامر WebdriverIO غير متزامنة ويجب
 
 ## تسجيل الاختبارات
 
-يوفر WebdriverIO أدوات تساعدك على البدء عن طريق تسجيل إجراءات الاختبار التي تقوم بها على الشاشة وإنشاء سكريبتات اختبار WebdriverIO تلقائيًا. راجع [تسجيل الاختبارات باستخدام Chrome DevTools Recorder](/docs/record) لمزيد من المعلومات.
+يوفر WebdriverIO أدوات لمساعدتك على البدء من خلال تسجيل إجراءات الاختبار على الشاشة وإنشاء سكربتات اختبار WebdriverIO تلقائيًا. راجع [تسجيل الاختبارات باستخدام Chrome DevTools Recorder](/docs/record) لمزيد من المعلومات.
 
 ## متطلبات النظام
 
 ستحتاج إلى تثبيت [Node.js](http://nodejs.org).
 
-- ثبّت على الأقل الإصدار v22.23.4 أو v24.22.1 أو v26.12.1 (أو إصدارًا أحدث من هذه السلاسل). هذه هي الإصدارات الأولى التي تتضمن [مخزن CA المحدَّث](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) بعد اختراق شهادة CA الوسيطة الخاصة بـ eMudhra
-- الإصدارات المدعومة رسميًا هي فقط تلك التي تُعدّ إصدارات LTS أو ستصبح كذلك
+- ثبّت على الأقل الإصدار v22.23.4 أو v24.22.1 أو v26.12.1 (أو إصدارًا أحدث من هذه السلاسل). هذه هي الإصدارات الأولى التي تتضمن [مخزن CA المحدَّث](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) بسبب اختراق شهادة CA الوسيطة الخاصة بـ eMudhra
+- الإصدارات المدعومة رسميًا هي فقط الإصدارات التي تُعد أو ستصبح إصدارات LTS
 
-إذا لم يكن Node مثبتًا حاليًا على نظامك، نقترح استخدام أداة مثل [NVM](https://github.com/creationix/nvm) أو [Volta](https://volta.sh/) للمساعدة في إدارة عدة إصدارات نشطة من Node.js. يُعدّ NVM خيارًا شائعًا، بينما يُعدّ Volta بديلًا جيدًا أيضًا.
+إذا لم يكن Node مثبتًا حاليًا على نظامك، فنقترح استخدام أداة مثل [NVM](https://github.com/creationix/nvm) أو [Volta](https://volta.sh/) للمساعدة في إدارة عدة إصدارات نشطة من Node.js. يُعد NVM خيارًا شائعًا، بينما يُعد Volta أيضًا بديلًا جيدًا.
 
 ## شاهد المقدمة
 
@@ -239,7 +263,7 @@ __ملاحظة:__ جميع أوامر WebdriverIO غير متزامنة ويجب
 
 ## الخطوات التالية
 
-- اختر منصتك: [متصفحات الويب](/docs/platforms/web)، أو [تطبيقات الأجهزة المحمولة](/docs/platforms/mobile)، أو [تطبيقات سطح المكتب](/docs/platforms/desktop)، أو [الإضافات والمحررات](/docs/platforms/apps-and-extensions)
+- اختر منصتك: [متصفحات الويب](/docs/platforms/web)، أو [تطبيقات الهاتف المحمول](/docs/platforms/mobile)، أو [تطبيقات سطح المكتب](/docs/platforms/desktop)، أو [الإضافات والمحررات](/docs/platforms/apps-and-extensions)
 - تعلّم كيفية [تحديد العناصر](/docs/selectors) وكتابة [التأكيدات](/docs/assertion)
-- اضبط مشغّل الاختبارات في [`wdio.conf.ts`](/docs/configurationfile)
-- احصل على المساعدة عبر [Discord](https://discord.webdriver.io)
+- قم بتكوين مشغّل الاختبارات في [`wdio.conf.ts`](/docs/configurationfile)
+- احصل على المساعدة على [Discord](https://discord.webdriver.io)

@@ -1,28 +1,30 @@
 ---
 id: selenium
 title: Selenium DevTools
-description: "Añade la interfaz de depuración de DevTools a las pruebas de Selenium WebDriver en Node.js o Python con cualquier ejecutor de pruebas, y activa el modo trace."
+description: "Añade la interfaz de depuración de DevTools a las pruebas de Selenium WebDriver en JavaScript o Python con cualquier ejecutor de pruebas, y activa el modo de traza."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Adaptador de Selenium WebDriver para [WebdriverIO DevTools](https://github.com/webdriverio/devtools): lleva la misma interfaz de depuración visual a cualquier prueba de Selenium, en **Node.js** o **Python**, sin importar el ejecutor de pruebas.
+Adaptador de Selenium WebDriver para [WebdriverIO DevTools](https://github.com/webdriverio/devtools), para depurar pruebas de Selenium en **JavaScript** o **Python** con cualquier ejecutor de pruebas: un panel en vivo y archivos de traza reproducibles con la captura de pantalla, la página, las solicitudes de red y la consola de cada paso.
 
-Node.js funciona con **Mocha**, **Jest**, **Cucumber** o un script simple; el plugin detecta automáticamente el ejecutor y conecta los límites de las pruebas en consecuencia. Python funciona con **pytest** o un script simple, y con pytest no requiere ningún cambio en tus archivos de prueba.
+JavaScript funciona con **Mocha**, **Jest**, **Cucumber** o un script simple: el plugin detecta automáticamente el ejecutor y conecta los límites de las pruebas en consecuencia. Python funciona con **pytest** o un script simple, y con pytest no requiere ningún cambio en tus archivos de prueba.
 
-Elige tu lenguaje en las pestañas de abajo; la elección se mantiene a lo largo de toda la página.
+Para averiguar por qué falla una prueba, en tu máquina o solo en CI, sigue [Depurar pruebas de Selenium](/docs/devtools/debug-selenium-tests). Esta página es la referencia de cada configuración y opción.
+
+Elige tu lenguaje en las pestañas de abajo; la elección se mantiene a lo largo de la página.
 
 ## Instalación
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
 ```bash
 npm install @wdio/selenium-devtools
 ```
 
-Requiere `selenium-webdriver` 4.8 o posterior. Codificar un screencast `.webm` requiere `ffmpeg` en el `PATH`.
+Requiere Node.js 22.23.4+, 24.22.1+ o 26.12.1+ y `selenium-webdriver` 4.8 o posterior. Codificar un screencast `.webm` requiere `ffmpeg` en el `PATH`.
 
 </TabItem>
 <TabItem value="python" label="Python">
@@ -31,7 +33,7 @@ Requiere `selenium-webdriver` 4.8 o posterior. Codificar un screencast `.webm` r
 pip install selenium-devtools-py
 ```
 
-**Requiere Python 3.10+ y `selenium>=4.44`.** Ambos están declarados en los metadatos del paquete, por lo que pip los exige en lugar de dejar que descubras una pestaña Network vacía en tiempo de ejecución. La captura de red se suscribe a través de la API pública de eventos BiDi que selenium regeneró en la 4.44; la conexión privada a la que reemplazó se eliminó en esa misma versión, y la 4.44 es lo que fija el mínimo de Python.
+**Requiere Python 3.10+ y `selenium>=4.44`.** Ambos están declarados en los metadatos del paquete, así que pip los impone en lugar de dejar que te encuentres una pestaña Network vacía en tiempo de ejecución. La captura de red se suscribe a través de la API pública de eventos BiDi que selenium regeneró en la 4.44; la conexión privada que reemplazó se eliminó en la misma versión, y la 4.44 es la que fija el mínimo de Python.
 
 Después instala el backend, una sola vez:
 
@@ -39,21 +41,21 @@ Después instala el backend, una sola vez:
 selenium-devtools install-backend
 ```
 
-pip no puede hacerlo por ti: un wheel no tiene hook de instalación y el backend es un paquete de Node. Si lo omites, las ejecuciones siguen funcionando, recurriendo a descargar `@wdio/devtools-backend` con `npx` en el primer uso. Esa alternativa cuesta una consulta al registro en cada ejecución y falla a mitad de sesión si un proxy rechaza el paquete. `selenium-devtools backend-path` indica si el backend está instalado, `install-backend --force` reinstala uno dañado y `uninstall-backend` lo elimina. La instalación se guarda en `$XDG_CACHE_HOME` (por defecto `~/.cache`).
+pip no puede hacerlo por ti: un wheel no tiene hook de instalación, y el backend es un paquete de Node. Si lo omites, las ejecuciones siguen funcionando, recurriendo a obtener `@wdio/devtools-backend` con `npx` en el primer uso. Esa alternativa cuesta una consulta al registro en cada ejecución y falla a mitad de sesión si un proxy rechaza el paquete. `selenium-devtools backend-path` indica si el backend está instalado, `install-backend --force` reinstala uno roto y `uninstall-backend` lo elimina. La instalación se guarda en `$XDG_CACHE_HOME` (por defecto `~/.cache`).
 
-Un `chromedriver` en el `PATH` que no coincida con tu Chrome rompe cualquier ejecución de Selenium; si no hay ninguno en el `PATH`, Selenium Manager resuelve uno compatible.
+Un `chromedriver` en el `PATH` que no coincida con tu Chrome rompe cada ejecución de Selenium; si no hay ninguno en el `PATH`, Selenium Manager resuelve uno compatible.
 
 </TabItem>
 </Tabs>
 
-## Configuración inicial
+## Configuración
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
-Lo mínimo es una importación, `import '@wdio/selenium-devtools'`, en tu archivo de prueba. Con Mocha, Jest y Cucumber no se necesita nada más; `DevTools.configure(...)` es opcional y solo cambia los valores predeterminados.
+Lo mínimo es un import, `import '@wdio/selenium-devtools'`, en tu archivo de prueba. Con Mocha, Jest y Cucumber no se necesita nada más; `DevTools.configure(...)` es opcional y solo cambia los valores por defecto.
 
-Cada bloque de abajo es un **ejemplo completo, listo para copiar y pegar**, que incluye la llamada a `DevTools.configure(...)`. Elige el ejecutor que uses, coloca el fragmento en tu proyecto y ejecútalo.
+Cada bloque de abajo es un **ejemplo completo, listo para copiar y pegar**, que incluye la llamada a `DevTools.configure(...)`. Elige el ejecutor que uses, pega el fragmento en tu proyecto y ejecútalo.
 
 ### Mocha
 
@@ -80,10 +82,10 @@ describe('smoke test', function () {
     }
   })
 
-  it('loads example.com and reads the heading', async function () {
-    await driver.get('https://example.com')
-    const heading = await driver.wait(until.elementLocated(By.css('h1')), 10000)
-    assert.equal(await heading.getText(), 'Example Domain')
+  it('loads the login page and reads the heading', async function () {
+    await driver.get('https://the-internet.herokuapp.com/login')
+    const heading = await driver.wait(until.elementLocated(By.css('h2')), 10000)
+    assert.equal(await heading.getText(), 'Login Page')
   })
 })
 ```
@@ -94,7 +96,7 @@ Ejecútalo:
 mocha --timeout 60000 tests/example.test.js
 ```
 
-> Alternativa: omite la importación por archivo y usa `mocha --require @wdio/selenium-devtools` para cargar el plugin una sola vez para toda la ejecución. Aun así necesitas una llamada única a `DevTools.configure(...)` en algún lugar si quieres opciones no predeterminadas.
+> Alternativa: omite el import por archivo y usa `mocha --require @wdio/selenium-devtools` para cargar el plugin una vez para toda la ejecución. Aun así necesitas una llamada única a `DevTools.configure(...)` en algún lugar si quieres opciones distintas de las predeterminadas.
 
 ### Jest
 
@@ -152,7 +154,7 @@ NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 
 ### Cucumber
 
-La estructura dividida de Cucumber implica tres archivos pequeños: uno para cargar el plugin, uno para World/hooks y otro para las definiciones de pasos.
+La estructura dividida de Cucumber implica tres archivos pequeños: uno para cargar el plugin, uno para World/hooks y uno para las definiciones de pasos.
 
 `features/support/setup.js` - carga el plugin y configúralo una vez:
 
@@ -199,7 +201,7 @@ After(async function () {
 })
 ```
 
-`cucumber.json` - incluye el archivo de setup **primero** para que el plugin modifique Selenium antes de que se ejecute cualquier paso:
+`cucumber.json` - conecta el archivo de configuración **primero** para que el plugin parchee Selenium antes de que se ejecute cualquier paso:
 
 ```json
 {
@@ -223,7 +225,7 @@ cucumber-js --config cucumber.json
 
 ### Script de Node simple (sin ejecutor de pruebas)
 
-Si ejecutas `node tests/google.test.js` directamente, no hay ningún ejecutor al que el plugin pueda engancharse automáticamente. Por defecto obtienes una única fila "Selenium Session" en el panel. Para obtener un límite de prueba con nombre, llama a `DevTools.startTest` / `endTest` alrededor de tu código:
+Si ejecutas `node tests/google.test.js` directamente, no hay ningún ejecutor al que el plugin pueda engancharse automáticamente. Por defecto obtienes una única prueba "Selenium Session" en el panel, que representa todo el script: cuando el script termina, se cierra como aprobada (o conserva el estado que ya tenía) y su suite se finaliza, de modo que el panel muestra la ejecución como terminada. Un script que cierra su driver y construye otro sigue siendo esa única prueba. Para obtener un límite de prueba con nombre, llama a `DevTools.startTest` / `endTest` alrededor de tu trabajo; una prueba abierta con `startTest` se cierra con tu propio `endTest`, no al final del script:
 
 ```js
 // tests/google.test.js
@@ -260,7 +262,7 @@ run()
 node tests/google.test.js
 ```
 
-> Usa `startTest` / `endTest` solo en scripts de Node simples. Con Mocha / Jest / Cucumber el plugin ya sabe cuándo empieza y termina cada prueba; llamarlos manualmente crearía filas duplicadas.
+> Usa `startTest` / `endTest` solo para scripts de Node simples. Con Mocha / Jest / Cucumber el plugin ya sabe cuándo empieza y termina cada prueba; llamarlos manualmente crearía filas duplicadas.
 
 </TabItem>
 <TabItem value="python" label="Python">
@@ -271,7 +273,7 @@ No hay que poner nada en tus archivos de prueba: el plugin se descubre automáti
 
 ```bash
 pytest --devtools tests/              # panel en vivo
-pytest --devtools-trace tests/        # escribe un archivo de trace en su lugar (implica --devtools)
+pytest --devtools-trace tests/        # escribe un archivo de traza en su lugar (implica --devtools)
 ```
 
 O deja la elección fijada en el proyecto, para que nadie tenga que recordar el flag:
@@ -279,24 +281,24 @@ O deja la elección fijada en el proyecto, para que nadie tenga que recordar el 
 ```toml title="pyproject.toml"
 [tool.pytest.ini_options]
 devtools = true
-# devtools_trace = true                          # archivo de trace en lugar de un panel
+# devtools_trace = true                          # archivo de traza en lugar de un panel
 # devtools_trace_granularity = "test"            # ... un archivo por prueba
 # devtools_trace_policy = "retain-on-failure"    # ... conservando solo lo que falló
 ```
 
-Un `pytest.ini` con una sección `[pytest]` admite las mismas claves. Los dos ajustes de trace se explican en [Cuántos archivos y cuáles conservar](#how-many-archives-and-which-ones-to-keep).
+Un `pytest.ini` con una sección `[pytest]` acepta las mismas claves. Los dos ajustes de traza se explican en [Cuántos archivos y cuáles conservar](#how-many-archives-and-which-ones-to-keep).
 
-La captura siempre es opcional: instalar el paquete nunca debe cambiar el comportamiento de una suite existente. Lo único que cambia es *cómo* das tu consentimiento:
+La captura siempre es opcional y debe activarse explícitamente: instalar el paquete nunca debe cambiar el comportamiento de una suite existente. Lo único que cambia es *cómo* dices que sí:
 
-| Cómo activarlo | Alcance |
+| Cómo lo activas | Alcance |
 |---|---|
 | `--devtools` / `--devtools-trace` | esta ejecución |
 | `devtools` / `devtools_trace` en `[tool.pytest.ini_options]` | este proyecto |
-| `DEVTOOLS_ENABLE=1` (o `DEVTOOLS_PORT=<n>`, que además se conecta a un panel que ya esté en ejecución) | esta shell - para CI |
+| `DEVTOOLS_ENABLE=1` (o `DEVTOOLS_PORT=<n>`, que además se conecta a un panel ya en ejecución) | esta shell - para CI |
 
-Gana el de mayor prioridad: CLI, luego ini, luego entorno. `pytest -o devtools=false` desactiva un valor predeterminado del proyecto para una sola ejecución, por eso no existe `--no-devtools`. `DEVTOOLS_TRACE=1` elige el modo trace pero **no** activa la captura por sí solo, así que exportarlo para tus propios scripts nunca captura una ejecución de pytest que no pediste.
+Gana el de mayor prioridad: CLI, luego ini, luego entorno. `pytest -o devtools=false` desactiva un valor predeterminado del proyecto para una sola ejecución, y por eso no existe `--no-devtools`. `DEVTOOLS_TRACE=1` elige el modo de traza pero **no** activa la captura por sí solo, así que exportarlo para tus propios scripts nunca captura una ejecución de pytest que no pediste.
 
-En modo en vivo el panel se abre en una ventana de navegador dedicada y **permanece abierto después de la ejecución** para que puedas inspeccionar lo ocurrido; ciérralo (o pulsa `Ctrl-C`) para terminar. Dos tipos de ejecución no se capturan aunque lo actives: `--collect-only`, donde no se ejecuta nada, y una ejecución que no recolectó ninguna prueba; de lo contrario, una ruta mal escrita dejaría tu terminal esperando ante un panel vacío.
+En modo en vivo, el panel se abre en una ventana de navegador dedicada y **permanece abierto después de la ejecución** para que puedas inspeccionar lo que ocurrió; ciérralo (o pulsa `Ctrl-C`) para terminar. Dos tipos de ejecución quedan sin capturar aunque lo actives: `--collect-only`, donde no se ejecuta nada, y una ejecución que no recopiló ninguna prueba; de lo contrario, una ruta mal escrita dejaría tu terminal detenida en un panel vacío.
 
 ### Script de Python simple (sin ejecutor de pruebas)
 
@@ -318,28 +320,28 @@ devtools.wait_for_dashboard_close()   # mantiene la UI abierta para inspeccionar
 devtools.disable()
 ```
 
-Si el backend no se puede iniciar ni alcanzar, `enable()` registra una advertencia y devuelve `None`. La captura se omite y tus pruebas siguen ejecutándose: la ausencia del panel nunca hace fallar una suite.
+Si el backend no se puede iniciar o alcanzar, `enable()` registra una advertencia y devuelve `None`. La captura se omite y tus pruebas siguen ejecutándose: la ausencia del panel nunca hace fallar una suite.
 
 ### Ejecuciones en paralelo (`pytest -n`)
 
-**pytest-xdist funciona sin configuración adicional.** Todos los procesos que informan a una misma ejecución deben coincidir en un id de ejecución; de lo contrario, el backend trata cada conexión como una ejecución nueva y borra lo que capturó la anterior. Con xdist sí coinciden: el plugin también se carga en el **controlador**, y activar la captura ahí resuelve el id antes de que xdist lance cualquier worker; los workers son procesos hijos, así que lo heredan.
+**pytest-xdist funciona sin configuración adicional.** Todos los procesos que informan a una misma ejecución tienen que coincidir en un id de ejecución, o el backend trata cada conexión como una ejecución nueva y borra lo que capturó la anterior. Con xdist sí coinciden: el plugin también se carga en el **controlador**, y activar la captura allí resuelve el id antes de que xdist lance cualquier worker; los workers son procesos hijos, así que lo heredan.
 
-Lo que realmente aparece como ejecuciones separadas: dos invocaciones independientes de `pytest`, o un worker iniciado sin ese entorno. Exporta tú mismo `DEVTOOLS_RUN_ID` para unir esos procesos en una sola ejecución.
+Lo que realmente se interpreta como ejecuciones separadas: dos invocaciones independientes de `pytest`, o un worker iniciado sin el entorno. Exporta tú mismo `DEVTOOLS_RUN_ID` para unir esos procesos en una sola ejecución.
 
 ### Controles de ejecución (Run, Rerun, Run-all)
 
-Los tres funcionan con pytest y con un script simple. Un rerun no es un mensaje al proceso en ejecución: el backend lanza uno nuevo a partir de un comando que el adaptador publica al arrancar, y un control que no puede atender permanece deshabilitado con un motivo.
+Los tres funcionan con pytest y con un script simple. Una reejecución no es un mensaje al proceso en marcha: el backend lanza uno nuevo a partir de un comando que el adaptador publica al arrancar, y un control que no puede atender permanece deshabilitado con un motivo.
 
-- Con pytest, cada control selecciona su fila por **nodeid** (`file.py`, `file.py::Class`, `file.py::Class::test`), usando el intérprete que ejecutó tus pruebas. Para un script simple, los tres vuelven a lanzar el script.
-- Las opciones que acotan una ejecución se descartan en un rerun dirigido: `-k`, `-m`, `--deselect`, `--lf`/`--ff`/`--sw` y `-n`/`--dist`. Un filtro que sobreviviera solo podría reducir la prueba indicada a nada, lo que pytest reporta como una salida limpia.
-- El rerun se lanza en el **rootdir** de pytest, y las rutas posicionales del comando Run-all se convierten en absolutas. Una opción que lleve una ruta *relativa* (`-c`, `--junitxml`) se resuelve respecto al rootdir en un rerun.
-- Un rerun informa al **panel en el que pulsaste el botón** y no abre una segunda ventana. Run-all conserva tu invocación original incluso después de un rerun dirigido.
+- Con pytest, cada control selecciona su fila por **nodeid** (`file.py`, `file.py::Class`, `file.py::Class::test`), usando el intérprete que ejecutó tus pruebas. En un script simple, los tres vuelven a lanzar el script.
+- Las opciones que acotan una ejecución se descartan en una reejecución dirigida: `-k`, `-m`, `--deselect`, `--lf`/`--ff`/`--sw` y `-n`/`--dist`. Un filtro que sobreviviera solo podría reducir la prueba indicada a nada, lo que pytest reporta como una salida limpia.
+- La reejecución se lanza en el **rootdir** de pytest, y las rutas posicionales del comando Run-all se convierten en absolutas. Una opción que lleve una ruta *relativa* (`-c`, `--junitxml`) se resuelve respecto al rootdir en una reejecución.
+- Una reejecución informa **al panel en el que pulsaste el botón** y no abre una segunda ventana. Run-all conserva tu invocación original incluso después de una reejecución dirigida.
 
-Dos límites: un panel que ya estaba en ejecución cuando te conectaste mantiene el directorio en el que se inició, y con `pytest -n` el estado del panel pertenece al worker que se conectó en último lugar.
+Dos límites: un panel que ya estaba en ejecución cuando te conectaste conserva el directorio en el que se inició, y con `pytest -n` el estado del panel pertenece al worker que se conectó por última vez.
 
 ### Preserve & Rerun
 
-Una fila fallida lleva un segundo botón junto a Rerun. Toma una instantánea del intento, vuelve a ejecutar la prueba, y la pestaña **Compare** muestra las diferencias entre ambos: comandos, consola y red lado a lado. La instantánea se toma antes de que empiece el rerun; preservar después de que una nueva ejecución se haya conectado se rechaza (HTTP 409). Un Rerun normal descarta todas las referencias, por lo que la pestaña Compare desaparece tras un rerun ordinario.
+Una fila fallida tiene un segundo botón junto a Rerun. Toma una instantánea del intento, vuelve a ejecutar la prueba y la pestaña **Compare** muestra las diferencias entre ambos: comandos, consola y red lado a lado. La instantánea se toma antes de que empiece la reejecución; preservar después de que se haya conectado una ejecución nueva se rechaza (HTTP 409). Un Rerun normal descarta todas las referencias, así que la pestaña Compare desaparece tras una reejecución ordinaria.
 
 </TabItem>
 </Tabs>
@@ -347,26 +349,31 @@ Una fila fallida lleva un segundo botón junto a Rerun. Toma una instantánea de
 ## Opciones de configuración {#configuration-options}
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
-| Opción | Tipo | Valor predeterminado | Descripción |
+| Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
 | `port` | `number` | `3000` | Puerto del servidor backend de DevTools. Se incrementa automáticamente si ya está en uso. |
 | `hostname` | `string` | `'localhost'` | Hostname al que se vincula el servidor backend. |
-| `openUi` | `boolean` | `true` | Abre automáticamente la UI de DevTools en una nueva ventana de Chrome. Usa `false` en CI. |
-| `captureScreenshots` | `boolean` | `true` | Captura una captura de pantalla después de cada comando WebDriver exitoso. |
-| `headless` | `boolean` | `false` | Ejecuta el navegador **de prueba** en modo headless (inyecta `--headless=old`). La ventana de la UI de DevTools no se ve afectada. |
-| `screencast` | `ScreencastOptions` | `{ enabled: false }` | Grabación de vídeo `.webm` por sesión. Las opciones coinciden con la página [WebdriverIO Screencast](/docs/devtools/wdio/screencast). |
-| `rerunCommand` | `string` | auto | Plantilla de comando para el rerun por prueba. Se sustituye `{{testName}}`. Se deriva automáticamente del argv del ejecutor si se omite. |
-| `mode` | `'live' \| 'trace'` | `'live'` | `live` abre la UI de DevTools; `trace` la omite y escribe un artefacto portable en su lugar. Consulta [Trace Mode](/docs/devtools/wdio/trace-mode). Anula `openUi`. |
-| `traceFormat` | `'zip' \| 'ndjson-directory'` | `'zip'` | Estructura del artefacto de trace. Solo se aplica con `mode: 'trace'`. |
-| `traceGranularity` | `'session' \| 'spec' \| 'test'` | `'session'` | Un trace por sesión / archivo spec / prueba. `'test'` escribe cada uno en `test-results/<spec>-<title>-<browser>[-retryN]/trace.zip`. Solo se aplica con `mode: 'trace'`. Consulta [Trace Mode](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity). |
-| `tracePolicy` | `'on' \| 'retain-on-failure' \| 'retain-on-first-failure' \| 'on-first-retry' \| 'on-all-retries' \| 'retain-on-failure-and-retries'` | `'on'` | Qué traces conservar. Se combina con `traceGranularity: 'test'`. Solo se aplica con `mode: 'trace'`. |
-| `filmstrip` | `boolean` | `true` | Graba un screencast denso y continuo dentro del trace para recorrerlo fotograma a fotograma en el reproductor. Solo se aplica con `mode: 'trace'`. |
-| `screenshot` | `'off' \| 'on' \| 'only-on-failure'` | `'off'` | Modo trace + `traceGranularity: 'test'`. Captura de pantalla por prueba, adjuntada en línea a Allure (`image/png`) mediante `allure-js-commons` cuando hay un adaptador de ejecutor de Allure activo. |
-| `video` | `'off' \| TraceRetentionPolicy` | `'off'` | Modo trace + `traceGranularity: 'test'`. Vídeo screencast por prueba, conservado según la política indicada, adjuntado en línea a Allure (`video/webm`) mediante `allure-js-commons` cuando hay un adaptador de ejecutor de Allure activo. |
-| `emitArtifactsManifest` | `boolean` | auto | Escribe el manifiesto `devtools-artifacts-<sessionId>.json` —el índice genérico que reporters/CI consumen para descubrir los artefactos generados— junto al trace. Desactivado por defecto; **se activa automáticamente** cuando hay un runtime de `allure-js-commons` activo. Solo en modo trace. |
-| `captureAssertions` | `boolean` | `true` | Captura las aserciones de `node:assert` (tanto las que pasan como las que fallan) como filas de acción del trace. Usa `false` para desactivarlo. |
+| `openUi` | `boolean` | `true` | Abre automáticamente la UI de DevTools en una nueva ventana de Chrome. Ponlo en `false` para CI. |
+| `captureScreenshots` | `boolean` | `true` | Captura una pantalla después de cada comando de WebDriver exitoso. |
+| `headless` | `boolean` | `false` | Ejecuta el navegador de **prueba** en modo headless (inyecta `--headless=old`). La ventana de la UI de DevTools no se ve afectada. |
+| `screencast` | `ScreencastOptions` | `{ enabled: false }` | Grabación de vídeo `.webm` por sesión. Las opciones coinciden con la página de [WebdriverIO Screencast](/docs/devtools/wdio/screencast). |
+| `rerunCommand` | `string` | auto | Plantilla de comando para la reejecución por prueba. Se sustituye `{{testName}}`. Si se omite, se deriva automáticamente del argv del ejecutor. |
+| `mode` | `'live' \| 'trace' \| 'telemetry'` | `'live'` | `live` abre la UI de DevTools; `trace` la omite y escribe un artefacto portable en su lugar; [`telemetry`](/docs/devtools/opentelemetry#telemetry-mode) escribe solo el manifiesto de artefactos, sin traza. Consulta [Modo de traza](/docs/devtools/wdio/trace-mode). Sobrescribe `openUi`. |
+| `traceFormat` | `'zip' \| 'ndjson-directory'` | `'zip'` | Estructura del artefacto de traza. Solo aplica con `mode: 'trace'`. |
+| `traceGranularity` | `'session' \| 'spec' \| 'test'` | `'session'` | Una traza por sesión / archivo spec / prueba. `'test'` escribe cada una en `test-results/<spec>-<title>-<browser>[-retryN]/trace.zip`. Solo aplica con `mode: 'trace'`. Consulta [Modo de traza](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity). |
+| `tracePolicy` | `'on' \| 'retain-on-failure' \| 'retain-on-first-failure' \| 'on-first-retry' \| 'on-all-retries' \| 'retain-on-failure-and-retries'` | `'on'` | Qué trazas conservar. Se combina con `traceGranularity: 'test'`. Solo aplica con `mode: 'trace'`. |
+| `filmstrip` | `boolean` | `true` | Graba un screencast denso y continuo en la traza para recorrerlo fotograma a fotograma en el reproductor. Solo aplica con `mode: 'trace'`. El grabador por sondeo omite un ciclo mientras un comando o una captura por acción ocupa el driver (una vez que el fotograma más reciente tiene tres intervalos de antigüedad sondea de todos modos, así que el mayor hueco es de unos tres intervalos más una captura de pantalla; nunca durante un clic, la escritura o una captura), y conserva la captura de pantalla de cada captura por acción como fotograma, de modo que sus sondeos no se ponen en cola delante de la prueba. |
+| `traceResources` | `'styles' \| 'none'` | `'styles'` | Guarda las hojas de estilo y fuentes que usaron las páginas, para que el reproductor las reproduzca desde el archivo en lugar de desde el sitio; `'none'` no guarda nada. Las imágenes siempre se reproducen desde el sitio. Solo aplica con `mode: 'trace'`. Consulta [Modo de traza](/docs/devtools/wdio/trace-mode#stylesheets-and-fonts-traceresources). |
+| `screenshot` | `'off' \| 'on' \| 'only-on-failure'` | `'off'` | Modo de traza + `traceGranularity: 'test'`. Captura de pantalla por prueba, adjuntada en línea a Allure (`image/png`) mediante `allure-js-commons` cuando hay un adaptador de ejecutor de Allure activo. |
+| `video` | `'off' \| TraceRetentionPolicy` | `'off'` | Modo de traza + `traceGranularity: 'test'`. Vídeo screencast por prueba, conservado según la política indicada, adjuntado en línea a Allure (`video/webm`) mediante `allure-js-commons` cuando hay un adaptador de ejecutor de Allure activo. |
+| `emitArtifactsManifest` | `boolean` | auto | Escribe el manifiesto `devtools-artifacts-<sessionId>.json` — el índice genérico que los reporters/CI consumen para descubrir los artefactos producidos — junto a la traza. Desactivado por defecto; **se activa automáticamente** cuando hay un runtime de `allure-js-commons` activo. Solo en modo de traza. |
+| `captureAssertions` | `boolean` | `true` | Captura aserciones de `node:assert`, `expect` de jest y chai (aprobadas y fallidas) como filas de acción de la traza. Consulta [Aserciones](#assertions). Ponlo en `false` para desactivarlo. |
+| `recordOrder` | `boolean` | `false` | Registra el orden en que cada página vio sus respuestas `fetch`/XHR, temporizadores, fotogramas de animación y eventos de entrada, y dónde cayó cada comando en él (una llamada extra a la página por comando), conservado con una prueba preservada y en los archivos de traza. Replay network reproduce entonces en ese orden. Consulta [Registrar el orden de los eventos de la página](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events). |
+| `maskInputs` | `boolean` | `true` | Reemplaza el valor de los campos de contraseña con `••••` en la página reproducida, y oculta lo que se escribió en ellos y los valores de las cabeceras `Authorization`, `Proxy-Authorization`, `Cookie` y `Set-Cookie` en las filas de comandos, la red, la consola y la traza, tanto en modo en vivo como de traza. `false` desactiva ambas cosas ([consulta Enmascaramiento de contraseñas](/docs/devtools/dashboard#password-masking) y [Ocultación de secretos](/docs/devtools/dashboard#secret-redaction)) |
+| `maskSelectors` | `string[]` | `[]` | Enmascara también el texto y el valor de cada elemento que coincida con estos selectores CSS, y todo lo que contenga, en la página reproducida. |
+| `secrets` | `Array<string \| { env: string }>` | `[]` | Valores reemplazados por `••••` en todo lo que reciben el panel y la traza, además de las contraseñas escritas que oculta `maskInputs`: filas de comandos, consola, red, DOM, fuentes. `{ env: 'NAME' }` lee el valor de esa variable al inicio; un valor de menos de 4 caracteres se ignora con una advertencia ([consulta Ocultación de secretos](/docs/devtools/dashboard#secret-redaction)) |
 
 ```js
 DevTools.configure({
@@ -377,62 +384,86 @@ DevTools.configure({
 })
 ```
 
-> `port` y `hostname` solo tienen efecto antes de que arranque el backend, lo cual ocurre cuando se construye el primer driver, así que llama a `DevTools.configure(...)` antes de eso; una llamada posterior los ignora con una advertencia. Un rerun conserva el backend de su proceso padre, digan lo que digan.
+> `port` y `hostname` solo tienen efecto antes de que arranque el backend, lo que ocurre cuando se construye el primer driver, así que llama a `DevTools.configure(...)` antes de eso; una llamada posterior los ignora con una advertencia. Una reejecución conserva el backend de su padre independientemente de lo que indiquen.
 
-> **Para CI**, configura tanto `headless: true` (oculta el navegador de prueba) como `openUi: false` (no intenta abrir la ventana del panel; los entornos de CI no tienen pantalla). El backend sigue ejecutándose en el puerto configurado para que puedas abrir la UI más tarde si lo necesitas.
+> **Para CI**, configura tanto `headless: true` (oculta el navegador de prueba) como `openUi: false` (no intenta abrir la ventana del panel; los entornos de CI no tienen pantalla). El backend sigue ejecutándose en el puerto configurado, así que aún puedes abrir la UI más tarde si lo necesitas.
+
+### Aserciones {#assertions}
+
+Las aserciones aprobadas y fallidas aparecen como filas en la lista Actions y en la traza, y los fallos llegan a la pestaña Errors:
+
+- **`node:assert`:** `assert.equal(actual, expected)` es una fila `assert.equal` que incluye **expected** y **actual**.
+- **`expect` global de jest:** cada llamada a un matcher es una fila con el nombre de la llamada, como `expect.toBe`, `expect.not.toBe` o `expect.resolves.toEqual`. Una fila fallida incluye el mensaje de jest y los valores que comparó el matcher. Un `expect` que un spec importa (`import { expect } from '@jest/globals'`) es propio y no se captura.
+- **chai:** `expect(x).to.equal(y)` y `x.should.equal(y)` son filas `expect.equal` (`expect.not.equal` cuando se niegan), y `assert.equal(a, b)` es una fila `assert.equal`. Se captura la copia de chai que resuelven tus specs; un plugin de chai registrado después de que se cargue el adaptador no.
+
+Una aserción sobre un valor leído de la página nombra el elemento del que se leyó, de modo que al seleccionar la fila se resalta ese elemento: `expect(await heading.getText()).toBe('Secure Area')` incluye el localizador con el que se encontró `heading`. Los errores y la salida propios de jest y chai no cambian.
 
 </TabItem>
 <TabItem value="python" label="Python">
 
-No hay objeto de opciones: no tiene que aparecer nada específico de devtools en tu código de prueba. Con pytest configuras el adaptador del mismo modo en que configuras pytest; un script pasa argumentos con nombre a `enable()`; todo lo que no tiene flag es una variable de entorno.
+No hay objeto de opciones: no tiene que aparecer nada específico de devtools en tu código de prueba. Con pytest configuras el adaptador del mismo modo que configuras pytest; un script pasa argumentos de palabra clave a `enable()`; todo lo que no tiene flag es una variable de entorno.
 
 | Flag de pytest | `[tool.pytest.ini_options]` | Efecto |
 |---|---|---|
 | `--devtools` | `devtools = true` | Captura esta ejecución y abre el panel. |
-| `--devtools-trace` | `devtools_trace = true` | Captura esta ejecución y escribe un archivo de trace en lugar de abrir un panel. Implica `--devtools`. |
-| `--devtools-trace-granularity <session\|test>` | `devtools_trace_granularity = test` | Un archivo para toda la ejecución (`session`, el predeterminado) o uno por prueba. Implica `--devtools-trace`. |
-| `--devtools-trace-policy <policy>` | `devtools_trace_policy = "retain-on-failure"` | Qué archivos merece la pena conservar. Implica `--devtools-trace`. Consulta [Cuántos archivos y cuáles conservar](#how-many-archives-and-which-ones-to-keep). |
+| `--devtools-trace` | `devtools_trace = true` | Captura esta ejecución y escribe un archivo de traza en lugar de abrir un panel. Implica `--devtools`. |
+| `--devtools-trace-resources <styles\|none>` | `devtools_trace_resources = none` | Modo de traza: guarda las hojas de estilo y fuentes que usaron las páginas (`styles`, el predeterminado) o nada (`none`). Consulta [Hojas de estilo y fuentes](/docs/devtools/wdio/trace-mode#stylesheets-and-fonts-traceresources). |
+| `--devtools-trace-granularity <session\|test>` | `devtools_trace_granularity = test` | Un archivo para toda la ejecución (`session`, el predeterminado) o uno por prueba. Implica `--devtools-trace`, a menos que un valor explícito de `devtools_trace` tenga prioridad sobre él (consulta [la tabla de precedencia](#how-many-archives-and-which-ones-to-keep)). |
+| `--devtools-trace-policy <policy>` | `devtools_trace_policy = "retain-on-failure"` | Qué archivos merece la pena conservar. Implica `--devtools-trace` del mismo modo. Consulta [Cuántos archivos y cuáles conservar](#how-many-archives-and-which-ones-to-keep). |
+| `--devtools-no-mask-inputs` | `devtools_mask_inputs = false` | Registra los campos de contraseña tal como se escribieron en la página reproducida, y deja de ocultar las contraseñas escritas y las cabeceras de credenciales en lo que envía el adaptador. Consulta [Enmascaramiento de contraseñas](/docs/devtools/dashboard#password-masking). |
+| `--devtools-mask-selector <css>` (repetible) | `devtools_mask_selectors` (uno por línea) | Enmascara también el texto y el valor de cada elemento que coincida con el selector en la página reproducida. |
+| `--devtools-record-order` | `devtools_record_order = true` | Registra el orden de las respuestas, temporizadores, fotogramas y eventos de entrada de cada página y sitúa cada comando en él, para que Replay network reproduzca en ese orden. También `record_order=True` en `enable()` y `DEVTOOLS_RECORD_ORDER=1`. Consulta [Registrar el orden de los eventos de la página](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events). |
+| `--devtools-secret <value>` (repetible) | | Oculta este valor en todo lo que envía el adaptador, desde el inicio de la ejecución. Se elimina de los comandos Run-all y de reejecución que guarda el panel, así que una reejecución desde el panel no lo oculta; es preferible `--devtools-secret-env`. Consulta [Ocultación de secretos](/docs/devtools/dashboard#secret-redaction). |
+| `--devtools-secret-env <NAME>` (repetible) | `devtools_secret_envs` (nombres de variables, uno por línea) | Oculta el valor de esta variable de entorno, leído al inicio; una reejecución lo hereda. `DEVTOOLS_SECRET_ENVS=NAME1,NAME2` hace lo mismo. |
 
-Gana el de mayor prioridad: CLI, luego ini, luego el entorno indicado abajo. `pytest -o devtools=false` desactiva un valor predeterminado del proyecto para una ejecución, y `pytest -o devtools_trace_policy=on` hace lo mismo con cualquiera de los demás.
+Gana el de mayor prioridad: CLI, luego ini, luego el entorno que se describe abajo. `pytest -o devtools=false` desactiva un valor predeterminado del proyecto para una ejecución, y `pytest -o devtools_trace_policy=on` hace lo mismo para cualquiera de los otros.
 
 | Variable | Efecto |
 |---|---|
-| `DEVTOOLS_ENABLE=1` | Activa la captura, cuando ningún flag u opción ini lo ha hecho ya. |
-| `DEVTOOLS_PORT=<n>` | Se conecta a un panel que ya esté escuchando en este puerto; también activa la captura. |
+| `DEVTOOLS_ENABLE=1` | Activa la captura, cuando ningún flag u opción ini lo hizo ya. |
+| `DEVTOOLS_PORT=<n>` | Se conecta a un panel que ya escucha en este puerto; también activa la captura. |
 | `DEVTOOLS_HOST=<host>` | Host en el que se accede al panel (por defecto `localhost`). |
-| `DEVTOOLS_TRACE=1` | Escribe un archivo de trace en lugar de abrir un panel. Selecciona el modo para un script simple; con pytest no activa la ejecución por sí solo. |
-| `DEVTOOLS_TRACE_GRANULARITY=<session\|test>` | Modo trace: un archivo para toda la ejecución, o uno por prueba. Es ambiental, por lo que nunca selecciona el modo trace por sí solo; combínalo con `DEVTOOLS_TRACE=1`. |
-| `DEVTOOLS_TRACE_POLICY=<policy>` | Modo trace: qué archivos merece la pena conservar. Es ambiental, por lo que nunca selecciona el modo trace por sí solo; combínalo con `DEVTOOLS_TRACE=1`. |
-| `DEVTOOLS_FILMSTRIP=0` | Modo trace: deja fuera del archivo el filmstrip denso. |
-| `DEVTOOLS_A11Y=0` | Modo trace: omite el árbol de A11y y los rectángulos de elementos por acción. |
+| `DEVTOOLS_TRACE=1` | Escribe un archivo de traza en lugar de abrir un panel. Selecciona el modo para un script simple; con pytest no activa la ejecución por sí solo. |
+| `DEVTOOLS_TRACE_GRANULARITY=<session\|test>` | Modo de traza: un archivo para toda la ejecución, o uno por prueba. Es ambiental, así que nunca selecciona el modo de traza por sí solo; combínalo con `DEVTOOLS_TRACE=1`. |
+| `DEVTOOLS_TRACE_RESOURCES=none` | Modo de traza: no guarda hojas de estilo ni fuentes en el archivo. |
+| `DEVTOOLS_TRACE_POLICY=<policy>` | Modo de traza: qué archivos merece la pena conservar. Es ambiental, así que nunca selecciona el modo de traza por sí solo; combínalo con `DEVTOOLS_TRACE=1`. |
+| `DEVTOOLS_FILMSTRIP=0` | Modo de traza: deja la tira de fotogramas densa fuera del archivo. |
+| `DEVTOOLS_A11Y=0` | Modo de traza: omite el árbol A11y por acción y los rectángulos de los elementos. |
+| `DEVTOOLS_MASK_INPUTS=0` | Registra los campos de contraseña tal como se escribieron en la página reproducida, y deja de ocultar las contraseñas escritas y las cabeceras de credenciales en lo que envía el adaptador. |
+| `DEVTOOLS_SECRET_ENVS=NAME1,NAME2` | Oculta los valores de estas variables de entorno, leídos al inicio, en todo lo que envía el adaptador. |
+| `DEVTOOLS_MASK_SELECTORS=.a,.b` | Selectores CSS separados por comas cuyas coincidencias también se enmascaran en la página reproducida. |
 | `DEVTOOLS_OPEN=0` | No abre la ventana del panel (CI). |
-| `DEVTOOLS_BIDI=0` | Desactiva BiDi y, con él, la captura de consola y de red. |
+| `DEVTOOLS_BIDI=0` | Desactiva BiDi, y con él la captura de consola y red. |
 | `DEVTOOLS_RUN_ID=<id>` | Une varios procesos en una sola ejecución. |
 | `DEVTOOLS_BACKEND_CMD=<cmd>` | Inicia el backend con un comando explícito en lugar del resuelto. |
 
-Se configuran por ti, no las configuras tú (se listan para que un valor inesperado resulte reconocible): `DEVTOOLS_RUNNER_CWD`, `DEVTOOLS_APP_REUSE` / `DEVTOOLS_APP_HOST` / `DEVTOOLS_APP_PORT` y `DEVTOOLS_RERUN_LAUNCH_COMMAND`.
+Se configuran automáticamente, no por ti (se listan para que un valor inesperado sea reconocible): `DEVTOOLS_RUNNER_CWD`, `DEVTOOLS_APP_REUSE` / `DEVTOOLS_APP_HOST` / `DEVTOOLS_APP_PORT` y `DEVTOOLS_RERUN_LAUNCH_COMMAND`.
 
-El backend es una aplicación de Node, así que **Node.js 22.19 o posterior debe estar disponible en todos los modos**, incluso en modo trace, donde nunca se abre ninguna ventana del panel. No se trata solo de la UI: el backend sirve el recolector de la página, todo el flujo de eventos viaja por su WebSocket y, en modo trace, también es lo que construye el archivo. `enable()` comprueba la presencia de Node de antemano e indica qué falta, en lugar de fallar más tarde con un timeout al lanzar el proceso. El adaptador encuentra o lanza el backend por ti, en este orden: un backend que lanzó esta ejecución como rerun, luego `DEVTOOLS_PORT` (conexión), luego `DEVTOOLS_BACKEND_CMD`, luego el backend instalado con `selenium-devtools install-backend` y, por último, `npx @wdio/devtools-backend@<pinned version>`. La versión fijada es la misma para cada versión del adaptador, de modo que el backend siempre habla el contrato de comunicación del adaptador. Consulta [ejecutar el backend por separado](/docs/devtools/dashboard#running-the-backend-on-its-own) si prefieres gestionarlo tú mismo, o apunta `DEVTOOLS_PORT` a uno que ya tengas en ejecución, en cuyo caso no se necesita Node local.
+El backend es una aplicación de Node, así que **Node.js 22.23.4+, 24.22.1+ o 26.12.1+ debe estar disponible en todos los modos** (las primeras versiones con la corrección del almacén de CA para el compromiso de la CA intermedia de eMudhra; las líneas impares 23 y 25 se rechazan), incluso en modo de traza, donde nunca se abre una ventana del panel. No es solo la UI: el colector de página lo sirve el backend, todo el flujo de eventos viaja por su WebSocket, y en modo de traza también es quien construye el archivo. `enable()` comprueba Node de antemano e indica qué falta en lugar de fallar después con un timeout de arranque. El adaptador encuentra o inicia el backend por ti, en este orden: un backend que lanzó esta ejecución como reejecución, luego `DEVTOOLS_PORT` (conexión), luego `DEVTOOLS_BACKEND_CMD`, luego el backend instalado por `selenium-devtools install-backend`, y luego `npx @wdio/devtools-backend@<pinned version>`. La versión fijada es la misma para cada versión del adaptador, de modo que el backend siempre habla el contrato de comunicación del adaptador. El backend también sirve los scripts de página que el adaptador ejecuta después de cada comando (la sonda de disponibilidad del colector, su inyección y vaciado, y la lectura de tiempos de navegación), así que los scripts son los mismos que ejecutan los adaptadores de JavaScript. Un backend que inicies tú mismo o al que te conectes con `DEVTOOLS_PORT` o `DEVTOOLS_BACKEND_CMD` debe ser al menos tan reciente como la versión fijada del adaptador: con uno más antiguo, la ejecución registra una advertencia y continúa con la reproducción del DOM y los tiempos de navegación desactivados. Consulta [ejecutar el backend por separado](/docs/devtools/dashboard#running-the-backend-on-its-own) si prefieres gestionarlo tú mismo, o apunta `DEVTOOLS_PORT` a uno que ya estés ejecutando, en cuyo caso no se necesita Node local.
 
 ### Aserciones
 
-Las sentencias `assert` que pasan y que fallan aparecen como filas con **expected** y **actual**, y los fallos llegan a la pestaña Errors. En Python, `assert` es una sentencia y no una llamada, así que, a diferencia de la modificación de `node:assert` del adaptador de Node, no hay nada que envolver: el resultado proviene del ejecutor.
+Las sentencias `assert` aprobadas y fallidas aparecen como filas que incluyen **expected** y **actual**, y los fallos llegan a la pestaña Errors. El `assert` de Python es una sentencia y no una llamada, así que, a diferencia del parcheo de `node:assert` del adaptador de Node, no hay nada que envolver: el resultado procede del ejecutor.
 
-**Con pytest**, los valores provienen del reescritor de aserciones, por lo que cada fila lleva los operandos reales. Capturar las aserciones *que pasan* requiere `enable_assertion_pass_hook` de pytest, que el plugin activa por sí mismo. Una salvedad: pytest decide por módulo, *mientras lo reescribe*, si emite ese hook, así que un módulo cuyo bytecode reescrito se almacenó en caché antes de instalar el plugin sigue reportando solo los fallos. El adaptador lo avisa una vez durante la recolección e indica la caché que hay que borrar, que **no** siempre es el `__pycache__` junto a tus pruebas, ya que `sys.pycache_prefix` (establecido por defecto en el Python del sistema de macOS) envía todos los módulos reescritos a un único árbol central.
+Una fila de aserción también nombra el elemento del que se leyó su valor, de modo que al seleccionar la fila se resalta ese elemento: `assert heading.text == "Secure Area"` incluye el localizador con el que se encontró `heading`, y lo mismo ocurre con un valor de `get_attribute`, `is_displayed` o cualquier otra lectura de elemento. Solo cuenta una lectura hecha antes en la misma prueba. Un valor leído de la propia página, como `driver.title` o `driver.current_url`, no nombra ningún elemento, aunque el texto de algún elemento sea igual.
 
-**En un script simple** no hay reescritor, así que los resultados provienen de los eventos de línea del intérprete y los valores se leen del frame que está a punto de ejecutar el assert. Solo se resuelven las lecturas que no pueden ejecutar tu código: un literal o una variable local se resuelven, un atributo o una llamada no, porque evaluar `driver.current_url` una segunda vez emitiría otro comando WebDriver.
+**Con pytest**, los valores proceden del reescritor de aserciones, así que cada fila incluye operandos reales. Capturar las aserciones *aprobadas* requiere `enable_assertion_pass_hook` de pytest, que el plugin activa por sí mismo. Una advertencia: pytest decide por módulo, *mientras lo reescribe*, si emite ese hook, así que un módulo cuyo bytecode reescrito se almacenó en caché antes de instalar el plugin sigue informando solo de los fallos. El adaptador lo indica una vez durante la recopilación y nombra la caché que hay que borrar, que **no** siempre es el `__pycache__` junto a tus pruebas, ya que `sys.pycache_prefix` (configurado por defecto en el Python del sistema de macOS) envía cada módulo reescrito a un árbol central.
+
+**En un script simple** no hay reescritor, así que los resultados proceden de los eventos de línea del intérprete y los valores se leen del frame que está a punto de ejecutar el assert. Solo se resuelven las lecturas que no pueden ejecutar tu código: un literal o una variable local se resuelven, un atributo o una llamada no, porque evaluar `driver.current_url` por segunda vez emitiría otro comando de WebDriver. Una aserción cuyo valor observado no pudo leerse de esta forma no nombra ningún elemento, ya que adivinar solo a partir del valor esperado podría resaltar un elemento que en algún momento tuvo el mismo texto.
 
 </TabItem>
 </Tabs>
 
-## Modo trace {#trace-mode}
+## Modo de traza {#trace-mode}
 
-Ruta de captura headless, en **ambos lenguajes**: no se abre ninguna ventana de la UI de DevTools y la ejecución escribe un archivo de trace portable en una carpeta `test-results/`, con la misma forma que el artefacto de trace de WebdriverIO. Ambos solo difieren en cuánto del artefacto puedes ajustar y en quién lo construye.
+Ruta de captura headless, en **ambos lenguajes**: no se abre ninguna ventana de la UI de DevTools, y la ejecución escribe un archivo de traza portable en una carpeta `test-results/`, con la misma forma que el artefacto de traza de WebdriverIO. Los dos solo difieren en cuánto del artefacto puedes ajustar y en quién lo construye.
+
+`DEVTOOLS_CAPTURE_TIMING=1` en una ejecución en modo de traza, en cualquiera de los dos lenguajes, mide el tiempo de cada captura por acción. Cuando se escribe la traza, la ejecución imprime una tabla por sonda en stderr y añade los registros sin procesar a `capture-timing-<pid>.ndjson` junto a la traza. Solo mide; consulta [Medir el coste de la captura](/docs/devtools/wdio/trace-mode#measuring-capture-cost).
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
-Al final de la sesión, el propio adaptador escribe `trace-<sessionId>.zip` (o un directorio) en `test-results/`, junto al directorio de pruebas / configuración resuelto.
+Al final de la sesión, el propio adaptador escribe `trace-<sessionId>.zip` (o un directorio) en `test-results/`, junto al directorio de prueba / configuración resuelto.
 
 ```js
 DevTools.configure({
@@ -441,11 +472,11 @@ DevTools.configure({
 })
 ```
 
-En modo trace se omiten la vinculación del puerto del backend, la ventana de la UI y la opción `screencast`. Para la referencia completa de la funcionalidad (contenido del artefacto, visor, pruebas móviles, cuándo elegir `zip` frente a `ndjson-directory`), consulta la [página de Trace Mode](/docs/devtools/wdio/trace-mode).
+En modo de traza se omiten la vinculación del puerto del backend, la ventana de la UI y la opción `screencast`. Para la referencia completa de funciones (contenido del artefacto, visor, pruebas móviles, cuándo elegir `zip` o `ndjson-directory`), consulta la [página de Modo de traza](/docs/devtools/wdio/trace-mode).
 
 ### Artefactos por prueba y retención
 
-Con `traceGranularity: 'test'` cada prueba obtiene su propia carpeta de artefactos, y `tracePolicy` decide cuáles se conservan (p. ej. `retain-on-failure`). En ese modo también puedes capturar un `screenshot` (PNG) y un `video` (`.webm`) por prueba, y activar un `filmstrip` denso grabado en el trace para recorrerlo fotograma a fotograma. Cuando hay un adaptador de ejecutor de `allure-js-commons` activo, los traces / capturas de pantalla / vídeos por prueba se adjuntan en línea al informe de Allure (y `emitArtifactsManifest` se activa automáticamente); de lo contrario, se escriben en `test-results/` y se registran en el manifiesto.
+Con `traceGranularity: 'test'` cada prueba obtiene su propia carpeta de artefactos, y `tracePolicy` decide cuáles se conservan (p. ej., `retain-on-failure`). En ese modo también puedes capturar un `screenshot` (PNG) y un `video` (`.webm`) por prueba, y activar un `filmstrip` denso grabado en la traza para recorrerla fotograma a fotograma. Cuando hay un adaptador de ejecutor de `allure-js-commons` activo, las trazas / capturas / vídeos por prueba se adjuntan en línea al informe de Allure (y `emitArtifactsManifest` se activa automáticamente); de lo contrario, se escriben en `test-results/` y se registran en el manifiesto.
 
 ```js
 DevTools.configure({
@@ -461,7 +492,7 @@ DevTools.configure({
 </TabItem>
 <TabItem value="python" label="Python">
 
-No hay objeto de opciones que configurar: un flag con pytest, un argumento con nombre en un script:
+No hay objeto de opciones que configurar: un flag con pytest, un argumento de palabra clave en un script:
 
 ```bash
 pytest --devtools-trace tests/        # implica --devtools
@@ -472,54 +503,58 @@ DEVTOOLS_TRACE=1 python3 login.py     # script simple; igual que devtools.enable
 devtools.enable(trace=True)           # escribe un trace.zip en lugar de abrir un panel
 ```
 
-El archivo se guarda en `test-results/` junto al archivo de prueba del que provino el primer comando capturado —el mismo directorio en el que ya se escriben los vídeos de screencast—, con el nombre `trace-<sessionId>.zip`, o con el nombre de cada prueba cuando pides [un archivo por prueba](#how-many-archives-and-which-ones-to-keep). Cuando ningún comando llevaba una ubicación de código fuente tuya, recurre a `test-results/` bajo el directorio actual.
+El archivo se guarda en `test-results/` junto al archivo de prueba del que procede el primer comando capturado (el mismo directorio en el que ya se escriben los vídeos del screencast), con el nombre `trace-<sessionId>.zip`, o con el nombre de cada prueba cuando pides [un archivo por prueba](#how-many-archives-and-which-ones-to-keep). Cuando ningún comando lleva una ubicación de código tuya, recurre a `test-results/` en el directorio actual.
 
-**No se abre ninguna ventana del panel.** El artefacto es la salida, y una ejecución en vivo se bloquea en la ventana hasta que la cierras; una ventana convertiría la escritura de un archivo en una sesión interactiva. El backend sigue arrancando, porque es lo que *construye* el archivo: las transformaciones del trace están en TypeScript, así que una ejecución de Python se las pide al backend en lugar de incluir una segunda copia de ellas. Esa es la única diferencia respecto al modo trace sin backend del adaptador de Node.js, y el motivo por el que [se requiere Node.js 22.19 o posterior en todos los modos](#configuration-options).
+**No se abre ninguna ventana del panel.** El artefacto es la salida, y una ejecución en vivo se bloquea en la ventana hasta que la cierras: una ventana convertiría la escritura de un archivo en una sesión interactiva. El backend sí arranca, porque es quien *construye* el archivo: las transformaciones de la traza están en TypeScript, así que una ejecución de Python se las pide al backend en lugar de incluir una segunda copia. Esa es la única diferencia con el modo de traza sin backend del adaptador de JavaScript, y la razón por la que [se requiere Node.js 22.23.4+, 24.22.1+ o 26.12.1+ en todos los modos](#configuration-options).
 
-Además de las filas de comandos, las capturas de pantalla y selectores por comando, la consola y la red que capturan ambos modos, el archivo contiene:
+El modo de traza captura la página (una captura de pantalla, más el árbol A11y en una página) solo después de un comando que pueda cambiarla, igual que el adaptador de JavaScript. Una lectura, espera o búsqueda (`find_element`, `.text`, `is_displayed()`, `is_enabled()`, `current_url`, `title`, `get_attribute`, ...) no toma captura de pantalla, y su fila muestra la captura del último comando que tomó una. Un comando que el adaptador no sabe que es una lectura se captura, así que un script o una cadena `actions` que mueva la página sí se captura. El primer comando de cada prueba con fila en la traza se captura aunque sea una lectura, de modo que una prueba que empieza con lecturas tiene un fotograma, y cuando hay lecturas después de la última captura de una prueba, el final de la prueba toma una más, marcada en esa captura y reemplazándola. En una app nativa, la captura es la captura de pantalla y el código fuente de la página.
+
+Sin un screencast enviado por el navegador (una app nativa, Safari, Firefox), la tira de fotogramas se construye a partir de estas capturas de pantalla, así que un comando que no toma captura puede tomar una solo para la tira de fotogramas, sin captura de fila ni árbol A11y: cada comando que emite un `WebDriverWait` y que retorna (un sondeo que lanza una excepción, como `NoSuchElementException`, no toma ninguna), y cualquier otra lectura una vez que han pasado 200 ms (el intervalo de sondeo del adaptador de JavaScript) desde el último fotograma. La captura de fin de prueba también es un fotograma, así que la tira termina donde terminó la prueba.
+
+Además de las filas de comandos, las capturas de pantalla y los selectores, la consola y la red descritos arriba, el archivo incluye:
 
 | En el archivo | Predeterminado | Desactivar |
 |---|---|---|
 | Viaje en el tiempo del DOM: el flujo de mutaciones que el reproductor reproduce paso a paso | activado | - |
-| Filmstrip denso: los fotogramas del screencast, incluidos en el trace en lugar de un `.webm` | activado | `DEVTOOLS_FILMSTRIP=0` |
-| Árbol de A11y y superposición de elementos: se leen junto a cada acción, con dos consultas extra por comando | activado | `DEVTOOLS_A11Y=0` |
+| Tira de fotogramas densa: los fotogramas del screencast, incluidos en la traza en lugar de un `.webm` | activado | `DEVTOOLS_FILMSTRIP=0` |
+| Árbol A11y y superposición de elementos: leídos junto a cada comando capturado, a costa de dos viajes de ida y vuelta adicionales cada uno | activado | `DEVTOOLS_A11Y=0` |
 
-El modo trace no codifica ningún `.webm`, así que no necesita `ffmpeg`: los fotogramas *son* el filmstrip.
+El modo de traza no codifica ningún `.webm`, así que no necesita `ffmpeg`: los fotogramas *son* la tira de fotogramas.
 
-**La exportación se solicita cuando termina la ejecución, no cuando sale el proceso**: pytest la pide en `sessionfinish` y el `disable()` de un script exporta antes de cerrar el transporte, de modo que CI obtiene el artefacto tanto si alguna vez hubo una ventana como si no.
+**La exportación se solicita cuando termina la ejecución, no cuando sale el proceso**: pytest la pide en `sessionfinish` y `disable()` de un script exporta antes de cerrar el transporte, así que CI obtiene el artefacto haya habido o no una ventana.
 
 ### Cuántos archivos y cuáles conservar {#how-many-archives-and-which-ones-to-keep}
 
-Dos ajustes lo deciden, y ninguno tiene significado fuera del modo trace.
+Dos ajustes lo deciden, y ninguno significa nada fuera del modo de traza.
 
 **Granularidad**: cuántos archivos escribe la ejecución:
 
 | `--devtools-trace-granularity` | Resultado |
 |---|---|
 | `session` (predeterminado) | Un archivo para toda la ejecución. |
-| `test` | Un archivo por prueba, cada uno con solo los comandos, consola, red, mutaciones del DOM, árboles de a11y y fotogramas de screencast de esa prueba. |
+| `test` | Un archivo por prueba, cada uno con solo los comandos, consola, red, mutaciones del DOM, árboles a11y y fotogramas del screencast de esa prueba. |
 
-Aquí no existe deliberadamente el valor `spec`. En este adaptador, el spec *es* su archivo de prueba, así que un tercer nombre solo podría significar discretamente uno de los dos anteriores.
+Aquí no existe deliberadamente el valor `spec`. El spec de este adaptador *es* su archivo de prueba, así que un tercer nombre solo podría significar discretamente uno de los dos anteriores.
 
 **Política**: cuáles de esos archivos se conservan:
 
 | `--devtools-trace-policy` | Resultado |
 |---|---|
-| `on` (predeterminado) | Conserva todo. |
+| `on` (predeterminado) | Lo conserva todo. |
 | `retain-on-failure` | Conserva solo lo que falló. |
 | `retain-on-first-failure`, `on-first-retry`, `on-all-retries`, `retain-on-failure-and-retries` | Se aceptan, pero hoy se comportan **exactamente igual que `retain-on-failure`**. |
 
-Esos cuatro últimos aún no tienen en cuenta los reintentos, y conviene decirlo claramente en lugar de que lo descubras por un archivo que esperabas: nada de lo que este adaptador envía lleva un número de intento, así que una prueba reintentada sobrescribe su propio resultado anterior y la pregunta sobre reintentos ni siquiera puede plantearse. El backend registra esta degradación en lugar de fingir lo contrario. Elige uno de ellos solo si quieres `retain-on-failure` bajo un nombre que significará más en el futuro.
+Esos cuatro últimos aún no tienen en cuenta los reintentos, y conviene decirlo claramente en lugar de descubrirlo por un archivo que esperabas: nada de lo que este adaptador envía incluye un número de intento, así que una prueba reintentada sobrescribe su propio resultado anterior y la pregunta sobre reintentos ni siquiera puede plantearse. El backend registra esta degradación en lugar de aparentar lo contrario. Elige uno solo si quieres `retain-on-failure` con un nombre que significará más en el futuro.
 
-Ambos se combinan:
+Los dos se combinan:
 
-| Granularidad | Política | Lo que obtienes |
+| Granularidad | Política | Qué obtienes |
 |---|---|---|
 | `test` | `retain-on-failure` | Solo las pruebas que fallaron. |
 | `session` | `retain-on-failure` | El archivo de toda la ejecución, si algo en ella falló. |
 | cualquiera | `on` | Todo. |
 
-Cada archivo conservado con granularidad `test` lleva el nombre de su prueba (`trace-<test>-<hash>.zip`, con el hash tomado del nodeid de la prueba, para que dos casos parametrizados que comparten título no se sobrescriban entre sí). Una ejecución que no conserva nada no escribe nada en absoluto, y de eso se trata: los archivos que te quedan son los que merece la pena abrir, y una exportación rechazada es la política funcionando, no un fallo.
+Cada archivo conservado con granularidad `test` lleva el nombre de su prueba (`trace-<test>-<hash>.zip`, con el hash tomado del nodeid de la prueba para que dos casos parametrizados que comparten título no se sobrescriban). Una ejecución que no conserva nada no escribe nada, y de eso se trata: los archivos que te quedan son los que merece la pena abrir, y una exportación rechazada es la política funcionando, no un fallo.
 
 Configúralos para una ejecución:
 
@@ -527,7 +562,7 @@ Configúralos para una ejecución:
 pytest --devtools-trace-granularity test --devtools-trace-policy retain-on-failure tests/
 ```
 
-O fíjalos en el proyecto, para que un colaborador que clone el proyecto capture de la misma manera sin que nadie se lo diga:
+O déjalos fijados en el proyecto, para que un colaborador que clone el proyecto capture de la misma forma sin que nadie se lo diga:
 
 ```ini title="pytest.ini"
 [pytest]
@@ -536,43 +571,59 @@ devtools_trace_granularity = test
 devtools_trace_policy = retain-on-failure
 ```
 
-`[tool.pytest.ini_options]` en `pyproject.toml` admite las mismas claves, y `pytest -o devtools_trace_policy=on tests/` anula una de ellas para una sola ejecución sin editar el archivo. Una versión completamente comentada —cada ajuste y cada variable de entorno, con su propósito— está en el repositorio en [`examples/selenium-py/pytest/`](https://github.com/webdriverio/devtools/tree/main/examples/selenium-py/pytest).
+`[tool.pytest.ini_options]` en `pyproject.toml` acepta las mismas claves, y `pytest -o devtools_trace_policy=on tests/` sobrescribe una de ellas para una sola ejecución sin editar el archivo. Una versión completamente comentada (cada ajuste y cada variable de entorno, con su propósito) está en el repositorio en [`examples/selenium-py/pytest/`](https://github.com/webdriverio/devtools/tree/main/examples/selenium-py/pytest).
 
-Un script simple pasa los mismos dos como argumentos con nombre:
+Un script simple pasa los mismos dos como argumentos de palabra clave:
 
 ```python title="login.py"
 devtools.enable(trace_granularity='test', trace_policy='retain-on-failure')
 ```
 
-**Indicar cualquiera de los dos explícitamente selecciona el modo trace.** El flag de CLI, la opción ini y el argumento de `enable()` lo implican, ya que una política o una granularidad no significan nada en modo en vivo, y respetar una sin el modo descartaría silenciosamente lo que pediste. `DEVTOOLS_TRACE_POLICY` y `DEVTOOLS_TRACE_GRANULARITY` deliberadamente **no** lo hacen: una variable exportada es ambiental y puede haberse configurado para otro script en la misma shell, así que cambiar una ejecución en vivo a modo trace por ese motivo te quitaría el panel que nadie pidió perder; combínalas con `DEVTOOLS_TRACE=1`. Una ejecución que acaba ignorando un ajuste de trace exportado registra una advertencia, en lugar de dejar que notes un archivo que nunca apareció.
+**Indicar explícitamente cualquiera de los dos selecciona el modo de traza.** El flag de CLI, la opción ini y el argumento de `enable()` lo implican, ya que una política o una granularidad no significan nada en modo en vivo, y respetar una sin el modo descartaría silenciosamente lo que pediste. `DEVTOOLS_TRACE_POLICY` y `DEVTOOLS_TRACE_GRANULARITY` deliberadamente **no** lo hacen: una variable exportada es ambiental y puede haberse configurado para otro script en la misma shell, así que pasar una ejecución en vivo a modo de traza por ese motivo quitaría un panel que nadie pidió perder; combínalas con `DEVTOOLS_TRACE=1`. Una ejecución que acaba ignorando un ajuste de traza exportado registra una advertencia, en lugar de dejar que notes un archivo que nunca apareció.
+
+Con pytest, un valor explícito de `devtools_trace` tiene prioridad sobre esa implicación en su propio nivel y en los inferiores, así que `pytest -o devtools_trace=false` consigue una ejecución en vivo de un proyecto cuyo archivo ini fija una política o una granularidad. La línea de comandos (los flags `--devtools-trace*` y `-o`) es un nivel, el archivo ini el siguiente, y decide la primera fila de abajo que aplique:
+
+| El modo de traza lo decide | Resultado |
+|---|---|
+| `--devtools-trace` | activado |
+| `-o devtools_trace=<bool>` | ese valor |
+| `--devtools-trace-policy` / `--devtools-trace-granularity`, o `-o` para cualquiera de ellos | activado |
+| `devtools_trace` en el archivo ini | ese valor |
+| una política o granularidad en el archivo ini | activado |
+| `DEVTOOLS_TRACE` | leído por `enable()` cuando nada de lo anterior decidió |
+
+No hay flag para "traza desactivada", así que `-o devtools_trace=false` es la forma de decirlo en la línea de comandos. Una política o granularidad sin modo de traza no tiene efecto, no activa la captura por sí sola, y la ejecución registra una advertencia que la nombra.
 
 </TabItem>
 </Tabs>
 
-### Ver el trace
+### Ver la traza
 
-Abre cualquier `.zip` de trace en el reproductor oficial: la misma UI de DevTools en un modo **player** dedicado:
+Abre cualquier `.zip` de traza en el reproductor oficial: la misma UI de DevTools en un modo **player** dedicado:
 
 ```bash
 npx show-trace path/to/trace.zip      # en un proyecto que instala el adaptador
+npx show-trace test-results/          # una carpeta de zips por prueba, listados por prueba
 pnpm show-trace path/to/trace.zip     # desde el monorepo de devtools
 ```
 
-El binario `show-trace` viene con `@wdio/selenium-devtools`, así que está disponible en cualquier proyecto que lo instale, sin dependencias adicionales. Un proyecto de Python no instala ningún adaptador de Node.js, pero el mismo reproductor viene con el backend que el adaptador ya descarga por ti: `npx -p @wdio/devtools-backend show-trace path/to/trace.zip`.
+El binario `show-trace` se incluye con `@wdio/selenium-devtools`, así que está disponible en cualquier proyecto que lo instale, sin dependencias adicionales. Un proyecto de Python no instala ningún adaptador de JavaScript, pero el mismo reproductor se incluye con el backend que el adaptador ya obtiene por ti: `npx -p @wdio/devtools-backend show-trace path/to/trace.zip`.
 
-Como el adaptador de Selenium captura el **flujo de mutaciones del DOM** de la página y una instantánea de elementos / accesibilidad por comando junto a cada captura de pantalla, un trace de Selenium aprovecha todas las funciones del reproductor: viaje en el tiempo del DOM, la pestaña A11y y la superposición para elegir localizadores, la pestaña Transcript con Copy-for-LLM, el anidamiento Feature → Scenario → Step de Cucumber y la línea de tiempo desplazable. Un trace de Python lleva el mismo flujo de mutaciones y la misma instantánea por acción (allí la lectura de elementos / a11y es exclusiva del modo trace y está activada por defecto); el anidamiento de Gherkin es lo único que no tiene equivalente en pytest.
+Como el adaptador de Selenium captura el **flujo de mutaciones del DOM** de la página y una instantánea de elementos / accesibilidad por comando junto a cada captura de pantalla, una traza de Selenium aprovecha todas las funciones del reproductor: viaje en el tiempo del DOM, la pestaña A11y y la superposición para elegir localizadores, la pestaña Transcript con Copy-for-LLM, el anidamiento Feature → Scenario → Step de Cucumber y la línea de tiempo recorrible. Una traza de Python incluye el mismo flujo de mutaciones y la instantánea por acción (la lectura de elementos / a11y allí es solo del modo de traza, y está activada por defecto); el anidamiento de Gherkin es la única funcionalidad sin equivalente en pytest.
 
-El trace usa un esquema NDJSON portable, por lo que el mismo `.zip` (o directorio) también se abre en otros visores de trace compatibles. Consulta la página **[Trace Player](/docs/devtools/trace-player)** para el recorrido completo.
+La traza usa un esquema NDJSON portable, así que el mismo `.zip` (o directorio) también se abre en otros visores de trazas compatibles. Consulta la página del **[Trace Player](/docs/devtools/trace-player)** para el recorrido completo.
+
+Para abrir una traza sin instalar nada, o para compartir un enlace a una, usa el [reproductor alojado](/docs/devtools/trace-player#hosted-player) en [trace.webdriver.io](https://trace.webdriver.io): analiza el zip en la pestaña de tu navegador y no sube nada, abre un zip desde una URL con `?trace=<url>`, y un [enlace](/docs/devtools/trace-player#links) puede indicar la acción y la pestaña en la que abrirse.
 
 ## API pública
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
 ```js
 import { DevTools } from '@wdio/selenium-devtools'
 
-DevTools.configure(opts)             // establece opciones de ejecución (ver arriba)
+DevTools.configure(opts)             // configura las opciones de runtime (ver arriba)
 DevTools.startTest(name, meta?)      // marca un límite de prueba con nombre (solo scripts de Node simples)
 DevTools.endTest('passed'|'failed'|'skipped'|'pending')
 ```
@@ -590,22 +641,22 @@ devtools.disable()                    # desmonta; seguro llamarlo dos veces
 devtools.wait_for_dashboard_close()   # bloquea hasta que se cierre la ventana
 devtools.get_capturer()               # el SessionCapturer activo, o None
 devtools.dashboard_url()              # la URL en la que se sirve el panel
-devtools.export_trace()               # escribe el archivo de trace ahora (solo modo trace)
+devtools.export_trace()               # escribe el archivo de traza ahora (solo modo de traza)
 ```
 
-`enable()` acepta `host` y `port` opcionales, además de argumentos con nombre:
+`enable()` acepta un `host` y un `port` opcionales, además de argumentos de palabra clave:
 
 ```python
-devtools.enable(trace=True)                            # escribe un trace.zip; no abre ninguna ventana
-devtools.enable(trace=True, filmstrip=False)           # ... sin el filmstrip denso
+devtools.enable(trace=True)                            # escribe un trace.zip; no abre ventana
+devtools.enable(trace=True, filmstrip=False)           # ... sin la tira de fotogramas densa
 devtools.enable(trace=True, a11y=False)                # ... sin la lectura de elementos / a11y por acción
 devtools.enable(trace_granularity='test')              # ... un archivo por prueba (implica trace=True)
 devtools.enable(trace_policy='retain-on-failure')      # ... conserva solo lo que falló (implica trace=True)
 ```
 
-`filmstrip` y `a11y` solo se aplican al modo trace, y ambos están activados por defecto (`DEVTOOLS_FILMSTRIP` / `DEVTOOLS_A11Y` configuran lo mismo desde el entorno). `trace` recurre a `DEVTOOLS_TRACE`. `trace_granularity` y `trace_policy` recurren a `DEVTOOLS_TRACE_GRANULARITY` / `DEVTOOLS_TRACE_POLICY`, y pasar cualquiera de los dos activa el modo trace por sí solo; consulta [Cuántos archivos y cuáles conservar](#how-many-archives-and-which-ones-to-keep). Un valor fuera del conjunto aceptado genera una advertencia y recurre al valor predeterminado, en lugar de descubrirse más tarde como un archivo ausente.
+`filmstrip` y `a11y` aplican solo al modo de traza, y cada uno está activado por defecto (`DEVTOOLS_FILMSTRIP` / `DEVTOOLS_A11Y` configuran lo mismo desde el entorno). `trace` recurre a `DEVTOOLS_TRACE`. `trace_granularity` y `trace_policy` recurren a `DEVTOOLS_TRACE_GRANULARITY` / `DEVTOOLS_TRACE_POLICY`, y pasar cualquiera de ellos activa el modo de traza por sí solo; consulta [Cuántos archivos y cuáles conservar](#how-many-archives-and-which-ones-to-keep). Un valor fuera del conjunto aceptado emite una advertencia y recurre al predeterminado, en lugar de descubrirse después como un archivo que falta.
 
-Con pytest, el plugin controla todo esto a partir de `--devtools` / `--devtools-trace` (o la opción ini correspondiente, o `DEVTOOLS_ENABLE=1`), y los límites de las pruebas provienen de los propios hooks de pytest; no hay un equivalente de `startTest` / `endTest` que llamar.
+Con pytest, el plugin controla todo esto desde `--devtools` / `--devtools-trace` (o la opción ini correspondiente, o `DEVTOOLS_ENABLE=1`), y los límites de las pruebas proceden de los propios hooks de pytest: no hay equivalente de `startTest` / `endTest` que llamar.
 
 </TabItem>
 </Tabs>
@@ -613,9 +664,9 @@ Con pytest, el plugin controla todo esto a partir de `--devtools` / `--devtools-
 ## Ejemplos
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
-Los ejemplos funcionales están en el directorio `examples/` de nivel superior del repositorio. Compila el workspace una vez (`pnpm install && pnpm build`) y luego ejecuta desde la raíz del repositorio. `pnpm demo:selenium` ejecuta el ejemplo predeterminado (Cucumber); las variantes por ejecutor son:
+Hay ejemplos funcionales en el directorio `examples/` de nivel superior del repositorio. Construye el workspace una vez (`pnpm install && pnpm build`) y luego ejecuta desde la raíz del repositorio. `pnpm demo:selenium` ejecuta el ejemplo predeterminado (Cucumber); las variantes por ejecutor son:
 
 | Directorio | Ejecutor | Comando |
 |-----------|--------|---------|
@@ -628,105 +679,106 @@ Los ejemplos funcionales están en el directorio `examples/` de nivel superior d
 </TabItem>
 <TabItem value="python" label="Python">
 
-Los ejemplos de Python están en [`examples/selenium-py/`](https://github.com/webdriverio/devtools/tree/main/examples/selenium-py). Instala el adaptador y compila el workspace una vez (`pnpm install && pnpm build`, para que exista el backend) y luego ejecuta desde la raíz del repositorio. Las demos ejecutan `python3` directamente, así que el adaptador debe estar instalado en ese intérprete: `python3 -m venv .venv && source .venv/bin/activate && pip install -e packages/selenium-devtools-py`.
+Los ejemplos de Python están en [`examples/selenium-py/`](https://github.com/webdriverio/devtools/tree/main/examples/selenium-py). Instala el adaptador y construye el workspace una vez (`pnpm install && pnpm build`, para que exista el backend), y luego ejecuta desde la raíz del repositorio. Las demos ejecutan `python3` directamente, así que el adaptador debe estar instalado en ese intérprete: `python3 -m venv .venv && source .venv/bin/activate && pip install -e packages/selenium-devtools-py`.
 
 | Ejemplo | Qué muestra | Comando |
 |---|---|---|
-| `scripts/web_form.py` | La configuración de tres líneas para un script simple | `pnpm demo:python` |
-| `scripts/login.py` | Un script más largo: navegación, rellenado de formularios, aserciones | `pnpm demo:python:login` |
-| `mobile/android/`, `mobile/ios/` | Appium: la app Reloj de Android, o los Ajustes de iOS con `DEVTOOLS_MOBILE_PLATFORM=ios` (primero `pip install -r examples/selenium-py/requirements-mobile.txt`) | `pnpm demo:python:mobile` |
-| `pytest/` | pytest con una clase y una prueba a nivel de módulo, más un `pytest.ini` que fija el modo trace, la granularidad y la retención; cada ajuste está comentado con lo que hace | `pnpm demo:python:pytest` |
+| `scripts/web_form.py` | La configuración de tres líneas en un script simple | `pnpm demo:python` |
+| `scripts/login.py` | Un script más largo: navegación, relleno de formularios, aserciones | `pnpm demo:python:login` |
+| `mobile/android/`, `mobile/ios/` | Appium: la app Reloj de Android, o Ajustes de iOS con `DEVTOOLS_MOBILE_PLATFORM=ios` (primero `pip install -r examples/selenium-py/requirements-mobile.txt`) | `pnpm demo:python:mobile` |
+| `pytest/` | pytest con una clase y una prueba a nivel de módulo, más un `pytest.ini` que fija `devtools = true` y comenta cada otro ajuste con lo que hace. Se ejecuta en vivo; `DEVTOOLS_MODE=trace` lo cambia a un archivo por prueba fallida mediante el propio `conftest.py` del ejemplo (el adaptador en sí no lee `DEVTOOLS_MODE`) | `pnpm demo:python:pytest` |
 
 </TabItem>
 </Tabs>
 
 ## Funcionalidades
 
-El adaptador de Selenium ofrece la misma experiencia de UI de DevTools que WebdriverIO, en ambos lenguajes. Cada funcionalidad de abajo se captura automáticamente sin configuración específica: basta con el `DevTools.configure({})` base en Node.js, o `pytest --devtools` en Python. La consola y la red se transmiten a través de los handlers BiDi de Selenium, con un recolector inyectado como alternativa en Node.js. Los enlaces llevan a la referencia completa de cada funcionalidad.
+El adaptador de Selenium ofrece la misma experiencia de UI de DevTools que WebdriverIO, en ambos lenguajes. Cada funcionalidad de abajo se captura automáticamente sin configuración específica: basta con `DevTools.configure({})` en JavaScript, o `pytest --devtools` en Python. La consola y la red se transmiten mediante los handlers BiDi de Selenium, con un colector inyectado como alternativa en JavaScript. Los enlaces llevan a la referencia completa de cada funcionalidad.
 
-- **[Interactive Test Rerunning & Visualization](/docs/devtools/wdio/interactive-test-rerunning)** - Vistas previas del navegador en vivo, capturas de pantalla por comando y reejecución de pruebas/suites con un clic
-- **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** - Toma una instantánea de una prueba fallida, vuelve a ejecutarla y compara ambas ejecuciones lado a lado
-- **[Multi-Framework Support](/docs/devtools/wdio/multi-framework-support)** - Detecta automáticamente Mocha, Jest, Cucumber o un script simple en Node.js; pytest o un script simple en Python
-- **[Console Logs](/docs/devtools/wdio/console-logs)** - Captura e inspecciona la salida de la consola del navegador
-- **[Network Logs](/docs/devtools/wdio/network-logs)** - Supervisa las llamadas a la API y la actividad de red
-- **[Metadata](/docs/devtools/wdio/metadata)** - Capabilities de la sesión, entorno y tiempos por sesión de navegador
-- **[TestLens](/docs/devtools/wdio/testlens)** - Salta desde cualquier comando a la línea de código que lo originó
-- **[Session Screencast](/docs/devtools/wdio/screencast)** - Grabación de vídeo automática de las sesiones del navegador
-- **Tiempos de navegación** - Después de cada comando de navegación, los tiempos de carga / DOM listo / respuesta, el número de recursos, las cookies y la información del documento se adjuntan a la fila de ese comando
-- **[Trace Mode](/docs/devtools/wdio/trace-mode)** - Captura headless que genera un `trace.zip` portable (sin ventana de UI), en ambos lenguajes, con división por prueba y retención en ambos (`traceGranularity` / `tracePolicy` en Node.js; `--devtools-trace-granularity` / `--devtools-trace-policy` en Python). El `screenshot` / `video` por prueba y el adjunto en línea a Allure siguen siendo exclusivos de Node.js; consulta [Modo trace](#trace-mode)
+- **[Reejecución interactiva de pruebas y visualización](/docs/devtools/wdio/interactive-test-rerunning)** - Vistas previas del navegador en vivo, capturas de pantalla por comando y reejecución de pruebas/suites con un clic
+- **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** - Toma una instantánea de una prueba fallida, vuelve a ejecutarla y compara las dos ejecuciones lado a lado
+- **[Soporte multi-framework](/docs/devtools/wdio/multi-framework-support)** - Detecta automáticamente Mocha, Jest, Cucumber o un script simple en JavaScript; pytest o un script simple en Python
+- **[Logs de consola](/docs/devtools/wdio/console-logs)** - Captura e inspecciona la salida de la consola del navegador
+- **[Logs de red](/docs/devtools/wdio/network-logs)** - Monitoriza las llamadas a APIs y la actividad de red
+- **[Metadatos](/docs/devtools/wdio/metadata)** - Capacidades de la sesión, entorno y tiempos por sesión de navegador
+- **[TestLens](/docs/devtools/wdio/testlens)** - Salta desde cualquier comando a la línea de código que lo desencadenó
+- **[Screencast de la sesión](/docs/devtools/wdio/screencast)** - Grabación automática de vídeo de las sesiones del navegador
+- **Tiempos de navegación** - Después de cada comando de navegación, los tiempos de carga / DOM listo / respuesta, el número de recursos, las cookies y la información del documento se adjuntan a la fila de ese comando. El resumen de la fila muestra el tiempo de carga en milisegundos con dos decimales, como `246.40 ms`; los tiempos con precisión completa se mantienen en los datos de rendimiento de la fila
+- **[Modo de traza](/docs/devtools/wdio/trace-mode)** - Captura headless que produce un `trace.zip` portable (sin ventana de UI), en ambos lenguajes, con división por prueba y retención en ambos (`traceGranularity` / `tracePolicy` en JavaScript; `--devtools-trace-granularity` / `--devtools-trace-policy` en Python). Los `screenshot` / `video` por prueba y el adjunto en línea a Allure siguen siendo solo de JavaScript; consulta [Modo de traza](#trace-mode)
 
-En Node.js, el screencast es la única funcionalidad con opciones propias (consulta [Opciones de configuración](#configuration-options)):
+En JavaScript, el screencast es la única funcionalidad con opciones propias (consulta [Opciones de configuración](#configuration-options)):
 
 ```js
 DevTools.configure({ screencast: { enabled: true, quality: 70, maxWidth: 1280, maxHeight: 720 } })
 ```
 
-En Python, la propia salida de la ejecución también llega a la pestaña Console: los registros de `logging` de Python (los de selenium y los del adaptador) y la salida `print()` de la prueba, que se duplica para que tu terminal la siga mostrando.
+En Python, la salida propia de la ejecución también llega a la pestaña Console: los registros de `logging` de Python (los de selenium y los del adaptador) y la salida `print()` de la prueba, que se duplica para que tu terminal la siga mostrando.
 
-En Python el screencast no necesita configuración: Chrome transmite fotogramas por CDP, otros navegadores recurren a una captura de pantalla por comando, y codificar el `.webm` requiere `ffmpeg` en el `PATH`. En modo trace, esos mismos fotogramas se convierten en el filmstrip denso del archivo en lugar de un `.webm`, así que no se codifica nada y no se necesita `ffmpeg`.
+En Python el screencast no necesita configuración: Chrome transmite fotogramas por CDP, los demás navegadores recurren a la captura de pantalla de cada comando, y codificar el `.webm` requiere `ffmpeg` en el `PATH`. En modo de traza, esos mismos fotogramas se convierten en la tira de fotogramas densa del archivo en lugar de un `.webm`, así que no se codifica nada y no se necesita `ffmpeg`; sin un flujo enviado por el navegador, esa tira se construye a partir de las capturas de pantalla de los comandos capturados más los sondeos de espera y las lecturas, como máximo cada 200 ms (consulta [Modo de traza](#trace-mode)).
 
 ## Cómo funciona
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
-El plugin modifica los prototipos `Builder`, `WebDriver` y `WebElement` de `selenium-webdriver` en el momento de la importación:
+El plugin parchea los prototipos `Builder`, `WebDriver` y `WebElement` de `selenium-webdriver` en el momento del import:
 
-- **`Builder.build()`** - tras la construcción, el driver se registra con el capturador de sesión y el backend de DevTools se inicia en un proceso hijo independiente.
+- **`Builder.build()`** - tras la construcción, el driver se registra en el capturador de sesión y el backend de DevTools se inicia en un proceso hijo desvinculado.
 - **Cada método público de `WebDriver` / `WebElement`** - se envuelve con captura de comandos (argumentos + resultado + captura de pantalla + origen de la llamada).
-- **`WebDriver.quit()`** - un hook de limpieza con await vacía la codificación del screencast, el búfer del WebSocket y los metadatos finales antes de que se ejecute el quit original.
+- **`WebDriver.quit()`** - un hook de limpieza esperado vacía la codificación del screencast, el buffer del WebSocket y los metadatos finales antes de que se ejecute el quit original.
 
-Cuando BiDi está disponible (Chrome ≥114), los logs de consola, las excepciones de JavaScript y los eventos de red se transmiten directamente a través de los handlers BiDi de Selenium. En caso contrario, el plugin recurre a un script recolector inyectado en el navegador, de modo que una sesión de Safari o Appium sigue listando todas las peticiones, a partir de dos fuentes propias de la página. Una llamada `fetch` / `XMLHttpRequest` pasa por la modificación del recolector y lleva su método, cabeceras, estado y cuerpo. Cualquier otra carga (el documento, scripts, estilos, imágenes, fuentes) proviene del búfer de Resource Timing de la página con sus tiempos y tamaño, pero sin cabeceras ni cuerpo, y en Safari sin estado; la pestaña Network lo indica en cada una de esas filas.
+Cuando BiDi está disponible (Chrome ≥114), los logs de consola, las excepciones de JavaScript y los eventos de red se transmiten directamente mediante los handlers BiDi de Selenium. En caso contrario, el plugin recurre a un script colector inyectado en el navegador, de modo que una sesión de Safari o Appium sigue listando todas las solicitudes, a partir de dos fuentes propias de la página. Una llamada `fetch` / `XMLHttpRequest` pasa por el parche del colector e incluye su método, cabeceras, estado y cuerpo. Cualquier otra carga (el documento, scripts, estilos, imágenes, fuentes) procede del buffer de Resource Timing de la página con su tiempo y tamaño, pero sin cabeceras ni cuerpo, y en Safari sin estado; la pestaña Network lo indica en cada una de esas filas.
 
-Un `driver.wait()` aparece como el único comando que hizo la prueba, no como una fila por cada sondeo.
+Un `driver.wait()` es una única fila con el nombre de lo que esperaba, con los comandos que emitió su condición anidados debajo en lugar de una fila por sondeo; consulta [Esperas](/docs/devtools/wdio/trace-mode#waits).
 
-El recolector del lado de la página se registra al inicio del documento mediante BiDi (`script.addPreloadScript`), de modo que cada página se instrumenta antes de que se ejecute cualquiera de sus propios scripts; sin BiDi, recurre a inyectar un `<script>` después de cada navegación. Registra el **flujo de mutaciones del DOM** de la página y una instantánea de elementos / accesibilidad por comando, de modo que un trace contiene lo suficiente para reconstruir el DOM en vivo en cada paso (mapeo por navegación); esto es lo que impulsa el viaje en el tiempo del DOM y la pestaña A11y del reproductor, en lugar de una reproducción basada solo en capturas de pantalla.
+El colector del lado de la página se registra al inicio del documento mediante BiDi (`script.addPreloadScript`), de modo que cada página se instrumenta antes de que se ejecute cualquiera de sus propios scripts; sin BiDi, recurre a inyectar un `<script>` después de cada navegación. Registra el **flujo de mutaciones del DOM** de la página y una instantánea de elementos / accesibilidad por comando, de modo que una traza contiene lo suficiente para reconstruir el DOM en vivo en cada paso (mapeo por navegación): esto es lo que impulsa el viaje en el tiempo del DOM y la pestaña A11y del reproductor, en lugar de una reproducción solo con capturas de pantalla.
 
 </TabItem>
 <TabItem value="python" label="Python">
 
-No hay prototipos que modificar, así que el adaptador de Python envuelve un único método:
+No hay prototipos que parchear, así que el adaptador de Python envuelve el único método por el que pasan todos los comandos, más el bucle de espera de selenium:
 
-- **`WebDriver.execute()`** - el único punto por el que pasan todos los comandos. Los métodos de los elementos también delegan en él (`self._parent.execute`), así que `click`, `send_keys` y `text` se capturan con el mismo envoltorio sin tocar las clases de los elementos.
-- **Configuración de la sesión** - en el primer comando real se registra el driver, se envían los metadatos y se preparan BiDi, el recolector y el screencast.
-- **`quit()`** - se intercepta antes de que se destruya la sesión, de modo que el screencast se codifica y los fotogramas finales se vacían mientras el driver aún existe.
+- **`WebDriver.execute()`** - el único punto por el que pasan todos los comandos. Los métodos de elemento también delegan en él (`self._parent.execute`), así que `click`, `send_keys` y `text` se capturan con el mismo envoltorio sin tocar las clases de elemento.
+- **`WebDriverWait.until()` / `until_not()`** - una espera es un bucle del lado del cliente que `execute` solo ve como sus sondeos, así que también se parchea: se convierte en una única fila con el nombre de lo que esperaba, con los comandos que emitió su condición anidados debajo, y una espera agotada es una fila fallida que incluye el `TimeoutException`. Consulta [Esperas](/docs/devtools/wdio/trace-mode#waits).
+- **Inicialización de la sesión** - en el primer comando real se registra el driver, se envían los metadatos y se preparan BiDi, el colector y el screencast.
+- **`quit()`** - se intercepta antes de que se desmonte la sesión, de modo que el screencast se codifica y los fotogramas finales se vacían mientras el driver aún existe.
 
-La consola, las excepciones de JavaScript y la red se transmiten a través de la capa BiDi de selenium (4.44+), que el adaptador activa por ti inyectando la capability `webSocketUrl` en la petición `newSession`. Cuando el driver no expone BiDi en absoluto (Safari y todas las sesiones que sirve Appium), el recolector inyectado en la página rellena la pestaña Network, a partir de dos fuentes propias de la página. Una llamada `fetch` / `XMLHttpRequest` pasa por su modificación y lleva método, cabeceras, estado y cuerpo. Cualquier otra carga proviene del búfer de Resource Timing del documento con sus tiempos y tamaño, pero sin cabeceras ni cuerpo, y en Safari sin estado.
+La consola, las excepciones de JavaScript y la red se transmiten por la capa BiDi de selenium (4.44+), que el adaptador activa por ti inyectando la capacidad `webSocketUrl` en la solicitud `newSession`. Donde el driver no expone BiDi en absoluto (Safari, y todas las sesiones que sirve Appium), el colector inyectado en la página rellena la pestaña Network en su lugar, a partir de dos fuentes propias de la página. Una llamada `fetch` / `XMLHttpRequest` pasa por su parche e incluye método, cabeceras, estado y cuerpo. Cualquier otra carga procede del buffer de Resource Timing del documento con su tiempo y tamaño, pero sin cabeceras ni cuerpo, y en Safari sin estado.
 
-El **flujo de mutaciones del DOM** proviene del mismo recolector del lado del navegador que en Node.js, registrado al inicio del documento mediante BiDi para que una página se instrumente antes de que se ejecute cualquiera de sus propios scripts. Con BiDi desactivado (`DEVTOOLS_BIDI=0`), el recolector se inyecta en cada documento con un `<script>`. En Chrome, el navegador envía el screencast a través de un websocket CDP propio, separado del canal de comandos de la sesión, lo que hace seguro un flujo real de fotogramas cuando una sesión de Selenium no es thread-safe.
+El **flujo de mutaciones del DOM** procede del mismo colector del lado del navegador que en JavaScript, registrado al inicio del documento mediante BiDi para que una página se instrumente antes de que se ejecute cualquiera de sus propios scripts. Con BiDi desactivado (`DEVTOOLS_BIDI=0`), el colector se inyecta por documento con un `<script>`. En Chrome, el navegador envía el screencast por un websocket CDP propio, separado del canal de comandos de la sesión, lo que hace seguro un flujo real de fotogramas cuando una sesión de Selenium no es thread-safe.
 
 </TabItem>
 </Tabs>
 
 ## Móvil (Appium)
 
-Las sesiones de Appium se capturan en modo en vivo y en modo trace, en ambos lenguajes. Una sesión de navegador móvil se captura igual que una de escritorio; una app nativa obtiene comandos, capturas de pantalla y datos de elementos a partir del árbol XML de la plataforma, sin DOM. Este adaptador decide a partir de las capabilities iniciales, así que la parte webview de una app híbrida se captura como si siguiera siendo nativa (solo el servicio de WebdriverIO sigue los cambios de contexto).
+Las sesiones de Appium se capturan en modo en vivo y de traza, en ambos lenguajes. Una sesión de navegador móvil se captura como una de escritorio; una app nativa obtiene comandos, capturas de pantalla y datos de elementos del árbol XML de la plataforma, sin DOM: en modo de traza, la lista de elementos y el árbol de accesibilidad de cada acción se construyen a partir del código fuente de la app, leído junto a su captura de pantalla, lo que en iOS supone la mayor parte del coste de la captura. El adaptador de Python envía el código fuente de la página al backend del panel, que los construye cuando escribe la traza. Este adaptador decide a partir de las capacidades de inicio, así que la parte webview de una app híbrida se captura como si siguiera siendo nativa (solo el servicio de WebdriverIO sigue los cambios de contexto).
 
-Pruébalo con `pnpm demo:selenium:mobile` (Node.js) o `pnpm demo:python:mobile` (Python), ejecutado desde la raíz de una copia compilada del repositorio de devtools (pasos de configuración en [Ejecutar un ejemplo](/docs/devtools/mobile#running-an-example)). `DEVTOOLS_MOBILE_PLATFORM=ios` ejecuta el spec de iOS, y `DEVTOOLS_MOBILE=web` controla el propio navegador del dispositivo. Los requisitos previos están en [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md); consulta la [página de Mobile Testing](/docs/devtools/mobile) para la referencia móvil completa. La red de una app nativa se captura cuando la sesión establece `appium:intercept: true` y Appium ejecuta el plugin appium-interceptor; consulta [Red de apps nativas](/docs/devtools/mobile#native-app-network).
+Pruébalo con `pnpm demo:selenium:mobile` (JavaScript) o `pnpm demo:python:mobile` (Python), ejecutado desde la raíz de una copia construida del repositorio de devtools (pasos de configuración en [Ejecutar un ejemplo](/docs/devtools/mobile#running-an-example)). `DEVTOOLS_MOBILE_PLATFORM=ios` ejecuta el spec de iOS, y `DEVTOOLS_MOBILE=web` controla el navegador propio del dispositivo. Los requisitos previos están en [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md); consulta la [página de Pruebas móviles](/docs/devtools/mobile) para la referencia móvil completa. La red de una app nativa se captura cuando la sesión configura `appium:intercept: true` y Appium ejecuta el plugin appium-interceptor; consulta [Red de apps nativas](/docs/devtools/mobile#native-app-network).
 
 ## Limitaciones
 
 <Tabs groupId="devtools-language">
-<TabItem value="node" label="Node.js" default>
+<TabItem value="node" label="JavaScript" default>
 
 | Limitación | Detalle |
 |-----------|--------|
-| Rerun de pasos individuales en Cucumber | El filtro `--name` de Cucumber apunta a escenarios, no a pasos Gherkin individuales. El rerun por paso del panel está deshabilitado con Cucumber. |
-| Salvedad del modo headless | `headless: true` inyecta `--headless=old`; `--headless=new` produce fotogramas CDP totalmente negros en el screencast. |
-| Viewport inicial | El iframe de instantánea del panel usa 1280×800 hasta que se completa la primera navegación y el recolector del lado del navegador informa del viewport real. |
-| Workers en paralelo | Cada proceso worker de Jest/Vitest carga el plugin y se reporta como una ejecución separada, así que el panel solo conserva el estado del último worker. Ejecuta en serie (`--runInBand`) para tener una única ejecución en el panel. |
-| Safari en modo en vivo | Safari solo entrega la entrada sintetizada a su ventana en primer plano y aun así informa de éxito, así que la entrada emitida mientras otra ventana está delante no llega a ninguna parte. En Safari, el plugin abre el panel detrás del navegador y trae al frente la ventana de la sesión antes de cada clic en un elemento, entrada de teclado, clear o submit. El modo trace no abre ninguna ventana y no se ve afectado. |
+| Reejecución de pasos individuales en Cucumber | El filtro `--name` de Cucumber apunta a escenarios, no a pasos individuales de Gherkin. La reejecución por paso del panel está deshabilitada con Cucumber. |
+| Advertencia sobre el modo headless | `headless: true` inyecta `--headless=old`; `--headless=new` produce fotogramas CDP totalmente negros en el screencast. |
+| Viewport inicial | El iframe de instantáneas del panel usa 1280×800 hasta que se completa la primera navegación y el colector del lado del navegador informa del viewport real. |
+| Workers en paralelo | Los procesos worker de Jest/Vitest cargan cada uno el plugin e informan como una ejecución separada, así que el panel conserva solo el estado del último worker. Ejecuta en serie (`--runInBand`) para tener una única ejecución en el panel. |
+| Safari en modo en vivo | Safari entrega la entrada sintetizada solo a su ventana en primer plano y aun así informa de éxito, de modo que la entrada emitida mientras otra ventana está delante no llega a ningún sitio. En Safari, el plugin abre el panel detrás del navegador y trae al frente la ventana propia de la sesión antes de cada clic en un elemento, entrada de teclas, limpieza o envío. El modo de traza no abre ninguna ventana y no se ve afectado. |
 
 </TabItem>
 <TabItem value="python" label="Python">
 
 | Limitación | Detalle |
 |-----------|--------|
-| Sin captura de pantalla, vídeo ni adjunto de Allure por prueba | Se admiten **archivos de trace** por prueba (`--devtools-trace-granularity test`), pero las opciones `screenshot` y `video` por prueba del adaptador de Node.js y su adjunto en línea con `allure-js-commons` no tienen equivalente en Python: los archivos son los artefactos. |
-| La retención basada en reintentos se degrada | `retain-on-first-failure`, `on-first-retry`, `on-all-retries` y `retain-on-failure-and-retries` se aceptan, pero se comportan exactamente igual que `retain-on-failure`: nada de lo que se envía lleva un número de intento, así que una prueba reintentada sobrescribe su propio resultado anterior. El backend registra la degradación. |
-| Node es necesario en todos los modos | El backend es una aplicación de Node —sirve el recolector de la página, transporta el flujo de eventos y construye el archivo de trace—, así que Node.js 22.19 o posterior debe estar presente incluso en modo trace, donde no se abre ninguna ventana. El adaptador lo encuentra o lo lanza por ti. |
-| Las opciones del navegador son tuyas | No hay opción `headless`; configura Chrome mediante el propio objeto `Options` de selenium como harías normalmente. |
-| El vídeo en modo en vivo necesita ffmpeg | Sin `ffmpeg` en el `PATH`, la codificación del `.webm` se omite con una advertencia en lugar de un error. El modo trace no codifica ninguno —sus fotogramas van al filmstrip—, así que nunca necesita ffmpeg. |
+| Sin captura de pantalla, vídeo ni adjunto de Allure por prueba | Se admiten **archivos de traza** por prueba (`--devtools-trace-granularity test`), pero las opciones `screenshot` y `video` por prueba del adaptador de JavaScript y su adjunto en línea de `allure-js-commons` no tienen equivalente en Python: los archivos son los artefactos. |
+| La retención con reintentos se degrada | `retain-on-first-failure`, `on-first-retry`, `on-all-retries` y `retain-on-failure-and-retries` se aceptan pero se comportan exactamente igual que `retain-on-failure`: nada de lo que se envía incluye un número de intento, así que una prueba reintentada sobrescribe su propio resultado anterior. El backend registra la degradación. |
+| Node es necesario en todos los modos | El backend es una aplicación de Node (sirve el colector de página, transporta el flujo de eventos y construye el archivo de traza), así que Node.js 22.23.4+, 24.22.1+ o 26.12.1+ debe estar presente incluso en modo de traza, donde no se abre ninguna ventana. El adaptador lo encuentra o lo inicia por ti. |
+| Las opciones del navegador son cosa tuya | No hay opción `headless`; configura Chrome mediante el propio objeto `Options` de selenium como harías normalmente. |
+| El vídeo en modo en vivo necesita ffmpeg | Sin `ffmpeg` en el `PATH`, la codificación del `.webm` se omite con una advertencia en lugar de un error. El modo de traza no codifica nada (sus fotogramas van a la tira de fotogramas), así que nunca necesita ffmpeg. |
 
 </TabItem>
 </Tabs>

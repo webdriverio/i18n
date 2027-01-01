@@ -1,53 +1,53 @@
 ---
 id: sponsor
 title: كن راعيًا لـ WebdriverIO
-description: "ادعم WebdriverIO ماليًا كشركة أو كفرد عبر GitHub Sponsors أو Tidelift أو OpenCollective، واطّلع على مزايا مستويات الرعاية."
+description: "ادعم WebdriverIO ماليًا كشركة أو كفرد من خلال GitHub Sponsors أو Tidelift أو OpenCollective، واطّلع على مزايا مستويات الرعاية."
 ---
 
-WebdriverIO هو مشروع مفتوح المصدر مرخّص بموجب رخصة MIT، ومتاح للاستخدام مجانًا. إن استدامة هذا النظام البيئي الواسع، إلى جانب تطوير الميزات المبتكرة، أمر ممكن بفضل الدعم المالي السخي من رعاتنا، الذين يساهمون بشكل كبير في صيانة المشروع ونموه المستمر.
+WebdriverIO، وهو مشروع مفتوح المصدر مرخّص بموجب رخصة MIT، متاح للاستخدام مجانًا. إن استدامة هذا النظام البيئي الواسع، إلى جانب تطوير الميزات المبتكرة، أمر ممكن بفضل الدعم المالي السخي من رعاتنا، الذين يساهمون بشكل كبير في صيانة المشروع ونموه المستمر.
 
 ## كيفية الرعاية​
-يمكن تقديم الرعاية عبر [GitHub Sponsors](https://github.com/sponsors/webdriverio) أو [Tidelift](enterprise) أو [OpenCollective](https://opencollective.com/webdriverio). يمكن الحصول على الفواتير من خلال نظام الدفع الخاص بـ GitHub. نقبل كلًا من الرعايات الشهرية المتكررة والتبرعات لمرة واحدة. يحق للرعايات المتكررة وضع الشعارات كما هو محدد في مستويات الرعاية.
+يمكن تقديم الرعاية عبر [GitHub Sponsors](https://github.com/sponsors/webdriverio) أو [Tidelift](enterprise) أو [OpenCollective](https://opencollective.com/webdriverio). يمكن الحصول على الفواتير عبر نظام الدفع الخاص بـ GitHub. نقبل كلًا من الرعايات الشهرية المتكررة والتبرعات لمرة واحدة. تحق للرعايات المتكررة مواضع عرض الشعار كما هو محدد في مستويات الرعاية.
 
-إذا كانت لديك أسئلة بخصوص المستويات أو تفاصيل الدفع أو بيانات ظهور الرعاة، يرجى التواصل عبر [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
+إذا كانت لديك أسئلة بخصوص المستويات أو ترتيبات الدفع أو بيانات ظهور الرعاة، يرجى التواصل عبر [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
-يمكنك أيضًا زيارة [متجر الهدايا التذكارية](https://shop.webdriver.io/) الخاص بـ WebdriverIO حيث ستعود جميع الأرباح من المشتريات إلى تطوير المشروع.
+يمكنك أيضًا زيارة [متجر الهدايا التذكارية](https://shop.webdriver.io/) الخاص بـ WebdriverIO حيث تعود جميع الأرباح من المشتريات إلى تطوير المشروع.
 
 ## رعاية WebdriverIO كشركة​
-تمنحك رعاية WebdriverIO ظهورًا كبيرًا من خلال موقعنا الإلكتروني (أكثر من 60 ألف مشاهدة صفحة شهريًا) وملفات README الخاصة بمشاريعنا على GitHub. بالإضافة إلى ذلك، فإن دعم البرمجيات مفتوحة المصدر يحسّن سمعة علامتك التجارية، وهي أصل مهم لأي شركة تتعامل مع المطورين.
+تمنحك رعاية WebdriverIO ظهورًا كبيرًا من خلال موقعنا الإلكتروني (أكثر من 60 ألف مشاهدة للصفحات شهريًا) وملفات README الخاصة بمشاريعنا على GitHub. بالإضافة إلى ذلك، فإن دعم البرمجيات مفتوحة المصدر يحسّن سمعة علامتك التجارية، وهي أصل مهم لأي شركة تتعامل مع المطورين.
 
-إذا كنت تستخدم WebdriverIO لاختبار منتج يدرّ أرباحًا، فمن المنطقي تجاريًا أن ترعى تطوير WebdriverIO: فهذا يضمن بقاء المشروع الذي يعتمد عليه منتجك سليمًا ومُصانًا بنشاط. كما أن الظهور والصورة الإيجابية للعلامة التجارية في مجتمع WebdriverIO يسهّلان جذب وتوظيف المطورين ومهندسي ضمان الجودة ذوي الخبرة في WebdriverIO.
+إذا كنت تستخدم WebdriverIO لاختبار منتج يدرّ أرباحًا، فمن المنطقي من الناحية التجارية رعاية تطوير WebdriverIO: فهذا يضمن بقاء المشروع الذي يعتمد عليه منتجك في حالة جيدة وتتم صيانته بنشاط. كما أن الظهور والصورة الإيجابية للعلامة التجارية في مجتمع WebdriverIO يسهّلان جذب وتوظيف المطورين ومهندسي ضمان الجودة ذوي الخبرة في WebdriverIO.
 
-__ملاحظة:__ لا نقبل التبرعات من مواقع القمار، أو خدمات كتابة الأبحاث، أو الجماعات السياسية، أو جماعات الكراهية، أو مواقع الترفيه للبالغين، أو أي منظمة أخرى لا نعتقد أنها تساهم في خير المشروع. نحن لا نقدّم إعلانات، بل نحن مشروع مفتوح المصدر يبحث عن دعم مالي من مستخدميه.
+__ملاحظة:__ لا نقبل التبرعات من مواقع القمار، أو خدمات كتابة الأبحاث، أو الجماعات السياسية، أو جماعات الكراهية، أو مواقع الترفيه للبالغين، أو أي منظمة أخرى لا نعتقد أنها تساهم في مصلحة المشروع. نحن لا نقدم خدمات إعلانية، بل نحن مشروع مفتوح المصدر يبحث عن دعم مالي من مستخدميه.
 
 ## رعاية WebdriverIO كفرد​
-إذا كنت مستخدمًا فرديًا واستمتعت بالإنتاجية التي يوفرها استخدام WebdriverIO، ففكّر في التبرع كعربون تقدير - كأن تشتري لنا القهوة من حين لآخر. يقبل العديد من أعضاء فريقنا الرعايات والتبرعات عبر GitHub Sponsors.
+إذا كنت مستخدمًا فرديًا واستمتعت بالإنتاجية التي يوفرها استخدام WebdriverIO، ففكّر في التبرع كعلامة تقدير - كأن تشتري لنا القهوة من حين لآخر. يقبل العديد من أعضاء فريقنا الرعايات والتبرعات عبر GitHub Sponsors.
 
-يمكنك أيضًا محاولة إقناع صاحب العمل الذي تعمل لديه برعاية WebdriverIO كشركة. قد لا يكون ذلك سهلًا، لكن رعايات الشركات عادةً ما يكون لها تأثير أكبر بكثير على استدامة المشاريع مفتوحة المصدر مقارنةً بالتبرعات الفردية، لذا ستساعدنا كثيرًا إذا نجحت في ذلك.
+يمكنك أيضًا محاولة إقناع صاحب العمل الذي تعمل لديه برعاية WebdriverIO كشركة. قد لا يكون ذلك سهلًا، لكن رعايات الشركات عادةً ما يكون لها تأثير أكبر بكثير على استدامة المشاريع مفتوحة المصدر مقارنة بالتبرعات الفردية، لذا ستساعدنا أكثر بكثير إذا نجحت في ذلك.
 
 ## مزايا المستويات​
 
 - __<TierIcon tier="premium" /> المستوى المميز (1000 دولار أمريكي شهريًا أو أكثر):__
-  - يقتصر على راعيَين اثنين على مستوى العالم
-  - وضع حصري للشعار في الجزء العلوي المرئي من الصفحة الرئيسية لموقع webdriver.io (حوالي 2.8 ألف زائر فريد يوميًا).
-  - الوضع الأبرز للشعار في جميع المواقع الخاصة بالمستويات الأدنى.
-  - حصرية مضمونة لمدة عام واحد على الأقل، لا يمكن خلالها لأي جهة أخرى "المزايدة" عليهم أو استبدالهم، مما يضمن فترة ثابتة من الشراكة والظهور.
+  - يقتصر على راعيين اثنين على مستوى العالم
+  - موضع حصري للشعار في الجزء العلوي الظاهر من الصفحة الرئيسية لموقع webdriver.io (حوالي 2.8 ألف زائر فريد يوميًا).
+  - الموضع الأبرز للشعار في جميع المواقع الخاصة بالمستويات الأدنى.
+  - حصرية مضمونة لمدة لا تقل عن سنة واحدة، لا يمكن خلالها لأي جهة أخرى "المزايدة" عليهم أو استبدالهم، مما يضمن فترة ثابتة من الشراكة والظهور.
 - __<TierIcon tier="gold" /> المستوى الذهبي (500 دولار أمريكي شهريًا):__
-  - وضع شعار كبير على الصفحة الرئيسية لموقع [webdriver.io](https://webdriver.io/)
-  - وضع شعار كبير في ملفي [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) و[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) في مستودع [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
+  - موضع كبير للشعار في الصفحة الرئيسية لموقع [webdriver.io](https://webdriver.io/)
+  - موضع كبير للشعار في ملفي [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) و[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) في مستودع [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 - __<TierIcon tier="silver" /> المستوى الفضي (250 دولارًا أمريكيًا شهريًا):__
-  - وضع شعار متوسط الحجم في صفحة الرعاة هذه
-  - وضع شعار متوسط الحجم في ملفي [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) و[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) في مستودع [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
+  - موضع متوسط للشعار في صفحة الرعاة هذه
+  - موضع متوسط للشعار في ملفي [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) و[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) في مستودع [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 - __<TierIcon tier="bronze" /> المستوى البرونزي (100 دولار أمريكي شهريًا):__
   - سيتم وضع اسمك أو شعار شركتك (بحجم صغير) في ملفات [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio) و[`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) و[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
 - __<TierIcon tier="backer" /> داعم سخي (50 دولارًا أمريكيًا شهريًا):__
-  - سيُدرج اسمك ضمن قسم "Generous Backers" في ملفات [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio) و[`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) و[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
+  - سيتم إدراج اسمك ضمن قسم "Generous Backers" في ملفات [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio) و[`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) و[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
 - __<TierIcon tier="individual" /> داعم فردي (5 دولارات أمريكية شهريًا):__
   - إدراج الاسم في ملف [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) في مستودع [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 
 ## الرعاة الحاليون
 
-### المستوى المميز <TierIcon tier="premium" /> {#premium}
+### المميز <TierIcon tier="premium" /> {#premium}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/browserstack_black.svg"
@@ -70,7 +70,7 @@ __ملاحظة:__ لا نقبل التبرعات من مواقع القمار، 
 <br />
 <br />
 
-### المستوى الذهبي <TierIcon tier="gold" /> {#gold}
+### الذهبي <TierIcon tier="gold" /> {#gold}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/testmu_ai_black.svg"
@@ -85,7 +85,7 @@ __ملاحظة:__ لا نقبل التبرعات من مواقع القمار، 
 
 <br />
 
-### المستوى الفضي <TierIcon tier="silver" /> {#silver}
+### الفضي <TierIcon tier="silver" /> {#silver}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/testingbot.svg"
@@ -109,7 +109,7 @@ __ملاحظة:__ لا نقبل التبرعات من مواقع القمار، 
 
 <br />
 
-### المستوى البرونزي <TierIcon tier="bronze" /> {#bronze}
+### البرونزي <TierIcon tier="bronze" /> {#bronze}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/eslint_black.svg"
@@ -135,6 +135,15 @@ __ملاحظة:__ لا نقبل التبرعات من مواقع القمار، 
     alt="Rapidproxy"
     target="_blank"
     link="https://www.rapidproxy.io/?ref=webdriverio"
+    width="200"
+/>
+
+<ImageSwitcher
+    lightImageSrc="/img/sponsors/testrelic_black.svg"
+    darkImageSrc="/img/sponsors/testrelic_white.svg"
+    alt="Testrelic AI"
+    target="_blank"
+    link="https://testrelic.ai/"
     width="200"
 />
 

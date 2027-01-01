@@ -1,22 +1,22 @@
 ---
 id: component-testing
 title: Komponententests
-description: "Führen Sie Unit- und Komponententests in echten Browsern mit dem WebdriverIO Browser Runner auf Basis von Vite aus, inklusive Einrichtung, Test-Harness und Debugging."
+description: "Führen Sie Unit- und Komponententests in echten Browsern mit dem auf Vite basierenden WebdriverIO Browser Runner aus, einschließlich Einrichtung, Test-Harness und Debugging."
 ---
 
-Mit dem [Browser Runner](/docs/runner#browser-runner) von WebdriverIO können Sie Tests in einem echten Desktop- oder mobilen Browser ausführen und dabei WebdriverIO und das WebDriver-Protokoll verwenden, um das, was auf der Seite gerendert wird, zu automatisieren und damit zu interagieren. Dieser Ansatz hat [viele Vorteile](/docs/runner#browser-runner) gegenüber anderen Test-Frameworks, die nur Tests gegen [JSDOM](https://www.npmjs.com/package/jsdom) erlauben.
+Mit dem [Browser Runner](/docs/runner#browser-runner) von WebdriverIO können Sie Tests in einem echten Desktop- oder mobilen Browser ausführen und dabei WebdriverIO und das WebDriver-Protokoll nutzen, um das, was auf der Seite gerendert wird, zu automatisieren und damit zu interagieren. Dieser Ansatz hat [viele Vorteile](/docs/runner#browser-runner) gegenüber anderen Test-Frameworks, die nur Tests gegen [JSDOM](https://www.npmjs.com/package/jsdom) ermöglichen.
 
 ## Browser-Unterstützung
 
-Der Browser Runner führt das Test-Bundle im Browser aus. Dieses Bundle läuft in Chrome 90, Edge 90, Firefox 90 und Safari 14.1 sowie in späteren Versionen dieser Browser.
+Der Browser Runner führt das Test-Bundle im Browser aus. Dieses Bundle läuft in Chrome 90, Edge 90, Firefox 90 und Safari 14.1 sowie in neueren Versionen dieser Browser.
 
-End-to-End-Tests laufen in Node.js. Code, der an [`browser.execute`](/docs/api/browser/execute) übergeben wird, läuft hingegen im automatisierten Browser, der älter sein kann als die oben genannten Versionen. Halten Sie diesen Code auf ES2021-Niveau.
+End-to-End-Tests laufen in Node.js. Code, der an [`browser.execute`](/docs/api/browser/execute) übergeben wird, läuft hingegen im automatisierten Browser, der älter sein kann als die oben genannten Versionen. Halten Sie diesen Code auf dem Stand von ES2021.
 
 ## Wie funktioniert es?
 
-Der Browser Runner verwendet [Vite](https://vitejs.dev/), um eine Testseite zu rendern und ein Test-Framework zu initialisieren, das Ihre Tests im Browser ausführt. Derzeit wird nur Mocha unterstützt, aber Jasmine und Cucumber stehen [auf der Roadmap](https://github.com/orgs/webdriverio/projects/1). Dies ermöglicht das Testen jeglicher Art von Komponenten, selbst bei Projekten, die Vite nicht verwenden.
+Der Browser Runner verwendet [Vite](https://vitejs.dev/), um eine Testseite zu rendern und ein Test-Framework zu initialisieren, das Ihre Tests im Browser ausführt. Derzeit wird nur Mocha unterstützt, Jasmine und Cucumber stehen jedoch [auf der Roadmap](https://github.com/orgs/webdriverio/projects/1). Dadurch lassen sich beliebige Arten von Komponenten testen, auch in Projekten, die Vite nicht verwenden.
 
-Der Vite-Server wird vom WebdriverIO-Testrunner gestartet und so konfiguriert, dass Sie alle Reporter und Services wie gewohnt bei normalen E2E-Tests verwenden können. Darüber hinaus initialisiert er eine [`browser`](/docs/api/browser)-Instanz, die Ihnen Zugriff auf einen Teil der [WebdriverIO-API](/docs/api) gibt, um mit beliebigen Elementen auf der Seite zu interagieren. Ähnlich wie bei E2E-Tests können Sie auf diese Instanz über die im globalen Scope verfügbare `browser`-Variable zugreifen oder sie aus `@wdio/globals` importieren, je nachdem, wie [`injectGlobals`](/docs/api/globals) gesetzt ist.
+Der Vite-Server wird vom WebdriverIO-Testrunner gestartet und so konfiguriert, dass Sie alle Reporter und Services wie gewohnt für normale E2E-Tests verwenden können. Außerdem initialisiert er eine [`browser`](/docs/api/browser)-Instanz, mit der Sie auf einen Teil der [WebdriverIO-API](/docs/api) zugreifen können, um mit beliebigen Elementen auf der Seite zu interagieren. Ähnlich wie bei E2E-Tests können Sie auf diese Instanz über die im globalen Scope verfügbare Variable `browser` zugreifen oder sie aus `@wdio/globals` importieren, je nachdem, wie [`injectGlobals`](/docs/api/globals) gesetzt ist.
 
 WebdriverIO bietet integrierte Unterstützung für die folgenden Frameworks:
 
@@ -25,7 +25,7 @@ WebdriverIO bietet integrierte Unterstützung für die folgenden Frameworks:
 
 ## Einrichtung
 
-Um WebdriverIO für Unit- oder Komponententests im Browser einzurichten, initiieren Sie ein neues WebdriverIO-Projekt über:
+Um WebdriverIO für Unit- oder Komponententests im Browser einzurichten, initiieren Sie ein neues WebdriverIO-Projekt mit:
 
 ```bash
 npm init wdio@latest ./
@@ -33,23 +33,25 @@ npm init wdio@latest ./
 yarn create wdio ./
 ```
 
-Sobald der Konfigurationsassistent startet, wählen Sie `browser` für die Ausführung von Unit- und Komponententests und wählen Sie bei Bedarf eines der Presets, andernfalls wählen Sie _"Other"_, wenn Sie nur einfache Unit-Tests ausführen möchten. Sie können auch eine benutzerdefinierte Vite-Konfiguration angeben, wenn Sie Vite bereits in Ihrem Projekt verwenden. Weitere Informationen finden Sie bei allen [Runner-Optionen](/docs/runner#runner-options).
+Fügen Sie bei Yarn 2 oder neuer zuerst `nodeLinker: node-modules` zur Datei `.yarnrc.yml` des Projekts hinzu: Plug'n'Play wird nicht unterstützt.
+
+Sobald der Konfigurationsassistent startet, wählen Sie `browser` für Unit- und Komponententests und wählen Sie bei Bedarf eine der Voreinstellungen, andernfalls _"Other"_, wenn Sie nur einfache Unit-Tests ausführen möchten. Sie können auch eine benutzerdefinierte Vite-Konfiguration angeben, falls Sie Vite bereits in Ihrem Projekt verwenden. Weitere Informationen finden Sie bei allen [Runner-Optionen](/docs/runner#runner-options).
 
 :::info
 
-__Hinweis:__ WebdriverIO führt Browsertests in CI standardmäßig headless aus, z. B. wenn eine `CI`-Umgebungsvariable auf `'1'` oder `'true'` gesetzt ist. Sie können dieses Verhalten manuell über die Option [`headless`](/docs/runner#headless) des Runners konfigurieren.
+__Hinweis:__ WebdriverIO führt Browsertests in CI standardmäßig headless aus, z. B. wenn eine Umgebungsvariable `CI` auf `'1'` oder `'true'` gesetzt ist. Sie können dieses Verhalten manuell über die Option [`headless`](/docs/runner#headless) des Runners konfigurieren.
 
 :::
 
-Am Ende dieses Vorgangs sollten Sie eine `wdio.conf.js` vorfinden, die verschiedene WebdriverIO-Konfigurationen enthält, einschließlich einer `runner`-Eigenschaft, z. B.:
+Am Ende dieses Prozesses sollten Sie eine `wdio.conf.js` vorfinden, die verschiedene WebdriverIO-Konfigurationen enthält, einschließlich einer `runner`-Eigenschaft, z. B.:
 
 ```ts reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164dfe4d6d76b41/wdio.comp.conf.js
 ```
 
-Durch die Definition verschiedener [Capabilities](/docs/configuration#capabilities) können Sie Ihre Tests in verschiedenen Browsern ausführen, bei Bedarf auch parallel.
+Durch die Definition verschiedener [Capabilities](/docs/configuration#capabilities) können Sie Ihre Tests in verschiedenen Browsern ausführen, auf Wunsch auch parallel.
 
-Wenn Sie sich noch unsicher sind, wie alles funktioniert, sehen Sie sich das folgende Tutorial an, wie Sie mit Komponententests in WebdriverIO beginnen:
+Wenn Sie noch unsicher sind, wie alles funktioniert, sehen Sie sich das folgende Tutorial zum Einstieg in Komponententests mit WebdriverIO an:
 
 <LiteYouTubeEmbed
     id="5vp_3tGtnMc"
@@ -66,11 +68,11 @@ Sie können Primitive der Testing Library beliebig mit WebdriverIO-Befehlen komb
 https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164dfe4d6d76b41/component-testing/svelte-example.js
 ```
 
-__Hinweis:__ Die Verwendung von Render-Methoden aus der Testing Library hilft dabei, erstellte Komponenten zwischen den Tests zu entfernen. Wenn Sie die Testing Library nicht verwenden, stellen Sie sicher, dass Sie Ihre Testkomponenten an einen Container anhängen, der zwischen den Tests aufgeräumt wird.
+__Hinweis:__ Die Verwendung der Render-Methoden der Testing Library hilft dabei, erstellte Komponenten zwischen den Tests zu entfernen. Wenn Sie die Testing Library nicht verwenden, stellen Sie sicher, dass Sie Ihre Testkomponenten an einen Container anhängen, der zwischen den Tests aufgeräumt wird.
 
 ## Setup-Skripte
 
-Sie können Ihre Tests einrichten, indem Sie beliebige Skripte in Node.js oder im Browser ausführen, z. B. um Styles einzufügen, Browser-APIs zu mocken oder eine Verbindung zu einem Drittanbieterdienst herzustellen. Die WebdriverIO-[Hooks](/docs/configuration#hooks) können verwendet werden, um Code in Node.js auszuführen, während [`mochaOpts.require`](/docs/frameworks#require) es Ihnen ermöglicht, Skripte in den Browser zu importieren, bevor die Tests geladen werden, z. B.:
+Sie können Ihre Tests vorbereiten, indem Sie beliebige Skripte in Node.js oder im Browser ausführen, z. B. um Styles einzufügen, Browser-APIs zu mocken oder eine Verbindung zu einem Drittanbieterdienst herzustellen. Die WebdriverIO-[Hooks](/docs/configuration#hooks) können verwendet werden, um Code in Node.js auszuführen, während Sie mit [`mochaOpts.require`](/docs/frameworks#require) Skripte in den Browser importieren können, bevor die Tests geladen werden, z. B.:
 
 ```js wdio.conf.js
 export const config = {
@@ -107,7 +109,7 @@ export const mochaGlobalTeardown = () => {
 
 Nun können Sie in Ihren Tests benutzerdefinierte Antwortwerte für alle Browser-Anfragen bereitstellen. Mehr über globale Fixtures erfahren Sie in der [Mocha-Dokumentation](https://mochajs.org/#global-fixtures).
 
-## Test- und Anwendungsdateien überwachen
+## Test- und Anwendungsdateien beobachten
 
 Es gibt mehrere Möglichkeiten, Ihre Browsertests zu debuggen. Am einfachsten ist es, den WebdriverIO-Testrunner mit dem Flag `--watch` zu starten, z. B.:
 
@@ -115,13 +117,13 @@ Es gibt mehrere Möglichkeiten, Ihre Browsertests zu debuggen. Am einfachsten is
 $ npx wdio run ./wdio.conf.js --watch
 ```
 
-Dadurch werden zunächst alle Tests durchlaufen und der Vorgang angehalten, sobald alle ausgeführt wurden. Anschließend können Sie Änderungen an einzelnen Dateien vornehmen, die dann einzeln erneut ausgeführt werden. Wenn Sie [`filesToWatch`](/docs/configuration#filestowatch) so setzen, dass es auf Ihre Anwendungsdateien verweist, werden alle Tests erneut ausgeführt, sobald Änderungen an Ihrer App vorgenommen werden.
+Dadurch werden zunächst alle Tests durchlaufen und anschließend angehalten, sobald alle ausgeführt wurden. Sie können dann Änderungen an einzelnen Dateien vornehmen, die daraufhin einzeln erneut ausgeführt werden. Wenn Sie [`filesToWatch`](/docs/configuration#filestowatch) so setzen, dass es auf Ihre Anwendungsdateien verweist, werden alle Tests erneut ausgeführt, sobald Änderungen an Ihrer App vorgenommen werden.
 
 ## Debugging
 
-Obwohl es (noch) nicht möglich ist, Breakpoints in Ihrer IDE zu setzen und diese vom Remote-Browser erkennen zu lassen, können Sie den Befehl [`debug`](/docs/api/browser/debug) verwenden, um den Test an einer beliebigen Stelle anzuhalten. So können Sie die DevTools öffnen und den Test anschließend debuggen, indem Sie Breakpoints im [Sources-Tab](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools) setzen.
+Obwohl es (noch) nicht möglich ist, Breakpoints in Ihrer IDE zu setzen und diese vom Remote-Browser erkennen zu lassen, können Sie den Befehl [`debug`](/docs/api/browser/debug) verwenden, um den Test an beliebiger Stelle anzuhalten. So können Sie die DevTools öffnen und den Test debuggen, indem Sie Breakpoints im [Sources-Tab](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools) setzen.
 
-Wenn der Befehl `debug` aufgerufen wird, erhalten Sie in Ihrem Terminal außerdem eine Node.js-REPL-Schnittstelle mit der Meldung:
+Wenn der Befehl `debug` aufgerufen wird, erhalten Sie außerdem eine Node.js-REPL-Schnittstelle in Ihrem Terminal mit folgender Meldung:
 
 ```
 The execution has stopped!
@@ -144,8 +146,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-Dadurch wird sichergestellt, dass der Browser korrekt die richtige Serverinstanz öffnet, die auf der Instanz gehostet wird, auf der die WebdriverIO-Tests laufen.
+Dadurch wird sichergestellt, dass der Browser die richtige Serverinstanz öffnet, die auf der Instanz gehostet wird, auf der die WebdriverIO-Tests laufen.
 
 ## Beispiele
 
-Verschiedene Beispiele zum Testen von Komponenten mit gängigen Komponenten-Frameworks finden Sie in unserem [Beispiel-Repository](https://github.com/webdriverio/component-testing-examples).
+Verschiedene Beispiele für das Testen von Komponenten mit gängigen Komponenten-Frameworks finden Sie in unserem [Beispiel-Repository](https://github.com/webdriverio/component-testing-examples).

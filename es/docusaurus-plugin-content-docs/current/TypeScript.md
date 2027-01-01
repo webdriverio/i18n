@@ -20,6 +20,32 @@ Si necesitas establecer una ruta diferente para `tsconfig.json`, configura la va
 
 Alternativamente, puedes usar la [variable de entorno](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) para `tsx`.
 
+#### Condiciones de exportación personalizadas
+
+Si un paquete utiliza una condición personalizada en los campos `exports` o `imports` de su `package.json`, por ejemplo un monorepo que utiliza una condición `development` para cargar el código fuente TypeScript en lugar del JavaScript compilado, necesitas habilitar esa condición en Node.js al iniciar WebdriverIO. Establecer `compilerOptions.customConditions` en tu `tsconfig.json` no es suficiente: solo configura la resolución de tipos de TypeScript y [`tsx` no la tiene en cuenta](https://github.com/privatenumber/tsx/issues/574) en tiempo de ejecución.
+
+En su lugar, pasa la condición a través de `NODE_OPTIONS`:
+
+```bash
+NODE_OPTIONS="--conditions=development" npx wdio run ./wdio.conf.ts
+```
+
+En Windows, establece la variable con `$env:NODE_OPTIONS = "--conditions=development"` en PowerShell antes de ejecutar el comando, o utiliza una herramienta como [`cross-env`](https://www.npmjs.com/package/cross-env). Para habilitar más de una condición, repite el flag, p. ej. `--conditions=development --conditions=custom`. Si ya estableces `NODE_OPTIONS`, añade el flag al valor existente en lugar de reemplazarlo.
+
+Establecer la variable en el entorno aplica la condición al archivo `wdio.conf.ts`, a todo lo que este importa y a todos los procesos worker. Si solo tus archivos de prueba necesitan la condición y usas Mocha, Jasmine o Cucumber, puedes establecerla mediante `runnerEnv` en tu configuración:
+
+```ts title="wdio.conf.ts"
+export const config: WebdriverIO.Config = {
+    // ...
+    runnerEnv: {
+        NODE_OPTIONS: '--conditions=development'
+    }
+}
+```
+
+Ten en cuenta que `runnerEnv` solo afecta a los procesos worker. No tiene ningún efecto sobre el archivo de configuración ni sus importaciones, ya que WebdriverIO tiene que cargar la configuración antes de poder leer `runnerEnv`. Tampoco funciona con el [framework Vitest](vitest-framework): Vitest inicia sus propios workers y solo recibe `runnerEnv` una vez que ya están en ejecución, lo cual es demasiado tarde para que Node.js aplique el flag. En ambos casos, establece `NODE_OPTIONS` al iniciar `wdio` como se muestra arriba.
+
+Consulta la documentación de Node.js sobre [resolución de condiciones de usuario](https://nodejs.org/api/packages.html#resolving-user-conditions) para saber cómo las condiciones seleccionan las exportaciones de los paquetes.
 
 #### Comprobación de tipos
 
@@ -42,9 +68,9 @@ Los tipos `WebdriverIO` y `WebDriver` son accesibles desde cualquier lugar una v
 
 ## Tipos del framework
 
-Dependiendo del framework que utilices, deberás añadir los tipos de ese framework a la propiedad types de tu `tsconfig.json`, así como instalar sus definiciones de tipos. Esto es especialmente importante si quieres tener soporte de tipos para la biblioteca de aserciones integrada [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
+Dependiendo del framework que utilices, necesitarás añadir los tipos de ese framework a la propiedad types de tu `tsconfig.json`, así como instalar sus definiciones de tipos. Esto es especialmente importante si quieres tener soporte de tipos para la biblioteca de aserciones integrada [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
 
-Por ejemplo, si decides usar el framework Mocha, necesitas instalar `@types/mocha` y añadirlo de la siguiente manera para tener todos los tipos disponibles globalmente:
+Por ejemplo, si decides usar el framework Mocha, necesitas instalar `@types/mocha` y añadirlo de esta forma para tener todos los tipos disponibles globalmente:
 
 <Tabs
   defaultValue="mocha"
@@ -52,6 +78,7 @@ Por ejemplo, si decides usar el framework Mocha, necesitas instalar `@types/moch
     {label: 'Mocha', value: 'mocha'},
     {label: 'Jasmine', value: 'jasmine'},
     {label: 'Cucumber', value: 'cucumber'},
+    {label: 'Vitest', value: 'vitest'},
   ]
 }>
 <TabItem value="mocha">
@@ -75,7 +102,7 @@ Por ejemplo, si decides usar el framework Mocha, necesitas instalar `@types/moch
 }
 ```
 
-`jasmine` carga `@types/jasmine`, que proporciona `jasmine`, `spyOn` y `expectAsync`. Con `@wdio/jasmine-framework`, el `expect` global devuelve `void` para los matchers síncronos de Jasmine y una `Promise` para los matchers de WebdriverIO y los matchers asíncronos de Jasmine. `expectAsync` también incluye los matchers de WebdriverIO. La exportación `expect` de `expect-webdriverio` conserva sus matchers de Jest.
+`jasmine` carga `@types/jasmine`, que proporciona `jasmine`, `spyOn` y `expectAsync`. Con `@wdio/jasmine-framework`, el `expect` global devuelve `void` para los matchers síncronos de Jasmine y una `Promise` para los matchers de WebdriverIO y los matchers asíncronos de Jasmine. `expectAsync` también incluye los matchers de WebdriverIO. La exportación `expect` de `expect-webdriverio` mantiene sus matchers de Jest.
 
 </TabItem>
 <TabItem value="cucumber">
@@ -89,11 +116,22 @@ Por ejemplo, si decides usar el framework Mocha, necesitas instalar `@types/moch
 ```
 
 </TabItem>
+<TabItem value="vitest">
+
+```json title="tsconfig.json"
+{
+    "compilerOptions": {
+        "types": ["node", "@wdio/globals/types", "@wdio/vitest-framework"]
+    }
+}
+```
+
+</TabItem>
 </Tabs>
 
 ## Servicios
 
-Si utilizas servicios que añaden comandos al ámbito del navegador, también debes incluirlos en tu `tsconfig.json`. Por ejemplo, si usas `@wdio/lighthouse-service`, asegúrate de añadirlo también a `types`, por ejemplo:
+Si utilizas servicios que añaden comandos al ámbito del navegador, también necesitas incluirlos en tu `tsconfig.json`. Por ejemplo, si usas `@wdio/lighthouse-service`, asegúrate de añadirlo también a `types`, p. ej.:
 
 ```json title="tsconfig.json"
 {
@@ -112,7 +150,7 @@ Añadir servicios y reporters a tu configuración de TypeScript también refuerz
 
 ## Definiciones de tipos
 
-Al ejecutar comandos de WebdriverIO, todas las propiedades suelen estar tipadas, por lo que no tienes que preocuparte por importar tipos adicionales. Sin embargo, hay casos en los que quieres definir variables de antemano. Para asegurarte de que sean seguras en cuanto a tipos, puedes usar todos los tipos definidos en el paquete [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). Por ejemplo, si quieres definir la opción remota para `webdriverio`, puedes hacer:
+Al ejecutar comandos de WebdriverIO, todas las propiedades suelen estar tipadas, por lo que no tienes que preocuparte de importar tipos adicionales. Sin embargo, hay casos en los que quieres definir variables de antemano. Para asegurarte de que sean seguras en cuanto a tipos, puedes usar todos los tipos definidos en el paquete [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). Por ejemplo, si quieres definir la opción remote para `webdriverio`, puedes hacer:
 
 ```ts
 import type { Options } from '@wdio/types'
@@ -135,6 +173,6 @@ export const config: WebdriverIO.Config = {
 
 ## Consejos y sugerencias
 
-### Compilar y analizar con lint
+### Compilar y analizar con linter
 
-Para estar completamente seguro, puedes considerar seguir las mejores prácticas: compila tu código con el compilador de TypeScript (ejecuta `tsc` o `npx tsc`) y ten [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) ejecutándose en un [hook de pre-commit](https://github.com/typicode/husky).
+Para estar completamente seguro, puedes considerar seguir las mejores prácticas: compilar tu código con el compilador de TypeScript (ejecuta `tsc` o `npx tsc`) y tener [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) ejecutándose en un [hook de pre-commit](https://github.com/typicode/husky).

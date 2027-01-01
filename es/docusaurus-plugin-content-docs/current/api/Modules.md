@@ -1,17 +1,18 @@
 ---
 id: modules
 title: Módulos
+description: Descripción de los módulos que WebdriverIO publica en NPM y otros registros para construir tu propio framework de automatización.
 ---
 
-WebdriverIO publica varios módulos en NPM y otros registros que puedes usar para construir tu propio framework de automatización. Consulta más documentación sobre los tipos de configuración de WebdriverIO [aquí](/docs/setuptypes).
+WebdriverIO publica varios módulos en NPM y otros registros que puedes utilizar para construir tu propio framework de automatización. Consulta más documentación sobre los tipos de configuración de WebdriverIO [aquí](/docs/setuptypes).
 
 ## `webdriver` y `devtools`
 
-Los paquetes de protocolo ([`webdriver`](https://www.npmjs.com/package/webdriver) y [`devtools`](https://www.npmjs.com/package/devtools)) exponen una clase con las siguientes funciones estáticas que te permiten iniciar sesiones:
+Los paquetes de protocolo ([`webdriver`](https://www.npmjs.com/package/webdriver) y [`devtools`](https://www.npmjs.com/package/devtools)) exponen una clase con las siguientes funciones estáticas adjuntas que te permiten iniciar sesiones:
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-Inicia una nueva sesión con capacidades específicas. En función de la respuesta de la sesión, se proporcionarán comandos de diferentes protocolos.
+Inicia una nueva sesión con capacidades específicas. Según la respuesta de la sesión, se proporcionarán comandos de diferentes protocolos.
 
 ##### Parámetros
 
@@ -20,7 +21,7 @@ Inicia una nueva sesión con capacidades específicas. En función de la respues
 - `userPrototype`: objeto de propiedades que permite extender el prototipo de la instancia
 - `customCommandWrapper`: función que permite envolver funcionalidad alrededor de las llamadas a funciones
 
-##### Devuelve
+##### Retorna
 
 - Objeto [Browser](/docs/api/browser)
 
@@ -43,7 +44,7 @@ Se conecta a una sesión de WebDriver o DevTools en ejecución.
 - `userPrototype`: objeto de propiedades que permite extender el prototipo de la instancia
 - `customCommandWrapper`: función que permite envolver funcionalidad alrededor de las llamadas a funciones
 
-##### Devuelve
+##### Retorna
 
 - Objeto [Browser](/docs/api/browser)
 
@@ -71,18 +72,18 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-Al igual que con los paquetes de protocolo (`webdriver` y `devtools`), también puedes usar las APIs del paquete WebdriverIO para gestionar sesiones. Las APIs se pueden importar usando `import { remote, attach, multiRemote } from 'webdriverio` y contienen la siguiente funcionalidad:
+De manera similar a los paquetes de protocolo (`webdriver` y `devtools`), también puedes usar las APIs del paquete WebdriverIO para gestionar sesiones. Las APIs se pueden importar usando `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` y contienen la siguiente funcionalidad:
 
 #### `remote(options, modifier)`
 
-Inicia una sesión de WebdriverIO. La instancia contiene todos los comandos del paquete de protocolo pero con funciones adicionales de orden superior, consulta la [documentación de la API](/docs/api).
+Inicia una sesión de WebdriverIO. La instancia contiene todos los comandos del paquete de protocolo, pero con funciones adicionales de orden superior; consulta la [documentación de la API](/docs/api).
 
 ##### Parámetros
 
 - `options`: [Opciones de WebdriverIO](/docs/configuration#webdriverio)
 - `modifier`: función que permite modificar la instancia del cliente antes de que sea devuelta
 
-##### Devuelve
+##### Retorna
 
 - Objeto [Browser](/docs/api/browser)
 
@@ -104,7 +105,7 @@ Se conecta a una sesión de WebdriverIO en ejecución.
 
 - `attachOptions`: instancia a la que conectar una sesión o al menos un objeto con una propiedad `sessionId` (p. ej. `{ sessionId: 'xxx' }`)
 
-##### Devuelve
+##### Retorna
 
 - Objeto [Browser](/docs/api/browser)
 
@@ -125,7 +126,7 @@ Inicia una instancia multi-remote que te permite controlar múltiples sesiones d
 
 - `multiRemoteOptions`: un objeto con claves que representan el nombre del navegador y sus [Opciones de WebdriverIO](/docs/configuration#webdriverio).
 
-##### Devuelve
+##### Retorna
 
 - Objeto [Browser](/docs/api/browser)
 
@@ -149,6 +150,36 @@ console.log(await matrix.getTitle())
 // devuelve ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Conecta una instancia multi-remote a sesiones que ya están en ejecución, p. ej. para reutilizar las sesiones de una llamada anterior a `multiRemote`. Si una instancia no logra conectarse, la función se rechaza con ese error y las sesiones permanecen abiertas: pertenecen a quien realizó la llamada. Las instancias que sí se conectaron cierran su conexión WebDriver Bidi.
+
+##### Parámetros
+
+- `attachOptions`: un objeto con claves que representan el nombre del navegador y las opciones de [`attach`](#attachattachoptions) de su sesión (al menos `sessionId`)
+- `automationProtocol` (opcional): protocolo de automatización de la instancia multi-remote, al igual que para `multiRemote`
+
+##### Retorna
+
+- Objeto [Browser](/docs/api/browser) con las instancias conectadas, en el orden de `attachOptions`
+
+##### Ejemplo
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
 Un objeto que contiene constantes de caracteres especiales para usar con el comando [`browser.keys`](/docs/api/browser/keys). Estas constantes representan teclas especiales que se pueden enviar al navegador, como `Enter`, `Tab`, `Escape`, teclas de flecha, teclas de función y más.
@@ -158,7 +189,7 @@ Un objeto que contiene constantes de caracteres especiales para usar con el coma
 ```js
 import { Key } from 'webdriverio'
 
-// Pulsar la tecla Enter
+// Presionar la tecla Enter
 await browser.keys(Key.Enter)
 
 // Usar Ctrl+A para seleccionar todo (funciona en todas las plataformas)
@@ -181,17 +212,17 @@ Las siguientes teclas especiales están disponibles a través del objeto `Key`:
 | `Key.Shift` | Tecla Shift |
 | `Key.Alt` | Tecla Alt |
 | `Key.Command` | Tecla Command (Mac) |
-| `Key.NULL` | Tecla nula/de liberación — libera todas las teclas modificadoras actualmente presionadas |
+| `Key.NULL` | Tecla nula/de liberación — libera todas las teclas modificadoras mantenidas actualmente |
 
 **Teclas de navegación:**
 
 | Constante | Descripción |
 |----------|-------------|
-| `Key.Cancel` | Tecla Cancelar |
-| `Key.Help` | Tecla Ayuda |
+| `Key.Cancel` | Tecla Cancel |
+| `Key.Help` | Tecla Help |
 | `Key.Backspace` | Tecla Retroceso |
-| `Key.Tab` | Tecla Tabulador |
-| `Key.Clear` | Tecla Borrar |
+| `Key.Tab` | Tecla Tab |
+| `Key.Clear` | Tecla Clear |
 | `Key.Return` | Tecla Return |
 | `Key.Enter` | Tecla Enter |
 | `Key.Pause` | Tecla Pausa |
@@ -231,7 +262,7 @@ Las siguientes teclas especiales están disponibles a través del objeto `Key`:
 
 | Constante | Descripción |
 |----------|-------------|
-| `Key.F1` - `Key.F12` | Teclas de función de F1 a F12 |
+| `Key.F1` - `Key.F12` | Teclas de función F1 a F12 |
 
 **Otras teclas:**
 
@@ -241,7 +272,7 @@ Las siguientes teclas especiales están disponibles a través del objeto `Key`:
 
 :::info Teclas modificadoras multiplataforma
 
-La constante `Key.Ctrl` proporciona una forma práctica de usar el modificador "control" en diferentes sistemas operativos. En macOS, se asigna a la tecla `Command`, mientras que en Windows y Linux se asigna a la tecla `Control`. Esto es útil al escribir pruebas que necesitan funcionar en múltiples plataformas, p. ej., para operaciones de seleccionar todo (`Ctrl+A`), copiar (`Ctrl+C`) o pegar (`Ctrl+V`).
+La constante `Key.Ctrl` proporciona una forma conveniente de usar el modificador "control" en diferentes sistemas operativos. En macOS, se asigna a la tecla `Command`, mientras que en Windows y Linux se asigna a la tecla `Control`. Esto es útil al escribir pruebas que necesitan funcionar en múltiples plataformas, p. ej., para operaciones de seleccionar todo (`Ctrl+A`), copiar (`Ctrl+C`) o pegar (`Ctrl+V`).
 
 :::
 
@@ -317,7 +348,7 @@ Función mock, consulta más en la [documentación oficial de Vitest](https://vi
 
 #### `spyOn`
 
-Función espía, consulta más en la [documentación oficial de Vitest](https://vitest.dev/api/mock.html#mock-functions).
+Función spy, consulta más en la [documentación oficial de Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
 #### `mock`
 
@@ -346,11 +377,11 @@ mock('lodash', (origModuleFactory) => {
 
 #### `unmock`
 
-Elimina el mock de una dependencia que está definida dentro del directorio de mocks manuales (`__mocks__`).
+Elimina el mock de una dependencia definida dentro del directorio de mocks manuales (`__mocks__`).
 
 ##### Parámetros
 
-- `moduleName`: nombre del módulo al que se le eliminará el mock.
+- `moduleName`: nombre del módulo al que se le quitará el mock.
 
 ##### Ejemplo
 

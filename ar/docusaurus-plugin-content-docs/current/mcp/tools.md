@@ -1,55 +1,116 @@
 ---
 id: tools
 title: الأدوات
-description: "تعرّف على الأدوات التي يوفرها خادم WebdriverIO MCP لإدارة الجلسات والتنقل والتفاعل مع العناصر ولقطات الشاشة والإيماءات ودورة حياة التطبيق."
+description: "ابحث عن الأدوات التي يوفّرها خادم WebdriverIO MCP للجلسات والتنقل ولقطات الصفحة والتفاعل مع العناصر وElectron والمحاكاة (mocking) ولقطات الشاشة والإيماءات ودورة حياة التطبيق."
 ---
 
-يوفر خادم WebdriverIO MCP عدد 29 أداة مُنظّمة حسب الوظيفة. الأدوات المُعلَّمة بـ **للمتصفح فقط** تتطلب جلسة بـ `platform: "browser"`. الأدوات المُعلَّمة بـ **للجوال فقط** تتطلب `platform: "ios"` أو `platform: "android"`.
+يوفّر خادم WebdriverIO MCP ‏42 أداة مُنظَّمة حسب الوظيفة. تعتمد الأدوات التي يراها العميل لديك على الجلسة النشطة وعلى المجموعات التي تُفعّلها، لذا اقرأ [ظهور الأدوات](#tool-visibility) قبل الاعتماد على ظهور أداة ما في القائمة. يذكر كل قسم أي قيود على المنصة أو المجموعة تنطبق على أدواته.
+
+تقبل كل أداة باستثناء `start_session` و`attach_session` و`launch_chrome` و`list_apps` و`upload_app` و`query_docs` و`enable_tools` وسيطًا اختياريًا إضافيًا هو `session`. يُحدّد هذا الوسيط جلسة حيّة، إما بالاسم `name` الذي بدأت به أو بمعرّف الجلسة، ويمكنك حذفه لاستخدام الجلسة الافتراضية. عندما تمرّر `session`، أو عندما تكون هناك أكثر من جلسة حيّة، تبدأ النتيجة بسطر مثل `[session: admin (1a2b3c4d)]` لتعرف أي جلسة هي التي أجابت. أما الأدوات غير المرتبطة بجلسة فلا تقبل `session`، لأنها إما تُنشئ جلسة أو لا تستخدم أي جلسة.
+
+## ظهور الأدوات {#tool-visibility}
+
+يُرسَل تعريف كل أداة مع كل طلب إلى النموذج، لذا يُخفي الخادم الأدوات التي لا يمكن تطبيقها بعد. هناك ثلاثة أمور تحدد ما يُدرَج.
+
+**المنصة.** تعمل بعض الأدوات على منصات معينة فقط، ولا تُدرَج إلا أثناء نشاط جلسة من منصة مطابقة. عند عدم وجود جلسة نشطة، تُطبَّق مجموعة أدوات المتصفح. الأدوات المقيّدة بالمنصة هي:
+
+| المنصة      | الأدوات                                                                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `browser`     | `select_option`, `press_key`                                                                                                                                       |
+| `electron`    | `execute_electron_script`, `trigger_electron_deeplink`, `get_accessibility_tree`, `get_elements`                                                                   |
+| `ios`, `android` | `tap_element`, `swipe`, `drag_and_drop`, `switch_context`, `get_contexts`, `rotate_device`, `hide_keyboard`, `get_app_state`, `get_elements`                    |
+
+تُدرَج جميع الأدوات الأخرى على كل المنصات. لا تُدرَج `get_elements` في جلسات المتصفح، لذا اقرأ المورد `wdio://session/current/elements` هناك بدلًا منها. يؤدي استدعاء أداة لا تنطبق على الجلسة النشطة إلى إرجاع خطأ بدلًا من تشغيلها.
+
+**المجموعات.** الأدوات التي نادرًا ما يحتاجها الوكلاء تبقى مخفية حتى تُفعَّل مجموعتها باستخدام `enable_tools`. ولا يزال يتعيّن أن تتطابق أدوات المجموعة مع المنصة الحالية كي تظهر.
+
+| المجموعة        | الأدوات                                                    | ما تغطيه                                                                                  |
+| ------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `mocks`      | `mock`, `get_mock_calls`, `manage_mock`                  | محاكاة طلبات الشبكة أو واجهات Electron البرمجية                                                  |
+| `cookies`    | `get_cookies`, `set_cookie`, `delete_cookies`            | قراءة ملفات تعريف الارتباط (cookies) وتعيينها وحذفها                                                            |
+| `device`     | `emulate_device`, `set_geolocation`                      | محاكاة هاتف أو جهاز لوحي، وتزييف الموقع                                            |
+| `extensions` | `open_web_extension`                                     | تثبيت إضافة متصفح وفتحها                                                    |
+| `attach`     | `launch_chrome`, `attach_session`                        | تشغيل Chrome مع تفعيل التصحيح عن بُعد، والارتباط بجلسة WebDriver أو Appium قيد التشغيل    |
+| `elements`   | `get_elements`                                           | قائمة خام بالعناصر مع حدودها                                                            |
+| `cloud-apps` | `list_apps`, `upload_app`                                | رفع تطبيقات الجوال وإدراجها على BrowserStack وSauce Labs وTestMu وTestingBot وDigital.ai |
+
+**كل شيء منذ البداية.** تتجاهل بعض العملاء إشعارات تغيّر قائمة الأدوات. ولهذه العملاء، عيّن `WDIO_MCP_TOOLS=all` في بيئة الخادم. عندها تُدرَج كل الأدوات منذ البداية، ولا تعود قواعد المنصة والمجموعة المذكورة أعلاه تُخفي أي شيء. في هذا الوضع لا تُسجَّل `enable_tools` إطلاقًا، لذا يوفّر الخادم 41 أداة بدلًا من 42. ولا تزال استدعاءات أي أداة لا تنطبق على الجلسة النشطة تُرجع خطأ.
+
+### `enable_tools`
+
+تضيف أدوات مجموعة واحدة أو أكثر إلى القائمة. تبقى المجموعات المُفعَّلة مُفعَّلة طوال عمر عملية الخادم، وتظهر الأدوات فورًا في العملاء التي تستجيب لتغييرات قائمة الأدوات. للقراءة فقط ولا ترتبط بجلسة.
+
+| المعامل | النوع                                                                                              | مطلوب | الوصف                                            |
+| --------- | ------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| `groups`  | مصفوفة من `"mocks" \| "cookies" \| "device" \| "extensions" \| "attach" \| "elements" \| "cloud-apps"` | ✓        | المجموعات المراد تفعيلها. مرّر مجموعة واحدة على الأقل.                   |
+
+تذكر النتيجة أسماء الأدوات التي أُضيفت. وإذا لم تنطبق أي من أدوات المجموعات المطلوبة على الجلسة الحالية، فإنها تذكر ذلك بدلًا من ذلك، على سبيل المثال عند تفعيل `elements` في جلسة متصفح.
+
+```js
+// المحاكاة وملفات تعريف الارتباط، لجلسة متصفح
+enable_tools({ groups: ["mocks", "cookies"] })
+```
 
 ## إدارة الجلسات
 
 ### `start_session`
 
-تبدأ جلسة أتمتة جديدة للمتصفح أو الجوال. يُسمح بجلسة نشطة واحدة فقط في كل مرة؛ وبدء جلسة جديدة يُغلق الجلسة الحالية.
+تبدأ جلسة متصفح أو تطبيق Electron أو تطبيق جوال. افتراضيًا تُغلق الجلسة النشطة أولًا. ومع `onExisting: "keep"` تعمل الجلسة الجديدة إلى جانب الجلسات الحيّة الموجودة، وتستهدفها باسمها `name` عبر الوسيط `session`. تعمل المتصفحات افتراضيًا دون واجهة (headless) بدقة 1280×800؛ مرّر `navigationUrl` لفتح صفحة فورًا.
 
-| المعامل                | النوع                                                                  | مطلوب        | القيمة الافتراضية | الوصف                                                                                                                             |
-| ---------------------- | ---------------------------------------------------------------------- | ------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `platform`             | `"browser" \| "ios" \| "android"`                                      | ✓            | —                | منصة الجلسة                                                                                                                       |
-| `provider`             | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | —            | `"local"`        | مزوّد الجلسة                                                                                                                      |
-| `browser`              | `"chrome" \| "firefox" \| "edge" \| "safari"`                          | للمتصفح فقط  | —                | المتصفح المراد تشغيله                                                                                                             |
-| `browserVersion`       | string                                                                 | —            | latest           | إصدار المتصفح (لمزوّدي الخدمات السحابية فقط، الافتراضي: latest)                                                                   |
-| `os`                   | string                                                                 | —            | —                | نظام التشغيل (لمزوّدي الخدمات السحابية فقط، مثل `"Windows"`، `"OS X"`)                                                            |
-| `osVersion`            | string                                                                 | —            | —                | إصدار نظام التشغيل (لمزوّدي الخدمات السحابية فقط، مثل `"11"`، `"Sequoia"`)                                                        |
-| `headless`             | boolean                                                                | —            | `true`           | تشغيل المتصفح بدون واجهة رسومية                                                                                                   |
-| `windowWidth`          | number                                                                 | —            | `1920`           | عرض نافذة المتصفح (400–3840)                                                                                                      |
-| `windowHeight`         | number                                                                 | —            | `1080`           | ارتفاع نافذة المتصفح (400–2160)                                                                                                   |
-| `navigationUrl`        | string                                                                 | —            | —                | عنوان URL للانتقال إليه بعد البدء                                                                                                 |
-| `deviceName`           | string                                                                 | للجوال فقط   | —                | اسم الجهاز/المحاكي                                                                                                                |
-| `platformVersion`      | string                                                                 | —            | —                | إصدار نظام التشغيل (مثل `"17.0"`، `"14"`)                                                                                         |
-| `appPath`              | string                                                                 | —            | —                | المسار إلى ملف `.app` / `.apk` / `.ipa`                                                                                           |
-| `app`                  | string                                                                 | —            | —                | عنوان URL للتطبيق (`bs://...` لـ BrowserStack، و`storage:filename=` لـ Sauce Labs، و`lt://...` لـ TestMu، وapp_url لـ TestingBot) أو custom_id |
-| `automationName`       | `"XCUITest" \| "UiAutomator2"`                                         | —            | auto             | مشغّل الأتمتة                                                                                                                     |
-| `autoGrantPermissions` | boolean                                                                | —            | `true`           | منح أذونات التطبيق تلقائيًا                                                                                                       |
-| `autoAcceptAlerts`     | boolean                                                                | —            | `true`           | قبول التنبيهات تلقائيًا                                                                                                           |
-| `autoDismissAlerts`    | boolean                                                                | —            | `false`          | رفض التنبيهات تلقائيًا                                                                                                            |
-| `appWaitActivity`      | string                                                                 | —            | —                | نشاط Android المراد انتظاره عند التشغيل                                                                                           |
-| `udid`                 | string                                                                 | —            | —                | معرّف UDID لجهاز iOS الحقيقي                                                                                                      |
-| `noReset`              | boolean                                                                | —            | —                | الحفاظ على بيانات التطبيق بين الجلسات                                                                                             |
-| `fullReset`            | boolean                                                                | —            | —                | إلغاء تثبيت التطبيق قبل/بعد الجلسة                                                                                                |
-| `newCommandTimeout`    | number                                                                 | —            | `300`            | مهلة أوامر Appium (بالثواني)                                                                                                      |
-| `attach`               | boolean                                                                | —            | `false`          | الاتصال بمتصفح Chrome قائم عبر CDP                                                                                                |
-| `attachConfig`         | object                                                                 | —            | —                | اتصال CDP: `{ port: 9222, host: "localhost" }`                                                                                    |
-| `appiumConfig`         | object                                                                 | —            | —                | خادم Appium: `{ host, port, path }`                                                                                               |
-| `tunnel`               | `boolean \| "external"`                                                | —            | `false`          | توجيه النفق المحلي (لمزوّدي الخدمات السحابية). `true` = بدء تلقائي، `"external"` = النفق يعمل بالفعل خارجيًا                       |
-| `reporting`            | object                                                                 | —            | —                | تسميات التقارير لدى المزوّد السحابي: `{ project, build, session }`                                                                |
-| `trace`                | boolean                                                                | —            | `false`          | تفعيل تسجيل التتبع — يُنتج ملف zip بصيغة `.trace` متوافق مع Playwright                                                            |
-| `region`               | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                  | —            | `"eu-central-1"` | منطقة مركز بيانات Sauce Labs                                                                                                      |
-| `tunnelName`           | string                                                                 | —            | —                | اسم معرّف النفق (مطلوب عند `tunnel: "external"`)                                                                                  |
-| `capabilities`         | object                                                                 | —            | —                | قدرات (capabilities) خام إضافية لدمجها                                                                                            |
+| المعامل              | النوع                                                                                                   | مطلوب     | الافتراضي          | الوصف                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ | ------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                 | string                                                                                                 | —            | —                | اسم هذه الجلسة، ويجب أن يكون فريدًا بين الجلسات الحيّة. استهدفها من الأدوات الأخرى باستخدام `session: <name>`                                                         |
+| `onExisting`           | `"close" \| "keep"`                                                                                    | —            | `"close"`        | `close` تستبدل الجلسة النشطة. `keep` تُشغّل الجلسة الجديدة إلى جانب الجلسات الموجودة ولا تجعلها الجلسة الافتراضية                                |
+| `platform`             | `"browser" \| "electron" \| "ios" \| "android"`                                                        | ✓            | —                | منصة الجلسة                                                                                                                                             |
+| `provider`             | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai" \| "external"`    | —            | `"local"`        | مزوّد الجلسة. يقرأ المزوّدون السحابيون بيانات الاعتماد من البيئة. يتصل `external` بنقطة نهاية W3C WebDriver المُعيَّنة عبر `webdriverConfig`           |
+| `browser`              | `"chrome" \| "firefox" \| "edge" \| "safari"`                                                          | للمتصفح فقط | —                | المتصفح المراد تشغيله                                                                                                                                            |
+| `browserVersion`       | string                                                                                                 | —            | —                | إصدار المتصفح لدى المزوّدين السحابيين؛ وإصدار Electron في جلسات `electron`                                                                                                                       |
+| `os`                   | string                                                                                                 | —            | —                | نظام التشغيل (للمزوّدين السحابيين فقط). بصيغة المزوّد الأصلية؛ راجع [المزوّدون السحابيون](./cloud-providers#operating-system-values)                                   |
+| `osVersion`            | string                                                                                                 | —            | —                | إصدار نظام التشغيل (للمزوّدين السحابيين فقط). بصيغة المزوّد الأصلية؛ راجع [المزوّدون السحابيون](./cloud-providers#operating-system-values)                                         |
+| `headless`             | boolean                                                                                                | —            | `true`           | تشغيل المتصفح دون واجهة                                                                                                                                       |
+| `windowWidth`          | number                                                                                                 | —            | `1280`           | عرض نافذة المتصفح (400–3840)                                                                                                                              |
+| `windowHeight`         | number                                                                                                 | —            | `800`            | ارتفاع نافذة المتصفح (400–2160)                                                                                                                             |
+| `navigationUrl`        | string                                                                                                 | —            | —                | عنوان URL المراد فتحه بعد البدء                                                                                                                                   |
+| `electronRootDir`      | string                                                                                                 | مشروط  | —                | المجلد الجذر لمشروع تطبيق Electron، ويُستخدم للعثور على إعدادات Electron Builder أو Forge. تحتاج جلسات Electron إلى هذا المعامل أو إلى `capabilities["wdio:electronServiceOptions"].appBinaryPath` / `.appEntryPoint`                                                                       |
+| `electronDeeplinkScheme` | string                                                                                               | —            | —                | مخطط URI بدون النقطتين، مثل `"myapp"`. مطلوب قبل أن تتمكن `trigger_electron_deeplink` من العمل. يُخزَّن بأحرف صغيرة                                   |
+| `deviceName`           | string                                                                                                 | للجوال فقط  | —                | اسم الجهاز أو المحاكي (emulator أو simulator)                                                                                                                           |
+| `deviceQuery`          | string                                                                                                 | —            | —                | استعلام جهاز الجوال في Digital.ai                                                                                                                               |
+| `platformVersion`      | string                                                                                                 | —            | —                | إصدار نظام تشغيل الجوال (مثل `"17.0"` و`"14"`)                                                                                                                    |
+| `appPath`              | string                                                                                                 | —            | —                | ملف `.app` أو `.apk` أو `.ipa` محلي لتثبيته                                                                                                                    |
+| `app`                  | string                                                                                                 | —            | —                | عنوان URL للتطبيق السحابي من `upload_app`: ‏`bs://…` (BrowserStack)، أو `storage:filename=…` (Sauce Labs)، أو `lt://…` (TestMu)، أو `tb://…` (TestingBot)، أو `cloud:<name>` (Digital.ai) |
+| `automationName`       | `"XCUITest" \| "UiAutomator2"`                                                                         | —            | —                | مشغّل الأتمتة (للجوال فقط)                                                                                                                              |
+| `autoGrantPermissions` | boolean                                                                                                | —            | `true`           | منح أذونات التطبيق تلقائيًا (للجوال فقط)                                                                                                                     |
+| `autoAcceptAlerts`     | boolean                                                                                                | —            | `true`           | قبول التنبيهات تلقائيًا (للجوال فقط)                                                                                                                             |
+| `autoDismissAlerts`    | boolean                                                                                                | —            | —                | رفض التنبيهات تلقائيًا (للجوال فقط)                                                                                                                            |
+| `appWaitActivity`      | string                                                                                                 | —            | —                | نشاط Android المراد انتظاره عند التشغيل                                                                                                                       |
+| `udid`                 | string                                                                                                 | —            | —                | معرّف UDID لجهاز iOS حقيقي                                                                                                                                         |
+| `noReset`              | boolean                                                                                                | —            | —                | الحفاظ على بيانات التطبيق بين الجلسات                                                                                                                           |
+| `fullReset`            | boolean                                                                                                | —            | —                | إلغاء تثبيت التطبيق قبل الجلسة وبعدها                                                                                                                   |
+| `newCommandTimeout`    | number                                                                                                 | —            | `300`            | مهلة أوامر Appium (بالثواني)                                                                                                                             |
+| `attach`               | boolean                                                                                                | —            | `false`          | الارتباط بمتصفح Chrome قيد التشغيل عبر CDP باستخدام `attachConfig`. شغّل `launch_chrome` أولًا                                                                         |
+| `attachConfig`         | object                                                                                                 | —            | `{ port: 9222, host: "localhost" }` | اتصال CDP. تعود المفاتيح المفقودة إلى هذه القيم الافتراضية                                                                                    |
+| `webdriverConfig`      | object                                                                                                 | لـ `external` فقط | `{ protocol: "http", hostname: "127.0.0.1", port: 4445, path: "/" }` | نقطة نهاية W3C WebDriver لـ `provider: "external"`. تعود المفاتيح المفقودة إلى هذه القيم الافتراضية                       |
+| `appiumConfig`         | object                                                                                                 | —            | —                | خادم Appium محلي: `{ host, port, path, protocol }`                                                                                                        |
+| `tunnel`               | `boolean \| "external"`                                                                                | —            | `false`          | للمزوّدين السحابيين. `true` تبدأ نفقًا، و`"external"` تستخدم نفقًا قيد التشغيل بالفعل                                                                       |
+| `tunnelName`           | string                                                                                                 | —            | —                | اسم معرّف النفق                                                                                                                                       |
+| `reporting`            | object                                                                                                 | —            | —                | تسميات التقارير لدى المزوّد السحابي: `{ project, build, session }`                                                                                              |
+| `trace`                | boolean                                                                                                | —            | `false`          | حفظ ملف تتبّع zip متوافق مع Playwright في `.trace/` عند `close_session`                                                                                       |
+| `networkLogs`          | `"none" \| "failures" \| "all"`                                                                        | —            | `"none"`         | التقاط سجل الأداء المحلي لـ Chromium. تأتي القيمة الافتراضية من `WDIO_MCP_NETWORK_LOGS` عند تعيينه                                                             |
+| `region`               | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                                  | —            | `"eu-central-1"` | منطقة مركز بيانات Sauce Labs                                                                                                                                |
+| `capabilities`         | object                                                                                                 | —            | —                | إمكانيات خام إضافية لدمجها، مثل `"wdio:electronServiceOptions"`                                                                                   |
 
 ```js
 // متصفح Chrome محلي
 start_session({ platform: "browser", browser: "chrome" })
+
+// جلسة متصفح مُسمّاة تعمل إلى جانب الجلسة النشطة
+start_session({ platform: "browser", browser: "chrome", name: "admin", onExisting: "keep" })
+
+// جلسة متصفح مع WebDriver BiDi، مطلوبة للمحاكاة و emulate_device و open_web_extension
+start_session({ platform: "browser", browser: "chrome", capabilities: { webSocketUrl: true } })
+
+// تطبيق Electron، مع مخطط رابط عميق لـ trigger_electron_deeplink
+start_session({ platform: "electron", electronRootDir: "/path/to/app", electronDeeplinkScheme: "myapp" })
 
 // محاكي iOS
 start_session({ platform: "ios", deviceName: "iPhone 16", platformVersion: "18.0", appPath: "/path/to/app.app" })
@@ -66,39 +127,71 @@ start_session({ platform: "browser", provider: "testmu", browser: "chrome", os: 
 // متصفح على TestingBot
 start_session({ platform: "browser", provider: "testingbot", browser: "chrome", os: "Windows", osVersion: "11" })
 
+// Android على Digital.ai
+start_session({ platform: "android", provider: "digitalai", app: "cloud:<name>" })
+
 // مزوّد سحابي مع نفق
 start_session({ platform: "browser", provider: "browserstack", browser: "chrome", tunnel: true })
 
-// الاتصال بمتصفح Chrome قائم (بعد launch_chrome)
+// الارتباط بمتصفح Chrome موجود (بعد launch_chrome؛ يجب تفعيل مجموعة attach)
 start_session({ platform: "browser", browser: "chrome", attach: true })
+```
+
+---
+
+### `attach_session`
+
+ترتبط بجلسة WebDriver أو Appium بعيدة موجودة عبر معرّفها، دون إنشاء جلسة جديدة. تُغلق الجلسة النشطة ما لم تمرّر `onExisting: "keep"`. إذا أُعطيت `name` فقط دون `sessionId`، فإنها تبحث عن جلسة حيّة بالفعل تحت هذا الاسم. الأسماء محصورة في عملية الخادم هذه. وافتراضيًا، يُفصَل الارتباط بالجلسة المُدارة خارجيًا بدلًا من إنهائها عند إغلاقها. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["attach"] })`. لا يمكن الارتباط بجلسات Electron.
+
+| المعامل       | النوع                                                                                           | مطلوب | الافتراضي   | الوصف                                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------- | -------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionId`     | string                                                                                         | —        | —         | معرّف جلسة WebDriver أو Appium بعيدة موجودة. مطلوب ما لم تكن تبحث فقط عن جلسة حيّة عبر `name`                                   |
+| `name`          | string                                                                                         | —        | —         | الاسم الذي تُسجَّل الجلسة تحته، أو اسم جلسة حيّة للبحث عنها عند حذف `sessionId`                                    |
+| `onExisting`    | `"close" \| "keep"`                                                                            | —        | `"close"` | `close` تستبدل الجلسة النشطة. `keep` تُشغّل الجلسة المرتبطة إلى جانب الجلسات الموجودة                                           |
+| `provider`      | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai" \| "external"` | —        | `"local"` | المزوّد الذي يستضيف الجلسة الموجودة. استخدم `"external"` لنقطة نهاية W3C WebDriver مخصّصة                                                 |
+| `platform`      | `"browser" \| "ios" \| "android"`                                                              | مع `sessionId` | —    | منصة الجلسة الموجودة                                                                                                             |
+| `browser`       | `"chrome" \| "firefox" \| "edge" \| "safari"`                                                  | —        | `"chrome"` | المتصفح لتسجيل الأوامر محليًا (لمنصة المتصفح فقط)                                                                              |
+| `automationName` | `"XCUITest" \| "UiAutomator2"`                                                                | —        | —         | مشغّل أتمتة Appium لتسجيل الأوامر محليًا (للجوال فقط)                                                                        |
+| `webdriverConfig` | object                                                                                        | —        | `{ hostname: "127.0.0.1", port: 4445, path: "/", protocol: "http" }` | نقطة نهاية W3C WebDriver، مع `provider: "external"`                                                    |
+| `appiumConfig`  | object                                                                                         | —        | —         | اتصال خادم Appium (للمزوّد المحلي فقط): `{ host, port, path, protocol }`                                                            |
+| `region`        | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                          | —        | `"eu-central-1"` | منطقة Sauce Labs، مع `provider: "saucelabs"`                                                                                       |
+| `trace`         | boolean                                                                                        | —        | `false`   | تسجيل تتبّع للأوامر اللاحقة، يُحفَظ في `.trace/` عند `close_session`                                                               |
+| `capabilities`  | object                                                                                         | —        | —         | إمكانيات تُستخدم لتسجيل واجهة أوامر المتصفح أو Appium الصحيحة محليًا. لا تُرسَل إلى نقطة النهاية البعيدة                |
+
+```js
+// الارتباط بجلسة تعمل بالفعل على خادم Appium محلي
+attach_session({ sessionId: "abc123", platform: "android", automationName: "UiAutomator2", name: "device" })
+
+// البحث عن جلسة حيّة بالفعل تحت اسم معيّن
+attach_session({ name: "device" })
 ```
 
 ---
 
 ### `close_session`
 
-تُغلق الجلسة الحالية أو تنفصل عنها.
+تُغلق الجلسة الحالية أو تفصل الارتباط بها.
 
-| المعامل   | النوع   | مطلوب | القيمة الافتراضية | الوصف                                                          |
-| --------- | ------- | ----- | ------- | -------------------------------------------------------------- |
-| `detach`  | boolean | —     | `false` | قطع الاتصال دون إنهاء الجلسة (يحافظ على حالة التطبيق في Appium) |
+| المعامل | النوع    | مطلوب | الافتراضي | الوصف                                                    |
+| --------- | ------- | -------- | ------- | -------------------------------------------------------------- |
+| `detach`  | boolean | —        | `false` | قطع الاتصال دون إنهاء الجلسة (يحافظ على حالة التطبيق في Appium) |
 
-الجلسات التي بُدئت بـ `noReset: true` تنفصل تلقائيًا بشكل افتراضي.
+الجلسات التي بدأت مع `noReset: true` يُفصَل ارتباطها تلقائيًا افتراضيًا.
 
 ---
 
 ### `launch_chrome`
 
-تُجهّز نسخة من Chrome مع تفعيل التصحيح عن بُعد حتى يتمكن `start_session({ attach: true })` من الاتصال بها. يوجد وضعان:
+تُجهّز نسخة من Chrome مع تفعيل التصحيح عن بُعد كي تتمكن `start_session({ attach: true })` من الاتصال بها. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["attach"] })`. هناك وضعان:
 
-- `newInstance` (الافتراضي): يفتح Chrome بجانب نسختك الحالية باستخدام مجلد ملف تعريف منفصل؛ ولا تتأثر جلستك الحالية.
-- `freshSession`: يشغّل Chrome بملف تعريف فارغ (بدون ملفات تعريف ارتباط أو تسجيلات دخول). استخدم `copyProfileFiles: true` لنقل ملفات تعريف الارتباط وتسجيلات الدخول.
+- `newInstance` (الافتراضي): يفتح Chrome إلى جانب نسختك الحالية باستخدام مجلد ملف تعريف منفصل؛ ولا تُمَس جلستك الحالية.
+- `freshSession`: يُشغّل Chrome بملف تعريف فارغ (بلا ملفات تعريف ارتباط ولا تسجيلات دخول). استخدم `copyProfileFiles: true` لنقل ملفات تعريف الارتباط وتسجيلات الدخول.
 
-| المعامل            | النوع                             | مطلوب | القيمة الافتراضية | الوصف                                                            |
-| ------------------ | --------------------------------- | ----- | --------------- | ---------------------------------------------------------------- |
-| `port`             | number                            | —     | `9222`          | منفذ التصحيح عن بُعد                                             |
-| `mode`             | `"newInstance" \| "freshSession"` | —     | `"newInstance"` | وضع التشغيل                                                      |
-| `copyProfileFiles` | boolean                           | —     | `false`         | نسخ ملف تعريف Chrome الافتراضي (ملفات تعريف الارتباط، تسجيلات الدخول) إلى جلسة التصحيح |
+| المعامل          | النوع                              | مطلوب | الافتراضي         | الوصف                                                      |
+| ------------------ | --------------------------------- | -------- | --------------- | ---------------------------------------------------------------- |
+| `port`             | number                            | —        | `9222`          | منفذ التصحيح عن بُعد                                            |
+| `mode`             | `"newInstance" \| "freshSession"` | —        | `"newInstance"` | وضع التشغيل                                                      |
+| `copyProfileFiles` | boolean                           | —        | `false`         | نسخ ملف تعريف Chrome الافتراضي (ملفات تعريف الارتباط وتسجيلات الدخول) إلى جلسة التصحيح |
 
 بعد نجاح هذه الأداة، استدعِ `start_session({ platform: "browser", browser: "chrome", attach: true })`.
 
@@ -106,30 +199,30 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ### `navigate`
 
-تحمّل عنوان URL في علامة التبويب الحالية وتنتظر حدث تحميل الصفحة. تُعيد تعيين حالة الصفحة (DOM، بيئة تشغيل JS). **للمتصفح فقط.**
+تُحمّل عنوان URL في علامة التبويب الحالية وتنتظر حدث تحميل الصفحة. تُعيد تعيين حالة الصفحة (DOM وبيئة تشغيل JS). **للمتصفح فقط.**
 
-| المعامل   | النوع  | مطلوب | الوصف                     |
-| --------- | ------ | ----- | ------------------------- |
-| `url`     | string | ✓     | عنوان URL للانتقال إليه   |
+| المعامل | النوع   | مطلوب | الوصف        |
+| --------- | ------ | -------- | ------------------ |
+| `url`     | string | ✓        | عنوان URL المراد الانتقال إليه |
 
 ---
 
 ### `get_tabs`
 
-تعرض جميع علامات تبويب المتصفح مع المعرّف (handle) والعنوان وعنوان URL وأيّها النشطة. استخدمها قبل `switch_tab` للعثور على المعرّف المستهدف. **للمتصفح فقط.**
+تُدرج جميع علامات تبويب المتصفح مع المعرّف (handle) والعنوان وعنوان URL وأيها النشطة. استخدمها قبل `switch_tab` للعثور على المعرّف المستهدف. **للمتصفح فقط.**
 
-بدون معاملات.
+بلا معاملات.
 
 ---
 
 ### `switch_tab`
 
-تنقل التركيز إلى علامة تبويب في المتصفح عبر معرّف النافذة أو فهرس يبدأ من 0. جميع استدعاءات الأدوات اللاحقة تعمل على علامة التبويب النشطة الجديدة. **للمتصفح فقط.**
+تنقل التركيز إلى علامة تبويب في المتصفح عبر معرّف النافذة أو فهرس يبدأ من 0. تعمل جميع استدعاءات الأدوات اللاحقة على علامة التبويب النشطة الجديدة. **للمتصفح فقط.**
 
-| المعامل   | النوع  | مطلوب | الوصف                            |
-| --------- | ------ | ----- | -------------------------------- |
-| `handle`  | string | —     | معرّف النافذة المراد التبديل إليها |
-| `index`   | number | —     | فهرس علامة التبويب يبدأ من 0 (≥ 0) |
+| المعامل | النوع   | مطلوب | الوصف                |
+| --------- | ------ | -------- | -------------------------- |
+| `handle`  | string | —        | معرّف النافذة المراد التبديل إليها |
+| `index`   | number | —        | فهرس علامة التبويب بدءًا من 0 (≥ 0)    |
 
 قدّم إما `handle` أو `index`. احصل على المعرّفات من `get_tabs` أو `wdio://session/current/tabs`.
 
@@ -137,11 +230,11 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ### `switch_frame`
 
-تبدّل سياق إطار WebDriver إلى داخل iframe عبر محدد CSS/XPath، أو تعود إلى المستوى الأعلى إذا حُذف المحدد. تستمر التغييرات؛ إذ تعمل جميع استدعاءات `click_element` و`set_value` و`get_elements` اللاحقة داخل الإطار المُبدَّل إليه حتى تعود منه. تنتظر حتى 5 ثوانٍ لظهور الـ iframe. **للمتصفح فقط.**
+تُبدّل سياق إطار WebDriver إلى iframe عبر مُحدِّد CSS/XPath، أو تعود إلى المستوى الأعلى إذا حُذف المُحدِّد. تستمر التغييرات؛ إذ تعمل جميع استدعاءات `click_element` و`set_value` و`get_elements` اللاحقة داخل الإطار المُبدَّل إليه حتى تعود. تنتظر حتى 5 ثوانٍ لظهور الـ iframe. **للمتصفح فقط.**
 
-| المعامل    | النوع  | مطلوب | الوصف                                                                                  |
-| ---------- | ------ | ----- | -------------------------------------------------------------------------------------- |
-| `selector` | string | —     | محدد CSS/XPath لعنصر الـ iframe. احذفه للعودة إلى الإطار ذي المستوى الأعلى.            |
+| المعامل  | النوع   | مطلوب | الوصف                                                                            |
+| ---------- | ------ | -------- | -------------------------------------------------------------------------------------- |
+| `selector` | string | —        | مُحدِّد CSS/XPath لعنصر iframe. احذفه للعودة إلى الإطار الأعلى. |
 
 ```js
 // التبديل إلى داخل iframe
@@ -158,120 +251,192 @@ switch_frame()
 
 ### `click_element`
 
-تنتظر وجود العنصر، وتمرّر الصفحة لإظهاره، ثم تنقر عليه. تعمل على المتصفح والجوال. على iOS، يُفضَّل استخدام `tap_element`؛ إذ قد تتجاهل الطبقة الأصلية `click_element` أحيانًا.
+تنقر على عنصر. في صفحات الويب تُدرج النتيجة ما تغيّر: العناصر الجديدة مع مراجعها (refs)، أو الصفحة الجديدة. أما في التطبيقات فلا تفعل ذلك، لذا التقط لقطة (snapshot) لرؤية الشاشة الجديدة. الخطوات المتعددة المتتالية ينبغي وضعها في استدعاء واحد لـ `perform_actions`.
 
-| المعامل        | النوع   | مطلوب | القيمة الافتراضية | الوصف                                    |
-| -------------- | ------- | ----- | ------- | ---------------------------------------- |
-| `selector`     | string  | ✓     | —       | محدد CSS أو XPath أو نصي                 |
-| `scrollToView` | boolean | —     | `true`  | تمرير العنصر إلى مجال الرؤية قبل النقر   |
-| `timeout`      | number  | —     | —       | أقصى وقت انتظار (بالمللي ثانية)          |
+| المعامل  | النوع   | مطلوب | الافتراضي | الوصف                                                                                            |
+| ---------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `selector` | string | ✓        | —       | مرجع من `snapshot` (مثل `e12`)، أو مُحدِّد CSS أو XPath أو `button=Exact text` أو `a*=Partial text`  |
 
 ---
 
 ### `set_value`
 
-تمسح حقل إدخال أو textarea وتكتب النص المحدد. تستبدل المحتوى الموجود دائمًا.
+تستبدل نص حقل إدخال أو textarea. في صفحات الويب تُدرج النتيجة ما تغيّر. أما في التطبيقات فلا تفعل ذلك، لذا التقط لقطة لرؤية الشاشة الجديدة. لملء عدة حقول، أو للملء ثم النقر، استخدم استدعاءً واحدًا لـ `perform_actions`.
 
-| المعامل        | النوع   | مطلوب | القيمة الافتراضية | الوصف                                  |
-| -------------- | ------- | ----- | ------- | -------------------------------------- |
-| `selector`     | string  | ✓     | —       | محدد CSS أو XPath أو نصي               |
-| `value`        | string  | ✓     | —       | النص المراد كتابته                     |
-| `scrollToView` | boolean | —     | `true`  | تمرير العنصر إلى مجال الرؤية قبل الكتابة |
-| `timeout`      | number  | —     | —       | أقصى وقت انتظار (بالمللي ثانية)        |
+| المعامل  | النوع   | مطلوب | الافتراضي | الوصف                                                                                            |
+| ---------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `selector` | string | ✓        | —       | مرجع من `snapshot` (مثل `e12`)، أو مُحدِّد CSS أو XPath أو `button=Exact text` أو `a*=Partial text`  |
+| `value`    | string | ✓        | —       | النص المراد إدخاله في العنصر                                                                         |
+
+---
+
+### `select_option`
+
+تختار خيارًا من `<select>` عبر نصه. تُدرج النتيجة ما تغيّر في الصفحة. **للمتصفح فقط.**
+
+| المعامل  | النوع   | مطلوب | الوصف                                                       |
+| ---------- | ------ | -------- | ----------------------------------------------------------------- |
+| `selector` | string | ✓        | مرجع من `snapshot` (مثل `e12`)، أو مُحدِّد لعنصر `<select>` |
+| `value`    | string | ✓        | نص الخيار المراد اختياره                                             |
+
+---
+
+### `press_key`
+
+تضغط مفتاحًا أو تركيبة مفاتيح في العنصر المُركَّز عليه، مثل `Enter` أو `Tab` أو `Escape` أو `Control+a`. تُدرج النتيجة ما تغيّر في الصفحة. **للمتصفح فقط.**
+
+| المعامل | النوع    | مطلوب | الافتراضي | الوصف                                                  |
+| --------- | ------- | -------- | ------- | ------------------------------------------------------------ |
+| `keys`    | string  | ✓        | —       | المفتاح أو التركيبة                                           |
+| `times`   | number  | —        | —       | عدد مرات الضغط، مثلًا لتحريك شريط تمرير (1–100)      |
+
+---
+
+### `perform_actions`
+
+تُشغّل عدة إجراءات في استدعاء واحد، مثل ملء نموذج ثم إرساله، على الصفحة أو شاشة التطبيق. في صفحات الويب تُرجع ما غيّرته كل خطوة. ضع كل خطوات التسلسل في استدعاء واحد بدلًا من إرسال استدعاء أداة لكل خطوة.
+
+يُسمّي كل إدخال في `actions` إحدى قيم `action` التالية: `click` أو `fill` أو `select` أو `check` أو `uncheck` أو `press`. تمثّل `value` النص لـ `fill`، والخيار لـ `select`، والمفاتيح لـ `press`. وتنطبق `times` على `press` فقط.
+
+يتوقف التشغيل عند أول فشل، أو عندما تُحمّل خطوة صفحة جديدة، أو قبل ضغطة مفتاح تلي نقرة أو اختيارًا أو تحديدًا أو إلغاء تحديد غيّر الصفحة. تابع باستخدام المراجع من النتيجة الجديدة. تُرفَض الخطوات التي لا تدعمها الجلسة الحالية قبل تشغيل أي خطوة.
+
+| المعامل           | النوع     | مطلوب | الافتراضي | الوصف                                                                 |
+| ------------------- | -------- | -------- | ------- | --------------------------------------------------------------------------- |
+| `actions`           | object[] | ✓        | —       | الخطوات المراد تشغيلها بالترتيب. خطوة واحدة على الأقل                                         |
+| `actions[].action`  | string   | ✓        | —       | `"click" \| "fill" \| "select" \| "check" \| "uncheck" \| "press"`          |
+| `actions[].selector` | string  | —        | —       | مرجع (مثل `e12`) أو مُحدِّد. لا يُستخدم مع `press`                           |
+| `actions[].value`   | string   | —        | —       | النص لـ `fill`، والخيار لـ `select`، والمفاتيح لـ `press`                      |
+| `actions[].times`   | number   | —        | —       | لـ `press` فقط: عدد التكرار (1–100)                                          |
+
+```js
+perform_actions({ actions: [
+  { action: "fill", selector: "e4", value: "ada@example.com" },
+  { action: "fill", selector: "e5", value: "correct horse" },
+  { action: "click", selector: "e6" },
+] })
+```
 
 ---
 
 ### `scroll`
 
-تمرّر الصفحة بعدد محدد من البكسلات. **للمتصفح فقط.** للجوال، استخدم `swipe`.
+تُمرّر الصفحة بعدد من البكسلات. **للمتصفح فقط.** للجوال، استخدم `swipe`.
 
-| المعامل     | النوع            | مطلوب | القيمة الافتراضية | الوصف              |
-| ----------- | ---------------- | ----- | ------- | ------------------ |
-| `direction` | `"up" \| "down"` | ✓     | —       | اتجاه التمرير      |
-| `pixels`    | number           | —     | `500`   | عدد بكسلات التمرير |
+| المعامل   | النوع             | مطلوب | الافتراضي | الوصف      |
+| ----------- | ---------------- | -------- | ------- | ---------------- |
+| `direction` | `"up" \| "down"` | ✓        | —       | اتجاه التمرير |
+| `pixels`    | number           | —        | `500`   | عدد البكسلات المراد تمريرها |
 
 ## تحليل العناصر
 
+### `snapshot`
+
+تُرجع الصفحة أو شاشة التطبيق كشجرة إمكانية وصول مع مراجع، مثل `button "Save" [ref=e3]`. هذه هي الطريقة الأساسية لقراءة الصفحة: التقط لقطة، ثم مرّر مرجعًا مثل `e12` إلى `click_element` أو `set_value` أو `select_option` أو `perform_actions`. تبقى المراجع من أحدث نتيجة صالحة حتى تتغيّر الصفحة.
+
+افتراضيًا تُدرج اللقطة العناصر التفاعلية فقط وتُسقط النص العادي. مرّر `full: true` لتضمين النص. ومرّر `find` لإرجاع أجزاء الصفحة التي تحتوي على النص فقط، مع مراجعها. ومرّر `viewport: true` لحصر اللقطة فيما يظهر على الشاشة. لا يمكن الجمع بين `find` و`viewport`. الحد الأقصى للّقطات 12,000 حرف، لذا استخدم `find` أو `scope` لتضييق نطاق صفحة كبيرة.
+
+| المعامل  | النوع    | مطلوب | الافتراضي | الوصف                                                                    |
+| ---------- | ------- | -------- | ------- | ------------------------------------------------------------------------------ |
+| `find`     | string  | —        | —       | النص المراد البحث عنه. تُرجع فقط الأجزاء المطابقة من الصفحة، مع المراجع       |
+| `full`     | boolean | —        | `false` | تضمين النص، وليس العناصر التفاعلية فقط                                    |
+| `scope`    | string  | —        | —       | الجزء الواقع أسفل هذا المرجع أو المُحدِّد فقط                                       |
+| `viewport` | boolean | —        | `false` | ما يظهر على الشاشة فقط (لا يُستخدم مع `find`)                              |
+
+```js
+// قراءة الصفحة، ثم التنفيذ على مرجع من النتيجة
+snapshot()
+click_element({ selector: "e12" })
+
+// العثور على جزء الصفحة الذي يذكر مصطلحًا معيّنًا
+snapshot({ find: "Shipping address" })
+```
+
+---
+
 ### `get_elements`
 
-تُعيد العناصر القابلة للتفاعل في الصفحة الحالية مع محددات جاهزة للاستخدام. يُفضَّل استخدام المورد `wdio://session/current/elements` للوعي المحيطي؛ واستخدم هذه الأداة عندما تحتاج إلى التصفية أو الترقيم.
+تُرجع العناصر القابلة للتفاعل في الصفحة الحالية مع مُحدِّدات جاهزة للاستخدام. يُفضَّل استخدام المورد `wdio://session/current/elements` للاطلاع العام؛ واستخدم هذه الأداة عندما تحتاج إلى التصفية أو التقسيم إلى صفحات.
 
-| المعامل             | النوع   | مطلوب | القيمة الافتراضية | الوصف                                       |
-| ------------------- | ------- | ----- | ------- | ------------------------------------------- |
-| `inViewportOnly`    | boolean | —     | `false` | إعادة العناصر المرئية في منفذ العرض فقط     |
-| `includeContainers` | boolean | —     | `false` | تضمين عناصر الحاويات (divs، sections)       |
-| `includeBounds`     | boolean | —     | `false` | تضمين إحداثيات المربع المحيط                |
-| `limit`             | number  | —     | `0`     | الحد الأقصى للعناصر المُعادة (0 = غير محدود) |
-| `offset`            | number  | —     | `0`     | عدد العناصر المراد تخطيها (الترقيم)          |
+**المنصة:** تُدرَج فقط في جلسات `ios` و`android` و`electron`، ولا تُدرَج في جلسات المتصفح. **المجموعة:** `elements`، لذا فعّلها أولًا باستخدام `enable_tools({ groups: ["elements"] })`.
+
+| المعامل           | النوع    | مطلوب | الافتراضي | الوصف                                 |
+| ------------------- | ------- | -------- | ------- | ------------------------------------------- |
+| `inViewportOnly`    | boolean | —        | `false` | إرجاع العناصر المرئية في منطقة العرض فقط       |
+| `includeContainers` | boolean | —        | `false` | تضمين عناصر الحاوية (divs وsections) |
+| `includeBounds`     | boolean | —        | `false` | تضمين إحداثيات المربع المحيط            |
+| `limit`             | number  | —        | `0`     | الحد الأقصى للعناصر المُرجَعة (0 = بلا حد)      |
+| `offset`            | number  | —        | `0`     | عدد العناصر المراد تخطيها (للتقسيم إلى صفحات)               |
 
 ---
 
 ### `get_accessibility_tree`
 
-تُعيد شجرة إمكانية الوصول للصفحة مع الأدوار والأسماء والمحددات. تدعم التصفية والترقيم. **للمتصفح فقط.**
+تُرجع شجرة إمكانية الوصول مع الأدوار والأسماء والمُحدِّدات. تدعم التصفية والتقسيم إلى صفحات. **تُدرَج في جلسات Electron:** يُدرجها تقييد المنصة في [ظهور الأدوات](#tool-visibility) في جلسات `electron` فقط. تعمل في أي سياق ويب، لذا مع `WDIO_MCP_TOOLS=all` تعمل أيضًا في جلسات المتصفح؛ وترفض iOS وAndroid الأصليين.
 
-| المعامل   | النوع    | مطلوب | القيمة الافتراضية | الوصف                                                      |
-| --------- | -------- | ----- | ------- | ---------------------------------------------------------- |
-| `limit`   | number   | —     | `0`     | الحد الأقصى للعقد المُعادة (0 = غير محدود)                 |
-| `offset`  | number   | —     | `0`     | عدد العقد المراد تخطيها (الترقيم)                          |
-| `roles`   | string[] | —     | —       | التصفية حسب أدوار ARIA، مثل `["button", "link", "heading"]` |
+| المعامل | النوع     | مطلوب | الافتراضي | الوصف                                                |
+| --------- | -------- | -------- | ------- | ---------------------------------------------------------- |
+| `limit`   | number   | —        | `0`     | الحد الأقصى للعُقد المُرجَعة (0 = بلا حد)                        |
+| `offset`  | number   | —        | `0`     | عدد العُقد المراد تخطيها (للتقسيم إلى صفحات)                                 |
+| `roles`   | string[] | —        | —       | التصفية حسب أدوار ARIA، مثل `["button", "link", "heading"]` |
 
 ## لقطات الشاشة
 
 ### `get_screenshot`
 
-تلتقط صورة للصفحة أو الشاشة الحالية. تُعيد صورة مُرمَّزة بـ base64، يُعاد تحجيمها وضغطها تلقائيًا لتبقى ضمن حدود سياق النموذج (بحد أقصى 1 ميغابايت، و2000 بكسل).
+تلتقط لقطة شاشة للصفحة أو الشاشة الحالية. تُرجع صورة مُرمَّزة بـ base64، يُعاد تحجيمها وضغطها تلقائيًا لتبقى ضمن حدود سياق النموذج (بحد أقصى 1 ميغابايت و2000 بكسل).
 
-بدون معاملات. يُفضَّل استخدام `wdio://session/current/elements` بدلًا من لقطات الشاشة لاكتشاف العناصر؛ فهو أسرع ويستهلك رموزًا (tokens) أقل بكثير. استخدم لقطات الشاشة للتحقق البصري أو لتصحيح التخطيط.
+بلا معاملات. يُفضَّل استخدام `wdio://session/current/elements` بدلًا من لقطات الشاشة لاكتشاف العناصر؛ فهو أسرع ويستهلك رموزًا (tokens) أقل بكثير. استخدم لقطات الشاشة للتحقق المرئي أو لتصحيح مشكلات التخطيط.
 
 ## إدارة ملفات تعريف الارتباط
 
+تبقى أدوات ملفات تعريف الارتباط مخفية حتى `enable_tools({ groups: ["cookies"] })`.
+
 ### `get_cookies`
 
-تُعيد جميع ملفات تعريف الارتباط للجلسة الحالية، أو ملف تعريف ارتباط واحد حسب الاسم. **للمتصفح فقط.**
+تُرجع جميع ملفات تعريف الارتباط للجلسة الحالية، أو ملفًا واحدًا بالاسم. **للمتصفح فقط.**
 
-| المعامل   | النوع  | مطلوب | الوصف                                              |
-| --------- | ------ | ----- | -------------------------------------------------- |
-| `name`    | string | —     | اسم ملف تعريف الارتباط. احذفه لإعادة جميع الملفات. |
+| المعامل | النوع   | مطلوب | الوصف                              |
+| --------- | ------ | -------- | ---------------------------------------- |
+| `name`    | string | —        | اسم ملف تعريف الارتباط. احذفه لإرجاع جميع ملفات تعريف الارتباط. |
 
 ---
 
 ### `set_cookie`
 
-تعيّن ملف تعريف ارتباط في المتصفح. يجب أن يكون المتصفح موجودًا بالفعل على النطاق المستهدف — لا يمكن تعيين ملفات تعريف الارتباط عبر النطاقات. استخدمها لحقن رموز الجلسة أو علامات الميزات دون المرور بمراحل تسجيل الدخول. **للمتصفح فقط.**
+تُعيّن ملف تعريف ارتباط في المتصفح. يجب أن يكون المتصفح على النطاق المستهدف بالفعل — إذ لا يمكن تعيين ملفات تعريف الارتباط عبر النطاقات. استخدمها لحقن رموز الجلسة أو أعلام الميزات دون المرور بمسارات تسجيل الدخول. **للمتصفح فقط.**
 
-| المعامل    | النوع                         | مطلوب | الوصف                                          |
-| ---------- | ----------------------------- | ----- | ---------------------------------------------- |
-| `name`     | string                        | ✓     | اسم ملف تعريف الارتباط                         |
-| `value`    | string                        | ✓     | قيمة ملف تعريف الارتباط                        |
-| `domain`   | string                        | —     | نطاق ملف تعريف الارتباط (الافتراضي هو النطاق الحالي) |
-| `path`     | string                        | —     | مسار ملف تعريف الارتباط (الافتراضي `/`)        |
-| `expiry`   | number                        | —     | تاريخ الانتهاء كطابع زمني Unix (بالثواني)      |
-| `httpOnly` | boolean                       | —     | علامة HttpOnly                                 |
-| `secure`   | boolean                       | —     | علامة Secure                                   |
-| `sameSite` | `"strict" \| "lax" \| "none"` | —     | سمة SameSite                                   |
+| المعامل  | النوع                          | مطلوب | الوصف                                |
+| ---------- | ----------------------------- | -------- | ------------------------------------------ |
+| `name`     | string                        | ✓        | اسم ملف تعريف الارتباط                                |
+| `value`    | string                        | ✓        | قيمة ملف تعريف الارتباط                               |
+| `domain`   | string                        | —        | نطاق ملف تعريف الارتباط (افتراضيًا النطاق الحالي) |
+| `path`     | string                        | —        | مسار ملف تعريف الارتباط (افتراضيًا `/`)              |
+| `expiry`   | number                        | —        | تاريخ الانتهاء كطابع زمني Unix (بالثواني)         |
+| `httpOnly` | boolean                       | —        | علَم HttpOnly                              |
+| `secure`   | boolean                       | —        | علَم Secure                                |
+| `sameSite` | `"strict" \| "lax" \| "none"` | —        | سمة SameSite                         |
 
 ---
 
 ### `delete_cookies`
 
-تحذف جميع ملفات تعريف الارتباط أو ملفًا محددًا حسب الاسم. **للمتصفح فقط.**
+تحذف جميع ملفات تعريف الارتباط أو ملفًا محددًا بالاسم. **للمتصفح فقط.**
 
-| المعامل   | النوع  | مطلوب | الوصف                                                         |
-| --------- | ------ | ----- | ------------------------------------------------------------- |
-| `name`    | string | —     | اسم ملف تعريف الارتباط المراد حذفه. احذفه لحذف جميع الملفات. |
+| المعامل | النوع   | مطلوب | الوصف                                        |
+| --------- | ------ | -------- | -------------------------------------------------- |
+| `name`    | string | —        | اسم ملف تعريف الارتباط المراد حذفه. احذفه لحذف جميع ملفات تعريف الارتباط. |
 
 ## إيماءات اللمس (الجوال)
 
 ### `tap_element`
 
-تستدعي `element.tap()` على عنصر مطابق أو تنقر عند إحداثيات مطلقة على الشاشة. استخدمها على iOS عندما يتم تجاهل `click_element`؛ فالنقر هو الإيماءة الأصلية التي يستجيب لها iOS. **للجوال فقط.**
+تستدعي `element.tap()` على عنصر مطابق أو تنقر عند إحداثيات مطلقة على الشاشة. استخدمها على iOS عندما يُتجاهَل `click_element`؛ فالنقر (tap) هو الإيماءة الأصلية التي يستجيب لها iOS. **للجوال فقط.**
 
-| المعامل    | النوع  | مطلوب | الوصف                                          |
-| ---------- | ------ | ----- | ---------------------------------------------- |
-| `selector` | string | —     | محدد العنصر                                    |
-| `x`        | number | —     | الإحداثي X للنقر على الشاشة (في حال عدم وجود محدد) |
-| `y`        | number | —     | الإحداثي Y للنقر على الشاشة (في حال عدم وجود محدد) |
+| المعامل  | النوع   | مطلوب | الوصف                                  |
+| ---------- | ------ | -------- | -------------------------------------------- |
+| `selector` | string | —        | مُحدِّد العنصر                             |
+| `x`        | number | —        | الإحداثي X للنقر على الشاشة (في حال عدم وجود مُحدِّد) |
+| `y`        | number | —        | الإحداثي Y للنقر على الشاشة (في حال عدم وجود مُحدِّد) |
 
 قدّم إما `selector` أو الإحداثيات `x`/`y`.
 
@@ -279,45 +444,45 @@ switch_frame()
 
 ### `swipe`
 
-تنفّذ إيماءة سحب على كامل الشاشة. الاتجاه هو اتجاه حركة المحتوى (مثلًا `"up"` يمرّر القائمة إلى الأعلى). استخدمها للتمرير إلى ما بعد الحدود المرئية. لتحريك عنصر محدد، استخدم `drag_and_drop`. **للجوال فقط.** للمتصفحات، استخدم `scroll`.
+تُنفّذ إيماءة سحب على كامل الشاشة. الاتجاه هو اتجاه حركة المحتوى (مثلًا `"up"` يُمرّر القائمة إلى الأعلى). استخدمها للتمرير إلى ما بعد الحدود المرئية. لتحريك عنصر محدد، استخدم `drag_and_drop`. **للجوال فقط.** للمتصفحات، استخدم `scroll`.
 
-| المعامل     | النوع                                 | مطلوب | القيمة الافتراضية | الوصف                                  |
-| ----------- | ------------------------------------- | ----- | -------------- | -------------------------------------- |
-| `direction` | `"up" \| "down" \| "left" \| "right"` | ✓     | —              | اتجاه السحب                            |
-| `duration`  | number                                | —     | `500`          | مدة السحب (بالمللي ثانية، 100–5000)    |
-| `percent`   | number                                | —     | `0.5` / `0.95` | نسبة الشاشة المراد سحبها (0–1)         |
+| المعامل   | النوع                                  | مطلوب | الافتراضي        | الوصف                       |
+| ----------- | ------------------------------------- | -------- | -------------- | --------------------------------- |
+| `direction` | `"up" \| "down" \| "left" \| "right"` | ✓        | —              | اتجاه السحب                   |
+| `duration`  | number                                | —        | `500`          | مدة السحب (بالمللي ثانية، 100–5000)     |
+| `percent`   | number                                | —        | `0.5` / `0.95` | نسبة الشاشة المراد سحبها (0–1) |
 
 ---
 
 ### `drag_and_drop`
 
-تسحب عنصرًا إلى عنصر آخر أو إلى إحداثيات معينة. **للجوال فقط.**
+تسحب عنصرًا إلى عنصر آخر أو إلى إحداثيات. **للجوال فقط.**
 
-| المعامل          | النوع  | مطلوب | القيمة الافتراضية | الوصف                                          |
-| ---------------- | ------ | ----- | ------- | ---------------------------------------------- |
-| `sourceSelector` | string | ✓     | —       | العنصر المصدر المراد سحبه                      |
-| `targetSelector` | string | —     | —       | العنصر الهدف المراد الإفلات عليه               |
-| `x`              | number | —     | —       | إزاحة X للهدف (في حال عدم وجود targetSelector) |
-| `y`              | number | —     | —       | إزاحة Y للهدف (في حال عدم وجود targetSelector) |
-| `duration`       | number | —     | —       | مدة السحب (بالمللي ثانية، 100–5000)            |
+| المعامل        | النوع   | مطلوب | الافتراضي | الوصف                            |
+| ---------------- | ------ | -------- | ------- | -------------------------------------- |
+| `sourceSelector` | string | ✓        | —       | العنصر المصدر المراد سحبه                 |
+| `targetSelector` | string | —        | —       | العنصر الهدف المراد الإفلات عليه            |
+| `x`              | number | —        | —       | إزاحة X للهدف (في حال عدم وجود targetSelector) |
+| `y`              | number | —        | —       | إزاحة Y للهدف (في حال عدم وجود targetSelector) |
+| `duration`       | number | —        | —       | مدة السحب (بالمللي ثانية، 100–5000)           |
 
 ## تبديل السياق (الجوال)
 
 ### `get_contexts`
 
-تُعيد سياقات الأتمتة المتاحة والسياق النشط حاليًا. استخدمها قبل `switch_context` لاكتشاف أهداف `NATIVE_APP` و`WEBVIEW_*`. **للجوال فقط.**
+تُرجع سياقات الأتمتة المتاحة والسياق النشط حاليًا. استخدمها قبل `switch_context` لاكتشاف الأهداف `NATIVE_APP` و`WEBVIEW_*`. **للجوال فقط.**
 
-بدون معاملات.
+بلا معاملات.
 
 ---
 
 ### `switch_context`
 
-تبدّل بين سياقات الأتمتة الأصلية وسياقات webview في تطبيق جوال هجين. مطلوبة قبل استخدام محددات CSS/XPath داخل webview مضمّن. **للجوال فقط.**
+تُبدّل بين سياقات الأتمتة الأصلية (native) وسياقات webview في تطبيق جوال هجين. مطلوبة قبل استخدام مُحدِّدات CSS/XPath داخل webview مُضمَّن. **للجوال فقط.**
 
-| المعامل   | النوع  | مطلوب | الوصف                                                          |
-| --------- | ------ | ----- | -------------------------------------------------------------- |
-| `context` | string | ✓     | اسم السياق، مثل `"NATIVE_APP"`، `"WEBVIEW_com.example.app"`    |
+| المعامل | النوع   | مطلوب | الوصف                                                    |
+| --------- | ------ | -------- | -------------------------------------------------------------- |
+| `context` | string | ✓        | اسم السياق، مثل `"NATIVE_APP"` و`"WEBVIEW_com.example.app"` |
 
 احصل على أسماء السياقات المتاحة من `get_contexts` أو `wdio://session/current/contexts`.
 
@@ -329,7 +494,7 @@ get_contexts()
 // 2. التبديل إلى الـ webview لاستخدام CSS/XPath
 switch_context({ context: "WEBVIEW_com.example.app" })
 
-// 3. التفاعل مع عناصر الـ webview باستخدام محددات CSS
+// 3. التفاعل مع عناصر الـ webview باستخدام مُحدِّدات CSS
 click_element({ selector: "#login-button" })
 
 // 4. العودة إلى السياق الأصلي لواجهة المستخدم الأصلية
@@ -340,11 +505,11 @@ switch_context({ context: "NATIVE_APP" })
 
 ### `rotate_device`
 
-تدير الجهاز إلى الوضع العمودي أو الأفقي وتنتظر اكتمال الدوران من نظام التشغيل. استخدمها لاختبار التخطيطات المعتمدة على الاتجاه. **للجوال فقط.**
+تُدير الجهاز إلى الوضع العمودي أو الأفقي وتنتظر اكتمال الدوران من قِبل نظام التشغيل. استخدمها لاختبار التخطيطات المعتمدة على الاتجاه. **للجوال فقط.**
 
-| المعامل       | النوع                       | مطلوب | الوصف          |
-| ------------- | --------------------------- | ----- | -------------- |
-| `orientation` | `"PORTRAIT" \| "LANDSCAPE"` | ✓     | الاتجاه المستهدف |
+| المعامل     | النوع                        | مطلوب | الوصف        |
+| ------------- | --------------------------- | -------- | ------------------ |
+| `orientation` | `"PORTRAIT" \| "LANDSCAPE"` | ✓        | الاتجاه المستهدف |
 
 ---
 
@@ -352,52 +517,52 @@ switch_context({ context: "NATIVE_APP" })
 
 تُخفي لوحة المفاتيح البرمجية. استدعِها بعد إدخال النص عندما تحجب لوحة المفاتيح العناصر التي تحتاجها لاحقًا. لا تفعل شيئًا إذا كانت مخفية بالفعل. **للجوال فقط.**
 
-بدون معاملات.
+بلا معاملات.
 
 ---
 
 ### `set_geolocation`
 
-تتجاوز إحداثيات GPS للجهاز طوال الجلسة. تؤثر على `navigator.geolocation` على الويب وعلى خدمات الموقع على الجوال. يجب منح أذونات الموقع للتطبيق مسبقًا.
+تتجاوز إحداثيات GPS للجهاز طوال الجلسة. تؤثر في `navigator.geolocation` على الويب وفي خدمات الموقع على الجوال. يجب منح أذونات الموقع للتطبيق مسبقًا. تبقى مخفية حتى `enable_tools({ groups: ["device"] })`.
 
-| المعامل     | النوع  | مطلوب | الوصف                    |
-| ----------- | ------ | ----- | ------------------------ |
-| `latitude`  | number | ✓     | خط العرض (−90 إلى 90)    |
-| `longitude` | number | ✓     | خط الطول (−180 إلى 180)  |
-| `altitude`  | number | —     | الارتفاع بالأمتار        |
+| المعامل   | النوع   | مطلوب | الوصف             |
+| ----------- | ------ | -------- | ----------------------- |
+| `latitude`  | number | ✓        | خط العرض (من −90 إلى 90)    |
+| `longitude` | number | ✓        | خط الطول (من −180 إلى 180) |
+| `altitude`  | number | —        | الارتفاع بالأمتار      |
 
 ## دورة حياة التطبيق (الجوال)
 
 ### `get_app_state`
 
-تُعيد حالة دورة الحياة الحالية لتطبيق جوال. **للجوال فقط.**
+تُرجع حالة دورة الحياة الحالية لتطبيق جوال. **للجوال فقط.**
 
-| المعامل    | النوع  | مطلوب | الوصف                                                           |
-| ---------- | ------ | ----- | --------------------------------------------------------------- |
-| `bundleId` | string | ✓     | معرّف حزمة iOS أو اسم حزمة Android، مثل `"com.example.app"`     |
+| المعامل  | النوع   | مطلوب | الوصف                                                     |
+| ---------- | ------ | -------- | --------------------------------------------------------------- |
+| `bundleId` | string | ✓        | معرّف حزمة iOS أو اسم حزمة Android، مثل `"com.example.app"` |
 
-تُعيد إحدى القيم: `not installed`، `not running`، `background (suspended)`، `background`، `foreground`.
+تُرجع إحدى القيم: `not installed` أو `not running` أو `background (suspended)` أو `background` أو `foreground`.
 
 ## أدوات المتصفح المساعدة
 
 ### `emulate_device`
 
-تحاكي جهاز جوال أو جهازًا لوحيًا في جلسة المتصفح الحالية (تعيّن منفذ العرض وDPR ووكيل المستخدم وأحداث اللمس). تتطلب جلسة مُفعّل فيها BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. **للمتصفح فقط.**
+تحاكي جهاز جوال أو جهازًا لوحيًا في جلسة المتصفح الحالية (تُعيّن منطقة العرض وDPR ووكيل المستخدم وأحداث اللمس). تتطلب جلسة مُفعَّلًا فيها BiDi: ‏`start_session({ capabilities: { webSocketUrl: true } })`. **للمتصفح فقط.** تبقى مخفية حتى `enable_tools({ groups: ["device"] })`.
 
-| المعامل   | النوع  | مطلوب | الوصف                                                                                                                   |
-| --------- | ------ | ----- | ----------------------------------------------------------------------------------------------------------------------- |
-| `device`  | string | —     | اسم الإعداد المسبق للجهاز (مثل `"iPhone 15"`، `"Pixel 7"`). احذفه لعرض الإعدادات المسبقة. مرّر `"reset"` لاستعادة إعدادات سطح المكتب الافتراضية. |
+| المعامل | النوع   | مطلوب | الوصف                                                                                                             |
+| --------- | ------ | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `device`  | string | —        | اسم الإعداد المسبق للجهاز (مثل `"iPhone 15"` و`"Pixel 7"`). احذفه لإدراج الإعدادات المسبقة. مرّر `"reset"` لاستعادة الإعدادات الافتراضية لسطح المكتب. |
 
 ---
 
 ### `execute_script`
 
-تنفّذ JavaScript في المتصفح أو أوامر الجوال عبر Appium.
+تُنفّذ JavaScript في المتصفح أو أوامر الجوال عبر Appium.
 
-| المعامل   | النوع  | مطلوب | الوصف                                                         |
-| --------- | ------ | ----- | ------------------------------------------------------------- |
-| `script`  | string | ✓     | كود JS (للمتصفح) أو أمر Appium مثل `"mobile: pressKey"`       |
-| `args`    | any[]  | —     | الوسائط المُمرّرة إلى السكربت أو الأمر                        |
+| المعامل | النوع   | مطلوب | الوصف                                                   |
+| --------- | ------ | -------- | ------------------------------------------------------------- |
+| `script`  | string | ✓        | شيفرة JS (للمتصفح) أو أمر Appium مثل `"mobile: pressKey"` |
+| `args`    | any[]  | —        | الوسائط المُمرَّرة إلى السكربت أو الأمر                     |
 
 **المتصفح:** استخدم `return` لاستعادة القيم.
 
@@ -405,57 +570,170 @@ switch_context({ context: "NATIVE_APP" })
 // الحصول على عنوان الصفحة
 execute_script({ script: "return document.title" })
 
-// تمرير العنصر إلى مجال الرؤية
+// تمرير العنصر إلى منطقة العرض
 execute_script({ script: "arguments[0].scrollIntoView()", args: ["#my-element"] })
 ```
 
 **الجوال (Appium):** يستخدم صيغة `mobile: <command>`.
 
 ```javascript
-// الضغط على زر الرجوع في Android
+// الضغط على مفتاح الرجوع في Android
 execute_script({ script: "mobile: pressKey", args: [{ keycode: 4 }] })
 
-// تنشيط التطبيق (iOS/Android)
+// تفعيل التطبيق (iOS/Android)
 execute_script({ script: "mobile: activateApp", args: [{ bundleId: "com.example.app" }] })
 
 // رابط عميق (iOS)
 execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bundleId: "com.example.app" }] })
 ```
 
-## مزوّدو الخدمات السحابية
+---
+
+### `open_web_extension`
+
+تُثبّت إضافة ويب عبر WebDriver BiDi وتفتح إحدى صفحات الإضافة، كي تتمكن الأدوات الأخرى من فحص واجهتها والتحكم بها. **للمتصفح فقط.** تتطلب جلسة مُفعَّلًا فيها BiDi: ‏`start_session({ capabilities: { webSocketUrl: true } })`. تبقى مخفية حتى `enable_tools({ groups: ["extensions"] })`.
+
+استخدم صيغة `base64` للجلسات السحابية أو البعيدة التي لا يستطيع فيها مشغّل المتصفح قراءة نظام ملفات خادم MCP.
+
+| المعامل               | النوع                                                  | مطلوب | الوصف                                                                                  |
+| ----------------------- | ----------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `extensionData`         | object                                                | ✓        | إحدى الصيغ `{ type: "path", path }` (مجلد غير مُحزَّم)، أو `{ type: "archivePath", path }` (أرشيف مُحزَّم)، أو `{ type: "base64", value }` (أرشيف مُرمَّز بـ base64). المسارات تكون على الطرف البعيد |
+| `path`                  | string                                                | ✓        | صفحة داخل الإضافة، مثل `options.html` أو `popup.html`. تُتجاهَل الشرطات المائلة في البداية |
+
+```js
+// تثبيت إضافة غير مُحزَّمة وفتح صفحة خياراتها
+open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
+```
+
+## Electron
+
+تعمل أدوات Electron فقط في جلسات Electron التي تبدأ باستخدام `start_session({ platform: "electron" })`، ولا تُدرَج إلا أثناء نشاط مثل هذه الجلسة.
+
+### `execute_electron_script`
+
+تُنفّذ JavaScript في العملية الرئيسية لـ Electron، مع إمكانية الوصول إلى واجهات Electron البرمجية. هذا تنفيذ شيفرة بصلاحيات مرتفعة، لذا استخدمها فقط مع سكربتات موثوقة. **لـ Electron فقط.**
+
+| المعامل | النوع   | مطلوب | الوصف                                                                                                  |
+| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `script`  | string | ✓        | متن JavaScript. يوفّر `electron` واجهات Electron البرمجية، ويوفّر `args` القيم المُمرَّرة، ويُعيد `return` نتيجة |
+| `args`    | any[]  | —        | قيم تُتاح للسكربت بوصفها `args[0]` و`args[1]` وهكذا                                        |
+
+```js
+execute_electron_script({ script: "return electron.app.getName()" })
+
+execute_electron_script({ script: "return args[0] + 1", args: [41] })
+```
+
+---
+
+### `trigger_electron_deeplink`
+
+تُطلق رابطًا عميقًا عبر تطبيق Electron قيد التشغيل. يجب أن تكون الجلسة قد بدأت مع `electronDeeplinkScheme`، وأن يطابقه مخطط عنوان URL. تلزم الملفات الثنائية المُحزَّمة للروابط العميقة على Windows وLinux. **لـ Electron فقط.**
+
+| المعامل | النوع   | مطلوب | الوصف                                                                        |
+| --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
+| `url`     | string | ✓        | URI الرابط العميق، مثل `myapp://route/settings`. يجب أن يكون عنوان URL صالحًا بمخطط الجلسة |
+
+## المحاكاة (Mocking)
+
+تقتصر المحاكاة على الجلسة التي أنشأتها. تبقى أدوات المحاكاة الثلاث مخفية حتى `enable_tools({ groups: ["mocks"] })`. تستهدف المحاكاة إما المتصفح أو واجهة Electron برمجية، ويُحدَّد ذلك عبر `mockType`. القيمة الافتراضية لـ `mockType` هي `browser` في جلسات WebDriver، وهي مطلوبة في جلسات Electron. لا تدعم جلسات Appium المحاكاة.
+
+| المعامل    | النوع                    | مطلوب                  | الوصف                                                                       |
+| ------------ | ----------------------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `mockType`   | `"browser" \| "electron"` | في جلسات Electron         | نوع المحاكاة المراد إنشاؤها أو قراءتها. القيمة الافتراضية `browser` في جلسات WebDriver |
+| `apiName`    | string                  | لمحاكاة `electron`          | وحدة واجهة Electron البرمجية، مثل `dialog` أو `app` أو `clipboard`                       |
+| `funcName`   | string                  | لمحاكاة `electron`          | دالة الواجهة البرمجية، مثل `showOpenDialog` أو `getName`                               |
+| `url`        | string                  | لمحاكاة `browser`           | نمط glob لعنوان URL المراد اعتراضه، مثل `**/api/todos`                                      |
+| `method`     | string                  | —                         | لمحاكاة المتصفح فقط: مُرشِّح طريقة الطلب، مثل `get`                          |
+
+### `mock`
+
+تُهيّئ محاكاة مقتصرة على الجلسة. تعترض محاكاة المتصفح طلبات الشبكة التي تطابق `url`، وتحتاج إلى جلسة مُفعَّلًا فيها BiDi، تبدأ مع `capabilities: { webSocketUrl: true }`. أما محاكاة Electron فتستبدل دالة من واجهة Electron البرمجية في العملية الرئيسية وتحتاج إلى جلسة Electron.
+
+احذف `behavior` للمراقبة. عندها تُسجّل المحاكاة الطلبات المطابقة دون تعديلها، وتقرؤها باستخدام `get_mock_calls`. تحتفظ المحاكاة الموجودة بسلوكها المُهيَّأ عند استدعاء `mock` مجددًا دون سلوك، لذا استخدم `manage_mock` مع `action: "reset"` لإعادتها إلى وضع المراقبة فقط.
+
+| المعامل    | النوع                                                                                                              | مطلوب | الافتراضي                                              | الوصف                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `behavior`   | `"mockReturnValue" \| "mockReturnValueOnce" \| "mockResolvedValue" \| "mockResolvedValueOnce" \| "mockRejectedValue" \| "mockRejectedValueOnce"` (Electron)، أو `"respond" \| "respondOnce" \| "abort" \| "abortOnce" \| "redirect" \| "redirectOnce"` (المتصفح) | — | Electron: ‏`mockReturnValue`. المتصفح: لا شيء (مراقبة) | ما تفعله المحاكاة. تنطبق سلوكيات `Once` على الاستدعاء المطابق التالي فقط          |
+| `value`      | أي JSON                                                                                                          | —        | —                                                    | Electron: القيمة المراد إرجاعها أو الحلّ أو الرفض بها. المتصفح مع `respond`: نص الاستجابة، وهو مطلوب (`""` لنص فارغ). المتصفح مع `redirect`: عنوان URL الهدف، وهو مطلوب. احذفها مع `abort` وعند المراقبة |
+| `statusCode` | number                                                                                                            | —        | —                                                    | لسلوكيات `respond` في المتصفح فقط: رمز حالة الاستجابة                                                                                                 |
+| `headers`    | كائن من السلاسل النصية                                                                                                 | —        | —                                                    | لسلوكيات `respond` في المتصفح فقط: تجاوزات ترويسات الاستجابة                                                                                            |
+
+تحتفظ الاستدعاءات المتكررة بسجل الاستدعاءات. تبقى قيم `Once` المُدرَجة في قائمة الانتظار بعد استدعاءات `Once` الإضافية، لكن أي سلوك دائم لاحق (سلوك ليس من نوع `Once` مثل `respond` أو `abort` أو `redirect` أو `mockResolvedValue`) يستبدل قائمة الانتظار.
+
+```js
+// مراقبة كل طلب إلى الواجهة البرمجية دون تغييره
+mock({ url: "**/api/**" })
+get_mock_calls({ url: "**/api/**" })
+
+// الرد على طلبات GET إلى الواجهة البرمجية بقائمة فارغة
+mock({ url: "**/api/todos", method: "get", behavior: "respond", value: "[]", statusCode: 200, headers: { "content-type": "application/json" } })
+
+// جعل الاستدعاء التالي لـ dialog.showOpenDialog يُحَل كأنه أُلغي، في جلسة Electron
+mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", behavior: "mockResolvedValueOnce", value: { canceled: true, filePaths: [] } })
+```
+
+---
+
+### `get_mock_calls`
+
+تقرأ وسائط كل استدعاء مُسجَّل لمحاكاة ما، باستخدام حقول الاستهداف نفسها الخاصة بـ `mock`. تُرجع `{ "calls": [...], "callCount": n }` بصيغة JSON. تفشل إذا لم توجد محاكاة لذلك الهدف بعد. **للقراءة فقط.**
+
+```js
+get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog" })
+```
+
+---
+
+### `manage_mock`
+
+تُدير محاكاة موجودة، باستخدام حقول الاستهداف نفسها الخاصة بـ `mock`. يُحدّد `action` مدى عمق التنظيف:
+
+| `action`  | التأثير                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------------------- |
+| `clear`   | يُزيل سجل الاستدعاءات. ويبقى السلوك المُهيَّأ كما هو                                          |
+| `reset`   | يُزيل سجل الاستدعاءات والسلوك المُهيَّأ وأي قيم `Once` في قائمة الانتظار. وتستمر المحاكاة في المراقبة  |
+| `restore` | يُعيد السلوك الأصلي ويُحرّر المحاكاة. ويُعيد استدعاء `mock` لاحق إنشاءها              |
+
+```js
+manage_mock({ url: "**/api/todos", action: "restore" })
+```
+
+## المزوّدون السحابيون
 
 ### `list_apps`
 
-تعرض التطبيقات المرفوعة إلى مزوّد سحابي (BrowserStack App Automate، أو Sauce Labs App Storage، أو TestMu، أو TestingBot Storage). تقرأ بيانات الاعتماد الخاصة بكل مزوّد من متغيرات البيئة.
+تُدرج التطبيقات المرفوعة إلى مزوّد سحابي (BrowserStack App Automate أو Sauce Labs App Storage أو TestMu أو TestingBot Storage أو Digital.ai Applications). تقرأ بيانات الاعتماد الخاصة بكل مزوّد من البيئة. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["cloud-apps"] })`.
 
-| المعامل            | النوع                                                       | مطلوب | القيمة الافتراضية | الوصف                                          |
-| ------------------ | ----------------------------------------------------------- | ----- | ---------------- | ---------------------------------------------- |
-| `provider`         | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | ✓     | —                | المزوّد السحابي                                |
-| `sortBy`           | `"app_name" \| "uploaded_at"`                               | —     | `"uploaded_at"`  | ترتيب الفرز                                    |
-| `organizationWide` | boolean                                                     | —     | `false`          | (لـ BrowserStack فقط) عرض جميع مرفوعات المؤسسة |
-| `limit`            | number                                                      | —     | `20`             | الحد الأقصى للنتائج                            |
-| `region`           | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`       | —     | `"eu-central-1"` | منطقة Sauce Labs                               |
+| المعامل          | النوع                                                                                       | مطلوب | الافتراضي          | الوصف                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------ | -------- | ---------------- | --------------------------------------------------------------------------- |
+| `provider`         | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai"`                  | ✓        | —                | المزوّد السحابي                                                              |
+| `sortBy`           | `"app_name" \| "uploaded_at"`                                                               | —        | `"uploaded_at"`  | ترتيب الفرز                                                                  |
+| `organizationWide` | boolean                                                                                    | —        | `false`          | (لـ BrowserStack فقط) إدراج التطبيقات التي رفعها جميع المستخدمين في المؤسسة      |
+| `limit`            | number                                                                                     | —        | `20`             | الحد الأقصى للنتائج. ينطبق عندما تكون `organizationWide` بقيمة `true`                      |
+| `region`           | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                      | —        | `"eu-central-1"` | منطقة Sauce Labs                                                           |
 
 ```js
-// عرض التطبيقات لدى المزوّدين الأربعة
+// إدراج التطبيقات لدى كل مزوّد
 list_apps({ provider: "browserstack" })
 list_apps({ provider: "saucelabs", region: "us-west-1" })
 list_apps({ provider: "testmu" })
 list_apps({ provider: "testingbot" })
+list_apps({ provider: "digitalai" })
 ```
 
 ---
 
 ### `upload_app`
 
-ترفع ملف `.apk` أو `.ipa` محليًا إلى مزوّد سحابي (BrowserStack، أو Sauce Labs، أو TestMu، أو TestingBot). تُعيد عنوان URL للتطبيق لاستخدامه في `start_session`.
+ترفع ملف `.apk` أو `.ipa` محليًا إلى مزوّد سحابي (BrowserStack أو Sauce Labs أو TestMu أو TestingBot أو Digital.ai). تُرجع عنوان URL للتطبيق لاستخدامه في `start_session`. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["cloud-apps"] })`.
 
-| المعامل    | النوع                                                       | مطلوب | القيمة الافتراضية | الوصف                                                 |
-| ---------- | ----------------------------------------------------------- | ----- | ---------------- | ----------------------------------------------------- |
-| `provider` | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | ✓     | —                | المزوّد السحابي                                       |
-| `path`     | string                                                      | ✓     | —                | المسار المطلق لملف `.apk` أو `.ipa`                   |
-| `customId` | string                                                      | —     | —                | معرّف مخصص اختياري للإشارة إلى التطبيق لاحقًا         |
-| `region`   | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`       | —     | `"eu-central-1"` | منطقة Sauce Labs                                      |
+| المعامل  | النوع                                                                                       | مطلوب | الافتراضي          | الوصف                                      |
+| ---------- | ------------------------------------------------------------------------------------------ | -------- | ---------------- | ------------------------------------------------ |
+| `provider` | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai"`                  | ✓        | —                | المزوّد السحابي                                   |
+| `path`     | string                                                                                     | ✓        | —                | المسار المطلق لملف `.apk` أو `.ipa`       |
+| `customId` | string                                                                                     | —        | —                | معرّف مخصّص اختياري للإشارة إلى التطبيق لاحقًا |
+| `region`   | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                      | —        | `"eu-central-1"` | منطقة Sauce Labs                                |
 
 ```js
 // الرفع إلى كل مزوّد
@@ -463,4 +741,26 @@ upload_app({ provider: "browserstack", path: "/path/to/app.apk" })
 upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", region: "us-west-1" })
 upload_app({ provider: "testmu", path: "/path/to/app.apk" })
 upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
+upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
+```
+
+## التوثيق
+
+### `query_docs`
+
+تبحث في توثيق WebdriverIO الرسمي وتُرجع المقتطفات الأكثر صلة، ولكل منها عنوان صفحتها ومسار أقسامها و`path` ودرجتها. يُجلَب محتوى التوثيق عند أول استخدام ويُخزَّن مؤقتًا محليًا. لا ترتبط بجلسة، وهي للقراءة فقط، وتُدرَج على كل المنصات. تُعاد النتائج بصيغة TOON.
+
+استعلم بكلمتين إلى ثلاث كلمات مفتاحية مميّزة، لا بجملة. فكل من `appium setup` و`devtools trace.zip` و`allure reporter` يُرجع الصفحة الصحيحة أولًا، بينما يُضعف السؤال الكامل الترتيب. وقد تتعارض كلمة أيضًا مع صفحة غير ذات صلة: فـ `wire` تطابق Wire Protocol، لذا إذا أخفق استعلام، فأعد المحاولة بعنوان الصفحة الدقيق. للتصفح بدلًا من البحث، اقرأ المورد `wdio://docs/index` للحصول على عنوان كل صفحة ومعرّفها المختصر (slug)، ثم `wdio://docs/page/{slug}` للحصول على صفحة واحدة كاملة.
+
+استشهد بـ `path` لأي صفحة تعتمد عليها.
+
+| المعامل  | النوع    | مطلوب | الافتراضي | الوصف                                                                        |
+| ---------- | ------- | -------- | ------- | ---------------------------------------------------------------------------------- |
+| `query`    | string  | ✓        | —       | من 2 إلى 3 كلمات مفتاحية مميّزة: اسم واجهة برمجية، أو مفتاح إعدادات، أو عنوان صفحة، أو ميزة           |
+| `limit`    | number  | —        | `5`     | عدد النتائج (1–20)                                                           |
+| `fullPage` | boolean | —        | `false` | إرجاع الصفحات المطابقة كاملة بدلًا من المقتطفات                                  |
+
+```js
+query_docs({ query: "appium setup" })
+query_docs({ query: "devtools trace.zip", fullPage: true, limit: 3 })
 ```

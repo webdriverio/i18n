@@ -1,14 +1,14 @@
 ---
 id: debugging
 title: تصحيح الأخطاء
-description: "تصحيح أخطاء اختبارات WebdriverIO باستخدام browser.debug أو نقاط التوقف في VS Code أو WebStorm، واستراتيجيات للتعامل مع الاختبارات غير المستقرة، وتحليل أداء وحدة المعالجة المركزية والذاكرة (heap)."
+description: "تصحيح أخطاء اختبارات WebdriverIO باستخدام browser.debug، وإعادة تشغيل عمليات التشغيل الفاشلة عبر DevTools، ونقاط التوقف في VS Code أو WebStorm، واستراتيجيات للتعامل مع الاختبارات غير المستقرة، وتحليل أداء CPU والذاكرة (heap)."
 ---
 
 يصبح تصحيح الأخطاء أكثر صعوبة بشكل ملحوظ عندما تقوم عدة عمليات بتشغيل عشرات الاختبارات في متصفحات متعددة.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/_bw_VWn5IzU" frameborder="0" allowFullScreen></iframe>
 
-في البداية، من المفيد للغاية تقليل التوازي عن طريق تعيين `maxInstances` إلى `1`، واستهداف ملفات المواصفات (specs) والمتصفحات التي تحتاج إلى تصحيح أخطائها فقط.
+في البداية، من المفيد للغاية تقييد التوازي عن طريق تعيين `maxInstances` إلى `1`، واستهداف ملفات المواصفات (specs) والمتصفحات التي تحتاج إلى تصحيح أخطائها فقط.
 
 في `wdio.conf`:
 
@@ -26,13 +26,13 @@ export const config = {
 }
 ```
 
-## أمر التصحيح (Debug)
+## أمر Debug
 
-في كثير من الحالات، يمكنك استخدام [`browser.debug()`](/docs/api/browser/debug) لإيقاف الاختبار مؤقتًا وفحص المتصفح.
+في كثير من الحالات، يمكنك استخدام [`browser.debug()`](/docs/api/browser/debug) لإيقاف اختبارك مؤقتًا وفحص المتصفح.
 
-ستنتقل واجهة سطر الأوامر أيضًا إلى وضع REPL. يتيح لك هذا الوضع تجربة الأوامر والعناصر الموجودة على الصفحة. في وضع REPL، يمكنك الوصول إلى كائن `browser`&mdash;أو الدالتين `$` و`$$`&mdash;كما تفعل في اختباراتك.
+ستتحول واجهة سطر الأوامر أيضًا إلى وضع REPL. يتيح لك هذا الوضع تجربة الأوامر والعناصر الموجودة على الصفحة. في وضع REPL، يمكنك الوصول إلى كائن `browser`&mdash;أو الدالتين `$` و`$$`&mdash;كما تفعل في اختباراتك.
 
-عند استخدام `browser.debug()`، ستحتاج على الأرجح إلى زيادة مهلة مشغل الاختبارات لمنعه من إفشال الاختبار بسبب استغراقه وقتًا طويلًا. على سبيل المثال:
+عند استخدام `browser.debug()`، ستحتاج على الأرجح إلى زيادة مهلة مشغّل الاختبار لمنعه من إفشال الاختبار بسبب استغراقه وقتًا طويلًا. على سبيل المثال:
 
 في `wdio.conf`:
 
@@ -42,24 +42,31 @@ jasmineOpts: {
 }
 ```
 
-راجع [المهلات الزمنية](timeouts) لمزيد من المعلومات حول كيفية القيام بذلك باستخدام أطر عمل أخرى.
+راجع [المهلات](timeouts) لمزيد من المعلومات حول كيفية القيام بذلك باستخدام أطر عمل أخرى.
 
-لمتابعة الاختبارات بعد التصحيح، استخدم في الطرفية الاختصار `^C` أو الأمر `.exit`.
+لمتابعة الاختبارات بعد تصحيح الأخطاء، استخدم في الطرفية الاختصار `^C` أو الأمر `.exit`.
 
-### الإيقاف المؤقت لوكيل برمجة (`--debug=agent`)
+### الإيقاف المؤقت لوكيل برمجي (`--debug=agent`)
 
-يرفع الأمر `wdio run --debug=agent` مهلة إطار العمل إلى 24 ساعة ويوقف العامل (worker) مؤقتًا عندما يستدعي ملف المواصفات `await browser.debug()` أو عند فشل اختبار. يطبع التشغيل سطرًا مثل:
+يرفع الأمر `wdio run --debug=agent` مهلة إطار العمل إلى 24 ساعة ويوقف العامل (worker) مؤقتًا عندما تستدعي ملف المواصفات `await browser.debug()` أو عندما يفشل اختبار. يطبع التشغيل سطرًا مثل:
 
 ```text
 Paused in cart.e2e.ts › adds a blue t-shirt. Inspect with `wdio session -s debug-0-0 snapshot`, continue with `wdio session -s debug-0-0 resume`.
 ```
 
-افحص المتصفح المتوقف مؤقتًا باستخدام [`wdio session`](/docs/session/debug) (`snapshot`، `exec`، …)، ثم استخدم `wdio session -s debug-0-0 resume` للمتابعة. يؤدي الأمر `wdio session -s debug-0-0 close` إلى إفشال الاختبار المتوقف مع الرسالة `Session closed from wdio session`. اسم الجلسة هو `debug-<cid>` (`debug-0-0` للعامل الأول). بقية سير العمل هذا موجودة في قسم [WebdriverIO Session](/docs/session).
-## التهيئة الديناميكية
+افحص المتصفح المتوقف مؤقتًا باستخدام [`wdio session`](/docs/session/debug) (`snapshot`، `exec`، …)، ثم استخدم `wdio session -s debug-0-0 resume` للمتابعة. يؤدي الأمر `wdio session -s debug-0-0 close` إلى إفشال الاختبار المتوقف مع الرسالة `Session closed from wdio session`. اسم الجلسة هو `debug-<cid>` (‏`debug-0-0` للعامل الأول). بقية سير العمل هذا موجودة في قسم [جلسة WebdriverIO](/docs/session).
 
-لاحظ أن `wdio.conf.js` يمكن أن يحتوي على كود Javascript. وبما أنك على الأرجح لا ترغب في تغيير قيمة المهلة بشكل دائم إلى يوم واحد، فقد يكون من المفيد غالبًا تغيير هذه الإعدادات من سطر الأوامر باستخدام متغير بيئة.
+## إعادة تشغيل اختبار فاشل باستخدام DevTools
 
-باستخدام هذه التقنية، يمكنك تغيير التهيئة ديناميكيًا:
+يوقف `browser.debug()` مؤقتًا اختبارًا لا يزال قيد التشغيل. لمعرفة سبب فشل اختبار بالفعل، بما في ذلك الاختبار الذي يفشل في CI فقط، تسجّل [WebdriverIO DevTools](/docs/devtools) لكل أمر الصفحة ولقطة الشاشة وطلبات الشبكة ومخرجات وحدة التحكم، بحيث يمكنك تتبع التشغيل خطوة بخطوة لاحقًا. ثبّت `@wdio/devtools-service`، وأضف `'devtools'` إلى `services` في `wdio.conf`، وشغّل ملف المواصفات الفاشل، ثم اختر الأمر الفاشل في لوحة التحكم. في CI، يحتفظ وضع التتبع (trace mode) بملف قابل لإعادة التشغيل لكل اختبار فاشل.
+
+يشرح دليل [تصحيح أخطاء اختبارات WebdriverIO](/docs/devtools/debug-webdriverio-tests) خطوة بخطوة اختبارًا يفشل على جهازك، واختبارًا يفشل في CI فقط، واختبارًا غير مستقر. ويعمل الأمر نفسه مع اختبارات [Selenium](/docs/devtools/debug-selenium-tests) (‏JavaScript وPython) و[Nightwatch](/docs/devtools/debug-nightwatch-tests).
+
+## الإعدادات الديناميكية
+
+لاحظ أن `wdio.conf.js` يمكن أن يحتوي على كود Javascript. وبما أنك على الأرجح لا تريد تغيير قيمة المهلة إلى يوم واحد بشكل دائم، فقد يكون من المفيد غالبًا تغيير هذه الإعدادات من سطر الأوامر باستخدام متغير بيئة.
+
+باستخدام هذه التقنية، يمكنك تغيير الإعدادات ديناميكيًا:
 
 ```js
 const debug = process.env.DEBUG
@@ -79,7 +86,7 @@ export const config = {
 }
 ```
 
-يمكنك بعد ذلك إضافة العلامة `debug` كبادئة لأمر `wdio`:
+يمكنك بعد ذلك إضافة علامة `debug` قبل الأمر `wdio`:
 
 ```
 $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
@@ -89,23 +96,23 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 
 ## تصحيح الأخطاء باستخدام Visual Studio Code (VSCode)
 
-إذا كنت ترغب في تصحيح أخطاء اختباراتك باستخدام نقاط التوقف في أحدث إصدار من VSCode، فلديك خياران لبدء المصحح، والخيار الأول هو الطريقة الأسهل:
- 1. إرفاق المصحح تلقائيًا
- 2. إرفاق المصحح باستخدام ملف تهيئة
+إذا كنت تريد تصحيح أخطاء اختباراتك باستخدام نقاط التوقف في أحدث إصدار من VSCode، فلديك خياران لبدء مصحح الأخطاء، والخيار 1 هو الطريقة الأسهل:
+ 1. إرفاق مصحح الأخطاء تلقائيًا
+ 2. إرفاق مصحح الأخطاء باستخدام ملف إعدادات
 
-### تبديل الإرفاق التلقائي في VSCode
+### تفعيل الإرفاق التلقائي في VSCode
 
-يمكنك إرفاق المصحح تلقائيًا باتباع الخطوات التالية في VSCode:
+يمكنك إرفاق مصحح الأخطاء تلقائيًا باتباع هذه الخطوات في VSCode:
  - اضغط CMD + Shift + P (في Linux وMacos) أو CTRL + Shift + P (في Windows)
  - اكتب "attach" في حقل الإدخال
  - اختر "Debug: Toggle Auto Attach"
  - اختر "Only With Flag"
 
- هذا كل شيء! الآن عند تشغيل اختباراتك (تذكر أنك ستحتاج إلى تعيين العلامة --inspect في التهيئة كما هو موضح سابقًا) سيبدأ المصحح تلقائيًا ويتوقف عند أول نقطة توقف يصل إليها.
+ هذا كل شيء! الآن عند تشغيل اختباراتك (تذكّر أنك ستحتاج إلى تعيين العلامة --inspect في إعداداتك كما هو موضح سابقًا) سيبدأ مصحح الأخطاء تلقائيًا ويتوقف عند أول نقطة توقف يصل إليها.
 
-### ملف تهيئة VSCode
+### ملف إعدادات VSCode
 
-من الممكن تشغيل جميع ملفات المواصفات أو ملفات محددة منها. يجب إضافة تهيئة (تهيئات) التصحيح إلى `.vscode/launch.json`، ولتصحيح ملف مواصفات محدد أضف التهيئة التالية:
+من الممكن تشغيل جميع ملفات المواصفات أو ملفات محددة منها. يجب إضافة إعدادات تصحيح الأخطاء إلى `.vscode/launch.json`، ولتصحيح أخطاء ملف مواصفات محدد أضف الإعدادات التالية:
 ```
 {
     "name": "run select spec",
@@ -124,7 +131,7 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 },
 ```
 
-لتشغيل جميع ملفات المواصفات، أزل `"--spec", "${file}"` من `"args"`
+لتشغيل جميع ملفات المواصفات، احذف `"--spec", "${file}"` من `"args"`
 
 مثال: [.vscode/launch.json](https://github.com/mgrybyk/webdriverio-devtools/blob/master/.vscode/launch.json)
 
@@ -132,54 +139,57 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 
 ## REPL ديناميكي مع Atom
 
-إذا كنت من مستخدمي [Atom](https://atom.io/) المتمرسين، يمكنك تجربة [`wdio-repl`](https://github.com/kurtharriger/wdio-repl) من تطوير [@kurtharriger](https://github.com/kurtharriger)، وهو REPL ديناميكي يتيح لك تنفيذ أسطر كود مفردة في Atom. شاهد [هذا](https://www.youtube.com/watch?v=kdM05ChhLQE) الفيديو على YouTube لمشاهدة عرض توضيحي.
+إذا كنت من محترفي [Atom](https://atom.io/) فيمكنك تجربة [`wdio-repl`](https://github.com/kurtharriger/wdio-repl) من تطوير [@kurtharriger](https://github.com/kurtharriger)، وهو REPL ديناميكي يتيح لك تنفيذ أسطر كود مفردة في Atom. شاهد [هذا](https://www.youtube.com/watch?v=kdM05ChhLQE) الفيديو على YouTube لمشاهدة عرض توضيحي.
 
 ## تصحيح الأخطاء باستخدام WebStorm / Intellij
-يمكنك إنشاء تهيئة تصحيح node.js بهذا الشكل:
+يمكنك إنشاء إعدادات تصحيح أخطاء node.js على النحو التالي:
 ![Screenshot from 2021-05-29 17-33-33](https://user-images.githubusercontent.com/18728354/120088460-81844c00-c0a5-11eb-916b-50f21c8472a8.png)
-شاهد هذا [الفيديو على YouTube](https://www.youtube.com/watch?v=Qcqnmle6Wu8) لمزيد من المعلومات حول كيفية إنشاء التهيئة.
+شاهد [فيديو YouTube](https://www.youtube.com/watch?v=Qcqnmle6Wu8) هذا لمزيد من المعلومات حول كيفية إنشاء الإعدادات.
 
 ## تصحيح أخطاء الاختبارات غير المستقرة
 
-قد يكون تصحيح أخطاء الاختبارات غير المستقرة (flaky) صعبًا حقًا، لذا إليك بعض النصائح حول كيفية محاولة إعادة إنتاج النتيجة غير المستقرة التي حصلت عليها في بيئة CI محليًا.
+قد يكون تصحيح أخطاء الاختبارات غير المستقرة (flaky) صعبًا جدًا، لذا إليك بعض النصائح حول كيفية محاولة إعادة إنتاج النتيجة غير المستقرة التي حصلت عليها في CI محليًا.
+
+### مقارنة تشغيل فاشل بتشغيل ناجح
+تحتفظ ميزة [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) في DevTools بالتشغيل الفاشل، وتعيد تشغيل الاختبار، وتصطف التشغيلين أمرًا بأمر مع بيانات الشبكة ووحدة التحكم الخاصة بهما، بحيث يتم تمييز أول نقطة يختلفان فيها. راجع [تصحيح أخطاء اختبار غير مستقر](/docs/devtools/debug-webdriverio-tests#debug-a-flaky-test).
 
 ### الشبكة
-لتصحيح عدم الاستقرار المتعلق بالشبكة، استخدم الأمر [throttleNetwork](https://webdriver.io/docs/api/browser/throttleNetwork).
+لتصحيح عدم الاستقرار المرتبط بالشبكة، استخدم الأمر [throttleNetwork](https://webdriver.io/docs/api/browser/throttleNetwork).
 ```js
 await browser.throttleNetwork('Regular3G')
 ```
 
 ### سرعة العرض
-لتصحيح عدم الاستقرار المتعلق بسرعة الجهاز، استخدم الأمر [throttleCPU](https://webdriver.io/docs/api/browser/throttleCPU).
-سيؤدي ذلك إلى عرض صفحاتك بشكل أبطأ، وهو ما قد يحدث لأسباب عديدة مثل تشغيل عمليات متعددة في بيئة CI مما قد يبطئ اختباراتك.
+لتصحيح عدم الاستقرار المرتبط بسرعة الجهاز، استخدم الأمر [throttleCPU](https://webdriver.io/docs/api/browser/throttleCPU).
+سيؤدي ذلك إلى عرض صفحاتك بشكل أبطأ، وهو ما قد ينتج عن أسباب عديدة مثل تشغيل عمليات متعددة في CI والتي قد تبطئ اختباراتك.
 ```js
 await browser.throttleCPU(4)
 ```
 
-### سرعة تنفيذ الاختبارات
+### سرعة تنفيذ الاختبار
 
-إذا بدا أن اختباراتك لا تتأثر، فمن الممكن أن يكون WebdriverIO أسرع من التحديث الصادر عن إطار عمل الواجهة الأمامية / المتصفح. يحدث هذا عند استخدام التأكيدات المتزامنة، إذ لا تتاح لـ WebdriverIO أي فرصة لإعادة محاولة هذه التأكيدات. إليك بعض أمثلة الكود التي قد تفشل بسبب ذلك:
+إذا بدت اختباراتك غير متأثرة، فمن الممكن أن يكون WebdriverIO أسرع من التحديث الصادر عن إطار عمل الواجهة الأمامية / المتصفح. يحدث هذا عند استخدام التأكيدات المتزامنة (synchronous assertions) لأن WebdriverIO لا تتاح له فرصة إعادة محاولة هذه التأكيدات بعد ذلك. بعض أمثلة الكود التي قد تتعطل بسبب ذلك:
 ```js
-expect(elementList.length).toEqual(7) // list might not be populated at the time of the assertion
-expect(await elem.getText()).toEqual('this button was clicked 3 times') // text might not be updated yet at the time of assertion resulting in an error ("this button was clicked 2 times" does not match the expected "this button was clicked 3 times")
-expect(await elem.isDisplayed()).toBe(true) // might not be displayed yet
+expect(elementList.length).toEqual(7) // قد لا تكون القائمة قد امتلأت وقت التأكيد
+expect(await elem.getText()).toEqual('this button was clicked 3 times') // قد لا يكون النص قد تحدّث بعد وقت التأكيد مما يؤدي إلى خطأ ("this button was clicked 2 times" لا يطابق القيمة المتوقعة "this button was clicked 3 times")
+expect(await elem.isDisplayed()).toBe(true) // قد لا يكون معروضًا بعد
 ```
-لحل هذه المشكلة، يجب استخدام التأكيدات غير المتزامنة بدلًا من ذلك. ستبدو الأمثلة أعلاه كما يلي:
+لحل هذه المشكلة، يجب استخدام التأكيدات غير المتزامنة (asynchronous assertions) بدلًا من ذلك. ستبدو الأمثلة أعلاه على هذا النحو:
 ```js
 await expect(elementList).toBeElementsArrayOfSize(7)
 await expect(elem).toHaveText('this button was clicked 3 times')
 await expect(elem).toBeDisplayed()
 ```
-باستخدام هذه التأكيدات، سينتظر WebdriverIO تلقائيًا حتى يتحقق الشرط. عند التأكيد على النص، يعني هذا أن العنصر يجب أن يكون موجودًا وأن يكون النص مساويًا للقيمة المتوقعة.
-نتحدث أكثر عن هذا في [دليل أفضل الممارسات](https://webdriver.io/docs/bestpractices#use-the-built-in-assertions).
+باستخدام هذه التأكيدات، سينتظر WebdriverIO تلقائيًا حتى يتحقق الشرط. عند التأكيد على النص، يعني هذا أن العنصر يجب أن يكون موجودًا وأن النص يجب أن يساوي القيمة المتوقعة.
+نتحدث أكثر عن هذا في [دليل أفضل الممارسات](https://webdriver.io/docs/bestpractices#use-the-built-in-assertions) الخاص بنا.
 
 ## تحليل الأداء
 
-يتيح لك WebdriverIO التقاط ملفات تعريف الأداء (profiles) لاختباراتك لتحديد الاختناقات في تنفيذ الاختبارات أو تسربات الذاكرة. يستخدم ذلك إمكانيات التحليل الأصلية في Node.js.
+يتيح لك WebdriverIO التقاط ملفات تعريف الأداء (performance profiles) لاختباراتك لتحديد الاختناقات في تنفيذ الاختبارات أو تسريبات الذاكرة. يستخدم هذا إمكانات التحليل الأصلية في Node.js.
 
-### تحليل وحدة المعالجة المركزية (CPU)
+### تحليل CPU
 
-لالتقاط ملف تعريف CPU، يمكنك استخدام علامة سطر الأوامر `--cpu-prof` أو تعيين `cpuProf: true` في التهيئة.
+لالتقاط ملف تعريف CPU، يمكنك استخدام علامة سطر الأوامر `--cpu-prof` أو تعيين `cpuProf: true` في إعداداتك.
 
 ```bash
 npx wdio run wdio.conf.js --cpu-prof
@@ -189,17 +199,17 @@ npx wdio run wdio.conf.js --cpu-prof
 
 ### تحليل الذاكرة (Heap)
 
-لالتقاط ملف تعريف Heap، استخدم علامة سطر الأوامر `--heap-prof` أو عيّن `heapProf: true` في التهيئة.
+لالتقاط ملف تعريف Heap، استخدم علامة سطر الأوامر `--heap-prof` أو عيّن `heapProf: true` في إعداداتك.
 
 ```bash
 npx wdio run wdio.conf.js --heap-prof
 ```
 
-يُنشئ هذا ملف `.heapprofile` في المجلد `./profiles` (يستخدم محلل heap بأسلوب أخذ العينات). يمكنك تحميله في **Chrome DevTools > Memory > Load** لتحليل استخدام الذاكرة.
+يؤدي ذلك إلى إنشاء ملف `.heapprofile` في المجلد `./profiles` (يستخدم محلل heap بأخذ العينات). يمكنك تحميله في **Chrome DevTools > Memory > Load** لتحليل استخدام الذاكرة.
 
 ### مقاييس التوقيت
 
-عند تفعيل التحليل، يسجل WebdriverIO أيضًا تلقائيًا مقاييس التوقيت لمراحل الإعداد والتنفيذ والإنهاء في اختبارك، مما يساعدك على فهم أين يُستهلك الوقت.
+عند تفعيل التحليل، يسجّل WebdriverIO أيضًا تلقائيًا مقاييس التوقيت لمراحل الإعداد والتنفيذ والإنهاء في اختبارك، مما يساعدك على فهم أين يُستهلك الوقت.
 
 ```
 📊 Performance Metrics:

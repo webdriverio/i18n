@@ -1,7 +1,7 @@
 ---
 id: mcp
 title: MCP (Model Context Protocol)
-description: "Ermöglichen Sie KI-Assistenten, Browser und mobile Apps über den WebdriverIO MCP-Server zu automatisieren, einschließlich Installation, Verwendung mit Claude und verfügbaren Tools."
+description: "Lassen Sie KI-Assistenten Browser und mobile Apps über den WebdriverIO MCP-Server automatisieren, einschließlich Installation, Verwendung mit Claude und verfügbaren Tools."
 ---
 
 ## Was kann es?
@@ -11,15 +11,16 @@ WebdriverIO MCP ist ein **Model Context Protocol (MCP) Server**, der es KI-Assis
 ### Warum WebdriverIO MCP?
 
 -   **Mobile-First**: Im Gegensatz zu reinen Browser-MCP-Servern unterstützt WebdriverIO MCP die Automatisierung nativer iOS- und Android-Apps über Appium
--   **Plattformübergreifende Selektoren**: Die intelligente Elementerkennung generiert automatisch mehrere Locator-Strategien (Accessibility ID, XPath, UiAutomator, iOS-Predicates)
--   **WebdriverIO-Ökosystem**: Basiert auf dem bewährten WebdriverIO-Framework mit seinem umfangreichen Ökosystem an Services und Reportern
+-   **Plattformübergreifende Selektoren**: Die intelligente Elementerkennung generiert automatisch mehrere Lokalisierungsstrategien (Accessibility ID, XPath, UiAutomator, iOS Predicates)
+-   **WebdriverIO-Ökosystem**: Basiert auf dem bewährten WebdriverIO-Framework mit seinem reichhaltigen Ökosystem an Services und Reportern
 
 Es bietet eine einheitliche Schnittstelle für:
 
--   🖥️ **Desktop-Browser** (Chrome, Firefox, Edge, Safari, mit oder ohne Benutzeroberfläche (headless))
+-   🖥️ **Desktop-Browser** (Chrome, Firefox, Edge, Safari, mit oder ohne Benutzeroberfläche)
+-   **Electron-Apps** (Renderer-Automatisierung, Main-Process-Skripte und Deeplinks)
 -   📱 **Native mobile Apps** (iOS-Simulatoren / Android-Emulatoren / echte Geräte über Appium)
--   📳 **Hybride mobile Apps** (Kontextwechsel zwischen Native und WebView über Appium)
--   ☁️ **Cloud-Geräte** (BrowserStack, Sauce Labs, TestMu Clouds für echte Geräte und Browser)
+-   📳 **Hybride mobile Apps** (Wechsel zwischen Native- und WebView-Kontext über Appium)
+-   ☁️ **Cloud-Geräte** (BrowserStack, Sauce Labs, TestMu, TestingBot und Digital.ai Clouds für echte Geräte und Browser)
 
 über das Paket [`@wdio/mcp`](https://www.npmjs.com/package/@wdio/mcp).
 
@@ -28,8 +29,8 @@ Dies ermöglicht KI-Assistenten:
 -   **Browser starten und steuern** mit konfigurierbaren Abmessungen, Headless-Modus und optionaler initialer Navigation
 -   **Websites navigieren** und mit Elementen interagieren (klicken, tippen, scrollen)
 -   **Seiteninhalte analysieren** über den Accessibility Tree und die Erkennung sichtbarer Elemente mit Paginierungsunterstützung
--   **Screenshots aufnehmen**, die automatisch optimiert werden (skaliert, auf maximal 1MB komprimiert)
--   **Cookies verwalten** für das Session-Handling
+-   **Screenshots aufnehmen**, die automatisch optimiert werden (skaliert, auf max. 1MB komprimiert)
+-   **Cookies verwalten** für die Sitzungsverwaltung
 -   **Mobile Geräte steuern** einschließlich Gesten (Tippen, Wischen, Drag and Drop)
 -   **Kontexte wechseln** in hybriden Apps zwischen Native und WebView
 -   **Skripte ausführen** - JavaScript in Browsern, Appium-Mobile-Befehle auf Geräten
@@ -39,7 +40,7 @@ Dies ermöglicht KI-Assistenten:
 :::info
 
 HINWEIS für mobile Apps
-Die mobile Automatisierung erfordert einen laufenden Appium-Server mit den entsprechenden installierten Treibern. Siehe [Voraussetzungen](#prerequisites) für Anweisungen zur Einrichtung.
+Die mobile Automatisierung erfordert einen laufenden Appium-Server mit den entsprechend installierten Treibern. Siehe [Voraussetzungen](#prerequisites) für Anweisungen zur Einrichtung.
 
 :::
 
@@ -59,7 +60,7 @@ npm install -g @wdio/mcp
 
 ## Verwendung mit Claude
 
-Um WebdriverIO MCP mit Claude zu verwenden, ändern Sie die Konfigurationsdatei:
+Um WebdriverIO MCP mit Claude zu verwenden, passen Sie die Konfigurationsdatei an:
 
 ```json
 {
@@ -72,17 +73,17 @@ Um WebdriverIO MCP mit Claude zu verwenden, ändern Sie die Konfigurationsdatei:
 }
 ```
 
-Starten Sie nach dem Hinzufügen der Konfiguration Ihre Umgebung neu. Die WebdriverIO MCP-Tools stehen dann für Browser- und mobile Automatisierungsaufgaben zur Verfügung.
+Starten Sie Ihre Umgebung nach dem Hinzufügen der Konfiguration neu. Die WebdriverIO MCP-Tools stehen dann für Browser- und Mobile-Automatisierungsaufgaben zur Verfügung.
 
 ### Verwendung mit Claude Code
 
-Claude Code erkennt MCP-Server automatisch. Sie können es in der `.claude/settings.json` oder `.mcp.json` Ihres Projekts konfigurieren.
+Claude Code erkennt MCP-Server automatisch. Sie können es in der Datei `.claude/settings.json` oder `.mcp.json` Ihres Projekts konfigurieren.
 
 Oder fügen Sie es global zur .claude.json hinzu, indem Sie Folgendes ausführen:
 ```bash
 claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 ```
-Überprüfen Sie es, indem Sie den Befehl `/mcp` in Claude Code ausführen.
+Überprüfen Sie dies, indem Sie den Befehl `/mcp` in Claude Code ausführen.
 
 ## Schnellstart-Beispiele
 
@@ -97,7 +98,7 @@ Bitten Sie Claude, Browser-Aufgaben zu automatisieren:
 "Find all visible links on the page"
 ```
 
-### Automatisierung mobiler Apps
+### Mobile-App-Automatisierung
 
 Bitten Sie Claude, mobile Apps zu automatisieren:
 
@@ -108,44 +109,54 @@ Bitten Sie Claude, mobile Apps zu automatisieren:
 "Take a screenshot of the current screen"
 ```
 
-## Funktionen
+## Fähigkeiten
 
 ### Browser-Automatisierung
 
 | Funktion | Beschreibung |
 |---------|-------------|
-| **Session-Verwaltung** | Chrome, Firefox, Edge oder Safari im Headed-/Headless-Modus mit benutzerdefinierten Abmessungen starten; Verbindung zu einer bestehenden Chrome-Instanz über CDP herstellen |
+| **Sitzungsverwaltung** | Chrome, Firefox, Edge oder Safari im Headed-/Headless-Modus mit benutzerdefinierten Abmessungen starten; an eine bestehende Chrome-Instanz über CDP anhängen |
 | **Navigation** | Zu URLs navigieren; mehrere Tabs verwalten |
 | **Element-Interaktion** | Elemente anklicken, Text eingeben, Elemente über verschiedene Selektoren finden |
 | **Seitenanalyse** | Interagierbare Elemente (mit Paginierung) und Accessibility Tree (mit Rollenfilterung) abrufen |
-| **Screenshots** | Screenshots aufnehmen (automatisch auf maximal 1MB optimiert) |
+| **Screenshots** | Screenshots aufnehmen (automatisch auf max. 1MB optimiert) |
 | **Scrollen** | Um konfigurierbare Pixelwerte nach oben/unten scrollen |
 | **Cookie-Verwaltung** | Cookies abrufen, setzen und löschen |
-| **Geräteemulation** | Mobile/Tablet-Viewports im Browser emulieren (BiDi erforderlich) |
+| **Geräte-Emulation** | Mobile/Tablet-Viewports im Browser emulieren (BiDi erforderlich) |
 | **Skriptausführung** | Benutzerdefiniertes JavaScript im Browser-Kontext ausführen |
 
-### Automatisierung mobiler Apps (iOS/Android)
+### Electron-Automatisierung
 
 | Funktion | Beschreibung |
 |---------|-------------|
-| **Session-Verwaltung** | Apps auf Simulatoren, Emulatoren oder echten Geräten starten |
+| **Sitzungsverwaltung** | Eine Electron-App mit `platform: "electron"` starten; Deeplink-Schema und Projektstammverzeichnis werden beim Start festgelegt |
+| **Renderer-Automatisierung** | Die Renderer-Benutzeroberfläche der App automatisieren |
+| **Main-Process-Skripte** | JavaScript mit Zugriff auf die Electron-APIs im Main Process ausführen |
+| **Deeplinks** | Deeplinks über die laufende App auslösen |
+| **Mocking** | Electron-API-Funktionen mocken (erfordert `enable_tools` für die Gruppe `mocks`) |
+
+### Mobile-App-Automatisierung (iOS/Android)
+
+| Funktion | Beschreibung |
+|---------|-------------|
+| **Sitzungsverwaltung** | Apps auf Simulatoren, Emulatoren oder echten Geräten starten |
 | **Touch-Gesten** | Tippen (Element oder Koordinaten), Wischen, Drag and Drop |
-| **Elementerkennung** | Intelligente Elementerkennung mit mehreren Locator-Strategien und Paginierung |
+| **Elementerkennung** | Intelligente Elementerkennung mit mehreren Lokalisierungsstrategien und Paginierung |
 | **App-Lebenszyklus** | App-Status abrufen (Vordergrund, Hintergrund, nicht laufend, nicht installiert) |
 | **Kontextwechsel** | Zwischen Native- und WebView-Kontexten in hybriden Apps wechseln |
 | **Gerätesteuerung** | Gerät drehen, Tastatursteuerung, GPS-Überschreibung |
-| **Berechtigungen** | Automatische Behandlung von Berechtigungen und Alerts |
+| **Berechtigungen** | Automatische Behandlung von Berechtigungen und Warnmeldungen |
 | **Skriptausführung** | Appium-Mobile-Befehle ausführen (pressKey, deepLink, shell usw.) |
 
 ### Cloud-Anbieter
 
 | Funktion | Beschreibung |
 |---------|-------------|
-| **Browser-Sessions** | Browser-Sessions auf BrowserStack, Sauce Labs, TestMu oder TestingBot ausführen (Windows, macOS, Linux) |
-| **Mobile Sessions** | App-Sessions auf echten Geräten über BrowserStack, Sauce Labs, TestMu oder TestingBot ausführen |
-| **App-Verwaltung** | `.apk`/`.ipa`-Dateien hochladen; zuvor hochgeladene Apps bei allen vier Anbietern auflisten |
-| **Lokaler Tunnel** | Anbieterspezifische Tunnel-Binaries für den Zugriff auf localhost automatisch verwalten |
-| **Reporting** | Sessions mit Projekt-/Build-/Session-Labels versehen (funktioniert bei allen Anbietern identisch) |
+| **Browser-Sitzungen** | Browser-Sitzungen auf BrowserStack, Sauce Labs, TestMu, TestingBot oder Digital.ai ausführen (Windows, macOS, Linux) |
+| **Mobile Sitzungen** | App-Sitzungen auf echten Geräten über BrowserStack, Sauce Labs, TestMu, TestingBot oder Digital.ai ausführen |
+| **App-Verwaltung** | `.apk`/`.ipa`-Dateien hochladen; zuvor hochgeladene Apps bei allen fünf Anbietern auflisten |
+| **Lokaler Tunnel** | Anbieterspezifische Tunnel-Binärdateien für den Zugriff auf localhost automatisch verwalten |
+| **Reporting** | Sitzungen mit Projekt-/Build-/Sitzungs-Labels versehen (funktioniert bei allen Anbietern identisch) |
 
 ## Voraussetzungen
 
@@ -154,7 +165,7 @@ Bitten Sie Claude, mobile Apps zu automatisieren:
 -   **Chrome, Firefox, Edge oder Safari** muss installiert sein
 -   WebdriverIO übernimmt die automatisierte Treiberverwaltung
 
-### Mobile Automatisierung
+### Mobile-Automatisierung
 
 #### iOS
 
@@ -204,9 +215,9 @@ Bitten Sie Claude, mobile Apps zu automatisieren:
 
 ## Architektur
 
-### Wie es funktioniert
+### Funktionsweise
 
-WebdriverIO MCP fungiert als Brücke zwischen KI-Assistenten und Browser-/Mobile-Automatisierung:
+WebdriverIO MCP fungiert als Brücke zwischen KI-Assistenten und der Browser-/Mobile-Automatisierung:
 
 ```
 ┌─────────────────┐     MCP Protocol      ┌─────────────────┐
@@ -224,11 +235,12 @@ WebdriverIO MCP fungiert als Brücke zwischen KI-Assistenten und Browser-/Mobile
             └───────────────┘             └───────────────┘             └───────────────┘
 ```
 
-### Session-Verwaltung
+### Sitzungsverwaltung
 
--   **Single-Session-Modell**: Es kann immer nur eine Browser- ODER App-Session gleichzeitig aktiv sein
--   **Der Session-Status** wird global über Tool-Aufrufe hinweg beibehalten
--   **Automatisches Trennen**: Sessions mit beibehaltenem Status (`noReset: true`) werden beim Schließen automatisch getrennt
+-   **Benannte Mehrfachsitzungen**: Geben Sie einer Sitzung in `start_session` oder `attach_session` einen `name`, und sie läuft parallel zu den anderen, wenn sie mit `onExisting: "keep"` gestartet wird. Ohne `keep` ersetzt eine neue Sitzung die aktive
+-   **Zielauswahl**: Jedes Tool außer den sitzungslosen (`start_session`, `attach_session`, `launch_chrome`, `list_apps`, `upload_app`, `query_docs`, `enable_tools`) akzeptiert ein `session`-Argument mit einem Sitzungsnamen oder einer ID. Ohne dieses verwendet das Tool die Standardsitzung. Ergebnisse erhalten das Präfix `[session: name (id8)]`, wenn ein Ziel übergeben wird oder mehr als eine Sitzung aktiv ist
+-   **Der Sitzungsstatus** wird global über Tool-Aufrufe hinweg beibehalten
+-   **Automatisches Trennen**: Sitzungen mit beibehaltenem Status (`noReset: true`) werden beim Schließen automatisch getrennt
 
 ### Elementerkennung
 
@@ -238,11 +250,11 @@ WebdriverIO MCP fungiert als Brücke zwischen KI-Assistenten und Browser-/Mobile
 -   Gibt Elemente mit CSS-Selektoren, IDs, Klassen und ARIA-Informationen zurück
 -   Unterstützt Viewport-Filterung und Paginierung
 
-#### Mobile (native Apps)
+#### Mobile (Native Apps)
 
--   Verwendet effizientes Parsen des XML-Seitenquelltexts (2 HTTP-Aufrufe vs. 600+ bei herkömmlichen Abfragen)
+-   Verwendet effizientes Parsen des XML-Seitenquelltexts (2 HTTP-Aufrufe gegenüber 600+ bei herkömmlichen Abfragen)
 -   Plattformspezifische Elementklassifizierung für Android und iOS
--   Generiert mehrere Locator-Strategien pro Element:
+-   Generiert mehrere Lokalisierungsstrategien pro Element:
     -   Accessibility ID (plattformübergreifend, am stabilsten)
     -   Resource ID / Name-Attribut
     -   Text- / Label-Abgleich
@@ -273,7 +285,7 @@ a*=Partial Link Text
 ### Mobile (plattformübergreifend)
 
 ```
-# Accessibility ID (empfohlen - funktioniert auf iOS & Android)
+# Accessibility ID (empfohlen - funktioniert unter iOS & Android)
 ~loginButton
 
 # Android UiAutomator
@@ -292,48 +304,69 @@ android=new UiSelector().text("Login")
 
 ## Verfügbare Tools
 
-Der MCP-Server bietet 29 Tools für Browser- und mobile Automatisierung. Siehe [Tools](./mcp/tools) für die vollständige Referenz.
+Der MCP-Server stellt 42 Tools für die Browser-, Electron- und Mobile-Automatisierung bereit. Siehe [Tools](./mcp/tools) für die vollständige Referenz, einschließlich der Information, welche Tools verborgen sind, bis eine Gruppe mit `enable_tools` aktiviert wird (siehe [Tool-Sichtbarkeit](./mcp/tools#tool-visibility)).
+
+### Empfohlener Arbeitsablauf
+
+1. Erstellen Sie einen `snapshot`, um die Seite auszulesen. Dessen Refs, wie z. B. `e12`, sind das, was die anderen Tools als Selektoren akzeptieren.
+2. Arbeiten Sie mit diesen Refs über `click_element`, `set_value` oder `select_option`.
+3. Senden Sie bei mehreren aufeinanderfolgenden Schritten, etwa dem Ausfüllen und anschließenden Absenden eines Formulars, einen einzigen `perform_actions`-Aufruf statt eines Aufrufs pro Schritt.
+
+Refs aus dem letzten Ergebnis bleiben gültig, bis sich die Seite ändert. Erstellen Sie danach einen neuen Snapshot.
 
 | Tool | Plattform | Beschreibung |
 |------|----------|-------------|
-| `start_session` | alle | Eine Browser- oder mobile Session starten (lokal oder Cloud-Anbieter) |
-| `close_session` | alle | Die aktuelle Session schließen oder trennen |
-| `launch_chrome` | Browser | Chrome mit Remote-Debugging für CDP-Verbindung öffnen |
-| `navigate` | Browser | Eine URL im aktuellen Tab laden |
-| `get_tabs` | Browser | Alle geöffneten Tabs auflisten |
-| `switch_tab` | Browser | Einen Tab über Handle oder Index fokussieren |
-| `switch_frame` | Browser | Per Selektor in einen iframe oder zurück zur obersten Ebene wechseln |
-| `click_element` | Browser | Ein Element anklicken |
-| `set_value` | alle | Text in ein Eingabefeld eingeben |
-| `scroll` | Browser | Die Seite nach oben oder unten scrollen |
-| `get_elements` | alle | Interagierbare Elemente abrufen (mit Filterung + Paginierung) |
-| `get_accessibility_tree` | Browser | Accessibility Tree abrufen (mit Rollenfilterung) |
-| `get_screenshot` | alle | Screenshot aufnehmen (automatisch optimiert) |
-| `get_cookies` | Browser | Alle Cookies oder ein bestimmtes Cookie abrufen |
-| `set_cookie` | Browser | Ein Browser-Cookie setzen |
-| `delete_cookies` | Browser | Alle oder ein Cookie löschen |
-| `emulate_device` | Browser | Den Viewport eines Mobil-/Tablet-Geräts emulieren |
-| `execute_script` | alle | JavaScript (Browser) oder Appium-Befehle (Mobile) ausführen |
-| `tap_element` | Mobile | Auf ein Element oder Bildschirmkoordinaten tippen |
-| `swipe` | Mobile | Wischgeste in eine Richtung |
-| `drag_and_drop` | Mobile | Zwischen Elementen oder Koordinaten ziehen |
-| `get_contexts` | Mobile | Verfügbare Native-/WebView-Kontexte auflisten |
-| `switch_context` | Mobile | Zwischen Native- und WebView-Kontexten wechseln |
-| `rotate_device` | Mobile | In Hoch- oder Querformat drehen |
-| `hide_keyboard` | Mobile | Die Software-Tastatur ausblenden |
-| `set_geolocation` | alle | GPS-Koordinaten des Geräts überschreiben |
-| `get_app_state` | Mobile | Lebenszyklus-Status der App abrufen |
-| `list_apps` | Cloud | Hochgeladene Apps auflisten (BrowserStack, Sauce Labs, TestMu, TestingBot) |
-| `upload_app` | Cloud | Eine `.apk`/`.ipa` zu einem Cloud-Anbieter hochladen |
+| `start_session` | all | Eine Browser-, Electron- oder Mobile-Sitzung starten (lokal oder Cloud-Anbieter) |
+| `attach_session` | all | An eine bestehende WebDriver- oder Appium-Sitzung per ID oder Name anhängen (Gruppe `attach`) |
+| `close_session` | all | Eine Sitzung schließen oder von ihr trennen |
+| `launch_chrome` | browser | Chrome mit Remote-Debugging für CDP-Attach öffnen (Gruppe `attach`) |
+| `navigate` | browser | Eine URL im aktuellen Tab laden |
+| `get_tabs` | browser | Alle geöffneten Tabs auflisten |
+| `switch_tab` | browser | Einen Tab per Handle oder Index fokussieren |
+| `switch_frame` | browser | Per Selektor in einen iframe wechseln oder zurück zur obersten Ebene |
+| `scroll` | browser | Die Seite nach oben oder unten scrollen |
+| `click_element` | all | Ein Element anklicken (Ref oder Selektor) |
+| `set_value` | all | Den Text eines Eingabefelds ersetzen (Ref oder Selektor) |
+| `select_option` | browser | Eine `<select>`-Option anhand ihres Textes auswählen |
+| `press_key` | browser | Eine Taste oder Tastenkombination im fokussierten Element drücken |
+| `perform_actions` | all | Mehrere Klick-, Ausfüll-, Auswahl-, Anhak-, Abhak- oder Tastendruck-Schritte in einem Aufruf ausführen |
+| `snapshot` | all | Accessibility Tree mit Refs für die Seite oder den App-Bildschirm |
+| `get_elements` | ios, android, electron | Interagierbare Elemente abrufen (mit Filterung + Paginierung) (Gruppe `elements`) |
+| `get_accessibility_tree` | electron | Accessibility Tree abrufen (mit Rollenfilterung) |
+| `get_screenshot` | all | Screenshot aufnehmen (automatisch optimiert) |
+| `get_cookies` | browser | Alle Cookies oder ein bestimmtes Cookie abrufen (Gruppe `cookies`) |
+| `set_cookie` | browser | Ein Browser-Cookie setzen (Gruppe `cookies`) |
+| `delete_cookies` | browser | Alle oder ein Cookie löschen (Gruppe `cookies`) |
+| `emulate_device` | browser | Einen Mobile-/Tablet-Geräte-Viewport emulieren (Gruppe `device`) |
+| `set_geolocation` | all | GPS-Koordinaten des Geräts überschreiben (Gruppe `device`) |
+| `execute_script` | all | JavaScript (Browser) oder Appium-Befehle (Mobile) ausführen |
+| `execute_electron_script` | electron | JavaScript im Electron Main Process ausführen |
+| `trigger_electron_deeplink` | electron | Einen Deeplink über die laufende Electron-App auslösen |
+| `mock` | all | Browser-Anfragen oder Electron-APIs mocken (Gruppe `mocks`) |
+| `get_mock_calls` | all | Die aufgezeichneten Aufrufe eines Mocks auslesen (Gruppe `mocks`) |
+| `manage_mock` | all | Einen Mock leeren, zurücksetzen oder wiederherstellen (Gruppe `mocks`) |
+| `open_web_extension` | browser | Eine Web-Erweiterung installieren und eine ihrer Seiten öffnen (Gruppe `extensions`) |
+| `query_docs` | all | Die WebdriverIO-Dokumentation nach Stichwörtern durchsuchen |
+| `tap_element` | mobile | Auf ein Element oder Bildschirmkoordinaten tippen |
+| `swipe` | mobile | Wischgeste in eine Richtung |
+| `drag_and_drop` | mobile | Zwischen Elementen oder Koordinaten ziehen |
+| `get_contexts` | mobile | Verfügbare Native-/WebView-Kontexte auflisten |
+| `switch_context` | mobile | Zwischen Native- und WebView-Kontexten wechseln |
+| `rotate_device` | mobile | In Hoch- oder Querformat drehen |
+| `hide_keyboard` | mobile | Die Bildschirmtastatur ausblenden |
+| `get_app_state` | mobile | Lebenszyklus-Status der App abrufen |
+| `list_apps` | cloud | Hochgeladene Apps auflisten (BrowserStack, Sauce Labs, TestMu, TestingBot, Digital.ai) (Gruppe `cloud-apps`) |
+| `upload_app` | cloud | Eine `.apk`/`.ipa` zu einem Cloud-Anbieter hochladen (Gruppe `cloud-apps`) |
+| `enable_tools` | all | Die verborgenen Tools einer oder mehrerer Gruppen anzeigen |
 
 ## MCP-Ressourcen
 
-Zusätzlich zu den Tools stellt der Server den Live-Session-Status als MCP-Ressourcen bereit. Siehe [Ressourcen](./mcp/resources) für die vollständige Referenz.
+Zusätzlich zu den Tools stellt der Server den Live-Sitzungsstatus als MCP-Ressourcen bereit. Siehe [Ressourcen](./mcp/resources) für die vollständige Referenz.
 
 | Ressourcen-URI | Beschreibung |
 |-------------|-------------|
-| `wdio://sessions` | Index aller Sessions |
-| `wdio://session/current/elements` | Interagierbare Elemente (gegenüber Screenshot bevorzugen) |
+| `wdio://sessions` | Index aller Sitzungen |
+| `wdio://session/current/elements` | Interagierbare Elemente (Screenshots vorzuziehen) |
 | `wdio://session/current/screenshot` | Screenshot als base64 |
 | `wdio://session/current/accessibility` | Accessibility Tree |
 | `wdio://session/current/cookies` | Browser-Cookies |
@@ -342,12 +375,12 @@ Zusätzlich zu den Tools stellt der Server den Live-Session-Status als MCP-Resso
 | `wdio://session/current/context` | Aktiver mobiler Kontext |
 | `wdio://session/current/app-state/{bundleId}` | Lebenszyklus-Status der mobilen App |
 | `wdio://session/current/geolocation` | Aktuelle GPS-Überschreibung |
-| `wdio://session/current/logs` | Session-Logs (Browser-Konsole, logcat, crashlog) |
+| `wdio://session/current/logs` | Sitzungsprotokolle (Browser-Konsole, logcat, crashlog) |
 | `wdio://session/current/capabilities` | Rohe WebDriver-Capabilities |
 | `wdio://session/current/code` | Generiertes WebdriverIO-JS |
-| `wdio://session/current/steps` | Schrittprotokoll der Session |
-| `wdio://session/{sessionId}/code` | Generiertes JS für vergangene Session |
-| `wdio://session/{sessionId}/steps` | Schritte für vergangene Session |
+| `wdio://session/current/steps` | Schrittprotokoll der Sitzung |
+| `wdio://session/{sessionId}/code` | Generiertes JS für eine vergangene Sitzung |
+| `wdio://session/{sessionId}/steps` | Schritte einer vergangenen Sitzung |
 | `wdio://browserstack/local-binary` | Einrichtungsanweisungen für BrowserStack Local |
 | `wdio://saucelabs/local-binary` | Einrichtungsanweisungen für Sauce Connect Proxy |
 | `wdio://testmu/local-binary` | Einrichtungsanweisungen für TestMu Tunnel |
@@ -359,9 +392,9 @@ Zusätzlich zu den Tools stellt der Server den Live-Session-Status als MCP-Resso
 
 Standardmäßig erteilt der MCP-Server App-Berechtigungen automatisch (`autoGrantPermissions: true`), sodass Berechtigungsdialoge während der Automatisierung nicht manuell behandelt werden müssen.
 
-### System-Alerts
+### Systemwarnungen
 
-System-Alerts (wie „Benachrichtigungen erlauben?") werden standardmäßig automatisch akzeptiert (`autoAcceptAlerts: true`). Dies kann so konfiguriert werden, dass sie stattdessen mit `autoDismissAlerts: true` abgelehnt werden.
+Systemwarnungen (wie „Benachrichtigungen erlauben?“) werden standardmäßig automatisch akzeptiert (`autoAcceptAlerts: true`). Dies kann mit `autoDismissAlerts: true` so konfiguriert werden, dass sie stattdessen abgelehnt werden.
 
 ## Transport
 
@@ -373,23 +406,23 @@ npx @wdio/mcp --http --port 3000
 
 Siehe [Transport](./mcp/transport) für alle Optionen, einschließlich `--allowedHosts` und `--allowedOrigins`.
 
-## Performance-Optimierung
+## Leistungsoptimierung
 
 Der MCP-Server ist für eine effiziente Kommunikation mit KI-Assistenten optimiert:
 
--   **TOON-Format**: Verwendet die Token-Oriented Object Notation für minimalen Token-Verbrauch
--   **XML-Parsing**: Die mobile Elementerkennung verwendet 2 HTTP-Aufrufe (vs. 600+ herkömmlich)
--   **Screenshot-Komprimierung**: Bilder werden automatisch auf maximal 1MB komprimiert
+-   **TOON-Format**: Verwendet Token-Oriented Object Notation für minimalen Token-Verbrauch
+-   **XML-Parsing**: Die mobile Elementerkennung verwendet 2 HTTP-Aufrufe (gegenüber herkömmlich 600+)
+-   **Screenshot-Komprimierung**: Bilder werden automatisch auf max. 1MB komprimiert
 -   **Viewport-Filterung**: Standardmäßig werden nur sichtbare Elemente zurückgegeben
 -   **Paginierung**: Große Elementlisten können paginiert werden, um die Antwortgröße zu reduzieren
 
 ## Fehlerbehandlung
 
-Alle Tools sind mit einer robusten Fehlerbehandlung ausgestattet:
+Alle Tools sind mit robuster Fehlerbehandlung ausgestattet:
 
--   Fehler werden als Textinhalt zurückgegeben (niemals geworfen), wodurch die Stabilität des MCP-Protokolls erhalten bleibt
+-   Fehler werden als Textinhalt zurückgegeben (niemals geworfen), wodurch die Stabilität des MCP-Protokolls gewahrt bleibt
 -   Aussagekräftige Fehlermeldungen helfen bei der Diagnose von Problemen
--   Der Session-Status bleibt erhalten, auch wenn einzelne Operationen fehlschlagen
+-   Der Sitzungsstatus bleibt auch dann erhalten, wenn einzelne Operationen fehlschlagen
 
 ## Anwendungsfälle
 
@@ -397,13 +430,13 @@ Alle Tools sind mit einer robusten Fehlerbehandlung ausgestattet:
 
 -   KI-gestützte Ausführung von Testfällen
 -   Visuelle Regressionstests mit Screenshots
--   Barrierefreiheitsprüfung durch Analyse des Accessibility Trees
+-   Barrierefreiheitsprüfungen durch Analyse des Accessibility Tree
 
 ### Web Scraping & Datenextraktion
 
--   Durch komplexe mehrseitige Abläufe navigieren
+-   Durch komplexe, mehrseitige Abläufe navigieren
 -   Strukturierte Daten aus dynamischen Inhalten extrahieren
--   Authentifizierung und Session-Verwaltung handhaben
+-   Authentifizierung und Sitzungsverwaltung handhaben
 
 ### Testen mobiler Apps
 
@@ -413,7 +446,7 @@ Alle Tools sind mit einer robusten Fehlerbehandlung ausgestattet:
 
 ### Integrationstests
 
--   End-to-End-Tests von Workflows
+-   End-to-End-Tests von Arbeitsabläufen
 -   Überprüfung der API- + UI-Integration
 -   Konsistenzprüfungen über mehrere Plattformen
 
@@ -429,7 +462,7 @@ Alle Tools sind mit einer robusten Fehlerbehandlung ausgestattet:
 
 -   Überprüfen Sie, ob der Appium-Server läuft (`appium`)
 -   Prüfen Sie Appium-Host und -Port in `appiumConfig`
--   Stellen Sie sicher, dass der entsprechende Treiber installiert ist (`appium driver list`)
+-   Stellen Sie sicher, dass der passende Treiber installiert ist (`appium driver list`)
 
 ### Probleme mit dem iOS-Simulator
 
@@ -446,11 +479,11 @@ Alle Tools sind mit einer robusten Fehlerbehandlung ausgestattet:
 ## Ressourcen
 
 -   [Tools-Referenz](./mcp/tools) - Vollständige Liste der verfügbaren Tools
--   [Ressourcen-Referenz](./mcp/resources) - MCP-Ressourcen für den Live-Session-Status
+-   [Ressourcen-Referenz](./mcp/resources) - MCP-Ressourcen für den Live-Sitzungsstatus
 -   [Selektoren-Leitfaden](./mcp/selectors) - Dokumentation der Selektor-Syntax
 -   [Konfiguration](./mcp/configuration) - Konfigurationsoptionen
 -   [Transport](./mcp/transport) - Einrichtung des HTTP-Transports
--   [Cloud-Anbieter](./mcp/cloud-providers) - Cloud-Integration von BrowserStack, Sauce Labs, TestMu und TestingBot
+-   [Cloud-Anbieter](./mcp/cloud-providers) - Cloud-Integration für BrowserStack, Sauce Labs, TestMu und TestingBot
 -   [FAQ](./mcp/faq) - Häufig gestellte Fragen
 -   [GitHub-Repository](https://github.com/webdriverio/mcp) - Quellcode und Issues
 -   [NPM-Paket](https://www.npmjs.com/package/@wdio/mcp) - Paket auf npm

@@ -4,7 +4,7 @@ title: اجراکننده تست
 description: "اجراکننده تست WDIO را از @wdio/cli نصب کنید و از دستورات config، run، install، repl و session آن برای راه‌اندازی و اجرای مجموعه‌های تست استفاده کنید."
 ---
 
-اجراکننده تست WebdriverIO مجموعه تست شما را بر اساس یک فایل پیکربندی اجرا می‌کند. این ابزار برای هر capability یک worker راه‌اندازی می‌کند، فریم‌ورک، سرویس‌ها و گزارش‌دهنده‌های شما را به هم متصل می‌کند و specها را به‌صورت موازی اجرا می‌کند. از آن برای همه پروژه‌های تست استفاده کنید؛ [حالت مستقل](/docs/setuptypes) را فقط زمانی به کار ببرید که WebdriverIO را در ابزارهای خودتان جاسازی می‌کنید.
+اجراکننده تست WebdriverIO مجموعه تست شما را بر اساس یک فایل پیکربندی اجرا می‌کند. این ابزار برای هر capability یک worker راه‌اندازی می‌کند، فریمورک، سرویس‌ها و گزارش‌دهنده‌های شما را به هم متصل می‌کند و specها را به صورت موازی اجرا می‌کند. از آن برای همه پروژه‌های تست استفاده کنید؛ [حالت مستقل](/docs/setuptypes) را فقط زمانی به کار ببرید که WebdriverIO را در ابزارهای خودتان جاسازی می‌کنید.
 
 اجراکننده تست در بسته `@wdio/cli` ارائه می‌شود:
 
@@ -12,7 +12,7 @@ description: "اجراکننده تست WDIO را از @wdio/cli نصب کنید
 npm install --save-dev @wdio/cli
 ```
 
-`npx wdio` زمانی که `@wdio/cli` هنوز نصب نشده باشد، همان CLI را اجرا می‌کند. npm بسته بدون scope [`wdio`](https://www.npmjs.com/package/wdio) را نصب می‌کند و آن بسته `@wdio/cli` را اجرا می‌کند.
+وقتی `@wdio/cli` هنوز نصب نشده باشد، `npx wdio` همان CLI را اجرا می‌کند. npm بسته بدون scope [`wdio`](https://www.npmjs.com/package/wdio) را نصب می‌کند و آن بسته `@wdio/cli` را اجرا می‌کند.
 
 برای راه‌اندازی یک پروژه جدید، ویزارد پیکربندی را اجرا کنید. این ویزارد چند سؤال می‌پرسد، بسته‌ها را نصب می‌کند و یک فایل `wdio.conf.ts` می‌نویسد:
 
@@ -26,7 +26,7 @@ npx wdio config
 npx wdio run wdio.conf.ts
 ```
 
-`run` دستور پیش‌فرض است، بنابراین `npx wdio wdio.conf.ts` همین کار را انجام می‌دهد. در specهای خود، session را از `@wdio/globals` وارد کنید:
+`run` دستور پیش‌فرض است، بنابراین `npx wdio wdio.conf.ts` همین کار را انجام می‌دهد. در specهای خود، session را از `@wdio/globals` import کنید:
 
 ```ts title="test/specs/example.e2e.ts"
 import { browser, $, expect } from '@wdio/globals'
@@ -90,15 +90,15 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
     --help     Show help, including a flag for every wizard question   [boolean]
 ```
 
-ویزارد بسته‌ها را با مدیر بسته‌ای که آن را اجرا می‌کند نصب می‌کند: `pnpm wdio config` از pnpm، `yarn wdio config` از Yarn و `npx` از npm استفاده می‌کند.
+ویزارد بسته‌ها را با مدیر بسته‌ای نصب می‌کند که آن را اجرا کرده است: `pnpm wdio config` از pnpm استفاده می‌کند، `yarn wdio config` از Yarn و `npx` از npm.
 
-`npx wdio config --help` فهرست flagهای ویزارد و مقادیری را که می‌پذیرند نمایش می‌دهد. استفاده از flag برای سؤالی که ویزارد در تنظیمات شما نمی‌پرسد خطا محسوب می‌شود، و همین‌طور مقداری که ویزارد ارائه نمی‌دهد. برای مثال‌ها به [پاسخ به ویزارد با flagها](/docs/gettingstarted#answer-the-wizard-with-flags) مراجعه کنید.
+`npx wdio config --help` فهرست flagهای ویزارد و مقادیری که می‌پذیرند را نمایش می‌دهد. استفاده از flag برای سؤالی که ویزارد در تنظیمات شما نمی‌پرسد خطا محسوب می‌شود، و همین‌طور مقداری که ویزارد ارائه نمی‌دهد. برای مثال‌ها به [پاسخ به ویزارد با flagها](/docs/gettingstarted#answer-the-wizard-with-flags) مراجعه کنید.
 
 ### `wdio run`
 
 > این دستور پیش‌فرض برای اجرای پیکربندی شماست.
 
-دستور `run` فایل پیکربندی شما را بارگذاری کرده و تست‌هایتان را اجرا می‌کند. گزینه‌های خط فرمان، گزینه‌های متناظر در فایل پیکربندی را بازنویسی می‌کنند.
+دستور `run` فایل پیکربندی شما را بارگذاری می‌کند و تست‌های شما را اجرا می‌کند. گزینه‌های خط فرمان، گزینه‌های متناظر در فایل پیکربندی را بازنویسی می‌کنند.
 
 ```sh
 npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
@@ -118,6 +118,8 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -156,17 +158,17 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 # اجرای یک suite
 npx wdio run wdio.conf.ts --suite login
 
-# اجرای اولین shard از چهار shard، برای مثال در یک ماتریس CI
+# اجرای اولین shard از چهار shard، مثلاً در یک ماتریس CI
 npx wdio run wdio.conf.ts --shard 1/4
 
-# اجرای همه مرورگرها به‌صورت headless، یا اجبار به حالت headed
+# اجرای همه مرورگرها به صورت headless، یا اجبار به حالت headed
 npx wdio run wdio.conf.ts --headless
 npx wdio run wdio.conf.ts --headless=false
 
-# تنظیم گزینه‌های فریم‌ورک با نماد نقطه
+# تنظیم گزینه‌های فریمورک با نماد نقطه
 npx wdio run wdio.conf.ts --mochaOpts.timeout 60000
 
-# اجرای یک سناریوی Cucumber با شماره خط
+# اجرای یک سناریوی Cucumber بر اساس شماره خط
 npx wdio run wdio.conf.ts --spec ./features/login.feature:5
 
 # استفاده از یک tsconfig.json سفارشی
@@ -176,11 +178,11 @@ npx wdio run wdio.conf.ts --tsConfigPath=./configs/bdd-tsconfig.json
 npx wdio run wdio.conf.ts --debug=agent
 ```
 
-`--tsConfigPath` تنظیم [`tsConfigPath`](/docs/configurationfile) در پیکربندی شما را بازنویسی می‌کند. برای اینکه بدانید WebdriverIO چگونه specهای شما را با `tsx` کامپایل می‌کند، به [TypeScript](/docs/typescript) مراجعه کنید.
+`--tsConfigPath` تنظیم [`tsConfigPath`](/docs/configurationfile) در پیکربندی شما را بازنویسی می‌کند. برای اینکه ببینید WebdriverIO چگونه specهای شما را با `tsx` کامپایل می‌کند، به [TypeScript](/docs/typescript) مراجعه کنید.
 
 ### `wdio install`
 
-دستور `install` یک گزارش‌دهنده، سرویس، فریم‌ورک، افزونه یا runner را به یک پروژه موجود اضافه می‌کند. این دستور بسته را نصب می‌کند، آن را به `package.json` شما اضافه می‌کند و فایل پیکربندی شما را به‌روزرسانی می‌کند.
+دستور `install` یک گزارش‌دهنده، سرویس، فریمورک، افزونه یا runner را به یک پروژه موجود اضافه می‌کند. این دستور بسته را نصب می‌کند، آن را به `package.json` شما اضافه می‌کند و فایل پیکربندی شما را به‌روزرسانی می‌کند.
 
 ```sh
 npx wdio install service sauce        # installs @wdio/sauce-service
@@ -188,7 +190,7 @@ npx wdio install reporter dot         # installs @wdio/dot-reporter
 npx wdio install framework mocha      # installs @wdio/mocha-framework
 ```
 
-بسته‌ها با مدیر بسته‌ای که دستور را اجرا می‌کند نصب می‌شوند، بنابراین `pnpm wdio install reporter dot` با pnpm و `yarn wdio install reporter dot` با Yarn نصب می‌کند. `npx` و فراخوانی‌های مستقیم از npm استفاده می‌کنند.
+بسته‌ها با مدیر بسته‌ای نصب می‌شوند که دستور را اجرا کرده است، بنابراین `pnpm wdio install reporter dot` با pnpm و `yarn wdio install reporter dot` با Yarn نصب می‌کند. `npx` و فراخوانی‌های مستقیم از npm استفاده می‌کنند.
 
 اگر فایل پیکربندی شما `wdio.conf.(js|ts|cjs|mjs)` در پوشه فعلی نیست، مسیر آن را ارسال کنید:
 
@@ -196,7 +198,7 @@ npx wdio install framework mocha      # installs @wdio/mocha-framework
 npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 ```
 
-`npx wdio install --help` همه بسته‌های پشتیبانی‌شده را به همراه نام npm آن‌ها نمایش می‌دهد.
+`npx wdio install --help` همه بسته‌های پشتیبانی‌شده را همراه با نام npm آن‌ها نمایش می‌دهد.
 
 #### فهرست سرویس‌های پشتیبانی‌شده
 
@@ -218,7 +220,7 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### فهرست فریم‌ورک‌های پشتیبانی‌شده
+#### فهرست فریمورک‌های پشتیبانی‌شده
 
 ```
 mocha, jasmine, cucumber
@@ -233,7 +235,7 @@ runner: local, browser
 
 ### `wdio repl`
 
-دستور `repl` یک session وب‌درایور را آغاز می‌کند و یک prompt تعاملی باز می‌کند که در آن دستورات WebdriverIO را اجرا می‌کنید. از آن برای امتحان selectorها و دستورات بدون نوشتن spec استفاده کنید. برای اطلاعات بیشتر به [رابط REPL](/docs/repl) مراجعه کنید.
+دستور `repl` یک WebDriver session را آغاز می‌کند و یک prompt تعاملی باز می‌کند که در آن دستورات WebdriverIO را اجرا می‌کنید. از آن برای امتحان selectorها و دستورات بدون نوشتن spec استفاده کنید. برای اطلاعات بیشتر به [رابط REPL](/docs/repl) مراجعه کنید.
 
 اجرای یک Chrome محلی:
 
@@ -253,7 +255,7 @@ npx wdio repl chrome --user $SAUCE_USERNAME --key $SAUCE_ACCESS_KEY
 npx wdio repl ./wdio.conf.ts 0 -p 9515
 ```
 
-به‌جای راه‌اندازی یک مرورگر جدید، به یک [`wdio session`](/docs/session) در حال اجرا متصل شوید:
+اتصال به یک [`wdio session`](/docs/session) در حال اجرا به جای راه‌اندازی یک مرورگر جدید:
 
 ```sh
 npx wdio repl --session default
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-دستور `session` یک مرورگر، اپلیکیشن موبایل یا اپلیکیشن دسکتاپ را از طریق shell کنترل می‌کند، با یک دستور در هر فراخوانی. این دستور برای عامل‌های کدنویسی ساخته شده است: آن‌ها یک session باز می‌کنند، snapshot می‌گیرند، کلیک و تایپ می‌کنند و کارهایی را که انجام داده‌اند به‌صورت یک تست خروجی می‌گیرند. برای روند کار به [wdio session](/docs/session) و برای همه actionها به [دستورات wdio session](/docs/session-commands) مراجعه کنید.
+دستور `session` یک مرورگر، اپلیکیشن موبایل یا اپلیکیشن دسکتاپ را از طریق shell کنترل می‌کند، با یک دستور در هر فراخوانی. این دستور برای عامل‌های کدنویسی ساخته شده است: آن‌ها یک session باز می‌کنند، snapshot می‌گیرند، کلیک و تایپ می‌کنند و کارهایی را که انجام داده‌اند به صورت یک تست export می‌کنند. برای روند کار به [wdio session](/docs/session) و برای همه اقدامات به [دستورات wdio session](/docs/session-commands) مراجعه کنید.
 
 ```sh
 npx wdio session --help
@@ -281,5 +283,5 @@ npx wdio session --help
 
 - [فایل پیکربندی](/docs/configurationfile): همه گزینه‌های `wdio.conf.ts`
 - [شروع به کار](/docs/gettingstarted): راه‌اندازی یک پروژه با ویزارد
-- [رابط REPL](/docs/repl): اشکال‌زدایی دستورات به‌صورت تعاملی
+- [رابط REPL](/docs/repl): اشکال‌زدایی تعاملی دستورات
 - [wdio session](/docs/session): کنترل یک مرورگر از طریق shell یا یک عامل

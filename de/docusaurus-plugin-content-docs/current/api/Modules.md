@@ -1,24 +1,25 @@
 ---
 id: modules
 title: Module
+description: Überblick über die von WebdriverIO veröffentlichten Module und deren APIs, mit denen Sie Ihr eigenes Automatisierungs-Framework erstellen können.
 ---
 
 WebdriverIO veröffentlicht verschiedene Module auf NPM und anderen Registries, die Sie verwenden können, um Ihr eigenes Automatisierungs-Framework zu erstellen. Weitere Dokumentation zu den WebdriverIO-Setup-Typen finden Sie [hier](/docs/setuptypes).
 
 ## `webdriver` und `devtools`
 
-Die Protokollpakete ([`webdriver`](https://www.npmjs.com/package/webdriver) und [`devtools`](https://www.npmjs.com/package/devtools)) stellen eine Klasse mit den folgenden statischen Funktionen bereit, mit denen Sie Sessions initiieren können:
+Die Protokoll-Pakete ([`webdriver`](https://www.npmjs.com/package/webdriver) und [`devtools`](https://www.npmjs.com/package/devtools)) stellen eine Klasse mit den folgenden statischen Funktionen bereit, mit denen Sie Sessions initiieren können:
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-Startet eine neue Session mit bestimmten Capabilities. Basierend auf der Session-Antwort werden Befehle aus verschiedenen Protokollen bereitgestellt.
+Startet eine neue Session mit bestimmten Capabilities. Abhängig von der Session-Antwort werden Befehle aus verschiedenen Protokollen bereitgestellt.
 
 ##### Parameter
 
 - `options`: [WebDriver-Optionen](/docs/configuration#webdriver-options)
-- `modifier`: Funktion, die es ermöglicht, die Client-Instanz zu modifizieren, bevor sie zurückgegeben wird
-- `userPrototype`: Eigenschaftsobjekt, das es ermöglicht, den Instanz-Prototyp zu erweitern
-- `customCommandWrapper`: Funktion, die es ermöglicht, Funktionalität um Funktionsaufrufe herum zu legen
+- `modifier`: Funktion, mit der die Client-Instanz modifiziert werden kann, bevor sie zurückgegeben wird
+- `userPrototype`: Properties-Objekt, mit dem der Instanz-Prototyp erweitert werden kann
+- `customCommandWrapper`: Funktion, mit der Funktionalität um Funktionsaufrufe herum gelegt werden kann
 
 ##### Rückgabewert
 
@@ -38,10 +39,10 @@ Verbindet sich mit einer laufenden WebDriver- oder DevTools-Session.
 
 ##### Parameter
 
-- `attachInstance`: Instanz, mit der eine Session verbunden werden soll, oder zumindest ein Objekt mit einer Eigenschaft `sessionId` (z. B. `{ sessionId: 'xxx' }`)
-- `modifier`: Funktion, die es ermöglicht, die Client-Instanz zu modifizieren, bevor sie zurückgegeben wird
-- `userPrototype`: Eigenschaftsobjekt, das es ermöglicht, den Instanz-Prototyp zu erweitern
-- `customCommandWrapper`: Funktion, die es ermöglicht, Funktionalität um Funktionsaufrufe herum zu legen
+- `attachInstance`: Instanz, mit deren Session verbunden werden soll, oder zumindest ein Objekt mit einer Property `sessionId` (z. B. `{ sessionId: 'xxx' }`)
+- `modifier`: Funktion, mit der die Client-Instanz modifiziert werden kann, bevor sie zurückgegeben wird
+- `userPrototype`: Properties-Objekt, mit dem der Instanz-Prototyp erweitert werden kann
+- `customCommandWrapper`: Funktion, mit der Funktionalität um Funktionsaufrufe herum gelegt werden kann
 
 ##### Rückgabewert
 
@@ -56,11 +57,11 @@ const clonedClient = await WebDriver.attachToSession(client)
 
 #### `reloadSession(instance)`
 
-Lädt eine Session anhand der angegebenen Instanz neu.
+Lädt die Session der angegebenen Instanz neu.
 
 ##### Parameter
 
-- `instance`: Paketinstanz, die neu geladen werden soll
+- `instance`: Paket-Instanz, die neu geladen werden soll
 
 ##### Beispiel
 
@@ -71,16 +72,16 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-Ähnlich wie bei den Protokollpaketen (`webdriver` und `devtools`) können Sie auch die APIs des WebdriverIO-Pakets verwenden, um Sessions zu verwalten. Die APIs können mit `import { remote, attach, multiRemote } from 'webdriverio` importiert werden und enthalten die folgende Funktionalität:
+Ähnlich wie bei den Protokoll-Paketen (`webdriver` und `devtools`) können Sie auch die APIs des WebdriverIO-Pakets verwenden, um Sessions zu verwalten. Die APIs können mit `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` importiert werden und bieten folgende Funktionalität:
 
 #### `remote(options, modifier)`
 
-Startet eine WebdriverIO-Session. Die Instanz enthält alle Befehle wie das Protokollpaket, jedoch mit zusätzlichen Funktionen höherer Ordnung, siehe [API-Dokumentation](/docs/api).
+Startet eine WebdriverIO-Session. Die Instanz enthält alle Befehle des Protokoll-Pakets, jedoch mit zusätzlichen Higher-Order-Funktionen, siehe [API-Dokumentation](/docs/api).
 
 ##### Parameter
 
 - `options`: [WebdriverIO-Optionen](/docs/configuration#webdriverio)
-- `modifier`: Funktion, die es ermöglicht, die Client-Instanz zu modifizieren, bevor sie zurückgegeben wird
+- `modifier`: Funktion, mit der die Client-Instanz modifiziert werden kann, bevor sie zurückgegeben wird
 
 ##### Rückgabewert
 
@@ -102,7 +103,7 @@ Verbindet sich mit einer laufenden WebdriverIO-Session.
 
 ##### Parameter
 
-- `attachOptions`: Instanz, mit der eine Session verbunden werden soll, oder zumindest ein Objekt mit einer Eigenschaft `sessionId` (z. B. `{ sessionId: 'xxx' }`)
+- `attachOptions`: Instanz, mit deren Session verbunden werden soll, oder zumindest ein Objekt mit einer Property `sessionId` (z. B. `{ sessionId: 'xxx' }`)
 
 ##### Rückgabewert
 
@@ -123,7 +124,7 @@ Initiiert eine Multi-Remote-Instanz, mit der Sie mehrere Sessions innerhalb eine
 
 ##### Parameter
 
-- `multiRemoteOptions`: ein Objekt mit Schlüsseln, die den Browsernamen und deren [WebdriverIO-Optionen](/docs/configuration#webdriverio) repräsentieren.
+- `multiRemoteOptions`: ein Objekt, dessen Schlüssel die Browsernamen darstellen, mit den jeweiligen [WebdriverIO-Optionen](/docs/configuration#webdriverio).
 
 ##### Rückgabewert
 
@@ -146,12 +147,42 @@ await matrix.url('http://json.org')
 await matrix.getInstance('browserA').url('https://google.com')
 
 console.log(await matrix.getTitle())
-// gibt ['Google', 'JSON'] zurück
+// returns ['Google', 'JSON']
+```
+
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Verbindet eine Multi-Remote-Instanz mit bereits laufenden Sessions, z. B. um die Sessions eines früheren `multiRemote`-Aufrufs wiederzuverwenden. Wenn sich eine Instanz nicht verbinden kann, wird die Funktion mit diesem Fehler abgelehnt (rejected) und die Sessions bleiben geöffnet: Sie gehören dem Aufrufer. Die Instanzen, die sich verbunden haben, schließen ihre WebDriver-Bidi-Verbindung.
+
+##### Parameter
+
+- `attachOptions`: ein Objekt, dessen Schlüssel die Browsernamen darstellen, mit den [`attach`](#attachattachoptions)-Optionen ihrer Session (mindestens `sessionId`)
+- `automationProtocol` (optional): Automatisierungsprotokoll der Multi-Remote-Instanz, wie bei `multiRemote`
+
+##### Rückgabewert
+
+- [Browser](/docs/api/browser)-Objekt mit den verbundenen Instanzen, in der Reihenfolge von `attachOptions`
+
+##### Beispiel
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
 ```
 
 #### `Key`
 
-Ein Objekt mit Sonderzeichen-Konstanten zur Verwendung mit dem Befehl [`browser.keys`](/docs/api/browser/keys). Diese Konstanten repräsentieren Sondertasten, die an den Browser gesendet werden können, wie z. B. `Enter`, `Tab`, `Escape`, Pfeiltasten, Funktionstasten und mehr.
+Ein Objekt mit Konstanten für Sonderzeichen zur Verwendung mit dem Befehl [`browser.keys`](/docs/api/browser/keys). Diese Konstanten repräsentieren Sondertasten, die an den Browser gesendet werden können, wie z. B. `Enter`, `Tab`, `Escape`, Pfeiltasten, Funktionstasten und mehr.
 
 ##### Beispiel
 
@@ -176,20 +207,20 @@ Die folgenden Sondertasten sind über das `Key`-Objekt verfügbar:
 
 | Konstante | Beschreibung |
 |----------|-------------|
-| `Key.Ctrl` | Plattformübergreifende Steuerungstaste (Command auf Mac, Control auf Windows/Linux) |
+| `Key.Ctrl` | Plattformübergreifende Steuerungstaste (Command auf Mac, Control unter Windows/Linux) |
 | `Key.Control` | Control-Taste |
 | `Key.Shift` | Shift-Taste |
 | `Key.Alt` | Alt-Taste |
 | `Key.Command` | Command-Taste (Mac) |
-| `Key.NULL` | Null-/Loslass-Taste — lässt alle aktuell gehaltenen Modifikatortasten los |
+| `Key.NULL` | Null-/Release-Taste — lässt alle aktuell gedrückten Modifikatortasten los |
 
 **Navigationstasten:**
 
 | Konstante | Beschreibung |
 |----------|-------------|
 | `Key.Cancel` | Cancel-Taste |
-| `Key.Help` | Help-Taste |
-| `Key.Backspace` | Backspace-Taste |
+| `Key.Help` | Hilfe-Taste |
+| `Key.Backspace` | Rücktaste |
 | `Key.Tab` | Tab-Taste |
 | `Key.Clear` | Clear-Taste |
 | `Key.Return` | Return-Taste |
@@ -224,7 +255,7 @@ Die folgenden Sondertasten sind über das `Key`-Objekt verfügbar:
 | `Key.Add` | Ziffernblock Addieren |
 | `Key.Separator` | Ziffernblock Trennzeichen |
 | `Key.Subtract` | Ziffernblock Subtrahieren |
-| `Key.Decimal` | Ziffernblock Dezimalzeichen |
+| `Key.Decimal` | Ziffernblock Dezimaltrennzeichen |
 | `Key.Divide` | Ziffernblock Dividieren |
 
 **Funktionstasten:**
@@ -241,13 +272,13 @@ Die folgenden Sondertasten sind über das `Key`-Objekt verfügbar:
 
 :::info Plattformübergreifende Modifikatortasten
 
-Die Konstante `Key.Ctrl` bietet eine bequeme Möglichkeit, den „Control“-Modifikator über verschiedene Betriebssysteme hinweg zu verwenden. Unter macOS wird sie der `Command`-Taste zugeordnet, während sie unter Windows und Linux der `Control`-Taste zugeordnet wird. Dies ist nützlich, wenn Sie Tests schreiben, die auf mehreren Plattformen funktionieren müssen, z. B. für Alles-auswählen- (`Ctrl+A`), Kopieren- (`Ctrl+C`) oder Einfügen-Operationen (`Ctrl+V`).
+Die Konstante `Key.Ctrl` bietet eine bequeme Möglichkeit, den "Control"-Modifikator auf verschiedenen Betriebssystemen zu verwenden. Unter macOS wird sie der `Command`-Taste zugeordnet, unter Windows und Linux der `Control`-Taste. Das ist nützlich beim Schreiben von Tests, die auf mehreren Plattformen funktionieren müssen, z. B. für Alles-auswählen- (`Ctrl+A`), Kopieren- (`Ctrl+C`) oder Einfügen-Operationen (`Ctrl+V`).
 
 :::
 
 ## `@wdio/cli`
 
-Anstatt den Befehl `wdio` aufzurufen, können Sie den Testrunner auch als Modul einbinden und in einer beliebigen Umgebung ausführen. Dazu müssen Sie das Paket `@wdio/cli` als Modul einbinden, und zwar so:
+Anstatt den Befehl `wdio` aufzurufen, können Sie den Testrunner auch als Modul einbinden und in einer beliebigen Umgebung ausführen. Dazu müssen Sie das Paket `@wdio/cli` wie folgt als Modul einbinden:
 
 <Tabs
   defaultValue="esm"
@@ -276,7 +307,7 @@ Erstellen Sie anschließend eine Instanz des Launchers und führen Sie den Test 
 
 #### `Launcher(configPath, opts)`
 
-Der Konstruktor der Klasse `Launcher` erwartet die URL zur Konfigurationsdatei sowie ein `opts`-Objekt mit Einstellungen, die die Werte in der Konfiguration überschreiben.
+Der Konstruktor der Klasse `Launcher` erwartet die URL zur Konfigurationsdatei sowie ein `opts`-Objekt mit Einstellungen, die jene in der Konfiguration überschreiben.
 
 ##### Parameter
 
@@ -299,7 +330,7 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-Der Befehl `run` gibt ein [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurück. Es wird aufgelöst, wenn die Tests erfolgreich ausgeführt wurden oder fehlgeschlagen sind, und es wird abgelehnt, wenn der Launcher die Tests nicht starten konnte.
+Der Befehl `run` gibt ein [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurück. Es wird aufgelöst (resolved), wenn die Tests erfolgreich liefen oder fehlschlugen, und abgelehnt (rejected), wenn der Launcher die Tests nicht starten konnte.
 
 ## `@wdio/browser-runner`
 
@@ -309,7 +340,7 @@ Wenn Sie Unit- oder Komponententests mit dem [Browser-Runner](/docs/runner#brows
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 ```
 
-Die folgenden benannten Exporte sind verfügbar:
+Folgende benannte Exporte sind verfügbar:
 
 #### `fn`
 
@@ -346,7 +377,7 @@ mock('lodash', (origModuleFactory) => {
 
 #### `unmock`
 
-Hebt das Mocking einer Abhängigkeit auf, die im Verzeichnis für manuelle Mocks (`__mocks__`) definiert ist.
+Hebt das Mocking einer Abhängigkeit auf, die im manuellen Mock-Verzeichnis (`__mocks__`) definiert ist.
 
 ##### Parameter
 

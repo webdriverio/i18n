@@ -1,10 +1,10 @@
 ---
 id: session
 title: wdio session
-description: Controla un navegador, una aplicación móvil o una aplicación de escritorio desde la terminal con comandos cortos de wdio session y luego exporta los pasos como un test.
+description: Controla un navegador, una app móvil o una app de escritorio desde la terminal con comandos cortos de wdio session y luego exporta los pasos como un test.
 ---
 
-`wdio session` mantiene viva una sesión de WebdriverIO a lo largo de muchos comandos cortos de terminal. Úsalo para explorar una interfaz, comprobar un cambio y convertir los pasos que funcionaron en un test. Forma parte de `@wdio/cli` (WebdriverIO v10).
+`wdio session` mantiene viva una sesión de WebdriverIO a lo largo de muchos comandos cortos de la terminal. Úsalo para explorar una UI, comprobar un cambio y convertir en un test los pasos que funcionaron. Forma parte de `@wdio/cli` (WebdriverIO v10).
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -14,7 +14,7 @@ npx wdio session export --out test/specs/cart.e2e.ts
 npx wdio session close
 ```
 
-La sesión se llama `default`. Pasa `-s <name>` solo cuando necesites dos sesiones a la vez. La página de [targets](/docs/session/targets) controla una misma aplicación de prueba de Expo en una ventana de Chrome con interfaz visible y en una ventana de Electron, ambas con tamaño de escritorio. Los comandos de Android e iOS para la misma aplicación están en esa página.
+La sesión se llama `default`. Pasa `-s <name>` solo cuando necesites dos sesiones a la vez. La página de [targets](/docs/session/targets) controla una app guinea pig de Expo en una ventana de Chrome con interfaz visible y en una ventana de Electron, ambas con tamaño de escritorio. Los comandos de Android e iOS para la misma app están en esa página.
 
 ## Instalación
 
@@ -25,7 +25,7 @@ npx wdio session --help
 npx wdio session click --help
 ```
 
-`--help` muestra el flujo de trabajo, las acciones agrupadas, los flags globales y los códigos de salida. `<action> --help` muestra los argumentos, flags, plataformas, ejemplos y acciones relacionadas de esa acción. El mismo texto está en la página de [comandos](/docs/session-commands). La skill del agente conserva solo el ciclo principal y remite a los agentes a `--help` para el resto, de modo que no queda desactualizada cuando cambia la CLI.
+`--help` muestra el flujo de trabajo, las acciones por grupo, los flags globales y los códigos de salida. `<action> --help` muestra los argumentos, flags, plataformas, ejemplos y acciones relacionadas de esa acción. El mismo texto está en la página de [comandos](/docs/session-commands). El skill del agente conserva solo el ciclo principal y remite a los agentes a `--help` para el resto, de modo que no queda desactualizado cuando cambia la CLI.
 
 Crea la estructura de un proyecto con:
 
@@ -33,15 +33,15 @@ Crea la estructura de un proyecto con:
 npm init wdio@latest
 ```
 
-Acepta "Set up coding agent support" para generar `.agents/skills/wdio-session/SKILL.md`, una sección en `AGENTS.md` y una entrada de `.wdio/session/` en el gitignore. Instala la skill más adelante con:
+Acepta "Set up coding agent support" para escribir `.agents/skills/wdio-session/SKILL.md`, una sección en `AGENTS.md` y una entrada `.wdio/session/` en el gitignore. Instala el skill más adelante con:
 
 ```sh
 npx wdio session skill --install .
 ```
 
-`npx wdio session doctor` comprueba Node.js, el navegador, Appium, los SDK y las credenciales de la nube. `doctor <target>` comprueba solo lo que necesita ese target. El proceso termina con código 1 cuando falla una comprobación.
+`npx wdio session doctor` comprueba Node.js, el navegador, Appium, los SDK y las credenciales de la nube. `doctor <target>` comprueba solo lo que necesita ese target. El proceso termina con código 1 cuando una comprobación falla.
 
-## Abrir una página e interactuar con ella
+## Abrir una página y actuar sobre ella
 
 Abre Chrome en modo headless (añade `--headed` para mostrar la ventana). `open` muestra los elementos interactivos de la página:
 
@@ -56,11 +56,11 @@ npx wdio session click e3
 npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 ```
 
-`open firefox`, `open edge` y `open safari` aceptan la misma URL. Chrome, Firefox y Edge se descargan en el primer uso si no están instalados. Safari requiere macOS.
+`open firefox`, `open edge` y `open safari` aceptan la misma URL. Chrome, Firefox y Edge se descargan en el primer uso cuando no están instalados. Safari requiere macOS.
 
 ### Android
 
-Android e iOS se ejecutan a través de Appium 3. `doctor android` informa de un servidor o driver ausente junto con el comando de instalación.
+Android e iOS se ejecutan mediante Appium 3. `doctor android` informa de un servidor o driver que falte junto con el comando de instalación.
 
 ```sh
 npx wdio session doctor android
@@ -85,16 +85,16 @@ npx wdio session click e2
 
 | Comando | Úsalo para |
 | --- | --- |
-| `snapshot --interactive` | Los elementos con los que puedes interactuar, cada uno con una ref |
+| `snapshot --interactive` | Los elementos sobre los que puedes actuar, cada uno con una ref |
 | `snapshot --compact` | El mismo árbol sin los contenedores vacíos sin nombre |
 | `snapshot --urls` | Las direcciones de cada enlace |
 | `find "Add to cart"` | Una línea de un snapshot nuevo |
-| `diff` | Lo que cambió desde el snapshot anterior |
+| `diff`, `snapshot --diff` | Lo que cambió desde el snapshot anterior |
 | `screenshot` | El diseño visual. Omítelo cuando un snapshot responda la pregunta |
 | `pdf` | Un PDF de la página actual (`pdf report.pdf`). Las sesiones BiDi imprimen tanto con interfaz visible como en headless |
 | `source` | El HTML de la página o el XML nativo |
 
-Las refs provienen del último snapshot. Después de una navegación, vuelve a hacer un snapshot. Una ref antigua falla con `REF_STALE`. Una ref desconocida falla con `REF_NOT_FOUND`.
+Las refs provienen del snapshot más reciente. Después de navegar, vuelve a hacer un snapshot. Una ref antigua falla con `REF_STALE`. Una ref desconocida falla con `REF_NOT_FOUND`.
 
 ## `exec`
 
@@ -111,7 +111,7 @@ Pon las aserciones en `exec` con `expect-webdriverio`. Usa `visual check <tag>` 
 
 ## Exportar
 
-`export` genera una spec a partir de los pasos registrados. Las refs se sustituyen por selectores estables.
+`export` escribe un spec a partir de los pasos grabados. Las refs se sustituyen por selectores estables.
 
 ```sh
 npx wdio session export --out test/specs/cart.e2e.ts
@@ -119,13 +119,13 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 npx wdio session close
 ```
 
-`open firefox`, `open edge` y `open safari` aceptan la misma URL. Los demás targets, los snapshots, `exec`, la exportación y la ejecución de un test en pausa tienen sus propias páginas en esta sección.
+`open firefox`, `open edge` y `open safari` aceptan la misma URL. Los demás targets, los snapshots, `exec`, la exportación y la ejecución de un test en pausa tienen páginas propias en esta sección.
 
 ## Esta sección
 
 | Página | Úsala para |
 | --- | --- |
-| [Targets](/docs/session/targets) | Navegadores, Android, iOS, escritorio, Electron, Tauri, Dioxus y dispositivos en la nube, incluida la aplicación de demostración en Chrome, Android y Electron |
+| [Targets](/docs/session/targets) | Navegadores, Android, iOS, escritorio, Electron, Tauri, Dioxus y dispositivos en la nube, incluida la app de demostración en Chrome, Android y Electron |
 | [Snapshots y refs](/docs/session/snapshots) | Lo que hay en pantalla y las refs en las que haces clic |
 | [Ejecutar código](/docs/session/exec) | `exec`, aserciones y comprobaciones visuales |
 | [Exportar un test](/docs/session/export) | Specs, page objects y `.wdio/helpers` |
@@ -137,17 +137,17 @@ npx wdio session close
 | Mensaje | Qué hacer |
 | --- | --- |
 | `SESSION_EXISTS` | Ese nombre ya está en ejecución. Usa `-s` con otro nombre, o `open --replace`. |
-| `REF_STALE` / `REF_NOT_FOUND` | Ejecuta `snapshot` de nuevo y usa una ref de esa salida. |
-| `NOT_EDITABLE` | El destino de `fill` no es un campo editable y no contiene un único campo editable dentro (ni detrás de `aria-controls`/`aria-owns`/label). Ejecuta `snapshot --scope <target>` y rellena la ref del campo. |
+| `REF_STALE` / `REF_NOT_FOUND` | Vuelve a ejecutar `snapshot` y usa una ref de esa salida. |
+| `NOT_EDITABLE` | El target de `fill` no es un campo editable y no contiene un único campo editable dentro (ni detrás de `aria-controls`/`aria-owns`/label). Ejecuta `snapshot --scope <target>` y rellena la ref del campo. |
 | `MISSING_DEPENDENCY` | Instala el paquete indicado en el error, o ejecuta `wdio session doctor <target>`. |
 | `MISSING_APPIUM_DRIVER` | Ejecuta la línea `npx appium driver install …` del error. |
 | `MISSING_CREDENTIALS` | Exporta las variables indicadas. Doctor nunca muestra sus valores. |
-| `Session closed from wdio session` | La sesión de depuración se cerró. Reanúdala en lugar de cerrarla cuando el test deba continuar. |
+| `Session closed from wdio session` | La sesión de depuración se cerró. Reanuda en lugar de cerrar cuando el test deba continuar. |
 
-Códigos de salida: 0 éxito, 1 la acción falló, 2 uso incorrecto, 3 falta una dependencia o credenciales, 4 no existe ninguna sesión con ese nombre.
+Códigos de salida: 0 éxito, 1 la acción falló, 2 uso incorrecto, 3 falta una dependencia o credenciales, 4 no hay ninguna sesión con ese nombre.
 
 ## Próximos pasos
 
-- [Targets](/docs/session/targets) — abre un navegador, una aplicación de Android o iOS, o una ventana de Electron
+- [Targets](/docs/session/targets) — abre un navegador, una app de Android o iOS, o una ventana de Electron
 - [WebdriverIO para agentes de programación](/docs/ai-agents) — skill, documentación y reglas del proyecto
 - [Comandos de wdio session](/docs/session-commands) — todas las acciones y flags

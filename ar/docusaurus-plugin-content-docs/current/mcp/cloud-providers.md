@@ -1,21 +1,22 @@
 ---
 id: cloud-providers
 title: مزودو الخدمات السحابية
-description: "تشغيل جلسات المتصفح والأجهزة المحمولة الخاصة بـ WebdriverIO MCP على مزارع الأجهزة السحابية، بما في ذلك بيانات الاعتماد ورفع التطبيقات والأنفاق وإعداد التقارير."
+description: "تشغيل جلسات المتصفح والأجهزة المحمولة في WebdriverIO MCP على مزارع الأجهزة السحابية، بما في ذلك بيانات الاعتماد ورفع التطبيقات والأنفاق وإعداد التقارير."
 ---
 
-يدعم خادم WebdriverIO MCP بشكل أصلي تشغيل جلسات أتمتة المتصفح والأجهزة المحمولة على مزارع الأجهزة السحابية، دون الحاجة إلى برامج تشغيل محلية أو محاكيات. يتم دعم أربعة مزودين:
+يدعم خادم WebdriverIO MCP بشكل أصلي تشغيل جلسات أتمتة المتصفح والأجهزة المحمولة على مزارع الأجهزة السحابية. لا حاجة إلى برامج تشغيل محلية أو محاكيات (emulators أو simulators). هناك خمسة مزودين سحابيين مدعومين:
 
 - **BrowserStack** — [Automate](https://www.browserstack.com/automate) (المتصفحات) و[App Automate](https://www.browserstack.com/app-automate) (تطبيقات الأجهزة المحمولة)
 - **Sauce Labs** — سحابة الأجهزة الحقيقية والمتصفحات الافتراضية من [Sauce Labs](https://saucelabs.com)
-- **TestMu (المعروف سابقًا باسم LambdaTest)** — سحابة الأجهزة الحقيقية والمتصفحات من [TestMu](https://www.lambdatest.com)
+- **TestMu AI (المعروف سابقًا باسم LambdaTest)** — سحابة الأجهزة الحقيقية والمتصفحات من [TestMu AI](https://www.testmuai.com)
 - **TestingBot** — سحابة الأجهزة الحقيقية وشبكة المتصفحات من [TestingBot](https://testingbot.com)
+- **Digital.ai Testing** — جلسات المتصفح والأجهزة المحمولة على مضيف Digital.ai السحابي الخاص بك
 
-يشترك المزودون الأربعة في سير العمل نفسه: تعيين بيانات الاعتماد، ثم رفع تطبيق للأجهزة المحمولة اختياريًا، ثم استدعاء `start_session` مع اسم المزود. كما أن تسميات التقارير وإعدادات النفق ودورة حياة تطبيقات الأجهزة المحمولة متطابقة لدى جميع المزودين.
+يشترك جميع المزودين الخمسة في سير العمل نفسه: تعيين بيانات الاعتماد، ثم رفع تطبيق للأجهزة المحمولة اختياريًا، ثم استدعاء `start_session` مع اسم المزود. الاختلافات، مثل دعم الأنفاق وتسميات التقارير، مدرجة ضمن ملاحظات خاصة بكل مزود. لأي نقطة نهاية W3C WebDriver أخرى، راجع [المزود الخارجي](#external-provider).
 
 ## المتطلبات الأساسية
 
-قم بتعيين بيانات الاعتماد الخاصة بك كمتغيرات بيئة قبل تشغيل خادم MCP:
+عيّن بيانات الاعتماد الخاصة بك كمتغيرات بيئة قبل تشغيل خادم MCP:
 
 ```bash
 # BrowserStack
@@ -33,14 +34,19 @@ export TESTMU_ACCESS_KEY="your_access_key"
 # TestingBot
 export TESTINGBOT_KEY="your_key"
 export TESTINGBOT_SECRET="your_secret"
+
+# Digital.ai
+export DIGITALAI_CLOUD_URL="https://cloud.example.com"
+export DIGITALAI_ACCESS_KEY="your_access_key"
 ```
 
-| المزود       | متغير اسم المستخدم      | متغير مفتاح الوصول        | مكان العثور عليه                                                   |
-| ------------ | ----------------------- | ------------------------- | ------------------------------------------------------------------ |
-| BrowserStack | `BROWSERSTACK_USERNAME` | `BROWSERSTACK_ACCESS_KEY` | [إعدادات الحساب](https://www.browserstack.com/accounts/settings) |
-| Sauce Labs   | `SAUCE_USERNAME`        | `SAUCE_ACCESS_KEY`        | [إعدادات المستخدم](https://app.saucelabs.com/user-settings)           |
-| TestMu       | `TESTMU_USERNAME`       | `TESTMU_ACCESS_KEY`       | [إعدادات الحساب](https://accounts.lambdatest.com/detail/profile) |
-| TestingBot   | `TESTINGBOT_KEY`        | `TESTINGBOT_SECRET`       | [إعدادات الحساب](https://testingbot.com/membership)              |
+| المزود       | متغير اسم المستخدم           | متغير مفتاح الوصول        | مكان العثور عليه                                                   |
+| ------------ | ---------------------------- | ------------------------- | ------------------------------------------------------------------ |
+| BrowserStack | `BROWSERSTACK_USERNAME`      | `BROWSERSTACK_ACCESS_KEY` | [إعدادات الحساب](https://www.browserstack.com/accounts/settings)   |
+| Sauce Labs   | `SAUCE_USERNAME`             | `SAUCE_ACCESS_KEY`        | [إعدادات المستخدم](https://app.saucelabs.com/user-settings)        |
+| TestMu       | `TESTMU_USERNAME`            | `TESTMU_ACCESS_KEY`       | [إعدادات الحساب](https://accounts.lambdatest.com/detail/profile)   |
+| TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [إعدادات الحساب](https://testingbot.com/membership)                |
+| Digital.ai   | `DIGITALAI_CLOUD_URL` (المضيف) | `DIGITALAI_ACCESS_KEY`  | حسابك في Digital.ai Testing                                        |
 
 ## أتمتة المتصفح
 
@@ -64,7 +70,7 @@ start_session({
   browser: "safari",
   browserVersion: "latest",
   os: "macOS",
-  osVersion: "Sequoia"
+  osVersion: "15"
 })
 
 // TestMu — Linux + Firefox
@@ -87,11 +93,25 @@ start_session({
 })
 ```
 
-يدعم جميع المزودين القيم التالية لـ `browser`: `"chrome"` و`"firefox"` و`"edge"` و`"safari"`. إذا أغفلت `os` / `osVersion`، فسيستخدم المزود قيمًا افتراضية معقولة (عادةً أحدث إصدار من Linux لجلسات المتصفح).
+يدعم جميع المزودين القيم التالية لـ `browser`: `"chrome"` و`"firefox"` و`"edge"` و`"safari"`. إذا أغفلت `os` / `osVersion`، يستخدم المزود قيمًا افتراضية معقولة (عادةً أحدث إصدار من Linux لجلسات المتصفح).
+
+### قيم نظام التشغيل
+
+تُمرَّر `os` و`osVersion` إلى المزود دون تغيير، لذا استخدم الأسماء التي تستخدمها واجهة برمجة التطبيقات ووثائق ذلك المزود. القيم أصلية خاصة بكل مزود وغير موحدة بين المزودين:
+
+| المزود       | macOS                                     | Windows                            |
+| ------------ | ----------------------------------------- | ---------------------------------- |
+| BrowserStack | `os: "OS X"`, `osVersion: "Sequoia"`      | `os: "Windows"`, `osVersion: "11"` |
+| Sauce Labs   | `os: "macOS"`, `osVersion: "15"`          | `os: "Windows"`, `osVersion: "11"` |
+| TestMu       | `os: "macOS"`, `osVersion: "Sequoia"`     | `os: "Windows"`, `osVersion: "11"` |
+| TestingBot   | `os: "SEQUOIA"`                           | `os: "WIN11"`                      |
+| Digital.ai   | استخدم الأسماء التي تدرجها سحابة Digital.ai الخاصة بك | `os: "Windows"`, `osVersion: "11"` |
+
+يرسل BrowserStack كلًا من `os` و`osVersion` كقدرتين (capabilities) منفصلتين. أما Sauce Labs وTestMu وTestingBot وDigital.ai فتدمجهما بمسافة في اسم منصة واحد، فيصبح `macOS` و`15` هو `macOS 15`. ويُحذف `osVersion` إذا كان فارغًا.
 
 ### مناطق Sauce Labs
 
-يدعم Sauce Labs مناطق متعددة لمراكز البيانات. قم بتعيين المعامل `region` في `start_session`:
+يدعم Sauce Labs مناطق متعددة لمراكز البيانات. عيّن المعامل `region` في `start_session`:
 
 ```js
 start_session({
@@ -106,47 +126,50 @@ start_session({
 
 ## أتمتة تطبيقات الأجهزة المحمولة
 
-يتكون سير عمل الأجهزة المحمولة من ثلاث خطوات، متطابقة لدى جميع المزودين:
+يتكون سير عمل الأجهزة المحمولة من ثلاث خطوات، متطابقة عبر جميع المزودين:
 
-### الخطوة 1: رفع تطبيقك
+### الخطوة 1: ارفع تطبيقك
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
 upload_app({ provider: "saucelabs", path: "/path/to/app.ipa" })
 upload_app({ provider: "testmu", path: "/path/to/app.apk" })
 upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
+upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
 يُرجع كل منها مرجعًا للتطبيق ستستخدمه في `start_session`:
 - BrowserStack: `bs://abc123...`
 - Sauce Labs: `storage:filename=MyApp.ipa`
 - TestMu: `lt://abc123...`
-- TestingBot: `https://api.testingbot.com/v1/storage/<app_url>`
+- TestingBot: قيمة `app_url` بالصيغة `tb://…` التي يُرجعها الرفع، وتُستخدم كما هي حرفيًا
+- Digital.ai: `cloud:<name>`
 
-يمكنك اختياريًا تعيين `customId` للحصول على مراجع ثابتة عبر عمليات الرفع المختلفة:
+يمكنك اختياريًا تعيين `customId` للحصول على مراجع ثابتة عبر عمليات الرفع:
 
 ```js
 upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v2.1" })
 ```
 
-بالنسبة إلى Sauce Labs، أضف `region` ليتطابق مع منطقة التخزين الخاصة بك (القيمة الافتراضية `"eu-central-1"`).
+بالنسبة لـ Sauce Labs، أضف `region` ليطابق منطقة التخزين الخاصة بك (الافتراضية `"eu-central-1"`).
 
-### الخطوة 2: عرض التطبيقات المتاحة
+### الخطوة 2: اعرض التطبيقات المتاحة
 
 ```js
 list_apps({ provider: "browserstack" })
 list_apps({ provider: "saucelabs" })
 list_apps({ provider: "testmu" })
 list_apps({ provider: "testingbot" })
+list_apps({ provider: "digitalai" })
 ```
 
 معاملات اختيارية لجميع المزودين:
 - `sortBy`: `"app_name"` أو `"uploaded_at"` (الافتراضي)
 - `limit`: الحد الأقصى للنتائج (الافتراضي 20)
 
-يدعم BrowserStack أيضًا `organizationWide: true` لعرض جميع عمليات الرفع في المؤسسة. ويقبل Sauce Labs المعامل `region`.
+يدعم BrowserStack أيضًا `organizationWide: true` لعرض جميع عمليات الرفع الخاصة بالمؤسسة. ويقبل Sauce Labs المعامل `region`.
 
-### الخطوة 3: بدء الجلسة
+### الخطوة 3: ابدأ الجلسة
 
 استخدم مرجع التطبيق من `upload_app`، أو `customId`:
 
@@ -190,13 +213,13 @@ start_session({
 
 ## النفق المحلي
 
-يدعم جميع المزودين نفقًا محليًا بحيث يمكن للجلسات السحابية الوصول إلى الخوادم الموجودة على جهازك (localhost وبيئات التجهيز والخدمات الداخلية).
+يدعم BrowserStack وSauce Labs وTestMu وTestingBot نفقًا محليًا بحيث تتمكن الجلسات السحابية من الوصول إلى الخوادم الموجودة على جهازك (localhost، وبيئات الاختبار المرحلية، والخدمات الداخلية). لا يدعم Digital.ai الأنفاق، وليس لـ `tunnel` أي تأثير مع `provider: "digitalai"` أو `provider: "external"`.
 
-يستخدم خادم MCP **معاملًا موحدًا `tunnel`** يعمل بشكل متطابق لدى جميع المزودين:
+يستخدم خادم MCP **معامل `tunnel` موحدًا** يعمل بشكل متطابق عبر المزودين:
 
 ### نفق مُدار تلقائيًا (موصى به)
 
-يقوم خادم MCP بتشغيل النفق وإيقافه تلقائيًا:
+يبدأ خادم MCP النفق ويوقفه تلقائيًا:
 
 ```js
 start_session({
@@ -207,7 +230,7 @@ start_session({
 })
 ```
 
-قبل جلستك الأولى باستخدام `tunnel: true`، يتولى خادم MCP تنزيل الملف التنفيذي للنفق وتشغيله. إذا كنت ترغب في التحقق من الإعداد يدويًا، فاقرأ مورد الملف التنفيذي المحلي الخاص بالمزود:
+قبل جلستك الأولى مع `tunnel: true`، يتولى خادم MCP تنزيل الملف التنفيذي للنفق وتشغيله. إذا أردت التحقق من الإعداد يدويًا، فاقرأ مورد الملف التنفيذي المحلي الخاص بالمزود:
 
 - `wdio://browserstack/local-binary`
 - `wdio://saucelabs/local-binary`
@@ -230,23 +253,23 @@ start_session({
 })
 ```
 
-تُخبر القيمة `"external"` خادم MCP بأن هناك نفقًا قيد التشغيل بالفعل؛ فيقوم بتعيين علامات القدرات المناسبة دون تشغيل أي عملية أو إيقافها. قم بتعيين `tunnelName` ليتطابق مع النفق قيد التشغيل.
+تُخبر القيمة `"external"` خادم MCP بأن هناك نفقًا قيد التشغيل بالفعل؛ فيعيّن علامات القدرات المناسبة لكنه لا يبدأ أي عملية ولا يوقفها. عيّن `tunnelName` ليطابق النفق قيد التشغيل.
 
 ### إعداد النفق يدويًا
 
 إذا كنت تفضل تشغيل النفق يدويًا، فاقرأ تعليمات الإعداد من مورد MCP الخاص بمزودك ومنصتك. على سبيل المثال:
 
 ```text
-// قراءة تعليمات الإعداد (من عميل الذكاء الاصطناعي الخاص بك)
+// Read setup instructions (from your AI client)
 wdio://saucelabs/local-binary
 wdio://testingbot/local-binary
 ```
 
-يُرجع كل مورد رابط التنزيل والأوامر الخاصة بالمنصة وتعليمات تشغيل العملية في الخلفية.
+يُرجع كل مورد رابط التنزيل، والأوامر الخاصة بكل منصة، وتعليمات تشغيله كخدمة خلفية (daemon).
 
-## التقارير
+## إعداد التقارير
 
-ضع وسومًا للجلسات بتسميات المشروع والبناء والجلسة لعرضها في لوحة تحكم المزود. يعمل هذا بشكل متطابق لدى جميع المزودين:
+ضع وسومًا على الجلسات بتسميات المشروع والبناء (build) والجلسة لتظهر في لوحة تحكم المزود. يعمل هذا بشكل متطابق عبر BrowserStack وSauce Labs وTestMu وTestingBot. يستخدم Digital.ai تسمية الجلسة، أو تسمية المشروع عند عدم تعيينها، كاسم للاختبار؛ ولا يُرسَل `build`.
 
 ```js
 start_session({
@@ -263,35 +286,87 @@ start_session({
 
 تظهر الجلسات في لوحة تحكم المزود ضمن المشروع والبناء المحددين:
 - BrowserStack: [لوحة تحكم Automate](https://automate.browserstack.com)
-- Sauce Labs: [نتائج الاختبار](https://app.saucelabs.com/dashboard/builds)
+- Sauce Labs: [نتائج الاختبارات](https://app.saucelabs.com/dashboard/builds)
 - TestMu: [لوحة تحكم الأتمتة](https://automation.lambdatest.com)
-- TestingBot: [نتائج الاختبار](https://testingbot.com/members)
+- TestingBot: [نتائج الاختبارات](https://testingbot.com/members)
 
 ## ملاحظات خاصة بكل مزود
 
 ### BrowserStack
 
 - جلسات المتصفح: يقبل `os` القيمة `"Windows"` أو `"OS X"`. إصدارات Windows: `"10"` و`"11"`. إصدارات macOS: `"Ventura"` و`"Sonoma"` و`"Sequoia"`.
-- واجهة برمجة إدارة التطبيقات: يؤدي `organizationWide: true` في `list_apps` إلى عرض جميع عمليات الرفع الخاصة بالفريق.
+- واجهة برمجة تطبيقات إدارة التطبيقات: يؤدي `organizationWide: true` في `list_apps` إلى عرض جميع عمليات الرفع الخاصة بالفريق.
 
 ### Sauce Labs
 
-- **المناطق مهمة.** المنطقة الافتراضية هي `eu-central-1`. إذا كان حسابك في منطقة مختلفة، فقم بتعيين `region` في `start_session` و`list_apps` و`upload_app` لتتطابق معها.
+- **المناطق مهمة.** المنطقة الافتراضية هي `eu-central-1`. إذا كان حسابك في منطقة مختلفة، فعيّن `region` في `start_session` و`list_apps` و`upload_app` ليتطابق معها.
 - تدعم جلسات الأجهزة المحمولة `automationName` (`"XCUITest"` أو `"UiAutomator2"`)؛ والقيم الافتراضية معقولة لكل منصة.
-- يُدار نفق Sauce Connect تلقائيًا عبر حزمة npm `saucelabs`. لا حاجة إلى ملف تنفيذي خارجي عند استخدام `tunnel: true`.
+- لا يغيّر `SAUCE_REGION` سوى المنطقة في أمر البدء الذي يُرجعه `wdio://saucelabs/local-binary` (الافتراضي `eu-central-1`). وهو لا يعيّن المنطقة لـ `start_session`؛ مرّر `region` لذلك.
+- يُدار نفق Sauce Connect تلقائيًا عبر حزمة npm ‏`saucelabs`. لا حاجة إلى ملف تنفيذي خارجي مع `tunnel: true`.
 
 ### TestMu
 
 - اسم المزود هو `"testmu"` في `start_session` و`list_apps` و`upload_app`.
 - تتصل جلسات المتصفح بـ `hub.lambdatest.com`؛ وتتصل جلسات الأجهزة المحمولة بـ `mobile-hub.lambdatest.com`؛ ويتم التعامل مع ذلك تلقائيًا.
-- يُدار النفق تلقائيًا عبر حزمة npm `@lambdatest/node-tunnel`.
-- تجلب إدارة تطبيقات الأجهزة المحمولة تطبيقات Android وiOS عبر استدعاءات منفصلة لواجهة البرمجة، ثم تدمج النتائج.
+- يُدار النفق تلقائيًا عبر حزمة npm ‏`@lambdatest/node-tunnel`.
+- تجلب إدارة تطبيقات الأجهزة المحمولة تطبيقات Android وiOS عبر استدعاءات API منفصلة، ثم تدمج النتائج.
 
 ### TestingBot
 
 - اسم المزود هو `"testingbot"` في `start_session` و`list_apps` و`upload_app`.
 - تتصل جلسات المتصفح والأجهزة المحمولة كلاهما بـ `hub.testingbot.com` على المنفذ 443 (يتم التعامل مع ذلك تلقائيًا).
-- تستخدم بيانات الاعتماد `TESTINGBOT_KEY` و`TESTINGBOT_SECRET` (وليس زوجًا من اسم المستخدم/مفتاح الوصول كما لدى المزودين الآخرين).
-- يُدار النفق تلقائيًا عبر حزمة npm `testingbot-tunnel-launcher` (يتطلب Java 11+).
-- لا يوجد معامل للمنطقة — فمركز TestingBot عالمي.
-- وضع متصفح الأجهزة المحمولة/المحاكي مدعوم: قم بتعيين `platform: "android"` أو `"ios"` مع اسم `browser` (مثل `"chrome"`) بدلًا من `app`.
+- تستخدم بيانات الاعتماد `TESTINGBOT_KEY` و`TESTINGBOT_SECRET` (وليس زوج اسم مستخدم/مفتاح وصول كما لدى المزودين الآخرين).
+- يُدار النفق تلقائيًا عبر حزمة npm ‏`testingbot-tunnel-launcher` (يتطلب Java 11+).
+- لا يوجد معامل للمنطقة — مركز TestingBot عالمي.
+- وضع متصفح الأجهزة المحمولة/المحاكي مدعوم: عيّن `platform: "android"` أو `"ios"` مع اسم `browser` (مثل `"chrome"`) بدلًا من `app`.
+
+### Digital.ai
+
+- **المضيف.** ‏`DIGITALAI_CLOUD_URL` هو مضيفك السحابي. تُزال البادئة (scheme) واللاحقة `/wd/hub` والشرطات المائلة في النهاية، لذا يعمل كل من `https://cloud.example.com` و`cloud.example.com`. تتصل الجلسات بـ `https://<host>/wd/hub` على المنفذ 443.
+- **بيانات الاعتماد.** ترسل الجلسات `DIGITALAI_ACCESS_KEY` كقدرة مفتاح الوصول. ويرسله `list_apps` و`upload_app` كرمز Bearer.
+- **جلسات المتصفح.** القدرات مسطحة: `digitalai:accessKey` و`browserName` و`digitalai:osName`. يُرسَل `edge` بالقيمة `MicrosoftEdge`. يدمج `digitalai:osName` كلًا من `os` و`osVersion`، فيصبح `os: "Windows"` مع `osVersion: "11"` هو `Windows 11`. تأتي قيمة `digitalai:testName` من `reporting.session`، مع الرجوع إلى `reporting.project`.
+- **جلسات الأجهزة المحمولة.** تكون قدرات Digital.ai متداخلة تحت `digitalai:options` (`accessKey` و`testName` و`deviceQuery`). يعيّن المزود `platformName` و`appium:automationName` (‏`XCUITest` لنظام iOS و`UiAutomator2` لنظام Android، ما لم تمرر `automationName`) و`appium:newCommandTimeout` (‏300 افتراضيًا). يُعيَّن إصدار Appium في مشروع Digital.ai، وليس في `start_session`.
+- **الأجهزة.** مرّر `deviceQuery` لاستهداف جهاز معين. بدونه، يبني المزود استعلامًا من `platformVersion` و`deviceName`، على سبيل المثال `@os='android' and @version='14' and @name='Pixel 7'`. وبدون أي منهما، لا يُرسَل أي استعلام. تُطابَق الأجهزة الحقيقية افتراضيًا؛ ويختار `deviceQuery: "@emulator='true'"` محاكيًا.
+- **التطبيقات.** مرّر `app: "cloud:<name>"` من `upload_app` أو `list_apps`. عند تعيين `browser` على منصة أجهزة محمولة، تعمل الجلسة في وضع متصفح الأجهزة المحمولة ولا حاجة إلى تطبيق.
+- **التطبيقات والعرض.** يدعم `list_apps` و`upload_app` القيمة `provider: "digitalai"`. ولا ينطبق `organizationWide` و`region`.
+- **لا يوجد نفق.** ليس لـ `tunnel` أي تأثير مع Digital.ai.
+- **إعداد التقارير.** عند الإغلاق، يضع المزود علامة على الاختبار بأنه ناجح (Passed) أو فاشل (Failed) في السحابة. إذا أرجع Digital.ai رابط تقرير، فسيعرضه `start_session` بالشكل `Report: <url>`.
+- **الإغلاق.** لا تُفصَل الجلسات تلقائيًا أبدًا؛ بل ينهيها `close_session`.
+
+```js
+start_session({
+  provider: "digitalai",
+  platform: "browser",
+  browser: "edge",
+  os: "Windows",
+  osVersion: "11",
+  reporting: { project: "Checkout", session: "Login flow" }
+})
+
+start_session({
+  provider: "digitalai",
+  platform: "android",
+  deviceName: "Pixel 7",
+  platformVersion: "14",
+  app: "cloud:com.example.app"
+})
+```
+
+## المزود الخارجي
+
+يشغّل `provider: "external"` جلسة متصفح على أي نقطة نهاية W3C WebDriver، مثل Selenium Grid أو برنامج تشغيل مستقل. يتصل الخادم بنقطة النهاية ويرسل `capabilities` الخاصة بك. ولا يبدأ أو يوقف أي شيء، ولا ينشئ أي نفق.
+
+```js
+start_session({
+  provider: "external",
+  platform: "browser",
+  browser: "firefox",
+  webdriverConfig: { hostname: "grid.internal", port: 4444, path: "/wd/hub" }
+})
+```
+
+- **نقطة النهاية.** القيمة الافتراضية هي `http://127.0.0.1:4445/`. يرجع كل حقل في `webdriverConfig` إلى قيمته الافتراضية الخاصة: `protocol` ‏`http`، و`hostname` ‏`127.0.0.1`، و`port` ‏`4445`، و`path` ‏`/`.
+- **المتصفح.** القيمة الافتراضية لـ `browser` هي `chrome`، وتُرسَل بوصفها `browserName`.
+- **القدرات.** تُدمج `capabilities` فوق القيم الافتراضية، لذا تكون الأولوية لقيمك.
+- **المنصة.** المتصفح فقط. تُرجع طلبات الأجهزة المحمولة وElectron خطأً.
+- **الإغلاق.** يفصل `close_session` الجلسة افتراضيًا، فتستمر الجلسة البعيدة في العمل. مرّر `detach: false` لإنهائها.

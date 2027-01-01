@@ -7,10 +7,10 @@ description: Erstellen Sie ein WebdriverIO-Projekt mit npm init wdio@latest, fü
 Richten Sie WebdriverIO mit einem einzigen Befehl in einem bestehenden oder neuen Projekt ein und führen Sie dann Ihren ersten Test aus. Der Konfigurationsassistent fragt, was Sie testen möchten (Web, Mobile, Desktop oder VS Code-Erweiterungen), welches Framework und welche Reporter verwendet werden sollen, und installiert alles für Sie.
 
 :::info
-Dies ist die Dokumentation für WebdriverIO __v10__. Noch auf v9? Verwenden Sie die [v9-Dokumentation](https://v9.webdriver.io) oder folgen Sie dem [v10-Migrationsleitfaden](/docs/v10-migration).
+Dies ist die Dokumentation für WebdriverIO __v10__. Verwenden Sie noch v9? Nutzen Sie die [v9-Dokumentation](https://v9.webdriver.io) oder folgen Sie dem [v10-Migrationsleitfaden](/docs/v10-migration).
 :::
 
-:::tip Sie verwenden einen Coding-Agenten?
+:::tip Verwenden Sie einen Coding-Agenten?
 Verweisen Sie ihn auf [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) oder verbinden Sie den Docs-MCP-Server unter `https://webdriver.io/mcp`. Siehe [WebdriverIO für Coding-Agenten](/docs/ai-agents).
 :::
 
@@ -42,6 +42,18 @@ npm init wdio@latest ./path/to/new/project
 </TabItem>
 <TabItem value="yarn">
 
+:::note
+
+Mit Yarn 2 oder höher wird Plug'n'Play nicht unterstützt. Bevor Sie den Assistenten ausführen, fügen Sie `nodeLinker: node-modules` zur Datei `.yarnrc.yml` des Projekts hinzu:
+
+```sh
+echo 'nodeLinker: node-modules' >> .yarnrc.yml
+```
+
+Yarn 1 wird nicht unterstützt.
+
+:::
+
 ```sh
 yarn create wdio .
 ```
@@ -65,6 +77,8 @@ oder wenn Sie ein neues Projekt erstellen möchten:
 pnpm create wdio@latest ./path/to/new/project
 ```
 
+Mit pnpm 11 oder höher speichert der Assistent `strictDepBuilds: false` in der Datei `pnpm-workspace.yaml` des Projekts: pnpm überspringt dann die Build-Skripte der installierten Pakete, anstatt an ihnen zu scheitern. WebdriverIO benötigt diese Skripte nicht. Wenn nur ein übergeordneter Ordner eine `pnpm-workspace.yaml`-Datei enthält, ändert der Assistent keine Datei und teilt Ihnen mit, wo Sie die Einstellung hinzufügen müssen.
+
 </TabItem>
 <TabItem value="bun">
 
@@ -81,11 +95,11 @@ bun create wdio@latest ./path/to/new/project
 </TabItem>
 </Tabs>
 
-Dieser einzelne Befehl lädt das WebdriverIO-CLI-Tool herunter und startet einen Konfigurationsassistenten, der Ihnen hilft, Ihre Testsuite zu konfigurieren.
+Dieser einzelne Befehl lädt das WebdriverIO CLI-Tool herunter und startet einen Konfigurationsassistenten, der Ihnen bei der Konfiguration Ihrer Testsuite hilft.
 
 <CreateProjectAnimation />
 
-Der Assistent stellt eine Reihe von Fragen, die Sie durch die Einrichtung führen. Sie können den Parameter `--yes` übergeben, um ein Standard-Setup zu wählen, das Mocha mit Chrome unter Verwendung des [Page Object](https://martinfowler.com/bliki/PageObject.html)-Musters verwendet.
+Der Assistent stellt eine Reihe von Fragen, die Sie durch die Einrichtung führen. Sie können den Parameter `--yes` übergeben, um ein Standard-Setup auszuwählen, das Mocha mit Chrome und dem [Page Object](https://martinfowler.com/bliki/PageObject.html)-Muster verwendet.
 
 <Tabs
   defaultValue="npm"
@@ -104,6 +118,8 @@ npm init wdio@latest . -- --yes
 
 </TabItem>
 <TabItem value="yarn">
+
+Fügen Sie mit Yarn 2 oder höher zuerst `nodeLinker: node-modules` zur Datei `.yarnrc.yml` des Projekts hinzu: Plug'n'Play wird nicht unterstützt.
 
 ```sh
 yarn create wdio . --yes
@@ -128,33 +144,33 @@ bun create wdio@latest . --yes
 
 ### Den Assistenten mit Flags beantworten
 
-Jede Frage im Assistenten hat ein entsprechendes Kommandozeilen-Flag. Ein Flag beantwortet seine Frage, und der Assistent fragt nur noch nach dem Rest. Zusammen mit `--yes` verwendet der Assistent für den Rest die Standardwerte und fragt nie nach – genau das, was ein Coding-Agent oder ein CI-Job benötigt:
+Jede Frage im Assistenten hat ein Kommandozeilen-Flag. Ein Flag beantwortet die zugehörige Frage, und der Assistent stellt nur noch die übrigen. Zusammen mit `--yes` verwendet der Assistent für den Rest die Standardwerte und fragt nie nach – genau das, was ein Coding-Agent oder ein CI-Job benötigt:
 
 ```sh
-# Cucumber in JavaScript, mit den Reportern spec und JUnit
+# Cucumber in JavaScript, with the spec and JUnit reporters
 npm init wdio@latest . -- --yes --framework cucumber --no-typescript --reporters spec,junit
 
-# Firefox und Edge statt Chrome
+# Firefox and Edge instead of Chrome
 npm init wdio@latest . -- --yes --browsers firefox,edge
 
-# Eine Android-App mit Appium
+# An Android app with Appium
 npm init wdio@latest . -- --yes --mobile-environment android
 
-# React-Komponententests
+# React component tests
 npm init wdio@latest . -- --yes --runner component --preset react
 
-# Die Konfiguration schreiben, die Abhängigkeiten aber selbst installieren
+# Write the config, but install the dependencies yourself
 npm init wdio@latest . -- --yes --no-npm-install
 ```
 
-Übergeben Sie bei Yarn, pnpm und bun die Flags ohne das Trennzeichen `--`, z. B. `pnpm create wdio@latest . --yes --framework cucumber`.
+Übergeben Sie die Flags bei Yarn, pnpm und bun ohne das Trennzeichen `--`, z. B. `pnpm create wdio@latest . --yes --framework cucumber`.
 
-Die gebräuchlichsten Flags:
+Die gängigsten Flags:
 
 | Flag | Werte |
 | --- | --- |
 | `--runner` | `e2e` (Standard), `component`, `desktop`, `vscode`, `roku` |
-| `--framework` | `mocha` (Standard), `jasmine`, `cucumber`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
+| `--framework` | `mocha` (Standard), `jasmine`, `cucumber`, `vitest`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
 | `--typescript` / `--no-typescript` | TypeScript ist der Standard, wenn das Projekt eine `tsconfig.json` hat |
 | `--browsers` | Kommagetrennte Liste aus `chrome` (Standard), `firefox`, `safari`, `edge` |
 | `--mobile-environment` | `android`, `ios` |
@@ -162,10 +178,10 @@ Die gebräuchlichsten Flags:
 | `--preset` | `lit`, `vue`, `svelte`, `solid`, `stencil`, `react`, `preact`, `other`, mit `--runner component` |
 | `--desktop-framework` | `electron`, `tauri`, `dioxus`, `macos`, mit `--runner desktop` |
 | `--reporters`, `--services`, `--plugins` | Kommagetrennte Kurznamen, z. B. `--reporters spec,junit --services visual` |
-| `--agent-support` / `--no-agent-support` | Schreibt den Abschnitt in `AGENTS.md` und den Skill `wdio-session` (standardmäßig aktiviert) |
+| `--agent-support` / `--no-agent-support` | Schreibt den `AGENTS.md`-Abschnitt und den `wdio-session`-Skill (standardmäßig aktiviert) |
 | `--npm-install` / `--no-npm-install` | Installiert die Abhängigkeiten (standardmäßig aktiviert) |
 
-`npm init wdio@latest -- --help` listet jedes Flag, die akzeptierten Werte und die Frage auf, die es beantwortet. Boolesche Flags verwenden das Präfix `--no-`. Dieselben Flags funktionieren auch mit `npx wdio config`.
+`npm init wdio@latest -- --help` listet jedes Flag, die akzeptierten Werte und die Frage, die es beantwortet, auf. Boolesche Flags verwenden ein `--no-`-Präfix. Dieselben Flags funktionieren auch mit `npx wdio config`.
 
 Der Assistent prüft jedes Flag anhand Ihres Setups. Ein unbekannter Wert, ein Flag für eine Frage, die er nicht stellen würde, oder ein Wert, den er für Ihr Setup nicht anbieten würde, führt zum Abbruch mit Exit-Code 2, bevor eine Datei geschrieben wird:
 
@@ -179,21 +195,29 @@ Sie können das CLI-Paket auch manuell zu Ihrem Projekt hinzufügen:
 
 ```sh
 npm i --save-dev @wdio/cli
-npx wdio --version # gibt z. B. `8.13.10` aus
+npx wdio --version # prints e.g. `8.13.10`
 
-# Konfigurationsassistenten ausführen
+# run configuration wizard
 npx wdio config
+```
+
+pnpm 11 bricht die Installation bei den Installationsskripten von `edgedriver` und `geckodriver` mit `ERR_PNPM_IGNORED_BUILDS` ab. Diese Skripte laden die Treiber lediglich vorab herunter, und WebdriverIO lädt einen fehlenden Treiber beim Start einer Session herunter. Um sie zu überspringen, fügen Sie sie zu `allowBuilds` in Ihrer `pnpm-workspace.yaml` hinzu. Setzen Sie einen Eintrag stattdessen auf `true`, um den Vorab-Download beizubehalten:
+
+```yaml
+allowBuilds:
+  edgedriver: false
+  geckodriver: false
 ```
 
 ## Test ausführen
 
-Sie können Ihre Testsuite mit dem Befehl `run` starten, indem Sie auf die soeben erstellte WebdriverIO-Konfiguration verweisen:
+Sie können Ihre Testsuite starten, indem Sie den Befehl `run` verwenden und auf die soeben erstellte WebdriverIO-Konfiguration verweisen:
 
 ```sh
 npx wdio run ./wdio.conf.js
 ```
 
-Wenn Sie bestimmte Testdateien ausführen möchten, können Sie den Parameter `--spec` hinzufügen:
+Wenn Sie bestimmte Testdateien ausführen möchten, können Sie einen `--spec`-Parameter hinzufügen:
 
 ```sh
 npx wdio run ./wdio.conf.js --spec example.e2e.js
@@ -207,13 +231,13 @@ npx wdio run ./wdio.conf.js --suite exampleSuiteName
 
 ## In einem Skript ausführen
 
-Wenn Sie WebdriverIO als Automatisierungs-Engine im [Standalone-Modus](/docs/setuptypes#standalone-mode) innerhalb eines Node.JS-Skripts verwenden möchten, können Sie WebdriverIO auch direkt installieren und als Paket verwenden, z. B. um einen Screenshot einer Website zu erstellen:
+Wenn Sie WebdriverIO als Automatisierungs-Engine im [Standalone-Modus](/docs/setuptypes#standalone-mode) innerhalb eines Node.JS-Skripts verwenden möchten, können Sie WebdriverIO auch direkt installieren und als Paket nutzen, z. B. um einen Screenshot einer Website zu erstellen:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd5991339d4591/getting-started/run-in-script.js#L2-L19
 ```
 
-__Hinweis:__ Alle WebdriverIO-Befehle sind asynchron und müssen ordnungsgemäß mit [`async/await`](https://javascript.info/async-await) behandelt werden.
+__Hinweis:__ Alle WebdriverIO-Befehle sind asynchron und müssen mit [`async/await`](https://javascript.info/async-await) korrekt behandelt werden.
 
 ## Tests aufzeichnen
 
@@ -226,7 +250,7 @@ Sie benötigen eine Installation von [Node.js](http://nodejs.org).
 - Installieren Sie mindestens v22.23.4, v24.22.1 oder v26.12.1 (oder eine spätere Version dieser Linien). Dies sind die ersten Versionen mit dem [aktualisierten CA-Store](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) aufgrund der Kompromittierung der eMudhra-Zwischenzertifizierungsstelle
 - Offiziell unterstützt werden nur Versionen, die LTS-Versionen sind oder werden
 
-Wenn Node derzeit nicht auf Ihrem System installiert ist, empfehlen wir die Verwendung eines Tools wie [NVM](https://github.com/creationix/nvm) oder [Volta](https://volta.sh/), um mehrere aktive Node.js-Versionen zu verwalten. NVM ist eine beliebte Wahl, Volta ist jedoch ebenfalls eine gute Alternative.
+Falls Node derzeit nicht auf Ihrem System installiert ist, empfehlen wir die Verwendung eines Tools wie [NVM](https://github.com/creationix/nvm) oder [Volta](https://volta.sh/), um mehrere aktive Node.js-Versionen zu verwalten. NVM ist eine beliebte Wahl, aber auch Volta ist eine gute Alternative.
 
 ## Die Einführung ansehen
 
@@ -240,6 +264,6 @@ Weitere Videos finden Sie auf dem [offiziellen YouTube-Kanal](https://youtube.co
 ## Nächste Schritte
 
 - Wählen Sie Ihre Plattform: [Webbrowser](/docs/platforms/web), [Mobile Apps](/docs/platforms/mobile), [Desktop-Apps](/docs/platforms/desktop) oder [Erweiterungen & Editoren](/docs/platforms/apps-and-extensions)
-- Erfahren Sie, wie Sie [Elemente auswählen](/docs/selectors) und [Assertions](/docs/assertion) schreiben
+- Lernen Sie, wie Sie [Elemente auswählen](/docs/selectors) und [Assertions](/docs/assertion) schreiben
 - Konfigurieren Sie den Testrunner in [`wdio.conf.ts`](/docs/configurationfile)
 - Holen Sie sich Hilfe auf [Discord](https://discord.webdriver.io)

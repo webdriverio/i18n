@@ -7,7 +7,7 @@ description: "Instala WebdriverIO DevTools y ejecuta tu primera prueba en modo e
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-WebdriverIO DevTools proporciona a tus pruebas de navegador end-to-end una interfaz de herramientas para desarrolladores para ejecutar, depurar e inspeccionar la automatización: reproducción del DOM, capturas de pantalla por comando, captura de red y consola, y grabaciones de pantalla de la sesión. Funciona en dos modos. El **modo en vivo** abre un [panel](/docs/devtools/dashboard) interactivo en una ventana del navegador mientras se ejecutan tus pruebas, para que puedas observarlas y volver a ejecutarlas en tiempo real. El **modo de traza** omite la interfaz y genera un [artefacto de traza](/docs/devtools/wdio/trace-mode) portátil y sin conexión (`trace.zip`) que puedes abrir más tarde en el reproductor `show-trace`, ideal para CI. Esta página te lleva rápidamente al modo en vivo; el modo de traza está a solo una opción de distancia.
+WebdriverIO DevTools proporciona a tus pruebas de navegador end-to-end una interfaz de herramientas para desarrolladores para ejecutar, depurar e inspeccionar la automatización: reproducción del DOM, capturas de pantalla por comando, captura de red y consola, y screencasts de la sesión. Funciona en dos modos. El **modo en vivo** abre un [panel](/docs/devtools/dashboard) interactivo en una ventana del navegador mientras se ejecutan tus pruebas, para que puedas observarlas y volver a ejecutarlas en tiempo real. El **modo de traza** omite la interfaz y genera un [artefacto de traza](/docs/devtools/wdio/trace-mode) portátil y sin conexión (`trace.zip`) que puedes abrir más tarde en el reproductor `show-trace`, ideal para CI. Esta página te pone en marcha rápidamente con el modo en vivo; el modo de traza está a solo una opción de distancia.
 
 ## Instalación y primera ejecución
 
@@ -44,7 +44,7 @@ Ejecuta tus pruebas de WebdriverIO con normalidad: la interfaz de DevTools se ab
 </TabItem>
 <TabItem value="selenium">
 
-Funciona con Mocha, Jest, Cucumber o un script `node` simple; el plugin detecta automáticamente el runner. Instálalo:
+Funciona con Mocha, Jest, Cucumber o un script `node` simple: el plugin detecta automáticamente el runner. Instálalo:
 
 ```bash
 npm install @wdio/selenium-devtools
@@ -98,7 +98,7 @@ Instala el adaptador:
 npm install @wdio/nightwatch-devtools
 ```
 
-Intégralo en tu configuración de Nightwatch mediante `globals`; no se necesitan cambios en los archivos de prueba:
+Intégralo en tu configuración de Nightwatch mediante `globals`; no es necesario modificar los archivos de prueba:
 
 ```js
 // nightwatch.conf.cjs
@@ -131,27 +131,28 @@ Consulta la [página de Nightwatch](/docs/devtools/nightwatch) para la configura
 </TabItem>
 <TabItem value="python">
 
-Requiere Python 3.10+, `selenium>=4.44` y Node.js 22.19+ en el `PATH` (el backend del panel es una aplicación Node). Instala el adaptador y, después, el backend una sola vez:
+Requiere Python 3.10+, `selenium>=4.44` y Node.js 22.23.4+, 24.22.1+ o 26.12.1+ en el `PATH` (el backend del panel es una aplicación Node). Instala el adaptador y, después, el backend una sola vez:
 
 ```bash
 pip install selenium-devtools-py
 selenium-devtools install-backend
 ```
 
-Con pytest no hace falta añadir nada a tus archivos de prueba. Activa la captura con un flag:
+Con pytest no hay que añadir nada a tus archivos de prueba. Activa la captura con un flag:
 
 ```bash
 pytest --devtools tests/          # panel en vivo
-pytest --devtools-trace tests/    # escribe un archivo de traza en su lugar
+pytest --devtools-trace tests/    # escribir un archivo de traza en su lugar
 ```
 
-Consulta las pestañas de Python en la [página de Selenium](/docs/devtools/selenium) para scripts simples, opciones ini y variables de entorno.
+Consulta las pestañas de Python en la [página de Selenium](/docs/devtools/selenium) para scripts simples, opciones de ini y variables de entorno.
 
 </TabItem>
 </Tabs>
 
 ## Próximos pasos
 
+- **Depurar una prueba fallida**: guías paso a paso para [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) y [Nightwatch](/docs/devtools/debug-nightwatch-tests), en tu máquina y en CI.
 - **[Modo de traza](/docs/devtools/wdio/trace-mode)**: establece `mode: 'trace'` para omitir la interfaz y generar un artefacto de traza portátil y sin conexión para CI.
 - **[Referencia de configuración](/docs/devtools/reference)**: todas las opciones de los distintos adaptadores.
 - **[Pruebas móviles](/docs/devtools/mobile)**: captura sesiones de Appium.

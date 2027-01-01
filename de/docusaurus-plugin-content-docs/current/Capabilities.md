@@ -4,11 +4,11 @@ title: Capabilities
 description: "Definieren Sie Capabilities, um die Browser- oder mobile Umgebung auszuwählen, in der Ihre Tests ausgeführt werden, einschließlich benutzerdefinierter Anbieter-Capabilities und spezieller Anwendungsfälle."
 ---
 
-Eine Capability ist eine Definition für eine Remote-Schnittstelle. Sie hilft WebdriverIO zu verstehen, in welcher Browser- oder mobilen Umgebung Sie Ihre Tests ausführen möchten. Capabilities sind bei der lokalen Entwicklung von Tests weniger entscheidend, da Sie diese meistens auf einer einzigen Remote-Schnittstelle ausführen, werden aber wichtiger, wenn Sie eine große Anzahl von Integrationstests in CI/CD ausführen.
+Eine Capability ist eine Definition für eine Remote-Schnittstelle. Sie hilft WebdriverIO zu verstehen, in welcher Browser- oder mobilen Umgebung Sie Ihre Tests ausführen möchten. Capabilities sind bei der lokalen Entwicklung von Tests weniger entscheidend, da Sie diese meistens auf einer einzigen Remote-Schnittstelle ausführen, werden jedoch wichtiger, wenn Sie eine große Anzahl von Integrationstests in CI/CD ausführen.
 
 :::info
 
-Das Format eines Capability-Objekts ist durch die [WebDriver-Spezifikation](https://w3c.github.io/webdriver/#capabilities) genau definiert. Der WebdriverIO-Testrunner bricht frühzeitig ab, wenn benutzerdefinierte Capabilities nicht dieser Spezifikation entsprechen.
+Das Format eines Capability-Objekts ist durch die [WebDriver-Spezifikation](https://w3c.github.io/webdriver/#capabilities) genau definiert. Der WebdriverIO-Testrunner bricht frühzeitig ab, wenn benutzerdefinierte Capabilities dieser Spezifikation nicht entsprechen.
 
 :::
 
@@ -27,7 +27,7 @@ Während die Anzahl der fest definierten Capabilities sehr gering ist, kann jede
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
 - `tb:options`: [TestingBot](https://testingbot.com/support/other/test-options)
-- `LT:Options`: [LambdaTest](https://www.lambdatest.com/support/docs/webdriverio-with-selenium-running-webdriverio-automation-scripts-on-lambdatest-selenium-grid/)
+- `LT:Options`: [TestMu AI (ehemals LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - und viele mehr...
 
 ### Capability-Erweiterungen von Automatisierungs-Engines
@@ -42,19 +42,19 @@ WebdriverIO übernimmt die Installation und Ausführung des Browsertreibers für
 
 #### `wdio:chromedriverOptions`
 
-Spezifische Optionen, die beim Start an Chromedriver übergeben werden.
+Spezifische Optionen, die beim Starten an Chromedriver übergeben werden.
 
 #### `wdio:geckodriverOptions`
 
-Spezifische Optionen, die beim Start an Geckodriver übergeben werden.
+Spezifische Optionen, die beim Starten an Geckodriver übergeben werden. Zum Beispiel ist `profileRoot` der Ordner, in dem Geckodriver das temporäre Firefox-Profil erstellt. Unter Windows in GitHub Actions setzt WebdriverIO diesen auf `RUNNER_TEMP`; siehe [Firefox auf Windows-Runnern](githubactions#firefox-on-windows-runners).
 
 #### `wdio:edgedriverOptions`
 
-Spezifische Optionen, die beim Start an Edgedriver übergeben werden.
+Spezifische Optionen, die beim Starten an Edgedriver übergeben werden.
 
 #### `wdio:safaridriverOptions`
 
-Spezifische Optionen, die beim Start an Safari übergeben werden.
+Spezifische Optionen, die beim Starten an Safari übergeben werden.
 
 #### `wdio:maxInstances`
 
@@ -68,7 +68,7 @@ Maximale Anzahl insgesamt parallel laufender Worker für den spezifischen Browse
 
 <Option type="(String | String[])[]">
 
-Definiert Specs für die Testausführung für diesen Browser bzw. diese Capability. Entspricht der [regulären `specs`-Konfigurationsoption](configuration#specs), ist aber spezifisch für den Browser bzw. die Capability. Hat Vorrang vor `specs`.
+Definiert Specs für die Testausführung für diesen Browser bzw. diese Capability. Entspricht der [regulären `specs`-Konfigurationsoption](configuration#specs), ist jedoch spezifisch für den Browser bzw. die Capability. Hat Vorrang vor `specs`.
 
 </Option>
 
@@ -76,7 +76,7 @@ Definiert Specs für die Testausführung für diesen Browser bzw. diese Capabili
 
 <Option type="String[]">
 
-Schließt Specs von der Testausführung für diesen Browser bzw. diese Capability aus. Entspricht der [regulären `exclude`-Konfigurationsoption](configuration#exclude), ist aber spezifisch für den Browser bzw. die Capability. Der Ausschluss erfolgt, nachdem die globale `exclude`-Konfigurationsoption angewendet wurde.
+Schließt Specs von der Testausführung für diesen Browser bzw. diese Capability aus. Entspricht der [regulären `exclude`-Konfigurationsoption](configuration#exclude), ist jedoch spezifisch für den Browser bzw. die Capability. Der Ausschluss erfolgt, nachdem die globale `exclude`-Konfigurationsoption angewendet wurde.
 
 </Option>
 
@@ -84,7 +84,9 @@ Schließt Specs von der Testausführung für diesen Browser bzw. diese Capabilit
 
 <Option type="boolean">
 
-Standardmäßig versucht WebdriverIO, eine WebDriver-Bidi-Session aufzubauen. Wenn Sie das nicht bevorzugen, können Sie dieses Flag setzen, um dieses Verhalten zu deaktivieren.
+Standardmäßig versucht WebdriverIO, eine WebDriver-Bidi-Sitzung aufzubauen. Wenn Sie das nicht bevorzugen, können Sie dieses Flag setzen, um dieses Verhalten zu deaktivieren.
+
+Für Chrome auf Android über Appium (UiAutomator2-Treiber) setzt WebdriverIO außerdem `appium:chromedriverForwardBiDi: true`, damit Appium WebDriver Bidi an Chromedriver weiterleitet. Dies erfordert Appium 3.9.0 oder höher und UiAutomator2 8.7.3 oder höher. Wenn der WebDriver-Bidi-Server einer Appium-Browsersitzung keine Browserbefehle ausführen kann (zum Beispiel bei älteren Versionen), setzt WebdriverIO die Sitzung mit WebDriver Classic fort und protokolliert eine Warnung.
 
 </Option>
 
@@ -92,7 +94,7 @@ Standardmäßig versucht WebdriverIO, eine WebDriver-Bidi-Session aufzubauen. We
 
 <Option type="boolean" default="false">
 
-Führt in einer WebDriver-BiDi-Session Element-Befehle und Browser-Befehle wie `getTitle`, `getUrl`, `refresh` und `takeScreenshot` über WebDriver BiDi statt über WebDriver Classic aus. Erforderlich für [parallele Tests in einer Spec-Datei](./ParallelTests.md). Experimentell: Es ändert das Verhalten einiger Befehle in jedem Test, z. B. lösen `addValue` und `clearValue` synthetische DOM-Events aus und `click` wird über die Actions API gesendet. Siehe [Verhaltensänderungen der BiDi-Element-Befehle](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands).
+Führt in einer WebDriver-BiDi-Sitzung Elementbefehle sowie Browserbefehle wie `getTitle`, `getUrl`, `refresh` und `takeScreenshot` über WebDriver BiDi statt über WebDriver Classic aus. Erforderlich für [parallele Tests in einer Spec-Datei](./ParallelTests.md). Experimentell: Es ändert das Verhalten einiger Befehle in jedem Test, z. B. lösen `addValue` und `clearValue` synthetische DOM-Events aus und `click` wird über die Actions API gesendet. Siehe [Verhaltensänderungen der BiDi-Elementbefehle](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands).
 
 ```ts
 {
@@ -101,19 +103,21 @@ Führt in einer WebDriver-BiDi-Session Element-Befehle und Browser-Befehle wie `
 }
 ```
 
+Chrome und Edge 137 bis 156 werden nach jeder großen BiDi-Nachricht langsamer, z. B. einem Screenshot ([crbug.com/577213792](https://issues.chromium.org/issues/577213792)). Verwenden Sie Chrome 157 bzw. Edge 158 oder neuer.
+
 </Option>
 
 #### `wdio:electronVersion`
 
 <Option type="string">
 
-Lädt den Chromedriver herunter, der mit diesem Electron-Release gebündelt ist, statt desjenigen von Chrome for Testing, um eine Electron-App zu testen, die als `goog:chromeOptions.binary` gesetzt ist. Wenn zusätzlich `browserVersion` gesetzt ist, verwendet WebdriverIO stattdessen den Chromedriver für diese Version, falls das Electron-Release nicht heruntergeladen werden kann oder `CHROMEDRIVER_CDNURL` gesetzt ist. Nightly-Versionen stammen von [electron/nightlies](https://github.com/electron/nightlies/releases). Der Electron-Service setzt diesen Wert automatisch anhand der Electron-Version der App.
+Lädt den mit diesem Electron-Release gebündelten Chromedriver herunter statt des Chromedrivers von Chrome for Testing, um eine Electron-App zu testen, die als `goog:chromeOptions.binary` festgelegt ist. Wenn zusätzlich `browserVersion` gesetzt ist, verwendet WebdriverIO stattdessen den Chromedriver für diese Version, falls das Electron-Release nicht heruntergeladen werden kann oder `CHROMEDRIVER_CDNURL` gesetzt ist. Nightly-Versionen stammen aus [electron/nightlies](https://github.com/electron/nightlies/releases). Der Electron-Service setzt diesen Wert automatisch anhand der Electron-Version der App.
 
 ```ts
 {
     browserName: 'chrome',
     'wdio:electronVersion': '33.2.1',
-    // eine BiDi-Session ersetzt das Fenster der App durch `data:,`
+    // eine BiDi-Sitzung ersetzt das Fenster der App durch `data:,`
     'wdio:enforceWebDriverClassic': true,
     'goog:chromeOptions': {
         binary: './out/my-app-darwin-arm64/my-app.app/Contents/MacOS/my-app'
@@ -123,15 +127,35 @@ Lädt den Chromedriver herunter, der mit diesem Electron-Release gebündelt ist,
 
 </Option>
 
-#### Allgemeine Treiberoptionen
+#### Chromium von Playwright verwenden
 
-Obwohl alle Treiber unterschiedliche Konfigurationsparameter anbieten, gibt es einige allgemeine, die WebdriverIO versteht und zur Einrichtung Ihres Treibers oder Browsers verwendet:
+Wenn `playwright-core` installiert und dessen Browser heruntergeladen ist (`npx playwright-core install chromium`), lassen Sie das Chrome-Binary auf das von Playwright installierte Chromium verweisen:
+
+```ts
+import { chromium } from 'playwright-core'
+
+export const config: WebdriverIO.Config = {
+    // ...
+    capabilities: [{
+        browserName: 'chrome',
+        'goog:chromeOptions': { binary: chromium.executablePath() }
+    }]
+}
+```
+
+Dies gilt nur, wenn WebdriverIO den Browsertreiber lokal startet.
+
+Unter Windows kann WebdriverIO die Version dieses Binarys nicht auslesen. Daher wählt es den Chromedriver für Ihr installiertes Chrome, falls vorhanden, andernfalls den neuesten stabilen. Setzen Sie `browserVersion` auf die Version, die `npx playwright-core install --dry-run chromium` ausgibt, z. B. `browserVersion: '160.0.8195.19'`, um den passenden Chromedriver zu erhalten.
+
+#### Gemeinsame Treiberoptionen
+
+Obwohl alle Treiber unterschiedliche Konfigurationsparameter bieten, gibt es einige gemeinsame, die WebdriverIO versteht und zur Einrichtung Ihres Treibers oder Browsers verwendet:
 
 ##### `cacheDir`
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
-Der Pfad zum Stammverzeichnis des Cache-Verzeichnisses. Dieses Verzeichnis wird verwendet, um alle Treiber zu speichern, die beim Versuch, eine Session zu starten, heruntergeladen werden.
+Der Pfad zum Stammverzeichnis des Caches. Dieses Verzeichnis wird verwendet, um alle Treiber zu speichern, die beim Versuch, eine Sitzung zu starten, heruntergeladen werden.
 
 </Option>
 
@@ -139,14 +163,14 @@ Der Pfad zum Stammverzeichnis des Cache-Verzeichnisses. Dieses Verzeichnis wird 
 
 <Option type="string">
 
-Pfad zu einer benutzerdefinierten Treiber-Binärdatei. Wenn gesetzt, versucht WebdriverIO nicht, einen Treiber herunterzuladen, sondern verwendet den über diesen Pfad bereitgestellten. Stellen Sie sicher, dass der Treiber mit dem von Ihnen verwendeten Browser kompatibel ist.
+Pfad zu einem benutzerdefinierten Treiber-Binary. Wenn gesetzt, versucht WebdriverIO nicht, einen Treiber herunterzuladen, sondern verwendet den unter diesem Pfad angegebenen. Stellen Sie sicher, dass der Treiber mit dem von Ihnen verwendeten Browser kompatibel ist.
 
-Sie können diesen Pfad über die Umgebungsvariablen `CHROMEDRIVER_PATH`, `GECKODRIVER_PATH` oder `EDGEDRIVER_PATH` bereitstellen.
+Sie können diesen Pfad über die Umgebungsvariablen `CHROMEDRIVER_PATH`, `GECKODRIVER_PATH` oder `EDGEDRIVER_PATH` angeben.
 
 </Option>
 :::caution
 
-Wenn die Treiber-`binary` gesetzt ist, versucht WebdriverIO nicht, einen Treiber herunterzuladen, sondern verwendet den über diesen Pfad bereitgestellten. Stellen Sie sicher, dass der Treiber mit dem von Ihnen verwendeten Browser kompatibel ist.
+Wenn das Treiber-`binary` gesetzt ist, versucht WebdriverIO nicht, einen Treiber herunterzuladen, sondern verwendet den unter diesem Pfad angegebenen. Stellen Sie sicher, dass der Treiber mit dem von Ihnen verwendeten Browser kompatibel ist.
 
 :::
 
@@ -157,7 +181,7 @@ Wenn die öffentlichen Treiber-CDNs aus Ihrer Umgebung nicht erreichbar sind, z.
 - Chrome: `CHROMEDRIVER_CDNURL`, standardmäßig `https://storage.googleapis.com/chrome-for-testing-public`
 - Microsoft Edge: `EDGEDRIVER_CDNURL`, standardmäßig `https://msedgedriver.microsoft.com`
 
-Vom Mirror wird erwartet, dass er die Treiberarchive unter denselben Pfaden bereitstellt wie das ursprüngliche CDN, z. B. für Chrome:
+Es wird erwartet, dass der Mirror die Treiberarchive unter denselben Pfaden bereitstellt wie das ursprüngliche CDN, z. B. für Chrome:
 
 ```sh
 CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio run wdio.conf.js
@@ -169,10 +193,10 @@ was den Treiber zu `https://artifactory.company.com/chrome-for-testing/<buildId>
 
 Diese Variablen leiten nur den Treiber-Download um. Damit WebdriverIO überhaupt nicht auf das öffentliche Internet zugreift, müssen vier weitere Bedingungen erfüllt sein:
 
-- **Ein Browser muss lokal verfügbar sein.** Wenn WebdriverIO kein installiertes Chrome oder Firefox finden kann, lädt es auch den Browser herunter, und dieser Download berücksichtigt diese Variablen nicht. Installieren Sie entweder den Browser auf dem Rechner oder verweisen Sie WebdriverIO über `goog:chromeOptions.binary` / `moz:firefoxOptions.binary` darauf.
-- **Verwenden Sie eine vollständige Versionsnummer.** Wenn `browserVersion` weggelassen wird, liest WebdriverIO die genaue Version aus dem lokalen Browser aus, und es ist keine Versionsabfrage nötig. Wenn Sie sie setzen, verwenden Sie die vollständige vierteilige Version, z. B. `140.0.7339.207`. Ein Release-Kanal (`stable`), ein Meilenstein (`140`) oder eine unvollständige Version (`140.0.7339`) erfordert eine Versionsabfrage bei einem öffentlichen Google-Endpunkt, die nicht umgeleitet werden kann.
-- **Chromedriver muss von Chrome for Testing stammen.** Für Chrome-Versionen älter als `153.0.8001.0` unter Linux ARM64 sowie bei `wdio:electronVersion` ohne `browserVersion` wird Chromedriver aus den GitHub-Releases von Electron heruntergeladen, die von diesen Variablen nicht umgeleitet werden.
-- **Stellen Sie sicher, dass der Mirror die benötigte Version tatsächlich enthält.** Wenn der Treiber nicht von Ihrem Host abgerufen werden kann – weil die Version nicht gespiegelt ist, aber ebenso, weil die URL falsch ist oder die Zugangsdaten abgelehnt wurden –, protokolliert WebdriverIO eine Warnung und sucht dann nach der nächstgelegenen bekannten funktionierenden Version, wodurch erneut der öffentliche Endpunkt abgefragt wird. Prüfen Sie in der Warnung, welcher Host versucht wurde, falls ein Lauf unerwartet auf das Internet zugreift oder eine Version auswählt, die Sie nicht angefordert haben.
+- **Ein Browser muss lokal verfügbar sein.** Wenn WebdriverIO kein installiertes Chrome oder Firefox findet, lädt es auch den Browser herunter, und dieser Download berücksichtigt diese Variablen nicht. Installieren Sie entweder den Browser auf dem Rechner oder verweisen Sie WebdriverIO über `goog:chromeOptions.binary` / `moz:firefoxOptions.binary` darauf.
+- **Verwenden Sie eine vollständige Versionsnummer.** Wenn `browserVersion` weggelassen wird, liest WebdriverIO die genaue Version aus dem lokalen Browser aus, und es ist keine Versionsabfrage erforderlich. Wenn Sie sie setzen, verwenden Sie die vollständige vierteilige Version, z. B. `140.0.7339.207`. Ein Release-Kanal (`stable`), ein Meilenstein (`140`) oder eine unvollständige Version (`140.0.7339`) erfordert eine Versionsabfrage an einen öffentlichen Google-Endpunkt, der nicht umgeleitet werden kann.
+- **Chromedriver muss von Chrome for Testing stammen.** Für Chrome älter als `153.0.8001.0` unter Linux ARM64 sowie bei Verwendung von `wdio:electronVersion` ohne `browserVersion` wird Chromedriver aus den GitHub-Releases von Electron heruntergeladen, die von diesen Variablen nicht umgeleitet werden.
+- **Stellen Sie sicher, dass der Mirror tatsächlich die benötigte Version enthält.** Wenn der Treiber nicht von Ihrem Host abgerufen werden kann – weil die Version nicht gespiegelt ist, aber ebenso, weil die URL falsch ist oder die Zugangsdaten abgelehnt wurden –, protokolliert WebdriverIO eine Warnung und sucht anschließend nach der nächstgelegenen als funktionierend bekannten Version, wobei erneut der öffentliche Endpunkt abgefragt wird. Prüfen Sie in der Warnung, welchen Host WebdriverIO versucht hat, wenn ein Lauf unerwartet auf das Internet zugreift oder eine Version wählt, die Sie nicht angefordert haben.
 
 :::
 
@@ -228,7 +252,7 @@ Schreibt das Server-Log in eine Datei statt nach stderr, erhöht das Log-Level a
 
 <Option type="string">
 
-Legt das Log-Level fest. Mögliche Optionen: `ALL`, `DEBUG`, `INFO`, `WARNING`, `SEVERE`, `OFF`.
+Legt das Log-Level fest. Mögliche Optionen `ALL`, `DEBUG`, `INFO`, `WARNING`, `SEVERE`, `OFF`.
 
 </Option>
 
@@ -260,7 +284,7 @@ Hängt an die Log-Datei an, statt sie zu überschreiben.
 
 <Option type="boolean">
 
-Ausführliches Logging ohne Kürzung langer Strings, sodass das Log wiedergegeben werden kann (experimentell).
+Ausführliches Logging ohne Kürzung langer Strings, sodass das Log wiederholt abgespielt werden kann (experimentell).
 
 </Option>
 
@@ -284,7 +308,7 @@ Zeigt Logs des Browsers an (überschreibt andere Logging-Optionen).
 
 <Option type="string">
 
-Benutzerdefinierter Bidi-Mapper-Pfad.
+Benutzerdefinierter Pfad zum Bidi-Mapper.
 
 </Option>
 
@@ -300,7 +324,7 @@ Kommagetrennte Allowlist von Remote-IP-Adressen, die sich mit EdgeDriver verbind
 
 <Option type="string[]" default="['*']">
 
-Kommagetrennte Allowlist von Anfrage-Origins, die sich mit EdgeDriver verbinden dürfen. Die Verwendung von `*`, um jeden Host-Origin zuzulassen, ist gefährlich!
+Kommagetrennte Allowlist von Request-Origins, die sich mit EdgeDriver verbinden dürfen. Die Verwendung von `*`, um jeden Host-Origin zuzulassen, ist gefährlich!
 
 </Option>
 
@@ -314,17 +338,17 @@ Optionen, die an den Treiberprozess übergeben werden.
 </TabItem>
 <TabItem value="firefox">
 
-Alle Geckodriver-Optionen finden Sie im offiziellen [Treiber-Paket](https://github.com/webdriverio-community/node-geckodriver#options).
+Alle Geckodriver-Optionen finden Sie im offiziellen [Treiberpaket](https://github.com/webdriverio-community/node-geckodriver#options).
 
 </TabItem>
 <TabItem value="msedge">
 
-Alle Edgedriver-Optionen finden Sie im offiziellen [Treiber-Paket](https://github.com/webdriverio-community/node-edgedriver#options).
+Alle Edgedriver-Optionen finden Sie im offiziellen [Treiberpaket](https://github.com/webdriverio-community/node-edgedriver#options).
 
 </TabItem>
 <TabItem value="safari">
 
-Alle Safaridriver-Optionen finden Sie im offiziellen [Treiber-Paket](https://github.com/webdriverio-community/node-safaridriver#options).
+Alle Safaridriver-Optionen finden Sie im offiziellen [Treiberpaket](https://github.com/webdriverio-community/node-safaridriver#options).
 
 </TabItem>
 </Tabs>
@@ -387,7 +411,7 @@ Es scheint, dass Safari die Ausführung im Headless-Modus [nicht unterstützt](h
 
 ### Verschiedene Browser-Kanäle automatisieren
 
-Wenn Sie eine Browserversion testen möchten, die noch nicht als stabil veröffentlicht ist, z. B. Chrome Canary, können Sie dies tun, indem Sie Capabilities setzen und auf den Browser verweisen, den Sie starten möchten, z. B.:
+Wenn Sie eine Browserversion testen möchten, die noch nicht als stabil veröffentlicht wurde, z. B. Chrome Canary, können Sie dies tun, indem Sie Capabilities setzen und auf den Browser verweisen, den Sie starten möchten, z. B.:
 
 <Tabs
   defaultValue="chrome"
@@ -400,7 +424,7 @@ Wenn Sie eine Browserversion testen möchten, die noch nicht als stabil veröffe
 }>
 <TabItem value="chrome">
 
-Beim Testen in Chrome lädt WebdriverIO automatisch die gewünschte Browserversion und den Treiber basierend auf der definierten `browserVersion` für Sie herunter, z. B.:
+Beim Testen in Chrome lädt WebdriverIO die gewünschte Browserversion und den Treiber automatisch anhand der definierten `browserVersion` für Sie herunter, z. B.:
 
 ```ts
 {
@@ -409,7 +433,7 @@ Beim Testen in Chrome lädt WebdriverIO automatisch die gewünschte Browserversi
 }
 ```
 
-Wenn Sie einen manuell heruntergeladenen Browser testen möchten, können Sie einen Binärpfad zum Browser angeben über:
+Wenn Sie einen manuell heruntergeladenen Browser testen möchten, können Sie einen Binary-Pfad zum Browser angeben über:
 
 ```ts
 {
@@ -420,7 +444,7 @@ Wenn Sie einen manuell heruntergeladenen Browser testen möchten, können Sie ei
 }
 ```
 
-Wenn Sie außerdem einen manuell heruntergeladenen Treiber verwenden möchten, können Sie einen Binärpfad zum Treiber angeben über:
+Wenn Sie außerdem einen manuell heruntergeladenen Treiber verwenden möchten, können Sie einen Binary-Pfad zum Treiber angeben über:
 
 ```ts
 {
@@ -434,7 +458,7 @@ Wenn Sie außerdem einen manuell heruntergeladenen Treiber verwenden möchten, k
 </TabItem>
 <TabItem value="firefox">
 
-Beim Testen in Firefox lädt WebdriverIO automatisch die gewünschte Browserversion und den Treiber basierend auf der definierten `browserVersion` für Sie herunter, z. B.:
+Beim Testen in Firefox lädt WebdriverIO die gewünschte Browserversion und den Treiber automatisch anhand der definierten `browserVersion` für Sie herunter, z. B.:
 
 ```ts
 {
@@ -443,7 +467,7 @@ Beim Testen in Firefox lädt WebdriverIO automatisch die gewünschte Browservers
 }
 ```
 
-Wenn Sie eine manuell heruntergeladene Version testen möchten, können Sie einen Binärpfad zum Browser angeben über:
+Wenn Sie eine manuell heruntergeladene Version testen möchten, können Sie einen Binary-Pfad zum Browser angeben über:
 
 ```ts
 {
@@ -454,7 +478,7 @@ Wenn Sie eine manuell heruntergeladene Version testen möchten, können Sie eine
 }
 ```
 
-Wenn Sie außerdem einen manuell heruntergeladenen Treiber verwenden möchten, können Sie einen Binärpfad zum Treiber angeben über:
+Wenn Sie außerdem einen manuell heruntergeladenen Treiber verwenden möchten, können Sie einen Binary-Pfad zum Treiber angeben über:
 
 ```ts
 {
@@ -479,7 +503,7 @@ Stellen Sie beim Testen in Microsoft Edge sicher, dass die gewünschte Browserve
 }
 ```
 
-WebdriverIO lädt automatisch die gewünschte Treiberversion basierend auf der definierten `browserVersion` für Sie herunter, z. B.:
+WebdriverIO lädt die gewünschte Treiberversion automatisch anhand der definierten `browserVersion` für Sie herunter, z. B.:
 
 ```ts
 {
@@ -488,7 +512,7 @@ WebdriverIO lädt automatisch die gewünschte Treiberversion basierend auf der d
 }
 ```
 
-Wenn Sie außerdem einen manuell heruntergeladenen Treiber verwenden möchten, können Sie einen Binärpfad zum Treiber angeben über:
+Wenn Sie außerdem einen manuell heruntergeladenen Treiber verwenden möchten, können Sie einen Binary-Pfad zum Treiber angeben über:
 
 ```ts
 {
@@ -515,7 +539,7 @@ Stellen Sie beim Testen in Safari sicher, dass die [Safari Technology Preview](h
 
 ## Benutzerdefinierte Capabilities erweitern
 
-Wenn Sie Ihre eigenen Capabilities definieren möchten, um z. B. beliebige Daten zu speichern, die in den Tests für diese spezifische Capability verwendet werden sollen, können Sie dies z. B. folgendermaßen tun:
+Wenn Sie Ihren eigenen Satz an Capabilities definieren möchten, um z. B. beliebige Daten zu speichern, die in den Tests für diese spezifische Capability verwendet werden sollen, können Sie dies z. B. folgendermaßen tun:
 
 ```js title=wdio.conf.ts
 export const config = {
@@ -529,7 +553,7 @@ export const config = {
 }
 ```
 
-Es wird empfohlen, bei der Benennung von Capabilities dem [W3C-Protokoll](https://w3c.github.io/webdriver/#dfn-extension-capability) zu folgen, das ein `:` (Doppelpunkt) als Zeichen für einen implementierungsspezifischen Namespace erfordert. In Ihren Tests können Sie auf Ihre benutzerdefinierte Capability z. B. folgendermaßen zugreifen:
+Es wird empfohlen, bei der Benennung von Capabilities dem [W3C-Protokoll](https://w3c.github.io/webdriver/#dfn-extension-capability) zu folgen, das ein `:`-Zeichen (Doppelpunkt) erfordert, welches einen implementierungsspezifischen Namespace kennzeichnet. In Ihren Tests können Sie auf Ihre benutzerdefinierte Capability z. B. folgendermaßen zugreifen:
 
 ```ts
 browser.capabilities['custom:caps']

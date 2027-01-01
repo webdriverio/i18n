@@ -4,7 +4,7 @@ title: Testrunner
 description: "Instala el testrunner de WDIO desde @wdio/cli y usa sus comandos config, run, install, repl y session para configurar y ejecutar suites de pruebas."
 ---
 
-El testrunner de WebdriverIO ejecuta tu suite de pruebas a partir de un archivo de configuración. Inicia un worker por cada capability, conecta tu framework, servicios y reporters, y ejecuta los specs en paralelo. Úsalo en todos tus proyectos de pruebas; usa el [modo standalone](/docs/setuptypes) solo cuando integres WebdriverIO en tus propias herramientas.
+El testrunner de WebdriverIO ejecuta tu suite de pruebas a partir de un archivo de configuración. Inicia un worker por cada capability, conecta tu framework, servicios y reporters, y ejecuta los specs en paralelo. Úsalo en todos los proyectos de pruebas; usa el [modo standalone](/docs/setuptypes) solo cuando integres WebdriverIO en tus propias herramientas.
 
 El testrunner se distribuye en el paquete `@wdio/cli`:
 
@@ -14,7 +14,7 @@ npm install --save-dev @wdio/cli
 
 `npx wdio` ejecuta la misma CLI cuando `@wdio/cli` aún no está instalado. npm instala el paquete sin scope [`wdio`](https://www.npmjs.com/package/wdio), y ese paquete inicia `@wdio/cli`.
 
-Para configurar un proyecto nuevo, ejecuta el asistente de configuración. Hace algunas preguntas, instala los paquetes y escribe un `wdio.conf.ts`:
+Para configurar un proyecto nuevo, ejecuta el asistente de configuración. Te hace algunas preguntas, instala los paquetes y escribe un `wdio.conf.ts`:
 
 ```sh
 npx wdio config
@@ -39,7 +39,7 @@ describe('webdriver.io', () => {
 })
 ```
 
-Consulta [Archivo de configuración](/docs/configurationfile) para conocer todas las opciones de `wdio.conf.ts`.
+Consulta [Archivo de configuración](/docs/configurationfile) para ver todas las opciones de `wdio.conf.ts`.
 
 ## Comandos
 
@@ -92,7 +92,7 @@ Opciones:
 
 El asistente instala los paquetes con el gestor de paquetes que lo ejecuta: `pnpm wdio config` usa pnpm, `yarn wdio config` usa Yarn y `npx` usa npm.
 
-`npx wdio config --help` lista los flags del asistente y los valores que aceptan. Un flag para una pregunta que el asistente no hace en tu configuración produce un error, al igual que un valor que no ofrece. Consulta [Responder al asistente con flags](/docs/gettingstarted#answer-the-wizard-with-flags) para ver ejemplos.
+`npx wdio config --help` enumera los flags del asistente y los valores que aceptan. Un flag para una pregunta que el asistente no hace en tu configuración produce un error, al igual que un valor que no ofrece. Consulta [Responder al asistente con flags](/docs/gettingstarted#answer-the-wizard-with-flags) para ver ejemplos.
 
 ### `wdio run`
 
@@ -118,6 +118,8 @@ Opciones:
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -163,7 +165,7 @@ npx wdio run wdio.conf.ts --shard 1/4
 npx wdio run wdio.conf.ts --headless
 npx wdio run wdio.conf.ts --headless=false
 
-# establecer opciones del framework con notación de punto
+# establecer opciones del framework con notación de puntos
 npx wdio run wdio.conf.ts --mochaOpts.timeout 60000
 
 # ejecutar un escenario de Cucumber por número de línea
@@ -183,9 +185,9 @@ npx wdio run wdio.conf.ts --debug=agent
 El comando `install` añade un reporter, servicio, framework, plugin o runner a un proyecto existente. Instala el paquete, lo añade a tu `package.json` y actualiza tu archivo de configuración.
 
 ```sh
-npx wdio install service sauce        # instala @wdio/sauce-service
-npx wdio install reporter dot         # instala @wdio/dot-reporter
-npx wdio install framework mocha      # instala @wdio/mocha-framework
+npx wdio install service sauce        # installs @wdio/sauce-service
+npx wdio install reporter dot         # installs @wdio/dot-reporter
+npx wdio install framework mocha      # installs @wdio/mocha-framework
 ```
 
 Los paquetes se instalan con el gestor de paquetes que ejecuta el comando, así que `pnpm wdio install reporter dot` instala con pnpm y `yarn wdio install reporter dot` con Yarn. `npx` y las llamadas directas usan npm.
@@ -233,7 +235,7 @@ runner: local, browser
 
 ### `wdio repl`
 
-El comando `repl` inicia una sesión de WebDriver y abre un prompt interactivo donde ejecutas comandos de WebdriverIO. Úsalo para probar selectores y comandos sin escribir un spec. Consulta [Interfaz REPL](/docs/repl) para más información.
+El comando `repl` inicia una sesión de WebDriver y abre un prompt interactivo donde puedes ejecutar comandos de WebdriverIO. Úsalo para probar selectores y comandos sin escribir un spec. Consulta [Interfaz REPL](/docs/repl) para más información.
 
 Inicia un Chrome local:
 
@@ -247,13 +249,13 @@ Ejecuta en la nube de Sauce Labs:
 npx wdio repl chrome --user $SAUCE_USERNAME --key $SAUCE_ACCESS_KEY
 ```
 
-Usa una capability de tu archivo de configuración, por índice o por su nombre de multi-remote:
+Usa una capability de tu archivo de configuración, por índice o por su nombre multi-remote:
 
 ```sh
 npx wdio repl ./wdio.conf.ts 0 -p 9515
 ```
 
-Conéctate a una [`wdio session`](/docs/session) en ejecución en lugar de iniciar un nuevo navegador:
+Conéctate a una [`wdio session`](/docs/session) en ejecución en lugar de iniciar un navegador nuevo:
 
 ```sh
 npx wdio repl --session default
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-El comando `session` controla un navegador, una aplicación móvil o una aplicación de escritorio desde la shell, con un comando por llamada. Está diseñado para agentes de programación: abren una sesión, toman snapshots, hacen clic y escriben, y exportan lo que hicieron como una prueba. Consulta [wdio session](/docs/session) para conocer el flujo de trabajo y [comandos de wdio session](/docs/session-commands) para ver todas las acciones.
+El comando `session` controla un navegador, una app móvil o una app de escritorio desde la shell, un comando por llamada. Está diseñado para agentes de programación: abren una sesión, toman snapshots, hacen clic y escriben, y exportan lo que hicieron como una prueba. Consulta [wdio session](/docs/session) para conocer el flujo de trabajo y [comandos de wdio session](/docs/session-commands) para ver todas las acciones.
 
 ```sh
 npx wdio session --help

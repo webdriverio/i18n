@@ -1,26 +1,26 @@
 ---
 id: v10-migration
 title: از v9 به v10
-description: به‌روزرسانی یک پروژهٔ WebdriverIO v9 به v10، شامل همهٔ تغییرات ناسازگار و یک skill برای عامل کدنویسی که این راهنما را اعمال می‌کند.
+description: به‌روزرسانی یک پروژهٔ WebdriverIO v9 به v10، شامل همهٔ تغییرات ناسازگار و یک skill برای عامل‌های کدنویسی که این راهنما را اعمال می‌کند.
 ---
 
-این راهنما تغییرات ناسازگار (breaking changes) نسخهٔ `v10` از WebdriverIO و کارهایی را که باید برای هر کدام انجام دهید گردآوری کرده است.
+این راهنما تغییرات ناسازگار (breaking changes) WebdriverIO `v10` و کارهایی را که باید برای هر کدام انجام دهید گردآوری می‌کند.
 
-برخلاف نسخه‌های اصلی قبلی، بیشتر این تغییرات را نمی‌توان با [codemod](https://github.com/webdriverio/codemod) وب‌درایورآی‌او اعمال کرد، چون به معنای واقعی تست‌های شما بستگی دارند. [امضاهای قدیمی دستورات](#legacy-command-signatures) در ادامه، جایگزینی‌های مکانیکی هستند. هر بخش دیگر توضیح می‌دهد که چگونه مکان‌های تحت تأثیر را در مجموعهٔ تست خود پیدا کنید.
+برخلاف نسخه‌های اصلی قبلی، بیشتر این تغییرات را نمی‌توان با [codemod](https://github.com/webdriverio/codemod) WebdriverIO اعمال کرد، زیرا به معنای واقعی تست‌های شما بستگی دارند. [امضاهای قدیمی دستورها](#legacy-command-signatures) در ادامه جایگزینی‌های مکانیکی هستند. هر بخش دیگر توضیح می‌دهد که چگونه مکان‌های تحت تأثیر را در مجموعهٔ تست خود پیدا کنید.
 
-## مهاجرت با یک عامل کدنویسی
+## مهاجرت با یک عامل کدنویسی {#migrate-with-a-coding-agent}
 
-skill مهاجرت به v10 را به عامل خود بدهید و از آن بخواهید مجموعهٔ تست را با پیروی از این صفحه به WebdriverIO v10 مهاجرت دهد. این skill همان روال کار است: چه چیزی را جستجو کند، کدام codemod را اجرا کند و چه زمانی متوقف شود. این صفحه منبع مرجع برای هر تغییر ناسازگار است.
+skill مهاجرت v10 را به عامل (agent) خود بدهید و از آن بخواهید مجموعهٔ تست را با پیروی از این صفحه به WebdriverIO v10 مهاجرت دهد. این skill همان روال کار است: چه چیزی را جستجو کند، کدام codemod را اجرا کند و چه زمانی متوقف شود. این صفحه مرجع اصلی هر تغییر ناسازگار است.
 
-آن را از داخل پروژه‌ای که در حال ارتقای آن هستید نصب کنید. [skills CLI](https://skills.sh) فایل [`.agents/skills/wdio-v10-migration/SKILL.md`](https://github.com/webdriverio/webdriverio/blob/main/.agents/skills/wdio-v10-migration/SKILL.md) را از این مخزن می‌خواند و آن را در پوشهٔ skill عامل‌هایی که انتخاب می‌کنید می‌نویسد:
+آن را از داخل پروژه‌ای که ارتقا می‌دهید نصب کنید. [skills CLI](https://skills.sh) فایل [`.agents/skills/wdio-v10-migration/SKILL.md`](https://github.com/webdriverio/webdriverio/blob/main/.agents/skills/wdio-v10-migration/SKILL.md) را از این مخزن می‌خواند و آن را در پوشهٔ skill عامل‌هایی که انتخاب می‌کنید می‌نویسد:
 
 ```sh
 npx skills add webdriverio/webdriverio --skill wdio-v10-migration
 ```
 
-`--skill wdio-v10-migration` این skill را نصب می‌کند. skillهای مربوط به کار روی مخزن WebdriverIO به‌عنوان داخلی علامت‌گذاری شده‌اند و پیشنهاد داده نمی‌شوند. CLI می‌پرسد برای کدام عامل‌ها نصب شود و skill را در پوشهٔ پروژهٔ هر عامل می‌نویسد. همچنین می‌توانید آن فایل را به گفتگو پیوست کنید.
+`--skill wdio-v10-migration` این skill را نصب می‌کند. skillهای مربوط به کار روی مخزن WebdriverIO داخلی علامت‌گذاری شده‌اند و پیشنهاد نمی‌شوند. CLI می‌پرسد برای کدام عامل‌ها نصب شود و skill را در پوشهٔ پروژهٔ هر عامل می‌نویسد. همچنین می‌توانید آن فایل را به گفتگو پیوست کنید.
 
-سلکتورهای سخت‌گیرانه (strict) و فهرست‌های بدون پیشوند `specs` / `exclude` در capabilityها فقط هنگام اجرای مجموعهٔ تست آشکار می‌شوند. skill نمی‌تواند فقط از روی کد منبع دربارهٔ آن‌ها تصمیم بگیرد.
+selectorهای سخت‌گیرانه (strict) و فهرست‌های سادهٔ `specs` / `exclude` در capabilityها فقط هنگام اجرای مجموعهٔ تست آشکار می‌شوند. skill نمی‌تواند تنها از روی کد منبع دربارهٔ آن‌ها تصمیم بگیرد.
 
 ## Node.js
 
@@ -34,59 +34,69 @@ browser runner همچنان در Chrome 90، Edge 90، Firefox 90 و Safari 14.1
 
 ## Mocha
 
-`@wdio/mocha-framework` و `@wdio/browser-runner` به [Mocha 12](https://mochajs.org/blog/mocha-12-stable/) وابسته‌اند. Mocha 12 به Node.js `^20.19.0 || >=22.12.0` نیاز دارد که با حداقل نسخهٔ Node.js 22.23.4 در v10 پوشش داده می‌شود.
+`@wdio/mocha-framework` و `@wdio/browser-runner` به [Mocha 12](https://mochajs.org/blog/mocha-12-stable/) وابسته‌اند. Mocha 12 به Node.js `^20.19.0 || >=22.12.0` نیاز دارد که با حداقل Node.js 22.23.4 در v10 پوشش داده می‌شود.
 
 ```diff
 - mochaOpts: { compilers: ['ts:ts-node/register'] }
 + mochaOpts: { require: ['ts-node/register'] }
 ```
 
-`mochaOpts.compilers` حذف شده است. Mocha پرچم `--compilers` را که مدت‌ها منسوخ بود حذف کرد، بنابراین نگاشت‌های compiler باقی‌مانده نادیده گرفته می‌شوند. transpilerها یا سایر فایل‌های راه‌اندازی را با `mochaOpts.require` بارگذاری کنید.
+`mochaOpts.compilers` حذف شده است. Mocha پرچم `--compilers` را که مدت‌ها منسوخ بود حذف کرد، بنابراین نگاشت‌های compiler باقی‌مانده نادیده گرفته می‌شوند. transpilerها یا دیگر فایل‌های راه‌اندازی را با `mochaOpts.require` بارگذاری کنید.
 
-WebdriverIO از timeout در Mocha پیروی می‌کند: `this.timeout()` در یک تست یا hook، و `mochaOpts.timeout: 0` که timeout را غیرفعال می‌کند. در v9، WebdriverIO مقدار `this.timeout()` را در یک تست نادیده می‌گرفت، و از نسخهٔ 9.22 به بعد `mochaOpts.timeout: 0` باعث شکست همهٔ تست‌ها می‌شد ("Timeout after -3ms"). آرگومان `retry` در WebdriverIO پس از timeout تست را دوباره اجرا نمی‌کند. [timeoutهای Mocha و hookهای WebdriverIO](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks) را ببینید، همچنین برای `mochaOpts.parallelMode`. جدید در v10: [تست‌های موازی در یک فایل spec](./ParallelTests.md) با `mochaOpts.parallelMode` یا `cucumberOpts.parallelMode`.
+WebdriverIO از timeout موکا پیروی می‌کند: `this.timeout()` در یک تست یا hook، و `mochaOpts.timeout: 0` که timeout را خاموش می‌کند. در v9، WebdriverIO مقدار `this.timeout()` را در یک تست نادیده می‌گرفت و از نسخهٔ 9.22، `mochaOpts.timeout: 0` باعث شکست همهٔ تست‌ها می‌شد ("Timeout after -3ms"). آرگومان `retry` در WebdriverIO پس از timeout تست را دوباره اجرا نمی‌کند. [timeoutهای Mocha و hookهای WebdriverIO](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks) را ببینید، همچنین برای `mochaOpts.parallelMode`. جدید در v10: [تست‌های موازی در یک فایل spec](./ParallelTests.md) با `mochaOpts.parallelMode` یا `cucumberOpts.parallelMode`، و [`@wdio/vitest-framework`](./VitestFramework.md) برای اجرای specهای Vitest با `framework: 'vitest'`.
 
-مقدار پیش‌فرض `failHookAffectedTests` برابر `true` است. یک hook ناموفق `before` یا `beforeEach` باعث شکست تست‌هایی می‌شود که آن hook از اجرایشان جلوگیری کرده است. برای گزارش فقط خود hook، `mochaOpts.failHookAffectedTests` را روی `false` تنظیم کنید.
+مقدار پیش‌فرض `failHookAffectedTests` برابر `true` است. یک hook از نوع `before` یا `beforeEach` که شکست بخورد، تست‌هایی را که آن hook رد کرده است نیز شکست‌خورده می‌کند. برای گزارش فقط خود hook، `mochaOpts.failHookAffectedTests` را روی `false` قرار دهید.
 
-عنوان یک hook شامل توضیح یا نام تابع hook است، همانند Mocha: `"before each" hook: login for "my test"` برای `beforeEach('login', fn)` یا `beforeEach(function login () {})`، یا بدون نام برای یک hook ناشناس: `"before each" hook for "my test"`. در v9 این عنوان شامل `wrappedHook`، یعنی نام wrapper در WebdriverIO بود. این عنوان را در خطای تستی که یک hook ناموفق از اجرایش جلوگیری کرده، و در نام hookهای سطح ریشه، مثلاً در Allure، می‌بینید.
+عنوان یک hook، مانند Mocha، شامل توضیح یا نام تابع hook است: `"before each" hook: login for "my test"` برای `beforeEach('login', fn)` یا `beforeEach(function login () {})`، یا بدون نام برای یک hook بی‌نام: `"before each" hook for "my test"`. در v9 این عنوان شامل `wrappedHook`، یعنی نام wrapper خود WebdriverIO، بود. این عنوان را در خطای تستی که یک hook شکست‌خورده آن را رد کرده، و در نام hookهای سطح ریشه، مثلاً در Allure، می‌بینید.
 
-از `expect-webdriverio` 8 استفاده کنید، [expect-webdriverio 8](#expect-webdriverio-8) را ببینید. Mocha ممکن است این بسته را دو بار در یک فرایند بارگذاری کند؛ این بسته وضعیت assertion را بین آن نسخه‌ها به اشتراک می‌گذارد ([expect-webdriverio#2221](https://github.com/webdriverio/expect-webdriverio/pull/2221)).
+از `expect-webdriverio` 8 استفاده کنید، [expect-webdriverio 8](#expect-webdriverio-8) را ببینید. Mocha ممکن است این بسته را دو بار در یک فرایند بارگذاری کند؛ این بسته وضعیت assertion را بین آن دو نسخه به اشتراک می‌گذارد ([expect-webdriverio#2221](https://github.com/webdriverio/expect-webdriverio/pull/2221)).
 
-تغییرات Mocha 12 که ممکن است از طریق `mochaOpts` نمود پیدا کنند:
+تغییرات Mocha 12 که ممکن است از طریق `mochaOpts` اثر بگذارند:
 
 - `grep` پرچم‌های مدرن RegExp را می‌پذیرد.
-- `ui` همچنان `bdd`، `tdd`، `qunit` یا `exports` است. رابط‌های سفارشی باید پسوند `*-bdd`، `*-tdd` یا `*-qunit` را حفظ کنند.
-- `parallel` همچنان پشتیبانی نمی‌شود. موازی‌سازی specها در اختیار WDIO است؛ اگر worker pool در Mocha را فعال کنید خطا می‌دهد.
+- `ui` همچنان `bdd`، `tdd`، `qunit` یا `exports` است. interfaceهای سفارشی باید پسوند `*-bdd`، `*-tdd` یا `*-qunit` را حفظ کنند.
+- `parallel` همچنان پشتیبانی نمی‌شود. موازی‌سازی specها در اختیار WDIO است؛ اگر آن را فعال کنید، worker pool موکا خطا می‌دهد.
 
-Mocha 12 در درجهٔ اول ESM است (`"type": "module"`). `require('mocha')` به‌صورت برنامه‌نویسی همچنان در Node 22 از طریق `require(esm)` کار می‌کند. CLI مربوط به Mocha در WDIO (`wdio run … --mochaOpts.*`) تغییری نکرده است؛ CLI خود Mocha اکنون به‌جای yargs از `util.parseArgs` استفاده می‌کند.
+Mocha 12 در اصل ESM است (`"type": "module"`). `require('mocha')` برنامه‌نویسی همچنان در Node 22 از طریق `require(esm)` کار می‌کند. CLI موکای WDIO (`wdio run … --mochaOpts.*`) تغییری نکرده است؛ CLI خود Mocha اکنون به‌جای yargs از `util.parseArgs` استفاده می‌کند.
 
 ## Cucumber
 
 `@wdio/cucumber-framework` به [`@cucumber/cucumber` 13](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300) وابسته است.
 
-Cucumber 13 به Node.js 22، 24 یا 26 یا جدیدتر نیاز دارد. روی Node.js 20، 23 یا 25 اجرا نمی‌شود. بستهٔ framework بازهٔ v10 را اعلام می‌کند که Node.js 23 و 25 را نیز مستثنی می‌کند.
+Cucumber 13 به Node.js 22، 24 یا 26 یا جدیدتر نیاز دارد. روی Node.js 20، 23 یا 25 اجرا نمی‌شود. بستهٔ framework بازهٔ v10 را اعلام می‌کند که Node.js 23 و 25 را نیز مستثنا می‌کند.
 
 ```diff
 - cucumberOpts: { tagExpression: '@smoke' }
 + cucumberOpts: { tags: '@smoke' }
 ```
 
-`tagExpression` نام مستعار ندارد. تنظیم آن خطا می‌دهد، تا یک فیلتر باقی‌مانده نتواند بی‌صدا همهٔ سناریوها را اجرا کند.
+`tagExpression` نام مستعار ندارد. تنظیم آن خطا پرتاب می‌کند تا یک فیلتر باقی‌مانده نتواند بی‌صدا همهٔ سناریوها را اجرا کند.
 
 Cucumber 13 دیگر `Cli` را export نمی‌کند. اجراهای برنامه‌نویسی از طریق `runCucumber` از `@cucumber/cucumber/api` انجام می‌شوند که adapter از قبل از آن استفاده می‌کند.
 
-سایر تغییرات ناسازگار Cucumber 13 (مسیرهای مبهم formatter، workerهای موازی، `BeforeAll` / `AfterAll`) در [راهنمای ارتقای Cucumber](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300) توضیح داده شده‌اند.
+دیگر تغییرات ناسازگار Cucumber 13 (مسیرهای مبهم formatter، workerهای موازی، `BeforeAll` / `AfterAll`) در [راهنمای ارتقای Cucumber](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300) شرح داده شده‌اند.
 
-### uid فیچر
+### `strict` و profileها
 
-uid یک فیچر Cucumber، مسیر فایل فیچر از `rootDir` است، نه نام فایل: `features/admin/login.feature:1:1` به‌جای `login.feature:1:1`. دو فایل فیچر با نام یکسان در پوشه‌های مختلف دیگر uid مشترک ندارند. `parent` و `fullTitle` یک سناریو از این uid استفاده می‌کنند. کاراکترهای `%`، `:` و `#` در مسیر به‌صورت `%25`، `%3A` و `%23` کدگذاری می‌شوند، بنابراین `uid.split(':')[1]` همچنان شمارهٔ خط است و `#` فقط شروع شمارهٔ بخش را نشان می‌دهد. در specهای گروه‌بندی‌شده با ترتیب تصادفی، فیچری که دوباره شروع می‌شود uid مجموعهٔ `<uid>#2` را دارد.
+مقدار پیش‌فرض `cucumberOpts.strict`، مانند Cucumber، برابر `true` است: یک step در حالت pending باعث شکست اجرا می‌شود و reporterها همچنان step را pending نشان می‌دهند. برای حفظ رفتار v9، `strict: false` را تنظیم کنید.
 
-با `scenarioLevelReporter: true`، مقدار `historyId` در Allure از `fullTitle` می‌آید، بنابراین تاریخچهٔ Allure هر سناریو با این تغییر از نو شروع می‌شود. همچنین وقتی `rootDir` یا مسیر فایل فیچر تغییر کند نیز از نو شروع می‌شود. برای حفظ یک تاریخچهٔ واحد برای فایل‌های config در پوشه‌های مختلف، `rootDir` یکسانی را در هر کدام تنظیم کنید.
+مقادیر موجود در profile یا فایل پیکربندی Cucumber استفاده می‌شوند: فایل موجود در `cucumberOpts.file`، یا در نبود آن، فایل پیش‌فرض Cucumber در پوشهٔ کاری (`cucumber.js`، `.cjs`، `.mjs`، `.json`، `.yaml` یا `.yml`). مقداری که در `cucumberOpts` باشد بر profile اولویت دارد؛ پیش‌تر، مقادیر پیش‌فرض WebdriverIO (مثلاً `retry: 0`) نیز اولویت داشتند، بنابراین profile فقط می‌توانست چند گزینه را تنظیم کند. فهرست‌های `require` و `import` در profile نیز همراه با موارد `cucumberOpts` بارگذاری می‌شوند. `paths`، `requireModule` و `loader` در profile استفاده نمی‌شوند و worker یک هشدار ثبت می‌کند: از `specs` و `cucumberOpts.requireModule` استفاده کنید (WebdriverIO loader مخصوص TypeScript خود را دارد). پوشه‌ای که در `require` یا `import` در profile باشد نیز بارگذاری نمی‌شود و هشدار داده می‌شود: از یک glob مانند `features/support/**/*.js` استفاده کنید. فایل پیکربندی Cucumber را که استفاده نمی‌کنید حذف کنید، یا `cucumberOpts.file: false` را تنظیم کنید.
+
+### hookهای `BeforeAll` و `AfterAll`
+
+یک `BeforeAll` / `AfterAll` در Cucumber اکنون به‌عنوان hook مربوط به feature، چه موفق و چه ناموفق، گزارش می‌شود (پیش‌تر، مورد ناموفق در هیچ گزارشی نبود). دستورهای مرورگر و لاگ‌های کنسولِ بدنهٔ آن به خود hook تعلق دارند: پیش‌تر موارد مربوط به `AfterAll` روی آخرین step آخرین سناریو قرار می‌گرفتند. Allure هر کدام را به‌عنوان یک fixture از feature نشان می‌دهد (برای پنهان کردن موارد موفق، `disableMochaHooks: true` را تنظیم کنید) و `@wdio/json-reporter` آن را در `hooks` مربوط به feature فهرست می‌کند. hookهای `beforeFeature` / `afterFeature` خود WebdriverIO گزارش نمی‌شوند.
+
+### uid مربوط به feature
+
+uid یک feature در Cucumber مسیر فایل feature نسبت به `rootDir` است، نه نام فایل: `features/admin/login.feature:1:1` به‌جای `login.feature:1:1`. دو فایل feature هم‌نام در پوشه‌های مختلف دیگر uid مشترک ندارند. `parent` و `fullTitle` یک سناریو از این uid استفاده می‌کنند. کاراکترهای `%`، `:` و `#` در مسیر به‌صورت `%25`، `%3A` و `%23` کدگذاری می‌شوند، بنابراین `uid.split(':')[1]` همچنان شمارهٔ خط است و `#` فقط آغاز شمارهٔ بخش را نشان می‌دهد. در specهای گروه‌بندی‌شده با ترتیب تصادفی، featureی که دوباره شروع می‌شود uid مجموعهٔ `<uid>#2` را دارد.
+
+با `scenarioLevelReporter: true`، مقدار `historyId` در Allure از `fullTitle` می‌آید، بنابراین با این تغییر تاریخچهٔ Allure هر سناریو از نو شروع می‌شود. همچنین وقتی `rootDir` یا مسیر فایل feature تغییر کند، تاریخچه از نو شروع می‌شود. برای حفظ یک تاریخچه برای فایل‌های config در پوشه‌های مختلف، در هر کدام `rootDir` یکسانی تنظیم کنید.
 
 ## Jasmine
 
-`@wdio/jasmine-framework` به [Jasmine 6](https://jasmine.github.io/upgrade-guides/6.0) وابسته است. Jasmine 6 روی Node.js 20، 22 و 24 تست شده است. حداقل نسخهٔ Node.js 22.23.4 در v10 از قبل این بازه را پوشش می‌دهد.
+`@wdio/jasmine-framework` به [Jasmine 6](https://jasmine.github.io/upgrade-guides/6.0) وابسته است. Jasmine 6 روی Node.js 20، 22 و 24 تست شده است. حداقل Node.js 22.23.4 در v10 از قبل این بازه را پوشش می‌دهد.
 
-`jasmineNodeOpts` حذف شد. Jasmine را با `jasmineOpts` پیکربندی کنید. تنظیم `jasmineNodeOpts` خطا می‌دهد:
+`jasmineNodeOpts` حذف شد. Jasmine را با `jasmineOpts` پیکربندی کنید. تنظیم `jasmineNodeOpts` خطا پرتاب می‌کند:
 
 ```text
 The option "jasmineNodeOpts" was removed in WebdriverIO v10. Use "jasmineOpts" instead.
@@ -97,14 +107,14 @@ The option "jasmineNodeOpts" was removed in WebdriverIO v10. Use "jasmineOpts" i
 + jasmineOpts: { defaultTimeoutInterval: 60000 }
 ```
 
-`jasmineOpts.failFast` دیگر خوانده نمی‌شود. از `jasmineOpts.stopOnSpecFailure` استفاده کنید. یک `failFast` باقی‌مانده مجموعهٔ تست را متوقف نمی‌کند. `failFast` در Cucumber گزینهٔ متفاوتی است و همچنان کار می‌کند.
+`jasmineOpts.failFast` دیگر خوانده نمی‌شود. از `jasmineOpts.stopOnSpecFailure` استفاده کنید. یک `failFast` باقی‌مانده مجموعهٔ تست را متوقف نمی‌کند. `failFast` در Cucumber گزینهٔ دیگری است و همچنان کار می‌کند.
 
 ```diff
 - jasmineOpts: { failFast: true }
 + jasmineOpts: { stopOnSpecFailure: true }
 ```
 
-`jasmineOpts.stopSpecOnExpectationFailure` حذف شد. از `jasmineOpts.oneFailurePerSpec` استفاده کنید. تنظیم کلید قدیمی خطا می‌دهد:
+`jasmineOpts.stopSpecOnExpectationFailure` حذف شد. از `jasmineOpts.oneFailurePerSpec` استفاده کنید. تنظیم کلید قدیمی خطا پرتاب می‌کند:
 
 ```text
 The option "jasmineOpts.stopSpecOnExpectationFailure" was removed in WebdriverIO v10. Use "jasmineOpts.oneFailurePerSpec" instead.
@@ -115,9 +125,9 @@ The option "jasmineOpts.stopSpecOnExpectationFailure" was removed in WebdriverIO
 + jasmineOpts: { oneFailurePerSpec: true }
 ```
 
-matcherهای همگام Jasmine دوباره همگام شده‌اند. در v9، `expect` سراسری همان `expectAsync` در Jasmine بود، بنابراین `expect(1).toBe(1)` یک promise برمی‌گرداند. در v10، matcherهای داخلی Jasmine و matcherهایی که با `jasmine.addMatchers` اضافه می‌کنید `undefined` برمی‌گردانند. matcherهای WebdriverIO، matcherهای ناهمگام Jasmine و matcherهای `jasmine.addAsyncMatchers` همچنان یک promise برمی‌گردانند، پس همچنان آن‌ها را `await` کنید. لازم نیست `await expect($('#logo')).toBeDisplayed()` را به `expectAsync()` تغییر دهید: `expect` سراسری matcherهای WebdriverIO را خودش به `expectAsync` می‌فرستد. `await expect(1).toBe(1)` همچنان کار می‌کند.
+matcherهای همگام Jasmine دوباره همگام شده‌اند. در v9، `expect` سراسری همان `expectAsync` در Jasmine بود، بنابراین `expect(1).toBe(1)` یک promise برمی‌گرداند. در v10، matcherهای داخلی Jasmine و matcherهایی که با `jasmine.addMatchers` اضافه می‌کنید `undefined` برمی‌گردانند. matcherهای WebdriverIO، matcherهای ناهمگام Jasmine و matcherهای `jasmine.addAsyncMatchers` همچنان promise برمی‌گردانند، پس همچنان آن‌ها را `await` کنید. لازم نیست `await expect($('#logo')).toBeDisplayed()` را به `expectAsync()` تغییر دهید: `expect` سراسری matcherهای WebdriverIO را خودش به `expectAsync` می‌فرستد. `await expect(1).toBe(1)` همچنان کار می‌کند.
 
-یک assertion همگام ناموفق بدون `await` اکنون باعث شکست spec می‌شود. در v9، این یک promise ردشده بود: اگر هیچ چیز آن را await نمی‌کرد، spec می‌توانست موفق شود و فقط یک unhandled rejection در لاگ باقی می‌ماند. پس از ارتقا، به specهایی که شروع به شکست می‌کنند نگاه کنید. آن‌ها در v9 یک شکست پنهان داشتند و راه‌حل در خود تست یا در برنامه است، نه در فراخوانی `expect`:
+یک assertion همگام ناموفق بدون `await` اکنون باعث شکست spec می‌شود. در v9، این یک promise ردشده بود: اگر چیزی منتظر آن نمی‌ماند، spec می‌توانست موفق شود و فقط یک unhandled rejection در لاگ باقی می‌ماند. پس از ارتقا، به specهایی که شروع به شکست می‌کنند نگاه کنید. آن‌ها در v9 یک شکست پنهان داشتند و راه‌حل در تست یا در برنامه است، نه در فراخوانی `expect`:
 
 ```js
 it('saves the form', async () => {
@@ -137,20 +147,22 @@ it('saves the form', async () => {
 + log('ok')
 ```
 
-اثرات دیگر این تغییر:
+دیگر اثرات این تغییر:
 
-- `oneFailurePerSpec` اکنون spec را در نخستین assertion ناموفق متوقف می‌کند: برای یک matcher همگام بلافاصله، و برای یک matcher ناهمگام await‌شده هنگامی که promise تعیین تکلیف شود.
-- matcherهای spy در Jasmine بدون `await` کار می‌کنند. در v9، `toHaveBeenCalled`، `toHaveSpyInteractions` و `toHaveNoOtherSpyInteractions` با خطای "Does not take arguments" شکست می‌خوردند و یک spy فراخوانی‌نشده بدون `await` موفق می‌شد.
+- `oneFailurePerSpec` اکنون spec را در نخستین assertion ناموفق متوقف می‌کند: برای matcher همگام بلافاصله، و برای matcher ناهمگامِ await‌شده هنگامی که promise نهایی شود.
+- matcherهای spy در Jasmine بدون `await` کار می‌کنند. در v9، `toHaveBeenCalled`، `toHaveSpyInteractions` و `toHaveNoOtherSpyInteractions` با "Does not take arguments" شکست می‌خوردند و یک spy فراخوانی‌نشده بدون `await` موفق می‌شد.
 - `jasmine.addMatchers` دیگر جایگزین نمی‌شود، بنابراین Jasmine دیگر هشدار "Monkey patching detected" را نشان نمی‌دهد.
 
-`toHaveSize` دو معنا دارد. روی یک مقدار WebdriverIO، matcher مربوط به WebdriverIO است و اندازهٔ عنصر را بررسی می‌کند: یک عنصر، یک آرایهٔ عنصر (شامل نتیجهٔ `$$().filter()`)، یک `Element[]`، یک عنصر multi-remote، یک مرورگر، یک browsing context، یک mock، wrapper مربوط به `some()`، یا یک promise مانند `$()` زنجیره‌ای. روی هر مقدار دیگری، matcher مربوط به Jasmine است و طول را بررسی می‌کند. در v9، همیشه matcher مربوط به Jasmine اجرا می‌شد.
+یک `afterAll` ناموفق اکنون باعث شکست اجرا می‌شود. در v9، reporter hook ناموفق را نشان می‌داد اما اجرا همچنان موفق بود. فایل specی که به این دلیل شروع به شکست می‌کند در v9 یک شکست پنهان داشت: hook را اصلاح کنید.
+
+`toHaveSize` دو معنا دارد. روی یک مقدار WebdriverIO، matcher مربوط به WebdriverIO است و اندازهٔ المنت را بررسی می‌کند: یک المنت، یک آرایهٔ المنت (از جمله نتیجهٔ `$$().filter()`)، یک `Element[]`، یک المنت multi-remote، یک مرورگر، یک browsing context، یک mock، wrapper مربوط به `some()`، یا یک promise مانند `$()` زنجیره‌ای. روی هر مقدار دیگری، matcher مربوط به Jasmine است و طول را بررسی می‌کند. در v9، همیشه matcher مربوط به Jasmine اجرا می‌شد.
 
 ```js
 expect([1, 2]).toHaveSize(2)                                   // Jasmine، همگام
 await expect($('#logo')).toHaveSize({ width: 32, height: 32 }) // WebdriverIO، ناهمگام
 ```
 
-typeها از همین قواعد پیروی می‌کنند. `@wdio/jasmine-framework` اکنون `expect` سراسری را با matcherهای Jasmine، به‌علاوهٔ matcherهای WebdriverIO و matcherهای ناهمگام Jasmine که یک promise برمی‌گردانند، تایپ می‌کند. `expect-webdriverio/jasmine-wdio-expect-async` را از `types` در `tsconfig.json` خود حذف کنید، چون همهٔ matcherها را ناهمگام تایپ می‌کند. اگر `jasmine` وجود ندارد آن را اضافه کنید:
+typeها از همین قواعد پیروی می‌کنند. `@wdio/jasmine-framework` اکنون `expect` سراسری را با matcherهای Jasmine، به‌علاوهٔ matcherهای WebdriverIO و matcherهای ناهمگام Jasmine که promise برمی‌گردانند، تایپ می‌کند. `expect-webdriverio/jasmine-wdio-expect-async` را از `types` در `tsconfig.json` حذف کنید، زیرا همهٔ matcherها را ناهمگام تایپ می‌کند. اگر `jasmine` وجود ندارد آن را اضافه کنید:
 
 ```diff title="tsconfig.json"
  {
@@ -161,48 +173,84 @@ typeها از همین قواعد پیروی می‌کنند. `@wdio/jasmine-fra
  }
 ```
 
-`expect.oneOf()` و `expect.multiRemote()` اکنون در specهای Jasmine نیز کار می‌کنند. پیش از این، در زمان اجرا روی `expect` مربوط به Jasmine وجود نداشتند.
+`expect.oneOf()` و `expect.multiRemote()` اکنون در specهای Jasmine نیز کار می‌کنند. پیش‌تر، در زمان اجرا روی `expect` مربوط به Jasmine وجود نداشتند.
 
 ## expect-webdriverio 8
 
 `@wdio/globals`، `@wdio/runner` و `@wdio/browser-runner` به `expect-webdriverio` 8 به‌عنوان peer dependency نیاز دارند. در v9، این `expect-webdriverio` 5، 6 یا 7 بود. اگر `package.json` شما `expect-webdriverio` را فهرست کرده است، آن را در همان تغییری که بسته‌های `@wdio/*` را به‌روز می‌کنید به نسخهٔ 8 ارتقا دهید.
 
-`expect-webdriverio` 8 تغییرات ناسازگار خودش را دارد. [راهنمای مهاجرت v7 به v8](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/Migrations.md#migration-guide-v7-to-v8) آن هر تغییر و جایگزینش را فهرست می‌کند. اگر از `expect-webdriverio` 5 یا 6 می‌آیید، [راهنمای مهاجرت v5 به v6](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/Migrations.md#migration-guide-v5-to-v6) آن را نیز بخوانید: نسخهٔ 8 APIهایی را که از 5.6.9 تا 6.0.0 منسوخ شده بودند حذف می‌کند. نسخهٔ 7 راهنمای مهاجرت ندارد. این نسخه پشتیبانی از multi-remote را اضافه می‌کند و `toMatchSnapshot()` و `toMatchInlineSnapshot()` روی `$$()` اکنون `outerHTML` هر عنصر را ذخیره می‌کنند: آن snapshotها را به‌روز کنید. این تغییرات بیشترین احتمال تأثیر بر یک مجموعهٔ تست را دارند:
+`expect-webdriverio` 8 تغییرات ناسازگار خودش را دارد. [راهنمای مهاجرت v7 به v8](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/Migrations.md#migration-guide-v7-to-v8) آن هر تغییر و جایگزینش را فهرست می‌کند. اگر از `expect-webdriverio` 5 یا 6 می‌آیید، [راهنمای مهاجرت v5 به v6](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/Migrations.md#migration-guide-v5-to-v6) آن را نیز بخوانید: نسخهٔ 8 APIهایی را که در 5.6.9 تا 6.0.0 منسوخ شده بودند حذف می‌کند. نسخهٔ 7 راهنمای مهاجرت ندارد. این نسخه پشتیبانی multi-remote را اضافه می‌کند و `toMatchSnapshot()` و `toMatchInlineSnapshot()` روی `$$()` اکنون `outerHTML` هر المنت را ذخیره می‌کنند: آن snapshotها را به‌روز کنید. این تغییرات به احتمال زیاد روی یک مجموعهٔ تست اثر می‌گذارند:
 
-- `toHaveText` روی `$$()` عناصر را اندیس به اندیس مقایسه می‌کند. یک آرایهٔ مورد انتظار با ترتیبی متفاوت از صفحه شکست می‌خورد. از ترتیب صفحه، `expect.oneOf()` یا `expect.arrayContaining()` استفاده کنید.
-- آرایه‌ای از مقادیر مورد انتظار روی یک عنصر واحد باعث شکست `toHaveText`، `toHaveHTML`، `toHaveComputedLabel`، `toHaveComputedRole` و `toHaveElementClass` می‌شود. از `expect.oneOf()` استفاده کنید. برای `toHaveElementClass`، آرایه به معنای «هر یک از این کلاس‌ها را دارد» بود: از `expect.oneOf()` استفاده کنید، یا وقتی عنصر باید همهٔ آن‌ها را داشته باشد، برای هر کلاس یک assertion بنویسید.
-- یک matcher فهرستی (`expect.arrayContaining()`، `expect.arrayOf()`) روی یک عنصر واحد، یا همراه با `some()`، خطا پرتاب می‌کند. روی `$$()`، مقادیر همهٔ عناصر را یک‌جا مقایسه می‌کند.
-- یک attribute یا property غایب هرگز تطبیق پیدا نمی‌کند، حتی با matcherی که هیچ مقداری را می‌پذیرد، مانند `expect.not.stringContaining()`.
-- `URL`، `Set`، `Map` و مقادیر باینری بر اساس محتوایشان مقایسه می‌شوند. assertionی که به اشتباه موفق می‌شد اکنون ممکن است شکست بخورد.
-- typeهای کمکی دیگر سراسری نیستند. فایلی که از `Test`، `TestResult`، `Scenario` یا `WdioCustomMatchers` بدون import استفاده می‌کند با `Cannot find name` شکست می‌خورد: از `Frameworks.Test`، `Frameworks.TestResult` و `Frameworks.Scenario` از `@wdio/types`، و از `ExpectWebdriverIO.Matchers` استفاده کنید.
+- `toHaveText` روی `$$()` المنت‌ها را اندیس به اندیس مقایسه می‌کند. آرایهٔ مورد انتظاری که ترتیبی متفاوت با صفحه داشته باشد شکست می‌خورد. از ترتیب صفحه، `expect.oneOf()` یا `expect.arrayContaining()` استفاده کنید.
+- آرایه‌ای از مقادیر مورد انتظار روی یک المنت منفرد باعث شکست `toHaveText`، `toHaveHTML`، `toHaveComputedLabel`، `toHaveComputedRole` و `toHaveElementClass` می‌شود. از `expect.oneOf()` استفاده کنید. برای `toHaveElementClass`، آرایه به معنای «هر یک از این classها را دارد» بود: از `expect.oneOf()` استفاده کنید، یا وقتی المنت باید همهٔ آن‌ها را داشته باشد، برای هر class یک assertion بنویسید.
+- یک matcher فهرستی (`expect.arrayContaining()`، `expect.arrayOf()`) روی یک المنت منفرد، یا همراه با `some()`، خطا پرتاب می‌کند. روی `$$()`، مقادیر همهٔ المنت‌ها را یکجا مقایسه می‌کند.
+- attribute یا property ناموجود هرگز تطبیق نمی‌یابد، حتی با matcherی که هیچ مقداری را می‌پذیرد، مانند `expect.not.stringContaining()`.
+- مقادیر `URL`، `Set`، `Map` و باینری بر اساس محتوایشان مقایسه می‌شوند. assertionی که به اشتباه موفق می‌شد اکنون ممکن است شکست بخورد.
+- typeهای کمکی دیگر سراسری نیستند. فایلی که بدون import از `Test`، `TestResult`، `Scenario` یا `WdioCustomMatchers` استفاده کند با `Cannot find name` شکست می‌خورد: از `Frameworks.Test`، `Frameworks.TestResult` و `Frameworks.Scenario` از `@wdio/types` و از `ExpectWebdriverIO.Matchers` استفاده کنید.
 - `setFeatureFlags()` و گزینهٔ `featureFlags` حذف شدند.
-- این APIهای منسوخ حذف شدند: `setOptions` (از `setDefaultOptions` استفاده کنید)، `getConfig` (از `getDefaultOptions` استفاده کنید)، `matchers` (از `wdioCustomMatchers` استفاده کنید)، `toHaveAttr` (از `toHaveAttribute` استفاده کنید)، `toHaveClass` (از `toHaveElementClass` استفاده کنید)، `toBeRequestedWithResponse()` (از `toBeRequestedWith({ response })` استفاده کنید)، و `expect-webdriverio/types` (از `expect-webdriverio/expect-global` استفاده کنید).
-- hookهای `beforeAssertion` و `afterAssertion` نام نام مستعاری را که تست فراخوانی کرده دریافت می‌کنند، برای `toBeExisting`، `toBePresent`، `toHaveLink`، `toHaveValue` و `toBeRequested`. در v9، نام matcher پشت نام مستعار را دریافت می‌کردند، مثلاً `toExist` برای `toBeExisting`.
-- روی یک مرورگر multi-remote، نتیجهٔ `$$()` را به `expect` بدهید. یک آرایهٔ ساده مانند `[...elements]` یا `Array.from(elements)` به‌عنوان عناصر شناخته نمی‌شود و assertion شکست می‌خورد.
+- این APIهای منسوخ حذف شدند: `setOptions` (از `setDefaultOptions` استفاده کنید)، `getConfig` (از `getDefaultOptions` استفاده کنید)، `matchers` (از `wdioCustomMatchers` استفاده کنید)، `toHaveAttr` (از `toHaveAttribute` استفاده کنید)، `toHaveClass` (از `toHaveElementClass` استفاده کنید)، `toBeRequestedWithResponse()` (از `toBeRequestedWith({ response })` استفاده کنید) و `expect-webdriverio/types` (از `expect-webdriverio/expect-global` استفاده کنید).
+- hookهای `beforeAssertion` و `afterAssertion` برای `toBeExisting`، `toBePresent`، `toHaveLink`، `toHaveValue` و `toBeRequested` نام aliasی را که تست فراخوانی کرده دریافت می‌کنند. در v9، آن‌ها نام matcher پشت alias را دریافت می‌کردند، مثلاً `toExist` برای `toBeExisting`.
+- روی یک مرورگر multi-remote، نتیجهٔ `$$()` را به `expect` بدهید. یک آرایهٔ ساده مانند `[...elements]` یا `Array.from(elements)` به‌عنوان المنت شناخته نمی‌شود و assertion شکست می‌خورد.
 
-روی یک مرورگر multi-remote، یک assertion همهٔ نمونه‌ها را بررسی می‌کند و `expect.multiRemote()` برای هر نمونه یک مقدار مورد انتظار می‌دهد. [assertionهای Multiremote](/docs/multiremote#assertions) را ببینید.
+روی یک مرورگر multi-remote، یک assertion همهٔ instanceها را بررسی می‌کند و `expect.multiRemote()` برای هر instance یک مقدار مورد انتظار می‌دهد. [assertionهای Multiremote](/docs/multiremote#assertions) را ببینید.
 
-## بسته‌های درایور
+`autoAssertOnTestEnd: false` اکنون اعمال می‌شود. v9 آن را نادیده می‌گرفت، بنابراین شکست‌های soft assertion همیشه باعث شکست تست می‌شدند. اگر آن را تنظیم می‌کنید، در تست‌های خود `expect.assertSoftFailures()` را فراخوانی کنید، یا گزینه را حذف کنید: در غیر این صورت شکست soft assertion دیگر باعث شکست تست نمی‌شود.
 
-WebdriverIO v10 مرورگرهای Firefox، Edge و Safari را با `geckodriver` 8، `edgedriver` 8 و `safaridriver` 3 اجرا می‌کند. در v9، از `geckodriver` و `edgedriver` نسخهٔ 6 یا 7، و `safaridriver` نسخهٔ 1 یا 2 استفاده می‌کرد. WebdriverIO آن‌ها را نصب می‌کند، بنابراین لازم نیست خودتان آن‌ها را فهرست کنید. اگر `package.json` شما یکی از آن‌ها را فهرست کرده است، آن را در همان تغییری که بسته‌های `@wdio/*` را به‌روز می‌کنید به‌روز کنید.
+## بسته‌های driver
 
-`geckodriver` و `edgedriver` بستهٔ `@wdio/logger` را به‌عنوان peer dependency می‌گیرند، بنابراین از طریق logger نصب WebdriverIO شما لاگ می‌کنند. در v9، `geckodriver` و `edgedriver` نسخهٔ خودشان از `@wdio/logger` را می‌آوردند و آن نسخهٔ دوم فایل لاگ را در `outputDir` خالی می‌کرد. `npm ls @wdio/logger` را اجرا کنید: همهٔ نسخه‌ها باید نسخهٔ 10 باشند. plugin یا serviceی که هنوز به نسخهٔ 9 وابسته است همین اثر را دارد.
+WebdriverIO v10 مرورگرهای Firefox، Edge و Safari را با `geckodriver` 8، `edgedriver` 8 و `safaridriver` 3 راه‌اندازی می‌کند. در v9، از `geckodriver` و `edgedriver` 6 یا 7، و `safaridriver` 1 یا 2 استفاده می‌کرد. WebdriverIO آن‌ها را نصب می‌کند، بنابراین لازم نیست خودتان فهرستشان کنید. اگر `package.json` شما یکی از آن‌ها را فهرست کرده است، آن را در همان تغییری که بسته‌های `@wdio/*` را به‌روز می‌کنید ارتقا دهید.
 
-[یادداشت‌های ارتقای درایور](https://github.com/webdriverio/driver#upgrading-to-geckodriver-8-edgedriver-8-and-safaridriver-3) همهٔ تغییرات را فهرست می‌کنند. این تغییرات می‌توانند بر یک پروژهٔ WebdriverIO اثر بگذارند:
+`geckodriver` و `edgedriver`، `@wdio/logger` را به‌عنوان peer dependency دریافت می‌کنند، بنابراین از طریق logger نصب WebdriverIO شما لاگ می‌نویسند. در v9، `geckodriver` و `edgedriver` نسخهٔ خودشان از `@wdio/logger` را همراه داشتند و آن نسخهٔ دوم فایل لاگ در `outputDir` را خالی می‌کرد. `npm ls @wdio/logger` را اجرا کنید: همهٔ نسخه‌ها باید نسخهٔ 10 باشند. پلاگین یا serviceی که هنوز به نسخهٔ 9 وابسته است همین اثر را دارد.
 
-- دانلودهای درایور از `HTTPS_PROXY` و `HTTP_PROXY` استفاده می‌کنند. در v9، دانلودهای `geckodriver` و `edgedriver` آن‌ها را نادیده می‌گرفتند. اگر یک proxy در محیط شما تنظیم شده ولی باید مستقیماً به CDN درایور دسترسی داشت، میزبان آن را به `NO_PROXY` اضافه کنید.
+[یادداشت‌های ارتقای driver](https://github.com/webdriverio/driver#upgrading-to-geckodriver-8-edgedriver-8-and-safaridriver-3) همهٔ تغییرات را فهرست می‌کنند. این تغییرات می‌توانند روی یک پروژهٔ WebdriverIO اثر بگذارند:
+
+- دانلودهای driver از `HTTPS_PROXY` و `HTTP_PROXY` استفاده می‌کنند. در v9، دانلودهای `geckodriver` و `edgedriver` آن‌ها را نادیده می‌گرفتند. اگر در محیط شما proxy تنظیم شده اما CDN مربوط به driver باید مستقیم در دسترس باشد، host آن را به `NO_PROXY` اضافه کنید.
 - `geckodriver` دیگر `GECKODRIVER_FILEPATH` را نمی‌خواند. از `GECKODRIVER_PATH` استفاده کنید.
-- `wdio:edgedriverOptions` و `wdio:safaridriverOptions` همانند `wdio:chromedriverOptions` گزینهٔ `spawnOpts` را می‌پذیرند.
+- `wdio:edgedriverOptions` و `wdio:safaridriverOptions`، مانند `wdio:chromedriverOptions`، گزینهٔ `spawnOpts` را می‌پذیرند.
 
 ## دانلود مرورگرها
 
-در v9، WebdriverIO فایل‌های zip مربوط به Chrome، Chromium و Chromedriver را خودش استخراج می‌کرد. در v10 از دستور سیستمی `unzip` روی Linux و macOS (و `tar.exe` یا PowerShell روی Windows) استفاده می‌کند. imageهای سبک Docker مانند `node:24-slim` آن را ندارند: آن را نصب کنید، [Docker](/docs/docker#images-where-webdriverio-downloads-the-browser) را ببینید.
+در v9، WebdriverIO فایل‌های zip مربوط به Chrome، Chromium و Chromedriver را خودش استخراج می‌کرد. در v10 از دستور `unzip` سیستم روی Linux و macOS (و `tar.exe` یا PowerShell روی Windows) استفاده می‌کند. imageهای سبک Docker، مانند `node:24-slim`، آن را ندارند: آن را نصب کنید، [Docker](/docs/docker#images-where-webdriverio-downloads-the-browser) را ببینید.
 
-در v9، دانلودهای Chrome، Chromium، Firefox و Chromedriver از `HTTPS_PROXY` و `HTTP_PROXY` استفاده می‌کردند. در v10 فقط زمانی از آن‌ها استفاده می‌کنند که `proxy-agent` در پروژهٔ شما نصب شده باشد، یا Node.js با `NODE_USE_ENV_PROXY=1` اجرا شود. WebdriverIO وقتی یک متغیر proxy تنظیم شده ولی دانلود آن را نادیده می‌گیرد، یک هشدار لاگ می‌کند. [Proxy برای دانلود مرورگر و درایور](/docs/proxy#proxy-for-browser-and-driver-downloads) را ببینید.
+در v9، دانلودهای Chrome، Chromium، Firefox و Chromedriver از `HTTPS_PROXY` و `HTTP_PROXY` استفاده می‌کردند. در v10 فقط زمانی از آن‌ها استفاده می‌کنند که `proxy-agent` در پروژهٔ شما نصب باشد، یا Node.js با `NODE_USE_ENV_PROXY=1` اجرا شود. WebdriverIO وقتی یک متغیر proxy تنظیم شده باشد اما دانلود آن را نادیده بگیرد، هشدار ثبت می‌کند. [Proxy برای دانلود مرورگر و driver](/docs/proxy#proxy-for-browser-and-driver-downloads) را ببینید.
+
+## Proxy با `setGlobalDispatcher`
+
+WebdriverIO v10 از `undici` 8 استفاده می‌کند. در v9، از `undici` 6 استفاده می‌کرد. اگر config شما `setGlobalDispatcher` را از `undici` خودتان فراخوانی می‌کند، آن بسته را به نسخهٔ 8 ارتقا دهید. WebdriverIO dispatcherی را که `undici` 6، یا `undici` 7 قدیمی‌تر از 7.27، تنظیم کند نمی‌بیند: در این صورت درخواست‌هایش بدون هیچ خطایی از آن proxy عبور نمی‌کنند.
+
+## پروفایل Chrome روی Windows
+
+در v9، یک worker از testrunner روی Windows، وقتی capabilityهای شما هیچ `--user-data-dir` تنظیم نمی‌کردند، پوشهٔ پروفایل `wdio-chrome-<worker id>-<time>` را در `outputDir` (یا پوشهٔ موقت) به Chrome می‌داد. این پوشه پس از اجرا روی دیسک باقی می‌ماند و دو session از یک worker، مثلاً instanceهای یک worker از نوع multi-remote، می‌توانستند پوشهٔ یکسانی بگیرند.
+
+در v10، WebdriverIO هیچ پوشهٔ پروفایلی اضافه نمی‌کند. ChromeDriver به هر session، حتی پس از `reloadSession()`، پروفایل موقت خودش را در پوشهٔ موقت سیستم می‌دهد، مانند Linux و macOS. برای نگه داشتن یک پروفایل، مثلاً crash dumpهای `Crashpad` آن، `--user-data-dir` خودتان را تنظیم کنید. WebdriverIO هرگز آن را تغییر نمی‌دهد یا حذف نمی‌کند. به هر session پوشهٔ خودش را بدهید: capabilityهای فایل config فقط یک بار توسط launcher خوانده می‌شوند، بنابراین پوشه را در `beforeSession` که در هر worker اجرا می‌شود تنظیم کنید:
+
+```js
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+
+export const config = {
+    // ...
+    beforeSession (config, capabilities) {
+        if (!/chrom/i.test(capabilities.browserName ?? '')) {
+            return
+        }
+        const chromeOptions = capabilities['goog:chromeOptions'] ??= {}
+        if (chromeOptions.args?.some((arg) => arg.includes('user-data-dir'))) {
+            return
+        }
+        chromeOptions.args = [...(chromeOptions.args ?? []), `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), 'my-profile-'))}`]
+    }
+}
+```
+
+این پوشه‌ها پس از اجرا روی دیسک باقی می‌مانند: وقتی دیگر به آن‌ها نیاز ندارید حذفشان کنید.
+
+در یک config از نوع multi-remote، `capabilities` برای هر instance یک مدخل دارد: همین کار را برای هر `capabilities[name].capabilities` انجام دهید. با capabilityهای W3C، از `capabilities.alwaysMatch` استفاده کنید.
 
 ## Global مربوط به Multi-remote
 
-global با حروف کوچک `multiremotebrowser` حذف شد، هم از `@wdio/globals` و هم از globalهای `eslint-plugin-wdio`. از `multiRemoteBrowser` استفاده کنید.
+global با حروف کوچک `multiremotebrowser` از `@wdio/globals` و همچنین از globalهای `eslint-plugin-wdio` حذف شد. از `multiRemoteBrowser` استفاده کنید.
 
 ```diff
 - import { multiremotebrowser } from '@wdio/globals'
@@ -223,9 +271,13 @@ global با حروف کوچک `multiremotebrowser` حذف شد، هم از `@wdi
   }]
 ```
 
-کلیدهای سطح بالای config همچنان `specs` و `exclude` هستند. یک فهرست بدون پیشوند باقی‌مانده روی یک capability، فایلی برای آن capability انتخاب نمی‌کند. در این صورت capability از `specs` و `exclude` سطح بالا استفاده می‌کند.
+کلیدهای سطح بالای config همان `specs` و `exclude` باقی می‌مانند. یک فهرست سادهٔ باقی‌مانده روی یک capability فایلی را برای آن capability انتخاب نمی‌کند. در این صورت capability از `specs` و `exclude` سطح بالا استفاده می‌کند.
 
-نام‌های مستعار `tunnelIdentifier` و `parentTunnel` از typeهای گزینه‌های Sauce Labs حذف شدند. از `tunnelName` و `tunnelOwner` استفاده کنید.
+aliasهای `tunnelIdentifier` و `parentTunnel` از typeهای گزینه‌های Sauce Labs حذف شدند. از `tunnelName` و `tunnelOwner` استفاده کنید.
+
+## `--shard`
+
+`--shard` از یک شروع می‌شود. در v9، `--shard 0/4` هیچ specی اجرا نمی‌کرد و موفق می‌شد و `--shard 0/1` همهٔ specها را اجرا می‌کرد. هر دو اکنون با `the "shard.current" value has to be an integer between 1 and "shard.total"` شکست می‌خورند. یک ماتریس CI با اندیس مبتنی بر صفر باید از 1 تا 4 استفاده کند.
 
 ## TypeScript
 
@@ -237,7 +289,7 @@ typeهای `Element`، `MultiRemoteBrowser` و `MultiRemoteElement` که توس�
 + const elem: WebdriverIO.Element = await $('#foo')
 ```
 
-`ChainablePromiseElement` اکنون `then` را اعلام می‌کند، و `ChainablePromiseArray` متدهای `then`، `catch` و `finally` را اعلام می‌کند. typeهای زنجیره‌ای مقدار پیش از `await` را توصیف می‌کنند. دیگر با مقدار await‌شده سازگار نیستند:
+`ChainablePromiseElement` اکنون `then` را اعلان می‌کند و `ChainablePromiseArray`، `then`، `catch` و `finally` را اعلان می‌کند. typeهای زنجیره‌ای مقدار پیش از `await` را توصیف می‌کنند. آن‌ها دیگر با مقدار await‌شده سازگار نیستند:
 
 ```ts
 let elem: ChainablePromiseElement
@@ -249,7 +301,7 @@ elems = await $$('li')
 // TS2322: Type 'ElementArray' is not assignable to type 'ChainablePromiseArray'.
 ```
 
-مقدار await‌شده را به‌صورت `WebdriverIO.Element` یا `WebdriverIO.ElementArray` تایپ کنید:
+مقدار await‌شده را با `WebdriverIO.Element` یا `WebdriverIO.ElementArray` تایپ کنید:
 
 ```diff
 - let elem: ChainablePromiseElement = await $('h1')
@@ -258,14 +310,14 @@ elems = await $$('li')
 + let elems: WebdriverIO.ElementArray = await $$('li')
 ```
 
-هر دو type زنجیره‌ای اکنون با `T extends PromiseLike<unknown>` تطبیق دارند. یک conditional type که `PromiseLike` را بررسی می‌کند، برای `$()` و `$$()` شاخهٔ متفاوتی نسبت به v9 را انتخاب می‌کند. برای مثال، `Awaited<ChainablePromiseElement>` اکنون `WebdriverIO.Element` است، و `Awaited<ChainablePromiseArray>` برابر `WebdriverIO.ElementArray` است.
+هر دو type زنجیره‌ای اکنون با `T extends PromiseLike<unknown>` تطبیق می‌یابند. یک conditional type که `PromiseLike` را بررسی می‌کند، برای `$()` و `$$()` شاخه‌ای متفاوت با v9 را انتخاب می‌کند. برای مثال، `Awaited<ChainablePromiseElement>` اکنون `WebdriverIO.Element` است و `Awaited<ChainablePromiseArray>` برابر `WebdriverIO.ElementArray` است.
 
-type مربوط به propertyهای یک `$$()` که await نشده تغییر کرده است. آن‌ها بلافاصله، پیش از resolve شدن query، در دسترس‌اند، بنابراین آن‌ها را بدون `await` یا `.then()` بخوانید:
+propertyهای یک `$$()` که await نشده تغییر type داده‌اند. آن‌ها بلافاصله، پیش از حل شدن query، در دسترس‌اند، پس آن‌ها را بدون `await` یا `.then()` بخوانید:
 
 | Property | v9 | v10 |
 |---|---|---|
 | `selector` | `Promise<Selector>` | `Selector \| undefined` |
-| `parent` | `Promise<...>` | والد، نه یک promise (پایین‌تر را ببینید) |
+| `parent` | `Promise<...>` | والد، نه یک promise (ادامه را ببینید) |
 | `foundWith` | ندارد | دستوری که فهرست را پیدا کرده، مثلاً `$$` یا `custom$$` |
 | `props` | ندارد | آرگومان‌های اضافی آن دستور |
 
@@ -274,17 +326,17 @@ type مربوط به propertyهای یک `$$()` که await نشده تغییر �
 + const selector = $$('li').selector
 ```
 
-در یک query زنجیره‌ای مانند `$('form').$$('input')`، مقدار `parent` تا زمان resolve شدن فهرست، `$('form')` زنجیره‌ای است و پس از آن عنصر resolve‌شده است. پیش از استفاده از `parent` به‌عنوان یک عنصر، فهرست را await کنید.
+در یک query زنجیره‌ای مانند `$('form').$$('input')`، تا زمانی که فهرست حل نشده، `parent` همان `$('form')` زنجیره‌ای است و پس از آن المنت حل‌شده است. پیش از استفاده از `parent` به‌عنوان المنت، فهرست را await کنید.
 
-در زمان اجرا، `filter()`، `filterSeries()` و `slice()` روی یک فهرست `$$()` یک فهرست عنصر برمی‌گردانند، نه یک آرایهٔ ساده. نتیجه `selector`، `foundWith`، `parent` و `props` فهرست منبع را حفظ می‌کند. در v9، `filter()` یک آرایهٔ ساده بدون این propertyها برمی‌گرداند. typeها هنوز این را نشان نمی‌دهند: `filter()` و `filterSeries()` طوری اعلام شده‌اند که `Promise<WebdriverIO.Element[]>` برگردانند، و `slice()` مقدار `WebdriverIO.Element[]` را برمی‌گرداند، بنابراین TypeScript هنگام خواندن این propertyها روی نتیجه خطا گزارش می‌کند.
+در زمان اجرا، `filter()`، `filterSeries()` و `slice()` روی یک فهرست `$$()` یک فهرست المنت برمی‌گردانند، نه یک آرایهٔ ساده. نتیجه `selector`، `foundWith`، `parent` و `props` فهرست منبع را حفظ می‌کند. در v9، `filter()` یک آرایهٔ سادهٔ بدون این propertyها برمی‌گرداند. typeها هنوز این را نشان نمی‌دهند: `filter()` و `filterSeries()` طوری اعلان شده‌اند که `Promise<WebdriverIO.Element[]>` برگردانند و `slice()` مقدار `WebdriverIO.Element[]` برمی‌گرداند، بنابراین TypeScript هنگام خواندن این propertyها روی نتیجه خطا گزارش می‌دهد.
 
-WebdriverIO query را برای خود فهرست مشتق‌شده دوباره اجرا نمی‌کند: اندیسی فراتر از انتهای آن منتظر تطبیق‌های بیشتر نمی‌ماند و هرگز عنصری را که فیلتر کنار گذاشته برنمی‌گرداند. اعضای آن همچنان عناصر query منبع هستند، با `selector` و `index` اصلی خود. اگر عضوی stale شود، WebdriverIO آن را دوباره از query منبع در همان اندیس دریافت می‌کند که اگر صفحه تغییر کرده باشد ممکن است عنصر دیگری باشد. کدی که query یک فهرست را از propertyهای فهرست دوباره اجرا می‌کند، مثلاً `parent[foundWith](selector, ...props)`، فهرست کامل را می‌گیرد، نه فهرست فیلترشده را.
+WebdriverIO برای خود فهرست مشتق‌شده query را دوباره اجرا نمی‌کند: اندیسی فراتر از انتهای آن منتظر تطابق‌های بیشتر نمی‌ماند و هرگز المنتی را که فیلتر کنار گذاشته برنمی‌گرداند. اعضای آن همچنان المنت‌های query منبع هستند، با `selector` و `index` اصلی‌شان. اگر عضوی stale شود، WebdriverIO آن را دوباره از query منبع در همان اندیس دریافت می‌کند که اگر صفحه تغییر کرده باشد ممکن است المنت دیگری باشد. کدی که query یک فهرست را از روی propertyهای فهرست دوباره اجرا می‌کند، مثلاً `parent[foundWith](selector, ...props)`، فهرست کامل را می‌گیرد، نه فهرست فیلترشده را.
 
-بسته‌های منتشرشده `typeScriptVersion` را روی 6.0.3 تنظیم می‌کنند، مطابق با نسخهٔ TypeScript که این مخزن با آن کامپایل می‌شود.
+بسته‌های منتشرشده `typeScriptVersion` را روی 6.0.3 تنظیم می‌کنند که با نسخهٔ TypeScript که این مخزن با آن کامپایل می‌شود مطابقت دارد.
 
-`browser.mock()` هم `URLPattern` از `urlpattern-polyfill` و هم `URLPattern` بومی (سراسری در Node.js 24، و تایپ‌شده توسط کتابخانهٔ `dom` در TypeScript 6) را می‌پذیرد.
+`browser.mock()`، `URLPattern` مربوط به `urlpattern-polyfill` و `URLPattern` بومی (سراسری در Node.js 24 و تایپ‌شده توسط کتابخانهٔ `dom` در TypeScript 6) را می‌پذیرد.
 
-TypeScript 6 گزینه‌های `"moduleResolution": "node"` و `"baseUrl"` را منسوخ می‌کند و `strict` را پیش‌فرض قرار می‌دهد. `create-wdio` اکنون برای پروژه‌های ESM مقدار `"moduleResolution": "bundler"` و برای پروژه‌های CommonJS مقدار `"NodeNext"` را تولید می‌کند. اگر TypeScript را در یک پروژهٔ موجود به‌روز می‌کنید، این گزینه‌ها را در `tsconfig.json` خود تغییر دهید.
+TypeScript 6 گزینه‌های `"moduleResolution": "node"` و `"baseUrl"` را منسوخ می‌کند و `strict` را پیش‌فرض می‌کند. `create-wdio` اکنون برای پروژه‌های ESM مقدار `"moduleResolution": "bundler"` و برای پروژه‌های CommonJS مقدار `"NodeNext"` را تولید می‌کند. اگر TypeScript را در یک پروژهٔ موجود به‌روز می‌کنید، این گزینه‌ها را در `tsconfig.json` خود تغییر دهید.
 
 برای یک پروژهٔ ESM:
 
@@ -298,7 +350,7 @@ TypeScript 6 گزینه‌های `"moduleResolution": "node"` و `"baseUrl"` ر�
  }
 ```
 
-برای یک پروژهٔ CommonJS، همانند `create-wdio` برای هر دو گزینه از `NodeNext` استفاده کنید:
+برای یک پروژهٔ CommonJS، مانند `create-wdio`، برای هر دو گزینه از `NodeNext` استفاده کنید:
 
 ```diff title="tsconfig.json"
  {
@@ -311,7 +363,7 @@ TypeScript 6 گزینه‌های `"moduleResolution": "node"` و `"baseUrl"` ر�
  }
 ```
 
-TypeScript 6 همچنین مقدار پیش‌فرض `types` را به `[]` تغییر می‌دهد، بنابراین دیگر همهٔ بسته‌های نصب‌شدهٔ `@types/*` را بارگذاری نمی‌کند. اگر `tsconfig.json` شما فهرست `types` ندارد، globalهایی مانند `describe` و `it` در Mocha با `Cannot find name` شکست می‌خورند. همانند `create-wdio` بسته‌های type مورد استفادهٔ تست‌هایتان را فهرست کنید. برای مثال، با Mocha:
+TypeScript 6 همچنین مقدار پیش‌فرض `types` را به `[]` تغییر می‌دهد، بنابراین دیگر همهٔ بسته‌های `@types/*` نصب‌شده را بارگذاری نمی‌کند. اگر `tsconfig.json` شما فهرست `types` ندارد، globalهایی مانند `describe` و `it` در Mocha با `Cannot find name` شکست می‌خورند. بسته‌های typeی را که تست‌هایتان استفاده می‌کنند، مانند `create-wdio`، فهرست کنید. برای مثال، با Mocha:
 
 ```diff title="tsconfig.json"
  {
@@ -321,9 +373,9 @@ TypeScript 6 همچنین مقدار پیش‌فرض `types` را به `[]` تغ
  }
 ```
 
-`npm create wdio@latest` مقادیر `compilerOptions.target` و `compilerOptions.lib` را `es2024` می‌نویسد. بررسی type آن فایل به TypeScript 5.7 یا جدیدتر نیاز دارد. `tsx` که config و تست‌ها را اجرا می‌کند بررسی type انجام نمی‌دهد، بنابراین یک compiler قدیمی‌تر فقط زمانی اهمیت دارد که خودتان `tsc` را اجرا کنید.
+`npm create wdio@latest` مقادیر `compilerOptions.target` و `compilerOptions.lib` را `es2024` می‌نویسد. بررسی type آن فایل به TypeScript 5.7 یا جدیدتر نیاز دارد. `tsx` که config و تست‌ها را اجرا می‌کند بررسی type انجام نمی‌دهد، بنابراین compiler قدیمی‌تر فقط زمانی اهمیت دارد که خودتان `tsc` را اجرا کنید.
 
-یک `tsconfig.json` موجود بازنویسی نمی‌شود. یک config تولیدشده که config دیگری را extend می‌کند، `target` و `lib` والد را حفظ می‌کند.
+یک `tsconfig.json` موجود بازنویسی نمی‌شود. config تولیدشده‌ای که config دیگری را extend می‌کند، `target` و `lib` والد را حفظ می‌کند.
 
 در hook مربوط به `afterAssertion`، type مقدار `params.result` اکنون `{ pass, message }` است، همان‌طور که matcherها آن را می‌دهند. در v9، type برابر `{ result, message }` بود، اما `params.result.result` در زمان اجرا همیشه `undefined` بود. `params.result.pass` را بخوانید:
 
@@ -334,19 +386,19 @@ TypeScript 6 همچنین مقدار پیش‌فرض `types` را به `[]` تغ
   }
 ```
 
-`pass` زمانی `true` است که مقدار با مقدار مورد انتظار تطبیق داشته باشد، حتی با `.not`. بنابراین با `.not`، assertion زمانی موفق است که `pass` برابر `false` باشد. hook نشان نمی‌دهد که آیا تست از `.not` استفاده کرده است یا نه.
+`pass` وقتی `true` است که مقدار با مقدار مورد انتظار تطبیق داشته باشد، حتی با `.not`. بنابراین با `.not`، assertion وقتی موفق است که `pass` برابر `false` باشد. hook نمی‌گوید که آیا تست از `.not` استفاده کرده است یا نه.
 
-## hookهای دستورات
+## hookهای دستور
 
-یک دستور عنصر، hookهای `beforeCommand` و `afterCommand` را یک بار، با آرگومان‌های دستور، اجرا می‌کند. در v9، آن‌ها را 2 یا 3 بار اجرا می‌کرد و نخستین فراخوانی `[]` را به‌عنوان `args` دریافت می‌کرد. دستوری که درون دستور دیگری اجرا می‌شود (مثلاً `getElementText` در `getText`) همچنان جفت hook خودش را دارد. hookها برای تابع رویداد `emit` اجرا نمی‌شوند. hookی که دستورات را می‌شمارد یا زمانشان را اندازه می‌گیرد، هر دستور را یک بار می‌بیند.
+یک دستور المنت hookهای `beforeCommand` و `afterCommand` را یک بار، با آرگومان‌های دستور، اجرا می‌کند. در v9، آن‌ها را 2 یا 3 بار اجرا می‌کرد و نخستین فراخوانی `[]` را به‌عنوان `args` دریافت می‌کرد. دستوری که درون دستور دیگری اجرا می‌شود (مثلاً `getElementText` در `getText`) همچنان جفت hook خودش را دارد. hookها برای تابع رویداد `emit` اجرا نمی‌شوند. hookی که دستورها را می‌شمارد یا زمانشان را اندازه می‌گیرد، هر دستور را یک بار می‌بیند.
 
-برای یک دستور عنصر، `beforeCommand` پیش از آنکه WebdriverIO منتظر عنصر بماند اجرا می‌شود، بنابراین عنصر ممکن است در آن لحظه هنوز وجود نداشته باشد. `afterCommand` پس از انتظار و هر تلاش مجدد، با نتیجه یا خطای آخرین تلاش اجرا می‌شود. hookی که به عنصر پیداشده نیاز دارد از `afterCommand` استفاده می‌کند.
+برای یک دستور المنت، `beforeCommand` پیش از آنکه WebdriverIO منتظر المنت بماند اجرا می‌شود، بنابراین ممکن است المنت در آن لحظه هنوز وجود نداشته باشد. `afterCommand` پس از انتظار و هر تلاش مجدد، با نتیجه یا خطای آخرین تلاش، اجرا می‌شود. hookی که به المنت پیداشده نیاز دارد از `afterCommand` استفاده می‌کند.
 
-دستوری که با `overwriteCommand()` تغییر کرده، و یک query زنجیره‌ای روی یک promise (`$('a').$('b')`)، همچنان ممکن است hookها را بیش از یک بار اجرا کنند.
+دستوری که با `overwriteCommand()` تغییر داده شده، و یک query زنجیره‌ای روی یک promise (`$('a').$('b')`)، همچنان ممکن است hookها را بیش از یک بار اجرا کنند.
 
 ## Reporterها
 
-رویداد `result` مرورگر به‌صورت `client:afterCommand` به reporterها فرستاده می‌شود. آن payload و type مربوط به `AfterCommandArgs` دیگر property به نام `name` ندارند. به‌جای آن `command` را بخوانید. دستورات سفارشی از قبل `command` را می‌فرستادند.
+رویداد `result` مرورگر به‌صورت `client:afterCommand` به reporterها ارسال می‌شود. آن payload و type مربوط به `AfterCommandArgs` دیگر property `name` ندارند. به‌جای آن `command` را بخوانید. دستورهای سفارشی از قبل `command` را ارسال می‌کردند.
 
 ```diff
   onAfterCommand(args) {
@@ -355,55 +407,69 @@ TypeScript 6 همچنین مقدار پیش‌فرض `types` را به `[]` تغ
   }
 ```
 
+### reporterهای سفارشی با Cucumber
+
+در یک اجرای ترتیبی، Cucumber اکنون پس از هر step (یا هر سناریو با `scenarioLevelReporter`) رویداد `test:end` را ارسال می‌کند، بنابراین `onTestEnd` مانند Mocha و Jasmine اجرا می‌شود. تلاشی از یک سناریو که Cucumber با `scenarioLevelReporter` دوباره اجرا می‌کند با `onTestRetry` پایان می‌یابد و `onTestEnd` دریافت نمی‌کند. کار خود برای یک تست را در `onTestEnd` و برای چنین تلاشی را در `onTestRetry` به پایان برسانید. reporterی که این کار را به دلیل اینکه Cucumber رویداد `onTestEnd` را ارسال نمی‌کرد، هم در `onTestPass` یا `onTestFail` و هم در `onTestEnd` انجام می‌دهد، اکنون آن را 2 بار انجام می‌دهد.
+
+stepی که در تلاشی شکست می‌خورد که Cucumber دوباره اجرایش می‌کند، اکنون `onTestRetry` را فراخوانی می‌کند، نه `onTestFail` را. WebdriverIO پیش از فراخوانی `onSuiteRetry`، آن تلاش را از `this.counts` حذف می‌کند. [Reporter سفارشی](/docs/customreporter) را ببینید.
+
 ### Allure
 
-`addEnvironment(name, value)` در `@wdio/allure-reporter` حذف شد. هیچ اثری نداشت. ردیف‌های محیط را با [`reportedEnvironmentVars`](/docs/allure-reporter) در گزینه‌های Allure reporter تنظیم کنید.
+`addEnvironment(name, value)` در `@wdio/allure-reporter` حذف شد. هیچ اثری نداشت. ردیف‌های environment را با [`reportedEnvironmentVars`](/docs/allure-reporter) در گزینه‌های Allure reporter تنظیم کنید.
+
+### JSON reporter
+
+`state.failed` فقط آخرین تلاش یک تست تکرارشده را می‌شمارد. در v9، هر تلاش ناموفق را می‌شمرد. با `retries` در Mocha، `retry` در Cucumber همراه با `scenarioLevelReporter` و `retry` در Vitest، تلاش‌های قبلی با `state: 'failed'` و `retried: true` در `suites[].tests` باقی می‌مانند: وقتی اسکریپت شما تست‌ها را می‌شمارد از آن‌ها صرف‌نظر کنید. با `retry` در Cucumber در سطح step، تلاش‌های قبلی در فایل نیستند. با Vitest، hook یک تلاش تکرارشده، و hookی که خطایش همان شکست تستش است، در `state.failed` شمرده نمی‌شوند.
+
+### JUnit reporter
+
+در یک اجرای multi-remote، `classname` یک test case و property مربوط به `capabilities` هر instance و مرورگرش را نام می‌برند، مثلاً `chromeA-chrome_155_0_8059_85_mac+chromeB-chrome_155_0_8059_85_mac.a_test_case`. در v9، این بخش خالی بود (`.a_test_case`). فیلترهای مبتنی بر این مقادیر را به‌روز کنید. تاریخچهٔ این تست‌ها در ابزار CI شما یک بار از نو شروع می‌شود.
 
 ### Cucumber JSON reporter
 
-`wdio-cucumberjs-json-reporter` به‌صورت [`@wdio/cucumberjs-json-reporter`](/docs/cucumberjs-json-reporter) به مخزن WebdriverIO منتقل شد. بستهٔ community فقط برای v9 است: `@wdio/reporter` 9 و `@wdio/logger` 9 را نصب می‌کند.
+`wdio-cucumberjs-json-reporter` با نام [`@wdio/cucumberjs-json-reporter`](/docs/cucumberjs-json-reporter) به مخزن WebdriverIO منتقل شد. بستهٔ community فقط برای v9 است: `@wdio/reporter` 9 و `@wdio/logger` 9 را نصب می‌کند.
 
 ```sh
 npm uninstall wdio-cucumberjs-json-reporter
 npm install @wdio/cucumberjs-json-reporter --save-dev
 ```
 
-`reporters: ['cucumberjs-json']` همان باقی می‌ماند: WebdriverIO برای این نام `@wdio/cucumberjs-json-reporter` را بارگذاری می‌کند. importهای فایل‌های step خود را جایگزین کنید:
+`reporters: ['cucumberjs-json']` بدون تغییر می‌ماند: WebdriverIO برای آن نام `@wdio/cucumberjs-json-reporter` را بارگذاری می‌کند. importها را در فایل‌های step خود جایگزین کنید:
 
 ```diff
 - import cucumberJson from 'wdio-cucumberjs-json-reporter'
 + import cucumberJson from '@wdio/cucumberjs-json-reporter'
 ```
 
-گزینه‌ها همان هستند. فایل‌های JSON با دقت بیشتری از فرمت Cucumber JSON پیروی می‌کنند. ابزارها و اسکریپت‌هایی را که آن‌ها را می‌خوانند بررسی کنید:
+گزینه‌ها همان‌ها هستند. فایل‌های JSON دقیق‌تر از قالب Cucumber JSON پیروی می‌کنند. ابزارها و اسکریپت‌هایی را که آن‌ها را می‌خوانند بررسی کنید:
 
-- `id` سناریو `<feature id>;<scenario id>` است، و برای سناریویی در یک `Rule:` برابر `<feature id>;<rule id>;<scenario id>` است، همانند فرمت Cucumber JSON. پیش از این، بخش‌ها جداکننده نداشتند.
-- `id` فیچر کاراکترهایی مانند `:` و `/` را حفظ می‌کند (فقط فاصله‌ها به `-` تبدیل می‌شوند)، همانند فرمت Cucumber JSON. نام فایل‌های JSON تغییر نمی‌کند، اما بخش فیچری که بیش از 200 بایت باشد (مثلاً شامل تعداد زیادی کاراکتر غیر ASCII) بریده می‌شود و با یک hash پایان می‌یابد (Linux در نام فایل 255 بایت را مجاز می‌داند)، و یک نام دستگاه Windows مانند `con` با `_` شروع می‌شود.
-- `keyword` فیچر و سناریو همان کلیدواژه‌های فایل هستند، مثلاً `Scenario Outline` یا `Fonctionnalité`، همانند فرمت Cucumber JSON. پیش از این، همیشه `Feature` و `Scenario` بودند.
+- `id` سناریو، مانند قالب Cucumber JSON، `<feature id>;<scenario id>` است و برای سناریویی درون یک `Rule:`، `<feature id>;<rule id>;<scenario id>` است. پیش‌تر، بخش‌ها جداکننده نداشتند.
+- `id` مربوط به feature، مانند قالب Cucumber JSON، کاراکترهایی مانند `:` و `/` را حفظ می‌کند (فقط فاصله‌ها به `-` تبدیل می‌شوند). نام فایل‌های JSON تغییر نمی‌کند، اما بخش feature بیش از 200 بایت (مثلاً با کاراکترهای غیر ASCII زیاد) بریده می‌شود و با یک hash پایان می‌یابد (Linux در نام فایل 255 بایت مجاز می‌داند)، و نام دستگاهی در Windows مانند `con` با `_` شروع می‌شود.
+- `keyword` مربوط به feature و سناریو، مانند قالب Cucumber JSON، همان کلیدواژه‌های فایل است، مثلاً `Scenario Outline` یا `Fonctionnalité`. پیش‌تر، همیشه `Feature` و `Scenario` بودند.
 - سناریوها و stepها یک `line` دارند.
-- تگ‌ها `{ name, line }` هستند، همانند فرمت Cucumber JSON؛ تگ‌های یک سناریو خط فایل فیچر را می‌گیرند. پیش از این، آن‌ها اشیای داخلی Cucumber با `location`، `id` یا `astNodeId` (تصادفی در هر اجرا) بودند و تگ‌های یک سناریو خط نداشتند.
-- hookها stepهایی با `hidden: true` و بدون `name` هستند. پیش از این، یک hook دارای `name` خالی بود.
-- یک آرگومان doc string به‌صورت `{ content, line }` است. پیش از این، متن خود doc string بود.
-- hookی که Cucumber از آن صرف‌نظر می‌کند (پس از یک hook ناموفق، یا hookی که `'skipped'` برمی‌گرداند) وضعیت `skipped` دارد، و hookی که `'pending'` برمی‌گرداند وضعیت `pending` دارد، همانند فرمت Cucumber JSON. پیش از این، وضعیت آن‌ها `passed` بود.
-- وضعیت یک step مبهم `ambiguous` است، همانند فرمت Cucumber JSON، و `error_message` آن step definitionهای تطبیق‌یافته را فهرست می‌کند. پیش از این، `skipped` بدون دلیل، یا با `cucumberOpts.failAmbiguousDefinitions` برابر `failed` بود.
-- وضعیت یک step تعریف‌نشده `undefined` است. پیش از این، `failed` بود، یا با `cucumberOpts.ignoreUndefinedDefinitions` برابر `pending` بود.
-- سناریویی که Cucumber دوباره اجرا می‌کند (`cucumberOpts.retry`) فقط stepهای آخرین تلاش خود را دارد. پیش از این، stepهای همهٔ تلاش‌ها را داشت.
-- با `cucumberOpts.tagsInTitle`، نام‌های فیچر و سناریو، idها و نام فایل‌ها هیچ تگی ندارند.
-- وقتی یک worker چندین فایل فیچر اجرا می‌کند (specهای گروه‌بندی‌شده)، reporter برای هر فیچر یک فایل می‌نویسد. پیش از این، همهٔ سناریوها در فایل نخستین فیچر قرار می‌گرفتند.
-- در یک نشست multi-remote، metadata از نخستین نمونه می‌آید.
+- tagها، مانند قالب Cucumber JSON، به شکل `{ name, line }` هستند؛ tagهای یک سناریو خط فایل feature را می‌گیرند. پیش‌تر، آن‌ها اشیای داخلی Cucumber با `location`، `id` یا `astNodeId` (تصادفی در هر اجرا) بودند و tagهای یک سناریو خط نداشتند.
+- hookها stepهایی با `hidden: true` و بدون `name` هستند. پیش‌تر، یک hook دارای `name` خالی بود.
+- آرگومان doc string به شکل `{ content, line }` است. پیش‌تر، متن doc string بود.
+- hookی که Cucumber از آن صرف‌نظر می‌کند (پس از یک hook ناموفق، یا hookی که `'skipped'` برمی‌گرداند) وضعیت `skipped` دارد و hookی که `'pending'` برمی‌گرداند وضعیت `pending` دارد، مانند قالب Cucumber JSON. پیش‌تر، `passed` بودند.
+- وضعیت یک step مبهم، مانند قالب Cucumber JSON، `ambiguous` است و `error_message` آن تعریف‌های step منطبق را فهرست می‌کند. پیش‌تر، `skipped` بدون دلیل بود، یا با `cucumberOpts.failAmbiguousDefinitions`، `failed` بود.
+- وضعیت یک step تعریف‌نشده `undefined` است. پیش‌تر، `failed` بود، یا با `cucumberOpts.ignoreUndefinedDefinitions`، `pending` بود.
+- سناریویی که Cucumber دوباره اجرا می‌کند (`cucumberOpts.retry`) فقط stepهای آخرین تلاشش را دارد. پیش‌تر، stepهای همهٔ تلاش‌ها را داشت.
+- با `cucumberOpts.tagsInTitle`، نام‌های feature و سناریو، idها و نام فایل‌ها tag ندارند.
+- وقتی یک worker چند فایل feature اجرا می‌کند (specهای گروه‌بندی‌شده)، reporter برای هر feature یک فایل می‌نویسد. پیش‌تر، همهٔ سناریوها به فایل نخستین feature می‌رفتند.
+- در یک session از نوع multi-remote، metadata از نخستین instance می‌آید.
 
-این موارد پیش از این وجود نداشتند یا اشتباه بودند: stepهای `*`، کلیدواژهٔ stepهای `But`، پیوست‌ها از hook مربوط به `before` در WebdriverIO، شیئی که به‌صورت `text/plain` پیوست شده (اکنون متن JSON است، نه `[object Object]`)، و رشتهٔ JSONی که به‌صورت `application/json` پیوست شده (همان‌طور که هست باقی می‌ماند و بار دوم کدگذاری نمی‌شود). کلیدواژه‌های step از سرآیند `# language:` فایل فیچر پیروی می‌کنند، سپس از `cucumberOpts.language` (گزینهٔ `language` در reporter فقط زمانی که `cucumberOpts.language` تنظیم نشده باشد). با `cucumberOpts.scenarioLevelReporter: true`، reporter هیچ فایلی نمی‌نویسد و یک هشدار لاگ می‌کند: این فرمت به stepها نیاز دارد.
+این موارد پیش‌تر وجود نداشتند یا نادرست بودند: stepهای `*`، کلیدواژهٔ stepهای `But`، پیوست‌های hook مربوط به `before` در WebdriverIO، شیئی که به‌صورت `text/plain` پیوست شده (اکنون متن JSON است، نه `[object Object]`)، و رشتهٔ JSONی که به‌صورت `application/json` پیوست شده (همان‌طور که هست باقی می‌ماند و دوباره کدگذاری نمی‌شود). کلیدواژه‌های step از header `# language:` فایل feature و سپس از `cucumberOpts.language` پیروی می‌کنند (گزینهٔ `language` در reporter فقط زمانی که `cucumberOpts.language` تنظیم نشده باشد). با `cucumberOpts.scenarioLevelReporter: true`، reporter هیچ فایلی نمی‌نویسد و یک هشدار ثبت می‌کند: این قالب به stepها نیاز دارد.
 
 ### Video reporter
 
-`wdio-video-reporter` به‌صورت [`@wdio/video-reporter`](/docs/video-reporter) به مخزن WebdriverIO منتقل شد. بستهٔ community فقط برای v9 است: `@wdio/reporter` 9 و `@wdio/logger` 9 را نصب می‌کند.
+`wdio-video-reporter` با نام [`@wdio/video-reporter`](/docs/video-reporter) به مخزن WebdriverIO منتقل شد. بستهٔ community فقط برای v9 است: `@wdio/reporter` 9 و `@wdio/logger` 9 را نصب می‌کند.
 
 ```sh
 npm uninstall wdio-video-reporter
 npm install @wdio/video-reporter --save-dev
 ```
 
-بستهٔ community خودش ffmpeg را نصب می‌کرد. `@wdio/video-reporter` این کار را نمی‌کند: [ffmpeg را نصب کنید](/docs/video-reporter#install-ffmpeg) روی هر ماشینی که تست‌ها را اجرا می‌کند، همچنین در CI و در imageهای Docker، یا گزینهٔ `ffmpegPath` یا متغیر محیطی `FFMPEG_PATH` را تنظیم کنید. بدون ffmpeg، reporter یک هشدار لاگ می‌کند و هیچ ویدیویی نمی‌سازد.
+بستهٔ community خودش ffmpeg را نصب می‌کرد. `@wdio/video-reporter` این کار را نمی‌کند: روی هر ماشینی که تست‌ها را اجرا می‌کند، از جمله در CI و در imageهای Docker، [ffmpeg را نصب کنید](/docs/video-reporter#install-ffmpeg)، یا گزینهٔ `ffmpegPath` یا متغیر محیطی `FFMPEG_PATH` را تنظیم کنید. بدون ffmpeg، reporter یک هشدار ثبت می‌کند و ویدیویی نمی‌سازد.
 
 ```sh
 brew install ffmpeg                                         # macOS
@@ -411,20 +477,20 @@ sudo apt-get update && sudo apt-get install -y ffmpeg       # Ubuntu, Debian
 winget install --id Gyan.FFmpeg -e                          # Windows
 ```
 
-`reporters: ['video']` همان باقی می‌ماند: WebdriverIO برای این نام `@wdio/video-reporter` را بارگذاری می‌کند. importها از `wdio-video-reporter` را با `@wdio/video-reporter` جایگزین کنید. گزینه‌ها همان هستند، با این تغییرات:
+`reporters: ['video']` بدون تغییر می‌ماند: WebdriverIO برای آن نام `@wdio/video-reporter` را بارگذاری می‌کند. importهای `wdio-video-reporter` را با `@wdio/video-reporter` جایگزین کنید. گزینه‌ها همان‌ها هستند، با این تغییرات:
 
-- `snapshotCommands` از آخرین بخش endpointهای W3C WebDriver استفاده می‌کند. پیش‌فرض قدیمی نام‌های JSON Wire Protocol مانند `buttonup`، `moveto`، `keys` یا `accept_alert` را نیز فهرست می‌کرد. این نام‌ها هرگز با یک دستور v10 تطبیق پیدا نمی‌کنند. از نام‌های [فهرست پیش‌فرض](/docs/video-reporter#snapshotcommands) استفاده کنید، مثلاً `actions`، `value` یا `accept`.
-- در یک نشست WebDriver BiDi، reporter پس از `url`، `back`، `forward`، `refresh` و `actions` نیز یک فریم می‌گیرد.
-- در یک نشست WebDriver BiDi، reporter فریم‌ها را با WebDriver BiDi می‌گیرد، و دستور بعدی منتظر فریم دستور قبلی می‌ماند (حدود 50 تا 70 میلی‌ثانیه در Chrome)، تا هر فریم صفحهٔ دستور خودش را نشان دهد. پیش از این، در Chrome، یک screenshot در ابتدای یک navigation در WebDriver BiDi می‌توانست تست را 10 ثانیه منتظر نگه دارد.
-- در یک نشست multi-remote، فقط دستورات نخستین نمونه فریم می‌گیرند. پیش از این، دستورات هر نمونه فریمی از نخستین نمونه می‌گرفتند.
-- یک دستور `GET` فقط صفحه را می‌خواند، بنابراین هیچ فریمی نمی‌دهد، مگر با `recordAllActions`. پیش از این، `getUrl`، `getSize` یا `getValue` یک فریم می‌دادند، چون آخرین بخش endpoint آن‌ها (`url`، `rect`، `value`) در `snapshotCommands` قرار دارد.
-- تاریخ در نام فایل‌های ویدیو روی هر ماشینی `YYYY-MM-DD--HH-MM-SS-mmm` است. پیش از این، از locale ماشین استفاده می‌کرد.
-- `videoFormat` مقادیر `webm` (پیش‌فرض) و `mp4` را می‌پذیرد. پیش از این، `videoFormat: 'default'` ویدیوهای mp4 می‌ساخت؛ اکنون یک هشدار لاگ می‌کند و ویدیوهای webm می‌سازد. از `videoFormat: 'mp4'` استفاده کنید.
-- با Allure reporter، تستی که ویدیو ندارد دیگر یک پیوست ویدیوی خالی دریافت نمی‌کند.
+- `snapshotCommands` از آخرین بخش endpointهای W3C WebDriver استفاده می‌کند. پیش‌فرض قدیمی نام‌های JSON Wire Protocol مانند `buttonup`، `moveto`، `keys` یا `accept_alert` را نیز فهرست می‌کرد. این نام‌ها هرگز با یک دستور v10 تطبیق نمی‌یابند. از نام‌های [فهرست پیش‌فرض](/docs/video-reporter#snapshotcommands) استفاده کنید، مثلاً `actions`، `value` یا `accept`.
+- در یک session از نوع WebDriver BiDi، reporter پس از `url`، `back`، `forward`، `refresh` و `actions` نیز یک frame می‌گیرد.
+- در یک session از نوع WebDriver BiDi، reporter frameها را با WebDriver BiDi می‌گیرد و دستور بعدی منتظر frame دستور قبلی می‌ماند (حدود 50 تا 70 میلی‌ثانیه در Chrome)، تا هر frame صفحهٔ دستور خودش را نشان دهد. پیش‌تر، در Chrome، یک screenshot در آغاز یک navigation از نوع WebDriver BiDi می‌توانست تست را 10 ثانیه منتظر نگه دارد.
+- در یک session از نوع multi-remote، فقط دستورهای نخستین instance یک frame می‌گیرند. پیش‌تر، دستورهای هر instance یک frame از نخستین instance می‌گرفتند.
+- یک دستور `GET` فقط صفحه را می‌خواند، بنابراین جز با `recordAllActions` هیچ frameی نمی‌دهد. پیش‌تر، `getUrl`، `getSize` یا `getValue` یک frame می‌دادند، زیرا آخرین بخش endpoint آن‌ها (`url`، `rect`، `value`) در `snapshotCommands` است.
+- تاریخ در نام فایل‌های ویدیو روی هر ماشینی `YYYY-MM-DD--HH-MM-SS-mmm` است. پیش‌تر، از locale ماشین استفاده می‌کرد.
+- `videoFormat` مقادیر `webm` (پیش‌فرض) و `mp4` را می‌پذیرد. پیش‌تر، `videoFormat: 'default'` ویدیوهای mp4 می‌ساخت؛ اکنون یک هشدار ثبت می‌کند و ویدیوهای webm می‌سازد. از `videoFormat: 'mp4'` استفاده کنید.
+- با Allure reporter، تستی که ویدیو ندارد دیگر پیوست ویدیوی خالی نمی‌گیرد.
 
 ### HTML reporter
 
-`wdio-html-nice-reporter` به‌صورت [`@wdio/html-reporter`](/docs/html-reporter) به مخزن WebdriverIO منتقل شد. بستهٔ قدیمی فقط برای v9 است.
+`wdio-html-nice-reporter` با نام [`@wdio/html-reporter`](/docs/html-reporter) به مخزن WebdriverIO منتقل شد. بستهٔ قدیمی فقط برای v9 است.
 
 ```sh
 npm uninstall wdio-html-nice-reporter
@@ -443,15 +509,17 @@ npm install @wdio/html-reporter --save-dev
   ]
 ```
 
-گزینه‌ها همان هستند. این موارد را نیز تغییر دهید:
+گزینه‌ها همان‌ها هستند. این موارد را نیز تغییر دهید:
 
-- `ReportEvents` از `@wdio/html-reporter` می‌آید. تست‌هایی که هنوز از `@rpii/wdio-report-events` استفاده می‌کنند کار می‌کنند، چون هر دو همان رویدادها را می‌فرستند.
-- اسکریپت خط فرمان `node_modules/@wdio/html-reporter/build/makeReport.js` است. قبلاً `node_modules/wdio-html-nice-reporter/lib/makeReport.js` بود.
+- `ReportEvents` از `@wdio/html-reporter` می‌آید. تست‌هایی که هنوز از `@rpii/wdio-report-events` استفاده می‌کنند کار می‌کنند، زیرا هر دو رویدادهای یکسانی ارسال می‌کنند.
+- اسکریپت خط فرمان `node_modules/@wdio/html-reporter/build/makeReport.js` است. پیش‌تر `node_modules/wdio-html-nice-reporter/lib/makeReport.js` بود.
 - با Cucumber، گزارش سناریوها را می‌شمارد، نه stepها را، و فقط آخرین تلاش یک سناریوی تکرارشده را می‌شمارد.
+- اسکریپت `makeReport.js` وقتی گزارش کاملی نسازد با کد خروج 1 پایان می‌یابد، بنابراین یک step در CI اکنون ممکن است شکست بخورد. پیش‌تر، همیشه با 0 پایان می‌یافت. اکنون از آرگومان پوشهٔ خود استفاده می‌کند، عنوان گزارش را به‌عنوان آرگومان سوم می‌گیرد و وقتی `CI` تنظیم شده باشد هیچ مرورگری باز نمی‌کند.
+- فایل‌های JSON هیچ اطلاعات احراز هویتی ندارند. `info` فقط فیلدهایی را که گزارش استفاده می‌کند نگه می‌دارد و `info.capabilities` فقط نام مرورگر، پلتفرم و دستگاه را نگه می‌دارد. suiteها `hooksAndTests` ندارند و `info.retry` تلاش مربوط به فایل spec است. اسکریپت‌هایی را که این فایل‌ها را می‌خوانند بررسی کنید.
 
 ## `$` سخت‌گیرانه است
 
-`$` اکنون نمایانگر __دقیقاً یک__ عنصر است. اگر selector به بیش از یک عنصر resolve شود، دستور به‌جای استفادهٔ بی‌صدا از نخستین تطبیق، یک `StrictSelectorError` پرتاب می‌کند:
+`$` اکنون نمایانگر __دقیقاً یک__ المنت است. اگر selector به بیش از یک المنت حل شود، دستور به‌جای استفادهٔ بی‌صدا از نخستین تطابق، یک `StrictSelectorError` پرتاب می‌کند:
 
 ```js
 // v9 — روی نخستین دکمه کلیک می‌کند، حتی اگر 12 دکمه وجود داشته باشد
@@ -464,29 +532,29 @@ await $('button').click()
 // or narrow down the selector so it matches a single element.
 ```
 
-این با [locatorهای Playwright](https://playwright.dev/docs/locators#strictness) مطابقت دارد. Cypress متفاوت است: queryهای آن ممکن است به چند عنصر resolve شوند و این دستورات عملیاتی مانند [`.click()`](https://docs.cypress.io/api/commands/click#Click-all-elements-with-id-starting-with-btn) هستند که به‌طور پیش‌فرض یک subject چندعنصری را رد می‌کنند. selectorی که بی‌صدا به چند عنصر resolve می‌شود تقریباً همیشه یک باگ پنهان است: امروز موفق می‌شود و به محض اینکه کسی دکمهٔ دومی به صفحه اضافه کند با عنصر اشتباه تعامل می‌کند.
+این با [locatorهای Playwright](https://playwright.dev/docs/locators#strictness) هماهنگ است. Cypress متفاوت است: queryهای آن ممکن است به چند المنت حل شوند و این دستورهای action مانند [`.click()`](https://docs.cypress.io/api/commands/click#Click-all-elements-with-id-starting-with-btn) هستند که به‌طور پیش‌فرض subject چندالمنتی را رد می‌کنند. selectorی که بی‌صدا به چند المنت حل می‌شود تقریباً همیشه یک باگ پنهان است: امروز موفق می‌شود و به محض اینکه کسی دکمهٔ دومی به صفحه اضافه کند با المنت اشتباه تعامل می‌کند.
 
-این قاعده بر هر مرحله از یک زنجیره (`$('form').$('input')`) و بر هر نوع selector که `$` می‌پذیرد اعمال می‌شود — selectorهای رشته‌ای (شامل آن‌هایی که از shadow DOM عبور می‌کنند)، توابع JS، selectorهای موبایل و ارجاع‌های custom strategy.
+این قاعده برای هر مرحله از یک زنجیره (`$('form').$('input')`) و برای هر نوع selectorی که `$` می‌پذیرد اعمال می‌شود — selectorهای رشته‌ای (از جمله آن‌هایی که از shadow DOM عبور می‌کنند)، توابع JS، selectorهای موبایل و ارجاع‌های strategy سفارشی.
 
-### چه چیزی تغییر نکرد
+### آنچه تغییر نکرد
 
-- `$$` همچنان صفر یا چند عنصر برمی‌گرداند.
-- دستورات کمکی اختصاصی `custom$`، `shadow$` و `react$` سخت‌گیرانه نیستند — همچنان نخستین تطبیق خود را برمی‌گردانند، همانند همتایان `$$` آن‌ها.
-- selectorی که با هیچ چیز تطبیق ندارد همچنان یک عنصر با resolve تنبل (lazy) برمی‌گرداند، بنابراین `waitForExist` و [انتظار خودکار](/docs/autowait) مانند قبل رفتار می‌کنند.
-- ارسال یک ارجاع عنصر، مثلاً `$(await browser.getActiveElement())`، همیشه به یک گرهٔ واحد اشاره می‌کند و هرگز بررسی نمی‌شود.
+- `$$` همچنان صفر یا چند المنت برمی‌گرداند.
+- دستورهای کمکی اختصاصی `custom$`، `shadow$` و `react$` سخت‌گیرانه نیستند — همچنان نخستین تطابق خود را برمی‌گردانند، همان‌طور که همتایان `$$` آن‌ها.
+- selectorی که با هیچ چیزی تطبیق نیابد همچنان یک المنت با حل تنبل (lazily-resolved) برمی‌گرداند، بنابراین `waitForExist` و [انتظار خودکار](/docs/autowait) مانند قبل رفتار می‌کنند.
+- ارسال یک ارجاع المنت، مثلاً `$(await browser.getActiveElement())`، همیشه به یک گره اشاره می‌کند و هرگز بررسی نمی‌شود.
 
 ### چگونه مجموعهٔ تست خود را بازبینی کنید
 
-هیچ codemodی برای این وجود ندارد: فقط شما می‌توانید تشخیص دهید که آیا تطبیق دوم یک باگ است یا عمدی. دو رویکرد عملی:
+برای این مورد codemod وجود ندارد: فقط شما می‌توانید بگویید تطابق دوم یک باگ است یا عمدی. دو رویکرد عملی:
 
-1. __مجموعهٔ تست خود را اجرا کنید.__ هر تخطی با selector و تعداد تطبیق‌ها خطا پرتاب می‌کند که معمولاً برای رفع آن در همان لحظه کافی است.
-2. __selectorهای کلی را از پیش بررسی کنید.__ برای هر `$(...)` عمومی در page objectهای خود، چاپ کنید که واقعاً با چند عنصر تطبیق دارد:
+1. __مجموعهٔ تست خود را اجرا کنید.__ هر تخطی همراه با selector و تعداد تطابق‌ها خطا پرتاب می‌کند که معمولاً برای اصلاح فوری کافی است.
+2. __selectorهای گسترده را از پیش بررسی کنید.__ برای هر `$(...)` عمومی در page objectهای خود، چاپ کنید که واقعاً با چند المنت تطبیق دارد:
 
    ```js
-   console.log(await $$('button').length) // 12 ← `$('button')` بیش از حد کلی است
+   console.log(await $$('button').length) // 12 → `$('button')` بیش از حد گسترده است
    ```
 
-سپس یا selector را محدودتر کنید — ترجیحاً به سمت یک query کاربرمحور مانند `$('button=Submit')` یا `$('aria/Submit')`، [Selectorها](/docs/selectors) را ببینید — یا به‌صراحت بیان کنید که نخستین تطبیق را می‌خواهید:
+سپس یا selector را محدودتر کنید — ترجیحاً به سمت queryی که کاربرمحور است، مانند `$('button=Submit')` یا `$('aria/Submit')`، [Selectorها](/docs/selectors) را ببینید — یا به‌صراحت بگویید که نخستین تطابق را می‌خواهید:
 
 ```js
 await $('button[type="submit"]').click()
@@ -496,13 +564,13 @@ await $$('button')[0].click()
 
 ### غیرفعال کردن
 
-برای یک query واحد:
+برای یک query منفرد:
 
 ```js
 await $('button', { strict: false }).click()
 ```
 
-برای کل یک پروژه، با بازگرداندن رفتار v9:
+برای کل یک پروژه، بازگرداندن رفتار v9:
 
 ```js title="wdio.conf.js"
 export const config = {
@@ -511,17 +579,31 @@ export const config = {
 }
 ```
 
-یک عنصر به خاطر می‌سپارد که چگونه query شده است، بنابراین دریافت مجدد آن — پس از یک ارجاع stale به عنصر، یا از طریق `waitForExist` — سخت‌گیری فراخوانی اصلی را حفظ می‌کند.
+یک المنت به خاطر می‌سپارد که چگونه query شده است، بنابراین دریافت مجدد آن — پس از یک stale element reference، یا از طریق `waitForExist` — سخت‌گیری فراخوانی اصلی را حفظ می‌کند.
 
 :::info
 
-در پشت صحنه، یک `$` سخت‌گیرانه به‌جای `findElement` یک درخواست `findElements` ارسال می‌کند، چون شمردن تطبیق‌ها تنها راه اعمال این قاعده است. در هر دو حالت این یک رفت‌وبرگشت واحد است، اما برای serviceهای سفارشی و mockهای WebDriver که بر اساس دستور `findElement` کار می‌کنند قابل مشاهده است.
+در پشت صحنه، یک `$` سخت‌گیرانه به‌جای `findElement` یک درخواست `findElements` ارسال می‌کند، زیرا شمردن تطابق‌ها تنها راه اعمال این قاعده است. در هر دو حالت این فقط یک رفت‌وبرگشت است، اما برای serviceهای سفارشی و mockهای WebDriver که بر اساس دستور `findElement` کار می‌کنند قابل مشاهده است.
 
 :::
 
-## فهرست‌های عنصر پیش از `await`
+## selectorهای متن لینک
 
-از v10، `$$()` یک [`ElementArray`](/docs/api/browser/$$) برمی‌گرداند: یک آرایهٔ واقعی که می‌توانید آن را `await` کنید. در v9، یک `$$()` که await نکرده بودید یک promise بود.
+در یک session از نوع WebDriver BiDi، `=text` و `*=text` اکنون مانند WebDriver Classic فقط با لینک‌ها تطبیق می‌یابند. در v9، در یک session از نوع BiDi، با المنت‌های دیگر نیز تطبیق می‌یافتند، مثلاً یک `<button>` با آن متن. چنین selectorی اکنون هیچ المنتی پیدا نمی‌کند. برای المنت دیگر، tag آن را نام ببرید یا از نام دسترس‌پذیر (accessible name) آن استفاده کنید:
+
+```diff
+- await $('=Save').click()
++ await $('button=Save').click()
+
+- await $('*=Sav').click()
++ await $('button*=Sav').click()
+```
+
+`aria/Save` نیز کار می‌کند. [Selectorها](/docs/selectors) را ببینید.
+
+## فهرست‌های المنت پیش از `await`
+
+از v10، `$$()` یک [`ElementArray`](/docs/api/browser/$$) برمی‌گرداند: یک آرایهٔ واقعی که می‌توانید آن را `await` کنید. در v9، یک `$$()` که await نمی‌کردید یک promise بود.
 
 | `$$('li')` پیش از `await` | v9 | v10 |
 | --- | --- | --- |
@@ -529,13 +611,13 @@ export const config = {
 | `Array.isArray()` | `false` | `true` |
 | `then`، `catch`، `finally` | تابع | تابع، تا زمانی که فهرست بارگذاری شود |
 
-تا زمانی که فهرست بارگذاری نشده، `length` یک promise است، و `[...list]`، `Array.from(list)` و `for...of` خطای `Cannot synchronously iterate over an element list that has not resolved yet` را پرتاب می‌کنند.
+تا زمانی که فهرست بارگذاری نشده، `length` یک promise است و `[...list]`، `Array.from(list)` و `for...of` خطای `Cannot synchronously iterate over an element list that has not resolved yet` را پرتاب می‌کنند.
 
-همین موضوع برای `custom$$`، `shadow$$` و `react$$`، و برای `$$()` روی یک مرورگر multi-remote صادق است. یک `$()` که await نکرده‌اید همچنان یک promise است.
+همین برای `custom$$`، `shadow$$` و `react$$`، و برای `$$()` روی یک مرورگر multi-remote نیز صادق است. یک `$()` که await نکرده‌اید همچنان یک promise است.
 
-`await` همان فهرست را، بارگذاری‌شده و بدون `then`، می‌دهد. در این صورت `length` یک عدد است و `for...of`، `[...list]` و `Array.from()` کار می‌کنند. پیش از `await`، می‌توانید از `for await`، یک اندیس (`$$('li')[0]`)، `at()`، `slice()` و متدهای پیمایش ناهمگام (`map`، `filter`، `forEach`، ...) استفاده کنید. این متدها یک promise می‌دهند: پیش از خواندن یک اندیس، نتیجهٔ `filter()` را `await` کنید.
+`await` همان فهرست را، بارگذاری‌شده و بدون `then`، می‌دهد. سپس `length` یک عدد است و `for...of`، `[...list]` و `Array.from()` کار می‌کنند. پیش از `await`، می‌توانید از `for await`، یک اندیس (`$$('li')[0]`)، `at()`، `slice()` و متدهای پیمایش ناهمگام (`map`، `filter`، `forEach`، ...) استفاده کنید. این متدها یک promise می‌دهند: پیش از خواندن یک اندیس، نتیجهٔ `filter()` را `await` کنید.
 
-اندیسی فراتر از انتهای یک فهرست `$$(selector)`، حتی پس از `await`، برابر `undefined` نیست. عنصری است که منتظر می‌ماند تا فهرست به آن اندیس برسد، همان‌طور که `$$('li')[5]` پیش از `await` عمل می‌کند: `isExisting()` مقدار `false` می‌دهد و دستوری مانند `getText()` خطای `Index out of bounds` پرتاب می‌کند، هر دو پس از `waitforTimeout`. در v9، `(await $$('li'))[5]` برابر `undefined` بود. بنابراین `if (list[5])` همیشه true است و `list.at(5)` هرگز `undefined` نیست. اندیس را با `length` مقایسه کنید که منتظر نمی‌ماند:
+اندیسی فراتر از انتهای یک فهرست `$$(selector)`، حتی پس از `await`، `undefined` نیست. المنتی است که منتظر می‌ماند تا فهرست به آن اندیس برسد، همان‌طور که `$$('li')[5]` پیش از `await` رفتار می‌کند: `isExisting()` مقدار `false` می‌دهد و دستوری مانند `getText()` خطای `Index out of bounds` پرتاب می‌کند، هر دو پس از `waitforTimeout`. در v9، `(await $$('li'))[5]` برابر `undefined` بود. بنابراین `if (list[5])` همیشه درست است و `list.at(5)` هرگز `undefined` نیست. اندیس را با `length` که منتظر نمی‌ماند مقایسه کنید:
 
 ```diff
   const list = await $$('li')
@@ -545,7 +627,7 @@ export const config = {
 
 پس از `await`، یک اندیس منفی، و فهرستی از `slice()` یا `filter()`، فراتر از انتها `undefined` می‌دهند. پیش از `await`، `list[i]` با یک اندیس صحیح 0 یا بیشتر، و `at()`، یک promise می‌دهند که همیشه truthy است.
 
-کدی که یک مقدار را فقط زمانی await می‌کند که یک `Promise` باشد، یا `length` را بدون `await` می‌خواند، خطا پرتاب نمی‌کند. بلکه یک promise را به‌عنوان طول می‌خواند: `list.length > 0` و حلقه‌ای مانند `for (let i = 0; i < list.length; i++)` مقدار `false` می‌بینند، اما `if (list.length)` و `list.length !== 0` مقدار `true` می‌بینند. همیشه مقدار را `await` کنید. `await` روی مقداری که از قبل بارگذاری شده همان مقدار را می‌دهد:
+کدی که مقداری را فقط وقتی یک `Promise` است await می‌کند، یا `length` را بدون `await` می‌خواند، خطا پرتاب نمی‌کند. بلکه یک promise را به‌عنوان طول می‌خواند: `list.length > 0` و حلقه‌ای مانند `for (let i = 0; i < list.length; i++)` مقدار `false` می‌بینند، اما `if (list.length)` و `list.length !== 0` مقدار `true` می‌بینند. همیشه مقدار را `await` کنید. `await` روی مقداری که از قبل بارگذاری شده همان مقدار را می‌دهد:
 
 ```diff
 - if (value instanceof Promise) {
@@ -559,11 +641,11 @@ export const config = {
 + if (await $$('button').length > 0) {
 ```
 
-## امضاهای قدیمی دستورات
+## امضاهای قدیمی دستورها {#legacy-command-signatures}
 
-v9 همچنان شکل‌های موقعیتی قدیمی‌تر را می‌پذیرفت و هشدار می‌داد. v10 فقط شیء گزینه‌ها را می‌پذیرد.
+v9 همچنان شکل‌های موقعیتی قدیمی‌تر را می‌پذیرفت و هشدار می‌داد. v10 فقط شیء options را می‌پذیرد.
 
-[codemod](https://github.com/webdriverio/codemod) نسخهٔ v10، `addCommand` و `overwriteCommand` را وقتی آرگومان سوم یک boolean است، `getHTML(true)` و `getHTML(false)` را، و `getCookies` را وقتی فیلتر یک رشته یا آرایه‌ای تک‌عضوی است بازنویسی می‌کند. فراخوانی `getCookies` با بیش از یک نام بدون تغییر رها می‌شود، چون یک فیلتر با یک نام تطبیق دارد.
+[codemod](https://github.com/webdriverio/codemod) نسخهٔ v10، `addCommand` و `overwriteCommand` را وقتی آرگومان سوم boolean باشد، `getHTML(true)` و `getHTML(false)`، و `getCookies` را وقتی فیلتر یک رشته یا آرایه‌ای تک‌عضوی باشد بازنویسی می‌کند. فراخوانی `getCookies` با بیش از یک نام بدون تغییر می‌ماند، زیرا هر فیلتر با یک نام تطبیق می‌یابد.
 
 ابتدا codemod را نصب کنید. WebdriverIO به آن وابسته نیست.
 
@@ -584,17 +666,17 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v10 ./e2e/
 + browser.overwriteCommand('click', fn, { attachToElement: true })
 ```
 
-یک آرگومان سوم boolean یک خطای TypeScript است. در زمان اجرا خطا پرتاب می‌کند:
+آرگومان سوم boolean یک خطای TypeScript است. در زمان اجرا این خطا را پرتاب می‌کند:
 
 ```
 Passing a boolean as the third argument to `addCommand` was removed in WebdriverIO v10. Use `addCommand(name, fn, { attachToElement: true })`.
 ```
 
-`proto` و `instances` به همان شیء گزینه‌ها تعلق دارند. برای الحاق یک دستور به مرورگر، آرگومان سوم را حذف کنید.
+`proto` و `instances` نیز به همان شیء options تعلق دارند. برای افزودن یک دستور به مرورگر، آرگومان سوم را حذف کنید.
 
 ### `getCookies`
 
-فیلترهای رشته‌ای و آرایهٔ رشته‌ای رد می‌شوند. یک [شیء cookie filter](https://w3c.github.io/webdriver-bidi/#type-storage-CookieFilter) ارسال کنید. هر فراخوانی یک نام را فیلتر می‌کند؛ برای نام دیگر دوباره آن را فراخوانی کنید.
+فیلترهای رشته‌ای و آرایهٔ رشته‌ای رد می‌شوند. یک [شیء فیلتر cookie](https://w3c.github.io/webdriver-bidi/#type-storage-CookieFilter) ارسال کنید. هر فراخوانی یک نام را فیلتر می‌کند؛ برای نام دیگر دوباره آن را فراخوانی کنید.
 
 ```diff
 - await browser.getCookies('session')
@@ -612,11 +694,11 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 + await $('h1').getHTML({ includeSelectorTag: false })
 ```
 
-`getHTML()` بدون آرگومان همچنان تگ خود عنصر را شامل می‌شود.
+`getHTML()` بدون آرگومان همچنان tag خود المنت را شامل می‌شود.
 
 ### `newWindow`
 
-`windowName` و `windowFeatures` حذف شده‌اند. آن‌ها فقط برای WebDriver Classic اعمال می‌شدند. دستور همچنان `type` را می‌پذیرد:
+`windowName` و `windowFeatures` حذف شده‌اند. آن‌ها فقط در WebDriver Classic اعمال می‌شدند. دستور همچنان `type` را می‌پذیرد:
 
 ```diff
 - await browser.newWindow('https://webdriver.io', {
@@ -628,7 +710,7 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 
 برای باز کردن یک tab از `type: 'tab'` استفاده کنید.
 
-در یک نشست WebDriver BiDi، `newWindow()` [browsing context](/docs/api/browsingContext) جدید را برمی‌گرداند و به آن سوئیچ نمی‌کند. در v9 سوئیچ می‌کرد. بنابراین `browser.closeWindow()` پس از `newWindow()` اکنون tab نخست را می‌بندد، نه tab جدید را. دستورات مربوط به tab جدید را روی contextی که `newWindow()` برمی‌گرداند اجرا کنید و آن را با `closeWindow()` روی همان context ببندید:
+در یک session از نوع WebDriver BiDi، `newWindow()` [browsing context](/docs/api/browsingContext) جدید را برمی‌گرداند و به آن سوئیچ نمی‌کند. در v9 سوئیچ می‌کرد. بنابراین `browser.closeWindow()` پس از `newWindow()` اکنون tab نخست را می‌بندد، نه tab جدید را. دستورهای مربوط به tab جدید را روی contextی که `newWindow()` برمی‌گرداند اجرا کنید و آن را با `closeWindow()` روی همان context ببندید:
 
 ```diff
 - await browser.newWindow('https://webdriver.io', { type: 'tab' })
@@ -639,13 +721,13 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 + await tab.closeWindow()
 ```
 
-در TypeScript، type نتیجه `WebdriverIO.BrowsingContext | { handle, type }` است، چون یک نشست WebDriver Classic شناسهٔ (handle) پنجره را برمی‌گرداند. در یک نشست BiDi، آن را محدود کنید: `await browser.newWindow(url, { type: 'tab' }) as WebdriverIO.BrowsingContext`.
+در TypeScript، type نتیجه `WebdriverIO.BrowsingContext | { handle, type }` است، زیرا یک session از نوع WebDriver Classic، handle پنجره را برمی‌گرداند. در یک session از نوع BiDi، آن را محدود کنید: `await browser.newWindow(url, { type: 'tab' }) as WebdriverIO.BrowsingContext`.
 
-مرورگر روی tab نخست باقی می‌ماند. فراخوانی `switchWindow()` را که به آن بازمی‌گشت حذف کنید: `switchWindow` در یک نشست BiDi خطا پرتاب می‌کند. برای مدل browsing context، [`switchToFrame`](#switchtoframe) را ببینید.
+مرورگر روی tab نخست باقی می‌ماند. فراخوانی `switchWindow()` را که به آن بازمی‌گشت حذف کنید: `switchWindow` در یک session از نوع BiDi خطا پرتاب می‌کند. برای مدل browsing context، [`switchToFrame`](#switchtoframe) را ببینید.
 
 ### `startActivity`
 
-فقط شیء گزینه‌ها پذیرفته می‌شود. `appWaitPackage`، `appWaitActivity` و `optionalIntentArguments` حذف شده‌اند. آن‌ها فقط برای endpoint حذف‌شدهٔ HTTP در Appium اعمال می‌شدند. `mobile: startActivity` آن‌ها را نمی‌پذیرد و ارسال آن‌ها خطا پرتاب می‌کند.
+فقط شیء options پذیرفته می‌شود. `appWaitPackage`، `appWaitActivity` و `optionalIntentArguments` حذف شده‌اند. آن‌ها فقط در endpoint حذف‌شدهٔ HTTP در Appium اعمال می‌شدند. `mobile: startActivity` آن‌ها را نمی‌پذیرد و ارسالشان خطا پرتاب می‌کند.
 
 ```diff
 - await browser.startActivity('com.example.app', '.MainActivity')
@@ -662,14 +744,14 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 + })
 ```
 
-## دستورات حذف‌شده
+## دستورهای حذف‌شده
 
-`browser.throttle` و دستورات منسوخ `touchAction` حذف شده‌اند.
+`browser.throttle` و دستورهای منسوخ `touchAction` حذف شده‌اند.
 
 | v9 | v10 |
 | --- | --- |
 | `browser.throttle('Regular3G')` | [`browser.throttleNetwork('Regular3G')`](/docs/api/browser/throttleNetwork) |
-| `browser.touchAction(...)` / `element.touchAction(...)` | [Actions API](/docs/api/browser/action) با یک pointer لمسی، یا دستورات موبایل [`tap`](/docs/api/mobile/tap) و [`swipe`](/docs/api/mobile/swipe) |
+| `browser.touchAction(...)` / `element.touchAction(...)` | [Actions API](/docs/api/browser/action) با یک pointer لمسی، یا دستورهای موبایل [`tap`](/docs/api/mobile/tap) و [`swipe`](/docs/api/mobile/swipe) |
 
 یک حرکت لمسی با Actions API:
 
@@ -682,9 +764,22 @@ await browser.action('pointer', { parameters: { pointerType: 'touch' } })
     .perform()
 ```
 
+## `setValue` روی inputهای date، time، range و color
+
+روی یک input از نوع `range`، `date`، `datetime-local`، `month`، `week`، `time` یا `color`، `setValue` اکنون مقدار را مستقیماً تنظیم می‌کند و فقط رویدادهای `input` و `change` را اجرا می‌کند. در v9، input را پاک می‌کرد و کلیدها را تایپ می‌کرد، بنابراین قالب تاریخ از locale مرورگر پیروی می‌کرد.
+
+مقدار را با قالب input ارسال کنید. مقداری که مرورگر نتواند تجزیه کند خطای `The browser rejected the value "<value>" for this input, which keeps its previous value.` را پرتاب می‌کند، و یک مقدار خالی روی input از نوع range نیز همین‌طور:
+
+```diff
+- await $('input[type="date"]').setValue('10/04/2026')
++ await $('input[type="date"]').setValue('2026-10-04')
+```
+
+برای تاریخ از `2026-10-04`، برای زمان از `14:30`، برای رنگ از `#rrggbb` و برای range از یک عدد استفاده کنید. برنامه یا تستی که روی این inputها منتظر رویدادهای کلید است هیچ رویدادی دریافت نمی‌کند.
+
 ## `uploadFile`
 
-`browser.uploadFile()` حذف شده است. این دستور یک فایل محلی را zip می‌کرد و آن را به endpoint مربوط به `file` در Selenium ارسال می‌کرد که بخشی از WebDriver یا WebDriver BiDi نیست. یک file input را با [`element.setFiles()`](/docs/api/element/setFiles) تنظیم کنید.
+`browser.uploadFile()` حذف شده است. این دستور یک فایل محلی را zip می‌کرد و آن را به endpoint `file` در Selenium ارسال می‌کرد که بخشی از WebDriver یا WebDriver BiDi نیست. یک input فایل را با [`element.setFiles()`](/docs/api/element/setFiles) تنظیم کنید.
 
 ```diff
 - const remotePath = await browser.uploadFile('/path/to/file.png')
@@ -693,13 +788,13 @@ await browser.action('pointer', { parameters: { pointerType: 'touch' } })
 + await $('#file-upload').setFiles(['/path/to/a.png', '/path/to/b.png'])
 ```
 
-`setFiles` به یک نشست BiDi نیاز دارد. مسیرها توسط مرورگر باز می‌شوند. یک مسیر نسبی نسبت به `process.cwd()` resolve می‌شود. آماده‌سازی فایل در Selenium Grid بخشی از v10 نیست. مجموعهٔ تستی که برای ارسال بایت‌ها به یک node به `uploadFile` وابسته بود، باید فایل را جایی قرار دهد که مرورگر بتواند آن را بخواند، سپس `setFiles` را فراخوانی کند.
+`setFiles` به یک session از نوع BiDi نیاز دارد. مسیرها توسط مرورگر باز می‌شوند. مسیر نسبی نسبت به `process.cwd()` حل می‌شود. staging فایل در Selenium Grid بخشی از v10 نیست. مجموعهٔ تستی که برای ارسال بایت‌ها به یک node به `uploadFile` وابسته بود، باید فایل را جایی قرار دهد که مرورگر بتواند آن را بخواند و سپس `setFiles` را فراخوانی کند.
 
-در یک نشست محلی classic، `element.setValue('/local/path')` همچنان مسیری را تایپ می‌کند که مرورگر محلی از قبل می‌تواند ببیند. endpoint خام Selenium همچنان به‌صورت `browser.file()` برای کاربران Grid که مستقیماً آن را فراخوانی می‌کنند باقی می‌ماند.
+در یک session کلاسیک محلی، `element.setValue('/local/path')` همچنان مسیری را تایپ می‌کند که مرورگر محلی از قبل می‌تواند ببیند. endpoint خام Selenium برای کاربران Grid که مستقیماً آن را فراخوانی می‌کنند همچنان `browser.file()` است.
 
 ## `executeAsync`
 
-`browser.executeAsync` و `element.executeAsync` حذف شده‌اند. یک تابع `async` به [`execute`](/docs/api/browser/execute) بدهید. مقدار بازگشتی تابع، شامل یک promise بازگشتی، نتیجهٔ دستور است. timeout مربوط به `script` همچنان اعمال می‌شود، حتی در یک نشست WebDriver BiDi: اسکریپتی که بیشتر اجرا شود با خطای `script timeout` شکست می‌خورد. برای timeout مربوط به `script` طولانی‌تر از [`bidiResponseTimeout`](/docs/configuration#bidiresponsetimeout) (به‌طور پیش‌فرض 180 ثانیه)، هر دو را افزایش دهید.
+`browser.executeAsync` و `element.executeAsync` حذف شده‌اند. یک تابع `async` به [`execute`](/docs/api/browser/execute) بدهید. مقدار بازگشتی تابع، از جمله یک promise بازگشتی، نتیجهٔ دستور است. timeout مربوط به `script` همچنان اعمال می‌شود، حتی در یک session از نوع WebDriver BiDi: اسکریپتی که بیشتر طول بکشد با خطای `script timeout` شکست می‌خورد. برای timeout از نوع `script` طولانی‌تر از [`bidiResponseTimeout`](/docs/configuration#bidiresponsetimeout) (به‌طور پیش‌فرض 180 ثانیه)، هر دو را افزایش دهید.
 
 ```ts
 const result = await browser.execute(async (a, b) => {
@@ -708,13 +803,13 @@ const result = await browser.execute(async (a, b) => {
 }, 1, 2)
 ```
 
-callback مربوط به `done` در WebDriver را کنار بگذارید. یک اسکریپت رشته‌ای که انتظار داشت آن callback آخرین آرگومانش باشد، باید به‌جای آن یک promise برگرداند. در زمان اجرا، `executeAsync` یک تابع نیست.
+callback مربوط به `done` در WebDriver را کنار بگذارید. اسکریپت رشته‌ای که آن callback را به‌عنوان آخرین آرگومانش انتظار داشت، باید به‌جای آن یک promise برگرداند. در زمان اجرا، `executeAsync` یک تابع نیست.
 
 ## `switchToFrame`
 
 `browser.switchToFrame` دیگر یک دستور عمومی نیست.
 
-در یک نشست WebDriver BiDi، `switchFrame` و `switchWindow` خطا پرتاب می‌کنند. یک tab، یک پنجره و یک frame، هر کدام یک `WebdriverIO.BrowsingContext` هستند که در اختیار دارید. `browser.url()` به context سطح بالای اولیهٔ نشست navigate می‌کند و آن را برمی‌گرداند. `browser.newWindow()` context جدید را برمی‌گرداند و به آن سوئیچ نمی‌کند. `context.frame()` یک frame فرزند برمی‌گرداند. `context.parent` همان frameی است که آن را از آن باز کرده‌اید.
+در یک session از نوع WebDriver BiDi، `switchFrame` و `switchWindow` خطا پرتاب می‌کنند. یک tab، یک پنجره و یک frame، یک `WebdriverIO.BrowsingContext` هستند که شما نگه می‌دارید. `browser.url()` در context سطح بالای اولیهٔ session پیمایش می‌کند و آن را برمی‌گرداند. `browser.newWindow()` context جدید را برمی‌گرداند و به آن سوئیچ نمی‌کند. `context.frame()` یک frame فرزند را برمی‌گرداند. `context.parent` همان frameی است که آن را از آن باز کرده‌اید.
 
 ```ts
 const page = await browser.url('https://example.com')
@@ -725,9 +820,9 @@ console.log(await frame.$('h1').getText())
 const pages = await browser.browsingContexts()
 ```
 
-`context.url` رشتهٔ URL سند است. یک context در اختیار را با `context.navigate(url)` navigate کنید. metadata بارگذاری از `browser.url()` در `context.request` قرار دارد.
+`context.url` رشتهٔ URL سند است. یک context نگه‌داشته‌شده را با `context.navigate(url)` پیمایش کنید. metadata بارگذاری از `browser.url()` در `context.request` است.
 
-در یک نشست Classic، همچنان `switchFrame` را با یک عنصر، یا `null` برای frame بالایی، فراخوانی کنید. یک رشته یا یک تابع در آنجا رد می‌شود.
+در یک session کلاسیک، همچنان `switchFrame` را با یک المنت، یا `null` برای frame بالایی، فراخوانی کنید. یک رشته یا تابع در آنجا رد می‌شود.
 
 ```diff
 - await browser.switchToFrame(await $('iframe'))
@@ -738,7 +833,7 @@ const pages = await browser.browsingContexts()
 
 ## `setTimeout`
 
-کلید `page load` از JSON Wire Protocol رد می‌شود. از `pageLoad` استفاده کنید.
+کلید `page load` در JSON Wire Protocol رد می‌شود. از `pageLoad` استفاده کنید.
 
 ```diff
 - await browser.setTimeout({ 'page load': 10000 })
@@ -747,9 +842,9 @@ const pages = await browser.browsingContexts()
 
 `implicit` و `script` تغییری نکرده‌اند.
 
-## دسترسی به نمونه‌های Multi-remote
+## دسترسی به instanceهای Multi-remote
 
-یک مرورگر multi-remote دیگر هر نشست را به‌عنوان property جداگانهٔ خود ذخیره نمی‌کند. همین موضوع برای یک عنصر multi-remote نیز صادق است. `getInstance` و `select` روش‌های دسترسی به یک نشست هستند.
+یک مرورگر multi-remote دیگر هر session را به‌عنوان property جداگانه ذخیره نمی‌کند. همین برای یک المنت multi-remote نیز صادق است. `getInstance` و `select` روش‌های دسترسی به یک session هستند.
 
 ```diff
 - await browser.myChromeBrowser.url('https://webdriver.io')
@@ -758,15 +853,15 @@ const pages = await browser.browsingContexts()
 + await (await browser.$('button')).getInstance('myChromeBrowser').click()
 ```
 
-یک augmentation در TypeScript که `myChromeBrowser: WebdriverIO.Browser` را به `WebdriverIO.MultiRemoteBrowser` اضافه می‌کند، دیگر با یک property زمان اجرا تطبیق ندارد. آن augmentation را حذف کنید و `getInstance` را فراخوانی کنید.
+یک augmentation در TypeScript که `myChromeBrowser: WebdriverIO.Browser` را به `WebdriverIO.MultiRemoteBrowser` اضافه می‌کند، دیگر با هیچ property زمان اجرا مطابقت ندارد. آن augmentation را حذف کنید و `getInstance` را فراخوانی کنید.
 
-با testrunner و `injectGlobals` فعال، نام نمونه همچنان یک global است (`myChromeBrowser.url(...)`). آن global همان نشست واحد است. `browser.myChromeBrowser` نیست.
+با testrunner و `injectGlobals` روشن، نام instance همچنان یک global است (`myChromeBrowser.url(...)`). آن global همان session منفرد است. همان `browser.myChromeBrowser` نیست.
 
-نتایج دستورات به ترتیب capabilityها باقی می‌مانند: نخستین مدخل به نخستین کلید در شیء capabilities تعلق دارد.
+نتایج دستورها به ترتیب capabilityها باقی می‌مانند: نخستین مدخل به نخستین کلید در شیء capabilities تعلق دارد.
 
 `browser.$$()` روی یک مرورگر multi-remote یک `WebdriverIO.MultiRemoteElementArray` برمی‌گرداند، نه یک `MultiRemoteElement[]` ساده. همچنان یک آرایه است، بنابراین خواندن اندیسی مانند `elements[0]` همچنان کار می‌کند.
 
-متدهای `map`، `filter`، `forEach`، `find`، `findIndex`، `some`، `every` و `reduce` آن، همانند `WebdriverIO.ElementArray`، ناهمگام هستند و حتی پس از `await` یک promise برمی‌گردانند. همین موضوع برای فهرست‌هایی که `custom$$()`، `react$$()` و `shadow$$()` برمی‌گردانند صادق است. در v9 این‌ها متدهای همگام یک آرایهٔ ساده بودند:
+متدهای `map`، `filter`، `forEach`، `find`، `findIndex`، `some`، `every` و `reduce` آن، مانند `WebdriverIO.ElementArray`، ناهمگام هستند و حتی پس از `await` یک promise برمی‌گردانند. همین برای فهرست‌هایی که `custom$$()`، `react$$()` و `shadow$$()` برمی‌گردانند صادق است. در v9 این‌ها متدهای همگام یک آرایهٔ ساده بودند:
 
 ```diff
   const items = await browser.$$('li')
@@ -774,7 +869,7 @@ const pages = await browser.browsingContexts()
 + const ids = await items.map((item) => item.selector)
 ```
 
-`custom$()`، `react$()` و، روی یک عنصر، `shadow$()`، `nextElement()`، `previousElement()` و `parentElement()` همانند `$()` یک `WebdriverIO.MultiRemoteElement` برمی‌گردانند. در v9 آن‌ها برای هر نمونه یک عنصر در یک آرایهٔ ساده برمی‌گرداندند. عنصر یک مرورگر را با `getInstance` بخوانید:
+`custom$()`، `react$()` و، روی یک المنت، `shadow$()`، `nextElement()`، `previousElement()` و `parentElement()`، مانند `$()`، یک `WebdriverIO.MultiRemoteElement` برمی‌گردانند. در v9 برای هر instance یک المنت در یک آرایهٔ ساده برمی‌گرداندند. المنت یک مرورگر را با `getInstance` بخوانید:
 
 ```diff
 - const [chromeHost, firefoxHost] = await browser.custom$('byTestId', 'host')
@@ -783,7 +878,7 @@ const pages = await browser.browsingContexts()
 + await host.getInstance('myChromeBrowser').click()
 ```
 
-`custom$$()`، `react$$()` و، روی یک عنصر، `shadow$$()` همانند `$$()` یک `WebdriverIO.MultiRemoteElementArray` برمی‌گردانند. در v9 آن‌ها برای هر نمونه یک فهرست در یک آرایهٔ ساده برمی‌گرداندند. هر مدخل به همهٔ نمونه‌ها اشاره می‌کند. نمونه‌ای که عناصر کمتری پیدا کند در آن اندیس عنصری ندارد:
+`custom$$()`، `react$$()` و، روی یک المنت، `shadow$$()`، مانند `$$()`، یک `WebdriverIO.MultiRemoteElementArray` برمی‌گردانند. در v9 برای هر instance یک فهرست در یک آرایهٔ ساده برمی‌گرداندند. هر مدخل به همهٔ instanceها اشاره دارد. instanceی که المنت‌های کمتری پیدا کند در آن اندیس المنتی ندارد:
 
 ```diff
 - const [chromeItems, firefoxItems] = await browser.custom$$('byTestId', 'item')
@@ -792,15 +887,15 @@ const pages = await browser.browsingContexts()
 + await items[0].getInstance('myChromeBrowser').click()
 ```
 
-`WebdriverIO.MultiRemoteElement['selector']` همانند `WebdriverIO.Element['selector']` دارای type مربوط به `Selector` است. در v9 دارای type مربوط به `string` بود، اما مقدار می‌توانست یک تابع یا یک ارجاع custom strategy نیز باشد. کد TypeScript که از آن به‌عنوان رشته استفاده می‌کند، مثلاً `element.selector.includes('…')`، باید ابتدا type را بررسی کند.
+`WebdriverIO.MultiRemoteElement['selector']`، مانند `WebdriverIO.Element['selector']`، type `Selector` را دارد. در v9 type آن `string` بود، اما مقدار می‌توانست یک تابع یا ارجاع strategy سفارشی نیز باشد. کد TypeScript که از آن به‌عنوان رشته استفاده می‌کند، مثلاً `element.selector.includes('…')`، باید ابتدا type را بررسی کند.
 
-`WDIO_ENABLE_MULTI_REMOTE_SELECT` و `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY` حذف شده‌اند. `select()` همیشه در دسترس است و `$$()` همیشه آرایهٔ عنصر بالا را برمی‌گرداند. هر دو متغیر را حذف کنید.
+`WDIO_ENABLE_MULTI_REMOTE_SELECT` و `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY` حذف شده‌اند. `select()` همیشه در دسترس است و `$$()` همیشه آرایهٔ المنت بالا را برمی‌گرداند. هر دو متغیر را حذف کنید.
 
 ## پاسخ‌های باینری mock
 
-`mock.respond()` و `mock.respondOnce()` payloadهای `Uint8Array` و `ArrayBuffer` را می‌پذیرند، شامل یک `Buffer` پلی‌فیل‌شده در تست‌های کامپوننت بدون `Buffer` سراسری.
+`mock.respond()` و `mock.respondOnce()` payloadهای `Uint8Array` و `ArrayBuffer` را می‌پذیرند، از جمله یک `Buffer` polyfill‌شده در تست‌های کامپوننت بدون `Buffer` سراسری.
 
-`mock.getBinaryResponse()` اکنون به‌صورت `Uint8Array | null` تایپ شده است. همچنان در Node.js یک `Buffer` برمی‌گرداند، اما در مرورگر یک `Uint8Array` برمی‌گرداند. برای استفاده از متدهای مختص Buffer در Node.js، ابتدا نتیجهٔ غیر null را تبدیل کنید:
+`mock.getBinaryResponse()` اکنون با type `Uint8Array | null` تایپ شده است. در Node.js همچنان یک `Buffer` برمی‌گرداند، اما در مرورگر یک `Uint8Array` برمی‌گرداند. برای استفاده از متدهای مخصوص Buffer در Node.js، ابتدا نتیجهٔ غیر null را تبدیل کنید:
 
 ```diff
 - const base64 = mock.getBinaryResponse(requestId)?.toString('base64')
@@ -810,7 +905,7 @@ const pages = await browser.browsingContexts()
 
 ## mockهای شبکه در Multi-remote
 
-`browser.mock()` روی یک مرورگر multi-remote یک `WebdriverIO.MultiRemoteMock` برمی‌گرداند، نه آرایه‌ای از mockها. `respond`، `restore` و سایر متدهای mock روی همهٔ نمونه‌ها اجرا می‌شوند. درخواست‌های ضبط‌شده را از mock مربوط به یک مرورگر بخوانید. از type مربوط به `WebdriverIO.MultiRemoteMock` از namespace سراسری `WebdriverIO` استفاده کنید.
+`browser.mock()` روی یک مرورگر multi-remote یک `WebdriverIO.MultiRemoteMock` برمی‌گرداند، نه آرایه‌ای از mockها. `respond`، `restore` و دیگر متدهای mock روی همهٔ instanceها اجرا می‌شوند. درخواست‌های ضبط‌شده را از mock مربوط به یک مرورگر بخوانید. از type `WebdriverIO.MultiRemoteMock` در namespace سراسری `WebdriverIO` استفاده کنید.
 
 ```diff
 - const [chromeMock, firefoxMock] = await browser.mock('*/api')
@@ -821,11 +916,11 @@ const pages = await browser.browsingContexts()
 + expect(mock.instances).toEqual(['myChromeBrowser', 'myFirefoxBrowser'])
 ```
 
-`getInstance` وقتی نام یکی از `instances` نباشد خطای `Multi-remote object has no instance named "<name>"` را پرتاب می‌کند. mockی از `browser.select('myFirefoxBrowser', 'myChromeBrowser')` آن نمونه‌ها را به همان ترتیب فهرست می‌کند که ممکن است با `browser.instances` متفاوت باشد. فرض نکنید `mocks[0]` مرورگر خاصی است.
+`getInstance` وقتی نام یکی از `instances` نباشد خطای `Multi-remote object has no instance named "<name>"` را پرتاب می‌کند. mockی از `browser.select('myFirefoxBrowser', 'myChromeBrowser')` آن instanceها را به همان ترتیب فهرست می‌کند که ممکن است با `browser.instances` متفاوت باشد. فرض نکنید `mocks[0]` مرورگر خاصی است.
 
-## پاسخ‌های mock که از backend صرف‌نظر می‌کنند
+## پاسخ‌های mock که از backend عبور نمی‌کنند
 
-`mock.respond(..., { fetchResponse: false })` backend را فراخوانی نمی‌کند. در v9، mockی که روی `statusCode` یا `responseHeaders` نیز فیلتر می‌کرد، آن فیلتر را نادیده می‌گرفت و همچنان به همهٔ درخواست‌های تطبیق‌یافته پاسخ می‌داد. در v10، `respond()` و `respondOnce()` خطا پرتاب می‌کنند، چون آن فیلترها فقط از روی پاسخ backend قابل تعیین هستند.
+`mock.respond(..., { fetchResponse: false })` backend را فراخوانی نمی‌کند. در v9، mockی که روی `statusCode` یا `responseHeaders` نیز فیلتر می‌کرد، آن فیلتر را نادیده می‌گرفت و همچنان به هر درخواست منطبق پاسخ می‌داد. در v10، `respond()` و `respondOnce()` خطا پرتاب می‌کنند، زیرا این فیلترها فقط از روی پاسخ backend قابل تصمیم‌گیری هستند.
 
 ```diff
 - const mock = await browser.mock('**/users', { statusCode: 200 })
@@ -836,13 +931,17 @@ const pages = await browser.browsingContexts()
 
 برای حفظ فیلتر، `fetchResponse` را حذف کنید تا mock پاسخ را دریافت کند، وضعیت یا headerها را بررسی کند و سپس body را جایگزین کند.
 
-## ارجاع‌های عنصر
+## mockها و `reloadSession`
 
-شناسه‌های عنصر از کلید W3C WebDriver یعنی `element-6066-11e4-a52e-4f735466cecf` و property مربوط به `elementId` استفاده می‌کنند. فیلد `ELEMENT` از JSON Wire Protocol دیگر بخشی از قرارداد عنصر نیست.
+`browser.reloadSession()`، mockهای session قدیمی را بازمی‌گرداند (restore می‌کند). آن‌ها دیگر به درخواست‌ها پاسخ نمی‌دهند، `calls` آن‌ها پاک می‌شود و `respond()`، `abort()` یا `request()` روی آن‌ها خطای `This can't be done on restored mock` را پرتاب می‌کند. در v9، `calls` پس از reload قابل خواندن باقی می‌ماند. `calls` را پیش از reload بخوانید و mockها را پس از آن دوباره بسازید.
 
-`WebdriverIO.Element` دیگر `ELEMENT` را اعلام نمی‌کند. `element.elementId` را بخوانید که نمونه‌های عنصر از قبل ارائه می‌کنند.
+## ارجاع‌های المنت {#element-references}
 
-`browser.execute` و اسکریپت‌های داخلی که یک عنصر را به صفحه می‌فرستند (`getHTML`، `isClickable`، `isDisplayed`، `scrollIntoView` و بقیه)، فقط ارجاع W3C را ارسال می‌کنند:
+idهای المنت از کلید W3C WebDriver یعنی `element-6066-11e4-a52e-4f735466cecf` و property `elementId` استفاده می‌کنند. فیلد `ELEMENT` در JSON Wire Protocol دیگر بخشی از قرارداد المنت نیست.
+
+`WebdriverIO.Element` دیگر `ELEMENT` را اعلان نمی‌کند. `element.elementId` را بخوانید که instanceهای المنت از قبل در اختیار می‌گذارند.
+
+`browser.execute` و اسکریپت‌های داخلی که یک المنت را به صفحه می‌فرستند (`getHTML`، `isClickable`، `isDisplayed`، `scrollIntoView` و بقیه) فقط ارجاع W3C را ارسال می‌کنند:
 
 ```diff
 - await browser.execute((el) => el.ELEMENT, elem)
@@ -852,11 +951,11 @@ const pages = await browser.browsingContexts()
 + )
 ```
 
-body یافتن عنصری که فقط شامل `{ ELEMENT: '...' }` باشد یک عنصر نیست. کلید W3C را شامل کنید. اگر هر دو کلید وجود داشته باشند، WebdriverIO از شناسهٔ W3C استفاده می‌کند.
+body پاسخ find-element که فقط شامل `{ ELEMENT: '...' }` باشد یک المنت نیست. کلید W3C را اضافه کنید. اگر هر دو کلید وجود داشته باشند، WebdriverIO از id مربوط به W3C استفاده می‌کند.
 
-Jasmine نتیجهٔ یک `$()` زنجیره‌ای را از طریق `toJSON` چاپ می‌کند. آن مقدار همان ارجاع W3C است، یعنی `{ 'element-6066-11e4-a52e-4f735466cecf': elementId }`.
+Jasmine نتیجهٔ یک `$()` زنجیره‌ای را از طریق `toJSON` چاپ می‌کند. آن مقدار همان ارجاع W3C است، `{ 'element-6066-11e4-a52e-4f735466cecf': elementId }`.
 
-با WebDriver BiDi، اسکریپتی که یک `NodeList` (مثلاً از `querySelectorAll`) یا یک `HTMLCollection` (مثلاً `element.children`) برمی‌گرداند، اکنون همانند WebDriver Classic فهرستی از ارجاع‌های عنصر می‌دهد. در v9 مقادیر خام BiDi را می‌داد، بنابراین `browser.execute` اشیایی برمی‌گرداند که عنصر نبودند، و یک strategy مربوط به `custom$` یا `custom$$` که `querySelectorAll(...)` را برمی‌گرداند هیچ عنصری پیدا نمی‌کرد. یک راه‌حل موقت مانند `Array.from(document.querySelectorAll(...))` همچنان کار می‌کند و می‌توانید آن را حذف کنید:
+با WebDriver BiDi، اسکریپتی که یک `NodeList` (مثلاً از `querySelectorAll`) یا یک `HTMLCollection` (مثلاً `element.children`) برمی‌گرداند، اکنون مانند WebDriver Classic فهرستی از ارجاع‌های المنت می‌دهد. در v9 مقادیر خام BiDi را می‌داد، بنابراین `browser.execute` اشیایی برمی‌گرداند که المنت نبودند و یک strategy از نوع `custom$` یا `custom$$` که `querySelectorAll(...)` برمی‌گرداند هیچ المنتی پیدا نمی‌کرد. راه‌حل موقتی مانند `Array.from(document.querySelectorAll(...))` همچنان کار می‌کند و می‌توانید آن را حذف کنید:
 
 ```diff
   browser.addLocatorStrategy('byCss', (selector) =>
@@ -867,46 +966,46 @@ Jasmine نتیجهٔ یک `$()` زنجیره‌ای را از طریق `toJSON` 
 
 ## selectorهای React
 
-`react$` و `react$$` اکنون با React 16 تا 19 کار می‌کنند، برای برنامه‌ای که با `createRoot` یا با `ReactDOM.render` شروع می‌شود. پیش از این، `browser.react$` و `browser.react$$` با React 18 و بالاتر شکست می‌خوردند (`Could not find the root element of your application`)، و در همهٔ نسخه‌ها یک نتیجه ممکن بود از render پیش از آخرین به‌روزرسانی بیاید، بنابراین کامپوننتی که با تغییر state اضافه شده بود پیدا نمی‌شد.
+`react$` و `react$$` اکنون با React 16 تا 19، برای برنامه‌ای که با `createRoot` یا با `ReactDOM.render` شروع می‌شود، کار می‌کنند. پیش‌تر، `browser.react$` و `browser.react$$` با React 18 و بالاتر شکست می‌خوردند (`Could not find the root element of your application`) و در همهٔ نسخه‌ها نتیجه ممکن بود از render پیش از آخرین به‌روزرسانی بیاید، بنابراین کامپوننتی که یک تغییر state اضافه کرده بود پیدا نمی‌شد.
 
-در صفحه‌ای که React هنوز root را render نکرده، دستورات اکنون تا 5 ثانیه برای آن منتظر می‌مانند و سپس شکست می‌خورند. پیش از این، بلافاصله شکست می‌خوردند، بنابراین برنامه‌ای که دیر شروع می‌شد پیدا نمی‌شد.
+در صفحه‌ای که React هنوز یک root را render نکرده، دستورها اکنون پیش از شکست تا 5 ثانیه برای آن منتظر می‌مانند. پیش‌تر، بلافاصله شکست می‌خوردند، بنابراین برنامه‌ای که دیر شروع می‌شد پیدا نمی‌شد.
 
-دستورات دیگر از کتابخانهٔ [resq](https://github.com/baruchvlz/resq) استفاده نمی‌کنند و WebdriverIO دیگر آن را نصب نمی‌کند. قواعد selector تغییر نمی‌کنند ([React Selectors](/docs/selectors#react-selectors) را ببینید)، به‌جز این استثناها:
+دستورها دیگر از کتابخانهٔ [resq](https://github.com/baruchvlz/resq) استفاده نمی‌کنند و WebdriverIO دیگر آن را نصب نمی‌کند. قواعد selector تغییر نمی‌کنند ([selectorهای React](/docs/selectors#react-selectors) را ببینید)، به‌جز این استثناها:
 
-- `react$` با هر دوی `props` و `state` کامپوننتی را پیدا می‌کند که با هر دو تطبیق داشته باشد. پیش از این، وقتی `state` نیز داده می‌شد `props` را نادیده می‌گرفت.
-- `react$$` هر گرهٔ DOM را یک بار می‌دهد. پیش از این، یک higher-order component و فرزندش در برخی مرورگرها همان عنصر را دو بار می‌دادند.
-- fragmentی که شامل یک fragment دیگر است یک فهرست مسطح از گره‌ها می‌دهد. پیش از این، `react$` ممکن بود یک فهرست برگرداند.
-- فیلتری با مقدار `null` کار می‌کند. پیش از این، با `Cannot convert undefined or null to object` شکست می‌خورد.
-- بدون محدودهٔ عنصر، دستورات همهٔ rootهای React صفحه را به ترتیب سند جستجو می‌کنند، شامل rootهای درون rootهای دیگر و rootهای درون shadow rootهای باز. `react$` نخستین تطبیق را می‌دهد. پیش از این، فقط نخستین root را جستجو می‌کردند، حتی اگر React هنوز آن را render نکرده یا unmount کرده بود، و shadow rootها را جستجو نمی‌کردند. در صفحه‌ای با بیش از یک root، `react$$` اکنون ممکن است عناصر بیشتری بدهد: برای جستجو فقط در یک root، دستور را روی container آن فراخوانی کنید، مثلاً `$('#root').react$$('MyComponent')`.
-- روی container یک root درون root دیگر، دستورات root داخلی را جستجو می‌کنند. پیش از این، root بیرونی را جستجو می‌کردند.
-- روی browsing context یک frame، و روی عنصری از یک frame، دستورات کار می‌کنند. پیش از این، دستور context با `this.executeScript is not a function` شکست می‌خورد، و دستور عنصر با `Could not find instance of React in given element` شکست می‌خورد.
+- `react$` با هر دو `props` و `state` کامپوننتی را پیدا می‌کند که با هر دو تطبیق داشته باشد. پیش‌تر، وقتی `state` نیز داده می‌شد `props` را نادیده می‌گرفت.
+- `react$$` هر گرهٔ DOM را یک بار می‌دهد. پیش‌تر، در برخی مرورگرها یک higher-order component و فرزندش المنت یکسانی را دو بار می‌دادند.
+- fragmentی که شامل یک fragment است یک فهرست مسطح از گره‌ها می‌دهد. پیش‌تر، `react$` ممکن بود یک فهرست برگرداند.
+- فیلتری با مقدار `null` کار می‌کند. پیش‌تر، با `Cannot convert undefined or null to object` شکست می‌خورد.
+- بدون دامنهٔ المنت، دستورها همهٔ rootهای React صفحه را به ترتیب سند جستجو می‌کنند، از جمله rootهای درون rootهای دیگر و rootهای درون shadow rootهای باز. `react$` نخستین تطابق را می‌دهد. پیش‌تر، فقط نخستین root را جستجو می‌کردند، حتی اگر React هنوز آن را render نکرده یا unmount کرده بود، و shadow rootها را جستجو نمی‌کردند. در صفحه‌ای با بیش از یک root، `react$$` اکنون ممکن است المنت‌های بیشتری بدهد: برای جستجوی فقط یک root، دستور را روی container آن فراخوانی کنید، مثلاً `$('#root').react$$('MyComponent')`.
+- روی container یک root درون root دیگر، دستورها root درونی را جستجو می‌کنند. پیش‌تر، root بیرونی را جستجو می‌کردند.
+- روی browsing context یک frame، و روی المنتی از یک frame، دستورها کار می‌کنند. پیش‌تر، دستور context با `this.executeScript is not a function` و دستور المنت با `Could not find instance of React in given element` شکست می‌خوردند.
 
 اسکریپت داخلی `webdriverio/scripts/resq` حذف شده است.
 
 ## تست کامپوننت
 
-`@wdio/browser-runner` توابع `fn`، `spyOn` و typeهای mock را از `@vitest/spy` 5 (قبلاً 3) دوباره export می‌کند. mockی که کد شما با `new` فراخوانی می‌کند به یک پیاده‌سازی `function` یا `class` نیاز دارد. یک arrow function خطای `is not a constructor` پرتاب می‌کند، و `mockReturnValue` وقتی mock با `new` فراخوانی شود خطا پرتاب می‌کند.
+`@wdio/browser-runner`، `fn`، `spyOn` و typeهای mock را از `@vitest/spy` 5 (پیش‌تر 3) دوباره export می‌کند. mockی که کد شما با `new` فراخوانی می‌کند به پیاده‌سازی `function` یا `class` نیاز دارد. یک arrow function خطای `is not a constructor` پرتاب می‌کند و `mockReturnValue` وقتی mock با `new` فراخوانی شود خطا پرتاب می‌کند.
 
 ```diff
 - const Client = fn(() => ({ close: fn() }))
 + const Client = fn(function () { return { close: fn() } })
 ```
 
-برای سایر تغییرات spy، [راهنمای مهاجرت Vitest](https://vitest.dev/guide/migration) را ببینید.
+برای دیگر تغییرات spy، [راهنمای مهاجرت Vitest](https://vitest.dev/guide/migration) را ببینید.
 
 ## Puppeteer
 
-`webdriverio` بازهٔ `>=24 <26` از `puppeteer-core` را می‌پذیرد، شامل Puppeteer 25. `getPuppeteer()` و `@wdio/lighthouse-service` با این خط تست شده‌اند.
+`webdriverio`، `puppeteer-core` با بازهٔ `>=24 <26`، از جمله Puppeteer 25، را می‌پذیرد. `getPuppeteer()` و `@wdio/lighthouse-service` با این خط تست شده‌اند.
 
 ## ESLint
 
-`eslint-plugin-wdio` به ESLint 10 نیاز دارد. ESLint 9 در تاریخ 2026-08-06 به [پایان عمر](https://eslint.org/version-support/) رسید و دیگر پشتیبانی نمی‌شود. با TypeScript، از `typescript-eslint` نسخهٔ 8.56.0 یا جدیدتر استفاده کنید.
+`eslint-plugin-wdio` به ESLint 10 نیاز دارد. ESLint 9 در 2026-08-06 به [پایان عمر](https://eslint.org/version-support/) رسید و دیگر پشتیبانی نمی‌شود. با TypeScript، از `typescript-eslint` 8.56.0 یا جدیدتر استفاده کنید.
 
 ```sh
 npm install --save-dev eslint@10 eslint-plugin-wdio
 ```
 
-`eslint-plugin-wdio` فقط flat config یعنی `flat/recommended` را export می‌کند. نام eslintrc یعنی `plugin:wdio/recommended` حذف شده است.
+`eslint-plugin-wdio` فقط flat config با نام `flat/recommended` را export می‌کند. نام eslintrc یعنی `plugin:wdio/recommended` حذف شده است.
 
 ```js
 import { configs as wdioConfig } from 'eslint-plugin-wdio'
@@ -922,7 +1021,7 @@ config توصیه‌شده وقتی بستهٔ `typescript-eslint` نصب باش
 npm install --save-dev typescript typescript-eslint
 ```
 
-در این حالت، config هر فایلی را که تطبیق دهد با TypeScript project service تجزیه می‌کند. آن را به فایل‌های TypeScript محدود کنید و مطمئن شوید که بخشی از یک `tsconfig.json` هستند:
+در این حالت، config هر فایلی را که با آن تطبیق دارد با project service در TypeScript تجزیه می‌کند. آن را به فایل‌های TypeScript محدود کنید و مطمئن شوید که آن‌ها بخشی از یک `tsconfig.json` هستند:
 
 ```js
 import { configs as wdioConfig } from 'eslint-plugin-wdio'
@@ -932,33 +1031,37 @@ export default [
 ]
 ```
 
-یک فایل JavaScript تطبیق‌یافته که در پروژهٔ TypeScript نیست، مانند `wdio.conf.js`، با "was not found by the project service" شکست می‌خورد. برای lint کردن فایل‌های JavaScript نیز، `"allowJs": true` را تنظیم کنید، آن‌ها را به `include` در `tsconfig.json` اضافه کنید و الگو را به `**/*.{js,mjs,cjs,ts,mts,cts,tsx}` گسترش دهید.
+فایل JavaScript منطبقی که در پروژهٔ TypeScript نیست، مانند `wdio.conf.js`، با "was not found by the project service" شکست می‌خورد. برای lint کردن فایل‌های JavaScript نیز، `"allowJs": true` را تنظیم کنید، آن‌ها را به `include` در `tsconfig.json` اضافه کنید و الگو را به `**/*.{js,mjs,cjs,ts,mts,cts,tsx}` گسترش دهید.
 
 ## frameworkهای سفارشی
 
-`setupExpect` روی یک adapter مربوط به framework سفارشی دیگر یک `Map` از matcherها را نمی‌پذیرد، و runner دیگر یک متد `entries` به شیء matcherها اضافه نمی‌کند. با `Object.entries(wdioMatchers)` پیمایش کنید.
+`setupExpect` روی یک adapter از framework سفارشی دیگر `Map`ی از matcherها را نمی‌پذیرد و runner دیگر متد `entries` را به شیء matcherها اضافه نمی‌کند. با `Object.entries(wdioMatchers)` پیمایش کنید.
 
 ## پروفایل Firefox
 
-`@wdio/firefox-profile-service` دیگر `legacy` را به‌عنوان گزینهٔ service در نظر نمی‌گیرد. آن پرچم فقط برای Firefox 55 و قدیمی‌تر اعمال می‌شد. آن را حذف کنید. یک `legacy: true` باقی‌مانده به‌عنوان preference با نام `legacy` در پروفایل نوشته می‌شود.
+`@wdio/firefox-profile-service` دیگر `legacy` را به‌عنوان گزینهٔ service در نظر نمی‌گیرد. آن پرچم فقط برای Firefox 55 و قدیمی‌تر اعمال می‌شد. آن را حذف کنید. یک `legacy: true` باقی‌مانده به‌عنوان یک preference با نام `legacy` در پروفایل نوشته می‌شود.
+
+## Shared store service
+
+`get`، `getValue` و `getValueFromPool` در `@wdio/shared-store-service` یک `null` ذخیره‌شده را به‌صورت `null` برمی‌گردانند. در v9، `undefined` برمی‌گرداندند. `get` و `getValue` همچنان برای کلیدی که وجود ندارد `undefined` برمی‌گردانند. اگر مقداری را با `set(key, null)` پاک می‌کنید، `null` را نیز بررسی کنید.
 
 ## پروتکل WebDriver
 
-هر نشست یک نشست [W3C WebDriver](https://w3c.github.io/webdriver/) است. WebdriverIO با JSON Wire Protocol یا Mobile JSON Wire Protocol صحبت نمی‌کند. v9 آن دستورات را حذف کرد. v10 همچنین قالب پاسخی (envelope) را که آن پروتکل‌ها استفاده می‌کردند کنار می‌گذارد، بنابراین سروری که هنوز آن را برمی‌گرداند نمی‌تواند نشستی را شروع کند.
+هر session یک session از نوع [W3C WebDriver](https://w3c.github.io/webdriver/) است. WebdriverIO با JSON Wire Protocol یا Mobile JSON Wire Protocol صحبت نمی‌کند. v9 آن دستورها را حذف کرد. v10 همچنین پوشش (envelope) پاسخی را که آن پروتکل‌ها استفاده می‌کردند کنار می‌گذارد، بنابراین سروری که هنوز آن را برمی‌گرداند نمی‌تواند یک session شروع کند.
 
-`browser.isW3C` حذف شده است، شامل مقداری که قبلاً در پیام `sessionStarted` مربوط به worker فرستاده می‌شد. ارسال `isW3C` به `attach` نادیده گرفته می‌شود. مجموعه دستورات BiDi روی client باقی می‌ماند. یک اتصال زندهٔ BiDi همچنان به `webSocketUrl` وابسته است.
+`browser.isW3C` حذف شده است، از جمله مقداری که پیش‌تر روی پیام `sessionStarted` در worker ارسال می‌شد. ارسال `isW3C` به `attach` نادیده گرفته می‌شود. مجموعه‌دستور BiDi روی client باقی می‌ماند. یک اتصال زندهٔ BiDi همچنان به `webSocketUrl` وابسته است.
 
 ### `browser.back()` و `browser.forward()` روی BiDi
 
-محل‌های فراخوانی همان `await browser.back()` و `await browser.forward()` باقی می‌مانند. هیچ‌کدام از این دستورات آرگومانی نمی‌گیرند یا مقداری برنمی‌گردانند.
+محل‌های فراخوانی همان `await browser.back()` و `await browser.forward()` باقی می‌مانند. هیچ‌کدام آرگومانی نمی‌گیرند یا مقداری برنمی‌گردانند.
 
-در یک نشست BiDi این دستورات `browsingContext.traverseHistory` را با `delta` برابر `-1` یا `1` روی browsing context سطح بالا فراخوانی می‌کنند، سپس منتظر آمادگی سندی می‌مانند که `pageLoadStrategy` به آن نگاشت می‌شود. `none` وقتی دستور پیمایش پذیرفته شود بازمی‌گردد. `eager` منتظر `browsingContext.domContentLoaded` می‌ماند. `normal`، که پیش‌فرض است، منتظر `browsingContext.load` می‌ماند. بازیابی از back-forward cache آن رویدادها را منتشر نمی‌کند؛ دستور زمانی بازمی‌گردد که `readyState` سند commit‌شده از قبل با strategy تطبیق داشته باشد. انتظار از timeout بارگذاری صفحهٔ نشست استفاده می‌کند (`timeouts.pageLoad`، در صورت عدم تنظیم 300000 میلی‌ثانیه). نشست‌های Classic همچنان به `POST /session/:sessionId/back` و `POST /session/:sessionId/forward` ارسال می‌کنند.
+روی یک session از نوع BiDi، این دستورها `browsingContext.traverseHistory` را با `delta` برابر `-1` یا `1` روی browsing context سطح بالا فراخوانی می‌کنند، سپس منتظر آمادگی سندی می‌مانند که `pageLoadStrategy` به آن نگاشت می‌شود. `none` وقتی دستور پیمایش پذیرفته شود بازمی‌گردد. `eager` منتظر `browsingContext.domContentLoaded` می‌ماند. `normal`، که پیش‌فرض است، منتظر `browsingContext.load` می‌ماند. بازیابی از back-forward cache آن رویدادها را منتشر نمی‌کند؛ دستور وقتی بازمی‌گردد که `readyState` سند commit‌شده از قبل با strategy مطابقت داشته باشد. انتظار از timeout بارگذاری صفحهٔ session استفاده می‌کند (`timeouts.pageLoad`، در صورت تنظیم نشدن 300000 میلی‌ثانیه). sessionهای کلاسیک همچنان به `POST /session/:sessionId/back` و `POST /session/:sessionId/forward` ارسال می‌کنند.
 
-یک مدخل تاریخچهٔ غایب همچنان رد می‌شود. در BiDi پیام از `browsingContext.traverseHistory` می‌آید و شامل `no such history entry` است، نه متن خطای WebDriver کلاسیک. پیمایشی که هرگز به آمادگی مورد انتظار نرسد با `History traversal timed out after <ms>ms waiting for browsingContext.domContentLoaded` یا `browsingContext.load` رد می‌شود.
+نبودن مدخل تاریخچه همچنان باعث رد شدن می‌شود. روی BiDi پیام از `browsingContext.traverseHistory` می‌آید و شامل `no such history entry` است، نه متن خطای کلاسیک WebDriver. پیمایشی که هرگز به آمادگی مورد انتظار نرسد با `History traversal timed out after <ms>ms waiting for browsingContext.domContentLoaded` یا `browsingContext.load` رد می‌شود.
 
-### پاسخ نشست جدید
+### پاسخ session جدید
 
-Create Session باید body مطابق W3C را برگرداند. WebdriverIO مقادیر `value.sessionId` و `value.capabilities` را می‌خواند:
+Create Session باید body مربوط به W3C را برگرداند. WebdriverIO مقادیر `value.sessionId` و `value.capabilities` را می‌خواند:
 
 ```json
 {
@@ -972,7 +1075,7 @@ Create Session باید body مطابق W3C را برگرداند. WebdriverIO �
 }
 ```
 
-body مطابق JSON Wire Protocol رد می‌شود. آن body مقادیر `sessionId` و `status` را کنار `value` قرار می‌دهد و capabilityها را در خود `value` قرار می‌دهد:
+body مربوط به JSON Wire Protocol رد می‌شود. آن body، `sessionId` و `status` را کنار `value` قرار می‌دهد و capabilityها را در خود `value` قرار می‌دهد:
 
 ```json
 {
@@ -985,61 +1088,63 @@ body مطابق JSON Wire Protocol رد می‌شود. آن body مقادیر `s
 }
 ```
 
-در این صورت ایجاد نشست خطای `WebDriver new session response is missing a session id or capabilities. WebdriverIO requires a W3C WebDriver server.` را پرتاب می‌کند. همین خطا وقتی `value.capabilities` غایب باشد نیز رخ می‌دهد، حتی اگر `value.sessionId` موجود باشد.
+در این صورت ایجاد session خطای `WebDriver new session response is missing a session id or capabilities. WebdriverIO requires a W3C WebDriver server.` را پرتاب می‌کند. همین خطا وقتی `value.capabilities` وجود ندارد رخ می‌دهد، حتی اگر `value.sessionId` وجود داشته باشد.
 
-یک شیء capability مسطح در config شما همچنان معتبر است. WebdriverIO پیش از ارسال درخواست، `{ browserName: 'chrome' }` را درون `alwaysMatch` قرار می‌دهد. کلیدهای دارای پیشوند vendor که با کلیدهای خارج از مجموعهٔ capability در W3C ترکیب شده‌اند همچنان رد می‌شوند. تنظیمات vendor را در `sauce:options`، `bstack:options`، `appium:options` یا کلید پیشونددار دیگری قرار دهید.
+یک شیء capability مسطح در config شما همچنان معتبر است. WebdriverIO پیش از ارسال درخواست، `{ browserName: 'chrome' }` را در `alwaysMatch` قرار می‌دهد. کلیدهای دارای پیشوند vendor که با کلیدهای خارج از مجموعهٔ capability در W3C ترکیب شده‌اند همچنان رد می‌شوند. تنظیمات vendor را در `sauce:options`، `bstack:options`، `appium:options` یا یک کلید پیشونددار دیگر قرار دهید.
 
-### پاسخ‌های دستورات
+### پاسخ‌های دستور
 
-نتیجهٔ یک دستور `{ "value": … }` است. HTTP 200 بدون `error` در `value` به معنای موفقیت است. یک عنصر غایب HTTP 404 با `value.error` برابر `"no such element"` است که همچنان امکان جستجوی تنبل عنصر را فراهم می‌کند. یک `status` عددی در body نادیده گرفته می‌شود، شامل `status: 0` و کد قدیمی `status: 7` ("no such element"). به‌جای آن شیء خطای W3C را ارسال کنید.
+نتیجهٔ یک دستور `{ "value": … }` است. HTTP 200 بدون `error` در `value` به معنای موفقیت است. المنت ناموجود HTTP 404 با `value.error` برابر `"no such element"` است که همچنان امکان جستجوی تنبل المنت را فراهم می‌کند. یک `status` عددی در body نادیده گرفته می‌شود، از جمله `status: 0` و کد قدیمی `status: 7` ("no such element"). به‌جای آن شیء خطای W3C را ارسال کنید.
+
+بیشتر خطاهای W3C خوش‌ساخت، مانند `session not created`، `timeout`، `script timeout`، `javascript error` یا `unknown command`، دوباره تلاش نمی‌شوند. در v9، WebdriverIO این درخواست‌ها را تا [`connectionRetryCount`](/docs/configuration#connectionretrycount) بار دوباره ارسال می‌کرد. آن گزینه همچنان برای خطاهای شبکه، کدهای وضعیت HTTP قابل تکرار و `unknown error` اعمال می‌شود. اگر یک Grid یا سرویس ابری ممکن است برای مدت کوتاهی یک session را رد کند، از [`specFileRetries`](/docs/retry#add-retries-on-a-per-specfile-basis) استفاده کنید.
 
 type خطای export‌شدهٔ `JSONWPCommandError` اکنون `SessionRequestError` است.
 
 ### سرورها
 
-درایورهایی که WebdriverIO روی آن‌ها اجرا می‌شود از قبل روی اتصال client با W3C صحبت می‌کنند:
+driverهایی که WebdriverIO با آن‌ها اجرا می‌شود از قبل روی اتصال client با W3C صحبت می‌کنند:
 
-- ChromeDriver از Chrome 75 به‌طور پیش‌فرض W3C بوده است. Edge مبتنی بر Chromium با آن مطابقت دارد. ChromeDriver فعلی همچنان `goog:chromeOptions.w3c: false` را می‌پذیرد که آن نشست خاص را به پروتکل قدیمی برمی‌گرداند. WebdriverIO از آن سوئیچ پشتیبانی نمی‌کند.
-- geckodriver و safaridriver اپل فقط W3C هستند. پاسخی از Safari که `platformName` یا `browserVersion` را ندارد همچنان W3C است.
+- ChromeDriver از Chrome 75 به‌طور پیش‌فرض W3C بوده است. Edge مبتنی بر Chromium با آن مطابقت دارد. ChromeDriver فعلی همچنان `goog:chromeOptions.w3c: false` را می‌پذیرد که آن session را به پروتکل قدیمی برمی‌گرداند. WebdriverIO از این سوئیچ پشتیبانی نمی‌کند.
+- geckodriver و safaridriver اپل فقط W3C هستند. پاسخ Safari که `platformName` یا `browserVersion` را ندارد همچنان W3C است.
 - Selenium 4 و Grid 4 با W3C صحبت می‌کنند. Grid از نسخهٔ 4.9 ترجمهٔ JSON Wire Protocol را متوقف کرد.
-- Appium 2 پروتکل‌های JSON Wire Protocol و Mobile JSON Wire Protocol را کنار گذاشت. Appium 3 شکل‌های پارامتر باقی‌مانده را نیز کنار گذاشت. v10 به Appium 3 نیاز دارد که در ادامه پوشش داده شده است. یک نشست موبایل که `setWindowRect` را ندارد همچنان W3C است؛ آن capability به این معناست که دستگاه نمی‌تواند اندازهٔ پنجره را تغییر دهد.
+- Appium 2، JSON Wire Protocol و Mobile JSON Wire Protocol را کنار گذاشت. Appium 3 شکل‌های باقی‌ماندهٔ پارامترها را نیز کنار گذاشت. v10 به Appium 3 نیاز دارد که در ادامه پوشش داده شده است. session موبایلی که `setWindowRect` را ندارد همچنان W3C است؛ آن capability به این معناست که دستگاه نمی‌تواند اندازهٔ پنجره را تغییر دهد.
 
-این سرورها همچنان با JSON Wire Protocol صحبت می‌کنند و پشتیبانی نمی‌شوند: Selenium 3، PhantomJS، EdgeHTML (`--jwp`)، و WinAppDriver وقتی مستقیماً به آن متصل شوید. درایور Windows در Appium به‌عنوان یک client مطابق W3C پشتیبانی می‌شود. این درایور دستورات را برای WinAppDriver ترجمه می‌کند، از جمله Get Element Property به endpoint مربوط به attribute. WebdriverIO را به Appium متصل کنید، نه به پورت WinAppDriver.
+این سرورها هنوز با JSON Wire Protocol صحبت می‌کنند و پشتیبانی نمی‌شوند: Selenium 3، PhantomJS، EdgeHTML (`--jwp`) و WinAppDriver وقتی مستقیماً به آن متصل شوید. driver ویندوز در Appium به‌عنوان یک client از نوع W3C پشتیبانی‌شده باقی می‌ماند. این driver دستورها را برای WinAppDriver ترجمه می‌کند، از جمله Get Element Property به endpoint مربوط به attribute. WebdriverIO را به Appium متصل کنید، نه به پورت WinAppDriver.
 
-[`@wdio/jsonwp-service`](https://www.npmjs.com/package/@wdio/jsonwp-service) باعث نمی‌شود آن سرورها با v10 کار کنند. راه‌اندازی نشست همچنان به body مطابق W3C در بالا نیاز دارد و نتایج دستورات همچنان یک `status` عددی را نادیده می‌گیرند. اگر آن سرور همچنان مورد نیاز است، روی WebdriverIO 9 بمانید.
+[`@wdio/jsonwp-service`](https://www.npmjs.com/package/@wdio/jsonwp-service) باعث نمی‌شود آن سرورها با v10 کار کنند. راه‌اندازی session همچنان به body مربوط به W3C در بالا نیاز دارد و نتایج دستورها همچنان `status` عددی را نادیده می‌گیرند. اگر آن سرور همچنان لازم است، روی WebdriverIO 9 بمانید.
 
-`webdriver.remote.sessionid` دیگر نشانگر یک نشست Selenium standalone نیست. Selenium Grid 4 همچنان از روی `se:cdp` تشخیص داده می‌شود.
+`webdriver.remote.sessionid` دیگر یک session از نوع Selenium standalone را علامت‌گذاری نمی‌کند. Selenium Grid 4 همچنان از روی `se:cdp` تشخیص داده می‌شود.
 
-کلید timeout مربوط به `page load` در [`setTimeout`](#settimeout) پوشش داده شده است. شناسه‌های عنصر در [ارجاع‌های عنصر](#element-references) پوشش داده شده‌اند. در دسکتاپ، `[name="..."]` یک selector از نوع CSS است. strategy مکان‌یابی `name` برای نشست‌های موبایل باقی می‌ماند.
+کلید timeout مربوط به `page load` در [`setTimeout`](#settimeout) پوشش داده شده است. idهای المنت در [ارجاع‌های المنت](#element-references) پوشش داده شده‌اند. روی دسکتاپ، `[name="..."]` یک selector از نوع CSS است. strategy مکان‌یابی `name` برای sessionهای موبایل باقی می‌ماند.
 
 ## Appium
 
-WebdriverIO 10 به **Appium 3** و درایورهای رسمی فعلی (UiAutomator2، XCUITest، Espresso، Windows، Mac2 و غیره) نیاز دارد. Appium 1.x و 2.x پشتیبانی نمی‌شوند. اگر نمی‌توانید سرور را ارتقا دهید روی WebdriverIO 9 بمانید.
+WebdriverIO 10 به **Appium 3** و driverهای رسمی فعلی (UiAutomator2، XCUITest، Espresso، Windows، Mac2 و غیره) نیاز دارد. Appium 1.x و 2.x پشتیبانی نمی‌شوند. اگر نمی‌توانید سرور را ارتقا دهید، روی WebdriverIO 9 بمانید.
 
 ```sh
 npm i -D appium@^3
 appium driver update installed
 ```
 
-`@wdio/appium-service` یک peer اختیاری `appium` با نسخهٔ `>=3` اعلام می‌کند و از راه‌اندازی سرور قدیمی‌تر خودداری می‌کند. `create-wdio` وقتی Appium وجود ندارد یا قدیمی‌تر از 3 است، `appium@^3` را نصب می‌کند.
+`@wdio/appium-service` یک peer اختیاری `appium` با `>=3` اعلام می‌کند و از راه‌اندازی سرور قدیمی‌تر خودداری می‌کند. `create-wdio` وقتی Appium وجود نداشته باشد یا قدیمی‌تر از 3 باشد، `appium@^3` را نصب می‌کند.
 
-ارائه‌دهندگان ابری که هنوز Appium 2 ارائه می‌کنند به یک image با Appium 3 نیاز دارند، یا باید روی WebdriverIO 9 بمانید.
+ارائه‌دهندگان ابری که هنوز Appium 2 را ارائه می‌دهند به یک image از Appium 3 نیاز دارند، یا باید روی WebdriverIO 9 بمانید.
 
-### دستورات موبایل دیگر به HTTP بازنمی‌گردند
+### دستورهای موبایل دیگر به HTTP بازنمی‌گردند
 
-در v9، بسیاری از helperهای موبایل `browser.execute('mobile: …')` را امتحان می‌کردند و در صورت خطای متد ناشناخته، به یک endpoint حذف‌شدهٔ HTTP در Appium بازمی‌گشتند. در v10 این بازگشت حذف شده است: همان خطا به شما می‌گوید که به Appium 3 ارتقا دهید. دستورات موبایل WebdriverIO (`browser.lock()`، `browser.shake()`، …) یا مستقیماً `browser.execute('mobile: …')` را ترجیح دهید.
+در v9، بسیاری از helperهای موبایل `browser.execute('mobile: …')` را امتحان می‌کردند و در صورت خطای unknown-method، به یک endpoint حذف‌شدهٔ HTTP در Appium بازمی‌گشتند. در v10 این بازگشت حذف شده است: همان خطا به شما می‌گوید به Appium 3 ارتقا دهید. دستورهای موبایل WebdriverIO (`browser.lock()`، `browser.shake()`، …) یا مستقیماً `browser.execute('mobile: …')` را ترجیح دهید.
 
-### دستورات پروتکل حذف‌شده
+### دستورهای پروتکل حذف‌شده
 
-Appium 3 [بسیاری از endpointهای منسوخ base-driver را حذف کرد](https://appium.io/docs/en/latest/guides/migrating-2-to-3/). WebdriverIO دیگر متدهای client را برای بیشتر آن مسیرها ارائه نمی‌کند (برای مثال `appiumLock`، `touchPerform` و نگاشت Mobile JSON Wire Protocol). به‌جای آن از W3C Actions، دستور موبایل متناظر، یا یک متد execute با پیشوند `mobile:` در درایور استفاده کنید.
+Appium 3 [بسیاری از endpointهای منسوخ base-driver را حذف کرد](https://appium.io/docs/en/latest/guides/migrating-2-to-3/). WebdriverIO دیگر برای بیشتر آن مسیرها متدهای client ارائه نمی‌دهد (برای مثال `appiumLock`، `touchPerform` و نگاشت Mobile JSON Wire Protocol). به‌جای آن از W3C Actions، دستور موبایل متناظر، یا یک متد execute از نوع `mobile:` در driver استفاده کنید.
 
-### محدودهٔ `--allow-insecure` در Appium
+### دامنهٔ `--allow-insecure` در Appium
 
-Appium 3 برای قابلیت‌های `--allow-insecure` به یک پیشوند محدودهٔ درایور یا `*` نیاز دارد، برای مثال `uiautomator2:adb_shell` یا `*:adb_shell`.
+Appium 3 برای قابلیت‌های `--allow-insecure` به پیشوند دامنهٔ driver یا `*` نیاز دارد، برای مثال `uiautomator2:adb_shell` یا `*:adb_shell`.
 
-### capabilityهای Appium بدون پیشوند دیگر یک نشست Appium را انتخاب نمی‌کنند
+### capabilityهای Appium بدون پیشوند دیگر یک session از نوع Appium را انتخاب نمی‌کنند
 
-`automationName`، `deviceName` و `appiumVersion` بدون پیشوند `appium:` دیگر به WebdriverIO نمی‌گویند که از درایور مرورگر صرف‌نظر کند و service مربوط به Appium را متصل کند. از capability پیشونددار استفاده کنید، یا آن را زیر `appium:options` قرار دهید:
+`automationName`، `deviceName` و `appiumVersion` بدون پیشوند `appium:` دیگر به WebdriverIO نمی‌گویند که از driver مرورگر صرف‌نظر کند و service مربوط به Appium را متصل کند. از capability پیشونددار استفاده کنید، یا آن را زیر `appium:options` قرار دهید:
 
 ```diff
 - capabilities: { platformName: 'Android', automationName: 'UiAutomator2', deviceName: 'emulator' }
@@ -1050,15 +1155,15 @@ Appium 3 برای قابلیت‌های `--allow-insecure` به یک پیشون�
 + }
 ```
 
-`wdio repl` اکنون آن کلیدهای پیشونددار را تولید می‌کند، شامل `appium:app`، `appium:platformVersion` و `appium:udid`.
+`wdio repl` اکنون آن کلیدهای پیشونددار، از جمله `appium:app`، `appium:platformVersion` و `appium:udid` را تولید می‌کند.
 
-### `getValue` در موبایل property عنصر را می‌خواند
+### `getValue` روی موبایل property المنت را می‌خواند
 
-`element.getValue()` در همهٔ نشست‌ها، شامل Appium 3، Get Element Property را فراخوانی می‌کند. در یک نشست موبایل، قبلاً Get Element Attribute را فراخوانی می‌کرد.
+`element.getValue()` در هر session، از جمله Appium 3، Get Element Property را فراخوانی می‌کند. روی یک session موبایل پیش‌تر Get Element Attribute را فراخوانی می‌کرد.
 
 ### هم‌راستا شدن امضای `stopRecordingScreen` با `startRecordingScreen`
 
-`driver.stopRecordingScreen` اکنون به‌جای 4 آرگومان قبلی، فقط یک آرگومان `options` می‌پذیرد که با `driver.startRecordingScreen` هم‌راستاست. آرگومان‌های جداگانه را درون یک شیء قرار دهید:
+`driver.stopRecordingScreen` اکنون، هم‌راستا با `driver.startRecordingScreen`، به‌جای 4 آرگومان قبلی فقط یک آرگومان `options` می‌پذیرد. آرگومان‌های جداگانه را درون یک شیء قرار دهید:
 
 ```diff
 - driver.stopRecordingScreen('webdriver.io', undefined, undefined, 'POST')
@@ -1067,13 +1172,13 @@ Appium 3 برای قابلیت‌های `--allow-insecure` به یک پیشون�
 
 ## نام‌گذاری Multi-remote
 
-APIهایی که به‌صورت `multiremote` یا `Multiremote` نوشته می‌شدند اکنون به‌صورت camelCase / PascalCase یعنی `multiRemote` / `MultiRemote` هستند. نام‌های قدیمی نام مستعار ندارند.
+APIهایی که به‌صورت `multiremote` یا `Multiremote` نوشته می‌شدند اکنون به‌صورت camelCase / PascalCase یعنی `multiRemote` / `MultiRemote` هستند. نام‌های قدیمی alias ندارند.
 
 | v9 | v10 |
 |----|-----|
 | `multiremote()` (`webdriverio`) | `multiRemote()` |
 | `WebdriverIO.MultiremoteConfig` | `WebdriverIO.MultiRemoteConfig` |
-| `isMultiremote` روی مرورگر، و نتایج `$` و `$$` | `isMultiRemote` |
+| `isMultiremote` روی مرورگر و نتایج `$` و `$$` | `isMultiRemote` |
 | `Capabilities.RequestedMultiremoteCapabilities` | `Capabilities.RequestedMultiRemoteCapabilities` |
 | `Capabilities.WithRequestedMultiremoteCapabilities` | `Capabilities.WithRequestedMultiRemoteCapabilities` |
 | `runner.isMultiremote` (reporterها) | `runner.isMultiRemote` |
@@ -1081,13 +1186,13 @@ APIهایی که به‌صورت `multiremote` یا `Multiremote` نوشته م�
 | `isMultiremote` در `Workers.WorkerMessage`، `WorkerInstance` (`@wdio/local-runner`) و `SpecReporter#getTestLink()` | `isMultiRemote` |
 | `browser.multiremoteFetch()` (`@wdio/webdriver-mock-service`) | `browser.multiRemoteFetch()` |
 
-`multiremote` و `Multiremote` را (با حساسیت به حروف بزرگ و کوچک) جستجو کنید و همهٔ تطبیق‌ها را جایگزین کنید. گزارش‌های Allure نیز تست‌های multi-remote را به‌جای `isMultiremote` با `isMultiRemote` برچسب‌گذاری می‌کنند.
+`multiremote` و `Multiremote` را (با حساسیت به حروف بزرگ و کوچک) جستجو کنید و همهٔ تطابق‌ها را جایگزین کنید. گزارش‌های Allure نیز تست‌های multi-remote را به‌جای `isMultiremote` با `isMultiRemote` برچسب‌گذاری می‌کنند.
 
-## نمایشگرهای مجازی در Linux
+## نمایشگرهای مجازی روی Linux
 
-`@wdio/xvfb` با `@wdio/display-server` جایگزین شده است. testrunner به‌جای قرار دادن هر worker در `xvfb-run`، یک display server برای کل اجرا، پیش از hook مربوط به `onPrepare` هر service، راه‌اندازی می‌کند. Weston را در حالت headless ترجیح می‌دهد و در غیر این صورت به Xvfb بازمی‌گردد. برای جزئیات [Headless و Display Serverها](/docs/headless-and-display-servers) را ببینید.
+`@wdio/xvfb` با `@wdio/display-server` جایگزین شده است. testrunner به‌جای قرار دادن هر worker درون `xvfb-run`، پیش از hook مربوط به `onPrepare` هر service، یک display server برای کل اجرا راه‌اندازی می‌کند. Weston در حالت headless را ترجیح می‌دهد و در صورت نیاز به Xvfb بازمی‌گردد. برای جزئیات، [Headless و Display Serverها](/docs/headless-and-display-servers) را ببینید.
 
-نام گزینه‌ها تغییر کرده است. نام‌های قدیمی در v10 همچنان کار می‌کنند اما یک هشدار منسوخ‌شدن لاگ می‌کنند و در v11 حذف خواهند شد. اگر هر دو نام را تنظیم کنید، نام جدید اولویت دارد:
+نام گزینه‌ها تغییر کرده است. نام‌های قدیمی در v10 همچنان کار می‌کنند اما هشدار منسوخ‌شدن ثبت می‌کنند و در v11 حذف خواهند شد. اگر هر دو نام را تنظیم کنید، نام جدید اولویت دارد:
 
 ```diff
 - autoXvfb: false,
@@ -1100,22 +1205,22 @@ APIهایی که به‌صورت `multiremote` یا `Multiremote` نوشته م�
 + displayServerAutoInstallCommand: 'my-install-command',
 ```
 
-`xvfbMaxRetries` و `xvfbRetryDelay` هیچ اثری ندارند و آن‌ها نیز در v11 حذف خواهند شد. راه‌اندازی دیگر تکرار نمی‌شود: اگر Weston راه‌اندازی نشود، testrunner مقدار Xvfb را امتحان می‌کند، و اگر هیچ‌کدام راه‌اندازی نشوند، اجرا بدون نمایشگر ادامه می‌یابد.
+`xvfbMaxRetries` و `xvfbRetryDelay` هیچ اثری ندارند و آن‌ها نیز در v11 حذف خواهند شد. راه‌اندازی دیگر دوباره تلاش نمی‌شود: اگر Weston راه‌اندازی نشود، testrunner، Xvfb را امتحان می‌کند و اگر هیچ‌کدام راه‌اندازی نشوند، اجرا بدون نمایشگر ادامه می‌یابد.
 
-configی که یکی از چهار گزینهٔ تغییرنام‌یافته را بدون جایگزینش تنظیم کند و `displayServer` را تنظیم نکند، همانند v9 همچنان از Xvfb استفاده می‌کند. مگر اینکه display server را غیرفعال کند، همچنین `Preferring Xvfb, as v9 did, because the config sets v9 display keys` را لاگ می‌کند. پس از تغییر نام گزینه‌ها، برای حفظ Xvfb مقدار `displayServer: 'xvfb'` را اضافه کنید، یا برای ترجیح Weston آن را حذف کنید. در حالت خودکار، یک دستور نصب سفارشی ابتدا برای Weston اجرا می‌شود، و دوباره برای Xvfb فقط اگر Weston همچنان در دسترس نباشد یا راه‌اندازی نشود و Xvfb همچنان غایب باشد، بنابراین `displayServer` را روی سروری تنظیم کنید که آن دستور نصب می‌کند تا از تلاش برای سرور دیگر صرف‌نظر شود.
+configی که یکی از چهار گزینهٔ تغییرنام‌یافته را بدون جایگزینش تنظیم کند و `displayServer` را تنظیم نکند، مانند v9 همچنان از Xvfb استفاده می‌کند. مگر اینکه display server را خاموش کند، همچنین پیام `Preferring Xvfb, as v9 did, because the config sets v9 display keys` را ثبت می‌کند. پس از تغییر نام گزینه‌ها، برای حفظ Xvfb مقدار `displayServer: 'xvfb'` را اضافه کنید، یا برای ترجیح Weston آن را حذف کنید. در حالت خودکار، یک دستور نصب سفارشی ابتدا برای Weston اجرا می‌شود و فقط اگر Weston همچنان در دسترس نباشد یا راه‌اندازی نشود و Xvfb هنوز وجود نداشته باشد، دوباره برای Xvfb اجرا می‌شود؛ بنابراین `displayServer` را روی سروری که نصب می‌کند تنظیم کنید تا از تلاش برای سرور دیگر صرف‌نظر شود.
 
-نصب خودکار دیگر از `yum` پشتیبانی نمی‌کند که v9 روی میزبان‌های بدون `dnf` از آن استفاده می‌کرد. v10 فقط `apt-get`، `dnf`، `zypper`، `pacman`، `apk` و `xbps-install` را تشخیص می‌دهد، بنابراین روی میزبانی که فقط `yum` دارد Xvfb را خودتان نصب کنید.
+نصب خودکار دیگر از `yum` که v9 روی hostهای بدون `dnf` استفاده می‌کرد پشتیبانی نمی‌کند. v10 فقط `apt-get`، `dnf`، `zypper`، `pacman`، `apk` و `xbps-install` را تشخیص می‌دهد، بنابراین روی hostی که فقط `yum` دارد Xvfb را خودتان نصب کنید.
 
-یک آرایهٔ `xvfbAutoInstallCommand` در v9 از طریق یک shell اجرا می‌شد، بنابراین اجزایی مانند `&&` یا `VAR=value` کار می‌کردند. آرایه‌ها اکنون با هر دو نام گزینه بدون shell اجرا می‌شوند، بنابراین برای نحو shell از یک رشته استفاده کنید.
+یک آرایهٔ `xvfbAutoInstallCommand` در v9 از طریق shell اجرا می‌شد، بنابراین عناصری مانند `&&` یا `VAR=value` کار می‌کردند. آرایه‌ها اکنون با هر دو نام گزینه بدون shell اجرا می‌شوند، بنابراین برای نحو shell از رشته استفاده کنید.
 
-تغییرات دیگری که ممکن است متوجه شوید:
+دیگر تغییراتی که ممکن است متوجه شوید:
 
 - همهٔ workerها یک نمایشگر مشترک دارند. در v9، هر worker نمایشگر خودش را داشت. صفحات Chrome و Edge اکنون ممکن است focus نداشته باشند، [focus پنجره](/docs/headless-and-display-servers#window-focus) را ببینید.
 - شمارهٔ نمایشگر Xvfb ثابت نیست. به‌جای فرض `:99`، آن را از `DISPLAY` بخوانید.
-- میزبانی که فقط `WAYLAND_DISPLAY` در آن تنظیم شده اکنون دارای نمایشگر محسوب می‌شود. v9 در آنجا workerها را تحت Xvfb اجرا می‌کرد، چون `DISPLAY` تنظیم نشده بود. v10 هیچ چیزی راه‌اندازی نمی‌کند، پنجره‌های مرورگر را روی compositor شما باز می‌کند و برای اجرا `XDG_SESSION_TYPE`، `GDK_BACKEND` و `ELECTRON_OZONE_PLATFORM_HINT` را روی `wayland` تنظیم می‌کند. برای اجرای آن‌ها تحت Xvfb مانند قبل، `WAYLAND_DISPLAY` را unset کنید و `displayServer: 'xvfb'` را تنظیم کنید.
-- صفحهٔ پیش‌فرض 1920x1080 است. v9 از پیش‌فرض `xvfb-run` استفاده می‌کرد که در Debian و Ubuntu برابر 1280x1024 و در Fedora، RHEL و Arch برابر 640x480 است. برای حفظ اندازه‌ای که baselineهای شما استفاده می‌کنند، `displayServerWidth` و `displayServerHeight` را روی آن تنظیم کنید.
-- مرورگرها Wayland یا X11 را از روی `XDG_SESSION_TYPE` که display server تنظیم می‌کند انتخاب می‌کنند. تحت Weston، WebdriverIO همچنین `--ozone-platform=wayland` را به Chrome و Edgeی که اجرا می‌کند اضافه می‌کند، چون Chrome و Edge پیش از 140 (Chrome for Testing پیش از 135) مقدار `XDG_SESSION_TYPE` را نادیده می‌گیرند. Weston هیچ `DISPLAY` ارائه نمی‌کند، بنابراین اگر تست‌ها یا ابزارهای شما به X11 نیاز دارند، `displayServer: 'xvfb'` را تنظیم کنید.
-- اگر مستقیماً از `XvfbManager` یا نمونهٔ `xvfb` از `@wdio/xvfb` استفاده می‌کردید، به‌جای آن از `DisplayServerManager` از `@wdio/display-server` استفاده کنید. جایی که `xvfb.init()` را اجرا می‌کردید و دستورات را در `xvfb-run` قرار می‌دادید، یا فرایندها را از طریق `ProcessFactory` ایجاد می‌کردید، یک نمایشگر راه‌اندازی کنید و محیط آن را به فرایندهایی که به آن نیاز دارند بدهید. این مثال از Xvfb با 1280x1024 استفاده می‌کند، همان‌طور که v9 در Debian و Ubuntu انجام می‌داد. روی میزبانی که فقط `WAYLAND_DISPLAY` تنظیم شده، ابتدا آن را unset کنید، وگرنه `startDaemon()` هیچ چیزی راه‌اندازی نمی‌کند:
+- hostی که فقط `WAYLAND_DISPLAY` در آن تنظیم شده اکنون دارای نمایشگر محسوب می‌شود. v9 در آنجا workerها را زیر Xvfb اجرا می‌کرد، چون `DISPLAY` تنظیم نشده بود. v10 چیزی راه‌اندازی نمی‌کند، پنجره‌های مرورگر را روی compositor شما باز می‌کند و برای اجرا `XDG_SESSION_TYPE`، `GDK_BACKEND` و `ELECTRON_OZONE_PLATFORM_HINT` را روی `wayland` تنظیم می‌کند. برای اجرای آن‌ها مانند قبل زیر Xvfb، `WAYLAND_DISPLAY` را حذف کنید و `displayServer: 'xvfb'` را تنظیم کنید.
+- صفحهٔ پیش‌فرض 1920x1080 است. v9 از پیش‌فرض `xvfb-run` استفاده می‌کرد که روی Debian و Ubuntu برابر 1280x1024 و روی Fedora، RHEL و Arch برابر 640x480 است. برای حفظ اندازه‌ای که baselineهای شما استفاده می‌کنند، `displayServerWidth` و `displayServerHeight` را روی آن تنظیم کنید.
+- مرورگرها Wayland یا X11 را از روی `XDG_SESSION_TYPE` که display server تنظیم می‌کند انتخاب می‌کنند. زیر Weston، WebdriverIO همچنین `--ozone-platform=wayland` را به Chrome و Edge که راه‌اندازی می‌کند اضافه می‌کند، زیرا Chrome و Edge پیش از 140 (Chrome for Testing پیش از 135) مقدار `XDG_SESSION_TYPE` را نادیده می‌گیرند. Weston هیچ `DISPLAY` فراهم نمی‌کند، بنابراین اگر تست‌ها یا ابزارهای شما به X11 نیاز دارند، `displayServer: 'xvfb'` را تنظیم کنید.
+- اگر مستقیماً از `XvfbManager` یا instance مربوط به `xvfb` از `@wdio/xvfb` استفاده می‌کردید، به‌جای آن از `DisplayServerManager` از `@wdio/display-server` استفاده کنید. جایی که `xvfb.init()` را اجرا می‌کردید و دستورها را درون `xvfb-run` قرار می‌دادید، یا فرایندها را از طریق `ProcessFactory` ایجاد می‌کردید، یک نمایشگر راه‌اندازی کنید و environment آن را به فرایندهایی که به آن نیاز دارند بدهید. مثال از Xvfb با اندازهٔ 1280x1024 استفاده می‌کند، همان‌طور که v9 روی Debian و Ubuntu انجام می‌داد. روی hostی که فقط `WAYLAND_DISPLAY` در آن تنظیم شده، ابتدا آن را حذف کنید، وگرنه `startDaemon()` چیزی راه‌اندازی نمی‌کند:
 
   ```js
   import { spawn } from 'node:child_process'
@@ -1124,7 +1229,7 @@ configی که یکی از چهار گزینهٔ تغییرنام‌یافته ر
 
   const manager = new DisplayServerManager({ displayServer: 'xvfb' })
   const daemon = await manager.startDaemon({ width: 1280, height: 1024 })
-  // startDaemon() وقتی یک نمایشگر از قبل وجود داشته باشد نیز null برمی‌گرداند
+  // startDaemon() همچنین وقتی یک نمایشگر از قبل وجود دارد null برمی‌گرداند
   if (!daemon && manager.shouldRun()) {
       throw new Error('Xvfb could not be started')
   }
@@ -1139,26 +1244,26 @@ configی که یکی از چهار گزینهٔ تغییرنام‌یافته ر
 
 ## Emulation
 
-`browser.emulate()` ماژول emulation در WebDriver BiDi را برای browsing context سطح بالای فعلی به کار می‌گیرد. v9 یک preload script تزریق می‌کرد که `navigator.geolocation.getCurrentPosition`، `navigator.userAgent`، `window.matchMedia` و `navigator.onLine` را patch می‌کرد. آن اسکریپت‌ها حذف شده‌اند. `browser.emulate('clock', …)` همچنان تایمرهای جعلی را در صفحهٔ فعلی و در صفحاتی که پس از آن باز می‌شوند نصب می‌کند.
+`browser.emulate()` ماژول emulation در WebDriver BiDi را برای browsing context سطح بالای فعلی به کار می‌گیرد. v9 یک preload script تزریق می‌کرد که `navigator.geolocation.getCurrentPosition`، `navigator.userAgent`، `window.matchMedia` و `navigator.onLine` را patch می‌کرد. آن اسکریپت‌ها حذف شده‌اند. `browser.emulate('clock', …)` همچنان timerهای جعلی را در صفحهٔ فعلی و صفحاتی که پس از آن باز می‌شوند نصب می‌کند.
 
-برای محدوده‌های BiDi دیگر نیازی به بارگذاری مجدد نیست.
+برای دامنه‌های BiDi دیگر reload لازم نیست.
 
 ```diff
   await browser.emulate('onLine', false)
 - // فقط `navigator.onLine` تغییر می‌کرد؛ ترافیک همچنان جریان داشت
-+ // browsing context آفلاین است، شامل fetch، WebSocket و WebTransport
++ // browsing context آفلاین است، از جمله fetch، WebSocket و WebTransport
 ```
 
-- `onLine: false` تابع `emulation.setNetworkConditions` را با `{ type: 'offline' }` فراخوانی می‌کند. `true` و بازگرداندن محدوده آن را پاک می‌کنند. توان عملیاتی و تأخیر همچنان روی `browser.throttleNetwork()` باقی می‌مانند.
-- `colorScheme` ویژگی رسانه‌ای `prefers-color-scheme` را تنظیم می‌کند، بنابراین `@media (prefers-color-scheme)` در CSS از `matchMedia` پیروی می‌کند.
-- `userAgent` جایگزینی user-agent مرورگر است، نه یک property پچ‌شدهٔ `navigator.userAgent`.
-- `geolocation` از پشتهٔ geolocation مرورگر استفاده می‌کند. یک صفحه ممکن است همچنان به `browser.setPermissions({ name: 'geolocation' }, 'granted')` نیاز داشته باشد. `{ error: 'positionUnavailable' }` به‌جای مختصات، آن خطا را گزارش می‌کند.
-- `colorScheme` و `media` یک نگاشت ویژگی رسانه‌ای مشترک دارند. فراخوانی بعدی کل نگاشت را جایگزین می‌کند و بازگرداندن هر یک از محدوده‌ها آن را پاک می‌کند.
-- `device` مقادیر user agent، viewport، لمس، چیدمان متن موبایل و viewport meta را از توصیف‌گر دستگاه تنظیم می‌کند. `screen` یا `orientation` را تغییر نمی‌دهد.
+- `onLine: false` متد `emulation.setNetworkConditions` را با `{ type: 'offline' }` فراخوانی می‌کند. `true` و بازگرداندن دامنه آن را پاک می‌کنند. throughput و latency همچنان در `browser.throttleNetwork()` هستند.
+- `colorScheme`، media feature مربوط به `prefers-color-scheme` را تنظیم می‌کند، بنابراین `@media (prefers-color-scheme)` در CSS از `matchMedia` پیروی می‌کند.
+- `userAgent` بازنویسی user-agent مرورگر است، نه یک property وصله‌شدهٔ `navigator.userAgent`.
+- `geolocation` از پشتهٔ geolocation مرورگر استفاده می‌کند. یک صفحه ممکن است همچنان به `browser.setPermissions({ name: 'geolocation' }, 'granted')` نیاز داشته باشد. `{ error: 'positionUnavailable' }` به‌جای مختصات آن خطا را گزارش می‌دهد.
+- `colorScheme` و `media` یک نگاشت media-feature مشترک دارند. فراخوانی بعدی کل نگاشت را جایگزین می‌کند و بازگرداندن هر یک از دامنه‌ها آن را پاک می‌کند.
+- `device`، user agent، viewport، touch، چیدمان متن موبایل و viewport meta را از توصیف‌گر دستگاه تنظیم می‌کند. Chrome و Edge، viewport meta را دریافت نمی‌کنند، [Device](/docs/emulation#device) را ببینید. `screen` یا `orientation` را تغییر نمی‌دهد.
 
-محدوده‌های جدید عبارت‌اند از `media`، `locale`، `timezone`، `touch`، `orientation`، `screen`، `viewportMeta`، `textLayout`، `scripting`، `scrollbar` و `forcedColors`. مرورگری که یک دستور را پیاده‌سازی نکرده، فراخوانی را با خطای خودش (`unknown command` یا `unsupported operation`) رد می‌کند. WebdriverIO به یک preload script یا CDP بازنمی‌گردد. اگر `device` در میانهٔ کار رد شود، user agent، viewport، لمس، چیدمان متن و viewport meta قبلی بازگردانده می‌شوند.
+دامنه‌های جدید عبارت‌اند از `media`، `locale`، `timezone`، `touch`، `orientation`، `screen`، `viewportMeta`، `textLayout`، `scripting`، `scrollbar` و `forcedColors`. مرورگری که یک دستور را پیاده‌سازی نکرده، فراخوانی را با خطای خودش رد می‌کند (`unknown command` یا `unsupported operation`). WebdriverIO به preload script یا CDP بازنمی‌گردد. اگر `device` در میانهٔ کار رد شود، user agent، viewport، touch، چیدمان متن و viewport meta قبلی بازگردانده می‌شوند.
 
-`wdio session emulate` همان محدوده‌ها را می‌پذیرد. دیگر برای جایگزینی‌ای که بلافاصله اعمال می‌شود از شما نمی‌خواهد که صفحه را دوباره بارگذاری کنید. presetهای `emulate network` و `emulate cpu` تغییری نکرده‌اند و همچنان فقط مختص Chromium هستند. [Emulation](/docs/emulation) را ببینید.
+`wdio session emulate` همان دامنه‌ها را می‌پذیرد. دیگر برای بازنویسی‌ای که بلافاصله اعمال می‌شود به شما نمی‌گوید reload کنید. presetهای `emulate network` و `emulate cpu` تغییری نکرده‌اند و همچنان فقط مخصوص Chromium هستند. [Emulation](/docs/emulation) را ببینید.
 
 ## گام‌های بعدی
 

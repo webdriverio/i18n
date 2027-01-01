@@ -1,10 +1,10 @@
 ---
 id: selectors
 title: المحددات
-description: "اختر المحددات لتحديد موقع العناصر في صفحات الويب وتطبيقات الهاتف المحمول عند الأتمتة باستخدام خادم WebdriverIO MCP."
+description: "اختر المحددات لتحديد موقع العناصر في صفحات الويب وتطبيقات الجوال عند الأتمتة باستخدام خادم WebdriverIO MCP."
 ---
 
-يدعم خادم WebdriverIO MCP استراتيجيات محددات متعددة لتحديد موقع العناصر في صفحات الويب وتطبيقات الهاتف المحمول.
+يدعم خادم WebdriverIO MCP استراتيجيات محددات متعددة لتحديد موقع العناصر في صفحات الويب وتطبيقات الجوال.
 
 :::info
 
@@ -14,7 +14,7 @@ description: "اختر المحددات لتحديد موقع العناصر ف�
 
 ## محددات الويب
 
-لأتمتة المتصفح، يدعم خادم MCP جميع محددات WebdriverIO القياسية. ومن أكثرها استخدامًا:
+لأتمتة المتصفح، يدعم خادم MCP جميع محددات WebdriverIO القياسية. وتشمل الأكثر استخدامًا ما يلي:
 
 | المحدد | مثال                        | الوصف                  |
 | -------- | ------------------------------ | ---------------------------- |
@@ -26,9 +26,9 @@ description: "اختر المحددات لتحديد موقع العناصر ف�
 
 للاطلاع على أمثلة مفصلة وأفضل الممارسات، راجع توثيق [المحددات](/docs/selectors).
 
-## محددات الهاتف المحمول
+## محددات الجوال
 
-تعمل محددات الهاتف المحمول مع منصتي iOS وAndroid من خلال Appium.
+تعمل محددات الجوال مع منصتي iOS وAndroid من خلال Appium.
 
 ### Accessibility ID (موصى به)
 
@@ -48,7 +48,7 @@ description: "اختر المحددات لتحديد موقع العناصر ف�
 فضّل دائمًا معرّفات إمكانية الوصول عند توفرها. فهي توفر:
 - التوافق عبر المنصات (iOS + Android)
 - الاستقرار عبر تغييرات واجهة المستخدم
-- قابلية أفضل لصيانة الاختبارات
+- سهولة أفضل في صيانة الاختبارات
 - تحسين إمكانية الوصول في تطبيقك
 :::
 
@@ -115,7 +115,7 @@ id=login_button
 
 #### Predicate String
 
-سلاسل Predicate في iOS سريعة وقوية لأتمتة iOS.
+تُعد سلاسل Predicate في iOS سريعة وقوية لأتمتة iOS.
 
 ```text
 # حسب التسمية
@@ -206,7 +206,7 @@ id=login_button
 ### 1. Accessibility ID (الأفضل)
 
 ```text
-# يعمل على كلتا المنصتين
+# يعمل على كلا المنصتين
 ~loginButton
 ```
 
@@ -226,7 +226,7 @@ android=new UiSelector().text("Login")
 
 ### 3. XPath (الملاذ الأخير)
 
-يعمل XPath على كلتا المنصتين ولكن بأنواع عناصر مختلفة:
+يعمل XPath على كلا المنصتين ولكن بأنواع عناصر مختلفة:
 
 **Android:**
 ```text
@@ -250,7 +250,7 @@ android=new UiSelector().text("Login")
 | `android.widget.ImageView`    | صورة            |
 | `android.widget.ImageButton`  | زر صورة     |
 | `android.widget.CheckBox`     | مربع اختيار         |
-| `android.widget.RadioButton`  | زر اختيار     |
+| `android.widget.RadioButton`  | زر راديو     |
 | `android.widget.Switch`       | مفتاح تبديل    |
 | `android.widget.Spinner`      | قائمة منسدلة         |
 | `android.widget.ListView`     | عرض قائمة        |
@@ -289,7 +289,7 @@ android=new UiSelector().text("Login")
 - **تجنب تعبيرات XPath الطويلة** - فهي بطيئة وهشة
 - **لا تعتمد على الفهارس** في القوائم الديناميكية
 - **تجنب المحددات المعتمدة على النص** في التطبيقات المترجمة
-- **لا تستخدم XPath المطلق** (البادئ من الجذر)
+- **لا تستخدم XPath المطلق** (الذي يبدأ من الجذر)
 
 ### أمثلة على المحددات الجيدة مقابل السيئة
 
@@ -322,16 +322,16 @@ android=new UiSelector().text("Submit")
 3. انقر بزر الماوس الأيمن على عنصر ← Copy ← Copy selector
 4. اختبر المحددات في Console: `document.querySelector('your-selector')`
 
-### الهاتف المحمول (Appium Inspector)
+### الجوال (Appium Inspector)
 
 1. شغّل Appium Inspector
-2. اتصل بجلستك قيد التشغيل
+2. اتصل بجلستك الجارية
 3. انقر على العناصر لرؤية جميع السمات المتاحة
 4. استخدم ميزة "Search for element" لاختبار المحددات
 
 ### استخدام `get_elements`
 
-تُرجع أداة `get_elements` في خادم MCP استراتيجيات محددات متعددة لكل عنصر:
+في جلسات iOS وAndroid وElectron، تُرجع أداة `get_elements` استراتيجيات محددات متعددة لكل عنصر:
 
 ```text
 Ask: "Get all visible elements on the screen"
@@ -344,35 +344,39 @@ Ask: "Get all visible elements on the screen"
 لمزيد من التحكم في اكتشاف العناصر:
 
 ```text
-# الحصول على الصور والعناصر المرئية فقط
-Get visible elements with elementType "visual"
-
 # الحصول على العناصر مع إحداثياتها لتصحيح أخطاء التخطيط
 Get visible elements with includeBounds enabled
 
-# الحصول على العناصر العشرين التالية (ترقيم الصفحات)
+# الحصول على الـ 20 عنصرًا التالية (ترقيم الصفحات)
 Get visible elements with limit 20 and offset 20
 
 # تضمين حاويات التخطيط لتصحيح الأخطاء
 Get visible elements with includeContainers enabled
 ```
 
-تُرجع الأداة استجابة مقسّمة إلى صفحات:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
-```
+تكون الاستجابة مقسّمة إلى صفحات: كائن يحتوي على الحقول `total` و`showing` و`hasMore` و`elements`، ومُرمَّز بصيغة TOON بدلاً من JSON.
 
-### استخدام `get_accessibility` (المتصفح فقط)
+### استخدام `snapshot` (المتصفح)
 
-لأتمتة المتصفح، توفر أداة `get_accessibility` معلومات دلالية حول عناصر الصفحة:
+في المتصفحات، لا تكون أداة `get_elements` مدرجة، لذا استخدم `snapshot`. فهي تُرجع الصفحة على هيئة شجرة إمكانية وصول مع مراجع (refs)، مثل `button "Save" [ref=e3]`. مرّر مرجعًا إلى `click_element` أو `set_value` أو `select_option`، أو عدة مراجع إلى `perform_actions`.
 
 ```text
-# الحصول على جميع عُقد إمكانية الوصول المسماة
+# العناصر التفاعلية (الافتراضي)
+Take a snapshot
+
+# فقط أجزاء الصفحة التي تحتوي على "Save"
+Take a snapshot with find "Save"
+
+# تضمين النص بالإضافة إلى العناصر التفاعلية
+Take a snapshot with full enabled
+```
+
+### استخدام `get_accessibility_tree` (جلسات Electron)
+
+تكون أداة `get_accessibility_tree` مدرجة فقط لجلسات Electron. وهي تُصفّي حسب دور ARIA وتقسّم النتائج إلى صفحات:
+
+```text
+# الحصول على جميع عُقد إمكانية الوصول المسمّاة
 Get accessibility tree
 
 # التصفية لتشمل الأزرار والروابط فقط
@@ -381,5 +385,3 @@ Get accessibility tree filtered to button and link roles
 # الحصول على الصفحة التالية من النتائج
 Get accessibility tree with limit 50 and offset 50
 ```
-
-يكون هذا مفيدًا عندما لا تُرجع `get_elements` العناصر المتوقعة، إذ إنها تستعلم من واجهة برمجة إمكانية الوصول الأصلية في المتصفح.

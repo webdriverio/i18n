@@ -1,25 +1,25 @@
 ---
 id: capabilities
 title: القدرات
-description: "عرّف القدرات لاختيار بيئة المتصفح أو الهاتف المحمول التي تعمل فيها اختباراتك، بما في ذلك قدرات المزودين المخصصة وحالات الاستخدام الخاصة."
+description: "حدّد القدرات لاختيار بيئة المتصفح أو الجهاز المحمول التي تعمل فيها اختباراتك، بما في ذلك القدرات المخصصة الخاصة بالمزوّدين وحالات الاستخدام الخاصة."
 ---
 
-القدرة (capability) هي تعريف لواجهة بعيدة. تساعد WebdriverIO على فهم المتصفح أو بيئة الهاتف المحمول التي تريد تشغيل اختباراتك فيها. تكون القدرات أقل أهمية عند تطوير الاختبارات محليًا لأنك تشغلها على واجهة بعيدة واحدة في معظم الأوقات، لكنها تصبح أكثر أهمية عند تشغيل مجموعة كبيرة من اختبارات التكامل في CI/CD.
+القدرة (capability) هي تعريف لواجهة بعيدة. تساعد WebdriverIO على فهم المتصفح أو بيئة الجهاز المحمول التي ترغب في تشغيل اختباراتك عليها. تكون القدرات أقل أهمية عند تطوير الاختبارات محليًا لأنك تشغلها على واجهة بعيدة واحدة في معظم الأوقات، لكنها تصبح أكثر أهمية عند تشغيل مجموعة كبيرة من اختبارات التكامل في CI/CD.
 
 :::info
 
-تنسيق كائن القدرة محدد بدقة في [مواصفات WebDriver](https://w3c.github.io/webdriver/#capabilities). سيفشل مشغل اختبارات WebdriverIO مبكرًا إذا كانت القدرات التي يحددها المستخدم لا تلتزم بتلك المواصفات.
+تنسيق كائن القدرة محدد بشكل جيد في [مواصفات WebDriver](https://w3c.github.io/webdriver/#capabilities). سيفشل مشغل الاختبارات في WebdriverIO مبكرًا إذا كانت القدرات التي يحددها المستخدم لا تلتزم بتلك المواصفات.
 
 :::
 
 ## القدرات المخصصة
 
-بينما عدد القدرات الثابتة المحددة قليل جدًا، يمكن للجميع توفير وقبول قدرات مخصصة خاصة بمشغل الأتمتة أو الواجهة البعيدة:
+بينما يكون عدد القدرات المحددة الثابتة منخفضًا جدًا، يمكن لأي شخص توفير وقبول قدرات مخصصة خاصة بمشغل الأتمتة أو الواجهة البعيدة:
 
-### امتدادات القدرات الخاصة بالمتصفحات
+### امتدادات القدرات الخاصة بالمتصفح
 
-- `goog:chromeOptions`: امتدادات [Chromedriver](https://chromedriver.chromium.org/capabilities)، قابلة للتطبيق فقط عند الاختبار في Chrome
-- `moz:firefoxOptions`: امتدادات [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)، قابلة للتطبيق فقط عند الاختبار في Firefox
+- `goog:chromeOptions`: امتدادات [Chromedriver](https://chromedriver.chromium.org/capabilities)، قابلة للتطبيق فقط للاختبار في Chrome
+- `moz:firefoxOptions`: امتدادات [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)، قابلة للتطبيق فقط للاختبار في Firefox
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) لتحديد البيئة عند استخدام EdgeDriver لاختبار Chromium Edge
 
 ### امتدادات القدرات الخاصة بمزودي الخدمات السحابية
@@ -27,7 +27,7 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
 - `tb:options`: [TestingBot](https://testingbot.com/support/other/test-options)
-- `LT:Options`: [LambdaTest](https://www.lambdatest.com/support/docs/webdriverio-with-selenium-running-webdriverio-automation-scripts-on-lambdatest-selenium-grid/)
+- `LT:Options`: [TestMu AI (المعروفة سابقًا باسم LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - والعديد غيرها...
 
 ### امتدادات القدرات الخاصة بمحركات الأتمتة
@@ -38,29 +38,29 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 
 ### قدرات WebdriverIO لإدارة خيارات مشغل المتصفح
 
-تتولى WebdriverIO تثبيت وتشغيل مشغل المتصفح نيابةً عنك. تستخدم WebdriverIO قدرة مخصصة تتيح لك تمرير معلمات إلى المشغل.
+تتولى WebdriverIO تثبيت مشغل المتصفح وتشغيله نيابةً عنك. تستخدم WebdriverIO قدرة مخصصة تتيح لك تمرير معلمات إلى المشغل.
 
 #### `wdio:chromedriverOptions`
 
-خيارات محددة تُمرَّر إلى Chromedriver عند تشغيله.
+خيارات محددة يتم تمريرها إلى Chromedriver عند بدء تشغيله.
 
 #### `wdio:geckodriverOptions`
 
-خيارات محددة تُمرَّر إلى Geckodriver عند تشغيله.
+خيارات محددة يتم تمريرها إلى Geckodriver عند بدء تشغيله. على سبيل المثال، `profileRoot` هو المجلد الذي ينشئ فيه Geckodriver ملف تعريف Firefox المؤقت. على نظام Windows في GitHub Actions، تضبطه WebdriverIO على `RUNNER_TEMP`؛ راجع [Firefox على مشغلات Windows](githubactions#firefox-on-windows-runners).
 
 #### `wdio:edgedriverOptions`
 
-خيارات محددة تُمرَّر إلى Edgedriver عند تشغيله.
+خيارات محددة يتم تمريرها إلى Edgedriver عند بدء تشغيله.
 
 #### `wdio:safaridriverOptions`
 
-خيارات محددة تُمرَّر إلى Safari عند تشغيله.
+خيارات محددة يتم تمريرها إلى Safari عند بدء تشغيله.
 
 #### `wdio:maxInstances`
 
 <Option type="number">
 
-الحد الأقصى لإجمالي العمال (workers) العاملين بالتوازي للمتصفح/القدرة المحددة. له الأولوية على [maxInstances](configuration/#maxinstances) و[maxInstancesPerCapability](configuration/#maxinstancespercapability).
+الحد الأقصى لإجمالي العمال المتوازيين قيد التشغيل للمتصفح/القدرة المحددة. له الأسبقية على [maxInstances](configuration/#maxinstances) و[maxInstancesPerCapability](configuration/#maxinstancespercapability).
 
 </Option>
 
@@ -68,7 +68,7 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 
 <Option type="(String | String[])[]">
 
-حدد ملفات المواصفات (specs) لتنفيذ الاختبارات لذلك المتصفح/القدرة. مماثل لـ[خيار الإعداد `specs` العادي](configuration#specs)، لكنه خاص بالمتصفح/القدرة. له الأولوية على `specs`.
+تحديد ملفات المواصفات (specs) لتنفيذ الاختبار لذلك المتصفح/القدرة. مماثل لـ [خيار الإعداد `specs` العادي](configuration#specs)، لكنه خاص بالمتصفح/القدرة. له الأسبقية على `specs`.
 
 </Option>
 
@@ -76,7 +76,7 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 
 <Option type="String[]">
 
-استبعد ملفات المواصفات من تنفيذ الاختبارات لذلك المتصفح/القدرة. مماثل لـ[خيار الإعداد `exclude` العادي](configuration#exclude)، لكنه خاص بالمتصفح/القدرة. يتم الاستبعاد بعد تطبيق خيار الإعداد `exclude` العام.
+استبعاد ملفات المواصفات من تنفيذ الاختبار لذلك المتصفح/القدرة. مماثل لـ [خيار الإعداد `exclude` العادي](configuration#exclude)، لكنه خاص بالمتصفح/القدرة. يتم الاستبعاد بعد تطبيق خيار الإعداد العام `exclude`.
 
 </Option>
 
@@ -84,7 +84,9 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 
 <Option type="boolean">
 
-افتراضيًا، تحاول WebdriverIO إنشاء جلسة WebDriver Bidi. إذا كنت لا تفضل ذلك، يمكنك تعيين هذه العلامة لتعطيل هذا السلوك.
+بشكل افتراضي، تحاول WebdriverIO إنشاء جلسة WebDriver Bidi. إذا كنت لا تفضل ذلك، يمكنك ضبط هذه العلامة لتعطيل هذا السلوك.
+
+بالنسبة لـ Chrome على Android عبر Appium (مشغل UiAutomator2)، تضبط WebdriverIO أيضًا `appium:chromedriverForwardBiDi: true`، بحيث يقوم Appium بتمرير WebDriver Bidi إلى Chromedriver. يتطلب ذلك Appium 3.9.0 أو أحدث وUiAutomator2 8.7.3 أو أحدث. عندما يتعذر على خادم WebDriver Bidi لجلسة متصفح Appium تشغيل أوامر المتصفح (على سبيل المثال مع الإصدارات الأقدم)، تواصل WebdriverIO الجلسة باستخدام WebDriver Classic وتسجل تحذيرًا.
 
 </Option>
 
@@ -92,7 +94,7 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 
 <Option type="boolean" default="false">
 
-في جلسة WebDriver BiDi، يشغّل أوامر العناصر وأوامر المتصفح مثل `getTitle` و`getUrl` و`refresh` و`takeScreenshot` عبر WebDriver BiDi بدلًا من WebDriver Classic. مطلوب لـ[الاختبارات المتوازية في ملف مواصفات واحد](./ParallelTests.md). تجريبي: يغيّر سلوك بعض الأوامر في كل اختبار، على سبيل المثال `addValue` و`clearValue` تُطلقان أحداث DOM اصطناعية و`click` يُرسَل عبر Actions API. راجع [تغييرات سلوك أوامر عناصر BiDi](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands).
+في جلسة WebDriver BiDi، يشغّل أوامر العناصر وأوامر المتصفح مثل `getTitle` و`getUrl` و`refresh` و`takeScreenshot` عبر WebDriver BiDi بدلًا من WebDriver Classic. مطلوب لـ [الاختبارات المتوازية في ملف مواصفات](./ParallelTests.md). تجريبي: يغيّر سلوك بعض الأوامر في كل اختبار، على سبيل المثال، يرسل `addValue` و`clearValue` أحداث DOM اصطناعية ويُرسَل `click` عبر Actions API. راجع [تغييرات سلوك أوامر العناصر في BiDi](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands).
 
 ```ts
 {
@@ -101,19 +103,21 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 }
 ```
 
+يصبح Chrome وEdge من الإصدار 137 إلى 156 أبطأ بعد كل رسالة BiDi كبيرة، مثل لقطة الشاشة ([crbug.com/577213792](https://issues.chromium.org/issues/577213792)). استخدم Chrome 157 أو Edge 158 وما بعدهما.
+
 </Option>
 
 #### `wdio:electronVersion`
 
 <Option type="string">
 
-ينزّل Chromedriver المرفق مع إصدار Electron هذا بدلًا من الإصدار القادم من Chrome for Testing، لاختبار تطبيق Electron المعيّن كـ `goog:chromeOptions.binary`. إذا تم تعيين `browserVersion` أيضًا، تستخدم WebdriverIO مشغل Chromedriver الخاص بذلك الإصدار بدلًا من ذلك عندما يتعذر تنزيل إصدار Electron أو عند تعيين `CHROMEDRIVER_CDNURL`. تأتي الإصدارات الليلية من [electron/nightlies](https://github.com/electron/nightlies/releases). تقوم خدمة Electron بتعيينه نيابةً عنك بناءً على إصدار Electron الخاص بالتطبيق.
+ينزّل Chromedriver المضمّن مع إصدار Electron هذا بدلًا من الإصدار الموجود في Chrome for Testing، لاختبار تطبيق Electron المعيّن كـ `goog:chromeOptions.binary`. إذا تم ضبط `browserVersion` أيضًا، تستخدم WebdriverIO بدلًا من ذلك Chromedriver الخاص بذلك الإصدار عندما يتعذر تنزيل إصدار Electron أو عند ضبط `CHROMEDRIVER_CDNURL`. تأتي الإصدارات الليلية من [electron/nightlies](https://github.com/electron/nightlies/releases). تضبطه خدمة Electron نيابةً عنك بناءً على إصدار Electron الخاص بالتطبيق.
 
 ```ts
 {
     browserName: 'chrome',
     'wdio:electronVersion': '33.2.1',
-    // جلسة BiDi تستبدل نافذة التطبيق بـ `data:,`
+    // a BiDi session replaces the app's window with `data:,`
     'wdio:enforceWebDriverClassic': true,
     'goog:chromeOptions': {
         binary: './out/my-app-darwin-arm64/my-app.app/Contents/MacOS/my-app'
@@ -123,15 +127,35 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 
 </Option>
 
+#### استخدام Chromium الخاص بـ Playwright
+
+مع تثبيت `playwright-core` وتنزيل متصفحه (`npx playwright-core install chromium`)، وجّه ملف Chrome التنفيذي إلى Chromium الذي ثبّته Playwright:
+
+```ts
+import { chromium } from 'playwright-core'
+
+export const config: WebdriverIO.Config = {
+    // ...
+    capabilities: [{
+        browserName: 'chrome',
+        'goog:chromeOptions': { binary: chromium.executablePath() }
+    }]
+}
+```
+
+ينطبق هذا فقط عندما تبدأ WebdriverIO تشغيل مشغل المتصفح محليًا.
+
+على Windows، لا تستطيع WebdriverIO قراءة إصدار هذا الملف التنفيذي، لذا تختار Chromedriver الخاص بمتصفح Chrome المثبت لديك إن وُجد، وإلا فأحدث إصدار مستقر. اضبط `browserVersion` على الإصدار الذي يطبعه الأمر `npx playwright-core install --dry-run chromium`، مثل `browserVersion: '160.0.8195.19'`، للحصول على Chromedriver المطابق.
+
 #### خيارات المشغل الشائعة
 
-بينما تقدم جميع المشغلات معلمات مختلفة للإعداد، هناك بعض المعلمات الشائعة التي تفهمها WebdriverIO وتستخدمها لإعداد المشغل أو المتصفح:
+بينما تقدم جميع المشغلات معلمات مختلفة للإعداد، هناك بعض المعلمات الشائعة التي تفهمها WebdriverIO وتستخدمها لإعداد المشغل أو المتصفح الخاص بك:
 
 ##### `cacheDir`
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
-المسار إلى جذر دليل التخزين المؤقت. يُستخدم هذا الدليل لتخزين جميع المشغلات التي يتم تنزيلها عند محاولة بدء جلسة.
+المسار إلى جذر مجلد ذاكرة التخزين المؤقت. يُستخدم هذا المجلد لتخزين جميع المشغلات التي يتم تنزيلها عند محاولة بدء جلسة.
 
 </Option>
 
@@ -139,46 +163,46 @@ description: "عرّف القدرات لاختيار بيئة المتصفح أ�
 
 <Option type="string">
 
-المسار إلى ملف تنفيذي مخصص للمشغل. إذا تم تعيينه، فلن تحاول WebdriverIO تنزيل مشغل بل ستستخدم المشغل الموجود في هذا المسار. تأكد من أن المشغل متوافق مع المتصفح الذي تستخدمه.
+المسار إلى ملف تنفيذي مخصص للمشغل. إذا تم ضبطه، فلن تحاول WebdriverIO تنزيل مشغل بل ستستخدم المشغل الموجود في هذا المسار. تأكد من توافق المشغل مع المتصفح الذي تستخدمه.
 
 يمكنك توفير هذا المسار عبر متغيرات البيئة `CHROMEDRIVER_PATH` أو `GECKODRIVER_PATH` أو `EDGEDRIVER_PATH`.
 
 </Option>
 :::caution
 
-إذا تم تعيين `binary` للمشغل، فلن تحاول WebdriverIO تنزيل مشغل بل ستستخدم المشغل الموجود في هذا المسار. تأكد من أن المشغل متوافق مع المتصفح الذي تستخدمه.
+إذا تم ضبط `binary` الخاص بالمشغل، فلن تحاول WebdriverIO تنزيل مشغل بل ستستخدم المشغل الموجود في هذا المسار. تأكد من توافق المشغل مع المتصفح الذي تستخدمه.
 
 :::
 
 #### مضيف مخصص لتنزيل المشغل
 
-إذا تعذر الوصول إلى شبكات CDN العامة للمشغلات من بيئتك، على سبيل المثال لأنك تشغّل اختباراتك خلف وكيل (proxy) خاص بالشركة أو تنسخ المشغلات في سجل عناصر (artifact registry) داخلي، يمكنك توجيه التنزيل إلى مضيف مخصص باستخدام متغيرات البيئة التالية:
+إذا تعذّر الوصول إلى شبكات CDN العامة للمشغلات من بيئتك، على سبيل المثال لأنك تشغّل اختباراتك خلف وكيل (proxy) خاص بالشركة أو تنسخ المشغلات في سجل داخلي للحزم، يمكنك توجيه التنزيل إلى مضيف مخصص باستخدام متغيرات البيئة التالية:
 
 - Chrome: `CHROMEDRIVER_CDNURL`، القيمة الافتراضية `https://storage.googleapis.com/chrome-for-testing-public`
 - Microsoft Edge: `EDGEDRIVER_CDNURL`، القيمة الافتراضية `https://msedgedriver.microsoft.com`
 
-يُتوقع أن يقدّم الخادم البديل (mirror) أرشيفات المشغل تحت نفس المسارات الموجودة في CDN الأصلي، على سبيل المثال لـ Chrome:
+يُتوقع أن يقدّم النسخة المرآة (mirror) أرشيفات المشغل تحت نفس المسارات الموجودة في شبكة CDN الأصلية، على سبيل المثال بالنسبة لـ Chrome:
 
 ```sh
 CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio run wdio.conf.js
 ```
 
-والذي يحلّ المشغل إلى `https://artifactory.company.com/chrome-for-testing/<buildId>/<platform>/chromedriver-<platform>.zip`، حيث `<platform>` هو أحد `linux64` أو `linux-arm64` أو `mac-x64` أو `mac-arm64` أو `win32` أو `win64`، على سبيل المثال `.../140.0.7339.207/mac-arm64/chromedriver-mac-arm64.zip`.
+والذي يحلّ المشغل إلى `https://artifactory.company.com/chrome-for-testing/<buildId>/<platform>/chromedriver-<platform>.zip`، حيث `<platform>` هي إحدى القيم `linux64` أو `linux-arm64` أو `mac-x64` أو `mac-arm64` أو `win32` أو `win64`، مثل `.../140.0.7339.207/mac-arm64/chromedriver-mac-arm64.zip`.
 
-:::info البيئات غير المتصلة بالكامل
+:::info البيئات غير المتصلة بالإنترنت بالكامل
 
 تعيد هذه المتغيرات توجيه تنزيل المشغل فقط. لمنع WebdriverIO من الوصول إلى الإنترنت العام نهائيًا، يجب استيفاء أربعة شروط إضافية:
 
-- **يجب أن يكون المتصفح متاحًا محليًا.** إذا لم تتمكن WebdriverIO من العثور على Chrome أو Firefox مثبت، فإنها تنزّل المتصفح أيضًا، وهذا التنزيل لا يلتزم بهذه المتغيرات. إما أن تثبّت المتصفح على الجهاز أو توجّه WebdriverIO إليه عبر `goog:chromeOptions.binary` / `moz:firefoxOptions.binary`.
-- **استخدم رقم إصدار كاملًا.** إذا تم حذف `browserVersion`، تقرأ WebdriverIO الإصدار الدقيق من المتصفح المحلي ولا حاجة للبحث عن الإصدار. إذا قمت بتعيينه، فاستخدم الإصدار الكامل المكوّن من أربعة أجزاء، على سبيل المثال `140.0.7339.207`. تتطلب قناة الإصدار (`stable`) أو المرحلة الرئيسية (`140`) أو الإصدار الجزئي (`140.0.7339`) البحث عن الإصدار عبر نقطة نهاية عامة لـ Google لا يمكن إعادة توجيهها.
-- **يجب أن يأتي Chromedriver من Chrome for Testing.** بالنسبة لإصدارات Chrome الأقدم من `153.0.8001.0` على Linux ARM64، ومع `wdio:electronVersion` دون `browserVersion`، يتم تنزيل Chromedriver من إصدارات Electron على GitHub، والتي لا تعيد هذه المتغيرات توجيهها.
-- **تأكد من أن الخادم البديل يحتوي فعلًا على الإصدار الذي تحتاجه.** إذا تعذر جلب المشغل من مضيفك — لأن الإصدار غير منسوخ، أو بالقدر نفسه لأن عنوان URL خاطئ أو تم رفض بيانات الاعتماد — تسجّل WebdriverIO تحذيرًا ثم تبحث عن أقرب إصدار معروف بأنه جيد، والذي يستعلم مرة أخرى من نقطة النهاية العامة. تحقق من التحذير لمعرفة المضيف الذي جرّبته إذا وصل التشغيل إلى الإنترنت بشكل غير متوقع أو اختار إصدارًا لم تطلبه.
+- **يجب أن يكون المتصفح متاحًا محليًا.** إذا لم تجد WebdriverIO متصفح Chrome أو Firefox مثبتًا، فإنها تنزّل المتصفح أيضًا، ولا يلتزم هذا التنزيل بهذه المتغيرات. إما أن تثبّت المتصفح على الجهاز أو توجّه WebdriverIO إليه عبر `goog:chromeOptions.binary` / `moz:firefoxOptions.binary`.
+- **استخدم رقم إصدار كاملًا.** إذا تم حذف `browserVersion`، تقرأ WebdriverIO الإصدار الدقيق من المتصفح المحلي ولا حاجة للبحث عن الإصدار. إذا قمت بضبطه، فاستخدم الإصدار الكامل المكوّن من أربعة أجزاء، مثل `140.0.7339.207`. تتطلب قناة الإصدار (`stable`) أو الإصدار الرئيسي (`140`) أو الإصدار الجزئي (`140.0.7339`) البحث عن الإصدار عبر نقطة نهاية عامة تابعة لـ Google لا يمكن إعادة توجيهها.
+- **يجب أن يأتي Chromedriver من Chrome for Testing.** بالنسبة لإصدارات Chrome الأقدم من `153.0.8001.0` على Linux ARM64، وعند استخدام `wdio:electronVersion` دون `browserVersion`، يتم تنزيل Chromedriver من إصدارات Electron على GitHub، والتي لا تعيد هذه المتغيرات توجيهها.
+- **تأكد من أن النسخة المرآة تحتوي فعلًا على الإصدار الذي تحتاجه.** إذا تعذّر جلب المشغل من مضيفك — لأن الإصدار غير منسوخ، أو بالقدر نفسه لأن الرابط خاطئ أو تم رفض بيانات الاعتماد — تسجل WebdriverIO تحذيرًا ثم تبحث عن أقرب إصدار معروف بأنه سليم، وهو ما يستعلم مجددًا من نقطة النهاية العامة. تحقق من التحذير لمعرفة المضيف الذي جرت المحاولة معه إذا وصل التشغيل إلى الإنترنت بشكل غير متوقع أو اختار إصدارًا لم تطلبه.
 
 :::
 
-#### خيارات المشغل الخاصة بالمتصفحات
+#### خيارات المشغل الخاصة بالمتصفح
 
-لتمرير الخيارات إلى المشغل يمكنك استخدام القدرات المخصصة التالية:
+لتمرير الخيارات إلى المشغل، يمكنك استخدام القدرات المخصصة التالية:
 
 - Chrome أو Chromium: `wdio:chromedriverOptions`
 - Firefox: `wdio:geckodriverOptions`
@@ -210,7 +234,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string">
 
-بادئة مسار URL الأساسي للأوامر، على سبيل المثال `wd/url`.
+بادئة مسار URL الأساسي للأوامر، مثل `wd/url`.
 
 مثال: `/`
 
@@ -220,7 +244,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string">
 
-كتابة سجل الخادم إلى ملف بدلًا من stderr، ويرفع مستوى السجل إلى `INFO`
+كتابة سجل الخادم في ملف بدلًا من stderr، ويرفع مستوى السجل إلى `INFO`
 
 </Option>
 
@@ -228,7 +252,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string">
 
-تعيين مستوى السجل. الخيارات الممكنة `ALL` و`DEBUG` و`INFO` و`WARNING` و`SEVERE` و`OFF`.
+ضبط مستوى السجل. الخيارات الممكنة `ALL` و`DEBUG` و`INFO` و`WARNING` و`SEVERE` و`OFF`.
 
 </Option>
 
@@ -284,7 +308,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string">
 
-مسار bidi mapper مخصص.
+مسار مخصص لـ bidi mapper.
 
 </Option>
 
@@ -292,7 +316,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string[]" default="['']">
 
-قائمة سماح مفصولة بفواصل لعناوين IP البعيدة المسموح لها بالاتصال بـ EdgeDriver.
+قائمة مسموح بها مفصولة بفواصل لعناوين IP البعيدة المسموح لها بالاتصال بـ EdgeDriver.
 
 </Option>
 
@@ -300,7 +324,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string[]" default="['*']">
 
-قائمة سماح مفصولة بفواصل لأصول الطلبات المسموح لها بالاتصال بـ EdgeDriver. استخدام `*` للسماح بأي أصل مضيف أمر خطير!
+قائمة مسموح بها مفصولة بفواصل لمصادر الطلبات المسموح لها بالاتصال بـ EdgeDriver. استخدام `*` للسماح بأي مصدر مضيف أمر خطير!
 
 </Option>
 
@@ -308,23 +332,23 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
-خيارات تُمرَّر إلى عملية المشغل.
+خيارات يتم تمريرها إلى عملية المشغل.
 
 </Option>
 </TabItem>
 <TabItem value="firefox">
 
-اطّلع على جميع خيارات Geckodriver في [حزمة المشغل](https://github.com/webdriverio-community/node-geckodriver#options) الرسمية.
+اطلع على جميع خيارات Geckodriver في [حزمة المشغل](https://github.com/webdriverio-community/node-geckodriver#options) الرسمية.
 
 </TabItem>
 <TabItem value="msedge">
 
-اطّلع على جميع خيارات Edgedriver في [حزمة المشغل](https://github.com/webdriverio-community/node-edgedriver#options) الرسمية.
+اطلع على جميع خيارات Edgedriver في [حزمة المشغل](https://github.com/webdriverio-community/node-edgedriver#options) الرسمية.
 
 </TabItem>
 <TabItem value="safari">
 
-اطّلع على جميع خيارات Safaridriver في [حزمة المشغل](https://github.com/webdriverio-community/node-safaridriver#options) الرسمية.
+اطلع على جميع خيارات Safaridriver في [حزمة المشغل](https://github.com/webdriverio-community/node-safaridriver#options) الرسمية.
 
 </TabItem>
 </Tabs>
@@ -335,7 +359,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 ### تشغيل المتصفح بدون واجهة (Headless)
 
-تشغيل متصفح بدون واجهة يعني تشغيل نسخة من المتصفح بدون نافذة أو واجهة مستخدم. يُستخدم هذا غالبًا في بيئات CI/CD حيث لا توجد شاشة عرض. لتشغيل متصفح في وضع headless، طبّق القدرات التالية:
+يعني تشغيل متصفح بدون واجهة تشغيل نسخة من المتصفح دون نافذة أو واجهة مستخدم. يُستخدم هذا غالبًا في بيئات CI/CD حيث لا توجد شاشة عرض. لتشغيل متصفح في الوضع بدون واجهة، طبّق القدرات التالية:
 
 <Tabs
   defaultValue="chrome"
@@ -380,14 +404,14 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 <TabItem value="safari">
 
-يبدو أن Safari [لا يدعم](https://discussions.apple.com/thread/251837694) التشغيل في وضع headless.
+يبدو أن Safari [لا يدعم](https://discussions.apple.com/thread/251837694) التشغيل في الوضع بدون واجهة.
 
 </TabItem>
 </Tabs>
 
 ### أتمتة قنوات المتصفح المختلفة
 
-إذا كنت ترغب في اختبار إصدار متصفح لم يُطلق بعد كإصدار مستقر، على سبيل المثال Chrome Canary، يمكنك فعل ذلك عن طريق تعيين القدرات والإشارة إلى المتصفح الذي تريد تشغيله، على سبيل المثال:
+إذا كنت ترغب في اختبار إصدار متصفح لم يُطلق بعد كإصدار مستقر، مثل Chrome Canary، يمكنك القيام بذلك عن طريق ضبط القدرات والإشارة إلى المتصفح الذي ترغب في تشغيله، على سبيل المثال:
 
 <Tabs
   defaultValue="chrome"
@@ -400,7 +424,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-عند الاختبار على Chrome، ستنزّل WebdriverIO تلقائيًا إصدار المتصفح والمشغل المطلوبين نيابةً عنك بناءً على `browserVersion` المحدد، على سبيل المثال:
+عند الاختبار على Chrome، ستقوم WebdriverIO تلقائيًا بتنزيل إصدار المتصفح والمشغل المطلوبين بناءً على `browserVersion` المحدد، على سبيل المثال:
 
 ```ts
 {
@@ -434,7 +458,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 <TabItem value="firefox">
 
-عند الاختبار على Firefox، ستنزّل WebdriverIO تلقائيًا إصدار المتصفح والمشغل المطلوبين نيابةً عنك بناءً على `browserVersion` المحدد، على سبيل المثال:
+عند الاختبار على Firefox، ستقوم WebdriverIO تلقائيًا بتنزيل إصدار المتصفح والمشغل المطلوبين بناءً على `browserVersion` المحدد، على سبيل المثال:
 
 ```ts
 {
@@ -479,7 +503,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }
 ```
 
-ستنزّل WebdriverIO تلقائيًا إصدار المشغل المطلوب نيابةً عنك بناءً على `browserVersion` المحدد، على سبيل المثال:
+ستقوم WebdriverIO تلقائيًا بتنزيل إصدار المشغل المطلوب بناءً على `browserVersion` المحدد، على سبيل المثال:
 
 ```ts
 {
@@ -515,7 +539,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 ## توسيع القدرات المخصصة
 
-إذا كنت ترغب في تعريف مجموعتك الخاصة من القدرات، على سبيل المثال لتخزين بيانات عشوائية لاستخدامها داخل الاختبارات لتلك القدرة المحددة، يمكنك فعل ذلك عن طريق التعيين مثلًا:
+إذا كنت ترغب في تحديد مجموعتك الخاصة من القدرات، على سبيل المثال لتخزين بيانات عشوائية لاستخدامها داخل الاختبارات لتلك القدرة المحددة، يمكنك القيام بذلك على سبيل المثال عن طريق ضبط:
 
 ```js title=wdio.conf.ts
 export const config = {
@@ -529,13 +553,13 @@ export const config = {
 }
 ```
 
-يُنصح باتباع [بروتوكول W3C](https://w3c.github.io/webdriver/#dfn-extension-capability) فيما يتعلق بتسمية القدرات، والذي يتطلب حرف `:` (النقطتين)، للدلالة على مساحة أسماء خاصة بالتنفيذ. داخل اختباراتك يمكنك الوصول إلى قدرتك المخصصة عبر، على سبيل المثال:
+يُنصح باتباع [بروتوكول W3C](https://w3c.github.io/webdriver/#dfn-extension-capability) فيما يتعلق بتسمية القدرات، والذي يتطلب حرف `:` (النقطتين)، للدلالة على مساحة أسماء خاصة بالتنفيذ. داخل اختباراتك، يمكنك الوصول إلى قدرتك المخصصة عبر، على سبيل المثال:
 
 ```ts
 browser.capabilities['custom:caps']
 ```
 
-لضمان سلامة الأنواع (type safety) يمكنك توسيع واجهة القدرات في WebdriverIO عبر:
+لضمان أمان الأنواع (type safety)، يمكنك توسيع واجهة القدرات في WebdriverIO عبر:
 
 ```ts
 declare global {

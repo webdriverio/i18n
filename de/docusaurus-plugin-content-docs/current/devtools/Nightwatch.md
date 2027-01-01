@@ -1,10 +1,12 @@
 ---
 id: nightwatch
 title: Nightwatch DevTools
-description: "Fügen Sie die DevTools-Debugging-Oberfläche zu einer Nightwatch-Testsuite hinzu, ohne Tests zu ändern, und konfigurieren Sie Screencasts, BiDi-Erfassung und Trace-Modus."
+description: "Die DevTools-Debugging-Oberfläche zu einer Nightwatch-Testsuite hinzufügen, ohne Tests zu ändern, und Screencasts, BiDi-Erfassung sowie den Trace-Modus konfigurieren."
 ---
 
-Nightwatch-Adapter für [WebdriverIO DevTools](https://github.com/webdriverio/devtools). Er bringt dieselbe visuelle Debugging-Oberfläche in Ihre Nightwatch-Testsuite, ohne dass Sie Testcode ändern müssen.
+Nightwatch-Adapter für [WebdriverIO DevTools](https://github.com/webdriverio/devtools), um Nightwatch.js-Tests zu debuggen, ohne sie zu ändern: ein Live-Dashboard und wiederabspielbare Trace-Dateien mit dem Screenshot jedes Schritts, dazu DOM, Netzwerkanfragen und Konsole in Browsern bzw. der Elementbaum in nativen Appium-Apps.
+
+Um herauszufinden, warum ein Test fehlschlägt, ob auf deinem Rechner oder nur in der CI, folge [Nightwatch-Tests debuggen](/docs/devtools/debug-nightwatch-tests). Diese Seite ist die Referenz für jedes Setup und jede Option.
 
 ## Installation
 
@@ -12,9 +14,9 @@ Nightwatch-Adapter für [WebdriverIO DevTools](https://github.com/webdriverio/de
 npm install @wdio/nightwatch-devtools
 ```
 
-Erfordert Nightwatch 3 oder höher. Für Cucumber muss `@cucumber/cucumber` in Ihrem Projekt installiert sein. Der Adapter verwendet Ihre Kopie, anstatt eine eigene mitzuliefern.
+Erfordert Node.js 22.23.4+, 24.22.1+ oder 26.12.1+ sowie Nightwatch 3 oder neuer. Für Cucumber muss `@cucumber/cucumber` in deinem Projekt installiert sein; der Adapter verwendet deine Installation, statt eine eigene mitzuliefern.
 
-## Setup
+## Einrichtung {#setup}
 
 ### Standard-Nightwatch (Mocha-Stil)
 
@@ -38,19 +40,19 @@ module.exports = {
 }
 ```
 
-Führen Sie Ihre Tests wie gewohnt aus. Die DevTools-Oberfläche öffnet sich automatisch in einem neuen Browserfenster:
+Führe deine Tests wie gewohnt aus – die DevTools-Oberfläche öffnet sich automatisch in einem neuen Browserfenster:
 
 ```bash
 nightwatch
 ```
 
-> Es sind keine Änderungen an Ihren Testdateien erforderlich.
+> Es sind keine Änderungen an deinen Testdateien nötig.
 
-Im Live-Modus bleibt der Lauf nach Abschluss Ihrer Tests geöffnet, damit Sie die Ergebnisse prüfen können. Schließen Sie das DevTools-Fenster, um ihn zu beenden, oder drücken Sie Strg+C, um ihn zu verlassen und das Fenster geöffnet zu lassen.
+Im Live-Modus bleibt der Lauf nach dem Ende deiner Tests geöffnet, damit du die Ergebnisse prüfen kannst. Schließe das DevTools-Fenster, um ihn zu beenden, oder drücke Strg+C, um ihn zu verlassen und das Fenster geöffnet zu lassen.
 
 ### Cucumber / BDD
 
-Importieren Sie `cucumberHooksPath` zusammen mit dem Haupt-Export und übergeben Sie ihn an die Cucumber-Option `require`. Dadurch werden die Szenario-Hooks `Before` / `After` und die Schritt-Hooks `BeforeStep` / `AfterStep` registriert. Sie bilden das Verhalten von `beforeScenario` / `afterScenario` des WebdriverIO-Service nach. Ein `After`-Hook vor dem Beenden schreibt den Trace jedes Szenarios, solange dessen Browsersitzung noch aktiv ist.
+Importiere `cucumberHooksPath` zusätzlich zum Hauptexport und übergib ihn an die Cucumber-Option `require`. Dadurch werden die Szenario-Hooks `Before` / `After` und die Schritt-Hooks `BeforeStep` / `AfterStep` registriert, die das Verhalten von `beforeScenario` / `afterScenario` des WebdriverIO-Service nachbilden. Ein `After`-Hook vor dem Beenden schreibt den Trace jedes Szenarios, solange dessen Browser-Session noch aktiv ist.
 
 ```js
 // nightwatch.conf.cjs
@@ -84,21 +86,26 @@ module.exports = {
 
 | Option | Typ | Standard | Beschreibung |
 |--------|------|---------|-------------|
-| `port` | `number` | `3000` | Port für den DevTools-Backend-Server. Wird automatisch erhöht, falls er bereits belegt ist. |
+| `port` | `number` | `3000` | Port für den DevTools-Backend-Server. Wird automatisch erhöht, falls bereits belegt. |
 | `hostname` | `string` | `'localhost'` | Hostname, an den sich der Backend-Server bindet. |
-| `screencast` | `ScreencastOptions` | `{ enabled: false }` | `.webm`-Videoaufzeichnung pro Sitzung, nur im Live-Modus. Im Trace-Modus verwenden Sie `filmstrip` / `video`. Siehe [Screencast](#screencast) weiter unten. |
-| `bidi` | `boolean` | `false` | Aktiviert die WebDriver-BiDi-Erfassung für Browser-Konsole, JS-Exceptions und Netzwerk. Erfordert `webSocketUrl: true` in Ihren Capabilities und einen BiDi-fähigen Chromedriver. Ist BiDi verbunden, wird der Netzwerkpfad über das Chrome-Performance-Log pro Befehl deaktiviert, damit Requests nicht doppelt erscheinen. |
-| `mode` | `'live' \| 'trace'` | `'live'` | `live` öffnet die DevTools-Oberfläche. `trace` überspringt sie und schreibt stattdessen ein portables Artefakt. Siehe [Trace-Modus](/docs/devtools/wdio/trace-mode). |
+| `screencast` | `ScreencastOptions` | `{ enabled: false }` | `.webm`-Videoaufnahme pro Session, nur im Live-Modus. Im Trace-Modus `filmstrip` / `video` verwenden. Siehe [Screencast](#screencast) unten. |
+| `bidi` | `boolean` | `false` | Aktiviert die WebDriver-BiDi-Erfassung für Browserkonsole + JS-Exceptions + Netzwerk. Erfordert `webSocketUrl: true` in deinen Capabilities und einen BiDi-fähigen Chromedriver. Wenn verbunden, wird der Netzwerkpfad über das Chrome-Performance-Log pro Befehl deaktiviert, damit Anfragen nicht doppelt erscheinen. |
+| `mode` | `'live' \| 'trace' \| 'telemetry'` | `'live'` | `live` öffnet die DevTools-Oberfläche; `trace` überspringt sie und schreibt stattdessen ein portables Artefakt; [`telemetry`](/docs/devtools/opentelemetry#telemetry-mode) schreibt nur das Artefakt-Manifest, keinen Trace. Siehe [Trace-Modus](/docs/devtools/wdio/trace-mode). |
 | `traceFormat` | `'zip' \| 'ndjson-directory'` | `'zip'` | Aufbau des Trace-Artefakts. Gilt nur bei `mode: 'trace'`. |
-| `traceGranularity` | `'session' \| 'spec' \| 'test'` | `'session'` | Ein Trace pro Sitzung / Spec-Datei / Test. `'test'` schreibt jeden nach `test-results/<spec>-<title>-<browser>[-retryN]/trace.zip`. Gilt nur bei `mode: 'trace'`. Siehe [Trace-Modus](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity). **Einschränkung:** Beim BDD-Interface `describe/it` fällt dies auf einen einzigen sitzungsbezogenen Abschnitt zusammen (siehe [Aufteilung pro Test](#per-test-slicing--the-bdd-describeit-caveat)). |
-| `tracePolicy` | `'on' \| 'retain-on-failure' \| 'retain-on-first-failure' \| 'on-first-retry' \| 'on-all-retries' \| 'retain-on-failure-and-retries'` | `'on'` | Welche Traces behalten werden. Wird mit `traceGranularity: 'test'` kombiniert. Gilt nur bei `mode: 'trace'`. Außerhalb des Trace-Modus wird eine Warnung protokolliert. **Einschränkung:** Unter Nightwatch ist nur `'retain-on-failure'` zuverlässig. Die anderen Retry-bezogenen Richtlinien fallen darauf zurück, weil `--retries` einen Testfall intern erneut ausführt, ohne die Per-Test-Hooks des Plugins erneut auszulösen. |
-| `filmstrip` | `boolean` | `true` | Zeichnet einen dichten, durchgehenden Screencast-Filmstreifen in den Trace auf. Damit lässt sich die Wiedergabe im Trace-Player stufenlos durchspulen, statt nur ein Bild pro Aktion zu zeigen. Startet für die Sitzung den Screencast-Recorder (unter Nightwatch im Polling-Modus). Gilt nur bei `mode: 'trace'`. |
-| `screenshot` | `'off' \| 'on' \| 'only-on-failure'` | `'off'` | Screenshot pro Test. Nur im Trace-Modus mit `traceGranularity: 'test'`. **Nur Erzeugung:** Das PNG wird in das Trace-Ausgabeverzeichnis geschrieben (und bei `emitArtifactsManifest: true` ins Manifest aufgenommen). Es wird nicht inline an Allure angehängt (siehe Hinweis unten). |
-| `video` | `'off' \| TraceRetentionPolicy` | `'off'` | Videoabschnitt pro Test, aufbewahrt gemäß der angegebenen Richtlinie (z. B. `'retain-on-failure'`). Nur im Trace-Modus mit `traceGranularity: 'test'`. Ein Wert ungleich `off` startet den Screencast-Recorder selbst. Sie benötigen also **nicht** zusätzlich `filmstrip` oder `screencast.enabled`. **Nur Erzeugung:** Die `.webm`-Datei wird in das Trace-Ausgabeverzeichnis geschrieben (und bei `emitArtifactsManifest: true` ins Manifest aufgenommen). Sie wird nicht inline an Allure angehängt. |
-| `emitArtifactsManifest` | `boolean` | `false` | Schreibt das Manifest `devtools-artifacts-<sessionId>.json` neben den Trace. Dieser generische Index dient Reportern und CI dazu, die erzeugten Artefakte zu finden. **Für Nightwatch muss es explizit aktiviert werden.** Es gibt kein Live-Allure-Signal, das automatisch erkannt werden könnte, daher wird es anders als bei WDIO/Selenium nie automatisch aktiviert. Gilt nur bei `mode: 'trace'`. |
-| `captureAssertions` | `boolean` | `true` | Erfasst Assertions als Aktionszeilen im Trace. Das umfasst `node:assert` sowie die nativen `browser.assert`/`browser.verify`, einschließlich negierter `.not.*`-Matcher. Setzen Sie `false`, um dies zu deaktivieren. |
+| `traceGranularity` | `'session' \| 'spec' \| 'test'` | `'session'` | Ein Trace pro Session / Spec-Datei / Test. `'test'` schreibt jeden nach `test-results/<spec>-<title>-<browser>[-retryN]/trace.zip`. Gilt nur bei `mode: 'trace'`. Siehe [Trace-Modus](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity). **Vorbehalt:** Die BDD-Schnittstelle `describe/it` fällt auf einen einzigen sessionweiten Abschnitt zurück (siehe [Aufteilung pro Test](#per-test-slicing--the-bdd-describeit-caveat)). |
+| `tracePolicy` | `'on' \| 'retain-on-failure' \| 'retain-on-first-failure' \| 'on-first-retry' \| 'on-all-retries' \| 'retain-on-failure-and-retries'` | `'on'` | Welche Traces behalten werden. Passt zu `traceGranularity: 'test'`. Gilt nur bei `mode: 'trace'`; außerhalb des Trace-Modus wird eine Warnung protokolliert. **Vorbehalt:** Auf Nightwatch ist nur `'retain-on-failure'` zuverlässig. Die anderen wiederholungsbezogenen Richtlinien fallen darauf zurück, weil `--retries` einen Testfall intern erneut ausführt, ohne die Per-Test-Hooks des Plugins erneut auszulösen. |
+| `filmstrip` | `boolean` | `true` | Zeichnet einen dichten, kontinuierlichen Screencast-Filmstreifen in den Trace auf, für scrollbare Wiedergabe im Trace-Player statt nur eines Bildes pro Aktion. Führt den Screencast-Recorder (auf Nightwatch im Polling-Modus) für die Session aus. Der Polling-Recorder überspringt einen Takt, während ein Befehl oder eine Erfassung pro Aktion den Treiber belegt (sobald das neueste Bild drei Intervalle alt ist, pollt er trotzdem, sodass die längste Lücke etwa drei Intervalle plus einen Screenshot beträgt; nie während eines Klicks, einer Eingabe oder einer Erfassung), und behält den Screenshot jeder Erfassung pro Aktion als Bild, sodass seine Polls sich nicht vor den Test drängen. Gilt nur bei `mode: 'trace'`. |
+| `traceResources` | `'styles' \| 'none'` | `'styles'` | Speichert die Stylesheets und Schriften, die die Seiten verwendet haben, damit der Player sie aus dem Archiv statt von der Website wiedergibt; `'none'` speichert nichts. Bilder werden immer von der Website geladen. Gilt nur bei `mode: 'trace'`. Siehe [Trace-Modus](/docs/devtools/wdio/trace-mode#stylesheets-and-fonts-traceresources). |
+| `screenshot` | `'off' \| 'on' \| 'only-on-failure'` | `'off'` | Screenshot pro Test. Nur Trace-Modus + `traceGranularity: 'test'`. **Nur erzeugt** — das PNG wird in das Trace-Ausgabeverzeichnis geschrieben (und bei `emitArtifactsManifest: true` ins Manifest); es wird nicht inline an Allure angehängt (siehe Hinweis unten). |
+| `video` | `'off' \| TraceRetentionPolicy` | `'off'` | Videoabschnitt pro Test, behalten gemäß der angegebenen Richtlinie (z. B. `'retain-on-failure'`). Nur Trace-Modus + `traceGranularity: 'test'`. Ein Wert ungleich `off` startet den Screencast-Recorder selbst — du brauchst **nicht** zusätzlich `filmstrip` oder `screencast.enabled`. **Nur erzeugt** — die `.webm` wird in das Trace-Ausgabeverzeichnis geschrieben (und bei `emitArtifactsManifest: true` ins Manifest); nicht inline an Allure angehängt. |
+| `emitArtifactsManifest` | `boolean` | `false` | Schreibt das Manifest `devtools-artifacts-<sessionId>.json` (den generischen Index, den Reporter/CI nutzen, um erzeugte Artefakte zu finden) neben den Trace. **Opt-in für Nightwatch** — es gibt kein Live-Allure-Signal zur automatischen Erkennung, daher wird es anders als bei WDIO/Selenium nie automatisch aktiviert. Gilt nur bei `mode: 'trace'`. |
+| `captureAssertions` | `boolean` | `true` | Erfasst Assertions als Aktionszeilen im Trace — `node:assert` sowie natives `browser.assert`/`browser.verify`, einschließlich negierter `.not.*`-Matcher. Auf `false` setzen, um dies abzuschalten. |
+| `recordOrder` | `boolean` | `false` | Zeichnet auf, in welcher Reihenfolge jede Seite ihre `fetch`/XHR-Antworten, Timer, Animation-Frames und Eingabeereignisse gesehen hat und wo jeder Befehl darin lag (ein zusätzlicher Seitenaufruf pro Befehl); wird mit einem bewahrten Test und in Trace-Dateien gespeichert. Replay network spielt dann in dieser Reihenfolge ab. Siehe [Aufzeichnen der Reihenfolge von Seitenereignissen](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events). |
+| `maskInputs` | `boolean` | `true` | Ersetzt den Wert von Passwortfeldern in der wiedergegebenen Seite durch `••••` und schwärzt, was in sie eingegeben wurde, sowie die Werte der Header `Authorization`, `Proxy-Authorization`, `Cookie` und `Set-Cookie` in Befehlszeilen, Netzwerk, Konsole und Trace, im Live- wie im Trace-Modus. `false` schaltet beides ab ([siehe Passwortmaskierung](/docs/devtools/dashboard#password-masking) und [Schwärzung von Geheimnissen](/docs/devtools/dashboard#secret-redaction)) |
+| `maskSelectors` | `string[]` | `[]` | Maskiert in der wiedergegebenen Seite zusätzlich Text und Wert jedes Elements, auf das diese CSS-Selektoren passen, und alles darin. |
+| `secrets` | `Array<string \| { env: string }>` | `[]` | Werte, die in allem, was Dashboard und Trace erhalten, durch `••••` ersetzt werden, zusätzlich zu den eingegebenen Passwörtern, die `maskInputs` schwärzt: Befehlszeilen, Konsole, Netzwerk, DOM, Quellen. `{ env: 'NAME' }` liest den Wert beim Start aus dieser Variablen; ein Wert unter 4 Zeichen wird mit einer Warnung ignoriert ([siehe Schwärzung von Geheimnissen](/docs/devtools/dashboard#secret-redaction)) |
 
-> **Inline-Anhänge an Allure werden für Nightwatch nicht unterstützt.** Der offizielle Reporter `nightwatch-allure` arbeitet nachträglich (ohne Live-Attach-API), und `attachment()` aus `allure-js-commons` bewirkt in einem Nightwatch-Lauf nichts. Daher werden `screenshot`- / `video`-Artefakte im Trace-Ausgabeverzeichnis *erzeugt* (als Dateien, plus Artefakt-Manifest bei `emitArtifactsManifest: true`), aber nicht an einen Allure-Test angehängt. Die Aufteilung pro Test und damit diese Artefakte sind für die Interfaces Cucumber und Exports-Objekt sinnvoll. Beim BDD-Interface `describe/it` fällt die Granularität auf Sitzungsebene zusammen, sodass die Per-Test-Prüfung dort wirkungslos bleibt.
+> **Inline-Anhänge in Allure werden für Nightwatch nicht unterstützt.** Der offizielle Reporter `nightwatch-allure` arbeitet nachträglich (keine Live-Attach-API), und `attachment()` aus `allure-js-commons` bewirkt in einem Nightwatch-Lauf nichts. Daher werden `screenshot`- / `video`-Artefakte im Trace-Ausgabeverzeichnis *erzeugt* (Dateien, plus das Artefakt-Manifest bei `emitArtifactsManifest: true`), aber nicht an einen Allure-Test angehängt. Die Aufteilung pro Test — und damit diese Artefakte — ist für die Cucumber- und Exports-Object-Schnittstellen sinnvoll; die BDD-Schnittstelle `describe/it` fällt auf Session-Granularität zurück, sodass die Per-Test-Prüfung dort nichts bewirkt.
 
 ```js
 globals: nightwatchDevtools({
@@ -111,9 +118,9 @@ globals: nightwatchDevtools({
 
 ## Screencast
 
-Zeichnen Sie ein durchgehendes `.webm`-Video der Browsersitzung auf. Jede WebDriver-Sitzung erhält eine eigene Aufzeichnung. Ein `browser.end()` mitten im Lauf oder das Beenden des Browsers nach jedem Szenario in Cucumber schließt das aktuelle Video ab und startet ein neues für die nächste Sitzung. Die letzte Aufzeichnung wird im `after()`-Hook von Nightwatch abgeschlossen. Jede Aufzeichnung lässt sich im Dropdown des Screencast-Tabs auswählen.
+Zeichnet ein kontinuierliches `.webm`-Video der Browser-Session auf. Jede WebDriver-Session erhält ihre eigene Aufnahme: Ein `browser.end()` mitten im Lauf oder das Beenden des Browsers pro Szenario in Cucumber schließt das aktuelle Video ab und startet ein neues für die nächste Session. Die letzte Aufnahme wird im `after()`-Hook von Nightwatch abgeschlossen, und jede Aufnahme kann im Dropdown des Screencast-Tabs ausgewählt werden.
 
-**Nur Polling-Modus.** Nightwatch bietet keinen stabilen CDP-Zugang wie WebdriverIO (`browser.getPuppeteer()`) und Selenium (`driver.createCDPConnection`). Daher erfasst der Screencast Bilder, indem er in festen Abständen einen WebDriver-Screenshot anfordert. Die Anfrage läuft direkt über den WebDriver-HTTP-Transport und umgeht die Befehlswarteschlange von Nightwatch, sodass sie nie hinter den Befehlen Ihres Tests warten muss. Funktioniert in jedem Browser, den Nightwatch unterstützt.
+**Nur Polling-Modus.** Nightwatch bietet keinen stabilen CDP-Zugang, wie es WebdriverIO (`browser.getPuppeteer()`) und Selenium (`driver.createCDPConnection`) tun, daher erfasst der Screencast Bilder, indem er in festen Intervallen einen WebDriver-Screenshot anfordert. Die Anfrage geht direkt über den WebDriver-HTTP-Transport und umgeht die Befehlswarteschlange von Nightwatch, sodass sie nie hinter den Befehlen deines Tests wartet. Funktioniert in jedem Browser, den Nightwatch unterstützt.
 
 ```js
 globals: nightwatchDevtools({
@@ -125,20 +132,20 @@ globals: nightwatchDevtools({
 | Option | Typ | Standard | Hinweise |
 |--------|------|---------|-------|
 | `enabled` | `boolean` | `false` | Hauptschalter. |
-| `pollIntervalMs` | `number` | `200` | Screenshot-Intervall (ms). Niedriger bedeutet ein flüssigeres Video, aber mehr WebDriver-Roundtrips. 200 ms ≈ 5 fps. |
-| `captureFormat` | `'jpeg' \| 'png'` | `'jpeg'` | Pixelformat pro Bild, das vor dem finalen `.webm`-Mux an den ffmpeg-Encoder übergeben wird. Im Polling-Modus werden die Quell-Screenshots immer als PNG erfasst. Diese Option ändert also **nicht** die Erfassung, sondern nur das Format, das der Encoder pro Bild erhält. |
-| `maxBufferFrames` | `number` | `2000` | Obergrenze für im Speicher gehaltene Bilder. Wird sie überschritten, wird der Puffer an Ort und Stelle ausgedünnt, wobei das erste und das letzte Bild erhalten bleiben. |
-| `maxWidth` / `maxHeight` / `quality` | - | - | Nur für CDP, im Polling-Modus ignoriert. Aufgeführt aus Gründen der Kompatibilität mit den WDIO-/Selenium-Adaptern. |
+| `pollIntervalMs` | `number` | `200` | Screenshot-Intervall (ms). Niedriger = flüssigeres Video, mehr WebDriver-Roundtrips. 200 ms ≈ 5 fps. |
+| `captureFormat` | `'jpeg' \| 'png'` | `'jpeg'` | Pixelformat pro Bild, das vor dem finalen `.webm`-Mux an den ffmpeg-Encoder übergeben wird. Im Polling-Modus werden die Quell-Screenshots immer als PNG erfasst, daher ändert dies **nicht** die Erfassung – nur das Format, das der Encoder pro Bild erhält. |
+| `maxBufferFrames` | `number` | `2000` | Obergrenze für im Speicher gehaltene Bilder. Darüber hinaus wird der Puffer an Ort und Stelle ausgedünnt, wobei erstes und letztes Bild erhalten bleiben. |
+| `maxWidth` / `maxHeight` / `quality` | - | - | Nur-CDP-Optionen, im Polling-Modus ignoriert. Aufgeführt wegen der Formkompatibilität mit den WDIO-/Selenium-Adaptern. |
 
-**Voraussetzungen:** `fluent-ffmpeg` (bereits eine Laufzeitabhängigkeit des Pakets) sowie das Binary `ffmpeg` im PATH. macOS: `brew install ffmpeg`. Linux: `apt install ffmpeg`. Ohne ffmpeg läuft der Recorder trotzdem, aber der Kodierschritt protokolliert eine Warnung und schreibt keine Datei.
+**Voraussetzungen:** `fluent-ffmpeg` (bereits eine Laufzeitabhängigkeit des Pakets) plus die `ffmpeg`-Binary im PATH. macOS: `brew install ffmpeg`. Linux: `apt install ffmpeg`. Ohne ffmpeg läuft der Recorder weiterhin, aber der Encoding-Schritt protokolliert eine Warnung und schreibt keine Datei.
 
-**Ausgabe:** `nightwatch-video-<sessionId>.webm` wird in einen Ordner `test-results/` neben der gerade ausgeführten Testdatei geschrieben. Ersatzweise wird das Verzeichnis von `nightwatch.conf.*` verwendet, danach `process.cwd()`. Verzeichnisse unter `node_modules/` werden übersprungen. Ist das gewählte Verzeichnis nicht beschreibbar, landet die Datei im temporären Verzeichnis des Betriebssystems. Der vollständige Pfad erscheint in der Nightwatch-Logzeile `📹 Screencast video: <path>`, und das Video wird zusätzlich an den Screencast-Tab des Dashboards gestreamt.
+**Ausgabe:** `nightwatch-video-<sessionId>.webm` wird in einen `test-results/`-Ordner neben der gerade ausgeführten Testdatei geschrieben, ersatzweise in das Verzeichnis von `nightwatch.conf.*`, dann in `process.cwd()`. Verzeichnisse unter `node_modules/` werden übersprungen, und wenn das gewählte Verzeichnis nicht beschreibbar ist, landet die Datei im temporären Verzeichnis des Betriebssystems. Der vollständige Pfad erscheint in der Nightwatch-Logzeile `📹 Screencast video: <path>`, und das Video wird außerdem an den Screencast-Tab des Dashboards gestreamt.
 
-Die vollständige Referenz zur Screencast-Funktion (Browserunterstützung, Ausgabepfade für alle drei Adapter) finden Sie auf der [Screencast-Seite](/docs/devtools/wdio/screencast).
+Die vollständige Referenz zur Screencast-Funktion (Browserunterstützung, Ausgabepfade für alle drei Adapter) findest du auf der [Screencast-Seite](/docs/devtools/wdio/screencast).
 
-## BiDi-Erfassung (optional)
+## BiDi-Erfassung (Opt-in)
 
-Aktivieren Sie die WebDriver-BiDi-Erfassung für Browser-Konsolenmeldungen, JS-Exceptions und Netzwerk-Requests. Dies entspricht dem Pfad, den selenium-devtools verwendet. Beide Adapter teilen sich dieselbe Verbindungslogik in `@wdio/devtools-core`.
+Aktiviert die WebDriver-BiDi-Erfassung für Browser-Konsolenmeldungen, JS-Exceptions und Netzwerkanfragen. Entspricht dem Pfad, den selenium-devtools verwendet – beide Adapter teilen sich dieselbe Verbindungslogik in `@wdio/devtools-core`.
 
 ```js
 globals: nightwatchDevtools({
@@ -147,7 +154,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-Sie benötigen außerdem `webSocketUrl: true` in Ihren Capabilities, damit Chromedriver den BiDi-Kanal tatsächlich bereitstellt:
+Außerdem brauchst du `webSocketUrl: true` in deinen Capabilities, damit Chromedriver den BiDi-Kanal tatsächlich bereitstellt:
 
 ```js
 desiredCapabilities: {
@@ -157,15 +164,19 @@ desiredCapabilities: {
 }
 ```
 
-Ist BiDi verbunden, wird der Netzwerk-Erfassungspfad über das Chrome-Performance-Log pro Befehl deaktiviert, damit Requests im Dashboard nicht doppelt erscheinen. Fehlt `webSocketUrl` oder stellt die Chromedriver-Version kein BiDi bereit, protokolliert der Verbindungsversuch eine Warnung, und der Performance-Log-Fallback funktioniert weiter.
+Wenn BiDi verbunden ist, wird der Netzwerkerfassungspfad über das Chrome-Performance-Log pro Befehl deaktiviert, damit Anfragen nicht doppelt im Dashboard erscheinen. Ein `fetch`- / `XMLHttpRequest`-Aufruf der Seite wird einmal aufgeführt: Seine BiDi-Zeile mit dem Timing und den Headern des Treibers enthält auch die Anfrage- und Antwort-Bodies, die der seiteneigene Patch gelesen hat und die BiDi nicht meldet. Bei einem umgeleiteten Aufruf landet der Anfrage-Body in der Zeile, als die er gesendet wurde, und der Antwort-Body in der Zeile der Seite, auf der er ankam. Die Zeile eines Seitenladevorgangs oder Formularversands enthält auch das HTML, mit dem geantwortet wurde, gelesen aus dem Browser über einen WebDriver-BiDi-Datensammler. Fehlt `webSocketUrl` oder stellt die Chromedriver-Version kein BiDi bereit, protokolliert die Verbindung eine Warnung und der Performance-Log-Fallback funktioniert weiter. Der injizierte Collector listet ebenfalls jede Anfrage auf, aus zwei eigenen Quellen der Seite: Ein `fetch`- / `XMLHttpRequest`-Aufruf läuft durch seinen Patch und enthält Methode, Header, Status und Body, und jeder andere Ladevorgang stammt aus dem Resource-Timing-Puffer der Seite mit Timing und Größe. In Chrome ergänzt das Performance-Log diese Resource-Timing-Zeilen anschließend direkt um Header und Status; in Safari oder jeder von Appium bediente Session bleiben sie so, wie die Seite sie gesehen hat, ohne Header oder Bodies, und in Safari ohne Status. Siehe [Netzwerk-Logs](/docs/devtools/wdio/network-logs#without-webdriver-bidi).
 
-Auch der injizierte Collector listet jeden Request auf, und zwar aus zwei seiteneigenen Quellen. Ein `fetch`- / `XMLHttpRequest`-Aufruf läuft über dessen Patch und enthält Methode, Header, Status und Body. Jeder andere Ladevorgang stammt aus dem Resource-Timing-Puffer der Seite, mit Timing und Größe. In Chrome ergänzt das Performance-Log diese Resource-Timing-Zeilen anschließend an Ort und Stelle um Header und Status. In Safari oder in jeder von Appium bereitgestellten Sitzung bleiben sie so, wie die Seite sie gesehen hat: ohne Header oder Bodies, in Safari auch ohne Status. Siehe [Netzwerk-Logs](/docs/devtools/wdio/network-logs#without-webdriver-bidi).
+**Setze `webSocketUrl: true` auch ohne `bidi: true`.** Damit registriert der Adapter seinen Seiten-Collector bei Dokumentbeginn auf jeder Seite, sodass die DOM-Zeitreise über Navigationen hinweg genau bleibt. Ohne diese Einstellung injiziert der Adapter den Collector ersatzweise nach jeder Navigation, wodurch die ersten Momente einer neuen Seite verpasst werden können.
 
-**Setzen Sie `webSocketUrl: true` auch ohne `bidi: true`.** Damit registriert der Adapter seinen Seiten-Collector auf jeder Seite schon beim Dokumentstart, sodass die DOM-Zeitreise über Navigationen hinweg genau bleibt. Ohne diese Einstellung injiziert der Adapter den Collector ersatzweise nach jeder Navigation, wodurch die ersten Momente einer neuen Seite verloren gehen können.
+## Direkte WebDriver-Lesezugriffe und Remote-Grids
+
+Einige Lesezugriffe des Plugins gehen direkt über den WebDriver-HTTP-Transport an den Treiber statt durch die Befehlswarteschlange von Nightwatch: die Abfragen und Leerungen des Seiten-Collectors, die Snapshot-Abfragen und Screenshots pro Aktion, die Screenshots des Screencasts und, in einer Session ohne BiDi, das Performance-Log von Chrome. Ein Befehl, der über die Warteschlange abgesetzt wird, während ein Testbefehl läuft, würde Teil dieses Befehls und ließe dessen `await` zurückkehren, bevor er fertig ist; deshalb treten diese Lesezugriffe nie der Warteschlange bei und brechen nie einen Testbefehl vorzeitig ab.
+
+Sie verwenden die Verbindung, mit der Nightwatch selbst konfiguriert ist: https, wenn `webdriver.ssl` gesetzt ist oder wenn es nicht gesetzt ist und der Port 443 lautet, sowie Basic-Authentifizierung aus `webdriver.username` und `webdriver.access_key`. Ein Remote-Grid über https oder hinter Zugangsdaten benötigt daher keine zusätzliche Konfiguration für das Plugin.
 
 ## Trace-Modus
 
-Headless-Erfassung, bei der sich kein DevTools-Fenster öffnet. Am Sitzungsende schreibt der Adapter eine portable `trace-<sessionId>.zip` (oder ein Verzeichnis) in einen Ordner `test-results/` neben dem ermittelten Test- bzw. Konfigurationsverzeichnis. Das Artefakt hat denselben Aufbau wie das WebdriverIO-Trace-Artefakt.
+Headless-Erfassungspfad — es öffnet sich kein DevTools-Fenster. Am Ende der Session schreibt der Adapter ein portables `trace-<sessionId>.zip` (oder Verzeichnis) in einen `test-results/`-Ordner (neben dem aufgelösten Test-/Konfigurationsverzeichnis), mit derselben Struktur wie das WebdriverIO-Trace-Artefakt.
 
 ```js
 globals: nightwatchDevtools({
@@ -176,9 +187,9 @@ globals: nightwatchDevtools({
 
 ### Granularität und Cucumber
 
-`traceGranularity` legt fest, was ein Artefakt umfasst: `'session'` (Standard), `'spec'` oder `'test'`.
+`traceGranularity` bestimmt, was ein Artefakt abdeckt — `'session'` (Standard), `'spec'` oder `'test'`.
 
-Nightwatch beendet den Browser nach jedem Cucumber-Szenario. Ein `'session'`-Trace umfasst dennoch den gesamten Lauf in einer einzigen Zip-Datei, wobei jedes Szenario unter seinem Feature verschachtelt ist. `'test'` schreibt eine Zip-Datei pro Szenario in einen eigenen Ordner. Dies ist die Empfehlung für Cucumber, denn die Artefakte sind kleiner, und die Aufbewahrung über `tracePolicy` richtet sich nach dieser Granularität.
+Nightwatch beendet den Browser nach jedem Cucumber-Szenario. Ein `'session'`-Trace überspannt das: ein Zip für den gesamten Lauf, mit jedem Szenario unter seinem Feature verschachtelt. `'test'` schreibt ein Zip pro Szenario in einen eigenen Ordner, was für Cucumber empfohlen wird — kleinere Artefakte und die Granularität, an der sich die Aufbewahrung per `tracePolicy` orientiert.
 
 ```js
 globals: nightwatchDevtools({
@@ -187,58 +198,43 @@ globals: nightwatchDevtools({
 })
 ```
 
-Beim BDD-Interface `describe/it` fällt `'test'` auf einen einzigen sitzungsbezogenen Abschnitt zusammen. Nightwatch führt jedes `it()` intern aus und löst den Per-Test-Hook des Plugins nur einmal pro Modul aus. Der Aktionsbaum zeigt trotzdem jedes `it` als eigene Gruppe.
+Bei der BDD-Schnittstelle `describe/it` fällt `'test'` auf einen einzigen sessionweiten Abschnitt zurück: Nightwatch führt jedes `it()` intern aus und löst den Per-Test-Hook des Plugins nur einmal pro Modul aus. Der Aktionsbaum zeigt dennoch jedes `it` als eigene Gruppe.
 
-Im Trace-Modus werden die Port-Bindung des Backends und das UI-Fenster übersprungen, und `screencast.enabled` wird ignoriert. Eine Warnung wird protokolliert, wenn nichts anderes den Recorder benötigt. Stattdessen zeichnet der Trace-Modus standardmäßig den dichten `filmstrip` auf, und die Screencast-Feineinstellungen (`pollIntervalMs`, `captureFormat`, `maxBufferFrames`) gelten weiterhin für diesen Recorder. Die vollständige Funktionsreferenz (Inhalt des Artefakts, Viewer, mobiles Testen, wann `zip` und wann `ndjson-directory` sinnvoll ist) finden Sie auf der [Trace-Modus-Seite](/docs/devtools/wdio/trace-mode).
+Port-Bindung des Backends und UI-Fenster werden im Trace-Modus übersprungen, und `screencast.enabled` wird ignoriert (eine Warnung wird protokolliert, wenn nichts anderes den Recorder benötigt). Der Trace-Modus zeichnet stattdessen standardmäßig den dichten `filmstrip` auf, und die Screencast-Einstellungen (`pollIntervalMs`, `captureFormat`, `maxBufferFrames`) gelten weiterhin für diesen Recorder. Die vollständige Funktionsreferenz (Artefaktinhalte, Viewer, mobiles Testen, wann `zip` vs. `ndjson-directory` zu wählen ist) findest du auf der [Trace-Modus-Seite](/docs/devtools/wdio/trace-mode).
 
-Nightwatch nutzt dieselbe Trace-Pipeline wie die WebdriverIO- und Selenium-Adapter. Der Aufbau des Artefakts ist daher identisch, egal welcher Adapter es erzeugt hat. Ein Nightwatch-Trace enthält die vollständige Erfassung pro Aktion:
+`DEVTOOLS_CAPTURE_TIMING=1` bei einem Lauf im Trace-Modus misst die Zeit jeder Erfassung pro Aktion. Wenn der Trace geschrieben wird, gibt der Lauf eine Tabelle pro Abfrage auf stderr aus und hängt die Rohdaten an `capture-timing-<pid>.ndjson` neben dem Trace an. Es wird nur gemessen; siehe [Erfassungskosten messen](/docs/devtools/wdio/trace-mode#measuring-capture-cost).
 
-- einen Screenshot
-- den eingerückten Snapshot des Barrierefreiheitsbaums
-- die Liste interagierbarer Elemente
-- das Markdown-Transkript
+Nightwatch teilt dieselbe Trace-Pipeline wie die WebdriverIO- und Selenium-Adapter, sodass die Artefaktstruktur identisch ist, egal welcher Adapter sie erzeugt hat. Ein Nightwatch-Trace enthält die vollständige Erfassung pro Aktion — einen Screenshot, den eingerückten Snapshot des Accessibility-Baums, die Liste interagierbarer Elemente und das Markdown-Transkript — und öffnet sich daher im `show-trace`-Player mit DOM-/Snapshot-Zeitreise, den Tabs **A11y**, **Transcript** und **Errors** (Fehler mit Sprung zur Quelle), dem Element-Overlay zum Auswählen von Locators und (bei Cucumber) der Verschachtelung **Feature → Scenario**. Schritte werden im Live-Dashboard verfolgt, aber im Trace noch nicht als eigene Gruppen verschachtelt. Kopierte Locators bevorzugen reines CSS, das Nightwatch standardmäßig liest; nur wenn kein eindeutiger CSS-Selektor existiert, gibt dir der Player XPath, beschriftet mit `useXpath()` / `locateStrategy: 'xpath'`.
 
-Er öffnet sich im `show-trace`-Player mit DOM-/Snapshot-Zeitreise, den Tabs **A11y**, **Transcript** und **Errors** (Fehler mit Sprung zur Quelle), dem Element-Overlay zur Locator-Auswahl und (bei Cucumber) der Verschachtelung **Feature → Scenario**. Schritte werden im Live-Dashboard verfolgt, im Trace aber noch nicht als eigene Gruppen verschachtelt.
-
-Kopierte Locators bevorzugen einfaches CSS, das Nightwatch standardmäßig liest. Nur wenn kein eindeutiger CSS-Selektor existiert, liefert der Player XPath, versehen mit dem Hinweis `useXpath()` / `locateStrategy: 'xpath'`.
-
-Öffnen Sie einen Trace mit dem Binary `show-trace`, das mit `@wdio/nightwatch-devtools` ausgeliefert wird (keine zusätzliche Abhängigkeit):
+Öffne einen Trace mit der `show-trace`-Binary, die mit `@wdio/nightwatch-devtools` ausgeliefert wird (keine zusätzliche Abhängigkeit):
 
 ```sh
 npx show-trace test-results/trace-<sessionId>.zip   # in a project that installs the adapter
+npx show-trace test-results/                        # a folder of per-test zips, listed by test
 pnpm show-trace test-results/trace-<sessionId>.zip  # from the devtools monorepo
 ```
 
-Auf der Seite [Trace Player](/docs/devtools/trace-player) finden Sie die vollständige Anleitung und die Tastenkürzel.
+Siehe die Seite [Trace Player](/docs/devtools/trace-player) für die vollständige Anleitung und Tastenkürzel.
 
-### Aufteilung pro Test & die Einschränkung beim BDD-Interface `describe/it` {#per-test-slicing--the-bdd-describeit-caveat}
+Um einen Trace ohne Installation zu öffnen oder einen Link darauf zu teilen, nutze den [gehosteten Player](/docs/devtools/trace-player#hosted-player) unter [trace.webdriver.io](https://trace.webdriver.io): Er parst das Zip in deinem Browser-Tab und lädt nichts hoch, öffnet ein Zip von einer URL mit `?trace=<url>`, und ein [Link](/docs/devtools/trace-player#links) kann die Aktion und den Tab angeben, die geöffnet werden sollen.
 
-Die Per-Test-Optionen benötigen einen Per-Test-Hook, um den Abschnitt jedes Tests abzutrennen. Dazu gehören `traceGranularity: 'test'` sowie die damit kombinierten Optionen `tracePolicy`, `screenshot` und `video`.
+### Aufteilung pro Test & der Vorbehalt bei BDD `describe/it` {#per-test-slicing--the-bdd-describeit-caveat}
 
-- Das Interface **Exports-Objekt (Mocha-Stil)** und **Cucumber** (Hooks pro Szenario) stellen einen solchen Hook bereit und erhalten daher eine echte Aufteilung pro Test.
-- Das Interface **BDD `describe/it`** ist die Ausnahme. Nightwatch führt jedes `it()` intern aus und löst den Per-Test-Hook des Plugins nur einmal pro Modul aus. Dadurch fällt `traceGranularity: 'test'` auf einen einzigen **sitzungsbezogenen** Abschnitt zusammen, der dem ersten Test zugeordnet ist.
-
-Das Artefakt-Manifest listet trotzdem jeden Testfall mit seinem korrekten Status auf. Nur die Zuordnung von Abschnitten und Artefakten pro Test fällt zusammen. Traces mit Sitzungs- und Spec-Granularität sind nicht betroffen.
+Die Per-Test-Optionen — `traceGranularity: 'test'` sowie die dazu passenden Optionen `tracePolicy`, `screenshot` und `video` — benötigen einen Per-Test-Hook, um den Abschnitt jedes Tests abzutrennen. Die **Exports-Object-Schnittstelle (Mocha-Stil)** und **Cucumber** (Hooks pro Szenario) bieten einen, sodass sie echte Aufteilung pro Test erhalten. Die **BDD-Schnittstelle `describe/it`** ist die Ausnahme: Nightwatch führt jedes `it()` intern aus und löst den Per-Test-Hook des Plugins nur einmal pro Modul aus, sodass `traceGranularity: 'test'` auf einen einzigen **sessionweiten** Abschnitt zurückfällt, der dem ersten Test zugeordnet ist. Das Artefakt-Manifest listet weiterhin jeden Testfall mit seinem korrekten Status; nur die Zuordnung von Abschnitten/Artefakten pro Test fällt zusammen. Traces mit Session- und Spec-Granularität sind nicht betroffen.
 
 ## Beispiele
 
-Funktionierende Beispiele befinden sich im Verzeichnis `examples/` auf oberster Ebene des Repos. Bauen Sie den Workspace einmal (`pnpm install && pnpm build`) und führen Sie sie dann vom Repo-Root aus:
+Funktionierende Beispiele befinden sich im Verzeichnis `examples/` auf oberster Ebene des Repos. Baue den Workspace einmal (`pnpm install && pnpm build`) und führe sie dann vom Repo-Stammverzeichnis aus:
 
 | Verzeichnis | Runner | Befehl |
 |-----------|--------|---------|
-| [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) | Nightwatch BDD `describe/it` (standardmäßig Trace-Modus; `DEVTOOLS_MODE=live` für die Oberfläche) | `pnpm demo:nightwatch` (`pnpm demo:nightwatch:retry` ergänzt `--retries 1`) |
+| [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) | Nightwatch BDD `describe/it` (standardmäßig Trace-Modus; `DEVTOOLS_MODE=live` für die Oberfläche) | `pnpm demo:nightwatch` (`pnpm demo:nightwatch:retry` fügt `--retries 1` hinzu) |
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) (`nightwatch.mobile.conf.cjs`) | Appium (Android-Uhr-App; iOS-Einstellungen mit `DEVTOOLS_MOBILE_PLATFORM=ios`) | `pnpm demo:nightwatch:mobile` |
 
 ## Mobil (Appium)
 
-Appium-Sitzungen werden im Live- und im Trace-Modus erfasst. So konfigurieren Sie sie:
-
-- Deklarieren Sie Appium unter `selenium` mit `use_appium: true`, `start_process: false` und `default_path_prefix: ''`.
-- Setzen Sie für eine native App `browserName: null`. Andernfalls trägt Nightwatch Firefox ein, und der Adapter behandelt die Sitzung so, als hätte sie eine Webseite.
-- Lassen Sie `bidi` deaktiviert, da Appium kein BiDi bereitstellt.
-
-Das Netzwerk einer nativen App wird erfasst, wenn `desiredCapabilities` den Wert `'appium:intercept': true` setzt und Appium das Plugin appium-interceptor ausführt. Siehe [Netzwerk nativer Apps](/docs/devtools/mobile#native-app-network).
+Appium-Sessions werden im Live- und im Trace-Modus erfasst. Deklariere Appium unter `selenium` mit `use_appium: true`, `start_process: false` und `default_path_prefix: ''`. Für eine native App setze `browserName: null`; andernfalls setzt Nightwatch Firefox ein und der Adapter behandelt die Session so, als hätte sie eine Webseite. Lass `bidi` ausgeschaltet, da Appium kein BiDi bereitstellt. Das Netzwerk einer nativen App wird erfasst, wenn `desiredCapabilities` `'appium:intercept': true` setzt und Appium das Plugin appium-interceptor ausführt; siehe [Netzwerk nativer Apps](/docs/devtools/mobile#native-app-network).
 
 ```js
 // nightwatch.mobile.conf.cjs
@@ -265,21 +261,21 @@ module.exports = {
 }
 ```
 
-Native Sitzungen zeichnen Befehle, Screenshots und Elementdaten aus dem XML-Baum der Plattform auf, ohne DOM. Die Webview einer Hybrid-App wird so erfasst, als wäre sie weiterhin nativ. Probieren Sie es mit `pnpm demo:nightwatch:mobile` aus, ausgeführt vom Root eines gebauten Checkouts des devtools-Repos (Einrichtungsschritte unter [Ein Beispiel ausführen](/docs/devtools/mobile#running-an-example)). Die vollständige Mobil-Referenz finden Sie auf der Seite [Mobiles Testen](/docs/devtools/mobile).
+Native Sessions zeichnen Befehle, Screenshots und Elementdaten aus dem XML-Baum der Plattform auf, ohne DOM: Im Trace-Modus werden die Elementliste und der Accessibility-Baum jeder Aktion aus dem Page Source der App erstellt, der neben ihrem Screenshot gelesen wird, was unter iOS den Großteil der Erfassungskosten ausmacht. Die Webview einer Hybrid-App wird so erfasst, als wäre sie weiterhin nativ. Probiere es mit `pnpm demo:nightwatch:mobile` aus, ausgeführt im Stammverzeichnis eines gebauten Checkouts des devtools-Repos (Einrichtungsschritte unter [Ein Beispiel ausführen](/docs/devtools/mobile#running-an-example)). Siehe die Seite [Mobiles Testen](/docs/devtools/mobile) für die vollständige Mobil-Referenz.
 
 ## Funktionen
 
-Der Nightwatch-Adapter bietet dieselbe DevTools-Oberfläche wie WebdriverIO. Jede der folgenden Funktionen wird mit der Basiseinrichtung `globals: nightwatchDevtools({ port: 3000 })` automatisch erfasst, ohne Konfiguration pro Funktion. Für Netzwerk-Logs ist zusätzlich `'goog:loggingPrefs': { performance: 'ALL' }` nötig, wie unter [Setup](#setup) gezeigt. Die Links führen zur vollständigen Referenz der jeweiligen Funktion.
+Der Nightwatch-Adapter bietet dieselbe DevTools-Oberfläche wie WebdriverIO. Jede der folgenden Funktionen wird mit dem Basis-Setup `globals: nightwatchDevtools({ port: 3000 })` automatisch erfasst — ohne funktionsspezifische Konfiguration (Netzwerk-Logs benötigen zusätzlich `'goog:loggingPrefs': { performance: 'ALL' }`, siehe [Einrichtung](#setup)). Die Links führen zur vollständigen Referenz jeder Funktion.
 
-- **[Interaktives erneutes Ausführen & Visualisierung von Tests](/docs/devtools/wdio/interactive-test-rerunning)** – Live-Browservorschauen, Screenshots pro Befehl und erneutes Ausführen von Tests/Suites mit einem Klick
-- **[Preserve & Rerun (Vergleich)](/docs/devtools/wdio/preserve-and-rerun)** – Erstellen Sie einen Snapshot eines fehlschlagenden Tests, führen Sie ihn erneut aus und vergleichen Sie beide Läufe nebeneinander. Nightwatch startet Ihre Konfiguration für erneute Läufe mit gesetztem `DEVTOOLS_RERUN_LABEL` neu und filtert auf diesen Test. Dafür muss eine auffindbare `nightwatch.conf.*` vorhanden sein. Fehlt sie, gibt das Plugin eine Warnung aus, und das erneute Ausführen ist nicht verfügbar.
-- **[Unterstützung mehrerer Frameworks](/docs/devtools/wdio/multi-framework-support)** – Standard-Runner (Mocha-Stil) und Cucumber/BDD-Runner
-- **[Konsolen-Logs](/docs/devtools/wdio/console-logs)** – Browser-Konsolenausgaben erfassen und untersuchen (in Echtzeit mit `bidi: true`)
-- **[Netzwerk-Logs](/docs/devtools/wdio/network-logs)** – API-Aufrufe und Netzwerkaktivität überwachen
-- **[Metadaten](/docs/devtools/wdio/metadata)** – Sitzungs-Capabilities, Umgebung und Timing pro Browsersitzung
-- **[TestLens](/docs/devtools/wdio/testlens)** – Von jedem Befehl zur auslösenden Quellcodezeile springen
-- **[Sitzungs-Screencast](/docs/devtools/wdio/screencast)** – Durchgehende `.webm`-Aufzeichnung der Browsersitzung
-- **[Trace-Modus](/docs/devtools/wdio/trace-mode)** – Headless-Erfassung, die eine portable `trace.zip` erzeugt (ohne UI-Fenster)
+- **[Interaktives erneutes Ausführen & Visualisierung von Tests](/docs/devtools/wdio/interactive-test-rerunning)** - Live-Browservorschauen, Screenshots pro Befehl und erneutes Ausführen von Tests/Suites mit einem Klick
+- **[Bewahren & erneut ausführen (Vergleichen)](/docs/devtools/wdio/preserve-and-rerun)** - Einen fehlschlagenden Test festhalten, erneut ausführen und die beiden Läufe nebeneinander vergleichen. Erneute Ausführungen in Nightwatch starten deine Konfiguration mit gesetztem `DEVTOOLS_RERUN_LABEL` neu und filtern auf diesen Test; sie benötigen eine auffindbare `nightwatch.conf.*`, ohne die das Plugin warnt und das erneute Ausführen nicht verfügbar ist
+- **[Unterstützung mehrerer Frameworks](/docs/devtools/wdio/multi-framework-support)** - Standard- (Mocha-Stil) und Cucumber/BDD-Runner
+- **[Konsolen-Logs](/docs/devtools/wdio/console-logs)** - Browser-Konsolenausgabe erfassen und untersuchen (in Echtzeit mit `bidi: true`)
+- **[Netzwerk-Logs](/docs/devtools/wdio/network-logs)** - API-Aufrufe und Netzwerkaktivität überwachen
+- **[Metadaten](/docs/devtools/wdio/metadata)** - Session-Capabilities, Umgebung und Timing pro Browser-Session
+- **[TestLens](/docs/devtools/wdio/testlens)** - Von jedem Befehl zur Quellzeile springen, die ihn ausgelöst hat
+- **[Session-Screencast](/docs/devtools/wdio/screencast)** - Kontinuierliche `.webm`-Aufnahme der Browser-Session
+- **[Trace-Modus](/docs/devtools/wdio/trace-mode)** - Headless-Erfassung, die ein portables `trace.zip` erzeugt (kein UI-Fenster)
 
 Screencast ist die einzige Funktion mit eigenen Optionen (vollständige Liste unter [Screencast](#screencast)):
 
@@ -289,17 +285,19 @@ globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollInter
 
 ## Einschränkungen
 
-Nightwatch stellt nicht dieselbe Tiefe an Framework-Hooks bereit wie WebdriverIO. Daher gibt es einige Unterschiede zum WDIO-DevTools-Service:
+Nightwatch bietet nicht dieselbe Tiefe an Framework-Hooks wie WebdriverIO, daher gibt es einige Unterschiede zum WDIO-DevTools-Service:
 
 | Einschränkung | Detail |
 |-----------|--------|
 | Keine nativen Befehls-Hooks | Nightwatch hat keinen `beforeCommand`- / `afterCommand`-Hook. Befehle werden stattdessen über einen Browser-Proxy-Wrapper abgefangen. |
-| Begrenzter Testkontext | `browser.currentTest` liefert weniger Metadaten als der WDIO-Runner-Kontext. Testnamen und Dateipfade erfordern zusätzliche Heuristiken. |
-| Flache Suite-Verschachtelung | Nightwatch unterstützt mehrfach verschachtelte `describe`-Blöcke nicht nativ. Das Plugin meldet maximal zwei Ebenen. |
-| Verzögerte Verfügbarkeit der Ergebnisse | Testergebnisse werden erst in `afterEach` finalisiert und sind während des Tests nicht verfügbar. |
-| Screencast nur im Polling-Modus | WDIO (CDP-Push über `browser.getPuppeteer()`) und Selenium (CDP-Push über `driver.createCDPConnection`) nutzen CDP. Nightwatch fehlt ein stabiler CDP-Zugang, daher werden Bilder durch Abfragen des WebDriver-Screenshot-Endpunkts erfasst. Funktioniert in jedem Browser, den Nightwatch unterstützt. Die geringen Kosten pro Bild hängen vom Polling-Intervall ab. |
-| Trace-Aufteilung pro Test (BDD `describe/it`) | Das BDD-Interface löst den Per-Test-Hook des Plugins einmal pro Modul aus, daher fällt `traceGranularity: 'test'` auf einen sitzungsbezogenen Abschnitt zusammen. Die Interfaces Exports-Objekt (Mocha-Stil) und Cucumber erhalten eine echte Aufteilung pro Test. Siehe [Aufteilung pro Test](#per-test-slicing--the-bdd-describeit-caveat). |
-| Retry-bezogene Aufbewahrung | Nur `tracePolicy: 'retain-on-failure'` ist zuverlässig. Die anderen Retry-bezogenen Richtlinien fallen darauf zurück. |
-| Trace-Artefakte nur erzeugt | `screenshot`- / `video`-Dateien pro Test werden in das Trace-Ausgabeverzeichnis geschrieben (und bei `emitArtifactsManifest: true` ins Manifest aufgenommen), aber nicht inline an Allure angehängt. Nightwatch hat keine Live-Attach-API für Allure. |
+| Eingeschränkter Testkontext | `browser.currentTest` liefert weniger Metadaten als der WDIO-Runner-Kontext; Testnamen und Dateipfade erfordern zusätzliche Heuristiken. |
+| Flache Suite-Verschachtelung | Nightwatch unterstützt mehrfach verschachtelte `describe`-Blöcke nicht nativ; das Plugin meldet maximal zwei Ebenen. |
+| Verzögerte Verfügbarkeit von Ergebnissen | Testergebnisse werden erst in `afterEach` finalisiert und sind nicht während des Tests verfügbar. |
+| Screencast nur im Polling-Modus | Anders als WDIO (CDP-Push über `browser.getPuppeteer()`) und Selenium (CDP-Push über `driver.createCDPConnection`) fehlt Nightwatch ein stabiler CDP-Zugang, daher werden Bilder durch Polling des WebDriver-Screenshot-Endpunkts erfasst. Funktioniert in jedem Browser, den Nightwatch unterstützt; geringe Kosten pro Bild, proportional zum Polling-Intervall. |
+| Trace-Aufteilung pro Test (BDD `describe/it`) | Die BDD-Schnittstelle löst den Per-Test-Hook des Plugins einmal pro Modul aus, daher fällt `traceGranularity: 'test'` auf einen sessionweiten Abschnitt zurück. Die Exports-Object- (Mocha-Stil) und Cucumber-Schnittstellen erhalten echte Aufteilung pro Test. Siehe [Aufteilung pro Test](#per-test-slicing--the-bdd-describeit-caveat). |
+| Wiederholungsbezogene Aufbewahrung | Nur `tracePolicy: 'retain-on-failure'` ist zuverlässig; die anderen wiederholungsbezogenen Richtlinien fallen darauf zurück. |
+| Element-Waits zeigen keine Polls | Ein `waitForElement*`-Wait ist eine Zeile ohne darunter verschachtelte Einträge: Nightwatch pollt das Element über seinen eigenen Transport, den das Plugin nicht sieht. Eine `waitUntil`-Zeile verschachtelt die Befehle, die ihre Bedingung abgesetzt hat. Siehe [Waits](/docs/devtools/wdio/trace-mode#waits). |
+| Ein nie ausgeführter Wait ist eine fehlgeschlagene Zeile | Nightwatch reiht alle Befehle vorab ein, sodass ein Wait hinter einem fehlschlagenden `assert` nie ausgeführt wird. Seine Zeile wird am Ende des Tests als fehlgeschlagen, „did not run“, abgeschlossen, statt so auszusehen, als wäre sie erfolgreich gewesen. |
+| Nur erzeugte Trace-Artefakte | Per-Test-Dateien für `screenshot` / `video` werden in das Trace-Ausgabeverzeichnis geschrieben (und bei `emitArtifactsManifest: true` ins Manifest), aber nicht inline an Allure angehängt — Nightwatch hat keine Live-Attach-API für Allure. |
 
-Die Funktionsparität mit dem WebdriverIO-DevTools-Service liegt insgesamt bei etwa **80–90 %**.
+Die gesamte Funktionsparität mit dem WebdriverIO-DevTools-Service liegt bei etwa **80–90 %**.

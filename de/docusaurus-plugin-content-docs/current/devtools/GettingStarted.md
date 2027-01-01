@@ -1,13 +1,13 @@
 ---
 id: getting-started
 title: Erste Schritte
-description: "Installieren Sie WebdriverIO DevTools und führen Sie Ihren ersten Test im Live-Modus oder Trace-Modus aus, um DOM, Screenshots, Netzwerk- und Konsolenausgaben wiederzugeben."
+description: "Installieren Sie WebdriverIO DevTools und führen Sie Ihren ersten Test im Live-Modus oder Trace-Modus aus, um DOM, Screenshots, Netzwerk- und Konsolenausgabe wiederzugeben."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-WebdriverIO DevTools bietet Ihren End-to-End-Browsertests eine Entwicklertools-Oberfläche zum Ausführen, Debuggen und Untersuchen von Automatisierung – DOM-Wiedergabe, Screenshots pro Befehl, Erfassung von Netzwerk und Konsole sowie Session-Screencasts. Es läuft in zwei Modi. Der **Live-Modus** öffnet ein interaktives [Dashboard](/docs/devtools/dashboard) in einem Browserfenster, während Ihre Tests ausgeführt werden, sodass Sie diese in Echtzeit beobachten und erneut ausführen können. Der **Trace-Modus** verzichtet auf die Oberfläche und schreibt ein portables, offline nutzbares [Trace-Artefakt](/docs/devtools/wdio/trace-mode) (`trace.zip`), das Sie später im `show-trace`-Player öffnen können – ideal für CI. Diese Seite bringt Sie schnell in den Live-Modus; der Trace-Modus ist nur eine Option entfernt.
+WebdriverIO DevTools stattet Ihre End-to-End-Browsertests mit einer Developer-Tools-Oberfläche zum Ausführen, Debuggen und Untersuchen von Automatisierungen aus – DOM-Replay, Screenshots pro Befehl, Erfassung von Netzwerk- und Konsolenausgaben sowie Screencasts der Sessions. Es läuft in zwei Modi. Der **Live-Modus** öffnet ein interaktives [Dashboard](/docs/devtools/dashboard) in einem Browserfenster, während Ihre Tests ausgeführt werden, sodass Sie diese in Echtzeit beobachten und erneut ausführen können. Der **Trace-Modus** verzichtet auf die Oberfläche und schreibt ein portables, offline nutzbares [Trace-Artefakt](/docs/devtools/wdio/trace-mode) (`trace.zip`), das Sie später im `show-trace`-Player öffnen können – ideal für CI. Diese Seite bringt Sie schnell in den Live-Modus; der Trace-Modus ist nur eine Option entfernt.
 
 ## Installation & erste Ausführung
 
@@ -30,7 +30,7 @@ Installieren Sie den Service:
 npm install @wdio/devtools-service --save-dev
 ```
 
-Fügen Sie ihn zu Ihrer Testrunner-Konfiguration hinzu:
+Fügen Sie ihn Ihrer Testrunner-Konfiguration hinzu:
 
 ```ts
 // wdio.conf.ts
@@ -50,7 +50,7 @@ Funktioniert mit Mocha, Jest, Cucumber oder einem einfachen `node`-Skript – da
 npm install @wdio/selenium-devtools
 ```
 
-Fügen Sie einen einzigen Import und einen `configure`-Aufruf am Anfang Ihrer Testdatei hinzu (hier mit Mocha):
+Fügen Sie einen einzelnen Import und einen `configure`-Aufruf am Anfang Ihrer Testdatei hinzu (hier mit Mocha):
 
 ```js
 // tests/example.test.js
@@ -131,14 +131,14 @@ Auf der [Nightwatch-Seite](/docs/devtools/nightwatch) finden Sie die Einrichtung
 </TabItem>
 <TabItem value="python">
 
-Benötigt Python 3.10+, `selenium>=4.44` und Node.js 22.19+ im `PATH` (das Dashboard-Backend ist eine Node-Anwendung). Installieren Sie den Adapter und anschließend einmalig das Backend:
+Erfordert Python 3.10+, `selenium>=4.44` sowie Node.js 22.23.4+, 24.22.1+ oder 26.12.1+ im `PATH` (das Dashboard-Backend ist eine Node-Anwendung). Installieren Sie den Adapter und anschließend einmalig das Backend:
 
 ```bash
 pip install selenium-devtools-py
 selenium-devtools install-backend
 ```
 
-Unter pytest müssen Sie nichts in Ihren Testdateien ändern. Aktivieren Sie die Erfassung mit einem Flag:
+Unter pytest müssen Sie nichts in Ihre Testdateien einfügen. Aktivieren Sie die Erfassung mit einem Flag:
 
 ```bash
 pytest --devtools tests/          # Live-Dashboard
@@ -152,6 +152,7 @@ In den Python-Tabs auf der [Selenium-Seite](/docs/devtools/selenium) finden Sie 
 
 ## Nächste Schritte
 
+- **Einen fehlschlagenden Test debuggen**: Schritt-für-Schritt-Anleitungen für [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) und [Nightwatch](/docs/devtools/debug-nightwatch-tests), auf Ihrem Rechner und in CI.
 - **[Trace-Modus](/docs/devtools/wdio/trace-mode)** – setzen Sie `mode: 'trace'`, um die Oberfläche zu überspringen und ein portables, offline nutzbares Trace-Artefakt für CI zu erzeugen.
 - **[Konfigurationsreferenz](/docs/devtools/reference)**: alle Optionen aller Adapter.
 - **[Mobile Testing](/docs/devtools/mobile)**: Appium-Sessions erfassen.

@@ -35,7 +35,7 @@ Un objeto mock contiene las siguientes propiedades:
 
 ## Métodos
 
-Los objetos mock proporcionan varios comandos, enumerados en la sección `mock`, que permiten a los usuarios modificar el comportamiento de la solicitud o la respuesta.
+Los objetos mock proporcionan varios comandos, enumerados en la sección `mock`, que permiten a los usuarios modificar el comportamiento de la solicitud o de la respuesta.
 
 - [`abort`](/docs/api/mock/abort)
 - [`abortOnce`](/docs/api/mock/abortOnce)
@@ -49,9 +49,9 @@ Los objetos mock proporcionan varios comandos, enumerados en la sección `mock`,
 
 ## Eventos
 
-El objeto mock es un EventEmitter y se emiten un par de eventos para tus casos de uso.
+El objeto mock es un EventEmitter y emite un par de eventos para tus casos de uso.
 
-Aquí hay una lista de eventos.
+Aquí tienes una lista de eventos.
 
 ### `request`
 
@@ -95,7 +95,7 @@ interface FailEvent {
 
 ### `match`
 
-Este evento se emite cuando se agrega una nueva coincidencia, antes de `continue` u `overwrite`. La coincidencia se pasa en el callback del evento.
+Este evento se emite cuando se añade una nueva coincidencia, antes de `continue` u `overwrite`. La coincidencia se pasa en el callback del evento.
 
 Interfaz de la coincidencia:
 ```ts
@@ -103,15 +103,15 @@ interface MatchEvent {
     url: string // URL de la solicitud (sin fragmento).
     urlFragment?: string // Fragmento de la URL solicitada que comienza con almohadilla, si está presente.
     method: string // Método de la solicitud HTTP.
-    headers: Record<string, string> // Encabezados de la solicitud HTTP.
+    headers: Record<string, string> // Cabeceras de la solicitud HTTP.
     postData?: string // Datos de la solicitud HTTP POST.
     hasPostData?: boolean // True cuando la solicitud tiene datos POST.
-    mixedContentType?: MixedContentType // El tipo de exportación de contenido mixto de la solicitud.
+    mixedContentType?: MixedContentType // El tipo de contenido mixto de la solicitud.
     initialPriority: ResourcePriority // Prioridad de la solicitud del recurso en el momento en que se envía la solicitud.
-    referrerPolicy: ReferrerPolicy // La política de referencia de la solicitud, según se define en https://www.w3.org/TR/referrer-policy/
+    referrerPolicy: ReferrerPolicy // La política de referencia de la solicitud, tal como se define en https://www.w3.org/TR/referrer-policy/
     isLinkPreload?: boolean // Si se carga mediante link preload.
     body: string | Buffer | JsonCompatible // Cuerpo de la respuesta del recurso real.
-    responseHeaders: Record<string, string> // Encabezados de la respuesta HTTP.
+    responseHeaders: Record<string, string> // Cabeceras de la respuesta HTTP.
     statusCode: number // Código de estado de la respuesta HTTP.
     mockedResponse?: string | Buffer // Si el mock que emite el evento también modificó su respuesta.
 }
@@ -119,7 +119,29 @@ interface MatchEvent {
 
 ### `continue`
 
-Este evento se emite cuando la respuesta de red no ha sido sobrescrita ni interrumpida, o si la respuesta ya fue enviada por otro mock. Se pasa `requestId` en el callback del evento.
+Este evento se emite cuando la respuesta de red no ha sido sobrescrita ni interrumpida, o si la respuesta ya fue enviada por otro mock. `requestId` se pasa en el callback del evento.
+
+## Qué mock responde a una solicitud
+
+Varios mocks pueden coincidir con una misma solicitud. En cada fase de la solicitud (antes de que se envíe la solicitud y cuando comienza la respuesta), un único mock actúa sobre ella, en este orden:
+
+1. Un mock que actúa (`respond`, `abort`, `request`) tiene prioridad sobre un mock que solo deja pasar la solicitud, como un spy o un mock que ya agotó sus llamadas `once`.
+2. Un mock de una pestaña o de una prueba paralela tiene prioridad sobre un mock de toda la sesión creado con `browser.mock()`.
+3. Gana el mock que se creó primero.
+
+Los demás mocks emiten `continue` para esta solicitud. Un `abort()` que cede el paso y hace fallar la solicitud cuando comienza la respuesta emite `fail` en su lugar.
+
+Cada fase tiene su propio ganador, por lo que dos mocks pueden actuar sobre una misma solicitud. Por ejemplo, una sobrescritura `request()` de una pestaña puede cambiar la solicitud, y luego un `respond()` de toda la sesión puede reemplazar la respuesta.
+
+`browser.mock()` reemplaza un mock existente solo cuando la definición de la URL y el ámbito (toda la sesión, pestaña o prueba paralela) son los mismos.
+
+Si un mock espera la respuesta (por ejemplo, con un filtro `statusCode`) y la respuesta no coincide, en Chrome responde el siguiente mock en este orden. En Firefox, un mock que espera la respuesta no puede enviar un cuerpo después de que la solicitud haya salido. Cede el paso a un mock que responde antes, y WebdriverIO registra una advertencia por cada uno de esos mocks.
+
+Un mock que cede el paso antes de que se envíe la solicitud permite que la solicitud llegue al servidor. Su sobrescritura `request()` o `redirect()` no se aplica a esta solicitud. Esto también es válido para un `abort()` y para un `respond()` con `fetchResponse: false`. Cuando un `respond()` de este tipo responde en la fase de respuesta, envía el estado 200, o su opción `statusCode`. En Firefox, no puede enviar un cuerpo en la fase de respuesta, por lo que la respuesta real pasa. En Chrome, un `abort()` de toda la sesión que cede el paso a un mock que espera la respuesta hace fallar la solicitud solo después de que el servidor haya respondido, y solo cuando la respuesta no coincide con el filtro de ese mock. El mismo traspaso se aplica entre dos mocks de `browser.mock()` cuando el más antiguo espera la respuesta. En Firefox, el `abort()` gana antes de que se envíe la solicitud.
+
+Si una función de filtro o un manejador del evento `request` de un mock coincidente lanza un error, WebdriverIO registra el error y hace fallar la solicitud.
+
+Este orden se aplica a los mocks de un objeto browser. Dos clientes `attach()` de una misma sesión no lo comparten: un mock de un cliente no cede el paso a un mock del otro cliente. Pero un `browser.mock()` con la misma definición de URL en un cliente reemplaza el mock del otro cliente, porque ambos clientes usan la misma sesión.
 
 ## Ejemplos
 
@@ -127,7 +149,7 @@ Obtener el número de solicitudes pendientes:
 
 ```js
 let pendingRequests = 0
-const mock = await browser.mock('**') // es importante coincidir con todas las solicitudes; de lo contrario, el valor resultante puede ser muy confuso.
+const mock = await browser.mock('**') // es importante que coincida con todas las solicitudes; de lo contrario, el valor resultante puede ser muy confuso.
 mock.on('request', ({request}) => {
     pendingRequests++
     console.log(`matched request to ${request.url}, pending ${pendingRequests} requests`)
@@ -167,7 +189,7 @@ browser.addCommand('loadPageWithout404', (url, {selector, predicate}) => new Pro
 await browser.loadPageWithout404(browser, 'some/url', { selector: 'main' })
 ```
 
-Determinar si se usó el valor de respuesta del mock:
+Determinar si se utilizó el valor de respuesta del mock:
 
 ```js
 const firstMock = await browser.mock('**/foo/**')
@@ -189,4 +211,4 @@ secondMock.on('continue', () => {
 })
 ```
 
-En este ejemplo, `firstMock` se definió primero y tiene una llamada a `respondOnce`, por lo que el valor de respuesta de `secondMock` no se usará para la primera solicitud, pero sí se usará para el resto.
+En este ejemplo, `firstMock` se definió primero y tiene una llamada `respondOnce`, por lo que el valor de respuesta de `secondMock` no se usará para la primera solicitud. Después de que `firstMock` haya usado su respuesta, solo deja pasar las solicitudes, por lo que el valor de respuesta de `secondMock` se usa para el resto de ellas.

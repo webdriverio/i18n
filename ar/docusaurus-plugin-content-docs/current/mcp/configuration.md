@@ -1,10 +1,10 @@
 ---
 id: configuration
 title: الإعدادات
-description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خيارات الجلسة والمتصفح والأجهزة المحمولة ومزودي الخدمات السحابية واكتشاف العناصر و Appium."
+description: "إعداد خادم WebdriverIO MCP، بما في ذلك خيارات الجلسة والمتصفح والأجهزة المحمولة ومزودي الخدمات السحابية واكتشاف العناصر وAppium."
 ---
 
-توثق هذه الصفحة جميع خيارات الإعداد لخادم WebdriverIO MCP.
+توثّق هذه الصفحة جميع خيارات الإعداد لخادم WebdriverIO MCP.
 
 ## إعدادات خادم MCP
 
@@ -12,7 +12,7 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 ### الإعداد الأساسي
 
-قم بتحرير ملف إعدادات MCP الخاص بك (مثل `./.mcp.json`) وأضف ما يلي:
+عدّل ملف إعداد MCP الخاص بك (مثل `./.mcp.json`) وأضف ما يلي:
 
 ```json
 {
@@ -25,29 +25,45 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 }
 ```
 
+## متغيرات البيئة
+
+يقرأ الخادم هذه المتغيرات من البيئة التي تشغّله.
+
+| المتغير                | القيمة الافتراضية       | الوصف                                                                                                                                                                                                                                                                                  |
+| ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WDIO_MCP_TOOLS`        | غير مُعيَّن         | اضبطه على `all` لعرض جميع الأدوات منذ بدء التشغيل. افتراضيًا، تبقى الأدوات التي لا تنطبق على منصة الجلسة الحالية، والأدوات الموجودة في المجموعات الاختيارية، مخفية حتى تبدأ جلسة مطابقة أو يستدعي العميل `enable_tools`. استخدم `all` للعملاء الذين يتجاهلون تغييرات قائمة الأدوات.    |
+| `WDIO_MCP_NETWORK_LOGS` | `none`        | القيمة الافتراضية لـ `networkLogs` في `start_session`: `none` أو `failures` أو `all`. تتجاوزها وسيطة `networkLogs` في الاستدعاء. تؤدي القيمة غير الصالحة إلى فشل بدء تشغيل الخادم.                                                                                                                           |
+| `WDIO_MCP_CACHE_DIR`    | `~/.wdio-mcp` | المجلد الخاص بمجموعة وثائق WebdriverIO المخزنة مؤقتًا والمستخدمة بواسطة `query_docs` وموارد `wdio://docs/*`.                                                                                                                                                                                     |
+| `APPIUM_URL`            | `127.0.0.1`   | اسم المضيف لخادم Appium المحلي، بدون بروتوكول.                                                                                                                                                                                                                                       |
+| `APPIUM_URL_PORT`       | `4723`        | منفذ خادم Appium المحلي.                                                                                                                                                                                                                                                             |
+| `APPIUM_PATH`           | `/`           | المسار الأساسي لخادم Appium المحلي.                                                                                                                                                                                                                                                        |
+| `APPIUM_PROTOCOL`       | `http`        | بروتوكول خادم Appium المحلي.                                                                                                                                                                                                                                                         |
+
+يتجاوز `appiumConfig` في `start_session` قيم `APPIUM_*` لتلك الجلسة.
+
 ## خيارات الجلسة
 
-يتم تمرير جميع خيارات الجلسة إلى أداة `start_session`. توجد أداة موحدة واحدة لجلسات المتصفح والأجهزة المحمولة؛ حيث يحدد المعامل `platform` نوع الجلسة.
+تُمرَّر جميع خيارات الجلسة إلى أداة `start_session`. توجد أداة موحدة واحدة لجلسات المتصفح والأجهزة المحمولة؛ ويحدد المعامل `platform` نوع الجلسة.
 
 ### الخيارات المشتركة
 
 #### `platform`
 
-<Option type={`"browser" | "ios" | "android"`} required="Yes">
+<Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
-المنصة المراد أتمتتها.
+المنصة المراد أتمتتها. راجع [خيارات جلسة Electron](#electron-session-options) للقيمة `"electron"`.
 
 </Option>
 #### `provider`
 
-<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot"`} default={`"local"`} required="No">
+<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
-مكان تشغيل الجلسة. استخدم اسم مزود خدمة سحابية للأجهزة البعيدة؛ ويتطلب كل منها متغيرات البيئة الخاصة به. راجع [مزودو الخدمات السحابية](./cloud-providers) للحصول على التفاصيل.
+مكان تشغيل الجلسة. استخدم اسم مزود خدمة سحابية للأجهزة البعيدة؛ يتطلب كل منها متغيرات البيئة الخاصة به. استخدم `external` لأي نقطة نهاية W3C WebDriver. راجع [مزودو الخدمات السحابية](./cloud-providers) لمزيد من التفاصيل.
 
 </Option>
 ## خيارات جلسة المتصفح
 
-خيارات لجلسات `platform: "browser"`.
+خيارات جلسات `platform: "browser"`.
 
 ### `browser`
 
@@ -60,26 +76,26 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 <Option type="string" default={`"latest"`} required="No">
 
-إصدار المتصفح. لمزودي الخدمات السحابية فقط (الافتراضي: الأحدث).
+إصدار المتصفح. لمزودي الخدمات السحابية فقط (الافتراضي: latest).
 
 </Option>
 ### `os` / `osVersion`
 
 <Option type="string" required="No">
 
-نظام التشغيل لجلسات المتصفح لدى مزودي الخدمات السحابية. أمثلة: `os: "Windows"`، `osVersion: "11"` أو `os: "OS X"`، `osVersion: "Sequoia"`.
+نظام التشغيل لجلسات المتصفح لدى مزودي الخدمات السحابية. القيم خاصة بكل مزود وتُمرَّر دون تغيير؛ راجع [قيم نظام التشغيل](./cloud-providers#operating-system-values).
 
 </Option>
 ### `headless`
 
 <Option type="boolean" default="true" required="No">
 
-تشغيل المتصفح في الوضع بدون واجهة (بدون نافذة مرئية). اضبطه على `false` لرؤية المتصفح.
+تشغيل المتصفح في الوضع الخفي (headless) بدون نافذة مرئية. اضبطه على `false` لرؤية المتصفح.
 
 </Option>
 ### `windowWidth`
 
-<Option type="number" default="1920" required="No">
+<Option type="number" default="1280" required="No">
 
 -   **النطاق:** `400` - `3840`
 
@@ -88,7 +104,7 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 </Option>
 ### `windowHeight`
 
-<Option type="number" default="1080" required="No">
+<Option type="number" default="800" required="No">
 
 -   **النطاق:** `400` - `2160`
 
@@ -99,26 +115,26 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 <Option type="string" required="No">
 
-عنوان URL للانتقال إليه مباشرة بعد بدء تشغيل المتصفح. أكثر كفاءة من استدعاء `start_session` متبوعًا بـ `navigate` بشكل منفصل.
+عنوان URL المراد الانتقال إليه فور بدء تشغيل المتصفح. أكثر كفاءة من استدعاء `start_session` ثم `navigate` بشكل منفصل.
 
 </Option>
 ### `attach`
 
 <Option type="boolean" default="false" required="No">
 
-الارتباط بنسخة Chrome موجودة بدلاً من تشغيل نسخة جديدة. استخدمه بعد `launch_chrome` للاتصال عبر CDP.
+الارتباط بنسخة Chrome موجودة بدلًا من تشغيل نسخة جديدة. استخدمه بعد `launch_chrome` للاتصال عبر CDP.
 
 </Option>
 ### `attachConfig`
 
 <Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="No">
 
-إعدادات اتصال التصحيح عن بُعد في Chrome. ينطبق فقط عندما يكون `attach: true`.
+إعدادات اتصال التصحيح البعيد لـ Chrome. ينطبق فقط عند `attach: true`.
 
 </Option>
 ## خيارات جلسة الأجهزة المحمولة
 
-خيارات لجلسات `platform: "ios"` أو `platform: "android"`.
+خيارات جلسات `platform: "ios"` أو `platform: "android"`.
 
 ### `deviceName`
 
@@ -136,24 +152,24 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 <Option type="string" required="No">
 
-إصدار نظام التشغيل للجهاز/المحاكي (مثل `"18.0"` لنظام iOS، و`"14"` لنظام Android).
+إصدار نظام تشغيل الجهاز/المحاكي (مثل `"18.0"` لنظام iOS، و`"14"` لنظام Android).
 
 </Option>
 ### `automationName`
 
 <Option type={`"XCUITest" | "UiAutomator2"`} required="No">
 
-مشغل الأتمتة. القيمة الافتراضية هي `XCUITest` لنظام iOS و`UiAutomator2` لنظام Android.
+مشغّل الأتمتة. القيمة الافتراضية هي `XCUITest` لنظام iOS و`UiAutomator2` لنظام Android.
 
 </Option>
 ### `udid`
 
 <Option type="string" required="No (Required for real iOS devices)">
 
-المعرف الفريد للجهاز. مطلوب لأجهزة iOS الحقيقية (معرف مكون من 40 حرفًا).
+المعرّف الفريد للجهاز. مطلوب لأجهزة iOS الحقيقية (معرّف مكوّن من 40 حرفًا).
 
 **العثور على UDID:**
--   **iOS:** قم بتوصيل الجهاز، وافتح Finder، وانقر على الجهاز ← الرقم التسلسلي (انقر لإظهار UDID)
+-   **iOS:** وصّل الجهاز، وافتح Finder، وانقر على الجهاز ← الرقم التسلسلي (انقر لإظهار UDID)
 -   **Android:** شغّل `adb devices` في الطرفية
 
 </Option>
@@ -168,21 +184,21 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 -   جهاز iOS حقيقي: ملف `.ipa`
 -   Android: ملف `.apk`
 
-يجب إما توفير `appPath`، أو `noReset: true` للاتصال بتطبيق قيد التشغيل بالفعل.
+يجب إما توفير `appPath`، أو استخدام `noReset: true` للاتصال بتطبيق قيد التشغيل بالفعل.
 
 </Option>
 ### `app`
 
 <Option type="string" required="No">
 
-عنوان URL للتطبيق لدى مزود الخدمة السحابية (`bs://...` لـ BrowserStack، و`storage:filename=` لـ Sauce Labs، و`lt://...` لـ TestMu، و app_url لـ TestingBot) أو `customId`. يُستخدم بدلاً من `appPath` لجلسات الأجهزة المحمولة السحابية.
+عنوان URL للتطبيق لدى مزود الخدمة السحابية (`bs://...` لـ BrowserStack، و`storage:filename=` لـ Sauce Labs، و`lt://...` لـ TestMu، وapp_url لـ TestingBot، و`cloud:<name>` لـ Digital.ai) أو `customId`. يُستخدم بدلًا من `appPath` لجلسات الأجهزة المحمولة السحابية.
 
 </Option>
 ### `appWaitActivity`
 
 <Option type="string" required="No (Android only)">
 
-النشاط (Activity) الذي يجب انتظاره عند تشغيل التطبيق. إذا لم يتم تحديده، يُستخدم النشاط الرئيسي/المُشغِّل للتطبيق.
+النشاط (Activity) المراد انتظاره عند تشغيل التطبيق. إذا لم يُحدَّد، يُستخدم النشاط الرئيسي/نشاط التشغيل للتطبيق.
 
 **مثال:** `"com.example.app.MainActivity"`
 
@@ -193,9 +209,9 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 <Option type="boolean" required="No">
 
-الحفاظ على حالة التطبيق بين الجلسات. عندما يكون `true`:
+الحفاظ على حالة التطبيق بين الجلسات. عند `true`:
 -   يتم الحفاظ على بيانات التطبيق (حالة تسجيل الدخول، التفضيلات، إلخ)
--   سيتم **فصل** الجلسة بدلاً من إغلاقها (يبقي التطبيق قيد التشغيل)
+-   ستقوم الجلسة **بفك الارتباط** بدلًا من الإغلاق (يبقى التطبيق قيد التشغيل)
 -   يمكن استخدامه بدون `appPath` للاتصال بتطبيق قيد التشغيل بالفعل
 
 </Option>
@@ -205,7 +221,7 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 إعادة تعيين التطبيق بالكامل قبل الجلسة:
 -   iOS: يلغي تثبيت التطبيق ثم يعيد تثبيته
--   Android: يمسح بيانات التطبيق وذاكرة التخزين المؤقت
+-   Android: يمسح بيانات التطبيق وذاكرته المؤقتة
 
 اضبط `fullReset: false` مع `noReset: true` للحفاظ على حالة التطبيق بالكامل.
 
@@ -216,7 +232,7 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 <Option type="number" default="300" required="No">
 
-المدة (بالثواني) التي سينتظرها Appium لأمر جديد قبل إنهاء الجلسة. قم بزيادتها لجلسات التصحيح الأطول.
+المدة (بالثواني) التي سينتظرها Appium لأمر جديد قبل إنهاء الجلسة. زِدها لجلسات التصحيح الأطول.
 
 </Option>
 ### المعالجة التلقائية
@@ -243,12 +259,12 @@ description: "قم بإعداد خادم WebdriverIO MCP، بما في ذلك خ
 
 <Option type="boolean" default="false" required="No">
 
-رفض تنبيهات النظام بدلاً من قبولها. له الأولوية على `autoAcceptAlerts` عندما يكون `true`.
+رفض تنبيهات النظام بدلًا من قبولها. له الأولوية على `autoAcceptAlerts` عند `true`.
 
 </Option>
-### الاتصال بخادم Appium
+### اتصال خادم Appium
 
-تجاوز إعدادات الاتصال بخادم Appium لكل جلسة على حدة باستخدام `appiumConfig`:
+تجاوز اتصال خادم Appium لكل جلسة على حدة باستخدام `appiumConfig`:
 
 ```js
 start_session({
@@ -261,9 +277,29 @@ start_session({
 
 #### `appiumConfig`
 
-<Option type={`{ host?: string; port?: number; path?: string }`} required="No">
+<Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
-الاتصال بخادم Appium. القيمة الافتراضية هي `{ host: "127.0.0.1", port: 4723, path: "/" }`.
+اتصال خادم Appium. القيم الافتراضية مأخوذة من متغيرات البيئة `APPIUM_*`، أو `{ host: "127.0.0.1", port: 4723, path: "/" }` عندما لا تكون مُعيَّنة.
+
+</Option>
+## خيارات جلسة Electron
+
+خيارات جلسات `platform: "electron"`. يعمل Electron محليًا فقط (`provider: "local"`)، ويدير الخادم دورة حياته: لا يمكن الارتباط بجلسات Electron، ولا يمكن لـ `close_session` فك ارتباطها.
+
+وجّه الجلسة إلى التطبيق باستخدام `electronRootDir`، أو باستخدام `capabilities` التي تحتوي على `wdio:electronServiceOptions` مع `appBinaryPath` أو `appEntryPoint`.
+
+### `electronRootDir`
+
+<Option type="string" required="Conditional">
+
+جذر المشروع المستخدم لاكتشاف إعدادات Electron Builder أو Forge. مطلوب ما لم تضبط `capabilities` القيمة `wdio:electronServiceOptions` مع `appBinaryPath` أو `appEntryPoint`.
+
+</Option>
+### `electronDeeplinkScheme`
+
+<Option type="string" required="No">
+
+مخطط URI بدون النقطتين (على سبيل المثال `myapp`) الذي يستخدمه `trigger_electron_deeplink`. يُخزَّن بأحرف صغيرة.
 
 </Option>
 ## خيارات مزودي الخدمات السحابية
@@ -272,58 +308,59 @@ start_session({
 
 يتطلب كل مزود خدمة سحابية متغيرات البيئة الخاصة به:
 
-| المزود       | متغير اسم المستخدم      | متغير مفتاح الوصول        |
-| ------------ | ----------------------- | ------------------------- |
-| BrowserStack | `BROWSERSTACK_USERNAME` | `BROWSERSTACK_ACCESS_KEY` |
-| Sauce Labs   | `SAUCE_USERNAME`        | `SAUCE_ACCESS_KEY`        |
-| TestMu       | `TESTMU_USERNAME`       | `TESTMU_ACCESS_KEY`       |
-| TestingBot   | `TESTINGBOT_KEY`        | `TESTINGBOT_SECRET`       |
+| المزود     | متغير اسم المستخدم            | متغير مفتاح الوصول       |
+| ------------ | ---------------------------- | ------------------------- |
+| BrowserStack | `BROWSERSTACK_USERNAME`      | `BROWSERSTACK_ACCESS_KEY` |
+| Sauce Labs   | `SAUCE_USERNAME`             | `SAUCE_ACCESS_KEY`        |
+| TestMu       | `TESTMU_USERNAME`            | `TESTMU_ACCESS_KEY`       |
+| TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       |
+| Digital.ai   | `DIGITALAI_CLOUD_URL` (المضيف) | `DIGITALAI_ACCESS_KEY`    |
 
-قم بتعيين هذه المتغيرات قبل بدء تشغيل خادم MCP.
+اضبط هذه المتغيرات قبل بدء تشغيل خادم MCP.
 
 ### `region`
 
 <Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="No">
 
-منطقة مركز بيانات Sauce Labs. يتم تجاهله لدى المزودين الآخرين.
+منطقة مركز بيانات Sauce Labs. يُتجاهل للمزودين الآخرين.
 
 </Option>
 ### `tunnel`
 
 <Option type={`boolean | "external"`} default="false" required="No">
 
-تفعيل توجيه النفق المحلي لجلسات مزودي الخدمات السحابية (للوصول إلى localhost وبيئات الاختبار المرحلية والخدمات الداخلية).
+تفعيل توجيه النفق المحلي لجلسات مزودي الخدمات السحابية (للوصول إلى localhost وبيئات الاختبار المرحلية والخدمات الداخلية). تقوم BrowserStack وSauce Labs وTestMu وTestingBot فقط بتشغيل الأنفاق؛ لا يدعم Digital.ai الأنفاق، لذا لا يكون لهذا الخيار أي تأثير هناك.
 
--   `true` — بدء النفق تلقائيًا قبل الجلسة وإيقافه عند الإغلاق
--   `"external"` — النفق قيد التشغيل بالفعل خارجيًا؛ يقوم فقط بتعيين العلامات المناسبة للمزود
+-   `true` — تشغيل النفق تلقائيًا قبل الجلسة وإيقافه عند الإغلاق
+-   `"external"` — النفق قيد التشغيل بالفعل خارجيًا؛ يضبط فقط العلامات المناسبة للمزود
 
-قبل استخدام `true`، اقرأ مورد الملف الثنائي المحلي الخاص بالمزود (`wdio://browserstack/local-binary`، أو `wdio://saucelabs/local-binary`، أو `wdio://testmu/local-binary`، أو `wdio://testingbot/local-binary`) للحصول على تعليمات الإعداد الخاصة بنظام التشغيل والبنية لديك.
+قبل استخدام `true`، اقرأ مورد الملف التنفيذي المحلي للمزود (`wdio://browserstack/local-binary` أو `wdio://saucelabs/local-binary` أو `wdio://testmu/local-binary` أو `wdio://testingbot/local-binary`) للحصول على تعليمات الإعداد الخاصة بنظام التشغيل والبنية لديك.
 
 </Option>
 ### `tunnelName`
 
 <Option type="string" required="No">
 
-اسم معرف النفق. مطلوب عندما يكون `tunnel: "external"` لمطابقة النفق قيد التشغيل. عندما يكون `tunnel: true`، يتم إنشاء اسم فريد تلقائيًا إذا لم يتم توفيره.
+اسم معرّف النفق. مطلوب عند `tunnel: "external"` لمطابقة النفق قيد التشغيل. عند `tunnel: true`، يُنشأ اسم فريد تلقائيًا إذا لم يُقدَّم.
 
 </Option>
 ### `reporting`
 
 <Option type={`{ project?: string; build?: string; session?: string }`} required="No">
 
-تسميات جلسة مزود الخدمة السحابية التي تظهر في لوحة تحكم المزود. يعمل بشكل متطابق عبر BrowserStack و Sauce Labs و TestMu و TestingBot.
+تسميات الجلسة لدى مزود الخدمة السحابية والتي تظهر في لوحة التحكم الخاصة به. يعمل بشكل متطابق عبر BrowserStack وSauce Labs وTestMu وTestingBot. يستخدم Digital.ai تسمية الجلسة، أو تسمية المشروع عند عدم تعيينها، كاسم للاختبار؛ ولا تُرسَل `build`.
 
 </Option>
 ### `trace`
 
 <Option type="boolean" default="false" required="No">
 
-تفعيل تسجيل التتبع. ينتج ملف zip بصيغة `.trace` متوافقًا مع Playwright يُحفظ في `.trace/` عند `close_session`. اعرض التتبعات على [player.vibium.dev](https://player.vibium.dev).
+تفعيل تسجيل التتبع. عند إغلاق الجلسة، أو عندما يستبدلها استدعاء لاحق لـ `start_session`، يكتب الخادم ملف zip متوافقًا مع Playwright إلى `.trace/` في مجلد العمل، باسم `<timestamp>-<id8>.zip`. حيث `<timestamp>` هو وقت ISO مع استبدال `:` و`.` بـ `-`، و`<id8>` هي أول ثمانية أحرف من معرّف الجلسة. راجع [عرض التتبعات](#viewing-traces).
 
 </Option>
 ## خيارات اكتشاف العناصر
 
-خيارات لأداة `get_elements`.
+خيارات أداة `get_elements`.
 
 ### `inViewportOnly`
 
@@ -350,13 +387,13 @@ start_session({
 تضمين إحداثيات المربع المحيط بالعنصر (x، y، العرض، الارتفاع) في الاستجابة.
 
 </Option>
-### الترقيم
+### ترقيم الصفحات
 
 #### `limit`
 
 <Option type="number" default="0 (unlimited)" required="No">
 
-الحد الأقصى لعدد العناصر المراد إرجاعها.
+الحد الأقصى لعدد العناصر المُرجعة.
 
 </Option>
 #### `offset`
@@ -373,20 +410,20 @@ Get elements with limit 20 and offset 20
 </Option>
 ## خيارات شجرة إمكانية الوصول
 
-خيارات لأداة `get_accessibility_tree` (للمتصفح فقط).
+خيارات أداة `get_accessibility_tree`، والتي تُعرض فقط لجلسات Electron. تستخدم المتصفحات `snapshot`.
 
 ### `limit`
 
 <Option type="number" default="0 (unlimited)" required="No">
 
-الحد الأقصى لعدد العقد المراد إرجاعها.
+الحد الأقصى لعدد العُقد المُرجعة.
 
 </Option>
 ### `offset`
 
 <Option type="number" default="0" required="No">
 
-عدد العقد المراد تخطيها لأغراض الترقيم.
+عدد العُقد المراد تخطيها لترقيم الصفحات.
 
 </Option>
 ### `roles`
@@ -407,62 +444,86 @@ Get accessibility tree filtered to button and link roles
 
 لا تأخذ أداة `get_screenshot` أي معاملات. تتم معالجة لقطات الشاشة تلقائيًا:
 
-| التحسين            | القيمة   | الوصف                                                       |
-| ------------------ | -------- | ----------------------------------------------------------- |
-| الحد الأقصى للأبعاد | 2000px   | يتم تصغير الصور التي يزيد حجمها عن 2000px                   |
-| الحد الأقصى لحجم الملف | 1MB      | يتم ضغط الصور لتبقى أقل من 1MB                              |
-| الصيغة             | PNG/JPEG | PNG مع أقصى ضغط؛ و JPEG إذا لزم الأمر لتقليل الحجم          |
+| التحسين  | القيمة    | الوصف                                       |
+| ------------- | -------- | ------------------------------------------------- |
+| الحد الأقصى للأبعاد | 2000px   | يتم تصغير الصور الأكبر من 2000px         |
+| الحد الأقصى لحجم الملف | 1MB      | يتم ضغط الصور لتبقى أقل من 1MB           |
+| الصيغة        | PNG/JPEG | PNG بأقصى ضغط؛ JPEG إذا لزم الأمر لتقليل الحجم |
+
+## عرض التتبعات
+
+`wdio-show-trace` هو ملف تنفيذي (bin) ضمن حزمة `@wdio/mcp`. يقدّم ملف zip تتبع واحدًا على منفذ محلي ويفتحه في عارض التتبع على [player.vibium.dev](https://player.vibium.dev).
+
+```sh
+# Newest zip in ./.trace
+npx -p @wdio/mcp wdio-show-trace
+
+# A specific zip
+npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
+```
+
+بدون تحديد مسار، يفتح أحدث ملف `.zip` في `./.trace` حسب وقت التعديل. اضغط Ctrl+C لإيقاف الخادم.
 
 ## سلوك الجلسة
 
 ### أنواع الجلسات
 
-| النوع     | الوصف                | الفصل التلقائي                                  |
-| --------- | -------------------- | ----------------------------------------------- |
-| `browser` | جلسة متصفح           | لا                                              |
-| `ios`     | جلسة تطبيق iOS       | نعم (إذا كان `noReset: true` أو لا يوجد `appPath`) |
-| `android` | جلسة تطبيق Android   | نعم (إذا كان `noReset: true` أو لا يوجد `appPath`) |
+| النوع       | الوصف          | فك الارتباط التلقائي                              |
+| ---------- | -------------------- | ---------------------------------------- |
+| `browser`  | جلسة متصفح      | لا                                       |
+| `electron` | جلسة تطبيق Electron | لا                                       |
+| `ios`      | جلسة تطبيق iOS      | نعم (إذا كان `noReset: true` أو لا يوجد `appPath`) |
+| `android`  | جلسة تطبيق Android  | نعم (إذا كان `noReset: true` أو لا يوجد `appPath`) |
 
-### نموذج الجلسة الواحدة
+### الجلسات المسماة
 
-يعمل خادم MCP وفق **نموذج الجلسة الواحدة**:
+يمكن للخادم تشغيل عدة جلسات في وقت واحد. لكل جلسة معرّف جلسة، ويمكن أن يكون لها اسم أيضًا.
 
--   يمكن أن تكون جلسة متصفح واحدة فقط أو جلسة تطبيق واحدة نشطة في وقت واحد
--   سيؤدي بدء جلسة جديدة إلى إغلاق/فصل الجلسة الحالية
--   يتم الحفاظ على حالة الجلسة بشكل عام عبر استدعاءات الأدوات
+-   امنح الجلسة اسمًا عبر `name` في `start_session` أو `attach_session`. يجب أن تكون الأسماء فريدة بين الجلسات النشطة.
+-   يستبدل `onExisting: "close"` (الافتراضي) الجلسة النشطة. ويترك `onExisting: "keep"` الجلسات الموجودة قيد التشغيل. لا تصبح الجلسة المُحتفَظ بها هي الافتراضية عندما توجد جلسة افتراضية بالفعل، لذا استهدفها بالاسم.
+-   مرّر `session` (اسمًا أو معرّف جلسة) إلى أي أداة لاستهداف تلك الجلسة. بدونه، تعمل الأداة على الجلسة الافتراضية.
+-   تبدأ النتائج الصادرة عن استدعاء مُستهدَف، أو عن أي استدعاء أثناء وجود أكثر من جلسة نشطة، بـ `[session: <name> (<id8>)]`. وتظهر الجلسات غير المسماة بـ `[session: <id8>]`.
+-   تُرجع الأداة التي لا تنطبق على منصة الجلسة خطأً لتلك الجلسة.
+-   تبقى الأسماء فقط طوال فترة تشغيل عملية الخادم.
 
-### الفصل مقابل الإغلاق
+```js
+start_session({ name: "shop", platform: "browser", browser: "chrome", navigationUrl: "https://example.com" })
+start_session({ name: "admin", onExisting: "keep", platform: "browser", browser: "firefox" })
+snapshot({ session: "admin" })
+```
 
-| الإجراء          | `detach: false` (إغلاق)        | `detach: true` (فصل)                              |
-| ---------------- | ------------------------------ | ------------------------------------------------- |
-| المتصفح          | يغلق المتصفح بالكامل           | يبقي المتصفح قيد التشغيل، ويقطع اتصال WebDriver   |
-| تطبيق الهاتف     | ينهي التطبيق                   | يبقي التطبيق قيد التشغيل في حالته الحالية         |
-| حالة الاستخدام   | بداية نظيفة للجلسة التالية     | الحفاظ على الحالة، الفحص اليدوي                   |
+### فك الارتباط مقابل الإغلاق
+
+| الإجراء     | `detach: false` (إغلاق)      | `detach: true` (فك الارتباط)                      |
+| ---------- | ---------------------------- | -------------------------------------------- |
+| المتصفح    | يغلق المتصفح بالكامل    | يُبقي المتصفح قيد التشغيل، ويقطع اتصال WebDriver |
+| تطبيق الجوال | ينهي التطبيق               | يُبقي التطبيق قيد التشغيل في حالته الحالية           |
+| حالة الاستخدام   | بداية نظيفة للجلسة التالية | الحفاظ على الحالة، الفحص اليدوي            |
 
 ## اعتبارات الأداء
 
 ### أتمتة المتصفح
 
--   **الوضع بدون واجهة** أسرع ولكنه لا يعرض العناصر المرئية
+-   **الوضع الخفي (headless)** أسرع لكنه لا يعرض العناصر المرئية
 -   **أحجام النوافذ الأصغر** تقلل وقت التقاط لقطات الشاشة
--   **اكتشاف العناصر** مُحسَّن باستخدام تنفيذ سكريبت واحد
--   **تحسين لقطات الشاشة** يبقي الصور أقل من 1MB لمعالجة فعالة
+-   **اكتشاف العناصر** مُحسَّن بتنفيذ سكربت واحد
+-   **تحسين لقطات الشاشة** يُبقي الصور أقل من 1MB لمعالجة فعّالة
 
 ### أتمتة الأجهزة المحمولة
 
 -   **تحليل مصدر الصفحة بصيغة XML** يستخدم استدعاءين HTTP فقط (مقابل أكثر من 600 لاستعلامات العناصر التقليدية)
 -   **محددات Accessibility ID** هي الأسرع والأكثر موثوقية
 -   **محددات XPath** هي الأبطأ؛ استخدمها فقط كملاذ أخير
--   **الترقيم** (`limit` و`offset`) يقلل استهلاك الرموز (tokens) للشاشات التي تحتوي على العديد من العناصر
+-   **ترقيم الصفحات** (`limit` و`offset`) يقلل استهلاك الرموز (tokens) للشاشات التي تحتوي على عناصر كثيرة
 
-### نصائح لاستهلاك الرموز
+### نصائح لاستهلاك الرموز (Tokens)
 
-| الإعداد                    | التأثير                                                  |
-| -------------------------- | -------------------------------------------------------- |
-| `inViewportOnly: true`     | يستبعد العناصر خارج الشاشة، مما يقلل حجم الاستجابة       |
-| `includeContainers: false` | يستبعد عناصر التخطيط (ViewGroup، إلخ)                    |
-| `includeBounds: false`     | يحذف بيانات x/y/العرض/الارتفاع                           |
-| `limit` مع الترقيم         | معالجة العناصر على دفعات بدلاً من معالجتها كلها مرة واحدة |
+| الإعداد                    | التأثير                                              |
+| -------------------------- | --------------------------------------------------- |
+| `inViewportOnly: true`     | يستبعد العناصر خارج الشاشة، مما يقلل حجم الاستجابة |
+| `includeContainers: false` | يستبعد عناصر التخطيط (ViewGroup، إلخ)          |
+| `includeBounds: false`     | يحذف بيانات x/y/العرض/الارتفاع                         |
+| `limit` مع ترقيم الصفحات    | معالجة العناصر على دفعات بدلًا من معالجتها كلها دفعة واحدة  |
 
 ## إعداد خادم Appium
 
@@ -471,40 +532,40 @@ Get accessibility tree filtered to button and link roles
 ### الإعداد الأساسي
 
 ```sh
-# تثبيت Appium بشكل عام
+# Install Appium globally
 npm install -g appium
 
-# تثبيت المشغلات
+# Install drivers
 appium driver install xcuitest    # iOS
 appium driver install uiautomator2  # Android
 
-# تشغيل الخادم
+# Start the server
 appium
 ```
 
-### إعداد خادم مخصص
+### إعداد مخصص للخادم
 
 ```sh
-# التشغيل مع مضيف ومنفذ مخصصين
+# Start with custom host and port
 appium --address 0.0.0.0 --port 4724
 
-# التشغيل مع التسجيل
+# Start with logging
 appium --log-level debug
 
-# التشغيل مع مسار أساسي محدد
+# Start with specific base path
 appium --base-path /wd/hub
 ```
 
 ### التحقق من التثبيت
 
 ```sh
-# التحقق من المشغلات المثبتة
+# Check installed drivers
 appium driver list --installed
 
-# التحقق من إصدار Appium
+# Check Appium version
 appium --version
 
-# اختبار الاتصال
+# Test connection
 curl http://localhost:4723/status
 ```
 
@@ -513,10 +574,10 @@ curl http://localhost:4723/status
 ### خادم MCP لا يبدأ التشغيل
 
 1. تحقق من تثبيت npm/npx: `npm --version`
-2. حاول التشغيل يدويًا: `npx @wdio/mcp`
-3. تحقق من سجلات بيئة التشغيل (harness) الخاصة بك بحثًا عن أخطاء
+2. جرّب التشغيل يدويًا: `npx @wdio/mcp`
+3. تحقق من سجلات أداة التشغيل (harness) الخاصة بك بحثًا عن أخطاء
 
-### مشاكل الاتصال بـ Appium
+### مشكلات الاتصال بـ Appium
 
 1. تحقق من أن Appium قيد التشغيل: `curl http://localhost:4723/status`
 2. تحقق من أن `appiumConfig` في `start_session` يطابق إعدادات خادم Appium
@@ -532,6 +593,6 @@ curl http://localhost:4723/status
 ### انتهاء مهلة الجلسات
 
 إذا كانت الجلسات تنتهي مهلتها أثناء التصحيح:
-1. قم بزيادة `newCommandTimeout` عند بدء الجلسة
+1. زِد قيمة `newCommandTimeout` عند بدء الجلسة
 2. استخدم `noReset: true` للحفاظ على الحالة بين الجلسات
 3. استخدم `detach: true` عند الإغلاق لإبقاء التطبيق قيد التشغيل

@@ -1,10 +1,12 @@
 ---
 id: export
 title: Eine Session als Test exportieren
-description: Wandeln Sie die Schritte, die Sie in wdio session ausgeführt haben, in eine Spec, Page Objects und benutzerdefinierte Befehle um.
+description: Wandeln Sie die in der wdio-Session ausgeführten Schritte in eine Spec, Page Objects und Custom Commands um.
 ---
 
-`export` schreibt eine Spec aus den aufgezeichneten Schritten. Refs werden durch stabile Selektoren ersetzt. Bei einer Webseite wird der erste der folgenden Selektoren verwendet, der genau ein Element trifft: eine Test-ID (`data-testid`, `data-test`, `data-qa`), ein [Role-Selektor](/docs/selectors#role-selector) wie `role/button[name="Add to cart"]`, ein zugänglicher Name (`aria/Add to cart`), eine ID, der Text eines Buttons oder Links, ein Formularfeldname und schließlich ein CSS-Pfad.
+`export` schreibt eine Spec aus den aufgezeichneten Schritten. Refs werden durch stabile Selektoren ersetzt. Für eine Webseite wird der erste der folgenden Selektoren verwendet, der genau ein Element trifft: eine Test-ID (`data-testid`, `data-test`, `data-qa`), ein [Role-Selektor](/docs/selectors#role-selector) wie `role/button[name="Add to cart"]`, ein barrierefreier Name (`aria/Add to cart`), eine ID, der Text eines Buttons oder Links, ein Formularfeldname und schließlich ein CSS-Pfad.
+
+Ein Role-Selektor oder barrierefreier Name wird übersprungen, wenn der vom Snapshot berechnete Name möglicherweise nicht mit dem vom Treiber berechneten übereinstimmt, zum Beispiel bei einem Namen neben einem Icon, mit einem geschützten Leerzeichen oder verteilt über Block-Elemente. Dies geschieht sowohl in WebDriver BiDi als auch in klassischen Sessions, und stattdessen wird der Text oder der CSS-Pfad verwendet. Wenn das Element überhaupt keinen Selektor hat, etwa einer von mehreren namenlosen Buttons innerhalb von Shadow Roots, wird die Aktion trotzdem auf der Ref ausgeführt. Der Schritt wird als `ref('e12')` mit einem Kommentar aufgezeichnet: Er lässt sich in der Session erneut abspielen, aber `export` bricht mit `Step N still contains ref()` ab, bis der Schritt entfernt oder mit einem Selektor umgeschrieben wird.
 
 ```sh
 npx wdio session export --out test/specs/cart.e2e.ts
@@ -21,13 +23,13 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 npx wdio session export --page-objects --out test/specs/cart.e2e.ts
 ```
 
-Der Befehl weigert sich, ein Page Object zu überschreiben, das sich bereits im Ausgabeverzeichnis befindet. Ändern Sie `--out` oder entfernen Sie diese Datei zuerst. Die Spec-Datei selbst wird erneut geschrieben.
+Der Befehl weigert sich, ein Page Object zu überschreiben, das bereits im Ausgabeverzeichnis vorhanden ist. Ändern Sie `--out` oder entfernen Sie diese Datei zuerst. Die Spec-Datei selbst wird erneut geschrieben.
 
 Ein `import` am Anfang eines `exec`-Schritts wird an den Anfang der Spec verschoben, außerhalb der Testfunktion.
 
 ## Helpers
 
-Fügen Sie eine Datei unter `.wdio/helpers/` hinzu, wenn ein Schritt für `exec` zu lang ist. Jede Datei exportiert standardmäßig eine Funktion, die den Browser erhält und mit `addCommand` Befehle registriert. Relative Imports bleiben relativ zu dieser Datei. Reine Paket-Imports werden aus dem Projekt aufgelöst.
+Fügen Sie eine Datei unter `.wdio/helpers/` hinzu, wenn ein Schritt zu lang für `exec` ist. Jede Datei exportiert standardmäßig eine Funktion, die den Browser erhält und mit `addCommand` Befehle registriert. Relative Imports bleiben relativ zu dieser Datei. Reine Paket-Imports werden aus dem Projekt aufgelöst.
 
 ```js title=".wdio/helpers/login.js"
 import { mark } from './util.js'
@@ -39,7 +41,7 @@ export default function login (browser) {
 }
 ```
 
-Helpers werden geladen, wenn die Session geöffnet wird, und erneut mit `npx wdio session helpers --reload`. Falls `.wdio/helpers` noch nicht existiert, überwacht die Session, ob das Verzeichnis angelegt wird. Helpers werden im exportierten Test zu benutzerdefinierten Befehlen.
+Helpers werden beim Öffnen der Session geladen und erneut mit `npx wdio session helpers --reload`. Falls `.wdio/helpers` noch nicht existiert, überwacht die Session, ob es angelegt wird. Helpers werden im exportierten Test zu Custom Commands.
 
 ## Nächste Schritte
 

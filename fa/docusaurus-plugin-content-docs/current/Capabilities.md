@@ -1,20 +1,20 @@
 ---
 id: capabilities
-title: قابلیت‌ها (Capabilities)
-description: "قابلیت‌ها را تعریف کنید تا مرورگر یا محیط موبایلی که تست‌های شما در آن اجرا می‌شوند را انتخاب کنید، از جمله قابلیت‌های سفارشی ارائه‌دهندگان و موارد استفاده خاص."
+title: قابلیت‌ها
+description: "قابلیت‌ها را تعریف کنید تا مرورگر یا محیط موبایلی که تست‌های شما در آن اجرا می‌شوند را انتخاب کنید، از جمله قابلیت‌های سفارشی فروشندگان و موارد استفاده خاص."
 ---
 
-یک قابلیت (capability) تعریفی برای یک رابط از راه دور است. این به WebdriverIO کمک می‌کند تا بفهمد که می‌خواهید تست‌های خود را در کدام مرورگر یا محیط موبایل اجرا کنید. قابلیت‌ها هنگام توسعه تست‌ها به صورت محلی اهمیت کمتری دارند، زیرا بیشتر اوقات آن را روی یک رابط از راه دور اجرا می‌کنید، اما هنگام اجرای مجموعه بزرگی از تست‌های یکپارچه‌سازی در CI/CD اهمیت بیشتری پیدا می‌کنند.
+یک قابلیت (capability) تعریفی برای یک رابط راه دور است. این به WebdriverIO کمک می‌کند تا بفهمد در کدام مرورگر یا محیط موبایل می‌خواهید تست‌های خود را اجرا کنید. قابلیت‌ها هنگام توسعه تست‌ها به صورت محلی اهمیت کمتری دارند، زیرا بیشتر اوقات آن را روی یک رابط راه دور اجرا می‌کنید، اما هنگام اجرای مجموعه بزرگی از تست‌های یکپارچه‌سازی در CI/CD اهمیت بیشتری پیدا می‌کنند.
 
 :::info
 
-قالب یک شیء قابلیت به خوبی توسط [مشخصات WebDriver](https://w3c.github.io/webdriver/#capabilities) تعریف شده است. اگر قابلیت‌های تعریف‌شده توسط کاربر از این مشخصات پیروی نکنند، اجراکننده تست WebdriverIO زودهنگام با شکست مواجه می‌شود.
+قالب یک شیء قابلیت به خوبی توسط [مشخصات WebDriver](https://w3c.github.io/webdriver/#capabilities) تعریف شده است. اجراکننده تست WebdriverIO در صورتی که قابلیت‌های تعریف‌شده توسط کاربر از آن مشخصات پیروی نکنند، زود شکست خواهد خورد.
 
 :::
 
 ## قابلیت‌های سفارشی
 
-در حالی که تعداد قابلیت‌های ثابت تعریف‌شده بسیار کم است، هر کسی می‌تواند قابلیت‌های سفارشی را که مختص درایور اتوماسیون یا رابط از راه دور هستند ارائه دهد و بپذیرد:
+در حالی که تعداد قابلیت‌های از پیش تعریف‌شده بسیار کم است، همه می‌توانند قابلیت‌های سفارشی را که مختص درایور اتوماسیون یا رابط راه دور هستند ارائه داده و بپذیرند:
 
 ### افزونه‌های قابلیت مختص مرورگر
 
@@ -22,15 +22,15 @@ description: "قابلیت‌ها را تعریف کنید تا مرورگر ی�
 - `moz:firefoxOptions`: افزونه‌های [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)، فقط برای تست در Firefox قابل استفاده است
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) برای مشخص کردن محیط هنگام استفاده از EdgeDriver برای تست Chromium Edge
 
-### افزونه‌های قابلیت ارائه‌دهندگان ابری
+### افزونه‌های قابلیت فروشندگان ابری
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
 - `tb:options`: [TestingBot](https://testingbot.com/support/other/test-options)
-- `LT:Options`: [LambdaTest](https://www.lambdatest.com/support/docs/webdriverio-with-selenium-running-webdriverio-automation-scripts-on-lambdatest-selenium-grid/)
+- `LT:Options`: [TestMu AI (Formerly LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - و بسیاری موارد دیگر...
 
-### افزونه‌های قابلیت موتورهای اتوماسیون
+### افزونه‌های قابلیت موتور اتوماسیون
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
@@ -38,7 +38,7 @@ description: "قابلیت‌ها را تعریف کنید تا مرورگر ی�
 
 ### قابلیت‌های WebdriverIO برای مدیریت گزینه‌های درایور مرورگر
 
-WebdriverIO نصب و اجرای درایور مرورگر را برای شما مدیریت می‌کند. WebdriverIO از یک قابلیت سفارشی استفاده می‌کند که به شما امکان می‌دهد پارامترهایی را به درایور ارسال کنید.
+WebdriverIO نصب و اجرای درایور مرورگر را برای شما مدیریت می‌کند. WebdriverIO از یک قابلیت سفارشی استفاده می‌کند که به شما اجازه می‌دهد پارامترهایی را به درایور ارسال کنید.
 
 #### `wdio:chromedriverOptions`
 
@@ -46,7 +46,7 @@ WebdriverIO نصب و اجرای درایور مرورگر را برای شما 
 
 #### `wdio:geckodriverOptions`
 
-گزینه‌های خاصی که هنگام راه‌اندازی Geckodriver به آن ارسال می‌شوند.
+گزینه‌های خاصی که هنگام راه‌اندازی Geckodriver به آن ارسال می‌شوند. برای مثال، `profileRoot` پوشه‌ای است که Geckodriver پروفایل موقت Firefox را در آن ایجاد می‌کند. در Windows در GitHub Actions، WebdriverIO آن را روی `RUNNER_TEMP` تنظیم می‌کند؛ به [Firefox on Windows runners](githubactions#firefox-on-windows-runners) مراجعه کنید.
 
 #### `wdio:edgedriverOptions`
 
@@ -60,7 +60,7 @@ WebdriverIO نصب و اجرای درایور مرورگر را برای شما 
 
 <Option type="number">
 
-حداکثر تعداد کل workerهای در حال اجرای موازی برای مرورگر/قابلیت مشخص. بر [maxInstances](configuration/#maxinstances) و [maxInstancesPerCapability](configuration/#maxinstancespercapability) اولویت دارد.
+حداکثر تعداد کل workerهای در حال اجرای موازی برای مرورگر/قابلیت خاص. بر [maxInstances](configuration/#maxinstances) و [maxInstancesPerCapability](configuration/#maxinstancespercapability) اولویت دارد.
 
 </Option>
 
@@ -68,7 +68,7 @@ WebdriverIO نصب و اجرای درایور مرورگر را برای شما 
 
 <Option type="(String | String[])[]">
 
-specها را برای اجرای تست در آن مرورگر/قابلیت تعریف کنید. مشابه [گزینه پیکربندی معمولی `specs`](configuration#specs) است، اما مختص مرورگر/قابلیت. بر `specs` اولویت دارد.
+specها را برای اجرای تست در آن مرورگر/قابلیت تعریف کنید. مشابه [گزینه پیکربندی معمولی `specs`](configuration#specs)، اما مختص مرورگر/قابلیت. بر `specs` اولویت دارد.
 
 </Option>
 
@@ -76,7 +76,7 @@ specها را برای اجرای تست در آن مرورگر/قابلیت ت�
 
 <Option type="String[]">
 
-specها را از اجرای تست برای آن مرورگر/قابلیت مستثنی کنید. مشابه [گزینه پیکربندی معمولی `exclude`](configuration#exclude) است، اما مختص مرورگر/قابلیت. پس از اعمال گزینه پیکربندی سراسری `exclude`، مستثنی می‌کند.
+specها را از اجرای تست برای آن مرورگر/قابلیت مستثنی کنید. مشابه [گزینه پیکربندی معمولی `exclude`](configuration#exclude)، اما مختص مرورگر/قابلیت. پس از اعمال گزینه پیکربندی سراسری `exclude` مستثنی می‌کند.
 
 </Option>
 
@@ -84,7 +84,9 @@ specها را از اجرای تست برای آن مرورگر/قابلیت م�
 
 <Option type="boolean">
 
-به طور پیش‌فرض، WebdriverIO تلاش می‌کند یک نشست WebDriver Bidi برقرار کند. اگر این را ترجیح نمی‌دهید، می‌توانید این پرچم را برای غیرفعال کردن این رفتار تنظیم کنید.
+به طور پیش‌فرض، WebdriverIO تلاش می‌کند یک جلسه WebDriver Bidi برقرار کند. اگر این را ترجیح نمی‌دهید، می‌توانید این پرچم را برای غیرفعال کردن این رفتار تنظیم کنید.
+
+برای Chrome روی Android از طریق Appium (درایور UiAutomator2)، WebdriverIO همچنین `appium:chromedriverForwardBiDi: true` را تنظیم می‌کند تا Appium، WebDriver Bidi را به Chromedriver ارسال کند. این به Appium نسخه 3.9.0 یا بالاتر و UiAutomator2 نسخه 8.7.3 یا بالاتر نیاز دارد. هنگامی که سرور WebDriver Bidi یک جلسه مرورگر Appium نتواند دستورات مرورگر را اجرا کند (برای مثال با نسخه‌های قدیمی‌تر)، WebdriverIO جلسه را با WebDriver Classic ادامه می‌دهد و یک هشدار ثبت می‌کند.
 
 </Option>
 
@@ -92,7 +94,7 @@ specها را از اجرای تست برای آن مرورگر/قابلیت م�
 
 <Option type="boolean" default="false">
 
-در یک نشست WebDriver BiDi، دستورات عنصر و دستورات مرورگر مانند `getTitle`، `getUrl`، `refresh` و `takeScreenshot` را به جای WebDriver Classic از طریق WebDriver BiDi اجرا می‌کند. برای [تست‌های موازی در یک فایل spec](./ParallelTests.md) لازم است. آزمایشی: این گزینه رفتار برخی دستورات را در هر تست تغییر می‌دهد، به عنوان مثال `addValue` و `clearValue` رویدادهای DOM مصنوعی ارسال می‌کنند و `click` از طریق Actions API ارسال می‌شود. به [تغییرات رفتاری دستورات عنصر BiDi](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands) مراجعه کنید.
+در یک جلسه WebDriver BiDi، دستورات عنصر و دستورات مرورگر مانند `getTitle`، `getUrl`، `refresh` و `takeScreenshot` را به جای WebDriver Classic از طریق WebDriver BiDi اجرا می‌کند. برای [تست‌های موازی در یک فایل spec](./ParallelTests.md) الزامی است. آزمایشی: این گزینه رفتار برخی دستورات را در هر تست تغییر می‌دهد، برای مثال `addValue` و `clearValue` رویدادهای DOM مصنوعی ارسال می‌کنند و `click` از طریق Actions API ارسال می‌شود. به [تغییرات رفتاری دستورات عنصر BiDi](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands) مراجعه کنید.
 
 ```ts
 {
@@ -101,13 +103,15 @@ specها را از اجرای تست برای آن مرورگر/قابلیت م�
 }
 ```
 
+Chrome و Edge نسخه‌های 137 تا 156 پس از هر پیام BiDi بزرگ، مانند یک اسکرین‌شات، کندتر می‌شوند ([crbug.com/577213792](https://issues.chromium.org/issues/577213792)). از Chrome 157 یا Edge 158 و بالاتر استفاده کنید.
+
 </Option>
 
 #### `wdio:electronVersion`
 
 <Option type="string">
 
-برای تست یک برنامه Electron که به عنوان `goog:chromeOptions.binary` تنظیم شده است، Chromedriver همراه با این نسخه Electron را به جای نسخه Chrome for Testing دانلود می‌کند. اگر `browserVersion` نیز تنظیم شده باشد، زمانی که نسخه Electron قابل دانلود نباشد یا `CHROMEDRIVER_CDNURL` تنظیم شده باشد، WebdriverIO به جای آن از Chromedriver مربوط به آن نسخه استفاده می‌کند. نسخه‌های Nightly از [electron/nightlies](https://github.com/electron/nightlies/releases) دریافت می‌شوند. سرویس Electron این مقدار را بر اساس نسخه Electron برنامه برای شما تنظیم می‌کند.
+برای تست یک برنامه Electron که به عنوان `goog:chromeOptions.binary` تنظیم شده است، Chromedriver همراه با این نسخه Electron را به جای نسخه Chrome for Testing دانلود می‌کند. اگر `browserVersion` نیز تنظیم شده باشد، WebdriverIO در صورتی که نسخه Electron قابل دانلود نباشد یا `CHROMEDRIVER_CDNURL` تنظیم شده باشد، به جای آن از Chromedriver مربوط به آن نسخه استفاده می‌کند. نسخه‌های Nightly از [electron/nightlies](https://github.com/electron/nightlies/releases) می‌آیند. سرویس Electron آن را بر اساس نسخه Electron برنامه برای شما تنظیم می‌کند.
 
 ```ts
 {
@@ -123,15 +127,35 @@ specها را از اجرای تست برای آن مرورگر/قابلیت م�
 
 </Option>
 
+#### استفاده از Chromium مربوط به Playwright
+
+با نصب `playwright-core` و دانلود مرورگر آن (`npx playwright-core install chromium`)، باینری Chrome را به Chromium نصب‌شده توسط Playwright اشاره دهید:
+
+```ts
+import { chromium } from 'playwright-core'
+
+export const config: WebdriverIO.Config = {
+    // ...
+    capabilities: [{
+        browserName: 'chrome',
+        'goog:chromeOptions': { binary: chromium.executablePath() }
+    }]
+}
+```
+
+این فقط زمانی اعمال می‌شود که WebdriverIO درایور مرورگر را به صورت محلی راه‌اندازی کند.
+
+در Windows، WebdriverIO نمی‌تواند نسخه این باینری را بخواند، بنابراین Chromedriver مربوط به Chrome نصب‌شده شما را در صورت وجود انتخاب می‌کند، در غیر این صورت آخرین نسخه پایدار را. برای دریافت Chromedriver منطبق، `browserVersion` را روی نسخه‌ای که `npx playwright-core install --dry-run chromium` چاپ می‌کند تنظیم کنید، برای مثال `browserVersion: '160.0.8195.19'`.
+
 #### گزینه‌های رایج درایور
 
-در حالی که همه درایورها پارامترهای متفاوتی برای پیکربندی ارائه می‌دهند، برخی پارامترهای رایج وجود دارند که WebdriverIO آن‌ها را درک می‌کند و برای راه‌اندازی درایور یا مرورگر شما از آن‌ها استفاده می‌کند:
+در حالی که همه درایورها پارامترهای متفاوتی برای پیکربندی ارائه می‌دهند، برخی موارد رایج وجود دارند که WebdriverIO آن‌ها را درک کرده و برای راه‌اندازی درایور یا مرورگر شما استفاده می‌کند:
 
 ##### `cacheDir`
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
-مسیر ریشه دایرکتوری کش. این دایرکتوری برای ذخیره تمام درایورهایی که هنگام تلاش برای شروع یک نشست دانلود می‌شوند استفاده می‌شود.
+مسیر ریشه دایرکتوری کش. این دایرکتوری برای ذخیره همه درایورهایی استفاده می‌شود که هنگام تلاش برای شروع یک جلسه دانلود می‌شوند.
 
 </Option>
 
@@ -139,40 +163,40 @@ specها را از اجرای تست برای آن مرورگر/قابلیت م�
 
 <Option type="string">
 
-مسیر یک فایل اجرایی درایور سفارشی. اگر تنظیم شود، WebdriverIO تلاشی برای دانلود درایور نمی‌کند و از درایوری که در این مسیر ارائه شده استفاده خواهد کرد. مطمئن شوید که درایور با مرورگری که استفاده می‌کنید سازگار است.
+مسیر یک باینری درایور سفارشی. در صورت تنظیم، WebdriverIO تلاشی برای دانلود درایور نمی‌کند بلکه از درایور ارائه‌شده در این مسیر استفاده خواهد کرد. مطمئن شوید که درایور با مرورگری که استفاده می‌کنید سازگار است.
 
 می‌توانید این مسیر را از طریق متغیرهای محیطی `CHROMEDRIVER_PATH`، `GECKODRIVER_PATH` یا `EDGEDRIVER_PATH` ارائه دهید.
 
 </Option>
 :::caution
 
-اگر `binary` درایور تنظیم شده باشد، WebdriverIO تلاشی برای دانلود درایور نمی‌کند و از درایوری که در این مسیر ارائه شده استفاده خواهد کرد. مطمئن شوید که درایور با مرورگری که استفاده می‌کنید سازگار است.
+اگر `binary` درایور تنظیم شده باشد، WebdriverIO تلاشی برای دانلود درایور نمی‌کند بلکه از درایور ارائه‌شده در این مسیر استفاده خواهد کرد. مطمئن شوید که درایور با مرورگری که استفاده می‌کنید سازگار است.
 
 :::
 
-#### میزبان سفارشی برای دانلود درایور
+#### میزبان سفارشی دانلود درایور
 
-اگر CDNهای عمومی درایور از محیط شما قابل دسترسی نباشند، به عنوان مثال به این دلیل که تست‌های خود را پشت یک پروکسی سازمانی اجرا می‌کنید یا درایورها را در یک رجیستری artifact داخلی mirror می‌کنید، می‌توانید با استفاده از متغیرهای محیطی زیر، دانلود را به یک میزبان سفارشی هدایت کنید:
+اگر CDNهای عمومی درایور از محیط شما قابل دسترسی نیستند، برای مثال به این دلیل که تست‌های خود را پشت یک پراکسی سازمانی اجرا می‌کنید یا درایورها را در یک رجیستری artifact داخلی آینه (mirror) می‌کنید، می‌توانید با استفاده از متغیرهای محیطی زیر دانلود را به یک میزبان سفارشی هدایت کنید:
 
 - Chrome: `CHROMEDRIVER_CDNURL`، پیش‌فرض `https://storage.googleapis.com/chrome-for-testing-public`
 - Microsoft Edge: `EDGEDRIVER_CDNURL`، پیش‌فرض `https://msedgedriver.microsoft.com`
 
-انتظار می‌رود mirror آرشیوهای درایور را تحت همان مسیرهای CDN اصلی ارائه دهد، به عنوان مثال برای Chrome:
+انتظار می‌رود که mirror آرشیوهای درایور را در همان مسیرهای CDN اصلی ارائه دهد، برای مثال برای Chrome:
 
 ```sh
 CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio run wdio.conf.js
 ```
 
-که درایور را به `https://artifactory.company.com/chrome-for-testing/<buildId>/<platform>/chromedriver-<platform>.zip` resolve می‌کند، که در آن `<platform>` یکی از `linux64`، `linux-arm64`، `mac-x64`، `mac-arm64`، `win32` یا `win64` است، به عنوان مثال `.../140.0.7339.207/mac-arm64/chromedriver-mac-arm64.zip`.
+که درایور را به `https://artifactory.company.com/chrome-for-testing/<buildId>/<platform>/chromedriver-<platform>.zip` تبدیل می‌کند، که در آن `<platform>` یکی از `linux64`، `linux-arm64`، `mac-x64`، `mac-arm64`، `win32` یا `win64` است، برای مثال `.../140.0.7339.207/mac-arm64/chromedriver-mac-arm64.zip`.
 
 :::info محیط‌های کاملاً آفلاین
 
-این متغیرها فقط دانلود درایور را تغییر مسیر می‌دهند. برای اینکه WebdriverIO اصلاً به اینترنت عمومی دسترسی پیدا نکند، چهار شرط دیگر باید برآورده شود:
+این متغیرها فقط دانلود درایور را هدایت می‌کنند. برای اینکه WebdriverIO به هیچ وجه به اینترنت عمومی دسترسی پیدا نکند، چهار شرط دیگر باید برقرار باشد:
 
-- **یک مرورگر باید به صورت محلی در دسترس باشد.** اگر WebdriverIO نتواند Chrome یا Firefox نصب‌شده‌ای پیدا کند، مرورگر را نیز دانلود می‌کند و این دانلود از این متغیرها پیروی نمی‌کند. یا مرورگر را روی دستگاه نصب کنید یا WebdriverIO را از طریق `goog:chromeOptions.binary` / `moz:firefoxOptions.binary` به آن هدایت کنید.
-- **از شماره نسخه کامل استفاده کنید.** اگر `browserVersion` حذف شود، WebdriverIO نسخه دقیق را از مرورگر محلی می‌خواند و نیازی به جستجوی نسخه نیست. اگر آن را تنظیم می‌کنید، از نسخه کامل چهار بخشی استفاده کنید، به عنوان مثال `140.0.7339.207`. یک کانال انتشار (`stable`)، یک milestone (`140`) یا یک نسخه ناقص (`140.0.7339`) نیازمند جستجوی نسخه از یک endpoint عمومی Google است که قابل تغییر مسیر نیست.
-- **Chromedriver باید از Chrome for Testing دریافت شود.** برای Chrome قدیمی‌تر از `153.0.8001.0` روی Linux ARM64، و همچنین با `wdio:electronVersion` اما بدون `browserVersion`، Chromedriver از انتشارهای GitHub مربوط به Electron دانلود می‌شود که این متغیرها آن را تغییر مسیر نمی‌دهند.
-- **مطمئن شوید که mirror واقعاً نسخه مورد نیاز شما را دارد.** اگر درایور از میزبان شما قابل دریافت نباشد — به این دلیل که نسخه mirror نشده است، یا به همان اندازه به این دلیل که url اشتباه است یا اعتبارنامه‌ها رد شده‌اند — WebdriverIO یک هشدار ثبت می‌کند و سپس نزدیک‌ترین نسخه سالم شناخته‌شده را جستجو می‌کند که دوباره endpoint عمومی را query می‌کند. اگر اجرایی به طور غیرمنتظره به اینترنت دسترسی پیدا کرد یا نسخه‌ای را انتخاب کرد که درخواست نکرده بودید، هشدار را برای میزبانی که امتحان شده بررسی کنید.
+- **یک مرورگر باید به صورت محلی در دسترس باشد.** اگر WebdriverIO نتواند Chrome یا Firefox نصب‌شده‌ای پیدا کند، مرورگر را نیز دانلود می‌کند و آن دانلود از این متغیرها پیروی نمی‌کند. یا مرورگر را روی دستگاه نصب کنید یا WebdriverIO را از طریق `goog:chromeOptions.binary` / `moz:firefoxOptions.binary` به آن اشاره دهید.
+- **از شماره نسخه کامل استفاده کنید.** اگر `browserVersion` حذف شود، WebdriverIO نسخه دقیق را از مرورگر محلی می‌خواند و نیازی به جستجوی نسخه نیست. اگر آن را تنظیم می‌کنید، از نسخه کامل چهار بخشی استفاده کنید، برای مثال `140.0.7339.207`. یک کانال انتشار (`stable`)، یک milestone (`140`) یا یک نسخه جزئی (`140.0.7339`) نیازمند جستجوی نسخه در یک endpoint عمومی Google است که قابل هدایت نیست.
+- **Chromedriver باید از Chrome for Testing بیاید.** برای Chrome قدیمی‌تر از `153.0.8001.0` روی Linux ARM64، و با `wdio:electronVersion` اما بدون `browserVersion`، Chromedriver از انتشارهای GitHub مربوط به Electron دانلود می‌شود که این متغیرها آن را هدایت نمی‌کنند.
+- **مطمئن شوید که mirror واقعاً نسخه مورد نیاز شما را دارد.** اگر درایور نتواند از میزبان شما دریافت شود — به این دلیل که نسخه mirror نشده است، یا به همان اندازه به این دلیل که url اشتباه است یا اعتبارنامه‌ها رد شده‌اند — WebdriverIO یک هشدار ثبت می‌کند و سپس نزدیک‌ترین نسخه سالم شناخته‌شده را جستجو می‌کند که دوباره endpoint عمومی را پرس‌وجو می‌کند. اگر یک اجرا به طور غیرمنتظره به اینترنت دسترسی پیدا کرد یا نسخه‌ای را انتخاب کرد که درخواست نکرده بودید، هشدار را برای میزبانی که امتحان کرده است بررسی کنید.
 
 :::
 
@@ -210,7 +234,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string">
 
-پیشوند مسیر URL پایه برای دستورات، به عنوان مثال `wd/url`.
+پیشوند مسیر URL پایه برای دستورات، برای مثال `wd/url`.
 
 مثال: `/`
 
@@ -220,7 +244,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string">
 
-لاگ سرور را به جای stderr در فایل می‌نویسد، سطح لاگ را به `INFO` افزایش می‌دهد
+لاگ سرور را به جای stderr در فایل بنویسد، سطح لاگ را به `INFO` افزایش می‌دهد
 
 </Option>
 
@@ -236,7 +260,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="boolean">
 
-لاگ با جزئیات کامل (معادل `--log-level=ALL`)
+لاگ‌گیری با جزئیات کامل (معادل `--log-level=ALL`)
 
 </Option>
 
@@ -244,7 +268,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="boolean">
 
-هیچ چیزی لاگ نمی‌شود (معادل `--log-level=OFF`)
+هیچ چیزی لاگ نشود (معادل `--log-level=OFF`)
 
 </Option>
 
@@ -252,7 +276,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="boolean">
 
-به جای بازنویسی، به فایل لاگ اضافه می‌کند.
+به جای بازنویسی، به فایل لاگ اضافه شود.
 
 </Option>
 
@@ -260,7 +284,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="boolean">
 
-لاگ با جزئیات کامل و بدون کوتاه کردن رشته‌های طولانی تا لاگ قابل بازپخش باشد (آزمایشی).
+لاگ‌گیری با جزئیات کامل و بدون کوتاه کردن رشته‌های طولانی تا لاگ قابل بازپخش باشد (آزمایشی).
 
 </Option>
 
@@ -276,7 +300,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="boolean">
 
-نمایش لاگ‌های مرورگر (سایر گزینه‌های لاگ را لغو می‌کند).
+نمایش لاگ‌ها از مرورگر (سایر گزینه‌های لاگ‌گیری را لغو می‌کند).
 
 </Option>
 
@@ -292,7 +316,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string[]" default="['']">
 
-لیست مجاز آدرس‌های IP از راه دور، جدا شده با کاما، که اجازه اتصال به EdgeDriver را دارند.
+لیست مجاز جداشده با کاما از آدرس‌های IP راه دور که اجازه اتصال به EdgeDriver را دارند.
 
 </Option>
 
@@ -300,7 +324,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="string[]" default="['*']">
 
-لیست مجاز مبداهای درخواست، جدا شده با کاما، که اجازه اتصال به EdgeDriver را دارند. استفاده از `*` برای اجازه دادن به هر مبدا میزبان خطرناک است!
+لیست مجاز جداشده با کاما از originهای درخواست که اجازه اتصال به EdgeDriver را دارند. استفاده از `*` برای اجازه دادن به هر origin میزبان خطرناک است!
 
 </Option>
 
@@ -308,34 +332,34 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
-گزینه‌هایی که باید به فرآیند درایور ارسال شوند.
+گزینه‌هایی که به فرآیند درایور ارسال می‌شوند.
 
 </Option>
 </TabItem>
 <TabItem value="firefox">
 
-تمام گزینه‌های Geckodriver را در [بسته رسمی درایور](https://github.com/webdriverio-community/node-geckodriver#options) ببینید.
+همه گزینه‌های Geckodriver را در [بسته درایور](https://github.com/webdriverio-community/node-geckodriver#options) رسمی ببینید.
 
 </TabItem>
 <TabItem value="msedge">
 
-تمام گزینه‌های Edgedriver را در [بسته رسمی درایور](https://github.com/webdriverio-community/node-edgedriver#options) ببینید.
+همه گزینه‌های Edgedriver را در [بسته درایور](https://github.com/webdriverio-community/node-edgedriver#options) رسمی ببینید.
 
 </TabItem>
 <TabItem value="safari">
 
-تمام گزینه‌های Safaridriver را در [بسته رسمی درایور](https://github.com/webdriverio-community/node-safaridriver#options) ببینید.
+همه گزینه‌های Safaridriver را در [بسته درایور](https://github.com/webdriverio-community/node-safaridriver#options) رسمی ببینید.
 
 </TabItem>
 </Tabs>
 
 ## قابلیت‌های ویژه برای موارد استفاده خاص
 
-این فهرستی از مثال‌هاست که نشان می‌دهد برای دستیابی به یک مورد استفاده خاص چه قابلیت‌هایی باید اعمال شوند.
+این فهرستی از مثال‌هاست که نشان می‌دهد برای دستیابی به یک مورد استفاده خاص، کدام قابلیت‌ها باید اعمال شوند.
 
 ### اجرای مرورگر به صورت Headless
 
-اجرای مرورگر headless به معنای اجرای یک نمونه مرورگر بدون پنجره یا رابط کاربری است. این بیشتر در محیط‌های CI/CD که از نمایشگر استفاده نمی‌شود کاربرد دارد. برای اجرای مرورگر در حالت headless، قابلیت‌های زیر را اعمال کنید:
+اجرای یک مرورگر headless به معنای اجرای یک نمونه مرورگر بدون پنجره یا رابط کاربری است. این بیشتر در محیط‌های CI/CD استفاده می‌شود که در آن‌ها از نمایشگر استفاده نمی‌شود. برای اجرای یک مرورگر در حالت headless، قابلیت‌های زیر را اعمال کنید:
 
 <Tabs
   defaultValue="chrome"
@@ -387,7 +411,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 ### خودکارسازی کانال‌های مختلف مرورگر
 
-اگر می‌خواهید نسخه‌ای از مرورگر را تست کنید که هنوز به عنوان نسخه پایدار منتشر نشده است، به عنوان مثال Chrome Canary، می‌توانید با تنظیم قابلیت‌ها و اشاره به مرورگری که می‌خواهید راه‌اندازی کنید این کار را انجام دهید، به عنوان مثال:
+اگر می‌خواهید نسخه‌ای از مرورگر را تست کنید که هنوز به صورت پایدار منتشر نشده است، برای مثال Chrome Canary، می‌توانید این کار را با تنظیم قابلیت‌ها و اشاره به مرورگری که می‌خواهید راه‌اندازی کنید انجام دهید، برای مثال:
 
 <Tabs
   defaultValue="chrome"
@@ -400,7 +424,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-هنگام تست روی Chrome، WebdriverIO به طور خودکار نسخه مرورگر و درایور مورد نظر را بر اساس `browserVersion` تعریف‌شده برای شما دانلود می‌کند، به عنوان مثال:
+هنگام تست روی Chrome، WebdriverIO به طور خودکار نسخه مرورگر و درایور مورد نظر را بر اساس `browserVersion` تعریف‌شده برای شما دانلود می‌کند، برای مثال:
 
 ```ts
 {
@@ -409,7 +433,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }
 ```
 
-اگر می‌خواهید یک مرورگر دانلودشده به صورت دستی را تست کنید، می‌توانید مسیر فایل اجرایی مرورگر را از طریق زیر ارائه دهید:
+اگر می‌خواهید یک مرورگر دانلودشده به صورت دستی را تست کنید، می‌توانید مسیر باینری مرورگر را از طریق زیر ارائه دهید:
 
 ```ts
 {
@@ -420,7 +444,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }
 ```
 
-علاوه بر این، اگر می‌خواهید از یک درایور دانلودشده به صورت دستی استفاده کنید، می‌توانید مسیر فایل اجرایی درایور را از طریق زیر ارائه دهید:
+علاوه بر این، اگر می‌خواهید از یک درایور دانلودشده به صورت دستی استفاده کنید، می‌توانید مسیر باینری درایور را از طریق زیر ارائه دهید:
 
 ```ts
 {
@@ -434,7 +458,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 <TabItem value="firefox">
 
-هنگام تست روی Firefox، WebdriverIO به طور خودکار نسخه مرورگر و درایور مورد نظر را بر اساس `browserVersion` تعریف‌شده برای شما دانلود می‌کند، به عنوان مثال:
+هنگام تست روی Firefox، WebdriverIO به طور خودکار نسخه مرورگر و درایور مورد نظر را بر اساس `browserVersion` تعریف‌شده برای شما دانلود می‌کند، برای مثال:
 
 ```ts
 {
@@ -443,7 +467,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }
 ```
 
-اگر می‌خواهید یک نسخه دانلودشده به صورت دستی را تست کنید، می‌توانید مسیر فایل اجرایی مرورگر را از طریق زیر ارائه دهید:
+اگر می‌خواهید یک نسخه دانلودشده به صورت دستی را تست کنید، می‌توانید مسیر باینری مرورگر را از طریق زیر ارائه دهید:
 
 ```ts
 {
@@ -454,7 +478,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }
 ```
 
-علاوه بر این، اگر می‌خواهید از یک درایور دانلودشده به صورت دستی استفاده کنید، می‌توانید مسیر فایل اجرایی درایور را از طریق زیر ارائه دهید:
+علاوه بر این، اگر می‌خواهید از یک درایور دانلودشده به صورت دستی استفاده کنید، می‌توانید مسیر باینری درایور را از طریق زیر ارائه دهید:
 
 ```ts
 {
@@ -468,7 +492,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 <TabItem value="msedge">
 
-هنگام تست روی Microsoft Edge، مطمئن شوید که نسخه مرورگر مورد نظر را روی دستگاه خود نصب کرده‌اید. می‌توانید WebdriverIO را از طریق زیر به مرورگر مورد نظر برای اجرا هدایت کنید:
+هنگام تست روی Microsoft Edge، مطمئن شوید که نسخه مرورگر مورد نظر روی دستگاه شما نصب شده است. می‌توانید WebdriverIO را از طریق زیر به مرورگر مورد نظر برای اجرا اشاره دهید:
 
 ```ts
 {
@@ -479,7 +503,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }
 ```
 
-WebdriverIO به طور خودکار نسخه درایور مورد نظر را بر اساس `browserVersion` تعریف‌شده برای شما دانلود می‌کند، به عنوان مثال:
+WebdriverIO به طور خودکار نسخه درایور مورد نظر را بر اساس `browserVersion` تعریف‌شده برای شما دانلود می‌کند، برای مثال:
 
 ```ts
 {
@@ -488,7 +512,7 @@ WebdriverIO به طور خودکار نسخه درایور مورد نظر را 
 }
 ```
 
-علاوه بر این، اگر می‌خواهید از یک درایور دانلودشده به صورت دستی استفاده کنید، می‌توانید مسیر فایل اجرایی درایور را از طریق زیر ارائه دهید:
+علاوه بر این، اگر می‌خواهید از یک درایور دانلودشده به صورت دستی استفاده کنید، می‌توانید مسیر باینری درایور را از طریق زیر ارائه دهید:
 
 ```ts
 {
@@ -502,7 +526,7 @@ WebdriverIO به طور خودکار نسخه درایور مورد نظر را 
 </TabItem>
 <TabItem value="safari">
 
-هنگام تست روی Safari، مطمئن شوید که [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/) را روی دستگاه خود نصب کرده‌اید. می‌توانید WebdriverIO را از طریق زیر به آن نسخه هدایت کنید:
+هنگام تست روی Safari، مطمئن شوید که [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/) روی دستگاه شما نصب شده است. می‌توانید WebdriverIO را از طریق زیر به آن نسخه اشاره دهید:
 
 ```ts
 {
@@ -515,7 +539,7 @@ WebdriverIO به طور خودکار نسخه درایور مورد نظر را 
 
 ## گسترش قابلیت‌های سفارشی
 
-اگر می‌خواهید مجموعه قابلیت‌های خود را تعریف کنید تا به عنوان مثال داده‌های دلخواهی را برای استفاده در تست‌های مربوط به آن قابلیت خاص ذخیره کنید، می‌توانید این کار را به عنوان مثال با تنظیم زیر انجام دهید:
+اگر می‌خواهید مجموعه قابلیت‌های خود را تعریف کنید تا برای مثال داده‌های دلخواهی را برای استفاده در تست‌های مربوط به آن قابلیت خاص ذخیره کنید، می‌توانید این کار را برای مثال با تنظیم زیر انجام دهید:
 
 ```js title=wdio.conf.ts
 export const config = {
@@ -529,7 +553,7 @@ export const config = {
 }
 ```
 
-توصیه می‌شود در نام‌گذاری قابلیت‌ها از [پروتکل W3C](https://w3c.github.io/webdriver/#dfn-extension-capability) پیروی کنید که به یک کاراکتر `:` (دونقطه) نیاز دارد که نشان‌دهنده یک فضای نام مختص پیاده‌سازی است. در تست‌های خود می‌توانید به قابلیت سفارشی خود به عنوان مثال از طریق زیر دسترسی داشته باشید:
+توصیه می‌شود در نام‌گذاری قابلیت‌ها از [پروتکل W3C](https://w3c.github.io/webdriver/#dfn-extension-capability) پیروی کنید که به یک کاراکتر `:` (دونقطه) نیاز دارد که نشان‌دهنده یک فضای نام مختص پیاده‌سازی است. در تست‌های خود می‌توانید برای مثال از طریق زیر به قابلیت سفارشی خود دسترسی داشته باشید:
 
 ```ts
 browser.capabilities['custom:caps']

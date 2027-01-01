@@ -1,24 +1,25 @@
 ---
 id: modules
 title: الوحدات
+description: تعرّف على الوحدات التي ينشرها WebdriverIO على NPM وكيفية استخدامها لبناء إطار الأتمتة الخاص بك.
 ---
 
-تنشر WebdriverIO وحدات مختلفة على NPM ومستودعات أخرى يمكنك استخدامها لبناء إطار الأتمتة الخاص بك. اطلع على المزيد من الوثائق حول أنواع إعداد WebdriverIO [هنا](/docs/setuptypes).
+ينشر WebdriverIO وحدات مختلفة على NPM وسجلات أخرى يمكنك استخدامها لبناء إطار الأتمتة الخاص بك. اطّلع على المزيد من الوثائق حول أنواع إعداد WebdriverIO [هنا](/docs/setuptypes).
 
 ## `webdriver` و `devtools`
 
-تكشف حزم البروتوكول ([`webdriver`](https://www.npmjs.com/package/webdriver) و [`devtools`](https://www.npmjs.com/package/devtools)) عن فئة (class) مرفق بها الدوال الثابتة التالية التي تسمح لك ببدء الجلسات:
+تكشف حزم البروتوكول ([`webdriver`](https://www.npmjs.com/package/webdriver) و [`devtools`](https://www.npmjs.com/package/devtools)) عن فئة (class) مرفق بها الدوال الثابتة التالية التي تتيح لك بدء الجلسات:
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-يبدأ جلسة جديدة بقدرات محددة. بناءً على استجابة الجلسة، سيتم توفير أوامر من بروتوكولات مختلفة.
+تبدأ جلسة جديدة بقدرات (capabilities) محددة. وبناءً على استجابة الجلسة، سيتم توفير أوامر من بروتوكولات مختلفة.
 
-##### المعلمات
+##### المعاملات
 
 - `options`: [خيارات WebDriver](/docs/configuration#webdriver-options)
-- `modifier`: دالة تسمح بتعديل نسخة العميل قبل إرجاعها
-- `userPrototype`: كائن خصائص يسمح بتوسيع النموذج الأولي (prototype) للنسخة
-- `customCommandWrapper`: دالة تسمح بتغليف وظائف حول استدعاءات الدوال
+- `modifier`: دالة تتيح تعديل نسخة العميل قبل إرجاعها
+- `userPrototype`: كائن خصائص يتيح توسيع النموذج الأولي (prototype) للنسخة
+- `customCommandWrapper`: دالة تتيح تغليف وظائف حول استدعاءات الدوال
 
 ##### القيمة المُرجعة
 
@@ -34,14 +35,14 @@ const client = await WebDriver.newSession({
 
 #### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)`
 
-يرتبط بجلسة WebDriver أو DevTools قيد التشغيل.
+تتصل بجلسة WebDriver أو DevTools قيد التشغيل.
 
-##### المعلمات
+##### المعاملات
 
-- `attachInstance`: النسخة التي سيتم ربط جلسة بها أو على الأقل كائن يحتوي على خاصية `sessionId` (مثل `{ sessionId: 'xxx' }`)
-- `modifier`: دالة تسمح بتعديل نسخة العميل قبل إرجاعها
-- `userPrototype`: كائن خصائص يسمح بتوسيع النموذج الأولي (prototype) للنسخة
-- `customCommandWrapper`: دالة تسمح بتغليف وظائف حول استدعاءات الدوال
+- `attachInstance`: النسخة المراد ربط جلسة بها أو على الأقل كائن يحتوي على الخاصية `sessionId` (مثل `{ sessionId: 'xxx' }`)
+- `modifier`: دالة تتيح تعديل نسخة العميل قبل إرجاعها
+- `userPrototype`: كائن خصائص يتيح توسيع النموذج الأولي (prototype) للنسخة
+- `customCommandWrapper`: دالة تتيح تغليف وظائف حول استدعاءات الدوال
 
 ##### القيمة المُرجعة
 
@@ -56,9 +57,9 @@ const clonedClient = await WebDriver.attachToSession(client)
 
 #### `reloadSession(instance)`
 
-يعيد تحميل جلسة بناءً على النسخة المقدمة.
+تعيد تحميل جلسة للنسخة المقدّمة.
 
-##### المعلمات
+##### المعاملات
 
 - `instance`: نسخة الحزمة المراد إعادة تحميلها
 
@@ -71,16 +72,16 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-على غرار حزم البروتوكول (`webdriver` و `devtools`)، يمكنك أيضًا استخدام واجهات برمجة تطبيقات حزمة WebdriverIO لإدارة الجلسات. يمكن استيراد واجهات برمجة التطبيقات باستخدام `import { remote, attach, multiRemote } from 'webdriverio` وهي تحتوي على الوظائف التالية:
+على غرار حزم البروتوكول (`webdriver` و `devtools`) يمكنك أيضًا استخدام واجهات برمجة التطبيقات (APIs) لحزمة WebdriverIO لإدارة الجلسات. يمكن استيراد واجهات برمجة التطبيقات باستخدام `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` وهي تحتوي على الوظائف التالية:
 
 #### `remote(options, modifier)`
 
-يبدأ جلسة WebdriverIO. تحتوي النسخة على جميع الأوامر الموجودة في حزمة البروتوكول ولكن مع دوال إضافية عالية الرتبة، راجع [وثائق API](/docs/api).
+تبدأ جلسة WebdriverIO. تحتوي النسخة على جميع الأوامر الموجودة في حزمة البروتوكول ولكن مع دوال إضافية عالية المستوى (higher order functions)، راجع [وثائق API](/docs/api).
 
-##### المعلمات
+##### المعاملات
 
 - `options`: [خيارات WebdriverIO](/docs/configuration#webdriverio)
-- `modifier`: دالة تسمح بتعديل نسخة العميل قبل إرجاعها
+- `modifier`: دالة تتيح تعديل نسخة العميل قبل إرجاعها
 
 ##### القيمة المُرجعة
 
@@ -98,11 +99,11 @@ const browser = await remote({
 
 #### `attach(attachOptions)`
 
-يرتبط بجلسة WebdriverIO قيد التشغيل.
+تتصل بجلسة WebdriverIO قيد التشغيل.
 
-##### المعلمات
+##### المعاملات
 
-- `attachOptions`: النسخة التي سيتم ربط جلسة بها أو على الأقل كائن يحتوي على خاصية `sessionId` (مثل `{ sessionId: 'xxx' }`)
+- `attachOptions`: النسخة المراد ربط جلسة بها أو على الأقل كائن يحتوي على الخاصية `sessionId` (مثل `{ sessionId: 'xxx' }`)
 
 ##### القيمة المُرجعة
 
@@ -119,11 +120,11 @@ const newBrowser = await attach(browser)
 
 #### `multiRemote(multiRemoteOptions)`
 
-يبدأ نسخة متعددة البعد (multi-remote) تسمح لك بالتحكم في جلسات متعددة ضمن نسخة واحدة. اطلع على [أمثلة multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) الخاصة بنا لحالات استخدام عملية.
+تُنشئ نسخة multi-remote تتيح لك التحكم في جلسات متعددة ضمن نسخة واحدة. اطّلع على [أمثلة multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) الخاصة بنا لحالات استخدام عملية.
 
-##### المعلمات
+##### المعاملات
 
-- `multiRemoteOptions`: كائن بمفاتيح تمثل اسم المتصفح و[خيارات WebdriverIO](/docs/configuration#webdriverio) الخاصة به.
+- `multiRemoteOptions`: كائن تمثّل مفاتيحه أسماء المتصفحات و[خيارات WebdriverIO](/docs/configuration#webdriverio) الخاصة بها.
 
 ##### القيمة المُرجعة
 
@@ -149,22 +150,52 @@ console.log(await matrix.getTitle())
 // returns ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+تربط نسخة multi-remote بجلسات قيد التشغيل بالفعل، على سبيل المثال لإعادة استخدام جلسات استدعاء سابق لـ `multiRemote`. إذا فشل ربط إحدى النسخ، تُرفض الدالة بذلك الخطأ وتبقى الجلسات مفتوحة: فهي تعود ملكيتها للمستدعي. أما النسخ التي تم ربطها بنجاح فتغلق اتصال WebDriver Bidi الخاص بها.
+
+##### المعاملات
+
+- `attachOptions`: كائن تمثّل مفاتيحه أسماء المتصفحات وخيارات [`attach`](#attachattachoptions) الخاصة بجلستها (على الأقل `sessionId`)
+- `automationProtocol` (اختياري): بروتوكول الأتمتة لنسخة multi-remote، كما في `multiRemote`
+
+##### القيمة المُرجعة
+
+- كائن [Browser](/docs/api/browser) يحتوي على النسخ المرتبطة، بترتيب `attachOptions`
+
+##### مثال
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-كائن يحتوي على ثوابت الأحرف الخاصة لاستخدامها مع الأمر [`browser.keys`](/docs/api/browser/keys). تمثل هذه الثوابت مفاتيح خاصة يمكن إرسالها إلى المتصفح، مثل `Enter` و`Tab` و`Escape` ومفاتيح الأسهم ومفاتيح الوظائف وغيرها.
+كائن يحتوي على ثوابت الأحرف الخاصة لاستخدامها مع الأمر [`browser.keys`](/docs/api/browser/keys). تمثّل هذه الثوابت مفاتيح خاصة يمكن إرسالها إلى المتصفح، مثل `Enter` و `Tab` و `Escape` ومفاتيح الأسهم ومفاتيح الوظائف وغيرها.
 
 ##### مثال
 
 ```js
 import { Key } from 'webdriverio'
 
-// اضغط على مفتاح Enter
+// Press Enter key
 await browser.keys(Key.Enter)
 
-// استخدم Ctrl+A لتحديد الكل (يعمل عبر المنصات)
+// Use Ctrl+A to select all (works cross-platform)
 await browser.keys([Key.Ctrl, 'a'])
 
-// التنقل باستخدام مفاتيح الأسهم
+// Navigate with arrow keys
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
@@ -176,12 +207,12 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 | الثابت | الوصف |
 |----------|-------------|
-| `Key.Ctrl` | مفتاح التحكم عبر المنصات (Command على Mac، وControl على Windows/Linux) |
+| `Key.Ctrl` | مفتاح تحكم متوافق مع جميع المنصات (Command على Mac، وControl على Windows/Linux) |
 | `Key.Control` | مفتاح Control |
 | `Key.Shift` | مفتاح Shift |
 | `Key.Alt` | مفتاح Alt |
 | `Key.Command` | مفتاح Command (Mac) |
-| `Key.NULL` | مفتاح Null/التحرير — يحرر جميع مفاتيح التعديل المضغوطة حاليًا |
+| `Key.NULL` | مفتاح Null/التحرير — يحرّر جميع مفاتيح التعديل المضغوطة حاليًا |
 
 **مفاتيح التنقل:**
 
@@ -213,19 +244,19 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 | الثابت | الوصف |
 |----------|-------------|
 | `Key.Semicolon` | مفتاح الفاصلة المنقوطة |
-| `Key.Equals` | مفتاح علامة المساواة |
+| `Key.Equals` | مفتاح علامة التساوي |
 
 **مفاتيح لوحة الأرقام:**
 
 | الثابت | الوصف |
 |----------|-------------|
-| `Key.Numpad0` - `Key.Numpad9` | لوحة الأرقام 0-9 |
-| `Key.Multiply` | الضرب في لوحة الأرقام |
-| `Key.Add` | الجمع في لوحة الأرقام |
-| `Key.Separator` | الفاصل في لوحة الأرقام |
-| `Key.Subtract` | الطرح في لوحة الأرقام |
-| `Key.Decimal` | الفاصلة العشرية في لوحة الأرقام |
-| `Key.Divide` | القسمة في لوحة الأرقام |
+| `Key.Numpad0` - `Key.Numpad9` | أرقام لوحة الأرقام 0-9 |
+| `Key.Multiply` | مفتاح الضرب في لوحة الأرقام |
+| `Key.Add` | مفتاح الجمع في لوحة الأرقام |
+| `Key.Separator` | مفتاح الفاصل في لوحة الأرقام |
+| `Key.Subtract` | مفتاح الطرح في لوحة الأرقام |
+| `Key.Decimal` | مفتاح الفاصلة العشرية في لوحة الأرقام |
+| `Key.Divide` | مفتاح القسمة في لوحة الأرقام |
 
 **مفاتيح الوظائف:**
 
@@ -237,17 +268,17 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 | الثابت | الوصف |
 |----------|-------------|
-| `Key.ZenkakuHankaku` | مفتاح Zenkaku/Hankaku (اليابانية) |
+| `Key.ZenkakuHankaku` | مفتاح Zenkaku/Hankaku (الياباني) |
 
-:::info مفاتيح التعديل عبر المنصات
+:::info مفاتيح التعديل المتوافقة مع جميع المنصات
 
-يوفر الثابت `Key.Ctrl` طريقة مريحة لاستخدام مفتاح التعديل "control" عبر أنظمة التشغيل المختلفة. على macOS، يتم ربطه بمفتاح `Command`، بينما على Windows وLinux يتم ربطه بمفتاح `Control`. هذا مفيد عند كتابة اختبارات تحتاج إلى العمل عبر منصات متعددة، على سبيل المثال، لعمليات تحديد الكل (`Ctrl+A`) أو النسخ (`Ctrl+C`) أو اللصق (`Ctrl+V`).
+يوفر الثابت `Key.Ctrl` طريقة ملائمة لاستخدام مفتاح التعديل "control" عبر أنظمة التشغيل المختلفة. ففي macOS يُطابق مفتاح `Command`، بينما يُطابق في Windows وLinux مفتاح `Control`. يُعد هذا مفيدًا عند كتابة اختبارات يجب أن تعمل على منصات متعددة، على سبيل المثال لعمليات تحديد الكل (`Ctrl+A`) أو النسخ (`Ctrl+C`) أو اللصق (`Ctrl+V`).
 
 :::
 
 ## `@wdio/cli`
 
-بدلاً من استدعاء الأمر `wdio`، يمكنك أيضًا تضمين مشغل الاختبار كوحدة وتشغيله في بيئة عشوائية. لذلك، ستحتاج إلى استيراد حزمة `@wdio/cli` كوحدة، كما يلي:
+بدلًا من استدعاء الأمر `wdio`، يمكنك أيضًا تضمين مشغّل الاختبارات كوحدة وتشغيله في أي بيئة تريدها. لذلك، ستحتاج إلى استيراد الحزمة `@wdio/cli` كوحدة، على النحو التالي:
 
 <Tabs
   defaultValue="esm"
@@ -272,16 +303,16 @@ const Launcher = require('@wdio/cli').default
 </TabItem>
 </Tabs>
 
-بعد ذلك، أنشئ نسخة من المشغل (launcher)، وقم بتشغيل الاختبار.
+بعد ذلك، أنشئ نسخة من المشغّل (launcher)، وشغّل الاختبار.
 
 #### `Launcher(configPath, opts)`
 
-يتوقع مُنشئ الفئة `Launcher` عنوان URL لملف التكوين، وكائن `opts` يحتوي على إعدادات ستستبدل تلك الموجودة في التكوين.
+يتوقع مُنشئ الفئة `Launcher` عنوان URL لملف الإعدادات، وكائن `opts` يحتوي على إعدادات ستستبدل تلك الموجودة في ملف الإعدادات.
 
-##### المعلمات
+##### المعاملات
 
-- `configPath`: المسار إلى ملف `wdio.conf.js` المراد تشغيله
-- `opts`: الوسائط ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) لاستبدال القيم من ملف التكوين
+- `configPath`: مسار ملف `wdio.conf.js` المراد تشغيله
+- `opts`: وسائط ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) لاستبدال القيم الموجودة في ملف الإعدادات
 
 ##### مثال
 
@@ -299,34 +330,34 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-يُرجع الأمر `run` كائن [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). يتم حله (resolved) إذا تم تشغيل الاختبارات بنجاح أو فشلت، ويتم رفضه (rejected) إذا لم يتمكن المشغل من بدء تشغيل الاختبارات.
+يُرجع الأمر `run` كائن [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). ويتم حلّه (resolved) إذا تم تشغيل الاختبارات بنجاح أو فشلت، ويتم رفضه (rejected) إذا لم يتمكن المشغّل من بدء تشغيل الاختبارات.
 
 ## `@wdio/browser-runner`
 
-عند تشغيل اختبارات الوحدة أو المكونات باستخدام [مشغل المتصفح](/docs/runner#browser-runner) الخاص بـ WebdriverIO، يمكنك استيراد أدوات المحاكاة (mocking) لاختباراتك، على سبيل المثال:
+عند تشغيل اختبارات الوحدة أو اختبارات المكونات باستخدام [مشغّل المتصفح](/docs/runner#browser-runner) الخاص بـ WebdriverIO، يمكنك استيراد أدوات المحاكاة (mocking) لاختباراتك، على سبيل المثال:
 
 ```ts
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 ```
 
-التصديرات المسماة التالية متاحة:
+الصادرات المُسمّاة التالية متاحة:
 
 #### `fn`
 
-دالة محاكاة، اطلع على المزيد في [وثائق Vitest](https://vitest.dev/api/mock.html#mock-functions) الرسمية.
+دالة محاكاة (mock)، اطّلع على المزيد في [وثائق Vitest](https://vitest.dev/api/mock.html#mock-functions) الرسمية.
 
 #### `spyOn`
 
-دالة تجسس، اطلع على المزيد في [وثائق Vitest](https://vitest.dev/api/mock.html#mock-functions) الرسمية.
+دالة تجسس (spy)، اطّلع على المزيد في [وثائق Vitest](https://vitest.dev/api/mock.html#mock-functions) الرسمية.
 
 #### `mock`
 
 طريقة لمحاكاة ملف أو وحدة تبعية.
 
-##### المعلمات
+##### المعاملات
 
 - `moduleName`: إما مسار نسبي للملف المراد محاكاته أو اسم وحدة.
-- `factory`: دالة لإرجاع القيمة المحاكاة (اختياري)
+- `factory`: دالة لإرجاع القيمة المُحاكاة (اختياري)
 
 ##### مثال
 
@@ -346,9 +377,9 @@ mock('lodash', (origModuleFactory) => {
 
 #### `unmock`
 
-إلغاء محاكاة تبعية معرّفة داخل دليل المحاكاة اليدوية (`__mocks__`).
+إلغاء محاكاة تبعية معرّفة داخل مجلد المحاكاة اليدوية (`__mocks__`).
 
-##### المعلمات
+##### المعاملات
 
 - `moduleName`: اسم الوحدة المراد إلغاء محاكاتها.
 

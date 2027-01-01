@@ -4,7 +4,7 @@ title: Recursos
 description: "Lee el estado de la sesión en vivo, el historial de sesiones y los detalles de configuración de proveedores en la nube a través de los recursos de solo lectura wdio:// del servidor MCP de WebdriverIO."
 ---
 
-Los recursos MCP proporcionan acceso de solo lectura al estado de la sesión en vivo. A diferencia de las herramientas, el modelo de IA consulta los recursos cuando lo considera necesario; no ejecutan acciones. Todos los recursos utilizan el esquema de URI `wdio://`.
+Los recursos MCP proporcionan acceso de solo lectura al estado de la sesión en vivo. A diferencia de las herramientas, el modelo de IA consulta los recursos cuando lo necesita; no ejecutan acciones. Todos los recursos usan el esquema de URI `wdio://`.
 
 ## Cuándo usar recursos frente a herramientas
 
@@ -66,13 +66,13 @@ Elementos interactuables de la página actual. Devuelve selectores listos para u
 
 **Este es el recurso principal para entender lo que hay en pantalla.** Léelo antes de hacer clic o escribir. Es mucho más rápido y económico que una captura de pantalla.
 
-Para un filtrado avanzado (solo viewport, contenedores, cuadros delimitadores, paginación), utiliza en su lugar la herramienta `get_elements`.
+Para un filtrado avanzado (solo viewport, contenedores, cuadros delimitadores, paginación), usa en su lugar la herramienta `get_elements`.
 
 ---
 
 ### `wdio://session/current/accessibility`
 
-Árbol de accesibilidad de la página actual. Devuelve todos los nodos de forma predeterminada con los atributos de rol, nombre, selector y estado. Solo para navegador. En dispositivos móviles, utiliza `wdio://session/current/elements`.
+Árbol de accesibilidad de la página actual. De forma predeterminada devuelve todos los nodos con sus atributos de rol, nombre, selector y estado. Solo para navegador. En móvil, usa `wdio://session/current/elements`.
 
 ```json
 {
@@ -90,13 +90,13 @@ Para un filtrado avanzado (solo viewport, contenedores, cuadros delimitadores, p
 }
 ```
 
-Para obtener resultados filtrados (por rol, paginados), utiliza la herramienta `get_accessibility_tree`.
+Para obtener resultados filtrados (por rol, paginados), usa la herramienta `get_accessibility_tree`. Solo aparece en las sesiones de Electron; en navegadores, usa `snapshot`.
 
 ---
 
 ### `wdio://session/current/screenshot`
 
-Captura de la página o pantalla actual como imagen codificada en base64. Se redimensiona automáticamente (máximo 2000px) y se comprime (máximo 1 MB).
+Captura de pantalla de la página o pantalla actual como imagen codificada en base64. Se redimensiona automáticamente (máximo 2000px) y se comprime (máximo 1 MB).
 
 Úsala para verificación visual o para depurar el diseño. Para descubrir elementos, prefiere `wdio://session/current/elements`.
 
@@ -136,13 +136,13 @@ Todas las pestañas del navegador abiertas en la sesión actual. Solo para naveg
 ]
 ```
 
-Úsalo antes de `switch_tab` para encontrar el handle o el índice de destino.
+Úsalo antes de `switch_tab` para encontrar el handle o índice de destino.
 
 ---
 
 ### `wdio://session/current/contexts`
 
-Contextos de automatización disponibles (NATIVE_APP, WEBVIEW). Solo para móviles.
+Contextos de automatización disponibles (NATIVE_APP, WEBVIEW). Solo para móvil.
 
 ```json
 ["NATIVE_APP", "WEBVIEW_com.example.app"]
@@ -152,7 +152,7 @@ Contextos de automatización disponibles (NATIVE_APP, WEBVIEW). Solo para móvil
 
 ### `wdio://session/current/context`
 
-Contexto de automatización activo actualmente. Solo para móviles.
+Contexto de automatización activo actualmente. Solo para móvil.
 
 ```json
 "NATIVE_APP"
@@ -162,7 +162,7 @@ Contexto de automatización activo actualmente. Solo para móviles.
 
 ### `wdio://session/current/app-state/{bundleId}`
 
-Estado del ciclo de vida de la aplicación para un bundle ID determinado. Solo para móviles. Plantilla de URI: reemplaza `{bundleId}` con un bundle ID de iOS o un nombre de paquete de Android.
+Estado del ciclo de vida de la aplicación para un bundle ID determinado. Solo para móvil. Plantilla de URI: reemplaza `{bundleId}` con un bundle ID de iOS o un nombre de paquete de Android.
 
 Devuelve uno de los siguientes valores:
 - `0`: no instalada
@@ -171,7 +171,7 @@ Devuelve uno de los siguientes valores:
 - `3`: ejecutándose en segundo plano
 - `4`: ejecutándose en primer plano
 
-Para obtener una salida con nombres, utiliza en su lugar la herramienta `get_app_state`.
+Para obtener una salida con nombres, usa en su lugar la herramienta `get_app_state`.
 
 ---
 
@@ -207,7 +207,7 @@ Registros de la sesión actual. Devuelve los mensajes de la consola del navegado
 
 ### `wdio://session/current/capabilities`
 
-Capabilities sin procesar devueltas por el servidor WebDriver o Appium para la sesión actual. Úsalo para depurar; muestra los valores reales que aceptó el driver, incluidos los valores predeterminados aplicados por el proveedor en la nube o por Appium.
+Capabilities sin procesar devueltas por el servidor WebDriver o Appium para la sesión actual. Úsalo para depurar; muestra los valores reales que aceptó el driver, incluidos los valores predeterminados aplicados por el proveedor en la nube o Appium.
 
 ## Proveedores en la nube
 
@@ -291,3 +291,17 @@ URL de descarga e instrucciones de configuración del daemon para TestingBot Tun
   }
 }
 ```
+
+## Documentación de WebdriverIO
+
+Los recursos de documentación sirven la documentación oficial de WebdriverIO. El corpus se obtiene de `https://webdriver.io/llms-full.txt` y se almacena en caché localmente; `WDIO_MCP_CACHE_DIR` cambia la ubicación de la caché. Usa estos recursos cuando un extracto de `query_docs` no sea suficiente.
+
+### `wdio://docs/index`
+
+Todas las páginas de la documentación como líneas separadas por tabulaciones: título, ruta de origen y slug. Busca aquí el título exacto antes de buscar con `query_docs` y luego lee la página a través de `wdio://docs/page/{slug}`. Se omiten las páginas sin ruta en el sitio de documentación, ya que son secciones de páginas de paquetes de terceros y no tienen slug.
+
+---
+
+### `wdio://docs/page/{slug}`
+
+Plantilla de URI: reemplaza `{slug}` con un slug de `wdio://docs/index`. Devuelve la página en markdown, truncada a 40.000 caracteres con una nota. Un slug es la ruta de la página sin la `/` inicial, con cada `/` restante reemplazada por `~`. Por ejemplo, `/docs/appium.md` se convierte en `docs~appium.md`. Un slug desconocido devuelve un mensaje de texto plano.

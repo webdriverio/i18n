@@ -1,7 +1,7 @@
 ---
 id: faq
 title: Preguntas frecuentes
-description: "Encuentra respuestas a preguntas comunes sobre la instalación, el uso y la solución de problemas del servidor MCP de WebdriverIO para la automatización de navegadores y dispositivos móviles."
+description: "Encuentra respuestas a preguntas comunes sobre la instalación, el uso y la resolución de problemas del servidor MCP de WebdriverIO para la automatización de navegadores y dispositivos móviles."
 ---
 
 Preguntas frecuentes sobre WebdriverIO MCP.
@@ -19,11 +19,11 @@ Puedes automatizar:
 -   **Aplicaciones iOS**: en simuladores o dispositivos reales
 -   **Aplicaciones Android**: en emuladores o dispositivos reales
 -   **Aplicaciones híbridas**: cambiando entre contextos nativos y web
--   **Dispositivos en la nube**: a través de las nubes de dispositivos de BrowserStack, Sauce Labs, TestMu y TestingBot
+-   **Dispositivos en la nube**: mediante las nubes de dispositivos de BrowserStack, Sauce Labs, TestMu, TestingBot y Digital.ai
 
 ### ¿Necesito escribir código?
 
-¡No! Esa es la principal ventaja de MCP. Puedes describir lo que quieres hacer en lenguaje natural, y Claude utilizará las herramientas adecuadas para realizar la tarea.
+¡No! Esa es la principal ventaja de MCP. Puedes describir lo que quieres hacer en lenguaje natural y Claude utilizará las herramientas adecuadas para realizar la tarea.
 
 **Ejemplos de prompts:**
 -   "Abre Chrome y navega a webdriver.io"
@@ -60,9 +60,9 @@ No. La automatización de navegadores solo requiere que el navegador de destino 
 ### ¿Necesito Appium para la automatización móvil?
 
 Sí. La automatización móvil requiere:
-1. Servidor Appium en ejecución (`npm install -g appium && appium`)
+1. Un servidor Appium en ejecución (`npm install -g appium && appium`)
 2. Drivers de plataforma instalados (`appium driver install xcuitest` para iOS, `appium driver install uiautomator2` para Android)
-3. Herramientas de desarrollo adecuadas (Xcode para iOS, Android SDK para Android)
+3. Las herramientas de desarrollo adecuadas (Xcode para iOS, Android SDK para Android)
 
 ## Automatización de navegadores
 
@@ -77,9 +77,9 @@ Chrome, Firefox, Edge y Safari son compatibles. Usa el parámetro `browser` en `
 
 ### ¿Puedo ejecutar el navegador en modo headless?
 
-Sí. El modo headless es el predeterminado (`headless: true`). Pide a Claude que lo ejecute en modo headed si quieres ver el navegador:
+Sí. El modo headless es el predeterminado (`headless: true`). Pídele a Claude que lo ejecute en modo con interfaz si quieres ver el navegador:
 
-"Inicia Chrome en modo headed (sin headless)"
+"Inicia Chrome en modo con interfaz (no headless)"
 
 ### ¿Puedo establecer el tamaño de la ventana del navegador?
 
@@ -87,7 +87,7 @@ Sí. Puedes especificar las dimensiones al iniciar el navegador:
 
 "Inicia Chrome con un tamaño de ventana de 1920x1080"
 
-Dimensiones admitidas: de 400 a 3840 píxeles de ancho y de 400 a 2160 píxeles de alto. El valor predeterminado es 1920×1080.
+Dimensiones admitidas: de 400 a 3840 píxeles de ancho y de 400 a 2160 píxeles de alto. El valor predeterminado es 1280×800.
 
 ### ¿Puedo iniciar el navegador y navegar en un solo paso?
 
@@ -105,12 +105,12 @@ Simplemente pídelo:
 
 Las capturas de pantalla se optimizan automáticamente:
 - Escaladas a una dimensión máxima de 2000px
-- Comprimidas a un tamaño de archivo máximo de 1MB
+- Comprimidas a un tamaño máximo de archivo de 1MB
 - Formato: PNG o JPEG (seleccionado automáticamente para una calidad óptima)
 
 ### ¿Puedo interactuar con iframes?
 
-Sí. Usa la herramienta `switch_frame` para cambiar a un iframe mediante un selector CSS o XPath. Todas las llamadas posteriores a `click_element`, `set_value` y `get_elements` operan dentro del frame seleccionado. Omite el selector para volver al frame de nivel superior. Los iframes deben tener el mismo origen que la página principal.
+Sí. Usa la herramienta `switch_frame` para cambiar a un iframe mediante un selector CSS o XPath. Las herramientas posteriores actúan dentro del frame seleccionado hasta que vuelvas a cambiar. Omite el selector para volver al frame de nivel superior. Los iframes deben ser del mismo origen que la página principal.
 
 ### ¿Puedo ejecutar JavaScript personalizado?
 
@@ -123,7 +123,7 @@ Sí. Usa la herramienta `switch_frame` para cambiar a un iframe mediante un sele
 
 Sí. Usa primero `launch_chrome` (abre Chrome con depuración remota) y luego `start_session` con `attach: true`.
 
-"Inicia Chrome con depuración remota y luego conéctate a él"
+"Lanza Chrome con depuración remota y luego conéctate a él"
 
 ### ¿Puedo trabajar con varias pestañas?
 
@@ -150,7 +150,7 @@ O para una aplicación ya instalada:
 
 ¡Sí! Para dispositivos reales, necesitarás el UDID del dispositivo:
 
--   **iOS:** Conecta el dispositivo, abre Finder, haz clic en el dispositivo y luego en el número de serie para mostrar el UDID
+-   **iOS:** Conecta el dispositivo, abre Finder, haz clic en el dispositivo y haz clic en el número de serie para mostrar el UDID
 -   **Android:** Ejecuta `adb devices` en la terminal
 
 Luego pide:
@@ -159,17 +159,17 @@ Luego pide:
 
 ### ¿Cómo manejo los diálogos de permisos?
 
-De forma predeterminada, los permisos se conceden automáticamente (`autoGrantPermissions: true`). Si necesitas probar flujos de permisos, puedes desactivarlo:
+De forma predeterminada, los permisos se conceden automáticamente (`autoGrantPermissions: true`). Si necesitas probar flujos de permisos, puedes desactivar esto:
 
 "Inicia mi aplicación sin conceder permisos automáticamente"
 
 ### ¿Qué gestos son compatibles?
 
--   **Tap:** Toca elementos o coordenadas (`tap_element`)
--   **Swipe:** Desliza hacia arriba, abajo, izquierda o derecha (`swipe`)
+-   **Tocar:** Toca elementos o coordenadas (`tap_element`)
+-   **Deslizar:** Desliza hacia arriba, abajo, izquierda o derecha (`swipe`)
 -   **Arrastrar y soltar:** Arrastra de un elemento a otro o a coordenadas (`drag_and_drop`)
 
-Nota: `long_press` está disponible a través de `execute_script` con comandos móviles de Appium.
+`long_press` no es una herramienta. Ejecuta el comando `mobile:` de pulsación larga de Appium mediante `execute_script`.
 
 ### ¿Cómo me desplazo en aplicaciones móviles?
 
@@ -185,7 +185,7 @@ Sí:
 "Rota el dispositivo a horizontal"
 "Rota el dispositivo a vertical"
 
-### ¿Cómo manejo aplicaciones híbridas?
+### ¿Cómo manejo las aplicaciones híbridas?
 
 Para aplicaciones con webviews, puedes cambiar de contexto:
 
@@ -207,7 +207,7 @@ Execute script "mobile: terminateApp" with args [{ bundleId: "com.example.app" }
 
 ### ¿Cómo sabe el asistente de IA con qué elemento interactuar?
 
-Utiliza el recurso `wdio://session/current/elements` o la herramienta `get_elements` para identificar los elementos interactivos en la página o pantalla. Cada elemento incluye selectores listos para usar.
+Utiliza el recurso `wdio://session/current/elements` o, en móvil y Electron, la herramienta `get_elements` para identificar los elementos interactivos de la página/pantalla. Cada elemento incluye selectores listos para usar. En navegadores, `snapshot` ofrece la misma vista como un árbol de accesibilidad con referencias.
 
 ### ¿Qué pasa si hay demasiados elementos en la página?
 
@@ -216,7 +216,7 @@ Usa la paginación para gestionar listas grandes de elementos:
 "Obtén los primeros 20 elementos"
 "Obtén elementos con offset 20 y limit 20"
 
-La respuesta incluye `total`, `showing` y `hasMore` para ayudar a navegar por los elementos.
+La respuesta incluye `total`, `showing` y `hasMore` para ayudarte a navegar por los elementos.
 
 ### ¿Qué pasa si Claude hace clic en el elemento equivocado?
 
@@ -224,9 +224,9 @@ Puedes ser más específico:
 
 -   Proporciona el texto exacto: "Haz clic en el botón que dice 'Submit Order'"
 -   Proporciona un selector: "Haz clic en el elemento con el selector #submit-btn"
--   Proporciona el accessibility ID: "Haz clic en el elemento con el accessibility ID loginButton"
+-   Proporciona un ID de accesibilidad: "Haz clic en el elemento con el ID de accesibilidad loginButton"
 
-### ¿Cuál es la mejor estrategia de selectores para móviles?
+### ¿Cuál es la mejor estrategia de selectores para móvil?
 
 1. **Accessibility ID** (la mejor) - `~loginButton`
 2. **Resource ID** (Android) - `id=login_button`
@@ -235,25 +235,28 @@ Puedes ser más específico:
 
 ### ¿Qué es el árbol de accesibilidad y cuándo debo usarlo?
 
-El árbol de accesibilidad proporciona información semántica sobre los elementos de la página (roles, nombres, estados). Usa `get_accessibility_tree` cuando:
-- `get_elements` no devuelve los elementos esperados
-- Necesitas encontrar elementos por rol de accesibilidad (button, link, textbox, etc.)
-- Necesitas información semántica detallada sobre los elementos
+El árbol de accesibilidad proporciona información semántica sobre los elementos de la página (roles, nombres, estados). En navegadores, `snapshot` lo devuelve con referencias. Úsalo cuando:
+- Necesites encontrar elementos por texto o por rol de accesibilidad (button, link, textbox, etc.)
+- Necesites información semántica detallada sobre los elementos
 
-"Obtén el árbol de accesibilidad filtrado por los roles button y link"
+`get_accessibility_tree` solo está disponible para sesiones de Electron. Úsalo allí para filtrar por rol:
+
+"Obtén el árbol de accesibilidad filtrado a los roles button y link"
 
 ## Gestión de sesiones
 
 ### ¿Puedo tener varias sesiones a la vez?
 
-No. El servidor MCP utiliza un modelo de sesión única. Solo puede haber una sesión de navegador o aplicación activa a la vez.
+Sí. Asigna un `name` a cada sesión e inicia las sesiones adicionales con `onExisting: "keep"` para que la sesión predeterminada siga ejecutándose. Dirígete a una sesión con `session: "<name>"` en cualquier herramienta. Los resultados de una sesión con nombre comienzan con `[session: <name> (<id8>)]` cuando la seleccionas o cuando hay más de una sesión activa.
 
-### ¿Qué sucede cuando cierro una sesión?
+"Inicia una sesión de Firefox llamada admin y mantén en ejecución la sesión de Chrome"
+
+### ¿Qué pasa cuando cierro una sesión?
 
 Depende del tipo de sesión y de la configuración:
 
 -   **Navegador:** El navegador se cierra por completo
--   **Móvil con `noReset: false`:** La aplicación se cierra
+-   **Móvil con `noReset: false`:** La aplicación se termina
 -   **Móvil con `noReset: true` o sin `appPath`:** La aplicación permanece abierta (la sesión se desconecta automáticamente)
 
 ### ¿Puedo conservar el estado de la aplicación entre sesiones?
@@ -266,8 +269,8 @@ Esto conserva el estado de inicio de sesión, las preferencias y otros datos de 
 
 ### ¿Cuál es la diferencia entre cerrar y desconectar?
 
--   **Cerrar:** Finaliza el navegador o la aplicación por completo
--   **Desconectar:** Desconecta la automatización pero mantiene el navegador o la aplicación en ejecución
+-   **Cerrar:** Termina el navegador/aplicación por completo
+-   **Desconectar:** Desconecta la automatización pero mantiene el navegador/aplicación en ejecución
 
 Desconectar es útil cuando quieres inspeccionar manualmente el estado después de la automatización.
 
@@ -283,18 +286,18 @@ El valor predeterminado es de 300 segundos. Para sesiones de depuración muy lar
 
 ### Error "Session not found"
 
-Esto significa que no existe ninguna sesión activa. Inicia primero una sesión de navegador o aplicación:
+Esto significa que no existe ninguna sesión activa. Inicia primero una sesión de navegador o de aplicación:
 
 "Inicia Chrome y navega a google.com"
 
 ### Error "Element not found"
 
-Es posible que el elemento no sea visible o que tenga un selector diferente. Prueba a:
+Es posible que el elemento no sea visible o que tenga un selector diferente. Prueba lo siguiente:
 
-1. Pedir a Claude que obtenga primero todos los elementos visibles
+1. Pedirle a Claude que obtenga primero todos los elementos visibles
 2. Proporcionar un selector más específico
-3. Esperar a que la página o la aplicación se cargue por completo
-4. Usar `inViewportOnly: false` para encontrar elementos fuera de la pantalla
+3. Esperar a que la página/aplicación se cargue por completo
+4. Buscar elementos fuera de la pantalla: en móvil o Electron, usa `get_elements` con `inViewportOnly: false`. En navegadores, `snapshot` no está limitado al viewport a menos que pases `viewport: true`.
 
 ### El navegador no se inicia
 
@@ -302,11 +305,11 @@ Es posible que el elemento no sea visible o que tenga un selector diferente. Pru
 2. Comprueba si otro proceso está usando el puerto de depuración (9222)
 3. Prueba el modo headless
 
-### Falló la conexión con Appium
+### Error de conexión con Appium
 
 Este es el problema más común al iniciar la automatización móvil.
 
-1. **Verifica que Appium se esté ejecutando**: `curl http://localhost:4723/status`
+1. **Verifica que Appium esté en ejecución**: `curl http://localhost:4723/status`
 2. Inicia Appium si es necesario: `appium`
 3. Comprueba que tu conexión de Appium coincida con el servidor (usa `appiumConfig` en `start_session`)
 4. Asegúrate de que los drivers estén instalados: `appium driver list --installed`
@@ -334,34 +337,34 @@ Las versiones futuras podrían incluir la gestión automática del servicio de A
 
 ### Las capturas de pantalla no funcionan
 
-1. En móviles, asegúrate de que la sesión esté activa
-2. En el navegador, prueba con otra página (algunas páginas bloquean las capturas de pantalla)
+1. En móvil, asegúrate de que la sesión esté activa
+2. En navegador, prueba con otra página (algunas páginas bloquean las capturas de pantalla)
 3. Revisa los registros de Claude Desktop en busca de errores
 
 Las capturas de pantalla se comprimen automáticamente a un máximo de 1MB, por lo que las capturas grandes funcionarán, aunque pueden tener menor calidad.
 
 ## Rendimiento
 
-### ¿Por qué es lenta la automatización móvil?
+### ¿Por qué la automatización móvil es lenta?
 
 La automatización móvil implica:
 1. Comunicación de red con el servidor Appium
-2. Comunicación de Appium con el dispositivo o simulador
+2. Comunicación de Appium con el dispositivo/simulador
 3. Renderizado y respuesta del dispositivo
 
 Consejos para una automatización más rápida:
--   Usa emuladores o simuladores en lugar de dispositivos reales durante el desarrollo
+-   Usa emuladores/simuladores en lugar de dispositivos reales durante el desarrollo
 -   Usa accessibility IDs en lugar de XPath
 -   Habilita `inViewportOnly: true` para la detección de elementos
 -   Usa la paginación (`limit`) para reducir el uso de tokens
 
 ### ¿Cómo puedo acelerar la detección de elementos?
 
-El servidor MCP ya optimiza la detección de elementos mediante el análisis del código fuente XML de la página (2 llamadas HTTP frente a más de 600 de las consultas de elementos tradicionales). Consejos adicionales:
+El servidor MCP ya optimiza la detección de elementos mediante el análisis del código fuente XML de la página (2 llamadas HTTP frente a más de 600 con las consultas de elementos tradicionales). Consejos adicionales:
 
 -   Establece `inViewportOnly: true` para filtrar los elementos fuera de la pantalla
 -   Establece `includeContainers: false` (predeterminado)
--   Usa `limit` y `offset` para la paginación en pantallas grandes
+-   Usa `limit` y `offset` para paginar en pantallas grandes
 -   Usa selectores específicos en lugar de buscar todos los elementos
 
 ### Las capturas de pantalla son lentas o fallan
@@ -377,10 +380,10 @@ Esta optimización reduce el tiempo de procesamiento y garantiza que Claude pued
 
 ### ¿Cuáles son las limitaciones actuales?
 
--   **Sesión única:** Solo un navegador o aplicación a la vez
+-   **Nombres de sesión:** Las sesiones con nombre solo existen mientras el proceso del servidor está en ejecución
 -   **Compatibilidad con iframes:** Los iframes del mismo origen son compatibles mediante `switch_frame`; los iframes de origen cruzado no son accesibles debido a las restricciones de seguridad del navegador
--   **Subida de archivos:** No es compatible directamente mediante herramientas
--   **Audio/Vídeo:** No es posible interactuar con la reproducción multimedia
+-   **Carga de archivos:** No es compatible directamente mediante herramientas
+-   **Audio/Vídeo:** No se puede interactuar con la reproducción multimedia
 -   **Extensiones del navegador:** No son compatibles
 
 ### ¿Puedo usar esto para pruebas en producción?
@@ -391,7 +394,7 @@ WebdriverIO MCP está diseñado para la automatización interactiva asistida por
 
 ### ¿Están seguros mis datos?
 
-El servidor MCP se ejecuta localmente en tu máquina. Toda la automatización se realiza a través de conexiones locales del navegador o de Appium. No se envían datos a servidores externos más allá de los sitios a los que navegues explícitamente.
+El servidor MCP se ejecuta localmente en tu máquina. Toda la automatización se realiza a través de conexiones locales del navegador/Appium. No se envía ningún dato a servidores externos más allá de los sitios a los que navegues explícitamente.
 
 Al usar el modo de transporte HTTP (`--http`), el servidor acepta de forma predeterminada solo conexiones desde `localhost`; usa `--allowedHosts` y `--allowedOrigins` para controlar el acceso. Consulta [Transport](./transport) para más detalles.
 
@@ -399,7 +402,7 @@ Al usar el modo de transporte HTTP (`--http`), el servidor acepta de forma prede
 
 Claude puede ver el contenido de la página e interactuar con los elementos, pero:
 -   Las contraseñas en los campos `<input type="password">` están enmascaradas
--   Debes evitar automatizar credenciales sensibles
+-   Deberías evitar automatizar credenciales sensibles
 -   Usa cuentas de prueba para la automatización
 
 ## Contribuir

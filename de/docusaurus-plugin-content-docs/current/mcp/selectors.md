@@ -1,30 +1,30 @@
 ---
 id: selectors
 title: Selektoren
-description: "Wählen Sie Selektoren, um Elemente auf Webseiten und in mobilen Apps zu finden, wenn Sie mit dem WebdriverIO MCP-Server automatisieren."
+description: "Wähle Selektoren, um Elemente auf Webseiten und in mobilen Apps zu finden, wenn du mit dem WebdriverIO MCP-Server automatisierst."
 ---
 
-Der WebdriverIO MCP-Server unterstützt mehrere Selektor-Strategien zum Auffinden von Elementen auf Webseiten und in mobilen Apps.
+Der WebdriverIO MCP-Server unterstützt mehrere Selektorstrategien, um Elemente auf Webseiten und in mobilen Apps zu finden.
 
 :::info
 
-Eine umfassende Selektor-Dokumentation mit allen WebdriverIO-Selektor-Strategien finden Sie im Hauptleitfaden [Selektoren](/docs/selectors). Diese Seite konzentriert sich auf Selektoren, die häufig mit dem MCP-Server verwendet werden.
+Eine umfassende Dokumentation zu Selektoren, einschließlich aller WebdriverIO-Selektorstrategien, findest du im Hauptleitfaden [Selektoren](/docs/selectors). Diese Seite konzentriert sich auf Selektoren, die häufig mit dem MCP-Server verwendet werden.
 
 :::
 
 ## Web-Selektoren
 
-Für die Browser-Automatisierung unterstützt der MCP-Server alle Standard-WebdriverIO-Selektoren. Zu den am häufigsten verwendeten gehören:
+Für die Browserautomatisierung unterstützt der MCP-Server alle standardmäßigen WebdriverIO-Selektoren. Zu den am häufigsten verwendeten gehören:
 
-| Selektor | Beispiel                       | Beschreibung                       |
-| -------- | ------------------------------ | ---------------------------------- |
-| CSS      | `#login-button`, `.submit-btn` | Standard-CSS-Selektoren            |
-| XPath    | `//button[@id='submit']`       | XPath-Ausdrücke                    |
-| Text     | `button=Submit`, `a*=Click`    | WebdriverIO-Textselektoren         |
+| Selektor | Beispiel                       | Beschreibung                     |
+| -------- | ------------------------------ | -------------------------------- |
+| CSS      | `#login-button`, `.submit-btn` | Standard-CSS-Selektoren          |
+| XPath    | `//button[@id='submit']`       | XPath-Ausdrücke                  |
+| Text     | `button=Submit`, `a*=Click`    | WebdriverIO-Textselektoren       |
 | ARIA     | `aria/Submit Button`           | Selektoren für barrierefreie Namen |
-| Test ID  | `[data-testid="submit"]`       | Empfohlen für Tests                |
+| Test ID  | `[data-testid="submit"]`       | Empfohlen für Tests              |
 
-Ausführliche Beispiele und Best Practices finden Sie in der Dokumentation zu [Selektoren](/docs/selectors).
+Ausführliche Beispiele und Best Practices findest du in der Dokumentation zu [Selektoren](/docs/selectors).
 
 ## Mobile Selektoren
 
@@ -38,18 +38,18 @@ Accessibility IDs sind der **zuverlässigste plattformübergreifende Selektor**.
 # Syntax
 ~accessibilityId
 
-# Beispiele
+# Examples
 ~loginButton
 ~submitForm
 ~usernameField
 ```
 
 :::tip Best Practice
-Bevorzugen Sie immer Accessibility IDs, wenn sie verfügbar sind. Sie bieten:
+Bevorzuge immer Accessibility IDs, wenn sie verfügbar sind. Sie bieten:
 - Plattformübergreifende Kompatibilität (iOS + Android)
 - Stabilität bei UI-Änderungen
 - Bessere Wartbarkeit der Tests
-- Verbesserte Barrierefreiheit Ihrer App
+- Verbesserte Barrierefreiheit deiner App
 :::
 
 ### Android-Selektoren
@@ -139,7 +139,7 @@ iOS Predicate Strings sind schnell und leistungsstark für die iOS-Automatisieru
 # Sichtbarkeit
 -ios predicate string:label == "Login" AND visible == 1
 
-# Ohne Beachtung der Groß-/Kleinschreibung
+# Groß-/Kleinschreibung ignorieren
 -ios predicate string:label ==[c] "login"
 ```
 
@@ -149,7 +149,7 @@ iOS Predicate Strings sind schnell und leistungsstark für die iOS-Automatisieru
 | ------------ | ------------------------- |
 | `==`         | Gleich                    |
 | `!=`         | Ungleich                  |
-| `CONTAINS`   | Enthält Teilzeichenfolge  |
+| `CONTAINS`   | Enthält Teilzeichenkette  |
 | `BEGINSWITH` | Beginnt mit               |
 | `ENDSWITH`   | Endet mit                 |
 | `LIKE`       | Platzhalter-Übereinstimmung |
@@ -199,9 +199,9 @@ XPath funktioniert auf iOS, ist aber langsamer als Predicate Strings.
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## Plattformübergreifende Selektor-Strategie
+## Plattformübergreifende Selektorstrategie
 
-Wenn Sie Tests schreiben, die sowohl auf iOS als auch auf Android funktionieren müssen, verwenden Sie diese Prioritätsreihenfolge:
+Wenn du Tests schreibst, die sowohl auf iOS als auch auf Android funktionieren müssen, verwende diese Prioritätsreihenfolge:
 
 ### 1. Accessibility ID (am besten)
 
@@ -212,7 +212,7 @@ Wenn Sie Tests schreiben, die sowohl auf iOS als auch auf Android funktionieren 
 
 ### 2. Plattformspezifisch mit bedingter Logik
 
-Wenn keine Accessibility IDs verfügbar sind, verwenden Sie plattformspezifische Selektoren:
+Wenn keine Accessibility IDs verfügbar sind, verwende plattformspezifische Selektoren:
 
 **Android:**
 ```text
@@ -244,13 +244,13 @@ XPath funktioniert auf beiden Plattformen, jedoch mit unterschiedlichen Elementt
 
 | Typ                           | Beschreibung       |
 | ----------------------------- | ------------------ |
-| `android.widget.Button`       | Schaltfläche       |
+| `android.widget.Button`       | Button             |
 | `android.widget.EditText`     | Texteingabe        |
 | `android.widget.TextView`     | Textlabel          |
 | `android.widget.ImageView`    | Bild               |
-| `android.widget.ImageButton`  | Bildschaltfläche   |
+| `android.widget.ImageButton`  | Bild-Button        |
 | `android.widget.CheckBox`     | Checkbox           |
-| `android.widget.RadioButton`  | Radiobutton        |
+| `android.widget.RadioButton`  | Radio-Button       |
 | `android.widget.Switch`       | Umschalter         |
 | `android.widget.Spinner`      | Dropdown           |
 | `android.widget.ListView`     | Listenansicht      |
@@ -261,7 +261,7 @@ XPath funktioniert auf beiden Plattformen, jedoch mit unterschiedlichen Elementt
 
 | Typ                              | Beschreibung       |
 | -------------------------------- | ------------------ |
-| `XCUIElementTypeButton`          | Schaltfläche       |
+| `XCUIElementTypeButton`          | Button             |
 | `XCUIElementTypeTextField`       | Texteingabe        |
 | `XCUIElementTypeSecureTextField` | Passworteingabe    |
 | `XCUIElementTypeStaticText`      | Textlabel          |
@@ -272,24 +272,24 @@ XPath funktioniert auf beiden Plattformen, jedoch mit unterschiedlichen Elementt
 | `XCUIElementTypeTable`           | Tabellenansicht    |
 | `XCUIElementTypeCell`            | Tabellenzelle      |
 | `XCUIElementTypeCollectionView`  | Collection View    |
-| `XCUIElementTypeScrollView`      | Scroll-Ansicht     |
+| `XCUIElementTypeScrollView`      | Scroll View        |
 
 ## Best Practices
 
 ### Empfohlen
 
-- **Verwenden Sie Accessibility IDs** für stabile, plattformübergreifende Selektoren
-- **Fügen Sie data-testid-Attribute** zu Web-Elementen für Tests hinzu
-- **Verwenden Sie Resource IDs** auf Android, wenn keine Accessibility IDs verfügbar sind
-- **Bevorzugen Sie Predicate Strings** gegenüber XPath auf iOS
-- **Halten Sie Selektoren einfach** und spezifisch
+- **Verwende Accessibility IDs** für stabile, plattformübergreifende Selektoren
+- **Füge data-testid-Attribute** zu Webelementen für Tests hinzu
+- **Verwende Resource IDs** auf Android, wenn keine Accessibility IDs verfügbar sind
+- **Bevorzuge Predicate Strings** gegenüber XPath auf iOS
+- **Halte Selektoren einfach** und spezifisch
 
-### Zu vermeiden
+### Nicht empfohlen
 
-- **Vermeiden Sie lange XPath-Ausdrücke** – sie sind langsam und fehleranfällig
-- **Verlassen Sie sich nicht auf Indizes** bei dynamischen Listen
-- **Vermeiden Sie textbasierte Selektoren** bei lokalisierten Apps
-- **Verwenden Sie keine absoluten XPath-Ausdrücke** (beginnend beim Wurzelelement)
+- **Vermeide lange XPath-Ausdrücke** – sie sind langsam und fehleranfällig
+- **Verlasse dich nicht auf Indizes** bei dynamischen Listen
+- **Vermeide textbasierte Selektoren** bei lokalisierten Apps
+- **Verwende kein absolutes XPath** (beginnend beim Root)
 
 ### Beispiele für gute und schlechte Selektoren
 
@@ -297,7 +297,7 @@ XPath funktioniert auf beiden Plattformen, jedoch mit unterschiedlichen Elementt
 # Gut - Stabile Accessibility ID
 ~loginButton
 
-# Schlecht - Fehleranfälliger XPath mit Indizes
+# Schlecht - Fehleranfälliges XPath mit Indizes
 //div[3]/form/button[2]
 
 # Gut - Spezifisches CSS mit Test-ID
@@ -309,7 +309,7 @@ XPath funktioniert auf beiden Plattformen, jedoch mit unterschiedlichen Elementt
 # Gut - UiAutomator mit Resource ID
 android=new UiSelector().resourceId("com.app:id/submit")
 
-# Schlecht - Text, der lokalisiert sein könnte
+# Schlecht - Text, der lokalisiert werden könnte
 android=new UiSelector().text("Submit")
 ```
 
@@ -317,36 +317,33 @@ android=new UiSelector().text("Submit")
 
 ### Web (Chrome DevTools)
 
-1. Öffnen Sie die Chrome DevTools (F12)
-2. Verwenden Sie das Elements-Panel, um Elemente zu untersuchen
+1. Öffne die Chrome DevTools (F12)
+2. Verwende das Elements-Panel, um Elemente zu untersuchen
 3. Rechtsklick auf ein Element → Copy → Copy selector
-4. Testen Sie Selektoren in der Konsole: `document.querySelector('your-selector')`
+4. Teste Selektoren in der Konsole: `document.querySelector('your-selector')`
 
 ### Mobil (Appium Inspector)
 
-1. Starten Sie den Appium Inspector
-2. Verbinden Sie sich mit Ihrer laufenden Sitzung
-3. Klicken Sie auf Elemente, um alle verfügbaren Attribute anzuzeigen
-4. Verwenden Sie die Funktion „Search for element“, um Selektoren zu testen
+1. Starte den Appium Inspector
+2. Verbinde dich mit deiner laufenden Session
+3. Klicke auf Elemente, um alle verfügbaren Attribute zu sehen
+4. Verwende die Funktion „Search for element“, um Selektoren zu testen
 
 ### Verwendung von `get_elements`
 
-Das Tool `get_elements` des MCP-Servers liefert für jedes Element mehrere Selektor-Strategien:
+In iOS-, Android- und Electron-Sessions gibt das Tool `get_elements` für jedes Element mehrere Selektorstrategien zurück:
 
 ```text
 Ask: "Get all visible elements on the screen"
 ```
 
-Dies liefert Elemente mit vorgenerierten Selektoren, die Sie direkt verwenden können.
+Dies liefert Elemente mit vorgenerierten Selektoren, die du direkt verwenden kannst.
 
 #### Erweiterte Optionen
 
-Für mehr Kontrolle über die Elementerkennung:
+Für mehr Kontrolle bei der Elementsuche:
 
 ```text
-# Nur Bilder und visuelle Elemente abrufen
-Get visible elements with elementType "visual"
-
 # Elemente mit ihren Koordinaten für das Layout-Debugging abrufen
 Get visible elements with includeBounds enabled
 
@@ -357,29 +354,34 @@ Get visible elements with limit 20 and offset 20
 Get visible elements with includeContainers enabled
 ```
 
-Das Tool liefert eine paginierte Antwort:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
-```
+Die Antwort ist paginiert: ein Objekt mit den Feldern `total`, `showing`, `hasMore` und `elements`, kodiert als TOON statt als JSON.
 
-### Verwendung von `get_accessibility` (nur Browser)
+### Verwendung von `snapshot` (Browser)
 
-Für die Browser-Automatisierung liefert das Tool `get_accessibility` semantische Informationen über Seitenelemente:
+In Browsern wird `get_elements` nicht aufgeführt, daher verwendest du `snapshot`. Es gibt die Seite als Barrierefreiheitsbaum mit Refs zurück, wie z. B. `button "Save" [ref=e3]`. Übergib eine Ref an `click_element`, `set_value` oder `select_option` oder mehrere Refs an `perform_actions`.
 
 ```text
-# Alle benannten Accessibility-Knoten abrufen
+# Interaktive Elemente (Standard)
+Take a snapshot
+
+# Nur die Teile der Seite, die "Save" enthalten
+Take a snapshot with find "Save"
+
+# Text sowie interaktive Elemente einbeziehen
+Take a snapshot with full enabled
+```
+
+### Verwendung von `get_accessibility_tree` (Electron-Sessions)
+
+`get_accessibility_tree` wird nur für Electron-Sessions aufgeführt. Es filtert nach ARIA-Rolle und unterstützt Paginierung:
+
+```text
+# Alle benannten Barrierefreiheitsknoten abrufen
 Get accessibility tree
 
-# Nur nach Schaltflächen- und Link-Rollen filtern
+# Nur nach Buttons und Links filtern
 Get accessibility tree filtered to button and link roles
 
 # Nächste Ergebnisseite abrufen
 Get accessibility tree with limit 50 and offset 50
 ```
-
-Dies ist nützlich, wenn `get_elements` nicht die erwarteten Elemente zurückgibt, da es die native Accessibility-API des Browsers abfragt.

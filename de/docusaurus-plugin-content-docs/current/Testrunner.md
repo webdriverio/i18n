@@ -68,13 +68,13 @@ Jeder Befehl gibt mit `--help` seine eigenen Optionen aus, z. B. `npx wdio run -
 
 ### `wdio config`
 
-Der Befehl `config` startet den Konfigurationsassistenten und erstellt anhand Ihrer Antworten eine `wdio.conf.ts` (oder `wdio.conf.js`).
+Der Befehl `config` führt den Konfigurationsassistenten aus und erstellt anhand Ihrer Antworten eine `wdio.conf.ts` (oder `wdio.conf.js`).
 
 ```sh
 npx wdio config
 ```
 
-Übergeben Sie `--yes`, um die Standardwerte (Mocha, Chrome und Page Objects) ohne Rückfragen zu verwenden. Für jede Frage des Assistenten gibt es außerdem ein Flag, sodass Sie einige oder alle davon auf der Kommandozeile beantworten können:
+Übergeben Sie `--yes`, um ohne Nachfragen die Standardwerte (Mocha, Chrome und Page Objects) zu verwenden. Für jede Frage des Assistenten gibt es außerdem ein Flag, sodass Sie einige oder alle Fragen über die Kommandozeile beantworten können:
 
 ```sh
 npx wdio config --yes --framework cucumber --no-typescript --reporters spec,junit
@@ -90,7 +90,7 @@ Optionen:
     --help     Show help, including a flag for every wizard question   [boolean]
 ```
 
-Der Assistent installiert Pakete mit dem Paketmanager, der ihn ausführt: `pnpm wdio config` verwendet pnpm, `yarn wdio config` verwendet Yarn und `npx` verwendet npm.
+Der Assistent installiert Pakete mit dem Paketmanager, mit dem er ausgeführt wird: `pnpm wdio config` verwendet pnpm, `yarn wdio config` verwendet Yarn und `npx` verwendet npm.
 
 `npx wdio config --help` listet die Flags des Assistenten und die Werte auf, die sie akzeptieren. Ein Flag für eine Frage, die der Assistent für Ihr Setup nicht stellt, führt zu einem Fehler, ebenso ein Wert, den er nicht anbietet. Beispiele finden Sie unter [Den Assistenten mit Flags beantworten](/docs/gettingstarted#answer-the-wizard-with-flags).
 
@@ -118,6 +118,8 @@ Optionen:
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -163,7 +165,7 @@ npx wdio run wdio.conf.ts --shard 1/4
 npx wdio run wdio.conf.ts --headless
 npx wdio run wdio.conf.ts --headless=false
 
-# Framework-Optionen mit Punktnotation setzen
+# Framework-Optionen in Punktnotation setzen
 npx wdio run wdio.conf.ts --mochaOpts.timeout 60000
 
 # ein Cucumber-Szenario anhand der Zeilennummer ausführen
@@ -188,9 +190,9 @@ npx wdio install reporter dot         # installiert @wdio/dot-reporter
 npx wdio install framework mocha      # installiert @wdio/mocha-framework
 ```
 
-Die Pakete werden mit dem Paketmanager installiert, der den Befehl ausführt, d. h. `pnpm wdio install reporter dot` installiert mit pnpm und `yarn wdio install reporter dot` mit Yarn. `npx` und direkte Aufrufe verwenden npm.
+Die Pakete werden mit dem Paketmanager installiert, der den Befehl ausführt, daher installiert `pnpm wdio install reporter dot` mit pnpm und `yarn wdio install reporter dot` mit Yarn. `npx` und direkte Aufrufe verwenden npm.
 
-Wenn Ihre Konfigurationsdatei nicht `wdio.conf.(js|ts|cjs|mjs)` im aktuellen Ordner ist, geben Sie ihren Speicherort an:
+Wenn Ihre Konfigurationsdatei nicht `wdio.conf.(js|ts|cjs|mjs)` im aktuellen Ordner ist, übergeben Sie ihren Speicherort:
 
 ```sh
 npx wdio install service sauce --config="./path/to/wdio.conf.ts"
@@ -247,13 +249,13 @@ In der Sauce Labs Cloud ausführen:
 npx wdio repl chrome --user $SAUCE_USERNAME --key $SAUCE_ACCESS_KEY
 ```
 
-Eine Capability aus Ihrer Konfigurationsdatei verwenden, über den Index oder ihren Multiremote-Namen:
+Eine Capability aus Ihrer Konfigurationsdatei verwenden, per Index oder über ihren Multiremote-Namen:
 
 ```sh
 npx wdio repl ./wdio.conf.ts 0 -p 9515
 ```
 
-Sich mit einer laufenden [`wdio session`](/docs/session) verbinden, statt einen neuen Browser zu starten:
+An eine laufende [`wdio session`](/docs/session) anhängen, anstatt einen neuen Browser zu starten:
 
 ```sh
 npx wdio repl --session default
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-Der Befehl `session` steuert einen Browser, eine mobile App oder eine Desktop-App aus der Shell, ein Befehl pro Aufruf. Er ist für Coding-Agents gemacht: Sie öffnen eine Session, erstellen Snapshots, klicken und tippen und exportieren ihre Aktionen als Test. Unter [wdio session](/docs/session) finden Sie den Workflow und unter [wdio session-Befehle](/docs/session-commands) jede Aktion.
+Der Befehl `session` steuert einen Browser, eine mobile App oder eine Desktop-App aus der Shell, ein Befehl pro Aufruf. Er ist für Coding-Agents konzipiert: Sie öffnen eine Session, erstellen Snapshots, klicken und tippen und exportieren das, was sie getan haben, als Test. Den Workflow finden Sie unter [wdio session](/docs/session) und alle Aktionen unter [wdio session-Befehle](/docs/session-commands).
 
 ```sh
 npx wdio session --help

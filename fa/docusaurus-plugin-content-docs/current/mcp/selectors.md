@@ -1,14 +1,14 @@
 ---
 id: selectors
 title: انتخابگرها
-description: "انتخابگرهایی را برای یافتن عناصر در صفحات وب و اپلیکیشن‌های موبایل هنگام خودکارسازی با سرور MCP در WebdriverIO انتخاب کنید."
+description: "انتخابگرهایی را برای یافتن عناصر در صفحات وب و اپلیکیشن‌های موبایل هنگام خودکارسازی با سرور WebdriverIO MCP انتخاب کنید."
 ---
 
-سرور MCP در WebdriverIO از چندین راهبرد انتخابگر برای یافتن عناصر در صفحات وب و اپلیکیشن‌های موبایل پشتیبانی می‌کند.
+سرور WebdriverIO MCP از چندین استراتژی انتخابگر برای یافتن عناصر در صفحات وب و اپلیکیشن‌های موبایل پشتیبانی می‌کند.
 
 :::info
 
-برای مستندات جامع انتخابگرها شامل تمام راهبردهای انتخابگر WebdriverIO، راهنمای اصلی [انتخابگرها](/docs/selectors) را ببینید. این صفحه بر انتخابگرهایی تمرکز دارد که معمولاً همراه با سرور MCP استفاده می‌شوند.
+برای مستندات جامع انتخابگرها شامل تمام استراتژی‌های انتخابگر WebdriverIO، راهنمای اصلی [انتخابگرها](/docs/selectors) را ببینید. این صفحه بر انتخابگرهایی تمرکز دارد که معمولاً با سرور MCP استفاده می‌شوند.
 
 :::
 
@@ -16,15 +16,15 @@ description: "انتخابگرهایی را برای یافتن عناصر در 
 
 برای خودکارسازی مرورگر، سرور MCP از تمام انتخابگرهای استاندارد WebdriverIO پشتیبانی می‌کند. پرکاربردترین آن‌ها عبارتند از:
 
-| انتخابگر | مثال                           | توضیحات                      |
-| -------- | ------------------------------ | ---------------------------- |
-| CSS      | `#login-button`, `.submit-btn` | انتخابگرهای استاندارد CSS    |
-| XPath    | `//button[@id='submit']`       | عبارات XPath                 |
-| Text     | `button=Submit`, `a*=Click`    | انتخابگرهای متنی WebdriverIO |
-| ARIA     | `aria/Submit Button`           | انتخابگرهای نام دسترس‌پذیری  |
-| Test ID  | `[data-testid="submit"]`       | توصیه‌شده برای تست           |
+| انتخابگر | مثال                           | توضیحات                       |
+| -------- | ------------------------------ | ----------------------------- |
+| CSS      | `#login-button`, `.submit-btn` | انتخابگرهای استاندارد CSS     |
+| XPath    | `//button[@id='submit']`       | عبارات XPath                  |
+| Text     | `button=Submit`, `a*=Click`    | انتخابگرهای متنی WebdriverIO  |
+| ARIA     | `aria/Submit Button`           | انتخابگرهای نام دسترس‌پذیری   |
+| Test ID  | `[data-testid="submit"]`       | توصیه‌شده برای تست            |
 
-برای مثال‌های دقیق و بهترین روش‌ها، مستندات [انتخابگرها](/docs/selectors) را ببینید.
+برای مثال‌های دقیق و بهترین شیوه‌ها، مستندات [انتخابگرها](/docs/selectors) را ببینید.
 
 ## انتخابگرهای موبایل
 
@@ -32,7 +32,7 @@ description: "انتخابگرهایی را برای یافتن عناصر در 
 
 ### Accessibility ID (توصیه‌شده)
 
-Accessibility IDها **قابل‌اعتمادترین انتخابگر چندسکویی** هستند. آن‌ها هم روی iOS و هم روی Android کار می‌کنند و در به‌روزرسانی‌های اپلیکیشن پایدار می‌مانند.
+Accessibility IDها **قابل‌اعتمادترین انتخابگر چندپلتفرمی** هستند. آن‌ها هم روی iOS و هم روی Android کار می‌کنند و در به‌روزرسانی‌های اپلیکیشن پایدار می‌مانند.
 
 ```text
 # نحو
@@ -44,9 +44,9 @@ Accessibility IDها **قابل‌اعتمادترین انتخابگر چندس
 ~usernameField
 ```
 
-:::tip بهترین روش
-همیشه در صورت امکان Accessibility IDها را ترجیح دهید. آن‌ها موارد زیر را فراهم می‌کنند:
-- سازگاری چندسکویی (iOS + Android)
+:::tip بهترین شیوه
+در صورت امکان همیشه Accessibility IDها را ترجیح دهید. آن‌ها موارد زیر را فراهم می‌کنند:
+- سازگاری چندپلتفرمی (iOS + Android)
 - پایداری در برابر تغییرات رابط کاربری
 - نگهداری‌پذیری بهتر تست‌ها
 - بهبود دسترس‌پذیری اپلیکیشن شما
@@ -89,13 +89,13 @@ Resource IDها شناسایی پایدار عناصر را در Android فرا�
 # Resource ID کامل
 id=com.example.app:id/login_button
 
-# ID جزئی (پکیج اپلیکیشن به‌طور خودکار استنباط می‌شود)
+# ID جزئی (پکیج اپلیکیشن استنباط می‌شود)
 id=login_button
 ```
 
 #### XPath (Android)
 
-XPath روی Android کار می‌کند اما از UiAutomator کندتر است.
+XPath روی Android کار می‌کند اما کندتر از UiAutomator است.
 
 ```text
 # بر اساس کلاس و متن
@@ -118,19 +118,19 @@ XPath روی Android کار می‌کند اما از UiAutomator کندتر ا�
 Predicate Stringهای iOS برای خودکارسازی iOS سریع و قدرتمند هستند.
 
 ```text
-# بر اساس برچسب
+# بر اساس Label
 -ios predicate string:label == "Login"
 
-# بر اساس بخشی از برچسب
+# بر اساس بخشی از Label
 -ios predicate string:label CONTAINS "Log"
 
-# بر اساس نام
+# بر اساس Name
 -ios predicate string:name == "loginButton"
 
-# بر اساس نوع
+# بر اساس Type
 -ios predicate string:type == "XCUIElementTypeButton"
 
-# بر اساس مقدار
+# بر اساس Value
 -ios predicate string:value == "ON"
 
 # شرایط ترکیبی
@@ -139,33 +139,33 @@ Predicate Stringهای iOS برای خودکارسازی iOS سریع و قدر�
 # قابلیت مشاهده
 -ios predicate string:label == "Login" AND visible == 1
 
-# حساس نبودن به حروف بزرگ و کوچک
+# بدون حساسیت به حروف بزرگ و کوچک
 -ios predicate string:label ==[c] "login"
 ```
 
 **عملگرهای Predicate:**
 
-| عملگر        | توضیحات                |
-| ------------ | ---------------------- |
-| `==`         | برابر است با           |
-| `!=`         | برابر نیست با          |
-| `CONTAINS`   | شامل زیررشته است       |
-| `BEGINSWITH` | شروع می‌شود با         |
-| `ENDSWITH`   | پایان می‌یابد با       |
-| `LIKE`       | تطبیق با Wildcard      |
-| `MATCHES`    | تطبیق با عبارت منظم    |
-| `AND`        | AND منطقی              |
-| `OR`         | OR منطقی               |
+| عملگر        | توضیحات              |
+| ------------ | -------------------- |
+| `==`         | برابر است            |
+| `!=`         | برابر نیست           |
+| `CONTAINS`   | شامل زیررشته است     |
+| `BEGINSWITH` | شروع می‌شود با       |
+| `ENDSWITH`   | پایان می‌یابد با     |
+| `LIKE`       | تطبیق با Wildcard    |
+| `MATCHES`    | تطبیق با Regex       |
+| `AND`        | AND منطقی            |
+| `OR`         | OR منطقی             |
 
 #### Class Chain
 
-Class Chainهای iOS یافتن سلسله‌مراتبی عناصر را با عملکرد خوب فراهم می‌کنند.
+Class Chainهای iOS امکان یافتن سلسله‌مراتبی عناصر را با عملکرد خوب فراهم می‌کنند.
 
 ```text
 # فرزند مستقیم
 -ios class chain:**/XCUIElementTypeButton[`label == "Login"`]
 
-# هر نسل فرزندی
+# هر نواده‌ای
 -ios class chain:**/XCUIElementTypeButton
 
 # بر اساس اندیس
@@ -183,25 +183,25 @@ Class Chainهای iOS یافتن سلسله‌مراتبی عناصر را با 
 
 #### XPath (iOS)
 
-XPath روی iOS کار می‌کند اما از Predicate Stringها کندتر است.
+XPath روی iOS کار می‌کند اما کندتر از Predicate Stringها است.
 
 ```text
-# بر اساس نوع و برچسب
+# بر اساس Type و Label
 //XCUIElementTypeButton[@label='Login']
 
-# بر اساس نام
+# بر اساس Name
 //XCUIElementTypeTextField[@name='username']
 
-# بر اساس مقدار
+# بر اساس Value
 //XCUIElementTypeSwitch[@value='1']
 
 # سلسله‌مراتبی
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## راهبرد انتخابگر چندسکویی
+## استراتژی انتخابگر چندپلتفرمی
 
-هنگام نوشتن تست‌هایی که باید هم روی iOS و هم روی Android کار کنند، از این ترتیب اولویت استفاده کنید:
+هنگام نوشتن تست‌هایی که باید روی هر دو پلتفرم iOS و Android کار کنند، از این ترتیب اولویت استفاده کنید:
 
 ### ۱. Accessibility ID (بهترین)
 
@@ -210,9 +210,9 @@ XPath روی iOS کار می‌کند اما از Predicate Stringها کندت�
 ~loginButton
 ```
 
-### ۲. انتخابگرهای مختص پلتفرم همراه با منطق شرطی
+### ۲. انتخابگرهای مختص پلتفرم با منطق شرطی
 
-وقتی Accessibility IDها در دسترس نیستند، از انتخابگرهای مختص هر پلتفرم استفاده کنید:
+وقتی Accessibility IDها در دسترس نیستند، از انتخابگرهای مختص پلتفرم استفاده کنید:
 
 **Android:**
 ```text
@@ -242,20 +242,20 @@ XPath روی هر دو پلتفرم کار می‌کند اما با انواع 
 
 ### انواع عناصر Android
 
-| نوع                           | توضیحات          |
-| ----------------------------- | ---------------- |
-| `android.widget.Button`       | دکمه             |
-| `android.widget.EditText`     | ورودی متن        |
-| `android.widget.TextView`     | برچسب متنی       |
-| `android.widget.ImageView`    | تصویر            |
-| `android.widget.ImageButton`  | دکمه تصویری      |
-| `android.widget.CheckBox`     | چک‌باکس          |
-| `android.widget.RadioButton`  | دکمه رادیویی     |
-| `android.widget.Switch`       | کلید تغییر وضعیت |
-| `android.widget.Spinner`      | منوی کشویی       |
-| `android.widget.ListView`     | نمای لیست        |
-| `android.widget.RecyclerView` | نمای Recycler    |
-| `android.widget.ScrollView`   | کانتینر اسکرول   |
+| نوع                           | توضیحات           |
+| ----------------------------- | ----------------- |
+| `android.widget.Button`       | دکمه              |
+| `android.widget.EditText`     | ورودی متن         |
+| `android.widget.TextView`     | برچسب متنی        |
+| `android.widget.ImageView`    | تصویر             |
+| `android.widget.ImageButton`  | دکمه تصویری       |
+| `android.widget.CheckBox`     | چک‌باکس           |
+| `android.widget.RadioButton`  | دکمه رادیویی      |
+| `android.widget.Switch`       | کلید تغییر وضعیت  |
+| `android.widget.Spinner`      | منوی کشویی        |
+| `android.widget.ListView`     | نمای لیست         |
+| `android.widget.RecyclerView` | Recycler view     |
+| `android.widget.ScrollView`   | کانتینر اسکرول    |
 
 ### انواع عناصر iOS
 
@@ -268,17 +268,17 @@ XPath روی هر دو پلتفرم کار می‌کند اما با انواع 
 | `XCUIElementTypeImage`           | تصویر            |
 | `XCUIElementTypeSwitch`          | کلید تغییر وضعیت |
 | `XCUIElementTypeSlider`          | اسلایدر          |
-| `XCUIElementTypePicker`          | چرخ انتخاب‌گر    |
+| `XCUIElementTypePicker`          | چرخ انتخابگر     |
 | `XCUIElementTypeTable`           | نمای جدول        |
 | `XCUIElementTypeCell`            | سلول جدول        |
-| `XCUIElementTypeCollectionView`  | نمای Collection  |
+| `XCUIElementTypeCollectionView`  | Collection view  |
 | `XCUIElementTypeScrollView`      | نمای اسکرول      |
 
-## بهترین روش‌ها
+## بهترین شیوه‌ها
 
 ### انجام دهید
 
-- **از Accessibility IDها استفاده کنید** برای انتخابگرهای پایدار و چندسکویی
+- **از Accessibility IDها استفاده کنید** برای انتخابگرهای پایدار و چندپلتفرمی
 - **ویژگی‌های data-testid را اضافه کنید** به عناصر وب برای تست
 - **از Resource IDها استفاده کنید** در Android وقتی Accessibility IDها در دسترس نیستند
 - **Predicate Stringها را ترجیح دهید** به XPath در iOS
@@ -286,7 +286,7 @@ XPath روی هر دو پلتفرم کار می‌کند اما با انواع 
 
 ### انجام ندهید
 
-- **از عبارات XPath طولانی پرهیز کنید** - کند و شکننده هستند
+- **از عبارات XPath طولانی پرهیز کنید** - آن‌ها کند و شکننده هستند
 - **به اندیس‌ها تکیه نکنید** برای لیست‌های پویا
 - **از انتخابگرهای مبتنی بر متن پرهیز کنید** برای اپلیکیشن‌های بومی‌سازی‌شده
 - **از XPath مطلق استفاده نکنید** (شروع از ریشه)
@@ -331,55 +331,57 @@ android=new UiSelector().text("Submit")
 
 ### استفاده از `get_elements`
 
-ابزار `get_elements` در سرور MCP برای هر عنصر چندین راهبرد انتخابگر بازمی‌گرداند:
+در نشست‌های iOS، Android و Electron، ابزار `get_elements` چندین استراتژی انتخابگر را برای هر عنصر برمی‌گرداند:
 
 ```text
 Ask: "Get all visible elements on the screen"
 ```
 
-این دستور عناصر را همراه با انتخابگرهای از پیش تولیدشده بازمی‌گرداند که می‌توانید مستقیماً از آن‌ها استفاده کنید.
+این کار عناصر را همراه با انتخابگرهای از پیش تولیدشده‌ای برمی‌گرداند که می‌توانید مستقیماً از آن‌ها استفاده کنید.
 
 #### گزینه‌های پیشرفته
 
 برای کنترل بیشتر بر کشف عناصر:
 
 ```text
-# فقط تصاویر و عناصر بصری را دریافت کنید
-Get visible elements with elementType "visual"
-
-# عناصر را همراه با مختصاتشان برای اشکال‌زدایی چیدمان دریافت کنید
+# دریافت عناصر همراه با مختصات آن‌ها برای اشکال‌زدایی چیدمان
 Get visible elements with includeBounds enabled
 
-# ۲۰ عنصر بعدی را دریافت کنید (صفحه‌بندی)
+# دریافت ۲۰ عنصر بعدی (صفحه‌بندی)
 Get visible elements with limit 20 and offset 20
 
-# کانتینرهای چیدمان را برای اشکال‌زدایی شامل کنید
+# شامل کردن کانتینرهای چیدمان برای اشکال‌زدایی
 Get visible elements with includeContainers enabled
 ```
 
-این ابزار یک پاسخ صفحه‌بندی‌شده بازمی‌گرداند:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
-```
+پاسخ صفحه‌بندی‌شده است: یک شیء با فیلدهای `total`، `showing`، `hasMore` و `elements` که به‌جای JSON با فرمت TOON کدگذاری شده است.
 
-### استفاده از `get_accessibility` (فقط مرورگر)
+### استفاده از `snapshot` (مرورگر)
 
-برای خودکارسازی مرورگر، ابزار `get_accessibility` اطلاعات معنایی درباره عناصر صفحه فراهم می‌کند:
+در مرورگرها، `get_elements` فهرست نشده است، پس از `snapshot` استفاده کنید. این ابزار صفحه را به‌صورت یک درخت دسترس‌پذیری همراه با refها برمی‌گرداند، مانند `button "Save" [ref=e3]`. یک ref را به `click_element`، `set_value` یا `select_option` ارسال کنید، یا چند ref را به `perform_actions` بدهید.
 
 ```text
-# تمام گره‌های دسترس‌پذیری دارای نام را دریافت کنید
-Get accessibility tree
+# عناصر تعاملی (پیش‌فرض)
+Take a snapshot
 
-# فیلتر کردن فقط برای دکمه‌ها و لینک‌ها
-Get accessibility tree filtered to button and link roles
+# فقط بخش‌هایی از صفحه که شامل "Save" هستند
+Take a snapshot with find "Save"
 
-# صفحه بعدی نتایج را دریافت کنید
-Get accessibility tree with limit 50 and offset 50
+# شامل کردن متن علاوه بر عناصر تعاملی
+Take a snapshot with full enabled
 ```
 
-این ابزار زمانی مفید است که `get_elements` عناصر مورد انتظار را بازنمی‌گرداند، زیرا از API بومی دسترس‌پذیری مرورگر پرس‌وجو می‌کند.
+### استفاده از `get_accessibility_tree` (نشست‌های Electron)
+
+`get_accessibility_tree` فقط برای نشست‌های Electron فهرست شده است. این ابزار بر اساس نقش ARIA فیلتر و صفحه‌بندی می‌کند:
+
+```text
+# دریافت تمام گره‌های دسترس‌پذیری دارای نام
+Get accessibility tree
+
+# فیلتر کردن فقط به دکمه‌ها و لینک‌ها
+Get accessibility tree filtered to button and link roles
+
+# دریافت صفحه بعدی نتایج
+Get accessibility tree with limit 50 and offset 50
+```
