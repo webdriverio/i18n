@@ -103,14 +103,25 @@ jobs:
             echo "::error::The patch changes no file"
             exit 1
           fi
+          # the language folders of LANGUAGES_TO_TRANSLATE, from the checked-out commit, not from the patch
+          languages=" $(git show HEAD:src/constants.ts \
+            | sed -n '/LANGUAGES_TO_TRANSLATE = {/,/}/p' \
+            | sed -n -E "s/^[[:space:]]+([a-z]{2}):.*/\1/p" | tr '\n' ' ')"
+          if [ -z "${languages// /}" ]; then
+            echo "::error::No language found in src/constants.ts"
+            exit 1
+          fi
+          # Only the paths and modes are checked, not the content: MDX in the translated pages
+          # runs when the website is built, so that build must not trust it.
           bad=0
           while IFS= read -r -d '' meta && IFS= read -r -d '' file; do
             new_mode=$(echo "$meta" | cut -d' ' -f2)
             ok=false
-            case "$file" in
-              en/*) ;;
-              [a-z][a-z]/*|src/cache.json) ok=true ;;
-            esac
+            if [ "$file" = src/cache.json ]; then
+              ok=true
+            elif [[ "$file" == */* && "$languages" == *" ${file%%/*} "* ]]; then
+              ok=true
+            fi
             # regular files or deletions only: no symlinks, executables or submodules
             case "$new_mode" in
               100644|000000) ;;
