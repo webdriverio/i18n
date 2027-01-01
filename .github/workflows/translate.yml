@@ -5,19 +5,27 @@ on:
   schedule:
     - cron: '0 0 * * *'
 
-# Push the translation commit; reading the public docs repo needs no more.
-# id-token: the job's OIDC token, which Anthropic exchanges for an access token.
-permissions:
-  contents: write
-  id-token: write
+# Each job sets its own token permissions.
+permissions: {}
 
 jobs:
   translate:
     runs-on: ubuntu-latest
+    # npm code runs here (install scripts, tsx, the SDKs): it gets a read-only token,
+    # and no token is kept in the git config.
+    # id-token: the job's OIDC token, which Anthropic exchanges for an access token.
+    # Only here: a job-level block replaces the workflow-level one.
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -45,16 +53,73 @@ jobs:
       - name: Validate translations
         run: npm test
 
-      - name: Configure Git
+      - name: Collect changes
+        id: collect
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --binary --no-renames > "$RUNNER_TEMP/translations.patch"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload changes
+        if: steps.collect.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: translations
+          path: ${{ runner.temp }}/translations.patch
+          retention-days: 1
+
+  push:
+    needs: translate
+    if: needs.translate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    # Only git runs here: no npm code gets the write token.
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download changes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: translations
+          path: ${{ runner.temp }}
+
+      - name: Apply changes
+        run: git apply --index "$RUNNER_TEMP/translations.patch"
+
+      - name: Check changed paths
+        # The patch comes from the job that runs npm code: accept only translation files,
+        # so it cannot change the code or the workflows that the next run executes.
+        run: |
+          bad=0
+          while IFS= read -r -d '' meta && IFS= read -r -d '' file; do
+            new_mode=$(echo "$meta" | cut -d' ' -f2)
+            ok=false
+            case "$file" in
+              en/*) ;;
+              [a-z][a-z]/*|src/cache.json) ok=true ;;
+            esac
+            # regular files or deletions only: no symlinks, executables or submodules
+            case "$new_mode" in
+              100644|000000) ;;
+              *) ok=false ;;
+            esac
+            if [ "$ok" != true ]; then
+              echo "::error::Not a translation file: $file (mode $new_mode)"
+              bad=1
+            fi
+          done < <(git diff --cached --no-renames --raw -z)
+          exit $bad
+
+      - name: Commit and push
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-
-      - name: Commit changes
-        run: |
-          git add .
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update translations"
-
-      - name: Push changes
-        # actions/checkout keeps the token in the git config, so no third-party push action is needed
-        run: git push origin "HEAD:$GITHUB_REF_NAME"
+          git commit -m "chore: update translations"
+          git push origin "HEAD:$GITHUB_REF_NAME"
