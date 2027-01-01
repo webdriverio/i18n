@@ -24,7 +24,10 @@ const EMPTY_DESCRIPTION_REGEX = /^\s*description\s*:\s*(?:null|~|""|'')?\s*$/i
 const EMPTY_FRONTMATTER_FIELD_REGEX = /^\s*(id|title|description|sidebar_label|custom_edit_url)\s*:\s*(?:null|~|""|'')?\s*$/m
 const REQUIRED_FRONTMATTER_KEY_REGEX = /^\s*(?:id|title)\s*:\s*\S+/m
 const MAX_TOKENS = 128 * 1000
-const BATCH_CHECK_INTERVAL = 5000 // 5 seconds
+// I18N_BATCH_CHECK_INTERVAL: a shorter interval, for tests
+const BATCH_CHECK_INTERVAL = Number(process.env.I18N_BATCH_CHECK_INTERVAL ?? 5000) // 5 seconds
+// permanent errors in a row before a batch fails: one can be short, for example just after create
+const MAX_PERMANENT_ERRORS = 3
 
 interface CacheEntry {
     hash: string
@@ -36,7 +39,8 @@ const batchStatuses = new Map<string, {
     resolve: (value: void) => void,
     reject: (reason?: any) => void,
     promise: Promise<void>,
-    resolved: boolean
+    resolved: boolean,
+    permanentErrors: number
 }>()
 
 if (!process.env.ANTHROPIC_API_KEY) {
@@ -198,7 +202,7 @@ async function translateFile(sourcePath: string, targetPath: string, language: s
     }
 }
 
-async function translateContent(content: string, language: string, extension: string): Promise<string> {
+export async function translateContent(content: string, language: string, extension: string): Promise<string> {
     try {
         const { input_tokens } = await client.messages.countTokens({
             messages: getMessages(language, content, extension),
@@ -328,7 +332,7 @@ function getMessages(language: string, content: string, extension: string) {
 let batchCheckIntervalId: NodeJS.Timeout | undefined
 async function waitForBatchToFinish(batchId: string): Promise<void> {
     const { resolve, reject, promise } = Promise.withResolvers<void>()
-    batchStatuses.set(batchId, { resolve, reject, promise, resolved: false })
+    batchStatuses.set(batchId, { resolve, reject, promise, resolved: false, permanentErrors: 0 })
 
     /**
      * kick off the batch check interval if it's not already running
@@ -342,6 +346,14 @@ async function waitForBatchToFinish(batchId: string): Promise<void> {
 
 function getBatchId(language: string, contentShasum: string, i: number) {
     return `msgbatch_${language}-${contentShasum.slice(0, 40)}-${i}`
+}
+
+/**
+ * a 4xx response other than timeout (408), conflict (409) and rate limit (429)
+ */
+function isPermanentError(error: unknown) {
+    const status = error instanceof Anthropic.APIError ? error.status : undefined
+    return typeof status === 'number' && status >= 400 && status < 500 && ![408, 409, 429].includes(status)
 }
 
 let isCheckingBatchStatus = false
@@ -370,12 +382,23 @@ async function checkBatchStatus () {
             const [batchId, batchStatus] = pendingBatches[i]
             if (result.status === 'rejected') {
                 console.error(`Failed to check status of batch ${batchId}:`, result.reason?.message)
+                /**
+                 * the SDK already retried temporary errors; a client error (wrong path,
+                 * unknown batch, bad key) that comes MAX_PERMANENT_ERRORS times in a row
+                 * does not go away: fail the batch instead of checking it until the job timeout
+                 */
+                batchStatus.permanentErrors = isPermanentError(result.reason) ? batchStatus.permanentErrors + 1 : 0
+                if (batchStatus.permanentErrors >= MAX_PERMANENT_ERRORS) {
+                    batchStatus.resolved = true
+                    batchStatus.reject(result.reason)
+                }
                 continue
             }
 
             /**
              * fullfill batch promise if it's done
              */
+            batchStatus.permanentErrors = 0
             if (result.value.processing_status === 'ended') {
                 batchStatus.resolved = true
                 batchStatus.resolve()
@@ -385,6 +408,15 @@ async function checkBatchStatus () {
 
         const resolvedBatches = Array.from(batchStatuses.values()).filter(({ resolved }) => resolved)
         console.log(`Batches processing ${resolvedBatches.length}/${batchStatuses.size} (${batchStatuses.size - resolvedBatches.length} processing)`)
+
+        /**
+         * stop checking when no batch is pending: waitForBatchToFinish starts it again,
+         * so an idle timer does not keep the process running
+         */
+        if (resolvedBatches.length === batchStatuses.size) {
+            clearInterval(batchCheckIntervalId)
+            batchCheckIntervalId = undefined
+        }
     } finally {
         isCheckingBatchStatus = false
     }
