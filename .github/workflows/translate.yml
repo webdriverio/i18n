@@ -97,6 +97,12 @@ jobs:
         # The patch comes from the job that runs npm code: accept only translation files,
         # so it cannot change the code or the workflows that the next run executes.
         run: |
+          # a file, not a process substitution: if git fails, this step fails (no unchecked push)
+          git diff --cached --no-renames --raw -z > "$RUNNER_TEMP/changes"
+          if [ ! -s "$RUNNER_TEMP/changes" ]; then
+            echo "::error::The patch changes no file"
+            exit 1
+          fi
           bad=0
           while IFS= read -r -d '' meta && IFS= read -r -d '' file; do
             new_mode=$(echo "$meta" | cut -d' ' -f2)
@@ -114,7 +120,7 @@ jobs:
               echo "::error::Not a translation file: $file (mode $new_mode)"
               bad=1
             fi
-          done < <(git diff --cached --no-renames --raw -z)
+          done < "$RUNNER_TEMP/changes"
           exit $bad
 
       - name: Commit and push
