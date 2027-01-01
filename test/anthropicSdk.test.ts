@@ -25,7 +25,11 @@ const batches = new Map<string, Batch>()
 // what the mock model answers, and how the result ends
 let answer = ''
 let resultType: 'succeeded' | 'errored' = 'succeeded'
+// the API refuses the batch status check
+let refuseStatusCheck = false
 let baseURL = ''
+// a request the mock does not know makes the batch check loop: fail instead of waiting
+const TIMEOUT = { timeout: 10_000 }
 
 const server = http.createServer(async (req, res) => {
     const chunks: Buffer[] = []
@@ -64,6 +68,9 @@ const server = http.createServer(async (req, res) => {
     }
     const match = /^\/v1\/messages\/batches\/([^/]+)(\/results)?$/.exec(pathname)
     const batch = match && batches.get(match[1])
+    if (req.method === 'GET' && batch && !match[2] && refuseStatusCheck) {
+        return json(404, { type: 'error', error: { type: 'not_found_error', message: 'mock: batch not found' } })
+    }
     if (req.method === 'GET' && batch && !match[2]) {
         // in progress on the first check, ended after that
         batch.retrieved++
@@ -115,7 +122,7 @@ after(async () => {
 
 const markdown = ['---', 'id: hello', 'title: Hello', '---', '', '# Hello', ''].join('\n')
 
-test('a Markdown page goes through count_tokens, a batch and its results', async () => {
+test('a Markdown page goes through count_tokens, a batch and its results', TIMEOUT, async () => {
     calls.length = 0
     resultType = 'succeeded'
     answer = ['Here is the translation:', '---', 'id: hello', 'title: Hallo', 'description: ""', '---', '', '# Hallo', ''].join('\n')
@@ -149,7 +156,7 @@ test('a Markdown page goes through count_tokens, a batch and its results', async
     assert.match(request.params.messages[0].content, /# Hello/)
 })
 
-test('a JSON file is parsed from the batch result', async () => {
+test('a JSON file is parsed from the batch result', TIMEOUT, async () => {
     resultType = 'succeeded'
     answer = 'Sure: {"title": {"message": "Hallo"}}'
 
@@ -158,8 +165,18 @@ test('a JSON file is parsed from the batch result', async () => {
     assert.deepEqual(JSON.parse(translated), { title: { message: 'Hallo' } })
 })
 
-test('an errored batch result fails the translation', async () => {
+test('an errored batch result fails the translation', TIMEOUT, async () => {
     resultType = 'errored'
 
     await assert.rejects(translateContent(markdown, 'fr', '.md'), /failed/)
+})
+
+test('a batch status check that the API refuses fails the translation', TIMEOUT, async () => {
+    resultType = 'succeeded'
+    refuseStatusCheck = true
+    try {
+        await assert.rejects(translateContent(markdown, 'es', '.md'), /404/)
+    } finally {
+        refuseStatusCheck = false
+    }
 })

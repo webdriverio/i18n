@@ -345,6 +345,14 @@ function getBatchId(language: string, contentShasum: string, i: number) {
     return `msgbatch_${language}-${contentShasum.slice(0, 40)}-${i}`
 }
 
+/**
+ * a 4xx response other than timeout (408), conflict (409) and rate limit (429)
+ */
+function isPermanentError(error: unknown) {
+    const status = error instanceof Anthropic.APIError ? error.status : undefined
+    return typeof status === 'number' && status >= 400 && status < 500 && ![408, 409, 429].includes(status)
+}
+
 let isCheckingBatchStatus = false
 async function checkBatchStatus () {
     /**
@@ -371,6 +379,15 @@ async function checkBatchStatus () {
             const [batchId, batchStatus] = pendingBatches[i]
             if (result.status === 'rejected') {
                 console.error(`Failed to check status of batch ${batchId}:`, result.reason?.message)
+                /**
+                 * the SDK already retried temporary errors; a client error (wrong path,
+                 * unknown batch, bad key) does not go away: fail the batch instead of
+                 * checking it again until the job timeout
+                 */
+                if (isPermanentError(result.reason)) {
+                    batchStatus.resolved = true
+                    batchStatus.reject(result.reason)
+                }
                 continue
             }
 
