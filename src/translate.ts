@@ -26,6 +26,8 @@ const REQUIRED_FRONTMATTER_KEY_REGEX = /^\s*(?:id|title)\s*:\s*\S+/m
 const MAX_TOKENS = 128 * 1000
 // I18N_BATCH_CHECK_INTERVAL: a shorter interval, for tests
 const BATCH_CHECK_INTERVAL = Number(process.env.I18N_BATCH_CHECK_INTERVAL ?? 5000) // 5 seconds
+// permanent errors in a row before a batch fails: one can be short, for example just after create
+const MAX_PERMANENT_ERRORS = 3
 
 interface CacheEntry {
     hash: string
@@ -37,7 +39,8 @@ const batchStatuses = new Map<string, {
     resolve: (value: void) => void,
     reject: (reason?: any) => void,
     promise: Promise<void>,
-    resolved: boolean
+    resolved: boolean,
+    permanentErrors: number
 }>()
 
 if (!process.env.ANTHROPIC_API_KEY) {
@@ -329,7 +332,7 @@ function getMessages(language: string, content: string, extension: string) {
 let batchCheckIntervalId: NodeJS.Timeout | undefined
 async function waitForBatchToFinish(batchId: string): Promise<void> {
     const { resolve, reject, promise } = Promise.withResolvers<void>()
-    batchStatuses.set(batchId, { resolve, reject, promise, resolved: false })
+    batchStatuses.set(batchId, { resolve, reject, promise, resolved: false, permanentErrors: 0 })
 
     /**
      * kick off the batch check interval if it's not already running
@@ -381,10 +384,11 @@ async function checkBatchStatus () {
                 console.error(`Failed to check status of batch ${batchId}:`, result.reason?.message)
                 /**
                  * the SDK already retried temporary errors; a client error (wrong path,
-                 * unknown batch, bad key) does not go away: fail the batch instead of
-                 * checking it again until the job timeout
+                 * unknown batch, bad key) that comes MAX_PERMANENT_ERRORS times in a row
+                 * does not go away: fail the batch instead of checking it until the job timeout
                  */
-                if (isPermanentError(result.reason)) {
+                batchStatus.permanentErrors = isPermanentError(result.reason) ? batchStatus.permanentErrors + 1 : 0
+                if (batchStatus.permanentErrors >= MAX_PERMANENT_ERRORS) {
                     batchStatus.resolved = true
                     batchStatus.reject(result.reason)
                 }
@@ -394,6 +398,7 @@ async function checkBatchStatus () {
             /**
              * fullfill batch promise if it's done
              */
+            batchStatus.permanentErrors = 0
             if (result.value.processing_status === 'ended') {
                 batchStatus.resolved = true
                 batchStatus.resolve()

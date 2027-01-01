@@ -25,8 +25,8 @@ const batches = new Map<string, Batch>()
 // what the mock model answers, and how the result ends
 let answer = ''
 let resultType: 'succeeded' | 'errored' = 'succeeded'
-// the API refuses the batch status check
-let refuseStatusCheck = false
+// the API refuses this many batch status checks
+let refuseStatusChecks = 0
 let baseURL = ''
 // a request the mock does not know makes the batch check loop: fail instead of waiting
 const TIMEOUT = { timeout: 10_000 }
@@ -68,7 +68,8 @@ const server = http.createServer(async (req, res) => {
     }
     const match = /^\/v1\/messages\/batches\/([^/]+)(\/results)?$/.exec(pathname)
     const batch = match && batches.get(match[1])
-    if (req.method === 'GET' && batch && !match[2] && refuseStatusCheck) {
+    if (req.method === 'GET' && batch && !match[2] && refuseStatusChecks > 0) {
+        refuseStatusChecks--
         return json(404, { type: 'error', error: { type: 'not_found_error', message: 'mock: batch not found' } })
     }
     if (req.method === 'GET' && batch && !match[2]) {
@@ -173,10 +174,22 @@ test('an errored batch result fails the translation', TIMEOUT, async () => {
 
 test('a batch status check that the API refuses fails the translation', TIMEOUT, async () => {
     resultType = 'succeeded'
-    refuseStatusCheck = true
+    refuseStatusChecks = Infinity
     try {
         await assert.rejects(translateContent(markdown, 'es', '.md'), /404/)
     } finally {
-        refuseStatusCheck = false
+        refuseStatusChecks = 0
+    }
+})
+
+test('one refused status check does not fail the translation', TIMEOUT, async () => {
+    resultType = 'succeeded'
+    answer = ['---', 'id: hello', 'title: Hola', '---', '', '# Hola', ''].join('\n')
+    // for example a short 404 just after the batch was created
+    refuseStatusChecks = 1
+    try {
+        assert.equal(await translateContent(markdown, 'es', '.md'), answer)
+    } finally {
+        refuseStatusChecks = 0
     }
 })
