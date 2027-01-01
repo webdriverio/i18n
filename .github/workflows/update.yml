@@ -39,7 +39,10 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           wait-interval: 30 # seconds
-          running-workflow-name: dependencies # wait for all checks except this one
+          running-workflow-name: dependencies
+          # Wait for the test job by name: a Test run that cannot start makes no check,
+          # and "all checks" then passes with none (#82). No test check in 60 s fails this step.
+          check-name: test
           # Skipped or cancelled is not sufficient.
           allowed-conclusions: success
 
