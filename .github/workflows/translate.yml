@@ -32,7 +32,14 @@ jobs:
         run: npm ci
 
       - name: Run translation process
-        run: npm start
+        id: translation
+        # exit code 2: some files were not translated. The translated files are still
+        # committed, then the last step fails the job. Any other error stops here.
+        run: |
+          status=0
+          npm start || status=$?
+          if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then exit "$status"; fi
+          echo "some-failed=$([ "$status" -eq 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # workload identity federation, no API key: these ids are not secrets,
@@ -58,6 +65,12 @@ jobs:
       - name: Push changes
         # actions/checkout keeps the token in the git config, so no third-party push action is needed
         run: git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Fail when files were not translated
+        if: steps.translation.outputs.some-failed == 'true'
+        run: |
+          echo "::error::Some files were not translated: see \"Error translating file\" in the Run translation process step"
+          exit 1
 
   alert:
     needs: translate

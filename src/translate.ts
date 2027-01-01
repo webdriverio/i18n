@@ -134,17 +134,23 @@ export function validateFrontmatter(markdown: string, filePath?: string): void {
 /**
  * Translate the docs for a given language
  * @param language - The language to translate to
+ * @returns the number of files that were not translated
  */
-export async function translate(language: string) {
+export async function translate(language: string): Promise<number> {
     console.log(`Translating docs for ${language}`);
     const processor = new Processor(25)
+    let failed = 0
 
     /**
      * walk through the translation files and process them
      */
     await walkThroughTranslationFiles(language, {
         onFile: async (sourcePath, targetPath) => {
-            processor.process(() => translateFile(sourcePath, targetPath, language))
+            processor.process(async () => {
+                if (!await translateFile(sourcePath, targetPath, language)) {
+                    failed++
+                }
+            })
         }
     })
 
@@ -153,15 +159,19 @@ export async function translate(language: string) {
     batchCheckIntervalId = undefined
     batchStatuses.clear()
     console.log(`Translation to ${language} completed!`);
+    return failed
 }
 
-async function translateFile(sourcePath: string, targetPath: string, language: string) {
+/**
+ * @returns false when the file was not translated: the error is logged, and the next run tries again
+ */
+export async function translateFile(sourcePath: string, targetPath: string, language: string): Promise<boolean> {
     const extension = path.extname(sourcePath);
     if (!TRANSLATABLE_EXTENSIONS.includes(extension)) {
         await fs.mkdir(path.dirname(targetPath), { recursive: true });
         await fs.copyFile(sourcePath, targetPath);
         console.log(`Copied non-translatable file: ${path.basename(sourcePath)}`);
-        return;
+        return true;
     }
 
     try {
@@ -178,7 +188,7 @@ async function translateFile(sourcePath: string, targetPath: string, language: s
         const needToTranslate = await checkNeedToTranslate(cacheKey, targetPath, content, language);
         if (!needToTranslate) {
             console.log(`Skipping translation for ${sourcePath} - content unchanged`);
-            return;
+            return true;
         }
 
         // Translate the body content using Anthropic
@@ -192,8 +202,10 @@ async function translateFile(sourcePath: string, targetPath: string, language: s
         await updateCache(cacheKey, contentShasum, language);
 
         console.log(`Successfully translated ${path.basename(sourcePath)} to ${language}`);
+        return true;
     } catch (error) {
         console.error(`Error translating file ${sourcePath}:`, (error as Error).message);
+        return false;
     }
 }
 

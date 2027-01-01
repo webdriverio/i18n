@@ -27,6 +27,8 @@ let answer = ''
 let resultType: 'succeeded' | 'errored' = 'succeeded'
 // the API refuses this many batch status checks
 let refuseStatusChecks = 0
+// the API refuses count_tokens, as with no credit left
+let refuseCountTokens = false
 let baseURL = ''
 // a request the mock does not know makes the batch check loop: fail instead of waiting
 const TIMEOUT = { timeout: 10_000 }
@@ -58,6 +60,9 @@ const server = http.createServer(async (req, res) => {
         results_url: ended ? `${baseURL}/v1/messages/batches/${id}/results` : null,
     })
 
+    if (req.method === 'POST' && pathname === '/v1/messages/count_tokens' && refuseCountTokens) {
+        return json(400, { type: 'error', error: { type: 'invalid_request_error', message: 'mock: Your credit balance is too low' } })
+    }
     if (req.method === 'POST' && pathname === '/v1/messages/count_tokens') {
         return json(200, { input_tokens: 12 })
     }
@@ -104,6 +109,7 @@ const server = http.createServer(async (req, res) => {
 
 const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'i18n-sdk-'))
 let translateContent: typeof import('../src/translate.js').translateContent
+let translateFile: typeof import('../src/translate.js').translateFile
 
 before(async () => {
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
@@ -113,7 +119,7 @@ before(async () => {
     process.env.I18N_BATCH_CHECK_INTERVAL = '50'
     // a temporary cache, never src/cache.json
     process.env.I18N_CACHE_FILE = path.join(tmpDir, 'cache.json')
-    ;({ translateContent } = await import('../src/translate.js'))
+    ;({ translateContent, translateFile } = await import('../src/translate.js'))
 })
 
 after(async () => {
@@ -192,4 +198,33 @@ test('one refused status check does not fail the translation', TIMEOUT, async ()
     } finally {
         refuseStatusChecks = 0
     }
+})
+
+// npm start fails when a file is not translated, so the nightly run is not green
+test('translateFile reports a file that the API refuses', TIMEOUT, async () => {
+    const source = path.join(tmpDir, 'refused.md')
+    const target = path.join(tmpDir, 'out', 'refused.md')
+    await fs.writeFile(source, markdown)
+    await fs.writeFile(process.env.I18N_CACHE_FILE!, '{}')
+    refuseCountTokens = true
+    try {
+        assert.equal(await translateFile(source, target, 'it'), false)
+    } finally {
+        refuseCountTokens = false
+    }
+    await assert.rejects(fs.access(target))
+    // not in the cache: the next run tries the file again
+    assert.deepEqual(JSON.parse(await fs.readFile(process.env.I18N_CACHE_FILE!, 'utf-8')), {})
+})
+
+test('translateFile reports a translated file', TIMEOUT, async () => {
+    const source = path.join(tmpDir, 'translated.md')
+    const target = path.join(tmpDir, 'out', 'translated.md')
+    await fs.writeFile(source, markdown)
+    await fs.writeFile(process.env.I18N_CACHE_FILE!, '{}')
+    resultType = 'succeeded'
+    answer = ['---', 'id: hello', 'title: Ciao', '---', '', '# Ciao', ''].join('\n')
+
+    assert.equal(await translateFile(source, target, 'it'), true)
+    assert.equal(await fs.readFile(target, 'utf-8'), answer)
 })

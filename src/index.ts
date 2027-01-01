@@ -5,6 +5,9 @@ import { downloadDocs, fetchGeneratedDocs } from './download.js'
 import { translate } from './translate.js'
 import { LANGUAGES_TO_TRANSLATE, ROOT_DIR } from './constants.js'
 
+// some files were not translated: the translated files are still good to commit
+const SOME_FILES_FAILED_EXIT_CODE = 2
+
 async function main() {
     // start empty: a download only adds files, so removed pages stayed in en/
     await fs.rm(path.join(ROOT_DIR, 'en'), { recursive: true, force: true })
@@ -16,8 +19,13 @@ async function main() {
     /**
      * Translate one language at a time to avoid rate limiting
      */
+    let failed = 0
     for (const language of Object.keys(LANGUAGES_TO_TRANSLATE)) {
-        await translate(language);
+        failed += await translate(language);
+    }
+    if (failed > 0) {
+        console.error(`${failed} files were not translated, see "Error translating file" above`)
+        process.exitCode = SOME_FILES_FAILED_EXIT_CODE
     }
 }
 
