@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '0 0 * * *'
 
+# Push the translation commit; reading the public docs repo needs no more.
+permissions:
+  contents: write
+
 jobs:
   translate:
     runs-on: ubuntu-latest
@@ -45,7 +49,5 @@ jobs:
           git diff --quiet && git diff --staged --quiet || git commit -m "chore: update translations"
 
       - name: Push changes
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: ${{ github.ref }}
+        # actions/checkout keeps the token in the git config, so no third-party push action is needed
+        run: git push origin "HEAD:$GITHUB_REF_NAME"
