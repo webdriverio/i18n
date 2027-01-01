@@ -1,11 +1,11 @@
-import Anthropic from '@anthropic-ai/sdk'
 import dotenv from 'dotenv';
+
+import { createClient } from './client.js';
 
 // Load environment variables
 dotenv.config();
 
-const client = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY,
+const client = createClient({
     defaultHeaders: {
         'anthropic-beta': 'output-128k-2025-02-19',
     }

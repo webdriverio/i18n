@@ -6,8 +6,10 @@ on:
     - cron: '0 0 * * *'
 
 # Push the translation commit; reading the public docs repo needs no more.
+# id-token: the job's OIDC token, which Anthropic exchanges for an access token.
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   translate:
@@ -33,7 +35,12 @@ jobs:
         run: npm start
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # workload identity federation, no API key: these ids are not secrets,
+          # the federation rule decides which workflow gets a token
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_01X52FBN5KywrjSMGqjceJr7
+          ANTHROPIC_ORGANIZATION_ID: ff46c39b-07e4-4fba-a40c-6139fed8b41b
+          ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01U8aywUxXyMbmnowxzTcrHa
+          ANTHROPIC_WORKSPACE_ID: wrkspc_01KceKZg6Uw5NoZNzjAuky6C
 
       - name: Validate translations
         run: npm test
