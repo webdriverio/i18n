@@ -17,6 +17,8 @@ Then kick off the translation script:
 npm start
 ```
 
+The nightly [translation workflow](/.github/workflows/translate.yml) stores no API key: it uses workload identity federation, where Anthropic exchanges the OIDC token of the GitHub Actions job for a short-lived access token.
+
 Note: the script is [caching](/src/cache.json) the translations per language, running it without cache may cost you a lot of LLM usage.
 
 ## Supported Languages

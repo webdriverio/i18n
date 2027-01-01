@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk'
 import dotenv from 'dotenv';
 
+import { createClient } from './client.js';
 import { Processor } from './processor.js';
 import { walkThroughTranslationFiles } from './utils.js';
 import cache from './cache.json' with { type: 'json' };
@@ -43,13 +44,7 @@ const batchStatuses = new Map<string, {
     permanentErrors: number
 }>()
 
-if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error('ANTHROPIC_API_KEY is not set');
-}
-
-const client = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY,
-})
+const client = createClient()
 
 /**
  * update the cache
