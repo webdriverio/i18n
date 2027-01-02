@@ -1,49 +1,59 @@
 ---
 id: mocksandspies
-title: Mocki żądań i szpiedzy
-description: "Mockuj żądania i odpowiedzi sieciowe w swoich testach za pomocą browser.mock, przerywaj żądania i sprawdzaj wywołania za pomocą szpiegów."
+title: Mocki i szpiedzy żądań
+description: "Mockuj żądania i odpowiedzi sieciowe w testach za pomocą browser.mock, przerywaj żądania i analizuj wywołania za pomocą szpiegów."
 ---
 
-WebdriverIO ma wbudowaną obsługę modyfikowania odpowiedzi sieciowych, co pozwala skupić się na testowaniu aplikacji frontendowej bez konieczności konfigurowania backendu lub serwera mock. Możesz definiować niestandardowe odpowiedzi dla zasobów sieciowych, takich jak żądania REST API, w swoim teście i dynamicznie je modyfikować.
+WebdriverIO ma wbudowane wsparcie dla modyfikowania odpowiedzi sieciowych, co pozwala skupić się na testowaniu aplikacji frontendowej bez konieczności konfigurowania backendu czy serwera mock. W swoim teście możesz zdefiniować niestandardowe odpowiedzi dla zasobów sieciowych, takich jak żądania REST API, i dynamicznie je modyfikować.
 
 :::info
 
-Pamiętaj, że użycie polecenia `mock` wymaga obsługi WebDriver Bidi. Zazwyczaj tak jest podczas uruchamiania testów lokalnie w przeglądarce opartej na Chromium lub w Firefoksie, a także w przypadku korzystania z Selenium Grid w wersji 4 lub nowszej. Jeśli uruchamiasz testy w chmurze, upewnij się, że Twój dostawca chmury obsługuje WebDriver Bidi.
+Pamiętaj, że użycie komendy `mock` wymaga wsparcia dla WebDriver Bidi. Zazwyczaj ma to miejsce podczas lokalnego uruchamiania testów w przeglądarce opartej na Chromium lub w Firefoksie, a także w przypadku korzystania z Selenium Grid w wersji 4 lub wyższej. Jeśli uruchamiasz testy w chmurze, upewnij się, że Twój dostawca usług chmurowych obsługuje WebDriver Bidi.
 
 :::
 
 ## Tworzenie mocka
 
-Zanim będziesz mógł modyfikować jakiekolwiek odpowiedzi, musisz najpierw zdefiniować mock. Ten mock jest opisany przez URL zasobu i może być filtrowany według [metody żądania](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) lub [nagłówków](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Zasób jest dopasowywany za pomocą [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), gdzie `*` pasuje do dowolnego ciągu znaków. URL bez protokołu jest dopasowywany tylko do ścieżki żądania, więc `*/users/list` pasuje do tej ścieżki w dowolnym originie:
+Zanim zmodyfikujesz jakiekolwiek odpowiedzi, musisz najpierw zdefiniować mock. Mock jest opisany przez url zasobu i może być filtrowany według [metody żądania](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) lub [nagłówków](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Zasób jest dopasowywany za pomocą [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), gdzie `*` dopasowuje dowolny ciąg znaków. Url bez protokołu jest dopasowywany wyłącznie do ścieżki żądania, więc `*/users/list` dopasowuje tę ścieżkę w dowolnym originie:
 
 ```js
-// mockuj wszystkie zasoby kończące się na "/users/list"
+// zamockuj wszystkie zasoby kończące się na "/users/list"
 const userListMock = await browser.mock('*/users/list')
 
-// lub możesz określić mock, filtrując zasoby według nagłówków lub
-// kodu statusu, mockuj tylko udane żądania do zasobów json
+// możesz też określić mock, filtrując zasoby według nagłówków lub
+// kodu statusu, mockując tylko udane żądania do zasobów json
 const strictMock = await browser.mock('*', {
-    // mockuj wszystkie odpowiedzi json
+    // zamockuj wszystkie odpowiedzi json
     requestHeaders: { 'Content-Type': 'application/json' },
     // które zakończyły się sukcesem
     statusCode: 200
 })
 
-// zamiast ciągu znaków możesz również przekazać `URLPattern`; polyfill
-// działa także w środowiskach bez natywnej obsługi URLPattern
+// zamiast stringa możesz też przekazać `URLPattern`; polyfill
+// działa również w środowiskach bez natywnego wsparcia URLPattern
 import { URLPattern } from 'urlpattern-polyfill'
 const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' }))
 ```
 
+:::info
+
+Pojedyncza `*` dopasowuje dowolne znaki, łącznie z `/`. We wzorcu w postaci stringa WebdriverIO zamienia `**` na `*`, więc `'**/api/**'` oznacza to samo co `'*/api/*'`.
+
+Drugi mock z tym samym wzorcem URL i tymi samymi opcjami filtrowania zastępuje pierwszy: WebdriverIO przywraca pierwszy mock, więc nie zmienia on już żądań ani nie rejestruje wywołań. Aby zachować oba mocki, nadaj im różne opcje filtrowania. Na przykład stringi `'**/users'` i `'*/users'` to ten sam mock, natomiast `'*/users'` oraz `'*/users'` z `{ method: 'POST' }` to dwa różne mocki.
+
+:::
+
 :::warning
 
-Używaj pojedynczego `*` jako symbolu wieloznacznego w URL; pasuje on również do `/`. Kolejne symbole wieloznaczne przed stałym tekstem, takie jak `**/api/**` lub `**/data.json`, mogą powodować nadmierny backtracking wyrażeń regularnych na niepowiązanych adresach URL i zawiesić test. Zobacz [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548). W testach komponentów używaj także stałego protokołu i nazwy hosta, aby ruch runnera pozostawał poza przechwytywaniem; zobacz [mocki żądań w testowaniu komponentów](/docs/component-testing/mocking#requests).
+WebdriverIO nie zmienia obiektu `URLPattern`. W obiekcie używaj pojedynczej `*`: powtarzające się symbole wieloznaczne przed stałym tekstem, takie jak `{ pathname: '**/api/**' }`, mogą sprawić, że dopasowanie długiego, niepasującego URL-a będzie bardzo wolne i zawiesi test. Zobacz [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548).
+
+W testach komponentów używaj stałego protokołu i nazwy hosta, aby ruch runnera pozostawał poza przechwytywaniem; zobacz [mocki żądań w testach komponentów](/docs/component-testing/mocking#requests).
 
 :::
 
 ## Określanie niestandardowych odpowiedzi
 
-Po zdefiniowaniu mocka możesz zdefiniować dla niego niestandardowe odpowiedzi. Te niestandardowe odpowiedzi mogą być obiektem, aby odpowiedzieć JSON-em, lokalnym plikiem, aby odpowiedzieć niestandardową fixturą, lub zasobem sieciowym, aby zastąpić odpowiedź zasobem z internetu.
+Po zdefiniowaniu mocka możesz określić dla niego niestandardowe odpowiedzi. Mogą to być obiekt, aby odpowiedzieć JSON-em, plik lokalny, aby odpowiedzieć niestandardowym fixture, lub zasób sieciowy, aby zastąpić odpowiedź zasobem z internetu.
 
 ### Mockowanie żądań API
 
@@ -74,13 +84,13 @@ console.log(await $$('#todo-list li').map(el => el.getText()))
 // wypisuje: "[ 'Injected (non) completed Todo', 'Injected completed Todo' ]"
 ```
 
-Możesz także zmodyfikować nagłówki odpowiedzi oraz kod statusu, przekazując parametry odpowiedzi mocka w następujący sposób:
+Możesz również zmodyfikować nagłówki odpowiedzi oraz kod statusu, przekazując parametry odpowiedzi mocka w następujący sposób:
 
 ```js
 mock.respond({ ... }, {
     // odpowiedz kodem statusu 404
     statusCode: 404,
-    // scal nagłówki odpowiedzi z następującymi nagłówkami
+    // połącz nagłówki odpowiedzi z następującymi nagłówkami
     headers: { 'x-custom-header': 'foobar' }
 })
 ```
@@ -94,19 +104,18 @@ mock.respond({ ... }, {
 })
 ```
 
-`fetchResponse: false` nigdy nie wywołuje backendu. Mock utworzony z filtrem `statusCode` lub `responseHeaders` potrzebuje tej odpowiedzi, aby zdecydować, czy pasuje, dlatego `respond()` i `respondOnce()` zgłaszają błąd, jeśli je połączysz. Usuń filtr odpowiedzi lub pozostaw `fetchResponse` nieustawione, aby mock mógł odczytać odpowiedź backendu, a następnie ją zastąpić.
+`fetchResponse: false` nigdy nie wywołuje backendu. Mock utworzony z filtrem `statusCode` lub `responseHeaders` potrzebuje tej odpowiedzi, aby zdecydować, czy pasuje, dlatego `respond()` i `respondOnce()` rzucają błąd, jeśli połączysz te opcje. Usuń filtr odpowiedzi albo pozostaw `fetchResponse` nieustawione, aby mock mógł odczytać odpowiedź backendu, a następnie ją zastąpić.
 
-Zaleca się przechowywanie niestandardowych odpowiedzi w plikach fixture, aby można było po prostu zaimportować je w teście w następujący sposób:
+Zaleca się przechowywanie niestandardowych odpowiedzi w plikach fixture, aby można je było po prostu zaimportować w teście w następujący sposób:
 
 ```js
-// wymaga Node.js w wersji 16.14.0 lub nowszej do obsługi asercji importu JSON
-import responseFixture from './__fixtures__/apiResponse.json' assert { type: 'json' }
+import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json' }
 mock.respond(responseFixture)
 ```
 
 ### Mockowanie zasobów tekstowych
 
-Jeśli chcesz modyfikować zasoby tekstowe, takie jak JavaScript, pliki CSS lub inne zasoby tekstowe, możesz po prostu przekazać ścieżkę do pliku, a WebdriverIO zastąpi nim oryginalny zasób, np.:
+Jeśli chcesz zmodyfikować zasoby tekstowe, takie jak pliki JavaScript, CSS lub inne zasoby tekstowe, możesz po prostu przekazać ścieżkę do pliku, a WebdriverIO zastąpi nim oryginalny zasób, np.:
 
 ```js
 const scriptMock = await browser.mock('*/script.min.js')
@@ -118,7 +127,7 @@ scriptMock.respond('alert("I am a mocked resource")')
 
 ### Przekierowywanie zasobów sieciowych
 
-Możesz także po prostu zastąpić zasób sieciowy innym zasobem sieciowym, jeśli żądana odpowiedź jest już hostowana w sieci. Działa to zarówno z pojedynczymi zasobami strony, jak i z samą stroną internetową, np.:
+Możesz też po prostu zastąpić zasób sieciowy innym zasobem sieciowym, jeśli żądana odpowiedź jest już hostowana w sieci. Działa to zarówno z pojedynczymi zasobami strony, jak i z samą stroną internetową, np.:
 
 ```js
 const pageMock = await browser.mock('https://google.com/')
@@ -129,7 +138,7 @@ console.log(await browser.getTitle()) // zwraca "WebdriverIO · Next-gen browser
 
 ### Dynamiczne odpowiedzi
 
-Jeśli odpowiedź mocka zależy od oryginalnej odpowiedzi zasobu, możesz także dynamicznie modyfikować zasób, przekazując funkcję, która otrzymuje oryginalną odpowiedź jako parametr i ustawia mock na podstawie zwracanej wartości, np.:
+Jeśli odpowiedź mocka zależy od odpowiedzi oryginalnego zasobu, możesz również dynamicznie modyfikować zasób, przekazując funkcję, która otrzymuje oryginalną odpowiedź jako parametr i ustawia mock na podstawie zwróconej wartości, np.:
 
 ```js
 const mock = await browser.mock('https://todo-backend-express-knex.herokuapp.com/', {
@@ -157,7 +166,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 
 ## Przerywanie mocków
 
-Zamiast zwracać niestandardową odpowiedź, możesz także po prostu przerwać żądanie jednym z następujących błędów HTTP:
+Zamiast zwracać niestandardową odpowiedź, możesz też po prostu przerwać żądanie jednym z następujących błędów HTTP:
 
 - Failed
 - Aborted
@@ -174,7 +183,7 @@ Zamiast zwracać niestandardową odpowiedź, możesz także po prostu przerwać 
 - BlockedByClient
 - BlockedByResponse
 
-Jest to bardzo przydatne, jeśli chcesz zablokować na swojej stronie skrypty firm trzecich, które mają negatywny wpływ na Twój test funkcjonalny. Możesz przerwać mock, po prostu wywołując `abort` lub `abortOnce`, np.:
+Jest to bardzo przydatne, jeśli chcesz zablokować na swojej stronie skrypty firm trzecich, które negatywnie wpływają na Twój test funkcjonalny. Możesz przerwać mock, wywołując po prostu `abort` lub `abortOnce`, np.:
 
 ```js
 const mock = await browser.mock('https://www.google-analytics.com/*')
@@ -224,9 +233,9 @@ expect(mock.getInstance('myChromeBrowser').calls).toHaveLength(1)
 expect(mock.getInstance('myFirefoxBrowser').calls).toHaveLength(1)
 ```
 
-`mock.instances` wymienia te nazwy w kolejności, w jakiej mocki zostały utworzone. `getInstance` zgłasza błąd `Multi-remote object has no instance named "<name>"`, gdy nazwy nie ma na tej liście. Mock utworzony z `browser.select('myFirefoxBrowser', 'myChromeBrowser')` wymienia Firefoksa jako pierwszego, co może różnić się od `browser.instances`.
+`mock.instances` zawiera listę tych nazw w kolejności, w jakiej zostały utworzone mocki. `getInstance` rzuca błąd `Multi-remote object has no instance named "<name>"`, gdy nazwy nie ma na tej liście. Mock utworzony z `browser.select('myFirefoxBrowser', 'myChromeBrowser')` wymienia Firefoksa jako pierwszego, co może różnić się od `browser.instances`.
 
-Aby zastąpić odpowiedzi tylko w jednej przeglądarce, wywołaj `mock()` na tej instancji:
+Aby zamockować tylko jedną przeglądarkę, wywołaj `mock()` na tej instancji:
 
 ```ts
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/user')

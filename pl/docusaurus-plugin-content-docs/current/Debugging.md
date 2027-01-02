@@ -1,7 +1,7 @@
 ---
 id: debugging
 title: Debugowanie
-description: "Debuguj testy WebdriverIO za pomocą browser.debug, punktów przerwania w VS Code lub WebStorm, strategii dla niestabilnych testów oraz profilowania CPU i sterty."
+description: "Debuguj testy WebdriverIO za pomocą browser.debug, odtwarzania nieudanych uruchomień w DevTools, punktów przerwania w VS Code lub WebStorm, strategii dla niestabilnych testów oraz profilowania CPU i sterty."
 ---
 
 Debugowanie jest znacznie trudniejsze, gdy kilka procesów uruchamia dziesiątki testów w wielu przeglądarkach.
@@ -30,7 +30,7 @@ export const config = {
 
 W wielu przypadkach możesz użyć [`browser.debug()`](/docs/api/browser/debug), aby wstrzymać test i zbadać przeglądarkę.
 
-Twój interfejs wiersza poleceń przełączy się również w tryb REPL. Ten tryb pozwala eksperymentować z poleceniami i elementami na stronie. W trybie REPL możesz uzyskać dostęp do obiektu `browser`&mdash;lub funkcji `$` i `$$`&mdash;tak samo jak w swoich testach.
+Twój interfejs wiersza poleceń przełączy się również w tryb REPL. Ten tryb pozwala eksperymentować z poleceniami i elementami na stronie. W trybie REPL możesz uzyskać dostęp do obiektu `browser`&mdash;lub funkcji `$` i `$$`&mdash;tak jak w swoich testach.
 
 Podczas korzystania z `browser.debug()` prawdopodobnie będziesz musiał zwiększyć limit czasu test runnera, aby zapobiec oznaczeniu testu jako nieudanego z powodu zbyt długiego wykonywania. Na przykład:
 
@@ -42,19 +42,26 @@ jasmineOpts: {
 }
 ```
 
-Zobacz [limity czasu](timeouts), aby uzyskać więcej informacji o tym, jak to zrobić w innych frameworkach.
+Zobacz [limity czasu](timeouts), aby uzyskać więcej informacji o tym, jak zrobić to w innych frameworkach.
 
-Aby kontynuować testy po debugowaniu, w powłoce użyj skrótu `^C` lub polecenia `.exit`.
+Aby kontynuować testy po debugowaniu, użyj w powłoce skrótu `^C` lub polecenia `.exit`.
 
 ### Wstrzymanie dla agenta kodującego (`--debug=agent`)
 
-`wdio run --debug=agent` zwiększa limit czasu frameworka do 24 godzin i wstrzymuje workera, gdy specyfikacja wywoła `await browser.debug()` lub gdy test zakończy się niepowodzeniem. Uruchomienie wypisuje linię podobną do:
+`wdio run --debug=agent` podnosi limit czasu frameworka do 24 godzin i wstrzymuje proces roboczy, gdy specyfikacja wywoła `await browser.debug()` lub gdy test się nie powiedzie. Uruchomienie wypisuje linię podobną do:
 
 ```text
 Paused in cart.e2e.ts › adds a blue t-shirt. Inspect with `wdio session -s debug-0-0 snapshot`, continue with `wdio session -s debug-0-0 resume`.
 ```
 
-Zbadaj wstrzymaną przeglądarkę za pomocą [`wdio session`](/docs/session/debug) (`snapshot`, `exec`, …), a następnie użyj `wdio session -s debug-0-0 resume`, aby kontynuować. `wdio session -s debug-0-0 close` oznacza wstrzymany test jako nieudany z komunikatem `Session closed from wdio session`. Nazwa sesji to `debug-<cid>` (`debug-0-0` dla pierwszego workera). Pozostała część tego procesu jest opisana w sekcji [WebdriverIO Session](/docs/session).
+Zbadaj wstrzymaną przeglądarkę za pomocą [`wdio session`](/docs/session/debug) (`snapshot`, `exec`, …), a następnie użyj `wdio session -s debug-0-0 resume`, aby kontynuować. `wdio session -s debug-0-0 close` oznacza wstrzymany test jako nieudany z komunikatem `Session closed from wdio session`. Nazwa sesji to `debug-<cid>` (`debug-0-0` dla pierwszego procesu roboczego). Pozostała część tego przepływu pracy znajduje się w sekcji [WebdriverIO Session](/docs/session).
+
+## Odtwarzanie nieudanego testu za pomocą DevTools
+
+`browser.debug()` wstrzymuje test, który wciąż trwa. Aby dowiedzieć się, dlaczego test już się nie powiódł, w tym taki, który zawodzi tylko w CI, [WebdriverIO DevTools](/docs/devtools) rejestruje dla każdego polecenia stronę, zrzut ekranu, żądania sieciowe i dane wyjściowe konsoli, dzięki czemu możesz później przejść przez uruchomienie krok po kroku. Zainstaluj `@wdio/devtools-service`, dodaj `'devtools'` do `services` w `wdio.conf`, uruchom nieudaną specyfikację i wybierz nieudane polecenie w panelu. W CI tryb śledzenia zachowuje plik do odtworzenia dla każdego nieudanego testu.
+
+Przewodnik [Debugowanie testów WebdriverIO](/docs/devtools/debug-webdriverio-tests) omawia test, który nie przechodzi na Twoim komputerze, test, który zawodzi tylko w CI, oraz niestabilny test. To samo działa dla testów [Selenium](/docs/devtools/debug-selenium-tests) (JavaScript i Python) oraz [Nightwatch](/docs/devtools/debug-nightwatch-tests).
+
 ## Dynamiczna konfiguracja
 
 Zauważ, że `wdio.conf.js` może zawierać kod JavaScript. Ponieważ prawdopodobnie nie chcesz na stałe zmieniać wartości limitu czasu na 1 dzień, często pomocna jest zmiana tych ustawień z wiersza poleceń za pomocą zmiennej środowiskowej.
@@ -89,7 +96,7 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 
 ## Debugowanie w Visual Studio Code (VSCode)
 
-Jeśli chcesz debugować swoje testy z punktami przerwania w najnowszym VSCode, masz dwie opcje uruchomienia debugera, z których opcja 1 jest najprostsza:
+Jeśli chcesz debugować swoje testy z punktami przerwania w najnowszym VSCode, masz dwie możliwości uruchomienia debugera, z których opcja 1 jest najłatwiejsza:
  1. automatyczne dołączanie debugera
  2. dołączanie debugera za pomocą pliku konfiguracyjnego
 
@@ -97,15 +104,15 @@ Jeśli chcesz debugować swoje testy z punktami przerwania w najnowszym VSCode, 
 
 Możesz automatycznie dołączyć debuger, wykonując następujące kroki w VSCode:
  - Naciśnij CMD + Shift + P (Linux i macOS) lub CTRL + Shift + P (Windows)
- - Wpisz "attach" w polu wprowadzania
+ - Wpisz "attach" w polu wejściowym
  - Wybierz "Debug: Toggle Auto Attach"
  - Wybierz "Only With Flag"
 
- To wszystko! Teraz, gdy uruchomisz testy (pamiętaj, że w konfiguracji musi być ustawiona flaga --inspect, jak pokazano wcześniej), debuger uruchomi się automatycznie i zatrzyma na pierwszym napotkanym punkcie przerwania.
+ To wszystko! Teraz, gdy uruchomisz swoje testy (pamiętaj, że musisz mieć ustawioną flagę --inspect w konfiguracji, jak pokazano wcześniej), debuger uruchomi się automatycznie i zatrzyma na pierwszym napotkanym punkcie przerwania.
 
 ### Plik konfiguracyjny VSCode
 
-Możliwe jest uruchomienie wszystkich lub wybranych plików specyfikacji. Konfiguracje debugowania należy dodać do `.vscode/launch.json`; aby debugować wybraną specyfikację, dodaj następującą konfigurację:
+Możliwe jest uruchomienie wszystkich lub wybranych plików specyfikacji. Konfiguracje debugowania należy dodać do `.vscode/launch.json`. Aby debugować wybraną specyfikację, dodaj następującą konfigurację:
 ```
 {
     "name": "run select spec",
@@ -130,18 +137,21 @@ Przykład: [.vscode/launch.json](https://github.com/mgrybyk/webdriverio-devtools
 
 Dodatkowe informacje: https://code.visualstudio.com/docs/nodejs/nodejs-debugging
 
-## Dynamiczny REPL w Atom
+## Dynamiczny REPL z Atom
 
-Jeśli jesteś hakerem [Atom](https://atom.io/), możesz wypróbować [`wdio-repl`](https://github.com/kurtharriger/wdio-repl) autorstwa [@kurtharriger](https://github.com/kurtharriger), który jest dynamicznym REPL pozwalającym na wykonywanie pojedynczych linii kodu w Atom. Obejrzyj [ten](https://www.youtube.com/watch?v=kdM05ChhLQE) film na YouTube, aby zobaczyć demonstrację.
+Jeśli jesteś hakerem [Atom](https://atom.io/), możesz wypróbować [`wdio-repl`](https://github.com/kurtharriger/wdio-repl) autorstwa [@kurtharriger](https://github.com/kurtharriger), który jest dynamicznym REPL pozwalającym wykonywać pojedyncze linie kodu w Atom. Obejrzyj [ten](https://www.youtube.com/watch?v=kdM05ChhLQE) film na YouTube, aby zobaczyć demonstrację.
 
 ## Debugowanie w WebStorm / Intellij
-Możesz utworzyć konfigurację debugowania node.js w następujący sposób:
+Możesz utworzyć konfigurację debugowania node.js w ten sposób:
 ![Screenshot from 2021-05-29 17-33-33](https://user-images.githubusercontent.com/18728354/120088460-81844c00-c0a5-11eb-916b-50f21c8472a8.png)
 Obejrzyj ten [film na YouTube](https://www.youtube.com/watch?v=Qcqnmle6Wu8), aby uzyskać więcej informacji o tym, jak utworzyć konfigurację.
 
 ## Debugowanie niestabilnych testów
 
-Niestabilne testy mogą być naprawdę trudne do debugowania, więc oto kilka wskazówek, jak spróbować odtworzyć lokalnie niestabilny wynik uzyskany w CI.
+Niestabilne testy mogą być naprawdę trudne do debugowania, dlatego oto kilka wskazówek, jak spróbować odtworzyć lokalnie niestabilny wynik uzyskany w CI.
+
+### Porównanie nieudanego uruchomienia z udanym
+Funkcja DevTools [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) zachowuje nieudane uruchomienie, ponownie uruchamia test i zestawia oba uruchomienia polecenie po poleceniu, wraz z ich ruchem sieciowym i konsolą, dzięki czemu pierwszy punkt, w którym się różnią, zostaje wyróżniony. Zobacz [Debugowanie niestabilnego testu](/docs/devtools/debug-webdriverio-tests#debug-a-flaky-test).
 
 ### Sieć
 Aby debugować niestabilność związaną z siecią, użyj polecenia [throttleNetwork](https://webdriver.io/docs/api/browser/throttleNetwork).
@@ -151,51 +161,51 @@ await browser.throttleNetwork('Regular3G')
 
 ### Szybkość renderowania
 Aby debugować niestabilność związaną z szybkością urządzenia, użyj polecenia [throttleCPU](https://webdriver.io/docs/api/browser/throttleCPU).
-Spowoduje to wolniejsze renderowanie stron, co w rzeczywistości może być spowodowane wieloma czynnikami, np. uruchamianiem wielu procesów w CI, które mogą spowalniać testy.
+Spowoduje to wolniejsze renderowanie stron, co może mieć wiele przyczyn, na przykład uruchamianie wielu procesów w CI, które mogą spowalniać testy.
 ```js
 await browser.throttleCPU(4)
 ```
 
 ### Szybkość wykonywania testów
 
-Jeśli wydaje się, że Twoje testy nie są tym dotknięte, możliwe, że WebdriverIO jest szybszy niż aktualizacja frameworka frontendowego / przeglądarki. Dzieje się tak w przypadku używania synchronicznych asercji, ponieważ WebdriverIO nie ma już możliwości ponowienia tych asercji. Kilka przykładów kodu, który może z tego powodu zawieść:
+Jeśli wydaje się, że nie ma to wpływu na Twoje testy, możliwe, że WebdriverIO jest szybszy niż aktualizacja frameworka frontendowego / przeglądarki. Dzieje się tak przy korzystaniu z synchronicznych asercji, ponieważ WebdriverIO nie ma już możliwości ponowienia tych asercji. Kilka przykładów kodu, który może z tego powodu zawodzić:
 ```js
-expect(elementList.length).toEqual(7) // list might not be populated at the time of the assertion
-expect(await elem.getText()).toEqual('this button was clicked 3 times') // text might not be updated yet at the time of assertion resulting in an error ("this button was clicked 2 times" does not match the expected "this button was clicked 3 times")
-expect(await elem.isDisplayed()).toBe(true) // might not be displayed yet
+expect(elementList.length).toEqual(7) // lista może nie być jeszcze wypełniona w momencie asercji
+expect(await elem.getText()).toEqual('this button was clicked 3 times') // tekst może nie być jeszcze zaktualizowany w momencie asercji, co skutkuje błędem ("this button was clicked 2 times" nie pasuje do oczekiwanego "this button was clicked 3 times")
+expect(await elem.isDisplayed()).toBe(true) // element może nie być jeszcze wyświetlony
 ```
-Aby rozwiązać ten problem, należy zamiast tego używać asynchronicznych asercji. Powyższe przykłady wyglądałyby tak:
+Aby rozwiązać ten problem, należy zamiast tego używać asynchronicznych asercji. Powyższe przykłady wyglądałyby następująco:
 ```js
 await expect(elementList).toBeElementsArrayOfSize(7)
 await expect(elem).toHaveText('this button was clicked 3 times')
 await expect(elem).toBeDisplayed()
 ```
-Korzystając z tych asercji, WebdriverIO automatycznie poczeka, aż warunek zostanie spełniony. W przypadku asercji tekstu oznacza to, że element musi istnieć, a tekst musi być równy oczekiwanej wartości.
-Więcej na ten temat mówimy w naszym [Przewodniku po najlepszych praktykach](https://webdriver.io/docs/bestpractices#use-the-built-in-assertions).
+Korzystając z tych asercji, WebdriverIO automatycznie poczeka, aż warunek zostanie spełniony. W przypadku sprawdzania tekstu oznacza to, że element musi istnieć, a tekst musi być równy oczekiwanej wartości.
+Więcej na ten temat piszemy w naszym [Przewodniku po najlepszych praktykach](https://webdriver.io/docs/bestpractices#use-the-built-in-assertions).
 
 ## Profilowanie wydajności
 
-WebdriverIO pozwala przechwytywać profile wydajności testów w celu identyfikacji wąskich gardeł w wykonywaniu testów lub wycieków pamięci. Wykorzystuje to natywne możliwości profilowania Node.js.
+WebdriverIO pozwala przechwytywać profile wydajności testów w celu zidentyfikowania wąskich gardeł w ich wykonywaniu lub wycieków pamięci. Wykorzystuje to natywne możliwości profilowania Node.js.
 
 ### Profilowanie CPU
 
-Aby przechwycić profil CPU, możesz użyć flagi CLI `--cpu-prof` lub ustawić `cpuProf: true` w swojej konfiguracji.
+Aby przechwycić profil CPU, możesz użyć flagi CLI `--cpu-prof` lub ustawić `cpuProf: true` w konfiguracji.
 
 ```bash
 npx wdio run wdio.conf.js --cpu-prof
 ```
 
-Spowoduje to wygenerowanie pliku `.cpuprofile` w katalogu `./profiles` (domyślnie) dla każdego procesu workera. Możesz załadować ten plik w **Chrome DevTools > Performance > Load Profile**, aby przeanalizować wykonanie.
+Spowoduje to wygenerowanie pliku `.cpuprofile` w katalogu `./profiles` (domyślnie) dla każdego procesu roboczego. Możesz wczytać ten plik w **Chrome DevTools > Performance > Load Profile**, aby przeanalizować wykonanie.
 
 ### Profilowanie sterty
 
-Aby przechwycić profil sterty, użyj flagi CLI `--heap-prof` lub ustaw `heapProf: true` w swojej konfiguracji.
+Aby przechwycić profil sterty, użyj flagi CLI `--heap-prof` lub ustaw `heapProf: true` w konfiguracji.
 
 ```bash
 npx wdio run wdio.conf.js --heap-prof
 ```
 
-Generuje to plik `.heapprofile` w katalogu `./profiles` (wykorzystuje próbkujący profiler sterty). Możesz załadować go w **Chrome DevTools > Memory > Load**, aby przeanalizować użycie pamięci.
+Generuje to plik `.heapprofile` w katalogu `./profiles` (wykorzystuje próbkujący profiler sterty). Możesz wczytać go w **Chrome DevTools > Memory > Load**, aby przeanalizować użycie pamięci.
 
 ### Metryki czasowe
 

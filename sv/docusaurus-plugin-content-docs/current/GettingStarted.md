@@ -4,7 +4,7 @@ title: Kom igång
 description: Skapa ett WebdriverIO-projekt med npm init wdio@latest, kör ditt första test och hitta nästa guide för din plattform.
 ---
 
-Konfigurera WebdriverIO i ett befintligt eller nytt projekt med ett enda kommando och kör sedan ditt första test. Konfigurationsguiden frågar vad du vill testa (webb, mobil, desktop eller VS Code-tillägg), vilket ramverk och vilka rapportörer du vill använda, och installerar allt åt dig.
+Konfigurera WebdriverIO i ett befintligt eller nytt projekt med ett enda kommando och kör sedan ditt första test. Konfigurationsguiden frågar vad du vill testa (webb, mobil, desktop eller VS Code-tillägg) och vilket ramverk och vilka rapportörer du vill använda, och installerar sedan allt åt dig.
 
 :::info
 Detta är dokumentationen för WebdriverIO __v10__. Använder du fortfarande v9? Använd [v9-dokumentationen](https://v9.webdriver.io) eller följ [migreringsguiden för v10](/docs/v10-migration).
@@ -42,6 +42,18 @@ npm init wdio@latest ./path/to/new/project
 </TabItem>
 <TabItem value="yarn">
 
+:::note
+
+Med Yarn 2 eller senare stöds inte Plug'n'Play. Innan du kör guiden, lägg till `nodeLinker: node-modules` i projektets `.yarnrc.yml`-fil:
+
+```sh
+echo 'nodeLinker: node-modules' >> .yarnrc.yml
+```
+
+Yarn 1 stöds inte.
+
+:::
+
 ```sh
 yarn create wdio .
 ```
@@ -64,6 +76,8 @@ eller om du vill skapa ett nytt projekt:
 ```sh
 pnpm create wdio@latest ./path/to/new/project
 ```
+
+Med pnpm 11 eller senare sparar guiden `strictDepBuilds: false` i projektets `pnpm-workspace.yaml`-fil: pnpm hoppar då över byggskripten för de installerade paketen i stället för att misslyckas på dem. WebdriverIO behöver inte dessa skript. Om endast en överordnad mapp har en `pnpm-workspace.yaml`-fil ändrar guiden ingen fil och talar i stället om var du ska lägga till inställningen.
 
 </TabItem>
 <TabItem value="bun">
@@ -105,6 +119,8 @@ npm init wdio@latest . -- --yes
 </TabItem>
 <TabItem value="yarn">
 
+Med Yarn 2 eller senare, lägg först till `nodeLinker: node-modules` i projektets `.yarnrc.yml`-fil: Plug'n'Play stöds inte.
+
 ```sh
 yarn create wdio . --yes
 ```
@@ -128,13 +144,13 @@ bun create wdio@latest . --yes
 
 ### Besvara guiden med flaggor
 
-Varje fråga i guiden har en kommandoradsflagga. En flagga besvarar sin fråga och guiden ställer bara de återstående frågorna. Tillsammans med `--yes` använder guiden standardvärdena för resten och frågar aldrig något, vilket är vad en kodagent eller ett CI-jobb behöver:
+Varje fråga i guiden har en kommandoradsflagga. En flagga besvarar sin fråga och guiden frågar bara om resten. Tillsammans med `--yes` använder guiden standardvärdena för resten och ställer aldrig några frågor, vilket är vad en kodagent eller ett CI-jobb behöver:
 
 ```sh
 # Cucumber i JavaScript, med spec- och JUnit-rapportörerna
 npm init wdio@latest . -- --yes --framework cucumber --no-typescript --reporters spec,junit
 
-# Firefox och Edge istället för Chrome
+# Firefox och Edge i stället för Chrome
 npm init wdio@latest . -- --yes --browsers firefox,edge
 
 # En Android-app med Appium
@@ -154,7 +170,7 @@ De vanligaste flaggorna:
 | Flagga | Värden |
 | --- | --- |
 | `--runner` | `e2e` (standard), `component`, `desktop`, `vscode`, `roku` |
-| `--framework` | `mocha` (standard), `jasmine`, `cucumber`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
+| `--framework` | `mocha` (standard), `jasmine`, `cucumber`, `vitest`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
 | `--typescript` / `--no-typescript` | TypeScript är standard när projektet har en `tsconfig.json` |
 | `--browsers` | Kommaseparerad lista med `chrome` (standard), `firefox`, `safari`, `edge` |
 | `--mobile-environment` | `android`, `ios` |
@@ -165,9 +181,9 @@ De vanligaste flaggorna:
 | `--agent-support` / `--no-agent-support` | Skriv `AGENTS.md`-avsnittet och `wdio-session`-färdigheten (på som standard) |
 | `--npm-install` / `--no-npm-install` | Installera beroendena (på som standard) |
 
-`npm init wdio@latest -- --help` listar alla flaggor, de värden de accepterar och den fråga de besvarar. Booleska flaggor tar prefixet `--no-`. Samma flaggor fungerar med `npx wdio config`.
+`npm init wdio@latest -- --help` listar varje flagga, vilka värden den accepterar och vilken fråga den besvarar. Booleska flaggor tar prefixet `--no-`. Samma flaggor fungerar med `npx wdio config`.
 
-Guiden kontrollerar varje flagga mot din konfiguration. Ett okänt värde, en flagga för en fråga som den inte skulle ställa, eller ett värde som den inte skulle erbjuda för din konfiguration stoppar den med avslutningskod 2 innan den skriver någon fil:
+Guiden kontrollerar varje flagga mot din konfiguration. Ett okänt värde, en flagga för en fråga som guiden inte skulle ställa, eller ett värde som den inte skulle erbjuda för din konfiguration stoppar den med avslutningskod 2 innan den skriver någon fil:
 
 ```
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
@@ -185,9 +201,17 @@ npx wdio --version # skriver ut t.ex. `8.13.10`
 npx wdio config
 ```
 
+pnpm 11 stoppar installationen med `ERR_PNPM_IGNORED_BUILDS` för installationsskripten för `edgedriver` och `geckodriver`. Dessa skript laddar bara ner drivrutinerna i förväg, och WebdriverIO laddar ner en saknad drivrutin när en session startar. För att hoppa över dem, lägg till dem i `allowBuilds` i din `pnpm-workspace.yaml`. Sätt i stället en post till `true` för att behålla förhandsnedladdningen:
+
+```yaml
+allowBuilds:
+  edgedriver: false
+  geckodriver: false
+```
+
 ## Kör test
 
-Du kan starta din testsvit genom att använda kommandot `run` och peka på den WebdriverIO-konfiguration som du just skapade:
+Du kan starta din testsvit genom att använda kommandot `run` och peka på WebdriverIO-konfigurationen som du just skapade:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -199,7 +223,7 @@ Om du vill köra specifika testfiler kan du lägga till parametern `--spec`:
 npx wdio run ./wdio.conf.js --spec example.e2e.js
 ```
 
-eller definiera sviter i din konfigurationsfil och köra bara de testfiler som definieras i en svit:
+eller definiera sviter i din konfigurationsfil och köra endast de testfiler som definierats i en svit:
 
 ```sh
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
@@ -207,7 +231,7 @@ npx wdio run ./wdio.conf.js --suite exampleSuiteName
 
 ## Kör i ett skript
 
-Om du vill använda WebdriverIO som automatiseringsmotor i [fristående läge](/docs/setuptypes#standalone-mode) i ett Node.JS-skript kan du också installera WebdriverIO direkt och använda det som ett paket, t.ex. för att ta en skärmdump av en webbplats:
+Om du vill använda WebdriverIO som automatiseringsmotor i [Standalone Mode](/docs/setuptypes#standalone-mode) i ett Node.JS-skript kan du också installera WebdriverIO direkt och använda det som ett paket, t.ex. för att ta en skärmdump av en webbplats:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd5991339d4591/getting-started/run-in-script.js#L2-L19
@@ -217,16 +241,16 @@ __Obs:__ alla WebdriverIO-kommandon är asynkrona och måste hanteras korrekt me
 
 ## Spela in tester
 
-WebdriverIO tillhandahåller verktyg som hjälper dig att komma igång genom att spela in dina teståtgärder på skärmen och generera WebdriverIO-testskript automatiskt. Se [Spela in tester med Chrome DevTools Recorder](/docs/record) för mer information.
+WebdriverIO tillhandahåller verktyg som hjälper dig att komma igång genom att spela in dina teståtgärder på skärmen och automatiskt generera WebdriverIO-testskript. Se [Spela in tester med Chrome DevTools Recorder](/docs/record) för mer information.
 
 ## Systemkrav
 
 Du behöver ha [Node.js](http://nodejs.org) installerat.
 
-- Installera minst v22.19.0 eller högre, eftersom detta är den äldsta LTS-versionen som stöds
+- Installera minst v22.23.4, v24.22.1 eller v26.12.1 (eller en senare version inom dessa linjer). Dessa är de första versionerna med det [uppdaterade CA-lagret](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) efter att eMudhras mellanliggande CA komprometterades
 - Endast versioner som är eller kommer att bli en LTS-version stöds officiellt
 
-Om Node inte är installerat på ditt system för närvarande föreslår vi att du använder ett verktyg som [NVM](https://github.com/creationix/nvm) eller [Volta](https://volta.sh/) för att hantera flera aktiva Node.js-versioner. NVM är ett populärt val, medan Volta också är ett bra alternativ.
+Om Node inte är installerat på ditt system föreslår vi att du använder ett verktyg som [NVM](https://github.com/creationix/nvm) eller [Volta](https://volta.sh/) för att hantera flera aktiva Node.js-versioner. NVM är ett populärt val, men Volta är också ett bra alternativ.
 
 ## Se introduktionen
 

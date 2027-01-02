@@ -1,14 +1,14 @@
 ---
 id: lit
 title: Lit
-description: "Konfigurera WebdriverIO:s webbläsarkörare för Lit-webbkomponenter och skriv tester som söker efter element inuti nästlade shadow roots."
+description: "Konfigurera WebdriverIO:s webbläsarlöpare för Lit-webbkomponenter och skriv tester som söker efter element i nästlade shadow roots."
 ---
 
-Lit är ett enkelt bibliotek för att bygga snabba, lätta webbkomponenter. Att testa Lit-webbkomponenter med WebdriverIO är väldigt enkelt tack vare WebdriverIO:s [shadow DOM-selektorer](/docs/selectors#deep-selectors) – du kan söka efter nästlade element i shadow roots med bara ett enda kommando.
+Lit är ett enkelt bibliotek för att bygga snabba, lättviktiga webbkomponenter. Att testa Lit-webbkomponenter med WebdriverIO är mycket enkelt tack vare WebdriverIO:s [shadow DOM-selektorer](/docs/selectors#deep-selectors). Med dem kan du söka efter element som är nästlade i shadow roots med ett enda kommando.
 
 ## Setup
 
-För att konfigurera WebdriverIO i ditt Lit-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. För Lit behöver du ingen förinställning (preset) eftersom Lit-webbkomponenter inte behöver köras genom en kompilator; de är rena förbättringar av webbkomponenter.
+För att konfigurera WebdriverIO i ditt Lit-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. För Lit behöver du ingen preset eftersom Lit-webbkomponenter inte behöver köras genom en kompilator, de är rena förbättringar av webbkomponenter.
 
 När allt är konfigurerat kan du starta testerna genom att köra:
 
@@ -16,7 +16,7 @@ När allt är konfigurerat kan du starta testerna genom att köra:
 npx wdio run ./wdio.conf.js
 ```
 
-## Skriva tester
+## Writing Tests
 
 Anta att du har följande Lit-komponent:
 
@@ -67,4 +67,4 @@ describe('Lit Component testing', () => {
 })
 ```
 
-Du hittar ett fullständigt exempel på en WebdriverIO-testsvit för komponenttestning av Lit i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/lit-typescript-vite).
+Du hittar ett fullständigt exempel på en testsvit för komponenttestning av Lit med WebdriverIO i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/lit-typescript-vite).

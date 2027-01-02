@@ -1,34 +1,35 @@
 ---
 id: browserstack
 title: Тестування доступності BrowserStack
+description: "Додайте автоматизовані перевірки доступності до тестів WebdriverIO, що виконуються в BrowserStack Automate, і переглядайте виявлені проблеми у звітах BrowserStack."
 ---
 
-# BrowserStack Accessibility Testing
+# Тестування доступності BrowserStack
 
-Ви можете легко інтегрувати тести доступності у ваші тестові набори WebdriverIO за допомогою [функції автоматизованих тестів BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Ви можете легко інтегрувати тести доступності у свої набори тестів WebdriverIO за допомогою [функції автоматизованих тестів BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
 ## Переваги автоматизованих тестів у BrowserStack Accessibility Testing
 
-Щоб використовувати автоматизовані тести в BrowserStack Accessibility Testing, ваші тести повинні виконуватися на BrowserStack Automate.
+Щоб використовувати автоматизовані тести в BrowserStack Accessibility Testing, ваші тести мають виконуватися в BrowserStack Automate.
 
-Ось переваги автоматизованих тестів:
+Нижче наведено переваги автоматизованих тестів:
 
-* Безперешкодно інтегрується у ваш вже існуючий набір автоматизованих тестів.
-* Не потрібні зміни коду в тестових випадках.
-* Не потребує додаткового обслуговування для тестування доступності.
-* Розуміння історичних тенденцій та отримання інформації про тестові випадки.
+* Безперешкодно інтегруються у ваш наявний набір автоматизованих тестів.
+* Не потребують жодних змін у коді тест-кейсів.
+* Не вимагають жодного додаткового обслуговування для тестування доступності.
+* Дозволяють відстежувати історичні тенденції та отримувати аналітику щодо тест-кейсів.
 
 ## Початок роботи з BrowserStack Accessibility Testing
 
-Виконайте ці кроки, щоб інтегрувати ваші тестові набори WebdriverIO з тестуванням доступності BrowserStack:
+Виконайте ці кроки, щоб інтегрувати ваші набори тестів WebdriverIO з тестуванням доступності BrowserStack:
 
-1. Встановіть npm пакет `@wdio/browserstack-service`.
+1. Встановіть npm-пакет `@wdio/browserstack-service`.
 
 ```bash npm2yarn
 npm install --save-dev @wdio/browserstack-service
 ```
 
-2. Оновіть конфігураційний файл `wdio.conf.js`.
+2. Оновіть файл конфігурації `wdio.conf.js`.
 
 ```javascript
 exports.config = {
@@ -44,7 +45,7 @@ exports.config = {
     services: [
       ['browserstack', {
         accessibility: true,
-        // Optional configuration options
+        // Необов'язкові параметри конфігурації
         accessibilityOptions: {
           'wcagVersion': 'wcag21a',
           'includeIssueType': {
@@ -60,4 +61,4 @@ exports.config = {
   };
 ```
 
-Ви можете переглянути детальні інструкції [тут](https://www.browserstack.com/docs/accessibility/automated-tests/get-started/webdriverio?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Детальні інструкції можна переглянути [тут](https://www.browserstack.com/docs/accessibility/automated-tests/get-started/webdriverio?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).

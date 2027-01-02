@@ -1,30 +1,31 @@
 ---
 id: vscode-extensions
 title: Тестування розширень VS Code
+description: "Тестуйте розширення VS Code наскрізно в десктопній IDE або як веб-розширення за допомогою WebdriverIO та сервісу VS Code."
 ---
 
-WebdriverIO дозволяє вам безперешкодно тестувати ваші розширення [VS Code](https://code.visualstudio.com/) від початку до кінця в настільному IDE VS Code або як веб-розширення. Вам лише потрібно надати шлях до вашого розширення, а фреймворк зробить все інше. З [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) все забезпечується та навіть більше:
+WebdriverIO дозволяє безперешкодно тестувати ваші розширення для [VS Code](https://code.visualstudio.com/) наскрізно в десктопній IDE VS Code або як веб-розширення. Вам потрібно лише вказати шлях до вашого розширення, а фреймворк зробить усе інше. Завдяки [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) про все подбано, і навіть більше:
 
-- 🏗️ Встановлення VSCode (стабільної, інсайдерської або вказаної версії)
-- ⬇️ Завантаження Chromedriver, відповідного для вказаної версії VSCode
-- 🚀 Надає доступ до API VSCode з ваших тестів
+- 🏗️ Встановлення VSCode (стабільної версії, версії insiders або вказаної версії)
+- ⬇️ Завантаження Chromedriver, що відповідає заданій версії VSCode
+- 🚀 Надає вам доступ до VSCode API з ваших тестів
 - 🖥️ Запуск VSCode з користувацькими налаштуваннями (включаючи підтримку VSCode на Ubuntu, MacOS та Windows)
-- 🌐 Або розгортає VSCode з сервера для доступу з будь-якого браузера для тестування веб-розширень
-- 📔 Створення об'єктів сторінок з локаторами, що відповідають вашій версії VSCode
+- 🌐 Або запуск VSCode із сервера, щоб до нього можна було отримати доступ з будь-якого браузера для тестування веб-розширень
+- 📔 Ініціалізація об'єктів сторінок (page objects) з локаторами, що відповідають вашій версії VSCode
 
 ## Початок роботи
 
-Щоб створити новий проект WebdriverIO, виконайте:
+Щоб створити новий проєкт WebdriverIO, виконайте:
 
 ```sh
 npm create wdio@latest ./
 ```
 
-Майстер встановлення проведе вас через процес. Переконайтеся, що ви обрали _"VS Code Extension Testing"_, коли вас запитують, який тип тестування ви хотіли б зробити, після цього просто залиште значення за замовчуванням або змініть їх відповідно до ваших переваг.
+Майстер встановлення проведе вас через увесь процес. Обов'язково виберіть _"VS Code Extension Testing"_, коли вас запитають, який тип тестування ви хочете виконувати, а потім просто залиште значення за замовчуванням або змініть їх відповідно до своїх уподобань.
 
 ## Приклад конфігурації
 
-Щоб використовувати цей сервіс, вам потрібно додати `vscode` до списку сервісів, за бажанням з об'єктом конфігурації. Це змусить WebdriverIO завантажити вказані бінарні файли VSCode та відповідну версію Chromedriver:
+Щоб використовувати сервіс, вам потрібно додати `vscode` до списку сервісів, за бажанням разом з об'єктом конфігурації. Це змусить WebdriverIO завантажити вказані бінарні файли VSCode та відповідну версію Chromedriver:
 
 ```js
 // wdio.conf.ts
@@ -33,7 +34,7 @@ export const config = {
     // ...
     capabilities: [{
         browserName: 'vscode',
-        browserVersion: '1.71.0', // "insiders" або "stable" для останньої версії VSCode
+        browserVersion: '1.71.0', // "insiders" or "stable" for latest VSCode version
         'wdio:vscodeOptions': {
             extensionPath: __dirname,
             userSettings: {
@@ -43,15 +44,15 @@ export const config = {
     }],
     services: ['vscode'],
     /**
-     * за бажанням ви можете визначити шлях, за яким WebdriverIO зберігає всі
-     * бінарні файли VSCode та Chromedriver, наприклад:
+     * optionally you can define the path WebdriverIO stores all
+     * VSCode and Chromedriver binaries, e.g.:
      * services: [['vscode', { cachePath: __dirname }]]
      */
     // ...
 };
 ```
 
-Якщо ви визначаєте `wdio:vscodeOptions` з будь-яким іншим `browserName`, окрім `vscode`, наприклад, `chrome`, сервіс буде обслуговувати розширення як веб-розширення. Якщо ви тестуєте на Chrome, додатковий сервіс драйвера не потрібен, наприклад:
+Якщо ви визначите `wdio:vscodeOptions` з будь-яким іншим значенням `browserName`, окрім `vscode`, наприклад `chrome`, сервіс запустить розширення як веб-розширення. Якщо ви тестуєте в Chrome, додатковий сервіс драйвера не потрібен, наприклад:
 
 ```js
 // wdio.conf.ts
@@ -69,11 +70,11 @@ export const config = {
 };
 ```
 
-_Примітка:_ при тестуванні веб-розширень ви можете вибирати тільки між `stable` або `insiders` як `browserVersion`.
+_Примітка:_ під час тестування веб-розширень як `browserVersion` можна вибрати лише `stable` або `insiders`.
 
 ### Налаштування TypeScript
 
-У вашому `tsconfig.json` переконайтеся, що додали `wdio-vscode-service` до списку типів:
+У вашому `tsconfig.json` обов'язково додайте `wdio-vscode-service` до списку типів:
 
 ```json
 {
@@ -93,7 +94,7 @@ _Примітка:_ при тестуванні веб-розширень ви �
 
 ## Використання
 
-Ви можете використовувати метод `getWorkbench` для доступу до об'єктів сторінок для локаторів, що відповідають вашій бажаній версії VSCode:
+Потім ви можете використовувати метод `getWorkbench` для доступу до об'єктів сторінок з локаторами, що відповідають бажаній версії VSCode:
 
 ```ts
 describe('WDIO VSCode Service', () => {
@@ -105,11 +106,11 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-Звідти ви можете отримати доступ до всіх об'єктів сторінок, використовуючи відповідні методи об'єктів сторінок. Дізнайтеся більше про всі доступні об'єкти сторінок та їх методи в [документації об'єктів сторінок](https://webdriverio-community.github.io/wdio-vscode-service/).
+Звідти ви можете отримати доступ до всіх об'єктів сторінок, використовуючи відповідні методи об'єктів сторінок. Дізнайтеся більше про всі доступні об'єкти сторінок та їхні методи в [документації з об'єктів сторінок](https://webdriverio-community.github.io/wdio-vscode-service/).
 
-### Доступ до API VSCode
+### Доступ до VSCode API
 
-Якщо ви хочете виконати певну автоматизацію за допомогою [API VSCode](https://code.visualstudio.com/api/references/vscode-api), ви можете зробити це, запустивши віддалені команди через спеціальну команду `executeWorkbench`. Ця команда дозволяє віддалено виконувати код з вашого тесту всередині середовища VSCode та надає доступ до API VSCode. Ви можете передавати довільні параметри у функцію, які потім будуть передані у функцію. Об'єкт `vscode` завжди буде переданий як перший аргумент, за яким слідують параметри зовнішньої функції. Зауважте, що ви не можете отримати доступ до змінних поза областю функції, оскільки зворотний виклик виконується віддалено. Ось приклад:
+Якщо ви бажаєте виконати певну автоматизацію через [VSCode API](https://code.visualstudio.com/api/references/vscode-api), ви можете зробити це, запускаючи віддалені команди за допомогою спеціальної команди `executeWorkbench`. Ця команда дозволяє віддалено виконувати код з вашого тесту всередині середовища VSCode і надає доступ до VSCode API. Ви можете передавати довільні параметри у функцію, які потім будуть передані у функцію. Об'єкт `vscode` завжди передається як перший аргумент, за яким ідуть параметри зовнішньої функції. Зверніть увагу, що ви не можете отримати доступ до змінних поза областю видимості функції, оскільки колбек виконується віддалено. Ось приклад:
 
 ```ts
 const workbench = await browser.getWorkbench()
@@ -118,14 +119,14 @@ await browser.executeWorkbench((vscode, param1, param2) => {
 }, 'API', 'call')
 
 const notifs = await workbench.getNotifications()
-console.log(await notifs[0].getMessage()) // виводить: "I am an API call!"
+console.log(await notifs[0].getMessage()) // outputs: "I am an API call!"
 ```
 
-Для повної документації об'єктів сторінок перегляньте [документацію](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Ви можете знайти різні приклади використання в [наборі тестів цього проекту](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
+Повну документацію з об'єктів сторінок дивіться в [документації](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Різноманітні приклади використання ви можете знайти в [наборі тестів цього проєкту](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
 ## Додаткова інформація
 
-Ви можете дізнатися більше про те, як налаштувати [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) і як створювати власні об'єкти сторінок у [документації сервісу](/docs/wdio-vscode-service). Ви також можете переглянути наступну доповідь [Christian Bromann](https://twitter.com/bromann) про [_Тестування складних розширень VSCode з силою веб-стандартів_](https://www.youtube.com/watch?v=PhGNTioBUiU):
+Ви можете дізнатися більше про те, як налаштувати [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) та як створювати власні об'єкти сторінок, у [документації сервісу](/docs/wdio-vscode-service). Ви також можете переглянути доповідь [Крістіана Бромана](https://twitter.com/bromann) на тему [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU):
 
 <LiteYouTubeEmbed
     id="PhGNTioBUiU"

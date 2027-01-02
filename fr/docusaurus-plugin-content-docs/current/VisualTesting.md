@@ -1,7 +1,7 @@
 ---
 id: visual-testing
 title: Tests visuels
-description: "Comparez des captures d'écran d'écrans, d'éléments ou de pages complètes avec des références (baselines) grâce au @wdio/visual-service, y compris l'installation et l'utilisation."
+description: "Comparez des captures d'écran d'écrans, d'éléments ou de pages complètes avec des références grâce au @wdio/visual-service, avec son installation et son utilisation."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -9,64 +9,64 @@ import TabItem from '@theme/TabItem';
 
 ## Que peut-il faire ?
 
-WebdriverIO fournit des comparaisons d'images sur des écrans, des éléments ou une page complète pour
+WebdriverIO permet de comparer des images d'écrans, d'éléments ou de pages complètes pour
 
--   🖥️ Navigateurs de bureau (Chrome / Firefox / Safari / Microsoft Edge)
--   📱 Navigateurs mobiles / tablettes (Chrome sur émulateurs Android / Safari sur simulateurs iOS / simulateurs / appareils réels) via Appium
--   📱 Applications natives (émulateurs Android / simulateurs iOS / appareils réels) via Appium (🌟 **NOUVEAU** 🌟)
--   📳 Applications hybrides via Appium
+-   🖥️ Les navigateurs de bureau (Chrome / Firefox / Safari / Microsoft Edge)
+-   📱 Les navigateurs mobiles / tablettes (Chrome sur les émulateurs Android / Safari sur les simulateurs iOS / Simulateurs / appareils réels) via Appium
+-   📱 Les applications natives (émulateurs Android / simulateurs iOS / appareils réels) via Appium (🌟 **NOUVEAU** 🌟)
+-   📳 Les applications hybrides via Appium
 
 grâce au [`@wdio/visual-service`](https://www.npmjs.com/package/@wdio/visual-service), un service WebdriverIO léger.
 
 Cela vous permet de :
 
--   enregistrer ou comparer des captures d'**écrans/éléments/pages complètes** par rapport à une référence (baseline)
--   **créer automatiquement une référence** lorsqu'aucune référence n'existe
--   **masquer des régions personnalisées** et même **exclure automatiquement** une barre d'état et/ou des barres d'outils (mobile uniquement) lors d'une comparaison
+-   enregistrer ou comparer des captures d'**écrans/éléments/pages complètes** avec une référence
+-   **créer automatiquement une référence** lorsqu'il n'en existe pas
+-   **masquer des zones personnalisées** et même **exclure automatiquement** une barre d'état et/ou des barres d'outils (mobile uniquement) lors d'une comparaison
 -   augmenter les dimensions des captures d'écran d'éléments
--   **masquer le texte** lors de la comparaison de sites web pour :
+-   **masquer le texte** lors de la comparaison de sites web afin de :
     -   **améliorer la stabilité** et éviter l'instabilité liée au rendu des polices
     -   se concentrer uniquement sur la **mise en page** d'un site web
 -   utiliser **différentes méthodes de comparaison** et un ensemble de **matchers supplémentaires** pour des tests plus lisibles
 -   vérifier comment votre site web **prend en charge la navigation avec la touche Tab de votre clavier)**, voir aussi [Naviguer dans un site web avec la touche Tab](#tabbing-through-a-website)
 -   et bien plus encore, consultez les options du [service](./visual-testing/service-options) et des [méthodes](./visual-testing/method-options)
 
-Le service est un module léger permettant de récupérer les données et captures d'écran nécessaires pour tous les navigateurs/appareils. La puissance de comparaison provient de [Pixelmatch](https://github.com/mapbox/pixelmatch), une bibliothèque de comparaison d'images perceptuelle rapide et précise. Depuis la v11, elle mesure les différences de couleur dans l'espace colorimétrique OKLab avec la distance HyAB (pixelmatch 8), ce qui est plus proche de la façon dont les humains perçoivent les couleurs. Les images sont traitées avec [fast-png](https://github.com/image-js/fast-png), un codec PNG sans aucune dépendance native.
+Le service est un module léger qui récupère les données et captures d'écran nécessaires pour tous les navigateurs/appareils. La puissance de comparaison provient de [Pixelmatch](https://github.com/mapbox/pixelmatch), une bibliothèque de comparaison d'images perceptuelle rapide et précise. Depuis la v11, elle mesure les différences de couleur dans l'espace colorimétrique OKLab avec la distance HyAB (pixelmatch 8), ce qui est plus proche de la façon dont les humains perçoivent les couleurs. Les images sont traitées avec [fast-png](https://github.com/image-js/fast-png), un codec PNG sans aucune dépendance native.
 
 :::info REMARQUE pour les applications natives/hybrides
 Les méthodes `saveScreen`, `saveElement`, `checkScreen`, `checkElement` et les matchers `toMatchScreenSnapshot` et `toMatchElementSnapshot` peuvent être utilisés pour les applications/contextes natifs.
 
-Veuillez utiliser la propriété `isHybridApp:true` dans les paramètres de votre service lorsque vous souhaitez l'utiliser pour des applications hybrides.
+Veuillez utiliser la propriété `isHybridApp:true` dans les paramètres de votre service si vous souhaitez l'utiliser pour des applications hybrides.
 :::
 
 :::caution Mise à niveau depuis la v10 ?
 
-`@wdio/visual-service` **v11** prend uniquement en charge **WebdriverIO v10** (et Node.js 22.19 ou ultérieur). Avec WebdriverIO v9, restez sur `@wdio/visual-service@10`.
+`@wdio/visual-service` **v11** prend en charge uniquement **WebdriverIO v10** (et Node.js 22.23.4+, 24.22.1+ ou 26.12.1+). Avec WebdriverIO v9, restez sur `@wdio/visual-service@10`.
 
 La v11 compare les couleurs avec pixelmatch 8 (espace colorimétrique OKLab, distance HyAB) au lieu de YIQ. L'échelle de seuil et les préréglages `ignore*` n'ont pas changé, mais **les pourcentages de différence peuvent légèrement varier** par rapport à la v10 pour les mêmes images. Votre code de test n'a pas besoin d'être modifié. Si une vérification dépend d'un pourcentage de différence exact ou d'une tolérance serrée, vérifiez-la à nouveau après la mise à niveau.
 
-Certaines corrections de la v11 peuvent également modifier une référence une seule fois :
+Certaines corrections de la v11 peuvent également modifier une référence une fois :
 
--   **Captures d'écran iOS de grands éléments :** pour un élément qui n'est pas entièrement dans le viewport, l'image avait la taille de l'élément entier, mais la partie en dehors du viewport était noire ([appium/appium#22939](https://github.com/appium/appium/issues/22939)). L'image ne contient désormais que la partie visible de l'élément, comme sur Android.
+-   **Captures d'écran iOS de grands éléments :** pour un élément qui n'est pas entièrement dans la zone d'affichage, l'image avait la taille de l'élément entier, mais la partie hors de la zone d'affichage était noire ([appium/appium#22939](https://github.com/appium/appium/issues/22939)). L'image ne contient désormais que la partie visible de l'élément, comme sur Android.
 -   **Captures d'écran d'éléments avec `biDiOrigin: 'viewport'` :** dans une session WebDriver BiDi, la capture d'écran découpe désormais l'élément lui-même, y compris lorsque la page est défilée.
--   **Retour du défilement :** les vérifications d'éléments (avec `autoElementScroll`) et les vérifications de pages complètes font désormais défiler la page jusqu'à sa position initiale. Une vérification du viewport exécutée juste après peut donner une image différente.
+-   **Retour du défilement :** les vérifications d'éléments (avec `autoElementScroll`) et les vérifications de pages complètes font désormais défiler la page jusqu'à sa position initiale. Une vérification de la zone d'affichage exécutée juste après peut donner une image différente.
 
 Consultez le [guide de migration v11](https://github.com/webdriverio/visual-testing/blob/main/docs/v11-migration.md) pour tous les changements.
 
 :::
 
-:::caution Mise à niveau depuis la v9 (ou antérieure) ?
+:::caution Mise à niveau depuis la v9 (ou inférieure) ?
 
 `@wdio/visual-service` **v10** a remplacé le moteur de comparaison **ResembleJS** par **[Pixelmatch](https://github.com/mapbox/pixelmatch)**. Pixelmatch utilise un modèle de couleur perceptuel (YIQ) au lieu du RGB brut, donc les pourcentages de différence seront différents de ceux de la v9. Cela signifie que :
 
 -   **Votre code de test n'a pas besoin d'être modifié.** Tous les noms de méthodes, noms d'options et matchers sont identiques.
--   **Vos images de référence devront peut-être être mises à jour.** Après la mise à niveau, exécutez votre suite de tests et examinez les éventuelles différences visuelles. Vous pouvez mettre à jour individuellement les références en échec avec `--update-visual-baseline`, ou supprimer l'intégralité de votre dossier de références et laisser `autoSaveBaseline` le recréer de zéro. Consultez la [FAQ](/docs/visual-testing/faq#my-visual-tests-fail-with-a-difference-how-can-i-update-my-baseline) pour plus de détails.
+-   **Vos images de référence devront peut-être être mises à jour.** Après la mise à niveau, exécutez votre suite de tests et examinez les éventuelles différences visuelles. Vous pouvez mettre à jour individuellement les références en échec avec `--update-visual-baseline`, ou supprimer l'ensemble de votre dossier de références et laisser `autoSaveBaseline` les recréer de zéro. Consultez la [FAQ](/docs/visual-testing/faq#my-visual-tests-fail-with-a-difference-how-can-i-update-my-baseline) pour plus de détails.
 
 :::
 
 ## Installation
 
-Le moyen le plus simple est de conserver `@wdio/visual-service` comme dépendance de développement dans votre `package.json`, via :
+La méthode la plus simple consiste à ajouter `@wdio/visual-service` comme dépendance de développement dans votre `package.json`, via :
 
 ```sh
 npm install --save-dev @wdio/visual-service
@@ -89,13 +89,13 @@ import path from "node:path";
 export const config = {
     // ...
     // =====
-    // Setup
+    // Configuration
     // =====
     services: [
         [
             "visual",
             {
-                // Quelques options, voir la documentation pour plus d'informations
+                // Quelques options, consultez la documentation pour en savoir plus
                 baselineFolder: path.join(process.cwd(), "tests", "baseline"),
                 formatImageName: "{tag}-{logName}-{width}x{height}",
                 screenshotPath: path.join(process.cwd(), "tmp"),
@@ -113,7 +113,7 @@ D'autres options du service sont disponibles [ici](/docs/visual-testing/service-
 Une fois configuré dans votre configuration WebdriverIO, vous pouvez ajouter des assertions visuelles à [vos tests](/docs/visual-testing/writing-tests).
 
 ### Capabilities
-Pour utiliser le module de tests visuels, **vous n'avez pas besoin d'ajouter d'options supplémentaires à vos capabilities**. Cependant, dans certains cas, vous pouvez vouloir ajouter des métadonnées supplémentaires à vos tests visuels, comme un `logName`.
+Pour utiliser le module de tests visuels, **vous n'avez besoin d'ajouter aucune option supplémentaire à vos capabilities**. Cependant, dans certains cas, vous voudrez peut-être ajouter des métadonnées supplémentaires à vos tests visuels, comme un `logName`.
 
 Le `logName` vous permet d'attribuer un nom personnalisé à chaque capability, qui peut ensuite être inclus dans les noms de fichiers des images. C'est particulièrement utile pour distinguer les captures d'écran prises sur différents navigateurs, appareils ou configurations.
 
@@ -126,7 +126,7 @@ import path from "node:path";
 export const config = {
     // ...
     // =====
-    // Setup
+    // Configuration
     // =====
     capabilities: [
         {
@@ -146,7 +146,7 @@ export const config = {
         [
             "visual",
             {
-                // Quelques options, voir la documentation pour plus d'informations
+                // Quelques options, consultez la documentation pour en savoir plus
                 baselineFolder: path.join(process.cwd(), "tests", "baseline"),
                 screenshotPath: path.join(process.cwd(), "tmp"),
                 // Le format ci-dessous utilisera le `logName` des capabilities
@@ -166,13 +166,13 @@ export const config = {
 
 2. Nommage personnalisé des images :
 
-    - L'option `formatImageName` intègre le `logName` dans les noms de fichiers des captures d'écran. Par exemple, si le `tag` est homepage et que la résolution est `1920x1080`, le nom de fichier résultant pourrait ressembler à ceci :
+    - L'option `formatImageName` intègre le `logName` dans les noms de fichiers des captures d'écran. Par exemple, si le `tag` est homepage et la résolution est `1920x1080`, le nom de fichier résultant pourrait ressembler à ceci :
 
         `homepage-chrome-mac-15-1920x1080.png`
 
 3. Avantages du nommage personnalisé :
 
-    - Il devient beaucoup plus facile de distinguer les captures d'écran provenant de différents navigateurs ou appareils, en particulier lors de la gestion des références et du débogage des écarts.
+    - Il devient beaucoup plus facile de distinguer les captures d'écran de différents navigateurs ou appareils, notamment lors de la gestion des références et du débogage des écarts.
 
 4. Remarque sur les valeurs par défaut :
 
@@ -236,12 +236,12 @@ const browser = await remote({
     },
 });
 
-// "Démarrer" le service pour ajouter les commandes personnalisées au `browser`
+// « Démarrer » le service pour ajouter les commandes personnalisées au `browser`
 visualService.remoteSetup(browser);
 
 await browser.url("https://webdriver.io/");
 
-// ou utilisez ceci pour UNIQUEMENT enregistrer une capture d'écran
+// ou utilisez ceci UNIQUEMENT pour enregistrer une capture d'écran
 await browser.saveFullPageScreen("examplePaged", {});
 
 // ou utilisez ceci pour valider. Les deux méthodes n'ont pas besoin d'être combinées, voir la FAQ
@@ -252,16 +252,16 @@ await browser.deleteSession();
 
 ### Naviguer dans un site web avec la touche Tab
 
-Vous pouvez vérifier si un site web est accessible à l'aide de la touche <kbd>TAB</kbd> du clavier. Tester cet aspect de l'accessibilité a toujours été une tâche (manuelle) chronophage et assez difficile à réaliser par l'automatisation.
+Vous pouvez vérifier si un site web est accessible à l'aide de la touche <kbd>TAB</kbd> du clavier. Tester cet aspect de l'accessibilité a toujours été une tâche (manuelle) chronophage et assez difficile à automatiser.
 Avec les méthodes `saveTabbablePage` et `checkTabbablePage`, vous pouvez désormais dessiner des lignes et des points sur votre site web pour vérifier l'ordre de tabulation.
 
 Sachez que cela n'est utile que pour les navigateurs de bureau et **PAS\*\*** pour les appareils mobiles. Tous les navigateurs de bureau prennent en charge cette fonctionnalité.
 
 :::note
 
-Ce travail s'inspire de l'article de blog de [Viv Richards](https://github.com/vivrichards600) intitulé ["AUTOMATING PAGE TABABILITY (IS THAT A WORD?) WITH VISUAL TESTING"](https://vivrichards.co.uk/accessibility/automating-page-tab-flows-using-visual-testing-and-javascript).
+Ce travail est inspiré de l'article de blog de [Viv Richards](https://github.com/vivrichards600) intitulé ["AUTOMATING PAGE TABABILITY (IS THAT A WORD?) WITH VISUAL TESTING"](https://vivrichards.co.uk/accessibility/automating-page-tab-flows-using-visual-testing-and-javascript).
 
-La manière dont les éléments tabulables sont sélectionnés est basée sur le module [tabbable](https://github.com/davidtheclark/tabbable). En cas de problème concernant la tabulation, veuillez consulter le [README.md](https://github.com/davidtheclark/tabbable/blob/master/README.md) et en particulier la section [More ](https://github.com/davidtheclark/tabbable/blob/master/README.md#more-details)Details.
+La manière dont les éléments accessibles par tabulation sont sélectionnés est basée sur le module [tabbable](https://github.com/davidtheclark/tabbable). En cas de problème concernant la tabulation, veuillez consulter le [README.md](https://github.com/davidtheclark/tabbable/blob/master/README.md) et en particulier la section [More ](https://github.com/davidtheclark/tabbable/blob/master/README.md#more-details)Details.
 
 :::
 
@@ -271,12 +271,12 @@ Les deux méthodes créent un élément `canvas` sur votre site web et dessinent
 
 :::important
 
-**Utilisez `saveTabbablePage` uniquement lorsque vous avez besoin de créer une capture d'écran et que vous NE voulez PAS la comparer **avec une image de **référence**.\*\*\*\*
+**Utilisez `saveTabbablePage` uniquement lorsque vous devez créer une capture d'écran et que vous NE voulez PAS la comparer **avec une image de **référence**.\*\*\*\*
 
 :::
 
-Lorsque vous voulez comparer le parcours de tabulation avec une référence, vous pouvez utiliser la méthode `checkTabbablePage`. Vous **N'AVEZ PAS** besoin d'utiliser les deux méthodes ensemble. Si une image de référence a déjà été créée, ce qui peut se faire automatiquement en fournissant `autoSaveBaseline: true` lors de l'instanciation du service,
-`checkTabbablePage` créera d'abord l'image _réelle_ puis la comparera à la référence.
+Lorsque vous souhaitez comparer le parcours de tabulation avec une référence, vous pouvez utiliser la méthode `checkTabbablePage`. Vous **N'AVEZ PAS** besoin d'utiliser les deux méthodes ensemble. Si une image de référence a déjà été créée, ce qui peut se faire automatiquement en fournissant `autoSaveBaseline: true` lors de l'instanciation du service,
+`checkTabbablePage` créera d'abord l'image _actuelle_ puis la comparera à la référence.
 
 ##### Options
 
@@ -288,12 +288,12 @@ Voici un exemple du fonctionnement de la tabulation sur notre [site web cobaye](
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### Mettre à jour automatiquement les instantanés visuels en échec
+### Mettre à jour automatiquement les captures visuelles en échec
 
 Mettez à jour les images de référence via la ligne de commande en ajoutant l'argument `--update-visual-baseline`. Cela va
 
--   copier automatiquement la capture d'écran réelle et la placer dans le dossier de référence
--   en cas de différences, laisser le test réussir car la référence a été mise à jour
+-   copier automatiquement la capture d'écran actuelle et la placer dans le dossier de référence
+-   en cas de différences, laisser le test réussir puisque la référence a été mise à jour
 
 **Utilisation :**
 
@@ -301,7 +301,7 @@ Mettez à jour les images de référence via la ligne de commande en ajoutant l'
 npm run test.local.desktop  --update-visual-baseline
 ```
 
-En exécutant les logs en mode info/debug, vous verrez les logs suivants ajoutés
+Lors de l'exécution en mode de logs info/debug, vous verrez les logs suivants ajoutés
 
 ```logs
 [0-0] ..............
@@ -315,7 +315,7 @@ En exécutant les logs en mode info/debug, vous verrez les logs suivants ajouté
 
 ## Prise en charge de TypeScript
 
-Ce module inclut la prise en charge de TypeScript, ce qui vous permet de bénéficier de l'autocomplétion, de la sécurité des types et d'une meilleure expérience de développement lors de l'utilisation du service de tests visuels.
+Ce module inclut la prise en charge de TypeScript, ce qui vous permet de bénéficier de l'auto-complétion, de la sécurité des types et d'une meilleure expérience de développement lors de l'utilisation du service de tests visuels.
 
 ### Étape 1 : Ajouter les définitions de types
 Pour que TypeScript reconnaisse les types du module, ajoutez l'entrée suivante au champ types de votre tsconfig.json :
@@ -340,7 +340,7 @@ import type { VisualServiceOptions } from '@wdio/visual-service';
 export const config = {
     // ...
     // =====
-    // Setup
+    // Configuration
     // =====
     services: [
         [
@@ -359,25 +359,25 @@ export const config = {
 
 ## Configuration système requise
 
-### Version 10 et ultérieures (actuelle)
+### Version 10 et supérieures (actuelle)
 
-Pour la version 10 et ultérieures, ce module n'a aucune dépendance système supplémentaire au-delà des [exigences générales du projet](/docs/gettingstarted#system-requirements). Il utilise [Pixelmatch](https://github.com/mapbox/pixelmatch) pour la comparaison d'images perceptuelle et [fast-png](https://github.com/image-js/fast-png) pour l'encodage/décodage des images. Les deux sont entièrement en JavaScript, sans aucune dépendance native.
+Pour la version 10 et supérieures, ce module n'a aucune dépendance système supplémentaire au-delà des [exigences générales du projet](/docs/gettingstarted#system-requirements). Il utilise [Pixelmatch](https://github.com/mapbox/pixelmatch) pour la comparaison d'images perceptuelle et [fast-png](https://github.com/image-js/fast-png) pour l'encodage/décodage des images. Les deux sont écrits entièrement en JavaScript, sans aucune dépendance native.
 
-La version 11 nécessite WebdriverIO v10 et Node.js 22.19 ou ultérieur. La version 10 fonctionne avec WebdriverIO v9 (9.29.1 ou ultérieur) et v10.
+La version 11 nécessite WebdriverIO v10 et Node.js 22.23.4+, 24.22.1+ ou 26.12.1+. La version 10 fonctionne avec WebdriverIO v9 (9.29.1 ou ultérieure) et v10.
 
 ### Versions 5 à 9 (anciennes)
 
-Les versions 5 à 9 utilisaient [Jimp](https://github.com/jimp-dev/jimp), une bibliothèque de traitement d'images pour Node entièrement écrite en JavaScript, sans aucune dépendance native. Aucune dépendance système supplémentaire n'était requise.
+Les versions 5 à 9 utilisaient [Jimp](https://github.com/jimp-dev/jimp), une bibliothèque de traitement d'images pour Node écrite entièrement en JavaScript, sans aucune dépendance native. Aucune dépendance système supplémentaire n'était requise.
 
-### Version 4 et antérieures
+### Version 4 et inférieures
 
-Pour la version 4 et antérieures, ce module repose sur [Canvas](https://github.com/Automattic/node-canvas), une implémentation de canvas pour Node.js. Canvas dépend de [Cairo](https://cairographics.org/).
+Pour la version 4 et inférieures, ce module s'appuie sur [Canvas](https://github.com/Automattic/node-canvas), une implémentation de canvas pour Node.js. Canvas dépend de [Cairo](https://cairographics.org/).
 
 #### Détails d'installation
 
-Par défaut, les binaires pour macOS, Linux et Windows seront téléchargés lors du `npm install` de votre projet. Si vous ne disposez pas d'un système d'exploitation ou d'une architecture de processeur pris en charge, le module sera compilé sur votre système. Cela nécessite plusieurs dépendances, notamment Cairo et Pango.
+Par défaut, les binaires pour macOS, Linux et Windows sont téléchargés lors du `npm install` de votre projet. Si vous n'avez pas un système d'exploitation ou une architecture de processeur pris en charge, le module sera compilé sur votre système. Cela nécessite plusieurs dépendances, notamment Cairo et Pango.
 
-Pour des informations détaillées sur l'installation, consultez le [wiki node-canvas](https://github.com/Automattic/node-canvas/wiki/_pages). Vous trouverez ci-dessous des instructions d'installation en une ligne pour les systèmes d'exploitation courants. Notez que `libgif/giflib`, `librsvg` et `libjpeg` sont facultatifs et ne sont nécessaires que pour la prise en charge des formats GIF, SVG et JPEG, respectivement. Cairo v1.10.0 ou ultérieur est requis.
+Pour des informations d'installation détaillées, consultez le [wiki de node-canvas](https://github.com/Automattic/node-canvas/wiki/_pages). Vous trouverez ci-dessous des instructions d'installation en une ligne pour les systèmes d'exploitation courants. Notez que `libgif/giflib`, `librsvg` et `libjpeg` sont facultatifs et ne sont nécessaires que pour la prise en charge respective des formats GIF, SVG et JPEG. Cairo v1.10.0 ou ultérieure est requis.
 
 <Tabs
 defaultValue="osx"
@@ -393,14 +393,14 @@ values={[
 
 > <TabItem value="osx">
 
-     En utilisant [Homebrew](https://brew.sh/) :
+     Avec [Homebrew](https://brew.sh/) :
 
      ```sh
      brew install pkg-config cairo pango libpng jpeg giflib librsvg pixman
      ```
 
-    **Mac OS X v10.11+ :** Si vous avez récemment mis à jour vers Mac OS X v10.11+ et rencontrez des problèmes lors de la compilation, exécutez la commande suivante : `xcode-select --install`. Pour en savoir plus sur ce problème, consultez [Stack Overflow](http://stackoverflow.com/a/32929012/148072).
-    Si vous avez installé Xcode 10.0 ou une version ultérieure, vous avez besoin de NPM 6.4.1 ou ultérieur pour compiler à partir des sources.
+    **Mac OS X v10.11+ :** Si vous avez récemment effectué la mise à jour vers Mac OS X v10.11+ et que vous rencontrez des problèmes lors de la compilation, exécutez la commande suivante : `xcode-select --install`. Pour en savoir plus sur ce problème, consultez [Stack Overflow](http://stackoverflow.com/a/32929012/148072).
+    Si Xcode 10.0 ou une version ultérieure est installé, vous avez besoin de NPM 6.4.1 ou d'une version ultérieure pour compiler à partir des sources.
 
 </TabItem>
 <TabItem value="ubuntu">

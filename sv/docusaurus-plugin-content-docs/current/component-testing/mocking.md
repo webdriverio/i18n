@@ -1,14 +1,14 @@
 ---
 id: mocking
-title: Mocking
-description: "Mocka funktioner, moduler och nätverksanrop i komponenttester med browser runner med hjälp av fn, spyOn och mock från @wdio/browser-runner."
+title: Mockning
+description: "Mocka funktioner, moduler och nätverksförfrågningar i komponenttester med browser runner med hjälp av fn, spyOn och mock från @wdio/browser-runner."
 ---
 
-När du skriver tester är det bara en tidsfråga innan du behöver skapa en "falsk" version av en intern — eller extern — tjänst. Detta brukar kallas mocking. WebdriverIO tillhandahåller hjälpfunktioner för att underlätta detta. Du kan använda `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` för att komma åt dem. Se mer information om de tillgängliga mocking-verktygen i [API-dokumentationen](/docs/api/modules#wdiobrowser-runner).
+När du skriver tester är det bara en tidsfråga innan du behöver skapa en "falsk" version av en intern – eller extern – tjänst. Detta kallas vanligtvis för mockning. WebdriverIO tillhandahåller hjälpfunktioner för att hjälpa dig. Du kan använda `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` för att komma åt dem. Se mer information om de tillgängliga mockningsverktygen i [API-dokumentationen](/docs/api/modules#wdiobrowser-runner).
 
 ## Funktioner
 
-För att kunna validera huruvida vissa funktionshanterare anropas som en del av dina komponenttester exporterar modulen `@wdio/browser-runner` mocking-primitiver som du kan använda för att testa om dessa funktioner har anropats. Du kan importera dessa metoder via:
+För att validera om vissa funktionshanterare anropas som en del av dina komponenttester exporterar modulen `@wdio/browser-runner` mockningsprimitiver som du kan använda för att testa om dessa funktioner har anropats. Du kan importera dessa metoder via:
 
 ```js
 import { fn, spyOn } from '@wdio/browser-runner'
@@ -25,7 +25,7 @@ Genom att importera `fn` kan du skapa en spionfunktion (mock) för att spåra de
 }>
 <TabItem value="mocks">
 
-Det fullständiga exemplet finns i repot [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx).
+Det fullständiga exemplet finns i repositoryt [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx).
 
 ```ts
 import React from 'react'
@@ -96,15 +96,15 @@ describe('Lit Component testing', () => {
 </TabItem>
 </Tabs>
 
-WebdriverIO återexporterar här bara [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy), som är en lättviktig Jest-kompatibel spionimplementation som kan användas med WebdriverIOs [`expect`](/docs/api/expect-webdriverio)-matchers. Du hittar mer dokumentation om dessa mock-funktioner på [Vitest-projektets sida](https://vitest.dev/api/mock.html).
+WebdriverIO återexporterar här bara [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy), som är en lättviktig Jest-kompatibel spionimplementation som kan användas med WebdriverIOs [`expect`](/docs/api/expect-webdriverio)-matchers. Du hittar mer dokumentation om dessa mockfunktioner på [Vitest-projektets sida](https://vitest.dev/api/mock.html).
 
 Du kan naturligtvis också installera och importera vilket annat spionramverk som helst, t.ex. [SinonJS](https://sinonjs.org/), så länge det stöder webbläsarmiljön.
 
 ## Moduler
 
-Mocka lokala moduler eller observera tredjepartsbibliotek som anropas i annan kod, vilket gör att du kan testa argument, utdata eller till och med omdeklarera deras implementation.
+Mocka lokala moduler eller observera tredjepartsbibliotek som anropas i annan kod, vilket gör att du kan testa argument, utdata eller till och med omdefiniera deras implementation.
 
-Det finns två sätt att mocka funktioner: antingen genom att skapa en mock-funktion att använda i testkoden, eller genom att skriva en manuell mock för att åsidosätta ett modulberoende.
+Det finns två sätt att mocka funktioner: antingen genom att skapa en mockfunktion att använda i testkoden, eller genom att skriva en manuell mock för att åsidosätta ett modulberoende.
 
 ### Mocka filimporter
 
@@ -116,7 +116,7 @@ export function handleClick () {
 }
 ```
 
-I vår komponent används klickhanteraren enligt följande:
+I vår komponent används klickhanteraren på följande sätt:
 
 ```ts title=LitComponent.js
 import { handleClick } from './utils.js'
@@ -129,7 +129,7 @@ export class SimpleButton extends LitElement {
 }
 ```
 
-För att mocka `handleClick` från `utils.js` kan vi använda metoden `mock` i vårt test enligt följande:
+För att mocka `handleClick` från `utils.js` kan vi använda metoden `mock` i vårt test på följande sätt:
 
 ```js title=LitComponent.test.js
 import { expect, $ } from '@wdio/globals'
@@ -171,7 +171,7 @@ class Users {
 export default Users
 ```
 
-För att kunna testa denna metod utan att faktiskt anropa API:et (och därmed skapa långsamma och sköra tester) kan vi använda funktionen `mock(...)` för att automatiskt mocka axios-modulen.
+För att testa denna metod utan att faktiskt anropa API:et (och därmed skapa långsamma och sköra tester) kan vi använda funktionen `mock(...)` för att automatiskt mocka axios-modulen.
 
 När vi har mockat modulen kan vi tillhandahålla ett [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue) för `.get` som returnerar den data vi vill att vårt test ska verifiera mot. I praktiken säger vi att vi vill att `axios.get('/users.json')` ska returnera ett falskt svar.
 
@@ -205,7 +205,7 @@ describe('User API', () => {
 })
 ```
 
-## Partiella mocks
+## Partiella mockar
 
 Delar av en modul kan mockas medan resten av modulen behåller sin faktiska implementation:
 
@@ -244,11 +244,11 @@ describe('partial mock', () => {
 })
 ```
 
-## Manuella mocks
+## Manuella mockar
 
-Manuella mocks definieras genom att skriva en modul i en underkatalog `__mocks__/` (se även alternativet `automockDir`). Om modulen du mockar är en Node-modul (t.ex. `lodash`) ska mocken placeras i katalogen `__mocks__` och kommer då att mockas automatiskt. Det finns inget behov av att explicit anropa `mock('module_name')`.
+Manuella mockar definieras genom att skriva en modul i en underkatalog `__mocks__/` (se även alternativet `automockDir`). Om modulen du mockar är en Node-modul (t.ex. `lodash`) ska mocken placeras i katalogen `__mocks__` och kommer då att mockas automatiskt. Det finns inget behov av att explicit anropa `mock('module_name')`.
 
-Scopade moduler (även kända som scopade paket) kan mockas genom att skapa en fil i en katalogstruktur som matchar namnet på den scopade modulen. För att till exempel mocka en scopad modul som heter `@scope/project-name` skapar du en fil i `__mocks__/@scope/project-name.js` och skapar katalogen `@scope/` i enlighet med detta.
+Scopade moduler (även kallade scopade paket) kan mockas genom att skapa en fil i en katalogstruktur som matchar namnet på den scopade modulen. För att till exempel mocka en scopad modul som heter `@scope/project-name`, skapa en fil i `__mocks__/@scope/project-name.js` och skapa katalogen `@scope/` i enlighet med detta.
 
 ```
 .
@@ -262,7 +262,7 @@ Scopade moduler (även kända som scopade paket) kan mockas genom att skapa en f
 └── views
 ```
 
-När det finns en manuell mock för en given modul kommer WebdriverIO att använda den modulen när `mock('moduleName')` anropas explicit. När automock är satt till true kommer dock den manuella mock-implementationen att användas istället för den automatiskt skapade mocken, även om `mock('moduleName')` inte anropas. För att välja bort detta beteende behöver du explicit anropa `unmock('moduleName')` i tester som ska använda modulens faktiska implementation, t.ex.:
+När en manuell mock finns för en given modul kommer WebdriverIO att använda den modulen när `mock('moduleName')` anropas explicit. När automock är satt till true kommer dock den manuella mock-implementationen att användas istället för den automatiskt skapade mocken, även om `mock('moduleName')` inte anropas. För att välja bort detta beteende behöver du explicit anropa `unmock('moduleName')` i tester som ska använda den faktiska modulimplementationen, t.ex.:
 
 ```js
 import { unmock } from '@wdio/browser-runner'
@@ -272,7 +272,7 @@ unmock('lodash')
 
 ## Hoisting
 
-För att mocking ska fungera i webbläsaren skriver WebdriverIO om testfilerna och lyfter (hoistar) mock-anropen ovanför allt annat (se även [detta blogginlägg](https://www.coolcomputerclub.com/posts/jest-hoist-await/) om hoisting-problemet i Jest). Detta begränsar hur du kan skicka in variabler till mock-resolvern, t.ex.:
+För att mockning ska fungera i webbläsaren skriver WebdriverIO om testfilerna och lyfter (hoistar) mock-anropen ovanför allt annat (se även [detta blogginlägg](https://www.coolcomputerclub.com/posts/jest-hoist-await/) om hoisting-problemet i Jest). Detta begränsar hur du kan skicka in variabler till mock-resolvern, t.ex.:
 
 ```js title=component.test.js
 import dep from 'dependency'
@@ -287,7 +287,7 @@ mock('./some/module.ts', () => ({
 }))
 ```
 
-För att lösa detta måste du definiera alla använda variabler inuti resolvern, t.ex.:
+För att åtgärda detta måste du definiera alla använda variabler inuti resolvern, t.ex.:
 
 ```js title=component.test.js
 /**
@@ -304,10 +304,10 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## Anrop
+## Förfrågningar
 
-Om du vill mocka webbläsaranrop, t.ex. API-anrop, gå till avsnittet [Request Mock and Spies](/docs/mocksandspies).
+Om du letar efter hur man mockar webbläsarförfrågningar, t.ex. API-anrop, gå till avsnittet [Request Mock and Spies](/docs/mocksandspies).
 
-I komponenttester bör du använda ett absolut URL-mönster med fast protokoll och värdnamn för `browser.mock()`, till exempel `https://api.webdriver.io/api/*`. Ett mönster utan värd, som `*/api/*`, fångar upp varje anrop från sidan, inklusive browser runnerns egen Vite- och drivrutinstrafik.
+I komponenttester bör du använda ett absolut URL-mönster med fast protokoll och värdnamn för `browser.mock()`, till exempel `https://api.webdriver.io/api/*`. Ett mönster utan värd, som `*/api/*`, fångar upp varje förfrågan från sidan, inklusive browser runnerns egen Vite- och drivrutinstrafik.
 
-Använd ett enda `*`, som även matchar snedstreck. Flera jokertecken i följd före fast text, som `**/api/**` eller `**/data.json`, kan orsaka överdriven regex-backtracking på orelaterade URL:er och få ett test att frysa. Se [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548), [issue #15739](https://github.com/webdriverio/webdriverio/issues/15739) och [varningen om URL-jokertecken](/docs/mocksandspies#creating-a-mock).
+En enskild `*` matchar även snedstreck. I ett strängmönster är `**` detsamma som `*`; i ett `URLPattern`-objekt ska du använda en enskild `*`. Se [skapa en mock](/docs/mocksandspies#creating-a-mock).

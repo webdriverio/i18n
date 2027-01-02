@@ -1,19 +1,20 @@
 ---
 id: retry
 title: 重试不稳定的测试
+description: "在 Mocha、Jasmine 或 Cucumber 中重试不稳定的测试，重新运行整个 spec 文件，以及多次运行特定测试以检测不稳定性。"
 ---
 
-您可以使用 WebdriverIO 测试运行器重新运行某些由于如不稳定的网络或竞态条件等原因而变得不稳定的测试。（然而，不建议仅仅因为测试变得不稳定就简单地增加重试次数！）
+你可以使用 WebdriverIO 测试运行器重新运行某些由于网络不稳定或竞态条件等原因而变得不稳定的测试。（但是，如果测试变得不稳定，不建议简单地增加重试次数！）
 
-## 在 Mocha 中重试测试套件
+## 在 Mocha 中重新运行测试套件
 
-从 Mocha 的版本 3 开始，您可以重新运行整个测试套件（所有在 `describe` 块内的内容）。如果您使用 Mocha，您应该优先使用这种重试机制而不是 WebdriverIO 的实现，后者只允许您重新运行某些测试块（所有在 `it` 块内的内容）。为了使用 `this.retries()` 方法，套件块 `describe` 必须使用未绑定的函数 `function(){}` 而不是箭头函数 `() => {}`，如 [Mocha 文档](https://mochajs.org/#arrow-functions) 中所述。使用 Mocha 时，您还可以在 `wdio.conf.js` 中使用 `mochaOpts.retries` 为所有规范设置重试次数。
+从 Mocha 第 3 版开始，你可以重新运行整个测试套件（`describe` 块内的所有内容）。如果你使用 Mocha，应该优先使用这种重试机制，而不是 WebdriverIO 的实现，后者只允许你重新运行某些测试块（`it` 块内的所有内容）。为了使用 `this.retries()` 方法，套件块 `describe` 必须使用未绑定的函数 `function(){}` 而不是箭头函数 `() => {}`，如 [Mocha 文档](https://mochajs.org/#arrow-functions)中所述。使用 Mocha 时，你还可以在 `wdio.conf.js` 中通过 `mochaOpts.retries` 为所有 spec 设置重试次数。
 
-以下是一个例子：
+以下是一个示例：
 
 ```js
 describe('retries', function () {
-    // Retry all tests in this suite up to 4 times
+    // 此套件中的所有测试最多重试 4 次
     this.retries(4)
 
     beforeEach(async () => {
@@ -21,7 +22,7 @@ describe('retries', function () {
     })
 
     it('should succeed on the 3rd try', async function () {
-        // Specify this test to only retry up to 2 times
+        // 指定此测试最多只重试 2 次
         this.retries(2)
         console.log('run')
         await expect($('.foo')).toBeDisplayed()
@@ -29,9 +30,9 @@ describe('retries', function () {
 })
 ```
 
-## 在 Jasmine 或 Mocha 中重试单个测试
+## 在 Jasmine 或 Mocha 中重新运行单个测试
 
-要重新运行某个特定的测试块，您可以在测试块函数之后添加重试次数作为最后一个参数：
+要重新运行某个测试块，只需在测试块函数之后将重试次数作为最后一个参数传入：
 
 <Tabs
   defaultValue="mocha"
@@ -45,21 +46,21 @@ describe('retries', function () {
 ```js
 describe('my flaky app', () => {
     /**
-     * spec that runs max 4 times (1 actual run + 3 reruns)
+     * 最多运行 4 次的 spec（1 次实际运行 + 3 次重试）
      */
     it('should rerun a test at least 3 times', async function () {
-        console.log(this.wdioRetries) // returns number of retries
+        console.log(this.wdioRetries) // 返回重试次数
         // ...
     }, 3)
 })
 ```
 
-钩子函数也可以同样工作：
+同样适用于钩子：
 
 ```js
 describe('my flaky app', () => {
     /**
-     * hook that runs max 2 times (1 actual run + 1 rerun)
+     * 最多运行 2 次的钩子（1 次实际运行 + 1 次重试）
      */
     beforeEach(async () => {
         // ...
@@ -75,21 +76,21 @@ describe('my flaky app', () => {
 ```js
 describe('my flaky app', () => {
     /**
-     * spec that runs max 4 times (1 actual run + 3 reruns)
+     * 最多运行 4 次的 spec（1 次实际运行 + 3 次重试）
      */
     it('should rerun a test at least 3 times', async function () {
-        console.log(this.wdioRetries) // returns number of retries
+        console.log(this.wdioRetries) // 返回重试次数
         // ...
     }, jasmine.DEFAULT_TIMEOUT_INTERVAL, 3)
 })
 ```
 
-钩子函数也可以同样工作：
+同样适用于钩子：
 
 ```js
 describe('my flaky app', () => {
     /**
-     * hook that runs max 2 times (1 actual run + 1 rerun)
+     * 最多运行 2 次的钩子（1 次实际运行 + 1 次重试）
      */
     beforeEach(async () => {
         // ...
@@ -99,27 +100,29 @@ describe('my flaky app', () => {
 })
 ```
 
-如果您使用的是 Jasmine，第二个参数保留给超时时间。要应用重试参数，您需要将超时设置为其默认值 `jasmine.DEFAULT_TIMEOUT_INTERVAL`，然后应用您的重试次数。
+如果你使用 Jasmine，第二个参数是为超时保留的。要应用重试参数，你需要将超时设置为其默认值 `jasmine.DEFAULT_TIMEOUT_INTERVAL`，然后再传入重试次数。
 
 </TabItem>
 </Tabs>
 
-这种重试机制只允许重试单个钩子或测试块。如果您的测试配有一个用于设置应用程序的钩子，该钩子不会被重新运行。[Mocha 提供](https://mochajs.org/#retry-tests)原生的测试重试功能，可以提供这种行为，而 Jasmine 则不提供。您可以在 `afterTest` 钩子中访问已执行的重试次数。
+此重试机制只允许重试单个钩子或测试块。如果你的测试附带了用于设置应用程序的钩子，则该钩子不会被运行。[Mocha 提供了](https://mochajs.org/#retry-tests)具有此行为的原生测试重试，而 Jasmine 则没有。你可以在 `afterTest` 钩子中访问已执行的重试次数。
 
-## 在 Cucumber 中重试
+在 Mocha 中，一个测试或钩子的所有尝试共享同一个超时：Mocha 只启动一次计时器，当所有尝试的总耗时超过超时时间时，测试就会失败。因此，此机制会重试失败的测试或钩子（例如断言或命令失败），但不会重试达到超时的测试或钩子，因为后续的尝试也无法及时完成。使用 WebdriverIO 重试的测试或钩子的超时错误会指明超时的那次尝试，例如 `(WDIO attempt 2/3)`。对于可能超时的测试，请使用 [Mocha 的重试](https://mochajs.org/#retry-tests)（`this.retries()`）：Mocha 会以完整的超时时间重新运行每次尝试。
 
-### 在 Cucumber 中重试整个套件
+## 在 Cucumber 中重新运行
 
-对于 cucumber >=6，您可以提供 [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) 配置选项以及可选的 `retryTagFilter` 参数，以便所有或部分失败的场景获得额外的重试机会，直到成功。要使此功能正常工作，您需要将 `scenarioLevelReporter` 设置为 `true`。
+### 在 Cucumber 中重新运行完整套件
 
-### 在 Cucumber 中重试步骤定义
+对于 cucumber >=6，你可以提供 [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) 配置选项以及可选参数 `retryTagFilter`，使全部或部分失败的场景获得额外的重试，直到成功为止。
 
-要为某个特定的步骤定义重试率，只需对其应用重试选项，如：
+### 在 Cucumber 中重新运行步骤定义
+
+要为某些步骤定义设置重试次数，只需为其应用重试选项，例如：
 
 ```js
 export default function () {
     /**
-     * step definition that runs max 3 times (1 actual run + 2 reruns)
+     * 最多运行 3 次的步骤定义（1 次实际运行 + 2 次重试）
      */
     this.Given(/^some step definition$/, { wrapperOptions: { retry: 2 } }, async () => {
         // ...
@@ -128,29 +131,31 @@ export default function () {
 })
 ```
 
-重试只能在步骤定义文件中定义，不能在特性文件中定义。
+重试只能在步骤定义文件中定义，不能在 feature 文件中定义。
 
-## 在每个规范文件的基础上添加重试
+## 按 spec 文件添加重试
 
-以前，只有测试级和套件级的重试可用，这在大多数情况下是可以的。
+以前只有测试级别和套件级别的重试可用，这在大多数情况下都没问题。
 
-但是在涉及状态（如服务器或数据库中）的任何测试中，在第一次测试失败后，状态可能会变得无效。任何后续的重试可能都没有通过的机会，因为它们将从无效的状态开始。
+但在任何涉及状态（例如服务器或数据库中的状态）的测试中，第一次测试失败后状态可能会变得无效。由于后续重试将从无效状态开始，它们可能根本没有机会通过。
 
-对于每个规范文件，都会创建一个新的 `browser` 实例，这使得这个位置成为连接和设置其他状态（服务器、数据库）的理想位置。在这个级别上的重试意味着整个设置过程将被简单地重复，就像为一个新的规范文件一样。
+每个 spec 文件都会创建一个新的 `browser` 实例，这使其成为挂钩和设置任何其他状态（服务器、数据库）的理想位置。在此级别上的重试意味着整个设置过程将简单地重复进行，就像针对一个新的 spec 文件一样。
+
+Vitest 框架会忽略 `specFileRetries`：请使用 `vitestOpts.retry`。
 
 ```js title="wdio.conf.js"
 export const config = {
     // ...
     /**
-     * The number of times to retry the entire specfile when it fails as a whole
+     * 当整个 spec 文件失败时重试该文件的次数
      */
     specFileRetries: 1,
     /**
-     * Delay in seconds between the spec file retry attempts
+     * spec 文件重试尝试之间的延迟（秒）
      */
     specFileRetriesDelay: 0,
     /**
-     * Retried specfiles are inserted at the beginning of the queue and retried immediately
+     * 重试的 spec 文件会被插入到队列的开头并立即重试
      */
     specFileRetriesDeferred: false
 }
@@ -158,13 +163,13 @@ export const config = {
 
 ## 多次运行特定测试
 
-这有助于防止将不稳定的测试引入代码库。通过添加 `--repeat` CLI 选项，它将运行指定的规范或套件 N 次。使用此 CLI 标志时，还必须指定 `--spec` 或 `--suite` 标志。
+这有助于防止将不稳定的测试引入代码库。通过添加 `--repeat` cli 选项，它会将指定的 spec 或套件运行 N 次。使用此 cli 标志时，还必须指定 `--spec` 或 `--suite` 标志。
 
-当向代码库添加新测试时，特别是通过 CI/CD 流程，测试可能会通过并被合并，但稍后变得不稳定。这种不稳定可能来自多种因素，如网络问题、服务器负载、数据库大小等。在 CD/CD 流程中使用 `--repeat` 标志可以帮助在这些不稳定的测试被合并到主代码库之前捕获它们。
+向代码库添加新测试时，尤其是通过 CI/CD 流程添加时，测试可能会通过并被合并，但之后却变得不稳定。这种不稳定性可能来自多种原因，例如网络问题、服务器负载、数据库大小等。在 CD/CD 流程中使用 `--repeat` 标志可以帮助在这些不稳定的测试被合并到主代码库之前发现它们。
 
-一种策略是在 CI/CD 流程中正常运行测试，但如果您引入了新测试，则可以运行另一组测试，在 `--spec` 中指定新规范，同时使用 `--repeat`，使其运行新测试 x 次。如果测试在任何这些时间失败，那么测试将不会被合并，并且需要查看为什么它失败了。
+一种可用的策略是在 CI/CD 流程中照常运行测试，但如果你引入了新测试，则可以再运行一组测试，在 `--spec` 中指定新的 spec 并配合 `--repeat`，从而使新测试运行 x 次。如果测试在其中任何一次失败，则该测试将不会被合并，并且需要排查其失败的原因。
 
 ```sh
-# This will run the example.e2e.js spec 5 times
+# 这将运行 example.e2e.js spec 5 次
 npx wdio run ./wdio.conf.js --spec example.e2e.js --repeat 5
 ```

@@ -1,10 +1,12 @@
 ---
 id: export
 title: Eksportowanie sesji jako testu
-description: Zamień kroki wykonane w wdio session na specyfikację, obiekty stron i niestandardowe polecenia.
+description: Zamień kroki wykonane w wdio session na specyfikację, obiekty stron i niestandardowe komendy.
 ---
 
-`export` tworzy specyfikację z zarejestrowanych kroków. Refy są zastępowane stabilnymi selektorami. W przypadku strony internetowej używany jest pierwszy z poniższych, który pasuje do dokładnie jednego elementu: test id (`data-testid`, `data-test`, `data-qa`), [selektor roli](/docs/selectors#role-selector), taki jak `role/button[name="Add to cart"]`, nazwa dostępna (`aria/Add to cart`), id, tekst przycisku lub linku, nazwa pola formularza, a na końcu ścieżka CSS.
+`export` tworzy specyfikację z nagranych kroków. Refy są zastępowane stabilnymi selektorami. W przypadku strony internetowej używany jest pierwszy z poniższych, który pasuje dokładnie do jednego elementu: identyfikator testowy (`data-testid`, `data-test`, `data-qa`), [selektor roli](/docs/selectors#role-selector), taki jak `role/button[name="Add to cart"]`, nazwa dostępna (`aria/Add to cart`), id, tekst przycisku lub linku, nazwa pola formularza, a na końcu ścieżka CSS.
+
+Selektor roli lub nazwa dostępna są pomijane, gdy nazwa obliczona przez snapshot może różnić się od tej obliczonej przez sterownik, na przykład gdy nazwa znajduje się obok ikony, zawiera twardą spację lub jest rozłożona na kilka elementów blokowych. Dzieje się tak zarówno w WebDriver BiDi, jak i w sesjach klasycznych, a zamiast tego używany jest tekst lub ścieżka CSS. Gdy element nie ma żadnego selektora, na przykład jeden z kilku bezimiennych przycisków wewnątrz shadow roots, akcja nadal jest wykonywana na refie. Krok jest zapisywany jako `ref('e12')` wraz z komentarzem: jest odtwarzany w sesji, ale `export` zatrzymuje się z komunikatem `Step N still contains ref()`, dopóki krok nie zostanie usunięty lub przepisany z użyciem selektora.
 
 ```sh
 npx wdio session export --out test/specs/cart.e2e.ts
@@ -15,19 +17,19 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 ## Obiekty stron
 
-`--page-objects` zapisuje obiekt strony obok specyfikacji. Selektory są grupowane według ścieżki, na której zostały wykonane. Dosłowne `$('…')` w zarejestrowanym kroku staje się getterem. `$$`, ciągi znaków, które przypadkiem zawierają `$('…')`, oraz dynamiczne `$(selector)` pozostają bez zmian.
+`--page-objects` tworzy obiekt strony obok specyfikacji. Selektory są grupowane według ścieżki, na której zostały wykonane. Dosłowne `$('…')` w nagranym kroku staje się getterem. `$$`, ciągi znaków, które przypadkiem zawierają `$('…')`, oraz dynamiczne `$(selector)` pozostają bez zmian.
 
 ```sh
 npx wdio session export --page-objects --out test/specs/cart.e2e.ts
 ```
 
-Polecenie odmawia nadpisania obiektu strony, który już znajduje się w katalogu wyjściowym. Najpierw zmień `--out` lub usuń ten plik. Sam plik specyfikacji jest zapisywany ponownie.
+Komenda odmawia nadpisania obiektu strony, który już istnieje w katalogu wyjściowym. Najpierw zmień `--out` lub usuń ten plik. Sam plik specyfikacji jest zapisywany ponownie.
 
-`import` na początku kroku `exec` jest przenoszony na początek specyfikacji, poza funkcję testową.
+`import` na początku kroku `exec` jest przenoszony na początek specyfikacji, poza funkcję testu.
 
-## Funkcje pomocnicze
+## Helpery
 
-Dodaj plik w `.wdio/helpers/`, gdy krok jest zbyt długi dla `exec`. Każdy plik eksportuje domyślnie funkcję, która otrzymuje przeglądarkę i rejestruje polecenia za pomocą `addCommand`. Importy względne pozostają względne wobec tego pliku. Importy samych nazw pakietów są rozwiązywane z poziomu projektu.
+Dodaj plik w `.wdio/helpers/`, gdy krok jest zbyt długi dla `exec`. Każdy plik eksportuje domyślnie funkcję, która otrzymuje obiekt browser i rejestruje komendy za pomocą `addCommand`. Importy względne pozostają względne wobec tego pliku. Importy samych nazw pakietów są rozwiązywane z poziomu projektu.
 
 ```js title=".wdio/helpers/login.js"
 import { mark } from './util.js'
@@ -39,9 +41,9 @@ export default function login (browser) {
 }
 ```
 
-Funkcje pomocnicze są ładowane przy otwarciu sesji oraz ponownie za pomocą `npx wdio session helpers --reload`. Jeśli `.wdio/helpers` jeszcze nie istnieje, sesja oczekuje na jego pojawienie się. Funkcje pomocnicze stają się niestandardowymi poleceniami w wyeksportowanym teście.
+Helpery są ładowane przy otwarciu sesji oraz ponownie za pomocą `npx wdio session helpers --reload`. Jeśli `.wdio/helpers` jeszcze nie istnieje, sesja obserwuje, czy się pojawi. W wyeksportowanym teście helpery stają się niestandardowymi komendami.
 
 ## Następne kroki
 
 - [Uruchamianie kodu](/docs/session/exec) — kroki, które rejestruje `export`
-- [Polecenia](/docs/session-commands) — flagi `export`, `history` i `helpers`
+- [Komendy](/docs/session-commands) — flagi `export`, `history` i `helpers`

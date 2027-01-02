@@ -4,7 +4,7 @@ title: Plik konfiguracyjny
 description: "Przejrzyj opatrzony komentarzami przykładowy plik wdio.conf.js, który zawiera wszystkie obsługiwane opcje testrunnera, capabilities i hooki wraz z objaśnieniami."
 ---
 
-Plik konfiguracyjny zawiera wszystkie informacje niezbędne do uruchomienia zestawu testów. Jest to moduł NodeJS, który eksportuje JSON.
+Plik konfiguracyjny zawiera wszystkie informacje niezbędne do uruchomienia zestawu testów. Jest to moduł NodeJS, który eksportuje obiekt JSON.
 
 Oto przykładowa konfiguracja ze wszystkimi obsługiwanymi właściwościami i dodatkowymi informacjami:
 
@@ -12,7 +12,7 @@ Oto przykładowa konfiguracja ze wszystkimi obsługiwanymi właściwościami i d
 export const config = {
 
     // ==================================
-    // Gdzie powinien zostać uruchomiony test
+    // Gdzie mają zostać uruchomione testy
     // ==================================
     //
     runner: 'local',
@@ -20,12 +20,12 @@ export const config = {
     // =====================
     // Konfiguracja serwera
     // =====================
-    // Adres hosta działającego serwera Selenium. Ta informacja jest zazwyczaj zbędna, ponieważ
-    // WebdriverIO automatycznie łączy się z localhost. Ponadto, jeśli korzystasz z jednej z
-    // obsługiwanych usług chmurowych, takich jak Sauce Labs, Browserstack, Testing Bot lub TestMu AI (dawniej LambdaTest), również nie
-    // musisz definiować informacji o hoście i porcie (ponieważ WebdriverIO może je ustalić
-    // na podstawie Twojego użytkownika i klucza). Jeśli jednak korzystasz z prywatnego
-    // backendu Selenium, powinieneś zdefiniować tutaj `hostname`, `port` i `path`.
+    // Adres hosta działającego serwera Selenium. Ta informacja jest zwykle zbędna, ponieważ
+    // WebdriverIO automatycznie łączy się z localhost. Również jeśli korzystasz z jednej z
+    // obsługiwanych usług chmurowych, takich jak Sauce Labs, Browserstack, Testing Bot lub TestMu AI (dawniej LambdaTest),
+    // nie musisz definiować informacji o hoście i porcie (ponieważ WebdriverIO potrafi je ustalić
+    // na podstawie Twojego użytkownika i klucza). Jeśli jednak korzystasz z prywatnego backendu
+    // Selenium, powinieneś zdefiniować tutaj `hostname`, `port` i `path`.
     //
     hostname: 'localhost',
     port: 4444,
@@ -36,33 +36,33 @@ export const config = {
     // =================
     // Dostawcy usług
     // =================
-    // WebdriverIO obsługuje Sauce Labs, Browserstack, Testing Bot i TestMu AI (dawniej LambdaTest). (Inni dostawcy chmurowi
-    // również powinni działać.) Te usługi definiują określone wartości `user` i `key` (lub klucz dostępu),
+    // WebdriverIO obsługuje Sauce Labs, Browserstack, Testing Bot i TestMu AI (dawniej LambdaTest). (Inni dostawcy
+    // chmurowi również powinni działać.) Te usługi definiują określone wartości `user` i `key` (lub klucz dostępu),
     // które musisz tutaj podać, aby połączyć się z tymi usługami.
     //
     user: 'webdriverio',
     key:  'xxxxxxxxxxxxxxxx-xxxxxx-xxxxx-xxxxxxxxx',
 
-    // Jeśli uruchamiasz testy w Sauce Labs, możesz określić region, w którym mają być uruchamiane testy,
-    // za pomocą właściwości `region`. Dostępne skróty dla regionów to `us` (domyślny) i `eu`.
-    // Te regiony są używane dla chmury VM Sauce Labs oraz Sauce Labs Real Device Cloud.
+    // Jeśli uruchamiasz testy w Sauce Labs, możesz określić region, w którym mają być uruchamiane,
+    // za pomocą właściwości `region`. Dostępne skróty regionów to `us` (domyślny) i `eu`.
+    // Regiony te są używane w chmurze maszyn wirtualnych Sauce Labs oraz w Sauce Labs Real Device Cloud.
     // Jeśli nie podasz regionu, domyślnie zostanie użyty `us`.
     region: 'us',
     //
-    // Sauce Labs oferuje [rozwiązanie headless](https://saucelabs.com/products/web-testing/sauce-headless-testing),
-    // które pozwala uruchamiać testy Chrome i Firefox w trybie headless.
+    // Sauce Labs oferuje [usługę headless](https://saucelabs.com/products/web-testing/sauce-headless-testing),
+    // która pozwala uruchamiać testy w Chrome i Firefox w trybie headless.
     //
     headless: false,
     //
     // ==================
-    // Określ pliki testowe
+    // Określenie plików testowych
     // ==================
-    // Zdefiniuj, które specyfikacje testów mają zostać uruchomione. Wzorzec jest względny względem katalogu
-    // uruchamianego pliku konfiguracyjnego.
+    // Zdefiniuj, które specyfikacje testów mają zostać uruchomione. Wzorzec jest względny
+    // wobec katalogu uruchamianego pliku konfiguracyjnego.
     //
     // Specyfikacje są definiowane jako tablica plików spec (opcjonalnie z użyciem symboli wieloznacznych,
-    // które zostaną rozwinięte). Test dla każdego pliku spec zostanie uruchomiony w osobnym
-    // procesie roboczym (workerze). Aby grupa plików spec była uruchamiana w tym samym procesie
+    // które zostaną rozwinięte). Testy z każdego pliku spec zostaną uruchomione w osobnym
+    // procesie roboczym. Aby grupa plików spec była uruchamiana w tym samym procesie
     // roboczym, umieść je w tablicy wewnątrz tablicy specs.
     //
     // Ścieżka plików spec zostanie rozwiązana względem katalogu
@@ -86,7 +86,7 @@ export const config = {
     // testowych. W ramach `capabilities` możesz nadpisać, które pliki są uruchamiane, za pomocą
     // `wdio:specs` i `wdio:exclude`, aby przypisać określone specyfikacje do określonej capability.
     //
-    // Po pierwsze, możesz zdefiniować, ile instancji ma być uruchamianych jednocześnie. Załóżmy,
+    // Najpierw możesz zdefiniować, ile instancji ma zostać uruchomionych jednocześnie. Załóżmy,
     // że masz 3 różne capabilities (Chrome, Firefox i Safari) i ustawiłeś
     // `maxInstances` na 1. wdio uruchomi 3 procesy.
     //
@@ -106,7 +106,7 @@ export const config = {
     //
     injectGlobals: true,
     //
-    // Jeśli masz problem z zestawieniem wszystkich ważnych capabilities, sprawdź
+    // Jeśli masz problem z zebraniem wszystkich ważnych capabilities, sprawdź
     // konfigurator platformy Sauce Labs - świetne narzędzie do konfigurowania capabilities:
     // https://docs.saucelabs.com/basics/platform-configurator
     //
@@ -119,23 +119,23 @@ export const config = {
         }
         //
         // Parametr do ignorowania niektórych lub wszystkich domyślnych flag
-        // - jeśli wartość to true: ignoruj wszystkie 'domyślne flagi' DevTools i 'domyślne argumenty' Puppeteer
+        // - jeśli wartość to true: ignoruje wszystkie 'domyślne flagi' DevTools i 'domyślne argumenty' Puppeteer
         // - jeśli wartość to tablica: DevTools filtruje podane domyślne argumenty
         // 'wdio:devtoolsOptions': {
         //    ignoreDefaultArgs: true,
         //    ignoreDefaultArgs: ['--disable-sync', '--disable-extensions'],
         // }
     }, {
-        // maxInstances można nadpisać dla każdej capability. Jeśli więc masz wewnętrzny grid
-        // Selenium z tylko 5 dostępnymi instancjami firefox, możesz upewnić się, że nie więcej niż
-        // 5 instancji zostanie uruchomionych jednocześnie.
+        // maxInstances można nadpisać dla każdej capability. Jeśli więc masz wewnętrzny grid Selenium
+        // z dostępnymi tylko 5 instancjami firefox, możesz upewnić się, że jednocześnie
+        // nie zostanie uruchomionych więcej niż 5 instancji.
         'wdio:maxInstances': 5,
         browserName: 'firefox',
         'wdio:specs': [
             'test/ffOnly/*'
         ],
         'moz:firefoxOptions': {
-          // flaga aktywująca tryb headless Firefoksa (zobacz https://github.com/mozilla/geckodriver/blob/master/README.md#firefox-capabilities, aby uzyskać więcej informacji o moz:firefoxOptions)
+          // flaga aktywująca tryb headless w Firefox (zobacz https://github.com/mozilla/geckodriver/blob/master/README.md#firefox-capabilities, aby uzyskać więcej informacji o moz:firefoxOptions)
           // args: ['-headless']
         },
         // Jeśli podano outputDir, WebdriverIO może przechwytywać logi sesji sterownika
@@ -144,7 +144,7 @@ export const config = {
         excludeDriverLogs: ['bugreport', 'server'],
         //
         // Parametr do ignorowania niektórych lub wszystkich domyślnych argumentów Puppeteer
-        // ignoreDefaultArgs: ['-foreground'], // ustaw wartość na true, aby ignorować wszystkie domyślne argumenty
+        // ignoreDefaultArgs: ['-foreground'], // ustaw wartość na true, aby zignorować wszystkie domyślne argumenty
     }],
     //
     // Dodatkowa lista argumentów node używanych podczas uruchamiania procesów potomnych
@@ -165,35 +165,41 @@ export const config = {
         '@wdio/appium-service': 'info'
     },
     //
-    // Ustaw katalog, w którym będą przechowywane wszystkie logi
+    // Ustaw katalog, w którym mają być przechowywane wszystkie logi
     outputDir: __dirname,
     //
     // Jeśli chcesz uruchamiać testy tylko do momentu, gdy określona liczba testów zakończy się niepowodzeniem, użyj
-    // bail (domyślnie 0 - nie przerywaj, uruchom wszystkie testy).
+    // bail (domyślnie 0 - bez przerywania, uruchom wszystkie testy).
     bail: 0,
     //
-    // Ustaw bazowy URL, aby skrócić wywołania komendy `url()`. Jeśli parametr `url` zaczyna się
+    // Zatrzymaj przebieg testów, gdy trwa on dłużej niż podana liczba milisekund, licząc od startu
+    // pierwszego pliku spec. Uruchomione pliki spec są kończone, a hooki onComplete nadal się wykonują, dzięki czemu
+    // reportery mogą zapisać swoje wyniki, zanim np. timeout zadania CI zabije proces
+    // (domyślnie 0 - bez limitu).
+    globalTimeout: 0,
+    //
+    // Ustaw bazowy URL, aby skrócić wywołania polecenia `url()`. Jeśli parametr `url` zaczyna się
     // od `/`, `baseUrl` jest dodawany na początku, bez części ścieżki z `baseUrl`.
     //
     // Jeśli parametr `url` zaczyna się bez schematu lub `/` (np. `some/path`), `baseUrl`
     // jest dodawany bezpośrednio na początku.
     baseUrl: 'http://localhost:8080',
     //
-    // Domyślny limit czasu dla wszystkich komend waitForXXX.
+    // Domyślny timeout dla wszystkich poleceń waitForXXX.
     waitforTimeout: 1000,
     //
-    // Dodaj pliki do obserwowania (np. kod aplikacji lub page objects) podczas uruchamiania komendy `wdio`
+    // Dodaj pliki do obserwowania (np. kod aplikacji lub page objects) podczas uruchamiania polecenia `wdio`
     // z flagą `--watch`. Obsługiwane są wzorce glob.
     filesToWatch: [
-        // np. uruchom ponownie testy, jeśli zmienię kod mojej aplikacji
+        // np. uruchom ponownie testy, jeśli zmienię kod aplikacji
         // './app/**/*.js'
     ],
     //
     // Framework, z którym chcesz uruchamiać swoje specyfikacje.
-    // Obsługiwane są: 'mocha', 'jasmine' i 'cucumber'
+    // Obsługiwane są: 'mocha', 'jasmine', 'cucumber' i 'vitest'
     // Zobacz także: https://webdriver.io/docs/frameworks.html
     //
-    // Upewnij się, że masz zainstalowany pakiet adaptera wdio dla danego frameworka przed uruchomieniem jakichkolwiek testów.
+    // Przed uruchomieniem testów upewnij się, że masz zainstalowany pakiet adaptera wdio dla danego frameworka.
     framework: 'mocha',
     //
     // Liczba ponownych prób uruchomienia całego pliku spec, gdy zakończy się on niepowodzeniem jako całość
@@ -217,7 +223,7 @@ export const config = {
     ],
     //
     // Opcje przekazywane do Mocha.
-    // Pełna lista dostępna pod adresem: http://mochajs.org
+    // Pełną listę znajdziesz na: http://mochajs.org
     mochaOpts: {
         ui: 'bdd'
     },
@@ -226,11 +232,11 @@ export const config = {
     // Zobacz także: https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-jasmine-framework#jasmineopts-options
     jasmineOpts: {
         //
-        // Domyślny limit czasu Jasmine
+        // Domyślny timeout Jasmine
         defaultTimeoutInterval: 5000,
         //
         // Framework Jasmine pozwala przechwycić każdą asercję, aby zalogować stan aplikacji
-        // lub strony internetowej w zależności od wyniku. Na przykład bardzo przydatne jest wykonywanie zrzutu ekranu za każdym razem,
+        // lub strony w zależności od wyniku. Na przykład bardzo przydatne jest robienie zrzutu ekranu za każdym razem,
         // gdy asercja się nie powiedzie.
         expectationResultHandler: function(passed, assertion) {
             // zrób coś
@@ -244,35 +250,35 @@ export const config = {
     // Jeśli używasz Cucumber, musisz określić, gdzie znajdują się definicje kroków.
     // Zobacz także: https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-cucumber-framework#cucumberopts-options
     cucumberOpts: {
-        require: [],        // <string[]> (plik/katalog) wczytaj pliki przed wykonaniem funkcjonalności
-        backtrace: false,   // <boolean> pokaż pełny ślad stosu dla błędów
+        require: [],        // <string[]> (plik/katalog) wczytaj pliki przed wykonaniem features
+        backtrace: false,   // <boolean> pokaż pełny backtrace dla błędów
         compiler: [],       // <string[]> ("extension:module") wczytaj pliki z podanym ROZSZERZENIEM po wczytaniu MODUŁU (powtarzalne)
-        dryRun: false,      // <boolean> wywołaj formattery bez wykonywania kroków
-        failFast: false,    // <boolean> przerwij uruchomienie przy pierwszym niepowodzeniu
+        dryRun: false,      // <boolean> wywołaj formatery bez wykonywania kroków
+        failFast: false,    // <boolean> przerwij przebieg przy pierwszym niepowodzeniu
         snippets: true,     // <boolean> ukryj fragmenty definicji kroków dla oczekujących kroków
         source: true,       // <boolean> ukryj URI źródeł
-        strict: false,      // <boolean> zakończ niepowodzeniem, jeśli istnieją niezdefiniowane lub oczekujące kroki
-        tags: '',           // <string> (wyrażenie) wykonuj tylko funkcjonalności lub scenariusze z tagami pasującymi do wyrażenia
-        timeout: 20000,     // <number> limit czasu dla definicji kroków
+        strict: true,       // <boolean> zakończ przebieg niepowodzeniem przy oczekującym kroku
+        tags: '',           // <string> (wyrażenie) wykonuj tylko features lub scenariusze z tagami pasującymi do wyrażenia
+        timeout: 60000,     // <number> timeout dla definicji kroków
         ignoreUndefinedDefinitions: false, // <boolean> Włącz tę opcję, aby traktować niezdefiniowane definicje jako ostrzeżenia.
         scenarioLevelReporter: false // Włącz tę opcję, aby webdriver.io zachowywał się tak, jakby testami były scenariusze, a nie kroki.
     },
     // Określ niestandardową ścieżkę tsconfig - WDIO używa `tsx` do kompilowania plików TypeScript
     // Twój TSConfig jest automatycznie wykrywany z bieżącego katalogu roboczego,
-    // ale możesz tutaj określić niestandardową ścieżkę lub ustawić zmienną środowiskową TSX_TSCONFIG_PATH
+    // ale możesz określić tutaj niestandardową ścieżkę lub ustawić zmienną środowiskową TSX_TSCONFIG_PATH
     // Zobacz dokumentację `tsx`: https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path
     //
-    // Uwaga: To ustawienie zostanie nadpisane przez zmienną środowiskową TSX_TSCONFIG_PATH i/lub argument CLI --tsConfigPath, jeśli zostały określone.
-    // To ustawienie zostanie zignorowane, jeśli node nie będzie w stanie sparsować Twojego pliku wdio.conf.ts bez pomocy tsx, np. jeśli masz skonfigurowane
-    // aliasy ścieżek w tsconfig.json i używasz tych aliasów w swoim pliku wdio.config.ts.
-    // Używaj tego tylko wtedy, gdy korzystasz z pliku konfiguracyjnego .js lub Twój plik konfiguracyjny .ts jest poprawnym kodem JavaScript.
+    // Uwaga: To ustawienie zostanie nadpisane przez zmienną środowiskową TSX_TSCONFIG_PATH i/lub argument CLI --tsConfigPath, jeśli zostały podane.
+    // To ustawienie zostanie zignorowane, jeśli node nie będzie w stanie sparsować pliku wdio.conf.ts bez pomocy tsx, np. jeśli masz
+    // skonfigurowane aliasy ścieżek w tsconfig.json i używasz tych aliasów w pliku wdio.config.ts.
+    // Używaj tej opcji tylko wtedy, gdy korzystasz z pliku konfiguracyjnego .js lub gdy Twój plik konfiguracyjny .ts jest poprawnym JavaScriptem.
     tsConfigPath: 'path/to/tsconfig.json',
     //
     // =====
     // Hooki
     // =====
-    // WebdriverIO udostępnia kilka hooków, których możesz użyć do ingerowania w proces testowy, aby go rozszerzyć
-    // i budować wokół niego usługi. Możesz przypisać do nich pojedynczą funkcję lub tablicę
+    // WebdriverIO udostępnia kilka hooków, których możesz użyć, aby ingerować w proces testowy w celu jego rozszerzenia
+    // i budowania wokół niego usług. Możesz przypisać do nich pojedynczą funkcję lub tablicę
     // metod. Jeśli któraś z nich zwróci promise, WebdriverIO poczeka, aż ten promise zostanie
     // rozwiązany, zanim będzie kontynuować.
     //
@@ -284,28 +290,28 @@ export const config = {
     onPrepare: function (config, capabilities) {
     },
     /**
-     * Wykonywany przed uruchomieniem procesu workera i może być użyty do zainicjowania określonej usługi
-     * dla tego workera, a także do asynchronicznej modyfikacji środowiska uruchomieniowego.
-     * @param  {string} cid      identyfikator capability (np. 0-0)
+     * Wykonywany przed uruchomieniem procesu roboczego; może służyć do zainicjowania określonej usługi
+     * dla tego workera, a także do asynchronicznej modyfikacji środowisk uruchomieniowych.
+     * @param  {string} cid      id capability (np. 0-0)
      * @param  {object} caps     obiekt zawierający capabilities dla sesji, która zostanie uruchomiona w workerze
-     * @param  {object} specs    specyfikacje do uruchomienia w procesie workera
+     * @param  {object} specs    specyfikacje do uruchomienia w procesie roboczym
      * @param  {object} args     obiekt, który zostanie scalony z główną konfiguracją po zainicjowaniu workera
-     * @param  {object} execArgv lista argumentów tekstowych przekazanych do procesu workera
+     * @param  {object} execArgv lista argumentów tekstowych przekazywanych do procesu roboczego
      */
     onWorkerStart: function (cid, caps, specs, args, execArgv) {
     },
     /**
-     * Wykonywany po zakończeniu procesu workera.
-     * @param  {string} cid      identyfikator capability (np. 0-0)
+     * Wykonywany po zakończeniu procesu roboczego.
+     * @param  {string} cid      id capability (np. 0-0)
      * @param  {number} exitCode 0 - sukces, 1 - niepowodzenie
-     * @param  {object} specs    specyfikacje do uruchomienia w procesie workera
+     * @param  {object} specs    specyfikacje do uruchomienia w procesie roboczym
      * @param  {number} retries  liczba wykorzystanych ponownych prób
      */
     onWorkerEnd: function (cid, exitCode, specs, retries) {
     },
     /**
      * Wykonywany przed zainicjowaniem sesji webdriver i frameworka testowego. Pozwala
-     * modyfikować konfigurację w zależności od capability lub specyfikacji.
+     * modyfikować konfiguracje w zależności od capability lub specyfikacji.
      * @param {object} config obiekt konfiguracji wdio
      * @param {Array.<Object>} capabilities lista szczegółów capabilities
      * @param {Array.<String>} specs lista ścieżek plików spec, które mają zostać uruchomione
@@ -314,7 +320,7 @@ export const config = {
     },
     /**
      * Wykonywany przed rozpoczęciem wykonywania testów. W tym momencie masz dostęp do wszystkich
-     * zmiennych globalnych, takich jak `browser`. To idealne miejsce do definiowania niestandardowych komend.
+     * zmiennych globalnych, takich jak `browser`. To idealne miejsce do definiowania niestandardowych poleceń.
      * @param {Array.<Object>} capabilities lista szczegółów capabilities
      * @param {Array.<String>} specs        lista ścieżek plików spec, które mają zostać uruchomione
      * @param {object}         browser      instancja utworzonej sesji przeglądarki/urządzenia
@@ -322,53 +328,53 @@ export const config = {
     before: function (capabilities, specs, browser) {
     },
     /**
-     * Wykonywany przed rozpoczęciem zestawu testów (tylko w Mocha/Jasmine).
-     * @param {object} suite szczegóły zestawu testów
+     * Wykonywany przed rozpoczęciem suite (tylko w Mocha/Jasmine).
+     * @param {object} suite szczegóły suite
      */
     beforeSuite: function (suite) {
     },
     /**
-     * Ten hook jest wykonywany _przed_ rozpoczęciem każdego hooka w zestawie testów.
+     * Ten hook jest wykonywany _przed_ rozpoczęciem każdego hooka w ramach suite.
      * (Na przykład jest uruchamiany przed wywołaniem `before`, `beforeEach`, `after`, `afterEach` w Mocha.). W Cucumber `context` to obiekt World.
      *
      */
     beforeHook: function (test, context, hookName) {
     },
     /**
-     * Hook wykonywany _po_ zakończeniu każdego hooka w zestawie testów.
+     * Hook wykonywany _po_ zakończeniu każdego hooka w ramach suite.
      * (Na przykład jest uruchamiany po wywołaniu `before`, `beforeEach`, `after`, `afterEach` w Mocha.). W Cucumber `context` to obiekt World.
      */
     afterHook: function (test, context, { error, result, duration, passed, retries }, hookName) {
     },
     /**
-     * Funkcja wykonywana przed testem (tylko w Mocha/Jasmine)
+     * Funkcja wykonywana przed testem (tylko w Mocha, Jasmine i Vitest)
      * @param {object} test    obiekt testu
      * @param {object} context obiekt zakresu, w którym test został wykonany
      */
     beforeTest: function (test, context) {
     },
     /**
-     * Uruchamiany przed wykonaniem komendy WebdriverIO.
-     * @param {string} commandName nazwa komendy hooka
-     * @param {Array} args argumenty, które otrzymałaby komenda
+     * Uruchamiany przed wykonaniem polecenia WebdriverIO.
+     * @param {string} commandName nazwa polecenia hooka
+     * @param {Array} args argumenty, które otrzymałoby polecenie
      */
     beforeCommand: function (commandName, args) {
     },
     /**
-     * Uruchamiany po wykonaniu komendy WebdriverIO
-     * @param {string} commandName nazwa komendy hooka
-     * @param {Array} args argumenty, które otrzymałaby komenda
-     * @param {*} result wynik komendy
+     * Uruchamiany po wykonaniu polecenia WebdriverIO
+     * @param {string} commandName nazwa polecenia hooka
+     * @param {Array} args argumenty, które otrzymałoby polecenie
+     * @param {*} result wynik polecenia
      * @param {Error} error obiekt błędu, jeśli wystąpił
      */
     afterCommand: function (commandName, args, result, error) {
     },
     /**
-     * Funkcja wykonywana po teście (tylko w Mocha/Jasmine)
+     * Funkcja wykonywana po teście (tylko w Mocha, Jasmine i Vitest)
      * @param {object}  test             obiekt testu
      * @param {object}  context          obiekt zakresu, w którym test został wykonany
-     * @param {Error}   result.error     obiekt błędu, jeśli test się nie powiedzie, w przeciwnym razie `undefined`
-     * @param {*}       result.result    obiekt zwracany przez funkcję testową
+     * @param {Error}   result.error     obiekt błędu w przypadku niepowodzenia testu, w przeciwnym razie `undefined`
+     * @param {*}       result.result    obiekt zwracany przez funkcję testu
      * @param {number}  result.duration  czas trwania testu
      * @param {boolean} result.passed    true, jeśli test zakończył się powodzeniem, w przeciwnym razie false
      * @param {object}  result.retries   informacje o ponownych próbach związanych ze specyfikacją, np. `{ attempts: 0, limit: 0 }`
@@ -376,8 +382,8 @@ export const config = {
     afterTest: function (test, context, { error, result, duration, passed, retries }) {
     },
     /**
-     * Hook wykonywany po zakończeniu zestawu testów (tylko w Mocha/Jasmine).
-     * @param {object} suite szczegóły zestawu testów
+     * Hook wykonywany po zakończeniu suite (tylko w Mocha/Jasmine).
+     * @param {object} suite szczegóły suite
      */
     afterSuite: function (suite) {
     },
@@ -400,7 +406,7 @@ export const config = {
     },
     /**
      * Wykonywany po zamknięciu wszystkich workerów, gdy proces ma się zakończyć.
-     * Błąd zgłoszony w hooku `onComplete` spowoduje niepowodzenie uruchomienia testów.
+     * Błąd rzucony w hooku `onComplete` spowoduje niepowodzenie przebiegu testów.
      * @param {object} exitCode 0 - sukces, 1 - niepowodzenie
      * @param {object} config obiekt konfiguracji wdio
      * @param {Array.<Object>} capabilities lista szczegółów capabilities
@@ -410,17 +416,17 @@ export const config = {
     },
     /**
     * Wykonywany, gdy nastąpi odświeżenie.
-    * @param {string} oldSessionId identyfikator sesji starej sesji
-    * @param {string} newSessionId identyfikator sesji nowej sesji
+    * @param {string} oldSessionId ID sesji starej sesji
+    * @param {string} newSessionId ID sesji nowej sesji
     */
     onReload: function(oldSessionId, newSessionId) {
     },
     /**
      * Hooki Cucumber
      *
-     * Uruchamiany przed funkcjonalnością (Feature) Cucumber.
-     * @param {string}                   uri      ścieżka do pliku funkcjonalności
-     * @param {GherkinDocument.IFeature} feature  obiekt funkcjonalności Cucumber
+     * Uruchamiany przed Feature w Cucumber.
+     * @param {string}                   uri      ścieżka do pliku feature
+     * @param {GherkinDocument.IFeature} feature  obiekt feature Cucumber
      */
     beforeFeature: function (uri, feature) {
     },
@@ -448,7 +454,7 @@ export const config = {
      * @param {IPickle}            scenario         pickle scenariusza
      * @param {object}             result           obiekt wyników zawierający wyniki scenariusza
      * @param {boolean}            result.passed    true, jeśli scenariusz zakończył się powodzeniem
-     * @param {string}             result.error     stos błędu, jeśli scenariusz się nie powiódł
+     * @param {string}             result.error     stos błędu, jeśli scenariusz zakończył się niepowodzeniem
      * @param {number}             result.duration  czas trwania scenariusza w milisekundach
      * @param {object}             context          obiekt World Cucumber
      */
@@ -460,7 +466,7 @@ export const config = {
      * @param {ITestCaseHookParameter} world            obiekt world zawierający informacje o pickle i kroku testu
      * @param {object}                 result           obiekt wyników zawierający wyniki scenariusza `{passed: boolean, error: string, duration: number}`
      * @param {boolean}                result.passed    true, jeśli scenariusz zakończył się powodzeniem
-     * @param {string}                 result.error     stos błędu, jeśli scenariusz się nie powiódł
+     * @param {string}                 result.error     stos błędu, jeśli scenariusz zakończył się niepowodzeniem
      * @param {number}                 result.duration  czas trwania scenariusza w milisekundach
      * @param {object}                 context          obiekt World Cucumber
      */
@@ -468,9 +474,9 @@ export const config = {
     },
     /**
      *
-     * Uruchamiany po funkcjonalności (Feature) Cucumber.
-     * @param {string}                   uri      ścieżka do pliku funkcjonalności
-     * @param {GherkinDocument.IFeature} feature  obiekt funkcjonalności Cucumber
+     * Uruchamiany po Feature w Cucumber.
+     * @param {string}                   uri      ścieżka do pliku feature
+     * @param {GherkinDocument.IFeature} feature  obiekt feature Cucumber
      */
     afterFeature: function (uri, feature) {
     },
@@ -486,8 +492,8 @@ export const config = {
     /**
      * Uruchamiany po wykonaniu asercji przez bibliotekę asercji WebdriverIO.
      * @param {object} params                 informacje o asercji, takie same jak w `beforeAssertion`
-     * @param {object} params.result          wynik matchera, zawierający `pass` (boolean) i `message()`.
-     *                                        `pass` ma wartość true, gdy wartość pasuje, również w przypadku `.not`
+     * @param {object} params.result          wynik matchera, z `pass` (boolean) i `message()`.
+     *                                        `pass` ma wartość true, gdy wartość pasuje, również z `.not`
      */
     afterAssertion: function (params) {
     }

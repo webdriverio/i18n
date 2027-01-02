@@ -1,39 +1,39 @@
 ---
 id: customservices
 title: Services personnalisés
-description: "Écrivez un service de lancement ou de worker personnalisé pour le testrunner WDIO à l'aide des hooks du testrunner, gérez les erreurs des services et publiez-le sur NPM."
+description: "Écrivez un service launcher ou worker personnalisé pour le testrunner WDIO à l'aide des hooks du testrunner, gérez les erreurs de service et publiez-le sur NPM."
 ---
 
 Vous pouvez écrire votre propre service personnalisé pour le test runner WDIO afin de l'adapter à vos besoins.
 
-Les services sont des extensions créées pour une logique réutilisable afin de simplifier les tests, gérer votre suite de tests et intégrer les résultats. Les services ont accès à tous les mêmes [hooks](/docs/configurationfile) disponibles dans le `wdio.conf.js`.
+Les services sont des modules complémentaires créés pour fournir une logique réutilisable afin de simplifier les tests, gérer votre suite de tests et intégrer les résultats. Les services ont accès aux mêmes [hooks](/docs/configurationfile) que ceux disponibles dans le `wdio.conf.js`.
 
-Il existe deux types de services pouvant être définis : un service de lancement (launcher) qui n'a accès qu'aux hooks `onPrepare`, `onWorkerStart`, `onWorkerEnd` et `onComplete`, qui ne sont exécutés qu'une seule fois par exécution de tests, et un service de worker qui a accès à tous les autres hooks et qui est exécuté pour chaque worker. Notez que vous ne pouvez pas partager de variables (globales) entre ces deux types de services, car les services de worker s'exécutent dans un processus (worker) différent.
+Il existe deux types de services pouvant être définis : un service launcher qui n'a accès qu'aux hooks `onPrepare`, `onWorkerStart`, `onWorkerEnd` et `onComplete`, lesquels ne sont exécutés qu'une seule fois par exécution de tests, et un service worker qui a accès à tous les autres hooks et qui est exécuté pour chaque worker. Notez que vous ne pouvez pas partager de variables (globales) entre les deux types de services, car les services worker s'exécutent dans un processus (worker) différent.
 
-Un service de lancement peut être défini comme suit :
+Un service launcher peut être défini comme suit :
 
 ```js
 export default class CustomLauncherService {
-    // Si un hook renvoie une promesse, WebdriverIO attendra que cette promesse soit résolue pour continuer.
+    // Si un hook retourne une promesse, WebdriverIO attendra que cette promesse soit résolue pour continuer.
     async onPrepare(config, capabilities) {
-        // TODO: quelque chose avant le lancement de tous les workers
+        // TODO : quelque chose avant le lancement de tous les workers
     }
 
     onComplete(exitCode, config, capabilities) {
-        // TODO: quelque chose après l'arrêt des workers
+        // TODO : quelque chose après l'arrêt des workers
     }
 
     // méthodes de service personnalisées ...
 }
 ```
 
-Tandis qu'un service de worker devrait ressembler à ceci :
+Tandis qu'un service worker devrait ressembler à ceci :
 
 ```js
 export default class CustomWorkerService {
     /**
      * `serviceOptions` contient toutes les options spécifiques au service
-     * par ex. si défini comme suit :
+     * par ex. s'il est défini comme suit :
      *
      * ```
      * services: [['custom', { foo: 'bar' }]]
@@ -51,27 +51,27 @@ export default class CustomWorkerService {
     async before(config, capabilities, browser) {
         this.browser = browser
 
-        // TODO: quelque chose avant l'exécution de tous les tests, par ex. :
+        // TODO : quelque chose avant l'exécution de tous les tests, par ex. :
         await this.browser.setWindowSize(1024, 768)
     }
 
     after(exitCode, config, capabilities) {
-        // TODO: quelque chose après l'exécution de tous les tests
+        // TODO : quelque chose après l'exécution de tous les tests
     }
 
     beforeTest(test, context) {
-        // TODO: quelque chose avant chaque exécution de test Mocha/Jasmine
+        // TODO : quelque chose avant chaque exécution de test Mocha/Jasmine
     }
 
     beforeScenario(test, context) {
-        // TODO: quelque chose avant chaque exécution de scénario Cucumber
+        // TODO : quelque chose avant chaque exécution de scénario Cucumber
     }
 
     // autres hooks ou méthodes de service personnalisées ...
 }
 ```
 
-Il est recommandé de stocker l'objet browser via le paramètre transmis dans le constructeur. Enfin, exposez les deux types de workers comme suit :
+Il est recommandé de stocker l'objet browser via le paramètre transmis au constructeur. Enfin, exposez les deux types de workers comme suit :
 
 ```js
 import CustomLauncherService from './launcher'
@@ -99,16 +99,16 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## Services de worker conditionnels
+## Services worker conditionnels
 
-Un service peut décider si son code de worker est nécessaire pour une exécution de tests ou pour un worker particulier. Il existe deux vérifications optionnelles :
+Un service peut décider si son code worker est nécessaire pour une exécution de tests ou pour un worker particulier. Il existe deux vérifications facultatives :
 
 | Vérification | Où elle s'exécute | Arguments | Effet du retour de `false` |
 | --- | --- | --- | --- |
-| Export de module nommé `shouldLoad` | Processus de lancement, après l'importation du module de service | Configuration, toutes les capabilities configurées | Le module de service n'est importé dans aucun worker. Son service de lancement s'exécute toujours. |
-| Méthode statique `shouldRun` du service de worker | Processus worker, avant la construction du service | Options du service, capabilities de ce worker, configuration | Le service de worker n'est pas construit, donc aucun de ses hooks ne s'exécute dans ce worker. |
+| Export nommé du module `shouldLoad` | Processus launcher, après l'import du module de service | Configuration, toutes les capabilities configurées | Le module de service n'est importé dans aucun worker. Son service launcher s'exécute toujours. |
+| Méthode statique du service worker `shouldRun` | Processus worker, avant la construction du service | Options du service, capabilities de ce worker, configuration | Le service worker n'est pas construit, donc aucun de ses hooks ne s'exécute dans ce worker. |
 
-Utilisez `shouldLoad(config, capabilities)` pour les modules de service configurés par nom ou par chemin. Il s'agit d'une décision à l'échelle du package : si le même service apparaît plusieurs fois avec des options différentes, le résultat s'applique à toutes ces entrées. Par exemple, un service personnalisé qui nécessite des identifiants distants pourrait exporter :
+Utilisez `shouldLoad(config, capabilities)` pour les modules de service configurés par nom ou par chemin. Il s'agit d'une décision à l'échelle du package : si le même service apparaît plusieurs fois avec des options différentes, le résultat s'applique à toutes ces entrées. Par exemple, un service personnalisé nécessitant des identifiants distants pourrait exporter :
 
 ```js
 // wdio-custom-service/index.js
@@ -138,22 +138,22 @@ export default class CustomWorkerService {
 }
 ```
 
-Avec `services: [['custom', { browserName: 'chrome' }]]`, ce service de worker n'est construit que pour les capabilities Chrome, à condition que la vérification `shouldLoad` du package l'autorise également. Le worker doit importer le module de service pour appeler `shouldRun` ; renvoyer `false` depuis cette méthode n'empêche pas cette importation et n'affecte pas le service de lancement.
+Avec `services: [['custom', { browserName: 'chrome' }]]`, ce service worker n'est construit que pour les capabilities Chrome, à condition que la vérification `shouldLoad` du package l'autorise également. Le worker doit importer le module de service pour appeler `shouldRun` ; retourner `false` depuis cette méthode n'empêche pas cet import et n'affecte pas le service launcher.
 
-Les deux vérifications peuvent renvoyer un booléen ou une promesse de booléen. WebdriverIO attend chaque résultat, et seul `false` désactive le chargement ou la construction. Les services sans ces vérifications conservent leur comportement existant. Les objets de service déjà construits contenant des hooks restent inchangés.
+Les deux vérifications peuvent retourner un booléen ou une promesse de booléen. WebdriverIO attend chaque résultat, et seul `false` désactive le chargement ou la construction. Les services sans ces vérifications conservent leur comportement existant. Les objets de service déjà construits contenant des hooks restent inchangés.
 
-Si l'une des vérifications lève une exception ou est rejetée, l'initialisation du service échoue avec une erreur identifiant le service. Cela diffère des erreurs levées par les hooks de service, décrites ci-dessous.
+Si l'une des vérifications lève une exception ou est rejetée, l'initialisation du service échoue avec une erreur identifiant le service. Ce comportement diffère de celui des erreurs levées par les hooks de service, décrit ci-dessous.
 
 ## Gestion des erreurs de service
 
-Une erreur levée pendant un hook de service sera journalisée tandis que le runner continue. Si un hook de votre service est critique pour la configuration ou le nettoyage du test runner, la `SevereServiceError` exposée par le package `webdriverio` peut être utilisée pour arrêter le runner.
+Une erreur levée pendant un hook de service sera journalisée tandis que le runner continue. Si un hook de votre service est critique pour la mise en place ou le démontage du test runner, la `SevereServiceError` exposée par le package `webdriverio` peut être utilisée pour arrêter le runner.
 
 ```js
 import { SevereServiceError } from 'webdriverio'
 
 export default class CustomServiceLauncher {
     async onPrepare(config, capabilities) {
-        // TODO: quelque chose de critique pour la configuration avant le lancement de tous les workers
+        // TODO : quelque chose de critique pour la mise en place avant le lancement de tous les workers
 
         throw new SevereServiceError('Something went wrong.')
     }
@@ -161,6 +161,8 @@ export default class CustomServiceLauncher {
     // méthodes de service personnalisées ...
 }
 ```
+
+Dans les hooks `beforeTest` et `afterTest`, une `SevereServiceError` fait échouer le test en cours plutôt que le runner, qui continue avec le test suivant. Cela s'applique aux tests Mocha et Jasmine exécutés dans Node.js ; avec le [browser runner](./Runner.md#browser-runner), l'erreur est uniquement journalisée.
 
 ## Importer un service depuis un module
 
@@ -193,7 +195,7 @@ export const config = {
 
 ## Publier un service sur NPM
 
-Pour rendre les services plus faciles à utiliser et à découvrir par la communauté WebdriverIO, veuillez suivre ces recommandations :
+Pour faciliter l'utilisation et la découverte des services par la communauté WebdriverIO, veuillez suivre ces recommandations :
 
 * Les services doivent utiliser cette convention de nommage : `wdio-*-service`
 * Utilisez les mots-clés NPM : `wdio-plugin`, `wdio-service`
@@ -218,4 +220,4 @@ Nous apprécions vraiment chaque nouveau plugin qui pourrait aider d'autres pers
 Veuillez soumettre une pull request avec les modifications suivantes :
 
 - ajoutez votre service à la liste des [services pris en charge](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/constants.ts#L92-L128)) dans le module CLI
-- complétez la [liste des services](https://github.com/webdriverio/webdriverio/blob/main/infra/docs/src/3rd-party/services.json) pour ajouter votre documentation à la page officielle de Webdriver.io
+- enrichissez la [liste des services](https://github.com/webdriverio/webdriverio/blob/main/infra/docs/src/3rd-party/services.json) pour ajouter votre documentation à la page officielle de Webdriver.io

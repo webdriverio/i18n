@@ -10,7 +10,7 @@ Nel corso del tempo, la nostra community ha sviluppato diversi progetti che puoi
 
 ## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate)
 
-Il nostro boilerplate per le suite di test Cucumber. Abbiamo creato oltre 150 definizioni di step predefinite per te, così puoi iniziare subito a scrivere file feature nel tuo progetto.
+Il nostro boilerplate per suite di test Cucumber. Abbiamo creato per te oltre 150 definizioni di step predefinite, così puoi iniziare subito a scrivere file feature nel tuo progetto.
 
 - Framework:
     - Cucumber
@@ -41,7 +41,7 @@ Progetto boilerplate per eseguire test WebdriverIO su un'applicazione Electron m
 
 ## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate)
 
-Questo progetto boilerplate contiene test mobile WebdriverIO 9 con Cucumber, TypeScript e Appium per le piattaforme Android e iOS, seguendo il pattern Page Object Model. Include logging completo, reportistica, gesti mobile, navigazione da app a web e integrazione CI/CD.
+Questo progetto boilerplate contiene test mobile WebdriverIO 9 con Cucumber, TypeScript e Appium per le piattaforme Android e iOS, seguendo il pattern Page Object Model. Include logging completo, reportistica, gesture mobile, navigazione da app a web e integrazione CI/CD.
 
 - Framework:
     - WebdriverIO v9
@@ -50,10 +50,10 @@ Questo progetto boilerplate contiene test mobile WebdriverIO 9 con Cucumber, Typ
     - TypeScript v5
 
 - Funzionalità:
-    - Supporto multipiattaforma
+    - Supporto multi-piattaforma
       - Android (UiAutomator2)
       - iOS (XCUITest)
-    - Gesti mobile
+    - Gesture mobile
       - Scroll
       - Swipe
       - Pressione prolungata
@@ -67,48 +67,48 @@ Questo progetto boilerplate contiene test mobile WebdriverIO 9 con Cucumber, Typ
       - Comportamento di reset configurabile (noReset, fullReset)
     - Configurazione dei dispositivi
       - Gestione centralizzata dei dispositivi
-      - Facile cambio di piattaforma
-    - Esempio di struttura delle directory per JavaScript / TypeScript. Quella sotto è per la versione JS, la versione TS ha la stessa struttura.
+      - Cambio di piattaforma semplice
+    - Esempio di struttura delle directory per JavaScript / TypeScript. Di seguito è riportata la versione JS, la versione TS ha la stessa struttura.
 
 ## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js)
 ## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts)
-Genera automaticamente classi Page Object di WebdriverIO e spec di test Mocha a partire da file .feature Gherkin, riducendo il lavoro manuale, migliorando la coerenza e velocizzando l'automazione QA. Questo progetto non solo produce codice compatibile con webdriver.io, ma ne potenzia anche tutte le funzionalità. Abbiamo creato due varianti, una per gli utenti JavaScript e l'altra per gli utenti TypeScript. Entrambi i progetti funzionano allo stesso modo.
+Genera automaticamente classi Page Object di WebdriverIO e spec di test Mocha a partire da file .feature Gherkin, riducendo il lavoro manuale, migliorando la coerenza e velocizzando l'automazione QA. Questo progetto non solo produce codice compatibile con webdriver.io, ma ne potenzia anche tutte le funzionalità. Abbiamo creato due versioni, una per gli utenti JavaScript e l'altra per gli utenti TypeScript. Entrambi i progetti funzionano allo stesso modo.
 
 ***Come funziona?***
 - Il processo segue un'automazione in due fasi:
-- Fase 1: da Gherkin a stepMap (Generazione dei file stepMap.json)
+- Fase 1: da Gherkin a stepMap (generazione dei file stepMap.json)
   - Generazione dei file stepMap.json:
     - Analizza i file .feature scritti in sintassi Gherkin.
     - Estrae scenari e step.
     - Produce un file .stepMap.json strutturato contenente:
-      - action da eseguire (es. click, setText, assertVisible)
+      - action da eseguire (ad es. click, setText, assertVisible)
       - selectorName per la mappatura logica
       - selector per l'elemento DOM
       - note per valori o asserzioni
-- Fase 2: da stepMap a codice (Generazione del codice WebdriverIO).
-  Utilizza stepMap.json per generare:
-  - Una classe base page.js con metodi condivisi e configurazione di browser.url().
-  - Classi Page Object Model (POM) compatibili con WebdriverIO per ogni feature all'interno di test/pageobjects/.
-  - Spec di test basate su Mocha.
-- Esempio di struttura delle directory per JavaScript / TypeScript. Quella sotto è per la versione JS, la versione TS ha la stessa struttura.
+- Fase 2: da stepMap a codice (generazione del codice WebdriverIO).
+  Utilizza stepMap.json per:
+  - Generare una classe base page.js con metodi condivisi e configurazione di browser.url().
+  - Generare classi Page Object Model (POM) compatibili con WebdriverIO per ogni feature all'interno di test/pageobjects/.
+  - Generare spec di test basate su Mocha.
+- Esempio di struttura delle directory per JavaScript / TypeScript. Di seguito è riportata la versione JS, la versione TS ha la stessa struttura.
 ```
 project-root/
-├── features/                   # File .feature Gherkin (input utente / file sorgente)
-├── stepMaps/                   # File .stepMap.json generati automaticamente
+├── features/                   # Gherkin .feature files (user input / source file)
+├── stepMaps/                   # Auto-generated .stepMap.json files
 ├── test/
-│   ├── pageobjects/            # Classi Page Object Model dei test WebdriverIO generate automaticamente
-│   └── specs/                  # Spec di test Mocha generate automaticamente
+│   ├── pageobjects/            # Auto-generated WebdriverIO tests Page Object Model classes
+│   └── specs/                  # Auto-generated Mocha test specs
 ├── src/
-│   ├── cli.js                  # Logica principale della CLI
-│   ├── generateStepsMap.js     # Generatore da feature a stepMap
-│   ├── generateTestsFromMap.js # Generatore da stepMap a page/spec
-│   ├── utils.js                # Metodi di supporto
-│   └── config.js               # Percorsi, selettori di fallback, alias
-│   └── __tests__/              # Test unitari (Vitest)
-├── testgen.js                  # Punto di ingresso della CLI
-│── wdio.config.js              # Configurazione di WebdriverIO
-├── package.json                # Script e dipendenze
-├── selector-aliases.json       # Override opzionali definiti dall'utente che sostituiscono il selettore primario
+│   ├── cli.js                  # Main CLI logic
+│   ├── generateStepsMap.js     # Feature-to-stepMap generator
+│   ├── generateTestsFromMap.js # stepMap-to-page/spec generator
+│   ├── utils.js                # Helper methods
+│   └── config.js               # Paths, fallback selectors, aliases
+│   └── __tests__/              # Unit tests (Vitest)
+├── testgen.js                  # CLI entry point
+│── wdio.config.js              # WebdriverIO configuration
+├── package.json                # Scripts and dependencies
+├── selector-aliases.json       # Optional user-defined selector overrides the primary selector
 ```
 ---
 # Progetti Boilerplate v8
@@ -119,39 +119,39 @@ project-root/
 - Funzionalità:
     - Page Objects Model con approccio basato su classi in stile ES6 / ES7 e supporto TypeScript
     - Esempi dell'opzione multi selettore per interrogare un elemento con più selettori contemporaneamente
-    - Esempi di esecuzione multi browser e con browser headless utilizzando Chrome e Firefox
-    - Integrazione per il cloud testing con BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest)
-    - Esempi di lettura/scrittura di dati da MS-Excel per una facile gestione dei dati di test da fonti esterne
+    - Esempi di esecuzione multi browser e headless utilizzando Chrome e Firefox
+    - Integrazione per il testing in cloud con BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest)
+    - Esempi di lettura/scrittura di dati da MS-Excel per una facile gestione dei dati di test da sorgenti dati esterne, con esempi
     - Supporto database per qualsiasi RDBMS (Oracle, MySql, TeraData, Vertica ecc.), esecuzione di query / recupero di result set ecc. con esempi per test E2E
     - Reportistica multipla (Spec, Xunit/Junit, Allure, JSON) e hosting dei report Allure e Xunit/Junit su WebServer.
-    - Esempi con le app demo https://search.yahoo.com/  e http://the-internet.herokuapp.com.
-    - File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per l'esecuzione su dispositivi mobili). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, consulta [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
+    - Esempi con app demo https://search.yahoo.com/  e http://the-internet.herokuapp.com.
+    - File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per la riproduzione su dispositivo mobile). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, fai riferimento a [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
 ## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD)
 
 - Framework: WDIO-V8 con Mocha (V10x).
 - Funzionalità:
     -  Page Objects Model con approccio basato su classi in stile ES6 / ES7 e supporto TypeScript
-    -  Esempi con le app demo https://search.yahoo.com  e http://the-internet.herokuapp.com
-    -  Esempi di esecuzione multi browser e con browser headless utilizzando Chrome e Firefox
-    -  Integrazione per il cloud testing con BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest)
+    -  Esempi con app demo https://search.yahoo.com  e http://the-internet.herokuapp.com
+    -  Esempi di esecuzione multi browser e headless utilizzando Chrome e Firefox
+    -  Integrazione per il testing in cloud con BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest)
     -  Reportistica multipla (Spec, Xunit/Junit, Allure, JSON) e hosting dei report Allure e Xunit/Junit su WebServer.
-    -  Esempi di lettura/scrittura di dati da MS-Excel per una facile gestione dei dati di test da fonti esterne
+    -  Esempi di lettura/scrittura di dati da MS-Excel per una facile gestione dei dati di test da sorgenti dati esterne, con esempi
     -  Esempi di connessione DB a qualsiasi RDBMS (Oracle, MySql, TeraData, Vertica ecc.), esecuzione di query / recupero di result set ecc. con esempi per test E2E
-    -  File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per l'esecuzione su dispositivi mobili). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, consulta [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
+    -  File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per la riproduzione su dispositivo mobile). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, fai riferimento a [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
 ## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD)
 
 - Framework: WDIO-V8 con Jasmine (V4x).
 - Funzionalità:
     -  Page Objects Model con approccio basato su classi in stile ES6 / ES7 e supporto TypeScript
-    -  Esempi con le app demo https://search.yahoo.com  e http://the-internet.herokuapp.com
-    -  Esempi di esecuzione multi browser e con browser headless utilizzando Chrome e Firefox
-    -  Integrazione per il cloud testing con BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest)
+    -  Esempi con app demo https://search.yahoo.com  e http://the-internet.herokuapp.com
+    -  Esempi di esecuzione multi browser e headless utilizzando Chrome e Firefox
+    -  Integrazione per il testing in cloud con BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest)
     -  Reportistica multipla (Spec, Xunit/Junit, Allure, JSON) e hosting dei report Allure e Xunit/Junit su WebServer.
-    -  Esempi di lettura/scrittura di dati da MS-Excel per una facile gestione dei dati di test da fonti esterne
+    -  Esempi di lettura/scrittura di dati da MS-Excel per una facile gestione dei dati di test da sorgenti dati esterne, con esempi
     -  Esempi di connessione DB a qualsiasi RDBMS (Oracle, MySql, TeraData, Vertica ecc.), esecuzione di query / recupero di result set ecc. con esempi per test E2E
-    -  File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per l'esecuzione su dispositivi mobili). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, consulta [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
+    -  File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per la riproduzione su dispositivo mobile). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, fai riferimento a [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
 ## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate)
 
@@ -173,7 +173,7 @@ Questo progetto boilerplate contiene test WebdriverIO 8 con cucumber e typescrip
       - Standalone
     - Esecuzione parallela cross-browser
     - Appium
-    - Integrazione per il cloud testing con BrowserStack e Sauce Labs
+    - Integrazione per il testing in cloud con BrowserStack & Sauce Labs
     - Servizio Docker
     - Servizio di condivisione dati
     - File di configurazione separati per ogni servizio
@@ -181,10 +181,10 @@ Questo progetto boilerplate contiene test WebdriverIO 8 con cucumber e typescrip
     - Reportistica
       - Dot
       - Spec
-      - Report html cucumber multipli con screenshot dei fallimenti
+      - Report html cucumber multipli con screenshot in caso di errore
     - Pipeline Gitlab per repository Gitlab
     - Github actions per repository Github
-    - Docker compose per la configurazione del docker hub
+    - Docker compose per configurare il docker hub
     - Test di accessibilità con AXE
     - Test visivi con Applitools
     - Meccanismo di log
@@ -198,8 +198,8 @@ Questo progetto boilerplate contiene test WebdriverIO 8 con cucumber e typescrip
 
 - Funzionalità
     - Contiene scenari di test di esempio in cucumber
-    - Report html cucumber integrati con video incorporati in caso di fallimento
-    - Servizi Lambdatest e CircleCI integrati
+    - Report html cucumber integrati con video incorporati in caso di errore
+    - Servizi TestMu AI (precedentemente LambdaTest) e CircleCI integrati
     - Test visivi, di accessibilità e API integrati
     - Funzionalità email integrata
     - Bucket s3 integrato per l'archiviazione e il recupero dei report di test
@@ -241,7 +241,7 @@ Progetto template [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_sou
     - ESLint
 
 ## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/)
-Progetto boilerplate per eseguire test WebdriverIO nel Cloud Headspin (https://www.headspin.io/) utilizzando le funzionalità di Cucumber e il pattern page objects.
+Progetto boilerplate per eseguire test WebdriverIO nel cloud Headspin (https://www.headspin.io/) utilizzando le feature di Cucumber e il pattern page objects.
 - Framework
     - WebdriverIO (v8)
     - Cucumber (v8)
@@ -272,8 +272,8 @@ Questo boilerplate include quanto segue:
         - Browser iOS e Android
     - Helper per:
         - WebView
-        - Gesti
-        - Avvisi nativi
+        - Gesture
+        - Alert nativi
         - Picker
      - Esempi di test per:
         - WebView
@@ -292,7 +292,7 @@ Test WEB ATDD con Mocha, WebdriverIO v6 con PageObject
   - Modello [Page Object](pageobjects)
   - Integrazione con Sauce Labs tramite [Sauce Service](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sauce-service/README.md)
   - Report Allure
-  - Cattura automatica di screenshot per i test falliti
+  - Acquisizione automatica di screenshot per i test falliti
   - Esempio CircleCI
   - ESLint
 
@@ -313,7 +313,7 @@ Progetto boilerplate per eseguire test E2E con Mocha.
     -   Prettier
     -   Husky
     -   Esempio di Github Actions
-    -   Report Allure (screenshot in caso di fallimento)
+    -   Report Allure (screenshot in caso di errore)
 
 ## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master)
 
@@ -326,15 +326,15 @@ Progetto boilerplate per eseguire test **WebdriverIO v7** per quanto segue:
 
 Progetto boilerplate per:
 
-- Catturare i log di rete
-- Catturare tutte le chiamate GET/POST o una specifica REST API
+- Acquisire i log di rete
+- Acquisire tutte le chiamate GET/POST o una specifica REST API
 - Verificare i parametri della richiesta
 - Verificare i parametri della risposta
 - Salvare tutte le risposte in un file separato
 
 ## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git)
 
-Progetto boilerplate per eseguire test appium per browser nativi e mobili utilizzando cucumber v7 e wdio v7 con il pattern page object.
+Progetto boilerplate per eseguire test appium per app native e browser mobile utilizzando cucumber v7 e wdio v7 con il pattern page object.
 
 - Framework
     - WebdriverIO v7
@@ -358,24 +358,24 @@ Questo progetto include:
 - DockerFile
 - Progetto cucumber
 
-Leggi di più su: [Medium Blog](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
+Maggiori informazioni su: [Medium Blog](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
 
 ## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate)
 
-Questo è un progetto template per mostrarti come eseguire test electronJS utilizzando WebdriverIO. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test electronJS con WebdriverIO.
+Questo è un progetto template per mostrarti come eseguire test electronJS utilizzando WebdriverIO. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test WebdriverIO su electronJS.
 
 Questo progetto include:
 
 - App electronjs di esempio
 - Script di test cucumber di esempio
 
-Leggi di più su: [Medium Blog](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
+Maggiori informazioni su: [Medium Blog](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
 
 ## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate)
 
-Questo è un progetto template per mostrarti come automatizzare applicazioni windows utilizzando winappdriver e WebdriverIO. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test con winappdriver e WebdriverIO.
+Questo è un progetto template per mostrarti come automatizzare applicazioni Windows utilizzando winappdriver e WebdriverIO. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test con winappdriver e WebdriverIO.
 
-Leggi di più su: [Medium Blog](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
+Maggiori informazioni su: [Medium Blog](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
 
 ## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate)
 
@@ -400,7 +400,7 @@ Progetto template per eseguire test appium su dispositivi Roku reali utilizzando
 - Funzionalità
     - Page Object Model
     - Typescript
-    - Screenshot in caso di fallimento
+    - Screenshot in caso di errore
     - Test di esempio che utilizzano un canale Roku di esempio
 
 ## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc)
@@ -414,9 +414,9 @@ Progetto PoC per test Cucumber E2E multi-remote e test Mocha data driven
 
 - Funzionalità:
     - Test E2E basati su Cucumber
-    - Test data driven basati su Mocha
-    - Test solo web - in locale e su piattaforme cloud
-    - Test solo mobile - emulatori (o dispositivi) locali e cloud remoti
+    - Test Data Driven basati su Mocha
+    - Test solo Web - in locale e su piattaforme cloud
+    - Test solo Mobile - emulatori (o dispositivi) locali e cloud remoti
     - Test Web + Mobile - multi-remote - in locale e su piattaforme cloud
     - Report multipli integrati, incluso Allure
     - Dati di test (JSON / XLSX) gestiti globalmente in modo da scrivere i dati (creati al volo) su un file dopo l'esecuzione dei test
@@ -424,7 +424,7 @@ Progetto PoC per test Cucumber E2E multi-remote e test Mocha data driven
 
 ## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate)
 
-Questo è un progetto boilerplate per mostrare come eseguire webdriverio multi-remote utilizzando appium e il servizio chromedriver con l'ultima versione di WebdriverIO.
+Questo è un progetto boilerplate per mostrare come eseguire webdriverio in modalità multi-remote utilizzando appium e il servizio chromedriver con l'ultima versione di WebdriverIO.
 
 - Framework
   - WebdriverIO (v9)
@@ -439,4 +439,4 @@ Questo è un progetto boilerplate per mostrare come eseguire webdriverio multi-r
   - Appium
   - Chromedriver
   - ESLint
-  - Esempi di test per il Login su http://the-internet.herokuapp.com e sulla [app demo nativa di WebdriverIO](https://github.com/webdriverio/native-demo-app)
+  - Esempi di test per il Login su http://the-internet.herokuapp.com e [app demo nativa di WebdriverIO](https://github.com/webdriverio/native-demo-app)

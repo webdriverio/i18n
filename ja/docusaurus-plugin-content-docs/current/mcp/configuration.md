@@ -1,7 +1,7 @@
 ---
 id: configuration
 title: 設定
-description: "セッション、ブラウザ、モバイル、クラウドプロバイダー、要素検出、Appiumオプションを含む、WebdriverIO MCPサーバーの設定方法について説明します。"
+description: "セッション、ブラウザ、モバイル、クラウドプロバイダー、要素検出、Appiumのオプションを含む、WebdriverIO MCPサーバーの設定方法。"
 ---
 
 このページでは、WebdriverIO MCPサーバーのすべての設定オプションについて説明します。
@@ -12,7 +12,7 @@ MCPサーバーは、設定ファイルまたはコマンドを通じて設定�
 
 ### 基本設定
 
-MCP設定ファイル（例：`./.mcp.json`）を編集し、以下を追加してください：
+MCP設定ファイル（例：`./.mcp.json`）を編集し、以下を追加します：
 
 ```json
 {
@@ -25,24 +25,40 @@ MCP設定ファイル（例：`./.mcp.json`）を編集し、以下を追加し�
 }
 ```
 
+## 環境変数
+
+サーバーは、自身を起動した環境からこれらの変数を読み取ります。
+
+| 変数                    | デフォルト    | 説明                                                                                                                                                                                                                                                                                         |
+| ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WDIO_MCP_TOOLS`        | 未設定        | `all`に設定すると、起動時からすべてのツールを一覧表示します。デフォルトでは、現在のセッションのプラットフォームに該当しないツールや、オプショングループのツールは、一致するセッションが開始されるか、クライアントが`enable_tools`を呼び出すまで非表示のままです。ツールリストの変更を無視するクライアントには`all`を使用してください。 |
+| `WDIO_MCP_NETWORK_LOGS` | `none`        | `start_session`のデフォルトの`networkLogs`：`none`、`failures`、または`all`。呼び出し時の`networkLogs`引数がこれを上書きします。無効な値を指定するとサーバーの起動に失敗します。                                                                                                              |
+| `WDIO_MCP_CACHE_DIR`    | `~/.wdio-mcp` | `query_docs`および`wdio://docs/*`リソースで使用される、キャッシュされたWebdriverIOドキュメントコーパスのディレクトリ。                                                                                                                                                                        |
+| `APPIUM_URL`            | `127.0.0.1`   | ローカルAppiumサーバーのホスト名（スキームなし）。                                                                                                                                                                                                                                           |
+| `APPIUM_URL_PORT`       | `4723`        | ローカルAppiumサーバーのポート。                                                                                                                                                                                                                                                             |
+| `APPIUM_PATH`           | `/`           | ローカルAppiumサーバーのベースパス。                                                                                                                                                                                                                                                         |
+| `APPIUM_PROTOCOL`       | `http`        | ローカルAppiumサーバーのプロトコル。                                                                                                                                                                                                                                                         |
+
+`start_session`の`appiumConfig`は、そのセッションにおいて`APPIUM_*`の値を上書きします。
+
 ## セッションオプション
 
-すべてのセッションオプションは`start_session`ツールに渡されます。ブラウザセッションとモバイルセッションには単一の統合ツールが用意されており、`platform`パラメータによってセッションタイプが決まります。
+すべてのセッションオプションは`start_session`ツールに渡されます。ブラウザセッションとモバイルセッションの両方に対応する単一の統合ツールがあり、`platform`パラメータによってセッションの種類が決まります。
 
 ### 共通オプション
 
 #### `platform`
 
-<Option type={`"browser" | "ios" | "android"`} required="Yes">
+<Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
-自動化するプラットフォーム。
+自動化するプラットフォーム。`"electron"`については[Electronセッションオプション](#electron-session-options)を参照してください。
 
 </Option>
 #### `provider`
 
-<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot"`} default={`"local"`} required="No">
+<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
-セッションの実行場所。リモートデバイスを使用する場合はクラウドプロバイダー名を指定します。各プロバイダーにはそれぞれ固有の環境変数が必要です。詳細は[クラウドプロバイダー](./cloud-providers)を参照してください。
+セッションを実行する場所。リモートデバイスにはクラウドプロバイダー名を使用します。各プロバイダーにはそれぞれ独自の環境変数が必要です。任意のW3C WebDriverエンドポイントには`external`を使用します。詳細は[クラウドプロバイダー](./cloud-providers)を参照してください。
 
 </Option>
 ## ブラウザセッションオプション
@@ -67,19 +83,19 @@ MCP設定ファイル（例：`./.mcp.json`）を編集し、以下を追加し�
 
 <Option type="string" required="No">
 
-クラウドプロバイダーのブラウザセッション用のオペレーティングシステム。例：`os: "Windows"`、`osVersion: "11"`、または`os: "OS X"`、`osVersion: "Sequoia"`。
+クラウドプロバイダーのブラウザセッション用のオペレーティングシステム。値はプロバイダー固有のもので、変更されずにそのまま渡されます。[オペレーティングシステムの値](./cloud-providers#operating-system-values)を参照してください。
 
 </Option>
 ### `headless`
 
 <Option type="boolean" default="true" required="No">
 
-ブラウザをヘッドレスモード（ウィンドウ非表示）で実行します。ブラウザを表示するには`false`に設定してください。
+ブラウザをヘッドレスモード（ウィンドウ非表示）で実行します。ブラウザを表示するには`false`に設定します。
 
 </Option>
 ### `windowWidth`
 
-<Option type="number" default="1920" required="No">
+<Option type="number" default="1280" required="No">
 
 -   **範囲：** `400` - `3840`
 
@@ -88,7 +104,7 @@ MCP設定ファイル（例：`./.mcp.json`）を編集し、以下を追加し�
 </Option>
 ### `windowHeight`
 
-<Option type="number" default="1080" required="No">
+<Option type="number" default="800" required="No">
 
 -   **範囲：** `400` - `2160`
 
@@ -99,14 +115,14 @@ MCP設定ファイル（例：`./.mcp.json`）を編集し、以下を追加し�
 
 <Option type="string" required="No">
 
-ブラウザ起動直後に移動するURL。`start_session`の後に`navigate`を個別に呼び出すよりも効率的です。
+ブラウザ起動直後に移動するURL。`start_session`を呼び出した後に別途`navigate`を呼び出すよりも効率的です。
 
 </Option>
 ### `attach`
 
 <Option type="boolean" default="false" required="No">
 
-新しいChromeインスタンスを起動する代わりに、既存のChromeインスタンスにアタッチします。`launch_chrome`の後に使用してCDP経由で接続します。
+新しいChromeインスタンスを起動する代わりに、既存のChromeインスタンスにアタッチします。`launch_chrome`の後にCDP経由で接続する際に使用します。
 
 </Option>
 ### `attachConfig`
@@ -136,7 +152,7 @@ Chromeリモートデバッグの接続設定。`attach: true`の場合にのみ
 
 <Option type="string" required="No">
 
-デバイス/シミュレーター/エミュレーターのOSバージョン（例：iOSの場合は`"18.0"`、Androidの場合は`"14"`）。
+デバイス/シミュレーター/エミュレーターのOSバージョン（例：iOSでは`"18.0"`、Androidでは`"14"`）。
 
 </Option>
 ### `automationName`
@@ -161,9 +177,9 @@ Chromeリモートデバッグの接続設定。`attach: true`の場合にのみ
 
 <Option type="string" required="No">
 
-インストールして起動するアプリケーションファイルへのパス。
+インストールして起動するアプリケーションファイルのパス。
 
-**サポートされている形式：**
+**サポートされる形式：**
 -   iOSシミュレーター：`.app`ディレクトリ
 -   iOS実機：`.ipa`ファイル
 -   Android：`.apk`ファイル
@@ -175,7 +191,7 @@ Chromeリモートデバッグの接続設定。`attach: true`の場合にのみ
 
 <Option type="string" required="No">
 
-クラウドプロバイダーのアプリURL（BrowserStackの場合は`bs://...`、Sauce Labsの場合は`storage:filename=`、TestMuの場合は`lt://...`、TestingBotの場合はapp_url）または`customId`。クラウドモバイルセッションでは`appPath`の代わりに使用されます。
+クラウドプロバイダーのアプリURL（BrowserStackでは`bs://...`、Sauce Labsでは`storage:filename=`、TestMuでは`lt://...`、TestingBotではapp_url、Digital.aiでは`cloud:<name>`）または`customId`。クラウドのモバイルセッションでは`appPath`の代わりに使用されます。
 
 </Option>
 ### `appWaitActivity`
@@ -207,7 +223,7 @@ Chromeリモートデバッグの接続設定。`attach: true`の場合にのみ
 -   iOS：アプリをアンインストールして再インストールします
 -   Android：アプリのデータとキャッシュをクリアします
 
-アプリの状態を完全に保持するには、`fullReset: false`と`noReset: true`を設定してください。
+アプリの状態を完全に保持するには、`fullReset: false`と`noReset: true`を設定します。
 
 </Option>
 ### セッションタイムアウト
@@ -216,7 +232,7 @@ Chromeリモートデバッグの接続設定。`attach: true`の場合にのみ
 
 <Option type="number" default="300" required="No">
 
-Appiumがセッションを終了する前に新しいコマンドを待機する時間（秒単位）。長時間のデバッグセッションでは値を増やしてください。
+Appiumがセッションを終了するまでに新しいコマンドを待機する時間（秒単位）。より長いデバッグセッションの場合は値を増やしてください。
 
 </Option>
 ### 自動処理
@@ -228,7 +244,7 @@ Appiumがセッションを終了する前に新しいコマンドを待機す�
 インストール/起動時にアプリの権限（カメラ、マイク、位置情報など）を自動的に付与します。
 
 :::note Androidのみ
-このオプションは主にAndroidに影響します。iOSの権限は、システムの制限により別の方法で処理する必要があります。
+このオプションは主にAndroidに影響します。iOSの権限は、システムの制約により別の方法で処理する必要があります。
 :::
 
 </Option>
@@ -243,12 +259,12 @@ Appiumがセッションを終了する前に新しいコマンドを待機す�
 
 <Option type="boolean" default="false" required="No">
 
-システムアラートを承認する代わりに閉じます。`true`の場合、`autoAcceptAlerts`よりも優先されます。
+システムアラートを承認する代わりに閉じます。`true`の場合、`autoAcceptAlerts`より優先されます。
 
 </Option>
 ### Appiumサーバー接続
 
-`appiumConfig`を使用して、セッションごとにAppiumサーバー接続を上書きできます：
+`appiumConfig`を使用して、セッションごとにAppiumサーバー接続を上書きします：
 
 ```js
 start_session({
@@ -261,23 +277,44 @@ start_session({
 
 #### `appiumConfig`
 
-<Option type={`{ host?: string; port?: number; path?: string }`} required="No">
+<Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
-Appiumサーバー接続。デフォルトは`{ host: "127.0.0.1", port: 4723, path: "/" }`です。
+Appiumサーバー接続。デフォルトは`APPIUM_*`環境変数の値で、それらが未設定の場合は`{ host: "127.0.0.1", port: 4723, path: "/" }`です。
+
+</Option>
+## Electronセッションオプション
+
+`platform: "electron"`セッション用のオプションです。Electronはローカルでのみ実行され（`provider: "local"`）、サーバーがそのライフサイクルを管理します。Electronセッションはアタッチできず、`close_session`でデタッチすることもできません。
+
+`electronRootDir`、または`appBinaryPath`か`appEntryPoint`を含む`wdio:electronServiceOptions`を持つ`capabilities`で、セッションの対象アプリを指定します。
+
+### `electronRootDir`
+
+<Option type="string" required="Conditional">
+
+Electron BuilderまたはForgeの設定を検出するために使用されるプロジェクトルート。`capabilities`で`appBinaryPath`または`appEntryPoint`を含む`wdio:electronServiceOptions`が設定されていない限り必須です。
+
+</Option>
+### `electronDeeplinkScheme`
+
+<Option type="string" required="No">
+
+`trigger_electron_deeplink`が使用するURIスキーム（コロンなし、例：`myapp`）。小文字で保存されます。
 
 </Option>
 ## クラウドプロバイダーオプション
 
 ### 認証情報
 
-各クラウドプロバイダーには、それぞれ固有の環境変数が必要です：
+各クラウドプロバイダーには、それぞれ独自の環境変数が必要です：
 
-| プロバイダー | ユーザー名変数          | アクセスキー変数          |
-| ------------ | ----------------------- | ------------------------- |
-| BrowserStack | `BROWSERSTACK_USERNAME` | `BROWSERSTACK_ACCESS_KEY` |
-| Sauce Labs   | `SAUCE_USERNAME`        | `SAUCE_ACCESS_KEY`        |
-| TestMu       | `TESTMU_USERNAME`       | `TESTMU_ACCESS_KEY`       |
-| TestingBot   | `TESTINGBOT_KEY`        | `TESTINGBOT_SECRET`       |
+| プロバイダー | ユーザー名の変数             | アクセスキーの変数        |
+| ------------ | ---------------------------- | ------------------------- |
+| BrowserStack | `BROWSERSTACK_USERNAME`      | `BROWSERSTACK_ACCESS_KEY` |
+| Sauce Labs   | `SAUCE_USERNAME`             | `SAUCE_ACCESS_KEY`        |
+| TestMu       | `TESTMU_USERNAME`            | `TESTMU_ACCESS_KEY`       |
+| TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       |
+| Digital.ai   | `DIGITALAI_CLOUD_URL` (host) | `DIGITALAI_ACCESS_KEY`    |
 
 MCPサーバーを起動する前にこれらを設定してください。
 
@@ -292,33 +329,33 @@ Sauce Labsのデータセンターリージョン。他のプロバイダーで�
 
 <Option type={`boolean | "external"`} default="false" required="No">
 
-クラウドプロバイダーセッションでローカルトンネルルーティングを有効にします（localhost、ステージング環境、内部サービスへのアクセス）。
+クラウドプロバイダーセッションでローカルトンネルルーティングを有効にします（localhost、ステージング環境、内部サービスへのアクセス）。トンネルを起動するのはBrowserStack、Sauce Labs、TestMu、TestingBotのみです。Digital.aiはトンネルをサポートしていないため、このフラグは効果がありません。
 
 -   `true` — セッション前にトンネルを自動起動し、クローズ時に停止します
--   `"external"` — トンネルがすでに外部で実行されている場合；プロバイダーに適したフラグのみを設定します
+-   `"external"` — トンネルがすでに外部で実行中です。プロバイダーに適したフラグのみを設定します
 
-`true`を使用する前に、お使いのOSとアーキテクチャに固有のセットアップ手順について、プロバイダーのlocal-binaryリソース（`wdio://browserstack/local-binary`、`wdio://saucelabs/local-binary`、`wdio://testmu/local-binary`、または`wdio://testingbot/local-binary`）を参照してください。
+`true`を使用する前に、プロバイダーのlocal-binaryリソース（`wdio://browserstack/local-binary`、`wdio://saucelabs/local-binary`、`wdio://testmu/local-binary`、または`wdio://testingbot/local-binary`）を読んで、お使いのOSとアーキテクチャに固有のセットアップ手順を確認してください。
 
 </Option>
 ### `tunnelName`
 
 <Option type="string" required="No">
 
-トンネル識別名。`tunnel: "external"`の場合、実行中のトンネルと一致させるために必須です。`tunnel: true`の場合、指定されていなければ一意の名前が自動生成されます。
+トンネル識別名。`tunnel: "external"`の場合、実行中のトンネルと一致させるために必須です。`tunnel: true`の場合、指定されなければ一意の名前が自動生成されます。
 
 </Option>
 ### `reporting`
 
 <Option type={`{ project?: string; build?: string; session?: string }`} required="No">
 
-プロバイダーのダッシュボードに表示されるクラウドプロバイダーのセッションラベル。BrowserStack、Sauce Labs、TestMu、TestingBotで同じように機能します。
+プロバイダーのダッシュボードに表示されるクラウドプロバイダーのセッションラベル。BrowserStack、Sauce Labs、TestMu、TestingBotで同様に機能します。Digital.aiはセッションラベル（設定されていない場合はプロジェクトラベル）をテスト名として使用し、`build`は送信されません。
 
 </Option>
 ### `trace`
 
 <Option type="boolean" default="false" required="No">
 
-トレース記録を有効にします。`close_session`時に、Playwright互換の`.trace` zipファイルが`.trace/`に保存されます。トレースは[player.vibium.dev](https://player.vibium.dev)で表示できます。
+トレース記録を有効にします。セッションがクローズされるか、後続の`start_session`によって置き換えられると、サーバーはPlaywright互換のzipを作業ディレクトリ内の`.trace/`に`<timestamp>-<id8>.zip`という名前で書き出します。`<timestamp>`は`:`と`.`を`-`に置き換えたISO時刻で、`<id8>`はセッションIDの先頭8文字です。[トレースの表示](#viewing-traces)を参照してください。
 
 </Option>
 ## 要素検出オプション
@@ -329,7 +366,7 @@ Sauce Labsのデータセンターリージョン。他のプロバイダーで�
 
 <Option type="boolean" default="false" required="No">
 
-現在のビューポートに表示されている要素のみを返します。長いページで結果を減らすには`true`に設定してください。
+現在のビューポートに表示されている要素のみを返します。長いページで結果を減らすには`true`に設定します。
 
 </Option>
 ### `includeContainers`
@@ -338,9 +375,9 @@ Sauce Labsのデータセンターリージョン。他のプロバイダーで�
 
 コンテナ/レイアウト要素を結果に含めます：
 
-**Androidコンテナ：** `ViewGroup`、`FrameLayout`、`LinearLayout`、`RelativeLayout`、`ConstraintLayout`、`ScrollView`、`RecyclerView`
+**Androidのコンテナ：** `ViewGroup`、`FrameLayout`、`LinearLayout`、`RelativeLayout`、`ConstraintLayout`、`ScrollView`、`RecyclerView`
 
-**iOSコンテナ：** `View`、`StackView`、`CollectionView`、`ScrollView`、`TableView`
+**iOSのコンテナ：** `View`、`StackView`、`CollectionView`、`ScrollView`、`TableView`
 
 </Option>
 ### `includeBounds`
@@ -365,7 +402,7 @@ Sauce Labsのデータセンターリージョン。他のプロバイダーで�
 
 結果を返す前にスキップする要素の数。
 
-**例：** 21〜40番目の要素を取得：
+**例：** 21～40番目の要素を取得する：
 ```text
 Get elements with limit 20 and offset 20
 ```
@@ -373,7 +410,7 @@ Get elements with limit 20 and offset 20
 </Option>
 ## アクセシビリティツリーオプション
 
-`get_accessibility_tree`ツール用のオプションです（ブラウザのみ）。
+`get_accessibility_tree`ツール用のオプションです。このツールはElectronセッションでのみ一覧表示されます。ブラウザでは`snapshot`を使用します。
 
 ### `limit`
 
@@ -397,7 +434,7 @@ Get elements with limit 20 and offset 20
 
 **一般的なロール：** `button`、`link`、`textbox`、`checkbox`、`radio`、`heading`、`img`、`listitem`
 
-**例：** ボタンとリンクのみを取得：
+**例：** ボタンとリンクのみを取得する：
 ```text
 Get accessibility tree filtered to button and link roles
 ```
@@ -407,62 +444,86 @@ Get accessibility tree filtered to button and link roles
 
 `get_screenshot`ツールはパラメータを取りません。スクリーンショットは自動的に処理されます：
 
-| 最適化         | 値       | 説明                                                   |
-| -------------- | -------- | ------------------------------------------------------ |
-| 最大サイズ     | 2000px   | 2000pxを超える画像は縮小されます                       |
-| 最大ファイルサイズ | 1MB  | 画像は1MB未満に収まるよう圧縮されます                  |
-| 形式           | PNG/JPEG | 最大圧縮のPNG；サイズの都合で必要な場合はJPEG          |
+| 最適化           | 値       | 説明                                                   |
+| ---------------- | -------- | ------------------------------------------------------ |
+| 最大寸法         | 2000px   | 2000pxより大きい画像は縮小されます                     |
+| 最大ファイルサイズ | 1MB      | 画像は1MB未満に収まるよう圧縮されます                  |
+| 形式             | PNG/JPEG | 最大圧縮のPNG。サイズ上必要な場合はJPEG                |
+
+## トレースの表示
+
+`wdio-show-trace`は`@wdio/mcp`パッケージのbinです。1つのトレースzipをローカルポートで配信し、[player.vibium.dev](https://player.vibium.dev)のトレースビューアーで開きます。
+
+```sh
+# Newest zip in ./.trace
+npx -p @wdio/mcp wdio-show-trace
+
+# A specific zip
+npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
+```
+
+パスを指定しない場合は、`./.trace`内で更新日時が最も新しい`.zip`を開きます。サーバーを停止するにはCtrl+Cを押します。
 
 ## セッションの動作
 
-### セッションタイプ
+### セッションの種類
 
-| タイプ    | 説明                   | 自動デタッチ                                 |
-| --------- | ---------------------- | -------------------------------------------- |
-| `browser` | ブラウザセッション     | いいえ                                       |
-| `ios`     | iOSアプリセッション    | はい（`noReset: true`または`appPath`なしの場合） |
-| `android` | Androidアプリセッション | はい（`noReset: true`または`appPath`なしの場合） |
+| 種類       | 説明                   | 自動デタッチ                                   |
+| ---------- | ---------------------- | ---------------------------------------------- |
+| `browser`  | ブラウザセッション     | いいえ                                         |
+| `electron` | Electronアプリセッション | いいえ                                       |
+| `ios`      | iOSアプリセッション    | はい（`noReset: true`または`appPath`なしの場合） |
+| `android`  | Androidアプリセッション | はい（`noReset: true`または`appPath`なしの場合） |
 
-### シングルセッションモデル
+### 名前付きセッション
 
-MCPサーバーは**シングルセッションモデル**で動作します：
+サーバーは複数のセッションを同時に実行できます。すべてのセッションにはセッションIDがあり、名前を付けることもできます。
 
--   同時にアクティブにできるのは、1つのブラウザセッションまたはアプリセッションのみです
--   新しいセッションを開始すると、現在のセッションはクローズ/デタッチされます
--   セッションの状態は、ツール呼び出し間でグローバルに維持されます
+-   `start_session`または`attach_session`でセッションに`name`を付けます。名前は稼働中のセッション間で一意である必要があります。
+-   `onExisting: "close"`（デフォルト）はアクティブなセッションを置き換えます。`onExisting: "keep"`は既存のセッションを実行したままにします。すでにデフォルトのセッションが存在する場合、保持されたセッションはデフォルトにならないため、名前で指定してください。
+-   任意のツールに`session`（名前またはセッションID）を渡すと、そのセッションを対象にできます。指定しない場合、ツールはデフォルトのセッションに対して動作します。
+-   対象を指定した呼び出し、または複数のセッションが稼働中の状態での呼び出しの結果は、`[session: <name> (<id8>)]`で始まります。名前のないセッションは`[session: <id8>]`と表示されます。
+-   セッションのプラットフォームに該当しないツールは、そのセッションに対してエラーを返します。
+-   名前はサーバープロセスの実行中のみ有効です。
 
-### デタッチとクローズの違い
+```js
+start_session({ name: "shop", platform: "browser", browser: "chrome", navigationUrl: "https://example.com" })
+start_session({ name: "admin", onExisting: "keep", platform: "browser", browser: "firefox" })
+snapshot({ session: "admin" })
+```
 
-| アクション     | `detach: false`（クローズ）      | `detach: true`（デタッチ）                       |
-| -------------- | -------------------------------- | ------------------------------------------------ |
-| ブラウザ       | ブラウザを完全に閉じます         | ブラウザを実行したまま、WebDriverを切断します    |
-| モバイルアプリ | アプリを終了します               | アプリを現在の状態で実行したままにします         |
-| ユースケース   | 次のセッションをクリーンな状態で開始 | 状態の保持、手動での検査                     |
+### デタッチとクローズ
+
+| アクション   | `detach: false`（クローズ）      | `detach: true`（デタッチ）                         |
+| ------------ | -------------------------------- | -------------------------------------------------- |
+| ブラウザ     | ブラウザを完全に閉じる           | ブラウザを実行したまま、WebDriverを切断する        |
+| モバイルアプリ | アプリを終了する               | アプリを現在の状態のまま実行し続ける               |
+| ユースケース | 次のセッションのためのクリーンな状態 | 状態の保持、手動での検査                       |
 
 ## パフォーマンスに関する考慮事項
 
 ### ブラウザ自動化
 
 -   **ヘッドレスモード**は高速ですが、視覚要素はレンダリングされません
--   **ウィンドウサイズを小さくする**と、スクリーンショットのキャプチャ時間が短縮されます
--   **要素検出**は、単一のスクリプト実行で最適化されています
--   **スクリーンショットの最適化**により、効率的な処理のために画像を1MB未満に保ちます
+-   **ウィンドウサイズを小さくする**とスクリーンショットの取得時間が短縮されます
+-   **要素検出**は単一のスクリプト実行で最適化されています
+-   **スクリーンショットの最適化**により、効率的な処理のため画像は1MB未満に保たれます
 
 ### モバイル自動化
 
--   **XMLページソースの解析**は、わずか2回のHTTP呼び出しで済みます（従来の要素クエリでは600回以上）
--   **Accessibility IDセレクター**は最も高速で信頼性が高いです
+-   **XMLページソースの解析**は、わずか2回のHTTP呼び出ししか使用しません（従来の要素クエリでは600回以上）
+-   **Accessibility IDセレクター**が最も高速で信頼性があります
 -   **XPathセレクター**は最も低速です。最後の手段としてのみ使用してください
--   **ページネーション**（`limit`と`offset`）により、多数の要素を含む画面でのトークン使用量を削減できます
+-   **ページネーション**（`limit`と`offset`）により、多数の要素を持つ画面でのトークン使用量を削減できます
 
 ### トークン使用量のヒント
 
-| 設定                       | 効果                                                     |
-| -------------------------- | -------------------------------------------------------- |
-| `inViewportOnly: true`     | 画面外の要素を除外し、レスポンスサイズを削減します       |
-| `includeContainers: false` | レイアウト要素（ViewGroupなど）を除外します              |
-| `includeBounds: false`     | x/y/width/heightのデータを省略します                     |
-| ページネーション付きの`limit` | すべてを一度に処理するのではなく、要素をバッチで処理します |
+| 設定                       | 効果                                                  |
+| -------------------------- | ----------------------------------------------------- |
+| `inViewportOnly: true`     | 画面外の要素を除外し、レスポンスサイズを削減します    |
+| `includeContainers: false` | レイアウト要素（ViewGroupなど）を除外します           |
+| `includeBounds: false`     | x/y/width/heightのデータを省略します                  |
+| `limit`とページネーション  | すべてを一度に処理する代わりに、要素をバッチで処理します |
 
 ## Appiumサーバーのセットアップ
 
@@ -488,7 +549,7 @@ appium
 # カスタムホストとポートで起動
 appium --address 0.0.0.0 --port 4724
 
-# ログ出力付きで起動
+# ログ出力ありで起動
 appium --log-level debug
 
 # 特定のベースパスで起動
@@ -516,22 +577,22 @@ curl http://localhost:4723/status
 2. 手動で実行してみます：`npx @wdio/mcp`
 3. ハーネスのログでエラーを確認します
 
-### Appiumの接続に関する問題
+### Appium接続の問題
 
-1. Appiumが実行されていることを確認します：`curl http://localhost:4723/status`
+1. Appiumが実行中であることを確認します：`curl http://localhost:4723/status`
 2. `start_session`の`appiumConfig`がAppiumサーバーの設定と一致していることを確認します
-3. ファイアウォールがAppiumのポートでの接続を許可していることを確認します
+3. ファイアウォールがAppiumポートでの接続を許可していることを確認します
 
 ### セッションが開始しない
 
 1. **ブラウザ：** 対象のブラウザがインストールされていることを確認します
 2. **iOS：** Xcodeとシミュレーターが利用可能であることを確認します
-3. **Android：** `ANDROID_HOME`を確認し、エミュレーターが実行されていることを確認します
-4. 詳細なエラーメッセージについては、Appiumサーバーのログを確認します
+3. **Android：** `ANDROID_HOME`を確認し、エミュレーターが実行中であることを確認します
+4. 詳細なエラーメッセージについてはAppiumサーバーのログを確認します
 
 ### セッションのタイムアウト
 
 デバッグ中にセッションがタイムアウトする場合：
-1. セッション開始時に`newCommandTimeout`の値を増やします
-2. セッション間で状態を保持するために`noReset: true`を使用します
-3. アプリを実行したままにするために、クローズ時に`detach: true`を使用します
+1. セッション開始時に`newCommandTimeout`を増やします
+2. `noReset: true`を使用してセッション間で状態を保持します
+3. クローズ時に`detach: true`を使用してアプリを実行したままにします

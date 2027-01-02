@@ -1,14 +1,14 @@
 ---
 id: mocking
 title: Mockowanie
-description: "Mockuj funkcje, moduły i żądania sieciowe w testach komponentów z browser runnerem za pomocą fn, spyOn i mock z @wdio/browser-runner."
+description: "Mockuj funkcje, moduły i żądania sieciowe w testach komponentów uruchamianych w browser runnerze za pomocą fn, spyOn i mock z @wdio/browser-runner."
 ---
 
-Podczas pisania testów to tylko kwestia czasu, zanim będziesz musiał utworzyć „fałszywą” wersję wewnętrznej — lub zewnętrznej — usługi. Jest to powszechnie nazywane mockowaniem. WebdriverIO udostępnia funkcje narzędziowe, które ci w tym pomogą. Możesz użyć `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'`, aby uzyskać do nich dostęp. Więcej informacji o dostępnych narzędziach do mockowania znajdziesz w [dokumentacji API](/docs/api/modules#wdiobrowser-runner).
+Podczas pisania testów to tylko kwestia czasu, zanim będziesz musiał stworzyć „fałszywą” wersję wewnętrznej — lub zewnętrznej — usługi. Jest to powszechnie nazywane mockowaniem. WebdriverIO udostępnia funkcje pomocnicze, które Ci w tym pomogą. Możesz użyć `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'`, aby uzyskać do nich dostęp. Więcej informacji o dostępnych narzędziach do mockowania znajdziesz w [dokumentacji API](/docs/api/modules#wdiobrowser-runner).
 
 ## Funkcje
 
-Aby sprawdzić, czy określone funkcje obsługi (handlery) są wywoływane w ramach testów komponentów, moduł `@wdio/browser-runner` eksportuje prymitywy do mockowania, których możesz użyć do testowania, czy te funkcje zostały wywołane. Możesz zaimportować te metody poprzez:
+Aby sprawdzić, czy określone funkcje obsługi są wywoływane w ramach testów komponentów, moduł `@wdio/browser-runner` eksportuje prymitywy do mockowania, których możesz użyć do sprawdzenia, czy te funkcje zostały wywołane. Możesz zaimportować te metody poprzez:
 
 ```js
 import { fn, spyOn } from '@wdio/browser-runner'
@@ -45,7 +45,7 @@ describe('LoginForm', () => {
         await browser.keys(Key.Enter)
 
         /**
-         * sprawdź, czy handler został wywołany
+         * sprawdź, czy funkcja obsługi została wywołana
          */
         expect(onLogin).toBeCalledTimes(1)
         expect(onLogin).toBeCalledWith(expect.equal({
@@ -102,21 +102,21 @@ Oczywiście możesz również zainstalować i zaimportować dowolny inny framewo
 
 ## Moduły
 
-Mockuj lokalne moduły lub obserwuj biblioteki zewnętrzne, które są wywoływane w innym kodzie, co pozwala testować argumenty, wynik, a nawet ponownie zadeklarować ich implementację.
+Mockuj lokalne moduły lub obserwuj biblioteki zewnętrzne, które są wywoływane w innym kodzie, co pozwala testować argumenty, wyniki, a nawet ponownie zadeklarować ich implementację.
 
-Istnieją dwa sposoby mockowania funkcji: albo poprzez utworzenie funkcji mockującej do użycia w kodzie testu, albo poprzez napisanie ręcznego mocka, aby nadpisać zależność modułu.
+Istnieją dwa sposoby mockowania funkcji: albo poprzez utworzenie funkcji mockującej do użycia w kodzie testowym, albo poprzez napisanie ręcznego mocka, który nadpisze zależność modułu.
 
 ### Mockowanie importów plików
 
-Wyobraźmy sobie, że nasz komponent importuje metodę narzędziową z pliku, aby obsłużyć kliknięcie.
+Wyobraźmy sobie, że nasz komponent importuje z pliku metodę pomocniczą do obsługi kliknięcia.
 
 ```js title=utils.js
 export function handleClick () {
-    // implementacja handlera
+    // implementacja funkcji obsługi
 }
 ```
 
-W naszym komponencie handler kliknięcia jest używany w następujący sposób:
+W naszym komponencie funkcja obsługi kliknięcia jest używana w następujący sposób:
 
 ```ts title=LitComponent.js
 import { handleClick } from './utils.js'
@@ -171,9 +171,9 @@ class Users {
 export default Users
 ```
 
-Teraz, aby przetestować tę metodę bez faktycznego odpytywania API (a tym samym bez tworzenia wolnych i niestabilnych testów), możemy użyć funkcji `mock(...)`, aby automatycznie zamockować moduł axios.
+Aby przetestować tę metodę bez faktycznego odpytywania API (a tym samym tworzenia wolnych i niestabilnych testów), możemy użyć funkcji `mock(...)`, aby automatycznie zamockować moduł axios.
 
-Po zamockowaniu modułu możemy dostarczyć [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue) dla `.get`, która zwraca dane, względem których nasz test ma wykonać asercje. W efekcie mówimy, że chcemy, aby `axios.get('/users.json')` zwracało fałszywą odpowiedź.
+Po zamockowaniu modułu możemy dostarczyć [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue) dla `.get`, który zwraca dane, względem których nasz test ma wykonać asercje. W praktyce mówimy, że chcemy, aby `axios.get('/users.json')` zwracało fałszywą odpowiedź.
 
 ```js title=users.test.js
 import axios from 'axios'; // importuje zdefiniowany mock
@@ -196,7 +196,7 @@ describe('User API', () => {
         const resp = {data: users}
         axios.get.mockResolvedValue(resp)
 
-        // lub możesz użyć poniższego, w zależności od przypadku użycia:
+        // lub, w zależności od przypadku użycia, możesz użyć:
         // axios.get.mockImplementation(() => Promise.resolve(resp))
 
         const data = await Users.all()
@@ -207,7 +207,7 @@ describe('User API', () => {
 
 ## Częściowe mocki
 
-Można zamockować podzbiory modułu, a reszta modułu może zachować swoją rzeczywistą implementację:
+Można zamockować podzbiór modułu, a reszta modułu może zachować swoją rzeczywistą implementację:
 
 ```js title=foo-bar-baz.js
 export const foo = 'foo';
@@ -223,7 +223,7 @@ import defaultExport, { bar, foo } from './foo-bar-baz.js';
 
 mock('./foo-bar-baz.js', async (originalModule) => {
     // Zamockuj domyślny eksport i nazwany eksport 'foo'
-    // oraz przekaż nazwane eksporty z oryginalnego modułu
+    // oraz przekaż nazwany eksport z oryginalnego modułu
     return {
         __esModule: true,
         ...originalModule,
@@ -246,9 +246,9 @@ describe('partial mock', () => {
 
 ## Ręczne mocki
 
-Ręczne mocki definiuje się, pisząc moduł w podkatalogu `__mocks__/` (zobacz także opcję `automockDir`). Jeśli mockowany moduł jest modułem Node (np. `lodash`), mock powinien zostać umieszczony w katalogu `__mocks__` i zostanie automatycznie zamockowany. Nie ma potrzeby jawnego wywoływania `mock('module_name')`.
+Ręczne mocki definiuje się poprzez napisanie modułu w podkatalogu `__mocks__/` (zobacz także opcję `automockDir`). Jeśli mockowany moduł jest modułem Node (np. `lodash`), mock należy umieścić w katalogu `__mocks__`, a moduł zostanie zamockowany automatycznie. Nie ma potrzeby jawnego wywoływania `mock('module_name')`.
 
-Moduły z zakresem (scoped modules, znane również jako scoped packages) można mockować, tworząc plik w strukturze katalogów odpowiadającej nazwie modułu z zakresem. Na przykład, aby zamockować moduł z zakresem o nazwie `@scope/project-name`, utwórz plik `__mocks__/@scope/project-name.js`, odpowiednio tworząc katalog `@scope/`.
+Moduły z zakresem (znane również jako scoped packages) można mockować, tworząc plik w strukturze katalogów odpowiadającej nazwie modułu z zakresem. Na przykład, aby zamockować moduł z zakresem o nazwie `@scope/project-name`, utwórz plik `__mocks__/@scope/project-name.js`, tworząc odpowiednio katalog `@scope/`.
 
 ```
 .
@@ -272,14 +272,14 @@ unmock('lodash')
 
 ## Hoisting
 
-Aby mockowanie działało w przeglądarce, WebdriverIO przepisuje pliki testowe i przenosi (hoistuje) wywołania mocków ponad wszystko inne (zobacz także [ten wpis na blogu](https://www.coolcomputerclub.com/posts/jest-hoist-await/) o problemie hoistingu w Jest). Ogranicza to sposób, w jaki możesz przekazywać zmienne do resolvera mocka, np.:
+Aby mockowanie działało w przeglądarce, WebdriverIO przepisuje pliki testowe i przenosi wywołania mocków ponad wszystko inne (zobacz także [ten wpis na blogu](https://www.coolcomputerclub.com/posts/jest-hoist-await/) o problemie hoistingu w Jest). Ogranicza to sposób, w jaki można przekazywać zmienne do resolvera mocka, np.:
 
 ```js title=component.test.js
 import dep from 'dependency'
 const variable = 'foobar'
 
 /**
- * ❌ to nie działa, ponieważ `dep` i `variable` nie są zdefiniowane wewnątrz resolvera mocka
+ * ❌ to nie zadziała, ponieważ `dep` i `variable` nie są zdefiniowane wewnątrz resolvera mocka
  */
 mock('./some/module.ts', () => ({
     exportA: dep,
@@ -308,6 +308,6 @@ mock('./some/module.ts', async () => {
 
 Jeśli szukasz sposobu na mockowanie żądań przeglądarki, np. wywołań API, przejdź do sekcji [Request Mock and Spies](/docs/mocksandspies).
 
-W testach komponentów używaj dla `browser.mock()` wzorca bezwzględnego URL ze stałym protokołem i nazwą hosta, takiego jak `https://api.webdriver.io/api/*`. Wzorzec bez hosta, taki jak `*/api/*`, przechwytuje każde żądanie strony, w tym ruch samego browser runnera związany z Vite i sterownikiem.
+W testach komponentów używaj dla `browser.mock()` bezwzględnego wzorca URL ze stałym protokołem i nazwą hosta, np. `https://api.webdriver.io/api/*`. Wzorzec bez hosta, taki jak `*/api/*`, przechwytuje każde żądanie strony, w tym własny ruch Vite i sterownika browser runnera.
 
-Używaj pojedynczego `*`, który dopasowuje również ukośniki. Kolejne symbole wieloznaczne przed stałym tekstem, takie jak `**/api/**` lub `**/data.json`, mogą powodować nadmierny backtracking wyrażeń regularnych na niepowiązanych adresach URL i zawiesić test. Zobacz [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548), [issue #15739](https://github.com/webdriverio/webdriverio/issues/15739) oraz [ostrzeżenie dotyczące symboli wieloznacznych w URL](/docs/mocksandspies#creating-a-mock).
+Pojedyncza `*` dopasowuje również ukośniki. We wzorcu w postaci ciągu znaków `**` działa tak samo jak `*`; w obiekcie `URLPattern` używaj pojedynczej `*`. Zobacz [tworzenie mocka](/docs/mocksandspies#creating-a-mock).

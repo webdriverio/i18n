@@ -1,42 +1,42 @@
 ---
 id: writing-tests
 title: Escrevendo Testes
-description: "Escreva testes WebdriverIO para aplicativos Flutter alternando para o contexto Flutter e interagindo com widgets através da extensão flutter_driver."
+description: "Escreva testes WebdriverIO para aplicativos Flutter alternando para o contexto Flutter e interagindo com widgets por meio da extensão flutter_driver."
 ---
 
 Esta seção aborda a estrutura prática para criar cenários de teste automatizados e como interagir diretamente com a árvore de componentes interna do Flutter usando o WebdriverIO.
 
-### Por que a Troca de Contexto é Necessária?
+### Por que a troca de contexto é necessária?
 
-Ao iniciar uma sessão de automação com o Appium, o driver começa a execução mapeando o contexto nativo do sistema operacional, conhecido como `NATIVE_APP`. Esse contexto só consegue ver o shell nativo que envolve o aplicativo (como a barra de status do sistema ou diálogos nativos do Android/iOS).
+Ao iniciar uma sessão de automação com o Appium, o driver começa a execução mapeando o contexto nativo do sistema operacional, conhecido como `NATIVE_APP`. Esse contexto só consegue enxergar a camada nativa que envolve o aplicativo (como a barra de status do sistema ou diálogos nativos do Android/iOS).
 
-Como o Flutter renderiza sua interface de usuário dentro de um Canvas isolado, os elementos internos ficam invisíveis no contexto `NATIVE_APP`. Para enviar comandos diretamente à extensão de teste do Flutter (`flutter_driver`), devemos alternar explicitamente o foco da automação para o contexto `FLUTTER`. Sem essa troca, qualquer tentativa de localizar um Widget resultará em um erro de elemento não encontrado.
+Como o Flutter renderiza sua interface de usuário dentro de um Canvas isolado, os elementos internos ficam invisíveis no contexto `NATIVE_APP`. Para enviar comandos diretamente à extensão de teste do Flutter (`flutter_driver`), precisamos alternar explicitamente o foco da automação para o contexto `FLUTTER`. Sem essa troca, qualquer tentativa de localizar um Widget resultará em um erro de elemento não encontrado.
 
 :::tip Boa Prática: Sempre Troque o Contexto no `beforeEach`
-É uma boa prática recomendada incluir `await driver.switchContext('FLUTTER')` em um hook `beforeEach` em todos os arquivos de teste. Isso garante que cada teste comece a execução no contexto `FLUTTER`, evitando instabilidade ou vazamento de estado caso um teste anterior tenha alternado para `NATIVE_APP` (por exemplo, para lidar com diálogos de permissão do sistema operacional) ou caso uma sessão redefina o contexto ativo.
+É uma boa prática recomendada incluir `await driver.switchContext('FLUTTER')` em um hook `beforeEach` em todos os arquivos de teste. Isso garante que todo teste comece a execução no contexto `FLUTTER`, evitando instabilidade ou vazamento de estado caso um teste anterior tenha trocado para `NATIVE_APP` (por exemplo, para lidar com diálogos de permissão do sistema operacional) ou caso uma sessão redefina o contexto ativo.
 :::
 
-### Por que o `appium-flutter-finder` é Necessário?
+### Por que o `appium-flutter-finder` é necessário?
 
-Os seletores tradicionais do WebdriverIO, como `$('~selector')` ou `$('#id')`, são projetados para localizar elementos usando estratégias destinadas a interfaces Web ou nativas de dispositivos móveis (como resource IDs ou XPath).
+Os seletores tradicionais do WebdriverIO, como `$('~selector')` ou `$('#id')`, são projetados para localizar elementos usando estratégias voltadas para interfaces Web ou nativas móveis (como resource IDs ou XPath).
 
-O Flutter gerencia seus próprios elementos internos e utiliza métodos de busca proprietários (como `byValueKey`, `byText`, `byType`). A biblioteca `appium-flutter-finder` é necessária porque atua como um tradutor: ela expõe essas estratégias de localização específicas do Flutter em um formato serializado (Base64/JSON) que o `appium-flutter-driver` consegue interpretar e executar dentro da Máquina Virtual (VM) do Dart.
+O Flutter gerencia seus próprios elementos internos e usa métodos de busca proprietários (como `byValueKey`, `byText`, `byType`). A biblioteca `appium-flutter-finder` é necessária porque atua como um tradutor: ela expõe essas estratégias de localização específicas do Flutter em um formato serializado (Base64/JSON) que o `appium-flutter-driver` consegue interpretar e executar dentro da Máquina Virtual (VM) do Dart.
 
 ### Exemplos Práticos de Teste
 
-Documentamos cenários comuns usando o `appium-flutter-finder` para localizar widgets, combinado com comandos de extensão diretos executados através de `driver.execute('flutter:<command>')`.
+Documentamos cenários comuns usando o `appium-flutter-finder` para localizar widgets, combinado com comandos diretos da extensão executados por meio de `driver.execute('flutter:<command>')`.
 
-:::info Comandos de Extensão e Finders do Flutter Driver
+:::info Comandos e Finders da Extensão Flutter Driver
 O `appium-flutter-driver` fornece comandos especializados para interagir com aplicativos Flutter, incluindo:
 - `flutter:waitFor`: Aguarda até que um widget fique visível.
 - `flutter:waitForAbsent`: Aguarda até que um widget desapareça.
-- `flutter:scroll` / `flutter:scrollIntoView` / `flutter:scrollUntilVisible`: Gerencia a rolagem dentro de visualizações roláveis.
+- `flutter:scroll` / `flutter:scrollIntoView` / `flutter:scrollUntilVisible`: Lida com a rolagem dentro de visualizações roláveis.
 - `flutter:setTextEntryEmulation`: Configura o comportamento da entrada de texto.
 
 Para a lista completa de comandos disponíveis, parâmetros e tipos de retorno, consulte a [Documentação de Comandos do Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands), o [código-fonte do Finder para Node.js](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) e o [appium-flutter-finder no npm](https://www.npmjs.com/package/appium-flutter-finder).
 :::
 
-### Exemplo A — Interação simples (fluxo do Contador)
+### Exemplo A — Interação simples (fluxo do contador)
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### Exemplo B — Navegação Estável (Evitando Timeouts)
+### Exemplo B — Navegação estável (evitando timeouts)
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### Exemplo C — Alternando Contextos (Diálogos Nativos do SO e Permissões)
+### Exemplo C — Troca de contextos (diálogos nativos do sistema operacional e permissões)
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -107,19 +107,19 @@ describe('Flutter & Native Context Switching Flow', () => {
     });
 
     it('The user should trigger a native dialog, interact with OS controls, and return to Flutter context.', async () => {
-        // 1. No contexto FLUTTER: clique no widget que aciona um diálogo de permissão ou alerta do SO
+        // 1. No contexto FLUTTER: clica no widget que aciona um diálogo de permissão ou alerta do sistema operacional
         const buttonRequestPermission = find.byValueKey('request_permission_button');
         await driver.elementClick(buttonRequestPermission);
 
-        // 2. Alterne para o contexto NATIVE_APP para interagir com o diálogo do SO
+        // 2. Troca para o contexto NATIVE_APP para interagir com o diálogo do sistema operacional
         await driver.switchContext('NATIVE_APP');
 
-        // Localize e clique no botão nativo usando seletores padrão do WebdriverIO
+        // Localiza e clica no botão nativo usando seletores padrão do WebdriverIO
         const nativeAllowButton = await $('//*[@text="Allow" or @text="While using the app" or @label="Allow"]');
         await nativeAllowButton.waitForDisplayed();
         await nativeAllowButton.click();
 
-        // 3. Volte para o contexto FLUTTER para continuar verificando os widgets do Flutter
+        // 3. Volta para o contexto FLUTTER para continuar verificando os widgets do Flutter
         await driver.switchContext('FLUTTER');
 
         const permissionStatusText = find.byValueKey('permission_status_text');
@@ -132,7 +132,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 
 ## Fluxo de Build e Execução
 
-Para garantir que suas alterações recentes no código Dart e nas Keys estejam visíveis para os testes, siga sempre estes passos:
+Para garantir que suas alterações recentes no código Dart e nas Keys fiquem visíveis para os testes, sempre siga estes passos:
 
 ```bash
 flutter build apk -t lib/main_e2e.dart --debug

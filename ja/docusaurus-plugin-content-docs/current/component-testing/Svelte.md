@@ -1,14 +1,14 @@
 ---
 id: svelte
 title: Svelte
-description: "svelteプリセットを使用してSvelteプロジェクトにWebdriverIOブラウザランナーをセットアップし、Testing Libraryでコンポーネントテストを作成します。"
+description: "svelteプリセットを使用してSvelteプロジェクト向けにWebdriverIOのブラウザランナーをセットアップし、Testing Libraryでコンポーネントテストを作成します。"
 ---
 
-[Svelte](https://svelte.dev/)は、ユーザーインターフェースを構築するための革新的な新しいアプローチです。ReactやVueのような従来のフレームワークが処理の大部分をブラウザ内で行うのに対し、Svelteはその処理をアプリのビルド時に行われるコンパイルステップに移行します。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Svelteコンポーネントを実際のブラウザで直接テストできます。
+[Svelte](https://svelte.dev/)は、ユーザーインターフェースを構築するための根本的に新しいアプローチです。ReactやVueのような従来のフレームワークが処理の大部分をブラウザ内で行うのに対し、Svelteはその処理をアプリのビルド時に実行されるコンパイルステップに移します。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Svelteコンポーネントを実際のブラウザで直接テストできます。
 
 ## セットアップ
 
-SvelteプロジェクトでWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`svelte`を選択してください。例:
+SvelteプロジェクトにWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`svelte`を選択してください。例：
 
 ```js
 // wdio.conf.js
@@ -27,13 +27,13 @@ export const config = {
 
 :::
 
-Svelteプリセットを使用するには、`@sveltejs/vite-plugin-svelte`がインストールされている必要があります。また、コンポーネントをテストページにレンダリングするために[Testing Library](https://testing-library.com/)の使用を推奨します。そのため、以下の追加の依存関係をインストールする必要があります:
+Svelteプリセットには`@sveltejs/vite-plugin-svelte`のインストールが必要です。また、コンポーネントをテストページにレンダリングするために[Testing Library](https://testing-library.com/)の使用をお勧めします。そのため、以下の追加の依存関係をインストールする必要があります：
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
 ```
 
-その後、次のコマンドを実行してテストを開始できます:
+その後、次のコマンドを実行してテストを開始できます：
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -41,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## テストの作成
 
-次のようなSvelteコンポーネントがあるとします:
+次のようなSvelteコンポーネントがあるとします：
 
 ```html title="./components/Component.svelte"
 <script>
@@ -58,7 +58,7 @@ npx wdio run ./wdio.conf.js
 <button on:click="{handleClick}">{buttonText}</button>
 ```
 
-テストでは、`@testing-library/svelte`の`render`メソッドを使用してコンポーネントをテストページにアタッチします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をするWebdriverIOのコマンドを使用することを推奨します。例:
+テストでは、`@testing-library/svelte`の`render`メソッドを使用してコンポーネントをテストページにアタッチします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をするWebdriverIOのコマンドを使用することをお勧めします。例：
 
 ```ts title="svelte.test.js"
 import expect from 'expect'

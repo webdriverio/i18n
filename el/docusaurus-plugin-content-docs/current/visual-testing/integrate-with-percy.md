@@ -4,15 +4,15 @@ title: Για Web Εφαρμογές
 description: "Ενσωματώστε τα τεστ WebdriverIO για web εφαρμογές με το BrowserStack Percy για οπτικό έλεγχο, από τη δημιουργία ενός project έως την εκτέλεση builds."
 ---
 
-## Ενσωματώστε τα τεστ WebdriverIO σας με το Percy
+## Ενσωματώστε τα τεστ WebdriverIO με το Percy
 
-Πριν από την ενσωμάτωση, μπορείτε να εξερευνήσετε το [εκπαιδευτικό υλικό δείγματος build του Percy για το WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
-Ενσωματώστε τα αυτοματοποιημένα τεστ WebdriverIO σας με το BrowserStack Percy. Ακολουθεί μια επισκόπηση των βημάτων ενσωμάτωσης:
+Πριν από την ενσωμάτωση, μπορείτε να εξερευνήσετε το [εκπαιδευτικό οδηγό δείγματος build του Percy για το WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Ενσωματώστε τα αυτοματοποιημένα τεστ WebdriverIO με το BrowserStack Percy. Ακολουθεί μια επισκόπηση των βημάτων ενσωμάτωσης:
 
 ### Βήμα 1: Δημιουργήστε ένα Percy project
-[Συνδεθείτε](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) στο Percy. Στο Percy, δημιουργήστε ένα project τύπου Web και, στη συνέχεια, δώστε του ένα όνομα. Αφού δημιουργηθεί το project, το Percy δημιουργεί ένα token. Σημειώστε το. Θα πρέπει να το χρησιμοποιήσετε για να ορίσετε τη μεταβλητή περιβάλλοντος στο επόμενο βήμα.
+[Συνδεθείτε](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) στο Percy. Στο Percy, δημιουργήστε ένα project τύπου Web και, στη συνέχεια, δώστε του όνομα. Αφού δημιουργηθεί το project, το Percy παράγει ένα token. Σημειώστε το. Θα πρέπει να το χρησιμοποιήσετε για να ορίσετε τη μεταβλητή περιβάλλοντος στο επόμενο βήμα.
 
-Για λεπτομέρειες σχετικά με τη δημιουργία ενός project, δείτε [Δημιουργία ενός Percy project](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Για λεπτομέρειες σχετικά με τη δημιουργία ενός project, δείτε [Δημιουργία Percy project](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
 ### Βήμα 2: Ορίστε το token του project ως μεταβλητή περιβάλλοντος
 
@@ -36,8 +36,8 @@ npm install --save-dev @percy/cli @percy/webdriverio
 
 ### Βήμα 4: Ενημερώστε το script των τεστ σας
 
-Εισαγάγετε τη βιβλιοθήκη Percy για να χρησιμοποιήσετε τη μέθοδο και τα χαρακτηριστικά που απαιτούνται για τη λήψη στιγμιοτύπων οθόνης.
-Το ακόλουθο παράδειγμα χρησιμοποιεί τη συνάρτηση percySnapshot() σε ασύγχρονη λειτουργία (async mode):
+Κάντε import τη βιβλιοθήκη Percy για να χρησιμοποιήσετε τη μέθοδο και τα χαρακτηριστικά που απαιτούνται για τη λήψη στιγμιότυπων οθόνης.
+Το ακόλουθο παράδειγμα χρησιμοποιεί τη συνάρτηση percySnapshot() σε ασύγχρονη (async) λειτουργία:
 
 ```sh
 import percySnapshot from '@percy/webdriverio';
@@ -115,14 +115,14 @@ percy exec -- wdio wdio.conf.js
 ```
 
 ## Επισκεφθείτε τις ακόλουθες σελίδες για περισσότερες λεπτομέρειες:
-- [Ενσωματώστε τα τεστ WebdriverIO σας με το Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
+- [Ενσωματώστε τα τεστ WebdriverIO με το Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Σελίδα μεταβλητών περιβάλλοντος](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Ενσωμάτωση μέσω του BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) αν χρησιμοποιείτε το BrowserStack Automate.
 
 
-| Πόρος                                                                                                                                                               | Περιγραφή                         |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
+| Πόρος                                                                                                                                                               | Περιγραφή                              |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------|
 | [Επίσημη τεκμηρίωση](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)        | Τεκμηρίωση του Percy για το WebdriverIO |
-| [Δείγμα build - Εκπαιδευτικό υλικό](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Εκπαιδευτικό υλικό του Percy για το WebdriverIO |
-| [Επίσημο βίντεο](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                              | Οπτικός έλεγχος με το Percy       |
-| [Blog](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Παρουσίαση του Visual Reviews 2.0 |
+| [Δείγμα build - Οδηγός](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)   | Οδηγός του Percy για το WebdriverIO     |
+| [Επίσημο βίντεο](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                              | Οπτικός έλεγχος με το Percy            |
+| [Blog](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Παρουσίαση του Visual Reviews 2.0      |

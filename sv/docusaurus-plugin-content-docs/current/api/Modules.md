@@ -1,9 +1,10 @@
 ---
 id: modules
 title: Moduler
+description: Översikt över de moduler som WebdriverIO publicerar till NPM och andra register och som du kan använda för att bygga ditt eget automatiseringsramverk.
 ---
 
-WebdriverIO publicerar olika moduler till NPM och andra register som du kan använda för att bygga ditt eget automationsramverk. Se mer dokumentation om WebdriverIO-installationstyper [här](/docs/setuptypes).
+WebdriverIO publicerar olika moduler till NPM och andra register som du kan använda för att bygga ditt eget automatiseringsramverk. Se mer dokumentation om WebdriverIO-installationstyper [här](/docs/setuptypes).
 
 ## `webdriver` och `devtools`
 
@@ -11,14 +12,14 @@ Protokollpaketen ([`webdriver`](https://www.npmjs.com/package/webdriver) och [`d
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-Startar en ny session med specifika capabilities. Baserat på sessionssvaret tillhandahålls kommandon från olika protokoll.
+Startar en ny session med specifika capabilities. Baserat på sessionssvaret kommer kommandon från olika protokoll att tillhandahållas.
 
 ##### Parametrar
 
 - `options`: [WebDriver-alternativ](/docs/configuration#webdriver-options)
 - `modifier`: funktion som gör det möjligt att modifiera klientinstansen innan den returneras
 - `userPrototype`: egenskapsobjekt som gör det möjligt att utöka instansens prototyp
-- `customCommandWrapper`: funktion som gör det möjligt att omsluta funktionsanrop med extra funktionalitet
+- `customCommandWrapper`: funktion som gör det möjligt att omsluta funktionsanrop med funktionalitet
 
 ##### Returnerar
 
@@ -41,7 +42,7 @@ Ansluter till en pågående WebDriver- eller DevTools-session.
 - `attachInstance`: instans att ansluta en session till, eller åtminstone ett objekt med egenskapen `sessionId` (t.ex. `{ sessionId: 'xxx' }`)
 - `modifier`: funktion som gör det möjligt att modifiera klientinstansen innan den returneras
 - `userPrototype`: egenskapsobjekt som gör det möjligt att utöka instansens prototyp
-- `customCommandWrapper`: funktion som gör det möjligt att omsluta funktionsanrop med extra funktionalitet
+- `customCommandWrapper`: funktion som gör det möjligt att omsluta funktionsanrop med funktionalitet
 
 ##### Returnerar
 
@@ -71,11 +72,11 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-På liknande sätt som med protokollpaketen (`webdriver` och `devtools`) kan du också använda WebdriverIO-paketets API:er för att hantera sessioner. API:erna kan importeras med `import { remote, attach, multiRemote } from 'webdriverio` och innehåller följande funktionalitet:
+På samma sätt som med protokollpaketen (`webdriver` och `devtools`) kan du också använda WebdriverIO-paketets API:er för att hantera sessioner. API:erna kan importeras med `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` och innehåller följande funktionalitet:
 
 #### `remote(options, modifier)`
 
-Startar en WebdriverIO-session. Instansen innehåller alla kommandon som protokollpaketet, men med ytterligare högre ordningens funktioner, se [API-dokumentationen](/docs/api).
+Startar en WebdriverIO-session. Instansen innehåller alla kommandon som protokollpaketet har, men med ytterligare högre ordningens funktioner, se [API-dokumentationen](/docs/api).
 
 ##### Parametrar
 
@@ -149,9 +150,39 @@ console.log(await matrix.getTitle())
 // returnerar ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Ansluter en multi-remote-instans till sessioner som redan körs, t.ex. för att återanvända sessionerna från ett tidigare `multiRemote`-anrop. Om en instans inte lyckas ansluta avvisas funktionen med det felet och sessionerna förblir öppna: de tillhör anroparen. De instanser som lyckades ansluta stänger sin WebDriver Bidi-anslutning.
+
+##### Parametrar
+
+- `attachOptions`: ett objekt med nycklar som representerar webbläsarnamnet och [`attach`](#attachattachoptions)-alternativen för deras session (åtminstone `sessionId`)
+- `automationProtocol` (valfritt): automatiseringsprotokoll för multi-remote-instansen, som för `multiRemote`
+
+##### Returnerar
+
+- [Browser](/docs/api/browser)-objekt med de anslutna instanserna, i samma ordning som i `attachOptions`
+
+##### Exempel
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-Ett objekt som innehåller konstanter för specialtecken att använda med kommandot [`browser.keys`](/docs/api/browser/keys). Dessa konstanter representerar specialtangenter som kan skickas till webbläsaren, såsom `Enter`, `Tab`, `Escape`, piltangenter, funktionstangenter med mera.
+Ett objekt som innehåller konstanter för specialtecken att använda med kommandot [`browser.keys`](/docs/api/browser/keys). Dessa konstanter representerar specialtangenter som kan skickas till webbläsaren, som `Enter`, `Tab`, `Escape`, piltangenter, funktionstangenter med mera.
 
 ##### Exempel
 
@@ -164,7 +195,7 @@ await browser.keys(Key.Enter)
 // Använd Ctrl+A för att markera allt (fungerar plattformsoberoende)
 await browser.keys([Key.Ctrl, 'a'])
 
-// Navigera med piltangenter
+// Navigera med piltangenterna
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
@@ -181,7 +212,7 @@ Följande specialtangenter är tillgängliga via `Key`-objektet:
 | `Key.Shift` | Shift-tangent |
 | `Key.Alt` | Alt-tangent |
 | `Key.Command` | Command-tangent (Mac) |
-| `Key.NULL` | Null-/släpptangent — släpper alla modifieringstangenter som för närvarande hålls nere |
+| `Key.NULL` | Null-/släpptangent — släpper alla modifieringstangenter som för närvarande hålls nedtryckta |
 
 **Navigeringstangenter:**
 
@@ -220,12 +251,12 @@ Följande specialtangenter är tillgängliga via `Key`-objektet:
 | Konstant | Beskrivning |
 |----------|-------------|
 | `Key.Numpad0` - `Key.Numpad9` | Numeriskt tangentbord 0-9 |
-| `Key.Multiply` | Numeriskt tangentbord multiplikation |
-| `Key.Add` | Numeriskt tangentbord addition |
-| `Key.Separator` | Numeriskt tangentbord avgränsare |
-| `Key.Subtract` | Numeriskt tangentbord subtraktion |
-| `Key.Decimal` | Numeriskt tangentbord decimal |
-| `Key.Divide` | Numeriskt tangentbord division |
+| `Key.Multiply` | Numeriskt tangentbord Multiplicera |
+| `Key.Add` | Numeriskt tangentbord Addera |
+| `Key.Separator` | Numeriskt tangentbord Avgränsare |
+| `Key.Subtract` | Numeriskt tangentbord Subtrahera |
+| `Key.Decimal` | Numeriskt tangentbord Decimal |
+| `Key.Divide` | Numeriskt tangentbord Dividera |
 
 **Funktionstangenter:**
 
@@ -241,13 +272,13 @@ Följande specialtangenter är tillgängliga via `Key`-objektet:
 
 :::info Plattformsoberoende modifieringstangenter
 
-Konstanten `Key.Ctrl` erbjuder ett smidigt sätt att använda "control"-modifieraren på olika operativsystem. På macOS mappas den till `Command`-tangenten, medan den på Windows och Linux mappas till `Control`-tangenten. Detta är användbart när du skriver tester som behöver fungera på flera plattformar, t.ex. för att markera allt (`Ctrl+A`), kopiera (`Ctrl+C`) eller klistra in (`Ctrl+V`).
+Konstanten `Key.Ctrl` ger ett smidigt sätt att använda "control"-modifieraren i olika operativsystem. På macOS mappas den till `Command`-tangenten, medan den på Windows och Linux mappas till `Control`-tangenten. Detta är användbart när du skriver tester som behöver fungera på flera plattformar, t.ex. för att markera allt (`Ctrl+A`), kopiera (`Ctrl+C`) eller klistra in (`Ctrl+V`).
 
 :::
 
 ## `@wdio/cli`
 
-Istället för att anropa kommandot `wdio` kan du också inkludera testkörningen som en modul och köra den i en godtycklig miljö. För att göra det behöver du importera paketet `@wdio/cli` som en modul, så här:
+Istället för att anropa kommandot `wdio` kan du också inkludera testköraren som en modul och köra den i en godtycklig miljö. För detta behöver du importera paketet `@wdio/cli` som en modul, så här:
 
 <Tabs
   defaultValue="esm"
@@ -276,11 +307,11 @@ Skapa därefter en instans av launchern och kör testet.
 
 #### `Launcher(configPath, opts)`
 
-Konstruktorn för klassen `Launcher` förväntar sig URL:en till konfigurationsfilen och ett `opts`-objekt med inställningar som skriver över de i konfigurationen.
+Konstruktorn för klassen `Launcher` förväntar sig URL:en till konfigurationsfilen och ett `opts`-objekt med inställningar som kommer att skriva över dem i konfigurationen.
 
 ##### Parametrar
 
-- `configPath`: sökväg till `wdio.conf.js` som ska köras
+- `configPath`: sökväg till den `wdio.conf.js` som ska köras
 - `opts`: argument ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) för att skriva över värden från konfigurationsfilen
 
 ##### Exempel
@@ -299,7 +330,7 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-Kommandot `run` returnerar ett [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Det uppfylls (resolved) om testerna kördes, oavsett om de lyckades eller misslyckades, och det avvisas (rejected) om launchern inte kunde starta testerna.
+Kommandot `run` returnerar ett [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Det uppfylls om testerna kördes, oavsett om de lyckades eller misslyckades, och det avvisas om launchern inte kunde starta testkörningen.
 
 ## `@wdio/browser-runner`
 
@@ -313,11 +344,11 @@ Följande namngivna exporter är tillgängliga:
 
 #### `fn`
 
-Mock-funktion, läs mer i den officiella [Vitest-dokumentationen](https://vitest.dev/api/mock.html#mock-functions).
+Mock-funktion, se mer i den officiella [Vitest-dokumentationen](https://vitest.dev/api/mock.html#mock-functions).
 
 #### `spyOn`
 
-Spionfunktion, läs mer i den officiella [Vitest-dokumentationen](https://vitest.dev/api/mock.html#mock-functions).
+Spionfunktion, se mer i den officiella [Vitest-dokumentationen](https://vitest.dev/api/mock.html#mock-functions).
 
 #### `mock`
 
@@ -326,7 +357,7 @@ Metod för att mocka en fil eller en beroendemodul.
 ##### Parametrar
 
 - `moduleName`: antingen en relativ sökväg till filen som ska mockas eller ett modulnamn.
-- `factory`: funktion som returnerar det mockade värdet (valfri)
+- `factory`: funktion som returnerar det mockade värdet (valfritt)
 
 ##### Exempel
 

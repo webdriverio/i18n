@@ -8,7 +8,7 @@ description: "Configure o browser runner do WebdriverIO para um projeto Preact c
 
 ## Configuração
 
-Para configurar o WebdriverIO no seu projeto Preact, siga as [instruções](/docs/component-testing#set-up) em nossa documentação de testes de componentes. Certifique-se de selecionar `preact` como preset nas opções do seu runner, por exemplo:
+Para configurar o WebdriverIO em seu projeto Preact, siga as [instruções](/docs/component-testing#set-up) em nossa documentação de testes de componentes. Certifique-se de selecionar `preact` como preset nas opções do seu runner, por exemplo:
 
 ```js
 // wdio.conf.js
@@ -23,11 +23,11 @@ export const config = {
 
 :::info
 
-Se você já estiver usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, também pode simplesmente reutilizar sua configuração do `vite.config.ts` na sua configuração do WebdriverIO. Para mais informações, consulte `viteConfig` nas [opções do runner](/docs/runner#runner-options).
+Se você já estiver usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, também pode simplesmente reutilizar sua configuração do `vite.config.ts` na configuração do WebdriverIO. Para mais informações, consulte `viteConfig` nas [opções do runner](/docs/runner#runner-options).
 
 :::
 
-O preset do Preact requer que o `@preact/preset-vite` esteja instalado. Também recomendamos usar a [Testing Library](https://testing-library.com/) para renderizar o componente na página de teste. Portanto, você precisará instalar as seguintes dependências adicionais:
+O preset do Preact requer que o `@preact/preset-vite` esteja instalado. Além disso, recomendamos usar a [Testing Library](https://testing-library.com/) para renderizar o componente na página de teste. Portanto, você precisará instalar as seguintes dependências adicionais:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/preact @preact/preset-vite
@@ -65,7 +65,7 @@ export function Counter({ initialCount }: Props) {
 
 ```
 
-No seu teste, use o método `render` de `@testing-library/preact` para anexar o componente à página de teste. Para interagir com o componente, recomendamos usar os comandos do WebdriverIO, pois eles se comportam de forma mais próxima às interações reais do usuário, por exemplo:
+No seu teste, use o método `render` do `@testing-library/preact` para anexar o componente à página de teste. Para interagir com o componente, recomendamos usar os comandos do WebdriverIO, pois eles se comportam de forma mais próxima às interações reais do usuário, por exemplo:
 
 ```ts title="app.test.tsx"
 import { expect } from 'expect'

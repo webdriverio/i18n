@@ -1,6 +1,7 @@
 ---
 id: dialog
 title: Το αντικείμενο Dialog
+description: Τα αντικείμενα Dialog αποστέλλονται από το browser μέσω του συμβάντος browser.on('dialog') και επιτρέπουν τον χειρισμό των διαλόγων του προγράμματος περιήγησης.
 ---
 
 Τα αντικείμενα Dialog αποστέλλονται από το [`browser`](/docs/api/browser) μέσω του συμβάντος `browser.on('dialog')`.
@@ -21,12 +22,12 @@ await browser.execute(() => alert('Hello Dialog'))
 
 :::note
 
-Τα dialogs απορρίπτονται αυτόματα, εκτός εάν υπάρχει τουλάχιστον ένας listener `browser.on('dialog')` ή `browser.once('dialog')`. Όταν υπάρχει listener, πρέπει είτε να κάνει [`dialog.accept()`](/docs/api/dialog/accept) είτε [`dialog.dismiss()`](/docs/api/dialog/dismiss) στο dialog - διαφορετικά η σελίδα θα παγώσει περιμένοντας το dialog και ενέργειες όπως το click δεν θα ολοκληρωθούν ποτέ.
+Οι διάλογοι απορρίπτονται αυτόματα, εκτός εάν υπάρχει τουλάχιστον ένας listener `browser.on('dialog')` ή `browser.once('dialog')`. Όταν υπάρχει listener, πρέπει είτε να αποδεχτεί τον διάλογο με [`dialog.accept()`](/docs/api/dialog/accept) είτε να τον απορρίψει με [`dialog.dismiss()`](/docs/api/dialog/dismiss) - διαφορετικά η σελίδα θα παγώσει περιμένοντας τον διάλογο και ενέργειες όπως το click δεν θα ολοκληρωθούν ποτέ.
 
 :::
 
-:::info Εγγενή dialogs σε κινητές συσκευές
+:::info Εγγενείς διάλογοι σε κινητές συσκευές
 
-Τα συμβάντα dialog του browser δεν εκπέμπονται για τα εγγενή dialogs αδειών του iOS/Android. Χειριστείτε τα με τις [`browser.acceptDialog`](/docs/api/mobile/acceptDialog) και [`browser.dismissDialog`](/docs/api/mobile/dismissDialog) αντί αυτού.
+Τα συμβάντα διαλόγων του προγράμματος περιήγησης δεν εκπέμπονται για τους εγγενείς διαλόγους αδειών του iOS/Android. Χειριστείτε τους με τις [`browser.acceptDialog`](/docs/api/mobile/acceptDialog) και [`browser.dismissDialog`](/docs/api/mobile/dismissDialog).
 
 :::

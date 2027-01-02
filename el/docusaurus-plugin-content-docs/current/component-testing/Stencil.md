@@ -1,14 +1,14 @@
 ---
 id: stencil
 title: Stencil
-description: "Ρυθμίστε τον browser runner του WebdriverIO για components του Stencil, αποδώστε τα με τη βοηθητική συνάρτηση render και περιμένετε τις ενημερώσεις των στοιχείων."
+description: "Ρυθμίστε τον browser runner του WebdriverIO για components του Stencil, κάντε render με τη βοηθητική μέθοδο render και περιμένετε τις ενημερώσεις των στοιχείων."
 ---
 
-Το [Stencil](https://stenciljs.com/) είναι μια βιβλιοθήκη για τη δημιουργία επαναχρησιμοποιήσιμων, κλιμακούμενων βιβλιοθηκών components. Μπορείτε να ελέγξετε components του Stencil απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
+Το [Stencil](https://stenciljs.com/) είναι μια βιβλιοθήκη για τη δημιουργία επαναχρησιμοποιήσιμων, κλιμακούμενων βιβλιοθηκών components. Μπορείτε να δοκιμάσετε components του Stencil απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
 ## Ρύθμιση
 
-Για να ρυθμίσετε το WebdriverIO μέσα στο Stencil project σας, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωσή μας για τον έλεγχο components. Βεβαιωθείτε ότι έχετε επιλέξει το `stencil` ως preset στις επιλογές του runner σας, π.χ.:
+Για να ρυθμίσετε το WebdriverIO στο project σας με Stencil, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για το component testing. Βεβαιωθείτε ότι έχετε επιλέξει το `stencil` ως preset στις επιλογές του runner σας, π.χ.:
 
 ```js
 // wdio.conf.js
@@ -66,7 +66,7 @@ export class MyName {
 
 ### `render`
 
-Στο τεστ σας χρησιμοποιήστε τη μέθοδο `render` από το `@wdio/browser-runner/stencil` για να προσαρτήσετε το component στη σελίδα του τεστ. Για να αλληλεπιδράσετε με το component, συνιστούμε τη χρήση εντολών του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρήστη, π.χ.:
+Στο τεστ σας, χρησιμοποιήστε τη μέθοδο `render` από το `@wdio/browser-runner/stencil` για να προσαρτήσετε το component στη σελίδα του τεστ. Για να αλληλεπιδράσετε με το component, συνιστούμε τη χρήση εντολών του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρήστη, π.χ.:
 
 ```tsx title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -93,27 +93,27 @@ describe('Stencil Component Testing', () => {
 
 ##### `components`
 
-Ένας πίνακας από components προς έλεγχο. Οι κλάσεις των components μπορούν να εισαχθούν στο αρχείο spec και στη συνέχεια η αναφορά τους πρέπει να προστεθεί στον πίνακα `component` ώστε να χρησιμοποιηθούν σε όλο το τεστ.
+Ένας πίνακας από components προς δοκιμή. Οι κλάσεις των components μπορούν να εισαχθούν στο αρχείο spec και στη συνέχεια η αναφορά τους θα πρέπει να προστεθεί στον πίνακα `component` ώστε να χρησιμοποιηθούν σε όλο το τεστ.
 
 __Τύπος:__ `CustomElementConstructor[]`<br />
 __Προεπιλογή:__ `[]`
 
 ##### `flushQueue`
 
-Αν είναι `false`, η ουρά απόδοσης δεν εκκαθαρίζεται κατά την αρχική ρύθμιση του τεστ.
+Αν είναι `false`, δεν γίνεται flush της ουράς render κατά την αρχική ρύθμιση του τεστ.
 
 __Τύπος:__ `boolean`<br />
 __Προεπιλογή:__ `true`
 
 ##### `template`
 
-Το αρχικό JSX που χρησιμοποιείται για τη δημιουργία του τεστ. Χρησιμοποιήστε το `template` όταν θέλετε να αρχικοποιήσετε ένα component χρησιμοποιώντας τις ιδιότητές του, αντί για τα HTML attributes του. Θα αποδώσει το καθορισμένο template (JSX) μέσα στο `document.body`.
+Το αρχικό JSX που χρησιμοποιείται για τη δημιουργία του τεστ. Χρησιμοποιήστε το `template` όταν θέλετε να αρχικοποιήσετε ένα component μέσω των ιδιοτήτων του, αντί για τα HTML attributes του. Θα κάνει render το καθορισμένο template (JSX) μέσα στο `document.body`.
 
 __Τύπος:__ `JSX.Template`
 
 ##### `html`
 
-Το αρχικό HTML που χρησιμοποιείται για τη δημιουργία του τεστ. Αυτό μπορεί να είναι χρήσιμο για την κατασκευή μιας συλλογής από components που λειτουργούν μαζί, καθώς και για την ανάθεση HTML attributes.
+Το αρχικό HTML που χρησιμοποιείται για τη δημιουργία του τεστ. Αυτό μπορεί να είναι χρήσιμο για την κατασκευή μιας συλλογής components που λειτουργούν μαζί και για την ανάθεση HTML attributes.
 
 __Τύπος:__ `string`
 
@@ -125,14 +125,14 @@ __Τύπος:__ `string`
 
 ##### `autoApplyChanges`
 
-Από προεπιλογή, για οποιεσδήποτε αλλαγές στις ιδιότητες και τα attributes ενός component πρέπει να κληθεί το `env.waitForChanges()` ώστε να ελεγχθούν οι ενημερώσεις. Εναλλακτικά, το `autoApplyChanges` εκκαθαρίζει συνεχώς την ουρά στο παρασκήνιο.
+Από προεπιλογή, για οποιεσδήποτε αλλαγές σε ιδιότητες και attributes ενός component πρέπει να καλείται το `env.waitForChanges()` ώστε να δοκιμαστούν οι ενημερώσεις. Εναλλακτικά, το `autoApplyChanges` κάνει συνεχώς flush της ουράς στο παρασκήνιο.
 
 __Τύπος:__ `boolean`<br />
 __Προεπιλογή:__ `false`
 
 ##### `attachStyles`
 
-Από προεπιλογή, τα styles δεν προσαρτώνται στο DOM και δεν αντικατοπτρίζονται στο σειριοποιημένο HTML. Ορίζοντας αυτή την επιλογή σε `true`, τα styles του component θα συμπεριληφθούν στη σειριοποιήσιμη έξοδο.
+Από προεπιλογή, τα styles δεν προσαρτώνται στο DOM και δεν αντικατοπτρίζονται στο σειριοποιημένο HTML. Ορίζοντας αυτή την επιλογή σε `true`, τα styles του component θα συμπεριληφθούν στην σειριοποιήσιμη έξοδο.
 
 __Τύπος:__ `boolean`<br />
 __Προεπιλογή:__ `false`
@@ -161,7 +161,7 @@ __Τύπος:__ `Record<string, string>`
 
 ##### `container`
 
-Το στοιχείο container μέσα στο οποίο αποδίδεται το template.
+Το στοιχείο container μέσα στο οποίο γίνεται render το template.
 
 __Τύπος:__ `HTMLElement`
 
@@ -173,13 +173,13 @@ __Τύπος:__ `WebdriverIO.Element`
 
 ##### `root`
 
-Το ριζικό component του template.
+Το root component του template.
 
 __Τύπος:__ `HTMLElement`
 
 ##### `$root`
 
-Το ριζικό component ως στοιχείο του WebdriverIO.
+Το root component ως στοιχείο του WebdriverIO.
 
 __Τύπος:__ `WebdriverIO.Element`
 
@@ -203,9 +203,9 @@ expect(page.root.querySelector('div')).toBeDefined()
 
 ## Ενημερώσεις Στοιχείων
 
-Αν ορίσετε ιδιότητες ή καταστάσεις στο component του Stencil, πρέπει να διαχειριστείτε το πότε αυτές οι αλλαγές θα εφαρμοστούν στο component ώστε να αποδοθεί εκ νέου.
+Αν ορίζετε ιδιότητες ή states στο component σας του Stencil, πρέπει να διαχειριστείτε το πότε αυτές οι αλλαγές θα εφαρμοστούν στο component ώστε να γίνει εκ νέου render.
 
 
 ## Παραδείγματα
 
-Μπορείτε να βρείτε ένα πλήρες παράδειγμα μιας σουίτας τεστ components του WebdriverIO για το Stencil στο [αποθετήριο παραδειγμάτων](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter) μας.
+Μπορείτε να βρείτε ένα πλήρες παράδειγμα σουίτας τεστ components του WebdriverIO για το Stencil στο [αποθετήριο παραδειγμάτων](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter) μας.

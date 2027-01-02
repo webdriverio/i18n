@@ -1,7 +1,7 @@
 ---
 id: wdiocommands
 title: Εντολές WDIO
-description: "Δείτε διαγράμματα ροής για το πώς οι εντολές run, repl, install και config του @wdio/cli αναλύουν ορίσματα και εκτελούνται."
+description: "Ακολουθήστε διαγράμματα ροής που δείχνουν πώς οι εντολές run, repl, install και config του @wdio/cli αναλύουν τα ορίσματα και εκτελούνται."
 ---
 Αυτό το διάγραμμα ροής παρέχει μια επισκόπηση υψηλού επιπέδου των εντολών run, repl, config και install του @wdio/cli.
 

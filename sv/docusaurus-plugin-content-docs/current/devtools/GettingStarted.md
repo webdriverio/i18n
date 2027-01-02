@@ -1,15 +1,15 @@
 ---
 id: getting-started
 title: Kom igång
-description: "Installera WebdriverIO DevTools och kör ditt första test i live-läge eller trace-läge för att spela upp DOM, skärmbilder, nätverk och konsolutdata."
+description: "Installera WebdriverIO DevTools och kör ditt första test i live-läge eller trace-läge för att spela upp DOM, skärmdumpar, nätverk och konsolutdata."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-WebdriverIO DevTools ger dina end-to-end-webbläsartester ett utvecklarverktygsgränssnitt för att köra, felsöka och inspektera automatisering — DOM-uppspelning, skärmbilder per kommando, insamling av nätverks- och konsoldata samt skärminspelningar av sessioner. Det körs i två lägen. **Live-läge** öppnar en interaktiv [dashboard](/docs/devtools/dashboard) i ett webbläsarfönster medan dina tester körs, så att du kan följa och köra om dem i realtid. **Trace-läge** hoppar över gränssnittet och skriver en portabel, offline [trace-artefakt](/docs/devtools/wdio/trace-mode) (`trace.zip`) som du senare kan öppna i `show-trace`-spelaren — perfekt för CI. Den här sidan får dig snabbt igång med live-läge; trace-läge är bara ett alternativ bort.
+WebdriverIO DevTools ger dina end-to-end-webbläsartester ett utvecklarverktygsgränssnitt för att köra, felsöka och inspektera automatisering — DOM-uppspelning, skärmdumpar per kommando, insamling av nätverks- och konsoldata samt skärminspelningar av sessioner. Det körs i två lägen. **Live-läge** öppnar en interaktiv [dashboard](/docs/devtools/dashboard) i ett webbläsarfönster medan dina tester körs, så att du kan följa och köra om dem i realtid. **Trace-läge** hoppar över gränssnittet och skriver en portabel, offline [trace-artefakt](/docs/devtools/wdio/trace-mode) (`trace.zip`) som du senare kan öppna i `show-trace`-spelaren — perfekt för CI. Den här sidan tar dig snabbt igång med live-läge; trace-läge är bara ett alternativ bort.
 
-## Installation och första körning
+## Installation & första körning
 
 Välj din adapter, installera den och lägg till den minimala konfigurationen nedan. Kör dina tester som vanligt — DevTools-dashboarden öppnas automatiskt i ett nytt webbläsarfönster.
 
@@ -19,6 +19,7 @@ values={[
 {label: 'WebdriverIO', value: 'wdio'},
 {label: 'Selenium', value: 'selenium'},
 {label: 'Nightwatch', value: 'nightwatch'},
+{label: 'Python', value: 'python'},
 ]}
 >
 <TabItem value="wdio">
@@ -86,7 +87,7 @@ Kör det — DevTools-gränssnittet öppnas i ett nytt Chrome-fönster:
 mocha --timeout 60000 tests/example.test.js
 ```
 
-Se [Selenium-sidan](/docs/devtools/selenium) för konfigurationer med Jest, Cucumber och ren Node.
+Se [Selenium-sidan](/docs/devtools/selenium) för konfiguration med Jest, Cucumber och vanlig Node.
 
 </TabItem>
 <TabItem value="nightwatch">
@@ -125,13 +126,34 @@ Kör dina tester som vanligt — DevTools-gränssnittet öppnas automatiskt:
 nightwatch
 ```
 
-Se [Nightwatch-sidan](/docs/devtools/nightwatch) för konfigurationen med Cucumber/BDD.
+Se [Nightwatch-sidan](/docs/devtools/nightwatch) för konfiguration med Cucumber/BDD.
+
+</TabItem>
+<TabItem value="python">
+
+Kräver Python 3.10+, `selenium>=4.44` och Node.js 22.23.4+, 24.22.1+ eller 26.15.1+ i `PATH` (dashboardens backend är en Node-applikation). Installera adaptern och sedan backenden en gång:
+
+```bash
+pip install selenium-devtools-py
+selenium-devtools install-backend
+```
+
+Med pytest behöver ingenting läggas till i dina testfiler. Aktivera insamling med en flagga:
+
+```bash
+pytest --devtools tests/          # live-dashboard
+pytest --devtools-trace tests/    # skriv ett trace-arkiv istället
+```
+
+Se Python-flikarna på [Selenium-sidan](/docs/devtools/selenium) för vanliga skript, ini-alternativ och miljövariabler.
 
 </TabItem>
 </Tabs>
 
 ## Nästa steg
 
+- **Felsök ett misslyckat test**: steg-för-steg-guider för [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) och [Nightwatch](/docs/devtools/debug-nightwatch-tests), på din dator och i CI.
 - **[Trace-läge](/docs/devtools/wdio/trace-mode)** — ange `mode: 'trace'` för att hoppa över gränssnittet och skapa en portabel, offline trace-artefakt för CI.
-- **[Konfigurationsreferens](/docs/devtools/reference)** — alla alternativ för samtliga tre adaptrar.
+- **[Konfigurationsreferens](/docs/devtools/reference)**: alla alternativ för samtliga adaptrar.
+- **[Mobiltestning](/docs/devtools/mobile)**: spela in Appium-sessioner.
 - **Ramverk** — fullständiga guider per adapter: [WebdriverIO](/docs/devtools/wdio), [Selenium](/docs/devtools/selenium), [Nightwatch](/docs/devtools/nightwatch).

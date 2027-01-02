@@ -1,7 +1,7 @@
 ---
 id: testexecution
 title: Wykonywanie testów
-description: "Zapoznaj się ze schematem blokowym procesu wykonywania testów i sposobem, w jaki @wdio/runner współdziała z innymi pakietami WebdriverIO."
+description: "Zapoznaj się ze schematem blokowym procesu wykonywania testów oraz interakcji @wdio/runner z innymi pakietami WebdriverIO."
 ---
 Ten schemat blokowy wyjaśnia proces wykonywania testów oraz interakcję między @wdio/runner a większością pozostałych pakietów WebdriverIO.
 

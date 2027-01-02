@@ -4,14 +4,14 @@ title: プロキシ設定
 description: "テストとドライバー間、またはブラウザとインターネット間のリクエストをプロキシ経由でルーティングします。"
 ---
 
-2種類のリクエストをプロキシ経由でトンネリングできます：
+2種類のリクエストをプロキシ経由でトンネリングすることができます：
 
 - テストスクリプトとブラウザドライバー（またはWebDriverエンドポイント）間の接続
 - ブラウザとインターネット間の接続
 
 ## ドライバーとテスト間のプロキシ
 
-会社ですべての送信リクエストに企業プロキシ（例：`http://my.corp.proxy.com:9090`）を使用している場合、WebdriverIOがそのプロキシを使用するように設定する方法は2つあります：
+会社にすべての送信リクエスト用の企業プロキシ（例：`http://my.corp.proxy.com:9090`）がある場合、WebdriverIOがそのプロキシを使用するように設定する方法は2つあります：
 
 ### オプション1：環境変数を使用する（推奨）
 
@@ -20,7 +20,7 @@ WebdriverIO v9.12.0以降では、標準のプロキシ環境変数を設定す�
 ```bash
 export HTTP_PROXY=http://my.corp.proxy.com:9090
 export HTTPS_PROXY=http://my.corp.proxy.com:9090
-# オプション：特定のホストではプロキシをバイパスする
+# Optional: bypass proxy for certain hosts
 export NO_PROXY=localhost,127.0.0.1,.internal.domain
 ```
 
@@ -30,11 +30,13 @@ export NO_PROXY=localhost,127.0.0.1,.internal.domain
 
 より高度なプロキシ設定が必要な場合や、プログラムで制御する必要がある場合は、undiciの`setGlobalDispatcher`メソッドを使用できます：
 
-#### undiciをインストールする
+#### undiciのインストール
 
 ```bash npm2yarn
-npm install undici --save-dev
+npm install undici@8 --save-dev
 ```
+
+v10以降、WebdriverIOは`undici` 8を使用しています。`undici` 6、または7.27より古い`undici` 7で設定されたディスパッチャーは認識されません。その場合、リクエストはエラーなしにプロキシをスキップします。
 
 #### 設定ファイルにundiciのsetGlobalDispatcherを追加する
 
@@ -51,14 +53,14 @@ export const config = {
 }
 ```
 
-プロキシの設定に関する追加情報は[こちら](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md)で確認できます。
+プロキシの設定に関する詳細情報は[こちら](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md)で確認できます。
 
 ### どの方法を使用すべきか？
 
-- **環境変数を使用する**：さまざまなツールで機能し、コードの変更を必要としない、シンプルで標準的なアプローチを求める場合。
+- **環境変数を使用する**：さまざまなツール間で機能し、コードの変更を必要としない、シンプルで標準的なアプローチを求める場合。
 - **setGlobalDispatcherを使用する**：カスタム認証、環境ごとに異なるプロキシ設定などの高度なプロキシ機能が必要な場合や、プロキシの動作をプログラムで制御したい場合。
 
-どちらの方法も完全にサポートされており、WebdriverIOはまずグローバルディスパッチャーを確認し、存在しない場合は環境変数にフォールバックします。
+どちらの方法も完全にサポートされており、WebdriverIOはまずグローバルディスパッチャーを確認し、なければ環境変数にフォールバックします。
 
 ### Sauce Connect Proxy
 
@@ -72,8 +74,8 @@ sc -u $SAUCE_USERNAME -k $SAUCE_ACCESS_KEY --no-autodetect -p http://my.corp.pro
 
 WebdriverIOは、必要なブラウザとドライバーがまだインストールされていない場合、それらをダウンロードします。
 
-- **GeckodriverとEdgedriver**のダウンロードでは、`HTTPS_PROXY`、`HTTP_PROXY`、`NO_PROXY`が使用されます。`setGlobalDispatcher`で設定されたディスパッチャーは、これらの変数よりも優先されます。
-- **Chrome、Chromium、Firefox、Chromedriver**のダウンロードでは、次のいずれかに該当する場合にのみ`HTTPS_PROXY`、`HTTP_PROXY`、`NO_PROXY`が使用されます：
+- **GeckodriverとEdgedriver**のダウンロードは`HTTPS_PROXY`、`HTTP_PROXY`、`NO_PROXY`を使用します。`setGlobalDispatcher`で設定されたディスパッチャーは、これらの変数よりも優先されます。
+- **Chrome、Chromium、Firefox、Chromedriver**のダウンロードは、次のいずれかに該当する場合にのみ`HTTPS_PROXY`、`HTTP_PROXY`、`NO_PROXY`を使用します：
   - プロジェクトに`proxy-agent`パッケージがインストールされている：
 
     ```bash
@@ -86,11 +88,11 @@ WebdriverIOは、必要なブラウザとドライバーがまだインストー
     NODE_USE_ENV_PROXY=1 npx wdio run ./wdio.conf.ts
     ```
 
-  `proxy-agent`の依存関係ツリーには修正されていないセキュリティアドバイザリが存在するため、WebdriverIOは`proxy-agent`を自動的にインストールしません。プロキシ変数が設定されているにもかかわらず、どちらのオプションも有効になっていない場合、WebdriverIOは最初のダウンロードの前に警告をログに出力します。
+  WebdriverIOは`proxy-agent`を自動的にインストールしません。その依存関係ツリーに修正されていないセキュリティアドバイザリが存在するためです。プロキシ変数が設定されていて、どちらのオプションも有効になっていない場合、WebdriverIOは最初のダウンロードの前に警告をログに出力します。
 
 ## ブラウザとインターネット間のプロキシ
 
-ブラウザとインターネット間の接続をトンネリングするために、プロキシを設定できます。これは、たとえば[BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy)のようなツールでネットワーク情報やその他のデータをキャプチャする場合に役立ちます。
+ブラウザとインターネット間の接続をトンネリングするために、プロキシを設定することができます。これは、例えば[BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy)のようなツールでネットワーク情報やその他のデータをキャプチャする際に役立ちます。
 
 `proxy`パラメータは、標準のcapabilitiesを介して次のように適用できます：
 

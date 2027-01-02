@@ -1,14 +1,14 @@
 ---
 id: react
 title: React
-description: "Skonfiguruj WebdriverIO browser runner dla projektu React z presetem react i pisz testy komponentów z Testing Library."
+description: "Skonfiguruj browser runner WebdriverIO dla projektu React z presetem react i pisz testy komponentów przy użyciu Testing Library."
 ---
 
-[React](https://reactjs.org/) sprawia, że tworzenie interaktywnych interfejsów użytkownika jest bezproblemowe. Projektuj proste widoki dla każdego stanu w swojej aplikacji, a React będzie wydajnie aktualizować i renderować tylko odpowiednie komponenty, gdy zmienią się Twoje dane. Możesz testować komponenty React bezpośrednio w prawdziwej przeglądarce, używając WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
+[React](https://reactjs.org/) sprawia, że tworzenie interaktywnych interfejsów użytkownika staje się bezbolesne. Projektuj proste widoki dla każdego stanu w swojej aplikacji, a React wydajnie zaktualizuje i wyrenderuje dokładnie te komponenty, które trzeba, gdy Twoje dane się zmienią. Możesz testować komponenty React bezpośrednio w prawdziwej przeglądarce, używając WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
 
 ## Konfiguracja
 
-Aby skonfigurować WebdriverIO w swoim projekcie React, postępuj zgodnie z [instrukcjami](/docs/component-testing#set-up) w naszej dokumentacji testowania komponentów. Upewnij się, że wybrałeś `react` jako preset w opcjach runnera, np.:
+Aby skonfigurować WebdriverIO w swoim projekcie React, postępuj zgodnie z [instrukcjami](/docs/component-testing#set-up) w naszej dokumentacji dotyczącej testowania komponentów. Upewnij się, że wybrałeś `react` jako preset w opcjach runnera, np.:
 
 ```js
 // wdio.conf.js
@@ -23,17 +23,17 @@ export const config = {
 
 :::info
 
-Jeśli już używasz [Vite](https://vitejs.dev/) jako serwera deweloperskiego, możesz również po prostu ponownie wykorzystać swoją konfigurację z `vite.config.ts` w konfiguracji WebdriverIO. Więcej informacji znajdziesz w opisie `viteConfig` w [opcjach runnera](/docs/runner#runner-options).
+Jeśli już używasz [Vite](https://vitejs.dev/) jako serwera deweloperskiego, możesz po prostu ponownie wykorzystać swoją konfigurację z `vite.config.ts` w konfiguracji WebdriverIO. Więcej informacji znajdziesz w opisie `viteConfig` w [opcjach runnera](/docs/runner#runner-options).
 
 :::
 
-Preset React wymaga zainstalowania `@vitejs/plugin-react`. Zalecamy również używanie [Testing Library](https://testing-library.com/) do renderowania komponentu na stronie testowej. Dlatego musisz zainstalować następujące dodatkowe zależności:
+Preset React wymaga zainstalowania `@vitejs/plugin-react`. Zalecamy również używanie [Testing Library](https://testing-library.com/) do renderowania komponentu na stronie testowej. W tym celu musisz zainstalować następujące dodatkowe zależności:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/react @vitejs/plugin-react
 ```
 
-Następnie możesz uruchomić testy za pomocą:
+Następnie możesz uruchomić testy za pomocą polecenia:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -85,4 +85,4 @@ describe('React Component Testing', () => {
 })
 ```
 
-Pełny przykład zestawu testów komponentów WebdriverIO dla React znajdziesz w naszym [repozytorium przykładów](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite).
+Pełny przykład zestawu testów komponentów WebdriverIO dla React znajdziesz w naszym [repozytorium z przykładami](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite).

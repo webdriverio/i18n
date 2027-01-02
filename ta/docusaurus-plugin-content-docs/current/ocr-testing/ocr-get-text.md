@@ -1,9 +1,10 @@
 ---
 id: ocr-get-text
-title: ocrGetText உரையைப் பெறுதல்
+title: ocrGetText
+description: "OCR சேவையிலிருந்து ocrGetText மூலம் திரையில் அல்லது ஒரு குறிப்பிட்ட பகுதியில் காட்டப்படும் உரையைப் படிக்கவும்."
 ---
 
-ஒரு படத்தில் உள்ள உரையைப் பெறுதல்.
+ஒரு படத்தில் உள்ள உரையைப் பெறவும்.
 
 ### பயன்பாடு
 
@@ -33,12 +34,11 @@ result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G a
 
 ### `contrast`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `0.25`
+<Option type="number" default="0.25" required="no">
 
-கான்ட்ராஸ்ட் அதிகமானால், படம் இருண்டு தோன்றும், அதற்கு நேர்மாறாகவும். இது ஒரு படத்தில் உரையைக் கண்டுபிடிக்க உதவும். இது `-1` மற்றும் `1` இடையே மதிப்புகளை ஏற்றுக்கொள்கிறது.
+contrast அதிகமாக இருந்தால், படம் அதிக இருண்டதாக இருக்கும், குறைவாக இருந்தால் நேர்மாறாக இருக்கும். இது ஒரு படத்தில் உரையைக் கண்டறிய உதவும். இது `-1` மற்றும் `1` இடையிலான மதிப்புகளை ஏற்றுக்கொள்கிறது.
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -47,11 +47,11 @@ await browser.ocrGetText({ contrast: 0.5 });
 
 ### `haystack`
 
--   **வகை:** `number`
--   **கட்டாயம்:** `WebdriverIO.Element | ChainablePromiseElement | Rectangle`
+<Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-இது திரையில் OCR உரையைத் தேட வேண்டிய தேடல் பகுதியாகும். இது ஒரு எலெமென்ட் அல்லது `x`, `y`, `width` மற்றும் `height` கொண்ட செவ்வகமாக இருக்கலாம்.
+இது OCR உரையைத் தேட வேண்டிய திரையில் உள்ள தேடல் பகுதியாகும். இது ஒரு element ஆகவோ அல்லது `x`, `y`, `width` மற்றும் `height` ஆகியவற்றைக் கொண்ட ஒரு செவ்வகமாகவோ இருக்கலாம்
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -73,12 +73,11 @@ await browser.ocrGetText({
 
 ### `language`
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `eng`
+<Option type="string" default="eng" required="No">
 
-Tesseract அங்கீகரிக்கும் மொழி. மேலும் தகவல் [இங்கே](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) காணலாம் மற்றும் ஆதரிக்கப்படும் மொழிகளை [இங்கே](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts) காணலாம்.
+Tesseract அடையாளம் காணும் மொழி. மேலும் தகவல்களை [இங்கே](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) காணலாம், ஆதரிக்கப்படும் மொழிகளை [இங்கே](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts) காணலாம்.
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js

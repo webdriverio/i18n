@@ -4,19 +4,19 @@ title: Начало работы
 description: Создайте проект WebdriverIO с помощью npm init wdio@latest, запустите свой первый тест и найдите следующее руководство для вашей платформы.
 ---
 
-Настройте WebdriverIO в существующем или новом проекте одной командой, а затем запустите свой первый тест. Мастер настройки спросит, что вы хотите тестировать (веб, мобильные, десктопные приложения или расширения VS Code), какой фреймворк и репортеры использовать, и установит всё за вас.
+Настройте WebdriverIO в существующем или новом проекте одной командой, а затем запустите свой первый тест. Мастер настройки спросит, что вы хотите тестировать (веб, мобильные, десктопные приложения или расширения VS Code), какой фреймворк и какие репортеры использовать, и установит всё за вас.
 
 :::info
 Это документация для WebdriverIO __v10__. Всё ещё используете v9? Воспользуйтесь [документацией v9](https://v9.webdriver.io) или следуйте [руководству по миграции на v10](/docs/v10-migration).
 :::
 
-:::tip Используете ИИ-агента для написания кода?
-Укажите ему [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) или подключите MCP-сервер документации по адресу `https://webdriver.io/mcp`. Подробнее см. [WebdriverIO для ИИ-агентов](/docs/ai-agents).
+:::tip Используете ИИ-агента для программирования?
+Укажите ему [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) или подключите MCP-сервер документации по адресу `https://webdriver.io/mcp`. См. [WebdriverIO для ИИ-агентов](/docs/ai-agents).
 :::
 
-## Инициализация WebdriverIO
+## Инициализация настройки WebdriverIO
 
-[WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) добавляет полную настройку WebdriverIO в существующий или новый проект. В корневом каталоге существующего проекта выполните:
+[WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) добавляет полную настройку WebdriverIO в существующий или новый проект. В корневой директории существующего проекта выполните:
 
 <Tabs
   defaultValue="npm"
@@ -42,6 +42,18 @@ npm init wdio@latest ./path/to/new/project
 </TabItem>
 <TabItem value="yarn">
 
+:::note
+
+В Yarn 2 и более поздних версиях Plug'n'Play не поддерживается. Перед запуском мастера добавьте `nodeLinker: node-modules` в файл `.yarnrc.yml` проекта:
+
+```sh
+echo 'nodeLinker: node-modules' >> .yarnrc.yml
+```
+
+Yarn 1 не поддерживается.
+
+:::
+
 ```sh
 yarn create wdio .
 ```
@@ -65,6 +77,8 @@ pnpm create wdio@latest .
 pnpm create wdio@latest ./path/to/new/project
 ```
 
+В pnpm 11 и более поздних версиях мастер сохраняет `strictDepBuilds: false` в файле `pnpm-workspace.yaml` проекта: тогда pnpm пропускает скрипты сборки установленных пакетов вместо того, чтобы завершаться с ошибкой. WebdriverIO эти скрипты не нужны. Если файл `pnpm-workspace.yaml` есть только в родительской папке, мастер не изменяет никаких файлов и сообщает, куда добавить эту настройку.
+
 </TabItem>
 <TabItem value="bun">
 
@@ -81,7 +95,7 @@ bun create wdio@latest ./path/to/new/project
 </TabItem>
 </Tabs>
 
-Эта единственная команда загружает инструмент WebdriverIO CLI и запускает мастер настройки, который поможет вам сконфигурировать набор тестов.
+Эта единственная команда загружает CLI-инструмент WebdriverIO и запускает мастер настройки, который помогает сконфигурировать ваш набор тестов.
 
 <CreateProjectAnimation />
 
@@ -104,6 +118,8 @@ npm init wdio@latest . -- --yes
 
 </TabItem>
 <TabItem value="yarn">
+
+В Yarn 2 и более поздних версиях сначала добавьте `nodeLinker: node-modules` в файл `.yarnrc.yml` проекта: Plug'n'Play не поддерживается.
 
 ```sh
 yarn create wdio . --yes
@@ -128,7 +144,7 @@ bun create wdio@latest . --yes
 
 ### Ответы на вопросы мастера с помощью флагов
 
-Для каждого вопроса мастера существует флаг командной строки. Флаг отвечает на свой вопрос, и мастер задаёт только остальные. Вместе с `--yes` мастер использует значения по умолчанию для остальных вопросов и ничего не спрашивает — именно это нужно ИИ-агенту или CI-задаче:
+Для каждого вопроса мастера существует флаг командной строки. Флаг отвечает на свой вопрос, и мастер задаёт только оставшиеся. В сочетании с `--yes` мастер использует значения по умолчанию для остальных вопросов и ничего не спрашивает — именно это нужно ИИ-агенту или CI-задаче:
 
 ```sh
 # Cucumber на JavaScript с репортерами spec и JUnit
@@ -140,7 +156,7 @@ npm init wdio@latest . -- --yes --browsers firefox,edge
 # Android-приложение с Appium
 npm init wdio@latest . -- --yes --mobile-environment android
 
-# Тесты компонентов React
+# Компонентные тесты React
 npm init wdio@latest . -- --yes --runner component --preset react
 
 # Записать конфигурацию, но установить зависимости самостоятельно
@@ -154,18 +170,18 @@ npm init wdio@latest . -- --yes --no-npm-install
 | Флаг | Значения |
 | --- | --- |
 | `--runner` | `e2e` (по умолчанию), `component`, `desktop`, `vscode`, `roku` |
-| `--framework` | `mocha` (по умолчанию), `jasmine`, `cucumber`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
+| `--framework` | `mocha` (по умолчанию), `jasmine`, `cucumber`, `vitest`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
 | `--typescript` / `--no-typescript` | TypeScript используется по умолчанию, если в проекте есть `tsconfig.json` |
 | `--browsers` | Список через запятую из `chrome` (по умолчанию), `firefox`, `safari`, `edge` |
 | `--mobile-environment` | `android`, `ios` |
 | `--backend` | `local` (по умолчанию), `saucelabs`, `browserstack`, `experitest`, `grid`, `other` |
-| `--preset` | `lit`, `vue`, `svelte`, `solid`, `stencil`, `react`, `preact`, `other`, с `--runner component` |
-| `--desktop-framework` | `electron`, `tauri`, `dioxus`, `macos`, с `--runner desktop` |
+| `--preset` | `lit`, `vue`, `svelte`, `solid`, `stencil`, `react`, `preact`, `other`, вместе с `--runner component` |
+| `--desktop-framework` | `electron`, `tauri`, `dioxus`, `macos`, вместе с `--runner desktop` |
 | `--reporters`, `--services`, `--plugins` | Короткие имена через запятую, например `--reporters spec,junit --services visual` |
 | `--agent-support` / `--no-agent-support` | Записать раздел `AGENTS.md` и навык `wdio-session` (включено по умолчанию) |
 | `--npm-install` / `--no-npm-install` | Установить зависимости (включено по умолчанию) |
 
-`npm init wdio@latest -- --help` выводит список всех флагов, допустимых для них значений и вопросов, на которые они отвечают. Логические флаги принимают префикс `--no-`. Те же флаги работают с `npx wdio config`.
+`npm init wdio@latest -- --help` выводит список всех флагов, допустимых для них значений и вопросов, на которые они отвечают. Булевы флаги принимают префикс `--no-`. Те же флаги работают с `npx wdio config`.
 
 Мастер проверяет каждый флаг на соответствие вашей настройке. Неизвестное значение, флаг для вопроса, который мастер не задал бы, или значение, которое он не предложил бы для вашей настройки, останавливают его с кодом выхода 2 до записи каких-либо файлов:
 
@@ -181,13 +197,21 @@ Error: --preset does not apply to this setup. UI framework of your components (w
 npm i --save-dev @wdio/cli
 npx wdio --version # выводит, например, `8.13.10`
 
-# запуск мастера настройки
+# запустить мастер настройки
 npx wdio config
+```
+
+pnpm 11 останавливает установку с ошибкой `ERR_PNPM_IGNORED_BUILDS` из-за установочных скриптов `edgedriver` и `geckodriver`. Эти скрипты лишь заранее загружают драйверы, а WebdriverIO загружает недостающий драйвер при запуске сессии. Чтобы пропустить их, добавьте их в `allowBuilds` в вашем `pnpm-workspace.yaml`. Чтобы сохранить предварительную загрузку, установите значение записи в `true`:
+
+```yaml
+allowBuilds:
+  edgedriver: false
+  geckodriver: false
 ```
 
 ## Запуск тестов
 
-Вы можете запустить набор тестов с помощью команды `run`, указав только что созданный конфигурационный файл WebdriverIO:
+Вы можете запустить свой набор тестов с помощью команды `run`, указав только что созданный конфигурационный файл WebdriverIO:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -199,7 +223,7 @@ npx wdio run ./wdio.conf.js
 npx wdio run ./wdio.conf.js --spec example.e2e.js
 ```
 
-или определите наборы (suites) в конфигурационном файле и запустите только тестовые файлы, входящие в набор:
+или определите наборы (suites) в конфигурационном файле и запустите только тестовые файлы, определённые в наборе:
 
 ```sh
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
@@ -207,7 +231,7 @@ npx wdio run ./wdio.conf.js --suite exampleSuiteName
 
 ## Запуск в скрипте
 
-Если вы хотите использовать WebdriverIO как движок автоматизации в [автономном режиме](/docs/setuptypes#standalone-mode) внутри скрипта Node.JS, вы также можете напрямую установить WebdriverIO и использовать его как пакет, например, для создания скриншота веб-сайта:
+Если вы хотите использовать WebdriverIO как движок автоматизации в [автономном режиме](/docs/setuptypes#standalone-mode) внутри скрипта Node.JS, вы также можете установить WebdriverIO напрямую и использовать его как пакет, например, чтобы сделать скриншот веб-сайта:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd5991339d4591/getting-started/run-in-script.js#L2-L19
@@ -223,23 +247,23 @@ WebdriverIO предоставляет инструменты, которые п
 
 Вам потребуется установленный [Node.js](http://nodejs.org).
 
-- Установите как минимум v22.19.0 или выше, так как это самая старая поддерживаемая LTS-версия
-- Официально поддерживаются только релизы, которые являются или станут LTS-релизами
+- Установите как минимум v22.23.4, v24.22.1 или v26.12.1 (или более поздний выпуск этих линеек). Это первые выпуски с [обновлённым хранилищем CA](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) в связи с компрометацией промежуточного CA eMudhra
+- Официально поддерживаются только выпуски, которые являются или станут LTS-выпусками
 
-Если Node не установлен в вашей системе, мы рекомендуем воспользоваться таким инструментом, как [NVM](https://github.com/creationix/nvm) или [Volta](https://volta.sh/), для управления несколькими активными версиями Node.js. NVM — популярный выбор, но Volta также является хорошей альтернативой.
+Если Node в данный момент не установлен в вашей системе, рекомендуем использовать такие инструменты, как [NVM](https://github.com/creationix/nvm) или [Volta](https://volta.sh/), для управления несколькими активными версиями Node.js. NVM — популярный выбор, но Volta также является хорошей альтернативой.
 
-## Посмотрите вводное видео
+## Смотрите вводное видео
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
     title="Getting Started with WebdriverIO"
 />
 
-Больше видео доступно на [официальном YouTube-канале](https://youtube.com/@webdriverio).
+Больше видео на [официальном YouTube-канале](https://youtube.com/@webdriverio).
 
 ## Следующие шаги
 
-- Выберите свою платформу: [Веб-браузеры](/docs/platforms/web), [Мобильные приложения](/docs/platforms/mobile), [Десктопные приложения](/docs/platforms/desktop) или [Расширения и редакторы](/docs/platforms/apps-and-extensions)
+- Выберите свою платформу: [веб-браузеры](/docs/platforms/web), [мобильные приложения](/docs/platforms/mobile), [десктопные приложения](/docs/platforms/desktop) или [расширения и редакторы](/docs/platforms/apps-and-extensions)
 - Узнайте, как [выбирать элементы](/docs/selectors) и писать [утверждения](/docs/assertion)
 - Настройте тестовый раннер в [`wdio.conf.ts`](/docs/configurationfile)
 - Получите помощь в [Discord](https://discord.webdriver.io)

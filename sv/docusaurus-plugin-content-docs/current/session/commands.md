@@ -1,13 +1,13 @@
 ---
 id: session-commands
 title: wdio session-kommandon
-description: Varje wdio session-åtgärd och flagga, från open till doctor och skill.
+description: Alla åtgärder och flaggor för wdio session, från open till doctor och skill.
 slug: /session-commands
 ---
 
 <!-- Generated from packages/wdio-session/src/actions/specs.ts by `pnpm run docs:session-commands`. Do not edit by hand. -->
 
-Varje `wdio session`-åtgärd. Globala flaggor gäller för alla. Samma text skrivs ut av `npx wdio session <action> --help`. Resten av avsnittet [WebdriverIO Session](/docs/session) täcker [mål](/docs/session/targets), [ögonblicksbilder](/docs/session/snapshots), [`exec`](/docs/session/exec), [export](/docs/session/export) och [felsökning](/docs/session/debug).
+Alla åtgärder för `wdio session`. Globala flaggor gäller för alla. Samma text skrivs ut av `npx wdio session <action> --help`. Resten av avsnittet [WebdriverIO Session](/docs/session) täcker [mål](/docs/session/targets), [snapshots](/docs/session/snapshots), [`exec`](/docs/session/exec), [export](/docs/session/export) och [felsökning](/docs/session/debug).
 
 ```sh
 npx wdio session <action> [arguments] [flags]
@@ -19,17 +19,17 @@ npx wdio session <action> [arguments] [flags]
 | --- | --- |
 | `-s, --session` | Sessionsnamn (env WDIO_SESSION, standard "default") |
 | `--json` | Skriv ut ett JSON-objekt (env WDIO_SESSION_JSON=1) |
-| `--timeout` | Tidsgräns för begäran i ms (max 60000 utom för wait) |
-| `-q, --quiet` | Skriv inte ut något vid framgång förutom begärd data |
-| `--color` | Använd --no-color för att inaktivera färger |
+| `--timeout` | Tidsgräns för förfrågan i ms (max 60000 förutom för wait) |
+| `-q, --quiet` | Skriv inte ut något vid lyckat resultat förutom begärd data |
+| `--color` | Använd --no-color för att stänga av färger |
 
-Slutkoder: 0 framgång, 1 åtgärden eller din kod misslyckades, 2 användningsfel, 3 saknat beroende eller saknade inloggningsuppgifter, 4 ingen session med det namnet.
+Avslutningskoder: 0 lyckades, 1 åtgärden eller din kod misslyckades, 2 användningsfel, 3 saknat beroende eller saknade inloggningsuppgifter, 4 ingen session med det namnet.
 
 ## `open`
 
-Starta en session: webbläsare, android, ios, macos, windows, electron, tauri, dioxus eller en wdio-konfigurationsfil.
+Starta en session: browser, android, ios, macos, windows, electron, tauri, dioxus eller en wdio-konfigurationsfil.
 
-Startar en daemon i bakgrunden som håller sessionen vid liv tills `close`, eller tills den har varit inaktiv under --idle-timeout (standard 30m). Webbläsare körs headless om du inte anger --headed. Skriver ut sessionsnamnet, målet, artefaktkatalogen där ögonblicksbilder, skärmdumpar och exporter hamnar, och för en webbläsare som öppnats på en URL den interaktiva ögonblicksbilden av sidan.
+Startar en bakgrundsdaemon som håller sessionen vid liv tills `close`, eller tills den varit inaktiv i --idle-timeout (standard 30m). Webbläsare körs headless om du inte anger --headed. Skriver ut sessionsnamnet, målet, artefaktkatalogen där snapshots, skärmdumpar och exporter hamnar, och för en webbläsare som öppnats på en URL även den interaktiva snapshoten av sidan.
 
 En session per namn. Att öppna ett namn som redan körs misslyckas; använd den, stäng den eller ange --replace. Ange `-s <name>` endast när du behöver två sessioner samtidigt.
 
@@ -50,21 +50,22 @@ npx wdio session open <target> [url]
 | --- | --- |
 | `--replace` | Stäng först en körande session med samma namn |
 | `--launch-timeout <n>` | Millisekunder att vänta på att sessionen blir redo |
-| `--idle-timeout <value>` | Stäng av efter så här lång tid utan begäranden (t.ex. 30m, 0 inaktiverar) |
+| `--idle-timeout <value>` | Stäng ner efter så här lång tid utan förfrågningar (t.ex. 30m, 0 inaktiverar) |
 | `--capabilities <value>` | Extra capabilities som JSON eller en sökväg till en JSON-fil |
-| `--hostname <value>` | Fjärrvärd för WebDriver |
-| `--port <n>` | Fjärrport för WebDriver |
-| `--path <value>` | Fjärrsökväg för WebDriver |
-| `--protocol <value>` | Fjärrprotokoll för WebDriver |
+| `--hostname <value>` | Fjärr-WebDriver-värd |
+| `--port <n>` | Fjärr-WebDriver-port |
+| `--path <value>` | Fjärr-WebDriver-sökväg |
+| `--protocol <value>` | Fjärr-WebDriver-protokoll |
 | `--log-level <value>` | WebdriverIO-loggnivå som skrivs till daemon.log |
 | `--bidi` | Begär WebDriver BiDi (använd --no-bidi för att inaktivera) |
 | `--headed` | Visa webbläsarfönstret |
 | `--headless` | Kör utan fönster (standard för webbläsare; åsidosätter --headed) |
-| `--snapshot` | Skriv ut den interaktiva ögonblicksbilden av den öppnade sidan (använd --no-snapshot för att hoppa över) |
+| `--snapshot` | Skriv ut den interaktiva snapshoten av den öppnade sidan (använd --no-snapshot för att hoppa över) |
+| `--selector-provider <value>` | Modul som exporterar en selektorleverantör för snapshots (kan upprepas) |
 | `--viewport <value>` | Initial viewport, t.ex. 1280x720 |
 | `--browser-version <value>` | Webbläsarversion |
-| `--binary <value>` | Webbläsarbinär |
-| `--arg <value>` | Extra webbläsarargument. Ett värde som börjar med `-` behöver `=`, t.ex. `--arg=--disable-gpu` (kan upprepas) |
+| `--binary <value>` | Webbläsarens binärfil |
+| `--arg <value>` | Extra webbläsarargument. Ett värde som börjar med `-` kräver `=`, t.ex. `--arg=--disable-gpu` (kan upprepas) |
 | `--profile <value>` | Beständig profilkatalog |
 | `--attach <value>` | Anslut till en körande Chrome/Edge (felsökningsport eller URL) |
 | `--app <value>` | Appfil eller app-URL i molnet |
@@ -75,12 +76,12 @@ npx wdio session open <target> [url]
 | `--device <value>` | Enhetsnamn |
 | `--platform-version <value>` | Plattformsversion |
 | `--udid <value>` | Enhetens UDID |
-| `--reset` | Använd --no-reset för att behålla apptillståndet (appium:noReset) |
+| `--reset` | Använd --no-reset för att behålla appens tillstånd (appium:noReset) |
 | `--full-reset` | appium:fullReset |
 | `--orientation <portrait\|landscape>` | Initial orientering |
 | `--appium-url <value>` | Använd en körande Appium-server |
-| `--app-arg <value>` | Argument som skickas till en skrivbordsapp. Ett värde som börjar med `-` behöver `=`, t.ex. `--app-arg=--no-sandbox` (kan upprepas) |
-| `--chromedriver <value>` | Electron: Chromedriver-binär |
+| `--app-arg <value>` | Argument som skickas till en skrivbordsapp. Ett värde som börjar med `-` kräver `=`, t.ex. `--app-arg=--no-sandbox` (kan upprepas) |
+| `--chromedriver <value>` | Electron: Chromedriver-binärfil |
 | `--electron-version <value>` | Electron: åsidosätt versionsidentifiering |
 | `--provider <browserstack\|saucelabs\|testingbot\|testmu>` | Molnleverantör |
 | `--os <value>` | Moln: skrivbords-OS |
@@ -110,10 +111,10 @@ npx wdio session open ios --bundle-id com.example.shop
 # Öppna en Electron-app
 npx wdio session open electron ./main.js
 
-# Öppna den första capabilityn i en konfiguration
+# Öppna den första capability i en konfiguration
 npx wdio session open ./wdio.conf.ts 0
 
-# Öppna Chrome i ett molngrid
+# Öppna Chrome i ett moln-grid
 npx wdio session open chrome https://example.com --provider browserstack
 ```
 
@@ -152,7 +153,7 @@ Se även: [`open`](#open), [`list`](#list).
 
 Lista körande sessioner.
 
-Skriver ut en rad per session: namn, mål, URL och ålder. Tar bort tillstånd som lämnats kvar av sessioner som har dött.
+Skriver ut en rad per session: namn, mål, URL och ålder. Tar bort tillstånd som lämnats kvar av sessioner som dött.
 
 ```sh
 npx wdio session list
@@ -171,7 +172,7 @@ Se även: [`info`](#info), [`status`](#status).
 
 Visa sessionsdetaljer.
 
-Skriver ut målet, webbläsaren och versionen, BiDi-stöd, artefaktkatalogen samt aktuell URL, titel, fönsterstorlek och frame (webb) eller kontext och aktivitet (mobil).
+Skriver ut mål, webbläsare och version, BiDi-stöd, artefaktkatalog samt aktuell URL, titel, fönsterstorlek och frame (webb) eller kontext och aktivitet (mobil).
 
 ```sh
 npx wdio session info
@@ -190,7 +191,7 @@ Se även: [`list`](#list), [`get`](#get).
 
 Stäng och öppna igen med samma mål och flaggor.
 
-Behåller den inspelade historiken, så `export` täcker fortfarande stegen från före omstarten.
+Behåller den inspelade historiken, så att `export` fortfarande täcker stegen från före omstarten.
 
 ```sh
 npx wdio session restart
@@ -207,7 +208,7 @@ Se även: [`open`](#open), [`close`](#close).
 
 ## `status`
 
-Avsluta med 0 om sessionen körs, 4 om den inte gör det.
+Avslutas med 0 om sessionen körs, 4 om inte.
 
 ```sh
 npx wdio session status
@@ -226,9 +227,11 @@ Se även: [`list`](#list), [`open`](#open).
 
 Kör WebdriverIO-kod från stdin, -e eller en fil.
 
-Körs som en asynkron funktion med `browser`, `$`, `$$`, `expect` och `ref('e3')` i scope. Variabler på toppnivå består mellan anrop. `wdio session` utan en åtgärd kör `exec` när kod skickas via stdin.
+Körs som en asynkron funktion med `browser`, `$`, `$$`, `expect` och `ref('e3')` i scope. Variabler på toppnivå består mellan anrop. `wdio session` utan åtgärd kör `exec` när kod skickas via stdin.
 
-Använd alltid `await` på kommandon. `$` returnerar exakt ett element och kastar StrictSelectorError när fler än ett matchar. Föredra en enskild åtgärd (click, fill, …) när en sådan räcker; använd `exec` för loopar, villkor och assertions.
+Använd alltid `await` på kommandon. `$` returnerar exakt ett element och kastar StrictSelectorError när fler än ett matchar. Föredra en enskild åtgärd (click, fill, …) när den räcker; använd `exec` för loopar, villkor och assertions.
+
+Med args är `args` en array av JSON-värden; den inspelade koden har värdena inbäddade.
 
 ```sh
 npx wdio session exec [file]
@@ -246,11 +249,12 @@ npx wdio session exec [file]
 | --- | --- |
 | `-e, --eval <value>` | Kod att köra |
 | `--history` | Spela in koden i historiken (använd --no-history för att hoppa över) |
+| `--args <value>` | JSON-array som koden läser som args, t.ex. --args '["a@b.c", 3]' |
 
 **Exempel**
 
 ```sh
-# Kör en enradare
+# Kör en one-liner
 npx wdio session exec -e "await browser.getTitle()"
 
 # Gör en assertion på sidan (enkla citattecken håller skalet borta från $)
@@ -262,6 +266,9 @@ await $('aria/Sign in').click()
 await expect(browser).toHaveUrl(expect.stringContaining('/dashboard'))
 JS
 
+# Skicka värden i args
+npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(args[0])'
+
 # Kör en skriptfil
 npx wdio session exec ./scripts/login.ts
 ```
@@ -270,9 +277,9 @@ Se även: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
 ## `helpers`
 
-Lista projekthjälpare från .wdio/helpers.
+Lista projektets helpers från .wdio/helpers.
 
-Varje fil under .wdio/helpers default-exporterar en funktion som tar emot browser och registrerar anpassade kommandon med addCommand. Hjälpare laddas när sessionen öppnas, och de blir anpassade kommandon i det exporterade testet.
+Varje fil under .wdio/helpers default-exporterar en funktion som tar emot browser och registrerar anpassade kommandon med addCommand. Helpers laddas när sessionen öppnas och blir anpassade kommandon i det exporterade testet.
 
 ```sh
 npx wdio session helpers
@@ -282,15 +289,15 @@ npx wdio session helpers
 
 | Flagga | Beskrivning |
 | --- | --- |
-| `--reload` | Importera hjälparna på nytt |
+| `--reload` | Importera helpers på nytt |
 
 **Exempel**
 
 ```sh
-# Lista hjälpare och de kommandon de lägger till
+# Lista helpers och de kommandon de lägger till
 npx wdio session helpers
 
-# Plocka upp ändringar i en hjälpare
+# Läs in ändringar i en helper
 npx wdio session helpers --reload
 ```
 
@@ -298,13 +305,15 @@ Se även: [`exec`](#exec), [`export`](#export).
 
 ## `snapshot`
 
-Tillgänglighetsögonblicksbild med refs. Gäller webb, native mobil, native skrivbord.
+Tillgänglighetssnapshot med refs. Gäller webb, native mobil, native desktop.
 
 Skriver ut tillgänglighetsträdet, en nod per rad, t.ex. `button "Add to cart" [ref=e3]`. Skicka en ref till click, fill, get och de andra åtgärderna. Refs förblir giltiga så länge elementet finns; en åtgärd på ett borttaget element misslyckas med REF_STALE.
 
-Varje ögonblicksbild skrivs till artefaktkatalogen. Utdata längre än --max-chars skrivs ut i delar: den första delen, sedan `--offset <line>` för nästa. `find` söker i allt.
+Varje snapshot skrivs till artefaktkatalogen. Utdata längre än --max-chars skrivs ut i delar: första delen, sedan `--offset <line>` för nästa. `find` söker igenom allt.
 
-Textlayouten och --json-formatet är experimentella och kan ändras i en mindre version. Ref-syntaxen och de åtgärder som tar en ref förblir stabila.
+Textlayouten och formen på --json är experimentella och kan ändras i en minor-release. Ref-syntaxen och åtgärderna som tar en ref förblir stabila.
+
+`--diff` skriver ut en unified diff mot föregående snapshot, den baslinje som `diff` använder, istället för hela trädet. Den kräver samma --scope, -i, --all och --urls som den snapshoten, annars skrivs hela trädet ut. --offset över 1 och en webb-`--viewport` är användningsfel. En diff längre än --max-chars kapas vid en rad och anger snapshotfilen. Utan föregående snapshot skrivs hela trädet ut. Filen får fortfarande hela snapshoten.
 
 ```sh
 npx wdio session snapshot
@@ -315,22 +324,23 @@ npx wdio session snapshot
 | Flagga | Beskrivning |
 | --- | --- |
 | `--depth <n>` | Maximalt djup |
-| `--scope <value>` | Ta endast ögonblicksbild under denna ref eller selektor |
+| `--scope <value>` | Ta snapshot endast under denna ref eller selektor |
 | `-i, --interactive` | Endast interaktiva element |
 | `--all` | Inkludera dolda element |
-| `--boxes` | Lägg till begränsningsrutor |
+| `--boxes` | Lägg till bounding boxes |
 | `--viewport` | Endast det som finns i viewporten (webb: uppdaterar inte diff-baslinjen) |
 | `--selectors` | Avsluta varje ref-rad med dess bästa selektor |
-| `--compact` | Utelämna namnlösa noder som saknar innehåll |
+| `--diff` | Skriv endast ut vad som ändrats sedan föregående snapshot, som en unified diff |
+| `--compact` | Ta bort namnlösa noder utan innehåll |
 | `-u, --urls` | Inkludera länkars href |
 | `--file-only` | Skriv endast filen |
 | `--max-chars <n>` | Skriv ut upp till så här många tecken åt gången (standard 8000) |
-| `--offset <n>` | Skriv ut från denna rad och framåt, för nästa del av en lång ögonblicksbild |
+| `--offset <n>` | Skriv ut från denna rad, för nästa del av en lång snapshot |
 
 **Exempel**
 
 ```sh
-# Endast interaktiva element, den vanliga första överblicken
+# Endast interaktiva element, den vanliga första titten
 npx wdio session snapshot -i
 
 # Hela sidan med länkmål
@@ -339,7 +349,7 @@ npx wdio session snapshot --compact --urls
 # Endast en del av sidan
 npx wdio session snapshot --scope "#checkout" --depth 4
 
-# Det som syns på skärmen nu
+# Vad som syns på skärmen nu
 npx wdio session snapshot --viewport -i
 
 # Varje ref med en selektor att använda i ett test
@@ -347,13 +357,16 @@ npx wdio session snapshot --selectors -i
 
 # Agera, titta sedan igen
 npx wdio session click e3 && npx wdio session snapshot -i
+
+# Agera, se sedan endast vad som ändrats
+npx wdio session click e3 && npx wdio session snapshot -i --diff
 ```
 
 Se även: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
 ## `read`
 
-Läs sidtexten som Markdown. Gäller webb.
+Läs sidans text som Markdown. Gäller webb.
 
 Rubriker, stycken, listobjekt, tabellrader och länkar med deras URL, från huvudinnehållet när sidan markerar det (main, article), annars hela sidan; navigering, sidfötter och dold text utelämnas. Kapas vid --max-chars (standard 6000); kapningen anger vilken --offset som läser nästa del. Med --scope rullas avsnittet in i vyn. Använd det för att besvara "vad står det på sidan"; använd snapshot eller find för refs att agera på.
 
@@ -383,9 +396,9 @@ Se även: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
 ## `find`
 
-Sök efter text i en ny ögonblicksbild. Gäller webb, native mobil, native skrivbord.
+Sök efter text i en ny snapshot. Gäller webb, native mobil, native desktop.
 
-Tar en ny ögonblicksbild och skriver ut varje träff med noden runt den (t.ex. hela listobjektet, så att ett värde bredvid träffen inkluderas), med radnummer och refs, och rullar den första träffen in i vyn. Matchningen ignorerar skiftläge, sedan mellanslag ("SO2" hittar "SO 2"), och letar sedan efter alla ord och efter liknande ord. Text som bara finns i dolda delar av sidan (stängda menyer, flikar, "Visa mer") listas som sådan. Billigare än att läsa en hel ögonblicksbild av en stor sida. -A/-B/-C skriver istället ut vanlig radkontext, som grep.
+Tar en ny snapshot och skriver ut varje träff med noden runt den (t.ex. hela listobjektet, så att ett värde bredvid träffen inkluderas), med radnummer och refs, och rullar den första träffen in i vyn. Matchningen ignorerar skiftläge, sedan mellanslag ("SO2" hittar "SO 2"), och letar sedan efter alla orden och efter liknande ord. Text som bara finns i dolda delar av sidan (stängda menyer, flikar, "Visa mer") listas som sådan. Billigare än att läsa en hel snapshot av en stor sida. -A/-B/-C skriver istället ut vanlig radkontext, som grep.
 
 ```sh
 npx wdio session find <text>
@@ -401,12 +414,12 @@ npx wdio session find <text>
 
 | Flagga | Beskrivning |
 | --- | --- |
-| `--regex` | Behandla texten som ett reguljärt uttryck |
+| `--regex` | Tolka texten som ett reguljärt uttryck |
 | `--scope <value>` | Sök endast under denna ref eller selektor |
-| `-C, --context <n>` | Rader med kontext före och efter istället för den omgivande noden |
-| `-A, --after-context <n>` | Rader med kontext efter varje träff |
-| `-B, --before-context <n>` | Rader med kontext före varje träff |
-| `--offset <n>` | Hoppa över så här många träffar, för nästa träffar när utdata kapas |
+| `-C, --context <n>` | Rader kontext före och efter istället för den omgivande noden |
+| `-A, --after-context <n>` | Rader kontext efter varje träff |
+| `-B, --before-context <n>` | Rader kontext före varje träff |
+| `--offset <n>` | Hoppa över så här många träffar, för nästa när utdata kapas |
 
 **Exempel**
 
@@ -422,9 +435,9 @@ Se även: [`snapshot`](#snapshot), [`wait`](#wait).
 
 ## `diff`
 
-Jämför en ny ögonblicksbild med den föregående. Gäller webb, native mobil, native skrivbord.
+Jämför en ny snapshot med den föregående. Gäller webb, native mobil, native desktop.
 
-Skriver ut en unified diff av vad som ändrats sedan den senaste ögonblicksbilden, eller "No changes". Det första anropet sparar en baslinje. Använd det efter en åtgärd för att se vad åtgärden gjorde utan att läsa hela sidan igen. På webben är baslinjen den senaste ögonblicksbilden som togs utan `--viewport`.
+Skriver ut en unified diff av vad som ändrats sedan senaste snapshot, eller "No changes". Det första anropet sparar en baslinje. Använd den efter en åtgärd för att se vad åtgärden gjorde utan att läsa hela sidan igen. På webben är baslinjen den senaste snapshot som tagits utan `--viewport`.
 
 ```sh
 npx wdio session diff
@@ -434,8 +447,8 @@ npx wdio session diff
 
 | Flagga | Beskrivning |
 | --- | --- |
-| `--baseline <value>` | Ögonblicksbildsfil att jämföra med |
-| `--scope <value>` | Ta endast ögonblicksbild inom denna ref eller selektor, som `snapshot --scope` |
+| `--baseline <value>` | Snapshotfil att jämföra med |
+| `--scope <value>` | Ta snapshot endast inom denna ref eller selektor, som `snapshot --scope` |
 | `--interactive` | Endast interaktiva element, som `snapshot -i` |
 
 **Exempel**
@@ -444,7 +457,7 @@ npx wdio session diff
 # Se vad ett klick ändrade
 npx wdio session click e7 && npx wdio session diff
 
-# Jämför med en sparad ögonblicksbild
+# Jämför med en sparad snapshot
 npx wdio session diff --baseline before.yml
 ```
 
@@ -452,7 +465,7 @@ Se även: [`snapshot`](#snapshot), [`find`](#find).
 
 ## `screenshot`
 
-Spara en PNG av viewporten, ett element eller hela sidan. Gäller webb, native mobil, native skrivbord.
+Spara en PNG av viewporten, ett element eller hela sidan. Gäller webb, native mobil, native desktop.
 
 Skriver ut filsökvägen och bildstorleken. Ta en skärmdump när frågan gäller layout eller utseende; läs text och tillstånd med `snapshot` och `get`.
 
@@ -492,7 +505,7 @@ Se även: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
 Spara den aktuella sidan som PDF. Gäller webb.
 
-Anropar `browser.savePDF`. En BiDi-session skriver ut med `browsingContext.print`, headed eller headless, i Chrome, Edge och Firefox. En Classic-session använder `printPage`, som äldre Chrome endast stöder i headless-läge.
+Anropar `browser.savePDF`. En BiDi-session skriver ut med `browsingContext.print`, headed eller headless, i Chrome, Edge och Firefox. En Classic-session använder `printPage`, som äldre Chrome endast stöder headless.
 
 ```sh
 npx wdio session pdf [file]
@@ -521,9 +534,9 @@ Se även: [`screenshot`](#screenshot).
 
 ## `source`
 
-Spara sidans HTML eller appens XML. Gäller webb, native mobil, native skrivbord.
+Spara sidans HTML eller appens XML. Gäller webb, native mobil, native desktop.
 
-Skriver filen och skriver ut dess sökväg och storlek. Använd det när en ögonblicksbild döljer det du behöver, till exempel attribut för en selektor.
+Skriver filen och skriver ut dess sökväg och storlek. Använd den när en snapshot döljer det du behöver, till exempel attribut för en selektor.
 
 ```sh
 npx wdio session source
@@ -546,9 +559,9 @@ Se även: [`snapshot`](#snapshot), [`get`](#get).
 
 ## `get`
 
-Läs text, html, värde, ett attribut, titeln, URL:en, ett antal eller en ruta. Gäller webb.
+Läs text, html, value, ett attribut, titeln, URL:en, ett antal eller en box. Gäller webb.
 
-Skriver ut värdet och sedan WebdriverIO-koden som kördes (`→ …`). Ange -q för att endast skriva ut värdet, t.ex. för att fånga det i en skalvariabel. Läs ett värde innan du skriver en assertion för det.
+Skriver ut värdet, sedan WebdriverIO-koden som kördes (`→ …`). Ange -q för att endast skriva ut värdet, t.ex. för att fånga det i en skalvariabel. Läs ett värde innan du skriver en assertion för det.
 
 ```sh
 npx wdio session get <sub> [target] [name]
@@ -587,7 +600,7 @@ Se även: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
 Kontrollera om ett element är synligt, aktiverat eller markerat. Gäller webb.
 
-Skriver ut true eller false och sedan WebdriverIO-koden som kördes; ange -q för att endast skriva ut värdet. Slutkoden är 0 i båda fallen.
+Skriver ut true eller false, sedan WebdriverIO-koden som kördes; ange -q för att endast skriva ut värdet. Avslutningskoden är 0 i båda fallen.
 
 ```sh
 npx wdio session is <sub> <target>
@@ -614,9 +627,9 @@ Se även: [`get`](#get), [`wait`](#wait).
 
 ## `logs`
 
-Skriv ut konsol-, sidfels-, nätverks- och enhetsloggar sedan det senaste anropet. Gäller webb, native mobil.
+Skriv ut konsol-, sidfels-, nätverks- och enhetsloggar sedan senaste anropet. Gäller webb, native mobil.
 
-Varje anrop flyttar fram en läsmarkör, så nästa anrop visar endast nya poster. Kör det efter en åtgärd för att se de fel som åtgärden orsakade.
+Varje anrop flyttar fram en läsmarkör, så att nästa anrop endast visar nya poster. Kör den efter en åtgärd för att se felen som åtgärden orsakade.
 
 ```sh
 npx wdio session logs
@@ -628,7 +641,7 @@ npx wdio session logs
 | --- | --- |
 | `--errors` | Endast fel |
 | `--network` | Endast nätverksposter |
-| `--since <value>` | Endast poster nyare än denna varaktighet (t.ex. 30s) |
+| `--since <value>` | Endast poster nyare än denna tidsperiod (t.ex. 30s) |
 | `--peek` | Flytta inte fram läsmarkören |
 | `--source <browser\|driver\|logcat\|syslog\|main>` | Loggkälla |
 
@@ -674,7 +687,7 @@ Se även: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
 ## `back`
 
-Gå tillbaka. Gäller webb.
+Gå bakåt. Gäller webb.
 
 ```sh
 npx wdio session back
@@ -725,9 +738,9 @@ Se även: [`navigate`](#navigate), [`wait`](#wait).
 
 ## `wait`
 
-Vänta på ett element, en text, en URL, ett laddningstillstånd, ett villkor eller några millisekunder. Gäller webb.
+Vänta på ett element, text, en URL, ett laddningstillstånd, ett villkor eller några millisekunder. Gäller webb.
 
-Ange exakt ett av: en ref eller selektor, --text, --url, --load, --fn eller millisekunder. Misslyckas med slutkod 1 efter --limit.
+Ange exakt ett av: en ref eller selektor, --text, --url, --load, --fn eller millisekunder. Misslyckas med avslutningskod 1 efter --limit.
 
 Föredra ett villkor framför en paus, både här och framför `sleep` i en kedja. En paus längre än 30 sekunder nekas.
 
@@ -758,7 +771,7 @@ npx wdio session wait [target]
 # Vänta tills en ref är synlig
 npx wdio session wait e1
 
-# Vänta tills en spinner är borta
+# Vänta tills en spinner har försvunnit
 npx wdio session wait "aria/Loading" --state hidden
 
 # Agera, vänta på resultatet, titta igen
@@ -767,10 +780,10 @@ npx wdio session click e3 && npx wdio session wait --text "Cart (1)" && npx wdio
 # Vänta på en URL
 npx wdio session wait --url "**/dashboard"
 
-# Vänta tills ingen begäran pågår
+# Vänta tills ingen förfrågan pågår
 npx wdio session wait --load networkidle
 
-# Pausa 500ms
+# Pausa 500 ms
 npx wdio session wait 500
 ```
 
@@ -778,9 +791,9 @@ Se även: [`find`](#find), [`is`](#is), [`get`](#get).
 
 ## `click`
 
-Klicka på ett element. Gäller webb, native mobil, native skrivbord.
+Klicka på ett element. Gäller webb, native mobil, native desktop.
 
-Skriver ut vad som klickades på och, när klicket navigerade, den nya URL:en. Ta en ny ögonblicksbild innan du använder refs på nästa sida. Ett dolt eller täckt element misslyckas direkt med information om vad som är i vägen. `x,y` klickar på en punkt i viewporten (pixlar från övre vänstra hörnet, som i en skärmdump) för sådant som saknar ref, som en canvas eller karta.
+Skriver ut vad som klickades och, när klicket navigerade, den nya URL:en. Ta en ny snapshot innan du använder refs på nästa sida. Ett dolt eller täckt element misslyckas direkt med information om vad som är i vägen. `x,y` klickar på en punkt i viewporten (pixlar från övre vänstra hörnet, som i en skärmdump) för sådant som saknar ref, som en canvas eller karta.
 
 ```sh
 npx wdio session click <target>
@@ -798,12 +811,12 @@ npx wdio session click <target>
 | --- | --- |
 | `--double` | Dubbelklick |
 | `--right` | Högerklick |
-| `--new-tab` | Öppna länken i en ny flik och växla till den |
+| `--new-tab` | Öppna länken i en ny flik och byt till den |
 
 **Exempel**
 
 ```sh
-# Klicka på en ref från den senaste ögonblicksbilden
+# Klicka på en ref från den senaste snapshoten
 npx wdio session click e3
 
 # Klicka via tillgängligt namn
@@ -838,7 +851,7 @@ npx wdio session tap <target>
 **Exempel**
 
 ```sh
-# Tryck på en ref från den senaste ögonblicksbilden
+# Tryck på en ref från den senaste snapshoten
 npx wdio session tap e2
 ```
 
@@ -846,7 +859,7 @@ Se även: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
 ## `fill`
 
-Ersätt värdet i ett inmatningsfält. Gäller webb, native mobil, native skrivbord.
+Ersätt värdet i ett inmatningsfält. Gäller webb, native mobil, native desktop.
 
 Rensar fältet först. För att skriva i det som har fokus, använd `type`; för att skicka tangenter som Enter, använd `press`.
 
@@ -875,7 +888,7 @@ Se även: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#ch
 
 ## `type`
 
-Skriv i ett element eller i det fokuserade elementet. Gäller webb, native mobil, native skrivbord.
+Skriv i ett element eller i elementet som har fokus. Gäller webb, native mobil, native desktop.
 
 Skickar texten som tangenttryckningar utan att rensa något: `type e2 Ada` skriver i e2, `type Ada` i det som har fokus. För att ersätta ett värde, använd `fill`.
 
@@ -887,7 +900,7 @@ npx wdio session type <text..>
 
 | Namn | Obligatorisk | Beskrivning |
 | --- | --- | --- |
-| `text` | ja | Text (ord sammanfogas med mellanslag). Börja med en ref, t.ex. `type e2 Ada`, för att skriva i det elementet istället för det fokuserade |
+| `text` | ja | Text (ord sammanfogas med mellanslag). Börja med en ref, t.ex. `type e2 Ada`, för att skriva i det elementet istället för det som har fokus |
 
 **Exempel**
 
@@ -903,7 +916,7 @@ Se även: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
 ## `press`
 
-Tryck på tangenter, t.ex. Enter, Control+a. Gäller webb, native skrivbord.
+Tryck på tangenter, t.ex. Enter, Control+a. Gäller webb, native desktop.
 
 Kombinera tangenter med +. Namn är skiftlägesokänsliga; ctrl, cmd, esc, up, down, left och right accepteras som kortformer.
 
@@ -921,7 +934,7 @@ npx wdio session press <keys>
 
 | Flagga | Beskrivning |
 | --- | --- |
-| `--times <n>` | Tryck så här många gånger (upp till 100), t.ex. för att flytta ett reglage |
+| `--times <n>` | Tryck så här många gånger (upp till 100), t.ex. för att flytta ett skjutreglage |
 
 **Exempel**
 
@@ -929,13 +942,13 @@ npx wdio session press <keys>
 # Skicka ett formulär
 npx wdio session press Enter
 
-# Flytta ett fokuserat reglage fem steg
+# Flytta ett skjutreglage med fokus fem steg
 npx wdio session press ArrowRight --times 5
 
 # Markera allt
 npx wdio session press Control+a
 
-# Flytta tillbaka fokus
+# Flytta fokus bakåt
 npx wdio session press Shift+Tab
 ```
 
@@ -978,7 +991,7 @@ Se även: [`fill`](#fill), [`check`](#check).
 
 Ange en fil i ett filinmatningsfält. Gäller webb.
 
-Sökvägen är relativ till din arbetskatalog. Rikta in dig på själva `<input type="file">`, inte på knappen som öppnar filväljaren.
+Sökvägen är relativ till din arbetskatalog. Rikta in dig på själva `<input type="file">`, inte knappen som öppnar filväljaren.
 
 ```sh
 npx wdio session upload <target> <file>
@@ -1002,7 +1015,7 @@ Se även: [`fill`](#fill).
 
 ## `hover`
 
-Flytta pekaren över ett element. Gäller webb, native skrivbord.
+Flytta pekaren över ett element. Gäller webb, native desktop.
 
 ```sh
 npx wdio session hover <target>
@@ -1017,7 +1030,7 @@ npx wdio session hover <target>
 **Exempel**
 
 ```sh
-# Öppna en hovringsmeny och titta på den
+# Öppna en hover-meny och titta på den
 npx wdio session hover e4 && npx wdio session snapshot -i
 ```
 
@@ -1025,7 +1038,7 @@ Se även: [`click`](#click).
 
 ## `focus`
 
-Fokusera ett element. Gäller webb.
+Ge fokus till ett element. Gäller webb.
 
 ```sh
 npx wdio session focus <target>
@@ -1040,7 +1053,7 @@ npx wdio session focus <target>
 **Exempel**
 
 ```sh
-# Fokusera ett fält före `type`
+# Ge fokus till ett fält före `type`
 npx wdio session focus e5
 ```
 
@@ -1048,7 +1061,7 @@ Se även: [`type`](#type), [`press`](#press).
 
 ## `check`
 
-Markera en kryssruta eller alternativknapp. Gäller webb.
+Markera en kryssruta eller radioknapp. Gäller webb.
 
 Gör ingenting när den redan är markerad, och misslyckas när den inte blir markerad.
 
@@ -1075,7 +1088,7 @@ Se även: [`uncheck`](#uncheck), [`is`](#is).
 
 Avmarkera en kryssruta. Gäller webb.
 
-Gör ingenting när den redan är avmarkerad. En vald alternativknapp kan inte avmarkeras.
+Gör ingenting när den redan är avmarkerad. En vald radioknapp kan inte avmarkeras.
 
 ```sh
 npx wdio session uncheck <target>
@@ -1098,7 +1111,7 @@ Se även: [`check`](#check), [`is`](#is).
 
 ## `drag`
 
-Dra ett element till ett annat. Gäller webb, native mobil, native skrivbord.
+Dra ett element till ett annat. Gäller webb, native mobil, native desktop.
 
 ```sh
 npx wdio session drag <from> <to>
@@ -1124,7 +1137,7 @@ Se även: [`scroll`](#scroll).
 
 Rulla ett element in i vyn eller rulla sidan. Gäller webb.
 
-Utan mål rullar den ner 600px. Lat-laddat innehåll dyker upp i nästa ögonblicksbild.
+Utan mål rullar den ner 600px. Lat-laddat innehåll visas i nästa snapshot.
 
 ```sh
 npx wdio session scroll [target]
@@ -1145,7 +1158,7 @@ npx wdio session scroll [target]
 **Exempel**
 
 ```sh
-# Rulla in ett element i vyn
+# För in ett element i vyn
 npx wdio session scroll e40
 
 # Ladda fler resultat och titta på dem
@@ -1159,7 +1172,7 @@ Se även: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
 ## `swipe`
 
-Svep på skärmen (mobil). Gäller native mobil.
+Svep över skärmen (mobil). Gäller native mobil.
 
 ```sh
 npx wdio session swipe <direction>
@@ -1209,7 +1222,7 @@ npx wdio session long-press <target>
 **Exempel**
 
 ```sh
-# Öppna en snabbmeny
+# Öppna en kontextmeny
 npx wdio session long-press e4 --duration 1500
 ```
 
@@ -1217,9 +1230,9 @@ Se även: [`tap`](#tap).
 
 ## `tabs`
 
-Lista, öppna, växla eller stäng flikar. Gäller webb.
+Lista, öppna, byt till eller stäng flikar. Gäller webb.
 
-Utan underkommando listas flikarna med sitt index; den aktuella är markerad. `new` öppnar och växlar till en flik. `switch` och `close` tar ett index eller handle.
+Utan underkommando listas flikarna med deras index; den aktuella är markerad. `new` öppnar och byter till en flik. `switch` och `close` tar ett index eller handle.
 
 ```sh
 npx wdio session tabs [sub] [arg]
@@ -1252,7 +1265,7 @@ Se även: [`windows`](#windows), [`frame`](#frame).
 
 ## `windows`
 
-Lista eller växla fönster. Gäller webb, native skrivbord.
+Lista eller byt fönster. Gäller webb, native desktop.
 
 ```sh
 npx wdio session windows [sub] [arg]
@@ -1271,7 +1284,7 @@ npx wdio session windows [sub] [arg]
 # Lista fönster
 npx wdio session windows
 
-# Växla till det andra fönstret
+# Byt till det andra fönstret
 npx wdio session windows switch 1
 ```
 
@@ -1279,9 +1292,9 @@ Se även: [`tabs`](#tabs).
 
 ## `frame`
 
-Växla in i en iframe, till föräldern eller till toppen. Gäller webb.
+Byt in i en iframe, till föräldern eller till toppen. Gäller webb.
 
-Sidans ögonblicksbild visar redan innehållet i dess iframes, med refs som åtgärder använder direkt, så `frame` behövs bara för att arbeta inuti en frame en stund eller för att se en frame som ögonblicksbilden kortade av. Ögonblicksbilder och åtgärder gäller den aktuella framen tills du växlar tillbaka. `navigate` återgår till toppdokumentet.
+Sidans snapshot visar redan innehållet i dess iframes, med refs som åtgärder använder direkt, så `frame` behövs endast för att arbeta inuti en frame en stund eller för att se en frame som snapshoten kapade. Snapshots och åtgärder gäller den aktuella framen tills du byter tillbaka. `navigate` återgår till toppdokumentet.
 
 ```sh
 npx wdio session frame <target>
@@ -1307,7 +1320,7 @@ Se även: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
 ## `contexts`
 
-Lista eller växla native-/webview-kontexter. Gäller native mobil.
+Lista eller byt native-/webview-kontexter. Gäller native mobil.
 
 ```sh
 npx wdio session contexts [sub] [name]
@@ -1371,7 +1384,7 @@ Se även: [`click`](#click).
 
 ## `app`
 
-Starta, avsluta, installera eller fråga efter en app. Gäller native mobil, native skrivbord.
+Starta, avsluta, installera eller fråga efter status för en app. Gäller native mobil, native desktop.
 
 ```sh
 npx wdio session app <sub> <id>
@@ -1463,7 +1476,7 @@ npx wdio session keyboard <sub>
 **Exempel**
 
 ```sh
-# Exponera elementen under tangentbordet
+# Frilägg elementen under tangentbordet
 npx wdio session keyboard hide
 ```
 
@@ -1479,7 +1492,7 @@ npx wdio session background <seconds>
 
 | Namn | Obligatorisk | Beskrivning |
 | --- | --- | --- |
-| `seconds` | ja | Sekunder (-1 behåller den där) |
+| `seconds` | ja | Sekunder (-1 håller den kvar där) |
 
 **Exempel**
 
@@ -1526,7 +1539,7 @@ Se även: [`lock`](#lock).
 
 ## `geolocation`
 
-Ange geopositionen. Gäller webb, native mobil.
+Ange geolokaliseringen. Gäller webb, native mobil.
 
 ```sh
 npx wdio session geolocation <lat> <lon>
@@ -1558,7 +1571,7 @@ Se även: [`emulate`](#emulate).
 
 Emulera en enhet, viewport, nätverk, cpu, klocka eller ett BiDi-emuleringsområde. Gäller webb.
 
-En emulering kvarstår tills `emulate reset` eller tills sessionen avslutas; att ställa in samma typ igen ersätter den. `emulate device` utan värde listar enhetsnamnen. Nätverksförinställningar och cpu-strypning kräver en Chromium-webbläsare.
+En emulering ligger kvar tills `emulate reset` eller tills sessionen avslutas; att ange samma typ igen ersätter den. `emulate device` utan värde listar enhetsnamnen. Nätverksförinställningar och cpu-strypning kräver en Chromium-webbläsare.
 
 ```sh
 npx wdio session emulate <sub> [value]
@@ -1599,7 +1612,7 @@ npx wdio session emulate clock 2030-01-01T00:00:00Z
 # Minska rörelse
 npx wdio session emulate media prefersReducedMotion=reduce
 
-# Ångra alla emuleringar
+# Ångra all emulering
 npx wdio session emulate reset
 ```
 
@@ -1607,7 +1620,7 @@ Se även: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
 ## `requests`
 
-Lista fångade nätverksbegäranden (BiDi). Gäller webb.
+Lista fångade nätverksförfrågningar (BiDi). Gäller webb.
 
 ```sh
 npx wdio session requests
@@ -1618,8 +1631,8 @@ npx wdio session requests
 | Flagga | Beskrivning |
 | --- | --- |
 | `--filter <value>` | Delsträng eller glob |
-| `--failed` | Endast misslyckade begäranden |
-| `--since <value>` | Endast begäranden nyare än denna varaktighet |
+| `--failed` | Endast misslyckade förfrågningar |
+| `--since <value>` | Endast förfrågningar nyare än denna tidsperiod |
 | `--limit <n>` | Maximalt antal rader (standard 50) |
 
 **Exempel**
@@ -1628,7 +1641,7 @@ npx wdio session requests
 # Endast API-anrop
 npx wdio session requests --filter "**/api/**"
 
-# Begäranden som ett klick förstörde
+# Förfrågningar som ett klick förstörde
 npx wdio session click e3 && npx wdio session requests --failed --since 10s
 ```
 
@@ -1638,7 +1651,7 @@ Se även: [`mock`](#mock), [`logs`](#logs).
 
 Mocka svar för ett URL-mönster (BiDi). Gäller webb.
 
-Skriver ut mock-id:t (m1, m2, …). Att mocka samma mönster igen ersätter den tidigare mocken.
+Skriver ut mock-id (m1, m2, …). Att mocka samma mönster igen ersätter den tidigare mocken.
 
 ```sh
 npx wdio session mock <pattern>
@@ -1657,9 +1670,9 @@ npx wdio session mock <pattern>
 | `--status <n>` | Statuskod |
 | `--body <value>` | Body som JSON/text eller en filsökväg |
 | `--header <value>` | Header k:v (kan upprepas) |
-| `--abort` | Avbryt matchande begäranden |
+| `--abort` | Avbryt matchande förfrågningar |
 | `--method <value>` | Endast denna metod |
-| `--once` | Endast nästa begäran |
+| `--once` | Endast nästa förfrågan |
 
 **Exempel**
 
@@ -1667,7 +1680,7 @@ npx wdio session mock <pattern>
 # Returnera fast JSON
 npx wdio session mock "**/api/user" --body '{"name":"Mocked"}'
 
-# Låt nästa begäran misslyckas
+# Låt nästa förfrågan misslyckas
 npx wdio session mock "**/api/cart" --status 500 --once
 
 # Blockera bilder
@@ -1678,7 +1691,7 @@ Se även: [`unmock`](#unmock), [`requests`](#requests).
 
 ## `unmock`
 
-Ta bort mockar. Gäller webb.
+Ta bort mocks. Gäller webb.
 
 ```sh
 npx wdio session unmock [pattern]
@@ -1694,7 +1707,7 @@ npx wdio session unmock [pattern]
 
 | Flagga | Beskrivning |
 | --- | --- |
-| `--all` | Ta bort alla mockar |
+| `--all` | Ta bort alla mocks |
 
 **Exempel**
 
@@ -1702,7 +1715,7 @@ npx wdio session unmock [pattern]
 # Ta bort en mock
 npx wdio session unmock m1
 
-# Ta bort alla mockar
+# Ta bort alla mocks
 npx wdio session unmock --all
 ```
 
@@ -1759,7 +1772,7 @@ Se även: [`storage`](#storage), [`state`](#state).
 
 Hämta, ange eller rensa localStorage (eller sessionStorage). Gäller webb.
 
-Utan underkommando skrivs varje post ut. `clear` utan nyckel tömmer lagringen.
+Utan underkommando skrivs alla poster ut. `clear` utan nyckel tömmer lagringen.
 
 ```sh
 npx wdio session storage [sub] [key] [value]
@@ -1798,7 +1811,7 @@ Se även: [`cookies`](#cookies), [`state`](#state).
 
 Spara eller ladda cookies och lagring. Gäller webb.
 
-`save` skriver cookies, localStorage och sessionStorage för det aktuella ursprunget till en JSON-fil. `load` öppnar det ursprunget och återställer dem, t.ex. för att hoppa över en inloggning.
+`save` skriver cookies, localStorage och sessionStorage för den aktuella origin till en JSON-fil. `load` öppnar den origin och återställer dem, t.ex. för att hoppa över en inloggning.
 
 ```sh
 npx wdio session state <sub> <file>
@@ -1825,9 +1838,9 @@ Se även: [`cookies`](#cookies), [`storage`](#storage).
 
 ## `visual`
 
-Visuella ögonblicksbilder via @wdio/visual-service. Gäller webb, native mobil, native skrivbord.
+Visuella snapshots via @wdio/visual-service. Gäller webb, native mobil, native desktop.
 
-`save` sparar en baslinje under .wdio/visual/baseline, `check` jämför med den och skriver ut avvikelsen, `accept` gör den senaste faktiska bilden till baslinjen, `list` visar taggarna. Kräver @wdio/visual-service i projektet.
+`save` sparar en baslinje under .wdio/visual/baseline, `check` jämför med den och skriver ut avvikelsen, `accept` gör den senaste faktiska bilden till baslinje, `list` visar taggarna. Kräver @wdio/visual-service i projektet.
 
 ```sh
 npx wdio session visual <sub> [tag]
@@ -1846,7 +1859,7 @@ npx wdio session visual <sub> [tag]
 | --- | --- |
 | `--element <value>` | Endast detta element |
 | `--full` | Hela sidan |
-| `--tabbable` | Tabbable-sida |
+| `--tabbable` | Tabbbar sida |
 | `--threshold <n>` | Tillåten avvikelse i procent (standard 0) |
 | `--all` | accept: alla taggar |
 
@@ -1867,9 +1880,9 @@ Se även: [`screenshot`](#screenshot).
 
 ## `trace`
 
-Spela in varje steg med skärmdumpar och ögonblicksbilder.
+Spela in varje steg med skärmdumpar och snapshots.
 
-`stop` skriver ut trace-katalogen och en utskrift av stegen.
+`stop` skriver ut trace-katalogen och en transkription av stegen.
 
 ```sh
 npx wdio session trace <sub>
@@ -1886,15 +1899,15 @@ npx wdio session trace <sub>
 | Flagga | Beskrivning |
 | --- | --- |
 | `--screenshots` | Skärmdump efter varje steg (använd --no-screenshots för att hoppa över) |
-| `--snapshots` | Ögonblicksbild efter varje steg (använd --no-snapshots för att hoppa över) |
+| `--snapshots` | Snapshot efter varje steg (använd --no-snapshots för att hoppa över) |
 
 **Exempel**
 
 ```sh
-# Starta spårning
+# Starta tracing
 npx wdio session trace start
 
-# Stoppa och skriv ut utskriften
+# Stoppa och skriv ut transkriptionen
 npx wdio session trace stop
 ```
 
@@ -1924,7 +1937,7 @@ npx wdio session record <sub>
 **Exempel**
 
 ```sh
-# Starta inspelning
+# Starta inspelningen
 npx wdio session record start
 
 # Stoppa och spara videon
@@ -1965,7 +1978,7 @@ Se även: [`export`](#export), [`exec`](#exec).
 
 Generera en spec från historiken.
 
-Skriver en describe/it-spec med de inspelade stegen. Refs blir stabila selektorer och hjälpare blir anpassade kommandon. Utan --out hamnar filen i artefaktkatalogen. Kör den med `wdio run` för att bekräfta att den går igenom.
+Skriver en describe/it-spec med de inspelade stegen. Refs blir stabila selektorer och helpers blir anpassade kommandon. Utan --out hamnar filen i artefaktkatalogen. Kör den med `wdio run` för att bekräfta att den passerar.
 
 ```sh
 npx wdio session export
@@ -2015,7 +2028,7 @@ Se även: [`close`](#close), [`list`](#list).
 
 Kontrollera din miljö.
 
-Skriver ut en rad per kontroll med en åtgärd för varje fel. Avslutar med 1 när en kontroll misslyckas.
+Skriver ut en rad per kontroll med en åtgärd för varje fel. Avslutas med 1 när en kontroll misslyckas.
 
 ```sh
 npx wdio session doctor [target]

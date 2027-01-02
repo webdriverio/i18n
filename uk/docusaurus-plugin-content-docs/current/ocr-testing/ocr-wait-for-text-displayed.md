@@ -1,9 +1,10 @@
 ---
 id: ocr-wait-for-text-displayed
 title: ocrWaitForTextDisplayed
+description: "Очікуйте, доки певний текст не з'явиться на екрані, за допомогою ocrWaitForTextDisplayed із сервісу OCR."
 ---
 
-Очікування відображення конкретного тексту на екрані.
+Очікування, доки певний текст не відобразиться на екрані.
 
 ## Використання
 
@@ -13,14 +14,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-## Вивід
+## Результат
 
 ### Логи
 
 ```log
 [0-0] 2024-05-26T04:32:52.005Z INFO webdriver: COMMAND ocrWaitForTextDisplayed(<object>)
 ......................
-# ocrWaitForTextDisplayed використовує ocrGetElementPositionByText під капотом, тому ви бачите команду ocrGetElementPositionByText у логах
+# ocrWaitForTextDisplayed під капотом використовує ocrGetElementPositionByText, тому ви бачите команду ocrGetElementPositionByText у логах
 [0-0] 2024-05-26T04:32:52.735Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "specFileRetries". The match "specFileRetries" with score "100%" will be used.
 ```
 
@@ -28,11 +29,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `text`
 
--   **Тип:** `string`
--   **Обов'язково:** так
+<Option type="string" required="yes">
 
-Текст, який ви хочете знайти для кліку.
+Текст, який ви хочете знайти, щоб натиснути на нього.
 
+</Option>
 #### Приклад
 
 ```js
@@ -41,29 +42,27 @@ await browser.ocrWaitForTextDisplayed({ text: "specFileRetries" });
 
 ### `timeout`
 
--   **Тип:** `number`
--   **Обов'язково:** ні
--   **За замовчуванням:** 18000 (18 секунд)
+<Option type="number" default="18000 (18 seconds)" required="no">
 
-Час у мілісекундах. Зверніть увагу, що процес OCR може зайняти деякий час, тому не встановлюйте занадто низьке значення.
+Час у мілісекундах. Зверніть увагу, що процес OCR може тривати деякий час, тому не встановлюйте занадто мале значення.
 
+</Option>
 #### Приклад
 
 ```js
 await browser.ocrWaitForTextDisplayed({
     text: "specFileRetries"
-    timeout: 25000 // очікування 25 секунд
+    timeout: 25000 // очікувати 25 секунд
 });
 ```
 
 ### `timeoutMsg`
 
--   **Тип:** `string`
--   **Обов'язково:** ні
--   **За замовчуванням:** `Could not find the text "{selector}" within the requested time.`
+<Option type="string" default={`Could not find the text "{selector}" within the requested time.`} required="no">
 
 Перевизначає стандартне повідомлення про помилку.
 
+</Option>
 #### Приклад
 
 ```js
@@ -75,12 +74,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `contrast`
 
--   **Тип:** `number`
--   **Обов'язково:** ні
--   **За замовчуванням:** `0.25`
+<Option type="number" default="0.25" required="no">
 
 Чим вищий контраст, тим темніше зображення, і навпаки. Це може допомогти знайти текст на зображенні. Приймає значення від `-1` до `1`.
 
+</Option>
 #### Приклад
 
 ```js
@@ -92,11 +90,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `haystack`
 
--   **Тип:** `number`
--   **Обов'язково:** `WebdriverIO.Element | ChainablePromiseElement | Rectangle`
+<Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Це область пошуку на екрані, де OCR повинен шукати текст. Це може бути елемент або прямокутник, що містить `x`, `y`, `width` та `height`.
+Це область пошуку на екрані, де OCR має шукати текст. Це може бути елемент або прямокутник, що містить `x`, `y`, `width` та `height`
 
+</Option>
 #### Приклад
 
 ```js
@@ -125,35 +123,33 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `language`
 
--   **Тип:** `string`
--   **Обов'язково:** Ні
--   **За замовчуванням:** `eng`
+<Option type="string" default="eng" required="No">
 
-Мова, яку Tesseract буде розпізнавати. Більше інформації можна знайти [тут](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), а підтримувані мови можна знайти [тут](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
+Мова, яку розпізнаватиме Tesseract. Більше інформації можна знайти [тут](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), а підтримувані мови — [тут](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
+</Option>
 #### Приклад
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
 await browser.ocrWaitForTextDisplayed({
     text: "specFileRetries",
-    // Використання голландської мови
+    // Використовувати нідерландську мову
     language: SUPPORTED_OCR_LANGUAGES.DUTCH,
 });
 ```
 
 ### `fuzzyFindOptions`
 
-Ви можете змінити нечітку логіку для пошуку тексту за допомогою наступних опцій. Це може допомогти знайти кращий збіг.
+Ви можете змінити нечітку логіку пошуку тексту за допомогою наступних опцій. Це може допомогти знайти кращий збіг
 
 #### `fuzzyFindOptions.distance`
 
--   **Тип:** `number`
--   **Обов'язково:** ні
--   **За замовчуванням:** 100
+<Option type="number" default="100" required="no">
 
-Визначає, наскільки близьким має бути збіг до нечіткого розташування (вказаного параметром location). Точний збіг літер, який знаходиться на відстані символів від нечіткого розташування, оцінюватиметься як повна невідповідність. Відстань 0 вимагає, щоб збіг був у точному вказаному місці. Відстань 1000 буде вимагати ідеального збігу в межах 800 символів від розташування для пошуку з використанням порогу 0.8.
+Визначає, наскільки близько збіг має бути до нечіткого розташування (заданого через location). Точний збіг літер, який знаходиться на відстані distance символів від нечіткого розташування, буде оцінено як повну невідповідність. Відстань 0 вимагає, щоб збіг був точно у вказаному розташуванні. Відстань 1000 вимагатиме, щоб ідеальний збіг був у межах 800 символів від розташування, щоб його було знайдено з порогом 0.8.
 
+</Option>
 ##### Приклад
 
 ```js
@@ -167,12 +163,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.location`
 
--   **Тип:** `number`
--   **Обов'язково:** ні
--   **За замовчуванням:** 0
+<Option type="number" default="0" required="no">
 
-Визначає приблизно, де в тексті очікується знайти шаблон.
+Визначає, приблизно де в тексті очікується знайти шаблон.
 
+</Option>
 ##### Приклад
 
 ```js
@@ -186,12 +181,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.threshold`
 
--   **Тип:** `number`
--   **Обов'язково:** ні
--   **За замовчуванням:** 0.6
+<Option type="number" default="0.6" required="no">
 
-У якому моменті алгоритм відповідності здається. Поріг 0 вимагає ідеального збігу (як букв, так і розташування), поріг 1.0 буде відповідати чому завгодно.
+У який момент алгоритм пошуку збігів припиняє роботу. Поріг 0 вимагає ідеального збігу (як літер, так і розташування), поріг 1.0 відповідатиме будь-чому.
 
+</Option>
 ##### Приклад
 
 ```js
@@ -205,12 +199,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.isCaseSensitive`
 
--   **Тип:** `boolean`
--   **Обов'язково:** ні
--   **За замовчуванням:** false
+<Option type="boolean" default="false" required="no">
 
-Чи має пошук бути чутливим до регістру.
+Чи має пошук враховувати регістр.
 
+</Option>
 ##### Приклад
 
 ```js
@@ -224,12 +217,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.minMatchCharLength`
 
--   **Тип:** `number`
--   **Обов'язково:** ні
--   **За замовчуванням:** 2
+<Option type="number" default="2" required="no">
 
-Будуть повернуті лише збіги, довжина яких перевищує це значення. (Наприклад, якщо ви хочете ігнорувати однолітерні збіги в результаті, встановіть його на 2)
+Повертатимуться лише ті збіги, довжина яких перевищує це значення. (Наприклад, якщо ви хочете ігнорувати збіги з одного символу в результаті, встановіть значення 2)
 
+</Option>
 ##### Приклад
 
 ```js
@@ -243,12 +235,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.findAllMatches`
 
--   **Тип:** `number`
--   **Обов'язково:** ні
--   **За замовчуванням:** false
+<Option type="number" default="false" required="no">
 
-Коли `true`, функція відповідності продовжить до кінця шаблону пошуку, навіть якщо ідеальний збіг вже був знайдений у рядку.
+Якщо `true`, функція пошуку збігів продовжуватиме роботу до кінця шаблону пошуку, навіть якщо ідеальний збіг уже було знайдено в рядку.
 
+</Option>
 ##### Приклад
 
 ```js

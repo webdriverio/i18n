@@ -4,17 +4,17 @@ title: Mock e Spy delle Richieste
 description: "Simula richieste e risposte di rete nei tuoi test con browser.mock, interrompi le richieste e ispeziona le chiamate con gli spy."
 ---
 
-WebdriverIO include il supporto integrato per modificare le risposte di rete, che ti permette di concentrarti sul test della tua applicazione frontend senza dover configurare il tuo backend o un server mock. Puoi definire risposte personalizzate per risorse web come le richieste REST API nel tuo test e modificarle dinamicamente.
+WebdriverIO include il supporto integrato per la modifica delle risposte di rete che ti permette di concentrarti sul test della tua applicazione frontend senza dover configurare il backend o un server mock. Puoi definire risposte personalizzate per risorse web come richieste API REST nel tuo test e modificarle dinamicamente.
 
 :::info
 
-Nota che l'utilizzo del comando `mock` richiede il supporto per WebDriver Bidi. Questo è solitamente il caso quando si eseguono test in locale in un browser basato su Chromium o su Firefox, così come se si utilizza un Selenium Grid v4 o superiore. Se esegui i test nel cloud, assicurati che il tuo provider cloud supporti WebDriver Bidi.
+Nota che l'utilizzo del comando `mock` richiede il supporto per WebDriver Bidi. Questo è generalmente il caso quando si eseguono test localmente in un browser basato su Chromium o su Firefox, così come se si utilizza un Selenium Grid v4 o superiore. Se esegui i test nel cloud, assicurati che il tuo provider cloud supporti WebDriver Bidi.
 
 :::
 
-## Creare un mock
+## Creazione di un mock
 
-Prima di poter modificare qualsiasi risposta devi prima definire un mock. Questo mock è descritto dall'url della risorsa e può essere filtrato per [metodo di richiesta](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) o [header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). La risorsa viene confrontata utilizzando un [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), dove `*` corrisponde a qualsiasi sequenza di caratteri. Un url senza protocollo viene confrontato solo con il percorso della richiesta, quindi `*/users/list` corrisponde a quel percorso su qualsiasi origine:
+Prima di poter modificare qualsiasi risposta, devi prima definire un mock. Questo mock è descritto dall'URL della risorsa e può essere filtrato tramite il [metodo della richiesta](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) o gli [header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). La risorsa viene confrontata utilizzando un [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), dove `*` corrisponde a qualsiasi sequenza di caratteri. Un URL senza protocollo viene confrontato solo con il percorso della richiesta, quindi `*/users/list` corrisponde a quel percorso su qualsiasi origine:
 
 ```js
 // simula tutte le risorse che terminano con "/users/list"
@@ -25,7 +25,7 @@ const userListMock = await browser.mock('*/users/list')
 const strictMock = await browser.mock('*', {
     // simula tutte le risposte json
     requestHeaders: { 'Content-Type': 'application/json' },
-    // che sono state completate con successo
+    // che hanno avuto successo
     statusCode: 200
 })
 
@@ -37,7 +37,7 @@ const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' 
 
 :::info
 
-Un singolo `*` corrisponde a qualsiasi carattere, `/` incluso. In un pattern stringa, WebdriverIO trasforma `**` in `*`, quindi `'**/api/**'` è uguale a `'*/api/*'`.
+Un singolo `*` corrisponde a qualsiasi carattere, `/` incluso. In un pattern di tipo stringa, WebdriverIO trasforma `**` in `*`, quindi `'**/api/**'` equivale a `'*/api/*'`.
 
 Un secondo mock con lo stesso pattern URL e le stesse opzioni di filtro sostituisce il primo: WebdriverIO ripristina il primo mock, che quindi non modifica più le richieste né registra le chiamate. Per mantenere entrambi i mock, assegna loro opzioni di filtro diverse. Ad esempio, le stringhe `'**/users'` e `'*/users'` sono lo stesso mock, mentre `'*/users'` e `'*/users'` con `{ method: 'POST' }` sono due mock distinti.
 
@@ -45,9 +45,9 @@ Un secondo mock con lo stesso pattern URL e le stesse opzioni di filtro sostitui
 
 :::warning
 
-WebdriverIO non modifica un oggetto `URLPattern`. In un oggetto, usa un singolo `*`: wildcard ripetute prima di testo fisso, come `{ pathname: '**/api/**' }`, possono rendere il confronto molto lento su un URL lungo che non corrisponde, e bloccare un test. Vedi [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548).
+WebdriverIO non modifica un oggetto `URLPattern`. In un oggetto, usa un singolo `*`: wildcard ripetute prima di un testo fisso, come `{ pathname: '**/api/**' }`, possono rendere il confronto molto lento su un URL lungo che non corrisponde, e bloccare un test. Vedi la [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548).
 
-Nei test dei componenti, usa un protocollo e un hostname fissi per mantenere il traffico del runner al di fuori dell'intercettazione; vedi [mock delle richieste nei test dei componenti](/docs/component-testing/mocking#requests).
+Nei test dei componenti, usa un protocollo e un hostname fissi per mantenere il traffico del runner fuori dall'intercettazione; vedi [mock delle richieste nel component testing](/docs/component-testing/mocking#requests).
 
 :::
 
@@ -55,7 +55,7 @@ Nei test dei componenti, usa un protocollo e un hostname fissi per mantenere il 
 
 Una volta definito un mock, puoi definire risposte personalizzate per esso. Queste risposte personalizzate possono essere un oggetto per rispondere con un JSON, un file locale per rispondere con una fixture personalizzata o una risorsa web per sostituire la risposta con una risorsa da internet.
 
-### Simulare le richieste API
+### Simulare richieste API
 
 Per simulare richieste API in cui ti aspetti una risposta JSON, tutto ciò che devi fare è chiamare `respond` sull'oggetto mock con un oggetto arbitrario che vuoi restituire, ad esempio:
 
@@ -81,10 +81,10 @@ await browser.url('https://todobackend.com/client/index.html?https://todo-backen
 
 await $('#todo-list li').waitForExist()
 console.log(await $$('#todo-list li').map(el => el.getText()))
-// outputs: "[ 'Injected (non) completed Todo', 'Injected completed Todo' ]"
+// stampa: "[ 'Injected (non) completed Todo', 'Injected completed Todo' ]"
 ```
 
-Puoi anche modificare gli header della risposta e il codice di stato passando alcuni parametri della risposta mock come segue:
+Puoi anche modificare gli header della risposta così come il codice di stato passando alcuni parametri della risposta mock come segue:
 
 ```js
 mock.respond({ ... }, {
@@ -106,11 +106,10 @@ mock.respond({ ... }, {
 
 `fetchResponse: false` non chiama mai il backend. Un mock creato con un filtro `statusCode` o `responseHeaders` ha bisogno di quella risposta per decidere se corrisponde, quindi `respond()` e `respondOnce()` generano un errore se li combini. Rimuovi il filtro sulla risposta, oppure lascia `fetchResponse` non impostato in modo che il mock possa leggere la risposta del backend e poi sostituirla.
 
-Si consiglia di memorizzare le risposte personalizzate in file fixture in modo da poterle semplicemente richiedere nel tuo test come segue:
+Si consiglia di memorizzare le risposte personalizzate in file fixture in modo da poterle semplicemente importare nel tuo test come segue:
 
 ```js
-// richiede Node.js v16.14.0 o superiore per supportare le import assertion JSON
-import responseFixture from './__fixtures__/apiResponse.json' assert { type: 'json' }
+import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json' }
 mock.respond(responseFixture)
 ```
 
@@ -139,7 +138,7 @@ console.log(await browser.getTitle()) // restituisce "WebdriverIO · Next-gen br
 
 ### Risposte dinamiche
 
-Se la tua risposta mock dipende dalla risposta originale della risorsa, puoi anche modificare dinamicamente la risorsa passando una funzione che riceve la risposta originale come parametro e imposta il mock in base al valore restituito, ad esempio:
+Se la tua risposta mock dipende dalla risposta della risorsa originale, puoi anche modificare dinamicamente la risorsa passando una funzione che riceve la risposta originale come parametro e imposta il mock in base al valore restituito, ad esempio:
 
 ```js
 const mock = await browser.mock('https://todo-backend-express-knex.herokuapp.com/', {
@@ -184,7 +183,7 @@ Invece di restituire una risposta personalizzata, puoi anche semplicemente inter
 - BlockedByClient
 - BlockedByResponse
 
-Questo è molto utile se vuoi bloccare script di terze parti nella tua pagina che hanno un'influenza negativa sul tuo test funzionale. Puoi interrompere un mock semplicemente chiamando `abort` o `abortOnce`, ad esempio:
+Questo è molto utile se vuoi bloccare script di terze parti dalla tua pagina che hanno un'influenza negativa sul tuo test funzionale. Puoi interrompere un mock semplicemente chiamando `abort` o `abortOnce`, ad esempio:
 
 ```js
 const mock = await browser.mock('https://www.google-analytics.com/*')
@@ -216,7 +215,7 @@ Se devi attendere finché una richiesta corrispondente non ha ricevuto risposta,
 
 ## Multi-remote
 
-Su un browser [multi-remote](/docs/multiremote), `mock()` restituisce un `MultiRemoteMock` anziché un singolo `Mock`. Metodi come `respond()` e `restore()` vengono eseguiti su ogni istanza. `waitForResponse()` attende finché ogni istanza non ha una risposta corrispondente. Le richieste catturate restano sul mock di quel browser:
+Su un browser [multi-remote](/docs/multiremote), `mock()` restituisce un `MultiRemoteMock` anziché un singolo `Mock`. Metodi come `respond()` e `restore()` vengono eseguiti su ogni istanza. `waitForResponse()` attende finché ogni istanza non ha una risposta corrispondente. Le richieste catturate rimangono sul mock di quel browser:
 
 ```ts
 const mock = await browser.mock('*/user', { method: 'post' })

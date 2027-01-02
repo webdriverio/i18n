@@ -1,20 +1,20 @@
 ---
 id: browserstack
-title: Testowanie dostępności w BrowserStack
+title: Testowanie dostępności z BrowserStack
 description: "Dodaj automatyczne skanowanie dostępności do testów WebdriverIO uruchamianych w BrowserStack Automate i przeglądaj wykryte problemy w raportach BrowserStack."
 ---
 
-# Testowanie dostępności w BrowserStack
+# Testowanie dostępności z BrowserStack
 
 Możesz łatwo zintegrować testy dostępności ze swoimi zestawami testów WebdriverIO, korzystając z [funkcji testów automatycznych w BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
 ## Zalety testów automatycznych w BrowserStack Accessibility Testing
 
-Aby korzystać z testów automatycznych w BrowserStack Accessibility Testing, Twoje testy powinny być uruchamiane w BrowserStack Automate.
+Aby korzystać z testów automatycznych w BrowserStack Accessibility Testing, Twoje testy muszą być uruchamiane w BrowserStack Automate.
 
 Oto zalety testów automatycznych:
 
-* Bezproblemowa integracja z istniejącym zestawem testów automatycznych.
+* Płynna integracja z istniejącym zestawem testów automatycznych.
 * Brak konieczności wprowadzania zmian w kodzie przypadków testowych.
 * Brak dodatkowego nakładu pracy na utrzymanie testów dostępności.
 * Możliwość analizy trendów historycznych i uzyskania wglądu w przypadki testowe.

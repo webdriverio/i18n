@@ -4,13 +4,13 @@ title: Axe Core
 description: "Deque が提供するオープンソースの Axe アダプターを使用して、スタンドアロンモードまたはテストランナーモードでテスト内に自動アクセシビリティチェックを組み込みます。"
 ---
 
-[Deque の Axe](https://www.deque.com/axe/) と呼ばれるオープンソースのアクセシビリティツールを使用して、WebdriverIO のテストスイートにアクセシビリティテストを含めることができます。セットアップは非常に簡単で、次のコマンドで WebdriverIO Axe アダプターをインストールするだけです:
+[Deque が提供する Axe](https://www.deque.com/axe/) というオープンソースのアクセシビリティツールを使用すると、WebdriverIO のテストスイートにアクセシビリティテストを含めることができます。セットアップは非常に簡単で、次のコマンドで WebdriverIO Axe アダプターをインストールするだけです:
 
 ```bash npm2yarn
 npm install -g @axe-core/webdriverio
 ```
 
-Axe アダプターは、インポートして [browser オブジェクト](/docs/api/browser) で初期化するだけで、[スタンドアロンモードまたはテストランナーモード](/docs/setuptypes) のいずれでも使用できます。例:
+Axe アダプターは、インポートして [browser オブジェクト](/docs/api/browser)で初期化するだけで、[スタンドアロンモードまたはテストランナーモード](/docs/setuptypes)のどちらでも使用できます。例:
 
 ```ts
 import { browser } from '@wdio/globals'

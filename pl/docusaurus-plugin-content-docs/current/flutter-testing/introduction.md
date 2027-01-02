@@ -1,22 +1,22 @@
 ---
 id: introduction
 title: Wprowadzenie
-description: "Poznaj ogólny zarys testowania end-to-end aplikacji Flutter na Androidzie i iOS z użyciem WebdriverIO, Appium oraz Appium Flutter Driver."
+description: "Poznaj podstawy testowania end-to-end aplikacji Flutter na Androidzie i iOS z użyciem WebdriverIO, Appium oraz Appium Flutter Driver."
 ---
 
-Ten przewodnik omawia konfigurowanie, strukturyzowanie i uruchamianie testów End-to-End (E2E) dla aplikacji **Flutter** przy użyciu **WebdriverIO** i **Appium**.
+Ten przewodnik opisuje konfigurowanie, strukturyzowanie i uruchamianie testów End-to-End (E2E) dla aplikacji **Flutter** z użyciem **WebdriverIO** i **Appium**.
 
-WebdriverIO udostępnia framework testowy oparty na Node.js z natywnym wsparciem dla protokołów WebDriver i Appium, co pozwala automatyzować aplikacje Flutter zarówno na Androidzie, jak i na iOS.
+WebdriverIO to oparty na Node.js framework testowy z natywnym wsparciem dla protokołów WebDriver i Appium, który pozwala automatyzować aplikacje Flutter zarówno na Androidzie, jak i na iOS.
 
 ---
 
 ### Wyzwanie architektoniczne: dlaczego Flutter jest inny
 
-Podczas automatyzacji standardowych natywnych aplikacji mobilnych (Kotlin/Java na Androidzie lub Swift/Objective-C na iOS) sterowniki Appium (`UiAutomator2` dla Androida, `XCUITest` dla iOS) pełnią rolę punktu dostępu do inspekcji aplikacji i interakcji z nią, odpytując natywne drzewo dostępności systemu operacyjnego. Sterowniki te odczytują komponenty interfejsu na poziomie systemu (przyciski, pola wprowadzania, etykiety) i udostępniają je narzędziom inspekcyjnym oraz skryptom testowym za pomocą standardowych strategii lokalizowania, takich jak ID, Accessibility ID czy XPath.
+Podczas automatyzacji standardowych natywnych aplikacji mobilnych (Kotlin/Java na Androidzie lub Swift/Objective-C na iOS) sterowniki Appium (`UiAutomator2` dla Androida, `XCUITest` dla iOS) pełnią rolę punktu dostępu do inspekcji aplikacji i interakcji z nią, odpytując natywne drzewo dostępności (accessibility tree) systemu operacyjnego. Sterowniki te odczytują komponenty UI na poziomie systemu (przyciski, pola wejściowe, etykiety) i udostępniają je narzędziom inspekcyjnym oraz skryptom testowym za pomocą standardowych strategii lokalizowania, takich jak ID, Accessibility ID czy XPath.
 
 Flutter działa inaczej:
 
-Flutter nie korzysta z natywnych komponentów interfejsu systemu operacyjnego. Zamiast tego renderuje swój interfejs bezpośrednio na kanwie za pomocą wbudowanego silnika graficznego. Framework rysuje własne widżety piksel po pikselu.
+Flutter nie korzysta z natywnych komponentów UI systemu operacyjnego. Zamiast tego renderuje swój interfejs bezpośrednio na płótnie (canvas) za pomocą wewnętrznego silnika graficznego. Framework rysuje własne widżety piksel po pikselu.
 
 #### Wpływ na tradycyjną automatyzację
 Dla standardowych natywnych sterowników i inspektorów aplikacja Flutter często wygląda jak pojedyncza powierzchnia graficzna. Wewnętrzne widżety (takie jak przyciski czy pola tekstowe) domyślnie nie istnieją w drzewie dostępności systemu. W rezultacie standardowe natywne strategie lokalizowania nie mogą bezpośrednio wchodzić w interakcję z wewnętrznymi widżetami Fluttera.
@@ -25,12 +25,12 @@ Dla standardowych natywnych sterowników i inspektorów aplikacja Flutter częst
 
 ### Jak WebdriverIO i Appium obsługują Fluttera
 
-WebdriverIO i Appium dostarczają narzędzi niezbędnych do interakcji z wewnętrznym drzewem widżetów Fluttera, jednak musisz zainstalować i skonfigurować odpowiedni sterownik oraz rozszerzenia lokatorów dla swojego projektu.
+WebdriverIO i Appium dostarczają narzędzia potrzebne do interakcji z wewnętrznym drzewem widżetów Fluttera, jednak musisz zainstalować i skonfigurować odpowiedni sterownik oraz rozszerzenia lokatorów w swoim projekcie.
 
-Dzięki [Appium Flutter Driver](https://github.com/appium/appium-flutter-driver) Appium łączy się z rozszerzeniem testowym Fluttera (`flutter_driver`). Zapewnia to dostęp do specyficznych dla Fluttera strategii lokalizowania (Finders), w tym:
+Dzięki [Appium Flutter Driver](https://github.com/appium/appium-flutter-driver) Appium łączy się z rozszerzeniem testowym Fluttera (`flutter_driver`). Daje to dostęp do strategii lokalizowania specyficznych dla Fluttera (Finders), w tym:
 
-* `byValueKey`: Lokalizuje widżety na podstawie ich jawnie określonego `Key` w kodzie Fluttera.
-* `byText`: Lokalizuje widżety na podstawie widocznej treści tekstowej.
-* `byTooltip`: Lokalizuje widżety na podstawie tekstu ich podpowiedzi (tooltip).
+* `byValueKey`: lokalizuje widżety na podstawie ich jawnie zdefiniowanego `Key` w kodzie Fluttera.
+* `byText`: lokalizuje widżety na podstawie widocznej treści tekstowej.
+* `byTooltip`: lokalizuje widżety na podstawie tekstu ich podpowiedzi (tooltip).
 
 Kolejne sekcje omawiają wymagania wstępne, konfigurację środowiska oraz pisanie pierwszego zestawu testów.

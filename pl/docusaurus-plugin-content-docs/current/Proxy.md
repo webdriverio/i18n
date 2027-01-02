@@ -1,17 +1,17 @@
 ---
 id: proxy
 title: Konfiguracja proxy
-description: "Kieruj żądania przez proxy, pomiędzy testami a sterownikiem lub pomiędzy przeglądarką a internetem."
+description: "Kieruj żądania przez proxy, zarówno między testami a sterownikiem, jak i między przeglądarką a internetem."
 ---
 
-Możesz tunelować dwa różne typy żądań przez proxy:
+Przez proxy możesz tunelować dwa różne rodzaje żądań:
 
-- połączenie między skryptem testowym a sterownikiem przeglądarki (lub endpointem WebDriver)
+- połączenie między Twoim skryptem testowym a sterownikiem przeglądarki (lub punktem końcowym WebDriver)
 - połączenie między przeglądarką a internetem
 
 ## Proxy między sterownikiem a testem
 
-Jeśli Twoja firma korzysta z firmowego proxy (np. pod adresem `http://my.corp.proxy.com:9090`) dla wszystkich wychodzących żądań, masz dwie możliwości skonfigurowania WebdriverIO do korzystania z proxy:
+Jeśli Twoja firma korzysta z firmowego proxy (np. pod adresem `http://my.corp.proxy.com:9090`) dla wszystkich żądań wychodzących, masz dwie opcje skonfigurowania WebdriverIO do korzystania z proxy:
 
 ### Opcja 1: Użycie zmiennych środowiskowych (zalecane)
 
@@ -28,13 +28,15 @@ Następnie uruchom testy jak zwykle. WebdriverIO automatycznie użyje tych zmien
 
 ### Opcja 2: Użycie setGlobalDispatcher z undici
 
-W przypadku bardziej zaawansowanych konfiguracji proxy lub jeśli potrzebujesz programowej kontroli, możesz użyć metody `setGlobalDispatcher` z biblioteki undici:
+W przypadku bardziej zaawansowanych konfiguracji proxy lub gdy potrzebujesz kontroli programowej, możesz użyć metody `setGlobalDispatcher` z undici:
 
 #### Zainstaluj undici
 
 ```bash npm2yarn
-npm install undici --save-dev
+npm install undici@8 --save-dev
 ```
+
+Od wersji v10 WebdriverIO używa `undici` 8. Nie widzi on dispatchera ustawionego przez `undici` 6 ani `undici` 7 w wersji starszej niż 7.27: jego żądania omijają wtedy proxy, bez żadnego błędu.
 
 #### Dodaj setGlobalDispatcher z undici do pliku konfiguracyjnego
 
@@ -51,7 +53,7 @@ export const config = {
 }
 ```
 
-Dodatkowe informacje na temat konfigurowania proxy można znaleźć [tutaj](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md).
+Dodatkowe informacje na temat konfiguracji proxy znajdziesz [tutaj](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md).
 
 ### Której metody powinienem użyć?
 
@@ -62,11 +64,31 @@ Obie metody są w pełni obsługiwane, a WebdriverIO najpierw sprawdzi, czy istn
 
 ### Sauce Connect Proxy
 
-Jeśli korzystasz z [Sauce Connect Proxy](https://docs.saucelabs.com/secure-connections/sauce-connect-5), uruchom go za pomocą:
+Jeśli używasz [Sauce Connect Proxy](https://docs.saucelabs.com/secure-connections/sauce-connect-5), uruchom je za pomocą:
 
 ```sh
 sc -u $SAUCE_USERNAME -k $SAUCE_ACCESS_KEY --no-autodetect -p http://my.corp.proxy.com:9090
 ```
+
+## Proxy dla pobierania przeglądarki i sterownika
+
+WebdriverIO pobiera potrzebną przeglądarkę i sterownik, jeśli nie są jeszcze zainstalowane.
+
+- **Pobieranie Geckodriver i Edgedriver** korzysta z `HTTPS_PROXY`, `HTTP_PROXY` i `NO_PROXY`. Dispatcher ustawiony za pomocą `setGlobalDispatcher` ma pierwszeństwo przed tymi zmiennymi.
+- **Pobieranie Chrome, Chromium, Firefox i Chromedriver** korzysta z `HTTPS_PROXY`, `HTTP_PROXY` i `NO_PROXY` tylko wtedy, gdy spełniony jest jeden z poniższych warunków:
+  - pakiet `proxy-agent` jest zainstalowany w Twoim projekcie:
+
+    ```bash
+    npm install --save-dev proxy-agent
+    ```
+
+  - Node.js działa z wbudowaną obsługą proxy:
+
+    ```bash
+    NODE_USE_ENV_PROXY=1 npx wdio run ./wdio.conf.ts
+    ```
+
+  WebdriverIO nie instaluje za Ciebie `proxy-agent`, ponieważ jego drzewo zależności zawiera zgłoszenia bezpieczeństwa bez dostępnej poprawki. Gdy ustawiona jest zmienna proxy, a żadna z opcji nie jest aktywna, WebdriverIO zapisuje ostrzeżenie w logach przed pierwszym pobraniem.
 
 ## Proxy między przeglądarką a internetem
 

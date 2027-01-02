@@ -1,9 +1,9 @@
 ---
 id: highleveloverview
 title: Översikt på hög nivå
-description: "Se ett flödesschema över hur WebdriverIO-ekosystemet och dess kärnpaket samverkar under en testkörning."
+description: "Se ett flödesschema över hur WebdriverIO-ekosystemet och dess kärnpaket interagerar under en testkörning."
 ---
-Flödesschemat ger en översikt på hög nivå över hur WebdriverIO-ekosystemet samverkar med kärnpaketen.
+Flödesschemat ger en översikt på hög nivå över hur WebdriverIO-ekosystemet interagerar med kärnpaketen.
 
 ```mermaid
 graph LR
@@ -15,7 +15,7 @@ graph LR
     LAUNCHER
     LISTOFSERVICES-->LOCALRUNNER
     LISTOFSERVICES-->RUNNER
-    REPORTER["Any package that ends with -reporter<br>@wdio/allure-reporter<br>@wdio/concise-reporter<br>@wdio/dot-reporter<br>@wdio/junit-reporter<br>@wdio/reporter<br>@wdio/spec-reporter<br>@wdio/sumologic-reporter<br>@wdio/json-reporter<br>wdio-reportportal-reporter<br>wdio-video-reporter<br>@rpii/wdio-html-reporter<br>wdio-mochawesome-reporter<br>wdio-timeline-reporter<br>wdio-cucumberjs-json-reporter"]-->RUNNER
+    REPORTER["Any package that ends with -reporter<br>@wdio/allure-reporter<br>@wdio/concise-reporter<br>@wdio/cucumberjs-json-reporter<br>@wdio/dot-reporter<br>@wdio/html-reporter<br>@wdio/junit-reporter<br>@wdio/reporter<br>@wdio/spec-reporter<br>@wdio/sumologic-reporter<br>@wdio/video-reporter<br>@wdio/json-reporter<br>wdio-reportportal-reporter<br>wdio-mochawesome-reporter<br>wdio-timeline-reporter"]-->RUNNER
     FRAMEWORK["Any package that ends with -framework<br>@wdio/jasmine-framework<br>@wdio/mocha-framework<br>@wdio/cucumber-framework<br>"]-->
     RUNNER
     WEBDRIVER["webdriverio<br>webdriver"]-->

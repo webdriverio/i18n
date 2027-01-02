@@ -1,13 +1,14 @@
 ---
 id: react
-title: ரியாக்ட்
+title: React
+description: "react preset உடன் React திட்டத்திற்கான WebdriverIO browser runner-ஐ அமைத்து, Testing Library மூலம் component சோதனைகளை எழுதுங்கள்."
 ---
 
-[React](https://reactjs.org/) இதைப் பயன்படுத்தி ஊடாடும் UI-களை உருவாக்குவது எளிது. உங்கள் பயன்பாட்டில் உள்ள ஒவ்வொரு நிலைக்கும் எளிய காட்சிகளை வடிவமைக்கவும், உங்கள் தரவு மாறும்போது React திறமையாக சரியான கூறுகளை மட்டும் புதுப்பித்து காட்டும். WebdriverIO மற்றும் அதன் [browser runner](/docs/runner#browser-runner) பயன்படுத்தி நிஜ உலாவியில் நேரடியாக ரியாக்ட் கூறுகளை சோதிக்கலாம்.
+[React](https://reactjs.org/) ஊடாடும் UI-களை உருவாக்குவதை எளிதாக்குகிறது. உங்கள் பயன்பாட்டின் ஒவ்வொரு நிலைக்கும் எளிய காட்சிகளை வடிவமைக்கவும், உங்கள் தரவு மாறும்போது React சரியான components-ஐ மட்டும் திறமையாகப் புதுப்பித்து render செய்யும். WebdriverIO மற்றும் அதன் [browser runner](/docs/runner#browser-runner) ஐப் பயன்படுத்தி React components-ஐ நேரடியாக ஒரு உண்மையான உலாவியில் சோதிக்கலாம்.
 
 ## அமைப்பு
 
-உங்கள் React திட்டத்தில் WebdriverIO-வை அமைக்க, எங்கள் கூறு சோதனை ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் ரன்னர் விருப்பங்களில் `react`-ஐ முன்னமைவாகத் தேர்ந்தெடுக்க உறுதிப்படுத்தவும், எ.கா.:
+உங்கள் React திட்டத்தில் WebdriverIO-ஐ அமைக்க, எங்கள் component testing ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் runner விருப்பங்களில் preset ஆக `react` ஐத் தேர்ந்தெடுக்கவும், எ.கா.:
 
 ```js
 // wdio.conf.js
@@ -22,17 +23,17 @@ export const config = {
 
 :::info
 
-நீங்கள் ஏற்கனவே [Vite](https://vitejs.dev/) ஐ உருவாக்க சேவையகமாகப் பயன்படுத்திக் கொண்டிருந்தால், உங்கள் `vite.config.ts` உள்ள கட்டமைப்பை உங்கள் WebdriverIO கட்டமைப்பில் மீண்டும் பயன்படுத்தலாம். மேலும் தகவலுக்கு, [ரன்னர் விருப்பங்கள்](/docs/runner#runner-options) இல் `viteConfig` ஐப் பார்க்கவும்.
+நீங்கள் ஏற்கனவே [Vite](https://vitejs.dev/) ஐ development server ஆகப் பயன்படுத்துகிறீர்கள் என்றால், `vite.config.ts` இல் உள்ள உங்கள் கட்டமைப்பை WebdriverIO config-க்குள் மீண்டும் பயன்படுத்தலாம். மேலும் தகவலுக்கு, [runner options](/docs/runner#runner-options) இல் `viteConfig` ஐப் பார்க்கவும்.
 
 :::
 
-React முன்னமைவுக்கு `@vitejs/plugin-react` நிறுவப்பட வேண்டும். மேலும், கூறுகளை சோதனைப் பக்கத்தில் காட்சிப்படுத்த [Testing Library](https://testing-library.com/) ஐப் பயன்படுத்த பரிந்துரைக்கிறோம். அதற்காக பின்வரும் கூடுதல் சார்புகளை நிறுவ வேண்டும்:
+React preset-க்கு `@vitejs/plugin-react` நிறுவப்பட்டிருக்க வேண்டும். மேலும் component-ஐ சோதனைப் பக்கத்தில் render செய்ய [Testing Library](https://testing-library.com/) ஐப் பயன்படுத்த பரிந்துரைக்கிறோம். எனவே நீங்கள் பின்வரும் கூடுதல் dependencies-ஐ நிறுவ வேண்டும்:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/react @vitejs/plugin-react
 ```
 
-பின்னர் பின்வருமாறு சோதனைகளைத் தொடங்கலாம்:
+பின்னர் பின்வருவதை இயக்குவதன் மூலம் சோதனைகளைத் தொடங்கலாம்:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -40,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## சோதனைகளை எழுதுதல்
 
-பின்வரும் React கூறு உங்களிடம் இருந்தால்:
+உங்களிடம் பின்வரும் React component இருப்பதாகக் கொள்வோம்:
 
 ```tsx title="./components/Component.jsx"
 import React, { useState } from 'react'
@@ -61,7 +62,7 @@ function App() {
 export default App
 ```
 
-உங்கள் சோதனையில் கூறுகளை சோதனைப் பக்கத்துடன் இணைக்க `@testing-library/react` இலிருந்து `render` முறையைப் பயன்படுத்தவும். கூறுகளுடன் தொடர்புகொள்ள WebdriverIO கட்டளைகளைப் பயன்படுத்த பரிந்துரைக்கிறோம், ஏனெனில் அவை உண்மையான பயனர் தொடர்புகளை நெருக்கமாக பின்பற்றும், எ.கா.:
+உங்கள் சோதனையில், component-ஐ சோதனைப் பக்கத்துடன் இணைக்க `@testing-library/react` இலிருந்து `render` method-ஐப் பயன்படுத்தவும். Component-உடன் தொடர்பு கொள்ள WebdriverIO commands-ஐப் பயன்படுத்த பரிந்துரைக்கிறோம், ஏனெனில் அவை உண்மையான பயனர் தொடர்புகளுக்கு மிக நெருக்கமாகச் செயல்படுகின்றன, எ.கா.:
 
 ```ts title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -84,4 +85,4 @@ describe('React Component Testing', () => {
 })
 ```
 
-எங்கள் [உதாரண களஞ்சியத்தில்](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite) React க்கான WebdriverIO கூறு சோதனை தொகுப்பின் முழு உதாரணத்தைக் காணலாம்.
+React-க்கான WebdriverIO component test suite-இன் முழு உதாரணத்தை எங்கள் [example repository](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite) இல் காணலாம்.

@@ -1,9 +1,10 @@
 ---
 id: mock
 title: L'objet Mock
+description: L'objet mock représente un mock réseau et contient des informations sur les requêtes correspondant à une `url` et des `filterOptions` données.
 ---
 
-L'objet mock est un objet qui représente un mock réseau et contient des informations sur les requêtes qui correspondaient à l'`url` et aux `filterOptions` données. Il peut être obtenu en utilisant la commande [`mock`](/docs/api/browser/mock).
+L'objet mock est un objet qui représente un mock réseau et contient des informations sur les requêtes qui correspondaient à l'`url` et aux `filterOptions` données. Il peut être obtenu à l'aide de la commande [`mock`](/docs/api/browser/mock).
 
 :::info
 
@@ -14,7 +15,7 @@ de tests automatisés dans le cloud. Pour en savoir plus, consultez la section [
 
 :::
 
-Vous pouvez en apprendre davantage sur le mocking des requêtes et des réponses dans WebdriverIO dans notre guide [Mocks et Spies](/docs/mocksandspies).
+Vous pouvez en savoir plus sur le mocking des requêtes et des réponses dans WebdriverIO dans notre guide [Mocks et Spies](/docs/mocksandspies).
 
 ## Multi-remote
 
@@ -49,7 +50,7 @@ Les objets mock fournissent diverses commandes, listées dans la section `mock`,
 
 ## Événements
 
-L'objet mock est un EventEmitter et quelques événements sont émis pour vos cas d'utilisation.
+L'objet mock est un EventEmitter et plusieurs événements sont émis pour vos cas d'utilisation.
 
 Voici une liste des événements.
 
@@ -69,7 +70,7 @@ interface RequestEvent {
 
 ### `overwrite`
 
-Cet événement est émis lorsque la réponse réseau est écrasée avec [`respond`](/docs/api/mock/respond) ou [`respondOnce`](/docs/api/mock/respondOnce). La réponse est transmise dans le callback de l'événement.
+Cet événement est émis lorsque la réponse réseau est remplacée avec [`respond`](/docs/api/mock/respond) ou [`respondOnce`](/docs/api/mock/respondOnce). La réponse est transmise dans le callback de l'événement.
 
 Interface de la réponse :
 ```ts
@@ -109,17 +110,39 @@ interface MatchEvent {
     mixedContentType?: MixedContentType // Le type de contenu mixte de la requête.
     initialPriority: ResourcePriority // Priorité de la requête de ressource au moment où la requête est envoyée.
     referrerPolicy: ReferrerPolicy // La politique de référent de la requête, telle que définie dans https://www.w3.org/TR/referrer-policy/
-    isLinkPreload?: boolean // Indique si la ressource est chargée via un link preload.
+    isLinkPreload?: boolean // Indique si la ressource est chargée via link preload.
     body: string | Buffer | JsonCompatible // Corps de la réponse de la ressource réelle.
     responseHeaders: Record<string, string> // En-têtes de la réponse HTTP.
     statusCode: number // Code de statut de la réponse HTTP.
-    mockedResponse?: string | Buffer // Si le mock émettant l'événement a également modifié sa réponse.
+    mockedResponse?: string | Buffer // Si le mock qui émet l'événement a également modifié sa réponse.
 }
 ```
 
 ### `continue`
 
-Cet événement est émis lorsque la réponse réseau n'a été ni écrasée ni interrompue, ou si la réponse a déjà été envoyée par un autre mock. Le `requestId` est transmis dans le callback de l'événement.
+Cet événement est émis lorsque la réponse réseau n'a été ni remplacée ni interrompue, ou si la réponse a déjà été envoyée par un autre mock. `requestId` est transmis dans le callback de l'événement.
+
+## Quel mock répond à une requête
+
+Plusieurs mocks peuvent correspondre à une même requête. Dans chaque phase de la requête (avant l'envoi de la requête, et lorsque la réponse commence), un seul mock agit sur elle, dans cet ordre :
+
+1. Un mock qui agit (`respond`, `abort`, `request`) l'emporte sur un mock qui se contente de laisser passer la requête, comme un spy ou un mock qui a épuisé ses appels `once`.
+2. Un mock d'un onglet ou d'un test parallèle l'emporte sur un mock à l'échelle de la session créé par `browser.mock()`.
+3. Le mock créé en premier l'emporte.
+
+Les autres mocks émettent `continue` pour cette requête. Un `abort()` qui cède la place et fait échouer la requête lorsque la réponse commence émet `fail` à la place.
+
+Chaque phase a son propre gagnant, donc deux mocks peuvent agir sur une même requête. Par exemple, un remplacement `request()` d'un onglet peut modifier la requête, puis un `respond()` à l'échelle de la session peut remplacer la réponse.
+
+`browser.mock()` remplace un mock existant uniquement lorsque la définition de l'URL et la portée (à l'échelle de la session, onglet ou test parallèle) sont identiques.
+
+Si un mock attend la réponse (par exemple avec un filtre `statusCode`) et que la réponse ne correspond pas, le mock suivant dans cet ordre répond dans Chrome. Dans Firefox, un mock qui attend la réponse ne peut pas envoyer de corps une fois la requête partie. Il cède la place à un mock qui répond plus tôt, et WebdriverIO enregistre un avertissement pour chacun de ces mocks.
+
+Un mock qui cède la place avant l'envoi de la requête laisse la requête atteindre le serveur. Son remplacement `request()` ou `redirect()` ne s'applique pas à cette requête. Cela vaut également pour un `abort()` et pour un `respond()` avec `fetchResponse: false`. Lorsqu'un tel `respond()` répond au moment de la réponse, il envoie le statut 200, ou son option `statusCode`. Dans Firefox, il ne peut pas envoyer de corps au moment de la réponse, donc la réponse réelle passe. Dans Chrome, un `abort()` à l'échelle de la session qui cède la place à un mock attendant la réponse ne fait échouer la requête qu'après la réponse du serveur, et uniquement lorsque la réponse ne correspond pas au filtre de ce mock. Le même passage de relais s'applique entre deux mocks `browser.mock()` lorsque le plus ancien attend la réponse. Dans Firefox, l'`abort()` l'emporte avant l'envoi de la requête.
+
+Si une fonction de filtre ou un gestionnaire d'événement `request` d'un mock correspondant lève une erreur, WebdriverIO enregistre l'erreur et fait échouer la requête.
+
+Cet ordre s'applique aux mocks d'un même objet browser. Deux clients `attach()` d'une même session ne le partagent pas : un mock d'un client ne cède pas la place à un mock de l'autre client. Mais un `browser.mock()` avec la même définition d'URL sur un client remplace le mock de l'autre client, car les deux clients utilisent la même session.
 
 ## Exemples
 
@@ -189,4 +212,4 @@ secondMock.on('continue', () => {
 })
 ```
 
-Dans cet exemple, `firstMock` a été défini en premier et possède un appel `respondOnce`, donc la valeur de réponse de `secondMock` ne sera pas utilisée pour la première requête, mais sera utilisée pour les suivantes.
+Dans cet exemple, `firstMock` a été défini en premier et possède un appel `respondOnce`, donc la valeur de réponse de `secondMock` ne sera pas utilisée pour la première requête. Une fois que `firstMock` a utilisé sa réponse, il se contente de laisser passer les requêtes, donc la valeur de réponse de `secondMock` est utilisée pour les suivantes.

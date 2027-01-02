@@ -4,7 +4,7 @@ title: Kör kod i en session
 description: Kör WebdriverIO-kod och assertions i en aktiv wdio-session med exec.
 ---
 
-`exec` kör WebdriverIO-kod i den öppna sessionen. Använd det när ett steg är mer än ett enskilt `click` eller `fill`, och för varje assertion.
+`exec` kör WebdriverIO-kod i den öppna sessionen. Använd det när ett steg är mer än en enskild `click` eller `fill`, och för varje assertion.
 
 ```sh
 npx wdio session exec -e "await browser.getTitle()"
@@ -13,9 +13,19 @@ await $('aria/Cart (1)').waitForDisplayed()
 JS
 ```
 
-Använd alltid `await` med kommandon. `$` returnerar ett element och kastar ett fel när det saknas. `$$` returnerar en lista. Det finns inget synkront läge och inget `browser.element`.
+Använd alltid `await` med kommandon. `$` returnerar ett element och kastar ett fel när det saknas. `$$` returnerar en lista. Det finns inget synkront läge och ingen `browser.element`.
 
-Namn som du deklarerar förblir tillgängliga i nästa `exec`. En `import` på toppnivå laddas från projektkatalogen.
+Namn som du deklarerar förblir tillgängliga i nästa `exec`. En `import` på toppnivå läses in från projektkatalogen.
+
+## Argument
+
+`--args` skickar en JSON-array som koden läser som `args`. Den inspelade och exporterade koden har värdena inskrivna, så varje steg körs utan dem:
+
+```sh
+npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(args[0])'
+```
+
+Kod som deklarerar eller tilldelar `args` avvisas när argument skickas. Varje användning av `args` ersätts inline med ett nytt värde, så en identitetsjämförelse och en mutation via en metod, som `args.push(1)`, bevaras inte i den inspelade och exporterade koden.
 
 ## Assertions
 
@@ -35,7 +45,7 @@ npx wdio session visual check cart
 
 ## När du ska använda en genväg i stället
 
-`click`, `fill`, `type`, `press` och `tap` är kortare än `exec` för en enskild interaktion, och de skriver ut den WebdriverIO-rad de körde. Använd hellre dessa med en ref från den senaste [snapshoten](/docs/session/snapshots). Använd `exec` för väntan, assertions och allt som kräver mer än ett kommando.
+`click`, `fill`, `type`, `press` och `tap` är kortare än `exec` för en enskild interaktion, och de skriver ut den WebdriverIO-rad de körde. Föredra dessa med en ref från den senaste [snapshoten](/docs/session/snapshots). Använd `exec` för väntan, assertions och allt som kräver mer än ett kommando.
 
 ## Nästa steg
 

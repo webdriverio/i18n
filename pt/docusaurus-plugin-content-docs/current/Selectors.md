@@ -4,9 +4,9 @@ title: Seletores
 description: "Encontre elementos com CSS, texto, XPath, nome acessível, papel ARIA e outras estratégias de seletores, e saiba quais são as mais resilientes."
 ---
 
-O [Protocolo WebDriver](https://w3c.github.io/webdriver/) oferece várias estratégias de seletores para consultar um elemento. O WebdriverIO as simplifica para manter a seleção de elementos simples. Observe que, embora os comandos para consultar elementos se chamem `$` e `$$`, eles não têm nenhuma relação com o jQuery ou com o [Sizzle Selector Engine](https://github.com/jquery/sizzle).
+O [WebDriver Protocol](https://w3c.github.io/webdriver/) oferece várias estratégias de seletores para consultar um elemento. O WebdriverIO as simplifica para manter a seleção de elementos simples. Observe que, embora os comandos para consultar elementos se chamem `$` e `$$`, eles não têm nada a ver com jQuery ou com o [Sizzle Selector Engine](https://github.com/jquery/sizzle).
 
-Embora existam muitos seletores diferentes disponíveis, apenas alguns deles oferecem uma maneira resiliente de encontrar o elemento certo. Por exemplo, dado o seguinte botão:
+Embora existam muitos seletores diferentes disponíveis, apenas alguns deles oferecem uma forma resiliente de encontrar o elemento certo. Por exemplo, considere o seguinte botão:
 
 ```html
 <button
@@ -29,9 +29,9 @@ Nós __recomendamos__ e __não recomendamos__ os seguintes seletores:
 | `$('#main')` | ⚠️ Com moderação | Melhor. Mas ainda acoplado à estilização ou a event listeners de JS. |
 | `$(() => document.queryElement('button'))` | ⚠️ Com moderação | Consulta eficaz, mas complexa de escrever. |
 | `$('button[name="submission"]')` | ⚠️ Com moderação | Acoplado ao atributo `name`, que tem semântica HTML. |
-| `$('button[data-testid="submit"]')` | ✅ Bom | Requer um atributo adicional, não está ligado à a11y. |
-| `$('aria/Submit')` | ✅ Bom | Bom. Assemelha-se à forma como o usuário interage com a página. Recomenda-se usar arquivos de tradução para que seus testes não quebrem quando as traduções forem atualizadas. Em sessões WebDriver BiDi, usa a árvore de acessibilidade do navegador. Em sessões Classic, recorre ao XPath e pode ser mais lento em páginas grandes. |
-| `$('button=Submit')` | ✅ Sempre | Melhor. Assemelha-se à forma como o usuário interage com a página e é rápido. Recomenda-se usar arquivos de tradução para que seus testes não quebrem quando as traduções forem atualizadas. |
+| `$('button[data-testid="submit"]')` | ✅ Bom | Requer um atributo adicional, não relacionado à a11y. |
+| `$('aria/Submit')` | ✅ Bom | Bom. Se assemelha à forma como o usuário interage com a página. Recomenda-se usar arquivos de tradução para que seus testes não quebrem quando as traduções forem atualizadas. Em sessões WebDriver BiDi, usa a árvore de acessibilidade do navegador. Em sessões Classic, recorre ao XPath e pode ser mais lento em páginas grandes. |
+| `$('button=Submit')` | ✅ Sempre | Melhor. Se assemelha à forma como o usuário interage com a página e é rápido. Recomenda-se usar arquivos de tradução para que seus testes não quebrem quando as traduções forem atualizadas. |
 
 ## Modo Estrito
 
@@ -43,26 +43,26 @@ await $('button').click()
 // StrictSelectorError: strict mode violation: `$("button")` resolved to 12 elements, expected 1.
 ```
 
-Esse é o mesmo comportamento dos [locators do Playwright](https://playwright.dev/docs/locators#strictness). O Cypress é diferente: suas consultas podem resolver para vários elementos, e são os comandos de ação, como [`.click()`](https://docs.cypress.io/api/commands/click#Click-all-elements-with-id-starting-with-btn), que rejeitam por padrão um alvo com vários elementos. O modo estrito expõe seletores amplos demais, que de outra forma interagiriam silenciosamente com o elemento errado assim que a página crescesse.
+Esse é o mesmo comportamento dos [locators do Playwright](https://playwright.dev/docs/locators#strictness). O Cypress é diferente: suas consultas podem resolver para vários elementos, e são os comandos de ação, como [`.click()`](https://docs.cypress.io/api/commands/click#Click-all-elements-with-id-starting-with-btn), que rejeitam por padrão um sujeito com vários elementos. O modo estrito revela seletores amplos demais, que de outra forma interagiriam silenciosamente com o elemento errado assim que a página crescesse.
 
-A regra se aplica a cada etapa de uma [cadeia](#chain-selectors) e a todo tipo de seletor que `$` aceita — seletores de string (incluindo os que atravessam o shadow DOM), [funções JS](#js-function), [seletores mobile](#mobile-selectors) e referências a [estratégias personalizadas](#custom-selector-strategies).
+A regra se aplica a cada etapa de uma [cadeia](#chain-selectors) e a todo tipo de seletor que o `$` aceita — seletores de string (incluindo os que atravessam o shadow DOM), [funções JS](#js-function), [seletores mobile](#mobile-selectors) e referências a [estratégias personalizadas](#custom-selector-strategies).
 
 ### O que não é afetado
 
-- `$$` continua retornando zero ou vários elementos, como um [`ElementArray`](/docs/api/browser/$$). Aguarde a lista (ou seu `.length`) antes de ler a contagem ou usar `for...of`. `for await` funciona diretamente na lista.
+- `$$` continua retornando zero ou mais elementos, como um [`ElementArray`](/docs/api/browser/$$). Aguarde (await) a lista (ou seu `.length`) antes de ler a contagem ou usar `for...of`. `for await` funciona diretamente na lista.
 - Os comandos auxiliares dedicados `custom$`, `shadow$` e `react$` não são estritos — eles ainda retornam sua primeira correspondência, assim como suas contrapartes `$$`.
-- Um seletor que não corresponde a nada ainda retorna um elemento resolvido de forma lazy, então o [`waitForExist`](/docs/api/element/waitForExist) e o comportamento de [espera automática](/docs/autowait) não mudam.
+- Um seletor que não corresponde a nada ainda retorna um elemento resolvido de forma preguiçosa (lazy), então o [`waitForExist`](/docs/api/element/waitForExist) e o comportamento de [espera automática](/docs/autowait) não mudam.
 - Passar uma referência de elemento, por exemplo `$(await browser.getActiveElement())`, sempre se refere a um único nó e nunca é verificado.
 
 :::info Migrando para a v10
 
-Para saber como auditar sua suíte em busca de violações do modo estrito, restringir ou desativar consultas individuais e desabilitar o modo estrito em todo o projeto, consulte o [guia de migração da v10](/docs/v10-migration).
+Para saber como auditar sua suíte em busca de violações do modo estrito, restringir ou desativar consultas individuais e desativar o modo estrito em todo o projeto, consulte o [guia de migração para a v10](/docs/v10-migration).
 
 :::
 
 ## Seletor de Consulta CSS
 
-Se não for indicado de outra forma, o WebdriverIO consultará elementos usando o padrão de [seletor CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors), por exemplo:
+Se não for indicado o contrário, o WebdriverIO consultará elementos usando o padrão de [seletor CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors), por exemplo:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
@@ -87,7 +87,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 ## Texto Parcial do Link
 
 Para encontrar um elemento âncora cujo texto visível corresponda parcialmente ao valor pesquisado,
-consulte-o usando `*=` na frente da string de consulta (por exemplo, `*=driver`).
+consulte-o usando `*=` antes da string de consulta (por exemplo, `*=driver`).
 
 Você também pode consultar o elemento do exemplo acima chamando:
 
@@ -95,7 +95,7 @@ Você também pode consultar o elemento do exemplo acima chamando:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L24-L26
 ```
 
-__Observação:__ Você não pode misturar várias estratégias de seletor em um único seletor. Use várias consultas de elementos encadeadas para alcançar o mesmo objetivo, por exemplo:
+__Observação:__ Não é possível misturar várias estratégias de seletores em um único seletor. Use várias consultas de elementos encadeadas para atingir o mesmo objetivo, por exemplo:
 
 ```js
 const elem = await $('header h1*=Welcome') // não funciona!!!
@@ -119,7 +119,7 @@ Você pode consultar esse elemento chamando:
 https://github.com/webdriverio/example-recipes/blob/13eddfac6f18a2a4812cc09ed7aa5e468f392060/selectors/example.js#L35C1-L38
 ```
 
-Ou usando uma consulta de texto parcial:
+Ou usando uma consulta por texto parcial:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/13eddfac6f18a2a4812cc09ed7aa5e468f392060/selectors/example.js#L44C9-L47
@@ -137,7 +137,7 @@ Você pode consultar esse elemento chamando:
 https://github.com/webdriverio/example-recipes/blob/13eddfac6f18a2a4812cc09ed7aa5e468f392060/selectors/example.js#L49-L67
 ```
 
-__Observação:__ Você não pode misturar várias estratégias de seletor em um único seletor. Use várias consultas de elementos encadeadas para alcançar o mesmo objetivo, por exemplo:
+__Observação:__ Não é possível misturar várias estratégias de seletores em um único seletor. Use várias consultas de elementos encadeadas para atingir o mesmo objetivo, por exemplo:
 
 ```js
 const elem = await $('header h1*=Welcome') // não funciona!!!
@@ -161,7 +161,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 ## Atributo Name
 
-Para consultar elementos com um atributo name específico, use um seletor CSS como `[name="some-name"]`. Em uma sessão mobile, essa mesma abreviação é enviada com a estratégia de localização `name` do Appium:
+Para consultar elementos com um atributo name específico, use um seletor CSS como `[name="some-name"]`. Em uma sessão mobile, essa mesma forma abreviada é enviada com a estratégia de localização `name` do Appium:
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.html#L6
@@ -197,9 +197,9 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 ## Seletor por Nome Acessível
 
-Consulte elementos pelo seu nome acessível. O nome acessível é o que é anunciado por um leitor de tela quando aquele elemento recebe o foco. O valor do nome acessível pode ser tanto conteúdo visual quanto alternativas de texto ocultas.
+Consulte elementos pelo seu nome acessível. O nome acessível é o que é anunciado por um leitor de tela quando o elemento recebe o foco. O valor do nome acessível pode ser tanto conteúdo visual quanto alternativas de texto ocultas.
 
-Em sessões [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/) (Chrome, Edge, Firefox e outros navegadores compatíveis com BiDi), o WebdriverIO usa primeiro o [`browsingContext.locateNodes`](https://w3c.github.io/webdriver-bidi/#command-browsingContext-locateNodes) com um locator de acessibilidade. Ele consulta diretamente a árvore de acessibilidade do navegador e normalmente é muito mais rápido do que a aproximação via XPath. Se o locator de acessibilidade não encontrar nada, o WebdriverIO recorre à heurística XPath do Classic, para que as consultas `aria/` existentes continuem funcionando.
+Em sessões [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/) (Chrome, Edge, Firefox e outros navegadores compatíveis com BiDi), o WebdriverIO primeiro usa [`browsingContext.locateNodes`](https://w3c.github.io/webdriver-bidi/#command-browsingContext-locateNodes) com um locator de acessibilidade. Isso consulta diretamente a árvore de acessibilidade do navegador e costuma ser muito mais rápido do que a aproximação via XPath. Se o locator de acessibilidade não encontrar nada, o WebdriverIO recorre à heurística XPath do Classic para que as consultas `aria/` existentes continuem funcionando.
 
 :::info
 
@@ -257,9 +257,9 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L114-L115
 ```
 
-## Seletor por Papel (Role)
+## Seletor de Papel (Role)
 
-Consulte elementos pelo seu papel ARIA e nome acessível, da forma como um leitor de tela os descreve: "o botão *Add to cart*". Um papel mais um nome continua correspondendo quando nomes de classe, test ids ou a estrutura do DOM mudam.
+Consulte elementos pelo seu papel ARIA e nome acessível, da forma como um leitor de tela os descreve: "o botão *Add to cart*". Um papel mais um nome continua correspondendo mesmo quando nomes de classes, test ids ou a estrutura do DOM mudam.
 
 ```js
 await $('role/button[name="Add to cart"]').click()
@@ -275,18 +275,18 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 A sintaxe é `role/<role>` ou `role/<role>[name="<accessible name>"]`. Aspas simples também funcionam, e uma aspa dentro do nome é escapada com uma barra invertida: `role/button[name="Say \"hi\""]`.
 
-- O nome deve corresponder ao nome acessível completo.
-- O papel deve ser um papel ARIA. Um erro de digitação falha indicando o papel válido mais próximo, por exemplo `"buton" is not an ARIA role. Did you mean "button"?`.
-- `img` e seu nome ARIA 1.3 `image` são o mesmo papel.
-- O seletor segue o [modo estrito](#strict-mode) de `$`, como todos os outros seletores.
+- O nome precisa corresponder ao nome acessível completo.
+- O papel precisa ser um papel ARIA. Um erro de digitação falha indicando o papel válido mais próximo, por exemplo `"buton" is not an ARIA role. Did you mean "button"?`.
+- `img` e seu nome no ARIA 1.3, `image`, são o mesmo papel.
+- O seletor segue o [modo estrito](#strict-mode) do `$` como qualquer outro seletor.
 
-Em uma sessão [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/), o WebdriverIO passa o papel e o nome para o [`browsingContext.locateNodes`](https://w3c.github.io/webdriver-bidi/#command-browsingContext-locateNodes). O próprio navegador calcula ambos, da mesma forma que a tecnologia assistiva vê a página. Elementos dentro de shadow roots abertos e dentro de frames, incluindo frames de outra origem, são encontrados. Se o navegador não encontrar nenhum elemento, não há fallback para uma heurística. Observe que é o navegador quem decide o papel: por exemplo, uma `<table>` sem cabeçalhos ou legenda pode ser uma tabela de layout, e suas linhas então não têm o papel `row`.
+Em uma sessão [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/), o WebdriverIO passa o papel e o nome para [`browsingContext.locateNodes`](https://w3c.github.io/webdriver-bidi/#command-browsingContext-locateNodes). O próprio navegador calcula ambos, da mesma forma que as tecnologias assistivas enxergam a página. Elementos dentro de shadow roots abertas e dentro de frames, incluindo frames de outra origem, são encontrados. Se o navegador não encontrar nenhum elemento, não há fallback para uma heurística. Observe que é o navegador quem decide o papel: por exemplo, uma `<table>` sem cabeçalhos ou legenda pode ser uma tabela de layout, e suas linhas então não têm o papel `row`.
 
-Em uma sessão WebDriver Classic, e quando um navegador não suporta o locator por papel, o WebdriverIO calcula o papel e o nome acessível na página com o [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api), a implementação que o Testing Library usa. Um campo de texto sem rótulo é nomeado pelo seu `placeholder`, como os navegadores fazem. O seletor por papel não está disponível em um contexto de app mobile nativo. Use um [accessibility id](#accessibility-id) nesse caso.
+Em uma sessão WebDriver Classic, e quando um navegador não oferece suporte ao locator de papel, o WebdriverIO calcula o papel e o nome acessível na página com [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api), a implementação usada pela Testing Library. Um campo de texto sem rótulo é nomeado pelo seu `placeholder`, como fazem os navegadores. O seletor de papel não está disponível em um contexto de aplicativo mobile nativo. Nesse caso, use um [accessibility id](#accessibility-id).
 
 ## ARIA - Atributo Role
 
-Para consultar elementos com base em [papéis ARIA](https://www.w3.org/TR/html-aria/#docconformance), você pode especificar diretamente o papel do elemento, como `[role=button]`, como parâmetro do seletor. Esse seletor aproxima o papel a partir do nome do elemento e de seus atributos. Prefira o [seletor por papel](#role-selector), que usa o papel calculado pelo navegador e também pode corresponder ao nome acessível:
+Para consultar elementos com base em [papéis ARIA](https://www.w3.org/TR/html-aria/#docconformance), você pode especificar diretamente o papel do elemento, como `[role=button]`, como parâmetro do seletor. Esse seletor aproxima o papel a partir do nome e dos atributos do elemento. Prefira o [seletor de papel](#role-selector), que usa o papel calculado pelo navegador e também pode corresponder ao nome acessível:
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L13
@@ -298,9 +298,9 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 ## Atributo ID
 
-A estratégia de localização "id" não é suportada no protocolo WebDriver; deve-se usar as estratégias de seletor CSS ou xPath para encontrar elementos usando ID.
+A estratégia de localização "id" não é suportada no protocolo WebDriver; deve-se usar as estratégias de seletores CSS ou xPath para encontrar elementos por ID.
 
-No entanto, alguns drivers (por exemplo, o [Appium You.i Engine Driver](https://github.com/YOU-i-Labs/appium-youiengine-driver#selector-strategies)) ainda podem [suportar](https://github.com/YOU-i-Labs/appium-youiengine-driver#selector-strategies) esse seletor.
+No entanto, alguns drivers (por exemplo, o [Appium You.i Engine Driver](https://github.com/YOU-i-Labs/appium-youiengine-driver#selector-strategies)) ainda podem [oferecer suporte](https://github.com/YOU-i-Labs/appium-youiengine-driver#selector-strategies) a esse seletor.
 
 As sintaxes de seletor atualmente suportadas para ID são:
 
@@ -316,7 +316,7 @@ const button = await $('id=resource-id/iosname')
 
 ## Função JS
 
-Você também pode usar funções JavaScript para buscar elementos usando APIs nativas da web. Claro, você só pode fazer isso dentro de um contexto web (por exemplo, `browser`, ou contexto web no mobile).
+Você também pode usar funções JavaScript para buscar elementos usando APIs nativas da web. Naturalmente, isso só é possível dentro de um contexto web (por exemplo, `browser` ou o contexto web em mobile).
 
 Dada a seguinte estrutura HTML:
 
@@ -330,15 +330,17 @@ Você pode consultar o elemento irmão de `#elem` da seguinte forma:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## Seletores Profundos
+## Seletores Profundos (Deep Selectors)
 
 :::warning
 
-A partir da `v9` do WebdriverIO, não há necessidade desse seletor especial, pois o WebdriverIO atravessa automaticamente o Shadow DOM para você. Recomenda-se migrar deste seletor removendo o `>>>` na frente dele.
+A partir da `v9` do WebdriverIO, não há necessidade desse seletor especial, pois o WebdriverIO atravessa automaticamente o Shadow DOM para você. Recomenda-se migrar desse seletor removendo o `>>>` na frente dele.
 
 :::
 
-Muitas aplicações frontend dependem fortemente de elementos com [shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM). É tecnicamente impossível consultar elementos dentro do shadow DOM sem workarounds. Os comandos [`shadow$`](https://webdriver.io/docs/api/element/shadow$) e [`shadow$$`](https://webdriver.io/docs/api/element/shadow$$) foram esses workarounds, que tinham suas [limitações](https://github.com/Georgegriff/query-selector-shadow-dom#how-is-this-different-to-shadow). Com o seletor profundo, agora você pode consultar todos os elementos dentro de qualquer shadow DOM usando o comando de consulta comum.
+Em uma sessão WebDriver BiDi, `$` e `$$` procuram em todas as shadow roots abertas: roots criadas com `attachShadow()` e shadow roots declarativas (`<template shadowrootmode="open">`) que a página ou `setHTMLUnsafe()` adiciona ao documento. Eles não procuram em uma shadow root declarativa fechada, nem em uma shadow root declarativa que `setHTMLUnsafe()` cria em um elemento que ainda não está no documento. Para esses casos, use [`shadow$`](https://webdriver.io/docs/api/element/shadow$) no elemento host.
+
+Muitas aplicações frontend dependem fortemente de elementos com [shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM). É tecnicamente impossível consultar elementos dentro do shadow DOM sem soluções alternativas. Os comandos [`shadow$`](https://webdriver.io/docs/api/element/shadow$) e [`shadow$$`](https://webdriver.io/docs/api/element/shadow$$) eram essas soluções alternativas, que tinham suas [limitações](https://github.com/Georgegriff/query-selector-shadow-dom#how-is-this-different-to-shadow). Com o deep selector, agora você pode consultar todos os elementos dentro de qualquer shadow DOM usando o comando de consulta comum.
 
 Suponha que temos uma aplicação com a seguinte estrutura:
 
@@ -352,13 +354,13 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 ## Seletores Mobile
 
-Para testes mobile híbridos, é importante que o servidor de automação esteja no *contexto* correto antes de executar comandos. Para automatizar gestos, o driver idealmente deve estar definido no contexto nativo. Mas, para selecionar elementos do DOM, o driver precisará estar definido no contexto de webview da plataforma. Só *então* os métodos mencionados acima podem ser usados.
+Para testes mobile híbridos, é importante que o servidor de automação esteja no *contexto* correto antes de executar comandos. Para automatizar gestos, o driver idealmente deve estar configurado no contexto nativo. Mas, para selecionar elementos do DOM, o driver precisará estar configurado no contexto de webview da plataforma. Só *então* os métodos mencionados acima podem ser usados.
 
-Para testes mobile nativos, não há troca entre contextos, pois você precisa usar estratégias mobile e utilizar diretamente a tecnologia de automação subjacente do dispositivo. Isso é especialmente útil quando um teste precisa de um controle refinado sobre como encontrar elementos.
+Para testes mobile nativos, não há troca entre contextos, pois você precisa usar estratégias mobile e usar diretamente a tecnologia de automação subjacente do dispositivo. Isso é especialmente útil quando um teste precisa de um controle refinado sobre a busca de elementos.
 
 ### Android UiAutomator
 
-O framework UI Automator do Android oferece várias maneiras de encontrar elementos. Você pode usar a [API do UI Automator](https://developer.android.com/tools/testing-support-library/index.html#uia-apis), em particular a [classe UiSelector](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector), para localizar elementos. No Appium, você envia o código Java, como uma string, para o servidor, que o executa no ambiente da aplicação, retornando o elemento ou os elementos.
+O framework UI Automator do Android oferece várias formas de encontrar elementos. Você pode usar a [API do UI Automator](https://developer.android.com/tools/testing-support-library/index.html#uia-apis), em particular a [classe UiSelector](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector), para localizar elementos. No Appium, você envia o código Java, como uma string, ao servidor, que o executa no ambiente da aplicação, retornando o elemento ou elementos.
 
 ```js
 const selector = 'new UiSelector().text("Cancel").className("android.widget.Button")'
@@ -366,9 +368,9 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher e ViewMatcher (somente Espresso)
+### Android DataMatcher e ViewMatcher (apenas Espresso)
 
-A estratégia DataMatcher do Android oferece uma maneira de encontrar elementos por [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)
+A estratégia DataMatcher do Android oferece uma forma de encontrar elementos por [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)
 
 ```js
 const menuItem = await $({
@@ -389,9 +391,9 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (somente Espresso)
+### Android View Tag (apenas Espresso)
 
-A estratégia view tag oferece uma maneira conveniente de encontrar elementos pela sua [tag](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29).
+A estratégia view tag oferece uma forma conveniente de encontrar elementos pela sua [tag](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29).
 
 ```js
 const elem = await $('-android viewtag:tag_identifier')
@@ -410,11 +412,11 @@ const button = await $(`ios=${selector}`)
 await button.click()
 ```
 
-Você também pode usar buscas por predicados dentro do iOS UI Automation no Appium para refinar ainda mais a seleção de elementos. Veja [aqui](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) para mais detalhes.
+Você também pode usar buscas por predicado no iOS UI Automation no Appium para refinar ainda mais a seleção de elementos. Veja [aqui](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) para mais detalhes.
 
-### iOS XCUITest predicate strings e class chains
+### Predicate strings e class chains do iOS XCUITest
 
-Com o iOS 10 e superior (usando o driver `XCUITest`), você pode usar [predicate strings](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules):
+Com o iOS 10 ou superior (usando o driver `XCUITest`), você pode usar [predicate strings](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules):
 
 ```js
 const selector = `type == 'XCUIElementTypeSwitch' && name CONTAINS 'Allow'`
@@ -430,14 +432,32 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
+### Predicate strings e class chains do Android UiAutomator2
+
+Com o `appium-uiautomator2-driver` 10.2.0 ou superior, você pode usar a estratégia de localização `-android predicate string`:
+
+```js
+const selector = "enabled == true AND text CONTAINS 'OK'"
+const button = await $(`-android predicate string:${selector}`)
+await button.click()
+```
+
+E com o `appium-uiautomator2-driver` 10.1.0 ou superior, a estratégia de localização `-android class chain`:
+
+```js
+const selector = "**/android.widget.Button[`text == 'OK'`]"
+const button = await $(`-android class chain:${selector}`)
+await button.click()
+```
+
 ### Accessibility ID
 
 A estratégia de localização `accessibility id` foi projetada para ler um identificador único de um elemento de UI. Isso tem a vantagem de não mudar durante a localização (tradução) ou qualquer outro processo que possa alterar o texto. Além disso, pode ajudar na criação de testes multiplataforma, se elementos funcionalmente iguais tiverem o mesmo accessibility id.
 
-- Para iOS, este é o `accessibility identifier` descrito pela Apple [aqui](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIAccessibilityIdentification_Protocol/index.html).
-- Para Android, o `accessibility id` corresponde ao `content-description` do elemento, conforme descrito [aqui](https://developer.android.com/training/accessibility/accessible-app.html).
+- No iOS, é o `accessibility identifier` definido pela Apple [aqui](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIAccessibilityIdentification_Protocol/index.html).
+- No Android, o `accessibility id` corresponde ao `content-description` do elemento, conforme descrito [aqui](https://developer.android.com/training/accessibility/accessible-app.html).
 
-Para ambas as plataformas, obter um elemento (ou vários elementos) pelo seu `accessibility id` geralmente é o melhor método. Também é a forma preferida em relação à estratégia `name`, que está obsoleta.
+Em ambas as plataformas, obter um elemento (ou vários elementos) pelo seu `accessibility id` geralmente é o melhor método. Também é a forma preferida em relação à estratégia `name`, que está obsoleta.
 
 ```js
 const elem = await $('~my_accessibility_identifier')
@@ -448,9 +468,9 @@ await elem.click()
 
 A estratégia `class name` é uma `string` que representa um elemento de UI na view atual.
 
-- Para iOS, é o nome completo de uma [classe UIAutomation](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html) e começa com `UIA-`, como `UIATextField` para um campo de texto. Uma referência completa pode ser encontrada [aqui](https://developer.apple.com/library/ios/navigation/#section=Frameworks&topic=UIAutomation).
-- Para Android, é o nome totalmente qualificado de uma [classe](https://developer.android.com/reference/android/widget/package-summary.html) do [UI Automator](https://developer.android.com/tools/testing-support-library/index.html#UIAutomator), como `android.widget.EditText` para um campo de texto. Uma referência completa pode ser encontrada [aqui](https://developer.android.com/reference/android/widget/package-summary.html).
-- Para Youi.tv, é o nome completo de uma classe Youi.tv e começa com `CYI-`, como `CYIPushButtonView` para um elemento push button. Uma referência completa pode ser encontrada na [página do GitHub do You.i Engine Driver](https://github.com/YOU-i-Labs/appium-youiengine-driver)
+- No iOS, é o nome completo de uma [classe UIAutomation](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html) e começa com `UIA-`, como `UIATextField` para um campo de texto. Uma referência completa pode ser encontrada [aqui](https://developer.apple.com/library/ios/navigation/#section=Frameworks&topic=UIAutomation).
+- No Android, é o nome totalmente qualificado de uma [classe](https://developer.android.com/reference/android/widget/package-summary.html) do [UI Automator](https://developer.android.com/tools/testing-support-library/index.html#UIAutomator), como `android.widget.EditText` para um campo de texto. Uma referência completa pode ser encontrada [aqui](https://developer.android.com/reference/android/widget/package-summary.html).
+- No Youi.tv, é o nome completo de uma classe Youi.tv e começa com `CYI-`, como `CYIPushButtonView` para um elemento de botão. Uma referência completa pode ser encontrada na [página do GitHub do You.i Engine Driver](https://github.com/YOU-i-Labs/appium-youiengine-driver)
 
 ```js
 // exemplo iOS
@@ -461,7 +481,7 @@ await $('android.widget.DatePicker').click()
 await $('CYIPushButtonView').click()
 ```
 
-## Seletores Encadeados
+## Encadeamento de Seletores
 
 Se você quiser ser mais específico na sua consulta, pode encadear seletores até encontrar o elemento
 certo. Se você chamar `element` antes do seu comando propriamente dito, o WebdriverIO inicia a consulta a partir desse elemento.
@@ -498,7 +518,7 @@ await $('.row .entry:nth-child(2)').$('button*=Add').click()
 
 ### Seletor de Imagem do Appium
 
-Usando a estratégia de localização `-image`, é possível enviar ao Appium um arquivo de imagem que representa o elemento que você deseja acessar.
+Usando a estratégia de localização `-image`, é possível enviar ao Appium um arquivo de imagem que representa um elemento que você deseja acessar.
 
 Formatos de arquivo suportados: `jpg,png,gif,bmp,svg`
 
@@ -512,7 +532,7 @@ await elem.click()
 **Observação**: A forma como o Appium trabalha com esse seletor é que ele internamente faz uma captura de tela (do app) e usa o seletor de imagem fornecido
 para verificar se o elemento pode ser encontrado nessa captura de tela (do app).
 
-Esteja ciente de que o Appium pode redimensionar a captura de tela (do app) feita para corresponder ao tamanho CSS da sua tela (do app) (isso acontecerá
+Esteja ciente de que o Appium pode redimensionar a captura de tela (do app) para que ela corresponda ao tamanho CSS da sua tela (do app) (isso acontece
 em iPhones, mas também em Macs com tela Retina, porque o DPR é maior que 1). Isso fará com que nenhuma correspondência seja encontrada, porque
 o seletor de imagem fornecido pode ter sido obtido a partir da captura de tela original.
 Você pode corrigir isso atualizando as configurações do Appium Server; veja a [documentação do Appium](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)
@@ -520,13 +540,13 @@ para as configurações e [este comentário](https://github.com/webdriverio/webd
 
 ## Seletores React
 
-O WebdriverIO oferece uma maneira de selecionar componentes React com base no nome do componente. Para isso, você pode escolher entre dois comandos: `react$` e `react$$`.
+O WebdriverIO oferece uma forma de selecionar componentes React com base no nome do componente. Para isso, você pode escolher entre dois comandos: `react$` e `react$$`.
 
-Esses comandos permitem selecionar componentes a partir do [VirtualDOM do React](https://reactjs.org/docs/faq-internals.html) e retornam um único Element do WebdriverIO ou um array de elementos (dependendo da função utilizada).
+Esses comandos permitem selecionar componentes do [VirtualDOM do React](https://reactjs.org/docs/faq-internals.html) e retornam um único Element do WebdriverIO ou um array de elementos (dependendo de qual função for usada).
 
-**Observação**: Os comandos `react$` e `react$$` têm funcionalidade semelhante, exceto que `react$$` retornará *todas* as instâncias correspondentes como um array de elementos do WebdriverIO, e `react$` retornará a primeira instância encontrada.
+**Observação**: Os comandos `react$` e `react$$` têm funcionalidade semelhante, exceto que `react$$` retornará *todas* as instâncias correspondentes como um array de elementos do WebdriverIO, enquanto `react$` retornará a primeira instância encontrada.
 
-Os comandos funcionam com React 16 a 19, para um app que inicia com `createRoot` ou com `ReactDOM.render`. Eles leem os componentes da renderização atual, então também encontram componentes adicionados por uma mudança de estado. Se o React ainda não renderizou uma raiz da página, eles aguardam até 5 segundos por ela.
+Os comandos funcionam com React 16 a 19, para um app que é iniciado com `createRoot` ou com `ReactDOM.render`. Eles leem os componentes da renderização atual, então também encontram componentes que uma mudança de estado adicionou. Se o React ainda não renderizou uma root da página, eles esperam até 5 segundos por ela.
 
 #### Exemplo básico
 
@@ -562,7 +582,7 @@ Agora que você tem o elemento do WebdriverIO armazenado na variável `myCmp`, p
 
 #### Filtrando componentes
 
-Você pode filtrar sua seleção pelas props e/ou pelo state do componente. Para isso, passe `props` e/ou `state` no segundo argumento do comando.
+Você pode filtrar sua seleção pelas props e/ou pelo estado do componente. Para isso, passe `props` e/ou `state` no segundo argumento do comando.
 
 ```jsx
 // index.jsx
@@ -589,7 +609,7 @@ function App() {
 ReactDOM.render(<App />, document.querySelector('#root'))
 ```
 
-Se você quiser selecionar a instância de `MyComponent` que tem a prop `name` igual a `WebdriverIO`, pode executar o comando assim:
+Se você quiser selecionar a instância de `MyComponent` que tem uma prop `name` igual a `WebdriverIO`, pode executar o comando assim:
 
 ```js
 const myCmp = await browser.react$('MyComponent', {
@@ -597,7 +617,7 @@ const myCmp = await browser.react$('MyComponent', {
 })
 ```
 
-Se você quisesse filtrar a seleção pelo state, o comando `browser` ficaria mais ou menos assim:
+Se você quisesse filtrar a seleção pelo estado, o comando `browser` ficaria mais ou menos assim:
 
 ```js
 const myCmp = await browser.react$('MyComponent', {
@@ -605,22 +625,22 @@ const myCmp = await browser.react$('MyComponent', {
 })
 ```
 
-Um filtro corresponde quando cada uma de suas chaves que o componente também possui corresponde. Uma chave que o componente não possui é ignorada. Um objeto aninhado corresponde da mesma forma, e um array corresponde quando tem um valor em comum com o array do componente. `null`, `false` e `0` correspondem ao mesmo valor. Para um componente de função com hooks, o state é o state do primeiro hook (`useState` ou `useReducer`): se o primeiro hook for outro hook, por exemplo `useRef`, o filtro de state não corresponde. Com `props` e `state` juntos, um componente deve corresponder a ambos.
+Um filtro corresponde quando cada uma de suas chaves que o componente também possui corresponde. Uma chave que o componente não possui é ignorada. Um objeto aninhado corresponde da mesma forma, e um array corresponde quando tem um valor em comum com o array do componente. `null`, `false` e `0` correspondem ao mesmo valor. Para um componente de função com hooks, o estado é o estado do primeiro hook (`useState` ou `useReducer`): se o primeiro hook for outro hook, por exemplo `useRef`, o filtro de estado não corresponde. Com `props` e `state` juntos, um componente precisa corresponder a ambos.
 
 #### Regras do seletor
 
 - `*` corresponde a um ou mais caracteres: `browser.react$$('My*')` encontra `MyComponent` e `MyOtherComponent`.
 - Nomes separados por espaços encontram um componente dentro de outro: `browser.react$$('List Item')` encontra cada `Item` dentro de uma `List`.
-- O nome de um componente é seu `displayName` ou, caso contrário, o nome de sua função ou classe. Um componente de `React.memo` tem o nome de sua função (a build de desenvolvimento do React 17 também lhe dá o `displayName` do objeto memo). Um componente de `React.forwardRef` não tem nome, a menos que tenha um `displayName`.
-- Para um higher-order component com um nome como `withRouter(MyComponent)`, o nome dentro dos parênteses é usado: `MyComponent`.
-- Sem um escopo de elemento, os comandos pesquisam todas as raízes React da página, na ordem do documento, incluindo raízes dentro de outras raízes e raízes em shadow roots abertos. `react$` retorna a primeira correspondência. Para pesquisar apenas uma raiz, chame o comando no seu container ou em um elemento dessa raiz: `$('#other-root').react$$('MyComponent')`.
-- Os resultados vêm raiz após raiz. Dentro de uma raiz, eles vêm na ordem da árvore de componentes, nível por nível, e não na ordem do documento. `react$$` retorna cada nó DOM uma única vez.
+- O nome de um componente é seu `displayName`, ou então o nome da sua função ou classe. Um componente de `React.memo` tem o nome da sua função (o build de desenvolvimento do React 17 também lhe dá o `displayName` do objeto memo). Um componente de `React.forwardRef` não tem nome, a menos que tenha um `displayName`.
+- Para um higher-order component com um nome como `withRouter(MyComponent)`, é usado o nome dentro dos parênteses: `MyComponent`.
+- Sem um escopo de elemento, os comandos buscam em todas as roots React da página, na ordem do documento, incluindo roots dentro de outras roots e roots em shadow roots abertas. `react$` retorna a primeira correspondência. Para buscar em apenas uma root, chame o comando no seu container ou em um elemento dessa root: `$('#other-root').react$$('MyComponent')`.
+- Os resultados vêm root após root. Dentro de uma root, eles vêm na ordem da árvore de componentes, nível por nível, e não na ordem do documento. `react$$` retorna cada nó DOM uma única vez.
 - Para um app em um frame, chame o comando no browsing context do frame ou em um elemento do frame: `(await page.frame({ selector: 'iframe' })).react$$('MyComponent')`.
 
 Limitações conhecidas:
 
-- Um componente que renderiza apenas texto gera um nó de texto. Com o WebDriver Classic, um nó de texto não pode ser retornado, e o comando falha com `javascript error: circular reference`.
-- Enquanto o React hidrata uma boundary `Suspense` de uma página renderizada no servidor, os componentes dentro dela ainda não existem. Aguarde até que a página termine de hidratar.
+- Um componente que renderiza apenas texto resulta em um nó de texto. Com o WebDriver Classic, um nó de texto não pode ser retornado, e o comando falha com `javascript error: circular reference`.
+- Enquanto o React faz a hidratação de uma boundary `Suspense` de uma página renderizada no servidor, os componentes dentro dela ainda não existem. Aguarde até que a página termine a hidratação.
 
 #### Lidando com `React.Fragment`
 
@@ -651,7 +671,7 @@ function App() {
 ReactDOM.render(<App />, document.querySelector('#root'))
 ```
 
-Dado o exemplo acima, é assim que os comandos funcionariam:
+Com base no exemplo acima, os comandos funcionariam assim:
 
 ```js
 await browser.react$('MyComponent') // retorna o Element do WebdriverIO para o primeiro <div />
@@ -660,16 +680,16 @@ await browser.react$$('MyComponent') // retorna os Elements do WebdriverIO para 
 
 **Observação:** Se você tiver várias instâncias de `MyComponent` e usar `react$$` para selecionar esses componentes fragment, receberá um array unidimensional com todos os nós. Em outras palavras, se você tiver 3 instâncias de `<MyComponent />`, receberá um array com seis elementos do WebdriverIO.
 
-## Estratégias de Seletor Personalizadas
+## Estratégias de Seletores Personalizadas
 
 
-Se o seu app exigir uma forma específica de buscar elementos, você pode definir uma estratégia de seletor personalizada para usar com `custom$` e `custom$$`. Para isso, registre sua estratégia uma vez no início do teste, por exemplo em um hook `before`:
+Se sua aplicação exigir uma forma específica de buscar elementos, você mesmo pode definir uma estratégia de seletor personalizada para usar com `custom$` e `custom$$`. Para isso, registre sua estratégia uma vez no início do teste, por exemplo em um hook `before`:
 
 ```js reference
 https://github.com/webdriverio/example-recipes/blob/38f70a694d3b47d7f87d1d8ebda2b540809b0c04/queryElements/customStrategy.js#L3-L10
 ```
 
-Dado o seguinte trecho de HTML:
+Dado o seguinte trecho HTML:
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/38f70a694d3b47d7f87d1d8ebda2b540809b0c04/queryElements/example.html#L8-L12

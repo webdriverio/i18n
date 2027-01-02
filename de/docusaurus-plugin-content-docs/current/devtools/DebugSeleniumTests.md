@@ -1,13 +1,13 @@
 ---
 id: debug-selenium-tests
 title: Selenium-Tests debuggen
-description: "Debuggen Sie Selenium-WebDriver-Tests in JavaScript oder Python mit pytest, indem Sie für jeden Befehl die Seite, den Screenshot, die Netzwerkanfragen und die Konsolenausgabe wiedergeben – auf Ihrem Rechner und in CI."
+description: "Debuggen Sie Selenium-WebDriver-Tests in JavaScript oder Python mit pytest, indem Sie für jeden Befehl die Seite, den Screenshot, die Netzwerkanfragen und die Konsolenausgabe wiedergeben – auf Ihrem Rechner und in der CI."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Ein fehlschlagender Selenium-Test liefert Ihnen einen Stacktrace, etwa eine `NoSuchElementException` oder ein abgelaufenes Wait, aber nicht, wie die Seite aussah, welche Anfrage fehlschlug oder was die Browserkonsole in diesem Moment ausgab. [WebdriverIO DevTools](/docs/devtools) zeichnet all das für jeden WebDriver-Befehl eines Selenium-Tests auf, in JavaScript (Mocha, Jest, Cucumber oder ein einfaches Skript) und Python (pytest oder ein einfaches Skript). Verwenden Sie den **Live-Modus**, um einen fehlschlagenden Test zu beobachten, jeden Schritt zu untersuchen und ihn auf Ihrem Rechner erneut auszuführen, und den **Trace-Modus**, um von jedem Fehlschlag in CI eine wiedergabefähige Datei aufzubewahren. Sie müssen Ihre Tests weder umschreiben noch zu WebdriverIO wechseln.
+Ein fehlschlagender Selenium-Test liefert Ihnen einen Stacktrace, etwa eine `NoSuchElementException` oder ein abgelaufenes Wait, aber nicht, wie die Seite aussah, welche Anfrage fehlschlug oder was die Browserkonsole in diesem Moment ausgab. [WebdriverIO DevTools](/docs/devtools) zeichnet all das für jeden WebDriver-Befehl eines Selenium-Tests auf, in JavaScript (Mocha, Jest, Cucumber oder ein einfaches Skript) und Python (pytest oder ein einfaches Skript). Verwenden Sie den **Live-Modus**, um einen fehlschlagenden Test zu beobachten, jeden Schritt zu untersuchen und ihn auf Ihrem Rechner erneut auszuführen, und den **Trace-Modus**, um in der CI eine wiedergabefähige Datei jedes Fehlschlags aufzubewahren. Sie müssen weder Ihre Tests umschreiben noch zu WebdriverIO wechseln.
 
 ## Einen fehlschlagenden Selenium-Test in Python mit pytest debuggen
 
@@ -19,7 +19,7 @@ selenium-devtools install-backend
 pytest --devtools tests/test_login.py
 ```
 
-`--devtools` öffnet das Dashboard, während die Tests laufen. Fügen Sie in CI stattdessen `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` hinzu, um von jedem fehlgeschlagenen Test einen wiedergabefähigen Trace aufzubewahren. Wählen Sie in den Tabs unten **Python**, um die Details zu jedem Schritt zu sehen.
+`--devtools` öffnet das Dashboard, während die Tests laufen. Fügen Sie in der CI stattdessen `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` hinzu, um einen wiedergabefähigen Trace jedes fehlgeschlagenen Tests zu behalten. Wählen Sie unten in den Tabs **Python**, um die Details zu jedem Schritt zu sehen.
 
 ## DevTools einrichten
 
@@ -32,7 +32,7 @@ Installieren Sie den Adapter:
 npm install @wdio/selenium-devtools --save-dev
 ```
 
-Importieren Sie ihn am Anfang Ihrer Testdatei. Unter Mocha, Jest und Cucumber ist diese eine Zeile die gesamte Einrichtung; der Adapter findet den Runner und dessen Tests von selbst.
+Importieren Sie ihn am Anfang Ihrer Testdatei. Unter Mocha, Jest und Cucumber ist diese eine Zeile die gesamte Einrichtung; der Adapter findet den Runner und dessen Tests selbstständig.
 
 ```js title="test/login.test.js"
 import '@wdio/selenium-devtools'
@@ -61,7 +61,7 @@ describe('login', function () {
 })
 ```
 
-Der Adapter benötigt Node.js 22.23.4+, 24.22.1+ oder 26.12.1+ sowie `selenium-webdriver` 4.8 oder neuer. Die Einrichtung für Jest, Cucumber und einfache Skripte finden Sie auf der Seite [Selenium DevTools](/docs/devtools/selenium#setup).
+Der Adapter benötigt Node.js 22.23.4+, 24.22.1+ oder 26.15.1+ sowie `selenium-webdriver` 4.8 oder neuer. Die Einrichtung für Jest, Cucumber und einfache Skripte finden Sie auf der Seite [Selenium DevTools](/docs/devtools/selenium#setup).
 
 </TabItem>
 <TabItem value="python" label="Python">
@@ -99,7 +99,7 @@ def test_login(driver):
     assert "You logged into a secure area" in flash.text
 ```
 
-Der Adapter benötigt Python 3.10+, `selenium>=4.44` sowie Node.js 22.23.4+, 24.22.1+ oder 26.12.1+ im `PATH`, da das Dashboard-Backend eine Node-Anwendung ist. Die Einrichtung für einfache Skripte finden Sie auf der Seite [Selenium DevTools](/docs/devtools/selenium#setup).
+Der Adapter benötigt Python 3.10+, `selenium>=4.44` sowie Node.js 22.23.4+, 24.22.1+ oder 26.15.1+ im `PATH`, da das Dashboard-Backend eine Node-Anwendung ist. Die Einrichtung für einfache Skripte finden Sie auf der Seite [Selenium DevTools](/docs/devtools/selenium#setup).
 
 </TabItem>
 </Tabs>
@@ -127,29 +127,29 @@ pytest --devtools tests/test_login.py
 
 Das DevTools-Dashboard öffnet sich in einem neuen Browserfenster und füllt sich, während der Test läuft. Wenn der Lauf beendet ist:
 
-1. Wählen Sie den fehlgeschlagenen Test in der Seitenleiste aus. Die Liste **Actions** zeigt seine WebDriver-Befehle in der Reihenfolge ihrer Ausführung, und der fehlgeschlagene ist markiert.
-2. Wählen Sie einen Befehl aus. Der Browserbereich zeigt die Seite so, wie sie nach diesem Befehl aussah, sodass Sie sehen können, ob das Element, auf das Sie gewartet haben, vorhanden, verborgen oder verdeckt war.
-3. Verwenden Sie die unteren Tabs, um die Ursache zu finden:
+1. Wählen Sie den fehlgeschlagenen Test in der Seitenleiste aus. Die Liste **Actions** zeigt seine WebDriver-Befehle in der Reihenfolge ihrer Ausführung, und der fehlgeschlagene Befehl ist markiert.
+2. Wählen Sie einen Befehl aus. Der Browserbereich zeigt die Seite so, wie sie nach diesem Befehl war, sodass Sie sehen können, ob das Element, auf das Sie gewartet haben, vorhanden, verborgen oder verdeckt war.
+3. Nutzen Sie die unteren Tabs, um die Ursache zu finden:
 
-| Sie möchten wissen | Schauen Sie unter |
+| Sie möchten wissen | Schauen Sie in |
 | --- | --- |
 | Den Fehler und die Zeile, die ihn ausgelöst hat | **Errors**, dann **Source**, um den Testcode zu sehen |
-| Womit der ausgewählte Befehl aufgerufen wurde und was er zurückgab | **Log** |
-| Ob ein API-Aufruf fehlschlug oder etwas Unerwartetes zurückgab | **Network**, dann eine Anfrage auswählen, um Header, Status und Timing zu sehen |
+| Mit welchen Argumenten der ausgewählte Befehl aufgerufen wurde und was er zurückgegeben hat | **Log** |
+| Ob ein API-Aufruf fehlgeschlagen ist oder etwas Unerwartetes zurückgegeben hat | **Network**, dann eine Anfrage auswählen, um Header, Status und Timing zu sehen |
 | Ob die App einen Fehler geloggt oder eine Exception geworfen hat | **Console** |
 
-4. Korrigieren Sie den Test oder die App und klicken Sie dann auf ▶ in der Zeile des Tests, um nur diesen Test erneut auszuführen. Die erneute Ausführung startet einen frischen Prozess, führt also Ihren bearbeiteten Code aus, und berichtet in dasselbe Fenster.
+4. Beheben Sie den Fehler im Test oder in der App und klicken Sie dann in der Zeile des Tests auf ▶, um nur diesen Test erneut auszuführen. Die erneute Ausführung startet einen neuen Prozess, führt also Ihren bearbeiteten Code aus, und berichtet in dasselbe Fenster.
 
-Assertions, aus `node:assert` in JavaScript und einfaches `assert` unter pytest, sind eigene Zeilen mit dem erwarteten und dem tatsächlichen Wert, sodass ein falscher Wert in der Liste neben den Befehlen erscheint, die ihn gelesen haben.
+Assertions – aus `node:assert` in JavaScript und einfaches `assert` unter pytest – sind eigene Zeilen mit dem erwarteten und dem tatsächlichen Wert, sodass ein falscher Wert in der Liste neben den Befehlen erscheint, die ihn gelesen haben.
 
-## Einen Test debuggen, der lokal besteht, aber in CI fehlschlägt
+## Einen Test debuggen, der lokal besteht, aber in der CI fehlschlägt
 
-In CI gibt es keinen Bildschirm, auf dem sich ein Dashboard öffnen ließe. Zeichnen Sie daher stattdessen einen Trace auf und bewahren Sie nur die fehlgeschlagenen Tests auf.
+In der CI gibt es keinen Bildschirm, auf dem ein Dashboard geöffnet werden könnte. Zeichnen Sie daher stattdessen einen Trace auf und behalten Sie nur die fehlgeschlagenen Tests.
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
 
-Konfigurieren Sie den Adapter einmalig in einem Modul, das Ihre Testdateien importieren, und wechseln Sie nur in CI in den Trace-Modus:
+Konfigurieren Sie den Adapter einmalig in einem Modul, das Ihre Testdateien importieren, und wechseln Sie nur in der CI in den Trace-Modus:
 
 ```js title="test/devtools.js"
 import { DevTools } from '@wdio/selenium-devtools'
@@ -171,12 +171,12 @@ import { Builder, By, until } from 'selenium-webdriver'
 // ... the rest of the test as above
 ```
 
-Das Modul wird genau einmal ausgeführt, egal wie viele Testdateien es importieren, und zwar bevor der erste Driver erstellt wird – dem Zeitpunkt, zu dem der Adapter seine Optionen liest.
+Das Modul wird nur einmal ausgeführt, egal wie viele Testdateien es importieren, und zwar bevor der erste Driver erstellt wird – dann liest der Adapter seine Optionen.
 
 </TabItem>
 <TabItem value="python" label="Python">
 
-Übergeben Sie die Trace-Optionen in der CI-Befehlszeile. Die Angabe einer Granularität oder einer Policy aktiviert den Trace-Modus von selbst:
+Übergeben Sie die Trace-Optionen in der CI über die Kommandozeile. Die Angabe einer Granularität oder einer Policy aktiviert den Trace-Modus automatisch:
 
 ```sh
 pytest --devtools-trace-granularity test --devtools-trace-policy retain-on-failure tests/
@@ -185,7 +185,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy retain-on-failu
 </TabItem>
 </Tabs>
 
-Traces werden in einen Ordner `test-results/` neben den Testdateien geschrieben. Ein bestandener Test schreibt nichts, sodass ein erfolgreicher Lauf nichts zum Hochladen hinterlässt. Laden Sie die Ordner als Build-Artefakt hoch. Bei GitHub Actions:
+Traces werden in einen Ordner `test-results/` neben den Testdateien geschrieben. Ein bestandener Test schreibt nichts, sodass ein grüner Lauf nichts zum Hochladen hinterlässt. Laden Sie die Ordner als Build-Artefakt hoch. Bei GitHub Actions:
 
 ```yaml title=".github/workflows/test.yml"
       - name: Upload DevTools traces
@@ -199,7 +199,7 @@ Traces werden in einen Ordner `test-results/` neben den Testdateien geschrieben.
           if-no-files-found: ignore
 ```
 
-Um die Traces zu öffnen, laden Sie das Artefakt herunter, entpacken Sie es und führen Sie aus:
+Um die Traces zu öffnen, laden Sie das Artefakt herunter, entpacken Sie es und führen Sie Folgendes aus:
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -218,17 +218,17 @@ npx -p @wdio/devtools-backend show-trace test-results/
 </TabItem>
 </Tabs>
 
-Der [Trace-Player](/docs/devtools/trace-player) listet jeden Test mit seinem Ergebnis auf, Fehlschläge zuerst. Er hat dieselben Tabs wie das Dashboard, dazu DOM-Time-Travel, den Tab **A11y** und das Element-Overlay, die einen funktionierenden Locator für jedes Element kopieren, das der Test berührt hat, sowie einen durchsuchbaren Filmstreifen des Laufs. Um einen Trace ohne Installation zu öffnen, ziehen Sie den Ordner auf [trace.webdriver.io](https://trace.webdriver.io); die Datei wird in Ihrem Browser-Tab gelesen und nirgendwohin hochgeladen.
+Der [Trace Player](/docs/devtools/trace-player) listet jeden Test mit seinem Ergebnis auf, Fehlschläge zuerst. Er hat dieselben Tabs wie das Dashboard, dazu DOM-Zeitreisen, den Tab **A11y** und das Element-Overlay, die einen funktionierenden Locator für jedes Element kopieren, das der Test berührt hat, sowie einen durchsuchbaren Filmstreifen des Laufs. Um einen Trace ohne Installation zu öffnen, ziehen Sie den Ordner auf [trace.webdriver.io](https://trace.webdriver.io); die Datei wird in Ihrem Browser-Tab gelesen und nirgendwohin hochgeladen.
 
-Traces maskieren standardmäßig Passwortfelder sowie die Header `Authorization`, `Cookie` und `Set-Cookie`. Fügen Sie [Secrets](/docs/devtools/dashboard#secret-redaction) für andere Werte wie API-Tokens hinzu, bevor Sie einen Trace teilen: die Option `secrets` in JavaScript, `--devtools-secret-env <NAME>` unter pytest.
+Traces maskieren standardmäßig Passwortfelder sowie die Header `Authorization`, `Cookie` und `Set-Cookie`. Fügen Sie [Secrets](/docs/devtools/dashboard#secret-redaction) für weitere Werte wie API-Tokens hinzu, bevor Sie einen Trace teilen: die Option `secrets` in JavaScript, `--devtools-secret-env <NAME>` unter pytest.
 
 ## Einen flaky Test debuggen
 
 Ein flaky Test schlägt in einem Lauf fehl und besteht im nächsten. Vergleichen Sie die beiden Läufe, statt zwei Logs nebeneinander zu lesen.
 
-Fahren Sie auf Ihrem Rechner mit der Maus über die Zeile des fehlgeschlagenen Tests und klicken Sie auf das Bug-and-Play-Symbol neben ▶. [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) bewahrt den fehlgeschlagenen Lauf auf, führt den Test erneut aus und öffnet den Tab **Compare**, in dem beide Läufe Befehl für Befehl nebeneinander ausgerichtet sind, einschließlich ihrer Konsole und ihres Netzwerks. Der erste Befehl, an dem sie sich unterscheiden, wird hervorgehoben. Das funktioniert für JavaScript und Python gleichermaßen.
+Fahren Sie auf Ihrem Rechner mit der Maus über die Zeile des fehlgeschlagenen Tests und klicken Sie auf das Bug-and-Play-Symbol neben ▶. [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) behält den fehlgeschlagenen Lauf, führt den Test erneut aus und öffnet den Tab **Compare**, in dem beide Läufe Befehl für Befehl nebeneinander ausgerichtet sind, einschließlich Konsole und Netzwerk. Der erste Befehl, bei dem sie sich unterscheiden, wird hervorgehoben. Das funktioniert für JavaScript und Python gleichermaßen.
 
-Wiederholen Sie in CI fehlgeschlagene Tests und bewahren Sie den Trace jedes Tests auf, der eine Wiederholung benötigte:
+Wiederholen Sie in der CI fehlgeschlagene Tests und behalten Sie den Trace jedes Tests, der eine Wiederholung benötigte:
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -247,18 +247,18 @@ if (process.env.CI) {
 }
 ```
 
-Führen Sie Mocha dann mit Wiederholungen aus:
+Führen Sie dann Mocha mit Wiederholungen aus:
 
 ```sh
 npx mocha --retries 1 --timeout 60000 test/
 ```
 
-Jeder Versuch schreibt einen eigenen Ordner, bei der Wiederholung mit dem Suffix `-retry1`, sodass Sie den fehlgeschlagenen Versuch neben dem bestandenen öffnen können. Die wiederholungsbewusste Aufbewahrung ist mit Mocha verifiziert; die anderen Policies sind unter [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy) aufgeführt.
+Jeder Versuch schreibt seinen eigenen Ordner, bei der Wiederholung mit dem Suffix `-retry1`, sodass Sie den fehlgeschlagenen Versuch neben dem bestandenen öffnen können. Die wiederholungsbewusste Aufbewahrung ist mit Mocha verifiziert; die anderen Policies sind unter [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy) aufgeführt.
 
 </TabItem>
 <TabItem value="python" label="Python">
 
-Der Python-Adapter weiß nicht, welchen Versuch eines Tests er aufzeichnet, daher verhalten sich die wiederholungsbewussten Policies wie `retain-on-failure`: Ein Test, der fehlschlug und dann bei einer Wiederholung bestand, wird nicht aufbewahrt. Um einen flaky Test in CI zu erwischen, bewahren Sie in den Läufen, in denen Sie ihn suchen, den Trace jedes Tests auf:
+Der Python-Adapter weiß nicht, welchen Versuch eines Tests er aufzeichnet, daher verhalten sich die wiederholungsbewussten Policies wie `retain-on-failure`: Ein Test, der fehlschlug und dann bei einer Wiederholung bestand, wird nicht behalten. Um einen flaky Test in der CI zu erwischen, behalten Sie in den Läufen, in denen Sie ihn jagen, den Trace jedes Tests:
 
 ```sh
 pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
@@ -273,11 +273,11 @@ Jeder Trace enthält `transcript.md`, eine Markdown-Zusammenfassung der Befehle 
 
 ## Fehlerbehebung
 
-**`Chrome binary not found. Open manually: <url>`** (JavaScript). Der Adapter konnte kein Chrome finden, um darin das Dashboard-Fenster zu öffnen. Der Lauf wird fortgesetzt; öffnen Sie die ausgegebene URL in einem beliebigen Browser.
+**`Chrome binary not found. Open manually: <url>`** (JavaScript). Der Adapter konnte Chrome nicht finden, um das Dashboard-Fenster darin zu öffnen. Der Lauf wird fortgesetzt; öffnen Sie die ausgegebene URL in einem beliebigen Browser.
 
-**Das Dashboard-Fenster versucht, sich in CI zu öffnen.** Verwenden Sie in CI den Trace-Modus wie oben gezeigt. Um den Live-Modus ohne Fenster beizubehalten, setzen Sie `openUi: false` in `DevTools.configure()` (JavaScript) oder `DEVTOOLS_OPEN=0` (Python).
+**Das Dashboard-Fenster versucht, sich in der CI zu öffnen.** Verwenden Sie in der CI den Trace-Modus wie oben gezeigt. Um den Live-Modus ohne Fenster beizubehalten, setzen Sie `openUi: false` in `DevTools.configure()` (JavaScript) oder `DEVTOOLS_OPEN=0` (Python).
 
-**Ein Python-Lauf zeichnet nichts auf.** Die Aufzeichnung ist opt-in: Übergeben Sie `--devtools` oder `--devtools-trace` oder setzen Sie `devtools = true` in Ihrer pytest-Konfiguration. Prüfen Sie, ob Node.js im `PATH` ist, da das Backend auch im Trace-Modus benötigt wird, und führen Sie `selenium-devtools backend-path` aus, um zu sehen, ob das Backend installiert ist.
+**Ein Python-Lauf zeichnet nichts auf.** Die Aufzeichnung ist Opt-in: Übergeben Sie `--devtools` oder `--devtools-trace` oder setzen Sie `devtools = true` in Ihrer pytest-Konfiguration. Prüfen Sie, ob Node.js im `PATH` ist, da das Backend auch im Trace-Modus benötigt wird, und führen Sie `selenium-devtools backend-path` aus, um zu sehen, ob das Backend installiert ist.
 
 **Für einen Test erscheinen zwei Zeilen.** `DevTools.startTest()` und `DevTools.endTest()` sind nur für einfache Skripte gedacht. Unter Mocha, Jest oder Cucumber weiß der Adapter bereits, wo jeder Test beginnt und endet; entfernen Sie die Aufrufe.
 

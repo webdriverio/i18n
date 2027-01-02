@@ -1,14 +1,14 @@
 ---
 id: selectors
 title: सेलेक्टर्स
-description: "WebdriverIO MCP सर्वर के साथ ऑटोमेशन करते समय वेब पेजों और मोबाइल ऐप्स पर एलिमेंट्स खोजने के लिए सेलेक्टर्स चुनें।"
+description: "WebdriverIO MCP सर्वर के साथ ऑटोमेशन करते समय वेब पेजों और मोबाइल ऐप्स पर एलिमेंट्स को खोजने के लिए सेलेक्टर्स चुनें।"
 ---
 
-WebdriverIO MCP सर्वर वेब पेजों और मोबाइल ऐप्स पर एलिमेंट्स खोजने के लिए कई सेलेक्टर रणनीतियों का समर्थन करता है।
+WebdriverIO MCP सर्वर वेब पेजों और मोबाइल ऐप्स पर एलिमेंट्स को खोजने के लिए कई सेलेक्टर रणनीतियों का समर्थन करता है।
 
 :::info
 
-सभी WebdriverIO सेलेक्टर रणनीतियों सहित विस्तृत सेलेक्टर दस्तावेज़ीकरण के लिए, मुख्य [Selectors](/docs/selectors) गाइड देखें। यह पेज उन सेलेक्टर्स पर केंद्रित है जो आमतौर पर MCP सर्वर के साथ उपयोग किए जाते हैं।
+सभी WebdriverIO सेलेक्टर रणनीतियों सहित व्यापक सेलेक्टर दस्तावेज़ीकरण के लिए, मुख्य [Selectors](/docs/selectors) गाइड देखें। यह पेज MCP सर्वर के साथ आमतौर पर उपयोग किए जाने वाले सेलेक्टर्स पर केंद्रित है।
 
 :::
 
@@ -16,15 +16,15 @@ WebdriverIO MCP सर्वर वेब पेजों और मोबाइ
 
 ब्राउज़र ऑटोमेशन के लिए, MCP सर्वर सभी मानक WebdriverIO सेलेक्टर्स का समर्थन करता है। सबसे अधिक उपयोग किए जाने वाले सेलेक्टर्स में शामिल हैं:
 
-| सेलेक्टर | उदाहरण                         | विवरण                           |
+| सेलेक्टर | उदाहरण                          | विवरण                           |
 | -------- | ------------------------------ | ------------------------------- |
-| CSS      | `#login-button`, `.submit-btn` | मानक CSS सेलेक्टर्स             |
-| XPath    | `//button[@id='submit']`       | XPath एक्सप्रेशन्स              |
-| Text     | `button=Submit`, `a*=Click`    | WebdriverIO टेक्स्ट सेलेक्टर्स  |
-| ARIA     | `aria/Submit Button`           | एक्सेसिबिलिटी नाम सेलेक्टर्स   |
-| Test ID  | `[data-testid="submit"]`       | टेस्टिंग के लिए अनुशंसित        |
+| CSS      | `#login-button`, `.submit-btn` | मानक CSS सेलेक्टर्स              |
+| XPath    | `//button[@id='submit']`       | XPath एक्सप्रेशन्स                |
+| Text     | `button=Submit`, `a*=Click`    | WebdriverIO टेक्स्ट सेलेक्टर्स    |
+| ARIA     | `aria/Submit Button`           | एक्सेसिबिलिटी नाम सेलेक्टर्स      |
+| Test ID  | `[data-testid="submit"]`       | टेस्टिंग के लिए अनुशंसित          |
 
-विस्तृत उदाहरणों और सर्वोत्तम अभ्यासों के लिए, [Selectors](/docs/selectors) दस्तावेज़ीकरण देखें।
+विस्तृत उदाहरणों और सर्वोत्तम प्रथाओं के लिए, [Selectors](/docs/selectors) दस्तावेज़ीकरण देखें।
 
 ## मोबाइल सेलेक्टर्स
 
@@ -32,7 +32,7 @@ WebdriverIO MCP सर्वर वेब पेजों और मोबाइ
 
 ### Accessibility ID (अनुशंसित)
 
-Accessibility IDs **सबसे विश्वसनीय क्रॉस-प्लेटफ़ॉर्म सेलेक्टर** हैं। ये iOS और Android दोनों पर काम करते हैं और ऐप अपडेट्स के दौरान स्थिर रहते हैं।
+Accessibility IDs **सबसे विश्वसनीय क्रॉस-प्लेटफ़ॉर्म सेलेक्टर** हैं। ये iOS और Android दोनों पर काम करते हैं और ऐप अपडेट के दौरान स्थिर रहते हैं।
 
 ```text
 # सिंटैक्स
@@ -44,11 +44,11 @@ Accessibility IDs **सबसे विश्वसनीय क्रॉस-प
 ~usernameField
 ```
 
-:::tip सर्वोत्तम अभ्यास
-उपलब्ध होने पर हमेशा accessibility IDs को प्राथमिकता दें। ये प्रदान करते हैं:
+:::tip सर्वोत्तम प्रथा
+जब उपलब्ध हों, तो हमेशा accessibility IDs को प्राथमिकता दें। ये प्रदान करते हैं:
 - क्रॉस-प्लेटफ़ॉर्म संगतता (iOS + Android)
 - UI परिवर्तनों के दौरान स्थिरता
-- बेहतर टेस्ट रखरखाव
+- बेहतर टेस्ट मेंटेनेबिलिटी
 - आपके ऐप की बेहतर एक्सेसिबिलिटी
 :::
 
@@ -71,7 +71,7 @@ android=new UiSelector().resourceId("com.example:id/login_button")
 # Class Name द्वारा
 android=new UiSelector().className("android.widget.Button")
 
-# Description द्वारा (Accessibility)
+# Description (Accessibility) द्वारा
 android=new UiSelector().description("Login button")
 
 # संयुक्त शर्तें
@@ -95,7 +95,7 @@ id=login_button
 
 #### XPath (Android)
 
-XPath Android पर काम करता है लेकिन UiAutomator की तुलना में धीमा है।
+XPath Android पर काम करता है लेकिन UiAutomator से धीमा है।
 
 ```text
 # Class और Text द्वारा
@@ -145,24 +145,24 @@ iOS Predicate Strings iOS ऑटोमेशन के लिए तेज़ �
 
 **Predicate ऑपरेटर्स:**
 
-| ऑपरेटर       | विवरण                    |
-| ------------ | ------------------------ |
-| `==`         | बराबर                    |
-| `!=`         | बराबर नहीं               |
-| `CONTAINS`   | सबस्ट्रिंग शामिल है      |
-| `BEGINSWITH` | से शुरू होता है          |
-| `ENDSWITH`   | पर समाप्त होता है        |
-| `LIKE`       | वाइल्डकार्ड मिलान        |
-| `MATCHES`    | Regex मिलान              |
-| `AND`        | तार्किक AND              |
-| `OR`         | तार्किक OR               |
+| ऑपरेटर      | विवरण                  |
+| ------------ | ---------------------- |
+| `==`         | बराबर                  |
+| `!=`         | बराबर नहीं             |
+| `CONTAINS`   | सबस्ट्रिंग शामिल है     |
+| `BEGINSWITH` | से शुरू होता है         |
+| `ENDSWITH`   | पर समाप्त होता है       |
+| `LIKE`       | वाइल्डकार्ड मिलान       |
+| `MATCHES`    | Regex मिलान            |
+| `AND`        | लॉजिकल AND             |
+| `OR`         | लॉजिकल OR              |
 
 #### Class Chain
 
 iOS Class Chains अच्छे प्रदर्शन के साथ पदानुक्रमित एलिमेंट लोकेशन प्रदान करते हैं।
 
 ```text
-# सीधा चाइल्ड
+# प्रत्यक्ष चाइल्ड
 -ios class chain:**/XCUIElementTypeButton[`label == "Login"`]
 
 # कोई भी डिसेंडेंट
@@ -183,7 +183,7 @@ iOS Class Chains अच्छे प्रदर्शन के साथ प�
 
 #### XPath (iOS)
 
-XPath iOS पर काम करता है लेकिन predicate strings की तुलना में धीमा है।
+XPath iOS पर काम करता है लेकिन predicate strings से धीमा है।
 
 ```text
 # Type और Label द्वारा
@@ -242,53 +242,53 @@ XPath दोनों प्लेटफ़ॉर्म पर काम कर�
 
 ### Android एलिमेंट प्रकार
 
-| प्रकार                        | विवरण              |
+| प्रकार                         | विवरण              |
 | ----------------------------- | ------------------ |
 | `android.widget.Button`       | बटन                |
-| `android.widget.EditText`     | टेक्स्ट इनपुट      |
-| `android.widget.TextView`     | टेक्स्ट लेबल       |
+| `android.widget.EditText`     | टेक्स्ट इनपुट       |
+| `android.widget.TextView`     | टेक्स्ट लेबल        |
 | `android.widget.ImageView`    | इमेज               |
 | `android.widget.ImageButton`  | इमेज बटन           |
-| `android.widget.CheckBox`     | चेकबॉक्स           |
-| `android.widget.RadioButton`  | रेडियो बटन         |
-| `android.widget.Switch`       | टॉगल स्विच         |
-| `android.widget.Spinner`      | ड्रॉपडाउन          |
-| `android.widget.ListView`     | लिस्ट व्यू         |
-| `android.widget.RecyclerView` | रीसाइक्लर व्यू     |
-| `android.widget.ScrollView`   | स्क्रॉल कंटेनर     |
+| `android.widget.CheckBox`     | चेकबॉक्स            |
+| `android.widget.RadioButton`  | रेडियो बटन          |
+| `android.widget.Switch`       | टॉगल स्विच          |
+| `android.widget.Spinner`      | ड्रॉपडाउन           |
+| `android.widget.ListView`     | लिस्ट व्यू          |
+| `android.widget.RecyclerView` | रीसाइक्लर व्यू       |
+| `android.widget.ScrollView`   | स्क्रॉल कंटेनर      |
 
 ### iOS एलिमेंट प्रकार
 
-| प्रकार                           | विवरण              |
-| -------------------------------- | ------------------ |
-| `XCUIElementTypeButton`          | बटन                |
+| प्रकार                            | विवरण             |
+| -------------------------------- | ----------------- |
+| `XCUIElementTypeButton`          | बटन               |
 | `XCUIElementTypeTextField`       | टेक्स्ट इनपुट      |
 | `XCUIElementTypeSecureTextField` | पासवर्ड इनपुट      |
 | `XCUIElementTypeStaticText`      | टेक्स्ट लेबल       |
-| `XCUIElementTypeImage`           | इमेज               |
+| `XCUIElementTypeImage`           | इमेज              |
 | `XCUIElementTypeSwitch`          | टॉगल स्विच         |
 | `XCUIElementTypeSlider`          | स्लाइडर            |
 | `XCUIElementTypePicker`          | पिकर व्हील         |
 | `XCUIElementTypeTable`           | टेबल व्यू          |
 | `XCUIElementTypeCell`            | टेबल सेल           |
 | `XCUIElementTypeCollectionView`  | कलेक्शन व्यू       |
-| `XCUIElementTypeScrollView`      | स्क्रॉल व्यू       |
+| `XCUIElementTypeScrollView`      | स्क्रॉल व्यू        |
 
-## सर्वोत्तम अभ्यास
+## सर्वोत्तम प्रथाएँ
 
 ### करें
 
 - स्थिर, क्रॉस-प्लेटफ़ॉर्म सेलेक्टर्स के लिए **accessibility IDs का उपयोग करें**
 - टेस्टिंग के लिए वेब एलिमेंट्स में **data-testid एट्रिब्यूट्स जोड़ें**
-- जब accessibility IDs उपलब्ध न हों तो Android पर **resource IDs का उपयोग करें**
+- जब accessibility IDs उपलब्ध न हों, तो Android पर **resource IDs का उपयोग करें**
 - iOS पर XPath की तुलना में **predicate strings को प्राथमिकता दें**
 - **सेलेक्टर्स को सरल** और विशिष्ट रखें
 
 ### न करें
 
-- **लंबे XPath एक्सप्रेशन्स से बचें** - वे धीमे और नाज़ुक होते हैं
-- डायनामिक सूचियों के लिए **इंडेक्स पर निर्भर न रहें**
-- स्थानीयकृत ऐप्स के लिए **टेक्स्ट-आधारित सेलेक्टर्स से बचें**
+- **लंबे XPath एक्सप्रेशन्स से बचें** - ये धीमे और नाज़ुक होते हैं
+- डायनामिक लिस्ट्स के लिए **इंडेक्स पर निर्भर न रहें**
+- स्थानीयकृत (localized) ऐप्स के लिए **टेक्स्ट-आधारित सेलेक्टर्स से बचें**
 - **एब्सोल्यूट XPath का उपयोग न करें** (रूट से शुरू होने वाला)
 
 ### अच्छे बनाम खराब सेलेक्टर्स के उदाहरण
@@ -327,11 +327,11 @@ android=new UiSelector().text("Submit")
 1. Appium Inspector शुरू करें
 2. अपने चल रहे सेशन से कनेक्ट करें
 3. सभी उपलब्ध एट्रिब्यूट्स देखने के लिए एलिमेंट्स पर क्लिक करें
-4. सेलेक्टर्स का परीक्षण करने के लिए "Search for element" सुविधा का उपयोग करें
+4. सेलेक्टर्स का परीक्षण करने के लिए "Search for element" फ़ीचर का उपयोग करें
 
 ### `get_elements` का उपयोग
 
-MCP सर्वर का `get_elements` टूल प्रत्येक एलिमेंट के लिए कई सेलेक्टर रणनीतियाँ लौटाता है:
+iOS, Android और Electron सेशन्स पर, `get_elements` टूल प्रत्येक एलिमेंट के लिए कई सेलेक्टर रणनीतियाँ लौटाता है:
 
 ```text
 Ask: "Get all visible elements on the screen"
@@ -344,10 +344,7 @@ Ask: "Get all visible elements on the screen"
 एलिमेंट खोज पर अधिक नियंत्रण के लिए:
 
 ```text
-# केवल इमेज और विज़ुअल एलिमेंट्स प्राप्त करें
-Get visible elements with elementType "visual"
-
-# लेआउट डिबगिंग के लिए एलिमेंट्स को उनके कोऑर्डिनेट्स के साथ प्राप्त करें
+# लेआउट डिबगिंग के लिए एलिमेंट्स को उनके निर्देशांकों के साथ प्राप्त करें
 Get visible elements with includeBounds enabled
 
 # अगले 20 एलिमेंट्स प्राप्त करें (पेजिनेशन)
@@ -357,22 +354,29 @@ Get visible elements with limit 20 and offset 20
 Get visible elements with includeContainers enabled
 ```
 
-टूल एक पेजिनेटेड रिस्पॉन्स लौटाता है:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
-```
+रिस्पॉन्स पेजिनेटेड होता है: `total`, `showing`, `hasMore`, और `elements` फ़ील्ड्स वाला एक ऑब्जेक्ट, जो JSON के बजाय TOON के रूप में एन्कोड किया गया होता है।
 
-### `get_accessibility` का उपयोग (केवल ब्राउज़र)
+### `snapshot` का उपयोग (ब्राउज़र)
 
-ब्राउज़र ऑटोमेशन के लिए, `get_accessibility` टूल पेज एलिमेंट्स के बारे में सिमेंटिक जानकारी प्रदान करता है:
+ब्राउज़र्स में, `get_elements` सूचीबद्ध नहीं होता, इसलिए `snapshot` का उपयोग करें। यह पेज को refs के साथ एक एक्सेसिबिलिटी ट्री के रूप में लौटाता है, जैसे `button "Save" [ref=e3]`। किसी ref को `click_element`, `set_value`, या `select_option` में पास करें, या कई refs को `perform_actions` में पास करें।
 
 ```text
-# सभी नामित accessibility नोड्स प्राप्त करें
+# इंटरैक्टिव एलिमेंट्स (डिफ़ॉल्ट)
+Take a snapshot
+
+# पेज के केवल वे हिस्से जिनमें "Save" शामिल है
+Take a snapshot with find "Save"
+
+# इंटरैक्टिव एलिमेंट्स के साथ टेक्स्ट भी शामिल करें
+Take a snapshot with full enabled
+```
+
+### `get_accessibility_tree` का उपयोग (Electron सेशन्स)
+
+`get_accessibility_tree` केवल Electron सेशन्स के लिए सूचीबद्ध होता है। यह ARIA रोल के अनुसार फ़िल्टर करता है और पेजिनेट करता है:
+
+```text
+# सभी नामित एक्सेसिबिलिटी नोड्स प्राप्त करें
 Get accessibility tree
 
 # केवल बटन और लिंक तक फ़िल्टर करें
@@ -381,5 +385,3 @@ Get accessibility tree filtered to button and link roles
 # परिणामों का अगला पेज प्राप्त करें
 Get accessibility tree with limit 50 and offset 50
 ```
-
-यह तब उपयोगी होता है जब `get_elements` अपेक्षित एलिमेंट्स नहीं लौटाता, क्योंकि यह ब्राउज़र के नेटिव accessibility API से क्वेरी करता है।

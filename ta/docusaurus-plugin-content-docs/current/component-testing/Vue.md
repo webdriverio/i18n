@@ -1,13 +1,14 @@
 ---
 id: vue
 title: Vue.js
+description: "Vue.js-க்கான WebdriverIO browser runner-ஐ அமைத்து, Testing Library மூலம் component சோதனைகளை எழுதி, async components மற்றும் Nuxt பயன்பாடுகளைச் சோதிக்கவும்."
 ---
 
-[Vue.js](https://vuejs.org/) என்பது வலை பயனர் இடைமுகங்களை உருவாக்குவதற்கான அணுகக்கூடிய, செயல்திறன் மிக்க மற்றும் பல்துறை கட்டமைப்பாகும். WebdriverIO மற்றும் அதன் [உலாவி இயக்கி](/docs/runner#browser-runner) பயன்படுத்தி Vue.js கூறுகளை நேரடியாக உண்மையான உலாவியில் சோதிக்கலாம்.
+[Vue.js](https://vuejs.org/) என்பது வலை பயனர் இடைமுகங்களை உருவாக்குவதற்கான எளிதில் அணுகக்கூடிய, செயல்திறன் மிக்க மற்றும் பன்முகத்தன்மை கொண்ட ஒரு framework ஆகும். WebdriverIO மற்றும் அதன் [browser runner](/docs/runner#browser-runner) பயன்படுத்தி Vue.js components-ஐ நேரடியாக ஒரு உண்மையான உலாவியில் சோதிக்கலாம்.
 
-## அமைவு
+## அமைப்பு
 
-உங்கள் Vue.js திட்டத்தில் WebdriverIO ஐ அமைக்க, எங்கள் கூறு சோதனை ஆவணங்களில் [வழிமுறைகளை](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் இயக்கி விருப்பங்களில் `vue` ஐ முன்னமைப்பாக தேர்ந்தெடுக்க உறுதிசெய்யவும், எ.கா:
+உங்கள் Vue.js திட்டத்தில் WebdriverIO-ஐ அமைக்க, எங்கள் component testing ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் runner options-இல் preset ஆக `vue` என்பதைத் தேர்ந்தெடுக்க உறுதிசெய்யவும், எ.கா.:
 
 ```js
 // wdio.conf.js
@@ -22,17 +23,17 @@ export const config = {
 
 :::info
 
-நீங்கள் ஏற்கனவே [Vite](https://vitejs.dev/) ஐ உருவாக்க சேவையகமாக பயன்படுத்துகிறீர்கள் என்றால், உங்கள் WebdriverIO கட்டமைப்பில் `vite.config.ts` இல் உள்ள உங்கள் கட்டமைப்பை மீண்டும் பயன்படுத்தலாம். மேலும் தகவலுக்கு, [இயக்கி விருப்பங்களில்](/docs/runner#runner-options) `viteConfig` ஐப் பார்க்கவும்.
+நீங்கள் ஏற்கனவே [Vite](https://vitejs.dev/)-ஐ development server ஆகப் பயன்படுத்தினால், `vite.config.ts`-இல் உள்ள உங்கள் configuration-ஐ உங்கள் WebdriverIO config-இல் மீண்டும் பயன்படுத்திக்கொள்ளலாம். மேலும் தகவலுக்கு, [runner options](/docs/runner#runner-options)-இல் `viteConfig` என்பதைப் பார்க்கவும்.
 
 :::
 
-Vue முன்னமைப்புக்கு `@vitejs/plugin-vue` நிறுவப்பட வேண்டும். மேலும், கூறுகளை சோதனை பக்கத்தில் காட்சிப்படுத்த [Testing Library](https://testing-library.com/) பயன்படுத்த பரிந்துரைக்கிறோம். அதற்காக பின்வரும் கூடுதல் சார்புகளை நிறுவ வேண்டியிருக்கும்:
+Vue preset-க்கு `@vitejs/plugin-vue` நிறுவப்பட்டிருக்க வேண்டும். மேலும், component-ஐ சோதனைப் பக்கத்தில் render செய்ய [Testing Library](https://testing-library.com/)-ஐப் பயன்படுத்த பரிந்துரைக்கிறோம். எனவே, பின்வரும் கூடுதல் dependencies-ஐ நீங்கள் நிறுவ வேண்டும்:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 ```
 
-பின்னர் பின்வருமாறு இயக்குவதன் மூலம் சோதனைகளைத் தொடங்கலாம்:
+பின்னர் பின்வருவதை இயக்குவதன் மூலம் சோதனைகளைத் தொடங்கலாம்:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -40,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## சோதனைகளை எழுதுதல்
 
-பின்வரும் Vue.js கூறு இருப்பதாக வைத்துக் கொள்ளுங்கள்:
+உங்களிடம் பின்வரும் Vue.js component இருப்பதாகக் கொள்வோம்:
 
 ```tsx title="./components/Component.vue"
 <template>
@@ -65,7 +66,7 @@ export default {
 </script>
 ```
 
-உங்கள் சோதனையில் கூறுகளை DOM-இல் காட்சிப்படுத்தி அதன் மீது உறுதிப்படுத்தல்களை இயக்கவும். கூறுகளை சோதனை பக்கத்துடன் இணைக்க [`@vue/test-utils`](https://test-utils.vuejs.org/) அல்லது [`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/) பயன்படுத்த பரிந்துரைக்கிறோம். கூறுகளுடன் தொடர்புகொள்ள WebdriverIO கட்டளைகளைப் பயன்படுத்தவும், ஏனெனில் அவை உண்மையான பயனர் தொடர்புகளுக்கு நெருக்கமாக செயல்படுகின்றன, எ.கா:
+உங்கள் சோதனையில் component-ஐ DOM-இல் render செய்து, அதன் மீது assertions-ஐ இயக்கவும். Component-ஐ சோதனைப் பக்கத்துடன் இணைக்க [`@vue/test-utils`](https://test-utils.vuejs.org/) அல்லது [`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/) ஆகியவற்றில் ஒன்றைப் பயன்படுத்த பரிந்துரைக்கிறோம். Component உடன் தொடர்புகொள்ள WebdriverIO commands-ஐப் பயன்படுத்தவும், ஏனெனில் அவை உண்மையான பயனர் தொடர்புகளுக்கு நெருக்கமாகச் செயல்படுகின்றன, எ.கா.:
 
 
 <Tabs
@@ -84,18 +85,18 @@ import Component from './components/Component.vue'
 
 describe('Vue Component Testing', () => {
     it('increments value on click', async () => {
-        // The render method returns a collection of utilities to query your component.
+        // render method உங்கள் component-ஐ query செய்வதற்கான utilities தொகுப்பை வழங்குகிறது.
         const wrapper = mount(Component, { attachTo: document.body })
         expect(wrapper.text()).toContain('Times clicked: 0')
 
         const button = await $('aria/increment')
 
-        // Dispatch a native click event to our button element.
+        // நமது button element-க்கு ஒரு native click event-ஐ அனுப்பவும்.
         await button.click()
         await button.click()
 
         expect(wrapper.text()).toContain('Times clicked: 2')
-        await expect($('p=Times clicked: 2')).toExist() // same assertion with WebdriverIO
+        await expect($('p=Times clicked: 2')).toExist() // WebdriverIO உடன் அதே assertion
     })
 })
 ```
@@ -110,21 +111,21 @@ import Component from './components/Component.vue'
 
 describe('Vue Component Testing', () => {
     it('increments value on click', async () => {
-        // The render method returns a collection of utilities to query your component.
+        // render method உங்கள் component-ஐ query செய்வதற்கான utilities தொகுப்பை வழங்குகிறது.
         const { getByText } = render(Component)
 
-        // getByText returns the first matching node for the provided text, and
-        // throws an error if no elements match or if more than one match is found.
+        // getByText வழங்கப்பட்ட text-உடன் பொருந்தும் முதல் node-ஐ வழங்குகிறது, மேலும்
+        // எந்த elements-உம் பொருந்தவில்லை அல்லது ஒன்றுக்கு மேற்பட்டவை பொருந்தினால் error-ஐ எறிகிறது.
         getByText('Times clicked: 0')
 
         const button = await $(getByText('increment'))
 
-        // Dispatch a native click event to our button element.
+        // நமது button element-க்கு ஒரு native click event-ஐ அனுப்பவும்.
         await button.click()
         await button.click()
 
-        getByText('Times clicked: 2') // assert with Testing Library
-        await expect($('p=Times clicked: 2')).toExist() // assert with WebdriverIO
+        getByText('Times clicked: 2') // Testing Library உடன் assert செய்யவும்
+        await expect($('p=Times clicked: 2')).toExist() // WebdriverIO உடன் assert செய்யவும்
     })
 })
 ```
@@ -132,11 +133,11 @@ describe('Vue Component Testing', () => {
 </TabItem>
 </Tabs>
 
-Vue.js க்கான WebdriverIO கூறு சோதனை தொகுப்பின் முழு எடுத்துக்காட்டை எங்கள் [எடுத்துக்காட்டு களஞ்சியத்தில்](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite) காணலாம்.
+Vue.js-க்கான WebdriverIO component test suite-இன் முழுமையான உதாரணத்தை எங்கள் [example repository](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite)-இல் காணலாம்.
 
-## Vue3-இல் ஒத்திசைவற்ற கூறுகளை சோதித்தல்
+## Vue3-இல் Async Components-ஐச் சோதித்தல்
 
-நீங்கள் Vue v3 பயன்படுத்துகிறீர்கள் மற்றும் பின்வரும் [ஒத்திசைவற்ற கூறுகளை](https://vuejs.org/guide/built-ins/suspense.html#async-setup) சோதிக்கிறீர்கள் என்றால்:
+நீங்கள் Vue v3-ஐப் பயன்படுத்தி, பின்வருவது போன்ற [async components](https://vuejs.org/guide/built-ins/suspense.html#async-setup)-ஐச் சோதிக்கிறீர்கள் என்றால்:
 
 ```vue
 <script setup>
@@ -149,7 +150,7 @@ const posts = await res.json()
 </template>
 ```
 
-[`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) மற்றும் கூறுகளை காட்சிப்படுத்த ஒரு சிறிய suspense வழுவலை பயன்படுத்த பரிந்துரைக்கிறோம். துரதிர்ஷ்டவசமாக [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) இதற்கு ஆதரவு இல்லை. பின்வரும் உள்ளடக்கத்துடன் `helper.ts` கோப்பை உருவாக்கவும்:
+Component-ஐ render செய்ய [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) மற்றும் ஒரு சிறிய suspense wrapper-ஐப் பயன்படுத்த பரிந்துரைக்கிறோம். துரதிர்ஷ்டவசமாக [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) இதற்கு இன்னும் ஆதரவு வழங்கவில்லை. பின்வரும் உள்ளடக்கத்துடன் ஒரு `helper.ts` கோப்பை உருவாக்கவும்:
 
 ```ts
 import { mount, type VueWrapper as VueWrapperImport } from '@vue/test-utils'
@@ -190,7 +191,7 @@ export function renderAsyncComponent(vueComponent: ReturnType<typeof defineCompo
 }
 ```
 
-பின்னர் கூறுகளை பின்வருமாறு இறக்குமதி செய்து சோதிக்கவும்:
+பின்னர் component-ஐ பின்வருமாறு import செய்து சோதிக்கவும்:
 
 ```ts
 import { $, expect } from '@wdio/globals'
@@ -214,40 +215,40 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Nuxt இல் Vue கூறுகளை சோதித்தல்
+## Nuxt-இல் Vue Components-ஐச் சோதித்தல்
 
-நீங்கள் [Nuxt](https://nuxt.com/) வலை கட்டமைப்பைப் பயன்படுத்தினால், WebdriverIO தானாகவே [தானியங்கு-இறக்குமதி](https://nuxt.com/docs/guide/concepts/auto-imports) அம்சத்தை இயக்கி, உங்கள் Vue கூறுகள் மற்றும் Nuxt பக்கங்களை சோதிப்பதை எளிதாக்கும். எனினும், உங்கள் கட்டமைப்பில் வரையறுக்கப்பட்ட மற்றும் Nuxt பயன்பாட்டிற்கு சூழலை தேவைப்படும் எந்த [Nuxt தொகுதிகளுக்கும்](https://nuxt.com/modules) ஆதரவு இல்லை.
+நீங்கள் [Nuxt](https://nuxt.com/) என்ற web framework-ஐப் பயன்படுத்தினால், WebdriverIO தானாகவே [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) அம்சத்தை இயக்கி, உங்கள் Vue components மற்றும் Nuxt pages-ஐச் சோதிப்பதை எளிதாக்குகிறது. இருப்பினும், உங்கள் config-இல் நீங்கள் வரையறுக்கக்கூடிய மற்றும் Nuxt பயன்பாட்டின் context தேவைப்படும் எந்த [Nuxt modules](https://nuxt.com/modules)-உம் ஆதரிக்கப்பட முடியாது.
 
-__இதற்கான காரணங்கள்:__
-- உலாவி சூழலில் மட்டுமே Nuxt பயன்பாட்டை WebdriverIO தொடங்க முடியாது
-- கூறு சோதனைகள் Nuxt சூழலில் அதிகம் சார்ந்திருப்பது சிக்கலை உருவாக்குகிறது, இந்த சோதனைகளை e2e சோதனைகளாக இயக்க பரிந்துரைக்கிறோம்
+__அதற்கான காரணங்கள்:__
+- WebdriverIO ஒரு Nuxt பயன்பாட்டை உலாவிச் சூழலில் மட்டும் தொடங்க முடியாது
+- Component சோதனைகள் Nuxt சூழலை அதிகமாகச் சார்ந்திருப்பது சிக்கலை உருவாக்குகிறது, எனவே இந்தச் சோதனைகளை e2e சோதனைகளாக இயக்க பரிந்துரைக்கிறோம்
 
 :::info
 
-WebdriverIO, Nuxt பயன்பாடுகளில் e2e சோதனைகள் இயக்க ஒரு சேவையையும் வழங்குகிறது, தகவலுக்கு [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service) ஐப் பார்க்கவும்.
+Nuxt பயன்பாடுகளில் e2e சோதனைகளை இயக்குவதற்கான ஒரு service-ஐயும் WebdriverIO வழங்குகிறது, தகவலுக்கு [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service)-ஐப் பார்க்கவும்.
 
 :::
 
-### உள்ளமைந்த composables பொம்மைகள் உருவாக்குதல்
+### Built-in composables-ஐ mock செய்தல்
 
-உங்கள் கூறு உள்ளமைந்த Nuxt composable ஐப் பயன்படுத்தினால், எ.கா. [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO தானாகவே இந்த செயல்பாடுகளை பொம்மைகளாக்கி அவற்றின் நடத்தையை மாற்ற அல்லது அவற்றுக்கு எதிராக உறுதிப்படுத்த அனுமதிக்கும், எ.கா.:
+உங்கள் component ஒரு native Nuxt composable-ஐப் பயன்படுத்தினால், எ.கா. [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO தானாகவே இந்த functions-ஐ mock செய்து, அவற்றின் நடத்தையை மாற்றவோ அல்லது அவற்றுக்கு எதிராக assert செய்யவோ உங்களை அனுமதிக்கிறது, எ.கா.:
 
 ```ts
 import { mocked } from '@wdio/browser-runner'
 
-// e.g. your component uses calls `useNuxtData` the following way
+// எ.கா. உங்கள் component `useNuxtData`-ஐ பின்வரும் வழியில் அழைக்கிறது
 // `const { data: posts } = useNuxtData('posts')`
-// in your test you can assert against it
+// உங்கள் சோதனையில் அதற்கு எதிராக assert செய்யலாம்
 expect(useNuxtData).toBeCalledWith('posts')
-// and change their behavior
+// மற்றும் அவற்றின் நடத்தையை மாற்றலாம்
 mocked(useNuxtData).mockReturnValue({
     data: [...]
 })
 ```
 
-### மூன்றாம் தரப்பு composables கையாளுதல்
+### 3rd party composables-ஐக் கையாளுதல்
 
-உங்கள் Nuxt திட்டத்தை மேம்படுத்தக்கூடிய அனைத்து [மூன்றாம் தரப்பு தொகுதிகளையும்](https://nuxt.com/modules) தானாகவே பொம்மைகளாக்க முடியாது. அந்த நிலைகளில் நீங்கள் கைமுறையாக அவற்றை பொம்மைகளாக்க வேண்டும், எ.கா. உங்கள் பயன்பாடு [Supabase](https://nuxt.com/modules/supabase) தொகுதி செருகுநிரலைப் பயன்படுத்துகிறது:
+உங்கள் Nuxt திட்டத்தை மேம்படுத்தக்கூடிய அனைத்து [3rd party modules](https://nuxt.com/modules)-உம் தானாக mock செய்யப்பட முடியாது. அந்தச் சூழ்நிலைகளில் அவற்றை நீங்கள் கைமுறையாக mock செய்ய வேண்டும், எ.கா. உங்கள் பயன்பாடு [Supabase](https://nuxt.com/modules/supabase) module plugin-ஐப் பயன்படுத்துகிறது எனக் கொள்வோம்:
 
 ```js title=""
 export default defineNuxtConfig({
@@ -259,7 +260,7 @@ export default defineNuxtConfig({
 });
 ```
 
-மற்றும் உங்கள் composables இல் எங்காவது Supabase இன் ஒரு நிகழ்வை உருவாக்குகிறீர்கள், எ.கா.:
+மேலும் உங்கள் composables-இல் எங்காவது Supabase-இன் ஒரு instance-ஐ உருவாக்குகிறீர்கள், எ.கா.:
 
 ```ts
 const superbase = useSupabaseClient()
@@ -271,7 +272,7 @@ const superbase = useSupabaseClient()
 ReferenceError: useSupabaseClient is not defined
 ```
 
-இங்கே, `useSupabaseClient` செயல்பாட்டைப் பயன்படுத்தும் முழு தொகுதியையும் பொம்மைகளாக்க அல்லது இந்த செயல்பாட்டை பொம்மைகளாக்கும் ஒரு உலகளாவிய மாறியை உருவாக்க பரிந்துரைக்கிறோம், எ.கா.:
+இங்கே, `useSupabaseClient` function-ஐப் பயன்படுத்தும் முழு module-ஐயும் mock செய்ய அல்லது இந்த function-ஐ mock செய்யும் ஒரு global variable-ஐ உருவாக்க பரிந்துரைக்கிறோம், எ.கா.:
 
 ```ts
 import { fn } from '@wdio/browser-runner'

@@ -4,7 +4,7 @@ title: Preact
 description: "Ρυθμίστε τον browser runner του WebdriverIO για ένα έργο Preact με το preset preact και γράψτε δοκιμές components με το Testing Library."
 ---
 
-Το [Preact](https://preactjs.com/) είναι μια γρήγορη εναλλακτική λύση του React, μεγέθους 3kB, με το ίδιο σύγχρονο API. Μπορείτε να δοκιμάσετε components του Preact απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
+Το [Preact](https://preactjs.com/) είναι μια γρήγορη εναλλακτική λύση 3kB στο React με το ίδιο σύγχρονο API. Μπορείτε να δοκιμάσετε τα components του Preact απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
 ## Ρύθμιση
 
@@ -23,11 +23,11 @@ export const config = {
 
 :::info
 
-Αν χρησιμοποιείτε ήδη το [Vite](https://vitejs.dev/) ως development server, μπορείτε επίσης απλώς να επαναχρησιμοποιήσετε τη διαμόρφωσή σας από το `vite.config.ts` μέσα στη διαμόρφωση του WebdriverIO. Για περισσότερες πληροφορίες, δείτε το `viteConfig` στις [επιλογές του runner](/docs/runner#runner-options).
+Εάν χρησιμοποιείτε ήδη το [Vite](https://vitejs.dev/) ως development server, μπορείτε επίσης απλώς να επαναχρησιμοποιήσετε τη διαμόρφωσή σας από το `vite.config.ts` μέσα στη διαμόρφωση του WebdriverIO. Για περισσότερες πληροφορίες, δείτε το `viteConfig` στις [επιλογές του runner](/docs/runner#runner-options).
 
 :::
 
-Το preset του Preact απαιτεί να είναι εγκατεστημένο το `@preact/preset-vite`. Επίσης, συνιστούμε τη χρήση του [Testing Library](https://testing-library.com/) για την απόδοση (rendering) του component στη σελίδα δοκιμής. Επομένως, θα χρειαστεί να εγκαταστήσετε τις ακόλουθες επιπλέον εξαρτήσεις:
+Το preset του Preact απαιτεί την εγκατάσταση του `@preact/preset-vite`. Επίσης, συνιστούμε τη χρήση του [Testing Library](https://testing-library.com/) για την απόδοση (rendering) του component στη σελίδα δοκιμής. Επομένως, θα χρειαστεί να εγκαταστήσετε τις ακόλουθες πρόσθετες εξαρτήσεις:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/preact @preact/preset-vite
@@ -65,7 +65,7 @@ export function Counter({ initialCount }: Props) {
 
 ```
 
-Στη δοκιμή σας, χρησιμοποιήστε τη μέθοδο `render` από το `@testing-library/preact` για να προσαρτήσετε το component στη σελίδα δοκιμής. Για την αλληλεπίδραση με το component, συνιστούμε τη χρήση εντολών του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρήστη, π.χ.:
+Στη δοκιμή σας, χρησιμοποιήστε τη μέθοδο `render` από το `@testing-library/preact` για να προσαρτήσετε το component στη σελίδα δοκιμής. Για την αλληλεπίδραση με το component, συνιστούμε τη χρήση εντολών του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρηστών, π.χ.:
 
 ```ts title="app.test.tsx"
 import { expect } from 'expect'

@@ -1,14 +1,14 @@
 ---
 id: stencil
 title: Stencil
-description: "Stencilコンポーネント向けにWebdriverIOのブラウザランナーをセットアップし、renderヘルパーでレンダリングして、要素の更新を待機します。"
+description: "Stencil コンポーネント向けに WebdriverIO のブラウザランナーをセットアップし、render ヘルパーでレンダリングして、要素の更新を待機する方法を説明します。"
 ---
 
-[Stencil](https://stenciljs.com/)は、再利用可能でスケーラブルなコンポーネントライブラリを構築するためのライブラリです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用して、Stencilコンポーネントを実際のブラウザで直接テストできます。
+[Stencil](https://stenciljs.com/) は、再利用可能でスケーラブルなコンポーネントライブラリを構築するためのライブラリです。WebdriverIO とその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Stencil コンポーネントを実際のブラウザで直接テストできます。
 
 ## セットアップ
 
-StencilプロジェクトでWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`stencil`を選択してください。例：
+Stencil プロジェクト内で WebdriverIO をセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして `stencil` を選択してください。例:
 
 ```js
 // wdio.conf.js
@@ -23,11 +23,11 @@ export const config = {
 
 :::info
 
-ReactやVueなどのフレームワークと一緒にStencilを使用している場合は、それらのフレームワーク用のプリセットを維持してください。
+React や Vue などのフレームワークと組み合わせて Stencil を使用している場合は、それらのフレームワーク用のプリセットをそのまま使用してください。
 
 :::
 
-その後、次のコマンドを実行してテストを開始できます：
+その後、次のコマンドを実行してテストを開始できます:
 
 ```sh
 npx wdio run ./wdio.conf.ts
@@ -35,7 +35,7 @@ npx wdio run ./wdio.conf.ts
 
 ## テストの作成
 
-次のようなStencilコンポーネントがあるとします：
+次のような Stencil コンポーネントがあるとします:
 
 ```tsx title="./components/Component.tsx"
 import { Component, Prop, h } from '@stencil/core'
@@ -66,7 +66,7 @@ export class MyName {
 
 ### `render`
 
-テストでは、`@wdio/browser-runner/stencil`の`render`メソッドを使用して、コンポーネントをテストページにアタッチします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をするWebdriverIOコマンドの使用をお勧めします。例：
+テストでは、`@wdio/browser-runner/stencil` の `render` メソッドを使用して、コンポーネントをテストページにアタッチします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をする WebdriverIO のコマンドを使用することをお勧めします。例:
 
 ```tsx title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -87,101 +87,101 @@ describe('Stencil Component Testing', () => {
 })
 ```
 
-#### レンダリングオプション
+#### レンダーオプション
 
-`render`メソッドは次のオプションを提供します：
+`render` メソッドには次のオプションがあります:
 
 ##### `components`
 
-テストするコンポーネントの配列です。コンポーネントクラスをスペックファイルにインポートし、その参照を`component`配列に追加することで、テスト全体で使用できるようになります。
+テスト対象のコンポーネントの配列です。コンポーネントクラスをスペックファイルにインポートし、その参照を `component` 配列に追加することで、テスト全体で使用できるようになります。
 
-__型：__ `CustomElementConstructor[]`<br />
-__デフォルト：__ `[]`
+__型:__ `CustomElementConstructor[]`<br />
+__デフォルト:__ `[]`
 
 ##### `flushQueue`
 
-`false`の場合、初期テストセットアップ時にレンダーキューをフラッシュしません。
+`false` の場合、初期テストセットアップ時にレンダーキューをフラッシュしません。
 
-__型：__ `boolean`<br />
-__デフォルト：__ `true`
+__型:__ `boolean`<br />
+__デフォルト:__ `true`
 
 ##### `template`
 
-テストの生成に使用される初期JSXです。HTML属性ではなくプロパティを使用してコンポーネントを初期化したい場合は、`template`を使用してください。指定されたテンプレート（JSX）を`document.body`にレンダリングします。
+テストの生成に使用される初期 JSX です。HTML 属性ではなくプロパティを使用してコンポーネントを初期化したい場合は `template` を使用します。指定したテンプレート (JSX) を `document.body` にレンダリングします。
 
-__型：__ `JSX.Template`
+__型:__ `JSX.Template`
 
 ##### `html`
 
-テストの生成に使用される初期HTMLです。連携して動作する複数のコンポーネントを構成したり、HTML属性を割り当てたりする場合に便利です。
+テストの生成に使用される初期 HTML です。連携して動作するコンポーネントの集合を構築したり、HTML 属性を割り当てたりする場合に便利です。
 
-__型：__ `string`
+__型:__ `string`
 
 ##### `language`
 
-`<html>`にモックの`lang`属性を設定します。
+`<html>` にモックの `lang` 属性を設定します。
 
-__型：__ `string`
+__型:__ `string`
 
 ##### `autoApplyChanges`
 
-デフォルトでは、コンポーネントのプロパティや属性に変更を加えた場合、更新をテストするには`env.waitForChanges()`を呼び出す必要があります。オプションとして、`autoApplyChanges`を使用するとバックグラウンドで継続的にキューをフラッシュします。
+デフォルトでは、コンポーネントのプロパティや属性を変更した場合、更新をテストするには `env.waitForChanges()` を呼び出す必要があります。オプションとして、`autoApplyChanges` を使用するとバックグラウンドで継続的にキューをフラッシュします。
 
-__型：__ `boolean`<br />
-__デフォルト：__ `false`
+__型:__ `boolean`<br />
+__デフォルト:__ `false`
 
 ##### `attachStyles`
 
-デフォルトでは、スタイルはDOMにアタッチされず、シリアライズされたHTMLにも反映されません。このオプションを`true`に設定すると、コンポーネントのスタイルがシリアライズ可能な出力に含まれます。
+デフォルトでは、スタイルは DOM にアタッチされず、シリアライズされた HTML にも反映されません。このオプションを `true` に設定すると、コンポーネントのスタイルがシリアライズ可能な出力に含まれるようになります。
 
-__型：__ `boolean`<br />
-__デフォルト：__ `false`
+__型:__ `boolean`<br />
+__デフォルト:__ `false`
 
-#### レンダリング環境
+#### レンダー環境
 
-`render`メソッドは、コンポーネントの環境を管理するための便利なヘルパーを提供する環境オブジェクトを返します。
+`render` メソッドは、コンポーネントの環境を管理するためのユーティリティヘルパーを提供する環境オブジェクトを返します。
 
 ##### `flushAll`
 
-プロパティや属性の更新など、コンポーネントに変更が加えられた後、テストページは自動的に変更を適用しません。更新を待機して適用するには、`await flushAll()`を呼び出してください。
+プロパティや属性の更新など、コンポーネントに変更を加えた後、テストページはその変更を自動的には適用しません。更新を待機して適用するには、`await flushAll()` を呼び出してください。
 
-__型：__ `() => void`
+__型:__ `() => void`
 
 ##### `unmount`
 
-コンテナ要素をDOMから削除します。
+コンテナ要素を DOM から削除します。
 
-__型：__ `() => void`
+__型:__ `() => void`
 
 ##### `styles`
 
 コンポーネントによって定義されたすべてのスタイルです。
 
-__型：__ `Record<string, string>`
+__型:__ `Record<string, string>`
 
 ##### `container`
 
 テンプレートがレンダリングされるコンテナ要素です。
 
-__型：__ `HTMLElement`
+__型:__ `HTMLElement`
 
 ##### `$container`
 
-WebdriverIO要素としてのコンテナ要素です。
+WebdriverIO 要素としてのコンテナ要素です。
 
-__型：__ `WebdriverIO.Element`
+__型:__ `WebdriverIO.Element`
 
 ##### `root`
 
 テンプレートのルートコンポーネントです。
 
-__型：__ `HTMLElement`
+__型:__ `HTMLElement`
 
 ##### `$root`
 
-WebdriverIO要素としてのルートコンポーネントです。
+WebdriverIO 要素としてのルートコンポーネントです。
 
-__型：__ `WebdriverIO.Element`
+__型:__ `WebdriverIO.Element`
 
 ### `waitForChanges`
 
@@ -203,9 +203,9 @@ expect(page.root.querySelector('div')).toBeDefined()
 
 ## 要素の更新
 
-Stencilコンポーネントでプロパティやステートを定義している場合、それらの変更をいつコンポーネントに適用して再レンダリングするかを管理する必要があります。
+Stencil コンポーネントでプロパティやステートを定義している場合、それらの変更をいつコンポーネントに適用して再レンダリングするかを管理する必要があります。
 
 
 ## 例
 
-Stencil向けのWebdriverIOコンポーネントテストスイートの完全な例は、[サンプルリポジトリ](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter)で確認できます。
+Stencil 向けの WebdriverIO コンポーネントテストスイートの完全な例は、[サンプルリポジトリ](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter)で確認できます。

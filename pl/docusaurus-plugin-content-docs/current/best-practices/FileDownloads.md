@@ -1,20 +1,20 @@
 ---
 id: file-download
 title: Pobieranie plików
-description: "Skonfiguruj katalogi pobierania dla Chrome, Firefox i Edge, poczekaj na zakończenie pobierania i zweryfikuj pobrane pliki w różnych przeglądarkach."
+description: "Skonfiguruj katalogi pobierania dla Chrome, Firefox i Edge, czekaj na zakończenie pobierania i weryfikuj pobrane pliki w różnych przeglądarkach."
 ---
 
-Podczas automatyzacji pobierania plików w testach webowych kluczowe jest spójne obsługiwanie ich w różnych przeglądarkach, aby zapewnić niezawodne wykonywanie testów.
+Podczas automatyzacji pobierania plików w testach aplikacji internetowych niezbędne jest spójne obsługiwanie ich w różnych przeglądarkach, aby zapewnić niezawodne wykonywanie testów.
 
 Poniżej przedstawiamy najlepsze praktyki dotyczące pobierania plików oraz pokazujemy, jak skonfigurować katalogi pobierania dla przeglądarek **Google Chrome**, **Mozilla Firefox** i **Microsoft Edge**.
 
 ## Ścieżki pobierania
 
-**Zakodowanie na stałe** ścieżek pobierania w skryptach testowych może prowadzić do problemów z utrzymaniem i przenośnością. Używaj **ścieżek względnych** dla katalogów pobierania, aby zapewnić przenośność i kompatybilność w różnych środowiskach.
+**Zakodowanie na sztywno** ścieżek pobierania w skryptach testowych może prowadzić do problemów z utrzymaniem i przenośnością. Używaj **ścieżek względnych** dla katalogów pobierania, aby zapewnić przenośność i kompatybilność w różnych środowiskach.
 
 ```javascript
 // 👎
-// Ścieżka pobierania zakodowana na stałe
+// Zakodowana na sztywno ścieżka pobierania
 const downloadPath = '/path/to/downloads';
 
 // 👍
@@ -24,7 +24,7 @@ const downloadPath = path.join(__dirname, 'downloads');
 
 ## Strategie oczekiwania
 
-Brak odpowiednich strategii oczekiwania może prowadzić do wyścigów (race conditions) lub niestabilnych testów, szczególnie w przypadku oczekiwania na zakończenie pobierania. Stosuj **jawne** strategie oczekiwania na zakończenie pobierania plików, zapewniając synchronizację między krokami testu.
+Brak odpowiednich strategii oczekiwania może prowadzić do wyścigów (race conditions) lub niestabilnych testów, szczególnie w przypadku zakończenia pobierania. Stosuj **jawne** strategie oczekiwania, aby czekać na zakończenie pobierania plików, zapewniając synchronizację między krokami testu.
 
 ```javascript
 // 👎
@@ -38,7 +38,7 @@ await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 
 ## Konfigurowanie katalogów pobierania
 
-Aby nadpisać zachowanie pobierania plików w przeglądarkach **Google Chrome**, **Mozilla Firefox** i **Microsoft Edge**, podaj katalog pobierania w capabilities WebDriverIO:
+Aby nadpisać domyślne zachowanie pobierania plików w przeglądarkach **Google Chrome**, **Mozilla Firefox** i **Microsoft Edge**, podaj katalog pobierania w capabilities WebDriverIO:
 
 <Tabs
 defaultValue="chrome"
@@ -85,7 +85,7 @@ Przykładową implementację znajdziesz w [WebdriverIO Test Download Behavior Re
 
 ## Konfigurowanie pobierania w przeglądarkach Chromium
 
-Aby zmienić ścieżkę pobierania w przeglądarkach __opartych na Chromium__ (takich jak Chrome, Edge, Brave itp.), użyj metody `getPuppeteer` z WebDriverIO, która zapewnia dostęp do Chrome DevTools.
+Ścieżkę pobierania w przeglądarkach __opartych na Chromium__ (takich jak Chrome, Edge, Brave itp.) można zmienić za pomocą metody `getPuppeteer` z WebDriverIO, która zapewnia dostęp do Chrome DevTools.
 
 ```javascript
 const page = await browser.getPuppeteer();
@@ -97,7 +97,7 @@ await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downlo
 
 ## Obsługa pobierania wielu plików
 
-W scenariuszach obejmujących pobieranie wielu plików kluczowe jest wdrożenie strategii pozwalających skutecznie zarządzać każdym pobraniem i je weryfikować. Rozważ następujące podejścia:
+W scenariuszach obejmujących pobieranie wielu plików niezbędne jest wdrożenie strategii pozwalających skutecznie zarządzać każdym pobraniem i je weryfikować. Rozważ następujące podejścia:
 
 __Sekwencyjna obsługa pobierania:__ Pobieraj pliki jeden po drugim i weryfikuj każde pobranie przed rozpoczęciem kolejnego, aby zapewnić uporządkowane wykonanie i dokładną weryfikację.
 
@@ -105,7 +105,7 @@ __Równoległa obsługa pobierania:__ Wykorzystaj techniki programowania asynchr
 
 ## Kwestie kompatybilności między przeglądarkami
 
-Chociaż WebDriverIO zapewnia ujednolicony interfejs do automatyzacji przeglądarek, ważne jest uwzględnienie różnic w zachowaniu i możliwościach przeglądarek. Rozważ przetestowanie funkcjonalności pobierania plików w różnych przeglądarkach, aby zapewnić kompatybilność i spójność.
+Chociaż WebDriverIO zapewnia ujednolicony interfejs do automatyzacji przeglądarek, należy uwzględnić różnice w zachowaniu i możliwościach poszczególnych przeglądarek. Rozważ przetestowanie funkcjonalności pobierania plików w różnych przeglądarkach, aby zapewnić kompatybilność i spójność.
 
 __Konfiguracje specyficzne dla przeglądarek:__ Dostosuj ustawienia ścieżki pobierania i strategie oczekiwania do różnic w zachowaniu i preferencjach przeglądarek Chrome, Firefox, Edge oraz innych obsługiwanych przeglądarek.
 

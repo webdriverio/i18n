@@ -4,7 +4,7 @@ title: Testrunner
 description: "Zainstaluj testrunner WDIO z pakietu @wdio/cli i używaj jego poleceń config, run, install, repl oraz session, aby konfigurować i uruchamiać zestawy testów."
 ---
 
-Testrunner WebdriverIO uruchamia Twój zestaw testów na podstawie pliku konfiguracyjnego. Uruchamia jeden worker na każdą capability, podłącza Twój framework, usługi i reportery, a następnie uruchamia specyfikacje równolegle. Używaj go w każdym projekcie testowym; z [trybu standalone](/docs/setuptypes) korzystaj tylko wtedy, gdy osadzasz WebdriverIO we własnych narzędziach.
+Testrunner WebdriverIO uruchamia Twój zestaw testów na podstawie pliku konfiguracyjnego. Uruchamia jeden proces roboczy (worker) na każdą capability, łączy Twój framework, usługi i reportery oraz uruchamia specyfikacje równolegle. Używaj go w każdym projekcie testowym; z [trybu standalone](/docs/setuptypes) korzystaj tylko wtedy, gdy osadzasz WebdriverIO we własnych narzędziach.
 
 Testrunner jest dostarczany w pakiecie `@wdio/cli`:
 
@@ -12,21 +12,21 @@ Testrunner jest dostarczany w pakiecie `@wdio/cli`:
 npm install --save-dev @wdio/cli
 ```
 
-`npx wdio` uruchamia to samo CLI, gdy `@wdio/cli` nie jest jeszcze zainstalowany. npm instaluje pakiet [`wdio`](https://www.npmjs.com/package/wdio) bez zakresu (unscoped), a ten pakiet uruchamia `@wdio/cli`.
+`npx wdio` uruchamia to samo CLI, gdy `@wdio/cli` nie jest jeszcze zainstalowany. npm instaluje pakiet bez zakresu [`wdio`](https://www.npmjs.com/package/wdio), a ten pakiet uruchamia `@wdio/cli`.
 
-Aby skonfigurować nowy projekt, uruchom kreator konfiguracji. Zada on kilka pytań, zainstaluje pakiety i zapisze plik `wdio.conf.ts`:
+Aby skonfigurować nowy projekt, uruchom kreator konfiguracji. Zadaje on kilka pytań, instaluje pakiety i zapisuje plik `wdio.conf.ts`:
 
 ```sh
 npx wdio config
 ```
 
-Następnie uruchom testy:
+Następnie uruchom swoje testy:
 
 ```sh
 npx wdio run wdio.conf.ts
 ```
 
-`run` jest poleceniem domyślnym, więc `npx wdio wdio.conf.ts` robi to samo. W swoich specyfikacjach importuj sesję z `@wdio/globals`:
+`run` jest domyślnym poleceniem, więc `npx wdio wdio.conf.ts` działa tak samo. W swoich specyfikacjach importuj sesję z `@wdio/globals`:
 
 ```ts title="test/specs/example.e2e.ts"
 import { browser, $, expect } from '@wdio/globals'
@@ -74,7 +74,7 @@ Polecenie `config` uruchamia kreator konfiguracji i tworzy plik `wdio.conf.ts` (
 npx wdio config
 ```
 
-Przekaż `--yes`, aby użyć wartości domyślnych (Mocha, Chrome i obiekty stron) bez dodatkowych pytań. Każde pytanie kreatora ma również odpowiadającą mu flagę, więc możesz odpowiedzieć na niektóre lub wszystkie z nich w wierszu poleceń:
+Przekaż `--yes`, aby użyć wartości domyślnych (Mocha, Chrome i page objects) bez zadawania pytań. Każde pytanie kreatora ma również odpowiadającą mu flagę, więc możesz odpowiedzieć na niektóre lub wszystkie z nich w wierszu poleceń:
 
 ```sh
 npx wdio config --yes --framework cucumber --no-typescript --reporters spec,junit
@@ -90,15 +90,15 @@ Opcje:
     --help     Show help, including a flag for every wizard question   [boolean]
 ```
 
-Kreator instaluje pakiety za pomocą menedżera pakietów, który go uruchomił: `pnpm wdio config` używa pnpm, `yarn wdio config` używa Yarn, a `npx` używa npm.
+Kreator instaluje pakiety za pomocą menedżera pakietów, który go uruchamia: `pnpm wdio config` używa pnpm, `yarn wdio config` używa Yarn, a `npx` używa npm.
 
-`npx wdio config --help` wyświetla listę flag kreatora oraz akceptowanych przez nie wartości. Flaga dla pytania, którego kreator nie zadaje w przypadku Twojej konfiguracji, powoduje błąd — podobnie jak wartość, której kreator nie oferuje. Przykłady znajdziesz w sekcji [Odpowiadanie kreatorowi za pomocą flag](/docs/gettingstarted#answer-the-wizard-with-flags).
+`npx wdio config --help` wyświetla listę flag kreatora i akceptowanych przez nie wartości. Flaga dla pytania, którego kreator nie zadaje w Twojej konfiguracji, powoduje błąd, podobnie jak wartość, której kreator nie oferuje. Przykłady znajdziesz w sekcji [Odpowiadanie na pytania kreatora za pomocą flag](/docs/gettingstarted#answer-the-wizard-with-flags).
 
 ### `wdio run`
 
-> Jest to domyślne polecenie do uruchamiania Twojej konfiguracji.
+> To jest domyślne polecenie do uruchamiania Twojej konfiguracji.
 
-Polecenie `run` wczytuje plik konfiguracyjny i uruchamia testy. Opcje wiersza poleceń nadpisują odpowiadające im opcje w pliku konfiguracyjnym.
+Polecenie `run` wczytuje Twój plik konfiguracyjny i uruchamia testy. Opcje wiersza poleceń nadpisują odpowiadające im opcje w pliku konfiguracyjnym.
 
 ```sh
 npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
@@ -118,6 +118,8 @@ Opcje:
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -153,7 +155,7 @@ Opcje:
 Przykłady:
 
 ```sh
-# uruchom jeden zestaw (suite)
+# uruchom jeden zestaw testów
 npx wdio run wdio.conf.ts --suite login
 
 # uruchom pierwszy z czterech shardów, np. w macierzy CI
@@ -169,10 +171,10 @@ npx wdio run wdio.conf.ts --mochaOpts.timeout 60000
 # uruchom scenariusz Cucumber według numeru linii
 npx wdio run wdio.conf.ts --spec ./features/login.feature:5
 
-# użyj niestandardowego tsconfig.json
+# użyj niestandardowego pliku tsconfig.json
 npx wdio run wdio.conf.ts --tsConfigPath=./configs/bdd-tsconfig.json
 
-# wstrzymaj nieudane testy i browser.debug(), aby agent kodujący mógł je zbadać
+# wstrzymaj nieudane testy i browser.debug(), aby agent programistyczny mógł je zbadać
 npx wdio run wdio.conf.ts --debug=agent
 ```
 
@@ -180,23 +182,23 @@ npx wdio run wdio.conf.ts --debug=agent
 
 ### `wdio install`
 
-Polecenie `install` dodaje reporter, usługę, framework, wtyczkę lub runner do istniejącego projektu. Instaluje pakiet, dodaje go do Twojego `package.json` i aktualizuje plik konfiguracyjny.
+Polecenie `install` dodaje reporter, usługę, framework, plugin lub runner do istniejącego projektu. Instaluje pakiet, dodaje go do Twojego `package.json` i aktualizuje plik konfiguracyjny.
 
 ```sh
-npx wdio install service sauce        # installs @wdio/sauce-service
-npx wdio install reporter dot         # installs @wdio/dot-reporter
-npx wdio install framework mocha      # installs @wdio/mocha-framework
+npx wdio install service sauce        # instaluje @wdio/sauce-service
+npx wdio install reporter dot         # instaluje @wdio/dot-reporter
+npx wdio install framework mocha      # instaluje @wdio/mocha-framework
 ```
 
-Pakiety są instalowane za pomocą menedżera pakietów, który uruchomił polecenie, więc `pnpm wdio install reporter dot` instaluje przy użyciu pnpm, a `yarn wdio install reporter dot` przy użyciu Yarn. `npx` i bezpośrednie wywołania używają npm.
+Pakiety są instalowane za pomocą menedżera pakietów, który uruchamia polecenie, więc `pnpm wdio install reporter dot` instaluje za pomocą pnpm, a `yarn wdio install reporter dot` za pomocą Yarn. `npx` i bezpośrednie wywołania używają npm.
 
-Jeśli Twój plik konfiguracyjny to nie `wdio.conf.(js|ts|cjs|mjs)` w bieżącym folderze, podaj jego lokalizację:
+Jeśli Twój plik konfiguracyjny nie jest plikiem `wdio.conf.(js|ts|cjs|mjs)` w bieżącym folderze, przekaż jego lokalizację:
 
 ```sh
 npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 ```
 
-`npx wdio install --help` wyświetla wszystkie obsługiwane pakiety wraz z ich nazwami w npm.
+`npx wdio install --help` wyświetla każdy obsługiwany pakiet wraz z jego nazwą w npm.
 
 #### Lista obsługiwanych usług
 
@@ -214,7 +216,7 @@ qmate-service, robonut, qunit, roku, obsidian, null-driver
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
-cucumberjs-json, mochawesome, timeline, html-nice, slack, teamcity, delta,
+cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
@@ -224,7 +226,7 @@ testrail, light, jsonhtml
 mocha, jasmine, cucumber
 ```
 
-#### Lista obsługiwanych wtyczek i runnerów
+#### Lista obsługiwanych pluginów i runnerów
 
 ```
 plugin: wait-for, harness, testing-library
@@ -235,7 +237,7 @@ runner: local, browser
 
 Polecenie `repl` uruchamia sesję WebDriver i otwiera interaktywny wiersz poleceń, w którym możesz wykonywać polecenia WebdriverIO. Używaj go do wypróbowywania selektorów i poleceń bez pisania specyfikacji. Więcej informacji znajdziesz w sekcji [Interfejs REPL](/docs/repl).
 
-Uruchom lokalnego Chrome'a:
+Uruchom lokalną przeglądarkę Chrome:
 
 ```sh
 npx wdio repl chrome
@@ -247,13 +249,13 @@ Uruchom w chmurze Sauce Labs:
 npx wdio repl chrome --user $SAUCE_USERNAME --key $SAUCE_ACCESS_KEY
 ```
 
-Użyj capability z pliku konfiguracyjnego, podając jej indeks lub nazwę multi-remote:
+Użyj capability z pliku konfiguracyjnego, według indeksu lub nazwy multi-remote:
 
 ```sh
 npx wdio repl ./wdio.conf.ts 0 -p 9515
 ```
 
-Podłącz się do działającej [`wdio session`](/docs/session) zamiast uruchamiać nową przeglądarkę:
+Podłącz się do działającej sesji [`wdio session`](/docs/session) zamiast uruchamiać nową przeglądarkę:
 
 ```sh
 npx wdio repl --session default
@@ -271,13 +273,13 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-Polecenie `session` steruje przeglądarką, aplikacją mobilną lub aplikacją desktopową z poziomu powłoki — jedno polecenie na wywołanie. Zostało stworzone z myślą o agentach kodujących: otwierają one sesję, wykonują snapshoty, klikają i wpisują tekst, a następnie eksportują swoje działania jako test. Zobacz [wdio session](/docs/session), aby poznać przepływ pracy, oraz [polecenia wdio session](/docs/session-commands), aby poznać wszystkie akcje.
+Polecenie `session` steruje przeglądarką, aplikacją mobilną lub aplikacją desktopową z poziomu powłoki, jedno polecenie na wywołanie. Zostało stworzone z myślą o agentach programistycznych: otwierają one sesję, wykonują snapshoty, klikają i wpisują tekst, a następnie eksportują swoje działania jako test. Zobacz [wdio session](/docs/session), aby poznać przebieg pracy, oraz [polecenia wdio session](/docs/session-commands), aby poznać wszystkie akcje.
 
 ```sh
 npx wdio session --help
 ```
 
-## Kolejne kroki
+## Następne kroki
 
 - [Plik konfiguracyjny](/docs/configurationfile): wszystkie opcje `wdio.conf.ts`
 - [Pierwsze kroki](/docs/gettingstarted): skonfiguruj projekt za pomocą kreatora

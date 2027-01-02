@@ -1,6 +1,7 @@
 ---
 id: modules
 title: Moduły
+description: Przegląd modułów publikowanych przez WebdriverIO, które pozwalają zbudować własny framework automatyzacji, w tym pakietów webdriver, devtools, webdriverio, @wdio/cli oraz @wdio/browser-runner.
 ---
 
 WebdriverIO publikuje różne moduły w NPM i innych rejestrach, których możesz użyć do zbudowania własnego frameworka automatyzacji. Więcej dokumentacji na temat typów konfiguracji WebdriverIO znajdziesz [tutaj](/docs/setuptypes).
@@ -11,7 +12,7 @@ Pakiety protokołów ([`webdriver`](https://www.npmjs.com/package/webdriver) i [
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-Rozpoczyna nową sesję z określonymi możliwościami (capabilities). Na podstawie odpowiedzi sesji zostaną udostępnione komendy z różnych protokołów.
+Rozpoczyna nową sesję z określonymi możliwościami (capabilities). Na podstawie odpowiedzi sesji udostępniane są komendy z różnych protokołów.
 
 ##### Parametry
 
@@ -71,11 +72,11 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-Podobnie jak w przypadku pakietów protokołów (`webdriver` i `devtools`), do zarządzania sesjami możesz również używać API pakietu WebdriverIO. API można zaimportować za pomocą `import { remote, attach, multiRemote } from 'webdriverio` i zawierają one następującą funkcjonalność:
+Podobnie jak w przypadku pakietów protokołów (`webdriver` i `devtools`), możesz również używać API pakietu WebdriverIO do zarządzania sesjami. API można zaimportować za pomocą `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` i zawiera ono następującą funkcjonalność:
 
 #### `remote(options, modifier)`
 
-Rozpoczyna sesję WebdriverIO. Instancja zawiera wszystkie komendy pakietu protokołu, ale z dodatkowymi funkcjami wyższego rzędu, zobacz [dokumentację API](/docs/api).
+Rozpoczyna sesję WebdriverIO. Instancja zawiera wszystkie komendy z pakietu protokołu, ale z dodatkowymi funkcjami wyższego rzędu, zobacz [dokumentację API](/docs/api).
 
 ##### Parametry
 
@@ -119,11 +120,11 @@ const newBrowser = await attach(browser)
 
 #### `multiRemote(multiRemoteOptions)`
 
-Inicjuje instancję multi-remote, która pozwala kontrolować wiele sesji w ramach jednej instancji. Sprawdź nasze [przykłady multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote), aby zobaczyć konkretne przypadki użycia.
+Inicjuje instancję multi-remote, która pozwala kontrolować wiele sesji w ramach jednej instancji. Sprawdź nasze [przykłady multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote), aby poznać konkretne przypadki użycia.
 
 ##### Parametry
 
-- `multiRemoteOptions`: obiekt z kluczami reprezentującymi nazwy przeglądarek i ich [Opcje WebdriverIO](/docs/configuration#webdriverio).
+- `multiRemoteOptions`: obiekt z kluczami reprezentującymi nazwy przeglądarek i ich [Opcjami WebdriverIO](/docs/configuration#webdriverio).
 
 ##### Zwraca
 
@@ -149,9 +150,39 @@ console.log(await matrix.getTitle())
 // zwraca ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Dołącza instancję multi-remote do już działających sesji, np. w celu ponownego wykorzystania sesji z wcześniejszego wywołania `multiRemote`. Jeśli dołączenie jednej z instancji się nie powiedzie, funkcja zostaje odrzucona z tym błędem, a sesje pozostają otwarte: należą one do wywołującego. Instancje, które zostały dołączone, zamykają swoje połączenie WebDriver Bidi.
+
+##### Parametry
+
+- `attachOptions`: obiekt z kluczami reprezentującymi nazwy przeglądarek i opcjami [`attach`](#attachattachoptions) ich sesji (co najmniej `sessionId`)
+- `automationProtocol` (opcjonalnie): protokół automatyzacji instancji multi-remote, tak jak w przypadku `multiRemote`
+
+##### Zwraca
+
+- Obiekt [Browser](/docs/api/browser) z dołączonymi instancjami, w kolejności zgodnej z `attachOptions`
+
+##### Przykład
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-Obiekt zawierający stałe znaków specjalnych do użycia z komendą [`browser.keys`](/docs/api/browser/keys). Stałe te reprezentują klawisze specjalne, które można wysłać do przeglądarki, takie jak `Enter`, `Tab`, `Escape`, klawisze strzałek, klawisze funkcyjne i inne.
+Obiekt zawierający stałe znaków specjalnych do użycia z komendą [`browser.keys`](/docs/api/browser/keys). Te stałe reprezentują klawisze specjalne, które można wysłać do przeglądarki, takie jak `Enter`, `Tab`, `Escape`, klawisze strzałek, klawisze funkcyjne i inne.
 
 ##### Przykład
 
@@ -170,13 +201,13 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 ##### Dostępne klawisze
 
-Następujące klawisze specjalne są dostępne za pośrednictwem obiektu `Key`:
+Następujące klawisze specjalne są dostępne poprzez obiekt `Key`:
 
 **Klawisze modyfikujące:**
 
 | Stała | Opis |
 |----------|-------------|
-| `Key.Ctrl` | Wieloplatformowy klawisz control (Command na Macu, Control na Windows/Linux) |
+| `Key.Ctrl` | Wieloplatformowy klawisz control (Command na Mac, Control na Windows/Linux) |
 | `Key.Control` | Klawisz Control |
 | `Key.Shift` | Klawisz Shift |
 | `Key.Alt` | Klawisz Alt |
@@ -224,7 +255,7 @@ Następujące klawisze specjalne są dostępne za pośrednictwem obiektu `Key`:
 | `Key.Add` | Dodawanie na klawiaturze numerycznej |
 | `Key.Separator` | Separator na klawiaturze numerycznej |
 | `Key.Subtract` | Odejmowanie na klawiaturze numerycznej |
-| `Key.Decimal` | Przecinek dziesiętny na klawiaturze numerycznej |
+| `Key.Decimal` | Separator dziesiętny na klawiaturze numerycznej |
 | `Key.Divide` | Dzielenie na klawiaturze numerycznej |
 
 **Klawisze funkcyjne:**
@@ -241,7 +272,7 @@ Następujące klawisze specjalne są dostępne za pośrednictwem obiektu `Key`:
 
 :::info Wieloplatformowe klawisze modyfikujące
 
-Stała `Key.Ctrl` zapewnia wygodny sposób używania modyfikatora "control" w różnych systemach operacyjnych. Na macOS jest mapowana na klawisz `Command`, natomiast na Windows i Linux na klawisz `Control`. Jest to przydatne podczas pisania testów, które muszą działać na wielu platformach, np. dla operacji zaznaczania wszystkiego (`Ctrl+A`), kopiowania (`Ctrl+C`) lub wklejania (`Ctrl+V`).
+Stała `Key.Ctrl` zapewnia wygodny sposób korzystania z modyfikatora „control” w różnych systemach operacyjnych. W systemie macOS jest mapowana na klawisz `Command`, natomiast w systemach Windows i Linux na klawisz `Control`. Jest to przydatne podczas pisania testów, które muszą działać na wielu platformach, np. przy operacjach zaznaczania wszystkiego (`Ctrl+A`), kopiowania (`Ctrl+C`) lub wklejania (`Ctrl+V`).
 
 :::
 
@@ -280,7 +311,7 @@ Konstruktor klasy `Launcher` oczekuje adresu URL do pliku konfiguracyjnego oraz 
 
 ##### Parametry
 
-- `configPath`: ścieżka do pliku `wdio.conf.js` do uruchomienia
+- `configPath`: ścieżka do pliku `wdio.conf.js`, który ma zostać uruchomiony
 - `opts`: argumenty ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) nadpisujące wartości z pliku konfiguracyjnego
 
 ##### Przykład
@@ -299,11 +330,11 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-Komenda `run` zwraca [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Jest on rozwiązywany (resolved), jeśli testy zostały wykonane pomyślnie lub zakończyły się niepowodzeniem, i odrzucany (rejected), jeśli launcher nie był w stanie uruchomić testów.
+Komenda `run` zwraca [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Jest on rozwiązywany, jeśli testy zostały uruchomione i zakończyły się sukcesem lub niepowodzeniem, oraz odrzucany, jeśli launcher nie był w stanie uruchomić testów.
 
 ## `@wdio/browser-runner`
 
-Podczas uruchamiania testów jednostkowych lub komponentowych przy użyciu [browser runnera](/docs/runner#browser-runner) WebdriverIO możesz zaimportować narzędzia do mockowania dla swoich testów, np.:
+Podczas uruchamiania testów jednostkowych lub komponentowych za pomocą [browser runnera](/docs/runner#browser-runner) WebdriverIO możesz importować narzędzia do mockowania dla swoich testów, np.:
 
 ```ts
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
@@ -325,7 +356,7 @@ Metoda do mockowania pliku lub modułu zależności.
 
 ##### Parametry
 
-- `moduleName`: ścieżka względna do pliku, który ma zostać zamockowany, lub nazwa modułu.
+- `moduleName`: względna ścieżka do pliku, który ma zostać zamockowany, lub nazwa modułu.
 - `factory`: funkcja zwracająca zamockowaną wartość (opcjonalnie)
 
 ##### Przykład

@@ -4,7 +4,7 @@ title: MacOS
 description: "Automatize aplicativos nativos do macOS com o WebdriverIO usando o Appium e o driver Mac2, começando pelo assistente de configuração do projeto."
 ---
 
-O WebdriverIO pode automatizar qualquer aplicativo MacOS usando o [Appium](https://appium.io/). Tudo o que você precisa é ter o [XCode](https://developer.apple.com/xcode/) instalado em seu sistema, o Appium e o [Mac2 Driver](https://github.com/appium/appium-mac2-driver) instalados como dependências e as capabilities corretas definidas.
+O WebdriverIO pode automatizar qualquer aplicativo MacOS usando o [Appium](https://appium.io/). Tudo o que você precisa é ter o [XCode](https://developer.apple.com/xcode/) instalado no seu sistema, o Appium e o [Mac2 Driver](https://appium.github.io/appium-mac2-driver/) instalados como dependência e as capabilities corretas definidas.
 
 ## Primeiros Passos
 
@@ -16,7 +16,7 @@ npm create wdio@latest ./
 
 Um assistente de instalação guiará você pelo processo. Certifique-se de selecionar _"Desktop Testing - of MacOS Applications"_ quando ele perguntar que tipo de teste você gostaria de fazer. Depois, basta manter os padrões ou modificá-los de acordo com sua preferência.
 
-O assistente de configuração instalará todos os pacotes necessários do Appium e criará um `wdio.conf.js` ou `wdio.conf.ts` com a configuração necessária para testar no MacOS. Se você concordou em gerar automaticamente alguns arquivos de teste, poderá executar seu primeiro teste via `npm run wdio`.
+O assistente de configuração instalará todos os pacotes necessários do Appium e criará um `wdio.conf.js` ou `wdio.conf.ts` com a configuração necessária para testar no MacOS. Se você concordou em gerar automaticamente alguns arquivos de teste, pode executar seu primeiro teste via `npm run wdio`.
 
 <CreateMacOSProjectAnimation />
 
@@ -24,7 +24,7 @@ O assistente de configuração instalará todos os pacotes necessários do Appiu
 
 ## Exemplo
 
-Veja como pode ser um teste simples que abre o aplicativo Calculadora, faz um cálculo e verifica seu resultado:
+Veja como pode ser um teste simples que abre o aplicativo Calculadora, faz um cálculo e verifica o resultado:
 
 ```js
 describe('My Login application', () => {
@@ -38,8 +38,8 @@ describe('My Login application', () => {
 })
 ```
 
-__Observação:__ o aplicativo Calculadora foi aberto automaticamente no início da sessão porque `'appium:bundleId': 'com.apple.calculator'` foi definido como opção de capability. Você pode trocar de aplicativo durante a sessão a qualquer momento.
+__Observação:__ o aplicativo Calculadora foi aberto automaticamente no início da sessão porque `'appium:bundleId': 'com.apple.calculator'` foi definido como opção de capability. Você pode alternar entre aplicativos a qualquer momento durante a sessão.
 
 ## Mais Informações
 
-Para informações sobre especificidades de testes no MacOS, recomendamos conferir o projeto [Appium Mac2 Driver](https://github.com/appium/appium-mac2-driver).
+Para informações sobre detalhes específicos de testes no MacOS, recomendamos conferir o projeto [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/).

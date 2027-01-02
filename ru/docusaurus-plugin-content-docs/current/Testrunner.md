@@ -4,7 +4,7 @@ title: Тестраннер
 description: "Установите тестраннер WDIO из @wdio/cli и используйте его команды config, run, install, repl и session для настройки и запуска наборов тестов."
 ---
 
-Тестраннер WebdriverIO запускает ваш набор тестов на основе конфигурационного файла. Он запускает по одному воркеру на каждую capability, подключает ваш фреймворк, сервисы и репортеры, а также выполняет спецификации параллельно. Используйте его для каждого тестового проекта; используйте [автономный режим](/docs/setuptypes) только тогда, когда встраиваете WebdriverIO в собственные инструменты.
+Тестраннер WebdriverIO запускает ваш набор тестов на основе конфигурационного файла. Он запускает по одному воркеру на каждую capability, подключает ваш фреймворк, сервисы и репортеры и выполняет спецификации параллельно. Используйте его в любом тестовом проекте; [автономный режим](/docs/setuptypes) применяйте, только когда встраиваете WebdriverIO в собственные инструменты.
 
 Тестраннер поставляется в пакете `@wdio/cli`:
 
@@ -12,9 +12,9 @@ description: "Установите тестраннер WDIO из @wdio/cli и �
 npm install --save-dev @wdio/cli
 ```
 
-`npx wdio` запускает тот же CLI, даже если `@wdio/cli` ещё не установлен. npm устанавливает пакет без области видимости [`wdio`](https://www.npmjs.com/package/wdio), и этот пакет запускает `@wdio/cli`.
+`npx wdio` запускает тот же CLI, даже если `@wdio/cli` ещё не установлен. npm устанавливает пакет [`wdio`](https://www.npmjs.com/package/wdio) без области видимости (unscoped), и этот пакет запускает `@wdio/cli`.
 
-Чтобы настроить новый проект, запустите мастер конфигурации. Он задаст несколько вопросов, установит пакеты и создаст файл `wdio.conf.ts`:
+Чтобы настроить новый проект, запустите мастер конфигурации. Он задаст несколько вопросов, установит пакеты и создаст `wdio.conf.ts`:
 
 ```sh
 npx wdio config
@@ -39,7 +39,7 @@ describe('webdriver.io', () => {
 })
 ```
 
-Все параметры `wdio.conf.ts` описаны в разделе [Конфигурационный файл](/docs/configurationfile).
+Описание всех опций `wdio.conf.ts` см. в разделе [Конфигурационный файл](/docs/configurationfile).
 
 ## Команды
 
@@ -64,7 +64,7 @@ Options:
   --version  Show version number                                       [boolean]
 ```
 
-Каждая команда выводит собственные параметры с помощью `--help`, например `npx wdio run --help`.
+Каждая команда выводит собственные опции с флагом `--help`, например `npx wdio run --help`.
 
 ### `wdio config`
 
@@ -74,13 +74,13 @@ Options:
 npx wdio config
 ```
 
-Передайте `--yes`, чтобы использовать значения по умолчанию (Mocha, Chrome и page objects) без вопросов. Для каждого вопроса мастера также есть флаг, поэтому вы можете ответить на некоторые или все вопросы в командной строке:
+Передайте `--yes`, чтобы использовать значения по умолчанию (Mocha, Chrome и page objects) без вопросов. Для каждого вопроса мастера также есть флаг, поэтому вы можете ответить на некоторые или на все вопросы прямо в командной строке:
 
 ```sh
 npx wdio config --yes --framework cucumber --no-typescript --reporters spec,junit
 ```
 
-Параметры:
+Опции:
 
 ```
 -y, --yes      will fill in all config defaults without prompting
@@ -90,21 +90,21 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
     --help     Show help, including a flag for every wizard question   [boolean]
 ```
 
-Мастер устанавливает пакеты с помощью того менеджера пакетов, который его запускает: `pnpm wdio config` использует pnpm, `yarn wdio config` использует Yarn, а `npx` использует npm.
+Мастер устанавливает пакеты тем менеджером пакетов, которым он запущен: `pnpm wdio config` использует pnpm, `yarn wdio config` — Yarn, а `npx` — npm.
 
-`npx wdio config --help` выводит список флагов мастера и допустимых для них значений. Флаг для вопроса, который мастер не задаёт при вашей конфигурации, считается ошибкой, как и значение, которое он не предлагает. Примеры см. в разделе [Ответы на вопросы мастера с помощью флагов](/docs/gettingstarted#answer-the-wizard-with-flags).
+`npx wdio config --help` выводит список флагов мастера и допустимых для них значений. Флаг для вопроса, который мастер не задаёт при вашей конфигурации, приводит к ошибке, как и значение, которое мастер не предлагает. Примеры см. в разделе [Ответы на вопросы мастера с помощью флагов](/docs/gettingstarted#answer-the-wizard-with-flags).
 
 ### `wdio run`
 
 > Это команда по умолчанию для запуска вашей конфигурации.
 
-Команда `run` загружает ваш конфигурационный файл и запускает тесты. Параметры командной строки переопределяют соответствующие параметры в конфигурационном файле.
+Команда `run` загружает конфигурационный файл и запускает тесты. Опции командной строки переопределяют соответствующие опции в конфигурационном файле.
 
 ```sh
 npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 ```
 
-Параметры:
+Опции:
 
 ```
     --watch            Run WebdriverIO in watch mode                   [boolean]
@@ -118,6 +118,8 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -156,14 +158,14 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 # запустить один набор
 npx wdio run wdio.conf.ts --suite login
 
-# запустить первый из четырёх шардов, например в матрице CI
+# запустить первый из четырёх шардов, например в CI-матрице
 npx wdio run wdio.conf.ts --shard 1/4
 
 # запустить все браузеры в headless-режиме или принудительно с интерфейсом
 npx wdio run wdio.conf.ts --headless
 npx wdio run wdio.conf.ts --headless=false
 
-# задать параметры фреймворка с помощью точечной нотации
+# задать опции фреймворка через точечную нотацию
 npx wdio run wdio.conf.ts --mochaOpts.timeout 60000
 
 # запустить сценарий Cucumber по номеру строки
@@ -172,25 +174,25 @@ npx wdio run wdio.conf.ts --spec ./features/login.feature:5
 # использовать собственный tsconfig.json
 npx wdio run wdio.conf.ts --tsConfigPath=./configs/bdd-tsconfig.json
 
-# приостановить упавшие тесты и browser.debug(), чтобы ИИ-агент мог их изучить
+# приостанавливать упавшие тесты и browser.debug(), чтобы их мог исследовать агент для написания кода
 npx wdio run wdio.conf.ts --debug=agent
 ```
 
-`--tsConfigPath` переопределяет настройку [`tsConfigPath`](/docs/configurationfile) вашей конфигурации. О том, как WebdriverIO компилирует ваши спецификации с помощью `tsx`, см. в разделе [TypeScript](/docs/typescript).
+`--tsConfigPath` переопределяет настройку [`tsConfigPath`](/docs/configurationfile) в вашей конфигурации. О том, как WebdriverIO компилирует спецификации с помощью `tsx`, см. в разделе [TypeScript](/docs/typescript).
 
 ### `wdio install`
 
-Команда `install` добавляет репортер, сервис, фреймворк, плагин или раннер в существующий проект. Она устанавливает пакет, добавляет его в ваш `package.json` и обновляет конфигурационный файл.
+Команда `install` добавляет репортер, сервис, фреймворк, плагин или раннер в существующий проект. Она устанавливает пакет, добавляет его в `package.json` и обновляет конфигурационный файл.
 
 ```sh
-npx wdio install service sauce        # устанавливает @wdio/sauce-service
-npx wdio install reporter dot         # устанавливает @wdio/dot-reporter
-npx wdio install framework mocha      # устанавливает @wdio/mocha-framework
+npx wdio install service sauce        # installs @wdio/sauce-service
+npx wdio install reporter dot         # installs @wdio/dot-reporter
+npx wdio install framework mocha      # installs @wdio/mocha-framework
 ```
 
-Пакеты устанавливаются с помощью того менеджера пакетов, который запускает команду, поэтому `pnpm wdio install reporter dot` устанавливает через pnpm, а `yarn wdio install reporter dot` — через Yarn. `npx` и прямые вызовы используют npm.
+Пакеты устанавливаются тем менеджером пакетов, которым запущена команда: `pnpm wdio install reporter dot` устанавливает через pnpm, а `yarn wdio install reporter dot` — через Yarn. `npx` и прямые вызовы используют npm.
 
-Если ваш конфигурационный файл не является `wdio.conf.(js|ts|cjs|mjs)` в текущей папке, укажите его расположение:
+Если ваш конфигурационный файл не называется `wdio.conf.(js|ts|cjs|mjs)` или находится не в текущей папке, укажите его расположение:
 
 ```sh
 npx wdio install service sauce --config="./path/to/wdio.conf.ts"
@@ -214,7 +216,7 @@ qmate-service, robonut, qunit, roku, obsidian, null-driver
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
-cucumberjs-json, mochawesome, timeline, html-nice, slack, teamcity, delta,
+cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
@@ -233,33 +235,33 @@ runner: local, browser
 
 ### `wdio repl`
 
-Команда `repl` запускает сессию WebDriver и открывает интерактивную консоль, в которой можно выполнять команды WebdriverIO. Используйте её, чтобы опробовать селекторы и команды, не создавая спецификацию. Подробнее см. в разделе [Интерфейс REPL](/docs/repl).
+Команда `repl` запускает сессию WebDriver и открывает интерактивную консоль, в которой можно выполнять команды WebdriverIO. Используйте её, чтобы опробовать селекторы и команды без написания спецификации. Подробнее см. в разделе [Интерфейс REPL](/docs/repl).
 
-Запустить локальный Chrome:
+Запуск локального Chrome:
 
 ```sh
 npx wdio repl chrome
 ```
 
-Запустить в облаке Sauce Labs:
+Запуск в облаке Sauce Labs:
 
 ```sh
 npx wdio repl chrome --user $SAUCE_USERNAME --key $SAUCE_ACCESS_KEY
 ```
 
-Использовать capability из конфигурационного файла по индексу или по её имени в multi-remote:
+Использование capability из конфигурационного файла по индексу или по её имени в multi-remote:
 
 ```sh
 npx wdio repl ./wdio.conf.ts 0 -p 9515
 ```
 
-Подключиться к запущенной [`wdio session`](/docs/session) вместо запуска нового браузера:
+Подключение к запущенной [`wdio session`](/docs/session) вместо запуска нового браузера:
 
 ```sh
 npx wdio repl --session default
 ```
 
-`repl` принимает параметры подключения [команды run](#wdio-run) (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) и следующие параметры для мобильных устройств. Используйте длинные формы `--user` и `--udid`: `-u` является коротким псевдонимом для обеих.
+`repl` принимает опции подключения [команды run](#wdio-run) (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) и следующие мобильные опции. Используйте длинные формы `--user` и `--udid`: `-u` является коротким псевдонимом для обеих.
 
 ```
 -v, --platformVersion  Version of OS for mobile devices                 [string]
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-Команда `session` управляет браузером, мобильным или десктопным приложением из командной оболочки — по одной команде за вызов. Она создана для ИИ-агентов: они открывают сессию, делают снимки, кликают и вводят текст, а затем экспортируют свои действия в виде теста. Описание рабочего процесса см. в разделе [wdio session](/docs/session), а все действия — в разделе [Команды wdio session](/docs/session-commands).
+Команда `session` управляет браузером, мобильным или десктопным приложением из командной оболочки — по одной команде за вызов. Она создана для агентов, пишущих код: они открывают сессию, делают снимки, кликают и вводят текст, а затем экспортируют свои действия в виде теста. Описание рабочего процесса см. в разделе [wdio session](/docs/session), а все действия — в разделе [Команды wdio session](/docs/session-commands).
 
 ```sh
 npx wdio session --help
@@ -279,7 +281,7 @@ npx wdio session --help
 
 ## Дальнейшие шаги
 
-- [Конфигурационный файл](/docs/configurationfile): все параметры `wdio.conf.ts`
+- [Конфигурационный файл](/docs/configurationfile): все опции `wdio.conf.ts`
 - [Начало работы](/docs/gettingstarted): настройка проекта с помощью мастера
 - [Интерфейс REPL](/docs/repl): интерактивная отладка команд
 - [wdio session](/docs/session): управление браузером из командной оболочки или агентом

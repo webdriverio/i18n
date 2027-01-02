@@ -4,14 +4,14 @@ title: Przygotowanie aplikacji Flutter
 description: "Włącz rozszerzenie flutter_driver w aplikacji Flutter i przygotuj build testowy, aby WebdriverIO i Appium mogły wchodzić w interakcję z jej widżetami."
 ---
 
-Aby WebdriverIO i Appium mogły analizować wewnętrzne elementy w obrębie canvasu Fluttera i wchodzić z nimi w interakcję, aplikacja musi udostępniać kanał komunikacji. Osiąga się to poprzez włączenie rozszerzenia testowego Fluttera w kodzie źródłowym aplikacji.
+Aby WebdriverIO i Appium mogły badać wewnętrzne elementy na kanwie Flutter i wchodzić z nimi w interakcję, aplikacja musi udostępniać kanał komunikacji. Osiąga się to poprzez włączenie rozszerzenia testowego Fluttera w kodzie źródłowym aplikacji.
 
-:::info Udostępnianie zespołom deweloperskim
-Inżynierowie automatyzacji (QA) często nie mają bezpośredniego dostępu do kodu źródłowego aplikacji Flutter. Jeśli nie utrzymujesz samodzielnie kodu aplikacji, udostępnij tę stronę swojemu zespołowi deweloperskiemu, aby mógł dodać rozszerzenie `flutter_driver` i dostarczyć build testowy (`.apk`, `.app` lub `.ipa`).
+:::info Współpraca z zespołami deweloperskimi
+Inżynierowie automatyzacji (QA) często nie mają bezpośredniego dostępu do kodu aplikacji Flutter. Jeśli nie utrzymujesz samodzielnie kodu aplikacji, udostępnij tę stronę swojemu zespołowi deweloperskiemu, aby mógł dodać rozszerzenie `flutter_driver` i dostarczyć build testowy (`.apk`, `.app` lub `.ipa`).
 :::
 
 :::note Starsze rozszerzenie
-Zalecaną przez Fluttera metodą testowania nowszych aplikacji jest pakiet `integration_test`. Jednak Appium Flutter Driver integruje się ze starszym rozszerzeniem `flutter_driver`, dlatego ten przewodnik korzysta z `enableFlutterDriverExtension()`.
+Zalecaną przez Fluttera ścieżką testowania nowszych aplikacji jest pakiet `integration_test`. Jednak Appium Flutter Driver integruje się ze starszym rozszerzeniem `flutter_driver`, dlatego ten przewodnik używa `enableFlutterDriverExtension()`.
 :::
 
 ### Konfiguracja `pubspec.yaml`
@@ -34,7 +34,7 @@ flutter pub get
 
 ### Włączanie rozszerzenia w `main.dart`
 
-Aby uruchomić serwer instrumentacji, który odpowiada na polecenia z WebdriverIO, wywołaj `enableFlutterDriverExtension()` przed `runApp`:
+Aby uruchomić serwer instrumentacji odpowiadający na polecenia z WebdriverIO, wywołaj `enableFlutterDriverExtension()` przed `runApp`:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -78,4 +78,4 @@ void main() {
 
 ### Oficjalna dokumentacja referencyjna
 
-Aby dowiedzieć się więcej o mechanizmach udostępniania komponentów oraz o `enableFlutterDriverExtension()`, zapoznaj się z oficjalną [dokumentacją API Fluttera](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) oraz [przewodnikiem po testach integracyjnych](https://docs.flutter.dev/testing/integration-tests) Fluttera.
+Aby dowiedzieć się więcej o mechanizmach udostępniania komponentów i `enableFlutterDriverExtension()`, zapoznaj się z oficjalną [dokumentacją API Fluttera](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) oraz [przewodnikiem po testach integracyjnych](https://docs.flutter.dev/testing/integration-tests) Fluttera.

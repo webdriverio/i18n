@@ -1,35 +1,35 @@
 ---
 id: sponsor
 title: Bli en WebdriverIO-sponsor
-description: "Stöd WebdriverIO ekonomiskt som företag eller privatperson via GitHub Sponsors, Tidelift eller OpenCollective, och se förmånerna för varje nivå."
+description: "Stöd WebdriverIO ekonomiskt som företag eller privatperson via GitHub Sponsors, Tidelift eller OpenCollective och se förmånerna för varje nivå."
 ---
 
-WebdriverIO, ett open source-projekt under MIT-licensen, är fritt tillgängligt att använda. Hållbarheten i detta omfattande ekosystem, liksom utvecklingen av innovativa funktioner, möjliggörs genom generöst ekonomiskt stöd från våra sponsorer, som bidrar avsevärt till underhållet och den kontinuerliga tillväxten av projektet.
+WebdriverIO, ett open source-projekt under MIT-licensen, är fritt tillgängligt att använda. Detta omfattande ekosystems hållbarhet, liksom utvecklingen av innovativa funktioner, möjliggörs genom det generösa ekonomiska stödet från våra sponsorer, som bidrar avsevärt till underhållet och den kontinuerliga tillväxten av projektet.
 
 ## Hur man sponsrar​
-Sponsring kan göras via [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) eller [OpenCollective](https://opencollective.com/webdriverio). Fakturor kan erhållas via GitHubs betalningssystem. Både månatligen återkommande sponsring och engångsdonationer accepteras. Återkommande sponsring ger rätt till logotypplaceringar enligt vad som anges i sponsringsnivåerna.
+Sponsring kan ske via [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) eller [OpenCollective](https://opencollective.com/webdriverio). Fakturor kan erhållas via GitHubs betalningssystem. Både månatligt återkommande sponsring och engångsdonationer accepteras. Återkommande sponsring ger rätt till logotypplaceringar enligt vad som anges i sponsornivåerna.
 
-Om du har frågor om nivåer, betalningslogistik eller exponeringsdata för sponsorer, kontakta [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
+Om du har frågor angående nivåer, betalningslogistik eller data om sponsorexponering, vänligen kontakta [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
 Du kan också besöka WebdriverIO:s [Swag Store](https://shop.webdriver.io/) där alla intäkter från köp går tillbaka till projektets utveckling.
 
 ## Sponsra WebdriverIO som företag​
-Att sponsra WebdriverIO ger dig stor exponering via vår webbplats (över 60 000 sidvisningar per månad) och README-filerna i GitHub-projektet. Dessutom förbättrar stöd till OSS ditt varumärkes rykte, vilket är en viktig tillgång för alla företag som interagerar med utvecklare.
+Att sponsra WebdriverIO ger dig stor exponering genom vår webbplats (60k+ sidvisningar per månad) och README-filerna i våra GitHub-projekt. Dessutom förbättrar stöd till OSS ditt varumärkes rykte, vilket är en viktig tillgång för alla företag som interagerar med utvecklare.
 
-Om du använder WebdriverIO för att testa en intäktsgenererande produkt är det affärsmässigt vettigt att sponsra WebdriverIO:s utveckling: det säkerställer att projektet som din produkt är beroende av förblir sunt och aktivt underhållet. Exponeringen och den positiva varumärkesbilden i WebdriverIO-communityn gör det också lättare att attrahera och rekrytera utvecklare och QA-ingenjörer med erfarenhet av WebdriverIO.
+Om du använder WebdriverIO för att testa en intäktsgenererande produkt är det affärsmässigt vettigt att sponsra WebdriverIO:s utveckling: det säkerställer att projektet som din produkt är beroende av förblir hälsosamt och aktivt underhållet. Exponeringen och den positiva varumärkesbilden i WebdriverIO-communityt gör det också lättare att attrahera och rekrytera utvecklare och QA-ingenjörer med erfarenhet av WebdriverIO.
 
-__Obs:__ Vi accepterar inte donationer från spelsajter, uppsatsskrivartjänster, politiska grupper, hatgrupper, vuxenunderhållningssajter eller någon annan organisation som vi inte anser bidrar till projektets bästa. Vi erbjuder inte reklam, vi är ett open source-projekt som söker ekonomiskt stöd från våra användare.
+__Obs:__ Vi accepterar inte donationer från spelsajter, uppsatsskrivartjänster, politiska grupper, hatgrupper, webbplatser med vuxenunderhållning eller någon annan organisation som vi inte anser bidrar till projektets bästa. Vi erbjuder inte reklam, vi är ett open source-projekt som söker ekonomiskt stöd från våra användare.
 
 ## Sponsra WebdriverIO som privatperson​
-Om du är en privat användare och har uppskattat produktiviteten med WebdriverIO, överväg att donera som ett tecken på uppskattning – som att bjuda oss på kaffe då och då. Många av våra teammedlemmar tar emot sponsring och donationer via GitHub Sponsors.
+Om du är en enskild användare och har uppskattat produktiviteten med att använda WebdriverIO, överväg att donera som ett tecken på uppskattning – som att bjuda oss på kaffe då och då. Många av våra teammedlemmar tar emot sponsring och donationer via GitHub Sponsors.
 
-Du kan också försöka övertyga din arbetsgivare att sponsra WebdriverIO som företag. Det är kanske inte lätt, men företagssponsring har vanligtvis en mycket större inverkan på hållbarheten i OSS-projekt än individuella donationer, så du hjälper oss mycket mer om du lyckas.
+Du kan också försöka övertyga din arbetsgivare att sponsra WebdriverIO som företag. Det kanske inte är lätt, men företagssponsring har vanligtvis en mycket större inverkan på OSS-projekts hållbarhet än individuella donationer, så du hjälper oss mycket mer om du lyckas.
 
-## Förmåner per nivå​
+## Nivåförmåner​
 
 - __<TierIcon tier="premium" /> Premium (USD $1000/mån eller mer):__
   - Begränsat till två sponsorer globalt
-  - Exklusiv logotypplacering högst upp på startsidan för webdriver.io (~2,8k unika besökare dagligen).
+  - Exklusiv logotypplacering ovanför skärmvecket på startsidan för webdriver.io (~2,8k unika besökare dagligen).
   - Mest framträdande logotypplacering på alla platser från nivåerna nedan.
   - Garanterad exklusivitet i minst ett år, under vilket ingen annan aktör kan "bjuda över" eller ersätta dem, vilket säkerställer en fast period av partnerskap och synlighet.
 - __<TierIcon tier="gold" /> Guld (USD $500 / mån):__
@@ -138,12 +138,21 @@ Bli en [Silversponsor](https://opencollective.com/webdriverio/contribute/silver-
     width="200"
 />
 
+<ImageSwitcher
+    lightImageSrc="/img/sponsors/testrelic_black.svg"
+    darkImageSrc="/img/sponsors/testrelic_white.svg"
+    alt="Testrelic AI"
+    target="_blank"
+    link="https://testrelic.ai/"
+    width="200"
+/>
+
 Bli en [Bronssponsor](https://opencollective.com/webdriverio/contribute/bronze-sponsor-69224/checkout?interval=month&amount=100&contributeAs=me).
 
 <br />
 <br />
 
-### Framstående tidigare sponsorer <TierIcon tier="past" /> {#past}
+### Tidigare framstående sponsorer <TierIcon tier="past" /> {#past}
 
 Vi är tacksamma för stödet från alla våra sponsorer! Här är några av de företag som tidigare har stöttat WebdriverIO.
 

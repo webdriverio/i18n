@@ -21,7 +21,7 @@ await browser.ocrWaitForTextDisplayed({
 ```log
 [0-0] 2024-05-26T04:32:52.005Z INFO webdriver: COMMAND ocrWaitForTextDisplayed(<object>)
 ......................
-# ocrWaitForTextDisplayed używa wewnętrznie ocrGetElementPositionByText, dlatego w logach widzisz polecenie ocrGetElementPositionByText
+# ocrWaitForTextDisplayed wewnętrznie korzysta z ocrGetElementPositionByText, dlatego w logach widzisz polecenie ocrGetElementPositionByText
 [0-0] 2024-05-26T04:32:52.735Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "specFileRetries". The match "specFileRetries" with score "100%" will be used.
 ```
 
@@ -60,7 +60,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="string" default={`Could not find the text "{selector}" within the requested time.`} required="no">
 
-Nadpisuje domyślny komunikat błędu.
+Nadpisuje domyślny komunikat o błędzie.
 
 </Option>
 #### Przykład
@@ -76,7 +76,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="0.25" required="no">
 
-Im wyższy kontrast, tym ciemniejszy obraz i odwrotnie. Może to pomóc w znalezieniu tekstu na obrazie. Przyjmuje wartości od `-1` do `1`.
+Im wyższy kontrast, tym ciemniejszy obraz i odwrotnie. Może to pomóc w znalezieniu tekstu na obrazie. Akceptuje wartości z zakresu od `-1` do `1`.
 
 </Option>
 #### Przykład
@@ -92,7 +92,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Jest to obszar wyszukiwania na ekranie, w którym OCR ma szukać tekstu. Może to być element lub prostokąt zawierający `x`, `y`, `width` i `height`
+Jest to obszar ekranu, w którym OCR ma szukać tekstu. Może to być element lub prostokąt zawierający `x`, `y`, `width` i `height`
 
 </Option>
 #### Przykład
@@ -125,7 +125,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="string" default="eng" required="No">
 
-Język, który Tesseract będzie rozpoznawał. Więcej informacji można znaleźć [tutaj](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), a obsługiwane języki można znaleźć [tutaj](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
+Język, który będzie rozpoznawany przez Tesseract. Więcej informacji można znaleźć [tutaj](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), a obsługiwane języki [tutaj](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
 #### Przykład
@@ -141,13 +141,13 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `fuzzyFindOptions`
 
-Możesz zmienić logikę wyszukiwania rozmytego (fuzzy) tekstu za pomocą poniższych opcji. Może to pomóc w znalezieniu lepszego dopasowania
+Za pomocą poniższych opcji możesz zmienić logikę wyszukiwania rozmytego (fuzzy) używaną do znajdowania tekstu. Może to pomóc w znalezieniu lepszego dopasowania
 
 #### `fuzzyFindOptions.distance`
 
 <Option type="number" default="100" required="no">
 
-Określa, jak blisko lokalizacji rozmytej (określonej przez location) musi znajdować się dopasowanie. Dokładne dopasowanie liter, które znajduje się w odległości distance znaków od lokalizacji rozmytej, zostanie ocenione jako całkowity brak dopasowania. Wartość distance równa 0 wymaga, aby dopasowanie znajdowało się dokładnie we wskazanej lokalizacji. Wartość distance równa 1000 wymagałaby, aby idealne dopasowanie znajdowało się w obrębie 800 znaków od lokalizacji, aby zostało znalezione przy progu (threshold) 0.8.
+Określa, jak blisko lokalizacji rozmytej (określonej przez location) musi znajdować się dopasowanie. Dokładne dopasowanie liter oddalone o distance znaków od lokalizacji rozmytej zostanie ocenione jako całkowity brak dopasowania. Wartość distance równa 0 wymaga, aby dopasowanie znajdowało się dokładnie we wskazanej lokalizacji. Wartość distance równa 1000 wymagałaby, aby idealne dopasowanie znajdowało się w obrębie 800 znaków od lokalizacji, aby zostało znalezione przy progu (threshold) 0.8.
 
 </Option>
 ##### Przykład
@@ -165,7 +165,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="0" required="no">
 
-Określa w przybliżeniu, w którym miejscu tekstu oczekuje się znalezienia wzorca.
+Określa, w przybliżeniu w którym miejscu tekstu oczekuje się znalezienia wzorca.
 
 </Option>
 ##### Przykład
@@ -183,7 +183,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="0.6" required="no">
 
-Określa, w którym momencie algorytm dopasowujący się poddaje. Próg 0 wymaga idealnego dopasowania (zarówno liter, jak i lokalizacji), a próg 1.0 dopasuje wszystko.
+Określa, w którym momencie algorytm dopasowania się poddaje. Próg równy 0 wymaga idealnego dopasowania (zarówno liter, jak i lokalizacji), a próg równy 1.0 dopasuje cokolwiek.
 
 </Option>
 ##### Przykład
@@ -219,7 +219,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="2" required="no">
 
-Zwrócone zostaną tylko dopasowania, których długość przekracza tę wartość. (Na przykład, jeśli chcesz zignorować w wynikach dopasowania jednoznakowe, ustaw tę wartość na 2)
+Zwracane będą tylko dopasowania, których długość przekracza tę wartość. (Na przykład, jeśli chcesz ignorować w wynikach dopasowania składające się z jednego znaku, ustaw tę wartość na 2)
 
 </Option>
 ##### Przykład

@@ -4,7 +4,7 @@
     "description": "The title for the blog used in SEO"
   },
   "description": {
-    "message": "வலைப்பதிவு",
+    "message": "WebdriverIO குழுவிடமிருந்து வெளியீட்டுக் குறிப்புகள், வழிகாட்டிகள் மற்றும் திட்டச் செய்திகள்",
     "description": "The description for the blog used in SEO"
   },
   "sidebar.title": {

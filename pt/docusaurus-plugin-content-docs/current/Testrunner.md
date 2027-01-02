@@ -4,9 +4,9 @@ title: Testrunner
 description: "Instale o testrunner do WDIO a partir de @wdio/cli e use seus comandos config, run, install, repl e session para configurar e executar suítes de teste."
 ---
 
-O testrunner do WebdriverIO executa sua suíte de testes a partir de um arquivo de configuração. Ele inicia um worker por capability, conecta seu framework, serviços e reporters, e executa as specs em paralelo. Use-o em todo projeto de teste; use o [modo standalone](/docs/setuptypes) somente quando você incorporar o WebdriverIO às suas próprias ferramentas.
+O testrunner do WebdriverIO executa sua suíte de testes a partir de um arquivo de configuração. Ele inicia um worker por capability, conecta seu framework, services e reporters, e executa as specs em paralelo. Use-o em todo projeto de testes; use o [modo standalone](/docs/setuptypes) apenas quando você incorporar o WebdriverIO às suas próprias ferramentas.
 
-O testrunner vem no pacote `@wdio/cli`:
+O testrunner é distribuído no pacote `@wdio/cli`:
 
 ```sh npm2yarn
 npm install --save-dev @wdio/cli
@@ -14,7 +14,7 @@ npm install --save-dev @wdio/cli
 
 `npx wdio` executa a mesma CLI quando o `@wdio/cli` ainda não está instalado. O npm instala o pacote sem escopo [`wdio`](https://www.npmjs.com/package/wdio), e esse pacote inicia o `@wdio/cli`.
 
-Para configurar um novo projeto, execute o assistente de configuração. Ele faz algumas perguntas, instala os pacotes e gera um `wdio.conf.ts`:
+Para configurar um novo projeto, execute o assistente de configuração. Ele faz algumas perguntas, instala os pacotes e cria um `wdio.conf.ts`:
 
 ```sh
 npx wdio config
@@ -39,7 +39,7 @@ describe('webdriver.io', () => {
 })
 ```
 
-Veja [Arquivo de Configuração](/docs/configurationfile) para todas as opções do `wdio.conf.ts`.
+Consulte [Arquivo de Configuração](/docs/configurationfile) para ver todas as opções do `wdio.conf.ts`.
 
 ## Comandos
 
@@ -74,7 +74,7 @@ O comando `config` executa o assistente de configuração e cria um `wdio.conf.t
 npx wdio config
 ```
 
-Passe `--yes` para usar os padrões (Mocha, Chrome e page objects) sem perguntas. Cada pergunta do assistente também tem uma flag, então você pode responder algumas ou todas elas na linha de comando:
+Passe `--yes` para usar os padrões (Mocha, Chrome e page objects) sem perguntas. Cada pergunta do assistente também possui uma flag, então você pode responder algumas ou todas elas na linha de comando:
 
 ```sh
 npx wdio config --yes --framework cucumber --no-typescript --reporters spec,junit
@@ -90,9 +90,9 @@ Opções:
     --help     Show help, including a flag for every wizard question   [boolean]
 ```
 
-O assistente instala os pacotes com o gerenciador de pacotes que o executa: `pnpm wdio config` usa pnpm, `yarn wdio config` usa Yarn e `npx` usa npm.
+O assistente instala os pacotes com o gerenciador de pacotes que o executa: `pnpm wdio config` usa pnpm, `yarn wdio config` usa Yarn, e `npx` usa npm.
 
-`npx wdio config --help` lista as flags do assistente e os valores que elas aceitam. Uma flag para uma pergunta que o assistente não faz para a sua configuração gera um erro, assim como um valor que ele não oferece. Veja [Responda ao assistente com flags](/docs/gettingstarted#answer-the-wizard-with-flags) para exemplos.
+`npx wdio config --help` lista as flags do assistente e os valores que elas aceitam. Uma flag para uma pergunta que o assistente não faz para a sua configuração gera um erro, assim como um valor que ele não oferece. Consulte [Responder ao assistente com flags](/docs/gettingstarted#answer-the-wizard-with-flags) para ver exemplos.
 
 ### `wdio run`
 
@@ -118,6 +118,8 @@ Opções:
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -172,15 +174,15 @@ npx wdio run wdio.conf.ts --spec ./features/login.feature:5
 # usa um tsconfig.json personalizado
 npx wdio run wdio.conf.ts --tsConfigPath=./configs/bdd-tsconfig.json
 
-# pausa testes com falha e browser.debug() para que um agente de código possa inspecioná-los
+# pausa testes com falha e browser.debug() para que um agente de codificação possa inspecioná-los
 npx wdio run wdio.conf.ts --debug=agent
 ```
 
-`--tsConfigPath` sobrescreve a configuração [`tsConfigPath`](/docs/configurationfile) do seu arquivo de configuração. Veja [TypeScript](/docs/typescript) para saber como o WebdriverIO compila suas specs com `tsx`.
+`--tsConfigPath` sobrescreve a configuração [`tsConfigPath`](/docs/configurationfile) do seu arquivo de configuração. Consulte [TypeScript](/docs/typescript) para saber como o WebdriverIO compila suas specs com `tsx`.
 
 ### `wdio install`
 
-O comando `install` adiciona um reporter, serviço, framework, plugin ou runner a um projeto existente. Ele instala o pacote, adiciona-o ao seu `package.json` e atualiza seu arquivo de configuração.
+O comando `install` adiciona um reporter, service, framework, plugin ou runner a um projeto existente. Ele instala o pacote, adiciona-o ao seu `package.json` e atualiza seu arquivo de configuração.
 
 ```sh
 npx wdio install service sauce        # instala @wdio/sauce-service
@@ -190,7 +192,7 @@ npx wdio install framework mocha      # instala @wdio/mocha-framework
 
 Os pacotes são instalados com o gerenciador de pacotes que executa o comando, então `pnpm wdio install reporter dot` instala com pnpm e `yarn wdio install reporter dot` com Yarn. `npx` e chamadas diretas usam npm.
 
-Se o seu arquivo de configuração não for `wdio.conf.(js|ts|cjs|mjs)` na pasta atual, passe sua localização:
+Se o seu arquivo de configuração não for `wdio.conf.(js|ts|cjs|mjs)` na pasta atual, informe a localização dele:
 
 ```sh
 npx wdio install service sauce --config="./path/to/wdio.conf.ts"
@@ -198,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` exibe todos os pacotes suportados com seus nomes no npm.
 
-#### Lista de serviços suportados
+#### Lista de services suportados
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -214,7 +216,7 @@ qmate-service, robonut, qunit, roku, obsidian, null-driver
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
-cucumberjs-json, mochawesome, timeline, html-nice, slack, teamcity, delta,
+cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
@@ -233,7 +235,7 @@ runner: local, browser
 
 ### `wdio repl`
 
-O comando `repl` inicia uma sessão WebDriver e abre um prompt interativo onde você executa comandos do WebdriverIO. Use-o para experimentar seletores e comandos sem escrever uma spec. Veja [Interface REPL](/docs/repl) para mais informações.
+O comando `repl` inicia uma sessão WebDriver e abre um prompt interativo onde você executa comandos do WebdriverIO. Use-o para testar seletores e comandos sem escrever uma spec. Consulte [Interface REPL](/docs/repl) para mais informações.
 
 Inicie um Chrome local:
 
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-O comando `session` controla um navegador, aplicativo móvel ou aplicativo desktop a partir do shell, um comando por chamada. Ele foi criado para agentes de código: eles abrem uma sessão, tiram snapshots, clicam e digitam, e exportam o que fizeram como um teste. Veja [wdio session](/docs/session) para o fluxo de trabalho e [comandos do wdio session](/docs/session-commands) para todas as ações.
+O comando `session` controla um navegador, aplicativo móvel ou aplicativo desktop a partir do shell, um comando por chamada. Ele foi criado para agentes de codificação: eles abrem uma sessão, tiram snapshots, clicam e digitam, e exportam o que fizeram como um teste. Consulte [wdio session](/docs/session) para conhecer o fluxo de trabalho e [comandos do wdio session](/docs/session-commands) para ver todas as ações.
 
 ```sh
 npx wdio session --help

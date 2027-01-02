@@ -1,15 +1,16 @@
 ---
 id: axe-core
-title: ஆக்ஸ் கோர்
+title: Axe Core
+description: "Deque வழங்கும் திறந்த மூல Axe அடாப்டரைப் பயன்படுத்தி, standalone அல்லது testrunner பயன்முறையில் உங்கள் சோதனைகளில் தானியங்கு அணுகல்தன்மை சோதனைகளை இயக்குங்கள்."
 ---
 
-நீங்கள் [டெக்யூ நிறுவனத்தின் ஆக்ஸ்](https://www.deque.com/axe/) என்ற ஓப்பன்-சோர்ஸ் அணுகல்தன்மை கருவிகளைப் பயன்படுத்தி உங்கள் WebdriverIO சோதனை தொகுப்பில் அணுகல்தன்மை சோதனைகளைச் சேர்க்கலாம். அமைப்பு மிக எளிதானது, நீங்கள் செய்ய வேண்டியதெல்லாம் WebdriverIO Axe அடாப்டரை பின்வருமாறு நிறுவுவது மட்டுமே:
+[Deque வழங்கும் Axe](https://www.deque.com/axe/) எனப்படும் திறந்த மூல அணுகல்தன்மை கருவிகளைப் பயன்படுத்தி, உங்கள் WebdriverIO சோதனைத் தொகுப்பில் அணுகல்தன்மை சோதனைகளைச் சேர்க்கலாம். இதை அமைப்பது மிகவும் எளிது. நீங்கள் செய்ய வேண்டியதெல்லாம் பின்வருமாறு WebdriverIO Axe அடாப்டரை நிறுவுவது மட்டுமே:
 
 ```bash npm2yarn
 npm install -g @axe-core/webdriverio
 ```
 
-Axe அடாப்டரை [standalone அல்லது testrunner](/docs/setuptypes) முறையில் [browser object](/docs/api/browser) மூலம் இறக்குமதி செய்து துவக்குவதன் மூலம் எளிதாகப் பயன்படுத்தலாம், எ.கா:
+Axe அடாப்டரை இறக்குமதி செய்து, [browser object](/docs/api/browser) மூலம் துவக்குவதன் வாயிலாக, அதை [standalone அல்லது testrunner](/docs/setuptypes) பயன்முறையில் பயன்படுத்தலாம். எடுத்துக்காட்டாக:
 
 ```ts
 import { browser } from '@wdio/globals'
@@ -26,4 +27,4 @@ describe('Accessibility Test', () => {
 })
 ```
 
-Axe WebdriverIO அடாப்டர் பற்றிய மேலும் ஆவணங்களை [GitHub இல்](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/webdriverio#usage) காணலாம்.
+Axe WebdriverIO அடாப்டர் பற்றிய கூடுதல் ஆவணங்களை [GitHub-இல்](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/webdriverio#usage) காணலாம்.

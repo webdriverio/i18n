@@ -10,16 +10,16 @@ Vanliga frågor om WebdriverIO MCP.
 
 ### Vad är MCP?
 
-MCP (Model Context Protocol) är ett öppet protokoll som gör det möjligt för AI-assistenter som Claude att interagera med externa verktyg och tjänster. WebdriverIO MCP implementerar detta protokoll för att erbjuda funktioner för webbläsar- och mobilautomatisering till Claude Desktop och Claude Code.
+MCP (Model Context Protocol) är ett öppet protokoll som gör det möjligt för AI-assistenter som Claude att interagera med externa verktyg och tjänster. WebdriverIO MCP implementerar detta protokoll för att tillhandahålla funktioner för webbläsar- och mobilautomatisering till Claude Desktop och Claude Code.
 
 ### Vad kan jag automatisera med WebdriverIO MCP?
 
 Du kan automatisera:
--   **Skrivbordswebbläsare** (Chrome, Firefox, Edge, Safari) - navigering, klickning, skrivning, skärmdumpar
+-   **Skrivbordswebbläsare** (Chrome, Firefox, Edge, Safari) - navigering, klick, inmatning av text, skärmdumpar
 -   **iOS-appar** - på simulatorer eller riktiga enheter
 -   **Android-appar** - på emulatorer eller riktiga enheter
 -   **Hybridappar** - växling mellan native- och webbkontexter
--   **Molnenheter** - via enhetsmolnen BrowserStack, Sauce Labs, TestMu och TestingBot
+-   **Molnenheter** - via enhetsmolnen BrowserStack, Sauce Labs, TestMu, TestingBot och Digital.ai
 
 ### Behöver jag skriva kod?
 
@@ -35,7 +35,7 @@ Nej! Det är den största fördelen med MCP. Du kan beskriva vad du vill göra m
 
 ### Hur installerar jag WebdriverIO MCP?
 
-Du behöver inte installera den separat. MCP-servern körs automatiskt via npx när du konfigurerar den i din harness. Lägg till detta i din konfiguration:
+Du behöver inte installera den separat. MCP-servern körs automatiskt via npx när du konfigurerar den i din miljö. Lägg till detta i din konfiguration:
 
 ```json
 {
@@ -55,7 +55,7 @@ Du behöver inte installera den separat. MCP-servern körs automatiskt via npx n
 
 ### Behöver jag Appium för webbläsarautomatisering?
 
-Nej. Webbläsarautomatisering kräver bara att målwebbläsaren är installerad. WebdriverIO hanterar drivrutinerna automatiskt.
+Nej. Webbläsarautomatisering kräver bara att målwebbläsaren är installerad. WebdriverIO hanterar drivrutiner automatiskt.
 
 ### Behöver jag Appium för mobilautomatisering?
 
@@ -85,9 +85,9 @@ Ja. Headless är standard (`headless: true`). Be Claude att köra med synligt f�
 
 Ja. Du kan ange dimensioner när du startar webbläsaren:
 
-"Starta Chrome med en fönsterstorlek på 1920x1080"
+"Starta Chrome med fönsterstorleken 1920x1080"
 
-Dimensioner som stöds: 400–3840 pixlar breda, 400–2160 pixlar höga. Standard är 1920×1080.
+Dimensioner som stöds: 400–3840 pixlar breda, 400–2160 pixlar höga. Standard är 1280×800.
 
 ### Kan jag starta webbläsaren och navigera i ett steg?
 
@@ -104,15 +104,15 @@ Fråga helt enkelt:
 "Ta en skärmdump av den aktuella sidan"
 
 Skärmdumpar optimeras automatiskt:
-- Skalas till max 2000px
-- Komprimeras till max 1MB filstorlek
+- Skalas till maximalt 2000px
+- Komprimeras till maximalt 1MB filstorlek
 - Format: PNG eller JPEG (väljs automatiskt för optimal kvalitet)
 
 ### Kan jag interagera med iframes?
 
-Ja. Använd verktyget `switch_frame` för att växla in i en iframe med en CSS- eller XPath-selektor. Alla efterföljande anrop till `click_element`, `set_value` och `get_elements` utförs inom den valda ramen. Utelämna selektorn för att växla tillbaka till ramen på toppnivå. Iframes måste ha samma ursprung som huvudsidan.
+Ja. Använd verktyget `switch_frame` för att växla till en iframe med en CSS- eller XPath-selektor. Efterföljande verktyg agerar inuti den valda ramen tills du växlar tillbaka. Utelämna selektorn för att växla tillbaka till ramen på toppnivå. Iframes måste ha samma ursprung som huvudsidan.
 
-### Kan jag köra egen JavaScript?
+### Kan jag köra anpassad JavaScript?
 
 Ja! Använd verktyget `execute_script`:
 
@@ -121,7 +121,7 @@ Ja! Använd verktyget `execute_script`:
 
 ### Kan jag ansluta till en befintlig Chrome-session?
 
-Ja. Använd först `launch_chrome` (öppnar Chrome med fjärrfelsökning), sedan `start_session` med `attach: true`.
+Ja. Använd först `launch_chrome` (öppnar Chrome med fjärrfelsökning) och sedan `start_session` med `attach: true`.
 
 "Starta Chrome med fjärrfelsökning och anslut sedan till den"
 
@@ -150,7 +150,7 @@ Eller för en redan installerad app:
 
 Ja! För riktiga enheter behöver du enhetens UDID:
 
--   **iOS:** Anslut enheten, öppna Finder, klicka på enheten och klicka på serienumret för att visa UDID
+-   **iOS:** Anslut enheten, öppna Finder, klicka på enheten, klicka på serienumret för att visa UDID
 -   **Android:** Kör `adb devices` i terminalen
 
 Fråga sedan:
@@ -166,10 +166,10 @@ Som standard beviljas behörigheter automatiskt (`autoGrantPermissions: true`). 
 ### Vilka gester stöds?
 
 -   **Tryck:** Tryck på element eller koordinater (`tap_element`)
--   **Svep:** Svep uppåt, nedåt, åt vänster eller höger (`swipe`)
+-   **Svep:** Svep uppåt, nedåt, åt vänster eller åt höger (`swipe`)
 -   **Dra och släpp:** Dra från ett element till ett annat eller till koordinater (`drag_and_drop`)
 
-Obs: `long_press` är tillgängligt via `execute_script` med Appiums mobilkommandon.
+`long_press` är inget verktyg. Kör Appiums `mobile:`-kommando för långtryck via `execute_script`.
 
 ### Hur scrollar jag i mobilappar?
 
@@ -193,7 +193,7 @@ För appar med webbvyer kan du växla kontext:
 "Växla till webview-kontexten"
 "Växla tillbaka till native-kontexten"
 
-### Kan jag köra Appiums mobilkommandon?
+### Kan jag köra Appium-mobilkommandon?
 
 Ja! Använd verktyget `execute_script`:
 
@@ -207,7 +207,7 @@ Execute script "mobile: terminateApp" with args [{ bundleId: "com.example.app" }
 
 ### Hur vet AI-assistenten vilket element den ska interagera med?
 
-Den använder resursen `wdio://session/current/elements` eller verktyget `get_elements` för att identifiera interaktiva element på sidan/skärmen. Varje element levereras med färdiga selektorer.
+Den använder resursen `wdio://session/current/elements` eller, på mobil och Electron, verktyget `get_elements` för att identifiera interaktiva element på sidan/skärmen. Varje element levereras med färdiga selektorer. I webbläsare ger `snapshot` samma vy i form av ett tillgänglighetsträd med referenser.
 
 ### Vad händer om det finns för många element på sidan?
 
@@ -235,10 +235,11 @@ Du kan vara mer specifik:
 
 ### Vad är tillgänglighetsträdet och när ska jag använda det?
 
-Tillgänglighetsträdet ger semantisk information om sidans element (roller, namn, tillstånd). Använd `get_accessibility_tree` när:
-- `get_elements` inte returnerar förväntade element
-- Du behöver hitta element efter tillgänglighetsroll (button, link, textbox osv.)
+Tillgänglighetsträdet tillhandahåller semantisk information om sidans element (roller, namn, tillstånd). I webbläsare returnerar `snapshot` det med referenser. Använd det när:
+- Du behöver hitta element via text eller tillgänglighetsroll (button, link, textbox osv.)
 - Du behöver detaljerad semantisk information om element
+
+`get_accessibility_tree` listas endast för Electron-sessioner. Använd det där för att filtrera efter roll:
 
 "Hämta tillgänglighetsträdet filtrerat på rollerna button och link"
 
@@ -246,7 +247,9 @@ Tillgänglighetsträdet ger semantisk information om sidans element (roller, nam
 
 ### Kan jag ha flera sessioner samtidigt?
 
-Nej. MCP-servern använder en modell med en enda session. Endast en webbläsar- eller appsession kan vara aktiv åt gången.
+Ja. Ge varje session ett `name` och starta de extra sessionerna med `onExisting: "keep"` så att standardsessionen fortsätter att köras. Rikta in dig på en session med `session: "<name>"` i valfritt verktyg. Resultat från en namngiven session börjar med `[session: <name> (<id8>)]` när du riktar in dig på den eller när mer än en session är aktiv.
+
+"Starta en Firefox-session med namnet admin och låt Chrome-sessionen fortsätta köras"
 
 ### Vad händer när jag stänger en session?
 
@@ -264,7 +267,7 @@ Ja! Använd alternativet `noReset`:
 
 Detta bevarar inloggningsstatus, inställningar och annan appdata.
 
-### Vad är skillnaden mellan att stänga och koppla från?
+### Vad är skillnaden mellan att stänga och att koppla från?
 
 -   **Stäng:** Avslutar webbläsaren/appen helt
 -   **Koppla från:** Kopplar bort automatiseringen men låter webbläsaren/appen fortsätta köras
@@ -277,7 +280,7 @@ Att koppla från är användbart när du vill inspektera tillståndet manuellt e
 
 "Starta min app med newCommandTimeout på 300 sekunder"
 
-Standard är 300 sekunder. För mycket långa felsökningssessioner, prova 600 sekunder.
+Standard är 300 sekunder. För mycket långa felsökningssessioner kan du prova 600 sekunder.
 
 ## Felsökning
 
@@ -294,7 +297,7 @@ Elementet kanske inte är synligt eller har en annan selektor. Prova att:
 1. Be Claude att först hämta alla synliga element
 2. Ange en mer specifik selektor
 3. Vänta tills sidan/appen har laddats helt
-4. Använda `inViewportOnly: false` för att hitta element utanför skärmen
+4. Leta efter element utanför skärmen: på mobil eller Electron, använd `get_elements` med `inViewportOnly: false`. I webbläsare är `snapshot` inte begränsat till visningsområdet om du inte anger `viewport: true`.
 
 ### Webbläsaren startar inte
 
@@ -309,14 +312,14 @@ Detta är det vanligaste problemet när man startar mobilautomatisering.
 1. **Kontrollera att Appium körs**: `curl http://localhost:4723/status`
 2. Starta Appium vid behov: `appium`
 3. Kontrollera att din Appium-anslutning matchar servern (använd `appiumConfig` i `start_session`)
-4. Säkerställ att drivrutinerna är installerade: `appium driver list --installed`
+4. Kontrollera att drivrutinerna är installerade: `appium driver list --installed`
 
 :::tip
 MCP-servern kräver att Appium körs innan mobilsessioner startas. Se till att starta Appium först:
 ```sh
 appium
 ```
-Framtida versioner kan komma att inkludera automatisk hantering av Appium-tjänsten.
+Framtida versioner kan komma att innehålla automatisk hantering av Appium-tjänsten.
 :::
 
 ### iOS-simulatorn startar inte
@@ -334,11 +337,11 @@ Framtida versioner kan komma att inkludera automatisk hantering av Appium-tjäns
 
 ### Skärmdumpar fungerar inte
 
-1. För mobil, säkerställ att sessionen är aktiv
+1. För mobil, kontrollera att sessionen är aktiv
 2. För webbläsare, prova en annan sida (vissa sidor blockerar skärmdumpar)
-3. Kontrollera loggarna i Claude Desktop efter fel
+3. Kontrollera Claude Desktops loggar efter fel
 
-Skärmdumpar komprimeras automatiskt till max 1MB, så stora skärmdumpar fungerar men kan få lägre kvalitet.
+Skärmdumpar komprimeras automatiskt till maximalt 1MB, så stora skärmdumpar fungerar men kan ha lägre kvalitet.
 
 ## Prestanda
 
@@ -367,9 +370,9 @@ MCP-servern optimerar redan elementdetekteringen genom att tolka XML-sidkällan 
 ### Skärmdumpar är långsamma eller misslyckas
 
 Skärmdumpar optimeras automatiskt:
-- Storleksändras om de är större än 2000px
+- Storleken ändras om de är större än 2000px
 - Komprimeras för att hålla sig under 1MB
-- Konverteras till JPEG om PNG blir för stor
+- Konverteras till JPEG om PNG är för stor
 
 Denna optimering minskar bearbetningstiden och säkerställer att Claude kan hantera bilden.
 
@@ -377,7 +380,7 @@ Denna optimering minskar bearbetningstiden och säkerställer att Claude kan han
 
 ### Vilka är de nuvarande begränsningarna?
 
--   **En session:** Endast en webbläsare/app åt gången
+-   **Sessionsnamn:** Namngivna sessioner finns bara så länge serverprocessen körs
 -   **Stöd för iframes:** Iframes med samma ursprung stöds via `switch_frame`; iframes med annat ursprung är inte åtkomliga på grund av webbläsarens säkerhetsbegränsningar
 -   **Filuppladdningar:** Stöds inte direkt via verktyg
 -   **Ljud/video:** Kan inte interagera med mediauppspelning
@@ -385,7 +388,7 @@ Denna optimering minskar bearbetningstiden och säkerställer att Claude kan han
 
 ### Kan jag använda detta för produktionstestning?
 
-WebdriverIO MCP är utformat för interaktiv AI-assisterad automatisering. För CI/CD-testning i produktion bör du överväga att använda WebdriverIO:s traditionella testkörare med full programmatisk kontroll.
+WebdriverIO MCP är utformat för interaktiv AI-assisterad automatisering. För produktionstestning i CI/CD bör du överväga att använda WebdriverIOs traditionella testkörare med full programmatisk kontroll.
 
 ## Säkerhet
 
@@ -393,12 +396,12 @@ WebdriverIO MCP är utformat för interaktiv AI-assisterad automatisering. För 
 
 MCP-servern körs lokalt på din dator. All automatisering sker via lokala webbläsar-/Appium-anslutningar. Inga data skickas till externa servrar utöver det du uttryckligen navigerar till.
 
-När du använder HTTP-transportläget (`--http`) accepterar servern som standard endast anslutningar från `localhost`; använd `--allowedHosts` och `--allowedOrigins` för att styra åtkomsten. Se [Transport](./transport) för mer information.
+När HTTP-transportläget (`--http`) används accepterar servern som standard endast anslutningar från `localhost`; använd `--allowedHosts` och `--allowedOrigins` för att styra åtkomsten. Se [Transport](./transport) för mer information.
 
 ### Kan Claude komma åt mina lösenord?
 
 Claude kan se sidinnehåll och interagera med element, men:
--   Lösenord i fält av typen `<input type="password">` är maskerade
+-   Lösenord i `<input type="password">`-fält är maskerade
 -   Du bör undvika att automatisera känsliga inloggningsuppgifter
 -   Använd testkonton för automatisering
 

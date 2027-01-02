@@ -4,9 +4,9 @@ title: Filnedladdning
 description: "Konfigurera nedladdningskataloger för Chrome, Firefox och Edge, vänta på att nedladdningar slutförs och verifiera nedladdade filer i olika webbläsare."
 ---
 
-Vid automatisering av filnedladdningar i webbtestning är det viktigt att hantera dem konsekvent i olika webbläsare för att säkerställa tillförlitlig testkörning.
+När man automatiserar filnedladdningar i webbtestning är det viktigt att hantera dem konsekvent i olika webbläsare för att säkerställa tillförlitlig testkörning.
 
-Här presenterar vi bästa praxis för filnedladdningar och visar hur du konfigurerar nedladdningskataloger för **Google Chrome**, **Mozilla Firefox** och **Microsoft Edge**.
+Här presenterar vi bästa praxis för filnedladdningar och visar hur man konfigurerar nedladdningskataloger för **Google Chrome**, **Mozilla Firefox** och **Microsoft Edge**.
 
 ## Nedladdningssökvägar
 
@@ -24,7 +24,7 @@ const downloadPath = path.join(__dirname, 'downloads');
 
 ## Väntestrategier
 
-Om du inte implementerar lämpliga väntestrategier kan det leda till kapplöpningstillstånd (race conditions) eller opålitliga tester, särskilt när det gäller att nedladdningar slutförs. Implementera **explicita** väntestrategier för att vänta på att filnedladdningar slutförs, vilket säkerställer synkronisering mellan teststegen.
+Om man inte implementerar korrekta väntestrategier kan det leda till race conditions eller opålitliga tester, särskilt när det gäller att nedladdningar slutförs. Implementera **explicita** väntestrategier för att vänta på att filnedladdningar slutförs, vilket säkerställer synkronisering mellan teststegen.
 
 ```javascript
 // 👎
@@ -38,7 +38,7 @@ await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 
 ## Konfigurera nedladdningskataloger
 
-För att åsidosätta beteendet för filnedladdning i **Google Chrome**, **Mozilla Firefox** och **Microsoft Edge** anger du nedladdningskatalogen i WebDriverIO-capabilities:
+För att åsidosätta beteendet för filnedladdning i **Google Chrome**, **Mozilla Firefox** och **Microsoft Edge**, ange nedladdningskatalogen i WebDriverIO-capabilities:
 
 <Tabs
 defaultValue="chrome"
@@ -81,11 +81,11 @@ https://github.com/webdriverio/example-recipes/blob/84dda93011234d0b2a34ee0cfb3c
 
 </Tabs>
 
-För ett exempel på en implementation, se [WebdriverIO Test Download Behavior Recipe](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior).
+För ett exempel på implementering, se [WebdriverIO Test Download Behavior Recipe](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior).
 
 ## Konfigurera nedladdningar i Chromium-webbläsare
 
-Så här ändrar du nedladdningssökvägen för __Chromium-baserade__ webbläsare (som Chrome, Edge, Brave m.fl.) med hjälp av WebDriverIOs `getPuppeteer`-metod för att komma åt Chrome DevTools.
+För att ändra nedladdningssökvägen för __Chromium-baserade__ webbläsare (som Chrome, Edge, Brave osv.) kan du använda WebDriverIOs metod `getPuppeteer` för att komma åt Chrome DevTools.
 
 ```javascript
 const page = await browser.getPuppeteer();
@@ -97,16 +97,16 @@ await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downlo
 
 ## Hantera flera filnedladdningar
 
-När du hanterar scenarier som omfattar flera filnedladdningar är det viktigt att implementera strategier för att hantera och validera varje nedladdning på ett effektivt sätt. Överväg följande tillvägagångssätt:
+I scenarier som involverar flera filnedladdningar är det viktigt att implementera strategier för att hantera och validera varje nedladdning effektivt. Överväg följande tillvägagångssätt:
 
-__Sekventiell nedladdningshantering:__ Ladda ner filer en i taget och verifiera varje nedladdning innan nästa påbörjas för att säkerställa ordnad körning och korrekt validering.
+__Sekventiell hantering av nedladdningar:__ Ladda ner filer en i taget och verifiera varje nedladdning innan nästa påbörjas för att säkerställa ordnad körning och korrekt validering.
 
-__Parallell nedladdningshantering:__ Använd tekniker för asynkron programmering för att starta flera filnedladdningar samtidigt och därmed optimera testkörningstiden. Implementera robusta valideringsmekanismer för att verifiera alla nedladdningar när de är slutförda.
+__Parallell hantering av nedladdningar:__ Använd asynkrona programmeringstekniker för att påbörja flera filnedladdningar samtidigt och därmed optimera testkörningstiden. Implementera robusta valideringsmekanismer för att verifiera alla nedladdningar när de är slutförda.
 
 ## Att tänka på gällande kompatibilitet mellan webbläsare
 
-Även om WebDriverIO tillhandahåller ett enhetligt gränssnitt för webbläsarautomatisering är det viktigt att ta hänsyn till skillnader i webbläsares beteende och funktioner. Överväg att testa din filnedladdningsfunktionalitet i olika webbläsare för att säkerställa kompatibilitet och konsekvens.
+Även om WebDriverIO tillhandahåller ett enhetligt gränssnitt för webbläsarautomatisering är det viktigt att ta hänsyn till skillnader i webbläsarnas beteende och funktioner. Överväg att testa din filnedladdningsfunktionalitet i olika webbläsare för att säkerställa kompatibilitet och konsekvens.
 
-__Webbläsarspecifika konfigurationer:__ Justera inställningar för nedladdningssökvägar och väntestrategier för att hantera skillnader i beteende och inställningar mellan Chrome, Firefox, Edge och andra webbläsare som stöds.
+__Webbläsarspecifika konfigurationer:__ Anpassa inställningar för nedladdningssökvägar och väntestrategier för att hantera skillnader i beteende och inställningar mellan Chrome, Firefox, Edge och andra webbläsare som stöds.
 
-__Kompatibilitet mellan webbläsarversioner:__ Uppdatera regelbundet dina versioner av WebDriverIO och webbläsare för att dra nytta av de senaste funktionerna och förbättringarna, samtidigt som du säkerställer kompatibilitet med din befintliga testsvit.
+__Kompatibilitet med webbläsarversioner:__ Uppdatera regelbundet dina versioner av WebDriverIO och webbläsare för att dra nytta av de senaste funktionerna och förbättringarna, samtidigt som du säkerställer kompatibilitet med din befintliga testsvit.

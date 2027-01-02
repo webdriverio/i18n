@@ -3,24 +3,24 @@ id: mock
 title: O Objeto Mock
 ---
 
-O objeto mock é um objeto que representa um mock de rede e contém informações sobre as requisições que correspondem aos `url` e `filterOptions` fornecidos. Ele pode ser obtido usando o comando [`mock`](/docs/api/browser/mock).
+O objeto mock é um objeto que representa um mock de rede e contém informações sobre as requisições que corresponderam aos `url` e `filterOptions` fornecidos. Ele pode ser obtido usando o comando [`mock`](/docs/api/browser/mock).
 
 :::info
 
-Observe que o uso do comando `mock` requer suporte ao protocolo Chrome DevTools.
-Esse suporte existe se você executar os testes localmente em um navegador baseado em Chromium ou se
+Observe que usar o comando `mock` requer suporte ao protocolo Chrome DevTools.
+Esse suporte existe se você executar testes localmente em um navegador baseado em Chromium ou se
 usar um Selenium Grid v4 ou superior. Este comando __não__ pode ser usado ao executar
 testes automatizados na nuvem. Saiba mais na seção [Protocolos de Automação](/docs/automationProtocols).
 
 :::
 
-Você pode ler mais sobre como fazer mock de requisições e respostas no WebdriverIO em nosso guia [Mocks e Spies](/docs/mocksandspies).
+Você pode ler mais sobre como simular requisições e respostas no WebdriverIO em nosso guia [Mocks e Spies](/docs/mocksandspies).
 
 ## Multi-remote
 
-Em um navegador [multi-remote](/docs/multiremote), [`browser.mock()`](/docs/api/browser/mock) retorna um `MultiRemoteMock` em vez deste objeto. `instances` lista os nomes dos navegadores, e `getInstance(name)` retorna o `Mock` desse navegador. `respond()`, `restore()` e os outros métodos abaixo são executados em todas as instâncias. `calls` permanece no mock de cada instância: `mock.getInstance('myChromeBrowser').calls`.
+Em um navegador [multi-remote](/docs/multiremote), [`browser.mock()`](/docs/api/browser/mock) retorna um `MultiRemoteMock` em vez deste objeto. `instances` lista os nomes dos navegadores, e `getInstance(name)` retorna o `Mock` para esse navegador. `respond()`, `restore()` e os outros métodos abaixo são executados em todas as instâncias. `calls` permanece no mock de cada instância: `mock.getInstance('myChromeBrowser').calls`.
 
-`getInstance` lança `Multi-remote object has no instance named "<name>"` quando `name` não é um dos valores de `instances`.
+`getInstance` lança `Multi-remote object has no instance named "<name>"` quando `name` não é um dos `instances`.
 
 ## Propriedades
 
@@ -119,7 +119,29 @@ interface MatchEvent {
 
 ### `continue`
 
-Este evento é emitido quando a resposta de rede não foi sobrescrita nem interrompida, ou se a resposta já foi enviada por outro mock. O `requestId` é passado no callback do evento.
+Este evento é emitido quando a resposta de rede não foi sobrescrita nem interrompida, ou se a resposta já foi enviada por outro mock. `requestId` é passado no callback do evento.
+
+## Qual mock responde a uma requisição
+
+Vários mocks podem corresponder a uma requisição. Em cada fase da requisição (antes de a requisição ser enviada e quando a resposta começa), um mock atua sobre ela, nesta ordem:
+
+1. Um mock que atua (`respond`, `abort`, `request`) prevalece sobre um mock que apenas deixa a requisição passar, como um spy ou um mock que esgotou suas chamadas `once`.
+2. Um mock de uma aba ou de um teste paralelo prevalece sobre um mock de toda a sessão criado com `browser.mock()`.
+3. O mock que foi criado primeiro vence.
+
+Os outros mocks emitem `continue` para esta requisição. Um `abort()` que cede a vez e faz a requisição falhar quando a resposta começa emite `fail` em vez disso.
+
+Cada fase tem seu próprio vencedor, então dois mocks podem atuar sobre uma mesma requisição. Por exemplo, uma sobrescrita `request()` de uma aba pode alterar a requisição e, em seguida, um `respond()` de toda a sessão pode substituir a resposta.
+
+`browser.mock()` substitui um mock existente somente quando a definição de URL e o escopo (toda a sessão, aba ou teste paralelo) são os mesmos.
+
+Se um mock aguarda a resposta (por exemplo, com um filtro `statusCode`) e a resposta não corresponde, o próximo mock nesta ordem responde no Chrome. No Firefox, um mock que aguarda a resposta não pode enviar um corpo depois que a requisição saiu. Ele cede a vez a um mock que responde antecipadamente, e o WebdriverIO registra um aviso para cada um desses mocks.
+
+Um mock que cede a vez antes de a requisição ser enviada permite que a requisição chegue ao servidor. Sua sobrescrita `request()` ou `redirect()` não se aplica a esta requisição. Isso também vale para um `abort()` e para um `respond()` com `fetchResponse: false`. Quando esse `respond()` responde na fase da resposta, ele envia o status 200, ou sua opção `statusCode`. No Firefox, ele não pode enviar um corpo na fase da resposta, então a resposta real é repassada. No Chrome, um `abort()` de toda a sessão que cede a vez a um mock que aguarda a resposta faz a requisição falhar somente depois que o servidor respondeu, e somente quando a resposta não corresponde ao filtro desse mock. A mesma transferência se aplica entre dois mocks `browser.mock()` quando o mais antigo aguarda a resposta. No Firefox, o `abort()` vence antes de a requisição ser enviada.
+
+Se uma função de filtro ou um manipulador do evento `request` de um mock correspondente lançar um erro, o WebdriverIO registra o erro e faz a requisição falhar.
+
+Esta ordem se aplica aos mocks de um objeto browser. Dois clientes `attach()` de uma mesma sessão não a compartilham: um mock de um cliente não cede a vez a um mock do outro cliente. Mas um `browser.mock()` com a mesma definição de URL em um cliente substitui o mock do outro cliente, porque ambos os clientes usam a mesma sessão.
 
 ## Exemplos
 
@@ -152,7 +174,7 @@ browser.addCommand('loadPageWithout404', (url, {selector, predicate}) => new Pro
 
     await this.url(url).catch(reject)
 
-    // aguardando aqui, porque algumas requisições ainda podem estar pendentes
+    // aguardando aqui, pois algumas requisições ainda podem estar pendentes
     if (selector) {
         await this.$(selector).waitForExist().catch(reject)
     }
@@ -177,16 +199,16 @@ firstMock.respondOnce({id: 3, title: 'three'})
 secondMock.respond({id: 4, title: 'four'})
 
 firstMock.on('overwrite', () => {
-    // dispara para a primeira requisição para '**/foo/**'
+    // disparado para a primeira requisição para '**/foo/**'
 }).on('continue', () => {
-    // dispara para as demais requisições para '**/foo/**'
+    // disparado para as demais requisições para '**/foo/**'
 })
 
 secondMock.on('continue', () => {
-    // dispara para a primeira requisição para '**/foo/bar/**'
+    // disparado para a primeira requisição para '**/foo/bar/**'
 }).on('overwrite', () => {
-    // dispara para as demais requisições para '**/foo/bar/**'
+    // disparado para as demais requisições para '**/foo/bar/**'
 })
 ```
 
-Neste exemplo, `firstMock` foi definido primeiro e possui uma chamada `respondOnce`, então o valor de resposta de `secondMock` não será usado para a primeira requisição, mas será usado para as demais.
+Neste exemplo, `firstMock` foi definido primeiro e tem uma chamada `respondOnce`, então o valor de resposta de `secondMock` não será usado para a primeira requisição. Depois que `firstMock` usou sua resposta, ele apenas deixa as requisições passarem, então o valor de resposta de `secondMock` é usado para as demais.

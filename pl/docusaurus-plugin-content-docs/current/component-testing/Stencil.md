@@ -4,11 +4,11 @@ title: Stencil
 description: "Skonfiguruj browser runner WebdriverIO dla komponentów Stencil, renderuj je za pomocą funkcji pomocniczej render i czekaj na aktualizacje elementów."
 ---
 
-[Stencil](https://stenciljs.com/) to biblioteka do tworzenia wielokrotnego użytku, skalowalnych bibliotek komponentów. Możesz testować komponenty Stencil bezpośrednio w prawdziwej przeglądarce, korzystając z WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
+[Stencil](https://stenciljs.com/) to biblioteka do tworzenia wielokrotnego użytku, skalowalnych bibliotek komponentów. Możesz testować komponenty Stencil bezpośrednio w prawdziwej przeglądarce, używając WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
 
 ## Konfiguracja
 
-Aby skonfigurować WebdriverIO w swoim projekcie Stencil, postępuj zgodnie z [instrukcjami](/docs/component-testing#set-up) w naszej dokumentacji dotyczącej testowania komponentów. Upewnij się, że w opcjach runnera wybrałeś `stencil` jako preset, np.:
+Aby skonfigurować WebdriverIO w swoim projekcie Stencil, postępuj zgodnie z [instrukcjami](/docs/component-testing#set-up) w naszej dokumentacji testowania komponentów. Upewnij się, że wybrałeś `stencil` jako preset w opcjach runnera, np.:
 
 ```js
 // wdio.conf.js
@@ -66,7 +66,7 @@ export class MyName {
 
 ### `render`
 
-W swoim teście użyj metody `render` z `@wdio/browser-runner/stencil`, aby dołączyć komponent do strony testowej. Do interakcji z komponentem zalecamy używanie poleceń WebdriverIO, ponieważ zachowują się one bardziej podobnie do rzeczywistych interakcji użytkownika, np.:
+W swoim teście użyj metody `render` z `@wdio/browser-runner/stencil`, aby dołączyć komponent do strony testowej. Do interakcji z komponentem zalecamy używanie poleceń WebdriverIO, ponieważ zachowują się one bardziej jak rzeczywiste interakcje użytkownika, np.:
 
 ```tsx title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -93,21 +93,21 @@ Metoda `render` udostępnia następujące opcje:
 
 ##### `components`
 
-Tablica komponentów do przetestowania. Klasy komponentów można zaimportować do pliku spec, a następnie dodać ich referencje do tablicy `component`, aby mogły być używane w całym teście.
+Tablica komponentów do przetestowania. Klasy komponentów można zaimportować do pliku spec, a następnie ich referencję należy dodać do tablicy `component`, aby można było ich używać w całym teście.
 
 __Typ:__ `CustomElementConstructor[]`<br />
 __Domyślnie:__ `[]`
 
 ##### `flushQueue`
 
-Jeśli ustawione na `false`, kolejka renderowania nie jest opróżniana podczas początkowej konfiguracji testu.
+Jeśli `false`, kolejka renderowania nie jest opróżniana podczas początkowej konfiguracji testu.
 
 __Typ:__ `boolean`<br />
 __Domyślnie:__ `true`
 
 ##### `template`
 
-Początkowy JSX używany do wygenerowania testu. Użyj `template`, gdy chcesz zainicjalizować komponent za pomocą jego właściwości zamiast atrybutów HTML. Renderuje on określony szablon (JSX) do `document.body`.
+Początkowy JSX używany do wygenerowania testu. Użyj `template`, gdy chcesz zainicjować komponent za pomocą jego właściwości, a nie atrybutów HTML. Wyrenderuje on określony szablon (JSX) w `document.body`.
 
 __Typ:__ `JSX.Template`
 
@@ -132,7 +132,7 @@ __Domyślnie:__ `false`
 
 ##### `attachStyles`
 
-Domyślnie style nie są dołączane do DOM i nie są odzwierciedlane w serializowanym HTML. Ustawienie tej opcji na `true` spowoduje uwzględnienie stylów komponentu w serializowanym wyniku.
+Domyślnie style nie są dołączane do DOM i nie są odzwierciedlane w zserializowanym HTML. Ustawienie tej opcji na `true` spowoduje uwzględnienie stylów komponentu w serializowanym wyniku.
 
 __Typ:__ `boolean`<br />
 __Domyślnie:__ `false`
@@ -143,7 +143,7 @@ Metoda `render` zwraca obiekt środowiska, który udostępnia pewne funkcje pomo
 
 ##### `flushAll`
 
-Po wprowadzeniu zmian w komponencie, takich jak aktualizacja właściwości lub atrybutu, strona testowa nie stosuje zmian automatycznie. Aby poczekać na aktualizację i ją zastosować, wywołaj `await flushAll()`
+Po wprowadzeniu zmian w komponencie, takich jak aktualizacja właściwości lub atrybutu, strona testowa nie stosuje tych zmian automatycznie. Aby poczekać na aktualizację i ją zastosować, wywołaj `await flushAll()`
 
 __Typ:__ `() => void`
 

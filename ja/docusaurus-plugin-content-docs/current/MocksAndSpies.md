@@ -1,14 +1,14 @@
 ---
 id: mocksandspies
 title: リクエストのモックとスパイ
-description: "browser.mock を使ってテスト内でネットワークリクエストとレスポンスをモックし、リクエストを中断したり、スパイで呼び出しを検査したりします。"
+description: "browser.mock を使用してテスト内でネットワークリクエストとレスポンスをモックし、リクエストを中断したり、スパイで呼び出しを検査したりします。"
 ---
 
-WebdriverIO には、ネットワークレスポンスを変更するための機能が組み込まれています。これにより、バックエンドやモックサーバーをセットアップすることなく、フロントエンドアプリケーションのテストに集中できます。テスト内で REST API リクエストなどの Web リソースに対するカスタムレスポンスを定義し、動的に変更することができます。
+WebdriverIO には、ネットワークレスポンスを変更するための組み込みサポートが備わっており、バックエンドやモックサーバーをセットアップすることなく、フロントエンドアプリケーションのテストに集中できます。テスト内で REST API リクエストなどの Web リソースに対するカスタムレスポンスを定義し、それらを動的に変更できます。
 
 :::info
 
-`mock` コマンドを使用するには、WebDriver Bidi のサポートが必要です。通常、Chromium ベースのブラウザや Firefox でローカルにテストを実行する場合、また Selenium Grid v4 以上を使用する場合はサポートされています。クラウドでテストを実行する場合は、クラウドプロバイダーが WebDriver Bidi をサポートしていることを確認してください。
+`mock` コマンドを使用するには、WebDriver Bidi のサポートが必要です。これは通常、Chromium ベースのブラウザや Firefox でローカルにテストを実行する場合、また Selenium Grid v4 以降を使用する場合に該当します。クラウドでテストを実行する場合は、クラウドプロバイダーが WebDriver Bidi をサポートしていることを確認してください。
 
 :::
 
@@ -20,16 +20,16 @@ WebdriverIO には、ネットワークレスポンスを変更するための�
 // "/users/list" で終わるすべてのリソースをモックする
 const userListMock = await browser.mock('*/users/list')
 
-// または、ヘッダーやステータスコードでリソースをフィルタリングして
-// モックを指定することもできます。JSON リソースへの成功したリクエストのみをモックします
+// またはヘッダーやステータスコードでリソースをフィルタリングして
+// モックを指定することもできます。json リソースへの成功したリクエストのみをモックします
 const strictMock = await browser.mock('*', {
-    // すべての JSON レスポンスをモックする
+    // すべての json レスポンスをモックする
     requestHeaders: { 'Content-Type': 'application/json' },
     // 成功したもの
     statusCode: 200
 })
 
-// 文字列の代わりに `URLPattern` を渡すこともできます。この polyfill は
+// 文字列の代わりに `URLPattern` を渡すこともできます。このポリフィルは
 // ネイティブの URLPattern をサポートしていないランタイムでも動作します
 import { URLPattern } from 'urlpattern-polyfill'
 const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' }))
@@ -39,21 +39,21 @@ const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' 
 
 単一の `*` は `/` を含む任意の文字にマッチします。文字列パターンでは、WebdriverIO は `**` を `*` に変換するため、`'**/api/**'` は `'*/api/*'` と同じです。
 
-同じ URL パターンと同じフィルターオプションを持つ 2 つ目のモックは、1 つ目のモックを置き換えます。WebdriverIO は 1 つ目のモックをリストアするため、そのモックはリクエストを変更したり呼び出しを記録したりしなくなります。両方のモックを保持するには、異なるフィルターオプションを指定してください。例えば、文字列 `'**/users'` と `'*/users'` は同じモックですが、`'*/users'` と `{ method: 'POST' }` を指定した `'*/users'` は 2 つの異なるモックです。
+同じ URL パターンと同じフィルターオプションを持つ 2 つ目のモックは、最初のモックを置き換えます。WebdriverIO は最初のモックを復元するため、そのモックはリクエストを変更したり呼び出しを記録したりしなくなります。両方のモックを保持するには、異なるフィルターオプションを指定してください。たとえば、文字列 `'**/users'` と `'*/users'` は同じモックですが、`'*/users'` と `{ method: 'POST' }` を指定した `'*/users'` は 2 つの別々のモックです。
 
 :::
 
 :::warning
 
-WebdriverIO は `URLPattern` オブジェクトを変更しません。オブジェクトでは単一の `*` を使用してください。`{ pathname: '**/api/**' }` のように固定テキストの前にワイルドカードを繰り返すと、マッチしない長い URL に対するマッチングが非常に遅くなり、テストがフリーズする可能性があります。[issue #13548](https://github.com/webdriverio/webdriverio/issues/13548) を参照してください。
+WebdriverIO は `URLPattern` オブジェクトを変更しません。オブジェクトでは単一の `*` を使用してください。`{ pathname: '**/api/**' }` のように固定テキストの前にワイルドカードを繰り返すと、マッチしない長い URL に対してマッチングが非常に遅くなり、テストがフリーズする可能性があります。[issue #13548](https://github.com/webdriverio/webdriverio/issues/13548) を参照してください。
 
-コンポーネントテストでは、ランナーのトラフィックがインターセプトの対象外になるよう、固定のプロトコルとホスト名を使用してください。詳しくは[コンポーネントテストのリクエストモック](/docs/component-testing/mocking#requests)を参照してください。
+コンポーネントテストでは、ランナーのトラフィックをインターセプトの対象外にするために、固定のプロトコルとホスト名を使用してください。[コンポーネントテストのリクエストモック](/docs/component-testing/mocking#requests)を参照してください。
 
 :::
 
 ## カスタムレスポンスの指定
 
-モックを定義したら、それに対するカスタムレスポンスを定義できます。カスタムレスポンスには、JSON を返すオブジェクト、カスタムフィクスチャを返すローカルファイル、またはレスポンスをインターネット上のリソースに置き換える Web リソースのいずれかを指定できます。
+モックを定義したら、そのモックに対するカスタムレスポンスを定義できます。カスタムレスポンスには、JSON で応答するためのオブジェクト、カスタムフィクスチャで応答するためのローカルファイル、またはレスポンスをインターネット上のリソースに置き換えるための Web リソースを指定できます。
 
 ### API リクエストのモック
 
@@ -84,7 +84,7 @@ console.log(await $$('#todo-list li').map(el => el.getText()))
 // 出力: "[ 'Injected (non) completed Todo', 'Injected completed Todo' ]"
 ```
 
-次のようにモックレスポンスのパラメータを渡すことで、レスポンスヘッダーやステータスコードも変更できます:
+次のようにモックレスポンスのパラメータを渡すことで、レスポンスヘッダーやステータスコードを変更することもできます:
 
 ```js
 mock.respond({ ... }, {
@@ -95,7 +95,7 @@ mock.respond({ ... }, {
 })
 ```
 
-モックがバックエンドを一切呼び出さないようにしたい場合は、`fetchResponse` フラグに `false` を渡します。
+モックがバックエンドをまったく呼び出さないようにしたい場合は、`fetchResponse` フラグに `false` を渡します。
 
 ```js
 mock.respond({ ... }, {
@@ -104,19 +104,18 @@ mock.respond({ ... }, {
 })
 ```
 
-`fetchResponse: false` はバックエンドを一切呼び出しません。`statusCode` または `responseHeaders` フィルターを指定して作成されたモックは、マッチするかどうかを判断するためにそのレスポンスを必要とするため、これらを組み合わせると `respond()` と `respondOnce()` はエラーをスローします。レスポンスフィルターを削除するか、`fetchResponse` を未設定のままにして、モックがバックエンドのレスポンスを読み取ってから置き換えられるようにしてください。
+`fetchResponse: false` はバックエンドを一切呼び出しません。`statusCode` または `responseHeaders` フィルターを指定して作成されたモックは、マッチするかどうかを判断するためにそのレスポンスを必要とするため、これらを組み合わせると `respond()` と `respondOnce()` はエラーをスローします。レスポンスフィルターを削除するか、`fetchResponse` を未設定のままにして、モックがバックエンドのレスポンスを読み取った後に置き換えられるようにしてください。
 
 カスタムレスポンスはフィクスチャファイルに保存し、次のようにテスト内で読み込むことをお勧めします:
 
 ```js
-// JSON import assertions をサポートするには Node.js v16.14.0 以上が必要です
-import responseFixture from './__fixtures__/apiResponse.json' assert { type: 'json' }
+import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json' }
 mock.respond(responseFixture)
 ```
 
 ### テキストリソースのモック
 
-JavaScript や CSS ファイル、その他のテキストベースのリソースを変更したい場合は、ファイルパスを渡すだけで、WebdriverIO が元のリソースをそれに置き換えます。例:
+JavaScript や CSS ファイル、その他のテキストベースのリソースを変更したい場合は、ファイルパスを渡すだけで、WebdriverIO が元のリソースをそのファイルに置き換えます。例:
 
 ```js
 const scriptMock = await browser.mock('*/script.min.js')
@@ -128,7 +127,7 @@ scriptMock.respond('alert("I am a mocked resource")')
 
 ### Web リソースのリダイレクト
 
-目的のレスポンスがすでに Web 上にホストされている場合は、Web リソースを別の Web リソースに置き換えることもできます。これは個々のページリソースだけでなく、Web ページ自体にも機能します。例:
+目的のレスポンスがすでに Web 上でホストされている場合は、Web リソースを別の Web リソースに置き換えることもできます。これは個々のページリソースだけでなく、Web ページ自体にも機能します。例:
 
 ```js
 const pageMock = await browser.mock('https://google.com/')
@@ -139,7 +138,7 @@ console.log(await browser.getTitle()) // "WebdriverIO · Next-gen browser and mo
 
 ### 動的レスポンス
 
-モックレスポンスが元のリソースのレスポンスに依存する場合は、元のレスポンスをパラメータとして受け取り、その戻り値に基づいてモックを設定する関数を渡すことで、リソースを動的に変更することもできます。例:
+モックレスポンスが元のリソースのレスポンスに依存する場合は、元のレスポンスをパラメータとして受け取る関数を渡し、その戻り値に基づいてモックを設定することで、リソースを動的に変更することもできます。例:
 
 ```js
 const mock = await browser.mock('https://todo-backend-express-knex.herokuapp.com/', {
@@ -193,7 +192,7 @@ mock.abort('Failed')
 
 ## スパイ
 
-すべてのモックは自動的にスパイとなり、ブラウザがそのリソースに対して行ったリクエストの数をカウントします。モックにカスタムレスポンスや中断理由を適用しない場合、通常受け取るデフォルトのレスポンスで処理が続行されます。これにより、例えば特定の API エンドポイントに対してブラウザが何回リクエストを行ったかを確認できます。
+すべてのモックは自動的にスパイとなり、ブラウザがそのリソースに対して行ったリクエストの数をカウントします。モックにカスタムレスポンスや中断理由を適用しない場合、通常受け取るデフォルトのレスポンスで処理が続行されます。これにより、ブラウザが特定の API エンドポイントなどに対してリクエストを行った回数を確認できます。
 
 ```js
 const mock = await browser.mock('*/user', { method: 'post' })
@@ -212,7 +211,7 @@ expect(mock.calls.length).toBe(1)
 expect(mock.calls[0].body).toEqual({ success: true })
 ```
 
-マッチするリクエストがレスポンスを返すまで待機する必要がある場合は、`mock.waitForResponse(options)` を使用してください。API リファレンス: [waitForResponse](/docs/api/mock/waitForResponse) を参照してください。
+マッチするリクエストがレスポンスを返すまで待機する必要がある場合は、`mock.waitForResponse(options)` を使用してください。API リファレンス [waitForResponse](/docs/api/mock/waitForResponse) を参照してください。
 
 ## マルチリモート
 
@@ -222,7 +221,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 const mock = await browser.mock('*/user', { method: 'post' })
 mock.respond({ success: true })
 
-// 各セッションがリクエストを送信するよう、すべてのブラウザでユーザーを登録する
+// 各セッションがリクエストを送信するように、すべてのブラウザでユーザーを登録する
 await browser.$('#username').setValue('randomUser')
 await browser.$('#password').setValue('password123')
 await browser.$('#password_repeat').setValue('password123')
@@ -234,7 +233,7 @@ expect(mock.getInstance('myChromeBrowser').calls).toHaveLength(1)
 expect(mock.getInstance('myFirefoxBrowser').calls).toHaveLength(1)
 ```
 
-`mock.instances` は、モックが作成された順にそれらの名前を列挙します。名前がそのリストにない場合、`getInstance` は `Multi-remote object has no instance named "<name>"` をスローします。`browser.select('myFirefoxBrowser', 'myChromeBrowser')` から作成されたモックでは Firefox が先に列挙されるため、`browser.instances` とは順序が異なる場合があります。
+`mock.instances` は、モックが作成された順序でそれらの名前を列挙します。名前がそのリストにない場合、`getInstance` は `Multi-remote object has no instance named "<name>"` をスローします。`browser.select('myFirefoxBrowser', 'myChromeBrowser')` から作成されたモックでは Firefox が最初に列挙されるため、`browser.instances` とは順序が異なる場合があります。
 
 1 つのブラウザのみをスタブするには、そのインスタンスで `mock()` を呼び出します:
 

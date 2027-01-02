@@ -4,7 +4,7 @@ title: Testrunner
 description: "Installez le testrunner WDIO depuis @wdio/cli et utilisez ses commandes config, run, install, repl et session pour configurer et exécuter vos suites de tests."
 ---
 
-Le testrunner de WebdriverIO exécute votre suite de tests à partir d'un fichier de configuration. Il démarre un worker par capability, met en place votre framework, vos services et vos reporters, et exécute les specs en parallèle. Utilisez-le pour tous vos projets de test ; n'utilisez le [mode standalone](/docs/setuptypes) que lorsque vous intégrez WebdriverIO dans vos propres outils.
+Le testrunner de WebdriverIO exécute votre suite de tests à partir d'un fichier de configuration. Il démarre un worker par capability, connecte votre framework, vos services et vos reporters, et exécute les specs en parallèle. Utilisez-le pour tous vos projets de test ; n'utilisez le [mode standalone](/docs/setuptypes) que lorsque vous intégrez WebdriverIO dans vos propres outils.
 
 Le testrunner est fourni dans le package `@wdio/cli` :
 
@@ -74,7 +74,7 @@ La commande `config` lance l'assistant de configuration et crée un fichier `wdi
 npx wdio config
 ```
 
-Passez `--yes` pour utiliser les valeurs par défaut (Mocha, Chrome et page objects) sans invite. Chaque question de l'assistant dispose également d'un flag, ce qui vous permet de répondre à certaines ou à toutes les questions depuis la ligne de commande :
+Passez `--yes` pour utiliser les valeurs par défaut (Mocha, Chrome et page objects) sans aucune question. Chaque question de l'assistant possède également un flag, vous pouvez donc répondre à certaines ou à toutes les questions directement en ligne de commande :
 
 ```sh
 npx wdio config --yes --framework cucumber --no-typescript --reporters spec,junit
@@ -96,7 +96,7 @@ L'assistant installe les packages avec le gestionnaire de packages qui l'exécut
 
 ### `wdio run`
 
-> Il s'agit de la commande par défaut pour exécuter votre configuration.
+> C'est la commande par défaut pour exécuter votre configuration.
 
 La commande `run` charge votre fichier de configuration et exécute vos tests. Les options de ligne de commande remplacent les options correspondantes du fichier de configuration.
 
@@ -118,6 +118,8 @@ Options :
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -153,7 +155,7 @@ Options :
 Exemples :
 
 ```sh
-# exécuter une suite
+# exécuter une seule suite
 npx wdio run wdio.conf.ts --suite login
 
 # exécuter le premier de quatre shards, par ex. dans une matrice CI
@@ -172,7 +174,7 @@ npx wdio run wdio.conf.ts --spec ./features/login.feature:5
 # utiliser un tsconfig.json personnalisé
 npx wdio run wdio.conf.ts --tsConfigPath=./configs/bdd-tsconfig.json
 
-# mettre en pause les tests en échec et browser.debug() pour qu'un agent de codage puisse les inspecter
+# mettre en pause les tests en échec et browser.debug() pour qu'un agent de code puisse les inspecter
 npx wdio run wdio.conf.ts --debug=agent
 ```
 
@@ -259,7 +261,7 @@ Se connecter à une [`wdio session`](/docs/session) en cours au lieu de démarre
 npx wdio repl --session default
 ```
 
-`repl` accepte les options de connexion de la [commande run](#wdio-run) (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) ainsi que ces options mobiles. Utilisez les formes longues `--user` et `--udid` : `-u` est l'alias court des deux.
+`repl` accepte les options de connexion de la [commande run](#wdio-run) (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) ainsi que les options mobiles suivantes. Utilisez les formes longues `--user` et `--udid` : `-u` est l'alias court des deux.
 
 ```
 -v, --platformVersion  Version of OS for mobile devices                 [string]
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-La commande `session` pilote un navigateur, une application mobile ou une application de bureau depuis le shell, une commande par appel. Elle est conçue pour les agents de codage : ils ouvrent une session, prennent des snapshots, cliquent et saisissent du texte, puis exportent ce qu'ils ont fait sous forme de test. Consultez [wdio session](/docs/session) pour le workflow et [Commandes wdio session](/docs/session-commands) pour toutes les actions.
+La commande `session` pilote un navigateur, une application mobile ou une application de bureau depuis le shell, une commande par appel. Elle est conçue pour les agents de code : ils ouvrent une session, prennent des snapshots, cliquent et saisissent du texte, puis exportent ce qu'ils ont fait sous forme de test. Consultez [wdio session](/docs/session) pour le workflow et [Commandes wdio session](/docs/session-commands) pour toutes les actions.
 
 ```sh
 npx wdio session --help

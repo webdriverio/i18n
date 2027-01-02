@@ -1,32 +1,33 @@
 ---
 id: multiremote
-title: Мультиремоут
+title: Multi-remote
+description: "Керуйте кількома сесіями браузерів або пристроїв з одного тесту за допомогою multi-remote в автономному режимі або з WDIO testrunner."
 ---
 
-WebdriverIO дозволяє запускати кілька автоматизованих сесій в одному тесті. Це зручно, коли ви тестуєте функції, що вимагають кількох користувачів (наприклад, чат або WebRTC додатки).
+WebdriverIO дозволяє запускати кілька автоматизованих сесій в одному тесті. Це стає в пригоді, коли ви тестуєте функціональність, що потребує кількох користувачів (наприклад, чат або WebRTC-застосунки).
 
-Замість створення кількох віддалених екземплярів, де потрібно виконувати загальні команди, такі як [`newSession`](/docs/api/webdriver#newsession) або [`url`](/docs/api/browser/url) на кожному екземплярі, ви можете просто створити екземпляр **multiremote** і керувати всіма браузерами одночасно.
+Замість створення кількох віддалених екземплярів, де вам потрібно виконувати спільні команди, як-от [`newSession`](/docs/api/webdriver#newsession) або [`url`](/docs/api/browser/url), на кожному екземплярі, ви можете просто створити екземпляр **multi-remote** і керувати всіма браузерами одночасно.
 
-Для цього просто використовуйте функцію `multiremote()` і передайте об'єкт з іменами як ключами та `capabilities` як значеннями. Надаючи кожній можливості ім'я, ви можете легко вибирати та отримувати доступ до цього окремого екземпляра при виконанні команд.
+Для цього просто використайте функцію `multiRemote()` і передайте об'єкт, у якому ключами є імена, а значеннями — `capabilities`. Надаючи кожній capability ім'я, ви можете легко вибрати цей окремий екземпляр і звернутися до нього під час виконання команд на одному екземплярі.
 
 :::info
 
-Multiremote _не_ призначений для паралельного виконання всіх ваших тестів.
-Він призначений для допомоги в координації кількох браузерів та/або мобільних пристроїв для спеціальних інтеграційних тестів (наприклад, чат-додатків).
+MultiRemote _не_ призначений для паралельного виконання всіх ваших тестів.
+Він призначений для координації кількох браузерів та/або мобільних пристроїв у спеціальних інтеграційних тестах (наприклад, для чат-застосунків).
 
 :::
 
-Всі екземпляри multiremote повертають масив результатів. Перший результат представляє можливість, визначену першою в об'єкті можливостей, другий результат - другу можливість і так далі.
+Більшість команд multi-remote повертають масив результатів. Перший результат відповідає capability, визначеній першою в об'єкті capabilities, другий результат — другій capability і так далі. `mock()` повертає `MultiRemoteMock` замість масиву. Див. [Що повертає mock()](#what-mock-returns).
 
-## Використання в автономному режимі
+## Використання автономного режиму
 
-Ось приклад того, як створити екземпляр multiremote в __автономному режимі__:
+Ось приклад того, як створити екземпляр multi-remote в __автономному режимі__:
 
 ```js
-import { multiremote } from 'webdriverio'
+import { multiRemote } from 'webdriverio'
 
 (async () => {
-    const browser = await multiremote({
+    const browser = await multiRemote({
         myChromeBrowser: {
             capabilities: {
                 browserName: 'chrome'
@@ -39,10 +40,10 @@ import { multiremote } from 'webdriverio'
         }
     })
 
-    // відкрити URL з обома браузерами одночасно
+    // відкрити url в обох браузерах одночасно
     await browser.url('http://json.org')
 
-    // виконати команди одночасно
+    // викликати команди одночасно
     const title = await browser.getTitle()
     expect(title).toEqual(['JSON', 'JSON'])
 
@@ -50,14 +51,14 @@ import { multiremote } from 'webdriverio'
     const elem = await browser.$('#someElem')
     await elem.click()
 
-    // клікнути лише одним браузером (Firefox)
+    // клікнути лише в одному браузері (Firefox)
     await elem.getInstance('myFirefoxBrowser').click()
 })()
 ```
 
-## Використання тестраннера WDIO
+## Використання WDIO Testrunner
 
-Щоб використовувати multiremote в тестраннері WDIO, просто визначте об'єкт `capabilities` у вашому `wdio.conf.js` як об'єкт з іменами браузерів як ключами (замість списку можливостей):
+Щоб використовувати multi-remote у WDIO testrunner, просто визначте об'єкт `capabilities` у вашому `wdio.conf.js` як об'єкт з іменами браузерів як ключами (замість списку capabilities):
 
 ```js
 export const config = {
@@ -78,9 +79,9 @@ export const config = {
 }
 ```
 
-Це створить дві сесії WebDriver з Chrome та Firefox. Замість Chrome і Firefox ви також можете завантажити два мобільні пристрої за допомогою [Appium](http://appium.io) або один мобільний пристрій і один браузер.
+Це створить дві сесії WebDriver з Chrome і Firefox. Замість лише Chrome і Firefox ви також можете запустити два мобільні пристрої за допомогою [Appium](http://appium.io) або один мобільний пристрій і один браузер.
 
-Ви також можете запускати multiremote паралельно, помістивши об'єкт можливостей браузера в масив. Переконайтеся, що поле `capabilities` включено в кожен браузер, оскільки це те, як ми розрізняємо кожен режим.
+Ви також можете запускати multi-remote паралельно, помістивши об'єкт capabilities браузерів у масив. Переконайтеся, що поле `capabilities` включено в кожен браузер, оскільки саме так ми розрізняємо режими.
 
 ```js
 export const config = {
@@ -112,7 +113,7 @@ export const config = {
 }
 ```
 
-Ви навіть можете завантажити один із [хмарних сервісів](https://webdriver.io/docs/cloudservices.html) разом з локальними екземплярами Webdriver/Appium або Selenium Standalone. WebdriverIO автоматично виявляє можливості хмарного бекенду, якщо ви вказали будь-який з `bstack:options` ([Browserstack](https://webdriver.io/docs/browserstack-service.html)), `sauce:options` ([SauceLabs](https://webdriver.io/docs/sauce-service.html)) або `tb:options` ([TestingBot](https://webdriver.io/docs/testingbot-service.html)) у можливостях браузера.
+Ви навіть можете запустити один із [хмарних сервісів](https://webdriver.io/docs/cloudservices.html) разом із локальними екземплярами Webdriver/Appium або Selenium Standalone. WebdriverIO автоматично визначає capabilities хмарного бекенду, якщо ви вказали в capabilities браузера `bstack:options` ([Browserstack](https://webdriver.io/docs/browserstack-service.html)), `sauce:options` ([SauceLabs](https://webdriver.io/docs/sauce-service.html)) або `tb:options` ([TestingBot](https://webdriver.io/docs/testingbot-service.html)).
 
 ```js
 export const config = {
@@ -141,7 +142,7 @@ export const config = {
 }
 ```
 
-Тут можлива будь-яка комбінація ОС/браузера (включаючи мобільні та десктопні браузери). Всі команди, які ваші тести викликають через змінну `browser`, виконуються паралельно з кожним екземпляром. Це допомагає спростити ваші інтеграційні тести та прискорити їх виконання.
+Тут можлива будь-яка комбінація ОС/браузера (включно з мобільними та десктопними браузерами). Усі команди, які ваші тести викликають через змінну `browser`, виконуються паралельно на кожному екземплярі. Це допомагає спростити ваші інтеграційні тести та пришвидшити їх виконання.
 
 Наприклад, якщо ви відкриваєте URL:
 
@@ -149,10 +150,10 @@ export const config = {
 browser.url('https://socketio-chat-h9jt.herokuapp.com/')
 ```
 
-Результат кожної команди буде об'єктом з іменами браузерів як ключами та результатом команди як значенням:
+Результатом кожної команди буде об'єкт з іменами браузерів як ключами і результатом команди як значенням, ось так:
 
 ```js
-// приклад з тестраннером wdio
+// приклад для wdio testrunner
 await browser.url('https://www.whatismybrowser.com')
 
 const elem = await $('.string-major')
@@ -162,20 +163,20 @@ console.log(result[0]) // повертає: 'Chrome 40 on Mac OS X (Yosemite)'
 console.log(result[1]) // повертає: 'Firefox 35 on Mac OS X (Yosemite)'
 ```
 
-Зверніть увагу, що кожна команда виконується по черзі. Це означає, що команда завершується, коли всі браузери її виконали. Це корисно, оскільки зберігає дії браузера синхронізованими, що полегшує розуміння того, що відбувається в даний момент.
+Зверніть увагу, що кожна команда виконується одна за одною. Це означає, що команда завершується, коли її виконали всі браузери. Це корисно, оскільки дії браузерів залишаються синхронізованими, що полегшує розуміння того, що відбувається в цей момент.
 
-Іноді необхідно робити різні речі в кожному браузері для тестування чогось. Наприклад, якщо ми хочемо перевірити чат-додаток, має бути один браузер, який надсилає текстове повідомлення, а інший браузер чекає на його отримання, а потім виконує перевірку.
+Іноді для тестування чогось необхідно виконувати різні дії в кожному браузері. Наприклад, якщо ми хочемо протестувати чат-застосунок, має бути один браузер, який надсилає текстове повідомлення, тоді як інший браузер чекає на його отримання, а потім виконує перевірку.
 
-При використанні тестраннера WDIO він реєструє імена браузерів з їх екземплярами у глобальній області видимості:
+При використанні WDIO testrunner імена браузерів разом з їхніми екземплярами реєструються в глобальній області видимості:
 
 ```js
 const myChromeBrowser = browser.getInstance('myChromeBrowser')
 await myChromeBrowser.$('#message').setValue('Hi, I am Chrome')
 await myChromeBrowser.$('#send').click()
 
-// чекаємо, поки повідомлення надійдуть
+// зачекати, поки надійдуть повідомлення
 await $('.messages').waitForExist()
-// перевіряємо, чи містить одне з повідомлень повідомлення Chrome
+// перевірити, чи одне з повідомлень містить повідомлення від Chrome
 assert.true(
     (
         await $$('.messages').map((m) => m.getText())
@@ -183,12 +184,96 @@ assert.true(
 )
 ```
 
-У цьому прикладі екземпляр `myFirefoxBrowser` почне чекати на повідомлення після того, як екземпляр `myChromeBrowser` клікне на кнопку `#send`.
+У цьому прикладі екземпляр `myFirefoxBrowser` почне чекати на повідомлення, щойно екземпляр `myChromeBrowser` клікне на кнопку `#send`.
 
-Multiremote робить легким і зручним керування кількома браузерами, незалежно від того, чи ви хочете, щоб вони робили одне і те ж паралельно, чи різні речі узгоджено.
+MultiRemote дозволяє легко і зручно керувати кількома браузерами, незалежно від того, чи хочете ви, щоб вони робили одне й те саме паралельно, чи різні речі узгоджено.
+
+### Що повертає `$`
+
+На multi-remote браузері `$`, `custom$` і `react$` повертають один `MultiRemoteElement`. На multi-remote елементі `shadow$`, `nextElement`, `previousElement` і `parentElement` також повертають один такий елемент. Його команди виконуються на кожному екземплярі, а `getInstance` повертає елемент одного браузера.
+
+```js
+const host = await $('my-component')
+const button = await host.shadow$('button')
+
+await button.click()                                  // клікає в кожному браузері
+await button.getInstance('myChromeBrowser').click()  // клікає лише в Chrome
+```
+
+### Що повертає `$$`
+
+На multi-remote браузері `$$` повертає `MultiRemoteElementArray`. Кожен запис є `MultiRemoteElement`, що звертається до всіх екземплярів одночасно, а сам масив містить ту саму інформацію, що й звичайний `ElementArray`. `custom$$`, `react$$` і, на multi-remote елементі, `shadow$$` повертають такий самий тип списку.
+
+```js
+const messages = await $$('.messages')
+
+messages.length      // найбільша кількість елементів, знайдена одним екземпляром
+messages[0]          // MultiRemoteElement, що звертається до всіх екземплярів
+messages.selector    // '.messages'
+messages.foundWith   // '$$'
+messages.parent      // multi-remote браузер або елемент, з якого його отримано
+messages.isMultiRemote // true, тож його можна відрізнити від звичайного ElementArray
+
+// асинхронні допоміжні методи масиву доступні, як і для одного браузера
+await messages.map((m) => m.getText())
+await messages.filter(async (m) => await m.isDisplayed())
+```
+
+Коли екземпляри знаходять різну кількість елементів, запис не має елемента для екземпляра, який знайшов менше. Для такого екземпляра `getInstance()` викидає помилку, а команда на цьому записі завершується невдачею. Використовуйте `select()` з екземплярами, які мають цей елемент. Матчер `expect` для всього списку перевіряє кожен екземпляр з його власними елементами:
+
+```js
+// myChromeBrowser знаходить 3 повідомлення, myFirefoxBrowser знаходить 2
+const messages = await $$('.messages')
+
+messages.length                                       // 3
+await messages[2].select('myChromeBrowser').click()  // лише Chrome має третє повідомлення
+await expect(messages).toBeElementsArrayOfSize(expect.multiRemote({
+    myChromeBrowser: 3,
+    myFirefoxBrowser: 2
+}))
+```
+
+:::info
+
+До v10 це повертало звичайний масив, якщо не було встановлено `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY=true`. Тепер цей масив використовується за замовчуванням, а змінну середовища видалено. Доступ за індексом не змінився, тому код, який лише зчитував `elements[0]`, продовжує працювати.
+
+:::
+
+### Що повертає mock() {#what-mock-returns}
+
+На multi-remote браузері `mock()` повертає `MultiRemoteMock`. Це не масив. `respond()`, `restore()` та інші методи mock виконуються на кожному екземплярі. Перехоплені запити зберігаються в mock окремого браузера, тому зчитуйте їх за допомогою `getInstance`:
+
+```ts
+const mock = await browser.mock('*/users/list')
+
+mock.instances // ['myChromeBrowser', 'myFirefoxBrowser']
+mock.respond([{ id: 1 }])
+
+const chromeCalls = mock.getInstance('myChromeBrowser').calls
+const firefoxCalls = mock.getInstance('myFirefoxBrowser').calls
+```
+
+`examples/bidi/multiremote-mock.js` запускає це на двох headless-сесіях Chrome.
+
+`instances` відповідає порядку, в якому були створені mock. Після `select()` цей порядок може відрізнятися від `browser.instances`:
+
+```ts
+const selected = await browser.select('myFirefoxBrowser', 'myChromeBrowser').mock('*/users/list')
+
+selected.instances // ['myFirefoxBrowser', 'myChromeBrowser']
+selected.getInstance('myChromeBrowser') // mock для Chrome, незалежно від порядку
+```
+
+`getInstance` викидає `Multi-remote object has no instance named "<name>"`, коли `name` немає в `instances`.
+
+Щоб створити mock лише для одного браузера, викличте `mock()` на цьому екземплярі:
+
+```ts
+const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
+```
 
 ## Доступ до екземплярів браузера за допомогою рядків через об'єкт browser
-Окрім доступу до екземпляра браузера через їх глобальні змінні (наприклад, `myChromeBrowser`, `myFirefoxBrowser`), ви також можете отримати доступ до них через об'єкт `browser`, наприклад, `browser["myChromeBrowser"]` або `browser["myFirefoxBrowser"]`. Ви можете отримати список всіх ваших екземплярів через `browser.instances`. Це особливо корисно при написанні кроків тестів, які можна повторно використовувати в будь-якому браузері, наприклад:
+Окрім доступу до екземпляра браузера через їхні глобальні змінні (наприклад, `myChromeBrowser`, `myFirefoxBrowser`), ви також можете отримати доступ до них через об'єкт `browser`, наприклад `browser["myChromeBrowser"]` або `browser["myFirefoxBrowser"]`. Список усіх ваших екземплярів можна отримати через `browser.instances`. Це особливо корисно при написанні багаторазових кроків тесту, які можна виконати в будь-якому браузері, наприклад:
 
 wdio.conf.js:
 ```js
@@ -206,7 +291,7 @@ wdio.conf.js:
     }
 ```
 
-Cucumber файл:
+Файл Cucumber:
     ```feature
     When User A types a message into the chat
     ```
@@ -219,39 +304,42 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Розширення типів TypeScript
+## Перевірки
 
-Якщо ви використовуєте TypeScript і хочете отримати доступ до екземпляра драйвера безпосередньо з об'єкта multiremote, ви також можете розширити типи multiremote для цього. Наприклад, при наступних можливостях:
+Матчери `expect` підтримують multi-remote браузери, елементи та mock. За замовчуванням кожен екземпляр має відповідати очікуваному значенню:
 
-```ts title=wdio.conf.ts
-export const config: WebdriverIO.MultiremoteConfig = {
-    // ...
-    capabilities: {
-        myAppiumDriver: {
-            // ...
-        },
-        myChromeDriver: {
-            // ...
-        }
-    }
-    // ...
-}
+```js
+import { multiRemoteBrowser, expect } from '@wdio/globals'
+
+await expect(multiRemoteBrowser).toHaveTitle('My App')
+await expect(multiRemoteBrowser.$('h1')).toHaveText('Welcome')
 ```
 
-Ви можете розширити екземпляр multiremote, додавши свої власні імена драйверів, наприклад:
+Щоб очікувати різне значення для кожного екземпляра, використовуйте `expect.multiRemote()` з одним значенням для кожного імені екземпляра:
 
-```ts title=wdio.d.ts
-declare namespace WebdriverIO {
-    interface MultiRemoteBrowser {
-        myAppiumDriver: WebdriverIO.Browser
-        myChromeDriver: WebdriverIO.Browser
-    }
-}
+```js
+import { multiRemoteBrowser, expect } from '@wdio/globals'
+
+await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
+    myChromeBrowser: 'My App',
+    myFirefoxBrowser: expect.stringContaining('App')
+}))
 ```
 
-Тепер ви можете отримати доступ до драйверів безпосередньо, наприклад:
+Усі підтримувані матчери та необхідну конфігурацію дивіться в [посібнику expect-webdriverio щодо multi-remote](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
+
+## Доступ до одного екземпляра
+
+Імена екземплярів не є властивостями multi-remote браузера чи multi-remote елемента. `browser.myChromeBrowser` і `elem.myChromeDriver` не встановлені. Запитуйте сесію за допомогою `getInstance` або звужуйте multi-remote об'єкт за допомогою `select`:
 
 ```ts
-multiRemoteBrowser.myAppiumDriver.$$(...)
-multiRemoteBrowser.myChromeDriver.$(...)
+const myChromeBrowser = browser.getInstance('myChromeBrowser')
+await myChromeBrowser?.$$('button')
+
+const myChromeElement = (await browser.$('button')).getInstance('myChromeBrowser')
+await myChromeElement.click()
+
+await browser.select('myChromeBrowser').url('https://webdriver.io')
 ```
+
+Testrunner усе ще призначає кожне ім'я екземпляра як окрему глобальну змінну, коли `injectGlobals` залишено увімкненим, тому тест може викликати `myChromeBrowser.$('button')`, не звертаючись до `browser`. Ця глобальна змінна — це окрема сесія з `getInstance`, а не поле multi-remote об'єкта.

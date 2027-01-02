@@ -1,16 +1,16 @@
 ---
 id: faq
 title: FAQ
-description: "Trova le risposte alle domande più comuni sull'installazione, l'utilizzo e la risoluzione dei problemi del server MCP di WebdriverIO per l'automazione di browser e dispositivi mobili."
+description: "Trova le risposte alle domande più comuni sull'installazione, l'utilizzo e la risoluzione dei problemi del server WebdriverIO MCP per l'automazione di browser e dispositivi mobili."
 ---
 
 Domande frequenti su WebdriverIO MCP.
 
 ## Generale
 
-### Che cos'è MCP?
+### Cos'è MCP?
 
-MCP (Model Context Protocol) è un protocollo aperto che consente agli assistenti AI come Claude di interagire con strumenti e servizi esterni. WebdriverIO MCP implementa questo protocollo per fornire funzionalità di automazione di browser e dispositivi mobili a Claude Desktop e Claude Code.
+MCP (Model Context Protocol) è un protocollo aperto che consente ad assistenti AI come Claude di interagire con strumenti e servizi esterni. WebdriverIO MCP implementa questo protocollo per fornire funzionalità di automazione di browser e dispositivi mobili a Claude Desktop e Claude Code.
 
 ### Cosa posso automatizzare con WebdriverIO MCP?
 
@@ -18,18 +18,18 @@ Puoi automatizzare:
 -   **Browser desktop** (Chrome, Firefox, Edge, Safari) - navigazione, clic, digitazione, screenshot
 -   **App iOS** - su simulatori o dispositivi reali
 -   **App Android** - su emulatori o dispositivi reali
--   **App ibride** - passando tra contesti nativi e web
--   **Dispositivi cloud** - tramite i device cloud di BrowserStack, Sauce Labs, TestMu e TestingBot
+-   **App ibride** - passaggio tra contesti nativi e web
+-   **Dispositivi cloud** - tramite i device cloud di BrowserStack, Sauce Labs, TestMu, TestingBot e Digital.ai
 
 ### Devo scrivere codice?
 
-No! Questo è il principale vantaggio di MCP. Puoi descrivere ciò che vuoi fare in linguaggio naturale e Claude utilizzerà gli strumenti appropriati per svolgere l'attività.
+No! Questo è il vantaggio principale di MCP. Puoi descrivere ciò che vuoi fare in linguaggio naturale e Claude utilizzerà gli strumenti appropriati per portare a termine l'attività.
 
 **Esempi di prompt:**
--   "Apri Chrome e vai su webdriver.io"
--   "Fai clic sul pulsante Get Started"
--   "Fai uno screenshot della pagina corrente"
--   "Avvia la mia app iOS ed effettua l'accesso come utente di test"
+-   "Open Chrome and navigate to webdriver.io"
+-   "Click the Get Started button"
+-   "Take a screenshot of the current page"
+-   "Start my iOS app and log in as test user"
 
 ## Installazione e configurazione
 
@@ -79,29 +79,29 @@ Chrome, Firefox, Edge e Safari sono tutti supportati. Usa il parametro `browser`
 
 Sì. La modalità headless è quella predefinita (`headless: true`). Chiedi a Claude di eseguirlo in modalità headed se vuoi vedere il browser:
 
-"Avvia Chrome in modalità headed (non headless)"
+"Start Chrome in headed mode (not headless)"
 
-### Posso impostare le dimensioni della finestra del browser?
+### Posso impostare la dimensione della finestra del browser?
 
 Sì. Puoi specificare le dimensioni all'avvio del browser:
 
-"Avvia Chrome con una dimensione della finestra di 1920x1080"
+"Start Chrome with a window size of 1920x1080"
 
-Dimensioni supportate: da 400 a 3840 pixel di larghezza, da 400 a 2160 pixel di altezza. Il valore predefinito è 1920×1080.
+Dimensioni supportate: da 400 a 3840 pixel di larghezza, da 400 a 2160 pixel di altezza. Il valore predefinito è 1280×800.
 
-### Posso avviare il browser e navigare in un solo passaggio?
+### Posso avviare il browser e navigare in un unico passaggio?
 
 Sì! Usa il parametro `navigationUrl`:
 
-"Avvia Chrome e vai su https://webdriver.io"
+"Start Chrome and navigate to https://webdriver.io"
 
-È più efficiente che avviare il browser e poi navigare separatamente.
+Questo è più efficiente rispetto ad avviare il browser e poi navigare separatamente.
 
-### Come faccio a fare screenshot?
+### Come faccio a scattare screenshot?
 
 Basta chiedere:
 
-"Fai uno screenshot della pagina corrente"
+"Take a screenshot of the current page"
 
 Gli screenshot vengono ottimizzati automaticamente:
 - Ridimensionati a una dimensione massima di 2000px
@@ -110,27 +110,27 @@ Gli screenshot vengono ottimizzati automaticamente:
 
 ### Posso interagire con gli iframe?
 
-Sì. Usa lo strumento `switch_frame` per passare a un iframe tramite selettore CSS o XPath. Tutte le successive chiamate a `click_element`, `set_value` e `get_elements` operano all'interno del frame selezionato. Ometti il selettore per tornare al frame di primo livello. Gli iframe devono avere la stessa origine della pagina principale.
+Sì. Usa lo strumento `switch_frame` per passare a un iframe tramite selettore CSS o XPath. Gli strumenti successivi agiscono all'interno del frame selezionato finché non torni indietro. Ometti il selettore per tornare al frame di primo livello. Gli iframe devono avere la stessa origine della pagina principale.
 
 ### Posso eseguire JavaScript personalizzato?
 
 Sì! Usa lo strumento `execute_script`:
 
-"Esegui uno script per ottenere il titolo della pagina"
-"Esegui lo script: return document.querySelectorAll('button').length"
+"Execute script to get the page title"
+"Execute script: return document.querySelectorAll('button').length"
 
-### Posso collegarmi a una sessione Chrome esistente?
+### Posso collegarmi a una sessione di Chrome esistente?
 
 Sì. Usa prima `launch_chrome` (apre Chrome con il debug remoto), poi `start_session` con `attach: true`.
 
-"Avvia Chrome con il debug remoto, poi collegati ad esso"
+"Launch Chrome with remote debugging, then attach to it"
 
 ### Posso lavorare con più schede?
 
-Sì. Usa `get_tabs` per elencare le schede aperte e `switch_tab` per passare a una specifica:
+Sì. Usa `get_tabs` per elencare le schede aperte e `switch_tab` per attivarne una specifica:
 
-"Ottieni tutte le schede aperte"
-"Passa alla scheda con indice 1"
+"Get all open tabs"
+"Switch to the tab at index 1"
 
 ## Automazione mobile
 
@@ -138,30 +138,30 @@ Sì. Usa `get_tabs` per elencare le schede aperte e `switch_tab` per passare a u
 
 Usa `start_session` con la piattaforma appropriata:
 
-"Avvia la mia app iOS situata in /path/to/MyApp.app sul simulatore iPhone 15"
+"Start my iOS app located at /path/to/MyApp.app on the iPhone 15 simulator"
 
-"Avvia la mia app Android in /path/to/app.apk sull'emulatore Pixel 7"
+"Start my Android app at /path/to/app.apk on the Pixel 7 emulator"
 
-Oppure, per un'app già installata:
+Oppure per un'app già installata:
 
-"Avvia l'app con noReset abilitato sul simulatore iPhone 15"
+"Start the app with noReset enabled on the iPhone 15 simulator"
 
-### Posso eseguire test su dispositivi reali?
+### Posso testare su dispositivi reali?
 
 Sì! Per i dispositivi reali, avrai bisogno dell'UDID del dispositivo:
 
--   **iOS:** Collega il dispositivo, apri Finder, fai clic sul dispositivo, fai clic sul numero di serie per visualizzare l'UDID
+-   **iOS:** Collega il dispositivo, apri il Finder, fai clic sul dispositivo, fai clic sul numero di serie per visualizzare l'UDID
 -   **Android:** Esegui `adb devices` nel terminale
 
 Poi chiedi:
 
-"Avvia la mia app iOS sul dispositivo reale con UDID abc123..."
+"Start my iOS app on the real device with UDID abc123..."
 
 ### Come gestisco le finestre di dialogo dei permessi?
 
-Per impostazione predefinita, i permessi vengono concessi automaticamente (`autoGrantPermissions: true`). Se devi testare i flussi dei permessi, puoi disabilitare questa opzione:
+Per impostazione predefinita, i permessi vengono concessi automaticamente (`autoGrantPermissions: true`). Se devi testare i flussi dei permessi, puoi disattivare questa opzione:
 
-"Avvia la mia app senza concedere automaticamente i permessi"
+"Start my app without automatically granting permissions"
 
 ### Quali gesti sono supportati?
 
@@ -169,29 +169,29 @@ Per impostazione predefinita, i permessi vengono concessi automaticamente (`auto
 -   **Swipe:** Scorri verso l'alto, il basso, sinistra o destra (`swipe`)
 -   **Drag and Drop:** Trascina da un elemento a un altro o a delle coordinate (`drag_and_drop`)
 
-Nota: `long_press` è disponibile tramite `execute_script` con i comandi mobile di Appium.
+`long_press` non è uno strumento. Esegui il comando `mobile:` di Appium per la pressione prolungata tramite `execute_script`.
 
-### Come faccio a scorrere nelle app mobile?
+### Come faccio a scorrere nelle app mobili?
 
 Usa i gesti di swipe:
 
-"Scorri verso l'alto per scendere nella pagina"
-"Scorri verso il basso per salire nella pagina"
+"Swipe up to scroll down"
+"Swipe down to scroll up"
 
 ### Posso ruotare il dispositivo?
 
 Sì:
 
-"Ruota il dispositivo in orizzontale"
-"Ruota il dispositivo in verticale"
+"Rotate the device to landscape"
+"Rotate the device to portrait"
 
 ### Come gestisco le app ibride?
 
 Per le app con webview, puoi cambiare contesto:
 
-"Ottieni i contesti disponibili"
-"Passa al contesto webview"
-"Torna al contesto nativo"
+"Get available contexts"
+"Switch to the webview context"
+"Switch back to native context"
 
 ### Posso eseguire comandi mobile di Appium?
 
@@ -207,24 +207,24 @@ Execute script "mobile: terminateApp" with args [{ bundleId: "com.example.app" }
 
 ### Come fa l'assistente AI a sapere con quale elemento interagire?
 
-Utilizza la risorsa `wdio://session/current/elements` o lo strumento `get_elements` per identificare gli elementi interattivi nella pagina/schermata. Ogni elemento viene fornito con selettori pronti all'uso.
+Utilizza la risorsa `wdio://session/current/elements` oppure, su mobile ed Electron, lo strumento `get_elements` per identificare gli elementi interattivi sulla pagina/schermata. Ogni elemento è fornito con selettori pronti all'uso. Nei browser, `snapshot` offre la stessa vista sotto forma di albero di accessibilità con riferimenti (ref).
 
-### Cosa succede se ci sono troppi elementi nella pagina?
+### E se ci sono troppi elementi nella pagina?
 
 Usa la paginazione per gestire elenchi di elementi di grandi dimensioni:
 
-"Ottieni i primi 20 elementi"
-"Ottieni gli elementi con offset 20 e limit 20"
+"Get the first 20 elements"
+"Get elements with offset 20 and limit 20"
 
-La risposta include `total`, `showing` e `hasMore` per aiutare a navigare tra gli elementi.
+La risposta include `total`, `showing` e `hasMore` per aiutarti a navigare tra gli elementi.
 
-### Cosa succede se Claude fa clic sull'elemento sbagliato?
+### E se Claude fa clic sull'elemento sbagliato?
 
 Puoi essere più specifico:
 
--   Fornisci il testo esatto: "Fai clic sul pulsante con scritto 'Submit Order'"
--   Fornisci il selettore: "Fai clic sull'elemento con selettore #submit-btn"
--   Fornisci l'accessibility ID: "Fai clic sull'elemento con accessibility ID loginButton"
+-   Fornisci il testo esatto: "Click the button that says 'Submit Order'"
+-   Fornisci un selettore: "Click the element with selector #submit-btn"
+-   Fornisci un accessibility ID: "Click the element with accessibility ID loginButton"
 
 ### Qual è la migliore strategia di selezione per il mobile?
 
@@ -235,18 +235,21 @@ Puoi essere più specifico:
 
 ### Cos'è l'albero di accessibilità e quando dovrei usarlo?
 
-L'albero di accessibilità fornisce informazioni semantiche sugli elementi della pagina (ruoli, nomi, stati). Usa `get_accessibility_tree` quando:
-- `get_elements` non restituisce gli elementi previsti
-- Devi trovare elementi in base al ruolo di accessibilità (button, link, textbox, ecc.)
+L'albero di accessibilità fornisce informazioni semantiche sugli elementi della pagina (ruoli, nomi, stati). Nei browser, `snapshot` lo restituisce con i riferimenti (ref). Usalo quando:
+- Devi trovare elementi tramite testo o ruolo di accessibilità (button, link, textbox, ecc.)
 - Hai bisogno di informazioni semantiche dettagliate sugli elementi
 
-"Ottieni l'albero di accessibilità filtrato per i ruoli button e link"
+`get_accessibility_tree` è disponibile solo per le sessioni Electron. Usalo lì per filtrare per ruolo:
+
+"Get accessibility tree filtered to button and link roles"
 
 ## Gestione delle sessioni
 
 ### Posso avere più sessioni contemporaneamente?
 
-No. Il server MCP utilizza un modello a sessione singola. È possibile avere attiva una sola sessione browser o app alla volta.
+Sì. Assegna a ogni sessione un `name` e avvia le sessioni aggiuntive con `onExisting: "keep"` in modo che la sessione predefinita continui a essere eseguita. Indirizza una sessione con `session: "<name>"` su qualsiasi strumento. I risultati di una sessione con nome iniziano con `[session: <name> (<id8>)]` quando la indirizzi o quando è attiva più di una sessione.
+
+"Start a Firefox session named admin and keep the Chrome session running"
 
 ### Cosa succede quando chiudo una sessione?
 
@@ -256,28 +259,28 @@ Dipende dal tipo di sessione e dalle impostazioni:
 -   **Mobile con `noReset: false`:** L'app viene terminata
 -   **Mobile con `noReset: true` o senza `appPath`:** L'app rimane aperta (la sessione si scollega automaticamente)
 
-### Posso preservare lo stato dell'app tra le sessioni?
+### Posso preservare lo stato dell'app tra una sessione e l'altra?
 
 Sì! Usa l'opzione `noReset`:
 
-"Avvia la mia app con noReset abilitato"
+"Start my app with noReset enabled"
 
-Questo preserva lo stato di accesso, le preferenze e altri dati dell'app.
+Questo preserva lo stato di login, le preferenze e altri dati dell'app.
 
 ### Qual è la differenza tra chiudere e scollegare?
 
--   **Chiudere (close):** Termina completamente il browser/l'app
--   **Scollegare (detach):** Disconnette l'automazione ma mantiene il browser/l'app in esecuzione
+-   **Close:** Termina completamente il browser/l'app
+-   **Detach:** Disconnette l'automazione ma mantiene il browser/l'app in esecuzione
 
-Lo scollegamento è utile quando vuoi ispezionare manualmente lo stato dopo l'automazione.
+Detach è utile quando vuoi ispezionare manualmente lo stato dopo l'automazione.
 
 ### La mia sessione continua ad andare in timeout durante il debug
 
 Aumenta il timeout dei comandi:
 
-"Avvia la mia app con newCommandTimeout di 300 secondi"
+"Start my app with newCommandTimeout of 300 seconds"
 
-Il valore predefinito è 300 secondi. Per sessioni di debug molto lunghe, prova con 600 secondi.
+Il valore predefinito è 300 secondi. Per sessioni di debug molto lunghe, prova 600 secondi.
 
 ## Risoluzione dei problemi
 
@@ -285,16 +288,16 @@ Il valore predefinito è 300 secondi. Per sessioni di debug molto lunghe, prova 
 
 Significa che non esiste alcuna sessione attiva. Avvia prima una sessione browser o app:
 
-"Avvia Chrome e vai su google.com"
+"Start Chrome and navigate to google.com"
 
 ### Errore "Element not found"
 
 L'elemento potrebbe non essere visibile o potrebbe avere un selettore diverso. Prova a:
 
-1. Chiedere prima a Claude di ottenere tutti gli elementi visibili
+1. Chiedere a Claude di ottenere prima tutti gli elementi visibili
 2. Fornire un selettore più specifico
 3. Attendere il caricamento completo della pagina/app
-4. Usare `inViewportOnly: false` per trovare gli elementi fuori schermo
+4. Cercare elementi fuori schermo: su mobile o Electron, usa `get_elements` con `inViewportOnly: false`. Nei browser, `snapshot` non è limitato al viewport a meno che non passi `viewport: true`.
 
 ### Il browser non si avvia
 
@@ -308,11 +311,11 @@ Questo è il problema più comune all'avvio dell'automazione mobile.
 
 1. **Verifica che Appium sia in esecuzione**: `curl http://localhost:4723/status`
 2. Avvia Appium se necessario: `appium`
-3. Verifica che la connessione Appium corrisponda al server (usa `appiumConfig` in `start_session`)
+3. Verifica che la tua connessione Appium corrisponda al server (usa `appiumConfig` in `start_session`)
 4. Assicurati che i driver siano installati: `appium driver list --installed`
 
 :::tip
-Il server MCP richiede che Appium sia in esecuzione prima di avviare le sessioni mobile. Assicurati di avviare prima Appium:
+Il server MCP richiede che Appium sia in esecuzione prima di avviare sessioni mobile. Assicurati di avviare prima Appium:
 ```sh
 appium
 ```
@@ -323,12 +326,12 @@ Le versioni future potrebbero includere la gestione automatica del servizio Appi
 
 1. Assicurati che Xcode sia installato: `xcode-select --install`
 2. Elenca i simulatori disponibili: `xcrun simctl list devices`
-3. Verifica la presenza di errori specifici del simulatore in Console.app
+3. Controlla gli errori specifici del simulatore in Console.app
 
 ### L'emulatore Android non si avvia
 
 1. Imposta `ANDROID_HOME`: `export ANDROID_HOME=$HOME/Library/Android/sdk`
-2. Verifica gli emulatori: `emulator -list-avds`
+2. Controlla gli emulatori: `emulator -list-avds`
 3. Avvia l'emulatore manualmente: `emulator -avd <avd-name>`
 4. Verifica che il dispositivo sia connesso: `adb devices`
 
@@ -351,13 +354,13 @@ L'automazione mobile comporta:
 
 Suggerimenti per un'automazione più veloce:
 -   Usa emulatori/simulatori invece di dispositivi reali durante lo sviluppo
--   Usa gli accessibility ID invece di XPath
+-   Usa accessibility ID invece di XPath
 -   Abilita `inViewportOnly: true` per il rilevamento degli elementi
 -   Usa la paginazione (`limit`) per ridurre l'utilizzo di token
 
 ### Come posso velocizzare il rilevamento degli elementi?
 
-Il server MCP ottimizza già il rilevamento degli elementi utilizzando il parsing del sorgente XML della pagina (2 chiamate HTTP contro oltre 600 per le query tradizionali sugli elementi). Ulteriori suggerimenti:
+Il server MCP ottimizza già il rilevamento degli elementi utilizzando il parsing del sorgente XML della pagina (2 chiamate HTTP contro oltre 600 per le query tradizionali degli elementi). Ulteriori suggerimenti:
 
 -   Imposta `inViewportOnly: true` per filtrare gli elementi fuori schermo
 -   Imposta `includeContainers: false` (predefinito)
@@ -377,10 +380,10 @@ Questa ottimizzazione riduce i tempi di elaborazione e garantisce che Claude pos
 
 ### Quali sono le limitazioni attuali?
 
--   **Sessione singola:** Un solo browser/app alla volta
--   **Supporto iframe:** Gli iframe con la stessa origine sono supportati tramite `switch_frame`; gli iframe cross-origin non sono accessibili a causa delle restrizioni di sicurezza del browser
+-   **Nomi delle sessioni:** Le sessioni con nome esistono solo finché il processo del server è in esecuzione
+-   **Supporto iframe:** Gli iframe della stessa origine sono supportati tramite `switch_frame`; gli iframe cross-origin non sono accessibili a causa delle restrizioni di sicurezza del browser
 -   **Caricamento di file:** Non supportato direttamente tramite gli strumenti
--   **Audio/Video:** Non è possibile interagire con la riproduzione multimediale
+-   **Audio/Video:** Impossibile interagire con la riproduzione multimediale
 -   **Estensioni del browser:** Non supportate
 
 ### Posso usarlo per i test in produzione?
@@ -391,7 +394,7 @@ WebdriverIO MCP è progettato per l'automazione interattiva assistita dall'AI. P
 
 ### I miei dati sono al sicuro?
 
-Il server MCP viene eseguito localmente sulla tua macchina. Tutta l'automazione avviene tramite connessioni locali al browser/Appium. Nessun dato viene inviato a server esterni oltre a quelli verso cui navighi esplicitamente.
+Il server MCP viene eseguito localmente sul tuo computer. Tutta l'automazione avviene tramite connessioni locali al browser/Appium. Nessun dato viene inviato a server esterni oltre a ciò verso cui navighi esplicitamente.
 
 Quando si utilizza la modalità di trasporto HTTP (`--http`), il server accetta per impostazione predefinita solo connessioni da `localhost`; usa `--allowedHosts` e `--allowedOrigins` per controllare l'accesso. Consulta [Transport](./transport) per i dettagli.
 
@@ -413,6 +416,6 @@ Visita il [repository GitHub](https://github.com/webdriverio/mcp) per:
 
 ### Dove posso ottenere aiuto?
 
--   [WebdriverIO Discord](https://discord.webdriver.io/)
+-   [Discord di WebdriverIO](https://discord.webdriver.io/)
 -   [GitHub Issues](https://github.com/webdriverio/mcp/issues)
 -   [Documentazione di WebdriverIO](https://webdriver.io/)

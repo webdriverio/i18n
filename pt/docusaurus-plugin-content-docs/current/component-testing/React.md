@@ -1,14 +1,14 @@
 ---
 id: react
 title: React
-description: "Configure o browser runner do WebdriverIO para um projeto React com o preset react e escreva testes de componentes com Testing Library."
+description: "Configure o browser runner do WebdriverIO para um projeto React com o preset react e escreva testes de componentes com o Testing Library."
 ---
 
 [React](https://reactjs.org/) torna fácil a criação de UIs interativas. Projete visualizações simples para cada estado da sua aplicação, e o React atualizará e renderizará de forma eficiente apenas os componentes certos quando seus dados mudarem. Você pode testar componentes React diretamente em um navegador real usando o WebdriverIO e seu [browser runner](/docs/runner#browser-runner).
 
 ## Configuração
 
-Para configurar o WebdriverIO no seu projeto React, siga as [instruções](/docs/component-testing#set-up) em nossa documentação de testes de componentes. Certifique-se de selecionar `react` como preset nas opções do seu runner, por exemplo:
+Para configurar o WebdriverIO no seu projeto React, siga as [instruções](/docs/component-testing#set-up) na nossa documentação de testes de componentes. Certifique-se de selecionar `react` como preset nas opções do seu runner, por exemplo:
 
 ```js
 // wdio.conf.js
@@ -23,11 +23,11 @@ export const config = {
 
 :::info
 
-Se você já estiver usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, também pode simplesmente reutilizar sua configuração do `vite.config.ts` na sua configuração do WebdriverIO. Para mais informações, consulte `viteConfig` em [opções do runner](/docs/runner#runner-options).
+Se você já estiver usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, também pode simplesmente reutilizar sua configuração do `vite.config.ts` dentro da sua configuração do WebdriverIO. Para mais informações, veja `viteConfig` nas [opções do runner](/docs/runner#runner-options).
 
 :::
 
-O preset do React requer que `@vitejs/plugin-react` esteja instalado. Também recomendamos usar a [Testing Library](https://testing-library.com/) para renderizar o componente na página de teste. Portanto, você precisará instalar as seguintes dependências adicionais:
+O preset React requer que o `@vitejs/plugin-react` esteja instalado. Também recomendamos usar o [Testing Library](https://testing-library.com/) para renderizar o componente na página de teste. Portanto, você precisará instalar as seguintes dependências adicionais:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/react @vitejs/plugin-react
@@ -41,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## Escrevendo Testes
 
-Dado que você tenha o seguinte componente React:
+Considerando que você tenha o seguinte componente React:
 
 ```tsx title="./components/Component.jsx"
 import React, { useState } from 'react'
@@ -85,4 +85,4 @@ describe('React Component Testing', () => {
 })
 ```
 
-Você pode encontrar um exemplo completo de uma suíte de testes de componentes do WebdriverIO para React em nosso [repositório de exemplos](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite).
+Você pode encontrar um exemplo completo de uma suíte de testes de componentes do WebdriverIO para React no nosso [repositório de exemplos](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite).

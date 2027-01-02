@@ -1,17 +1,17 @@
 ---
 id: tauri
 title: Tauri
-description: "Тестируйте настольные приложения Tauri в Windows, macOS и Linux с помощью сервиса WebdriverIO для Tauri, используя мастер настройки или ручную конфигурацию."
+description: "Тестируйте десктопные приложения Tauri на Windows, macOS и Linux с помощью сервиса WebdriverIO Tauri, используя мастер настройки или ручную конфигурацию."
 ---
 
-[Tauri](https://tauri.app/) — это фреймворк для создания лёгких, безопасных кроссплатформенных настольных приложений с бэкендом на Rust и нативным webview операционной системы. Сервис WebdriverIO для Tauri автоматизирует обнаружение, запуск и управление приложениями Tauri в Windows (WebView2), macOS (WKWebView) и Linux (WebKitGTK), поэтому один и тот же набор тестов работает везде.
+[Tauri](https://tauri.app/) — это фреймворк для создания лёгких, безопасных кроссплатформенных десктопных приложений с бэкендом на Rust и нативным webview операционной системы. Сервис Tauri для WebdriverIO автоматизирует обнаружение, запуск и управление приложениями Tauri на Windows (WebView2), macOS (WKWebView) и Linux (WebKitGTK), поэтому один и тот же набор тестов работает везде.
 
 Преимущества использования WebdriverIO для тестирования приложений Tauri:
 
 - 🚗 автоматическая подготовка слоя WebDriver — выберите `tauri-driver`, драйвер CrabNebula или встроенный в приложение плагин
 - 📦 кроссплатформенное обнаружение бинарных файлов (драйвер Edge WebView2 поставляется в комплекте для Windows)
 - 🧩 опциональный `@wdio/tauri-plugin` для более глубокой интеграции внутри webview (`browser.tauri.execute`, мокирование)
-- 🔗 тестирование deeplink-ссылок и обработчиков протоколов
+- 🔗 тестирование deeplink и обработчиков протоколов
 - 🪵 перенаправление логов Rust и фронтенда в репортер тестов WebdriverIO
 
 ## Начало работы
@@ -22,9 +22,9 @@ description: "Тестируйте настольные приложения Tau
 npm create wdio@latest ./
 ```
 
-Когда мастер спросит, какой тип тестирования вы хотите выполнять, выберите _"Desktop Testing - of Electron, Tauri, or macOS Applications"_, а затем выберите _Tauri_ при запросе фреймворка. После этого мастер спросит, какой провайдер WebDriver вы хотите использовать (официальный `tauri-driver`, CrabNebula или встроенный плагин) и хотите ли вы установить опциональный `@wdio/tauri-plugin` для более глубокой интеграции.
+Когда мастер спросит, какой тип тестирования вы хотите выполнять, выберите _"Desktop Testing - of Electron, Tauri, or macOS Applications"_, затем выберите _Tauri_ при запросе фреймворка. После этого мастер спросит, какого провайдера WebDriver вы хотите использовать (официальный `tauri-driver`, CrabNebula или встроенный плагин), и нужен ли вам опциональный `@wdio/tauri-plugin` для более глубокой интеграции.
 
-Мастер автоматически установит npm-пакеты и выведет в stdout все необходимые дополнения для Cargo, которые нужно вставить в ваш `src-tauri/Cargo.toml`.
+Мастер автоматически устанавливает npm-пакеты и выводит в stdout все необходимые дополнения для Cargo, которые нужно вставить в ваш `src-tauri/Cargo.toml`.
 
 ## Ручная настройка
 
@@ -66,4 +66,4 @@ export const config: WebdriverIO.Config = {
 
 Вот и всё 🎉
 
-Узнайте больше о [настройке сервиса Tauri](/docs/desktop-testing/tauri/configuration), [настройке плагина Tauri](/docs/desktop-testing/tauri/plugin-setup), [особенностях отдельных платформ](/docs/desktop-testing/tauri/platform-support) и [типичных сценариях использования](/docs/desktop-testing/tauri/usage-examples).
+Узнайте больше о [настройке сервиса Tauri](/docs/desktop-testing/tauri/configuration), [настройке плагина Tauri](/docs/desktop-testing/tauri/plugin-setup), [особенностях разных платформ](/docs/desktop-testing/tauri/platform-support) и [распространённых сценариях использования](/docs/desktop-testing/tauri/usage-examples).

@@ -4,9 +4,9 @@ title: Konfigurationsfil
 description: "Bläddra i ett kommenterat exempel på wdio.conf.js som listar alla testrunner-alternativ, capabilities och hooks som stöds, med förklaringar."
 ---
 
-Konfigurationsfilen innehåller all information som behövs för att köra din testsvit. Det är en NodeJS-modul som exporterar en JSON.
+Konfigurationsfilen innehåller all nödvändig information för att köra din testsvit. Det är en NodeJS-modul som exporterar en JSON.
 
-Här är en exempelkonfiguration med alla egenskaper som stöds och ytterligare information:
+Här är ett exempel på en konfiguration med alla egenskaper som stöds samt ytterligare information:
 
 ```js
 export const config = {
@@ -23,9 +23,9 @@ export const config = {
     // Värdadress för den körande Selenium-servern. Denna information är vanligtvis överflödig, eftersom
     // WebdriverIO automatiskt ansluter till localhost. Om du använder någon av de
     // molntjänster som stöds, som Sauce Labs, Browserstack, Testing Bot eller TestMu AI (tidigare LambdaTest), behöver du inte heller
-    // definiera värd- och portinformation (eftersom WebdriverIO kan räkna ut det
+    // ange värd- och portinformation (eftersom WebdriverIO kan räkna ut det
     // från din användar- och nyckelinformation). Om du däremot använder en privat Selenium-
-    // backend bör du definiera `hostname`, `port` och `path` här.
+    // backend bör du ange `hostname`, `port` och `path` här.
     //
     hostname: 'localhost',
     port: 4444,
@@ -44,9 +44,9 @@ export const config = {
     key:  'xxxxxxxxxxxxxxxx-xxxxxx-xxxxx-xxxxxxxxx',
 
     // Om du kör dina tester på Sauce Labs kan du ange vilken region du vill köra dina tester
-    // i via egenskapen `region`. Tillgängliga förkortningar för regioner är `us` (standard) och `eu`.
+    // i via egenskapen `region`. Tillgängliga kortnamn för regioner är `us` (standard) och `eu`.
     // Dessa regioner används för Sauce Labs VM-moln och Sauce Labs Real Device Cloud.
-    // Om du inte anger någon region används `us` som standard.
+    // Om du inte anger regionen används `us` som standard.
     region: 'us',
     //
     // Sauce Labs erbjuder en [headless-tjänst](https://saucelabs.com/products/web-testing/sauce-headless-testing)
@@ -58,10 +58,10 @@ export const config = {
     // Ange testfiler
     // ==================
     // Definiera vilka testspecifikationer som ska köras. Mönstret är relativt till katalogen
-    // för den konfigurationsfil som körs.
+    // för konfigurationsfilen som körs.
     //
     // Specifikationerna definieras som en array av spec-filer (eventuellt med jokertecken
-    // som kommer att expanderas). Testet för varje spec-fil körs i en separat
+    // som expanderas). Testet för varje spec-fil körs i en separat
     // worker-process. För att låta en grupp spec-filer köras i samma worker-
     // process, omslut dem i en array inuti specs-arrayen.
     //
@@ -90,7 +90,7 @@ export const config = {
     // säga att du har 3 olika capabilities (Chrome, Firefox och Safari) och att du har
     // satt `maxInstances` till 1. wdio kommer då att starta 3 processer.
     //
-    // Om du alltså har 10 spec-filer och sätter `maxInstances` till 10 kommer alla spec-filer
+    // Om du alltså har 10 spec-filer och sätter `maxInstances` till 10, kommer alla spec-filer
     // att testas samtidigt och 30 processer kommer att startas.
     //
     // Egenskapen styr hur många capabilities från samma test som ska köra tester.
@@ -102,7 +102,7 @@ export const config = {
     //
     // Infogar WebdriverIO:s globaler (t.ex. `browser`, `$` och `$$`) i den globala miljön.
     // Om du sätter detta till `false` bör du importera från `@wdio/globals`. Obs: WebdriverIO
-    // hanterar inte injicering av testramverksspecifika globaler.
+    // hanterar inte injicering av globaler som är specifika för testramverk.
     //
     injectGlobals: true,
     //
@@ -119,15 +119,15 @@ export const config = {
         }
         //
         // Parameter för att ignorera vissa eller alla standardflaggor
-        // - om värdet är true: ignorera alla DevTools 'default flags' och Puppeteer 'default arguments'
-        // - om värdet är en array: DevTools filtrerar angivna standardargument
+        // - om värdet är true: ignorera alla DevTools 'standardflaggor' och Puppeteer 'standardargument'
+        // - om värdet är en array: DevTools filtrerar bort angivna standardargument
         // 'wdio:devtoolsOptions': {
         //    ignoreDefaultArgs: true,
         //    ignoreDefaultArgs: ['--disable-sync', '--disable-extensions'],
         // }
     }, {
         // maxInstances kan skrivas över per capability. Så om du har ett internt Selenium-
-        // grid med endast 5 firefox-instanser tillgängliga kan du se till att inte fler än
+        // grid med endast 5 tillgängliga firefox-instanser kan du se till att inte fler än
         // 5 instanser startas åt gången.
         'wdio:maxInstances': 5,
         browserName: 'firefox',
@@ -155,11 +155,11 @@ export const config = {
     // ===================
     // Definiera alla alternativ som är relevanta för WebdriverIO-instansen här
     //
-    // Nivå på loggningens detaljrikedom: trace | debug | info | warn | error | silent
+    // Nivå av loggningsdetaljer: trace | debug | info | warn | error | silent
     logLevel: 'info',
     //
     // Ange specifika loggnivåer per logger
-    // använd nivån 'silent' för att inaktivera en logger
+    // använd nivån 'silent' för att inaktivera loggern
     logLevels: {
         webdriver: 'info',
         '@wdio/appium-service': 'info'
@@ -172,11 +172,17 @@ export const config = {
     // bail (standard är 0 - avbryt inte, kör alla tester).
     bail: 0,
     //
-    // Ange en bas-URL för att förkorta anrop till kommandot `url()`. Om din `url`-parameter börjar
-    // med `/` läggs `baseUrl` till före, exklusive sökvägsdelen av `baseUrl`.
+    // Stoppa testkörningen när den har tagit längre tid än så här många millisekunder, räknat från starten
+    // av den första spec-filen. Pågående spec-filer avslutas och onComplete-hooks körs fortfarande, så att
+    // reporters kan skriva sina resultat innan t.ex. en CI-jobbtimeout dödar processen
+    // (standard är 0 - ingen gräns).
+    globalTimeout: 0,
     //
-    // Om din `url`-parameter börjar utan schema eller `/` (som `some/path`) läggs `baseUrl`
-    // till direkt före.
+    // Ange en bas-URL för att förkorta anrop till kommandot `url()`. Om din `url`-parameter börjar
+    // med `/`, läggs `baseUrl` till i början, utan sökvägsdelen av `baseUrl`.
+    //
+    // Om din `url`-parameter börjar utan ett schema eller `/` (som `some/path`), läggs `baseUrl`
+    // till direkt i början.
     baseUrl: 'http://localhost:8080',
     //
     // Standardtimeout för alla waitForXXX-kommandon.
@@ -190,7 +196,7 @@ export const config = {
     ],
     //
     // Ramverk du vill köra dina specs med.
-    // Följande stöds: 'mocha', 'jasmine' och 'cucumber'
+    // Följande stöds: 'mocha', 'jasmine', 'cucumber' och 'vitest'
     // Se även: https://webdriver.io/docs/frameworks.html
     //
     // Se till att du har wdio-adapterpaketet för det specifika ramverket installerat innan du kör några tester.
@@ -198,19 +204,19 @@ export const config = {
     //
     // Antal gånger hela spec-filen ska köras om när den misslyckas som helhet
     specFileRetries: 1,
-    // Fördröjning i sekunder mellan försöken att köra om spec-filen
+    // Fördröjning i sekunder mellan omförsöken för spec-filen
     specFileRetriesDelay: 0,
-    // Huruvida omkörda spec-filer ska köras om omedelbart eller skjutas upp till slutet av kön
+    // Huruvida spec-filer som körs om ska köras om direkt eller skjutas upp till slutet av kön
     specFileRetriesDeferred: false,
     //
-    // Testrapportör för stdout.
+    // Testreporter för stdout.
     // Den enda som stöds som standard är 'dot'
     // Se även: https://webdriver.io/docs/dot-reporter.html , och klicka på "Reporters" i vänsterkolumnen
     reporters: [
         'dot',
         ['allure', {
             //
-            // Om du använder rapportören "allure" bör du definiera katalogen där
+            // Om du använder "allure"-reportern bör du ange katalogen där
             // WebdriverIO ska spara alla allure-rapporter.
             outputDir: './'
         }]
@@ -229,8 +235,8 @@ export const config = {
         // Jasmines standardtimeout
         defaultTimeoutInterval: 5000,
         //
-        // Jasmine-ramverket gör det möjligt att fånga upp varje assertion för att logga applikationens
-        // eller webbplatsens tillstånd beroende på resultatet. Det är till exempel mycket praktiskt att ta en skärmdump varje gång
+        // Jasmine-ramverket gör det möjligt att fånga upp varje assertion för att logga tillståndet för applikationen
+        // eller webbplatsen beroende på resultatet. Till exempel är det ganska praktiskt att ta en skärmdump varje gång
         // en assertion misslyckas.
         expectationResultHandler: function(passed, assertion) {
             // gör något
@@ -247,14 +253,14 @@ export const config = {
         require: [],        // <string[]> (fil/katalog) läs in filer innan features körs
         backtrace: false,   // <boolean> visa fullständig backtrace för fel
         compiler: [],       // <string[]> ("extension:module") läs in filer med angiven EXTENSION efter att MODULE lästs in (upprepningsbar)
-        dryRun: false,      // <boolean> anropa formatterare utan att köra steg
-        failFast: false,    // <boolean> avbryt körningen vid första fel
+        dryRun: false,      // <boolean> anropa formatters utan att köra steg
+        failFast: false,    // <boolean> avbryt körningen vid första misslyckandet
         snippets: true,     // <boolean> dölj kodsnuttar för stegdefinitioner för väntande steg
         source: true,       // <boolean> dölj käll-URI:er
-        strict: false,      // <boolean> misslyckas om det finns odefinierade eller väntande steg
+        strict: true,       // <boolean> låt körningen misslyckas vid ett väntande steg
         tags: '',           // <string> (uttryck) kör endast features eller scenarier med taggar som matchar uttrycket
-        timeout: 20000,     // <number> timeout för stegdefinitioner
-        ignoreUndefinedDefinitions: false, // <boolean> Aktivera denna inställning för att behandla odefinierade definitioner som varningar.
+        timeout: 60000,     // <number> timeout för stegdefinitioner
+        ignoreUndefinedDefinitions: false, // <boolean> Aktivera denna konfiguration för att behandla odefinierade definitioner som varningar.
         scenarioLevelReporter: false // Aktivera detta för att få webdriver.io att bete sig som om scenarier, och inte steg, vore testerna.
     },
     // Ange en anpassad tsconfig-sökväg - WDIO använder `tsx` för att kompilera TypeScript-filer
@@ -263,8 +269,8 @@ export const config = {
     // Se `tsx`-dokumentationen: https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path
     //
     // Obs: Denna inställning skrivs över av miljövariabeln TSX_TSCONFIG_PATH och/eller cli-argumentet --tsConfigPath om de anges.
-    // Denna inställning ignoreras om node inte kan tolka din wdio.conf.ts-fil utan hjälp av tsx, t.ex. om du har sökvägs-
-    // alias konfigurerade i tsconfig.json och använder dessa sökvägsalias i din wdio.config.ts-fil.
+    // Denna inställning ignoreras om node inte kan tolka din wdio.conf.ts-fil utan hjälp från tsx, t.ex. om du har sökvägs-
+    // alias inställda i tsconfig.json och använder dessa sökvägsalias i din wdio.config.ts-fil.
     // Använd endast detta om du använder en .js-konfigurationsfil eller om din .ts-konfigurationsfil är giltig JavaScript.
     tsConfigPath: 'path/to/tsconfig.json',
     //
@@ -273,13 +279,13 @@ export const config = {
     // =====
     // WebdriverIO tillhandahåller flera hooks som du kan använda för att ingripa i testprocessen för att förbättra
     // den och bygga tjänster kring den. Du kan antingen tillämpa en enskild funktion eller en array av
-    // metoder. Om någon av dem returnerar ett promise väntar WebdriverIO tills det promise:t har
-    // lösts innan den fortsätter.
+    // metoder. Om någon av dem returnerar ett promise väntar WebdriverIO tills det promise har
+    // uppfyllts innan den fortsätter.
     //
     /**
      * Körs en gång innan alla workers startas.
      * @param {object} config wdio-konfigurationsobjekt
-     * @param {Array.<Object>} capabilities lista med capabilities-detaljer
+     * @param {Array.<Object>} capabilities lista med capability-detaljer
      */
     onPrepare: function (config, capabilities) {
     },
@@ -287,7 +293,7 @@ export const config = {
      * Körs innan en worker-process startas och kan användas för att initiera en specifik tjänst
      * för den workern samt modifiera körmiljöer asynkront.
      * @param  {string} cid      capability-id (t.ex. 0-0)
-     * @param  {object} caps     objekt som innehåller capabilities för sessionen som ska startas i workern
+     * @param  {object} caps     objekt som innehåller capabilities för sessionen som kommer att startas i workern
      * @param  {object} specs    specs som ska köras i worker-processen
      * @param  {object} args     objekt som slås samman med huvudkonfigurationen när workern har initierats
      * @param  {object} execArgv lista med strängargument som skickas till worker-processen
@@ -297,7 +303,7 @@ export const config = {
     /**
      * Körs efter att en worker-process har avslutats.
      * @param  {string} cid      capability-id (t.ex. 0-0)
-     * @param  {number} exitCode 0 - lyckat, 1 - misslyckat
+     * @param  {number} exitCode 0 - lyckades, 1 - misslyckades
      * @param  {object} specs    specs som ska köras i worker-processen
      * @param  {number} retries  antal använda omförsök
      */
@@ -307,15 +313,15 @@ export const config = {
      * Körs innan webdriver-sessionen och testramverket initieras. Den låter dig
      * manipulera konfigurationer beroende på capability eller spec.
      * @param {object} config wdio-konfigurationsobjekt
-     * @param {Array.<Object>} capabilities lista med capabilities-detaljer
+     * @param {Array.<Object>} capabilities lista med capability-detaljer
      * @param {Array.<String>} specs Lista med sökvägar till spec-filer som ska köras
      */
     beforeSession: function (config, capabilities, specs) {
     },
     /**
-     * Körs innan testkörningen börjar. Vid denna tidpunkt har du tillgång till alla globala
+     * Körs innan testkörningen börjar. Vid denna punkt har du åtkomst till alla globala
      * variabler som `browser`. Det är det perfekta stället att definiera anpassade kommandon.
-     * @param {Array.<Object>} capabilities lista med capabilities-detaljer
+     * @param {Array.<Object>} capabilities lista med capability-detaljer
      * @param {Array.<String>} specs        Lista med sökvägar till spec-filer som ska köras
      * @param {object}         browser      instans av skapad webbläsar-/enhetssession
      */
@@ -323,25 +329,25 @@ export const config = {
     },
     /**
      * Körs innan sviten startar (endast i Mocha/Jasmine).
-     * @param {object} suite svitdetaljer
+     * @param {object} suite detaljer om sviten
      */
     beforeSuite: function (suite) {
     },
     /**
-     * Denna hook körs _innan_ varje hook inom sviten startar.
-     * (Till exempel körs denna innan `before`, `beforeEach`, `after`, `afterEach` anropas i Mocha.). I Cucumber är `context` World-objektet.
+     * Denna hook körs _innan_ varje hook i sviten startar.
+     * (Till exempel körs den innan `before`, `beforeEach`, `after`, `afterEach` anropas i Mocha.). I Cucumber är `context` World-objektet.
      *
      */
     beforeHook: function (test, context, hookName) {
     },
     /**
-     * Hook som körs _efter_ att varje hook inom sviten har avslutats.
-     * (Till exempel körs denna efter att `before`, `beforeEach`, `after`, `afterEach` anropats i Mocha.). I Cucumber är `context` World-objektet.
+     * Hook som körs _efter_ att varje hook i sviten har avslutats.
+     * (Till exempel körs den efter att `before`, `beforeEach`, `after`, `afterEach` anropats i Mocha.). I Cucumber är `context` World-objektet.
      */
     afterHook: function (test, context, { error, result, duration, passed, retries }, hookName) {
     },
     /**
-     * Funktion som körs före ett test (endast i Mocha/Jasmine)
+     * Funktion som körs före ett test (endast i Mocha, Jasmine och Vitest)
      * @param {object} test    testobjekt
      * @param {object} context scope-objekt som testet kördes med
      */
@@ -364,7 +370,7 @@ export const config = {
     afterCommand: function (commandName, args, result, error) {
     },
     /**
-     * Funktion som körs efter ett test (endast i Mocha/Jasmine)
+     * Funktion som körs efter ett test (endast i Mocha, Jasmine och Vitest)
      * @param {object}  test             testobjekt
      * @param {object}  context          scope-objekt som testet kördes med
      * @param {Error}   result.error     felobjekt om testet misslyckas, annars `undefined`
@@ -377,15 +383,15 @@ export const config = {
     },
     /**
      * Hook som körs efter att sviten har avslutats (endast i Mocha/Jasmine).
-     * @param {object} suite svitdetaljer
+     * @param {object} suite detaljer om sviten
      */
     afterSuite: function (suite) {
     },
     /**
-     * Körs efter att alla tester är klara. Du har fortfarande tillgång till alla globala variabler från
+     * Körs efter att alla tester är klara. Du har fortfarande åtkomst till alla globala variabler från
      * testet.
      * @param {number} result 0 - test lyckades, 1 - test misslyckades
-     * @param {Array.<Object>} capabilities lista med capabilities-detaljer
+     * @param {Array.<Object>} capabilities lista med capability-detaljer
      * @param {Array.<String>} specs Lista med sökvägar till spec-filer som kördes
      */
     after: function (result, capabilities, specs) {
@@ -393,17 +399,17 @@ export const config = {
     /**
      * Körs direkt efter att webdriver-sessionen har avslutats.
      * @param {object} config wdio-konfigurationsobjekt
-     * @param {Array.<Object>} capabilities lista med capabilities-detaljer
+     * @param {Array.<Object>} capabilities lista med capability-detaljer
      * @param {Array.<String>} specs Lista med sökvägar till spec-filer som kördes
      */
     afterSession: function (config, capabilities, specs) {
     },
     /**
-     * Körs efter att alla workers har stängts ner och processen är på väg att avslutas.
-     * Ett fel som kastas i hooken `onComplete` leder till att testkörningen misslyckas.
-     * @param {object} exitCode 0 - lyckat, 1 - misslyckat
+     * Körs efter att alla workers har stängts ned och processen är på väg att avslutas.
+     * Ett fel som kastas i `onComplete`-hooken leder till att testkörningen misslyckas.
+     * @param {object} exitCode 0 - lyckades, 1 - misslyckades
      * @param {object} config wdio-konfigurationsobjekt
-     * @param {Array.<Object>} capabilities lista med capabilities-detaljer
+     * @param {Array.<Object>} capabilities lista med capability-detaljer
      * @param {<Object>} results objekt som innehåller testresultat
      */
     onComplete: function (exitCode, config, capabilities, results) {
@@ -418,15 +424,15 @@ export const config = {
     /**
      * Cucumber-hooks
      *
-     * Körs före en Cucumber-feature.
-     * @param {string}                   uri      sökväg till feature-fil
-     * @param {GherkinDocument.IFeature} feature  Cucumber-feature-objekt
+     * Körs före en Cucumber Feature.
+     * @param {string}                   uri      sökväg till feature-filen
+     * @param {GherkinDocument.IFeature} feature  Cucumber feature-objekt
      */
     beforeFeature: function (uri, feature) {
     },
     /**
      *
-     * Körs före ett Cucumber-scenario.
+     * Körs före ett Cucumber Scenario.
      * @param {ITestCaseHookParameter} world    world-objekt som innehåller information om pickle och teststeg
      * @param {object}                 context  Cucumber World-objekt
      */
@@ -434,7 +440,7 @@ export const config = {
     },
     /**
      *
-     * Körs före ett Cucumber-steg.
+     * Körs före ett Cucumber Step.
      * @param {Pickle.IPickleStep} step     stegdata
      * @param {IPickle}            scenario scenario-pickle
      * @param {object}             context  Cucumber World-objekt
@@ -443,10 +449,10 @@ export const config = {
     },
     /**
      *
-     * Körs efter ett Cucumber-steg.
+     * Körs efter ett Cucumber Step.
      * @param {Pickle.IPickleStep} step             stegdata
      * @param {IPickle}            scenario         scenario-pickle
-     * @param {object}             result           resultatobjekt som innehåller scenarioresultat
+     * @param {object}             result           resultatobjekt som innehåller scenariots resultat
      * @param {boolean}            result.passed    true om scenariot har lyckats
      * @param {string}             result.error     felstack om scenariot misslyckades
      * @param {number}             result.duration  scenariots varaktighet i millisekunder
@@ -456,9 +462,9 @@ export const config = {
     },
     /**
      *
-     * Körs efter ett Cucumber-scenario.
+     * Körs efter ett Cucumber Scenario.
      * @param {ITestCaseHookParameter} world            world-objekt som innehåller information om pickle och teststeg
-     * @param {object}                 result           resultatobjekt som innehåller scenarioresultat `{passed: boolean, error: string, duration: number}`
+     * @param {object}                 result           resultatobjekt som innehåller scenariots resultat `{passed: boolean, error: string, duration: number}`
      * @param {boolean}                result.passed    true om scenariot har lyckats
      * @param {string}                 result.error     felstack om scenariot misslyckades
      * @param {number}                 result.duration  scenariots varaktighet i millisekunder
@@ -468,24 +474,24 @@ export const config = {
     },
     /**
      *
-     * Körs efter en Cucumber-feature.
-     * @param {string}                   uri      sökväg till feature-fil
-     * @param {GherkinDocument.IFeature} feature  Cucumber-feature-objekt
+     * Körs efter en Cucumber Feature.
+     * @param {string}                   uri      sökväg till feature-filen
+     * @param {GherkinDocument.IFeature} feature  Cucumber feature-objekt
      */
     afterFeature: function (uri, feature) {
     },
     /**
-     * Körs innan ett WebdriverIO-assertionbibliotek gör en assertion.
-     * @param {object} params                 assertion-information
+     * Körs innan ett WebdriverIO-assertionsbibliotek gör en assertion.
+     * @param {object} params                 information om assertion
      * @param {string} params.matcherName     namnet på den matcher som testet anropade (för ett alias, aliasnamnet)
      * @param {*}      params.expectedValue   värde som skickas till matchern
-     * @param {object} params.options         assertion-alternativ
+     * @param {object} params.options         alternativ för assertion
      */
     beforeAssertion: function (params) {
     },
     /**
-     * Körs efter att ett WebdriverIO-assertionbibliotek har gjort en assertion.
-     * @param {object} params                 assertion-information, samma som i `beforeAssertion`
+     * Körs efter att ett WebdriverIO-assertionsbibliotek har gjort en assertion.
+     * @param {object} params                 information om assertion, samma som i `beforeAssertion`
      * @param {object} params.result          matcherns resultat, med `pass` (boolean) och `message()`.
      *                                        `pass` är true när värdet matchar, även med `.not`
      */

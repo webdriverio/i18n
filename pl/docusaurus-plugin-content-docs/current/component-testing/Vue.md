@@ -1,10 +1,10 @@
 ---
 id: vue
 title: Vue.js
-description: "Skonfiguruj WebdriverIO browser runner dla Vue.js, pisz testy komponentów z Testing Library oraz testuj komponenty asynchroniczne i aplikacje Nuxt."
+description: "Skonfiguruj browser runner WebdriverIO dla Vue.js, pisz testy komponentów z Testing Library oraz testuj komponenty asynchroniczne i aplikacje Nuxt."
 ---
 
-[Vue.js](https://vuejs.org/) to przystępny, wydajny i wszechstronny framework do budowania interfejsów użytkownika w sieci. Możesz testować komponenty Vue.js bezpośrednio w prawdziwej przeglądarce, używając WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
+[Vue.js](https://vuejs.org/) to przystępny, wydajny i wszechstronny framework do tworzenia interfejsów użytkownika aplikacji webowych. Możesz testować komponenty Vue.js bezpośrednio w prawdziwej przeglądarce, używając WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
 
 ## Konfiguracja
 
@@ -85,13 +85,13 @@ import Component from './components/Component.vue'
 
 describe('Vue Component Testing', () => {
     it('increments value on click', async () => {
-        // Metoda render zwraca zestaw narzędzi do odpytywania komponentu.
+        // Metoda render zwraca zbiór narzędzi do odpytywania komponentu.
         const wrapper = mount(Component, { attachTo: document.body })
         expect(wrapper.text()).toContain('Times clicked: 0')
 
         const button = await $('aria/increment')
 
-        // Wyślij natywne zdarzenie kliknięcia do naszego elementu przycisku.
+        // Wyślij natywne zdarzenie kliknięcia do elementu przycisku.
         await button.click()
         await button.click()
 
@@ -111,16 +111,16 @@ import Component from './components/Component.vue'
 
 describe('Vue Component Testing', () => {
     it('increments value on click', async () => {
-        // Metoda render zwraca zestaw narzędzi do odpytywania komponentu.
+        // Metoda render zwraca zbiór narzędzi do odpytywania komponentu.
         const { getByText } = render(Component)
 
         // getByText zwraca pierwszy węzeł pasujący do podanego tekstu i
-        // rzuca błąd, jeśli żaden element nie pasuje lub jeśli znaleziono więcej niż jedno dopasowanie.
+        // rzuca błąd, jeśli żaden element nie pasuje lub znaleziono więcej niż jedno dopasowanie.
         getByText('Times clicked: 0')
 
         const button = await $(getByText('increment'))
 
-        // Wyślij natywne zdarzenie kliknięcia do naszego elementu przycisku.
+        // Wyślij natywne zdarzenie kliknięcia do elementu przycisku.
         await button.click()
         await button.click()
 
@@ -133,7 +133,7 @@ describe('Vue Component Testing', () => {
 </TabItem>
 </Tabs>
 
-Pełny przykład zestawu testów komponentów WebdriverIO dla Vue.js znajdziesz w naszym [repozytorium z przykładami](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
+Pełny przykład zestawu testów komponentów WebdriverIO dla Vue.js znajdziesz w naszym [repozytorium przykładów](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
 
 ## Testowanie komponentów asynchronicznych w Vue3
 
@@ -150,7 +150,7 @@ const posts = await res.json()
 </template>
 ```
 
-Zalecamy użycie [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) oraz niewielkiego wrappera Suspense, aby wyrenderować komponent. Niestety [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) nie obsługuje jeszcze tej funkcjonalności. Utwórz plik `helper.ts` o następującej zawartości:
+Zalecamy użycie [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) oraz niewielkiego wrappera suspense, aby wyrenderować komponent. Niestety [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) jeszcze tego nie obsługuje. Utwórz plik `helper.ts` o następującej treści:
 
 ```ts
 import { mount, type VueWrapper as VueWrapperImport } from '@vue/test-utils'
@@ -217,11 +217,11 @@ describe('Testing Async Components', () => {
 
 ## Testowanie komponentów Vue w Nuxt
 
-Jeśli używasz frameworka webowego [Nuxt](https://nuxt.com/), WebdriverIO automatycznie włączy funkcję [auto-importu](https://nuxt.com/docs/guide/concepts/auto-imports), co ułatwia testowanie komponentów Vue i stron Nuxt. Jednakże żadne [moduły Nuxt](https://nuxt.com/modules), które możesz zdefiniować w swojej konfiguracji i które wymagają kontekstu aplikacji Nuxt, nie mogą być obsługiwane.
+Jeśli używasz frameworka webowego [Nuxt](https://nuxt.com/), WebdriverIO automatycznie włączy funkcję [auto-importu](https://nuxt.com/docs/guide/concepts/auto-imports), co ułatwia testowanie komponentów Vue i stron Nuxt. Jednak wszelkie [moduły Nuxt](https://nuxt.com/modules), które możesz zdefiniować w swojej konfiguracji i które wymagają kontekstu aplikacji Nuxt, nie mogą być obsługiwane.
 
-__Powody są następujące:__
+__Powody tego są następujące:__
 - WebdriverIO nie może zainicjować aplikacji Nuxt wyłącznie w środowisku przeglądarki
-- Zbyt duże uzależnienie testów komponentów od środowiska Nuxt zwiększa złożoność, dlatego zalecamy uruchamianie takich testów jako testów e2e
+- Zbyt duża zależność testów komponentów od środowiska Nuxt zwiększa złożoność, dlatego zalecamy uruchamianie takich testów jako testów e2e
 
 :::info
 
@@ -231,7 +231,7 @@ WebdriverIO udostępnia również usługę do uruchamiania testów e2e na aplika
 
 ### Mockowanie wbudowanych composables
 
-W przypadku, gdy Twój komponent używa natywnego composable Nuxt, np. [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO automatycznie zamockuje te funkcje i pozwoli Ci modyfikować ich zachowanie lub wykonywać na nich asercje, np.:
+Jeśli Twój komponent używa natywnego composable Nuxt, np. [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO automatycznie zamockuje te funkcje i pozwoli Ci modyfikować ich zachowanie lub wykonywać na nich asercje, np.:
 
 ```ts
 import { mocked } from '@wdio/browser-runner'
@@ -240,7 +240,7 @@ import { mocked } from '@wdio/browser-runner'
 // `const { data: posts } = useNuxtData('posts')`
 // w teście możesz wykonać na nim asercję
 expect(useNuxtData).toBeCalledWith('posts')
-// i zmienić jego zachowanie
+// oraz zmienić jego zachowanie
 mocked(useNuxtData).mockReturnValue({
     data: [...]
 })
@@ -248,7 +248,7 @@ mocked(useNuxtData).mockReturnValue({
 
 ### Obsługa composables firm trzecich
 
-Wszystkie [moduły firm trzecich](https://nuxt.com/modules), które mogą wzbogacić Twój projekt Nuxt, nie mogą zostać automatycznie zamockowane. W takich przypadkach musisz zamockować je ręcznie, np. jeśli Twoja aplikacja używa wtyczki modułu [Supabase](https://nuxt.com/modules/supabase):
+Wszystkie [moduły firm trzecich](https://nuxt.com/modules), które mogą rozszerzać Twój projekt Nuxt, nie mogą zostać automatycznie zamockowane. W takich przypadkach musisz zamockować je ręcznie, np. jeśli Twoja aplikacja używa wtyczki modułu [Supabase](https://nuxt.com/modules/supabase):
 
 ```js title=""
 export default defineNuxtConfig({
@@ -260,7 +260,7 @@ export default defineNuxtConfig({
 });
 ```
 
-i tworzysz gdzieś w swoich composables instancję Supabase, np.:
+i tworzysz instancję Supabase gdzieś w swoich composables, np.:
 
 ```ts
 const superbase = useSupabaseClient()

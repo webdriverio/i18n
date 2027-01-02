@@ -1,7 +1,7 @@
 ---
 id: stencil
 title: Stencil
-description: "Configure o browser runner do WebdriverIO para componentes Stencil, renderize-os com o helper render e aguarde atualizações de elementos."
+description: "Configure o browser runner do WebdriverIO para componentes Stencil, renderize-os com o helper render e aguarde as atualizações dos elementos."
 ---
 
 [Stencil](https://stenciljs.com/) é uma biblioteca para construir bibliotecas de componentes reutilizáveis e escaláveis. Você pode testar componentes Stencil diretamente em um navegador real usando o WebdriverIO e seu [browser runner](/docs/runner#browser-runner).
@@ -23,7 +23,7 @@ export const config = {
 
 :::info
 
-Caso você use Stencil com um framework como React ou Vue, você deve manter o preset desses frameworks.
+Caso você use o Stencil com um framework como React ou Vue, você deve manter o preset desses frameworks.
 
 :::
 
@@ -66,7 +66,7 @@ export class MyName {
 
 ### `render`
 
-No seu teste, use o método `render` de `@wdio/browser-runner/stencil` para anexar o componente à página de teste. Para interagir com o componente, recomendamos usar comandos do WebdriverIO, pois eles se comportam de forma mais próxima às interações reais do usuário, por exemplo:
+No seu teste, use o método `render` de `@wdio/browser-runner/stencil` para anexar o componente à página de teste. Para interagir com o componente, recomendamos usar os comandos do WebdriverIO, pois eles se comportam de forma mais próxima às interações reais do usuário, por exemplo:
 
 ```tsx title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -89,7 +89,7 @@ describe('Stencil Component Testing', () => {
 
 #### Opções de Renderização
 
-O método `render` oferece as seguintes opções:
+O método `render` fornece as seguintes opções:
 
 ##### `components`
 
@@ -107,13 +107,13 @@ __Padrão:__ `true`
 
 ##### `template`
 
-O JSX inicial usado para gerar o teste. Use `template` quando quiser inicializar um componente usando suas propriedades, em vez de seus atributos HTML. Ele renderizará o template especificado (JSX) em `document.body`.
+O JSX inicial que é usado para gerar o teste. Use `template` quando quiser inicializar um componente usando suas propriedades, em vez de seus atributos HTML. Ele renderizará o template especificado (JSX) em `document.body`.
 
 __Tipo:__ `JSX.Template`
 
 ##### `html`
 
-O HTML inicial usado para gerar o teste. Isso pode ser útil para construir uma coleção de componentes trabalhando juntos e atribuir atributos HTML.
+O HTML inicial usado para gerar o teste. Isso pode ser útil para construir uma coleção de componentes que funcionam em conjunto e atribuir atributos HTML.
 
 __Tipo:__ `string`
 
@@ -143,7 +143,7 @@ O método `render` retorna um objeto de ambiente que fornece certos helpers util
 
 ##### `flushAll`
 
-Após alterações serem feitas em um componente, como uma atualização em uma propriedade ou atributo, a página de teste não aplica as alterações automaticamente. Para aguardar e aplicar a atualização, chame `await flushAll()`
+Após alterações serem feitas em um componente, como uma atualização de uma propriedade ou atributo, a página de teste não aplica as alterações automaticamente. Para aguardar e aplicar a atualização, chame `await flushAll()`
 
 __Tipo:__ `() => void`
 
@@ -167,7 +167,7 @@ __Tipo:__ `HTMLElement`
 
 ##### `$container`
 
-O elemento contêiner como um elemento do WebdriverIO.
+O elemento contêiner como um elemento WebdriverIO.
 
 __Tipo:__ `WebdriverIO.Element`
 
@@ -179,13 +179,13 @@ __Tipo:__ `HTMLElement`
 
 ##### `$root`
 
-O componente raiz como um elemento do WebdriverIO.
+O componente raiz como um elemento WebdriverIO.
 
 __Tipo:__ `WebdriverIO.Element`
 
 ### `waitForChanges`
 
-Método auxiliar para aguardar o componente estar pronto.
+Método auxiliar para aguardar até que o componente esteja pronto.
 
 ```ts
 import { render, waitForChanges } from '@wdio/browser-runner/stencil'
@@ -208,4 +208,4 @@ Se você definir propriedades ou estados em seu componente Stencil, precisará g
 
 ## Exemplos
 
-Você pode encontrar um exemplo completo de uma suíte de testes de componentes do WebdriverIO para Stencil em nosso [repositório de exemplos](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter).
+Você pode encontrar um exemplo completo de uma suíte de testes de componentes WebdriverIO para Stencil em nosso [repositório de exemplos](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter).

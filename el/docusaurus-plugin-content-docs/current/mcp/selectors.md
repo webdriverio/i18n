@@ -8,37 +8,37 @@ description: "Επιλέξτε επιλογείς για τον εντοπισμ
 
 :::info
 
-Για πλήρη τεκμηρίωση των επιλογέων, συμπεριλαμβανομένων όλων των στρατηγικών επιλογέων του WebdriverIO, ανατρέξτε στον κύριο οδηγό [Επιλογείς](/docs/selectors). Αυτή η σελίδα εστιάζει στους επιλογείς που χρησιμοποιούνται συνήθως με τον διακομιστή MCP.
+Για πλήρη τεκμηρίωση των επιλογέων, συμπεριλαμβανομένων όλων των στρατηγικών επιλογέων του WebdriverIO, δείτε τον κύριο οδηγό [Επιλογείς](/docs/selectors). Αυτή η σελίδα εστιάζει στους επιλογείς που χρησιμοποιούνται συνήθως με τον διακομιστή MCP.
 
 :::
 
 ## Επιλογείς Web
 
-Για την αυτοματοποίηση του προγράμματος περιήγησης, ο διακομιστής MCP υποστηρίζει όλους τους τυπικούς επιλογείς του WebdriverIO. Οι πιο συχνά χρησιμοποιούμενοι περιλαμβάνουν:
+Για την αυτοματοποίηση προγράμματος περιήγησης, ο διακομιστής MCP υποστηρίζει όλους τους τυπικούς επιλογείς του WebdriverIO. Οι πιο συχνά χρησιμοποιούμενοι περιλαμβάνουν:
 
-| Επιλογέας | Παράδειγμα                     | Περιγραφή                         |
-| --------- | ------------------------------ | --------------------------------- |
-| CSS       | `#login-button`, `.submit-btn` | Τυπικοί επιλογείς CSS             |
-| XPath     | `//button[@id='submit']`       | Εκφράσεις XPath                   |
-| Text      | `button=Submit`, `a*=Click`    | Επιλογείς κειμένου του WebdriverIO |
-| ARIA      | `aria/Submit Button`           | Επιλογείς ονόματος προσβασιμότητας |
-| Test ID   | `[data-testid="submit"]`       | Συνιστάται για δοκιμές            |
+| Επιλογέας | Παράδειγμα                     | Περιγραφή                             |
+| --------- | ------------------------------ | ------------------------------------- |
+| CSS       | `#login-button`, `.submit-btn` | Τυπικοί επιλογείς CSS                 |
+| XPath     | `//button[@id='submit']`       | Εκφράσεις XPath                       |
+| Text      | `button=Submit`, `a*=Click`    | Επιλογείς κειμένου του WebdriverIO    |
+| ARIA      | `aria/Submit Button`           | Επιλογείς ονόματος προσβασιμότητας    |
+| Test ID   | `[data-testid="submit"]`       | Συνιστάται για δοκιμές                |
 
-Για λεπτομερή παραδείγματα και βέλτιστες πρακτικές, ανατρέξτε στην τεκμηρίωση [Επιλογείς](/docs/selectors).
+Για αναλυτικά παραδείγματα και βέλτιστες πρακτικές, δείτε την τεκμηρίωση [Επιλογείς](/docs/selectors).
 
 ## Επιλογείς Κινητών
 
-Οι επιλογείς κινητών λειτουργούν τόσο σε πλατφόρμες iOS όσο και σε Android μέσω του Appium.
+Οι επιλογείς κινητών λειτουργούν τόσο σε πλατφόρμες iOS όσο και Android μέσω του Appium.
 
 ### Accessibility ID (Συνιστάται)
 
-Τα Accessibility IDs είναι ο **πιο αξιόπιστος επιλογέας μεταξύ πλατφορμών**. Λειτουργούν τόσο σε iOS όσο και σε Android και παραμένουν σταθερά κατά τις ενημερώσεις της εφαρμογής.
+Τα Accessibility IDs είναι ο **πιο αξιόπιστος επιλογέας για πολλαπλές πλατφόρμες**. Λειτουργούν τόσο σε iOS όσο και σε Android και παραμένουν σταθερά μεταξύ ενημερώσεων της εφαρμογής.
 
 ```text
-# Σύνταξη
+# Syntax
 ~accessibilityId
 
-# Παραδείγματα
+# Examples
 ~loginButton
 ~submitForm
 ~usernameField
@@ -56,28 +56,28 @@ description: "Επιλέξτε επιλογείς για τον εντοπισμ
 
 #### UiAutomator
 
-Οι επιλογείς UiAutomator είναι ισχυροί και γρήγοροι για Android.
+Οι επιλογείς UiAutomator είναι ισχυροί και γρήγοροι για το Android.
 
 ```text
-# Με βάση το κείμενο
+# By Text
 android=new UiSelector().text("Login")
 
-# Με βάση μέρος του κειμένου
+# By Partial Text
 android=new UiSelector().textContains("Log")
 
-# Με βάση το Resource ID
+# By Resource ID
 android=new UiSelector().resourceId("com.example:id/login_button")
 
-# Με βάση το όνομα κλάσης
+# By Class Name
 android=new UiSelector().className("android.widget.Button")
 
-# Με βάση την περιγραφή (Προσβασιμότητα)
+# By Description (Accessibility)
 android=new UiSelector().description("Login button")
 
-# Συνδυασμένες συνθήκες
+# Combined Conditions
 android=new UiSelector().className("android.widget.Button").text("Login")
 
-# Κοντέινερ με δυνατότητα κύλισης
+# Scrollable Container
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
@@ -86,28 +86,28 @@ android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new U
 Τα Resource IDs παρέχουν σταθερή αναγνώριση στοιχείων στο Android.
 
 ```text
-# Πλήρες Resource ID
+# Full Resource ID
 id=com.example.app:id/login_button
 
-# Μερικό ID (το πακέτο της εφαρμογής συνάγεται αυτόματα)
+# Partial ID (app package inferred)
 id=login_button
 ```
 
 #### XPath (Android)
 
-Το XPath λειτουργεί στο Android αλλά είναι πιο αργό από το UiAutomator.
+Το XPath λειτουργεί στο Android, αλλά είναι πιο αργό από το UiAutomator.
 
 ```text
-# Με βάση την κλάση και το κείμενο
+# By Class and Text
 //android.widget.Button[@text='Login']
 
-# Με βάση το Resource ID
+# By Resource ID
 //android.widget.EditText[@resource-id='com.example:id/username']
 
-# Με βάση το Content Description
+# By Content Description
 //android.widget.ImageButton[@content-desc='Menu']
 
-# Ιεραρχικά
+# Hierarchical
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
@@ -115,102 +115,102 @@ id=login_button
 
 #### Predicate String
 
-Τα iOS Predicate Strings είναι γρήγορα και ισχυρά για την αυτοματοποίηση iOS.
+Τα iOS Predicate Strings είναι γρήγορα και ισχυρά για την αυτοματοποίηση στο iOS.
 
 ```text
-# Με βάση την ετικέτα
+# By Label
 -ios predicate string:label == "Login"
 
-# Με βάση μέρος της ετικέτας
+# By Partial Label
 -ios predicate string:label CONTAINS "Log"
 
-# Με βάση το όνομα
+# By Name
 -ios predicate string:name == "loginButton"
 
-# Με βάση τον τύπο
+# By Type
 -ios predicate string:type == "XCUIElementTypeButton"
 
-# Με βάση την τιμή
+# By Value
 -ios predicate string:value == "ON"
 
-# Συνδυασμένες συνθήκες
+# Combined Conditions
 -ios predicate string:type == "XCUIElementTypeButton" AND label == "Login"
 
-# Ορατότητα
+# Visibility
 -ios predicate string:label == "Login" AND visible == 1
 
-# Χωρίς διάκριση πεζών-κεφαλαίων
+# Case Insensitive
 -ios predicate string:label ==[c] "login"
 ```
 
 **Τελεστές Predicate:**
 
-| Τελεστής     | Περιγραφή                   |
-| ------------ | --------------------------- |
-| `==`         | Ίσο                         |
-| `!=`         | Διάφορο                     |
-| `CONTAINS`   | Περιέχει υποσυμβολοσειρά    |
-| `BEGINSWITH` | Ξεκινά με                   |
-| `ENDSWITH`   | Τελειώνει με                |
-| `LIKE`       | Αντιστοίχιση με μπαλαντέρ   |
-| `MATCHES`    | Αντιστοίχιση με regex       |
-| `AND`        | Λογικό AND                  |
-| `OR`         | Λογικό OR                   |
+| Τελεστής     | Περιγραφή                     |
+| ------------ | ----------------------------- |
+| `==`         | Ίσο                           |
+| `!=`         | Διάφορο                       |
+| `CONTAINS`   | Περιέχει υποσυμβολοσειρά      |
+| `BEGINSWITH` | Ξεκινά με                     |
+| `ENDSWITH`   | Τελειώνει με                  |
+| `LIKE`       | Αντιστοίχιση με μπαλαντέρ     |
+| `MATCHES`    | Αντιστοίχιση με regex         |
+| `AND`        | Λογικό AND                    |
+| `OR`         | Λογικό OR                     |
 
 #### Class Chain
 
 Τα iOS Class Chains παρέχουν ιεραρχικό εντοπισμό στοιχείων με καλή απόδοση.
 
 ```text
-# Άμεσο θυγατρικό στοιχείο
+# Direct Child
 -ios class chain:**/XCUIElementTypeButton[`label == "Login"`]
 
-# Οποιοδήποτε απόγονο στοιχείο
+# Any Descendant
 -ios class chain:**/XCUIElementTypeButton
 
-# Με βάση τον δείκτη
+# By Index
 -ios class chain:**/XCUIElementTypeCell[3]
 
-# Σε συνδυασμό με Predicate
+# Combined with Predicate
 -ios class chain:**/XCUIElementTypeButton[`name == "submit" AND visible == 1`]
 
-# Ιεραρχικά
+# Hierarchical
 -ios class chain:**/XCUIElementTypeTable/XCUIElementTypeCell[`label == "Settings"`]
 
-# Τελευταίο στοιχείο
+# Last Element
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
 #### XPath (iOS)
 
-Το XPath λειτουργεί στο iOS αλλά είναι πιο αργό από τα predicate strings.
+Το XPath λειτουργεί στο iOS, αλλά είναι πιο αργό από τα predicate strings.
 
 ```text
-# Με βάση τον τύπο και την ετικέτα
+# By Type and Label
 //XCUIElementTypeButton[@label='Login']
 
-# Με βάση το όνομα
+# By Name
 //XCUIElementTypeTextField[@name='username']
 
-# Με βάση την τιμή
+# By Value
 //XCUIElementTypeSwitch[@value='1']
 
-# Ιεραρχικά
+# Hierarchical
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## Στρατηγική Επιλογέων μεταξύ Πλατφορμών
+## Στρατηγική Επιλογέων για Πολλαπλές Πλατφόρμες
 
-Όταν γράφετε δοκιμές που πρέπει να λειτουργούν τόσο σε iOS όσο και σε Android, χρησιμοποιήστε την ακόλουθη σειρά προτεραιότητας:
+Όταν γράφετε δοκιμές που πρέπει να λειτουργούν τόσο σε iOS όσο και σε Android, χρησιμοποιήστε την εξής σειρά προτεραιότητας:
 
-### 1. Accessibility ID (Καλύτερο)
+### 1. Accessibility ID (Βέλτιστο)
 
 ```text
-# Λειτουργεί και στις δύο πλατφόρμες
+# Works on both platforms
 ~loginButton
 ```
 
-### 2. Ειδικοί ανά Πλατφόρμα με Λογική Συνθηκών
+### 2. Επιλογείς Ειδικοί για Πλατφόρμα με Λογική Συνθηκών
 
 Όταν τα accessibility IDs δεν είναι διαθέσιμα, χρησιμοποιήστε επιλογείς ειδικούς για κάθε πλατφόρμα:
 
@@ -226,7 +226,7 @@ android=new UiSelector().text("Login")
 
 ### 3. XPath (Έσχατη Λύση)
 
-Το XPath λειτουργεί και στις δύο πλατφόρμες αλλά με διαφορετικούς τύπους στοιχείων:
+Το XPath λειτουργεί και στις δύο πλατφόρμες, αλλά με διαφορετικούς τύπους στοιχείων:
 
 **Android:**
 ```text
@@ -242,74 +242,74 @@ android=new UiSelector().text("Login")
 
 ### Τύποι Στοιχείων Android
 
-| Τύπος                         | Περιγραφή            |
-| ----------------------------- | -------------------- |
-| `android.widget.Button`       | Κουμπί               |
+| Τύπος                         | Περιγραφή              |
+| ----------------------------- | ---------------------- |
+| `android.widget.Button`       | Κουμπί                 |
 | `android.widget.EditText`     | Πεδίο εισαγωγής κειμένου |
-| `android.widget.TextView`     | Ετικέτα κειμένου     |
-| `android.widget.ImageView`    | Εικόνα               |
-| `android.widget.ImageButton`  | Κουμπί εικόνας       |
-| `android.widget.CheckBox`     | Πλαίσιο ελέγχου      |
-| `android.widget.RadioButton`  | Κουμπί επιλογής      |
-| `android.widget.Switch`       | Διακόπτης εναλλαγής  |
-| `android.widget.Spinner`      | Αναπτυσσόμενο μενού  |
-| `android.widget.ListView`     | Προβολή λίστας       |
-| `android.widget.RecyclerView` | Recycler view        |
-| `android.widget.ScrollView`   | Κοντέινερ κύλισης    |
+| `android.widget.TextView`     | Ετικέτα κειμένου       |
+| `android.widget.ImageView`    | Εικόνα                 |
+| `android.widget.ImageButton`  | Κουμπί εικόνας         |
+| `android.widget.CheckBox`     | Πλαίσιο ελέγχου        |
+| `android.widget.RadioButton`  | Κουμπί επιλογής        |
+| `android.widget.Switch`       | Διακόπτης εναλλαγής    |
+| `android.widget.Spinner`      | Αναπτυσσόμενο μενού    |
+| `android.widget.ListView`     | Προβολή λίστας         |
+| `android.widget.RecyclerView` | Recycler view          |
+| `android.widget.ScrollView`   | Κοντέινερ κύλισης      |
 
 ### Τύποι Στοιχείων iOS
 
-| Τύπος                            | Περιγραφή              |
-| -------------------------------- | ---------------------- |
-| `XCUIElementTypeButton`          | Κουμπί                 |
+| Τύπος                            | Περιγραφή                |
+| -------------------------------- | ------------------------ |
+| `XCUIElementTypeButton`          | Κουμπί                   |
 | `XCUIElementTypeTextField`       | Πεδίο εισαγωγής κειμένου |
-| `XCUIElementTypeSecureTextField` | Πεδίο εισαγωγής κωδικού |
-| `XCUIElementTypeStaticText`      | Ετικέτα κειμένου       |
-| `XCUIElementTypeImage`           | Εικόνα                 |
-| `XCUIElementTypeSwitch`          | Διακόπτης εναλλαγής    |
-| `XCUIElementTypeSlider`          | Ολισθητής              |
-| `XCUIElementTypePicker`          | Τροχός επιλογής        |
-| `XCUIElementTypeTable`           | Προβολή πίνακα         |
-| `XCUIElementTypeCell`            | Κελί πίνακα            |
-| `XCUIElementTypeCollectionView`  | Προβολή συλλογής       |
-| `XCUIElementTypeScrollView`      | Προβολή κύλισης        |
+| `XCUIElementTypeSecureTextField` | Πεδίο κωδικού πρόσβασης  |
+| `XCUIElementTypeStaticText`      | Ετικέτα κειμένου         |
+| `XCUIElementTypeImage`           | Εικόνα                   |
+| `XCUIElementTypeSwitch`          | Διακόπτης εναλλαγής      |
+| `XCUIElementTypeSlider`          | Ολισθητής                |
+| `XCUIElementTypePicker`          | Τροχός επιλογής          |
+| `XCUIElementTypeTable`           | Προβολή πίνακα           |
+| `XCUIElementTypeCell`            | Κελί πίνακα              |
+| `XCUIElementTypeCollectionView`  | Προβολή συλλογής         |
+| `XCUIElementTypeScrollView`      | Προβολή κύλισης          |
 
 ## Βέλτιστες Πρακτικές
 
 ### Να κάνετε
 
-- **Χρησιμοποιείτε accessibility IDs** για σταθερούς επιλογείς μεταξύ πλατφορμών
+- **Χρησιμοποιείτε accessibility IDs** για σταθερούς επιλογείς που λειτουργούν σε πολλαπλές πλατφόρμες
 - **Προσθέτετε χαρακτηριστικά data-testid** στα στοιχεία web για δοκιμές
 - **Χρησιμοποιείτε resource IDs** στο Android όταν τα accessibility IDs δεν είναι διαθέσιμα
-- **Προτιμάτε τα predicate strings** έναντι του XPath στο iOS
+- **Προτιμάτε τα predicate strings** αντί για XPath στο iOS
 - **Διατηρείτε τους επιλογείς απλούς** και συγκεκριμένους
 
 ### Να μην κάνετε
 
-- **Αποφεύγετε τις μακροσκελείς εκφράσεις XPath** - είναι αργές και εύθραυστες
-- **Μην βασίζεστε σε δείκτες** για δυναμικές λίστες
+- **Αποφεύγετε μακριές εκφράσεις XPath** - είναι αργές και εύθραυστες
+- **Μην βασίζεστε σε δείκτες θέσης** για δυναμικές λίστες
 - **Αποφεύγετε επιλογείς βασισμένους σε κείμενο** για εφαρμογές με τοπικοποίηση
 - **Μην χρησιμοποιείτε απόλυτο XPath** (που ξεκινά από τη ρίζα)
 
 ### Παραδείγματα Καλών και Κακών Επιλογέων
 
 ```text
-# Καλό - Σταθερό accessibility ID
+# Good - Stable accessibility ID
 ~loginButton
 
-# Κακό - Εύθραυστο XPath με δείκτες
+# Bad - Fragile XPath with indices
 //div[3]/form/button[2]
 
-# Καλό - Συγκεκριμένο CSS με test ID
+# Good - Specific CSS with test ID
 [data-testid="submit-button"]
 
-# Κακό - Κλάση που μπορεί να αλλάξει
+# Bad - Class that might change
 .btn-primary-lg-v2
 
-# Καλό - UiAutomator με resource ID
+# Good - UiAutomator with resource ID
 android=new UiSelector().resourceId("com.app:id/submit")
 
-# Κακό - Κείμενο που μπορεί να τοπικοποιηθεί
+# Bad - Text that might be localized
 android=new UiSelector().text("Submit")
 ```
 
@@ -325,13 +325,13 @@ android=new UiSelector().text("Submit")
 ### Κινητά (Appium Inspector)
 
 1. Εκκινήστε το Appium Inspector
-2. Συνδεθείτε στην ενεργή σας συνεδρία
+2. Συνδεθείτε στη συνεδρία που εκτελείται
 3. Κάντε κλικ σε στοιχεία για να δείτε όλα τα διαθέσιμα χαρακτηριστικά
 4. Χρησιμοποιήστε τη λειτουργία "Search for element" για να δοκιμάσετε επιλογείς
 
 ### Χρήση του `get_elements`
 
-Το εργαλείο `get_elements` του διακομιστή MCP επιστρέφει πολλαπλές στρατηγικές επιλογέων για κάθε στοιχείο:
+Σε συνεδρίες iOS, Android και Electron, το εργαλείο `get_elements` επιστρέφει πολλαπλές στρατηγικές επιλογέων για κάθε στοιχείο:
 
 ```text
 Ask: "Get all visible elements on the screen"
@@ -339,47 +339,49 @@ Ask: "Get all visible elements on the screen"
 
 Αυτό επιστρέφει στοιχεία με προ-δημιουργημένους επιλογείς που μπορείτε να χρησιμοποιήσετε απευθείας.
 
-#### Προηγμένες Επιλογές
+#### Προχωρημένες Επιλογές
 
-Για περισσότερο έλεγχο στον εντοπισμό στοιχείων:
+Για περισσότερο έλεγχο στην ανακάλυψη στοιχείων:
 
 ```text
-# Λήψη μόνο εικόνων και οπτικών στοιχείων
-Get visible elements with elementType "visual"
-
-# Λήψη στοιχείων με τις συντεταγμένες τους για αποσφαλμάτωση διάταξης
+# Get elements with their coordinates for layout debugging
 Get visible elements with includeBounds enabled
 
-# Λήψη των επόμενων 20 στοιχείων (σελιδοποίηση)
+# Get the next 20 elements (pagination)
 Get visible elements with limit 20 and offset 20
 
-# Συμπερίληψη κοντέινερ διάταξης για αποσφαλμάτωση
+# Include layout containers for debugging
 Get visible elements with includeContainers enabled
 ```
 
-Το εργαλείο επιστρέφει μια σελιδοποιημένη απόκριση:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
-```
+Η απόκριση είναι σελιδοποιημένη: ένα αντικείμενο με τα πεδία `total`, `showing`, `hasMore` και `elements`, κωδικοποιημένο σε TOON αντί για JSON.
 
-### Χρήση του `get_accessibility` (Μόνο για Πρόγραμμα Περιήγησης)
+### Χρήση του `snapshot` (Πρόγραμμα Περιήγησης)
 
-Για την αυτοματοποίηση του προγράμματος περιήγησης, το εργαλείο `get_accessibility` παρέχει σημασιολογικές πληροφορίες για τα στοιχεία της σελίδας:
+Στα προγράμματα περιήγησης, το `get_elements` δεν εμφανίζεται στη λίστα, οπότε χρησιμοποιήστε το `snapshot`. Επιστρέφει τη σελίδα ως δέντρο προσβασιμότητας με refs, όπως `button "Save" [ref=e3]`. Περάστε ένα ref στο `click_element`, `set_value` ή `select_option`, ή πολλά refs στο `perform_actions`.
 
 ```text
-# Λήψη όλων των κόμβων προσβασιμότητας με όνομα
-Get accessibility tree
+# Interactive elements (default)
+Take a snapshot
 
-# Φιλτράρισμα μόνο σε κουμπιά και συνδέσμους
-Get accessibility tree filtered to button and link roles
+# Only the parts of the page that contain "Save"
+Take a snapshot with find "Save"
 
-# Λήψη της επόμενης σελίδας αποτελεσμάτων
-Get accessibility tree with limit 50 and offset 50
+# Include text as well as interactive elements
+Take a snapshot with full enabled
 ```
 
-Αυτό είναι χρήσιμο όταν το `get_elements` δεν επιστρέφει τα αναμενόμενα στοιχεία, καθώς υποβάλλει ερωτήματα στο εγγενές API προσβασιμότητας του προγράμματος περιήγησης.
+### Χρήση του `get_accessibility_tree` (Συνεδρίες Electron)
+
+Το `get_accessibility_tree` εμφανίζεται μόνο για συνεδρίες Electron. Φιλτράρει κατά ρόλο ARIA και υποστηρίζει σελιδοποίηση:
+
+```text
+# Get all named accessibility nodes
+Get accessibility tree
+
+# Filter to only buttons and links
+Get accessibility tree filtered to button and link roles
+
+# Get next page of results
+Get accessibility tree with limit 50 and offset 50
+```

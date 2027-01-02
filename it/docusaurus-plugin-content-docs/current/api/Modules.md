@@ -1,24 +1,25 @@
 ---
 id: modules
 title: Moduli
+description: Panoramica dei moduli pubblicati da WebdriverIO che puoi usare per costruire il tuo framework di automazione.
 ---
 
-WebdriverIO pubblica vari moduli su NPM e altri registri che puoi utilizzare per costruire il tuo framework di automazione. Consulta ulteriore documentazione sui tipi di configurazione di WebdriverIO [qui](/docs/setuptypes).
+WebdriverIO pubblica vari moduli su NPM e su altri registri, che puoi utilizzare per costruire il tuo framework di automazione. Consulta altra documentazione sui tipi di configurazione di WebdriverIO [qui](/docs/setuptypes).
 
 ## `webdriver` e `devtools`
 
-I pacchetti di protocollo ([`webdriver`](https://www.npmjs.com/package/webdriver) e [`devtools`](https://www.npmjs.com/package/devtools)) espongono una classe con le seguenti funzioni statiche che consentono di avviare sessioni:
+I pacchetti di protocollo ([`webdriver`](https://www.npmjs.com/package/webdriver) e [`devtools`](https://www.npmjs.com/package/devtools)) espongono una classe con le seguenti funzioni statiche, che consentono di avviare sessioni:
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-Avvia una nuova sessione con capabilities specifiche. In base alla risposta della sessione, verranno forniti comandi di protocolli diversi.
+Avvia una nuova sessione con capability specifiche. In base alla risposta della sessione, vengono forniti i comandi dei diversi protocolli.
 
 ##### Parametri
 
 - `options`: [Opzioni WebDriver](/docs/configuration#webdriver-options)
-- `modifier`: funzione che consente di modificare l'istanza del client prima che venga restituita
-- `userPrototype`: oggetto di proprietà che consente di estendere il prototipo dell'istanza
-- `customCommandWrapper`: funzione che consente di avvolgere funzionalità attorno alle chiamate di funzione
+- `modifier`: funzione che permette di modificare l'istanza del client prima che venga restituita
+- `userPrototype`: oggetto di proprietà che permette di estendere il prototipo dell'istanza
+- `customCommandWrapper`: funzione che permette di incapsulare funzionalità attorno alle chiamate di funzione
 
 ##### Restituisce
 
@@ -39,9 +40,9 @@ Si collega a una sessione WebDriver o DevTools in esecuzione.
 ##### Parametri
 
 - `attachInstance`: istanza a cui collegare una sessione o almeno un oggetto con una proprietà `sessionId` (ad es. `{ sessionId: 'xxx' }`)
-- `modifier`: funzione che consente di modificare l'istanza del client prima che venga restituita
-- `userPrototype`: oggetto di proprietà che consente di estendere il prototipo dell'istanza
-- `customCommandWrapper`: funzione che consente di avvolgere funzionalità attorno alle chiamate di funzione
+- `modifier`: funzione che permette di modificare l'istanza del client prima che venga restituita
+- `userPrototype`: oggetto di proprietà che permette di estendere il prototipo dell'istanza
+- `customCommandWrapper`: funzione che permette di incapsulare funzionalità attorno alle chiamate di funzione
 
 ##### Restituisce
 
@@ -56,7 +57,7 @@ const clonedClient = await WebDriver.attachToSession(client)
 
 #### `reloadSession(instance)`
 
-Ricarica una sessione data l'istanza fornita.
+Ricarica una sessione a partire dall'istanza fornita.
 
 ##### Parametri
 
@@ -71,16 +72,16 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-Analogamente ai pacchetti di protocollo (`webdriver` e `devtools`), puoi anche utilizzare le API del pacchetto WebdriverIO per gestire le sessioni. Le API possono essere importate usando `import { remote, attach, multiRemote } from 'webdriverio` e contengono le seguenti funzionalità:
+Analogamente ai pacchetti di protocollo (`webdriver` e `devtools`), puoi utilizzare anche le API del pacchetto WebdriverIO per gestire le sessioni. Le API possono essere importate usando `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` e offrono le seguenti funzionalità:
 
 #### `remote(options, modifier)`
 
-Avvia una sessione WebdriverIO. L'istanza contiene tutti i comandi del pacchetto di protocollo, ma con funzioni aggiuntive di ordine superiore, vedi la [documentazione API](/docs/api).
+Avvia una sessione WebdriverIO. L'istanza contiene tutti i comandi del pacchetto di protocollo, ma con funzioni di ordine superiore aggiuntive; consulta la [documentazione API](/docs/api).
 
 ##### Parametri
 
 - `options`: [Opzioni WebdriverIO](/docs/configuration#webdriverio)
-- `modifier`: funzione che consente di modificare l'istanza del client prima che venga restituita
+- `modifier`: funzione che permette di modificare l'istanza del client prima che venga restituita
 
 ##### Restituisce
 
@@ -149,9 +150,39 @@ console.log(await matrix.getTitle())
 // restituisce ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Collega un'istanza multi-remote a sessioni già in esecuzione, ad es. per riutilizzare le sessioni di una precedente chiamata `multiRemote`. Se il collegamento di un'istanza fallisce, la funzione viene rifiutata con quell'errore e le sessioni restano aperte: appartengono al chiamante. Le istanze che si sono collegate chiudono la propria connessione WebDriver Bidi.
+
+##### Parametri
+
+- `attachOptions`: un oggetto con chiavi che rappresentano il nome del browser e le opzioni di [`attach`](#attachattachoptions) della relativa sessione (almeno `sessionId`)
+- `automationProtocol` (opzionale): protocollo di automazione dell'istanza multi-remote, come per `multiRemote`
+
+##### Restituisce
+
+- Oggetto [Browser](/docs/api/browser) con le istanze collegate, nell'ordine di `attachOptions`
+
+##### Esempio
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-Un oggetto contenente costanti di caratteri speciali da utilizzare con il comando [`browser.keys`](/docs/api/browser/keys). Queste costanti rappresentano tasti speciali che possono essere inviati al browser, come `Enter`, `Tab`, `Escape`, i tasti freccia, i tasti funzione e altro ancora.
+Un oggetto contenente costanti di caratteri speciali da utilizzare con il comando [`browser.keys`](/docs/api/browser/keys). Queste costanti rappresentano tasti speciali che possono essere inviati al browser, come `Enter`, `Tab`, `Escape`, i tasti freccia, i tasti funzione e altri.
 
 ##### Esempio
 
@@ -176,7 +207,7 @@ I seguenti tasti speciali sono disponibili tramite l'oggetto `Key`:
 
 | Costante | Descrizione |
 |----------|-------------|
-| `Key.Ctrl` | Tasto control multipiattaforma (Command su Mac, Control su Windows/Linux) |
+| `Key.Ctrl` | Tasto Control multipiattaforma (Command su Mac, Control su Windows/Linux) |
 | `Key.Control` | Tasto Control |
 | `Key.Shift` | Tasto Shift |
 | `Key.Alt` | Tasto Alt |
@@ -193,20 +224,20 @@ I seguenti tasti speciali sono disponibili tramite l'oggetto `Key`:
 | `Key.Tab` | Tasto Tab |
 | `Key.Clear` | Tasto Clear |
 | `Key.Return` | Tasto Return |
-| `Key.Enter` | Tasto Invio |
-| `Key.Pause` | Tasto Pausa |
-| `Key.Escape` | Tasto Esc |
-| `Key.Space` | Barra spaziatrice |
+| `Key.Enter` | Tasto Enter |
+| `Key.Pause` | Tasto Pause |
+| `Key.Escape` | Tasto Escape |
+| `Key.Space` | Tasto Spazio |
 | `Key.PageUp` | Tasto Pagina su |
 | `Key.PageDown` | Tasto Pagina giù |
 | `Key.End` | Tasto Fine |
 | `Key.Home` | Tasto Home |
-| `Key.ArrowLeft` | Tasto freccia sinistra |
-| `Key.ArrowUp` | Tasto freccia su |
-| `Key.ArrowRight` | Tasto freccia destra |
-| `Key.ArrowDown` | Tasto freccia giù |
-| `Key.Insert` | Tasto Ins |
-| `Key.Delete` | Tasto Canc |
+| `Key.ArrowLeft` | Tasto Freccia sinistra |
+| `Key.ArrowUp` | Tasto Freccia su |
+| `Key.ArrowRight` | Tasto Freccia destra |
+| `Key.ArrowDown` | Tasto Freccia giù |
+| `Key.Insert` | Tasto Insert |
+| `Key.Delete` | Tasto Delete |
 
 **Tasti carattere:**
 
@@ -220,12 +251,12 @@ I seguenti tasti speciali sono disponibili tramite l'oggetto `Key`:
 | Costante | Descrizione |
 |----------|-------------|
 | `Key.Numpad0` - `Key.Numpad9` | Tastierino numerico 0-9 |
-| `Key.Multiply` | Moltiplicazione (tastierino numerico) |
-| `Key.Add` | Addizione (tastierino numerico) |
-| `Key.Separator` | Separatore (tastierino numerico) |
-| `Key.Subtract` | Sottrazione (tastierino numerico) |
-| `Key.Decimal` | Decimale (tastierino numerico) |
-| `Key.Divide` | Divisione (tastierino numerico) |
+| `Key.Multiply` | Moltiplicazione del tastierino numerico |
+| `Key.Add` | Addizione del tastierino numerico |
+| `Key.Separator` | Separatore del tastierino numerico |
+| `Key.Subtract` | Sottrazione del tastierino numerico |
+| `Key.Decimal` | Decimale del tastierino numerico |
+| `Key.Divide` | Divisione del tastierino numerico |
 
 **Tasti funzione:**
 
@@ -241,13 +272,13 @@ I seguenti tasti speciali sono disponibili tramite l'oggetto `Key`:
 
 :::info Tasti modificatori multipiattaforma
 
-La costante `Key.Ctrl` offre un modo pratico per utilizzare il modificatore "control" su diversi sistemi operativi. Su macOS corrisponde al tasto `Command`, mentre su Windows e Linux corrisponde al tasto `Control`. Questo è utile quando si scrivono test che devono funzionare su più piattaforme, ad es. per le operazioni di seleziona tutto (`Ctrl+A`), copia (`Ctrl+C`) o incolla (`Ctrl+V`).
+La costante `Key.Ctrl` offre un modo pratico per utilizzare il modificatore "control" su diversi sistemi operativi. Su macOS corrisponde al tasto `Command`, mentre su Windows e Linux corrisponde al tasto `Control`. È utile quando si scrivono test che devono funzionare su più piattaforme, ad es. per le operazioni di seleziona tutto (`Ctrl+A`), copia (`Ctrl+C`) o incolla (`Ctrl+V`).
 
 :::
 
 ## `@wdio/cli`
 
-Invece di chiamare il comando `wdio`, puoi anche includere il test runner come modulo ed eseguirlo in un ambiente arbitrario. Per farlo, dovrai richiedere il pacchetto `@wdio/cli` come modulo, in questo modo:
+Invece di richiamare il comando `wdio`, puoi anche includere il test runner come modulo ed eseguirlo in un ambiente arbitrario. Per farlo, dovrai richiedere il pacchetto `@wdio/cli` come modulo, in questo modo:
 
 <Tabs
   defaultValue="esm"
@@ -299,11 +330,11 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-Il comando `run` restituisce una [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Viene risolta se i test sono stati eseguiti con successo o sono falliti, e viene rifiutata se il launcher non è riuscito ad avviare l'esecuzione dei test.
+Il comando `run` restituisce una [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Viene risolta se i test sono stati eseguiti, con successo o meno, e viene rifiutata se il launcher non è riuscito ad avviare l'esecuzione dei test.
 
 ## `@wdio/browser-runner`
 
-Quando esegui test unitari o di componenti utilizzando il [browser runner](/docs/runner#browser-runner) di WebdriverIO, puoi importare utility di mocking per i tuoi test, ad es.:
+Quando esegui test unitari o di componenti usando il [browser runner](/docs/runner#browser-runner) di WebdriverIO, puoi importare utility di mocking per i tuoi test, ad es.:
 
 ```ts
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
@@ -313,20 +344,20 @@ Sono disponibili i seguenti export con nome:
 
 #### `fn`
 
-Funzione mock, vedi di più nella [documentazione ufficiale di Vitest](https://vitest.dev/api/mock.html#mock-functions).
+Funzione mock, scopri di più nella [documentazione ufficiale di Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
 #### `spyOn`
 
-Funzione spy, vedi di più nella [documentazione ufficiale di Vitest](https://vitest.dev/api/mock.html#mock-functions).
+Funzione spy, scopri di più nella [documentazione ufficiale di Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
 #### `mock`
 
-Metodo per effettuare il mock di un file o di un modulo di dipendenza.
+Metodo per simulare (mock) un file o un modulo di dipendenza.
 
 ##### Parametri
 
-- `moduleName`: un percorso relativo al file da sottoporre a mock oppure il nome di un modulo.
-- `factory`: funzione che restituisce il valore mockato (opzionale)
+- `moduleName`: un percorso relativo al file da simulare oppure il nome di un modulo.
+- `factory`: funzione che restituisce il valore simulato (opzionale)
 
 ##### Esempio
 

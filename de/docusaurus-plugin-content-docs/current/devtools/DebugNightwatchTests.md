@@ -1,20 +1,20 @@
 ---
 id: debug-nightwatch-tests
 title: Nightwatch-Tests debuggen
-description: "Debugge Nightwatch.js-Tests, ohne sie zu ändern, indem du die Seite, den Screenshot, die Netzwerkanfragen und die Konsolenausgabe jedes Befehls wiedergibst, auf deinem Rechner und in CI."
+description: "Debuggen Sie Nightwatch.js-Tests, ohne sie zu ändern, indem Sie für jeden Befehl die Seite, den Screenshot, die Netzwerkanfragen und die Konsolenausgabe wiedergeben – auf Ihrem Rechner und in CI."
 ---
 
-Ein fehlschlagender Nightwatch-Test sagt dir, welcher Befehl oder welche Assertion fehlgeschlagen ist, aber nicht, wie die Seite aussah, welche Anfrage fehlschlug oder was die Browserkonsole in diesem Moment ausgab. [WebdriverIO DevTools](/docs/devtools) zeichnet all das für jeden Nightwatch-Befehl auf, mit nur einem Eintrag in deiner Nightwatch-Konfiguration und ohne Änderung an deinen Testdateien. Verwende den **Live-Modus**, um einen fehlschlagenden Test zu beobachten, jeden Schritt zu untersuchen und ihn auf deinem Rechner erneut auszuführen, und den **Trace-Modus**, um in CI eine wiedergabefähige Datei der Fehlschläge aufzubewahren. Es funktioniert mit Nightwatchs `describe`/`it`- und Exports-Object-Interfaces sowie mit Cucumber, in Desktop- und mobilen Browsern und in Appium-Apps. Eine native App hat keine Seite und keine Browserkonsole, daher zeichnet DevTools dort stattdessen den Screenshot und den Elementbaum jedes Schritts auf; siehe [Mobile Testing](/docs/devtools/mobile).
+Ein fehlschlagender Nightwatch-Test sagt Ihnen, welcher Befehl oder welche Assertion fehlgeschlagen ist, aber nicht, wie die Seite aussah, welche Anfrage fehlschlug oder was die Browserkonsole in diesem Moment ausgegeben hat. [WebdriverIO DevTools](/docs/devtools) zeichnet all das für jeden Nightwatch-Befehl auf – mit einem einzigen Eintrag in Ihrer Nightwatch-Konfiguration und ohne Änderung an Ihren Testdateien. Verwenden Sie den **Live-Modus**, um einen fehlschlagenden Test zu beobachten, jeden Schritt zu untersuchen und ihn auf Ihrem Rechner erneut auszuführen, und den **Trace-Modus**, um in CI eine wiedergabefähige Datei der Fehlschläge aufzubewahren. Es funktioniert mit Nightwatchs `describe`/`it`- und Exports-Object-Schnittstellen sowie mit Cucumber, in Desktop- und mobilen Browsern und in Appium-Apps. Eine native App hat keine Seite und keine Browserkonsole, daher zeichnet DevTools dort stattdessen für jeden Schritt den Screenshot und den Elementbaum auf; siehe [Mobile Testing](/docs/devtools/mobile).
 
 ## DevTools einrichten
 
-Installiere den Adapter:
+Installieren Sie den Adapter:
 
 ```sh
 npm install @wdio/nightwatch-devtools --save-dev
 ```
 
-Füge ihn deiner Konfiguration als `globals` hinzu:
+Fügen Sie ihn Ihrer Konfiguration als `globals` hinzu:
 
 ```js title="nightwatch.conf.cjs"
 const nightwatchDevtools = require('@wdio/nightwatch-devtools').default
@@ -35,9 +35,9 @@ module.exports = {
 }
 ```
 
-`'goog:loggingPrefs'` ermöglicht es dem Adapter, Netzwerkanfragen aus Chrome auszulesen. `webSocketUrl: true` ermöglicht es ihm, seinen Seitenrekorder zu laden, bevor die eigenen Skripte der jeweiligen Seite ausgeführt werden, sodass die wiedergegebene Seite direkt nach einer Navigation korrekt ist. Der Adapter benötigt Node.js 22.23.4+, 24.22.1+ oder 26.12.1+ und Nightwatch 3 oder neuer. Registriere für Cucumber zusätzlich dessen Hooks, wie auf der Seite [Nightwatch DevTools](/docs/devtools/nightwatch#cucumber--bdd) gezeigt.
+`'goog:loggingPrefs'` ermöglicht es dem Adapter, Netzwerkanfragen aus Chrome auszulesen. `webSocketUrl: true` ermöglicht es ihm, seinen Seitenrekorder zu laden, bevor die eigenen Skripte der jeweiligen Seite ausgeführt werden, sodass die wiedergegebene Seite direkt nach einer Navigation korrekt ist. Der Adapter benötigt Node.js 22.23.4+, 24.22.1+ oder 26.15.1+ sowie Nightwatch 3 oder neuer. Registrieren Sie für Cucumber zusätzlich dessen Hooks, wie auf der Seite [Nightwatch DevTools](/docs/devtools/nightwatch#cucumber--bdd) gezeigt.
 
-Deine Tests bleiben, wie sie sind. Dies ist ein gewöhnlicher Nightwatch-Test:
+Ihre Tests bleiben unverändert. Dies ist ein gewöhnlicher Nightwatch-Test:
 
 ```js title="tests/login.js"
 describe('login', function () {
@@ -52,34 +52,34 @@ describe('login', function () {
 })
 ```
 
-## Einen fehlschlagenden Test auf deinem Rechner debuggen
+## Einen fehlschlagenden Test auf Ihrem Rechner debuggen
 
-Führe den fehlschlagenden Test aus:
+Führen Sie den fehlschlagenden Test aus:
 
 ```sh
 npx nightwatch tests/login.js
 ```
 
-Das DevTools-Dashboard öffnet sich in einem neuen Browserfenster und füllt sich, während der Test läuft. Der Lauf bleibt nach dem Ende der Tests geöffnet, damit du dir die Ergebnisse ansehen kannst; schließe das Dashboard-Fenster, um ihn zu beenden. Dann:
+Das DevTools-Dashboard öffnet sich in einem neuen Browserfenster und füllt sich, während der Test läuft. Der Lauf bleibt nach Abschluss der Tests geöffnet, damit Sie sich die Ergebnisse ansehen können; schließen Sie das Dashboard-Fenster, um ihn zu beenden. Dann:
 
-1. Wähle den fehlgeschlagenen Test in der Seitenleiste aus. Die Liste **Actions** zeigt seine Befehle in der Reihenfolge, in der sie ausgeführt wurden, und der fehlgeschlagene ist markiert.
-2. Wähle einen Befehl aus. Der Browserbereich zeigt die Seite so, wie sie nach diesem Befehl war, sodass du sehen kannst, ob das erwartete Element vorhanden, versteckt oder verdeckt war.
-3. Verwende die unteren Tabs, um die Ursache zu finden:
+1. Wählen Sie den fehlgeschlagenen Test in der Seitenleiste aus. Die Liste **Actions** zeigt seine Befehle in der Reihenfolge ihrer Ausführung, und der fehlgeschlagene Befehl ist markiert.
+2. Wählen Sie einen Befehl aus. Der Browserbereich zeigt die Seite so, wie sie nach diesem Befehl aussah, sodass Sie sehen können, ob das erwartete Element vorhanden, verborgen oder verdeckt war.
+3. Verwenden Sie die unteren Tabs, um die Ursache zu finden:
 
-| Du möchtest wissen | Sieh nach unter |
+| Sie möchten wissen | Schauen Sie in |
 | --- | --- |
 | Den Fehler und die Zeile, die ihn ausgelöst hat | **Errors**, dann **Source**, um den Testcode zu sehen |
 | Womit der ausgewählte Befehl aufgerufen wurde und was er zurückgegeben hat | **Log** |
-| Ob ein API-Aufruf fehlgeschlagen ist oder etwas Unerwartetes zurückgegeben hat | **Network**, dann eine Anfrage auswählen, um Header, Status und Timing zu sehen |
-| Ob die App einen Fehler geloggt oder eine Exception geworfen hat | **Console** |
+| Ob ein API-Aufruf fehlgeschlagen ist oder etwas Unerwartetes zurückgegeben hat | **Network**, dann eine Anfrage auswählen für Header, Status und Timing |
+| Ob die App einen Fehler protokolliert oder eine Exception geworfen hat | **Console** |
 
-4. Behebe den Fehler im Test oder in der App und klicke dann auf ▶ in der Zeile des Tests, um nur diesen Test erneut auszuführen. Die erneute Ausführung startet Nightwatch wieder mit deiner Konfiguration, führt also deinen bearbeiteten Code aus und berichtet in dasselbe Fenster.
+4. Korrigieren Sie den Test oder die App und klicken Sie dann auf ▶ in der Zeile des Tests, um nur diesen Test erneut auszuführen. Der erneute Lauf startet Nightwatch mit Ihrer Konfiguration neu, führt also Ihren bearbeiteten Code aus und berichtet in dasselbe Fenster.
 
-`browser.assert`- und `browser.verify`-Prüfungen, einschließlich `.not`-Varianten, sind eigene Zeilen mit den erwarteten und tatsächlichen Werten.
+`browser.assert`- und `browser.verify`-Prüfungen, einschließlich `.not`-Prüfungen, sind eigene Zeilen mit den erwarteten und tatsächlichen Werten.
 
 ## Einen Test debuggen, der lokal besteht, aber in CI fehlschlägt
 
-In CI gibt es keinen Bildschirm, auf dem ein Dashboard geöffnet werden könnte, also zeichne stattdessen einen Trace auf. Wechsle nur in CI in den Trace-Modus:
+In CI gibt es keinen Bildschirm, auf dem ein Dashboard geöffnet werden könnte, zeichnen Sie daher stattdessen einen Trace auf. Wechseln Sie nur in CI in den Trace-Modus:
 
 ```js title="nightwatch.conf.cjs"
 const nightwatchDevtools = require('@wdio/nightwatch-devtools').default
@@ -100,7 +100,7 @@ module.exports = {
 }
 ```
 
-Dies schreibt einen Trace pro Browsersitzung in einen Ordner `test-results/` neben deinen Tests. Für Cucumber-Szenarien und das Exports-Object-Interface kannst du einen Trace pro Test schreiben und nur die fehlgeschlagenen behalten:
+Dies schreibt einen Trace pro Browsersitzung in einen Ordner `test-results/` neben Ihren Tests. Für Cucumber-Szenarien und die Exports-Object-Schnittstelle können Sie einen Trace pro Test schreiben und nur die fehlgeschlagenen behalten:
 
 ```js
 globals: nightwatchDevtools(process.env.CI
@@ -108,9 +108,9 @@ globals: nightwatchDevtools(process.env.CI
   : {})
 ```
 
-Beim `describe`/`it`-Interface signalisiert Nightwatch den Start eines Tests nur einmal pro Datei, sodass ein Trace pro Test die gesamte Datei abdeckt und nach ihrem ersten Test benannt wird. Behalte dort die Standardeinstellung von einem Trace pro Sitzung bei.
+Bei der `describe`/`it`-Schnittstelle signalisiert Nightwatch den Start eines Tests nur einmal pro Datei, sodass ein Trace pro Test die gesamte Datei abdeckt und nach ihrem ersten Test benannt wird. Behalten Sie dort den Standard von einem Trace pro Sitzung bei.
 
-Lade die Ordner als Build-Artefakt hoch. Bei GitHub Actions:
+Laden Sie die Ordner als Build-Artefakt hoch. Bei GitHub Actions:
 
 ```yaml title=".github/workflows/test.yml"
       - name: Upload DevTools traces
@@ -124,39 +124,39 @@ Lade die Ordner als Build-Artefakt hoch. Bei GitHub Actions:
           if-no-files-found: ignore
 ```
 
-Um die Traces zu öffnen, lade das Artefakt herunter, entpacke es und führe Folgendes aus:
+Um die Traces zu öffnen, laden Sie das Artefakt herunter, entpacken Sie es und führen Sie Folgendes aus:
 
 ```sh
 npx show-trace test-results/
 ```
 
-Der [Trace Player](/docs/devtools/trace-player) listet jeden Trace mit seinem Ergebnis auf, Fehlschläge zuerst. Er hat dieselben Tabs wie das Dashboard, dazu DOM-Time-Travel, den **A11y**-Tab und das Element-Overlay, die einen CSS-Locator kopieren, den du in einen Nightwatch-Befehl einfügen kannst, sowie einen durchsuchbaren Filmstreifen des Laufs. Um einen Trace ohne Installation zu öffnen, ziehe den Ordner auf [trace.webdriver.io](https://trace.webdriver.io); die Datei wird in deinem Browser-Tab gelesen und nirgendwohin hochgeladen.
+Der [Trace Player](/docs/devtools/trace-player) listet jeden Trace mit seinem Ergebnis auf, Fehlschläge zuerst. Er hat dieselben Tabs wie das Dashboard, dazu DOM-Zeitreisen, den Tab **A11y** und das Element-Overlay, die einen CSS-Locator kopieren, den Sie in einen Nightwatch-Befehl einfügen können, sowie einen durchsuchbaren Filmstreifen des Laufs. Um einen Trace ohne Installation zu öffnen, ziehen Sie den Ordner auf [trace.webdriver.io](https://trace.webdriver.io); die Datei wird in Ihrem Browser-Tab gelesen und nirgendwohin hochgeladen.
 
-Traces maskieren standardmäßig Passwortfelder sowie die Header `Authorization`, `Cookie` und `Set-Cookie`. Füge die Option [`secrets`](/docs/devtools/dashboard#secret-redaction) für weitere Werte wie API-Tokens hinzu, bevor du einen Trace teilst.
+Traces maskieren standardmäßig Passwortfelder sowie die Header `Authorization`, `Cookie` und `Set-Cookie`. Fügen Sie die Option [`secrets`](/docs/devtools/dashboard#secret-redaction) für weitere Werte wie API-Tokens hinzu, bevor Sie einen Trace teilen.
 
-## Einen instabilen Test debuggen
+## Einen instabilen (flaky) Test debuggen
 
-Ein instabiler (flaky) Test schlägt in einem Lauf fehl und besteht im nächsten. Vergleiche die beiden Läufe, anstatt zwei Logs nebeneinander zu lesen.
+Ein flaky Test schlägt in einem Lauf fehl und besteht im nächsten. Vergleichen Sie die beiden Läufe, anstatt zwei Logs nebeneinander zu lesen.
 
-Fahre auf deinem Rechner mit der Maus über die Zeile des fehlgeschlagenen Tests und klicke auf das Bug-and-Play-Symbol neben ▶. [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) behält den fehlgeschlagenen Lauf, führt den Test erneut aus und öffnet den Tab **Compare**, in dem beide Läufe Befehl für Befehl ausgerichtet sind. Der erste Befehl, bei dem sie sich unterscheiden, wird hervorgehoben, zusammen mit den erwarteten und erhaltenen Werten der Assertion.
+Bewegen Sie auf Ihrem Rechner den Mauszeiger über die Zeile des fehlgeschlagenen Tests und klicken Sie auf das Käfer-und-Play-Symbol neben ▶. [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) behält den fehlgeschlagenen Lauf, führt den Test erneut aus und öffnet den Tab **Compare** mit beiden Läufen, Befehl für Befehl ausgerichtet. Der erste Befehl, in dem sie sich unterscheiden, wird hervorgehoben, zusammen mit den erwarteten und tatsächlich erhaltenen Werten der Assertion.
 
-In CI führt Nightwatchs `--retries` einen Test innerhalb desselben Laufs erneut aus, ohne den Adapter darüber zu informieren, sodass ein Trace nicht allein deshalb behalten werden kann, weil ein Test einen Retry benötigte: Ein Test, der fehlschlug und dann bestand, zählt als bestanden. Um einen instabilen Test in CI zu erwischen, behalte jeden Trace in den Läufen, in denen du danach suchst: Lass `tracePolicy` weg, damit der Trace-Modus alles behält, wie in der ersten CI-Konfiguration oben.
+In CI führt Nightwatchs `--retries` einen Test innerhalb desselben Laufs erneut aus, ohne den Adapter zu informieren, sodass ein Trace nicht allein deshalb behalten werden kann, weil ein Test einen Wiederholungsversuch benötigte: Ein Test, der fehlschlug und dann bestand, gilt als bestanden. Um einen flaky Test in CI zu erwischen, behalten Sie bei den Läufen, in denen Sie danach suchen, jeden Trace: Lassen Sie `tracePolicy` weg, sodass der Trace-Modus alles behält, wie in der ersten CI-Konfiguration oben.
 
 ## Einen Fehlschlag an einen Coding-Agenten übergeben
 
-Jeder Trace enthält `transcript.md`, eine Markdown-Zusammenfassung der Befehle des Tests mit ihren Selektoren, Werten und Fehlern. Verweise deinen Agenten auf den Trace des fehlgeschlagenen Tests und bitte ihn, zuerst `transcript.md` zu lesen, oder klicke im Tab **Transcript** des Players auf **Copy**, um das Transkript und die fehlschlagenden Fehler in einen Chat einzufügen.
+Jeder Trace enthält `transcript.md`, eine Markdown-Zusammenfassung der Befehle des Tests mit ihren Selektoren, Werten und Fehlern. Verweisen Sie Ihren Agenten auf den Trace des fehlgeschlagenen Tests und bitten Sie ihn, zuerst `transcript.md` zu lesen, oder klicken Sie im Tab **Transcript** des Players auf **Copy**, um das Transkript und die Fehler in einen Chat einzufügen.
 
 ## Fehlerbehebung
 
-**Der Network-Tab ist leer.** Füge `'goog:loggingPrefs': { performance: 'ALL' }` zu `desiredCapabilities` hinzu, wie im Setup gezeigt. Für Konsolenmeldungen und Netzwerkanfragen in Echtzeit übergib zusätzlich `bidi: true` an `nightwatchDevtools()`, mit `webSocketUrl: true` in den Capabilities.
+**Der Network-Tab ist leer.** Fügen Sie `'goog:loggingPrefs': { performance: 'ALL' }` zu `desiredCapabilities` hinzu, wie in der Einrichtung gezeigt. Für Konsolenmeldungen und Netzwerkanfragen in Echtzeit übergeben Sie zusätzlich `bidi: true` an `nightwatchDevtools()` und setzen `webSocketUrl: true` in den Capabilities.
 
-**Das Log meldet `Could not find nightwatch config` und `test rerun will be unavailable`.** Die Schaltflächen ▶ und Preserve & Rerun starten Nightwatch erneut mit deiner Konfigurationsdatei, daher muss der Adapter sie finden. Er verwendet die mit `--config` (oder `-c`) übergebene Datei, andernfalls die erste `nightwatch.conf.*` im aktuellen Ordner oder einem übergeordneten Ordner. Übergib `--config` oder führe Nightwatch aus einem Ordner auf der Ebene der Konfigurationsdatei oder darunter aus.
+**Das Log meldet `Could not find nightwatch config` und `test rerun will be unavailable`.** Die Schaltflächen ▶ und Preserve & Rerun starten Nightwatch mit Ihrer Konfigurationsdatei neu, daher muss der Adapter sie finden. Er verwendet die mit `--config` (oder `-c`) übergebene Datei oder andernfalls die erste `nightwatch.conf.*` im aktuellen Ordner oder in einem übergeordneten Ordner. Übergeben Sie `--config` oder führen Sie Nightwatch aus einem Ordner auf Höhe der Konfigurationsdatei oder darunter aus.
 
-**Der Lauf endet nicht, nachdem die Tests abgeschlossen sind.** Im Live-Modus wartet der Lauf darauf, dass du das Dashboard-Fenster schließt. Drücke Strg+C, um ihn zu beenden und das Fenster geöffnet zu lassen, oder verwende in CI den Trace-Modus.
+**Der Lauf endet nach Abschluss der Tests nicht.** Im Live-Modus wartet der Lauf darauf, dass Sie das Dashboard-Fenster schließen. Drücken Sie Strg+C, um ihn zu beenden und das Fenster geöffnet zu lassen, oder verwenden Sie in CI den Trace-Modus.
 
 ## Nächste Schritte
 
-- [Nightwatch DevTools](/docs/devtools/nightwatch): alle Optionen, Cucumber-Setup, Screencasts und BiDi-Erfassung.
+- [Nightwatch DevTools](/docs/devtools/nightwatch): alle Optionen, Cucumber-Einrichtung, Screencasts und BiDi-Erfassung.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): was ein Trace enthält und wie Granularität und Aufbewahrung funktionieren.
 - [Trace Player](/docs/devtools/trace-player): die Tabs des Players, Tastenkürzel und teilbare Links.
 - [Mobile Testing](/docs/devtools/mobile): Appium-Tests auf Android und iOS debuggen.

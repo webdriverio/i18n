@@ -1,6 +1,7 @@
 ---
 id: modules
 title: Módulos
+description: Conheça os módulos que o WebdriverIO publica no NPM e em outros registros para construir seu próprio framework de automação.
 ---
 
 O WebdriverIO publica vários módulos no NPM e em outros registros que você pode usar para construir seu próprio framework de automação. Veja mais documentação sobre os tipos de configuração do WebdriverIO [aqui](/docs/setuptypes).
@@ -11,7 +12,7 @@ Os pacotes de protocolo ([`webdriver`](https://www.npmjs.com/package/webdriver) 
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-Inicia uma nova sessão com capabilities específicas. Com base na resposta da sessão, serão fornecidos comandos de diferentes protocolos.
+Inicia uma nova sessão com capacidades específicas. Com base na resposta da sessão, serão fornecidos comandos de diferentes protocolos.
 
 ##### Parâmetros
 
@@ -38,7 +39,7 @@ Conecta-se a uma sessão WebDriver ou DevTools em execução.
 
 ##### Parâmetros
 
-- `attachInstance`: instância à qual conectar uma sessão ou, pelo menos, um objeto com uma propriedade `sessionId` (por exemplo, `{ sessionId: 'xxx' }`)
+- `attachInstance`: instância à qual anexar uma sessão ou pelo menos um objeto com uma propriedade `sessionId` (ex.: `{ sessionId: 'xxx' }`)
 - `modifier`: função que permite modificar a instância do cliente antes de ela ser retornada
 - `userPrototype`: objeto de propriedades que permite estender o protótipo da instância
 - `customCommandWrapper`: função que permite envolver funcionalidades em torno de chamadas de função
@@ -56,7 +57,7 @@ const clonedClient = await WebDriver.attachToSession(client)
 
 #### `reloadSession(instance)`
 
-Recarrega uma sessão com base na instância fornecida.
+Recarrega uma sessão a partir da instância fornecida.
 
 ##### Parâmetros
 
@@ -71,11 +72,11 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-Assim como nos pacotes de protocolo (`webdriver` e `devtools`), você também pode usar as APIs do pacote WebdriverIO para gerenciar sessões. As APIs podem ser importadas usando `import { remote, attach, multiRemote } from 'webdriverio` e contêm as seguintes funcionalidades:
+Assim como nos pacotes de protocolo (`webdriver` e `devtools`), você também pode usar as APIs do pacote WebdriverIO para gerenciar sessões. As APIs podem ser importadas usando `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` e contêm as seguintes funcionalidades:
 
 #### `remote(options, modifier)`
 
-Inicia uma sessão WebdriverIO. A instância contém todos os comandos do pacote de protocolo, mas com funções adicionais de ordem superior, veja a [documentação da API](/docs/api).
+Inicia uma sessão do WebdriverIO. A instância contém todos os comandos do pacote de protocolo, mas com funções adicionais de ordem superior; veja a [documentação da API](/docs/api).
 
 ##### Parâmetros
 
@@ -98,11 +99,11 @@ const browser = await remote({
 
 #### `attach(attachOptions)`
 
-Conecta-se a uma sessão WebdriverIO em execução.
+Conecta-se a uma sessão do WebdriverIO em execução.
 
 ##### Parâmetros
 
-- `attachOptions`: instância à qual conectar uma sessão ou, pelo menos, um objeto com uma propriedade `sessionId` (por exemplo, `{ sessionId: 'xxx' }`)
+- `attachOptions`: instância à qual anexar uma sessão ou pelo menos um objeto com uma propriedade `sessionId` (ex.: `{ sessionId: 'xxx' }`)
 
 ##### Retorna
 
@@ -149,41 +150,71 @@ console.log(await matrix.getTitle())
 // retorna ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Conecta uma instância multi-remote a sessões que já estão em execução, por exemplo, para reutilizar as sessões de uma chamada anterior de `multiRemote`. Se uma instância falhar ao se conectar, a função é rejeitada com esse erro e as sessões permanecem abertas: elas pertencem a quem fez a chamada. As instâncias que conseguiram se conectar fecham sua conexão WebDriver Bidi.
+
+##### Parâmetros
+
+- `attachOptions`: um objeto com chaves representando o nome do navegador e as opções de [`attach`](#attachattachoptions) de sua sessão (pelo menos `sessionId`)
+- `automationProtocol` (opcional): protocolo de automação da instância multi-remote, como em `multiRemote`
+
+##### Retorna
+
+- Objeto [Browser](/docs/api/browser) com as instâncias conectadas, na ordem de `attachOptions`
+
+##### Exemplo
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-Um objeto contendo constantes de caracteres especiais para uso com o comando [`browser.keys`](/docs/api/browser/keys). Essas constantes representam teclas especiais que podem ser enviadas ao navegador, como `Enter`, `Tab`, `Escape`, teclas de seta, teclas de função e outras.
+Um objeto contendo constantes de caracteres especiais para uso com o comando [`browser.keys`](/docs/api/browser/keys). Essas constantes representam teclas especiais que podem ser enviadas ao navegador, como `Enter`, `Tab`, `Escape`, teclas de seta, teclas de função e mais.
 
 ##### Exemplo
 
 ```js
 import { Key } from 'webdriverio'
 
-// Pressiona a tecla Enter
+// Pressionar a tecla Enter
 await browser.keys(Key.Enter)
 
-// Usa Ctrl+A para selecionar tudo (funciona em várias plataformas)
+// Usar Ctrl+A para selecionar tudo (funciona em várias plataformas)
 await browser.keys([Key.Ctrl, 'a'])
 
-// Navega com as teclas de seta
+// Navegar com as teclas de seta
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
-##### Teclas disponíveis
+##### Teclas Disponíveis
 
 As seguintes teclas especiais estão disponíveis através do objeto `Key`:
 
-**Teclas modificadoras:**
+**Teclas Modificadoras:**
 
 | Constante | Descrição |
 |----------|-------------|
-| `Key.Ctrl` | Tecla control multiplataforma (Command no Mac, Control no Windows/Linux) |
+| `Key.Ctrl` | Tecla de controle multiplataforma (Command no Mac, Control no Windows/Linux) |
 | `Key.Control` | Tecla Control |
 | `Key.Shift` | Tecla Shift |
 | `Key.Alt` | Tecla Alt |
 | `Key.Command` | Tecla Command (Mac) |
 | `Key.NULL` | Tecla Null/liberação — libera todas as teclas modificadoras atualmente pressionadas |
 
-**Teclas de navegação:**
+**Teclas de Navegação:**
 
 | Constante | Descrição |
 |----------|-------------|
@@ -208,14 +239,14 @@ As seguintes teclas especiais estão disponíveis através do objeto `Key`:
 | `Key.Insert` | Tecla Insert |
 | `Key.Delete` | Tecla Delete |
 
-**Teclas de caracteres:**
+**Teclas de Caracteres:**
 
 | Constante | Descrição |
 |----------|-------------|
 | `Key.Semicolon` | Tecla de ponto e vírgula |
 | `Key.Equals` | Tecla de igual |
 
-**Teclas do teclado numérico:**
+**Teclas do Teclado Numérico:**
 
 | Constante | Descrição |
 |----------|-------------|
@@ -227,21 +258,21 @@ As seguintes teclas especiais estão disponíveis através do objeto `Key`:
 | `Key.Decimal` | Decimal do teclado numérico |
 | `Key.Divide` | Divisão do teclado numérico |
 
-**Teclas de função:**
+**Teclas de Função:**
 
 | Constante | Descrição |
 |----------|-------------|
 | `Key.F1` - `Key.F12` | Teclas de função F1 a F12 |
 
-**Outras teclas:**
+**Outras Teclas:**
 
 | Constante | Descrição |
 |----------|-------------|
 | `Key.ZenkakuHankaku` | Tecla Zenkaku/Hankaku (japonês) |
 
-:::info Teclas modificadoras multiplataforma
+:::info Teclas Modificadoras Multiplataforma
 
-A constante `Key.Ctrl` oferece uma maneira conveniente de usar o modificador "control" em diferentes sistemas operacionais. No macOS, ela corresponde à tecla `Command`, enquanto no Windows e no Linux corresponde à tecla `Control`. Isso é útil ao escrever testes que precisam funcionar em várias plataformas, por exemplo, para operações de selecionar tudo (`Ctrl+A`), copiar (`Ctrl+C`) ou colar (`Ctrl+V`).
+A constante `Key.Ctrl` oferece uma forma conveniente de usar o modificador "control" em diferentes sistemas operacionais. No macOS, ela corresponde à tecla `Command`, enquanto no Windows e no Linux corresponde à tecla `Control`. Isso é útil ao escrever testes que precisam funcionar em várias plataformas, por exemplo, para operações de selecionar tudo (`Ctrl+A`), copiar (`Ctrl+C`) ou colar (`Ctrl+V`).
 
 :::
 
@@ -276,7 +307,7 @@ Depois disso, crie uma instância do launcher e execute o teste.
 
 #### `Launcher(configPath, opts)`
 
-O construtor da classe `Launcher` espera a URL do arquivo de configuração e um objeto `opts` com configurações que irão sobrescrever as do arquivo de configuração.
+O construtor da classe `Launcher` espera a URL do arquivo de configuração e um objeto `opts` com configurações que sobrescreverão as do arquivo de configuração.
 
 ##### Parâmetros
 
@@ -303,7 +334,7 @@ O comando `run` retorna uma [Promise](https://developer.mozilla.org/en-US/docs/W
 
 ## `@wdio/browser-runner`
 
-Ao executar testes unitários ou de componentes usando o [browser runner](/docs/runner#browser-runner) do WebdriverIO, você pode importar utilitários de mocking para seus testes, por exemplo:
+Ao executar testes unitários ou de componentes usando o [browser runner](/docs/runner#browser-runner) do WebdriverIO, você pode importar utilitários de mock para seus testes, por exemplo:
 
 ```ts
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
@@ -325,7 +356,7 @@ Método para fazer mock de um arquivo ou módulo de dependência.
 
 ##### Parâmetros
 
-- `moduleName`: um caminho relativo para o arquivo a ser mockado ou o nome de um módulo.
+- `moduleName`: um caminho relativo para o arquivo a ser mockado ou um nome de módulo.
 - `factory`: função que retorna o valor mockado (opcional)
 
 ##### Exemplo
@@ -346,11 +377,11 @@ mock('lodash', (origModuleFactory) => {
 
 #### `unmock`
 
-Remove o mock de uma dependência que está definida no diretório de mocks manuais (`__mocks__`).
+Remove o mock de uma dependência definida no diretório de mocks manuais (`__mocks__`).
 
 ##### Parâmetros
 
-- `moduleName`: nome do módulo do qual o mock será removido.
+- `moduleName`: nome do módulo cujo mock deve ser removido.
 
 ##### Exemplo
 

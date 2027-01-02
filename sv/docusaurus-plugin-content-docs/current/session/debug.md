@@ -4,7 +4,7 @@ title: Felsök ett test med en session
 description: Pausa en misslyckad WebdriverIO-körning och inspektera den med wdio session, och återuppta eller stäng den sedan.
 ---
 
-`wdio run --debug=agent` pausar workern vid `await browser.debug()` och efter ett misslyckat test, och höjer ramverkets timeout till 24 timmar. Pausen gäller både Mocha-tester och Cucumber-steg. Körningen skriver ut sessionens namn (`debug-0-0` för den första workern):
+`wdio run --debug=agent` pausar workern vid `await browser.debug()` och efter ett misslyckat test, och höjer ramverkets timeout till 24 timmar. Pausen omfattar både Mocha-tester och Cucumber-steg. Körningen skriver ut sessionens namn (`debug-0-0` för den första workern):
 
 ```sh
 npx wdio run wdio.conf.ts --debug=agent
@@ -30,15 +30,15 @@ Varje REPL-rad körs som `wdio session exec`. `.exit` skriver ut `Detached from 
 
 ## Doctor
 
-`npx wdio session doctor` kontrollerar Node.js, webbläsaren, Appium, SDK:er och molnautentiseringsuppgifter innan du öppnar en session. `doctor <target>` kontrollerar endast det som det målet behöver. Processen avslutas med 1 när en kontroll misslyckas. En session som fortfarande startar lämnas kvar. En session vars process inte längre finns tas bort.
+`npx wdio session doctor` kontrollerar Node.js, webbläsaren, Appium, SDK:er och molnuppgifter innan du öppnar en session. `doctor <target>` kontrollerar endast det som det målet behöver. Processen avslutas med 1 när en kontroll misslyckas. En session som fortfarande startar lämnas kvar. En session vars process har försvunnit tas bort.
 
 ## Felsökning
 
 | Meddelande | Vad du ska göra |
 | --- | --- |
 | `Session closed from wdio session` | Du stängde felsökningssessionen. Använd `resume` när testet ska fortsätta. |
-| Ingen `debug-0-0`-session | Körningen har inte pausat ännu, eller så använde den ett annat worker-id. `wdio session list` skriver ut namnen. |
-| Pausen inträffar aldrig | Kommandot måste vara `wdio run --debug=agent`. Ett godkänt test pausar inte om det inte anropar `browser.debug()`. |
+| Ingen `debug-0-0`-session | Körningen har inte pausats ännu, eller så använde den ett annat worker-id. `wdio session list` skriver ut namnen. |
+| Pausen inträffar aldrig | Kommandot måste vara `wdio run --debug=agent`. Ett godkänt test pausas inte om det inte anropar `browser.debug()`. |
 
 ## Nästa steg
 

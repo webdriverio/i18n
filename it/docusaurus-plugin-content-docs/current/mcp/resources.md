@@ -1,17 +1,17 @@
 ---
 id: resources
 title: Risorse
-description: "Leggi lo stato della sessione in tempo reale, la cronologia delle sessioni e i dettagli di configurazione dei provider cloud tramite le risorse wdio:// in sola lettura del server MCP di WebdriverIO."
+description: "Leggi lo stato della sessione live, la cronologia delle sessioni e i dettagli di configurazione dei provider cloud tramite le risorse di sola lettura wdio:// del server MCP di WebdriverIO."
 ---
 
-Le risorse MCP forniscono accesso in sola lettura allo stato della sessione in tempo reale. A differenza dei tool, le risorse vengono recuperate dal modello AI a sua discrezione; non eseguono azioni. Tutte le risorse utilizzano lo schema URI `wdio://`.
+Le risorse MCP forniscono accesso in sola lettura allo stato della sessione live. A differenza dei tool, le risorse vengono lette dal modello AI quando lo ritiene opportuno; non eseguono azioni. Tutte le risorse utilizzano lo schema URI `wdio://`.
 
-## Quando usare le risorse rispetto ai tool
+## Quando usare le risorse e quando i tool
 
-- **Risorse** — stato contestuale che cambia man mano che interagisci: elementi correnti, screenshot, cookie, albero di accessibilità. Leggile prima di agire per capire cosa c'è sullo schermo.
-- **Tool** — azioni che modificano lo stato: clic, navigazione, impostazione di valori.
+- **Risorse** — stato di contesto che cambia man mano che interagisci: elementi correnti, screenshot, cookie, albero di accessibilità. Leggile prima di agire per capire cosa c'è sullo schermo.
+- **Tool** — azioni che modificano lo stato: click, navigazione, impostazione di valori.
 
-Preferisci `wdio://session/current/elements` a `get_screenshot` per l'individuazione degli elementi; restituisce selettori pronti all'uso e consuma molti meno token.
+Preferisci `wdio://session/current/elements` a `get_screenshot` per individuare gli elementi; restituisce selettori pronti all'uso e consuma molti meno token.
 
 ## Cronologia delle sessioni
 
@@ -44,7 +44,7 @@ Log JSON degli step per la sessione attualmente attiva. Contiene tutti gli step 
 
 ### `wdio://session/current/code`
 
-JavaScript WebdriverIO generato per la sessione attualmente attiva. Generato automaticamente dagli step registrati. Incollalo in un file di test WebdriverIO per riprodurre la sessione.
+Codice JavaScript WebdriverIO generato per la sessione attualmente attiva. Generato automaticamente dagli step registrati. Incollalo in un file di test WebdriverIO per riprodurre la sessione.
 
 ---
 
@@ -56,17 +56,17 @@ Log degli step per una sessione specifica tramite ID. Template URI — sostituis
 
 ### `wdio://session/{sessionId}/code`
 
-JavaScript WebdriverIO generato per una sessione specifica tramite ID. Template URI — sostituisci `{sessionId}` con l'ID ottenuto da `wdio://sessions`.
+Codice JavaScript WebdriverIO generato per una sessione specifica tramite ID. Template URI — sostituisci `{sessionId}` con l'ID ottenuto da `wdio://sessions`.
 
-## Stato della pagina in tempo reale (sessione corrente)
+## Stato della pagina live (sessione corrente)
 
 ### `wdio://session/current/elements`
 
-Elementi interagibili nella pagina corrente. Restituisce selettori pronti all'uso, testo degli elementi e informazioni sulla visibilità.
+Elementi interagibili nella pagina corrente. Restituisce selettori pronti all'uso, il testo degli elementi e informazioni sulla visibilità.
 
-**Questa è la risorsa principale per capire cosa c'è sullo schermo.** Leggila prima di fare clic o digitare. È molto più veloce ed economica di uno screenshot.
+**Questa è la risorsa principale per capire cosa c'è sullo schermo.** Leggila prima di cliccare o digitare. È molto più veloce ed economica di uno screenshot.
 
-Per filtri avanzati (solo viewport, contenitori, bounding box, paginazione), usa invece il tool `get_elements`.
+Per filtri avanzati (solo viewport, container, bounding box, paginazione), usa invece il tool `get_elements`.
 
 ---
 
@@ -90,15 +90,15 @@ Albero di accessibilità della pagina corrente. Per impostazione predefinita res
 }
 ```
 
-Per risultati filtrati (per ruolo, paginati), usa il tool `get_accessibility_tree`.
+Per risultati filtrati (per ruolo, paginati), usa il tool `get_accessibility_tree`. È elencato solo per le sessioni Electron; nei browser, usa `snapshot`.
 
 ---
 
 ### `wdio://session/current/screenshot`
 
-Screenshot della pagina o dello schermo corrente come immagine codificata in base64. Ridimensionata automaticamente (max 2000px) e compressa (max 1 MB).
+Screenshot della pagina o dello schermo corrente come immagine codificata in base64. Ridimensionato automaticamente (massimo 2000px) e compresso (massimo 1 MB).
 
-Usala per la verifica visiva o il debug del layout. Per l'individuazione degli elementi, preferisci `wdio://session/current/elements`.
+Usalo per la verifica visiva o per il debug del layout. Per individuare gli elementi, preferisci `wdio://session/current/elements`.
 
 ---
 
@@ -136,7 +136,7 @@ Tutte le schede del browser aperte nella sessione corrente. Solo browser.
 ]
 ```
 
-Usala prima di `switch_tab` per trovare l'handle o l'indice di destinazione.
+Usala prima di `switch_tab` per trovare l'handle o l'indice della scheda di destinazione.
 
 ---
 
@@ -191,7 +191,7 @@ Override della geolocalizzazione del dispositivo attualmente impostato tramite `
 
 ### `wdio://session/current/logs`
 
-Log della sessione corrente. Restituisce i messaggi della console del browser e le eccezioni JavaScript (sessioni Chromium), l'output di logcat (Android) o crash/syslog (iOS).
+Log della sessione corrente. Restituisce i messaggi della console del browser e le eccezioni JavaScript (sessioni Chromium), l'output di logcat (Android) o i log di crash/syslog (iOS).
 
 ```json
 {
@@ -213,7 +213,7 @@ Capabilities grezze restituite dal server WebDriver o Appium per la sessione cor
 
 ### `wdio://browserstack/local-binary`
 
-URL di download specifico per la piattaforma e istruzioni di configurazione del daemon per il binario BrowserStack Local. Leggila prima di usare `tunnel: true` o `tunnel: "external"` con `provider: "browserstack"`; contiene i comandi esatti per il tuo sistema operativo e la tua architettura.
+URL di download specifico per piattaforma e istruzioni di configurazione del daemon per il binario BrowserStack Local. Leggila prima di usare `tunnel: true` o `tunnel: "external"` con `provider: "browserstack"`; contiene i comandi esatti per il tuo sistema operativo e la tua architettura.
 
 ```json
 {
@@ -233,7 +233,7 @@ URL di download specifico per la piattaforma e istruzioni di configurazione del 
 
 ### `wdio://saucelabs/local-binary`
 
-URL di download specifico per la piattaforma e istruzioni di configurazione del daemon per Sauce Connect Proxy. Leggila prima di usare `tunnel: "external"` con `provider: "saucelabs"`; con `tunnel: true` l'SDK gestisce automaticamente Sauce Connect.
+URL di download specifico per piattaforma e istruzioni di configurazione del daemon per Sauce Connect Proxy. Leggila prima di usare `tunnel: "external"` con `provider: "saucelabs"`; con `tunnel: true` l'SDK gestisce automaticamente Sauce Connect.
 
 ```json
 {
@@ -253,7 +253,7 @@ URL di download specifico per la piattaforma e istruzioni di configurazione del 
 
 ### `wdio://testmu/local-binary`
 
-URL di download specifico per la piattaforma e istruzioni di configurazione del daemon per TestMu Tunnel. Necessaria solo per `tunnel: "external"` con `provider: "testmu"` — con `tunnel: true` l'SDK gestisce automaticamente il tunnel tramite `@lambdatest/node-tunnel`.
+URL di download specifico per piattaforma e istruzioni di configurazione del daemon per TestMu Tunnel. Necessaria solo per `tunnel: "external"` con `provider: "testmu"` — con `tunnel: true` l'SDK gestisce automaticamente il tunnel tramite `@lambdatest/node-tunnel`.
 
 ```json
 {
@@ -291,3 +291,17 @@ URL di download e istruzioni di configurazione del daemon per TestingBot Tunnel.
   }
 }
 ```
+
+## Documentazione di WebdriverIO
+
+Le risorse della documentazione forniscono la documentazione ufficiale di WebdriverIO. Il corpus viene scaricato da `https://webdriver.io/llms-full.txt` e memorizzato nella cache locale; `WDIO_MCP_CACHE_DIR` permette di spostare la cache. Usa queste risorse quando un estratto di `query_docs` non è sufficiente.
+
+### `wdio://docs/index`
+
+Tutte le pagine della documentazione come righe separate da tabulazioni: titolo, percorso sorgente e slug. Trova qui il titolo esatto prima di cercare con `query_docs`, quindi leggi la pagina tramite `wdio://docs/page/{slug}`. Le pagine senza un percorso nel sito della documentazione vengono omesse, poiché sono sezioni di pagine di pacchetti di terze parti e non hanno uno slug.
+
+---
+
+### `wdio://docs/page/{slug}`
+
+Template URI: sostituisci `{slug}` con uno slug ottenuto da `wdio://docs/index`. Restituisce la pagina in formato markdown, troncata a 40.000 caratteri con una nota. Uno slug è il percorso della pagina senza la `/` iniziale, con ogni `/` rimanente sostituita da `~`. Ad esempio, `/docs/appium.md` diventa `docs~appium.md`. Uno slug sconosciuto restituisce un messaggio in testo semplice.

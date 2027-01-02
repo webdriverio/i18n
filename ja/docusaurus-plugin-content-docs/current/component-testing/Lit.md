@@ -1,14 +1,14 @@
 ---
 id: lit
 title: Lit
-description: "Lit Webコンポーネント向けにWebdriverIOブラウザランナーをセットアップし、ネストされたShadow Root内の要素をクエリするテストを作成します。"
+description: "Litウェブコンポーネント向けにWebdriverIOブラウザランナーをセットアップし、ネストされたシャドウルート内の要素をクエリするテストを作成します。"
 ---
 
-Litは、高速で軽量なWebコンポーネントを構築するためのシンプルなライブラリです。WebdriverIOの[Shadow DOMセレクター](/docs/selectors#deep-selectors)のおかげで、Shadow Root内にネストされた要素をたった1つのコマンドでクエリできるため、WebdriverIOを使ったLit Webコンポーネントのテストは非常に簡単です。
+Litは、高速で軽量なウェブコンポーネントを構築するためのシンプルなライブラリです。WebdriverIOの[シャドウDOMセレクター](/docs/selectors#deep-selectors)のおかげで、Litウェブコンポーネントのテストは非常に簡単です。たった1つのコマンドで、シャドウルート内にネストされた要素をクエリできます。
 
 ## セットアップ
 
-LitプロジェクトでWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。Lit Webコンポーネントはコンパイラを通す必要がなく、純粋なWebコンポーネントの拡張であるため、Litではプリセットは必要ありません。
+LitプロジェクトでWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。Litウェブコンポーネントはコンパイラを通す必要がない純粋なウェブコンポーネントの拡張であるため、Litではプリセットは必要ありません。
 
 セットアップが完了したら、次のコマンドを実行してテストを開始できます：
 
@@ -36,7 +36,7 @@ export class SimpleGreeting extends LitElement {
 }
 ```
 
-コンポーネントをテストするには、テスト開始前にテストページにコンポーネントをレンダリングし、テスト後に確実にクリーンアップされるようにする必要があります：
+コンポーネントをテストするには、テスト開始前にテストページにレンダリングし、テスト終了後に確実にクリーンアップする必要があります：
 
 ```ts title="lit.test.js"
 import expect from 'expect'

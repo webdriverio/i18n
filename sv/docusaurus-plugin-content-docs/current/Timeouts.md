@@ -1,23 +1,23 @@
 ---
 id: timeouts
-title: Timeouts
-description: "Konfigurera timeouts för WebDriver-sessioner, waitfor-timeouts i WebdriverIO och timeouts i testramverk för att hålla testerna tillförlitliga."
+title: Tidsgränser
+description: "Konfigurera tidsgränser för WebDriver-sessioner, WebdriverIO:s waitfor-tidsgränser och testramverkets tidsgränser för att hålla testerna tillförlitliga."
 ---
 
 Varje kommando i WebdriverIO är en asynkron operation. En förfrågan skickas till Selenium-servern (eller en molntjänst som [Sauce Labs](https://saucelabs.com)), och dess svar innehåller resultatet när åtgärden har slutförts eller misslyckats.
 
-Därför är tid en avgörande komponent i hela testprocessen. När en viss åtgärd beror på tillståndet hos en annan åtgärd måste du se till att de utförs i rätt ordning. Timeouts spelar en viktig roll när man hanterar dessa problem.
+Därför är tid en avgörande komponent i hela testprocessen. När en viss åtgärd beror på tillståndet hos en annan åtgärd måste du se till att de körs i rätt ordning. Tidsgränser spelar en viktig roll när man hanterar dessa problem.
 
 <LiteYouTubeEmbed
     id="5oI37h4qxEw"
     title="Timeouts"
 />
 
-## WebDriver-timeouts
+## WebDriver-tidsgränser
 
-### Sessionens script-timeout
+### Tidsgräns för sessionsskript
 
-En session har en tillhörande script-timeout som anger hur länge man ska vänta på att asynkrona skript körs. Om inget annat anges är den 30 sekunder. Du kan ställa in denna timeout så här:
+En session har en tillhörande tidsgräns för sessionsskript som anger hur länge man ska vänta på att asynkrona skript körs. Om inget annat anges är den 30 sekunder. Du kan ställa in denna tidsgräns så här:
 
 ```js
 await browser.setTimeout({ 'script': 60000 })
@@ -27,33 +27,33 @@ await browser.execute(async () => {
 })
 ```
 
-### Sessionens timeout för sidladdning
+### Tidsgräns för sidinläsning i sessionen
 
-En session har en tillhörande timeout för sidladdning som anger hur länge man ska vänta på att sidan laddas klart. Om inget annat anges är den 300 000 millisekunder.
+En session har en tillhörande tidsgräns för sidinläsning som anger hur länge man ska vänta på att sidinläsningen slutförs. Om inget annat anges är den 300 000 millisekunder.
 
-Du kan ställa in denna timeout så här:
+Du kan ställa in denna tidsgräns så här:
 
 ```js
 await browser.setTimeout({ 'pageLoad': 10000 })
 ```
 
-> `pageLoad` är namnet enligt WebDrivers [timeouts](https://www.w3.org/TR/webdriver/#set-timeouts). WebdriverIO v10 accepterar endast den nyckeln.
+> `pageLoad` är namnet i WebDrivers [timeouts](https://www.w3.org/TR/webdriver/#set-timeouts). WebdriverIO v10 accepterar endast den nyckeln.
 
-### Sessionens timeout för implicit väntan
+### Tidsgräns för implicit väntan i sessionen
 
-En session har en tillhörande timeout för implicit väntan. Denna anger hur länge man ska vänta för den implicita strategin för elementlokalisering när element lokaliseras med kommandona [`findElement`](/docs/api/webdriver#findelement) eller [`findElements`](/docs/api/webdriver#findelements) ([`$`](/docs/api/browser/$) respektive [`$$`](/docs/api/browser/$$) när WebdriverIO körs med eller utan WDIO-testrunnern). Om inget annat anges är den 0 millisekunder.
+En session har en tillhörande tidsgräns för implicit väntan. Denna anger hur länge man ska vänta för den implicita strategin för elementlokalisering när element lokaliseras med kommandona [`findElement`](/docs/api/webdriver#findelement) eller [`findElements`](/docs/api/webdriver#findelements) ([`$`](/docs/api/browser/$) respektive [`$$`](/docs/api/browser/$$) när WebdriverIO körs med eller utan WDIO-testrunnern). Om inget annat anges är den 0 millisekunder.
 
-Du kan ställa in denna timeout via:
+Du kan ställa in denna tidsgräns via:
 
 ```js
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## WebdriverIO-relaterade timeouts
+## WebdriverIO-relaterade tidsgränser
 
-### `WaitFor*`-timeout
+### `WaitFor*`-tidsgräns
 
-WebdriverIO tillhandahåller flera kommandon för att vänta på att element ska nå ett visst tillstånd (t.ex. aktiverat, synligt, existerande). Dessa kommandon tar ett selektorargument och ett timeout-värde, som avgör hur länge instansen ska vänta på att elementet når tillståndet. Alternativet `waitforTimeout` låter dig ställa in den globala timeouten för alla `waitFor*`-kommandon, så att du inte behöver ange samma timeout om och om igen. _(Observera det gemena `f`!)_
+WebdriverIO tillhandahåller flera kommandon för att vänta på att element når ett visst tillstånd (t.ex. aktiverat, synligt, existerande). Dessa kommandon tar ett selektorargument och ett tidsgränsvärde, som avgör hur länge instansen ska vänta på att elementet når tillståndet. Alternativet `waitforTimeout` låter dig ställa in den globala tidsgränsen för alla `waitFor*`-kommandon, så att du inte behöver ange samma tidsgräns om och om igen. _(Observera det gemena `f`!)_
 
 ```js
 // wdio.conf.js
@@ -74,11 +74,35 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-## Ramverksrelaterade timeouts
+### Ett element som sidan har tagit bort
 
-Testramverket du använder med WebdriverIO måste hantera timeouts, särskilt eftersom allt är asynkront. Det säkerställer att testprocessen inte fastnar om något går fel.
+När sidan tar bort eller renderar om ett element hittar WebdriverIO det igen med dess selektor och väntar upp till `waitforTimeout`. Om det finns där körs kommandot på det. Om inte, misslyckas kommandot med:
 
-Som standard är timeouten 10 sekunder, vilket innebär att ett enskilt test inte bör ta längre tid än så.
+- `message`: `Can't call <command> on element with selector "<selector>" because element wasn't found` (ett `$$()`-objekt: `… "<selector>" at index <n> …`; en borttagen förälder: meddelandet gäller föräldern)
+- `cause`: drivrutinens fel för inaktuell elementreferens (stale element reference)
+
+`waitUntil` och `waitForEnabled` misslyckas med sitt eget fel, som har detta fel som `cause`. `isDisplayed` och `isExisting` för det borttagna elementet väntar inte: de ger `false`. För ett barn till en borttagen förälder väntar de och misslyckas med detta fel.
+
+```ts title="test/specs/removed.e2e.ts"
+import { $, browser, expect } from '@wdio/globals'
+
+describe('a removed element', () => {
+    it('gives the error of an element that was not found again', async () => {
+        await browser.url('https://webdriver.io')
+        const title = await $('h1')
+        await browser.execute(() => document.querySelectorAll('h1').forEach((h1) => h1.remove()))
+
+        const error = await title.getText().then(() => null, (err: Error) => err)
+        expect(error?.message).toContain('because element wasn\'t found')
+    })
+})
+```
+
+## Ramverksrelaterade tidsgränser
+
+Testramverket du använder med WebdriverIO måste hantera tidsgränser, särskilt eftersom allt är asynkront. Det säkerställer att testprocessen inte fastnar om något går fel.
+
+Som standard är tidsgränsen 10 sekunder, vilket innebär att ett enskilt test inte bör ta längre tid än så.
 
 Ett enskilt test i Mocha ser ut så här:
 
@@ -98,7 +122,7 @@ it('should login into the application', async () => {
 })
 ```
 
-I Cucumber gäller timeouten för en enskild stegdefinition. Om du däremot vill öka timeouten för att ditt test tar längre tid än standardvärdet måste du ställa in den i ramverkets alternativ.
+I Cucumber gäller tidsgränsen för en enskild stegdefinition. Om du däremot vill öka tidsgränsen eftersom ditt test tar längre tid än standardvärdet måste du ställa in den i ramverkets alternativ.
 
 <Tabs
   defaultValue="mocha"
@@ -154,3 +178,11 @@ export const config = {
 
 </TabItem>
 </Tabs>
+
+### Mocha-tidsgränser och WebdriverIO-hooks
+
+Ett Mocha-test eller en hook kan ändra sin egen tidsgräns med `this.timeout(ms)`. Använd en `function`, inte en pilfunktion, för att få tillgång till `this`. WebdriverIO följer ändringen, även `this.timeout(0)`, som stänger av tidsgränsen. Med `mochaOpts.parallelMode` gäller endast `mochaOpts.timeout`: `this.timeout()` i ett test eller en hook kastar ett fel, och en tidsgräns för en svit eller för `it(...).timeout()` ignoreras, med en varning. Se [Parallella tester i en specfil](./ParallelTests.md#hooks-and-timeouts).
+
+Tidsgränsen för ett test inkluderar tiden för dess `beforeTest`-hook, eftersom Mocha startar timern före hooken. Med WebdriverIO:s [retry-alternativ](./Retry.md#rerun-single-tests-in-jasmine-or-mocha) delar alla försök av ett test på en och samma tidsgräns.
+
+När ett test eller en hook överskrider tidsgränsen kör WebdriverIO `afterTest` (eller `afterHook`) innan Mocha startar nästa test, så att den hooken inte kan köras samtidigt som nästa test. Mocha väntar på dessa hooks i upp till ytterligare en tidsgräns för testet.

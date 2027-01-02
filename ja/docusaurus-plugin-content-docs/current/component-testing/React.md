@@ -4,7 +4,7 @@ title: React
 description: "reactプリセットを使用してReactプロジェクト向けにWebdriverIOブラウザランナーをセットアップし、Testing Libraryでコンポーネントテストを作成します。"
 ---
 
-[React](https://reactjs.org/)を使えば、インタラクティブなUIを簡単に作成できます。アプリケーションの各状態に対してシンプルなビューを設計するだけで、データが変更されたときにReactが適切なコンポーネントだけを効率的に更新・レンダリングします。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Reactコンポーネントを実際のブラウザで直接テストできます。
+[React](https://reactjs.org/)を使えば、インタラクティブなUIを簡単に作成できます。アプリケーションの各状態に対応するシンプルなビューを設計すれば、データが変更されたときにReactが適切なコンポーネントだけを効率的に更新・レンダリングします。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Reactコンポーネントを実際のブラウザで直接テストできます。
 
 ## セットアップ
 

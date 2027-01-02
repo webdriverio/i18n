@@ -4,13 +4,13 @@ title: Download de Arquivos
 description: "Configure diretórios de download para Chrome, Firefox e Edge, aguarde a conclusão dos downloads e verifique os arquivos baixados em diferentes navegadores."
 ---
 
-Ao automatizar downloads de arquivos em testes web, é essencial tratá-los de forma consistente em diferentes navegadores para garantir uma execução de testes confiável.
+Ao automatizar downloads de arquivos em testes web, é essencial tratá-los de forma consistente entre diferentes navegadores para garantir uma execução de testes confiável.
 
 Aqui, apresentamos as melhores práticas para downloads de arquivos e demonstramos como configurar diretórios de download para o **Google Chrome**, **Mozilla Firefox** e **Microsoft Edge**.
 
 ## Caminhos de Download
 
-**Fixar diretamente no código** os caminhos de download nos scripts de teste pode levar a problemas de manutenção e de portabilidade. Utilize **caminhos relativos** para os diretórios de download a fim de garantir portabilidade e compatibilidade entre diferentes ambientes.
+**Fixar no código** (hardcoding) os caminhos de download nos scripts de teste pode causar problemas de manutenção e de portabilidade. Utilize **caminhos relativos** para os diretórios de download para garantir portabilidade e compatibilidade entre diferentes ambientes.
 
 ```javascript
 // 👎
@@ -38,7 +38,7 @@ await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 
 ## Configurando Diretórios de Download
 
-Para substituir o comportamento de download de arquivos no **Google Chrome**, **Mozilla Firefox** e **Microsoft Edge**, informe o diretório de download nas capabilities do WebDriverIO:
+Para substituir o comportamento de download de arquivos no **Google Chrome**, **Mozilla Firefox** e **Microsoft Edge**, forneça o diretório de download nas capabilities do WebDriverIO:
 
 <Tabs
 defaultValue="chrome"
@@ -107,6 +107,6 @@ __Tratamento Paralelo de Downloads:__ Utilize técnicas de programação assínc
 
 Embora o WebDriverIO forneça uma interface unificada para automação de navegadores, é essencial levar em conta as variações no comportamento e nas capacidades dos navegadores. Considere testar sua funcionalidade de download de arquivos em diferentes navegadores para garantir compatibilidade e consistência.
 
-__Configurações Específicas por Navegador:__ Ajuste as configurações de caminho de download e as estratégias de espera para acomodar diferenças no comportamento e nas preferências dos navegadores Chrome, Firefox, Edge e outros navegadores suportados.
+__Configurações Específicas por Navegador:__ Ajuste as configurações de caminho de download e as estratégias de espera para acomodar as diferenças de comportamento e preferências entre Chrome, Firefox, Edge e outros navegadores suportados.
 
-__Compatibilidade de Versões de Navegador:__ Atualize regularmente as versões do WebDriverIO e dos navegadores para aproveitar os recursos e melhorias mais recentes, garantindo a compatibilidade com sua suíte de testes existente.
+__Compatibilidade de Versões de Navegadores:__ Atualize regularmente as versões do WebDriverIO e dos navegadores para aproveitar os recursos e melhorias mais recentes, garantindo a compatibilidade com sua suíte de testes existente.

@@ -1,14 +1,14 @@
 ---
 id: stencil
 title: Stencil
-description: "Konfigurera WebdriverIO:s webbläsarkörare för Stencil-komponenter, rendera dem med render-hjälpfunktionen och vänta på elementuppdateringar."
+description: "Konfigurera WebdriverIO:s browser runner för Stencil-komponenter, rendera dem med hjälpfunktionen render och vänta på elementuppdateringar."
 ---
 
-[Stencil](https://stenciljs.com/) är ett bibliotek för att bygga återanvändbara, skalbara komponentbibliotek. Du kan testa Stencil-komponenter direkt i en riktig webbläsare med WebdriverIO och dess [webbläsarkörare](/docs/runner#browser-runner).
+[Stencil](https://stenciljs.com/) är ett bibliotek för att bygga återanvändbara, skalbara komponentbibliotek. Du kan testa Stencil-komponenter direkt i en riktig webbläsare med WebdriverIO och dess [browser runner](/docs/runner#browser-runner).
 
 ## Konfiguration
 
-För att konfigurera WebdriverIO i ditt Stencil-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. Se till att välja `stencil` som förinställning i dina runner-alternativ, t.ex.:
+För att konfigurera WebdriverIO i ditt Stencil-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. Se till att välja `stencil` som preset i dina runner-alternativ, t.ex.:
 
 ```js
 // wdio.conf.js
@@ -23,7 +23,7 @@ export const config = {
 
 :::info
 
-Om du använder Stencil med ett ramverk som React eller Vue bör du behålla förinställningen för dessa ramverk.
+Om du använder Stencil med ett ramverk som React eller Vue bör du behålla preset för dessa ramverk.
 
 :::
 
@@ -66,7 +66,7 @@ export class MyName {
 
 ### `render`
 
-Använd metoden `render` från `@wdio/browser-runner/stencil` i ditt test för att fästa komponenten på testsidan. För att interagera med komponenten rekommenderar vi att du använder WebdriverIO-kommandon eftersom de beter sig mer likt verkliga användarinteraktioner, t.ex.:
+Använd metoden `render` från `@wdio/browser-runner/stencil` i ditt test för att fästa komponenten på testsidan. För att interagera med komponenten rekommenderar vi att du använder WebdriverIO-kommandon eftersom de beter sig mer likt faktiska användarinteraktioner, t.ex.:
 
 ```tsx title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -89,18 +89,18 @@ describe('Stencil Component Testing', () => {
 
 #### Renderingsalternativ
 
-Metoden `render` erbjuder följande alternativ:
+Metoden `render` tillhandahåller följande alternativ:
 
 ##### `components`
 
-En array med komponenter att testa. Komponentklasser kan importeras till spec-filen, och deras referens ska sedan läggas till i `component`-arrayen för att användas genom hela testet.
+En array med komponenter som ska testas. Komponentklasser kan importeras till spec-filen, och sedan ska deras referens läggas till i `component`-arrayen för att kunna användas genom hela testet.
 
 __Typ:__ `CustomElementConstructor[]`<br />
 __Standard:__ `[]`
 
 ##### `flushQueue`
 
-Om `false`, töm inte renderingskön vid den initiala testkonfigurationen.
+Om `false`, töms inte renderingskön vid den initiala testkonfigurationen.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `true`
@@ -119,20 +119,20 @@ __Typ:__ `string`
 
 ##### `language`
 
-Ställer in det simulerade `lang`-attributet på `<html>`.
+Sätter det mockade `lang`-attributet på `<html>`.
 
 __Typ:__ `string`
 
 ##### `autoApplyChanges`
 
-Som standard måste alla ändringar av komponentens egenskaper och attribut använda `env.waitForChanges()` för att testa uppdateringarna. Som ett alternativ tömmer `autoApplyChanges` kontinuerligt kön i bakgrunden.
+Som standard måste alla ändringar av komponentens egenskaper och attribut anropa `env.waitForChanges()` för att testa uppdateringarna. Som ett alternativ tömmer `autoApplyChanges` kontinuerligt kön i bakgrunden.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`
 
 ##### `attachStyles`
 
-Som standard fästs inte stilar till DOM och de återspeglas inte i den serialiserade HTML-koden. Om du sätter detta alternativ till `true` inkluderas komponentens stilar i den serialiserbara utdatan.
+Som standard fästs inte stilar till DOM och de återspeglas inte i den serialiserade HTML:en. Om detta alternativ sätts till `true` inkluderas komponentens stilar i den serialiserbara utdatan.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`
@@ -155,13 +155,13 @@ __Typ:__ `() => void`
 
 ##### `styles`
 
-Alla stilar som definierats av komponenter.
+Alla stilar som definieras av komponenter.
 
 __Typ:__ `Record<string, string>`
 
 ##### `container`
 
-Containerelement där mallen renderas.
+Containerelementet som mallen renderas i.
 
 __Typ:__ `HTMLElement`
 
@@ -185,7 +185,7 @@ __Typ:__ `WebdriverIO.Element`
 
 ### `waitForChanges`
 
-Hjälpmetod för att vänta på att komponenten ska vara redo.
+Hjälpmetod för att vänta på att komponenten ska bli redo.
 
 ```ts
 import { render, waitForChanges } from '@wdio/browser-runner/stencil'
@@ -203,9 +203,9 @@ expect(page.root.querySelector('div')).toBeDefined()
 
 ## Elementuppdateringar
 
-Om du definierar egenskaper eller tillstånd i din Stencil-komponent måste du hantera när dessa ändringar ska tillämpas på komponenten för att den ska renderas om.
+Om du definierar egenskaper eller tillstånd i din Stencil-komponent måste du hantera när dessa ändringar ska tillämpas på komponenten så att den renderas om.
 
 
 ## Exempel
 
-Du hittar ett fullständigt exempel på en WebdriverIO-testsvit för komponenttestning av Stencil i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter).
+Du hittar ett fullständigt exempel på en WebdriverIO-komponenttestsvit för Stencil i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter).

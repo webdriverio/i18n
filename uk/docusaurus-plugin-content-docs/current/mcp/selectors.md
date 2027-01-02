@@ -1,41 +1,40 @@
 ---
 id: selectors
 title: Селектори
+description: "Вибирайте селектори для пошуку елементів на вебсторінках і в мобільних застосунках під час автоматизації за допомогою MCP-сервера WebdriverIO."
 ---
 
-Сервер WebdriverIO MCP підтримує кілька стратегій селекторів для пошуку елементів на веб-сторінках та мобільних додатках.
+MCP-сервер WebdriverIO підтримує кілька стратегій селекторів для пошуку елементів на вебсторінках і в мобільних застосунках.
 
 :::info
 
-Для повної документації з селекторів, включаючи всі стратегії селекторів WebdriverIO, дивіться основний посібник [Selectors](/docs/selectors). Ця сторінка зосереджена на селекторах, що зазвичай використовуються з сервером MCP.
+Вичерпну документацію щодо селекторів, включно з усіма стратегіями селекторів WebdriverIO, дивіться в основному посібнику [Селектори](/docs/selectors). Ця сторінка зосереджена на селекторах, які найчастіше використовуються з MCP-сервером.
 
 :::
 
 ## Веб-селектори
 
-Для автоматизації браузера сервер MCP підтримує всі стандартні селектори WebdriverIO. Найчастіше використовуються:
+Для автоматизації браузера MCP-сервер підтримує всі стандартні селектори WebdriverIO. Найпоширеніші з них:
 
-| Селектор | Приклад | Опис |
-|----------|---------|-------------|
-| CSS | `#login-button`, `.submit-btn` | Стандартні CSS-селектори |
-| XPath | `//button[@id='submit']` | XPath-вирази |
-| Text | `button=Submit`, `a*=Click` | Текстові селектори WebdriverIO |
-| ARIA | `aria/Submit Button` | Селектори за назвою доступності |
-| Test ID | `[data-testid="submit"]` | Рекомендовано для тестування |
+| Селектор | Приклад                        | Опис                                   |
+| -------- | ------------------------------ | -------------------------------------- |
+| CSS      | `#login-button`, `.submit-btn` | Стандартні CSS-селектори               |
+| XPath    | `//button[@id='submit']`       | Вирази XPath                           |
+| Text     | `button=Submit`, `a*=Click`    | Текстові селектори WebdriverIO         |
+| ARIA     | `aria/Submit Button`           | Селектори за доступною назвою          |
+| Test ID  | `[data-testid="submit"]`       | Рекомендовано для тестування           |
 
-Для детальних прикладів та найкращих практик дивіться документацію [Selectors](/docs/selectors).
-
----
+Детальні приклади та найкращі практики дивіться в документації [Селектори](/docs/selectors).
 
 ## Мобільні селектори
 
-Мобільні селектори працюють з платформами iOS і Android через Appium.
+Мобільні селектори працюють як на платформі iOS, так і на Android через Appium.
 
-### Accessibility ID (Рекомендовано)
+### Accessibility ID (рекомендовано)
 
-Accessibility ID - це **найнадійніший крос-платформний селектор**. Він працює на iOS і Android та залишається стабільним під час оновлень додатку.
+Accessibility ID — це **найнадійніший кросплатформний селектор**. Вони працюють як на iOS, так і на Android і залишаються стабільними між оновленнями застосунку.
 
-```
+```text
 # Синтаксис
 ~accessibilityId
 
@@ -46,33 +45,33 @@ Accessibility ID - це **найнадійніший крос-платформн
 ```
 
 :::tip Найкраща практика
-Завжди надавайте перевагу accessibility ID, якщо вони доступні. Вони забезпечують:
-- Крос-платформну сумісність (iOS + Android)
-- Стабільність під час змін UI
-- Краща підтримка тестів
-- Покращена доступність вашого додатку
+Завжди надавайте перевагу accessibility ID, коли вони доступні. Вони забезпечують:
+- Кросплатформну сумісність (iOS + Android)
+- Стабільність при змінах інтерфейсу
+- Кращу підтримуваність тестів
+- Покращену доступність вашого застосунку
 :::
 
 ### Селектори Android
 
 #### UiAutomator
 
-Селектори UiAutomator потужні та швидкі для Android.
+Селектори UiAutomator є потужними та швидкими для Android.
 
-```
+```text
 # За текстом
 android=new UiSelector().text("Login")
 
 # За частковим текстом
 android=new UiSelector().textContains("Log")
 
-# За ідентифікатором ресурсу
+# За Resource ID
 android=new UiSelector().resourceId("com.example:id/login_button")
 
-# За іменем класу
+# За назвою класу
 android=new UiSelector().className("android.widget.Button")
 
-# За описом (доступність)
+# За описом (Accessibility)
 android=new UiSelector().description("Login button")
 
 # Комбіновані умови
@@ -86,26 +85,26 @@ android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new U
 
 Resource ID забезпечують стабільну ідентифікацію елементів на Android.
 
-```
+```text
 # Повний Resource ID
 id=com.example.app:id/login_button
 
-# Частковий ID (пакет додатку мається на увазі)
+# Частковий ID (пакет застосунку визначається автоматично)
 id=login_button
 ```
 
 #### XPath (Android)
 
-XPath працює на Android, але повільніший за UiAutomator.
+XPath працює на Android, але повільніше за UiAutomator.
 
-```
+```text
 # За класом і текстом
 //android.widget.Button[@text='Login']
 
 # За Resource ID
 //android.widget.EditText[@resource-id='com.example:id/username']
 
-# За описом вмісту
+# За Content Description
 //android.widget.ImageButton[@content-desc='Menu']
 
 # Ієрархічний
@@ -116,16 +115,16 @@ XPath працює на Android, але повільніший за UiAutomator.
 
 #### Predicate String
 
-iOS Predicate Strings швидкі та потужні для автоматизації iOS.
+iOS Predicate String є швидкими та потужними для автоматизації iOS.
 
-```
+```text
 # За міткою
 -ios predicate string:label == "Login"
 
 # За частковою міткою
 -ios predicate string:label CONTAINS "Log"
 
-# За іменем
+# За ім'ям
 -ios predicate string:name == "loginButton"
 
 # За типом
@@ -140,29 +139,29 @@ iOS Predicate Strings швидкі та потужні для автоматиз
 # Видимість
 -ios predicate string:label == "Login" AND visible == 1
 
-# Без врахування регістру
+# Без урахування регістру
 -ios predicate string:label ==[c] "login"
 ```
 
-**Оператори Predicate:**
+**Оператори предикатів:**
 
-| Оператор | Опис |
-|----------|-------------|
-| `==` | Дорівнює |
-| `!=` | Не дорівнює |
-| `CONTAINS` | Містить підрядок |
-| `BEGINSWITH` | Починається з |
-| `ENDSWITH` | Закінчується на |
-| `LIKE` | Співпадіння з маскою |
-| `MATCHES` | Співпадіння з регулярним виразом |
-| `AND` | Логічне І |
-| `OR` | Логічне АБО |
+| Оператор     | Опис                        |
+| ------------ | --------------------------- |
+| `==`         | Дорівнює                    |
+| `!=`         | Не дорівнює                 |
+| `CONTAINS`   | Містить підрядок            |
+| `BEGINSWITH` | Починається з               |
+| `ENDSWITH`   | Закінчується на             |
+| `LIKE`       | Збіг за шаблоном (wildcard) |
+| `MATCHES`    | Збіг за регулярним виразом  |
+| `AND`        | Логічне І                   |
+| `OR`         | Логічне АБО                 |
 
 #### Class Chain
 
-iOS Class Chains забезпечують ієрархічну локацію елементів з хорошою продуктивністю.
+iOS Class Chain забезпечують ієрархічний пошук елементів із гарною продуктивністю.
 
-```
+```text
 # Прямий нащадок
 -ios class chain:**/XCUIElementTypeButton[`label == "Login"`]
 
@@ -172,10 +171,10 @@ iOS Class Chains забезпечують ієрархічну локацію е
 # За індексом
 -ios class chain:**/XCUIElementTypeCell[3]
 
-# Комбіновано з Predicate
+# У поєднанні з предикатом
 -ios class chain:**/XCUIElementTypeButton[`name == "submit" AND visible == 1`]
 
-# Ієрархічно
+# Ієрархічний
 -ios class chain:**/XCUIElementTypeTable/XCUIElementTypeCell[`label == "Settings"`]
 
 # Останній елемент
@@ -184,13 +183,13 @@ iOS Class Chains забезпечують ієрархічну локацію е
 
 #### XPath (iOS)
 
-XPath працює на iOS, але повільніший за predicate strings.
+XPath працює на iOS, але повільніше за predicate string.
 
-```
+```text
 # За типом і міткою
 //XCUIElementTypeButton[@label='Login']
 
-# За іменем
+# За ім'ям
 //XCUIElementTypeTextField[@name='username']
 
 # За значенням
@@ -200,195 +199,189 @@ XPath працює на iOS, але повільніший за predicate string
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
----
+## Кросплатформна стратегія селекторів
 
-## Крос-платформна стратегія селекторів
+Під час написання тестів, які мають працювати як на iOS, так і на Android, дотримуйтеся такого порядку пріоритетів:
 
-При написанні тестів, які мають працювати на iOS і Android, використовуйте цей порядок пріоритетів:
+### 1. Accessibility ID (найкраще)
 
-### 1. Accessibility ID (Найкраще)
-
-```
+```text
 # Працює на обох платформах
 ~loginButton
 ```
 
-### 2. Платформо-специфічні з умовною логікою
+### 2. Платформоспецифічні селектори з умовною логікою
 
-Коли accessibility ID недоступні, використовуйте платформо-специфічні селектори:
+Коли accessibility ID недоступні, використовуйте платформоспецифічні селектори:
 
 **Android:**
-```
+```text
 android=new UiSelector().text("Login")
 ```
 
 **iOS:**
-```
+```text
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (Останній варіант)
+### 3. XPath (крайній випадок)
 
 XPath працює на обох платформах, але з різними типами елементів:
 
 **Android:**
-```
+```text
 //android.widget.Button[@text='Login']
 ```
 
 **iOS:**
-```
+```text
 //XCUIElementTypeButton[@label='Login']
 ```
-
----
 
 ## Довідник типів елементів
 
 ### Типи елементів Android
 
-| Тип | Опис |
-|------|-------------|
-| `android.widget.Button` | Кнопка |
-| `android.widget.EditText` | Текстове поле вводу |
-| `android.widget.TextView` | Текстова мітка |
-| `android.widget.ImageView` | Зображення |
-| `android.widget.ImageButton` | Кнопка з зображенням |
-| `android.widget.CheckBox` | Прапорець |
-| `android.widget.RadioButton` | Радіо-кнопка |
-| `android.widget.Switch` | Перемикач |
-| `android.widget.Spinner` | Випадаючий список |
-| `android.widget.ListView` | Список |
-| `android.widget.RecyclerView` | Перероблюваний вид |
-| `android.widget.ScrollView` | Контейнер прокрутки |
+| Тип                           | Опис                      |
+| ----------------------------- | ------------------------- |
+| `android.widget.Button`       | Кнопка                    |
+| `android.widget.EditText`     | Поле введення тексту      |
+| `android.widget.TextView`     | Текстова мітка            |
+| `android.widget.ImageView`    | Зображення                |
+| `android.widget.ImageButton`  | Кнопка-зображення         |
+| `android.widget.CheckBox`     | Прапорець                 |
+| `android.widget.RadioButton`  | Перемикач (радіокнопка)   |
+| `android.widget.Switch`       | Перемикач                 |
+| `android.widget.Spinner`      | Випадний список           |
+| `android.widget.ListView`     | Список                    |
+| `android.widget.RecyclerView` | Recycler view             |
+| `android.widget.ScrollView`   | Прокручуваний контейнер   |
 
 ### Типи елементів iOS
 
-| Тип | Опис |
-|------|-------------|
-| `XCUIElementTypeButton` | Кнопка |
-| `XCUIElementTypeTextField` | Текстове поле вводу |
-| `XCUIElementTypeSecureTextField` | Поле вводу пароля |
-| `XCUIElementTypeStaticText` | Текстова мітка |
-| `XCUIElementTypeImage` | Зображення |
-| `XCUIElementTypeSwitch` | Перемикач |
-| `XCUIElementTypeSlider` | Повзунок |
-| `XCUIElementTypePicker` | Колесо вибору |
-| `XCUIElementTypeTable` | Табличний вид |
-| `XCUIElementTypeCell` | Клітинка таблиці |
-| `XCUIElementTypeCollectionView` | Вид колекції |
-| `XCUIElementTypeScrollView` | Прокручуваний вид |
-
----
+| Тип                              | Опис                  |
+| -------------------------------- | --------------------- |
+| `XCUIElementTypeButton`          | Кнопка                |
+| `XCUIElementTypeTextField`       | Поле введення тексту  |
+| `XCUIElementTypeSecureTextField` | Поле введення пароля  |
+| `XCUIElementTypeStaticText`      | Текстова мітка        |
+| `XCUIElementTypeImage`           | Зображення            |
+| `XCUIElementTypeSwitch`          | Перемикач             |
+| `XCUIElementTypeSlider`          | Повзунок              |
+| `XCUIElementTypePicker`          | Барабан вибору        |
+| `XCUIElementTypeTable`           | Таблиця               |
+| `XCUIElementTypeCell`            | Комірка таблиці       |
+| `XCUIElementTypeCollectionView`  | Collection view       |
+| `XCUIElementTypeScrollView`      | Прокручуване подання  |
 
 ## Найкращі практики
 
-### Робіть
+### Варто
 
-- **Використовуйте accessibility ID** для стабільних крос-платформних селекторів
-- **Додавайте атрибути data-testid** до веб-елементів для тестування
+- **Використовуйте accessibility ID** для стабільних кросплатформних селекторів
+- **Додавайте атрибути data-testid** до вебелементів для тестування
 - **Використовуйте resource ID** на Android, коли accessibility ID недоступні
-- **Надавайте перевагу predicate strings** над XPath на iOS
-- **Тримайте селектори простими** і конкретними
+- **Надавайте перевагу predicate string** над XPath на iOS
+- **Робіть селектори простими** та конкретними
 
-### Не робіть
+### Не варто
 
-- **Уникайте довгих XPath-виразів** - вони повільні і крихкі
+- **Уникайте довгих виразів XPath** — вони повільні та крихкі
 - **Не покладайтеся на індекси** для динамічних списків
-- **Уникайте селекторів на основі тексту** для локалізованих додатків
-- **Не використовуйте абсолютний XPath** (починаючи з кореня)
+- **Уникайте текстових селекторів** для локалізованих застосунків
+- **Не використовуйте абсолютний XPath** (що починається від кореня)
 
 ### Приклади хороших і поганих селекторів
 
-```
-# Добре - стабільний accessibility ID
+```text
+# Добре — стабільний accessibility ID
 ~loginButton
 
-# Погано - крихкий XPath з індексами
+# Погано — крихкий XPath з індексами
 //div[3]/form/button[2]
 
-# Добре - конкретний CSS з test ID
+# Добре — конкретний CSS з test ID
 [data-testid="submit-button"]
 
-# Погано - клас, який може змінитися
+# Погано — клас, який може змінитися
 .btn-primary-lg-v2
 
-# Добре - UiAutomator з resource ID
+# Добре — UiAutomator з resource ID
 android=new UiSelector().resourceId("com.app:id/submit")
 
-# Погано - текст, який може бути локалізований
+# Погано — текст, який може бути локалізовано
 android=new UiSelector().text("Submit")
 ```
-
----
 
 ## Налагодження селекторів
 
 ### Веб (Chrome DevTools)
 
 1. Відкрийте Chrome DevTools (F12)
-2. Використовуйте панель Elements для перевірки елементів
-3. Правий клік на елементі → Copy → Copy selector
-4. Тестуйте селектори в Console: `document.querySelector('your-selector')`
+2. Використовуйте панель Elements для інспектування елементів
+3. Клацніть правою кнопкою миші на елементі → Copy → Copy selector
+4. Перевірте селектори в Console: `document.querySelector('your-selector')`
 
 ### Мобільні (Appium Inspector)
 
 1. Запустіть Appium Inspector
-2. Підключіться до вашої поточної сесії
-3. Клікайте на елементи, щоб побачити всі доступні атрибути
-4. Використовуйте функцію "Search for element" для тестування селекторів
+2. Підключіться до вашої запущеної сесії
+3. Клацайте на елементи, щоб побачити всі доступні атрибути
+4. Використовуйте функцію «Search for element» для перевірки селекторів
 
-### Використання `get_visible_elements`
+### Використання `get_elements`
 
-Інструмент `get_visible_elements` сервера MCP повертає кілька стратегій селекторів для кожного елемента:
+У сесіях iOS, Android та Electron інструмент `get_elements` повертає кілька стратегій селекторів для кожного елемента:
 
+```text
+Ask: "Get all visible elements on the screen"
 ```
-Ask Claude: "Get all visible elements on the screen"
-```
 
-Це повертає елементи з попередньо згенерованими селекторами, які можна використовувати безпосередньо.
+Це повертає елементи із заздалегідь згенерованими селекторами, які можна використовувати безпосередньо.
 
-#### Розширені опції
+#### Розширені параметри
 
 Для більшого контролю над виявленням елементів:
 
-```
-# Отримати лише зображення та візуальні елементи
-Get visible elements with elementType "visual"
-
-# Отримати елементи з їх координатами для налагодження макету
+```text
+# Отримати елементи з їхніми координатами для налагодження розмітки
 Get visible elements with includeBounds enabled
 
 # Отримати наступні 20 елементів (пагінація)
 Get visible elements with limit 20 and offset 20
 
-# Включити контейнери макету для налагодження
+# Включити контейнери розмітки для налагодження
 Get visible elements with includeContainers enabled
 ```
 
-Інструмент повертає пагінований відповідь:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
+Відповідь розбита на сторінки: це об'єкт із полями `total`, `showing`, `hasMore` та `elements`, закодований у форматі TOON, а не JSON.
+
+### Використання `snapshot` (браузер)
+
+У браузерах `get_elements` недоступний, тому використовуйте `snapshot`. Він повертає сторінку у вигляді дерева доступності з посиланнями (refs), наприклад `button "Save" [ref=e3]`. Передайте ref до `click_element`, `set_value` або `select_option`, або кілька refs до `perform_actions`.
+
+```text
+# Інтерактивні елементи (за замовчуванням)
+Take a snapshot
+
+# Лише частини сторінки, що містять "Save"
+Take a snapshot with find "Save"
+
+# Включити текст, а також інтерактивні елементи
+Take a snapshot with full enabled
 ```
 
-### Використання `get_accessibility` (Тільки браузер)
+### Використання `get_accessibility_tree` (сесії Electron)
 
-Для автоматизації браузера інструмент `get_accessibility` надає семантичну інформацію про елементи сторінки:
+`get_accessibility_tree` доступний лише для сесій Electron. Він фільтрує за ARIA-роллю та підтримує пагінацію:
 
-```
-# Отримати всі іменовані вузли доступності
+```text
+# Отримати всі іменовані вузли дерева доступності
 Get accessibility tree
 
-# Фільтрувати тільки кнопки та посилання
+# Відфільтрувати лише кнопки та посилання
 Get accessibility tree filtered to button and link roles
 
 # Отримати наступну сторінку результатів
 Get accessibility tree with limit 50 and offset 50
 ```
-
-Це корисно, коли `get_visible_elements` не повертає очікувані елементи, оскільки запитує рідний API доступності браузера.

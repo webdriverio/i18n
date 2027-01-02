@@ -124,7 +124,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/BambooIntegration.md": {
@@ -137,7 +145,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/BestPractices.md": {
@@ -169,7 +185,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Capabilities.md": {
@@ -178,7 +206,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/CloudServices.md": {
@@ -191,7 +231,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ComponentTesting.md": {
@@ -200,7 +248,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Configuration.md": {
@@ -209,7 +269,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ConfigurationFile.md": {
@@ -218,7 +290,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/CustomCommands.md": {
@@ -231,7 +315,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/CustomMatchers.md": {
@@ -244,7 +336,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/CustomReporter.md": {
@@ -253,7 +353,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/CustomServices.md": {
@@ -262,7 +374,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Debugging.md": {
@@ -271,7 +395,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Docker.md": {
@@ -284,7 +420,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/DriverBinaries.md": {
@@ -316,7 +460,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Enterprise.md": {
@@ -348,7 +504,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/GettingStarted.md": {
@@ -357,7 +525,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/GithubActions.md": {
@@ -366,7 +546,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/JenkinsIntegration.md": {
@@ -398,7 +590,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Multiremote.md": {
@@ -411,7 +615,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/OrganizingTestSuites.md": {
@@ -420,7 +632,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/PageObjects.md": {
@@ -429,7 +653,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ParameterizeTests.md": {
@@ -465,7 +701,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Proxy.md": {
@@ -474,7 +718,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Record.md": {
@@ -487,7 +743,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Retry.md": {
@@ -496,7 +760,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Runner.md": {
@@ -509,7 +785,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Selectors.md": {
@@ -518,7 +802,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/SeleniumGrid.md": {
@@ -554,7 +850,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Sharding.md": {
@@ -609,7 +913,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/SyncAsyncMigration.md": {
@@ -641,7 +957,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Timeouts.md": {
@@ -654,7 +982,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/TypeScript.md": {
@@ -663,7 +999,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/VisualTesting.md": {
@@ -672,7 +1020,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/WatchFiles.md": {
@@ -730,7 +1090,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/accessibility-testing/BrowserStack.md": {
@@ -742,7 +1110,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/Environment.md": {
@@ -777,7 +1153,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/Browser.md": {
@@ -785,7 +1169,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/Clock.md": {
@@ -843,7 +1239,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/Mobile.md": {
@@ -855,7 +1259,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/Mock.md": {
@@ -863,7 +1275,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/Modules.md": {
@@ -871,7 +1295,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/Protocols.md": {
@@ -883,7 +1319,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/best-practices/BrowserLogs.md": {
@@ -895,7 +1339,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/best-practices/FileDownloads.md": {
@@ -907,7 +1359,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/Lit.md": {
@@ -919,7 +1379,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/Preact.md": {
@@ -931,7 +1399,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/React.md": {
@@ -943,7 +1419,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/Solid.md": {
@@ -955,7 +1439,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/Stencil.md": {
@@ -967,7 +1459,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/Svelte.md": {
@@ -979,7 +1479,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/Vue.md": {
@@ -991,7 +1499,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/coverage.md": {
@@ -1003,7 +1519,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/component-testing/mocking.md": {
@@ -1015,7 +1539,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/desktop-testing/Electron.md": {
@@ -1027,7 +1559,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/desktop-testing/MacOS.md": {
@@ -1039,7 +1579,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/desktop-testing/Windows.md": {
@@ -1051,7 +1599,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/extension-testing/VSCodeExtension.md": {
@@ -1063,7 +1619,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/extension-testing/WebExtension.md": {
@@ -1075,7 +1639,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flowcharts/CreateLocalWorkerProcess.md": {
@@ -1088,7 +1660,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flowcharts/HighLevelOverview.md": {
@@ -1101,7 +1681,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flowcharts/TestExecution.md": {
@@ -1114,7 +1702,14 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flowcharts/WDIOCommands.md": {
@@ -1127,7 +1722,14 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ocr-testing/cli-wizard.md": {
@@ -1140,7 +1742,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ocr-testing/getting-started.md": {
@@ -1208,7 +1818,8 @@
       "pl",
       "vi",
       "ko",
-      "el"
+      "el",
+      "fr"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ocr-testing/ocr-faq.md": {
@@ -1244,7 +1855,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ocr-testing/ocr-get-text.md": {
@@ -1257,7 +1876,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ocr-testing/ocr-set-value.md": {
@@ -1270,7 +1897,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ocr-testing/ocr-wait-for-text-displayed.md": {
@@ -1283,7 +1918,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ocr-testing/what-is-wdio-ocr-service.md": {
@@ -1296,7 +1939,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/percy-overview.md": {
@@ -1447,7 +2098,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/visual-testing/faq.md": {
@@ -1460,7 +2119,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/visual-testing/integrate-with-app-percy.md": {
@@ -1496,7 +2163,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/visual-testing/method-options.md": {
@@ -1555,7 +2230,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/visual-testing/service-options.md": {
@@ -4571,7 +5254,8 @@
       "uk",
       "vi",
       "ko",
-      "el"
+      "el",
+      "zh"
     ]
   },
   "en/docusaurus-theme-classic/footer.json": {
@@ -4629,7 +5313,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/_dot-reporter.md": {
@@ -5826,7 +6518,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/HeadlessAndXvfb.md": {
@@ -5884,7 +6584,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/mcp/tools.md": {
@@ -5893,7 +6601,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/mcp/configuration.md": {
@@ -5902,7 +6622,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/MCP.md": {
@@ -5911,7 +6643,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/mcp/selectors.md": {
@@ -5920,7 +6664,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/mcp/faq.md": {
@@ -5929,7 +6685,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/TestLens.md": {
@@ -6053,7 +6821,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Arm64Chromedriver.md": {
@@ -6066,7 +6846,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/AISteps.md": {
@@ -6079,7 +6867,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/Session.md": {
@@ -6088,7 +6884,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/HeadlessAndDisplayServers.md": {
@@ -6097,7 +6905,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/session/debug.md": {
@@ -6110,7 +6930,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/v10Migration.md": {
@@ -6119,7 +6947,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/session/snapshots.md": {
@@ -6128,7 +6968,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/session/export.md": {
@@ -6137,7 +6989,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/platforms/Mobile.md": {
@@ -6150,11 +7014,19 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/session/targets.md": {
-    "hash": "9791cf059a6ef862304a3ada3085c5c4694ebf0a58eaf1aa209ccd8f825102fa",
+    "hash": "769aa259c6c405403b389a19d402af2021226aba819dd9812f0a53bb173a42bd",
     "languages": [
       "ar",
       "de",
@@ -6163,11 +7035,19 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/session/exec.md": {
-    "hash": "d3032fc8fb35a2785582ee56590d1cdc1486a32a05da2268dc8e08de13f137fa",
+    "hash": "255ca3619fd521a46db1826987e7857f4c4362fd4cbb471ad12606587c2bbc05",
     "languages": [
       "ar",
       "de",
@@ -6176,7 +7056,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/ParallelTests.md": {
@@ -6185,7 +7073,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/AIAgents.md": {
@@ -6198,7 +7098,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/platforms/Desktop.md": {
@@ -6211,7 +7119,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/mcp/cloud-providers.md": {
@@ -6220,7 +7136,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/platforms/Apps.md": {
@@ -6233,7 +7161,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/platforms/Web.md": {
@@ -6242,7 +7178,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flutter-testing/introduction.md": {
@@ -6255,7 +7203,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/mcp/transport.md": {
@@ -6264,7 +7220,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flutter-testing/base-appium-configuration.md": {
@@ -6277,7 +7245,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/mcp/resources.md": {
@@ -6286,7 +7262,19 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flutter-testing/preparing-flutter-application.md": {
@@ -6299,7 +7287,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flutter-testing/setting-up-webdriverio.md": {
@@ -6312,7 +7308,15 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/NetworkLogs.md": {
@@ -6320,7 +7324,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/ConsoleLogs.md": {
@@ -6332,7 +7348,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/MultiFrameworkSupport.md": {
@@ -6344,7 +7368,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/CrossFrameworkSupport.md": {
@@ -6353,7 +7385,18 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flutter-testing/writing-tests.md": {
@@ -6366,16 +7409,36 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/session/commands.md": {
-    "hash": "c276b01a7f91bc8fbf33de2b120baa186549e80be8c6e88607b703ac0618dc7b",
+    "hash": "8639e9d223811bbb6b56c156710bf20e3fce72209ca6c6122d680806d96d79af",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/flowcharts/TypeGeneration.md": {
@@ -6388,7 +7451,14 @@
       "fr",
       "hi",
       "it",
-      "ja"
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/Dashboard.md": {
@@ -6397,7 +7467,18 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/AllureIntegration.md": {
@@ -6409,16 +7490,35 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/GettingStarted.md": {
-    "hash": "47639a34e5ce740f9b0f2a36f6bd138156af264cfdb279d385a90785d7b4d272",
+    "hash": "d368431654af36f9a5c3f8e25ac35f06bfca9ae5d1bd320f5a2351d6a5925819",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/Limitations.md": {
@@ -6427,7 +7527,18 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/TracePlayer.md": {
@@ -6436,25 +7547,58 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/Wdio.md": {
-    "hash": "ea69d6ca7f36d1ad3cbea03aa1bc783e6db89f7fb1a96f694ef10856d35c7592",
+    "hash": "d6067818aede673b6d4357a5d25a5df7440f19ee4cb89b15b9d49ca752d49357",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/Nightwatch.md": {
-    "hash": "08b194863d2fc57ffbe53d6eecb7dff96d979d9a2045a96e96171ae5652e2e99",
+    "hash": "a0e6e8b821f41322bb03d212e218c4b546e54de640c74f622803056705664461",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/InteractiveTestRerunning.md": {
@@ -6462,7 +7606,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/Reference.md": {
@@ -6471,7 +7627,18 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/Metadata.md": {
@@ -6483,7 +7650,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/desktop-testing/Dioxus.md": {
@@ -6495,7 +7670,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/TestLens.md": {
@@ -6507,7 +7690,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/Screencast.md": {
@@ -6519,7 +7710,15 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/PreserveAndRerun.md": {
@@ -6527,7 +7726,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/wdio/TraceMode.md": {
@@ -6535,7 +7746,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/desktop-testing/Tauri.md": {
@@ -6547,16 +7770,35 @@
       "fa",
       "fr",
       "hi",
-      "it"
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/Selenium.md": {
-    "hash": "72b55a5d37ebf74083a78f886846adbc189880b5d583984384d2bc2f6df79b99",
+    "hash": "63f64ac789bae49d4221fb35fbfa0efa346f8069cadf9503e35e58ebf9497574",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/BrowsingContext.md": {
@@ -6564,7 +7806,19 @@
     "languages": [
       "ar",
       "de",
-      "es"
+      "es",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/MobileTesting.md": {
@@ -6573,7 +7827,18 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/VitestFramework.md": {
@@ -6582,25 +7847,59 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk",
+      "zh"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/DebugWebdriverioTests.md": {
-    "hash": "66765d7d5420cbffb44440f8861414d9cec074ad5eb4274f2e6e7a316b06913a",
+    "hash": "d13011ff47615ef037c2d988cf6fccbbe4e839c9597c2016ae2fe74c74fb8e69",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/DebugNightwatchTests.md": {
-    "hash": "f14a5e2dd6bc468857f1e5f1e82486d1318b011444773d29cad4eac8bee436d0",
+    "hash": "1967f1f2c9310b3113f3359575d17a3095e748e36809cf678a98375095b8c22b",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/DebugAppiumTests.md": {
@@ -6609,16 +7908,38 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/DebugSeleniumTests.md": {
-    "hash": "478779a19f0538ecbd140a36fc8b9e6007841f4c5715ccee77da0e405661e103",
+    "hash": "45ad9570d292ef8fef630078e8f2ca40cd6ae04e4bb4a9fd802e971834dcc2f5",
     "languages": [
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/devtools/OpenTelemetry.md": {
@@ -6627,7 +7948,18 @@
       "ar",
       "de",
       "es",
-      "fa"
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "el",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "ta",
+      "uk"
     ]
   }
 }

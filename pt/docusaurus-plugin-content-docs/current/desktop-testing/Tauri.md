@@ -8,8 +8,8 @@ description: "Teste aplicativos desktop Tauri no Windows, macOS e Linux com o se
 
 As vantagens de usar o WebdriverIO para testar aplicativos Tauri são:
 
-- 🚗 provisionamento automático da camada WebDriver — escolha `tauri-driver`, o driver da CrabNebula ou o plugin embutido no aplicativo
-- 📦 detecção de binários multiplataforma (driver do Edge WebView2 incluído no Windows)
+- 🚗 provisionamento automático da camada WebDriver — escolha `tauri-driver`, o driver CrabNebula ou o plugin embutido no aplicativo
+- 📦 detecção de binários multiplataforma (driver Edge WebView2 incluído no Windows)
 - 🧩 `@wdio/tauri-plugin` opcional para uma integração mais rica dentro do webview (`browser.tauri.execute`, mocking)
 - 🔗 testes de deeplinks + manipuladores de protocolo
 - 🪵 encaminhamento de logs do Rust + frontend para o reporter de testes do WebdriverIO
@@ -22,7 +22,7 @@ Para iniciar um novo projeto WebdriverIO, execute:
 npm create wdio@latest ./
 ```
 
-Quando o assistente perguntar que tipo de teste você gostaria de fazer, selecione _"Desktop Testing - of Electron, Tauri, or macOS Applications"_ e, em seguida, escolha _Tauri_ na pergunta sobre o framework. O assistente então perguntará qual provedor WebDriver você deseja usar (o `tauri-driver` oficial, CrabNebula ou o plugin embutido) e se você gostaria do `@wdio/tauri-plugin` opcional para uma integração mais rica.
+Quando o assistente perguntar que tipo de teste você gostaria de fazer, selecione _"Desktop Testing - of Electron, Tauri, or macOS Applications"_ e, em seguida, escolha _Tauri_ na pergunta sobre o framework. O assistente então perguntará qual provedor de WebDriver você deseja usar (o `tauri-driver` oficial, CrabNebula ou o plugin embutido) e se você gostaria de usar o `@wdio/tauri-plugin` opcional para uma integração mais rica.
 
 O assistente instala os pacotes npm automaticamente e imprime no stdout quaisquer adições necessárias ao Cargo para que você as cole no seu `src-tauri/Cargo.toml`.
 
@@ -66,4 +66,4 @@ export const config: WebdriverIO.Config = {
 
 É isso 🎉
 
-Saiba mais sobre [como configurar o Serviço Tauri](/docs/desktop-testing/tauri/configuration), [a configuração do plugin Tauri](/docs/desktop-testing/tauri/plugin-setup), [observações específicas de cada plataforma](/docs/desktop-testing/tauri/platform-support) e [padrões de uso comuns](/docs/desktop-testing/tauri/usage-examples).
+Saiba mais sobre [como configurar o serviço Tauri](/docs/desktop-testing/tauri/configuration), [a configuração do plugin Tauri](/docs/desktop-testing/tauri/plugin-setup), [observações específicas de cada plataforma](/docs/desktop-testing/tauri/platform-support) e [padrões de uso comuns](/docs/desktop-testing/tauri/usage-examples).

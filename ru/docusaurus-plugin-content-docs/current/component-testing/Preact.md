@@ -4,7 +4,7 @@ title: Preact
 description: "Настройка браузерного раннера WebdriverIO для проекта на Preact с пресетом preact и написание компонентных тестов с помощью Testing Library."
 ---
 
-[Preact](https://preactjs.com/) — это быстрая альтернатива React размером 3 КБ с тем же современным API. Вы можете тестировать компоненты Preact непосредственно в реальном браузере, используя WebdriverIO и его [браузерный раннер](/docs/runner#browser-runner).
+[Preact](https://preactjs.com/) — это быстрая альтернатива React размером 3 кБ с тем же современным API. Вы можете тестировать компоненты Preact непосредственно в реальном браузере с помощью WebdriverIO и его [браузерного раннера](/docs/runner#browser-runner).
 
 ## Настройка
 
@@ -23,11 +23,11 @@ export const config = {
 
 :::info
 
-Если вы уже используете [Vite](https://vitejs.dev/) в качестве сервера разработки, вы также можете просто повторно использовать свою конфигурацию из `vite.config.ts` в конфигурации WebdriverIO. Для получения дополнительной информации см. `viteConfig` в [параметрах раннера](/docs/runner#runner-options).
+Если вы уже используете [Vite](https://vitejs.dev/) в качестве сервера разработки, вы также можете просто повторно использовать вашу конфигурацию из `vite.config.ts` в конфигурации WebdriverIO. Подробнее см. `viteConfig` в [параметрах раннера](/docs/runner#runner-options).
 
 :::
 
-Пресет Preact требует установки `@preact/preset-vite`. Также мы рекомендуем использовать [Testing Library](https://testing-library.com/) для рендеринга компонента на тестовой странице. Поэтому вам потребуется установить следующие дополнительные зависимости:
+Для пресета Preact требуется установленный пакет `@preact/preset-vite`. Кроме того, мы рекомендуем использовать [Testing Library](https://testing-library.com/) для рендеринга компонента на тестовой странице. Поэтому вам потребуется установить следующие дополнительные зависимости:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/preact @preact/preset-vite
@@ -41,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## Написание тестов
 
-Допустим, у вас есть следующий компонент Preact:
+Предположим, у вас есть следующий компонент Preact:
 
 ```tsx title="./components/Component.jsx"
 import { h } from 'preact'
@@ -65,7 +65,7 @@ export function Counter({ initialCount }: Props) {
 
 ```
 
-В своем тесте используйте метод `render` из `@testing-library/preact`, чтобы прикрепить компонент к тестовой странице. Для взаимодействия с компонентом мы рекомендуем использовать команды WebdriverIO, так как они ведут себя ближе к реальным действиям пользователя, например:
+В вашем тесте используйте метод `render` из `@testing-library/preact`, чтобы подключить компонент к тестовой странице. Для взаимодействия с компонентом мы рекомендуем использовать команды WebdriverIO, так как они ведут себя ближе к реальным действиям пользователя, например:
 
 ```ts title="app.test.tsx"
 import { expect } from 'expect'
@@ -85,4 +85,4 @@ describe('Preact Component Testing', () => {
 })
 ```
 
-Полный пример набора компонентных тестов WebdriverIO для Preact вы можете найти в нашем [репозитории с примерами](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite).
+Полный пример набора компонентных тестов WebdriverIO для Preact вы найдёте в нашем [репозитории с примерами](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite).

@@ -1,9 +1,9 @@
 ---
 id: testexecution
 title: Testkörning
-description: "Följ ett flödesschema över testkörningsprocessen och hur @wdio/runner samverkar med de andra WebdriverIO-paketen."
+description: "Följ ett flödesschema över testkörningsprocessen och hur @wdio/runner interagerar med de andra WebdriverIO-paketen."
 ---
-Det här flödesschemat förklarar testkörningsprocessen och samspelet mellan @wdio/runner och de flesta av de andra WebdriverIO-paketen.
+Detta flödesschema förklarar testkörningsprocessen och interaktionen mellan @wdio/runner och de flesta av de andra WebdriverIO-paketen.
 
 ```mermaid
 graph TD

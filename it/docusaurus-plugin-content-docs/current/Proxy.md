@@ -6,12 +6,12 @@ description: "Instrada le richieste attraverso un proxy, tra i tuoi test e il dr
 
 Puoi instradare due diversi tipi di richieste attraverso un proxy:
 
-- connessione tra il tuo script di test e il driver del browser (o l'endpoint WebDriver)
-- connessione tra il browser e internet
+- la connessione tra il tuo script di test e il driver del browser (o l'endpoint WebDriver)
+- la connessione tra il browser e internet
 
 ## Proxy tra Driver e Test
 
-Se la tua azienda dispone di un proxy aziendale (ad es. su `http://my.corp.proxy.com:9090`) per tutte le richieste in uscita, hai due opzioni per configurare WebdriverIO affinché utilizzi il proxy:
+Se la tua azienda ha un proxy aziendale (ad es. su `http://my.corp.proxy.com:9090`) per tutte le richieste in uscita, hai due opzioni per configurare WebdriverIO in modo che utilizzi il proxy:
 
 ### Opzione 1: Utilizzo delle Variabili d'Ambiente (Consigliato)
 
@@ -20,11 +20,11 @@ A partire da WebdriverIO v9.12.0, puoi semplicemente impostare le variabili d'am
 ```bash
 export HTTP_PROXY=http://my.corp.proxy.com:9090
 export HTTPS_PROXY=http://my.corp.proxy.com:9090
-# Opzionale: ignora il proxy per determinati host
+# Opzionale: bypassa il proxy per determinati host
 export NO_PROXY=localhost,127.0.0.1,.internal.domain
 ```
 
-Quindi esegui i tuoi test come al solito. WebdriverIO utilizzerà automaticamente queste variabili d'ambiente per la configurazione del proxy.
+Quindi esegui i tuoi test come di consueto. WebdriverIO utilizzerà automaticamente queste variabili d'ambiente per la configurazione del proxy.
 
 ### Opzione 2: Utilizzo di setGlobalDispatcher di undici
 
@@ -33,8 +33,10 @@ Per configurazioni del proxy più avanzate o se hai bisogno di un controllo prog
 #### Installa undici
 
 ```bash npm2yarn
-npm install undici --save-dev
+npm install undici@8 --save-dev
 ```
+
+Dalla v10, WebdriverIO utilizza `undici` 8. Non rileva un dispatcher impostato da `undici` 6, o da `undici` 7 precedente alla 7.27: le sue richieste in tal caso ignorano il proxy, senza alcun errore.
 
 #### Aggiungi setGlobalDispatcher di undici al tuo file di configurazione
 
@@ -53,10 +55,10 @@ export const config = {
 
 Ulteriori informazioni sulla configurazione del proxy sono disponibili [qui](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md).
 
-### Quale Metodo Dovrei Utilizzare?
+### Quale Metodo Dovrei Usare?
 
 - **Usa le variabili d'ambiente** se desideri un approccio semplice e standard che funzioni con diversi strumenti e non richieda modifiche al codice.
-- **Usa setGlobalDispatcher** se hai bisogno di funzionalità proxy avanzate come autenticazione personalizzata, configurazioni proxy diverse per ogni ambiente, o se vuoi controllare il comportamento del proxy in modo programmatico.
+- **Usa setGlobalDispatcher** se hai bisogno di funzionalità avanzate del proxy come autenticazione personalizzata, configurazioni del proxy diverse per ogni ambiente, o se desideri controllare il comportamento del proxy in modo programmatico.
 
 Entrambi i metodi sono pienamente supportati e WebdriverIO verificherà prima la presenza di un dispatcher globale prima di ricorrere alle variabili d'ambiente.
 
@@ -86,13 +88,13 @@ WebdriverIO scarica il browser e il driver di cui ha bisogno quando non sono anc
     NODE_USE_ENV_PROXY=1 npx wdio run ./wdio.conf.ts
     ```
 
-  WebdriverIO non installa `proxy-agent` al posto tuo, perché il suo albero delle dipendenze presenta avvisi di sicurezza senza una correzione disponibile. Quando una variabile proxy è impostata e nessuna delle due opzioni è attiva, WebdriverIO registra un avviso prima del primo download.
+  WebdriverIO non installa `proxy-agent` al posto tuo, perché il suo albero delle dipendenze presenta avvisi di sicurezza senza una correzione. Quando una variabile proxy è impostata e nessuna delle due opzioni è attiva, WebdriverIO registra un avviso prima del primo download.
 
 ## Proxy tra Browser e Internet
 
 Per instradare la connessione tra il browser e internet, puoi configurare un proxy, il che può essere utile (ad esempio) per acquisire informazioni di rete e altri dati con strumenti come [BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy).
 
-I parametri `proxy` possono essere applicati tramite le capability standard nel seguente modo:
+I parametri `proxy` possono essere applicati tramite le capabilities standard nel modo seguente:
 
 ```js title="wdio.conf.js"
 export const config = {
@@ -113,4 +115,4 @@ export const config = {
 }
 ```
 
-Per maggiori informazioni, consulta la [specifica WebDriver](https://w3c.github.io/webdriver/#proxy).
+Per ulteriori informazioni, consulta la [specifica WebDriver](https://w3c.github.io/webdriver/#proxy).

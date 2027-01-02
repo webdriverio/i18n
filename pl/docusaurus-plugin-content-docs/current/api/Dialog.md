@@ -1,9 +1,10 @@
 ---
 id: dialog
 title: Obiekt Dialog
+description: Obiekty Dialog są emitowane przez przeglądarkę za pomocą zdarzenia browser.on('dialog') i pozwalają akceptować lub odrzucać okna dialogowe.
 ---
 
-Obiekty Dialog są wysyłane przez [`browser`](/docs/api/browser) za pośrednictwem zdarzenia `browser.on('dialog')`.
+Obiekty Dialog są emitowane przez [`browser`](/docs/api/browser) za pomocą zdarzenia `browser.on('dialog')`.
 
 Przykład użycia obiektu Dialog:
 
@@ -21,12 +22,12 @@ await browser.execute(() => alert('Hello Dialog'))
 
 :::note
 
-Okna dialogowe są automatycznie odrzucane, chyba że istnieje co najmniej jeden nasłuchiwacz `browser.on('dialog')` lub `browser.once('dialog')`. Gdy nasłuchiwacz jest obecny, musi on zaakceptować okno dialogowe za pomocą [`dialog.accept()`](/docs/api/dialog/accept) lub odrzucić je za pomocą [`dialog.dismiss()`](/docs/api/dialog/dismiss) - w przeciwnym razie strona zawiesi się, oczekując na okno dialogowe, a akcje takie jak kliknięcie nigdy się nie zakończą.
+Okna dialogowe są odrzucane automatycznie, chyba że istnieje co najmniej jeden nasłuchiwacz `browser.on('dialog')` lub `browser.once('dialog')`. Gdy nasłuchiwacz jest obecny, musi on albo zaakceptować okno dialogowe za pomocą [`dialog.accept()`](/docs/api/dialog/accept), albo je odrzucić za pomocą [`dialog.dismiss()`](/docs/api/dialog/dismiss) - w przeciwnym razie strona zawiesi się w oczekiwaniu na okno dialogowe, a akcje takie jak kliknięcie nigdy się nie zakończą.
 
 :::
 
 :::info Natywne okna dialogowe na urządzeniach mobilnych
 
-Zdarzenia okien dialogowych przeglądarki nie są emitowane dla natywnych okien dialogowych uprawnień w systemach iOS/Android. Zamiast tego obsłuż je za pomocą [`browser.acceptDialog`](/docs/api/mobile/acceptDialog) i [`browser.dismissDialog`](/docs/api/mobile/dismissDialog).
+Zdarzenia okien dialogowych przeglądarki nie są emitowane dla natywnych okien dialogowych uprawnień w systemach iOS/Android. Zamiast tego obsługuj je za pomocą [`browser.acceptDialog`](/docs/api/mobile/acceptDialog) i [`browser.dismissDialog`](/docs/api/mobile/dismissDialog).
 
 :::

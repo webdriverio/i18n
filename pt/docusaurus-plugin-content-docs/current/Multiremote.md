@@ -1,19 +1,19 @@
 ---
 id: multiremote
 title: Multi-remote
-description: "Controle várias sessões de navegador ou dispositivo a partir de um único teste com multi-remote, no modo standalone ou com o WDIO testrunner."
+description: "Controle várias sessões de navegador ou dispositivo a partir de um único teste com multi-remote, no modo standalone ou com o testrunner do WDIO."
 ---
 
 O WebdriverIO permite que você execute várias sessões automatizadas em um único teste. Isso é útil quando você está testando funcionalidades que exigem vários usuários (por exemplo, aplicações de chat ou WebRTC).
 
 Em vez de criar algumas instâncias remotas nas quais você precisa executar comandos comuns como [`newSession`](/docs/api/webdriver#newsession) ou [`url`](/docs/api/browser/url) em cada instância, você pode simplesmente criar uma instância **multi-remote** e controlar todos os navegadores ao mesmo tempo.
 
-Para fazer isso, basta usar a função `multiRemote()` e passar um objeto com nomes como chaves e `capabilities` como valores. Ao dar um nome a cada capability, você pode facilmente selecionar e acessar essa instância individual ao executar comandos em uma única instância.
+Para isso, basta usar a função `multiRemote()` e passar um objeto com nomes como chaves e `capabilities` como valores. Ao dar um nome a cada capability, você pode facilmente selecionar e acessar essa instância individual ao executar comandos em uma única instância.
 
 :::info
 
 O MultiRemote _não_ foi feito para executar todos os seus testes em paralelo.
-Ele tem como objetivo ajudar a coordenar vários navegadores e/ou dispositivos móveis para testes de integração especiais (por exemplo, aplicações de chat).
+Ele tem o objetivo de ajudar a coordenar vários navegadores e/ou dispositivos móveis para testes de integração especiais (por exemplo, aplicações de chat).
 
 :::
 
@@ -56,9 +56,9 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Usando o WDIO Testrunner
+## Usando o Testrunner do WDIO
 
-Para usar o multi-remote no WDIO testrunner, basta definir o objeto `capabilities` no seu `wdio.conf.js` como um objeto com os nomes dos navegadores como chaves (em vez de uma lista de capabilities):
+Para usar o multi-remote no testrunner do WDIO, basta definir o objeto `capabilities` no seu `wdio.conf.js` como um objeto com os nomes dos navegadores como chaves (em vez de uma lista de capabilities):
 
 ```js
 export const config = {
@@ -113,7 +113,7 @@ export const config = {
 }
 ```
 
-Você pode até iniciar um dos [backends de serviços em nuvem](https://webdriver.io/docs/cloudservices.html) junto com instâncias locais do Webdriver/Appium ou do Selenium Standalone. O WebdriverIO detecta automaticamente as capabilities de backends em nuvem se você especificou `bstack:options` ([Browserstack](https://webdriver.io/docs/browserstack-service.html)), `sauce:options` ([SauceLabs](https://webdriver.io/docs/sauce-service.html)) ou `tb:options` ([TestingBot](https://webdriver.io/docs/testingbot-service.html)) nas capabilities do navegador.
+Você pode até iniciar um dos [backends de serviços em nuvem](https://webdriver.io/docs/cloudservices.html) junto com instâncias locais de Webdriver/Appium ou Selenium Standalone. O WebdriverIO detecta automaticamente as capabilities de backend em nuvem se você especificou `bstack:options` ([Browserstack](https://webdriver.io/docs/browserstack-service.html)), `sauce:options` ([SauceLabs](https://webdriver.io/docs/sauce-service.html)) ou `tb:options` ([TestingBot](https://webdriver.io/docs/testingbot-service.html)) nas capabilities do navegador.
 
 ```js
 export const config = {
@@ -142,7 +142,7 @@ export const config = {
 }
 ```
 
-Qualquer combinação de SO/navegador é possível aqui (incluindo navegadores móveis e desktop). Todos os comandos que seus testes chamam através da variável `browser` são executados em paralelo em cada instância. Isso ajuda a simplificar seus testes de integração e acelerar sua execução.
+Qualquer combinação de sistema operacional/navegador é possível aqui (incluindo navegadores móveis e de desktop). Todos os comandos que seus testes chamam por meio da variável `browser` são executados em paralelo em cada instância. Isso ajuda a simplificar seus testes de integração e acelerar sua execução.
 
 Por exemplo, se você abrir uma URL:
 
@@ -153,7 +153,7 @@ browser.url('https://socketio-chat-h9jt.herokuapp.com/')
 O resultado de cada comando será um objeto com os nomes dos navegadores como chave e o resultado do comando como valor, assim:
 
 ```js
-// exemplo com o wdio testrunner
+// exemplo com o testrunner do wdio
 await browser.url('https://www.whatismybrowser.com')
 
 const elem = await $('.string-major')
@@ -163,11 +163,11 @@ console.log(result[0]) // retorna: 'Chrome 40 on Mac OS X (Yosemite)'
 console.log(result[1]) // retorna: 'Firefox 35 on Mac OS X (Yosemite)'
 ```
 
-Observe que cada comando é executado um por um. Isso significa que o comando termina quando todos os navegadores o executaram. Isso é útil porque mantém as ações dos navegadores sincronizadas, o que facilita entender o que está acontecendo no momento.
+Observe que cada comando é executado um por um. Isso significa que o comando termina quando todos os navegadores o tiverem executado. Isso é útil porque mantém as ações dos navegadores sincronizadas, o que torna mais fácil entender o que está acontecendo no momento.
 
-Às vezes é necessário fazer coisas diferentes em cada navegador para testar algo. Por exemplo, se quisermos testar uma aplicação de chat, deve haver um navegador que envia uma mensagem de texto enquanto outro navegador espera para recebê-la e, em seguida, executa uma asserção sobre ela.
+Às vezes é necessário fazer coisas diferentes em cada navegador para testar algo. Por exemplo, se quisermos testar uma aplicação de chat, é preciso haver um navegador que envia uma mensagem de texto enquanto outro navegador espera para recebê-la, e então executar uma asserção sobre ela.
 
-Ao usar o WDIO testrunner, ele registra os nomes dos navegadores com suas instâncias no escopo global:
+Ao usar o testrunner do WDIO, ele registra os nomes dos navegadores com suas instâncias no escopo global:
 
 ```js
 const myChromeBrowser = browser.getInstance('myChromeBrowser')
@@ -186,7 +186,7 @@ assert.true(
 
 Neste exemplo, a instância `myFirefoxBrowser` começará a esperar por uma mensagem assim que a instância `myChromeBrowser` tiver clicado no botão `#send`.
 
-O MultiRemote torna fácil e conveniente controlar vários navegadores, seja para que façam a mesma coisa em paralelo ou coisas diferentes em conjunto.
+O MultiRemote torna fácil e conveniente controlar vários navegadores, seja para que eles façam a mesma coisa em paralelo ou coisas diferentes em conjunto.
 
 ### O que `$` retorna
 
@@ -202,24 +202,24 @@ await button.getInstance('myChromeBrowser').click()  // clica apenas no Chrome
 
 ### O que `$$` retorna
 
-Em um navegador multi-remote, `$$` retorna um `MultiRemoteElementArray`. Cada entrada é um `MultiRemoteElement` que se refere a todas as instâncias de uma vez, e o próprio array carrega as mesmas informações que um `ElementArray` comum. `custom$$`, `react$$` e, em um elemento multi-remote, `shadow$$` retornam o mesmo tipo de lista.
+Em um navegador multi-remote, `$$` retorna um `MultiRemoteElementArray`. Cada entrada é um `MultiRemoteElement` que se dirige a todas as instâncias ao mesmo tempo, e o próprio array carrega as mesmas informações de um `ElementArray` comum. `custom$$`, `react$$` e, em um elemento multi-remote, `shadow$$` retornam o mesmo tipo de lista.
 
 ```js
 const messages = await $$('.messages')
 
 messages.length      // o maior número de elementos que uma instância encontrou
-messages[0]          // um MultiRemoteElement, referindo-se a todas as instâncias
+messages[0]          // um MultiRemoteElement, que se dirige a todas as instâncias
 messages.selector    // '.messages'
 messages.foundWith   // '$$'
-messages.parent      // o navegador ou elemento multi-remote a partir do qual foi obtido
-messages.isMultiRemote // true, para que possa ser diferenciado de um ElementArray simples
+messages.parent      // o navegador ou elemento multi-remote de onde foi obtido
+messages.isMultiRemote // true, para que possa ser diferenciado de um ElementArray comum
 
 // os helpers assíncronos de array estão disponíveis, como em um único navegador
 await messages.map((m) => m.getText())
 await messages.filter(async (m) => await m.isDisplayed())
 ```
 
-Quando as instâncias encontram um número diferente de elementos, uma entrada não tem elemento para uma instância que encontrou menos. Para essa instância, `getInstance()` lança um erro, e um comando na entrada falha. Use `select()` com as instâncias que possuem o elemento. Um matcher `expect` na lista inteira verifica cada instância com seus próprios elementos:
+Quando as instâncias encontram um número diferente de elementos, uma entrada não tem elemento para uma instância que encontrou menos. Para essa instância, `getInstance()` lança um erro, e um comando na entrada falha. Use `select()` com as instâncias que possuem o elemento. Um matcher `expect` sobre a lista inteira verifica cada instância com seus próprios elementos:
 
 ```js
 // myChromeBrowser encontra 3 mensagens, myFirefoxBrowser encontra 2
@@ -253,7 +253,7 @@ const chromeCalls = mock.getInstance('myChromeBrowser').calls
 const firefoxCalls = mock.getInstance('myFirefoxBrowser').calls
 ```
 
-`examples/bidi/multiremote-mock.js` executa isso em duas sessões headless do Chrome.
+`examples/bidi/multiremote-mock.js` executa isso em duas sessões do Chrome headless.
 
 `instances` segue a ordem em que os mocks foram criados. Após `select()`, essa ordem pode diferir de `browser.instances`:
 
@@ -272,8 +272,8 @@ Para fazer mock de apenas um navegador, chame `mock()` nessa instância:
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Acessando instâncias de navegador usando strings através do objeto browser
-Além de acessar a instância do navegador através de suas variáveis globais (por exemplo, `myChromeBrowser`, `myFirefoxBrowser`), você também pode acessá-las através do objeto `browser`, por exemplo, `browser["myChromeBrowser"]` ou `browser["myFirefoxBrowser"]`. Você pode obter uma lista de todas as suas instâncias através de `browser.instances`. Isso é especialmente útil ao escrever etapas de teste reutilizáveis que podem ser executadas em qualquer um dos navegadores, por exemplo:
+## Acessando instâncias de navegador usando strings por meio do objeto browser
+Além de acessar a instância do navegador por meio de suas variáveis globais (por exemplo, `myChromeBrowser`, `myFirefoxBrowser`), você também pode acessá-las por meio do objeto `browser`, por exemplo, `browser["myChromeBrowser"]` ou `browser["myFirefoxBrowser"]`. Você pode obter uma lista de todas as suas instâncias via `browser.instances`. Isso é especialmente útil ao escrever etapas de teste reutilizáveis que podem ser executadas em qualquer um dos navegadores, por exemplo:
 
 wdio.conf.js:
 ```js
@@ -306,7 +306,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 
 ## Asserções
 
-Os matchers `expect` suportam navegadores, elementos e mocks multi-remote. Por padrão, todas as instâncias devem corresponder ao valor esperado:
+Os matchers `expect` oferecem suporte a navegadores, elementos e mocks multi-remote. Por padrão, todas as instâncias devem corresponder ao valor esperado:
 
 ```js
 import { multiRemoteBrowser, expect } from '@wdio/globals'
@@ -326,7 +326,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 }))
 ```
 
-Para todos os matchers suportados e a configuração necessária, consulte o [guia multi-remote do expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
+Para ver todos os matchers suportados e a configuração necessária, consulte o [guia multi-remote do expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
 ## Acessando uma instância
 
@@ -342,4 +342,4 @@ await myChromeElement.click()
 await browser.select('myChromeBrowser').url('https://webdriver.io')
 ```
 
-O testrunner ainda atribui o nome de cada instância como uma variável global própria quando `injectGlobals` permanece ativado, de modo que um teste pode chamar `myChromeBrowser.$('button')` sem passar por `browser`. Essa variável global é a sessão única retornada por `getInstance`, e não um campo no objeto multi-remote.
+O testrunner ainda atribui o nome de cada instância como uma variável global própria quando `injectGlobals` é mantido ativado, de modo que um teste pode chamar `myChromeBrowser.$('button')` sem passar por `browser`. Essa variável global é a sessão individual obtida de `getInstance`, e não um campo do objeto multi-remote.

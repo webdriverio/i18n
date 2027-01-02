@@ -1,13 +1,13 @@
 ---
 id: metadata
 title: Metadata
-description: "Granska funktionerna, miljön och tidsåtgången för varje webbläsarsession i DevTools-fliken Metadata för att diagnostisera miljöspecifika fel."
+description: "Granska funktioner, miljö och tidsåtgång för varje webbläsarsession på fliken Metadata i DevTools för att diagnostisera miljöspecifika fel."
 ---
 
-Granska hela kontexten för varje webbläsarsession som ditt test öppnar. Fliken Metadata visar funktionerna (capabilities), miljön och tidsåtgången bakom varje körning, så att du kan bekräfta exakt vad som testades utan att behöva gräva igenom loggar.
+Granska hela kontexten för varje webbläsarsession som ditt test öppnar. Fliken Metadata visar de capabilities, den miljö och den tidsåtgång som ligger bakom varje körning, så att du kan bekräfta exakt vad som testades utan att behöva gräva i loggar.
 
-**Vad som fångas:**
-- **Sessionens capabilities** - Webbläsarens namn och version, plattform samt de förhandlade WebDriver-capabilities
+**Vad som registreras:**
+- **Sessionens capabilities** - Webbläsarens namn och version, plattform och de förhandlade WebDriver-capabilities
 - **Sessionsdetaljer** - Sessions-ID, bas-URL och viewport-storlek
 - **Körningstider** - Testets varaktighet, status samt tidsstämplar för start och slut
 - **Vy per session** - Varje webbläsarsession (inklusive sessioner som skapats av `browser.reloadSession()`) bevaras separat och kan väljas från en rullgardinsmeny

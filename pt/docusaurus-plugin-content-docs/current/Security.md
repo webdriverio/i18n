@@ -4,13 +4,13 @@ title: Segurança
 description: "Proteja dados de teste sensíveis seguindo as melhores práticas de segurança e mascarando senhas e chaves em logs e relatórios."
 ---
 
-O WebdriverIO tem o aspecto de segurança em mente ao fornecer soluções. Abaixo estão algumas maneiras de proteger melhor o seu teste.
+O WebdriverIO tem o aspecto de segurança em mente ao fornecer soluções. Abaixo estão algumas maneiras de proteger melhor seu teste.
 
 ## Melhores Práticas
 
-- Nunca codifique diretamente (hardcode) dados sensíveis que possam prejudicar sua organização se expostos em texto puro.
+- Nunca codifique diretamente (hardcode) dados sensíveis que possam prejudicar sua organização se expostos em texto simples.
 - Use um mecanismo (como um cofre/vault) para armazenar chaves e senhas com segurança e recuperá-las ao iniciar seus testes end-to-end.
-- Verifique se nenhum dado sensível é exposto nos Logs e pelo provedor de nuvem, como tokens de autenticação nos Logs de Rede.
+- Verifique se nenhum dado sensível está exposto nos Logs e pelo provedor de nuvem, como tokens de autenticação nos Logs de Rede.
 
 :::info
 
@@ -20,13 +20,13 @@ Mesmo para dados de teste, é essencial perguntar se, em mãos erradas, uma pess
 
 ## Mascarando Dados Sensíveis
 
-Se você estiver usando dados sensíveis durante seu teste, é essencial garantir que eles não fiquem visíveis para todos, como nos logs. Além disso, ao usar um provedor de nuvem, chaves privadas frequentemente estão envolvidas. Essas informações devem ser mascaradas dos logs, reporters e outros pontos de contato. A seguir, apresentamos algumas soluções de mascaramento para executar testes sem expor esses valores.
+Se você estiver usando dados sensíveis durante seu teste, é essencial garantir que eles não estejam visíveis para todos, como nos logs. Além disso, ao usar um provedor de nuvem, chaves privadas costumam estar envolvidas. Essas informações devem ser mascaradas dos logs, reporters e outros pontos de contato. A seguir, apresentamos algumas soluções de mascaramento para executar testes sem expor esses valores.
 
 ### WebDriverIO
 
 #### Mascarar o Valor de Texto dos Comandos
 
-Os comandos `addValue` e `setValue` suportam um valor booleano de máscara para mascarar nos logs, assim como nos reporters. Além disso, outras ferramentas, como ferramentas de desempenho e ferramentas de terceiros, também receberão a versão mascarada, aumentando a segurança.
+Os comandos `addValue` e `setValue` suportam um valor booleano de máscara para mascarar nos logs, bem como nos reporters. Além disso, outras ferramentas, como ferramentas de desempenho e ferramentas de terceiros, também receberão a versão mascarada, aumentando a segurança.
 
 Por exemplo, se você estiver usando um usuário real de produção e precisar inserir uma senha que deseja mascarar, agora isso é possível com o seguinte:
 
@@ -34,14 +34,14 @@ Por exemplo, se você estiver usando um usuário real de produção e precisar i
   async enterPassword(userPassword) {
     const passwordInputElement = $('Password');
 
-    // Obter o foco
+    // Get focus
     await passwordInputElement.click();
 
     await passwordInputElement.setValue(userPassword, { mask: true });
   }
 ```
 
-O código acima ocultará o valor do texto dos logs do WDIO da seguinte forma:
+O código acima ocultará o valor do texto nos logs do WDIO da seguinte forma:
 
 Exemplo de logs:
 ```text
@@ -49,14 +49,14 @@ INFO webdriver: DATA { text: "**MASKED**" }
 ```
 
 Reporters, como os reporters do Allure, e ferramentas de terceiros, como o Percy da BrowserStack, também lidarão com a versão mascarada.
-Combinado com a versão adequada do Appium, os Logs do Appium também ficarão isentos dos seus dados sensíveis.
+Combinado com a versão adequada do Appium, os Logs do Appium também ficarão livres dos seus dados sensíveis.
 
 :::info
 
 Limitações:
   - No Appium, plugins adicionais podem vazar informações mesmo que solicitemos o mascaramento.
   - Provedores de nuvem podem usar um proxy para registro de logs HTTP, o que contorna o mecanismo de mascaramento implementado.
-  - O comando `getValue` não é suportado. Além disso, se usado no mesmo elemento, ele pode expor o valor que se pretendia mascarar ao usar `addValue` ou `setValue`.
+  - O comando `getValue` não é suportado. Além disso, se usado no mesmo elemento, ele pode expor o valor que deveria ser mascarado ao usar `addValue` ou `setValue`.
 
 Versão mínima necessária:
  - WDIO v9.15.0
@@ -68,13 +68,13 @@ Versão mínima necessária:
 
 Usando a configuração `maskingPatterns`, podemos mascarar informações sensíveis dos logs do WDIO. No entanto, os logs do Appium não são cobertos.
 
-Por exemplo, se você estiver usando um provedor de nuvem e usar o nível info, então quase certamente você irá "vazar" a chave do usuário, como mostrado abaixo:
+Por exemplo, se você estiver usando um provedor de nuvem e utilizar o nível info, muito provavelmente você irá "vazar" a chave do usuário, como mostrado abaixo:
 
 ```text
 INFO @wdio/local-runner: Start worker 0-0 with arg: ./wdio.conf.ts --user=cloud_user --key=myCloudSecretExposedKey --spec myTest.test.ts
 ```
 
-Para contornar isso, podemos passar a expressão regular `'--key=([^ ]*)'` e agora nos logs você verá
+Para evitar isso, podemos passar a expressão regular `'--key=([^ ]*)'` e agora nos logs você verá
 
 ```text
 INFO @wdio/local-runner: Start worker 0-0 with arg: ./wdio.conf.ts --user=cloud_user --key=**MASKED** --spec myTest.test.ts
@@ -143,9 +143,9 @@ export const withSilentLogger = async <T>(promise: () => Promise<T>): Promise<T>
 
 #### Appium
 O Appium oferece sua própria solução de mascaramento; veja [Log filter](https://appium.io/docs/en/latest/guides/log-filters/)
- - Pode ser complicado usar a solução deles. Uma maneira, se possível, é passar um token na sua string como `@mask@` e usá-lo como uma expressão regular
+ - Pode ser complicado usar a solução deles. Uma maneira, se possível, é passar um token na sua string, como `@mask@`, e usá-lo como expressão regular
  - Em algumas versões do Appium, os valores também são registrados com cada caractere separado por vírgula, então precisamos ter cuidado.
- - Infelizmente, a BrowserStack não suporta esta solução, mas ela ainda é útil localmente
+ - Infelizmente, a BrowserStack não suporta essa solução, mas ela ainda é útil localmente
 
 Usando o exemplo `@mask@` mencionado anteriormente, podemos usar o seguinte arquivo JSON chamado `appiumMaskLogFilters.json`
 ```json

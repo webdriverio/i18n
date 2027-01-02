@@ -1,6 +1,7 @@
 ---
 id: browser
 title: Browser-objektet
+description: Browser-objektet är sessionsinstansen som du använder för att styra webbläsaren eller den mobila enheten, med dess egenskaper, metoder, flaggor och händelser.
 ---
 
 __Utökar:__ [EventEmitter](https://nodejs.org/api/events.html#class-eventemitter)
@@ -19,23 +20,24 @@ Ett browser-objekt har följande egenskaper:
 | `requestedCapabilities` | `Object` | Capabilities som begärts från fjärrservern.<br /><b>Exempel:</b><pre>\{ browserName: 'chrome' \}</pre>
 | `sessionId` | `String` | Sessions-id tilldelat från fjärrservern. |
 | `options` | `Object` | WebdriverIO-[alternativ](/docs/configuration) beroende på hur browser-objektet skapades. Se mer om [installationstyper](/docs/setuptypes). |
-| `commandList` | `String[]` | En lista över kommandon som registrerats för webbläsarinstansen |
+| `commandList` | `String[]` | En lista över kommandon registrerade för browser-instansen |
 | `isChrome` | `Boolean` | Anger om detta är en Chrome-instans |
 | `isFirefox` | `Boolean` | Anger om detta är en Firefox-instans |
 | `isBidi` | `Boolean` | Anger om denna session använder Bidi |
 | `isSauce` | `Boolean` | Anger om denna session körs på Sauce Labs |
 | `isMacApp` | `Boolean` | Anger om denna session körs för en inbyggd Mac-app |
 | `isWindowsApp` | `Boolean` | Anger om denna session körs för en inbyggd Windows-app |
-| `isMobile` | `Boolean` | Anger en mobilsession. Se mer under [Mobilflaggor](#mobile-flags). |
+| `isMobile` | `Boolean` | Anger en mobil session. Se mer under [Mobilflaggor](#mobile-flags). |
+| `isAppium` | `Boolean` | Anger en session som drivs av Appium, vilket är varje mobil session och varje session med en Appium-drivrutin som inte är mobil, t.ex. Appiums `safari`-, `gecko`- eller `chromium`-drivrutin. Se mer under [Appium-flagga](#appium-flag). |
 | `isIOS` | `Boolean` | Anger en iOS-session. Se mer under [Mobilflaggor](#mobile-flags). |
 | `isAndroid` | `Boolean` | Anger en Android-session. Se mer under [Mobilflaggor](#mobile-flags). |
 | `isNativeContext` | `Boolean`  | Anger om mobilen är i `NATIVE_APP`-kontexten. Se mer under [Mobilflaggor](#mobile-flags). |
-| `mobileContext` | `string`  | Denna ger den **aktuella** kontexten som drivrutinen befinner sig i, till exempel `NATIVE_APP`, `WEBVIEW_<packageName>` för Android eller `WEBVIEW_<pid>` för iOS. Det sparar ett extra WebDriver-anrop till `driver.getContext()`. Se mer under [Mobilflaggor](#mobile-flags). |
+| `mobileContext` | `string`  | Denna ger den **aktuella** kontexten som drivrutinen befinner sig i, till exempel `NATIVE_APP`, `WEBVIEW_<packageName>` för Android eller `WEBVIEW_<pid>` för iOS. Den sparar ett extra WebDriver-anrop till `driver.getContext()`. Se mer under [Mobilflaggor](#mobile-flags). |
 
 
 ## Metoder
 
-Baserat på den automationsbackend som används för din session identifierar WebdriverIO vilka [protokollkommandon](/docs/api/protocols) som kommer att kopplas till [browser-objektet](/docs/api/browser). Om du till exempel kör en automatiserad session i Chrome har du tillgång till Chromium-specifika kommandon som [`elementHover`](/docs/api/chromium#elementhover) men inte till några av [Appium-kommandona](/docs/api/appium).
+Baserat på den automatiseringsbackend som används för din session identifierar WebdriverIO vilka [protokollkommandon](/docs/api/protocols) som kommer att kopplas till [browser-objektet](/docs/api/browser). Om du till exempel kör en automatiserad session i Chrome har du tillgång till Chromium-specifika kommandon som [`elementHover`](/docs/api/chromium#elementhover) men inte till några av [Appium-kommandona](/docs/api/appium). Dessa kopplas till varje session som drivs av Appium, se [Appium-flagga](#appium-flag).
 
 Dessutom tillhandahåller WebdriverIO en uppsättning praktiska metoder som rekommenderas för att interagera med [webbläsaren](/docs/api/browser) eller [elementen](/docs/api/element) på sidan.
 
@@ -44,14 +46,14 @@ Utöver detta finns följande kommandon tillgängliga:
 | Namn | Parametrar | Detaljer |
 | ---- | ---------- | ------- |
 | `addCommand` | - `commandName` (Typ: `String`)<br />- `fn` (Typ: `Function`)<br />- `attachToElement` (Typ: `boolean`) | Gör det möjligt att definiera anpassade kommandon som kan anropas från browser-objektet i kompositionssyfte. Läs mer i guiden [Anpassade kommandon](/docs/customcommands). |
-| `overwriteCommand` | - `commandName` (Typ: `String`)<br />- `fn` (Typ: `Function`)<br />- `attachToElement` (Typ: `boolean`) | Gör det möjligt att skriva över valfritt webbläsarkommando med anpassad funktionalitet. Använd med försiktighet eftersom det kan förvirra användare av ramverket. Läs mer i guiden [Anpassade kommandon](/docs/customcommands#overwriting-native-commands). |
+| `overwriteCommand` | - `commandName` (Typ: `String`)<br />- `fn` (Typ: `Function`)<br />- `attachToElement` (Typ: `boolean`) | Gör det möjligt att skriva över valfritt webbläsarkommando med anpassad funktionalitet. Använd med försiktighet eftersom det kan förvirra ramverksanvändare. Läs mer i guiden [Anpassade kommandon](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Typ: `String`)<br />- `fn` (Typ: `Function`) | Gör det möjligt att definiera en anpassad selektorstrategi, läs mer i guiden [Selektorer](/docs/selectors#custom-selector-strategies). |
 
 ## Anmärkningar
 
 ### Mobilflaggor
 
-Om du behöver anpassa ditt test beroende på om din session körs på en mobil enhet eller inte, kan du använda mobilflaggorna för att kontrollera detta.
+Om du behöver anpassa ditt test baserat på om din session körs på en mobil enhet eller inte, kan du använda mobilflaggorna för att kontrollera detta.
 
 Till exempel, givet denna konfiguration:
 
@@ -70,7 +72,7 @@ export const config = {
 }
 ```
 
-Kan du komma åt dessa flaggor i ditt test så här:
+Du kan komma åt dessa flaggor i ditt test så här:
 
 ```js
 // Obs: `driver` motsvarar `browser`-objektet men är semantiskt mer korrekt
@@ -105,7 +107,7 @@ Du kan också använda dessa flaggor för att endast köra vissa tester för vis
 // mytest.e2e.js
 describe('my test', () => {
     // ...
-    // kör endast testet med Android-enheter
+    // kör endast test med Android-enheter
     if (driver.isAndroid) {
         it('tests something only for Android', () => {
             // ...
@@ -113,6 +115,35 @@ describe('my test', () => {
     }
     // ...
 })
+```
+
+### Appium-flagga
+
+Flaggan `isAppium` är `true` för varje session som drivs av Appium. Detta inkluderar alla mobila sessioner, samt sessioner med Appium-drivrutiner som inte automatiserar en mobil enhet och för vilka `isMobile` är `false`, t.ex. Appiums `safari`-, `gecko`- eller `chromium`-drivrutin:
+
+```js
+// wdio.conf.js
+export const config = {
+    // ...
+    capabilities: {
+        platformName: 'mac',
+        'appium:automationName': 'safari'
+    }
+    // ...
+}
+```
+
+```js
+console.log(driver.isMobile) // skriver ut: false
+console.log(driver.isAppium) // skriver ut: true
+```
+
+WebdriverIO kopplar [Appium-kommandona](/docs/api/appium) till alla dessa sessioner. Det vet inte vilken Appium-drivrutin som stöder vilket kommando: om en drivrutin inte implementerar ett kommando misslyckas kommandot med det fel som drivrutinen svarar med.
+
+```js
+if (driver.isAppium) {
+    console.log(await driver.getAppiumCommands())
+}
 ```
 
 ### Händelser
@@ -123,7 +154,7 @@ Bidra gärna till att uppdatera dokumentet genom att lägga till beskrivningar a
 
 #### `command`
 
-Denna händelse sänds ut varje gång WebdriverIO skickar ett WebDriver Classic-kommando. Den innehåller följande information:
+Denna händelse sänds ut när WebdriverIO skickar ett WebDriver Classic-kommando. Den innehåller följande information:
 
 - `command`: kommandots namn, t.ex. `navigateTo`
 - `method`: HTTP-metoden som används för att skicka kommandoförfrågan, t.ex. `POST`
@@ -132,16 +163,17 @@ Denna händelse sänds ut varje gång WebdriverIO skickar ett WebDriver Classic-
 
 #### `result`
 
-Denna händelse sänds ut varje gång WebdriverIO tar emot ett resultat av ett WebDriver Classic-kommando. Den innehåller samma information som `command`-händelsen med tillägg av följande information:
+Denna händelse sänds ut när WebdriverIO tar emot ett resultat av ett WebDriver Classic-kommando. Den innehåller samma information som `command`-händelsen med tillägg av följande information:
 
 - `result`: kommandots resultat
 
 #### `bidiCommand`
 
-Denna händelse sänds ut varje gång WebdriverIO skickar ett WebDriver Bidi-kommando till webbläsardrivrutinen. Den innehåller information om:
+Denna händelse sänds ut när WebdriverIO skickar ett WebDriver Bidi-kommando till webbläsardrivrutinen. Den innehåller information om:
 
-- `method`: WebDriver Bidi-kommandometod
+- `method`: WebDriver Bidi-kommandots metod
 - `params`: tillhörande kommandoparameter (se [API](/docs/api/webdriverBidi))
+- `id`: kommandots id, samma som i `bidiResult`-händelsen för detta kommando
 
 #### `bidiResult`
 
@@ -169,7 +201,7 @@ browser.on('request.start', (ev: RequestInit) => {
 ```
 
 #### `request.end`
-Denna händelse utlöses när förfrågan till drivrutinen har fått ett svar. Händelseobjektet innehåller antingen svarsinnehållet som resultat eller ett fel om WebDriver-kommandot misslyckades.
+Denna händelse utlöses när förfrågan till drivrutinen har fått ett svar. Händelseobjektet innehåller antingen svarskroppen som resultat eller ett fel om WebDriver-kommandot misslyckades.
 
 ```ts
 browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
@@ -178,7 +210,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 ```
 
 #### `request.retry`
-Retry-händelsen kan meddela dig när WebdriverIO försöker köra kommandot igen, t.ex. på grund av ett nätverksproblem. Den innehåller information om felet som orsakade det nya försöket och antalet försök som redan gjorts.
+Retry-händelsen kan meddela dig när WebdriverIO försöker köra kommandot igen, t.ex. på grund av ett nätverksproblem. Den innehåller information om felet som orsakade det nya försöket och antalet nya försök som redan gjorts.
 
 ```ts
 browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
@@ -187,13 +219,13 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 ```
 
 #### `request.performance`
-Detta är en händelse för att mäta operationer på WebDriver-nivå. Varje gång WebdriverIO skickar en förfrågan till WebDriver-backend kommer denna händelse att sändas ut med en del användbar information:
+Detta är en händelse för att mäta operationer på WebDriver-nivå. Närhelst WebdriverIO skickar en förfrågan till WebDriver-backend kommer denna händelse att sändas ut med användbar information:
 
 - `durationMillisecond`: Förfrågans varaktighet i millisekunder.
 - `error`: Felobjekt om förfrågan misslyckades.
 - `request`: Förfrågningsobjekt. Här hittar du url, metod, headers osv.
-- `retryCount`: Om värdet är `0` var förfrågan det första försöket. Det ökar när WebDriverIO gör nya försök i bakgrunden.
-- `success`: Boolean som anger om förfrågan lyckades eller inte. Om värdet är `false` tillhandahålls även egenskapen `error`.
+- `retryCount`: Om den är `0` var förfrågan det första försöket. Den ökar när WebDriverIO gör nya försök i bakgrunden.
+- `success`: Boolean som anger om förfrågan lyckades eller inte. Om den är `false` kommer även egenskapen `error` att tillhandahållas.
 
 Ett exempel på en händelse:
 ```js
@@ -208,4 +240,4 @@ Object {
 
 ### Anpassade kommandon
 
-Du kan ange anpassade kommandon i browser-scopet för att abstrahera bort arbetsflöden som används ofta. Läs vår guide om [Anpassade kommandon](/docs/customcommands#adding-custom-commands) för mer information.
+Du kan definiera anpassade kommandon i browser-omfånget för att abstrahera bort arbetsflöden som används ofta. Ta en titt på vår guide om [Anpassade kommandon](/docs/customcommands#adding-custom-commands) för mer information.

@@ -4,11 +4,11 @@ title: SolidJS
 description: "Ρυθμίστε τον browser runner του WebdriverIO για ένα έργο SolidJS με το preset solid και γράψτε δοκιμές components που αποδίδονται στη σελίδα."
 ---
 
-Το [SolidJS](https://www.solidjs.com/) είναι ένα framework για τη δημιουργία διεπαφών χρήστη με απλή και αποδοτική αντιδραστικότητα. Μπορείτε να δοκιμάσετε components του SolidJS απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
+Το [SolidJS](https://www.solidjs.com/) είναι ένα framework για τη δημιουργία διεπαφών χρήστη με απλή και αποδοτική αντιδραστικότητα (reactivity). Μπορείτε να δοκιμάσετε components του SolidJS απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
 ## Ρύθμιση
 
-Για να ρυθμίσετε το WebdriverIO στο έργο SolidJS σας, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για τις δοκιμές components. Βεβαιωθείτε ότι έχετε επιλέξει το `solid` ως preset στις επιλογές του runner σας, π.χ.:
+Για να ρυθμίσετε το WebdriverIO στο έργο σας SolidJS, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για τις δοκιμές components. Βεβαιωθείτε ότι έχετε επιλέξει το `solid` ως preset στις επιλογές του runner σας, π.χ.:
 
 ```js
 // wdio.conf.js
@@ -62,7 +62,7 @@ function App() {
 export default App
 ```
 
-Στη δοκιμή σας, χρησιμοποιήστε τη μέθοδο `render` από το `solid-js/web` για να προσαρτήσετε το component στη σελίδα δοκιμής. Για να αλληλεπιδράσετε με το component, συνιστούμε να χρησιμοποιείτε εντολές του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρηστών, π.χ.:
+Στη δοκιμή σας χρησιμοποιήστε τη μέθοδο `render` από το `solid-js/web` για να προσαρτήσετε το component στη σελίδα δοκιμής. Για την αλληλεπίδραση με το component, συνιστούμε τη χρήση εντολών του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρήστη, π.χ.:
 
 ```ts title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -72,7 +72,7 @@ import App from './components/Component.jsx'
 
 describe('Solid Component Testing', () => {
     /**
-     * διασφαλίζουμε ότι αποδίδουμε το component για κάθε δοκιμή σε έναν
+     * διασφαλίζουμε ότι το component αποδίδεται για κάθε δοκιμή σε ένα
      * νέο root container
      */
     let root: Element

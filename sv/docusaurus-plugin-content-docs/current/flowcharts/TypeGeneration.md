@@ -1,7 +1,7 @@
 ---
 id: typegeneration
 title: Typgenerering
-description: "Se hur protokollspecifikationer omvandlas till TypeScript-typer, typningstester och API-dokumentation, och vilka källfiler du ska redigera innan du genererar om."
+description: "Se hur protokollspecifikationer omvandlas till TypeScript-typer, typningstester och API-dokumentation, och vilka källfiler som ska redigeras innan generering."
 ---
 Hur protokollspecifikationer blir TypeScript-typer, typningstester och API-dokumentation.
 Agenter: redigera inte genererade filer för hand – ändra källan i detta diagram
@@ -24,12 +24,12 @@ graph TD
     BIDI --> WD
 ```
 
-## Vad du ska redigera
+## Vad som ska redigeras
 
 | Du vill ändra | Redigera detta | Kör sedan |
 |--------------------|-----------|----------|
-| Formen på ett WebDriver-/Appium-/leverantörskommando | `packages/wdio-protocols/src/protocols/*.ts` | `pnpm run compile:all` och `pnpm run test:typings:webdriver` |
-| Ett användarvänt `browser.*`-/`$().*`-kommando | `packages/webdriverio/src/commands/**` samt dess enhetstest och typningsexempel | `pnpm run test:package webdriverio` och `pnpm run test:typings:webdriverio` |
+| Strukturen för ett WebDriver- / Appium- / leverantörskommando | `packages/wdio-protocols/src/protocols/*.ts` | `pnpm run compile:all` och `pnpm run test:typings:webdriver` |
+| Ett användarvänt `browser.*`- / `$().*`-kommando | `packages/webdriverio/src/commands/**` samt dess enhetstest och typningsexempel | `pnpm run test:package webdriverio` och `pnpm run test:typings:webdriverio` |
 | BiDi-typer | `infra/bidiCodegen/` | `pnpm run generate:bidi` |
 | Text i kommandots API-dokumentation | JSDoc på webdriverio-kommandot | `pnpm run docs:generate` |
 | Text i protokollets API-dokumentation | protokollspecifikationens `description` / `ref` | `pnpm run docs:generate` |

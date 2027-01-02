@@ -4,7 +4,7 @@ title: Anpassade kommandon
 description: "Lägg till egna webbläsar- och elementkommandon med addCommand, skriv över befintliga kommandon och utöka TypeScript-typdefinitionerna."
 ---
 
-Om du vill utöka `browser`-instansen med dina egna kommandon kan du använda webbläsarmetoden `addCommand`. Du kan skriva ditt kommando asynkront, precis som i dina specs.
+Om du vill utöka `browser`-instansen med dina egna kommandon finns webbläsarmetoden `addCommand` till för dig. Du kan skriva ditt kommando asynkront, precis som i dina specs.
 
 ## Parametrar
 
@@ -32,7 +32,7 @@ Objekt med konfigurationsalternativ som ändrar det anpassade kommandots beteend
 
 <Option type="Boolean" default="false" name="attachToElement">
 
-Flagga som avgör om kommandot ska kopplas till webbläsar- eller elementscopet. Om den sätts till `true` blir kommandot ett elementkommando.
+Flagga som avgör om kommandot ska kopplas till webbläsar- eller elementscopet. Om den är satt till `true` blir kommandot ett elementkommando.
 
 </Option>
 
@@ -46,17 +46,17 @@ Flagga för att koppla kommandot till varje webbläsarkontext: de flikar, fönst
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
-Flagga som avgör om man implicit ska vänta på att elementet finns innan det anpassade kommandot anropas.
+Flagga som avgör om det implicit ska väntas på att elementet existerar innan det anpassade kommandot anropas.
 
 </Option>
 
 ## Exempel
 
-Det här exemplet visar hur du lägger till ett nytt kommando som returnerar aktuell URL och titel som ett resultat. Scopet (`this`) är ett [`WebdriverIO.Browser`](/docs/api/browser)-objekt.
+Det här exemplet visar hur man lägger till ett nytt kommando som returnerar aktuell URL och titel som ett resultat. Scopet (`this`) är ett [`WebdriverIO.Browser`](/docs/api/browser)-objekt.
 
 ```js
 browser.addCommand('getUrlAndTitle', async function (customVar) {
-    // `this` refererar till `browser`-scopet
+    // `this` syftar på `browser`-scopet
     return {
         url: await this.getUrl(),
         title: await this.getTitle(),
@@ -65,29 +65,29 @@ browser.addCommand('getUrlAndTitle', async function (customVar) {
 })
 ```
 
-Dessutom kan du utöka elementinstansen med dina egna kommandon genom att sätta `attachToElement` till `true`. Scopet (`this`) är i det här fallet ett [`WebdriverIO.Element`](/docs/api/element)-objekt.
+Dessutom kan du utöka elementinstansen med dina egna kommandon genom att sätta `attachToElement` till `true`. Scopet (`this`) är i detta fall ett [`WebdriverIO.Element`](/docs/api/element)-objekt.
 
 ```js
 browser.addCommand("waitAndClick", async function () {
-    // `this` är returvärdet från $(selector)
+    // `this` är returvärdet av $(selector)
     await this.waitForDisplayed()
     await this.click()
 }, { attachToElement: true })
 ```
 
-Som standard väntar anpassade elementkommandon på att elementet finns innan det anpassade kommandot anropas. Även om detta oftast är önskvärt kan det, om så inte är fallet, inaktiveras med `disableImplicitWait`:
+Som standard väntar anpassade elementkommandon på att elementet existerar innan det anpassade kommandot anropas. Även om detta oftast är önskvärt kan det, om så inte är fallet, inaktiveras med `disableImplicitWait`:
 
 ```js
 browser.addCommand("waitAndClick", async function () {
-    // `this` är returvärdet från $(selector)
+    // `this` är returvärdet av $(selector)
     await this.waitForExists()
     await this.click()
 }, { attachToElement: true, disableElementImplicitWait: true })
 ```
 
-Anpassade kommandon ger dig möjlighet att samla en specifik sekvens av kommandon som du använder ofta i ett enda anrop. Du kan definiera anpassade kommandon var som helst i din testsvit; se bara till att kommandot definieras *innan* det används första gången. (`before`-hooken i din `wdio.conf.js` är ett bra ställe att skapa dem på.)
+Anpassade kommandon ger dig möjlighet att samla en specifik sekvens av kommandon som du använder ofta i ett enda anrop. Du kan definiera anpassade kommandon när som helst i din testsvit; se bara till att kommandot är definierat *innan* det används första gången. (`before`-hooken i din `wdio.conf.js` är ett bra ställe att skapa dem på.)
 
-När de har definierats kan du använda dem så här:
+När de väl är definierade kan du använda dem så här:
 
 ```js
 it('should use my custom command', async () => {
@@ -129,11 +129,11 @@ await browser.user$('foo').user$('bar').click()
 
 Var försiktig så att du inte överbelastar `browser`-scopet med för många anpassade kommandon.
 
-Vi rekommenderar att du definierar anpassad logik i [page objects](pageobjects), så att de är knutna till en specifik sida.
+Vi rekommenderar att du definierar anpassad logik i [page objects](pageobjects), så att den är knuten till en specifik sida.
 
 ### Webbläsarkontexter {#browsing-contexts}
 
-I en WebDriver BiDi-session är en flik, ett fönster och en ram vardera en `WebdriverIO.BrowsingContext`. Sätt `attachToBrowsingContext` till `true` för att lägga till ett kommando till alla dessa. Scopet (`this`) är den kontext som kommandot anropades på, och `this.browser` är den webbläsare som den tillhör:
+I en WebDriver BiDi-session är en flik, ett fönster och en ram var och en en `WebdriverIO.BrowsingContext`. Sätt `attachToBrowsingContext` till `true` för att lägga till ett kommando till alla dessa. Scopet (`this`) är den kontext som kommandot anropades på, och `this.browser` är den webbläsare den tillhör:
 
 ```js
 browser.addCommand('heading', async function () {
@@ -148,22 +148,22 @@ const frame = await page.frame('iframe')
 console.log(await frame.heading())
 ```
 
-Kommandot är tillgängligt på kontexter som redan finns och på varje kontext som skapas senare, inklusive ramar från en annan origin. Ett kommando som bara är meningsfullt för en flik eller ett fönster kan kontrollera `this.isFrame`.
+Kommandot är tillgängligt på kontexter som redan finns och på varje kontext som skapas senare, inklusive ramar från ett annat ursprung. Ett kommando som bara är meningsfullt för en flik eller ett fönster kan kontrollera `this.isFrame`.
 
-`addCommand` och `overwriteCommand` på en webbläsarkontext i sig kastar ett fel. Registrera kommandot på webbläsaren.
+`addCommand` och `overwriteCommand` på själva webbläsarkontexten kastar ett fel. Registrera kommandot på webbläsaren.
 
 ### Multi-remote
 
-`addCommand` fungerar på liknande sätt för multi-remote, förutom att det nya kommandot sprids ned till barninstanserna. Du måste vara uppmärksam när du använder `this`-objektet eftersom multi-remote-`browser` och dess barninstanser har olika `this`.
+`addCommand` fungerar på liknande sätt för multi-remote, förutom att det nya kommandot sprids ned till barninstanserna. Du måste vara uppmärksam när du använder `this`-objektet, eftersom multi-remote-`browser` och dess barninstanser har olika `this`.
 
-Det här exemplet visar hur du lägger till ett nytt kommando för multi-remote.
+Det här exemplet visar hur man lägger till ett nytt kommando för multi-remote.
 
 ```js
 import { multiRemoteBrowser } from '@wdio/globals'
 
 multiRemoteBrowser.addCommand('getUrlAndTitle', async function (this: WebdriverIO.MultiRemoteBrowser, customVar: any) {
-    // `this` refererar till:
-    //      - MultiRemoteBrowser-scopet för webbläsaren
+    // `this` syftar på:
+    //      - MultiRemoteBrowser-scopet för browser
     //      - Browser-scopet för instanser
     return {
         url: await this.getUrl(),
@@ -196,12 +196,12 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 
 ## Utöka typdefinitioner
 
-Med TypeScript är det enkelt att utöka WebdriverIO-gränssnitt. Lägg till typer för dina anpassade kommandon så här:
+Med TypeScript är det enkelt att utöka WebdriverIO:s gränssnitt. Lägg till typer för dina anpassade kommandon så här:
 
 1. Skapa en typdefinitionsfil (t.ex. `./src/types/wdio.d.ts`)
-2. a. Om du använder en typdefinitionsfil i modulstil (med import/export och `declare global WebdriverIO` i typdefinitionsfilen), se till att inkludera filsökvägen i `include`-egenskapen i `tsconfig.json`.
+2. a. Om du använder en typdefinitionsfil i modulstil (med import/export och `declare global WebdriverIO` i typdefinitionsfilen), se till att inkludera filsökvägen i egenskapen `include` i `tsconfig.json`.
 
-   b. Om du använder typdefinitionsfiler i ambient-stil (ingen import/export i typdefinitionsfilerna och `declare namespace WebdriverIO` för anpassade kommandon), se till att `tsconfig.json` *inte* innehåller någon `include`-sektion, eftersom det gör att alla typdefinitionsfiler som inte listas i `include`-sektionen inte känns igen av TypeScript.
+   b. Om du använder typdefinitionsfiler i ambient-stil (ingen import/export i typdefinitionsfilerna och `declare namespace WebdriverIO` för anpassade kommandon), se till att `tsconfig.json` *inte* innehåller någon `include`-sektion, eftersom detta gör att alla typdefinitionsfiler som inte listas i `include`-sektionen inte känns igen av TypeScript.
 
 <Tabs
   defaultValue="modules"
@@ -297,7 +297,7 @@ declare namespace WebdriverIO {
 
 Om du använder externa bibliotek (t.ex. för att göra databasanrop) som stöder promises är ett bra sätt att integrera dem att omsluta vissa API-metoder med ett anpassat kommando.
 
-När du returnerar ett promise ser WebdriverIO till att det inte fortsätter med nästa kommando förrän promiset har resolvats. Om promiset blir rejectat kastar kommandot ett fel.
+När du returnerar ett promise säkerställer WebdriverIO att det inte fortsätter med nästa kommando förrän promise-objektet har uppfyllts. Om promise-objektet avvisas kommer kommandot att kasta ett fel.
 
 ```js
 browser.addCommand('makeRequest', async (url) => {
@@ -306,7 +306,7 @@ browser.addCommand('makeRequest', async (url) => {
 })
 ```
 
-Använd det sedan bara i dina WDIO-testspecs:
+Använd det sedan helt enkelt i dina WDIO-testspecs:
 
 ```js
 it('execute external library in a sync way', async () => {
@@ -316,7 +316,7 @@ it('execute external library in a sync way', async () => {
 })
 ```
 
-**Obs:** Resultatet av ditt anpassade kommando är resultatet av det promise som du returnerar.
+**Obs:** Resultatet av ditt anpassade kommando är resultatet av det promise du returnerar.
 
 ## Skriva över kommandon
 
@@ -324,7 +324,7 @@ Du kan också skriva över inbyggda kommandon med `overwriteCommand`.
 
 Det rekommenderas inte att göra detta, eftersom det kan leda till oförutsägbart beteende i ramverket!
 
-Det övergripande tillvägagångssättet liknar `addCommand`, den enda skillnaden är att det första argumentet i kommandofunktionen är den ursprungliga funktionen som du ska skriva över. Se några exempel nedan.
+Tillvägagångssättet är i stort sett detsamma som för `addCommand`; den enda skillnaden är att det första argumentet i kommandofunktionen är den ursprungliga funktionen som du ska skriva över. Se några exempel nedan.
 
 ### Skriva över webbläsarkommandon
 
@@ -349,11 +349,11 @@ console.log(`was sleeping for ${await browser.pause(1000)}`)
 
 ### Skriva över elementkommandon
 
-Att skriva över kommandon på elementnivå är nästan likadant. Sätt `attachToElement` till `true`:
+Att skriva över kommandon på elementnivå fungerar nästan likadant. Sätt `attachToElement` till `true`:
 
 ```js
 /**
- * Försök att scrolla till elementet om det inte är klickbart.
+ * Försök scrolla till elementet om det inte är klickbart.
  * Skicka { force: true } för att klicka med JS även om elementet inte är synligt eller klickbart.
  * Visa att den ursprungliga funktionens argumenttyp kan behållas med `options?: ClickOptions`
  *
@@ -367,7 +367,7 @@ browser.overwriteCommand(
         const { force, ...restOptions } = options || {}
         if (!force) {
             try {
-                // försök att klicka
+                // försök klicka
                 await originalClickFunction(options)
                 return
             } catch (err) {
@@ -382,7 +382,7 @@ browser.overwriteCommand(
             }
         }
 
-        // klicka med js
+        // klickar med js
         console.warn('WARN: Using force click for', this.selector)
         await browser.execute((el) => {
             el.click()
@@ -401,7 +401,7 @@ await elem.click({ force: true })
 
 ### Skriva över kommandon för webbläsarkontexter
 
-Sätt `attachToBrowsingContext` till `true` för att skriva över ett inbyggt eller anpassat kommando för varje flik, fönster och ram. Det ursprungliga kommandot är bundet till den kontext som det anropades på:
+Sätt `attachToBrowsingContext` till `true` för att skriva över ett inbyggt eller anpassat kommando för varje flik, fönster och ram. Det ursprungliga kommandot är bundet till den kontext det anropades på:
 
 ```js
 browser.overwriteCommand('getTitle', async function (this, originalGetTitle) {
@@ -438,10 +438,10 @@ browser.addCommand('myNewCommand', command('POST', '/session/:sessionId/foobar/:
 }))
 ```
 
-Om du anropar detta kommando med ogiltiga parametrar får du samma felhantering som för fördefinierade protokollkommandon, t.ex.:
+Att anropa detta kommando med ogiltiga parametrar resulterar i samma felhantering som för fördefinierade protokollkommandon, t.ex.:
 
 ```js
-// anropa kommandot utan obligatorisk url-parameter och payload
+// anropa kommandot utan den obligatoriska url-parametern och payload
 await browser.myNewCommand()
 
 /**
@@ -459,7 +459,7 @@ await browser.myNewCommand()
  */
 ```
 
-Om du anropar kommandot korrekt, t.ex. `browser.myNewCommand('foo', 'bar')`, görs korrekt en WebDriver-förfrågan till t.ex. `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` med en payload som `{ foo: 'bar' }`.
+Att anropa kommandot korrekt, t.ex. `browser.myNewCommand('foo', 'bar')`, gör korrekt en WebDriver-förfrågan till t.ex. `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` med en payload som `{ foo: 'bar' }`.
 
 :::note
 URL-parametern `:sessionId` ersätts automatiskt med sessions-id:t för WebDriver-sessionen. Andra URL-parametrar kan användas men måste definieras i `variables`.

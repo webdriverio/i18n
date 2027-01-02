@@ -4,7 +4,7 @@ title: ocrGetText
 description: "Διαβάστε το κείμενο που εμφανίζεται στην οθόνη ή σε μια συγκεκριμένη περιοχή με το ocrGetText από την υπηρεσία OCR."
 ---
 
-Λήψη του κειμένου σε μια εικόνα.
+Λήψη του κειμένου μιας εικόνας.
 
 ### Χρήση
 
@@ -36,7 +36,7 @@ result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G a
 
 <Option type="number" default="0.25" required="no">
 
-Όσο υψηλότερη είναι η αντίθεση, τόσο πιο σκούρα γίνεται η εικόνα και αντίστροφα. Αυτό μπορεί να βοηθήσει στον εντοπισμό κειμένου σε μια εικόνα. Δέχεται τιμές μεταξύ `-1` και `1`.
+Όσο υψηλότερη είναι η αντίθεση, τόσο πιο σκούρα είναι η εικόνα και αντίστροφα. Αυτό μπορεί να βοηθήσει στην εύρεση κειμένου σε μια εικόνα. Δέχεται τιμές μεταξύ `-1` και `1`.
 
 </Option>
 #### Παράδειγμα
@@ -75,7 +75,7 @@ await browser.ocrGetText({
 
 <Option type="string" default="eng" required="No">
 
-Η γλώσσα που θα αναγνωρίσει το Tesseract. Περισσότερες πληροφορίες μπορείτε να βρείτε [εδώ](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) και τις υποστηριζόμενες γλώσσες μπορείτε να τις βρείτε [εδώ](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
+Η γλώσσα που θα αναγνωρίσει το Tesseract. Περισσότερες πληροφορίες μπορείτε να βρείτε [εδώ](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) και οι υποστηριζόμενες γλώσσες βρίσκονται [εδώ](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
 #### Παράδειγμα
@@ -83,7 +83,7 @@ await browser.ocrGetText({
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
 await browser.ocrGetText({
-    // Χρήση των Ολλανδικών ως γλώσσα
+    // Χρήση της ολλανδικής ως γλώσσας
     language: SUPPORTED_OCR_LANGUAGES.DUTCH,
 });
 ```

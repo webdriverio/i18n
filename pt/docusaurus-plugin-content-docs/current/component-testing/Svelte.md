@@ -8,7 +8,7 @@ description: "Configure o browser runner do WebdriverIO para um projeto Svelte c
 
 ## Configuração
 
-Para configurar o WebdriverIO dentro do seu projeto Svelte, siga as [instruções](/docs/component-testing#set-up) em nossa documentação de testes de componentes. Certifique-se de selecionar `svelte` como preset nas opções do seu runner, por exemplo:
+Para configurar o WebdriverIO em seu projeto Svelte, siga as [instruções](/docs/component-testing#set-up) em nossa documentação de testes de componentes. Certifique-se de selecionar `svelte` como preset nas opções do seu runner, por exemplo:
 
 ```js
 // wdio.conf.js
@@ -23,7 +23,7 @@ export const config = {
 
 :::info
 
-Se você já estiver usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, também pode simplesmente reutilizar sua configuração do `vite.config.ts` dentro da sua configuração do WebdriverIO. Para mais informações, consulte `viteConfig` nas [opções do runner](/docs/runner#runner-options).
+Se você já estiver usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, também pode simplesmente reutilizar sua configuração do `vite.config.ts` na sua configuração do WebdriverIO. Para mais informações, consulte `viteConfig` nas [opções do runner](/docs/runner#runner-options).
 
 :::
 
@@ -41,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## Escrevendo Testes
 
-Supondo que você tenha o seguinte componente Svelte:
+Considerando que você tenha o seguinte componente Svelte:
 
 ```html title="./components/Component.svelte"
 <script>

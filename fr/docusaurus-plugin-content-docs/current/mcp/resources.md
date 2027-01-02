@@ -1,17 +1,17 @@
 ---
 id: resources
 title: Ressources
-description: "Lisez l'état de la session en direct, l'historique des sessions et les détails de configuration des fournisseurs cloud via les ressources wdio:// en lecture seule du serveur MCP de WebdriverIO."
+description: "Consultez l'état des sessions en direct, l'historique des sessions et les détails de configuration des fournisseurs cloud via les ressources wdio:// en lecture seule du serveur MCP de WebdriverIO."
 ---
 
-Les ressources MCP fournissent un accès en lecture seule à l'état de la session en direct. Contrairement aux outils, les ressources sont récupérées par le modèle d'IA à sa convenance ; elles n'exécutent aucune action. Toutes les ressources utilisent le schéma d'URI `wdio://`.
+Les ressources MCP offrent un accès en lecture seule à l'état des sessions en direct. Contrairement aux outils, les ressources sont récupérées par le modèle d'IA à sa guise ; elles n'exécutent aucune action. Toutes les ressources utilisent le schéma d'URI `wdio://`.
 
 ## Quand utiliser les ressources plutôt que les outils
 
-- **Ressources** — état ambiant qui évolue au fil de vos interactions : éléments actuels, capture d'écran, cookies, arbre d'accessibilité. Lisez-les avant d'agir pour comprendre ce qui est affiché à l'écran.
+- **Ressources** — état ambiant qui évolue au fil de vos interactions : éléments actuels, capture d'écran, cookies, arbre d'accessibilité. Consultez-les avant d'agir pour comprendre ce qui est affiché à l'écran.
 - **Outils** — actions qui modifient l'état : cliquer, naviguer, définir une valeur.
 
-Privilégiez `wdio://session/current/elements` plutôt que `get_screenshot` pour la découverte d'éléments ; cette ressource renvoie des sélecteurs prêts à l'emploi et consomme beaucoup moins de tokens.
+Privilégiez `wdio://session/current/elements` plutôt que `get_screenshot` pour découvrir les éléments ; cette ressource renvoie des sélecteurs prêts à l'emploi et consomme beaucoup moins de tokens.
 
 ## Historique des sessions
 
@@ -50,7 +50,7 @@ Code JavaScript WebdriverIO généré pour la session actuellement active. Gén�
 
 ### `wdio://session/{sessionId}/steps`
 
-Journal des étapes pour une session spécifique, par ID. Modèle d'URI — remplacez `{sessionId}` par l'ID obtenu depuis `wdio://sessions`.
+Journal des étapes d'une session spécifique, par ID. Modèle d'URI — remplacez `{sessionId}` par l'ID obtenu depuis `wdio://sessions`.
 
 ---
 
@@ -64,9 +64,9 @@ Code JavaScript WebdriverIO généré pour une session spécifique, par ID. Mod�
 
 Éléments interactifs de la page actuelle. Renvoie des sélecteurs prêts à l'emploi, le texte des éléments et des informations de visibilité.
 
-**C'est la ressource principale pour comprendre ce qui est affiché à l'écran.** Lisez-la avant de cliquer ou de saisir du texte. Beaucoup plus rapide et moins coûteuse qu'une capture d'écran.
+**Il s'agit de la ressource principale pour comprendre ce qui est affiché à l'écran.** Consultez-la avant de cliquer ou de saisir du texte. Bien plus rapide et moins coûteuse qu'une capture d'écran.
 
-Pour un filtrage avancé (viewport uniquement, conteneurs, boîtes englobantes, pagination), utilisez plutôt l'outil `get_elements`.
+Pour un filtrage avancé (uniquement le viewport, conteneurs, boîtes englobantes, pagination), utilisez plutôt l'outil `get_elements`.
 
 ---
 
@@ -90,13 +90,13 @@ Arbre d'accessibilité de la page actuelle. Renvoie par défaut tous les nœuds 
 }
 ```
 
-Pour des résultats filtrés (par rôle, paginés), utilisez l'outil `get_accessibility_tree`.
+Pour des résultats filtrés (par rôle, paginés), utilisez l'outil `get_accessibility_tree`. Il n'est proposé que pour les sessions Electron ; dans les navigateurs, utilisez `snapshot`.
 
 ---
 
 ### `wdio://session/current/screenshot`
 
-Capture d'écran de la page ou de l'écran actuel sous forme d'image encodée en base64. Redimensionnée automatiquement (2000px max) et compressée (1 Mo max).
+Capture d'écran de la page ou de l'écran actuel sous forme d'image encodée en base64. Automatiquement redimensionnée (2000px max) et compressée (1 Mo max).
 
 À utiliser pour la vérification visuelle ou le débogage de la mise en page. Pour la découverte d'éléments, privilégiez `wdio://session/current/elements`.
 
@@ -177,7 +177,7 @@ Pour obtenir un résultat nommé, utilisez plutôt l'outil `get_app_state`.
 
 ### `wdio://session/current/geolocation`
 
-Géolocalisation actuelle de l'appareil, remplacée via `set_geolocation`.
+Géolocalisation simulée actuelle de l'appareil, définie par `set_geolocation`.
 
 ```json
 {
@@ -191,7 +191,7 @@ Géolocalisation actuelle de l'appareil, remplacée via `set_geolocation`.
 
 ### `wdio://session/current/logs`
 
-Journaux de la session actuelle. Renvoie les messages de la console du navigateur et les exceptions JavaScript (sessions Chromium), la sortie logcat (Android), ou les journaux de plantage/syslog (iOS).
+Journaux de la session actuelle. Renvoie les messages de la console du navigateur et les exceptions JavaScript (sessions Chromium), la sortie logcat (Android) ou les journaux de plantage/syslog (iOS).
 
 ```json
 {
@@ -213,7 +213,7 @@ Capabilities brutes renvoyées par le serveur WebDriver ou Appium pour la sessio
 
 ### `wdio://browserstack/local-binary`
 
-URL de téléchargement spécifique à la plateforme et instructions de configuration du daemon pour le binaire BrowserStack Local. Lisez cette ressource avant d'utiliser `tunnel: true` ou `tunnel: "external"` avec `provider: "browserstack"` ; elle contient les commandes exactes pour votre système d'exploitation et votre architecture.
+URL de téléchargement spécifique à la plateforme et instructions de configuration du daemon pour le binaire BrowserStack Local. Consultez cette ressource avant d'utiliser `tunnel: true` ou `tunnel: "external"` avec `provider: "browserstack"` ; elle contient les commandes exactes pour votre système d'exploitation et votre architecture.
 
 ```json
 {
@@ -233,7 +233,7 @@ URL de téléchargement spécifique à la plateforme et instructions de configur
 
 ### `wdio://saucelabs/local-binary`
 
-URL de téléchargement spécifique à la plateforme et instructions de configuration du daemon pour Sauce Connect Proxy. Lisez cette ressource avant d'utiliser `tunnel: "external"` avec `provider: "saucelabs"` ; avec `tunnel: true`, le SDK gère automatiquement Sauce Connect.
+URL de téléchargement spécifique à la plateforme et instructions de configuration du daemon pour Sauce Connect Proxy. Consultez cette ressource avant d'utiliser `tunnel: "external"` avec `provider: "saucelabs"` ; avec `tunnel: true`, le SDK gère automatiquement Sauce Connect.
 
 ```json
 {
@@ -291,3 +291,17 @@ URL de téléchargement et instructions de configuration du daemon pour TestingB
   }
 }
 ```
+
+## Documentation WebdriverIO
+
+Les ressources de documentation fournissent la documentation officielle de WebdriverIO. Le corpus est récupéré depuis `https://webdriver.io/llms-full.txt` et mis en cache localement ; `WDIO_MCP_CACHE_DIR` permet de déplacer le cache. Utilisez ces ressources lorsqu'un extrait issu de `query_docs` ne suffit pas.
+
+### `wdio://docs/index`
+
+Toutes les pages de la documentation sous forme de lignes séparées par des tabulations : titre, chemin source et slug. Trouvez ici le titre exact avant de lancer une recherche avec `query_docs`, puis consultez la page via `wdio://docs/page/{slug}`. Les pages sans chemin sur le site de documentation sont omises, car il s'agit de sections de pages de packages tiers qui n'ont pas de slug.
+
+---
+
+### `wdio://docs/page/{slug}`
+
+Modèle d'URI : remplacez `{slug}` par un slug issu de `wdio://docs/index`. Renvoie la page au format Markdown, tronquée à 40 000 caractères avec une note. Un slug correspond au chemin de la page sans le `/` initial, chaque `/` restant étant remplacé par `~`. Par exemple, `/docs/appium.md` devient `docs~appium.md`. Un slug inconnu renvoie un message en texte brut.

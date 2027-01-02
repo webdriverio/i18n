@@ -1,19 +1,18 @@
 ---
 id: configuration
 title: 配置
+description: "配置 WebdriverIO MCP 服务器，包括会话、浏览器、移动端、云服务提供商、元素检测和 Appium 选项。"
 ---
 
-本页面记录了WebdriverIO MCP服务器的所有配置选项。
+本页面记录了 WebdriverIO MCP 服务器的所有配置选项。
 
-## MCP服务器配置
+## MCP 服务器配置
 
-MCP服务器通过Claude Desktop或Claude Code配置文件进行配置。
+MCP 服务器通过配置文件或命令进行配置。
 
 ### 基本配置
 
-#### macOS
-
-编辑 `~/Library/Application Support/Claude/claude_desktop_config.json`：
+编辑你的 MCP 配置文件（例如 `./.mcp.json`）并添加以下内容：
 
 ```json
 {
@@ -25,585 +24,575 @@ MCP服务器通过Claude Desktop或Claude Code配置文件进行配置。
     }
 }
 ```
-
-#### Windows
-
-编辑 `%APPDATA%\Claude\claude_desktop_config.json`：
-
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"]
-        }
-    }
-}
-```
-
-#### Claude Code
-
-编辑项目的 `.claude/settings.json`：
-
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"]
-        }
-    }
-}
-```
-
----
 
 ## 环境变量
 
-通过环境变量配置Appium服务器连接和其他设置。
+服务器从启动它的环境中读取这些变量。
 
-### Appium连接
+| 变量                    | 默认值        | 描述                                                                                                                                                                                                                                                                                         |
+| ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WDIO_MCP_TOOLS`        | 未设置        | 设置为 `all` 可在启动时列出所有工具。默认情况下，不适用于当前会话平台的工具以及可选分组中的工具会保持隐藏，直到启动匹配的会话或客户端调用 `enable_tools`。对于会忽略工具列表变更的客户端，请使用 `all`。                                                                                  |
+| `WDIO_MCP_NETWORK_LOGS` | `none`        | `start_session` 的默认 `networkLogs`：`none`、`failures` 或 `all`。调用时传入的 `networkLogs` 参数会覆盖此值。无效值会导致服务器启动失败。                                                                                                                                                   |
+| `WDIO_MCP_CACHE_DIR`    | `~/.wdio-mcp` | 用于存放缓存的 WebdriverIO 文档语料库的目录，供 `query_docs` 和 `wdio://docs/*` 资源使用。                                                                                                                                                                                                   |
+| `APPIUM_URL`            | `127.0.0.1`   | 本地 Appium 服务器的主机名，不含协议前缀。                                                                                                                                                                                                                                                   |
+| `APPIUM_URL_PORT`       | `4723`        | 本地 Appium 服务器的端口。                                                                                                                                                                                                                                                                   |
+| `APPIUM_PATH`           | `/`           | 本地 Appium 服务器的基础路径。                                                                                                                                                                                                                                                               |
+| `APPIUM_PROTOCOL`       | `http`        | 本地 Appium 服务器的协议。                                                                                                                                                                                                                                                                   |
 
-| 变量 | 类型 | 默认值 | 描述 |
-|----------|------|---------|-------------|
-| `APPIUM_URL` | string | `127.0.0.1` | Appium服务器主机名 |
-| `APPIUM_URL_PORT` | number | `4723` | Appium服务器端口 |
-| `APPIUM_PATH` | string | `/` | Appium服务器路径 |
+`start_session` 上的 `appiumConfig` 会针对该会话覆盖 `APPIUM_*` 的值。
 
-### 使用环境变量的示例
+## 会话选项
 
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"],
-            "env": {
-                "APPIUM_URL": "192.168.1.100",
-                "APPIUM_URL_PORT": "4724",
-                "APPIUM_PATH": "/wd/hub"
-            }
-        }
-    }
-}
-```
+所有会话选项都传递给 `start_session` 工具。浏览器和移动端会话使用同一个统一的工具；`platform` 参数决定会话类型。
 
----
-
-## 浏览器会话选项
-
-通过`start_browser`工具启动浏览器会话时可用的选项。
-
-### `headless`
-
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `false`
-
-在无头模式下运行Chrome（无可见浏览器窗口）。适用于CI/CD环境或不需要看到浏览器的情况。
-
-### `windowWidth`
-
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `1920`
--   **范围:** `400` - `3840`
-
-初始浏览器窗口宽度（像素）。
-
-### `windowHeight`
-
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `1080`
--   **范围:** `400` - `2160`
-
-初始浏览器窗口高度（像素）。
-
-### `navigationUrl`
-
--   **类型:** `string`
--   **必填:** 否
-
-浏览器启动后立即导航到的URL。这比单独调用`start_browser`后跟`navigate`更高效。
-
-**示例:** 一次调用启动浏览器并导航：
-```
-Start Chrome and navigate to https://webdriver.io
-```
-
----
-
-## 移动应用会话选项
-
-通过`start_app_session`工具启动移动应用会话时可用的选项。
-
-### 平台选项
+### 通用选项
 
 #### `platform`
 
--   **类型:** `string`
--   **必填:** 是
--   **值:** `iOS` | `Android`
+<Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
-要自动化的移动平台。
+要自动化的平台。关于 `"electron"`，请参阅 [Electron 会话选项](#electron-session-options)。
 
-#### `platformVersion`
+</Option>
+#### `provider`
 
--   **类型:** `string`
--   **必填:** 否
+<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
-设备/模拟器的操作系统版本（例如，iOS的`17.0`，Android的`14`）。
+会话运行的位置。使用云服务提供商名称来使用远程设备；每个提供商都需要各自的环境变量。对于任何 W3C WebDriver 端点，请使用 `external`。详情请参阅[云服务提供商](./cloud-providers)。
 
-#### `automationName`
+</Option>
+## 浏览器会话选项
 
--   **类型:** `string`
--   **必填:** 否
--   **值:** `XCUITest`（iOS），`UiAutomator2` | `Espresso`（Android）
+适用于 `platform: "browser"` 会话的选项。
 
-要使用的自动化驱动程序。iOS默认为`XCUITest`，Android默认为`UiAutomator2`。
+### `browser`
 
-### 设备选项
+<Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Yes (for browser platform)">
 
-#### `deviceName`
+要启动的浏览器。
 
--   **类型:** `string`
--   **必填:** 是
+</Option>
+### `browserVersion`
 
-要使用的设备、模拟器或仿真器的名称。
+<Option type="string" default={`"latest"`} required="No">
 
-**示例:**
--   iOS模拟器: `iPhone 15 Pro`, `iPad Air (5th generation)`
--   Android模拟器: `Pixel 7`, `Nexus 5X`
--   真实设备: 系统中显示的设备名称
+浏览器版本。仅适用于云服务提供商（默认：latest）。
 
-#### `udid`
+</Option>
+### `os` / `osVersion`
 
--   **类型:** `string`
--   **必填:** 否（真实iOS设备需要）
+<Option type="string" required="No">
 
-唯一设备标识符。真实iOS设备需要（40字符标识符），Android真实设备建议提供。
+云服务提供商浏览器会话的操作系统。取值为提供商原生格式，并原样传递；请参阅[操作系统取值](./cloud-providers#operating-system-values)。
 
-**查找UDID:**
--   **iOS:** 连接设备，打开Finder/iTunes，点击设备→序列号（点击显示UDID）
--   **Android:** 在终端运行`adb devices`
+</Option>
+### `headless`
 
-### 应用选项
+<Option type="boolean" default="true" required="No">
 
-#### `appPath`
+以无头模式运行浏览器（无可见窗口）。设置为 `false` 可以看到浏览器。
 
--   **类型:** `string`
--   **必填:** 否*
+</Option>
+### `windowWidth`
 
-要安装和启动的应用程序文件路径。
+<Option type="number" default="1280" required="No">
 
-**支持的格式:**
--   iOS模拟器: `.app`目录
--   iOS真实设备: `.ipa`文件
--   Android: `.apk`文件
+-   **范围：** `400` - `3840`
 
-*必须提供`appPath`，或者设置`noReset: true`以连接到已运行的应用。
+浏览器窗口的初始宽度（像素）。
 
-#### `appWaitActivity`
+</Option>
+### `windowHeight`
 
--   **类型:** `string`
--   **必填:** 否（仅Android）
+<Option type="number" default="800" required="No">
 
-应用启动时等待的活动。如果未指定，则使用应用的主活动/启动器活动。
+-   **范围：** `400` - `2160`
 
-**示例:** `com.example.app.MainActivity`
+浏览器窗口的初始高度（像素）。
 
+</Option>
+### `navigationUrl`
+
+<Option type="string" required="No">
+
+启动浏览器后立即导航到的 URL。比先调用 `start_session` 再单独调用 `navigate` 更高效。
+
+</Option>
+### `attach`
+
+<Option type="boolean" default="false" required="No">
+
+连接到现有的 Chrome 实例，而不是启动新实例。在 `launch_chrome` 之后使用，通过 CDP 进行连接。
+
+</Option>
+### `attachConfig`
+
+<Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="No">
+
+Chrome 远程调试连接配置。仅在 `attach: true` 时生效。
+
+</Option>
+## 移动端会话选项
+
+适用于 `platform: "ios"` 或 `platform: "android"` 会话的选项。
+
+### `deviceName`
+
+<Option type="string" required="Yes (for mobile platforms)">
+
+设备、模拟器或仿真器的名称。
+
+**示例：**
+-   iOS 模拟器：`"iPhone 16"`、`"iPad Air (5th generation)"`
+-   Android 仿真器：`"Pixel 7"`、`"Nexus 5X"`
+-   真机：系统中显示的设备名称
+
+</Option>
+### `platformVersion`
+
+<Option type="string" required="No">
+
+设备/模拟器/仿真器的操作系统版本（例如 iOS 的 `"18.0"`，Android 的 `"14"`）。
+
+</Option>
+### `automationName`
+
+<Option type={`"XCUITest" | "UiAutomator2"`} required="No">
+
+自动化驱动。iOS 默认为 `XCUITest`，Android 默认为 `UiAutomator2`。
+
+</Option>
+### `udid`
+
+<Option type="string" required="No (Required for real iOS devices)">
+
+设备唯一标识符。iOS 真机必需（40 个字符的标识符）。
+
+**查找 UDID：**
+-   **iOS：** 连接设备，打开 Finder，点击设备 → 序列号（点击以显示 UDID）
+-   **Android：** 在终端中运行 `adb devices`
+
+</Option>
+### `appPath`
+
+<Option type="string" required="No">
+
+要安装并启动的应用程序文件路径。
+
+**支持的格式：**
+-   iOS 模拟器：`.app` 目录
+-   iOS 真机：`.ipa` 文件
+-   Android：`.apk` 文件
+
+必须提供 `appPath`，或设置 `noReset: true` 以连接到已在运行的应用。
+
+</Option>
+### `app`
+
+<Option type="string" required="No">
+
+云服务提供商的应用 URL（BrowserStack 为 `bs://...`，Sauce Labs 为 `storage:filename=`，TestMu 为 `lt://...`，TestingBot 为 app_url，Digital.ai 为 `cloud:<name>`）或 `customId`。在云端移动会话中用于替代 `appPath`。
+
+</Option>
+### `appWaitActivity`
+
+<Option type="string" required="No (Android only)">
+
+应用启动时要等待的 Activity。如果未指定，则使用应用的主/启动 Activity。
+
+**示例：** `"com.example.app.MainActivity"`
+
+</Option>
 ### 会话状态选项
 
 #### `noReset`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `false`
+<Option type="boolean" required="No">
 
-在会话之间保留应用状态。当为`true`时：
--   应用数据被保留（登录状态、偏好设置等）
+在会话之间保留应用状态。当为 `true` 时：
+-   保留应用数据（登录状态、偏好设置等）
 -   会话将**分离**而不是关闭（保持应用运行）
--   适用于测试跨多个会话的用户旅程
--   可以不提供`appPath`而连接到已运行的应用
+-   可以在不提供 `appPath` 的情况下使用，以连接到已在运行的应用
 
+</Option>
 #### `fullReset`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `true`
+<Option type="boolean" required="No">
 
-在会话前完全重置应用。当为`true`时：
--   iOS: 卸载并重新安装应用
--   Android: 清除应用数据和缓存
--   适用于从干净状态开始
+在会话开始前完全重置应用：
+-   iOS：卸载并重新安装应用
+-   Android：清除应用数据和缓存
 
-设置`fullReset: false`和`noReset: true`以完全保留应用状态。
+设置 `fullReset: false` 并配合 `noReset: true` 可完全保留应用状态。
 
+</Option>
 ### 会话超时
 
 #### `newCommandTimeout`
 
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `60`
+<Option type="number" default="300" required="No">
 
-Appium等待新命令的时间（秒），超过此时间将假定客户端已退出并结束会话。增加此值可延长调试会话时间。
+Appium 在结束会话前等待新命令的时长（秒）。对于较长的调试会话，可以增大此值。
 
-**示例:**
--   `60` - 默认值，适合大多数自动化
--   `300` - 5分钟，用于调试或较慢的操作
--   `600` - 10分钟，用于非常长时间运行的测试
-
-### 自动处理选项
+</Option>
+### 自动处理
 
 #### `autoGrantPermissions`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `true`
+<Option type="boolean" default="true" required="No">
 
-在安装/启动时自动授予应用权限。当为`true`时：
--   相机、麦克风、位置等权限自动授予
--   不需要手动处理权限对话框
--   通过避免权限弹窗简化自动化
+在安装/启动时自动授予应用权限（相机、麦克风、位置等）。
 
-:::note 仅适用于Android
-此选项主要影响Android。由于系统限制，iOS权限必须以不同方式处理。
+:::note 仅限 Android
+此选项主要影响 Android。由于系统限制，iOS 权限需要以其他方式处理。
 :::
 
+</Option>
 #### `autoAcceptAlerts`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `true`
+<Option type="boolean" default="true" required="No">
 
-自动接受自动化过程中出现的系统提醒（对话框）。
+在自动化过程中自动接受系统提示（对话框）（如"允许通知？"等）。
 
-**自动接受的提醒示例:**
--   "允许通知？"
--   "应用想要访问您的位置"
--   "允许应用访问照片？"
-
+</Option>
 #### `autoDismissAlerts`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `false`
+<Option type="boolean" default="false" required="No">
 
-关闭（取消）系统提醒，而不是接受它们。设为`true`时优先于`autoAcceptAlerts`。
+拒绝系统提示而不是接受。当为 `true` 时，优先于 `autoAcceptAlerts`。
 
-### Appium服务器覆盖
+</Option>
+### Appium 服务器连接
 
-您可以针对每个会话覆盖Appium服务器连接：
+使用 `appiumConfig` 按会话覆盖 Appium 服务器连接：
 
-#### `appiumHost`
+```js
+start_session({
+  platform: "ios",
+  deviceName: "iPhone 16",
+  appPath: "/path/to/app.app",
+  appiumConfig: { host: "192.168.1.100", port: 4724, path: "/wd/hub" }
+})
+```
 
--   **类型:** `string`
--   **必填:** 否
+#### `appiumConfig`
 
-Appium服务器主机名。覆盖`APPIUM_URL`环境变量。
+<Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
-#### `appiumPort`
+Appium 服务器连接。默认使用 `APPIUM_*` 环境变量，未设置时为 `{ host: "127.0.0.1", port: 4723, path: "/" }`。
 
--   **类型:** `number`
--   **必填:** 否
+</Option>
+## Electron 会话选项
 
-Appium服务器端口。覆盖`APPIUM_URL_PORT`环境变量。
+适用于 `platform: "electron"` 会话的选项。Electron 仅在本地运行（`provider: "local"`），其生命周期由服务器管理：Electron 会话无法被连接（attach），`close_session` 也无法分离它们。
 
-#### `appiumPath`
+通过 `electronRootDir`，或通过包含 `wdio:electronServiceOptions`（带有 `appBinaryPath` 或 `appEntryPoint`）的 `capabilities` 来指定会话的目标应用。
 
--   **类型:** `string`
--   **必填:** 否
+### `electronRootDir`
 
-Appium服务器路径。覆盖`APPIUM_PATH`环境变量。
+<Option type="string" required="Conditional">
 
----
+用于查找 Electron Builder 或 Forge 配置的项目根目录。除非 `capabilities` 中设置了带有 `appBinaryPath` 或 `appEntryPoint` 的 `wdio:electronServiceOptions`，否则为必需。
 
+</Option>
+### `electronDeeplinkScheme`
+
+<Option type="string" required="No">
+
+`trigger_electron_deeplink` 使用的 URI scheme，不含冒号（例如 `myapp`）。以小写形式存储。
+
+</Option>
+## 云服务提供商选项
+
+### 凭据
+
+每个云服务提供商都需要各自的环境变量：
+
+| 提供商       | 用户名变量                   | 访问密钥变量              |
+| ------------ | ---------------------------- | ------------------------- |
+| BrowserStack | `BROWSERSTACK_USERNAME`      | `BROWSERSTACK_ACCESS_KEY` |
+| Sauce Labs   | `SAUCE_USERNAME`             | `SAUCE_ACCESS_KEY`        |
+| TestMu       | `TESTMU_USERNAME`            | `TESTMU_ACCESS_KEY`       |
+| TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       |
+| Digital.ai   | `DIGITALAI_CLOUD_URL`（主机） | `DIGITALAI_ACCESS_KEY`    |
+
+请在启动 MCP 服务器之前设置这些变量。
+
+### `region`
+
+<Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="No">
+
+Sauce Labs 数据中心区域。其他提供商会忽略此选项。
+
+</Option>
+### `tunnel`
+
+<Option type={`boolean | "external"`} default="false" required="No">
+
+为云服务提供商会话启用本地隧道路由（用于访问 localhost、预发布环境、内部服务）。只有 BrowserStack、Sauce Labs、TestMu 和 TestingBot 会启动隧道；Digital.ai 不支持隧道，因此该标志对其无效。
+
+-   `true` — 在会话开始前自动启动隧道，并在关闭时停止
+-   `"external"` — 隧道已在外部运行；仅设置提供商对应的标志
+
+在使用 `true` 之前，请阅读提供商的 local-binary 资源（`wdio://browserstack/local-binary`、`wdio://saucelabs/local-binary`、`wdio://testmu/local-binary` 或 `wdio://testingbot/local-binary`），以获取针对你的操作系统和架构的设置说明。
+
+</Option>
+### `tunnelName`
+
+<Option type="string" required="No">
+
+隧道标识名称。当 `tunnel: "external"` 时必需，用于匹配正在运行的隧道。当 `tunnel: true` 时，如果未提供，将自动生成唯一名称。
+
+</Option>
+### `reporting`
+
+<Option type={`{ project?: string; build?: string; session?: string }`} required="No">
+
+在提供商仪表板中可见的云服务提供商会话标签。在 BrowserStack、Sauce Labs、TestMu 和 TestingBot 上的行为完全一致。Digital.ai 使用 session 标签（未设置时使用 project 标签）作为测试名称；不会发送 `build`。
+
+</Option>
+### `trace`
+
+<Option type="boolean" default="false" required="No">
+
+启用追踪录制。当会话关闭，或被之后的 `start_session` 替换时，服务器会在工作目录下的 `.trace/` 中写入一个与 Playwright 兼容的 zip 文件，命名为 `<timestamp>-<id8>.zip`。`<timestamp>` 为 ISO 时间，其中 `:` 和 `.` 被替换为 `-`，`<id8>` 为会话 ID 的前八个字符。请参阅[查看追踪](#viewing-traces)。
+
+</Option>
 ## 元素检测选项
 
-`get_visible_elements`工具的选项。
-
-### `elementType`
-
--   **类型:** `string`
--   **必填:** 否
--   **默认值:** `interactable`
--   **值:** `interactable` | `visual` | `all`
-
-要返回的元素类型：
--   `interactable`: 按钮、链接、输入框和其他可点击元素
--   `visual`: 图像、SVG和视觉元素
--   `all`: 可交互和视觉元素
+适用于 `get_elements` 工具的选项。
 
 ### `inViewportOnly`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `true`
+<Option type="boolean" default="false" required="No">
 
-只返回当前视口内可见的元素。设为`false`时，返回视图层次结构中的所有元素（适用于查找屏幕外元素）。
+仅返回当前视口中可见的元素。设置为 `true` 可减少长页面上的结果数量。
 
+</Option>
 ### `includeContainers`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `false`
+<Option type="boolean" default="false" required="No">
 
-在结果中包含容器/布局元素。设为`true`时：
+在结果中包含容器/布局元素：
 
-**包含的Android容器:**
--   `ViewGroup`, `FrameLayout`, `LinearLayout`
--   `RelativeLayout`, `ConstraintLayout`
--   `ScrollView`, `RecyclerView`
+**Android 容器：** `ViewGroup`、`FrameLayout`、`LinearLayout`、`RelativeLayout`、`ConstraintLayout`、`ScrollView`、`RecyclerView`
 
-**包含的iOS容器:**
--   `View`, `StackView`, `CollectionView`
--   `ScrollView`, `TableView`
+**iOS 容器：** `View`、`StackView`、`CollectionView`、`ScrollView`、`TableView`
 
-适用于调试布局问题或理解视图层次结构。
-
+</Option>
 ### `includeBounds`
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `false`
+<Option type="boolean" default="false" required="No">
 
-在响应中包含元素边界/坐标（x, y, 宽度, 高度）。设为`true`适用于：
--   基于坐标的交互
--   布局调试
--   视觉元素定位
+在响应中包含元素的边界框坐标（x、y、width、height）。
 
-### 分页选项
-
-对于有许多元素的大页面，使用分页减少令牌使用：
+</Option>
+### 分页
 
 #### `limit`
 
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `0`（无限制）
+<Option type="number" default="0 (unlimited)" required="No">
 
-要返回的最大元素数量。
+返回元素的最大数量。
 
+</Option>
 #### `offset`
 
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `0`
+<Option type="number" default="0" required="No">
 
-在返回结果前要跳过的元素数量。
+返回结果前要跳过的元素数量。
 
-**示例:** 获取第21-40个元素：
-```
-Get visible elements with limit 20 and offset 20
+**示例：** 获取第 21–40 个元素：
+```text
+Get elements with limit 20 and offset 20
 ```
 
----
-
+</Option>
 ## 无障碍树选项
 
-`get_accessibility`工具的选项（仅浏览器）。
+适用于 `get_accessibility_tree` 工具的选项，该工具仅在 Electron 会话中列出。浏览器使用 `snapshot`。
 
 ### `limit`
 
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `100`
+<Option type="number" default="0 (unlimited)" required="No">
 
-要返回的最大节点数。使用`0`表示无限制（不建议用于大页面）。
+返回节点的最大数量。
 
+</Option>
 ### `offset`
 
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `0`
+<Option type="number" default="0" required="No">
 
-用于分页的要跳过的节点数。
+分页时要跳过的节点数量。
 
+</Option>
 ### `roles`
 
--   **类型:** `string[]`
--   **必填:** 否
--   **默认值:** 所有角色
+<Option type="string[]" default="All roles" required="No">
 
 筛选特定的无障碍角色。
 
-**常见角色:** `button`, `link`, `textbox`, `checkbox`, `radio`, `heading`, `img`, `listitem`
+**常用角色：** `button`、`link`、`textbox`、`checkbox`、`radio`、`heading`、`img`、`listitem`
 
-**示例:** 只获取按钮和链接：
-```
+**示例：** 仅获取按钮和链接：
+```text
 Get accessibility tree filtered to button and link roles
 ```
 
-### `namedOnly`
+</Option>
+## 截图
 
--   **类型:** `boolean`
--   **必填:** 否
--   **默认值:** `true`
+`get_screenshot` 工具不接受任何参数。截图会被自动处理：
 
-只返回有名称/标签的节点。过滤掉匿名容器并减少结果中的噪音。
+| 优化项       | 值       | 描述                                          |
+| ------------ | -------- | --------------------------------------------- |
+| 最大尺寸     | 2000px   | 大于 2000px 的图像会被缩小                    |
+| 最大文件大小 | 1MB      | 图像会被压缩以保持在 1MB 以下                 |
+| 格式         | PNG/JPEG | 使用最大压缩的 PNG；如需控制大小则使用 JPEG   |
 
----
+## 查看追踪
 
-## 截图选项
+`wdio-show-trace` 是 `@wdio/mcp` 包提供的一个可执行命令。它会在本地端口上提供一个追踪 zip 文件，并在 [player.vibium.dev](https://player.vibium.dev) 的追踪查看器中打开。
 
-`take_screenshot`工具的选项。
+```sh
+# Newest zip in ./.trace
+npx -p @wdio/mcp wdio-show-trace
 
-### `outputPath`
+# A specific zip
+npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
+```
 
--   **类型:** `string`
--   **必填:** 否
-
-保存截图文件的路径。如果未提供，则返回base64编码的图像数据。
-
-### 自动优化
-
-截图会自动处理以优化LLM消耗：
-
-| 优化 | 值 | 描述 |
-|--------------|-------|-------------|
-| 最大维度 | 2000px | 大于2000px的图像会缩小 |
-| 最大文件大小 | 1MB | 图像被压缩以保持在1MB以下 |
-| 格式 | PNG/JPEG | 最大压缩的PNG；如需控制大小则使用JPEG |
-
-此优化确保截图可以高效处理，不超过令牌限制。
-
----
+不指定路径时，它会按修改时间打开 `./.trace` 中最新的 `.zip`。按 Ctrl+C 停止服务器。
 
 ## 会话行为
 
 ### 会话类型
 
-MCP服务器跟踪会话类型以提供适当的工具和行为：
+| 类型       | 描述              | 自动分离                                   |
+| ---------- | ----------------- | ------------------------------------------ |
+| `browser`  | 浏览器会话        | 否                                         |
+| `electron` | Electron 应用会话 | 否                                         |
+| `ios`      | iOS 应用会话      | 是（如果 `noReset: true` 或未提供 `appPath`） |
+| `android`  | Android 应用会话  | 是（如果 `noReset: true` 或未提供 `appPath`） |
 
-| 类型 | 描述 | 自动分离 |
-|------|-------------|-------------|
-| `browser` | Chrome浏览器会话 | 否 |
-| `ios` | iOS应用会话 | 是（如果`noReset: true`或没有`appPath`） |
-| `android` | Android应用会话 | 是（如果`noReset: true`或没有`appPath`） |
+### 命名会话
 
-### 单会话模型
+服务器可以同时运行多个会话。每个会话都有一个会话 ID，也可以拥有一个名称。
 
-MCP服务器使用**单会话模型**运行：
+-   在 `start_session` 或 `attach_session` 中为会话指定 `name`。名称在所有活动会话中必须唯一。
+-   `onExisting: "close"`（默认）会替换当前活动会话。`onExisting: "keep"` 会保留现有会话继续运行。当已存在默认会话时，保留的会话不会成为默认会话，因此需要通过名称来指定它。
+-   向任意工具传递 `session`（名称或会话 ID）即可指定目标会话。未传递时，工具作用于默认会话。
+-   指定目标的调用结果，或在存在多个活动会话时的任何调用结果，都会以 `[session: <name> (<id8>)]` 开头。未命名的会话显示为 `[session: <id8>]`。
+-   不适用于某会话平台的工具会针对该会话返回错误。
+-   名称仅在服务器进程运行期间有效。
 
--   一次只能有一个浏览器或应用会话处于活动状态
--   启动新会话将关闭/分离当前会话
--   会话状态在工具调用之间全局维护
+```js
+start_session({ name: "shop", platform: "browser", browser: "chrome", navigationUrl: "https://example.com" })
+start_session({ name: "admin", onExisting: "keep", platform: "browser", browser: "firefox" })
+snapshot({ session: "admin" })
+```
 
-### 分离 vs 关闭
+### 分离与关闭
 
-| 动作 | `detach: false`（关闭） | `detach: true`（分离） |
-|--------|-------------------------|-------------------------|
-| 浏览器 | 完全关闭Chrome | 保持Chrome运行，断开WebDriver连接 |
-| 移动应用 | 终止应用 | 保持应用在当前状态下运行 |
-| 使用场景 | 下一会话的干净状态 | 保留状态，手动检查 |
+| 操作     | `detach: false`（关闭）   | `detach: true`（分离）                   |
+| -------- | ------------------------- | ---------------------------------------- |
+| 浏览器   | 完全关闭浏览器            | 保持浏览器运行，断开 WebDriver 连接      |
+| 移动应用 | 终止应用                  | 保持应用以当前状态运行                   |
+| 使用场景 | 为下一个会话提供干净环境  | 保留状态，便于手动检查                   |
 
----
-
-## 性能考虑
-
-MCP服务器使用**TOON（面向令牌的对象表示法）**格式优化了与LLM的高效通信，在向Claude发送数据时最小化令牌使用。
+## 性能考量
 
 ### 浏览器自动化
 
--   **无头模式**更快但不渲染视觉元素
--   **较小的窗口尺寸**减少截图捕获时间
--   **元素检测**通过单一脚本执行进行优化
--   **截图优化**保持图像在1MB以下以高效处理
--   **`inViewportOnly: true`**（默认）仅筛选可见元素
+-   **无头模式**速度更快，但不渲染可视元素
+-   **较小的窗口尺寸**可减少截图捕获时间
+-   **元素检测**通过单次脚本执行进行了优化
+-   **截图优化**将图像保持在 1MB 以下，以便高效处理
 
-### 移动自动化
+### 移动端自动化
 
--   **XML页面源解析**仅使用2个HTTP调用（与传统元素查询的600+相比）
--   **Accessibility ID选择器**最快且最可靠
--   **XPath选择器**最慢 - 仅作为最后手段使用
--   **`inViewportOnly: true`**（默认）显著减少元素数量
--   **分页**（`limit`和`offset`）减少带有许多元素的屏幕的令牌使用
--   **`includeBounds: false`**（默认）省略坐标数据，除非需要
+-   **XML 页面源码解析**仅使用 2 次 HTTP 调用（传统元素查询则需要 600 多次）
+-   **Accessibility ID 选择器**最快且最可靠
+-   **XPath 选择器**最慢；仅作为最后手段使用
+-   **分页**（`limit` 和 `offset`）可减少元素较多的屏幕的 token 用量
 
-### 令牌使用提示
+### Token 用量建议
 
-| 设置 | 影响 |
-|---------|--------|
-| `inViewportOnly: true` | 过滤屏幕外元素，减少响应大小 |
-| `includeContainers: false` | 排除布局元素（ViewGroup等） |
-| `includeBounds: false` | 省略x/y/宽度/高度数据 |
-| `limit`与分页 | 批量处理元素而不是一次性处理所有 |
-| `namedOnly: true`（无障碍） | 过滤匿名节点 |
+| 设置                       | 影响                                     |
+| -------------------------- | ---------------------------------------- |
+| `inViewportOnly: true`     | 过滤屏幕外元素，减小响应体积             |
+| `includeContainers: false` | 排除布局元素（ViewGroup 等）             |
+| `includeBounds: false`     | 省略 x/y/width/height 数据               |
+| `limit` 配合分页           | 分批处理元素，而不是一次性全部处理       |
 
----
+## Appium 服务器设置
 
-## Appium服务器设置
-
-在使用移动自动化前，确保正确配置Appium。
+在使用移动端自动化之前，请确保 Appium 已正确配置。
 
 ### 基本设置
 
 ```sh
-# 全局安装Appium
+# Install Appium globally
 npm install -g appium
 
-# 安装驱动程序
+# Install drivers
 appium driver install xcuitest    # iOS
 appium driver install uiautomator2  # Android
 
-# 启动服务器
+# Start the server
 appium
 ```
 
 ### 自定义服务器配置
 
 ```sh
-# 使用自定义主机和端口启动
+# Start with custom host and port
 appium --address 0.0.0.0 --port 4724
 
-# 启用日志记录
+# Start with logging
 appium --log-level debug
 
-# 使用特定基本路径启动
+# Start with specific base path
 appium --base-path /wd/hub
 ```
 
 ### 验证安装
 
 ```sh
-# 检查已安装的驱动程序
+# Check installed drivers
 appium driver list --installed
 
-# 检查Appium版本
+# Check Appium version
 appium --version
 
-# 测试连接
+# Test connection
 curl http://localhost:4723/status
 ```
 
----
+## 配置故障排除
 
-## 故障排除配置
+### MCP 服务器无法启动
 
-### MCP服务器不启动
-
-1. 验证npm/npx已安装：`npm --version`
+1. 确认已安装 npm/npx：`npm --version`
 2. 尝试手动运行：`npx @wdio/mcp`
-3. 检查Claude Desktop日志中的错误
+3. 检查你所用工具（harness）的日志中是否有错误
 
-### Appium连接问题
+### Appium 连接问题
 
-1. 验证Appium正在运行：`curl http://localhost:4723/status`
-2. 检查环境变量是否与Appium服务器设置匹配
-3. 确保防火墙允许Appium端口上的连接
+1. 确认 Appium 正在运行：`curl http://localhost:4723/status`
+2. 检查 `start_session` 中的 `appiumConfig` 是否与 Appium 服务器设置一致
+3. 确保防火墙允许 Appium 端口上的连接
 
 ### 会话无法启动
 
-1. **浏览器：**确保已安装Chrome
-2. **iOS：**验证Xcode和模拟器可用
-3. **Android：**检查`ANDROID_HOME`和模拟器是否运行
-4. 查看Appium服务器日志获取详细错误消息
+1. **浏览器：** 确保已安装目标浏览器
+2. **iOS：** 确认 Xcode 和模拟器可用
+3. **Android：** 检查 `ANDROID_HOME` 以及仿真器是否正在运行
+4. 查看 Appium 服务器日志以获取详细的错误信息
 
 ### 会话超时
 
 如果会话在调试期间超时：
-1. 启动会话时增加`newCommandTimeout`
-2. 使用`noReset: true`在会话之间保留状态
-3. 关闭时使用`detach: true`保持应用运行
+1. 启动会话时增大 `newCommandTimeout`
+2. 使用 `noReset: true` 在会话之间保留状态
+3. 关闭时使用 `detach: true` 以保持应用运行

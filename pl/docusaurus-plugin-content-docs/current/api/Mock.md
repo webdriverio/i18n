@@ -8,19 +8,19 @@ Obiekt mock to obiekt, który reprezentuje mock sieciowy i zawiera informacje o 
 :::info
 
 Pamiętaj, że użycie polecenia `mock` wymaga obsługi protokołu Chrome DevTools.
-Taka obsługa jest dostępna, jeśli uruchamiasz testy lokalnie w przeglądarce opartej na Chromium lub jeśli
+Obsługa ta jest zapewniona, jeśli uruchamiasz testy lokalnie w przeglądarce opartej na Chromium lub jeśli
 używasz Selenium Grid w wersji 4 lub wyższej. Tego polecenia __nie__ można używać podczas uruchamiania
 testów automatycznych w chmurze. Dowiedz się więcej w sekcji [Protokoły automatyzacji](/docs/automationProtocols).
 
 :::
 
-Więcej o mockowaniu żądań i odpowiedzi w WebdriverIO możesz przeczytać w naszym przewodniku [Mocki i szpiedzy](/docs/mocksandspies).
+Więcej o mockowaniu żądań i odpowiedzi w WebdriverIO przeczytasz w naszym przewodniku [Mocki i szpiedzy](/docs/mocksandspies).
 
 ## Multi-remote
 
 W przeglądarce [multi-remote](/docs/multiremote) [`browser.mock()`](/docs/api/browser/mock) zwraca `MultiRemoteMock` zamiast tego obiektu. `instances` zawiera listę nazw przeglądarek, a `getInstance(name)` zwraca `Mock` dla danej przeglądarki. `respond()`, `restore()` oraz pozostałe metody opisane poniżej są wykonywane na każdej instancji. `calls` pozostaje w mocku każdej instancji: `mock.getInstance('myChromeBrowser').calls`.
 
-`getInstance` zgłasza błąd `Multi-remote object has no instance named "<name>"`, gdy `name` nie należy do `instances`.
+`getInstance` rzuca błąd `Multi-remote object has no instance named "<name>"`, gdy `name` nie należy do `instances`.
 
 ## Właściwości
 
@@ -49,7 +49,7 @@ Obiekty mock udostępniają różne polecenia, wymienione w sekcji `mock`, któr
 
 ## Zdarzenia
 
-Obiekt mock jest obiektem EventEmitter i emituje kilka zdarzeń, które możesz wykorzystać w swoich przypadkach użycia.
+Obiekt mock jest instancją EventEmitter i emituje kilka zdarzeń, które możesz wykorzystać w swoich przypadkach użycia.
 
 Oto lista zdarzeń.
 
@@ -95,25 +95,25 @@ interface FailEvent {
 
 ### `match`
 
-To zdarzenie jest emitowane, gdy dodane zostanie nowe dopasowanie, przed `continue` lub `overwrite`. Dopasowanie jest przekazywane do callbacku zdarzenia.
+To zdarzenie jest emitowane, gdy dodane zostaje nowe dopasowanie, przed `continue` lub `overwrite`. Dopasowanie jest przekazywane do callbacku zdarzenia.
 
 Interfejs dopasowania:
 ```ts
 interface MatchEvent {
     url: string // URL żądania (bez fragmentu).
-    urlFragment?: string // Fragment żądanego URL zaczynający się od krzyżyka (hash), jeśli występuje.
+    urlFragment?: string // Fragment żądanego URL zaczynający się od krzyżyka, jeśli występuje.
     method: string // Metoda żądania HTTP.
     headers: Record<string, string> // Nagłówki żądania HTTP.
     postData?: string // Dane żądania HTTP POST.
     hasPostData?: boolean // True, gdy żądanie zawiera dane POST.
-    mixedContentType?: MixedContentType // Typ mieszanej zawartości (mixed content) żądania.
+    mixedContentType?: MixedContentType // Typ mieszanej zawartości żądania.
     initialPriority: ResourcePriority // Priorytet żądania zasobu w momencie wysłania żądania.
     referrerPolicy: ReferrerPolicy // Polityka referrera żądania, zgodnie z definicją w https://www.w3.org/TR/referrer-policy/
     isLinkPreload?: boolean // Czy zasób jest ładowany przez link preload.
     body: string | Buffer | JsonCompatible // Treść odpowiedzi rzeczywistego zasobu.
     responseHeaders: Record<string, string> // Nagłówki odpowiedzi HTTP.
     statusCode: number // Kod statusu odpowiedzi HTTP.
-    mockedResponse?: string | Buffer // Jeśli mock emitujący zdarzenie również zmodyfikował jego odpowiedź.
+    mockedResponse?: string | Buffer // Jeśli mock emitujący zdarzenie zmodyfikował również jego odpowiedź.
 }
 ```
 
@@ -121,9 +121,31 @@ interface MatchEvent {
 
 To zdarzenie jest emitowane, gdy odpowiedź sieciowa nie została ani nadpisana, ani przerwana, lub jeśli odpowiedź została już wysłana przez inny mock. `requestId` jest przekazywane do callbacku zdarzenia.
 
+## Który mock odpowiada na żądanie
+
+Jedno żądanie może pasować do kilku mocków. W każdej fazie żądania (przed wysłaniem żądania oraz w momencie rozpoczęcia odpowiedzi) działa na nie jeden mock, w następującej kolejności:
+
+1. Mock, który działa (`respond`, `abort`, `request`), ma pierwszeństwo przed mockiem, który jedynie przepuszcza żądanie, takim jak szpieg lub mock, który wykorzystał już swoje wywołania `once`.
+2. Mock karty lub równoległego testu ma pierwszeństwo przed mockiem obejmującym całą sesję, utworzonym przez `browser.mock()`.
+3. Wygrywa mock, który został utworzony jako pierwszy.
+
+Pozostałe mocki emitują dla tego żądania `continue`. `abort()`, który ustępuje pierwszeństwa i powoduje niepowodzenie żądania w momencie rozpoczęcia odpowiedzi, emituje zamiast tego `fail`.
+
+Każda faza ma własnego zwycięzcę, więc na jedno żądanie mogą działać dwa mocki. Na przykład nadpisanie `request()` karty może zmienić żądanie, a następnie `respond()` obejmujące całą sesję może zastąpić odpowiedź.
+
+`browser.mock()` zastępuje istniejący mock tylko wtedy, gdy definicja URL i zakres (cała sesja, karta lub równoległy test) są takie same.
+
+Jeśli mock czeka na odpowiedź (na przykład z filtrem `statusCode`), a odpowiedź nie pasuje, w Chrome odpowiada kolejny mock w tej kolejności. W Firefoksie mock, który czeka na odpowiedź, nie może wysłać treści po tym, jak żądanie zostało wysłane. Ustępuje on mockowi, który odpowiada wcześniej, a WebdriverIO zapisuje w logach jedno ostrzeżenie dla każdego takiego mocka.
+
+Mock, który ustępuje przed wysłaniem żądania, pozwala żądaniu dotrzeć do serwera. Jego nadpisanie `request()` lub `redirect()` nie ma zastosowania do tego żądania. Dotyczy to również `abort()` oraz `respond()` z `fetchResponse: false`. Gdy takie `respond()` odpowiada w fazie odpowiedzi, wysyła status 200 lub wartość swojej opcji `statusCode`. W Firefoksie nie może ono wysłać treści w fazie odpowiedzi, więc przechodzi rzeczywista odpowiedź. W Chrome `abort()` obejmujący całą sesję, który ustępuje mockowi czekającemu na odpowiedź, powoduje niepowodzenie żądania dopiero po odpowiedzi serwera i tylko wtedy, gdy odpowiedź nie pasuje do filtra tego mocka. To samo przekazanie obowiązuje między dwoma mockami `browser.mock()`, gdy starszy z nich czeka na odpowiedź. W Firefoksie `abort()` wygrywa przed wysłaniem żądania.
+
+Jeśli funkcja filtrująca lub handler zdarzenia `request` pasującego mocka rzuci błąd, WebdriverIO zapisuje błąd w logach i powoduje niepowodzenie żądania.
+
+Ta kolejność dotyczy mocków jednego obiektu przeglądarki. Dwóch klientów `attach()` jednej sesji nie współdzieli jej: mock jednego klienta nie ustępuje mockowi drugiego klienta. Jednak `browser.mock()` z tą samą definicją URL w jednym kliencie zastępuje mock drugiego klienta, ponieważ obaj klienci korzystają z tej samej sesji.
+
 ## Przykłady
 
-Pobieranie liczby oczekujących żądań:
+Uzyskiwanie liczby oczekujących żądań:
 
 ```js
 let pendingRequests = 0
@@ -138,7 +160,7 @@ mock.on('match', ({url}) => {
 })
 ```
 
-Zgłaszanie błędu przy niepowodzeniu sieciowym 404:
+Rzucanie błędu przy niepowodzeniu sieciowym 404:
 
 ```js
 browser.addCommand('loadPageWithout404', (url, {selector, predicate}) => new Promise(async (resolve, reject) => {
@@ -167,7 +189,7 @@ browser.addCommand('loadPageWithout404', (url, {selector, predicate}) => new Pro
 await browser.loadPageWithout404(browser, 'some/url', { selector: 'main' })
 ```
 
-Sprawdzanie, czy wartość odpowiedzi mocka została użyta:
+Ustalanie, czy wartość odpowiedzi mocka została użyta:
 
 ```js
 const firstMock = await browser.mock('**/foo/**')
@@ -189,4 +211,4 @@ secondMock.on('continue', () => {
 })
 ```
 
-W tym przykładzie `firstMock` został zdefiniowany jako pierwszy i ma jedno wywołanie `respondOnce`, więc wartość odpowiedzi `secondMock` nie zostanie użyta dla pierwszego żądania, ale zostanie użyta dla wszystkich pozostałych.
+W tym przykładzie `firstMock` został zdefiniowany jako pierwszy i ma jedno wywołanie `respondOnce`, więc wartość odpowiedzi `secondMock` nie zostanie użyta dla pierwszego żądania. Gdy `firstMock` wykorzysta swoją odpowiedź, jedynie przepuszcza żądania, więc dla pozostałych żądań używana jest wartość odpowiedzi `secondMock`.

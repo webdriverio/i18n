@@ -1,16 +1,16 @@
 ---
 id: tauri
 title: Tauri
-description: "Testuj aplikacje desktopowe Tauri na systemach Windows, macOS i Linux za pomocą usługi WebdriverIO Tauri, korzystając z kreatora konfiguracji lub konfiguracji ręcznej."
+description: "Testuj aplikacje desktopowe Tauri w systemach Windows, macOS i Linux za pomocą usługi WebdriverIO Tauri, korzystając z kreatora konfiguracji lub konfiguracji ręcznej."
 ---
 
-[Tauri](https://tauri.app/) to framework do tworzenia lekkich, bezpiecznych, wieloplatformowych aplikacji desktopowych z backendem w Rust i natywnym webview systemu operacyjnego. Usługa Tauri dla WebdriverIO automatyzuje wykrywanie, uruchamianie i sterowanie aplikacjami Tauri na systemach Windows (WebView2), macOS (WKWebView) i Linux (WebKitGTK), dzięki czemu ten sam zestaw testów działa wszędzie.
+[Tauri](https://tauri.app/) to framework do tworzenia lekkich, bezpiecznych, wieloplatformowych aplikacji desktopowych z wykorzystaniem backendu w języku Rust oraz natywnego webview systemu operacyjnego. Usługa Tauri dla WebdriverIO automatyzuje wykrywanie, uruchamianie i sterowanie aplikacjami Tauri w systemach Windows (WebView2), macOS (WKWebView) i Linux (WebKitGTK), dzięki czemu ten sam zestaw testów działa wszędzie.
 
 Zalety korzystania z WebdriverIO do testowania aplikacji Tauri to:
 
-- 🚗 automatyczne dostarczanie warstwy WebDriver — wybierz `tauri-driver`, sterownik CrabNebula lub wbudowaną w aplikację wtyczkę
+- 🚗 automatyczne przygotowanie warstwy WebDriver — wybierz `tauri-driver`, sterownik CrabNebula lub osadzoną wtyczkę działającą wewnątrz aplikacji
 - 📦 wieloplatformowe wykrywanie plików binarnych (sterownik Edge WebView2 dołączony w systemie Windows)
-- 🧩 opcjonalna wtyczka `@wdio/tauri-plugin` zapewniająca bogatszą integrację w webview (`browser.tauri.execute`, mockowanie)
+- 🧩 opcjonalna wtyczka `@wdio/tauri-plugin` zapewniająca bogatszą integrację wewnątrz webview (`browser.tauri.execute`, mockowanie)
 - 🔗 testowanie deeplinków i obsługi protokołów
 - 🪵 przekazywanie logów z Rusta i frontendu do reportera testów WebdriverIO
 
@@ -22,9 +22,9 @@ Aby zainicjować nowy projekt WebdriverIO, uruchom:
 npm create wdio@latest ./
 ```
 
-Gdy kreator zapyta, jaki rodzaj testów chcesz przeprowadzać, wybierz _"Desktop Testing - of Electron, Tauri, or macOS Applications"_, a następnie wybierz _Tauri_ w pytaniu o framework. Kreator zapyta następnie, którego dostawcy WebDriver chcesz użyć (oficjalny `tauri-driver`, CrabNebula lub wbudowana wtyczka) oraz czy chcesz zainstalować opcjonalną wtyczkę `@wdio/tauri-plugin` dla bogatszej integracji.
+Gdy kreator zapyta, jaki rodzaj testów chcesz przeprowadzać, wybierz _"Desktop Testing - of Electron, Tauri, or macOS Applications"_, a następnie wybierz _Tauri_ w pytaniu o framework. Kreator zapyta następnie, którego dostawcy WebDriver chcesz użyć (oficjalny `tauri-driver`, CrabNebula lub osadzona wtyczka) oraz czy chcesz zainstalować opcjonalną wtyczkę `@wdio/tauri-plugin` w celu uzyskania bogatszej integracji.
 
-Kreator automatycznie instaluje pakiety npm i wypisuje na standardowe wyjście wszelkie wymagane dodatki Cargo, które należy wkleić do pliku `src-tauri/Cargo.toml`.
+Kreator automatycznie instaluje pakiety npm i wypisuje na standardowe wyjście wszelkie wymagane zależności Cargo, które należy wkleić do pliku `src-tauri/Cargo.toml`.
 
 ## Konfiguracja ręczna
 
@@ -32,11 +32,11 @@ Jeśli masz już projekt WebdriverIO, zainstaluj usługę:
 
 ```sh
 npm install --save-dev @wdio/tauri-service
-# opcjonalnie: bogatsza integracja w webview
+# optional: richer in-webview integration
 npm install --save-dev @wdio/tauri-plugin
 ```
 
-W przypadku wbudowanej wtyczki WebDriver (zalecane — uruchamia serwer W3C wewnątrz aplikacji, bez potrzeby zewnętrznego `tauri-driver`) dodaj crate Cargo do pliku `src-tauri/Cargo.toml`:
+W przypadku osadzonej wtyczki WebDriver (zalecane — uruchamia serwer W3C wewnątrz Twojej aplikacji, bez potrzeby używania zewnętrznego `tauri-driver`) dodaj crate Cargo do pliku `src-tauri/Cargo.toml`:
 
 ```toml
 [dependencies]

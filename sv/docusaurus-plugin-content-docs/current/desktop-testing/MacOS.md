@@ -4,7 +4,7 @@ title: MacOS
 description: "Automatisera inbyggda macOS-applikationer med WebdriverIO med hjälp av Appium och Mac2-drivrutinen, med start från projektets installationsguide."
 ---
 
-WebdriverIO kan automatisera godtyckliga MacOS-applikationer med hjälp av [Appium](https://appium.io/). Allt du behöver är att [XCode](https://developer.apple.com/xcode/) är installerat på ditt system, att Appium och [Mac2 Driver](https://github.com/appium/appium-mac2-driver) är installerade som beroenden och att rätt capabilities är inställda.
+WebdriverIO kan automatisera valfria MacOS-applikationer med hjälp av [Appium](https://appium.io/). Allt du behöver är att ha [XCode](https://developer.apple.com/xcode/) installerat på ditt system, Appium och [Mac2 Driver](https://appium.github.io/appium-mac2-driver/) installerade som beroenden samt rätt capabilities inställda.
 
 ## Kom igång
 
@@ -14,7 +14,7 @@ För att starta ett nytt WebdriverIO-projekt, kör:
 npm create wdio@latest ./
 ```
 
-En installationsguide leder dig genom processen. Se till att du väljer _"Desktop Testing - of MacOS Applications"_ när den frågar vilken typ av testning du vill göra. Behåll sedan standardinställningarna eller ändra dem efter dina önskemål.
+En installationsguide vägleder dig genom processen. Se till att du väljer _"Desktop Testing - of MacOS Applications"_ när den frågar vilken typ av testning du vill göra. Behåll sedan standardinställningarna eller ändra dem efter dina önskemål.
 
 Konfigurationsguiden installerar alla nödvändiga Appium-paket och skapar en `wdio.conf.js` eller `wdio.conf.ts` med den konfiguration som krävs för att testa på MacOS. Om du godkände att några testfiler genereras automatiskt kan du köra ditt första test via `npm run wdio`.
 
@@ -42,4 +42,4 @@ __Obs:__ Kalkylator-appen öppnades automatiskt i början av sessionen eftersom 
 
 ## Mer information
 
-För information om detaljer kring testning på MacOS rekommenderar vi att du tittar på projektet [Appium Mac2 Driver](https://github.com/appium/appium-mac2-driver).
+För information om detaljer kring testning på MacOS rekommenderar vi att du kollar in projektet [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/).

@@ -1,13 +1,14 @@
 ---
 id: selectors
 title: 选择器
+description: "在使用 WebdriverIO MCP 服务器进行自动化时，选择合适的选择器来定位网页和移动应用中的元素。"
 ---
 
-WebdriverIO MCP 服务器支持多种选择器策略，用于定位网页和移动应用程序中的元素。
+WebdriverIO MCP 服务器支持多种选择器策略，用于在网页和移动应用中定位元素。
 
 :::info
 
-有关包括所有 WebdriverIO 选择器策略在内的综合选择器文档，请参阅主要的[选择器](/docs/selectors)指南。本页面主要关注 MCP 服务器常用的选择器。
+有关包括所有 WebdriverIO 选择器策略在内的完整选择器文档，请参阅主 [Selectors](/docs/selectors) 指南。本页重点介绍 MCP 服务器中常用的选择器。
 
 :::
 
@@ -15,64 +16,62 @@ WebdriverIO MCP 服务器支持多种选择器策略，用于定位网页和移�
 
 对于浏览器自动化，MCP 服务器支持所有标准的 WebdriverIO 选择器。最常用的包括：
 
-| 选择器 | 示例 | 描述 |
-|----------|---------|-------------|
-| CSS | `#login-button`, `.submit-btn` | 标准 CSS 选择器 |
-| XPath | `//button[@id='submit']` | XPath 表达式 |
-| 文本 | `button=Submit`, `a*=Click` | WebdriverIO 文本选择器 |
-| ARIA | `aria/Submit Button` | 无障碍名称选择器 |
-| 测试 ID | `[data-testid="submit"]` | 推荐用于测试 |
+| 选择器 | 示例                        | 描述                  |
+| -------- | ------------------------------ | ---------------------------- |
+| CSS      | `#login-button`, `.submit-btn` | 标准 CSS 选择器       |
+| XPath    | `//button[@id='submit']`       | XPath 表达式            |
+| Text     | `button=Submit`, `a*=Click`    | WebdriverIO 文本选择器   |
+| ARIA     | `aria/Submit Button`           | 无障碍名称选择器 |
+| Test ID  | `[data-testid="submit"]`       | 推荐用于测试      |
 
-有关详细示例和最佳实践，请参阅[选择器](/docs/selectors)文档。
-
----
+有关详细示例和最佳实践，请参阅 [Selectors](/docs/selectors) 文档。
 
 ## 移动端选择器
 
-移动端选择器通过 Appium 在 iOS 和 Android 平台上工作。
+移动端选择器通过 Appium 同时适用于 iOS 和 Android 平台。
 
-### 无障碍 ID（推荐）
+### Accessibility ID（推荐）
 
-无障碍 ID 是**最可靠的跨平台选择器**。它们在 iOS 和 Android 上都能工作，并在应用更新中保持稳定。
+Accessibility ID 是**最可靠的跨平台选择器**。它们同时适用于 iOS 和 Android，并且在应用更新后依然保持稳定。
 
-```
-# 语法
+```text
+# Syntax
 ~accessibilityId
 
-# 示例
+# Examples
 ~loginButton
 ~submitForm
 ~usernameField
 ```
 
 :::tip 最佳实践
-尽可能首选无障碍 ID。它们提供：
+在可用时，始终优先使用 accessibility ID。它们具有以下优势：
 - 跨平台兼容性（iOS + Android）
-- 在 UI 变化中保持稳定
+- 在 UI 变化时保持稳定
 - 更好的测试可维护性
-- 改善应用的无障碍性
+- 提升应用的无障碍性
 :::
 
 ### Android 选择器
 
 #### UiAutomator
 
-UiAutomator 选择器对 Android 来说强大且快速。
+UiAutomator 选择器在 Android 上功能强大且速度快。
 
-```
-# 通过文本
+```text
+# 按文本
 android=new UiSelector().text("Login")
 
-# 通过部分文本
+# 按部分文本
 android=new UiSelector().textContains("Log")
 
-# 通过资源 ID
+# 按 Resource ID
 android=new UiSelector().resourceId("com.example:id/login_button")
 
-# 通过类名
+# 按类名
 android=new UiSelector().className("android.widget.Button")
 
-# 通过描述（无障碍）
+# 按描述（无障碍）
 android=new UiSelector().description("Login button")
 
 # 组合条件
@@ -82,56 +81,56 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### 资源 ID
+#### Resource ID
 
-资源 ID 在 Android 上提供稳定的元素标识。
+Resource ID 可在 Android 上提供稳定的元素标识。
 
-```
-# 完整资源 ID
+```text
+# 完整 Resource ID
 id=com.example.app:id/login_button
 
-# 部分 ID（推断应用包）
+# 部分 ID（自动推断应用包名）
 id=login_button
 ```
 
-#### XPath (Android)
+#### XPath（Android）
 
-XPath 在 Android 上有效，但比 UiAutomator 慢。
+XPath 可在 Android 上使用，但比 UiAutomator 慢。
 
-```
-# 通过类和文本
+```text
+# 按类和文本
 //android.widget.Button[@text='Login']
 
-# 通过资源 ID
+# 按 Resource ID
 //android.widget.EditText[@resource-id='com.example:id/username']
 
-# 通过内容描述
+# 按内容描述
 //android.widget.ImageButton[@content-desc='Menu']
 
-# 层次结构
+# 层级结构
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
 ### iOS 选择器
 
-#### 谓词字符串
+#### Predicate String
 
-iOS 谓词字符串对 iOS 自动化来说快速而强大。
+iOS Predicate String 在 iOS 自动化中速度快且功能强大。
 
-```
-# 通过标签
+```text
+# 按 Label
 -ios predicate string:label == "Login"
 
-# 通过部分标签
+# 按部分 Label
 -ios predicate string:label CONTAINS "Log"
 
-# 通过名称
+# 按 Name
 -ios predicate string:name == "loginButton"
 
-# 通过类型
+# 按类型
 -ios predicate string:type == "XCUIElementTypeButton"
 
-# 通过值
+# 按值
 -ios predicate string:value == "ON"
 
 # 组合条件
@@ -144,183 +143,175 @@ iOS 谓词字符串对 iOS 自动化来说快速而强大。
 -ios predicate string:label ==[c] "login"
 ```
 
-**谓词运算符：**
+**Predicate 运算符：**
 
-| 运算符 | 描述 |
-|----------|-------------|
-| `==` | 等于 |
-| `!=` | 不等于 |
-| `CONTAINS` | 包含子字符串 |
-| `BEGINSWITH` | 以...开始 |
-| `ENDSWITH` | 以...结束 |
-| `LIKE` | 通配符匹配 |
-| `MATCHES` | 正则表达式匹配 |
-| `AND` | 逻辑与 |
-| `OR` | 逻辑或 |
+| 运算符     | 描述        |
+| ------------ | ------------------ |
+| `==`         | 等于             |
+| `!=`         | 不等于         |
+| `CONTAINS`   | 包含子字符串 |
+| `BEGINSWITH` | 以……开头        |
+| `ENDSWITH`   | 以……结尾          |
+| `LIKE`       | 通配符匹配     |
+| `MATCHES`    | 正则匹配        |
+| `AND`        | 逻辑与        |
+| `OR`         | 逻辑或         |
 
-#### 类链
+#### Class Chain
 
-iOS 类链提供层次结构元素定位，性能良好。
+iOS Class Chain 提供层级式的元素定位，并具有良好的性能。
 
-```
+```text
 # 直接子元素
 -ios class chain:**/XCUIElementTypeButton[`label == "Login"`]
 
-# 任何后代
+# 任意后代元素
 -ios class chain:**/XCUIElementTypeButton
 
-# 通过索引
+# 按索引
 -ios class chain:**/XCUIElementTypeCell[3]
 
-# 与谓词组合
+# 与 Predicate 组合
 -ios class chain:**/XCUIElementTypeButton[`name == "submit" AND visible == 1`]
 
-# 层次结构
+# 层级结构
 -ios class chain:**/XCUIElementTypeTable/XCUIElementTypeCell[`label == "Settings"`]
 
 # 最后一个元素
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
-#### XPath (iOS)
+#### XPath（iOS）
 
-XPath 在 iOS 上有效，但比谓词字符串慢。
+XPath 可在 iOS 上使用，但比 predicate string 慢。
 
-```
-# 通过类型和标签
+```text
+# 按类型和 Label
 //XCUIElementTypeButton[@label='Login']
 
-# 通过名称
+# 按 Name
 //XCUIElementTypeTextField[@name='username']
 
-# 通过值
+# 按值
 //XCUIElementTypeSwitch[@value='1']
 
-# 层次结构
+# 层级结构
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
----
-
 ## 跨平台选择器策略
 
-当编写需要在 iOS 和 Android 上都能工作的测试时，请按此优先顺序使用：
+在编写需要同时在 iOS 和 Android 上运行的测试时，请按以下优先级顺序选择：
 
-### 1. 无障碍 ID（最佳）
+### 1. Accessibility ID（最佳）
 
-```
-# 在两个平台上都有效
+```text
+# 适用于两个平台
 ~loginButton
 ```
 
-### 2. 平台特定与条件逻辑
+### 2. 结合条件逻辑使用平台特定选择器
 
-当无障碍 ID 不可用时，使用平台特定的选择器：
+当 accessibility ID 不可用时，使用平台特定的选择器：
 
-**Android:**
-```
+**Android：**
+```text
 android=new UiSelector().text("Login")
 ```
 
-**iOS:**
-```
+**iOS：**
+```text
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath（最后选择）
+### 3. XPath（最后手段）
 
-XPath 在两个平台上都有效，但元素类型不同：
+XPath 适用于两个平台，但元素类型不同：
 
-**Android:**
-```
+**Android：**
+```text
 //android.widget.Button[@text='Login']
 ```
 
-**iOS:**
-```
+**iOS：**
+```text
 //XCUIElementTypeButton[@label='Login']
 ```
-
----
 
 ## 元素类型参考
 
 ### Android 元素类型
 
-| 类型 | 描述 |
-|------|-------------|
-| `android.widget.Button` | 按钮 |
-| `android.widget.EditText` | 文本输入 |
-| `android.widget.TextView` | 文本标签 |
-| `android.widget.ImageView` | 图像 |
-| `android.widget.ImageButton` | 图像按钮 |
-| `android.widget.CheckBox` | 复选框 |
-| `android.widget.RadioButton` | 单选按钮 |
-| `android.widget.Switch` | 开关 |
-| `android.widget.Spinner` | 下拉菜单 |
-| `android.widget.ListView` | 列表视图 |
-| `android.widget.RecyclerView` | 回收视图 |
-| `android.widget.ScrollView` | 滚动容器 |
+| 类型                          | 描述      |
+| ----------------------------- | ---------------- |
+| `android.widget.Button`       | 按钮           |
+| `android.widget.EditText`     | 文本输入框       |
+| `android.widget.TextView`     | 文本标签       |
+| `android.widget.ImageView`    | 图片            |
+| `android.widget.ImageButton`  | 图片按钮     |
+| `android.widget.CheckBox`     | 复选框         |
+| `android.widget.RadioButton`  | 单选按钮     |
+| `android.widget.Switch`       | 开关    |
+| `android.widget.Spinner`      | 下拉框         |
+| `android.widget.ListView`     | 列表视图        |
+| `android.widget.RecyclerView` | Recycler 视图    |
+| `android.widget.ScrollView`   | 滚动容器 |
 
 ### iOS 元素类型
 
-| 类型 | 描述 |
-|------|-------------|
-| `XCUIElementTypeButton` | 按钮 |
-| `XCUIElementTypeTextField` | 文本输入 |
-| `XCUIElementTypeSecureTextField` | 密码输入 |
-| `XCUIElementTypeStaticText` | 文本标签 |
-| `XCUIElementTypeImage` | 图像 |
-| `XCUIElementTypeSwitch` | 开关 |
-| `XCUIElementTypeSlider` | 滑块 |
-| `XCUIElementTypePicker` | 选择器 |
-| `XCUIElementTypeTable` | 表格视图 |
-| `XCUIElementTypeCell` | 表格单元格 |
-| `XCUIElementTypeCollectionView` | 集合视图 |
-| `XCUIElementTypeScrollView` | 滚动视图 |
-
----
+| 类型                             | 描述     |
+| -------------------------------- | --------------- |
+| `XCUIElementTypeButton`          | 按钮          |
+| `XCUIElementTypeTextField`       | 文本输入框      |
+| `XCUIElementTypeSecureTextField` | 密码输入框  |
+| `XCUIElementTypeStaticText`      | 文本标签      |
+| `XCUIElementTypeImage`           | 图片           |
+| `XCUIElementTypeSwitch`          | 开关   |
+| `XCUIElementTypeSlider`          | 滑块          |
+| `XCUIElementTypePicker`          | 选择器滚轮    |
+| `XCUIElementTypeTable`           | 表格视图      |
+| `XCUIElementTypeCell`            | 表格单元格      |
+| `XCUIElementTypeCollectionView`  | 集合视图 |
+| `XCUIElementTypeScrollView`      | 滚动视图     |
 
 ## 最佳实践
 
-### 应该
+### 推荐做法
 
-- **使用无障碍 ID** 获取稳定的跨平台选择器
-- **添加 data-testid 属性** 到网页元素用于测试
-- **当无障碍 ID 不可用时使用资源 ID**（Android）
-- **在 iOS 上优先使用谓词字符串**而非 XPath
+- **使用 accessibility ID** 以获得稳定的跨平台选择器
+- **为 Web 元素添加 data-testid 属性**以便测试
+- 当 accessibility ID 不可用时，在 Android 上**使用 resource ID**
+- 在 iOS 上**优先使用 predicate string** 而非 XPath
 - **保持选择器简单**且具体
 
-### 不应该
+### 避免做法
 
-- **避免长 XPath 表达式** - 它们慢且脆弱
+- **避免冗长的 XPath 表达式** - 它们速度慢且脆弱
 - **不要依赖索引**来定位动态列表
-- **避免基于文本的选择器**用于本地化应用
-- **不要使用绝对 XPath**（从根开始）
+- 对于本地化应用，**避免使用基于文本的选择器**
+- **不要使用绝对 XPath**（从根节点开始）
 
-### 好与坏选择器示例
+### 好的与不好的选择器示例
 
-```
-# 好 - 稳定的无障碍 ID
+```text
+# 好 - 稳定的 accessibility ID
 ~loginButton
 
-# 坏 - 带索引的脆弱 XPath
+# 不好 - 带索引的脆弱 XPath
 //div[3]/form/button[2]
 
-# 好 - 具有测试 ID 的特定 CSS
+# 好 - 带 test ID 的具体 CSS
 [data-testid="submit-button"]
 
-# 坏 - 可能会改变的类
+# 不好 - 可能会变化的类名
 .btn-primary-lg-v2
 
-# 好 - 带资源 ID 的 UiAutomator
+# 好 - 使用 resource ID 的 UiAutomator
 android=new UiSelector().resourceId("com.app:id/submit")
 
-# 坏 - 可能会被本地化的文本
+# 不好 - 可能被本地化的文本
 android=new UiSelector().text("Submit")
 ```
-
----
 
 ## 调试选择器
 
@@ -328,67 +319,69 @@ android=new UiSelector().text("Submit")
 
 1. 打开 Chrome DevTools（F12）
 2. 使用 Elements 面板检查元素
-3. 右键点击元素 → 复制 → 复制选择器
-4. 在控制台中测试选择器：`document.querySelector('your-selector')`
+3. 右键点击元素 → Copy → Copy selector
+4. 在 Console 中测试选择器：`document.querySelector('your-selector')`
 
 ### 移动端（Appium Inspector）
 
 1. 启动 Appium Inspector
 2. 连接到正在运行的会话
 3. 点击元素查看所有可用属性
-4. 使用"搜索元素"功能测试选择器
+4. 使用 "Search for element" 功能测试选择器
 
-### 使用 `get_visible_elements`
+### 使用 `get_elements`
 
-MCP 服务器的 `get_visible_elements` 工具为每个元素返回多种选择器策略：
+在 iOS、Android 和 Electron 会话中，`get_elements` 工具会为每个元素返回多种选择器策略：
 
-```
-向 Claude 询问："获取屏幕上所有可见元素"
+```text
+Ask: "Get all visible elements on the screen"
 ```
 
 这会返回带有预生成选择器的元素，您可以直接使用。
 
 #### 高级选项
 
-要更好地控制元素发现：
+如需更精细地控制元素发现：
 
-```
-# 只获取图像和视觉元素
-获取元素类型为 "visual" 的可见元素
-
-# 获取带坐标的元素用于布局调试
-启用 includeBounds 获取可见元素
+```text
+# 获取带坐标的元素，用于布局调试
+Get visible elements with includeBounds enabled
 
 # 获取接下来的 20 个元素（分页）
-获取限制为 20 并偏移 20 的可见元素
+Get visible elements with limit 20 and offset 20
 
-# 包含布局容器用于调试
-启用 includeContainers 获取可见元素
+# 包含布局容器以便调试
+Get visible elements with includeContainers enabled
 ```
 
-该工具返回分页响应：
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
+响应是分页的：一个包含 `total`、`showing`、`hasMore` 和 `elements` 字段的对象，以 TOON 而非 JSON 格式编码。
+
+### 使用 `snapshot`（浏览器）
+
+在浏览器中，`get_elements` 不会列出，因此请使用 `snapshot`。它会以带有 ref 的无障碍树形式返回页面，例如 `button "Save" [ref=e3]`。将 ref 传递给 `click_element`、`set_value` 或 `select_option`，或将多个 ref 传递给 `perform_actions`。
+
+```text
+# 可交互元素（默认）
+Take a snapshot
+
+# 仅包含 "Save" 的页面部分
+Take a snapshot with find "Save"
+
+# 同时包含文本和可交互元素
+Take a snapshot with full enabled
 ```
 
-### 使用 `get_accessibility`（仅限浏览器）
+### 使用 `get_accessibility_tree`（Electron 会话）
 
-对于浏览器自动化，`get_accessibility` 工具提供页面元素的语义信息：
+`get_accessibility_tree` 仅在 Electron 会话中列出。它按 ARIA 角色进行过滤并支持分页：
 
+```text
+# 获取所有具名的无障碍节点
+Get accessibility tree
+
+# 仅筛选按钮和链接
+Get accessibility tree filtered to button and link roles
+
+# 获取下一页结果
+Get accessibility tree with limit 50 and offset 50
 ```
-# 获取所有命名的无障碍节点
-获取无障碍树
-
-# 只过滤按钮和链接
-获取按钮和链接角色过滤的无障碍树
-
-# 获取结果的下一页
-获取限制为 50 并偏移 50 的无障碍树
-```
-
-当 `get_visible_elements` 没有返回预期元素时，这很有用，因为它查询浏览器的原生无障碍 API。

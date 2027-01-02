@@ -1,10 +1,10 @@
 ---
 id: vscode-extensions
-title: Testes de Extensões do VS Code
-description: "Teste extensões do VS Code de ponta a ponta no IDE desktop ou como extensões web com o WebdriverIO e o serviço do VS Code."
+title: Teste de Extensões do VS Code
+description: "Teste extensões do VS Code de ponta a ponta na IDE desktop ou como extensões web com o WebdriverIO e o serviço do VS Code."
 ---
 
-O WebdriverIO permite que você teste suas extensões do [VS Code](https://code.visualstudio.com/) de ponta a ponta de forma integrada no VS Code Desktop IDE ou como extensão web. Você só precisa fornecer um caminho para sua extensão e o framework faz o resto. Com o [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) tudo é cuidado e muito mais:
+O WebdriverIO permite que você teste perfeitamente suas extensões do [VS Code](https://code.visualstudio.com/) de ponta a ponta na IDE VS Code Desktop ou como extensão web. Você só precisa fornecer um caminho para sua extensão e o framework faz o resto. Com o [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service), tudo é resolvido e muito mais:
 
 - 🏗️ Instalação do VSCode (seja stable, insiders ou uma versão especificada)
 - ⬇️ Download do Chromedriver específico para a versão do VSCode fornecida
@@ -21,7 +21,7 @@ Para iniciar um novo projeto WebdriverIO, execute:
 npm create wdio@latest ./
 ```
 
-Um assistente de instalação irá guiá-lo pelo processo. Certifique-se de selecionar _"VS Code Extension Testing"_ quando ele perguntar que tipo de teste você gostaria de fazer; depois, apenas mantenha os padrões ou modifique de acordo com sua preferência.
+Um assistente de instalação irá guiá-lo pelo processo. Certifique-se de selecionar _"VS Code Extension Testing"_ quando ele perguntar que tipo de teste você gostaria de fazer; depois, apenas mantenha os padrões ou modifique-os de acordo com sua preferência.
 
 ## Exemplo de Configuração
 
@@ -52,7 +52,7 @@ export const config = {
 };
 ```
 
-Se você definir `wdio:vscodeOptions` com qualquer outro `browserName` além de `vscode`, por exemplo `chrome`, o serviço servirá a extensão como extensão web. Se você testar no Chrome, nenhum serviço de driver adicional é necessário, por exemplo:
+Se você definir `wdio:vscodeOptions` com qualquer outro `browserName` que não seja `vscode`, por exemplo `chrome`, o serviço servirá a extensão como extensão web. Se você testar no Chrome, nenhum serviço de driver adicional é necessário, por exemplo:
 
 ```js
 // wdio.conf.ts
@@ -94,7 +94,7 @@ No seu `tsconfig.json`, certifique-se de adicionar `wdio-vscode-service` à sua 
 
 ## Uso
 
-Você pode então usar o método `getWorkbench` para acessar os page objects dos localizadores correspondentes à versão do VSCode desejada:
+Você pode então usar o método `getWorkbench` para acessar os page objects dos localizadores correspondentes à versão desejada do VSCode:
 
 ```ts
 describe('WDIO VSCode Service', () => {
@@ -110,7 +110,7 @@ A partir daí, você pode acessar todos os page objects usando os métodos de pa
 
 ### Acessando as APIs do VSCode
 
-Se você quiser executar determinada automação por meio da [API do VSCode](https://code.visualstudio.com/api/references/vscode-api), pode fazer isso executando comandos remotos através do comando personalizado `executeWorkbench`. Este comando permite executar remotamente código do seu teste dentro do ambiente do VSCode e possibilita o acesso à API do VSCode. Você pode passar parâmetros arbitrários para a função, que serão então propagados para dentro dela. O objeto `vscode` sempre será passado como primeiro argumento, seguido pelos parâmetros da função externa. Observe que você não pode acessar variáveis fora do escopo da função, pois o callback é executado remotamente. Aqui está um exemplo:
+Se você quiser executar determinada automação por meio da [API do VSCode](https://code.visualstudio.com/api/references/vscode-api), pode fazer isso executando comandos remotos através do comando personalizado `executeWorkbench`. Esse comando permite executar remotamente código do seu teste dentro do ambiente do VSCode e possibilita o acesso à API do VSCode. Você pode passar parâmetros arbitrários para a função, que serão então propagados para dentro dela. O objeto `vscode` sempre será passado como primeiro argumento, seguido pelos parâmetros da função externa. Observe que você não pode acessar variáveis fora do escopo da função, pois o callback é executado remotamente. Aqui está um exemplo:
 
 ```ts
 const workbench = await browser.getWorkbench()
@@ -126,7 +126,7 @@ Para a documentação completa de page objects, confira a [documentação](https
 
 ## Mais Informações
 
-Você pode aprender mais sobre como configurar o [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) e como criar page objects personalizados na [documentação do serviço](/docs/wdio-vscode-service). Você também pode assistir à seguinte palestra de [Christian Bromann](https://twitter.com/bromann) sobre [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU):
+Você pode saber mais sobre como configurar o [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) e como criar page objects personalizados na [documentação do serviço](/docs/wdio-vscode-service). Você também pode assistir à seguinte palestra de [Christian Bromann](https://twitter.com/bromann) sobre [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU):
 
 <LiteYouTubeEmbed
     id="PhGNTioBUiU"

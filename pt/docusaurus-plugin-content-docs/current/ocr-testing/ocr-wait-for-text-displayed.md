@@ -141,13 +141,13 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `fuzzyFindOptions`
 
-Você pode alterar a lógica difusa (fuzzy) para encontrar texto com as seguintes opções. Isso pode ajudar a encontrar uma correspondência melhor
+Você pode alterar a lógica fuzzy para encontrar texto com as seguintes opções. Isso pode ajudar a encontrar uma correspondência melhor
 
 #### `fuzzyFindOptions.distance`
 
 <Option type="number" default="100" required="no">
 
-Determina quão próxima a correspondência deve estar da localização difusa (especificada por location). Uma correspondência exata de letras que esteja a uma distância de distance caracteres da localização difusa seria pontuada como uma não correspondência completa. Uma distância de 0 exige que a correspondência esteja na localização exata especificada. Uma distância de 1000 exigiria que uma correspondência perfeita estivesse dentro de 800 caracteres da localização para ser encontrada usando um threshold de 0.8.
+Determina o quão próxima a correspondência deve estar da localização fuzzy (especificada por location). Uma correspondência exata de letras que esteja a distance caracteres de distância da localização fuzzy seria pontuada como uma não correspondência completa. Uma distância de 0 exige que a correspondência esteja exatamente na localização especificada. Uma distância de 1000 exigiria que uma correspondência perfeita estivesse dentro de 800 caracteres da localização para ser encontrada usando um threshold de 0.8.
 
 </Option>
 ##### Exemplo
@@ -165,7 +165,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="0" required="no">
 
-Determina aproximadamente onde no texto se espera que o padrão seja encontrado.
+Determina aproximadamente em que parte do texto se espera encontrar o padrão.
 
 </Option>
 ##### Exemplo

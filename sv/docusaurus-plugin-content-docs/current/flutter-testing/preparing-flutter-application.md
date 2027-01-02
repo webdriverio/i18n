@@ -1,17 +1,17 @@
 ---
 id: preparing-flutter-application
 title: Förbereda Flutter-appen
-description: "Aktivera flutter_driver-tillägget i en Flutter-app och skapa en testbuild så att WebdriverIO och Appium kan interagera med dess widgets."
+description: "Aktivera flutter_driver-tillägget i en Flutter-app och skapa ett testbygge så att WebdriverIO och Appium kan interagera med dess widgetar."
 ---
 
 För att WebdriverIO och Appium ska kunna inspektera och interagera med interna element inuti Flutter-canvasen måste applikationen exponera en kommunikationskanal. Detta uppnås genom att aktivera Flutters testtillägg i applikationens källkod.
 
 :::info Dela med utvecklingsteam
-Automationsingenjörer (QA) har ofta inte direkt åtkomst till Flutter-appens kodbas. Om du inte själv underhåller appens kod, dela den här sidan med ditt utvecklingsteam så att de kan lägga till `flutter_driver`-tillägget och tillhandahålla en testbuild (`.apk`, `.app` eller `.ipa`).
+Automationsingenjörer (QA) har ofta inte direkt åtkomst till Flutter-appens kodbas. Om du inte själv underhåller appens kod, dela denna sida med ditt utvecklingsteam så att de kan lägga till `flutter_driver`-tillägget och tillhandahålla ett testbygge (`.apk`, `.app` eller `.ipa`).
 :::
 
 :::note Äldre tillägg
-Flutters rekommenderade testmetod för nyare appar är paketet `integration_test`. Appium Flutter Driver integreras dock med det äldre `flutter_driver`-tillägget, vilket är anledningen till att den här guiden använder `enableFlutterDriverExtension()`.
+Flutters rekommenderade testmetod för nyare appar är paketet `integration_test`. Appium Flutter Driver integreras dock med det äldre `flutter_driver`-tillägget, vilket är anledningen till att denna guide använder `enableFlutterDriverExtension()`.
 :::
 
 ### Konfigurera `pubspec.yaml`
@@ -63,7 +63,7 @@ class MyApp extends StatelessWidget {
 ```
 
 :::tip Bästa praxis: Separat startpunkt för tester
-För att förhindra att testinstrumenteringskod hamnar i produktionsbuilds, skapa en separat startpunktsfil (till exempel `lib/main_e2e.dart`) som aktiverar tillägget och anropar huvudappen. Detta håller produktionsbuilds rena och säkra:
+För att förhindra att testinstrumenteringskod hamnar i produktionsbyggen, skapa en separat startpunktsfil (till exempel `lib/main_e2e.dart`) som aktiverar tillägget och anropar huvudappen. Detta håller produktionsbyggena rena och säkra:
 
 ```dart
 import 'package:flutter_driver/driver_extension.dart';

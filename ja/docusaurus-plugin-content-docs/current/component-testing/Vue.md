@@ -1,14 +1,14 @@
 ---
 id: vue
 title: Vue.js
-description: "Vue.js向けにWebdriverIOブラウザランナーをセットアップし、Testing Libraryを使ってコンポーネントテストを作成し、非同期コンポーネントやNuxtアプリをテストします。"
+description: "Vue.js向けにWebdriverIOのブラウザランナーをセットアップし、Testing Libraryを使ったコンポーネントテストの作成や、非同期コンポーネントおよびNuxtアプリのテストを行います。"
 ---
 
-[Vue.js](https://vuejs.org/)は、Webユーザーインターフェースを構築するための、親しみやすく、高性能で、汎用性の高いフレームワークです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Vue.jsコンポーネントを実際のブラウザで直接テストできます。
+[Vue.js](https://vuejs.org/)は、Webユーザーインターフェースを構築するための、親しみやすく、高性能で汎用性の高いフレームワークです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Vue.jsコンポーネントを実際のブラウザで直接テストできます。
 
 ## セットアップ
 
-Vue.jsプロジェクトでWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`vue`を選択してください。例：
+Vue.jsプロジェクトにWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`vue`を選択してください。例：
 
 ```js
 // wdio.conf.js
@@ -23,17 +23,17 @@ export const config = {
 
 :::info
 
-すでに開発サーバーとして[Vite](https://vitejs.dev/)を使用している場合は、`vite.config.ts`の設定をWebdriverIOの設定内で再利用することもできます。詳細については、[ランナーオプション](/docs/runner#runner-options)の`viteConfig`を参照してください。
+すでに開発サーバーとして[Vite](https://vitejs.dev/)を使用している場合は、`vite.config.ts`の設定をWebdriverIOの設定内でそのまま再利用することもできます。詳細については、[ランナーオプション](/docs/runner#runner-options)の`viteConfig`を参照してください。
 
 :::
 
-Vueプリセットには`@vitejs/plugin-vue`のインストールが必要です。また、コンポーネントをテストページにレンダリングするために[Testing Library](https://testing-library.com/)の使用をお勧めします。そのため、以下の追加の依存関係をインストールする必要があります：
+Vueプリセットを使用するには、`@vitejs/plugin-vue`がインストールされている必要があります。また、コンポーネントをテストページにレンダリングするために[Testing Library](https://testing-library.com/)の使用をお勧めします。そのため、以下の追加の依存関係をインストールする必要があります：
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 ```
 
-その後、以下を実行してテストを開始できます：
+その後、次のコマンドを実行してテストを開始できます：
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -66,7 +66,7 @@ export default {
 </script>
 ```
 
-テストでは、コンポーネントをDOMにレンダリングし、それに対してアサーションを実行します。コンポーネントをテストページにアタッチするには、[`@vue/test-utils`](https://test-utils.vuejs.org/)または[`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/)のいずれかを使用することをお勧めします。コンポーネントを操作するには、実際のユーザー操作により近い動作をするWebdriverIOコマンドを使用してください。例：
+テストでは、コンポーネントをDOMにレンダリングし、それに対してアサーションを実行します。コンポーネントをテストページにアタッチするには、[`@vue/test-utils`](https://test-utils.vuejs.org/)または[`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/)のいずれかを使用することをお勧めします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をするWebdriverIOのコマンドを使用してください。例：
 
 
 <Tabs
@@ -96,7 +96,7 @@ describe('Vue Component Testing', () => {
         await button.click()
 
         expect(wrapper.text()).toContain('Times clicked: 2')
-        await expect($('p=Times clicked: 2')).toExist() // WebdriverIOでの同じアサーション
+        await expect($('p=Times clicked: 2')).toExist() // WebdriverIOによる同じアサーション
     })
 })
 ```
@@ -124,8 +124,8 @@ describe('Vue Component Testing', () => {
         await button.click()
         await button.click()
 
-        getByText('Times clicked: 2') // Testing Libraryでアサート
-        await expect($('p=Times clicked: 2')).toExist() // WebdriverIOでアサート
+        getByText('Times clicked: 2') // Testing Libraryによるアサーション
+        await expect($('p=Times clicked: 2')).toExist() // WebdriverIOによるアサーション
     })
 })
 ```
@@ -150,7 +150,7 @@ const posts = await res.json()
 </template>
 ```
 
-コンポーネントをレンダリングするために、[`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils)と小さなsuspenseラッパーを使用することをお勧めします。残念ながら、[`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230)はまだこれをサポートしていません。次の内容で`helper.ts`ファイルを作成してください：
+コンポーネントをレンダリングするには、[`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils)と小さなsuspenseラッパーを使用することをお勧めします。残念ながら、[`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230)はまだこれをサポートしていません。次の内容で`helper.ts`ファイルを作成してください：
 
 ```ts
 import { mount, type VueWrapper as VueWrapperImport } from '@vue/test-utils'
@@ -217,10 +217,10 @@ describe('Testing Async Components', () => {
 
 ## NuxtでのVueコンポーネントのテスト
 
-Webフレームワーク[Nuxt](https://nuxt.com/)を使用している場合、WebdriverIOは自動的に[自動インポート](https://nuxt.com/docs/guide/concepts/auto-imports)機能を有効にし、VueコンポーネントやNuxtページのテストを簡単にします。ただし、設定で定義している[Nuxtモジュール](https://nuxt.com/modules)のうち、Nuxtアプリケーションへのコンテキストを必要とするものはサポートできません。
+Webフレームワーク[Nuxt](https://nuxt.com/)を使用している場合、WebdriverIOは自動的に[自動インポート](https://nuxt.com/docs/guide/concepts/auto-imports)機能を有効にし、VueコンポーネントやNuxtページのテストを簡単にします。ただし、設定で定義している[Nuxtモジュール](https://nuxt.com/modules)のうち、Nuxtアプリケーションのコンテキストを必要とするものはサポートできません。
 
-__その理由は以下の通りです：__
-- WebdriverIOはブラウザ環境だけではNuxtアプリケーションを起動できない
+__その理由は以下のとおりです：__
+- WebdriverIOはブラウザ環境のみでNuxtアプリケーションを起動することができない
 - コンポーネントテストがNuxt環境に過度に依存すると複雑さが増すため、これらのテストはe2eテストとして実行することをお勧めします
 
 :::info
@@ -231,14 +231,14 @@ WebdriverIOは、Nuxtアプリケーションでe2eテストを実行するた�
 
 ### 組み込みコンポーザブルのモック
 
-コンポーネントが[`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data)などのネイティブNuxtコンポーザブルを使用している場合、WebdriverIOはこれらの関数を自動的にモックし、その動作を変更したり、それに対してアサートしたりすることができます。例：
+コンポーネントが[`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data)などのNuxtネイティブのコンポーザブルを使用している場合、WebdriverIOはこれらの関数を自動的にモックし、その動作を変更したり、それらに対してアサーションを行ったりできるようにします。例：
 
 ```ts
 import { mocked } from '@wdio/browser-runner'
 
-// 例えば、コンポーネントが次のように`useNuxtData`を呼び出している場合
+// 例えば、コンポーネントが次のように `useNuxtData` を呼び出している場合
 // `const { data: posts } = useNuxtData('posts')`
-// テスト内でそれに対してアサートできます
+// テスト内でそれに対してアサーションを行えます
 expect(useNuxtData).toBeCalledWith('posts')
 // また、その動作を変更することもできます
 mocked(useNuxtData).mockReturnValue({
@@ -246,9 +246,9 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### サードパーティ製コンポーザブルの扱い
+### サードパーティのコンポーザブルの扱い
 
-Nuxtプロジェクトを強化できる[サードパーティ製モジュール](https://nuxt.com/modules)はすべて、自動的にモックすることができません。そのような場合は、手動でモックする必要があります。例えば、アプリケーションが[Supabase](https://nuxt.com/modules/supabase)モジュールプラグインを使用している場合：
+Nuxtプロジェクトを強化する[サードパーティモジュール](https://nuxt.com/modules)は、すべて自動的にモックすることはできません。その場合は手動でモックする必要があります。例えば、アプリケーションが[Supabase](https://nuxt.com/modules/supabase)モジュールプラグインを使用している場合：
 
 ```js title=""
 export default defineNuxtConfig({

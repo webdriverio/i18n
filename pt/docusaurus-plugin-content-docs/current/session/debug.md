@@ -1,7 +1,7 @@
 ---
 id: debug
 title: Depurar um teste com uma sessão
-description: Pause uma execução do WebdriverIO com falha e inspecione-a com wdio session, depois retome-a ou feche-a.
+description: Pause uma execução do WebdriverIO com falha e inspecione-a com wdio session, depois retome ou feche-a.
 ---
 
 `wdio run --debug=agent` pausa o worker em `await browser.debug()` e após um teste com falha, e aumenta o timeout do framework para 24 horas. A pausa abrange tanto testes Mocha quanto steps do Cucumber. A execução imprime o nome da sessão (`debug-0-0` para o primeiro worker):
@@ -13,13 +13,13 @@ npx wdio session -s debug-0-0 exec -e "await browser.getTitle()"
 npx wdio session -s debug-0-0 resume
 ```
 
-`close` nessa sessão faz o teste pausado falhar com `Session closed from wdio session`. Use resume quando o teste deve continuar. Use close quando você quiser que a execução falhe na pausa.
+`close` nessa sessão faz o teste pausado falhar com `Session closed from wdio session`. Use resume quando o teste deve continuar. Use close quando quiser que a execução falhe na pausa.
 
 `browser.debug()` sem `--debug=agent` ainda abre o [REPL](/docs/repl) dentro do teste. `--debug=agent` é o caminho que permite que outro processo, incluindo um agente de programação, controle o worker pausado com `wdio session`.
 
 ## Anexar um REPL
 
-`wdio repl --session <name>` se conecta a uma sessão que já está aberta e a mantém em execução quando você sai:
+`wdio repl --session <name>` se anexa a uma sessão que já está aberta e a mantém em execução quando você sai:
 
 ```sh
 npx wdio session open chrome https://webdriver.io
@@ -30,7 +30,7 @@ Cada linha do REPL é executada como `wdio session exec`. `.exit` imprime `Detac
 
 ## Doctor
 
-`npx wdio session doctor` verifica o Node.js, o navegador, o Appium, os SDKs e as credenciais de nuvem antes de você abrir uma sessão. `doctor <target>` verifica apenas o que esse target precisa. O processo termina com código 1 quando uma verificação falha. Uma sessão que ainda está iniciando é mantida. Uma sessão cujo processo não existe mais é removida.
+`npx wdio session doctor` verifica o Node.js, o navegador, o Appium, os SDKs e as credenciais de nuvem antes de você abrir uma sessão. `doctor <target>` verifica apenas o que esse target precisa. O processo sai com código 1 quando uma verificação falha. Uma sessão que ainda está iniciando é mantida. Uma sessão cujo processo não existe mais é removida.
 
 ## Solução de problemas
 
@@ -44,4 +44,4 @@ Cada linha do REPL é executada como `wdio session exec`. `.exit` imprime `Detac
 
 - [Depuração](/docs/debugging) — `browser.debug()`, breakpoints e testes instáveis
 - [REPL](/docs/repl) — o shell interativo
-- [wdio session](/docs/session) — abra uma sessão que não está vinculada a uma execução de testes
+- [wdio session](/docs/session) — abra uma sessão que não está anexada a uma execução de testes

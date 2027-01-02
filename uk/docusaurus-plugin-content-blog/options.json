@@ -4,11 +4,11 @@
     "description": "The title for the blog used in SEO"
   },
   "description": {
-    "message": "Блог",
+    "message": "Примітки до випусків, посібники та новини проєкту від команди WebdriverIO",
     "description": "The description for the blog used in SEO"
   },
   "sidebar.title": {
-    "message": "Останні публікації",
+    "message": "Останні дописи",
     "description": "The label for the left sidebar"
   }
 }

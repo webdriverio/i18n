@@ -1,12 +1,12 @@
 ---
 id: base-appium-configuration
 title: Grundläggande Appium-konfiguration
-description: "Installera Appium-tjänsten och Flutter finder-paketet och konfigurera den grundläggande Appium-installationen för att testa Flutter-appar med WebdriverIO."
+description: "Installera Appium-tjänsten och Flutter finder-paketet och konfigurera den grundläggande Appium-konfigurationen för att testa Flutter-appar med WebdriverIO."
 ---
 
 WebdriverIO använder Appium för att köra tester på mobila emulatorer, simulatorer och riktiga enheter. `@wdio/appium-service` hanterar automatiskt Appium-serverns livscykel under testkörningen.
 
-För allmän Appium-installation och capability-alternativ, se [Appium Service-dokumentationen](https://webdriver.io/docs/appium-service/).
+För allmän Appium-konfiguration och capability-alternativ, se [Appium Service-dokumentationen](https://webdriver.io/docs/appium-service/).
 
 ## Installera beroenden
 
@@ -22,13 +22,13 @@ Du kan installera Appium Flutter Driver (`appium-flutter-driver`) på ett av tv�
 
 #### Alternativ 1: Som ett utvecklingsberoende (rekommenderas för CI/CD)
 
-Genom att lägga till drivrutinen direkt i dina `devDependencies` säkerställer du att alla teammedlemmar och CI/CD-pipelines får drivrutinen installerad automatiskt utan att det krävs extra installationssteg:
+Genom att lägga till drivrutinen direkt i dina `devDependencies` säkerställer du att alla teammedlemmar och CI/CD-pipelines får drivrutinen installerad automatiskt utan att extra konfigurationssteg krävs:
 
 ```bash
 npm install --save-dev appium-flutter-driver
 ```
 
-> Du kan också installera alla nödvändiga paket på en gång med ett enda kommando:
+> Du kan också installera alla nödvändiga paket tillsammans med ett enda kommando:
 > ```bash
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```

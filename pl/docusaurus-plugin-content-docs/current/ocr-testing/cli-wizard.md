@@ -1,13 +1,13 @@
 ---
 id: cli-wizard
 title: Kreator CLI
-description: "Sprawdź, jaki tekst usługa OCR może znaleźć na obrazie, bez uruchamiania testu, korzystając z kreatora OCR CLI."
+description: "Sprawdź, jaki tekst usługa OCR może znaleźć na obrazie bez uruchamiania testu, korzystając z kreatora OCR CLI."
 ---
 
-Możesz sprawdzić, jaki tekst można znaleźć na obrazie, bez uruchamiania testu, korzystając z kreatora OCR CLI. Potrzebujesz jedynie:
+Możesz sprawdzić, jaki tekst można znaleźć na obrazie bez uruchamiania testu, korzystając z kreatora OCR CLI. Potrzebne są jedynie:
 
--   zainstalowanego pakietu `@wdio/ocr-service` jako zależności, zobacz [Pierwsze kroki](./getting-started)
--   obrazu, który chcesz przetworzyć
+-   zainstalowany pakiet `@wdio/ocr-service` jako zależność, zobacz [Pierwsze kroki](./getting-started)
+-   obraz, który chcesz przetworzyć
 
 Następnie uruchom poniższe polecenie, aby uruchomić kreator
 
@@ -15,35 +15,35 @@ Następnie uruchom poniższe polecenie, aby uruchomić kreator
 npx ocr-service
 ```
 
-Spowoduje to uruchomienie kreatora, który przeprowadzi Cię przez kolejne kroki wyboru obrazu oraz użycia haystacka i trybu zaawansowanego. Zadawane są następujące pytania
+Uruchomi to kreator, który przeprowadzi Cię przez kolejne kroki wyboru obrazu oraz użycia obszaru wyszukiwania (haystack) i trybu zaawansowanego. Zadawane są następujące pytania
 
-## How would you like to specify the file?
+## Jak chcesz wskazać plik?
 
-Można wybrać jedną z następujących opcji
+Można wybrać następujące opcje
 
--   Use a "file explorer"
--   Type the file path manually
+-   Użyj „eksploratora plików”
+-   Wpisz ścieżkę do pliku ręcznie
 
-### Use a "file explorer"
+### Użyj „eksploratora plików”
 
-Kreator CLI udostępnia opcję użycia „eksploratora plików” do wyszukiwania plików w systemie. Rozpoczyna on od folderu, z którego wywołujesz polecenie. Po wybraniu obrazu (użyj klawiszy strzałek i klawisza ENTER) przejdziesz do następnego pytania
+Kreator CLI udostępnia opcję użycia „eksploratora plików” do wyszukiwania plików w Twoim systemie. Rozpoczyna on od folderu, z którego wywołujesz polecenie. Po wybraniu obrazu (użyj klawiszy strzałek i klawisza ENTER) przejdziesz do kolejnego pytania
 
-### Type the file path manually
+### Wpisz ścieżkę do pliku ręcznie
 
 Jest to bezpośrednia ścieżka do pliku znajdującego się gdzieś na Twoim komputerze
 
-### Would you like to use a haystack?
+### Czy chcesz użyć obszaru wyszukiwania (haystack)?
 
-Tutaj masz możliwość wybrania obszaru, który ma zostać przetworzony. Może to przyspieszyć proces lub ograniczyć/zawęzić ilość tekstu, jaką może znaleźć silnik OCR. Musisz podać dane `x`, `y`, `width`, `height` w odpowiedzi na następujące pytania:
+Tutaj masz możliwość wybrania obszaru, który ma zostać przetworzony. Może to przyspieszyć proces lub ograniczyć/zawęzić ilość tekstu, który może znaleźć silnik OCR. Musisz podać dane `x`, `y`, `width`, `height` w odpowiedzi na następujące pytania:
 
 -   Enter the x coordinate:
 -   Enter the y coordinate:
 -   Enter the width:
 -   Enter the height:
 
-## Do you want to use the advanced mode?
+## Czy chcesz użyć trybu zaawansowanego?
 
-Tryb zaawansowany zawiera dodatkowe funkcje, takie jak:
+Tryb zaawansowany będzie zawierał dodatkowe funkcje, takie jak:
 
 -   ustawianie kontrastu
 -   więcej w przyszłości

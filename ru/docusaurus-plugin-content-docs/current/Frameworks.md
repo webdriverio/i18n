@@ -1,20 +1,20 @@
 ---
 id: frameworks
 title: Фреймворки
-description: "Настройте Mocha, Jasmine или Cucumber.js в качестве тестового фреймворка для WDIO testrunner или интегрируйте сторонние фреймворки, такие как Serenity/JS."
+description: "Настройте Mocha, Jasmine, Cucumber.js или Vitest в качестве тестового фреймворка для WDIO testrunner или интегрируйте сторонние фреймворки, такие как Serenity/JS."
 ---
 
-WebdriverIO Runner имеет встроенную поддержку [Mocha](http://mochajs.org/), [Jasmine](http://jasmine.github.io/) и [Cucumber.js](https://cucumber.io/). Вы также можете интегрировать его со сторонними open-source фреймворками, такими как [Serenity/JS](#using-serenityjs).
+WebdriverIO Runner имеет встроенную поддержку [Mocha](http://mochajs.org/), [Jasmine](http://jasmine.github.io/), [Cucumber.js](https://cucumber.io/) и [Vitest](vitest-framework). Вы также можете интегрировать его со сторонними фреймворками с открытым исходным кодом, такими как [Serenity/JS](#using-serenityjs).
 
 :::tip Интеграция WebdriverIO с тестовыми фреймворками
-Чтобы интегрировать WebdriverIO с тестовым фреймворком, вам понадобится пакет-адаптер, доступный в NPM.
-Обратите внимание, что пакет-адаптер должен быть установлен в том же месте, где установлен WebdriverIO.
+Для интеграции WebdriverIO с тестовым фреймворком вам понадобится пакет-адаптер, доступный в NPM.
+Обратите внимание, что пакет-адаптер должен быть установлен там же, где установлен WebdriverIO.
 Поэтому, если вы установили WebdriverIO глобально, обязательно установите пакет-адаптер тоже глобально.
 :::
 
-Интеграция WebdriverIO с тестовым фреймворком позволяет получить доступ к экземпляру WebDriver с помощью глобальной переменной `browser`
-в ваших файлах спецификаций или определениях шагов.
-Обратите внимание, что WebdriverIO также позаботится о создании и завершении сессии Selenium, так что вам не нужно делать это
+Интеграция WebdriverIO с тестовым фреймворком позволяет получить доступ к экземпляру WebDriver через глобальную переменную `browser`
+в ваших spec-файлах или определениях шагов.
+Обратите внимание, что WebdriverIO также позаботится о создании и завершении сессии Selenium, поэтому вам не нужно делать это
 самостоятельно.
 
 ## Использование Mocha
@@ -25,7 +25,7 @@ WebdriverIO Runner имеет встроенную поддержку [Mocha](ht
 npm install @wdio/mocha-framework --save-dev
 ```
 
-По умолчанию WebdriverIO предоставляет встроенную [библиотеку утверждений](assertion), которой можно сразу начать пользоваться:
+По умолчанию WebdriverIO предоставляет встроенную [библиотеку утверждений](assertion), которую можно использовать сразу:
 
 ```js
 describe('my awesome website', () => {
@@ -38,7 +38,7 @@ describe('my awesome website', () => {
 
 WebdriverIO v10 поставляется с [Mocha 12](https://mochajs.org/) и поддерживает [интерфейсы](https://mochajs.org/#interfaces) Mocha `BDD` (по умолчанию), `TDD` и `QUnit`.
 
-Если вы предпочитаете писать спецификации в стиле TDD, установите свойство `ui` в конфигурации `mochaOpts` в значение `tdd`. Теперь ваши тестовые файлы должны быть написаны так:
+Если вы хотите писать спецификации в стиле TDD, установите свойство `ui` в конфигурации `mochaOpts` в значение `tdd`. Теперь ваши тестовые файлы должны выглядеть так:
 
 ```js
 suite('my awesome website', () => {
@@ -49,19 +49,19 @@ suite('my awesome website', () => {
 })
 ```
 
-Если вы хотите задать другие специфичные для Mocha настройки, вы можете сделать это с помощью ключа `mochaOpts` в вашем файле конфигурации. Список всех опций можно найти на [сайте проекта Mocha](https://mochajs.org/api/mocha).
+Если вы хотите задать другие специфичные для Mocha настройки, это можно сделать с помощью ключа `mochaOpts` в файле конфигурации. Список всех опций можно найти на [сайте проекта Mocha](https://mochajs.org/api/mocha).
 
 __Примечание:__ WebdriverIO не поддерживает устаревшее использование колбэков `done` в Mocha:
 
 ```js
 it('should test something', (done) => {
-    done() // throws "done is not a function"
+    done() // выбрасывает "done is not a function"
 })
 ```
 
 ### Опции Mocha
 
-Следующие опции можно применить в вашем `wdio.conf.js` для настройки окружения Mocha. __Примечание:__ поддерживаются не все опции Mocha. `parallel` по-прежнему относится к собственному пулу воркеров Mocha и здесь вызовет ошибку — WDIO testrunner уже распараллеливает спецификации по capabilities и воркерам. CLI Mocha 12 также перешёл с yargs на `util.parseArgs` из Node; это влияет только на прямой вызов `mocha`, но не на `mochaOpts`, передаваемые через `wdio`. Вы можете передавать эти опции фреймворка как аргументы, например:
+Следующие опции можно задать в вашем `wdio.conf.js` для настройки окружения Mocha. __Примечание:__ поддерживаются не все опции Mocha. `parallel` по-прежнему относится к собственному пулу воркеров Mocha и здесь вызовет ошибку — WDIO testrunner уже распараллеливает спецификации по capabilities и воркерам. Чтобы одновременно запускать тесты одного spec-файла, используйте [`parallelMode`](#parallelmode). CLI Mocha 12 также перешёл с yargs на `util.parseArgs` из Node; это затрагивает только прямой вызов `mocha`, но не `mochaOpts`, передаваемые через `wdio`. Эти опции фреймворка можно передавать как аргументы, например:
 
 ```sh
 wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts.checkLeaks
@@ -99,7 +99,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 <Option type="boolean" default="false">
 
-Прервать выполнение после первого упавшего теста.
+Прерывать выполнение после первого упавшего теста.
 
 </Option>
 
@@ -123,7 +123,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 <Option type="boolean" default="true">
 
-Сообщать о каждом тесте, пропущенном из-за упавшего хука `before` или `beforeEach`, как о провале. WebdriverIO включает эту опцию, чтобы сломанный хук настройки был виден в каждой пропущенной им спецификации. Установите значение `false`, чтобы сообщать только о хуке.
+Сообщать о каждом тесте, пропущенном из-за упавшего хука `before` или `beforeEach`, как о провале. WebdriverIO включает эту опцию, чтобы сломанный хук подготовки был виден в каждой пропущенной им спецификации. Установите значение `false`, чтобы сообщать только о хуке.
 
 </Option>
 
@@ -183,6 +183,22 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
+#### maxParallelContexts
+
+<Option type="number" default="os.cpus().length">
+
+Количество тестов, выполняемых одновременно, когда задана опция [`parallelMode`](#parallelmode). См. [Параллельные тесты в spec-файле](./ParallelTests.md#options).
+
+</Option>
+
+#### parallelMode
+
+<Option type="'contexts' | 'userContexts'" default="undefined">
+
+Запускать тесты spec-файла одновременно, каждый в собственном контексте просмотра WebDriver BiDi. `'contexts'` разделяет cookies и хранилище между тестами, `'userContexts'` изолирует их. Требует capability `'wdio:experimentalBiDiCommands': true`. `bail` и `retries` в этом режиме не поддерживаются. См. [Параллельные тесты в spec-файле](./ParallelTests.md).
+
+</Option>
+
 #### retries
 
 <Option type="number" default="0">
@@ -195,7 +211,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 <Option type="number" default="30000">
 
-Пороговое значение тайм-аута (в мс).
+Пороговое значение таймаута (в мс).
 
 </Option>
 
@@ -207,11 +223,11 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 npm install @wdio/jasmine-framework --save-dev
 ```
 
-Затем вы можете настроить окружение Jasmine, задав свойство `jasmineOpts` в вашей конфигурации. Список всех опций можно найти на [сайте проекта Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
+Затем вы можете настроить окружение Jasmine, задав свойство `jasmineOpts` в конфигурации. Список всех опций можно найти на [сайте проекта Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
 
 ### Опции Jasmine
 
-Следующие опции можно применить в вашем `wdio.conf.js` для настройки окружения Jasmine с помощью свойства `jasmineOpts`. Подробнее об этих опциях конфигурации см. в [документации Jasmine](https://jasmine.github.io/api/edge/Configuration). Вы можете передавать эти опции фреймворка как аргументы, например:
+Следующие опции можно задать в вашем `wdio.conf.js` для настройки окружения Jasmine с помощью свойства `jasmineOpts`. Подробнее об этих опциях конфигурации см. в [документации Jasmine](https://jasmine.github.io/api/edge/Configuration). Эти опции фреймворка можно передавать как аргументы, например:
 
 ```sh
 wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoExpectations --no-jasmineOpts.random
@@ -233,7 +249,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 <Option type="number" default="60000">
 
-Интервал тайм-аута по умолчанию для операций Jasmine.
+Интервал таймаута по умолчанию для операций Jasmine.
 
 </Option>
 
@@ -241,7 +257,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 <Option type="string[]" default="[]">
 
-Массив путей к файлам (и glob-шаблонов) относительно spec_dir, которые подключаются перед спецификациями jasmine.
+Массив путей к файлам (и glob-шаблонов) относительно spec_dir, подключаемых перед спецификациями jasmine.
 
 </Option>
 
@@ -257,7 +273,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 <Option type="boolean" default="false">
 
-Нужно ли рандомизировать порядок выполнения спецификаций. В самом Jasmine значение по умолчанию — `true`, но WebdriverIO запускает спецификации по порядку, если вы не установите эту опцию.
+Выполнять ли спецификации в случайном порядке. Собственное значение по умолчанию в Jasmine — `true`, но WebdriverIO запускает спецификации по порядку, если вы не задали эту опцию.
 
 </Option>
 
@@ -265,7 +281,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 <Option type="Function" default="null">
 
-Seed, используемый как основа для рандомизации. Значение null приводит к тому, что seed определяется случайным образом в начале выполнения.
+Начальное значение (seed), используемое в качестве основы для рандомизации. Null приводит к тому, что seed определяется случайным образом в начале выполнения.
 
 </Option>
 
@@ -273,7 +289,7 @@ Seed, используемый как основа для рандомизаци
 
 <Option type="boolean" default="false">
 
-Нужно ли считать спецификацию проваленной, если в ней не было выполнено ни одного ожидания. По умолчанию спецификация без ожиданий считается пройденной. Установка значения true приведёт к тому, что такая спецификация будет считаться проваленной.
+Считать ли спецификацию проваленной, если в ней не было выполнено ни одного ожидания. По умолчанию спецификация без ожиданий считается пройденной. Значение true приведёт к тому, что такая спецификация будет считаться проваленной.
 
 </Option>
 
@@ -281,7 +297,7 @@ Seed, используемый как основа для рандомизаци
 
 <Option type="boolean" default="false">
 
-Останавливать спецификацию на первом проваленном ожидании. Проваленный синхронный матчер сразу останавливает спецификацию, а ожидаемый (awaited) асинхронный матчер останавливает её, когда его промис завершится. Остальные спецификации продолжают выполняться.
+Останавливать спецификацию на первом проваленном ожидании. Проваленный синхронный матчер останавливает спецификацию сразу, а асинхронный матчер с `await` — когда его промис завершится. Остальные спецификации продолжают выполняться.
 
 </Option>
 
@@ -297,7 +313,7 @@ Seed, используемый как основа для рандомизаци
 
 <Option type="string|Regexp" default="null">
 
-Запускать только тесты, соответствующие этой строке или регулярному выражению. (Применимо, только если не задана пользовательская функция `specFilter`)
+Запускать только тесты, соответствующие этой строке или регулярному выражению. (Применимо только если не задана пользовательская функция `specFilter`)
 
 </Option>
 
@@ -305,7 +321,7 @@ Seed, используемый как основа для рандомизаци
 
 <Option type="boolean" default="false">
 
-Если true, инвертирует совпадающие тесты и запускает только тесты, которые не соответствуют выражению, используемому в `grep`. (Применимо, только если не задана пользовательская функция `specFilter`)
+Если true, инвертирует подходящие тесты и запускает только те, которые не соответствуют выражению, заданному в `grep`. (Применимо только если не задана пользовательская функция `specFilter`)
 
 </Option>
 
@@ -313,7 +329,7 @@ Seed, используемый как основа для рандомизаци
 
 <Option type="boolean" default="false">
 
-Останавливать файл спецификации на первой проваленной спецификации (`it`): остальные спецификации файла не запускаются, в том числе в других блоках `describe`. Другие файлы спецификаций выполняются в своих собственных воркерах и продолжают работу.
+Останавливать spec-файл на первой проваленной спецификации (`it`): остальные спецификации файла не выполняются, в том числе в других блоках `describe`. Другие spec-файлы выполняются в собственных воркерах и продолжают работу.
 
 </Option>
 
@@ -337,20 +353,20 @@ Seed, используемый как основа для рандомизаци
 
 В Jasmine глобальный `expect` объединяет матчеры Jasmine и [матчеры WebdriverIO](/docs/api/expect-webdriverio):
 
-- Матчеры Jasmine (`toBe`, `toEqual`, `toHaveBeenCalled`, …) и матчеры, которые вы добавляете с помощью `jasmine.addMatchers`, синхронны. Они возвращают `undefined`, поэтому `await` не нужен.
-- Матчеры WebdriverIO, асинхронные матчеры Jasmine (`toBeResolved`, `toBeRejectedWith`, …) и матчеры, которые вы добавляете с помощью `jasmine.addAsyncMatchers`, возвращают промис. Всегда используйте для них `await`.
+- Матчеры Jasmine (`toBe`, `toEqual`, `toHaveBeenCalled`, …) и матчеры, добавленные через `jasmine.addMatchers`, синхронны. Они возвращают `undefined`, поэтому `await` не нужен.
+- Матчеры WebdriverIO, асинхронные матчеры Jasmine (`toBeResolved`, `toBeRejectedWith`, …) и матчеры, добавленные через `jasmine.addAsyncMatchers`, возвращают промис. Всегда используйте для них `await`.
 
-Используйте `expect()` для обоих типов: он сам направляет каждый матчер в `expect` или `expectAsync` Jasmine. `await expectAsync($('#logo')).toBeDisplayed()` тоже работает. Для TypeScript `@wdio/jasmine-framework` в `types` также добавляет матчеры WebdriverIO в `expectAsync()`.
+Используйте `expect()` для обоих типов: он сам направляет каждый матчер в `expect` или `expectAsync` Jasmine. `await expectAsync($('#logo')).toBeDisplayed()` тоже работает. Для TypeScript наличие `@wdio/jasmine-framework` в `types` также добавляет матчеры WebdriverIO в `expectAsync()`.
 
 ```js
 it('checks the page', async () => {
-    expect([1, 2]).toHaveSize(2)                                   // Jasmine, sync
-    await expect($('#logo')).toHaveSize({ width: 32, height: 32 }) // WebdriverIO, async
-    await expect(loadData()).toBeResolved()                        // Jasmine async matcher
+    expect([1, 2]).toHaveSize(2)                                   // Jasmine, синхронно
+    await expect($('#logo')).toHaveSize({ width: 32, height: 32 }) // WebdriverIO, асинхронно
+    await expect(loadData()).toBeResolved()                        // асинхронный матчер Jasmine
 })
 ```
 
-`toHaveSize` существует в обеих библиотеках. Матчер WebdriverIO работает со значениями WebdriverIO: элементом, массивом элементов или `Element[]` (например, результатом `$$().filter()`), multi-remote элементом, браузером, контекстом браузинга, моком, обёрткой `some()` или промисом, таким как цепочечный `$()`. Матчер Jasmine работает со всеми остальными значениями.
+`toHaveSize` существует в обеих библиотеках. Матчер WebdriverIO работает со значениями WebdriverIO: элементом, массивом элементов или `Element[]` (например, результатом `$$().filter()`), multi-remote элементом, браузером, контекстом просмотра, моком, обёрткой `some()` или промисом, например цепочечным `$()`. Матчер Jasmine работает со всеми остальными значениями.
 
 Асимметричные матчеры обеих библиотек работают как в матчерах Jasmine, так и в матчерах WebdriverIO: `jasmine.any()`, `jasmine.objectContaining()`, `jasmine.stringMatching()`, … и `expect.any()`, `expect.stringContaining()`, `expect.oneOf()`, `expect.multiRemote()`, `expect.not.stringContaining()`, …. Чтобы использовать `some()`, импортируйте его:
 
@@ -360,7 +376,7 @@ import { some } from 'expect-webdriverio/api'
 await expect(some($$('li'))).toHaveAttribute('data-state', 'on')
 ```
 
-Части `expect` из Jest недоступны с Jasmine: матчеры, существующие только в Jest, такие как `toStrictEqual` или `toHaveLength`, и `expect.soft()`. Чтобы добавить пользовательский матчер, используйте `expect.extend()` в файле спецификации или в хуке `before` (см. [Пользовательские матчеры](/docs/custommatchers)), либо `jasmine.addMatchers` для синхронного матчера и `jasmine.addAsyncMatchers` для асинхронного.
+Части `expect`, относящиеся к Jest, недоступны с Jasmine: матчеры, существующие только в Jest, такие как `toStrictEqual` или `toHaveLength`, а также `expect.soft()`. Чтобы добавить собственный матчер, используйте `expect.extend()` в spec-файле или в хуке `before` (см. [Пользовательские матчеры](/docs/custommatchers)), либо `jasmine.addMatchers` для синхронного матчера и `jasmine.addAsyncMatchers` для асинхронного.
 
 Для TypeScript добавьте `jasmine` в `types`, см. [Настройка TypeScript](/docs/typescript).
 
@@ -376,19 +392,19 @@ npm install @wdio/cucumber-framework --save-dev
 
 Опции для Cucumber можно задать в файле конфигурации с помощью `cucumberOpts`. Полный список опций смотрите [здесь](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-cucumber-framework#cucumberopts-options). Адаптер использует Cucumber 13. `tagExpression` удалён; для фильтрации используйте `tags`. См. [руководство по миграции на v10](v10-migration#cucumber).
 
-Чтобы быстро начать работу с Cucumber, взгляните на наш проект [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate), который поставляется со всеми необходимыми для начала определениями шагов, и вы сразу сможете писать feature-файлы.
+Чтобы быстро начать работу с Cucumber, взгляните на наш проект [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate), который содержит все необходимые для старта определения шагов, и вы сразу сможете писать feature-файлы.
 
 ### Опции Cucumber
 
-Следующие опции можно применить в вашем `wdio.conf.js` для настройки окружения Cucumber с помощью свойства `cucumberOpts`:
+Следующие опции можно задать в вашем `wdio.conf.js` для настройки окружения Cucumber с помощью свойства `cucumberOpts`:
 
 :::tip Настройка опций через командную строку
-`cucumberOpts`, например пользовательские `tags` для фильтрации тестов, можно указать через командную строку. Это делается с использованием формата `cucumberOpts.{optionName}="value"`.
+`cucumberOpts`, например пользовательские `tags` для фильтрации тестов, можно указывать через командную строку. Для этого используется формат `cucumberOpts.{optionName}="value"`.
 
 Например, если вы хотите запустить только тесты, помеченные тегом `@smoke`, можно использовать следующую команду:
 
 ```sh
-# When you only want to run tests that hold the tag "@smoke"
+# Когда нужно запустить только тесты с тегом "@smoke"
 npx wdio run ./wdio.conf.js --cucumberOpts.tags="@smoke"
 npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberOpts.failFast
 ```
@@ -399,7 +415,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 #### backtrace
 
-<Option type="Boolean" default="true">
+<Option type="Boolean" default="false">
 
 Показывать полную трассировку для ошибок.
 
@@ -409,7 +425,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 <Option type="string[]" default="[]">
 
-Подключать модули перед подключением любых вспомогательных файлов.
+Подключать модули перед подключением любых файлов поддержки.
 
 </Option>
 Пример:
@@ -417,7 +433,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 ```js
 cucumberOpts: {
     requireModule: ['@babel/register']
-    // or
+    // или
     requireModule: [
         [
             '@babel/register',
@@ -442,7 +458,7 @@ cucumberOpts: {
 
 <Option type="RegExp[]" default="[]">
 
-Выполнять только сценарии, имя которых соответствует выражению (можно повторять).
+Выполнять только сценарии, имя которых соответствует выражению (можно указывать несколько раз).
 
 </Option>
 
@@ -450,7 +466,7 @@ cucumberOpts: {
 
 <Option type="string[]" default="[]">
 
-Подключать файлы с вашими определениями шагов перед выполнением фич. Вы также можете указать glob-шаблон для ваших определений шагов.
+Подключать файлы, содержащие определения шагов, перед выполнением фич. Можно также указать glob-шаблон для определений шагов.
 
 </Option>
 Пример:
@@ -465,7 +481,7 @@ cucumberOpts: {
 
 <Option type="String[]" default="[]">
 
-Пути к вашему вспомогательному коду, для ESM.
+Пути к вашему коду поддержки для ESM.
 
 </Option>
 Пример:
@@ -478,9 +494,9 @@ cucumberOpts: {
 
 #### strict
 
-<Option type="boolean" default="false">
+<Option type="boolean" default="true">
 
-Завершать с ошибкой, если есть неопределённые или отложенные шаги.
+Проваливать запуск при наличии отложенного (pending) шага. Значение по умолчанию — `true`, как и в Cucumber. Репортеры по-прежнему показывают шаг как отложенный (Cucumber показывает его как предупреждение), а воркер выводит предупреждение с названиями сценариев, содержащих отложенный шаг или хук. Неопределённый шаг проваливает запуск и без `strict`, если только [`ignoreUndefinedDefinitions`](#ignoreundefineddefinitions) не равен `true`.
 
 </Option>
 
@@ -488,16 +504,16 @@ cucumberOpts: {
 
 <Option type="String" default="">
 
-Выполнять только фичи или сценарии с тегами, соответствующими выражению.
+Выполнять только фичи или сценарии с тегами, соответствующими выражению. Feature-файл без подходящих сценариев помечается как пропущенный и не запускает сессию браузера.
 Подробнее см. в [документации Cucumber](https://docs.cucumber.io/cucumber/api/#tag-expressions).
 
 </Option>
 
 #### timeout
 
-<Option type="Number" default="30000">
+<Option type="Number" default="60000">
 
-Тайм-аут в миллисекундах для определений шагов.
+Таймаут в миллисекундах для определений шагов.
 
 </Option>
 
@@ -505,15 +521,15 @@ cucumberOpts: {
 
 <Option type="Number" default="0">
 
-Укажите количество повторных попыток для упавших тест-кейсов.
+Количество повторных попыток для упавших тест-кейсов.
 
 </Option>
 
 #### retryTagFilter
 
-<Option type="RegExp">
+<Option type="String">
 
-Повторять только фичи или сценарии с тегами, соответствующими выражению (можно повторять). Эта опция требует указания '--retry'.
+Повторять только сценарии с тегами, соответствующими выражению тегов. Требует [`retry`](#retry).
 
 </Option>
 
@@ -529,7 +545,7 @@ cucumberOpts: {
 
 <Option type="String" default="defined">
 
-Запускать тесты в заданном / случайном порядке
+Запускать сценарии в порядке feature-файлов (`'defined'`) или в случайном порядке (`'random'`). С `'random:<seed>'`, например `'random:42'`, случайный порядок одинаков при каждом запуске. С `'random'` в логе отображается seed запуска (`Random order using seed: 42`).
 
 </Option>
 
@@ -538,7 +554,7 @@ cucumberOpts: {
 <Option type="string[]">
 
 Имя и путь к выходному файлу используемого форматтера.
-WebdriverIO в основном поддерживает только те [форматтеры](https://github.com/cucumber/cucumber-js/blob/main/docs/formatters.md), которые записывают вывод в файл.
+WebdriverIO в первую очередь поддерживает только те [форматтеры](https://github.com/cucumber/cucumber-js/blob/main/docs/formatters.md), которые записывают вывод в файл. Форматтеры не работают с [`parallelMode`](#parallelmode-1).
 
 </Option>
 
@@ -563,7 +579,7 @@ WebdriverIO в основном поддерживает только те [фо
 
 <Option type="Boolean" default="false">
 
-Рассматривать неопределённые определения как предупреждения.
+Сообщать о неопределённом шаге как об отложенном, с ` (undefined step)` в конце его заголовка, и не проваливать из-за него запуск.
 
 </Option>
 ***Обратите внимание, что это опция, специфичная для @wdio/cucumber-framework, и сам cucumber-js её не распознаёт***<br/>
@@ -572,36 +588,87 @@ WebdriverIO в основном поддерживает только те [фо
 
 <Option type="Boolean" default="false">
 
-Рассматривать неоднозначные определения как ошибки.
+Сообщать о неоднозначном шаге (шаге, которому соответствует более одного определения шага) как о проваленном, со списком подходящих определений шагов. При `false` шаг помечается как пропущенный, а список указывается в качестве причины. В обоих случаях запуск проваливается. Исключение: без `parallelMode` запуск проходит при `ignoreUndefinedDefinitions: true` и `failAmbiguousDefinitions: false`.
 
 </Option>
 ***Обратите внимание, что это опция, специфичная для @wdio/cucumber-framework, и сам cucumber-js её не распознаёт***<br/>
 
-#### profile
+#### profiles
 
 <Option type="string[]" default="[]">
 
-Укажите используемый профиль.
+Профили из файла конфигурации Cucumber, которые следует использовать.
 
 </Option>
-***Обратите внимание, что в профилях поддерживаются только определённые значения (worldParameters, name, retryTagFilter), так как `cucumberOpts` имеет приоритет. Кроме того, при использовании профиля убедитесь, что указанные значения не объявлены в `cucumberOpts`.***
+Cucumber объединяет значения в следующем порядке: значения по умолчанию Cucumber, затем профили или файл конфигурации (без [`file`](#file) — файл Cucumber по умолчанию в рабочей папке, например `cucumber.js`), затем `cucumberOpts`. Таким образом, значение в `cucumberOpts` имеет приоритет над профилем, а значение профиля — над значением по умолчанию Cucumber. `tags` и `retryTagFilter` из обоих источников объединяются через `and`, а списки (например, `require`, `import`, `name`) складываются. Папка в `require` или `import` профиля не загружается (используйте glob-шаблон). `paths`, `requireModule` и `loader` из профиля или файла конфигурации не используются: feature-файлы берутся из `specs`, модули — из `cucumberOpts.requireModule`, а воркер выводит предупреждение. `parallel` и `shard` из профиля также не используются (воркерами управляет WebdriverIO), и профиль не включает `publish`: задайте его в `cucumberOpts`.
+
+#### file
+
+<Option type="string | false" default="undefined">
+
+Путь к загружаемому файлу конфигурации Cucumber (абсолютный или относительно рабочей папки) или `false`, чтобы не загружать ни один. Без этой опции Cucumber ищет свои файлы конфигурации по умолчанию.
+
+</Option>
+
+#### dryRun
+
+<Option type="Boolean" default="false">
+
+Не выполнять ни шагов, ни хуков: Cucumber только сопоставляет каждый шаг с его определениями, поэтому о неопределённых и неоднозначных шагах всё равно сообщается. Запуск не проваливается.
+
+</Option>
+
+#### worldParameters
+
+<Option type="object" default="{}">
+
+Параметры для вашего World, доступные как `this.parameters`.
+
+</Option>
+
+#### scenarioLevelReporter
+
+<Option type="Boolean" default="false">
+
+Сообщать о каждом сценарии как об одном тесте. О его шагах и хуках не сообщается. `BeforeAll` / `AfterAll` по-прежнему отображаются как хуки фичи.
+
+</Option>
+***Обратите внимание, что это опция, специфичная для @wdio/cucumber-framework, и сам cucumber-js её не распознаёт***<br/>
+
+#### parallelMode
+
+<Option type="'contexts' | 'userContexts'" default="undefined">
+
+Запускать сценарии feature-файла одновременно, каждый в собственном контексте просмотра WebDriver BiDi. `'contexts'` разделяет cookies и хранилище между сценариями, `'userContexts'` изолирует их. Требует capability `'wdio:experimentalBiDiCommands': true`. См. [Параллельные тесты в spec-файле](./ParallelTests.md).
+
+</Option>
+***Обратите внимание, что это опция, специфичная для @wdio/cucumber-framework, и сам cucumber-js её не распознаёт***<br/>
+
+#### maxParallelContexts
+
+<Option type="number" default="os.cpus().length">
+
+Количество сценариев, выполняемых одновременно, когда задана опция [`parallelMode`](#parallelmode-1). См. [Параллельные тесты в spec-файле](./ParallelTests.md#options).
+
+</Option>
+***Обратите внимание, что это опция, специфичная для @wdio/cucumber-framework, и сам cucumber-js её не распознаёт***<br/>
 
 ### Пропуск тестов в cucumber
 
-Обратите внимание, что если вы хотите пропустить тест, используя обычные возможности фильтрации тестов cucumber, доступные в `cucumberOpts`, то он будет пропущен для всех браузеров и устройств, настроенных в capabilities. Чтобы иметь возможность пропускать сценарии только для определённых комбинаций capabilities без запуска сессии, если в этом нет необходимости, webdriverio предоставляет следующий специальный синтаксис тегов для cucumber:
+Обратите внимание, что если вы хотите пропустить тест с помощью обычных возможностей фильтрации тестов cucumber, доступных в `cucumberOpts`, это будет сделано для всех браузеров и устройств, настроенных в capabilities. Чтобы иметь возможность пропускать сценарии только для определённых комбинаций capabilities, не запуская сессию без необходимости, webdriverio предоставляет следующий специальный синтаксис тегов для cucumber:
 
 `@skip([condition])`
 
-где condition — это необязательная комбинация свойств capabilities с их значениями, при совпадении **всех** из которых помеченный сценарий или фича будут пропущены. Конечно, вы можете добавить несколько тегов к сценариям и фичам, чтобы пропускать тесты при нескольких различных условиях.
+где condition — необязательная комбинация свойств capabilities с их значениями, при совпадении **всех** из которых помеченный сценарий или фича будет пропущен. Конечно, вы можете добавить несколько тегов к сценариям и фичам, чтобы пропускать тесты при нескольких разных условиях.
 
-Вы также можете использовать аннотацию '@skip', чтобы пропускать тесты без изменения `tags`. В этом случае пропущенные тесты будут отображаться в отчёте о тестировании.
+Вы также можете использовать аннотацию '@skip', чтобы пропускать тесты, не изменяя `tags`. В этом случае пропущенные тесты будут отображаться в отчёте о тестировании.
 
 Вот несколько примеров этого синтаксиса:
 - `@skip` или `@skip()`: всегда пропускает помеченный элемент
 - `@skip(browserName="chrome")`: тест не будет выполняться в браузерах chrome.
 - `@skip(browserName="firefox";platformName="linux")`: пропустит тест при выполнении в firefox на linux.
-- `@skip(browserName=["chrome","firefox"])`: помеченные элементы будут пропущены как для браузера chrome, так и для firefox.
-- `@skip(browserName=/i.*explorer/)`: capabilities с браузерами, соответствующими регулярному выражению, будут пропущены (например, `iexplorer`, `internet explorer`, `internet-explorer`, ...).
+- `@skip(browserName=["chrome","firefox"])`: помеченные элементы будут пропущены как для chrome, так и для firefox.
+- `@skip(browserName=/i.*explorer/)`: будут пропущены capabilities с браузерами, соответствующими регулярному выражению (например, `iexplorer`, `internet explorer`, `internet-explorer`, ...).
 
 ### Импорт хелперов определения шагов
 
@@ -611,7 +678,7 @@ WebdriverIO в основном поддерживает только те [фо
 import { Given, When, Then } from '@cucumber/cucumber'
 ```
 
-Если же вы уже используете Cucumber для других типов тестов, не связанных с WebdriverIO, и применяете для них определённую версию, вам нужно импортировать эти хелперы в ваших e2e-тестах из пакета WebdriverIO Cucumber, например:
+Если же вы уже используете Cucumber для других типов тестов, не связанных с WebdriverIO, с определённой версией, вам нужно импортировать эти хелперы в ваших e2e-тестах из пакета WebdriverIO Cucumber, например:
 
 ```js
 import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
@@ -621,15 +688,15 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 ### Публикация отчёта
 
-Cucumber предоставляет возможность публиковать отчёты о запусках тестов на `https://reports.cucumber.io/`, что можно контролировать либо установкой флага `publish` в `cucumberOpts`, либо настройкой переменной окружения `CUCUMBER_PUBLISH_TOKEN`. Однако при использовании `WebdriverIO` для выполнения тестов у этого подхода есть ограничение: отчёты обновляются отдельно для каждого feature-файла, что затрудняет просмотр сводного отчёта.
+Cucumber предоставляет возможность публиковать отчёты о запусках тестов на `https://reports.cucumber.io/`, что можно контролировать либо с помощью флага `publish` в `cucumberOpts`, либо путём настройки переменной окружения `CUCUMBER_PUBLISH_TOKEN`. Однако при использовании `WebdriverIO` для выполнения тестов у этого подхода есть ограничение: отчёты обновляются отдельно для каждого feature-файла, что затрудняет просмотр сводного отчёта.
 
-Чтобы обойти это ограничение, мы добавили в `@wdio/cucumber-framework` основанный на промисах метод `publishCucumberReport`. Этот метод следует вызывать в хуке `onComplete`, который является оптимальным местом для его вызова. `publishCucumberReport` требует указания каталога, в котором хранятся отчёты cucumber message.
+Чтобы обойти это ограничение, мы добавили в `@wdio/cucumber-framework` основанный на промисах метод `publishCucumberReport`. Этот метод следует вызывать в хуке `onComplete`, который является оптимальным местом для его вызова. `publishCucumberReport` принимает на вход директорию, в которой хранятся отчёты cucumber message.
 
-Вы можете генерировать отчёты `cucumber message`, настроив опцию `format` в ваших `cucumberOpts`. Настоятельно рекомендуется указывать динамическое имя файла в опции формата `cucumber message`, чтобы избежать перезаписи отчётов и гарантировать точную запись каждого запуска тестов.
+Вы можете генерировать отчёты `cucumber message`, настроив опцию `format` в вашем `cucumberOpts`. Настоятельно рекомендуется указывать динамическое имя файла в опции формата `cucumber message`, чтобы предотвратить перезапись отчётов и обеспечить точную запись каждого запуска тестов.
 
-Перед использованием этой функции обязательно установите следующие переменные окружения:
+Перед использованием этой функции обязательно задайте следующие переменные окружения:
 - CUCUMBER_PUBLISH_REPORT_URL: URL, по которому вы хотите опубликовать отчёт Cucumber. Если не указан, будет использован URL по умолчанию 'https://messages.cucumber.io/api/reports'.
-- CUCUMBER_PUBLISH_REPORT_TOKEN: токен авторизации, необходимый для публикации отчёта. Если этот токен не установлен, функция завершится без публикации отчёта.
+- CUCUMBER_PUBLISH_REPORT_TOKEN: токен авторизации, необходимый для публикации отчёта. Если этот токен не задан, функция завершится без публикации отчёта.
 
 Вот пример необходимых настроек и кода для реализации:
 
@@ -638,9 +705,9 @@ import { v4 as uuidv4 } from 'uuid'
 import { publishCucumberReport } from '@wdio/cucumber-framework';
 
 export const config = {
-    // ... Other Configuration Options
+    // ... Другие опции конфигурации
     cucumberOpts: {
-        // ... Cucumber Options Configuration
+        // ... Настройка опций Cucumber
         format: [
             ['message', `./reports/${uuidv4()}.ndjson`],
             ['json', './reports/test-report.json']
@@ -652,19 +719,49 @@ export const config = {
 }
 ```
 
-Обратите внимание, что `./reports/` — это каталог, в котором будут храниться отчёты `cucumber message`.
+Обратите внимание, что `./reports/` — это директория, в которой будут храниться отчёты `cucumber message`.
+
+## Использование Vitest
+
+`@wdio/vitest-framework` запускает спецификации, написанные с синтаксисом [Vitest](https://vitest.dev/), через WDIO testrunner. Используйте его, если вам нужен API Vitest, особенно [фикстуры](pageobjects#page-objects-as-fixtures) и `test.concurrent`. В остальных случаях выбором по умолчанию является Mocha. Руководство по [фреймворку Vitest](vitest-framework) описывает опции, глобальные переменные, хуки, моки, снапшоты, повторы и ограничения.
+
+Для нового E2E-проекта для веба или мобильных устройств выполните `npm init wdio@latest . -- --framework vitest` или выберите Vitest в мастере настройки. Для существующего проекта выполните `npx wdio install framework vitest`. Эта команда устанавливает адаптер и `vitest` и задаёт `framework: 'vitest'`. Она не добавляет `vitestOpts`.
+
+Чтобы установить пакеты самостоятельно, выполните следующие шаги.
+
+Установите пакет-адаптер, `@wdio/local-runner` и `vitest` из NPM:
+
+```bash npm2yarn
+npm install @wdio/vitest-framework @wdio/local-runner vitest --save-dev
+```
+
+Затем задайте `framework: 'vitest'` в вашем [файле конфигурации](configurationfile):
+
+```ts title="wdio.conf.ts"
+export const config: WebdriverIO.Config = {
+    framework: 'vitest',
+    specs: ['./test/specs/**/*.spec.ts'],
+    baseUrl: 'https://the-internet.herokuapp.com',
+    capabilities: [{ browserName: 'chrome', webSocketUrl: true, 'wdio:experimentalBiDiCommands': true }],
+    vitestOpts: {
+        parallelMode: 'userContexts'
+    }
+}
+```
+
+Запустите с помощью `npx wdio run wdio.conf.ts`.
 
 ## Использование Serenity/JS
 
-[Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) — это open-source фреймворк, созданный для того, чтобы сделать приёмочное и регрессионное тестирование сложных программных систем быстрее, удобнее для совместной работы и проще в масштабировании.
+[Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) — это фреймворк с открытым исходным кодом, призванный сделать приёмочное и регрессионное тестирование сложных программных систем быстрее, более совместным и легче масштабируемым.
 
-Для наборов тестов WebdriverIO Serenity/JS предлагает:
+Для тестовых наборов WebdriverIO Serenity/JS предлагает:
 - [Расширенную отчётность](https://serenity-js.org/handbook/reporting/?pk_campaign=wdio8&pk_source=webdriver.io) — вы можете использовать Serenity/JS
   как прямую замену любого встроенного фреймворка WebdriverIO для создания подробных отчётов о выполнении тестов и живой документации вашего проекта.
-- [API паттерна Screenplay](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) — чтобы сделать ваш тестовый код переносимым и повторно используемым в разных проектах и командах,
+- [API Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) — чтобы сделать ваш тестовый код переносимым и переиспользуемым между проектами и командами,
   Serenity/JS предоставляет необязательный [слой абстракции](https://serenity-js.org/api/webdriverio?pk_campaign=wdio8&pk_source=webdriver.io) поверх нативных API WebdriverIO.
-- [Интеграционные библиотеки](https://serenity-js.org/api/core/?pk_campaign=wdio8&pk_source=webdriver.io) — для наборов тестов, следующих паттерну Screenplay,
-  Serenity/JS также предоставляет необязательные интеграционные библиотеки, которые помогут вам писать [API-тесты](https://serenity-js.org/api/rest/?pk_campaign=wdio8&pk_source=webdriver.io),
+- [Библиотеки интеграции](https://serenity-js.org/api/core/?pk_campaign=wdio8&pk_source=webdriver.io) — для тестовых наборов, следующих Screenplay Pattern,
+  Serenity/JS также предоставляет необязательные библиотеки интеграции, помогающие писать [API-тесты](https://serenity-js.org/api/rest/?pk_campaign=wdio8&pk_source=webdriver.io),
   [управлять локальными серверами](https://serenity-js.org/api/local-server/?pk_campaign=wdio8&pk_source=webdriver.io), [выполнять утверждения](https://serenity-js.org/api/assertions/?pk_campaign=wdio8&pk_source=webdriver.io) и многое другое!
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
@@ -697,41 +794,41 @@ import { WebdriverIOConfig } from '@serenity-js/webdriverio';
 
 export const config: WebdriverIOConfig = {
 
-    // Укажите WebdriverIO использовать фреймворк Serenity/JS
+    // Указываем WebdriverIO использовать фреймворк Serenity/JS
     framework: '@serenity-js/webdriverio',
 
     // Конфигурация Serenity/JS
     serenity: {
-        // Настройте Serenity/JS на использование подходящего адаптера для вашего тест-раннера
+        // Настраиваем Serenity/JS на использование подходящего адаптера для вашего тест-раннера
         runner: 'cucumber',
         // runner: 'mocha',
         // runner: 'jasmine',
 
-        // Зарегистрируйте сервисы отчётности Serenity/JS, т. н. "stage crew"
+        // Регистрируем сервисы отчётности Serenity/JS, так называемую "stage crew"
         crew: [
-            // Необязательно, вывод результатов выполнения тестов в стандартный вывод
+            // Необязательно: выводить результаты выполнения тестов в стандартный вывод
             '@serenity-js/console-reporter',
 
-            // Необязательно, создание отчётов Serenity BDD и живой документации (HTML)
+            // Необязательно: создавать отчёты Serenity BDD и живую документацию (HTML)
             '@serenity-js/serenity-bdd',
             [ '@serenity-js/core:ArtifactArchiver', { outputDirectory: 'target/site/serenity' } ],
 
-            // Необязательно, автоматическое создание скриншотов при сбое взаимодействия
+            // Необязательно: автоматически делать скриншоты при сбое взаимодействия
             [ '@serenity-js/web:Photographer', { strategy: 'TakePhotosOfFailures' } ],
         ]
     },
 
-    // Настройте ваш раннер Cucumber
+    // Настройка раннера Cucumber
     cucumberOpts: {
         // см. опции конфигурации Cucumber ниже
     },
 
-    // ... или раннер Jasmine
+    // ... или раннера Jasmine
     jasmineOpts: {
         // см. опции конфигурации Jasmine ниже
     },
 
-    // ... или раннер Mocha
+    // ... или раннера Mocha
     mochaOpts: {
         // см. опции конфигурации Mocha ниже
     },
@@ -748,17 +845,17 @@ export const config: WebdriverIOConfig = {
 ```typescript title="wdio.conf.js"
 export const config = {
 
-    // Укажите WebdriverIO использовать фреймворк Serenity/JS
+    // Указываем WebdriverIO использовать фреймворк Serenity/JS
     framework: '@serenity-js/webdriverio',
 
     // Конфигурация Serenity/JS
     serenity: {
-        // Настройте Serenity/JS на использование подходящего адаптера для вашего тест-раннера
+        // Настраиваем Serenity/JS на использование подходящего адаптера для вашего тест-раннера
         runner: 'cucumber',
         // runner: 'mocha',
         // runner: 'jasmine',
 
-        // Зарегистрируйте сервисы отчётности Serenity/JS, т. н. "stage crew"
+        // Регистрируем сервисы отчётности Serenity/JS, так называемую "stage crew"
         crew: [
             '@serenity-js/console-reporter',
             '@serenity-js/serenity-bdd',
@@ -767,17 +864,17 @@ export const config = {
         ]
     },
 
-    // Настройте ваш раннер Cucumber
+    // Настройка раннера Cucumber
     cucumberOpts: {
         // см. опции конфигурации Cucumber ниже
     },
 
-    // ... или раннер Jasmine
+    // ... или раннера Jasmine
     jasmineOpts: {
         // см. опции конфигурации Jasmine ниже
     },
 
-    // ... или раннер Mocha
+    // ... или раннера Mocha
     mochaOpts: {
         // см. опции конфигурации Mocha ниже
     },
@@ -800,18 +897,18 @@ export const config = {
 ### Создание отчётов Serenity BDD и живой документации
 
 [Отчёты Serenity BDD и живая документация](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports) генерируются с помощью [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli) —
-Java-программы, которая загружается и управляется модулем [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
+Java-программы, загружаемой и управляемой модулем [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
 
-Чтобы создавать отчёты Serenity BDD, ваш набор тестов должен:
-- загрузить Serenity BDD CLI, вызвав `serenity-bdd update`, который кэширует `jar` CLI локально
+Чтобы создавать отчёты Serenity BDD, ваш тестовый набор должен:
+- загрузить Serenity BDD CLI, вызвав `serenity-bdd update`, что кэширует `jar` CLI локально
 - создавать промежуточные `.json`-отчёты Serenity BDD, зарегистрировав [`SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io) согласно [инструкциям по настройке](#configuring-serenityjs)
-- вызывать Serenity BDD CLI, когда вы хотите создать отчёт, с помощью `serenity-bdd run`
+- вызывать Serenity BDD CLI, когда нужно создать отчёт, с помощью `serenity-bdd run`
 
 Шаблон, используемый во всех [шаблонах проектов Serenity/JS](https://serenity-js.org/handbook/project-templates/?pk_campaign=wdio8&pk_source=webdriver.io#webdriverio), основан
 на использовании:
 - NPM-скрипта [`postinstall`](https://docs.npmjs.com/cli/v9/using-npm/scripts#life-cycle-operation-order) для загрузки Serenity BDD CLI
-- [`npm-failsafe`](https://www.npmjs.com/package/npm-failsafe) для запуска процесса создания отчётов, даже если сам набор тестов провалился (а именно тогда отчёты о тестах нужнее всего...).
-- [`rimraf`](https://www.npmjs.com/package/rimraf) как удобного способа удалить все отчёты о тестах, оставшиеся от предыдущего запуска
+- [`npm-failsafe`](https://www.npmjs.com/package/npm-failsafe) для запуска процесса формирования отчётов, даже если сам тестовый набор упал (а именно тогда отчёты о тестах нужны больше всего...).
+- [`rimraf`](https://www.npmjs.com/package/rimraf) как удобного способа удалить отчёты о тестах, оставшиеся от предыдущего запуска
 
 ```json title="package.json"
 {
@@ -830,18 +927,18 @@ Java-программы, которая загружается и управля
 - примерам конфигурации в [документации API `SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io),
 - [примерам Serenity/JS на GitHub](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### Использование API паттерна Screenplay в Serenity/JS
+### Использование API Screenplay Pattern в Serenity/JS
 
-[Паттерн Screenplay](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) — это инновационный, ориентированный на пользователя подход к написанию высококачественных автоматизированных приёмочных тестов. Он направляет вас к эффективному использованию уровней абстракции,
-помогает вашим тестовым сценариям отражать бизнес-язык вашей предметной области и прививает вашей команде хорошие привычки в тестировании и разработке программного обеспечения.
+[Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) — это инновационный, ориентированный на пользователя подход к написанию качественных автоматизированных приёмочных тестов. Он направляет вас к эффективному использованию уровней абстракции,
+помогает вашим тестовым сценариям отражать бизнес-язык вашей предметной области и поощряет хорошие привычки тестирования и разработки ПО в вашей команде.
 
 По умолчанию, когда вы регистрируете `@serenity-js/webdriverio` в качестве `framework` WebdriverIO,
-Serenity/JS настраивает [состав](https://serenity-js.org/api/core/class/Cast/?pk_campaign=wdio8&pk_source=webdriver.io) [актёров](https://serenity-js.org/api/core/class/Actor/?pk_campaign=wdio8&pk_source=webdriver.io) по умолчанию,
-где каждый актёр может:
+Serenity/JS настраивает [состав](https://serenity-js.org/api/core/class/Cast/?pk_campaign=wdio8&pk_source=webdriver.io) [акторов](https://serenity-js.org/api/core/class/Actor/?pk_campaign=wdio8&pk_source=webdriver.io) по умолчанию,
+где каждый актор может:
 - [`BrowseTheWebWithWebdriverIO`](https://serenity-js.org/api/webdriverio/class/BrowseTheWebWithWebdriverIO/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [`TakeNotes.usingAnEmptyNotepad()`](https://serenity-js.org/api/core/class/TakeNotes/?pk_campaign=wdio8&pk_source=webdriver.io)
 
-Этого должно быть достаточно, чтобы начать добавлять тестовые сценарии, следующие паттерну Screenplay, даже в существующий набор тестов, например:
+Этого должно быть достаточно, чтобы начать добавлять тестовые сценарии, следующие Screenplay Pattern, даже в существующий тестовый набор, например:
 
 ```typescript title="specs/example.spec.ts"
 import { actorCalled } from '@serenity-js/core'
@@ -867,7 +964,7 @@ describe('My awesome website', () => {
 })
 ```
 
-Чтобы узнать больше о паттерне Screenplay, ознакомьтесь с:
-- [Паттерн Screenplay](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)
+Чтобы узнать больше о Screenplay Pattern, ознакомьтесь с:
+- [The Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [Веб-тестирование с Serenity/JS](https://serenity-js.org/handbook/web-testing/?pk_campaign=wdio8&pk_source=webdriver.io)
 - ["BDD in Action, Second Edition"](https://www.manning.com/books/bdd-in-action-second-edition)

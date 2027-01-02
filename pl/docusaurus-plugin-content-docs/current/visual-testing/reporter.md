@@ -4,7 +4,7 @@ title: Visual Reporter
 description: "Wygeneruj i przeglądaj Visual Reporter, aby analizować różnice w testach wizualnych na podstawie danych wyjściowych JSON z @wdio/visual-service, lokalnie lub w CI."
 ---
 
-Visual Reporter to nowa funkcja wprowadzona w `@wdio/visual-service`, dostępna od wersji [v5.2.0](https://github.com/webdriverio/visual-testing/releases/tag/%40wdio%2Fvisual-service%405.2.0). Ten reporter pozwala użytkownikom wizualizować raporty różnic w formacie JSON generowane przez usługę Visual Testing i przekształcać je w format czytelny dla człowieka. Pomaga zespołom lepiej analizować wyniki testów wizualnych i zarządzać nimi, zapewniając graficzny interfejs do przeglądania danych wyjściowych.
+Visual Reporter to nowa funkcja wprowadzona w `@wdio/visual-service`, dostępna od wersji [v5.2.0](https://github.com/webdriverio/visual-testing/releases/tag/%40wdio%2Fvisual-service%405.2.0). Ten reporter pozwala użytkownikom wizualizować raporty różnic w formacie JSON generowane przez usługę Visual Testing i przekształcać je w format czytelny dla człowieka. Pomaga zespołom lepiej analizować wyniki testów wizualnych i nimi zarządzać, zapewniając graficzny interfejs do przeglądania danych wyjściowych.
 
 Aby skorzystać z tej funkcji, upewnij się, że masz wymaganą konfigurację do wygenerowania niezbędnego pliku `output.json`. Ten dokument przeprowadzi Cię przez konfigurację, uruchamianie i interpretację Visual Reportera.
 
@@ -36,7 +36,7 @@ Aby zainstalować Visual Reporter, dodaj go jako zależność deweloperską do s
 npm install @wdio/visual-reporter --save-dev
 ```
 
-Dzięki temu niezbędne pliki będą dostępne do generowania raportów z Twoich testów wizualnych.
+Zapewni to dostępność plików niezbędnych do generowania raportów z Twoich testów wizualnych.
 
 # Użycie
 
@@ -52,12 +52,12 @@ Możesz wygenerować raport za pomocą polecenia CLI, uruchamiając:
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Wymagane opcje:
+#### Opcje wymagane:
 
 -   `--jsonOutput`: Ścieżka względna do pliku `output.json` wygenerowanego przez usługę Visual Testing. Ścieżka ta jest względna wobec katalogu, z którego wykonujesz polecenie.
--   `--reportFolder`: Katalog względny, w którym zostanie zapisany wygenerowany raport. Ta ścieżka również jest względna wobec katalogu, z którego wykonujesz polecenie.
+-   `--reportFolder`: Względny katalog, w którym zostanie zapisany wygenerowany raport. Ta ścieżka również jest względna wobec katalogu, z którego wykonujesz polecenie.
 
-#### Opcje opcjonalne:
+#### Opcje dodatkowe:
 
 -   `--logLevel`: Ustaw na `debug`, aby uzyskać szczegółowe logi, szczególnie przydatne przy rozwiązywaniu problemów.
 
@@ -78,10 +78,10 @@ Spowoduje to wygenerowanie raportu we wskazanym folderze i wyświetlenie informa
 #### Wyświetlanie raportu
 
 :::warning
-Otwarcie pliku `path/to/report/index.html` bezpośrednio w przeglądarce **bez serwowania go z lokalnego serwera** **NIE** zadziała.
+Otwarcie pliku `path/to/report/index.html` bezpośrednio w przeglądarce **bez udostępnienia go z lokalnego serwera** **NIE** zadziała.
 :::
 
-Aby wyświetlić raport, musisz użyć prostego serwera, takiego jak [sirv-cli](https://www.npmjs.com/package/sirv-cli). Możesz uruchomić serwer za pomocą następującego polecenia:
+Aby wyświetlić raport, musisz użyć prostego serwera, takiego jak [sirv-cli](https://www.npmjs.com/package/sirv-cli). Serwer możesz uruchomić następującym poleceniem:
 
 ```bash
 npx sirv-cli /path/to/report --single
@@ -102,7 +102,7 @@ Możesz teraz wyświetlić raport, otwierając podany adres URL w przeglądarce.
 
 ### Korzystanie z interaktywnych pytań
 
-Alternatywnie możesz uruchomić następujące polecenie i odpowiedzieć na pytania, aby wygenerować raport:
+Alternatywnie możesz uruchomić poniższe polecenie i odpowiedzieć na pytania, aby wygenerować raport:
 
 ```bash
 npx @wdio/visual-reporter
@@ -117,10 +117,10 @@ Pytania przeprowadzą Cię przez podanie wymaganych ścieżek i opcji. Na koniec
 #### Wyświetlanie raportu
 
 :::warning
-Otwarcie pliku `path/to/report/index.html` bezpośrednio w przeglądarce **bez serwowania go z lokalnego serwera** **NIE** zadziała.
+Otwarcie pliku `path/to/report/index.html` bezpośrednio w przeglądarce **bez udostępnienia go z lokalnego serwera** **NIE** zadziała.
 :::
 
-Jeśli **nie** zdecydowałeś się uruchomić serwera za pomocą interaktywnego kreatora, nadal możesz wyświetlić raport, uruchamiając ręcznie następujące polecenie:
+Jeśli zdecydowałeś się **nie** uruchamiać serwera w interaktywnym kreatorze, nadal możesz wyświetlić raport, uruchamiając ręcznie następujące polecenie:
 
 ```bash
 npx sirv-cli /path/to/report --single
@@ -145,14 +145,14 @@ Aby zobaczyć przykład, jak wygląda raport, odwiedź nasze [demo na GitHub Pag
 
 # Interpretacja raportu wizualnego
 
-Visual Reporter zapewnia uporządkowany widok wyników Twoich testów wizualnych. Dla każdego uruchomienia testów będziesz mógł:
+Visual Reporter zapewnia uporządkowany widok wyników Twoich testów wizualnych. Dla każdego przebiegu testów będziesz mógł:
 
--   Łatwo przechodzić między przypadkami testowymi i przeglądać zbiorcze wyniki.
+-   Łatwo nawigować między przypadkami testowymi i przeglądać zagregowane wyniki.
 -   Przeglądać metadane, takie jak nazwy testów, użyte przeglądarki i wyniki porównań.
 -   Wyświetlać obrazy różnic pokazujące, gdzie wykryto różnice wizualne.
 
-Ta wizualna prezentacja upraszcza analizę wyników testów, ułatwiając identyfikowanie i eliminowanie regresji wizualnych.
+Ta wizualna reprezentacja upraszcza analizę wyników testów, ułatwiając identyfikację i eliminowanie regresji wizualnych.
 
 # Integracje z CI
 
-Pracujemy nad obsługą różnych narzędzi CI, takich jak Jenkins, GitHub Actions i inne. Jeśli chcesz nam pomóc, skontaktuj się z nami na [Discord - Visual Testing](https://discord.com/channels/1097401827202445382/1186908940286574642).
+Pracujemy nad obsługą różnych narzędzi CI, takich jak Jenkins, GitHub Actions i innych. Jeśli chcesz nam pomóc, skontaktuj się z nami na [Discord - Visual Testing](https://discord.com/channels/1097401827202445382/1186908940286574642).

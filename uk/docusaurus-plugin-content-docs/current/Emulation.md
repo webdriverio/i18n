@@ -1,9 +1,10 @@
 ---
 id: emulation
 title: Емуляція
+description: "Емулюйте геолокацію, медіафункції, user agent, мережу, локаль, часовий пояс, екран і пристрої за допомогою команди emulate."
 ---
 
-За допомогою WebdriverIO ви можете емулювати Web API, використовуючи команду [`emulate`](/docs/api/browser/emulate), щоб повертати власні значення, які допомагають емулювати певну поведінку браузера. Зауважте, що це вимагає від вашого додатку явного використання цих API.
+За допомогою WebdriverIO ви можете емулювати поведінку браузера, використовуючи команду [`emulate`](/docs/api/browser/emulate). Команда керує [модулем емуляції WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-emulation) для поточного контексту перегляду верхнього рівня. Перевизначення застосовується негайно. Вам не потрібно перезавантажувати сторінку. Винятком є `clock`: у BiDi немає команди для годинника, тому ця область досі встановлює фейкові таймери.
 
 <LiteYouTubeEmbed
     id="2bQXzIB_97M"
@@ -12,15 +13,19 @@ title: Емуляція
 
 :::info
 
-Ця функція вимагає підтримки WebDriver Bidi для браузера. У той час як нові версії Chrome, Edge та Firefox мають таку підтримку, Safari __не має__. Для оновлень стежте за [wpt.fyi](https://wpt.fyi/results/webdriver/tests/bidi/script/add_preload_script/add_preload_script.py?label=experimental&label=master&aligned). Крім того, якщо ви використовуєте хмарного провайдера для запуску браузерів, переконайтеся, що ваш провайдер також підтримує WebDriver Bidi.
+Ця функція вимагає підтримки WebDriver Bidi у браузері. Хоча останні версії Chrome, Edge та Firefox мають таку підтримку, Safari __її не має__. Слідкуйте за оновленнями на [wpt.fyi](https://wpt.fyi/results/webdriver/tests/bidi/emulation?label=experimental&label=master&aligned). Крім того, якщо ви використовуєте хмарного постачальника для запуску браузерів, переконайтеся, що ваш постачальник також підтримує WebDriver Bidi.
 
-Щоб увімкнути WebDriver Bidi для вашого тесту, переконайтеся, що ви встановили `webSocketUrl: true` у своїх capabilities.
+Щоб увімкнути WebDriver Bidi для вашого тесту, переконайтеся, що у ваших capabilities встановлено `webSocketUrl: true`.
+
+Браузер, який не реалізує команду, відхиляє виклик із власною помилкою: `unknown command` або `unsupported operation`. WebdriverIO повертає цю помилку. Він не переходить на запасний варіант із preload-скриптом або CDP.
 
 :::
 
+`emulate` повертає функцію, яка очищує відповідну область. [`browser.restore()`](/docs/api/browser/restore) очищує всі активні області або ті, які ви перелічите.
+
 ## Геолокація
 
-Змінюйте геолокацію браузера на конкретну область, наприклад:
+Змініть геолокацію браузера на певну місцевість, наприклад:
 
 ```ts
 await browser.emulate('geolocation', {
@@ -28,17 +33,24 @@ await browser.emulate('geolocation', {
     longitude: 13.39,
     accuracy: 100
 })
+await browser.setPermissions({ name: 'geolocation' }, 'granted')
 await browser.url('https://www.google.com/maps')
 await browser.$('aria/Show Your Location').click()
 await browser.pause(5000)
 console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52.52,13.39,16z?entry=ttu"
 ```
 
-Це модифікує, як працює [`navigator.geolocation.getCurrentPosition`](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition) і повертає місцезнаходження, яке ви надали.
+Це використовує стек геолокації браузера, включно з `getCurrentPosition` і `watchPosition`. Сторінці все ще може знадобитися надати дозвіл на геолокацію, як у прикладі. Необов'язкові поля: `accuracy`, `altitude`, `altitudeAccuracy`, `heading` і `speed`.
 
-## Кольорова схема
+Щоб сторінка не змогла отримати позицію:
 
-Змінюйте налаштування кольорової схеми браузера за замовчуванням через:
+```ts
+await browser.emulate('geolocation', { error: 'positionUnavailable' })
+```
+
+## Колірна схема та інші медіафункції
+
+Змініть медіафункцію `prefers-color-scheme`:
 
 ```ts
 await browser.emulate('colorScheme', 'light')
@@ -47,36 +59,70 @@ const backgroundColor = await browser.$('nav').getCSSProperty('background-color'
 console.log(backgroundColor.parsed.hex) // outputs: "#efefef"
 
 await browser.emulate('colorScheme', 'dark')
-await browser.url('https://webdriver.io')
-const backgroundColor = await browser.$('nav').getCSSProperty('background-color')
-console.log(backgroundColor.parsed.hex) // outputs: "#000000"
+const backgroundColorDark = await browser.$('nav').getCSSProperty('background-color')
+console.log(backgroundColorDark.parsed.hex) // outputs: "#000000"
 ```
 
-Це модифікує поведінку [`window.matchMedia`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia), коли ви запитуєте кольорову схему через `(prefers-color-scheme: dark)`.
+Це оновлює CSS `@media (prefers-color-scheme)`, а також [`window.matchMedia`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia). Перезавантаження не потрібне.
+
+`media` встановлює решту мапи медіафункцій, наприклад зменшений рух:
+
+```ts
+await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' })
+```
+
+`colorScheme` і `media` використовують спільну мапу. Команда BiDi замінює всю мапу, тому перемагає пізніший виклик. Відновлення будь-якої з цих областей очищує мапу.
+
+`forcedColors` — це інша команда. Вона встановлює тему примусових кольорів (`'light'` або `'dark'`), а не медіафункцію `forced-colors`. Ця медіафункція залишається в `media` як `forcedColors: 'none' | 'active'`.
 
 ## User Agent
 
-Змінюйте user agent браузера на інший рядок через:
+Змініть user agent браузера так:
 
 ```ts
 await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 ```
 
-Це змінить значення [`navigator.userAgent`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/userAgent). Зауважте, що розробники браузерів поступово відмовляються від User Agent.
+Це перевизначення user agent самого браузера. Це не змінена властивість `navigator.userAgent`. Виробники браузерів поступово відмовляються від User Agent.
 
-## Властивість onLine
+## Стан підключення до мережі
 
-Змініть статус онлайн-підключення браузера через:
+Переведіть контекст перегляду в офлайн-режим:
 
 ```ts
 await browser.emulate('onLine', false)
 ```
 
-Це __не__ вимкне мережевий трафік між браузером та інтернетом, а лише змінить значення, що повертається [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine). Якщо вас цікавить модифікація мережевих можливостей браузера, зверніть увагу на команду [`throttleNetwork`](/docs/api/browser/throttleNetwork).
+`false` надсилає `emulation.setNetworkConditions` із `{ type: 'offline' }`. Fetch, WebSocket і WebTransport завершуються помилкою, а [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) відповідно змінюється. `true`, а також відновлення області, очищує цю умову. Пропускна здатність і затримка залишаються за [`throttleNetwork`](/docs/api/browser/throttleNetwork). Мережеві умови BiDi підтримують лише офлайн-режим.
+
+## Локаль, часовий пояс і сенсорне введення
+
+```ts
+await browser.emulate('locale', 'fr-FR')
+await browser.emulate('timezone', 'Pacific/Honolulu')
+await browser.emulate('touch', 1)
+```
+
+`locale` — це тег BCP 47. `timezone` — це назва IANA або зміщення, наприклад `+02:00`. `touch` — це `maxTouchPoints`, і значення має бути цілим числом `>= 1`. Відновлення `touch` очищує перевизначення. Встановити `0` неможливо.
+
+## Екран, орієнтація та макет
+
+```ts
+await browser.emulate('screen', { width: 390, height: 844 })
+await browser.emulate('orientation', { natural: 'portrait', type: 'portrait-primary' })
+await browser.emulate('viewportMeta', true)
+await browser.emulate('textLayout', 'mobile')
+await browser.emulate('scrollbar', 'overlay')
+await browser.emulate('scripting', false)
+```
+
+`screen` — це область екрана, доступна вебсторінці, а не viewport. `orientation.natural` має значення `'portrait'` або `'landscape'`. `orientation.type` має значення `'portrait-primary'`, `'portrait-secondary'`, `'landscape-primary'` або `'landscape-secondary'`.
+
+`viewportMeta` приймає лише `true`. Значення за специфікацією — `true | null`, тому `false` не існує. Відновлення очищує його. `textLayout` приймає лише `'mobile'`. `scripting` можна лише вимкнути. Специфікація не дозволяє примусово ввімкнути виконання скриптів. `scrollbar` має значення `'classic'` або `'overlay'`.
 
 ## Годинник
 
-Ви можете змінити системний годинник браузера за допомогою команди [`emulate`](/docs/emulation). Вона перевизначає нативні глобальні функції, пов'язані з часом, дозволяючи керувати ними синхронно через `clock.tick()` або отриманий об'єкт годинника. Це включає контроль над:
+Ви можете змінювати системний годинник браузера за допомогою команди [`emulate`](/docs/emulation). Вона перевизначає нативні глобальні функції, пов'язані з часом, дозволяючи керувати ними синхронно через `clock.tick()` або отриманий об'єкт годинника. Це включає керування:
 
 - `setTimeout`
 - `clearTimeout`
@@ -84,11 +130,11 @@ await browser.emulate('onLine', false)
 - `clearInterval`
 - `Date Objects`
 
-Годинник починається з епохи unix (часова мітка 0). Це означає, що коли ви створюєте новий об'єкт Date у вашому додатку, він матиме час 1 січня 1970 року, якщо ви не передаєте інші параметри в команду `emulate`.
+Годинник починається з епохи unix (мітка часу 0). Це означає, що коли ви створюєте новий Date у вашому застосунку, він матиме час 1 січня 1970 року, якщо ви не передасте жодних інших параметрів команді `emulate`.
 
 ##### Приклад
 
-Коли викликається `browser.emulate('clock', { ... })`, він негайно перезаписує глобальні функції для поточної сторінки, а також усіх наступних сторінок, наприклад:
+Під час виклику `browser.emulate('clock', { ... })` глобальні функції негайно перезаписуються для поточної сторінки, а також для всіх наступних сторінок, наприклад:
 
 ```ts
 const clock = await browser.emulate('clock', { now: new Date(1989, 7, 4) })
@@ -116,33 +162,33 @@ console.log(await browser.execute(() => (new Date()).toString()))
 
  ```ts
 interface FakeTimerInstallOpts {
-    // Installs fake timers with the specified unix epoch
+    // Встановлює фейкові таймери із зазначеною епохою unix
     // @default: 0
     now?: number | Date | undefined;
 
-    // An array with names of global methods and APIs to fake. By default, WebdriverIO
-    // does not replace `nextTick()` and `queueMicrotask()`. For instance,
-    // `browser.emulate('clock', { toFake: ['setTimeout', 'nextTick'] })` will fake only
-    // `setTimeout()` and `nextTick()`
+    // Масив з назвами глобальних методів і API, які потрібно підробити. За замовчуванням WebdriverIO
+    // не замінює `nextTick()` і `queueMicrotask()`. Наприклад,
+    // `browser.emulate('clock', { toFake: ['setTimeout', 'nextTick'] })` підробить лише
+    // `setTimeout()` і `nextTick()`
     toFake?: FakeMethod[] | undefined;
 
-    // The maximum number of timers that will be run when calling runAll() (default: 1000)
+    // Максимальна кількість таймерів, які будуть запущені під час виклику runAll() (за замовчуванням: 1000)
     loopLimit?: number | undefined;
 
-    // Tells WebdriverIO to increment mocked time automatically based on the real system
-    // time shift (e.g. the mocked time will be incremented by 20ms for every 20ms change
-    // in the real system time)
+    // Вказує WebdriverIO автоматично збільшувати імітований час на основі зміщення реального
+    // системного часу (наприклад, імітований час збільшуватиметься на 20 мс за кожні 20 мс зміни
+    // реального системного часу)
     // @default false
     shouldAdvanceTime?: boolean | undefined;
 
-    // Relevant only when using with shouldAdvanceTime: true. increment mocked time by
-    // advanceTimeDelta ms every advanceTimeDelta ms change in the real system time
+    // Актуально лише при використанні з shouldAdvanceTime: true. Збільшує імітований час на
+    // advanceTimeDelta мс за кожні advanceTimeDelta мс зміни реального системного часу
     // @default: 20
     advanceTimeDelta?: number | undefined;
 
-    // Tells FakeTimers to clear 'native' (i.e. not fake) timers by delegating to their
-    // respective handlers. These are not cleared by default, leading to potentially
-    // unexpected behavior if timers existed prior to installing FakeTimers.
+    // Вказує FakeTimers очищати 'нативні' (тобто не фейкові) таймери, делегуючи це їхнім
+    // відповідним обробникам. За замовчуванням вони не очищуються, що може призвести до
+    // неочікуваної поведінки, якщо таймери існували до встановлення FakeTimers.
     // @default: false
     shouldClearNativeTimers?: boolean | undefined;
 }
@@ -150,16 +196,29 @@ interface FakeTimerInstallOpts {
 
 ## Пристрій
 
-Команда `emulate` також підтримує емуляцію певного мобільного чи настільного пристрою шляхом зміни області перегляду, масштабного коефіцієнта пристрою та user agent. Це, у жодному разі, не слід використовувати для мобільного тестування, оскільки рушії десктопних браузерів відрізняються від мобільних. Це слід використовувати лише якщо ваш додаток пропонує специфічну поведінку для менших розмірів області перегляду.
+Команда `emulate` також підтримує емуляцію певного мобільного або настільного пристрою. Її в жодному разі не слід використовувати для мобільного тестування, оскільки рушії настільних браузерів відрізняються від мобільних. Її слід використовувати лише тоді, коли ваш застосунок має специфічну поведінку для менших розмірів viewport.
 
-Наприклад, щоб перемкнути user agent та область перегляду на iPhone 15, просто виконайте:
+Для пристрою WebdriverIO:
+
+- встановлює user agent з дескриптора
+- встановлює viewport і коефіцієнт масштабування пристрою
+- встановлює `maxTouchPoints` на `1`, якщо дескриптор має сенсорне введення, а інакше очищує налаштування сенсорного введення
+- встановлює мобільний текстовий макет і мета-тег viewport, якщо дескриптор є мобільним, а інакше очищує їх
+
+У Chrome і Edge мобільний пристрій не встановлює мета-тег viewport. З цим перевизначенням Chromium розміщує елементи з `position: fixed` у блоці, що вчетверо більший за viewport. Якщо вашій сторінці потрібен її мета-тег viewport, наприклад `width=1024`, також викличте `browser.emulate('viewportMeta', true)`. Тоді фіксовані елементи знову стають завеликими.
+
+Команда не вигадує розмір екрана чи орієнтацію на основі назви пристрою. Viewport — це не `screen.width`. Для цього використовуйте області `screen` і `orientation`.
+
+Зміна viewport надсилається до контексту верхнього рівня, який був поточним на момент виклику `emulate`. Відновлення пристрою змінює розмір саме цього контексту, навіть після перемикання на інше вікно.
+
+Якщо браузер відхиляє одну з цих команд, попередні user agent, viewport, сенсорне введення, текстовий макет і мета-тег viewport повертаються, а помилка повертається. Користувацький user agent або розмір, встановлений через `setViewport`, не замінюється значенням за замовчуванням.
 
 ```ts
 const restore = await browser.emulate('device', 'iPhone 15')
-// test your application ...
+// тестуйте ваш застосунок ...
 
-// reset to original viewport and user agent
+// скинути user agent, viewport, сенсорне введення, текстовий макет і мета-тег viewport
 await restore()
 ```
 
-WebdriverIO підтримує фіксований список [всіх визначених пристроїв](https://github.com/webdriverio/webdriverio/blob/main/packages/webdriverio/src/deviceDescriptorsSource.ts).
+WebdriverIO підтримує фіксований список [усіх визначених пристроїв](https://github.com/webdriverio/webdriverio/blob/main/packages/webdriverio/src/deviceDescriptorsSource.ts).

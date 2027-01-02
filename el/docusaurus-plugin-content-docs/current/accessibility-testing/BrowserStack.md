@@ -1,25 +1,25 @@
 ---
 id: browserstack
-title: Έλεγχος Προσβασιμότητας BrowserStack
+title: Έλεγχος Προσβασιμότητας με το BrowserStack
 description: "Προσθέστε αυτοματοποιημένους ελέγχους προσβασιμότητας στα τεστ WebdriverIO που εκτελούνται στο BrowserStack Automate και εξετάστε τα προβλήματα που εντοπίστηκαν στις αναφορές του BrowserStack."
 ---
 
-# Έλεγχος Προσβασιμότητας BrowserStack
+# Έλεγχος Προσβασιμότητας με το BrowserStack
 
-Μπορείτε εύκολα να ενσωματώσετε τεστ προσβασιμότητας στις σουίτες τεστ WebdriverIO χρησιμοποιώντας τη [λειτουργία Αυτοματοποιημένων τεστ του BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Μπορείτε εύκολα να ενσωματώσετε τεστ προσβασιμότητας στις σουίτες τεστ WebdriverIO χρησιμοποιώντας τη [λειτουργία Automated tests του BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-## Πλεονεκτήματα των Αυτοματοποιημένων Τεστ στο BrowserStack Accessibility Testing
+## Πλεονεκτήματα των Automated Tests στο BrowserStack Accessibility Testing
 
-Για να χρησιμοποιήσετε τα Αυτοματοποιημένα τεστ στο BrowserStack Accessibility Testing, τα τεστ σας θα πρέπει να εκτελούνται στο BrowserStack Automate.
+Για να χρησιμοποιήσετε τα Automated tests στο BrowserStack Accessibility Testing, τα τεστ σας πρέπει να εκτελούνται στο BrowserStack Automate.
 
-Τα πλεονεκτήματα των Αυτοματοποιημένων τεστ είναι τα εξής:
+Τα πλεονεκτήματα των Automated tests είναι τα εξής:
 
 * Ενσωματώνονται απρόσκοπτα στην υπάρχουσα σουίτα αυτοματοποιημένων τεστ σας.
-* Δεν απαιτούνται αλλαγές κώδικα στις περιπτώσεις τεστ.
+* Δεν απαιτούνται αλλαγές κώδικα στα test cases.
 * Δεν απαιτείται καμία επιπλέον συντήρηση για τον έλεγχο προσβασιμότητας.
-* Κατανοήστε τις ιστορικές τάσεις και αποκτήστε πληροφορίες για τις περιπτώσεις τεστ.
+* Κατανοήστε τις ιστορικές τάσεις και αποκτήστε πληροφορίες για κάθε test case.
 
-## Ξεκινήστε με το BrowserStack Accessibility Testing
+## Ξεκινώντας με το BrowserStack Accessibility Testing
 
 Ακολουθήστε αυτά τα βήματα για να ενσωματώσετε τις σουίτες τεστ WebdriverIO με το Accessibility Testing του BrowserStack:
 
@@ -61,4 +61,4 @@ exports.config = {
   };
 ```
 
-Μπορείτε να δείτε λεπτομερείς οδηγίες [εδώ](https://www.browserstack.com/docs/accessibility/automated-tests/get-started/webdriverio?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Μπορείτε να δείτε αναλυτικές οδηγίες [εδώ](https://www.browserstack.com/docs/accessibility/automated-tests/get-started/webdriverio?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).

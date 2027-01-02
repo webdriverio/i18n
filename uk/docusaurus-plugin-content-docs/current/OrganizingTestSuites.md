@@ -1,19 +1,20 @@
 ---
 id: organizingsuites
 title: Організація набору тестів
+description: "Організуйте зростаючий набір тестів за допомогою спільних файлів конфігурації, групування специфікацій у набори, послідовного запуску специфікацій, а також включення чи виключення тестів."
 ---
 
-As projects grow, inevitably more and more integration tests are added. This increases build time and slows productivity.
+Зі зростанням проєктів неминуче додається все більше інтеграційних тестів. Це збільшує час збірки та знижує продуктивність.
 
-To prevent this, you should run your tests in parallel. WebdriverIO already tests each spec (or _feature file_ in Cucumber) in parallel within a single session. In general, try to test only a single feature per spec file. Try to not have too many or too few tests in one file. (However, there is no golden rule here.)
+Щоб запобігти цьому, варто запускати тести паралельно. WebdriverIO вже тестує кожну специфікацію (або _feature-файл_ у Cucumber) паралельно в межах однієї сесії. Загалом намагайтеся тестувати лише одну функцію в кожному файлі специфікації. Намагайтеся не мати ні надто багато, ні надто мало тестів в одному файлі. (Втім, універсального правила тут немає.)
 
-Once your tests have several spec files, you should start running your tests concurrently. To do so, adjust the `maxInstances` property in your config file. WebdriverIO allows you to run your tests with maximum concurrency—meaning that no matter how many files and tests you have, they can all run in parallel.  (This is still subject to certain limits, like your computer's CPU, concurrency restrictions, etc.)
+Коли у ваших тестах є кілька файлів специфікацій, варто почати запускати тести одночасно. Для цього налаштуйте властивість `maxInstances` у файлі конфігурації. WebdriverIO дозволяє запускати тести з максимальною паралельністю — тобто незалежно від того, скільки у вас файлів і тестів, усі вони можуть виконуватися паралельно. (Це все ще залежить від певних обмежень, як-от процесор вашого комп'ютера, обмеження паралельності тощо.)
 
-> Let's say you have 3 different capabilities (Chrome, Firefox, and Safari) and you have set `maxInstances` to `1`. The WDIO test runner will spawn 3 processes. Therefore, if you have 10 spec files and you set `maxInstances` to `10`, _all_ spec files will be tested simultaneously, and 30 processes will be spawned.
+> Припустімо, у вас є 3 різні capabilities (Chrome, Firefox і Safari), і ви встановили `maxInstances` на `1`. Тест-раннер WDIO створить 3 процеси. Отже, якщо у вас є 10 файлів специфікацій і ви встановите `maxInstances` на `10`, _усі_ файли специфікацій будуть протестовані одночасно, і буде створено 30 процесів.
 
-You can define the `maxInstances` property globally to set the attribute for all browsers.
+Ви можете визначити властивість `maxInstances` глобально, щоб встановити цей атрибут для всіх браузерів.
 
-If you run your own WebDriver grid, you may (for example) have more capacity for one browser than another. In that case, you can _limit_ the `maxInstances` in your capability object:
+Якщо ви використовуєте власну WebDriver grid, у вас (наприклад) може бути більше ресурсів для одного браузера, ніж для іншого. У такому разі ви можете _обмежити_ `maxInstances` в об'єкті capability:
 
 ```js
 // wdio.conf.js
@@ -34,13 +35,15 @@ export const config = {
 }
 ```
 
-## Inherit From Main Config File
+Щоб також одночасно запускати тести *всередині* одного файлу специфікації, кожен у власному вікні браузера, дивіться [Паралельні тести у файлі специфікації](./ParallelTests.md).
 
-If you run your test suite in multiple environments (e.g., dev and integration) it may help to use multiple configuration files to keep things manageable.
+## Успадкування від головного файлу конфігурації
 
-Similar to the [page object concept](pageobjects), the first thing you'll need is a main config file. It contains all configurations you share across environments.
+Якщо ви запускаєте набір тестів у кількох середовищах (наприклад, dev та integration), для зручності може допомогти використання кількох файлів конфігурації.
 
-Then create another config file for each environment, and supplement the the main config with the environment-specific ones:
+Подібно до [концепції page object](pageobjects), перше, що вам знадобиться, — це головний файл конфігурації. Він містить усі налаштування, спільні для всіх середовищ.
+
+Потім створіть окремий файл конфігурації для кожного середовища та доповніть головну конфігурацію специфічними для середовища налаштуваннями:
 
 ```js
 // wdio.dev.config.js
@@ -64,11 +67,11 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## Grouping Test Specs In Suites
+## Групування специфікацій тестів у набори
 
-You can group test specs in suites and run single specific suites instead of all of them.
+Ви можете групувати специфікації тестів у набори (suites) та запускати окремі конкретні набори замість усіх.
 
-First, define your suites in your WDIO config:
+Спочатку визначте свої набори в конфігурації WDIO:
 
 ```js
 // wdio.conf.js
@@ -90,23 +93,23 @@ export const config = {
 }
 ```
 
-Now, if you want to only run a single suite, you can pass the suite name as a CLI argument:
+Тепер, якщо ви хочете запустити лише один набір, ви можете передати назву набору як аргумент CLI:
 
 ```sh
 wdio wdio.conf.js --suite login
 ```
 
-Or, run multiple suites at once:
+Або запустити кілька наборів одночасно:
 
 ```sh
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## Grouping Test Specs To Run Sequentially
+## Групування специфікацій тестів для послідовного запуску
 
-As described above, there are benefits in running the tests concurrently. However, there are cases where it would be beneficial to group tests together to run sequentially in a single instance. Examples of this are mainly where there is a large setup cost e.g. transpiling code or provisioning cloud instances, but there are also advanced usage models that benefit from this capability.
+Як описано вище, одночасний запуск тестів має переваги. Однак бувають випадки, коли корисно згрупувати тести для послідовного запуску в одному екземплярі. Прикладами є переважно ситуації з великими витратами на підготовку, наприклад транспіляція коду або розгортання хмарних екземплярів, але існують і просунуті сценарії використання, яким ця можливість теж корисна.
 
-To group tests to run in a single instance, define them as an array within the specs definition.
+Щоб згрупувати тести для запуску в одному екземплярі, визначте їх як масив у визначенні specs.
 
 ```json
     "specs": [
@@ -118,9 +121,9 @@ To group tests to run in a single instance, define them as an array within the s
         "./test/specs/test_b*.js",
     ],
 ```
-In the example above, the tests 'test_login.js', 'test_product_order.js' and 'test_checkout.js' will be run sequentially in a single instance and each of the "test_b*" tests will run concurrently in individual instances.
+У наведеному вище прикладі тести 'test_login.js', 'test_product_order.js' та 'test_checkout.js' будуть виконані послідовно в одному екземплярі, а кожен із тестів "test_b*" виконуватиметься одночасно в окремих екземплярах.
 
-It is also possible to group specs defined in suites, so you can now also define suites like this:
+Також можна групувати специфікації, визначені в наборах, тож тепер ви можете визначати набори так:
 ```json
     "suites": {
         end2end: [
@@ -133,9 +136,9 @@ It is also possible to group specs defined in suites, so you can now also define
         allb: ["./test/specs/test_b*.js"]
 },
 ```
-and in this case all of the tests of the "end2end" suite would be run in a single instance.
+і в цьому випадку всі тести набору "end2end" будуть виконані в одному екземплярі.
 
-When running tests sequentially using a pattern, it will run the spec files in an alphabetical order
+Під час послідовного запуску тестів за шаблоном файли специфікацій виконуватимуться в алфавітному порядку
 
 ```json
   "suites": {
@@ -143,7 +146,7 @@ When running tests sequentially using a pattern, it will run the spec files in a
   },
 ```
 
-This will run the files matching the pattern above in the following order:
+Це запустить файли, що відповідають наведеному вище шаблону, у такому порядку:
 
 ```
   [
@@ -153,159 +156,161 @@ This will run the files matching the pattern above in the following order:
   ]
 ```
 
-## Run Selected Tests
+## Запуск вибраних тестів
 
-In some cases, you may wish to only execute a single test (or subset of tests) of your suites.
+У деяких випадках вам може знадобитися виконати лише один тест (або підмножину тестів) із ваших наборів.
 
-With the `--spec` parameter, you can specify which _suite_ (Mocha, Jasmine) or _feature_ (Cucumber) should be run. The path is resolved relative from your current working directory.
+За допомогою параметра `--spec` ви можете вказати, який _suite_ (Mocha, Jasmine) або _feature_ (Cucumber) слід запустити. Шлях визначається відносно вашого поточного робочого каталогу.
 
-For example, to run only your login test:
+Наприклад, щоб запустити лише тест входу:
 
 ```sh
 wdio wdio.conf.js --spec ./test/specs/e2e/login.js
 ```
 
-Or run multiple specs at once:
+Або запустити кілька специфікацій одночасно:
 
 ```sh
 wdio wdio.conf.js --spec ./test/specs/signup.js --spec ./test/specs/forgot-password.js
 ```
 
-If the `--spec` value does not point to a particular spec file, it is instead used to filter the spec filenames defined in your configuration.
+Якщо значення `--spec` не вказує на конкретний файл специфікації, воно натомість використовується для фільтрації імен файлів специфікацій, визначених у вашій конфігурації.
 
-To run all specs with the word "dialog" in the spec file names, you could use:
+Щоб запустити всі специфікації, у назвах файлів яких є слово «dialog», можна використати:
 
 ```sh
 wdio wdio.conf.js --spec dialog
 ```
 
-Note that each test file is running in a single test runner process. Since we don't scan files in advance (see the next section for information on piping filenames to `wdio`), you _can't_ use (for example) `describe.only` at the top of your spec file to instruct Mocha to run only that suite.
+Зверніть увагу, що кожен тестовий файл виконується в окремому процесі тест-раннера. Оскільки ми не скануємо файли заздалегідь (див. наступний розділ про передачу імен файлів у `wdio` через конвеєр), ви _не можете_ використати (наприклад) `describe.only` на початку файлу специфікації, щоб вказати Mocha запускати лише цей набір.
 
-This feature will help you to accomplish the same goal.
+Ця функція допоможе вам досягти тієї ж мети.
 
-When the `--spec` option is provided, it will override any patterns defined by the config or capability level's `specs` parameter.
+Якщо вказано опцію `--spec`, вона перевизначить будь-які шаблони, задані в `specs` конфігурації або в `wdio:specs` capability.
 
-## Exclude Selected Tests
+## Виключення вибраних тестів
 
-When needed, if you need to exclude particular spec file(s) from a run, you can use the `--exclude` parameter (Mocha, Jasmine) or feature (Cucumber).
+За потреби, якщо вам потрібно виключити певні файли специфікацій із запуску, ви можете використати параметр `--exclude` (Mocha, Jasmine) або feature (Cucumber).
 
-For example, to exclude your login test from the test run:
+Наприклад, щоб виключити тест входу із запуску тестів:
 
 ```sh
 wdio wdio.conf.js --exclude ./test/specs/e2e/login.js
 ```
 
-Or, exclude multiple spec files:
+Або виключити кілька файлів специфікацій:
 
  ```sh
 wdio wdio.conf.js --exclude ./test/specs/signup.js --exclude ./test/specs/forgot-password.js
 ```
 
-Or, exclude a spec file when filtering using a suite:
+Або виключити файл специфікації під час фільтрації за набором:
 
 ```sh
 wdio wdio.conf.js --suite login --exclude ./test/specs/e2e/login.js
 ```
 
-If the `--exclude` value does not point to a particular spec file, it is instead used to filter the spec filenames defined in your configuration.
+Кожне значення `--exclude` саме по собі є шляхом або ключовим словом, тож їх можна поєднувати. Значення з `/`, `\` або `*` є шляхом. Він визначається відносно робочої папки, а потім відносно папки файлу конфігурації. Шлях, якому не відповідає жоден файл, спричиняє помилку, або попередження, якщо ви також передаєте ключове слово.
 
-To exclude all specs with the word "dialog" in the spec file names, you could use:
+Будь-яке інше значення, як-от `dialog` або `login.js`, є ключовим словом: воно фільтрує імена файлів специфікацій, визначених у вашій конфігурації.
+
+Щоб виключити всі специфікації, у назвах файлів яких є слово «dialog», можна використати:
 
 ```sh
 wdio wdio.conf.js --exclude dialog
 ```
 
-### Exclude an Entire Suite
+### Виключення цілого набору
 
-You can also exclude an entire suite by name. If the exclusion value matches a suite name defined in your config and doesn't look like a file path, the entire suite will be skipped:
+Ви також можете виключити цілий набір за назвою. Якщо значення виключення збігається з назвою набору, визначеного у вашій конфігурації, і не схоже на шлях до файлу, весь набір буде пропущено:
 
 ```sh
 wdio wdio.conf.js --suite login --suite checkout --exclude login
 ```
 
-This will run only the `checkout` suite, skipping the `login` suite entirely.
+Це запустить лише набір `checkout`, повністю пропустивши набір `login`.
 
-Mixed exclusions (suites and spec patterns) work as expected:
+Змішані виключення (набори та шаблони специфікацій) працюють як очікується:
 
 ```sh
 wdio wdio.conf.js --suite login --exclude dialog --exclude signup
 ```
 
-In this example, if `signup` is a defined suite name, that suite will be excluded. The pattern `dialog` will filter out any spec files containing "dialog" in their filename.
+У цьому прикладі, якщо `signup` є назвою визначеного набору, цей набір буде виключено. Шаблон `dialog` відфільтрує всі файли специфікацій, що містять "dialog" у своїй назві.
 
 :::note
-If you specify both `--suite X` and `--exclude X`, the exclusion takes precedence and suite `X` will not run.
+Якщо ви вкажете і `--suite X`, і `--exclude X`, виключення має пріоритет, і набір `X` не буде запущено.
 :::
 
-When the `--exclude` option is provided, it will override any patterns defined by the config or capability level's `exclude` parameter.
+Якщо вказано опцію `--exclude`, вона замінює шаблони `exclude` конфігурації. `wdio:exclude` capability все одно застосовується.
 
-## Run Suites and Test Specs
+## Запуск наборів і специфікацій тестів
 
-Run an entire suite along with individual specs.
+Запустіть цілий набір разом з окремими специфікаціями.
 
 ```sh
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## Run Multiple, Specific Test Specs
+## Запуск кількох конкретних специфікацій тестів
 
-It is sometimes necessary&mdash;in the context of continuous integration and otherwise&mdash;to specify multiple sets of specs to run. WebdriverIO's `wdio` command line utility accepts piped-in filenames (from `find`, `grep`, or others).
+Іноді буває необхідно&mdash;у контексті безперервної інтеграції та не тільки&mdash;вказати кілька наборів специфікацій для запуску. Утиліта командного рядка `wdio` від WebdriverIO приймає імена файлів, передані через конвеєр (від `find`, `grep` або інших).
 
-Piped-in filenames override the list of globs or filenames specified in the configuration's `spec` list.
+Імена файлів, передані через конвеєр, перевизначають список glob-шаблонів або імен файлів, указаних у списку `spec` конфігурації.
 
 ```sh
 grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 ```
 
-_**Note:** This will_ not _override the `--spec` flag for running a single spec._
+_**Примітка:** Це_ не _перевизначає прапорець `--spec` для запуску однієї специфікації._
 
-## Running Specific Tests with MochaOpts
+## Запуск конкретних тестів за допомогою MochaOpts
 
-You can also filter which specific `suite|describe` and/or `it|test` you want to run by passing a mocha specific argument: `--mochaOpts.grep` to the wdio CLI.
+Ви також можете відфільтрувати, які саме `suite|describe` та/або `it|test` ви хочете запустити, передавши специфічний для mocha аргумент `--mochaOpts.grep` до wdio CLI.
 
 ```sh
 wdio wdio.conf.js --mochaOpts.grep myText
 wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 ```
 
-_**Note:** Mocha will filter the tests after the WDIO test runner creates the instances, so you might see several instances being spawned but not actually executed._
+_**Примітка:** Mocha відфільтрує тести після того, як тест-раннер WDIO створить екземпляри, тому ви можете побачити, що кілька екземплярів створюються, але фактично не виконуються._
 
-## Exclude Specific Tests with MochaOpts
+## Виключення конкретних тестів за допомогою MochaOpts
 
-You can also filter which specific `suite|describe` and/or `it|test` you want to exclude by passing a mocha specific argument: `--mochaOpts.invert` to the wdio CLI. `--mochaOpts.invert` performs opposite of `--mochaOpts.grep`
+Ви також можете відфільтрувати, які саме `suite|describe` та/або `it|test` ви хочете виключити, передавши специфічний для mocha аргумент `--mochaOpts.invert` до wdio CLI. `--mochaOpts.invert` діє протилежно до `--mochaOpts.grep`
 
 ```sh
 wdio wdio.conf.js --mochaOpts.grep "string|regex" --mochaOpts.invert
 wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|regex" --mochaOpts.invert
 ```
 
-_**Note:** Mocha will filter the tests after the WDIO test runner creates the instances, so you might see several instances being spawned but not actually executed._
+_**Примітка:** Mocha відфільтрує тести після того, як тест-раннер WDIO створить екземпляри, тому ви можете побачити, що кілька екземплярів створюються, але фактично не виконуються._
 
-## Stop testing after failure
+## Зупинка тестування після невдачі
 
-With the `bail` option, you can tell WebdriverIO to stop testing after any test fails.
+За допомогою опції `bail` ви можете вказати WebdriverIO зупинити тестування після невдачі будь-якого тесту.
 
-This is helpful with large test suites when you already know that your build will break, but you want to avoid the lengthy wait of a full testing run.
+Це корисно для великих наборів тестів, коли ви вже знаєте, що збірка зламається, але хочете уникнути тривалого очікування повного запуску тестів.
 
-The `bail` option expects a number, which specifies how many test failures can occur before WebDriver stop the entire testing run. The default is `0`, meaning that it always runs all tests specs it can find.
+Опція `bail` очікує число, яке визначає, скільки невдалих тестів може статися, перш ніж WebDriver зупинить увесь запуск тестів. За замовчуванням значення `0`, що означає, що завжди запускаються всі специфікації тестів, які вдається знайти.
 
-Please see [Options Page](configuration) for additional information on the bail configuration.
-## Run options hierarchy
+Додаткову інформацію про налаштування bail дивіться на [сторінці опцій](configuration).
+## Ієрархія параметрів запуску
 
-When declaring what specs to run, there is a certain hierarchy defining what pattern will take precedence. Currently, this is how it works, from highest priority to lowest:
+Під час визначення того, які специфікації запускати, існує певна ієрархія, яка визначає, який шаблон матиме пріоритет. Наразі це працює так, від найвищого пріоритету до найнижчого:
 
-> CLI `--spec` argument > capability `specs` pattern > config `specs` pattern
-> CLI `--exclude` argument > config `exclude` pattern > capability `exclude` pattern
+> аргумент CLI `--spec` > capability `wdio:specs` > конфігурація `specs`
+> аргумент CLI `--exclude` > конфігурація `exclude`. `wdio:exclude` capability додається завжди.
 
-If only the config parameter is given, it will be used for all capabilities. However, if defining the pattern at the capability level, it will be used instead of the config pattern. Finally, any spec pattern defined on the command line will override all other patterns given.
+Якщо задано лише параметр конфігурації, він використовуватиметься для всіх capabilities. Однак якщо шаблон визначено на рівні capability, він використовуватиметься замість шаблону конфігурації. Нарешті, будь-який шаблон специфікацій, визначений у командному рядку, перевизначить усі інші задані шаблони.
 
-### Using capability-defined spec patterns
+### Використання шаблонів специфікацій, визначених у capability
 
-When you define a spec pattern at the capability level, it will override any patterns defined at the config level. This is useful when needing to separate tests based on differentiating device capabilities. In cases like this, it is more useful to use a generic spec pattern at the config level, and more specific patterns at the capability level.
+Коли ви визначаєте шаблон специфікацій на рівні capability, він перевизначить будь-які шаблони, визначені на рівні конфігурації. Це корисно, коли потрібно розділити тести на основі відмінностей у capabilities пристроїв. У таких випадках доцільніше використовувати загальний шаблон специфікацій на рівні конфігурації та більш конкретні шаблони на рівні capability.
 
-For example, let's say you had two directories, with one for Android tests, and one for iOS tests.
+Наприклад, припустімо, у вас є два каталоги: один для тестів Android, а інший для тестів iOS.
 
-Your config file may define the pattern as such, for non-specific device tests:
+Ваш файл конфігурації може визначати шаблон так — для тестів, не специфічних для пристрою:
 
 ```js
 {
@@ -313,12 +318,12 @@ Your config file may define the pattern as such, for non-specific device tests:
 }
 ```
 
-but then, you will have different capabilities for your Android and iOS devices, where the patterns could look like such:
+але потім у вас будуть різні capabilities для пристроїв Android та iOS, де шаблони можуть виглядати так:
 
 ```json
 {
   "platformName": "Android",
-  "specs": [
+  "wdio:specs": [
     "tests/android/**/*.js"
   ]
 }
@@ -327,13 +332,13 @@ but then, you will have different capabilities for your Android and iOS devices,
 ```json
 {
   "platformName": "iOS",
-  "specs": [
+  "wdio:specs": [
     "tests/ios/**/*.js"
   ]
 }
 ```
 
-If you require both of these capabilities in your config file, then the Android device will only run the tests under the "android" namespace, and the iOS tests will run only tests under the "ios" namespace!
+Якщо вам потрібні обидві ці capabilities у файлі конфігурації, то пристрій Android запускатиме лише тести з простору імен "android", а iOS — лише тести з простору імен "ios"!
 
 ```js
 //wdio.conf.js
@@ -344,12 +349,12 @@ export const config = {
     "capabilities": [
         {
             platformName: "Android",
-            specs: ["tests/android/**/*.js"],
+            "wdio:specs": ["tests/android/**/*.js"],
             //...
         },
         {
             platformName: "iOS",
-            specs: ["tests/ios/**/*.js"],
+            "wdio:specs": ["tests/ios/**/*.js"],
             //...
         },
         {

@@ -4,7 +4,7 @@ title: エミュレーション
 description: "emulate コマンドを使用して、位置情報、メディア機能、ユーザーエージェント、ネットワーク、ロケール、タイムゾーン、画面、デバイスをエミュレートします。"
 ---
 
-WebdriverIO では、[`emulate`](/docs/api/browser/emulate) コマンドを使用してブラウザの動作をエミュレートできます。このコマンドは、現在のトップレベルのブラウジングコンテキストに対して [WebDriver BiDi エミュレーションモジュール](https://w3c.github.io/webdriver-bidi/#module-emulation) を操作します。オーバーライドは即座に適用されます。ページをリロードする必要はありません。ただし `clock` は例外です。BiDi には clock コマンドがないため、このスコープでは引き続きフェイクタイマーをインストールします。
+WebdriverIO では、[`emulate`](/docs/api/browser/emulate) コマンドを使用してブラウザの動作をエミュレートできます。このコマンドは、現在のトップレベルのブラウジングコンテキストに対して [WebDriver BiDi エミュレーションモジュール](https://w3c.github.io/webdriver-bidi/#module-emulation)を操作します。オーバーライドは即座に適用されます。ページをリロードする必要はありません。例外は `clock` です。BiDi にはクロックのコマンドがないため、このスコープでは引き続きフェイクタイマーをインストールします。
 
 <LiteYouTubeEmbed
     id="2bQXzIB_97M"
@@ -13,11 +13,11 @@ WebdriverIO では、[`emulate`](/docs/api/browser/emulate) コマンドを使�
 
 :::info
 
-この機能を使用するには、ブラウザが WebDriver Bidi をサポートしている必要があります。最近のバージョンの Chrome、Edge、Firefox はサポートしていますが、Safari は __サポートしていません__。最新情報については [wpt.fyi](https://wpt.fyi/results/webdriver/tests/bidi/emulation?label=experimental&label=master&aligned) をご確認ください。また、ブラウザの起動にクラウドベンダーを使用している場合は、そのベンダーも WebDriver Bidi をサポートしていることを確認してください。
+この機能を使用するには、ブラウザが WebDriver Bidi をサポートしている必要があります。最近のバージョンの Chrome、Edge、Firefox はサポートしていますが、Safari は__サポートしていません__。最新情報については [wpt.fyi](https://wpt.fyi/results/webdriver/tests/bidi/emulation?label=experimental&label=master&aligned) を確認してください。また、ブラウザの起動にクラウドベンダーを使用している場合は、そのベンダーも WebDriver Bidi をサポートしていることを確認してください。
 
 テストで WebDriver Bidi を有効にするには、capabilities に `webSocketUrl: true` が設定されていることを確認してください。
 
-コマンドを実装していないブラウザは、`unknown command` や `unsupported operation` といった独自のエラーで呼び出しを拒否します。WebdriverIO はそのエラーを返します。プリロードスクリプトや CDP へのフォールバックは行いません。
+コマンドを実装していないブラウザは、独自のエラー（`unknown command` または `unsupported operation`）で呼び出しを拒否します。WebdriverIO はそのエラーを返します。プリロードスクリプトや CDP へのフォールバックは行いません。
 
 :::
 
@@ -37,7 +37,7 @@ await browser.setPermissions({ name: 'geolocation' }, 'granted')
 await browser.url('https://www.google.com/maps')
 await browser.$('aria/Show Your Location').click()
 await browser.pause(5000)
-console.log(await browser.getUrl()) // 出力: "https://www.google.com/maps/@52.52,13.39,16z?entry=ttu"
+console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52.52,13.39,16z?entry=ttu"
 ```
 
 これは `getCurrentPosition` や `watchPosition` を含む、ブラウザの位置情報スタックを使用します。例のように、ページによっては位置情報の権限を付与する必要があります。オプションのフィールドは `accuracy`、`altitude`、`altitudeAccuracy`、`heading`、`speed` です。
@@ -56,24 +56,24 @@ await browser.emulate('geolocation', { error: 'positionUnavailable' })
 await browser.emulate('colorScheme', 'light')
 await browser.url('https://webdriver.io')
 const backgroundColor = await browser.$('nav').getCSSProperty('background-color')
-console.log(backgroundColor.parsed.hex) // 出力: "#efefef"
+console.log(backgroundColor.parsed.hex) // outputs: "#efefef"
 
 await browser.emulate('colorScheme', 'dark')
 const backgroundColorDark = await browser.$('nav').getCSSProperty('background-color')
-console.log(backgroundColorDark.parsed.hex) // 出力: "#000000"
+console.log(backgroundColorDark.parsed.hex) // outputs: "#000000"
 ```
 
 これにより、CSS の `@media (prefers-color-scheme)` と [`window.matchMedia`](https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia) の両方が更新されます。リロードは不要です。
 
-`media` は、その他のメディア機能のマップを設定します。例えば、モーションの軽減：
+`media` は、残りのメディア機能マップを設定します。例えば、視差効果の軽減（reduced motion）の場合：
 
 ```ts
 await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' })
 ```
 
-`colorScheme` と `media` は 1 つのマップを共有します。BiDi コマンドはマップ全体を置き換えるため、後の呼び出しが優先されます。どちらかのスコープを復元すると、マップがクリアされます。
+`colorScheme` と `media` は 1 つのマップを共有します。BiDi コマンドはマップ全体を置き換えるため、後から呼び出したほうが優先されます。どちらのスコープを復元しても、マップはクリアされます。
 
-`forcedColors` は別のコマンドです。これは `forced-colors` メディア機能ではなく、強制カラーテーマ（`'light'` または `'dark'`）を設定します。そのメディア機能は `media` 上で `forcedColors: 'none' | 'active'` として指定します。
+`forcedColors` は別のコマンドです。これは強制カラーテーマ（`'light'` または `'dark'`）を設定するもので、`forced-colors` メディア機能を設定するものではありません。そのメディア機能は、`media` で `forcedColors: 'none' | 'active'` として設定します。
 
 ## ユーザーエージェント
 
@@ -83,7 +83,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 ```
 
-これはブラウザのユーザーエージェントのオーバーライドです。`navigator.userAgent` プロパティをパッチするものではありません。ブラウザベンダーはユーザーエージェントを段階的に非推奨にしています。
+これはブラウザのユーザーエージェントのオーバーライドです。`navigator.userAgent` プロパティにパッチを当てるものではありません。ブラウザベンダーはユーザーエージェントを段階的に非推奨にしています。
 
 ## オンライン状態
 
@@ -93,7 +93,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 await browser.emulate('onLine', false)
 ```
 
-`false` は `{ type: 'offline' }` を指定して `emulation.setNetworkConditions` を送信します。Fetch、WebSocket、WebTransport は失敗し、[`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) もそれに従います。`true` を指定するか、スコープを復元すると、この状態がクリアされます。スループットとレイテンシは引き続き [`throttleNetwork`](/docs/api/browser/throttleNetwork) で設定します。BiDi のネットワーク条件はオフラインのみをサポートしています。
+`false` を指定すると、`{ type: 'offline' }` を指定して `emulation.setNetworkConditions` を送信します。Fetch、WebSocket、WebTransport は失敗し、[`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) もそれに従います。`true` を指定するか、スコープを復元すると、この条件はクリアされます。スループットとレイテンシーは引き続き [`throttleNetwork`](/docs/api/browser/throttleNetwork) で設定します。BiDi のネットワーク条件はオフラインのみをサポートしています。
 
 ## ロケール、タイムゾーン、タッチ
 
@@ -118,11 +118,11 @@ await browser.emulate('scripting', false)
 
 `screen` は Web に公開される画面領域であり、ビューポートではありません。`orientation.natural` は `'portrait'` または `'landscape'` です。`orientation.type` は `'portrait-primary'`、`'portrait-secondary'`、`'landscape-primary'`、`'landscape-secondary'` のいずれかです。
 
-`viewportMeta` は `true` のみを受け付けます。仕様上の値は `true | null` であるため、`false` はありません。復元するとクリアされます。`textLayout` は `'mobile'` のみを受け付けます。`scripting` は無効化のみ可能です。仕様ではスクリプトを強制的に有効にすることはできません。`scrollbar` は `'classic'` または `'overlay'` です。
+`viewportMeta` は `true` のみを受け付けます。仕様上の値は `true | null` であるため、`false` はありません。復元するとクリアされます。`textLayout` は `'mobile'` のみを受け付けます。`scripting` は無効化のみ可能です。仕様上、スクリプトを強制的に有効にすることはできません。`scrollbar` は `'classic'` または `'overlay'` です。
 
 ## クロック
 
-[`emulate`](/docs/emulation) コマンドを使用して、ブラウザのシステムクロックを変更できます。これは時間に関連するネイティブのグローバル関数をオーバーライドし、`clock.tick()` または生成されたクロックオブジェクトを介してそれらを同期的に制御できるようにします。制御対象には以下が含まれます：
+[`emulate`](/docs/emulation) コマンドを使用して、ブラウザのシステムクロックを変更できます。このコマンドは時間に関連するネイティブのグローバル関数をオーバーライドし、`clock.tick()` または返されたクロックオブジェクトを介して同期的に制御できるようにします。制御できるものは以下の通りです：
 
 - `setTimeout`
 - `clearTimeout`
@@ -130,7 +130,7 @@ await browser.emulate('scripting', false)
 - `clearInterval`
 - `Date Objects`
 
-クロックは Unix エポック（タイムスタンプ 0）から開始します。つまり、`emulate` コマンドに他のオプションを渡さない場合、アプリケーション内で new Date をインスタンス化すると、その時刻は 1970 年 1 月 1 日になります。
+クロックは Unix エポック（タイムスタンプ 0）から開始します。つまり、`emulate` コマンドに他のオプションを渡さない場合、アプリケーション内で new Date をインスタンス化すると、1970 年 1 月 1 日の時刻になります。
 
 ##### 例
 
@@ -175,19 +175,20 @@ interface FakeTimerInstallOpts {
     // runAll() を呼び出したときに実行されるタイマーの最大数（デフォルト: 1000）
     loopLimit?: number | undefined;
 
-    // 実際のシステム時刻の変化に基づいて、モック時刻を自動的に進めるよう WebdriverIO に指示します
-    // （例: 実際のシステム時刻が 20ms 変化するごとに、モック時刻が 20ms 進みます）
+    // 実際のシステム時刻の変化に基づいて、モックされた時刻を自動的に進めるよう
+    // WebdriverIO に指示します（例: 実際のシステム時刻が 20ms 変化するごとに、
+    // モックされた時刻が 20ms 進みます）
     // @default false
     shouldAdvanceTime?: boolean | undefined;
 
-    // shouldAdvanceTime: true と併用する場合にのみ関係します。実際のシステム時刻が
-    // advanceTimeDelta ms 変化するごとに、モック時刻を advanceTimeDelta ms 進めます
+    // shouldAdvanceTime: true を使用する場合のみ有効です。実際のシステム時刻が
+    // advanceTimeDelta ms 変化するごとに、モックされた時刻を advanceTimeDelta ms 進めます
     // @default: 20
     advanceTimeDelta?: number | undefined;
 
     // 'ネイティブ'（つまりフェイクではない）タイマーを、それぞれのハンドラーに委譲して
     // クリアするよう FakeTimers に指示します。これらはデフォルトではクリアされないため、
-    // FakeTimers のインストール前にタイマーが存在していた場合、予期しない動作を引き起こす可能性があります。
+    // FakeTimers のインストール前にタイマーが存在した場合、予期しない動作につながる可能性があります。
     // @default: false
     shouldClearNativeTimers?: boolean | undefined;
 }
@@ -195,27 +196,29 @@ interface FakeTimerInstallOpts {
 
 ## デバイス
 
-`emulate` コマンドは、特定のモバイルデバイスやデスクトップデバイスのエミュレートもサポートしています。デスクトップのブラウザエンジンはモバイルのものとは異なるため、これをモバイルテストに使用することは決して推奨されません。アプリケーションが小さいビューポートサイズに対して特定の動作を提供する場合にのみ使用してください。
+`emulate` コマンドは、特定のモバイルデバイスやデスクトップデバイスのエミュレートもサポートしています。デスクトップブラウザのエンジンはモバイルのものとは異なるため、これを決してモバイルテストに使用しないでください。アプリケーションが小さいビューポートサイズに対して特定の動作を提供する場合にのみ使用してください。
 
 デバイスに対して、WebdriverIO は以下を行います：
 
-- ディスクリプタからユーザーエージェントを設定する
+- ディスクリプターからユーザーエージェントを設定する
 - ビューポートとデバイススケールファクターを設定する
-- ディスクリプタがタッチを持つ場合は `maxTouchPoints` を `1` に設定し、それ以外の場合はタッチをクリアする
-- ディスクリプタがモバイルの場合はモバイルテキストレイアウトとビューポートメタタグを設定し、それ以外の場合はそれらをクリアする
+- ディスクリプターにタッチがある場合は `maxTouchPoints` を `1` に設定し、それ以外の場合はタッチをクリアする
+- ディスクリプターがモバイルの場合はモバイルテキストレイアウトとビューポートメタタグを設定し、それ以外の場合はそれらをクリアする
 
-デバイス名から画面サイズや向きを推測することはありません。ビューポートは `screen.width` ではありません。それらには `screen` および `orientation` スコープを使用してください。
+Chrome と Edge では、モバイルデバイスはビューポートメタタグを設定しません。そのオーバーライドを使用すると、Chromium は `position: fixed` の要素をビューポートの 4 倍の大きさのボックス内にレイアウトします。ページでビューポートメタタグ（例えば `width=1024`）が必要な場合は、`browser.emulate('viewportMeta', true)` も呼び出してください。その場合、固定要素は再び大きくなりすぎます。
 
-ビューポートの変更は、`emulate` が呼び出された時点で現在のトップレベルコンテキストに送信されます。デバイスを復元すると、別のウィンドウに切り替えた後でも、そのコンテキストのサイズが変更されます。
+デバイス名から画面サイズや向きを推測することはありません。ビューポートは `screen.width` ではありません。それらには `screen` スコープと `orientation` スコープを使用してください。
+
+ビューポートの変更は、`emulate` が呼び出された時点で現在のトップレベルコンテキストに送信されます。デバイスを復元すると、別のウィンドウに切り替えた後であっても、そのコンテキストのサイズが変更されます。
 
 ブラウザがこれらのコマンドのいずれかを拒否した場合、以前のユーザーエージェント、ビューポート、タッチ、テキストレイアウト、ビューポートメタが元に戻され、エラーが返されます。カスタムのユーザーエージェントや `setViewport` のサイズがデフォルトに置き換えられることはありません。
 
 ```ts
 const restore = await browser.emulate('device', 'iPhone 15')
-// アプリケーションをテストする ...
+// test your application ...
 
-// ユーザーエージェント、ビューポート、タッチ、テキストレイアウト、ビューポートメタをリセットする
+// reset user agent, viewport, touch, text layout and viewport meta
 await restore()
 ```
 
-WebdriverIO は [定義済みのすべてのデバイス](https://github.com/webdriverio/webdriverio/blob/main/packages/webdriverio/src/deviceDescriptorsSource.ts) の固定リストを管理しています。
+WebdriverIO は、[定義済みのすべてのデバイス](https://github.com/webdriverio/webdriverio/blob/main/packages/webdriverio/src/deviceDescriptorsSource.ts)の固定リストを管理しています。

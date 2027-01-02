@@ -1,10 +1,10 @@
 ---
 id: exec
 title: Code in einer Session ausführen
-description: Führen Sie WebdriverIO-Code und Assertions mit exec in einer laufenden wdio-Session aus.
+description: Führe WebdriverIO-Code und Assertions mit exec in einer laufenden wdio-Session aus.
 ---
 
-`exec` führt WebdriverIO-Code in der geöffneten Session aus. Verwenden Sie es, wenn ein Schritt mehr als ein einzelnes `click` oder `fill` ist, sowie für jede Assertion.
+`exec` führt WebdriverIO-Code in der geöffneten Session aus. Verwende es, wenn ein Schritt mehr als ein einzelnes `click` oder `fill` ist, sowie für jede Assertion.
 
 ```sh
 npx wdio session exec -e "await browser.getTitle()"
@@ -13,19 +13,29 @@ await $('aria/Cart (1)').waitForDisplayed()
 JS
 ```
 
-Verwenden Sie bei Befehlen immer `await`. `$` gibt ein Element zurück und wirft einen Fehler, wenn es fehlt. `$$` gibt eine Liste zurück. Es gibt keinen Sync-Modus und kein `browser.element`.
+Verwende bei Befehlen immer `await`. `$` gibt ein Element zurück und wirft einen Fehler, wenn es fehlt. `$$` gibt eine Liste zurück. Es gibt keinen Sync-Modus und kein `browser.element`.
 
-Namen, die Sie deklarieren, bleiben im nächsten `exec` verfügbar. Ein `import` auf oberster Ebene wird aus dem Projektverzeichnis geladen.
+Namen, die du deklarierst, bleiben im nächsten `exec` verfügbar. Ein `import` auf oberster Ebene wird aus dem Projektverzeichnis geladen.
+
+## Argumente
+
+`--args` übergibt ein JSON-Array, das der Code als `args` liest. Im aufgezeichneten und exportierten Code sind die Werte direkt eingesetzt, sodass jeder Schritt ohne sie läuft:
+
+```sh
+npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(args[0])'
+```
+
+Code, der `args` deklariert oder zuweist, wird abgelehnt, solange Argumente übergeben werden. Jede Verwendung von `args` wird als neuer Wert eingesetzt, daher bleiben ein Identitätsvergleich und eine Veränderung über eine Methode, wie z. B. `args.push(1)`, im aufgezeichneten und exportierten Code nicht erhalten.
 
 ## Assertions
 
-Schreiben Sie Assertions mit `expect-webdriverio` in `exec`. Installieren Sie es in Ihrem Projekt. Ohne es schlägt `expect(...)` mit einem Installationshinweis fehl.
+Schreibe Assertions mit `expect-webdriverio` in `exec`. Installiere es in deinem Projekt. Ohne es schlägt `expect(...)` mit einem Installationshinweis fehl.
 
 ```sh
 npx wdio session exec -e "await expect($('h1')).toHaveText('Cart')"
 ```
 
-Verwenden Sie `visual check <tag>`, wenn es darum geht, wie der Bildschirm aussieht. Dieser Befehl benötigt `@wdio/visual-service`:
+Verwende `visual check <tag>`, wenn es darum geht, wie der Bildschirm aussieht. Dieser Befehl benötigt `@wdio/visual-service`:
 
 ```sh
 npx wdio session visual check cart
@@ -35,7 +45,7 @@ npx wdio session visual check cart
 
 ## Wann stattdessen ein Shortcut sinnvoll ist
 
-`click`, `fill`, `type`, `press` und `tap` sind für eine einzelne Interaktion kürzer als `exec` und geben die WebdriverIO-Zeile aus, die sie ausgeführt haben. Bevorzugen Sie diese mit einer Ref aus dem neuesten [Snapshot](/docs/session/snapshots). Verwenden Sie `exec` für Wartevorgänge, Assertions und alles, was mehr als einen Befehl erfordert.
+`click`, `fill`, `type`, `press` und `tap` sind für eine einzelne Interaktion kürzer als `exec` und geben die WebdriverIO-Zeile aus, die sie ausgeführt haben. Verwende sie bevorzugt mit einer Ref aus dem neuesten [Snapshot](/docs/session/snapshots). Verwende `exec` für Wartevorgänge, Assertions und alles, was mehr als einen Befehl erfordert.
 
 ## Nächste Schritte
 

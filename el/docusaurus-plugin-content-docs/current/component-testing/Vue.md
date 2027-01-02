@@ -1,14 +1,14 @@
 ---
 id: vue
 title: Vue.js
-description: "Ρυθμίστε τον browser runner του WebdriverIO για το Vue.js, γράψτε δοκιμές components με το Testing Library και δοκιμάστε async components και εφαρμογές Nuxt."
+description: "Ρυθμίστε τον browser runner του WebdriverIO για Vue.js, γράψτε δοκιμές components με το Testing Library και δοκιμάστε async components και εφαρμογές Nuxt."
 ---
 
-Το [Vue.js](https://vuejs.org/) είναι ένα προσιτό, αποδοτικό και ευέλικτο framework για τη δημιουργία διεπαφών χρήστη για το web. Μπορείτε να δοκιμάσετε components του Vue.js απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
+Το [Vue.js](https://vuejs.org/) είναι ένα προσιτό, αποδοτικό και ευέλικτο framework για τη δημιουργία διεπαφών χρήστη στο web. Μπορείτε να δοκιμάσετε components του Vue.js απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
 ## Ρύθμιση
 
-Για να ρυθμίσετε το WebdriverIO στο project σας με Vue.js, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωσή μας για τη δοκιμή components. Βεβαιωθείτε ότι έχετε επιλέξει το `vue` ως preset στις επιλογές του runner σας, π.χ.:
+Για να ρυθμίσετε το WebdriverIO στο έργο σας Vue.js, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για component testing. Βεβαιωθείτε ότι έχετε επιλέξει το `vue` ως preset στις επιλογές του runner σας, π.χ.:
 
 ```js
 // wdio.conf.js
@@ -27,7 +27,7 @@ export const config = {
 
 :::
 
-Το preset του Vue απαιτεί να είναι εγκατεστημένο το `@vitejs/plugin-vue`. Επίσης, συνιστούμε τη χρήση του [Testing Library](https://testing-library.com/) για την απόδοση (rendering) του component στη σελίδα δοκιμής. Επομένως, θα χρειαστεί να εγκαταστήσετε τις ακόλουθες επιπλέον εξαρτήσεις:
+Το preset του Vue απαιτεί την εγκατάσταση του `@vitejs/plugin-vue`. Επίσης, προτείνουμε τη χρήση του [Testing Library](https://testing-library.com/) για την απόδοση (rendering) του component στη σελίδα δοκιμής. Επομένως, θα χρειαστεί να εγκαταστήσετε τις ακόλουθες επιπλέον εξαρτήσεις:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/vue @vitejs/plugin-vue
@@ -66,7 +66,7 @@ export default {
 </script>
 ```
 
-Στη δοκιμή σας, αποδώστε το component στο DOM και εκτελέστε assertions πάνω του. Συνιστούμε να χρησιμοποιήσετε είτε το [`@vue/test-utils`](https://test-utils.vuejs.org/) είτε το [`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/) για να προσαρτήσετε το component στη σελίδα δοκιμής. Για να αλληλεπιδράσετε με το component, χρησιμοποιήστε εντολές του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρήστη, π.χ.:
+Στη δοκιμή σας, κάντε render το component στο DOM και εκτελέστε assertions πάνω του. Προτείνουμε να χρησιμοποιήσετε είτε το [`@vue/test-utils`](https://test-utils.vuejs.org/) είτε το [`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/) για να προσαρτήσετε το component στη σελίδα δοκιμής. Για να αλληλεπιδράσετε με το component, χρησιμοποιήστε εντολές του WebdriverIO, καθώς συμπεριφέρονται πιο κοντά σε πραγματικές αλληλεπιδράσεις χρήστη, π.χ.:
 
 
 <Tabs
@@ -114,8 +114,8 @@ describe('Vue Component Testing', () => {
         // Η μέθοδος render επιστρέφει μια συλλογή βοηθητικών εργαλείων για την αναζήτηση στο component σας.
         const { getByText } = render(Component)
 
-        // Η getByText επιστρέφει τον πρώτο κόμβο που ταιριάζει με το δοθέν κείμενο και
-        // προκαλεί σφάλμα αν δεν ταιριάζει κανένα στοιχείο ή αν βρεθούν περισσότερα από ένα.
+        // Το getByText επιστρέφει τον πρώτο κόμβο που ταιριάζει με το δοθέν κείμενο και
+        // προκαλεί σφάλμα αν κανένα στοιχείο δεν ταιριάζει ή αν βρεθούν περισσότερα από ένα.
         getByText('Times clicked: 0')
 
         const button = await $(getByText('increment'))
@@ -133,7 +133,7 @@ describe('Vue Component Testing', () => {
 </TabItem>
 </Tabs>
 
-Μπορείτε να βρείτε ένα πλήρες παράδειγμα σουίτας δοκιμών components του WebdriverIO για το Vue.js στο [αποθετήριο παραδειγμάτων](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite) μας.
+Μπορείτε να βρείτε ένα πλήρες παράδειγμα σουίτας δοκιμών components του WebdriverIO για Vue.js στο [αποθετήριο παραδειγμάτων](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite) μας.
 
 ## Δοκιμή Async Components στο Vue3
 
@@ -150,7 +150,7 @@ const posts = await res.json()
 </template>
 ```
 
-Συνιστούμε να χρησιμοποιήσετε το [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) και ένα μικρό suspense wrapper για να αποδοθεί το component. Δυστυχώς, το [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) δεν υποστηρίζει ακόμη αυτή τη δυνατότητα. Δημιουργήστε ένα αρχείο `helper.ts` με το ακόλουθο περιεχόμενο:
+Προτείνουμε να χρησιμοποιήσετε το [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) και ένα μικρό suspense wrapper ώστε να γίνει render το component. Δυστυχώς, το [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) δεν το υποστηρίζει ακόμη. Δημιουργήστε ένα αρχείο `helper.ts` με το ακόλουθο περιεχόμενο:
 
 ```ts
 import { mount, type VueWrapper as VueWrapperImport } from '@vue/test-utils'
@@ -221,11 +221,11 @@ describe('Testing Async Components', () => {
 
 __Οι λόγοι γι' αυτό είναι:__
 - Το WebdriverIO δεν μπορεί να εκκινήσει μια εφαρμογή Nuxt αποκλειστικά σε περιβάλλον browser
-- Η υπερβολική εξάρτηση των δοκιμών components από το περιβάλλον του Nuxt δημιουργεί πολυπλοκότητα και συνιστούμε την εκτέλεση αυτών των δοκιμών ως δοκιμές e2e
+- Η υπερβολική εξάρτηση των δοκιμών components από το περιβάλλον του Nuxt δημιουργεί πολυπλοκότητα, και προτείνουμε να εκτελούνται αυτές οι δοκιμές ως e2e δοκιμές
 
 :::info
 
-Το WebdriverIO παρέχει επίσης ένα service για την εκτέλεση δοκιμών e2e σε εφαρμογές Nuxt, δείτε το [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service) για πληροφορίες.
+Το WebdriverIO παρέχει επίσης ένα service για την εκτέλεση e2e δοκιμών σε εφαρμογές Nuxt· δείτε το [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service) για πληροφορίες.
 
 :::
 
@@ -248,7 +248,7 @@ mocked(useNuxtData).mockReturnValue({
 
 ### Χειρισμός composables τρίτων
 
-Όλα τα [modules τρίτων](https://nuxt.com/modules) που μπορούν να ενισχύσουν το Nuxt project σας δεν μπορούν να γίνουν αυτόματα mock. Σε αυτές τις περιπτώσεις πρέπει να τα κάνετε mock χειροκίνητα, π.χ. δεδομένου ότι η εφαρμογή σας χρησιμοποιεί το module plugin του [Supabase](https://nuxt.com/modules/supabase):
+Όλα τα [modules τρίτων](https://nuxt.com/modules) που μπορούν να ενισχύσουν το έργο σας Nuxt δεν μπορούν να γίνουν mock αυτόματα. Σε αυτές τις περιπτώσεις, πρέπει να τα κάνετε mock χειροκίνητα, π.χ. δεδομένου ότι η εφαρμογή σας χρησιμοποιεί το module plugin [Supabase](https://nuxt.com/modules/supabase):
 
 ```js title=""
 export default defineNuxtConfig({
@@ -272,7 +272,7 @@ const superbase = useSupabaseClient()
 ReferenceError: useSupabaseClient is not defined
 ```
 
-Εδώ, συνιστούμε είτε να κάνετε mock ολόκληρο το module που χρησιμοποιεί τη συνάρτηση `useSupabaseClient` είτε να δημιουργήσετε μια global μεταβλητή που κάνει mock αυτή τη συνάρτηση, π.χ.:
+Εδώ, προτείνουμε είτε να κάνετε mock ολόκληρο το module που χρησιμοποιεί τη συνάρτηση `useSupabaseClient` είτε να δημιουργήσετε μια global μεταβλητή που κάνει mock αυτή τη συνάρτηση, π.χ.:
 
 ```ts
 import { fn } from '@wdio/browser-runner'

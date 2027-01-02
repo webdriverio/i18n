@@ -1,34 +1,154 @@
 ---
 id: cross-framework
-title: Υποστήριξη πολλαπλών frameworks
-description: "Συγκρίνετε πόσο πλήρως η λειτουργία trace του DevTools καταγράφει εκτελέσεις WebdriverIO, Selenium και Nightwatch, και ποια κενά έχει κάθε adapter."
+title: Υποστήριξη Πολλαπλών Frameworks
+description: "Συγκρίνετε πόσο πλήρως το trace mode του DevTools καταγράφει εκτελέσεις WebdriverIO, Selenium και Nightwatch, και ποια κενά έχει κάθε adapter."
 ---
 
-Η μορφή του trace και ο player `show-trace` είναι πανομοιότυπα σε WebdriverIO / Selenium / Nightwatch· αυτή η σελίδα δείχνει πού διαφέρει η πληρότητα της καταγραφής. Για την πλήρη αναφορά της λειτουργίας trace, δείτε το [Trace Mode](/docs/devtools/wdio/trace-mode).
+Η μορφή του trace και ο player `show-trace` είναι ίδιοι σε WebdriverIO / Selenium / Nightwatch· αυτή η σελίδα δείχνει πού διαφέρει η πληρότητα της καταγραφής. Για την πλήρη τεκμηρίωση του trace mode, δείτε το [Trace Mode](/docs/devtools/wdio/trace-mode).
 
-Οι μετασχηματισμοί που δημιουργούν ένα trace βρίσκονται στο [`@wdio/devtools-trace`](https://github.com/webdriverio/devtools/tree/main/packages/trace), ένα επίπεδο κάτω από τους adapters, επομένως **η μορφή του trace και ο player `show-trace` είναι πανομοιότυπα για κάθε adapter** — το ίδιο `.zip` (ή κατάλογος) ανοίγει στον ίδιο player ανεξάρτητα από το ποιος το παρήγαγε. Οι τρεις adapters παρακάτω μοιράζονται επιπλέον τις βασικές επιλογές (`mode`, `traceGranularity`, `tracePolicy`, `traceFormat`, `filmstrip`, `emitArtifactsManifest`, `captureAssertions`).
+Οι μετασχηματισμοί που δημιουργούν ένα trace βρίσκονται στο [`@wdio/devtools-trace`](https://github.com/webdriverio/devtools/tree/main/packages/trace), ένα επίπεδο κάτω από τους adapters, οπότε **η μορφή του trace και ο player `show-trace` είναι ίδιοι για κάθε adapter**: το ίδιο `.zip` (ή κατάλογος) ανοίγει στον ίδιο player, ανεξάρτητα από το ποιος το παρήγαγε. Οι adapters JavaScript μοιράζονται επιπλέον τις βασικές επιλογές (`mode`, `traceGranularity`, `tracePolicy`, `traceFormat`, `filmstrip`, `emitArtifactsManifest`, `captureAssertions`, `maskInputs`, `maskSelectors`, `traceResources`).
 
-**Η πληρότητα της καταγραφής διαφέρει ανά adapter**, ωστόσο — το WebdriverIO είναι το πιο πλήρες· τα Selenium και Nightwatch καλύπτουν τη βασική ροή με τα κενά που σημειώνονται παρακάτω. Η σύνταξη ενεργοποίησης που αφορά κάθε framework βρίσκεται στη σελίδα του αντίστοιχου adapter — δείτε [Selenium](/docs/devtools/selenium#trace-mode) και [Nightwatch](/docs/devtools/nightwatch#trace-mode).
+**Η πληρότητα της καταγραφής διαφέρει όμως ανά adapter.** Το WebdriverIO είναι το πιο πλήρες· τα Selenium, Nightwatch και Python καλύπτουν τη βασική ροή με τα κενά που σημειώνονται παρακάτω. Η σύνταξη ενεργοποίησης για κάθε framework βρίσκεται στη σελίδα κάθε adapter· δείτε [Selenium](/docs/devtools/selenium#trace-mode) και [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-Ο adapter της Python (δείτε τις καρτέλες **Python** στη σελίδα [Selenium](/docs/devtools/selenium)) γράφει το ίδιο αρχείο και ανοίγει στον ίδιο player, αλλά δεν περιλαμβάνεται σε αυτόν τον πίνακα: δεν εκτελεί JavaScript στη διεργασία του test, οπότε το backend δημιουργεί το trace από τη ροή που καταγράφηκε, αντί να το δημιουργεί ο adapter εντός της διεργασίας. Η κοκκομέρεια (granularity) και η διατήρηση (retention) έχουν ισοδύναμα στην Python — `--devtools-trace-granularity session|test` και `--devtools-trace-policy`, με τις τιμές του τελευταίου που λαμβάνουν υπόψη τις επαναλήψεις να υποβαθμίζονται σε `retain-on-failure`, επειδή τίποτα σε αυτό το κανάλι δεν μεταφέρει αριθμό προσπάθειας. Οι γραμμές χωρίς ισοδύναμο στην Python είναι αυτές που αφορούν artifacts ανά test: `screenshot`, `video` και inline επισύναψη στο Allure. Το τι καταγράφει - DOM time-travel, το πυκνό filmstrip, το δέντρο A11y και το overlay στοιχείων, εντολές, console, δίκτυο, assertions, χειριστήρια εκτέλεσης και Preserve & Rerun - περιγράφεται στη δική του σελίδα.
+Ο adapter Python (δείτε τις καρτέλες **Python** στη σελίδα [Selenium](/docs/devtools/selenium)) γράφει το ίδιο αρχείο, που ανοίγει στον ίδιο player, και έχει δική του στήλη στον παρακάτω πίνακα. Δεν εκτελεί JavaScript στη διεργασία του test, οπότε το backend δημιουργεί το trace από τη ροή που καταγράφηκε, αντί να το δημιουργεί ο adapter εντός της διεργασίας. Η λεπτομέρεια (granularity) και η διατήρηση ορίζονται με `--devtools-trace-granularity session|test` και `--devtools-trace-policy`, όπου οι τιμές του δεύτερου που λαμβάνουν υπόψη τις επαναλήψεις υποβαθμίζονται σε `retain-on-failure`, επειδή τίποτα σε αυτό το κανάλι δεν μεταφέρει αριθμό προσπάθειας.
 
-| Δυνατότητα | WebdriverIO | Selenium | Nightwatch |
-|---|---|---|---|
-| Λειτουργία trace + player `show-trace` | ✅ | ✅ | ✅ |
-| DOM time-travel (καταγραφή μεταλλάξεων) | ✅ | ✅ ¹ | ✅ |
-| Καρτέλα A11y + overlay επιλογής locator (trace player) | ✅ | ✅ | ✅ |
-| Transcript + Copy-for-LLM | ✅ | ✅ | ✅ |
-| `screenshot` / `video` ανά test | ✅ inline Allure | ✅ inline Allure | ⚠️ μόνο παραγωγή ² |
-| Αυτόματη ανίχνευση `emitArtifactsManifest` | ✅ | ✅ | ⚠️ μόνο με ρητή ενεργοποίηση |
-| `tracePolicy` με επίγνωση επαναλήψεων | ✅ | ✅ | ⚠️ μόνο `retain-on-failure` ³ |
-| `traceGranularity: 'test'` | ✅ | ✅ | ⚠️ Cucumber / exports-object· το BDD `describe/it` συμπτύσσεται σε ένα τμήμα session |
-| Ένθεση Cucumber Feature→Scenario→Step | Scenario→Step ⁴ | ✅ πλήρης | Feature→Scenario ⁵ |
-| Καταγραφή BiDi (console / δίκτυο / εξαιρέσεις) | ✅ αυτόματα | ✅ αυτόματα | ⚠️ με ρητή ενεργοποίηση (`bidi: true` + `webSocketUrl`) |
-| Screencast (filmstrip / video) | CDP push | CDP push | μόνο polling |
-| Καρτέλα A11y + overlay στο live dashboard | ✅ | μόνο στον trace player | μόνο στον trace player |
+<!-- capability-matrix:cross-framework:start -->
+<!-- Generated by `pnpm docs:capabilities` in webdriverio/devtools from packages/conformance/src/features.ts. Do not edit by hand. -->
 
-¹ Το Selenium ανακατασκευάζει το DOM ανά πλοήγηση· ο χρονισμός αγκύρωσης είναι κατά προσέγγιση (το snapshot μιας πλοήγησης μπορεί να καθυστερεί σε σχέση με την εντολή που την προκάλεσε).
-² Το Nightwatch δεν διαθέτει live API επισύναψης στο Allure, επομένως τα artifacts ανά test γράφονται στον κατάλογο εξόδου του trace και καταγράφονται στο manifest, αλλά δεν επισυνάπτονται σε κάποιο test του Allure.
-³ Το `--retries` του Nightwatch επανεκτελεί ένα test εσωτερικά χωρίς να ενεργοποιεί ξανά τα hooks ανά test του plugin, επομένως οι πολιτικές με επίγνωση επαναλήψεων (`on-first-retry`, `retain-on-first-failure`, …) υποβαθμίζονται σε `retain-on-failure`.
-⁴ Το WebdriverIO δεν μεταφέρει ακόμη την ιεραρχία σε επίπεδο feature, επομένως η ένθεση Cucumber είναι Scenario→Step.
-⁵ Το Nightwatch δεν σημαίνει ακόμη ένθεση ανά step (μόνο Feature→Scenario).
+| Δυνατότητα | WebdriverIO | Selenium | Nightwatch | Python |
+|---|---|---|---|---|
+| Trace mode + player `show-trace` | ✓ | ✓ | ✓ | ✓ |
+| Telemetry mode (μόνο artifacts manifest, για εξαγωγή σε OpenTelemetry) | ✓ | ✓ | ✓ | ✕ ¹ |
+| DOM time-travel (καταγραφή mutations) | ✓ | ◐ ² | ◐ ² | ✓ |
+| Αιτήματα δικτύου (browser sessions) | ✓ | ◐ ³ | ◐ ⁴ | ✓ |
+| Stylesheets και γραμματοσειρές αποθηκευμένα στο trace (`traceResources`, browser sessions) | ✓ | ✓ | ✓ | ✓ |
+| Screencast (`filmstrip` / βίντεο) | ✓ ⁵ | ✓ ⁶ | ◐ ⁷ | ✓ ⁸ |
+| Λεπτομέρεια ανά test (`traceGranularity: 'test'`) | ✓ | ✓ | ◐ ⁹ | ✓ |
+| Διατήρηση με επίγνωση επαναλήψεων (`tracePolicy`) | ✓ | ✓ | ◐ ¹⁰ | ◐ ¹¹ |
+| `screenshot` / `video` ανά test, συνημμένα στο Allure | ✓ | ✓ | ◐ ¹² | ✕ ¹³ |
+| Ένθεση Cucumber Feature→Scenario→Step | ◐ ¹⁴ | ✓ | ◐ ¹⁵ | ✕ ¹⁶ |
+| Καταγραφή assertions (`captureAssertions`) | ✓ | ✓ | ◐ ¹⁷ | ✓ |
+| Καταγραφή console / δικτύου μέσω BiDi | ✓ ¹⁸ | ✓ ¹⁸ | ◐ ¹⁹ | ✓ ¹⁸ |
+| HTML φορτώσεων σελίδων και υποβολών φορμών στην καρτέλα Network (WebDriver BiDi) | ✓ | ✓ | ◐ ¹⁹ | ✓ |
+| Καρτέλα A11y + overlay επιλογής locator (trace player) | ✓ | ✓ | ✓ | ✓ |
+| Transcript + Copy-for-LLM (trace player) | ✓ | ✓ | ✓ | ✓ |
+| Ερωτήματα trace για coding agents (εργαλεία trace του `@wdio/mcp`, `@wdio/devtools-trace-query`) | ✓ | ✓ | ✓ | ✓ |
+| Πληκτρολογημένοι κωδικοί και headers διαπιστευτηρίων αποκρύπτονται και αφαιρούνται (`maskInputs`, `maskSelectors`, `secrets`) | ✓ | ✓ | ✓ | ✓ |
+| Μία γραμμή ανά εντολή στη λίστα Actions | ✓ | ✓ | ✓ | ✓ |
+| Οι αναμονές εμφανίζονται ως μία γραμμή με ό,τι εξέδωσαν ένθετο από κάτω | ✓ | ✓ | ◐ ²⁰ | ✓ |
+| Οι αργές εντολές εμφανίζονται ενώ εκτελούνται | ✓ | ◐ ²¹ | ◐ ²¹ | ◐ ²¹ |
+| Screenshot σε κάθε γραμμή εντολής | ✓ | ✓ | ✓ | ✓ |
+| Logs της κονσόλας του browser | ✓ | ✓ | ✓ | ✓ |
+| Η καρτέλα Source ανοίγει τη γραμμή του test που εκτέλεσε την εντολή | ✓ | ✓ | ✓ | ✓ |
+| Καρτέλα Metadata (session, capabilities, συσκευή) | ✓ | ✓ | ✓ | ✓ |
+| Χρονισμοί απόδοσης στις γραμμές πλοήγησης | ✓ | ✓ | ✓ | ✓ |
+| Η αποτυχημένη εντολή στην καρτέλα Errors, με το μήνυμα του browser | ✓ | ✓ | ✓ | ✓ |
+| Run, Rerun και Run all από το dashboard | ◐ ²² | ◐ ²² | ◐ ²² | ✓ |
+| Preserve & Rerun (σύγκριση μιας αποτυχημένης εκτέλεσης με την επανεκτέλεσή της) | ✓ | ✓ | ✓ | ✓ |
+| Οι επανεκτελέσεις επαναχρησιμοποιούν ένα ανοιχτό browser session | ◐ ²³ | ✕ ²⁴ | ✕ ²⁴ | ✕ ²⁴ |
+| Επανάληψη (replay) μιας αποτυχημένης εκτέλεσης με τις καταγεγραμμένες αποκρίσεις δικτύου (WebDriver BiDi) | ✓ | ✓ | ✓ | ✓ |
+| Το replay λαμβάνει από τον server τα αιτήματα fetch και XHR που δεν υπάρχουν στην καταγραφή | ✓ | ✓ | ✓ | ✓ |
+| Καταγραφή της σειράς των γεγονότων σελίδας και των εντολών του test (`recordOrder`) | ✓ | ✓ | ✓ | ✓ |
+| Replay δικτύου με την καταγεγραμμένη σειρά (`recordOrder`) | ✓ | ✓ | ✓ | ✓ |
+| Το replay δικτύου αναφέρει αν ακολούθησε την καταγραφή | ✓ | ✓ | ✓ | ◐ ²⁵ |
+| Το παράθυρο του dashboard ανοίγει αυτόματα σε live mode και μπορεί να απενεργοποιηθεί | ◐ ²⁶ | ✓ ²⁷ | ◐ ²⁸ | ✓ ²⁹ |
+| Απενεργοποίηση screenshots ανά εντολή (`captureScreenshots`) | ✕ ³⁰ | ✓ | ✕ ³¹ | ✕ ³² |
+| Εξαναγκασμός headless browser για το test (`headless`) | ✕ ³³ | ◐ ³⁴ | ✕ ³³ | ✕ ³³ |
+| Το Safari διατηρείται στο προσκήνιο ώστε να λαμβάνει την είσοδο (live mode) | ◐ ³⁵ | ✓ ³⁶ | ◐ ³⁵ | ◐ ³⁵ |
+| Μη συμπιεσμένη έξοδος trace (`traceFormat: 'ndjson-directory'`) | ✓ | ✓ | ✓ | ✕ ³⁷ |
+| Artifacts manifest για CI και reporters (`emitArtifactsManifest`) | ✓ | ✓ | ◐ ³⁸ | ✕ ³⁹ |
+| Αποστολή artifacts manifests στο OpenTelemetry στο τέλος της εκτέλεσης (`otel`) | ✓ | ✕ ⁴⁰ | ✕ ⁴⁰ | ✕ ³⁹ |
+| Εκτυπώνει πού γράφτηκε κάθε trace που διατηρήθηκε | ✓ ⁴¹ | ◐ ⁴² | ◐ ⁴² | ◐ ⁴³ |
+| Δίκτυο χωρίς BiDi (Safari, mobile browsers μέσω Appium) | ◐ ⁴⁴ | ◐ ⁴⁴ | ◐ ⁴⁴ | ◐ ⁴⁴ |
+
+✓ υποστηρίζεται. ◐ μερικώς. ✕ δεν υποστηρίζεται. Ένας αριθμός παραπέμπει στη σχετική σημείωση κάτω από τον πίνακα. Κάθε υποστηριζόμενο κελί τεκμηριώνεται από τη σουίτα συμμόρφωσης μεταξύ adapters, από ένα συγκεκριμένο test ή από χειροκίνητο έλεγχο, όπως αναφέρεται στη [λίστα δυνατοτήτων](https://github.com/webdriverio/devtools/blob/main/packages/conformance/src/features.ts).
+
+¹ Ο adapter Python δεν γράφει artifacts manifest, οπότε δεν έχει telemetry mode.
+
+² Χωρίς BiDi (Safari, Appium) ο collector της σελίδας εισάγεται μετά από κάθε πλοήγηση, οπότε μια σελίδα που το test εγκαταλείπει μέσα σε μερικές δεκάδες χιλιοστά του δευτερολέπτου δεν καταγράφεται ποτέ.
+
+³ Χωρίς BiDi, μια σελίδα που το test εγκαταλείπει μέσα σε μερικές δεκάδες χιλιοστά του δευτερολέπτου δεν αδειάζεται ποτέ, οπότε τα αιτήματά της δεν εμφανίζονται.
+
+⁴ Χωρίς BiDi (`bidi: true`) ή το performance log του Chrome (`goog:loggingPrefs`), μια σελίδα που το test εγκαταλείπει μέσα σε μερικές δεκάδες χιλιοστά του δευτερολέπτου δεν αδειάζεται ποτέ, οπότε τα αιτήματά της δεν εμφανίζονται.
+
+⁵ Το Chrome κάνει streaming μέσω CDP· οι άλλοι browsers χρησιμοποιούν polling.
+
+⁶ Το Chromium κάνει streaming μέσω CDP· οι άλλοι browsers χρησιμοποιούν polling.
+
+⁷ Το Nightwatch δεν παρέχει σταθερό handle CDP, οπότε τα frames προέρχονται από polling με `takeScreenshot` κάθε 200 ms.
+
+⁸ Το Chromium κάνει streaming μέσω CDP· οι άλλοι browsers λαμβάνουν ένα frame ανά εντολή που αλλάζει τη σελίδα, καθώς και σε polls αναμονής και αναγνώσεις, το πολύ κάθε 200 ms.
+
+⁹ Το Nightwatch ενεργοποιεί τα global `beforeEach` / `afterEach` μία φορά ανά test module για tests `describe/it` και exports-object, οπότε αυτά συμπτύσσονται σε ένα τμήμα που αντιστοιχεί στο πρώτο test· τα σενάρια Cucumber αποκτούν πραγματικά τμήματα ανά test.
+
+¹⁰ Για tests `describe/it` και exports-object, το `--retries` επανεκτελεί ένα testcase εσωτερικά χωρίς να ενεργοποιεί ξανά τα hooks ανά test, οπότε οι άλλες πολιτικές συμπεριφέρονται όπως το `retain-on-failure`· τα σενάρια Cucumber καταγράφουν κάθε προσπάθεια.
+
+¹¹ Τίποτα από όσα στέλνει ο adapter Python δεν μεταφέρει αριθμό προσπάθειας, οπότε οι πολιτικές με επίγνωση επαναλήψεων συμπεριφέρονται όπως το `retain-on-failure`.
+
+¹² Το Nightwatch δεν έχει live API επισύναψης στο Allure, οπότε τα screenshots και τα βίντεο ανά test γράφονται στον δίσκο και αναφέρονται στο manifest, αλλά δεν επισυνάπτονται.
+
+¹³ Ο adapter Python δεν έχει ακόμη επιλογές `screenshot` / `video` ούτε επισύναψη στο Allure.
+
+¹⁴ Το service δεν καταγράφει την ιεραρχία feature για ένα σενάριο, οπότε το trace κάνει ένθεση Scenario→Step.
+
+¹⁵ Τα steps του Nightwatch δεν σημαίνονται ως ένθετες ομάδες, οπότε το trace κάνει ένθεση Feature→Scenario.
+
+¹⁶ Ο adapter Python δεν σημαίνει ομάδες Feature ή Step, οπότε ένα σενάριο pytest-bdd είναι μία επίπεδη ομάδα test χωρίς γονικό Feature και χωρίς θυγατρικά Steps.
+
+¹⁷ Οι γραμμές `assert.*`, `verify.*` και `node:assert` περνούν και αποτυγχάνουν· το API `expect` του Nightwatch δεν παράγει γραμμές.
+
+¹⁸ Επισυνάπτεται αυτόματα όταν το session υποστηρίζει BiDi.
+
+¹⁹ Το Nightwatch το ενεργοποιεί με `bidi: true` μαζί με `webSocketUrl: true` στα capabilities.
+
+²⁰ Μια γραμμή `waitUntil` περιέχει τις εντολές που εξέδωσε η συνθήκη της· μια γραμμή `waitForElement*` δεν έχει τίποτα από κάτω, επειδή το Nightwatch κάνει polling για το στοιχείο μέσω του δικού του transport αντί του `browser`.
+
+²¹ Μια αναμονή εμφανίζεται ως σε εκτέλεση από τη στιγμή που ξεκινά· μια φόρτωση σελίδας ή ένα κλικ εμφανίζεται αφού ολοκληρωθεί.
+
+²² Στο Cucumber ένα βήμα Gherkin δεν έχει δικό του φίλτρο CLI, οπότε το dashboard επανεκτελεί σενάρια και features, όχι μεμονωμένα βήματα.
+
+²³ Σε live mode με ένα capability, η επανεκτέλεση ενός test ή suite Mocha ή Jasmine γίνεται σε browser session που παραμένει ανοιχτό για το αντίστοιχο spec file· οι επανεκτελέσεις Run all, Cucumber και multiremote ξεκινούν νέο browser. Απενεργοποιήστε το με `warmReruns: false`.
+
+²⁴ Κάθε επανεκτέλεση ξεκινά την εντολή του test, τον driver της και νέο browser.
+
+²⁵ Αναφέρει τις καταγεγραμμένες αποκρίσεις που εξυπηρέτησε και τα καταγεγραμμένα γεγονότα και εντολές που ακολούθησε, αλλά δεν συγκρίνει σελίδες με την καταγραφή: ο scheduler του δεν έχει ελέγχους σελίδων.
+
+²⁶ Το service ανοίγει πάντα το dashboard σε live mode· το `devtoolsCapabilities` επιλέγει τον browser του αλλά δεν μπορεί να το παραλείψει.
+
+²⁷ Απενεργοποιήστε το με `openUi: false`.
+
+²⁸ Το Nightwatch ανοίγει πάντα το dashboard σε live mode.
+
+²⁹ Απενεργοποιήστε το με `DEVTOOLS_OPEN=0`.
+
+³⁰ Δεν υπάρχει επιλογή: κάθε γραμμή εντολής λαμβάνει screenshot, εκτός από το Appium, όπου μόνο τα native sessions σε live mode το κάνουν.
+
+³¹ Δεν υπάρχει επιλογή: κάθε γραμμή εντολής λαμβάνει screenshot.
+
+³² Δεν υπάρχει επιλογή: σε live mode κάθε γραμμή εντολής λαμβάνει screenshot· σε trace mode το κάνει κάθε γραμμή εντολής που αλλάζει τη σελίδα.
+
+³³ Δεν υπάρχει επιλογή: ορίστε headless στα capabilities του browser, όπως σε κάθε εκτέλεση.
+
+³⁴ Η επιλογή προσθέτει `--headless=old` μόνο στο `goog:chromeOptions`, οπότε οι άλλοι browsers παραμένουν με γραφικό περιβάλλον· ορίστε το δικό τους headless capability.
+
+³⁵ Φέρνει το Safari στο προσκήνιο μία φορά μετά την έναρξη του session (live mode, τοπικό macOS), οπότε ένα κλικ που εκδίδεται αφού κάποιο άλλο παράθυρο έρθει στο προσκήνιο μπορεί να μην καταλήξει πουθενά.
+
+³⁶ Φέρνει το Safari στο προσκήνιο πριν από κάθε κλικ, πληκτρολόγηση, καθαρισμό και υποβολή σε στοιχείο.
+
+³⁷ Ο adapter Python δεν έχει επιλογή γι' αυτό και δεν στέλνει μορφή στο αίτημα εξαγωγής του, οπότε το backend γράφει ένα zip.
+
+³⁸ Το Nightwatch δεν έχει live σήμα Allure για να ενεργοποιεί το manifest αυτόματα, οπότε παραμένει προαιρετικό (opt-in).
+
+³⁹ Ο adapter Python δεν γράφει artifacts manifest.
+
+⁴⁰ Δεν είναι συνδεδεμένο σε αυτόν τον adapter· κάντε την αποστολή με το CLI wdio-otel μετά την εκτέλεση.
+
+⁴¹ Εκτυπώνεται στο stdout ανεξάρτητα από το `logLevel`.
+
+⁴² Καταγράφει τη διαδρομή σε επίπεδο info μέσω του logger του adapter αντί να την εκτυπώνει, οπότε μια εκτέλεση που κρύβει τα μηνύματα info δεν την εμφανίζει.
+
+⁴³ Καταγράφει τη διαδρομή (τον φάκελο, για traces ανά test) σε επίπεδο info μέσω του `logging` της Python, το οποίο κρύβει τα μηνύματα info εκτός αν η εκτέλεση τα ενεργοποιεί (`--log-cli-level=INFO` στο pytest).
+
+⁴⁴ Οι κλήσεις fetch και XHR περιλαμβάνουν headers και bodies· κάθε άλλη φόρτωση προέρχεται από το buffer Resource Timing της σελίδας, με χρονισμό και μέγεθος αλλά χωρίς headers ή body, και χωρίς status στο Safari.
+
+<!-- capability-matrix:cross-framework:end -->

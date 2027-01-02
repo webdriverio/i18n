@@ -6,7 +6,7 @@ description: "Konfigurera WebdriverIO MCP-servern, inklusive alternativ för ses
 
 Den här sidan dokumenterar alla konfigurationsalternativ för WebdriverIO MCP-servern.
 
-## Konfiguration av MCP-server
+## MCP-serverkonfiguration
 
 MCP-servern konfigureras via konfigurationsfiler eller kommandon.
 
@@ -25,6 +25,22 @@ Redigera din MCP-konfigurationsfil (t.ex. `./.mcp.json`) och lägg till följand
 }
 ```
 
+## Miljövariabler
+
+Servern läser dessa variabler från miljön som startar den.
+
+| Variabel                | Standard      | Beskrivning                                                                                                                                                                                                                                                                                  |
+| ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WDIO_MCP_TOOLS`        | ej satt       | Sätt till `all` för att lista alla verktyg från start. Som standard förblir verktyg som inte gäller för den aktuella sessionens plattform, samt verktyg i valfria grupper, dolda tills en matchande session startar eller klienten anropar `enable_tools`. Använd `all` för klienter som ignorerar ändringar i verktygslistan. |
+| `WDIO_MCP_NETWORK_LOGS` | `none`        | Standardvärde för `networkLogs` för `start_session`: `none`, `failures` eller `all`. Ett `networkLogs`-argument i anropet åsidosätter det. Ett ogiltigt värde gör att serverns start misslyckas.                                                                                          |
+| `WDIO_MCP_CACHE_DIR`    | `~/.wdio-mcp` | Katalog för den cachade WebdriverIO-dokumentationskorpusen som används av `query_docs` och resurserna `wdio://docs/*`.                                                                                                                                                                      |
+| `APPIUM_URL`            | `127.0.0.1`   | Värdnamn för den lokala Appium-servern, utan schema.                                                                                                                                                                                                                                       |
+| `APPIUM_URL_PORT`       | `4723`        | Port för den lokala Appium-servern.                                                                                                                                                                                                                                                         |
+| `APPIUM_PATH`           | `/`           | Bassökväg för den lokala Appium-servern.                                                                                                                                                                                                                                                    |
+| `APPIUM_PROTOCOL`       | `http`        | Protokoll för den lokala Appium-servern.                                                                                                                                                                                                                                                    |
+
+`appiumConfig` i `start_session` åsidosätter `APPIUM_*`-värdena för den sessionen.
+
 ## Sessionsalternativ
 
 Alla sessionsalternativ skickas till verktyget `start_session`. Det finns ett enda enhetligt verktyg för webbläsar- och mobilsessioner; parametern `platform` avgör sessionstypen.
@@ -33,98 +49,98 @@ Alla sessionsalternativ skickas till verktyget `start_session`. Det finns ett en
 
 #### `platform`
 
-<Option type={`"browser" | "ios" | "android"`} required="Ja">
+<Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
-Plattformen som ska automatiseras.
+Plattformen som ska automatiseras. Se [Sessionsalternativ för Electron](#electron-session-options) för `"electron"`.
 
 </Option>
 #### `provider`
 
-<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot"`} default={`"local"`} required="Nej">
+<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
-Var sessionen körs. Använd namnet på en molnleverantör för fjärrenheter; var och en kräver sina egna miljövariabler. Se [Molnleverantörer](./cloud-providers) för detaljer.
+Var sessionen körs. Använd ett molnleverantörsnamn för fjärrenheter; var och en kräver sina egna miljövariabler. Använd `external` för valfri W3C WebDriver-slutpunkt. Se [Molnleverantörer](./cloud-providers) för detaljer.
 
 </Option>
-## Alternativ för webbläsarsessioner
+## Sessionsalternativ för webbläsare
 
 Alternativ för sessioner med `platform: "browser"`.
 
 ### `browser`
 
-<Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Ja (för webbläsarplattform)">
+<Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Yes (for browser platform)">
 
 Webbläsare som ska startas.
 
 </Option>
 ### `browserVersion`
 
-<Option type="string" default={`"latest"`} required="Nej">
+<Option type="string" default={`"latest"`} required="No">
 
-Webbläsarversion. Endast molnleverantörer (standard: latest).
+Webbläsarversion. Endast molnleverantörer (standard: senaste).
 
 </Option>
 ### `os` / `osVersion`
 
-<Option type="string" required="Nej">
+<Option type="string" required="No">
 
-Operativsystem för webbläsarsessioner hos molnleverantörer. Exempel: `os: "Windows"`, `osVersion: "11"` eller `os: "OS X"`, `osVersion: "Sequoia"`.
+Operativsystem för webbläsarsessioner hos molnleverantörer. Värdena är leverantörsspecifika och skickas vidare oförändrade; se [Värden för operativsystem](./cloud-providers#operating-system-values).
 
 </Option>
 ### `headless`
 
-<Option type="boolean" default="true" required="Nej">
+<Option type="boolean" default="true" required="No">
 
 Kör webbläsaren i headless-läge (inget synligt fönster). Sätt till `false` för att se webbläsaren.
 
 </Option>
 ### `windowWidth`
 
-<Option type="number" default="1920" required="Nej">
+<Option type="number" default="1280" required="No">
 
 -   **Intervall:** `400` - `3840`
 
-Webbläsarfönstrets initiala bredd i pixlar.
+Initial bredd på webbläsarfönstret i pixlar.
 
 </Option>
 ### `windowHeight`
 
-<Option type="number" default="1080" required="Nej">
+<Option type="number" default="800" required="No">
 
 -   **Intervall:** `400` - `2160`
 
-Webbläsarfönstrets initiala höjd i pixlar.
+Initial höjd på webbläsarfönstret i pixlar.
 
 </Option>
 ### `navigationUrl`
 
-<Option type="string" required="Nej">
+<Option type="string" required="No">
 
-URL att navigera till direkt efter att webbläsaren har startats. Effektivare än att anropa `start_session` följt av `navigate` separat.
+URL att navigera till direkt efter att webbläsaren startats. Effektivare än att anropa `start_session` följt av `navigate` separat.
 
 </Option>
 ### `attach`
 
-<Option type="boolean" default="false" required="Nej">
+<Option type="boolean" default="false" required="No">
 
 Anslut till en befintlig Chrome-instans i stället för att starta en ny. Använd efter `launch_chrome` för att ansluta via CDP.
 
 </Option>
 ### `attachConfig`
 
-<Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="Nej">
+<Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="No">
 
 Anslutningskonfiguration för Chromes fjärrfelsökning. Gäller endast när `attach: true`.
 
 </Option>
-## Alternativ för mobilsessioner
+## Sessionsalternativ för mobil
 
 Alternativ för sessioner med `platform: "ios"` eller `platform: "android"`.
 
 ### `deviceName`
 
-<Option type="string" required="Ja (för mobilplattformar)">
+<Option type="string" required="Yes (for mobile platforms)">
 
-Namnet på enheten, simulatorn eller emulatorn.
+Namn på enheten, simulatorn eller emulatorn.
 
 **Exempel:**
 -   iOS-simulator: `"iPhone 16"`, `"iPad Air (5th generation)"`
@@ -134,23 +150,23 @@ Namnet på enheten, simulatorn eller emulatorn.
 </Option>
 ### `platformVersion`
 
-<Option type="string" required="Nej">
+<Option type="string" required="No">
 
 OS-version för enheten/simulatorn/emulatorn (t.ex. `"18.0"` för iOS, `"14"` för Android).
 
 </Option>
 ### `automationName`
 
-<Option type={`"XCUITest" | "UiAutomator2"`} required="Nej">
+<Option type={`"XCUITest" | "UiAutomator2"`} required="No">
 
 Automationsdrivrutin. Standard är `XCUITest` för iOS och `UiAutomator2` för Android.
 
 </Option>
 ### `udid`
 
-<Option type="string" required="Nej (krävs för riktiga iOS-enheter)">
+<Option type="string" required="No (Required for real iOS devices)">
 
-Unik enhetsidentifierare (Unique Device Identifier). Krävs för riktiga iOS-enheter (identifierare på 40 tecken).
+Unik enhetsidentifierare (Unique Device Identifier). Krävs för riktiga iOS-enheter (40 tecken lång identifierare).
 
 **Hitta UDID:**
 -   **iOS:** Anslut enheten, öppna Finder, klicka på enheten → Serienummer (klicka för att visa UDID)
@@ -159,7 +175,7 @@ Unik enhetsidentifierare (Unique Device Identifier). Krävs för riktiga iOS-enh
 </Option>
 ### `appPath`
 
-<Option type="string" required="Nej">
+<Option type="string" required="No">
 
 Sökväg till applikationsfilen som ska installeras och startas.
 
@@ -173,14 +189,14 @@ Antingen måste `appPath` anges, eller `noReset: true` för att ansluta till en 
 </Option>
 ### `app`
 
-<Option type="string" required="Nej">
+<Option type="string" required="No">
 
-App-URL hos molnleverantören (`bs://...` för BrowserStack, `storage:filename=` för Sauce Labs, `lt://...` för TestMu, TestingBot app_url) eller `customId`. Används i stället för `appPath` för mobilsessioner i molnet.
+Molnleverantörens app-URL (`bs://...` för BrowserStack, `storage:filename=` för Sauce Labs, `lt://...` för TestMu, TestingBot app_url, `cloud:<name>` för Digital.ai) eller `customId`. Används i stället för `appPath` för mobilsessioner i molnet.
 
 </Option>
 ### `appWaitActivity`
 
-<Option type="string" required="Nej (endast Android)">
+<Option type="string" required="No (Android only)">
 
 Aktivitet att vänta på vid appstart. Om den inte anges används appens huvud-/startaktivitet.
 
@@ -191,17 +207,17 @@ Aktivitet att vänta på vid appstart. Om den inte anges används appens huvud-/
 
 #### `noReset`
 
-<Option type="boolean" required="Nej">
+<Option type="boolean" required="No">
 
 Bevara apptillståndet mellan sessioner. När `true`:
 -   Appdata bevaras (inloggningsstatus, inställningar osv.)
--   Sessionen kommer att **kopplas från** i stället för att stängas (appen fortsätter köras)
+-   Sessionen **kopplas från** i stället för att stängas (appen fortsätter köras)
 -   Kan användas utan `appPath` för att ansluta till en app som redan körs
 
 </Option>
 #### `fullReset`
 
-<Option type="boolean" required="Nej">
+<Option type="boolean" required="No">
 
 Återställ appen helt före sessionen:
 -   iOS: Avinstallerar och installerar om appen
@@ -214,7 +230,7 @@ Sätt `fullReset: false` tillsammans med `noReset: true` för att bevara apptill
 
 #### `newCommandTimeout`
 
-<Option type="number" default="300" required="Nej">
+<Option type="number" default="300" required="No">
 
 Hur länge (i sekunder) Appium väntar på ett nytt kommando innan sessionen avslutas. Öka för längre felsökningssessioner.
 
@@ -223,7 +239,7 @@ Hur länge (i sekunder) Appium väntar på ett nytt kommando innan sessionen avs
 
 #### `autoGrantPermissions`
 
-<Option type="boolean" default="true" required="Nej">
+<Option type="boolean" default="true" required="No">
 
 Bevilja automatiskt appbehörigheter vid installation/start (kamera, mikrofon, plats osv.).
 
@@ -234,16 +250,16 @@ Det här alternativet påverkar främst Android. iOS-behörigheter måste hanter
 </Option>
 #### `autoAcceptAlerts`
 
-<Option type="boolean" default="true" required="Nej">
+<Option type="boolean" default="true" required="No">
 
-Acceptera automatiskt systemaviseringar (dialogrutor) under automatisering ("Tillåt notiser?" osv.).
+Acceptera automatiskt systemvarningar (dialogrutor) under automatisering ("Tillåt notiser?" osv.).
 
 </Option>
 #### `autoDismissAlerts`
 
-<Option type="boolean" default="false" required="Nej">
+<Option type="boolean" default="false" required="No">
 
-Avvisa systemaviseringar i stället för att acceptera dem. Har företräde framför `autoAcceptAlerts` när `true`.
+Avvisa systemvarningar i stället för att acceptera dem. Har företräde framför `autoAcceptAlerts` när `true`.
 
 </Option>
 ### Anslutning till Appium-server
@@ -261,9 +277,29 @@ start_session({
 
 #### `appiumConfig`
 
-<Option type={`{ host?: string; port?: number; path?: string }`} required="Nej">
+<Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
-Anslutning till Appium-servern. Standard är `{ host: "127.0.0.1", port: 4723, path: "/" }`.
+Anslutning till Appium-servern. Standard är miljövariablerna `APPIUM_*`, eller `{ host: "127.0.0.1", port: 4723, path: "/" }` när de inte är satta.
+
+</Option>
+## Sessionsalternativ för Electron
+
+Alternativ för sessioner med `platform: "electron"`. Electron körs endast lokalt (`provider: "local"`), och servern hanterar dess livscykel: Electron-sessioner kan inte anslutas till, och `close_session` kan inte koppla från dem.
+
+Peka sessionen mot appen med `electronRootDir`, eller med `capabilities` som innehåller `wdio:electronServiceOptions` med `appBinaryPath` eller `appEntryPoint`.
+
+### `electronRootDir`
+
+<Option type="string" required="Conditional">
+
+Projektrot som används för att hitta Electron Builder- eller Forge-konfigurationen. Krävs om inte `capabilities` anger `wdio:electronServiceOptions` med `appBinaryPath` eller `appEntryPoint`.
+
+</Option>
+### `electronDeeplinkScheme`
+
+<Option type="string" required="No">
+
+URI-schema utan kolon (till exempel `myapp`) som `trigger_electron_deeplink` använder. Lagras med gemener.
 
 </Option>
 ## Alternativ för molnleverantörer
@@ -272,53 +308,54 @@ Anslutning till Appium-servern. Standard är `{ host: "127.0.0.1", port: 4723, p
 
 Varje molnleverantör kräver sina egna miljövariabler:
 
-| Leverantör   | Variabel för användarnamn | Variabel för åtkomstnyckel |
-| ------------ | ------------------------- | -------------------------- |
-| BrowserStack | `BROWSERSTACK_USERNAME`   | `BROWSERSTACK_ACCESS_KEY`  |
-| Sauce Labs   | `SAUCE_USERNAME`          | `SAUCE_ACCESS_KEY`         |
-| TestMu       | `TESTMU_USERNAME`         | `TESTMU_ACCESS_KEY`        |
-| TestingBot   | `TESTINGBOT_KEY`          | `TESTINGBOT_SECRET`        |
+| Leverantör   | Variabel för användarnamn    | Variabel för åtkomstnyckel |
+| ------------ | ---------------------------- | -------------------------- |
+| BrowserStack | `BROWSERSTACK_USERNAME`      | `BROWSERSTACK_ACCESS_KEY`  |
+| Sauce Labs   | `SAUCE_USERNAME`             | `SAUCE_ACCESS_KEY`         |
+| TestMu       | `TESTMU_USERNAME`            | `TESTMU_ACCESS_KEY`        |
+| TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`        |
+| Digital.ai   | `DIGITALAI_CLOUD_URL` (värd) | `DIGITALAI_ACCESS_KEY`     |
 
-Ange dessa innan du startar MCP-servern.
+Sätt dessa innan du startar MCP-servern.
 
 ### `region`
 
-<Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="Nej">
+<Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="No">
 
 Region för Sauce Labs datacenter. Ignoreras för andra leverantörer.
 
 </Option>
 ### `tunnel`
 
-<Option type={`boolean | "external"`} default="false" required="Nej">
+<Option type={`boolean | "external"`} default="false" required="No">
 
-Aktivera lokal tunnelroutning för sessioner hos molnleverantörer (åtkomst till localhost, stagingmiljöer, interna tjänster).
+Aktivera lokal tunnelroutning för sessioner hos molnleverantörer (åtkomst till localhost, stagingmiljöer, interna tjänster). Endast BrowserStack, Sauce Labs, TestMu och TestingBot startar tunnlar; Digital.ai saknar tunnelstöd, så flaggan har ingen effekt där.
 
 -   `true` — Startar tunneln automatiskt före sessionen och stoppar den vid stängning
 -   `"external"` — Tunneln körs redan externt; sätter endast leverantörsspecifika flaggor
 
-Innan du använder `true`, läs leverantörens local-binary-resurs (`wdio://browserstack/local-binary`, `wdio://saucelabs/local-binary`, `wdio://testmu/local-binary` eller `wdio://testingbot/local-binary`) för installationsinstruktioner specifika för ditt OS och din arkitektur.
+Innan du använder `true`, läs leverantörens local-binary-resurs (`wdio://browserstack/local-binary`, `wdio://saucelabs/local-binary`, `wdio://testmu/local-binary` eller `wdio://testingbot/local-binary`) för installationsinstruktioner specifika för ditt operativsystem och din arkitektur.
 
 </Option>
 ### `tunnelName`
 
-<Option type="string" required="Nej">
+<Option type="string" required="No">
 
 Tunnelns identifierarnamn. Krävs när `tunnel: "external"` för att matcha den körande tunneln. När `tunnel: true` genereras ett unikt namn automatiskt om inget anges.
 
 </Option>
 ### `reporting`
 
-<Option type={`{ project?: string; build?: string; session?: string }`} required="Nej">
+<Option type={`{ project?: string; build?: string; session?: string }`} required="No">
 
-Sessionsetiketter hos molnleverantören som visas i leverantörens dashboard. Fungerar identiskt för BrowserStack, Sauce Labs, TestMu och TestingBot.
+Sessionsetiketter hos molnleverantören som visas i leverantörens instrumentpanel. Fungerar identiskt för BrowserStack, Sauce Labs, TestMu och TestingBot. Digital.ai använder sessionsetiketten, eller projektetiketten om ingen är satt, som testnamn; `build` skickas inte.
 
 </Option>
 ### `trace`
 
-<Option type="boolean" default="false" required="Nej">
+<Option type="boolean" default="false" required="No">
 
-Aktivera spårningsinspelning. Skapar en Playwright-kompatibel `.trace`-zipfil som sparas i `.trace/` vid `close_session`. Visa spårningar på [player.vibium.dev](https://player.vibium.dev).
+Aktivera spårningsinspelning. När sessionen stängs, eller när ett senare `start_session` ersätter den, skriver servern en Playwright-kompatibel zip-fil till `.trace/` i arbetskatalogen, med namnet `<timestamp>-<id8>.zip`. `<timestamp>` är ISO-tiden där `:` och `.` ersatts med `-`, och `<id8>` är de första åtta tecknen i sessions-ID:t. Se [Visa spårningar](#viewing-traces).
 
 </Option>
 ## Alternativ för elementdetektering
@@ -327,14 +364,14 @@ Alternativ för verktyget `get_elements`.
 
 ### `inViewportOnly`
 
-<Option type="boolean" default="false" required="Nej">
+<Option type="boolean" default="false" required="No">
 
-Returnera endast element som är synliga i den aktuella vyporten. Sätt till `true` för att minska antalet resultat på långa sidor.
+Returnera endast element som är synliga i den aktuella vyn. Sätt till `true` för att minska resultaten på långa sidor.
 
 </Option>
 ### `includeContainers`
 
-<Option type="boolean" default="false" required="Nej">
+<Option type="boolean" default="false" required="No">
 
 Inkludera container-/layoutelement i resultaten:
 
@@ -345,23 +382,23 @@ Inkludera container-/layoutelement i resultaten:
 </Option>
 ### `includeBounds`
 
-<Option type="boolean" default="false" required="Nej">
+<Option type="boolean" default="false" required="No">
 
-Inkludera elementens koordinater för avgränsningsramen (x, y, width, height) i svaret.
+Inkludera elementens begränsningsrutekoordinater (x, y, bredd, höjd) i svaret.
 
 </Option>
 ### Paginering
 
 #### `limit`
 
-<Option type="number" default="0 (obegränsat)" required="Nej">
+<Option type="number" default="0 (unlimited)" required="No">
 
 Maximalt antal element att returnera.
 
 </Option>
 #### `offset`
 
-<Option type="number" default="0" required="Nej">
+<Option type="number" default="0" required="No">
 
 Antal element att hoppa över innan resultat returneras.
 
@@ -373,25 +410,25 @@ Get elements with limit 20 and offset 20
 </Option>
 ## Alternativ för tillgänglighetsträd
 
-Alternativ för verktyget `get_accessibility_tree` (endast webbläsare).
+Alternativ för verktyget `get_accessibility_tree`, som endast listas för Electron-sessioner. Webbläsare använder `snapshot`.
 
 ### `limit`
 
-<Option type="number" default="0 (obegränsat)" required="Nej">
+<Option type="number" default="0 (unlimited)" required="No">
 
 Maximalt antal noder att returnera.
 
 </Option>
 ### `offset`
 
-<Option type="number" default="0" required="Nej">
+<Option type="number" default="0" required="No">
 
-Antal noder att hoppa över vid paginering.
+Antal noder att hoppa över för paginering.
 
 </Option>
 ### `roles`
 
-<Option type="string[]" default="Alla roller" required="Nej">
+<Option type="string[]" default="All roles" required="No">
 
 Filtrera på specifika tillgänglighetsroller.
 
@@ -407,37 +444,61 @@ Get accessibility tree filtered to button and link roles
 
 Verktyget `get_screenshot` tar inga parametrar. Skärmdumpar bearbetas automatiskt:
 
-| Optimering        | Värde    | Beskrivning                                              |
-| ----------------- | -------- | -------------------------------------------------------- |
-| Max dimension     | 2000px   | Bilder större än 2000px skalas ned                       |
-| Max filstorlek    | 1MB      | Bilder komprimeras för att hålla sig under 1MB           |
-| Format            | PNG/JPEG | PNG med maximal komprimering; JPEG om det behövs för storleken |
+| Optimering      | Värde    | Beskrivning                                          |
+| --------------- | -------- | ---------------------------------------------------- |
+| Max dimension   | 2000px   | Bilder större än 2000px skalas ned                   |
+| Max filstorlek  | 1MB      | Bilder komprimeras för att hålla sig under 1MB       |
+| Format          | PNG/JPEG | PNG med maximal komprimering; JPEG vid behov för storlek |
+
+## Visa spårningar
+
+`wdio-show-trace` är en bin i paketet `@wdio/mcp`. Den serverar en spårnings-zip på en lokal port och öppnar den i spårningsvisaren på [player.vibium.dev](https://player.vibium.dev).
+
+```sh
+# Newest zip in ./.trace
+npx -p @wdio/mcp wdio-show-trace
+
+# A specific zip
+npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
+```
+
+Utan sökväg öppnas den senaste `.zip`-filen i `./.trace` baserat på ändringstid. Tryck Ctrl+C för att stoppa servern.
 
 ## Sessionsbeteende
 
 ### Sessionstyper
 
-| Typ       | Beskrivning          | Automatisk frånkoppling                     |
-| --------- | -------------------- | ------------------------------------------- |
-| `browser` | Webbläsarsession     | Nej                                         |
-| `ios`     | iOS-appsession       | Ja (om `noReset: true` eller ingen `appPath`) |
-| `android` | Android-appsession   | Ja (om `noReset: true` eller ingen `appPath`) |
+| Typ        | Beskrivning           | Automatisk frånkoppling                  |
+| ---------- | --------------------- | ---------------------------------------- |
+| `browser`  | Webbläsarsession      | Nej                                      |
+| `electron` | Electron-appsession   | Nej                                      |
+| `ios`      | iOS-appsession        | Ja (om `noReset: true` eller ingen `appPath`) |
+| `android`  | Android-appsession    | Ja (om `noReset: true` eller ingen `appPath`) |
 
-### Modell med en session
+### Namngivna sessioner
 
-MCP-servern arbetar med en **modell med en enda session**:
+Servern kan köra flera sessioner samtidigt. Varje session har ett sessions-ID, och den kan även ha ett namn.
 
--   Endast en webbläsar- ELLER appsession kan vara aktiv åt gången
--   Att starta en ny session stänger/kopplar från den aktuella sessionen
--   Sessionstillståndet upprätthålls globalt över verktygsanrop
+-   Ge en session ett `name` i `start_session` eller `attach_session`. Namn måste vara unika bland aktiva sessioner.
+-   `onExisting: "close"` (standard) ersätter den aktiva sessionen. `onExisting: "keep"` låter befintliga sessioner fortsätta köras. En behållen session blir inte standard när en sådan redan finns, så rikta in dig på den via namn.
+-   Skicka `session` (ett namn eller ett sessions-ID) till valfritt verktyg för att rikta in dig på den sessionen. Utan det agerar verktyget på standardsessionen.
+-   Resultat från ett riktat anrop, eller från valfritt anrop medan mer än en session är aktiv, börjar med `[session: <name> (<id8>)]`. Namnlösa sessioner visar `[session: <id8>]`.
+-   Ett verktyg som inte gäller för en sessions plattform returnerar ett fel för den sessionen.
+-   Namn finns bara kvar medan serverprocessen körs.
+
+```js
+start_session({ name: "shop", platform: "browser", browser: "chrome", navigationUrl: "https://example.com" })
+start_session({ name: "admin", onExisting: "keep", platform: "browser", browser: "firefox" })
+snapshot({ session: "admin" })
+```
 
 ### Koppla från vs stänga
 
-| Åtgärd     | `detach: false` (Stäng)          | `detach: true` (Koppla från)                     |
-| ---------- | -------------------------------- | ------------------------------------------------ |
-| Webbläsare | Stänger webbläsaren helt         | Låter webbläsaren köras, kopplar från WebDriver  |
-| Mobilapp   | Avslutar appen                   | Låter appen köras i aktuellt tillstånd           |
-| Användning | Rent blad för nästa session      | Bevara tillstånd, manuell inspektion             |
+| Åtgärd         | `detach: false` (Stäng)          | `detach: true` (Koppla från)                          |
+| -------------- | -------------------------------- | ----------------------------------------------------- |
+| Webbläsare     | Stänger webbläsaren helt         | Låter webbläsaren köras, kopplar från WebDriver       |
+| Mobilapp       | Avslutar appen                   | Låter appen köras i nuvarande tillstånd               |
+| Användningsfall | Rent blad inför nästa session   | Bevara tillstånd, manuell inspektion                  |
 
 ## Prestandaöverväganden
 
@@ -452,23 +513,23 @@ MCP-servern arbetar med en **modell med en enda session**:
 
 -   **Tolkning av XML-sidkälla** använder endast 2 HTTP-anrop (jämfört med 600+ för traditionella elementförfrågningar)
 -   **Accessibility ID-selektorer** är snabbast och mest tillförlitliga
--   **XPath-selektorer** är långsammast; använd dem endast som sista utväg
+-   **XPath-selektorer** är långsammast; använd endast som sista utväg
 -   **Paginering** (`limit` och `offset`) minskar tokenanvändningen för skärmar med många element
 
 ### Tips för tokenanvändning
 
-| Inställning                | Effekt                                                    |
-| -------------------------- | --------------------------------------------------------- |
+| Inställning                | Effekt                                                  |
+| -------------------------- | ------------------------------------------------------- |
 | `inViewportOnly: true`     | Filtrerar bort element utanför skärmen, minskar svarsstorleken |
-| `includeContainers: false` | Exkluderar layoutelement (ViewGroup osv.)                 |
-| `includeBounds: false`     | Utelämnar x/y/width/height-data                           |
+| `includeContainers: false` | Exkluderar layoutelement (ViewGroup osv.)               |
+| `includeBounds: false`     | Utelämnar x/y/bredd/höjd-data                           |
 | `limit` med paginering     | Bearbeta element i omgångar i stället för alla på en gång |
 
-## Installation av Appium-server
+## Konfiguration av Appium-server
 
 Innan du använder mobilautomatisering, se till att Appium är korrekt konfigurerat.
 
-### Grundläggande installation
+### Grundläggande konfiguration
 
 ```sh
 # Installera Appium globalt
@@ -532,6 +593,6 @@ curl http://localhost:4723/status
 ### Sessionstimeouts
 
 Om sessioner får timeout under felsökning:
-1. Öka `newCommandTimeout` när du startar sessionen
-2. Använd `noReset: true` för att bevara tillståndet mellan sessioner
+1. Öka `newCommandTimeout` när sessionen startas
+2. Använd `noReset: true` för att bevara tillstånd mellan sessioner
 3. Använd `detach: true` vid stängning för att låta appen fortsätta köras

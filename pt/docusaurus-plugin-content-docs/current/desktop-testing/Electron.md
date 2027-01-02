@@ -4,7 +4,7 @@ title: Electron
 description: "Teste aplicativos Electron com o serviço Electron do WebdriverIO, que configura o Chromedriver, detecta o binário do seu aplicativo e permite simular APIs do Electron."
 ---
 
-Electron é um framework para construir aplicativos desktop usando JavaScript, HTML e CSS. Ao incorporar o Chromium e o Node.js em seu binário, o Electron permite que você mantenha uma única base de código JavaScript e crie aplicativos multiplataforma que funcionam no Windows, macOS e Linux — sem necessidade de experiência em desenvolvimento nativo.
+Electron é um framework para criar aplicativos desktop usando JavaScript, HTML e CSS. Ao incorporar o Chromium e o Node.js em seu binário, o Electron permite que você mantenha uma única base de código JavaScript e crie aplicativos multiplataforma que funcionam no Windows, macOS e Linux — sem necessidade de experiência em desenvolvimento nativo.
 
 O WebdriverIO fornece um serviço integrado que simplifica a interação com seu aplicativo Electron e torna seu teste muito simples. As vantagens de usar o WebdriverIO para testar aplicativos Electron são:
 
@@ -13,7 +13,7 @@ O WebdriverIO fornece um serviço integrado que simplifica a interação com seu
 - 🧩 acesso às APIs do Electron dentro dos seus testes
 - 🕵️ simulação (mocking) de APIs do Electron por meio de uma API semelhante à do Vitest
 
-Você só precisa de alguns passos simples para começar. Assista a este simples tutorial em vídeo passo a passo para começar, do canal [WebdriverIO YouTube](https://www.youtube.com/@webdriverio):
+Você só precisa de alguns passos simples para começar. Assista a este tutorial em vídeo simples, passo a passo, de introdução do canal [WebdriverIO YouTube](https://www.youtube.com/@webdriverio):
 
 <LiteYouTubeEmbed
     id="iQNxTdWedk0"
@@ -30,13 +30,13 @@ Para iniciar um novo projeto WebdriverIO, execute:
 npm create wdio@latest ./
 ```
 
-Um assistente de instalação irá guiá-lo pelo processo. Quando perguntado que tipo de teste você gostaria de fazer, selecione _"Desktop Testing - of Electron, Tauri, or macOS Applications"_ e, em seguida, escolha _Electron_ na pergunta sobre o framework. Depois, forneça o caminho para seu aplicativo Electron compilado, por exemplo, `./dist`, e então apenas mantenha os padrões ou modifique de acordo com sua preferência.
+Um assistente de instalação irá guiá-lo pelo processo. Quando perguntado sobre o tipo de teste que você gostaria de fazer, selecione _"Desktop Testing - of Electron, Tauri, or macOS Applications"_ e, em seguida, escolha _Electron_ na pergunta sobre o framework. Depois, forneça o caminho para o seu aplicativo Electron compilado, por exemplo, `./dist`, e então apenas mantenha os padrões ou modifique-os de acordo com sua preferência.
 
 O assistente de configuração instalará todos os pacotes necessários e criará um `wdio.conf.js` ou `wdio.conf.ts` com a configuração necessária para testar seu aplicativo. Se você concordar em gerar automaticamente alguns arquivos de teste, poderá executar seu primeiro teste via `npm run wdio`.
 
 ## Configuração Manual
 
-Se você já está usando o WebdriverIO em seu projeto, pode pular o assistente de instalação e apenas adicionar as seguintes dependências:
+Se você já usa o WebdriverIO em seu projeto, pode pular o assistente de instalação e apenas adicionar as seguintes dependências:
 
 ```sh
 npm install --save-dev @wdio/electron-service

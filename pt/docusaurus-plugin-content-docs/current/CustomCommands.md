@@ -4,7 +4,7 @@ title: Comandos Personalizados
 description: "Adicione seus próprios comandos de navegador e de elemento com addCommand, sobrescreva comandos existentes e estenda as definições de tipo do TypeScript."
 ---
 
-Se você quiser estender a instância `browser` com seu próprio conjunto de comandos, o método de navegador `addCommand` está aqui para você. Você pode escrever seu comando de forma assíncrona, assim como em suas especificações.
+Se você quiser estender a instância `browser` com seu próprio conjunto de comandos, o método do navegador `addCommand` está aqui para você. Você pode escrever seu comando de forma assíncrona, assim como em suas specs.
 
 ## Parâmetros
 
@@ -28,11 +28,11 @@ Uma função que é executada quando o comando é chamado. O escopo `this` é [`
 
 Objeto com opções de configuração que modificam o comportamento do comando personalizado
 
-#### Escopo Alvo
+#### Escopo de Destino
 
 <Option type="Boolean" default="false" name="attachToElement">
 
-Flag para decidir se o comando deve ser anexado ao escopo do navegador ou do elemento. Se definido como `true`, o comando será um comando de elemento.
+Flag para decidir se o comando será anexado ao escopo do navegador ou do elemento. Se definida como `true`, o comando será um comando de elemento.
 
 </Option>
 
@@ -56,7 +56,7 @@ Este exemplo mostra como adicionar um novo comando que retorna a URL atual e o t
 
 ```js
 browser.addCommand('getUrlAndTitle', async function (customVar) {
-    // `this` se refere ao escopo do `browser`
+    // `this` refere-se ao escopo do `browser`
     return {
         url: await this.getUrl(),
         title: await this.getTitle(),
@@ -65,7 +65,7 @@ browser.addCommand('getUrlAndTitle', async function (customVar) {
 })
 ```
 
-Além disso, você pode estender a instância do elemento com seu próprio conjunto de comandos definindo `attachToElement` como `true`. O escopo (`this`) neste caso é um objeto [`WebdriverIO.Element`](/docs/api/element).
+Além disso, você pode estender a instância de elemento com seu próprio conjunto de comandos, definindo `attachToElement` como `true`. O escopo (`this`) neste caso é um objeto [`WebdriverIO.Element`](/docs/api/element).
 
 ```js
 browser.addCommand("waitAndClick", async function () {
@@ -85,7 +85,7 @@ browser.addCommand("waitAndClick", async function () {
 }, { attachToElement: true, disableElementImplicitWait: true })
 ```
 
-Comandos personalizados oferecem a oportunidade de agrupar uma sequência específica de comandos que você usa com frequência em uma única chamada. Você pode definir comandos personalizados em qualquer ponto da sua suíte de testes; apenas certifique-se de que o comando seja definido *antes* do seu primeiro uso. (O hook `before` no seu `wdio.conf.js` é um bom lugar para criá-los.)
+Comandos personalizados dão a você a oportunidade de agrupar uma sequência específica de comandos que você usa com frequência em uma única chamada. Você pode definir comandos personalizados em qualquer ponto da sua suíte de testes; apenas certifique-se de que o comando esteja definido *antes* do seu primeiro uso. (O hook `before` no seu `wdio.conf.js` é um bom lugar para criá-los.)
 
 Uma vez definidos, você pode usá-los da seguinte forma:
 
@@ -129,9 +129,9 @@ await browser.user$('foo').user$('bar').click()
 
 Tenha cuidado para não sobrecarregar o escopo do `browser` com muitos comandos personalizados.
 
-Recomendamos definir a lógica personalizada em [page objects](pageobjects), para que fiquem vinculados a uma página específica.
+Recomendamos definir lógica personalizada em [page objects](pageobjects), para que fiquem vinculados a uma página específica.
 
-### Contextos de navegação
+### Contextos de navegação {#browsing-contexts}
 
 Em uma sessão WebDriver BiDi, uma aba, uma janela e um frame são, cada um, um `WebdriverIO.BrowsingContext`. Defina `attachToBrowsingContext` como `true` para adicionar um comando a todos eles. O escopo (`this`) é o contexto no qual o comando foi chamado, e `this.browser` é o navegador ao qual ele pertence:
 
@@ -148,13 +148,13 @@ const frame = await page.frame('iframe')
 console.log(await frame.heading())
 ```
 
-O comando está disponível nos contextos que já existem e em todos os contextos criados posteriormente, incluindo frames de outra origem. Um comando que só faz sentido para uma aba ou janela pode verificar `this.isFrame`.
+O comando fica disponível nos contextos que já existem e em todos os contextos criados posteriormente, incluindo frames de outra origem. Um comando que só faz sentido para uma aba ou janela pode verificar `this.isFrame`.
 
 `addCommand` e `overwriteCommand` chamados no próprio contexto de navegação lançam um erro. Registre o comando no navegador.
 
 ### Multi-remote
 
-`addCommand` funciona de forma semelhante para multi-remote, exceto que o novo comando será propagado para as instâncias filhas. Você precisa ter cuidado ao usar o objeto `this`, pois o `browser` multi-remote e suas instâncias filhas têm `this` diferentes.
+`addCommand` funciona de forma semelhante para multi-remote, exceto que o novo comando será propagado para as instâncias filhas. Você precisa ter atenção ao usar o objeto `this`, já que o `browser` multi-remote e suas instâncias filhas têm `this` diferentes.
 
 Este exemplo mostra como adicionar um novo comando para multi-remote.
 
@@ -162,7 +162,7 @@ Este exemplo mostra como adicionar um novo comando para multi-remote.
 import { multiRemoteBrowser } from '@wdio/globals'
 
 multiRemoteBrowser.addCommand('getUrlAndTitle', async function (this: WebdriverIO.MultiRemoteBrowser, customVar: any) {
-    // `this` se refere a:
+    // `this` refere-se a:
     //      - escopo MultiRemoteBrowser para o browser
     //      - escopo Browser para as instâncias
     return {
@@ -206,8 +206,8 @@ Com TypeScript, é fácil estender as interfaces do WebdriverIO. Adicione tipos 
 <Tabs
   defaultValue="modules"
   values={[
-    {label: 'Módulos (usando import/export)', value: 'modules'},
-    {label: 'Definições de Tipo Ambiente (sem include no tsconfig)', value: 'ambient'},
+    {label: 'Modules (using import/export)', value: 'modules'},
+    {label: 'Ambient Type Definitions (no tsconfig include)', value: 'ambient'},
   ]
 }>
 <TabItem value="modules">
@@ -234,13 +234,13 @@ Com TypeScript, é fácil estender as interfaces do WebdriverIO. Adicione tipos 
 </TabItem>
 </Tabs>
 
-3. Adicione definições para seus comandos de acordo com o seu modo de execução.
+3. Adicione definições para seus comandos de acordo com seu modo de execução.
 
 <Tabs
   defaultValue="modules"
   values={[
-    {label: 'Módulos (usando import/export)', value: 'modules'},
-    {label: 'Definições de Tipo Ambiente', value: 'ambient'},
+    {label: 'Modules (using import/export)', value: 'modules'},
+    {label: 'Ambient Type Definitions', value: 'ambient'},
   ]
 }>
 <TabItem value="modules">
@@ -295,7 +295,7 @@ declare namespace WebdriverIO {
 
 ## Integrar Bibliotecas de Terceiros
 
-Se você usa bibliotecas externas (por exemplo, para fazer chamadas a banco de dados) que suportam promises, uma boa abordagem para integrá-las é envolver determinados métodos da API com um comando personalizado.
+Se você usa bibliotecas externas (por exemplo, para fazer chamadas a banco de dados) que suportam promises, uma boa abordagem para integrá-las é encapsular determinados métodos da API com um comando personalizado.
 
 Ao retornar a promise, o WebdriverIO garante que não continuará com o próximo comando até que a promise seja resolvida. Se a promise for rejeitada, o comando lançará um erro.
 
@@ -306,7 +306,7 @@ browser.addCommand('makeRequest', async (url) => {
 })
 ```
 
-Então, basta usá-lo em suas especificações de teste do WDIO:
+Em seguida, basta usá-lo em suas specs de teste do WDIO:
 
 ```js
 it('execute external library in a sync way', async () => {
@@ -401,7 +401,7 @@ await elem.click({ force: true })
 
 ### Sobrescrevendo Comandos de Contexto de Navegação
 
-Defina `attachToBrowsingContext` como `true` para sobrescrever um comando nativo ou personalizado de todas as abas, janelas e frames. O comando original é vinculado ao contexto no qual foi chamado:
+Defina `attachToBrowsingContext` como `true` para sobrescrever um comando nativo ou personalizado de todas as abas, janelas e frames. O comando original fica vinculado ao contexto no qual foi chamado:
 
 ```js
 browser.overwriteCommand('getTitle', async function (this, originalGetTitle) {
@@ -416,7 +416,7 @@ console.log(await frame.getTitle()) // "frame: ..."
 
 ## Adicionar Mais Comandos WebDriver
 
-Se você estiver usando o protocolo WebDriver e executar testes em uma plataforma que suporta comandos adicionais não definidos por nenhuma das definições de protocolo em [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), você pode adicioná-los manualmente através da interface `addCommand`. O pacote `webdriver` oferece um wrapper de comando que permite registrar esses novos endpoints da mesma forma que outros comandos, fornecendo as mesmas verificações de parâmetros e tratamento de erros. Para registrar esse novo endpoint, importe o wrapper de comando e registre um novo comando com ele da seguinte forma:
+Se você estiver usando o protocolo WebDriver e executando testes em uma plataforma que suporta comandos adicionais não definidos por nenhuma das definições de protocolo em [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), você pode adicioná-los manualmente por meio da interface `addCommand`. O pacote `webdriver` oferece um wrapper de comando que permite registrar esses novos endpoints da mesma forma que outros comandos, fornecendo as mesmas verificações de parâmetros e o mesmo tratamento de erros. Para registrar esse novo endpoint, importe o wrapper de comando e registre um novo comando com ele da seguinte forma:
 
 ```js
 import { command } from 'webdriver'
@@ -438,7 +438,7 @@ browser.addCommand('myNewCommand', command('POST', '/session/:sessionId/foobar/:
 }))
 ```
 
-Chamar este comando com parâmetros inválidos resulta no mesmo tratamento de erros que os comandos de protocolo predefinidos, por exemplo:
+Chamar esse comando com parâmetros inválidos resulta no mesmo tratamento de erros dos comandos de protocolo predefinidos, por exemplo:
 
 ```js
 // chama o comando sem o parâmetro de url obrigatório e sem payload

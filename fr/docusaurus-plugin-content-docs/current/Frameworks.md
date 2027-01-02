@@ -1,18 +1,18 @@
 ---
 id: frameworks
 title: Frameworks
-description: "Configurez Mocha, Jasmine ou Cucumber.js comme framework de test pour le testrunner WDIO, ou intégrez des frameworks tiers comme Serenity/JS."
+description: "Configurez Mocha, Jasmine, Cucumber.js ou Vitest comme framework de test pour le testrunner WDIO, ou intégrez des frameworks tiers comme Serenity/JS."
 ---
 
-WebdriverIO Runner prend en charge nativement [Mocha](http://mochajs.org/), [Jasmine](http://jasmine.github.io/) et [Cucumber.js](https://cucumber.io/). Vous pouvez également l'intégrer à des frameworks open source tiers, comme [Serenity/JS](#using-serenityjs).
+WebdriverIO Runner prend en charge nativement [Mocha](http://mochajs.org/), [Jasmine](http://jasmine.github.io/), [Cucumber.js](https://cucumber.io/) et [Vitest](vitest-framework). Vous pouvez également l'intégrer à des frameworks open source tiers, comme [Serenity/JS](#using-serenityjs).
 
 :::tip Intégrer WebdriverIO avec des frameworks de test
-Pour intégrer WebdriverIO à un framework de test, vous avez besoin d'un package adaptateur disponible sur NPM.
+Pour intégrer WebdriverIO avec un framework de test, vous avez besoin d'un package adaptateur disponible sur NPM.
 Notez que le package adaptateur doit être installé au même endroit que WebdriverIO.
 Ainsi, si vous avez installé WebdriverIO globalement, assurez-vous d'installer également le package adaptateur globalement.
 :::
 
-L'intégration de WebdriverIO à un framework de test vous permet d'accéder à l'instance WebDriver via la variable globale `browser`
+L'intégration de WebdriverIO avec un framework de test vous permet d'accéder à l'instance WebDriver via la variable globale `browser`
 dans vos fichiers de spec ou vos définitions d'étapes.
 Notez que WebdriverIO se charge également d'instancier et de terminer la session Selenium, vous n'avez donc pas à le faire
 vous-même.
@@ -38,7 +38,7 @@ describe('my awesome website', () => {
 
 WebdriverIO v10 embarque [Mocha 12](https://mochajs.org/) et prend en charge les [interfaces](https://mochajs.org/#interfaces) `BDD` (par défaut), `TDD` et `QUnit` de Mocha.
 
-Si vous souhaitez écrire vos specs dans le style TDD, définissez la propriété `ui` de votre configuration `mochaOpts` sur `tdd`. Vos fichiers de test doivent alors être écrits ainsi :
+Si vous souhaitez écrire vos specs dans le style TDD, définissez la propriété `ui` de votre configuration `mochaOpts` sur `tdd`. Vos fichiers de test doivent alors être écrits comme ceci :
 
 ```js
 suite('my awesome website', () => {
@@ -59,9 +59,9 @@ it('should test something', (done) => {
 })
 ```
 
-### Options de Mocha
+### Options Mocha
 
-Les options suivantes peuvent être appliquées dans votre `wdio.conf.js` pour configurer votre environnement Mocha. __Remarque :__ toutes les options de Mocha ne sont pas prises en charge. `parallel` appartient toujours au pool de workers propre à Mocha et provoquera une erreur ici — le testrunner WDIO parallélise déjà les specs entre les capabilities et les workers. Pour exécuter simultanément les tests d'un même fichier de spec, utilisez [`parallelMode`](#parallelmode). La CLI de Mocha 12 a également abandonné yargs au profit de `util.parseArgs` de Node ; cela n'affecte qu'une invocation directe de `mocha`, et non les `mochaOpts` transmises via `wdio`. Vous pouvez passer ces options de framework en tant qu'arguments, par exemple :
+Les options suivantes peuvent être appliquées dans votre `wdio.conf.js` pour configurer votre environnement Mocha. __Remarque :__ toutes les options Mocha ne sont pas prises en charge. `parallel` appartient toujours au pool de workers propre à Mocha et provoquera une erreur ici — le testrunner WDIO parallélise déjà les specs à travers les capabilities et les workers. Pour exécuter simultanément les tests d'un même fichier de spec, utilisez [`parallelMode`](#parallelmode). La CLI de Mocha 12 a également abandonné yargs au profit de `util.parseArgs` de Node ; cela n'affecte qu'une invocation directe de `mocha`, et non les `mochaOpts` transmises via `wdio`. Vous pouvez passer ces options du framework en tant qu'arguments, par exemple :
 
 ```sh
 wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts.checkLeaks
@@ -99,7 +99,7 @@ Propager les erreurs non interceptées.
 
 <Option type="boolean" default="false">
 
-Arrêter après le premier échec de test.
+Interrompre après le premier échec de test.
 
 </Option>
 
@@ -131,7 +131,7 @@ Signaler comme un échec chaque test ignoré à cause d'un hook `before` ou `bef
 
 <Option type="string" default="null">
 
-Filtrer les tests selon une chaîne donnée.
+Filtre de test par chaîne donnée.
 
 </Option>
 
@@ -155,7 +155,7 @@ Les tests en attente font échouer la suite.
 
 <Option type="boolean" default="false">
 
-Trace de pile complète en cas d'échec.
+Stacktrace complète en cas d'échec.
 
 </Option>
 
@@ -171,7 +171,7 @@ Variables attendues dans la portée globale.
 
 <Option type="RegExp|string" default="null">
 
-Filtrer les tests selon une expression régulière donnée. Mocha 12 accepte les flags RegExp modernes dans ce filtre (par exemple `s` ou `d`).
+Filtre de test par expression régulière donnée. Mocha 12 accepte les flags RegExp modernes dans ce filtre (par exemple `s` ou `d`).
 
 </Option>
 
@@ -179,7 +179,7 @@ Filtrer les tests selon une expression régulière donnée. Mocha 12 accepte les
 
 <Option type="boolean" default="false">
 
-Inverser les correspondances du filtre de tests.
+Inverser les correspondances du filtre de test.
 
 </Option>
 
@@ -203,7 +203,7 @@ Exécuter simultanément les tests d'un fichier de spec, chacun dans son propre 
 
 <Option type="number" default="0">
 
-Nombre de tentatives pour relancer les tests en échec.
+Nombre de tentatives de réexécution des tests en échec.
 
 </Option>
 
@@ -211,7 +211,7 @@ Nombre de tentatives pour relancer les tests en échec.
 
 <Option type="number" default="30000">
 
-Valeur du seuil de délai d'expiration (en ms).
+Valeur seuil du délai d'attente (en ms).
 
 </Option>
 
@@ -225,9 +225,9 @@ npm install @wdio/jasmine-framework --save-dev
 
 Vous pouvez ensuite configurer votre environnement Jasmine en définissant une propriété `jasmineOpts` dans votre configuration. La liste de toutes les options est disponible sur le [site web du projet Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
 
-### Options de Jasmine
+### Options Jasmine
 
-Les options suivantes peuvent être appliquées dans votre `wdio.conf.js` pour configurer votre environnement Jasmine à l'aide de la propriété `jasmineOpts`. Pour plus d'informations sur ces options de configuration, consultez la [documentation de Jasmine](https://jasmine.github.io/api/edge/Configuration). Vous pouvez passer ces options de framework en tant qu'arguments, par exemple :
+Les options suivantes peuvent être appliquées dans votre `wdio.conf.js` pour configurer votre environnement Jasmine via la propriété `jasmineOpts`. Pour plus d'informations sur ces options de configuration, consultez la [documentation Jasmine](https://jasmine.github.io/api/edge/Configuration). Vous pouvez passer ces options du framework en tant qu'arguments, par exemple :
 
 ```sh
 wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoExpectations --no-jasmineOpts.random
@@ -249,7 +249,7 @@ Les options Jasmine suivantes sont prises en charge :
 
 <Option type="number" default="60000">
 
-Intervalle de délai d'expiration par défaut pour les opérations Jasmine.
+Intervalle de délai d'attente par défaut pour les opérations Jasmine.
 
 </Option>
 
@@ -257,7 +257,7 @@ Intervalle de délai d'expiration par défaut pour les opérations Jasmine.
 
 <Option type="string[]" default="[]">
 
-Tableau de chemins de fichiers (et de globs) relatifs à spec_dir à inclure avant les specs Jasmine.
+Tableau de chemins de fichiers (et globs) relatifs à spec_dir à inclure avant les specs Jasmine.
 
 </Option>
 
@@ -273,7 +273,7 @@ L'option `requires` est utile lorsque vous souhaitez ajouter ou étendre certain
 
 <Option type="boolean" default="false">
 
-Indique s'il faut rendre aléatoire l'ordre d'exécution des specs. La valeur par défaut propre à Jasmine est `true`, mais WebdriverIO exécute les specs dans l'ordre, sauf si vous définissez cette option.
+Indique s'il faut rendre aléatoire l'ordre d'exécution des specs. La valeur par défaut de Jasmine est `true`, mais WebdriverIO exécute les specs dans l'ordre sauf si vous définissez cette option.
 
 </Option>
 
@@ -289,7 +289,7 @@ Graine à utiliser comme base de la randomisation. Null entraîne la déterminat
 
 <Option type="boolean" default="false">
 
-Indique s'il faut faire échouer la spec si elle n'a exécuté aucune attente. Par défaut, une spec n'ayant exécuté aucune attente est signalée comme réussie. Définir cette option sur true signalera une telle spec comme un échec.
+Indique s'il faut faire échouer la spec si elle n'a exécuté aucune attente. Par défaut, une spec qui n'a exécuté aucune attente est signalée comme réussie. Définir cette option sur true signalera une telle spec comme un échec.
 
 </Option>
 
@@ -297,7 +297,7 @@ Indique s'il faut faire échouer la spec si elle n'a exécuté aucune attente. P
 
 <Option type="boolean" default="false">
 
-Arrêter une spec à sa première attente en échec. Un matcher synchrone en échec arrête immédiatement la spec, et un matcher asynchrone attendu l'arrête lorsque sa promesse est résolue. Les autres specs continuent de s'exécuter.
+Arrêter une spec à sa première attente en échec. Un matcher synchrone en échec arrête la spec immédiatement, et un matcher asynchrone attendu l'arrête lorsque sa promesse est résolue. Les autres specs continuent de s'exécuter.
 
 </Option>
 
@@ -313,7 +313,7 @@ Fonction à utiliser pour filtrer les specs.
 
 <Option type="string|Regexp" default="null">
 
-N'exécuter que les tests correspondant à cette chaîne ou à cette expression régulière. (Applicable uniquement si aucune fonction `specFilter` personnalisée n'est définie)
+N'exécuter que les tests correspondant à cette chaîne ou expression régulière. (Applicable uniquement si aucune fonction `specFilter` personnalisée n'est définie)
 
 </Option>
 
@@ -337,7 +337,7 @@ Arrêter le fichier de spec à sa première spec (`it`) en échec : les autres s
 
 <Option type="boolean" default="true">
 
-Supprimer les lignes des packages `node_modules` des traces de pile des échecs.
+Supprimer les lignes des packages `node_modules` des stack traces des échecs.
 
 </Option>
 
@@ -368,7 +368,7 @@ it('checks the page', async () => {
 
 `toHaveSize` existe dans les deux bibliothèques. Le matcher WebdriverIO s'exécute sur les valeurs WebdriverIO : un élément, un tableau d'éléments ou `Element[]` (par exemple le résultat de `$$().filter()`), un élément multi-remote, un navigateur, un contexte de navigation, un mock, le wrapper `some()`, ou une promesse telle qu'un `$()` chaînable. Le matcher de Jasmine s'exécute sur toutes les autres valeurs.
 
-Les matchers asymétriques des deux bibliothèques fonctionnent, dans Jasmine comme dans les matchers WebdriverIO : `jasmine.any()`, `jasmine.objectContaining()`, `jasmine.stringMatching()`, … et `expect.any()`, `expect.stringContaining()`, `expect.oneOf()`, `expect.multiRemote()`, `expect.not.stringContaining()`, …. Pour utiliser `some()`, importez-le :
+Les matchers asymétriques des deux bibliothèques fonctionnent, dans les matchers Jasmine comme dans les matchers WebdriverIO : `jasmine.any()`, `jasmine.objectContaining()`, `jasmine.stringMatching()`, … et `expect.any()`, `expect.stringContaining()`, `expect.oneOf()`, `expect.multiRemote()`, `expect.not.stringContaining()`, …. Pour utiliser `some()`, importez-le :
 
 ```js
 import { some } from 'expect-webdriverio/api'
@@ -376,9 +376,9 @@ import { some } from 'expect-webdriverio/api'
 await expect(some($$('li'))).toHaveAttribute('data-state', 'on')
 ```
 
-Les parties Jest de `expect` ne sont pas disponibles avec Jasmine : les matchers propres à Jest tels que `toStrictEqual` ou `toHaveLength`, ainsi que `expect.soft()`. Pour ajouter un matcher personnalisé, utilisez `expect.extend()` dans un fichier de spec ou dans le hook `before` (voir [Matchers personnalisés](/docs/custommatchers)), ou `jasmine.addMatchers` pour un matcher synchrone et `jasmine.addAsyncMatchers` pour un matcher asynchrone.
+Les parties Jest de `expect` ne sont pas disponibles avec Jasmine : les matchers propres à Jest comme `toStrictEqual` ou `toHaveLength`, ainsi que `expect.soft()`. Pour ajouter un matcher personnalisé, utilisez `expect.extend()` dans un fichier de spec ou dans le hook `before` (voir [Matchers personnalisés](/docs/custommatchers)), ou `jasmine.addMatchers` pour un matcher synchrone et `jasmine.addAsyncMatchers` pour un matcher asynchrone.
 
-Pour TypeScript, ajoutez `jasmine` à `types`, voir [Configuration de TypeScript](/docs/typescript).
+Pour TypeScript, ajoutez `jasmine` à `types`, voir [Configuration TypeScript](/docs/typescript).
 
 ## Utiliser Cucumber
 
@@ -390,21 +390,21 @@ npm install @wdio/cucumber-framework --save-dev
 
 Si vous souhaitez utiliser Cucumber, définissez la propriété `framework` sur `cucumber` en ajoutant `framework: 'cucumber'` au [fichier de configuration](configurationfile).
 
-Les options de Cucumber peuvent être fournies dans le fichier de configuration avec `cucumberOpts`. Consultez la liste complète des options [ici](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-cucumber-framework#cucumberopts-options). L'adaptateur utilise Cucumber 13. `tagExpression` a été supprimé ; filtrez avec `tags`. Consultez le [guide de migration vers la v10](v10-migration#cucumber).
+Les options de Cucumber peuvent être fournies dans le fichier de configuration avec `cucumberOpts`. Consultez la liste complète des options [ici](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-cucumber-framework#cucumberopts-options). L'adaptateur utilise Cucumber 13. `tagExpression` a été supprimé ; filtrez avec `tags`. Voir le [guide de migration v10](v10-migration#cucumber).
 
-Pour démarrer rapidement avec Cucumber, jetez un œil à notre projet [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate), qui fournit toutes les définitions d'étapes dont vous avez besoin pour commencer, et vous écrirez des fichiers de fonctionnalités en un rien de temps.
+Pour démarrer rapidement avec Cucumber, jetez un œil à notre projet [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate) qui contient toutes les définitions d'étapes dont vous avez besoin pour commencer, et vous écrirez des fichiers de fonctionnalités en un rien de temps.
 
-### Options de Cucumber
+### Options Cucumber
 
-Les options suivantes peuvent être appliquées dans votre `wdio.conf.js` pour configurer votre environnement Cucumber à l'aide de la propriété `cucumberOpts` :
+Les options suivantes peuvent être appliquées dans votre `wdio.conf.js` pour configurer votre environnement Cucumber via la propriété `cucumberOpts` :
 
 :::tip Ajuster les options via la ligne de commande
 Les `cucumberOpts`, comme des `tags` personnalisés pour filtrer les tests, peuvent être spécifiées via la ligne de commande. Cela se fait en utilisant le format `cucumberOpts.{optionName}="value"`.
 
-Par exemple, si vous souhaitez exécuter uniquement les tests marqués avec `@smoke`, vous pouvez utiliser la commande suivante :
+Par exemple, si vous souhaitez n'exécuter que les tests marqués avec `@smoke`, vous pouvez utiliser la commande suivante :
 
 ```sh
-# Lorsque vous voulez exécuter uniquement les tests portant le tag "@smoke"
+# Lorsque vous souhaitez uniquement exécuter les tests portant le tag "@smoke"
 npx wdio run ./wdio.conf.js --cucumberOpts.tags="@smoke"
 npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberOpts.failFast
 ```
@@ -417,7 +417,7 @@ Cette commande définit l'option `tags` de `cucumberOpts` sur `@smoke`, garantis
 
 <Option type="Boolean" default="false">
 
-Afficher la trace complète des erreurs.
+Afficher la backtrace complète des erreurs.
 
 </Option>
 
@@ -494,9 +494,9 @@ cucumberOpts: {
 
 #### strict
 
-<Option type="boolean" default="false">
+<Option type="boolean" default="true">
 
-Faire échouer l'exécution en cas d'étape en attente. Une étape non définie fait également échouer l'exécution sans `strict`, sauf si [`ignoreUndefinedDefinitions`](#ignoreundefineddefinitions) est `true`.
+Faire échouer l'exécution en cas d'étape en attente. La valeur par défaut est `true`, comme dans Cucumber. Les reporters affichent toujours l'étape comme étant en attente (Cucumber l'affiche comme un avertissement), et le worker journalise un avertissement qui nomme les scénarios comportant une étape ou un hook en attente. Une étape non définie fait échouer l'exécution même sans `strict`, sauf si [`ignoreUndefinedDefinitions`](#ignoreundefineddefinitions) vaut `true`.
 
 </Option>
 
@@ -505,7 +505,7 @@ Faire échouer l'exécution en cas d'étape en attente. Une étape non définie 
 <Option type="String" default="">
 
 N'exécuter que les fonctionnalités ou scénarios dont les tags correspondent à l'expression. Un fichier de fonctionnalité sans scénario correspondant est signalé comme ignoré et ne démarre aucune session de navigateur.
-Veuillez consulter la [documentation de Cucumber](https://docs.cucumber.io/cucumber/api/#tag-expressions) pour plus de détails.
+Veuillez consulter la [documentation Cucumber](https://docs.cucumber.io/cucumber/api/#tag-expressions) pour plus de détails.
 
 </Option>
 
@@ -513,7 +513,7 @@ Veuillez consulter la [documentation de Cucumber](https://docs.cucumber.io/cucum
 
 <Option type="Number" default="60000">
 
-Délai d'expiration en millisecondes pour les définitions d'étapes.
+Délai d'attente en millisecondes pour les définitions d'étapes.
 
 </Option>
 
@@ -521,7 +521,7 @@ Délai d'expiration en millisecondes pour les définitions d'étapes.
 
 <Option type="Number" default="0">
 
-Spécifier le nombre de tentatives pour relancer les cas de test en échec.
+Spécifier le nombre de tentatives de réexécution des cas de test en échec.
 
 </Option>
 
@@ -529,7 +529,7 @@ Spécifier le nombre de tentatives pour relancer les cas de test en échec.
 
 <Option type="String">
 
-Ne relancer que les scénarios dont les tags correspondent à l'expression de tags. Nécessite [`retry`](#retry).
+Ne réexécuter que les scénarios dont les tags correspondent à l'expression de tags. Nécessite [`retry`](#retry).
 
 </Option>
 
@@ -579,7 +579,7 @@ Ajouter les tags cucumber au nom de la fonctionnalité ou du scénario
 
 <Option type="Boolean" default="false">
 
-Signaler une étape non définie comme en attente, avec ` (undefined step)` à la fin de son titre, et ne pas faire échouer l'exécution pour cette raison.
+Signaler une étape non définie comme étant en attente, avec ` (undefined step)` à la fin de son titre, et ne pas faire échouer l'exécution pour cette raison.
 
 </Option>
 ***Veuillez noter qu'il s'agit d'une option spécifique à @wdio/cucumber-framework, non reconnue par cucumber-js lui-même***<br/>
@@ -588,7 +588,7 @@ Signaler une étape non définie comme en attente, avec ` (undefined step)` à l
 
 <Option type="Boolean" default="false">
 
-Signaler une étape ambiguë (une étape qui correspond à plusieurs définitions d'étapes) comme en échec, avec la liste des définitions d'étapes correspondantes. Avec `false`, l'étape est signalée comme ignorée, avec la liste comme motif. Dans les deux cas, l'exécution échoue. Exception : sans `parallelMode`, l'exécution réussit avec `ignoreUndefinedDefinitions: true` et `failAmbiguousDefinitions: false`.
+Signaler une étape ambiguë (une étape qui correspond à plusieurs définitions d'étapes) comme un échec, avec la liste des définitions d'étapes correspondantes. Avec `false`, l'étape est signalée comme ignorée, avec la liste comme raison. Dans les deux cas, l'exécution échoue. Exception : sans `parallelMode`, l'exécution réussit avec `ignoreUndefinedDefinitions: true` et `failAmbiguousDefinitions: false`.
 
 </Option>
 ***Veuillez noter qu'il s'agit d'une option spécifique à @wdio/cucumber-framework, non reconnue par cucumber-js lui-même***<br/>
@@ -600,13 +600,13 @@ Signaler une étape ambiguë (une étape qui correspond à plusieurs définition
 Les profils du fichier de configuration Cucumber à utiliser.
 
 </Option>
-***Veuillez noter que seules certaines valeurs spécifiques (worldParameters, name, retryTagFilter) sont prises en charge dans les profils, car `cucumberOpts` est prioritaire. De plus, lorsque vous utilisez un profil, assurez-vous que les valeurs mentionnées ne sont pas déclarées dans `cucumberOpts`.***
+Cucumber fusionne les valeurs dans cet ordre : les valeurs par défaut de Cucumber, puis les profils ou le fichier de configuration (sans [`file`](#file), le fichier par défaut de Cucumber dans le dossier de travail, par exemple `cucumber.js`), puis `cucumberOpts`. Ainsi, une valeur dans `cucumberOpts` l'emporte sur le profil, et une valeur de profil l'emporte sur la valeur par défaut de Cucumber. Les `tags` et `retryTagFilter` des deux sont combinés avec `and`, et les listes (par exemple `require`, `import`, `name`) sont additionnées. Un dossier dans le `require` ou l'`import` d'un profil n'est pas chargé (utilisez un glob). Les `paths`, `requireModule` et `loader` d'un profil ou d'un fichier de configuration ne sont pas utilisés : les fichiers de fonctionnalités proviennent de `specs`, les modules de `cucumberOpts.requireModule`, et le worker journalise un avertissement. Les `parallel` et `shard` d'un profil ne sont pas non plus utilisés (WebdriverIO exécute les workers), et un profil n'active pas `publish` : définissez-le dans `cucumberOpts`.
 
 #### file
 
 <Option type="string | false" default="undefined">
 
-Chemin du fichier de configuration Cucumber à charger, ou `false` pour n'en charger aucun. Sans cette option, Cucumber recherche ses fichiers de configuration par défaut.
+Chemin du fichier de configuration Cucumber à charger (absolu, ou depuis le dossier de travail), ou `false` pour n'en charger aucun. Sans cette option, Cucumber recherche ses fichiers de configuration par défaut.
 
 </Option>
 
@@ -614,7 +614,7 @@ Chemin du fichier de configuration Cucumber à charger, ou `false` pour n'en cha
 
 <Option type="Boolean" default="false">
 
-N'exécuter aucune étape ni aucun hook : Cucumber se contente de faire correspondre chaque étape à ses définitions d'étapes, de sorte que les étapes non définies et ambiguës sont tout de même signalées. L'exécution n'échoue pas.
+N'exécuter aucune étape ni aucun hook : Cucumber se contente de faire correspondre chaque étape avec ses définitions d'étapes, de sorte que les étapes non définies et ambiguës sont toujours signalées. L'exécution n'échoue pas.
 
 </Option>
 
@@ -622,7 +622,7 @@ N'exécuter aucune étape ni aucun hook : Cucumber se contente de faire correspo
 
 <Option type="object" default="{}">
 
-Paramètres pour votre World, sous la forme `this.parameters`.
+Paramètres pour votre World, accessibles via `this.parameters`.
 
 </Option>
 
@@ -630,7 +630,7 @@ Paramètres pour votre World, sous la forme `this.parameters`.
 
 <Option type="Boolean" default="false">
 
-Signaler chaque scénario comme un seul test. Ses étapes et ses hooks ne sont pas signalés.
+Signaler chaque scénario comme un seul test. Ses étapes et ses hooks ne sont pas signalés. Un `BeforeAll` / `AfterAll` est toujours signalé, en tant que hook de la fonctionnalité.
 
 </Option>
 ***Veuillez noter qu'il s'agit d'une option spécifique à @wdio/cucumber-framework, non reconnue par cucumber-js lui-même***<br/>
@@ -655,30 +655,30 @@ Nombre de scénarios exécutés simultanément lorsque [`parallelMode`](#paralle
 
 ### Ignorer des tests dans cucumber
 
-Notez que si vous souhaitez ignorer un test à l'aide des capacités de filtrage habituelles de cucumber disponibles dans `cucumberOpts`, vous le ferez pour tous les navigateurs et appareils configurés dans les capabilities. Afin de pouvoir ignorer des scénarios uniquement pour certaines combinaisons de capabilities, sans démarrer de session si ce n'est pas nécessaire, webdriverio fournit la syntaxe de tag spécifique suivante pour cucumber :
+Notez que si vous souhaitez ignorer un test en utilisant les capacités de filtrage classiques de cucumber disponibles dans `cucumberOpts`, vous le ferez pour tous les navigateurs et appareils configurés dans les capabilities. Afin de pouvoir ignorer des scénarios uniquement pour des combinaisons de capabilities spécifiques sans démarrer de session inutilement, webdriverio fournit la syntaxe de tag spécifique suivante pour cucumber :
 
 `@skip([condition])`
 
-où condition est une combinaison optionnelle de propriétés de capabilities avec leurs valeurs qui, lorsqu'elles correspondent **toutes**, entraînent l'ignorance du scénario ou de la fonctionnalité marqué(e). Bien entendu, vous pouvez ajouter plusieurs tags aux scénarios et fonctionnalités pour ignorer un test selon plusieurs conditions différentes.
+où condition est une combinaison optionnelle de propriétés de capabilities avec leurs valeurs qui, lorsqu'elles correspondent **toutes**, entraînent l'ignorance du scénario ou de la fonctionnalité taguée. Bien entendu, vous pouvez ajouter plusieurs tags aux scénarios et fonctionnalités pour ignorer un test dans plusieurs conditions différentes.
 
 Vous pouvez également utiliser l'annotation '@skip' pour ignorer des tests sans modifier `tags`. Dans ce cas, les tests ignorés seront affichés dans le rapport de test.
 
 Voici quelques exemples de cette syntaxe :
-- `@skip` ou `@skip()` : ignorera toujours l'élément marqué
+- `@skip` ou `@skip()` : ignorera toujours l'élément tagué
 - `@skip(browserName="chrome")` : le test ne sera pas exécuté sur les navigateurs chrome.
 - `@skip(browserName="firefox";platformName="linux")` : ignorera le test lors des exécutions firefox sous linux.
-- `@skip(browserName=["chrome","firefox"])` : les éléments marqués seront ignorés pour les navigateurs chrome et firefox.
-- `@skip(browserName=/i.*explorer/)` : les capabilities dont le navigateur correspond à l'expression régulière seront ignorées (comme `iexplorer`, `internet explorer`, `internet-explorer`, ...).
+- `@skip(browserName=["chrome","firefox"])` : les éléments tagués seront ignorés pour les navigateurs chrome et firefox.
+- `@skip(browserName=/i.*explorer/)` : les capabilities avec des navigateurs correspondant à l'expression régulière seront ignorées (comme `iexplorer`, `internet explorer`, `internet-explorer`, ...).
 
 ### Importer les helpers de définition d'étapes
 
-Pour utiliser des helpers de définition d'étapes comme `Given`, `When` ou `Then`, ou des hooks, vous devez les importer depuis `@cucumber/cucumber`, par exemple ainsi :
+Afin d'utiliser des helpers de définition d'étapes comme `Given`, `When` ou `Then`, ou des hooks, vous êtes censé les importer depuis `@cucumber/cucumber`, par exemple ainsi :
 
 ```js
 import { Given, When, Then } from '@cucumber/cucumber'
 ```
 
-Maintenant, si vous utilisez déjà Cucumber pour d'autres types de tests sans rapport avec WebdriverIO, pour lesquels vous utilisez une version spécifique, vous devez importer ces helpers dans vos tests e2e depuis le package Cucumber de WebdriverIO, par exemple :
+Cependant, si vous utilisez déjà Cucumber pour d'autres types de tests sans rapport avec WebdriverIO, pour lesquels vous utilisez une version spécifique, vous devez importer ces helpers dans vos tests e2e depuis le package Cucumber de WebdriverIO, par exemple :
 
 ```js
 import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
@@ -688,17 +688,17 @@ Cela garantit que vous utilisez les bons helpers au sein du framework WebdriverI
 
 ### Publier un rapport
 
-Cucumber offre une fonctionnalité permettant de publier vos rapports d'exécution de tests sur `https://reports.cucumber.io/`, qui peut être contrôlée soit en définissant le flag `publish` dans `cucumberOpts`, soit en configurant la variable d'environnement `CUCUMBER_PUBLISH_TOKEN`. Cependant, lorsque vous utilisez `WebdriverIO` pour l'exécution des tests, cette approche présente une limitation : elle met à jour les rapports séparément pour chaque fichier de fonctionnalité, ce qui rend difficile la consultation d'un rapport consolidé.
+Cucumber fournit une fonctionnalité permettant de publier vos rapports d'exécution de tests sur `https://reports.cucumber.io/`, qui peut être contrôlée soit en définissant le flag `publish` dans `cucumberOpts`, soit en configurant la variable d'environnement `CUCUMBER_PUBLISH_TOKEN`. Cependant, lorsque vous utilisez `WebdriverIO` pour l'exécution des tests, cette approche présente une limitation : elle met à jour les rapports séparément pour chaque fichier de fonctionnalité, ce qui rend difficile la consultation d'un rapport consolidé.
 
-Pour surmonter cette limitation, nous avons introduit une méthode basée sur les promesses appelée `publishCucumberReport` dans `@wdio/cucumber-framework`. Cette méthode doit être appelée dans le hook `onComplete`, qui est l'endroit idéal pour l'invoquer. `publishCucumberReport` nécessite en entrée le répertoire des rapports où sont stockés les rapports cucumber message.
+Pour surmonter cette limitation, nous avons introduit une méthode basée sur les promesses appelée `publishCucumberReport` dans `@wdio/cucumber-framework`. Cette méthode doit être appelée dans le hook `onComplete`, qui est l'endroit optimal pour l'invoquer. `publishCucumberReport` requiert en entrée le répertoire des rapports dans lequel les rapports de messages cucumber sont stockés.
 
-Vous pouvez générer des rapports `cucumber message` en configurant l'option `format` dans vos `cucumberOpts`. Il est fortement recommandé de fournir un nom de fichier dynamique dans l'option de format `cucumber message` afin d'éviter d'écraser les rapports et de garantir que chaque exécution de test est correctement enregistrée.
+Vous pouvez générer des rapports `cucumber message` en configurant l'option `format` dans vos `cucumberOpts`. Il est vivement recommandé de fournir un nom de fichier dynamique dans l'option de format `cucumber message` afin d'éviter l'écrasement des rapports et de garantir que chaque exécution de test est correctement enregistrée.
 
 Avant d'utiliser cette fonction, assurez-vous de définir les variables d'environnement suivantes :
 - CUCUMBER_PUBLISH_REPORT_URL : l'URL où vous souhaitez publier le rapport Cucumber. Si elle n'est pas fournie, l'URL par défaut 'https://messages.cucumber.io/api/reports' sera utilisée.
 - CUCUMBER_PUBLISH_REPORT_TOKEN : le jeton d'autorisation requis pour publier le rapport. Si ce jeton n'est pas défini, la fonction se terminera sans publier le rapport.
 
-Voici un exemple des configurations nécessaires et des extraits de code pour la mise en œuvre :
+Voici un exemple des configurations nécessaires et des exemples de code pour la mise en œuvre :
 
 ```javascript
 import { v4 as uuidv4 } from 'uuid'
@@ -719,18 +719,48 @@ export const config = {
 }
 ```
 
-Veuillez noter que `./reports/` est le répertoire où seront stockés les rapports `cucumber message`.
+Veuillez noter que `./reports/` est le répertoire dans lequel les rapports `cucumber message` seront stockés.
 
-## Utiliser Serenity/JS
+## Utiliser Vitest
 
-[Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) est un framework open source conçu pour rendre les tests d'acceptation et de régression de systèmes logiciels complexes plus rapides, plus collaboratifs et plus faciles à faire évoluer.
+`@wdio/vitest-framework` exécute des specs écrites avec la syntaxe [Vitest](https://vitest.dev/) via le testrunner WDIO. Utilisez-le lorsque vous souhaitez bénéficier de l'API de Vitest, notamment des [fixtures](pageobjects#page-objects-as-fixtures) et de `test.concurrent`. Sinon, Mocha est le choix par défaut. Le guide du [framework Vitest](vitest-framework) couvre les options, les globales, les hooks, le mocking, les snapshots, les réexécutions et les limitations.
+
+Pour un nouveau projet E2E web ou mobile, exécutez `npm init wdio@latest . -- --framework vitest`, ou choisissez Vitest dans l'assistant. Pour un projet existant, exécutez `npx wdio install framework vitest`. Cette commande installe l'adaptateur et `vitest`, et définit `framework: 'vitest'`. Elle n'ajoute pas `vitestOpts`.
+
+Pour installer les packages vous-même, suivez les étapes ci-dessous.
+
+Installez le package adaptateur, `@wdio/local-runner` et `vitest` depuis NPM :
+
+```bash npm2yarn
+npm install @wdio/vitest-framework @wdio/local-runner vitest --save-dev
+```
+
+Définissez ensuite `framework: 'vitest'` dans votre [fichier de configuration](configurationfile) :
+
+```ts title="wdio.conf.ts"
+export const config: WebdriverIO.Config = {
+    framework: 'vitest',
+    specs: ['./test/specs/**/*.spec.ts'],
+    baseUrl: 'https://the-internet.herokuapp.com',
+    capabilities: [{ browserName: 'chrome', webSocketUrl: true, 'wdio:experimentalBiDiCommands': true }],
+    vitestOpts: {
+        parallelMode: 'userContexts'
+    }
+}
+```
+
+Exécutez-le avec `npx wdio run wdio.conf.ts`.
+
+## Utiliser Serenity/JS {#using-serenityjs}
+
+[Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) est un framework open source conçu pour rendre les tests d'acceptation et de régression de systèmes logiciels complexes plus rapides, plus collaboratifs et plus faciles à mettre à l'échelle.
 
 Pour les suites de tests WebdriverIO, Serenity/JS offre :
-- [Rapports enrichis](https://serenity-js.org/handbook/reporting/?pk_campaign=wdio8&pk_source=webdriver.io) - Vous pouvez utiliser Serenity/JS
-  en remplacement direct de n'importe quel framework WebdriverIO intégré pour produire des rapports d'exécution de tests détaillés et une documentation vivante de votre projet.
-- [API du Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) - Pour rendre votre code de test portable et réutilisable entre projets et équipes,
-  Serenity/JS vous offre une [couche d'abstraction](https://serenity-js.org/api/webdriverio?pk_campaign=wdio8&pk_source=webdriver.io) optionnelle au-dessus des API natives de WebdriverIO.
-- [Bibliothèques d'intégration](https://serenity-js.org/api/core/?pk_campaign=wdio8&pk_source=webdriver.io) - Pour les suites de tests qui suivent le Screenplay Pattern,
+- [Des rapports enrichis](https://serenity-js.org/handbook/reporting/?pk_campaign=wdio8&pk_source=webdriver.io) - Vous pouvez utiliser Serenity/JS
+  comme remplacement direct de n'importe quel framework WebdriverIO intégré pour produire des rapports d'exécution de tests détaillés et une documentation vivante de votre projet.
+- [Des API Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) - Pour rendre votre code de test portable et réutilisable entre projets et équipes,
+  Serenity/JS vous fournit une [couche d'abstraction](https://serenity-js.org/api/webdriverio?pk_campaign=wdio8&pk_source=webdriver.io) optionnelle au-dessus des API WebdriverIO natives.
+- [Des bibliothèques d'intégration](https://serenity-js.org/api/core/?pk_campaign=wdio8&pk_source=webdriver.io) - Pour les suites de tests qui suivent le Screenplay Pattern,
   Serenity/JS fournit également des bibliothèques d'intégration optionnelles pour vous aider à écrire des [tests d'API](https://serenity-js.org/api/rest/?pk_campaign=wdio8&pk_source=webdriver.io),
   [gérer des serveurs locaux](https://serenity-js.org/api/local-server/?pk_campaign=wdio8&pk_source=webdriver.io), [effectuer des assertions](https://serenity-js.org/api/assertions/?pk_campaign=wdio8&pk_source=webdriver.io), et bien plus encore !
 
@@ -752,7 +782,7 @@ En savoir plus sur les modules Serenity/JS :
 - [`@serenity-js/console-reporter`](https://serenity-js.org/api/console-reporter/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io)
 
-### Configurer Serenity/JS
+### Configurer Serenity/JS {#configuring-serenityjs}
 
 Pour activer l'intégration avec Serenity/JS, configurez WebdriverIO comme suit :
 
@@ -774,16 +804,16 @@ export const config: WebdriverIOConfig = {
         // runner: 'mocha',
         // runner: 'jasmine',
 
-        // Enregistrer les services de reporting Serenity/JS, alias la "stage crew"
+        // Enregistrer les services de reporting Serenity/JS, alias la « stage crew »
         crew: [
-            // Optionnel, afficher les résultats d'exécution des tests sur la sortie standard
+            // Optionnel, affiche les résultats d'exécution des tests sur la sortie standard
             '@serenity-js/console-reporter',
 
-            // Optionnel, produire des rapports Serenity BDD et une documentation vivante (HTML)
+            // Optionnel, produit les rapports Serenity BDD et la documentation vivante (HTML)
             '@serenity-js/serenity-bdd',
             [ '@serenity-js/core:ArtifactArchiver', { outputDirectory: 'target/site/serenity' } ],
 
-            // Optionnel, capturer automatiquement des captures d'écran en cas d'échec d'interaction
+            // Optionnel, capture automatiquement des captures d'écran en cas d'échec d'interaction
             [ '@serenity-js/web:Photographer', { strategy: 'TakePhotosOfFailures' } ],
         ]
     },
@@ -825,7 +855,7 @@ export const config = {
         // runner: 'mocha',
         // runner: 'jasmine',
 
-        // Enregistrer les services de reporting Serenity/JS, alias la "stage crew"
+        // Enregistrer les services de reporting Serenity/JS, alias la « stage crew »
         crew: [
             '@serenity-js/console-reporter',
             '@serenity-js/serenity-bdd',
@@ -870,8 +900,8 @@ Les [rapports Serenity BDD et la documentation vivante](https://serenity-bdd.git
 un programme Java téléchargé et géré par le module [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
 
 Pour produire des rapports Serenity BDD, votre suite de tests doit :
-- télécharger la CLI Serenity BDD, en appelant `serenity-bdd update`, qui met en cache le `jar` de la CLI localement
-- produire des rapports Serenity BDD `.json` intermédiaires, en enregistrant [`SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io) conformément aux [instructions de configuration](#configuring-serenityjs)
+- télécharger la CLI Serenity BDD, en appelant `serenity-bdd update` qui met en cache le `jar` de la CLI localement
+- produire des rapports Serenity BDD intermédiaires au format `.json`, en enregistrant [`SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io) conformément aux [instructions de configuration](#configuring-serenityjs)
 - invoquer la CLI Serenity BDD lorsque vous souhaitez produire le rapport, en appelant `serenity-bdd run`
 
 Le modèle utilisé par tous les [modèles de projet Serenity/JS](https://serenity-js.org/handbook/project-templates/?pk_campaign=wdio8&pk_source=webdriver.io#webdriverio) repose
@@ -897,10 +927,10 @@ Pour en savoir plus sur `SerenityBDDReporter`, veuillez consulter :
 - les exemples de configuration dans la [documentation de l'API `SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io),
 - les [exemples Serenity/JS sur GitHub](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### Utiliser les API du Screenplay Pattern de Serenity/JS
+### Utiliser les API Screenplay Pattern de Serenity/JS
 
 Le [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) est une approche innovante et centrée sur l'utilisateur pour écrire des tests d'acceptation automatisés de haute qualité. Il vous oriente vers une utilisation efficace des couches d'abstraction,
-aide vos scénarios de test à refléter le vocabulaire métier de votre domaine, et encourage de bonnes pratiques de test et d'ingénierie logicielle au sein de votre équipe.
+aide vos scénarios de test à refléter le vocabulaire métier de votre domaine, et encourage de bonnes habitudes de test et d'ingénierie logicielle au sein de votre équipe.
 
 Par défaut, lorsque vous enregistrez `@serenity-js/webdriverio` comme `framework` WebdriverIO,
 Serenity/JS configure une [distribution](https://serenity-js.org/api/core/class/Cast/?pk_campaign=wdio8&pk_source=webdriver.io) par défaut d'[acteurs](https://serenity-js.org/api/core/class/Actor/?pk_campaign=wdio8&pk_source=webdriver.io),
@@ -935,6 +965,6 @@ describe('My awesome website', () => {
 ```
 
 Pour en savoir plus sur le Screenplay Pattern, consultez :
-- [The Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)
+- [Le Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [Tests web avec Serenity/JS](https://serenity-js.org/handbook/web-testing/?pk_campaign=wdio8&pk_source=webdriver.io)
 - ["BDD in Action, Second Edition"](https://www.manning.com/books/bdd-in-action-second-edition)

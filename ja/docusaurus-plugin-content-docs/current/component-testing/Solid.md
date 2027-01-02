@@ -1,14 +1,14 @@
 ---
 id: solid
 title: SolidJS
-description: "solidプリセットを使用してSolidJSプロジェクト用にWebdriverIOのブラウザランナーをセットアップし、ページにレンダリングするコンポーネントテストを作成します。"
+description: "solidプリセットを使用してSolidJSプロジェクトにWebdriverIOブラウザランナーをセットアップし、ページにレンダリングするコンポーネントテストを作成します。"
 ---
 
-[SolidJS](https://www.solidjs.com/)は、シンプルで高性能なリアクティビティを備えたユーザーインターフェースを構築するためのフレームワークです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、SolidJSコンポーネントを実際のブラウザで直接テストできます。
+[SolidJS](https://www.solidjs.com/)は、シンプルで高性能なリアクティビティを備えたユーザーインターフェースを構築するためのフレームワークです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用して、実際のブラウザでSolidJSコンポーネントを直接テストできます。
 
 ## セットアップ
 
-SolidJSプロジェクト内でWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプション内でプリセットとして`solid`を選択してください。例：
+SolidJSプロジェクト内でWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプション内でプリセットとして`solid`を選択してください。例:
 
 ```js
 // wdio.conf.js
@@ -27,13 +27,13 @@ export const config = {
 
 :::
 
-SolidJSプリセットを使用するには、`vite-plugin-solid`をインストールする必要があります：
+SolidJSプリセットを使用するには、`vite-plugin-solid`をインストールする必要があります:
 
 ```sh npm2yarn
 npm install --save-dev vite-plugin-solid
 ```
 
-その後、次のコマンドを実行してテストを開始できます：
+その後、次のコマンドを実行してテストを開始できます:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -41,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## テストの作成
 
-次のようなSolidJSコンポーネントがあるとします：
+次のようなSolidJSコンポーネントがあるとします:
 
 ```html title="./components/Component.tsx"
 import { createSignal } from 'solid-js'
@@ -62,7 +62,7 @@ function App() {
 export default App
 ```
 
-テストでは、`solid-js/web`の`render`メソッドを使用して、コンポーネントをテストページにアタッチします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をするWebdriverIOのコマンドを使用することをお勧めします。例：
+テストでは、`solid-js/web`の`render`メソッドを使用してコンポーネントをテストページにアタッチします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をするWebdriverIOのコマンドを使用することをお勧めします。例:
 
 ```ts title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -72,7 +72,7 @@ import App from './components/Component.jsx'
 
 describe('Solid Component Testing', () => {
     /**
-     * テストごとに新しいルートコンテナで
+     * 各テストごとに新しいルートコンテナで
      * コンポーネントをレンダリングするようにする
      */
     let root: Element

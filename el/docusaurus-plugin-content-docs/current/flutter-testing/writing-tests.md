@@ -1,42 +1,42 @@
 ---
 id: writing-tests
-title: Συγγραφή Τεστ
-description: "Γράψτε τεστ WebdriverIO για εφαρμογές Flutter μεταβαίνοντας στο context του Flutter και αλληλεπιδρώντας με widgets μέσω της επέκτασης flutter_driver."
+title: Συγγραφή Tests
+description: "Γράψτε tests WebdriverIO για εφαρμογές Flutter, μεταβαίνοντας στο context Flutter και αλληλεπιδρώντας με widgets μέσω της επέκτασης flutter_driver."
 ---
 
-Αυτή η ενότητα καλύπτει την πρακτική δομή για τη δημιουργία αυτοματοποιημένων σεναρίων ελέγχου και τον τρόπο αλληλεπίδρασης απευθείας με το εσωτερικό δέντρο στοιχείων του Flutter χρησιμοποιώντας το WebdriverIO.
+Αυτή η ενότητα καλύπτει την πρακτική δομή για τη δημιουργία αυτοματοποιημένων σεναρίων δοκιμών και τον τρόπο άμεσης αλληλεπίδρασης με το εσωτερικό δέντρο στοιχείων του Flutter χρησιμοποιώντας το WebdriverIO.
 
 ### Γιατί είναι Απαραίτητη η Εναλλαγή Context;
 
-Κατά την έναρξη μιας συνεδρίας αυτοματοποίησης με το Appium, ο driver ξεκινά την εκτέλεση αντιστοιχίζοντας το εγγενές context του λειτουργικού συστήματος, γνωστό ως `NATIVE_APP`. Αυτό το context μπορεί να δει μόνο το εγγενές κέλυφος που περιβάλλει την εφαρμογή (όπως τη γραμμή κατάστασης του συστήματος ή τους εγγενείς διαλόγους Android/iOS).
+Κατά την έναρξη μιας συνεδρίας αυτοματοποίησης με το Appium, ο driver ξεκινά την εκτέλεση αντιστοιχίζοντας το native context του λειτουργικού συστήματος, γνωστό ως `NATIVE_APP`. Αυτό το context μπορεί να δει μόνο το native κέλυφος που περιβάλλει την εφαρμογή (όπως τη γραμμή κατάστασης του συστήματος ή τους native διαλόγους Android/iOS).
 
-Δεδομένου ότι το Flutter αποδίδει τη διεπαφή χρήστη του μέσα σε ένα απομονωμένο Canvas, τα εσωτερικά στοιχεία είναι αόρατα μέσα στο context `NATIVE_APP`. Για να στείλουμε εντολές απευθείας στην επέκταση ελέγχου του Flutter (`flutter_driver`), πρέπει να αλλάξουμε ρητά την εστίαση της αυτοματοποίησης στο context `FLUTTER`. Χωρίς αυτήν την εναλλαγή, οποιαδήποτε προσπάθεια εντοπισμού ενός Widget θα οδηγήσει σε σφάλμα μη εύρεσης στοιχείου.
+Δεδομένου ότι το Flutter αποδίδει τη διεπαφή χρήστη του μέσα σε ένα απομονωμένο Canvas, τα εσωτερικά στοιχεία είναι αόρατα μέσα στο context `NATIVE_APP`. Για να στείλουμε εντολές απευθείας στην επέκταση δοκιμών του Flutter (`flutter_driver`), πρέπει να αλλάξουμε ρητά την εστίαση της αυτοματοποίησης στο context `FLUTTER`. Χωρίς αυτή την εναλλαγή, οποιαδήποτε προσπάθεια εντοπισμού ενός Widget θα οδηγήσει σε σφάλμα μη εύρεσης στοιχείου.
 
 :::tip Βέλτιστη Πρακτική: Πάντα Εναλλαγή Context στο `beforeEach`
-Συνιστάται ως βέλτιστη πρακτική να συμπεριλαμβάνετε το `await driver.switchContext('FLUTTER')` σε ένα hook `beforeEach` σε κάθε αρχείο τεστ. Αυτό διασφαλίζει ότι κάθε τεστ ξεκινά την εκτέλεση στο context `FLUTTER`, αποφεύγοντας την αστάθεια ή τη διαρροή κατάστασης εάν ένα προηγούμενο τεστ άλλαξε σε `NATIVE_APP` (π.χ. για τον χειρισμό διαλόγων αδειών του λειτουργικού συστήματος) ή εάν μια συνεδρία επαναφέρει το ενεργό context.
+Συνιστάται ως βέλτιστη πρακτική να συμπεριλαμβάνετε το `await driver.switchContext('FLUTTER')` σε ένα hook `beforeEach` σε κάθε αρχείο test. Αυτό διασφαλίζει ότι κάθε test ξεκινά την εκτέλεση στο context `FLUTTER`, αποφεύγοντας την αστάθεια (flakiness) ή τη διαρροή κατάστασης, εάν ένα προηγούμενο test άλλαξε σε `NATIVE_APP` (π.χ. για τον χειρισμό διαλόγων αδειών του λειτουργικού συστήματος) ή εάν μια συνεδρία επαναφέρει το ενεργό context.
 :::
 
 ### Γιατί είναι Απαραίτητο το `appium-flutter-finder`;
 
-Οι παραδοσιακοί selectors του WebdriverIO, όπως `$('~selector')` ή `$('#id')`, έχουν σχεδιαστεί για τον εντοπισμό στοιχείων χρησιμοποιώντας στρατηγικές που προορίζονται για διεπαφές Web ή εγγενείς διεπαφές κινητών (όπως resource IDs ή XPath).
+Οι παραδοσιακοί selectors του WebdriverIO, όπως `$('~selector')` ή `$('#id')`, είναι σχεδιασμένοι για τον εντοπισμό στοιχείων με στρατηγικές που προορίζονται για Web ή native διεπαφές κινητών (όπως resource IDs ή XPath).
 
-Το Flutter διαχειρίζεται τα δικά του εσωτερικά στοιχεία και χρησιμοποιεί ιδιόκτητες μεθόδους αναζήτησης (όπως `byValueKey`, `byText`, `byType`). Η βιβλιοθήκη `appium-flutter-finder` είναι απαραίτητη επειδή λειτουργεί ως μεταφραστής: εκθέτει αυτές τις στρατηγικές εντοπισμού που είναι ειδικές για το Flutter σε μια σειριοποιημένη μορφή (Base64/JSON) την οποία ο `appium-flutter-driver` μπορεί να ερμηνεύσει και να εκτελέσει μέσα στην Εικονική Μηχανή (VM) της Dart.
+Το Flutter διαχειρίζεται τα δικά του εσωτερικά στοιχεία και χρησιμοποιεί ιδιόκτητες μεθόδους αναζήτησης (όπως `byValueKey`, `byText`, `byType`). Η βιβλιοθήκη `appium-flutter-finder` απαιτείται επειδή λειτουργεί ως μεταφραστής: εκθέτει αυτές τις στρατηγικές εντοπισμού που είναι ειδικές για το Flutter σε μια σειριοποιημένη μορφή (Base64/JSON) την οποία ο `appium-flutter-driver` μπορεί να ερμηνεύσει και να εκτελέσει μέσα στην Εικονική Μηχανή (VM) της Dart.
 
-### Πρακτικά Παραδείγματα Τεστ
+### Πρακτικά Παραδείγματα Tests
 
 Τεκμηριώνουμε συνηθισμένα σενάρια χρησιμοποιώντας το `appium-flutter-finder` για τον εντοπισμό widgets, σε συνδυασμό με άμεσες εντολές επέκτασης που εκτελούνται μέσω του `driver.execute('flutter:<command>')`.
 
 :::info Εντολές Επέκτασης & Finders του Flutter Driver
 Ο `appium-flutter-driver` παρέχει εξειδικευμένες εντολές για την αλληλεπίδραση με εφαρμογές Flutter, όπως:
-- `flutter:waitFor`: Περιμένει μέχρι ένα widget να γίνει ορατό.
-- `flutter:waitForAbsent`: Περιμένει μέχρι ένα widget να εξαφανιστεί.
+- `flutter:waitFor`: Αναμένει μέχρι ένα widget να γίνει ορατό.
+- `flutter:waitForAbsent`: Αναμένει μέχρι ένα widget να εξαφανιστεί.
 - `flutter:scroll` / `flutter:scrollIntoView` / `flutter:scrollUntilVisible`: Χειρίζεται την κύλιση μέσα σε προβολές με δυνατότητα κύλισης.
 - `flutter:setTextEntryEmulation`: Ρυθμίζει τη συμπεριφορά εισαγωγής κειμένου.
 
-Για την πλήρη λίστα των διαθέσιμων εντολών, παραμέτρων και τύπων επιστροφής, δείτε την [Τεκμηρίωση Εντολών του Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands), τον [πηγαίο κώδικα του Node.js Finder](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) και το [appium-flutter-finder στο npm](https://www.npmjs.com/package/appium-flutter-finder).
+Για την πλήρη λίστα των διαθέσιμων εντολών, παραμέτρων και τύπων επιστροφής, ανατρέξτε στην [Τεκμηρίωση Εντολών του Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands), στον [πηγαίο κώδικα του Node.js Finder](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) και στο [appium-flutter-finder στο npm](https://www.npmjs.com/package/appium-flutter-finder).
 :::
 
-### Παράδειγμα Α — Απλή αλληλεπίδραση (Ροή μετρητή)
+### Παράδειγμα A — Απλή αλληλεπίδραση (Ροή Μετρητή)
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### Παράδειγμα Β — Σταθερή Πλοήγηση (Αποφυγή Timeouts)
+### Παράδειγμα B — Σταθερή Πλοήγηση (Αποφυγή Timeouts)
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### Παράδειγμα Γ — Εναλλαγή Contexts (Εγγενείς Διάλογοι & Άδειες Λειτουργικού Συστήματος)
+### Παράδειγμα C — Εναλλαγή Contexts (Native Διάλογοι & Άδειες Λειτουργικού Συστήματος)
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -107,19 +107,19 @@ describe('Flutter & Native Context Switching Flow', () => {
     });
 
     it('The user should trigger a native dialog, interact with OS controls, and return to Flutter context.', async () => {
-        // 1. Στο context FLUTTER: κάντε κλικ στο widget που ενεργοποιεί έναν διάλογο άδειας ή ειδοποίησης σε επίπεδο λειτουργικού συστήματος
+        // 1. Στο context FLUTTER: κάντε κλικ στο widget που ενεργοποιεί έναν διάλογο αδειών ή ειδοποίησης σε επίπεδο λειτουργικού συστήματος
         const buttonRequestPermission = find.byValueKey('request_permission_button');
         await driver.elementClick(buttonRequestPermission);
 
         // 2. Εναλλαγή στο context NATIVE_APP για αλληλεπίδραση με τον διάλογο του λειτουργικού συστήματος
         await driver.switchContext('NATIVE_APP');
 
-        // Εντοπισμός και κλικ στο εγγενές κουμπί χρησιμοποιώντας τους τυπικούς selectors του WebdriverIO
+        // Εντοπισμός και κλικ στο native κουμπί χρησιμοποιώντας τους τυπικούς selectors του WebdriverIO
         const nativeAllowButton = await $('//*[@text="Allow" or @text="While using the app" or @label="Allow"]');
         await nativeAllowButton.waitForDisplayed();
         await nativeAllowButton.click();
 
-        // 3. Επιστροφή στο context FLUTTER για συνέχιση της επαλήθευσης των widgets του Flutter
+        // 3. Επιστροφή στο context FLUTTER για συνέχιση της επαλήθευσης των Flutter widgets
         await driver.switchContext('FLUTTER');
 
         const permissionStatusText = find.byValueKey('permission_status_text');
@@ -132,7 +132,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 
 ## Ροή Build και Εκτέλεσης
 
-Για να διασφαλίσετε ότι οι πρόσφατες αλλαγές στον κώδικα Dart και στα Keys είναι ορατές στα τεστ, ακολουθείτε πάντα αυτά τα βήματα:
+Για να διασφαλίσετε ότι οι πρόσφατες αλλαγές στον κώδικα Dart και στα Keys είναι ορατές στα tests, ακολουθείτε πάντα αυτά τα βήματα:
 
 ```bash
 flutter build apk -t lib/main_e2e.dart --debug

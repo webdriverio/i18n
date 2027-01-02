@@ -1,22 +1,22 @@
 ---
 id: browser-logs
 title: Webbläsarloggar
-description: "Fånga webbläsarens konsolloggar under ett test med WebDriver Bidi-logghändelser och gör assertioner mot de insamlade meddelandena."
+description: "Fånga webbläsarens konsolloggar under ett test med WebDriver Bidi-logghändelser och gör assertions mot de insamlade meddelandena."
 ---
 
-När du kör tester kan webbläsaren logga viktig information som du är intresserad av eller vill göra assertioner mot.
+När du kör tester kan webbläsaren logga viktig information som du är intresserad av eller vill göra assertions mot.
 
 <Tabs
 defaultValue="bidi"
 values={[
     {label: 'Bidi', value: 'bidi'},
-    {label: 'Classic (Deprecated)', value: 'classic'
+    {label: 'Classic (Föråldrad)', value: 'classic'
 }]
 }>
 
 <TabItem value='bidi'>
 
-När du använder WebDriver Bidi, vilket är standardsättet som WebdriverIO automatiserar webbläsaren på, kan du prenumerera på händelser som kommer från webbläsaren. För logghändelser vill du lyssna på `log.entryAdded'`, t.ex.:
+När du använder WebDriver Bidi, som är standardsättet som WebdriverIO automatiserar webbläsaren på, kan du prenumerera på händelser som kommer från webbläsaren. För logghändelser vill du lyssna på `log.entryAdded'`, t.ex.:
 
 ```ts
 await browser.sessionSubscribe({ events: ['log.entryAdded'] })
@@ -27,7 +27,7 @@ await browser.sessionSubscribe({ events: ['log.entryAdded'] })
 browser.on('log.entryAdded', (entryAdded) => console.log('received %s', entryAdded))
 ```
 
-I ett test kan du helt enkelt lägga till logghändelser i en array och göra assertioner mot den arrayen när din åtgärd är klar, t.ex.:
+I ett test kan du helt enkelt lägga till logghändelser i en array och göra assertions mot den arrayen när din åtgärd är klar, t.ex.:
 
 ```ts
 import type { local } from 'webdriver'

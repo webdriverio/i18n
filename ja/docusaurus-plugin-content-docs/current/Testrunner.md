@@ -14,13 +14,13 @@ npm install --save-dev @wdio/cli
 
 `@wdio/cli` がまだインストールされていない場合でも、`npx wdio` で同じ CLI を実行できます。npm はスコープなしの [`wdio`](https://www.npmjs.com/package/wdio) パッケージをインストールし、そのパッケージが `@wdio/cli` を起動します。
 
-新しいプロジェクトをセットアップするには、設定ウィザードを実行します。いくつかの質問に答えると、パッケージがインストールされ、`wdio.conf.ts` が作成されます:
+新しいプロジェクトをセットアップするには、設定ウィザードを実行します。いくつかの質問に答えると、パッケージをインストールし、`wdio.conf.ts` を作成します:
 
 ```sh
 npx wdio config
 ```
 
-その後、テストを実行します:
+次に、テストを実行します:
 
 ```sh
 npx wdio run wdio.conf.ts
@@ -64,7 +64,7 @@ Options:
   --version  Show version number                                       [boolean]
 ```
 
-各コマンドは `--help` で独自のオプションを表示します。例: `npx wdio run --help`。
+各コマンドは `--help` で独自のオプションを表示します。例: `npx wdio run --help`
 
 ### `wdio config`
 
@@ -74,7 +74,7 @@ Options:
 npx wdio config
 ```
 
-`--yes` を渡すと、プロンプトを表示せずにデフォルト(Mocha、Chrome、ページオブジェクト)を使用します。ウィザードの各質問には対応するフラグもあるため、一部またはすべての質問にコマンドラインで回答できます:
+`--yes` を渡すと、プロンプトを表示せずにデフォルト(Mocha、Chrome、ページオブジェクト)を使用します。ウィザードの各質問にはフラグも用意されているため、一部またはすべての質問にコマンドラインで回答できます:
 
 ```sh
 npx wdio config --yes --framework cucumber --no-typescript --reporters spec,junit
@@ -90,13 +90,13 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
     --help     Show help, including a flag for every wizard question   [boolean]
 ```
 
-ウィザードは、それを実行したパッケージマネージャーでパッケージをインストールします。`pnpm wdio config` は pnpm を、`yarn wdio config` は Yarn を、`npx` は npm を使用します。
+ウィザードは、それを実行したパッケージマネージャーでパッケージをインストールします。`pnpm wdio config` は pnpm、`yarn wdio config` は Yarn、`npx` は npm を使用します。
 
-`npx wdio config --help` は、ウィザードのフラグと受け付ける値を一覧表示します。お使いのセットアップでウィザードが尋ねない質問のフラグを指定するとエラーになり、ウィザードが提供していない値を指定した場合もエラーになります。例については、[フラグでウィザードに回答する](/docs/gettingstarted#answer-the-wizard-with-flags)を参照してください。
+`npx wdio config --help` は、ウィザードのフラグと受け付ける値を一覧表示します。お使いのセットアップでウィザードが尋ねない質問のフラグを指定するとエラーになり、ウィザードが提供しない値を指定した場合もエラーになります。例については、[フラグでウィザードに回答する](/docs/gettingstarted#answer-the-wizard-with-flags)を参照してください。
 
 ### `wdio run`
 
-> これは設定を実行するためのデフォルトのコマンドです。
+> これは設定を実行するためのデフォルトコマンドです。
 
 `run` コマンドは設定ファイルを読み込み、テストを実行します。コマンドラインオプションは、設定ファイル内の対応するオプションを上書きします。
 
@@ -118,6 +118,8 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -153,30 +155,30 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 例:
 
 ```sh
-# 1 つのスイートを実行
+# 1 つのスイートを実行する
 npx wdio run wdio.conf.ts --suite login
 
-# 4 つのシャードのうち最初のシャードを実行(例: CI マトリックス内)
+# 4 つのシャードのうち最初のシャードを実行する(例: CI マトリックス内で)
 npx wdio run wdio.conf.ts --shard 1/4
 
-# すべてのブラウザをヘッドレスで実行、またはヘッドモードを強制
+# すべてのブラウザをヘッドレスで実行する、またはヘッドモードを強制する
 npx wdio run wdio.conf.ts --headless
 npx wdio run wdio.conf.ts --headless=false
 
-# ドット記法でフレームワークのオプションを設定
+# ドット記法でフレームワークのオプションを設定する
 npx wdio run wdio.conf.ts --mochaOpts.timeout 60000
 
-# 行番号を指定して Cucumber のシナリオを実行
+# 行番号を指定して Cucumber のシナリオを実行する
 npx wdio run wdio.conf.ts --spec ./features/login.feature:5
 
-# カスタムの tsconfig.json を使用
+# カスタムの tsconfig.json を使用する
 npx wdio run wdio.conf.ts --tsConfigPath=./configs/bdd-tsconfig.json
 
 # 失敗したテストと browser.debug() で一時停止し、コーディングエージェントが調査できるようにする
 npx wdio run wdio.conf.ts --debug=agent
 ```
 
-`--tsConfigPath` は、設定の [`tsConfigPath`](/docs/configurationfile) 設定を上書きします。WebdriverIO が `tsx` を使って spec をコンパイルする方法については、[TypeScript](/docs/typescript) を参照してください。
+`--tsConfigPath` は、設定の [`tsConfigPath`](/docs/configurationfile) 設定を上書きします。WebdriverIO が `tsx` で spec をコンパイルする方法については、[TypeScript](/docs/typescript) を参照してください。
 
 ### `wdio install`
 
@@ -188,15 +190,15 @@ npx wdio install reporter dot         # @wdio/dot-reporter をインストール
 npx wdio install framework mocha      # @wdio/mocha-framework をインストール
 ```
 
-パッケージは、コマンドを実行したパッケージマネージャーでインストールされます。そのため、`pnpm wdio install reporter dot` は pnpm で、`yarn wdio install reporter dot` は Yarn でインストールします。`npx` や直接呼び出した場合は npm を使用します。
+パッケージは、コマンドを実行したパッケージマネージャーでインストールされます。つまり、`pnpm wdio install reporter dot` は pnpm で、`yarn wdio install reporter dot` は Yarn でインストールされます。`npx` や直接呼び出した場合は npm が使用されます。
 
-設定ファイルが現在のフォルダ内の `wdio.conf.(js|ts|cjs|mjs)` でない場合は、その場所を渡します:
+設定ファイルが現在のフォルダーにある `wdio.conf.(js|ts|cjs|mjs)` でない場合は、その場所を指定します:
 
 ```sh
 npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 ```
 
-`npx wdio install --help` は、サポートされているすべてのパッケージを npm 名とともに表示します。
+`npx wdio install --help` は、サポートされているすべてのパッケージとその npm 名を表示します。
 
 #### サポートされているサービスの一覧
 
@@ -233,7 +235,7 @@ runner: local, browser
 
 ### `wdio repl`
 
-`repl` コマンドは WebDriver セッションを開始し、WebdriverIO コマンドを実行できる対話型プロンプトを開きます。spec を書かずにセレクターやコマンドを試すのに使用します。詳しくは [REPL インターフェース](/docs/repl)を参照してください。
+`repl` コマンドは WebDriver セッションを開始し、WebdriverIO コマンドを実行できる対話型プロンプトを開きます。spec を書かずにセレクターやコマンドを試すために使用します。詳細は [REPL インターフェース](/docs/repl)を参照してください。
 
 ローカルの Chrome を起動します:
 
@@ -259,7 +261,7 @@ npx wdio repl ./wdio.conf.ts 0 -p 9515
 npx wdio repl --session default
 ```
 
-`repl` は、[run コマンド](#wdio-run)の接続オプション(`--hostname`、`--port`、`--path`、`--user`、`--key`、`--logLevel` など)と、以下のモバイル用オプションを受け付けます。`-u` は両方の短いエイリアスであるため、`--user` と `--udid` は長い形式を使用してください。
+`repl` は、[run コマンド](#wdio-run)の接続オプション(`--hostname`、`--port`、`--path`、`--user`、`--key`、`--logLevel` など)と、以下のモバイルオプションを受け付けます。`-u` は両方の短縮エイリアスであるため、`--user` と `--udid` は長い形式で指定してください。
 
 ```
 -v, --platformVersion  Version of OS for mobile devices                 [string]
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-`session` コマンドは、シェルからブラウザ、モバイルアプリ、またはデスクトップアプリを、1 回の呼び出しにつき 1 つのコマンドで操作します。これはコーディングエージェント向けに作られており、エージェントはセッションを開き、スナップショットを取得し、クリックや入力を行い、実行した操作をテストとしてエクスポートできます。ワークフローについては [wdio session](/docs/session) を、すべてのアクションについては [wdio session コマンド](/docs/session-commands)を参照してください。
+`session` コマンドは、シェルからブラウザ、モバイルアプリ、またはデスクトップアプリを、1 回の呼び出しにつき 1 つのコマンドで操作します。これはコーディングエージェント向けに作られており、エージェントはセッションを開き、スナップショットを取得し、クリックや入力を行い、その操作をテストとしてエクスポートできます。ワークフローについては [wdio session](/docs/session) を、すべてのアクションについては [wdio session コマンド](/docs/session-commands)を参照してください。
 
 ```sh
 npx wdio session --help

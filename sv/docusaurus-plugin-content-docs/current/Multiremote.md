@@ -4,20 +4,20 @@ title: Multi-remote
 description: "Styr flera webbläsar- eller enhetssessioner från ett enda test med multi-remote, i fristående läge eller med WDIO-testrunnern."
 ---
 
-WebdriverIO låter dig köra flera automatiserade sessioner i ett enda test. Detta blir praktiskt när du testar funktioner som kräver flera användare (till exempel chatt- eller WebRTC-applikationer).
+WebdriverIO låter dig köra flera automatiserade sessioner i ett enda test. Detta är praktiskt när du testar funktioner som kräver flera användare (till exempel chatt- eller WebRTC-applikationer).
 
-Istället för att skapa ett par fjärrinstanser där du behöver köra gemensamma kommandon som [`newSession`](/docs/api/webdriver#newsession) eller [`url`](/docs/api/browser/url) på varje instans, kan du helt enkelt skapa en **multi-remote**-instans och styra alla webbläsare samtidigt.
+I stället för att skapa ett par fjärrinstanser där du måste köra gemensamma kommandon som [`newSession`](/docs/api/webdriver#newsession) eller [`url`](/docs/api/browser/url) på varje instans, kan du helt enkelt skapa en **multi-remote**-instans och styra alla webbläsare samtidigt.
 
-För att göra det använder du bara funktionen `multiRemote()` och skickar in ett objekt med namn som nycklar och `capabilities` som värden. Genom att ge varje capability ett namn kan du enkelt välja och komma åt just den instansen när du kör kommandon på en enskild instans.
+För att göra detta använder du bara funktionen `multiRemote()` och skickar in ett objekt med namn som nycklar och `capabilities` som värden. Genom att ge varje capability ett namn kan du enkelt välja och komma åt just den instansen när du kör kommandon på en enskild instans.
 
 :::info
 
 MultiRemote är _inte_ avsett för att köra alla dina tester parallellt.
-Det är avsett att hjälpa till att samordna flera webbläsare och/eller mobila enheter för speciella integrationstester (t.ex. chattapplikationer).
+Det är avsett att hjälpa till att samordna flera webbläsare och/eller mobila enheter för särskilda integrationstester (t.ex. chattapplikationer).
 
 :::
 
-De flesta multi-remote-kommandon returnerar en array med resultat. Det första resultatet representerar den capability som definierats först i capability-objektet, det andra resultatet den andra capabilityn och så vidare. `mock()` returnerar en `MultiRemoteMock` istället för en array. Se [Vad mock() returnerar](#what-mock-returns).
+De flesta multi-remote-kommandon returnerar en array med resultat. Det första resultatet motsvarar den capability som definierats först i capability-objektet, det andra resultatet den andra capabilityn, och så vidare. `mock()` returnerar en `MultiRemoteMock` i stället för en array. Se [Vad mock() returnerar](#what-mock-returns).
 
 ## Använda fristående läge
 
@@ -58,7 +58,7 @@ import { multiRemote } from 'webdriverio'
 
 ## Använda WDIO-testrunnern
 
-För att använda multi-remote i WDIO-testrunnern definierar du bara `capabilities`-objektet i din `wdio.conf.js` som ett objekt med webbläsarnamnen som nycklar (istället för en lista med capabilities):
+För att använda multi-remote i WDIO-testrunnern definierar du bara `capabilities`-objektet i din `wdio.conf.js` som ett objekt med webbläsarnamnen som nycklar (i stället för en lista med capabilities):
 
 ```js
 export const config = {
@@ -79,7 +79,7 @@ export const config = {
 }
 ```
 
-Detta skapar två WebDriver-sessioner med Chrome och Firefox. Istället för bara Chrome och Firefox kan du också starta två mobila enheter med [Appium](http://appium.io) eller en mobil enhet och en webbläsare.
+Detta skapar två WebDriver-sessioner med Chrome och Firefox. I stället för bara Chrome och Firefox kan du också starta två mobila enheter med [Appium](http://appium.io) eller en mobil enhet och en webbläsare.
 
 Du kan också köra multi-remote parallellt genom att lägga webbläsarnas capabilities-objekt i en array. Se till att fältet `capabilities` finns med i varje webbläsare, eftersom det är så vi skiljer lägena åt.
 
@@ -113,7 +113,7 @@ export const config = {
 }
 ```
 
-Du kan till och med starta en av [molntjänsternas backend](https://webdriver.io/docs/cloudservices.html) tillsammans med lokala Webdriver/Appium- eller Selenium Standalone-instanser. WebdriverIO identifierar automatiskt molnbackendens capabilities om du har angett någon av `bstack:options` ([Browserstack](https://webdriver.io/docs/browserstack-service.html)), `sauce:options` ([SauceLabs](https://webdriver.io/docs/sauce-service.html)) eller `tb:options` ([TestingBot](https://webdriver.io/docs/testingbot-service.html)) i webbläsarens capabilities.
+Du kan till och med starta en av [molntjänsternas backend](https://webdriver.io/docs/cloudservices.html) tillsammans med lokala Webdriver/Appium- eller Selenium Standalone-instanser. WebdriverIO identifierar automatiskt molnbackendens capabilities om du har angett antingen `bstack:options` ([Browserstack](https://webdriver.io/docs/browserstack-service.html)), `sauce:options` ([SauceLabs](https://webdriver.io/docs/sauce-service.html)) eller `tb:options` ([TestingBot](https://webdriver.io/docs/testingbot-service.html)) i webbläsarens capabilities.
 
 ```js
 export const config = {
@@ -142,7 +142,7 @@ export const config = {
 }
 ```
 
-Alla typer av kombinationer av OS/webbläsare är möjliga här (inklusive mobila webbläsare och skrivbordswebbläsare). Alla kommandon som dina tester anropar via variabeln `browser` körs parallellt med varje instans. Detta hjälper till att effektivisera dina integrationstester och snabba upp deras körning.
+Alla typer av kombinationer av operativsystem och webbläsare är möjliga här (inklusive mobila och stationära webbläsare). Alla kommandon som dina tester anropar via variabeln `browser` körs parallellt med varje instans. Detta hjälper till att effektivisera dina integrationstester och snabba upp deras körning.
 
 Till exempel, om du öppnar en URL:
 
@@ -153,7 +153,7 @@ browser.url('https://socketio-chat-h9jt.herokuapp.com/')
 Varje kommandos resultat blir ett objekt med webbläsarnamnen som nyckel och kommandots resultat som värde, så här:
 
 ```js
-// exempel med wdio testrunner
+// exempel med wdio-testrunnern
 await browser.url('https://www.whatismybrowser.com')
 
 const elem = await $('.string-major')
@@ -163,18 +163,18 @@ console.log(result[0]) // returnerar: 'Chrome 40 on Mac OS X (Yosemite)'
 console.log(result[1]) // returnerar: 'Firefox 35 on Mac OS X (Yosemite)'
 ```
 
-Observera att varje kommando körs ett i taget. Det innebär att kommandot är klart när alla webbläsare har kört det. Detta är användbart eftersom det håller webbläsarnas åtgärder synkroniserade, vilket gör det lättare att förstå vad som händer för tillfället.
+Observera att varje kommando körs ett i taget. Det betyder att kommandot är klart först när alla webbläsare har kört det. Detta är användbart eftersom det håller webbläsarnas åtgärder synkroniserade, vilket gör det lättare att förstå vad som händer just nu.
 
-Ibland är det nödvändigt att göra olika saker i varje webbläsare för att testa något. Om vi till exempel vill testa en chattapplikation måste det finnas en webbläsare som skickar ett textmeddelande medan en annan webbläsare väntar på att ta emot det, och sedan köra en assertion på det.
+Ibland är det nödvändigt att göra olika saker i varje webbläsare för att testa något. Om vi till exempel vill testa en chattapplikation måste det finnas en webbläsare som skickar ett textmeddelande medan en annan webbläsare väntar på att ta emot det, och sedan göra en assertion på det.
 
-När WDIO-testrunnern används registreras webbläsarnamnen med sina instanser i det globala scopet:
+När du använder WDIO-testrunnern registreras webbläsarnamnen med sina instanser i det globala scopet:
 
 ```js
 const myChromeBrowser = browser.getInstance('myChromeBrowser')
 await myChromeBrowser.$('#message').setValue('Hi, I am Chrome')
 await myChromeBrowser.$('#send').click()
 
-// vänta tills meddelanden anländer
+// vänta tills meddelandena anländer
 await $('.messages').waitForExist()
 // kontrollera om ett av meddelandena innehåller Chrome-meddelandet
 assert.true(
@@ -186,7 +186,7 @@ assert.true(
 
 I det här exemplet börjar instansen `myFirefoxBrowser` vänta på ett meddelande när instansen `myChromeBrowser` har klickat på knappen `#send`.
 
-MultiRemote gör det enkelt och bekvämt att styra flera webbläsare, oavsett om du vill att de gör samma sak parallellt eller olika saker i samverkan.
+MultiRemote gör det enkelt och bekvämt att styra flera webbläsare, oavsett om du vill att de gör samma sak parallellt eller olika saker i samspel.
 
 ### Vad `$` returnerar
 
@@ -202,7 +202,7 @@ await button.getInstance('myChromeBrowser').click()  // klickar endast i Chrome
 
 ### Vad `$$` returnerar
 
-På en multi-remote-webbläsare returnerar `$$` en `MultiRemoteElementArray`. Varje post är ett `MultiRemoteElement` som adresserar alla instanser samtidigt, och arrayen själv innehåller samma information som en vanlig `ElementArray`. `custom$$`, `react$$` och, på ett multi-remote-element, `shadow$$` returnerar samma typ av lista.
+På en multi-remote-webbläsare returnerar `$$` en `MultiRemoteElementArray`. Varje post är ett `MultiRemoteElement` som adresserar alla instanser samtidigt, och själva arrayen innehåller samma information som en vanlig `ElementArray`. `custom$$`, `react$$` och, på ett multi-remote-element, `shadow$$` returnerar samma typ av lista.
 
 ```js
 const messages = await $$('.messages')
@@ -214,12 +214,12 @@ messages.foundWith   // '$$'
 messages.parent      // multi-remote-webbläsaren eller elementet den hämtades från
 messages.isMultiRemote // true, så att den kan skiljas från en vanlig ElementArray
 
-// de asynkrona array-hjälparna är tillgängliga, precis som för en enskild webbläsare
+// de asynkrona array-hjälparna är tillgängliga, precis som på en enskild webbläsare
 await messages.map((m) => m.getText())
 await messages.filter(async (m) => await m.isDisplayed())
 ```
 
-När instanserna hittar olika antal element har en post inget element för en instans som hittade färre. För den instansen kastar `getInstance()` ett fel, och ett kommando på posten misslyckas. Använd `select()` med de instanser som har elementet. En `expect`-matcher på hela listan kontrollerar varje instans med dess egna element:
+När instanserna hittar olika antal element saknar en post element för en instans som hittade färre. För den instansen kastar `getInstance()` ett fel, och ett kommando på posten misslyckas. Använd `select()` med de instanser som har elementet. En `expect`-matcher på hela listan kontrollerar varje instans med dess egna element:
 
 ```js
 // myChromeBrowser hittar 3 meddelanden, myFirefoxBrowser hittar 2
@@ -235,13 +235,13 @@ await expect(messages).toBeElementsArrayOfSize(expect.multiRemote({
 
 :::info
 
-Före v10 returnerade detta en vanlig array om inte `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY=true` var satt. Arrayen är nu standard och miljövariabeln har tagits bort. Indexåtkomst är oförändrad, så kod som endast läste `elements[0]` fortsätter att fungera.
+Före v10 returnerade detta en vanlig array om inte `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY=true` var satt. Arrayen är nu standard och miljövariabeln har tagits bort. Indexåtkomst är oförändrad, så kod som bara läste `elements[0]` fortsätter att fungera.
 
 :::
 
 ### Vad mock() returnerar {#what-mock-returns}
 
-På en multi-remote-webbläsare returnerar `mock()` en `MultiRemoteMock`. Den är inte en array. `respond()`, `restore()` och de andra mock-metoderna körs på varje instans. Fångade förfrågningar stannar på mocken för en webbläsare, så läs dem med `getInstance`:
+På en multi-remote-webbläsare returnerar `mock()` en `MultiRemoteMock`. Det är inte en array. `respond()`, `restore()` och de andra mock-metoderna körs på varje instans. Fångade förfrågningar ligger kvar på mocken för en webbläsare, så läs dem med `getInstance`:
 
 ```ts
 const mock = await browser.mock('*/users/list')
@@ -255,7 +255,7 @@ const firefoxCalls = mock.getInstance('myFirefoxBrowser').calls
 
 `examples/bidi/multiremote-mock.js` kör detta mot två headless Chrome-sessioner.
 
-`instances` följer den ordning i vilken mockarna skapades. Efter `select()` kan den ordningen skilja sig från `browser.instances`:
+`instances` följer ordningen i vilken mockarna skapades. Efter `select()` kan den ordningen skilja sig från `browser.instances`:
 
 ```ts
 const selected = await browser.select('myFirefoxBrowser', 'myChromeBrowser').mock('*/users/list')
@@ -326,7 +326,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 }))
 ```
 
-För alla matchare som stöds och den konfiguration som krävs, se [expect-webdriverio-guiden för multi-remote](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
+För alla matchers som stöds och den konfiguration som krävs, se [expect-webdriverio-guiden för multi-remote](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
 ## Komma åt en instans
 

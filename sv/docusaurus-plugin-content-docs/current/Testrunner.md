@@ -4,7 +4,7 @@ title: Testrunner
 description: "Installera WDIO-testrunnern från @wdio/cli och använd dess kommandon config, run, install, repl och session för att konfigurera och köra testsviter."
 ---
 
-WebdriverIO-testrunnern kör din testsvit utifrån en konfigurationsfil. Den startar en worker per capability, kopplar ihop ditt ramverk, dina tjänster och reportrar, och kör specs parallellt. Använd den för alla testprojekt; använd [fristående läge](/docs/setuptypes) endast när du bäddar in WebdriverIO i dina egna verktyg.
+WebdriverIO-testrunnern kör din testsvit utifrån en konfigurationsfil. Den startar en worker per capability, kopplar ihop ditt ramverk, dina tjänster och reporters, och kör specifikationer parallellt. Använd den för alla testprojekt; använd [fristående läge](/docs/setuptypes) endast när du bäddar in WebdriverIO i dina egna verktyg.
 
 Testrunnern levereras i paketet `@wdio/cli`:
 
@@ -26,7 +26,7 @@ Kör sedan dina tester:
 npx wdio run wdio.conf.ts
 ```
 
-`run` är standardkommandot, så `npx wdio wdio.conf.ts` gör samma sak. I dina specs importerar du sessionen från `@wdio/globals`:
+`run` är standardkommandot, så `npx wdio wdio.conf.ts` gör samma sak. I dina specifikationer importerar du sessionen från `@wdio/globals`:
 
 ```ts title="test/specs/example.e2e.ts"
 import { browser, $, expect } from '@wdio/globals'
@@ -92,7 +92,7 @@ Alternativ:
 
 Guiden installerar paket med den pakethanterare som kör den: `pnpm wdio config` använder pnpm, `yarn wdio config` använder Yarn och `npx` använder npm.
 
-`npx wdio config --help` listar guidens flaggor och de värden de accepterar. En flagga för en fråga som guiden inte ställer för din konfiguration ger ett fel, och det gör även ett värde som den inte erbjuder. Se [Besvara guiden med flaggor](/docs/gettingstarted#answer-the-wizard-with-flags) för exempel.
+`npx wdio config --help` listar guidens flaggor och de värden de accepterar. En flagga för en fråga som guiden inte ställer för din uppsättning ger ett fel, liksom ett värde som den inte erbjuder. Se [Besvara guiden med flaggor](/docs/gettingstarted#answer-the-wizard-with-flags) för exempel.
 
 ### `wdio run`
 
@@ -118,6 +118,8 @@ Alternativ:
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -159,7 +161,7 @@ npx wdio run wdio.conf.ts --suite login
 # kör den första av fyra shards, t.ex. i en CI-matris
 npx wdio run wdio.conf.ts --shard 1/4
 
-# kör alla webbläsare headless, eller tvinga headed-läge
+# kör alla webbläsare i headless-läge, eller tvinga headed-läge
 npx wdio run wdio.conf.ts --headless
 npx wdio run wdio.conf.ts --headless=false
 
@@ -176,11 +178,11 @@ npx wdio run wdio.conf.ts --tsConfigPath=./configs/bdd-tsconfig.json
 npx wdio run wdio.conf.ts --debug=agent
 ```
 
-`--tsConfigPath` åsidosätter inställningen [`tsConfigPath`](/docs/configurationfile) i din konfiguration. Se [TypeScript](/docs/typescript) för hur WebdriverIO kompilerar dina specs med `tsx`.
+`--tsConfigPath` åsidosätter inställningen [`tsConfigPath`](/docs/configurationfile) i din konfiguration. Se [TypeScript](/docs/typescript) för hur WebdriverIO kompilerar dina specifikationer med `tsx`.
 
 ### `wdio install`
 
-Kommandot `install` lägger till en reporter, tjänst, ett ramverk, plugin eller en runner i ett befintligt projekt. Det installerar paketet, lägger till det i din `package.json` och uppdaterar din konfigurationsfil.
+Kommandot `install` lägger till en reporter, tjänst, ett ramverk, ett plugin eller en runner i ett befintligt projekt. Det installerar paketet, lägger till det i din `package.json` och uppdaterar din konfigurationsfil.
 
 ```sh
 npx wdio install service sauce        # installerar @wdio/sauce-service
@@ -190,7 +192,7 @@ npx wdio install framework mocha      # installerar @wdio/mocha-framework
 
 Paketen installeras med den pakethanterare som kör kommandot, så `pnpm wdio install reporter dot` installerar med pnpm och `yarn wdio install reporter dot` med Yarn. `npx` och direkta anrop använder npm.
 
-Om din konfigurationsfil inte är `wdio.conf.(js|ts|cjs|mjs)` i den aktuella mappen, ange dess plats:
+Om din konfigurationsfil inte är `wdio.conf.(js|ts|cjs|mjs)` i den aktuella mappen anger du dess plats:
 
 ```sh
 npx wdio install service sauce --config="./path/to/wdio.conf.ts"
@@ -210,11 +212,11 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Lista över reportrar som stöds
+#### Lista över reporters som stöds
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
-cucumberjs-json, mochawesome, timeline, html-nice, slack, teamcity, delta,
+cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
@@ -233,7 +235,7 @@ runner: local, browser
 
 ### `wdio repl`
 
-Kommandot `repl` startar en WebDriver-session och öppnar en interaktiv prompt där du kör WebdriverIO-kommandon. Använd det för att prova selektorer och kommandon utan att skriva en spec. Se [REPL-gränssnitt](/docs/repl) för mer information.
+Kommandot `repl` startar en WebDriver-session och öppnar en interaktiv prompt där du kör WebdriverIO-kommandon. Använd det för att prova selektorer och kommandon utan att skriva en specifikation. Se [REPL-gränssnitt](/docs/repl) för mer information.
 
 Starta en lokal Chrome:
 
@@ -253,13 +255,13 @@ Använd en capability från din konfigurationsfil, via index eller via dess mult
 npx wdio repl ./wdio.conf.ts 0 -p 9515
 ```
 
-Anslut till en pågående [`wdio session`](/docs/session) i stället för att starta en ny webbläsare:
+Anslut till en körande [`wdio session`](/docs/session) i stället för att starta en ny webbläsare:
 
 ```sh
 npx wdio repl --session default
 ```
 
-`repl` accepterar anslutningsalternativen från [run-kommandot](#wdio-run) (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) samt dessa mobilalternativ. Använd de långa formerna `--user` och `--udid`: `-u` är det korta aliaset för båda.
+`repl` accepterar anslutningsalternativen för [run-kommandot](#wdio-run) (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) samt dessa mobilalternativ. Använd de långa formerna `--user` och `--udid`: `-u` är det korta aliaset för båda.
 
 ```
 -v, --platformVersion  Version of OS for mobile devices                 [string]
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-Kommandot `session` styr en webbläsare, mobilapp eller skrivbordsapp från skalet, ett kommando per anrop. Det är byggt för kodagenter: de öppnar en session, tar ögonblicksbilder, klickar och skriver, och exporterar det de gjorde som ett test. Se [wdio session](/docs/session) för arbetsflödet och [wdio session-kommandon](/docs/session-commands) för alla åtgärder.
+Kommandot `session` styr en webbläsare, mobilapp eller skrivbordsapp från skalet, ett kommando per anrop. Det är byggt för kodagenter: de öppnar en session, tar snapshots, klickar och skriver, och exporterar det de gjort som ett test. Se [wdio session](/docs/session) för arbetsflödet och [wdio session-kommandon](/docs/session-commands) för alla åtgärder.
 
 ```sh
 npx wdio session --help

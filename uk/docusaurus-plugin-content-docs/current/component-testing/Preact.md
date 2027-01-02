@@ -1,13 +1,14 @@
 ---
 id: preact
 title: Preact
+description: "Налаштуйте браузерний раннер WebdriverIO для проєкту Preact за допомогою пресету preact і пишіть тести компонентів за допомогою Testing Library."
 ---
 
-[Preact](https://preactjs.com/) - це швидка 3кБ альтернатива React з тим же сучасним API. Ви можете тестувати Preact компоненти безпосередньо в реальному браузері за допомогою WebdriverIO та його [браузерного запускача](/docs/runner#browser-runner).
+[Preact](https://preactjs.com/) — це швидка альтернатива React розміром 3 кБ із тим самим сучасним API. Ви можете тестувати компоненти Preact безпосередньо в реальному браузері за допомогою WebdriverIO та його [браузерного раннера](/docs/runner#browser-runner).
 
 ## Налаштування
 
-Щоб налаштувати WebdriverIO у вашому Preact проекті, дотримуйтесь [інструкцій](/docs/component-testing#set-up) у нашій документації з тестування компонентів. Переконайтеся, що ви вибрали `preact` як пресет в опціях запускача, наприклад:
+Щоб налаштувати WebdriverIO у вашому проєкті Preact, дотримуйтесь [інструкцій](/docs/component-testing#set-up) у нашій документації з тестування компонентів. Обов'язково виберіть `preact` як пресет у параметрах раннера, наприклад:
 
 ```js
 // wdio.conf.js
@@ -22,17 +23,17 @@ export const config = {
 
 :::info
 
-Якщо ви вже використовуєте [Vite](https://vitejs.dev/) як сервер розробки, ви також можете повторно використовувати вашу конфігурацію з `vite.config.ts` у конфігурації WebdriverIO. Для отримання додаткової інформації, див. `viteConfig` в [опціях запускача](/docs/runner#runner-options).
+Якщо ви вже використовуєте [Vite](https://vitejs.dev/) як сервер розробки, ви також можете просто повторно використати свою конфігурацію з `vite.config.ts` у конфігурації WebdriverIO. Для отримання додаткової інформації дивіться `viteConfig` у [параметрах раннера](/docs/runner#runner-options).
 
 :::
 
-Пресет Preact вимагає встановлення `@preact/preset-vite`. Також ми рекомендуємо використовувати [Testing Library](https://testing-library.com/) для рендерингу компонента на тестовій сторінці. Для цього вам потрібно встановити такі додаткові залежності:
+Пресет Preact потребує встановлення `@preact/preset-vite`. Також ми рекомендуємо використовувати [Testing Library](https://testing-library.com/) для рендерингу компонента на тестовій сторінці. Тому вам потрібно встановити такі додаткові залежності:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/preact @preact/preset-vite
 ```
 
-Потім ви можете запустити тести, виконавши:
+Після цього ви можете запустити тести, виконавши:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -40,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## Написання тестів
 
-Припустимо, у вас є наступний Preact компонент:
+Припустимо, у вас є такий компонент Preact:
 
 ```tsx title="./components/Component.jsx"
 import { h } from 'preact'
@@ -64,7 +65,7 @@ export function Counter({ initialCount }: Props) {
 
 ```
 
-У вашому тесті використовуйте метод `render` з `@testing-library/preact` для приєднання компонента до тестової сторінки. Для взаємодії з компонентом ми рекомендуємо використовувати команди WebdriverIO, оскільки вони поводяться більш подібно до фактичних взаємодій користувача, наприклад:
+У своєму тесті використовуйте метод `render` з `@testing-library/preact`, щоб приєднати компонент до тестової сторінки. Для взаємодії з компонентом ми рекомендуємо використовувати команди WebdriverIO, оскільки вони поводяться ближче до реальних дій користувача, наприклад:
 
 ```ts title="app.test.tsx"
 import { expect } from 'expect'
@@ -84,4 +85,4 @@ describe('Preact Component Testing', () => {
 })
 ```
 
-Ви можете знайти повний приклад набору тестів компонентів WebdriverIO для Preact у нашому [репозиторії прикладів](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite).
+Повний приклад набору тестів компонентів WebdriverIO для Preact ви можете знайти в нашому [репозиторії з прикладами](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite).

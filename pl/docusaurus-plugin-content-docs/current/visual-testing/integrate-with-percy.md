@@ -1,7 +1,7 @@
 ---
 id: integrate-with-percy
 title: Dla aplikacji webowych
-description: "Zintegruj testy WebdriverIO dla aplikacji webowych z BrowserStack Percy w celu przeprowadzania testów wizualnych, od utworzenia projektu po uruchamianie buildów."
+description: "Zintegruj testy WebdriverIO dla aplikacji webowych z BrowserStack Percy w celu przeprowadzania testów wizualnych – od utworzenia projektu po uruchamianie buildów."
 ---
 
 ## Zintegruj swoje testy WebdriverIO z Percy
@@ -10,7 +10,7 @@ Przed integracją możesz zapoznać się z [samouczkiem przykładowego buildu Pe
 Zintegruj swoje zautomatyzowane testy WebdriverIO z BrowserStack Percy. Oto przegląd kroków integracji:
 
 ### Krok 1: Utwórz projekt Percy
-[Zaloguj się](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) do Percy. W Percy utwórz projekt typu Web, a następnie nadaj mu nazwę. Po utworzeniu projektu Percy wygeneruje token. Zanotuj go. Będziesz go potrzebować do ustawienia zmiennej środowiskowej w następnym kroku.
+[Zaloguj się](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) do Percy. W Percy utwórz projekt typu Web, a następnie nadaj mu nazwę. Po utworzeniu projektu Percy wygeneruje token. Zanotuj go. Będzie potrzebny do ustawienia zmiennej środowiskowej w następnym kroku.
 
 Szczegółowe informacje na temat tworzenia projektu znajdziesz w sekcji [Utwórz projekt Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
@@ -37,7 +37,7 @@ npm install --save-dev @percy/cli @percy/webdriverio
 ### Krok 4: Zaktualizuj swój skrypt testowy
 
 Zaimportuj bibliotekę Percy, aby korzystać z metody i atrybutów wymaganych do wykonywania zrzutów ekranu.
-Poniższy przykład wykorzystuje funkcję percySnapshot() w trybie asynchronicznym:
+Poniższy przykład używa funkcji percySnapshot() w trybie asynchronicznym:
 
 ```sh
 import percySnapshot from '@percy/webdriverio';
@@ -50,7 +50,7 @@ describe('webdriver.io page', () => {
 });
 ```
 
-Korzystając z WebdriverIO w [trybie standalone](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), przekaż obiekt browser jako pierwszy argument funkcji `percySnapshot`:
+Podczas korzystania z WebdriverIO w [trybie standalone](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) przekaż obiekt przeglądarki jako pierwszy argument funkcji `percySnapshot`:
 
 ```sh
 import { remote } from 'webdriverio'
@@ -84,9 +84,9 @@ percySnapshot(name[, options])
 percySnapshot(browser, name[, options])
 ```
 
-- browser (wymagany) - Obiekt browser WebdriverIO
-- name (wymagany) - Nazwa snapshotu; musi być unikalna dla każdego snapshotu
-- options - Zobacz opcje konfiguracji dla poszczególnych snapshotów
+- browser (wymagany) – obiekt przeglądarki WebdriverIO
+- name (wymagany) – nazwa snapshotu; musi być unikalna dla każdego snapshotu
+- options – zobacz opcje konfiguracji dla poszczególnych snapshotów
 
 Aby dowiedzieć się więcej, zobacz [Percy snapshot](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
@@ -123,6 +123,6 @@ percy exec -- wdio wdio.conf.js
 | Zasób                                                                                                                                                               | Opis                              |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
 | [Oficjalna dokumentacja](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)    | Dokumentacja Percy dla WebdriverIO |
-| [Przykładowy build - Samouczek](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Samouczek Percy dla WebdriverIO   |
+| [Przykładowy build – samouczek](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Samouczek Percy dla WebdriverIO |
 | [Oficjalne wideo](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                             | Testy wizualne z Percy            |
 | [Blog](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Przedstawiamy Visual Reviews 2.0  |

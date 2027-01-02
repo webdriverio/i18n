@@ -1,13 +1,13 @@
 ---
 id: browser
-title: L'Oggetto Browser
+title: L'oggetto Browser
 ---
 
 __Estende:__ [EventEmitter](https://nodejs.org/api/events.html#class-eventemitter)
 
 L'oggetto browser è l'istanza di sessione che utilizzi per controllare il browser o il dispositivo mobile. Se utilizzi il test runner WDIO, puoi accedere all'istanza WebDriver tramite l'oggetto globale `browser` o `driver` oppure importarla utilizzando [`@wdio/globals`](/docs/api/globals). Se utilizzi WebdriverIO in modalità standalone, l'oggetto browser viene restituito dal metodo [`remote`](/docs/api/modules#remoteoptions-modifier).
 
-La sessione viene inizializzata dal test runner. Lo stesso vale per la chiusura della sessione. Anche questa viene eseguita dal processo del test runner.
+La sessione viene inizializzata dal test runner. Lo stesso vale per la chiusura della sessione, anch'essa gestita dal processo del test runner.
 
 ## Proprietà
 
@@ -17,8 +17,8 @@ Un oggetto browser ha le seguenti proprietà:
 | ---- | ---- | ------- |
 | `capabilities` | `Object` | Capabilities assegnate dal server remoto.<br /><b>Esempio:</b><pre>\{<br />  acceptInsecureCerts: false,<br />  browserName: 'chrome',<br />  browserVersion: '105.0.5195.125',<br />  chrome: \{<br />    chromedriverVersion: '105.0.5195.52',<br />    userDataDir: '/var/folders/3_/pzc_f56j15vbd9z3r0j050sh0000gn/T/.com.google.Chrome.76HD3S'<br />  \},<br />  'goog:chromeOptions': \{ debuggerAddress: 'localhost:64679' \},<br />  networkConnectionEnabled: false,<br />  pageLoadStrategy: 'normal',<br />  platformName: 'mac os x',<br />  proxy: \{},<br />  setWindowRect: true,<br />  strictFileInteractability: false,<br />  timeouts: \{ implicit: 0, pageLoad: 300000, script: 30000 \},<br />  unhandledPromptBehavior: 'dismiss and notify',<br />  'webauthn:extension:credBlob': true,<br />  'webauthn:extension:largeBlob': true,<br />  'webauthn:virtualAuthenticators': true<br />\}</pre> |
 | `requestedCapabilities` | `Object` | Capabilities richieste al server remoto.<br /><b>Esempio:</b><pre>\{ browserName: 'chrome' \}</pre>
-| `sessionId` | `String` | ID di sessione assegnato dal server remoto. |
-| `options` | `Object` | [Opzioni](/docs/configuration) di WebdriverIO a seconda di come è stato creato l'oggetto browser. Vedi altri [tipi di configurazione](/docs/setuptypes). |
+| `sessionId` | `String` | ID della sessione assegnato dal server remoto. |
+| `options` | `Object` | [Opzioni](/docs/configuration) di WebdriverIO a seconda di come è stato creato l'oggetto browser. Scopri di più sui [tipi di configurazione](/docs/setuptypes). |
 | `commandList` | `String[]` | Un elenco di comandi registrati nell'istanza del browser |
 | `isChrome` | `Boolean` | Indica se si tratta di un'istanza Chrome |
 | `isFirefox` | `Boolean` | Indica se si tratta di un'istanza Firefox |
@@ -26,32 +26,33 @@ Un oggetto browser ha le seguenti proprietà:
 | `isSauce` | `Boolean` | Indica se questa sessione è in esecuzione su Sauce Labs |
 | `isMacApp` | `Boolean` | Indica se questa sessione è in esecuzione per un'app nativa Mac |
 | `isWindowsApp` | `Boolean` | Indica se questa sessione è in esecuzione per un'app nativa Windows |
-| `isMobile` | `Boolean` | Indica una sessione mobile. Vedi di più in [Flag Mobile](#mobile-flags). |
-| `isIOS` | `Boolean` | Indica una sessione iOS. Vedi di più in [Flag Mobile](#mobile-flags). |
-| `isAndroid` | `Boolean` | Indica una sessione Android. Vedi di più in [Flag Mobile](#mobile-flags). |
-| `isNativeContext` | `Boolean`  | Indica se il dispositivo mobile si trova nel contesto `NATIVE_APP`. Vedi di più in [Flag Mobile](#mobile-flags). |
-| `mobileContext` | `string`  | Fornisce il contesto **attuale** in cui si trova il driver, ad esempio `NATIVE_APP`, `WEBVIEW_<packageName>` per Android o `WEBVIEW_<pid>` per iOS. Risparmia una chiamata WebDriver aggiuntiva a `driver.getContext()`. Vedi di più in [Flag Mobile](#mobile-flags). |
+| `isMobile` | `Boolean` | Indica una sessione mobile. Scopri di più in [Flag Mobile](#mobile-flags). |
+| `isAppium` | `Boolean` | Indica una sessione gestita da Appium, ovvero ogni sessione mobile e ogni sessione di un driver Appium che non è mobile, ad es. il driver Appium `safari`, `gecko` o `chromium`. Scopri di più in [Flag Appium](#appium-flag). |
+| `isIOS` | `Boolean` | Indica una sessione iOS. Scopri di più in [Flag Mobile](#mobile-flags). |
+| `isAndroid` | `Boolean` | Indica una sessione Android. Scopri di più in [Flag Mobile](#mobile-flags). |
+| `isNativeContext` | `Boolean`  | Indica se il dispositivo mobile si trova nel contesto `NATIVE_APP`. Scopri di più in [Flag Mobile](#mobile-flags). |
+| `mobileContext` | `string`  | Fornisce il contesto **corrente** in cui si trova il driver, ad esempio `NATIVE_APP`, `WEBVIEW_<packageName>` per Android o `WEBVIEW_<pid>` per iOS. Risparmia una chiamata WebDriver aggiuntiva a `driver.getContext()`. Scopri di più in [Flag Mobile](#mobile-flags). |
 
 
 ## Metodi
 
-In base al backend di automazione utilizzato per la tua sessione, WebdriverIO identifica quali [Comandi di Protocollo](/docs/api/protocols) verranno associati all'[oggetto browser](/docs/api/browser). Ad esempio, se esegui una sessione automatizzata in Chrome, avrai accesso a comandi specifici di Chromium come [`elementHover`](/docs/api/chromium#elementhover) ma non a nessuno dei [comandi Appium](/docs/api/appium).
+In base al backend di automazione utilizzato per la tua sessione, WebdriverIO identifica quali [Comandi di Protocollo](/docs/api/protocols) verranno collegati all'[oggetto browser](/docs/api/browser). Ad esempio, se esegui una sessione automatizzata in Chrome, avrai accesso ai comandi specifici di Chromium come [`elementHover`](/docs/api/chromium#elementhover) ma non a nessuno dei [comandi Appium](/docs/api/appium). Questi ultimi vengono collegati a ogni sessione gestita da Appium, vedi [Flag Appium](#appium-flag).
 
-Inoltre WebdriverIO fornisce un insieme di metodi pratici di cui si consiglia l'utilizzo per interagire con il [browser](/docs/api/browser) o con gli [elementi](/docs/api/element) della pagina.
+Inoltre, WebdriverIO fornisce un insieme di metodi pratici, il cui utilizzo è consigliato, per interagire con il [browser](/docs/api/browser) o con gli [elementi](/docs/api/element) della pagina.
 
-Oltre a ciò, sono disponibili i seguenti comandi:
+Oltre a questi, sono disponibili i seguenti comandi:
 
 | Nome | Parametri | Dettagli |
 | ---- | ---------- | ------- |
-| `addCommand` | - `commandName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`)<br />- `attachToElement` (Tipo: `boolean`) | Consente di definire comandi personalizzati che possono essere chiamati dall'oggetto browser a scopo di composizione. Leggi di più nella guida ai [Comandi Personalizzati](/docs/customcommands). |
-| `overwriteCommand` | - `commandName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`)<br />- `attachToElement` (Tipo: `boolean`) | Consente di sovrascrivere qualsiasi comando del browser con funzionalità personalizzate. Usare con attenzione poiché può confondere gli utenti del framework. Leggi di più nella guida ai [Comandi Personalizzati](/docs/customcommands#overwriting-native-commands). |
-| `addLocatorStrategy` | - `strategyName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`) | Consente di definire una strategia di selezione personalizzata, leggi di più nella guida ai [Selettori](/docs/selectors#custom-selector-strategies). |
+| `addCommand` | - `commandName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`)<br />- `attachToElement` (Tipo: `boolean`) | Permette di definire comandi personalizzati che possono essere chiamati dall'oggetto browser a scopo di composizione. Scopri di più nella guida [Comandi Personalizzati](/docs/customcommands). |
+| `overwriteCommand` | - `commandName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`)<br />- `attachToElement` (Tipo: `boolean`) | Permette di sovrascrivere qualsiasi comando del browser con funzionalità personalizzate. Usalo con attenzione, poiché può confondere gli utenti del framework. Scopri di più nella guida [Comandi Personalizzati](/docs/customcommands#overwriting-native-commands). |
+| `addLocatorStrategy` | - `strategyName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`) | Permette di definire una strategia di selezione personalizzata, scopri di più nella guida [Selettori](/docs/selectors#custom-selector-strategies). |
 
 ## Osservazioni
 
 ### Flag Mobile
 
-Se hai bisogno di modificare il tuo test in base al fatto che la sessione venga eseguita o meno su un dispositivo mobile, puoi accedere ai flag mobile per verificarlo.
+Se hai bisogno di modificare il tuo test in base al fatto che la sessione venga eseguita o meno su un dispositivo mobile, puoi controllare i flag mobile.
 
 Ad esempio, data questa configurazione:
 
@@ -74,13 +75,13 @@ Puoi accedere a questi flag nel tuo test in questo modo:
 
 ```js
 // Nota: `driver` è l'equivalente dell'oggetto `browser` ma semanticamente più corretto
-// puoi scegliere quale variabile globale vuoi utilizzare
+// puoi scegliere quale variabile globale utilizzare
 console.log(driver.isMobile) // restituisce: true
 console.log(driver.isIOS) // restituisce: true
 console.log(driver.isAndroid) // restituisce: false
 ```
 
-Questo può essere utile se, ad esempio, vuoi definire selettori nei tuoi [page object](../pageobjects) in base al tipo di dispositivo, in questo modo:
+Questo può essere utile se, ad esempio, vuoi definire i selettori nei tuoi [page object](../pageobjects) in base al tipo di dispositivo, in questo modo:
 
 ```js
 // mypageobject.page.js
@@ -115,8 +116,37 @@ describe('my test', () => {
 })
 ```
 
+### Flag Appium
+
+Il flag `isAppium` è `true` per ogni sessione gestita da Appium. Ciò include tutte le sessioni mobile, nonché le sessioni dei driver Appium che non automatizzano un dispositivo mobile e per le quali `isMobile` è `false`, ad es. il driver Appium `safari`, `gecko` o `chromium`:
+
+```js
+// wdio.conf.js
+export const config = {
+    // ...
+    capabilities: {
+        platformName: 'mac',
+        'appium:automationName': 'safari'
+    }
+    // ...
+}
+```
+
+```js
+console.log(driver.isMobile) // restituisce: false
+console.log(driver.isAppium) // restituisce: true
+```
+
+WebdriverIO collega i [comandi Appium](/docs/api/appium) a tutte queste sessioni. Non sa quale driver Appium supporti quale comando: se un driver non ne implementa uno, il comando fallisce con l'errore restituito dal driver.
+
+```js
+if (driver.isAppium) {
+    console.log(await driver.getAppiumCommands())
+}
+```
+
 ### Eventi
-L'oggetto browser è un EventEmitter e vengono emessi diversi eventi per i tuoi casi d'uso.
+L'oggetto browser è un EventEmitter e alcuni eventi vengono emessi per i tuoi casi d'uso.
 
 Ecco un elenco di eventi. Tieni presente che questo non è ancora l'elenco completo degli eventi disponibili.
 Sentiti libero di contribuire ad aggiornare il documento aggiungendo qui le descrizioni di altri eventi.
@@ -132,7 +162,7 @@ Questo evento viene emesso ogni volta che WebdriverIO invia un comando WebDriver
 
 #### `result`
 
-Questo evento viene emesso ogni volta che WebdriverIO riceve il risultato di un comando WebDriver Classic. Contiene le stesse informazioni dell'evento `command` con l'aggiunta della seguente informazione:
+Questo evento viene emesso ogni volta che WebdriverIO riceve il risultato di un comando WebDriver Classic. Contiene le stesse informazioni dell'evento `command` con l'aggiunta delle seguenti informazioni:
 
 - `result`: il risultato del comando
 
@@ -140,13 +170,13 @@ Questo evento viene emesso ogni volta che WebdriverIO riceve il risultato di un 
 
 Questo evento viene emesso ogni volta che WebdriverIO invia un comando WebDriver Bidi al driver del browser. Contiene informazioni su:
 
-- `method`: metodo del comando WebDriver Bidi
-- `params`: parametro del comando associato (vedi [API](/docs/api/webdriverBidi))
-- `id`: l'id del comando, lo stesso dell'evento `bidiResult` di questo comando
+- `method`: il metodo del comando WebDriver Bidi
+- `params`: il parametro del comando associato (vedi [API](/docs/api/webdriverBidi))
+- `id`: l'id del comando, lo stesso presente nell'evento `bidiResult` di questo comando
 
 #### `bidiResult`
 
-In caso di esecuzione riuscita del comando, il payload dell'evento sarà:
+In caso di esecuzione del comando riuscita, il payload dell'evento sarà:
 
 - `type`: `success`
 - `id`: l'id del comando
@@ -161,7 +191,7 @@ In caso di errore del comando, il payload dell'evento sarà:
 - `stacktrace`: uno stack trace
 
 #### `request.start`
-Questo evento viene attivato prima che una richiesta WebDriver venga inviata al driver. Contiene informazioni sulla richiesta e sul suo payload.
+Questo evento viene generato prima che una richiesta WebDriver venga inviata al driver. Contiene informazioni sulla richiesta e sul suo payload.
 
 ```ts
 browser.on('request.start', (ev: RequestInit) => {
@@ -170,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 ```
 
 #### `request.end`
-Questo evento viene attivato quando la richiesta al driver ha ricevuto una risposta. L'oggetto evento contiene il corpo della risposta come risultato oppure un errore se il comando WebDriver è fallito.
+Questo evento viene generato quando la richiesta al driver ha ricevuto una risposta. L'oggetto evento contiene il corpo della risposta come risultato oppure un errore se il comando WebDriver è fallito.
 
 ```ts
 browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
@@ -191,10 +221,10 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 Questo è un evento per misurare le operazioni a livello WebDriver. Ogni volta che WebdriverIO invia una richiesta al backend WebDriver, questo evento verrà emesso con alcune informazioni utili:
 
 - `durationMillisecond`: Durata della richiesta in millisecondi.
-- `error`: Oggetto Error se la richiesta è fallita.
-- `request`: Oggetto Request. Puoi trovare url, metodo, header, ecc.
-- `retryCount`: Se è `0`, la richiesta era il primo tentativo. Aumenterà quando WebDriverIO effettua nuovi tentativi in background.
-- `success`: Booleano che indica se la richiesta è riuscita o meno. Se è `false`, verrà fornita anche la proprietà `error`.
+- `error`: Oggetto errore se la richiesta è fallita.
+- `request`: Oggetto richiesta. Puoi trovare url, metodo, header, ecc.
+- `retryCount`: Se è `0`, la richiesta era il primo tentativo. Aumenterà quando WebDriverIO effettua nuovi tentativi dietro le quinte.
+- `success`: Booleano che indica se la richiesta è andata a buon fine o meno. Se è `false`, verrà fornita anche la proprietà `error`.
 
 Un esempio di evento:
 ```js
@@ -209,4 +239,4 @@ Object {
 
 ### Comandi Personalizzati
 
-Puoi impostare comandi personalizzati nello scope del browser per astrarre i flussi di lavoro di uso comune. Consulta la nostra guida sui [Comandi Personalizzati](/docs/customcommands#adding-custom-commands) per maggiori informazioni.
+Puoi impostare comandi personalizzati nello scope del browser per astrarre i flussi di lavoro utilizzati comunemente. Consulta la nostra guida sui [Comandi Personalizzati](/docs/customcommands#adding-custom-commands) per maggiori informazioni.

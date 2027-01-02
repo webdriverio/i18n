@@ -1,7 +1,7 @@
 ---
 id: browserstack
 title: BrowserStack tillgänglighetstestning
-description: "Lägg till automatiserade tillgänglighetsskanningar i WebdriverIO-tester som körs på BrowserStack Automate och granska de problem som hittats i BrowserStack-rapporter."
+description: "Lägg till automatiserade tillgänglighetsskanningar i WebdriverIO-tester som körs på BrowserStack Automate och granska de problem som hittas i BrowserStack-rapporter."
 ---
 
 # BrowserStack tillgänglighetstestning
@@ -14,14 +14,14 @@ För att använda automatiserade tester i BrowserStack Accessibility Testing må
 
 Följande är fördelarna med automatiserade tester:
 
-* Integreras sömlöst i din befintliga automatiserade testsvit.
+* Integreras sömlöst i din befintliga svit av automatiserade tester.
 * Inga kodändringar krävs i testfallen.
-* Kräver inget ytterligare underhåll för tillgänglighetstestning.
+* Kräver inget extra underhåll för tillgänglighetstestning.
 * Förstå historiska trender och få insikter om testfall.
 
 ## Kom igång med BrowserStack Accessibility Testing
 
-Följ dessa steg för att integrera dina WebdriverIO-testsviter med BrowserStacks tillgänglighetstestning:
+Följ dessa steg för att integrera dina WebdriverIO-testsviter med BrowserStacks Accessibility Testing:
 
 1. Installera npm-paketet `@wdio/browserstack-service`.
 

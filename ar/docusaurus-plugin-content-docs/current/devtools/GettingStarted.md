@@ -1,17 +1,17 @@
 ---
 id: getting-started
 title: البدء
-description: "ثبّت WebdriverIO DevTools وشغّل اختبارك الأول في الوضع المباشر أو وضع التتبع لإعادة تشغيل DOM ولقطات الشاشة والشبكة ومخرجات وحدة التحكم."
+description: "ثبّت WebdriverIO DevTools وشغّل اختبارك الأول في الوضع المباشر أو وضع التتبع لإعادة تشغيل DOM ولقطات الشاشة ومخرجات الشبكة ووحدة التحكم."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-يمنح WebdriverIO DevTools اختبارات المتصفح الشاملة (end-to-end) واجهة أدوات مطورين لتشغيل الأتمتة وتصحيح أخطائها وفحصها — إعادة تشغيل DOM، ولقطات شاشة لكل أمر، والتقاط الشبكة ووحدة التحكم، وتسجيلات الشاشة للجلسات. يعمل بوضعين. **الوضع المباشر** يفتح [لوحة تحكم](/docs/devtools/dashboard) تفاعلية في نافذة متصفح أثناء تنفيذ اختباراتك، بحيث يمكنك مشاهدتها وإعادة تشغيلها في الوقت الفعلي. **وضع التتبع** يتخطى الواجهة ويكتب [ملف تتبع](/docs/devtools/wdio/trace-mode) محمولاً يعمل دون اتصال (`trace.zip`) يمكنك فتحه لاحقاً في مشغّل `show-trace` — وهو مثالي لبيئات CI. تساعدك هذه الصفحة على البدء بالوضع المباشر بسرعة؛ أما وضع التتبع فهو على بُعد خيار واحد فقط.
+يمنح WebdriverIO DevTools اختبارات المتصفح الشاملة (end-to-end) واجهة أدوات مطوّرين لتشغيل الأتمتة وتصحيحها وفحصها، وتشمل إعادة تشغيل DOM، ولقطات شاشة لكل أمر، والتقاط الشبكة ووحدة التحكم، وتسجيلات فيديو للجلسات. ويعمل بوضعين. **الوضع المباشر** يفتح [لوحة تحكم](/docs/devtools/dashboard) تفاعلية في نافذة متصفح أثناء تنفيذ اختباراتك، فتتمكن من مشاهدتها وإعادة تشغيلها في الوقت الفعلي. أما **وضع التتبع** فيتخطى الواجهة ويكتب [ملف تتبع](/docs/devtools/wdio/trace-mode) (`trace.zip`) محمولاً يعمل دون اتصال، يمكنك فتحه لاحقاً في مشغّل `show-trace`، وهو مثالي لبيئات CI. تساعدك هذه الصفحة على البدء بالوضع المباشر بسرعة، أما وضع التتبع فلا يفصلك عنه سوى خيار واحد.
 
 ## التثبيت والتشغيل الأول
 
-اختر المحوّل الخاص بك، وثبّته، وأضف الإعداد الأدنى أدناه. شغّل اختباراتك كالمعتاد — ستُفتح لوحة تحكم DevTools تلقائياً في نافذة متصفح جديدة.
+اختر المحوّل (adapter) المناسب، وثبّته، وأضف الإعداد الأدنى الموضح أدناه. شغّل اختباراتك كالمعتاد، وستُفتح لوحة تحكم DevTools تلقائياً في نافذة متصفح جديدة.
 
 <Tabs
 defaultValue="wdio"
@@ -30,7 +30,7 @@ values={[
 npm install @wdio/devtools-service --save-dev
 ```
 
-أضفها إلى إعدادات مشغّل الاختبارات:
+أضفها إلى ملف إعدادات مشغّل الاختبارات:
 
 ```ts
 // wdio.conf.ts
@@ -39,18 +39,18 @@ export const config = {
 }
 ```
 
-شغّل اختبارات WebdriverIO كالمعتاد — تُفتح واجهة DevTools تلقائياً ويبدأ عرض الاختبارات مرئياً على الفور.
+شغّل اختبارات WebdriverIO كالمعتاد، وستُفتح واجهة DevTools تلقائياً وتبدأ الاختبارات بالظهور مرئياً فوراً.
 
 </TabItem>
 <TabItem value="selenium">
 
-يعمل مع Mocha أو Jest أو Cucumber أو سكربت `node` عادي — تكتشف الإضافة المشغّل تلقائياً. ثبّتها:
+يعمل مع Mocha أو Jest أو Cucumber أو سكربت `node` عادي، إذ تكتشف الإضافة المشغّل تلقائياً. ثبّتها:
 
 ```bash
 npm install @wdio/selenium-devtools
 ```
 
-أضف استيراداً واحداً واستدعاء `configure` واحداً في أعلى ملف الاختبار (المثال باستخدام Mocha):
+أضف عبارة استيراد واحدة واستدعاءً واحداً لـ `configure` في أعلى ملف الاختبار (المثال باستخدام Mocha):
 
 ```js
 // tests/example.test.js
@@ -81,7 +81,7 @@ describe('smoke test', function () {
 })
 ```
 
-شغّله — تُفتح واجهة DevTools في نافذة Chrome جديدة:
+شغّله، وستُفتح واجهة DevTools في نافذة Chrome جديدة:
 
 ```bash
 mocha --timeout 60000 tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 npm install @wdio/nightwatch-devtools
 ```
 
-اربطه بإعدادات Nightwatch عبر `globals` — دون الحاجة إلى أي تغييرات في ملفات الاختبار:
+اربطه بإعدادات Nightwatch عبر `globals`، دون الحاجة إلى أي تغييرات في ملفات الاختبار:
 
 ```js
 // nightwatch.conf.cjs
@@ -120,7 +120,7 @@ module.exports = {
 }
 ```
 
-شغّل اختباراتك كالمعتاد — تُفتح واجهة DevTools تلقائياً:
+شغّل اختباراتك كالمعتاد، وستُفتح واجهة DevTools تلقائياً:
 
 ```bash
 nightwatch
@@ -131,17 +131,17 @@ nightwatch
 </TabItem>
 <TabItem value="python">
 
-يتطلب Python 3.10+، و`selenium>=4.44`، وNode.js 22.23.4+ أو 24.22.1+ أو 26.12.1+ على `PATH` (الواجهة الخلفية للوحة التحكم تطبيق Node). ثبّت المحوّل، ثم الواجهة الخلفية مرة واحدة:
+يتطلب Python 3.10+‎، و`selenium>=4.44`، وNode.js بالإصدار 22.23.4+‎ أو 24.22.1+‎ أو 26.15.1+‎ في `PATH` (فالواجهة الخلفية للوحة التحكم تطبيق Node). ثبّت المحوّل، ثم ثبّت الواجهة الخلفية مرة واحدة:
 
 ```bash
 pip install selenium-devtools-py
 selenium-devtools install-backend
 ```
 
-مع pytest لا يلزم إضافة أي شيء إلى ملفات الاختبار. فعّل الالتقاط باستخدام علامة:
+مع pytest، لا حاجة لإضافة أي شيء إلى ملفات الاختبار. فعّل الالتقاط باستخدام خيار سطر الأوامر:
 
 ```bash
-pytest --devtools tests/          # لوحة التحكم المباشرة
+pytest --devtools tests/          # لوحة تحكم مباشرة
 pytest --devtools-trace tests/    # كتابة أرشيف تتبع بدلاً من ذلك
 ```
 
@@ -153,7 +153,7 @@ pytest --devtools-trace tests/    # كتابة أرشيف تتبع بدلاً م
 ## الخطوات التالية
 
 - **تصحيح اختبار فاشل**: أدلة خطوة بخطوة لـ [WebdriverIO](/docs/devtools/debug-webdriverio-tests) و[Selenium](/docs/devtools/debug-selenium-tests) و[Nightwatch](/docs/devtools/debug-nightwatch-tests)، على جهازك وفي CI.
-- **[وضع التتبع](/docs/devtools/wdio/trace-mode)** — اضبط `mode: 'trace'` لتخطي الواجهة وإنتاج ملف تتبع محمول يعمل دون اتصال لبيئات CI.
-- **[مرجع الإعدادات](/docs/devtools/reference)**: جميع الخيارات عبر المحوّلات.
+- **[وضع التتبع](/docs/devtools/wdio/trace-mode)**: اضبط `mode: 'trace'` لتخطي الواجهة وإنتاج ملف تتبع محمول يعمل دون اتصال لبيئات CI.
+- **[مرجع الإعدادات](/docs/devtools/reference)**: جميع الخيارات عبر المحوّلات المختلفة.
 - **[اختبار الأجهزة المحمولة](/docs/devtools/mobile)**: التقاط جلسات Appium.
-- **أطر العمل** — أدلة كاملة لكل محوّل: [WebdriverIO](/docs/devtools/wdio)، [Selenium](/docs/devtools/selenium)، [Nightwatch](/docs/devtools/nightwatch).
+- **أطر العمل**: أدلة كاملة لكل محوّل: [WebdriverIO](/docs/devtools/wdio)، [Selenium](/docs/devtools/selenium)، [Nightwatch](/docs/devtools/nightwatch).

@@ -7,7 +7,7 @@ description: "Instala WebdriverIO DevTools y ejecuta tu primera prueba en modo e
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-WebdriverIO DevTools proporciona a tus pruebas de navegador end-to-end una interfaz de herramientas para desarrolladores para ejecutar, depurar e inspeccionar la automatización: reproducción del DOM, capturas de pantalla por comando, captura de red y consola, y screencasts de la sesión. Funciona en dos modos. El **modo en vivo** abre un [panel](/docs/devtools/dashboard) interactivo en una ventana del navegador mientras se ejecutan tus pruebas, para que puedas observarlas y volver a ejecutarlas en tiempo real. El **modo de traza** omite la interfaz y genera un [artefacto de traza](/docs/devtools/wdio/trace-mode) portátil y sin conexión (`trace.zip`) que puedes abrir más tarde en el reproductor `show-trace`, ideal para CI. Esta página te pone en marcha rápidamente con el modo en vivo; el modo de traza está a solo una opción de distancia.
+WebdriverIO DevTools proporciona a tus pruebas de navegador de extremo a extremo una interfaz de herramientas para desarrolladores con la que ejecutar, depurar e inspeccionar la automatización: reproducción del DOM, capturas de pantalla por comando, captura de red y de consola, y grabaciones de pantalla de la sesión. Funciona en dos modos. El **modo en vivo** abre un [panel](/docs/devtools/dashboard) interactivo en una ventana del navegador mientras se ejecutan tus pruebas, para que puedas observarlas y volver a ejecutarlas en tiempo real. El **modo de traza** omite la interfaz y genera un [artefacto de traza](/docs/devtools/wdio/trace-mode) portátil y sin conexión (`trace.zip`) que puedes abrir más tarde en el reproductor `show-trace`, ideal para CI. Esta página te pone en marcha rápidamente con el modo en vivo; el modo de traza está a solo una opción de distancia.
 
 ## Instalación y primera ejecución
 
@@ -50,7 +50,7 @@ Funciona con Mocha, Jest, Cucumber o un script `node` simple: el plugin detecta 
 npm install @wdio/selenium-devtools
 ```
 
-Añade un único import y una llamada a `configure` al principio de tu archivo de prueba (se muestra Mocha):
+Añade un único import y una llamada a `configure` al principio de tu archivo de pruebas (se muestra Mocha):
 
 ```js
 // tests/example.test.js
@@ -131,7 +131,7 @@ Consulta la [página de Nightwatch](/docs/devtools/nightwatch) para la configura
 </TabItem>
 <TabItem value="python">
 
-Requiere Python 3.10+, `selenium>=4.44` y Node.js 22.23.4+, 24.22.1+ o 26.12.1+ en el `PATH` (el backend del panel es una aplicación Node). Instala el adaptador y, después, el backend una sola vez:
+Requiere Python 3.10+, `selenium>=4.44` y Node.js 22.23.4+, 24.22.1+ o 26.15.1+ en el `PATH` (el backend del panel es una aplicación Node). Instala el adaptador y, después, el backend una sola vez:
 
 ```bash
 pip install selenium-devtools-py

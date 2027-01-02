@@ -1,11 +1,11 @@
 ---
 id: session-commands
-title: Comandos do wdio session
+title: comandos do wdio session
 description: Todas as ações e flags do wdio session, de open até doctor e skill.
 slug: /session-commands
 ---
 
-<!-- Gerado a partir de packages/wdio-session/src/actions/specs.ts por `pnpm run docs:session-commands`. Não edite manualmente. -->
+<!-- Generated from packages/wdio-session/src/actions/specs.ts by `pnpm run docs:session-commands`. Do not edit by hand. -->
 
 Todas as ações do `wdio session`. As flags globais se aplicam a todas elas. O mesmo texto é exibido por `npx wdio session <action> --help`. O restante da seção [WebdriverIO Session](/docs/session) aborda [targets](/docs/session/targets), [snapshots](/docs/session/snapshots), [`exec`](/docs/session/exec), [export](/docs/session/export) e [depuração](/docs/session/debug).
 
@@ -18,20 +18,20 @@ npx wdio session <action> [arguments] [flags]
 | Flag | Descrição |
 | --- | --- |
 | `-s, --session` | Nome da sessão (env WDIO_SESSION, padrão "default") |
-| `--json` | Exibe um único objeto JSON (env WDIO_SESSION_JSON=1) |
+| `--json` | Imprime um único objeto JSON (env WDIO_SESSION_JSON=1) |
 | `--timeout` | Timeout da requisição em ms (limitado a 60000, exceto para wait) |
-| `-q, --quiet` | Não exibe nada em caso de sucesso, exceto os dados solicitados |
+| `-q, --quiet` | Não imprime nada em caso de sucesso, exceto os dados solicitados |
 | `--color` | Use --no-color para desativar as cores |
 
-Códigos de saída: 0 sucesso, 1 a ação ou o seu código falhou, 2 erro de uso, 3 dependência ou credenciais ausentes, 4 nenhuma sessão com esse nome.
+Códigos de saída: 0 sucesso, 1 a ação ou seu código falhou, 2 erro de uso, 3 dependência ou credenciais ausentes, 4 nenhuma sessão com esse nome.
 
 ## `open`
 
 Inicia uma sessão: browser, android, ios, macos, windows, electron, tauri, dioxus ou um arquivo de configuração do wdio.
 
-Inicia um daemon em segundo plano que mantém a sessão ativa até `close`, ou até que ela fique ociosa por --idle-timeout (padrão 30m). Os navegadores rodam em modo headless, a menos que você passe --headed. Exibe o nome da sessão, o target, o diretório de artefatos onde ficam snapshots, screenshots e exports e, para um navegador aberto em uma URL, o snapshot interativo dessa página.
+Inicia um daemon em segundo plano que mantém a sessão ativa até `close`, ou até ficar ociosa por --idle-timeout (padrão 30m). Os navegadores rodam em modo headless, a menos que você passe --headed. Imprime o nome da sessão, o target, o diretório de artefatos onde ficam snapshots, screenshots e exports e, para um navegador aberto em uma URL, o snapshot interativo dessa página.
 
-Uma sessão por nome. Abrir um nome que já está em execução falha; use-o, feche-o ou passe --replace. Passe `-s <name>` somente quando precisar de duas sessões ao mesmo tempo.
+Uma sessão por nome. Abrir um nome que já está em execução falha; use-o, feche-o ou passe --replace. Passe `-s <name>` apenas quando precisar de duas sessões ao mesmo tempo.
 
 ```sh
 npx wdio session open <target> [url]
@@ -49,24 +49,25 @@ npx wdio session open <target> [url]
 | Flag | Descrição |
 | --- | --- |
 | `--replace` | Fecha antes uma sessão em execução com o mesmo nome |
-| `--launch-timeout <n>` | Milissegundos de espera até a sessão ficar pronta |
+| `--launch-timeout <n>` | Milissegundos a aguardar até a sessão ficar pronta |
 | `--idle-timeout <value>` | Encerra após esse tempo sem requisições (ex.: 30m, 0 desativa) |
 | `--capabilities <value>` | Capabilities extras como JSON ou caminho para um arquivo JSON |
-| `--hostname <value>` | Host remoto do WebDriver |
-| `--port <n>` | Porta remota do WebDriver |
-| `--path <value>` | Caminho remoto do WebDriver |
-| `--protocol <value>` | Protocolo remoto do WebDriver |
+| `--hostname <value>` | Host do WebDriver remoto |
+| `--port <n>` | Porta do WebDriver remoto |
+| `--path <value>` | Caminho do WebDriver remoto |
+| `--protocol <value>` | Protocolo do WebDriver remoto |
 | `--log-level <value>` | Nível de log do WebdriverIO gravado em daemon.log |
 | `--bidi` | Solicita WebDriver BiDi (use --no-bidi para desativar) |
 | `--headed` | Mostra a janela do navegador |
 | `--headless` | Executa sem janela (o padrão para navegadores; sobrepõe --headed) |
-| `--snapshot` | Exibe o snapshot interativo da página aberta (use --no-snapshot para pular) |
+| `--snapshot` | Imprime o snapshot interativo da página aberta (use --no-snapshot para pular) |
+| `--selector-provider <value>` | Módulo que exporta um provedor de seletores para snapshot (repetível) |
 | `--viewport <value>` | Viewport inicial, ex.: 1280x720 |
 | `--browser-version <value>` | Versão do navegador |
 | `--binary <value>` | Binário do navegador |
 | `--arg <value>` | Argumento extra do navegador. Um valor que começa com `-` precisa de `=`, ex.: `--arg=--disable-gpu` (repetível) |
 | `--profile <value>` | Diretório de perfil persistente |
-| `--attach <value>` | Conecta-se a um Chrome/Edge em execução (porta de depuração ou URL) |
+| `--attach <value>` | Conecta a um Chrome/Edge em execução (porta de depuração ou URL) |
 | `--app <value>` | Arquivo do app ou URL do app na nuvem |
 | `--package <value>` | Pacote do app Android |
 | `--activity <value>` | Activity do app Android |
@@ -79,7 +80,7 @@ npx wdio session open <target> [url]
 | `--full-reset` | appium:fullReset |
 | `--orientation <portrait\|landscape>` | Orientação inicial |
 | `--appium-url <value>` | Usa um servidor Appium em execução |
-| `--app-arg <value>` | Argumento passado a um app desktop. Um valor que começa com `-` precisa de `=`, ex.: `--app-arg=--no-sandbox` (repetível) |
+| `--app-arg <value>` | Argumento passado para um app desktop. Um valor que começa com `-` precisa de `=`, ex.: `--app-arg=--no-sandbox` (repetível) |
 | `--chromedriver <value>` | Electron: binário do Chromedriver |
 | `--electron-version <value>` | Electron: sobrepõe a detecção de versão |
 | `--provider <browserstack\|saucelabs\|testingbot\|testmu>` | Provedor de nuvem |
@@ -98,7 +99,7 @@ npx wdio session open <target> [url]
 # Abrir o Chrome headless em um app local
 npx wdio session open chrome http://localhost:3000
 
-# Abrir o Firefox com uma janela visível
+# Abrir o Firefox com janela visível
 npx wdio session open firefox http://localhost:3000 --headed
 
 # Abrir um app Android via Appium
@@ -121,7 +122,7 @@ Veja também: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
 ## `close`
 
-Encerra a sessão e para o seu daemon.
+Encerra a sessão e para seu daemon.
 
 Em uma sessão aberta por `wdio run --debug=agent`, isso faz o teste pausado falhar; use `resume` para deixá-lo continuar.
 
@@ -152,7 +153,7 @@ Veja também: [`open`](#open), [`list`](#list).
 
 Lista as sessões em execução.
 
-Exibe uma linha por sessão: nome, target, URL e idade. Remove o estado deixado por sessões que morreram.
+Imprime uma linha por sessão: nome, target, URL e idade. Remove o estado deixado por sessões que morreram.
 
 ```sh
 npx wdio session list
@@ -171,7 +172,7 @@ Veja também: [`info`](#info), [`status`](#status).
 
 Mostra os detalhes da sessão.
 
-Exibe o target, o navegador e a versão, o suporte a BiDi, o diretório de artefatos e a URL atual, o título, o tamanho da janela e o frame (web) ou o contexto e a activity (mobile).
+Imprime o target, o navegador e a versão, o suporte a BiDi, o diretório de artefatos e a URL atual, título, tamanho da janela e frame (web) ou contexto e activity (mobile).
 
 ```sh
 npx wdio session info
@@ -190,7 +191,7 @@ Veja também: [`list`](#list), [`get`](#get).
 
 Fecha e reabre com o mesmo target e as mesmas flags.
 
-Mantém o histórico gravado, então `export` ainda abrange os passos de antes do reinício.
+Mantém o histórico gravado, então `export` ainda cobre os passos de antes do restart.
 
 ```sh
 npx wdio session restart
@@ -207,7 +208,7 @@ Veja também: [`open`](#open), [`close`](#close).
 
 ## `status`
 
-Sai com 0 se a sessão estiver em execução, 4 caso contrário.
+Sai com 0 se a sessão estiver em execução, 4 se não estiver.
 
 ```sh
 npx wdio session status
@@ -216,7 +217,7 @@ npx wdio session status
 **Exemplos**
 
 ```sh
-# Abrir uma sessão somente quando nenhuma estiver em execução
+# Abrir uma sessão apenas quando nenhuma estiver em execução
 npx wdio session status || npx wdio session open chrome http://localhost:3000
 ```
 
@@ -226,9 +227,11 @@ Veja também: [`list`](#list), [`open`](#open).
 
 Executa código WebdriverIO a partir do stdin, de -e ou de um arquivo.
 
-Executa como uma função async com `browser`, `$`, `$$`, `expect` e `ref('e3')` no escopo. Variáveis de nível superior persistem entre as chamadas. `wdio session` sem uma ação executa `exec` quando o código é enviado via pipe no stdin.
+Executa como uma função async com `browser`, `$`, `$$`, `expect` e `ref('e3')` no escopo. Variáveis de nível superior persistem entre chamadas. `wdio session` sem ação executa `exec` quando há código enviado via stdin.
 
 Sempre use `await` nos comandos. `$` retorna exatamente um elemento e lança StrictSelectorError quando mais de um corresponde. Prefira uma única ação (click, fill, …) quando ela resolver; use `exec` para loops, condições e asserções.
+
+Com args, `args` é um array de valores JSON; o código gravado tem os valores embutidos.
 
 ```sh
 npx wdio session exec [file]
@@ -246,6 +249,7 @@ npx wdio session exec [file]
 | --- | --- |
 | `-e, --eval <value>` | Código a executar |
 | `--history` | Grava o código no histórico (use --no-history para pular) |
+| `--args <value>` | Array JSON que o código lê como args, ex.: --args '["a@b.c", 3]' |
 
 **Exemplos**
 
@@ -253,14 +257,17 @@ npx wdio session exec [file]
 # Executar uma linha
 npx wdio session exec -e "await browser.getTitle()"
 
-# Fazer uma asserção na página (aspas simples mantêm o shell longe do $)
+# Fazer uma asserção na página (aspas simples impedem o shell de interpretar $)
 npx wdio session exec -e 'await expect($("h1")).toHaveText("Cart")'
 
-# Enviar vários passos via pipe no stdin
+# Enviar vários passos via stdin
 npx wdio session <<'JS'
 await $('aria/Sign in').click()
 await expect(browser).toHaveUrl(expect.stringContaining('/dashboard'))
 JS
+
+# Passar valores em args
+npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(args[0])'
 
 # Executar um arquivo de script
 npx wdio session exec ./scripts/login.ts
@@ -272,7 +279,7 @@ Veja também: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
 Lista os helpers do projeto em .wdio/helpers.
 
-Cada arquivo em .wdio/helpers exporta por padrão uma função que recebe o browser e registra comandos customizados com addCommand. Os helpers são carregados quando a sessão abre e se tornam comandos customizados no teste exportado.
+Cada arquivo em .wdio/helpers exporta por padrão uma função que recebe o browser e registra comandos personalizados com addCommand. Os helpers são carregados quando a sessão abre e se tornam comandos personalizados no teste exportado.
 
 ```sh
 npx wdio session helpers
@@ -287,10 +294,10 @@ npx wdio session helpers
 **Exemplos**
 
 ```sh
-# Listar os helpers e os comandos que eles adicionam
+# Listar helpers e os comandos que eles adicionam
 npx wdio session helpers
 
-# Carregar as edições de um helper
+# Aplicar edições feitas em um helper
 npx wdio session helpers --reload
 ```
 
@@ -300,11 +307,13 @@ Veja também: [`exec`](#exec), [`export`](#export).
 
 Snapshot de acessibilidade com refs. Aplica-se a web, mobile nativo, desktop nativo.
 
-Exibe a árvore de acessibilidade, um nó por linha, ex.: `button "Add to cart" [ref=e3]`. Passe uma ref para click, fill, get e as outras ações. As refs continuam válidas enquanto o elemento existir; uma ação em um elemento removido falha com REF_STALE.
+Imprime a árvore de acessibilidade, um nó por linha, ex.: `button "Add to cart" [ref=e3]`. Passe uma ref para click, fill, get e as outras ações. As refs permanecem válidas enquanto o elemento existir; uma ação em um elemento removido falha com REF_STALE.
 
-Todo snapshot é gravado no diretório de artefatos. Uma saída maior que --max-chars é exibida em partes: a primeira parte e, em seguida, `--offset <line>` para a próxima. `find` pesquisa tudo.
+Todo snapshot é gravado no diretório de artefatos. Saídas maiores que --max-chars são impressas em partes: a primeira parte e depois `--offset <line>` para a próxima. `find` pesquisa tudo.
 
-O layout do texto e o formato do --json são experimentais e podem mudar em uma versão minor. A sintaxe das refs e as ações que recebem uma ref permanecem estáveis.
+O layout do texto e o formato de --json são experimentais e podem mudar em uma versão minor. A sintaxe das refs e as ações que recebem uma ref permanecem estáveis.
+
+`--diff` imprime um diff unificado em relação ao snapshot anterior, a baseline que `diff` usa, em vez da árvore inteira. Ele precisa dos mesmos --scope, -i, --all e --urls desse snapshot; caso contrário, a árvore inteira é impressa. --offset acima de 1 e um --viewport na web são erros de uso. Um diff maior que --max-chars é cortado em uma linha e indica o arquivo do snapshot. Sem um snapshot anterior, a árvore inteira é impressa. O arquivo ainda recebe o snapshot completo.
 
 ```sh
 npx wdio session snapshot
@@ -320,17 +329,18 @@ npx wdio session snapshot
 | `--all` | Inclui elementos ocultos |
 | `--boxes` | Acrescenta as bounding boxes |
 | `--viewport` | Apenas o que está no viewport (web: não atualiza a baseline do diff) |
-| `--selectors` | Termina cada linha de ref com o seu melhor seletor |
+| `--selectors` | Termina cada linha de ref com seu melhor seletor |
+| `--diff` | Imprime apenas o que mudou desde o snapshot anterior, como um diff unificado |
 | `--compact` | Remove nós sem nome que não têm conteúdo |
 | `-u, --urls` | Inclui os hrefs dos links |
 | `--file-only` | Apenas grava o arquivo |
-| `--max-chars <n>` | Exibe até essa quantidade de caracteres por vez (padrão 8000) |
-| `--offset <n>` | Exibe a partir desta linha, para a próxima parte de um snapshot longo |
+| `--max-chars <n>` | Imprime até esta quantidade de caracteres por vez (padrão 8000) |
+| `--offset <n>` | Imprime a partir desta linha, para a próxima parte de um snapshot longo |
 
 **Exemplos**
 
 ```sh
-# Apenas elementos interativos, a primeira olhada habitual
+# Apenas elementos interativos, a primeira olhada usual
 npx wdio session snapshot -i
 
 # Página inteira com os destinos dos links
@@ -342,11 +352,14 @@ npx wdio session snapshot --scope "#checkout" --depth 4
 # O que está na tela agora
 npx wdio session snapshot --viewport -i
 
-# Cada ref com um seletor para colocar em um teste
+# Cada ref com um seletor para usar em um teste
 npx wdio session snapshot --selectors -i
 
-# Agir e depois olhar de novo
+# Agir e olhar novamente
 npx wdio session click e3 && npx wdio session snapshot -i
+
+# Agir e ver apenas o que mudou
+npx wdio session click e3 && npx wdio session snapshot -i --diff
 ```
 
 Veja também: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
@@ -355,7 +368,7 @@ Veja também: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
 Lê o texto da página como Markdown. Aplica-se a web.
 
-Títulos, parágrafos, itens de lista, linhas de tabela e links com sua URL, a partir do conteúdo principal quando a página o marca (main, article), senão da página inteira; navegação, rodapés e texto oculto ficam de fora. Cortado em --max-chars (padrão 6000); o corte informa qual --offset lê a próxima parte. Com --scope, a seção é rolada até ficar visível. Use para responder "o que a página diz"; use snapshot ou find para obter refs sobre as quais agir.
+Títulos, parágrafos, itens de lista, linhas de tabela e links com sua URL, do conteúdo principal quando a página o marca (main, article), senão da página inteira; navegação, rodapés e texto oculto ficam de fora. Cortado em --max-chars (padrão 6000); o corte indica qual --offset lê a próxima parte. Com --scope, a seção é rolada até ficar visível. Use-o para responder "o que a página diz"; use snapshot ou find para obter refs sobre as quais agir.
 
 ```sh
 npx wdio session read
@@ -366,7 +379,7 @@ npx wdio session read
 | Flag | Descrição |
 | --- | --- |
 | `--scope <value>` | Lê apenas abaixo desta ref ou seletor |
-| `--max-chars <n>` | Exibe até essa quantidade de caracteres (padrão 6000) |
+| `--max-chars <n>` | Imprime até esta quantidade de caracteres (padrão 6000) |
 | `--offset <n>` | Começa neste caractere do texto, para a próxima parte de uma página longa |
 
 **Exemplos**
@@ -385,7 +398,7 @@ Veja também: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
 Pesquisa texto em um snapshot novo. Aplica-se a web, mobile nativo, desktop nativo.
 
-Tira um novo snapshot e exibe cada correspondência com o nó ao redor (ex.: o item de lista inteiro, para que um valor ao lado da correspondência seja incluído), com números de linha e refs, e rola a primeira correspondência até ficar visível. A correspondência ignora maiúsculas/minúsculas, depois espaços ("SO2" encontra "SO 2"), e então procura todas as palavras e palavras parecidas com elas. Texto que está apenas em partes ocultas da página (menus fechados, abas, "Mostrar mais") é listado como tal. Mais barato do que ler um snapshot inteiro de uma página grande. -A/-B/-C exibem contexto de linhas simples, como o grep.
+Tira um novo snapshot e imprime cada correspondência com o nó ao redor (ex.: o item de lista inteiro, para que um valor ao lado da correspondência seja incluído), com números de linha e refs, e rola a primeira correspondência até ficar visível. A correspondência ignora maiúsculas/minúsculas, depois espaços ("SO2" encontra "SO 2"), depois procura todas as palavras e palavras parecidas. Texto que está apenas em partes ocultas da página (menus fechados, abas, "Mostrar mais") é listado como tal. Mais barato do que ler o snapshot inteiro de uma página grande. -A/-B/-C imprimem contexto de linhas simples, como o grep.
 
 ```sh
 npx wdio session find <text>
@@ -401,12 +414,12 @@ npx wdio session find <text>
 
 | Flag | Descrição |
 | --- | --- |
-| `--regex` | Trata o texto como expressão regular |
+| `--regex` | Trata o texto como uma expressão regular |
 | `--scope <value>` | Pesquisa apenas abaixo desta ref ou seletor |
 | `-C, --context <n>` | Linhas de contexto antes e depois, em vez do nó ao redor |
 | `-A, --after-context <n>` | Linhas de contexto depois de cada correspondência |
 | `-B, --before-context <n>` | Linhas de contexto antes de cada correspondência |
-| `--offset <n>` | Pula essa quantidade de correspondências, para as próximas quando a saída for cortada |
+| `--offset <n>` | Pula esta quantidade de correspondências, para as próximas quando a saída é cortada |
 
 **Exemplos**
 
@@ -424,7 +437,7 @@ Veja também: [`snapshot`](#snapshot), [`wait`](#wait).
 
 Compara um snapshot novo com o anterior. Aplica-se a web, mobile nativo, desktop nativo.
 
-Exibe um diff unificado do que mudou desde o último snapshot, ou "No changes". A primeira chamada armazena uma baseline. Use após uma ação para ver o que a ação fez sem ler a página inteira de novo. Na web, a baseline é o último snapshot tirado sem `--viewport`.
+Imprime um diff unificado do que mudou desde o último snapshot, ou "No changes". A primeira chamada armazena uma baseline. Use-o após uma ação para ver o que a ação fez sem ler a página inteira novamente. Na web, a baseline é o último snapshot tirado sem `--viewport`.
 
 ```sh
 npx wdio session diff
@@ -454,7 +467,7 @@ Veja também: [`snapshot`](#snapshot), [`find`](#find).
 
 Salva um PNG do viewport, de um elemento ou da página inteira. Aplica-se a web, mobile nativo, desktop nativo.
 
-Exibe o caminho do arquivo e o tamanho da imagem. Tire um screenshot quando a questão for sobre layout ou aparência; leia texto e estado com `snapshot` e `get`.
+Imprime o caminho do arquivo e o tamanho da imagem. Tire um screenshot quando a questão for sobre layout ou aparência; leia texto e estado com `snapshot` e `get`.
 
 ```sh
 npx wdio session screenshot [target]
@@ -492,7 +505,7 @@ Veja também: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
 Salva a página atual como PDF. Aplica-se a web.
 
-Chama `browser.savePDF`. Uma sessão BiDi imprime com `browsingContext.print`, headed ou headless, no Chrome, Edge e Firefox. Uma sessão Classic usa `printPage`, que versões mais antigas do Chrome só suportam em modo headless.
+Chama `browser.savePDF`. Uma sessão BiDi imprime com `browsingContext.print`, com ou sem janela, no Chrome, Edge e Firefox. Uma sessão Classic usa `printPage`, que versões mais antigas do Chrome só suportam em modo headless.
 
 ```sh
 npx wdio session pdf [file]
@@ -523,7 +536,7 @@ Veja também: [`screenshot`](#screenshot).
 
 Salva o HTML da página ou o XML do app. Aplica-se a web, mobile nativo, desktop nativo.
 
-Grava o arquivo e exibe seu caminho e tamanho. Use quando um snapshot esconde o que você precisa, como atributos para um seletor.
+Grava o arquivo e imprime seu caminho e tamanho. Use-o quando um snapshot esconde o que você precisa, como atributos para um seletor.
 
 ```sh
 npx wdio session source
@@ -546,9 +559,9 @@ Veja também: [`snapshot`](#snapshot), [`get`](#get).
 
 ## `get`
 
-Lê texto, html, valor, um atributo, o título, a URL, uma contagem ou uma box. Aplica-se a web.
+Lê texto, html, value, um atributo, o título, a URL, uma contagem ou uma box. Aplica-se a web.
 
-Exibe o valor e, em seguida, o código WebdriverIO executado (`→ …`). Passe -q para exibir apenas o valor, ex.: para capturá-lo em uma variável do shell. Leia um valor antes de escrever uma asserção para ele.
+Imprime o valor e depois o código WebdriverIO que executou (`→ …`). Passe -q para imprimir apenas o valor, ex.: para capturá-lo em uma variável do shell. Leia um valor antes de escrever uma asserção para ele.
 
 ```sh
 npx wdio session get <sub> [target] [name]
@@ -587,7 +600,7 @@ Veja também: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
 Verifica se um elemento está visível, habilitado ou marcado. Aplica-se a web.
 
-Exibe true ou false e, em seguida, o código WebdriverIO executado; passe -q para exibir apenas o valor. O código de saída é 0 em ambos os casos.
+Imprime true ou false e depois o código WebdriverIO que executou; passe -q para imprimir apenas o valor. O código de saída é 0 em ambos os casos.
 
 ```sh
 npx wdio session is <sub> <target>
@@ -603,7 +616,7 @@ npx wdio session is <sub> <target>
 **Exemplos**
 
 ```sh
-# Exibir true ou false
+# Imprimir true ou false
 npx wdio session is visible e1
 
 # Verificar um botão pelo seu rótulo
@@ -614,9 +627,9 @@ Veja também: [`get`](#get), [`wait`](#wait).
 
 ## `logs`
 
-Exibe os logs de console, erros de página, rede e dispositivo desde a última chamada. Aplica-se a web, mobile nativo.
+Imprime logs de console, erros de página, rede e dispositivo desde a última chamada. Aplica-se a web, mobile nativo.
 
-Cada chamada avança um cursor de leitura, então a próxima chamada mostra apenas entradas novas. Execute após uma ação para ver os erros que essa ação causou.
+Cada chamada avança um cursor de leitura, então a próxima chamada mostra apenas entradas novas. Execute-o após uma ação para ver os erros que essa ação causou.
 
 ```sh
 npx wdio session logs
@@ -628,9 +641,9 @@ npx wdio session logs
 | --- | --- |
 | `--errors` | Apenas erros |
 | `--network` | Apenas entradas de rede |
-| `--since <value>` | Apenas entradas mais recentes que essa duração (ex.: 30s) |
+| `--since <value>` | Apenas entradas mais recentes que esta duração (ex.: 30s) |
 | `--peek` | Não avança o cursor de leitura |
-| `--source <browser\|driver\|logcat\|syslog\|main>` | Fonte do log |
+| `--source <browser\|driver\|logcat\|syslog\|main>` | Origem do log |
 
 **Exemplos**
 
@@ -648,7 +661,7 @@ Veja também: [`requests`](#requests).
 
 Abre uma URL. Aplica-se a web.
 
-Aceita `example.com`, URLs completas e caminhos relativos ao baseUrl. Sai antes de qualquer frame. Exibe a nova URL e o título.
+Aceita `example.com`, URLs completas e caminhos relativos a baseUrl. Sai de qualquer frame antes. Imprime a nova URL e o título.
 
 ```sh
 npx wdio session navigate <url>
@@ -658,12 +671,12 @@ npx wdio session navigate <url>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `url` | sim | URL (URLs relativas usam o baseUrl) |
+| `url` | sim | URL (URLs relativas usam baseUrl) |
 
 **Exemplos**
 
 ```sh
-# Ir para uma página e olhá-la
+# Ir para uma página e olhar para ela
 npx wdio session navigate /cart && npx wdio session snapshot -i
 
 # Abrir outro site
@@ -717,7 +730,7 @@ npx wdio session reload
 **Exemplos**
 
 ```sh
-# Recarregar e esperar até a rede ficar ociosa
+# Recarregar e aguardar até a rede ficar ociosa
 npx wdio session reload && npx wdio session wait --load networkidle
 ```
 
@@ -725,9 +738,9 @@ Veja também: [`navigate`](#navigate), [`wait`](#wait).
 
 ## `wait`
 
-Espera por um elemento, texto, uma URL, um estado de carregamento, uma condição ou alguns milissegundos. Aplica-se a web.
+Aguarda um elemento, texto, uma URL, um estado de carregamento, uma condição ou alguns milissegundos. Aplica-se a web.
 
-Passe exatamente um dos seguintes: uma ref ou seletor, --text, --url, --load, --fn ou milissegundos. Falha com código de saída 1 após --limit.
+Passe exatamente um destes: uma ref ou seletor, --text, --url, --load, --fn ou milissegundos. Falha com código de saída 1 após --limit.
 
 Prefira uma condição a uma pausa, tanto aqui quanto em vez de `sleep` em uma cadeia. Uma pausa maior que 30 segundos é recusada.
 
@@ -745,29 +758,29 @@ npx wdio session wait [target]
 
 | Flag | Descrição |
 | --- | --- |
-| `--text <value>` | Espera até a página conter este texto |
-| `--url <value>` | Espera até a URL corresponder (substring, ou globs * e **) |
+| `--text <value>` | Aguarda até a página conter este texto |
+| `--url <value>` | Aguarda até a URL corresponder (substring, ou globs * e **) |
 | `--load <value>` | domcontentloaded, load ou networkidle |
-| `--fn <value>` | Espera até esta expressão JavaScript ser verdadeira |
+| `--fn <value>` | Aguarda até esta expressão JavaScript ser verdadeira |
 | `--state <value>` | Com um target: visible (padrão), hidden, enabled ou disabled |
-| `--limit <n>` | Milissegundos de espera (padrão 10000) |
+| `--limit <n>` | Milissegundos a aguardar (padrão 10000) |
 
 **Exemplos**
 
 ```sh
-# Esperar até uma ref ficar visível
+# Aguardar até uma ref ficar visível
 npx wdio session wait e1
 
-# Esperar até um spinner sumir
+# Aguardar até um spinner sumir
 npx wdio session wait "aria/Loading" --state hidden
 
-# Agir, esperar o resultado, olhar de novo
+# Agir, aguardar o resultado, olhar novamente
 npx wdio session click e3 && npx wdio session wait --text "Cart (1)" && npx wdio session snapshot -i
 
-# Esperar por uma URL
+# Aguardar uma URL
 npx wdio session wait --url "**/dashboard"
 
-# Esperar até não haver nenhuma requisição em andamento
+# Aguardar até não haver nenhuma requisição em andamento
 npx wdio session wait --load networkidle
 
 # Pausar 500ms
@@ -780,7 +793,7 @@ Veja também: [`find`](#find), [`is`](#is), [`get`](#get).
 
 Clica em um elemento. Aplica-se a web, mobile nativo, desktop nativo.
 
-Exibe o que foi clicado e, quando o clique navegou, a nova URL. Tire um novo snapshot antes de usar refs na próxima página. Um elemento oculto ou coberto falha imediatamente, informando o que está no caminho. `x,y` clica em um ponto do viewport (pixels a partir do canto superior esquerdo, como em um screenshot) para o que não tem ref, como um canvas ou mapa.
+Imprime o que foi clicado e, quando o clique navegou, a nova URL. Tire um novo snapshot antes de usar refs na próxima página. Um elemento oculto ou coberto falha imediatamente, indicando o que está no caminho. `x,y` clica em um ponto do viewport (pixels a partir do canto superior esquerdo, como em um screenshot) para o que não tem ref, como um canvas ou mapa.
 
 ```sh
 npx wdio session click <target>
@@ -790,7 +803,7 @@ npx wdio session click <target>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12), seletor do WebdriverIO ou coordenadas x,y do viewport |
+| `target` | sim | Ref (e12), seletor WebdriverIO ou coordenadas x,y do viewport |
 
 **Flags**
 
@@ -798,7 +811,7 @@ npx wdio session click <target>
 | --- | --- |
 | `--double` | Clique duplo |
 | `--right` | Clique com o botão direito |
-| `--new-tab` | Abre o link em uma nova aba e alterna para ela |
+| `--new-tab` | Abre o link em uma nova aba e muda para ela |
 
 **Exemplos**
 
@@ -809,7 +822,7 @@ npx wdio session click e3
 # Clicar pelo nome acessível
 npx wdio session click "aria/Add to cart"
 
-# Clicar, esperar, olhar de novo
+# Clicar, aguardar, olhar novamente
 npx wdio session click e3 && npx wdio session wait --load networkidle && npx wdio session snapshot -i
 
 # Abrir um link em uma nova aba
@@ -833,7 +846,7 @@ npx wdio session tap <target>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 
 **Exemplos**
 
@@ -858,7 +871,7 @@ npx wdio session fill <target> <text..>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 | `text` | sim | Texto (as palavras após o target são unidas com espaços) |
 
 **Exemplos**
@@ -921,7 +934,7 @@ npx wdio session press <keys>
 
 | Flag | Descrição |
 | --- | --- |
-| `--times <n>` | Pressiona essa quantidade de vezes (até 100), ex.: para mover um slider |
+| `--times <n>` | Pressiona esta quantidade de vezes (até 100), ex.: para mover um slider |
 
 **Exemplos**
 
@@ -953,7 +966,7 @@ npx wdio session select <target> <value>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 | `value` | sim | Texto, valor ou índice da opção |
 
 **Flags**
@@ -978,7 +991,7 @@ Veja também: [`fill`](#fill), [`check`](#check).
 
 Define um input de arquivo. Aplica-se a web.
 
-O caminho é relativo ao seu diretório de trabalho. Aponte para o próprio `<input type="file">`, não para o botão que abre o seletor.
+O caminho é relativo ao seu diretório de trabalho. Mire no próprio `<input type="file">`, não no botão que abre o seletor.
 
 ```sh
 npx wdio session upload <target> <file>
@@ -988,7 +1001,7 @@ npx wdio session upload <target> <file>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 | `file` | sim | Arquivo a enviar |
 
 **Exemplos**
@@ -1012,12 +1025,12 @@ npx wdio session hover <target>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 
 **Exemplos**
 
 ```sh
-# Abrir um menu de hover e olhá-lo
+# Abrir um menu de hover e olhar para ele
 npx wdio session hover e4 && npx wdio session snapshot -i
 ```
 
@@ -1035,7 +1048,7 @@ npx wdio session focus <target>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 
 **Exemplos**
 
@@ -1060,7 +1073,7 @@ npx wdio session check <target>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 
 **Exemplos**
 
@@ -1085,7 +1098,7 @@ npx wdio session uncheck <target>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 
 **Exemplos**
 
@@ -1098,7 +1111,7 @@ Veja também: [`check`](#check), [`is`](#is).
 
 ## `drag`
 
-Arrasta um elemento sobre outro. Aplica-se a web, mobile nativo, desktop nativo.
+Arrasta um elemento para outro. Aplica-se a web, mobile nativo, desktop nativo.
 
 ```sh
 npx wdio session drag <from> <to>
@@ -1124,7 +1137,7 @@ Veja também: [`scroll`](#scroll).
 
 Rola um elemento até ficar visível ou rola a página. Aplica-se a web.
 
-Sem um target, rola 600px para baixo. Conteúdo carregado sob demanda (lazy-loaded) aparece no próximo snapshot.
+Sem um target, rola 600px para baixo. Conteúdo com lazy loading aparece no próximo snapshot.
 
 ```sh
 npx wdio session scroll [target]
@@ -1148,7 +1161,7 @@ npx wdio session scroll [target]
 # Trazer um elemento para a área visível
 npx wdio session scroll e40
 
-# Carregar mais resultados e olhá-los
+# Carregar mais resultados e olhar para eles
 npx wdio session scroll bottom && npx wdio session snapshot -i
 
 # Rolar duas telas
@@ -1175,12 +1188,12 @@ npx wdio session swipe <direction>
 
 | Flag | Descrição |
 | --- | --- |
-| `--percent <n>` | Comprimento do swipe 0..1 |
+| `--percent <n>` | Extensão do deslize 0..1 |
 
 **Exemplos**
 
 ```sh
-# Rolar uma lista e olhá-la
+# Rolar uma lista e olhar para ela
 npx wdio session swipe up && npx wdio session snapshot
 ```
 
@@ -1198,7 +1211,7 @@ npx wdio session long-press <target>
 
 | Nome | Obrigatório | Descrição |
 | --- | --- | --- |
-| `target` | sim | Ref (e12) ou seletor do WebdriverIO |
+| `target` | sim | Ref (e12) ou seletor WebdriverIO |
 
 **Flags**
 
@@ -1219,7 +1232,7 @@ Veja também: [`tap`](#tap).
 
 Lista, abre, alterna ou fecha abas. Aplica-se a web.
 
-Sem um subcomando, lista as abas com seu índice; a atual é marcada. `new` abre uma aba e alterna para ela. `switch` e `close` recebem um índice ou handle.
+Sem subcomando, lista as abas com seu índice; a atual é marcada. `new` abre uma aba e muda para ela. `switch` e `close` recebem um índice ou handle.
 
 ```sh
 npx wdio session tabs [sub] [arg]
@@ -1235,7 +1248,7 @@ npx wdio session tabs [sub] [arg]
 **Exemplos**
 
 ```sh
-# Listar as abas
+# Listar abas
 npx wdio session tabs
 
 # Abrir uma aba
@@ -1268,10 +1281,10 @@ npx wdio session windows [sub] [arg]
 **Exemplos**
 
 ```sh
-# Listar as janelas
+# Listar janelas
 npx wdio session windows
 
-# Alternar para a segunda janela
+# Mudar para a segunda janela
 npx wdio session windows switch 1
 ```
 
@@ -1281,7 +1294,7 @@ Veja também: [`tabs`](#tabs).
 
 Entra em um iframe, vai para o pai ou para o topo. Aplica-se a web.
 
-O snapshot da página já mostra o conteúdo de seus iframes, com refs que as ações usam diretamente, então `frame` só é necessário para trabalhar dentro de um frame por um tempo ou para ver um frame que o snapshot cortou. Snapshots e ações se aplicam ao frame atual até você voltar. `navigate` retorna ao documento de topo.
+O snapshot da página já mostra o conteúdo de seus iframes, com refs que as ações usam diretamente, então `frame` só é necessário para trabalhar dentro de um frame por um tempo ou para ver um frame que o snapshot cortou. Snapshots e ações se aplicam ao frame atual até você voltar. `navigate` retorna ao documento do topo.
 
 ```sh
 npx wdio session frame <target>
@@ -1334,7 +1347,7 @@ Veja também: [`snapshot`](#snapshot).
 
 ## `dialog`
 
-Aceita, dispensa ou informa sobre um diálogo aberto. Aplica-se a web, mobile nativo.
+Aceita, descarta ou informa sobre um diálogo aberto. Aplica-se a web, mobile nativo.
 
 Um alert, confirm ou prompt aberto bloqueia outras ações, que falham com uma dica para executar este comando.
 
@@ -1390,7 +1403,7 @@ npx wdio session app <sub> <id>
 # Reiniciar o app
 npx wdio session app terminate com.example.shop && npx wdio session app launch com.example.shop
 
-# Ele está em execução?
+# Está em execução?
 npx wdio session app state com.example.shop
 ```
 
@@ -1442,7 +1455,7 @@ npx wdio session rotate <orientation>
 **Exemplos**
 
 ```sh
-# Colocar o dispositivo na horizontal
+# Virar o dispositivo de lado
 npx wdio session rotate landscape
 ```
 
@@ -1558,7 +1571,7 @@ Veja também: [`emulate`](#emulate).
 
 Emula um dispositivo, viewport, rede, cpu, relógio ou um escopo de emulação BiDi. Aplica-se a web.
 
-Uma emulação permanece até `emulate reset` ou até a sessão terminar; definir o mesmo tipo novamente a substitui. `emulate device` sem valor lista os nomes de dispositivos. Presets de rede e throttling de cpu exigem um navegador Chromium.
+Uma emulação permanece até `emulate reset` ou até o fim da sessão; definir o mesmo tipo novamente a substitui. `emulate device` sem valor lista os nomes de dispositivos. Presets de rede e throttling de cpu precisam de um navegador Chromium.
 
 ```sh
 npx wdio session emulate <sub> [value]
@@ -1596,7 +1609,7 @@ npx wdio session emulate color-scheme dark
 # Congelar a data
 npx wdio session emulate clock 2030-01-01T00:00:00Z
 
-# Reduzir animações
+# Reduzir movimento
 npx wdio session emulate media prefersReducedMotion=reduce
 
 # Desfazer todas as emulações
@@ -1619,7 +1632,7 @@ npx wdio session requests
 | --- | --- |
 | `--filter <value>` | Substring ou glob |
 | `--failed` | Apenas requisições com falha |
-| `--since <value>` | Apenas requisições mais recentes que essa duração |
+| `--since <value>` | Apenas requisições mais recentes que esta duração |
 | `--limit <n>` | Máximo de linhas (padrão 50) |
 
 **Exemplos**
@@ -1636,9 +1649,9 @@ Veja também: [`mock`](#mock), [`logs`](#logs).
 
 ## `mock`
 
-Faz mock de respostas para um padrão de URL (BiDi). Aplica-se a web.
+Simula respostas para um padrão de URL (BiDi). Aplica-se a web.
 
-Exibe o id do mock (m1, m2, …). Fazer mock do mesmo padrão novamente substitui o mock anterior.
+Imprime o id do mock (m1, m2, …). Simular o mesmo padrão novamente substitui o mock anterior.
 
 ```sh
 npx wdio session mock <pattern>
@@ -1664,7 +1677,7 @@ npx wdio session mock <pattern>
 **Exemplos**
 
 ```sh
-# Retornar JSON fixo
+# Retornar um JSON fixo
 npx wdio session mock "**/api/user" --body '{"name":"Mocked"}'
 
 # Fazer a próxima requisição falhar
@@ -1712,7 +1725,7 @@ Veja também: [`mock`](#mock).
 
 Obtém, define ou limpa cookies. Aplica-se a web.
 
-Sem um subcomando, exibe todos os cookies como name=value. `clear` sem um nome exclui todos os cookies.
+Sem subcomando, imprime todos os cookies como name=value. `clear` sem nome exclui todos os cookies.
 
 ```sh
 npx wdio session cookies [sub] [name] [value]
@@ -1740,7 +1753,7 @@ npx wdio session cookies [sub] [name] [value]
 **Exemplos**
 
 ```sh
-# Listar os cookies
+# Listar cookies
 npx wdio session cookies
 
 # Valor de um cookie
@@ -1759,7 +1772,7 @@ Veja também: [`storage`](#storage), [`state`](#state).
 
 Obtém, define ou limpa o localStorage (ou sessionStorage). Aplica-se a web.
 
-Sem um subcomando, exibe todas as entradas. `clear` sem uma chave esvazia o armazenamento.
+Sem subcomando, imprime todas as entradas. `clear` sem chave esvazia o armazenamento.
 
 ```sh
 npx wdio session storage [sub] [key] [value]
@@ -1777,7 +1790,7 @@ npx wdio session storage [sub] [key] [value]
 
 | Flag | Descrição |
 | --- | --- |
-| `--session-storage` | Usa o sessionStorage |
+| `--session-storage` | Usa sessionStorage |
 
 **Exemplos**
 
@@ -1796,9 +1809,9 @@ Veja também: [`cookies`](#cookies), [`state`](#state).
 
 ## `state`
 
-Salva ou carrega cookies e storage. Aplica-se a web.
+Salva ou carrega cookies e armazenamento. Aplica-se a web.
 
-`save` grava os cookies, o localStorage e o sessionStorage da origem atual em um arquivo JSON. `load` abre essa origem e os restaura, ex.: para pular um login.
+`save` grava cookies, localStorage e sessionStorage da origem atual em um arquivo JSON. `load` abre essa origem e os restaura, ex.: para pular um login.
 
 ```sh
 npx wdio session state <sub> <file>
@@ -1827,7 +1840,7 @@ Veja também: [`cookies`](#cookies), [`storage`](#storage).
 
 Snapshots visuais através do @wdio/visual-service. Aplica-se a web, mobile nativo, desktop nativo.
 
-`save` armazena uma baseline em .wdio/visual/baseline, `check` compara com ela e exibe a diferença, `accept` transforma a última imagem real na baseline, `list` mostra as tags. Requer @wdio/visual-service no projeto.
+`save` armazena uma baseline em .wdio/visual/baseline, `check` compara com ela e imprime a diferença, `accept` transforma a última imagem real na baseline, `list` mostra as tags. Requer @wdio/visual-service no projeto.
 
 ```sh
 npx wdio session visual <sub> [tag]
@@ -1869,7 +1882,7 @@ Veja também: [`screenshot`](#screenshot).
 
 Grava cada passo com screenshots e snapshots.
 
-`stop` exibe o diretório do trace e uma transcrição dos passos.
+`stop` imprime o diretório do trace e uma transcrição dos passos.
 
 ```sh
 npx wdio session trace <sub>
@@ -1894,7 +1907,7 @@ npx wdio session trace <sub>
 # Iniciar o tracing
 npx wdio session trace start
 
-# Parar e exibir a transcrição
+# Parar e imprimir a transcrição
 npx wdio session trace stop
 ```
 
@@ -1935,9 +1948,9 @@ Veja também: [`trace`](#trace), [`screenshot`](#screenshot).
 
 ## `history`
 
-Exibe os passos gravados.
+Imprime os passos gravados.
 
-Toda ação que altera a página grava o código WebdriverIO que executou. `export` transforma esse histórico em uma spec.
+Toda ação que altera a página grava o código WebdriverIO que executou. `export` transforma esse histórico em um spec.
 
 ```sh
 npx wdio session history
@@ -1963,9 +1976,9 @@ Veja também: [`export`](#export), [`exec`](#exec).
 
 ## `export`
 
-Gera uma spec a partir do histórico.
+Gera um spec a partir do histórico.
 
-Grava uma spec describe/it com os passos gravados. As refs se tornam seletores estáveis e os helpers se tornam comandos customizados. Sem --out, o arquivo vai para o diretório de artefatos. Execute-a com `wdio run` para confirmar que passa.
+Grava um spec describe/it com os passos gravados. As refs se tornam seletores estáveis e os helpers se tornam comandos personalizados. Sem --out, o arquivo vai para o diretório de artefatos. Execute-o com `wdio run` para confirmar que ele passa.
 
 ```sh
 npx wdio session export
@@ -1983,10 +1996,10 @@ npx wdio session export
 **Exemplos**
 
 ```sh
-# Gravar a spec
+# Gravar o spec
 npx wdio session export --out test/specs/cart.e2e.ts
 
-# Gravar a spec e executá-la
+# Gravar o spec e executá-lo
 npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 ```
 
@@ -1996,7 +2009,7 @@ Veja também: [`history`](#history), [`helpers`](#helpers).
 
 Continua um teste pausado por wdio run --debug=agent.
 
-`wdio run --debug=agent` pausa um teste com falha e o expõe como a sessão debug-`<worker>`. Inspecione-o com qualquer ação e depois retome. `close` nessa sessão faz o teste falhar em vez disso.
+`wdio run --debug=agent` pausa um teste que falha e o expõe como a sessão debug-`<worker>`. Inspecione-o com qualquer ação e depois use resume. `close` nessa sessão faz o teste falhar em vez disso.
 
 ```sh
 npx wdio session resume
@@ -2013,9 +2026,9 @@ Veja também: [`close`](#close), [`list`](#list).
 
 ## `doctor`
 
-Verifica o seu ambiente.
+Verifica seu ambiente.
 
-Exibe uma linha por verificação, com uma correção para cada falha. Sai com 1 quando uma verificação falha.
+Imprime uma linha por verificação, com uma correção para cada falha. Sai com 1 quando uma verificação falha.
 
 ```sh
 npx wdio session doctor [target]
@@ -2041,7 +2054,7 @@ Veja também: [`open`](#open).
 
 ## `skill`
 
-Exibe a skill do agente.
+Imprime a skill do agente.
 
 ```sh
 npx wdio session skill
@@ -2056,7 +2069,7 @@ npx wdio session skill
 **Exemplos**
 
 ```sh
-# Exibir a skill
+# Imprimir a skill
 npx wdio session skill
 
 # Adicioná-la a este projeto

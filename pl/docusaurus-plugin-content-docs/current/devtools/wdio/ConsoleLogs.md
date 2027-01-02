@@ -4,7 +4,7 @@ title: Logi konsoli
 description: "Przechwytuj i przeglądaj komunikaty konsoli przeglądarki oraz logi frameworka WebdriverIO rejestrowane przez DevTools podczas wykonywania testów."
 ---
 
-Przechwytuj i przeglądaj wszystkie dane wyjściowe konsoli przeglądarki podczas wykonywania testów. DevTools rejestruje komunikaty konsoli z Twojej aplikacji (`console.log()`, `console.warn()`, `console.error()`, `console.info()`, `console.debug()`), a także logi frameworka WebDriverIO na podstawie poziomu `logLevel` skonfigurowanego w pliku `wdio.conf.ts`.
+Przechwytuj i przeglądaj wszystkie dane wyjściowe konsoli przeglądarki podczas wykonywania testów. DevTools rejestruje komunikaty konsoli z Twojej aplikacji (`console.log()`, `console.warn()`, `console.error()`, `console.info()`, `console.debug()`), a także logi frameworka WebDriverIO zgodnie z poziomem `logLevel` skonfigurowanym w pliku `wdio.conf.ts`.
 
 **Funkcje:**
 - Przechwytywanie komunikatów konsoli w czasie rzeczywistym podczas wykonywania testów

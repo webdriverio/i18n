@@ -50,7 +50,7 @@ describe('webdriver.io page', () => {
 });
 ```
 
-Ao usar o WebdriverIO no [modo standalone](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), forneça o objeto browser como o primeiro argumento para a função `percySnapshot`:
+Ao usar o WebdriverIO no [modo standalone](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), forneça o objeto browser como primeiro argumento para a função `percySnapshot`:
 
 ```sh
 import { remote } from 'webdriverio'
@@ -93,7 +93,7 @@ Para saber mais, consulte [Percy snapshot](https://www.browserstack.com/docs/per
 ### Etapa 5: Execute o Percy
 Execute seus testes usando o comando `percy exec`, conforme mostrado abaixo:
 
-Se você não conseguir usar o comando `percy:exec` ou preferir executar seus testes usando as opções de execução da IDE, você pode usar os comandos `percy:exec:start` e `percy:exec:stop`. Para saber mais, visite [Executar o Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Se você não conseguir usar o comando `percy:exec` ou preferir executar seus testes usando as opções de execução da IDE, pode usar os comandos `percy:exec:start` e `percy:exec:stop`. Para saber mais, visite [Executar o Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
 ```sh
 percy exec -- wdio wdio.conf.js
@@ -120,9 +120,9 @@ percy exec -- wdio wdio.conf.js
 - [Integre usando o BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) se você estiver usando o BrowserStack Automate.
 
 
-| Recurso                                                                                                                                                             | Descrição                         |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
+| Recurso                                                                                                                                                             | Descrição                             |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
 | [Documentação oficial](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)      | Documentação do Percy para WebdriverIO |
-| [Build de exemplo - Tutorial](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Tutorial do Percy para WebdriverIO |
-| [Vídeo oficial](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                               | Testes Visuais com o Percy        |
-| [Blog](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Apresentando o Visual Reviews 2.0 |
+| [Build de exemplo - Tutorial](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Tutorial do Percy para WebdriverIO    |
+| [Vídeo oficial](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                               | Testes Visuais com o Percy            |
+| [Blog](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Apresentando o Visual Reviews 2.0     |

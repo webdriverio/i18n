@@ -1,9 +1,9 @@
 ---
 id: wdiocommands
 title: Команды WDIO
-description: "Изучите блок-схемы того, как команды run, repl, install и config из @wdio/cli обрабатывают аргументы и выполняются."
+description: "Блок-схемы того, как команды run, repl, install и config из @wdio/cli разбирают аргументы и выполняются."
 ---
-Эта блок-схема даёт общее представление о командах run, repl, config и install из @wdio/cli.
+Эта блок-схема даёт общее представление о командах run, repl, config и install пакета @wdio/cli.
 
 ## Разбор аргументов CLI
 

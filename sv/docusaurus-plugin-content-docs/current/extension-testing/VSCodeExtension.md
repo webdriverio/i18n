@@ -8,14 +8,14 @@ WebdriverIO låter dig smidigt testa dina [VS Code](https://code.visualstudio.co
 
 - 🏗️ Installerar VSCode (antingen stable, insiders eller en angiven version)
 - ⬇️ Laddar ner Chromedriver specifik för den angivna VSCode-versionen
-- 🚀 Gör det möjligt att komma åt VSCode API från dina tester
+- 🚀 Ger dig tillgång till VSCode API från dina tester
 - 🖥️ Startar VSCode med anpassade användarinställningar (inklusive stöd för VSCode på Ubuntu, MacOS och Windows)
-- 🌐 Eller serverar VSCode från en server så att det kan nås av valfri webbläsare för att testa webbtillägg
-- 📔 Initierar sidobjekt med lokaliserare som matchar din VSCode-version
+- 🌐 Eller serverar VSCode från en server så att den kan nås av valfri webbläsare för testning av webbtillägg
+- 📔 Initierar page objects med locators som matchar din VSCode-version
 
 ## Kom igång
 
-För att initiera ett nytt WebdriverIO-projekt, kör:
+För att starta ett nytt WebdriverIO-projekt, kör:
 
 ```sh
 npm create wdio@latest ./
@@ -25,7 +25,7 @@ En installationsguide kommer att leda dig genom processen. Se till att du välje
 
 ## Exempelkonfiguration
 
-För att använda tjänsten behöver du lägga till `vscode` i din lista över tjänster, eventuellt följt av ett konfigurationsobjekt. Detta får WebdriverIO att ladda ner de angivna VSCode-binärfilerna och lämplig Chromedriver-version:
+För att använda tjänsten behöver du lägga till `vscode` i din lista över tjänster, eventuellt följt av ett konfigurationsobjekt. Detta gör att WebdriverIO laddar ner de angivna VSCode-binärfilerna och lämplig Chromedriver-version:
 
 ```js
 // wdio.conf.ts
@@ -44,7 +44,7 @@ export const config = {
     }],
     services: ['vscode'],
     /**
-     * du kan valfritt ange sökvägen där WebdriverIO lagrar alla
+     * valfritt kan du definiera sökvägen där WebdriverIO lagrar alla
      * VSCode- och Chromedriver-binärfiler, t.ex.:
      * services: [['vscode', { cachePath: __dirname }]]
      */
@@ -52,7 +52,7 @@ export const config = {
 };
 ```
 
-Om du definierar `wdio:vscodeOptions` med något annat `browserName` än `vscode`, t.ex. `chrome`, kommer tjänsten att servera tillägget som ett webbtillägg. Om du testar i Chrome krävs ingen ytterligare drivrutinstjänst, t.ex.:
+Om du definierar `wdio:vscodeOptions` med något annat `browserName` än `vscode`, t.ex. `chrome`, kommer tjänsten att servera tillägget som webbtillägg. Om du testar i Chrome krävs ingen ytterligare drivrutinstjänst, t.ex.:
 
 ```js
 // wdio.conf.ts
@@ -94,7 +94,7 @@ I din `tsconfig.json`, se till att lägga till `wdio-vscode-service` i din lista
 
 ## Användning
 
-Du kan sedan använda metoden `getWorkbench` för att komma åt sidobjekten för lokaliserarna som matchar din önskade VSCode-version:
+Du kan sedan använda metoden `getWorkbench` för att komma åt page objects för de locators som matchar din önskade VSCode-version:
 
 ```ts
 describe('WDIO VSCode Service', () => {
@@ -106,11 +106,11 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-Därifrån kan du komma åt alla sidobjekt genom att använda rätt sidobjektmetoder. Läs mer om alla tillgängliga sidobjekt och deras metoder i [dokumentationen för sidobjekt](https://webdriverio-community.github.io/wdio-vscode-service/).
+Därifrån kan du komma åt alla page objects genom att använda rätt page object-metoder. Läs mer om alla tillgängliga page objects och deras metoder i [dokumentationen för page objects](https://webdriverio-community.github.io/wdio-vscode-service/).
 
 ### Åtkomst till VSCode API:er
 
-Om du vill utföra viss automatisering via [VSCode API](https://code.visualstudio.com/api/references/vscode-api) kan du göra det genom att köra fjärrkommandon via det anpassade kommandot `executeWorkbench`. Detta kommando låter dig fjärrköra kod från ditt test inuti VSCode-miljön och ger åtkomst till VSCode API. Du kan skicka godtyckliga parametrar till funktionen, som sedan vidarebefordras in i funktionen. Objektet `vscode` skickas alltid in som första argument, följt av den yttre funktionens parametrar. Observera att du inte kan komma åt variabler utanför funktionens räckvidd eftersom callback-funktionen körs på distans. Här är ett exempel:
+Om du vill utföra viss automatisering via [VSCode API](https://code.visualstudio.com/api/references/vscode-api) kan du göra det genom att köra fjärrkommandon via det anpassade kommandot `executeWorkbench`. Detta kommando gör det möjligt att fjärrköra kod från ditt test inuti VSCode-miljön och ger åtkomst till VSCode API. Du kan skicka godtyckliga parametrar till funktionen, som sedan vidarebefordras in i funktionen. Objektet `vscode` skickas alltid in som första argument, följt av den yttre funktionens parametrar. Observera att du inte kan komma åt variabler utanför funktionens scope eftersom callbacken körs på distans. Här är ett exempel:
 
 ```ts
 const workbench = await browser.getWorkbench()
@@ -122,11 +122,11 @@ const notifs = await workbench.getNotifications()
 console.log(await notifs[0].getMessage()) // skriver ut: "I am an API call!"
 ```
 
-För fullständig dokumentation om sidobjekt, se [dokumentationen](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Du hittar olika användningsexempel i detta [projekts testsvit](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
+För den fullständiga dokumentationen om page objects, se [dokumentationen](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Du hittar olika användningsexempel i detta [projekts testsvit](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
 ## Mer information
 
-Du kan lära dig mer om hur du konfigurerar [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) och hur du skapar anpassade sidobjekt i [tjänstens dokumentation](/docs/wdio-vscode-service). Du kan också titta på följande föredrag av [Christian Bromann](https://twitter.com/bromann) om [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU):
+Du kan lära dig mer om hur du konfigurerar [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) och hur du skapar anpassade page objects i [tjänstens dokumentation](/docs/wdio-vscode-service). Du kan också titta på följande föredrag av [Christian Bromann](https://twitter.com/bromann) om [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU):
 
 <LiteYouTubeEmbed
     id="PhGNTioBUiU"

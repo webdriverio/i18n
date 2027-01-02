@@ -20,9 +20,9 @@ npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 
 Установить Appium Flutter Driver (`appium-flutter-driver`) можно одним из двух способов:
 
-#### Вариант 1: Как dev-зависимость (рекомендуется для CI/CD)
+#### Вариант 1: как dev-зависимость (рекомендуется для CI/CD)
 
-Добавление драйвера непосредственно в `devDependencies` гарантирует, что у всех участников команды и в CI/CD-пайплайнах драйвер будет установлен автоматически без дополнительных шагов настройки:
+Добавление драйвера непосредственно в `devDependencies` гарантирует, что у всех участников команды и в CI/CD-конвейерах драйвер будет установлен автоматически, без дополнительных шагов настройки:
 
 ```bash
 npm install --save-dev appium-flutter-driver
@@ -33,9 +33,9 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### Вариант 2: Через Appium CLI (локальная настройка)
+#### Вариант 2: через Appium CLI (локальная установка)
 
-В качестве альтернативы вы можете установить драйвер локально в ваше окружение Appium с помощью Appium CLI:
+В качестве альтернативы можно установить драйвер локально в ваше окружение Appium с помощью Appium CLI:
 
 ```bash
 npx appium driver install flutter
@@ -43,7 +43,7 @@ npx appium driver install flutter
 
 ### Обзор пакетов
 
-Эти пакеты обеспечивают:
-- **`@wdio/appium-service` и `appium`**: запуск и управление сервером Appium во время выполнения тестов.
+Эти пакеты обеспечивают следующее:
+- **`@wdio/appium-service` и `appium`**: запускают сервер Appium и управляют им во время выполнения тестов.
 - **`appium-flutter-driver`**: драйвер Appium, отвечающий за взаимодействие с тестовым расширением Flutter.
 - **`appium-flutter-finder`**: вспомогательная библиотека, предоставляющая специфичные для Flutter стратегии поиска элементов (`byValueKey`, `byText`, `byTooltip`).

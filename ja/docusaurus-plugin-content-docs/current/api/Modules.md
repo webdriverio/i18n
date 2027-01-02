@@ -1,13 +1,14 @@
 ---
 id: modules
 title: モジュール
+description: WebdriverIOがNPMなどのレジストリに公開している、独自の自動化フレームワークを構築するためのモジュールとそのAPIについて説明します。
 ---
 
 WebdriverIOは、独自の自動化フレームワークを構築するために使用できるさまざまなモジュールをNPMやその他のレジストリに公開しています。WebdriverIOのセットアップタイプに関する詳細なドキュメントは[こちら](/docs/setuptypes)をご覧ください。
 
 ## `webdriver` と `devtools`
 
-プロトコルパッケージ（[`webdriver`](https://www.npmjs.com/package/webdriver)および[`devtools`](https://www.npmjs.com/package/devtools)）は、セッションを開始するための以下の静的関数を持つクラスを公開しています：
+プロトコルパッケージ（[`webdriver`](https://www.npmjs.com/package/webdriver) と [`devtools`](https://www.npmjs.com/package/devtools)）は、セッションを開始するための以下の静的関数が付属したクラスを公開しています：
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
@@ -16,13 +17,13 @@ WebdriverIOは、独自の自動化フレームワークを構築するために
 ##### パラメータ
 
 - `options`: [WebDriverオプション](/docs/configuration#webdriver-options)
-- `modifier`: クライアントインスタンスが返される前に変更するための関数
-- `userPrototype`: インスタンスのプロトタイプを拡張するためのプロパティオブジェクト
-- `customCommandWrapper`: 関数呼び出しの周りに機能をラップするための関数
+- `modifier`: クライアントインスタンスが返される前に変更できるようにする関数
+- `userPrototype`: インスタンスのプロトタイプを拡張できるようにするプロパティオブジェクト
+- `customCommandWrapper`: 関数呼び出しの周りに機能をラップできるようにする関数
 
 ##### 戻り値
 
-- [Browser](/docs/api/browser)オブジェクト
+- [Browser](/docs/api/browser) オブジェクト
 
 ##### 例
 
@@ -38,14 +39,14 @@ const client = await WebDriver.newSession({
 
 ##### パラメータ
 
-- `attachInstance`: セッションをアタッチするインスタンス、または少なくとも`sessionId`プロパティを持つオブジェクト（例：`{ sessionId: 'xxx' }`）
-- `modifier`: クライアントインスタンスが返される前に変更するための関数
-- `userPrototype`: インスタンスのプロトタイプを拡張するためのプロパティオブジェクト
-- `customCommandWrapper`: 関数呼び出しの周りに機能をラップするための関数
+- `attachInstance`: セッションをアタッチするインスタンス、または少なくとも `sessionId` プロパティを持つオブジェクト（例：`{ sessionId: 'xxx' }`）
+- `modifier`: クライアントインスタンスが返される前に変更できるようにする関数
+- `userPrototype`: インスタンスのプロトタイプを拡張できるようにするプロパティオブジェクト
+- `customCommandWrapper`: 関数呼び出しの周りに機能をラップできるようにする関数
 
 ##### 戻り値
 
-- [Browser](/docs/api/browser)オブジェクト
+- [Browser](/docs/api/browser) オブジェクト
 
 ##### 例
 
@@ -71,20 +72,20 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-プロトコルパッケージ（`webdriver`および`devtools`）と同様に、WebdriverIOパッケージのAPIを使用してセッションを管理することもできます。APIは`import { remote, attach, multiRemote } from 'webdriverio`を使用してインポートでき、以下の機能が含まれています：
+プロトコルパッケージ（`webdriver` と `devtools`）と同様に、WebdriverIOパッケージのAPIを使用してセッションを管理することもできます。APIは `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` を使用してインポートでき、以下の機能が含まれています：
 
 #### `remote(options, modifier)`
 
-WebdriverIOセッションを開始します。このインスタンスにはプロトコルパッケージのすべてのコマンドに加えて、追加の高階関数が含まれています。[APIドキュメント](/docs/api)を参照してください。
+WebdriverIOセッションを開始します。このインスタンスにはプロトコルパッケージと同じすべてのコマンドに加え、追加の高階関数が含まれています。[APIドキュメント](/docs/api)を参照してください。
 
 ##### パラメータ
 
 - `options`: [WebdriverIOオプション](/docs/configuration#webdriverio)
-- `modifier`: クライアントインスタンスが返される前に変更するための関数
+- `modifier`: クライアントインスタンスが返される前に変更できるようにする関数
 
 ##### 戻り値
 
-- [Browser](/docs/api/browser)オブジェクト
+- [Browser](/docs/api/browser) オブジェクト
 
 ##### 例
 
@@ -102,11 +103,11 @@ const browser = await remote({
 
 ##### パラメータ
 
-- `attachOptions`: セッションをアタッチするインスタンス、または少なくとも`sessionId`プロパティを持つオブジェクト（例：`{ sessionId: 'xxx' }`）
+- `attachOptions`: セッションをアタッチするインスタンス、または少なくとも `sessionId` プロパティを持つオブジェクト（例：`{ sessionId: 'xxx' }`）
 
 ##### 戻り値
 
-- [Browser](/docs/api/browser)オブジェクト
+- [Browser](/docs/api/browser) オブジェクト
 
 ##### 例
 
@@ -119,7 +120,7 @@ const newBrowser = await attach(browser)
 
 #### `multiRemote(multiRemoteOptions)`
 
-単一のインスタンス内で複数のセッションを制御できるマルチリモートインスタンスを開始します。具体的なユースケースについては、[マルチリモートの例](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote)をご覧ください。
+単一のインスタンス内で複数のセッションを制御できるマルチリモートインスタンスを開始します。具体的なユースケースについては、[マルチリモートの例](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote)をご確認ください。
 
 ##### パラメータ
 
@@ -127,7 +128,7 @@ const newBrowser = await attach(browser)
 
 ##### 戻り値
 
-- [Browser](/docs/api/browser)オブジェクト
+- [Browser](/docs/api/browser) オブジェクト
 
 ##### 例
 
@@ -149,9 +150,39 @@ console.log(await matrix.getTitle())
 // ['Google', 'JSON'] を返します
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+すでに実行中のセッションにマルチリモートインスタンスをアタッチします。例えば、以前の `multiRemote` 呼び出しのセッションを再利用する場合に使用します。いずれかのインスタンスのアタッチに失敗した場合、関数はそのエラーでリジェクトされ、セッションは開いたままになります。これらのセッションは呼び出し元に属します。アタッチに成功したインスタンスは、WebDriver Bidi接続を閉じます。
+
+##### パラメータ
+
+- `attachOptions`: ブラウザ名を表すキーと、そのセッションの[`attach`](#attachattachoptions)オプション（少なくとも `sessionId`）を持つオブジェクト
+- `automationProtocol`（オプション）: `multiRemote` と同様の、マルチリモートインスタンスの自動化プロトコル
+
+##### 戻り値
+
+- アタッチされたインスタンスを `attachOptions` の順序で含む [Browser](/docs/api/browser) オブジェクト
+
+##### 例
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-[`browser.keys`](/docs/api/browser/keys)コマンドで使用する特殊文字の定数を含むオブジェクトです。これらの定数は、`Enter`、`Tab`、`Escape`、矢印キー、ファンクションキーなど、ブラウザに送信できる特殊キーを表します。
+[`browser.keys`](/docs/api/browser/keys) コマンドで使用するための特殊文字定数を含むオブジェクトです。これらの定数は、`Enter`、`Tab`、`Escape`、矢印キー、ファンクションキーなど、ブラウザに送信できる特殊キーを表します。
 
 ##### 例
 
@@ -161,16 +192,16 @@ import { Key } from 'webdriverio'
 // Enterキーを押す
 await browser.keys(Key.Enter)
 
-// Ctrl+Aですべて選択する（クロスプラットフォームで動作）
+// Ctrl+Aで全選択する（クロスプラットフォームで動作）
 await browser.keys([Key.Ctrl, 'a'])
 
-// 矢印キーで移動する
+// 矢印キーでナビゲートする
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
 ##### 利用可能なキー
 
-`Key`オブジェクトを介して以下の特殊キーが利用可能です：
+`Key` オブジェクトでは以下の特殊キーが利用可能です：
 
 **修飾キー：**
 
@@ -219,19 +250,19 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 | 定数 | 説明 |
 |----------|-------------|
-| `Key.Numpad0` - `Key.Numpad9` | テンキー 0-9 |
-| `Key.Multiply` | テンキー 乗算 |
-| `Key.Add` | テンキー 加算 |
-| `Key.Separator` | テンキー 区切り |
-| `Key.Subtract` | テンキー 減算 |
-| `Key.Decimal` | テンキー 小数点 |
-| `Key.Divide` | テンキー 除算 |
+| `Key.Numpad0` - `Key.Numpad9` | テンキーの0〜9 |
+| `Key.Multiply` | テンキーの乗算 |
+| `Key.Add` | テンキーの加算 |
+| `Key.Separator` | テンキーの区切り |
+| `Key.Subtract` | テンキーの減算 |
+| `Key.Decimal` | テンキーの小数点 |
+| `Key.Divide` | テンキーの除算 |
 
 **ファンクションキー：**
 
 | 定数 | 説明 |
 |----------|-------------|
-| `Key.F1` - `Key.F12` | ファンクションキー F1〜F12 |
+| `Key.F1` - `Key.F12` | ファンクションキーF1〜F12 |
 
 **その他のキー：**
 
@@ -241,13 +272,13 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 :::info クロスプラットフォームの修飾キー
 
-`Key.Ctrl`定数は、異なるオペレーティングシステム間で「コントロール」修飾キーを使用するための便利な方法を提供します。macOSでは`Command`キーに、WindowsとLinuxでは`Control`キーにマッピングされます。これは、すべて選択（`Ctrl+A`）、コピー（`Ctrl+C`）、貼り付け（`Ctrl+V`）などの操作で、複数のプラットフォームで動作する必要があるテストを書く場合に便利です。
+`Key.Ctrl` 定数は、異なるオペレーティングシステム間で「コントロール」修飾キーを便利に使用する方法を提供します。macOSでは `Command` キーに、WindowsとLinuxでは `Control` キーにマッピングされます。これは、全選択（`Ctrl+A`）、コピー（`Ctrl+C`）、貼り付け（`Ctrl+V`）などの操作で、複数のプラットフォームで動作する必要があるテストを書く際に便利です。
 
 :::
 
 ## `@wdio/cli`
 
-`wdio`コマンドを呼び出す代わりに、テストランナーをモジュールとして組み込み、任意の環境で実行することもできます。そのためには、次のように`@wdio/cli`パッケージをモジュールとして読み込む必要があります：
+`wdio` コマンドを呼び出す代わりに、テストランナーをモジュールとして組み込み、任意の環境で実行することもできます。そのためには、次のように `@wdio/cli` パッケージをモジュールとして読み込む必要があります：
 
 <Tabs
   defaultValue="esm"
@@ -276,12 +307,12 @@ const Launcher = require('@wdio/cli').default
 
 #### `Launcher(configPath, opts)`
 
-`Launcher`クラスのコンストラクタは、設定ファイルへのURLと、設定ファイル内の設定を上書きする設定を含む`opts`オブジェクトを受け取ります。
+`Launcher` クラスのコンストラクタは、設定ファイルへのURLと、設定ファイルの値を上書きする設定を含む `opts` オブジェクトを受け取ります。
 
 ##### パラメータ
 
-- `configPath`: 実行する`wdio.conf.js`へのパス
-- `opts`: 設定ファイルの値を上書きする引数（[`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)）
+- `configPath`: 実行する `wdio.conf.js` へのパス
+- `opts`: 設定ファイルの値を上書きするための引数（[`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)）
 
 ##### 例
 
@@ -299,7 +330,7 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-`run`コマンドは[Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)を返します。テストが正常に実行された場合または失敗した場合はresolveされ、ランチャーがテストの実行を開始できなかった場合はrejectされます。
+`run` コマンドは[Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)を返します。テストが正常に実行された場合または失敗した場合は解決（resolve）され、ランチャーがテストの実行を開始できなかった場合は拒否（reject）されます。
 
 ## `@wdio/browser-runner`
 
@@ -313,11 +344,11 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 #### `fn`
 
-モック関数です。詳細は公式の[Vitestドキュメント](https://vitest.dev/api/mock.html#mock-functions)をご覧ください。
+モック関数です。詳しくは公式の[Vitestドキュメント](https://vitest.dev/api/mock.html#mock-functions)をご覧ください。
 
 #### `spyOn`
 
-スパイ関数です。詳細は公式の[Vitestドキュメント](https://vitest.dev/api/mock.html#mock-functions)をご覧ください。
+スパイ関数です。詳しくは公式の[Vitestドキュメント](https://vitest.dev/api/mock.html#mock-functions)をご覧ください。
 
 #### `mock`
 
@@ -346,7 +377,7 @@ mock('lodash', (origModuleFactory) => {
 
 #### `unmock`
 
-手動モック（`__mocks__`）ディレクトリ内で定義された依存関係のモックを解除します。
+手動モック（`__mocks__`）ディレクトリ内で定義されている依存関係のモックを解除します。
 
 ##### パラメータ
 

@@ -1,20 +1,20 @@
 ---
 id: gettingstarted
-title: Prise en main
+title: Premiers pas
 description: Créez un projet WebdriverIO avec npm init wdio@latest, exécutez votre premier test et trouvez le guide suivant pour votre plateforme.
 ---
 
 Configurez WebdriverIO dans un projet existant ou nouveau avec une seule commande, puis exécutez votre premier test. L'assistant de configuration vous demande ce que vous souhaitez tester (web, mobile, bureau ou extensions VS Code), quel framework et quels reporters utiliser, et installe tout pour vous.
 
 :::info
-Ceci est la documentation de WebdriverIO __v10__. Vous utilisez encore la v9 ? Consultez la [documentation v9](https://v9.webdriver.io) ou suivez le [guide de migration vers la v10](/docs/v10-migration).
+Ceci est la documentation de WebdriverIO __v10__. Vous utilisez encore la v9 ? Consultez la [documentation v9](https://v9.webdriver.io) ou suivez le [guide de migration v10](/docs/v10-migration).
 :::
 
 :::tip Vous utilisez un agent de codage ?
-Indiquez-lui [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) ou connectez le serveur MCP de la documentation à l'adresse `https://webdriver.io/mcp`. Consultez [WebdriverIO pour les agents de codage](/docs/ai-agents).
+Pointez-le vers [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) ou connectez le serveur MCP de la documentation à `https://webdriver.io/mcp`. Consultez [WebdriverIO pour les agents de codage](/docs/ai-agents).
 :::
 
-## Initialiser une configuration WebdriverIO
+## Initier une configuration WebdriverIO
 
 Le [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) ajoute une configuration WebdriverIO complète à un projet existant ou nouveau. Dans le répertoire racine d'un projet existant, exécutez :
 
@@ -42,6 +42,18 @@ npm init wdio@latest ./path/to/new/project
 </TabItem>
 <TabItem value="yarn">
 
+:::note
+
+Avec Yarn 2 ou une version ultérieure, Plug'n'Play n'est pas pris en charge. Avant de lancer l'assistant, ajoutez `nodeLinker: node-modules` au fichier `.yarnrc.yml` du projet :
+
+```sh
+echo 'nodeLinker: node-modules' >> .yarnrc.yml
+```
+
+Yarn 1 n'est pas pris en charge.
+
+:::
+
 ```sh
 yarn create wdio .
 ```
@@ -65,6 +77,8 @@ ou si vous souhaitez créer un nouveau projet :
 pnpm create wdio@latest ./path/to/new/project
 ```
 
+Avec pnpm 11 ou une version ultérieure, l'assistant enregistre `strictDepBuilds: false` dans le fichier `pnpm-workspace.yaml` du projet : pnpm ignore alors les scripts de build des paquets installés au lieu d'échouer sur ceux-ci. WebdriverIO n'a pas besoin de ces scripts. Lorsque seul un dossier parent contient un fichier `pnpm-workspace.yaml`, l'assistant ne modifie aucun fichier et vous indique où ajouter le paramètre.
+
 </TabItem>
 <TabItem value="bun">
 
@@ -85,7 +99,7 @@ Cette seule commande télécharge l'outil CLI de WebdriverIO et lance un assista
 
 <CreateProjectAnimation />
 
-L'assistant vous posera une série de questions pour vous guider dans la configuration. Vous pouvez passer le paramètre `--yes` pour choisir une configuration par défaut qui utilisera Mocha avec Chrome selon le modèle [Page Object](https://martinfowler.com/bliki/PageObject.html).
+L'assistant vous posera une série de questions qui vous guideront tout au long de la configuration. Vous pouvez passer un paramètre `--yes` pour choisir une configuration par défaut qui utilisera Mocha avec Chrome en suivant le modèle [Page Object](https://martinfowler.com/bliki/PageObject.html).
 
 <Tabs
   defaultValue="npm"
@@ -104,6 +118,8 @@ npm init wdio@latest . -- --yes
 
 </TabItem>
 <TabItem value="yarn">
+
+Avec Yarn 2 ou une version ultérieure, ajoutez d'abord `nodeLinker: node-modules` au fichier `.yarnrc.yml` du projet : Plug'n'Play n'est pas pris en charge.
 
 ```sh
 yarn create wdio . --yes
@@ -147,23 +163,23 @@ npm init wdio@latest . -- --yes --runner component --preset react
 npm init wdio@latest . -- --yes --no-npm-install
 ```
 
-Avec Yarn, pnpm et bun, passez les options sans le séparateur `--`, par ex. `pnpm create wdio@latest . --yes --framework cucumber`.
+Avec Yarn, pnpm et bun, passez les options sans le séparateur `--`, par exemple `pnpm create wdio@latest . --yes --framework cucumber`.
 
 Les options les plus courantes :
 
 | Option | Valeurs |
 | --- | --- |
 | `--runner` | `e2e` (par défaut), `component`, `desktop`, `vscode`, `roku` |
-| `--framework` | `mocha` (par défaut), `jasmine`, `cucumber`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
+| `--framework` | `mocha` (par défaut), `jasmine`, `cucumber`, `vitest`, `serenity-mocha`, `serenity-jasmine`, `serenity-cucumber` |
 | `--typescript` / `--no-typescript` | TypeScript est utilisé par défaut lorsque le projet contient un `tsconfig.json` |
 | `--browsers` | Liste séparée par des virgules parmi `chrome` (par défaut), `firefox`, `safari`, `edge` |
 | `--mobile-environment` | `android`, `ios` |
 | `--backend` | `local` (par défaut), `saucelabs`, `browserstack`, `experitest`, `grid`, `other` |
 | `--preset` | `lit`, `vue`, `svelte`, `solid`, `stencil`, `react`, `preact`, `other`, avec `--runner component` |
 | `--desktop-framework` | `electron`, `tauri`, `dioxus`, `macos`, avec `--runner desktop` |
-| `--reporters`, `--services`, `--plugins` | Noms courts séparés par des virgules, par ex. `--reporters spec,junit --services visual` |
-| `--agent-support` / `--no-agent-support` | Écrit la section `AGENTS.md` et la skill `wdio-session` (activé par défaut) |
-| `--npm-install` / `--no-npm-install` | Installe les dépendances (activé par défaut) |
+| `--reporters`, `--services`, `--plugins` | Noms courts séparés par des virgules, par exemple `--reporters spec,junit --services visual` |
+| `--agent-support` / `--no-agent-support` | Écrire la section `AGENTS.md` et la compétence `wdio-session` (activé par défaut) |
+| `--npm-install` / `--no-npm-install` | Installer les dépendances (activé par défaut) |
 
 `npm init wdio@latest -- --help` liste toutes les options, les valeurs qu'elles acceptent et la question à laquelle elles répondent. Les options booléennes acceptent un préfixe `--no-`. Les mêmes options fonctionnent avec `npx wdio config`.
 
@@ -175,19 +191,27 @@ Error: --preset does not apply to this setup. UI framework of your components (w
 
 ## Installer la CLI manuellement
 
-Vous pouvez également ajouter le paquet CLI à votre projet manuellement via :
+Vous pouvez également ajouter manuellement le paquet CLI à votre projet via :
 
 ```sh
 npm i --save-dev @wdio/cli
-npx wdio --version # affiche par ex. `8.13.10`
+npx wdio --version # affiche par exemple `8.13.10`
 
 # lancer l'assistant de configuration
 npx wdio config
 ```
 
-## Exécuter un test
+pnpm 11 interrompt l'installation avec `ERR_PNPM_IGNORED_BUILDS` pour les scripts d'installation de `edgedriver` et `geckodriver`. Ces scripts ne font que pré-télécharger les drivers, et WebdriverIO télécharge un driver manquant au démarrage d'une session. Pour les ignorer, ajoutez-les à `allowBuilds` dans votre `pnpm-workspace.yaml`. Définissez plutôt une entrée à `true` pour conserver le pré-téléchargement :
 
-Vous pouvez lancer votre suite de tests en utilisant la commande `run` et en indiquant la configuration WebdriverIO que vous venez de créer :
+```yaml
+allowBuilds:
+  edgedriver: false
+  geckodriver: false
+```
+
+## Exécuter les tests
+
+Vous pouvez démarrer votre suite de tests en utilisant la commande `run` et en pointant vers la configuration WebdriverIO que vous venez de créer :
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -199,7 +223,7 @@ Si vous souhaitez exécuter des fichiers de test spécifiques, vous pouvez ajout
 npx wdio run ./wdio.conf.js --spec example.e2e.js
 ```
 
-ou définir des suites dans votre fichier de configuration et exécuter uniquement les fichiers de test définis dans une suite :
+ou définir des suites dans votre fichier de configuration et n'exécuter que les fichiers de test définis dans une suite :
 
 ```sh
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
@@ -207,13 +231,13 @@ npx wdio run ./wdio.conf.js --suite exampleSuiteName
 
 ## Exécuter dans un script
 
-Si vous souhaitez utiliser WebdriverIO comme moteur d'automatisation en [mode autonome](/docs/setuptypes#standalone-mode) dans un script Node.JS, vous pouvez également installer directement WebdriverIO et l'utiliser comme un paquet, par exemple pour générer une capture d'écran d'un site web :
+Si vous souhaitez utiliser WebdriverIO comme moteur d'automatisation en [mode autonome](/docs/setuptypes#standalone-mode) dans un script Node.JS, vous pouvez également installer directement WebdriverIO et l'utiliser comme paquet, par exemple pour générer une capture d'écran d'un site web :
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd5991339d4591/getting-started/run-in-script.js#L2-L19
 ```
 
-__Remarque :__ toutes les commandes WebdriverIO sont asynchrones et doivent être correctement gérées en utilisant [`async/await`](https://javascript.info/async-await).
+__Remarque :__ toutes les commandes WebdriverIO sont asynchrones et doivent être correctement gérées à l'aide de [`async/await`](https://javascript.info/async-await).
 
 ## Enregistrer des tests
 
@@ -221,12 +245,12 @@ WebdriverIO fournit des outils pour vous aider à démarrer en enregistrant vos 
 
 ## Configuration requise
 
-Vous aurez besoin d'avoir [Node.js](http://nodejs.org) installé.
+Vous devez avoir [Node.js](http://nodejs.org) installé.
 
-- Installez au minimum la v22.23.4, la v24.22.1 ou la v26.12.1 (ou une version ultérieure de ces branches). Ce sont les premières versions incluant le [magasin de certificats CA mis à jour](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) suite à la compromission de l'autorité de certification intermédiaire eMudhra
+- Installez au minimum la v22.23.4, la v24.22.1 ou la v26.12.1 (ou une version ultérieure de ces branches). Ce sont les premières versions intégrant le [magasin de CA mis à jour](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) suite à la compromission de la CA intermédiaire eMudhra
 - Seules les versions qui sont ou deviendront des versions LTS sont officiellement prises en charge
 
-Si Node n'est pas actuellement installé sur votre système, nous vous suggérons d'utiliser un outil tel que [NVM](https://github.com/creationix/nvm) ou [Volta](https://volta.sh/) pour vous aider à gérer plusieurs versions actives de Node.js. NVM est un choix populaire, tandis que Volta est également une bonne alternative.
+Si Node n'est pas encore installé sur votre système, nous vous suggérons d'utiliser un outil tel que [NVM](https://github.com/creationix/nvm) ou [Volta](https://volta.sh/) pour vous aider à gérer plusieurs versions actives de Node.js. NVM est un choix populaire, tandis que Volta est également une bonne alternative.
 
 ## Regarder l'introduction
 

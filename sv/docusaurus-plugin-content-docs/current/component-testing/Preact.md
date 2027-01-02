@@ -1,14 +1,14 @@
 ---
 id: preact
 title: Preact
-description: "Konfigurera WebdriverIO:s webbläsarkörare för ett Preact-projekt med preact-förinställningen och skriv komponenttester med Testing Library."
+description: "Konfigurera WebdriverIO:s browser runner för ett Preact-projekt med preact-preset och skriv komponenttester med Testing Library."
 ---
 
-[Preact](https://preactjs.com/) är ett snabbt alternativ till React på 3 kB med samma moderna API. Du kan testa Preact-komponenter direkt i en riktig webbläsare med WebdriverIO och dess [webbläsarkörare](/docs/runner#browser-runner).
+[Preact](https://preactjs.com/) är ett snabbt alternativ till React på 3 kB med samma moderna API. Du kan testa Preact-komponenter direkt i en riktig webbläsare med hjälp av WebdriverIO och dess [browser runner](/docs/runner#browser-runner).
 
-## Konfiguration
+## Installation
 
-För att konfigurera WebdriverIO i ditt Preact-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. Se till att välja `preact` som förinställning (preset) i dina runner-alternativ, t.ex.:
+För att konfigurera WebdriverIO i ditt Preact-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. Se till att välja `preact` som preset i dina runner-alternativ, t.ex.:
 
 ```js
 // wdio.conf.js
@@ -27,7 +27,7 @@ Om du redan använder [Vite](https://vitejs.dev/) som utvecklingsserver kan du o
 
 :::
 
-Preact-förinställningen kräver att `@preact/preset-vite` är installerat. Vi rekommenderar också att du använder [Testing Library](https://testing-library.com/) för att rendera komponenten på testsidan. Därför behöver du installera följande ytterligare beroenden:
+Preact-preseten kräver att `@preact/preset-vite` är installerat. Vi rekommenderar också att du använder [Testing Library](https://testing-library.com/) för att rendera komponenten på testsidan. Därför behöver du installera följande ytterligare beroenden:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/preact @preact/preset-vite
@@ -85,4 +85,4 @@ describe('Preact Component Testing', () => {
 })
 ```
 
-Du hittar ett komplett exempel på en WebdriverIO-testsvit för komponenttestning av Preact i vårt [exempelarkiv](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite).
+Du hittar ett fullständigt exempel på en WebdriverIO-testsvit för komponenttestning av Preact i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite).

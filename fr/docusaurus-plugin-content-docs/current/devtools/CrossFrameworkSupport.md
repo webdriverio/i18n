@@ -1,35 +1,154 @@
 ---
 id: cross-framework
 title: Prise en charge multi-frameworks
-description: "Comparez le degré d'exhaustivité avec lequel le mode trace de DevTools capture les exécutions WebdriverIO, Selenium et Nightwatch, ainsi que les lacunes propres à chaque adaptateur."
+description: "Comparez la complétude de la capture du mode trace de DevTools pour les exécutions WebdriverIO, Selenium et Nightwatch, ainsi que les lacunes de chaque adaptateur."
 ---
 
-Le format de trace et le lecteur `show-trace` sont identiques pour WebdriverIO / Selenium / Nightwatch ; cette page indique où l'exhaustivité de la capture diffère. Pour la référence complète du mode trace, consultez [Mode trace](/docs/devtools/wdio/trace-mode).
+Le format de trace et le lecteur `show-trace` sont identiques pour WebdriverIO / Selenium / Nightwatch ; cette page indique où la complétude de la capture diffère. Pour la référence complète du mode trace, consultez [Mode Trace](/docs/devtools/wdio/trace-mode).
 
-Les transformations qui construisent une trace se trouvent dans [`@wdio/devtools-trace`](https://github.com/webdriverio/devtools/tree/main/packages/trace), une couche en dessous des adaptateurs, de sorte que **le format de trace et le lecteur `show-trace` sont identiques pour chaque adaptateur** — le même `.zip` (ou répertoire) s'ouvre dans le même lecteur, quel que soit l'adaptateur qui l'a produit. Les trois adaptateurs ci-dessous partagent en outre les options de base (`mode`, `traceGranularity`, `tracePolicy`, `traceFormat`, `filmstrip`, `emitArtifactsManifest`, `captureAssertions`).
+Les transformations qui construisent une trace se trouvent dans [`@wdio/devtools-trace`](https://github.com/webdriverio/devtools/tree/main/packages/trace), une couche sous les adaptateurs. Le **format de trace et le lecteur `show-trace` sont donc identiques pour tous les adaptateurs** : le même `.zip` (ou répertoire) s'ouvre dans le même lecteur, quel que soit l'adaptateur qui l'a produit. Les adaptateurs JavaScript partagent en outre les options de base (`mode`, `traceGranularity`, `tracePolicy`, `traceFormat`, `filmstrip`, `emitArtifactsManifest`, `captureAssertions`, `maskInputs`, `maskSelectors`, `traceResources`).
 
-**L'exhaustivité de la capture varie toutefois selon l'adaptateur** — WebdriverIO est le plus complet ; Selenium et Nightwatch couvrent le flux principal, avec les lacunes indiquées ci-dessous. La syntaxe d'activation propre à chaque framework se trouve sur la page de chaque adaptateur — voir [Selenium](/docs/devtools/selenium#trace-mode) et [Nightwatch](/docs/devtools/nightwatch#trace-mode).
+**La complétude de la capture varie toutefois selon l'adaptateur.** WebdriverIO est le plus complet ; Selenium, Nightwatch et Python couvrent le flux principal, avec les lacunes indiquées ci-dessous. La syntaxe d'activation propre à chaque framework se trouve sur la page de chaque adaptateur ; consultez [Selenium](/docs/devtools/selenium#trace-mode) et [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-L'adaptateur Python (voir les onglets **Python** sur la page [Selenium](/docs/devtools/selenium)) écrit la même archive et s'ouvre dans le même lecteur, mais ne figure pas dans ce tableau : il n'exécute aucun JavaScript dans le processus de test, de sorte que c'est le backend qui construit sa trace à partir du flux capturé, au lieu que l'adaptateur la construise dans le processus. La granularité et la rétention ont bien des équivalents Python — `--devtools-trace-granularity session|test` et `--devtools-trace-policy`, cette dernière voyant ses valeurs sensibles aux nouvelles tentatives se dégrader en `retain-on-failure`, car rien sur ce canal ne transporte de numéro de tentative. Les lignes sans équivalent Python sont celles relatives aux artefacts par test : `screenshot`, `video` et l'attachement Allure intégré. Ce qu'il capture - le voyage dans le temps du DOM, le filmstrip dense, l'arbre A11y et la superposition des éléments, les commandes, la console, le réseau, les assertions, les contrôles d'exécution et Preserve & Rerun - est décrit sur sa propre page.
+L'adaptateur Python (voir les onglets **Python** de la page [Selenium](/docs/devtools/selenium)) écrit la même archive, qui s'ouvre dans le même lecteur, et dispose de sa propre colonne dans le tableau ci-dessous. Il n'exécute aucun JavaScript dans le processus de test : c'est donc le backend qui construit la trace à partir du flux capturé, au lieu que l'adaptateur la construise en interne. La granularité et la rétention se définissent avec `--devtools-trace-granularity session|test` et `--devtools-trace-policy`, les valeurs de ce dernier qui tiennent compte des nouvelles tentatives se rabattant sur `retain-on-failure`, car rien de ce qui transite par ce canal ne transporte de numéro de tentative.
 
-| Fonctionnalité | WebdriverIO | Selenium | Nightwatch |
-|---|---|---|---|
-| Mode trace + lecteur `show-trace` | ✅ | ✅ | ✅ |
-| Voyage dans le temps du DOM (capture des mutations) | ✅ | ✅ ¹ | ✅ |
-| Onglet A11y + superposition de sélection de localisateur (lecteur de trace) | ✅ | ✅ | ✅ |
-| Détection d'une session Appium native | ✅ | ✅ | ✅ |
-| Suit une application hybride dans sa webview | ✅ | ⚠️ capacités de démarrage uniquement | ⚠️ capacités de démarrage uniquement |
-| Transcription + Copy-for-LLM | ✅ | ✅ | ✅ |
-| `screenshot` / `video` par test | ✅ Allure intégré | ✅ Allure intégré | ⚠️ production uniquement ² |
-| `tracePolicy` sensible aux nouvelles tentatives | ✅ | ✅ | ⚠️ `retain-on-failure` uniquement ³ |
-| `traceGranularity: 'test'` | ✅ | ✅ | ⚠️ Cucumber / exports-object ; le BDD `describe/it` est réduit à une tranche de session |
-| Imbrication Cucumber Feature→Scenario→Step | Scenario→Step ⁴ | ✅ complète | Feature→Scenario ⁵ |
-| Capture BiDi (console / réseau / exceptions) | ✅ auto | ✅ auto | ⚠️ sur activation (`bidi: true` + `webSocketUrl`) |
-| Screencast (filmstrip / vidéo) | CDP push | CDP push | polling uniquement |
-| Onglets A11y et Transcription | lecteur de trace uniquement | lecteur de trace uniquement | lecteur de trace uniquement |
+<!-- capability-matrix:cross-framework:start -->
+<!-- Generated by `pnpm docs:capabilities` in webdriverio/devtools from packages/conformance/src/features.ts. Do not edit by hand. -->
 
-¹ Avec BiDi, Selenium enregistre le collecteur de page au démarrage du document, de sorte que chaque document ancre son propre DOM comme le fait WebdriverIO. Sans BiDi, il se rabat sur l'injection du collecteur après chaque navigation, et dans ce cas l'instantané d'une navigation peut être en retard sur la commande qui l'a déclenchée.
-² Nightwatch ne dispose pas d'API d'attachement Allure en direct ; les artefacts par test sont donc écrits dans le répertoire de sortie de la trace et listés dans le manifeste, mais ne sont pas attachés à un test Allure.
-³ L'option `--retries` de Nightwatch relance un test en interne sans redéclencher les hooks par test du plugin, de sorte que les politiques sensibles aux nouvelles tentatives (`on-first-retry`, `retain-on-first-failure`, …) se dégradent en `retain-on-failure`.
-⁴ WebdriverIO ne transporte pas encore l'ascendance au niveau des features, son imbrication Cucumber est donc Scenario→Step.
-⁵ Nightwatch n'applique pas encore l'imbrication par étape (Feature→Scenario uniquement).
+| Fonctionnalité | WebdriverIO | Selenium | Nightwatch | Python |
+|---|---|---|---|---|
+| Mode trace + lecteur `show-trace` | ✓ | ✓ | ✓ | ✓ |
+| Mode télémétrie (manifeste d'artefacts uniquement, pour l'export OpenTelemetry) | ✓ | ✓ | ✓ | ✕ ¹ |
+| Voyage dans le temps du DOM (capture des mutations) | ✓ | ◐ ² | ◐ ² | ✓ |
+| Requêtes réseau (sessions navigateur) | ✓ | ◐ ³ | ◐ ⁴ | ✓ |
+| Feuilles de style et polices stockées dans la trace (`traceResources`, sessions navigateur) | ✓ | ✓ | ✓ | ✓ |
+| Enregistrement d'écran (`filmstrip` / vidéo) | ✓ ⁵ | ✓ ⁶ | ◐ ⁷ | ✓ ⁸ |
+| Granularité par test (`traceGranularity: 'test'`) | ✓ | ✓ | ◐ ⁹ | ✓ |
+| Rétention tenant compte des nouvelles tentatives (`tracePolicy`) | ✓ | ✓ | ◐ ¹⁰ | ◐ ¹¹ |
+| `screenshot` / `video` par test, joints à Allure | ✓ | ✓ | ◐ ¹² | ✕ ¹³ |
+| Imbrication Cucumber Feature→Scenario→Step | ◐ ¹⁴ | ✓ | ◐ ¹⁵ | ✕ ¹⁶ |
+| Capture des assertions (`captureAssertions`) | ✓ | ✓ | ◐ ¹⁷ | ✓ |
+| Capture console / réseau via BiDi | ✓ ¹⁸ | ✓ ¹⁸ | ◐ ¹⁹ | ✓ ¹⁸ |
+| HTML des chargements de page et des soumissions de formulaire dans l'onglet Network (WebDriver BiDi) | ✓ | ✓ | ◐ ¹⁹ | ✓ |
+| Onglet A11y + superposition de sélection de locator (lecteur de trace) | ✓ | ✓ | ✓ | ✓ |
+| Transcription + Copy-for-LLM (lecteur de trace) | ✓ | ✓ | ✓ | ✓ |
+| Requêtes de trace pour les agents de code (outils de trace `@wdio/mcp`, `@wdio/devtools-trace-query`) | ✓ | ✓ | ✓ | ✓ |
+| Mots de passe saisis et en-têtes d'identification masqués et expurgés (`maskInputs`, `maskSelectors`, `secrets`) | ✓ | ✓ | ✓ | ✓ |
+| Une ligne par commande dans la liste Actions | ✓ | ✓ | ✓ | ✓ |
+| Les attentes s'affichent sur une seule ligne, avec les commandes qu'elles ont émises imbriquées en dessous | ✓ | ✓ | ◐ ²⁰ | ✓ |
+| Les commandes lentes s'affichent pendant leur exécution | ✓ | ◐ ²¹ | ◐ ²¹ | ◐ ²¹ |
+| Capture d'écran sur chaque ligne de commande | ✓ | ✓ | ✓ | ✓ |
+| Logs de la console du navigateur | ✓ | ✓ | ✓ | ✓ |
+| L'onglet Source ouvre la ligne de test qui a exécuté la commande | ✓ | ✓ | ✓ | ✓ |
+| Onglet Metadata (session, capabilities, appareil) | ✓ | ✓ | ✓ | ✓ |
+| Mesures de performance sur les lignes de navigation | ✓ | ✓ | ✓ | ✓ |
+| Commande en échec dans l'onglet Errors, avec le message du navigateur | ✓ | ✓ | ✓ | ✓ |
+| Run, Rerun et Run all depuis le tableau de bord | ◐ ²² | ◐ ²² | ◐ ²² | ✓ |
+| Preserve & Rerun (comparer une exécution en échec avec sa réexécution) | ✓ | ✓ | ✓ | ✓ |
+| Les réexécutions réutilisent une session navigateur ouverte | ◐ ²³ | ✕ ²⁴ | ✕ ²⁴ | ✕ ²⁴ |
+| Rejouer une exécution en échec avec ses réponses réseau enregistrées (WebDriver BiDi) | ✓ | ✓ | ✓ | ✓ |
+| Le rejeu récupère auprès du serveur les requêtes fetch et XHR absentes de l'enregistrement | ✓ | ✓ | ✓ | ✓ |
+| Enregistrer l'ordre des événements de page et des commandes de test (`recordOrder`) | ✓ | ✓ | ✓ | ✓ |
+| Rejouer le réseau dans l'ordre enregistré (`recordOrder`) | ✓ | ✓ | ✓ | ✓ |
+| Le rejeu réseau indique s'il a suivi l'enregistrement | ✓ | ✓ | ✓ | ◐ ²⁵ |
+| La fenêtre du tableau de bord s'ouvre d'elle-même en mode live, et peut être désactivée | ◐ ²⁶ | ✓ ²⁷ | ◐ ²⁸ | ✓ ²⁹ |
+| Désactiver les captures d'écran par commande (`captureScreenshots`) | ✕ ³⁰ | ✓ | ✕ ³¹ | ✕ ³² |
+| Forcer le navigateur de test en mode headless (`headless`) | ✕ ³³ | ◐ ³⁴ | ✕ ³³ | ✕ ³³ |
+| Safari maintenu au premier plan pour que les saisies aboutissent (mode live) | ◐ ³⁵ | ✓ ³⁶ | ◐ ³⁵ | ◐ ³⁵ |
+| Sortie de trace non compressée (`traceFormat: 'ndjson-directory'`) | ✓ | ✓ | ✓ | ✕ ³⁷ |
+| Manifeste d'artefacts pour la CI et les reporters (`emitArtifactsManifest`) | ✓ | ✓ | ◐ ³⁸ | ✕ ³⁹ |
+| Envoyer les manifestes d'artefacts vers OpenTelemetry en fin d'exécution (`otel`) | ✓ | ✕ ⁴⁰ | ✕ ⁴⁰ | ✕ ³⁹ |
+| Affiche l'emplacement où chaque trace conservée a été écrite | ✓ ⁴¹ | ◐ ⁴² | ◐ ⁴² | ◐ ⁴³ |
+| Réseau sans BiDi (Safari, navigateurs mobiles Appium) | ◐ ⁴⁴ | ◐ ⁴⁴ | ◐ ⁴⁴ | ◐ ⁴⁴ |
+
+✓ pris en charge. ◐ partiel. ✕ non pris en charge. Un numéro renvoie à sa note sous le tableau. Chaque cellule prise en charge est validée par la suite de conformance inter-adaptateurs, un test nommé ou une vérification manuelle, répertoriés dans [la liste des fonctionnalités](https://github.com/webdriverio/devtools/blob/main/packages/conformance/src/features.ts).
+
+¹ L'adaptateur Python n'écrit aucun manifeste d'artefacts ; il n'a donc pas de mode télémétrie.
+
+² Sans BiDi (Safari, Appium), le collecteur de page est injecté après chaque navigation ; une page que le test quitte en quelques dizaines de millisecondes n'est donc jamais capturée.
+
+³ Sans BiDi, une page que le test quitte en quelques dizaines de millisecondes n'est jamais vidée ; ses requêtes ne sont donc pas listées.
+
+⁴ Sans BiDi (`bidi: true`) ni le journal de performance de Chrome (`goog:loggingPrefs`), une page que le test quitte en quelques dizaines de millisecondes n'est jamais vidée ; ses requêtes ne sont donc pas listées.
+
+⁵ Chrome diffuse via CDP ; les autres navigateurs fonctionnent par interrogation périodique.
+
+⁶ Chromium diffuse via CDP ; les autres navigateurs fonctionnent par interrogation périodique.
+
+⁷ Nightwatch n'expose aucun accès CDP stable ; les images proviennent donc d'un appel `takeScreenshot` toutes les 200 ms.
+
+⁸ Chromium diffuse via CDP ; les autres navigateurs capturent une image par commande qui modifie la page, ainsi que lors des interrogations d'attente et des lectures, au plus toutes les 200 ms.
+
+⁹ Nightwatch déclenche les hooks globaux `beforeEach` / `afterEach` une seule fois par module de test pour les tests `describe/it` et les tests de type exports-object ; ceux-ci sont donc regroupés en une seule tranche associée au premier test. Les scénarios Cucumber obtiennent de véritables tranches par test.
+
+¹⁰ Pour les tests `describe/it` et de type exports-object, `--retries` réexécute un cas de test en interne sans redéclencher les hooks par test ; les autres politiques se comportent donc comme `retain-on-failure`. Les scénarios Cucumber enregistrent chaque tentative.
+
+¹¹ Rien de ce qu'envoie l'adaptateur Python ne transporte de numéro de tentative ; les politiques tenant compte des nouvelles tentatives se comportent donc comme `retain-on-failure`.
+
+¹² Nightwatch ne dispose d'aucune API de pièce jointe Allure en direct ; les captures d'écran et vidéos par test sont donc écrites sur le disque et listées dans le manifeste, mais pas jointes.
+
+¹³ L'adaptateur Python n'a pas encore d'options `screenshot` / `video` ni de pièce jointe Allure.
+
+¹⁴ Le service n'enregistre pas la feature parente d'un scénario ; la trace imbrique donc Scenario→Step.
+
+¹⁵ Les steps Nightwatch ne sont pas marqués comme groupes imbriqués ; la trace imbrique donc Feature→Scenario.
+
+¹⁶ L'adaptateur Python ne marque aucun groupe Feature ni Step ; un scénario pytest-bdd est donc un groupe de test à plat, sans Feature parente ni Steps enfants.
+
+¹⁷ Les lignes `assert.*`, `verify.*` et `node:assert` réussissent et échouent ; l'API `expect` de Nightwatch ne produit aucune ligne.
+
+¹⁸ Activé automatiquement lorsque la session prend en charge BiDi.
+
+¹⁹ Nightwatch l'active avec `bidi: true` et `webSocketUrl: true` dans les capabilities.
+
+²⁰ Une ligne `waitUntil` contient les commandes émises par sa condition ; une ligne `waitForElement*` ne contient rien, car Nightwatch interroge l'élément via son propre transport plutôt que via `browser`.
+
+²¹ Une attente s'affiche comme en cours dès son démarrage ; un chargement de page ou un clic s'affiche une fois terminé.
+
+²² Sous Cucumber, un step Gherkin n'a pas de filtre CLI propre ; le tableau de bord réexécute donc des scénarios et des features, pas des steps individuels.
+
+²³ En mode live avec une seule capability, la réexécution d'un test ou d'une suite Mocha ou Jasmine se fait dans une session navigateur maintenue ouverte pour son fichier de spec ; les réexécutions Run all, Cucumber et multiremote démarrent un nouveau navigateur. Désactivez ce comportement avec `warmReruns: false`.
+
+²⁴ Chaque réexécution lance la commande de test, son driver et un nouveau navigateur.
+
+²⁵ Indique les réponses enregistrées qu'il a servies ainsi que les événements et commandes enregistrés qu'il a suivis, mais ne compare aucune page avec l'enregistrement : son planificateur n'effectue aucune vérification de page.
+
+²⁶ Le service ouvre toujours le tableau de bord en mode live ; `devtoolsCapabilities` choisit son navigateur mais ne permet pas de l'ignorer.
+
+²⁷ Désactivez-le avec `openUi: false`.
+
+²⁸ Nightwatch ouvre toujours le tableau de bord en mode live.
+
+²⁹ Désactivez-le avec `DEVTOOLS_OPEN=0`.
+
+³⁰ Aucune option : chaque ligne de commande prend une capture d'écran, sauf sur Appium, où seules les sessions natives en mode live le font.
+
+³¹ Aucune option : chaque ligne de commande prend une capture d'écran.
+
+³² Aucune option : en mode live, chaque ligne de commande prend une capture d'écran ; en mode trace, chaque ligne d'une commande qui modifie la page le fait.
+
+³³ Aucune option : définissez le mode headless dans les capabilities du navigateur, comme pour toute exécution.
+
+³⁴ L'option ajoute `--headless=old` uniquement à `goog:chromeOptions` ; les autres navigateurs restent donc avec interface graphique. Définissez leur propre capability headless.
+
+³⁵ Place Safari au premier plan une seule fois après le démarrage de la session (mode live, macOS local) ; un clic émis après qu'une autre fenêtre est passée au premier plan peut donc encore n'aboutir nulle part.
+
+³⁶ Place Safari au premier plan avant chaque clic sur un élément, saisie, effacement et soumission.
+
+³⁷ L'adaptateur Python n'a pas d'option pour cela et n'envoie aucun format dans sa requête d'export ; le backend écrit donc un zip.
+
+³⁸ Nightwatch n'a aucun signal Allure en direct permettant d'activer le manifeste automatiquement ; il reste donc optionnel.
+
+³⁹ L'adaptateur Python n'écrit aucun manifeste d'artefacts.
+
+⁴⁰ Non intégré à cet adaptateur ; effectuez l'envoi avec la CLI wdio-otel après l'exécution.
+
+⁴¹ Affiché sur stdout quel que soit le `logLevel`.
+
+⁴² Journalise le chemin au niveau info via le logger de l'adaptateur au lieu de l'afficher ; une exécution qui masque les messages info ne l'affiche donc pas.
+
+⁴³ Journalise le chemin (le dossier, pour les traces par test) au niveau info via le module `logging` de Python, qui masque les messages info à moins que l'exécution ne les active (`--log-cli-level=INFO` sous pytest).
+
+⁴⁴ Les appels fetch et XHR incluent les en-têtes et les corps ; tous les autres chargements proviennent du tampon Resource Timing de la page, avec la durée et la taille mais sans en-têtes ni corps, et sans statut sur Safari.
+
+<!-- capability-matrix:cross-framework:end -->

@@ -69,7 +69,7 @@ await browser.ocrSetValue({
 
 <Option type="boolean" default="false" required="no">
 
-Se o valor também precisa ser enviado no campo de entrada. Isso significa que um "ENTER" será enviado ao final da string.
+Se o valor também precisa ser submetido no campo de entrada. Isso significa que um "ENTER" será enviado ao final da string.
 
 </Option>
 #### Exemplo
@@ -95,7 +95,7 @@ Esta é a duração do clique. Se quiser, você também pode criar um "clique lo
 await browser.ocrSetValue({
     text: "WebdriverIO",
     value: "The Value",
-    clickDuration: 3000, // Isso equivale a 3 segundos
+    clickDuration: 3000, // Isso é 3 segundos
 });
 ```
 
@@ -175,7 +175,7 @@ await browser.ocrSetValue({
 
 <Option type="object" required="no">
 
-Você pode clicar na tela em uma posição relativa ao elemento correspondente. Isso pode ser feito com base em pixels relativos `above` (acima), `right` (à direita), `below` (abaixo) ou `left` (à esquerda) do elemento correspondente
+Você pode clicar na tela em uma posição relativa ao elemento correspondente. Isso pode ser feito com base em pixels relativos `above`, `right`, `below` ou `left` do elemento correspondente
 
 :::note
 
@@ -197,7 +197,7 @@ As seguintes combinações **NÃO** são permitidas
 
 <Option type="number" required="no">
 
-Clica x pixels `above` (acima) do elemento correspondente.
+Clica x pixels acima (`above`) do elemento correspondente.
 
 </Option>
 ##### Exemplo
@@ -216,7 +216,7 @@ await browser.ocrSetValue({
 
 <Option type="number" required="no">
 
-Clica x pixels à `right` (direita) do elemento correspondente.
+Clica x pixels à direita (`right`) do elemento correspondente.
 
 </Option>
 ##### Exemplo
@@ -235,7 +235,7 @@ await browser.ocrSetValue({
 
 <Option type="number" required="no">
 
-Clica x pixels `below` (abaixo) do elemento correspondente.
+Clica x pixels abaixo (`below`) do elemento correspondente.
 
 </Option>
 ##### Exemplo
@@ -254,7 +254,7 @@ await browser.ocrSetValue({
 
 <Option type="number" required="no">
 
-Clica x pixels à `left` (esquerda) do elemento correspondente.
+Clica x pixels à esquerda (`left`) do elemento correspondente.
 
 </Option>
 ##### Exemplo
@@ -277,7 +277,7 @@ Você pode alterar a lógica fuzzy para encontrar texto com as seguintes opçõe
 
 <Option type="number" default="100" required="no">
 
-Determina o quão próxima a correspondência deve estar da localização fuzzy (especificada por location). Uma correspondência exata de letras que esteja a distance caracteres de distância da localização fuzzy seria pontuada como uma não correspondência completa. Uma distância de 0 exige que a correspondência esteja exatamente na localização especificada. Uma distância de 1000 exigiria que uma correspondência perfeita estivesse a até 800 caracteres da localização para ser encontrada usando um threshold de 0.8.
+Determina o quão próxima a correspondência deve estar da localização fuzzy (especificada por location). Uma correspondência exata de letras que esteja a distance caracteres de distância da localização fuzzy seria pontuada como uma não correspondência completa. Uma distância de 0 exige que a correspondência esteja na localização exata especificada. Uma distância de 1000 exigiria que uma correspondência perfeita estivesse a até 800 caracteres da localização para ser encontrada usando um threshold de 0.8.
 
 </Option>
 ##### Exemplo
@@ -353,7 +353,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="2" required="no">
 
-Somente as correspondências cujo comprimento exceda este valor serão retornadas. (Por exemplo, se você quiser ignorar correspondências de um único caractere no resultado, defina como 2)
+Apenas as correspondências cujo comprimento exceda este valor serão retornadas. (Por exemplo, se você quiser ignorar correspondências de um único caractere no resultado, defina como 2)
 
 </Option>
 ##### Exemplo

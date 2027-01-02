@@ -1,13 +1,14 @@
 ---
 id: vue
 title: Vue.js
+description: "Налаштуйте браузерний раннер WebdriverIO для Vue.js, пишіть тести компонентів за допомогою Testing Library та тестуйте асинхронні компоненти й застосунки Nuxt."
 ---
 
-[Vue.js](https://vuejs.org/) - це зручний, продуктивний та універсальний фреймворк для створення веб-інтерфейсів. Ви можете тестувати компоненти Vue.js безпосередньо в реальному браузері за допомогою WebdriverIO та його [браузерного запускача](/docs/runner#browser-runner).
+[Vue.js](https://vuejs.org/) — це доступний, продуктивний і універсальний фреймворк для створення вебінтерфейсів користувача. Ви можете тестувати компоненти Vue.js безпосередньо в реальному браузері за допомогою WebdriverIO та його [браузерного раннера](/docs/runner#browser-runner).
 
 ## Налаштування
 
-Щоб налаштувати WebdriverIO у вашому проекті Vue.js, дотримуйтеся [інструкцій](/docs/component-testing#set-up) у нашій документації з тестування компонентів. Переконайтеся, що обрали `vue` як пресет у параметрах вашого запускача, наприклад:
+Щоб налаштувати WebdriverIO у вашому проєкті Vue.js, дотримуйтесь [інструкцій](/docs/component-testing#set-up) у нашій документації з тестування компонентів. Переконайтеся, що ви вибрали `vue` як пресет у параметрах раннера, наприклад:
 
 ```js
 // wdio.conf.js
@@ -22,17 +23,17 @@ export const config = {
 
 :::info
 
-Якщо ви вже використовуєте [Vite](https://vitejs.dev/) як сервер розробки, ви також можете повторно використовувати вашу конфігурацію з `vite.config.ts` у вашій конфігурації WebdriverIO. Для отримання додаткової інформації див. `viteConfig` у [опціях запускача](/docs/runner#runner-options).
+Якщо ви вже використовуєте [Vite](https://vitejs.dev/) як сервер розробки, ви також можете просто повторно використати свою конфігурацію з `vite.config.ts` у конфігурації WebdriverIO. Для отримання додаткової інформації дивіться `viteConfig` у [параметрах раннера](/docs/runner#runner-options).
 
 :::
 
-Пресет Vue вимагає встановлення `@vitejs/plugin-vue`. Також ми рекомендуємо використовувати [Testing Library](https://testing-library.com/) для рендерингу компонента на тестовій сторінці. Для цього вам потрібно встановити наступні додаткові залежності:
+Пресет Vue потребує встановлення `@vitejs/plugin-vue`. Також ми рекомендуємо використовувати [Testing Library](https://testing-library.com/) для рендерингу компонента на тестовій сторінці. Тому вам потрібно встановити такі додаткові залежності:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 ```
 
-Потім ви можете запустити тести за допомогою:
+Потім ви можете запустити тести, виконавши:
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -40,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## Написання тестів
 
-Припустимо, у вас є наступний компонент Vue.js:
+Припустимо, у вас є такий компонент Vue.js:
 
 ```tsx title="./components/Component.vue"
 <template>
@@ -65,7 +66,7 @@ export default {
 </script>
 ```
 
-У вашому тесті відрендеріть компонент у DOM і запустіть перевірки на ньому. Ми рекомендуємо використовувати або [`@vue/test-utils`](https://test-utils.vuejs.org/), або [`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/) для підключення компонента до тестової сторінки. Для взаємодії з компонентом використовуйте команди WebdriverIO, оскільки вони поводяться більш наближено до реальних взаємодій користувача, наприклад:
+У своєму тесті відрендеріть компонент у DOM і виконайте над ним перевірки. Ми рекомендуємо використовувати [`@vue/test-utils`](https://test-utils.vuejs.org/) або [`@testing-library/vue`](https://testing-library.com/docs/vue-testing-library/intro/), щоб приєднати компонент до тестової сторінки. Для взаємодії з компонентом використовуйте команди WebdriverIO, оскільки вони поводяться ближче до реальних дій користувача, наприклад:
 
 
 <Tabs
@@ -84,18 +85,18 @@ import Component from './components/Component.vue'
 
 describe('Vue Component Testing', () => {
     it('increments value on click', async () => {
-        // The render method returns a collection of utilities to query your component.
+        // Метод render повертає набір утиліт для запитів до вашого компонента.
         const wrapper = mount(Component, { attachTo: document.body })
         expect(wrapper.text()).toContain('Times clicked: 0')
 
         const button = await $('aria/increment')
 
-        // Dispatch a native click event to our button element.
+        // Надсилаємо нативну подію кліку нашому елементу кнопки.
         await button.click()
         await button.click()
 
         expect(wrapper.text()).toContain('Times clicked: 2')
-        await expect($('p=Times clicked: 2')).toExist() // same assertion with WebdriverIO
+        await expect($('p=Times clicked: 2')).toExist() // та сама перевірка з WebdriverIO
     })
 })
 ```
@@ -110,21 +111,21 @@ import Component from './components/Component.vue'
 
 describe('Vue Component Testing', () => {
     it('increments value on click', async () => {
-        // The render method returns a collection of utilities to query your component.
+        // Метод render повертає набір утиліт для запитів до вашого компонента.
         const { getByText } = render(Component)
 
-        // getByText returns the first matching node for the provided text, and
-        // throws an error if no elements match or if more than one match is found.
+        // getByText повертає перший вузол, що відповідає вказаному тексту, і
+        // викидає помилку, якщо жоден елемент не збігається або знайдено більше одного збігу.
         getByText('Times clicked: 0')
 
         const button = await $(getByText('increment'))
 
-        // Dispatch a native click event to our button element.
+        // Надсилаємо нативну подію кліку нашому елементу кнопки.
         await button.click()
         await button.click()
 
-        getByText('Times clicked: 2') // assert with Testing Library
-        await expect($('p=Times clicked: 2')).toExist() // assert with WebdriverIO
+        getByText('Times clicked: 2') // перевірка з Testing Library
+        await expect($('p=Times clicked: 2')).toExist() // перевірка з WebdriverIO
     })
 })
 ```
@@ -132,11 +133,11 @@ describe('Vue Component Testing', () => {
 </TabItem>
 </Tabs>
 
-Ви можете знайти повний приклад набору тестів компонентів WebdriverIO для Vue.js у нашому [репозиторії прикладів](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
+Повний приклад набору тестів компонентів WebdriverIO для Vue.js ви можете знайти в нашому [репозиторії прикладів](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
 
-## Тестування Асинхронних Компонентів у Vue3
+## Тестування асинхронних компонентів у Vue3
 
-Якщо ви використовуєте Vue v3 і тестуєте [асинхронні компоненти](https://vuejs.org/guide/built-ins/suspense.html#async-setup), такі як:
+Якщо ви використовуєте Vue v3 і тестуєте [асинхронні компоненти](https://vuejs.org/guide/built-ins/suspense.html#async-setup), як-от наведений нижче:
 
 ```vue
 <script setup>
@@ -149,7 +150,7 @@ const posts = await res.json()
 </template>
 ```
 
-Ми рекомендуємо використовувати [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) і невеликий обгортку suspense для відтворення компонента. На жаль, [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) ще не підтримує це. Створіть файл `helper.ts` з наступним вмістом:
+Ми рекомендуємо використовувати [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) і невелику обгортку suspense, щоб відрендерити компонент. На жаль, [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) поки що не підтримує цього. Створіть файл `helper.ts` з таким вмістом:
 
 ```ts
 import { mount, type VueWrapper as VueWrapperImport } from '@vue/test-utils'
@@ -190,7 +191,7 @@ export function renderAsyncComponent(vueComponent: ReturnType<typeof defineCompo
 }
 ```
 
-Потім імпортуйте і тестуйте компонент так:
+Потім імпортуйте та протестуйте компонент таким чином:
 
 ```ts
 import { $, expect } from '@wdio/globals'
@@ -216,38 +217,38 @@ describe('Testing Async Components', () => {
 
 ## Тестування компонентів Vue у Nuxt
 
-Якщо ви використовуєте веб-фреймворк [Nuxt](https://nuxt.com/), WebdriverIO автоматично включить функцію [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) і зробить тестування ваших компонентів Vue і сторінок Nuxt простим. Однак будь-які [модулі Nuxt](https://nuxt.com/modules), які ви можете визначити у своїй конфігурації та які потребують контексту додатка Nuxt, не можуть підтримуватися.
+Якщо ви використовуєте вебфреймворк [Nuxt](https://nuxt.com/), WebdriverIO автоматично ввімкне функцію [автоімпорту](https://nuxt.com/docs/guide/concepts/auto-imports) і спростить тестування ваших компонентів Vue та сторінок Nuxt. Однак будь-які [модулі Nuxt](https://nuxt.com/modules), які ви можете визначити у своїй конфігурації і які потребують контексту застосунку Nuxt, не можуть підтримуватися.
 
-__Причини для цього:__
-- WebdriverIO не може ініціювати додаток Nuxt виключно в середовищі браузера
-- Наявність тестів компонентів, які занадто сильно залежать від середовища Nuxt, створює складність, і ми рекомендуємо запускати ці тести як e2e-тести
+__Причини цього такі:__
+- WebdriverIO не може ініціалізувати застосунок Nuxt лише в середовищі браузера
+- Надмірна залежність тестів компонентів від середовища Nuxt створює складність, тому ми рекомендуємо запускати такі тести як e2e-тести
 
 :::info
 
-WebdriverIO також надає службу для запуску e2e-тестів у додатках Nuxt, див. [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service) для отримання інформації.
+WebdriverIO також надає сервіс для запуску e2e-тестів у застосунках Nuxt, дивіться [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service) для отримання інформації.
 
 :::
 
-### Мокінг вбудованих композаблів
+### Мокування вбудованих composables
 
-Якщо ваш компонент використовує нативний композабл Nuxt, наприклад [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO автоматично мокує ці функції та дозволяє вам змінювати їхню поведінку або виконувати перевірки проти них, наприклад:
+Якщо ваш компонент використовує нативний composable Nuxt, наприклад [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO автоматично замокає ці функції та дозволить вам змінювати їхню поведінку або виконувати перевірки щодо них, наприклад:
 
 ```ts
 import { mocked } from '@wdio/browser-runner'
 
-// e.g. your component uses calls `useNuxtData` the following way
+// наприклад, ваш компонент викликає `useNuxtData` таким чином
 // `const { data: posts } = useNuxtData('posts')`
-// in your test you can assert against it
+// у своєму тесті ви можете виконати перевірку щодо нього
 expect(useNuxtData).toBeCalledWith('posts')
-// and change their behavior
+// і змінити його поведінку
 mocked(useNuxtData).mockReturnValue({
     data: [...]
 })
 ```
 
-### Обробка композаблів сторонніх розробників
+### Обробка сторонніх composables
 
-Усі [модулі сторонніх розробників](https://nuxt.com/modules), які можуть покращити ваш проект Nuxt, не можуть автоматично бути мокованими. У таких випадках вам потрібно мокувати їх вручну, наприклад, якщо ваш додаток використовує плагін модуля [Supabase](https://nuxt.com/modules/supabase):
+Усі [сторонні модулі](https://nuxt.com/modules), які можуть розширити можливості вашого проєкту Nuxt, не можуть бути замоковані автоматично. У таких випадках вам потрібно замокати їх вручну, наприклад, якщо ваш застосунок використовує плагін модуля [Supabase](https://nuxt.com/modules/supabase):
 
 ```js title=""
 export default defineNuxtConfig({
@@ -259,19 +260,19 @@ export default defineNuxtConfig({
 });
 ```
 
-і ви створюєте екземпляр Supabase десь у своїх композаблах, наприклад:
+і ви створюєте екземпляр Supabase десь у своїх composables, наприклад:
 
 ```ts
 const superbase = useSupabaseClient()
 ```
 
-тест не вдасться через:
+тест завершиться невдачею через:
 
 ```
 ReferenceError: useSupabaseClient is not defined
 ```
 
-Тут ми рекомендуємо або мокувати весь модуль, який використовує функцію `useSupabaseClient`, або створити глобальну змінну, яка мокує цю функцію, наприклад:
+У цьому випадку ми рекомендуємо або замокати весь модуль, який використовує функцію `useSupabaseClient`, або створити глобальну змінну, яка мокає цю функцію, наприклад:
 
 ```ts
 import { fn } from '@wdio/browser-runner'

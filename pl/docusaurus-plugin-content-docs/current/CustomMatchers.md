@@ -1,10 +1,10 @@
 ---
 id: custommatchers
 title: Niestandardowe matchery
-description: "Rejestruj niestandardowe matchery przeglądarki i elementów za pomocą expect.extend oraz dodawaj dla nich typy TypeScript."
+description: "Rejestruj niestandardowe matchery dla przeglądarki i elementów za pomocą expect.extend oraz dodawaj dla nich typy TypeScript."
 ---
 
-WebdriverIO używa biblioteki asercji [`expect`](https://webdriver.io/docs/api/expect-webdriverio) w stylu Jest, która zawiera specjalne funkcje i niestandardowe matchery przeznaczone do uruchamiania testów webowych i mobilnych. Chociaż biblioteka matcherów jest obszerna, z pewnością nie pasuje do wszystkich możliwych sytuacji. Dlatego możliwe jest rozszerzenie istniejących matcherów o własne, zdefiniowane przez Ciebie.
+WebdriverIO używa biblioteki asercji [`expect`](https://webdriver.io/docs/api/expect-webdriverio) w stylu Jest, która oferuje specjalne funkcje i niestandardowe matchery przeznaczone do uruchamiania testów webowych i mobilnych. Choć biblioteka matcherów jest obszerna, z pewnością nie obejmuje wszystkich możliwych sytuacji. Dlatego możliwe jest rozszerzenie istniejących matcherów o niestandardowe matchery zdefiniowane przez Ciebie.
 
 :::warning
 
@@ -14,7 +14,7 @@ Chociaż obecnie nie ma różnicy w sposobie definiowania matcherów specyficzny
 
 :::info Jasmine
 
-W przypadku frameworka Jasmine wywołaj `expect.extend` w pliku spec lub w hooku `before`, zanim testy zostaną uruchomione. Matchery stają się asynchronicznymi matcherami Jasmine, więc używaj z nimi `await`. Matcher o nazwie synchronicznego matchera Jasmine działa tylko dla wartości WebdriverIO, podobnie jak matchery WebdriverIO. Niestandardowe matchery asymetryczne (`expect.myMatcher()`) nie są dostępne. Możesz także użyć `jasmine.addMatchers` dla matchera synchronicznego lub `jasmine.addAsyncMatchers` dla matchera asynchronicznego, zobacz [samouczek Jasmine dotyczący niestandardowych matcherów](https://jasmine.github.io/tutorials/custom_matchers).
+W przypadku frameworka Jasmine wywołaj `expect.extend` w pliku spec lub w hooku `before`, przed uruchomieniem testów. Matchery stają się asynchronicznymi matcherami Jasmine, więc używaj z nimi `await`. Matcher o nazwie synchronicznego matchera Jasmine działa tylko dla wartości WebdriverIO, podobnie jak matchery WebdriverIO. Niestandardowe matchery asymetryczne (`expect.myMatcher()`) nie są dostępne. Możesz również użyć `jasmine.addMatchers` dla matchera synchronicznego lub `jasmine.addAsyncMatchers` dla matchera asynchronicznego, zobacz [samouczek Jasmine dotyczący niestandardowych matcherów](https://jasmine.github.io/tutorials/custom_matchers).
 
 :::
 
@@ -26,7 +26,7 @@ Aby zarejestrować niestandardowy matcher przeglądarki, wywołaj `extend` na ob
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L3-L18
 ```
 
-Jak pokazano w przykładzie, funkcja matchera przyjmuje jako pierwszy parametr oczekiwany obiekt, np. obiekt przeglądarki lub elementu, a jako drugi oczekiwaną wartość. Następnie możesz użyć matchera w następujący sposób:
+Jak pokazano w przykładzie, funkcja matchera przyjmuje jako pierwszy parametr sprawdzany obiekt, np. obiekt przeglądarki lub elementu, a jako drugi oczekiwaną wartość. Następnie możesz użyć matchera w następujący sposób:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
@@ -34,7 +34,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 
 ## Niestandardowe matchery elementów
 
-Matchery elementów nie różnią się od niestandardowych matcherów przeglądarki. Oto przykład, jak utworzyć niestandardowy matcher do sprawdzania aria-label elementu:
+Matchery elementów nie różnią się od niestandardowych matcherów przeglądarki. Oto przykład, jak utworzyć niestandardowy matcher do sprawdzania atrybutu aria-label elementu:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L20-L38
@@ -46,9 +46,9 @@ Pozwala to wywołać asercję w następujący sposób:
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## Obsługa TypeScript
+## Wsparcie dla TypeScript
 
-Jeśli używasz TypeScript, wymagany jest jeszcze jeden krok, aby zapewnić bezpieczeństwo typów niestandardowych matcherów. Rozszerzając interfejs `Matcher` o własne matchery, wszystkie problemy z typami znikają:
+Jeśli używasz TypeScript, wymagany jest jeszcze jeden krok, aby zapewnić bezpieczeństwo typów dla Twoich niestandardowych matcherów. Po rozszerzeniu interfejsu `Matcher` o Twoje niestandardowe matchery wszystkie problemy z typami znikną:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L40-L47
@@ -60,7 +60,7 @@ Jeśli utworzyłeś niestandardowy [matcher asymetryczny](https://jestjs.io/docs
 declare global {
   namespace ExpectWebdriverIO {
     interface AsymmetricMatchers {
-      myCustomMatcher(value: string): ExpectWebdriverIO.PartialMatcher;
+      myCustomMatcher(value: string): ExpectWebdriverIO.PartialMatcher<string>;
     }
   }
 }

@@ -7,11 +7,11 @@ description: "Zainstaluj WebdriverIO DevTools i uruchom swój pierwszy test w tr
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-WebdriverIO DevTools zapewnia Twoim testom przeglądarkowym end-to-end interfejs narzędzi deweloperskich do uruchamiania, debugowania i analizowania automatyzacji — odtwarzanie DOM, zrzuty ekranu dla każdej komendy, przechwytywanie ruchu sieciowego i konsoli oraz nagrania ekranu sesji. Działa w dwóch trybach. **Tryb na żywo** otwiera interaktywny [panel](/docs/devtools/dashboard) w oknie przeglądarki podczas wykonywania testów, dzięki czemu możesz je obserwować i ponownie uruchamiać w czasie rzeczywistym. **Tryb śledzenia** pomija interfejs i zapisuje przenośny, działający offline [artefakt śledzenia](/docs/devtools/wdio/trace-mode) (`trace.zip`), który możesz później otworzyć w odtwarzaczu `show-trace` — idealne rozwiązanie dla CI. Ta strona pozwoli Ci szybko rozpocząć pracę w trybie na żywo; tryb śledzenia to tylko jedna opcja więcej.
+WebdriverIO DevTools zapewnia Twoim end-to-endowym testom przeglądarkowym interfejs narzędzi deweloperskich do uruchamiania, debugowania i analizowania automatyzacji — odtwarzanie DOM, zrzuty ekranu dla każdej komendy, przechwytywanie ruchu sieciowego i konsoli oraz nagrania ekranu sesji. Działa w dwóch trybach. **Tryb na żywo** otwiera interaktywny [dashboard](/docs/devtools/dashboard) w oknie przeglądarki podczas wykonywania testów, dzięki czemu możesz je obserwować i ponownie uruchamiać w czasie rzeczywistym. **Tryb śledzenia** pomija interfejs i zapisuje przenośny, działający offline [artefakt śledzenia](/docs/devtools/wdio/trace-mode) (`trace.zip`), który możesz później otworzyć w odtwarzaczu `show-trace` — idealne rozwiązanie dla CI. Ta strona szybko wprowadzi Cię w tryb na żywo; tryb śledzenia to kwestia jednej opcji.
 
 ## Instalacja i pierwsze uruchomienie
 
-Wybierz swój adapter, zainstaluj go i dodaj poniższą minimalną konfigurację. Uruchom testy jak zwykle — panel DevTools otworzy się automatycznie w nowym oknie przeglądarki.
+Wybierz swój adapter, zainstaluj go i dodaj poniższą minimalną konfigurację. Uruchom testy jak zwykle — dashboard DevTools otworzy się automatycznie w nowym oknie przeglądarki.
 
 <Tabs
 defaultValue="wdio"
@@ -19,6 +19,7 @@ values={[
 {label: 'WebdriverIO', value: 'wdio'},
 {label: 'Selenium', value: 'selenium'},
 {label: 'Nightwatch', value: 'nightwatch'},
+{label: 'Python', value: 'python'},
 ]}
 >
 <TabItem value="wdio">
@@ -49,7 +50,7 @@ Działa z Mocha, Jest, Cucumber lub zwykłym skryptem `node` — wtyczka automat
 npm install @wdio/selenium-devtools
 ```
 
-Dodaj pojedynczy import i jedno wywołanie `configure` na początku pliku testowego (przykład dla Mocha):
+Dodaj jeden import i jedno wywołanie `configure` na początku pliku testowego (przykład dla Mocha):
 
 ```js
 // tests/example.test.js
@@ -86,7 +87,7 @@ Uruchom go — interfejs DevTools otworzy się w nowym oknie Chrome:
 mocha --timeout 60000 tests/example.test.js
 ```
 
-Zobacz [stronę Selenium](/docs/devtools/selenium), aby poznać konfigurację dla Jest, Cucumber i zwykłego Node.
+Konfiguracje dla Jest, Cucumber i zwykłego Node znajdziesz na [stronie Selenium](/docs/devtools/selenium).
 
 </TabItem>
 <TabItem value="nightwatch">
@@ -97,7 +98,7 @@ Zainstaluj adapter:
 npm install @wdio/nightwatch-devtools
 ```
 
-Podłącz go do konfiguracji Nightwatch poprzez `globals` — bez potrzeby zmian w plikach testowych:
+Podłącz go do konfiguracji Nightwatch poprzez `globals` — bez zmian w plikach testowych:
 
 ```js
 // nightwatch.conf.cjs
@@ -125,13 +126,34 @@ Uruchom testy jak zwykle — interfejs DevTools otworzy się automatycznie:
 nightwatch
 ```
 
-Zobacz [stronę Nightwatch](/docs/devtools/nightwatch), aby poznać konfigurację dla Cucumber/BDD.
+Konfigurację Cucumber/BDD znajdziesz na [stronie Nightwatch](/docs/devtools/nightwatch).
+
+</TabItem>
+<TabItem value="python">
+
+Wymaga Pythona 3.10+, `selenium>=4.44` oraz Node.js 22.23.4+, 24.22.1+ lub 26.15.1+ w `PATH` (backend dashboardu jest aplikacją Node). Zainstaluj adapter, a następnie jednorazowo backend:
+
+```bash
+pip install selenium-devtools-py
+selenium-devtools install-backend
+```
+
+W przypadku pytest nic nie trafia do plików testowych. Włącz przechwytywanie za pomocą flagi:
+
+```bash
+pytest --devtools tests/          # dashboard na żywo
+pytest --devtools-trace tests/    # zamiast tego zapisz archiwum śledzenia
+```
+
+Zwykłe skrypty, opcje ini i zmienne środowiskowe opisano w zakładkach Python na [stronie Selenium](/docs/devtools/selenium).
 
 </TabItem>
 </Tabs>
 
-## Kolejne kroki
+## Następne kroki
 
+- **Debugowanie nieudanego testu**: przewodniki krok po kroku dla [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) i [Nightwatch](/docs/devtools/debug-nightwatch-tests), na Twojej maszynie i w CI.
 - **[Tryb śledzenia](/docs/devtools/wdio/trace-mode)** — ustaw `mode: 'trace'`, aby pominąć interfejs i wygenerować przenośny, działający offline artefakt śledzenia dla CI.
-- **[Dokumentacja konfiguracji](/docs/devtools/reference)** — wszystkie opcje dla wszystkich trzech adapterów.
+- **[Dokumentacja konfiguracji](/docs/devtools/reference)**: wszystkie opcje dla wszystkich adapterów.
+- **[Testowanie mobilne](/docs/devtools/mobile)**: przechwytywanie sesji Appium.
 - **Frameworki** — pełne przewodniki dla poszczególnych adapterów: [WebdriverIO](/docs/devtools/wdio), [Selenium](/docs/devtools/selenium), [Nightwatch](/docs/devtools/nightwatch).

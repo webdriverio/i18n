@@ -3,7 +3,7 @@ id: globals
 title: Zmienne globalne
 ---
 
-W Twoich plikach testowych WebdriverIO umieszcza każdą z tych metod i obiektów w środowisku globalnym. Nie musisz niczego importować, aby z nich korzystać. Jeśli jednak wolisz jawne importy, możesz użyć `import { browser, $, $$, expect } from '@wdio/globals'` i ustawić `injectGlobals: false` w swojej konfiguracji WDIO.
+W plikach testowych WebdriverIO umieszcza każdą z tych metod i obiektów w środowisku globalnym. Nie musisz niczego importować, aby z nich korzystać. Jeśli jednak wolisz jawne importy, możesz użyć `import { browser, $, $$, expect } from '@wdio/globals'` i ustawić `injectGlobals: false` w konfiguracji WDIO.
 
 Następujące obiekty globalne są ustawiane, jeśli nie skonfigurowano inaczej:
 

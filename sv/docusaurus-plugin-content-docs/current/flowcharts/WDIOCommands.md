@@ -3,7 +3,7 @@ id: wdiocommands
 title: WDIO-kommandon
 description: "Följ flödesscheman över hur kommandona run, repl, install och config i @wdio/cli tolkar argument och körs."
 ---
-Detta flödesschema ger en övergripande bild av kommandona run, repl, config och install i @wdio/cli.
+Detta flödesschema ger en översikt på hög nivå över kommandona run, repl, config och install i @wdio/cli.
 
 ## Tolka CLI-argument
 

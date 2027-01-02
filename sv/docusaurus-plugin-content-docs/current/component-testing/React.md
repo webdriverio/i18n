@@ -4,11 +4,11 @@ title: React
 description: "Konfigurera WebdriverIO:s webbläsarrunner för ett React-projekt med react-förinställningen och skriv komponenttester med Testing Library."
 ---
 
-[React](https://reactjs.org/) gör det smärtfritt att skapa interaktiva användargränssnitt. Designa enkla vyer för varje tillstånd i din applikation, så kommer React effektivt att uppdatera och rendera precis rätt komponenter när din data ändras. Du kan testa React-komponenter direkt i en riktig webbläsare med WebdriverIO och dess [webbläsarrunner](/docs/runner#browser-runner).
+[React](https://reactjs.org/) gör det smärtfritt att skapa interaktiva användargränssnitt. Designa enkla vyer för varje tillstånd i din applikation, så uppdaterar och renderar React effektivt precis rätt komponenter när dina data ändras. Du kan testa React-komponenter direkt i en riktig webbläsare med hjälp av WebdriverIO och dess [browser runner](/docs/runner#browser-runner).
 
 ## Installation
 
-För att konfigurera WebdriverIO i ditt React-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation för komponenttestning. Se till att välja `react` som förinställning (preset) i dina runner-alternativ, t.ex.:
+För att konfigurera WebdriverIO i ditt React-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. Se till att välja `react` som förinställning (preset) i dina runner-alternativ, t.ex.:
 
 ```js
 // wdio.conf.js
@@ -62,7 +62,7 @@ function App() {
 export default App
 ```
 
-I ditt test använder du metoden `render` från `@testing-library/react` för att fästa komponenten på testsidan. För att interagera med komponenten rekommenderar vi att du använder WebdriverIO-kommandon eftersom de beter sig mer som verkliga användarinteraktioner, t.ex.:
+I ditt test använder du metoden `render` från `@testing-library/react` för att fästa komponenten på testsidan. För att interagera med komponenten rekommenderar vi att du använder WebdriverIO-kommandon eftersom de beter sig mer likt faktiska användarinteraktioner, t.ex.:
 
 ```ts title="app.test.tsx"
 import { expect } from '@wdio/globals'
@@ -85,4 +85,4 @@ describe('React Component Testing', () => {
 })
 ```
 
-Du hittar ett fullständigt exempel på en WebdriverIO-testsvit för komponenttestning av React i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite).
+Du hittar ett fullständigt exempel på en WebdriverIO-komponenttestsvit för React i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/react-typescript-vite).

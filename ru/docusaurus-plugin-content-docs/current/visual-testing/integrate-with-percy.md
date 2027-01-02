@@ -6,17 +6,17 @@ description: "Интеграция тестов WebdriverIO для веб-при
 
 ## Интеграция тестов WebdriverIO с Percy
 
-Перед интеграцией вы можете ознакомиться с [руководством Percy по примеру сборки для WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
-Интегрируйте ваши автоматизированные тесты WebdriverIO с BrowserStack Percy. Ниже приведён обзор шагов интеграции:
+Перед интеграцией вы можете ознакомиться с [учебным руководством Percy по примеру сборки для WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Интегрируйте ваши автоматизированные тесты WebdriverIO с BrowserStack Percy. Ниже приведен обзор шагов интеграции:
 
 ### Шаг 1: Создайте проект Percy
-[Войдите](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) в Percy. В Percy создайте проект типа Web и задайте ему имя. После создания проекта Percy сгенерирует токен. Сохраните его. Он понадобится для установки переменной окружения на следующем шаге.
+[Войдите](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) в Percy. В Percy создайте проект типа Web и задайте ему имя. После создания проекта Percy сгенерирует токен. Сохраните его. Он понадобится вам для установки переменной окружения на следующем шаге.
 
 Подробнее о создании проекта см. в разделе [Создание проекта Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Шаг 2: Установите токен проекта как переменную окружения
+### Шаг 2: Установите токен проекта в качестве переменной окружения
 
-Выполните указанную команду, чтобы установить PERCY_TOKEN как переменную окружения:
+Выполните следующую команду, чтобы установить PERCY_TOKEN в качестве переменной окружения:
 
 ```sh
 export PERCY_TOKEN="<your token here>"   // macOS или Linux
@@ -50,7 +50,7 @@ describe('webdriver.io page', () => {
 });
 ```
 
-При использовании WebdriverIO в [автономном режиме](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) передайте объект браузера в качестве первого аргумента функции `percySnapshot`:
+При использовании WebdriverIO в [автономном режиме](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) передайте объект browser в качестве первого аргумента функции `percySnapshot`:
 
 ```sh
 import { remote } from 'webdriverio'
@@ -69,7 +69,7 @@ const inputElem = await browser.$('#search_form_input_homepage');
 await inputElem.setValue('WebdriverIO');
 const submitBtn = await browser.$('#search_button_homepage');
 await submitBtn.click();
-// в автономном режиме объект браузера обязателен
+// в автономном режиме объект browser обязателен
 percySnapshot(browser, 'WebdriverIO at DuckDuckGo');
 await browser.deleteSession();
 ```
@@ -84,7 +84,7 @@ percySnapshot(name[, options])
 percySnapshot(browser, name[, options])
 ```
 
-- browser (обязательный) — объект браузера WebdriverIO
+- browser (обязательный) — объект browser WebdriverIO
 - name (обязательный) — имя снимка; должно быть уникальным для каждого снимка
 - options — см. параметры конфигурации для отдельных снимков
 
@@ -114,15 +114,15 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## Посетите следующие страницы для получения подробной информации:
+## Дополнительную информацию см. на следующих страницах:
 - [Интеграция тестов WebdriverIO с Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Страница о переменных окружения](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Интеграция с помощью BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), если вы используете BrowserStack Automate.
 
 
-| Ресурс                                                                                                                                                              | Описание                          |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
-| [Официальная документация](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)  | Документация Percy по WebdriverIO |
-| [Пример сборки — руководство](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Руководство Percy по WebdriverIO  |
-| [Официальное видео](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                           | Визуальное тестирование с Percy   |
-| [Блог](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Представляем Visual Reviews 2.0   |
+| Ресурс                                                                                                                                                              | Описание                              |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| [Официальная документация](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)  | Документация Percy по WebdriverIO     |
+| [Пример сборки — руководство](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Руководство Percy по WebdriverIO      |
+| [Официальное видео](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                           | Визуальное тестирование с Percy       |
+| [Блог](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Представляем Visual Reviews 2.0       |

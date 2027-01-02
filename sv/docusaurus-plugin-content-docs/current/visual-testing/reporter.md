@@ -4,9 +4,9 @@ title: Visuell rapportör
 description: "Generera och bläddra i Visual Reporter för att granska visuella testskillnader från JSON-utdata från @wdio/visual-service, lokalt eller i CI."
 ---
 
-Visual Reporter är en ny funktion som introducerats i `@wdio/visual-service`, från och med version [v5.2.0](https://github.com/webdriverio/visual-testing/releases/tag/%40wdio%2Fvisual-service%405.2.0). Denna rapportör låter användare visualisera de JSON-diffrapporter som genereras av Visual Testing-tjänsten och omvandla dem till ett läsbart format. Den hjälper team att bättre analysera och hantera resultaten från visuella tester genom att tillhandahålla ett grafiskt gränssnitt för att granska utdata.
+Visual Reporter är en ny funktion som introducerats i `@wdio/visual-service` från och med version [v5.2.0](https://github.com/webdriverio/visual-testing/releases/tag/%40wdio%2Fvisual-service%405.2.0). Denna rapportör gör det möjligt för användare att visualisera de JSON-diffrapporter som genereras av Visual Testing-tjänsten och omvandla dem till ett läsbart format. Den hjälper team att bättre analysera och hantera resultaten från visuella tester genom att tillhandahålla ett grafiskt gränssnitt för att granska utdata.
 
-För att använda denna funktion, se till att du har den konfiguration som krävs för att generera den nödvändiga `output.json`-filen. Detta dokument guidar dig genom att konfigurera, köra och förstå Visual Reporter.
+För att använda denna funktion, se till att du har den konfiguration som krävs för att generera den nödvändiga `output.json`-filen. Detta dokument guidar dig genom hur du konfigurerar, kör och förstår Visual Reporter.
 
 # Förutsättningar
 
@@ -30,7 +30,7 @@ För mer detaljerade installationsinstruktioner, se WebdriverIO:s [dokumentation
 
 # Installation
 
-För att installera Visual Reporter, lägg till den som ett utvecklingsberoende i ditt projekt med npm:
+För att installera Visual Reporter, lägg till det som ett utvecklingsberoende i ditt projekt med npm:
 
 ```bash
 npm install @wdio/visual-reporter --save-dev
@@ -42,7 +42,7 @@ Detta säkerställer att de nödvändiga filerna finns tillgängliga för att ge
 
 ## Bygga den visuella rapporten
 
-När du har kört dina visuella tester och de har genererat filen `output.json` kan du bygga den visuella rapporten med antingen CLI:t eller interaktiva frågor.
+När du har kört dina visuella tester och de har genererat filen `output.json` kan du bygga den visuella rapporten antingen med CLI:t eller med interaktiva frågor.
 
 ### Användning via CLI
 
@@ -54,8 +54,8 @@ npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path
 
 #### Obligatoriska alternativ:
 
--   `--jsonOutput`: Den relativa sökvägen till filen `output.json` som genereras av Visual Testing-tjänsten. Denna sökväg är relativ till katalogen från vilken du kör kommandot.
--   `--reportFolder`: Den relativa katalogen där den genererade rapporten kommer att lagras. Även denna sökväg är relativ till katalogen från vilken du kör kommandot.
+-   `--jsonOutput`: Den relativa sökvägen till filen `output.json` som genererats av Visual Testing-tjänsten. Sökvägen är relativ till den katalog från vilken du kör kommandot.
+-   `--reportFolder`: Den relativa katalog där den genererade rapporten ska lagras. Även denna sökväg är relativ till den katalog från vilken du kör kommandot.
 
 #### Valfria alternativ:
 
@@ -87,7 +87,7 @@ För att visa rapporten behöver du använda en enkel server som [sirv-cli](http
 npx sirv-cli /path/to/report --single
 ```
 
-Detta ger loggar som liknar exemplet nedan. Observera att portnumret kan variera:
+Detta ger loggar liknande exemplet nedan. Observera att portnumret kan variera:
 
 ```logs
   Your application is ready~! 🚀
@@ -120,13 +120,13 @@ Frågorna guidar dig genom att ange de nödvändiga sökvägarna och alternative
 Att öppna `path/to/report/index.html` direkt i en webbläsare **utan att servera den från en lokal server** kommer **INTE** att fungera.
 :::
 
-Om du valde att **inte** starta servern via den interaktiva prompten kan du fortfarande visa rapporten genom att köra följande kommando manuellt:
+Om du valde att **inte** starta servern via den interaktiva prompten kan du fortfarande visa rapporten genom att manuellt köra följande kommando:
 
 ```bash
 npx sirv-cli /path/to/report --single
 ```
 
-Detta ger loggar som liknar exemplet nedan. Observera att portnumret kan variera:
+Detta ger loggar liknande exemplet nedan. Observera att portnumret kan variera:
 
 ```logs
   Your application is ready~! 🚀
@@ -145,7 +145,7 @@ För att se ett exempel på hur rapporten ser ut, besök vår [demo på GitHub P
 
 # Förstå den visuella rapporten
 
-Visual Reporter ger en organiserad vy över dina visuella testresultat. För varje testkörning kommer du att kunna:
+Visual Reporter ger en organiserad vy över dina visuella testresultat. För varje testkörning kan du:
 
 -   Enkelt navigera mellan testfall och se sammanställda resultat.
 -   Granska metadata såsom testnamn, använda webbläsare och jämförelseresultat.
@@ -155,4 +155,4 @@ Denna visuella representation förenklar analysen av dina testresultat och gör 
 
 # CI-integrationer
 
-Vi arbetar på att stödja olika CI-verktyg som Jenkins, GitHub Actions och så vidare. Om du vill hjälpa oss, kontakta oss gärna på [Discord - Visual Testing](https://discord.com/channels/1097401827202445382/1186908940286574642).
+Vi arbetar på att stödja olika CI-verktyg som Jenkins, GitHub Actions med flera. Om du vill hjälpa oss, kontakta oss gärna på [Discord - Visual Testing](https://discord.com/channels/1097401827202445382/1186908940286574642).

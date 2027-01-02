@@ -1,24 +1,31 @@
 ---
 id: component-testing
 title: 组件测试
+description: "使用基于 Vite 的 WebdriverIO 浏览器运行器在真实浏览器中运行单元测试和组件测试，内容涵盖设置、测试工具和调试。"
 ---
 
-使用WebdriverIO的[浏览器运行器](/docs/runner#browser-runner)，您可以在实际的桌面或移动浏览器中运行测试，同时使用WebdriverIO和WebDriver协议来自动化和交互页面上渲染的内容。与其他只允许针对[JSDOM](https://www.npmjs.com/package/jsdom)测试的测试框架相比，这种方法有[许多优势](/docs/runner#browser-runner)。
+借助 WebdriverIO 的 [Browser Runner](/docs/runner#browser-runner)，你可以在真实的桌面或移动浏览器中运行测试，同时使用 WebdriverIO 和 WebDriver 协议来自动化操作页面上渲染的内容并与之交互。与其他仅允许针对 [JSDOM](https://www.npmjs.com/package/jsdom) 进行测试的测试框架相比，这种方法具有[诸多优势](/docs/runner#browser-runner)。
+
+## 浏览器支持
+
+浏览器运行器会在浏览器中执行测试包。该测试包可在 Chrome 90、Edge 90、Firefox 90 和 Safari 14.1 及这些浏览器的更高版本中运行。
+
+端到端测试在 Node.js 中运行。而传递给 [`browser.execute`](/docs/api/browser/execute) 的代码则在被自动化的浏览器中运行，该浏览器的版本可能低于上述版本。请将此类代码保持在 ES2021 标准。
 
 ## 它是如何工作的？
 
-浏览器运行器使用[Vite](https://vitejs.dev/)来渲染测试页面并初始化测试框架，以在浏览器中运行您的测试。目前它只支持Mocha，但Jasmine和Cucumber也在[路线图](https://github.com/orgs/webdriverio/projects/1)上。这允许测试任何类型的组件，即使是不使用Vite的项目。
+Browser Runner 使用 [Vite](https://vitejs.dev/) 渲染测试页面，并初始化一个测试框架以在浏览器中运行你的测试。目前它仅支持 Mocha，但 Jasmine 和 Cucumber 已在[路线图](https://github.com/orgs/webdriverio/projects/1)中。这使得即使是不使用 Vite 的项目也能测试任何类型的组件。
 
-Vite服务器由WebdriverIO测试运行器启动，并进行配置，使您可以像往常用于普通e2e测试那样使用所有的报告器和服务。此外，它还初始化了一个[`browser`](/docs/api/browser)实例，允许您访问[WebdriverIO API](/docs/api)的子集，以与页面上的任何元素进行交互。与e2e测试类似，您可以通过附加到全局作用域的`browser`变量或从`@wdio/globals`导入来访问该实例，具体取决于[`injectGlobals`](/docs/api/globals)的设置。
+Vite 服务器由 WebdriverIO 测试运行器启动，并经过配置，使你可以像在普通 e2e 测试中一样使用所有报告器和服务。此外，它还会初始化一个 [`browser`](/docs/api/browser) 实例，使你能够访问 [WebdriverIO API](/docs/api) 的一个子集，以便与页面上的任何元素进行交互。与 e2e 测试类似，你可以通过挂载在全局作用域上的 `browser` 变量访问该实例，或者从 `@wdio/globals` 导入它，具体取决于 [`injectGlobals`](/docs/api/globals) 的设置方式。
 
-WebdriverIO内置支持以下框架：
+WebdriverIO 内置支持以下框架：
 
-- [__Nuxt__](https://nuxt.com/)：WebdriverIO的测试运行器会检测Nuxt应用程序，并自动设置您的项目composables并帮助模拟Nuxt后端，更多信息请参阅[Nuxt文档](/docs/component-testing/vue#testing-vue-components-in-nuxt)
-- [__TailwindCSS__](https://tailwindcss.com/)：WebdriverIO的测试运行器会检测您是否使用TailwindCSS，并将环境正确加载到测试页面中
+- [__Nuxt__](https://nuxt.com/)：WebdriverIO 的测试运行器会检测 Nuxt 应用，自动设置项目的组合式函数（composables），并帮助模拟 Nuxt 后端，更多信息请阅读 [Nuxt 文档](/docs/component-testing/vue#testing-vue-components-in-nuxt)
+- [__TailwindCSS__](https://tailwindcss.com/)：WebdriverIO 的测试运行器会检测你是否在使用 TailwindCSS，并将相应环境正确加载到测试页面中
 
 ## 设置
 
-要为浏览器中的单元测试或组件测试设置WebdriverIO，请通过以下方式启动一个新的WebdriverIO项目：
+要设置 WebdriverIO 以在浏览器中进行单元测试或组件测试，请通过以下命令初始化一个新的 WebdriverIO 项目：
 
 ```bash
 npm init wdio@latest ./
@@ -26,23 +33,25 @@ npm init wdio@latest ./
 yarn create wdio ./
 ```
 
-配置向导启动后，选择`browser`用于运行单元和组件测试，并选择预设之一（如果需要），否则如果您只想运行基本单元测试，请选择_"Other"_。如果您的项目中已经使用Vite，您也可以配置自定义Vite配置。有关更多信息，请查看所有[运行器选项](/docs/runner#runner-options)。
+如果使用 Yarn 2 或更高版本，请先在项目的 `.yarnrc.yml` 文件中添加 `nodeLinker: node-modules`：不支持 Plug'n'Play。
+
+配置向导启动后，选择 `browser` 以运行单元测试和组件测试，如有需要可选择其中一个预设；如果你只想运行基本的单元测试，则选择 _"Other"_。如果你的项目中已经在使用 Vite，也可以配置自定义的 Vite 配置。更多信息请查看所有[运行器选项](/docs/runner#runner-options)。
 
 :::info
 
-__注意：__ WebdriverIO默认会在CI环境中无头运行浏览器测试，例如当`CI`环境变量设置为`'1'`或`'true'`时。您可以使用运行器的[`headless`](/docs/runner#headless)选项手动配置此行为。
+__注意：__ 默认情况下，WebdriverIO 会在 CI 中以无头模式运行浏览器测试，例如当 `CI` 环境变量设置为 `'1'` 或 `'true'` 时。你可以使用运行器的 [`headless`](/docs/runner#headless) 选项手动配置此行为。
 
 :::
 
-在此过程结束时，您应该找到一个包含各种WebdriverIO配置的`wdio.conf.js`，其中包括一个`runner`属性，例如：
+在此过程结束时，你应该会得到一个 `wdio.conf.js` 文件，其中包含各种 WebdriverIO 配置，包括一个 `runner` 属性，例如：
 
-```ts reference useHTTPS runmeRepository="git@github.com:webdriverio/example-recipes.git" runmeFileToOpen="component-testing%2FREADME.md"
+```ts reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164dfe4d6d76b41/wdio.comp.conf.js
 ```
 
-通过定义不同的[capabilities](/docs/configuration#capabilities)，您可以在不同的浏览器中运行测试，如果需要的话可以并行运行。
+通过定义不同的 [capabilities](/docs/configuration#capabilities)，你可以在不同的浏览器中运行测试，如有需要还可以并行运行。
 
-如果您仍然不确定一切是如何工作的，请观看以下关于如何开始使用WebdriverIO进行组件测试的教程：
+如果你仍不确定这一切是如何运作的，可以观看以下关于如何开始在 WebdriverIO 中进行组件测试的教程：
 
 <LiteYouTubeEmbed
     id="5vp_3tGtnMc"
@@ -51,70 +60,70 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 ## 测试工具
 
-您可以完全自由地决定在测试中运行什么以及如何渲染组件。然而，我们建议使用[Testing Library](https://testing-library.com/)作为实用工具框架，因为它为各种组件框架提供插件，如React、Preact、Svelte和Vue。它对于将组件渲染到测试页面非常有用，并且会在每次测试后自动清理这些组件。
+在测试中运行什么内容以及如何渲染组件完全由你决定。不过，我们推荐使用 [Testing Library](https://testing-library.com/) 作为工具框架，因为它为多种组件框架（如 React、Preact、Svelte 和 Vue）提供了插件。它在将组件渲染到测试页面时非常有用，并且会在每个测试之后自动清理这些组件。
 
-您可以根据需要混合使用Testing Library原语和WebdriverIO命令，例如：
+你可以随意将 Testing Library 的基础方法与 WebdriverIO 命令混合使用，例如：
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164dfe4d6d76b41/component-testing/svelte-example.js
 ```
 
-__注意：__ 使用Testing Library的render方法有助于在测试之间移除创建的组件。如果不使用Testing Library，请确保将测试组件附加到在测试之间被清理的容器中。
+__注意：__ 使用 Testing Library 的渲染方法有助于在测试之间移除已创建的组件。如果你不使用 Testing Library，请确保将测试组件挂载到一个会在测试之间被清理的容器中。
 
 ## 设置脚本
 
-您可以通过在Node.js或浏览器中运行任意脚本来设置测试，例如注入样式、模拟浏览器API或连接到第三方服务。WebdriverIO的[钩子](/docs/configuration#hooks)可用于在Node.js中运行代码，而[`mochaOpts.require`](/docs/frameworks#require)允许您在加载测试之前将脚本导入到浏览器中，例如：
+你可以通过在 Node.js 或浏览器中运行任意脚本来设置测试，例如注入样式、模拟浏览器 API 或连接第三方服务。WebdriverIO 的[钩子](/docs/configuration#hooks)可用于在 Node.js 中运行代码，而 [`mochaOpts.require`](/docs/frameworks#require) 则允许你在测试加载之前将脚本导入浏览器，例如：
 
 ```js wdio.conf.js
 export const config = {
     // ...
     mochaOpts: {
         ui: 'tdd',
-        // provide a setup script to run in the browser
+        // 提供一个在浏览器中运行的设置脚本
         require: './__fixtures__/setup.js'
     },
     before: () => {
-        // set up test environment in Node.js
+        // 在 Node.js 中设置测试环境
     }
     // ...
 }
 ```
 
-例如，如果您想使用以下设置脚本模拟测试中的所有[`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/fetch)调用：
+例如，如果你想使用以下设置脚本模拟测试中所有的 [`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 调用：
 
 ```js ./fixtures/setup.js
 import { fn } from '@wdio/browser-runner'
 
-// run code before all tests are loaded
+// 在所有测试加载之前运行代码
 window.fetch = fn()
 
 export const mochaGlobalSetup = () => {
-    // run code after test file is loaded
+    // 在测试文件加载之后运行代码
 }
 
 export const mochaGlobalTeardown = () => {
-    // run code after spec file was executed
+    // 在 spec 文件执行之后运行代码
 }
 
 ```
 
-现在在您的测试中，您可以为所有浏览器请求提供自定义响应值。有关全局fixtures的更多信息，请阅读[Mocha文档](https://mochajs.org/#global-fixtures)。
+现在，你就可以在测试中为所有浏览器请求提供自定义的响应值了。有关全局 fixture 的更多信息，请阅读 [Mocha 文档](https://mochajs.org/#global-fixtures)。
 
-## 监视测试和应用程序文件
+## 监听测试文件和应用文件
 
-有多种方法可以调试您的浏览器测试。最简单的方法是使用`--watch`标志启动WebdriverIO测试运行器，例如：
+调试浏览器测试的方式有多种。最简单的方法是使用 `--watch` 标志启动 WebdriverIO 测试运行器，例如：
 
 ```sh
 $ npx wdio run ./wdio.conf.js --watch
 ```
 
-这将首先运行所有测试，并在全部运行完成后暂停。然后，您可以对单个文件进行更改，这些更改将单独重新运行。如果您设置了指向应用程序文件的[`filesToWatch`](/docs/configuration#filestowatch)，当应用程序发生更改时，它将重新运行所有测试。
+这会先运行所有测试，并在全部运行完毕后暂停。之后你可以修改单个文件，这些文件随后会被单独重新运行。如果你设置了指向应用文件的 [`filesToWatch`](/docs/configuration#filestowatch)，那么当应用发生更改时，它将重新运行所有测试。
 
 ## 调试
 
-虽然目前还不可能在IDE中设置断点并让远程浏览器识别它们，但您可以使用[`debug`](/docs/api/browser/debug)命令在任何点停止测试。这使您可以打开DevTools，然后通过在[sources选项卡](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools)中设置断点来调试测试。
+虽然（目前）还无法在 IDE 中设置断点并让远程浏览器识别它们，但你可以使用 [`debug`](/docs/api/browser/debug) 命令在任意位置暂停测试。这样你就可以打开 DevTools，然后在 [sources 标签页](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools)中设置断点来调试测试。
 
-当调用`debug`命令时，您还将在终端中获得一个Node.js repl界面，显示：
+当调用 `debug` 命令时，你的终端中还会出现一个 Node.js repl 界面，提示如下：
 
 ```
 The execution has stopped!
@@ -122,23 +131,23 @@ You can now go into the browser or use the command line as REPL
 (To exit, press ^C again or type .exit)
 ```
 
-按下`Ctrl`或`Command` + `c`或输入`.exit`继续测试。
+按下 `Ctrl` 或 `Command` + `c`，或输入 `.exit` 以继续测试。
 
-## 通过Selenium Grid运行
+## 使用 Selenium Grid 运行
 
-如果您设置了[Selenium Grid](https://www.selenium.dev/documentation/grid/)并通过该网格运行浏览器，则必须设置`host`浏览器运行器选项，以允许浏览器访问提供测试文件的正确主机，例如：
+如果你已搭建 [Selenium Grid](https://www.selenium.dev/documentation/grid/) 并通过该 grid 运行浏览器，则必须设置浏览器运行器的 `host` 选项，以便浏览器能够访问提供测试文件服务的正确主机，例如：
 
 ```ts title=wdio.conf.ts
 export const config: WebdriverIO.Config = {
     runner: ['browser', {
-        // network IP of the machine that runs the WebdriverIO process
+        // 运行 WebdriverIO 进程的机器的网络 IP
         host: 'http://172.168.0.2'
     }]
 }
 ```
 
-这将确保浏览器正确打开托管在运行WebdriverIO测试的实例上的服务器实例。
+这将确保浏览器正确打开运行 WebdriverIO 测试的实例上所托管的服务器实例。
 
 ## 示例
 
-您可以在我们的[示例仓库](https://github.com/webdriverio/component-testing-examples)中找到使用流行组件框架测试组件的各种示例。
+你可以在我们的[示例仓库](https://github.com/webdriverio/component-testing-examples)中找到使用流行组件框架测试组件的各种示例。

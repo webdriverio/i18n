@@ -37,7 +37,7 @@ await brower.ocrSetValue({
 
 <Option type="string" required="yes">
 
-Tekst, który chcesz wyszukać, aby w niego kliknąć.
+Tekst, którego chcesz wyszukać, aby w niego kliknąć.
 
 </Option>
 #### Przykład
@@ -53,7 +53,7 @@ await browser.ocrSetValue({
 
 <Option type="string" required="yes">
 
-Wartość do dodania.
+Wartość, która ma zostać dodana.
 
 </Option>
 #### Przykład
@@ -69,7 +69,7 @@ await browser.ocrSetValue({
 
 <Option type="boolean" default="false" required="no">
 
-Określa, czy wartość ma również zostać zatwierdzona w polu wejściowym. Oznacza to, że na końcu ciągu znaków zostanie wysłany klawisz "ENTER".
+Określa, czy wartość ma również zostać zatwierdzona w polu wejściowym. Oznacza to, że na końcu ciągu znaków zostanie wysłany klawisz „ENTER”.
 
 </Option>
 #### Przykład
@@ -86,7 +86,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="500 milliseconds" required="no">
 
-Jest to czas trwania kliknięcia. Jeśli chcesz, możesz również wykonać "długie kliknięcie", zwiększając ten czas.
+Czas trwania kliknięcia. Jeśli chcesz, możesz również wykonać „długie kliknięcie”, zwiększając ten czas.
 
 </Option>
 #### Przykład
@@ -120,7 +120,7 @@ await browser.ocrSetValue({
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Jest to obszar wyszukiwania na ekranie, w którym OCR ma szukać tekstu. Może to być element lub prostokąt zawierający `x`, `y`, `width` i `height`
+Obszar ekranu, w którym OCR ma szukać tekstu. Może to być element lub prostokąt zawierający `x`, `y`, `width` i `height`
 
 </Option>
 #### Przykład
@@ -156,7 +156,7 @@ await browser.ocrSetValue({
 
 <Option type="string" default="eng" required="No">
 
-Język, który będzie rozpoznawany przez Tesseract. Więcej informacji można znaleźć [tutaj](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), a obsługiwane języki [tutaj](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
+Język, który Tesseract będzie rozpoznawał. Więcej informacji znajdziesz [tutaj](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), a obsługiwane języki [tutaj](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
 #### Przykład
@@ -166,7 +166,7 @@ import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
 await browser.ocrSetValue({
     text: "WebdriverIO",
     value: "The Value",
-    // Użyj języka niderlandzkiego
+    // Użyj niderlandzkiego jako języka
     language: SUPPORTED_OCR_LANGUAGES.DUTCH,
 });
 ```
@@ -185,7 +185,7 @@ Dozwolone są następujące kombinacje
 -   `above` + `left` lub `above` + `right`
 -   `below` + `left` lub `below` + `right`
 
-Następujące kombinacje są **NIEDOZWOLONE**
+Następujące kombinacje **NIE** są dozwolone
 
 -   `above` plus `below`
 -   `left` plus `right`
@@ -271,13 +271,13 @@ await browser.ocrSetValue({
 
 ### `fuzzyFindOptions`
 
-Możesz zmienić logikę rozmytą służącą do wyszukiwania tekstu za pomocą poniższych opcji. Może to pomóc w znalezieniu lepszego dopasowania
+Za pomocą poniższych opcji możesz zmienić logikę rozmytą używaną do wyszukiwania tekstu. Może to pomóc w znalezieniu lepszego dopasowania
 
 #### `fuzzyFindOptions.distance`
 
 <Option type="number" default="100" required="no">
 
-Określa, jak blisko lokalizacji rozmytej (określonej przez location) musi znajdować się dopasowanie. Dokładne dopasowanie litery, które znajduje się w odległości distance znaków od lokalizacji rozmytej, zostanie ocenione jako całkowity brak dopasowania. Wartość distance równa 0 wymaga, aby dopasowanie znajdowało się dokładnie w określonej lokalizacji. Wartość distance równa 1000 wymagałaby, aby idealne dopasowanie znajdowało się w obrębie 800 znaków od lokalizacji, aby zostało znalezione przy progu (threshold) 0.8.
+Określa, jak blisko lokalizacji rozmytej (określonej przez location) musi znajdować się dopasowanie. Dokładne dopasowanie liter, które znajduje się o distance znaków od lokalizacji rozmytej, zostanie ocenione jako całkowity brak dopasowania. Wartość distance równa 0 wymaga, aby dopasowanie znajdowało się dokładnie w określonej lokalizacji. Wartość distance równa 1000 wymagałaby, aby idealne dopasowanie znajdowało się w obrębie 800 znaków od lokalizacji, aby zostało znalezione przy progu (threshold) 0.8.
 
 </Option>
 ##### Przykład
@@ -296,7 +296,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="0" required="no">
 
-Określa, mniej więcej w którym miejscu tekstu oczekuje się znalezienia wzorca.
+Określa, w którym mniej więcej miejscu tekstu oczekuje się znalezienia wzorca.
 
 </Option>
 ##### Przykład
@@ -315,7 +315,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="0.6" required="no">
 
-W którym momencie algorytm dopasowania się poddaje. Próg (threshold) równy 0 wymaga idealnego dopasowania (zarówno liter, jak i lokalizacji), a próg równy 1.0 dopasuje cokolwiek.
+Określa, w którym momencie algorytm dopasowywania się poddaje. Próg równy 0 wymaga idealnego dopasowania (zarówno liter, jak i lokalizacji), a próg równy 1.0 dopasuje cokolwiek.
 
 </Option>
 ##### Przykład
@@ -353,7 +353,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="2" required="no">
 
-Zwracane będą tylko te dopasowania, których długość przekracza tę wartość. (Na przykład, jeśli chcesz zignorować w wynikach dopasowania jednoznakowe, ustaw ją na 2)
+Zwracane będą tylko dopasowania, których długość przekracza tę wartość. (Na przykład, jeśli chcesz ignorować w wynikach dopasowania jednoznakowe, ustaw tę wartość na 2)
 
 </Option>
 ##### Przykład
@@ -372,7 +372,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="false" required="no">
 
-Gdy ustawione na `true`, funkcja dopasowująca będzie kontynuować do końca wzorca wyszukiwania, nawet jeśli w ciągu znaków zostało już znalezione idealne dopasowanie.
+Gdy ustawione na `true`, funkcja dopasowująca będzie kontynuować działanie aż do końca wzorca wyszukiwania, nawet jeśli idealne dopasowanie zostało już znalezione w ciągu znaków.
 
 </Option>
 ##### Przykład

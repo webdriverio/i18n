@@ -4,7 +4,7 @@ title: ocrGetText
 description: "Leia o texto exibido na tela ou em uma área específica com ocrGetText do serviço OCR."
 ---
 
-Obtém o texto em uma imagem.
+Obtém o texto de uma imagem.
 
 ### Uso
 
@@ -49,7 +49,7 @@ await browser.ocrGetText({ contrast: 0.5 });
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Esta é a área de busca na tela onde o OCR precisa procurar texto. Pode ser um elemento ou um retângulo contendo `x`, `y`, `width` e `height`
+Esta é a área de busca na tela onde o OCR precisa procurar por texto. Pode ser um elemento ou um retângulo contendo `x`, `y`, `width` e `height`
 
 </Option>
 #### Exemplo

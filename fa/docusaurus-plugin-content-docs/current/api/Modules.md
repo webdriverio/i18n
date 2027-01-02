@@ -1,24 +1,25 @@
 ---
 id: modules
 title: ماژول‌ها
+description: ماژول‌هایی که WebdriverIO در NPM و سایر رجیستری‌ها منتشر می‌کند و می‌توانید از آن‌ها برای ساخت فریم‌ورک اتوماسیون خود استفاده کنید.
 ---
 
 WebdriverIO ماژول‌های مختلفی را در NPM و سایر رجیستری‌ها منتشر می‌کند که می‌توانید از آن‌ها برای ساخت فریم‌ورک اتوماسیون خود استفاده کنید. مستندات بیشتر درباره انواع راه‌اندازی WebdriverIO را [اینجا](/docs/setuptypes) ببینید.
 
 ## `webdriver` و `devtools`
 
-پکیج‌های پروتکل ([`webdriver`](https://www.npmjs.com/package/webdriver) و [`devtools`](https://www.npmjs.com/package/devtools)) یک کلاس با توابع استاتیک زیر ارائه می‌دهند که به شما امکان شروع نشست‌ها را می‌دهند:
+پکیج‌های پروتکل ([`webdriver`](https://www.npmjs.com/package/webdriver) و [`devtools`](https://www.npmjs.com/package/devtools)) یک کلاس با توابع استاتیک زیر ارائه می‌دهند که به شما امکان شروع سشن‌ها را می‌دهند:
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-یک نشست جدید با قابلیت‌های (capabilities) مشخص شروع می‌کند. بر اساس پاسخ نشست، دستورات از پروتکل‌های مختلف ارائه خواهند شد.
+یک سشن جدید با قابلیت‌های (capabilities) مشخص شروع می‌کند. بر اساس پاسخ سشن، دستورات پروتکل‌های مختلف ارائه خواهند شد.
 
 ##### پارامترها
 
 - `options`: [گزینه‌های WebDriver](/docs/configuration#webdriver-options)
-- `modifier`: تابعی که امکان تغییر نمونه کلاینت را قبل از بازگردانده شدن آن فراهم می‌کند
+- `modifier`: تابعی که امکان تغییر نمونه کلاینت را پیش از بازگردانده شدن آن فراهم می‌کند
 - `userPrototype`: شیء ویژگی‌ها که امکان گسترش پروتوتایپ نمونه را فراهم می‌کند
-- `customCommandWrapper`: تابعی که امکان پوشاندن عملکرد حول فراخوانی‌های تابع را فراهم می‌کند
+- `customCommandWrapper`: تابعی که امکان پیچیدن عملکرد پیرامون فراخوانی‌های توابع را فراهم می‌کند
 
 ##### مقدار بازگشتی
 
@@ -34,14 +35,14 @@ const client = await WebDriver.newSession({
 
 #### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)`
 
-به یک نشست WebDriver یا DevTools در حال اجرا متصل می‌شود.
+به یک سشن WebDriver یا DevTools در حال اجرا متصل می‌شود.
 
 ##### پارامترها
 
-- `attachInstance`: نمونه‌ای که نشست باید به آن متصل شود یا حداقل یک شیء با ویژگی `sessionId` (مثلاً `{ sessionId: 'xxx' }`)
-- `modifier`: تابعی که امکان تغییر نمونه کلاینت را قبل از بازگردانده شدن آن فراهم می‌کند
+- `attachInstance`: نمونه‌ای که سشن باید به آن متصل شود یا حداقل یک شیء با ویژگی `sessionId` (مثلاً `{ sessionId: 'xxx' }`)
+- `modifier`: تابعی که امکان تغییر نمونه کلاینت را پیش از بازگردانده شدن آن فراهم می‌کند
 - `userPrototype`: شیء ویژگی‌ها که امکان گسترش پروتوتایپ نمونه را فراهم می‌کند
-- `customCommandWrapper`: تابعی که امکان پوشاندن عملکرد حول فراخوانی‌های تابع را فراهم می‌کند
+- `customCommandWrapper`: تابعی که امکان پیچیدن عملکرد پیرامون فراخوانی‌های توابع را فراهم می‌کند
 
 ##### مقدار بازگشتی
 
@@ -56,7 +57,7 @@ const clonedClient = await WebDriver.attachToSession(client)
 
 #### `reloadSession(instance)`
 
-یک نشست را بر اساس نمونه ارائه‌شده مجدداً بارگذاری می‌کند.
+سشن را با توجه به نمونه ارائه‌شده مجدداً بارگذاری می‌کند.
 
 ##### پارامترها
 
@@ -71,16 +72,16 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-مشابه پکیج‌های پروتکل (`webdriver` و `devtools`)، می‌توانید از APIهای پکیج WebdriverIO نیز برای مدیریت نشست‌ها استفاده کنید. این APIها را می‌توان با استفاده از `import { remote, attach, multiRemote } from 'webdriverio` وارد کرد و شامل عملکردهای زیر هستند:
+مشابه پکیج‌های پروتکل (`webdriver` و `devtools`)، می‌توانید از APIهای پکیج WebdriverIO نیز برای مدیریت سشن‌ها استفاده کنید. این APIها را می‌توان با استفاده از `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` وارد کرد و شامل عملکردهای زیر هستند:
 
 #### `remote(options, modifier)`
 
-یک نشست WebdriverIO را شروع می‌کند. این نمونه شامل تمام دستورات پکیج پروتکل است، اما با توابع مرتبه بالاتر اضافی، [مستندات API](/docs/api) را ببینید.
+یک سشن WebdriverIO را شروع می‌کند. این نمونه شامل تمام دستورات پکیج پروتکل است، اما با توابع مرتبه بالاتر اضافی؛ [مستندات API](/docs/api) را ببینید.
 
 ##### پارامترها
 
 - `options`: [گزینه‌های WebdriverIO](/docs/configuration#webdriverio)
-- `modifier`: تابعی که امکان تغییر نمونه کلاینت را قبل از بازگردانده شدن آن فراهم می‌کند
+- `modifier`: تابعی که امکان تغییر نمونه کلاینت را پیش از بازگردانده شدن آن فراهم می‌کند
 
 ##### مقدار بازگشتی
 
@@ -98,11 +99,11 @@ const browser = await remote({
 
 #### `attach(attachOptions)`
 
-به یک نشست WebdriverIO در حال اجرا متصل می‌شود.
+به یک سشن WebdriverIO در حال اجرا متصل می‌شود.
 
 ##### پارامترها
 
-- `attachOptions`: نمونه‌ای که نشست باید به آن متصل شود یا حداقل یک شیء با ویژگی `sessionId` (مثلاً `{ sessionId: 'xxx' }`)
+- `attachOptions`: نمونه‌ای که سشن باید به آن متصل شود یا حداقل یک شیء با ویژگی `sessionId` (مثلاً `{ sessionId: 'xxx' }`)
 
 ##### مقدار بازگشتی
 
@@ -119,11 +120,11 @@ const newBrowser = await attach(browser)
 
 #### `multiRemote(multiRemoteOptions)`
 
-یک نمونه multi-remote را راه‌اندازی می‌کند که به شما امکان می‌دهد چندین نشست را در یک نمونه واحد کنترل کنید. برای موارد استفاده عملی، [مثال‌های multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) ما را بررسی کنید.
+یک نمونه multi-remote را راه‌اندازی می‌کند که به شما امکان کنترل چندین سشن را درون یک نمونه واحد می‌دهد. برای موارد استفاده عملی، [نمونه‌های multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) ما را ببینید.
 
 ##### پارامترها
 
-- `multiRemoteOptions`: یک شیء با کلیدهایی که نام مرورگر و [گزینه‌های WebdriverIO](/docs/configuration#webdriverio) آن‌ها را نشان می‌دهند.
+- `multiRemoteOptions`: شیئی با کلیدهایی که نام مرورگر و [گزینه‌های WebdriverIO](/docs/configuration#webdriverio) آن را نشان می‌دهند.
 
 ##### مقدار بازگشتی
 
@@ -149,9 +150,39 @@ console.log(await matrix.getTitle())
 // returns ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+یک نمونه multi-remote را به سشن‌هایی که از قبل در حال اجرا هستند متصل می‌کند، برای مثال برای استفاده مجدد از سشن‌های یک فراخوانی قبلی `multiRemote`. اگر اتصال یکی از نمونه‌ها ناموفق باشد، تابع با همان خطا رد (reject) می‌شود و سشن‌ها باز می‌مانند: آن‌ها متعلق به فراخواننده هستند. نمونه‌هایی که متصل شده بودند، اتصال WebDriver Bidi خود را می‌بندند.
+
+##### پارامترها
+
+- `attachOptions`: شیئی با کلیدهایی که نام مرورگر و گزینه‌های [`attach`](#attachattachoptions) سشن آن را نشان می‌دهند (حداقل `sessionId`)
+- `automationProtocol` (اختیاری): پروتکل اتوماسیون نمونه multi-remote، همانند `multiRemote`
+
+##### مقدار بازگشتی
+
+- شیء [Browser](/docs/api/browser) با نمونه‌های متصل‌شده، به ترتیب `attachOptions`
+
+##### مثال
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-شیئی شامل ثابت‌های کاراکترهای ویژه برای استفاده با دستور [`browser.keys`](/docs/api/browser/keys). این ثابت‌ها کلیدهای ویژه‌ای را نشان می‌دهند که می‌توان به مرورگر ارسال کرد، مانند `Enter`، `Tab`، `Escape`، کلیدهای جهت‌نما، کلیدهای تابعی و موارد دیگر.
+شیئی شامل ثابت‌های کاراکترهای ویژه برای استفاده با دستور [`browser.keys`](/docs/api/browser/keys). این ثابت‌ها نمایانگر کلیدهای ویژه‌ای هستند که می‌توان به مرورگر ارسال کرد، مانند `Enter`، `Tab`، `Escape`، کلیدهای جهت‌نما، کلیدهای تابعی و موارد دیگر.
 
 ##### مثال
 
@@ -161,7 +192,7 @@ import { Key } from 'webdriverio'
 // فشردن کلید Enter
 await browser.keys(Key.Enter)
 
-// استفاده از Ctrl+A برای انتخاب همه (به صورت چندسکویی کار می‌کند)
+// استفاده از Ctrl+A برای انتخاب همه (به‌صورت چندسکویی کار می‌کند)
 await browser.keys([Key.Ctrl, 'a'])
 
 // پیمایش با کلیدهای جهت‌نما
@@ -172,7 +203,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 کلیدهای ویژه زیر از طریق شیء `Key` در دسترس هستند:
 
-**کلیدهای اصلاح‌کننده (Modifier):**
+**کلیدهای اصلاح‌گر (Modifier):**
 
 | ثابت | توضیحات |
 |----------|-------------|
@@ -181,7 +212,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 | `Key.Shift` | کلید Shift |
 | `Key.Alt` | کلید Alt |
 | `Key.Command` | کلید Command (Mac) |
-| `Key.NULL` | کلید Null/رهاسازی — تمام کلیدهای اصلاح‌کننده نگه‌داشته‌شده فعلی را رها می‌کند |
+| `Key.NULL` | کلید Null/رهاسازی — تمام کلیدهای اصلاح‌گری که در حال حاضر نگه داشته شده‌اند را رها می‌کند |
 
 **کلیدهای پیمایش:**
 
@@ -215,16 +246,16 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 | `Key.Semicolon` | کلید نقطه‌ویرگول (Semicolon) |
 | `Key.Equals` | کلید مساوی (Equals) |
 
-**کلیدهای Numpad:**
+**کلیدهای صفحه‌کلید عددی (Numpad):**
 
 | ثابت | توضیحات |
 |----------|-------------|
-| `Key.Numpad0` - `Key.Numpad9` | اعداد ۰ تا ۹ در Numpad |
+| `Key.Numpad0` - `Key.Numpad9` | Numpad 0-9 |
 | `Key.Multiply` | ضرب در Numpad |
 | `Key.Add` | جمع در Numpad |
 | `Key.Separator` | جداکننده در Numpad |
 | `Key.Subtract` | تفریق در Numpad |
-| `Key.Decimal` | ممیز اعشار در Numpad |
+| `Key.Decimal` | اعشار در Numpad |
 | `Key.Divide` | تقسیم در Numpad |
 
 **کلیدهای تابعی:**
@@ -239,15 +270,15 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 |----------|-------------|
 | `Key.ZenkakuHankaku` | کلید Zenkaku/Hankaku (ژاپنی) |
 
-:::info کلیدهای اصلاح‌کننده چندسکویی
+:::info کلیدهای اصلاح‌گر چندسکویی
 
-ثابت `Key.Ctrl` روشی راحت برای استفاده از کلید اصلاح‌کننده "control" در سیستم‌عامل‌های مختلف فراهم می‌کند. در macOS به کلید `Command` نگاشت می‌شود، در حالی که در Windows و Linux به کلید `Control` نگاشت می‌شود. این ویژگی هنگام نوشتن تست‌هایی که باید در چندین پلتفرم کار کنند مفید است، مثلاً برای عملیات انتخاب همه (`Ctrl+A`)، کپی (`Ctrl+C`) یا چسباندن (`Ctrl+V`).
+ثابت `Key.Ctrl` راهی آسان برای استفاده از اصلاح‌گر «control» در سیستم‌عامل‌های مختلف فراهم می‌کند. در macOS به کلید `Command` و در Windows و Linux به کلید `Control` نگاشت می‌شود. این ویژگی هنگام نوشتن تست‌هایی که باید روی چندین پلتفرم کار کنند مفید است، برای مثال برای عملیات انتخاب همه (`Ctrl+A`)، کپی (`Ctrl+C`) یا چسباندن (`Ctrl+V`).
 
 :::
 
 ## `@wdio/cli`
 
-به جای فراخوانی دستور `wdio`، می‌توانید اجراکننده تست را به عنوان ماژول وارد کرده و آن را در یک محیط دلخواه اجرا کنید. برای این کار، باید پکیج `@wdio/cli` را به عنوان ماژول به این صورت وارد کنید:
+به جای فراخوانی دستور `wdio`، می‌توانید test runner را به‌عنوان ماژول وارد کرده و آن را در هر محیط دلخواهی اجرا کنید. برای این کار، باید پکیج `@wdio/cli` را به‌عنوان ماژول require کنید، به این صورت:
 
 <Tabs
   defaultValue="esm"
@@ -272,11 +303,11 @@ const Launcher = require('@wdio/cli').default
 </TabItem>
 </Tabs>
 
-پس از آن، یک نمونه از launcher ایجاد کرده و تست را اجرا کنید.
+پس از آن، یک نمونه از launcher بسازید و تست را اجرا کنید.
 
 #### `Launcher(configPath, opts)`
 
-سازنده کلاس `Launcher` آدرس فایل پیکربندی و یک شیء `opts` با تنظیماتی که تنظیمات موجود در فایل پیکربندی را بازنویسی می‌کنند، انتظار دارد.
+سازنده کلاس `Launcher` آدرس فایل پیکربندی و یک شیء `opts` با تنظیماتی که تنظیمات موجود در پیکربندی را بازنویسی می‌کنند، دریافت می‌کند.
 
 ##### پارامترها
 
@@ -299,11 +330,11 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-دستور `run` یک [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) برمی‌گرداند. اگر تست‌ها با موفقیت اجرا شوند یا شکست بخورند، resolve می‌شود و اگر launcher نتواند اجرای تست‌ها را شروع کند، reject می‌شود.
+دستور `run` یک [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) برمی‌گرداند. اگر تست‌ها با موفقیت اجرا شوند یا شکست بخورند، این Promise حل (resolve) می‌شود و اگر launcher نتواند اجرای تست‌ها را آغاز کند، رد (reject) می‌شود.
 
 ## `@wdio/browser-runner`
 
-هنگام اجرای تست‌های واحد یا کامپوننت با استفاده از [browser runner](/docs/runner#browser-runner) در WebdriverIO، می‌توانید ابزارهای mock کردن را برای تست‌های خود وارد کنید، مثلاً:
+هنگام اجرای تست‌های واحد یا کامپوننت با استفاده از [browser runner](/docs/runner#browser-runner) در WebdriverIO، می‌توانید ابزارهای mock کردن را برای تست‌های خود وارد کنید، برای مثال:
 
 ```ts
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
@@ -325,7 +356,7 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 ##### پارامترها
 
-- `moduleName`: یا یک مسیر نسبی به فایلی که باید mock شود یا نام یک ماژول.
+- `moduleName`: یا مسیر نسبی فایلی که باید mock شود یا نام یک ماژول.
 - `factory`: تابعی برای بازگرداندن مقدار mock شده (اختیاری)
 
 ##### مثال

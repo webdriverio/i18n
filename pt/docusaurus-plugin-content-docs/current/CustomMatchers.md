@@ -14,7 +14,7 @@ Embora atualmente não haja diferença na forma como são definidos os matchers 
 
 :::info Jasmine
 
-Com o framework Jasmine, chame `expect.extend` em um arquivo de spec ou no hook `before`, antes da execução dos testes. Os matchers se tornam matchers assíncronos do Jasmine, portanto use `await` com eles. Um matcher com o nome de um matcher síncrono do Jasmine é executado apenas para valores do WebdriverIO, assim como os matchers do WebdriverIO. Matchers assimétricos personalizados (`expect.myMatcher()`) não estão disponíveis. Você também pode usar `jasmine.addMatchers` para um matcher síncrono ou `jasmine.addAsyncMatchers` para um matcher assíncrono; veja o [tutorial de matchers personalizados do Jasmine](https://jasmine.github.io/tutorials/custom_matchers).
+Com o framework Jasmine, chame `expect.extend` em um arquivo de spec ou no hook `before`, antes da execução dos testes. Os matchers se tornam matchers assíncronos do Jasmine, portanto use `await` com eles. Um matcher com o nome de um matcher síncrono do Jasmine é executado apenas para valores do WebdriverIO, assim como os matchers do WebdriverIO. Matchers assimétricos personalizados (`expect.myMatcher()`) não estão disponíveis. Você também pode usar `jasmine.addMatchers` para um matcher síncrono ou `jasmine.addAsyncMatchers` para um matcher assíncrono, veja o [tutorial de matchers personalizados do Jasmine](https://jasmine.github.io/tutorials/custom_matchers).
 
 :::
 
@@ -60,7 +60,7 @@ Se você criou um [matcher assimétrico](https://jestjs.io/docs/expect#expectext
 declare global {
   namespace ExpectWebdriverIO {
     interface AsymmetricMatchers {
-      myCustomMatcher(value: string): ExpectWebdriverIO.PartialMatcher;
+      myCustomMatcher(value: string): ExpectWebdriverIO.PartialMatcher<string>;
     }
   }
 }

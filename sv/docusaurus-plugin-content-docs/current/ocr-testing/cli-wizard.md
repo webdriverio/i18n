@@ -17,33 +17,33 @@ npx ocr-service
 
 Detta startar en guide som leder dig genom stegen för att välja en bild och använda en haystack samt avancerat läge. Följande frågor ställs
 
-## Hur vill du ange filen?
+## How would you like to specify the file?
 
 Följande alternativ kan väljas
 
--   Använd en "filutforskare"
--   Ange sökvägen till filen manuellt
+-   Use a "file explorer"
+-   Type the file path manually
 
-### Använd en "filutforskare"
+### Use a "file explorer"
 
-CLI-guiden erbjuder ett alternativ att använda en "filutforskare" för att söka efter filer på ditt system. Den startar från mappen där du kör kommandot. När du har valt en bild (använd piltangenterna och ENTER-tangenten) går du vidare till nästa fråga
+CLI-guiden erbjuder ett alternativ för att använda en "filutforskare" för att söka efter filer på ditt system. Den utgår från mappen där du anropar kommandot. Efter att du har valt en bild (använd piltangenterna och ENTER-tangenten) går du vidare till nästa fråga
 
-### Ange sökvägen till filen manuellt
+### Type the file path manually
 
 Detta är en direkt sökväg till en fil någonstans på din lokala dator
 
-### Vill du använda en haystack?
+### Would you like to use a haystack?
 
-Här har du möjlighet att välja ett område som ska bearbetas. Detta kan påskynda processen eller minska/begränsa mängden text som OCR-motorn kan hitta. Du behöver ange `x`, `y`, `width`, `height` baserat på följande frågor:
+Här har du möjlighet att välja ett område som ska bearbetas. Detta kan snabba upp processen eller minska/begränsa mängden text som OCR-motorn kan hitta. Du behöver ange data för `x`, `y`, `width` och `height` baserat på följande frågor:
 
--   Ange x-koordinaten:
--   Ange y-koordinaten:
--   Ange bredden:
--   Ange höjden:
+-   Enter the x coordinate:
+-   Enter the y coordinate:
+-   Enter the width:
+-   Enter the height:
 
-## Vill du använda det avancerade läget?
+## Do you want to use the advanced mode?
 
-Det avancerade läget innehåller extra funktioner som:
+Avancerat läge innehåller extra funktioner som:
 
 -   att ställa in kontrasten
 -   fler kommer i framtiden

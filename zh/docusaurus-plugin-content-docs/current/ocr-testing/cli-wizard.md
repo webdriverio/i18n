@@ -1,12 +1,13 @@
 ---
 id: cli-wizard
 title: CLI 向导
+description: "使用 OCR CLI 向导，无需运行测试即可检查 OCR 服务能在图像中识别出哪些文本。"
 ---
 
-你可以使用 OCR CLI 向导验证图像中的文本，而无需运行测试。你只需要以下内容：
+您可以使用 OCR CLI 向导，在不运行测试的情况下验证图像中能识别出哪些文本。您只需要：
 
--   安装了 `@wdio/ocr-service` 作为依赖项，参见[入门指南](./getting-started)
--   一张你想要处理的图像
+-   已将 `@wdio/ocr-service` 安装为依赖项，请参阅[入门指南](./getting-started)
+-   一张您想要处理的图像
 
 然后运行以下命令启动向导
 
@@ -14,42 +15,42 @@ title: CLI 向导
 npx ocr-service
 ```
 
-这将启动一个向导，引导你完成选择图像并使用搜索区域和高级模式的步骤。向导会提出以下问题
+这将启动一个向导，引导您完成选择图像以及使用 haystack 和高级模式的步骤。向导会提出以下问题
 
-## 你想如何指定文件？
+## How would you like to specify the file?
 
 可以选择以下选项
 
--   使用"文件浏览器"
--   手动输入文件路径
+-   Use a "file explorer"
+-   Type the file path manually
 
-### 使用"文件浏览器"
+### Use a "file explorer"
 
-CLI 向导提供了使用"文件浏览器"在您的系统上搜索文件的选项。它从您调用命令的文件夹开始。选择图像后（使用箭头键和 ENTER 键），您将进入下一个问题
+CLI 向导提供了使用“文件浏览器”在您的系统中搜索文件的选项。它从您调用该命令的文件夹开始。选择图像后（使用方向键和 ENTER 键），您将进入下一个问题
 
-### 手动输入文件路径
+### Type the file path manually
 
-这是指向本地机器上某处文件的直接路径
+这是指向您本地计算机上某个文件的直接路径
 
-### 你想使用搜索区域吗？
+### Would you like to use a haystack?
 
-在这里，你可以选择一个需要处理的区域。这可以加快处理速度或减少/缩小 OCR 引擎可能找到的文本数量。你需要根据以下问题提供 `x`、`y`、`width`、`height` 数据：
+在这里，您可以选择需要处理的区域。这可以加快处理速度，或减少/缩小 OCR 引擎可能识别出的文本量。您需要根据以下问题提供 `x`、`y`、`width`、`height` 数据：
 
--   输入 x 坐标：
--   输入 y 坐标：
--   输入宽度：
--   输入高度：
+-   Enter the x coordinate:
+-   Enter the y coordinate:
+-   Enter the width:
+-   Enter the height:
 
-## 你想使用高级模式吗？
+## Do you want to use the advanced mode?
 
-高级模式将包含额外功能，如：
+高级模式将包含额外的功能，例如：
 
 -   设置对比度
--   未来将添加更多功能
+-   未来将推出更多功能
 
 ## 演示
 
-这里有一个演示
+以下是一个演示
 
 <video controls width="100%">
   <source src="/img/ocr/ocr-service-cli.mp4" />

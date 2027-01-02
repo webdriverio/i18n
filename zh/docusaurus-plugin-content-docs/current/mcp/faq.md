@@ -1,43 +1,41 @@
 ---
 id: faq
 title: 常见问题
+description: "查找有关安装、使用和排查用于浏览器及移动端自动化的 WebdriverIO MCP 服务器的常见问题解答。"
 ---
 
-关于WebdriverIO MCP的常见问题。
+关于 WebdriverIO MCP 的常见问题。
 
-## 一般问题
+## 常规
 
-### 什么是MCP？
+### 什么是 MCP？
 
-MCP（Model Context Protocol）是一个开放协议，使Claude等AI助手能够与外部工具和服务交互。WebdriverIO MCP实现了这一协议，为Claude Desktop和Claude Code提供浏览器和移动设备自动化功能。
+MCP（Model Context Protocol，模型上下文协议）是一种开放协议，使 Claude 等 AI 助手能够与外部工具和服务进行交互。WebdriverIO MCP 实现了该协议，为 Claude Desktop 和 Claude Code 提供浏览器和移动端自动化能力。
 
-### 我可以用WebdriverIO MCP自动化什么？
+### 我可以用 WebdriverIO MCP 自动化哪些内容？
 
-您可以自动化：
--   **桌面浏览器**（Chrome）- 导航、点击、输入、截图
--   **iOS应用程序** - 在模拟器或真实设备上
--   **Android应用程序** - 在模拟器或真实设备上
--   **混合应用** - 在原生和网页环境之间切换
+你可以自动化：
+-   **桌面浏览器**（Chrome、Firefox、Edge、Safari）——导航、点击、输入、截图
+-   **iOS 应用**——在模拟器或真机上
+-   **Android 应用**——在模拟器或真机上
+-   **混合应用**——在原生和 Web 上下文之间切换
+-   **云端设备**——通过 BrowserStack、Sauce Labs、TestMu、TestingBot 和 Digital.ai 设备云
 
 ### 我需要编写代码吗？
 
-不需要！这是MCP的主要优势。您可以用自然语言描述您想要做的事情，Claude将使用适当的工具来完成任务。
+不需要！这正是 MCP 的主要优势。你可以用自然语言描述想要做的事情，Claude 会使用合适的工具来完成任务。
 
-**示例提示：**
--   "打开Chrome并导航到webdriver.io"
--   "点击'开始使用'按钮"
--   "截取当前页面的屏幕截图"
--   "启动我的iOS应用并以测试用户身份登录"
+**示例提示词：**
+-   "Open Chrome and navigate to webdriver.io"
+-   "Click the Get Started button"
+-   "Take a screenshot of the current page"
+-   "Start my iOS app and log in as test user"
 
----
+## 安装与设置
 
-## 安装和设置
+### 如何安装 WebdriverIO MCP？
 
-### 如何安装WebdriverIO MCP？
-
-您不需要单独安装它。当您在Claude Desktop或Claude Code中配置它时，MCP服务器会通过npx自动运行。
-
-将此添加到您的Claude Desktop配置中：
+你无需单独安装。当你在 harness 中完成配置后，MCP 服务器会通过 npx 自动运行。将以下内容添加到你的配置中：
 
 ```json
 {
@@ -50,388 +48,374 @@ MCP（Model Context Protocol）是一个开放协议，使Claude等AI助手能�
 }
 ```
 
-### Claude Desktop配置文件在哪里？
+### Claude Desktop 配置文件在哪里？
 
--   **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
--   **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+-   **macOS：** `~/Library/Application Support/Claude/claude_desktop_config.json`
+-   **Windows：** `%APPDATA%\Claude\claude_desktop_config.json`
 
-### 浏览器自动化需要Appium吗？
+### 浏览器自动化需要 Appium 吗？
 
-不需要。浏览器自动化只需要安装Chrome。WebdriverIO会自动处理ChromeDriver。
+不需要。浏览器自动化只需要安装目标浏览器。WebdriverIO 会自动处理驱动管理。
 
-### 移动设备自动化需要Appium吗？
+### 移动端自动化需要 Appium 吗？
 
-是的。移动设备自动化需要：
-1. 运行Appium服务器（`npm install -g appium && appium`）
-2. 安装平台驱动程序（iOS需要`appium driver install xcuitest`，Android需要`appium driver install uiautomator2`）
-3. 适当的开发工具（iOS需要Xcode，Android需要Android SDK）
-
----
+需要。移动端自动化需要：
+1. 运行 Appium 服务器（`npm install -g appium && appium`）
+2. 安装平台驱动（iOS 使用 `appium driver install xcuitest`，Android 使用 `appium driver install uiautomator2`）
+3. 相应的开发工具（iOS 需要 Xcode，Android 需要 Android SDK）
 
 ## 浏览器自动化
 
 ### 支持哪些浏览器？
 
-目前，只支持**Chrome**。未来版本可能会添加对其他浏览器的支持。
+支持 Chrome、Firefox、Edge 和 Safari。在 `start_session` 中使用 `browser` 参数：
 
-### 我可以在无头模式下运行Chrome吗？
+```text
+"Start a Firefox session"
+"Start Chrome in headless mode"
+```
 
-可以！让Claude以无头模式启动浏览器：
+### 可以在无头模式下运行浏览器吗？
 
-"以无头模式启动Chrome"
+可以。默认即为无头模式（`headless: true`）。如果你想看到浏览器界面，可以让 Claude 以有头模式运行：
 
-或者Claude在适当的情况下（例如CI/CD环境）会自动使用此选项。
+"Start Chrome in headed mode (not headless)"
 
-### 我可以设置浏览器窗口大小吗？
+### 可以设置浏览器窗口大小吗？
 
-可以。您可以在启动浏览器时指定尺寸：
+可以。你可以在启动浏览器时指定尺寸：
 
-"启动Chrome，窗口大小为1920x1080"
+"Start Chrome with a window size of 1920x1080"
 
-支持的尺寸：宽度400-3840像素，高度400-2160像素。默认为1920x1080。
+支持的尺寸：宽度 400–3840 像素，高度 400–2160 像素。默认为 1280×800。
 
-### 我可以一步启动浏览器并导航吗？
+### 可以一步完成启动浏览器和导航吗？
 
-可以！使用`navigationUrl`参数：
+可以！使用 `navigationUrl` 参数：
 
-"启动Chrome并导航到https://webdriver.io"
+"Start Chrome and navigate to https://webdriver.io"
 
-这比单独启动浏览器然后再导航更有效率。
+这比先启动浏览器再单独导航更高效。
 
-### 如何进行屏幕截图？
+### 如何截图？
 
-只需询问Claude：
+只需询问：
 
-"截取当前页面的屏幕截图"
+"Take a screenshot of the current page"
 
-屏幕截图会自动优化：
-- 缩放至最大2000像素维度
-- 压缩至最大1MB文件大小
-- 格式：PNG或JPEG（自动选择最佳质量格式）
+截图会自动优化：
+- 最大尺寸缩放至 2000px
+- 文件大小压缩至最大 1MB
+- 格式：PNG 或 JPEG（自动选择以获得最佳质量）
 
-### 我可以与iframe交互吗？
+### 可以与 iframe 交互吗？
 
-目前，MCP服务器在主文档上操作。未来版本可能会添加iframe交互功能。
+可以。使用 `switch_frame` 工具通过 CSS 或 XPath 选择器切换到 iframe 中。之后的工具会在切换后的框架内执行，直到你切换回去。省略选择器即可切换回顶层框架。iframe 必须与主页面同源。
 
-### 我可以执行自定义JavaScript吗？
+### 可以执行自定义 JavaScript 吗？
 
-可以！使用`execute_script`工具：
+可以！使用 `execute_script` 工具：
 
-"执行脚本获取页面标题"
-"执行脚本：return document.querySelectorAll('button').length"
+"Execute script to get the page title"
+"Execute script: return document.querySelectorAll('button').length"
 
----
+### 可以附加到现有的 Chrome 会话吗？
 
-## 移动设备自动化
+可以。先使用 `launch_chrome`（以远程调试模式打开 Chrome），然后使用带有 `attach: true` 的 `start_session`。
 
-### 如何启动iOS应用程序？
+"Launch Chrome with remote debugging, then attach to it"
 
-向Claude提供必要的详细信息：
+### 可以处理多个标签页吗？
 
-"在iPhone 15模拟器上启动位于/path/to/MyApp.app的iOS应用"
+可以。使用 `get_tabs` 列出已打开的标签页，使用 `switch_tab` 聚焦到特定标签页：
+
+"Get all open tabs"
+"Switch to the tab at index 1"
+
+## 移动端自动化
+
+### 如何启动 iOS 或 Android 会话？
+
+使用带有相应平台的 `start_session`：
+
+"Start my iOS app located at /path/to/MyApp.app on the iPhone 15 simulator"
+
+"Start my Android app at /path/to/app.apk on the Pixel 7 emulator"
 
 或者对于已安装的应用：
 
-"在iPhone 15模拟器上启动应用，启用noReset"
+"Start the app with noReset enabled on the iPhone 15 simulator"
 
-### 如何启动Android应用程序？
+### 可以在真机上测试吗？
 
-"在Pixel 7模拟器上启动位于/path/to/app.apk的Android应用"
+可以！对于真机，你需要设备的 UDID：
 
-或者对于已安装的应用：
+-   **iOS：** 连接设备，打开 Finder，点击设备，点击序列号以显示 UDID
+-   **Android：** 在终端中运行 `adb devices`
 
-"在Pixel 7模拟器上启动应用，启用noReset"
+然后询问：
 
-### 我可以在真实设备上测试吗？
-
-可以！对于真实设备，您需要设备的UDID：
-
--   **iOS:** 连接设备，打开Finder，点击设备，点击序列号显示UDID
--   **Android:** 在终端中运行`adb devices`
-
-然后告诉Claude：
-
-"在UDID为abc123...的真实设备上启动我的iOS应用"
+"Start my iOS app on the real device with UDID abc123..."
 
 ### 如何处理权限对话框？
 
-默认情况下，权限会自动授予（`autoGrantPermissions: true`）。如果您需要测试权限流程，可以禁用此功能：
+默认情况下，权限会被自动授予（`autoGrantPermissions: true`）。如果你需要测试权限流程，可以禁用此功能：
 
-"启动我的应用，不自动授予权限"
+"Start my app without automatically granting permissions"
 
 ### 支持哪些手势？
 
--   **点击：** 点击元素或坐标
--   **滑动：** 向上、向下、向左或向右滑动
--   **拖放：** 从一个元素拖到另一个元素或坐标
+-   **点击：** 点击元素或坐标（`tap_element`）
+-   **滑动：** 向上、下、左、右滑动（`swipe`）
+-   **拖放：** 从一个元素拖动到另一个元素或坐标（`drag_and_drop`）
 
-注意：`long_press`可通过带有Appium移动命令的`execute_script`使用。
+`long_press` 不是一个工具。请通过 `execute_script` 运行 Appium 的 `mobile:` 长按命令。
 
 ### 如何在移动应用中滚动？
 
 使用滑动手势：
 
-"向上滑动以向下滚动"
-"向下滑动以向上滚动"
+"Swipe up to scroll down"
+"Swipe down to scroll up"
 
-### 我可以旋转设备吗？
+### 可以旋转设备吗？
 
 可以：
 
-"将设备旋转到横向"
-"将设备旋转到纵向"
+"Rotate the device to landscape"
+"Rotate the device to portrait"
 
 ### 如何处理混合应用？
 
-对于带有webview的应用，您可以切换上下文：
+对于包含 webview 的应用，你可以切换上下文：
 
-"获取可用上下文"
-"切换到webview上下文"
-"切换回原生上下文"
+"Get available contexts"
+"Switch to the webview context"
+"Switch back to native context"
 
-### 我可以执行Appium移动命令吗？
+### 可以执行 Appium 移动端命令吗？
 
-可以！使用`execute_script`工具：
+可以！使用 `execute_script` 工具：
 
-```
-Execute script "mobile: pressKey" with args [{ keycode: 4 }]  // 在Android上按后退键
-Execute script "mobile: activateApp" with args [{ appId: "com.example.app" }]
+```text
+Execute script "mobile: pressKey" with args [{ keycode: 4 }]  // 在 Android 上按下返回键
+Execute script "mobile: activateApp" with args [{ bundleId: "com.example.app" }]
 Execute script "mobile: terminateApp" with args [{ bundleId: "com.example.app" }]
 ```
 
----
-
 ## 元素选择
 
-### Claude如何知道要与哪个元素交互？
+### AI 助手如何知道要与哪个元素交互？
 
-Claude使用`get_visible_elements`工具来识别页面/屏幕上的交互元素。每个元素都有多种选择器策略。
+它使用 `wdio://session/current/elements` 资源，或者在移动端和 Electron 上使用 `get_elements` 工具来识别页面/屏幕上的可交互元素。每个元素都附带可直接使用的选择器。在浏览器中，`snapshot` 以带有 ref 的无障碍树形式提供相同的视图。
 
-### 如果页面上有太多元素怎么办？
+### 如果页面上的元素太多怎么办？
 
-使用分页来管理大量元素列表：
+使用分页来管理大型元素列表：
 
-"获取前20个可见元素"
-"获取偏移量为20且限制为20的可见元素"
+"Get the first 20 elements"
+"Get elements with offset 20 and limit 20"
 
-响应包括`total`、`showing`和`hasMore`以帮助浏览元素。
+响应中包含 `total`、`showing` 和 `hasMore`，帮助你浏览元素。
 
-### 我可以只获取特定类型的元素吗？
+### 如果 Claude 点击了错误的元素怎么办？
 
-可以！使用`elementType`参数：
+你可以描述得更具体：
 
--   `interactable`（默认）：按钮、链接、输入框
--   `visual`：图像、SVG
--   `all`：两种类型都包括
+-   提供确切文本："Click the button that says 'Submit Order'"
+-   提供选择器："Click the element with selector #submit-btn"
+-   提供无障碍 ID："Click the element with accessibility ID loginButton"
 
-"获取页面上可见的视觉元素"
+### 移动端最佳的选择器策略是什么？
 
-### 如果Claude点击了错误的元素怎么办？
+1. **Accessibility ID**（最佳）- `~loginButton`
+2. **Resource ID**（Android）- `id=login_button`
+3. **Predicate String**（iOS）- `-ios predicate string:label == "Login"`
+4. **XPath**（最后手段）- 较慢但在任何地方都适用
 
-您可以更具体一些：
+### 什么是无障碍树？何时应该使用它？
 
--   提供精确文本："点击写着'提交订单'的按钮"
--   提供选择器："点击选择器为#submit-btn的元素"
--   提供可访问性ID："点击可访问性ID为loginButton的元素"
+无障碍树提供页面元素的语义信息（角色、名称、状态）。在浏览器中，`snapshot` 会返回带有 ref 的无障碍树。在以下情况下使用它：
+- 你需要通过文本或无障碍角色（button、link、textbox 等）查找元素
+- 你需要元素的详细语义信息
 
-### 对于移动设备，最佳的选择器策略是什么？
+`get_accessibility_tree` 仅在 Electron 会话中列出。在那里可以使用它按角色进行过滤：
 
-1. **可访问性ID**（最佳）- `~loginButton`
-2. **资源ID**（Android）- `id=login_button`
-3. **谓词字符串**（iOS）- `-ios predicate string:label == "Login"`
-4. **XPath**（最后手段）- 较慢但在任何地方都有效
-
-### 什么是可访问性树，什么时候应该使用它？
-
-可访问性树提供有关页面元素的语义信息（角色、名称、状态）。以下情况使用`get_accessibility`：
-- 当`get_visible_elements`没有返回预期元素时
-- 需要通过可访问性角色（按钮、链接、文本框等）查找元素时
-- 需要有关元素的详细语义信息时
-
-"获取过滤为按钮和链接角色的可访问性树"
-
----
+"Get accessibility tree filtered to button and link roles"
 
 ## 会话管理
 
-### 我可以同时拥有多个会话吗？
+### 可以同时拥有多个会话吗？
 
-不可以。MCP服务器使用单会话模型。一次只能有一个浏览器或应用会话处于活动状态。
+可以。为每个会话指定一个 `name`，并使用 `onExisting: "keep"` 启动额外的会话，以便默认会话保持运行。在任何工具上使用 `session: "<name>"` 指定目标会话。当你指定某个命名会话或有多个会话处于活动状态时，来自该命名会话的结果会以 `[session: <name> (<id8>)]` 开头。
+
+"Start a Firefox session named admin and keep the Chrome session running"
 
 ### 关闭会话时会发生什么？
 
 这取决于会话类型和设置：
 
--   **浏览器：** Chrome完全关闭
--   **移动设备与`noReset: false`：** 应用终止
--   **移动设备与`noReset: true`或无`appPath`：** 应用保持打开（会话自动分离）
+-   **浏览器：** 浏览器完全关闭
+-   **`noReset: false` 的移动端：** 应用终止
+-   **`noReset: true` 或无 `appPath` 的移动端：** 应用保持打开（会话自动分离）
 
-### 我可以在会话之间保留应用状态吗？
+### 可以在会话之间保留应用状态吗？
 
-可以！使用`noReset`选项：
+可以！使用 `noReset` 选项：
 
-"启动我的应用，启用noReset"
+"Start my app with noReset enabled"
 
-这会保留登录状态、首选项和其他应用数据。
+这会保留登录状态、偏好设置和其他应用数据。
 
-### 关闭和分离有什么区别？
+### 关闭（close）和分离（detach）有什么区别？
 
 -   **关闭：** 完全终止浏览器/应用
--   **分离：** 断开自动化连接但保持浏览器/应用运行
+-   **分离：** 断开自动化连接，但保持浏览器/应用运行
 
-分离在您想要手动检查自动化后的状态时很有用。
+当你希望在自动化后手动检查状态时，分离非常有用。
 
-### 我的会话在调试过程中不断超时
+### 调试期间我的会话总是超时
 
 增加命令超时时间：
 
-"启动我的应用，newCommandTimeout设置为300秒"
+"Start my app with newCommandTimeout of 300 seconds"
 
-默认为60秒。对于长时间的调试会话，尝试300-600秒。
-
----
+默认值为 300 秒。对于非常长的调试会话，可以尝试 600 秒。
 
 ## 故障排除
 
-### "Session not found"错误
+### "Session not found" 错误
 
-这意味着没有活动会话。首先启动浏览器或应用会话：
+这表示当前没有活动会话。请先启动浏览器或应用会话：
 
-"启动Chrome并导航到google.com"
+"Start Chrome and navigate to google.com"
 
-### "Element not found"错误
+### "Element not found" 错误
 
-元素可能不可见或可能有不同的选择器。尝试：
+该元素可能不可见，或者可能具有不同的选择器。尝试：
 
-1. 先让Claude获取所有可见元素
+1. 先让 Claude 获取所有可见元素
 2. 提供更具体的选择器
 3. 等待页面/应用完全加载
-4. 使用`inViewportOnly: false`查找屏幕外的元素
+4. 查找屏幕外的元素：在移动端或 Electron 上，使用带有 `inViewportOnly: false` 的 `get_elements`。在浏览器中，除非你传入 `viewport: true`，否则 `snapshot` 不会局限于视口。
 
 ### 浏览器无法启动
 
-1. 确保已安装Chrome
+1. 确保已安装目标浏览器
 2. 检查是否有其他进程正在使用调试端口（9222）
 3. 尝试无头模式
 
-### Appium连接失败
+### Appium 连接失败
 
-这是启动移动自动化时最常见的问题。
+这是启动移动端自动化时最常见的问题。
 
-1. **验证Appium是否正在运行**：`curl http://localhost:4723/status`
-2. 如果需要，启动Appium：`appium`
-3. 检查您的Appium URL配置是否与服务器匹配
-4. 确保已安装驱动程序：`appium driver list --installed`
+1. **确认 Appium 正在运行**：`curl http://localhost:4723/status`
+2. 如有需要，启动 Appium：`appium`
+3. 检查你的 Appium 连接是否与服务器匹配（在 `start_session` 中使用 `appiumConfig`）
+4. 确保已安装驱动：`appium driver list --installed`
 
 :::tip
-MCP服务器需要在启动移动会话之前运行Appium。确保先启动Appium：
+MCP 服务器要求在启动移动端会话之前 Appium 已在运行。请确保先启动 Appium：
 ```sh
 appium
 ```
-未来版本可能包括自动Appium服务管理。
+未来的版本可能会包含自动的 Appium 服务管理。
 :::
 
-### iOS模拟器无法启动
+### iOS 模拟器无法启动
 
-1. 确保已安装Xcode：`xcode-select --install`
+1. 确保已安装 Xcode：`xcode-select --install`
 2. 列出可用的模拟器：`xcrun simctl list devices`
-3. 在Console.app中检查特定的模拟器错误
+3. 在 Console.app 中检查特定的模拟器错误
 
-### Android模拟器无法启动
+### Android 模拟器无法启动
 
-1. 设置`ANDROID_HOME`：`export ANDROID_HOME=$HOME/Library/Android/sdk`
+1. 设置 `ANDROID_HOME`：`export ANDROID_HOME=$HOME/Library/Android/sdk`
 2. 检查模拟器：`emulator -list-avds`
 3. 手动启动模拟器：`emulator -avd <avd-name>`
-4. 验证设备是否已连接：`adb devices`
+4. 确认设备已连接：`adb devices`
 
-### 截图不工作
+### 截图无法正常工作
 
-1. 对于移动设备，确保会话处于活动状态
-2. 对于浏览器，尝试不同的页面（某些页面会阻止截图）
-3. 检查Claude Desktop日志中的错误
+1. 对于移动端，确保会话处于活动状态
+2. 对于浏览器，尝试其他页面（某些页面会阻止截图）
+3. 检查 Claude Desktop 日志中的错误
 
-截图会自动压缩到最大1MB，因此大型截图会工作但可能质量较低。
-
----
+截图会自动压缩至最大 1MB，因此大尺寸截图也能正常工作，但质量可能会降低。
 
 ## 性能
 
-### 为什么移动自动化很慢？
+### 为什么移动端自动化很慢？
 
-移动自动化涉及：
-1. 与Appium服务器的网络通信
-2. Appium与设备/模拟器的通信
+移动端自动化涉及：
+1. 与 Appium 服务器的网络通信
+2. Appium 与设备/模拟器的通信
 3. 设备渲染和响应
 
-加快自动化的提示：
--   开发时使用模拟器而不是真实设备
--   使用可访问性ID而不是XPath
--   启用`inViewportOnly: true`进行元素检测
--   使用分页（`limit`）减少token使用
+加快自动化的技巧：
+-   开发时使用模拟器而不是真机
+-   使用无障碍 ID 而不是 XPath
+-   在元素检测时启用 `inViewportOnly: true`
+-   使用分页（`limit`）减少 token 使用量
 
 ### 如何加快元素检测速度？
 
-MCP服务器已经使用XML页面源解析优化了元素检测（2个HTTP调用 vs 传统元素查询的600+）。其他提示：
+MCP 服务器已经通过解析 XML 页面源码来优化元素检测（只需 2 次 HTTP 调用，而传统元素查询需要 600 多次）。其他技巧：
 
--   保持`inViewportOnly: true`（默认）
--   设置`includeContainers: false`（默认）
--   在大屏幕上使用`limit`和`offset`进行分页
--   使用特定选择器而不是查找所有元素
+-   设置 `inViewportOnly: true` 以过滤屏幕外的元素
+-   设置 `includeContainers: false`（默认）
+-   在大屏幕上使用 `limit` 和 `offset` 进行分页
+-   使用特定的选择器，而不是查找所有元素
 
 ### 截图很慢或失败
 
 截图会自动优化：
-- 如果大于2000像素则调整大小
-- 压缩到1MB以下
-- 如果PNG太大则转换为JPEG
+- 大于 2000px 时会调整尺寸
+- 压缩至 1MB 以下
+- 如果 PNG 过大，会转换为 JPEG
 
-这种优化减少了处理时间并确保Claude能够处理图像。
-
----
+这种优化可以减少处理时间，并确保 Claude 能够处理该图像。
 
 ## 限制
 
-### 当前有哪些限制？
+### 目前有哪些限制？
 
--   **单一会话：** 一次只能有一个浏览器/应用
--   **浏览器支持：** 仅支持Chrome（目前）
--   **iframe支持：** 对iframe的支持有限
--   **文件上传：** 不直接通过工具支持
+-   **会话名称：** 命名会话仅在服务器进程运行期间存在
+-   **iframe 支持：** 通过 `switch_frame` 支持同源 iframe；由于浏览器安全限制，无法访问跨源 iframe
+-   **文件上传：** 工具不直接支持
 -   **音频/视频：** 无法与媒体播放交互
 -   **浏览器扩展：** 不支持
 
-### 我可以将其用于生产测试吗？
+### 可以将其用于生产环境测试吗？
 
-WebdriverIO MCP设计用于交互式AI辅助自动化。对于生产CI/CD测试，考虑使用WebdriverIO的传统测试运行器，具有完全的编程控制。
-
----
+WebdriverIO MCP 专为交互式 AI 辅助自动化而设计。对于生产环境的 CI/CD 测试，建议使用 WebdriverIO 传统的测试运行器，以获得完整的编程控制。
 
 ## 安全
 
 ### 我的数据安全吗？
 
-MCP服务器在您的本地机器上运行。所有自动化都通过本地浏览器/Appium连接进行。除了您明确导航到的内容外，不会向外部服务器发送任何数据。
+MCP 服务器在你的本地机器上运行。所有自动化操作都通过本地浏览器/Appium 连接进行。除了你明确导航到的内容外，不会向外部服务器发送任何数据。
 
-### Claude能访问我的密码吗？
+使用 HTTP 传输模式（`--http`）时，服务器默认只接受来自 `localhost` 的连接；使用 `--allowedHosts` 和 `--allowedOrigins` 来控制访问。详情请参阅 [Transport](./transport)。
 
-Claude可以看到页面内容并与元素交互，但：
--   `<input type="password">`字段中的密码会被掩码
--   您应该避免自动化敏感凭据
--   为自动化使用测试帐户
+### Claude 能访问我的密码吗？
 
----
+Claude 可以看到页面内容并与元素交互，但是：
+-   `<input type="password">` 字段中的密码会被遮盖
+-   你应避免自动化敏感凭据
+-   使用测试账户进行自动化
 
 ## 贡献
 
-### 我如何贡献？
+### 如何参与贡献？
 
-访问[GitHub仓库](https://github.com/webdriverio/mcp)来：
--   报告错误
--   请求功能
--   提交拉取请求
+访问 [GitHub 仓库](https://github.com/webdriverio/mcp)以：
+-   报告 bug
+-   请求新功能
+-   提交 pull request
 
-### 我在哪里可以获得帮助？
+### 在哪里可以获得帮助？
 
 -   [WebdriverIO Discord](https://discord.webdriver.io/)
 -   [GitHub Issues](https://github.com/webdriverio/mcp/issues)
--   [WebdriverIO Documentation](https://webdriver.io/)
+-   [WebdriverIO 文档](https://webdriver.io/)

@@ -1,10 +1,10 @@
 ---
 id: ai-steps
-title: Passos com IA em Testes
+title: Passos com IA em testes
 description: Escreva passos de teste como intenção com browser.act() e leia dados tipados com browser.extract() usando @wdio/ai-service, depois reproduza-os a partir de um cache versionado sem um modelo e revise cada correção.
 ---
 
-O `@wdio/ai-service` permite que um teste descreva um passo em vez de programá-lo: `browser.act('Add a blue shirt to the cart')` pede ao seu modelo que o execute, registra os comandos do WebdriverIO que ele executou e os reproduz a partir de um arquivo de cache em todas as execuções seguintes. O modelo só é chamado novamente quando a página mudou e um passo registrado não pode mais ser reparado sem ele. Use-o para fluxos cuja marcação muda com frequência, ou para colocar um teste em funcionamento antes de conhecer os seletores. Use comandos simples do WebdriverIO para tudo o que você já sabe programar.
+O `@wdio/ai-service` permite que um teste descreva um passo em vez de programá-lo: `browser.act('Add a blue shirt to the cart')` pede ao seu modelo que o execute, registra os comandos WebdriverIO que ele executou e os reproduz a partir de um arquivo de cache em todas as execuções seguintes. O modelo só é chamado novamente quando a página mudou e um passo registrado não pode mais ser reparado sem ele. Use-o para fluxos cuja marcação muda com frequência, ou para colocar um teste em funcionamento antes de conhecer os seletores. Use comandos WebdriverIO comuns para tudo o que você já sabe programar.
 
 ## Configurar o serviço
 
@@ -30,7 +30,7 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-`webSocketUrl: true` abre uma sessão WebDriver BiDi. O serviço também funciona com o WebDriver Classic, mas o BiDi permite verificar o que cada passo fez e ler as respostas de API da página. Consulte a página [AI Service](/docs/ai-service) para ver todas as opções e provedores, incluindo modelos locais através do Ollama.
+`webSocketUrl: true` abre uma sessão WebDriver BiDi. O serviço também funciona com WebDriver Classic, mas o BiDi permite verificar o que cada passo fez e ler as respostas de API da página. Consulte a página [AI Service](/docs/ai-service) para ver todas as opções e provedores, incluindo modelos locais via Ollama.
 
 ## Escrever um teste
 
@@ -62,13 +62,13 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 })
 ```
 
-- Chame `act` em um elemento para manter o modelo dentro dele, ou em um frame ou aba específico:
+- Chame `act` em um elemento para manter o modelo dentro dele, ou em um frame ou aba mantidos:
 
 ```ts
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## Grave uma vez, reproduza sem um modelo
+## Gravar uma vez, reproduzir sem um modelo
 
 A primeira execução grava os passos de cada chamada `act` em `__act__/<spec file>.json` ao lado da spec:
 
@@ -82,7 +82,7 @@ Faça commit do diretório `__act__`. As execuções seguintes reproduzem os com
 | --- | --- |
 | `auto` (padrão) | `write` localmente, `heal` quando `process.env.CI` está definido |
 | `write` | gravar e atualizar os arquivos de cache |
-| `heal` | CI: reparar passos com falha, gravar as entradas reparadas em `<outputDir>/act-cache/` e não alterar os arquivos de cache |
+| `heal` | CI: reparar passos com falha, gravar as entradas reparadas em `<outputDir>/act-cache/` e deixar os arquivos de cache intactos |
 | `locked` | execuções de CI que não devem chamar um modelo: apenas reprodução, falha quando um passo não pode ser reparado sem o modelo |
 | `off` | sempre consultar o modelo |
 
@@ -90,7 +90,7 @@ Execute `npx wdio run wdio.conf.ts -s` para gravar novamente todas as chamadas `
 
 ## Revisar correções
 
-Quando um passo gravado falha, o serviço primeiro tenta os outros seletores que gravou para o elemento e, em seguida, seu papel (role) e nome acessível. Somente se isso falhar o modelo continua a partir do passo com falha. Cada passo reproduzido ou corrigido precisa fazer o mesmo que fez quando foi gravado: enviar as mesmas requisições, navegar para a mesma página e alterar as mesmas partes da página. Uma correção que aponte para um botão semelhante, mas errado, é rejeitada.
+Quando um passo gravado falha, o serviço primeiro tenta os outros seletores que gravou para o elemento e depois seu papel (role) e nome acessível. Somente se isso falhar o modelo continua a partir do passo com falha. Todo passo reproduzido ou corrigido precisa fazer o mesmo que fazia quando foi gravado: enviar as mesmas requisições, navegar para a mesma página e alterar as mesmas partes da página. Uma correção que aponta para um botão parecido, mas errado, é rejeitada.
 
 A execução termina com um resumo:
 
@@ -101,9 +101,9 @@ Healed:
     evidence: ./logs/ai/heals/cart.e2e.ts-cart-adds-a-shirt-1c71c48d
 ```
 
-A pasta de evidências contém uma captura de tela da página no momento em que o passo falhou, uma após cada passo de correção e um vídeo da correção em navegadores que gravam um screencast WebDriver BiDi (atualmente o Firefox). Revise a correção e, em seguida, faça commit do arquivo de cache atualizado.
+A pasta de evidências contém uma captura de tela da página quando o passo falhou, uma após cada passo de correção e um vídeo da correção em navegadores que gravam um screencast WebDriver BiDi (atualmente o Firefox). Revise a correção e, em seguida, faça commit do arquivo de cache atualizado.
 
-## Transformar passos em código simples
+## Transformar passos em código comum
 
 Quando um fluxo estiver estável, substitua suas chamadas `act` pelos comandos gravados:
 
@@ -124,7 +124,7 @@ await $('role/button[name="Add to cart"]').click()
 | --- | --- |
 | `act("…") failed: no model is configured. Set the `model` option of the service or the WDIO_AI_MODEL environment variable.` | Defina `model` nas opções do serviço ou exporte `WDIO_AI_MODEL=anthropic:claude-sonnet-5-5`. |
 | `[@wdio/ai-service] The "anthropic" provider needs "@langchain/anthropic". Install it with `npm install --save-dev @langchain/anthropic`.` | Instale o pacote do provedor. |
-| `[@wdio/ai-service] No API key for "anthropic". Set ANTHROPIC_API_KEY or pass `apiKey` in the model config.` | Exporte a chave no shell ou no secret de CI que executa os testes. |
+| `[@wdio/ai-service] No API key for "anthropic". Set ANTHROPIC_API_KEY or pass `apiKey` in the model config.` | Exporte a chave no shell ou no segredo de CI que executa os testes. |
 | `act("…") failed: no cached steps for "…" and the cache is locked` | Grave a chamada localmente com `cache: 'write'` e faça commit do arquivo `__act__`. |
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | O elemento ainda existe, mas faz outra coisa: uma regressão, não uma mudança de marcação. Verifique a aplicação. |
 | `act("…") failed: …` seguido de `Evidence: <folder>` | O modelo não conseguiu concluir a instrução. A pasta contém todos os snapshots que ele capturou, os eventos de console e de rede e os passos que foram executados. |
@@ -133,4 +133,4 @@ await $('role/button[name="Add to cart"]').click()
 
 - [AI Service](/docs/ai-service): todas as opções, o formato do cache, os efeitos dos passos e o workspace
 - [Seletores](/docs/selectors#role-selector): o seletor `role/` usado pelos passos gravados
-- [WebdriverIO para Agentes de Programação](/docs/ai-agents): escreva testes em conjunto com um agente de programação
+- [WebdriverIO para agentes de programação](/docs/ai-agents): escreva testes junto com um agente de programação

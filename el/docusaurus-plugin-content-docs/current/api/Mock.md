@@ -1,16 +1,17 @@
 ---
 id: mock
-title: Το αντικείμενο Mock
+title: Το Αντικείμενο Mock
+description: Το αντικείμενο mock αναπαριστά ένα network mock και περιέχει πληροφορίες για τα αιτήματα που ταιριάζουν με τα δοσμένα url και filterOptions.
 ---
 
-Το αντικείμενο mock είναι ένα αντικείμενο που αναπαριστά ένα network mock και περιέχει πληροφορίες σχετικά με τα αιτήματα που ταίριαξαν με τα δοσμένα `url` και `filterOptions`. Μπορείτε να το λάβετε χρησιμοποιώντας την εντολή [`mock`](/docs/api/browser/mock).
+Το αντικείμενο mock είναι ένα αντικείμενο που αναπαριστά ένα network mock και περιέχει πληροφορίες σχετικά με τα αιτήματα που ταίριαζαν με τα δοσμένα `url` και `filterOptions`. Μπορείτε να το λάβετε χρησιμοποιώντας την εντολή [`mock`](/docs/api/browser/mock).
 
 :::info
 
 Σημειώστε ότι η χρήση της εντολής `mock` απαιτεί υποστήριξη για το πρωτόκολλο Chrome DevTools.
-Αυτή η υποστήριξη παρέχεται εάν εκτελείτε τα tests τοπικά σε browser βασισμένο στο Chromium ή εάν
+Αυτή η υποστήριξη παρέχεται αν εκτελείτε τα tests τοπικά σε browser βασισμένο στο Chromium ή αν
 χρησιμοποιείτε Selenium Grid v4 ή νεότερο. Αυτή η εντολή __δεν__ μπορεί να χρησιμοποιηθεί κατά την εκτέλεση
-αυτοματοποιημένων tests στο cloud. Μάθετε περισσότερα στην ενότητα [Πρωτόκολλα Αυτοματισμού](/docs/automationProtocols).
+αυτοματοποιημένων tests στο cloud. Μάθετε περισσότερα στην ενότητα [Πρωτόκολλα Αυτοματοποίησης](/docs/automationProtocols).
 
 :::
 
@@ -18,7 +19,7 @@ title: Το αντικείμενο Mock
 
 ## Multi-remote
 
-Σε έναν browser [multi-remote](/docs/multiremote), η [`browser.mock()`](/docs/api/browser/mock) επιστρέφει ένα `MultiRemoteMock` αντί για αυτό το αντικείμενο. Το `instances` παραθέτει τα ονόματα των browsers και το `getInstance(name)` επιστρέφει το `Mock` για τον συγκεκριμένο browser. Οι `respond()`, `restore()` και οι υπόλοιπες μέθοδοι παρακάτω εκτελούνται σε κάθε instance. Το `calls` παραμένει στο mock κάθε instance: `mock.getInstance('myChromeBrowser').calls`.
+Σε έναν [multi-remote](/docs/multiremote) browser, η [`browser.mock()`](/docs/api/browser/mock) επιστρέφει ένα `MultiRemoteMock` αντί για αυτό το αντικείμενο. Το `instances` παραθέτει τα ονόματα των browsers και το `getInstance(name)` επιστρέφει το `Mock` για αυτόν τον browser. Οι `respond()`, `restore()` και οι υπόλοιπες μέθοδοι παρακάτω εκτελούνται σε κάθε instance. Το `calls` παραμένει στο mock κάθε instance: `mock.getInstance('myChromeBrowser').calls`.
 
 Το `getInstance` πετάει το σφάλμα `Multi-remote object has no instance named "<name>"` όταν το `name` δεν είναι ένα από τα `instances`.
 
@@ -31,7 +32,7 @@ title: Το αντικείμενο Mock
 | `url` | `String` | Το url που δόθηκε στην εντολή mock |
 | `filterOptions` | `Object` | Οι επιλογές φιλτραρίσματος πόρων που δόθηκαν στην εντολή mock |
 | `browser` | `Object` | Το [Αντικείμενο Browser](/docs/api/browser) που χρησιμοποιήθηκε για τη λήψη του αντικειμένου mock. |
-| `calls` | `Object[]` | Πληροφορίες σχετικά με τα αιτήματα του browser που ταίριαξαν, οι οποίες περιέχουν ιδιότητες όπως `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` και `body` |
+| `calls` | `Object[]` | Πληροφορίες σχετικά με τα αιτήματα του browser που ταιριάζουν, οι οποίες περιέχουν ιδιότητες όπως `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` και `body` |
 
 ## Μέθοδοι
 
@@ -49,13 +50,13 @@ title: Το αντικείμενο Mock
 
 ## Events
 
-Το αντικείμενο mock είναι ένας EventEmitter και εκπέμπει μερικά events για τις περιπτώσεις χρήσης σας.
+Το αντικείμενο mock είναι ένας EventEmitter και εκπέμπονται ορισμένα events για τις περιπτώσεις χρήσης σας.
 
 Ακολουθεί μια λίστα με τα events.
 
 ### `request`
 
-Αυτό το event εκπέμπεται κατά την εκκίνηση ενός αιτήματος δικτύου που ταιριάζει με τα μοτίβα του mock. Το αίτημα περνιέται στο callback του event.
+Αυτό το event εκπέμπεται όταν ξεκινά ένα αίτημα δικτύου που ταιριάζει με τα μοτίβα του mock. Το αίτημα περνιέται στο callback του event.
 
 Interface αιτήματος:
 ```ts
@@ -83,7 +84,7 @@ interface OverwriteEvent {
 
 ### `fail`
 
-Αυτό το event εκπέμπεται όταν το αίτημα δικτύου ματαιώνεται με [`abort`](/docs/api/mock/abort) ή [`abortOnce`](/docs/api/mock/abortOnce). Η αποτυχία περνιέται στο callback του event.
+Αυτό το event εκπέμπεται όταν το αίτημα δικτύου ακυρώνεται με [`abort`](/docs/api/mock/abort) ή [`abortOnce`](/docs/api/mock/abortOnce). Η αποτυχία περνιέται στο callback του event.
 
 Interface αποτυχίας:
 ```ts
@@ -101,7 +102,7 @@ Interface ταιριάσματος:
 ```ts
 interface MatchEvent {
     url: string // URL αιτήματος (χωρίς fragment).
-    urlFragment?: string // Fragment του ζητούμενου URL που ξεκινά με hash, εάν υπάρχει.
+    urlFragment?: string // Fragment του ζητούμενου URL που ξεκινά με hash, αν υπάρχει.
     method: string // Μέθοδος αιτήματος HTTP.
     headers: Record<string, string> // Headers αιτήματος HTTP.
     postData?: string // Δεδομένα αιτήματος HTTP POST.
@@ -109,17 +110,39 @@ interface MatchEvent {
     mixedContentType?: MixedContentType // Ο τύπος mixed content export του αιτήματος.
     initialPriority: ResourcePriority // Προτεραιότητα του αιτήματος πόρου τη στιγμή που αποστέλλεται το αίτημα.
     referrerPolicy: ReferrerPolicy // Η πολιτική referrer του αιτήματος, όπως ορίζεται στο https://www.w3.org/TR/referrer-policy/
-    isLinkPreload?: boolean // Εάν φορτώνεται μέσω link preload.
+    isLinkPreload?: boolean // Αν φορτώνεται μέσω link preload.
     body: string | Buffer | JsonCompatible // Σώμα απόκρισης του πραγματικού πόρου.
     responseHeaders: Record<string, string> // Headers απόκρισης HTTP.
     statusCode: number // Κωδικός κατάστασης απόκρισης HTTP.
-    mockedResponse?: string | Buffer // Εάν το mock που εκπέμπει το event τροποποίησε επίσης την απόκρισή του.
+    mockedResponse?: string | Buffer // Αν το mock που εκπέμπει το event τροποποίησε επίσης την απόκρισή του.
 }
 ```
 
 ### `continue`
 
-Αυτό το event εκπέμπεται όταν η απόκριση δικτύου δεν έχει ούτε αντικατασταθεί ούτε διακοπεί, ή εάν η απόκριση έχει ήδη σταλεί από άλλο mock. Το `requestId` περνιέται στο callback του event.
+Αυτό το event εκπέμπεται όταν η απόκριση δικτύου ούτε αντικαταστάθηκε ούτε διακόπηκε, ή αν η απόκριση είχε ήδη σταλεί από άλλο mock. Το `requestId` περνιέται στο callback του event.
+
+## Ποιο mock απαντά σε ένα αίτημα
+
+Πολλά mocks μπορούν να ταιριάζουν με ένα αίτημα. Σε κάθε φάση του αιτήματος (πριν σταλεί το αίτημα και όταν ξεκινά η απόκριση), ένα mock ενεργεί σε αυτό, με την εξής σειρά:
+
+1. Ένα mock που ενεργεί (`respond`, `abort`, `request`) υπερισχύει ενός mock που απλώς αφήνει το αίτημα να περάσει, όπως ένα spy ή ένα mock που έχει εξαντλήσει τις κλήσεις `once`.
+2. Ένα mock ενός tab ή ενός παράλληλου test υπερισχύει ενός mock σε επίπεδο session από το `browser.mock()`.
+3. Κερδίζει το mock που δημιουργήθηκε πρώτο.
+
+Τα υπόλοιπα mocks εκπέμπουν `continue` για αυτό το αίτημα. Ένα `abort()` που υποχωρεί και αποτυγχάνει το αίτημα όταν ξεκινά η απόκριση εκπέμπει αντί αυτού `fail`.
+
+Κάθε φάση έχει τον δικό της νικητή, οπότε δύο mocks μπορούν να ενεργήσουν σε ένα αίτημα. Για παράδειγμα, μια αντικατάσταση `request()` ενός tab μπορεί να αλλάξει το αίτημα και στη συνέχεια ένα `respond()` σε επίπεδο session μπορεί να αντικαταστήσει την απόκριση.
+
+Το `browser.mock()` αντικαθιστά ένα υπάρχον mock μόνο όταν ο ορισμός του URL και το εύρος (σε επίπεδο session, tab ή παράλληλου test) είναι ίδια.
+
+Αν ένα mock περιμένει την απόκριση (για παράδειγμα με ένα φίλτρο `statusCode`) και η απόκριση δεν ταιριάζει, στον Chrome απαντά το επόμενο mock σε αυτή τη σειρά. Στον Firefox, ένα mock που περιμένει την απόκριση δεν μπορεί να στείλει body αφού το αίτημα έχει αναχωρήσει. Υποχωρεί σε ένα mock που απαντά νωρίς και το WebdriverIO καταγράφει μία προειδοποίηση για κάθε τέτοιο mock.
+
+Ένα mock που υποχωρεί πριν σταλεί το αίτημα αφήνει το αίτημα να φτάσει στον server. Η αντικατάσταση `request()` ή `redirect()` του δεν εφαρμόζεται σε αυτό το αίτημα. Αυτό ισχύει επίσης για ένα `abort()` και για ένα `respond()` με `fetchResponse: false`. Όταν ένα τέτοιο `respond()` απαντά κατά την απόκριση, στέλνει την κατάσταση 200 ή την επιλογή `statusCode` του. Στον Firefox, δεν μπορεί να στείλει body κατά την απόκριση, οπότε περνά η πραγματική απόκριση. Στον Chrome, ένα `abort()` σε επίπεδο session που υποχωρεί σε ένα mock που περιμένει την απόκριση αποτυγχάνει το αίτημα μόνο αφού απαντήσει ο server και μόνο όταν η απόκριση δεν ταιριάζει με το φίλτρο αυτού του mock. Η ίδια μεταβίβαση ισχύει μεταξύ δύο mocks `browser.mock()` όταν το παλαιότερο περιμένει την απόκριση. Στον Firefox, το `abort()` κερδίζει πριν σταλεί το αίτημα.
+
+Αν μια συνάρτηση φίλτρου ή ένας handler του event `request` ενός mock που ταιριάζει πετάξει σφάλμα, το WebdriverIO καταγράφει το σφάλμα και αποτυγχάνει το αίτημα.
+
+Αυτή η σειρά ισχύει για τα mocks ενός αντικειμένου browser. Δύο clients `attach()` του ίδιου session δεν τη μοιράζονται: ένα mock του ενός client δεν υποχωρεί σε ένα mock του άλλου client. Όμως ένα `browser.mock()` με τον ίδιο ορισμό URL σε έναν client αντικαθιστά το mock του άλλου client, επειδή και οι δύο clients χρησιμοποιούν το ίδιο session.
 
 ## Παραδείγματα
 
@@ -127,7 +150,7 @@ interface MatchEvent {
 
 ```js
 let pendingRequests = 0
-const mock = await browser.mock('**') // είναι σημαντικό να ταιριάζουν όλα τα αιτήματα, διαφορετικά η τελική τιμή μπορεί να είναι πολύ παραπλανητική.
+const mock = await browser.mock('**') // είναι σημαντικό να ταιριάζουν όλα τα αιτήματα, διαφορετικά η τιμή που προκύπτει μπορεί να είναι πολύ παραπλανητική.
 mock.on('request', ({request}) => {
     pendingRequests++
     console.log(`matched request to ${request.url}, pending ${pendingRequests} requests`)
@@ -138,7 +161,7 @@ mock.on('match', ({url}) => {
 })
 ```
 
-Πρόκληση σφάλματος σε αποτυχία δικτύου 404:
+Πέταγμα σφάλματος σε αποτυχία δικτύου 404:
 
 ```js
 browser.addCommand('loadPageWithout404', (url, {selector, predicate}) => new Promise(async (resolve, reject) => {
@@ -152,7 +175,7 @@ browser.addCommand('loadPageWithout404', (url, {selector, predicate}) => new Pro
 
     await this.url(url).catch(reject)
 
-    // αναμονή εδώ, επειδή ορισμένα αιτήματα μπορεί να εκκρεμούν ακόμη
+    // αναμονή εδώ, επειδή ορισμένα αιτήματα μπορεί να είναι ακόμα σε εκκρεμότητα
     if (selector) {
         await this.$(selector).waitForExist().catch(reject)
     }
@@ -167,7 +190,7 @@ browser.addCommand('loadPageWithout404', (url, {selector, predicate}) => new Pro
 await browser.loadPageWithout404(browser, 'some/url', { selector: 'main' })
 ```
 
-Προσδιορισμός του εάν χρησιμοποιήθηκε η τιμή απόκρισης του mock:
+Προσδιορισμός του αν χρησιμοποιήθηκε η τιμή απόκρισης του mock:
 
 ```js
 const firstMock = await browser.mock('**/foo/**')
@@ -189,4 +212,4 @@ secondMock.on('continue', () => {
 })
 ```
 
-Σε αυτό το παράδειγμα, το `firstMock` ορίστηκε πρώτο και έχει μία κλήση `respondOnce`, επομένως η τιμή απόκρισης του `secondMock` δεν θα χρησιμοποιηθεί για το πρώτο αίτημα, αλλά θα χρησιμοποιηθεί για τα υπόλοιπα.
+Σε αυτό το παράδειγμα, το `firstMock` ορίστηκε πρώτο και έχει μία κλήση `respondOnce`, οπότε η τιμή απόκρισης του `secondMock` δεν θα χρησιμοποιηθεί για το πρώτο αίτημα. Αφού το `firstMock` χρησιμοποιήσει την απόκρισή του, απλώς αφήνει τα αιτήματα να περάσουν, οπότε η τιμή απόκρισης του `secondMock` χρησιμοποιείται για τα υπόλοιπα.

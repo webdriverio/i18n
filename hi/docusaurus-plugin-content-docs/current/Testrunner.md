@@ -4,7 +4,7 @@ title: टेस्टरनर
 description: "@wdio/cli से WDIO टेस्टरनर इंस्टॉल करें और टेस्ट सूट सेट अप करने और चलाने के लिए इसके config, run, install, repl और session कमांड का उपयोग करें।"
 ---
 
-WebdriverIO टेस्टरनर एक कॉन्फ़िगरेशन फ़ाइल से आपका टेस्ट सूट चलाता है। यह प्रत्येक capability के लिए एक worker शुरू करता है, आपके फ्रेमवर्क, सर्विसेज़ और रिपोर्टर्स को जोड़ता है, और specs को समानांतर रूप से चलाता है। हर टेस्ट प्रोजेक्ट के लिए इसका उपयोग करें; [standalone mode](/docs/setuptypes) का उपयोग केवल तभी करें जब आप WebdriverIO को अपने स्वयं के टूलिंग में एम्बेड करते हैं।
+WebdriverIO टेस्टरनर आपके टेस्ट सूट को एक कॉन्फ़िगरेशन फ़ाइल से चलाता है। यह प्रति capability एक worker शुरू करता है, आपके framework, services और reporters को जोड़ता है, और specs को समानांतर (parallel) में चलाता है। इसका उपयोग हर टेस्ट प्रोजेक्ट के लिए करें; [standalone mode](/docs/setuptypes) का उपयोग केवल तब करें जब आप WebdriverIO को अपने स्वयं के टूलिंग में एम्बेड करते हैं।
 
 टेस्टरनर `@wdio/cli` पैकेज में आता है:
 
@@ -12,21 +12,21 @@ WebdriverIO टेस्टरनर एक कॉन्फ़िगरेशन
 npm install --save-dev @wdio/cli
 ```
 
-जब `@wdio/cli` अभी तक इंस्टॉल नहीं हुआ है, तब `npx wdio` वही CLI चलाता है। npm बिना scope वाला [`wdio`](https://www.npmjs.com/package/wdio) पैकेज इंस्टॉल करता है, और वह पैकेज `@wdio/cli` शुरू करता है।
+जब `@wdio/cli` अभी तक इंस्टॉल नहीं है, तब `npx wdio` वही CLI चलाता है। npm unscoped [`wdio`](https://www.npmjs.com/package/wdio) पैकेज इंस्टॉल करता है, और वह पैकेज `@wdio/cli` को शुरू करता है।
 
-नया प्रोजेक्ट सेट अप करने के लिए, कॉन्फ़िगरेशन विज़ार्ड चलाएं। यह कुछ प्रश्न पूछता है, पैकेज इंस्टॉल करता है और एक `wdio.conf.ts` लिखता है:
+एक नया प्रोजेक्ट सेट अप करने के लिए, कॉन्फ़िगरेशन विज़ार्ड चलाएँ। यह कुछ प्रश्न पूछता है, पैकेज इंस्टॉल करता है और एक `wdio.conf.ts` लिखता है:
 
 ```sh
 npx wdio config
 ```
 
-फिर अपने टेस्ट चलाएं:
+फिर अपने टेस्ट चलाएँ:
 
 ```sh
 npx wdio run wdio.conf.ts
 ```
 
-`run` डिफ़ॉल्ट कमांड है, इसलिए `npx wdio wdio.conf.ts` भी यही करता है। अपने specs में, `@wdio/globals` से session इम्पोर्ट करें:
+`run` डिफ़ॉल्ट कमांड है, इसलिए `npx wdio wdio.conf.ts` भी यही करता है। अपने specs में, session को `@wdio/globals` से import करें:
 
 ```ts title="test/specs/example.e2e.ts"
 import { browser, $, expect } from '@wdio/globals'
@@ -64,7 +64,7 @@ Options:
   --version  Show version number                                       [boolean]
 ```
 
-हर कमांड `--help` के साथ अपने विकल्प प्रिंट करता है, उदाहरण के लिए `npx wdio run --help`।
+हर कमांड `--help` के साथ अपने स्वयं के विकल्प प्रिंट करता है, उदाहरण के लिए `npx wdio run --help`।
 
 ### `wdio config`
 
@@ -74,7 +74,7 @@ Options:
 npx wdio config
 ```
 
-बिना पूछे डिफ़ॉल्ट (Mocha, Chrome और page objects) का उपयोग करने के लिए `--yes` पास करें। विज़ार्ड के हर प्रश्न के लिए एक फ़्लैग भी है, इसलिए आप उनमें से कुछ या सभी का उत्तर कमांड लाइन पर दे सकते हैं:
+बिना पूछे डिफ़ॉल्ट (Mocha, Chrome और page objects) का उपयोग करने के लिए `--yes` पास करें। हर विज़ार्ड प्रश्न के लिए एक flag भी है, इसलिए आप उनमें से कुछ या सभी का उत्तर कमांड लाइन पर दे सकते हैं:
 
 ```sh
 npx wdio config --yes --framework cucumber --no-typescript --reporters spec,junit
@@ -90,15 +90,15 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
     --help     Show help, including a flag for every wizard question   [boolean]
 ```
 
-विज़ार्ड उसी पैकेज मैनेजर से पैकेज इंस्टॉल करता है जो इसे चलाता है: `pnpm wdio config` pnpm का उपयोग करता है, `yarn wdio config` Yarn का उपयोग करता है, और `npx` npm का उपयोग करता है।
+विज़ार्ड उसी package manager से पैकेज इंस्टॉल करता है जो इसे चलाता है: `pnpm wdio config` pnpm का उपयोग करता है, `yarn wdio config` Yarn का उपयोग करता है, और `npx` npm का उपयोग करता है।
 
-`npx wdio config --help` विज़ार्ड फ़्लैग्स और उनके द्वारा स्वीकार किए जाने वाले मानों की सूची देता है। किसी ऐसे प्रश्न का फ़्लैग जो विज़ार्ड आपके सेटअप के लिए नहीं पूछता, एक त्रुटि है, और ऐसा मान भी त्रुटि है जो वह प्रदान नहीं करता। उदाहरणों के लिए [Answer the wizard with flags](/docs/gettingstarted#answer-the-wizard-with-flags) देखें।
+`npx wdio config --help` विज़ार्ड flags और उनके द्वारा स्वीकार किए जाने वाले मानों को सूचीबद्ध करता है। ऐसे प्रश्न के लिए flag देना जो विज़ार्ड आपके सेटअप के लिए नहीं पूछता, एक त्रुटि है, और ऐसा मान देना भी त्रुटि है जो विज़ार्ड प्रदान नहीं करता। उदाहरणों के लिए [Answer the wizard with flags](/docs/gettingstarted#answer-the-wizard-with-flags) देखें।
 
 ### `wdio run`
 
 > यह आपके कॉन्फ़िगरेशन को चलाने के लिए डिफ़ॉल्ट कमांड है।
 
-`run` कमांड आपकी कॉन्फ़िगरेशन फ़ाइल लोड करता है और आपके टेस्ट चलाता है। कमांड लाइन विकल्प कॉन्फ़िगरेशन फ़ाइल के संबंधित विकल्पों को ओवरराइड करते हैं।
+`run` कमांड आपकी कॉन्फ़िगरेशन फ़ाइल लोड करता है और आपके टेस्ट चलाता है। कमांड लाइन विकल्प कॉन्फ़िगरेशन फ़ाइल में मेल खाने वाले विकल्पों को ओवरराइड करते हैं।
 
 ```sh
 npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
@@ -118,6 +118,8 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
                 [choices: "trace", "debug", "info", "warn", "error", "silent"]
     --bail             stop test runner after specific amount of tests have
                        failed                                           [number]
+    --globalTimeout    stop test runner after the run took this many
+                       milliseconds, still running onComplete hooks     [number]
     --baseUrl          shorten url command calls by setting a base url  [string]
 -w, --waitforTimeout   timeout for all waitForXXX commands              [number]
 -s, --updateSnapshots  update DOM, image or test snapshots              [string]
@@ -153,20 +155,20 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 उदाहरण:
 
 ```sh
-# एक suite चलाएं
+# एक suite चलाएँ
 npx wdio run wdio.conf.ts --suite login
 
-# चार shards में से पहला चलाएं, उदाहरण के लिए CI matrix में
+# चार shards में से पहला चलाएँ, उदाहरण के लिए CI matrix में
 npx wdio run wdio.conf.ts --shard 1/4
 
-# सभी ब्राउज़र headless चलाएं, या headed मोड को बाध्य करें
+# सभी ब्राउज़र headless चलाएँ, या headed mode को बाध्य करें
 npx wdio run wdio.conf.ts --headless
 npx wdio run wdio.conf.ts --headless=false
 
-# dot notation के साथ फ्रेमवर्क विकल्प सेट करें
+# dot notation के साथ framework विकल्प सेट करें
 npx wdio run wdio.conf.ts --mochaOpts.timeout 60000
 
-# लाइन नंबर द्वारा एक Cucumber scenario चलाएं
+# लाइन नंबर द्वारा एक Cucumber scenario चलाएँ
 npx wdio run wdio.conf.ts --spec ./features/login.feature:5
 
 # एक कस्टम tsconfig.json का उपयोग करें
@@ -180,7 +182,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 ### `wdio install`
 
-`install` कमांड किसी मौजूदा प्रोजेक्ट में एक रिपोर्टर, सर्विस, फ्रेमवर्क, प्लगइन या रनर जोड़ता है। यह पैकेज इंस्टॉल करता है, उसे आपकी `package.json` में जोड़ता है और आपकी कॉन्फ़िगरेशन फ़ाइल को अपडेट करता है।
+`install` कमांड किसी मौजूदा प्रोजेक्ट में एक reporter, service, framework, plugin या runner जोड़ता है। यह पैकेज इंस्टॉल करता है, इसे आपके `package.json` में जोड़ता है और आपकी कॉन्फ़िगरेशन फ़ाइल को अपडेट करता है।
 
 ```sh
 npx wdio install service sauce        # @wdio/sauce-service इंस्टॉल करता है
@@ -188,7 +190,7 @@ npx wdio install reporter dot         # @wdio/dot-reporter इंस्टॉल
 npx wdio install framework mocha      # @wdio/mocha-framework इंस्टॉल करता है
 ```
 
-पैकेज उसी पैकेज मैनेजर से इंस्टॉल किए जाते हैं जो कमांड चलाता है, इसलिए `pnpm wdio install reporter dot` pnpm से इंस्टॉल करता है और `yarn wdio install reporter dot` Yarn से। `npx` और सीधे कॉल npm का उपयोग करते हैं।
+पैकेज उसी package manager से इंस्टॉल किए जाते हैं जो कमांड चलाता है, इसलिए `pnpm wdio install reporter dot` pnpm से इंस्टॉल करता है और `yarn wdio install reporter dot` Yarn से। `npx` और सीधी कॉल्स npm का उपयोग करती हैं।
 
 यदि आपकी कॉन्फ़िगरेशन फ़ाइल वर्तमान फ़ोल्डर में `wdio.conf.(js|ts|cjs|mjs)` नहीं है, तो उसका स्थान पास करें:
 
@@ -198,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` हर समर्थित पैकेज को उसके npm नाम के साथ प्रिंट करता है।
 
-#### समर्थित सर्विसेज़ की सूची
+#### समर्थित services की सूची
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -210,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### समर्थित रिपोर्टर्स की सूची
+#### समर्थित reporters की सूची
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -218,13 +220,13 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### समर्थित फ्रेमवर्क्स की सूची
+#### समर्थित frameworks की सूची
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### समर्थित प्लगइन्स और रनर्स की सूची
+#### समर्थित plugins और runners की सूची
 
 ```
 plugin: wait-for, harness, testing-library
@@ -233,7 +235,7 @@ runner: local, browser
 
 ### `wdio repl`
 
-`repl` कमांड एक WebDriver session शुरू करता है और एक इंटरैक्टिव प्रॉम्प्ट खोलता है जहां आप WebdriverIO कमांड चलाते हैं। बिना spec लिखे selectors और कमांड्स आज़माने के लिए इसका उपयोग करें। अधिक जानकारी के लिए [REPL interface](/docs/repl) देखें।
+`repl` कमांड एक WebDriver session शुरू करता है और एक इंटरैक्टिव प्रॉम्प्ट खोलता है जहाँ आप WebdriverIO कमांड चलाते हैं। बिना spec लिखे selectors और कमांड्स आज़माने के लिए इसका उपयोग करें। अधिक जानकारी के लिए [REPL interface](/docs/repl) देखें।
 
 एक लोकल Chrome शुरू करें:
 
@@ -241,25 +243,25 @@ runner: local, browser
 npx wdio repl chrome
 ```
 
-Sauce Labs क्लाउड में चलाएं:
+Sauce Labs cloud में चलाएँ:
 
 ```sh
 npx wdio repl chrome --user $SAUCE_USERNAME --key $SAUCE_ACCESS_KEY
 ```
 
-अपनी कॉन्फ़िगरेशन फ़ाइल से एक capability का उपयोग करें, इंडेक्स द्वारा या उसके multi-remote नाम द्वारा:
+अपनी कॉन्फ़िगरेशन फ़ाइल से किसी capability का उपयोग करें, index द्वारा या उसके multi-remote नाम द्वारा:
 
 ```sh
 npx wdio repl ./wdio.conf.ts 0 -p 9515
 ```
 
-नया ब्राउज़र शुरू करने के बजाय एक चल रहे [`wdio session`](/docs/session) से जुड़ें:
+नया ब्राउज़र शुरू करने के बजाय किसी चल रहे [`wdio session`](/docs/session) से जुड़ें:
 
 ```sh
 npx wdio repl --session default
 ```
 
-`repl` [run command](#wdio-run) के कनेक्शन विकल्प (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) और ये मोबाइल विकल्प स्वीकार करता है। लंबे `--user` और `--udid` रूपों का उपयोग करें: `-u` दोनों का छोटा उपनाम है।
+`repl` [run command](#wdio-run) के कनेक्शन विकल्प (`--hostname`, `--port`, `--path`, `--user`, `--key`, `--logLevel`, ...) और ये मोबाइल विकल्प स्वीकार करता है। लंबे `--user` और `--udid` रूपों का उपयोग करें: `-u` दोनों का छोटा alias है।
 
 ```
 -v, --platformVersion  Version of OS for mobile devices                 [string]
@@ -271,7 +273,7 @@ npx wdio repl --session default
 
 ### `wdio session`
 
-`session` कमांड शेल से एक ब्राउज़र, मोबाइल ऐप या डेस्कटॉप ऐप को चलाता है, प्रति कॉल एक कमांड। यह coding agents के लिए बनाया गया है: वे एक session खोलते हैं, snapshots लेते हैं, क्लिक और टाइप करते हैं, और जो उन्होंने किया उसे एक टेस्ट के रूप में एक्सपोर्ट करते हैं। वर्कफ़्लो के लिए [wdio session](/docs/session) और हर action के लिए [wdio session commands](/docs/session-commands) देखें।
+`session` कमांड shell से एक ब्राउज़र, मोबाइल ऐप या डेस्कटॉप ऐप को चलाता है, प्रति कॉल एक कमांड। यह coding agents के लिए बनाया गया है: वे एक session खोलते हैं, snapshots लेते हैं, क्लिक और टाइप करते हैं, और जो उन्होंने किया उसे एक टेस्ट के रूप में export करते हैं। वर्कफ़्लो के लिए [wdio session](/docs/session) और हर action के लिए [wdio session commands](/docs/session-commands) देखें।
 
 ```sh
 npx wdio session --help
@@ -281,5 +283,5 @@ npx wdio session --help
 
 - [Configuration File](/docs/configurationfile): `wdio.conf.ts` का हर विकल्प
 - [Getting Started](/docs/gettingstarted): विज़ार्ड के साथ एक प्रोजेक्ट सेट अप करें
-- [REPL interface](/docs/repl): कमांड्स को इंटरैक्टिव रूप से डीबग करें
-- [wdio session](/docs/session): शेल या एक agent से ब्राउज़र चलाएं
+- [REPL interface](/docs/repl): कमांड्स को इंटरैक्टिव रूप से debug करें
+- [wdio session](/docs/session): shell या एक agent से ब्राउज़र चलाएँ

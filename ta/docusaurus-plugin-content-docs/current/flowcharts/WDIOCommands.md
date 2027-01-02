@@ -1,7 +1,79 @@
 ---
 id: wdiocommands
 title: WDIO கட்டளைகள்
+description: "@wdio/cli இன் run, repl, install மற்றும் config கட்டளைகள் arguments-ஐ எவ்வாறு பகுப்பாய்வு செய்து இயக்குகின்றன என்பதைப் பாய்வு வரைபடங்கள் மூலம் பின்பற்றுங்கள்."
 ---
-இந்த பாய்வு விளக்கப்படம் @wdio/cli இயக்கம், repl, கட்டமைப்பு மற்றும் நிறுவல் கட்டளைகளின் உயர்நிலை கண்ணோட்டத்தை வழங்குகிறது.
+இந்தப் பாய்வு வரைபடம் @wdio/cli இன் run, repl, config மற்றும் install கட்டளைகளின் உயர்நிலை மேலோட்டத்தை வழங்குகிறது.
 
-<CreateFlowcharts id='wdiocommands' />
+## CLI args-ஐப் பகுப்பாய்வு செய்தல்
+
+```mermaid
+graph TD
+    STARTWDIO(Execute wdio or wdio run)-->
+    PARSECLIARGS[Parse CLI args]
+    PARSECLIARGS-->HELPSWITCH["wdio command --help"]-->
+    COMMANDINCLUDED{"Command<br>included?"}
+    COMMANDINCLUDED-->|Yes|PRINTCMDHELP[Print command help text]
+    COMMANDINCLUDED-->|No|PRINTWDIOHELP[Print wdio help]
+    PARSECLIARGS-->CONFIGCMD[config]-->
+    RUNCONFIG[Run config<br>command code]
+    PARSECLIARGS-->REPL[repl]-->
+    RUNREPL[Run repl<br>command code]
+    PARSECLIARGS-->INSTALL[install]-->
+    RUNINSTALL[Run install code]
+    PARSECLIARGS-->RUN[run]-->
+    LAUNCHRUNNER[Launch test runner]
+```
+
+## `run` கட்டளை
+
+```mermaid
+graph TD
+    CALLRUN("Launch test runner by calling the @wdio/cli:index run()")-->
+    LAUNCHTESTRUNNER2[Test runner is launched]-->
+    CALLRUNCMDHANDLER("Call @wdio/cli/commands:run launcher()")-->
+    INSTANTIATELAUNCHER["Creates @wdio/cli:launcher instance<br>1) Set log level<br>2) Worker count equals number<br>of specs * caps array length<br>3)Create a new runnner instance<br>using @wdio/utils:initializePlugin<br>4. Create CLI Interface instance.<br>5. Setup interface job:start,<br>job:end event listeners"]-->
+    CALLLAUNCHERINSTANCERUN["@wdio/cli:launcher run()"]-->
+    INITLAUNCHERINSTANCE["Create instance of all services<br>listed in the config services property."] -->
+    INIT["Call the runner initialize() method"]-->
+    RUNPRETSTTASKS["Run pre-test tasks for runner plugins"]-->
+    CONFIGONPREPAREHOOK["wdio.conf.js onPrepare hook"]-->
+    SERVICESONPREPAREHOOK["Run the services onPrepare hook<br>e.g. start selenium server."]-->
+    RUNMODE("Call @wdio/cli:launcher runMode()")-->
+    RUNMODEPROMISERESOLVED{"runMode() promise resolve?"}
+    RUNMODEPROMISERESOLVED-->|No|SCHEDULE["In @wdio/cli:launcher runMode()<br>create a spec execution schedule."]-->
+    RUNSPECS["Start test execution by calling<br>@wdio/cli:launcher runSpecs()."]-->
+    CREATEWORKERS["Create a new test instance (worker process) by<br>calling @wdio/cli:launcher runSpecs().<br> <br>Call @wdio/cli:launcher startInstance()<br>to create a new worker instance.<br> <br>See Create Worker Process and Test<br>Execution flowcharts for<br>more information on this process."]-->
+    ISNUMBERINSTANCESSPECSZERO{"Is number of worker<br>processes less than<br>  config maxInstances?"}
+    ISNUMBERINSTANCESSPECSZERO-->|Yes|CREATEWORKERS
+    ISNUMBERINSTANCESSPECSZERO-->|No|SCHEDULELOOP["When number of running instances and<br>number of specs is zero, exit runSpecs()."]-->ENDRUNMODE
+    RUNMODEPROMISERESOLVED-->|Yes|ENDRUNMODE["Pass control back to<br>@wdio/cli:launcher run()."]-->
+    ONCOMPLETEHOOKS[Run service and config onComplete hooks.]-->
+    INTERFACEFINALISE["Call @wdio/cli interface.js finalise() method. This method prints the test results<br>and summary using data from the repoter packages."]-->
+    EXIT(Shutdown runner, end test process.)
+```
+
+## `repl`, `install`, மற்றும் `config` கட்டளைகள்
+
+```mermaid
+graph TD
+    INSTALLCOMMAND[install]-->
+    TYPENAMESUPPORTED{Is type and name<br>supported?}
+    TYPENAMESUPPORTED-->|No|ERROR[Throw error message]
+    TYPENAMESUPPORTED-->|Yes|INSTALLPACKAGE[Install package]
+    INSTALLPACKAGE-->ADDSERVICEREPORTER[Add services and<br>reporters to wdio.conf.js]
+    CONFIGCOMMAND[config]-->
+    EXECUTEWIZARD[Execute setup wizard]-->
+    QUESTIONNAIRE[Run questionaire, store<br>answers package variables.]-->
+    SYNCMODE{executionMode<br>       is sync?}
+    SYNCMODE-->|Yes|INSTALLWDIOSYNC["Install<br>@wdio/sync"]
+    INSTALLWDIOSYNC-->YARNCHECK["If --yarn, Install packages using<br>yarn, otherwise use npm"]
+    SYNCMODE-->|No|ASYNCMODE["Do not install<br>@wdio/sync"]
+    YARNCHECK-->CREATEWDIOCONFIG["Create wdio.conf.js"]
+    ASYNCMODE-->YARNCHECK
+    REPLCOMMAND[repl]-->
+    CREATESESSION[Create a new Webdriver session<br>using webdriverio remote]-->
+    ADDGLOBALS["Add browser, $, and $$<br>to global scope"]-->
+    LOADREPL[Load the REPL by calling the<br>WebdriverIO debug command]-->
+    EXITREPL[Exit when REPL closed]
+```

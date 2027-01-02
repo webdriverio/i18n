@@ -4,7 +4,7 @@ title: ブラウザログ
 description: "WebDriver Bidi のログイベントを使用してテスト中にブラウザのコンソールログを取得し、収集したメッセージに対してアサーションを行います。"
 ---
 
-テストを実行する際、ブラウザは関心のある重要な情報やアサーションを行いたい情報をログに出力することがあります。
+テストを実行する際、ブラウザは関心のある情報やアサーションの対象にしたい重要な情報をログに出力することがあります。
 
 <Tabs
 defaultValue="bidi"
@@ -16,7 +16,7 @@ values={[
 
 <TabItem value='bidi'>
 
-WebdriverIO がブラウザを自動化するデフォルトの方法である WebDriver Bidi を使用する場合、ブラウザから送られてくるイベントをサブスクライブできます。ログイベントの場合は `log.entryAdded'` をリッスンします。例:
+WebdriverIO がブラウザを自動化するデフォルトの方法である WebDriver Bidi を使用する場合、ブラウザから送信されるイベントをサブスクライブできます。ログイベントの場合は `log.entryAdded'` をリッスンします。例：
 
 ```ts
 await browser.sessionSubscribe({ events: ['log.entryAdded'] })
@@ -27,7 +27,7 @@ await browser.sessionSubscribe({ events: ['log.entryAdded'] })
 browser.on('log.entryAdded', (entryAdded) => console.log('received %s', entryAdded))
 ```
 
-テストでは、ログイベントを配列に追加し、アクションが完了した後にその配列に対してアサーションを行うだけです。例:
+テスト内では、ログイベントを配列に追加し、アクションが完了した後にその配列に対してアサーションを行うことができます。例：
 
 ```ts
 import type { local } from 'webdriver'
@@ -45,14 +45,14 @@ describe('should log when doing a certain action', () => {
     })
 
     it('should trigger the console event', () => {
-        // ブラウザがコンソールにメッセージを送信するようトリガーする
+        // ブラウザがコンソールにメッセージを送信するようにトリガーする
         ...
 
-        // ログが取得されたかアサートする
+        // ログが取得されたかをアサートする
         expect(logs).toContain('Hello Bidi')
     })
 
-    // 後でリスナーをクリーンアップする
+    // 終了後にリスナーをクリーンアップする
     after(() => {
         browser.off('log.entryAdded', logEvents)
     })
@@ -63,7 +63,7 @@ describe('should log when doing a certain action', () => {
 
 <TabItem value='classic'>
 
-`'wdio:enforceWebDriverClassic': true` ケーパビリティで Bidi が無効になっている場合でも、Chromium セッションでは `getLogs` を使用してブラウザのログバッファを読み取ることができます:
+`'wdio:enforceWebDriverClassic': true` capability によって Bidi が無効化されている場合でも、Chromium セッションでは `getLogs` を使用してブラウザのログバッファを読み取ることができます：
 
 ```ts
 const logs = await browser.getLogs('browser')
@@ -71,9 +71,9 @@ const logMessage = logs.find((log) => log.message.includes('Hello Bidi'))
 expect(logMessage).toBeTruthy()
 ```
 
-注意: `getLogs` コマンドはブラウザから最新のログのみを取得できます。古くなったログメッセージは最終的に削除される場合があります。
+注意：`getLogs` コマンドは、ブラウザから最新のログのみを取得できます。古くなったログメッセージは、いずれ削除される可能性があります。
 </TabItem>
 
 </Tabs>
 
-この方法を使用してエラーメッセージを取得し、アプリケーションでエラーが発生していないかを検証することもできます。
+この方法を使用してエラーメッセージを取得し、アプリケーションでエラーが発生したかどうかを検証できることにも留意してください。

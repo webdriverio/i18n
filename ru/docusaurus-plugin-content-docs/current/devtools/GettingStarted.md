@@ -1,17 +1,17 @@
 ---
 id: getting-started
 title: Начало работы
-description: "Установите WebdriverIO DevTools и запустите свой первый тест в режиме live или trace, чтобы воспроизвести DOM, скриншоты, сетевые запросы и вывод консоли."
+description: "Установите WebdriverIO DevTools и запустите свой первый тест в режиме live или trace, чтобы воспроизвести DOM, скриншоты, сетевую активность и вывод консоли."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-WebdriverIO DevTools предоставляет вашим сквозным (end-to-end) браузерным тестам интерфейс инструментов разработчика для запуска, отладки и анализа автоматизации — воспроизведение DOM, скриншоты для каждой команды, захват сетевых запросов и вывода консоли, а также запись экрана сессии. Инструмент работает в двух режимах. **Live mode** открывает интерактивную [панель управления](/docs/devtools/dashboard) в окне браузера во время выполнения тестов, позволяя наблюдать за ними и перезапускать их в реальном времени. **Trace mode** обходится без интерфейса и записывает переносимый офлайн-[артефакт трассировки](/docs/devtools/wdio/trace-mode) (`trace.zip`), который можно позже открыть в плеере `show-trace` — идеально для CI. Эта страница поможет быстро начать работу в режиме live; режим trace включается всего одной опцией.
+WebdriverIO DevTools предоставляет вашим сквозным (end-to-end) браузерным тестам интерфейс инструментов разработчика для запуска, отладки и анализа автоматизации — воспроизведение DOM, скриншоты для каждой команды, захват сетевой активности и консоли, а также запись сессий (screencast). Инструмент работает в двух режимах. **Live mode** открывает интерактивную [панель управления](/docs/devtools/dashboard) в окне браузера во время выполнения тестов, позволяя наблюдать за ними и перезапускать их в реальном времени. **Trace mode** обходится без интерфейса и записывает переносимый офлайн-[артефакт трассировки](/docs/devtools/wdio/trace-mode) (`trace.zip`), который можно позже открыть в плеере `show-trace`, — идеально для CI. Эта страница поможет вам быстро начать работу в режиме live; для режима trace достаточно изменить одну опцию.
 
 ## Установка и первый запуск
 
-Выберите адаптер, установите его и добавьте минимальную конфигурацию, приведённую ниже. Запускайте тесты как обычно — панель DevTools автоматически откроется в новом окне браузера.
+Выберите адаптер, установите его и добавьте минимальную настройку, приведённую ниже. Запустите тесты как обычно — панель DevTools автоматически откроется в новом окне браузера.
 
 <Tabs
 defaultValue="wdio"
@@ -19,6 +19,7 @@ values={[
 {label: 'WebdriverIO', value: 'wdio'},
 {label: 'Selenium', value: 'selenium'},
 {label: 'Nightwatch', value: 'nightwatch'},
+{label: 'Python', value: 'python'},
 ]}
 >
 <TabItem value="wdio">
@@ -29,7 +30,7 @@ values={[
 npm install @wdio/devtools-service --save-dev
 ```
 
-Добавьте его в конфигурацию тест-раннера:
+Добавьте его в конфигурацию test runner:
 
 ```ts
 // wdio.conf.ts
@@ -38,18 +39,18 @@ export const config = {
 }
 ```
 
-Запускайте тесты WebdriverIO как обычно — интерфейс DevTools откроется автоматически, и визуализация тестов начнётся сразу же.
+Запустите тесты WebdriverIO как обычно — интерфейс DevTools откроется автоматически, и визуализация тестов начнётся сразу же.
 
 </TabItem>
 <TabItem value="selenium">
 
-Работает с Mocha, Jest, Cucumber или обычным скриптом `node` — плагин автоматически определяет раннер. Установите его:
+Работает с Mocha, Jest, Cucumber или обычным скриптом `node` — плагин автоматически определяет test runner. Установите его:
 
 ```bash
 npm install @wdio/selenium-devtools
 ```
 
-Добавьте один импорт и один вызов `configure` в начало файла теста (пример для Mocha):
+Добавьте один импорт и один вызов `configure` в начало тестового файла (пример для Mocha):
 
 ```js
 // tests/example.test.js
@@ -97,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 npm install @wdio/nightwatch-devtools
 ```
 
-Подключите его в конфигурации Nightwatch через `globals` — изменять файлы тестов не нужно:
+Подключите его в конфигурации Nightwatch через `globals` — изменять тестовые файлы не нужно:
 
 ```js
 // nightwatch.conf.cjs
@@ -119,7 +120,7 @@ module.exports = {
 }
 ```
 
-Запускайте тесты как обычно — интерфейс DevTools откроется автоматически:
+Запустите тесты как обычно — интерфейс DevTools откроется автоматически:
 
 ```bash
 nightwatch
@@ -128,10 +129,31 @@ nightwatch
 Настройку для Cucumber/BDD смотрите на [странице Nightwatch](/docs/devtools/nightwatch).
 
 </TabItem>
+<TabItem value="python">
+
+Требуются Python 3.10+, `selenium>=4.44` и Node.js 22.23.4+, 24.22.1+ или 26.15.1+ в `PATH` (бэкенд панели управления — это Node-приложение). Установите адаптер, а затем один раз установите бэкенд:
+
+```bash
+pip install selenium-devtools-py
+selenium-devtools install-backend
+```
+
+При использовании pytest ничего добавлять в тестовые файлы не нужно. Включите захват с помощью флага:
+
+```bash
+pytest --devtools tests/          # панель управления в реальном времени
+pytest --devtools-trace tests/    # вместо этого записать архив трассировки
+```
+
+Информацию об обычных скриптах, параметрах ini и переменных окружения смотрите на вкладках Python на [странице Selenium](/docs/devtools/selenium).
+
+</TabItem>
 </Tabs>
 
 ## Дальнейшие шаги
 
+- **Отладка упавшего теста**: пошаговые руководства для [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) и [Nightwatch](/docs/devtools/debug-nightwatch-tests) — на вашем компьютере и в CI.
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** — установите `mode: 'trace'`, чтобы обойтись без интерфейса и получить переносимый офлайн-артефакт трассировки для CI.
-- **[Справочник по конфигурации](/docs/devtools/reference)** — все опции для всех трёх адаптеров.
-- **Фреймворки** — полные руководства по каждому адаптеру: [WebdriverIO](/docs/devtools/wdio), [Selenium](/docs/devtools/selenium), [Nightwatch](/docs/devtools/nightwatch).
+- **[Справочник по конфигурации](/docs/devtools/reference)**: все параметры для всех адаптеров.
+- **[Мобильное тестирование](/docs/devtools/mobile)**: захват сессий Appium.
+- **Фреймворки** — полные руководства для каждого адаптера: [WebdriverIO](/docs/devtools/wdio), [Selenium](/docs/devtools/selenium), [Nightwatch](/docs/devtools/nightwatch).

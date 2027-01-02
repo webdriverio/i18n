@@ -1,16 +1,16 @@
 ---
 id: ocr-set-value
 title: ocrSetValue
-description: "Skriv i ett inmatningsfält som lokaliseras via dess synliga text med ocrSetValue, som hittar fältet med OCR och fuzzy-matchning."
+description: "Skriv i ett inmatningsfält som lokaliseras via dess synliga text med ocrSetValue, som hittar fältet med OCR och fuzzy matching."
 ---
 
-Skicka en sekvens av tangenttryckningar till ett element. Kommandot kommer att:
+Skicka en sekvens av tangenttryckningar till ett element. Det kommer att:
 
--   automatiskt identifiera elementet
+-   automatiskt upptäcka elementet
 -   sätta fokus på fältet genom att klicka på det
--   sätta värdet i fältet
+-   ange värdet i fältet
 
-Kommandot söker efter den angivna texten och försöker hitta en matchning baserad på Fuzzy Logic från [Fuse.js](https://fusejs.io/). Det innebär att om du anger en selektor med ett stavfel, eller om den hittade texten inte är en 100 % matchning, kommer det ändå att försöka ge dig tillbaka ett element. Se [loggarna](#logs) nedan.
+Kommandot kommer att söka efter den angivna texten och försöka hitta en matchning baserad på Fuzzy Logic från [Fuse.js](https://fusejs.io/). Detta innebär att om du anger en selektor med ett stavfel, eller om den hittade texten inte är en 100-procentig matchning, kommer det ändå att försöka ge dig tillbaka ett element. Se [loggarna](#logs) nedan.
 
 ## Användning
 
@@ -69,7 +69,7 @@ await browser.ocrSetValue({
 
 <Option type="boolean" default="false" required="no">
 
-Om värdet även behöver skickas in i inmatningsfältet. Det innebär att ett "ENTER" skickas i slutet av strängen.
+Om värdet också behöver skickas in i inmatningsfältet. Detta innebär att ett "ENTER" kommer att skickas i slutet av strängen.
 
 </Option>
 #### Exempel
@@ -86,7 +86,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="500 milliseconds" required="no">
 
-Detta är klickets varaktighet. Om du vill kan du även skapa ett "långt klick" genom att öka tiden.
+Detta är klickets varaktighet. Om du vill kan du också skapa ett "långt klick" genom att öka tiden.
 
 </Option>
 #### Exempel
@@ -120,7 +120,7 @@ await browser.ocrSetValue({
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Detta är sökområdet på skärmen där OCR ska leta efter text. Det kan vara ett element eller en rektangel som innehåller `x`, `y`, `width` och `height`
+Detta är sökområdet på skärmen där OCR behöver leta efter text. Detta kan vara ett element eller en rektangel som innehåller `x`, `y`, `width` och `height`
 
 </Option>
 #### Exempel
@@ -156,7 +156,7 @@ await browser.ocrSetValue({
 
 <Option type="string" default="eng" required="No">
 
-Språket som Tesseract ska känna igen. Mer information finns [här](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) och de språk som stöds finns [här](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
+Språket som Tesseract kommer att känna igen. Mer information finns [här](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) och de språk som stöds finns [här](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
 #### Exempel
@@ -271,13 +271,13 @@ await browser.ocrSetValue({
 
 ### `fuzzyFindOptions`
 
-Du kan ändra den fuzzy-logik som används för att hitta text med följande alternativ. Detta kan hjälpa till att hitta en bättre matchning
+Du kan ändra fuzzy-logiken för att hitta text med följande alternativ. Detta kan hjälpa till att hitta en bättre matchning
 
 #### `fuzzyFindOptions.distance`
 
 <Option type="number" default="100" required="no">
 
-Bestämmer hur nära matchningen måste vara den ungefärliga platsen (angiven av location). En exakt bokstavsmatchning som ligger distance tecken bort från den ungefärliga platsen skulle räknas som en fullständig missmatchning. En distance på 0 kräver att matchningen finns på exakt den angivna platsen. En distance på 1000 skulle kräva att en perfekt matchning ligger inom 800 tecken från platsen för att hittas med en threshold på 0.8.
+Bestämmer hur nära matchningen måste vara den ungefärliga platsen (angiven av location). En exakt bokstavsmatchning som ligger distance tecken bort från den ungefärliga platsen skulle räknas som en fullständig felmatchning. Ett avstånd på 0 kräver att matchningen finns på exakt den angivna platsen. Ett avstånd på 1000 skulle kräva att en perfekt matchning ligger inom 800 tecken från platsen för att hittas med ett tröskelvärde på 0.8.
 
 </Option>
 ##### Exempel
@@ -315,7 +315,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="0.6" required="no">
 
-Vid vilken punkt matchningsalgoritmen ger upp. En threshold på 0 kräver en perfekt matchning (av både bokstäver och plats), en threshold på 1.0 skulle matcha vad som helst.
+Vid vilken punkt matchningsalgoritmen ger upp. Ett tröskelvärde på 0 kräver en perfekt matchning (av både bokstäver och plats), ett tröskelvärde på 1.0 skulle matcha vad som helst.
 
 </Option>
 ##### Exempel
@@ -353,7 +353,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="2" required="no">
 
-Endast matchningar vars längd överstiger detta värde returneras. (Om du till exempel vill ignorera matchningar med ett enda tecken i resultatet, sätt det till 2)
+Endast matchningar vars längd överstiger detta värde kommer att returneras. (Om du till exempel vill ignorera matchningar med enskilda tecken i resultatet, sätt det till 2)
 
 </Option>
 ##### Exempel
@@ -372,7 +372,7 @@ await browser.ocrSetValue({
 
 <Option type="number" default="false" required="no">
 
-När `true` fortsätter matchningsfunktionen till slutet av ett sökmönster även om en perfekt matchning redan har hittats i strängen.
+När `true` kommer matchningsfunktionen att fortsätta till slutet av ett sökmönster även om en perfekt matchning redan har hittats i strängen.
 
 </Option>
 ##### Exempel

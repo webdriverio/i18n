@@ -7,7 +7,7 @@ description: "Configure o wdio.conf.ts e as capabilities do Appium para iniciar 
 O arquivo `wdio.conf.ts` é o arquivo de configuração central de qualquer projeto WebdriverIO. É nele que você define onde os testes são executados, quais frameworks de teste utilizar e as `capabilities` necessárias para que o Appium inicialize corretamente a aplicação Flutter.
 
 :::warning
-O `appium-flutter-driver` funciona de forma diferente dos drivers nativos tradicionais (como `UiAutomator2` ou `XCUITest`). Ele se comunica com a extensão de testes do Flutter (`flutter_driver`) por meio de um protocolo customizado. Por causa disso, os comandos padrão de automação nativa podem não funcionar da mesma maneira ou podem exigir estritamente o uso do `appium-flutter-finder`.
+O `appium-flutter-driver` funciona de forma diferente dos drivers nativos tradicionais (como `UiAutomator2` ou `XCUITest`). Ele se comunica com a extensão de testes do Flutter (`flutter_driver`) por meio de um protocolo personalizado. Por isso, os comandos padrão de automação nativa podem não funcionar da mesma forma ou podem exigir estritamente o uso do `appium-flutter-finder`.
 
 Para entender completamente as limitações, os comandos suportados e as extensões de protocolo, consulte o repositório oficial da ferramenta: [Appium Flutter Driver no GitHub](https://github.com/appium/appium-flutter-driver).
 :::
@@ -64,6 +64,6 @@ export const config: WebdriverIO.Config = {
 Definir o caminho do binário da aplicação (`.apk` para Android, `.app` ou `.ipa` para iOS) na propriedade `appium:app` exige atenção cuidadosa, dependendo do sistema operacional e do ambiente de destino:
 
 - **No Windows**: O sistema operacional utiliza barras invertidas (`\`) para caminhos de diretórios. Ao mapear o caminho para o seu arquivo `.apk` no Windows, certifique-se de escapar as barras invertidas no seu arquivo de configuração (por exemplo, `.\\build\\app\\outputs\\flutter-apk\\app-debug.apk`) ou use barras normais (`/`) de forma consistente, que são interpretadas corretamente pelo Node.js.
-- **No macOS / Linux**: São utilizados caminhos padrão com barras normais (`/`). Lembre-se de que builds iOS (`.app` para o Simulador ou `.ipa` para dispositivos reais) só podem ser compilados em ambientes macOS.
+- **No macOS / Linux**: São utilizados caminhos padrão com barras normais (`/`). Lembre-se de que builds iOS (`.app` para o Simulador ou `.ipa` para dispositivos reais) só podem ser compiladas em ambientes macOS.
 - **Simulador iOS vs Dispositivos Reais**: Use bundles `.app` ao executar no Simulador iOS e pacotes `.ipa` assinados ao executar em dispositivos iOS físicos.
 - **Caminhos Absolutos vs Relativos**: É altamente recomendável usar caminhos relativos a partir da raiz do projeto (usando `./`) para garantir a portabilidade entre diferentes máquinas de desenvolvimento e ambientes de Integração Contínua (CI).

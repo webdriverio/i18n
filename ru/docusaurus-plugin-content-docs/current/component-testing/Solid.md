@@ -1,14 +1,14 @@
 ---
 id: solid
 title: SolidJS
-description: "Настройте браузерный раннер WebdriverIO для проекта на SolidJS с помощью пресета solid и пишите компонентные тесты, которые рендерятся на странице."
+description: "Настройка браузерного раннера WebdriverIO для проекта на SolidJS с пресетом solid и написание компонентных тестов, которые рендерятся на странице."
 ---
 
-[SolidJS](https://www.solidjs.com/) — это фреймворк для создания пользовательских интерфейсов с простой и производительной реактивностью. Вы можете тестировать компоненты SolidJS непосредственно в реальном браузере, используя WebdriverIO и его [браузерный раннер](/docs/runner#browser-runner).
+[SolidJS](https://www.solidjs.com/) — это фреймворк для создания пользовательских интерфейсов с простой и производительной реактивностью. Вы можете тестировать компоненты SolidJS непосредственно в реальном браузере с помощью WebdriverIO и его [браузерного раннера](/docs/runner#browser-runner).
 
 ## Настройка
 
-Чтобы настроить WebdriverIO в вашем проекте SolidJS, следуйте [инструкциям](/docs/component-testing#set-up) в нашей документации по компонентному тестированию. Обязательно выберите `solid` в качестве пресета в параметрах раннера, например:
+Чтобы настроить WebdriverIO в вашем проекте на SolidJS, следуйте [инструкциям](/docs/component-testing#set-up) в нашей документации по компонентному тестированию. Обязательно выберите `solid` в качестве пресета в параметрах раннера, например:
 
 ```js
 // wdio.conf.js
@@ -23,11 +23,11 @@ export const config = {
 
 :::info
 
-Если вы уже используете [Vite](https://vitejs.dev/) в качестве сервера разработки, вы также можете просто повторно использовать свою конфигурацию из `vite.config.ts` в конфигурации WebdriverIO. Для получения дополнительной информации см. `viteConfig` в [параметрах раннера](/docs/runner#runner-options).
+Если вы уже используете [Vite](https://vitejs.dev/) в качестве сервера разработки, вы также можете просто повторно использовать свою конфигурацию из `vite.config.ts` в конфигурации WebdriverIO. Подробнее см. `viteConfig` в [параметрах раннера](/docs/runner#runner-options).
 
 :::
 
-Для пресета SolidJS необходимо установить `vite-plugin-solid`:
+Для пресета SolidJS требуется установить `vite-plugin-solid`:
 
 ```sh npm2yarn
 npm install --save-dev vite-plugin-solid
@@ -41,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## Написание тестов
 
-Предположим, у вас есть следующий компонент SolidJS:
+Допустим, у вас есть следующий компонент SolidJS:
 
 ```html title="./components/Component.tsx"
 import { createSignal } from 'solid-js'
@@ -72,7 +72,7 @@ import App from './components/Component.jsx'
 
 describe('Solid Component Testing', () => {
     /**
-     * гарантируем, что компонент рендерится для каждого теста
+     * обеспечиваем рендеринг компонента для каждого теста
      * в новом корневом контейнере
      */
     let root: Element
@@ -95,4 +95,4 @@ describe('Solid Component Testing', () => {
 })
 ```
 
-Полный пример набора компонентных тестов WebdriverIO для SolidJS вы можете найти в нашем [репозитории примеров](https://github.com/webdriverio/component-testing-examples/tree/main/solidjs-typescript-vite).
+Полный пример набора компонентных тестов WebdriverIO для SolidJS вы можете найти в нашем [репозитории с примерами](https://github.com/webdriverio/component-testing-examples/tree/main/solidjs-typescript-vite).

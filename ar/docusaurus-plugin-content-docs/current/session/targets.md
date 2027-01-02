@@ -4,11 +4,11 @@ title: أهداف الجلسة
 description: افتح متصفحًا أو تطبيق هاتف محمول أو تطبيق سطح مكتب أو تطبيق Electron أو جهازًا سحابيًا باستخدام wdio session.
 ---
 
-يبدأ الأمر `wdio session open` الجلسة، ووسيطته الأولى هي الهدف. أعد استخدام الجلسة `default`، ولا تمرّر `-s <name>` إلا إذا احتجت إلى جلستين في الوقت نفسه. شغّل `npx wdio session doctor <target>` أولًا إذا كان الهدف يحتاج إلى Appium أو برنامج تشغيل لسطح المكتب أو بيانات اعتماد سحابية.
+يبدأ الأمر `wdio session open` الجلسة. الوسيط الأول هو الهدف. أعد استخدام الجلسة `default`. مرِّر `-s <name>` فقط عندما تحتاج إلى جلستين في آنٍ واحد. شغِّل `npx wdio session doctor <target>` أولًا عندما يحتاج الهدف إلى Appium أو برنامج تشغيل لسطح المكتب أو بيانات اعتماد سحابية.
 
-تتحكم مشغّلات Chrome وAndroid وElectron في [تطبيق WebdriverIO التجريبي](https://github.com/webdriverio/native-demo-app) نفسه (تطبيق Expo التجريبي، الوسم `v2.2.0`). يستخدم Chrome وElectron خادم ويب Expo محليًا في نافذة سطح مكتب عادية. يثبّت Android [ملف apk للإصدار v2.2.0](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/android.wdio.native.app.v2.2.0.apk) (`com.wdiodemoapp`). ويثبّت iOS تطبيق المحاكي للإصدار v2.2.0 (`org.wdiodemoapp`) ويستخدم `touchId`. يكتب كل مشغّل الأمر، ثم تعرض النافذة النتيجة. أوقف التشغيل مؤقتًا، أو انتقل إلى الأمر السابق أو التالي، لتقرأ السطر الذي غيّر النافذة.
+تتحكم مشغِّلات Chrome وAndroid وElectron في [تطبيق WebdriverIO التجريبي](https://github.com/webdriverio/native-demo-app) نفسه (تطبيق Expo التجريبي، الوسم `v2.2.0`). يستخدم Chrome وElectron خادم ويب Expo محليًا في نافذة سطح مكتب عادية. يثبّت Android [ملف apk للإصدار v2.2.0](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/android.wdio.native.app.v2.2.0.apk) (`com.wdiodemoapp`). يثبّت iOS تطبيق المحاكي للإصدار v2.2.0 (`org.wdiodemoapp`) ويستخدم `touchId`. يكتب كل مشغِّل الأمر، ثم تعرض النافذة النتيجة. أوقف التشغيل مؤقتًا، أو انتقل إلى الأمر السابق أو التالي، لقراءة السطر الذي غيّر النافذة.
 
-المسار المشترك هو: افتح التطبيق، وسجّل الدخول باسم `alice@webdriver.io` / `supersecret`، وصِل إلى شعار الروبوت ("You found me!!!")، ثم أكمل أحجية القطع التسع. يضبط Chrome وElectron أيضًا موقعًا وساعة ليلية في شاشة Weather، ويفتحان WebView داخل التطبيق للصفحة الرئيسية لـ WebdriverIO، ويسحبان الشريط الدوّار. أما مشغّل Android فيمرّر شاشة السحب الأصلية حتى يصل إلى ذلك الروبوت. يكتب `export` مواصفة Mocha للجلسة التي تحكمت فيها للتو أيًّا كانت.
+المسار المشترك هو: افتح التطبيق، وسجّل الدخول باسم `alice@webdriver.io` / `supersecret`، ثم اصل إلى شعار الروبوت ("You found me!!!")، ثم أكمل أحجية القطع التسع. يضبط Chrome وElectron أيضًا موقعًا وساعة ليلية في عرض Weather، ويفتحان WebView داخل التطبيق للصفحة الرئيسية لـ WebdriverIO، ويسحبان الشريط الدوّار. يمرّر مشغِّل Android شاشة السحب الأصلية حتى ذلك الروبوت. يكتب `export` مواصفة Mocha لأي جلسة تحكمت فيها للتو.
 
 <a id="postcard"></a>
 
@@ -21,33 +21,33 @@ npx wdio session open edge http://localhost:3000
 npx wdio session open safari http://localhost:3000
 ```
 
-يُفتح Chrome دون واجهة (headless). أضف `--headed` لإظهار النافذة. يُنزَّل Chrome وFirefox وEdge عند أول استخدام إذا لم تكن مثبّتة. يتطلب Safari نظام macOS.
+يُفتح Chrome في الوضع بدون واجهة (headless). أضف `--headed` لإظهار النافذة. يُنزَّل Chrome وFirefox وEdge عند أول استخدام إذا لم تكن مثبّتة. يتطلب Safari نظام macOS.
 
-### وكيل المستخدم في وضع التشغيل دون واجهة
+### وكيل المستخدم في الوضع بدون واجهة
 
-يعرّف Chrome وEdge نفسيهما في وضع التشغيل دون واجهة بالرمز `HeadlessChrome/<version>` في وكيل المستخدم، بينما ترسل النافذة المرئية للمتصفح نفسه `Chrome/<version>`. ترفض مواقع كثيرة الطلبات التي تحمل رمز التشغيل دون واجهة: يردّ Akamai بـ "Access Denied" ويعرض Cloudflare "Just a moment...". وهي تقرر ذلك من الطلب نفسه، قبل تشغيل أي نص برمجي في الصفحة. وعندها سيرى الوكيل صفحة حظر لا يراها أبدًا الشخص الذي يفتح الموقع نفسه.
+يعرّف Chrome وEdge في الوضع بدون واجهة نفسيهما بـ `HeadlessChrome/<version>` في وكيل المستخدم. أما النافذة المرئية للمتصفح نفسه فترسل `Chrome/<version>`. ترفض مواقع كثيرة الطلبات التي تحمل رمز الوضع بدون واجهة: يجيب Akamai بـ "Access Denied" ويعرض Cloudflare "Just a moment...". تتخذ هذه المواقع قرارها بناءً على الطلب، قبل تشغيل أي نص برمجي في الصفحة. وعندها سيرى الوكيل صفحة حظر لا يراها أبدًا شخص يفتح الموقع نفسه.
 
-لذلك ترسل جلسة Chrome أو Edge دون واجهة وكيلَ المستخدم الذي كانت سترسله نافذة مرئية للمتصفح نفسه. هذا يغيّر الرمز فقط، ولا يُخفي الأتمتة:
+لذلك ترسل جلسة Chrome أو Edge بدون واجهة وكيلَ المستخدم الذي كانت سترسله نافذة مرئية للمتصفح نفسه. هذا يغيّر الرمز فقط، ولا يخفي الأتمتة:
 
 - تبقى قيمة `navigator.webdriver` هي `true`.
 - تظل العلامات الخاصة بـ chromedriver موجودة في الصفحة.
 - لا تزال المواقع التي تتحقق من الأتمتة تكتشفها.
 
-أثناء تجاوز وكيل المستخدم، لا يرسل Chrome أي تلميحات عميل لوكيل المستخدم، لذا تكون `navigator.userAgentData.brands` فارغة. يحتاج التجاوز إلى WebDriver BiDi، لذا تحتفظ الجلسة المفتوحة باستخدام `--no-bidi` بوكيل المستخدم الخاص بوضع التشغيل دون واجهة.
+أثناء تجاوز وكيل المستخدم، لا يرسل Chrome أي تلميحات عميل لوكيل المستخدم، لذا تكون `navigator.userAgentData.brands` فارغة. يحتاج التجاوز إلى WebDriver BiDi، لذا تحتفظ الجلسة المفتوحة باستخدام `--no-bidi` بوكيل المستخدم الخاص بالوضع بدون واجهة.
 
-لإرسال وكيل مستخدم محدد، مرّره كوسيطة للمتصفح. وعندها لا تغيّر الجلسة وكيل المستخدم:
+لإرسال وكيل مستخدم محدد، مرّره كوسيط للمتصفح. عندها تترك الجلسة وكيل المستخدم كما هو:
 
 ```sh
 npx wdio session open chrome https://example.com --arg=--user-agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36"
 ```
 
-إذا ظل الموقع يعرض فحصًا للروبوتات، فجرّب نافذة مرئية باستخدام `--headed`. وإذا حُظرت هي الأخرى، فالموقع لا يسمح بدخول المتصفحات المؤتمتة. أبلغ عن ذلك بدلًا من محاولة تجاوز الفحص.
+إذا استمر موقع في عرض فحص الروبوتات، فجرّب نافذة مرئية باستخدام `--headed`. وإذا حُظرت هي أيضًا، فهذا يعني أن الموقع لا يسمح بدخول المتصفحات المؤتمتة. أبلغ عن ذلك بدلًا من محاولة تجاوز الفحص.
 
-تحتفظ نافذة Chrome المرئية بشريط علامات التبويب وشريط العنوان، وبهذا تميّزها عن نافذة Electron. يمثّل `--viewport 1280x800` صفحة متصفح عادية. على الويب يستخدم التطبيق شريطًا جانبيًا على اليسار، ويقع شعار WebdriverIO أعلى هذا الشريط. العناصر هي Home وWeather وWeb وLogin وForms وSwipe وDrag وPerms وData. تعرض الشاشة الرئيسية المتصفح وسطح المكتب إلى جانب iOS وAndroid.
+تحتفظ نافذة Chrome المرئية بشريط علامات التبويب وشريط العناوين، وبهذا تميّزها عن نافذة Electron. يمثّل `--viewport 1280x800` صفحة متصفح عادية. على الويب يستخدم التطبيق شريطًا جانبيًا على اليسار. يوجد شعار WebdriverIO في أعلى ذلك الشريط الجانبي. العناصر هي Home وWeather وWeb وLogin وForms وSwipe وDrag وPerms وData. تعرض الشاشة الرئيسية المتصفح وسطح المكتب إلى جانب iOS وAndroid.
 
-تقرأ شاشة Weather القيمتين `navigator.geolocation` و`Date`. يمثّل `geolocation 35.6762 139.6503` مدينة طوكيو. يُطبَّق ذلك عند التحميل التالي، لذا شغّل `reload` قبل `click "aria/Weather"`. تعرض الأداة بعد ذلك طوكيو و21° ومطرًا. يحوّل `emulate clock 2026-06-21T23:30:00Z` البطاقة نفسها من سماء نهارية إلى سماء ليلية ويضبط الساعة على 11:30 PM. يحلّ أمر `emulate clock` ثانٍ محلّ الأول.
+يقرأ Weather كلًا من `navigator.geolocation` و`Date`. يمثّل `geolocation 35.6762 139.6503` طوكيو. يُطبَّق ذلك عند التحميل التالي، لذا شغّل `reload` قبل `click "aria/Weather"`. تعرض الأداة بعد ذلك طوكيو و21° ومطرًا. يبدّل `emulate clock 2026-06-21T23:30:00Z` البطاقة نفسها من سماء نهارية إلى سماء ليلية ويضبط الساعة على 11:30 PM. يحل أمر `emulate clock` الثاني محل الأول.
 
-تحمّل علامة التبويب WebView الصفحة `https://webdriver.io/` داخل التطبيق. ينتظر Login نحو 1.5 ثانية، ثم يفتح مربع حوار نصه `Success` و`You are logged in!`. يبقى زر LOGIN عنصر تحكم برتقاليًا بحجم 200×50 طوال فترة الانتظار هذه على الشاشة. يغلق `dialog accept` مربع الحوار. الأمر `swipe` خاص بالهاتف المحمول فقط. اسحب `[data-testid=Carousel]` إلى `aria/Next card` مرتين للتنقل بين صفحات الشريط الدوّار. يستمع إصدار الويب المسجَّل إلى `pointerup` على `document`، لذا يمكن أن يبدأ السحب على الشريط الدوّار ويُحرَّر المؤشر على `Next card` الذي يقع خارج الشريط الدوّار. يُظهر `scroll down --px 560` روبوت WebdriverIO، والتسمية التوضيحية أسفله هي "You found me!!!". قطع الأحجية هي من `aria/drag-l2` إلى `aria/drag-l3`، وتُسقَط كل منها على الهدف `aria/drop-…` المطابق. ترتيب القطع في الدرج هو `l2` و`r3` و`r1` و`c1` و`c3` و`r2` و`c2` و`l1` و`l3`.
+تحمّل علامة التبويب WebView الصفحة `https://webdriver.io/` داخل التطبيق. ينتظر تسجيل الدخول نحو 1.5 ثانية، ثم يفتح مربع حوار نصه `Success` و`You are logged in!`. يبقى زر LOGIN عنصر تحكم برتقاليًا بحجم 200×50 طوال فترة الانتظار هذه على الشاشة. يغلق `dialog accept` مربع الحوار. الأمر `swipe` خاص بالهاتف المحمول فقط. اسحب `[data-testid=Carousel]` إلى `aria/Next card` مرتين للتنقل بين صفحات الشريط الدوّار. يستمع إصدار الويب المسجَّل إلى `pointerup` على `document`، لذا يمكن أن يبدأ السحب على الشريط الدوّار ويُحرَّر المؤشر على `Next card`، الموجود خارج الشريط الدوّار. يُظهر `scroll down --px 560` روبوت WebdriverIO. التعليق أسفله هو "You found me!!!". قطع الأحجية هي من `aria/drag-l2` حتى `aria/drag-l3`، وتُفلَت على الهدف المطابق `aria/drop-…`. ترتيب الصينية هو `l2` و`r3` و`r1` و`c1` و`c3` و`r2` و`c2` و`l1` و`l3`.
 
 ```sh
 npx wdio session open chrome http://127.0.0.1:8081 --headed --viewport 1280x800
@@ -73,7 +73,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="browser" />
 
-يضبط `--viewport 1280x720` الحجم الأولي. يضيف `--arg` وسيطة للمتصفح ويمكن تكراره. يحتفظ `--profile <dir>` بملف تعريف بين مرات الفتح.
+يضبط `--viewport 1280x720` الحجم الأولي. يضيف `--arg` وسيطًا للمتصفح ويمكن تكراره. يحتفظ `--profile <dir>` بملف تعريف بين مرات الفتح.
 
 <a id="boarding-pass"></a>
 <a id="on-your-laptop"></a>
@@ -90,7 +90,7 @@ npx wdio session snapshot --interactive
 npx wdio session tap e3
 ```
 
-بالنسبة إلى iOS: `open ios --bundle-id com.example.shop`. تستخدم حزمة Android المثبّتة `--package` و`--activity`. يستخدم الويب على الهاتف المحمول `--browser chrome` أو `--browser safari` بدلًا من تطبيق. يتصل `--appium-url http://127.0.0.1:4723/` بخادم قيد التشغيل بالفعل. يُمرَّر عنوان URL لتطبيق سحابي مثل `bs://…` كما هو بوصفه `--app` ولا يُعامَل كملف محلي.
+iOS: `open ios --bundle-id com.example.shop`. تستخدم حزمة Android المثبّتة `--package` و`--activity`. يستخدم الويب على الهاتف المحمول `--browser chrome` أو `--browser safari` بدلًا من تطبيق. يتصل `--appium-url http://127.0.0.1:4723/` بخادم يعمل بالفعل. يُمرَّر عنوان URL لتطبيق سحابي مثل `bs://…` كما هو عبر `--app` ولا يُعامل كملف محلي.
 
 <a id="native-boarding-pass"></a>
 
@@ -104,15 +104,15 @@ curl -fsSL -o android.wdio.native.app.v2.2.0.apk \
 adb install -r android.wdio.native.app.v2.2.0.apk
 ```
 
-ينتظر `open` مدة تصل إلى ثماني دقائق. يثبّت UiAutomator2 خادمًا ويبدأ عملية instrumentation قبل أن يصبح التطبيق قابلًا للاستخدام، وهذا أبطأ من تشغيل متصفح. لا يُعاد إرسال الطلب الأول: فإعادة المحاولة تبدأ جلسة Appium ثانية على الجهاز نفسه بينما لا تزال الأولى قيد التثبيت. يسجّل `tap "~Login"` ثم `fill` ثم `tap "~button-LOGIN"` الدخول بالبريد الإلكتروني وكلمة المرور نفسيهما. على الشاشات القصيرة يقع زر LOGIN أسفل الجزء المرئي، لذا مرّر `~Login-screen` قبل ذلك النقر. يغلق `dialog accept` تنبيه النجاح، ويجب تشغيله بعد ظهور ذلك التنبيه على الشاشة. نص التنبيه هو `Success` / `You are logged in!`.
+ينتظر `open` حتى ثماني دقائق. يثبّت UiAutomator2 خادمًا ويبدأ الأجهزة (instrumentation) قبل أن يصبح التطبيق قابلًا للاستخدام، وهذا أبطأ من تشغيل متصفح. لا يُعاد إرسال الطلب الأول: إذ تبدأ إعادة المحاولة جلسة Appium ثانية على الجهاز نفسه بينما لا تزال الأولى قيد التثبيت. يؤدي `tap "~Login"` ثم `fill` ثم `tap "~button-LOGIN"` إلى تسجيل الدخول بالبريد الإلكتروني وكلمة المرور نفسيهما. على شاشة قصيرة يقع زر LOGIN أسفل الجزء المرئي، لذا مرّر `~Login-screen` قبل ذلك النقر. يغلق `dialog accept` تنبيه النجاح، ويجب تشغيله بعد ظهور ذلك التنبيه على الشاشة. نص التنبيه هو `Success` / `You are logged in!`.
 
-زر البصمة هو `~button-biometric`. ولا يظهر في نموذج تسجيل الدخول إلا بعد تسجيل بصمة، لذا لا ينقر عليه هذا المشغّل. يجيب `exec -e "await browser.fingerPrint(1)"` على مطالبة النظام (`fingerPrint` خاص بـ Android فقط؛ ولا يوجد أمر فرعي في `wdio session` لذلك).
+زر البصمة هو `~button-biometric`. لا يظهر في نموذج تسجيل الدخول إلا بعد تسجيل بصمة، لذا لا ينقر هذا المشغِّل عليه. يجيب `exec -e "await browser.fingerPrint(1)"` على مطالبة النظام (`fingerPrint` خاص بـ Android فقط؛ ولا يوجد أمر فرعي في `wdio session` له).
 
-يمثّل `tap "~Webview"` عرض WebView داخل التطبيق للصفحة `https://webdriver.io/`. على محاكي برمجي بوحدة معالجة مركزية واحدة، يتعطل عارض WebView بالإشارة `SIGTRAP` في `libmonochrome` بعد ظهور تسمية LOADING، ولا تُرسَم الصفحة أبدًا. لذلك يترك المشغّل علامة التبويب هذه دون استخدام.
+`tap "~Webview"` هو WebView داخل التطبيق للصفحة `https://webdriver.io/`. على محاكي برمجي بمعالج واحد، يتعطل عارض WebView مع `SIGTRAP` في `libmonochrome` بعد تسمية LOADING، ولا تُرسم الصفحة أبدًا. يترك المشغِّل علامة التبويب تلك دون لمس.
 
-يفتح `tap "~Swipe"` الشريط الدوّار. لا ينقل `swipe left` صفحاته: فالشريط الدوّار هو `react-native-reanimated-carousel`، والسحب عبر UIAutomator يرتد إلى البطاقة الأولى. ما يُظهر الروبوت والتسمية التوضيحية "You found me!!!" هو تنفيذ `exec` لـ `mobile: swipeGesture` على عرض التمرير بشكل متكرر. أما `swipe up` على كامل الشاشة من الحافة السفلية فيفتح واجهة لقطة الشاشة في Android بدلًا من ذلك. يُكمل `drag "~drag-l2" "~drop-l2"` (والأزواج الثمانية الأخرى، بترتيب الدرج) الأحجية. الإطار الأخير هو الروبوت المكتمل وعنصر التحكم لإعادة المحاولة.
+يفتح `tap "~Swipe"` الشريط الدوّار. لا يقلّب `swipe left` صفحاته: فالشريط الدوّار هو `react-native-reanimated-carousel`، والسحب عبر UIAutomator يرتد إلى البطاقة الأولى. ما يُظهر الروبوت والتعليق "You found me!!!" هو تنفيذ `exec` لـ `mobile: swipeGesture` على عرض التمرير، بشكل متكرر. أما `swipe up` على كامل الشاشة من الحافة السفلية فيفتح بدلًا من ذلك واجهة لقطة الشاشة في Android. يُكمل `drag "~drag-l2" "~drop-l2"` (والأزواج الثمانية الأخرى، بترتيب الصينية) الأحجية. الإطار الأخير هو الروبوت المجمَّع وعنصر التحكم لإعادة المحاولة.
 
-يُبقي `-s android` هذه الجلسة إلى جانب جلسة المتصفح. احذف `-s android` إذا كانت هي الجلسة الوحيدة. يستخدم `open` الحزمة والنشاط المثبّتين بالفعل من ملف apk، مع `--no-reset` كي تبقى البصمة المسجّلة. `"~Login"` هي تسمية إمكانية الوصول لعلامة التبويب. لا ينطبق `wait` على الجلسات الأصلية.
+يُبقي `-s android` هذه الجلسة إلى جانب جلسة المتصفح. احذف `-s android` عندما تكون الجلسة الوحيدة. يستخدم `open` الحزمة والنشاط المثبّتين مسبقًا بواسطة ملف apk، مع `--no-reset` حتى تبقى البصمة المسجّلة. `"~Login"` هي تسمية إمكانية الوصول لعلامة التبويب. لا ينطبق `wait` على الجلسة الأصلية.
 
 ```sh
 npx wdio session -s android open android --package com.wdiodemoapp --activity com.wdiodemoapp.MainActivity --no-reset
@@ -134,9 +134,9 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 ### محاكي iOS
 
-الشاشات نفسها موجودة في إصدار المحاكي v2.2.0، [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). فك ضغطه وثبّت `wdiodemoapp.app` على محاكٍ قيد التشغيل (`xcrun simctl install booted`). معرّف الحزمة هو `org.wdiodemoapp`. هذا الملف الثنائي تطبيق لمحاكي iPhone (arm64، iOS 15.1 أو أحدث). ويحتاج إلى macOS وXcode. لا يوجد مشغّل iOS في هذه الصفحة.
+الشاشات نفسها موجودة في إصدار المحاكي v2.2.0، [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). فك ضغطه وثبّت `wdiodemoapp.app` على محاكٍ قيد التشغيل (`xcrun simctl install booted`). معرّف الحزمة هو `org.wdiodemoapp`. هذا الملف الثنائي تطبيق لمحاكي iPhone (arm64، iOS 15.1 أو أحدث). يحتاج إلى macOS وXcode. لا يوجد مشغِّل iOS في هذه الصفحة.
 
-تستخدم عمليات تسجيل الدخول والسحب والجر تسميات إمكانية الوصول نفسها المستخدمة في Android. لم يُشغَّل `swipe left` على المحاكي، وهو لا ينقل صفحات هذا الشريط الدوّار في ملف apk لـ Android. استدعاء المصادقة البيومترية هو `browser.touchId(true)` وليس `fingerPrint`. يحتاج `touchId` إلى ضبط الإمكانية `appium:allowTouchIdEnroll` على `true` (مرّرها باستخدام `--capabilities`). سجّل Touch ID على المحاكي قبل فتح نموذج تسجيل الدخول، وإلا يبقى زر المصادقة البيومترية مخفيًا.
+يستخدم تسجيل الدخول والسحب والجر تسميات إمكانية الوصول نفسها المستخدمة في Android. لم يُشغَّل `swipe left` على المحاكي. وعلى ملف apk الخاص بـ Android لا يقلّب صفحات هذا الشريط الدوّار. استدعاء المصادقة البيومترية هو `browser.touchId(true)`، وليس `fingerPrint`. يحتاج `touchId` إلى ضبط الإمكانية `appium:allowTouchIdEnroll` على `true` (مرّرها باستخدام `--capabilities`). سجّل Touch ID على المحاكي قبل فتح نموذج تسجيل الدخول، وإلا يبقى زر المصادقة البيومترية مخفيًا.
 
 ```sh
 npx wdio session -s ios open ios --bundle-id org.wdiodemoapp --capabilities '{"appium:allowTouchIdEnroll":true}'
@@ -157,7 +157,7 @@ npx wdio session -s ios tap "~Drag"
 npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 ```
 
-كرّر `drag` للقطع الثماني الأخرى، بترتيب الدرج نفسه المستخدم في Android.
+كرّر `drag` للقطع الثماني الأخرى، بترتيب الصينية نفسه المستخدم في Android.
 
 ## تطبيقات سطح المكتب
 
@@ -166,7 +166,7 @@ npx wdio session open macos --bundle-id com.example.shop
 npx wdio session open windows --app Root
 ```
 
-يتطلب `macos` نظام macOS، ويتطلب `windows` نظام Windows. يتصل `--app Root` بسطح المكتب. يُشار إلى تطبيق Windows المثبّت بمعرّف التطبيق الخاص به، مثل `--app Microsoft.WindowsCalculator`. ويُحلَّل المسار أو ملف `.exe` بوصفه ملفًا.
+يتطلب `macos` نظام macOS. ويتطلب `windows` نظام Windows. يتصل `--app Root` بسطح المكتب. يُسمّى تطبيق Windows المثبّت بمعرّف التطبيق الخاص به، على سبيل المثال `--app Microsoft.WindowsCalculator`. يُحلَّل المسار أو ملف `.exe` كملف.
 
 <a id="launch-console"></a>
 
@@ -178,9 +178,9 @@ npx wdio session snapshot --interactive
 npx wdio session click e2
 ```
 
-يحتاج `open tauri ./my-app` و`open dioxus ./my-app` إلى وجود برنامج التشغيل الخاص بهما في `PATH` ما لم تبدأ حزمة الخدمة الجلسة بنفسها. على Linux دون `DISPLAY` أو `WAYLAND_DISPLAY`، ثبّت Xvfb أو weston. يبقى Electron على بروتوكول WebDriver الكلاسيكي. مرّر `--app-arg` لتمرير علامة إلى التطبيق، بما في ذلك `--app-arg=--no-sandbox` عندما تتطلب البيئة ذلك. يجب أن تستخدم القيمة التي تبدأ بـ `-` علامة `=`، لأن المحلّل الصارم سيعاملها خلاف ذلك كخيار مستقل.
+يحتاج `open tauri ./my-app` و`open dioxus ./my-app` إلى وجود برنامج التشغيل الخاص بهما على `PATH` ما لم تبدأ حزمة الخدمة الجلسة بنفسها. على Linux بدون `DISPLAY` أو `WAYLAND_DISPLAY`، ثبّت Xvfb أو weston. يبقى Electron على بروتوكول WebDriver الكلاسيكي. مرّر `--app-arg` لتمرير علم إلى التطبيق، بما في ذلك `--app-arg=--no-sandbox` عندما تتطلب البيئة ذلك. يجب أن تستخدم القيمة التي تبدأ بـ `-` علامة `=`، لأن المحلّل الصارم يعاملها بخلاف ذلك كخيار مستقل.
 
-ثبّت `electron` و`@wdio/electron-service` في المجلد الذي تفتحه. يستخدم `main.js` الكلمة `import`، لذا يحتاج ملف `package.json` في ذلك المجلد إلى `"type": "module"` (أو سمِّ الملف `main.mjs`). اضبط حجم النافذة على مساحة العمل حتى لا تضع الشاشة الأصغر شريط العنوان خارج الشاشة:
+ثبّت `electron` و`@wdio/electron-service` في الدليل الذي تفتحه. يستخدم `main.js` عبارة `import`، لذا يحتاج ملف `package.json` في ذلك الدليل إلى `"type": "module"` (أو سمِّ الملف `main.mjs`). اضبط حجم النافذة على مساحة العمل حتى لا تضع شاشة أصغر شريط العنوان خارج الشاشة:
 
 ```json
 { "type": "module" }
@@ -205,7 +205,7 @@ app.whenReady().then(() => {
 })
 ```
 
-لا يعطّل أمر الفتح أدناه وضع الحماية (sandbox) للعارض. أضف `--app-arg=--no-sandbox` فقط عندما لا تستطيع البيئة تشغيل Electron مع وضع الحماية، مثل بعض حاويات Linux. يحمّل مشغّل Electron عنوان URL الخاص بـ Expo نفسه في نافذة بحجم 1280×800 دون شريط عنوان. يتطابق الشعار والشريط الجانبي وبطاقة الطقس وبطاقة تسجيل الدخول والشريط الدوّار والأحجية مع المتصفح. `-s electron` هو اسم الجلسة المستخدم إلى جانب العرض التجريبي للمتصفح. يبقى Electron على البروتوكول الكلاسيكي، لذا يمر `geolocation` و`emulate clock` عبر Chromedriver بدلًا من BiDi. تتطابق الأوامر مع Chrome، بما في ذلك `reload` قبل Weather، باستثناء مربع حوار النجاح. على Linux، يقبل `dialog accept` التنبيه الأصلي لكن الفقاعة تبقى مرسومة. هذه الفقاعة ليست جزءًا من الصفحة، لذا لا يمكن لنقرة لاحقة الوصول إليها. يستبدل التسجيل `window.alert` بمربع حوار داخل الصفحة ويشغّل `click "aria/OK"`. يبقى زر LOGIN عنصر تحكم برتقاليًا بحجم 200×50 أثناء الانتظار. يستخدم الشريط الدوّار والتمرير والأحجية الأوامر نفسها المستخدمة في Chrome.
+لا يعطّل أمر الفتح أدناه وضع الحماية (sandbox) للعارض. أضف `--app-arg=--no-sandbox` فقط عندما يتعذر على البيئة تشغيل Electron مع وضع الحماية، كما في بعض حاويات Linux. يحمّل مشغِّل Electron عنوان URL نفسه لـ Expo في نافذة بحجم 1280×800 بدون شريط عناوين. يطابق الشعار والشريط الجانبي وبطاقة الطقس وبطاقة تسجيل الدخول والشريط الدوّار والأحجية ما في المتصفح. `-s electron` هو اسم الجلسة المستخدم إلى جانب العرض التجريبي للمتصفح. يبقى Electron على البروتوكول الكلاسيكي، لذا يمر `geolocation` و`emulate clock` عبر Chromedriver بدلًا من BiDi. تطابق الأوامر ما في Chrome، بما في ذلك `reload` قبل Weather، باستثناء مربع حوار النجاح. على Linux يقبل `dialog accept` التنبيه الأصلي بينما تبقى الفقاعة مرسومة. تلك الفقاعة ليست جزءًا من الصفحة، لذا لا يمكن لنقرة لاحقة الوصول إليها. يستبدل التسجيل `window.alert` بمربع حوار داخل الصفحة ويشغّل `click "aria/OK"`. يبقى زر LOGIN عنصر تحكم برتقاليًا بحجم 200×50 أثناء الانتظار. يستخدم الشريط الدوّار والتمرير والأحجية الأوامر نفسها المستخدمة في Chrome.
 
 ```sh
 npx wdio session -s electron open electron ./main.js
@@ -237,39 +237,41 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 npx wdio session open chrome https://webdriver.io --provider browserstack
 ```
 
-قيمة `--provider` هي `browserstack` أو `saucelabs` أو `testingbot` أو `testmu`. صدّر اسم المستخدم ومفتاح الوصول الخاصين بالمزوّد. يتحقق `doctor <provider>` من ضبطهما ولا يطبع القيم. يبدأ `--tunnel` النفق الخاص بالمزوّد عندما يكون التطبيق قيد الاختبار على جهازك.
+قيمة `--provider` هي `browserstack` أو `saucelabs` أو `testingbot` أو `testmu`. صدِّر اسم المستخدم ومفتاح الوصول الخاصين بالمزوّد. يتحقق `doctor <provider>` من ضبطهما ولا يطبع القيم. يبدأ `--tunnel true` نفق المزوّد تلقائيًا عندما يكون التطبيق قيد الاختبار على جهازك: BrowserStack Local أو Sauce Connect أو TestingBot Tunnel أو LambdaTest Tunnel. يحتاج كلٌّ منها إلى حزمته في مشروعك (`browserstack-local` و`saucelabs` و`testingbot-tunnel-launcher` و`@lambdatest/node-tunnel`)، ويحتاج نفق TestingBot أيضًا إلى Java. يبدأ `--tunnel <name>` النفق بذلك الاسم. لا يبدأ `--tunnel external` أي شيء: استخدمه عندما تشغّل النفق بنفسك، ومرّر `--tunnel-name <name>` لإرسال الاسم الذي يعمل به نفقك.
 
-## ملف إعدادات WebdriverIO
+يمنح `--tunnel true` بدون اسم النفقَ اسمًا مُولَّدًا (`wdio-session-<id>`)، حتى لا تتشارك جلستان نفقًا عن طريق الخطأ. تتشارك الجلسات في العملية نفسها التي تسمّي النفق نفسه ذلك النفق، ويتوقف بعد إغلاق آخرها. تعمل كل جلسة CLI في عملية خفية (daemon) خاصة بها وتبدأ نفقها الخاص، لذا امنح جلسات CLI المتزامنة أسماء أنفاق مختلفة. يبدأ BrowserStack Local بدون `force` تحت اسم مُولَّد، لذا تحتفظ كل جلسة متزامنة غير مسمّاة بنفقها الخاص. يبدأ نفق BrowserStack المسمّى (`--tunnel <name>` أو `--tunnel-name <name>`) مع `force`، مما يجعل BrowserStack ينهي مثيلات Local الأخرى العاملة على المفتاح نفسه قبل أن يبدأ؛ لذا استخدم نفقًا مسمّى فقط عندما تكون تلك المثيلات قديمة.
 
-يمكن أن يأخذ `open` ملف إعدادات وفهرس إمكانية بدلًا من اسم الهدف:
+## ملف إعداد WebdriverIO
+
+يمكن أن يأخذ `open` ملف إعداد وفهرس إمكانية بدلًا من اسم الهدف:
 
 ```sh
 npx wdio session open ./wdio.conf.ts 0
 ```
 
-يُحمَّل ملف إعدادات TypeScript باستخدام `tsx` إذا كان موجودًا في مشروعك. `tsx` اختياري: فبدونه يُحمَّل ملف الإعدادات عبر إزالة الأنواع في Node أو عبر jiti، وأي ملف إعدادات يفشل تحميله يُبلغ عن `MISSING_DEPENDENCY` مع سطر التثبيت.
+يُحمَّل ملف إعداد TypeScript باستخدام `tsx` عندما يتوفر في مشروعك. `tsx` اختياري: بدونه يُحمَّل ملف الإعداد عبر إزالة الأنواع في Node أو عبر jiti، ويُبلغ ملف الإعداد الذي يفشل تحميله عن `MISSING_DEPENDENCY` مع سطر التثبيت.
 
-توجّه `--hostname` و`--port` و`--path` و`--protocol` الجلسة إلى نقطة نهاية WebDriver قيد التشغيل بالفعل. لا يؤدي إغلاق الجلسة إلى إيقاف نقطة النهاية تلك.
+توجّه `--hostname` و`--port` و`--path` و`--protocol` الجلسةَ إلى نقطة نهاية WebDriver تعمل بالفعل. لا يؤدي إغلاق الجلسة إلى إيقاف نقطة النهاية تلك.
 
 ## استكشاف الأخطاء وإصلاحها
 
 | الرسالة | ما يجب فعله |
 | --- | --- |
-| `MISSING_DEPENDENCY` | ثبّت الحزمة المذكورة في الخطأ. يطبع `doctor <target>` سطر التثبيت نفسه. يحتاج Electron إلى `@wdio/electron-service` و`electron` في المجلد الذي تفتحه. |
-| `MISSING_APPIUM_DRIVER` | شغّل السطر `npx appium driver install …` الوارد في الخطأ. |
-| `MISSING_BINARY` | ضع برنامج التشغيل المذكور (`tauri-driver` أو `wdio-dioxus-driver`) في `PATH`. |
-| `MISSING_CREDENTIALS` | صدّر المتغيرات المذكورة في الخطأ. |
-| `NOT_SUPPORTED` | `macos` خاص بـ macOS فقط و`windows` خاص بـ Windows فقط. `swipe` خاص بالهاتف المحمول فقط. على Chrome وElectron، اسحب `[data-testid=Carousel]` إلى `aria/Next card`. |
-| `No dialog open.` | التنبيه غير مفتوح. على Android، انتظر حتى يظهر تنبيه النجاح قبل `dialog accept`. على Electron في Linux يمكن أن تبقى الفقاعة الأصلية مرسومة بعد `acceptAlert` مع الإبلاغ مع ذلك بعدم وجود مربع حوار. يستخدم المشغّل بدلًا من ذلك مربع حوار داخل الصفحة و`click "aria/OK"`. |
-| `The instrumentation process cannot be initialized` | لم يبدأ UiAutomator2 الاستماع في الوقت المحدد. تسمح الجلسة بـ 240 ثانية لهذا التشغيل، بعد ما يصل إلى 180 ثانية لتثبيت الخادم. على المحاكي البرمجي، تُوصل وحدة معالجة مركزية واحدة مع مظهر 720×1280 ملف apk للإصدار v2.2.0 إلى الشاشة الرئيسية. أما الصورة بدقة 1080×2400 مع وحدتي معالجة مركزية فتتسبب في حالة ANR لـ `system_server` ولا يستمع الخادم أبدًا. |
-| `Request timed out! Consider increasing the "connectionRetryTimeout" option.` | استسلم العميل بينما كان Appium لا يزال ينشئ الجلسة. ينتظر Android وiOS مدة 480 ثانية لهذا الطلب الأول ولا يرسلانه مرة أخرى. |
+| `MISSING_DEPENDENCY` | ثبّت الحزمة المذكورة في الخطأ. يطبع `doctor <target>` سطر التثبيت نفسه. يحتاج Electron إلى `@wdio/electron-service` و`electron` في الدليل الذي تفتحه. |
+| `MISSING_APPIUM_DRIVER` | شغّل سطر `npx appium driver install …` الوارد في الخطأ. |
+| `MISSING_BINARY` | ضع برنامج التشغيل المذكور (`tauri-driver` أو `wdio-dioxus-driver`) على `PATH`. |
+| `MISSING_CREDENTIALS` | صدِّر المتغيرات المذكورة في الخطأ. |
+| `NOT_SUPPORTED` | `macos` خاص بـ macOS فقط و`windows` خاص بـ Windows فقط. `swipe` خاص بالهاتف المحمول فقط. في Chrome وElectron، اسحب `[data-testid=Carousel]` إلى `aria/Next card`. |
+| `No dialog open.` | التنبيه غير مفتوح. على Android، انتظر حتى يظهر تنبيه النجاح قبل `dialog accept`. على Electron في Linux قد تبقى الفقاعة الأصلية مرسومة بعد `acceptAlert` مع الإبلاغ بعدم وجود مربع حوار. يستخدم المشغِّل بدلًا من ذلك مربع حوار داخل الصفحة و`click "aria/OK"`. |
+| `The instrumentation process cannot be initialized` | لم يبدأ UiAutomator2 الاستماع في الوقت المحدد. تسمح الجلسة بـ 240 ثانية لذلك التشغيل، بعد ما يصل إلى 180 ثانية لتثبيت الخادم. على محاكٍ برمجي، يوصل معالج واحد وواجهة بحجم 720×1280 ملف apk للإصدار v2.2.0 إلى الشاشة الرئيسية. أما صورة بحجم 1080×2400 بمعالجين فتتسبب في ANR لـ `system_server` ولا يستمع الخادم أبدًا. |
+| `Request timed out! Consider increasing the "connectionRetryTimeout" option.` | استسلم العميل بينما كان Appium لا يزال ينشئ الجلسة. ينتظر Android وiOS مدة 480 ثانية لذلك الطلب الأول ولا يرسلانه مرة أخرى. |
 | `"wait" is not supported for android (UiAutomator2) sessions.` | `wait` مخصص لجلسات المتصفح. |
-| `The fingerPrint command is only available for Android.` | `browser.fingerPrint` هو استدعاء Android. يستخدم iOS `browser.touchId`. |
+| `The fingerPrint command is only available for Android.` | `browser.fingerPrint` هو استدعاء Android. يستخدم iOS ‏`browser.touchId`. |
 | `App not found:` | مرّر مسار apk موجودًا، أو استخدم `--package` و`--activity` لتطبيق مثبّت بالفعل. |
 | `Pass --package <id>.` | يحتاج `deeplink` إلى `--package` على Android. |
 
 ## الخطوات التالية
 
 - [اللقطات والمراجع](/docs/session/snapshots) — اقرأ الشاشة بعد `open`
-- [الأوامر](/docs/session-commands) — جميع علامات `open`
+- [الأوامر](/docs/session-commands) — جميع أعلام `open`
 - [wdio session](/docs/session) — الحلقة الافتراضية

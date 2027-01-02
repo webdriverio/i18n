@@ -1,11 +1,12 @@
 ---
 id: ocr-get-text
 title: ocrGetText
+description: "使用 OCR 服务中的 ocrGetText 读取屏幕上或特定区域内显示的文本。"
 ---
 
 获取图像上的文本。
 
-### 使用方法
+### 用法
 
 ```js
 const result = await browser.ocrGetText();
@@ -33,12 +34,11 @@ result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G a
 
 ### `contrast`
 
--   **类型:** `number`
--   **必填:** 否
--   **默认值:** `0.25`
+<Option type="number" default="0.25" required="no">
 
-对比度越高，图像越暗，反之亦然。这有助于在图像中查找文本。接受的值范围在 `-1` 和 `1` 之间。
+对比度越高，图像越暗，反之亦然。这有助于在图像中查找文本。它接受 `-1` 到 `1` 之间的值。
 
+</Option>
 #### 示例
 
 ```js
@@ -47,11 +47,11 @@ await browser.ocrGetText({ contrast: 0.5 });
 
 ### `haystack`
 
--   **类型:** `number`
--   **必填:** `WebdriverIO.Element | ChainablePromiseElement | Rectangle`
+<Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-这是屏幕上OCR需要查找文本的搜索区域。可以是一个元素或包含 `x`、`y`、`width` 和 `height` 的矩形。
+这是屏幕中 OCR 需要查找文本的搜索区域。它可以是一个元素，也可以是包含 `x`、`y`、`width` 和 `height` 的矩形。
 
+</Option>
 #### 示例
 
 ```js
@@ -73,12 +73,11 @@ await browser.ocrGetText({
 
 ### `language`
 
--   **类型:** `string`
--   **必填:** 否
--   **默认值:** `eng`
+<Option type="string" default="eng" required="No">
 
-Tesseract将识别的语言。更多信息可以在[这里](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions)找到，支持的语言可以在[这里](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts)找到。
+Tesseract 将识别的语言。更多信息请参见[此处](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions)，支持的语言列表请参见[此处](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts)。
 
+</Option>
 #### 示例
 
 ```js

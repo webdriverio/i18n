@@ -1,6 +1,7 @@
 ---
 id: ocr-wait-for-text-displayed
 title: ocrWaitForTextDisplayed
+description: "OCR சேவையின் ocrWaitForTextDisplayed மூலம் திரையில் ஒரு குறிப்பிட்ட உரை காட்டப்படும் வரை காத்திருக்கவும்."
 ---
 
 திரையில் ஒரு குறிப்பிட்ட உரை காட்டப்படும் வரை காத்திருக்கவும்.
@@ -20,7 +21,7 @@ await browser.ocrWaitForTextDisplayed({
 ```log
 [0-0] 2024-05-26T04:32:52.005Z INFO webdriver: COMMAND ocrWaitForTextDisplayed(<object>)
 ......................
-# ocrWaitForTextDisplayed uses ocrGetElementPositionByText under the hood, that is why you see the command ocrGetElementPositionByText in the logs
+# ocrWaitForTextDisplayed உள்ளே ocrGetElementPositionByText ஐப் பயன்படுத்துகிறது, அதனால்தான் பதிவுகளில் ocrGetElementPositionByText கட்டளையைக் காண்கிறீர்கள்
 [0-0] 2024-05-26T04:32:52.735Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "specFileRetries". The match "specFileRetries" with score "100%" will be used.
 ```
 
@@ -28,11 +29,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `text`
 
--   **வகை:** `string`
--   **கட்டாயம்:** ஆம்
+<Option type="string" required="yes">
 
-நீங்கள் கிளிக் செய்ய தேட விரும்பும் உரை.
+கிளிக் செய்ய நீங்கள் தேட விரும்பும் உரை.
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -41,12 +42,11 @@ await browser.ocrWaitForTextDisplayed({ text: "specFileRetries" });
 
 ### `timeout`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** 18000 (18 வினாடிகள்)
+<Option type="number" default="18000 (18 seconds)" required="no">
 
-மில்லி வினாடிகளில் நேரம். OCR செயல்முறை சிறிது நேரம் எடுக்கலாம் என்பதை நினைவில் கொள்ளுங்கள், எனவே அதை மிகக் குறைவாக அமைக்க வேண்டாம்.
+மில்லிவினாடிகளில் நேரம். OCR செயல்முறைக்கு சிறிது நேரம் ஆகலாம் என்பதை கவனத்தில் கொள்ளுங்கள், எனவே இதை மிகக் குறைவாக அமைக்க வேண்டாம்.
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -58,12 +58,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `timeoutMsg`
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `Could not find the text "{selector}" within the requested time.`
+<Option type="string" default={`Could not find the text "{selector}" within the requested time.`} required="no">
 
-இது இயல்புநிலை பிழை செய்தியை மாற்றுகிறது.
+இது இயல்புநிலை பிழைச் செய்தியை மேலெழுதுகிறது.
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -75,12 +74,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `contrast`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `0.25`
+<Option type="number" default="0.25" required="no">
 
-மாறுபாடு அதிகமாக இருந்தால், படம் இருண்டதாகவும், குறைவாக இருந்தால் வெளிச்சமாகவும் இருக்கும். இது படத்தில் உரையைக் கண்டுபிடிக்க உதவலாம். இது `-1` மற்றும் `1` இடையே உள்ள மதிப்புகளை ஏற்றுக்கொள்கிறது.
+கான்ட்ராஸ்ட் அதிகமாக இருந்தால், படம் அதிக இருண்டதாக இருக்கும், மற்றும் நேர்மாறாகவும். இது படத்தில் உரையைக் கண்டறிய உதவும். இது `-1` மற்றும் `1` இடையிலான மதிப்புகளை ஏற்கிறது.
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -92,11 +90,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `haystack`
 
--   **வகை:** `number`
--   **கட்டாயம்:** `WebdriverIO.Element | ChainablePromiseElement | Rectangle`
+<Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-இது திரையில் OCR உரையைத் தேட வேண்டிய தேடல் பகுதியாகும். இது ஒரு உறுப்பாகவோ அல்லது `x`, `y`, `width` மற்றும் `height` கொண்ட செவ்வகமாகவோ இருக்கலாம்.
+இது OCR உரையைத் தேட வேண்டிய திரையிலுள்ள தேடல் பகுதியாகும். இது ஒரு element ஆகவோ அல்லது `x`, `y`, `width` மற்றும் `height` கொண்ட ஒரு செவ்வகமாகவோ இருக்கலாம்
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -125,12 +123,11 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `language`
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `eng`
+<Option type="string" default="eng" required="No">
 
-Tesseract அங்கீகரிக்கும் மொழி. மேலும் தகவல் [இங்கே](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) காணலாம் மற்றும் ஆதரிக்கப்படும் மொழிகளை [இங்கே](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts) காணலாம்.
+Tesseract அடையாளம் காணும் மொழி. மேலும் தகவல்களை [இங்கே](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) காணலாம் மற்றும் ஆதரிக்கப்படும் மொழிகளை [இங்கே](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts) காணலாம்.
 
+</Option>
 #### எடுத்துக்காட்டு
 
 ```js
@@ -144,16 +141,15 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `fuzzyFindOptions`
 
-பின்வரும் விருப்பங்களைக் கொண்டு உரையைக் கண்டுபிடிக்க fuzzy தர்க்கத்தை மாற்றலாம். இது சிறந்த பொருத்தத்தைக் கண்டுபிடிக்க உதவலாம்.
+பின்வரும் விருப்பங்களைப் பயன்படுத்தி உரையைக் கண்டறியும் fuzzy logic-ஐ நீங்கள் மாற்றலாம். இது சிறந்த பொருத்தத்தைக் கண்டறிய உதவக்கூடும்
 
 #### `fuzzyFindOptions.distance`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** 100
+<Option type="number" default="100" required="no">
 
-மாறுபட்ட இருப்பிடத்திற்கு (location மூலம் குறிப்பிடப்பட்டுள்ளது) எவ்வளவு நெருக்கமாக பொருத்தம் இருக்க வேண்டும் என்பதைத் தீர்மானிக்கிறது. மாறுபட்ட இருப்பிடத்திலிருந்து தூரமான எழுத்துக்கள் முற்றிலும் பொருந்தாததாக மதிப்பெண் பெறும். 0 தூரம் குறிப்பிட்ட சரியான இடத்தில் பொருந்துவதை வேண்டும். 0.8 threshold பயன்படுத்தி, 1000 தூரம் சரியான பொருத்தத்தை இருப்பிடத்திலிருந்து 800 எழுத்துக்களுக்குள் இருக்க வேண்டும்.
+பொருத்தம் fuzzy இருப்பிடத்திற்கு (location மூலம் குறிப்பிடப்பட்டது) எவ்வளவு அருகில் இருக்க வேண்டும் என்பதைத் தீர்மானிக்கிறது. fuzzy இருப்பிடத்திலிருந்து distance எழுத்துகள் தொலைவில் உள்ள ஒரு துல்லியமான எழுத்துப் பொருத்தம் முழுமையான பொருத்தமின்மையாக மதிப்பிடப்படும். 0 என்ற distance, பொருத்தம் குறிப்பிடப்பட்ட துல்லியமான இருப்பிடத்தில் இருக்க வேண்டும் எனக் கோருகிறது. 0.8 என்ற threshold பயன்படுத்தி கண்டறியப்பட, 1000 என்ற distance ஒரு சரியான பொருத்தம் இருப்பிடத்திலிருந்து 800 எழுத்துகளுக்குள் இருக்க வேண்டும் எனக் கோரும்.
 
+</Option>
 ##### எடுத்துக்காட்டு
 
 ```js
@@ -167,12 +163,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.location`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** 0
+<Option type="number" default="0" required="no">
 
-உரையில் எங்கே வடிவம் காணப்படும் என்பதை தோராயமாக தீர்மானிக்கிறது.
+உரையில் தோராயமாக எங்கு pattern கண்டறியப்பட எதிர்பார்க்கப்படுகிறது என்பதைத் தீர்மானிக்கிறது.
 
+</Option>
 ##### எடுத்துக்காட்டு
 
 ```js
@@ -186,12 +181,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.threshold`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** 0.6
+<Option type="number" default="0.6" required="no">
 
-எந்த நிலையில் பொருத்தும் அல்காரிதம் விட்டுவிடும். 0 threshold ஒரு சரியான பொருத்தத்தை (எழுத்துக்கள் மற்றும் இடம் இரண்டிலும்) தேவைப்படுத்துகிறது, 1.0 threshold எதையும் பொருத்தும்.
+பொருத்தும் algorithm எந்த நிலையில் கைவிடுகிறது என்பதைக் குறிக்கிறது. 0 என்ற threshold ஒரு சரியான பொருத்தத்தை (எழுத்துகள் மற்றும் இருப்பிடம் இரண்டிலும்) கோருகிறது, 1.0 என்ற threshold எதையும் பொருத்திவிடும்.
 
+</Option>
 ##### எடுத்துக்காட்டு
 
 ```js
@@ -205,12 +199,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.isCaseSensitive`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** false
+<Option type="boolean" default="false" required="no">
 
-தேடலானது case sensitive ஆக இருக்க வேண்டுமா.
+தேடல் பெரிய/சிறிய எழுத்து வேறுபாட்டைக் கருத்தில் கொள்ள வேண்டுமா என்பதைக் குறிக்கிறது.
 
+</Option>
 ##### எடுத்துக்காட்டு
 
 ```js
@@ -224,12 +217,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.minMatchCharLength`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** 2
+<Option type="number" default="2" required="no">
 
-இந்த மதிப்பை மீறும் நீளமுடைய பொருத்தங்கள் மட்டுமே திருப்பப்படும். (உதாரணமாக, முடிவில் ஒற்றை எழுத்து பொருத்தங்களைப் புறக்கணிக்க விரும்பினால், அதை 2 ஆக அமைக்கவும்)
+இந்த மதிப்பை விட நீளம் அதிகமாக உள்ள பொருத்தங்கள் மட்டுமே திருப்பி அனுப்பப்படும். (உதாரணமாக, முடிவில் ஒற்றை எழுத்துப் பொருத்தங்களைப் புறக்கணிக்க விரும்பினால், இதை 2 ஆக அமைக்கவும்)
 
+</Option>
 ##### எடுத்துக்காட்டு
 
 ```js
@@ -243,12 +235,11 @@ await browser.ocrWaitForTextDisplayed({
 
 #### `fuzzyFindOptions.findAllMatches`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** false
+<Option type="number" default="false" required="no">
 
-`true` என்றால், சரத்தில் ஒரு சரியான பொருத்தம் ஏற்கனவே கண்டறியப்பட்டிருந்தாலும், பொருத்தும் செயல்பாடு தேடல் வடிவத்தின் முடிவு வரை தொடரும்.
+`true` ஆக இருக்கும்போது, string-இல் ஏற்கனவே ஒரு சரியான பொருத்தம் கண்டறியப்பட்டிருந்தாலும், பொருத்தும் function தேடல் pattern-இன் இறுதி வரை தொடரும்.
 
+</Option>
 ##### எடுத்துக்காட்டு
 
 ```js

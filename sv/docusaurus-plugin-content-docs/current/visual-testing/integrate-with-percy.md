@@ -6,7 +6,7 @@ description: "Integrera WebdriverIO-tester för webbapplikationer med BrowserSta
 
 ## Integrera dina WebdriverIO-tester med Percy
 
-Innan integrationen kan du utforska [Percys exempelbygge-handledning för WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Innan integrationen kan du utforska [Percys exempelbyggeshandledning för WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Integrera dina automatiserade WebdriverIO-tester med BrowserStack Percy. Här är en översikt över integrationsstegen:
 
 ### Steg 1: Skapa ett Percy-projekt
@@ -19,7 +19,7 @@ För mer information om hur du skapar ett projekt, se [Skapa ett Percy-projekt](
 Kör följande kommando för att ställa in PERCY_TOKEN som en miljövariabel:
 
 ```sh
-export PERCY_TOKEN="<your token here>"   // macOS eller Linux
+export PERCY_TOKEN="<your token here>"   // macOS or Linux
 $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
@@ -28,7 +28,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 
 Installera de komponenter som krävs för att upprätta integrationsmiljön för din testsvit.
 
-Kör följande kommando för att installera beroendena:
+För att installera beroendena, kör följande kommando:
 
 ```sh
 npm install --save-dev @percy/cli @percy/webdriverio
@@ -36,7 +36,7 @@ npm install --save-dev @percy/cli @percy/webdriverio
 
 ### Steg 4: Uppdatera ditt testskript
 
-Importera Percy-biblioteket för att använda den metod och de attribut som krävs för att ta skärmbilder.
+Importera Percy-biblioteket för att använda den metod och de attribut som krävs för att ta skärmdumpar.
 Följande exempel använder funktionen percySnapshot() i asynkront läge:
 
 ```sh
@@ -93,7 +93,7 @@ För mer information, se [Percy snapshot](https://www.browserstack.com/docs/perc
 ### Steg 5: Kör Percy
 Kör dina tester med kommandot `percy exec` enligt nedan:
 
-Om du inte kan använda kommandot `percy:exec` eller föredrar att köra dina tester med körningsalternativen i din IDE kan du använda kommandona `percy:exec:start` och `percy:exec:stop`. För mer information, besök [Kör Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Om du inte kan använda kommandot `percy:exec` eller föredrar att köra dina tester via IDE:ns körningsalternativ kan du använda kommandona `percy:exec:start` och `percy:exec:stop`. För mer information, besök [Kör Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
 ```sh
 percy exec -- wdio wdio.conf.js
@@ -125,4 +125,4 @@ percy exec -- wdio wdio.conf.js
 | [Officiell dokumentation](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)   | Percys WebdriverIO-dokumentation  |
 | [Exempelbygge - Handledning](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Percys WebdriverIO-handledning    |
 | [Officiell video](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                             | Visuell testning med Percy        |
-| [Blogg](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                   | Vi introducerar Visual Reviews 2.0 |
+| [Blogg](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                   | Vi presenterar Visual Reviews 2.0 |

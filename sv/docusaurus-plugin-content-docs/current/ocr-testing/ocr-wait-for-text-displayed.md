@@ -4,7 +4,7 @@ title: ocrWaitForTextDisplayed
 description: "Vänta tills en specifik text visas på skärmen med ocrWaitForTextDisplayed från OCR-tjänsten."
 ---
 
-Vänta på att en specifik text ska visas på skärmen.
+Vänta tills en specifik text visas på skärmen.
 
 ## Användning
 
@@ -44,7 +44,7 @@ await browser.ocrWaitForTextDisplayed({ text: "specFileRetries" });
 
 <Option type="number" default="18000 (18 seconds)" required="no">
 
-Tid i millisekunder. Var medveten om att OCR-processen kan ta en stund, så sätt inte värdet för lågt.
+Tid i millisekunder. Tänk på att OCR-processen kan ta en stund, så sätt inte värdet för lågt.
 
 </Option>
 #### Exempel
@@ -92,7 +92,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Detta är sökområdet på skärmen där OCR ska leta efter text. Detta kan vara ett element eller en rektangel som innehåller `x`, `y`, `width` och `height`
+Detta är sökområdet på skärmen där OCR ska leta efter text. Det kan vara ett element eller en rektangel som innehåller `x`, `y`, `width` och `height`
 
 </Option>
 #### Exempel
@@ -141,13 +141,13 @@ await browser.ocrWaitForTextDisplayed({
 
 ### `fuzzyFindOptions`
 
-Du kan ändra den ungefärliga (fuzzy) logiken för att hitta text med följande alternativ. Detta kan hjälpa till att hitta en bättre matchning
+Du kan ändra den fuzzy-logik som används för att hitta text med följande alternativ. Detta kan hjälpa till att hitta en bättre matchning
 
 #### `fuzzyFindOptions.distance`
 
 <Option type="number" default="100" required="no">
 
-Bestämmer hur nära matchningen måste vara den ungefärliga platsen (angiven av location). En exakt bokstavsmatchning som ligger distance tecken bort från den ungefärliga platsen skulle bedömas som en fullständig felmatchning. Ett avstånd på 0 kräver att matchningen sker på exakt den angivna platsen. Ett avstånd på 1000 skulle kräva att en perfekt matchning ligger inom 800 tecken från platsen för att hittas med ett tröskelvärde på 0.8.
+Avgör hur nära matchningen måste vara den ungefärliga platsen (angiven av location). En exakt bokstavsmatchning som ligger distance tecken bort från den ungefärliga platsen räknas som en fullständig felmatchning. Ett distance-värde på 0 kräver att matchningen finns exakt på den angivna platsen. Ett distance-värde på 1000 skulle kräva att en perfekt matchning ligger inom 800 tecken från platsen för att hittas med ett threshold-värde på 0.8.
 
 </Option>
 ##### Exempel
@@ -165,7 +165,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="0" required="no">
 
-Bestämmer ungefär var i texten mönstret förväntas hittas.
+Avgör ungefär var i texten mönstret förväntas hittas.
 
 </Option>
 ##### Exempel
@@ -183,7 +183,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="0.6" required="no">
 
-Vid vilken punkt matchningsalgoritmen ger upp. Ett tröskelvärde på 0 kräver en perfekt matchning (av både bokstäver och plats), ett tröskelvärde på 1.0 skulle matcha vad som helst.
+Vid vilken punkt matchningsalgoritmen ger upp. Ett threshold-värde på 0 kräver en perfekt matchning (av både bokstäver och plats), ett threshold-värde på 1.0 skulle matcha vad som helst.
 
 </Option>
 ##### Exempel
@@ -219,7 +219,7 @@ await browser.ocrWaitForTextDisplayed({
 
 <Option type="number" default="2" required="no">
 
-Endast matchningar vars längd överstiger detta värde returneras. (Om du till exempel vill ignorera matchningar med enstaka tecken i resultatet, sätt det till 2)
+Endast matchningar vars längd överstiger detta värde returneras. (Om du till exempel vill ignorera matchningar med ett enda tecken i resultatet, sätt det till 2)
 
 </Option>
 ##### Exempel

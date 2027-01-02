@@ -1,64 +1,86 @@
 ---
 id: visual-testing
-title: Testowanie wizualne
+title: Testy wizualne
 description: "Porównuj zrzuty ekranów, elementów lub całych stron z obrazami bazowymi za pomocą @wdio/visual-service, w tym instalacja i użycie."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Co to potrafi?
+## Co potrafi?
 
-WebdriverIO zapewnia porównywanie obrazów ekranów, elementów lub całych stron dla
+WebdriverIO umożliwia porównywanie obrazów ekranów, elementów lub całych stron dla
 
--   🖥️ Przeglądarek desktopowych (Chrome / Firefox / Safari / Microsoft Edge)
--   📱 Przeglądarek mobilnych / tabletów (Chrome na emulatorach Androida / Safari na symulatorach iOS / symulatorach / prawdziwych urządzeniach) za pośrednictwem Appium
--   📱 Aplikacji natywnych (emulatory Androida / symulatory iOS / prawdziwe urządzenia) za pośrednictwem Appium (🌟 **NOWOŚĆ** 🌟)
--   📳 Aplikacji hybrydowych za pośrednictwem Appium
+-   🖥️ przeglądarek desktopowych (Chrome / Firefox / Safari / Microsoft Edge)
+-   📱 przeglądarek mobilnych / na tabletach (Chrome na emulatorach Androida / Safari na symulatorach iOS / symulatorach / prawdziwych urządzeniach) przez Appium
+-   📱 aplikacji natywnych (emulatory Androida / symulatory iOS / prawdziwe urządzenia) przez Appium (🌟 **NOWOŚĆ** 🌟)
+-   📳 aplikacji hybrydowych przez Appium
 
-poprzez [`@wdio/visual-service`](https://www.npmjs.com/package/@wdio/visual-service), który jest lekkim serwisem WebdriverIO.
+za pośrednictwem [`@wdio/visual-service`](https://www.npmjs.com/package/@wdio/visual-service), czyli lekkiej usługi WebdriverIO.
 
 Pozwala to na:
 
 -   zapisywanie lub porównywanie zrzutów **ekranów/elementów/całych stron** z obrazem bazowym
--   automatyczne **tworzenie obrazu bazowego**, gdy go nie ma
+-   automatyczne **tworzenie obrazu bazowego**, gdy go jeszcze nie ma
 -   **zasłanianie niestandardowych obszarów**, a nawet **automatyczne wykluczanie** paska stanu i/lub pasków narzędzi (tylko urządzenia mobilne) podczas porównania
--   zwiększanie wymiarów zrzutów ekranu elementów
+-   powiększanie wymiarów zrzutów ekranu elementów
 -   **ukrywanie tekstu** podczas porównywania stron internetowych, aby:
-    -   **poprawić stabilność** i zapobiec niestabilności renderowania czcionek
-    -   skupić się wyłącznie na **układzie** strony internetowej
--   używanie **różnych metod porównania** oraz zestawu **dodatkowych matcherów** dla bardziej czytelnych testów
--   weryfikację, jak Twoja strona internetowa będzie **obsługiwać nawigację klawiszem Tab)**, zobacz także [Nawigacja klawiszem Tab po stronie internetowej](#tabbing-through-a-website)
--   i wiele więcej, zobacz opcje [serwisu](./visual-testing/service-options) i [metod](./visual-testing/method-options)
+    -   **poprawić stabilność** i zapobiec niestabilności wynikającej z renderowania czcionek
+    -   skupić się wyłącznie na **układzie** strony
+-   korzystanie z **różnych metod porównywania** oraz zestawu **dodatkowych matcherów** dla bardziej czytelnych testów
+-   weryfikowanie, jak Twoja strona **obsługuje nawigację klawiszem Tab)**, zobacz także [Nawigacja klawiszem Tab po stronie](#tabbing-through-a-website)
+-   i wiele więcej, zobacz opcje [usługi](./visual-testing/service-options) oraz [metod](./visual-testing/method-options)
 
-Serwis jest lekkim modułem służącym do pobierania potrzebnych danych i zrzutów ekranu dla wszystkich przeglądarek/urządzeń. Moc porównywania pochodzi z [Pixelmatch](https://github.com/mapbox/pixelmatch), szybkiej i dokładnej biblioteki do percepcyjnego porównywania obrazów, wykorzystującej przestrzeń barw YIQ. Obrazy są przetwarzane za pomocą [fast-png](https://github.com/image-js/fast-png), kodeka PNG bez natywnych zależności.
+Usługa jest lekkim modułem służącym do pobierania potrzebnych danych i zrzutów ekranu dla wszystkich przeglądarek/urządzeń. Moc porównywania pochodzi z [Pixelmatch](https://github.com/mapbox/pixelmatch), szybkiej i dokładnej biblioteki do percepcyjnego porównywania obrazów. Od wersji v11 mierzy ona różnice kolorów w przestrzeni barw OKLab przy użyciu odległości HyAB (pixelmatch 8), co jest bliższe temu, jak ludzie postrzegają kolory. Obrazy są przetwarzane za pomocą [fast-png](https://github.com/image-js/fast-png), kodeka PNG bez natywnych zależności.
 
-:::info UWAGA dla aplikacji natywnych/hybrydowych
+:::info UWAGA dotycząca aplikacji natywnych/hybrydowych
 Metody `saveScreen`, `saveElement`, `checkScreen`, `checkElement` oraz matchery `toMatchScreenSnapshot` i `toMatchElementSnapshot` mogą być używane dla aplikacji natywnych/kontekstu natywnego.
 
-Użyj właściwości `isHybridApp:true` w ustawieniach serwisu, jeśli chcesz używać go dla aplikacji hybrydowych.
+Jeśli chcesz używać ich dla aplikacji hybrydowych, ustaw właściwość `isHybridApp:true` w ustawieniach usługi.
 :::
 
-:::caution Aktualizujesz z wersji v9 (lub starszej)?
+:::caution Aktualizacja z v10?
 
-`@wdio/visual-service` **v10** zmienił silnik porównywania z **ResembleJS** na **[Pixelmatch](https://github.com/mapbox/pixelmatch)**. Pixelmatch używa percepcyjnego modelu kolorów (YIQ) zamiast surowego RGB, więc procenty niezgodności będą się różnić od tych w v9. Oznacza to, że:
+`@wdio/visual-service` **v11** obsługuje wyłącznie **WebdriverIO v10** (oraz Node.js 22.23.4+, 24.22.1+ lub 26.12.1+). W przypadku WebdriverIO v9 pozostań przy `@wdio/visual-service@10`.
+
+v11 porównuje kolory za pomocą pixelmatch 8 (przestrzeń barw OKLab, odległość HyAB) zamiast YIQ. Skala progu oraz presety `ignore*` nie uległy zmianie, ale **procenty niezgodności mogą nieco różnić się** od v10 dla tych samych obrazów. Twój kod testów nie wymaga zmian. Jeśli jakieś sprawdzenie zależy od dokładnego procentu niezgodności lub wąskiej tolerancji, zweryfikuj je ponownie po aktualizacji.
+
+Niektóre poprawki w v11 mogą również jednorazowo zmienić obraz bazowy:
+
+-   **Zrzuty ekranu dużych elementów na iOS:** dla elementu, który nie mieścił się w całości w obszarze widoku, obraz miał rozmiar całego elementu, ale część poza obszarem widoku była czarna ([appium/appium#22939](https://github.com/appium/appium/issues/22939)). Teraz obraz zawiera tylko widoczną część elementu, tak jak na Androidzie.
+-   **Zrzuty ekranu elementów z `biDiOrigin: 'viewport'`:** w sesji WebDriver BiDi zrzut ekranu wycina teraz sam element, także gdy strona jest przewinięta.
+-   **Przewijanie z powrotem:** sprawdzenia elementów (z `autoElementScroll`) oraz sprawdzenia całych stron przewijają teraz stronę z powrotem do miejsca, w którym była. Sprawdzenie obszaru widoku uruchomione bezpośrednio po nich może dać inny obraz.
+
+Wszystkie zmiany znajdziesz w [przewodniku migracji do v11](https://github.com/webdriverio/visual-testing/blob/main/docs/v11-migration.md).
+
+:::
+
+:::caution Aktualizacja z v9 (lub niższej)?
+
+`@wdio/visual-service` **v10** zmieniła silnik porównywania z **ResembleJS** na **[Pixelmatch](https://github.com/mapbox/pixelmatch)**. Pixelmatch używa percepcyjnego modelu kolorów (YIQ) zamiast surowego RGB, więc procenty niezgodności będą się różnić od v9. Oznacza to, że:
 
 -   **Twój kod testów nie wymaga zmian.** Wszystkie nazwy metod, nazwy opcji i matchery są identyczne.
--   **Twoje obrazy bazowe mogą wymagać aktualizacji.** Po aktualizacji uruchom zestaw testów i przejrzyj wszelkie różnice wizualne. Możesz zaktualizować pojedyncze nieudane obrazy bazowe za pomocą `--update-visual-baseline` lub usunąć cały folder z obrazami bazowymi i pozwolić `autoSaveBaseline` odtworzyć go od zera. Szczegóły znajdziesz w [FAQ](/docs/visual-testing/faq#my-visual-tests-fail-with-a-difference-how-can-i-update-my-baseline).
+-   **Twoje obrazy bazowe mogą wymagać aktualizacji.** Po aktualizacji uruchom zestaw testów i przejrzyj wszelkie różnice wizualne. Możesz zaktualizować poszczególne niezaliczone obrazy bazowe za pomocą `--update-visual-baseline` lub usunąć cały folder z obrazami bazowymi i pozwolić, aby `autoSaveBaseline` utworzył go od nowa. Szczegóły znajdziesz w [FAQ](/docs/visual-testing/faq#my-visual-tests-fail-with-a-difference-how-can-i-update-my-baseline).
 
 :::
 
 ## Instalacja
 
-Najprostszym sposobem jest dodanie `@wdio/visual-service` jako zależności deweloperskiej (dev-dependency) w pliku `package.json` za pomocą:
+Najprostszym sposobem jest dodanie `@wdio/visual-service` jako zależności deweloperskiej w pliku `package.json`, za pomocą:
 
 ```sh
 npm install --save-dev @wdio/visual-service
 ```
 
+To polecenie instaluje v11, która wymaga WebdriverIO v10. W projekcie z WebdriverIO v9 zainstaluj v10 usługi:
+
+```sh
+npm install --save-dev @wdio/visual-service@10
+```
+
 ## Użycie
 
-`@wdio/visual-service` może być używany jak zwykły serwis. Możesz go skonfigurować w pliku konfiguracyjnym w następujący sposób:
+`@wdio/visual-service` może być używana jak zwykła usługa. Możesz ją skonfigurować w pliku konfiguracyjnym w następujący sposób:
 
 ```js
 import path from "node:path";
@@ -67,13 +89,13 @@ import path from "node:path";
 export const config = {
     // ...
     // =====
-    // Setup
+    // Konfiguracja
     // =====
     services: [
         [
             "visual",
             {
-                // Niektóre opcje, więcej w dokumentacji
+                // Niektóre opcje, więcej znajdziesz w dokumentacji
                 baselineFolder: path.join(process.cwd(), "tests", "baseline"),
                 formatImageName: "{tag}-{logName}-{width}x{height}",
                 screenshotPath: path.join(process.cwd(), "tmp"),
@@ -86,16 +108,16 @@ export const config = {
 };
 ```
 
-Więcej opcji serwisu znajdziesz [tutaj](/docs/visual-testing/service-options).
+Więcej opcji usługi znajdziesz [tutaj](/docs/visual-testing/service-options).
 
-Po skonfigurowaniu w konfiguracji WebdriverIO możesz dodawać asercje wizualne do [swoich testów](/docs/visual-testing/writing-tests).
+Po skonfigurowaniu w konfiguracji WebdriverIO możesz zacząć dodawać asercje wizualne do [swoich testów](/docs/visual-testing/writing-tests).
 
 ### Capabilities
-Aby używać modułu Visual Testing, **nie musisz dodawać żadnych dodatkowych opcji do swoich capabilities**. Jednak w niektórych przypadkach możesz chcieć dodać dodatkowe metadane do testów wizualnych, takie jak `logName`.
+Aby korzystać z modułu Visual Testing, **nie musisz dodawać żadnych dodatkowych opcji do capabilities**. Jednak w niektórych przypadkach możesz chcieć dodać dodatkowe metadane do testów wizualnych, takie jak `logName`.
 
-`logName` pozwala przypisać niestandardową nazwę do każdej capability, którą następnie można uwzględnić w nazwach plików obrazów. Jest to szczególnie przydatne do rozróżniania zrzutów ekranu wykonanych w różnych przeglądarkach, na różnych urządzeniach lub w różnych konfiguracjach.
+`logName` pozwala przypisać niestandardową nazwę do każdego zestawu capabilities, która może następnie zostać uwzględniona w nazwach plików obrazów. Jest to szczególnie przydatne do rozróżniania zrzutów ekranu wykonanych w różnych przeglądarkach, na różnych urządzeniach lub w różnych konfiguracjach.
 
-Aby to włączyć, możesz zdefiniować `logName` w sekcji `capabilities` i upewnić się, że opcja `formatImageName` w serwisie Visual Testing się do niej odwołuje. Oto jak możesz to skonfigurować:
+Aby to włączyć, możesz zdefiniować `logName` w sekcji `capabilities` i upewnić się, że opcja `formatImageName` w usłudze Visual Testing się do niego odwołuje. Oto jak to skonfigurować:
 
 ```js
 import path from "node:path";
@@ -104,7 +126,7 @@ import path from "node:path";
 export const config = {
     // ...
     // =====
-    // Setup
+    // Konfiguracja
     // =====
     capabilities: [
         {
@@ -124,7 +146,7 @@ export const config = {
         [
             "visual",
             {
-                // Niektóre opcje, więcej w dokumentacji
+                // Niektóre opcje, więcej znajdziesz w dokumentacji
                 baselineFolder: path.join(process.cwd(), "tests", "baseline"),
                 screenshotPath: path.join(process.cwd(), "tmp"),
                 // Poniższy format użyje `logName` z capabilities
@@ -158,10 +180,10 @@ export const config = {
 
 ### WebdriverIO multi-remote
 
-Obsługujemy również [multi-remote](https://webdriver.io/docs/multiremote/). Aby działało to poprawnie, upewnij się, że dodajesz `wdio-ics:options` do swoich
-capabilities, jak widać poniżej. Zapewni to, że każdy zrzut ekranu będzie miał własną unikalną nazwę.
+Obsługujemy również [multi-remote](https://webdriver.io/docs/multiremote/). Aby działało to poprawnie, upewnij się, że dodajesz `wdio-ics:options` do
+swoich capabilities, tak jak pokazano poniżej. Dzięki temu każdy zrzut ekranu będzie miał własną, unikalną nazwę.
 
-[Pisanie testów](/docs/visual-testing/writing-tests) nie będzie się niczym różnić w porównaniu do korzystania z [testrunnera](https://webdriver.io/docs/testrunner)
+[Pisanie testów](/docs/visual-testing/writing-tests) nie będzie się niczym różnić w porównaniu z używaniem [testrunnera](https://webdriver.io/docs/testrunner)
 
 ```js
 // wdio.conf.js
@@ -214,12 +236,12 @@ const browser = await remote({
     },
 });
 
-// "Uruchom" serwis, aby dodać niestandardowe komendy do `browser`
+// "Uruchom" usługę, aby dodać niestandardowe komendy do `browser`
 visualService.remoteSetup(browser);
 
 await browser.url("https://webdriver.io/");
 
-// lub użyj tego, aby TYLKO zapisać zrzut ekranu
+// lub użyj tego WYŁĄCZNIE do zapisania zrzutu ekranu
 await browser.saveFullPageScreen("examplePaged", {});
 
 // lub użyj tego do walidacji. Obu metod nie trzeba łączyć, zobacz FAQ
@@ -228,24 +250,24 @@ await browser.checkFullPageScreen("examplePaged", {});
 await browser.deleteSession();
 ```
 
-### Tabbing through a website
+### Nawigacja klawiszem Tab po stronie
 
-Możesz sprawdzić, czy strona internetowa jest dostępna przy użyciu klawisza <kbd>TAB</kbd>. Testowanie tej części dostępności zawsze było czasochłonnym (ręcznym) zadaniem i dość trudnym do zautomatyzowania.
+Możesz sprawdzić, czy strona jest dostępna przy użyciu klawisza <kbd>TAB</kbd>. Testowanie tego aspektu dostępności zawsze było czasochłonnym (ręcznym) zadaniem i dość trudnym do zautomatyzowania.
 Dzięki metodom `saveTabbablePage` i `checkTabbablePage` możesz teraz rysować linie i kropki na swojej stronie, aby zweryfikować kolejność nawigacji klawiszem Tab.
 
-Pamiętaj, że jest to przydatne tylko dla przeglądarek desktopowych i **NIE\*\*** dla urządzeń mobilnych. Wszystkie przeglądarki desktopowe obsługują tę funkcję.
+Pamiętaj, że jest to przydatne tylko dla przeglądarek desktopowych, a **NIE\*\*** dla urządzeń mobilnych. Wszystkie przeglądarki desktopowe obsługują tę funkcję.
 
 :::note
 
-Ta praca jest inspirowana wpisem na blogu [Viv Richards](https://github.com/vivrichards600) zatytułowanym ["AUTOMATING PAGE TABABILITY (IS THAT A WORD?) WITH VISUAL TESTING"](https://vivrichards.co.uk/accessibility/automating-page-tab-flows-using-visual-testing-and-javascript).
+Ta praca została zainspirowana wpisem na blogu [Viva Richardsa](https://github.com/vivrichards600) zatytułowanym ["AUTOMATING PAGE TABABILITY (IS THAT A WORD?) WITH VISUAL TESTING"](https://vivrichards.co.uk/accessibility/automating-page-tab-flows-using-visual-testing-and-javascript).
 
-Sposób wybierania elementów, do których można przejść klawiszem Tab, opiera się na module [tabbable](https://github.com/davidtheclark/tabbable). Jeśli wystąpią jakiekolwiek problemy związane z nawigacją klawiszem Tab, sprawdź [README.md](https://github.com/davidtheclark/tabbable/blob/master/README.md), a zwłaszcza sekcję [More ](https://github.com/davidtheclark/tabbable/blob/master/README.md#more-details)Details.
+Sposób wybierania elementów dostępnych przez Tab opiera się na module [tabbable](https://github.com/davidtheclark/tabbable). Jeśli wystąpią jakiekolwiek problemy z nawigacją klawiszem Tab, zapoznaj się z [README.md](https://github.com/davidtheclark/tabbable/blob/master/README.md), a zwłaszcza z sekcją [More ](https://github.com/davidtheclark/tabbable/blob/master/README.md#more-details)Details.
 
 :::
 
 #### Jak to działa
 
-Obie metody utworzą element `canvas` na Twojej stronie i narysują linie oraz kropki, aby pokazać, dokąd przejdzie fokus po naciśnięciu TAB, gdyby użytkownik końcowy go użył. Następnie wykonają zrzut ekranu całej strony, aby dać Ci dobry przegląd przepływu.
+Obie metody utworzą element `canvas` na Twojej stronie i narysują linie oraz kropki, aby pokazać, dokąd przeniósłby się fokus po naciśnięciu klawisza TAB przez użytkownika końcowego. Następnie zostanie wykonany zrzut ekranu całej strony, aby dać Ci dobry przegląd przepływu.
 
 :::important
 
@@ -253,8 +275,8 @@ Obie metody utworzą element `canvas` na Twojej stronie i narysują linie oraz k
 
 :::
 
-Jeśli chcesz porównać przepływ nawigacji klawiszem Tab z obrazem bazowym, możesz użyć metody `checkTabbablePage`. **NIE** musisz używać obu metod razem. Jeśli obraz bazowy już został utworzony, co może nastąpić automatycznie poprzez podanie `autoSaveBaseline: true` podczas tworzenia instancji serwisu,
-`checkTabbablePage` najpierw utworzy _aktualny_ obraz, a następnie porówna go z obrazem bazowym.
+Jeśli chcesz porównać przepływ nawigacji klawiszem Tab z obrazem bazowym, możesz użyć metody `checkTabbablePage`. **NIE** musisz używać obu metod razem. Jeśli obraz bazowy został już utworzony, co może nastąpić automatycznie po podaniu `autoSaveBaseline: true` podczas tworzenia instancji usługi,
+`checkTabbablePage` najpierw utworzy obraz _rzeczywisty_, a następnie porówna go z obrazem bazowym.
 
 ##### Opcje
 
@@ -262,15 +284,15 @@ Obie metody używają tych samych opcji co `saveFullPageScreen` lub `compareFull
 
 #### Przykład
 
-Oto przykład, jak działa nawigacja klawiszem Tab na naszej [stronie testowej (guinea pig)](https://guinea-pig.webdriver.io/image-compare.html):
+Oto przykład działania nawigacji klawiszem Tab na naszej [stronie testowej (guinea pig)](https://guinea-pig.webdriver.io/image-compare.html):
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### Automatyczna aktualizacja nieudanych zrzutów wizualnych
+### Automatyczna aktualizacja niezaliczonych migawek wizualnych
 
-Zaktualizuj obrazy bazowe z poziomu wiersza poleceń, dodając argument `--update-visual-baseline`. Spowoduje to
+Zaktualizuj obrazy bazowe z poziomu wiersza poleceń, dodając argument `--update-visual-baseline`. Spowoduje to:
 
--   automatyczne skopiowanie aktualnie wykonanego zrzutu ekranu i umieszczenie go w folderze z obrazami bazowymi
+-   automatyczne skopiowanie wykonanego rzeczywistego zrzutu ekranu i umieszczenie go w folderze z obrazami bazowymi
 -   jeśli wystąpią różnice, test zostanie zaliczony, ponieważ obraz bazowy został zaktualizowany
 
 **Użycie:**
@@ -279,7 +301,7 @@ Zaktualizuj obrazy bazowe z poziomu wiersza poleceń, dodając argument `--updat
 npm run test.local.desktop  --update-visual-baseline
 ```
 
-Przy uruchomieniu z logami w trybie info/debug zobaczysz dodane następujące logi
+Przy uruchomieniu z logami w trybie info/debug zobaczysz następujące dodane wpisy
 
 ```logs
 [0-0] ..............
@@ -293,7 +315,7 @@ Przy uruchomieniu z logami w trybie info/debug zobaczysz dodane następujące lo
 
 ## Obsługa TypeScript
 
-Ten moduł zawiera obsługę TypeScript, dzięki czemu możesz korzystać z autouzupełniania, bezpieczeństwa typów i lepszego doświadczenia programistycznego podczas korzystania z serwisu Visual Testing.
+Ten moduł zawiera obsługę TypeScript, dzięki czemu możesz korzystać z autouzupełniania, bezpieczeństwa typów i lepszego doświadczenia programisty podczas używania usługi Visual Testing.
 
 ### Krok 1: Dodaj definicje typów
 Aby TypeScript rozpoznawał typy modułu, dodaj następujący wpis do pola types w pliku tsconfig.json:
@@ -306,8 +328,8 @@ Aby TypeScript rozpoznawał typy modułu, dodaj następujący wpis do pola types
 }
 ```
 
-### Krok 2: Włącz bezpieczeństwo typów dla opcji serwisu
-Aby wymusić sprawdzanie typów opcji serwisu, zaktualizuj konfigurację WebdriverIO:
+### Krok 2: Włącz bezpieczeństwo typów dla opcji usługi
+Aby wymusić sprawdzanie typów dla opcji usługi, zaktualizuj konfigurację WebdriverIO:
 
 ```ts
 // wdio.conf.ts
@@ -318,13 +340,13 @@ import type { VisualServiceOptions } from '@wdio/visual-service';
 export const config = {
     // ...
     // =====
-    // Setup
+    // Konfiguracja
     // =====
     services: [
         [
             "visual",
             {
-                // Opcje serwisu
+                // Opcje usługi
                 baselineFolder: join(process.cwd(), './__snapshots__/'),
                 formatImageName: '{tag}-{logName}-{width}x{height}',
                 screenshotPath: join(process.cwd(), '.tmp/'),
@@ -339,11 +361,13 @@ export const config = {
 
 ### Wersja 10 i nowsze (aktualna)
 
-W wersji 10 i nowszych ten moduł nie ma dodatkowych zależności systemowych poza ogólnymi [wymaganiami projektu](/docs/gettingstarted#system-requirements). Używa [Pixelmatch](https://github.com/mapbox/pixelmatch) do percepcyjnego porównywania obrazów oraz [fast-png](https://github.com/image-js/fast-png) do kodowania/dekodowania obrazów. Obie biblioteki są napisane w czystym JavaScript i nie mają natywnych zależności.
+W wersji 10 i nowszych ten moduł nie ma żadnych dodatkowych zależności systemowych poza ogólnymi [wymaganiami projektu](/docs/gettingstarted#system-requirements). Używa [Pixelmatch](https://github.com/mapbox/pixelmatch) do percepcyjnego porównywania obrazów oraz [fast-png](https://github.com/image-js/fast-png) do kodowania/dekodowania obrazów. Obie biblioteki są napisane w czystym JavaScript i nie mają żadnych natywnych zależności.
+
+Wersja 11 wymaga WebdriverIO v10 oraz Node.js 22.23.4+, 24.22.1+ lub 26.12.1+. Wersja 10 działa z WebdriverIO v9 (9.29.1 lub nowszą) i v10.
 
 ### Wersje od 5 do 9 (starsze)
 
-Wersje od 5 do 9 używały [Jimp](https://github.com/jimp-dev/jimp), biblioteki do przetwarzania obrazów dla Node napisanej w całości w JavaScript, bez natywnych zależności. Nie były wymagane żadne dodatkowe zależności systemowe.
+Wersje od 5 do 9 używały [Jimp](https://github.com/jimp-dev/jimp), biblioteki do przetwarzania obrazów dla Node, napisanej w całości w JavaScript, bez żadnych natywnych zależności. Nie były wymagane żadne dodatkowe zależności systemowe.
 
 ### Wersja 4 i starsze
 
@@ -353,7 +377,7 @@ W wersji 4 i starszych ten moduł opiera się na [Canvas](https://github.com/Aut
 
 Domyślnie pliki binarne dla macOS, Linux i Windows zostaną pobrane podczas wykonywania `npm install` w Twoim projekcie. Jeśli nie masz obsługiwanego systemu operacyjnego lub architektury procesora, moduł zostanie skompilowany w Twoim systemie. Wymaga to kilku zależności, w tym Cairo i Pango.
 
-Szczegółowe informacje dotyczące instalacji znajdziesz na [wiki node-canvas](https://github.com/Automattic/node-canvas/wiki/_pages). Poniżej znajdują się jednowierszowe instrukcje instalacji dla popularnych systemów operacyjnych. Zwróć uwagę, że `libgif/giflib`, `librsvg` i `libjpeg` są opcjonalne i potrzebne tylko odpowiednio do obsługi GIF, SVG i JPEG. Wymagane jest Cairo w wersji v1.10.0 lub nowszej.
+Szczegółowe informacje dotyczące instalacji znajdziesz w [wiki node-canvas](https://github.com/Automattic/node-canvas/wiki/_pages). Poniżej znajdują się jednowierszowe instrukcje instalacji dla popularnych systemów operacyjnych. Pamiętaj, że `libgif/giflib`, `librsvg` i `libjpeg` są opcjonalne i potrzebne tylko odpowiednio do obsługi GIF, SVG i JPEG. Wymagane jest Cairo w wersji 1.10.0 lub nowszej.
 
 <Tabs
 defaultValue="osx"
@@ -369,7 +393,7 @@ values={[
 
 > <TabItem value="osx">
 
-     Używając [Homebrew](https://brew.sh/):
+     Za pomocą [Homebrew](https://brew.sh/):
 
      ```sh
      brew install pkg-config cairo pango libpng jpeg giflib librsvg pixman

@@ -4,7 +4,7 @@ title: Logi przeglądarki
 description: "Przechwytuj logi konsoli przeglądarki podczas testu za pomocą zdarzeń logów WebDriver Bidi i wykonuj asercje na zebranych komunikatach."
 ---
 
-Podczas uruchamiania testów przeglądarka może logować ważne informacje, które Cię interesują lub względem których chcesz wykonać asercje.
+Podczas uruchamiania testów przeglądarka może logować ważne informacje, które Cię interesują lub na których chcesz wykonać asercje.
 
 <Tabs
 defaultValue="bidi"
@@ -16,7 +16,7 @@ values={[
 
 <TabItem value='bidi'>
 
-Korzystając z WebDriver Bidi, który jest domyślnym sposobem, w jaki WebdriverIO automatyzuje przeglądarkę, możesz subskrybować zdarzenia pochodzące z przeglądarki. W przypadku zdarzeń logów należy nasłuchiwać na `log.entryAdded'`, np.:
+Korzystając z WebDriver Bidi, który jest domyślnym sposobem automatyzacji przeglądarki przez WebdriverIO, możesz subskrybować zdarzenia pochodzące z przeglądarki. W przypadku zdarzeń logów należy nasłuchiwać na `log.entryAdded'`, np.:
 
 ```ts
 await browser.sessionSubscribe({ events: ['log.entryAdded'] })
@@ -52,7 +52,7 @@ describe('should log when doing a certain action', () => {
         expect(logs).toContain('Hello Bidi')
     })
 
-    // posprzątaj listener na koniec
+    // usuń listener po zakończeniu
     after(() => {
         browser.off('log.entryAdded', logEvents)
     })
@@ -71,9 +71,9 @@ const logMessage = logs.find((log) => log.message.includes('Hello Bidi'))
 expect(logMessage).toBeTruthy()
 ```
 
-Uwaga: polecenie `getLogs` może pobrać tylko najnowsze logi z przeglądarki. Komunikaty logów mogą zostać z czasem usunięte, jeśli staną się zbyt stare.
+Uwaga: polecenie `getLogs` może pobrać tylko najnowsze logi z przeglądarki. Z czasem komunikaty logów mogą zostać usunięte, jeśli staną się zbyt stare.
 </TabItem>
 
 </Tabs>
 
-Pamiętaj, że możesz użyć tej metody do pobierania komunikatów o błędach i sprawdzania, czy w Twojej aplikacji wystąpiły jakiekolwiek błędy.
+Pamiętaj, że możesz użyć tej metody do pobierania komunikatów o błędach i sprawdzania, czy w Twojej aplikacji wystąpiły jakieś błędy.

@@ -6,22 +6,22 @@ description: "BrowserStack Automate 上で実行される WebdriverIO テスト�
 
 # BrowserStack アクセシビリティテスト
 
-[BrowserStack アクセシビリティテストの自動テスト機能](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)を使用すると、WebdriverIO のテストスイートにアクセシビリティテストを簡単に統合できます。
+[BrowserStack Accessibility Testing の自動テスト機能](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)を使用すると、WebdriverIO のテストスイートにアクセシビリティテストを簡単に統合できます。
 
 ## BrowserStack アクセシビリティテストにおける自動テストの利点
 
-BrowserStack アクセシビリティテストで自動テストを使用するには、テストが BrowserStack Automate 上で実行されている必要があります。
+BrowserStack Accessibility Testing で自動テストを使用するには、テストが BrowserStack Automate 上で実行されている必要があります。
 
-自動テストには以下の利点があります：
+自動テストには次のような利点があります：
 
 * 既存の自動テストスイートにシームレスに統合できます。
 * テストケースのコードを変更する必要はありません。
 * アクセシビリティテストのための追加のメンテナンスは一切不要です。
-* 過去の傾向を把握し、テストケースに関するインサイトを得ることができます。
+* 過去の傾向を把握し、テストケースに関するインサイトを得られます。
 
 ## BrowserStack アクセシビリティテストを始める
 
-以下の手順に従って、WebdriverIO のテストスイートを BrowserStack のアクセシビリティテストと統合します：
+WebdriverIO のテストスイートを BrowserStack の Accessibility Testing と統合するには、次の手順に従ってください：
 
 1. `@wdio/browserstack-service` npm パッケージをインストールします。
 
@@ -61,4 +61,4 @@ exports.config = {
   };
 ```
 
-詳細な手順は[こちら](https://www.browserstack.com/docs/accessibility/automated-tests/get-started/webdriverio?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)をご覧ください。
+詳細な手順は[こちら](https://www.browserstack.com/docs/accessibility/automated-tests/get-started/webdriverio?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)で確認できます。

@@ -8,20 +8,20 @@ import CodeBlock from '@theme/CodeBlock';
 
 En runner i WebdriverIO styr hur och var tester körs när testrunnern används. WebdriverIO stöder för närvarande två olika typer av runners: lokal runner och webbläsarrunner.
 
-## Lokal runner
+## Local Runner
 
-Den [lokala runnern](https://www.npmjs.com/package/@wdio/local-runner) startar ditt ramverk (t.ex. Mocha, Jasmine eller Cucumber) i en arbetsprocess och kör alla dina testfiler i din Node.js-miljö. Varje testfil körs i en separat arbetsprocess per capability, vilket möjliggör maximal samtidighet. Varje arbetsprocess använder en enda webbläsarinstans och kör därför sin egen webbläsarsession, vilket ger maximal isolering.
+[Local Runner](https://www.npmjs.com/package/@wdio/local-runner) startar ditt ramverk (t.ex. Mocha, Jasmine eller Cucumber) i en arbetsprocess och kör alla dina testfiler i din Node.js-miljö. Varje testfil körs i en separat arbetsprocess per capability, vilket möjliggör maximal samtidighet. Varje arbetsprocess använder en enda webbläsarinstans och kör därför sin egen webbläsarsession, vilket ger maximal isolering.
 
-Eftersom varje test körs i sin egen isolerade process är det inte möjligt att dela data mellan testfiler. Det finns två sätt att kringgå detta:
+Eftersom varje test körs i sin egen isolerade process är det inte möjligt att dela data mellan testfiler. Det finns två sätt att komma runt detta:
 
 - använd [`@wdio/shared-store-service`](https://www.npmjs.com/package/@wdio/shared-store-service) för att dela data mellan alla arbetsprocesser
-- gruppera spec-filer (läs mer i [Organisera testsviter](https://webdriver.io/docs/organizingsuites#grouping-test-specs-to-run-sequentially))
+- gruppera spec-filer (läs mer i [Organisera testsviten](https://webdriver.io/docs/organizingsuites#grouping-test-specs-to-run-sequentially))
 
-Om inget annat har definierats i `wdio.conf.js` är den lokala runnern standardrunnern i WebdriverIO.
+Om inget annat är definierat i `wdio.conf.js` är Local Runner standardrunnern i WebdriverIO.
 
 ### Installation
 
-För att använda den lokala runnern kan du installera den via:
+För att använda Local Runner kan du installera den via:
 
 ```sh
 npm install --save-dev @wdio/local-runner
@@ -29,7 +29,7 @@ npm install --save-dev @wdio/local-runner
 
 ### Konfiguration
 
-Den lokala runnern är standardrunnern i WebdriverIO, så det finns inget behov av att definiera den i din `wdio.conf.js`. Om du vill ange den explicit kan du definiera den så här:
+Local Runner är standardrunnern i WebdriverIO, så det finns inget behov av att definiera den i din `wdio.conf.js`. Om du vill ange den explicit kan du definiera den så här:
 
 ```js
 // wdio.conf.js
@@ -40,24 +40,24 @@ export const {
 }
 ```
 
-## Webbläsarrunner
+## Browser Runner
 
-Till skillnad från den [lokala runnern](https://www.npmjs.com/package/@wdio/local-runner) startar och kör [webbläsarrunnern](https://www.npmjs.com/package/@wdio/browser-runner) ramverket i webbläsaren. Detta gör att du kan köra enhetstester eller komponenttester i en riktig webbläsare i stället för i en JSDOM som många andra testramverk gör. Testpaketet körs i Chrome 90, Edge 90, Firefox 90 och Safari 14.1 eller senare. Se [Webbläsarstöd](/docs/component-testing#browser-support).
+Till skillnad från [Local Runner](https://www.npmjs.com/package/@wdio/local-runner) startar och kör [Browser Runner](https://www.npmjs.com/package/@wdio/browser-runner) ramverket i webbläsaren. Detta gör att du kan köra enhetstester eller komponenttester i en riktig webbläsare i stället för i en JSDOM som många andra testramverk gör. Testpaketet körs i Chrome 90, Edge 90, Firefox 90 och Safari 14.1 eller nyare. Se [Webbläsarstöd](/docs/component-testing#browser-support).
 
-Även om [JSDOM](https://www.npmjs.com/package/jsdom) används flitigt i testsyfte är det i slutändan inte en riktig webbläsare, och du kan inte heller emulera mobila miljöer med den. Med denna runner gör WebdriverIO det enkelt för dig att köra dina tester i webbläsaren och använda WebDriver-kommandon för att interagera med element som renderas på sidan.
+Även om [JSDOM](https://www.npmjs.com/package/jsdom) används flitigt i testsyfte är det i slutändan inte en riktig webbläsare, och du kan inte heller emulera mobila miljöer med det. Med denna runner gör WebdriverIO det enkelt för dig att köra dina tester i webbläsaren och använda WebDriver-kommandon för att interagera med element som renderas på sidan.
 
-Här är en översikt över att köra tester i JSDOM jämfört med WebdriverIOs webbläsarrunner
+Här är en översikt över att köra tester i JSDOM jämfört med WebdriverIOs Browser Runner
 
 | | JSDOM | WebdriverIO Browser Runner |
 |-|-------|----------------------------|
-|1.| Kör dina tester i Node.js med en omimplementering av webbstandarder, särskilt WHATWG:s DOM- och HTML-standarder | Kör ditt test i en riktig webbläsare och kör koden i en miljö som dina användare använder |
+|1.| Kör dina tester i Node.js med en omimplementation av webbstandarder, särskilt WHATWG DOM- och HTML-standarderna | Kör ditt test i en riktig webbläsare och kör koden i en miljö som dina användare använder |
 |2.| Interaktioner med komponenter kan endast imiteras via JavaScript | Du kan använda [WebdriverIO API](api) för att interagera med element via WebDriver-protokollet |
 |3.| Canvas-stöd kräver [ytterligare beroenden](https://www.npmjs.com/package/canvas) och [har begränsningar](https://github.com/Automattic/node-canvas/issues) | Du har tillgång till det riktiga [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) |
-|4.| JSDOM har vissa [förbehåll](https://github.com/jsdom/jsdom#caveats) och webb-API:er som inte stöds | Alla webb-API:er stöds eftersom testerna körs i en riktig webbläsare |
+|4.| JSDOM har vissa [förbehåll](https://github.com/jsdom/jsdom#caveats) och Web API:er som inte stöds | Alla Web API:er stöds eftersom testerna körs i en riktig webbläsare |
 |5.| Omöjligt att upptäcka fel mellan olika webbläsare | Stöd för alla webbläsare, inklusive mobila webbläsare |
-|6.| Kan __inte__ testa elementets pseudotillstånd | Stöd för pseudotillstånd såsom `:hover` eller `:active` |
+|6.| Kan __inte__ testa pseudotillstånd för element | Stöd för pseudotillstånd som `:hover` eller `:active` |
 
-Denna runner använder [Vite](https://vitejs.dev/) för att kompilera din testkod och läsa in den i webbläsaren. Den levereras med presets för följande komponentramverk:
+Denna runner använder [Vite](https://vitejs.dev/) för att kompilera din testkod och ladda den i webbläsaren. Den levereras med presets för följande komponentramverk:
 
 - React
 - Preact
@@ -70,7 +70,7 @@ Varje testfil / testfilsgrupp körs på en enda sida, vilket innebär att sidan 
 
 ### Installation
 
-För att använda webbläsarrunnern kan du installera den via:
+För att använda Browser Runner kan du installera den via:
 
 ```sh
 npm install --save-dev @wdio/browser-runner
@@ -78,7 +78,7 @@ npm install --save-dev @wdio/browser-runner
 
 ### Konfiguration
 
-För att använda webbläsarrunnern måste du definiera en `runner`-egenskap i din `wdio.conf.js`-fil, t.ex.:
+För att använda Browser Runner måste du definiera en `runner`-egenskap i din `wdio.conf.js`-fil, t.ex.:
 
 ```js
 // wdio.conf.js
@@ -91,7 +91,7 @@ export const {
 
 ### Runner-alternativ
 
-Webbläsarrunnern tillåter följande konfigurationer:
+Browser Runner tillåter följande konfigurationer:
 
 #### `preset`
 
@@ -112,7 +112,7 @@ export const {
 
 #### `viteConfig`
 
-Definiera din egen [Vite-konfiguration](https://vitejs.dev/config/). Du kan antingen skicka in ett anpassat objekt eller importera en befintlig `vite.conf.ts`-fil om du använder Vite.js för utveckling. Observera att WebdriverIO behåller anpassade Vite-konfigurationer för att sätta upp testmiljön.
+Definiera din egen [Vite-konfiguration](https://vitejs.dev/config/). Du kan antingen skicka in ett eget objekt eller importera en befintlig `vite.conf.ts`-fil om du använder Vite.js för utveckling. Observera att WebdriverIO behåller anpassade Vite-konfigurationer för att sätta upp testmiljön.
 
 __Typ:__ `string` eller [`UserConfig`](https://github.com/vitejs/vite/blob/52e64eb43287d241f3fd547c332e16bd9e301e95/packages/vite/src/node/config.ts#L119-L272) eller `(env: ConfigEnv) => UserConfig | Promise<UserConfig>`<br />
 __Exempel:__
@@ -138,7 +138,7 @@ export const {
 
 #### `headless`
 
-Om satt till `true` uppdaterar runnern capabilities så att testerna körs headless. Som standard är detta aktiverat i CI-miljöer där en `CI`-miljövariabel är satt till `'1'` eller `'true'`.
+Om satt till `true` uppdaterar runnern capabilities för att köra tester headless. Som standard är detta aktiverat i CI-miljöer där en `CI`-miljövariabel är satt till `'1'` eller `'true'`.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`, sätts till `true` om miljövariabeln `CI` är satt
@@ -170,14 +170,14 @@ __Standard:__ `false`
 
 #### `include`
 
-Lista över filer som ingår i täckningen, angivna som glob-mönster.
+Lista över filer som inkluderas i täckningen, som glob-mönster.
 
 __Typ:__ `string[]`<br />
 __Standard:__ `[**]`
 
 #### `exclude`
 
-Lista över filer som undantas från täckningen, angivna som glob-mönster.
+Lista över filer som exkluderas från täckningen, som glob-mönster.
 
 __Typ:__ `string[]`<br />
 __Standard:__
@@ -229,7 +229,7 @@ __Standard:__ `false`
 
 #### `clean`
 
-Rensa täckningsresultat innan testerna körs.
+Rensa täckningsresultat innan tester körs. Rapportkatalogen rensas endast när `enabled` är `true`, så befintligt innehåll i den lämnas orört medan täckning är inaktiverad.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `true`
@@ -264,10 +264,10 @@ __Standard:__ `undefined`
 
 ### Begränsningar
 
-När du använder WebdriverIOs webbläsarrunner är det viktigt att notera att trådblockerande dialogrutor som `alert` eller `confirm` inte kan användas på det inbyggda sättet. Detta beror på att de blockerar webbsidan, vilket innebär att WebdriverIO inte kan fortsätta kommunicera med sidan, vilket gör att körningen hänger sig.
+När du använder WebdriverIOs webbläsarrunner är det viktigt att notera att trådblockerande dialogrutor som `alert` eller `confirm` inte kan användas nativt. Detta beror på att de blockerar webbsidan, vilket innebär att WebdriverIO inte kan fortsätta kommunicera med sidan, vilket får körningen att hänga sig.
 
-I sådana situationer tillhandahåller WebdriverIO standardmockar med förvalda returvärden för dessa API:er. Detta säkerställer att körningen inte hänger sig om användaren av misstag använder synkrona popup-webb-API:er. Det rekommenderas dock fortfarande att användaren mockar dessa webb-API:er för en bättre upplevelse. Läs mer i [Mocking](/docs/component-testing/mocking).
+I sådana situationer tillhandahåller WebdriverIO standardmockar med förinställda returvärden för dessa API:er. Detta säkerställer att körningen inte hänger sig om användaren av misstag använder synkrona popup-webb-API:er. Det rekommenderas dock fortfarande att användaren mockar dessa webb-API:er för en bättre upplevelse. Läs mer i [Mocking](/docs/component-testing/mocking).
 
 ### Exempel
 
-Se till att läsa dokumentationen om [komponenttestning](https://webdriver.io/docs/component-testing) och ta en titt i [exempelrepot](https://github.com/webdriverio/component-testing-examples) för exempel som använder dessa och diverse andra ramverk.
+Se till att läsa dokumentationen om [komponenttestning](https://webdriver.io/docs/component-testing) och ta en titt i [exempelrepositoriet](https://github.com/webdriverio/component-testing-examples) för exempel som använder dessa och diverse andra ramverk.

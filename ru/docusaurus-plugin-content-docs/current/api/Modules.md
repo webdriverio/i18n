@@ -3,7 +3,7 @@ id: modules
 title: Модули
 ---
 
-WebdriverIO публикует различные модули в NPM и других реестрах, которые вы можете использовать для создания собственного фреймворка автоматизации. Подробнее о типах настройки WebdriverIO смотрите [здесь](/docs/setuptypes).
+WebdriverIO публикует различные модули в NPM и других реестрах, которые вы можете использовать для создания собственного фреймворка автоматизации. Подробнее о типах настройки WebdriverIO читайте [здесь](/docs/setuptypes).
 
 ## `webdriver` и `devtools`
 
@@ -11,12 +11,12 @@ WebdriverIO публикует различные модули в NPM и дру�
 
 #### `newSession(options, modifier, userPrototype, customCommandWrapper)`
 
-Запускает новую сессию с определёнными capabilities. В зависимости от ответа сессии будут предоставлены команды из разных протоколов.
+Запускает новую сессию с определёнными возможностями (capabilities). В зависимости от ответа сессии будут предоставлены команды из разных протоколов.
 
 ##### Параметры
 
 - `options`: [Опции WebDriver](/docs/configuration#webdriver-options)
-- `modifier`: функция, позволяющая изменить экземпляр клиента перед его возвратом
+- `modifier`: функция, позволяющая изменить экземпляр клиента до того, как он будет возвращён
 - `userPrototype`: объект свойств, позволяющий расширить прототип экземпляра
 - `customCommandWrapper`: функция, позволяющая обернуть функциональность вокруг вызовов функций
 
@@ -39,7 +39,7 @@ const client = await WebDriver.newSession({
 ##### Параметры
 
 - `attachInstance`: экземпляр, к сессии которого нужно подключиться, или как минимум объект со свойством `sessionId` (например, `{ sessionId: 'xxx' }`)
-- `modifier`: функция, позволяющая изменить экземпляр клиента перед его возвратом
+- `modifier`: функция, позволяющая изменить экземпляр клиента до того, как он будет возвращён
 - `userPrototype`: объект свойств, позволяющий расширить прототип экземпляра
 - `customCommandWrapper`: функция, позволяющая обернуть функциональность вокруг вызовов функций
 
@@ -71,16 +71,16 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-Подобно пакетам протоколов (`webdriver` и `devtools`), вы также можете использовать API пакета WebdriverIO для управления сессиями. API можно импортировать с помощью `import { remote, attach, multiRemote } from 'webdriverio`, и они содержат следующую функциональность:
+Аналогично пакетам протоколов (`webdriver` и `devtools`), вы также можете использовать API пакета WebdriverIO для управления сессиями. API можно импортировать с помощью `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` и они содержат следующую функциональность:
 
 #### `remote(options, modifier)`
 
-Запускает сессию WebdriverIO. Экземпляр содержит все команды пакета протокола, но с дополнительными функциями высшего порядка, см. [документацию API](/docs/api).
+Запускает сессию WebdriverIO. Экземпляр содержит все команды, что и пакет протокола, но с дополнительными функциями высшего порядка, см. [документацию API](/docs/api).
 
 ##### Параметры
 
 - `options`: [Опции WebdriverIO](/docs/configuration#webdriverio)
-- `modifier`: функция, позволяющая изменить экземпляр клиента перед его возвратом
+- `modifier`: функция, позволяющая изменить экземпляр клиента до того, как он будет возвращён
 
 ##### Возвращает
 
@@ -123,7 +123,7 @@ const newBrowser = await attach(browser)
 
 ##### Параметры
 
-- `multiRemoteOptions`: объект с ключами, представляющими имена браузеров, и их [опциями WebdriverIO](/docs/configuration#webdriverio).
+- `multiRemoteOptions`: объект, ключи которого представляют имена браузеров, а значения — их [опции WebdriverIO](/docs/configuration#webdriverio).
 
 ##### Возвращает
 
@@ -149,9 +149,39 @@ console.log(await matrix.getTitle())
 // возвращает ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Подключает экземпляр multi-remote к уже запущенным сессиям, например, чтобы повторно использовать сессии из более раннего вызова `multiRemote`. Если один из экземпляров не удаётся подключить, функция отклоняется с этой ошибкой, а сессии остаются открытыми: они принадлежат вызывающей стороне. Экземпляры, которые успешно подключились, закрывают своё соединение WebDriver Bidi.
+
+##### Параметры
+
+- `attachOptions`: объект, ключи которого представляют имена браузеров, а значения — опции [`attach`](#attachattachoptions) их сессии (как минимум `sessionId`)
+- `automationProtocol` (необязательно): протокол автоматизации экземпляра multi-remote, как и для `multiRemote`
+
+##### Возвращает
+
+- Объект [Browser](/docs/api/browser) с подключёнными экземплярами в порядке, заданном в `attachOptions`
+
+##### Пример
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-Объект, содержащий константы специальных символов для использования с командой [`browser.keys`](/docs/api/browser/keys). Эти константы представляют специальные клавиши, которые можно отправить в браузер, например `Enter`, `Tab`, `Escape`, клавиши со стрелками, функциональные клавиши и другие.
+Объект, содержащий константы специальных символов для использования с командой [`browser.keys`](/docs/api/browser/keys). Эти константы представляют специальные клавиши, которые можно отправить в браузер, такие как `Enter`, `Tab`, `Escape`, клавиши со стрелками, функциональные клавиши и другие.
 
 ##### Пример
 
@@ -161,7 +191,7 @@ import { Key } from 'webdriverio'
 // Нажать клавишу Enter
 await browser.keys(Key.Enter)
 
-// Использовать Ctrl+A для выделения всего (работает на всех платформах)
+// Использовать Ctrl+A для выделения всего (работает кроссплатформенно)
 await browser.keys([Key.Ctrl, 'a'])
 
 // Навигация с помощью клавиш со стрелками
@@ -176,7 +206,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 | Константа | Описание |
 |----------|-------------|
-| `Key.Ctrl` | Кроссплатформенная клавиша управления (Command на Mac, Control на Windows/Linux) |
+| `Key.Ctrl` | Кроссплатформенная клавиша control (Command на Mac, Control на Windows/Linux) |
 | `Key.Control` | Клавиша Control |
 | `Key.Shift` | Клавиша Shift |
 | `Key.Alt` | Клавиша Alt |
@@ -196,15 +226,15 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 | `Key.Enter` | Клавиша Enter |
 | `Key.Pause` | Клавиша Pause |
 | `Key.Escape` | Клавиша Escape |
-| `Key.Space` | Клавиша Space (пробел) |
+| `Key.Space` | Клавиша пробела |
 | `Key.PageUp` | Клавиша Page Up |
 | `Key.PageDown` | Клавиша Page Down |
 | `Key.End` | Клавиша End |
 | `Key.Home` | Клавиша Home |
-| `Key.ArrowLeft` | Клавиша «Стрелка влево» |
-| `Key.ArrowUp` | Клавиша «Стрелка вверх» |
-| `Key.ArrowRight` | Клавиша «Стрелка вправо» |
-| `Key.ArrowDown` | Клавиша «Стрелка вниз» |
+| `Key.ArrowLeft` | Клавиша «стрелка влево» |
+| `Key.ArrowUp` | Клавиша «стрелка вверх» |
+| `Key.ArrowRight` | Клавиша «стрелка вправо» |
+| `Key.ArrowDown` | Клавиша «стрелка вниз» |
 | `Key.Insert` | Клавиша Insert |
 | `Key.Delete` | Клавиша Delete |
 
@@ -231,9 +261,9 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 | Константа | Описание |
 |----------|-------------|
-| `Key.F1` - `Key.F12` | Функциональные клавиши от F1 до F12 |
+| `Key.F1` - `Key.F12` | Функциональные клавиши с F1 по F12 |
 
-**Другие клавиши:**
+**Прочие клавиши:**
 
 | Константа | Описание |
 |----------|-------------|
@@ -241,13 +271,13 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 :::info Кроссплатформенные клавиши-модификаторы
 
-Константа `Key.Ctrl` предоставляет удобный способ использования модификатора «control» в разных операционных системах. На macOS она соответствует клавише `Command`, а на Windows и Linux — клавише `Control`. Это полезно при написании тестов, которые должны работать на нескольких платформах, например, для операций выделения всего (`Ctrl+A`), копирования (`Ctrl+C`) или вставки (`Ctrl+V`).
+Константа `Key.Ctrl` предоставляет удобный способ использовать модификатор «control» в разных операционных системах. В macOS она соответствует клавише `Command`, а в Windows и Linux — клавише `Control`. Это полезно при написании тестов, которые должны работать на нескольких платформах, например, для операций выделения всего (`Ctrl+A`), копирования (`Ctrl+C`) или вставки (`Ctrl+V`).
 
 :::
 
 ## `@wdio/cli`
 
-Вместо вызова команды `wdio` вы также можете подключить тестовый раннер как модуль и запустить его в произвольной среде. Для этого вам нужно подключить пакет `@wdio/cli` как модуль, например так:
+Вместо вызова команды `wdio` вы также можете подключить тестраннер как модуль и запустить его в произвольном окружении. Для этого нужно подключить пакет `@wdio/cli` как модуль, вот так:
 
 <Tabs
   defaultValue="esm"
@@ -280,7 +310,7 @@ const Launcher = require('@wdio/cli').default
 
 ##### Параметры
 
-- `configPath`: путь к `wdio.conf.js` для запуска
+- `configPath`: путь к запускаемому `wdio.conf.js`
 - `opts`: аргументы ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) для перезаписи значений из файла конфигурации
 
 ##### Пример
@@ -303,7 +333,7 @@ wdio.run().then((exitCode) => {
 
 ## `@wdio/browser-runner`
 
-При запуске модульных или компонентных тестов с помощью [браузерного раннера](/docs/runner#browser-runner) WebdriverIO вы можете импортировать утилиты для мокирования в свои тесты, например:
+При запуске модульных или компонентных тестов с использованием [браузерного раннера](/docs/runner#browser-runner) WebdriverIO вы можете импортировать утилиты для мокирования в свои тесты, например:
 
 ```ts
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
@@ -313,11 +343,11 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 #### `fn`
 
-Мок-функция, подробнее смотрите в официальной [документации Vitest](https://vitest.dev/api/mock.html#mock-functions).
+Мок-функция, подробнее см. в официальной [документации Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
 #### `spyOn`
 
-Функция-шпион, подробнее смотрите в официальной [документации Vitest](https://vitest.dev/api/mock.html#mock-functions).
+Функция-шпион, подробнее см. в официальной [документации Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
 #### `mock`
 
@@ -325,8 +355,8 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 ##### Параметры
 
-- `moduleName`: относительный путь к файлу, который нужно замокировать, или имя модуля.
-- `factory`: функция, возвращающая замокированное значение (необязательно)
+- `moduleName`: относительный путь к мокируемому файлу или имя модуля.
+- `factory`: функция, возвращающая мокированное значение (необязательно)
 
 ##### Пример
 
@@ -346,7 +376,7 @@ mock('lodash', (origModuleFactory) => {
 
 #### `unmock`
 
-Отменяет мокирование зависимости, которая определена в директории ручных моков (`__mocks__`).
+Отменяет мокирование зависимости, определённой в директории ручных моков (`__mocks__`).
 
 ##### Параметры
 

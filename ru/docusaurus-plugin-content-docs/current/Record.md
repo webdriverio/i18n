@@ -14,7 +14,7 @@ description: "Записывайте пользовательские сцена
 
 ## Как записать тест с помощью Chrome DevTools Recorder
 
-Если у вас установлена последняя версия Chrome, Recorder уже установлен и доступен для использования. Просто откройте любой веб-сайт, щёлкните правой кнопкой мыши и выберите _"Inspect"_. В DevTools вы можете открыть Recorder, нажав `CMD/Control` + `Shift` + `p` и введя _"Show Recorder"_.
+Если у вас установлена последняя версия Chrome, Recorder уже установлен и доступен. Просто откройте любой веб-сайт, щёлкните правой кнопкой мыши и выберите _"Inspect"_. В DevTools вы можете открыть Recorder, нажав `CMD/Control` + `Shift` + `p` и введя _"Show Recorder"_.
 
 ![Chrome DevTools Recorder](/img/recorder/recorder.png)
 
@@ -22,7 +22,7 @@ description: "Записывайте пользовательские сцена
 
 ![Chrome DevTools Recorder](/img/recorder/demo.gif)
 
-Далее нажмите _"Replay"_, чтобы проверить, успешно ли прошла запись и делает ли она то, что вы хотели. Если всё в порядке, нажмите на значок [экспорта](https://developer.chrome.com/docs/devtools/recorder/reference/#recorder-extension) и выберите _"Export as a WebdriverIO Test Script"_:
+Далее нажмите _"Replay"_, чтобы проверить, прошла ли запись успешно и делает ли она то, что вы хотели. Если всё в порядке, нажмите на значок [экспорта](https://developer.chrome.com/docs/devtools/recorder/reference/#recorder-extension) и выберите _"Export as a WebdriverIO Test Script"_:
 
 Опция _"Export as a WebdriverIO Test Script"_ доступна только в том случае, если вы установили расширение [WebdriverIO Chrome Recorder](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn).
 
@@ -55,7 +55,7 @@ describe("My WebdriverIO Test", function () {
 
 ## Следующие шаги
 
-Вы можете использовать этот подход, чтобы легко создавать тесты для своих приложений. Chrome DevTools Recorder обладает различными дополнительными возможностями, например:
+Вы можете использовать этот подход, чтобы легко создавать тесты для своих приложений. Chrome DevTools Recorder имеет различные дополнительные возможности, например:
 
 - [Симуляция медленной сети](https://developer.chrome.com/docs/devtools/recorder/#simulate-slow-network) или
 - [Измерение производительности ваших тестов](https://developer.chrome.com/docs/devtools/recorder/#measure)

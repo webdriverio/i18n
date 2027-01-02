@@ -1,32 +1,32 @@
 ---
 id: security
 title: Bezpieczeństwo
-description: "Chroń wrażliwe dane testowe, stosując najlepsze praktyki bezpieczeństwa i maskując hasła oraz klucze w logach i raportach."
+description: "Chroń wrażliwe dane testowe, stosując najlepsze praktyki bezpieczeństwa oraz maskując hasła i klucze w logach i raportach."
 ---
 
-WebdriverIO uwzględnia aspekt bezpieczeństwa podczas dostarczania rozwiązań. Poniżej przedstawiono kilka sposobów na lepsze zabezpieczenie testów.
+WebdriverIO uwzględnia aspekt bezpieczeństwa przy dostarczaniu rozwiązań. Poniżej przedstawiono kilka sposobów na lepsze zabezpieczenie testów.
 
 ## Najlepsze praktyki
 
 - Nigdy nie umieszczaj na stałe w kodzie wrażliwych danych, które mogłyby zaszkodzić Twojej organizacji, gdyby zostały ujawnione w postaci jawnego tekstu.
-- Używaj mechanizmu (takiego jak sejf, ang. vault) do bezpiecznego przechowywania kluczy i haseł oraz pobierania ich podczas uruchamiania testów end-to-end.
-- Upewnij się, że żadne wrażliwe dane nie są ujawniane w logach ani przez dostawcę chmury, np. tokeny uwierzytelniające w logach sieciowych (Network Logs).
+- Używaj mechanizmu (takiego jak sejf, ang. vault) do bezpiecznego przechowywania kluczy i haseł oraz pobieraj je przy uruchamianiu testów end-to-end.
+- Sprawdzaj, czy żadne wrażliwe dane nie są ujawniane w logach ani przez dostawcę chmury, np. tokeny uwierzytelniające w logach sieciowych.
 
 :::info
 
-Nawet w przypadku danych testowych istotne jest zadanie sobie pytania, czy osoba o złych zamiarach mogłaby, gdyby dane trafiły w niepowołane ręce, uzyskać informacje lub wykorzystać te zasoby w złym celu.
+Nawet w przypadku danych testowych należy zadać sobie pytanie, czy osoba o złych zamiarach, która weszłaby w ich posiadanie, mogłaby pozyskać informacje lub wykorzystać te zasoby w szkodliwym celu.
 
 :::
 
 ## Maskowanie wrażliwych danych
 
-Jeśli podczas testu używasz wrażliwych danych, kluczowe jest zapewnienie, że nie są one widoczne dla wszystkich, np. w logach. Ponadto podczas korzystania z dostawcy chmury często wykorzystywane są klucze prywatne. Informacje te muszą być maskowane w logach, reporterach i innych punktach styku. Poniżej przedstawiono kilka rozwiązań maskujących, które pozwalają uruchamiać testy bez ujawniania tych wartości.
+Jeśli podczas testów używasz wrażliwych danych, należy upewnić się, że nie są one widoczne dla wszystkich, np. w logach. Ponadto przy korzystaniu z dostawcy chmury często w grę wchodzą klucze prywatne. Te informacje muszą być maskowane w logach, reporterach i innych punktach styku. Poniżej przedstawiono kilka rozwiązań maskujących, które pozwalają uruchamiać testy bez ujawniania tych wartości.
 
 ### WebDriverIO
 
-#### Maskowanie wartości tekstowej poleceń
+#### Maskowanie wartości tekstowej komend
 
-Polecenia `addValue` i `setValue` obsługują logiczną wartość `mask`, która pozwala maskować dane w logach, a także w reporterach. Co więcej, inne narzędzia, takie jak narzędzia do pomiaru wydajności i narzędzia firm trzecich, również otrzymają zamaskowaną wersję, co zwiększa bezpieczeństwo.
+Komendy `addValue` i `setValue` obsługują logiczną wartość mask, która pozwala maskować dane w logach oraz reporterach. Co więcej, inne narzędzia, takie jak narzędzia do pomiaru wydajności i narzędzia firm trzecich, również otrzymają zamaskowaną wersję, co zwiększa bezpieczeństwo.
 
 Na przykład, jeśli używasz prawdziwego użytkownika produkcyjnego i musisz wprowadzić hasło, które chcesz zamaskować, jest to teraz możliwe w następujący sposób:
 
@@ -49,14 +49,14 @@ INFO webdriver: DATA { text: "**MASKED**" }
 ```
 
 Reportery, takie jak reportery Allure, oraz narzędzia firm trzecich, takie jak Percy od BrowserStack, również będą obsługiwać zamaskowaną wersję.
-W połączeniu z odpowiednią wersją Appium również logi Appium nie będą zawierać Twoich wrażliwych danych.
+W połączeniu z odpowiednią wersją Appium, logi Appium również nie będą zawierać Twoich wrażliwych danych.
 
 :::info
 
 Ograniczenia:
-  - W Appium dodatkowe wtyczki mogą powodować wyciek danych, mimo że żądamy zamaskowania informacji.
-  - Dostawcy chmury mogą używać proxy do logowania HTTP, co omija wdrożony mechanizm maskowania.
-  - Polecenie `getValue` nie jest obsługiwane. Co więcej, jeśli zostanie użyte na tym samym elemencie, może ujawnić wartość, która miała zostać zamaskowana przy użyciu `addValue` lub `setValue`.
+  - W Appium dodatkowe wtyczki mogą ujawniać informacje, mimo że prosimy o ich maskowanie.
+  - Dostawcy chmury mogą używać proxy do logowania HTTP, co omija zastosowany mechanizm maskowania.
+  - Komenda `getValue` nie jest obsługiwana. Co więcej, jeśli zostanie użyta na tym samym elemencie, może ujawnić wartość, która miała być zamaskowana przy użyciu `addValue` lub `setValue`.
 
 Minimalna wymagana wersja:
  - WDIO v9.15.0
@@ -66,22 +66,22 @@ Minimalna wymagana wersja:
 
 #### Maskowanie w logach WDIO
 
-Za pomocą konfiguracji `maskingPatterns` możemy maskować wrażliwe informacje w logach WDIO. Nie obejmuje to jednak logów Appium.
+Korzystając z konfiguracji `maskingPatterns`, możemy maskować wrażliwe informacje w logach WDIO. Nie obejmuje to jednak logów Appium.
 
-Na przykład, jeśli korzystasz z dostawcy chmury i używasz poziomu info, to niemal na pewno dojdzie do „wycieku” klucza użytkownika, jak pokazano poniżej:
+Na przykład, jeśli korzystasz z dostawcy chmury i używasz poziomu info, to niemal na pewno „ujawnisz” klucz użytkownika, jak pokazano poniżej:
 
 ```text
 INFO @wdio/local-runner: Start worker 0-0 with arg: ./wdio.conf.ts --user=cloud_user --key=myCloudSecretExposedKey --spec myTest.test.ts
 ```
 
-Aby temu przeciwdziałać, możemy przekazać wyrażenie regularne `'--key=([^ ]*)'`, a wtedy w logach zobaczysz
+Aby temu zapobiec, możemy przekazać wyrażenie regularne `'--key=([^ ]*)'`, a wtedy w logach zobaczysz
 
 ```text
 INFO @wdio/local-runner: Start worker 0-0 with arg: ./wdio.conf.ts --user=cloud_user --key=**MASKED** --spec myTest.test.ts
 ```
 
-Możesz osiągnąć powyższy efekt, podając wyrażenie regularne w polu `maskingPatterns` konfiguracji.
-  - W przypadku wielu wyrażeń regularnych użyj pojedynczego ciągu znaków z wartościami oddzielonymi przecinkami.
+Możesz to osiągnąć, podając wyrażenie regularne w polu `maskingPatterns` konfiguracji.
+  - W przypadku wielu wyrażeń regularnych użyj jednego ciągu znaków, ale z wartościami oddzielonymi przecinkami.
   - Więcej szczegółów na temat wzorców maskowania znajdziesz w [sekcji Masking Patterns w README WDIO Logger](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-logger/README.md#masking-patterns).
 
 ```ts
@@ -91,7 +91,7 @@ export const config: WebdriverIO.Config = {
     services: ['lighthouse'],
 
     /**
-     * test configurations
+     * konfiguracje testów
      */
     logLevel: 'info',
     maskingPatterns: '/--key=([^ ]*)/',
@@ -113,12 +113,12 @@ Minimalna wymagana wersja:
 :::
 
 :::warning
-W przypadku sekretów przekazywanych przez wiersz poleceń maskowanie może się nie powieść, ponieważ plik wdio.conf.ts jest parsowany później w cyklu wykonania. W takich przypadkach zdecydowanie zaleca się używanie zmiennych środowiskowych, co jest znacznie bezpieczniejsze.
+W przypadku sekretów przekazywanych przez wiersz poleceń maskowanie może nie zadziałać, ponieważ plik wdio.conf.ts jest parsowany później w cyklu wykonania. W takich przypadkach zdecydowanie zaleca się używanie zmiennych środowiskowych, co jest znacznie bezpieczniejsze.
 :::
 
 #### Wyłączanie loggerów WDIO
 
-Innym sposobem na zablokowanie logowania wrażliwych danych jest obniżenie lub wyciszenie poziomu logowania albo wyłączenie loggera.
+Innym sposobem zablokowania logowania wrażliwych danych jest obniżenie lub wyciszenie poziomu logowania albo wyłączenie loggera.
 Można to osiągnąć w następujący sposób:
 
 ```ts
@@ -143,7 +143,7 @@ export const withSilentLogger = async <T>(promise: () => Promise<T>): Promise<T>
 
 #### Appium
 Appium oferuje własne rozwiązanie do maskowania; zobacz [Log filter](https://appium.io/docs/en/latest/guides/log-filters/)
- - Korzystanie z ich rozwiązania może być kłopotliwe. Jednym ze sposobów, jeśli to możliwe, jest przekazanie w ciągu znaków tokenu, np. `@mask@`, i użycie go jako wyrażenia regularnego
+ - Korzystanie z ich rozwiązania może być kłopotliwe. Jednym ze sposobów, jeśli to możliwe, jest przekazanie w ciągu znaków tokena, np. `@mask@`, i użycie go jako wyrażenia regularnego
  - W niektórych wersjach Appium wartości są również logowane z każdym znakiem oddzielonym przecinkiem, więc trzeba zachować ostrożność.
  - Niestety BrowserStack nie obsługuje tego rozwiązania, ale nadal jest ono przydatne lokalnie
 
@@ -163,7 +163,7 @@ Korzystając z wcześniej wspomnianego przykładu `@mask@`, możemy użyć nast�
 ]
 ```
 
-Następnie przekaż nazwę pliku JSON w polu `logFilters` w konfiguracji usługi appium:
+Następnie przekaż nazwę pliku JSON do pola `logFilters` w konfiguracji usługi appium:
 ```ts
 import { AppiumServerArguments, AppiumServiceConfig } from '@wdio/appium-service';
 import { ServiceEntry } from '@wdio/types/build/Services';
@@ -182,4 +182,4 @@ const appium = [
 #### BrowserStack
 
 BrowserStack również oferuje pewien poziom maskowania pozwalający ukryć niektóre dane; zobacz [hide sensitive data](https://www.browserstack.com/docs/automate/selenium/hide-sensitive-data)
- - Niestety jest to rozwiązanie typu „wszystko albo nic”, więc wszystkie wartości tekstowe wskazanych poleceń zostaną zamaskowane.
+ - Niestety jest to rozwiązanie typu „wszystko albo nic”, więc wszystkie wartości tekstowe podanych komend zostaną zamaskowane.

@@ -1,43 +1,43 @@
 ---
 id: sponsor
 title: Torne-se um Patrocinador do WebdriverIO
-description: "Apoie o WebdriverIO financeiramente como empresa ou indivíduo por meio do GitHub Sponsors, Tidelift ou OpenCollective, e conheça os benefícios de cada nível."
+description: "Apoie o WebdriverIO financeiramente como empresa ou pessoa física por meio do GitHub Sponsors, Tidelift ou OpenCollective, e conheça os benefícios de cada nível."
 ---
 
 O WebdriverIO, um projeto de código aberto sob a licença MIT, está disponível gratuitamente para uso. A sustentabilidade deste amplo ecossistema, juntamente com o desenvolvimento de recursos inovadores, é possível graças ao generoso apoio financeiro de nossos patrocinadores, que contribuem significativamente para a manutenção e o crescimento contínuo do projeto.
 
 ## Como Patrocinar​
-Os patrocínios podem ser feitos via [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) ou [OpenCollective](https://opencollective.com/webdriverio). As faturas podem ser obtidas pelo sistema de pagamento do GitHub. São aceitos tanto patrocínios mensais recorrentes quanto doações únicas. Patrocínios recorrentes têm direito à exibição de logotipo conforme especificado nos Níveis de Patrocínio.
+Os patrocínios podem ser feitos via [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) ou [OpenCollective](https://opencollective.com/webdriverio). As faturas podem ser obtidas através do sistema de pagamento do GitHub. São aceitos tanto patrocínios mensais recorrentes quanto doações únicas. Patrocínios recorrentes têm direito à exibição de logotipo conforme especificado nos Níveis de Patrocínio.
 
-Se você tiver dúvidas sobre os níveis, a logística de pagamento ou os dados de exposição dos patrocinadores, entre em contato pelo [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
+Se você tiver dúvidas sobre os níveis, a logística de pagamento ou dados de exposição dos patrocinadores, entre em contato pelo [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
 Você também pode visitar a [Swag Store](https://shop.webdriver.io/) do WebdriverIO, onde todos os lucros das compras serão revertidos para o desenvolvimento do projeto.
 
 ## Patrocinando o WebdriverIO como Empresa​
-Patrocinar o WebdriverIO proporciona uma ótima exposição por meio do nosso site (mais de 60 mil visualizações de página por mês) e dos READMEs dos projetos no GitHub. Além disso, apoiar OSS melhora a reputação da sua marca, que é um ativo importante para qualquer empresa que interage com desenvolvedores.
+Patrocinar o WebdriverIO oferece grande exposição através do nosso site (mais de 60 mil visualizações de página por mês) e dos READMEs dos projetos no GitHub. Além disso, apoiar o OSS melhora a reputação da sua marca, o que é um ativo importante para qualquer empresa que interage com desenvolvedores.
 
-Se você está usando o WebdriverIO para testar um produto que gera receita, faz sentido do ponto de vista comercial patrocinar o desenvolvimento do WebdriverIO: isso garante que o projeto do qual seu produto depende permaneça saudável e ativamente mantido. A exposição e a imagem positiva da marca na comunidade WebdriverIO também facilitam atrair e recrutar desenvolvedores e engenheiros de QA com experiência em WebdriverIO.
+Se você usa o WebdriverIO para testar um produto que gera receita, faz sentido comercial patrocinar o desenvolvimento do WebdriverIO: isso garante que o projeto do qual seu produto depende permaneça saudável e ativamente mantido. A exposição e a imagem positiva da marca na comunidade WebdriverIO também facilitam atrair e recrutar desenvolvedores e engenheiros de QA com experiência em WebdriverIO.
 
-__Nota:__ Não aceitamos doações de sites de apostas, serviços de redação de trabalhos acadêmicos, grupos políticos, grupos de ódio, sites de entretenimento adulto ou qualquer outra organização que não acreditemos estar contribuindo para o bem do projeto. Não oferecemos publicidade; somos um projeto de código aberto em busca de apoio financeiro de nossos usuários.
+__Observação:__ Não aceitamos doações de sites de apostas, serviços de redação de trabalhos acadêmicos, grupos políticos, grupos de ódio, sites de entretenimento adulto ou qualquer outra organização que não acreditamos estar contribuindo para o bem do projeto. Não oferecemos publicidade; somos um projeto de código aberto em busca de apoio financeiro de nossos usuários.
 
-## Patrocinando o WebdriverIO como Indivíduo​
-Se você é um usuário individual e tem aproveitado a produtividade de usar o WebdriverIO, considere fazer uma doação como sinal de reconhecimento - como nos pagar um café de vez em quando. Muitos membros da nossa equipe aceitam patrocínios e doações via GitHub Sponsors.
+## Patrocinando o WebdriverIO como Pessoa Física​
+Se você é um usuário individual e tem aproveitado a produtividade de usar o WebdriverIO, considere fazer uma doação como sinal de apreço - como nos pagar um café de vez em quando. Muitos dos membros da nossa equipe aceitam patrocínios e doações via GitHub Sponsors.
 
 Você também pode tentar convencer seu empregador a patrocinar o WebdriverIO como empresa. Isso pode não ser fácil, mas patrocínios empresariais normalmente têm um impacto muito maior na sustentabilidade de projetos OSS do que doações individuais, então você nos ajudará muito mais se conseguir.
 
-## Benefícios dos Níveis​
+## Benefícios por Nível​
 
 - __<TierIcon tier="premium" /> Premium (USD $1000/mês ou mais):__
   - Limitado a dois patrocinadores globalmente
   - Exibição exclusiva do logotipo no topo da página inicial do webdriver.io (~2,8 mil visitantes únicos diários).
-  - Exibição de logotipo mais destacada em todos os locais dos níveis abaixo.
-  - Exclusividade garantida por no mínimo um ano, durante o qual nenhuma outra entidade pode "superar a oferta" ou substituí-los, assegurando um período fixo de parceria e visibilidade.
+  - Exibição de logotipo com maior destaque em todos os locais dos níveis abaixo.
+  - Exclusividade garantida por no mínimo um ano, durante o qual nenhuma outra entidade pode "superar a oferta" ou substituí-lo, garantindo um período fixo de parceria e visibilidade.
 - __<TierIcon tier="gold" /> Ouro (USD $500 / mês):__
-  - Exibição de logotipo grande na página inicial do [webdriver.io](https://webdriver.io/)
-  - Exibição de logotipo grande no [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) e no [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) do repositório [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
+  - Logotipo grande na página inicial do [webdriver.io](https://webdriver.io/)
+  - Logotipo grande no [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) e no [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) do repositório [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 - __<TierIcon tier="silver" /> Prata (USD $250 / mês):__
-  - Exibição de logotipo médio nesta página de patrocinadores
-  - Exibição de logotipo médio no [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) e no [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) do repositório [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
+  - Logotipo médio nesta página de patrocinadores
+  - Logotipo médio no [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) e no [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) do repositório [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 - __<TierIcon tier="bronze" /> Bronze (USD $100 / mês):__
   - Seu nome ou logotipo da empresa (pequeno) será colocado nos arquivos [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio), [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) e [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
 - __<TierIcon tier="backer" /> Apoiador Generoso (USD $50 / mês):__
@@ -135,6 +135,15 @@ Torne-se um [Patrocinador Prata](https://opencollective.com/webdriverio/contribu
     alt="Rapidproxy"
     target="_blank"
     link="https://www.rapidproxy.io/?ref=webdriverio"
+    width="200"
+/>
+
+<ImageSwitcher
+    lightImageSrc="/img/sponsors/testrelic_black.svg"
+    darkImageSrc="/img/sponsors/testrelic_white.svg"
+    alt="Testrelic AI"
+    target="_blank"
+    link="https://testrelic.ai/"
     width="200"
 />
 

@@ -1,44 +1,44 @@
 ---
 id: customcommands
-title: Własne komendy
-description: "Dodawaj własne komendy przeglądarki i elementów za pomocą addCommand, nadpisuj istniejące komendy i rozszerzaj definicje typów TypeScript."
+title: Niestandardowe polecenia
+description: "Dodawaj własne polecenia przeglądarki i elementów za pomocą addCommand, nadpisuj istniejące polecenia i rozszerzaj definicje typów TypeScript."
 ---
 
-Jeśli chcesz rozszerzyć instancję `browser` o własny zestaw komend, możesz użyć metody przeglądarki `addCommand`. Komendę możesz napisać w sposób asynchroniczny, tak samo jak w swoich specyfikacjach.
+Jeśli chcesz rozszerzyć instancję `browser` o własny zestaw poleceń, do Twojej dyspozycji jest metoda przeglądarki `addCommand`. Możesz pisać swoje polecenie w sposób asynchroniczny, tak samo jak w swoich specyfikacjach.
 
 ## Parametry
 
-### Nazwa komendy
+### Nazwa polecenia
 
 <Option type="String">
 
-Nazwa, która definiuje komendę i zostanie dołączona do zakresu przeglądarki lub elementu.
+Nazwa, która definiuje polecenie i zostanie dołączona do zakresu przeglądarki lub elementu.
 
 </Option>
 
-### Własna funkcja
+### Funkcja niestandardowa
 
 <Option type="Function">
 
-Funkcja wykonywana po wywołaniu komendy. Zakres `this` to [`WebdriverIO.Browser`](/docs/api/browser), [`WebdriverIO.Element`](/docs/api/element) lub `WebdriverIO.BrowsingContext`, w zależności od tego, czy komenda jest dołączana do przeglądarki, do elementów czy do kontekstów przeglądania.
+Funkcja, która jest wykonywana po wywołaniu polecenia. Zakres `this` to [`WebdriverIO.Browser`](/docs/api/browser), [`WebdriverIO.Element`](/docs/api/element) lub `WebdriverIO.BrowsingContext`, w zależności od tego, czy polecenie jest dołączane do przeglądarki, do elementów czy do kontekstów przeglądania.
 
 </Option>
 
 ### Opcje
 
-Obiekt z opcjami konfiguracyjnymi modyfikującymi zachowanie własnej komendy
+Obiekt z opcjami konfiguracyjnymi modyfikującymi zachowanie niestandardowego polecenia
 
 #### Zakres docelowy
 
 <Option type="Boolean" default="false" name="attachToElement">
 
-Flaga określająca, czy komenda ma zostać dołączona do zakresu przeglądarki, czy elementu. Jeśli ustawiona na `true`, komenda będzie komendą elementu.
+Flaga decydująca, czy dołączyć polecenie do zakresu przeglądarki, czy elementu. Jeśli ustawiona na `true`, polecenie będzie poleceniem elementu.
 
 </Option>
 
 <Option type="Boolean" default="false" name="attachToBrowsingContext">
 
-Flaga dołączająca komendę do każdego kontekstu przeglądania: kart, okien i ramek, które zwracają `browser.url()`, `browser.newWindow()`, `browser.browsingContexts()` oraz `context.frame()` w sesji WebDriver BiDi. Nie można jej łączyć z `attachToElement`. Zobacz [Konteksty przeglądania](#browsing-contexts).
+Flaga dołączająca polecenie do każdego kontekstu przeglądania: kart, okien i ramek zwracanych przez `browser.url()`, `browser.newWindow()`, `browser.browsingContexts()` i `context.frame()` w sesji WebDriver BiDi. Nie można jej łączyć z `attachToElement`. Zobacz [Konteksty przeglądania](#browsing-contexts).
 
 </Option>
 
@@ -46,13 +46,13 @@ Flaga dołączająca komendę do każdego kontekstu przeglądania: kart, okien i
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
-Flaga określająca, czy przed wywołaniem własnej komendy należy niejawnie czekać, aż element zacznie istnieć.
+Flaga decydująca, czy niejawnie czekać na istnienie elementu przed wywołaniem niestandardowego polecenia.
 
 </Option>
 
 ## Przykłady
 
-Ten przykład pokazuje, jak dodać nową komendę, która zwraca bieżący URL i tytuł jako jeden wynik. Zakres (`this`) to obiekt [`WebdriverIO.Browser`](/docs/api/browser).
+Ten przykład pokazuje, jak dodać nowe polecenie, które zwraca bieżący URL i tytuł jako jeden wynik. Zakresem (`this`) jest obiekt [`WebdriverIO.Browser`](/docs/api/browser).
 
 ```js
 browser.addCommand('getUrlAndTitle', async function (customVar) {
@@ -65,27 +65,27 @@ browser.addCommand('getUrlAndTitle', async function (customVar) {
 })
 ```
 
-Dodatkowo możesz rozszerzyć instancję elementu o własny zestaw komend, ustawiając `attachToElement` na `true`. Zakres (`this`) w tym przypadku to obiekt [`WebdriverIO.Element`](/docs/api/element).
+Dodatkowo możesz rozszerzyć instancję elementu o własny zestaw poleceń, ustawiając `attachToElement` na `true`. Zakresem (`this`) jest w tym przypadku obiekt [`WebdriverIO.Element`](/docs/api/element).
 
 ```js
 browser.addCommand("waitAndClick", async function () {
-    // `this` to wartość zwrócona przez $(selector)
+    // `this` to wartość zwracana przez $(selector)
     await this.waitForDisplayed()
     await this.click()
 }, { attachToElement: true })
 ```
 
-Domyślnie własne komendy elementów czekają, aż element zacznie istnieć, zanim zostaną wywołane. Choć zazwyczaj jest to pożądane, w razie potrzeby można to wyłączyć za pomocą `disableImplicitWait`:
+Domyślnie niestandardowe polecenia elementów czekają na istnienie elementu przed wywołaniem niestandardowego polecenia. Chociaż w większości przypadków jest to pożądane, w razie potrzeby można to wyłączyć za pomocą `disableImplicitWait`:
 
 ```js
 browser.addCommand("waitAndClick", async function () {
-    // `this` to wartość zwrócona przez $(selector)
+    // `this` to wartość zwracana przez $(selector)
     await this.waitForExists()
     await this.click()
 }, { attachToElement: true, disableElementImplicitWait: true })
 ```
 
-Własne komendy pozwalają połączyć często używaną sekwencję komend w jedno wywołanie. Możesz definiować własne komendy w dowolnym miejscu zestawu testów; upewnij się tylko, że komenda zostanie zdefiniowana *przed* jej pierwszym użyciem. (Hook `before` w pliku `wdio.conf.js` to dobre miejsce do ich tworzenia.)
+Niestandardowe polecenia dają możliwość połączenia określonej, często używanej sekwencji poleceń w jedno wywołanie. Możesz definiować niestandardowe polecenia w dowolnym miejscu swojego zestawu testów; upewnij się tylko, że polecenie zostało zdefiniowane *przed* jego pierwszym użyciem. (Hook `before` w pliku `wdio.conf.js` jest dobrym miejscem do ich tworzenia).
 
 Po zdefiniowaniu możesz ich używać w następujący sposób:
 
@@ -100,7 +100,7 @@ it('should use my custom command', async () => {
 })
 ```
 
-__Uwaga:__ Jeśli zarejestrujesz własną komendę w zakresie `browser`, nie będzie ona dostępna dla elementów. Podobnie, jeśli zarejestrujesz komendę w zakresie elementu, nie będzie ona dostępna w zakresie `browser`:
+__Uwaga:__ Jeśli zarejestrujesz niestandardowe polecenie w zakresie `browser`, polecenie nie będzie dostępne dla elementów. Podobnie, jeśli zarejestrujesz polecenie w zakresie elementu, nie będzie ono dostępne w zakresie `browser`:
 
 ```js
 browser.addCommand("myCustomBrowserCommand", () => { return 1 })
@@ -119,7 +119,7 @@ console.log(typeof browser.myCustomElementCommand2) // wypisuje "undefined"
 console.log(await elem3.myCustomElementCommand2('foobar')) // wypisuje "2"
 ```
 
-__Uwaga:__ Jeśli potrzebujesz łączyć własną komendę w łańcuch, jej nazwa powinna kończyć się znakiem `$`,
+__Uwaga:__ Jeśli chcesz łączyć niestandardowe polecenie w łańcuch, nazwa polecenia powinna kończyć się znakiem `$`,
 
 ```js
 browser.addCommand("user$", (locator) => { return ele })
@@ -127,13 +127,13 @@ browser.addCommand("user$", (locator) => { return ele }, { attachToElement: true
 await browser.user$('foo').user$('bar').click()
 ```
 
-Uważaj, aby nie przeciążyć zakresu `browser` zbyt wieloma własnymi komendami.
+Uważaj, aby nie przeciążyć zakresu `browser` zbyt dużą liczbą niestandardowych poleceń.
 
-Zalecamy definiowanie własnej logiki w [obiektach stron (page objects)](pageobjects), aby była powiązana z konkretną stroną.
+Zalecamy definiowanie niestandardowej logiki w [obiektach stron](pageobjects), dzięki czemu są one powiązane z konkretną stroną.
 
 ### Konteksty przeglądania
 
-W sesji WebDriver BiDi karta, okno i ramka są każde `WebdriverIO.BrowsingContext`. Ustaw `attachToBrowsingContext` na `true`, aby dodać komendę do nich wszystkich. Zakres (`this`) to kontekst, na którym wywołano komendę, a `this.browser` to przeglądarka, do której on należy:
+W sesji WebDriver BiDi karta, okno i ramka są każde z osobna obiektem `WebdriverIO.BrowsingContext`. Ustaw `attachToBrowsingContext` na `true`, aby dodać polecenie do nich wszystkich. Zakresem (`this`) jest kontekst, na którym wywołano polecenie, a `this.browser` to przeglądarka, do której on należy:
 
 ```js
 browser.addCommand('heading', async function () {
@@ -148,15 +148,15 @@ const frame = await page.frame('iframe')
 console.log(await frame.heading())
 ```
 
-Komenda jest dostępna w kontekstach, które już istnieją, oraz w każdym kontekście utworzonym później, w tym w ramkach z innego źródła (origin). Komenda, która ma sens tylko dla karty lub okna, może sprawdzić `this.isFrame`.
+Polecenie jest dostępne w kontekstach, które już istnieją, oraz w każdym kontekście utworzonym później, w tym w ramkach z innego źródła (origin). Polecenie, które ma sens tylko dla karty lub okna, może sprawdzić `this.isFrame`.
 
-Wywołanie `addCommand` i `overwriteCommand` bezpośrednio na kontekście przeglądania rzuca błąd. Rejestruj komendę w przeglądarce.
+Wywołanie `addCommand` i `overwriteCommand` na samym kontekście przeglądania rzuca wyjątek. Zarejestruj polecenie w przeglądarce.
 
 ### Multi-remote
 
-`addCommand` działa w podobny sposób w trybie multi-remote, z tą różnicą, że nowa komenda zostanie przekazana do instancji podrzędnych. Musisz zachować ostrożność przy używaniu obiektu `this`, ponieważ `browser` w trybie multi-remote i jego instancje podrzędne mają różne `this`.
+`addCommand` działa w podobny sposób dla multi-remote, z tą różnicą, że nowe polecenie zostanie przekazane do instancji podrzędnych. Musisz zachować ostrożność przy używaniu obiektu `this`, ponieważ `browser` w trybie multi-remote i jego instancje podrzędne mają różne `this`.
 
-Ten przykład pokazuje, jak dodać nową komendę w trybie multi-remote.
+Ten przykład pokazuje, jak dodać nowe polecenie dla multi-remote.
 
 ```js
 import { multiRemoteBrowser } from '@wdio/globals'
@@ -196,18 +196,18 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 
 ## Rozszerzanie definicji typów
 
-Dzięki TypeScript łatwo jest rozszerzać interfejsy WebdriverIO. Dodaj typy do swoich własnych komend w następujący sposób:
+W TypeScript rozszerzanie interfejsów WebdriverIO jest łatwe. Dodaj typy do swoich niestandardowych poleceń w następujący sposób:
 
 1. Utwórz plik definicji typów (np. `./src/types/wdio.d.ts`)
-2. a. Jeśli używasz pliku definicji typów w stylu modułowym (z import/export oraz `declare global WebdriverIO` w pliku definicji typów), upewnij się, że ścieżka do pliku jest uwzględniona we właściwości `include` w `tsconfig.json`.
+2. a. Jeśli używasz pliku definicji typów w stylu modułowym (z użyciem import/export oraz `declare global WebdriverIO` w pliku definicji typów), upewnij się, że ścieżka do pliku jest uwzględniona we właściwości `include` w pliku `tsconfig.json`.
 
-   b. Jeśli używasz plików definicji typów w stylu ambient (bez import/export w plikach definicji typów oraz z `declare namespace WebdriverIO` dla własnych komend), upewnij się, że `tsconfig.json` *nie* zawiera sekcji `include`, ponieważ spowoduje to, że wszystkie pliki definicji typów niewymienione w sekcji `include` nie zostaną rozpoznane przez TypeScript.
+   b. Jeśli używasz plików definicji typów w stylu ambient (bez import/export w plikach definicji typów i z `declare namespace WebdriverIO` dla niestandardowych poleceń), upewnij się, że `tsconfig.json` *nie* zawiera żadnej sekcji `include`, ponieważ spowoduje to, że wszystkie pliki definicji typów niewymienione w sekcji `include` nie zostaną rozpoznane przez TypeScript.
 
 <Tabs
   defaultValue="modules"
   values={[
-    {label: 'Modules (using import/export)', value: 'modules'},
-    {label: 'Ambient Type Definitions (no tsconfig include)', value: 'ambient'},
+    {label: 'Moduły (z użyciem import/export)', value: 'modules'},
+    {label: 'Definicje typów ambient (bez include w tsconfig)', value: 'ambient'},
   ]
 }>
 <TabItem value="modules">
@@ -234,13 +234,13 @@ Dzięki TypeScript łatwo jest rozszerzać interfejsy WebdriverIO. Dodaj typy do
 </TabItem>
 </Tabs>
 
-3. Dodaj definicje swoich komend zgodnie z wybranym trybem.
+3. Dodaj definicje swoich poleceń zgodnie z trybem wykonania.
 
 <Tabs
   defaultValue="modules"
   values={[
-    {label: 'Modules (using import/export)', value: 'modules'},
-    {label: 'Ambient Type Definitions', value: 'ambient'},
+    {label: 'Moduły (z użyciem import/export)', value: 'modules'},
+    {label: 'Definicje typów ambient', value: 'ambient'},
   ]
 }>
 <TabItem value="modules">
@@ -295,9 +295,9 @@ declare namespace WebdriverIO {
 
 ## Integracja bibliotek zewnętrznych
 
-Jeśli korzystasz z zewnętrznych bibliotek (np. do wykonywania zapytań do bazy danych), które obsługują obietnice (promises), dobrym sposobem na ich integrację jest opakowanie wybranych metod API we własną komendę.
+Jeśli używasz zewnętrznych bibliotek (np. do wykonywania zapytań do bazy danych), które obsługują obietnice (promises), dobrym sposobem na ich integrację jest opakowanie wybranych metod API w niestandardowe polecenie.
 
-Gdy zwracasz obietnicę, WebdriverIO dba o to, aby nie przejść do kolejnej komendy, dopóki obietnica nie zostanie rozwiązana. Jeśli obietnica zostanie odrzucona, komenda rzuci błąd.
+Gdy zwracasz obietnicę, WebdriverIO dba o to, aby nie przejść do następnego polecenia, dopóki obietnica nie zostanie rozwiązana. Jeśli obietnica zostanie odrzucona, polecenie rzuci błąd.
 
 ```js
 browser.addCommand('makeRequest', async (url) => {
@@ -306,7 +306,7 @@ browser.addCommand('makeRequest', async (url) => {
 })
 ```
 
-Następnie po prostu użyj jej w specyfikacjach testów WDIO:
+Następnie po prostu użyj go w swoich specyfikacjach testów WDIO:
 
 ```js
 it('execute external library in a sync way', async () => {
@@ -316,23 +316,23 @@ it('execute external library in a sync way', async () => {
 })
 ```
 
-**Uwaga:** Wynikiem Twojej własnej komendy jest wynik zwracanej przez nią obietnicy.
+**Uwaga:** Wynikiem Twojego niestandardowego polecenia jest wynik zwracanej przez Ciebie obietnicy.
 
-## Nadpisywanie komend
+## Nadpisywanie poleceń
 
-Możesz także nadpisywać natywne komendy za pomocą `overwriteCommand`.
+Możesz także nadpisywać natywne polecenia za pomocą `overwriteCommand`.
 
 Nie jest to zalecane, ponieważ może prowadzić do nieprzewidywalnego zachowania frameworka!
 
-Ogólne podejście jest podobne do `addCommand`, jedyną różnicą jest to, że pierwszym argumentem funkcji komendy jest oryginalna funkcja, którą zamierzasz nadpisać. Zobacz kilka przykładów poniżej.
+Ogólne podejście jest podobne do `addCommand`, jedyna różnica polega na tym, że pierwszym argumentem funkcji polecenia jest oryginalna funkcja, którą zamierzasz nadpisać. Zobacz kilka przykładów poniżej.
 
-### Nadpisywanie komend przeglądarki
+### Nadpisywanie poleceń przeglądarki
 
 ```js
 /**
  * Wypisz liczbę milisekund przed pauzą i zwróć jej wartość.
  *
- * @param pause - nazwa komendy do nadpisania
+ * @param pause - nazwa polecenia do nadpisania
  * @param this of func - oryginalna instancja przeglądarki, na której wywołano funkcję
  * @param originalPauseFunction of func - oryginalna funkcja pause
  * @param ms of func - faktycznie przekazane parametry
@@ -343,18 +343,18 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
     return ms
 })
 
-// następnie używaj jej jak wcześniej
+// następnie używaj jak wcześniej
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Nadpisywanie komend elementów
+### Nadpisywanie poleceń elementów
 
-Nadpisywanie komend na poziomie elementu wygląda niemal tak samo. Ustaw `attachToElement` na `true`:
+Nadpisywanie poleceń na poziomie elementu wygląda prawie tak samo. Ustaw `attachToElement` na `true`:
 
 ```js
 /**
  * Spróbuj przewinąć do elementu, jeśli nie jest klikalny.
- * Przekaż { force: true }, aby kliknąć za pomocą JS, nawet jeśli element nie jest widoczny lub klikalny.
+ * Przekaż { force: true }, aby kliknąć za pomocą JS, nawet jeśli element nie jest widoczny ani klikalny.
  * Pokazuje, że typ argumentu oryginalnej funkcji można zachować za pomocą `options?: ClickOptions`
  *
  * @param this of func - element, na którym wywołano oryginalną funkcję
@@ -388,10 +388,10 @@ browser.overwriteCommand(
             el.click()
         }, this)
     },
-    { attachToElement: true }, // Nie zapomnij dołączyć jej do elementu
+    { attachToElement: true }, // Nie zapomnij dołączyć go do elementu
 )
 
-// następnie używaj jej jak wcześniej
+// następnie używaj jak wcześniej
 const elem = await $('body')
 await elem.click()
 
@@ -399,9 +399,9 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Nadpisywanie komend kontekstów przeglądania
+### Nadpisywanie poleceń kontekstów przeglądania
 
-Ustaw `attachToBrowsingContext` na `true`, aby nadpisać wbudowaną lub własną komendę każdej karty, okna i ramki. Oryginalna komenda jest powiązana z kontekstem, na którym została wywołana:
+Ustaw `attachToBrowsingContext` na `true`, aby nadpisać wbudowane lub niestandardowe polecenie każdej karty, okna i ramki. Oryginalne polecenie jest powiązane z kontekstem, na którym zostało wywołane:
 
 ```js
 browser.overwriteCommand('getTitle', async function (this, originalGetTitle) {
@@ -414,9 +414,9 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## Dodawanie kolejnych komend WebDriver
+## Dodawanie kolejnych poleceń WebDriver
 
-Jeśli korzystasz z protokołu WebDriver i uruchamiasz testy na platformie obsługującej dodatkowe komendy, które nie są zdefiniowane w żadnej z definicji protokołów w [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), możesz dodać je ręcznie za pomocą interfejsu `addCommand`. Pakiet `webdriver` udostępnia wrapper komend, który pozwala rejestrować te nowe endpointy w taki sam sposób jak inne komendy, zapewniając te same mechanizmy sprawdzania parametrów i obsługi błędów. Aby zarejestrować nowy endpoint, zaimportuj wrapper komend i zarejestruj za jego pomocą nową komendę w następujący sposób:
+Jeśli używasz protokołu WebDriver i uruchamiasz testy na platformie obsługującej dodatkowe polecenia, które nie są zdefiniowane w żadnej z definicji protokołów w [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), możesz dodać je ręcznie za pomocą interfejsu `addCommand`. Pakiet `webdriver` oferuje wrapper poleceń, który pozwala rejestrować te nowe endpointy w taki sam sposób jak inne polecenia, zapewniając takie same sprawdzanie parametrów i obsługę błędów. Aby zarejestrować nowy endpoint, zaimportuj wrapper poleceń i zarejestruj za jego pomocą nowe polecenie w następujący sposób:
 
 ```js
 import { command } from 'webdriver'
@@ -438,10 +438,10 @@ browser.addCommand('myNewCommand', command('POST', '/session/:sessionId/foobar/:
 }))
 ```
 
-Wywołanie tej komendy z nieprawidłowymi parametrami skutkuje taką samą obsługą błędów jak w przypadku predefiniowanych komend protokołu, np.:
+Wywołanie tego polecenia z nieprawidłowymi parametrami skutkuje taką samą obsługą błędów jak w przypadku predefiniowanych poleceń protokołu, np.:
 
 ```js
-// wywołanie komendy bez wymaganego parametru url i danych (payload)
+// wywołanie polecenia bez wymaganego parametru url i ładunku
 await browser.myNewCommand()
 
 /**
@@ -459,10 +459,10 @@ await browser.myNewCommand()
  */
 ```
 
-Poprawne wywołanie komendy, np. `browser.myNewCommand('foo', 'bar')`, prawidłowo wysyła żądanie WebDriver na przykład do `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` z danymi (payload) w postaci `{ foo: 'bar' }`.
+Prawidłowe wywołanie polecenia, np. `browser.myNewCommand('foo', 'bar')`, poprawnie wysyła żądanie WebDriver np. do `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` z ładunkiem takim jak `{ foo: 'bar' }`.
 
 :::note
-Parametr url `:sessionId` zostanie automatycznie zastąpiony identyfikatorem sesji WebDriver. Można stosować inne parametry url, ale muszą one zostać zdefiniowane w `variables`.
+Parametr url `:sessionId` zostanie automatycznie zastąpiony identyfikatorem sesji WebDriver. Można stosować inne parametry url, ale muszą one być zdefiniowane w `variables`.
 :::
 
-Przykłady definiowania komend protokołu znajdziesz w pakiecie [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols).
+Zobacz przykłady definiowania poleceń protokołu w pakiecie [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols).

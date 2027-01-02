@@ -1,18 +1,18 @@
 ---
 id: faq
 title: FAQ
-description: "Znajdź odpowiedzi na często zadawane pytania dotyczące testów wizualnych, takie jak aktualizacja obrazów bazowych, naprawianie błędów instalacji canvas oraz aktualizacja do wersji v10."
+description: "Znajdź odpowiedzi na często zadawane pytania dotyczące testów wizualnych, takie jak aktualizacja obrazów bazowych, naprawianie błędów instalacji canvas oraz aktualizacja do v10."
 ---
 
 ### Czy muszę używać metod `save(Screen/Element/FullPageScreen)`, gdy chcę uruchomić `check(Screen/Element/FullPageScreen)`?
 
-Nie, nie musisz tego robić. Metoda `check(Screen/Element/FullPageScreen)` zrobi to za Ciebie automatycznie.
+Nie, nie musisz tego robić. `check(Screen/Element/FullPageScreen)` zrobi to automatycznie za Ciebie.
 
 ### Moje testy wizualne kończą się niepowodzeniem z powodu różnic, jak mogę zaktualizować obraz bazowy?
 
-Możesz zaktualizować obrazy bazowe z poziomu wiersza poleceń, dodając argument `--update-visual-baseline`. Spowoduje to, że
+Możesz zaktualizować obrazy bazowe z poziomu wiersza poleceń, dodając argument `--update-visual-baseline`. Spowoduje to, że:
 
--   aktualnie wykonany zrzut ekranu zostanie automatycznie skopiowany i umieszczony w folderze z obrazami bazowymi
+-   faktycznie wykonany zrzut ekranu zostanie automatycznie skopiowany i umieszczony w folderze z obrazami bazowymi
 -   jeśli wystąpią różnice, test zakończy się powodzeniem, ponieważ obraz bazowy został zaktualizowany
 
 **Użycie:**
@@ -21,7 +21,7 @@ Możesz zaktualizować obrazy bazowe z poziomu wiersza poleceń, dodając argume
 npm run test.local.desktop  --update-visual-baseline
 ```
 
-Podczas uruchamiania w trybie logowania info/debug zobaczysz następujące dodatkowe logi
+Podczas uruchamiania w trybie logowania info/debug zobaczysz dodane następujące logi
 
 ```logs
 [0-0] ..............
@@ -35,17 +35,21 @@ Podczas uruchamiania w trybie logowania info/debug zobaczysz następujące dodat
 
 ### Width and height cannot be negative
 
-Może się zdarzyć, że zostanie zgłoszony błąd `Width and height cannot be negative`. W 9 na 10 przypadków jest to związane z tworzeniem obrazu elementu, który nie znajduje się w widoku. Zawsze upewnij się, że element jest widoczny w widoku, zanim spróbujesz utworzyć jego obraz.
+Może się zdarzyć, że zostanie zgłoszony błąd `Width and height cannot be negative`. W 9 na 10 przypadków jest to związane z tworzeniem obrazu elementu, który nie znajduje się w widoku. Zawsze upewnij się, że element jest widoczny w widoku, zanim spróbujesz wykonać jego obraz.
 
-### Instalacja Canvas w systemie Windows nie powiodła się z logami Node-Gyp
+### Instalacja Canvas na Windows zakończyła się niepowodzeniem z logami Node-Gyp
 
-Jeśli napotkasz problemy z instalacją Canvas w systemie Windows z powodu błędów Node-Gyp, pamiętaj, że dotyczy to tylko wersji 4 i starszych. Aby uniknąć tych problemów, rozważ aktualizację do wersji 5 lub nowszej, która nie ma tych zależności. Wersje od 5 do 9 korzystały z [Jimp](https://github.com/jimp-dev/jimp) do przetwarzania obrazów; wersja 10 i nowsze korzystają z [fast-png](https://github.com/image-js/fast-png) oraz [Pixelmatch](https://github.com/mapbox/pixelmatch) bez natywnych zależności.
+Jeśli napotkasz problemy z instalacją Canvas na Windows z powodu błędów Node-Gyp, pamiętaj, że dotyczy to tylko wersji 4 i starszych. Aby uniknąć tych problemów, rozważ aktualizację do wersji 5 lub nowszej, która nie ma tych zależności. Wersje od 5 do 9 używały [Jimp](https://github.com/jimp-dev/jimp) do przetwarzania obrazów; wersja 10 i nowsze używają [fast-png](https://github.com/image-js/fast-png) oraz [Pixelmatch](https://github.com/mapbox/pixelmatch) bez natywnych zależności.
 
 Jeśli nadal musisz rozwiązać problemy z wersją 4, sprawdź:
 
 -   sekcję Node Canvas w przewodniku [Pierwsze kroki](/docs/visual-testing#system-requirements)
--   [ten wpis](https://spin.atomicobject.com/2019/03/27/node-gyp-windows/) dotyczący naprawiania problemów z Node-Gyp w systemie Windows. (Podziękowania dla [IgorSasovets](https://github.com/IgorSasovets))
+-   [ten wpis](https://spin.atomicobject.com/2019/03/27/node-gyp-windows/) dotyczący naprawiania problemów z Node-Gyp na Windows. (Podziękowania dla [IgorSasovets](https://github.com/IgorSasovets))
 
-### Zaktualizowałem do wersji v10, dlaczego moje testy wizualne kończą się niepowodzeniem?
+### Zaktualizowałem do v11, dlaczego zmienił się procent niezgodności?
 
-W wersji v10 silnik porównywania zmienił się z ResembleJS na [Pixelmatch](https://github.com/mapbox/pixelmatch). Pixelmatch wykorzystuje percepcyjny model kolorów (YIQ) zamiast surowego RGB, więc procentowe wartości niezgodności różnią się od tych z wersji v9. Twoje testy nie są zepsute; obrazy bazowe trzeba po prostu jednorazowo wygenerować ponownie. Uruchom testy z argumentem `--update-visual-baseline`, aby zaakceptować nowe wartości, lub usuń folder z obrazami bazowymi i pozwól, aby `autoSaveBaseline` utworzył go ponownie.
+W v11 silnikiem porównującym jest pixelmatch 8, który mierzy różnice kolorów w przestrzeni barw OKLab przy użyciu odległości HyAB zamiast YIQ. Skala progu (`0` do `1`) oraz ustawienia `ignore*` nie uległy zmianie, ale liczba różniących się pikseli może się nieznacznie zmienić dla tych samych obrazów (około −3% do +3% na rzeczywistych zrzutach ekranu). Jeśli sprawdzenie zależy od dokładnego procentu niezgodności lub wąskiej tolerancji, zweryfikuj je ponownie i zaktualizuj obraz bazowy za pomocą `--update-visual-baseline` tylko wtedy, gdy nowy wynik jest poprawny. Niektóre poprawki mogą również jednorazowo zmienić obraz bazowy, na przykład zrzuty ekranu elementów na iOS dla elementów większych niż viewport, które nie mają już czarnego obszaru. Zobacz [przewodnik migracji do v11](https://github.com/webdriverio/visual-testing/blob/main/docs/v11-migration.md).
+
+### Zaktualizowałem do v10, dlaczego moje testy wizualne kończą się niepowodzeniem?
+
+W v10 silnik porównujący zmienił się z ResembleJS na [Pixelmatch](https://github.com/mapbox/pixelmatch). Pixelmatch używa percepcyjnego modelu kolorów (YIQ) zamiast surowego RGB, więc procenty niezgodności różnią się od tych z v9. Twoje testy nie są zepsute; obrazy bazowe trzeba po prostu jednorazowo wygenerować ponownie. Uruchom testy z `--update-visual-baseline`, aby zaakceptować nowe wartości, lub usuń folder z obrazami bazowymi i pozwól, aby `autoSaveBaseline` odtworzył go na nowo.

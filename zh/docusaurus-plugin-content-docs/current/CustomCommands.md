@@ -1,47 +1,58 @@
 ---
 id: customcommands
 title: 自定义命令
+description: "使用 addCommand 添加您自己的浏览器命令和元素命令，覆盖现有命令，并扩展 TypeScript 类型定义。"
 ---
 
-如果您想用自己的命令集扩展`browser`实例，可以使用浏览器的`addCommand`方法。您可以像在测试规范中一样，以异步方式编写命令。
+如果您想使用自己的一组命令来扩展 `browser` 实例，可以使用浏览器方法 `addCommand`。您可以像编写测试规范一样，以异步方式编写命令。
 
 ## 参数
 
 ### 命令名称
 
-定义命令并将其附加到浏览器或元素作用域的名称。
+<Option type="String">
 
-类型：`String`
+定义命令的名称，该命令将被附加到浏览器或元素作用域。
+
+</Option>
 
 ### 自定义函数
 
-命令调用时执行的函数。`this`作用域是[`WebdriverIO.Browser`](/docs/api/browser)或[`WebdriverIO.Element`](/docs/api/element)，取决于命令是附加到浏览器还是元素作用域。
+<Option type="Function">
 
-类型：`Function`
+调用命令时执行的函数。`this` 作用域为 [`WebdriverIO.Browser`](/docs/api/browser)、[`WebdriverIO.Element`](/docs/api/element) 或 `WebdriverIO.BrowsingContext`，具体取决于命令是附加到浏览器、元素还是浏览上下文。
+
+</Option>
 
 ### 选项
 
-修改自定义命令行为的配置选项对象
+用于修改自定义命令行为的配置选项对象
 
 #### 目标作用域
 
-决定是否将命令附加到浏览器或元素作用域的标志。如果设置为`true`，则该命令将是元素命令。
+<Option type="Boolean" default="false" name="attachToElement">
 
-选项名称：`attachToElement`
-类型：`Boolean`<br />
-默认值：`false`
+用于决定将命令附加到浏览器作用域还是元素作用域的标志。如果设置为 `true`，该命令将成为元素命令。
 
-#### 禁用隐式等待
+</Option>
 
-决定是否在调用自定义命令前隐式等待元素存在的标志。
+<Option type="Boolean" default="false" name="attachToBrowsingContext">
 
-选项名称：`disableElementImplicitWait`
-类型：`Boolean`<br />
-默认值：`false`
+用于将命令附加到每个浏览上下文的标志：即在 WebDriver BiDi 会话中由 `browser.url()`、`browser.newWindow()`、`browser.browsingContexts()` 和 `context.frame()` 返回的标签页、窗口和框架。它不能与 `attachToElement` 组合使用。请参阅[浏览上下文](#browsing-contexts)。
+
+</Option>
+
+#### 禁用 implicitWait
+
+<Option type="Boolean" default="false" name="disableElementImplicitWait">
+
+用于决定在调用自定义命令之前是否隐式等待元素存在的标志。
+
+</Option>
 
 ## 示例
 
-此示例展示了如何添加一个新命令，该命令以一个结果返回当前URL和标题。作用域(`this`)是一个[`WebdriverIO.Browser`](/docs/api/browser)对象。
+此示例展示了如何添加一个新命令，该命令将当前 URL 和标题作为一个结果返回。作用域（`this`）是一个 [`WebdriverIO.Browser`](/docs/api/browser) 对象。
 
 ```js
 browser.addCommand('getUrlAndTitle', async function (customVar) {
@@ -54,7 +65,7 @@ browser.addCommand('getUrlAndTitle', async function (customVar) {
 })
 ```
 
-此外，您可以通过将`true`作为最后一个参数来扩展元素实例。在这种情况下，作用域(`this`)是一个[`WebdriverIO.Element`](/docs/api/element)对象。
+此外，您可以通过将 `attachToElement` 设置为 `true`，使用自己的一组命令来扩展元素实例。在这种情况下，作用域（`this`）是一个 [`WebdriverIO.Element`](/docs/api/element) 对象。
 
 ```js
 browser.addCommand("waitAndClick", async function () {
@@ -64,7 +75,7 @@ browser.addCommand("waitAndClick", async function () {
 }, { attachToElement: true })
 ```
 
-默认情况下，元素自定义命令会在调用自定义命令前等待元素存在。虽然大多数情况下这是需要的，但如果不需要，可以使用`disableImplicitWait`禁用：
+默认情况下，元素自定义命令会在调用自定义命令之前等待元素存在。尽管大多数情况下这是期望的行为，但如果不需要，可以使用 `disableImplicitWait` 禁用它：
 
 ```js
 browser.addCommand("waitAndClick", async function () {
@@ -74,10 +85,9 @@ browser.addCommand("waitAndClick", async function () {
 }, { attachToElement: true, disableElementImplicitWait: true })
 ```
 
+自定义命令使您能够将经常使用的特定命令序列捆绑为单个调用。您可以在测试套件的任何位置定义自定义命令；只需确保命令在首次使用*之前*已定义即可。（`wdio.conf.js` 中的 `before` 钩子是创建它们的好地方。）
 
-自定义命令使您可以将经常使用的特定命令序列捆绑为单个调用。您可以在测试套件中的任何点定义自定义命令；只需确保在首次使用命令之前定义它。(`wdio.conf.js`中的`before`钩子是创建它们的好地方。)
-
-定义后，您可以按以下方式使用它们：
+定义后，您可以按如下方式使用它们：
 
 ```js
 it('should use my custom command', async () => {
@@ -90,7 +100,7 @@ it('should use my custom command', async () => {
 })
 ```
 
-__注意：__ 如果您将自定义命令注册到`browser`作用域，则该命令对元素不可访问。同样，如果您将命令注册到元素作用域，它在`browser`作用域中也不可访问：
+__注意：__ 如果您将自定义命令注册到 `browser` 作用域，则该命令无法被元素访问。同样，如果您将命令注册到元素作用域，则无法在 `browser` 作用域中访问它：
 
 ```js
 browser.addCommand("myCustomBrowserCommand", () => { return 1 })
@@ -109,7 +119,7 @@ console.log(typeof browser.myCustomElementCommand2) // 输出 "undefined"
 console.log(await elem3.myCustomElementCommand2('foobar')) // 输出 "2"
 ```
 
-__注意：__ 如果您需要链接自定义命令，该命令应以`$`结尾，
+__注意：__ 如果您需要链式调用自定义命令，该命令应以 `$` 结尾，
 
 ```js
 browser.addCommand("user$", (locator) => { return ele })
@@ -117,23 +127,44 @@ browser.addCommand("user$", (locator) => { return ele }, { attachToElement: true
 await browser.user$('foo').user$('bar').click()
 ```
 
-注意不要用过多的自定义命令重载`browser`作用域。
+注意不要在 `browser` 作用域中添加过多的自定义命令。
 
-我们建议在[页面对象](pageobjects)中定义自定义逻辑，这样它们就绑定到特定页面。
+我们建议在[页面对象](pageobjects)中定义自定义逻辑，使其绑定到特定页面。
 
-### 多远程
+### 浏览上下文
 
-`addCommand`对多远程的工作方式类似，除了新命令将向下传播到子实例。使用`this`对象时要注意，因为多远程`browser`及其子实例有不同的`this`。
+在 WebDriver BiDi 会话中，标签页、窗口和框架都是一个 `WebdriverIO.BrowsingContext`。将 `attachToBrowsingContext` 设置为 `true` 即可将命令添加到所有这些上下文中。作用域（`this`）是调用该命令的上下文，而 `this.browser` 是其所属的浏览器：
 
-这个示例展示如何为多远程添加新命令。
+```js
+browser.addCommand('heading', async function () {
+    // `this` 是标签页、窗口或框架
+    return this.$('h1').getText()
+}, { attachToBrowsingContext: true })
+
+const page = await browser.url('https://webdriver.io')
+console.log(await page.heading())
+
+const frame = await page.frame('iframe')
+console.log(await frame.heading())
+```
+
+该命令在已存在的上下文以及之后创建的每个上下文（包括来自其他源的框架）上均可用。仅对标签页或窗口有意义的命令可以检查 `this.isFrame`。
+
+在浏览上下文本身上调用 `addCommand` 和 `overwriteCommand` 会抛出错误。请在浏览器上注册命令。
+
+### 多远程（Multi-remote）
+
+`addCommand` 在多远程模式下的工作方式类似，只是新命令会向下传播到子实例。使用 `this` 对象时需要注意，因为多远程 `browser` 及其子实例具有不同的 `this`。
+
+此示例展示了如何为多远程添加新命令。
 
 ```js
 import { multiRemoteBrowser } from '@wdio/globals'
 
 multiRemoteBrowser.addCommand('getUrlAndTitle', async function (this: WebdriverIO.MultiRemoteBrowser, customVar: any) {
-    // `this` 指向:
-    //      - 浏览器的MultiRemoteBrowser作用域
-    //      - 实例的Browser作用域
+    // `this` 指向：
+    //      - 对于 browser，为 MultiRemoteBrowser 作用域
+    //      - 对于实例，为 Browser 作用域
     return {
         url: await this.getUrl(),
         title: await this.getTitle(),
@@ -165,12 +196,12 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 
 ## 扩展类型定义
 
-使用TypeScript，很容易扩展WebdriverIO接口。为自定义命令添加类型如下：
+使用 TypeScript，可以轻松扩展 WebdriverIO 接口。按如下方式为您的自定义命令添加类型：
 
-1. 创建一个类型定义文件（例如，`./src/types/wdio.d.ts`）
-2. a. 如果使用模块风格的类型定义文件（在类型定义文件中使用import/export和`declare global WebdriverIO`），确保将文件路径包含在`tsconfig.json`的`include`属性中。
+1. 创建一个类型定义文件（例如 `./src/types/wdio.d.ts`）
+2. a. 如果使用模块风格的类型定义文件（在类型定义文件中使用 import/export 和 `declare global WebdriverIO`），请确保将文件路径包含在 `tsconfig.json` 的 `include` 属性中。
 
-   b. 如果使用环境风格的类型定义文件（类型定义文件中没有import/export，自定义命令使用`declare namespace WebdriverIO`），确保`tsconfig.json`*不*包含任何`include`部分，因为这会导致所有未在`include`部分列出的类型定义文件不被TypeScript识别。
+   b. 如果使用环境（ambient）风格的类型定义文件（类型定义文件中没有 import/export，并使用 `declare namespace WebdriverIO` 定义自定义命令），请确保 `tsconfig.json` *不*包含任何 `include` 部分，因为这会导致所有未在 `include` 部分中列出的类型定义文件无法被 TypeScript 识别。
 
 <Tabs
   defaultValue="modules"
@@ -228,6 +259,10 @@ declare global {
         interface Element {
             elementCustomCommand: (arg: any) => Promise<number>
         }
+
+        interface BrowsingContext {
+            contextCustomCommand: (arg: any) => Promise<string>
+        }
     }
 }
 ```
@@ -248,6 +283,10 @@ declare namespace WebdriverIO {
     interface Element {
         elementCustomCommand: (arg: any) => Promise<number>
     }
+
+    interface BrowsingContext {
+        contextCustomCommand: (arg: any) => Promise<string>
+    }
 }
 ```
 
@@ -256,9 +295,9 @@ declare namespace WebdriverIO {
 
 ## 集成第三方库
 
-如果您使用支持promise的外部库（例如，进行数据库调用），一种很好的集成方法是用自定义命令包装某些API方法。
+如果您使用支持 Promise 的外部库（例如用于数据库调用），一种很好的集成方法是用自定义命令封装某些 API 方法。
 
-当返回promise时，WebdriverIO确保它不会继续执行下一个命令，直到promise解决。如果promise被拒绝，命令将抛出错误。
+返回 Promise 时，WebdriverIO 会确保在 Promise 被解决之前不会继续执行下一个命令。如果 Promise 被拒绝，该命令将抛出错误。
 
 ```js
 browser.addCommand('makeRequest', async (url) => {
@@ -267,7 +306,7 @@ browser.addCommand('makeRequest', async (url) => {
 })
 ```
 
-然后，只需在WDIO测试规范中使用它：
+然后，只需在您的 WDIO 测试规范中使用它：
 
 ```js
 it('execute external library in a sync way', async () => {
@@ -277,26 +316,26 @@ it('execute external library in a sync way', async () => {
 })
 ```
 
-**注意：** 自定义命令的结果是您返回的promise的结果。
+**注意：** 自定义命令的结果就是您返回的 Promise 的结果。
 
-## 重写命令
+## 覆盖命令
 
-您也可以用`overwriteCommand`重写原生命令。
+您还可以使用 `overwriteCommand` 覆盖原生命令。
 
-不建议这样做，因为它可能导致框架的不可预测行为！
+不建议这样做，因为这可能会导致框架出现不可预测的行为！
 
-整体方法与`addCommand`类似，唯一的区别是命令函数的第一个参数是您要重写的原始函数。请参见下面的一些示例。
+总体方法与 `addCommand` 类似，唯一的区别是命令函数中的第一个参数是您要覆盖的原始函数。请参阅下面的一些示例。
 
-### 重写浏览器命令
+### 覆盖浏览器命令
 
 ```js
 /**
  * 在暂停前打印毫秒数并返回其值。
  *
- * @param pause - 要重写的命令名称
- * @param this of func - 调用函数的原始浏览器实例
- * @param originalPauseFunction of func - 原始暂停函数
- * @param ms of func - 实际传递的参数
+ * @param pause - 要覆盖的命令名称
+ * @param this of func - 调用该函数的原始浏览器实例
+ * @param originalPauseFunction of func - 原始的 pause 函数
+ * @param ms of func - 实际传入的参数
   */
 browser.overwriteCommand('pause', async function (this, originalPauseFunction, ms) {
     console.log(`sleeping for ${ms}`)
@@ -308,19 +347,19 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### 重写元素命令
+### 覆盖元素命令
 
-重写元素级别的命令几乎相同。只需将`true`作为`overwriteCommand`的第三个参数传递：
+在元素级别覆盖命令几乎相同。将 `attachToElement` 设置为 `true`：
 
 ```js
 /**
- * 如果元素不可点击，尝试滚动到元素。
- * 传递 { force: true } 以使用JS点击，即使元素不可见或不可点击。
- * 显示原始函数参数类型可以保持为 `options?: ClickOptions`
+ * 如果元素不可点击，则尝试滚动到该元素。
+ * 传入 { force: true } 可使用 JS 点击，即使元素不可见或不可点击。
+ * 展示可以通过 `options?: ClickOptions` 保留原始函数的参数类型
  *
  * @param this of func - 调用原始函数的元素
- * @param originalClickFunction of func - 原始暂停函数
- * @param options of func - 实际传递的参数
+ * @param originalClickFunction of func - 原始的 pause 函数
+ * @param options of func - 实际传入的参数
  */
 browser.overwriteCommand(
     'click',
@@ -343,7 +382,7 @@ browser.overwriteCommand(
             }
         }
 
-        // 使用js点击
+        // 使用 js 点击
         console.warn('WARN: Using force click for', this.selector)
         await browser.execute((el) => {
             el.click()
@@ -356,13 +395,28 @@ browser.overwriteCommand(
 const elem = await $('body')
 await elem.click()
 
-// 或传递参数
+// 或者传入参数
 await elem.click({ force: true })
 ```
 
-## 添加更多WebDriver命令
+### 覆盖浏览上下文命令
 
-如果您使用WebDriver协议并在支持额外命令的平台上运行测试，这些命令没有在[`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols)中的任何协议定义中定义，您可以通过`addCommand`接口手动添加它们。`webdriver`包提供了一个命令包装器，允许以与其他命令相同的方式注册这些新端点，提供相同的参数检查和错误处理。要注册这个新端点，导入命令包装器并使用它注册一个新命令，如下所示：
+将 `attachToBrowsingContext` 设置为 `true`，即可覆盖每个标签页、窗口和框架的内置命令或自定义命令。原始命令绑定到调用它的上下文：
+
+```js
+browser.overwriteCommand('getTitle', async function (this, originalGetTitle) {
+    const title = await originalGetTitle()
+    return this.isFrame ? `frame: ${title}` : title
+}, { attachToBrowsingContext: true })
+
+const page = await browser.url('https://webdriver.io')
+const frame = await page.frame('iframe')
+console.log(await frame.getTitle()) // "frame: ..."
+```
+
+## 添加更多 WebDriver 命令
+
+如果您正在使用 WebDriver 协议，并在支持额外命令（这些命令未在 [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) 中的任何协议定义中定义）的平台上运行测试，则可以通过 `addCommand` 接口手动添加它们。`webdriver` 包提供了一个命令包装器，允许以与其他命令相同的方式注册这些新端点，并提供相同的参数检查和错误处理。要注册此新端点，请导入命令包装器并使用它注册新命令，如下所示：
 
 ```js
 import { command } from 'webdriver'
@@ -384,14 +438,14 @@ browser.addCommand('myNewCommand', command('POST', '/session/:sessionId/foobar/:
 }))
 ```
 
-使用无效参数调用此命令会导致与预定义协议命令相同的错误处理，例如：
+使用无效参数调用此命令会产生与预定义协议命令相同的错误处理，例如：
 
 ```js
-// 调用命令时没有提供所需的url参数和负载
+// 调用命令时未提供必需的 url 参数和负载
 await browser.myNewCommand()
 
 /**
- * 结果产生以下错误：
+ * 导致以下错误：
  * Error: Wrong parameters applied for myNewCommand
  * Usage: myNewCommand(someId, foo)
  *
@@ -405,10 +459,10 @@ await browser.myNewCommand()
  */
 ```
 
-正确调用命令，例如`browser.myNewCommand('foo', 'bar')`，正确地向例如`http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo`发出WebDriver请求，负载类似于`{ foo: 'bar' }`。
+正确调用该命令，例如 `browser.myNewCommand('foo', 'bar')`，会正确地向例如 `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` 发送 WebDriver 请求，负载类似于 `{ foo: 'bar' }`。
 
 :::note
-`:sessionId` url参数将自动替换为WebDriver会话的会话ID。可以应用其他url参数，但需要在`variables`中定义。
+`:sessionId` url 参数将自动替换为 WebDriver 会话的会话 ID。也可以使用其他 url 参数，但需要在 `variables` 中定义。
 :::
 
-有关如何定义协议命令的示例，请参见[`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols)包。
+请参阅 [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) 包中关于如何定义协议命令的示例。

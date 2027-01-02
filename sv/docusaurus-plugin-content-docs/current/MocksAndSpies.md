@@ -1,6 +1,6 @@
 ---
 id: mocksandspies
-title: Mockning och spioner för förfrågningar
+title: Mockar och spioner för förfrågningar
 description: "Mocka nätverksförfrågningar och svar i dina tester med browser.mock, avbryt förfrågningar och inspektera anrop med spioner."
 ---
 
@@ -8,13 +8,13 @@ WebdriverIO har inbyggt stöd för att modifiera nätverkssvar, vilket gör att 
 
 :::info
 
-Observera att användning av kommandot `mock` kräver stöd för WebDriver Bidi. Det är vanligtvis fallet när du kör tester lokalt i en Chromium-baserad webbläsare eller i Firefox, samt om du använder Selenium Grid v4 eller senare. Om du kör tester i molnet, se till att din molnleverantör stöder WebDriver Bidi.
+Observera att kommandot `mock` kräver stöd för WebDriver Bidi. Det är vanligtvis fallet när du kör tester lokalt i en Chromium-baserad webbläsare eller i Firefox, samt om du använder Selenium Grid v4 eller senare. Om du kör tester i molnet, se till att din molnleverantör stöder WebDriver Bidi.
 
 :::
 
 ## Skapa en mock
 
-Innan du kan modifiera några svar måste du först definiera en mock. Denna mock beskrivs av resursens url och kan filtreras efter [förfrågningsmetod](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) eller [headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Resursen matchas med ett [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), där `*` matchar vilken teckensekvens som helst. En url utan protokoll matchas endast mot förfrågans sökväg, så `*/users/list` matchar den sökvägen på vilken origin som helst:
+Innan du kan modifiera några svar måste du först definiera en mock. Denna mock beskrivs av resursens url och kan filtreras efter [förfrågningsmetod](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) eller [headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Resursen matchas med ett [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), där `*` matchar vilken sekvens av tecken som helst. En url utan protokoll matchas endast mot förfrågans sökväg, så `*/users/list` matchar den sökvägen på vilket ursprung som helst:
 
 ```js
 // mocka alla resurser som slutar med "/users/list"
@@ -35,9 +35,19 @@ import { URLPattern } from 'urlpattern-polyfill'
 const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' }))
 ```
 
+:::info
+
+En enda `*` matchar alla tecken, inklusive `/`. I ett strängmönster ändrar WebdriverIO `**` till `*`, så `'**/api/**'` är detsamma som `'*/api/*'`.
+
+En andra mock med samma URL-mönster och samma filteralternativ ersätter den första: WebdriverIO återställer den första mocken, så att den inte längre ändrar förfrågningar eller registrerar anrop. För att behålla båda mockarna, ge dem olika filteralternativ. Till exempel är strängarna `'**/users'` och `'*/users'` samma mock, medan `'*/users'` och `'*/users'` med `{ method: 'POST' }` är två mockar.
+
+:::
+
 :::warning
 
-Använd en enda `*` för URL-jokertecken; den matchar även `/`. Flera jokertecken i följd före fast text, såsom `**/api/**` eller `**/data.json`, kan orsaka överdriven regex-backtracking på orelaterade URL:er och få ett test att frysa. Se [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548). I komponenttester bör du även använda ett fast protokoll och värdnamn för att hålla runner-trafiken utanför avlyssningen; se [mockning av förfrågningar vid komponenttestning](/docs/component-testing/mocking#requests).
+WebdriverIO ändrar inte ett `URLPattern`-objekt. I ett objekt, använd en enda `*`: upprepade jokertecken före fast text, som `{ pathname: '**/api/**' }`, kan göra matchningen mycket långsam på en lång URL som inte matchar, och få ett test att frysa. Se [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548).
+
+I komponenttester, använd ett fast protokoll och värdnamn för att hålla runnerns trafik utanför avlyssningen; se [mockar för förfrågningar vid komponenttestning](/docs/component-testing/mocking#requests).
 
 :::
 
@@ -94,13 +104,12 @@ mock.respond({ ... }, {
 })
 ```
 
-`fetchResponse: false` anropar aldrig backend. En mock som skapats med ett `statusCode`- eller `responseHeaders`-filter behöver det svaret för att avgöra om den matchar, så `respond()` och `respondOnce()` kastar ett fel om du kombinerar dem. Ta bort svarsfiltret, eller lämna `fetchResponse` oinställt så att mocken kan läsa backend-svaret och sedan ersätta det.
+`fetchResponse: false` anropar aldrig backend. En mock som skapats med ett `statusCode`- eller `responseHeaders`-filter behöver det svaret för att avgöra om den matchar, så `respond()` och `respondOnce()` kastar ett fel om du kombinerar dem. Ta bort svarsfiltret, eller låt `fetchResponse` vara oinställt så att mocken kan läsa backend-svaret och sedan ersätta det.
 
-Det rekommenderas att lagra anpassade svar i fixture-filer så att du enkelt kan importera dem i ditt test enligt följande:
+Det rekommenderas att spara anpassade svar i fixture-filer så att du enkelt kan importera dem i ditt test enligt följande:
 
 ```js
-// kräver Node.js v16.14.0 eller senare för att stödja JSON import assertions
-import responseFixture from './__fixtures__/apiResponse.json' assert { type: 'json' }
+import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json' }
 mock.respond(responseFixture)
 ```
 
@@ -157,7 +166,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 
 ## Avbryta mockar
 
-Istället för att returnera ett anpassat svar kan du också helt enkelt avbryta förfrågan med ett av följande HTTP-fel:
+Istället för att returnera ett anpassat svar kan du också helt enkelt avbryta förfrågan med något av följande HTTP-fel:
 
 - Failed
 - Aborted
@@ -202,7 +211,7 @@ expect(mock.calls.length).toBe(1)
 expect(mock.calls[0].body).toEqual({ success: true })
 ```
 
-Om du behöver vänta tills en matchande förfrågan har besvarats, använd `mock.waitForResponse(options)`. Se API-referensen: [waitForResponse](/docs/api/mock/waitForResponse).
+Om du behöver vänta tills en matchande förfrågan har fått svar, använd `mock.waitForResponse(options)`. Se API-referensen: [waitForResponse](/docs/api/mock/waitForResponse).
 
 ## Multi-remote
 
@@ -224,7 +233,7 @@ expect(mock.getInstance('myChromeBrowser').calls).toHaveLength(1)
 expect(mock.getInstance('myFirefoxBrowser').calls).toHaveLength(1)
 ```
 
-`mock.instances` listar dessa namn i den ordning mockarna skapades. `getInstance` kastar `Multi-remote object has no instance named "<name>"` när namnet inte finns i listan. En mock som skapats från `browser.select('myFirefoxBrowser', 'myChromeBrowser')` listar Firefox först, vilket kan skilja sig från `browser.instances`.
+`mock.instances` listar dessa namn i den ordning mockarna skapades. `getInstance` kastar `Multi-remote object has no instance named "<name>"` när namnet inte finns i den listan. En mock som skapats från `browser.select('myFirefoxBrowser', 'myChromeBrowser')` listar Firefox först, vilket kan skilja sig från `browser.instances`.
 
 För att stubba endast en webbläsare, anropa `mock()` på den instansen:
 

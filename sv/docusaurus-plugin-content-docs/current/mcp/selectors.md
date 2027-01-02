@@ -8,37 +8,37 @@ WebdriverIO MCP-servern stöder flera selektorstrategier för att hitta element 
 
 :::info
 
-För fullständig dokumentation om selektorer, inklusive alla WebdriverIOs selektorstrategier, se huvudguiden [Selectors](/docs/selectors). Den här sidan fokuserar på selektorer som ofta används med MCP-servern.
+För omfattande dokumentation om selektorer, inklusive alla WebdriverIO-selektorstrategier, se huvudguiden [Selektorer](/docs/selectors). Den här sidan fokuserar på selektorer som ofta används med MCP-servern.
 
 :::
 
 ## Webbselektorer
 
-För webbläsarautomatisering stöder MCP-servern alla vanliga WebdriverIO-selektorer. De vanligaste är:
+För webbläsarautomatisering stöder MCP-servern alla standardselektorer i WebdriverIO. De vanligaste är:
 
-| Selektor | Exempel                        | Beskrivning                      |
-| -------- | ------------------------------ | -------------------------------- |
-| CSS      | `#login-button`, `.submit-btn` | Vanliga CSS-selektorer           |
-| XPath    | `//button[@id='submit']`       | XPath-uttryck                    |
-| Text     | `button=Submit`, `a*=Click`    | WebdriverIO-textselektorer       |
-| ARIA     | `aria/Submit Button`           | Selektorer för tillgänglighetsnamn |
-| Test ID  | `[data-testid="submit"]`       | Rekommenderas för testning       |
+| Selektor | Exempel                        | Beskrivning                          |
+| -------- | ------------------------------ | ------------------------------------ |
+| CSS      | `#login-button`, `.submit-btn` | Vanliga CSS-selektorer               |
+| XPath    | `//button[@id='submit']`       | XPath-uttryck                        |
+| Text     | `button=Submit`, `a*=Click`    | WebdriverIO-textselektorer           |
+| ARIA     | `aria/Submit Button`           | Selektorer för tillgänglighetsnamn   |
+| Test ID  | `[data-testid="submit"]`       | Rekommenderas för testning           |
 
-För detaljerade exempel och bästa praxis, se dokumentationen för [Selectors](/docs/selectors).
+För detaljerade exempel och bästa praxis, se dokumentationen för [Selektorer](/docs/selectors).
 
 ## Mobilselektorer
 
-Mobilselektorer fungerar med både iOS- och Android-plattformar via Appium.
+Mobilselektorer fungerar på både iOS och Android via Appium.
 
-### Accessibility ID (rekommenderas)
+### Accessibility ID (Rekommenderas)
 
-Accessibility ID:n är den **mest pålitliga plattformsoberoende selektorn**. De fungerar på både iOS och Android och är stabila mellan appuppdateringar.
+Accessibility ID:n är den **mest tillförlitliga plattformsoberoende selektorn**. De fungerar på både iOS och Android och är stabila mellan appuppdateringar.
 
 ```text
 # Syntax
 ~accessibilityId
 
-# Exempel
+# Examples
 ~loginButton
 ~submitForm
 ~usernameField
@@ -81,7 +81,7 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### Resurs-ID
+#### Resource ID
 
 Resurs-ID:n ger stabil identifiering av element på Android.
 
@@ -89,7 +89,7 @@ Resurs-ID:n ger stabil identifiering av element på Android.
 # Fullständigt resurs-ID
 id=com.example.app:id/login_button
 
-# Partiellt ID (appens paket härleds)
+# Partiellt ID (apppaketet härleds)
 id=login_button
 ```
 
@@ -145,17 +145,17 @@ iOS Predicate Strings är snabba och kraftfulla för iOS-automatisering.
 
 **Predikatoperatorer:**
 
-| Operator     | Beskrivning             |
-| ------------ | ----------------------- |
-| `==`         | Lika med                |
-| `!=`         | Inte lika med           |
-| `CONTAINS`   | Innehåller delsträng    |
-| `BEGINSWITH` | Börjar med              |
-| `ENDSWITH`   | Slutar med              |
-| `LIKE`       | Jokerteckenmatchning    |
-| `MATCHES`    | Regex-matchning         |
-| `AND`        | Logiskt OCH             |
-| `OR`         | Logiskt ELLER           |
+| Operator     | Beskrivning              |
+| ------------ | ------------------------ |
+| `==`         | Lika med                 |
+| `!=`         | Inte lika med            |
+| `CONTAINS`   | Innehåller delsträng     |
+| `BEGINSWITH` | Börjar med               |
+| `ENDSWITH`   | Slutar med               |
+| `LIKE`       | Jokerteckenmatchning     |
+| `MATCHES`    | Regex-matchning          |
+| `AND`        | Logiskt OCH              |
+| `OR`         | Logiskt ELLER            |
 
 #### Class Chain
 
@@ -201,16 +201,16 @@ XPath fungerar på iOS men är långsammare än predicate strings.
 
 ## Plattformsoberoende selektorstrategi
 
-När du skriver tester som behöver fungera på både iOS och Android, använd denna prioritetsordning:
+När du skriver tester som ska fungera på både iOS och Android, använd denna prioritetsordning:
 
-### 1. Accessibility ID (bäst)
+### 1. Accessibility ID (Bäst)
 
 ```text
 # Fungerar på båda plattformarna
 ~loginButton
 ```
 
-### 2. Plattformsspecifik med villkorslogik
+### 2. Plattformsspecifika med villkorslogik
 
 När accessibility ID:n inte finns tillgängliga, använd plattformsspecifika selektorer:
 
@@ -224,7 +224,7 @@ android=new UiSelector().text("Login")
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (sista utväg)
+### 3. XPath (Sista utväg)
 
 XPath fungerar på båda plattformarna men med olika elementtyper:
 
@@ -240,24 +240,24 @@ XPath fungerar på båda plattformarna men med olika elementtyper:
 
 ## Referens för elementtyper
 
-### Elementtyper för Android
+### Android-elementtyper
 
-| Typ                           | Beskrivning          |
-| ----------------------------- | -------------------- |
-| `android.widget.Button`       | Knapp                |
-| `android.widget.EditText`     | Textinmatning        |
-| `android.widget.TextView`     | Textetikett          |
-| `android.widget.ImageView`    | Bild                 |
-| `android.widget.ImageButton`  | Bildknapp            |
-| `android.widget.CheckBox`     | Kryssruta            |
-| `android.widget.RadioButton`  | Alternativknapp      |
-| `android.widget.Switch`       | Växlingsknapp        |
-| `android.widget.Spinner`      | Rullgardinsmeny      |
-| `android.widget.ListView`     | Listvy               |
-| `android.widget.RecyclerView` | Recycler-vy          |
-| `android.widget.ScrollView`   | Skrollbehållare      |
+| Typ                           | Beskrivning        |
+| ----------------------------- | ------------------ |
+| `android.widget.Button`       | Knapp              |
+| `android.widget.EditText`     | Textinmatning      |
+| `android.widget.TextView`     | Textetikett        |
+| `android.widget.ImageView`    | Bild               |
+| `android.widget.ImageButton`  | Bildknapp          |
+| `android.widget.CheckBox`     | Kryssruta          |
+| `android.widget.RadioButton`  | Alternativknapp    |
+| `android.widget.Switch`       | Växlingsknapp      |
+| `android.widget.Spinner`      | Rullgardinsmeny    |
+| `android.widget.ListView`     | Listvy             |
+| `android.widget.RecyclerView` | Recycler-vy        |
+| `android.widget.ScrollView`   | Skrollbehållare    |
 
-### Elementtyper för iOS
+### iOS-elementtyper
 
 | Typ                              | Beskrivning         |
 | -------------------------------- | ------------------- |
@@ -282,7 +282,7 @@ XPath fungerar på båda plattformarna men med olika elementtyper:
 - **Lägg till data-testid-attribut** på webbelement för testning
 - **Använd resurs-ID:n** på Android när accessibility ID:n inte finns tillgängliga
 - **Föredra predicate strings** framför XPath på iOS
-- **Håll selektorer enkla** och specifika
+- **Håll selektorerna enkla** och specifika
 
 ### Gör inte
 
@@ -291,7 +291,7 @@ XPath fungerar på båda plattformarna men med olika elementtyper:
 - **Undvik textbaserade selektorer** för lokaliserade appar
 - **Använd inte absolut XPath** (som börjar från roten)
 
-### Exempel på bra respektive dåliga selektorer
+### Exempel på bra och dåliga selektorer
 
 ```text
 # Bra – stabilt accessibility ID
@@ -331,7 +331,7 @@ android=new UiSelector().text("Submit")
 
 ### Använda `get_elements`
 
-MCP-serverns verktyg `get_elements` returnerar flera selektorstrategier för varje element:
+I iOS-, Android- och Electron-sessioner returnerar verktyget `get_elements` flera selektorstrategier för varje element:
 
 ```text
 Ask: "Get all visible elements on the screen"
@@ -344,10 +344,7 @@ Detta returnerar element med förgenererade selektorer som du kan använda direk
 För mer kontroll över hur element hittas:
 
 ```text
-# Hämta endast bilder och visuella element
-Get visible elements with elementType "visual"
-
-# Hämta element med deras koordinater för felsökning av layout
+# Hämta element med deras koordinater för layoutfelsökning
 Get visible elements with includeBounds enabled
 
 # Hämta nästa 20 element (paginering)
@@ -357,19 +354,26 @@ Get visible elements with limit 20 and offset 20
 Get visible elements with includeContainers enabled
 ```
 
-Verktyget returnerar ett paginerat svar:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
+Svaret är paginerat: ett objekt med fälten `total`, `showing`, `hasMore` och `elements`, kodat som TOON i stället för JSON.
+
+### Använda `snapshot` (Webbläsare)
+
+I webbläsare listas inte `get_elements`, så använd `snapshot`. Det returnerar sidan som ett tillgänglighetsträd med referenser (refs), till exempel `button "Save" [ref=e3]`. Skicka en ref till `click_element`, `set_value` eller `select_option`, eller flera refs till `perform_actions`.
+
+```text
+# Interaktiva element (standard)
+Take a snapshot
+
+# Endast de delar av sidan som innehåller "Save"
+Take a snapshot with find "Save"
+
+# Inkludera text såväl som interaktiva element
+Take a snapshot with full enabled
 ```
 
-### Använda `get_accessibility` (endast webbläsare)
+### Använda `get_accessibility_tree` (Electron-sessioner)
 
-För webbläsarautomatisering tillhandahåller verktyget `get_accessibility` semantisk information om sidans element:
+`get_accessibility_tree` listas endast för Electron-sessioner. Det filtrerar efter ARIA-roll och paginerar:
 
 ```text
 # Hämta alla namngivna tillgänglighetsnoder
@@ -381,5 +385,3 @@ Get accessibility tree filtered to button and link roles
 # Hämta nästa sida med resultat
 Get accessibility tree with limit 50 and offset 50
 ```
-
-Detta är användbart när `get_elements` inte returnerar förväntade element, eftersom det frågar webbläsarens inbyggda tillgänglighets-API.

@@ -6,7 +6,7 @@ description: "Esegui il server MCP di WebdriverIO tramite il trasporto stdio pre
 
 Il server MCP di WebdriverIO supporta due modalità di trasporto: **stdio** (predefinita) e **HTTP**.
 
-## stdio (predefinita)
+## stdio (predefinito)
 
 stdio è il trasporto MCP standard. Il client AI avvia il server come processo figlio e comunica tramite stdin/stdout.
 
@@ -29,7 +29,7 @@ La modalità HTTP esegue il server come processo autonomo in ascolto su una port
 
 - Il tuo client non supporta MCP basato su sottoprocessi (ad es. l'interfaccia web di llama.cpp)
 - Vuoi condividere un'unica istanza del server tra più client
-- Stai eseguendo Codex in modalità sicura, dove l'esecuzione di sottoprocessi è limitata
+- Stai lavorando in modalità sicura di Codex, dove l'esecuzione di sottoprocessi è limitata
 - Vuoi mantenere il server in esecuzione tra più sessioni client
 
 ### Avvio in modalità HTTP
@@ -38,7 +38,7 @@ La modalità HTTP esegue il server come processo autonomo in ascolto su una port
 npx @wdio/mcp --http --port 3000
 ```
 
-Il server espone un singolo endpoint: `http://localhost:<port>/mcp`
+Il server espone un unico endpoint: `http://localhost:<port>/mcp`
 
 ### Opzioni complete
 
@@ -49,12 +49,12 @@ npx @wdio/mcp --http \
   --allowedOrigins "http://localhost:5173,https://myapp.example.com"
 ```
 
-| Flag               | Predefinito                    | Descrizione                                                                                       |
-| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `--http`           | —                              | Abilita la modalità di trasporto HTTP                                                             |
-| `--port`           | `3000`                         | Porta su cui mettersi in ascolto                                                                  |
-| `--allowedHosts`   | `localhost,127.0.0.1,::1`      | Valori consentiti dell'header `Host`, separati da virgole (protezione da DNS rebinding)            |
-| `--allowedOrigins` | _(nessuno — browser bloccati)_ | Valori `Origin` consentiti per CORS, separati da virgole. Usa `*` per consentire tutte le origini. |
+| Flag               | Predefinito                          | Descrizione                                                                                  |
+| ------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `--http`           | —                                    | Abilita la modalità di trasporto HTTP                                                        |
+| `--port`           | `3000`                               | Porta su cui mettersi in ascolto                                                             |
+| `--allowedHosts`   | `localhost,127.0.0.1,::1`            | Valori consentiti dell'header `Host`, separati da virgole (protezione dal DNS rebinding)      |
+| `--allowedOrigins` | _(nessuno — browser bloccati)_       | Valori `Origin` consentiti per CORS, separati da virgole. Usa `*` per consentire tutte le origini. |
 
 ### Sicurezza
 
@@ -62,7 +62,11 @@ npx @wdio/mcp --http \
 
 **`--allowedOrigins`** — Controlla quali origini browser possono effettuare richieste cross-origin (CORS). Per impostazione predefinita, nessuna origine browser è consentita. Questo blocca l'accesso da siti web arbitrari, pur consentendo i client non browser (strumenti CLI, client API). Imposta `*` per consentire tutte le origini, oppure elenca origini specifiche.
 
-Le richieste da client non browser (senza header `Origin`) non sono soggette al controllo CORS; si applica solo `--allowedHosts`.
+Le richieste provenienti da client non browser (senza header `Origin`) non sono soggette al controllo CORS; si applica solo `--allowedHosts`.
+
+### Dimensione delle richieste
+
+Le richieste HTTP con un body superiore a 1 MiB (1.048.576 byte) vengono rifiutate con `413 Payload too large` prima di raggiungere l'handler MCP.
 
 ## Casi d'uso
 
@@ -87,11 +91,11 @@ Nelle impostazioni di llama.cpp, aggiungi un server MCP che punti a `http://loca
 OpenAI Codex viene eseguito in un ambiente sandbox senza supporto per i sottoprocessi. Usa il trasporto HTTP in modo che Codex possa raggiungere il server MCP in esecuzione sulla tua macchina host:
 
 ```bash
-# Avvia sul tuo host
+# Start on your host
 npx @wdio/mcp --http --port 3000
 ```
 
-Nella configurazione MCP di Codex, imposta l'URL del server su `http://localhost:3000/mcp` (o l'IP del tuo host se Codex viene eseguito in una VM).
+Nella configurazione MCP di Codex, imposta l'URL del server su `http://localhost:3000/mcp` (o sull'IP del tuo host se Codex viene eseguito in una VM).
 
 ---
 
@@ -99,8 +103,8 @@ Nella configurazione MCP di Codex, imposta l'URL del server su `http://localhost
 
 Ogni richiesta HTTP crea una nuova istanza del server MCP. Ciò significa che:
 
-- I client possono riconnettersi dopo la perdita di una connessione senza errori.
+- I client possono riconnettersi dopo la caduta di una connessione senza errori.
 - Più client possono connettersi contemporaneamente (ognuno ottiene una sessione MCP indipendente).
 - Lo stato della sessione (il browser/app attivo) è condiviso tramite stato globale, non tramite lo stato del trasporto.
 
-Non c'è alcun mutex; le richieste vengono gestite in modo concorrente. Lo stato del protocollo MCP (initialize → chiamate ai tool) è gestito per singola richiesta.
+Non esiste alcun mutex; le richieste vengono gestite in modo concorrente. La gestione dello stato del protocollo MCP (initialize → chiamate ai tool) avviene per singola richiesta.

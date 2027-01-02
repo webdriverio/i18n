@@ -1,9 +1,9 @@
 ---
 id: createlocalworkerprocess
 title: Tworzenie procesu roboczego
-description: "Zapoznaj się ze schematem blokowym przedstawiającym, jak lokalny runner WebdriverIO tworzy proces roboczy (worker) do uruchomienia pliku spec."
+description: "Zapoznaj się z diagramem przepływu przedstawiającym, jak lokalny runner WebdriverIO tworzy proces roboczy do uruchomienia pliku spec."
 ---
-Ten schemat blokowy wyjaśnia, w jaki sposób tworzony jest proces roboczy (worker).
+Ten diagram przepływu wyjaśnia, w jaki sposób tworzony jest proces roboczy.
 
 ```mermaid
 graph TD

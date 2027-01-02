@@ -1,55 +1,116 @@
 ---
 id: tools
 title: टूल्स
-description: "सेशन, नेविगेशन, एलिमेंट इंटरैक्शन, स्क्रीनशॉट, जेस्चर और ऐप लाइफसाइकिल के लिए WebdriverIO MCP सर्वर द्वारा उपलब्ध कराए गए टूल्स देखें।"
+description: "सेशन, नेविगेशन, पेज स्नैपशॉट, एलिमेंट इंटरैक्शन, Electron, मॉकिंग, स्क्रीनशॉट, जेस्चर और ऐप लाइफसाइकल के लिए WebdriverIO MCP सर्वर द्वारा उपलब्ध कराए गए टूल्स देखें।"
 ---
 
-WebdriverIO MCP सर्वर कार्य के अनुसार व्यवस्थित 29 टूल्स उपलब्ध कराता है। **browser-only** चिह्नित टूल्स के लिए `platform: "browser"` सेशन आवश्यक है। **mobile-only** चिह्नित टूल्स के लिए `platform: "ios"` या `platform: "android"` आवश्यक है।
+WebdriverIO MCP सर्वर कार्य के अनुसार व्यवस्थित 42 टूल्स उपलब्ध कराता है। आपके क्लाइंट को इनमें से कौन-से टूल्स दिखते हैं, यह सक्रिय सेशन और आपके द्वारा सक्षम किए गए ग्रुप्स पर निर्भर करता है, इसलिए किसी टूल के सूचीबद्ध होने पर निर्भर रहने से पहले [टूल दृश्यता](#tool-visibility) पढ़ें। प्रत्येक सेक्शन अपने टूल्स पर लागू होने वाले किसी भी प्लेटफ़ॉर्म या ग्रुप प्रतिबंध को बताता है।
+
+`start_session`, `attach_session`, `launch_chrome`, `list_apps`, `upload_app`, `query_docs` और `enable_tools` को छोड़कर हर टूल एक वैकल्पिक `session` आर्गुमेंट भी लेता है। यह किसी लाइव सेशन को नाम देता है, या तो उस `name` से जिसके साथ वह शुरू किया गया था या उसके सेशन ID से, और डिफ़ॉल्ट सेशन का उपयोग करने के लिए आप इसे छोड़ सकते हैं। जब आप `session` पास करते हैं, या जब एक से अधिक सेशन लाइव होते हैं, तो परिणाम `[session: admin (1a2b3c4d)]` जैसी एक पंक्ति से शुरू होता है, ताकि आप जान सकें कि किस सेशन ने उत्तर दिया। सेशन-रहित टूल्स `session` नहीं लेते, क्योंकि वे या तो एक सेशन बनाते हैं या किसी सेशन का उपयोग नहीं करते।
+
+## टूल दृश्यता {#tool-visibility}
+
+हर टूल परिभाषा हर मॉडल अनुरोध के साथ भेजी जाती है, इसलिए सर्वर उन टूल्स को छिपा देता है जो अभी लागू नहीं हो सकते। तीन चीज़ें तय करती हैं कि क्या सूचीबद्ध होगा।
+
+**प्लेटफ़ॉर्म।** कुछ टूल्स केवल कुछ प्लेटफ़ॉर्म पर काम करते हैं। वे केवल तभी सूचीबद्ध होते हैं जब मेल खाने वाले प्लेटफ़ॉर्म का सेशन सक्रिय हो। जब कोई सेशन सक्रिय नहीं होता, तो ब्राउज़र सेट लागू होता है। प्रतिबंधित टूल्स ये हैं:
+
+| प्लेटफ़ॉर्म      | टूल्स                                                                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `browser`     | `select_option`, `press_key`                                                                                                                                       |
+| `electron`    | `execute_electron_script`, `trigger_electron_deeplink`, `get_accessibility_tree`, `get_elements`                                                                   |
+| `ios`, `android` | `tap_element`, `swipe`, `drag_and_drop`, `switch_context`, `get_contexts`, `rotate_device`, `hide_keyboard`, `get_app_state`, `get_elements`                    |
+
+बाकी हर टूल सभी प्लेटफ़ॉर्म पर सूचीबद्ध होता है। `get_elements` ब्राउज़र सेशन पर सूचीबद्ध नहीं होता, इसलिए वहाँ इसके बजाय `wdio://session/current/elements` रिसोर्स पढ़ें। किसी ऐसे टूल को कॉल करने पर जो सक्रिय सेशन पर लागू नहीं होता, वह चलने के बजाय एक त्रुटि लौटाता है।
+
+**ग्रुप्स।** जिन टूल्स की एजेंट्स को कम ही ज़रूरत पड़ती है, वे तब तक छिपे रहते हैं जब तक उनका ग्रुप `enable_tools` से सक्षम नहीं किया जाता। दिखाई देने के लिए किसी ग्रुप के टूल्स का वर्तमान प्लेटफ़ॉर्म से मेल खाना फिर भी आवश्यक है।
+
+| ग्रुप        | टूल्स                                                    | कवर करता है                                                                                  |
+| ------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `mocks`      | `mock`, `get_mock_calls`, `manage_mock`                  | नेटवर्क अनुरोधों या Electron APIs को मॉक करना                                                  |
+| `cookies`    | `get_cookies`, `set_cookie`, `delete_cookies`            | कुकीज़ पढ़ना, सेट करना और हटाना                                                            |
+| `device`     | `emulate_device`, `set_geolocation`                      | फ़ोन या टैबलेट का अनुकरण, नकली लोकेशन सेट करना                                            |
+| `extensions` | `open_web_extension`                                     | ब्राउज़र एक्सटेंशन इंस्टॉल करना और खोलना                                                    |
+| `attach`     | `launch_chrome`, `attach_session`                        | रिमोट डिबगिंग के साथ Chrome लॉन्च करना, चल रहे WebDriver या Appium सेशन से जुड़ना    |
+| `elements`   | `get_elements`                                           | बाउंड्स के साथ कच्ची एलिमेंट सूची                                                            |
+| `cloud-apps` | `list_apps`, `upload_app`                                | BrowserStack, Sauce Labs, TestMu, TestingBot और Digital.ai पर मोबाइल ऐप्स अपलोड करना और सूचीबद्ध करना |
+
+**सब कुछ शुरुआत में।** कुछ क्लाइंट टूल सूची परिवर्तन सूचनाओं को अनदेखा करते हैं। उनके लिए, सर्वर एनवायरनमेंट में `WDIO_MCP_TOOLS=all` सेट करें। तब हर टूल शुरुआत से सूचीबद्ध होता है, और ऊपर दिए गए प्लेटफ़ॉर्म और ग्रुप नियम अब कुछ भी नहीं छिपाते। इस मोड में `enable_tools` बिल्कुल भी रजिस्टर नहीं होता, इसलिए सर्वर 42 के बजाय 41 टूल्स उपलब्ध कराता है। किसी ऐसे टूल को कॉल करने पर जो सक्रिय सेशन पर लागू नहीं होता, फिर भी त्रुटि लौटती है।
+
+### `enable_tools`
+
+एक या अधिक ग्रुप्स के टूल्स को सूची में जोड़ता है। सक्षम किए गए ग्रुप्स सर्वर प्रोसेस के शेष समय तक सक्षम रहते हैं, और जो क्लाइंट टूल सूची परिवर्तनों का पालन करते हैं, उनमें टूल्स तुरंत दिखाई देते हैं। केवल-पढ़ने योग्य और सेशन-रहित।
+
+| पैरामीटर | टाइप                                                                                              | आवश्यक | विवरण                                            |
+| --------- | ------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| `groups`  | `"mocks" \| "cookies" \| "device" \| "extensions" \| "attach" \| "elements" \| "cloud-apps"` का array | ✓        | सक्षम करने वाले ग्रुप्स। कम से कम एक पास करें।                   |
+
+परिणाम में जोड़े गए टूल्स के नाम होते हैं। यदि अनुरोधित ग्रुप्स का कोई भी टूल वर्तमान सेशन पर लागू नहीं होता, तो यह इसके बजाय यही बताता है, उदाहरण के लिए जब आप ब्राउज़र सेशन पर `elements` सक्षम करते हैं।
+
+```js
+// ब्राउज़र सेशन के लिए मॉक्स और कुकीज़
+enable_tools({ groups: ["mocks", "cookies"] })
+```
 
 ## सेशन प्रबंधन
 
 ### `start_session`
 
-एक नया ब्राउज़र या मोबाइल ऑटोमेशन सेशन शुरू करता है। एक समय में केवल एक सक्रिय सेशन होता है; नया सेशन शुरू करने पर मौजूदा सेशन बंद हो जाता है।
+ब्राउज़र, Electron ऐप या मोबाइल ऐप सेशन शुरू करता है। डिफ़ॉल्ट रूप से यह पहले सक्रिय सेशन को बंद करता है। `onExisting: "keep"` के साथ नया सेशन पहले से लाइव सेशनों के साथ-साथ चलता है, और आप `session` आर्गुमेंट के माध्यम से `name` द्वारा उसे लक्षित करते हैं। ब्राउज़र डिफ़ॉल्ट रूप से 1280×800 पर headless चलते हैं; तुरंत कोई पेज खोलने के लिए `navigationUrl` पास करें।
 
-| पैरामीटर              | प्रकार                                                                   | आवश्यक     | डिफ़ॉल्ट          | विवरण                                                                                                                       |
-| ---------------------- | ---------------------------------------------------------------------- | ------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `platform`             | `"browser" \| "ios" \| "android"`                                      | ✓            | —                | सेशन प्लेटफ़ॉर्म                                                                                                                  |
-| `provider`             | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | —            | `"local"`        | सेशन प्रोवाइडर                                                                                                                  |
-| `browser`              | `"chrome" \| "firefox" \| "edge" \| "safari"`                          | केवल ब्राउज़र | —                | लॉन्च करने के लिए ब्राउज़र                                                                                                                 |
-| `browserVersion`       | string                                                                 | —            | latest           | ब्राउज़र संस्करण (केवल क्लाउड प्रोवाइडर, डिफ़ॉल्ट: latest)                                                                           |
-| `os`                   | string                                                                 | —            | —                | ऑपरेटिंग सिस्टम (केवल क्लाउड प्रोवाइडर, उदा. `"Windows"`, `"OS X"`)                                                               |
-| `osVersion`            | string                                                                 | —            | —                | OS संस्करण (केवल क्लाउड प्रोवाइडर, उदा. `"11"`, `"Sequoia"`)                                                                       |
-| `headless`             | boolean                                                                | —            | `true`           | ब्राउज़र को हेडलेस मोड में चलाएँ                                                                                                            |
-| `windowWidth`          | number                                                                 | —            | `1920`           | ब्राउज़र विंडो की चौड़ाई (400–3840)                                                                                                   |
-| `windowHeight`         | number                                                                 | —            | `1080`           | ब्राउज़र विंडो की ऊँचाई (400–2160)                                                                                                  |
-| `navigationUrl`        | string                                                                 | —            | —                | शुरू होने के बाद नेविगेट करने के लिए URL                                                                                                 |
-| `deviceName`           | string                                                                 | केवल मोबाइल  | —                | डिवाइस/एमुलेटर/सिम्युलेटर का नाम                                                                                                    |
-| `platformVersion`      | string                                                                 | —            | —                | OS संस्करण (उदा. `"17.0"`, `"14"`)                                                                                                |
-| `appPath`              | string                                                                 | —            | —                | `.app` / `.apk` / `.ipa` का पाथ                                                                                                  |
-| `app`                  | string                                                                 | —            | —                | ऐप URL (BrowserStack के लिए `bs://...`, Sauce Labs के लिए `storage:filename=`, TestMu के लिए `lt://...`, TestingBot app_url) या custom_id |
-| `automationName`       | `"XCUITest" \| "UiAutomator2"`                                         | —            | auto             | ऑटोमेशन ड्राइवर                                                                                                                 |
-| `autoGrantPermissions` | boolean                                                                | —            | `true`           | ऐप अनुमतियाँ स्वचालित रूप से प्रदान करें                                                                                                        |
-| `autoAcceptAlerts`     | boolean                                                                | —            | `true`           | अलर्ट स्वचालित रूप से स्वीकार करें                                                                                                                |
-| `autoDismissAlerts`    | boolean                                                                | —            | `false`          | अलर्ट स्वचालित रूप से खारिज करें                                                                                                               |
-| `appWaitActivity`      | string                                                                 | —            | —                | लॉन्च पर प्रतीक्षा करने के लिए Android activity                                                                                            |
-| `udid`                 | string                                                                 | —            | —                | iOS रियल डिवाइस UDID                                                                                                              |
-| `noReset`              | boolean                                                                | —            | —                | सेशन के बीच ऐप डेटा सुरक्षित रखें                                                                                                |
-| `fullReset`            | boolean                                                                | —            | —                | सेशन से पहले/बाद ऐप अनइंस्टॉल करें                                                                                                |
-| `newCommandTimeout`    | number                                                                 | —            | `300`            | Appium कमांड टाइमआउट (सेकंड)                                                                                                  |
-| `attach`               | boolean                                                                | —            | `false`          | CDP के माध्यम से मौजूदा Chrome से अटैच करें                                                                                                 |
-| `attachConfig`         | object                                                                 | —            | —                | CDP कनेक्शन: `{ port: 9222, host: "localhost" }`                                                                               |
-| `appiumConfig`         | object                                                                 | —            | —                | Appium सर्वर: `{ host, port, path }`                                                                                             |
-| `tunnel`               | `boolean \| "external"`                                                | —            | `false`          | लोकल टनल रूटिंग (क्लाउड प्रोवाइडर)। `true` = स्वतः-प्रारंभ, `"external"` = टनल पहले से बाहरी रूप से चल रहा है                     |
-| `reporting`            | object                                                                 | —            | —                | क्लाउड प्रोवाइडर रिपोर्टिंग लेबल: `{ project, build, session }`                                                                    |
-| `trace`                | boolean                                                                | —            | `false`          | ट्रेस रिकॉर्डिंग सक्षम करें — Playwright-संगत `.trace` zip बनाता है                                                            |
-| `region`               | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                  | —            | `"eu-central-1"` | Sauce Labs डेटा सेंटर क्षेत्र                                                                                                     |
-| `tunnelName`           | string                                                                 | —            | —                | टनल पहचानकर्ता नाम (`tunnel: "external"` के लिए आवश्यक)                                                                        |
-| `capabilities`         | object                                                                 | —            | —                | मर्ज करने के लिए अतिरिक्त रॉ capabilities                                                                                              |
+| पैरामीटर              | टाइप                                                                                                   | आवश्यक     | डिफ़ॉल्ट          | विवरण                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ | ------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                 | string                                                                                                 | —            | —                | इस सेशन का नाम, जो लाइव सेशनों में अद्वितीय हो। अन्य टूल्स से इसे `session: <name>` के साथ लक्षित करें                                                         |
+| `onExisting`           | `"close" \| "keep"`                                                                                    | —            | `"close"`        | `close` सक्रिय सेशन को बदल देता है। `keep` नए सेशन को मौजूदा सेशनों के साथ चलाता है और उसे डिफ़ॉल्ट नहीं बनाता                                |
+| `platform`             | `"browser" \| "electron" \| "ios" \| "android"`                                                        | ✓            | —                | सेशन प्लेटफ़ॉर्म                                                                                                                                             |
+| `provider`             | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai" \| "external"`    | —            | `"local"`        | सेशन प्रोवाइडर। क्लाउड प्रोवाइडर एनवायरनमेंट से क्रेडेंशियल पढ़ते हैं। `external` `webdriverConfig` से सेट किए गए W3C WebDriver एंडपॉइंट से जुड़ता है           |
+| `browser`              | `"chrome" \| "firefox" \| "edge" \| "safari"`                                                          | केवल ब्राउज़र | —                | लॉन्च करने वाला ब्राउज़र                                                                                                                                            |
+| `browserVersion`       | string                                                                                                 | —            | —                | क्लाउड प्रोवाइडर पर ब्राउज़र संस्करण; `electron` सेशन पर Electron संस्करण                                                                                                                       |
+| `os`                   | string                                                                                                 | —            | —                | ऑपरेटिंग सिस्टम (केवल क्लाउड प्रोवाइडर)। प्रोवाइडर-नेटिव; देखें [Cloud Providers](./cloud-providers#operating-system-values)                                   |
+| `osVersion`            | string                                                                                                 | —            | —                | OS संस्करण (केवल क्लाउड प्रोवाइडर)। प्रोवाइडर-नेटिव; देखें [Cloud Providers](./cloud-providers#operating-system-values)                                         |
+| `headless`             | boolean                                                                                                | —            | `true`           | ब्राउज़र को headless चलाएँ                                                                                                                                       |
+| `windowWidth`          | number                                                                                                 | —            | `1280`           | ब्राउज़र विंडो की चौड़ाई (400–3840)                                                                                                                              |
+| `windowHeight`         | number                                                                                                 | —            | `800`            | ब्राउज़र विंडो की ऊँचाई (400–2160)                                                                                                                             |
+| `navigationUrl`        | string                                                                                                 | —            | —                | शुरू होने के बाद खोलने वाला URL                                                                                                                                   |
+| `electronRootDir`      | string                                                                                                 | सशर्त  | —                | Electron ऐप का प्रोजेक्ट रूट, जिसका उपयोग Electron Builder या Forge कॉन्फ़िगरेशन खोजने के लिए होता है। Electron सेशनों को इसकी या `capabilities["wdio:electronServiceOptions"].appBinaryPath` / `.appEntryPoint` की आवश्यकता होती है                                                                       |
+| `electronDeeplinkScheme` | string                                                                                               | —            | —                | कोलन के बिना URI स्कीम, जैसे `"myapp"`। `trigger_electron_deeplink` चलाने से पहले आवश्यक। लोअरकेस में संग्रहीत होती है                                   |
+| `deviceName`           | string                                                                                                 | केवल मोबाइल  | —                | डिवाइस, एमुलेटर या सिम्युलेटर का नाम                                                                                                                           |
+| `deviceQuery`          | string                                                                                                 | —            | —                | Digital.ai मोबाइल डिवाइस क्वेरी                                                                                                                               |
+| `platformVersion`      | string                                                                                                 | —            | —                | मोबाइल OS संस्करण (जैसे `"17.0"`, `"14"`)                                                                                                                    |
+| `appPath`              | string                                                                                                 | —            | —                | इंस्टॉल करने के लिए लोकल `.app`, `.apk` या `.ipa`                                                                                                                    |
+| `app`                  | string                                                                                                 | —            | —                | `upload_app` से प्राप्त क्लाउड ऐप URL: `bs://…` (BrowserStack), `storage:filename=…` (Sauce Labs), `lt://…` (TestMu), `tb://…` (TestingBot), या `cloud:<name>` (Digital.ai) |
+| `automationName`       | `"XCUITest" \| "UiAutomator2"`                                                                         | —            | —                | ऑटोमेशन ड्राइवर (केवल मोबाइल)                                                                                                                              |
+| `autoGrantPermissions` | boolean                                                                                                | —            | `true`           | ऐप अनुमतियाँ स्वतः प्रदान करें (केवल मोबाइल)                                                                                                                     |
+| `autoAcceptAlerts`     | boolean                                                                                                | —            | `true`           | अलर्ट स्वतः स्वीकार करें (केवल मोबाइल)                                                                                                                             |
+| `autoDismissAlerts`    | boolean                                                                                                | —            | —                | अलर्ट स्वतः खारिज करें (केवल मोबाइल)                                                                                                                            |
+| `appWaitActivity`      | string                                                                                                 | —            | —                | लॉन्च पर जिस Android activity की प्रतीक्षा करनी है                                                                                                                       |
+| `udid`                 | string                                                                                                 | —            | —                | iOS वास्तविक डिवाइस UDID                                                                                                                                         |
+| `noReset`              | boolean                                                                                                | —            | —                | सेशनों के बीच ऐप डेटा सुरक्षित रखें                                                                                                                           |
+| `fullReset`            | boolean                                                                                                | —            | —                | सेशन से पहले और बाद में ऐप अनइंस्टॉल करें                                                                                                                   |
+| `newCommandTimeout`    | number                                                                                                 | —            | `300`            | Appium कमांड टाइमआउट (सेकंड)                                                                                                                             |
+| `attach`               | boolean                                                                                                | —            | `false`          | `attachConfig` का उपयोग करके CDP के माध्यम से चल रहे Chrome से जुड़ें। पहले `launch_chrome` चलाएँ                                                                         |
+| `attachConfig`         | object                                                                                                 | —            | `{ port: 9222, host: "localhost" }` | CDP कनेक्शन। अनुपलब्ध कुंजियाँ इन डिफ़ॉल्ट पर वापस जाती हैं                                                                                    |
+| `webdriverConfig`      | object                                                                                                 | केवल `external` | `{ protocol: "http", hostname: "127.0.0.1", port: 4445, path: "/" }` | `provider: "external"` के लिए W3C WebDriver एंडपॉइंट। अनुपलब्ध कुंजियाँ इन डिफ़ॉल्ट पर वापस जाती हैं                       |
+| `appiumConfig`         | object                                                                                                 | —            | —                | लोकल Appium सर्वर: `{ host, port, path, protocol }`                                                                                                        |
+| `tunnel`               | `boolean \| "external"`                                                                                | —            | `false`          | क्लाउड प्रोवाइडर। `true` एक टनल शुरू करता है, `"external"` पहले से चल रही टनल का उपयोग करता है                                                                       |
+| `tunnelName`           | string                                                                                                 | —            | —                | टनल पहचानकर्ता नाम                                                                                                                                       |
+| `reporting`            | object                                                                                                 | —            | —                | क्लाउड प्रोवाइडर रिपोर्टिंग लेबल: `{ project, build, session }`                                                                                              |
+| `trace`                | boolean                                                                                                | —            | `false`          | `close_session` पर `.trace/` में Playwright-संगत ट्रेस zip सहेजें                                                                                       |
+| `networkLogs`          | `"none" \| "failures" \| "all"`                                                                        | —            | `"none"`         | लोकल Chromium परफ़ॉर्मेंस लॉग कैप्चर। सेट होने पर डिफ़ॉल्ट `WDIO_MCP_NETWORK_LOGS` से आता है                                                             |
+| `region`               | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                                  | —            | `"eu-central-1"` | Sauce Labs डेटा सेंटर क्षेत्र                                                                                                                                |
+| `capabilities`         | object                                                                                                 | —            | —                | मर्ज करने के लिए अतिरिक्त कच्ची capabilities, जैसे `"wdio:electronServiceOptions"`                                                                                   |
 
 ```js
 // लोकल Chrome ब्राउज़र
 start_session({ platform: "browser", browser: "chrome" })
+
+// एक नामित ब्राउज़र सेशन जो सक्रिय सेशन के साथ-साथ चलता है
+start_session({ platform: "browser", browser: "chrome", name: "admin", onExisting: "keep" })
+
+// WebDriver BiDi वाला ब्राउज़र सेशन, जो mocks, emulate_device और open_web_extension के लिए आवश्यक है
+start_session({ platform: "browser", browser: "chrome", capabilities: { webSocketUrl: true } })
+
+// Electron ऐप, trigger_electron_deeplink के लिए डीपलिंक स्कीम के साथ
+start_session({ platform: "electron", electronRootDir: "/path/to/app", electronDeeplinkScheme: "myapp" })
 
 // iOS सिम्युलेटर
 start_session({ platform: "ios", deviceName: "iPhone 16", platformVersion: "18.0", appPath: "/path/to/app.app" })
@@ -66,57 +127,89 @@ start_session({ platform: "browser", provider: "testmu", browser: "chrome", os: 
 // TestingBot ब्राउज़र
 start_session({ platform: "browser", provider: "testingbot", browser: "chrome", os: "Windows", osVersion: "11" })
 
+// Digital.ai Android
+start_session({ platform: "android", provider: "digitalai", app: "cloud:<name>" })
+
 // टनल के साथ क्लाउड प्रोवाइडर
 start_session({ platform: "browser", provider: "browserstack", browser: "chrome", tunnel: true })
 
-// मौजूदा Chrome से अटैच करें (launch_chrome के बाद)
+// मौजूदा Chrome से जुड़ें (launch_chrome के बाद; attach ग्रुप सक्षम होना चाहिए)
 start_session({ platform: "browser", browser: "chrome", attach: true })
+```
+
+---
+
+### `attach_session`
+
+नया सेशन बनाए बिना, ID द्वारा किसी मौजूदा रिमोट WebDriver या Appium सेशन से जुड़ता है। जब तक आप `onExisting: "keep"` पास नहीं करते, यह सक्रिय सेशन को बंद कर देता है। केवल `name` दिए जाने पर, `sessionId` के बिना, यह उस नाम के तहत पहले से लाइव सेशन को खोजता है। नाम इस सर्वर प्रोसेस तक सीमित होते हैं। बाहरी रूप से प्रबंधित सेशन बंद होने पर डिफ़ॉल्ट रूप से समाप्त होने के बजाय अलग (detach) हो जाता है। सेशन-रहित और `enable_tools({ groups: ["attach"] })` तक छिपा रहता है। Electron सेशनों से नहीं जुड़ा जा सकता।
+
+| पैरामीटर       | टाइप                                                                                           | आवश्यक | डिफ़ॉल्ट   | विवरण                                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------- | -------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionId`     | string                                                                                         | —        | —         | मौजूदा रिमोट WebDriver या Appium सेशन ID। आवश्यक, जब तक आप केवल `name` द्वारा किसी लाइव सेशन को नहीं खोजते                                   |
+| `name`          | string                                                                                         | —        | —         | वह नाम जिसके तहत सेशन रजिस्टर करना है, या `sessionId` छोड़े जाने पर खोजे जाने वाले लाइव सेशन का नाम                                    |
+| `onExisting`    | `"close" \| "keep"`                                                                            | —        | `"close"` | `close` सक्रिय सेशन को बदल देता है। `keep` जुड़े हुए सेशन को मौजूदा सेशनों के साथ चलाता है                                           |
+| `provider`      | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai" \| "external"` | —        | `"local"` | मौजूदा सेशन को होस्ट करने वाला प्रोवाइडर। कस्टम W3C WebDriver एंडपॉइंट के लिए `"external"` का उपयोग करें                                                 |
+| `platform`      | `"browser" \| "ios" \| "android"`                                                              | `sessionId` के साथ | —    | मौजूदा सेशन का प्लेटफ़ॉर्म                                                                                                             |
+| `browser`       | `"chrome" \| "firefox" \| "edge" \| "safari"`                                                  | —        | `"chrome"` | लोकल कमांड रजिस्ट्रेशन के लिए ब्राउज़र (केवल ब्राउज़र प्लेटफ़ॉर्म)                                                                              |
+| `automationName` | `"XCUITest" \| "UiAutomator2"`                                                                | —        | —         | लोकल कमांड रजिस्ट्रेशन के लिए Appium ऑटोमेशन ड्राइवर (केवल मोबाइल)                                                                        |
+| `webdriverConfig` | object                                                                                        | —        | `{ hostname: "127.0.0.1", port: 4445, path: "/", protocol: "http" }` | W3C WebDriver एंडपॉइंट, `provider: "external"` के साथ                                                    |
+| `appiumConfig`  | object                                                                                         | —        | —         | Appium सर्वर कनेक्शन (केवल लोकल प्रोवाइडर): `{ host, port, path, protocol }`                                                            |
+| `region`        | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                          | —        | `"eu-central-1"` | Sauce Labs क्षेत्र, `provider: "saucelabs"` के साथ                                                                                       |
+| `trace`         | boolean                                                                                        | —        | `false`   | आगामी कमांड्स के लिए ट्रेस रिकॉर्ड करें, जो `close_session` पर `.trace/` में सहेजा जाता है                                                               |
+| `capabilities`  | object                                                                                         | —        | —         | लोकल रूप से सही ब्राउज़र या Appium कमांड सतह रजिस्टर करने के लिए उपयोग की जाने वाली capabilities। इन्हें रिमोट एंडपॉइंट पर नहीं भेजा जाता                |
+
+```js
+// लोकल Appium सर्वर पर पहले से चल रहे सेशन से जुड़ें
+attach_session({ sessionId: "abc123", platform: "android", automationName: "UiAutomator2", name: "device" })
+
+// किसी नाम के तहत पहले से लाइव सेशन को खोजें
+attach_session({ name: "device" })
 ```
 
 ---
 
 ### `close_session`
 
-वर्तमान सेशन को बंद करता है या उससे डिटैच करता है।
+वर्तमान सेशन को बंद करता है या उससे अलग हो जाता है।
 
-| पैरामीटर | प्रकार    | आवश्यक | डिफ़ॉल्ट | विवरण                                                    |
+| पैरामीटर | टाइप    | आवश्यक | डिफ़ॉल्ट | विवरण                                                    |
 | --------- | ------- | -------- | ------- | -------------------------------------------------------------- |
-| `detach`  | boolean | —        | `false` | समाप्त किए बिना डिस्कनेक्ट करें (Appium पर ऐप की स्थिति सुरक्षित रखता है) |
+| `detach`  | boolean | —        | `false` | समाप्त किए बिना डिस्कनेक्ट करें (Appium पर ऐप स्थिति सुरक्षित रखता है) |
 
-`noReset: true` के साथ शुरू किए गए सेशन डिफ़ॉल्ट रूप से स्वतः डिटैच होते हैं।
+`noReset: true` के साथ शुरू किए गए सेशन डिफ़ॉल्ट रूप से स्वतः अलग हो जाते हैं।
 
 ---
 
 ### `launch_chrome`
 
-रिमोट डिबगिंग सक्षम के साथ एक Chrome इंस्टेंस तैयार करता है ताकि `start_session({ attach: true })` कनेक्ट हो सके। दो मोड:
+रिमोट डिबगिंग सक्षम के साथ एक Chrome इंस्टेंस तैयार करता है ताकि `start_session({ attach: true })` कनेक्ट हो सके। सेशन-रहित और `enable_tools({ groups: ["attach"] })` तक छिपा रहता है। दो मोड:
 
-- `newInstance` (डिफ़ॉल्ट): एक अलग प्रोफ़ाइल डायरेक्टरी का उपयोग करके आपके मौजूदा Chrome के साथ-साथ Chrome खोलता है; आपका वर्तमान सेशन अप्रभावित रहता है।
-- `freshSession`: एक खाली प्रोफ़ाइल (कोई कुकीज़ नहीं, कोई लॉगिन नहीं) के साथ Chrome लॉन्च करता है। कुकीज़ और लॉगिन साथ लाने के लिए `copyProfileFiles: true` का उपयोग करें।
+- `newInstance` (डिफ़ॉल्ट): एक अलग प्रोफ़ाइल डायरेक्टरी का उपयोग करके आपके मौजूदा Chrome के साथ Chrome खोलता है; आपका वर्तमान सेशन अप्रभावित रहता है।
+- `freshSession`: खाली प्रोफ़ाइल (कोई कुकीज़ नहीं, कोई लॉगिन नहीं) के साथ Chrome लॉन्च करता है। कुकीज़ और लॉगिन साथ ले जाने के लिए `copyProfileFiles: true` का उपयोग करें।
 
-| पैरामीटर          | प्रकार                              | आवश्यक | डिफ़ॉल्ट         | विवरण                                                      |
+| पैरामीटर          | टाइप                              | आवश्यक | डिफ़ॉल्ट         | विवरण                                                      |
 | ------------------ | --------------------------------- | -------- | --------------- | ---------------------------------------------------------------- |
 | `port`             | number                            | —        | `9222`          | रिमोट डिबगिंग पोर्ट                                            |
 | `mode`             | `"newInstance" \| "freshSession"` | —        | `"newInstance"` | लॉन्च मोड                                                      |
 | `copyProfileFiles` | boolean                           | —        | `false`         | Chrome Default प्रोफ़ाइल (कुकीज़, लॉगिन) को डिबग सेशन में कॉपी करें |
 
-इस टूल के सफल होने के बाद, `start_session({ platform: "browser", browser: "chrome", attach: true })` को कॉल करें।
+इस टूल के सफल होने के बाद, `start_session({ platform: "browser", browser: "chrome", attach: true })` कॉल करें।
 
-## नेविगेशन और टैब
+## नेविगेशन और टैब्स
 
 ### `navigate`
 
-वर्तमान टैब में एक URL लोड करता है और पेज लोड इवेंट की प्रतीक्षा करता है। पेज की स्थिति (DOM, JS runtime) रीसेट करता है। **Browser-only.**
+वर्तमान टैब में एक URL लोड करता है और पेज लोड इवेंट की प्रतीक्षा करता है। पेज स्थिति (DOM, JS रनटाइम) रीसेट करता है। **केवल ब्राउज़र।**
 
-| पैरामीटर | प्रकार   | आवश्यक | विवरण        |
+| पैरामीटर | टाइप   | आवश्यक | विवरण        |
 | --------- | ------ | -------- | ------------------ |
-| `url`     | string | ✓        | नेविगेट करने के लिए URL |
+| `url`     | string | ✓        | जिस URL पर नेविगेट करना है |
 
 ---
 
 ### `get_tabs`
 
-सभी ब्राउज़र टैब को handle, शीर्षक, URL और कौन सा सक्रिय है, के साथ सूचीबद्ध करता है। लक्ष्य handle खोजने के लिए `switch_tab` से पहले उपयोग करें। **Browser-only.**
+सभी ब्राउज़र टैब्स को हैंडल, शीर्षक, URL और कौन-सा सक्रिय है, के साथ सूचीबद्ध करता है। लक्ष्य हैंडल खोजने के लिए `switch_tab` से पहले उपयोग करें। **केवल ब्राउज़र।**
 
 कोई पैरामीटर नहीं।
 
@@ -124,33 +217,33 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ### `switch_tab`
 
-विंडो handle या 0-आधारित इंडेक्स द्वारा किसी ब्राउज़र टैब पर फ़ोकस करता है। बाद के सभी टूल कॉल नए सक्रिय टैब पर काम करते हैं। **Browser-only.**
+विंडो हैंडल या 0-आधारित इंडेक्स द्वारा किसी ब्राउज़र टैब पर फ़ोकस करता है। आगामी सभी टूल कॉल नए सक्रिय टैब पर काम करती हैं। **केवल ब्राउज़र।**
 
-| पैरामीटर | प्रकार   | आवश्यक | विवरण                |
+| पैरामीटर | टाइप   | आवश्यक | विवरण                |
 | --------- | ------ | -------- | -------------------------- |
-| `handle`  | string | —        | स्विच करने के लिए विंडो handle |
+| `handle`  | string | —        | जिस विंडो हैंडल पर स्विच करना है |
 | `index`   | number | —        | 0-आधारित टैब इंडेक्स (≥ 0)    |
 
-`handle` या `index` में से कोई एक प्रदान करें। handles `get_tabs` या `wdio://session/current/tabs` से प्राप्त करें।
+या तो `handle` या `index` प्रदान करें। हैंडल `get_tabs` या `wdio://session/current/tabs` से प्राप्त करें।
 
 ---
 
 ### `switch_frame`
 
-CSS/XPath सेलेक्टर द्वारा WebDriver फ़्रेम कॉन्टेक्स्ट को किसी iframe में स्विच करता है, या सेलेक्टर छोड़ने पर वापस टॉप-लेवल पर। परिवर्तन बने रहते हैं; जब तक आप वापस स्विच नहीं करते, बाद के सभी `click_element`, `set_value`, `get_elements` कॉल स्विच किए गए फ़्रेम के भीतर काम करते हैं। iframe के लिए 5s तक प्रतीक्षा करता है। **Browser-only.**
+CSS/XPath सेलेक्टर द्वारा WebDriver फ़्रेम संदर्भ को किसी iframe में स्विच करता है, या सेलेक्टर छोड़े जाने पर टॉप-लेवल पर वापस ले जाता है। परिवर्तन बने रहते हैं; आगामी सभी `click_element`, `set_value`, `get_elements` कॉल तब तक स्विच किए गए फ़्रेम के भीतर काम करती हैं जब तक आप वापस स्विच नहीं करते। iframe के लिए 5s तक प्रतीक्षा करता है। **केवल ब्राउज़र।**
 
-| पैरामीटर  | प्रकार   | आवश्यक | विवरण                                                                            |
+| पैरामीटर  | टाइप   | आवश्यक | विवरण                                                                            |
 | ---------- | ------ | -------- | -------------------------------------------------------------------------------------- |
 | `selector` | string | —        | iframe एलिमेंट के लिए CSS/XPath सेलेक्टर। टॉप-लेवल फ़्रेम पर वापस स्विच करने के लिए छोड़ दें। |
 
 ```js
-// किसी iframe में स्विच करें
+// एक iframe में स्विच करें
 switch_frame({ selector: "#my-iframe" })
 
-// iframe के अंदर एलिमेंट्स के साथ इंटरैक्ट करें
+// iframe के अंदर के एलिमेंट्स के साथ इंटरैक्ट करें
 click_element({ selector: "button.submit" })
 
-// वापस टॉप-लेवल पर स्विच करें
+// टॉप-लेवल पर वापस स्विच करें
 switch_frame()
 ```
 
@@ -158,47 +251,117 @@ switch_frame()
 
 ### `click_element`
 
-किसी एलिमेंट के मौजूद होने की प्रतीक्षा करता है, उसे स्क्रॉल करके दृश्य में लाता है, और उस पर क्लिक करता है। ब्राउज़र और मोबाइल दोनों पर काम करता है। iOS पर `tap_element` को प्राथमिकता दें; `click_element` को कभी-कभी नेटिव लेयर द्वारा अनदेखा कर दिया जाता है।
+किसी एलिमेंट पर क्लिक करता है। वेब पेजों पर परिणाम बताता है कि क्या बदला: refs के साथ नए एलिमेंट्स, या नया पेज। ऐप्स में ऐसा नहीं होता, इसलिए नई स्क्रीन देखने के लिए स्नैपशॉट लें। लगातार कई चरण एक ही `perform_actions` कॉल में होने चाहिए।
 
-| पैरामीटर      | प्रकार    | आवश्यक | डिफ़ॉल्ट | विवरण                              |
-| -------------- | ------- | -------- | ------- | ---------------------------------------- |
-| `selector`     | string  | ✓        | —       | CSS, XPath, या टेक्स्ट सेलेक्टर             |
-| `scrollToView` | boolean | —        | `true`  | क्लिक करने से पहले एलिमेंट को स्क्रॉल करके दृश्य में लाएँ |
-| `timeout`      | number  | —        | —       | अधिकतम प्रतीक्षा समय (ms)                       |
+| पैरामीटर  | टाइप   | आवश्यक | डिफ़ॉल्ट | विवरण                                                                                            |
+| ---------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `selector` | string | ✓        | —       | `snapshot` से प्राप्त ref (जैसे `e12`), या CSS, XPath, `button=Exact text` या `a*=Partial text` सेलेक्टर  |
 
 ---
 
 ### `set_value`
 
-किसी input या textarea को खाली करता है और दिया गया टेक्स्ट टाइप करता है। हमेशा मौजूदा सामग्री को बदल देता है।
+किसी input या textarea का टेक्स्ट बदलता है। वेब पेजों पर परिणाम बताता है कि क्या बदला। ऐप्स में ऐसा नहीं होता, इसलिए नई स्क्रीन देखने के लिए स्नैपशॉट लें। कई फ़ील्ड भरने के लिए, या भरने के बाद क्लिक करने के लिए, एक ही `perform_actions` कॉल का उपयोग करें।
 
-| पैरामीटर      | प्रकार    | आवश्यक | डिफ़ॉल्ट | विवरण                            |
-| -------------- | ------- | -------- | ------- | -------------------------------------- |
-| `selector`     | string  | ✓        | —       | CSS, XPath, या टेक्स्ट सेलेक्टर           |
-| `value`        | string  | ✓        | —       | टाइप करने के लिए टेक्स्ट                           |
-| `scrollToView` | boolean | —        | `true`  | टाइप करने से पहले एलिमेंट को स्क्रॉल करके दृश्य में लाएँ |
-| `timeout`      | number  | —        | —       | अधिकतम प्रतीक्षा समय (ms)                     |
+| पैरामीटर  | टाइप   | आवश्यक | डिफ़ॉल्ट | विवरण                                                                                            |
+| ---------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `selector` | string | ✓        | —       | `snapshot` से प्राप्त ref (जैसे `e12`), या CSS, XPath, `button=Exact text` या `a*=Partial text` सेलेक्टर  |
+| `value`    | string | ✓        | —       | एलिमेंट में दर्ज करने वाला टेक्स्ट                                                                         |
+
+---
+
+### `select_option`
+
+किसी `<select>` के विकल्प को उसके टेक्स्ट द्वारा चुनता है। परिणाम बताता है कि पेज पर क्या बदला। **केवल ब्राउज़र।**
+
+| पैरामीटर  | टाइप   | आवश्यक | विवरण                                                       |
+| ---------- | ------ | -------- | ----------------------------------------------------------------- |
+| `selector` | string | ✓        | `snapshot` से प्राप्त ref (जैसे `e12`), या `<select>` का सेलेक्टर |
+| `value`    | string | ✓        | चुनने वाले विकल्प का टेक्स्ट                                             |
+
+---
+
+### `press_key`
+
+फ़ोकस किए गए एलिमेंट में कोई कुंजी या संयोजन दबाता है, जैसे `Enter`, `Tab`, `Escape` या `Control+a`। परिणाम बताता है कि पेज पर क्या बदला। **केवल ब्राउज़र।**
+
+| पैरामीटर | टाइप    | आवश्यक | डिफ़ॉल्ट | विवरण                                                  |
+| --------- | ------- | -------- | ------- | ------------------------------------------------------------ |
+| `keys`    | string  | ✓        | —       | कुंजी या संयोजन                                           |
+| `times`   | number  | —        | —       | इसे इतनी बार दबाएँ, जैसे किसी स्लाइडर को खिसकाने के लिए (1–100)      |
+
+---
+
+### `perform_actions`
+
+पेज या ऐप स्क्रीन पर एक ही कॉल में कई क्रियाएँ चलाता है, जैसे कोई फ़ॉर्म भरना और फिर उसे सबमिट करना। वेब पेजों पर यह लौटाता है कि प्रत्येक चरण ने क्या बदला। प्रति चरण एक टूल कॉल भेजने के बजाय किसी अनुक्रम के हर चरण को एक ही कॉल में रखें।
+
+`actions` की प्रत्येक प्रविष्टि इनमें से एक `action` मान देती है: `click`, `fill`, `select`, `check`, `uncheck` या `press`। `value` `fill` के लिए टेक्स्ट, `select` के लिए विकल्प और `press` के लिए कुंजियाँ है। `times` केवल `press` पर लागू होता है।
+
+रन पहली विफलता पर रुक जाता है, जब कोई चरण नया पेज लोड करता है, या किसी ऐसे click, select, check या uncheck के बाद आने वाले key press से पहले जिसने पेज बदल दिया हो। नए परिणाम के refs के साथ आगे बढ़ें। जिन चरणों का वर्तमान सेशन समर्थन नहीं करता, उन्हें किसी भी चरण के चलने से पहले अस्वीकार कर दिया जाता है।
+
+| पैरामीटर           | टाइप     | आवश्यक | डिफ़ॉल्ट | विवरण                                                                 |
+| ------------------- | -------- | -------- | ------- | --------------------------------------------------------------------------- |
+| `actions`           | object[] | ✓        | —       | क्रम में चलाए जाने वाले चरण। कम से कम एक                                         |
+| `actions[].action`  | string   | ✓        | —       | `"click" \| "fill" \| "select" \| "check" \| "uncheck" \| "press"`          |
+| `actions[].selector` | string  | —        | —       | Ref (जैसे `e12`) या सेलेक्टर। `press` द्वारा उपयोग नहीं किया जाता                           |
+| `actions[].value`   | string   | —        | —       | `fill` के लिए टेक्स्ट, `select` के लिए विकल्प, `press` के लिए कुंजियाँ                      |
+| `actions[].times`   | number   | —        | —       | केवल `press`: दोहराव संख्या (1–100)                                          |
+
+```js
+perform_actions({ actions: [
+  { action: "fill", selector: "e4", value: "ada@example.com" },
+  { action: "fill", selector: "e5", value: "correct horse" },
+  { action: "click", selector: "e6" },
+] })
+```
 
 ---
 
 ### `scroll`
 
-पेज को कुछ पिक्सेल तक स्क्रॉल करता है। **Browser-only.** मोबाइल के लिए `swipe` का उपयोग करें।
+पेज को कुछ पिक्सेल तक स्क्रॉल करता है। **केवल ब्राउज़र।** मोबाइल के लिए `swipe` का उपयोग करें।
 
-| पैरामीटर   | प्रकार             | आवश्यक | डिफ़ॉल्ट | विवरण      |
+| पैरामीटर   | टाइप             | आवश्यक | डिफ़ॉल्ट | विवरण      |
 | ----------- | ---------------- | -------- | ------- | ---------------- |
 | `direction` | `"up" \| "down"` | ✓        | —       | स्क्रॉल दिशा |
-| `pixels`    | number           | —        | `500`   | स्क्रॉल करने के लिए पिक्सेल |
+| `pixels`    | number           | —        | `500`   | स्क्रॉल करने वाले पिक्सेल |
 
 ## एलिमेंट विश्लेषण
 
+### `snapshot`
+
+पेज या ऐप स्क्रीन को refs के साथ एक accessibility tree के रूप में लौटाता है, जैसे `button "Save" [ref=e3]`। यह किसी पेज को पढ़ने का प्राथमिक तरीका है: एक स्नैपशॉट लें, फिर `e12` जैसा ref `click_element`, `set_value`, `select_option` या `perform_actions` को पास करें। नवीनतम परिणाम के refs तब तक मान्य रहते हैं जब तक पेज नहीं बदलता।
+
+डिफ़ॉल्ट रूप से स्नैपशॉट केवल इंटरैक्टिव एलिमेंट्स सूचीबद्ध करता है और सादा टेक्स्ट छोड़ देता है। टेक्स्ट शामिल करने के लिए `full: true` पास करें। पेज के केवल उन हिस्सों को उनके refs के साथ लौटाने के लिए जिनमें टेक्स्ट है, `find` पास करें। स्नैपशॉट को स्क्रीन पर दिख रही चीज़ों तक सीमित करने के लिए `viewport: true` पास करें। `find` को `viewport` के साथ नहीं जोड़ा जा सकता। स्नैपशॉट की सीमा 12,000 वर्ण है, इसलिए किसी बड़े पेज को सीमित करने के लिए `find` या `scope` का उपयोग करें।
+
+| पैरामीटर  | टाइप    | आवश्यक | डिफ़ॉल्ट | विवरण                                                                    |
+| ---------- | ------- | -------- | ------- | ------------------------------------------------------------------------------ |
+| `find`     | string  | —        | —       | खोजने वाला टेक्स्ट। पेज के केवल मेल खाने वाले हिस्से refs के साथ लौटाता है       |
+| `full`     | boolean | —        | `false` | केवल इंटरैक्टिव एलिमेंट्स ही नहीं, टेक्स्ट भी शामिल करें                                    |
+| `scope`    | string  | —        | —       | केवल इस ref या सेलेक्टर के नीचे का हिस्सा                                       |
+| `viewport` | boolean | —        | `false` | केवल स्क्रीन पर दिखने वाला हिस्सा (`find` के साथ नहीं)                              |
+
+```js
+// पेज पढ़ें, फिर परिणाम से प्राप्त ref पर कार्रवाई करें
+snapshot()
+click_element({ selector: "e12" })
+
+// पेज का वह हिस्सा खोजें जिसमें कोई शब्द उल्लिखित है
+snapshot({ find: "Shipping address" })
+```
+
+---
+
 ### `get_elements`
 
-वर्तमान पेज पर इंटरैक्ट करने योग्य एलिमेंट्स को उपयोग के लिए तैयार सेलेक्टर्स के साथ लौटाता है। सामान्य जानकारी के लिए `wdio://session/current/elements` रिसोर्स को प्राथमिकता दें; जब आपको फ़िल्टरिंग या पेजिनेशन की आवश्यकता हो तब इस टूल का उपयोग करें।
+वर्तमान पेज पर उपयोग के लिए तैयार सेलेक्टर्स के साथ इंटरैक्ट करने योग्य एलिमेंट्स लौटाता है। सामान्य जानकारी के लिए `wdio://session/current/elements` रिसोर्स को प्राथमिकता दें; जब आपको फ़िल्टरिंग या पेजिनेशन की आवश्यकता हो तो इस टूल का उपयोग करें।
 
-| पैरामीटर           | प्रकार    | आवश्यक | डिफ़ॉल्ट | विवरण                                 |
+**प्लेटफ़ॉर्म:** केवल `ios`, `android` और `electron` सेशनों पर सूचीबद्ध। यह ब्राउज़र सेशनों पर सूचीबद्ध नहीं होता। **ग्रुप:** `elements`, इसलिए पहले इसे `enable_tools({ groups: ["elements"] })` से सक्षम करें।
+
+| पैरामीटर           | टाइप    | आवश्यक | डिफ़ॉल्ट | विवरण                                 |
 | ------------------- | ------- | -------- | ------- | ------------------------------------------- |
-| `inViewportOnly`    | boolean | —        | `false` | केवल viewport में दिखाई देने वाले एलिमेंट्स लौटाएँ       |
+| `inViewportOnly`    | boolean | —        | `false` | केवल viewport में दिखने वाले एलिमेंट्स लौटाएँ       |
 | `includeContainers` | boolean | —        | `false` | कंटेनर एलिमेंट्स (divs, sections) शामिल करें |
 | `includeBounds`     | boolean | —        | `false` | बाउंडिंग बॉक्स निर्देशांक शामिल करें            |
 | `limit`             | number  | —        | `0`     | लौटाए जाने वाले अधिकतम एलिमेंट्स (0 = असीमित)      |
@@ -208,29 +371,31 @@ switch_frame()
 
 ### `get_accessibility_tree`
 
-रोल, नाम और सेलेक्टर्स के साथ पेज का accessibility tree लौटाता है। फ़िल्टरिंग और पेजिनेशन का समर्थन करता है। **Browser-only.**
+roles, नामों और सेलेक्टर्स के साथ accessibility tree लौटाता है। फ़िल्टरिंग और पेजिनेशन का समर्थन करता है। **Electron सेशनों पर सूचीबद्ध:** [टूल दृश्यता](#tool-visibility) में प्लेटफ़ॉर्म प्रतिबंध इसे केवल `electron` सेशनों पर सूचीबद्ध करता है। यह किसी भी वेब संदर्भ में काम करता है, इसलिए `WDIO_MCP_TOOLS=all` के साथ यह ब्राउज़र सेशनों पर भी चलता है; यह नेटिव iOS और Android को अस्वीकार करता है।
 
-| पैरामीटर | प्रकार     | आवश्यक | डिफ़ॉल्ट | विवरण                                                |
+| पैरामीटर | टाइप     | आवश्यक | डिफ़ॉल्ट | विवरण                                                |
 | --------- | -------- | -------- | ------- | ---------------------------------------------------------- |
 | `limit`   | number   | —        | `0`     | लौटाए जाने वाले अधिकतम नोड्स (0 = असीमित)                        |
 | `offset`  | number   | —        | `0`     | छोड़े जाने वाले नोड्स (पेजिनेशन)                                 |
-| `roles`   | string[] | —        | —       | ARIA roles द्वारा फ़िल्टर करें, उदा. `["button", "link", "heading"]` |
+| `roles`   | string[] | —        | —       | ARIA roles द्वारा फ़िल्टर करें, जैसे `["button", "link", "heading"]` |
 
 ## स्क्रीनशॉट
 
 ### `get_screenshot`
 
-वर्तमान पेज या स्क्रीन का स्क्रीनशॉट लेता है। एक base64-एन्कोडेड इमेज लौटाता है, जिसे मॉडल कॉन्टेक्स्ट सीमाओं (अधिकतम 1 MB, अधिकतम 2000px) के भीतर रहने के लिए स्वचालित रूप से रीसाइज़ और कंप्रेस किया जाता है।
+वर्तमान पेज या स्क्रीन का स्क्रीनशॉट लेता है। एक base64-एन्कोडेड इमेज लौटाता है, जो मॉडल संदर्भ सीमाओं के भीतर रहने के लिए स्वचालित रूप से रीसाइज़ और कंप्रेस की जाती है (अधिकतम 1 MB, अधिकतम 2000px)।
 
-कोई पैरामीटर नहीं। एलिमेंट खोजने के लिए स्क्रीनशॉट के बजाय `wdio://session/current/elements` को प्राथमिकता दें; यह तेज़ है और बहुत कम टोकन का उपयोग करता है। विज़ुअल सत्यापन या लेआउट डिबगिंग के लिए स्क्रीनशॉट का उपयोग करें।
+कोई पैरामीटर नहीं। एलिमेंट खोजने के लिए स्क्रीनशॉट के बजाय `wdio://session/current/elements` को प्राथमिकता दें; यह तेज़ है और बहुत कम टोकन का उपयोग करता है। दृश्य सत्यापन या लेआउट डिबग करने के लिए स्क्रीनशॉट का उपयोग करें।
 
 ## कुकी प्रबंधन
 
+कुकी टूल्स `enable_tools({ groups: ["cookies"] })` तक छिपे रहते हैं।
+
 ### `get_cookies`
 
-वर्तमान सेशन की सभी कुकीज़, या नाम द्वारा एक कुकी लौटाता है। **Browser-only.**
+वर्तमान सेशन की सभी कुकीज़, या नाम द्वारा एक कुकी लौटाता है। **केवल ब्राउज़र।**
 
-| पैरामीटर | प्रकार   | आवश्यक | विवरण                              |
+| पैरामीटर | टाइप   | आवश्यक | विवरण                              |
 | --------- | ------ | -------- | ---------------------------------------- |
 | `name`    | string | —        | कुकी का नाम। सभी कुकीज़ लौटाने के लिए छोड़ दें। |
 
@@ -238,9 +403,9 @@ switch_frame()
 
 ### `set_cookie`
 
-एक ब्राउज़र कुकी सेट करता है। ब्राउज़र पहले से ही लक्ष्य डोमेन पर होना चाहिए — कुकीज़ क्रॉस-डोमेन सेट नहीं की जा सकतीं। लॉगिन फ़्लो से गुज़रे बिना सेशन टोकन या फ़ीचर फ़्लैग इंजेक्ट करने के लिए उपयोग करें। **Browser-only.**
+एक ब्राउज़र कुकी सेट करता है। ब्राउज़र को पहले से ही लक्ष्य डोमेन पर होना चाहिए — कुकीज़ क्रॉस-डोमेन सेट नहीं की जा सकतीं। लॉगिन प्रक्रिया से गुज़रे बिना सेशन टोकन या फ़ीचर फ़्लैग डालने के लिए उपयोग करें। **केवल ब्राउज़र।**
 
-| पैरामीटर  | प्रकार                          | आवश्यक | विवरण                                |
+| पैरामीटर  | टाइप                          | आवश्यक | विवरण                                |
 | ---------- | ----------------------------- | -------- | ------------------------------------------ |
 | `name`     | string                        | ✓        | कुकी का नाम                                |
 | `value`    | string                        | ✓        | कुकी का मान                               |
@@ -255,57 +420,57 @@ switch_frame()
 
 ### `delete_cookies`
 
-सभी कुकीज़ या नाम द्वारा किसी विशिष्ट कुकी को हटाता है। **Browser-only.**
+सभी कुकीज़ या नाम द्वारा कोई विशिष्ट कुकी हटाता है। **केवल ब्राउज़र।**
 
-| पैरामीटर | प्रकार   | आवश्यक | विवरण                                        |
+| पैरामीटर | टाइप   | आवश्यक | विवरण                                        |
 | --------- | ------ | -------- | -------------------------------------------------- |
-| `name`    | string | —        | हटाने के लिए कुकी का नाम। सभी कुकीज़ हटाने के लिए छोड़ दें। |
+| `name`    | string | —        | हटाने वाली कुकी का नाम। सभी कुकीज़ हटाने के लिए छोड़ दें। |
 
 ## टच जेस्चर (मोबाइल)
 
 ### `tap_element`
 
-मेल खाने वाले एलिमेंट पर `element.tap()` कॉल करता है या निरपेक्ष स्क्रीन निर्देशांकों पर टैप करता है। iOS पर तब उपयोग करें जब `click_element` को अनदेखा किया जाता है; tap वह नेटिव जेस्चर है जिस पर iOS प्रतिक्रिया देता है। **Mobile-only.**
+किसी मेल खाने वाले एलिमेंट पर `element.tap()` कॉल करता है या निरपेक्ष स्क्रीन निर्देशांकों पर टैप करता है। iOS पर तब उपयोग करें जब `click_element` को अनदेखा किया जाए; टैप वह नेटिव जेस्चर है जिस पर iOS प्रतिक्रिया करता है। **केवल मोबाइल।**
 
-| पैरामीटर  | प्रकार   | आवश्यक | विवरण                                  |
+| पैरामीटर  | टाइप   | आवश्यक | विवरण                                  |
 | ---------- | ------ | -------- | -------------------------------------------- |
 | `selector` | string | —        | एलिमेंट सेलेक्टर                             |
 | `x`        | number | —        | स्क्रीन टैप के लिए X निर्देशांक (यदि कोई सेलेक्टर नहीं) |
 | `y`        | number | —        | स्क्रीन टैप के लिए Y निर्देशांक (यदि कोई सेलेक्टर नहीं) |
 
-`selector` या `x`/`y` निर्देशांकों में से कोई एक प्रदान करें।
+या तो `selector` या `x`/`y` निर्देशांक प्रदान करें।
 
 ---
 
 ### `swipe`
 
-फ़ुल-स्क्रीन स्वाइप जेस्चर करता है। दिशा सामग्री के हिलने की दिशा है (उदा. `"up"` किसी सूची को ऊपर की ओर स्क्रॉल करता है)। दृश्य सीमाओं से आगे स्क्रॉल करने के लिए उपयोग करें। किसी विशिष्ट एलिमेंट को हिलाने के लिए `drag_and_drop` का उपयोग करें। **Mobile-only.** ब्राउज़र के लिए `scroll` का उपयोग करें।
+एक फ़ुल-स्क्रीन स्वाइप जेस्चर करता है। दिशा कंटेंट के चलने की दिशा है (जैसे `"up"` किसी सूची को ऊपर की ओर स्क्रॉल करता है)। दृश्य सीमाओं से आगे स्क्रॉल करने के लिए उपयोग करें। किसी विशिष्ट एलिमेंट को खिसकाने के लिए `drag_and_drop` का उपयोग करें। **केवल मोबाइल।** ब्राउज़रों के लिए `scroll` का उपयोग करें।
 
-| पैरामीटर   | प्रकार                                  | आवश्यक | डिफ़ॉल्ट        | विवरण                       |
+| पैरामीटर   | टाइप                                  | आवश्यक | डिफ़ॉल्ट        | विवरण                       |
 | ----------- | ------------------------------------- | -------- | -------------- | --------------------------------- |
 | `direction` | `"up" \| "down" \| "left" \| "right"` | ✓        | —              | स्वाइप दिशा                   |
 | `duration`  | number                                | —        | `500`          | स्वाइप अवधि (ms, 100–5000)     |
-| `percent`   | number                                | —        | `0.5` / `0.95` | स्वाइप करने के लिए स्क्रीन का अंश (0–1) |
+| `percent`   | number                                | —        | `0.5` / `0.95` | स्वाइप करने वाला स्क्रीन का अंश (0–1) |
 
 ---
 
 ### `drag_and_drop`
 
-किसी एलिमेंट को दूसरे एलिमेंट या निर्देशांकों तक ड्रैग करता है। **Mobile-only.**
+किसी एलिमेंट को दूसरे एलिमेंट या निर्देशांकों तक खींचता है। **केवल मोबाइल।**
 
-| पैरामीटर        | प्रकार   | आवश्यक | डिफ़ॉल्ट | विवरण                            |
+| पैरामीटर        | टाइप   | आवश्यक | डिफ़ॉल्ट | विवरण                            |
 | ---------------- | ------ | -------- | ------- | -------------------------------------- |
-| `sourceSelector` | string | ✓        | —       | ड्रैग करने के लिए स्रोत एलिमेंट                 |
-| `targetSelector` | string | —        | —       | ड्रॉप करने के लिए लक्ष्य एलिमेंट            |
+| `sourceSelector` | string | ✓        | —       | खींचा जाने वाला स्रोत एलिमेंट                 |
+| `targetSelector` | string | —        | —       | जिस लक्ष्य एलिमेंट पर छोड़ना है            |
 | `x`              | number | —        | —       | लक्ष्य X ऑफ़सेट (यदि कोई targetSelector नहीं) |
 | `y`              | number | —        | —       | लक्ष्य Y ऑफ़सेट (यदि कोई targetSelector नहीं) |
 | `duration`       | number | —        | —       | ड्रैग अवधि (ms, 100–5000)           |
 
-## कॉन्टेक्स्ट स्विचिंग (मोबाइल)
+## संदर्भ स्विचिंग (मोबाइल)
 
 ### `get_contexts`
 
-उपलब्ध ऑटोमेशन कॉन्टेक्स्ट और वर्तमान में सक्रिय कॉन्टेक्स्ट लौटाता है। `NATIVE_APP` और `WEBVIEW_*` लक्ष्यों को खोजने के लिए `switch_context` से पहले उपयोग करें। **Mobile-only.**
+उपलब्ध ऑटोमेशन संदर्भ और वर्तमान में सक्रिय संदर्भ लौटाता है। `NATIVE_APP` और `WEBVIEW_*` लक्ष्यों को खोजने के लिए `switch_context` से पहले उपयोग करें। **केवल मोबाइल।**
 
 कोई पैरामीटर नहीं।
 
@@ -313,23 +478,23 @@ switch_frame()
 
 ### `switch_context`
 
-हाइब्रिड मोबाइल ऐप में नेटिव और वेबव्यू ऑटोमेशन कॉन्टेक्स्ट के बीच स्विच करता है। एम्बेडेड वेबव्यू के अंदर CSS/XPath सेलेक्टर्स का उपयोग करने से पहले आवश्यक है। **Mobile-only.**
+किसी हाइब्रिड मोबाइल ऐप में नेटिव और webview ऑटोमेशन संदर्भों के बीच स्विच करता है। किसी एम्बेडेड webview के अंदर CSS/XPath सेलेक्टर्स का उपयोग करने से पहले आवश्यक। **केवल मोबाइल।**
 
-| पैरामीटर | प्रकार   | आवश्यक | विवरण                                                    |
+| पैरामीटर | टाइप   | आवश्यक | विवरण                                                    |
 | --------- | ------ | -------- | -------------------------------------------------------------- |
-| `context` | string | ✓        | कॉन्टेक्स्ट का नाम, उदा. `"NATIVE_APP"`, `"WEBVIEW_com.example.app"` |
+| `context` | string | ✓        | संदर्भ का नाम, जैसे `"NATIVE_APP"`, `"WEBVIEW_com.example.app"` |
 
-उपलब्ध कॉन्टेक्स्ट नाम `get_contexts` या `wdio://session/current/contexts` से प्राप्त करें।
+उपलब्ध संदर्भ नाम `get_contexts` या `wdio://session/current/contexts` से प्राप्त करें।
 
 ```js
 // 1. जाँचें कि क्या उपलब्ध है
 get_contexts()
 // → { contexts: ["NATIVE_APP", "WEBVIEW_com.example.app"], currentContext: "NATIVE_APP" }
 
-// 2. CSS/XPath के लिए वेबव्यू में स्विच करें
+// 2. CSS/XPath के लिए webview में स्विच करें
 switch_context({ context: "WEBVIEW_com.example.app" })
 
-// 3. CSS सेलेक्टर्स का उपयोग करके वेबव्यू एलिमेंट्स के साथ इंटरैक्ट करें
+// 3. CSS सेलेक्टर्स का उपयोग करके webview एलिमेंट्स के साथ इंटरैक्ट करें
 click_element({ selector: "#login-button" })
 
 // 4. नेटिव UI के लिए वापस नेटिव पर स्विच करें
@@ -340,9 +505,9 @@ switch_context({ context: "NATIVE_APP" })
 
 ### `rotate_device`
 
-डिवाइस को पोर्ट्रेट या लैंडस्केप में घुमाता है और OS रोटेशन पूरा होने की प्रतीक्षा करता है। ओरिएंटेशन-निर्भर लेआउट का परीक्षण करने के लिए उपयोग करें। **Mobile-only.**
+डिवाइस को पोर्ट्रेट या लैंडस्केप में घुमाता है और OS रोटेशन पूरा होने की प्रतीक्षा करता है। ओरिएंटेशन-निर्भर लेआउट का परीक्षण करने के लिए उपयोग करें। **केवल मोबाइल।**
 
-| पैरामीटर     | प्रकार                        | आवश्यक | विवरण        |
+| पैरामीटर     | टाइप                        | आवश्यक | विवरण        |
 | ------------- | --------------------------- | -------- | ------------------ |
 | `orientation` | `"PORTRAIT" \| "LANDSCAPE"` | ✓        | लक्ष्य ओरिएंटेशन |
 
@@ -350,7 +515,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ### `hide_keyboard`
 
-सॉफ़्टवेयर कीबोर्ड को बंद करता है। टेक्स्ट दर्ज करने के बाद तब कॉल करें जब कीबोर्ड उन एलिमेंट्स को ढक रहा हो जिनकी आपको आगे आवश्यकता है। यदि पहले से छिपा हुआ है तो कुछ नहीं करता। **Mobile-only.**
+सॉफ़्टवेयर कीबोर्ड को हटाता है। टेक्स्ट दर्ज करने के बाद तब कॉल करें जब कीबोर्ड उन एलिमेंट्स को ढक रहा हो जिनकी आपको आगे आवश्यकता है। यदि पहले से छिपा है तो कुछ नहीं करता। **केवल मोबाइल।**
 
 कोई पैरामीटर नहीं।
 
@@ -358,23 +523,23 @@ switch_context({ context: "NATIVE_APP" })
 
 ### `set_geolocation`
 
-सेशन के लिए डिवाइस के GPS निर्देशांकों को ओवरराइड करता है। वेब पर `navigator.geolocation` और मोबाइल पर लोकेशन सेवाओं को प्रभावित करता है। लोकेशन अनुमतियाँ पहले से ऐप को प्रदान की गई होनी चाहिए।
+सेशन के लिए डिवाइस GPS निर्देशांकों को ओवरराइड करता है। वेब पर `navigator.geolocation` और मोबाइल पर लोकेशन सेवाओं को प्रभावित करता है। ऐप को पहले से लोकेशन अनुमतियाँ दी गई होनी चाहिए। `enable_tools({ groups: ["device"] })` तक छिपा रहता है।
 
-| पैरामीटर   | प्रकार   | आवश्यक | विवरण             |
+| पैरामीटर   | टाइप   | आवश्यक | विवरण             |
 | ----------- | ------ | -------- | ----------------------- |
 | `latitude`  | number | ✓        | अक्षांश (−90 से 90)    |
 | `longitude` | number | ✓        | देशांतर (−180 से 180) |
-| `altitude`  | number | —        | ऊँचाई मीटर में      |
+| `altitude`  | number | —        | मीटर में ऊँचाई      |
 
-## ऐप लाइफसाइकिल (मोबाइल)
+## ऐप लाइफसाइकल (मोबाइल)
 
 ### `get_app_state`
 
-किसी मोबाइल ऐप की वर्तमान लाइफसाइकिल स्थिति लौटाता है। **Mobile-only.**
+किसी मोबाइल ऐप की वर्तमान लाइफसाइकल स्थिति लौटाता है। **केवल मोबाइल।**
 
-| पैरामीटर  | प्रकार   | आवश्यक | विवरण                                                     |
+| पैरामीटर  | टाइप   | आवश्यक | विवरण                                                     |
 | ---------- | ------ | -------- | --------------------------------------------------------------- |
-| `bundleId` | string | ✓        | iOS bundle ID या Android package नाम, उदा. `"com.example.app"` |
+| `bundleId` | string | ✓        | iOS bundle ID या Android पैकेज नाम, जैसे `"com.example.app"` |
 
 इनमें से एक लौटाता है: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`।
 
@@ -382,22 +547,22 @@ switch_context({ context: "NATIVE_APP" })
 
 ### `emulate_device`
 
-वर्तमान ब्राउज़र सेशन में किसी मोबाइल या टैबलेट डिवाइस का अनुकरण करता है (viewport, DPR, user-agent, touch events सेट करता है)। BiDi-सक्षम सेशन आवश्यक है: `start_session({ capabilities: { webSocketUrl: true } })`। **Browser-only.**
+वर्तमान ब्राउज़र सेशन में किसी मोबाइल या टैबलेट डिवाइस का अनुकरण करता है (viewport, DPR, user-agent, touch events सेट करता है)। BiDi-सक्षम सेशन की आवश्यकता होती है: `start_session({ capabilities: { webSocketUrl: true } })`। **केवल ब्राउज़र।** `enable_tools({ groups: ["device"] })` तक छिपा रहता है।
 
-| पैरामीटर | प्रकार   | आवश्यक | विवरण                                                                                                             |
+| पैरामीटर | टाइप   | आवश्यक | विवरण                                                                                                             |
 | --------- | ------ | -------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `device`  | string | —        | डिवाइस प्रीसेट नाम (उदा. `"iPhone 15"`, `"Pixel 7"`)। प्रीसेट सूचीबद्ध करने के लिए छोड़ दें। डेस्कटॉप डिफ़ॉल्ट पुनर्स्थापित करने के लिए `"reset"` पास करें। |
+| `device`  | string | —        | डिवाइस प्रीसेट नाम (जैसे `"iPhone 15"`, `"Pixel 7"`)। प्रीसेट सूचीबद्ध करने के लिए छोड़ दें। डेस्कटॉप डिफ़ॉल्ट बहाल करने के लिए `"reset"` पास करें। |
 
 ---
 
 ### `execute_script`
 
-ब्राउज़र में JavaScript या Appium के माध्यम से मोबाइल कमांड निष्पादित करता है।
+ब्राउज़र में JavaScript या Appium के माध्यम से मोबाइल कमांड्स निष्पादित करता है।
 
-| पैरामीटर | प्रकार   | आवश्यक | विवरण                                                   |
+| पैरामीटर | टाइप   | आवश्यक | विवरण                                                   |
 | --------- | ------ | -------- | ------------------------------------------------------------- |
 | `script`  | string | ✓        | JS कोड (ब्राउज़र) या `"mobile: pressKey"` जैसी Appium कमांड |
-| `args`    | any[]  | —        | स्क्रिप्ट या कमांड को पास किए गए आर्ग्युमेंट्स                     |
+| `args`    | any[]  | —        | स्क्रिप्ट या कमांड को पास किए गए आर्गुमेंट्स                     |
 
 **ब्राउज़र:** मान वापस पाने के लिए `return` का उपयोग करें।
 
@@ -412,7 +577,7 @@ execute_script({ script: "arguments[0].scrollIntoView()", args: ["#my-element"] 
 **मोबाइल (Appium):** `mobile: <command>` सिंटैक्स का उपयोग करता है।
 
 ```javascript
-// Android back key दबाएँ
+// Android back कुंजी दबाएँ
 execute_script({ script: "mobile: pressKey", args: [{ keycode: 4 }] })
 
 // ऐप सक्रिय करें (iOS/Android)
@@ -422,40 +587,153 @@ execute_script({ script: "mobile: activateApp", args: [{ bundleId: "com.example.
 execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bundleId: "com.example.app" }] })
 ```
 
+---
+
+### `open_web_extension`
+
+WebDriver BiDi के माध्यम से एक वेब एक्सटेंशन इंस्टॉल करता है और उसके एक्सटेंशन पेजों में से एक खोलता है, ताकि अन्य टूल्स उसके UI का निरीक्षण और संचालन कर सकें। **केवल ब्राउज़र।** BiDi-सक्षम सेशन की आवश्यकता होती है: `start_session({ capabilities: { webSocketUrl: true } })`। `enable_tools({ groups: ["extensions"] })` तक छिपा रहता है।
+
+क्लाउड या रिमोट सेशनों के लिए `base64` रूप का उपयोग करें, जहाँ ब्राउज़र ड्राइवर MCP सर्वर की फ़ाइल सिस्टम को नहीं पढ़ सकता।
+
+| पैरामीटर               | टाइप                                                  | आवश्यक | विवरण                                                                                  |
+| ----------------------- | ----------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `extensionData`         | object                                                | ✓        | इनमें से एक: `{ type: "path", path }` (अनपैक्ड डायरेक्टरी), `{ type: "archivePath", path }` (पैकेज्ड आर्काइव), या `{ type: "base64", value }` (base64-एन्कोडेड आर्काइव)। पाथ रिमोट साइड पर होते हैं |
+| `path`                  | string                                                | ✓        | एक्सटेंशन के अंदर का पेज, जैसे `options.html` या `popup.html`। आरंभिक स्लैश अनदेखे किए जाते हैं |
+
+```js
+// एक अनपैक्ड एक्सटेंशन इंस्टॉल करें और उसका options पेज खोलें
+open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
+```
+
+## Electron
+
+Electron टूल्स केवल Electron सेशनों में चलते हैं, जो `start_session({ platform: "electron" })` से शुरू किए जाते हैं। वे केवल तभी सूचीबद्ध होते हैं जब ऐसा सेशन सक्रिय हो।
+
+### `execute_electron_script`
+
+Electron APIs तक पहुँच के साथ Electron main process में JavaScript निष्पादित करता है। यह विशेषाधिकार प्राप्त कोड निष्पादन है, इसलिए इसका उपयोग केवल विश्वसनीय स्क्रिप्ट्स के साथ करें। **केवल Electron।**
+
+| पैरामीटर | टाइप   | आवश्यक | विवरण                                                                                                  |
+| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `script`  | string | ✓        | JavaScript बॉडी। `electron` Electron APIs देता है, `args` दिए गए मान, और `return` परिणाम वापस भेजता है |
+| `args`    | any[]  | —        | स्क्रिप्ट को `args[0]`, `args[1]` आदि के रूप में उपलब्ध कराए गए मान                                        |
+
+```js
+execute_electron_script({ script: "return electron.app.getName()" })
+
+execute_electron_script({ script: "return args[0] + 1", args: [41] })
+```
+
+---
+
+### `trigger_electron_deeplink`
+
+चल रहे Electron ऐप के माध्यम से एक डीपलिंक ट्रिगर करता है। सेशन `electronDeeplinkScheme` के साथ शुरू किया गया होना चाहिए, और URL की स्कीम उससे मेल खानी चाहिए। Windows और Linux पर डीपलिंक के लिए पैकेज्ड बाइनरी आवश्यक हैं। **केवल Electron।**
+
+| पैरामीटर | टाइप   | आवश्यक | विवरण                                                                        |
+| --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
+| `url`     | string | ✓        | डीपलिंक URI, जैसे `myapp://route/settings`। सेशन की स्कीम वाला एक मान्य URL होना चाहिए |
+
+## मॉकिंग
+
+मॉक्स उन्हें बनाने वाले सेशन तक सीमित होते हैं। तीनों मॉक टूल्स `enable_tools({ groups: ["mocks"] })` तक छिपे रहते हैं। एक मॉक या तो ब्राउज़र को या किसी Electron API को लक्षित करता है, जिसे `mockType` से चुना जाता है। WebDriver सेशनों में `mockType` का डिफ़ॉल्ट `browser` है और Electron सेशनों में यह आवश्यक है। Appium सेशन मॉक्स का समर्थन नहीं करते।
+
+| पैरामीटर    | टाइप                    | आवश्यक                  | विवरण                                                                       |
+| ------------ | ----------------------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `mockType`   | `"browser" \| "electron"` | Electron सेशन         | किस प्रकार का मॉक बनाना या पढ़ना है। WebDriver सेशनों में डिफ़ॉल्ट `browser` |
+| `apiName`    | string                  | `electron` मॉक्स          | Electron API मॉड्यूल, जैसे `dialog`, `app` या `clipboard`                       |
+| `funcName`   | string                  | `electron` मॉक्स          | API फ़ंक्शन, जैसे `showOpenDialog` या `getName`                               |
+| `url`        | string                  | `browser` मॉक्स           | इंटरसेप्ट करने वाला URL glob, जैसे `**/api/todos`                                      |
+| `method`     | string                  | —                         | केवल ब्राउज़र मॉक्स: अनुरोध मेथड फ़िल्टर, जैसे `get`                          |
+
+### `mock`
+
+एक सेशन-सीमित मॉक कॉन्फ़िगर करता है। ब्राउज़र मॉक्स `url` से मेल खाने वाले नेटवर्क अनुरोधों को इंटरसेप्ट करते हैं। उन्हें `capabilities: { webSocketUrl: true }` के साथ शुरू किए गए BiDi-सक्षम सेशन की आवश्यकता होती है। Electron मॉक्स main process में किसी Electron API फ़ंक्शन को बदल देते हैं और उन्हें Electron सेशन की आवश्यकता होती है।
+
+निरीक्षण करने के लिए `behavior` छोड़ दें। तब मॉक मेल खाने वाले अनुरोधों को बिना बदले रिकॉर्ड करता है, और आप उन्हें `get_mock_calls` से पढ़ते हैं। जब आप `mock` को बिना behavior के दोबारा कॉल करते हैं तो मौजूदा मॉक अपना कॉन्फ़िगर किया गया behavior बनाए रखता है, इसलिए उसे केवल-निरीक्षण पर वापस लाने के लिए `action: "reset"` के साथ `manage_mock` का उपयोग करें।
+
+| पैरामीटर    | टाइप                                                                                                              | आवश्यक | डिफ़ॉल्ट                                              | विवरण                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `behavior`   | `"mockReturnValue" \| "mockReturnValueOnce" \| "mockResolvedValue" \| "mockResolvedValueOnce" \| "mockRejectedValue" \| "mockRejectedValueOnce"` (Electron), या `"respond" \| "respondOnce" \| "abort" \| "abortOnce" \| "redirect" \| "redirectOnce"` (ब्राउज़र) | — | Electron: `mockReturnValue`। ब्राउज़र: कोई नहीं (निरीक्षण) | मॉक क्या करता है। `Once` behaviors केवल अगली मेल खाने वाली कॉल पर लागू होते हैं          |
+| `value`      | कोई भी JSON                                                                                                          | —        | —                                                    | Electron: लौटाया, resolve या reject किया जाने वाला मान। ब्राउज़र `respond`: रिस्पॉन्स बॉडी, आवश्यक (खाली बॉडी के लिए `""`)। ब्राउज़र `redirect`: लक्ष्य URL, आवश्यक। `abort` और निरीक्षण के लिए छोड़ दें |
+| `statusCode` | number                                                                                                            | —        | —                                                    | केवल ब्राउज़र `respond` behaviors: रिस्पॉन्स स्टेटस कोड                                                                                                 |
+| `headers`    | strings का object                                                                                                 | —        | —                                                    | केवल ब्राउज़र `respond` behaviors: रिस्पॉन्स हेडर ओवरराइड                                                                                            |
+
+बार-बार की गई कॉल्स कॉल इतिहास बनाए रखती हैं। कतार में लगे `Once` मान आगे की `Once` कॉल्स के बाद भी बने रहते हैं, लेकिन बाद का स्थायी behavior (कोई गैर-`Once` behavior जैसे `respond`, `abort`, `redirect` या `mockResolvedValue`) कतार को बदल देता है।
+
+```js
+// API के हर अनुरोध को बिना बदले निरीक्षण करें
+mock({ url: "**/api/**" })
+get_mock_calls({ url: "**/api/**" })
+
+// API के GET अनुरोधों का उत्तर एक खाली सूची से दें
+mock({ url: "**/api/todos", method: "get", behavior: "respond", value: "[]", statusCode: 200, headers: { "content-type": "application/json" } })
+
+// Electron सेशन में, अगली dialog.showOpenDialog कॉल को रद्द के रूप में resolve करें
+mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", behavior: "mockResolvedValueOnce", value: { canceled: true, filePaths: [] } })
+```
+
+---
+
+### `get_mock_calls`
+
+किसी मॉक की हर रिकॉर्ड की गई कॉल के आर्गुमेंट्स पढ़ता है, `mock` जैसे ही लक्ष्य फ़ील्ड्स के साथ। JSON के रूप में `{ "calls": [...], "callCount": n }` लौटाता है। यदि उस लक्ष्य के लिए अभी तक कोई मॉक मौजूद नहीं है तो यह विफल होता है। **केवल-पढ़ने योग्य।**
+
+```js
+get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog" })
+```
+
+---
+
+### `manage_mock`
+
+`mock` जैसे ही लक्ष्य फ़ील्ड्स के साथ एक मौजूदा मॉक का प्रबंधन करता है। `action` तय करता है कि सफ़ाई कितनी दूर तक जाती है:
+
+| `action`  | प्रभाव                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------------------- |
+| `clear`   | कॉल इतिहास हटाता है। कॉन्फ़िगर किया गया behavior यथावत रहता है                                          |
+| `reset`   | कॉल इतिहास, कॉन्फ़िगर किया गया behavior और कतार में लगे कोई भी `Once` मान हटाता है। मॉक निरीक्षण जारी रखता है  |
+| `restore` | मूल behavior बहाल करता है और मॉक को मुक्त करता है। बाद की `mock` कॉल इसे फिर से बनाती है              |
+
+```js
+manage_mock({ url: "**/api/todos", action: "restore" })
+```
+
 ## क्लाउड प्रोवाइडर
 
 ### `list_apps`
 
-किसी क्लाउड प्रोवाइडर (BrowserStack App Automate, Sauce Labs App Storage, TestMu, या TestingBot Storage) पर अपलोड किए गए ऐप्स सूचीबद्ध करता है। एनवायरनमेंट से प्रोवाइडर-विशिष्ट क्रेडेंशियल्स पढ़ता है।
+किसी क्लाउड प्रोवाइडर (BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage या Digital.ai Applications) पर अपलोड किए गए ऐप्स सूचीबद्ध करता है। एनवायरनमेंट से प्रोवाइडर-विशिष्ट क्रेडेंशियल पढ़ता है। सेशन-रहित और `enable_tools({ groups: ["cloud-apps"] })` तक छिपा रहता है।
 
-| पैरामीटर          | प्रकार                                                        | आवश्यक | डिफ़ॉल्ट          | विवरण                              |
-| ------------------ | ----------------------------------------------------------- | -------- | ---------------- | ---------------------------------------- |
-| `provider`         | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | ✓        | —                | क्लाउड प्रोवाइडर                           |
-| `sortBy`           | `"app_name" \| "uploaded_at"`                               | —        | `"uploaded_at"`  | क्रमबद्ध करने का क्रम                               |
-| `organizationWide` | boolean                                                     | —        | `false`          | (केवल BrowserStack) संगठन के सभी अपलोड सूचीबद्ध करें |
-| `limit`            | number                                                      | —        | `20`             | अधिकतम परिणाम                              |
-| `region`           | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`       | —        | `"eu-central-1"` | Sauce Labs क्षेत्र                        |
+| पैरामीटर          | टाइप                                                                                       | आवश्यक | डिफ़ॉल्ट          | विवरण                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------ | -------- | ---------------- | --------------------------------------------------------------------------- |
+| `provider`         | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai"`                  | ✓        | —                | क्लाउड प्रोवाइडर                                                              |
+| `sortBy`           | `"app_name" \| "uploaded_at"`                                                               | —        | `"uploaded_at"`  | क्रमबद्ध करने का क्रम                                                                  |
+| `organizationWide` | boolean                                                                                    | —        | `false`          | (केवल BrowserStack) संगठन के सभी उपयोगकर्ताओं द्वारा अपलोड किए गए ऐप्स सूचीबद्ध करें      |
+| `limit`            | number                                                                                     | —        | `20`             | अधिकतम परिणाम। तब लागू होता है जब `organizationWide` `true` हो                      |
+| `region`           | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                      | —        | `"eu-central-1"` | Sauce Labs क्षेत्र                                                           |
 
 ```js
-// सभी चार प्रोवाइडर सूचीबद्ध करें
+// प्रत्येक प्रोवाइडर पर ऐप्स सूचीबद्ध करें
 list_apps({ provider: "browserstack" })
 list_apps({ provider: "saucelabs", region: "us-west-1" })
 list_apps({ provider: "testmu" })
 list_apps({ provider: "testingbot" })
+list_apps({ provider: "digitalai" })
 ```
 
 ---
 
 ### `upload_app`
 
-किसी लोकल `.apk` या `.ipa` को क्लाउड प्रोवाइडर (BrowserStack, Sauce Labs, TestMu, या TestingBot) पर अपलोड करता है। `start_session` में उपयोग के लिए ऐप URL लौटाता है।
+किसी लोकल `.apk` या `.ipa` को क्लाउड प्रोवाइडर (BrowserStack, Sauce Labs, TestMu, TestingBot या Digital.ai) पर अपलोड करता है। `start_session` में उपयोग के लिए ऐप URL लौटाता है। सेशन-रहित और `enable_tools({ groups: ["cloud-apps"] })` तक छिपा रहता है।
 
-| पैरामीटर  | प्रकार                                                        | आवश्यक | डिफ़ॉल्ट          | विवरण                                      |
-| ---------- | ----------------------------------------------------------- | -------- | ---------------- | ------------------------------------------------ |
-| `provider` | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | ✓        | —                | क्लाउड प्रोवाइडर                                   |
-| `path`     | string                                                      | ✓        | —                | `.apk` या `.ipa` फ़ाइल का निरपेक्ष पाथ       |
-| `customId` | string                                                      | —        | —                | बाद में ऐप को संदर्भित करने के लिए वैकल्पिक कस्टम ID |
-| `region`   | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`       | —        | `"eu-central-1"` | Sauce Labs क्षेत्र                                |
+| पैरामीटर  | टाइप                                                                                       | आवश्यक | डिफ़ॉल्ट          | विवरण                                      |
+| ---------- | ------------------------------------------------------------------------------------------ | -------- | ---------------- | ------------------------------------------------ |
+| `provider` | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai"`                  | ✓        | —                | क्लाउड प्रोवाइडर                                   |
+| `path`     | string                                                                                     | ✓        | —                | `.apk` या `.ipa` फ़ाइल का निरपेक्ष पाथ       |
+| `customId` | string                                                                                     | —        | —                | बाद में ऐप का संदर्भ देने के लिए वैकल्पिक कस्टम ID |
+| `region`   | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                      | —        | `"eu-central-1"` | Sauce Labs क्षेत्र                                |
 
 ```js
 // प्रत्येक प्रोवाइडर पर अपलोड करें
@@ -463,4 +741,26 @@ upload_app({ provider: "browserstack", path: "/path/to/app.apk" })
 upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", region: "us-west-1" })
 upload_app({ provider: "testmu", path: "/path/to/app.apk" })
 upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
+upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
+```
+
+## डॉक्यूमेंटेशन
+
+### `query_docs`
+
+आधिकारिक WebdriverIO डॉक्यूमेंटेशन खोजता है और सबसे प्रासंगिक अंश लौटाता है, प्रत्येक अपने पेज शीर्षक, सेक्शन ट्रेल, `path` और स्कोर के साथ। कॉर्पस पहली बार उपयोग पर प्राप्त किया जाता है और लोकल रूप से कैश किया जाता है। सेशन-रहित, केवल-पढ़ने योग्य, और हर प्लेटफ़ॉर्म पर सूचीबद्ध। परिणाम TOON फ़ॉर्मेट में आते हैं।
+
+वाक्य के बजाय 2 से 3 विशिष्ट कीवर्ड के साथ क्वेरी करें। `appium setup`, `devtools trace.zip` और `allure reporter` में से प्रत्येक सही पेज को पहले लौटाता है, जबकि पूरा प्रश्न रैंकिंग को कमज़ोर कर देता है। कोई शब्द किसी असंबंधित पेज से भी टकरा सकता है: `wire` Wire Protocol से मेल खाता है, इसलिए यदि कोई क्वेरी चूक जाती है, तो सटीक पेज शीर्षक के साथ पुनः प्रयास करें। खोजने के बजाय ब्राउज़ करने के लिए, हर पेज शीर्षक और slug के लिए `wdio://docs/index` रिसोर्स पढ़ें, फिर किसी एक पेज को पूर्ण रूप से पढ़ने के लिए `wdio://docs/page/{slug}` पढ़ें।
+
+जिस भी पेज पर आप निर्भर हों, उसका `path` उद्धृत करें।
+
+| पैरामीटर  | टाइप    | आवश्यक | डिफ़ॉल्ट | विवरण                                                                        |
+| ---------- | ------- | -------- | ------- | ---------------------------------------------------------------------------------- |
+| `query`    | string  | ✓        | —       | 2–3 विशिष्ट कीवर्ड: कोई API नाम, कॉन्फ़िग कुंजी, पेज शीर्षक या फ़ीचर           |
+| `limit`    | number  | —        | `5`     | परिणामों की संख्या (1–20)                                                           |
+| `fullPage` | boolean | —        | `false` | अंशों के बजाय पूरे मेल खाने वाले पेज लौटाएँ                                  |
+
+```js
+query_docs({ query: "appium setup" })
+query_docs({ query: "devtools trace.zip", fullPage: true, limit: 3 })
 ```

@@ -1,9 +1,9 @@
 ---
 id: createlocalworkerprocess
 title: Skapa arbetsprocess
-description: "Följ ett flödesschema över hur WebdriverIO:s lokala runner skapar en arbetsprocess för att köra en spec-fil."
+description: "Följ ett flödesschema över hur WebdriverIO:s lokala runner skapar en arbetsprocess för att köra en specifikationsfil."
 ---
-Detta flödesschema förklarar hur en arbetsprocess (worker process) skapas.
+Detta flödesschema förklarar hur en arbetsprocess skapas.
 
 ```mermaid
 graph TD

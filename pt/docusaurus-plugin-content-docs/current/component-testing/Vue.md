@@ -1,14 +1,14 @@
 ---
 id: vue
 title: Vue.js
-description: "Configure o browser runner do WebdriverIO para Vue.js, escreva testes de componentes com o Testing Library e teste componentes assíncronos e aplicações Nuxt."
+description: "Configure o browser runner do WebdriverIO para Vue.js, escreva testes de componentes com Testing Library e teste componentes assíncronos e aplicações Nuxt."
 ---
 
 [Vue.js](https://vuejs.org/) é um framework acessível, performático e versátil para construir interfaces de usuário web. Você pode testar componentes Vue.js diretamente em um navegador real usando o WebdriverIO e seu [browser runner](/docs/runner#browser-runner).
 
 ## Configuração
 
-Para configurar o WebdriverIO no seu projeto Vue.js, siga as [instruções](/docs/component-testing#set-up) na nossa documentação de testes de componentes. Certifique-se de selecionar `vue` como preset nas opções do seu runner, por exemplo:
+Para configurar o WebdriverIO em seu projeto Vue.js, siga as [instruções](/docs/component-testing#set-up) em nossa documentação de testes de componentes. Certifique-se de selecionar `vue` como preset nas opções do seu runner, por exemplo:
 
 ```js
 // wdio.conf.js
@@ -23,11 +23,11 @@ export const config = {
 
 :::info
 
-Se você já estiver usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, você também pode simplesmente reutilizar sua configuração do `vite.config.ts` dentro da sua configuração do WebdriverIO. Para mais informações, consulte `viteConfig` nas [opções do runner](/docs/runner#runner-options).
+Se você já está usando o [Vite](https://vitejs.dev/) como servidor de desenvolvimento, também pode simplesmente reutilizar sua configuração do `vite.config.ts` dentro da sua configuração do WebdriverIO. Para mais informações, veja `viteConfig` nas [opções do runner](/docs/runner#runner-options).
 
 :::
 
-O preset do Vue requer que o `@vitejs/plugin-vue` esteja instalado. Também recomendamos usar o [Testing Library](https://testing-library.com/) para renderizar o componente na página de teste. Para isso, você precisará instalar as seguintes dependências adicionais:
+O preset Vue requer que o `@vitejs/plugin-vue` esteja instalado. Também recomendamos usar a [Testing Library](https://testing-library.com/) para renderizar o componente na página de teste. Portanto, você precisará instalar as seguintes dependências adicionais:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/vue @vitejs/plugin-vue
@@ -41,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## Escrevendo Testes
 
-Suponha que você tenha o seguinte componente Vue.js:
+Considerando que você tenha o seguinte componente Vue.js:
 
 ```tsx title="./components/Component.vue"
 <template>
@@ -133,7 +133,7 @@ describe('Vue Component Testing', () => {
 </TabItem>
 </Tabs>
 
-Você pode encontrar um exemplo completo de uma suíte de testes de componentes WebdriverIO para Vue.js no nosso [repositório de exemplos](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
+Você pode encontrar um exemplo completo de uma suíte de testes de componentes WebdriverIO para Vue.js em nosso [repositório de exemplos](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
 
 ## Testando Componentes Assíncronos no Vue3
 
@@ -150,7 +150,7 @@ const posts = await res.json()
 </template>
 ```
 
-Recomendamos usar o [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) e um pequeno wrapper de suspense para renderizar o componente. Infelizmente, o [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) ainda não oferece suporte a isso. Crie um arquivo `helper.ts` com o seguinte conteúdo:
+Recomendamos usar [`@vue/test-utils`](https://www.npmjs.com/package/@vue/test-utils) e um pequeno wrapper de suspense para renderizar o componente. Infelizmente, a [`@testing-library/vue`](https://github.com/testing-library/vue-testing-library/issues/230) ainda não tem suporte para isso. Crie um arquivo `helper.ts` com o seguinte conteúdo:
 
 ```ts
 import { mount, type VueWrapper as VueWrapperImport } from '@vue/test-utils'
@@ -217,21 +217,21 @@ describe('Testing Async Components', () => {
 
 ## Testando Componentes Vue no Nuxt
 
-Se você estiver usando o framework web [Nuxt](https://nuxt.com/), o WebdriverIO habilitará automaticamente o recurso de [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) e tornará fácil testar seus componentes Vue e páginas Nuxt. No entanto, quaisquer [módulos Nuxt](https://nuxt.com/modules) que você possa definir na sua configuração e que exijam contexto da aplicação Nuxt não podem ser suportados.
+Se você estiver usando o framework web [Nuxt](https://nuxt.com/), o WebdriverIO habilitará automaticamente o recurso de [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) e tornará fácil testar seus componentes Vue e páginas Nuxt. No entanto, quaisquer [módulos Nuxt](https://nuxt.com/modules) que você defina em sua configuração e que exijam contexto da aplicação Nuxt não podem ser suportados.
 
 __Os motivos para isso são:__
 - O WebdriverIO não consegue iniciar uma aplicação Nuxt apenas em um ambiente de navegador
-- Fazer com que os testes de componentes dependam demais do ambiente Nuxt gera complexidade, e recomendamos executar esses testes como testes e2e
+- Fazer com que os testes de componentes dependam demais do ambiente Nuxt cria complexidade, e recomendamos executar esses testes como testes e2e
 
 :::info
 
-O WebdriverIO também fornece um serviço para executar testes e2e em aplicações Nuxt; consulte [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service) para mais informações.
+O WebdriverIO também fornece um serviço para executar testes e2e em aplicações Nuxt, veja [`webdriverio-community/wdio-nuxt-service`](https://github.com/webdriverio-community/wdio-nuxt-service) para mais informações.
 
 :::
 
-### Mockando composables nativos
+### Simulando composables nativos
 
-Caso seu componente use um composable nativo do Nuxt, por exemplo [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), o WebdriverIO irá mockar automaticamente essas funções e permitirá que você modifique seu comportamento ou faça asserções sobre elas, por exemplo:
+Caso seu componente use um composable nativo do Nuxt, por exemplo [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), o WebdriverIO simulará (mock) automaticamente essas funções e permitirá que você modifique seu comportamento ou faça asserções sobre elas, por exemplo:
 
 ```ts
 import { mocked } from '@wdio/browser-runner'
@@ -248,7 +248,7 @@ mocked(useNuxtData).mockReturnValue({
 
 ### Lidando com composables de terceiros
 
-Todos os [módulos de terceiros](https://nuxt.com/modules) que podem turbinar seu projeto Nuxt não podem ser mockados automaticamente. Nesses casos, você precisa mocká-los manualmente, por exemplo, considerando que sua aplicação usa o plugin do módulo [Supabase](https://nuxt.com/modules/supabase):
+Todos os [módulos de terceiros](https://nuxt.com/modules) que podem turbinar seu projeto Nuxt não podem ser simulados automaticamente. Nesses casos, você precisa simulá-los manualmente, por exemplo, considerando que sua aplicação usa o plugin do módulo [Supabase](https://nuxt.com/modules/supabase):
 
 ```js title=""
 export default defineNuxtConfig({
@@ -272,7 +272,7 @@ o teste falhará devido a:
 ReferenceError: useSupabaseClient is not defined
 ```
 
-Aqui, recomendamos mockar todo o módulo que usa a função `useSupabaseClient` ou criar uma variável global que mocka essa função, por exemplo:
+Aqui, recomendamos simular todo o módulo que usa a função `useSupabaseClient` ou criar uma variável global que simule essa função, por exemplo:
 
 ```ts
 import { fn } from '@wdio/browser-runner'

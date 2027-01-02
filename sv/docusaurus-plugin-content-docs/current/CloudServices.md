@@ -21,27 +21,27 @@ if (process.env.CI) {
 
 Du kan konfigurera dina tester så att de körs på distans i [Sauce Labs](https://saucelabs.com).
 
-Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad från `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till ditt användarnamn och din åtkomstnyckel för Sauce Labs.
+Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad av `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till ditt användarnamn och din åtkomstnyckel för Sauce Labs.
 
-Du kan även skicka in valfria [testkonfigurationsalternativ](https://docs.saucelabs.com/dev/test-configuration-options/) som nyckel/värde i capabilities för vilken webbläsare som helst.
+Du kan också skicka med valfria [testkonfigurationsalternativ](https://docs.saucelabs.com/dev/test-configuration-options/) som nyckel/värde i capabilities för valfri webbläsare.
 
 ### Sauce Connect
 
-Om du vill köra tester mot en server som inte är åtkomlig från internet (till exempel på `localhost`) måste du använda [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy).
+Om du vill köra tester mot en server som inte är åtkomlig från Internet (som på `localhost`) behöver du använda [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy).
 
-Det ligger utanför WebdriverIO:s omfång att stödja detta, så du måste starta det själv.
+Att stödja detta ligger utanför WebdriverIO:s ansvarsområde, så du måste starta det själv.
 
-Om du använder WDIO-testrunnern, ladda ner och konfigurera [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) i din `wdio.conf.js`. Den hjälper till att få igång Sauce Connect och har ytterligare funktioner som bättre integrerar dina tester med Sauce-tjänsten.
+Om du använder WDIO-testrunnern, ladda ner och konfigurera [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) i din `wdio.conf.js`. Den hjälper till att få igång Sauce Connect och har ytterligare funktioner som integrerar dina tester bättre med Sauce-tjänsten.
 
 ### Med Travis CI
 
 Travis CI har dock [stöd](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect) för att starta Sauce Connect före varje test, så att följa deras instruktioner för detta är ett alternativ.
 
-Om du gör det måste du ange testkonfigurationsalternativet `tunnel-identifier` i varje webbläsares `capabilities`. Travis sätter detta till miljövariabeln `TRAVIS_JOB_NUMBER` som standard.
+Om du gör det måste du ange testkonfigurationsalternativet `tunnel-identifier` i varje webbläsares `capabilities`. Travis sätter som standard detta till miljövariabeln `TRAVIS_JOB_NUMBER`.
 
-Om du vill att Sauce Labs ska gruppera dina tester efter byggnummer kan du dessutom sätta `build` till `TRAVIS_BUILD_NUMBER`.
+Om du vill att Sauce Labs ska gruppera dina tester efter byggnummer kan du också sätta `build` till `TRAVIS_BUILD_NUMBER`.
 
-Slutligen, om du anger `name` ändras namnet på detta test i Sauce Labs för detta bygge. Om du använder WDIO-testrunnern i kombination med [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) sätter WebdriverIO automatiskt ett lämpligt namn på testet.
+Slutligen, om du anger `name` ändrar detta namnet på testet i Sauce Labs för detta bygge. Om du använder WDIO-testrunnern i kombination med [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) sätter WebdriverIO automatiskt ett lämpligt namn på testet.
 
 Exempel på `capabilities`:
 
@@ -64,19 +64,19 @@ Du kan ändra [idle timeout](https://docs.saucelabs.com/dev/test-configuration-o
 
 WebdriverIO har även en inbyggd integration med [Browserstack](https://www.browserstack.com).
 
-Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad från `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till ditt användarnamn och din åtkomstnyckel för Browserstack Automate.
+Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad av `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till ditt användarnamn och din åtkomstnyckel för Browserstack Automate.
 
-Du kan även skicka in valfria [capabilities som stöds](https://www.browserstack.com/automate/capabilities) som nyckel/värde i capabilities för vilken webbläsare som helst. Om du sätter `browserstack.debug` till `true` spelas en skärminspelning av sessionen in, vilket kan vara till hjälp.
+Du kan också skicka med valfria [capabilities som stöds](https://www.browserstack.com/automate/capabilities) som nyckel/värde i capabilities för valfri webbläsare. Om du sätter `browserstack.debug` till `true` spelas en skärminspelning av sessionen in, vilket kan vara till hjälp.
 
 ### Lokal testning
 
-Om du vill köra tester mot en server som inte är åtkomlig från internet (till exempel på `localhost`) måste du använda [Local Testing](https://www.browserstack.com/local-testing#command-line).
+Om du vill köra tester mot en server som inte är åtkomlig från Internet (som på `localhost`) behöver du använda [Local Testing](https://www.browserstack.com/local-testing#command-line).
 
-Det ligger utanför WebdriverIO:s omfång att stödja detta, så du måste starta det själv.
+Att stödja detta ligger utanför WebdriverIO:s ansvarsområde, så du måste starta det själv.
 
 Om du använder local bör du sätta `browserstack.local` till `true` i dina capabilities.
 
-Om du använder WDIO-testrunnern, ladda ner och konfigurera [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service) i din `wdio.conf.js`. Den hjälper till att få igång BrowserStack och har ytterligare funktioner som bättre integrerar dina tester med BrowserStack-tjänsten.
+Om du använder WDIO-testrunnern, ladda ner och konfigurera [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service) i din `wdio.conf.js`. Den hjälper till att få igång BrowserStack och har ytterligare funktioner som integrerar dina tester bättre med BrowserStack-tjänsten.
 
 ### Med Travis CI
 
@@ -91,7 +91,7 @@ unzip BrowserStackLocal-linux-x64.zip
 sleep 3
 ```
 
-Du kanske även vill sätta `build` till Travis byggnummer.
+Du kanske också vill sätta `build` till Travis byggnummer.
 
 Exempel på `capabilities`:
 
@@ -106,35 +106,35 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 ## TestingBot
 
-Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad från `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till ditt användarnamn och din hemliga nyckel för [TestingBot](https://testingbot.com).
+Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad av `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till ditt användarnamn och din hemliga nyckel för [TestingBot](https://testingbot.com).
 
-Du kan även skicka in valfria [capabilities som stöds](https://testingbot.com/support/other/test-options) som nyckel/värde i capabilities för vilken webbläsare som helst.
+Du kan också skicka med valfria [capabilities som stöds](https://testingbot.com/support/other/test-options) som nyckel/värde i capabilities för valfri webbläsare.
 
 ### Lokal testning
 
-Om du vill köra tester mot en server som inte är åtkomlig från internet (till exempel på `localhost`) måste du använda [Local Testing](https://testingbot.com/support/other/tunnel). TestingBot tillhandahåller en Java-baserad tunnel som låter dig testa webbplatser som inte är åtkomliga från internet.
+Om du vill köra tester mot en server som inte är åtkomlig från Internet (som på `localhost`) behöver du använda [Local Testing](https://testingbot.com/support/other/tunnel). TestingBot tillhandahåller en Java-baserad tunnel som låter dig testa webbplatser som inte är åtkomliga från internet.
 
 Deras supportsida för tunneln innehåller den information som behövs för att få igång detta.
 
-Om du använder WDIO-testrunnern, ladda ner och konfigurera [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service) i din `wdio.conf.js`. Den hjälper till att få igång TestingBot och har ytterligare funktioner som bättre integrerar dina tester med TestingBot-tjänsten.
+Om du använder WDIO-testrunnern, ladda ner och konfigurera [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service) i din `wdio.conf.js`. Den hjälper till att få igång TestingBot och har ytterligare funktioner som integrerar dina tester bättre med TestingBot-tjänsten.
 
 ## TestMu AI (tidigare LambdaTest)
 
 Integration med [TestMu AI](https://www.testmuai.com/) är också inbyggd.
 
-Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad från `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till ditt användarnamn och din åtkomstnyckel för ditt TestMu AI-konto.
+Det enda kravet är att ange `user` och `key` i din konfiguration (antingen exporterad av `wdio.conf.js` eller skickad till `webdriverio.remote(...)`) till användarnamnet och åtkomstnyckeln för ditt TestMu AI-konto.
 
-Du kan även skicka in valfria [capabilities som stöds](https://www.testmuai.com/capabilities-generator/) som nyckel/värde i capabilities för vilken webbläsare som helst. Om du sätter `visual` till `true` spelas en skärminspelning av sessionen in, vilket kan vara till hjälp.
+Du kan också skicka med valfria [capabilities som stöds](https://www.testmuai.com/capabilities-generator/) som nyckel/värde i capabilities för valfri webbläsare. Om du sätter `visual` till `true` spelas en skärminspelning av sessionen in, vilket kan vara till hjälp.
 
 ### Tunnel för lokal testning
 
-Om du vill köra tester mot en server som inte är åtkomlig från internet (till exempel på `localhost`) måste du använda [Local Testing](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
+Om du vill köra tester mot en server som inte är åtkomlig från Internet (som på `localhost`) behöver du använda [Local Testing](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
-Det ligger utanför WebdriverIO:s omfång att stödja detta, så du måste starta det själv.
+Att stödja detta ligger utanför WebdriverIO:s ansvarsområde, så du måste starta det själv.
 
 Om du använder local bör du sätta `tunnel` till `true` i dina capabilities.
 
-Om du använder WDIO-testrunnern, ladda ner och konfigurera [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service) i din `wdio.conf.js`. Den hjälper till att få igång TestMu AI och har ytterligare funktioner som bättre integrerar dina tester med TestMu AI-tjänsten.
+Om du använder WDIO-testrunnern, ladda ner och konfigurera [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service) i din `wdio.conf.js`. Den hjälper till att få igång TestMu AI och har ytterligare funktioner som integrerar dina tester bättre med TestMu AI-tjänsten.
 
 ### Med Travis CI
 
@@ -149,7 +149,7 @@ unzip LT_Linux.zip
 sleep 3
 ```
 
-Du kanske även vill sätta `build` till Travis byggnummer.
+Du kanske också vill sätta `build` till Travis byggnummer.
 
 Exempel på `capabilities`:
 
@@ -164,7 +164,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 ## Perfecto
 
-När du använder wdio med [`Perfecto`](https://www.perfecto.io) måste du skapa en säkerhetstoken för varje användare och lägga till den i capabilities-strukturen (utöver andra capabilities), enligt följande:
+När du använder wdio med [`Perfecto`](https://www.perfecto.io) behöver du skapa en säkerhetstoken för varje användare och lägga till den i capabilities-strukturen (utöver andra capabilities), enligt följande:
 
 ```js
 export const config = {
@@ -174,7 +174,7 @@ export const config = {
   }],
 ```
 
-Dessutom måste du lägga till molnkonfiguration, enligt följande:
+Dessutom behöver du lägga till molnkonfiguration, enligt följande:
 
 ```js
   hostname: "your_cloud_name.perfectomobile.com",
@@ -218,7 +218,7 @@ export const config = {
 
 Griden accepterar dessutom inloggningsuppgifter inbäddade i URL:en (`https://user:token@host`) för andra WebDriver-klienter, men den formen kan inte användas från WebdriverIO: den är fetch-baserad, och Node.js avvisar inloggningsuppgifter inbäddade i URL:er.
 
-För att köra mot en riktig enhet, skicka webbläsaren som en Appium-capability tillsammans med någon av anslutningsmetoderna ovan:
+För att köra mot en riktig enhet, skicka webbläsaren som en Appium-capability tillsammans med något av anslutningssätten ovan:
 
 ```js
 export const config = {

@@ -1,14 +1,14 @@
 ---
 id: testmuai
-title: Testowanie dostępności w TestMu AI (dawniej LambdaTest)
-description: "Włącz testowanie dostępności TestMu AI (dawniej LambdaTest) w swoim zestawie testów WebdriverIO, skonfiguruj opcje skanowania i przeglądaj raporty dostępności."
+title: Testowanie dostępności TestMu AI (wcześniej LambdaTest)
+description: "Włącz testowanie dostępności TestMu AI (wcześniej LambdaTest) w swoim zestawie testów WebdriverIO, skonfiguruj opcje skanowania i przeglądaj raporty dostępności."
 ---
 
-# Testowanie dostępności w TestMu AI
+# Testowanie dostępności TestMu AI
 
 Możesz łatwo zintegrować testy dostępności ze swoimi zestawami testów WebdriverIO, korzystając z [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
 
-## Zalety testowania dostępności w TestMu AI
+## Zalety testowania dostępności TestMu AI
 
 TestMu AI Accessibility Testing pomaga identyfikować i naprawiać problemy z dostępnością w aplikacjach internetowych. Oto kluczowe zalety:
 
@@ -19,9 +19,9 @@ TestMu AI Accessibility Testing pomaga identyfikować i naprawiać problemy z do
 * Obsługa wielu standardów WCAG (WCAG 2.0, WCAG 2.1, WCAG 2.2).
 * Informacje o dostępności w czasie rzeczywistym w panelu TestMu AI.
 
-## Pierwsze kroki z testowaniem dostępności w TestMu AI
+## Pierwsze kroki z testowaniem dostępności TestMu AI
 
-Wykonaj poniższe kroki, aby zintegrować swoje zestawy testów WebdriverIO z TestMu AI Accessibility Testing:
+Wykonaj poniższe kroki, aby zintegrować swoje zestawy testów WebdriverIO z testowaniem dostępności TestMu AI:
 
 1. Zainstaluj pakiet usługi TestMu AI dla WebdriverIO.
 
@@ -86,7 +86,7 @@ Po zakończeniu testów możesz przeglądać szczegółowe raporty dostępności
 
 1. Przejdź do wykonania swojego testu
 2. Kliknij zakładkę „Accessibility”
-3. Przejrzyj zidentyfikowane problemy wraz z poziomami ich ważności
+3. Przejrzyj zidentyfikowane problemy wraz z poziomami ich istotności
 4. Uzyskaj wskazówki dotyczące naprawy każdego problemu
 
 Więcej szczegółowych informacji znajdziesz w [dokumentacji TestMu AI Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/).

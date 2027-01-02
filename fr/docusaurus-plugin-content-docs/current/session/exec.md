@@ -13,9 +13,19 @@ await $('aria/Cart (1)').waitForDisplayed()
 JS
 ```
 
-Utilisez toujours `await` avec les commandes. `$` renvoie un seul élément et lève une erreur lorsqu'il est introuvable. `$$` renvoie une liste. Il n'existe pas de mode synchrone ni de `browser.element`.
+Utilisez toujours `await` avec les commandes. `$` renvoie un seul élément et lève une exception lorsqu'il est absent. `$$` renvoie une liste. Il n'existe pas de mode synchrone ni de `browser.element`.
 
-Les noms que vous déclarez restent disponibles lors du `exec` suivant. Un `import` de niveau supérieur est chargé depuis le répertoire du projet.
+Les noms que vous déclarez restent disponibles dans l'`exec` suivant. Un `import` de premier niveau est chargé depuis le répertoire du projet.
+
+## Arguments
+
+`--args` transmet un tableau JSON que le code lit sous le nom `args`. Le code enregistré et exporté contient les valeurs écrites en dur, de sorte que chaque étape s'exécute sans elles :
+
+```sh
+npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(args[0])'
+```
+
+Le code qui déclare ou assigne `args` est rejeté lorsque des args sont transmis. Chaque utilisation de `args` est remplacée en ligne par une nouvelle valeur ; ainsi, une comparaison d'identité et une mutation via une méthode, comme `args.push(1)`, ne sont pas conservées dans le code enregistré et exporté.
 
 ## Assertions
 

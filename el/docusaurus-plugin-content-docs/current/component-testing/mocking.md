@@ -1,20 +1,20 @@
 ---
 id: mocking
 title: Mocking
-description: "Δημιουργήστε mocks για συναρτήσεις, modules και αιτήματα δικτύου σε component tests του browser runner με τα fn, spyOn και mock από το @wdio/browser-runner."
+description: "Κάντε mock συναρτήσεις, modules και αιτήματα δικτύου σε component tests του browser runner με τα fn, spyOn και mock από το @wdio/browser-runner."
 ---
 
-Όταν γράφετε tests, είναι θέμα χρόνου να χρειαστεί να δημιουργήσετε μια «ψεύτικη» έκδοση μιας εσωτερικής — ή εξωτερικής — υπηρεσίας. Αυτό συνήθως αναφέρεται ως mocking. Το WebdriverIO παρέχει βοηθητικές συναρτήσεις για να σας διευκολύνει. Μπορείτε να κάνετε `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` για να αποκτήσετε πρόσβαση σε αυτές. Δείτε περισσότερες πληροφορίες σχετικά με τα διαθέσιμα εργαλεία mocking στην [τεκμηρίωση API](/docs/api/modules#wdiobrowser-runner).
+Όταν γράφετε tests, είναι απλώς θέμα χρόνου μέχρι να χρειαστεί να δημιουργήσετε μια «ψεύτικη» έκδοση μιας εσωτερικής — ή εξωτερικής — υπηρεσίας. Αυτό συνήθως αναφέρεται ως mocking. Το WebdriverIO παρέχει βοηθητικές συναρτήσεις για να σας διευκολύνει. Μπορείτε να κάνετε `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` για να αποκτήσετε πρόσβαση σε αυτές. Δείτε περισσότερες πληροφορίες σχετικά με τα διαθέσιμα εργαλεία mocking στα [έγγραφα API](/docs/api/modules#wdiobrowser-runner).
 
 ## Συναρτήσεις
 
-Για να επαληθεύσετε αν ορισμένοι χειριστές συναρτήσεων καλούνται ως μέρος των component tests σας, το module `@wdio/browser-runner` εξάγει βασικά στοιχεία mocking που μπορείτε να χρησιμοποιήσετε για να ελέγξετε αν αυτές οι συναρτήσεις έχουν κληθεί. Μπορείτε να εισαγάγετε αυτές τις μεθόδους μέσω:
+Για να επαληθεύσετε αν ορισμένοι χειριστές συναρτήσεων καλούνται στο πλαίσιο των component tests σας, το module `@wdio/browser-runner` εξάγει βασικά εργαλεία mocking που μπορείτε να χρησιμοποιήσετε για να ελέγξετε αν αυτές οι συναρτήσεις έχουν κληθεί. Μπορείτε να εισάγετε αυτές τις μεθόδους ως εξής:
 
 ```js
 import { fn, spyOn } from '@wdio/browser-runner'
 ```
 
-Εισάγοντας το `fn` μπορείτε να δημιουργήσετε μια συνάρτηση spy (mock) για να παρακολουθείτε την εκτέλεσή της, και με το `spyOn` να παρακολουθείτε μια μέθοδο σε ένα ήδη δημιουργημένο αντικείμενο.
+Εισάγοντας το `fn` μπορείτε να δημιουργήσετε μια συνάρτηση spy (mock) για να παρακολουθείτε την εκτέλεσή της, ενώ με το `spyOn` μπορείτε να παρακολουθείτε μια μέθοδο σε ένα ήδη δημιουργημένο αντικείμενο.
 
 <Tabs
   defaultValue="mocks"
@@ -25,7 +25,7 @@ import { fn, spyOn } from '@wdio/browser-runner'
 }>
 <TabItem value="mocks">
 
-Το πλήρες παράδειγμα μπορεί να βρεθεί στο αποθετήριο [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx).
+Το πλήρες παράδειγμα βρίσκεται στο αποθετήριο [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx).
 
 ```ts
 import React from 'react'
@@ -45,7 +45,7 @@ describe('LoginForm', () => {
         await browser.keys(Key.Enter)
 
         /**
-         * επαληθεύστε ότι ο χειριστής κλήθηκε
+         * επαλήθευση ότι ο χειριστής κλήθηκε
          */
         expect(onLogin).toBeCalledTimes(1)
         expect(onLogin).toBeCalledWith(expect.equal({
@@ -59,7 +59,7 @@ describe('LoginForm', () => {
 </TabItem>
 <TabItem value="spies">
 
-Το πλήρες παράδειγμα μπορεί να βρεθεί στον κατάλογο [examples](https://github.com/webdriverio/webdriverio/blob/main/examples/wdio/browser-runner/lit.test.js).
+Το πλήρες παράδειγμα βρίσκεται στον κατάλογο [examples](https://github.com/webdriverio/webdriverio/blob/main/examples/wdio/browser-runner/lit.test.js).
 
 ```js
 import { expect, $ } from '@wdio/globals'
@@ -96,17 +96,17 @@ describe('Lit Component testing', () => {
 </TabItem>
 </Tabs>
 
-Το WebdriverIO απλώς επανεξάγει εδώ το [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy), το οποίο είναι μια ελαφριά υλοποίηση spy συμβατή με το Jest που μπορεί να χρησιμοποιηθεί με τους matchers [`expect`](/docs/api/expect-webdriverio) του WebdriverIO. Μπορείτε να βρείτε περισσότερη τεκμηρίωση για αυτές τις συναρτήσεις mock στη [σελίδα του έργου Vitest](https://vitest.dev/api/mock.html).
+Το WebdriverIO απλώς επανεξάγει εδώ το [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy), το οποίο είναι μια ελαφριά υλοποίηση spy συμβατή με το Jest που μπορεί να χρησιμοποιηθεί με τους matchers [`expect`](/docs/api/expect-webdriverio) του WebdriverIO. Μπορείτε να βρείτε περισσότερη τεκμηρίωση για αυτές τις mock συναρτήσεις στη [σελίδα του έργου Vitest](https://vitest.dev/api/mock.html).
 
 Φυσικά, μπορείτε επίσης να εγκαταστήσετε και να εισαγάγετε οποιοδήποτε άλλο framework spy, π.χ. το [SinonJS](https://sinonjs.org/), εφόσον υποστηρίζει το περιβάλλον του browser.
 
 ## Modules
 
-Κάντε mock σε τοπικά modules ή παρακολουθήστε βιβλιοθήκες τρίτων που καλούνται σε κάποιον άλλο κώδικα, επιτρέποντάς σας να ελέγχετε ορίσματα, έξοδο ή ακόμα και να επαναορίσετε την υλοποίησή τους.
+Κάντε mock τοπικά modules ή παρακολουθήστε βιβλιοθήκες τρίτων που καλούνται από κάποιον άλλο κώδικα, επιτρέποντάς σας να ελέγξετε ορίσματα, έξοδο ή ακόμη και να επαναορίσετε την υλοποίησή τους.
 
-Υπάρχουν δύο τρόποι για να κάνετε mock σε συναρτήσεις: Είτε δημιουργώντας μια συνάρτηση mock για χρήση στον κώδικα του test, είτε γράφοντας ένα χειροκίνητο mock για να παρακάμψετε μια εξάρτηση module.
+Υπάρχουν δύο τρόποι για να κάνετε mock συναρτήσεις: Είτε δημιουργώντας μια mock συνάρτηση για χρήση στον κώδικα των tests, είτε γράφοντας ένα χειροκίνητο mock για να αντικαταστήσετε μια εξάρτηση module.
 
-### Mocking σε εισαγωγές αρχείων
+### Mocking εισαγωγών αρχείων
 
 Ας φανταστούμε ότι το component μας εισάγει μια βοηθητική μέθοδο από ένα αρχείο για να χειριστεί ένα κλικ.
 
@@ -140,7 +140,7 @@ import { SimpleButton } from './LitComponent.ts'
 import { handleClick } from './utils.js'
 
 /**
- * mock στο named export "handleClick" του αρχείου `utils.ts`
+ * mock του named export "handleClick" του αρχείου `utils.ts`
  */
 mock('./utils.ts', () => ({
     handleClick: fn()
@@ -155,7 +155,7 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### Mocking σε εξαρτήσεις
+### Mocking εξαρτήσεων
 
 Ας υποθέσουμε ότι έχουμε μια κλάση που ανακτά χρήστες από το API μας. Η κλάση χρησιμοποιεί το [`axios`](https://github.com/axios/axios) για να καλέσει το API και στη συνέχεια επιστρέφει το χαρακτηριστικό data που περιέχει όλους τους χρήστες:
 
@@ -173,7 +173,7 @@ export default Users
 
 Τώρα, για να ελέγξουμε αυτή τη μέθοδο χωρίς να καλέσουμε πραγματικά το API (και έτσι να δημιουργήσουμε αργά και εύθραυστα tests), μπορούμε να χρησιμοποιήσουμε τη συνάρτηση `mock(...)` για να κάνουμε αυτόματα mock το module axios.
 
-Μόλις κάνουμε mock το module, μπορούμε να παρέχουμε ένα [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue) για το `.get` που επιστρέφει τα δεδομένα με τα οποία θέλουμε να γίνει ο έλεγχος στο test μας. Στην ουσία, λέμε ότι θέλουμε το `axios.get('/users.json')` να επιστρέψει μια ψεύτικη απόκριση.
+Μόλις κάνουμε mock το module, μπορούμε να παρέχουμε ένα [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue) για το `.get` που επιστρέφει τα δεδομένα με βάση τα οποία θέλουμε να κάνει τους ελέγχους του το test μας. Στην ουσία, λέμε ότι θέλουμε το `axios.get('/users.json')` να επιστρέφει μια ψεύτικη απόκριση.
 
 ```js title=users.test.js
 import axios from 'axios'; // εισάγει το ορισμένο mock
@@ -182,7 +182,7 @@ import { mock, fn } from '@wdio/browser-runner'
 import Users from './users.js'
 
 /**
- * mock στο default export της εξάρτησης `axios`
+ * mock του default export της εξάρτησης `axios`
  */
 mock('axios', () => ({
     default: {
@@ -196,7 +196,7 @@ describe('User API', () => {
         const resp = {data: users}
         axios.get.mockResolvedValue(resp)
 
-        // ή μπορείτε να χρησιμοποιήσετε το παρακάτω ανάλογα με την περίπτωσή σας:
+        // ή θα μπορούσατε να χρησιμοποιήσετε το παρακάτω ανάλογα με την περίπτωσή σας:
         // axios.get.mockImplementation(() => Promise.resolve(resp))
 
         const data = await Users.all()
@@ -207,7 +207,7 @@ describe('User API', () => {
 
 ## Μερικά mocks
 
-Μπορείτε να κάνετε mock σε υποσύνολα ενός module, ενώ το υπόλοιπο module διατηρεί την πραγματική του υλοποίηση:
+Μπορείτε να κάνετε mock υποσύνολα ενός module, ενώ το υπόλοιπο module διατηρεί την πραγματική του υλοποίηση:
 
 ```js title=foo-bar-baz.js
 export const foo = 'foo';
@@ -215,15 +215,15 @@ export const bar = () => 'bar';
 export default () => 'baz';
 ```
 
-Το αρχικό module θα περάσει στο mock factory, το οποίο μπορείτε να χρησιμοποιήσετε π.χ. για να κάνετε μερικό mock σε μια εξάρτηση:
+Το αρχικό module θα περάσει στο mock factory, το οποίο μπορείτε να χρησιμοποιήσετε π.χ. για να κάνετε μερικό mock μιας εξάρτησης:
 
 ```js
 import { mock, fn } from '@wdio/browser-runner'
 import defaultExport, { bar, foo } from './foo-bar-baz.js';
 
 mock('./foo-bar-baz.js', async (originalModule) => {
-    // Mock στο default export και στο named export 'foo'
-    // και διάδοση των named exports από το αρχικό module
+    // Mock του default export και του named export 'foo'
+    // και διάδοση του named export από το αρχικό module
     return {
         __esModule: true,
         ...originalModule,
@@ -248,7 +248,7 @@ describe('partial mock', () => {
 
 Τα χειροκίνητα mocks ορίζονται γράφοντας ένα module σε έναν υποκατάλογο `__mocks__/` (δείτε επίσης την επιλογή `automockDir`). Αν το module που κάνετε mock είναι ένα Node module (π.χ.: `lodash`), το mock θα πρέπει να τοποθετηθεί στον κατάλογο `__mocks__` και θα γίνει αυτόματα mock. Δεν χρειάζεται να καλέσετε ρητά το `mock('module_name')`.
 
-Τα scoped modules (γνωστά και ως scoped packages) μπορούν να γίνουν mock δημιουργώντας ένα αρχείο σε μια δομή καταλόγων που ταιριάζει με το όνομα του scoped module. Για παράδειγμα, για να κάνετε mock ένα scoped module με όνομα `@scope/project-name`, δημιουργήστε ένα αρχείο στο `__mocks__/@scope/project-name.js`, δημιουργώντας αντίστοιχα τον κατάλογο `@scope/`.
+Τα scoped modules (γνωστά και ως scoped packages) μπορούν να γίνουν mock δημιουργώντας ένα αρχείο σε μια δομή καταλόγων που αντιστοιχεί στο όνομα του scoped module. Για παράδειγμα, για να κάνετε mock ένα scoped module με όνομα `@scope/project-name`, δημιουργήστε ένα αρχείο στο `__mocks__/@scope/project-name.js`, δημιουργώντας αντίστοιχα τον κατάλογο `@scope/`.
 
 ```
 .
@@ -262,7 +262,7 @@ describe('partial mock', () => {
 └── views
 ```
 
-Όταν υπάρχει χειροκίνητο mock για ένα συγκεκριμένο module, το WebdriverIO θα χρησιμοποιήσει αυτό το module όταν καλείται ρητά το `mock('moduleName')`. Ωστόσο, όταν το automock έχει οριστεί σε true, θα χρησιμοποιηθεί η υλοποίηση του χειροκίνητου mock αντί για το αυτόματα δημιουργημένο mock, ακόμα και αν δεν κληθεί το `mock('moduleName')`. Για να εξαιρεθείτε από αυτή τη συμπεριφορά, θα πρέπει να καλέσετε ρητά το `unmock('moduleName')` στα tests που πρέπει να χρησιμοποιούν την πραγματική υλοποίηση του module, π.χ.:
+Όταν υπάρχει χειροκίνητο mock για ένα συγκεκριμένο module, το WebdriverIO θα χρησιμοποιήσει αυτό το module όταν καλείται ρητά το `mock('moduleName')`. Ωστόσο, όταν το automock έχει οριστεί σε true, η υλοποίηση του χειροκίνητου mock θα χρησιμοποιηθεί αντί για το αυτόματα δημιουργημένο mock, ακόμη και αν δεν κληθεί το `mock('moduleName')`. Για να εξαιρεθείτε από αυτή τη συμπεριφορά, θα χρειαστεί να καλέσετε ρητά το `unmock('moduleName')` στα tests που πρέπει να χρησιμοποιούν την πραγματική υλοποίηση του module, π.χ.:
 
 ```js
 import { unmock } from '@wdio/browser-runner'
@@ -272,7 +272,7 @@ unmock('lodash')
 
 ## Hoisting
 
-Για να λειτουργήσει το mocking στον browser, το WebdriverIO ξαναγράφει τα αρχεία των tests και μετακινεί (hoists) τις κλήσεις mock πάνω από οτιδήποτε άλλο (δείτε επίσης [αυτή την ανάρτηση](https://www.coolcomputerclub.com/posts/jest-hoist-await/) σχετικά με το πρόβλημα του hoisting στο Jest). Αυτό περιορίζει τον τρόπο με τον οποίο μπορείτε να περάσετε μεταβλητές στον mock resolver, π.χ.:
+Για να λειτουργήσει το mocking στον browser, το WebdriverIO ξαναγράφει τα αρχεία των tests και μετακινεί (hoisting) τις κλήσεις mock πάνω από οτιδήποτε άλλο (δείτε επίσης [αυτή την ανάρτηση ιστολογίου](https://www.coolcomputerclub.com/posts/jest-hoist-await/) σχετικά με το πρόβλημα του hoisting στο Jest). Αυτό περιορίζει τον τρόπο με τον οποίο μπορείτε να περάσετε μεταβλητές στον mock resolver, π.χ.:
 
 ```js title=component.test.js
 import dep from 'dependency'
@@ -306,8 +306,8 @@ mock('./some/module.ts', async () => {
 
 ## Αιτήματα
 
-Αν ψάχνετε για mocking αιτημάτων του browser, π.χ. κλήσεων API, μεταβείτε στην ενότητα [Request Mock and Spies](/docs/mocksandspies).
+Αν αναζητάτε τρόπο να κάνετε mock αιτήματα του browser, π.χ. κλήσεις API, μεταβείτε στην ενότητα [Request Mock and Spies](/docs/mocksandspies).
 
-Στα component tests, χρησιμοποιήστε ένα απόλυτο μοτίβο URL με σταθερό πρωτόκολλο και hostname για το `browser.mock()`, όπως `https://api.webdriver.io/api/*`. Ένα μοτίβο χωρίς host, όπως `*/api/*`, παρεμβαίνει σε κάθε αίτημα της σελίδας, συμπεριλαμβανομένης της κίνησης του ίδιου του browser runner από το Vite και τον driver.
+Στα component tests, χρησιμοποιήστε ένα απόλυτο μοτίβο URL με σταθερό πρωτόκολλο και hostname για το `browser.mock()`, όπως `https://api.webdriver.io/api/*`. Ένα μοτίβο χωρίς host, όπως `*/api/*`, αναχαιτίζει κάθε αίτημα της σελίδας, συμπεριλαμβανομένης της κίνησης του ίδιου του browser runner προς το Vite και τον driver.
 
-Χρησιμοποιήστε ένα μόνο `*`, το οποίο ταιριάζει επίσης με καθέτους. Διαδοχικά wildcards πριν από σταθερό κείμενο, όπως `**/api/**` ή `**/data.json`, μπορεί να προκαλέσουν υπερβολικό regex backtracking σε άσχετα URLs και να παγώσουν ένα test. Δείτε το [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548), το [issue #15739](https://github.com/webdriverio/webdriverio/issues/15739) και την [προειδοποίηση για τα URL wildcards](/docs/mocksandspies#creating-a-mock).
+Ένα μεμονωμένο `*` ταιριάζει επίσης με καθέτους. Σε ένα μοτίβο συμβολοσειράς, το `**` είναι το ίδιο με το `*`· σε ένα αντικείμενο `URLPattern`, χρησιμοποιήστε ένα μεμονωμένο `*`. Δείτε τη [δημιουργία ενός mock](/docs/mocksandspies#creating-a-mock).

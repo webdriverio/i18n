@@ -1,7 +1,7 @@
 ---
 id: faq
 title: FAQ
-description: "Trouvez des réponses aux questions courantes sur l'installation, l'utilisation et le dépannage du serveur MCP WebdriverIO pour l'automatisation des navigateurs et des appareils mobiles."
+description: "Trouvez des réponses aux questions courantes sur l'installation, l'utilisation et le dépannage du serveur MCP WebdriverIO pour l'automatisation des navigateurs et des applications mobiles."
 ---
 
 Questions fréquemment posées sur WebdriverIO MCP.
@@ -10,16 +10,16 @@ Questions fréquemment posées sur WebdriverIO MCP.
 
 ### Qu'est-ce que MCP ?
 
-MCP (Model Context Protocol) est un protocole ouvert qui permet aux assistants IA comme Claude d'interagir avec des outils et services externes. WebdriverIO MCP implémente ce protocole pour fournir des capacités d'automatisation de navigateurs et d'appareils mobiles à Claude Desktop et Claude Code.
+MCP (Model Context Protocol) est un protocole ouvert qui permet aux assistants IA comme Claude d'interagir avec des outils et services externes. WebdriverIO MCP implémente ce protocole pour fournir des capacités d'automatisation de navigateurs et d'applications mobiles à Claude Desktop et Claude Code.
 
 ### Que puis-je automatiser avec WebdriverIO MCP ?
 
 Vous pouvez automatiser :
--   **Navigateurs de bureau** (Chrome, Firefox, Edge, Safari) - navigation, clics, saisie, captures d'écran
--   **Applications iOS** - sur simulateurs ou appareils réels
--   **Applications Android** - sur émulateurs ou appareils réels
--   **Applications hybrides** - basculement entre les contextes natif et web
--   **Appareils cloud** - via les clouds d'appareils BrowserStack, Sauce Labs, TestMu et TestingBot
+-   **Les navigateurs de bureau** (Chrome, Firefox, Edge, Safari) - navigation, clics, saisie, captures d'écran
+-   **Les applications iOS** - sur simulateurs ou appareils réels
+-   **Les applications Android** - sur émulateurs ou appareils réels
+-   **Les applications hybrides** - basculement entre les contextes natif et web
+-   **Les appareils cloud** - via les clouds d'appareils BrowserStack, Sauce Labs, TestMu, TestingBot et Digital.ai
 
 ### Dois-je écrire du code ?
 
@@ -35,7 +35,7 @@ Non ! C'est le principal avantage de MCP. Vous pouvez décrire ce que vous voule
 
 ### Comment installer WebdriverIO MCP ?
 
-Vous n'avez pas besoin de l'installer séparément. Le serveur MCP s'exécute automatiquement via npx lorsque vous le configurez dans votre environnement. Ajoutez ceci à votre configuration :
+Vous n'avez pas besoin de l'installer séparément. Le serveur MCP s'exécute automatiquement via npx lorsque vous le configurez dans votre harnais. Ajoutez ceci à votre configuration :
 
 ```json
 {
@@ -55,13 +55,13 @@ Vous n'avez pas besoin de l'installer séparément. Le serveur MCP s'exécute au
 
 ### Ai-je besoin d'Appium pour l'automatisation des navigateurs ?
 
-Non. L'automatisation des navigateurs nécessite uniquement que le navigateur cible soit installé. WebdriverIO gère automatiquement les pilotes.
+Non. L'automatisation des navigateurs nécessite uniquement que le navigateur cible soit installé. WebdriverIO gère automatiquement les drivers.
 
 ### Ai-je besoin d'Appium pour l'automatisation mobile ?
 
 Oui. L'automatisation mobile nécessite :
 1. Un serveur Appium en cours d'exécution (`npm install -g appium && appium`)
-2. Les pilotes de plateforme installés (`appium driver install xcuitest` pour iOS, `appium driver install uiautomator2` pour Android)
+2. Les drivers de plateforme installés (`appium driver install xcuitest` pour iOS, `appium driver install uiautomator2` pour Android)
 3. Les outils de développement appropriés (Xcode pour iOS, Android SDK pour Android)
 
 ## Automatisation des navigateurs
@@ -77,9 +77,9 @@ Chrome, Firefox, Edge et Safari sont tous pris en charge. Utilisez le paramètre
 
 ### Puis-je exécuter le navigateur en mode headless ?
 
-Oui. Le mode headless est activé par défaut (`headless: true`). Demandez à Claude d'utiliser le mode avec interface si vous voulez voir le navigateur :
+Oui. Le mode headless est activé par défaut (`headless: true`). Demandez à Claude d'utiliser le mode headed si vous voulez voir le navigateur :
 
-"Démarre Chrome en mode avec interface (pas headless)"
+"Démarre Chrome en mode headed (pas headless)"
 
 ### Puis-je définir la taille de la fenêtre du navigateur ?
 
@@ -87,7 +87,7 @@ Oui. Vous pouvez spécifier les dimensions lors du démarrage du navigateur :
 
 "Démarre Chrome avec une taille de fenêtre de 1920x1080"
 
-Dimensions prises en charge : 400 à 3840 pixels de large, 400 à 2160 pixels de haut. La valeur par défaut est 1920×1080.
+Dimensions prises en charge : 400 à 3840 pixels de large, 400 à 2160 pixels de haut. La valeur par défaut est 1280×800.
 
 ### Puis-je démarrer le navigateur et naviguer en une seule étape ?
 
@@ -105,12 +105,12 @@ Demandez simplement :
 
 Les captures d'écran sont automatiquement optimisées :
 - Redimensionnées à 2000px maximum
-- Compressées à une taille de fichier de 1 Mo maximum
+- Compressées à 1 Mo maximum
 - Format : PNG ou JPEG (sélectionné automatiquement pour une qualité optimale)
 
 ### Puis-je interagir avec des iframes ?
 
-Oui. Utilisez l'outil `switch_frame` pour basculer dans une iframe à l'aide d'un sélecteur CSS ou XPath. Tous les appels suivants à `click_element`, `set_value` et `get_elements` s'exécutent dans le frame sélectionné. Omettez le sélecteur pour revenir au frame de niveau supérieur. Les iframes doivent provenir de la même origine que la page principale.
+Oui. Utilisez l'outil `switch_frame` pour basculer dans une iframe via un sélecteur CSS ou XPath. Les outils suivants agissent à l'intérieur de la frame sélectionnée jusqu'à ce que vous reveniez en arrière. Omettez le sélecteur pour revenir à la frame de niveau supérieur. Les iframes doivent provenir de la même origine que la page principale.
 
 ### Puis-je exécuter du JavaScript personnalisé ?
 
@@ -130,7 +130,7 @@ Oui. Utilisez d'abord `launch_chrome` (ouvre Chrome avec le débogage à distanc
 Oui. Utilisez `get_tabs` pour lister les onglets ouverts et `switch_tab` pour passer à un onglet spécifique :
 
 "Récupère tous les onglets ouverts"
-"Passe à l'onglet d'index 1"
+"Bascule vers l'onglet à l'index 1"
 
 ## Automatisation mobile
 
@@ -138,9 +138,9 @@ Oui. Utilisez `get_tabs` pour lister les onglets ouverts et `switch_tab` pour pa
 
 Utilisez `start_session` avec la plateforme appropriée :
 
-"Démarre mon application iOS située dans /path/to/MyApp.app sur le simulateur iPhone 15"
+"Démarre mon application iOS située à /path/to/MyApp.app sur le simulateur iPhone 15"
 
-"Démarre mon application Android située dans /path/to/app.apk sur l'émulateur Pixel 7"
+"Démarre mon application Android à /path/to/app.apk sur l'émulateur Pixel 7"
 
 Ou pour une application déjà installée :
 
@@ -150,7 +150,7 @@ Ou pour une application déjà installée :
 
 Oui ! Pour les appareils réels, vous aurez besoin de l'UDID de l'appareil :
 
--   **iOS :** Connectez l'appareil, ouvrez le Finder, cliquez sur l'appareil, puis sur le numéro de série pour afficher l'UDID
+-   **iOS :** Connectez l'appareil, ouvrez le Finder, cliquez sur l'appareil, puis cliquez sur le numéro de série pour afficher l'UDID
 -   **Android :** Exécutez `adb devices` dans le terminal
 
 Puis demandez :
@@ -167,16 +167,16 @@ Par défaut, les autorisations sont accordées automatiquement (`autoGrantPermis
 
 -   **Tap :** Toucher des éléments ou des coordonnées (`tap_element`)
 -   **Swipe :** Balayer vers le haut, le bas, la gauche ou la droite (`swipe`)
--   **Glisser-déposer :** Faire glisser un élément vers un autre ou vers des coordonnées (`drag_and_drop`)
+-   **Glisser-déposer :** Faire glisser d'un élément vers un autre ou vers des coordonnées (`drag_and_drop`)
 
-Remarque : `long_press` est disponible via `execute_script` avec les commandes mobiles d'Appium.
+`long_press` n'est pas un outil. Exécutez la commande Appium `mobile:` d'appui long via `execute_script`.
 
 ### Comment faire défiler dans les applications mobiles ?
 
 Utilisez les gestes de balayage :
 
-"Balaie vers le haut pour faire défiler vers le bas"
-"Balaie vers le bas pour faire défiler vers le haut"
+"Balaie vers le haut pour défiler vers le bas"
+"Balaie vers le bas pour défiler vers le haut"
 
 ### Puis-je faire pivoter l'appareil ?
 
@@ -190,7 +190,7 @@ Oui :
 Pour les applications avec des webviews, vous pouvez changer de contexte :
 
 "Récupère les contextes disponibles"
-"Passe au contexte webview"
+"Bascule vers le contexte webview"
 "Reviens au contexte natif"
 
 ### Puis-je exécuter des commandes mobiles Appium ?
@@ -198,20 +198,20 @@ Pour les applications avec des webviews, vous pouvez changer de contexte :
 Oui ! Utilisez l'outil `execute_script` :
 
 ```text
-Execute script "mobile: pressKey" with args [{ keycode: 4 }]  // Appuie sur RETOUR sous Android
+Execute script "mobile: pressKey" with args [{ keycode: 4 }]  // Appuie sur RETOUR sur Android
 Execute script "mobile: activateApp" with args [{ bundleId: "com.example.app" }]
 Execute script "mobile: terminateApp" with args [{ bundleId: "com.example.app" }]
 ```
 
-## Sélection d'éléments
+## Sélection des éléments
 
 ### Comment l'assistant IA sait-il avec quel élément interagir ?
 
-Il utilise la ressource `wdio://session/current/elements` ou l'outil `get_elements` pour identifier les éléments interactifs de la page ou de l'écran. Chaque élément est fourni avec des sélecteurs prêts à l'emploi.
+Il utilise la ressource `wdio://session/current/elements` ou, sur mobile et Electron, l'outil `get_elements` pour identifier les éléments interactifs de la page ou de l'écran. Chaque élément est fourni avec des sélecteurs prêts à l'emploi. Dans les navigateurs, `snapshot` offre la même vue sous forme d'arbre d'accessibilité avec des refs.
 
 ### Que faire s'il y a trop d'éléments sur la page ?
 
-Utilisez la pagination pour gérer de longues listes d'éléments :
+Utilisez la pagination pour gérer de grandes listes d'éléments :
 
 "Récupère les 20 premiers éléments"
 "Récupère les éléments avec un offset de 20 et une limite de 20"
@@ -222,31 +222,34 @@ La réponse inclut `total`, `showing` et `hasMore` pour vous aider à parcourir 
 
 Vous pouvez être plus précis :
 
--   Fournir le texte exact : "Clique sur le bouton qui affiche 'Submit Order'"
+-   Fournir le texte exact : "Clique sur le bouton qui indique 'Submit Order'"
 -   Fournir un sélecteur : "Clique sur l'élément avec le sélecteur #submit-btn"
--   Fournir un identifiant d'accessibilité : "Clique sur l'élément avec l'identifiant d'accessibilité loginButton"
+-   Fournir un accessibility ID : "Clique sur l'élément avec l'accessibility ID loginButton"
 
 ### Quelle est la meilleure stratégie de sélecteurs pour le mobile ?
 
-1. **Accessibility ID** (le meilleur) - `~loginButton`
+1. **Accessibility ID** (meilleure option) - `~loginButton`
 2. **Resource ID** (Android) - `id=login_button`
 3. **Predicate String** (iOS) - `-ios predicate string:label == "Login"`
-4. **XPath** (en dernier recours) - plus lent mais fonctionne partout
+4. **XPath** (dernier recours) - plus lent mais fonctionne partout
 
 ### Qu'est-ce que l'arbre d'accessibilité et quand dois-je l'utiliser ?
 
-L'arbre d'accessibilité fournit des informations sémantiques sur les éléments de la page (rôles, noms, états). Utilisez `get_accessibility_tree` lorsque :
-- `get_elements` ne renvoie pas les éléments attendus
-- Vous devez trouver des éléments par rôle d'accessibilité (button, link, textbox, etc.)
+L'arbre d'accessibilité fournit des informations sémantiques sur les éléments de la page (rôles, noms, états). Dans les navigateurs, `snapshot` le renvoie avec des refs. Utilisez-le lorsque :
+- Vous devez trouver des éléments par leur texte ou par leur rôle d'accessibilité (button, link, textbox, etc.)
 - Vous avez besoin d'informations sémantiques détaillées sur les éléments
+
+`get_accessibility_tree` n'est disponible que pour les sessions Electron. Utilisez-le dans ce cas pour filtrer par rôle :
 
 "Récupère l'arbre d'accessibilité filtré sur les rôles button et link"
 
 ## Gestion des sessions
 
-### Puis-je avoir plusieurs sessions simultanément ?
+### Puis-je avoir plusieurs sessions en même temps ?
 
-Non. Le serveur MCP utilise un modèle à session unique. Une seule session de navigateur ou d'application peut être active à la fois.
+Oui. Donnez un `name` à chaque session, et démarrez les sessions supplémentaires avec `onExisting: "keep"` afin que la session par défaut continue de s'exécuter. Ciblez une session avec `session: "<name>"` sur n'importe quel outil. Les résultats d'une session nommée commencent par `[session: <name> (<id8>)]` lorsque vous la ciblez ou lorsque plusieurs sessions sont actives.
+
+"Démarre une session Firefox nommée admin et garde la session Chrome en cours d'exécution"
 
 ### Que se passe-t-il lorsque je ferme une session ?
 
@@ -266,8 +269,8 @@ Cela préserve l'état de connexion, les préférences et les autres données de
 
 ### Quelle est la différence entre fermer et détacher ?
 
--   **Fermer :** Termine complètement le navigateur ou l'application
--   **Détacher :** Déconnecte l'automatisation mais laisse le navigateur ou l'application en cours d'exécution
+-   **Fermer :** Termine complètement le navigateur/l'application
+-   **Détacher :** Déconnecte l'automatisation mais garde le navigateur/l'application en cours d'exécution
 
 Le détachement est utile lorsque vous souhaitez inspecter manuellement l'état après l'automatisation.
 
@@ -277,24 +280,24 @@ Augmentez le délai d'expiration des commandes :
 
 "Démarre mon application avec un newCommandTimeout de 300 secondes"
 
-La valeur par défaut est de 300 secondes. Pour les sessions de débogage très longues, essayez 600 secondes.
+La valeur par défaut est de 300 secondes. Pour des sessions de débogage très longues, essayez 600 secondes.
 
 ## Dépannage
 
-### Erreur « Session not found »
+### Erreur "Session not found"
 
 Cela signifie qu'aucune session active n'existe. Démarrez d'abord une session de navigateur ou d'application :
 
 "Démarre Chrome et navigue vers google.com"
 
-### Erreur « Element not found »
+### Erreur "Element not found"
 
-L'élément n'est peut-être pas visible ou possède un sélecteur différent. Essayez :
+L'élément n'est peut-être pas visible ou possède un sélecteur différent. Essayez de :
 
-1. De demander d'abord à Claude de récupérer tous les éléments visibles
-2. De fournir un sélecteur plus précis
-3. D'attendre que la page ou l'application soit entièrement chargée
-4. D'utiliser `inViewportOnly: false` pour trouver les éléments hors écran
+1. Demander d'abord à Claude de récupérer tous les éléments visibles
+2. Fournir un sélecteur plus précis
+3. Attendre que la page/l'application soit entièrement chargée
+4. Rechercher les éléments hors écran : sur mobile ou Electron, utilisez `get_elements` avec `inViewportOnly: false`. Dans les navigateurs, `snapshot` n'est pas limité au viewport, sauf si vous passez `viewport: true`.
 
 ### Le navigateur ne démarre pas
 
@@ -302,17 +305,17 @@ L'élément n'est peut-être pas visible ou possède un sélecteur différent. E
 2. Vérifiez si un autre processus utilise le port de débogage (9222)
 3. Essayez le mode headless
 
-### La connexion à Appium a échoué
+### Échec de la connexion à Appium
 
 C'est le problème le plus courant lors du démarrage de l'automatisation mobile.
 
 1. **Vérifiez qu'Appium est en cours d'exécution** : `curl http://localhost:4723/status`
 2. Démarrez Appium si nécessaire : `appium`
 3. Vérifiez que votre connexion Appium correspond au serveur (utilisez `appiumConfig` dans `start_session`)
-4. Assurez-vous que les pilotes sont installés : `appium driver list --installed`
+4. Assurez-vous que les drivers sont installés : `appium driver list --installed`
 
 :::tip
-Le serveur MCP nécessite qu'Appium soit en cours d'exécution avant de démarrer des sessions mobiles. Veillez à démarrer Appium au préalable :
+Le serveur MCP nécessite qu'Appium soit en cours d'exécution avant de démarrer des sessions mobiles. Assurez-vous de démarrer Appium en premier :
 ```sh
 appium
 ```
@@ -336,9 +339,9 @@ Les versions futures pourraient inclure une gestion automatique du service Appiu
 
 1. Pour le mobile, assurez-vous que la session est active
 2. Pour le navigateur, essayez une autre page (certaines pages bloquent les captures d'écran)
-3. Consultez les journaux de Claude Desktop pour détecter des erreurs
+3. Consultez les logs de Claude Desktop pour détecter les erreurs
 
-Les captures d'écran sont automatiquement compressées à 1 Mo maximum ; les grandes captures fonctionneront donc, mais peuvent être de moindre qualité.
+Les captures d'écran sont automatiquement compressées à 1 Mo maximum, donc les grandes captures fonctionneront mais peuvent être de qualité inférieure.
 
 ## Performances
 
@@ -346,23 +349,23 @@ Les captures d'écran sont automatiquement compressées à 1 Mo maximum ; les gr
 
 L'automatisation mobile implique :
 1. La communication réseau avec le serveur Appium
-2. La communication d'Appium avec l'appareil ou le simulateur
+2. La communication d'Appium avec l'appareil/le simulateur
 3. Le rendu et la réponse de l'appareil
 
 Conseils pour une automatisation plus rapide :
--   Utilisez des émulateurs/simulateurs plutôt que des appareils réels pendant le développement
--   Utilisez des identifiants d'accessibilité plutôt que XPath
+-   Utilisez des émulateurs/simulateurs plutôt que des appareils réels pour le développement
+-   Utilisez des accessibility IDs plutôt que XPath
 -   Activez `inViewportOnly: true` pour la détection des éléments
 -   Utilisez la pagination (`limit`) pour réduire la consommation de tokens
 
 ### Comment accélérer la détection des éléments ?
 
-Le serveur MCP optimise déjà la détection des éléments en analysant la source XML de la page (2 appels HTTP contre plus de 600 pour les requêtes d'éléments traditionnelles). Conseils supplémentaires :
+Le serveur MCP optimise déjà la détection des éléments en analysant le code source XML de la page (2 appels HTTP contre plus de 600 pour les requêtes d'éléments traditionnelles). Conseils supplémentaires :
 
 -   Définissez `inViewportOnly: true` pour filtrer les éléments hors écran
--   Définissez `includeContainers: false` (par défaut)
+-   Définissez `includeContainers: false` (valeur par défaut)
 -   Utilisez `limit` et `offset` pour la pagination sur les grands écrans
--   Utilisez des sélecteurs spécifiques plutôt que de rechercher tous les éléments
+-   Utilisez des sélecteurs spécifiques au lieu de rechercher tous les éléments
 
 ### Les captures d'écran sont lentes ou échouent
 
@@ -371,16 +374,16 @@ Les captures d'écran sont automatiquement optimisées :
 - Compressées pour rester sous 1 Mo
 - Converties en JPEG si le PNG est trop volumineux
 
-Cette optimisation réduit le temps de traitement et garantit que Claude peut traiter l'image.
+Cette optimisation réduit le temps de traitement et garantit que Claude peut gérer l'image.
 
 ## Limitations
 
 ### Quelles sont les limitations actuelles ?
 
--   **Session unique :** Un seul navigateur ou une seule application à la fois
--   **Prise en charge des iframes :** Les iframes de même origine sont prises en charge via `switch_frame` ; les iframes d'origine différente ne sont pas accessibles en raison des restrictions de sécurité des navigateurs
+-   **Noms de session :** Les sessions nommées n'existent que tant que le processus du serveur est en cours d'exécution
+-   **Prise en charge des iframes :** Les iframes de même origine sont prises en charge via `switch_frame` ; les iframes cross-origin ne sont pas accessibles en raison des restrictions de sécurité du navigateur
 -   **Téléversement de fichiers :** Non pris en charge directement via les outils
--   **Audio/Vidéo :** Impossible d'interagir avec la lecture des médias
+-   **Audio/Vidéo :** Impossible d'interagir avec la lecture de médias
 -   **Extensions de navigateur :** Non prises en charge
 
 ### Puis-je l'utiliser pour des tests en production ?
@@ -391,7 +394,7 @@ WebdriverIO MCP est conçu pour l'automatisation interactive assistée par IA. P
 
 ### Mes données sont-elles sécurisées ?
 
-Le serveur MCP s'exécute localement sur votre machine. Toute l'automatisation passe par des connexions locales au navigateur ou à Appium. Aucune donnée n'est envoyée à des serveurs externes au-delà des sites vers lesquels vous naviguez explicitement.
+Le serveur MCP s'exécute localement sur votre machine. Toute l'automatisation passe par des connexions locales au navigateur/à Appium. Aucune donnée n'est envoyée à des serveurs externes au-delà de ce vers quoi vous naviguez explicitement.
 
 Lors de l'utilisation du mode de transport HTTP (`--http`), le serveur n'accepte par défaut que les connexions provenant de `localhost` ; utilisez `--allowedHosts` et `--allowedOrigins` pour contrôler l'accès. Consultez [Transport](./transport) pour plus de détails.
 

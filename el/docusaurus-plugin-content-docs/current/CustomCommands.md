@@ -1,10 +1,10 @@
 ---
 id: customcommands
 title: Προσαρμοσμένες Εντολές
-description: "Προσθέστε τις δικές σας εντολές browser και element με το addCommand, αντικαταστήστε υπάρχουσες εντολές και επεκτείνετε τους ορισμούς τύπων TypeScript."
+description: "Προσθέστε τις δικές σας εντολές browser και element με το addCommand, αντικαταστήστε υπάρχουσες εντολές και επεκτείνετε τους ορισμούς τύπων του TypeScript."
 ---
 
-Αν θέλετε να επεκτείνετε το instance του `browser` με το δικό σας σύνολο εντολών, η μέθοδος `addCommand` του browser είναι εδώ για εσάς. Μπορείτε να γράψετε την εντολή σας με ασύγχρονο τρόπο, ακριβώς όπως και στα specs σας.
+Αν θέλετε να επεκτείνετε το instance του `browser` με το δικό σας σύνολο εντολών, μπορείτε να χρησιμοποιήσετε τη μέθοδο `addCommand` του browser. Μπορείτε να γράψετε την εντολή σας ασύγχρονα, όπως ακριβώς και στα specs σας.
 
 ## Παράμετροι
 
@@ -26,27 +26,27 @@ description: "Προσθέστε τις δικές σας εντολές browser
 
 ### Επιλογές
 
-Αντικείμενο με επιλογές ρύθμισης που τροποποιούν τη συμπεριφορά της προσαρμοσμένης εντολής
+Αντικείμενο με επιλογές διαμόρφωσης που τροποποιούν τη συμπεριφορά της προσαρμοσμένης εντολής
 
 #### Scope Στόχου
 
 <Option type="Boolean" default="false" name="attachToElement">
 
-Σημαία για να αποφασίσετε αν η εντολή θα προσαρτηθεί στο scope του browser ή του element. Αν οριστεί σε `true`, η εντολή θα είναι εντολή element.
+Σημαία που καθορίζει αν η εντολή θα προσαρτηθεί στο scope του browser ή του element. Αν οριστεί σε `true`, η εντολή θα είναι εντολή element.
 
 </Option>
 
 <Option type="Boolean" default="false" name="attachToBrowsingContext">
 
-Σημαία για την προσάρτηση της εντολής σε κάθε browsing context: τις καρτέλες, τα παράθυρα και τα frames που επιστρέφουν τα `browser.url()`, `browser.newWindow()`, `browser.browsingContexts()` και `context.frame()` σε μια συνεδρία WebDriver BiDi. Δεν μπορεί να συνδυαστεί με το `attachToElement`. Δείτε [Browsing contexts](#browsing-contexts).
+Σημαία για την προσάρτηση της εντολής σε κάθε browsing context: τις καρτέλες, τα παράθυρα και τα frames που επιστρέφουν τα `browser.url()`, `browser.newWindow()`, `browser.browsingContexts()` και `context.frame()` σε ένα session WebDriver BiDi. Δεν μπορεί να συνδυαστεί με το `attachToElement`. Δείτε [Browsing contexts](#browsing-contexts).
 
 </Option>
 
-#### Απενεργοποίηση implicitWait
+#### Απενεργοποίηση του implicitWait
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
-Σημαία για να αποφασίσετε αν θα γίνεται έμμεση αναμονή μέχρι να υπάρξει το element πριν από την κλήση της προσαρμοσμένης εντολής.
+Σημαία που καθορίζει αν θα γίνεται implicit αναμονή για την ύπαρξη του element πριν από την κλήση της προσαρμοσμένης εντολής.
 
 </Option>
 
@@ -85,9 +85,9 @@ browser.addCommand("waitAndClick", async function () {
 }, { attachToElement: true, disableElementImplicitWait: true })
 ```
 
-Οι προσαρμοσμένες εντολές σας δίνουν τη δυνατότητα να ομαδοποιήσετε μια συγκεκριμένη ακολουθία εντολών που χρησιμοποιείτε συχνά σε μία μόνο κλήση. Μπορείτε να ορίσετε προσαρμοσμένες εντολές σε οποιοδήποτε σημείο της σουίτας δοκιμών σας· απλώς βεβαιωθείτε ότι η εντολή έχει οριστεί *πριν* από την πρώτη χρήση της. (Το hook `before` στο `wdio.conf.js` σας είναι ένα καλό σημείο για να τις δημιουργήσετε.)
+Οι προσαρμοσμένες εντολές σάς δίνουν τη δυνατότητα να ομαδοποιήσετε μια συγκεκριμένη ακολουθία εντολών που χρησιμοποιείτε συχνά σε μία μόνο κλήση. Μπορείτε να ορίσετε προσαρμοσμένες εντολές σε οποιοδήποτε σημείο της σουίτας δοκιμών σας· απλώς βεβαιωθείτε ότι η εντολή ορίζεται *πριν* από την πρώτη της χρήση. (Το hook `before` στο `wdio.conf.js` σας είναι ένα καλό σημείο για να τις δημιουργήσετε.)
 
-Μόλις οριστούν, μπορείτε να τις χρησιμοποιήσετε ως εξής:
+Αφού οριστούν, μπορείτε να τις χρησιμοποιήσετε ως εξής:
 
 ```js
 it('should use my custom command', async () => {
@@ -100,7 +100,7 @@ it('should use my custom command', async () => {
 })
 ```
 
-__Σημείωση:__ Αν καταχωρήσετε μια προσαρμοσμένη εντολή στο scope του `browser`, η εντολή δεν θα είναι προσβάσιμη από τα elements. Αντίστοιχα, αν καταχωρήσετε μια εντολή στο scope του element, δεν θα είναι προσβάσιμη στο scope του `browser`:
+__Σημείωση:__ Αν καταχωρίσετε μια προσαρμοσμένη εντολή στο scope του `browser`, η εντολή δεν θα είναι προσβάσιμη για τα elements. Αντίστοιχα, αν καταχωρίσετε μια εντολή στο scope του element, δεν θα είναι προσβάσιμη στο scope του `browser`:
 
 ```js
 browser.addCommand("myCustomBrowserCommand", () => { return 1 })
@@ -119,7 +119,7 @@ console.log(typeof browser.myCustomElementCommand2) // εμφανίζει "undef
 console.log(await elem3.myCustomElementCommand2('foobar')) // εμφανίζει "2"
 ```
 
-__Σημείωση:__ Αν χρειάζεται να αλυσιδώσετε (chain) μια προσαρμοσμένη εντολή, η εντολή θα πρέπει να τελειώνει με `$`,
+__Σημείωση:__ Αν χρειάζεται να κάνετε chaining σε μια προσαρμοσμένη εντολή, η εντολή θα πρέπει να τελειώνει σε `$`,
 
 ```js
 browser.addCommand("user$", (locator) => { return ele })
@@ -129,11 +129,11 @@ await browser.user$('foo').user$('bar').click()
 
 Προσέξτε να μην υπερφορτώσετε το scope του `browser` με πάρα πολλές προσαρμοσμένες εντολές.
 
-Συνιστούμε να ορίζετε την προσαρμοσμένη λογική σε [page objects](pageobjects), ώστε να είναι δεσμευμένη σε μια συγκεκριμένη σελίδα.
+Συνιστούμε να ορίζετε την προσαρμοσμένη λογική σε [page objects](pageobjects), ώστε να είναι συνδεδεμένη με μια συγκεκριμένη σελίδα.
 
 ### Browsing contexts {#browsing-contexts}
 
-Σε μια συνεδρία WebDriver BiDi, μια καρτέλα, ένα παράθυρο και ένα frame είναι το καθένα ένα `WebdriverIO.BrowsingContext`. Ορίστε το `attachToBrowsingContext` σε `true` για να προσθέσετε μια εντολή σε όλα αυτά. Το scope (`this`) είναι το context στο οποίο κλήθηκε η εντολή, και το `this.browser` είναι ο browser στον οποίο ανήκει:
+Σε ένα session WebDriver BiDi, μια καρτέλα, ένα παράθυρο και ένα frame είναι το καθένα ένα `WebdriverIO.BrowsingContext`. Ορίστε το `attachToBrowsingContext` σε `true` για να προσθέσετε μια εντολή σε όλα αυτά. Το scope (`this`) είναι το context στο οποίο κλήθηκε η εντολή, και το `this.browser` είναι ο browser στον οποίο ανήκει:
 
 ```js
 browser.addCommand('heading', async function () {
@@ -148,13 +148,13 @@ const frame = await page.frame('iframe')
 console.log(await frame.heading())
 ```
 
-Η εντολή είναι διαθέσιμη στα contexts που υπάρχουν ήδη και σε κάθε context που δημιουργείται αργότερα, συμπεριλαμβανομένων των frames από άλλο origin. Μια εντολή που έχει νόημα μόνο για μια καρτέλα ή ένα παράθυρο μπορεί να ελέγξει το `this.isFrame`.
+Η εντολή είναι διαθέσιμη στα contexts που υπάρχουν ήδη και σε κάθε context που δημιουργείται αργότερα, συμπεριλαμβανομένων των frames από άλλο origin. Μια εντολή που έχει νόημα μόνο για καρτέλα ή παράθυρο μπορεί να ελέγξει το `this.isFrame`.
 
-Τα `addCommand` και `overwriteCommand` πάνω στο ίδιο το browsing context προκαλούν σφάλμα. Καταχωρήστε την εντολή στον browser.
+Τα `addCommand` και `overwriteCommand` πάνω στο ίδιο το browsing context προκαλούν σφάλμα. Καταχωρίστε την εντολή στον browser.
 
 ### Multi-remote
 
-Το `addCommand` λειτουργεί με παρόμοιο τρόπο για το multi-remote, με τη διαφορά ότι η νέα εντολή θα μεταδοθεί προς τα κάτω στα θυγατρικά instances. Πρέπει να είστε προσεκτικοί όταν χρησιμοποιείτε το αντικείμενο `this`, καθώς ο multi-remote `browser` και τα θυγατρικά του instances έχουν διαφορετικό `this`.
+Το `addCommand` λειτουργεί με παρόμοιο τρόπο για το multi-remote, με τη διαφορά ότι η νέα εντολή θα διαδοθεί και στα θυγατρικά instances. Πρέπει να είστε προσεκτικοί όταν χρησιμοποιείτε το αντικείμενο `this`, καθώς ο multi-remote `browser` και τα θυγατρικά του instances έχουν διαφορετικό `this`.
 
 Αυτό το παράδειγμα δείχνει πώς να προσθέσετε μια νέα εντολή για multi-remote.
 
@@ -199,9 +199,9 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 Με το TypeScript, είναι εύκολο να επεκτείνετε τα interfaces του WebdriverIO. Προσθέστε τύπους στις προσαρμοσμένες εντολές σας ως εξής:
 
 1. Δημιουργήστε ένα αρχείο ορισμού τύπων (π.χ. `./src/types/wdio.d.ts`)
-2. α. Αν χρησιμοποιείτε αρχείο ορισμού τύπων σε στυλ module (με χρήση import/export και `declare global WebdriverIO` στο αρχείο ορισμού τύπων), βεβαιωθείτε ότι έχετε συμπεριλάβει τη διαδρομή του αρχείου στην ιδιότητα `include` του `tsconfig.json`.
+2. α. Αν χρησιμοποιείτε αρχείο ορισμού τύπων τύπου module (με χρήση import/export και `declare global WebdriverIO` στο αρχείο ορισμού τύπων), βεβαιωθείτε ότι συμπεριλαμβάνετε τη διαδρομή του αρχείου στην ιδιότητα `include` του `tsconfig.json`.
 
-   β. Αν χρησιμοποιείτε αρχεία ορισμού τύπων σε στυλ ambient (χωρίς import/export στα αρχεία ορισμού τύπων και με `declare namespace WebdriverIO` για τις προσαρμοσμένες εντολές), βεβαιωθείτε ότι το `tsconfig.json` *δεν* περιέχει καμία ενότητα `include`, καθώς αυτό θα έχει ως αποτέλεσμα όλα τα αρχεία ορισμού τύπων που δεν αναφέρονται στην ενότητα `include` να μην αναγνωρίζονται από το TypeScript.
+   β. Αν χρησιμοποιείτε αρχεία ορισμού τύπων τύπου ambient (χωρίς import/export στα αρχεία ορισμού τύπων και με `declare namespace WebdriverIO` για τις προσαρμοσμένες εντολές), βεβαιωθείτε ότι το `tsconfig.json` *δεν* περιέχει καμία ενότητα `include`, καθώς αυτό θα έχει ως αποτέλεσμα όλα τα αρχεία ορισμού τύπων που δεν αναφέρονται στην ενότητα `include` να μην αναγνωρίζονται από το TypeScript.
 
 <Tabs
   defaultValue="modules"
@@ -234,7 +234,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 </TabItem>
 </Tabs>
 
-3. Προσθέστε ορισμούς για τις εντολές σας ανάλογα με τον τρόπο εκτέλεσής σας.
+3. Προσθέστε ορισμούς για τις εντολές σας ανάλογα με τον τρόπο εκτέλεσης.
 
 <Tabs
   defaultValue="modules"
@@ -295,9 +295,9 @@ declare namespace WebdriverIO {
 
 ## Ενσωμάτωση Βιβλιοθηκών Τρίτων
 
-Αν χρησιμοποιείτε εξωτερικές βιβλιοθήκες (π.χ. για κλήσεις σε βάση δεδομένων) που υποστηρίζουν promises, μια καλή προσέγγιση για την ενσωμάτωσή τους είναι να περιτυλίξετε ορισμένες μεθόδους του API με μια προσαρμοσμένη εντολή.
+Αν χρησιμοποιείτε εξωτερικές βιβλιοθήκες (π.χ. για κλήσεις σε βάση δεδομένων) που υποστηρίζουν promises, ένας καλός τρόπος για να τις ενσωματώσετε είναι να περιτυλίξετε ορισμένες μεθόδους του API τους με μια προσαρμοσμένη εντολή.
 
-Όταν επιστρέφετε το promise, το WebdriverIO διασφαλίζει ότι δεν συνεχίζει με την επόμενη εντολή μέχρι να επιλυθεί το promise. Αν το promise απορριφθεί, η εντολή θα προκαλέσει σφάλμα.
+Όταν επιστρέφετε το promise, το WebdriverIO διασφαλίζει ότι δεν συνεχίζει με την επόμενη εντολή μέχρι να γίνει resolve το promise. Αν το promise γίνει reject, η εντολή θα προκαλέσει σφάλμα.
 
 ```js
 browser.addCommand('makeRequest', async (url) => {
@@ -353,8 +353,8 @@ console.log(`was sleeping for ${await browser.pause(1000)}`)
 
 ```js
 /**
- * Προσπάθεια κύλισης στο element αν δεν είναι δυνατό το κλικ σε αυτό.
- * Περάστε { force: true } για κλικ μέσω JS ακόμη και αν το element δεν είναι ορατό ή δεν επιδέχεται κλικ.
+ * Προσπάθεια κύλισης προς το element αν δεν είναι δυνατό να γίνει κλικ σε αυτό.
+ * Περάστε { force: true } για κλικ μέσω JS ακόμη κι αν το element δεν είναι ορατό ή δεν δέχεται κλικ.
  * Δείχνει ότι ο τύπος ορίσματος της αρχικής συνάρτησης μπορεί να διατηρηθεί με `options?: ClickOptions`
  *
  * @param this of func - το element στο οποίο κλήθηκε η αρχική συνάρτηση
@@ -367,14 +367,14 @@ browser.overwriteCommand(
         const { force, ...restOptions } = options || {}
         if (!force) {
             try {
-                // προσπάθεια για κλικ
+                // προσπάθεια κλικ
                 await originalClickFunction(options)
                 return
             } catch (err) {
                 if ((err as Error).message.includes('not clickable at point')) {
                     console.warn('WARN: Element', this.selector, 'is not clickable.', 'Scrolling to it before clicking again.')
 
-                    // κύλιση στο element και νέο κλικ
+                    // κύλιση προς το element και νέο κλικ
                     await this.scrollIntoView()
                     return originalClickFunction(options)
                 }
@@ -416,7 +416,7 @@ console.log(await frame.getTitle()) // "frame: ..."
 
 ## Προσθήκη Περισσότερων Εντολών WebDriver
 
-Αν χρησιμοποιείτε το πρωτόκολλο WebDriver και εκτελείτε δοκιμές σε μια πλατφόρμα που υποστηρίζει πρόσθετες εντολές οι οποίες δεν ορίζονται σε κανέναν από τους ορισμούς πρωτοκόλλων στο [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), μπορείτε να τις προσθέσετε χειροκίνητα μέσω του interface `addCommand`. Το πακέτο `webdriver` προσφέρει ένα command wrapper που επιτρέπει την καταχώρηση αυτών των νέων endpoints με τον ίδιο τρόπο όπως και οι άλλες εντολές, παρέχοντας τους ίδιους ελέγχους παραμέτρων και τον ίδιο χειρισμό σφαλμάτων. Για να καταχωρήσετε αυτό το νέο endpoint, κάντε import το command wrapper και καταχωρήστε μια νέα εντολή με αυτό ως εξής:
+Αν χρησιμοποιείτε το πρωτόκολλο WebDriver και εκτελείτε δοκιμές σε μια πλατφόρμα που υποστηρίζει επιπλέον εντολές που δεν ορίζονται από κανέναν από τους ορισμούς πρωτοκόλλων στο [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), μπορείτε να τις προσθέσετε χειροκίνητα μέσω του interface `addCommand`. Το πακέτο `webdriver` προσφέρει ένα command wrapper που επιτρέπει την καταχώριση αυτών των νέων endpoints με τον ίδιο τρόπο όπως και οι άλλες εντολές, παρέχοντας τους ίδιους ελέγχους παραμέτρων και τον ίδιο χειρισμό σφαλμάτων. Για να καταχωρίσετε αυτό το νέο endpoint, κάντε import το command wrapper και καταχωρίστε μια νέα εντολή με αυτό ως εξής:
 
 ```js
 import { command } from 'webdriver'
@@ -438,7 +438,7 @@ browser.addCommand('myNewCommand', command('POST', '/session/:sessionId/foobar/:
 }))
 ```
 
-Η κλήση αυτής της εντολής με μη έγκυρες παραμέτρους οδηγεί στον ίδιο χειρισμό σφαλμάτων με τις προκαθορισμένες εντολές πρωτοκόλλου, π.χ.:
+Η κλήση αυτής της εντολής με μη έγκυρες παραμέτρους οδηγεί στον ίδιο χειρισμό σφαλμάτων όπως στις προκαθορισμένες εντολές πρωτοκόλλου, π.χ.:
 
 ```js
 // κλήση της εντολής χωρίς την απαιτούμενη παράμετρο url και το payload
@@ -459,10 +459,10 @@ await browser.myNewCommand()
  */
 ```
 
-Η σωστή κλήση της εντολής, π.χ. `browser.myNewCommand('foo', 'bar')`, πραγματοποιεί σωστά ένα αίτημα WebDriver προς π.χ. `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` με ένα payload όπως `{ foo: 'bar' }`.
+Η σωστή κλήση της εντολής, π.χ. `browser.myNewCommand('foo', 'bar')`, εκτελεί σωστά ένα αίτημα WebDriver προς π.χ. `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` με ένα payload όπως `{ foo: 'bar' }`.
 
 :::note
-Η παράμετρος url `:sessionId` θα αντικατασταθεί αυτόματα με το session id της συνεδρίας WebDriver. Μπορούν να εφαρμοστούν και άλλες παράμετροι url, αλλά πρέπει να οριστούν μέσα στο `variables`.
+Η παράμετρος url `:sessionId` θα αντικατασταθεί αυτόματα με το session id του session WebDriver. Μπορούν να εφαρμοστούν και άλλες παράμετροι url, αλλά πρέπει να οριστούν μέσα στο `variables`.
 :::
 
-Δείτε παραδείγματα για το πώς μπορούν να οριστούν οι εντολές πρωτοκόλλου στο πακέτο [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols).
+Δείτε παραδείγματα για το πώς μπορούν να οριστούν εντολές πρωτοκόλλου στο πακέτο [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols).

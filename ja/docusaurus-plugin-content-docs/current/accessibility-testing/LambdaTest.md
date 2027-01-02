@@ -17,11 +17,11 @@ TestMu AI アクセシビリティテストは、Web アプリケーションの
 * 包括的な WCAG 準拠レポートを提供します。
 * 修正ガイダンス付きの詳細な問題追跡が可能です。
 * 複数の WCAG 標準（WCAG 2.0、WCAG 2.1、WCAG 2.2）をサポートしています。
-* TestMu AI ダッシュボードでリアルタイムにアクセシビリティの分析結果を確認できます。
+* TestMu AI ダッシュボードでリアルタイムにアクセシビリティのインサイトを確認できます。
 
 ## TestMu AI アクセシビリティテストを始める
 
-WebdriverIO テストスイートを TestMu AI のアクセシビリティテストと統合するには、次の手順に従います。
+以下の手順に従って、WebdriverIO テストスイートを TestMu AI のアクセシビリティテストと統合します。
 
 1. TestMu AI WebdriverIO サービスパッケージをインストールします。
 
@@ -44,7 +44,7 @@ exports.config = {
             version: 'latest',
             accessibility: true, // アクセシビリティテストを有効にする
             accessibilityOptions: {
-                wcagVersion: 'wcag21a', // WCAG バージョン (wcag20, wcag21a, wcag21aa, wcag22aa)
+                wcagVersion: 'wcag21a', // WCAG バージョン（wcag20、wcag21a、wcag21aa、wcag22aa）
                 bestPractice: false,
                 needsReview: true
             }
@@ -68,7 +68,7 @@ npx wdio run wdio.conf.js
 
 ## 設定オプション
 
-`accessibilityOptions` オブジェクトは、次のパラメーターをサポートしています。
+`accessibilityOptions` オブジェクトは次のパラメーターをサポートしています。
 
 * **wcagVersion**: テスト対象とする WCAG 標準のバージョンを指定します
   - `wcag20` - WCAG 2.0 レベル A
@@ -82,11 +82,11 @@ npx wdio run wdio.conf.js
 
 ## アクセシビリティレポートの確認
 
-テストが完了したら、[TestMu AI Dashboard](https://automation.lambdatest.com/) で詳細なアクセシビリティレポートを確認できます。
+テストの完了後、[TestMu AI Dashboard](https://automation.lambdatest.com/) で詳細なアクセシビリティレポートを確認できます。
 
 1. 対象のテスト実行に移動します
 2. 「Accessibility」タブをクリックします
-3. 重大度レベルとともに特定された問題を確認します
+3. 特定された問題を重大度レベルとともに確認します
 4. 各問題の修正ガイダンスを確認します
 
 詳細については、[TestMu AI Accessibility Automation のドキュメント](https://www.testmuai.com/support/docs/accessibility-automation-settings/)を参照してください。

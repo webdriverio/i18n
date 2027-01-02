@@ -1,19 +1,18 @@
 ---
 id: configuration
-title: கட்டமைப்பு
+title: உள்ளமைவு
+description: "WebdriverIO MCP சேவையகத்தை உள்ளமைக்கவும்: session, browser, mobile, cloud provider, element கண்டறிதல் மற்றும் Appium விருப்பங்கள் உட்பட."
 ---
 
-இந்தப் பக்கம் WebdriverIO MCP சேவையகத்திற்கான அனைத்து கட்டமைப்பு விருப்பங்களையும் ஆவணப்படுத்துகிறது.
+இந்தப் பக்கம் WebdriverIO MCP சேவையகத்திற்கான அனைத்து உள்ளமைவு விருப்பங்களையும் ஆவணப்படுத்துகிறது.
 
-## MCP சேவையக கட்டமைப்பு
+## MCP சேவையக உள்ளமைவு
 
-MCP சேவையகம் Claude Desktop அல்லது Claude Code கட்டமைப்பு கோப்புகள் மூலம் உள்ளமைக்கப்பட்டுள்ளது.
+MCP சேவையகம் உள்ளமைவுக் கோப்புகள் அல்லது கட்டளைகள் மூலம் உள்ளமைக்கப்படுகிறது.
 
-### அடிப்படை கட்டமைப்பு
+### அடிப்படை உள்ளமைவு
 
-#### macOS
-
-`~/Library/Application Support/Claude/claude_desktop_config.json` திருத்தவும்:
+உங்கள் MCP உள்ளமைவுக் கோப்பைத் (எ.கா. `./.mcp.json`) திருத்தி, பின்வருவனவற்றைச் சேர்க்கவும்:
 
 ```json
 {
@@ -26,525 +25,517 @@ MCP சேவையகம் Claude Desktop அல்லது Claude Code க�
 }
 ```
 
-#### Windows
+## சூழல் மாறிகள்
 
-`%APPDATA%\Claude\claude_desktop_config.json` திருத்தவும்:
+சேவையகம் தன்னைத் தொடங்கும் சூழலிலிருந்து இந்த மாறிகளைப் படிக்கிறது.
 
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"]
-        }
-    }
-}
-```
+| மாறி                    | இயல்புநிலை    | விளக்கம்                                                                                                                                                                                                                                                                                  |
+| ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WDIO_MCP_TOOLS`        | அமைக்கப்படவில்லை | தொடக்கத்திலிருந்தே ஒவ்வொரு tool-ஐயும் பட்டியலிட `all` என அமைக்கவும். இயல்பாக, தற்போதைய session-இன் platform-க்குப் பொருந்தாத tools-உம், விருப்பக் குழுக்களில் உள்ள tools-உம், பொருந்தும் session தொடங்கும் வரை அல்லது client `enable_tools`-ஐ அழைக்கும் வரை மறைக்கப்பட்டிருக்கும். tool பட்டியல் மாற்றங்களைப் புறக்கணிக்கும் clients-க்கு `all`-ஐப் பயன்படுத்தவும்.    |
+| `WDIO_MCP_NETWORK_LOGS` | `none`        | `start_session`-க்கான இயல்புநிலை `networkLogs`: `none`, `failures`, அல்லது `all`. அழைப்பில் உள்ள `networkLogs` argument இதை மேலெழுதும். தவறான மதிப்பு சேவையகத் தொடக்கத்தைத் தோல்வியடையச் செய்யும்.                                                                                                                           |
+| `WDIO_MCP_CACHE_DIR`    | `~/.wdio-mcp` | `query_docs` மற்றும் `wdio://docs/*` resources பயன்படுத்தும், cache செய்யப்பட்ட WebdriverIO ஆவணத் தொகுப்பிற்கான கோப்பகம்.                                                                                                                                                                                     |
+| `APPIUM_URL`            | `127.0.0.1`   | உள்ளூர் Appium சேவையகத்தின் hostname, scheme இல்லாமல்.                                                                                                                                                                                                                                       |
+| `APPIUM_URL_PORT`       | `4723`        | உள்ளூர் Appium சேவையகத்தின் port.                                                                                                                                                                                                                                                             |
+| `APPIUM_PATH`           | `/`           | உள்ளூர் Appium சேவையகத்தின் அடிப்படைப் பாதை.                                                                                                                                                                                                                                                        |
+| `APPIUM_PROTOCOL`       | `http`        | உள்ளூர் Appium சேவையகத்தின் protocol.                                                                                                                                                                                                                                                         |
 
-#### Claude Code
+`start_session`-இல் உள்ள `appiumConfig` அந்த session-க்கான `APPIUM_*` மதிப்புகளை மேலெழுதும்.
 
-உங்கள் திட்டத்தின் `.claude/settings.json` திருத்தவும்:
+## Session விருப்பங்கள்
 
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"]
-        }
-    }
-}
-```
+அனைத்து session விருப்பங்களும் `start_session` tool-க்கு அனுப்பப்படுகின்றன. browser மற்றும் mobile sessions இரண்டிற்கும் ஒரே ஒருங்கிணைந்த tool உள்ளது; `platform` அளவுரு session வகையைத் தீர்மானிக்கிறது.
 
----
-
-## சுற்றுச்சூழல் மாறிகள்
-
-Appium சேவையக இணைப்பு மற்றும் பிற அமைப்புகளை சுற்றுச்சூழல் மாறிகள் மூலம் கட்டமைக்கவும்.
-
-### Appium இணைப்பு
-
-| மாறி | வகை | இயல்புநிலை | விளக்கம் |
-|----------|------|---------|-------------|
-| `APPIUM_URL` | string | `127.0.0.1` | Appium சேவையகத்தின் ஹோஸ்ட் பெயர் |
-| `APPIUM_URL_PORT` | number | `4723` | Appium சேவையக துறைமுகம் |
-| `APPIUM_PATH` | string | `/` | Appium சேவையக பாதை |
-
-### சுற்றுச்சூழல் மாறிகளுடன் எடுத்துக்காட்டு
-
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"],
-            "env": {
-                "APPIUM_URL": "192.168.1.100",
-                "APPIUM_URL_PORT": "4724",
-                "APPIUM_PATH": "/wd/hub"
-            }
-        }
-    }
-}
-```
-
----
-
-## உலாவி அமர்வு விருப்பங்கள்
-
-`start_browser` கருவி மூலம் உலாவி அமர்வை தொடங்கும்போது கிடைக்கும் விருப்பங்கள்.
-
-### `headless`
-
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `false`
-
-Chrome-ஐ headless முறையில் இயக்கவும் (தெரியக்கூடிய உலாவி சாளரம் இல்லை). CI/CD சூழல்களுக்கு அல்லது உலாவியைப் பார்க்க வேண்டாதபோது பயனுள்ளதாக இருக்கும்.
-
-### `windowWidth`
-
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `1920`
--   **வரம்பு:** `400` - `3840`
-
-பிக்சல்களில் ஆரம்ப உலாவி சாளர அகலம்.
-
-### `windowHeight`
-
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `1080`
--   **வரம்பு:** `400` - `2160`
-
-பிக்சல்களில் ஆரம்ப உலாவி சாளர உயரம்.
-
-### `navigationUrl`
-
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
-
-உலாவியைத் தொடங்கிய உடனேயே செல்ல வேண்டிய URL. இது `start_browser` பின்னர் `navigate` என தனித்தனியாக அழைப்பதை விட திறமையானது.
-
-**எடுத்துக்காட்டு:** உலாவியைத் தொடங்கி ஒரே அழைப்பில் வழிசெலுத்தவும்:
-```
-Start Chrome and navigate to https://webdriver.io
-```
-
----
-
-## மொபைல் அமர்வு விருப்பங்கள்
-
-`start_app_session` கருவி மூலம் மொபைல் ஆப் அமர்வைத் தொடங்கும்போது கிடைக்கும் விருப்பங்கள்.
-
-### தளம் விருப்பங்கள்
+### பொதுவான விருப்பங்கள்
 
 #### `platform`
 
--   **வகை:** `string`
--   **கட்டாயம்:** ஆம்
--   **மதிப்புகள்:** `iOS` | `Android`
+<Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
-தானியங்குபடுத்த வேண்டிய மொபைல் தளம்.
+தானியக்கமாக்க வேண்டிய platform. `"electron"`-க்கு [Electron Session விருப்பங்கள்](#electron-session-options) பார்க்கவும்.
 
-#### `platformVersion`
+</Option>
+#### `provider`
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
+<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
-சாதனம்/சிமுலேட்டர்/எமுலேட்டரின் OS பதிப்பு (எ.கா., iOS-க்கு `17.0`, Android-க்கு `14`).
+Session எங்கு இயங்குகிறது. தொலை சாதனங்களுக்கு cloud provider பெயரைப் பயன்படுத்தவும்; ஒவ்வொன்றிற்கும் அதற்கான சொந்த சூழல் மாறிகள் தேவை. எந்தவொரு W3C WebDriver endpoint-க்கும் `external`-ஐப் பயன்படுத்தவும். விவரங்களுக்கு [Cloud Providers](./cloud-providers) பார்க்கவும்.
 
-#### `automationName`
+</Option>
+## Browser Session விருப்பங்கள்
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
--   **மதிப்புகள்:** `XCUITest` (iOS), `UiAutomator2` | `Espresso` (Android)
+`platform: "browser"` sessions-க்கான விருப்பங்கள்.
 
-பயன்படுத்த வேண்டிய ஆட்டோமேஷன் இயக்கி. iOS-க்கு இயல்பாக `XCUITest` மற்றும் Android-க்கு `UiAutomator2`.
+### `browser`
 
-### சாதன விருப்பங்கள்
+<Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Yes (for browser platform)">
 
-#### `deviceName`
+தொடங்க வேண்டிய browser.
 
--   **வகை:** `string`
--   **கட்டாயம்:** ஆம்
+</Option>
+### `browserVersion`
 
-பயன்படுத்த வேண்டிய சாதனம், சிமுலேட்டர் அல்லது எமுலேட்டரின் பெயர்.
+<Option type="string" default={`"latest"`} required="No">
+
+Browser பதிப்பு. Cloud providers-க்கு மட்டும் (இயல்புநிலை: latest).
+
+</Option>
+### `os` / `osVersion`
+
+<Option type="string" required="No">
+
+Cloud provider browser sessions-க்கான இயங்குதளம். மதிப்புகள் provider-க்கே உரியவை, மாற்றமின்றி அனுப்பப்படுகின்றன; [இயங்குதள மதிப்புகள்](./cloud-providers#operating-system-values) பார்க்கவும்.
+
+</Option>
+### `headless`
+
+<Option type="boolean" default="true" required="No">
+
+Browser-ஐ headless பயன்முறையில் (தெரியும் சாளரம் இல்லாமல்) இயக்கவும். Browser-ஐப் பார்க்க `false` என அமைக்கவும்.
+
+</Option>
+### `windowWidth`
+
+<Option type="number" default="1280" required="No">
+
+-   **வரம்பு:** `400` - `3840`
+
+Pixels-இல் ஆரம்ப browser சாளர அகலம்.
+
+</Option>
+### `windowHeight`
+
+<Option type="number" default="800" required="No">
+
+-   **வரம்பு:** `400` - `2160`
+
+Pixels-இல் ஆரம்ப browser சாளர உயரம்.
+
+</Option>
+### `navigationUrl`
+
+<Option type="string" required="No">
+
+Browser-ஐத் தொடங்கிய உடனேயே செல்ல வேண்டிய URL. `start_session`-ஐ அழைத்து, பின்னர் தனியாக `navigate`-ஐ அழைப்பதை விட அதிகத் திறன் வாய்ந்தது.
+
+</Option>
+### `attach`
+
+<Option type="boolean" default="false" required="No">
+
+புதிய Chrome instance-ஐத் தொடங்குவதற்குப் பதிலாக ஏற்கனவே உள்ள ஒன்றுடன் இணைக்கவும். CDP வழியாக இணைக்க `launch_chrome`-க்குப் பிறகு பயன்படுத்தவும்.
+
+</Option>
+### `attachConfig`
+
+<Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="No">
+
+Chrome remote debugging இணைப்பு உள்ளமைவு. `attach: true` ஆக இருக்கும்போது மட்டுமே பொருந்தும்.
+
+</Option>
+## Mobile Session விருப்பங்கள்
+
+`platform: "ios"` அல்லது `platform: "android"` sessions-க்கான விருப்பங்கள்.
+
+### `deviceName`
+
+<Option type="string" required="Yes (for mobile platforms)">
+
+சாதனம், simulator அல்லது emulator-இன் பெயர்.
 
 **எடுத்துக்காட்டுகள்:**
--   iOS சிமுலேட்டர்: `iPhone 15 Pro`, `iPad Air (5th generation)`
--   Android எமுலேட்டர்: `Pixel 7`, `Nexus 5X`
--   உண்மையான சாதனம்: உங்கள் சிஸ்டத்தில் காட்டப்படும் சாதனப் பெயர்
+-   iOS Simulator: `"iPhone 16"`, `"iPad Air (5th generation)"`
+-   Android Emulator: `"Pixel 7"`, `"Nexus 5X"`
+-   உண்மையான சாதனம்: உங்கள் கணினியில் காட்டப்படும் சாதனப் பெயர்
 
-#### `udid`
+</Option>
+### `platformVersion`
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை (உண்மையான iOS சாதனங்களுக்கு தேவை)
+<Option type="string" required="No">
 
-தனித்துவமான சாதன அடையாளங்காட்டி. உண்மையான iOS சாதனங்களுக்கு தேவை (40-எழுத்து அடையாளங்காட்டி) மற்றும் Android உண்மை சாதனங்களுக்கு பரிந்துரைக்கப்படுகிறது.
+சாதனம்/simulator/emulator-இன் OS பதிப்பு (எ.கா., iOS-க்கு `"18.0"`, Android-க்கு `"14"`).
 
-**UDID கண்டறிதல்:**
--   **iOS:** சாதனத்தை இணைக்கவும், Finder/iTunes திறக்கவும், சாதனத்தைக் கிளிக் செய்யவும் → தொடர் எண் (UDID-ஐ வெளிப்படுத்த கிளிக் செய்யவும்)
--   **Android:** டெர்மினலில் `adb devices` இயக்கவும்
+</Option>
+### `automationName`
 
-### ஆப் விருப்பங்கள்
+<Option type={`"XCUITest" | "UiAutomator2"`} required="No">
 
-#### `appPath`
+Automation driver. iOS-க்கு இயல்பாக `XCUITest`, Android-க்கு `UiAutomator2`.
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை*
+</Option>
+### `udid`
 
-நிறுவ மற்றும் தொடங்க வேண்டிய பயன்பாட்டு கோப்புக்கான பாதை.
+<Option type="string" required="No (Required for real iOS devices)">
+
+தனித்துவ சாதன அடையாளங்காட்டி (Unique Device Identifier). உண்மையான iOS சாதனங்களுக்குத் தேவை (40-எழுத்து அடையாளங்காட்டி).
+
+**UDID-ஐக் கண்டறிதல்:**
+-   **iOS:** சாதனத்தை இணைத்து, Finder-ஐத் திறந்து, சாதனத்தைக் கிளிக் செய்யவும் → Serial Number (UDID-ஐக் காட்டக் கிளிக் செய்யவும்)
+-   **Android:** terminal-இல் `adb devices`-ஐ இயக்கவும்
+
+</Option>
+### `appPath`
+
+<Option type="string" required="No">
+
+நிறுவி தொடங்க வேண்டிய application கோப்பிற்கான பாதை.
 
 **ஆதரிக்கப்படும் வடிவங்கள்:**
--   iOS சிமுலேட்டர்: `.app` கோப்புறை
--   iOS உண்மை சாதனம்: `.ipa` கோப்பு
+-   iOS Simulator: `.app` கோப்பகம்
+-   iOS உண்மையான சாதனம்: `.ipa` கோப்பு
 -   Android: `.apk` கோப்பு
 
-*ஏற்கனவே இயங்கும் ஆப்புடன் இணைக்க `appPath` வழங்கப்பட வேண்டும், அல்லது `noReset: true` அமைக்கப்பட வேண்டும்.
+`appPath` வழங்கப்பட வேண்டும், அல்லது ஏற்கனவே இயங்கும் app-உடன் இணைக்க `noReset: true` அமைக்கப்பட வேண்டும்.
 
-#### `appWaitActivity`
+</Option>
+### `app`
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை (Android மட்டும்)
+<Option type="string" required="No">
 
-ஆப் துவக்கத்தில் காத்திருக்க வேண்டிய Activity. குறிப்பிடப்படவில்லை எனில், ஆப்பின் முதன்மை/துவக்கி Activity பயன்படுத்தப்படும்.
+Cloud provider app URL (BrowserStack-க்கு `bs://...`, Sauce Labs-க்கு `storage:filename=`, TestMu-க்கு `lt://...`, TestingBot app_url, Digital.ai-க்கு `cloud:<name>`) அல்லது `customId`. Cloud mobile sessions-க்கு `appPath`-க்குப் பதிலாகப் பயன்படுத்தப்படுகிறது.
 
-**எடுத்துக்காட்டு:** `com.example.app.MainActivity`
+</Option>
+### `appWaitActivity`
 
-### அமர்வு நிலை விருப்பங்கள்
+<Option type="string" required="No (Android only)">
+
+App தொடங்கும்போது காத்திருக்க வேண்டிய activity. குறிப்பிடப்படவில்லை எனில், app-இன் main/launcher activity பயன்படுத்தப்படும்.
+
+**எடுத்துக்காட்டு:** `"com.example.app.MainActivity"`
+
+</Option>
+### Session நிலை விருப்பங்கள்
 
 #### `noReset`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `false`
+<Option type="boolean" required="No">
 
-அமர்வுகளுக்கு இடையே ஆப் நிலையை பாதுகாக்கவும். `true` என்றால்:
--   ஆப் தரவு பாதுகாக்கப்படும் (உள்நுழைவு நிலை, விருப்பங்கள், முதலியன)
--   அமர்வு மூடுவதற்குப் பதிலாக **பிரிக்கப்படும்** (ஆப் இயங்கும் நிலையில் வைத்திருக்கும்)
--   பல அமர்வுகளில் பயனர் பயணங்களை சோதிக்க பயனுள்ளதாக இருக்கும்
--   ஏற்கனவே இயங்கும் ஆப்புடன் இணைக்க `appPath` இல்லாமல் பயன்படுத்தலாம்
+Sessions-க்கு இடையே app நிலையைப் பாதுகாக்கவும். `true` ஆக இருக்கும்போது:
+-   App தரவு பாதுகாக்கப்படும் (login நிலை, விருப்பத்தேர்வுகள் போன்றவை)
+-   Session மூடப்படுவதற்குப் பதிலாக **detach** செய்யப்படும் (app இயங்கிக்கொண்டே இருக்கும்)
+-   ஏற்கனவே இயங்கும் app-உடன் இணைக்க `appPath` இல்லாமலேயே பயன்படுத்தலாம்
 
+</Option>
 #### `fullReset`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `true`
+<Option type="boolean" required="No">
 
-அமர்வுக்கு முன் ஆப்பை முழுமையாக மீட்டமைக்கவும். `true` என்றால்:
--   iOS: ஆப்பை நிறுவல் நீக்கி மீண்டும் நிறுவும்
--   Android: ஆப் தரவு மற்றும் கேச்சை அழிக்கும்
--   சுத்தமான நிலையில் தொடங்க பயனுள்ளதாக இருக்கும்
+Session-க்கு முன் app-ஐ முழுமையாக மீட்டமைக்கவும்:
+-   iOS: App-ஐ நீக்கி மீண்டும் நிறுவும்
+-   Android: App தரவையும் cache-ஐயும் அழிக்கும்
 
-ஆப் நிலையை முழுமையாகப் பாதுகாக்க `fullReset: false` மற்றும் `noReset: true` என அமைக்கவும்.
+App நிலையை முழுமையாகப் பாதுகாக்க `noReset: true` உடன் `fullReset: false` அமைக்கவும்.
 
-### அமர்வு நேர முடிவு
+</Option>
+### Session காலாவதி
 
 #### `newCommandTimeout`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `60`
+<Option type="number" default="300" required="No">
 
-Appium புதிய கட்டளைக்காக எவ்வளவு நேரம் (விநாடிகளில்) காத்திருக்கும், அதன் பிறகு கிளையண்ட் வெளியேறிவிட்டதாக கருதி அமர்வை முடிக்கும். நீண்ட பிழைத்திருத்த அமர்வுகளுக்கு இந்த மதிப்பை அதிகரிக்கவும்.
+Session-ஐ முடிப்பதற்கு முன் Appium புதிய கட்டளைக்காக எவ்வளவு நேரம் (வினாடிகளில்) காத்திருக்கும் என்பது. நீண்ட debugging sessions-க்கு இதை அதிகரிக்கவும்.
 
-**எடுத்துக்காட்டுகள்:**
--   `60` - இயல்புநிலை, பெரும்பாலான தானியங்குகளுக்கு பொருத்தமானது
--   `300` - 5 நிமிடங்கள், பிழைத்திருத்தம் அல்லது மெதுவான செயல்பாடுகளுக்கு
--   `600` - 10 நிமிடங்கள், மிக நீண்ட கால சோதனைகளுக்கு
-
-### தானியங்கு கையாளுதல் விருப்பங்கள்
+</Option>
+### தானியங்கு கையாளுதல்
 
 #### `autoGrantPermissions`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `true`
+<Option type="boolean" default="true" required="No">
 
-நிறுவல்/துவக்கத்தின் போது ஆப் அனுமதிகளை தானாகவே வழங்கவும். `true` என்றால்:
--   கேமரா, மைக்ரோஃபோன், இருப்பிட அனுமதிகள் முதலியவை தானாகவே வழங்கப்படும்
--   கைமுறை அனுமதி உரையாடல் கையாளுதல் தேவையில்லை
--   அனுமதி பாப்-அப்களைத் தவிர்த்து தானியங்குபடுத்தலை எளிமைப்படுத்துகிறது
+நிறுவும்போது/தொடங்கும்போது app அனுமதிகளைத் தானாக வழங்கவும் (camera, microphone, location போன்றவை).
 
 :::note Android மட்டும்
-இந்த விருப்பம் முதன்மையாக Android-ஐ பாதிக்கிறது. கணினி கட்டுப்பாடுகள் காரணமாக iOS அனுமதிகளை வேறு முறையில் கையாள வேண்டும்.
+இந்த விருப்பம் முதன்மையாக Android-ஐப் பாதிக்கிறது. கணினிக் கட்டுப்பாடுகள் காரணமாக iOS அனுமதிகள் வேறு விதமாகக் கையாளப்பட வேண்டும்.
 :::
 
+</Option>
 #### `autoAcceptAlerts`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `true`
+<Option type="boolean" default="true" required="No">
 
-தானியங்குபடுத்தலின் போது தோன்றும் சிஸ்டம் எச்சரிக்கைகளை (உரையாடல்கள்) தானாகவே ஏற்கவும்.
+Automation-இன் போது கணினி alerts-ஐ (dialogs) தானாக ஏற்கவும் ("Allow notifications?" போன்றவை).
 
-**தானாக ஏற்கப்படும் எச்சரிக்கைகளின் எடுத்துக்காட்டுகள்:**
--   "அறிவிப்புகளை அனுமதிக்கவா?"
--   "ஆப் உங்கள் இருப்பிடத்தை அணுக விரும்புகிறது"
--   "ஆப் புகைப்படங்களை அணுக அனுமதிக்கவா?"
-
+</Option>
 #### `autoDismissAlerts`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `false`
+<Option type="boolean" default="false" required="No">
 
-சிஸ்டம் எச்சரிக்கைகளை ஏற்பதற்குப் பதிலாக நிராகரிக்கவும் (ரத்து செய்யவும்). `true` என அமைக்கப்படும்போது `autoAcceptAlerts`-ஐ விட முன்னுரிமை பெறுகிறது.
+கணினி alerts-ஐ ஏற்பதற்குப் பதிலாக நிராகரிக்கவும். `true` ஆக இருக்கும்போது `autoAcceptAlerts`-ஐ விட முன்னுரிமை பெறும்.
 
-### Appium சேவையக மேலெழுதல்
+</Option>
+### Appium சேவையக இணைப்பு
 
-ஒவ்வொரு அமர்வு அடிப்படையில் Appium சேவையக இணைப்பை மேலெழுதலாம்:
+`appiumConfig`-ஐப் பயன்படுத்தி ஒவ்வொரு session-க்கும் தனித்தனியாக Appium சேவையக இணைப்பை மேலெழுதவும்:
 
-#### `appiumHost`
+```js
+start_session({
+  platform: "ios",
+  deviceName: "iPhone 16",
+  appPath: "/path/to/app.app",
+  appiumConfig: { host: "192.168.1.100", port: 4724, path: "/wd/hub" }
+})
+```
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
+#### `appiumConfig`
 
-Appium சேவையக ஹோஸ்ட்பெயர். `APPIUM_URL` சுற்றுச்சூழல் மாறியை மேலெழுதுகிறது.
+<Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
-#### `appiumPort`
+Appium சேவையக இணைப்பு. இயல்பாக `APPIUM_*` சூழல் மாறிகளைப் பயன்படுத்தும்; அவை அமைக்கப்படவில்லை எனில் `{ host: "127.0.0.1", port: 4723, path: "/" }`.
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
+</Option>
+## Electron Session விருப்பங்கள்
 
-Appium சேவையக துறைமுகம். `APPIUM_URL_PORT` சுற்றுச்சூழல் மாறியை மேலெழுதுகிறது.
+`platform: "electron"` sessions-க்கான விருப்பங்கள். Electron உள்ளூரில் மட்டுமே இயங்கும் (`provider: "local"`), மேலும் சேவையகம் அதன் வாழ்க்கைச் சுழற்சியை நிர்வகிக்கிறது: Electron sessions-ஐ attach செய்ய முடியாது, `close_session` அவற்றை detach செய்ய முடியாது.
 
-#### `appiumPath`
+`electronRootDir` மூலமாகவோ, அல்லது `appBinaryPath` அல்லது `appEntryPoint` உடன் `wdio:electronServiceOptions` கொண்ட `capabilities` மூலமாகவோ session-ஐ app-க்குச் சுட்டவும்.
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
+### `electronRootDir`
 
-Appium சேவையக பாதை. `APPIUM_PATH` சுற்றுச்சூழல் மாறியை மேலெழுதுகிறது.
+<Option type="string" required="Conditional">
 
----
+Electron Builder அல்லது Forge உள்ளமைவைக் கண்டறியப் பயன்படும் project root. `capabilities` ஆனது `appBinaryPath` அல்லது `appEntryPoint` உடன் `wdio:electronServiceOptions`-ஐ அமைக்காவிட்டால் இது தேவை.
 
-## உறுப்பு கண்டறிதல் விருப்பங்கள்
+</Option>
+### `electronDeeplinkScheme`
 
-`get_visible_elements` கருவிக்கான விருப்பங்கள்.
+<Option type="string" required="No">
 
-### `elementType`
+`trigger_electron_deeplink` பயன்படுத்தும், colon இல்லாத URI scheme (எடுத்துக்காட்டாக `myapp`). சிற்றெழுத்தில் (lowercase) சேமிக்கப்படும்.
 
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `interactable`
--   **மதிப்புகள்:** `interactable` | `visual` | `all`
+</Option>
+## Cloud Provider விருப்பங்கள்
 
-திருப்பி அனுப்ப வேண்டிய உறுப்புகளின் வகை:
--   `interactable`: பொத்தான்கள், இணைப்புகள், உள்ளீடுகள் மற்றும் பிற கிளிக் செய்யக்கூடிய உறுப்புகள்
--   `visual`: படங்கள், SVG-கள் மற்றும் காட்சி உறுப்புகள்
--   `all`: இடைவினை மற்றும் காட்சி உறுப்புகள் இரண்டும்
+### நற்சான்றுகள்
+
+ஒவ்வொரு cloud provider-க்கும் அதற்கான சொந்த சூழல் மாறிகள் தேவை:
+
+| Provider     | Username மாறி                | Access Key மாறி           |
+| ------------ | ---------------------------- | ------------------------- |
+| BrowserStack | `BROWSERSTACK_USERNAME`      | `BROWSERSTACK_ACCESS_KEY` |
+| Sauce Labs   | `SAUCE_USERNAME`             | `SAUCE_ACCESS_KEY`        |
+| TestMu       | `TESTMU_USERNAME`            | `TESTMU_ACCESS_KEY`       |
+| TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       |
+| Digital.ai   | `DIGITALAI_CLOUD_URL` (host) | `DIGITALAI_ACCESS_KEY`    |
+
+MCP சேவையகத்தைத் தொடங்கும் முன் இவற்றை அமைக்கவும்.
+
+### `region`
+
+<Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="No">
+
+Sauce Labs data center பகுதி. பிற providers-க்குப் புறக்கணிக்கப்படும்.
+
+</Option>
+### `tunnel`
+
+<Option type={`boolean | "external"`} default="false" required="No">
+
+Cloud provider sessions-க்கு உள்ளூர் tunnel routing-ஐ இயக்கவும் (localhost, staging சூழல்கள், உள் சேவைகளை அணுக). BrowserStack, Sauce Labs, TestMu மற்றும் TestingBot மட்டுமே tunnels-ஐத் தொடங்கும்; Digital.ai-க்கு tunnel ஆதரவு இல்லை, எனவே அங்கு இந்த flag-க்கு எந்த விளைவும் இல்லை.
+
+-   `true` — Session-க்கு முன் tunnel-ஐத் தானாகத் தொடங்கி, மூடும்போது நிறுத்தும்
+-   `"external"` — Tunnel ஏற்கனவே வெளிப்புறமாக இயங்குகிறது; provider-க்குப் பொருத்தமான flags-ஐ மட்டும் அமைக்கும்
+
+`true`-ஐப் பயன்படுத்தும் முன், உங்கள் OS மற்றும் architecture-க்கு உரிய அமைவு வழிமுறைகளுக்கு provider-இன் local-binary resource-ஐப் (`wdio://browserstack/local-binary`, `wdio://saucelabs/local-binary`, `wdio://testmu/local-binary`, அல்லது `wdio://testingbot/local-binary`) படிக்கவும்.
+
+</Option>
+### `tunnelName`
+
+<Option type="string" required="No">
+
+Tunnel அடையாளப் பெயர். இயங்கும் tunnel-உடன் பொருந்த `tunnel: "external"` ஆக இருக்கும்போது தேவை. `tunnel: true` ஆக இருக்கும்போது, வழங்கப்படாவிட்டால் தனித்துவமான பெயர் தானாக உருவாக்கப்படும்.
+
+</Option>
+### `reporting`
+
+<Option type={`{ project?: string; build?: string; session?: string }`} required="No">
+
+Provider-இன் dashboard-இல் தெரியும் cloud provider session labels. BrowserStack, Sauce Labs, TestMu மற்றும் TestingBot முழுவதும் ஒரே மாதிரியாகச் செயல்படும். Digital.ai ஆனது session label-ஐ, அல்லது அது அமைக்கப்படாவிட்டால் project label-ஐ, தனது test பெயராகப் பயன்படுத்தும்; `build` அனுப்பப்படாது.
+
+</Option>
+### `trace`
+
+<Option type="boolean" default="false" required="No">
+
+Trace பதிவை இயக்கவும். Session மூடப்படும்போது, அல்லது பின்வரும் `start_session` அதை மாற்றும்போது, சேவையகம் Playwright-இணக்கமான zip-ஐ வேலை கோப்பகத்தில் உள்ள `.trace/`-இல் `<timestamp>-<id8>.zip` எனும் பெயரில் எழுதும். `<timestamp>` என்பது `:` மற்றும் `.` ஆகியவை `-` ஆல் மாற்றப்பட்ட ISO நேரம், `<id8>` என்பது session ID-இன் முதல் எட்டு எழுத்துகள். [Traces-ஐப் பார்த்தல்](#viewing-traces) பார்க்கவும்.
+
+</Option>
+## Element கண்டறிதல் விருப்பங்கள்
+
+`get_elements` tool-க்கான விருப்பங்கள்.
 
 ### `inViewportOnly`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `true`
+<Option type="boolean" default="false" required="No">
 
-தற்போதைய பார்வைப் பகுதிக்குள் தெரியக்கூடிய உறுப்புகளை மட்டும் திருப்பி அனுப்பவும். `false` எனில், காட்சி படிநிலையில் உள்ள அனைத்து உறுப்புகளையும் திருப்பி அனுப்பும் (திரையில் தெரியாத உறுப்புகளைக் கண்டுபிடிக்க பயனுள்ளதாக இருக்கும்).
+தற்போதைய viewport-இல் தெரியும் elements-ஐ மட்டும் திருப்பி அனுப்பவும். நீண்ட பக்கங்களில் முடிவுகளைக் குறைக்க `true` என அமைக்கவும்.
 
+</Option>
 ### `includeContainers`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `false`
+<Option type="boolean" default="false" required="No">
 
-முடிவுகளில் கொள்கலன்/லேஅவுட் உறுப்புகளைச் சேர்க்கவும். `true` என்றால்:
+முடிவுகளில் container/layout elements-ஐச் சேர்க்கவும்:
 
-**சேர்க்கப்படும் Android கொள்கலன்கள்:**
--   `ViewGroup`, `FrameLayout`, `LinearLayout`
--   `RelativeLayout`, `ConstraintLayout`
--   `ScrollView`, `RecyclerView`
+**Android containers:** `ViewGroup`, `FrameLayout`, `LinearLayout`, `RelativeLayout`, `ConstraintLayout`, `ScrollView`, `RecyclerView`
 
-**சேர்க்கப்படும் iOS கொள்கலன்கள்:**
--   `View`, `StackView`, `CollectionView`
--   `ScrollView`, `TableView`
+**iOS containers:** `View`, `StackView`, `CollectionView`, `ScrollView`, `TableView`
 
-லேஅவுட் சிக்கல்களை பிழைத்திருத்தம் செய்ய அல்லது காட்சி படிநிலையைப் புரிந்துகொள்ள பயனுள்ளதாக இருக்கும்.
-
+</Option>
 ### `includeBounds`
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `false`
+<Option type="boolean" default="false" required="No">
 
-பதிலில் உறுப்பு எல்லைகள்/ஆயங்கள் (x, y, அகலம், உயரம்) சேர்க்கவும். இதற்கு `true` என அமைக்கவும்:
--   ஆய அடிப்படையிலான இடைவினைகள்
--   லேஅவுட் பிழைத்திருத்தம்
--   காட்சி உறுப்பு நிலைப்படுத்தல்
+பதிலில் element bounding box ஆயத்தொலைவுகளைச் (x, y, width, height) சேர்க்கவும்.
 
-### பக்கமிடல் விருப்பங்கள்
-
-பல உறுப்புகளைக் கொண்ட பெரிய பக்கங்களுக்கு, டோக்கன் பயன்பாட்டைக் குறைக்க பக்கமிடலைப் பயன்படுத்தவும்:
+</Option>
+### Pagination
 
 #### `limit`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `0` (வரம்பற்றது)
+<Option type="number" default="0 (unlimited)" required="No">
 
-திருப்பி அனுப்ப வேண்டிய உறுப்புகளின் அதிகபட்ச எண்ணிக்கை.
+திருப்பி அனுப்ப வேண்டிய அதிகபட்ச elements எண்ணிக்கை.
 
+</Option>
 #### `offset`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `0`
+<Option type="number" default="0" required="No">
 
-முடிவுகளைத் திருப்பி அனுப்புவதற்கு முன் தவிர்க்க வேண்டிய உறுப்புகளின் எண்ணிக்கை.
+முடிவுகளைத் திருப்பி அனுப்பும் முன் தவிர்க்க வேண்டிய elements எண்ணிக்கை.
 
-**எடுத்துக்காட்டு:** 21-40 உறுப்புகளைப் பெறுக:
-```
-Get visible elements with limit 20 and offset 20
+**எடுத்துக்காட்டு:** elements 21–40-ஐப் பெற:
+```text
+Get elements with limit 20 and offset 20
 ```
 
----
+</Option>
+## Accessibility Tree விருப்பங்கள்
 
-## அணுகல்தன்மை மர விருப்பங்கள்
-
-`get_accessibility` கருவிக்கான விருப்பங்கள் (உலாவி-மட்டும்).
+`get_accessibility_tree` tool-க்கான விருப்பங்கள்; இது Electron sessions-க்கு மட்டுமே பட்டியலிடப்படும். Browsers `snapshot`-ஐப் பயன்படுத்துகின்றன.
 
 ### `limit`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `100`
+<Option type="number" default="0 (unlimited)" required="No">
 
-திருப்பி அனுப்ப வேண்டிய நோடுகளின் அதிகபட்ச எண்ணிக்கை. வரம்பற்றதாக `0` ஐப் பயன்படுத்தவும் (பெரிய பக்கங்களுக்குப் பரிந்துரைக்கப்படவில்லை).
+திருப்பி அனுப்ப வேண்டிய அதிகபட்ச nodes எண்ணிக்கை.
 
+</Option>
 ### `offset`
 
--   **வகை:** `number`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `0`
+<Option type="number" default="0" required="No">
 
-பக்கமிடலுக்காக தவிர்க்க வேண்டிய நோடுகளின் எண்ணிக்கை.
+Pagination-க்காகத் தவிர்க்க வேண்டிய nodes எண்ணிக்கை.
 
+</Option>
 ### `roles`
 
--   **வகை:** `string[]`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** அனைத்து பாத்திரங்களும்
+<Option type="string[]" default="All roles" required="No">
 
-குறிப்பிட்ட அணுகல்தன்மை பாத்திரங்களுக்கு வடிகட்டவும்.
+குறிப்பிட்ட accessibility roles-க்கு வடிகட்டவும்.
 
-**பொதுவான பாத்திரங்கள்:** `button`, `link`, `textbox`, `checkbox`, `radio`, `heading`, `img`, `listitem`
+**பொதுவான roles:** `button`, `link`, `textbox`, `checkbox`, `radio`, `heading`, `img`, `listitem`
 
-**எடுத்துக்காட்டு:** பொத்தான்கள் மற்றும் இணைப்புகளை மட்டும் பெறுக:
-```
+**எடுத்துக்காட்டு:** buttons மற்றும் links-ஐ மட்டும் பெற:
+```text
 Get accessibility tree filtered to button and link roles
 ```
 
-### `namedOnly`
+</Option>
+## Screenshot
 
--   **வகை:** `boolean`
--   **கட்டாயம்:** இல்லை
--   **இயல்புநிலை:** `true`
+`get_screenshot` tool எந்த அளவுருக்களையும் ஏற்காது. Screenshots தானாகச் செயலாக்கப்படுகின்றன:
 
-பெயர்/லேபிள் உள்ள நோடுகளை மட்டும் திருப்பி அனுப்பவும். பெயரற்ற கொள்கலன்களை வடிகட்டி, முடிவுகளில் இரைச்சலைக் குறைக்கிறது.
+| மேம்படுத்தல்   | மதிப்பு   | விளக்கம்                                       |
+| ------------- | -------- | ------------------------------------------------- |
+| அதிகபட்ச பரிமாணம் | 2000px   | 2000px-ஐ விடப் பெரிய படங்கள் சிறிதாக்கப்படும்         |
+| அதிகபட்ச கோப்பு அளவு | 1MB      | படங்கள் 1MB-க்குக் கீழ் இருக்கும்படி சுருக்கப்படும்           |
+| வடிவம்        | PNG/JPEG | அதிகபட்ச சுருக்கத்துடன் PNG; அளவிற்குத் தேவைப்பட்டால் JPEG |
 
----
+## Traces-ஐப் பார்த்தல்
 
-## திரைப்பிடிப்பு விருப்பங்கள்
-
-`take_screenshot` கருவிக்கான விருப்பங்கள்.
-
-### `outputPath`
-
--   **வகை:** `string`
--   **கட்டாயம்:** இல்லை
-
-திரைப்பிடிப்பு கோப்பை சேமிக்க வேண்டிய பாதை. வழங்கப்படவில்லை எனில், base64-குறியாக்கப்பட்ட படத் தரவை திருப்பி அனுப்பும்.
-
-### தானியங்கு உகப்பாக்கம்
-
-LLM நுகர்வுக்காக உகந்ததாக திரைப்பிடிப்புகள் தானாகவே செயலாக்கப்படுகின்றன:
-
-| உகப்பாக்கம் | மதிப்பு | விளக்கம் |
-|--------------|-------|-------------|
-| அதிகபட்ச பரிமாணம் | 2000px | 2000px-ஐ விட பெரிய படங்கள் அளவிடப்படும் |
-| அதிகபட்ச கோப்பு அளவு | 1MB | 1MB-க்குக் கீழ் இருக்க படங்கள் சுருக்கப்படும் |
-| வடிவம் | PNG/JPEG | அதிகபட்ச சுருக்கத்துடன் PNG; அளவுக்காக தேவைப்பட்டால் JPEG |
-
-இந்த உகப்பாக்கம் டோக்கன் வரம்புகளை மீறாமல் திரைப்பிடிப்புகளை திறமையாக செயலாக்க முடியும் என்பதை உறுதிசெய்கிறது.
-
----
-
-## அமர்வு நடத்தை
-
-### அமர்வு வகைகள்
-
-பொருத்தமான கருவிகள் மற்றும் நடத்தையை வழங்க MCP சேவையகம் அமர்வு வகைகளைக் கண்காணிக்கிறது:
-
-| வகை | விளக்கம் | தானியங்கு-பிரித்தல் |
-|------|-------------|-------------|
-| `browser` | Chrome உலாவி அமர்வு | இல்லை |
-| `ios` | iOS ஆப் அமர்வு | ஆம் (அமைப்பு `noReset: true` அல்லது `appPath` இல்லை என்றால்) |
-| `android` | Android ஆப் அமர்வு | ஆம் (அமைப்பு `noReset: true` அல்லது `appPath` இல்லை என்றால்) |
-
-### ஒற்றை-அமர்வு மாடல்
-
-MCP சேவையகம் **ஒற்றை-அமர்வு மாடலுடன்** செயல்படுகிறது:
-
--   ஒரு நேரத்தில் ஒரு உலாவி அல்லது ஆப் அமர்வு மட்டுமே செயலில் இருக்க முடியும்
--   புதிய அமர்வைத் தொடங்குவது தற்போதைய அமர்வை மூடும்/பிரிக்கும்
--   அமர்வு நிலை கருவி அழைப்புகள் முழுவதும் உலகளாவிய அளவில் பராமரிக்கப்படுகிறது
-
-### பிரித்தல் vs மூடுதல்
-
-| செயல் | `detach: false` (மூடு) | `detach: true` (பிரி) |
-|--------|-------------------------|-------------------------|
-| உலாவி | Chrome-ஐ முழுமையாக மூடுகிறது | Chrome-ஐ இயங்கும் நிலையில் வைத்து, WebDriver-ஐ துண்டிக்கிறது |
-| மொபைல் ஆப் | ஆப்பை முடிக்கிறது | ஆப்பை தற்போதைய நிலையில் இயங்க அனுமதிக்கிறது |
-| பயன்பாடு | அடுத்த அமர்வுக்கான புதிய நிலை | நிலையைப் பாதுகாக்க, கைமுறை ஆய்வு |
-
----
-
-## செயல்திறன் கருத்துகள்
-
-MCP சேவையகம் **TOON (Token-Oriented Object Notation)** வடிவத்தைப் பயன்படுத்தி, Claude-க்கு தரவை அனுப்பும்போது டோக்கன் பயன்பாட்டைக் குறைக்க உகந்ததாக்கப்பட்டுள்ளது.
-
-### உலாவி தானியங்குபடுத்தல்
-
--   **Headless முறை** வேகமானது ஆனால் காட்சி உறுப்புகளை காட்டாது
--   **சிறிய சாளர அளவுகள்** திரைப்பிடிப்பு நேரத்தைக் குறைக்கும்
--   **உறுப்பு கண்டறிதல்** ஒரு ஸ்கிரிப்ட் இயக்கத்துடன் உகப்பாக்கப்பட்டுள்ளது
--   **திரைப்பிடிப்பு உகப்பாக்கம்** படங்களை திறமையாக செயலாக்க 1MB-க்குக் கீழ் வைக்கிறது
--   **`inViewportOnly: true`** (இயல்புநிலை) தெரியக்கூடிய உறுப்புகளுக்கு மட்டும் வடிகட்டுகிறது
-
-### மொபைல் தானியங்குபடுத்தல்
-
--   **XML பக்க மூல அலசல்** 2 HTTP அழைப்புகளை மட்டுமே பயன்படுத்துகிறது (பாரம்பரிய உறுப்பு வினவல்களுக்கு 600+ க்கு எதிராக)
--   **Accessibility ID தேர்வி** மிக வேகமானது மற்றும் மிகவும் நம்பகமானது
--   **XPath தேர்வி** மிக மெதுவானவை - கடைசி முயற்சியாக மட்டுமே பயன்படுத்தவும்
--   **`inViewportOnly: true`** (இயல்புநிலை) உறுப்புகளின் எண்ணிக்கையை கணிசமாகக் குறைக்கிறது
--   **பக்கமிடல்** (`limit` மற்றும் `offset`) பல உறுப்புகளைக் கொண்ட திரைகளுக்கு டோக்கன் பயன்பாட்டைக் குறைக்கிறது
--   **`includeBounds: false`** (இயல்புநிலை) தேவைப்படாவிட்டால் ஆய தரவை விடுகிறது
-
-### டோக்கன் பயன்பாட்டு குறிப்புகள்
-
-| அமைப்பு | தாக்கம் |
-|---------|--------|
-| `inViewportOnly: true` | திரையில் தெரியாத உறுப்புகளை வடிகட்டி, பதில் அளவைக் குறைக்கிறது |
-| `includeContainers: false` | லேஅவுட் உறுப்புகளை (ViewGroup, போன்றவை) விலக்குகிறது |
-| `includeBounds: false` | x/y/அகலம்/உயரம் தரவை விடுகிறது |
-| `limit` பக்கமிடலுடன் | ஒரே நேரத்தில் அனைத்தையும் செயலாக்குவதற்குப் பதிலாக தொகுப்புகளில் உறுப்புகளைச் செயலாக்கவும் |
-| `namedOnly: true` (அணுகல்தன்மை) | பெயரற்ற நோடுகளை வடிகட்டுகிறது |
-
----
-
-## Appium சேவையக அமைப்பு
-
-மொபைல் தானியங்குபடுத்தலைப் பயன்படுத்துவதற்கு முன், Appium சரியாக உள்ளமைக்கப்பட்டுள்ளதா என்பதை உறுதிசெய்க.
-
-### அடிப்படை அமைப்பு
+`wdio-show-trace` என்பது `@wdio/mcp` package-இன் ஒரு bin ஆகும். இது ஒரு trace zip-ஐ உள்ளூர் port-இல் வழங்கி, [player.vibium.dev](https://player.vibium.dev)-இல் உள்ள trace viewer-இல் திறக்கும்.
 
 ```sh
-# Appium-ஐ உலகளாவிய அளவில் நிறுவவும்
+# ./.trace-இல் உள்ள புதிய zip
+npx -p @wdio/mcp wdio-show-trace
+
+# ஒரு குறிப்பிட்ட zip
+npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
+```
+
+பாதை இல்லாமல், மாற்ற நேரத்தின் அடிப்படையில் `./.trace`-இல் உள்ள புதிய `.zip`-ஐத் திறக்கும். சேவையகத்தை நிறுத்த Ctrl+C அழுத்தவும்.
+
+## Session நடத்தை
+
+### Session வகைகள்
+
+| வகை       | விளக்கம்          | தானியங்கு Detach                              |
+| ---------- | -------------------- | ---------------------------------------- |
+| `browser`  | Browser session      | இல்லை                                       |
+| `electron` | Electron app session | இல்லை                                       |
+| `ios`      | iOS app session      | ஆம் (`noReset: true` அல்லது `appPath` இல்லையெனில்) |
+| `android`  | Android app session  | ஆம் (`noReset: true` அல்லது `appPath` இல்லையெனில்) |
+
+### பெயரிடப்பட்ட Sessions
+
+சேவையகம் ஒரே நேரத்தில் பல sessions-ஐ இயக்க முடியும். ஒவ்வொரு session-க்கும் ஒரு session ID உண்டு, அதற்கு ஒரு பெயரும் இருக்கலாம்.
+
+-   `start_session` அல்லது `attach_session`-இல் session-க்கு ஒரு `name` கொடுக்கவும். இயங்கும் sessions-இடையே பெயர்கள் தனித்துவமாக இருக்க வேண்டும்.
+-   `onExisting: "close"` (இயல்புநிலை) செயலில் உள்ள session-ஐ மாற்றும். `onExisting: "keep"` ஏற்கனவே உள்ள sessions-ஐ இயங்க விடும். இயல்புநிலை session ஏற்கனவே இருந்தால், வைத்திருக்கப்படும் session இயல்புநிலையாக மாறாது, எனவே அதைப் பெயர் மூலம் குறிவைக்கவும்.
+-   ஒரு session-ஐக் குறிவைக்க எந்தவொரு tool-க்கும் `session`-ஐ (பெயர் அல்லது session ID) அனுப்பவும். அது இல்லாமல், tool இயல்புநிலை session-இல் செயல்படும்.
+-   குறிவைக்கப்பட்ட அழைப்பின் முடிவுகள், அல்லது ஒன்றுக்கு மேற்பட்ட sessions இயங்கும்போது எந்தவொரு அழைப்பின் முடிவுகளும், `[session: <name> (<id8>)]` என்று தொடங்கும். பெயரிடப்படாத sessions `[session: <id8>]` எனக் காட்டும்.
+-   ஒரு session-இன் platform-க்குப் பொருந்தாத tool அந்த session-க்குப் பிழையைத் திருப்பி அனுப்பும்.
+-   சேவையகச் செயல்முறை இயங்கும் வரை மட்டுமே பெயர்கள் நீடிக்கும்.
+
+```js
+start_session({ name: "shop", platform: "browser", browser: "chrome", navigationUrl: "https://example.com" })
+start_session({ name: "admin", onExisting: "keep", platform: "browser", browser: "firefox" })
+snapshot({ session: "admin" })
+```
+
+### Detach vs Close
+
+| செயல்     | `detach: false` (Close)      | `detach: true` (Detach)                      |
+| ---------- | ---------------------------- | -------------------------------------------- |
+| Browser    | Browser-ஐ முழுமையாக மூடும்    | Browser-ஐ இயங்க வைத்து, WebDriver-ஐத் துண்டிக்கும் |
+| Mobile App | App-ஐ நிறுத்தும்               | App-ஐ தற்போதைய நிலையில் இயங்க வைக்கும்           |
+| பயன்பாடு   | அடுத்த session-க்குச் சுத்தமான தொடக்கம் | நிலையைப் பாதுகாத்தல், கைமுறை ஆய்வு            |
+
+## செயல்திறன் கருத்தில் கொள்ள வேண்டியவை
+
+### Browser Automation
+
+-   **Headless பயன்முறை** வேகமானது, ஆனால் காட்சி elements-ஐ render செய்யாது
+-   **சிறிய சாளர அளவுகள்** screenshot எடுக்கும் நேரத்தைக் குறைக்கின்றன
+-   **Element கண்டறிதல்** ஒரே script செயலாக்கத்துடன் மேம்படுத்தப்பட்டுள்ளது
+-   **Screenshot மேம்படுத்தல்** திறமையான செயலாக்கத்திற்காகப் படங்களை 1MB-க்குக் கீழ் வைத்திருக்கிறது
+
+### Mobile Automation
+
+-   **XML page source parsing** 2 HTTP அழைப்புகளை மட்டுமே பயன்படுத்துகிறது (பாரம்பரிய element queries-க்கு 600+)
+-   **Accessibility ID selectors** மிக வேகமானவை, மிக நம்பகமானவை
+-   **XPath selectors** மிக மெதுவானவை; கடைசி வழியாக மட்டுமே பயன்படுத்தவும்
+-   **Pagination** (`limit` மற்றும் `offset`) பல elements உள்ள திரைகளுக்கு token பயன்பாட்டைக் குறைக்கிறது
+
+### Token பயன்பாட்டு உதவிக்குறிப்புகள்
+
+| அமைப்பு                    | தாக்கம்                                              |
+| -------------------------- | --------------------------------------------------- |
+| `inViewportOnly: true`     | திரைக்கு வெளியே உள்ள elements-ஐ வடிகட்டி, பதில் அளவைக் குறைக்கிறது |
+| `includeContainers: false` | Layout elements-ஐ விலக்குகிறது (ViewGroup, போன்றவை)          |
+| `includeBounds: false`     | x/y/width/height தரவைத் தவிர்க்கிறது                         |
+| Pagination உடன் `limit`    | அனைத்தையும் ஒரே நேரத்தில் அல்லாமல் தொகுதிகளாக elements-ஐச் செயலாக்குகிறது  |
+
+## Appium சேவையக அமைவு
+
+Mobile automation-ஐப் பயன்படுத்தும் முன், Appium சரியாக உள்ளமைக்கப்பட்டுள்ளதா என உறுதிசெய்யவும்.
+
+### அடிப்படை அமைவு
+
+```sh
+# Appium-ஐ global ஆக நிறுவவும்
 npm install -g appium
 
-# இயக்கிகளை நிறுவவும்
+# Drivers-ஐ நிறுவவும்
 appium driver install xcuitest    # iOS
 appium driver install uiautomator2  # Android
 
@@ -552,58 +543,56 @@ appium driver install uiautomator2  # Android
 appium
 ```
 
-### தனிப்பயன் சேவையக கட்டமைப்பு
+### தனிப்பயன் சேவையக உள்ளமைவு
 
 ```sh
-# தனிப்பயன் ஹோஸ்ட் மற்றும் போர்ட்டுடன் தொடங்கவும்
+# தனிப்பயன் host மற்றும் port உடன் தொடங்கவும்
 appium --address 0.0.0.0 --port 4724
 
-# பதிவுடன் தொடங்கவும்
+# Logging உடன் தொடங்கவும்
 appium --log-level debug
 
-# குறிப்பிட்ட அடிப்படை பாதையுடன் தொடங்கவும்
+# குறிப்பிட்ட base path உடன் தொடங்கவும்
 appium --base-path /wd/hub
 ```
 
-### நிறுவலை சரிபார்க்கவும்
+### நிறுவலைச் சரிபார்த்தல்
 
 ```sh
-# நிறுவப்பட்ட இயக்கிகளை சரிபார்க்கவும்
+# நிறுவப்பட்ட drivers-ஐச் சரிபார்க்கவும்
 appium driver list --installed
 
 # Appium பதிப்பைச் சரிபார்க்கவும்
 appium --version
 
-# இணைப்பை சோதிக்கவும்
+# இணைப்பைச் சோதிக்கவும்
 curl http://localhost:4723/status
 ```
 
----
-
-## பிழைத்திருத்த கட்டமைப்பு
+## உள்ளமைவுச் சிக்கல்களைத் தீர்த்தல்
 
 ### MCP சேவையகம் தொடங்கவில்லை
 
-1. npm/npx நிறுவப்பட்டுள்ளதா என்பதைச் சரிபார்க்கவும்: `npm --version`
-2. கைமுறையாக இயக்க முயற்சிக்கவும்: `npx @wdio/mcp`
-3. பிழைகளுக்கு Claude Desktop பதிவுகளைச் சரிபார்க்கவும்
+1. npm/npx நிறுவப்பட்டுள்ளதா எனச் சரிபார்க்கவும்: `npm --version`
+2. கைமுறையாக இயக்கிப் பார்க்கவும்: `npx @wdio/mcp`
+3. பிழைகளுக்கு உங்கள் harness-இன் logs-ஐச் சரிபார்க்கவும்
 
-### Appium இணைப்பு சிக்கல்கள்
+### Appium இணைப்புச் சிக்கல்கள்
 
-1. Appium இயங்குகிறதா என்பதைச் சரிபார்க்கவும்: `curl http://localhost:4723/status`
-2. சுற்றுச்சூழல் மாறிகள் Appium சேவையக அமைப்புகளுடன் பொருந்துகின்றனவா என்பதைச் சரிபார்க்கவும்
-3. ஃபயர்வால் Appium போர்ட்டில் இணைப்புகளை அனுமதிக்கிறதா என்பதை உறுதிசெய்க
+1. Appium இயங்குகிறதா எனச் சரிபார்க்கவும்: `curl http://localhost:4723/status`
+2. `start_session`-இல் உள்ள `appiumConfig` Appium சேவையக அமைப்புகளுடன் பொருந்துகிறதா எனச் சரிபார்க்கவும்
+3. Appium port-இல் இணைப்புகளை firewall அனுமதிக்கிறதா என உறுதிசெய்யவும்
 
-### அமர்வு தொடங்காது
+### Session தொடங்கவில்லை
 
-1. **உலாவி:** Chrome நிறுவப்பட்டுள்ளதா என்பதை உறுதிசெய்க
-2. **iOS:** Xcode மற்றும் சிமுலேட்டர்கள் கிடைக்கின்றனவா என்பதைச் சரிபார்க்கவும்
-3. **Android:** `ANDROID_HOME` மற்றும் எமுலேட்டர் இயங்குகிறதா என்பதைச் சரிபார்க்கவும்
-4. விரிவான பிழை செய்திகளுக்கு Appium சேவையக பதிவுகளைப் பார்க்கவும்
+1. **Browser:** இலக்கு browser நிறுவப்பட்டுள்ளதா என உறுதிசெய்யவும்
+2. **iOS:** Xcode மற்றும் simulators கிடைக்கின்றனவா எனச் சரிபார்க்கவும்
+3. **Android:** `ANDROID_HOME`-ஐயும், emulator இயங்குகிறதா என்பதையும் சரிபார்க்கவும்
+4. விரிவான பிழைச் செய்திகளுக்கு Appium சேவையக logs-ஐ மதிப்பாய்வு செய்யவும்
 
-### அமர்வு நேரம் முடிவடைகிறது
+### Session காலாவதிகள்
 
-பிழைத்திருத்தலின் போது அமர்வுகள் நேரம் முடிவடைந்தால்:
-1. அமர்வைத் தொடங்கும்போது `newCommandTimeout`-ஐ அதிகரிக்கவும்
-2. அமர்வுகளுக்கு இடையே நிலையைப் பாதுகாக்க `noReset: true`-ஐப் பயன்படுத்தவும்
-3. ஆப்பை இயங்கும் நிலையில் வைக்க மூடும்போது `detach: true`-ஐப் பயன்படுத்தவும்
+Debugging-இன் போது sessions காலாவதியானால்:
+1. Session-ஐத் தொடங்கும்போது `newCommandTimeout`-ஐ அதிகரிக்கவும்
+2. Sessions-க்கு இடையே நிலையைப் பாதுகாக்க `noReset: true`-ஐப் பயன்படுத்தவும்
+3. App-ஐ இயங்க வைக்க மூடும்போது `detach: true`-ஐப் பயன்படுத்தவும்

@@ -1,9 +1,9 @@
 ---
 id: wdiocommands
 title: Polecenia WDIO
-description: "Zapoznaj się ze schematami blokowymi pokazującymi, jak polecenia run, repl, install i config z @wdio/cli parsują argumenty i są wykonywane."
+description: "Zapoznaj się z diagramami przepływu pokazującymi, jak polecenia run, repl, install i config z @wdio/cli parsują argumenty i są wykonywane."
 ---
-Ten schemat blokowy przedstawia ogólny przegląd poleceń run, repl, config i install z pakietu @wdio/cli.
+Ten diagram przepływu przedstawia ogólny przegląd poleceń run, repl, config i install z @wdio/cli.
 
 ## Parsowanie argumentów CLI
 

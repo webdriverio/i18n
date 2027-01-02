@@ -1,17 +1,17 @@
 ---
 id: debug-selenium-tests
 title: تصحيح أخطاء اختبارات Selenium
-description: "صحّح أخطاء اختبارات Selenium WebDriver المكتوبة بـ JavaScript أو بـ Python مع pytest بإعادة عرض الصفحة ولقطة الشاشة وطلبات الشبكة ومخرجات وحدة التحكم لكل أمر، على جهازك وفي بيئة CI."
+description: "صحّح أخطاء اختبارات Selenium WebDriver المكتوبة بلغة JavaScript أو Python مع pytest عبر إعادة تشغيل الصفحة ولقطة الشاشة وطلبات الشبكة ومخرجات وحدة التحكم لكل أمر، على جهازك وفي CI."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-يمنحك اختبار Selenium الفاشل تتبّعًا للمكدس (stack trace)، مثل `NoSuchElementException` أو انتهاء مهلة انتظار، لكنه لا يُظهر شكل الصفحة أو الطلب الذي فشل أو ما قالته وحدة تحكم المتصفح في تلك اللحظة. تسجّل [WebdriverIO DevTools](/docs/devtools) كل ذلك لكل أمر WebDriver في اختبار Selenium، سواء بلغة JavaScript (مع Mocha أو Jest أو Cucumber أو سكربت عادي) أو بلغة Python (مع pytest أو سكربت عادي). استخدم **الوضع المباشر (live mode)** لمشاهدة اختبار فاشل وفحص كل خطوة وإعادة تشغيله على جهازك، واستخدم **وضع التتبّع (trace mode)** للاحتفاظ بملف قابل لإعادة العرض لكل فشل في بيئة CI. لا تحتاج إلى إعادة كتابة اختباراتك أو الانتقال إلى WebdriverIO.
+يمنحك اختبار Selenium الفاشل تتبّعًا للمكدّس (stack trace)، مثل `NoSuchElementException` أو انتظار انتهت مهلته، لكنه لا يُظهر لك كيف بدت الصفحة، ولا الطلب الذي فشل، ولا ما قالته وحدة تحكم المتصفح في تلك اللحظة. تسجّل [WebdriverIO DevTools](/docs/devtools) كل ذلك لكل أمر WebDriver في اختبار Selenium، سواء بلغة JavaScript (‏Mocha أو Jest أو Cucumber أو سكربت عادي) أو Python (‏pytest أو سكربت عادي). استخدم **الوضع المباشر (live mode)** لمشاهدة اختبار فاشل وفحص كل خطوة وإعادة تشغيله على جهازك، و**وضع التتبّع (trace mode)** للاحتفاظ بملف قابل لإعادة التشغيل لكل فشل في CI. لا تحتاج إلى إعادة كتابة اختباراتك أو الانتقال إلى WebdriverIO.
 
-## تصحيح اختبار Selenium فاشل في Python باستخدام pytest
+## تصحيح أخطاء اختبار Selenium فاشل في Python باستخدام pytest
 
-يثبّت مستخدمو Python الحزمة `selenium-devtools-py` من PyPI، وليس حزمة npm المسماة `@wdio/selenium-devtools`. تتكون الحلقة بأكملها من ثلاثة أوامر، وتبقى ملفات اختباراتك كما هي:
+يثبّت مستخدمو Python الحزمة `selenium-devtools-py` من PyPI، وليس حزمة npm المسماة `@wdio/selenium-devtools`. تتكوّن الحلقة كاملةً من ثلاثة أوامر، وتبقى ملفات اختبارك كما هي:
 
 ```sh
 pip install selenium-devtools-py
@@ -19,20 +19,20 @@ selenium-devtools install-backend
 pytest --devtools tests/test_login.py
 ```
 
-يفتح الخيار `--devtools` لوحة التحكم أثناء تشغيل الاختبارات. في بيئة CI، أضف بدلًا من ذلك `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` للاحتفاظ بتتبّع قابل لإعادة العرض لكل اختبار فاشل. اختر **Python** في علامات التبويب أدناه للاطلاع على تفاصيل كل خطوة.
+يفتح `--devtools` لوحة التحكم أثناء تشغيل الاختبارات. في CI، أضف بدلًا من ذلك `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` للاحتفاظ بتتبّع قابل لإعادة التشغيل لكل اختبار فاشل. اختر **Python** في علامات التبويب أدناه للاطلاع على تفاصيل كل خطوة.
 
 ## إعداد DevTools
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
 
-ثبّت المحوّل:
+ثبّت المحوّل (adapter):
 
 ```sh
 npm install @wdio/selenium-devtools --save-dev
 ```
 
-استورده في أعلى ملف الاختبار. مع Mocha وJest وCucumber، هذا السطر الواحد هو كل ما يلزم من إعداد؛ إذ يعثر المحوّل على المشغّل واختباراته بنفسه.
+استورده في أعلى ملف الاختبار. مع Mocha وJest وCucumber، هذا السطر الواحد هو كل الإعداد المطلوب؛ إذ يعثر المحوّل على المشغّل واختباراته بنفسه.
 
 ```js title="test/login.test.js"
 import '@wdio/selenium-devtools'
@@ -61,7 +61,7 @@ describe('login', function () {
 })
 ```
 
-يتطلب المحوّل Node.js بالإصدار 22.23.4+ أو 24.22.1+ أو 26.12.1+ و`selenium-webdriver` بالإصدار 4.8 أو أحدث. تجد إعدادات Jest وCucumber والسكربت العادي في صفحة [Selenium DevTools](/docs/devtools/selenium#setup).
+يحتاج المحوّل إلى Node.js بالإصدار 22.23.4+ أو 24.22.1+ أو 26.15.1+ و`selenium-webdriver` بالإصدار 4.8 أو أحدث. تجد إعدادات Jest وCucumber والسكربت العادي في صفحة [Selenium DevTools](/docs/devtools/selenium#setup).
 
 </TabItem>
 <TabItem value="python" label="Python">
@@ -73,7 +73,7 @@ pip install selenium-devtools-py
 selenium-devtools install-backend
 ```
 
-مع pytest لا يُضاف شيء إلى ملفات اختباراتك. هذا اختبار Selenium عادي:
+مع pytest لا تضيف شيئًا إلى ملفات اختبارك. هذا اختبار Selenium عادي:
 
 ```python title="tests/test_login.py"
 import pytest
@@ -99,12 +99,12 @@ def test_login(driver):
     assert "You logged into a secure area" in flash.text
 ```
 
-يتطلب المحوّل Python 3.10+ و`selenium>=4.44`، ووجود Node.js بالإصدار 22.23.4+ أو 24.22.1+ أو 26.12.1+ على `PATH`، لأن الواجهة الخلفية للوحة التحكم تطبيق Node. تجد إعداد السكربت العادي في صفحة [Selenium DevTools](/docs/devtools/selenium#setup).
+يحتاج المحوّل إلى Python 3.10+ و`selenium>=4.44` وNode.js بالإصدار 22.23.4+ أو 24.22.1+ أو 26.15.1+ على `PATH`، لأن الواجهة الخلفية للوحة التحكم تطبيق Node. تجد إعداد السكربت العادي في صفحة [Selenium DevTools](/docs/devtools/selenium#setup).
 
 </TabItem>
 </Tabs>
 
-## تصحيح اختبار فاشل على جهازك
+## تصحيح أخطاء اختبار فاشل على جهازك
 
 شغّل الاختبار الذي يفشل:
 
@@ -127,29 +127,29 @@ pytest --devtools tests/test_login.py
 
 تُفتح لوحة تحكم DevTools في نافذة متصفح جديدة وتمتلئ بالبيانات أثناء تشغيل الاختبار. عند انتهاء التشغيل:
 
-1. اختر الاختبار الفاشل من الشريط الجانبي. تعرض قائمة **Actions** أوامر WebDriver الخاصة به بترتيب تنفيذها، مع تمييز الأمر الذي فشل.
-2. اختر أمرًا. يعرض جزء المتصفح الصفحة كما كانت بعد ذلك الأمر، فترى ما إذا كان العنصر الذي كنت تنتظره موجودًا أو مخفيًا أو مغطًّى.
-3. استخدم علامات التبويب السفلية للعثور على السبب:
+1. اختر الاختبار الفاشل في الشريط الجانبي. تعرض قائمة **Actions** أوامر WebDriver الخاصة به بترتيب تنفيذها، مع تمييز الأمر الذي فشل.
+2. اختر أمرًا. يعرض جزء المتصفح الصفحة كما كانت بعد ذلك الأمر، فترى ما إذا كان العنصر الذي كنت تنتظره موجودًا أو مخفيًا أو مغطّى.
+3. استخدم علامات التبويب السفلية لإيجاد السبب:
 
-| ما تريد معرفته | أين تنظر |
+| تريد أن تعرف | انظر إلى |
 | --- | --- |
 | الخطأ والسطر الذي أطلقه | **Errors**، ثم **Source** لرؤية شيفرة الاختبار |
-| المُدخلات التي استُدعي بها الأمر المحدد وما أعاده | **Log** |
+| الوسائط التي استُدعي بها الأمر المحدد وما أعاده | **Log** |
 | ما إذا كان استدعاء API قد فشل أو أعاد شيئًا غير متوقع | **Network**، ثم اختر طلبًا لرؤية ترويساته وحالته وتوقيته |
 | ما إذا كان التطبيق قد سجّل خطأً أو أطلق استثناءً | **Console** |
 
-4. أصلح الاختبار أو التطبيق، ثم انقر على ▶ في صف الاختبار لإعادة تشغيل ذلك الاختبار وحده. تبدأ إعادة التشغيل عملية جديدة، فتُنفَّذ شيفرتك المعدّلة، وتُعرض النتائج في النافذة نفسها.
+4. أصلح الاختبار أو التطبيق، ثم انقر ▶ في صف الاختبار لإعادة تشغيل ذلك الاختبار وحده. تبدأ إعادة التشغيل عملية جديدة، فتُنفَّذ شيفرتك المعدّلة، وتُعرض النتائج في النافذة نفسها.
 
-تظهر التأكيدات (assertions)، من `node:assert` في JavaScript و`assert` العادية مع pytest، في صفوف مستقلة تحمل القيمتين المتوقعة والفعلية، فتظهر القيمة الخاطئة في القائمة بجوار الأوامر التي قرأتها.
+التأكيدات (assertions)، من `node:assert` في JavaScript و`assert` العادي مع pytest، تظهر كصفوف مستقلة تحمل القيمتين المتوقعة والفعلية، فتظهر القيمة الخاطئة في القائمة بجانب الأوامر التي قرأتها.
 
-## تصحيح اختبار ينجح محليًا لكنه يفشل في CI
+## تصحيح أخطاء اختبار ينجح محليًا ويفشل في CI
 
-لا توجد شاشة في بيئة CI لفتح لوحة التحكم عليها، لذا سجّل تتبّعًا بدلًا من ذلك، واحتفظ فقط بالاختبارات التي فشلت.
+لا توجد شاشة في CI لفتح لوحة التحكم عليها، لذا سجّل تتبّعًا بدلًا من ذلك، واحتفظ فقط بالاختبارات التي فشلت.
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
 
-اضبط المحوّل مرة واحدة في وحدة (module) تستوردها ملفات اختباراتك، وانتقل إلى وضع التتبّع في CI فقط:
+اضبط المحوّل مرة واحدة في وحدة (module) تستوردها ملفات اختبارك، وانتقل إلى وضع التتبّع في CI فقط:
 
 ```js title="test/devtools.js"
 import { DevTools } from '@wdio/selenium-devtools'
@@ -168,15 +168,15 @@ if (process.env.CI) {
 ```js title="test/login.test.js"
 import './devtools.js'
 import { Builder, By, until } from 'selenium-webdriver'
-// ... بقية الاختبار كما في الأعلى
+// ... the rest of the test as above
 ```
 
-تُنفَّذ الوحدة مرة واحدة مهما كان عدد ملفات الاختبار التي تستوردها، وقبل بناء أول مشغّل (driver)، وهو الوقت الذي يقرأ فيه المحوّل خياراته.
+تُنفَّذ الوحدة مرة واحدة مهما كان عدد ملفات الاختبار التي تستوردها، وقبل بناء أول driver، وهو الوقت الذي يقرأ فيه المحوّل خياراته.
 
 </TabItem>
 <TabItem value="python" label="Python">
 
-مرّر خيارات التتبّع في سطر أوامر CI. تحديد مستوى التفصيل (granularity) أو سياسة الاحتفاظ (policy) يفعّل وضع التتبّع تلقائيًا:
+مرّر خيارات التتبّع في سطر أوامر CI. تحديد درجة تفصيل (granularity) أو سياسة يفعّل وضع التتبّع تلقائيًا:
 
 ```sh
 pytest --devtools-trace-granularity test --devtools-trace-policy retain-on-failure tests/
@@ -185,7 +185,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy retain-on-failu
 </TabItem>
 </Tabs>
 
-تُكتب التتبّعات في مجلد `test-results/` بجوار ملفات الاختبار. الاختبار الناجح لا يكتب شيئًا، لذا لا يترك التشغيل الناجح بالكامل شيئًا للرفع. ارفع المجلدات كأداة بناء (build artifact). على GitHub Actions:
+تُكتب التتبّعات في مجلد `test-results/` بجوار ملفات الاختبار. لا يكتب الاختبار الناجح شيئًا، لذا لا يترك التشغيل الناجح بالكامل شيئًا لرفعه. ارفع المجلدات كأداة بناء (build artifact). على GitHub Actions:
 
 ```yaml title=".github/workflows/test.yml"
       - name: Upload DevTools traces
@@ -199,7 +199,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy retain-on-failu
           if-no-files-found: ignore
 ```
 
-لفتح التتبّعات، نزّل الأداة (artifact) وفكّ ضغطها ثم شغّل:
+لفتح التتبّعات، نزّل الأداة (artifact) وفك ضغطها ثم شغّل:
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -218,15 +218,15 @@ npx -p @wdio/devtools-backend show-trace test-results/
 </TabItem>
 </Tabs>
 
-يعرض [مشغّل التتبّعات](/docs/devtools/trace-player) كل اختبار مع نتيجته، والاختبارات الفاشلة أولًا. يحتوي على علامات التبويب نفسها الموجودة في لوحة التحكم، بالإضافة إلى التنقل الزمني في DOM، وعلامة التبويب **A11y** وتراكب العناصر، اللذين ينسخان محدِّد موقع (locator) صالحًا لأي عنصر تعامل معه الاختبار، وشريط صور قابل للتمرير للتشغيل. لفتح تتبّع دون تثبيت أي شيء، أفلت المجلد على [trace.webdriver.io](https://trace.webdriver.io)؛ إذ يُقرأ الملف داخل علامة تبويب متصفحك ولا يُرفع إلى أي مكان.
+يعرض [مشغّل التتبّع](/docs/devtools/trace-player) كل اختبار مع نتيجته، والفاشلة أولًا. يحتوي على علامات التبويب نفسها الموجودة في لوحة التحكم، إضافةً إلى التنقل الزمني في DOM، وعلامة التبويب **A11y** وتراكب العناصر، اللذين ينسخان محدِّد موقع (locator) صالحًا لأي عنصر تعامل معه الاختبار، وشريط صور قابل للتمرير للتشغيل. لفتح تتبّع دون تثبيت أي شيء، أفلت المجلد على [trace.webdriver.io](https://trace.webdriver.io)؛ إذ يُقرأ الملف في علامة تبويب متصفحك ولا يُرفع إلى أي مكان.
 
-تُخفي التتبّعات افتراضيًا حقول كلمات المرور وترويسات `Authorization` و`Cookie` و`Set-Cookie`. أضف [أسرارًا](/docs/devtools/dashboard#secret-redaction) لقيم أخرى، مثل رموز API، قبل مشاركة أي تتبّع: عبر الخيار `secrets` في JavaScript، و`--devtools-secret-env <NAME>` مع pytest.
+تُخفي التتبّعات حقول كلمات المرور والترويسات `Authorization` و`Cookie` و`Set-Cookie` افتراضيًا. أضف [أسرارًا](/docs/devtools/dashboard#secret-redaction) لقيم أخرى، مثل رموز API، قبل مشاركة أي تتبّع: الخيار `secrets` في JavaScript، و`--devtools-secret-env <NAME>` مع pytest.
 
-## تصحيح اختبار متقلّب
+## تصحيح أخطاء اختبار متقلّب
 
 الاختبار المتقلّب (flaky) يفشل في تشغيل وينجح في التالي. قارن بين التشغيلين بدلًا من قراءة سجلّين جنبًا إلى جنب.
 
-على جهازك، مرّر المؤشر فوق صف الاختبار الفاشل وانقر على أيقونة الحشرة والتشغيل بجوار ▶. تحتفظ ميزة [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) بالتشغيل الفاشل، وتعيد تشغيل الاختبار، وتفتح علامة التبويب **Compare** مع محاذاة التشغيلين أمرًا بأمر، بما في ذلك وحدة التحكم والشبكة لكل منهما. ويُميَّز أول أمر يختلفان فيه. يعمل هذا مع JavaScript وPython على حد سواء.
+على جهازك، مرّر المؤشر فوق صف الاختبار الفاشل وانقر أيقونة الحشرة والتشغيل بجوار ▶. تحتفظ ميزة [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) بالتشغيل الفاشل، وتعيد تشغيل الاختبار، وتفتح علامة التبويب **Compare** مع محاذاة التشغيلين أمرًا بأمر، بما في ذلك وحدة التحكم والشبكة. ويُميَّز أول أمر يختلفان فيه. يعمل هذا مع JavaScript وPython على حدّ سواء.
 
 في CI، أعد محاولة الاختبارات الفاشلة واحتفظ بتتبّع كل اختبار احتاج إلى إعادة محاولة:
 
@@ -253,12 +253,12 @@ if (process.env.CI) {
 npx mocha --retries 1 --timeout 60000 test/
 ```
 
-تكتب كل محاولة مجلدها الخاص، مع اللاحقة `-retry1` لإعادة المحاولة، لتتمكن من فتح المحاولة الفاشلة بجوار المحاولة الناجحة. الاحتفاظ المراعي لإعادة المحاولات مُتحقَّق منه مع Mocha؛ أما السياسات الأخرى فمدرجة في قسم [الاحتفاظ](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
+تكتب كل محاولة مجلدها الخاص، مع اللاحقة `-retry1` لإعادة المحاولة، فتتمكن من فتح المحاولة الفاشلة بجوار المحاولة الناجحة. تم التحقق من الاحتفاظ المدرك لإعادة المحاولات مع Mocha؛ أما السياسات الأخرى فمدرجة في قسم [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
 
 </TabItem>
 <TabItem value="python" label="Python">
 
-لا يعرف محوّل Python رقم محاولة الاختبار الذي يسجّله، لذا تتصرف السياسات المراعية لإعادة المحاولات مثل `retain-on-failure`: فالاختبار الذي فشل ثم نجح عند إعادة المحاولة لا يُحتفَظ به. لالتقاط التقلّب في CI، احتفظ بتتبّع كل اختبار في التشغيلات التي تتعقّبه فيها:
+لا يعرف محوّل Python رقم المحاولة التي يسجّلها للاختبار، لذا تتصرف السياسات المدركة لإعادة المحاولات مثل `retain-on-failure`: لا يُحتفظ بالاختبار الذي فشل ثم نجح عند إعادة المحاولة. لالتقاط التقلّب في CI، احتفظ بتتبّع كل اختبار في التشغيلات التي تتعقّبه فيها:
 
 ```sh
 pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
@@ -267,9 +267,9 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## تسليم الفشل إلى وكيل برمجة
+## تسليم فشل إلى وكيل برمجة
 
-يحتوي كل تتبّع على `transcript.md`، وهو ملخص بصيغة Markdown لأوامر الاختبار مع محدِّداتها وقيمها وأخطائها. وجّه وكيلك إلى تتبّع الاختبار الفاشل واطلب منه قراءة `transcript.md` أولًا، أو انقر على **Copy** في علامة التبويب **Transcript** في المشغّل للصق النص والأخطاء الفاشلة في محادثة.
+يحتوي كل تتبّع على `transcript.md`، وهو ملخص بصيغة Markdown لأوامر الاختبار مع محدِّداتها وقيمها وأخطائها. وجّه وكيلك إلى تتبّع الاختبار الفاشل واطلب منه قراءة `transcript.md` أولًا، أو انقر **Copy** في علامة التبويب **Transcript** في المشغّل للصق النص والأخطاء الفاشلة في محادثة.
 
 ## استكشاف الأخطاء وإصلاحها
 
@@ -277,14 +277,14 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **تحاول نافذة لوحة التحكم الفتح في CI.** استخدم وضع التتبّع في CI كما هو موضح أعلاه. للإبقاء على الوضع المباشر دون نافذة، اضبط `openUi: false` في `DevTools.configure()` (JavaScript) أو `DEVTOOLS_OPEN=0` (Python).
 
-**تشغيل Python لا يلتقط شيئًا.** الالتقاط اختياري: مرّر `--devtools` أو `--devtools-trace`، أو اضبط `devtools = true` في إعدادات pytest. تحقّق من وجود Node.js على `PATH`، إذ إن الواجهة الخلفية مطلوبة في وضع التتبّع أيضًا، وشغّل `selenium-devtools backend-path` لمعرفة ما إذا كانت الواجهة الخلفية مثبّتة.
+**تشغيل Python لا يلتقط شيئًا.** الالتقاط اختياري: مرّر `--devtools` أو `--devtools-trace`، أو اضبط `devtools = true` في إعدادات pytest. تحقق من وجود Node.js على `PATH`، لأن الواجهة الخلفية مطلوبة في وضع التتبّع أيضًا، وشغّل `selenium-devtools backend-path` لمعرفة ما إذا كانت الواجهة الخلفية مثبتة.
 
-**يظهر صفّان لاختبار واحد.** الدالتان `DevTools.startTest()` و`DevTools.endTest()` مخصّصتان للسكربتات العادية فقط. مع Mocha أو Jest أو Cucumber، يعرف المحوّل مسبقًا أين يبدأ كل اختبار وأين ينتهي؛ احذف هذه الاستدعاءات.
+**يظهر صفّان لاختبار واحد.** الدالتان `DevTools.startTest()` و`DevTools.endTest()` مخصصتان للسكربتات العادية فقط. مع Mocha أو Jest أو Cucumber يعرف المحوّل مسبقًا أين يبدأ كل اختبار وأين ينتهي؛ احذف هذه الاستدعاءات.
 
 ## الخطوات التالية
 
 - [Selenium DevTools](/docs/devtools/selenium): جميع الخيارات لـ JavaScript وPython، وإعدادات Jest وCucumber والسكربت العادي.
-- [وضع التتبّع](/docs/devtools/wdio/trace-mode): محتويات التتبّع وكيفية عمل مستوى التفصيل والاحتفاظ.
-- [مشغّل التتبّعات](/docs/devtools/trace-player): علامات تبويب المشغّل واختصارات لوحة المفاتيح والروابط القابلة للمشاركة.
+- [وضع التتبّع](/docs/devtools/wdio/trace-mode): ما يحتويه التتبّع وكيف تعمل درجة التفصيل والاحتفاظ.
+- [مشغّل التتبّع](/docs/devtools/trace-player): علامات تبويب المشغّل واختصارات لوحة المفاتيح والروابط القابلة للمشاركة.
 - [اختبار الأجهزة المحمولة](/docs/devtools/mobile): تصحيح أخطاء اختبارات Appium على Android وiOS.
-- [التكامل مع Allure](/docs/devtools/allure): إرفاق التتبّعات بتقرير Allure.
+- [تكامل Allure](/docs/devtools/allure): إرفاق التتبّعات بتقرير Allure.

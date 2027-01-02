@@ -4,14 +4,14 @@ title: Recursos
 description: "Leia o estado da sessão ao vivo, o histórico de sessões e os detalhes de configuração de provedores de nuvem por meio dos recursos somente leitura wdio:// do servidor MCP do WebdriverIO."
 ---
 
-Os recursos MCP fornecem acesso somente leitura ao estado da sessão ao vivo. Diferentemente das ferramentas, os recursos são obtidos pelo modelo de IA quando ele quiser; eles não executam ações. Todos os recursos usam o esquema de URI `wdio://`.
+Os recursos MCP fornecem acesso somente leitura ao estado da sessão ao vivo. Diferentemente das ferramentas, os recursos são consultados pelo modelo de IA quando ele quiser; eles não executam ações. Todos os recursos usam o esquema de URI `wdio://`.
 
 ## Quando usar recursos vs ferramentas
 
 - **Recursos** — estado ambiente que muda conforme você interage: elementos atuais, captura de tela, cookies, árvore de acessibilidade. Leia-os antes de agir para entender o que está na tela.
 - **Ferramentas** — ações que alteram o estado: clicar, navegar, definir valor.
 
-Prefira `wdio://session/current/elements` em vez de `get_screenshot` para descobrir elementos; ele retorna seletores prontos para uso e consome muito menos tokens.
+Prefira `wdio://session/current/elements` em vez de `get_screenshot` para a descoberta de elementos; ele retorna seletores prontos para uso e custa muito menos tokens.
 
 ## Histórico de Sessões
 
@@ -38,7 +38,7 @@ Prefira `wdio://session/current/elements` em vez de `get_screenshot` para descob
 
 ### `wdio://session/current/steps`
 
-Log de etapas em JSON da sessão atualmente ativa. Contém todas as etapas de automação registradas com nomes de ferramentas, parâmetros e carimbos de data/hora.
+Log de etapas em JSON da sessão atualmente ativa. Contém todas as etapas de automação registradas com nomes de ferramentas, parâmetros e timestamps.
 
 ---
 
@@ -50,29 +50,29 @@ JavaScript do WebdriverIO gerado para a sessão atualmente ativa. Gerado automat
 
 ### `wdio://session/{sessionId}/steps`
 
-Log de etapas de uma sessão específica por ID. Template de URI — substitua `{sessionId}` pelo ID obtido em `wdio://sessions`.
+Log de etapas de uma sessão específica por ID. Template de URI — substitua `{sessionId}` pelo ID obtido de `wdio://sessions`.
 
 ---
 
 ### `wdio://session/{sessionId}/code`
 
-JavaScript do WebdriverIO gerado para uma sessão específica por ID. Template de URI — substitua `{sessionId}` pelo ID obtido em `wdio://sessions`.
+JavaScript do WebdriverIO gerado para uma sessão específica por ID. Template de URI — substitua `{sessionId}` pelo ID obtido de `wdio://sessions`.
 
 ## Estado da Página ao Vivo (Sessão Atual)
 
 ### `wdio://session/current/elements`
 
-Elementos interagíveis na página atual. Retorna seletores prontos para uso, texto dos elementos e informações de visibilidade.
+Elementos interativos na página atual. Retorna seletores prontos para uso, texto dos elementos e informações de visibilidade.
 
-**Este é o principal recurso para entender o que está na tela.** Leia-o antes de clicar ou digitar. É muito mais rápido e barato do que uma captura de tela.
+**Este é o principal recurso para entender o que está na tela.** Leia-o antes de clicar ou digitar. Muito mais rápido e barato do que uma captura de tela.
 
-Para filtragem avançada (somente viewport, contêineres, caixas delimitadoras, paginação), use a ferramenta `get_elements`.
+Para filtragem avançada (apenas viewport, contêineres, bounding boxes, paginação), use a ferramenta `get_elements`.
 
 ---
 
 ### `wdio://session/current/accessibility`
 
-Árvore de acessibilidade da página atual. Por padrão, retorna todos os nós com atributos de papel (role), nome, seletor e estado. Somente navegador. Em dispositivos móveis, use `wdio://session/current/elements`.
+Árvore de acessibilidade da página atual. Retorna todos os nós por padrão com os atributos role, name, selector e de estado. Apenas para navegador. Em dispositivos móveis, use `wdio://session/current/elements`.
 
 ```json
 {
@@ -90,21 +90,21 @@ Para filtragem avançada (somente viewport, contêineres, caixas delimitadoras, 
 }
 ```
 
-Para resultados filtrados (por papel, paginados), use a ferramenta `get_accessibility_tree`.
+Para resultados filtrados (por role, paginados), use a ferramenta `get_accessibility_tree`. Ela é listada apenas para sessões Electron; em navegadores, use `snapshot`.
 
 ---
 
 ### `wdio://session/current/screenshot`
 
-Captura de tela da página ou tela atual como imagem codificada em base64. Redimensionada automaticamente (máx. 2000px) e comprimida (máx. 1 MB).
+Captura de tela da página ou tela atual como uma imagem codificada em base64. Redimensionada automaticamente (máx. 2000px) e comprimida (máx. 1 MB).
 
-Use para verificação visual ou depuração de layout. Para descobrir elementos, prefira `wdio://session/current/elements`.
+Use para verificação visual ou depuração de layout. Para descoberta de elementos, prefira `wdio://session/current/elements`.
 
 ---
 
 ### `wdio://session/current/cookies`
 
-Todos os cookies da sessão atual do navegador.
+Todos os cookies da sessão de navegador atual.
 
 ```json
 [
@@ -123,7 +123,7 @@ Todos os cookies da sessão atual do navegador.
 
 ### `wdio://session/current/tabs`
 
-Todas as abas do navegador abertas na sessão atual. Somente navegador.
+Todas as abas do navegador abertas na sessão atual. Apenas para navegador.
 
 ```json
 [
@@ -142,7 +142,7 @@ Use antes de `switch_tab` para encontrar o handle ou índice de destino.
 
 ### `wdio://session/current/contexts`
 
-Contextos de automação disponíveis (NATIVE_APP, WEBVIEW). Somente dispositivos móveis.
+Contextos de automação disponíveis (NATIVE_APP, WEBVIEW). Apenas para dispositivos móveis.
 
 ```json
 ["NATIVE_APP", "WEBVIEW_com.example.app"]
@@ -152,7 +152,7 @@ Contextos de automação disponíveis (NATIVE_APP, WEBVIEW). Somente dispositivo
 
 ### `wdio://session/current/context`
 
-Contexto de automação atualmente ativo. Somente dispositivos móveis.
+Contexto de automação atualmente ativo. Apenas para dispositivos móveis.
 
 ```json
 "NATIVE_APP"
@@ -162,7 +162,7 @@ Contexto de automação atualmente ativo. Somente dispositivos móveis.
 
 ### `wdio://session/current/app-state/{bundleId}`
 
-Estado do ciclo de vida do aplicativo para um determinado bundle ID. Somente dispositivos móveis. Template de URI — substitua `{bundleId}` por um bundle ID do iOS ou nome de pacote do Android.
+Estado do ciclo de vida do aplicativo para um determinado bundle ID. Apenas para dispositivos móveis. Template de URI — substitua `{bundleId}` por um bundle ID do iOS ou nome de pacote do Android.
 
 Retorna um dos seguintes:
 - `0` — não instalado
@@ -171,7 +171,7 @@ Retorna um dos seguintes:
 - `3` — em execução em segundo plano
 - `4` — em execução em primeiro plano
 
-Para uma saída nomeada, use a ferramenta `get_app_state`.
+Para uma saída com nomes, use a ferramenta `get_app_state`.
 
 ---
 
@@ -291,3 +291,17 @@ URL de download e instruções de configuração do daemon para o TestingBot Tun
   }
 }
 ```
+
+## Documentação do WebdriverIO
+
+Os recursos de documentação disponibilizam a documentação oficial do WebdriverIO. O corpus é obtido de `https://webdriver.io/llms-full.txt` e armazenado em cache localmente; `WDIO_MCP_CACHE_DIR` altera o local do cache. Use esses recursos quando um trecho de `query_docs` não for suficiente.
+
+### `wdio://docs/index`
+
+Todas as páginas da documentação como linhas separadas por tabulação: título, caminho de origem e slug. Encontre aqui o título exato antes de pesquisar com `query_docs` e, em seguida, leia a página por meio de `wdio://docs/page/{slug}`. Páginas sem um caminho no site da documentação são omitidas, pois são seções de páginas de pacotes de terceiros e não têm slug.
+
+---
+
+### `wdio://docs/page/{slug}`
+
+Template de URI: substitua `{slug}` por um slug de `wdio://docs/index`. Retorna a página em markdown, truncada em 40.000 caracteres com uma nota. Um slug é o caminho da página sem a `/` inicial, com cada `/` restante substituída por `~`. Por exemplo, `/docs/appium.md` se torna `docs~appium.md`. Um slug desconhecido retorna uma mensagem em texto simples.

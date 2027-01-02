@@ -1,11 +1,11 @@
 ---
 id: wdiocommands
 title: Comandos do WDIO
-description: "Acompanhe fluxogramas de como os comandos run, repl, install e config do @wdio/cli analisam argumentos e são executados."
+description: "Acompanhe fluxogramas que mostram como os comandos run, repl, install e config do @wdio/cli analisam argumentos e são executados."
 ---
 Este fluxograma fornece uma visão geral de alto nível dos comandos run, repl, config e install do @wdio/cli.
 
-## Analisar argumentos da CLI
+## Analisar os argumentos da CLI
 
 ```mermaid
 graph TD

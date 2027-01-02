@@ -3,12 +3,12 @@ id: mock
 title: Mock-objektet
 ---
 
-Mock-objektet är ett objekt som representerar en nätverks-mock och innehåller information om förfrågningar som matchade angivna `url` och `filterOptions`. Det kan erhållas med kommandot [`mock`](/docs/api/browser/mock).
+Mock-objektet är ett objekt som representerar en nätverksmock och innehåller information om förfrågningar som matchade angivna `url` och `filterOptions`. Det kan erhållas med kommandot [`mock`](/docs/api/browser/mock).
 
 :::info
 
 Observera att användning av kommandot `mock` kräver stöd för Chrome DevTools-protokollet.
-Detta stöd finns om du kör tester lokalt i en Chromium-baserad webbläsare eller om
+Det stödet finns om du kör tester lokalt i en Chromium-baserad webbläsare eller om
 du använder Selenium Grid v4 eller högre. Detta kommando kan __inte__ användas när du kör
 automatiserade tester i molnet. Läs mer i avsnittet [Automation Protocols](/docs/automationProtocols).
 
@@ -18,7 +18,7 @@ Du kan läsa mer om att mocka förfrågningar och svar i WebdriverIO i vår guid
 
 ## Multi-remote
 
-I en [multi-remote](/docs/multiremote)-webbläsare returnerar [`browser.mock()`](/docs/api/browser/mock) en `MultiRemoteMock` istället för detta objekt. `instances` listar webbläsarnamnen, och `getInstance(name)` returnerar `Mock` för den webbläsaren. `respond()`, `restore()` och de andra metoderna nedan körs på varje instans. `calls` finns kvar på varje instans mock: `mock.getInstance('myChromeBrowser').calls`.
+I en [multi-remote](/docs/multiremote)-webbläsare returnerar [`browser.mock()`](/docs/api/browser/mock) en `MultiRemoteMock` i stället för detta objekt. `instances` listar webbläsarnamnen, och `getInstance(name)` returnerar `Mock` för den webbläsaren. `respond()`, `restore()` och de övriga metoderna nedan körs på varje instans. `calls` finns kvar på varje instans mock: `mock.getInstance('myChromeBrowser').calls`.
 
 `getInstance` kastar `Multi-remote object has no instance named "<name>"` när `name` inte är en av `instances`.
 
@@ -30,12 +30,12 @@ Ett mock-objekt innehåller följande egenskaper:
 | ---- | ---- | ------- |
 | `url` | `String` | URL:en som skickades till mock-kommandot |
 | `filterOptions` | `Object` | Resursfilteralternativen som skickades till mock-kommandot |
-| `browser` | `Object` | [Browser-objektet](/docs/api/browser) som användes för att få mock-objektet. |
+| `browser` | `Object` | [Browser-objektet](/docs/api/browser) som användes för att hämta mock-objektet. |
 | `calls` | `Object[]` | Information om matchande webbläsarförfrågningar, med egenskaper som `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` och `body` |
 
 ## Metoder
 
-Mock-objekt tillhandahåller olika kommandon, listade i avsnittet `mock`, som låter användare modifiera beteendet hos förfrågan eller svaret.
+Mock-objekt tillhandahåller olika kommandon, listade i avsnittet `mock`, som låter användare ändra beteendet hos förfrågan eller svaret.
 
 - [`abort`](/docs/api/mock/abort)
 - [`abortOnce`](/docs/api/mock/abortOnce)
@@ -55,7 +55,7 @@ Här är en lista över händelser.
 
 ### `request`
 
-Denna händelse sänds ut när en nätverksförfrågan som matchar mock-mönstren startas. Förfrågan skickas med i händelsens callback.
+Denna händelse sänds ut när en nätverksförfrågan startas som matchar mock-mönstren. Förfrågan skickas med i händelsens callback.
 
 Request-gränssnitt:
 ```ts
@@ -105,21 +105,43 @@ interface MatchEvent {
     method: string // HTTP-förfrågningsmetod.
     headers: Record<string, string> // HTTP-förfrågningshuvuden.
     postData?: string // HTTP POST-förfrågningsdata.
-    hasPostData?: boolean // Sant när förfrågan har POST-data.
-    mixedContentType?: MixedContentType // Förfrågans exporttyp för blandat innehåll.
-    initialPriority: ResourcePriority // Resursförfrågans prioritet vid tidpunkten då förfrågan skickas.
-    referrerPolicy: ReferrerPolicy // Förfrågans referrer-policy, enligt definitionen i https://www.w3.org/TR/referrer-policy/
+    hasPostData?: boolean // True när förfrågan har POST-data.
+    mixedContentType?: MixedContentType // Förfrågans typ av blandat innehåll (mixed content).
+    initialPriority: ResourcePriority // Resursförfrågans prioritet vid den tidpunkt då förfrågan skickas.
+    referrerPolicy: ReferrerPolicy // Förfrågans referrer policy, enligt definitionen i https://www.w3.org/TR/referrer-policy/
     isLinkPreload?: boolean // Om den laddas via link preload.
-    body: string | Buffer | JsonCompatible // Svarets body för den faktiska resursen.
+    body: string | Buffer | JsonCompatible // Svarskroppen för den faktiska resursen.
     responseHeaders: Record<string, string> // HTTP-svarshuvuden.
     statusCode: number // HTTP-svarets statuskod.
-    mockedResponse?: string | Buffer // Om mocken som sänder ut händelsen också modifierade dess svar.
+    mockedResponse?: string | Buffer // Om mocken som sänder ut händelsen även ändrade dess svar.
 }
 ```
 
 ### `continue`
 
-Denna händelse sänds ut när nätverkssvaret varken har skrivits över eller avbrutits, eller om svaret redan har skickats av en annan mock. `requestId` skickas med i händelsens callback.
+Denna händelse sänds ut när nätverkssvaret varken har skrivits över eller avbrutits, eller om svaret redan skickats av en annan mock. `requestId` skickas med i händelsens callback.
+
+## Vilken mock som besvarar en förfrågan
+
+Flera mockar kan matcha en och samma förfrågan. I varje fas av förfrågan (innan förfrågan skickas, och när svaret börjar) agerar en mock på den, i denna ordning:
+
+1. En mock som agerar (`respond`, `abort`, `request`) går före en mock som bara släpper igenom förfrågan, till exempel en spion eller en mock som har förbrukat sina `once`-anrop.
+2. En mock för en flik eller för ett parallellt test går före en sessionsomfattande mock från `browser.mock()`.
+3. Den mock som skapades först vinner.
+
+De övriga mockarna sänder ut `continue` för denna förfrågan. En `abort()` som viker undan och låter förfrågan misslyckas när svaret börjar sänder i stället ut `fail`.
+
+Varje fas har sin egen vinnare, så två mockar kan agera på en förfrågan. Till exempel kan en `request()`-överskrivning för en flik ändra förfrågan, och sedan kan en sessionsomfattande `respond()` ersätta svaret.
+
+`browser.mock()` ersätter en befintlig mock endast när URL-definitionen och omfånget (sessionsomfattande, flik eller parallellt test) är desamma.
+
+Om en mock väntar på svaret (till exempel med ett `statusCode`-filter) och svaret inte matchar, besvarar nästa mock i denna ordning förfrågan i Chrome. I Firefox kan en mock som väntar på svaret inte skicka en body efter att förfrågan har gått iväg. Den viker undan för en mock som svarar tidigt, och WebdriverIO loggar en varning för varje sådan mock.
+
+En mock som viker undan innan förfrågan skickas låter förfrågan nå servern. Dess `request()`- eller `redirect()`-överskrivning gäller inte för denna förfrågan. Detta gäller även för en `abort()` och för en `respond()` med `fetchResponse: false`. När en sådan `respond()` svarar vid svaret skickar den status 200, eller dess `statusCode`-alternativ. I Firefox kan den inte skicka en body vid svaret, så det riktiga svaret går igenom. I Chrome låter en sessionsomfattande `abort()` som viker undan för en mock som väntar på svaret förfrågan misslyckas först efter att servern har svarat, och endast när svaret inte matchar den mockens filter. Samma överlämning gäller mellan två `browser.mock()`-mockar när den äldre väntar på svaret. I Firefox vinner `abort()` innan förfrågan skickas.
+
+Om en filterfunktion eller en `request`-händelsehanterare för en matchande mock kastar ett fel loggar WebdriverIO felet och låter förfrågan misslyckas.
+
+Denna ordning gäller för mockarna i ett browser-objekt. Två `attach()`-klienter i samma session delar den inte: en mock i en klient viker inte undan för en mock i den andra klienten. Men en `browser.mock()` med samma URL-definition i en klient ersätter den andra klientens mock, eftersom båda klienterna använder samma session.
 
 ## Exempel
 
@@ -189,4 +211,4 @@ secondMock.on('continue', () => {
 })
 ```
 
-I det här exemplet definierades `firstMock` först och har ett `respondOnce`-anrop, så svarsvärdet från `secondMock` kommer inte att användas för den första förfrågan, men kommer att användas för resten av dem.
+I detta exempel definierades `firstMock` först och har ett `respondOnce`-anrop, så svarsvärdet från `secondMock` kommer inte att användas för den första förfrågan. Efter att `firstMock` har använt sitt svar släpper den bara igenom förfrågningar, så svarsvärdet från `secondMock` används för resten av dem.

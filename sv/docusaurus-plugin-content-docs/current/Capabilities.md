@@ -1,14 +1,14 @@
 ---
 id: capabilities
 title: Capabilities
-description: "Definiera capabilities för att välja vilken webbläsar- eller mobilmiljö dina tester körs i, inklusive anpassade leverantörsspecifika capabilities och speciella användningsfall."
+description: "Definiera capabilities för att välja vilken webbläsare eller mobilmiljö dina tester körs i, inklusive anpassade leverantörs-capabilities och speciella användningsfall."
 ---
 
-En capability är en definition för ett fjärrgränssnitt. Den hjälper WebdriverIO att förstå i vilken webbläsar- eller mobilmiljö du vill köra dina tester. Capabilities är mindre avgörande när du utvecklar tester lokalt eftersom du oftast kör dem på ett och samma fjärrgränssnitt, men de blir viktigare när du kör en stor uppsättning integrationstester i CI/CD.
+En capability är en definition för ett fjärrgränssnitt. Den hjälper WebdriverIO att förstå i vilken webbläsare eller mobilmiljö du vill köra dina tester. Capabilities är mindre avgörande när du utvecklar tester lokalt, eftersom du oftast kör dem på ett och samma fjärrgränssnitt, men blir viktigare när du kör en stor mängd integrationstester i CI/CD.
 
 :::info
 
-Formatet för ett capability-objekt är väldefinierat av [WebDriver-specifikationen](https://w3c.github.io/webdriver/#capabilities). WebdriverIO:s testrunner kommer att misslyckas tidigt om användardefinierade capabilities inte följer den specifikationen.
+Formatet för ett capability-objekt är väldefinierat i [WebDriver-specifikationen](https://w3c.github.io/webdriver/#capabilities). WebdriverIO-testrunnern avbryter tidigt om användardefinierade capabilities inte följer den specifikationen.
 
 :::
 
@@ -18,8 +18,8 @@ Formatet för ett capability-objekt är väldefinierat av [WebDriver-specifikati
 
 ### Webbläsarspecifika capability-tillägg
 
-- `goog:chromeOptions`: [Chromedriver](https://chromedriver.chromium.org/capabilities)-tillägg, gäller endast för testning i Chrome
-- `moz:firefoxOptions`: [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)-tillägg, gäller endast för testning i Firefox
+- `goog:chromeOptions`: [Chromedriver](https://chromedriver.chromium.org/capabilities)-tillägg, gäller endast vid testning i Chrome
+- `moz:firefoxOptions`: [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)-tillägg, gäller endast vid testning i Firefox
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) för att ange miljön när EdgeDriver används för att testa Chromium Edge
 
 ### Capability-tillägg för molnleverantörer
@@ -27,7 +27,7 @@ Formatet för ett capability-objekt är väldefinierat av [WebDriver-specifikati
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
 - `tb:options`: [TestingBot](https://testingbot.com/support/other/test-options)
-- `LT:Options`: [LambdaTest](https://www.lambdatest.com/support/docs/webdriverio-with-selenium-running-webdriverio-automation-scripts-on-lambdatest-selenium-grid/)
+- `LT:Options`: [TestMu AI (tidigare LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - och många fler...
 
 ### Capability-tillägg för automationsmotorer
@@ -38,7 +38,7 @@ Formatet för ett capability-objekt är väldefinierat av [WebDriver-specifikati
 
 ### WebdriverIO-capabilities för att hantera alternativ för webbläsardrivrutiner
 
-WebdriverIO hanterar installation och körning av webbläsardrivrutinen åt dig. WebdriverIO använder en anpassad capability som låter dig skicka parametrar till drivrutinen.
+WebdriverIO sköter installation och körning av webbläsardrivrutinen åt dig. WebdriverIO använder en anpassad capability som låter dig skicka parametrar till drivrutinen.
 
 #### `wdio:chromedriverOptions`
 
@@ -46,7 +46,7 @@ Specifika alternativ som skickas till Chromedriver när den startas.
 
 #### `wdio:geckodriverOptions`
 
-Specifika alternativ som skickas till Geckodriver när den startas.
+Specifika alternativ som skickas till Geckodriver när den startas. Till exempel är `profileRoot` mappen där Geckodriver skapar den temporära Firefox-profilen. På Windows i GitHub Actions sätter WebdriverIO den till `RUNNER_TEMP`; se [Firefox på Windows-runners](githubactions#firefox-on-windows-runners).
 
 #### `wdio:edgedriverOptions`
 
@@ -60,7 +60,7 @@ Specifika alternativ som skickas till Safari när den startas.
 
 <Option type="number">
 
-Maximalt antal parallellt körande workers totalt för den specifika webbläsaren/capabilityn. Har företräde framför [maxInstances](#configuration#maxInstances) och [maxInstancesPerCapability](configuration/#maxinstancespercapability).
+Maximalt antal parallellt körande workers totalt för den specifika webbläsaren/capabilityn. Har företräde framför [maxInstances](configuration/#maxinstances) och [maxInstancesPerCapability](configuration/#maxinstancespercapability).
 
 </Option>
 
@@ -84,7 +84,26 @@ Exkludera specs från testkörning för den webbläsaren/capabilityn. Samma som 
 
 <Option type="boolean">
 
-Som standard försöker WebdriverIO upprätta en WebDriver Bidi-session. Om du inte föredrar det kan du sätta denna flagga för att inaktivera detta beteende.
+Som standard försöker WebdriverIO upprätta en WebDriver Bidi-session. Om du inte föredrar det kan du sätta denna flagga för att inaktivera beteendet.
+
+För Chrome på Android via Appium (UiAutomator2-drivrutinen) sätter WebdriverIO även `appium:chromedriverForwardBiDi: true`, så att Appium vidarebefordrar WebDriver Bidi till Chromedriver. Detta kräver Appium 3.9.0 eller senare och UiAutomator2 8.7.3 eller senare. När WebDriver Bidi-servern i en Appium-webbläsarsession inte kan köra webbläsarkommandon (till exempel med äldre versioner) fortsätter WebdriverIO sessionen med WebDriver Classic och loggar en varning.
+
+</Option>
+
+#### `wdio:experimentalBiDiCommands`
+
+<Option type="boolean" default="false">
+
+I en WebDriver BiDi-session körs elementkommandon och webbläsarkommandon som `getTitle`, `getUrl`, `refresh` och `takeScreenshot` över WebDriver BiDi i stället för WebDriver Classic. Krävs för [parallella tester i en spec-fil](./ParallelTests.md). Experimentellt: det ändrar beteendet för vissa kommandon i varje test, t.ex. skickar `addValue` och `clearValue` syntetiska DOM-händelser och `click` skickas via Actions API. Se [Beteendeförändringar för BiDi-elementkommandona](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands).
+
+```ts
+{
+    browserName: 'chrome',
+    'wdio:experimentalBiDiCommands': true
+}
+```
+
+Chrome och Edge 137 till 156 blir långsammare efter varje stort BiDi-meddelande, t.ex. en skärmdump ([crbug.com/577213792](https://issues.chromium.org/issues/577213792)). Använd Chrome 157 eller Edge 158 och senare.
 
 </Option>
 
@@ -92,13 +111,13 @@ Som standard försöker WebdriverIO upprätta en WebDriver Bidi-session. Om du i
 
 <Option type="string">
 
-Laddar ner den Chromedriver som medföljer denna Electron-release i stället för den från Chrome for Testing, för testning av en Electron-app som är angiven som `goog:chromeOptions.binary`. Om `browserVersion` också är satt använder WebdriverIO i stället Chromedriver för den versionen när Electron-releasen inte kan laddas ner eller när `CHROMEDRIVER_CDNURL` är satt. Nightly-versioner hämtas från [electron/nightlies](https://github.com/electron/nightlies/releases). Electron-tjänsten sätter detta åt dig utifrån appens Electron-version.
+Laddar ner den Chromedriver som medföljer denna Electron-release i stället för den från Chrome for Testing, för att testa en Electron-app som angetts som `goog:chromeOptions.binary`. Om `browserVersion` också är satt använder WebdriverIO i stället Chromedriver för den versionen när Electron-releasen inte kan laddas ner eller när `CHROMEDRIVER_CDNURL` är satt. Nightly-versioner hämtas från [electron/nightlies](https://github.com/electron/nightlies/releases). Electron-tjänsten sätter den åt dig utifrån appens Electron-version.
 
 ```ts
 {
     browserName: 'chrome',
     'wdio:electronVersion': '33.2.1',
-    // en BiDi-session ersätter appens fönster med `data:,`
+    // a BiDi session replaces the app's window with `data:,`
     'wdio:enforceWebDriverClassic': true,
     'goog:chromeOptions': {
         binary: './out/my-app-darwin-arm64/my-app.app/Contents/MacOS/my-app'
@@ -108,6 +127,26 @@ Laddar ner den Chromedriver som medföljer denna Electron-release i stället fö
 
 </Option>
 
+#### Använd Playwrights Chromium
+
+Med `playwright-core` installerat och dess webbläsare nedladdad (`npx playwright-core install chromium`) kan du peka Chrome-binären mot den Chromium som Playwright installerade:
+
+```ts
+import { chromium } from 'playwright-core'
+
+export const config: WebdriverIO.Config = {
+    // ...
+    capabilities: [{
+        browserName: 'chrome',
+        'goog:chromeOptions': { binary: chromium.executablePath() }
+    }]
+}
+```
+
+Detta gäller endast när WebdriverIO startar webbläsardrivrutinen lokalt.
+
+På Windows kan WebdriverIO inte läsa versionen av denna binär, så den väljer Chromedriver för din installerade Chrome om en sådan finns, annars den senaste stabila. Sätt `browserVersion` till den version som `npx playwright-core install --dry-run chromium` skriver ut, t.ex. `browserVersion: '160.0.8195.19'`, för att få matchande Chromedriver.
+
 #### Gemensamma drivrutinsalternativ
 
 Även om alla drivrutiner erbjuder olika konfigurationsparametrar finns det några gemensamma som WebdriverIO förstår och använder för att konfigurera din drivrutin eller webbläsare:
@@ -116,7 +155,7 @@ Laddar ner den Chromedriver som medföljer denna Electron-release i stället fö
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
-Sökvägen till roten av cachekatalogen. Denna katalog används för att lagra alla drivrutiner som laddas ner när en session försöker startas.
+Sökvägen till roten av cachekatalogen. Denna katalog används för att lagra alla drivrutiner som laddas ner när en session ska startas.
 
 </Option>
 
@@ -124,20 +163,20 @@ Sökvägen till roten av cachekatalogen. Denna katalog används för att lagra a
 
 <Option type="string">
 
-Sökväg till en anpassad drivrutinsbinär. Om den är satt kommer WebdriverIO inte att försöka ladda ner en drivrutin utan använder den som anges av denna sökväg. Se till att drivrutinen är kompatibel med webbläsaren du använder.
+Sökväg till en anpassad drivrutinsbinär. Om den är satt försöker WebdriverIO inte ladda ner någon drivrutin utan använder den som anges av denna sökväg. Se till att drivrutinen är kompatibel med den webbläsare du använder.
 
 Du kan ange denna sökväg via miljövariablerna `CHROMEDRIVER_PATH`, `GECKODRIVER_PATH` eller `EDGEDRIVER_PATH`.
 
 </Option>
 :::caution
 
-Om drivrutinens `binary` är satt kommer WebdriverIO inte att försöka ladda ner en drivrutin utan använder den som anges av denna sökväg. Se till att drivrutinen är kompatibel med webbläsaren du använder.
+Om drivrutinens `binary` är satt försöker WebdriverIO inte ladda ner någon drivrutin utan använder den som anges av denna sökväg. Se till att drivrutinen är kompatibel med den webbläsare du använder.
 
 :::
 
-#### Anpassad nedladdningsvärd för drivrutiner
+#### Anpassad värd för drivrutinsnedladdning
 
-Om de publika CDN:erna för drivrutiner inte går att nå från din miljö, t.ex. för att du kör dina tester bakom en företagsproxy eller speglar drivrutinerna i ett internt artefaktregister, kan du peka nedladdningen till en anpassad värd med hjälp av följande miljövariabler:
+Om de publika CDN:erna för drivrutiner inte är nåbara från din miljö, t.ex. för att du kör dina tester bakom en företagsproxy eller speglar drivrutinerna i ett internt artefaktregister, kan du peka nedladdningen mot en anpassad värd med följande miljövariabler:
 
 - Chrome: `CHROMEDRIVER_CDNURL`, standardvärde `https://storage.googleapis.com/chrome-for-testing-public`
 - Microsoft Edge: `EDGEDRIVER_CDNURL`, standardvärde `https://msedgedriver.microsoft.com`
@@ -152,12 +191,12 @@ vilket löser drivrutinen till `https://artifactory.company.com/chrome-for-testi
 
 :::info Helt offline-miljöer
 
-Dessa variabler omdirigerar endast nedladdningen av drivrutinen. För att helt förhindra att WebdriverIO når det publika internet måste ytterligare fyra villkor vara uppfyllda:
+Dessa variabler omdirigerar endast nedladdningen av drivrutinen. För att helt hindra WebdriverIO från att nå det publika internet måste ytterligare fyra villkor vara uppfyllda:
 
-- **En webbläsare måste finnas tillgänglig lokalt.** Om WebdriverIO inte hittar en installerad Chrome eller Firefox laddar den även ner webbläsaren, och den nedladdningen respekterar inte dessa variabler. Installera antingen webbläsaren på maskinen eller peka WebdriverIO till den via `goog:chromeOptions.binary` / `moz:firefoxOptions.binary`.
-- **Använd ett fullständigt versionsnummer.** Om `browserVersion` utelämnas läser WebdriverIO den exakta versionen från den lokala webbläsaren och ingen versionsuppslagning behövs. Om du anger det, använd den fullständiga fyrdelade versionen, t.ex. `140.0.7339.207`. En releasekanal (`stable`), en milstolpe (`140`) eller en partiell version (`140.0.7339`) kräver en versionsuppslagning mot en publik Google-endpoint som inte kan omdirigeras.
+- **En webbläsare måste finnas tillgänglig lokalt.** Om WebdriverIO inte hittar någon installerad Chrome eller Firefox laddar den även ner webbläsaren, och den nedladdningen tar inte hänsyn till dessa variabler. Installera antingen webbläsaren på maskinen eller peka WebdriverIO mot den via `goog:chromeOptions.binary` / `moz:firefoxOptions.binary`.
+- **Använd ett fullständigt versionsnummer.** Om `browserVersion` utelämnas läser WebdriverIO den exakta versionen från den lokala webbläsaren och ingen versionsuppslagning behövs. Om du anger den, använd den fullständiga fyrdelade versionen, t.ex. `140.0.7339.207`. En releasekanal (`stable`), en milstolpe (`140`) eller en partiell version (`140.0.7339`) kräver en versionsuppslagning mot en publik Google-endpoint som inte kan omdirigeras.
 - **Chromedriver måste komma från Chrome for Testing.** För Chrome äldre än `153.0.8001.0` på Linux ARM64, samt med `wdio:electronVersion` men utan `browserVersion`, laddas Chromedriver ner från Electrons GitHub-releaser, vilka dessa variabler inte omdirigerar.
-- **Se till att spegeln faktiskt har den version du behöver.** Om drivrutinen inte kan hämtas från din värd – för att versionen inte är speglad, men lika gärna för att URL:en är fel eller autentiseringsuppgifterna avvisades – loggar WebdriverIO en varning och slår sedan upp den närmaste kända fungerande versionen, vilket återigen frågar den publika endpointen. Kontrollera varningen för vilken värd den försökte nå om en körning oväntat når internet eller väljer en version du inte bad om.
+- **Se till att spegeln faktiskt har den version du behöver.** Om drivrutinen inte kan hämtas från din värd – för att versionen inte är speglad, men lika gärna för att URL:en är fel eller autentiseringsuppgifterna avvisades – loggar WebdriverIO en varning och slår sedan upp närmaste kända fungerande version, vilket återigen frågar den publika endpointen. Kontrollera i varningen vilken värd den försökte använda om en körning oväntat når internet eller väljer en version du inte bad om.
 
 :::
 
@@ -195,7 +234,7 @@ Exempel: `9515`
 
 <Option type="string">
 
-Prefix för bas-URL-sökvägen för kommandon, t.ex. `wd/url`.
+Prefix för bas-URL-sökväg för kommandon, t.ex. `wd/url`.
 
 Exempel: `/`
 
@@ -221,7 +260,7 @@ Ange loggnivå. Möjliga alternativ `ALL`, `DEBUG`, `INFO`, `WARNING`, `SEVERE`,
 
 <Option type="boolean">
 
-Logga utförligt (motsvarar `--log-level=ALL`)
+Utförlig loggning (motsvarar `--log-level=ALL`)
 
 </Option>
 
@@ -245,7 +284,7 @@ Lägg till i loggfilen i stället för att skriva över den.
 
 <Option type="boolean">
 
-Logga utförligt och korta inte av långa strängar så att loggen kan spelas upp igen (experimentellt).
+Utförlig loggning utan att långa strängar trunkeras så att loggen kan spelas upp igen (experimentellt).
 
 </Option>
 
@@ -261,7 +300,7 @@ Lägg till läsbara tidsstämplar i loggen.
 
 <Option type="boolean">
 
-Visa loggar från webbläsaren (åsidosätter andra loggalternativ).
+Visa loggar från webbläsaren (åsidosätter andra loggningsalternativ).
 
 </Option>
 
@@ -269,7 +308,7 @@ Visa loggar från webbläsaren (åsidosätter andra loggalternativ).
 
 <Option type="string">
 
-Anpassad sökväg till bidi-mappern.
+Anpassad sökväg till bidi mapper.
 
 </Option>
 
@@ -277,7 +316,7 @@ Anpassad sökväg till bidi-mappern.
 
 <Option type="string[]" default="['']">
 
-Kommaseparerad tillåtelselista över fjärr-IP-adresser som tillåts ansluta till EdgeDriver.
+Kommaseparerad tillåtelselista över fjärr-IP-adresser som får ansluta till EdgeDriver.
 
 </Option>
 
@@ -285,7 +324,7 @@ Kommaseparerad tillåtelselista över fjärr-IP-adresser som tillåts ansluta ti
 
 <Option type="string[]" default="['*']">
 
-Kommaseparerad tillåtelselista över förfrågningsursprung som tillåts ansluta till EdgeDriver. Att använda `*` för att tillåta alla värdursprung är farligt!
+Kommaseparerad tillåtelselista över request-origins som får ansluta till EdgeDriver. Att använda `*` för att tillåta alla värd-origins är farligt!
 
 </Option>
 
@@ -316,11 +355,11 @@ Se alla Safaridriver-alternativ i det officiella [drivrutinspaketet](https://git
 
 ## Speciella capabilities för specifika användningsfall
 
-Detta är en lista med exempel som visar vilka capabilities som behöver tillämpas för att uppnå ett visst användningsfall.
+Detta är en lista med exempel som visar vilka capabilities som behöver användas för att uppnå ett visst användningsfall.
 
 ### Kör webbläsaren headless
 
-Att köra en headless webbläsare innebär att köra en webbläsarinstans utan fönster eller användargränssnitt. Detta används främst i CI/CD-miljöer där ingen skärm används. För att köra en webbläsare i headless-läge, tillämpa följande capabilities:
+Att köra en headless-webbläsare innebär att köra en webbläsarinstans utan fönster eller användargränssnitt. Detta används främst i CI/CD-miljöer där ingen skärm används. För att köra en webbläsare i headless-läge, använd följande capabilities:
 
 <Tabs
   defaultValue="chrome"
@@ -372,7 +411,7 @@ Det verkar som att Safari [inte stöder](https://discussions.apple.com/thread/25
 
 ### Automatisera olika webbläsarkanaler
 
-Om du vill testa en webbläsarversion som ännu inte har släppts som stabil, t.ex. Chrome Canary, kan du göra det genom att ange capabilities och peka på den webbläsare du vill starta, t.ex.:
+Om du vill testa en webbläsarversion som ännu inte släppts som stabil, t.ex. Chrome Canary, kan du göra det genom att sätta capabilities och peka på den webbläsare du vill starta, t.ex.:
 
 <Tabs
   defaultValue="chrome"
@@ -453,7 +492,7 @@ Om du dessutom vill använda en manuellt nedladdad drivrutin kan du ange en bin�
 </TabItem>
 <TabItem value="msedge">
 
-Vid testning i Microsoft Edge, se till att du har önskad webbläsarversion installerad på din maskin. Du kan peka WebdriverIO till den webbläsare som ska köras via:
+Vid testning i Microsoft Edge, se till att du har önskad webbläsarversion installerad på din maskin. Du kan peka WebdriverIO mot webbläsaren som ska köras via:
 
 ```ts
 {
@@ -487,7 +526,7 @@ Om du dessutom vill använda en manuellt nedladdad drivrutin kan du ange en bin�
 </TabItem>
 <TabItem value="safari">
 
-Vid testning i Safari, se till att du har [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/) installerad på din maskin. Du kan peka WebdriverIO till den versionen via:
+Vid testning i Safari, se till att du har [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/) installerat på din maskin. Du kan peka WebdriverIO mot den versionen via:
 
 ```ts
 {
@@ -500,7 +539,7 @@ Vid testning i Safari, se till att du har [Safari Technology Preview](https://de
 
 ## Utöka anpassade capabilities
 
-Om du vill definiera din egen uppsättning capabilities för att t.ex. lagra godtyckliga data som ska användas i testerna för just den capabilityn kan du göra det genom att t.ex. ange:
+Om du vill definiera din egen uppsättning capabilities, för att t.ex. lagra godtycklig data som ska användas i testerna för just den capabilityn, kan du göra det genom att t.ex. sätta:
 
 ```js title=wdio.conf.ts
 export const config = {
@@ -514,13 +553,13 @@ export const config = {
 }
 ```
 
-Det rekommenderas att följa [W3C-protokollet](https://w3c.github.io/webdriver/#dfn-extension-capability) när det gäller namngivning av capabilities, vilket kräver ett `:`-tecken (kolon) som anger ett implementationsspecifikt namnrymd. I dina tester kan du komma åt din anpassade capability via t.ex.:
+Det rekommenderas att följa [W3C-protokollet](https://w3c.github.io/webdriver/#dfn-extension-capability) när det gäller namngivning av capabilities, vilket kräver ett `:` (kolon), som anger ett implementationsspecifikt namespace. I dina tester kan du komma åt din anpassade capability via t.ex.:
 
 ```ts
 browser.capabilities['custom:caps']
 ```
 
-För att säkerställa typsäkerhet kan du utöka WebdriverIO:s capability-gränssnitt via:
+För att säkerställa typsäkerhet kan du utöka WebdriverIOs capability-interface via:
 
 ```ts
 declare global {

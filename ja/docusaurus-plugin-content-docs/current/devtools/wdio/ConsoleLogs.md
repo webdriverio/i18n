@@ -1,17 +1,17 @@
 ---
 id: console-logs
 title: コンソールログ
-description: "テスト実行中にDevToolsが記録したブラウザのコンソールメッセージとWebdriverIOフレームワークのログを取得・確認します。"
+description: "テスト実行中に DevTools が記録したブラウザのコンソールメッセージと WebdriverIO フレームワークのログを取得・確認します。"
 ---
 
-テスト実行中のブラウザのコンソール出力をすべて取得して確認できます。DevToolsは、アプリケーションからのコンソールメッセージ（`console.log()`、`console.warn()`、`console.error()`、`console.info()`、`console.debug()`）に加え、`wdio.conf.ts`で設定された`logLevel`に基づいてWebDriverIOフレームワークのログも記録します。
+テスト実行中のすべてのブラウザコンソール出力を取得して確認できます。DevTools は、アプリケーションからのコンソールメッセージ（`console.log()`、`console.warn()`、`console.error()`、`console.info()`、`console.debug()`）に加えて、`wdio.conf.ts` で設定した `logLevel` に基づいて WebDriverIO フレームワークのログも記録します。
 
 **機能:**
-- テスト実行中のコンソールメッセージをリアルタイムで取得
+- テスト実行中のリアルタイムなコンソールメッセージの取得
 - ブラウザのコンソールログ（log、warn、error、info、debug）
-- 設定された`logLevel`（trace、debug、info、warn、error、silent）でフィルタリングされたWebDriverIOフレームワークのログ
+- 設定した `logLevel`（trace、debug、info、warn、error、silent）でフィルタリングされた WebDriverIO フレームワークのログ
 - 各メッセージがいつ記録されたかを正確に示すタイムスタンプ
-- コンテキストを把握しやすいよう、テストステップやブラウザのスクリーンショットと並べてコンソールログを表示
+- コンテキストを把握しやすいよう、テストステップやブラウザのスクリーンショットと並べて表示されるコンソールログ
 
 **設定:**
 ```js
@@ -23,7 +23,7 @@ export const config = {
 };
 ```
 
-これにより、JavaScriptエラーのデバッグ、アプリケーションの動作の追跡、テスト実行中のWebDriverIOの内部動作の確認が簡単に行えます。
+これにより、テスト実行中の JavaScript エラーのデバッグ、アプリケーションの動作の追跡、WebDriverIO の内部処理の確認が容易になります。
 
 ## デモ
 

@@ -1,10 +1,10 @@
 ---
 id: timeouts
 title: Limity czasu
-description: "Skonfiguruj limity czasu sesji WebDriver, limity czasu waitfor w WebdriverIO oraz limity czasu frameworka testowego, aby zachować niezawodność testów."
+description: "Skonfiguruj limity czasu sesji WebDriver, limity czasu waitfor w WebdriverIO oraz limity czasu frameworka testowego, aby zapewnić niezawodność testów."
 ---
 
-Każde polecenie w WebdriverIO jest operacją asynchroniczną. Żądanie jest wysyłane do serwera Selenium (lub usługi chmurowej, takiej jak [Sauce Labs](https://saucelabs.com)), a jego odpowiedź zawiera wynik po zakończeniu lub niepowodzeniu akcji.
+Każda komenda w WebdriverIO jest operacją asynchroniczną. Żądanie jest wysyłane do serwera Selenium (lub usługi chmurowej, takiej jak [Sauce Labs](https://saucelabs.com)), a jego odpowiedź zawiera wynik, gdy akcja zakończy się powodzeniem lub niepowodzeniem.
 
 Dlatego czas jest kluczowym elementem całego procesu testowania. Gdy określona akcja zależy od stanu innej akcji, musisz upewnić się, że są one wykonywane we właściwej kolejności. Limity czasu odgrywają ważną rolę w rozwiązywaniu tych problemów.
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### Limit czasu ładowania strony sesji
+### Limit czasu ładowania strony w sesji
 
 Sesja ma powiązany limit czasu ładowania strony, który określa czas oczekiwania na zakończenie ładowania strony. O ile nie określono inaczej, wynosi on 300 000 milisekund.
 
@@ -37,11 +37,11 @@ Możesz ustawić ten limit czasu w następujący sposób:
 await browser.setTimeout({ 'pageLoad': 10000 })
 ```
 
-> `pageLoad` to nazwa z [limitów czasu](https://www.w3.org/TR/webdriver/#set-timeouts) WebDriver. WebdriverIO v10 akceptuje wyłącznie ten klucz.
+> `pageLoad` to nazwa [limitów czasu](https://www.w3.org/TR/webdriver/#set-timeouts) w WebDriver. WebdriverIO v10 akceptuje wyłącznie ten klucz.
 
-### Limit czasu niejawnego oczekiwania sesji
+### Limit czasu niejawnego oczekiwania w sesji
 
-Sesja ma powiązany limit czasu niejawnego oczekiwania. Określa on czas oczekiwania dla niejawnej strategii lokalizowania elementów podczas wyszukiwania elementów za pomocą poleceń [`findElement`](/docs/api/webdriver#findelement) lub [`findElements`](/docs/api/webdriver#findelements) (odpowiednio [`$`](/docs/api/browser/$) lub [`$$`](/docs/api/browser/$$) podczas uruchamiania WebdriverIO z testrunnerem WDIO lub bez niego). O ile nie określono inaczej, wynosi on 0 milisekund.
+Sesja ma powiązany limit czasu niejawnego oczekiwania. Określa on czas oczekiwania w ramach niejawnej strategii lokalizowania elementów podczas wyszukiwania elementów za pomocą komend [`findElement`](/docs/api/webdriver#findelement) lub [`findElements`](/docs/api/webdriver#findelements) (odpowiednio [`$`](/docs/api/browser/$) lub [`$$`](/docs/api/browser/$$), gdy uruchamiasz WebdriverIO z testrunnerem WDIO lub bez niego). O ile nie określono inaczej, wynosi on 0 milisekund.
 
 Możesz ustawić ten limit czasu za pomocą:
 
@@ -53,7 +53,7 @@ await browser.setTimeout({ 'implicit': 5000 })
 
 ### Limit czasu `WaitFor*`
 
-WebdriverIO udostępnia wiele poleceń do oczekiwania, aż elementy osiągną określony stan (np. włączony, widoczny, istniejący). Polecenia te przyjmują argument selektora oraz liczbę określającą limit czasu, która decyduje, jak długo instancja ma czekać, aż element osiągnie dany stan. Opcja `waitforTimeout` pozwala ustawić globalny limit czasu dla wszystkich poleceń `waitFor*`, dzięki czemu nie musisz wielokrotnie ustawiać tego samego limitu. _(Zwróć uwagę na małą literę `f`!)_
+WebdriverIO udostępnia wiele komend do oczekiwania, aż elementy osiągną określony stan (np. włączony, widoczny, istniejący). Komendy te przyjmują jako argumenty selektor oraz liczbę określającą limit czasu, która decyduje, jak długo instancja powinna czekać, aż element osiągnie dany stan. Opcja `waitforTimeout` pozwala ustawić globalny limit czasu dla wszystkich komend `waitFor*`, dzięki czemu nie musisz ustawiać tego samego limitu wielokrotnie. _(Zwróć uwagę na małą literę `f`!)_
 
 ```js
 // wdio.conf.js
@@ -70,13 +70,37 @@ W swoich testach możesz teraz zrobić tak:
 const myElem = await $('#myElem')
 await myElem.waitForDisplayed()
 
-// możesz także nadpisać domyślny limit czasu, jeśli to konieczne
+// you can also overwrite the default timeout if needed
 await myElem.waitForDisplayed({ timeout: 10000 })
+```
+
+### Element usunięty przez stronę
+
+Gdy strona usuwa element lub renderuje go ponownie, WebdriverIO odnajduje go ponownie za pomocą jego selektora i czeka maksymalnie `waitforTimeout`. Jeśli element istnieje, komenda zostaje na nim wykonana. Jeśli nie, komenda kończy się błędem z:
+
+- `message`: `Can't call <command> on element with selector "<selector>" because element wasn't found` (element z `$$()`: `… "<selector>" at index <n> …`; usunięty element nadrzędny: komunikat dotyczy elementu nadrzędnego)
+- `cause`: błąd nieaktualnej referencji elementu (stale element reference) zwrócony przez sterownik
+
+`waitUntil` i `waitForEnabled` kończą się własnym błędem, którego `cause` to ten błąd. `isDisplayed` i `isExisting` dla usuniętego elementu nie czekają: zwracają `false`. Dla elementu podrzędnego usuniętego elementu nadrzędnego czekają i kończą się tym błędem.
+
+```ts title="test/specs/removed.e2e.ts"
+import { $, browser, expect } from '@wdio/globals'
+
+describe('a removed element', () => {
+    it('gives the error of an element that was not found again', async () => {
+        await browser.url('https://webdriver.io')
+        const title = await $('h1')
+        await browser.execute(() => document.querySelectorAll('h1').forEach((h1) => h1.remove()))
+
+        const error = await title.getText().then(() => null, (err: Error) => err)
+        expect(error?.message).toContain('because element wasn\'t found')
+    })
+})
 ```
 
 ## Limity czasu związane z frameworkiem
 
-Framework testowy, którego używasz z WebdriverIO, musi radzić sobie z limitami czasu, zwłaszcza że wszystko jest asynchroniczne. Zapewnia to, że proces testowy nie utknie, jeśli coś pójdzie nie tak.
+Framework testowy, którego używasz z WebdriverIO, musi obsługiwać limity czasu, zwłaszcza że wszystko jest asynchroniczne. Zapewnia to, że proces testowy nie utknie, jeśli coś pójdzie nie tak.
 
 Domyślnie limit czasu wynosi 10 sekund, co oznacza, że pojedynczy test nie powinien trwać dłużej.
 
@@ -154,3 +178,11 @@ export const config = {
 
 </TabItem>
 </Tabs>
+
+### Limity czasu Mocha a hooki WebdriverIO
+
+Test lub hook Mocha może zmienić własny limit czasu za pomocą `this.timeout(ms)`. Użyj `function`, a nie funkcji strzałkowej, aby mieć dostęp do `this`. WebdriverIO uwzględnia tę zmianę, także `this.timeout(0)`, które wyłącza limit czasu. Przy `mochaOpts.parallelMode` obowiązuje wyłącznie `mochaOpts.timeout`: `this.timeout()` w teście lub hooku zgłasza błąd, a limit czasu zestawu (suite) lub `it(...).timeout()` jest ignorowany z ostrzeżeniem. Zobacz [Testy równoległe w pliku specyfikacji](./ParallelTests.md#hooks-and-timeouts).
+
+Limit czasu testu obejmuje czas jego hooka `beforeTest`, ponieważ Mocha uruchamia licznik czasu przed hookiem. Przy [opcji ponawiania](./Retry.md#rerun-single-tests-in-jasmine-or-mocha) WebdriverIO wszystkie próby testu współdzielą jeden limit czasu.
+
+Gdy test lub hook przekroczy limit czasu, WebdriverIO uruchamia `afterTest` (lub `afterHook`), zanim Mocha rozpocznie kolejny test, dzięki czemu ten hook nie może działać jednocześnie z kolejnym testem. Mocha czeka na te hooki maksymalnie przez jeszcze jeden limit czasu testu.

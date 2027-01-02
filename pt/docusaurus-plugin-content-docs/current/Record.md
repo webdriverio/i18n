@@ -4,17 +4,17 @@ title: Gravar Testes
 description: "Grave fluxos de usuário com o Chrome DevTools Recorder e exporte-os como testes do WebdriverIO."
 ---
 
-O Chrome DevTools possui um painel _Recorder_ que permite aos usuários gravar e reproduzir etapas automatizadas no Chrome. Essas etapas podem ser [exportadas para testes do WebdriverIO com uma extensão](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en), tornando a escrita de testes muito fácil.
+O Chrome DevTools possui um painel _Recorder_ que permite aos usuários gravar e reproduzir etapas automatizadas dentro do Chrome. Essas etapas podem ser [exportadas para testes do WebdriverIO com uma extensão](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en), tornando a escrita de testes muito fácil.
 
 ## O que é o Chrome DevTools Recorder
 
-O [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) é uma ferramenta que permite gravar e reproduzir ações de teste diretamente no navegador e também exportá-las como JSON (ou exportá-las em um teste e2e), além de medir o desempenho dos testes.
+O [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) é uma ferramenta que permite gravar e reproduzir ações de teste diretamente no navegador e também exportá-las como JSON (ou exportá-las em testes e2e), além de medir o desempenho dos testes.
 
-A ferramenta é simples e, como está integrada ao navegador, temos a conveniência de não precisar trocar de contexto nem lidar com nenhuma ferramenta de terceiros.
+A ferramenta é simples e, como está integrada ao navegador, temos a conveniência de não precisar trocar de contexto ou lidar com qualquer ferramenta de terceiros.
 
 ## Como Gravar um Teste com o Chrome DevTools Recorder
 
-Se você tiver a versão mais recente do Chrome, o Recorder já estará instalado e disponível para você. Basta abrir qualquer site, clicar com o botão direito e selecionar _"Inspecionar"_. No DevTools, você pode abrir o Recorder pressionando `CMD/Control` + `Shift` + `p` e digitando _"Show Recorder"_.
+Se você tem a versão mais recente do Chrome, o Recorder já estará instalado e disponível para você. Basta abrir qualquer site, clicar com o botão direito e selecionar _"Inspecionar"_. Dentro do DevTools, você pode abrir o Recorder pressionando `CMD/Control` + `Shift` + `p` e digitando _"Show Recorder"_.
 
 ![Chrome DevTools Recorder](/img/recorder/recorder.png)
 
@@ -22,9 +22,9 @@ Para começar a gravar uma jornada de usuário, clique em _"Start new recording"
 
 ![Chrome DevTools Recorder](/img/recorder/demo.gif)
 
-No próximo passo, clique em _"Replay"_ para verificar se a gravação foi bem-sucedida e faz o que você queria. Se estiver tudo certo, clique no ícone de [exportação](https://developer.chrome.com/docs/devtools/recorder/reference/#recorder-extension) e selecione _"Export as a WebdriverIO Test Script"_:
+Em seguida, clique em _"Replay"_ para verificar se a gravação foi bem-sucedida e faz o que você queria. Se tudo estiver ok, clique no ícone de [exportação](https://developer.chrome.com/docs/devtools/recorder/reference/#recorder-extension) e selecione _"Export as a WebdriverIO Test Script"_:
 
-A opção _"Export as a WebdriverIO Test Script"_ só está disponível se você instalar a extensão [WebdriverIO Chrome Recorder](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn).
+A opção _"Export as a WebdriverIO Test Script"_ só estará disponível se você instalar a extensão [WebdriverIO Chrome Recorder](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn).
 
 
 ![Chrome DevTools Recorder](/img/recorder/export.gif)
@@ -33,7 +33,7 @@ A opção _"Export as a WebdriverIO Test Script"_ só está disponível se você
 
 ## Exportar Gravação
 
-Se você exportou o fluxo como script de teste do WebdriverIO, será baixado um script que você pode copiar e colar na sua suíte de testes. Por exemplo, a gravação acima fica assim:
+Se você exportou o fluxo como script de teste do WebdriverIO, ele deverá baixar um script que você pode copiar e colar na sua suíte de testes. Por exemplo, a gravação acima fica assim:
 
 ```ts
 describe("My WebdriverIO Test", function () {
@@ -55,7 +55,7 @@ Certifique-se de revisar alguns dos localizadores e substituí-los por [tipos de
 
 ## Próximos Passos
 
-Você pode usar esse fluxo para criar facilmente testes para suas aplicações. O Chrome DevTools Recorder possui vários recursos adicionais, por exemplo:
+Você pode usar esse fluxo para criar testes facilmente para suas aplicações. O Chrome DevTools Recorder possui vários recursos adicionais, por exemplo:
 
 - [Simular rede lenta](https://developer.chrome.com/docs/devtools/recorder/#simulate-slow-network) ou
 - [Medir o desempenho dos seus testes](https://developer.chrome.com/docs/devtools/recorder/#measure)

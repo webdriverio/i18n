@@ -1,10 +1,10 @@
 ---
 id: svelte
 title: Svelte
-description: "Skonfiguruj WebdriverIO browser runner dla projektu Svelte z presetem svelte i pisz testy komponentów za pomocą Testing Library."
+description: "Skonfiguruj browser runner WebdriverIO dla projektu Svelte z presetem svelte i pisz testy komponentów z użyciem Testing Library."
 ---
 
-[Svelte](https://svelte.dev/) to radykalnie nowe podejście do budowania interfejsów użytkownika. Podczas gdy tradycyjne frameworki, takie jak React i Vue, wykonują większość swojej pracy w przeglądarce, Svelte przenosi tę pracę do etapu kompilacji, który odbywa się podczas budowania aplikacji. Możesz testować komponenty Svelte bezpośrednio w prawdziwej przeglądarce, używając WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
+[Svelte](https://svelte.dev/) to radykalnie nowe podejście do budowania interfejsów użytkownika. Podczas gdy tradycyjne frameworki, takie jak React i Vue, wykonują większość swojej pracy w przeglądarce, Svelte przenosi tę pracę do etapu kompilacji, który odbywa się podczas budowania aplikacji. Możesz testować komponenty Svelte bezpośrednio w prawdziwej przeglądarce, korzystając z WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
 
 ## Konfiguracja
 
@@ -27,7 +27,7 @@ Jeśli już używasz [Vite](https://vitejs.dev/) jako serwera deweloperskiego, m
 
 :::
 
-Preset Svelte wymaga zainstalowania `@sveltejs/vite-plugin-svelte`. Zalecamy również używanie [Testing Library](https://testing-library.com/) do renderowania komponentu na stronie testowej. W związku z tym musisz zainstalować następujące dodatkowe zależności:
+Preset Svelte wymaga zainstalowania `@sveltejs/vite-plugin-svelte`. Zalecamy również używanie [Testing Library](https://testing-library.com/) do renderowania komponentu na stronie testowej. W tym celu musisz zainstalować następujące dodatkowe zależności:
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
@@ -58,7 +58,7 @@ Załóżmy, że masz następujący komponent Svelte:
 <button on:click="{handleClick}">{buttonText}</button>
 ```
 
-W swoim teście użyj metody `render` z `@testing-library/svelte`, aby dołączyć komponent do strony testowej. Do interakcji z komponentem zalecamy używanie poleceń WebdriverIO, ponieważ zachowują się one bardziej podobnie do rzeczywistych interakcji użytkownika, np.:
+W swoim teście użyj metody `render` z `@testing-library/svelte`, aby dołączyć komponent do strony testowej. Do interakcji z komponentem zalecamy używanie poleceń WebdriverIO, ponieważ zachowują się one bardziej zbliżenie do rzeczywistych interakcji użytkownika, np.:
 
 ```ts title="svelte.test.js"
 import expect from 'expect'
@@ -79,4 +79,4 @@ describe('Svelte Component Testing', () => {
 })
 ```
 
-Pełny przykład zestawu testów komponentów WebdriverIO dla Svelte znajdziesz w naszym [repozytorium przykładów](https://github.com/webdriverio/component-testing-examples/tree/main/svelte-typescript-vite).
+Pełny przykład zestawu testów komponentów WebdriverIO dla Svelte znajdziesz w naszym [repozytorium z przykładami](https://github.com/webdriverio/component-testing-examples/tree/main/svelte-typescript-vite).

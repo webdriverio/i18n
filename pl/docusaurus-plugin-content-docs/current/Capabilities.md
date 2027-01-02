@@ -1,36 +1,36 @@
 ---
 id: capabilities
 title: Capabilities
-description: "Zdefiniuj capabilities, aby wybrać środowisko przeglądarki lub urządzenia mobilnego, w którym uruchamiane są Twoje testy, w tym niestandardowe capabilities dostawców i specjalne przypadki użycia."
+description: "Zdefiniuj capabilities, aby wybrać przeglądarkę lub środowisko mobilne, w którym uruchamiane są Twoje testy, w tym niestandardowe capabilities dostawców i specjalne przypadki użycia."
 ---
 
-Capability to definicja zdalnego interfejsu. Pomaga WebdriverIO zrozumieć, w jakiej przeglądarce lub w jakim środowisku mobilnym chcesz uruchamiać swoje testy. Capabilities są mniej istotne podczas lokalnego tworzenia testów, ponieważ przez większość czasu uruchamiasz je na jednym zdalnym interfejsie, ale stają się ważniejsze przy uruchamianiu dużego zestawu testów integracyjnych w CI/CD.
+Capability to definicja zdalnego interfejsu. Pomaga WebdriverIO zrozumieć, w jakiej przeglądarce lub w jakim środowisku mobilnym chcesz uruchamiać swoje testy. Capabilities mają mniejsze znaczenie podczas lokalnego tworzenia testów, ponieważ przez większość czasu uruchamiasz je na jednym zdalnym interfejsie, ale stają się ważniejsze przy uruchamianiu dużego zestawu testów integracyjnych w CI/CD.
 
 :::info
 
-Format obiektu capability jest dobrze zdefiniowany przez [specyfikację WebDriver](https://w3c.github.io/webdriver/#capabilities). Testrunner WebdriverIO zakończy działanie na wczesnym etapie, jeśli capabilities zdefiniowane przez użytkownika nie są zgodne z tą specyfikacją.
+Format obiektu capability jest dokładnie zdefiniowany przez [specyfikację WebDriver](https://w3c.github.io/webdriver/#capabilities). Testrunner WebdriverIO zakończy działanie na wczesnym etapie, jeśli capabilities zdefiniowane przez użytkownika nie są zgodne z tą specyfikacją.
 
 :::
 
-## Niestandardowe capabilities
+## Niestandardowe Capabilities
 
-Chociaż liczba ściśle zdefiniowanych capabilities jest bardzo mała, każdy może dostarczać i akceptować niestandardowe capabilities, które są specyficzne dla danego sterownika automatyzacji lub zdalnego interfejsu:
+Choć liczba ściśle zdefiniowanych capabilities jest bardzo mała, każdy może dostarczać i akceptować niestandardowe capabilities, które są specyficzne dla sterownika automatyzacji lub zdalnego interfejsu:
 
-### Rozszerzenia capabilities specyficzne dla przeglądarek
+### Rozszerzenia Capabilities specyficzne dla przeglądarek
 
-- `goog:chromeOptions`: rozszerzenia [Chromedriver](https://chromedriver.chromium.org/capabilities), mające zastosowanie wyłącznie podczas testowania w Chrome
-- `moz:firefoxOptions`: rozszerzenia [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html), mające zastosowanie wyłącznie podczas testowania w Firefox
-- `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) do określania środowiska podczas korzystania z EdgeDriver przy testowaniu Chromium Edge
+- `goog:chromeOptions`: rozszerzenia [Chromedriver](https://chromedriver.chromium.org/capabilities), mające zastosowanie tylko podczas testowania w Chrome
+- `moz:firefoxOptions`: rozszerzenia [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html), mające zastosowanie tylko podczas testowania w Firefox
+- `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) do określania środowiska podczas używania EdgeDriver do testowania Chromium Edge
 
-### Rozszerzenia capabilities dostawców chmurowych
+### Rozszerzenia Capabilities dostawców chmurowych
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
 - `tb:options`: [TestingBot](https://testingbot.com/support/other/test-options)
-- `LT:Options`: [LambdaTest](https://www.lambdatest.com/support/docs/webdriverio-with-selenium-running-webdriverio-automation-scripts-on-lambdatest-selenium-grid/)
+- `LT:Options`: [TestMu AI (dawniej LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - i wiele innych...
 
-### Rozszerzenia capabilities silników automatyzacji
+### Rozszerzenia Capabilities silników automatyzacji
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
@@ -38,7 +38,7 @@ Chociaż liczba ściśle zdefiniowanych capabilities jest bardzo mała, każdy m
 
 ### Capabilities WebdriverIO do zarządzania opcjami sterownika przeglądarki
 
-WebdriverIO zarządza za Ciebie instalacją i uruchamianiem sterownika przeglądarki. WebdriverIO używa niestandardowej capability, która pozwala przekazywać parametry do sterownika.
+WebdriverIO zarządza instalacją i uruchamianiem sterownika przeglądarki za Ciebie. WebdriverIO używa niestandardowej capability, która pozwala przekazywać parametry do sterownika.
 
 #### `wdio:chromedriverOptions`
 
@@ -46,7 +46,7 @@ Specyficzne opcje przekazywane do Chromedriver podczas jego uruchamiania.
 
 #### `wdio:geckodriverOptions`
 
-Specyficzne opcje przekazywane do Geckodriver podczas jego uruchamiania.
+Specyficzne opcje przekazywane do Geckodriver podczas jego uruchamiania. Na przykład `profileRoot` to folder, w którym Geckodriver tworzy tymczasowy profil Firefox. W systemie Windows w GitHub Actions WebdriverIO ustawia go na `RUNNER_TEMP`; zobacz [Firefox na runnerach Windows](githubactions#firefox-on-windows-runners).
 
 #### `wdio:edgedriverOptions`
 
@@ -60,7 +60,7 @@ Specyficzne opcje przekazywane do Safari podczas jego uruchamiania.
 
 <Option type="number">
 
-Maksymalna łączna liczba równolegle działających workerów dla danej przeglądarki/capability. Ma pierwszeństwo przed [maxInstances](#configuration#maxInstances) i [maxInstancesPerCapability](configuration/#maxinstancespercapability).
+Maksymalna łączna liczba równolegle działających workerów dla danej przeglądarki/capability. Ma pierwszeństwo przed [maxInstances](configuration/#maxinstances) i [maxInstancesPerCapability](configuration/#maxinstancespercapability).
 
 </Option>
 
@@ -68,7 +68,7 @@ Maksymalna łączna liczba równolegle działających workerów dla danej przegl
 
 <Option type="(String | String[])[]">
 
-Definiuje pliki specs do wykonania testów dla danej przeglądarki/capability. Działa tak samo jak [zwykła opcja konfiguracyjna `specs`](configuration#specs), ale jest specyficzna dla danej przeglądarki/capability. Ma pierwszeństwo przed `specs`.
+Definiuje specyfikacje do wykonania testów dla danej przeglądarki/capability. Działa tak samo jak [zwykła opcja konfiguracyjna `specs`](configuration#specs), ale jest specyficzna dla przeglądarki/capability. Ma pierwszeństwo przed `specs`.
 
 </Option>
 
@@ -76,7 +76,7 @@ Definiuje pliki specs do wykonania testów dla danej przeglądarki/capability. D
 
 <Option type="String[]">
 
-Wyklucza pliki specs z wykonywania testów dla danej przeglądarki/capability. Działa tak samo jak [zwykła opcja konfiguracyjna `exclude`](configuration#exclude), ale jest specyficzna dla danej przeglądarki/capability. Wykluczenie następuje po zastosowaniu globalnej opcji konfiguracyjnej `exclude`.
+Wyklucza specyfikacje z wykonania testów dla danej przeglądarki/capability. Działa tak samo jak [zwykła opcja konfiguracyjna `exclude`](configuration#exclude), ale jest specyficzna dla przeglądarki/capability. Wyklucza po zastosowaniu globalnej opcji konfiguracyjnej `exclude`.
 
 </Option>
 
@@ -86,13 +86,32 @@ Wyklucza pliki specs z wykonywania testów dla danej przeglądarki/capability. D
 
 Domyślnie WebdriverIO próbuje nawiązać sesję WebDriver Bidi. Jeśli tego nie chcesz, możesz ustawić tę flagę, aby wyłączyć to zachowanie.
 
+Dla Chrome na Androidzie przez Appium (sterownik UiAutomator2) WebdriverIO ustawia również `appium:chromedriverForwardBiDi: true`, aby Appium przekazywało WebDriver Bidi dalej do Chromedriver. Wymaga to Appium 3.9.0 lub nowszego oraz UiAutomator2 8.7.3 lub nowszego. Gdy serwer WebDriver Bidi sesji przeglądarki Appium nie może wykonywać poleceń przeglądarki (na przykład w starszych wersjach), WebdriverIO kontynuuje sesję z WebDriver Classic i zapisuje ostrzeżenie w logach.
+
+</Option>
+
+#### `wdio:experimentalBiDiCommands`
+
+<Option type="boolean" default="false">
+
+W sesji WebDriver BiDi wykonuje polecenia elementów oraz polecenia przeglądarki, takie jak `getTitle`, `getUrl`, `refresh` i `takeScreenshot`, przez WebDriver BiDi zamiast WebDriver Classic. Wymagane dla [testów równoległych w pliku specyfikacji](./ParallelTests.md). Eksperymentalne: zmienia zachowanie niektórych poleceń w każdym teście, np. `addValue` i `clearValue` wysyłają syntetyczne zdarzenia DOM, a `click` jest wysyłane przez Actions API. Zobacz [Zmiany w zachowaniu poleceń elementów BiDi](./ParallelTests.md#behavior-changes-of-the-bidi-element-commands).
+
+```ts
+{
+    browserName: 'chrome',
+    'wdio:experimentalBiDiCommands': true
+}
+```
+
+Chrome i Edge w wersjach od 137 do 156 zwalniają po każdej dużej wiadomości BiDi, np. zrzucie ekranu ([crbug.com/577213792](https://issues.chromium.org/issues/577213792)). Używaj Chrome 157 lub Edge 158 i nowszych.
+
 </Option>
 
 #### `wdio:electronVersion`
 
 <Option type="string">
 
-Pobiera Chromedriver dołączony do tego wydania Electrona zamiast tego z Chrome for Testing, w celu testowania aplikacji Electron ustawionej jako `goog:chromeOptions.binary`. Jeśli ustawiono również `browserVersion`, WebdriverIO użyje zamiast tego Chromedriver dla tej wersji, gdy nie można pobrać wydania Electrona lub gdy ustawiono `CHROMEDRIVER_CDNURL`. Wersje nightly pochodzą z [electron/nightlies](https://github.com/electron/nightlies/releases). Usługa Electron ustawia tę wartość za Ciebie na podstawie wersji Electrona używanej przez aplikację.
+Pobiera Chromedriver dołączony do tego wydania Electron zamiast tego z Chrome for Testing, w celu testowania aplikacji Electron ustawionej jako `goog:chromeOptions.binary`. Jeśli ustawiono również `browserVersion`, WebdriverIO używa zamiast tego Chromedriver dla tej wersji, gdy wydania Electron nie można pobrać lub gdy ustawiono `CHROMEDRIVER_CDNURL`. Wersje nightly pochodzą z [electron/nightlies](https://github.com/electron/nightlies/releases). Usługa Electron ustawia tę wartość za Ciebie na podstawie wersji Electron aplikacji.
 
 ```ts
 {
@@ -108,15 +127,35 @@ Pobiera Chromedriver dołączony do tego wydania Electrona zamiast tego z Chrome
 
 </Option>
 
+#### Użycie Chromium z Playwright
+
+Mając zainstalowany `playwright-core` i pobraną jego przeglądarkę (`npx playwright-core install chromium`), wskaż jako plik binarny Chrome to Chromium, które zainstalował Playwright:
+
+```ts
+import { chromium } from 'playwright-core'
+
+export const config: WebdriverIO.Config = {
+    // ...
+    capabilities: [{
+        browserName: 'chrome',
+        'goog:chromeOptions': { binary: chromium.executablePath() }
+    }]
+}
+```
+
+Ma to zastosowanie tylko wtedy, gdy WebdriverIO uruchamia sterownik przeglądarki lokalnie.
+
+W systemie Windows WebdriverIO nie może odczytać wersji tego pliku binarnego, więc wybiera Chromedriver dla zainstalowanego Chrome, jeśli taki istnieje, a w przeciwnym razie najnowszą stabilną wersję. Ustaw `browserVersion` na wersję wypisywaną przez `npx playwright-core install --dry-run chromium`, np. `browserVersion: '160.0.8195.19'`, aby otrzymać pasujący Chromedriver.
+
 #### Wspólne opcje sterowników
 
-Chociaż wszystkie sterowniki oferują różne parametry konfiguracyjne, istnieje kilka wspólnych, które WebdriverIO rozumie i wykorzystuje do konfiguracji sterownika lub przeglądarki:
+Chociaż wszystkie sterowniki oferują różne parametry konfiguracyjne, istnieją pewne wspólne, które WebdriverIO rozumie i wykorzystuje do konfigurowania sterownika lub przeglądarki:
 
 ##### `cacheDir`
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
-Ścieżka do katalogu głównego pamięci podręcznej. Ten katalog służy do przechowywania wszystkich sterowników pobieranych podczas próby rozpoczęcia sesji.
+Ścieżka do katalogu głównego pamięci podręcznej. Ten katalog służy do przechowywania wszystkich sterowników pobieranych podczas próby uruchomienia sesji.
 
 </Option>
 
@@ -124,40 +163,40 @@ Chociaż wszystkie sterowniki oferują różne parametry konfiguracyjne, istniej
 
 <Option type="string">
 
-Ścieżka do niestandardowego pliku binarnego sterownika. Jeśli jest ustawiona, WebdriverIO nie będzie próbował pobierać sterownika, lecz użyje tego wskazanego tą ścieżką. Upewnij się, że sterownik jest kompatybilny z używaną przeglądarką.
+Ścieżka do niestandardowego pliku binarnego sterownika. Jeśli jest ustawiona, WebdriverIO nie będzie próbował pobierać sterownika, lecz użyje tego wskazanego tą ścieżką. Upewnij się, że sterownik jest zgodny z używaną przeglądarką.
 
 Możesz podać tę ścieżkę za pomocą zmiennych środowiskowych `CHROMEDRIVER_PATH`, `GECKODRIVER_PATH` lub `EDGEDRIVER_PATH`.
 
 </Option>
 :::caution
 
-Jeśli ustawiono `binary` sterownika, WebdriverIO nie będzie próbował pobierać sterownika, lecz użyje tego wskazanego tą ścieżką. Upewnij się, że sterownik jest kompatybilny z używaną przeglądarką.
+Jeśli ustawiono `binary` sterownika, WebdriverIO nie będzie próbował pobierać sterownika, lecz użyje tego wskazanego tą ścieżką. Upewnij się, że sterownik jest zgodny z używaną przeglądarką.
 
 :::
 
 #### Niestandardowy host pobierania sterowników
 
-Jeśli publiczne CDN-y sterowników nie są osiągalne z Twojego środowiska, np. ponieważ uruchamiasz testy za firmowym proxy lub utrzymujesz kopie lustrzane sterowników w wewnętrznym rejestrze artefaktów, możesz skierować pobieranie na niestandardowy host za pomocą następujących zmiennych środowiskowych:
+Jeśli publiczne CDN sterowników nie są osiągalne z Twojego środowiska, np. ponieważ uruchamiasz testy za firmowym proxy lub utrzymujesz kopię lustrzaną sterowników w wewnętrznym rejestrze artefaktów, możesz skierować pobieranie na niestandardowy host za pomocą następujących zmiennych środowiskowych:
 
 - Chrome: `CHROMEDRIVER_CDNURL`, domyślnie `https://storage.googleapis.com/chrome-for-testing-public`
 - Microsoft Edge: `EDGEDRIVER_CDNURL`, domyślnie `https://msedgedriver.microsoft.com`
 
-Oczekuje się, że serwer lustrzany udostępnia archiwa sterowników pod tymi samymi ścieżkami co oryginalny CDN, np. dla Chrome:
+Oczekuje się, że kopia lustrzana udostępnia archiwa sterowników pod tymi samymi ścieżkami co oryginalny CDN, np. dla Chrome:
 
 ```sh
 CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio run wdio.conf.js
 ```
 
-co rozwiązuje adres sterownika do `https://artifactory.company.com/chrome-for-testing/<buildId>/<platform>/chromedriver-<platform>.zip`, gdzie `<platform>` to jedna z wartości `linux64`, `linux-arm64`, `mac-x64`, `mac-arm64`, `win32` lub `win64`, np. `.../140.0.7339.207/mac-arm64/chromedriver-mac-arm64.zip`.
+co rozwiązuje sterownik do `https://artifactory.company.com/chrome-for-testing/<buildId>/<platform>/chromedriver-<platform>.zip`, gdzie `<platform>` to jedna z wartości `linux64`, `linux-arm64`, `mac-x64`, `mac-arm64`, `win32` lub `win64`, np. `.../140.0.7339.207/mac-arm64/chromedriver-mac-arm64.zip`.
 
-:::info Środowiska w pełni offline
+:::info Środowiska całkowicie offline
 
 Te zmienne przekierowują wyłącznie pobieranie sterownika. Aby WebdriverIO w ogóle nie łączył się z publicznym internetem, muszą zostać spełnione jeszcze cztery warunki:
 
-- **Przeglądarka musi być dostępna lokalnie.** Jeśli WebdriverIO nie znajdzie zainstalowanego Chrome lub Firefox, pobierze również przeglądarkę, a to pobieranie nie uwzględnia tych zmiennych. Zainstaluj przeglądarkę na maszynie lub wskaż ją WebdriverIO za pomocą `goog:chromeOptions.binary` / `moz:firefoxOptions.binary`.
-- **Używaj pełnego numeru wersji.** Jeśli pominięto `browserVersion`, WebdriverIO odczytuje dokładną wersję z lokalnej przeglądarki i wyszukiwanie wersji nie jest potrzebne. Jeśli ją ustawiasz, użyj pełnej, czteroczęściowej wersji, np. `140.0.7339.207`. Kanał wydania (`stable`), kamień milowy (`140`) lub niepełna wersja (`140.0.7339`) wymagają wyszukania wersji w publicznym endpoincie Google, którego nie można przekierować.
-- **Chromedriver musi pochodzić z Chrome for Testing.** Dla Chrome starszego niż `153.0.8001.0` na Linux ARM64 oraz przy użyciu `wdio:electronVersion` bez `browserVersion` Chromedriver jest pobierany z wydań Electrona na GitHubie, których te zmienne nie przekierowują.
-- **Upewnij się, że serwer lustrzany rzeczywiście zawiera potrzebną wersję.** Jeśli sterownika nie można pobrać z Twojego hosta — ponieważ dana wersja nie jest dostępna w kopii lustrzanej, ale równie dobrze dlatego, że adres URL jest błędny lub dane uwierzytelniające zostały odrzucone — WebdriverIO zapisuje ostrzeżenie w logach, a następnie wyszukuje najbliższą znaną działającą wersję, co ponownie odpytuje publiczny endpoint. Jeśli uruchomienie niespodziewanie łączy się z internetem lub wybiera wersję, o którą nie prosiłeś, sprawdź w ostrzeżeniu, z jakim hostem próbowano się połączyć.
+- **Przeglądarka musi być dostępna lokalnie.** Jeśli WebdriverIO nie może znaleźć zainstalowanego Chrome lub Firefox, pobiera również przeglądarkę, a to pobieranie nie uwzględnia tych zmiennych. Zainstaluj przeglądarkę na maszynie lub wskaż ją WebdriverIO za pomocą `goog:chromeOptions.binary` / `moz:firefoxOptions.binary`.
+- **Używaj pełnego numeru wersji.** Jeśli `browserVersion` zostanie pominięte, WebdriverIO odczytuje dokładną wersję z lokalnej przeglądarki i żadne wyszukiwanie wersji nie jest potrzebne. Jeśli ją ustawiasz, użyj pełnej, czteroczęściowej wersji, np. `140.0.7339.207`. Kanał wydań (`stable`), kamień milowy (`140`) lub częściowa wersja (`140.0.7339`) wymagają wyszukania wersji w publicznym endpoincie Google, którego nie można przekierować.
+- **Chromedriver musi pochodzić z Chrome for Testing.** Dla Chrome starszego niż `153.0.8001.0` na Linux ARM64 oraz przy użyciu `wdio:electronVersion` bez `browserVersion` Chromedriver jest pobierany z wydań Electron na GitHub, których te zmienne nie przekierowują.
+- **Upewnij się, że kopia lustrzana faktycznie zawiera potrzebną wersję.** Jeśli sterownika nie można pobrać z Twojego hosta — ponieważ wersja nie jest w kopii lustrzanej, ale równie dobrze dlatego, że adres url jest błędny lub dane uwierzytelniające zostały odrzucone — WebdriverIO zapisuje ostrzeżenie w logach, a następnie wyszukuje najbliższą znaną dobrą wersję, co ponownie odpytuje publiczny endpoint. Sprawdź w ostrzeżeniu, z jakim hostem próbowano się połączyć, jeśli uruchomienie niespodziewanie łączy się z internetem lub wybiera wersję, o którą nie prosiłeś.
 
 :::
 
@@ -195,7 +234,7 @@ Przykład: `9515`
 
 <Option type="string">
 
-Prefiks bazowej ścieżki URL dla komend, np. `wd/url`.
+Prefiks bazowej ścieżki URL dla poleceń, np. `wd/url`.
 
 Przykład: `/`
 
@@ -245,7 +284,7 @@ Dopisuje do pliku logu zamiast go nadpisywać.
 
 <Option type="boolean">
 
-Szczegółowe logowanie bez skracania długich ciągów znaków, dzięki czemu log można odtworzyć (eksperymentalne).
+Szczegółowe logowanie bez obcinania długich ciągów znaków, aby log można było odtworzyć (eksperymentalne).
 
 </Option>
 
@@ -261,7 +300,7 @@ Dodaje czytelne znaczniki czasu do logu.
 
 <Option type="boolean">
 
-Wyświetla logi z przeglądarki (nadpisuje inne opcje logowania).
+Pokazuje logi z przeglądarki (nadpisuje inne opcje logowania).
 
 </Option>
 
@@ -285,7 +324,7 @@ Rozdzielona przecinkami lista dozwolonych zdalnych adresów IP, które mogą ł�
 
 <Option type="string[]" default="['*']">
 
-Rozdzielona przecinkami lista dozwolonych źródeł żądań (origins), które mogą łączyć się z EdgeDriver. Używanie `*` w celu zezwolenia na dowolne źródło jest niebezpieczne!
+Rozdzielona przecinkami lista dozwolonych źródeł żądań, które mogą łączyć się z EdgeDriver. Używanie `*` do zezwolenia na dowolne źródło hosta jest niebezpieczne!
 
 </Option>
 
@@ -299,28 +338,28 @@ Opcje przekazywane do procesu sterownika.
 </TabItem>
 <TabItem value="firefox">
 
-Wszystkie opcje Geckodriver znajdziesz w oficjalnym [pakiecie sterownika](https://github.com/webdriverio-community/node-geckodriver#options).
+Zobacz wszystkie opcje Geckodriver w oficjalnym [pakiecie sterownika](https://github.com/webdriverio-community/node-geckodriver#options).
 
 </TabItem>
 <TabItem value="msedge">
 
-Wszystkie opcje Edgedriver znajdziesz w oficjalnym [pakiecie sterownika](https://github.com/webdriverio-community/node-edgedriver#options).
+Zobacz wszystkie opcje Edgedriver w oficjalnym [pakiecie sterownika](https://github.com/webdriverio-community/node-edgedriver#options).
 
 </TabItem>
 <TabItem value="safari">
 
-Wszystkie opcje Safaridriver znajdziesz w oficjalnym [pakiecie sterownika](https://github.com/webdriverio-community/node-safaridriver#options).
+Zobacz wszystkie opcje Safaridriver w oficjalnym [pakiecie sterownika](https://github.com/webdriverio-community/node-safaridriver#options).
 
 </TabItem>
 </Tabs>
 
-## Specjalne capabilities dla określonych przypadków użycia
+## Specjalne Capabilities dla konkretnych przypadków użycia
 
 Oto lista przykładów pokazujących, jakie capabilities należy zastosować, aby osiągnąć określony przypadek użycia.
 
 ### Uruchamianie przeglądarki w trybie headless
 
-Uruchomienie przeglądarki w trybie headless oznacza uruchomienie instancji przeglądarki bez okna i interfejsu użytkownika. Jest to używane głównie w środowiskach CI/CD, w których nie ma wyświetlacza. Aby uruchomić przeglądarkę w trybie headless, zastosuj następujące capabilities:
+Uruchomienie przeglądarki w trybie headless oznacza uruchomienie instancji przeglądarki bez okna ani interfejsu użytkownika. Jest to najczęściej stosowane w środowiskach CI/CD, w których nie jest używany wyświetlacz. Aby uruchomić przeglądarkę w trybie headless, zastosuj następujące capabilities:
 
 <Tabs
   defaultValue="chrome"
@@ -385,16 +424,16 @@ Jeśli chcesz przetestować wersję przeglądarki, która nie została jeszcze w
 }>
 <TabItem value="chrome">
 
-Podczas testowania w Chrome WebdriverIO automatycznie pobierze za Ciebie żądaną wersję przeglądarki i sterownika na podstawie zdefiniowanej wartości `browserVersion`, np.:
+Podczas testowania w Chrome WebdriverIO automatycznie pobierze za Ciebie żądaną wersję przeglądarki i sterownika na podstawie zdefiniowanego `browserVersion`, np.:
 
 ```ts
 {
     browserName: 'chrome', // lub 'chromium'
-    browserVersion: '116' // lub '116.0.5845.96', 'stable', 'dev', 'canary', 'beta' lub 'latest' (to samo co 'canary')
+    browserVersion: '116' // lub '116.0.5845.96', 'stable', 'dev', 'canary', 'beta' albo 'latest' (to samo co 'canary')
 }
 ```
 
-Jeśli chcesz przetestować ręcznie pobraną przeglądarkę, możesz podać ścieżkę do jej pliku binarnego za pomocą:
+Jeśli chcesz przetestować ręcznie pobraną przeglądarkę, możesz podać ścieżkę do pliku binarnego przeglądarki za pomocą:
 
 ```ts
 {
@@ -405,7 +444,7 @@ Jeśli chcesz przetestować ręcznie pobraną przeglądarkę, możesz podać śc
 }
 ```
 
-Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ścieżkę do jego pliku binarnego za pomocą:
+Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ścieżkę do pliku binarnego sterownika za pomocą:
 
 ```ts
 {
@@ -419,7 +458,7 @@ Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ś
 </TabItem>
 <TabItem value="firefox">
 
-Podczas testowania w Firefox WebdriverIO automatycznie pobierze za Ciebie żądaną wersję przeglądarki i sterownika na podstawie zdefiniowanej wartości `browserVersion`, np.:
+Podczas testowania w Firefox WebdriverIO automatycznie pobierze za Ciebie żądaną wersję przeglądarki i sterownika na podstawie zdefiniowanego `browserVersion`, np.:
 
 ```ts
 {
@@ -439,7 +478,7 @@ Jeśli chcesz przetestować ręcznie pobraną wersję, możesz podać ścieżkę
 }
 ```
 
-Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ścieżkę do jego pliku binarnego za pomocą:
+Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ścieżkę do pliku binarnego sterownika za pomocą:
 
 ```ts
 {
@@ -453,7 +492,7 @@ Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ś
 </TabItem>
 <TabItem value="msedge">
 
-Podczas testowania w Microsoft Edge upewnij się, że masz zainstalowaną na swojej maszynie żądaną wersję przeglądarki. Możesz wskazać WebdriverIO przeglądarkę do uruchomienia za pomocą:
+Podczas testowania w Microsoft Edge upewnij się, że masz zainstalowaną na swoim komputerze żądaną wersję przeglądarki. Możesz wskazać WebdriverIO przeglądarkę do uruchomienia za pomocą:
 
 ```ts
 {
@@ -464,7 +503,7 @@ Podczas testowania w Microsoft Edge upewnij się, że masz zainstalowaną na swo
 }
 ```
 
-WebdriverIO automatycznie pobierze za Ciebie żądaną wersję sterownika na podstawie zdefiniowanej wartości `browserVersion`, np.:
+WebdriverIO automatycznie pobierze za Ciebie żądaną wersję sterownika na podstawie zdefiniowanego `browserVersion`, np.:
 
 ```ts
 {
@@ -473,7 +512,7 @@ WebdriverIO automatycznie pobierze za Ciebie żądaną wersję sterownika na pod
 }
 ```
 
-Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ścieżkę do jego pliku binarnego za pomocą:
+Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ścieżkę do pliku binarnego sterownika za pomocą:
 
 ```ts
 {
@@ -487,7 +526,7 @@ Dodatkowo, jeśli chcesz użyć ręcznie pobranego sterownika, możesz podać ś
 </TabItem>
 <TabItem value="safari">
 
-Podczas testowania w Safari upewnij się, że masz zainstalowaną na swojej maszynie [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/). Możesz wskazać WebdriverIO tę wersję za pomocą:
+Podczas testowania w Safari upewnij się, że masz zainstalowaną na swoim komputerze [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/). Możesz wskazać WebdriverIO tę wersję za pomocą:
 
 ```ts
 {
@@ -498,7 +537,7 @@ Podczas testowania w Safari upewnij się, że masz zainstalowaną na swojej masz
 </TabItem>
 </Tabs>
 
-## Rozszerzanie niestandardowych capabilities
+## Rozszerzanie niestandardowych Capabilities
 
 Jeśli chcesz zdefiniować własny zestaw capabilities, aby np. przechowywać dowolne dane do wykorzystania w testach dla danej capability, możesz to zrobić, ustawiając np.:
 

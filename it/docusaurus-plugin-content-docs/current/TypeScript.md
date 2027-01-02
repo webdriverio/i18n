@@ -1,10 +1,10 @@
 ---
 id: typescript
 title: Configurazione di TypeScript
-description: "Scrivi test WebdriverIO in TypeScript con tsx, configura tsconfig.json e aggiungi le definizioni dei tipi per framework, servizi e comandi personalizzati."
+description: "Scrivi test WebdriverIO in TypeScript con tsx, configura tsconfig.json e aggiungi le definizioni di tipo per framework, servizi e comandi personalizzati."
 ---
 
-Puoi scrivere i test utilizzando [TypeScript](http://www.typescriptlang.org) per ottenere il completamento automatico e la sicurezza dei tipi.
+Puoi scrivere test utilizzando [TypeScript](http://www.typescriptlang.org) per ottenere il completamento automatico e la sicurezza dei tipi.
 
 Dovrai avere [`tsx`](https://github.com/privatenumber/tsx) installato nelle `devDependencies`, tramite:
 
@@ -20,6 +20,32 @@ Se hai bisogno di impostare un percorso diverso per `tsconfig.json`, imposta la 
 
 In alternativa, puoi usare la [variabile d'ambiente](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) per `tsx`.
 
+#### Condizioni di export personalizzate
+
+Se un pacchetto utilizza una condizione personalizzata negli `exports` o `imports` del suo `package.json`, ad esempio un monorepo che usa una condizione `development` per caricare il sorgente TypeScript invece del JavaScript compilato, devi abilitare tale condizione in Node.js all'avvio di WebdriverIO. Impostare `compilerOptions.customConditions` nel tuo `tsconfig.json` non è sufficiente: configura solo la risoluzione dei tipi di TypeScript e [`tsx` non la recepisce](https://github.com/privatenumber/tsx/issues/574) a runtime.
+
+Passa invece la condizione tramite `NODE_OPTIONS`:
+
+```bash
+NODE_OPTIONS="--conditions=development" npx wdio run ./wdio.conf.ts
+```
+
+Su Windows, imposta la variabile con `$env:NODE_OPTIONS = "--conditions=development"` in PowerShell prima di eseguire il comando, oppure usa uno strumento come [`cross-env`](https://www.npmjs.com/package/cross-env). Per abilitare più di una condizione, ripeti il flag, ad es. `--conditions=development --conditions=custom`. Se hai già impostato `NODE_OPTIONS`, aggiungi il flag al valore esistente invece di sostituirlo.
+
+Impostare la variabile nell'ambiente applica la condizione al file `wdio.conf.ts`, a tutto ciò che importa e a tutti i processi worker. Se solo i tuoi file di test necessitano della condizione e usi Mocha, Jasmine o Cucumber, puoi invece impostarla tramite `runnerEnv` nella tua configurazione:
+
+```ts title="wdio.conf.ts"
+export const config: WebdriverIO.Config = {
+    // ...
+    runnerEnv: {
+        NODE_OPTIONS: '--conditions=development'
+    }
+}
+```
+
+Nota che `runnerEnv` influisce solo sui processi worker. Non ha alcun effetto sul file di configurazione o sui suoi import, poiché WebdriverIO deve caricare la configurazione prima di poter leggere `runnerEnv`. Inoltre non funziona con il [framework Vitest](vitest-framework): Vitest avvia i propri worker e riceve `runnerEnv` solo dopo che sono in esecuzione, il che è troppo tardi perché Node.js possa applicare il flag. In entrambi i casi imposta `NODE_OPTIONS` all'avvio di `wdio` come mostrato sopra.
+
+Consulta la documentazione di Node.js sulla [risoluzione delle condizioni utente](https://nodejs.org/api/packages.html#resolving-user-conditions) per capire come le condizioni selezionano gli export dei pacchetti.
 
 #### Controllo dei tipi
 
@@ -27,7 +53,7 @@ Nota che `tsx` non supporta il controllo dei tipi: se desideri verificare i tuoi
 
 ## Configurazione del framework
 
-Il tuo `tsconfig.json` deve contenere quanto segue:
+Il tuo `tsconfig.json` necessita di quanto segue:
 
 ```json title="tsconfig.json"
 {
@@ -38,11 +64,11 @@ Il tuo `tsconfig.json` deve contenere quanto segue:
 ```
 
 Evita di importare esplicitamente `webdriverio` o `@wdio/sync`.
-I tipi `WebdriverIO` e `WebDriver` sono accessibili ovunque una volta aggiunti a `types` in `tsconfig.json`. Se utilizzi servizi o plugin aggiuntivi di WebdriverIO o il pacchetto di automazione `devtools`, aggiungili anche all'elenco `types`, poiché molti forniscono tipizzazioni aggiuntive.
+I tipi `WebdriverIO` e `WebDriver` sono accessibili ovunque una volta aggiunti a `types` in `tsconfig.json`. Se utilizzi servizi, plugin aggiuntivi di WebdriverIO o il pacchetto di automazione `devtools`, aggiungili anche alla lista `types`, poiché molti forniscono tipizzazioni aggiuntive.
 
 ## Tipi del framework
 
-A seconda del framework che utilizzi, dovrai aggiungere i tipi di quel framework alla proprietà types del tuo `tsconfig.json`, oltre a installarne le definizioni dei tipi. Questo è particolarmente importante se vuoi avere il supporto dei tipi per la libreria di asserzioni integrata [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
+A seconda del framework che utilizzi, dovrai aggiungere i tipi di quel framework alla proprietà types del tuo `tsconfig.json`, oltre a installarne le definizioni di tipo. Questo è particolarmente importante se vuoi avere il supporto dei tipi per la libreria di asserzioni integrata [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
 
 Ad esempio, se decidi di usare il framework Mocha, devi installare `@types/mocha` e aggiungerlo in questo modo per avere tutti i tipi disponibili globalmente:
 
@@ -52,6 +78,7 @@ Ad esempio, se decidi di usare il framework Mocha, devi installare `@types/mocha
     {label: 'Mocha', value: 'mocha'},
     {label: 'Jasmine', value: 'jasmine'},
     {label: 'Cucumber', value: 'cucumber'},
+    {label: 'Vitest', value: 'vitest'},
   ]
 }>
 <TabItem value="mocha">
@@ -89,11 +116,22 @@ Ad esempio, se decidi di usare il framework Mocha, devi installare `@types/mocha
 ```
 
 </TabItem>
+<TabItem value="vitest">
+
+```json title="tsconfig.json"
+{
+    "compilerOptions": {
+        "types": ["node", "@wdio/globals/types", "@wdio/vitest-framework"]
+    }
+}
+```
+
+</TabItem>
 </Tabs>
 
 ## Servizi
 
-Se utilizzi servizi che aggiungono comandi allo scope del browser, devi includerli anche nel tuo `tsconfig.json`. Ad esempio, se usi `@wdio/lighthouse-service`, assicurati di aggiungerlo anche ai `types`, ad esempio:
+Se utilizzi servizi che aggiungono comandi allo scope del browser, devi includerli anche nel tuo `tsconfig.json`. Ad esempio, se usi `@wdio/lighthouse-service`, assicurati di aggiungerlo anche a `types`, ad es.:
 
 ```json title="tsconfig.json"
 {
@@ -108,16 +146,16 @@ Se utilizzi servizi che aggiungono comandi allo scope del browser, devi includer
 }
 ```
 
-Aggiungere servizi e reporter alla tua configurazione TypeScript rafforza anche la sicurezza dei tipi del file di configurazione di WebdriverIO.
+Aggiungere servizi e reporter alla tua configurazione TypeScript rafforza anche la sicurezza dei tipi del tuo file di configurazione WebdriverIO.
 
-## Definizioni dei tipi
+## Definizioni di tipo
 
-Quando si eseguono comandi WebdriverIO, tutte le proprietà sono solitamente tipizzate, quindi non devi occuparti di importare tipi aggiuntivi. Tuttavia, ci sono casi in cui vuoi definire delle variabili in anticipo. Per garantire che siano type safe, puoi usare tutti i tipi definiti nel pacchetto [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). Ad esempio, se vuoi definire le opzioni remote per `webdriverio`, puoi fare:
+Quando esegui comandi WebdriverIO, tutte le proprietà sono solitamente tipizzate, quindi non devi occuparti di importare tipi aggiuntivi. Tuttavia, ci sono casi in cui vuoi definire le variabili in anticipo. Per garantire che siano type safe, puoi usare tutti i tipi definiti nel pacchetto [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). Ad esempio, se vuoi definire l'opzione remote per `webdriverio`, puoi fare:
 
 ```ts
 import type { Options } from '@wdio/types'
 
-// Ecco un esempio in cui potresti voler importare direttamente i tipi
+// Ecco un esempio in cui potresti voler importare i tipi direttamente
 const remoteConfig: Options.WebdriverIO = {
     hostname: 'http://localhost',
     port: '4444' // Error: Type 'string' is not assignable to type 'number'.ts(2322)
@@ -137,4 +175,4 @@ export const config: WebdriverIO.Config = {
 
 ### Compilazione e lint
 
-Per essere completamente sicuro, puoi considerare di seguire le best practice: compila il tuo codice con il compilatore TypeScript (esegui `tsc` o `npx tsc`) e fai eseguire [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) tramite un [hook di pre-commit](https://github.com/typicode/husky).
+Per essere completamente al sicuro, puoi considerare di seguire le best practice: compila il tuo codice con il compilatore TypeScript (esegui `tsc` o `npx tsc`) e fai eseguire [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) su un [hook di pre-commit](https://github.com/typicode/husky).

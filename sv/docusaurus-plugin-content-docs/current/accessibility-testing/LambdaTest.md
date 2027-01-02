@@ -1,27 +1,27 @@
 ---
 id: testmuai
-title: Tillgänglighetstestning med TestMu AI (tidigare LambdaTest)
+title: TestMu AI (tidigare LambdaTest) tillgänglighetstestning
 description: "Aktivera tillgänglighetstestning med TestMu AI (tidigare LambdaTest) i din WebdriverIO-svit, konfigurera skanningsalternativ och visa tillgänglighetsrapporterna."
 ---
 
-# Tillgänglighetstestning med TestMu AI
+# TestMu AI tillgänglighetstestning
 
 Du kan enkelt integrera tillgänglighetstester i dina WebdriverIO-testsviter med hjälp av [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
 
-## Fördelar med tillgänglighetstestning i TestMu AI
+## Fördelar med TestMu AI tillgänglighetstestning
 
-Tillgänglighetstestning i TestMu AI hjälper dig att identifiera och åtgärda tillgänglighetsproblem i dina webbapplikationer. Följande är de viktigaste fördelarna:
+TestMu AI Accessibility Testing hjälper dig att identifiera och åtgärda tillgänglighetsproblem i dina webbapplikationer. Följande är de viktigaste fördelarna:
 
-* Integreras sömlöst med din befintliga testautomatisering i WebdriverIO.
+* Integreras sömlöst med din befintliga WebdriverIO-testautomatisering.
 * Automatiserad tillgänglighetsskanning under testkörningen.
 * Omfattande rapportering av WCAG-efterlevnad.
 * Detaljerad spårning av problem med vägledning för åtgärder.
 * Stöd för flera WCAG-standarder (WCAG 2.0, WCAG 2.1, WCAG 2.2).
-* Tillgänglighetsinsikter i realtid i TestMu AI-instrumentpanelen.
+* Tillgänglighetsinsikter i realtid i TestMu AI-dashboarden.
 
-## Kom igång med tillgänglighetstestning i TestMu AI
+## Kom igång med TestMu AI tillgänglighetstestning
 
-Följ dessa steg för att integrera dina WebdriverIO-testsviter med tillgänglighetstestningen i TestMu AI:
+Följ dessa steg för att integrera dina WebdriverIO-testsviter med TestMu AI:s tillgänglighetstestning:
 
 1. Installera TestMu AI:s WebdriverIO-tjänstpaket.
 
@@ -82,11 +82,11 @@ Objektet `accessibilityOptions` stöder följande parametrar:
 
 ## Visa tillgänglighetsrapporter
 
-När dina tester är klara kan du visa detaljerade tillgänglighetsrapporter i [TestMu AI-instrumentpanelen](https://automation.lambdatest.com/):
+När dina tester är klara kan du visa detaljerade tillgänglighetsrapporter i [TestMu AI Dashboard](https://automation.lambdatest.com/):
 
 1. Navigera till din testkörning
 2. Klicka på fliken "Accessibility"
-3. Granska identifierade problem med allvarlighetsgrader
-4. Få vägledning för åtgärd av varje problem
+3. Granska identifierade problem med allvarlighetsnivåer
+4. Få vägledning för att åtgärda varje problem
 
 För mer detaljerad information, besök [dokumentationen för TestMu AI Accessibility Automation](https://www.testmuai.com/support/docs/accessibility-automation-settings/).

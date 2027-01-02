@@ -1,76 +1,169 @@
 ---
 id: tools
 title: Инструменты
-description: "Справочник по инструментам MCP-сервера WebdriverIO для управления сессиями, навигации, взаимодействия с элементами, создания скриншотов, жестов и управления жизненным циклом приложений."
+description: "Справочник по инструментам MCP-сервера WebdriverIO для сессий, навигации, снимков страниц, взаимодействия с элементами, Electron, моков, скриншотов, жестов и жизненного цикла приложений."
 ---
 
-MCP-сервер WebdriverIO предоставляет 29 инструментов, сгруппированных по назначению. Инструменты с пометкой **только для браузера** требуют сессии с `platform: "browser"`. Инструменты с пометкой **только для мобильных устройств** требуют `platform: "ios"` или `platform: "android"`.
+MCP-сервер WebdriverIO предоставляет 42 инструмента, сгруппированных по назначению. Какие из них видит ваш клиент, зависит от активной сессии и включённых групп. Поэтому прочитайте раздел [Видимость инструментов](#tool-visibility), прежде чем рассчитывать на наличие инструмента в списке. В каждом разделе указаны ограничения по платформе или группе, которые действуют для его инструментов.
+
+Все инструменты, кроме `start_session`, `attach_session`, `launch_chrome`, `list_apps`, `upload_app`, `query_docs` и `enable_tools`, также принимают необязательный аргумент `session`. Он указывает активную сессию: либо по имени `name`, с которым она была запущена, либо по её ID. Если аргумент опустить, используется сессия по умолчанию. Если вы передаёте `session` или активно больше одной сессии, результат начинается со строки вида `[session: admin (1a2b3c4d)]`, чтобы было видно, какая сессия ответила. Инструменты без сессии не принимают `session`, потому что они либо создают сессию, либо не используют её.
+
+## Видимость инструментов {#tool-visibility}
+
+Определения всех инструментов отправляются с каждым запросом к модели, поэтому сервер скрывает инструменты, которые пока не могут быть применены. Состав списка определяют три фактора.
+
+**Платформа.** Некоторые инструменты работают только на определённых платформах. Они отображаются в списке только при активной сессии соответствующей платформы. Если активной сессии нет, применяется набор для браузера. Ограниченные инструменты:
+
+| Платформа     | Инструменты                                                                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `browser`     | `select_option`, `press_key`                                                                                                                                       |
+| `electron`    | `execute_electron_script`, `trigger_electron_deeplink`, `get_accessibility_tree`, `get_elements`                                                                   |
+| `ios`, `android` | `tap_element`, `swipe`, `drag_and_drop`, `switch_context`, `get_contexts`, `rotate_device`, `hide_keyboard`, `get_app_state`, `get_elements`                    |
+
+Все остальные инструменты доступны на всех платформах. `get_elements` не отображается в браузерных сессиях, поэтому там используйте вместо него ресурс `wdio://session/current/elements`. Вызов инструмента, не применимого к активной сессии, не выполняется и возвращает ошибку.
+
+**Группы.** Инструменты, которые агентам нужны редко, скрыты, пока их группа не включена с помощью `enable_tools`. Чтобы инструменты группы появились, они всё равно должны подходить к текущей платформе.
+
+| Группа       | Инструменты                                              | Назначение                                                                              |
+| ------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `mocks`      | `mock`, `get_mock_calls`, `manage_mock`                  | Мокирование сетевых запросов или API Electron                                           |
+| `cookies`    | `get_cookies`, `set_cookie`, `delete_cookies`            | Чтение, установка и удаление cookie                                                     |
+| `device`     | `emulate_device`, `set_geolocation`                      | Эмуляция телефона или планшета, подмена местоположения                                  |
+| `extensions` | `open_web_extension`                                     | Установка и открытие расширения браузера                                                |
+| `attach`     | `launch_chrome`, `attach_session`                        | Запуск Chrome с удалённой отладкой, подключение к запущенной сессии WebDriver или Appium |
+| `elements`   | `get_elements`                                           | Необработанный список элементов с границами                                             |
+| `cloud-apps` | `list_apps`, `upload_app`                                | Загрузка и просмотр мобильных приложений в BrowserStack, Sauce Labs, TestMu, TestingBot и Digital.ai |
+
+**Всё сразу.** Некоторые клиенты игнорируют уведомления об изменении списка инструментов. Для них задайте `WDIO_MCP_TOOLS=all` в окружении сервера. Тогда все инструменты доступны с самого начала, и описанные выше правила платформ и групп ничего не скрывают. В этом режиме `enable_tools` не регистрируется, поэтому сервер предоставляет 41 инструмент вместо 42. Вызов инструмента, не применимого к активной сессии, по-прежнему возвращает ошибку.
+
+### `enable_tools`
+
+Добавляет в список инструменты одной или нескольких групп. Включённые группы остаются включёнными до завершения процесса сервера. Инструменты сразу появляются в клиентах, которые учитывают изменения списка инструментов. Только для чтения, не требует сессии.
+
+| Параметр  | Тип                                                                                               | Обязательный | Описание                                               |
+| --------- | ------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| `groups`  | массив из `"mocks" \| "cookies" \| "device" \| "extensions" \| "attach" \| "elements" \| "cloud-apps"` | ✓        | Включаемые группы. Передайте хотя бы одну.             |
+
+В результате перечисляются добавленные инструменты. Если ни один инструмент запрошенных групп не применим к текущей сессии, результат сообщает об этом. Так бывает, например, при включении `elements` в браузерной сессии.
+
+```js
+// Моки и cookie для браузерной сессии
+enable_tools({ groups: ["mocks", "cookies"] })
+```
 
 ## Управление сессиями
 
 ### `start_session`
 
-Запускает новую сессию автоматизации браузера или мобильного устройства. Одновременно может быть активна только одна сессия; запуск новой сессии закрывает существующую.
+Запускает сессию браузера, приложения Electron или мобильного приложения. По умолчанию сначала закрывает активную сессию. С `onExisting: "keep"` новая сессия работает параллельно с уже активными, и вы обращаетесь к ней по `name` через аргумент `session`. По умолчанию браузеры запускаются в headless-режиме с разрешением 1280×800. Передайте `navigationUrl`, чтобы сразу открыть страницу.
 
-| Параметр               | Тип                                                                    | Обязательный         | По умолчанию     | Описание                                                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------- | -------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `platform`             | `"browser" \| "ios" \| "android"`                                      | ✓                    | —                | Платформа сессии                                                                                                                  |
-| `provider`             | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | —                    | `"local"`        | Провайдер сессии                                                                                                                  |
-| `browser`              | `"chrome" \| "firefox" \| "edge" \| "safari"`                          | только для браузера  | —                | Запускаемый браузер                                                                                                               |
-| `browserVersion`       | string                                                                 | —                    | latest           | Версия браузера (только для облачных провайдеров, по умолчанию: latest)                                                           |
-| `os`                   | string                                                                 | —                    | —                | Операционная система (только для облачных провайдеров, например `"Windows"`, `"OS X"`)                                            |
-| `osVersion`            | string                                                                 | —                    | —                | Версия ОС (только для облачных провайдеров, например `"11"`, `"Sequoia"`)                                                         |
-| `headless`             | boolean                                                                | —                    | `true`           | Запуск браузера в headless-режиме                                                                                                 |
-| `windowWidth`          | number                                                                 | —                    | `1920`           | Ширина окна браузера (400–3840)                                                                                                   |
-| `windowHeight`         | number                                                                 | —                    | `1080`           | Высота окна браузера (400–2160)                                                                                                   |
-| `navigationUrl`        | string                                                                 | —                    | —                | URL для перехода после запуска                                                                                                    |
-| `deviceName`           | string                                                                 | только для мобильных | —                | Имя устройства/эмулятора/симулятора                                                                                               |
-| `platformVersion`      | string                                                                 | —                    | —                | Версия ОС (например `"17.0"`, `"14"`)                                                                                             |
-| `appPath`              | string                                                                 | —                    | —                | Путь к `.app` / `.apk` / `.ipa`                                                                                                   |
-| `app`                  | string                                                                 | —                    | —                | URL приложения (`bs://...` для BrowserStack, `storage:filename=` для Sauce Labs, `lt://...` для TestMu, app_url для TestingBot) или custom_id |
-| `automationName`       | `"XCUITest" \| "UiAutomator2"`                                         | —                    | auto             | Драйвер автоматизации                                                                                                             |
-| `autoGrantPermissions` | boolean                                                                | —                    | `true`           | Автоматически предоставлять разрешения приложению                                                                                 |
-| `autoAcceptAlerts`     | boolean                                                                | —                    | `true`           | Автоматически принимать алерты                                                                                                    |
-| `autoDismissAlerts`    | boolean                                                                | —                    | `false`          | Автоматически отклонять алерты                                                                                                    |
-| `appWaitActivity`      | string                                                                 | —                    | —                | Android activity, ожидаемая при запуске                                                                                           |
-| `udid`                 | string                                                                 | —                    | —                | UDID реального iOS-устройства                                                                                                     |
-| `noReset`              | boolean                                                                | —                    | —                | Сохранять данные приложения между сессиями                                                                                        |
-| `fullReset`            | boolean                                                                | —                    | —                | Удалять приложение до/после сессии                                                                                                |
-| `newCommandTimeout`    | number                                                                 | —                    | `300`            | Тайм-аут команд Appium (в секундах)                                                                                               |
-| `attach`               | boolean                                                                | —                    | `false`          | Подключиться к существующему Chrome через CDP                                                                                     |
-| `attachConfig`         | object                                                                 | —                    | —                | Подключение CDP: `{ port: 9222, host: "localhost" }`                                                                              |
-| `appiumConfig`         | object                                                                 | —                    | —                | Сервер Appium: `{ host, port, path }`                                                                                             |
-| `tunnel`               | `boolean \| "external"`                                                | —                    | `false`          | Маршрутизация через локальный туннель (облачные провайдеры). `true` = автозапуск, `"external"` = туннель уже запущен извне        |
-| `reporting`            | object                                                                 | —                    | —                | Метки отчётов облачного провайдера: `{ project, build, session }`                                                                 |
-| `trace`                | boolean                                                                | —                    | `false`          | Включить запись трассировки — создаёт совместимый с Playwright zip-архив `.trace`                                                 |
-| `region`               | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                  | —                    | `"eu-central-1"` | Регион дата-центра Sauce Labs                                                                                                     |
-| `tunnelName`           | string                                                                 | —                    | —                | Имя-идентификатор туннеля (обязательно для `tunnel: "external"`)                                                                  |
-| `capabilities`         | object                                                                 | —                    | —                | Дополнительные необработанные capabilities для объединения                                                                        |
+| Параметр               | Тип                                                                                                    | Обязательный | По умолчанию     | Описание                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ | ------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                 | string                                                                                                 | —            | —                | Имя этой сессии, уникальное среди активных сессий. Другие инструменты обращаются к ней через `session: <name>`                                                |
+| `onExisting`           | `"close" \| "keep"`                                                                                    | —            | `"close"`        | `close` заменяет активную сессию. `keep` запускает новую сессию параллельно с существующими, но не делает её сессией по умолчанию                             |
+| `platform`             | `"browser" \| "electron" \| "ios" \| "android"`                                                        | ✓            | —                | Платформа сессии                                                                                                                                             |
+| `provider`             | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai" \| "external"`    | —            | `"local"`        | Провайдер сессии. Облачные провайдеры считывают учётные данные из окружения. `external` подключается к конечной точке W3C WebDriver, заданной в `webdriverConfig` |
+| `browser`              | `"chrome" \| "firefox" \| "edge" \| "safari"`                                                          | только browser | —              | Запускаемый браузер                                                                                                                                          |
+| `browserVersion`       | string                                                                                                 | —            | —                | Версия браузера у облачных провайдеров; версия Electron в сессиях `electron`                                                                                  |
+| `os`                   | string                                                                                                 | —            | —                | Операционная система (только облачные провайдеры). В формате провайдера; см. [Облачные провайдеры](./cloud-providers#operating-system-values)                |
+| `osVersion`            | string                                                                                                 | —            | —                | Версия ОС (только облачные провайдеры). В формате провайдера; см. [Облачные провайдеры](./cloud-providers#operating-system-values)                           |
+| `headless`             | boolean                                                                                                | —            | `true`           | Запускать браузер в headless-режиме                                                                                                                          |
+| `windowWidth`          | number                                                                                                 | —            | `1280`           | Ширина окна браузера (400–3840)                                                                                                                              |
+| `windowHeight`         | number                                                                                                 | —            | `800`            | Высота окна браузера (400–2160)                                                                                                                              |
+| `navigationUrl`        | string                                                                                                 | —            | —                | URL, открываемый после запуска                                                                                                                               |
+| `electronRootDir`      | string                                                                                                 | условно      | —                | Корень проекта приложения Electron. По нему ищется конфигурация Electron Builder или Forge. Сессиям Electron нужен этот параметр либо `capabilities["wdio:electronServiceOptions"].appBinaryPath` / `.appEntryPoint` |
+| `electronDeeplinkScheme` | string                                                                                               | —            | —                | Схема URI без двоеточия, например `"myapp"`. Без неё `trigger_electron_deeplink` не работает. Сохраняется в нижнем регистре                                   |
+| `deviceName`           | string                                                                                                 | только мобильные | —            | Имя устройства, эмулятора или симулятора                                                                                                                     |
+| `deviceQuery`          | string                                                                                                 | —            | —                | Запрос мобильного устройства Digital.ai                                                                                                                      |
+| `platformVersion`      | string                                                                                                 | —            | —                | Версия мобильной ОС (например, `"17.0"`, `"14"`)                                                                                                             |
+| `appPath`              | string                                                                                                 | —            | —                | Локальный `.app`, `.apk` или `.ipa` для установки                                                                                                            |
+| `app`                  | string                                                                                                 | —            | —                | URL облачного приложения из `upload_app`: `bs://…` (BrowserStack), `storage:filename=…` (Sauce Labs), `lt://…` (TestMu), `tb://…` (TestingBot) или `cloud:<name>` (Digital.ai) |
+| `automationName`       | `"XCUITest" \| "UiAutomator2"`                                                                         | —            | —                | Драйвер автоматизации (только мобильные)                                                                                                                     |
+| `autoGrantPermissions` | boolean                                                                                                | —            | `true`           | Автоматически выдавать разрешения приложению (только мобильные)                                                                                              |
+| `autoAcceptAlerts`     | boolean                                                                                                | —            | `true`           | Автоматически принимать диалоговые окна (только мобильные)                                                                                                   |
+| `autoDismissAlerts`    | boolean                                                                                                | —            | —                | Автоматически закрывать диалоговые окна (только мобильные)                                                                                                   |
+| `appWaitActivity`      | string                                                                                                 | —            | —                | Activity Android, которую нужно дождаться при запуске                                                                                                        |
+| `udid`                 | string                                                                                                 | —            | —                | UDID реального устройства iOS                                                                                                                                |
+| `noReset`              | boolean                                                                                                | —            | —                | Сохранять данные приложения между сессиями                                                                                                                   |
+| `fullReset`            | boolean                                                                                                | —            | —                | Удалять приложение до и после сессии                                                                                                                         |
+| `newCommandTimeout`    | number                                                                                                 | —            | `300`            | Тайм-аут команд Appium (в секундах)                                                                                                                          |
+| `attach`               | boolean                                                                                                | —            | `false`          | Подключиться к запущенному Chrome через CDP с параметрами из `attachConfig`. Сначала выполните `launch_chrome`                                               |
+| `attachConfig`         | object                                                                                                 | —            | `{ port: 9222, host: "localhost" }` | Параметры подключения CDP. Для отсутствующих ключей используются эти значения по умолчанию                                               |
+| `webdriverConfig`      | object                                                                                                 | только `external` | `{ protocol: "http", hostname: "127.0.0.1", port: 4445, path: "/" }` | Конечная точка W3C WebDriver для `provider: "external"`. Для отсутствующих ключей используются эти значения по умолчанию |
+| `appiumConfig`         | object                                                                                                 | —            | —                | Локальный сервер Appium: `{ host, port, path, protocol }`                                                                                                    |
+| `tunnel`               | `boolean \| "external"`                                                                                | —            | `false`          | Для облачных провайдеров. `true` запускает туннель, `"external"` использует уже запущенный                                                                   |
+| `tunnelName`           | string                                                                                                 | —            | —                | Имя-идентификатор туннеля                                                                                                                                    |
+| `reporting`            | object                                                                                                 | —            | —                | Метки отчётов облачного провайдера: `{ project, build, session }`                                                                                           |
+| `trace`                | boolean                                                                                                | —            | `false`          | Сохранять совместимый с Playwright zip-архив трассировки в `.trace/` при `close_session`                                                                     |
+| `networkLogs`          | `"none" \| "failures" \| "all"`                                                                        | —            | `"none"`         | Сбор журналов производительности локального Chromium. Если задана `WDIO_MCP_NETWORK_LOGS`, значение по умолчанию берётся из неё                              |
+| `region`               | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                                  | —            | `"eu-central-1"` | Регион дата-центра Sauce Labs                                                                                                                                |
+| `capabilities`         | object                                                                                                 | —            | —                | Дополнительные необработанные capabilities, которые объединяются с остальными, например `"wdio:electronServiceOptions"`                                      |
 
 ```js
 // Локальный браузер Chrome
 start_session({ platform: "browser", browser: "chrome" })
 
+// Именованная браузерная сессия, работающая параллельно с активной
+start_session({ platform: "browser", browser: "chrome", name: "admin", onExisting: "keep" })
+
+// Браузерная сессия с WebDriver BiDi, необходимая для моков, emulate_device и open_web_extension
+start_session({ platform: "browser", browser: "chrome", capabilities: { webSocketUrl: true } })
+
+// Приложение Electron со схемой deeplink для trigger_electron_deeplink
+start_session({ platform: "electron", electronRootDir: "/path/to/app", electronDeeplinkScheme: "myapp" })
+
 // Симулятор iOS
 start_session({ platform: "ios", deviceName: "iPhone 16", platformVersion: "18.0", appPath: "/path/to/app.app" })
 
-// BrowserStack Android
+// BrowserStack, Android
 start_session({ platform: "android", provider: "browserstack", deviceName: "Samsung Galaxy S24", app: "bs://abc123" })
 
-// Sauce Labs iOS
+// Sauce Labs, iOS
 start_session({ platform: "ios", provider: "saucelabs", deviceName: "iPhone 15", platformVersion: "17.0", app: "storage:filename=MyApp.ipa" })
 
-// Браузер TestMu
+// Браузер в TestMu
 start_session({ platform: "browser", provider: "testmu", browser: "chrome", os: "Windows", osVersion: "11" })
 
-// Браузер TestingBot
+// Браузер в TestingBot
 start_session({ platform: "browser", provider: "testingbot", browser: "chrome", os: "Windows", osVersion: "11" })
+
+// Digital.ai, Android
+start_session({ platform: "android", provider: "digitalai", app: "cloud:<name>" })
 
 // Облачный провайдер с туннелем
 start_session({ platform: "browser", provider: "browserstack", browser: "chrome", tunnel: true })
 
-// Подключение к существующему Chrome (после launch_chrome)
+// Подключение к существующему Chrome (после launch_chrome; группа attach должна быть включена)
 start_session({ platform: "browser", browser: "chrome", attach: true })
+```
+
+---
+
+### `attach_session`
+
+Подключается к существующей удалённой сессии WebDriver или Appium по ID без создания новой сессии. Закрывает активную сессию, если не передан `onExisting: "keep"`. Если указано только `name` без `sessionId`, ищет уже активную сессию с этим именем. Имена действуют в пределах текущего процесса сервера. Сессия, управляемая извне, при закрытии по умолчанию отключается, а не завершается. Не требует сессии и скрыт до вызова `enable_tools({ groups: ["attach"] })`. К сессиям Electron подключиться нельзя.
+
+| Параметр        | Тип                                                                                            | Обязательный | По умолчанию | Описание                                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------- | -------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionId`     | string                                                                                         | —        | —         | ID существующей удалённой сессии WebDriver или Appium. Обязателен, кроме случая, когда вы ищете активную сессию по `name`                    |
+| `name`          | string                                                                                         | —        | —         | Имя, под которым регистрируется сессия, или, если `sessionId` опущен, имя активной сессии для поиска                                        |
+| `onExisting`    | `"close" \| "keep"`                                                                            | —        | `"close"` | `close` заменяет активную сессию. `keep` запускает подключённую сессию параллельно с существующими                                          |
+| `provider`      | `"local" \| "browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai" \| "external"` | —        | `"local"` | Провайдер, на котором работает существующая сессия. Для пользовательской конечной точки W3C WebDriver используйте `"external"`              |
+| `platform`      | `"browser" \| "ios" \| "android"`                                                              | с `sessionId` | —    | Платформа существующей сессии                                                                                                                |
+| `browser`       | `"chrome" \| "firefox" \| "edge" \| "safari"`                                                  | —        | `"chrome"` | Браузер для локальной регистрации команд (только платформа browser)                                                                         |
+| `automationName` | `"XCUITest" \| "UiAutomator2"`                                                                | —        | —         | Драйвер автоматизации Appium для локальной регистрации команд (только мобильные)                                                             |
+| `webdriverConfig` | object                                                                                        | —        | `{ hostname: "127.0.0.1", port: 4445, path: "/", protocol: "http" }` | Конечная точка W3C WebDriver, используется с `provider: "external"`                                       |
+| `appiumConfig`  | object                                                                                         | —        | —         | Подключение к серверу Appium (только локальный провайдер): `{ host, port, path, protocol }`                                                 |
+| `region`        | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                          | —        | `"eu-central-1"` | Регион Sauce Labs, используется с `provider: "saucelabs"`                                                                             |
+| `trace`         | boolean                                                                                        | —        | `false`   | Записывать трассировку последующих команд. Она сохраняется в `.trace/` при `close_session`                                                  |
+| `capabilities`  | object                                                                                         | —        | —         | Capabilities для локальной регистрации нужного набора команд браузера или Appium. На удалённую конечную точку не отправляются               |
+
+```js
+// Подключение к сессии, уже запущенной на локальном сервере Appium
+attach_session({ sessionId: "abc123", platform: "android", automationName: "UiAutomator2", name: "device" })
+
+// Поиск сессии, уже активной под указанным именем
+attach_session({ name: "device" })
 ```
 
 ---
@@ -79,9 +172,9 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 Закрывает текущую сессию или отключается от неё.
 
-| Параметр | Тип     | Обязательный | По умолчанию | Описание                                                                |
-| -------- | ------- | ------------ | ------------ | ----------------------------------------------------------------------- |
-| `detach` | boolean | —            | `false`      | Отключиться без завершения (сохраняет состояние приложения в Appium)    |
+| Параметр  | Тип     | Обязательный | По умолчанию | Описание                                                       |
+| --------- | ------- | -------- | ------- | -------------------------------------------------------------- |
+| `detach`  | boolean | —        | `false` | Отключиться без завершения (в Appium состояние приложения сохраняется) |
 
 Сессии, запущенные с `noReset: true`, по умолчанию отключаются автоматически.
 
@@ -89,16 +182,16 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ### `launch_chrome`
 
-Подготавливает экземпляр Chrome с включённой удалённой отладкой, чтобы к нему мог подключиться `start_session({ attach: true })`. Два режима:
+Подготавливает экземпляр Chrome с включённой удалённой отладкой, чтобы к нему мог подключиться `start_session({ attach: true })`. Не требует сессии и скрыт до вызова `enable_tools({ groups: ["attach"] })`. Доступны два режима:
 
-- `newInstance` (по умолчанию): открывает Chrome параллельно с уже запущенным, используя отдельный каталог профиля; ваша текущая сессия остаётся нетронутой.
-- `freshSession`: запускает Chrome с пустым профилем (без cookie и без входа в аккаунты). Используйте `copyProfileFiles: true`, чтобы перенести cookie и данные входа.
+- `newInstance` (по умолчанию): открывает Chrome рядом с уже запущенным, используя отдельный каталог профиля. Ваш текущий сеанс не затрагивается.
+- `freshSession`: запускает Chrome с пустым профилем (без cookie и без выполненных входов). Чтобы перенести cookie и данные входа, используйте `copyProfileFiles: true`.
 
-| Параметр           | Тип                               | Обязательный | По умолчанию    | Описание                                                                     |
-| ------------------ | --------------------------------- | ------------ | --------------- | ---------------------------------------------------------------------------- |
-| `port`             | number                            | —            | `9222`          | Порт удалённой отладки                                                       |
-| `mode`             | `"newInstance" \| "freshSession"` | —            | `"newInstance"` | Режим запуска                                                                |
-| `copyProfileFiles` | boolean                           | —            | `false`         | Скопировать профиль Chrome Default (cookie, данные входа) в отладочную сессию |
+| Параметр           | Тип                               | Обязательный | По умолчанию    | Описание                                                         |
+| ------------------ | --------------------------------- | -------- | --------------- | ---------------------------------------------------------------- |
+| `port`             | number                            | —        | `9222`          | Порт удалённой отладки                                           |
+| `mode`             | `"newInstance" \| "freshSession"` | —        | `"newInstance"` | Режим запуска                                                    |
+| `copyProfileFiles` | boolean                           | —        | `false`         | Скопировать профиль Chrome Default (cookie, данные входа) в отладочную сессию |
 
 После успешного выполнения этого инструмента вызовите `start_session({ platform: "browser", browser: "chrome", attach: true })`.
 
@@ -106,17 +199,17 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ### `navigate`
 
-Загружает URL в текущей вкладке и ожидает события загрузки страницы. Сбрасывает состояние страницы (DOM, среду выполнения JS). **Только для браузера.**
+Загружает URL в текущей вкладке и ждёт события загрузки страницы. Сбрасывает состояние страницы (DOM, среду выполнения JS). **Только для браузера.**
 
-| Параметр | Тип    | Обязательный | Описание             |
-| -------- | ------ | ------------ | -------------------- |
-| `url`    | string | ✓            | URL для перехода     |
+| Параметр  | Тип    | Обязательный | Описание           |
+| --------- | ------ | -------- | ------------------ |
+| `url`     | string | ✓        | URL для перехода   |
 
 ---
 
 ### `get_tabs`
 
-Выводит список всех вкладок браузера с дескриптором, заголовком, URL и указанием активной вкладки. Используйте перед `switch_tab`, чтобы найти нужный дескриптор. **Только для браузера.**
+Выводит список всех вкладок браузера с дескриптором, заголовком и URL и отмечает активную. Используйте перед `switch_tab`, чтобы найти нужный дескриптор. **Только для браузера.**
 
 Без параметров.
 
@@ -124,12 +217,12 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ### `switch_tab`
 
-Переводит фокус на вкладку браузера по дескриптору окна или индексу (с отсчётом от 0). Все последующие вызовы инструментов работают с новой активной вкладкой. **Только для браузера.**
+Переключает фокус на вкладку браузера по дескриптору окна или индексу (с отсчётом от 0). Все последующие вызовы инструментов работают с новой активной вкладкой. **Только для браузера.**
 
-| Параметр | Тип    | Обязательный | Описание                                   |
-| -------- | ------ | ------------ | ------------------------------------------ |
-| `handle` | string | —            | Дескриптор окна для переключения           |
-| `index`  | number | —            | Индекс вкладки с отсчётом от 0 (≥ 0)       |
+| Параметр  | Тип    | Обязательный | Описание                          |
+| --------- | ------ | -------- | --------------------------------- |
+| `handle`  | string | —        | Дескриптор окна для переключения  |
+| `index`   | number | —        | Индекс вкладки с отсчётом от 0 (≥ 0) |
 
 Укажите либо `handle`, либо `index`. Дескрипторы можно получить из `get_tabs` или `wdio://session/current/tabs`.
 
@@ -137,20 +230,20 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ### `switch_frame`
 
-Переключает контекст фрейма WebDriver в iframe по CSS/XPath-селектору или обратно на верхний уровень, если селектор не указан. Изменения сохраняются: все последующие вызовы `click_element`, `set_value`, `get_elements` работают внутри выбранного фрейма, пока вы не переключитесь обратно. Ожидает iframe до 5 секунд. **Только для браузера.**
+Переключает контекст фрейма WebDriver на iframe по селектору CSS/XPath. Если селектор опущен, возвращает к фрейму верхнего уровня. Переключение сохраняется: все последующие вызовы `click_element`, `set_value` и `get_elements` работают внутри выбранного фрейма, пока вы не переключитесь обратно. Ожидает появления iframe до 5 с. **Только для браузера.**
 
-| Параметр   | Тип    | Обязательный | Описание                                                                                      |
-| ---------- | ------ | ------------ | --------------------------------------------------------------------------------------------- |
-| `selector` | string | —            | CSS/XPath-селектор элемента iframe. Не указывайте, чтобы вернуться к фрейму верхнего уровня. |
+| Параметр   | Тип    | Обязательный | Описание                                                                               |
+| ---------- | ------ | -------- | -------------------------------------------------------------------------------------- |
+| `selector` | string | —        | Селектор CSS/XPath элемента iframe. Опустите, чтобы вернуться к фрейму верхнего уровня. |
 
 ```js
-// Переключиться в iframe
+// Переключение в iframe
 switch_frame({ selector: "#my-iframe" })
 
-// Взаимодействовать с элементами внутри iframe
+// Взаимодействие с элементами внутри iframe
 click_element({ selector: "button.submit" })
 
-// Вернуться на верхний уровень
+// Возврат на верхний уровень
 switch_frame()
 ```
 
@@ -158,120 +251,192 @@ switch_frame()
 
 ### `click_element`
 
-Ожидает появления элемента, прокручивает его в область видимости и кликает по нему. Работает в браузере и на мобильных устройствах. На iOS лучше использовать `tap_element`: нативный слой иногда игнорирует `click_element`.
+Нажимает на элемент. На веб-страницах результат перечисляет, что изменилось: новые элементы со ссылками (refs) или новая страница. В приложениях такой информации нет, поэтому сделайте снимок, чтобы увидеть новый экран. Несколько последовательных шагов следует объединять в один вызов `perform_actions`.
 
-| Параметр       | Тип     | Обязательный | По умолчанию | Описание                                          |
-| -------------- | ------- | ------------ | ------------ | ------------------------------------------------- |
-| `selector`     | string  | ✓            | —            | CSS-, XPath- или текстовый селектор               |
-| `scrollToView` | boolean | —            | `true`       | Прокрутить элемент в область видимости перед кликом |
-| `timeout`      | number  | —            | —            | Максимальное время ожидания (мс)                  |
+| Параметр   | Тип    | Обязательный | По умолчанию | Описание                                                                                               |
+| ---------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `selector` | string | ✓        | —       | Ref из `snapshot` (например, `e12`) или селектор CSS, XPath, `button=Exact text` либо `a*=Partial text` |
 
 ---
 
 ### `set_value`
 
-Очищает поле input или textarea и вводит заданный текст. Всегда заменяет существующее содержимое.
+Заменяет текст в поле ввода или textarea. На веб-страницах результат перечисляет, что изменилось. В приложениях такой информации нет, поэтому сделайте снимок, чтобы увидеть новый экран. Чтобы заполнить несколько полей или заполнить поле и затем нажать кнопку, используйте один вызов `perform_actions`.
 
-| Параметр       | Тип     | Обязательный | По умолчанию | Описание                                           |
-| -------------- | ------- | ------------ | ------------ | -------------------------------------------------- |
-| `selector`     | string  | ✓            | —            | CSS-, XPath- или текстовый селектор                |
-| `value`        | string  | ✓            | —            | Вводимый текст                                     |
-| `scrollToView` | boolean | —            | `true`       | Прокрутить элемент в область видимости перед вводом |
-| `timeout`      | number  | —            | —            | Максимальное время ожидания (мс)                   |
+| Параметр   | Тип    | Обязательный | По умолчанию | Описание                                                                                               |
+| ---------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `selector` | string | ✓        | —       | Ref из `snapshot` (например, `e12`) или селектор CSS, XPath, `button=Exact text` либо `a*=Partial text` |
+| `value`    | string | ✓        | —       | Текст для ввода в элемент                                                                              |
+
+---
+
+### `select_option`
+
+Выбирает вариант в `<select>` по его тексту. Результат перечисляет, что изменилось на странице. **Только для браузера.**
+
+| Параметр   | Тип    | Обязательный | Описание                                                          |
+| ---------- | ------ | -------- | ----------------------------------------------------------------- |
+| `selector` | string | ✓        | Ref из `snapshot` (например, `e12`) или селектор `<select>`       |
+| `value`    | string | ✓        | Текст выбираемого варианта                                        |
+
+---
+
+### `press_key`
+
+Нажимает клавишу или сочетание клавиш в элементе с фокусом, например `Enter`, `Tab`, `Escape` или `Control+a`. Результат перечисляет, что изменилось на странице. **Только для браузера.**
+
+| Параметр  | Тип     | Обязательный | По умолчанию | Описание                                                     |
+| --------- | ------- | -------- | ------- | ------------------------------------------------------------ |
+| `keys`    | string  | ✓        | —       | Клавиша или сочетание клавиш                                 |
+| `times`   | number  | —        | —       | Сколько раз нажать, например чтобы сдвинуть слайдер (1–100)  |
+
+---
+
+### `perform_actions`
+
+Выполняет несколько действий за один вызов на странице или экране приложения, например заполняет форму и отправляет её. На веб-страницах возвращает, что изменил каждый шаг. Помещайте все шаги последовательности в один вызов, а не отправляйте отдельный вызов инструмента на каждый шаг.
+
+Каждая запись в `actions` содержит одно из следующих значений `action`: `click`, `fill`, `select`, `check`, `uncheck` или `press`. `value` — это текст для `fill`, вариант для `select` и клавиши для `press`. `times` применяется только к `press`.
+
+Выполнение останавливается при первой ошибке, когда шаг загружает новую страницу, или перед нажатием клавиши, если до него click, select, check или uncheck изменили страницу. Продолжайте работу с refs из нового результата. Шаги, которые текущая сессия не поддерживает, отклоняются до выполнения первого шага.
+
+| Параметр            | Тип      | Обязательный | По умолчанию | Описание                                                                    |
+| ------------------- | -------- | -------- | ------- | --------------------------------------------------------------------------- |
+| `actions`           | object[] | ✓        | —       | Шаги, выполняемые по порядку. Минимум один                                  |
+| `actions[].action`  | string   | ✓        | —       | `"click" \| "fill" \| "select" \| "check" \| "uncheck" \| "press"`          |
+| `actions[].selector` | string  | —        | —       | Ref (например, `e12`) или селектор. В `press` не используется               |
+| `actions[].value`   | string   | —        | —       | Текст для `fill`, вариант для `select`, клавиши для `press`                 |
+| `actions[].times`   | number   | —        | —       | Только для `press`: число повторов (1–100)                                  |
+
+```js
+perform_actions({ actions: [
+  { action: "fill", selector: "e4", value: "ada@example.com" },
+  { action: "fill", selector: "e5", value: "correct horse" },
+  { action: "click", selector: "e6" },
+] })
+```
 
 ---
 
 ### `scroll`
 
-Прокручивает страницу на заданное количество пикселей. **Только для браузера.** Для мобильных устройств используйте `swipe`.
+Прокручивает страницу на заданное число пикселей. **Только для браузера.** На мобильных устройствах используйте `swipe`.
 
-| Параметр    | Тип              | Обязательный | По умолчанию | Описание                     |
-| ----------- | ---------------- | ------------ | ------------ | ---------------------------- |
-| `direction` | `"up" \| "down"` | ✓            | —            | Направление прокрутки        |
-| `pixels`    | number           | —            | `500`        | Количество пикселей прокрутки |
+| Параметр    | Тип              | Обязательный | По умолчанию | Описание                        |
+| ----------- | ---------------- | -------- | ------- | ------------------------------- |
+| `direction` | `"up" \| "down"` | ✓        | —       | Направление прокрутки           |
+| `pixels`    | number           | —        | `500`   | Количество пикселей для прокрутки |
 
 ## Анализ элементов
 
+### `snapshot`
+
+Возвращает страницу или экран приложения в виде дерева доступности со ссылками (refs), например `button "Save" [ref=e3]`. Это основной способ прочитать страницу: сделайте снимок, затем передайте ref, например `e12`, в `click_element`, `set_value`, `select_option` или `perform_actions`. Refs из последнего результата действительны, пока страница не изменится.
+
+По умолчанию снимок содержит только интерактивные элементы, а обычный текст в него не попадает. Чтобы включить текст, передайте `full: true`. Чтобы получить только те части страницы, которые содержат нужный текст, вместе с их refs, передайте `find`. Чтобы ограничить снимок видимой на экране областью, передайте `viewport: true`. `find` нельзя сочетать с `viewport`. Размер снимка ограничен 12 000 символами, поэтому на большой странице сужайте область с помощью `find` или `scope`.
+
+| Параметр   | Тип     | Обязательный | По умолчанию | Описание                                                                       |
+| ---------- | ------- | -------- | ------- | ------------------------------------------------------------------------------ |
+| `find`     | string  | —        | —       | Искомый текст. Возвращаются только совпадающие части страницы с refs           |
+| `full`     | boolean | —        | `false` | Включать текст, а не только интерактивные элементы                             |
+| `scope`    | string  | —        | —       | Только часть под этим ref или селектором                                       |
+| `viewport` | boolean | —        | `false` | Только видимое на экране (не вместе с `find`)                                  |
+
+```js
+// Прочитать страницу, затем выполнить действие с ref из результата
+snapshot()
+click_element({ selector: "e12" })
+
+// Найти часть страницы, в которой упоминается термин
+snapshot({ find: "Shipping address" })
+```
+
+---
+
 ### `get_elements`
 
-Возвращает интерактивные элементы текущей страницы с готовыми к использованию селекторами. Для общего понимания контекста предпочтительнее ресурс `wdio://session/current/elements`; используйте этот инструмент, когда нужна фильтрация или пагинация.
+Возвращает интерактивные элементы текущей страницы с готовыми к использованию селекторами. Для постоянного отслеживания контекста лучше подходит ресурс `wdio://session/current/elements`. Этот инструмент используйте, когда нужны фильтрация или пагинация.
 
-| Параметр            | Тип     | Обязательный | По умолчанию | Описание                                              |
-| ------------------- | ------- | ------------ | ------------ | ----------------------------------------------------- |
-| `inViewportOnly`    | boolean | —            | `false`      | Возвращать только элементы, видимые в области просмотра |
-| `includeContainers` | boolean | —            | `false`      | Включать элементы-контейнеры (div, section)           |
-| `includeBounds`     | boolean | —            | `false`      | Включать координаты ограничивающей рамки              |
-| `limit`             | number  | —            | `0`          | Максимальное число элементов (0 = без ограничений)    |
-| `offset`            | number  | —            | `0`          | Количество пропускаемых элементов (пагинация)         |
+**Платформа:** отображается только в сессиях `ios`, `android` и `electron`, в браузерных сессиях не отображается. **Группа:** `elements`, поэтому сначала включите её с помощью `enable_tools({ groups: ["elements"] })`.
+
+| Параметр            | Тип     | Обязательный | По умолчанию | Описание                                          |
+| ------------------- | ------- | -------- | ------- | ------------------------------------------------- |
+| `inViewportOnly`    | boolean | —        | `false` | Возвращать только элементы в видимой области      |
+| `includeContainers` | boolean | —        | `false` | Включать элементы-контейнеры (div, section)       |
+| `includeBounds`     | boolean | —        | `false` | Включать координаты ограничивающего прямоугольника |
+| `limit`             | number  | —        | `0`     | Максимальное число элементов (0 = без ограничений) |
+| `offset`            | number  | —        | `0`     | Число пропускаемых элементов (пагинация)          |
 
 ---
 
 ### `get_accessibility_tree`
 
-Возвращает дерево доступности страницы с ролями, именами и селекторами. Поддерживает фильтрацию и пагинацию. **Только для браузера.**
+Возвращает дерево доступности с ролями, именами и селекторами. Поддерживает фильтрацию и пагинацию. **Отображается в сессиях Electron:** по правилам платформ из раздела [Видимость инструментов](#tool-visibility) он виден только в сессиях `electron`. Инструмент работает в любом веб-контексте, поэтому с `WDIO_MCP_TOOLS=all` он выполняется и в браузерных сессиях. Нативные iOS и Android он отклоняет.
 
-| Параметр | Тип      | Обязательный | По умолчанию | Описание                                                          |
-| -------- | -------- | ------------ | ------------ | ----------------------------------------------------------------- |
-| `limit`  | number   | —            | `0`          | Максимальное число узлов (0 = без ограничений)                    |
-| `offset` | number   | —            | `0`          | Количество пропускаемых узлов (пагинация)                         |
-| `roles`  | string[] | —            | —            | Фильтр по ролям ARIA, например `["button", "link", "heading"]`    |
+| Параметр  | Тип      | Обязательный | По умолчанию | Описание                                                   |
+| --------- | -------- | -------- | ------- | ---------------------------------------------------------- |
+| `limit`   | number   | —        | `0`     | Максимальное число узлов (0 = без ограничений)             |
+| `offset`  | number   | —        | `0`     | Число пропускаемых узлов (пагинация)                       |
+| `roles`   | string[] | —        | —       | Фильтр по ролям ARIA, например `["button", "link", "heading"]` |
 
 ## Скриншоты
 
 ### `get_screenshot`
 
-Делает скриншот текущей страницы или экрана. Возвращает изображение в кодировке base64, автоматически уменьшенное и сжатое, чтобы уложиться в ограничения контекста модели (максимум 1 МБ, максимум 2000 пикселей).
+Делает скриншот текущей страницы или экрана. Возвращает изображение в кодировке base64. Оно автоматически уменьшается и сжимается, чтобы уложиться в ограничения контекста модели (максимум 1 МБ и 2000 px).
 
-Без параметров. Для поиска элементов предпочтительнее использовать `wdio://session/current/elements`, а не скриншоты: это быстрее и расходует гораздо меньше токенов. Используйте скриншоты для визуальной проверки или отладки вёрстки.
+Без параметров. Для поиска элементов лучше использовать `wdio://session/current/elements`, а не скриншоты: это быстрее и расходует гораздо меньше токенов. Скриншоты нужны для визуальной проверки и отладки вёрстки.
 
 ## Управление cookie
 
+Инструменты для cookie скрыты до вызова `enable_tools({ groups: ["cookies"] })`.
+
 ### `get_cookies`
 
-Возвращает все cookie текущей сессии или один cookie по имени. **Только для браузера.**
+Возвращает все cookie текущей сессии или одну cookie по имени. **Только для браузера.**
 
-| Параметр | Тип    | Обязательный | Описание                                         |
-| -------- | ------ | ------------ | ------------------------------------------------ |
-| `name`   | string | —            | Имя cookie. Не указывайте, чтобы получить все cookie. |
+| Параметр  | Тип    | Обязательный | Описание                                       |
+| --------- | ------ | -------- | ---------------------------------------------- |
+| `name`    | string | —        | Имя cookie. Опустите, чтобы получить все cookie. |
 
 ---
 
 ### `set_cookie`
 
-Устанавливает cookie в браузере. Браузер уже должен находиться на целевом домене — cookie нельзя установить для другого домена. Используйте для внедрения токенов сессии или флагов функций без прохождения процесса входа. **Только для браузера.**
+Устанавливает cookie браузера. Браузер уже должен находиться на целевом домене: установить cookie для другого домена нельзя. С помощью этого инструмента можно передать токены сессии или флаги функций, не проходя процесс входа. **Только для браузера.**
 
-| Параметр   | Тип                           | Обязательный | Описание                                          |
-| ---------- | ----------------------------- | ------------ | ------------------------------------------------- |
-| `name`     | string                        | ✓            | Имя cookie                                        |
-| `value`    | string                        | ✓            | Значение cookie                                   |
-| `domain`   | string                        | —            | Домен cookie (по умолчанию — текущий домен)       |
-| `path`     | string                        | —            | Путь cookie (по умолчанию `/`)                    |
-| `expiry`   | number                        | —            | Срок действия в виде Unix-времени (в секундах)    |
-| `httpOnly` | boolean                       | —            | Флаг HttpOnly                                     |
-| `secure`   | boolean                       | —            | Флаг Secure                                       |
-| `sameSite` | `"strict" \| "lax" \| "none"` | —            | Атрибут SameSite                                  |
+| Параметр   | Тип                           | Обязательный | Описание                                       |
+| ---------- | ----------------------------- | -------- | ---------------------------------------------- |
+| `name`     | string                        | ✓        | Имя cookie                                     |
+| `value`    | string                        | ✓        | Значение cookie                                |
+| `domain`   | string                        | —        | Домен cookie (по умолчанию текущий домен)      |
+| `path`     | string                        | —        | Путь cookie (по умолчанию `/`)                 |
+| `expiry`   | number                        | —        | Срок действия в виде метки времени Unix (в секундах) |
+| `httpOnly` | boolean                       | —        | Флаг HttpOnly                                  |
+| `secure`   | boolean                       | —        | Флаг Secure                                    |
+| `sameSite` | `"strict" \| "lax" \| "none"` | —        | Атрибут SameSite                               |
 
 ---
 
 ### `delete_cookies`
 
-Удаляет все cookie или конкретный cookie по имени. **Только для браузера.**
+Удаляет все cookie или одну cookie по имени. **Только для браузера.**
 
-| Параметр | Тип    | Обязательный | Описание                                                      |
-| -------- | ------ | ------------ | ------------------------------------------------------------- |
-| `name`   | string | —            | Имя удаляемого cookie. Не указывайте, чтобы удалить все cookie. |
+| Параметр  | Тип    | Обязательный | Описание                                                |
+| --------- | ------ | -------- | ------------------------------------------------------- |
+| `name`    | string | —        | Имя удаляемой cookie. Опустите, чтобы удалить все cookie. |
 
-## Сенсорные жесты (мобильные устройства)
+## Сенсорные жесты (мобильные)
 
 ### `tap_element`
 
-Вызывает `element.tap()` для найденного элемента или выполняет касание по абсолютным координатам экрана. Используйте на iOS, когда `click_element` игнорируется: касание — это нативный жест, на который реагирует iOS. **Только для мобильных устройств.**
+Вызывает `element.tap()` для найденного элемента или выполняет касание по абсолютным координатам экрана. Используйте на iOS, если `click_element` не срабатывает: iOS реагирует на касание как на нативный жест. **Только для мобильных.**
 
-| Параметр   | Тип    | Обязательный | Описание                                             |
-| ---------- | ------ | ------------ | ---------------------------------------------------- |
-| `selector` | string | —            | Селектор элемента                                    |
-| `x`        | number | —            | Координата X для касания экрана (если нет селектора) |
-| `y`        | number | —            | Координата Y для касания экрана (если нет селектора) |
+| Параметр   | Тип    | Обязательный | Описание                                          |
+| ---------- | ------ | -------- | ------------------------------------------------- |
+| `selector` | string | —        | Селектор элемента                                 |
+| `x`        | number | —        | Координата X для касания экрана (если нет селектора) |
+| `y`        | number | —        | Координата Y для касания экрана (если нет селектора) |
 
 Укажите либо `selector`, либо координаты `x`/`y`.
 
@@ -279,33 +444,33 @@ switch_frame()
 
 ### `swipe`
 
-Выполняет жест свайпа по всему экрану. Направление соответствует направлению движения содержимого (например, `"up"` прокручивает список вверх). Используйте для прокрутки за пределы видимой области. Для перемещения конкретного элемента используйте `drag_and_drop`. **Только для мобильных устройств.** Для браузеров используйте `scroll`.
+Выполняет полноэкранный жест смахивания. Направление соответствует движению содержимого (например, `"up"` прокручивает список вверх). Используйте для прокрутки за пределы видимой области. Чтобы переместить конкретный элемент, используйте `drag_and_drop`. **Только для мобильных.** В браузерах используйте `scroll`.
 
-| Параметр    | Тип                                   | Обязательный | По умолчанию   | Описание                                |
-| ----------- | ------------------------------------- | ------------ | -------------- | --------------------------------------- |
-| `direction` | `"up" \| "down" \| "left" \| "right"` | ✓            | —              | Направление свайпа                      |
-| `duration`  | number                                | —            | `500`          | Длительность свайпа (мс, 100–5000)      |
-| `percent`   | number                                | —            | `0.5` / `0.95` | Доля экрана для свайпа (0–1)            |
+| Параметр    | Тип                                   | Обязательный | По умолчанию   | Описание                              |
+| ----------- | ------------------------------------- | -------- | -------------- | ------------------------------------- |
+| `direction` | `"up" \| "down" \| "left" \| "right"` | ✓        | —              | Направление смахивания                |
+| `duration`  | number                                | —        | `500`          | Длительность смахивания (мс, 100–5000) |
+| `percent`   | number                                | —        | `0.5` / `0.95` | Доля экрана для смахивания (0–1)      |
 
 ---
 
 ### `drag_and_drop`
 
-Перетаскивает элемент на другой элемент или по координатам. **Только для мобильных устройств.**
+Перетаскивает элемент на другой элемент или в точку с заданными координатами. **Только для мобильных.**
 
-| Параметр         | Тип    | Обязательный | По умолчанию | Описание                                       |
-| ---------------- | ------ | ------------ | ------------ | ---------------------------------------------- |
-| `sourceSelector` | string | ✓            | —            | Перетаскиваемый исходный элемент               |
-| `targetSelector` | string | —            | —            | Целевой элемент, на который нужно сбросить     |
-| `x`              | number | —            | —            | Целевое смещение по X (если нет targetSelector) |
-| `y`              | number | —            | —            | Целевое смещение по Y (если нет targetSelector) |
-| `duration`       | number | —            | —            | Длительность перетаскивания (мс, 100–5000)     |
+| Параметр         | Тип    | Обязательный | По умолчанию | Описание                                     |
+| ---------------- | ------ | -------- | ------- | -------------------------------------------- |
+| `sourceSelector` | string | ✓        | —       | Перетаскиваемый элемент                      |
+| `targetSelector` | string | —        | —       | Целевой элемент, на который его нужно бросить |
+| `x`              | number | —        | —       | Целевое смещение по X (если нет targetSelector) |
+| `y`              | number | —        | —       | Целевое смещение по Y (если нет targetSelector) |
+| `duration`       | number | —        | —       | Длительность перетаскивания (мс, 100–5000)   |
 
-## Переключение контекста (мобильные устройства)
+## Переключение контекста (мобильные)
 
 ### `get_contexts`
 
-Возвращает доступные контексты автоматизации и текущий активный контекст. Используйте перед `switch_context`, чтобы найти цели `NATIVE_APP` и `WEBVIEW_*`. **Только для мобильных устройств.**
+Возвращает доступные контексты автоматизации и текущий активный контекст. Используйте перед `switch_context`, чтобы узнать цели `NATIVE_APP` и `WEBVIEW_*`. **Только для мобильных.**
 
 Без параметров.
 
@@ -313,44 +478,44 @@ switch_frame()
 
 ### `switch_context`
 
-Переключает между нативным контекстом и контекстом webview в гибридном мобильном приложении. Необходимо перед использованием CSS/XPath-селекторов внутри встроенного webview. **Только для мобильных устройств.**
+Переключает между нативным контекстом и контекстом webview в гибридном мобильном приложении. Это необходимо, чтобы использовать селекторы CSS/XPath внутри встроенного webview. **Только для мобильных.**
 
-| Параметр  | Тип    | Обязательный | Описание                                                            |
-| --------- | ------ | ------------ | ------------------------------------------------------------------- |
-| `context` | string | ✓            | Имя контекста, например `"NATIVE_APP"`, `"WEBVIEW_com.example.app"` |
+| Параметр  | Тип    | Обязательный | Описание                                                          |
+| --------- | ------ | -------- | ----------------------------------------------------------------- |
+| `context` | string | ✓        | Имя контекста, например `"NATIVE_APP"`, `"WEBVIEW_com.example.app"` |
 
 Имена доступных контекстов можно получить из `get_contexts` или `wdio://session/current/contexts`.
 
 ```js
-// 1. Проверить, что доступно
+// 1. Проверить, какие контексты доступны
 get_contexts()
 // → { contexts: ["NATIVE_APP", "WEBVIEW_com.example.app"], currentContext: "NATIVE_APP" }
 
-// 2. Переключиться в webview для CSS/XPath
+// 2. Переключиться в webview для работы с CSS/XPath
 switch_context({ context: "WEBVIEW_com.example.app" })
 
 // 3. Взаимодействовать с элементами webview с помощью CSS-селекторов
 click_element({ selector: "#login-button" })
 
-// 4. Вернуться в нативный контекст для нативного UI
+// 4. Вернуться в нативный контекст для работы с нативным UI
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## Управление устройством (мобильные устройства)
+## Управление устройством (мобильные)
 
 ### `rotate_device`
 
-Поворачивает устройство в портретную или альбомную ориентацию и ожидает завершения поворота в ОС. Используйте для тестирования макетов, зависящих от ориентации. **Только для мобильных устройств.**
+Поворачивает устройство в портретную или альбомную ориентацию и ждёт, пока ОС завершит поворот. Используйте для тестирования макетов, зависящих от ориентации. **Только для мобильных.**
 
-| Параметр      | Тип                         | Обязательный | Описание           |
-| ------------- | --------------------------- | ------------ | ------------------ |
-| `orientation` | `"PORTRAIT" \| "LANDSCAPE"` | ✓            | Целевая ориентация |
+| Параметр      | Тип                         | Обязательный | Описание             |
+| ------------- | --------------------------- | -------- | -------------------- |
+| `orientation` | `"PORTRAIT" \| "LANDSCAPE"` | ✓        | Целевая ориентация   |
 
 ---
 
 ### `hide_keyboard`
 
-Скрывает экранную клавиатуру. Вызывайте после ввода текста, когда клавиатура перекрывает нужные далее элементы. Ничего не делает, если клавиатура уже скрыта. **Только для мобильных устройств.**
+Скрывает программную клавиатуру. Вызывайте после ввода текста, если клавиатура закрывает элементы, которые понадобятся дальше. Если клавиатура уже скрыта, ничего не делает. **Только для мобильных.**
 
 Без параметров.
 
@@ -358,23 +523,23 @@ switch_context({ context: "NATIVE_APP" })
 
 ### `set_geolocation`
 
-Переопределяет GPS-координаты устройства для сессии. Влияет на `navigator.geolocation` в вебе и на службы геолокации на мобильных устройствах. Приложению заранее должны быть предоставлены разрешения на доступ к геолокации.
+Переопределяет GPS-координаты устройства для сессии. Влияет на `navigator.geolocation` в вебе и на службы геолокации на мобильных устройствах. Приложению заранее должны быть выданы разрешения на доступ к местоположению. Скрыт до вызова `enable_tools({ groups: ["device"] })`.
 
 | Параметр    | Тип    | Обязательный | Описание                  |
-| ----------- | ------ | ------------ | ------------------------- |
-| `latitude`  | number | ✓            | Широта (от −90 до 90)     |
-| `longitude` | number | ✓            | Долгота (от −180 до 180)  |
-| `altitude`  | number | —            | Высота в метрах           |
+| ----------- | ------ | -------- | ------------------------- |
+| `latitude`  | number | ✓        | Широта (от −90 до 90)     |
+| `longitude` | number | ✓        | Долгота (от −180 до 180)  |
+| `altitude`  | number | —        | Высота в метрах           |
 
-## Жизненный цикл приложения (мобильные устройства)
+## Жизненный цикл приложения (мобильные)
 
 ### `get_app_state`
 
-Возвращает текущее состояние жизненного цикла мобильного приложения. **Только для мобильных устройств.**
+Возвращает текущее состояние жизненного цикла мобильного приложения. **Только для мобильных.**
 
-| Параметр   | Тип    | Обязательный | Описание                                                                   |
-| ---------- | ------ | ------------ | -------------------------------------------------------------------------- |
-| `bundleId` | string | ✓            | Bundle ID для iOS или имя пакета Android, например `"com.example.app"`     |
+| Параметр   | Тип    | Обязательный | Описание                                                           |
+| ---------- | ------ | -------- | ------------------------------------------------------------------ |
+| `bundleId` | string | ✓        | Bundle ID в iOS или имя пакета в Android, например `"com.example.app"` |
 
 Возвращает одно из значений: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`.
 
@@ -382,11 +547,11 @@ switch_context({ context: "NATIVE_APP" })
 
 ### `emulate_device`
 
-Эмулирует мобильное устройство или планшет в текущей сессии браузера (задаёт область просмотра, DPR, user-agent, сенсорные события). Требуется сессия с поддержкой BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. **Только для браузера.**
+Эмулирует мобильное устройство или планшет в текущей браузерной сессии: задаёт область просмотра, DPR, user-agent и события касания. Требуется сессия с поддержкой BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. **Только для браузера.** Скрыт до вызова `enable_tools({ groups: ["device"] })`.
 
-| Параметр | Тип    | Обязательный | Описание                                                                                                                                                  |
-| -------- | ------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `device` | string | —            | Имя пресета устройства (например `"iPhone 15"`, `"Pixel 7"`). Не указывайте, чтобы получить список пресетов. Передайте `"reset"` для восстановления настроек десктопа по умолчанию. |
+| Параметр  | Тип    | Обязательный | Описание                                                                                                                             |
+| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `device`  | string | —        | Имя пресета устройства (например, `"iPhone 15"`, `"Pixel 7"`). Опустите, чтобы получить список пресетов. Передайте `"reset"`, чтобы вернуть настройки десктопа по умолчанию. |
 
 ---
 
@@ -394,68 +559,181 @@ switch_context({ context: "NATIVE_APP" })
 
 Выполняет JavaScript в браузере или мобильные команды через Appium.
 
-| Параметр | Тип    | Обязательный | Описание                                                            |
-| -------- | ------ | ------------ | ------------------------------------------------------------------- |
-| `script` | string | ✓            | JS-код (браузер) или команда Appium, например `"mobile: pressKey"`  |
-| `args`   | any[]  | —            | Аргументы, передаваемые скрипту или команде                         |
+| Параметр  | Тип    | Обязательный | Описание                                                          |
+| --------- | ------ | -------- | ----------------------------------------------------------------- |
+| `script`  | string | ✓        | Код JS (браузер) или команда Appium, например `"mobile: pressKey"` |
+| `args`    | any[]  | —        | Аргументы, передаваемые скрипту или команде                       |
 
-**Браузер:** используйте `return`, чтобы получить значения.
+**Браузер:** чтобы получить значения, используйте `return`.
 
 ```javascript
 // Получить заголовок страницы
 execute_script({ script: "return document.title" })
 
-// Прокрутить элемент в область видимости
+// Прокрутить элемент в видимую область
 execute_script({ script: "arguments[0].scrollIntoView()", args: ["#my-element"] })
 ```
 
-**Мобильные устройства (Appium):** используется синтаксис `mobile: <command>`.
+**Мобильные (Appium):** используется синтаксис `mobile: <command>`.
 
 ```javascript
-// Нажать клавишу «Назад» на Android
+// Нажать клавишу «Назад» в Android
 execute_script({ script: "mobile: pressKey", args: [{ keycode: 4 }] })
 
 // Активировать приложение (iOS/Android)
 execute_script({ script: "mobile: activateApp", args: [{ bundleId: "com.example.app" }] })
 
-// Глубокая ссылка (iOS)
+// Deep link (iOS)
 execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bundleId: "com.example.app" }] })
+```
+
+---
+
+### `open_web_extension`
+
+Устанавливает веб-расширение через WebDriver BiDi и открывает одну из его страниц, чтобы другие инструменты могли исследовать интерфейс расширения и управлять им. **Только для браузера.** Требуется сессия с поддержкой BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. Скрыт до вызова `enable_tools({ groups: ["extensions"] })`.
+
+В облачных и удалённых сессиях, где драйвер браузера не имеет доступа к файловой системе MCP-сервера, используйте форму `base64`.
+
+| Параметр                | Тип                                                   | Обязательный | Описание                                                                                     |
+| ----------------------- | ----------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `extensionData`         | object                                                | ✓        | Одно из: `{ type: "path", path }` (распакованный каталог), `{ type: "archivePath", path }` (упакованный архив) или `{ type: "base64", value }` (архив в кодировке base64). Пути указываются относительно удалённой стороны |
+| `path`                  | string                                                | ✓        | Страница внутри расширения, например `options.html` или `popup.html`. Начальные косые черты игнорируются |
+
+```js
+// Установить распакованное расширение и открыть его страницу настроек
+open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
+```
+
+## Electron
+
+Инструменты Electron работают только в сессиях Electron, запущенных с помощью `start_session({ platform: "electron" })`. Они отображаются в списке только при активной сессии такого типа.
+
+### `execute_electron_script`
+
+Выполняет JavaScript в главном процессе Electron с доступом к API Electron. Это привилегированное выполнение кода, поэтому запускайте только доверенные скрипты. **Только для Electron.**
+
+| Параметр  | Тип    | Обязательный | Описание                                                                                                      |
+| --------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------- |
+| `script`  | string | ✓        | Тело JavaScript. `electron` даёт доступ к API Electron, `args` — к переданным значениям, а `return` возвращает результат |
+| `args`    | any[]  | —        | Значения, доступные скрипту как `args[0]`, `args[1]` и так далее                                              |
+
+```js
+execute_electron_script({ script: "return electron.app.getName()" })
+
+execute_electron_script({ script: "return args[0] + 1", args: [41] })
+```
+
+---
+
+### `trigger_electron_deeplink`
+
+Запускает deeplink через работающее приложение Electron. Сессия должна быть запущена с `electronDeeplinkScheme`, а схема URL должна совпадать с этим значением. В Windows и Linux для deeplink требуются упакованные бинарные файлы. **Только для Electron.**
+
+| Параметр  | Тип    | Обязательный | Описание                                                                                  |
+| --------- | ------ | -------- | ----------------------------------------------------------------------------------------- |
+| `url`     | string | ✓        | URI deeplink, например `myapp://route/settings`. Должен быть корректным URL со схемой сессии |
+
+## Мокирование
+
+Моки привязаны к сессии, которая их создала. Три инструмента для моков скрыты до вызова `enable_tools({ groups: ["mocks"] })`. Мок нацелен либо на браузер, либо на API Electron; цель задаётся параметром `mockType`. В сессиях WebDriver `mockType` по умолчанию равен `browser`, а в сессиях Electron он обязателен. Сессии Appium не поддерживают моки.
+
+| Параметр     | Тип                     | Обязательный              | Описание                                                                          |
+| ------------ | ----------------------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `mockType`   | `"browser" \| "electron"` | в сессиях Electron      | Тип создаваемого или читаемого мока. В сессиях WebDriver по умолчанию `browser`   |
+| `apiName`    | string                  | для моков `electron`      | Модуль API Electron, например `dialog`, `app` или `clipboard`                     |
+| `funcName`   | string                  | для моков `electron`      | Функция API, например `showOpenDialog` или `getName`                              |
+| `url`        | string                  | для моков `browser`       | Glob-шаблон перехватываемых URL, например `**/api/todos`                          |
+| `method`     | string                  | —                         | Только для браузерных моков: фильтр по методу запроса, например `get`             |
+
+### `mock`
+
+Настраивает мок в рамках сессии. Браузерные моки перехватывают сетевые запросы, соответствующие `url`. Для них нужна сессия с поддержкой BiDi, запущенная с `capabilities: { webSocketUrl: true }`. Моки Electron заменяют функцию API Electron в главном процессе и требуют сессии Electron.
+
+Если опустить `behavior`, мок работает в режиме наблюдения: он записывает совпадающие запросы, не изменяя их, а прочитать их можно с помощью `get_mock_calls`. Если повторно вызвать `mock` без `behavior`, существующий мок сохранит настроенное поведение. Чтобы вернуть его в режим только наблюдения, используйте `manage_mock` с `action: "reset"`.
+
+| Параметр     | Тип                                                                                                               | Обязательный | По умолчанию                                         | Описание                                                                                                                                              |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `behavior`   | `"mockReturnValue" \| "mockReturnValueOnce" \| "mockResolvedValue" \| "mockResolvedValueOnce" \| "mockRejectedValue" \| "mockRejectedValueOnce"` (Electron) или `"respond" \| "respondOnce" \| "abort" \| "abortOnce" \| "redirect" \| "redirectOnce"` (браузер) | — | Electron: `mockReturnValue`. Браузер: нет (наблюдение) | Что делает мок. Варианты с `Once` применяются только к следующему совпадающему вызову |
+| `value`      | любой JSON                                                                                                        | —        | —                                                    | Electron: значение, которое возвращается, или значение, с которым промис разрешается либо отклоняется. Браузерный `respond`: тело ответа, обязательно (`""` для пустого тела). Браузерный `redirect`: целевой URL, обязательно. Для `abort` и наблюдения опустите |
+| `statusCode` | number                                                                                                            | —        | —                                                    | Только для браузерных вариантов `respond`: код статуса ответа                                                                                          |
+| `headers`    | объект строк                                                                                                      | —        | —                                                    | Только для браузерных вариантов `respond`: переопределения заголовков ответа                                                                           |
+
+Повторные вызовы сохраняют историю вызовов. Значения `Once` в очереди сохраняются при последующих вызовах с `Once`, но постоянное поведение, заданное позже (вариант без `Once`, например `respond`, `abort`, `redirect` или `mockResolvedValue`), заменяет очередь.
+
+```js
+// Наблюдать за всеми запросами к API, не изменяя их
+mock({ url: "**/api/**" })
+get_mock_calls({ url: "**/api/**" })
+
+// Отвечать на GET-запросы к API пустым списком
+mock({ url: "**/api/todos", method: "get", behavior: "respond", value: "[]", statusCode: 200, headers: { "content-type": "application/json" } })
+
+// В сессии Electron: следующий вызов dialog.showOpenDialog разрешится как отменённый
+mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", behavior: "mockResolvedValueOnce", value: { canceled: true, filePaths: [] } })
+```
+
+---
+
+### `get_mock_calls`
+
+Читает аргументы всех записанных вызовов мока. Цель задаётся теми же полями, что и в `mock`. Возвращает `{ "calls": [...], "callCount": n }` в формате JSON. Если для этой цели мок ещё не создан, завершается ошибкой. **Только для чтения.**
+
+```js
+get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog" })
+```
+
+---
+
+### `manage_mock`
+
+Управляет существующим моком. Цель задаётся теми же полями, что и в `mock`. Параметр `action` определяет, насколько полной будет очистка:
+
+| `action`  | Действие                                                                                                  |
+| --------- | --------------------------------------------------------------------------------------------------------- |
+| `clear`   | Удаляет историю вызовов. Настроенное поведение сохраняется                                                |
+| `reset`   | Удаляет историю вызовов, настроенное поведение и все значения `Once` в очереди. Мок продолжает наблюдение |
+| `restore` | Восстанавливает исходное поведение и освобождает мок. Следующий вызов `mock` создаёт его заново           |
+
+```js
+manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
 ## Облачные провайдеры
 
 ### `list_apps`
 
-Выводит список приложений, загруженных к облачному провайдеру (BrowserStack App Automate, Sauce Labs App Storage, TestMu или TestingBot Storage). Считывает учётные данные конкретного провайдера из переменных окружения.
+Выводит список приложений, загруженных к облачному провайдеру (BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage или Digital.ai Applications). Учётные данные провайдера считываются из окружения. Не требует сессии и скрыт до вызова `enable_tools({ groups: ["cloud-apps"] })`.
 
-| Параметр           | Тип                                                         | Обязательный | По умолчанию     | Описание                                                   |
-| ------------------ | ----------------------------------------------------------- | ------------ | ---------------- | ---------------------------------------------------------- |
-| `provider`         | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | ✓            | —                | Облачный провайдер                                         |
-| `sortBy`           | `"app_name" \| "uploaded_at"`                               | —            | `"uploaded_at"`  | Порядок сортировки                                         |
-| `organizationWide` | boolean                                                     | —            | `false`          | (Только BrowserStack) Показать все загрузки организации    |
-| `limit`            | number                                                      | —            | `20`             | Максимальное число результатов                             |
-| `region`           | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`       | —            | `"eu-central-1"` | Регион Sauce Labs                                          |
+| Параметр           | Тип                                                                                        | Обязательный | По умолчанию     | Описание                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | -------- | ---------------- | --------------------------------------------------------------------------- |
+| `provider`         | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai"`                  | ✓        | —                | Облачный провайдер                                                          |
+| `sortBy`           | `"app_name" \| "uploaded_at"`                                                               | —        | `"uploaded_at"`  | Порядок сортировки                                                          |
+| `organizationWide` | boolean                                                                                    | —        | `false`          | (Только BrowserStack) Показать приложения, загруженные всеми пользователями организации |
+| `limit`            | number                                                                                     | —        | `20`             | Максимальное число результатов. Действует, когда `organizationWide` равно `true` |
+| `region`           | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                      | —        | `"eu-central-1"` | Регион Sauce Labs                                                           |
 
 ```js
-// Список для всех четырёх провайдеров
+// Список приложений у каждого провайдера
 list_apps({ provider: "browserstack" })
 list_apps({ provider: "saucelabs", region: "us-west-1" })
 list_apps({ provider: "testmu" })
 list_apps({ provider: "testingbot" })
+list_apps({ provider: "digitalai" })
 ```
 
 ---
 
 ### `upload_app`
 
-Загружает локальный файл `.apk` или `.ipa` к облачному провайдеру (BrowserStack, Sauce Labs, TestMu или TestingBot). Возвращает URL приложения для использования в `start_session`.
+Загружает локальный `.apk` или `.ipa` к облачному провайдеру (BrowserStack, Sauce Labs, TestMu, TestingBot или Digital.ai). Возвращает URL приложения для использования в `start_session`. Не требует сессии и скрыт до вызова `enable_tools({ groups: ["cloud-apps"] })`.
 
-| Параметр   | Тип                                                         | Обязательный | По умолчанию     | Описание                                                          |
-| ---------- | ----------------------------------------------------------- | ------------ | ---------------- | ----------------------------------------------------------------- |
-| `provider` | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot"` | ✓            | —                | Облачный провайдер                                                |
-| `path`     | string                                                      | ✓            | —                | Абсолютный путь к файлу `.apk` или `.ipa`                         |
-| `customId` | string                                                      | —            | —                | Необязательный пользовательский ID для последующего обращения к приложению |
-| `region`   | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`       | —            | `"eu-central-1"` | Регион Sauce Labs                                                 |
+| Параметр   | Тип                                                                                        | Обязательный | По умолчанию     | Описание                                                 |
+| ---------- | ------------------------------------------------------------------------------------------ | -------- | ---------------- | -------------------------------------------------------- |
+| `provider` | `"browserstack" \| "saucelabs" \| "testmu" \| "testingbot" \| "digitalai"`                  | ✓        | —                | Облачный провайдер                                       |
+| `path`     | string                                                                                     | ✓        | —                | Абсолютный путь к файлу `.apk` или `.ipa`                |
+| `customId` | string                                                                                     | —        | —                | Необязательный пользовательский ID, по которому можно будет ссылаться на приложение |
+| `region`   | `"us-west-1" \| "eu-central-1" \| "apac-southeast-1"`                                      | —        | `"eu-central-1"` | Регион Sauce Labs                                        |
 
 ```js
 // Загрузка к каждому провайдеру
@@ -463,4 +741,26 @@ upload_app({ provider: "browserstack", path: "/path/to/app.apk" })
 upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", region: "us-west-1" })
 upload_app({ provider: "testmu", path: "/path/to/app.apk" })
 upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
+upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
+```
+
+## Документация
+
+### `query_docs`
+
+Ищет по официальной документации WebdriverIO и возвращает наиболее релевантные фрагменты. Для каждого фрагмента указаны заголовок страницы, цепочка разделов, `path` и оценка релевантности. Корпус документов загружается при первом использовании и кэшируется локально. Не требует сессии, работает только на чтение и доступен на всех платформах. Результаты возвращаются в формате TOON.
+
+Формулируйте запрос из 2–3 характерных ключевых слов, а не предложением. Запросы `appium setup`, `devtools trace.zip` и `allure reporter` возвращают нужную страницу первой, а полный вопрос ухудшает ранжирование. Слово может совпасть и с посторонней страницей: например, `wire` находит Wire Protocol. Если запрос не дал нужного результата, повторите его с точным заголовком страницы. Чтобы просматривать документацию без поиска, прочитайте ресурс `wdio://docs/index` со списком заголовков и slug всех страниц, а затем `wdio://docs/page/{slug}`, чтобы получить одну страницу целиком.
+
+Указывайте `path` каждой страницы, на которую вы опираетесь.
+
+| Параметр   | Тип     | Обязательный | По умолчанию | Описание                                                                           |
+| ---------- | ------- | -------- | ------- | ---------------------------------------------------------------------------------- |
+| `query`    | string  | ✓        | —       | 2–3 характерных ключевых слова: имя API, ключ конфигурации, заголовок страницы или название функции |
+| `limit`    | number  | —        | `5`     | Количество результатов (1–20)                                                      |
+| `fullPage` | boolean | —        | `false` | Возвращать найденные страницы целиком вместо фрагментов                            |
+
+```js
+query_docs({ query: "appium setup" })
+query_docs({ query: "devtools trace.zip", fullPage: true, limit: 3 })
 ```

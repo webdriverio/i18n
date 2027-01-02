@@ -1,14 +1,14 @@
 ---
 id: web
 title: Navegadores Web
-description: Configure e execute testes end-to-end, de componentes, visuais e de acessibilidade com WebdriverIO no Chrome, Firefox, Microsoft Edge e Safari.
+description: Configure e execute testes end-to-end, de componentes, visuais e de acessibilidade do WebdriverIO no Chrome, Firefox, Microsoft Edge e Safari.
 ---
 
-O WebdriverIO automatiza navegadores desktop (Chrome, Chromium, Firefox, Microsoft Edge e Safari) por meio de drivers de navegador padrão. Por padrão, ele tenta abrir uma sessão [WebDriver BiDi](/docs/automationProtocols), o sucessor bidirecional do protocolo WebDriver clássico. O BiDi possibilita recursos como mock de rede e emulação de Web APIs. Defina `wdio:enforceWebDriverClassic: true` nas suas capabilities para desativá-lo. Você não precisa instalar drivers manualmente: defina um `browserName` e o WebdriverIO baixa e inicia o Chromedriver, Geckodriver ou Edgedriver correspondente. Ele também instala o Chrome, Chromium ou Firefox quando nenhuma instalação local é encontrada. O Microsoft Edge já precisa estar instalado, e o Safaridriver vem incluído no macOS. O mesmo testrunner também pode executar testes dentro do navegador com o Browser Runner. Isso abrange testes unitários e de componentes para React, Vue, Svelte, SolidJS, Preact, Lit e Stencil.
+O WebdriverIO automatiza navegadores desktop (Chrome, Chromium, Firefox, Microsoft Edge e Safari) por meio de drivers de navegador padrão. Por padrão, ele tenta abrir uma sessão [WebDriver BiDi](/docs/automationProtocols), a sucessora bidirecional do protocolo WebDriver clássico. O BiDi possibilita recursos como mocking de rede e emulação de Web APIs. Defina `wdio:enforceWebDriverClassic: true` nas suas capabilities para desativá-lo. Você não precisa instalar drivers por conta própria: defina um `browserName` e o WebdriverIO baixa e inicia o Chromedriver, Geckodriver ou Edgedriver correspondente. Ele também instala o Chrome, Chromium ou Firefox quando nenhuma instalação local é encontrada. O Microsoft Edge já deve estar instalado, e o Safaridriver vem incluído no macOS. O mesmo testrunner também pode executar testes dentro do navegador com o Browser Runner. Isso abrange testes unitários e de componentes para React, Vue, Svelte, SolidJS, Preact, Lit e Stencil.
 
 ## Início rápido
 
-Crie a estrutura de um projeto de forma interativa com `npm init wdio@latest .`. Passar `--yes` seleciona as opções padrão: Mocha, Chrome e page objects. Para configurar um projeto manualmente, instale o testrunner, um adaptador de framework, um reporter e o `tsx` para TypeScript:
+Crie a estrutura de um projeto de forma interativa com `npm init wdio@latest .`. Passar `--yes` escolhe as opções padrão: Mocha, Chrome e page objects. Para configurar um projeto manualmente, instale o testrunner, um adaptador de framework, um reporter e o `tsx` para TypeScript:
 
 ```sh
 npm install --save-dev @wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter tsx
@@ -65,36 +65,36 @@ describe('My Login application', () => {
 npx wdio run ./wdio.conf.ts
 ```
 
-Cada capability recebe seus próprios processos worker, então isso executa a spec tanto no Chrome quanto no Firefox. Outros valores válidos para `browserName` são `chromium`, `msedge` e `safari`. Para executar em modo headless, adicione argumentos do navegador como `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. Consulte [Executar Navegador em Modo Headless](/docs/capabilities#run-browser-headless) para Firefox e Edge; o Safari não possui modo headless.
+Cada capability recebe seus próprios processos worker, então isso executa a spec tanto no Chrome quanto no Firefox. Outros valores válidos de `browserName` são `chromium`, `msedge` e `safari`. Para executar em modo headless, adicione argumentos do navegador como `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. Veja [Executar Navegador em Modo Headless](/docs/capabilities#run-browser-headless) para Firefox e Edge; o Safari não possui modo headless.
 
 ## Escolha seu caminho
 
-Testes end-to-end em diferentes navegadores:
+Testes end-to-end em vários navegadores:
 
-- [Capabilities](/docs/capabilities): opções de navegador, modo headless, canais de navegador (Canary, Nightly, Safari Technology Preview) e opções de driver `wdio:*`.
+- [Capabilities](/docs/capabilities): opções do navegador, modo headless, canais de navegador (Canary, Nightly, Safari Technology Preview) e opções de driver `wdio:*`.
 - [Binários de Driver](/docs/driverbinaries): como funciona a configuração automática de navegadores e drivers, e como apontar para binários personalizados.
 - [Protocolos de Automação](/docs/automationProtocols): WebDriver vs. WebDriver BiDi.
 - [Comandos WebDriver BiDi](/docs/api/webdriverBidi): comandos brutos do protocolo BiDi disponíveis no objeto `browser`.
 - [Seletores](/docs/selectors): seletores CSS, de texto, ARIA, deep (shadow DOM) e React.
-- [Espera automática](/docs/autowait) e [Timeouts](/docs/timeouts): como o WebdriverIO aguarda elementos e o que ajustar.
+- [Espera automática](/docs/autowait) e [Timeouts](/docs/timeouts): como o WebdriverIO espera por elementos e o que ajustar.
 - [Multi-remote](/docs/multiremote): controle vários navegadores em um único teste, por exemplo, para aplicativos de chat ou WebRTC.
 
-Recursos de navegador que exigem WebDriver BiDi (Chrome, Edge e Firefox; não Safari):
+Recursos de navegador que precisam do WebDriver BiDi (Chrome, Edge e Firefox; não Safari):
 
 - [Mocks e Spies de Requisições](/docs/mocksandspies): intercepte, modifique ou crie stubs de requisições de rede com `browser.mock()`. Veja também o [objeto Mock](/docs/api/mock).
 - [Emulação](/docs/emulation): emule geolocalização, recursos de mídia, user agent, estado offline, localidade, fuso horário, tela e dispositivos com `browser.emulate()`.
 
 Testes de componentes e unitários em um navegador real:
 
-- [Testes de Componentes](/docs/component-testing): como o [Browser Runner](/docs/runner#browser-runner) baseado em Vite funciona e como configurá-lo.
-- Guias por framework: [React](/docs/component-testing/react), [Vue.js](/docs/component-testing/vue), [Svelte](/docs/component-testing/svelte), [SolidJS](/docs/component-testing/solid), [Preact](/docs/component-testing/preact), [Lit](/docs/component-testing/lit), [Stencil](/docs/component-testing/stencil).
+- [Testes de Componentes](/docs/component-testing): como funciona o [Browser Runner](/docs/runner#browser-runner) baseado em Vite e como configurá-lo.
+- Guias de frameworks: [React](/docs/component-testing/react), [Vue.js](/docs/component-testing/vue), [Svelte](/docs/component-testing/svelte), [SolidJS](/docs/component-testing/solid), [Preact](/docs/component-testing/preact), [Lit](/docs/component-testing/lit), [Stencil](/docs/component-testing/stencil).
 - [Mocking](/docs/component-testing/mocking) e [Cobertura](/docs/component-testing/coverage) para testes de componentes.
 
 Testes visuais e de acessibilidade:
 
 - [Testes Visuais](/docs/visual-testing): comparação de imagens de tela, de elementos e de página inteira com `@wdio/visual-service`.
 - [Snapshot](/docs/snapshot): asserções de snapshot de DOM e de objetos.
-- [Axe Core](/docs/accessibility-testing/axe-core): execute verificações de acessibilidade do Deque axe a partir dos seus testes.
+- [Axe Core](/docs/accessibility-testing/axe-core): execute varreduras de acessibilidade Deque axe a partir dos seus testes.
 
 Escalando:
 
@@ -121,10 +121,11 @@ O Browser Runner requer `@wdio/browser-runner`. O preset do React também precis
 
 ## Solução de problemas
 
-- O Chrome não inicia no CI com "user data directory is already in use" ou "DevToolsActivePort file doesn't exist": consulte [Headless e Servidores de Display](/docs/headless-and-display-servers#troubleshooting).
+- O Chrome não inicia no CI com "user data directory is already in use" ou "DevToolsActivePort file doesn't exist": veja [Headless e Servidores de Display](/docs/headless-and-display-servers#troubleshooting).
+- Testes de hover ou `moveTo()` falham de forma intermitente com um navegador com interface e workers paralelos, no Windows ou sob Xvfb no Linux: quando a janela do navegador de outro worker abre ou fecha sob o ponteiro do sistema operacional, a página abaixo dele recebe eventos reais de mouse. Execute em modo headless, com `wdio run --headless` ou com os argumentos em [Executar Navegador em Modo Headless](/docs/capabilities#run-browser-headless). No Linux, o [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`) também evita isso.
 - `browser.mock()` ou `browser.emulate()` não tem efeito: a sessão não está usando WebDriver BiDi. Verifique seu navegador (o Safari não tem suporte a BiDi), seu provedor de nuvem e `wdio:enforceWebDriverClassic`.
-- Drivers ou navegadores não podem ser baixados por trás de um proxy: consulte [Host Personalizado para Download de Drivers](/docs/capabilities#custom-driver-download-host) e [Configuração de Proxy](/docs/proxy).
-- Testes instáveis: consulte [Repetir Testes Instáveis](/docs/retry) e [Depuração](/docs/debugging).
+- Drivers ou navegadores não podem ser baixados por trás de um proxy: veja [Host Personalizado para Download de Drivers](/docs/capabilities#custom-driver-download-host) e [Configuração de Proxy](/docs/proxy).
+- Testes instáveis: veja [Repetir Testes Instáveis](/docs/retry) e [Depuração](/docs/debugging).
 
 ## Próximos passos
 

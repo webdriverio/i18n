@@ -1,7 +1,7 @@
 ---
 id: selectors
 title: Selektory
-description: "Wybieraj selektory do lokalizowania elementów na stronach internetowych i w aplikacjach mobilnych podczas automatyzacji z serwerem WebdriverIO MCP."
+description: "Wybierz selektory do lokalizowania elementów na stronach internetowych i w aplikacjach mobilnych podczas automatyzacji z serwerem WebdriverIO MCP."
 ---
 
 Serwer WebdriverIO MCP obsługuje wiele strategii selektorów do lokalizowania elementów na stronach internetowych i w aplikacjach mobilnych.
@@ -14,17 +14,17 @@ Pełną dokumentację selektorów, obejmującą wszystkie strategie selektorów 
 
 ## Selektory webowe
 
-W przypadku automatyzacji przeglądarki serwer MCP obsługuje wszystkie standardowe selektory WebdriverIO. Najczęściej używane to:
+W automatyzacji przeglądarki serwer MCP obsługuje wszystkie standardowe selektory WebdriverIO. Najczęściej używane to:
 
-| Selektor | Przykład                       | Opis                                  |
-| -------- | ------------------------------ | ------------------------------------- |
-| CSS      | `#login-button`, `.submit-btn` | Standardowe selektory CSS             |
-| XPath    | `//button[@id='submit']`       | Wyrażenia XPath                       |
-| Text     | `button=Submit`, `a*=Click`    | Selektory tekstowe WebdriverIO        |
-| ARIA     | `aria/Submit Button`           | Selektory nazw dostępności            |
-| Test ID  | `[data-testid="submit"]`       | Zalecane do testowania                |
+| Selektor | Przykład                       | Opis                              |
+| -------- | ------------------------------ | --------------------------------- |
+| CSS      | `#login-button`, `.submit-btn` | Standardowe selektory CSS         |
+| XPath    | `//button[@id='submit']`       | Wyrażenia XPath                   |
+| Text     | `button=Submit`, `a*=Click`    | Selektory tekstowe WebdriverIO    |
+| ARIA     | `aria/Submit Button`           | Selektory nazw dostępności        |
+| Test ID  | `[data-testid="submit"]`       | Zalecane do testowania            |
 
-Szczegółowe przykłady i najlepsze praktyki znajdziesz w dokumentacji [Selektory](/docs/selectors).
+Szczegółowe przykłady i dobre praktyki znajdziesz w dokumentacji [Selektory](/docs/selectors).
 
 ## Selektory mobilne
 
@@ -32,7 +32,7 @@ Selektory mobilne działają zarówno na platformie iOS, jak i Android za pośre
 
 ### Accessibility ID (zalecane)
 
-Accessibility ID to **najbardziej niezawodny selektor wieloplatformowy**. Działają zarówno na iOS, jak i na Androidzie, i pozostają stabilne pomiędzy aktualizacjami aplikacji.
+Accessibility ID to **najbardziej niezawodny selektor wieloplatformowy**. Działają zarówno na iOS, jak i na Androidzie oraz pozostają stabilne między aktualizacjami aplikacji.
 
 ```text
 # Składnia
@@ -44,10 +44,10 @@ Accessibility ID to **najbardziej niezawodny selektor wieloplatformowy**. Dział
 ~usernameField
 ```
 
-:::tip Najlepsza praktyka
-Zawsze preferuj accessibility ID, jeśli są dostępne. Zapewniają one:
-- Zgodność wieloplatformową (iOS + Android)
-- Stabilność przy zmianach interfejsu użytkownika
+:::tip Dobra praktyka
+Zawsze preferuj accessibility ID, gdy są dostępne. Zapewniają one:
+- Kompatybilność wieloplatformową (iOS + Android)
+- Stabilność przy zmianach interfejsu
 - Łatwiejsze utrzymanie testów
 - Lepszą dostępność Twojej aplikacji
 :::
@@ -56,22 +56,22 @@ Zawsze preferuj accessibility ID, jeśli są dostępne. Zapewniają one:
 
 #### UiAutomator
 
-Selektory UiAutomator są potężne i szybkie na Androidzie.
+Selektory UiAutomator są wydajne i szybkie na Androidzie.
 
 ```text
-# Według tekstu
+# Po tekście
 android=new UiSelector().text("Login")
 
-# Według częściowego tekstu
+# Po fragmencie tekstu
 android=new UiSelector().textContains("Log")
 
-# Według Resource ID
+# Po Resource ID
 android=new UiSelector().resourceId("com.example:id/login_button")
 
-# Według nazwy klasy
+# Po nazwie klasy
 android=new UiSelector().className("android.widget.Button")
 
-# Według opisu (dostępność)
+# Po opisie (dostępność)
 android=new UiSelector().description("Login button")
 
 # Połączone warunki
@@ -89,7 +89,7 @@ Resource ID zapewniają stabilną identyfikację elementów na Androidzie.
 # Pełny Resource ID
 id=com.example.app:id/login_button
 
-# Częściowy ID (pakiet aplikacji wywnioskowany)
+# Częściowy ID (pakiet aplikacji ustalany automatycznie)
 id=login_button
 ```
 
@@ -98,13 +98,13 @@ id=login_button
 XPath działa na Androidzie, ale jest wolniejszy niż UiAutomator.
 
 ```text
-# Według klasy i tekstu
+# Po klasie i tekście
 //android.widget.Button[@text='Login']
 
-# Według Resource ID
+# Po Resource ID
 //android.widget.EditText[@resource-id='com.example:id/username']
 
-# Według Content Description
+# Po Content Description
 //android.widget.ImageButton[@content-desc='Menu']
 
 # Hierarchicznie
@@ -115,22 +115,22 @@ XPath działa na Androidzie, ale jest wolniejszy niż UiAutomator.
 
 #### Predicate String
 
-iOS Predicate String są szybkie i potężne w automatyzacji iOS.
+iOS Predicate Strings są szybkie i wydajne w automatyzacji iOS.
 
 ```text
-# Według etykiety
+# Po etykiecie
 -ios predicate string:label == "Login"
 
-# Według częściowej etykiety
+# Po fragmencie etykiety
 -ios predicate string:label CONTAINS "Log"
 
-# Według nazwy
+# Po nazwie
 -ios predicate string:name == "loginButton"
 
-# Według typu
+# Po typie
 -ios predicate string:type == "XCUIElementTypeButton"
 
-# Według wartości
+# Po wartości
 -ios predicate string:value == "ON"
 
 # Połączone warunki
@@ -159,16 +159,16 @@ iOS Predicate String są szybkie i potężne w automatyzacji iOS.
 
 #### Class Chain
 
-iOS Class Chain zapewniają hierarchiczną lokalizację elementów przy dobrej wydajności.
+iOS Class Chains zapewniają hierarchiczne lokalizowanie elementów z dobrą wydajnością.
 
 ```text
-# Bezpośrednie dziecko
+# Bezpośredni potomek
 -ios class chain:**/XCUIElementTypeButton[`label == "Login"`]
 
 # Dowolny potomek
 -ios class chain:**/XCUIElementTypeButton
 
-# Według indeksu
+# Po indeksie
 -ios class chain:**/XCUIElementTypeCell[3]
 
 # W połączeniu z predykatem
@@ -183,16 +183,16 @@ iOS Class Chain zapewniają hierarchiczną lokalizację elementów przy dobrej w
 
 #### XPath (iOS)
 
-XPath działa na iOS, ale jest wolniejszy niż predicate string.
+XPath działa na iOS, ale jest wolniejszy niż predicate strings.
 
 ```text
-# Według typu i etykiety
+# Po typie i etykiecie
 //XCUIElementTypeButton[@label='Login']
 
-# Według nazwy
+# Po nazwie
 //XCUIElementTypeTextField[@name='username']
 
-# Według wartości
+# Po wartości
 //XCUIElementTypeSwitch[@value='1']
 
 # Hierarchicznie
@@ -201,9 +201,9 @@ XPath działa na iOS, ale jest wolniejszy niż predicate string.
 
 ## Strategia selektorów wieloplatformowych
 
-Pisząc testy, które muszą działać zarówno na iOS, jak i na Androidzie, stosuj następującą kolejność priorytetów:
+Pisząc testy, które mają działać zarówno na iOS, jak i na Androidzie, stosuj następującą kolejność priorytetów:
 
-### 1. Accessibility ID (najlepsze)
+### 1. Accessibility ID (najlepszy)
 
 ```text
 # Działa na obu platformach
@@ -238,78 +238,78 @@ XPath działa na obu platformach, ale z różnymi typami elementów:
 //XCUIElementTypeButton[@label='Login']
 ```
 
-## Informacje o typach elementów
+## Przegląd typów elementów
 
 ### Typy elementów Android
 
-| Typ                           | Opis                   |
-| ----------------------------- | ---------------------- |
-| `android.widget.Button`       | Przycisk               |
-| `android.widget.EditText`     | Pole tekstowe          |
-| `android.widget.TextView`     | Etykieta tekstowa      |
-| `android.widget.ImageView`    | Obraz                  |
-| `android.widget.ImageButton`  | Przycisk z obrazem     |
-| `android.widget.CheckBox`     | Pole wyboru            |
-| `android.widget.RadioButton`  | Przycisk opcji         |
-| `android.widget.Switch`       | Przełącznik            |
-| `android.widget.Spinner`      | Lista rozwijana        |
-| `android.widget.ListView`     | Widok listy            |
-| `android.widget.RecyclerView` | Widok Recycler         |
-| `android.widget.ScrollView`   | Kontener przewijania   |
+| Typ                           | Opis                  |
+| ----------------------------- | --------------------- |
+| `android.widget.Button`       | Przycisk              |
+| `android.widget.EditText`     | Pole tekstowe         |
+| `android.widget.TextView`     | Etykieta tekstowa     |
+| `android.widget.ImageView`    | Obraz                 |
+| `android.widget.ImageButton`  | Przycisk z obrazem    |
+| `android.widget.CheckBox`     | Pole wyboru           |
+| `android.widget.RadioButton`  | Przycisk opcji        |
+| `android.widget.Switch`       | Przełącznik           |
+| `android.widget.Spinner`      | Lista rozwijana       |
+| `android.widget.ListView`     | Widok listy           |
+| `android.widget.RecyclerView` | Recycler view         |
+| `android.widget.ScrollView`   | Kontener przewijany   |
 
 ### Typy elementów iOS
 
-| Typ                              | Opis                   |
-| -------------------------------- | ---------------------- |
-| `XCUIElementTypeButton`          | Przycisk               |
-| `XCUIElementTypeTextField`       | Pole tekstowe          |
-| `XCUIElementTypeSecureTextField` | Pole hasła             |
-| `XCUIElementTypeStaticText`      | Etykieta tekstowa      |
-| `XCUIElementTypeImage`           | Obraz                  |
-| `XCUIElementTypeSwitch`          | Przełącznik            |
-| `XCUIElementTypeSlider`          | Suwak                  |
-| `XCUIElementTypePicker`          | Koło wyboru            |
-| `XCUIElementTypeTable`           | Widok tabeli           |
-| `XCUIElementTypeCell`            | Komórka tabeli         |
-| `XCUIElementTypeCollectionView`  | Widok kolekcji         |
-| `XCUIElementTypeScrollView`      | Widok przewijania      |
+| Typ                              | Opis                  |
+| -------------------------------- | --------------------- |
+| `XCUIElementTypeButton`          | Przycisk              |
+| `XCUIElementTypeTextField`       | Pole tekstowe         |
+| `XCUIElementTypeSecureTextField` | Pole hasła            |
+| `XCUIElementTypeStaticText`      | Etykieta tekstowa     |
+| `XCUIElementTypeImage`           | Obraz                 |
+| `XCUIElementTypeSwitch`          | Przełącznik           |
+| `XCUIElementTypeSlider`          | Suwak                 |
+| `XCUIElementTypePicker`          | Koło wyboru (picker)  |
+| `XCUIElementTypeTable`           | Widok tabeli          |
+| `XCUIElementTypeCell`            | Komórka tabeli        |
+| `XCUIElementTypeCollectionView`  | Widok kolekcji        |
+| `XCUIElementTypeScrollView`      | Widok przewijany      |
 
-## Najlepsze praktyki
+## Dobre praktyki
 
 ### Rób
 
 - **Używaj accessibility ID** dla stabilnych, wieloplatformowych selektorów
 - **Dodawaj atrybuty data-testid** do elementów webowych na potrzeby testów
-- **Używaj Resource ID** na Androidzie, gdy accessibility ID nie są dostępne
-- **Preferuj predicate string** zamiast XPath na iOS
+- **Używaj resource ID** na Androidzie, gdy accessibility ID nie są dostępne
+- **Preferuj predicate strings** zamiast XPath na iOS
 - **Utrzymuj selektory proste** i konkretne
 
 ### Nie rób
 
-- **Unikaj długich wyrażeń XPath** - są wolne i kruche
+- **Unikaj długich wyrażeń XPath** – są wolne i kruche
 - **Nie polegaj na indeksach** w przypadku dynamicznych list
-- **Unikaj selektorów opartych na tekście** w zlokalizowanych aplikacjach
-- **Nie używaj bezwzględnego XPath** (zaczynającego się od korzenia)
+- **Unikaj selektorów tekstowych** w aplikacjach lokalizowanych
+- **Nie używaj bezwzględnych ścieżek XPath** (zaczynających się od korzenia)
 
 ### Przykłady dobrych i złych selektorów
 
 ```text
-# Dobrze - stabilny accessibility ID
+# Dobrze – stabilny accessibility ID
 ~loginButton
 
-# Źle - kruchy XPath z indeksami
+# Źle – kruchy XPath z indeksami
 //div[3]/form/button[2]
 
-# Dobrze - konkretny CSS z test ID
+# Dobrze – konkretny CSS z test ID
 [data-testid="submit-button"]
 
-# Źle - klasa, która może się zmienić
+# Źle – klasa, która może się zmienić
 .btn-primary-lg-v2
 
-# Dobrze - UiAutomator z Resource ID
+# Dobrze – UiAutomator z resource ID
 android=new UiSelector().resourceId("com.app:id/submit")
 
-# Źle - tekst, który może zostać zlokalizowany
+# Źle – tekst, który może być lokalizowany
 android=new UiSelector().text("Submit")
 ```
 
@@ -318,36 +318,33 @@ android=new UiSelector().text("Submit")
 ### Web (Chrome DevTools)
 
 1. Otwórz Chrome DevTools (F12)
-2. Użyj panelu Elements, aby sprawdzić elementy
-3. Kliknij element prawym przyciskiem myszy → Copy → Copy selector
+2. Użyj panelu Elements, aby zbadać elementy
+3. Kliknij element prawym przyciskiem → Copy → Copy selector
 4. Przetestuj selektory w konsoli: `document.querySelector('your-selector')`
 
-### Urządzenia mobilne (Appium Inspector)
+### Mobile (Appium Inspector)
 
 1. Uruchom Appium Inspector
-2. Połącz się z uruchomioną sesją
+2. Połącz się z działającą sesją
 3. Klikaj elementy, aby zobaczyć wszystkie dostępne atrybuty
 4. Użyj funkcji „Search for element”, aby przetestować selektory
 
 ### Używanie `get_elements`
 
-Narzędzie `get_elements` serwera MCP zwraca wiele strategii selektorów dla każdego elementu:
+W sesjach iOS, Android i Electron narzędzie `get_elements` zwraca wiele strategii selektorów dla każdego elementu:
 
 ```text
 Ask: "Get all visible elements on the screen"
 ```
 
-Zwraca to elementy z wstępnie wygenerowanymi selektorami, których możesz używać bezpośrednio.
+Zwraca to elementy z wygenerowanymi selektorami, których możesz użyć bezpośrednio.
 
 #### Opcje zaawansowane
 
-Aby uzyskać większą kontrolę nad wykrywaniem elementów:
+Aby uzyskać większą kontrolę nad wyszukiwaniem elementów:
 
 ```text
-# Pobierz tylko obrazy i elementy wizualne
-Get visible elements with elementType "visual"
-
-# Pobierz elementy wraz z ich współrzędnymi do debugowania układu
+# Pobierz elementy wraz ze współrzędnymi do debugowania układu
 Get visible elements with includeBounds enabled
 
 # Pobierz kolejne 20 elementów (paginacja)
@@ -357,19 +354,26 @@ Get visible elements with limit 20 and offset 20
 Get visible elements with includeContainers enabled
 ```
 
-Narzędzie zwraca odpowiedź z paginacją:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
+Odpowiedź jest stronicowana: jest to obiekt z polami `total`, `showing`, `hasMore` i `elements`, zakodowany w formacie TOON zamiast JSON.
+
+### Używanie `snapshot` (przeglądarka)
+
+W przeglądarkach narzędzie `get_elements` nie jest dostępne, więc użyj `snapshot`. Zwraca ono stronę jako drzewo dostępności z referencjami, np. `button "Save" [ref=e3]`. Przekaż referencję do `click_element`, `set_value` lub `select_option` albo kilka referencji do `perform_actions`.
+
+```text
+# Elementy interaktywne (domyślnie)
+Take a snapshot
+
+# Tylko fragmenty strony zawierające "Save"
+Take a snapshot with find "Save"
+
+# Uwzględnij tekst oraz elementy interaktywne
+Take a snapshot with full enabled
 ```
 
-### Używanie `get_accessibility` (tylko przeglądarka)
+### Używanie `get_accessibility_tree` (sesje Electron)
 
-W przypadku automatyzacji przeglądarki narzędzie `get_accessibility` dostarcza semantycznych informacji o elementach strony:
+Narzędzie `get_accessibility_tree` jest dostępne tylko w sesjach Electron. Filtruje według roli ARIA i obsługuje paginację:
 
 ```text
 # Pobierz wszystkie nazwane węzły dostępności
@@ -381,5 +385,3 @@ Get accessibility tree filtered to button and link roles
 # Pobierz następną stronę wyników
 Get accessibility tree with limit 50 and offset 50
 ```
-
-Jest to przydatne, gdy `get_elements` nie zwraca oczekiwanych elementów, ponieważ odpytuje natywne API dostępności przeglądarki.

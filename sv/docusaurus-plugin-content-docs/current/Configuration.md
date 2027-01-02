@@ -4,7 +4,7 @@ title: Konfiguration
 description: "Slå upp alla konfigurationsalternativ för WebDriver, fristående WebdriverIO och WDIO-testrunnern, inklusive alla testrunner-hooks."
 ---
 
-Beroende på [installationstypen](/docs/setuptypes) (t.ex. om du använder de råa protokollbindningarna, WebdriverIO som fristående paket eller WDIO-testrunnern) finns det olika uppsättningar alternativ för att styra miljön.
+Beroende på [installationstypen](/docs/setuptypes) (t.ex. att använda de råa protokollbindningarna, WebdriverIO som fristående paket eller WDIO-testrunnern) finns det olika uppsättningar alternativ för att styra miljön.
 
 ## WebDriver-alternativ
 
@@ -14,7 +14,7 @@ Följande alternativ definieras när du använder protokollpaketet [`webdriver`]
 
 <Option type="String" default="http">
 
-Protokoll som ska användas vid kommunikation med drivrutinsservern.
+Protokoll som används vid kommunikation med drivrutinsservern.
 
 </Option>
 
@@ -54,7 +54,7 @@ Frågeparametrar som skickas vidare till drivrutinsservern.
 
 <Option type="String" default="undefined">
 
-Ditt användarnamn för molntjänsten (fungerar endast för konton hos [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) eller [TestMu AI](https://www.testmuai.com/)). Om det är angivet kommer WebdriverIO automatiskt att ställa in anslutningsalternativ åt dig. Om du inte använder en molnleverantör kan detta användas för att autentisera mot vilken annan WebDriver-backend som helst.
+Ditt användarnamn för molntjänsten (fungerar endast för konton hos [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) eller [TestMu AI](https://www.testmuai.com/)). Om det anges ställer WebdriverIO automatiskt in anslutningsalternativen åt dig. Om du inte använder en molnleverantör kan detta användas för att autentisera mot vilken annan WebDriver-backend som helst.
 
 </Option>
 
@@ -62,7 +62,7 @@ Ditt användarnamn för molntjänsten (fungerar endast för konton hos [Sauce La
 
 <Option type="String" default="undefined">
 
-Din åtkomstnyckel eller hemliga nyckel för molntjänsten (fungerar endast för konton hos [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) eller [TestMu AI](https://www.testmuai.com/)). Om den är angiven kommer WebdriverIO automatiskt att ställa in anslutningsalternativ åt dig. Om du inte använder en molnleverantör kan detta användas för att autentisera mot vilken annan WebDriver-backend som helst.
+Din åtkomstnyckel eller hemliga nyckel för molntjänsten (fungerar endast för konton hos [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) eller [TestMu AI](https://www.testmuai.com/)). Om den anges ställer WebdriverIO automatiskt in anslutningsalternativen åt dig. Om du inte använder en molnleverantör kan detta användas för att autentisera mot vilken annan WebDriver-backend som helst.
 
 </Option>
 
@@ -70,9 +70,9 @@ Din åtkomstnyckel eller hemliga nyckel för molntjänsten (fungerar endast för
 
 <Option type="Object" default="null">
 
-Definierar de capabilities som du vill köra i din WebDriver-session. Se [WebDriver-protokollet](https://w3c.github.io/webdriver/#capabilities) för mer information.
+Definierar de capabilities du vill köra i din WebDriver-session. Se [WebDriver-protokollet](https://w3c.github.io/webdriver/#capabilities) för mer information.
 
-Utöver de WebDriver-baserade capabilities kan du ange webbläsar- och leverantörsspecifika alternativ som möjliggör en djupare konfiguration av fjärrwebbläsaren eller enheten. Dessa finns dokumenterade i respektive leverantörs dokumentation, t.ex.:
+Utöver de WebDriver-baserade capabilities kan du ange webbläsar- och leverantörsspecifika alternativ som möjliggör en djupare konfiguration av fjärrwebbläsaren eller enheten. Dessa dokumenteras i respektive leverantörs dokumentation, t.ex.:
 
 - `goog:chromeOptions`: för [Google Chrome](https://chromedriver.chromium.org/capabilities#h.p_ID_106)
 - `moz:firefoxOptions`: för [Mozilla Firefox](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)
@@ -100,7 +100,7 @@ Om du kör webb- eller native-tester på mobila enheter skiljer sig `capabilitie
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
-Nivå för loggningens detaljrikedom.
+Loggningsnivå.
 
 </Option>
 
@@ -108,9 +108,9 @@ Nivå för loggningens detaljrikedom.
 
 <Option type="String" default="null">
 
-Katalog där alla loggfiler från testrunnern lagras (inklusive reporterloggar och `wdio`-loggar). Om den inte anges strömmas alla loggar till `stdout`. Eftersom de flesta reporters är gjorda för att logga till `stdout` rekommenderas det att endast använda detta alternativ för specifika reporters där det är mer rimligt att skriva rapporten till en fil (som till exempel `junit`-reportern).
+Katalog där alla loggfiler från testrunnern lagras (inklusive reporter-loggar och `wdio`-loggar). Om den inte anges strömmas alla loggar till `stdout`. Eftersom de flesta reporters är gjorda för att logga till `stdout` rekommenderas det att endast använda detta alternativ för specifika reporters där det är mer rimligt att skriva rapporten till en fil (som till exempel `junit`-reportern).
 
-När WebdriverIO körs i fristående läge är den enda logg som genereras `wdio`-loggen.
+När du kör i fristående läge är den enda logg som genereras av WebdriverIO `wdio`-loggen.
 
 </Option>
 
@@ -126,7 +126,7 @@ Timeout för alla WebDriver-förfrågningar till en drivrutin eller ett grid.
 
 <Option type="Number" default="3">
 
-Maximalt antal nya försök för förfrågningar till Selenium-servern.
+Maximalt antal återförsök för förfrågningar till WebDriver-servern. Nätverksfel, HTTP-statuskoder som kan försökas igen och `unknown error` försöks igen. De flesta korrekt formade W3C-fel, som `session not created` eller `timeout`, försöks inte igen.
 
 </Option>
 
@@ -134,7 +134,19 @@ Maximalt antal nya försök för förfrågningar till Selenium-servern.
 
 <Option type="Number" default="180000">
 
-Timeout (i ms) för att ett WebDriver Bidi-kommando ska få ett svar från webbläsaren. Öka detta om du kör kommandon, t.ex. [`execute`](/docs/api/browser/execute), som av legitima skäl tar längre tid än standardvärdet att slutföras, annars slutar WebdriverIO att vänta innan webbläsaren är klar.
+Timeout (i ms) för att ett WebDriver Bidi-kommando ska få ett svar från webbläsaren. Öka detta om du kör kommandon, t.ex. [`execute`](/docs/api/browser/execute), som av goda skäl tar längre tid än standardvärdet att slutföras, annars slutar WebdriverIO vänta innan webbläsaren är klar.
+
+`execute` stoppar också vid sessionens `script`-timeout (30 sekunder som standard, se [`setTimeout`](/docs/api/browser/setTimeout)). För en `script`-timeout som är längre än `bidiResponseTimeout`, öka båda.
+
+</Option>
+
+### bidiConnectTimeout
+
+<Option type="Number" default="10000">
+
+Timeout (i ms) för att webbläsaren ska acceptera WebDriver Bidi-anslutningen. Därefter fortsätter sessionen med WebDriver Classic, och kommandon som endast stöds av Bidi, som [`mock`](/docs/api/browser/mock), misslyckas. Öka den om en webbläsare som är upptagen vid uppstart, t.ex. flera webbläsare som startar samtidigt på en CI-runner, accepterar anslutningen sent. Samma timeout begränsar kontrollen av WebDriver Bidi-servern i en Appium-webbläsarsession: när servern inte svarar fortsätter sessionen med WebDriver Classic och loggar en varning.
+
+Detta alternativ gäller sessioner i Node.js. I en webbläsare, till exempel med [browser runner](/docs/runner#browser-runner), väntar anslutningen tills den öppnas eller misslyckas.
 
 </Option>
 
@@ -145,7 +157,7 @@ Timeout (i ms) för att ett WebDriver Bidi-kommando ska få ett svar från webbl
     https: new https.Agent({ keepAlive: true })
 }`}>
 
-Gör det möjligt att använda en anpassad` http`/`https`/`http2` [agent](https://www.npmjs.com/package/got#agent) för att göra förfrågningar.
+Gör det möjligt att använda en anpassad ` http`/`https`/`http2`-[agent](https://www.npmjs.com/package/got#agent) för att göra förfrågningar.
 
 </Option>
 
@@ -153,7 +165,7 @@ Gör det möjligt att använda en anpassad` http`/`https`/`http2` [agent](https:
 
 <Option type="Object" default={`{}`}>
 
-Ange anpassade `headers` som ska skickas med i varje WebDriver-förfrågan. Om ditt Selenium Grid kräver Basic Authentication rekommenderar vi att du skickar med en `Authorization`-header via detta alternativ för att autentisera dina WebDriver-förfrågningar, t.ex.:
+Ange anpassade `headers` som skickas med i varje WebDriver-förfrågan. Om ditt Selenium Grid kräver Basic-autentisering rekommenderar vi att du skickar med en `Authorization`-header via detta alternativ för att autentisera dina WebDriver-förfrågningar, t.ex.:
 
 ```ts wdio.conf.ts
 import { Buffer } from 'buffer';
@@ -198,7 +210,6 @@ Funktion som fångar upp HTTP-svarsobjekt efter att ett WebDriver-svar har anlä
 <Option type="Boolean" default="true">
 
 Huruvida SSL-certifikatet inte behöver vara giltigt.
-Det kan anges via miljövariablerna `STRICT_SSL` eller `strict_ssl`.
 
 </Option>
 
@@ -206,8 +217,8 @@ Det kan anges via miljövariablerna `STRICT_SSL` eller `strict_ssl`.
 
 <Option type="Boolean" default="true">
 
-Huruvida [Appiums funktion för direktanslutning](https://appiumpro.com/editions/86-connecting-directly-to-appium-hosts-in-distributed-environments) ska aktiveras.
-Det gör ingenting om svaret inte innehöll rätt nycklar medan flaggan är aktiverad.
+Huruvida [Appiums direktanslutningsfunktion](https://appiumpro.com/editions/86-connecting-directly-to-appium-hosts-in-distributed-environments) ska aktiveras.
+Den gör ingenting om svaret inte innehöll rätt nycklar medan flaggan är aktiverad.
 
 </Option>
 
@@ -215,7 +226,7 @@ Det gör ingenting om svaret inte innehöll rätt nycklar medan flaggan är akti
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
-Sökvägen till roten av cachekatalogen. Denna katalog används för att lagra alla drivrutiner som laddas ner när man försöker starta en session.
+Sökvägen till rotkatalogen för cachen. Denna katalog används för att lagra alla drivrutiner som laddas ner när en session försöker startas.
 
 </Option>
 
@@ -224,7 +235,7 @@ Sökvägen till roten av cachekatalogen. Denna katalog används för att lagra a
 <Option type="String" default="undefined">
 
 För säkrare loggning kan reguljära uttryck som anges med `maskingPatterns` dölja känslig information i loggen.
- - Strängformatet är ett reguljärt uttryck med eller utan flaggor (t.ex. `/.../i`) och kommaseparerat för flera reguljära uttryck.
+ - Strängformatet är ett reguljärt uttryck med eller utan flaggor (t.ex. `/.../i`), kommaseparerat för flera reguljära uttryck.
  - För mer information om maskeringsmönster, se [avsnittet Masking Patterns i WDIO Logger README](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-logger/README.md#masking-patterns).
 
 </Option>
@@ -244,9 +255,9 @@ Följande alternativ (inklusive de som listas ovan) kan användas med WebdriverI
 
 <Option type="String" default="webdriver">
 
-Definiera vilket protokoll du vill använda för din webbläsarautomatisering. För närvarande stöds endast [`webdriver`](https://www.npmjs.com/package/webdriver), eftersom det är den huvudsakliga webbläsarautomatiseringstekniken som WebdriverIO använder.
+Definiera vilket protokoll du vill använda för din webbläsarautomation. För närvarande stöds endast [`webdriver`](https://www.npmjs.com/package/webdriver), eftersom det är den huvudsakliga webbläsarautomationstekniken som WebdriverIO använder.
 
-Om du vill automatisera webbläsaren med en annan automatiseringsteknik, se till att du sätter denna egenskap till en sökväg som pekar på en modul som följer följande gränssnitt:
+Om du vill automatisera webbläsaren med en annan automationsteknik, se till att sätta denna egenskap till en sökväg som pekar på en modul som följer detta gränssnitt:
 
 ```ts
 import type { Capabilities } from '@wdio/types';
@@ -254,14 +265,14 @@ import type { Client, AttachOptions } from 'webdriver';
 
 export default class YourAutomationLibrary {
     /**
-     * Starta en automatiseringssession och returnera en WebdriverIO-[monad](https://github.com/webdriverio/webdriverio/blob/940cd30939864bdbdacb2e94ee6e8ada9b1cc74c/packages/wdio-utils/src/monad.ts)
-     * med respektive automatiseringskommandon. Se paketet [webdriver](https://www.npmjs.com/package/webdriver)
-     * som en referensimplementation
+     * Startar en automationssession och returnerar en WebdriverIO-[monad](https://github.com/webdriverio/webdriverio/blob/940cd30939864bdbdacb2e94ee6e8ada9b1cc74c/packages/wdio-utils/src/monad.ts)
+     * med respektive automationskommandon. Se paketet [webdriver](https://www.npmjs.com/package/webdriver)
+     * som referensimplementation
      *
      * @param {Capabilities.RemoteConfig} options WebdriverIO-alternativ
-     * @param {Function} hook som gör det möjligt att modifiera klienten innan den släpps från funktionen
+     * @param {Function} hook som gör det möjligt att modifiera klienten innan den returneras från funktionen
      * @param {PropertyDescriptorMap} userPrototype låter användaren lägga till anpassade protokollkommandon
-     * @param {Function} customCommandWrapper gör det möjligt att modifiera kommandots exekvering
+     * @param {Function} customCommandWrapper gör det möjligt att modifiera kommandokörningen
      * @returns en WebdriverIO-kompatibel klientinstans
      */
     static newSession(
@@ -283,7 +294,7 @@ export default class YourAutomationLibrary {
 
     /**
      * Ändrar instansens sessions-id och webbläsarens capabilities för den nya sessionen
-     * direkt i det inskickade webbläsarobjektet
+     * direkt i det medskickade webbläsarobjektet
      *
      * @optional
      * @param   {object} instance  objektet vi får från en ny webbläsarsession.
@@ -304,7 +315,7 @@ export default class YourAutomationLibrary {
 
 Förkorta anrop till `url`-kommandot genom att ange en bas-URL.
 - Om din `url`-parameter börjar med `/` läggs `baseUrl` till i början (förutom `baseUrl`-sökvägen, om den har en).
-- Om din `url`-parameter börjar utan ett schema eller `/` (som `some/path`) läggs hela `baseUrl` till direkt i början.
+- Om din `url`-parameter börjar utan schema eller `/` (som `some/path`) läggs hela `baseUrl` till direkt i början.
 
 </Option>
 
@@ -312,7 +323,7 @@ Förkorta anrop till `url`-kommandot genom att ange en bas-URL.
 
 <Option type="Number" default="5000">
 
-Standard-timeout för alla `waitFor*`-kommandon. (Observera det gemena `f` i alternativets namn.) Denna timeout påverkar __endast__ kommandon som börjar med `waitFor*` och deras standardväntetid.
+Standardtimeout för alla `waitFor*`-kommandon. (Observera det gemena `f` i alternativets namn.) Denna timeout påverkar __endast__ kommandon som börjar med `waitFor*` och deras standardväntetid.
 
 För att öka timeouten för ett _test_, se ramverkets dokumentation.
 
@@ -330,7 +341,7 @@ Standardintervall för alla `waitFor*`-kommandon för att kontrollera om ett fö
 
 <Option type="Boolean" default="true">
 
-Gör att kommandot [`$`](/docs/api/browser/$) kastar ett `StrictSelectorError` när den angivna selektorn matchar mer än ett element, istället för att i tysthet använda den första träffen. `$$` påverkas inte.
+Gör att kommandot [`$`](/docs/api/browser/$) kastar ett `StrictSelectorError` när den angivna selektorn matchar mer än ett element, i stället för att tyst använda den första träffen. `$$` påverkas inte.
 
 Du kan välja bort detta för en enskild fråga genom att skicka `{ strict: false }` som andra argument, t.ex. `$('button', { strict: false })`.
 
@@ -342,7 +353,7 @@ Se guiden [Selektorer](/docs/selectors#strict-mode) för mer information.
 
 <Option type="Number" default="10485760 (10MB)">
 
-Maximal storlek på svarskroppen (i byte) som kan returneras när kommandot [`mock`](/docs/api/browser/mock) används. Använd `0` för att inaktivera datainsamling av den övervakade nyttolasten.
+Maximal storlek (i byte) på svarskroppen som kan returneras när kommandot [`mock`](/docs/api/browser/mock) används. Använd `0` för att inaktivera insamling av data från den spionerade nyttolasten.
 
 </Option>
 
@@ -356,7 +367,7 @@ Använd de korta regionbeteckningarna `us` (standard, motsvarar `us-west-1`) ell
 __Obs:__ Detta har endast effekt om du anger alternativen `user` och `key` som är kopplade till ditt Sauce Labs-konto.
 
 </Option>
-*(endast för vm och/eller em/simulatorer, förutom `us-east-4` och `asia-south-2` som endast tillhandahåller riktiga enheter)*
+*(endast för vm och/eller em/simulatorer, förutom `us-east-4` och `asia-south-2` som endast har riktiga enheter)*
 
 ## Testrunner-alternativ
 
@@ -366,7 +377,7 @@ Följande alternativ (inklusive de som listas ovan) är endast definierade för 
 
 <Option type="(String | String[])[]" default="[]">
 
-Definiera specs för testkörning. Du kan antingen ange ett glob-mönster för att matcha flera filer på en gång, eller omsluta ett glob-mönster eller en uppsättning sökvägar i en array för att köra dem inom en enda worker-process. Alla sökvägar betraktas som relativa till konfigurationsfilens sökväg.
+Definiera specs för testkörning. Du kan antingen ange ett glob-mönster för att matcha flera filer samtidigt eller omsluta ett glob-mönster eller en uppsättning sökvägar i en array för att köra dem i en och samma worker-process. Alla sökvägar tolkas som relativa till konfigurationsfilens sökväg.
 
 </Option>
 
@@ -374,7 +385,7 @@ Definiera specs för testkörning. Du kan antingen ange ett glob-mönster för a
 
 <Option type="String[]" default="[]">
 
-Exkludera specs från testkörning. Alla sökvägar betraktas som relativa till konfigurationsfilens sökväg.
+Exkludera specs från testkörningen. Alla sökvägar tolkas som relativa till konfigurationsfilens sökväg.
 
 </Option>
 
@@ -390,7 +401,7 @@ Ett objekt som beskriver olika sviter, som du sedan kan ange med alternativet `-
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
-Samma som avsnittet `capabilities` som beskrivs ovan, men med möjligheten att ange antingen ett [multiremote](/docs/multiremote)-objekt eller flera WebDriver-sessioner i en array för parallell körning.
+Samma som avsnittet `capabilities` som beskrivs ovan, men med möjligheten att ange antingen ett [multi-remote](/docs/multiremote)-objekt eller flera WebDriver-sessioner i en array för parallell körning.
 
 Du kan använda samma leverantörs- och webbläsarspecifika capabilities som definieras [ovan](/docs/configuration#capabilities).
 
@@ -402,9 +413,9 @@ Du kan använda samma leverantörs- och webbläsarspecifika capabilities som def
 
 Maximalt totalt antal parallellt körande workers.
 
-__Obs:__ att det kan vara ett så högt tal som `100` när testerna utförs hos externa leverantörer, till exempel på Sauce Labs maskiner. Där testas inte testerna på en enda maskin, utan snarare på flera virtuella maskiner. Om testerna ska köras på en lokal utvecklingsmaskin, använd ett mer rimligt tal, såsom `3`, `4` eller `5`. I grund och botten är detta antalet webbläsare som kommer att startas samtidigt och köra dina tester parallellt, så det beror på hur mycket RAM-minne din maskin har och hur många andra appar som körs på din maskin.
+__Obs:__ det kan vara ett så högt tal som `100` när testerna körs hos externa leverantörer, som på Sauce Labs maskiner. Där körs testerna inte på en enda maskin, utan på flera virtuella maskiner. Om testerna ska köras på en lokal utvecklingsmaskin, använd ett mer rimligt tal, som `3`, `4` eller `5`. I grund och botten är detta antalet webbläsare som startas samtidigt och kör dina tester parallellt, så det beror på hur mycket RAM din maskin har och hur många andra appar som körs på den.
 
-Du kan också ange `maxInstances` i dina capability-objekt med hjälp av capabilityn `wdio:maxInstances`. Detta begränsar antalet parallella sessioner för just den capabilityn.
+Du kan också ange `maxInstances` i dina capability-objekt med capabilityn `wdio:maxInstances`. Detta begränsar antalet parallella sessioner för just den capabilityn.
 
 </Option>
 
@@ -420,14 +431,14 @@ Maximalt totalt antal parallellt körande workers per capability.
 
 <Option type="Boolean" default="true">
 
-Lägger in WebdriverIO:s globala variabler (t.ex. `browser`, `$` och `$$`) i den globala miljön.
+Infogar WebdriverIO:s globala variabler (t.ex. `browser`, `$` och `$$`) i den globala miljön.
 Om du sätter det till `false` bör du importera från `@wdio/globals`, t.ex.:
 
 ```ts
 import { browser, $, $$, expect } from '@wdio/globals'
 ```
 
-Obs: WebdriverIO hanterar inte injicering av globala variabler som är specifika för testramverk.
+Obs: WebdriverIO hanterar inte infogning av globala variabler som är specifika för testramverket.
 
 </Option>
 
@@ -435,8 +446,32 @@ Obs: WebdriverIO hanterar inte injicering av globala variabler som är specifika
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
-Om du vill att din testkörning ska avbrytas efter ett visst antal misslyckade tester, använd `bail`.
-(Standardvärdet är `0`, vilket kör alla tester oavsett vad.) **Obs:** Ett test i detta sammanhang är alla tester inom en enskild spec-fil (vid användning av Mocha eller Jasmine) eller alla steg inom en feature-fil (vid användning av Cucumber). Om du vill styra bail-beteendet inom tester i en enskild testfil, ta en titt på de tillgängliga alternativen för [ramverk](frameworks).
+Om du vill att din testkörning ska stoppas efter ett visst antal misslyckade tester, använd `bail`.
+(Standardvärdet är `0`, vilket kör alla tester oavsett.) **Obs:** Ett test i detta sammanhang är alla tester i en enskild spec-fil (när Mocha eller Jasmine används) eller alla steg i en feature-fil (när Cucumber används). Om du vill styra bail-beteendet inom tester i en enskild testfil, ta en titt på de tillgängliga [ramverks](frameworks)-alternativen.
+
+</Option>
+
+### globalTimeout
+
+<Option type="Number" default="0 (no limit)">
+
+Maximal tid i millisekunder som testkörningen får ta. Tiden räknas från det ögonblick då den första spec-filen startar, så `onPrepare` och drivrutinsuppsättningen räknas inte in.
+
+När tiden är slut startar WebdriverIO inga fler spec-filer, avslutar WebDriver-sessionerna för de som körs, stoppar deras workers, kör `onComplete`-hooks och avslutar med kod `1`. Spec-filer som stoppades rapporteras som misslyckade och försöks inte igen. Sätt värdet några minuter under timeouten för ditt CI-jobb, så att reporters som genererar sin rapport i `onComplete`, t.ex. Allure-reportern, fortfarande hinner skriva den innan CI-jobbet avbryts. Det ignoreras i watch-läge.
+
+En worker som stoppas får 5 sekunder på sig att slutföra sina hooks och reporters. En spec-fil som väntar på webbläsaren misslyckas vid sitt nästa kommando och rapporterar det felet. En spec-fil som inte väntar på webbläsaren, t.ex. under en lång `browser.pause()`, avbryts som med `Ctrl+C`, och dess reporters kanske inte har skrivit någon rapport för den. Att stoppa körningen kan ta upp till 15 sekunder, så lämna utrymme även för det.
+
+Med ett ramverk som själv kör spec-filerna, t.ex. `vitest`, avbryter WebdriverIO ramverkets körning när tiden är slut. Tester som inte har slutförts rapporteras inte som misslyckade, men körningen avslutas ändå med kod `1`.
+
+```ts
+export const config: WebdriverIO.Config = {
+    // ...
+    // CI-jobbet avbryts efter 60 minuter, lämna 5 minuter för rapportering
+    globalTimeout: 55 * 60 * 1000,
+}
+```
+
+Du kan också ange det på kommandoraden: `npx wdio run wdio.conf.ts --globalTimeout 3300000`.
 
 </Option>
 
@@ -444,7 +479,7 @@ Om du vill att din testkörning ska avbrytas efter ett visst antal misslyckade t
 
 <Option type="Number" default="0">
 
-Antalet gånger en hel spec-fil ska köras om när den misslyckas som helhet.
+Antalet gånger en hel spec-fil ska försökas igen när den misslyckas som helhet.
 
 </Option>
 
@@ -452,7 +487,7 @@ Antalet gånger en hel spec-fil ska köras om när den misslyckas som helhet.
 
 <Option type="Number" default="0">
 
-Fördröjning i sekunder mellan försöken att köra om spec-filen
+Fördröjning i sekunder mellan återförsöken för spec-filen
 
 </Option>
 
@@ -460,7 +495,7 @@ Fördröjning i sekunder mellan försöken att köra om spec-filen
 
 <Option type="Boolean" default="true">
 
-Huruvida spec-filer som körs om ska köras om omedelbart eller skjutas upp till slutet av kön.
+Huruvida spec-filer som ska försökas igen ska köras omedelbart eller skjutas upp till slutet av kön.
 
 </Option>
 
@@ -470,9 +505,9 @@ Huruvida spec-filer som körs om ska köras om omedelbart eller skjutas upp till
 
 Välj vy för loggutdata.
 
-Om det är satt till `false` skrivs loggar från olika testfiler ut i realtid. Observera att detta kan leda till att loggutdata från olika filer blandas när tester körs parallellt.
+Om det sätts till `false` skrivs loggar från olika testfiler ut i realtid. Observera att detta kan leda till att loggutdata från olika filer blandas när de körs parallellt.
 
-Om det är satt till `true` grupperas loggutdata per test-spec och skrivs ut först när test-specen är klar.
+Om det sätts till `true` grupperas loggutdata per test-spec och skrivs endast ut när test-specen är klar.
 
 Som standard är det satt till `false` så att loggar skrivs ut i realtid.
 
@@ -482,7 +517,7 @@ Som standard är det satt till `false` så att loggar skrivs ut i realtid.
 
 <Option type="Boolean" default="true">
 
-Styr om WebdriverIO automatiskt kontrollerar alla soft assertions i slutet av varje test. När det är satt till `true` kontrolleras alla ackumulerade soft assertions automatiskt och gör att testet misslyckas om någon assertion misslyckades. När det är satt till `false` måste du manuellt anropa assert-metoden för att kontrollera soft assertions.
+Styr om WebdriverIO automatiskt utvärderar alla mjuka assertions i slutet av varje test. När det är satt till `true` kontrolleras alla ackumulerade mjuka assertions automatiskt och gör att testet misslyckas om någon assertion misslyckades. När det är satt till `false` måste du anropa `expect.assertSoftFailures()` för att kontrollera mjuka assertions.
 
 </Option>
 
@@ -490,15 +525,42 @@ Styr om WebdriverIO automatiskt kontrollerar alla soft assertions i slutet av va
 
 <Option type="String[]|Object[]" default="[]">
 
-Services tar över en specifik uppgift som du inte vill hantera själv. De förbättrar din testuppsättning nästan utan ansträngning.
+Tjänster tar över en specifik uppgift som du inte vill ta hand om själv. De förbättrar din testuppsättning med nästan ingen ansträngning.
+
+</Option>
+
+### snapshots
+
+<Option type="(String | [String, Object] | Object)[]" default="[]">
+
+Selektor-providers som `wdio session` använder för att bygga elementselektorer. Testrunnern läser inte detta alternativ. Providerns kandidater rangordnas före de inbyggda. En post är något av följande:
+
+- en filsökväg, relativ till konfigurationsfilen, t.ex. `'./selectors/e2e.mjs'`;
+- ett paketnamn, som laddar `<package>/selector-provider`, eller paketets standardexport när det inte har någon sådan export. Ett enkelt namn som `'e2e-tools'` provar först `@wdio/e2e-tools-service/selector-provider` och `wdio-e2e-tools-service/selector-provider`;
+- en `[path, options]`-tupel, t.ex. `['./selectors/e2e.mjs', { attribute: 'data-e2e' }]`. En standardexport som är en funktion anropas med alternativen och returnerar en provider eller en array av providers;
+- ett inline provider-objekt, `{ name, attributes?, candidates?, locator? }`.
+
+[`services`](#services) kontrolleras också efter en `<package>/selector-provider`-export och hoppas över när de inte har någon.
+
+`candidates` och `locator` körs på sidan, så de måste vara självständiga: inga closures över yttre variabler och inga importer. Generatormetoder och metoder med beräknade namn avvisas när sessionen öppnas. En `candidates`-funktion får returnera ett promise; ett som tar längre tid än 2 sekunder bidrar inte med några kandidater.
+
+En `name:arg`-selektor löses upp via providerns `locator` genom `custom$`, så endast en provider med en `locator` accepterar den formen. Varje annan selektor som en `candidates`-funktion returnerar måste vara CSS som matchar exakt ett element; sidan kontrollerar det med `querySelectorAll`, så WebdriverIO-selektorer som `aria/Save` eller XPath tas bort. Returnera dem i stället via `name:arg` och en `locator`. Providernamn måste vara unika över `snapshots`, `services` och `--selector-provider`.
+
+```js
+snapshots: [
+    'e2e-tools',
+    ['./selectors/ui5.mjs', { attribute: 'data-ui5' }],
+    { name: 'e2e', attributes: ['data-e2e'] }
+]
+```
 
 </Option>
 
 ### framework
 
-<Option type="String" default="mocha" values="mocha | jasmine | cucumber">
+<Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
-Definierar testramverket som ska användas av WDIO-testrunnern.
+Definierar vilket testramverk som ska användas av WDIO-testrunnern.
 
 </Option>
 
@@ -506,7 +568,7 @@ Definierar testramverket som ska användas av WDIO-testrunnern.
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
-Specifika ramverksrelaterade alternativ. Se dokumentationen för ramverksadaptern för vilka alternativ som finns tillgängliga. Läs mer om detta under [Ramverk](frameworks).
+Specifika ramverksrelaterade alternativ. Se dokumentationen för ramverksadaptern för vilka alternativ som finns tillgängliga. Läs mer om detta i [Ramverk](frameworks). Med Vitest är nyckeln [`vitestOpts`](./VitestFramework.md#configuration).
 
 </Option>
 
@@ -543,7 +605,7 @@ reporters: [
 
 <Option type="Number" default="100 (ms)">
 
-Bestämmer med vilket intervall reporters ska kontrollera om de är synkroniserade, om de rapporterar sina loggar asynkront (t.ex. om loggar strömmas till en tredjepartsleverantör).
+Bestämmer med vilket intervall reporters ska kontrollera om de är synkroniserade om de rapporterar sina loggar asynkront (t.ex. om loggar strömmas till en tredjepartsleverantör).
 
 </Option>
 
@@ -575,7 +637,7 @@ Aktivera CPU-profilering för worker-processen. Profilen genereras automatiskt n
 
 <Option type="Boolean" default="false">
 
-Aktivera heap-profilering för worker-processen. Ögonblicksbilden genereras automatiskt när worker-processen avslutas (använder sampling heap profiler).
+Aktivera heap-profilering för worker-processen. Ögonblicksbilden genereras automatiskt när worker-processen avslutas (använder en samplande heap-profilerare).
 
 </Option>
 
@@ -583,7 +645,7 @@ Aktivera heap-profilering för worker-processen. Ögonblicksbilden genereras aut
 
 <Option type="String" default="./profiles">
 
-Katalog där CPU-profilerna (`.cpuprofile`) och heap-profilerna (`.heapprofile`) sparas.
+Katalog där CPU-profiler (`.cpuprofile`) och heap-profiler (`.heapprofile`) sparas.
 
 </Option>
 
@@ -591,15 +653,27 @@ Katalog där CPU-profilerna (`.cpuprofile`) och heap-profilerna (`.heapprofile`)
 
 <Option type="String[]" default="[]">
 
-En lista med strängmönster med stöd för glob som talar om för testrunnern att även bevaka andra filer, t.ex. applikationsfiler, när den körs med flaggan `--watch`. Som standard bevakar testrunnern redan alla spec-filer.
+En lista med strängmönster med glob-stöd som talar om för testrunnern att även bevaka andra filer, t.ex. applikationsfiler, när den körs med flaggan `--watch`. Som standard bevakar testrunnern redan alla spec-filer.
 
 </Option>
 
 ### updateSnapshots
 
-<Option type="'new' | 'all' | 'none'" default="none if not provided and tests run in CI, new if not provided, otherwise what's been provided">
+<Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
-Sätt till true om du vill uppdatera dina snapshots. Används helst som en del av en CLI-parameter, t.ex. `wdio run wdio.conf.js --s`.
+Detta alternativ styr hur assertions hanterar saknade eller ändrade snapshots, inklusive inline-snapshots.
+
+- `'new'` lägger till saknade snapshots. En avvikelse från en befintlig snapshot gör att assertionen misslyckas.
+- `'all'` lägger till saknade snapshots och uppdaterar avvikelser.
+- `'none'` lämnar snapshots oförändrade. En saknad eller avvikande snapshot gör att assertionen misslyckas.
+
+```ts title="wdio.conf.ts"
+export const config: WebdriverIO.Config = {
+    updateSnapshots: 'none'
+}
+```
+
+För att avsiktligt uppdatera snapshots, kör `wdio run wdio.conf.ts --updateSnapshots all` (eller `-s all`). Att ange `-s` utan värde väljer `'all'`.
 
 </Option>
 
@@ -631,7 +705,7 @@ Se `tsx`-dokumentationen: https://tsx.is/dev-api/node-cli#custom-tsconfig-json-p
 
 <Option type="Boolean" default="true">
 
-Starta en virtuell skärm för körningen på Linux när varken `DISPLAY` eller `WAYLAND_DISPLAY` är satt. Sätt till `false` när du kör headless eller enbart på en molntjänst eller ett fjärr-grid. Det styr endast om en skärmserver startas: om endast `WAYLAND_DISPLAY` är satt sätter testrunnern ändå `XDG_SESSION_TYPE`, `GDK_BACKEND` och `ELECTRON_OZONE_PLATFORM_HINT` till `wayland` för körningen. Se [Headless & skärmservrar](/docs/headless-and-display-servers).
+Starta en virtuell skärm för körningen på Linux när varken `DISPLAY` eller `WAYLAND_DISPLAY` är satt. Sätt till `false` när du kör headless eller endast på en molntjänst eller ett fjärr-grid. Det styr endast om en skärmserver startas: när endast `WAYLAND_DISPLAY` är satt sätter testrunnern ändå `XDG_SESSION_TYPE`, `GDK_BACKEND` och `ELECTRON_OZONE_PLATFORM_HINT` till `wayland` för körningen. Se [Headless & skärmservrar](/docs/headless-and-display-servers).
 
 </Option>
 
@@ -639,7 +713,7 @@ Starta en virtuell skärm för körningen på Linux när varken `DISPLAY` eller 
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
-Vilken skärmserver som ska startas. `auto` försöker med Weston och faller tillbaka på Xvfb när Weston saknas eller inte lyckas starta. `wayland` och `xvfb` försöker endast med respektive server.
+Vilken skärmserver som ska startas. `auto` provar Weston och faller tillbaka på Xvfb när Weston saknas eller inte kan startas. `wayland` och `xvfb` provar endast den servern.
 
 </Option>
 
@@ -647,7 +721,7 @@ Vilken skärmserver som ska startas. `auto` försöker med Weston och faller til
 
 <Option type="Boolean" default="false">
 
-Installera en saknad skärmserver med systemets pakethanterare när ingen installerad server startar.
+Installera en saknad skärmserver med systemets pakethanterare när ingen installerad startar.
 
 </Option>
 
@@ -655,7 +729,7 @@ Installera en saknad skärmserver med systemets pakethanterare när ingen instal
 
 <Option type="String" default="sudo" values="root | sudo">
 
-Hur den inbyggda installationen körs: `root` installerar endast vid körning som root, `sudo` använder icke-interaktivt `sudo -n` när processen inte körs som root, eller installerar utan det när `sudo` inte är installerat.
+Hur den inbyggda installationen körs: `root` installerar endast när den körs som root, `sudo` använder icke-interaktiv `sudo -n` när den inte körs som root, eller installerar utan det när `sudo` inte är installerat.
 
 </Option>
 
@@ -663,7 +737,7 @@ Hur den inbyggda installationen körs: `root` installerar endast vid körning so
 
 <Option type="String | String[]">
 
-Ett kommando som körs istället för den inbyggda installationen, oförändrat och utan `sudo`. Det körs endast med `displayServerAutoInstall: true`. En sträng körs i ett skal, en array körs utan skal. Med `auto` körs det först för Weston, och igen för Xvfb endast om Weston fortfarande inte är tillgängligt eller inte lyckas starta, och Xvfb fortfarande saknas. Sätt `displayServer` till den server som kommandot installerar för att hoppa över försöket med den andra servern.
+Ett kommando som körs i stället för den inbyggda installationen, som det är och utan `sudo`. Det körs endast med `displayServerAutoInstall: true`. En sträng körs i ett skal, en array körs utan. Med `auto` körs det först för Weston, och igen för Xvfb endast om Weston fortfarande inte är tillgängligt eller inte kan startas, och Xvfb fortfarande saknas. Sätt `displayServer` till den server som kommandot installerar för att hoppa över försöket med den andra servern.
 
 </Option>
 
@@ -693,11 +767,13 @@ Färgdjup för den virtuella skärmen. Endast Xvfb.
 
 ## Hooks
 
-WDIO-testrunnern låter dig ange hooks som utlöses vid specifika tidpunkter i testets livscykel. Detta möjliggör anpassade åtgärder (t.ex. att ta en skärmdump om ett test misslyckas).
+WDIO-testrunnern låter dig ställa in hooks som triggas vid specifika tidpunkter i testets livscykel. Detta möjliggör anpassade åtgärder (t.ex. att ta en skärmdump om ett test misslyckas).
 
 Varje hook har som parameter specifik information om livscykeln (t.ex. information om testsviten eller testet). Läs mer om alla hook-egenskaper i [vår exempelkonfiguration](https://github.com/webdriverio/webdriverio/blob/master/examples/wdio.conf.js#L183-L326).
 
-**Obs:** Vissa hooks (`onPrepare`, `onWorkerStart`, `onWorkerEnd` och `onComplete`) körs i en annan process och kan därför inte dela någon global data med de andra hooks som lever i worker-processen.
+**Obs:** Vissa hooks (`onPrepare`, `onWorkerStart`, `onWorkerEnd` och `onComplete`) körs i en annan process och kan därför inte dela någon global data med de andra hooks som finns i worker-processen.
+
+**Fel som inget test rapporterar:** med Jasmine och Cucumber gör ett promise som avvisas när inget test eller steg körs, innan workern avslutas (till exempel ett kommando utan `await` i den sista `afterEach`-hooken, eller i `after`-hooken), att körningen misslyckas, och workern loggar det som `Unhandled promise rejection that no test reports`. Workern fortsätter, så reporters skriver fortfarande sina rapporter. Om en hook väntar på det promiset avslutas workern 60 sekunder efter sin senaste aktivitet, också med sina rapporter. Ett fel som kastas när inget test eller steg körs (till exempel i en timer) efter att testerna har startat avslutar workern omedelbart, med sina rapporter. När workern avslutas på detta sätt körs inte de hooks som ännu inte har körts (till exempel `after` eller `afterSession`). Innan testerna startar (i hooks `beforeSession` och `before`, eller medan sessionen startar) avslutar ett kastat fel workern omedelbart utan rapporter, eftersom inget test har körts än, och ett promise som avvisas följer reglerna ovan. Medan Mocha-testerna körs hanterar Mocha dessa fel själv: den ignorerar en ohanterad avvisning, och ett fel som kastas efter körningen avslutar workern. Browser runnern (`runner: 'browser'`) använder inte dessa regler.
 
 ### onPrepare
 
@@ -706,31 +782,31 @@ Körs en gång innan alla workers startas.
 Parametrar:
 
 - `config` (`object`): WebdriverIO-konfigurationsobjekt
-- `param` (`object[]`): lista med detaljer om capabilities
+- `param` (`object[]`): lista med capability-detaljer
 
 ### onWorkerStart
 
-Körs innan en worker-process startas och kan användas för att initiera en specifik service för den workern samt för att modifiera körmiljöer asynkront.
+Körs innan en worker-process skapas och kan användas för att initiera en specifik tjänst för den workern samt för att modifiera körmiljöer asynkront.
 
 Parametrar:
 
 - `cid` (`string`): capability-id (t.ex. 0-0)
-- `caps` (`object`): innehåller capabilities för sessionen som kommer att startas i workern
+- `caps` (`object`): innehåller capabilities för sessionen som kommer att skapas i workern
 - `specs` (`string[]`): specs som ska köras i worker-processen
-- `args` (`object`): objekt som kommer att slås samman med huvudkonfigurationen när workern har initierats
+- `args` (`object`): objekt som slås samman med huvudkonfigurationen när workern har initierats
 - `execArgv` (`string[]`): lista med strängargument som skickas till worker-processen
 
 ### onWorkerEnd
 
-Körs direkt efter att en worker-process har avslutats.
+Körs precis efter att en worker-process har avslutats.
 
 Parametrar:
 
 - `cid` (`string`): capability-id (t.ex. 0-0)
-- `exitCode` (`number`): 0 - lyckades, 1 - misslyckades. En worker som avslutades av en signal rapporterar istället `128` + signalnumret, t.ex. `139` för en `SIGSEGV`
+- `exitCode` (`number`): 0 - lyckades, 1 - misslyckades. En worker som avslutades av en signal rapporterar i stället `128` + signalnumret, t.ex. `139` för en `SIGSEGV`
 - `specs` (`string[]`): specs som ska köras i worker-processen
-- `retries` (`number`): antal omkörningar på spec-nivå som använts enligt definitionen i [_"Add retries on a per-specfile basis"_](./Retry.md#add-retries-on-a-per-specfile-basis)
-- `signal` (`string`): signal som avslutade workern, t.ex. `SIGSEGV`, eller `null` om den avslutades av sig själv
+- `retries` (`number`): antal återförsök på spec-nivå som används enligt definitionen i [_"Lägg till återförsök per spec-fil"_](./Retry.md#add-retries-on-a-per-specfile-basis)
+- `signal` (`string`): signalen som avslutade workern, t.ex. `SIGSEGV`, eller `null` om den avslutades av sig själv
 
 ### beforeSession
 
@@ -739,7 +815,7 @@ Körs precis innan webdriver-sessionen och testramverket initieras. Den låter d
 Parametrar:
 
 - `config` (`object`): WebdriverIO-konfigurationsobjekt
-- `caps` (`object`): innehåller capabilities för sessionen som kommer att startas i workern
+- `caps` (`object`): innehåller capabilities för sessionen som kommer att skapas i workern
 - `specs` (`string[]`): specs som ska köras i worker-processen
 
 ### before
@@ -748,7 +824,7 @@ Körs innan testkörningen börjar. Vid denna tidpunkt har du tillgång till all
 
 Parametrar:
 
-- `caps` (`object`): innehåller capabilities för sessionen som kommer att startas i workern
+- `caps` (`object`): innehåller capabilities för sessionen som kommer att skapas i workern
 - `specs` (`string[]`): specs som ska köras i worker-processen
 - `browser` (`object`): instans av den skapade webbläsar-/enhetssessionen
 
@@ -758,70 +834,74 @@ Hook som körs innan sviten startar (endast i Mocha/Jasmine)
 
 Parametrar:
 
-- `suite` (`object`): detaljer om sviten
+- `suite` (`object`): svitdetaljer
 
 ### beforeHook
 
-Hook som körs *innan* en hook inom sviten startar (t.ex. körs innan beforeEach anropas i Mocha)
+Hook som körs *innan* en hook i sviten startar (t.ex. körs innan beforeEach anropas i Mocha)
 
 Parametrar:
 
-- `test` (`object`): detaljer om testet
+- `test` (`object`): testdetaljer
 - `context` (`object`): testkontext (representerar World-objektet i Cucumber)
 
 ### afterHook
 
-Hook som körs *efter* att en hook inom sviten avslutats (t.ex. körs efter att afterEach anropats i Mocha)
+Hook som körs *efter* att en hook i sviten har avslutats (t.ex. körs efter att afterEach har anropats i Mocha)
 
 Parametrar:
 
-- `test` (`object`): detaljer om testet
+- `test` (`object`): testdetaljer
 - `context` (`object`): testkontext (representerar World-objektet i Cucumber)
-- `result` (`object`): hookens resultat (innehåller egenskaperna `error`, `result`, `duration`, `passed`, `retries`)
+- `result` (`object`): hook-resultat (innehåller egenskaperna `error`, `result`, `duration`, `passed`, `retries`)
 
 ### beforeTest
 
-Funktion som körs före ett test (endast i Mocha/Jasmine).
+Funktion som körs före ett test (endast i Mocha, Jasmine och Vitest).
 
 Parametrar:
 
-- `test` (`object`): detaljer om testet
+- `test` (`object`): testdetaljer
 - `context` (`object`): scope-objekt som testet kördes med
+
+I Mocha och Jasmine gör ett kastat [`SevereServiceError`](./CustomServices.md#service-error-handling) i denna hook att testet misslyckas: dess kropp körs inte, medan `afterTest` fortfarande anropas med felet.
 
 ### beforeCommand
 
-Körs innan ett WebdriverIO-kommando exekveras.
+Körs innan ett WebdriverIO-kommando utförs. För ett elementkommando körs den innan WebdriverIO väntar på elementet (se [Automatisk väntan](./AutoWait.md)).
 
 Parametrar:
 
-- `commandName` (`string`): kommandots namn
+- `commandName` (`string`): kommandonamn
 - `args` (`*`): argument som kommandot skulle ta emot
 
 ### afterCommand
 
-Körs efter att ett WebdriverIO-kommando har exekverats.
+Körs efter att ett WebdriverIO-kommando har utförts. För ett elementkommando körs den efter väntan på elementet. När WebdriverIO försöker ett elementkommando igen (till exempel efter ett inaktuellt element) får hooken resultatet eller felet från det sista försöket.
 
 Parametrar:
 
-- `commandName` (`string`): kommandots namn
+- `commandName` (`string`): kommandonamn
 - `args` (`*`): argument som kommandot skulle ta emot
 - `result` (`*`): kommandots resultat
-- `error` (`Error`): felobjekt, om något
+- `error` (`Error`): felobjekt om sådant finns
 
 ### afterTest
 
-Funktion som körs efter att ett test (i Mocha/Jasmine) avslutats.
+Funktion som körs efter att ett test (i Mocha, Jasmine och Vitest) har avslutats. Den körs också efter att ett test har fått timeout. Med Mocha startar nästa test efter att denna hook har avslutats (Mocha väntar på den i upp till ytterligare en timeout för testet, se [Timeouts](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)).
 
 Parametrar:
 
-- `test` (`object`): detaljer om testet
+- `test` (`object`): testdetaljer
 - `context` (`object`): scope-objekt som testet kördes med
 - `result.error` (`Error`): felobjekt om testet misslyckas, annars `undefined`
 - `result.result` (`Any`): returobjekt från testfunktionen
 - `result.duration` (`Number`): testets varaktighet
-- `result.passed` (`Boolean`): true om testet har passerat, annars false
-- `result.retries` (`Object`): information om omkörningar för enskilda tester enligt definitionen för [Mocha och Jasmine](./Retry.md#rerun-single-tests-in-jasmine-or-mocha) samt [Cucumber](./Retry.md#rerunning-in-cucumber), t.ex. `{ attempts: 0, limit: 0 }`, se
-- `result` (`object`): hookens resultat (innehåller egenskaperna `error`, `result`, `duration`, `passed`, `retries`)
+- `result.passed` (`Boolean`): true om testet har lyckats, annars false
+- `result.retries` (`Object`): information om återförsök för enskilda tester enligt definitionen för [Mocha och Jasmine](./Retry.md#rerun-single-tests-in-jasmine-or-mocha) samt [Cucumber](./Retry.md#rerunning-in-cucumber), t.ex. `{ attempts: 0, limit: 0 }`, se
+- `result` (`object`): hook-resultat (innehåller egenskaperna `error`, `result`, `duration`, `passed`, `retries`)
+
+I Mocha och Jasmine gör ett kastat [`SevereServiceError`](./CustomServices.md#service-error-handling) i denna hook att ett test som har lyckats misslyckas, t.ex. om webbläsaren loggade fel under testet. Ett test som redan har misslyckats behåller sitt eget fel, och ett överhoppat test förblir överhoppat. Alla `afterTest`-hooks anropas innan testet markeras som misslyckat, så de får fortfarande `result.passed` som `true`.
 
 ### afterSuite
 
@@ -829,7 +909,7 @@ Hook som körs efter att sviten har avslutats (endast i Mocha/Jasmine)
 
 Parametrar:
 
-- `suite` (`object`): detaljer om sviten
+- `suite` (`object`): svitdetaljer
 
 ### after
 
@@ -837,8 +917,8 @@ Körs efter att alla tester är klara. Du har fortfarande tillgång till alla gl
 
 Parametrar:
 
-- `result` (`number`): 0 - testet passerade, 1 - testet misslyckades
-- `caps` (`object`): innehåller capabilities för sessionen som kommer att startas i workern
+- `result` (`number`): 0 - testet lyckades, 1 - testet misslyckades
+- `caps` (`object`): innehåller capabilities för sessionen som kommer att skapas i workern
 - `specs` (`string[]`): specs som ska köras i worker-processen
 
 ### afterSession
@@ -848,7 +928,7 @@ Körs direkt efter att webdriver-sessionen har avslutats.
 Parametrar:
 
 - `config` (`object`): WebdriverIO-konfigurationsobjekt
-- `caps` (`object`): innehåller capabilities för sessionen som kommer att startas i workern
+- `caps` (`object`): innehåller capabilities för sessionen som kommer att skapas i workern
 - `specs` (`string[]`): specs som ska köras i worker-processen
 
 ### onComplete
@@ -859,7 +939,7 @@ Parametrar:
 
 - `exitCode` (`number`): 0 - lyckades, 1 - misslyckades
 - `config` (`object`): WebdriverIO-konfigurationsobjekt
-- `caps` (`object`): innehåller capabilities för sessionen som kommer att startas i workern
+- `caps` (`object`): innehåller capabilities för sessionen som kommer att skapas i workern
 - `result` (`object`): resultatobjekt som innehåller testresultat
 
 ### onReload
@@ -878,7 +958,7 @@ Körs före en Cucumber-feature.
 Parametrar:
 
 - `uri` (`string`): sökväg till feature-filen
-- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber-featureobjekt
+- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber feature-objekt
 
 ### afterFeature
 
@@ -887,7 +967,7 @@ Körs efter en Cucumber-feature.
 Parametrar:
 
 - `uri` (`string`): sökväg till feature-filen
-- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber-featureobjekt
+- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber feature-objekt
 
 ### beforeScenario
 
@@ -905,8 +985,8 @@ Körs efter ett Cucumber-scenario.
 Parametrar:
 
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): world-objekt som innehåller information om pickle och teststeg
-- `result` (`object`): resultatobjekt som innehåller scenariots resultat
-- `result.passed` (`boolean`): true om scenariot har passerat
+- `result` (`object`): resultatobjekt som innehåller scenarioresultat
+- `result.passed` (`boolean`): true om scenariot har lyckats
 - `result.error` (`string`): felstack om scenariot misslyckades
 - `result.duration` (`number`): scenariots varaktighet i millisekunder
 - `context` (`object`): Cucumber World-objekt
@@ -917,8 +997,8 @@ Körs före ett Cucumber-steg.
 
 Parametrar:
 
-- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): Cucumber-stegobjekt
-- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): Cucumber-scenarioobjekt
+- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): Cucumber steg-objekt
+- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): Cucumber scenario-objekt
 - `context` (`object`): Cucumber World-objekt
 
 ### afterStep
@@ -927,10 +1007,10 @@ Körs efter ett Cucumber-steg.
 
 Parametrar:
 
-- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): Cucumber-stegobjekt
-- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): Cucumber-scenarioobjekt
-- `result`: (`object`): resultatobjekt som innehåller stegets resultat
-- `result.passed` (`boolean`): true om scenariot har passerat
+- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): Cucumber steg-objekt
+- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): Cucumber scenario-objekt
+- `result`: (`object`): resultatobjekt som innehåller stegresultat
+- `result.passed` (`boolean`): true om scenariot har lyckats
 - `result.error` (`string`): felstack om scenariot misslyckades
 - `result.duration` (`number`): scenariots varaktighet i millisekunder
 - `context` (`object`): Cucumber World-objekt
@@ -942,7 +1022,7 @@ Hook som körs innan en WebdriverIO-assertion sker.
 Parametrar:
 
 - `params`: information om assertionen
-- `params.matcherName` (`string`): namnet på den matcher som testet anropade (t.ex. `toHaveTitle`). För ett alias är det aliasets namn (t.ex. `toBeExisting`, inte `toExist`).
+- `params.matcherName` (`string`): namnet på matchern som testet anropade (t.ex. `toHaveTitle`). För ett alias är det aliasets namn (t.ex. `toBeExisting`, inte `toExist`).
 - `params.expectedValue`: värde som skickas till matchern
 - `params.options`: alternativ för assertionen
 
@@ -953,7 +1033,7 @@ Hook som körs efter att en WebdriverIO-assertion har skett.
 Parametrar:
 
 - `params`: information om assertionen
-- `params.matcherName` (`string`): namnet på den matcher som testet anropade (t.ex. `toHaveTitle`). För ett alias är det aliasets namn (t.ex. `toBeExisting`, inte `toExist`).
+- `params.matcherName` (`string`): namnet på matchern som testet anropade (t.ex. `toHaveTitle`). För ett alias är det aliasets namn (t.ex. `toBeExisting`, inte `toExist`).
 - `params.expectedValue`: värde som skickas till matchern
 - `params.options`: alternativ för assertionen
-- `params.result` (`object`): matcherns resultat, med `pass` (`boolean`) och `message()`. `pass` är `true` när värdet matchar det förväntade värdet, även med `.not`: med `.not` passerar assertionen när `pass` är `false`.
+- `params.result` (`object`): matcherns resultat, med `pass` (`boolean`) och `message()`. `pass` är `true` när värdet matchar det förväntade värdet, även med `.not`: med `.not` lyckas assertionen när `pass` är `false`.

@@ -10,7 +10,7 @@ Ao executar testes, o navegador pode registrar informações importantes nas qua
 defaultValue="bidi"
 values={[
     {label: 'Bidi', value: 'bidi'},
-    {label: 'Classic (Descontinuado)', value: 'classic'
+    {label: 'Classic (Deprecated)', value: 'classic'
 }]
 }>
 
@@ -71,7 +71,7 @@ const logMessage = logs.find((log) => log.message.includes('Hello Bidi'))
 expect(logMessage).toBeTruthy()
 ```
 
-Observação: o comando `getLogs` só consegue obter os logs mais recentes do navegador. Ele pode eventualmente descartar mensagens de log se elas ficarem muito antigas.
+Observação: o comando `getLogs` só consegue buscar os logs mais recentes do navegador. Ele pode eventualmente descartar mensagens de log se elas ficarem antigas demais.
 </TabItem>
 
 </Tabs>

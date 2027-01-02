@@ -1,7 +1,7 @@
 ---
 id: ocr-get-element-position-by-text
 title: ocrGetElementPositionByText
-description: "Obtenha a posição de um texto na tela com ocrGetElementPositionByText, usando OCR e correspondência aproximada (fuzzy matching) para encontrá-lo."
+description: "Obtenha a posição na tela de um texto com ocrGetElementPositionByText, usando OCR e correspondência aproximada (fuzzy matching) para encontrá-lo."
 ---
 
 Obtém a posição de um texto na tela. O comando procurará o texto fornecido e tentará encontrar uma correspondência com base na Lógica Fuzzy do [Fuse.js](https://fusejs.io/). Isso significa que, se você fornecer um seletor com um erro de digitação, ou se o texto encontrado não for uma correspondência 100% exata, ele ainda tentará retornar um elemento. Veja os [logs](#logs) abaixo.
@@ -42,7 +42,7 @@ result = {
 ### Logs
 
 ```log
-# Ainda encontrando uma correspondência, mesmo tendo pesquisado por "Start3d" e o texto encontrado ter sido "Started"
+# Ainda encontra uma correspondência, mesmo que tenhamos pesquisado por "Start3d" e o texto encontrado tenha sido "Started"
 [0-0] 2024-05-25T17:29:59.179Z INFO webdriver: COMMAND ocrGetElementPositionByText(<object>)
 ......................
 [0-0] 2024-05-25T17:29:59.993Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "Start3d". The match "Started" with score "85.71%" will be used.
@@ -54,7 +54,7 @@ result = {
 
 <Option type="string" required="yes">
 
-O texto que você deseja procurar para clicar.
+O texto que você deseja pesquisar para clicar.
 
 </Option>
 #### Exemplo
@@ -83,7 +83,7 @@ await browser.ocrGetElementPositionByText({
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Esta é a área de busca na tela onde o OCR precisa procurar o texto. Pode ser um elemento ou um retângulo contendo `x`, `y`, `width` e `height`
+Esta é a área de pesquisa na tela onde o OCR precisa procurar o texto. Pode ser um elemento ou um retângulo contendo `x`, `y`, `width` e `height`
 
 </Option>
 #### Exemplo
@@ -138,7 +138,7 @@ Você pode alterar a lógica fuzzy para encontrar texto com as seguintes opçõe
 
 <Option type="number" default="100" required="no">
 
-Determina o quão próxima a correspondência deve estar da localização fuzzy (especificada por location). Uma correspondência exata de letra que esteja a distance caracteres de distância da localização fuzzy seria pontuada como uma não correspondência completa. Uma distance de 0 exige que a correspondência esteja na localização exata especificada. Uma distance de 1000 exigiria que uma correspondência perfeita estivesse dentro de 800 caracteres da localização para ser encontrada usando um threshold de 0.8.
+Determina o quão próxima a correspondência deve estar da localização fuzzy (especificada por location). Uma correspondência exata de letra que esteja a distance caracteres de distância da localização fuzzy seria pontuada como uma não correspondência completa. Uma distance de 0 exige que a correspondência esteja exatamente na localização especificada. Uma distance de 1000 exigiria que uma correspondência perfeita estivesse a até 800 caracteres da localização para ser encontrada usando um threshold de 0.8.
 
 </Option>
 ##### Exemplo
@@ -156,7 +156,7 @@ await browser.ocrGetElementPositionByText({
 
 <Option type="number" default="0" required="no">
 
-Determina aproximadamente em que parte do texto se espera que o padrão seja encontrado.
+Determina aproximadamente em que parte do texto se espera encontrar o padrão.
 
 </Option>
 ##### Exemplo
@@ -192,7 +192,7 @@ await browser.ocrGetElementPositionByText({
 
 <Option type="boolean" default="false" required="no">
 
-Se a busca deve diferenciar maiúsculas de minúsculas.
+Se a pesquisa deve diferenciar maiúsculas de minúsculas.
 
 </Option>
 ##### Exemplo
@@ -228,7 +228,7 @@ await browser.ocrGetElementPositionByText({
 
 <Option type="number" default="false" required="no">
 
-Quando `true`, a função de correspondência continuará até o final de um padrão de busca, mesmo que uma correspondência perfeita já tenha sido localizada na string.
+Quando `true`, a função de correspondência continuará até o final de um padrão de pesquisa, mesmo que uma correspondência perfeita já tenha sido localizada na string.
 
 </Option>
 ##### Exemplo

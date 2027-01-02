@@ -6,15 +6,15 @@ description: "Scrivi un servizio launcher o worker personalizzato per il testrun
 
 Puoi scrivere il tuo servizio personalizzato per il test runner WDIO per adattarlo alle tue esigenze.
 
-I servizi sono componenti aggiuntivi creati per logiche riutilizzabili, al fine di semplificare i test, gestire la tua suite di test e integrare i risultati. I servizi hanno accesso a tutti gli stessi [hook](/docs/configurationfile) disponibili nel `wdio.conf.js`.
+I servizi sono componenti aggiuntivi creati per logiche riutilizzabili che semplificano i test, gestiscono la tua suite di test e integrano i risultati. I servizi hanno accesso a tutti gli stessi [hook](/docs/configurationfile) disponibili nel `wdio.conf.js`.
 
-Esistono due tipi di servizi che possono essere definiti: un servizio launcher che ha accesso solo agli hook `onPrepare`, `onWorkerStart`, `onWorkerEnd` e `onComplete`, che vengono eseguiti una sola volta per ogni esecuzione dei test, e un servizio worker che ha accesso a tutti gli altri hook e viene eseguito per ogni worker. Nota che non è possibile condividere variabili (globali) tra i due tipi di servizi, poiché i servizi worker vengono eseguiti in un processo (worker) diverso.
+Esistono due tipi di servizi che possono essere definiti: un servizio launcher che ha accesso solo agli hook `onPrepare`, `onWorkerStart`, `onWorkerEnd` e `onComplete`, eseguiti una sola volta per ogni esecuzione dei test, e un servizio worker che ha accesso a tutti gli altri hook e viene eseguito per ogni worker. Nota che non puoi condividere variabili (globali) tra i due tipi di servizi, poiché i servizi worker vengono eseguiti in un processo (worker) diverso.
 
 Un servizio launcher può essere definito come segue:
 
 ```js
 export default class CustomLauncherService {
-    // Se un hook restituisce una promise, WebdriverIO attenderà che quella promise venga risolta per continuare.
+    // Se un hook restituisce una promise, WebdriverIO attenderà che quella promise venga risolta prima di continuare.
     async onPrepare(config, capabilities) {
         // TODO: qualcosa prima dell'avvio di tutti i worker
     }
@@ -27,7 +27,7 @@ export default class CustomLauncherService {
 }
 ```
 
-Mentre un servizio worker dovrebbe essere simile a questo:
+Mentre un servizio worker dovrebbe apparire così:
 
 ```js
 export default class CustomWorkerService {
@@ -60,11 +60,11 @@ export default class CustomWorkerService {
     }
 
     beforeTest(test, context) {
-        // TODO: qualcosa prima di ogni esecuzione di test Mocha/Jasmine
+        // TODO: qualcosa prima dell'esecuzione di ogni test Mocha/Jasmine
     }
 
     beforeScenario(test, context) {
-        // TODO: qualcosa prima di ogni esecuzione di scenario Cucumber
+        // TODO: qualcosa prima dell'esecuzione di ogni scenario Cucumber
     }
 
     // altri hook o metodi personalizzati del servizio ...
@@ -81,7 +81,7 @@ export default CustomWorkerService
 export const launcher = CustomLauncherService
 ```
 
-Se stai usando TypeScript e vuoi assicurarti che i parametri dei metodi hook siano type safe, puoi definire la classe del tuo servizio come segue:
+Se utilizzi TypeScript e vuoi assicurarti che i parametri dei metodi hook siano type safe, puoi definire la tua classe di servizio come segue:
 
 ```ts
 import type { Capabilities, Options, Services } from '@wdio/types'
@@ -101,12 +101,12 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 
 ## Servizi Worker Condizionali
 
-Un servizio può decidere se il suo codice worker è necessario per un'esecuzione dei test o per un determinato worker. Esistono due controlli opzionali:
+Un servizio può decidere se il suo codice worker è necessario per un'esecuzione dei test o per un determinato worker. Ci sono due controlli opzionali:
 
 | Controllo | Dove viene eseguito | Argomenti | Effetto della restituzione di `false` |
 | --- | --- | --- | --- |
-| Export nominato del modulo `shouldLoad` | Processo launcher, dopo l'importazione del modulo del servizio | Configurazione, tutte le capability configurate | Il modulo del servizio non viene importato in nessun worker. Il suo servizio launcher viene comunque eseguito. |
-| Metodo statico del servizio worker `shouldRun` | Processo worker, prima della costruzione del servizio | Opzioni del servizio, capability di quel worker, configurazione | Il servizio worker non viene costruito, quindi nessuno dei suoi hook viene eseguito in quel worker. |
+| Export nominato del modulo `shouldLoad` | Processo launcher, dopo l'importazione del modulo del servizio | Configurazione, tutte le capabilities configurate | Il modulo del servizio non viene importato in nessun worker. Il suo servizio launcher viene comunque eseguito. |
+| Metodo statico del servizio worker `shouldRun` | Processo worker, prima della costruzione del servizio | Opzioni del servizio, capabilities di quel worker, configurazione | Il servizio worker non viene costruito, quindi nessuno dei suoi hook viene eseguito in quel worker. |
 
 Usa `shouldLoad(config, capabilities)` per i moduli di servizio configurati tramite nome o percorso. Si tratta di una decisione a livello di pacchetto: se lo stesso servizio compare più volte con opzioni diverse, il risultato si applica a tutte quelle voci. Ad esempio, un servizio personalizzato che richiede credenziali remote potrebbe esportare:
 
@@ -123,7 +123,7 @@ export default CustomWorkerService
 export const launcher = CustomLauncherService
 ```
 
-Usa `static shouldRun(options, capabilities, config)` per decidere separatamente per ogni voce di servizio e per ogni worker. Funziona anche con classi di servizio personalizzate passate direttamente in `services`. Ad esempio, questo servizio può limitare i propri hook a un browser configurato:
+Usa `static shouldRun(options, capabilities, config)` per decidere separatamente per ogni voce di servizio e per ogni worker. Funziona anche con le classi di servizio personalizzate passate direttamente in `services`. Ad esempio, questo servizio può limitare i suoi hook a un browser configurato:
 
 ```js
 // wdio-custom-service/service.js
@@ -133,20 +133,20 @@ export default class CustomWorkerService {
     }
 
     before(capabilities, specs, browser) {
-        // Viene eseguito solo nei worker che hanno superato shouldRun.
+        // Eseguito solo nei worker che hanno superato shouldRun.
     }
 }
 ```
 
-Con `services: [['custom', { browserName: 'chrome' }]]`, questo servizio worker viene costruito solo per le capability di Chrome, a condizione che anche il controllo `shouldLoad` del pacchetto lo consenta. Il worker deve importare il modulo del servizio per chiamare `shouldRun`; restituire `false` da questo metodo non impedisce tale importazione né influisce sul servizio launcher.
+Con `services: [['custom', { browserName: 'chrome' }]]`, questo servizio worker viene costruito solo per le capabilities di Chrome, a condizione che anche il controllo `shouldLoad` del pacchetto lo consenta. Il worker deve importare il modulo del servizio per chiamare `shouldRun`; restituire `false` da questo metodo non impedisce tale importazione né influisce sul servizio launcher.
 
-Entrambi i controlli possono restituire un booleano o una promise di un booleano. WebdriverIO attende ciascun risultato, e solo `false` disabilita il caricamento o la costruzione. I servizi senza questi controlli mantengono il loro comportamento esistente. Gli oggetti di servizio già costruiti contenenti hook rimangono invariati.
+Entrambi i controlli possono restituire un booleano o una promise di un booleano. WebdriverIO attende ogni risultato, e solo `false` disabilita il caricamento o la costruzione. I servizi senza questi controlli mantengono il loro comportamento esistente. Gli oggetti di servizio già costruiti contenenti hook rimangono invariati.
 
-Se uno dei due controlli genera un'eccezione o viene rifiutato, l'inizializzazione del servizio fallisce con un errore che identifica il servizio. Questo differisce dagli errori generati dagli hook dei servizi, descritti di seguito.
+Se uno dei due controlli lancia un'eccezione o viene rifiutato, l'inizializzazione del servizio fallisce con un errore che identifica il servizio. Questo è diverso dagli errori lanciati dagli hook del servizio, descritti di seguito.
 
 ## Gestione degli Errori del Servizio
 
-Un Error generato durante un hook del servizio verrà registrato nei log mentre il runner continua l'esecuzione. Se un hook nel tuo servizio è critico per la configurazione o la chiusura del test runner, è possibile utilizzare `SevereServiceError`, esposto dal pacchetto `webdriverio`, per arrestare il runner.
+Un Error lanciato durante un hook del servizio verrà registrato nei log mentre il runner continua. Se un hook nel tuo servizio è fondamentale per la configurazione o la chiusura del test runner, è possibile utilizzare il `SevereServiceError` esposto dal pacchetto `webdriverio` per arrestare il runner.
 
 ```js
 import { SevereServiceError } from 'webdriverio'
@@ -162,11 +162,13 @@ export default class CustomServiceLauncher {
 }
 ```
 
+Negli hook `beforeTest` e `afterTest`, un `SevereServiceError` fa fallire il test corrente anziché il runner, che prosegue con il test successivo. Questo vale per i test Mocha e Jasmine eseguiti in Node.js; con il [browser runner](./Runner.md#browser-runner) l'errore viene solo registrato nei log.
+
 ## Importare il Servizio da un Modulo
 
 L'unica cosa da fare ora per utilizzare questo servizio è assegnarlo alla proprietà `services`.
 
-Modifica il tuo file `wdio.conf.js` in modo che sia simile a questo:
+Modifica il tuo file `wdio.conf.js` in modo che appaia così:
 
 ```js
 import CustomService from './service/my.custom.service'
@@ -200,7 +202,7 @@ Per rendere i servizi più facili da utilizzare e da scoprire per la community d
 * L'entry `main` dovrebbe esportare (`export`) un'istanza del servizio
 * Servizi di esempio: [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service)
 
-Seguire lo schema di denominazione consigliato consente di aggiungere i servizi tramite il nome:
+Seguire lo schema di denominazione consigliato permette di aggiungere i servizi tramite il nome:
 
 ```js
 // Aggiungi wdio-custom-service

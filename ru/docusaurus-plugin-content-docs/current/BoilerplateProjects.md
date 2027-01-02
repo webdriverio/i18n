@@ -1,7 +1,7 @@
 ---
 id: boilerplates
 title: Шаблонные проекты
-description: "Ознакомьтесь с шаблонными проектами сообщества для WebdriverIO с Mocha, Jasmine, Cucumber, Electron и мобильными конфигурациями, чтобы быстро создать собственный набор тестов."
+description: "Просмотрите шаблонные проекты сообщества для WebdriverIO с Mocha, Jasmine, Cucumber, Electron и мобильными конфигурациями, чтобы быстро создать собственный набор тестов."
 ---
 
 Со временем наше сообщество разработало несколько проектов, которые вы можете использовать как источник вдохновения для настройки собственного набора тестов.
@@ -10,14 +10,14 @@ description: "Ознакомьтесь с шаблонными проектам�
 
 ## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate)
 
-Наш собственный шаблон для наборов тестов Cucumber. Мы создали для вас более 150 предопределённых определений шагов, так что вы можете сразу начать писать feature-файлы в своём проекте.
+Наш собственный шаблон для наборов тестов Cucumber. Мы создали для вас более 150 предопределённых определений шагов, чтобы вы могли сразу начать писать feature-файлы в своём проекте.
 
 - Фреймворк:
     - Cucumber
     - WebdriverIO
 - Возможности:
-    - Более 150 предопределённых шагов, которые покрывают почти всё, что вам нужно
-    - Интеграция функциональности multi-remote из WebdriverIO
+    - Более 150 предопределённых шагов, покрывающих почти всё, что вам нужно
+    - Интеграция функциональности multi-remote WebdriverIO
     - Собственное демо-приложение
 
 ## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate)
@@ -31,7 +31,7 @@ description: "Ознакомьтесь с шаблонными проектам�
     - Интеграция с Sauce Labs
 
 ## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate)
-Шаблонный проект для запуска тестов WebdriverIO на минимальном Electron-приложении.
+Шаблонный проект для запуска тестов WebdriverIO на минимальном приложении Electron.
 
 - Фреймворки
     - WebdriverIO
@@ -72,11 +72,11 @@ description: "Ознакомьтесь с шаблонными проектам�
 
 ## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js)
 ## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts)
-Автоматически генерирует классы Page Object для WebdriverIO и тестовые спецификации Mocha из файлов Gherkin .feature — сокращая ручной труд, повышая согласованность и ускоряя автоматизацию QA. Этот проект не только генерирует код, совместимый с webdriver.io, но и расширяет все функциональные возможности webdriver.io. Мы создали два варианта: один для пользователей JavaScript, другой для пользователей TypeScript. Но оба проекта работают одинаково.
+Автоматическая генерация классов Page Object WebdriverIO и тестовых спецификаций Mocha из Gherkin-файлов .feature — сокращает ручную работу, повышает согласованность и ускоряет автоматизацию QA. Этот проект не только генерирует код, совместимый с webdriver.io, но и расширяет все функциональные возможности webdriver.io. Мы создали два варианта: один для пользователей JavaScript, другой для пользователей TypeScript. Оба проекта работают одинаково.
 
 ***Как это работает?***
 - Процесс состоит из двух этапов автоматизации:
-- Этап 1: Gherkin в stepMap (генерация файлов stepMap.json)
+- Шаг 1: Gherkin в stepMap (генерация файлов stepMap.json)
   - Генерация файлов stepMap.json:
     - Разбирает файлы .feature, написанные с использованием синтаксиса Gherkin.
     - Извлекает сценарии и шаги.
@@ -84,11 +84,11 @@ description: "Ознакомьтесь с шаблонными проектам�
       - action — выполняемое действие (например, click, setText, assertVisible)
       - selectorName для логического сопоставления
       - selector для DOM-элемента
-      - note для значений или проверок
-- Этап 2: stepMap в код (генерация кода WebdriverIO).
+      - note для значений или утверждений
+- Шаг 2: stepMap в код (генерация кода WebdriverIO).
   Использует stepMap.json для генерации:
   - Базового класса page.js с общими методами и настройкой browser.url().
-  - Совместимых с WebdriverIO классов Page Object Model (POM) для каждой фичи внутри test/pageobjects/.
+  - Совместимых с WebdriverIO классов Page Object Model (POM) для каждой функциональности в каталоге test/pageobjects/.
   - Тестовых спецификаций на основе Mocha.
 - Пример структуры каталогов для JavaScript / TypeScript. Ниже приведена версия для JS, версия для TS имеет такую же структуру.
 ```
@@ -117,41 +117,41 @@ project-root/
 
 - Фреймворк: WDIO-V8 с Cucumber (V8x).
 - Возможности:
-    - Page Objects Model с подходом на основе классов в стиле ES6 /ES7 и поддержкой TypeScript
+    - Модель Page Objects на основе классов в стиле ES6/ES7 с поддержкой TypeScript
     - Примеры использования нескольких селекторов для поиска элемента сразу по более чем одному селектору
     - Примеры запуска в нескольких браузерах и в headless-режиме с использованием Chrome и Firefox
     - Интеграция облачного тестирования с BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest)
     - Примеры чтения/записи данных из MS-Excel для удобного управления тестовыми данными из внешних источников
-    - Поддержка любых РСУБД (Oracle, MySql, TeraData, Vertica и т. д.), выполнение любых запросов / получение наборов результатов и т. д. с примерами для E2E-тестирования
-    - Множественные отчёты (Spec, Xunit/Junit, Allure, JSON) и размещение отчётов Allure и Xunit/Junit на веб-сервере.
+    - Поддержка баз данных для любой РСУБД (Oracle, MySql, TeraData, Vertica и т. д.), выполнение любых запросов / получение наборов результатов и т. д. с примерами для E2E-тестирования
+    - Множество отчётов (Spec, Xunit/Junit, Allure, JSON) и размещение отчётов Allure и Xunit/Junit на веб-сервере.
     - Примеры с демо-приложениями https://search.yahoo.com/  и http://the-internet.herokuapp.com.
-    - Специальные файлы `.config` для BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest) и Appium (для воспроизведения на мобильном устройстве). Для настройки Appium в один клик на локальной машине для iOS и Android см. [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
+    - Файлы `.config` для BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest) и Appium (для воспроизведения на мобильном устройстве). Для настройки Appium в один клик на локальной машине для iOS и Android см. [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
 ## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD)
 
 - Фреймворк: WDIO-V8 с Mocha (V10x).
 - Возможности:
-    -  Page Objects Model с подходом на основе классов в стиле ES6 /ES7 и поддержкой TypeScript
+    -  Модель Page Objects на основе классов в стиле ES6/ES7 с поддержкой TypeScript
     -  Примеры с демо-приложениями https://search.yahoo.com  и http://the-internet.herokuapp.com
     -  Примеры запуска в нескольких браузерах и в headless-режиме с использованием Chrome и Firefox
     -  Интеграция облачного тестирования с BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest)
-    -  Множественные отчёты (Spec, Xunit/Junit, Allure, JSON) и размещение отчётов Allure и Xunit/Junit на веб-сервере.
+    -  Множество отчётов (Spec, Xunit/Junit, Allure, JSON) и размещение отчётов Allure и Xunit/Junit на веб-сервере.
     -  Примеры чтения/записи данных из MS-Excel для удобного управления тестовыми данными из внешних источников
-    -  Примеры подключения к любым РСУБД (Oracle, MySql, TeraData, Vertica и т. д.), выполнения любых запросов / получения наборов результатов и т. д. с примерами для E2E-тестирования
-    -  Специальные файлы `.config` для BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest) и Appium (для воспроизведения на мобильном устройстве). Для настройки Appium в один клик на локальной машине для iOS и Android см. [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
+    -  Примеры подключения к любой РСУБД (Oracle, MySql, TeraData, Vertica и т. д.), выполнения любых запросов / получения наборов результатов и т. д. для E2E-тестирования
+    -  Файлы `.config` для BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest) и Appium (для воспроизведения на мобильном устройстве). Для настройки Appium в один клик на локальной машине для iOS и Android см. [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
 ## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD)
 
 - Фреймворк: WDIO-V8 с Jasmine (V4x).
 - Возможности:
-    -  Page Objects Model с подходом на основе классов в стиле ES6 /ES7 и поддержкой TypeScript
+    -  Модель Page Objects на основе классов в стиле ES6/ES7 с поддержкой TypeScript
     -  Примеры с демо-приложениями https://search.yahoo.com  и http://the-internet.herokuapp.com
     -  Примеры запуска в нескольких браузерах и в headless-режиме с использованием Chrome и Firefox
     -  Интеграция облачного тестирования с BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest)
-    -  Множественные отчёты (Spec, Xunit/Junit, Allure, JSON) и размещение отчётов Allure и Xunit/Junit на веб-сервере.
+    -  Множество отчётов (Spec, Xunit/Junit, Allure, JSON) и размещение отчётов Allure и Xunit/Junit на веб-сервере.
     -  Примеры чтения/записи данных из MS-Excel для удобного управления тестовыми данными из внешних источников
-    -  Примеры подключения к любым РСУБД (Oracle, MySql, TeraData, Vertica и т. д.), выполнения любых запросов / получения наборов результатов и т. д. с примерами для E2E-тестирования
-    -  Специальные файлы `.config` для BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest) и Appium (для воспроизведения на мобильном устройстве). Для настройки Appium в один клик на локальной машине для iOS и Android см. [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
+    -  Примеры подключения к любой РСУБД (Oracle, MySql, TeraData, Vertica и т. д.), выполнения любых запросов / получения наборов результатов и т. д. для E2E-тестирования
+    -  Файлы `.config` для BrowserStack, Sauce Labs, TestMu AI (ранее LambdaTest) и Appium (для воспроизведения на мобильном устройстве). Для настройки Appium в один клик на локальной машине для iOS и Android см. [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
 ## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate)
 
@@ -171,12 +171,12 @@ project-root/
       - Edge
       - Safari
       - Standalone
-    - Параллельный кроссбраузерный запуск
+    - Параллельное кроссбраузерное выполнение
     - Appium
     - Интеграция облачного тестирования с BrowserStack и Sauce Labs
     - Сервис Docker
     - Сервис обмена данными
-    - Отдельные файлы конфигурации для каждого сервиса
+    - Отдельные конфигурационные файлы для каждого сервиса
     - Управление тестовыми данными и их чтение по типу пользователя
     - Отчёты
       - Dot
@@ -184,7 +184,7 @@ project-root/
       - Multiple cucumber html report со скриншотами при сбоях
     - Пайплайны Gitlab для репозитория Gitlab
     - Github Actions для репозитория Github
-    - Docker compose для настройки docker hub
+    - Docker Compose для настройки Docker Hub
     - Тестирование доступности с помощью AXE
     - Визуальное тестирование с помощью Applitools
     - Механизм логирования
@@ -197,16 +197,16 @@ project-root/
     - Cucumber (v8)
 
 - Возможности
-    - Содержит пример тестового сценария на cucumber
-    - Интегрированные cucumber html-отчёты со встроенными видео при сбоях
-    - Интегрированные сервисы Lambdatest и CircleCI
+    - Содержит пример тестового сценария на Cucumber
+    - Интегрированные HTML-отчёты Cucumber со встроенными видео при сбоях
+    - Интегрированные сервисы TestMu AI (ранее LambdaTest) и CircleCI
     - Интегрированное визуальное тестирование, тестирование доступности и API
-    - Интегрированная функциональность электронной почты
-    - Интегрированный s3 bucket для хранения и получения тестовых отчётов
+    - Интегрированная функциональность работы с электронной почтой
+    - Интегрированный бакет S3 для хранения и получения тестовых отчётов
 
 ## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/)
 
-Шаблонный проект [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io), который поможет вам начать приёмочное тестирование ваших веб-приложений с использованием последних версий WebdriverIO, Mocha и Serenity/JS.
+Шаблонный проект [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io), который поможет вам начать приёмочное тестирование веб-приложений с использованием последних версий WebdriverIO, Mocha и Serenity/JS.
 
 - Фреймворки
     - WebdriverIO (v8)
@@ -217,14 +217,14 @@ project-root/
 - Возможности
     - [Паттерн Screenplay](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)
     - Автоматические скриншоты при сбое теста, встроенные в отчёты
-    - Настройка непрерывной интеграции (CI) с помощью [GitHub Actions](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/blob/main/.github/workflows/main.yml)
-    - [Демонстрационные отчёты Serenity BDD](https://serenity-js.github.io/serenity-js-mocha-webdriverio-template/), опубликованные на GitHub Pages
+    - Настройка непрерывной интеграции (CI) с использованием [GitHub Actions](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/blob/main/.github/workflows/main.yml)
+    - [Демо-отчёты Serenity BDD](https://serenity-js.github.io/serenity-js-mocha-webdriverio-template/), опубликованные на GitHub Pages
     - TypeScript
     - ESLint
 
 ## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/)
 
-Шаблонный проект [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io), который поможет вам начать приёмочное тестирование ваших веб-приложений с использованием последних версий WebdriverIO, Cucumber и Serenity/JS.
+Шаблонный проект [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io), который поможет вам начать приёмочное тестирование веб-приложений с использованием последних версий WebdriverIO, Cucumber и Serenity/JS.
 
 - Фреймворки
     - WebdriverIO (v8)
@@ -235,8 +235,8 @@ project-root/
 - Возможности
     - [Паттерн Screenplay](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)
     - Автоматические скриншоты при сбое теста, встроенные в отчёты
-    - Настройка непрерывной интеграции (CI) с помощью [GitHub Actions](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/blob/main/.github/workflows/main.yml)
-    - [Демонстрационные отчёты Serenity BDD](https://serenity-js.github.io/serenity-js-mocha-webdriverio-template/), опубликованные на GitHub Pages
+    - Настройка непрерывной интеграции (CI) с использованием [GitHub Actions](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/blob/main/.github/workflows/main.yml)
+    - [Демо-отчёты Serenity BDD](https://serenity-js.github.io/serenity-js-mocha-webdriverio-template/), опубликованные на GitHub Pages
     - TypeScript
     - ESLint
 
@@ -250,7 +250,7 @@ project-root/
     - Облачная интеграция с [Headspin](https://www.headspin.io/)
     - Поддержка Page Object Model
     - Содержит примеры сценариев, написанных в декларативном стиле BDD
-    - Интегрированные cucumber html-отчёты
+    - Интегрированные HTML-отчёты Cucumber
 
 # Шаблонные проекты v7
 ---
@@ -279,11 +279,11 @@ project-root/
         - WebView
         - Входа в систему
         - Форм
-        - Свайпа
+        - Свайпов
         - Браузеров
 
 ## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler)
-ATDD веб-тесты с Mocha, WebdriverIO v6 с PageObject
+ATDD веб-тесты с Mocha, WebdriverIO v6 и PageObject
 
 - Фреймворки
   - WebdriverIO (v7)
@@ -293,7 +293,7 @@ ATDD веб-тесты с Mocha, WebdriverIO v6 с PageObject
   - Интеграция с Sauce Labs через [Sauce Service](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sauce-service/README.md)
   - Отчёт Allure
   - Автоматическое создание скриншотов для упавших тестов
-  - Пример для CircleCI
+  - Пример CircleCI
   - ESLint
 
 ## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha)
@@ -313,7 +313,7 @@ ATDD веб-тесты с Mocha, WebdriverIO v6 с PageObject
     -   Prettier
     -   Husky
     -   Пример Github Actions
-    -   Отчёт Allure (скриншоты при сбое)
+    -   Отчёт Allure (скриншоты при сбоях)
 
 ## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master)
 
@@ -327,14 +327,14 @@ ATDD веб-тесты с Mocha, WebdriverIO v6 с PageObject
 Шаблонный проект для:
 
 - Сбора сетевых логов
-- Перехвата всех вызовов GET/POST или конкретного REST API
+- Перехвата всех GET/POST-вызовов или конкретного REST API
 - Проверки параметров запроса
 - Проверки параметров ответа
 - Сохранения всех ответов в отдельный файл
 
 ## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git)
 
-Шаблонный проект для запуска тестов appium для нативных приложений и мобильных браузеров с использованием cucumber v7 и wdio v7 по паттерну Page Object.
+Шаблонный проект для запуска тестов Appium для нативных приложений и мобильных браузеров с использованием Cucumber v7 и WDIO v7 с паттерном Page Object.
 
 - Фреймворки
     - WebdriverIO v7
@@ -346,41 +346,41 @@ ATDD веб-тесты с Mocha, WebdriverIO v6 с PageObject
     - Браузер Chrome на Android
     - Браузер Safari на iOS
     - Page Object Model
-    - Содержит примеры тестовых сценариев на cucumber
+    - Содержит примеры тестовых сценариев на Cucumber
     - Интеграция с multiple cucumber html reports
 
 ## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate)
 
-Это шаблонный проект, который показывает, как запускать тесты webdriverio для веб-приложений с использованием последних версий WebdriverIO и фреймворка Cucumber. Этот проект задуман как базовый образ, на примере которого можно понять, как запускать тесты WebdriverIO в docker
+Это шаблонный проект, который показывает, как запускать тесты WebdriverIO для веб-приложений с использованием последних версий WebdriverIO и фреймворка Cucumber. Этот проект задуман как базовый образ, который поможет вам разобраться, как запускать тесты WebdriverIO в Docker.
 
 Этот проект включает:
 
 - DockerFile
-- Проект cucumber
+- Проект Cucumber
 
 Подробнее: [Блог на Medium](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
 
 ## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate)
 
-Это шаблонный проект, который показывает, как запускать тесты electronJS с помощью WebdriverIO. Этот проект задуман как базовый образ, на примере которого можно понять, как запускать тесты electronJS с WebdriverIO.
+Это шаблонный проект, который показывает, как запускать тесты electronJS с помощью WebdriverIO. Этот проект задуман как базовый образ, который поможет вам разобраться, как запускать тесты WebdriverIO для electronJS.
 
 Этот проект включает:
 
 - Пример приложения electronjs
-- Примеры тестовых скриптов cucumber
+- Примеры тестовых скриптов Cucumber
 
 Подробнее: [Блог на Medium](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
 
 ## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate)
 
-Это шаблонный проект, который показывает, как автоматизировать Windows-приложения с помощью winappdriver и WebdriverIO. Этот проект задуман как базовый образ, на примере которого можно понять, как запускать тесты с windappdriver и WebdriverIO.
+Это шаблонный проект, который показывает, как автоматизировать Windows-приложения с помощью winappdriver и WebdriverIO. Этот проект задуман как базовый образ, который поможет вам разобраться, как запускать тесты winappdriver и WebdriverIO.
 
 Подробнее: [Блог на Medium](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
 
 ## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate)
 
 
-Это шаблонный проект, который показывает, как использовать возможность multi-remote в webdriverio с последней версией WebdriverIO и фреймворком Jasmine. Этот проект задуман как базовый образ, на примере которого можно понять, как запускать тесты WebdriverIO в docker
+Это шаблонный проект, который показывает, как использовать возможность multi-remote в WebdriverIO с последней версией WebdriverIO и фреймворком Jasmine. Этот проект задуман как базовый образ, который поможет вам разобраться, как запускать тесты WebdriverIO в Docker.
 
 Этот проект использует:
      - chromedriver
@@ -389,7 +389,7 @@ ATDD веб-тесты с Mocha, WebdriverIO v6 с PageObject
 
 ## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium)
 
-Шаблонный проект для запуска тестов appium на реальных устройствах Roku с использованием mocha по паттерну Page Object.
+Шаблонный проект для запуска тестов Appium на реальных устройствах Roku с использованием Mocha и паттерна Page Object.
 
 - Фреймворки
     - WebdriverIO Async v7
@@ -415,16 +415,16 @@ PoC-проект для E2E multi-remote тестов на Cucumber, а такж
 - Возможности:
     - E2E-тесты на основе Cucumber
     - Тесты, управляемые данными, на основе Mocha
-    - Только веб-тесты — локально, а также на облачных платформах
-    - Только мобильные тесты — на локальных, а также удалённых облачных эмуляторах (или устройствах)
-    - Веб + мобильные тесты — multi-remote — локально, а также на облачных платформах
+    - Только веб-тесты — локально и на облачных платформах
+    - Только мобильные тесты — на локальных и удалённых облачных эмуляторах (или устройствах)
+    - Веб + мобильные тесты — multi-remote — локально и на облачных платформах
     - Интеграция нескольких отчётов, включая Allure
     - Тестовые данные (JSON / XLSX) обрабатываются глобально, чтобы записывать данные (созданные на лету) в файл после выполнения тестов
-    - Github workflow для запуска тестов и загрузки отчёта allure
+    - Рабочий процесс Github для запуска тестов и загрузки отчёта Allure
 
 ## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate)
 
-Это шаблонный проект, который показывает, как запускать webdriverio в режиме multi-remote с использованием сервисов appium и chromedriver в последней версии WebdriverIO.
+Это шаблонный проект, который показывает, как запускать WebdriverIO в режиме multi-remote с использованием Appium и сервиса chromedriver с последней версией WebdriverIO.
 
 - Фреймворки
   - WebdriverIO (v9)

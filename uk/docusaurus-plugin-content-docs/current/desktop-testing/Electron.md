@@ -1,48 +1,48 @@
 ---
 id: electron
 title: Electron
-description: Тестування застосунків Electron за допомогою WebdriverIO
+description: "Тестуйте застосунки Electron за допомогою сервісу WebdriverIO Electron, який налаштовує Chromedriver, визначає бінарний файл вашого застосунку та дозволяє мокати API Electron."
 ---
 
-Electron - це фреймворк для створення настільних додатків за допомогою JavaScript, HTML і CSS. Вбудовуючи Chromium і Node.js у свій бінарний файл, Electron дозволяє підтримувати одну кодову базу JavaScript і створювати кросплатформні додатки, які працюють на Windows, macOS і Linux — без необхідності володіння навичками нативної розробки.
+Electron — це фреймворк для створення десктопних застосунків за допомогою JavaScript, HTML та CSS. Завдяки вбудовуванню Chromium і Node.js у свій бінарний файл, Electron дозволяє підтримувати одну кодову базу JavaScript і створювати кросплатформні застосунки, які працюють на Windows, macOS та Linux — досвід нативної розробки не потрібен.
 
-WebdriverIO надає інтегрований сервіс, який спрощує взаємодію з вашим Electron додатком і робить його тестування дуже простим. Переваги використання WebdriverIO для тестування Electron додатків:
+WebdriverIO надає інтегрований сервіс, який спрощує взаємодію з вашим застосунком Electron і робить його тестування дуже простим. Переваги використання WebdriverIO для тестування застосунків Electron:
 
 - 🚗 автоматичне налаштування необхідного Chromedriver
-- 📦 автоматичне виявлення шляху до вашого Electron додатку - підтримує [Electron Forge](https://www.electronforge.io/) та [Electron Builder](https://www.electron.build/)
-- 🧩 доступ до Electron API у ваших тестах
-- 🕵️ мокінг Electron API через API, подібний до Vitest
+- 📦 автоматичне визначення шляху до вашого застосунку Electron — підтримує [Electron Forge](https://www.electronforge.io/) та [Electron Builder](https://www.electron.build/)
+- 🧩 доступ до API Electron у ваших тестах
+- 🕵️ мокування API Electron через API, подібний до Vitest
 
-Вам потрібно лише кілька простих кроків, щоб почати. Подивіться просте покрокове відео для початківців з каналу [WebdriverIO YouTube](https://www.youtube.com/@webdriverio):
+Щоб розпочати, вам потрібно виконати лише кілька простих кроків. Перегляньте це просте покрокове відео-посібник для початку роботи з YouTube-каналу [WebdriverIO](https://www.youtube.com/@webdriverio):
 
 <LiteYouTubeEmbed
     id="iQNxTdWedk0"
     title="Getting Started with ElectronJS Testing in WebdriverIO"
 />
 
-Або слідуйте інструкціям у наступному розділі.
+Або скористайтеся посібником у наступному розділі.
 
 ## Початок роботи
 
-Щоб ініціювати новий проект WebdriverIO, виконайте:
+Щоб створити новий проєкт WebdriverIO, виконайте:
 
 ```sh
 npm create wdio@latest ./
 ```
 
-Майстер встановлення проведе вас через цей процес. Переконайтеся, що ви вибрали _"Desktop Testing - of Electron Applications"_, коли вас запитають, який тип тестування ви хочете виконувати. Після цього вкажіть шлях до вашого скомпільованого Electron додатку, наприклад, `./dist`, потім просто залиште налаштування за замовчуванням або змініть відповідно до ваших уподобань.
+Майстер встановлення проведе вас через весь процес. Коли вас запитають, який тип тестування ви бажаєте виконувати, оберіть _"Desktop Testing - of Electron, Tauri, or macOS Applications"_, а потім оберіть _Electron_ у запиті щодо фреймворку. Після цього вкажіть шлях до вашого скомпільованого застосунку Electron, наприклад `./dist`, а далі просто залиште значення за замовчуванням або змініть їх відповідно до ваших уподобань.
 
-Майстер налаштування встановить усі необхідні пакети та створить `wdio.conf.js` або `wdio.conf.ts` з необхідною конфігурацією для тестування вашого додатку. Якщо ви погодитеся на автоматичне створення тестових файлів, ви зможете запустити свій перший тест за допомогою `npm run wdio`.
+Майстер конфігурації встановить усі необхідні пакети та створить `wdio.conf.js` або `wdio.conf.ts` з необхідною конфігурацією для тестування вашого застосунку. Якщо ви погодитеся на автоматичну генерацію тестових файлів, ви зможете запустити свій перший тест за допомогою `npm run wdio`.
 
 ## Ручне налаштування
 
-Якщо ви вже використовуєте WebdriverIO у своєму проекті, ви можете пропустити майстер встановлення і просто додати наступні залежності:
+Якщо ви вже використовуєте WebdriverIO у своєму проєкті, ви можете пропустити майстер встановлення та просто додати такі залежності:
 
 ```sh
-npm install --save-dev wdio-electron-service
+npm install --save-dev @wdio/electron-service
 ```
 
-Потім ви можете використовувати наступну конфігурацію:
+Потім ви можете використати таку конфігурацію:
 
 ```ts
 // wdio.conf.ts
@@ -57,4 +57,4 @@ export const config: WebdriverIO.Config = {
 
 Ось і все 🎉
 
-Дізнайтеся більше про те, [як налаштувати Electron Service](/docs/desktop-testing/electron/configuration), [як мокати Electron API](/docs/desktop-testing/electron/mocking) і [як отримати доступ до Electron API](/docs/desktop-testing/electron/api).
+Дізнайтеся більше про те, [як налаштувати Electron Service](/docs/desktop-testing/electron/configuration), [як мокати API Electron](/docs/desktop-testing/electron/api-reference) та [як отримати доступ до API Electron](/docs/desktop-testing/electron/api).

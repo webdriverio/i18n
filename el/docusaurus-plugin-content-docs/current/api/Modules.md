@@ -1,9 +1,10 @@
 ---
 id: modules
 title: Ενότητες
+description: Οι ενότητες που δημοσιεύει το WebdriverIO στο NPM και σε άλλα μητρώα για τη δημιουργία του δικού σας πλαισίου αυτοματισμού.
 ---
 
-Το WebdriverIO δημοσιεύει διάφορες ενότητες (modules) στο NPM και σε άλλα μητρώα, τις οποίες μπορείτε να χρησιμοποιήσετε για να δημιουργήσετε το δικό σας πλαίσιο αυτοματοποίησης. Δείτε περισσότερη τεκμηρίωση σχετικά με τους τύπους εγκατάστασης του WebdriverIO [εδώ](/docs/setuptypes).
+Το WebdriverIO δημοσιεύει διάφορες ενότητες στο NPM και σε άλλα μητρώα, τις οποίες μπορείτε να χρησιμοποιήσετε για να δημιουργήσετε το δικό σας πλαίσιο αυτοματισμού. Δείτε περισσότερη τεκμηρίωση για τους τύπους εγκατάστασης του WebdriverIO [εδώ](/docs/setuptypes).
 
 ## `webdriver` και `devtools`
 
@@ -71,7 +72,7 @@ await WebDriver.reloadSession(client)
 
 ## `webdriverio`
 
-Όπως και με τα πακέτα πρωτοκόλλου (`webdriver` και `devtools`), μπορείτε επίσης να χρησιμοποιήσετε τα APIs του πακέτου WebdriverIO για τη διαχείριση συνεδριών. Τα APIs μπορούν να εισαχθούν χρησιμοποιώντας `import { remote, attach, multiRemote } from 'webdriverio` και περιλαμβάνουν την ακόλουθη λειτουργικότητα:
+Παρόμοια με τα πακέτα πρωτοκόλλου (`webdriver` και `devtools`), μπορείτε επίσης να χρησιμοποιήσετε τα APIs του πακέτου WebdriverIO για τη διαχείριση συνεδριών. Τα APIs μπορούν να εισαχθούν χρησιμοποιώντας `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` και περιέχουν την ακόλουθη λειτουργικότητα:
 
 #### `remote(options, modifier)`
 
@@ -119,11 +120,11 @@ const newBrowser = await attach(browser)
 
 #### `multiRemote(multiRemoteOptions)`
 
-Εκκινεί ένα στιγμιότυπο multi-remote, το οποίο σας επιτρέπει να ελέγχετε πολλαπλές συνεδρίες μέσα σε ένα μόνο στιγμιότυπο. Δείτε τα [παραδείγματα multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) για συγκεκριμένες περιπτώσεις χρήσης.
+Ξεκινά ένα στιγμιότυπο multi-remote, το οποίο σας επιτρέπει να ελέγχετε πολλές συνεδρίες μέσα σε ένα μόνο στιγμιότυπο. Δείτε τα [παραδείγματα multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) για συγκεκριμένες περιπτώσεις χρήσης.
 
 ##### Παράμετροι
 
-- `multiRemoteOptions`: ένα αντικείμενο με κλειδιά που αντιπροσωπεύουν το όνομα του προγράμματος περιήγησης και τις αντίστοιχες [Επιλογές WebdriverIO](/docs/configuration#webdriverio).
+- `multiRemoteOptions`: ένα αντικείμενο με κλειδιά που αντιπροσωπεύουν το όνομα του browser και τις [Επιλογές WebdriverIO](/docs/configuration#webdriverio) του.
 
 ##### Επιστρέφει
 
@@ -149,9 +150,39 @@ console.log(await matrix.getTitle())
 // επιστρέφει ['Google', 'JSON']
 ```
 
+#### `attachMultiRemote(attachOptions, { automationProtocol })`
+
+Συνδέει ένα στιγμιότυπο multi-remote σε συνεδρίες που εκτελούνται ήδη, π.χ. για την επαναχρησιμοποίηση των συνεδριών μιας προηγούμενης κλήσης `multiRemote`. Εάν ένα στιγμιότυπο αποτύχει να συνδεθεί, η συνάρτηση απορρίπτεται με αυτό το σφάλμα και οι συνεδρίες παραμένουν ανοιχτές: ανήκουν στον καλούντα. Τα στιγμιότυπα που συνδέθηκαν κλείνουν τη σύνδεσή τους WebDriver Bidi.
+
+##### Παράμετροι
+
+- `attachOptions`: ένα αντικείμενο με κλειδιά που αντιπροσωπεύουν το όνομα του browser και τις επιλογές [`attach`](#attachattachoptions) της συνεδρίας τους (τουλάχιστον `sessionId`)
+- `automationProtocol` (προαιρετικό): πρωτόκολλο αυτοματισμού του στιγμιότυπου multi-remote, όπως για το `multiRemote`
+
+##### Επιστρέφει
+
+- Αντικείμενο [Browser](/docs/api/browser) με τα συνδεδεμένα στιγμιότυπα, με τη σειρά του `attachOptions`
+
+##### Παράδειγμα
+
+```js
+import { multiRemote, attachMultiRemote } from 'webdriverio'
+
+const matrix = await multiRemote({
+    myChromeBrowser: { capabilities: { browserName: 'chrome' } },
+    myFirefoxBrowser: { capabilities: { browserName: 'firefox' } }
+})
+
+const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
+    const { sessionId, capabilities, options } = matrix.getInstance(name)
+    return [name, { sessionId, capabilities, options }]
+}))
+const sameMatrix = await attachMultiRemote(attachOptions)
+```
+
 #### `Key`
 
-Ένα αντικείμενο που περιέχει σταθερές ειδικών χαρακτήρων για χρήση με την εντολή [`browser.keys`](/docs/api/browser/keys). Αυτές οι σταθερές αντιπροσωπεύουν ειδικά πλήκτρα που μπορούν να σταλούν στο πρόγραμμα περιήγησης, όπως τα `Enter`, `Tab`, `Escape`, τα πλήκτρα βέλους, τα πλήκτρα λειτουργιών και άλλα.
+Ένα αντικείμενο που περιέχει σταθερές ειδικών χαρακτήρων για χρήση με την εντολή [`browser.keys`](/docs/api/browser/keys). Αυτές οι σταθερές αντιπροσωπεύουν ειδικά πλήκτρα που μπορούν να σταλούν στον browser, όπως `Enter`, `Tab`, `Escape`, πλήκτρα βέλους, πλήκτρα λειτουργιών και άλλα.
 
 ##### Παράδειγμα
 
@@ -161,7 +192,7 @@ import { Key } from 'webdriverio'
 // Πάτημα του πλήκτρου Enter
 await browser.keys(Key.Enter)
 
-// Χρήση του Ctrl+A για επιλογή όλων (λειτουργεί σε όλες τις πλατφόρμες)
+// Χρήση Ctrl+A για επιλογή όλων (λειτουργεί σε όλες τις πλατφόρμες)
 await browser.keys([Key.Ctrl, 'a'])
 
 // Πλοήγηση με τα πλήκτρα βέλους
@@ -202,7 +233,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 | `Key.End` | Πλήκτρο End |
 | `Key.Home` | Πλήκτρο Home |
 | `Key.ArrowLeft` | Πλήκτρο Αριστερού Βέλους |
-| `Key.ArrowUp` | Πλήκτρο Πάνω Βέλους |
+| `Key.ArrowUp` | Πλήκτρο Επάνω Βέλους |
 | `Key.ArrowRight` | Πλήκτρο Δεξιού Βέλους |
 | `Key.ArrowDown` | Πλήκτρο Κάτω Βέλους |
 | `Key.Insert` | Πλήκτρο Insert |
@@ -212,8 +243,8 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 | Σταθερά | Περιγραφή |
 |----------|-------------|
-| `Key.Semicolon` | Πλήκτρο Ελληνικού Ερωτηματικού (;) |
-| `Key.Equals` | Πλήκτρο Ίσον |
+| `Key.Semicolon` | Πλήκτρο ελληνικού ερωτηματικού (;) |
+| `Key.Equals` | Πλήκτρο ίσον (=) |
 
 **Πλήκτρα Αριθμητικού Πληκτρολογίου:**
 
@@ -241,7 +272,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 :::info Πλήκτρα Τροποποίησης για Όλες τις Πλατφόρμες
 
-Η σταθερά `Key.Ctrl` παρέχει έναν βολικό τρόπο χρήσης του πλήκτρου τροποποίησης "control" σε διαφορετικά λειτουργικά συστήματα. Στο macOS αντιστοιχεί στο πλήκτρο `Command`, ενώ σε Windows και Linux αντιστοιχεί στο πλήκτρο `Control`. Αυτό είναι χρήσιμο όταν γράφετε τεστ που πρέπει να λειτουργούν σε πολλαπλές πλατφόρμες, π.χ. για λειτουργίες επιλογής όλων (`Ctrl+A`), αντιγραφής (`Ctrl+C`) ή επικόλλησης (`Ctrl+V`).
+Η σταθερά `Key.Ctrl` παρέχει έναν βολικό τρόπο χρήσης του πλήκτρου τροποποίησης "control" σε διαφορετικά λειτουργικά συστήματα. Στο macOS, αντιστοιχεί στο πλήκτρο `Command`, ενώ σε Windows και Linux αντιστοιχεί στο πλήκτρο `Control`. Αυτό είναι χρήσιμο κατά τη συγγραφή δοκιμών που πρέπει να λειτουργούν σε πολλές πλατφόρμες, π.χ. για λειτουργίες επιλογής όλων (`Ctrl+A`), αντιγραφής (`Ctrl+C`) ή επικόλλησης (`Ctrl+V`).
 
 :::
 
@@ -272,11 +303,11 @@ const Launcher = require('@wdio/cli').default
 </TabItem>
 </Tabs>
 
-Μετά από αυτό, δημιουργήστε ένα στιγμιότυπο του launcher και εκτελέστε το τεστ.
+Στη συνέχεια, δημιουργήστε ένα στιγμιότυπο του launcher και εκτελέστε τη δοκιμή.
 
 #### `Launcher(configPath, opts)`
 
-Ο constructor της κλάσης `Launcher` αναμένει το URL του αρχείου ρυθμίσεων και ένα αντικείμενο `opts` με ρυθμίσεις που θα αντικαταστήσουν αυτές του αρχείου ρυθμίσεων.
+Ο κατασκευαστής της κλάσης `Launcher` αναμένει το URL του αρχείου ρυθμίσεων και ένα αντικείμενο `opts` με ρυθμίσεις που θα αντικαταστήσουν εκείνες του αρχείου ρυθμίσεων.
 
 ##### Παράμετροι
 
@@ -299,17 +330,17 @@ wdio.run().then((exitCode) => {
 })
 ```
 
-Η εντολή `run` επιστρέφει ένα [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Αυτό επιλύεται (resolved) αν τα τεστ εκτελέστηκαν επιτυχώς ή απέτυχαν, και απορρίπτεται (rejected) αν ο launcher δεν μπόρεσε να ξεκινήσει την εκτέλεση των τεστ.
+Η εντολή `run` επιστρέφει ένα [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Αυτό επιλύεται εάν οι δοκιμές εκτελέστηκαν επιτυχώς ή απέτυχαν, και απορρίπτεται εάν ο launcher δεν μπόρεσε να ξεκινήσει την εκτέλεση των δοκιμών.
 
 ## `@wdio/browser-runner`
 
-Όταν εκτελείτε unit ή component τεστ χρησιμοποιώντας τον [browser runner](/docs/runner#browser-runner) του WebdriverIO, μπορείτε να εισάγετε βοηθητικά εργαλεία mocking για τα τεστ σας, π.χ.:
+Κατά την εκτέλεση δοκιμών μονάδας ή δοκιμών components με τον [browser runner](/docs/runner#browser-runner) του WebdriverIO, μπορείτε να εισαγάγετε βοηθητικά εργαλεία mocking για τις δοκιμές σας, π.χ.:
 
 ```ts
 import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 ```
 
-Οι ακόλουθες ονομασμένες εξαγωγές (named exports) είναι διαθέσιμες:
+Οι ακόλουθες ονομασμένες εξαγωγές είναι διαθέσιμες:
 
 #### `fn`
 
@@ -321,7 +352,7 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 #### `mock`
 
-Μέθοδος για mocking ενός αρχείου ή μιας ενότητας εξάρτησης.
+Μέθοδος για mocking αρχείου ή ενότητας εξάρτησης.
 
 ##### Παράμετροι
 
@@ -350,7 +381,7 @@ mock('lodash', (origModuleFactory) => {
 
 ##### Παράμετροι
 
-- `moduleName`: όνομα της ενότητας της οποίας θα αναιρεθεί το mock.
+- `moduleName`: όνομα της ενότητας για την οποία θα αναιρεθεί το mock.
 
 ##### Παράδειγμα
 
