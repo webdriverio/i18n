@@ -24,6 +24,9 @@ const FRONTMATTER_REGEX = /^---\r?\n([\s\S]*?)\r?\n---(?=\r?\n|$)/m
 const EMPTY_DESCRIPTION_REGEX = /^\s*description\s*:\s*(?:null|~|""|'')?\s*$/i
 const EMPTY_FRONTMATTER_FIELD_REGEX = /^\s*(id|title|description|sidebar_label|custom_edit_url)\s*:\s*(?:null|~|""|'')?\s*$/m
 const REQUIRED_FRONTMATTER_KEY_REGEX = /^\s*(?:id|title)\s*:\s*\S+/m
+// the translated fields: a translation can start with a YAML indicator (@, `, …) or
+// contain ": ", which is not valid YAML without quotes (es WhyWebdriverIO, hi AISteps)
+const TRANSLATED_FIELD_REGEX = /^(title|description|sidebar_label):[ \t]*(.*?)[ \t]*$/
 const MAX_TOKENS = 128 * 1000
 // I18N_BATCH_CHECK_INTERVAL: a shorter interval, for tests
 const BATCH_CHECK_INTERVAL = Number(process.env.I18N_BATCH_CHECK_INTERVAL ?? 5000) // 5 seconds
@@ -93,6 +96,7 @@ export function sanitizeMarkdown(text: string): string {
     const cleanedFrontmatterLines = match[1]
         .split(/\r?\n/)
         .filter((line) => !EMPTY_DESCRIPTION_REGEX.test(line))
+        .map(quoteTranslatedField)
 
     const restOfDocument = text.slice(match.index + match[0].length)
     const normalized = [
@@ -103,6 +107,36 @@ export function sanitizeMarkdown(text: string): string {
 
     validateFrontmatter(normalized)
     return normalized
+}
+
+/**
+ * Write a one-line translated field (title, description, sidebar_label) as a
+ * double-quoted YAML string, so the translated text is always valid YAML.
+ * A JSON string is a valid YAML double-quoted string.
+ */
+function quoteTranslatedField(line: string): string {
+    const match = TRANSLATED_FIELD_REGEX.exec(line)
+    // a block value (">", "|") continues on the next lines: keep it
+    if (!match || !match[2] || /^[>|]/.test(match[2])) {
+        return line
+    }
+    const [, key, value] = match
+    return `${key}: ${JSON.stringify(unquote(value))}`
+}
+
+function unquote(value: string): string {
+    if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
+        try {
+            return JSON.parse(value) as string
+        } catch {
+            // inner quotes without a backslash: take the text between the outer quotes
+            return value.slice(1, -1)
+        }
+    }
+    if (value.length >= 2 && value.startsWith("'") && value.endsWith("'")) {
+        return value.slice(1, -1).replaceAll("''", "'")
+    }
+    return value
 }
 
 /**
