@@ -50,7 +50,7 @@ jobs:
           ANTHROPIC_WORKSPACE_ID: wrkspc_01KceKZg6Uw5NoZNzjAuky6C
 
       - name: Validate translations
-        run: npm test
+        run: npm run test:translations
 
       - name: Configure Git
         run: |
