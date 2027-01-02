@@ -56,3 +56,21 @@ export const LANGUAGES_TO_TRANSLATE = {
     vi: 'Vietnamese',
     ko: 'Korean'
 } as const;
+
+/**
+ * The languages to translate: all of them, or only the ones in a
+ * comma-separated list (LANGUAGES env), for example to split a large first run
+ */
+export function selectLanguages (value?: string): string[] {
+    const all = Object.keys(LANGUAGES_TO_TRANSLATE)
+    const wanted = (value ?? '').split(',').map((language) => language.trim()).filter(Boolean)
+    if (wanted.length === 0) {
+        return all
+    }
+    for (const language of wanted) {
+        if (!all.includes(language)) {
+            throw new Error(`unknown language "${language}", use one of: ${all.join(', ')}`)
+        }
+    }
+    return all.filter((language) => wanted.includes(language))
+}
