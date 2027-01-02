@@ -162,7 +162,16 @@ export async function fetchGeneratedDocs () {
         const relativePath = path.relative(webdriverioDocs, sourcePath)
         const targetPath = path.join(ROOT_DIR, 'en', 'docusaurus-plugin-content-docs', 'current', relativePath)
         await fs.mkdir(path.dirname(targetPath), { recursive: true })
-        await fs.copyFile(sourcePath, targetPath)
+        await fs.writeFile(targetPath, normalizeGeneratedDoc(await fs.readFile(sourcePath, 'utf-8')), 'utf-8')
     }))
     console.log('Downloaded generated docs successfully!')
+}
+
+/**
+ * remove what changes on each docs:generate run without a change of the page:
+ * the build time of the WebDriver BiDi page, else its cache hash changes and
+ * it is translated again each night
+ */
+export function normalizeGeneratedDoc (content: string): string {
+    return content.replace(/^Last Updated: .*\n(\n)?/m, '')
 }

@@ -2,6 +2,15 @@ name: Translation Process
 
 on:
   workflow_dispatch:
+    inputs:
+      generated-docs:
+        description: Also translate the generated pages (API, protocols, plugin READMEs) of webdriverio main
+        type: boolean
+        default: false
+      languages:
+        description: Only these languages, comma-separated (for example "ar,de,es"). Empty for all.
+        type: string
+        default: ''
   schedule:
     - cron: '0 0 * * *'
 
@@ -12,7 +21,56 @@ permissions:
   id-token: write
 
 jobs:
+  generate-docs:
+    # the nightly run takes the generated pages only when the repository variable
+    # TRANSLATE_GENERATED_DOCS is 'true': the first run of all of them is too long
+    # for one job, so split it first with manual runs (inputs.languages)
+    if: (github.event_name == 'schedule' && vars.TRANSLATE_GENERATED_DOCS == 'true') || inputs.generated-docs
+    runs-on: ubuntu-latest
+    # webdriverio's dependencies install here, with a read-only token and no
+    # OIDC token: not in the job that pushes and calls the Anthropic API
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout webdriverio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: webdriverio/webdriverio
+          path: webdriverio
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: webdriverio/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: webdriverio/.nvmrc
+          check-latest: true
+
+      - name: Generate the English docs
+        working-directory: webdriverio
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm run docs:generate:en
+        env:
+          DOCS_ENGLISH_ONLY: '1'
+
+      - name: Upload the generated pages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: generated-docs
+          path: webdriverio/website/docs/**/_*.md
+          if-no-files-found: error
+          retention-days: 1
+
   translate:
+    needs: generate-docs
+    # also when generate-docs is skipped or failed: the written pages are still translated
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
 
     steps:
@@ -31,6 +89,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Download the generated pages
+        if: needs.generate-docs.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated-docs
+          # outside the checkout, so "git add ." does not take them
+          path: ${{ runner.temp }}/webdriverio/website/docs
+
       - name: Run translation process
         id: translation
         # exit code 2: some files were not translated. The translated files are still
@@ -48,6 +114,9 @@ jobs:
           ANTHROPIC_ORGANIZATION_ID: ff46c39b-07e4-4fba-a40c-6139fed8b41b
           ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01U8aywUxXyMbmnowxzTcrHa
           ANTHROPIC_WORKSPACE_ID: wrkspc_01KceKZg6Uw5NoZNzjAuky6C
+          # src/download.ts reads <WEBDRIVERIO_DOCS>/website/docs/**/_*.md; empty: skipped
+          WEBDRIVERIO_DOCS: ${{ needs.generate-docs.result == 'success' && format('{0}/webdriverio', runner.temp) || '' }}
+          LANGUAGES: ${{ inputs.languages }}
 
       - name: Validate translations
         run: npm run test:translations
@@ -73,8 +142,8 @@ jobs:
           exit 1
 
   alert:
-    needs: translate
-    # a failed translate job (translation or push)
+    needs: [generate-docs, translate]
+    # a failed job: docs generation, translation or push
     if: failure()
     runs-on: ubuntu-latest
     # Only gh runs here: no checkout, no npm code.
