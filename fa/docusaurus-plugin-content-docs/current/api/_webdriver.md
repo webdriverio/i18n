@@ -1843,7 +1843,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::info
 
-این دستور پروتکل در متد مناسب زیر جاسازی شده است: [executeAsync](/docs/api/browser/executeAsync). توصیه می‌شود به جای آن از این دستور استفاده کنید.
+این دستور پروتکل در متد مناسب زیر جاسازی شده است: [execute](/docs/api/browser/execute). توصیه می‌شود به جای آن از این دستور استفاده کنید.
 
 :::
 

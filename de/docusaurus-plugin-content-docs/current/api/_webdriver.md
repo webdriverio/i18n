@@ -1962,7 +1962,7 @@ Der Execute Async Script Befehl führt JavaScript als anonyme Funktion aus. Im G
 
 :::info
 
-Dieser Protokollbefehl ist in der folgenden praktischen Methode eingebettet: [executeAsync](/docs/api/browser/executeAsync). Es wird empfohlen, stattdessen diesen Befehl zu verwenden.
+Dieser Protokollbefehl ist in der folgenden praktischen Methode eingebettet: [execute](/docs/api/browser/execute). Es wird empfohlen, stattdessen diesen Befehl zu verwenden.
 
 :::
 

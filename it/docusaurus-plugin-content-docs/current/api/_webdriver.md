@@ -1843,7 +1843,7 @@ Il comando Execute Async Script fa eseguire JavaScript come una funzione anonima
 
 :::info
 
-Questo comando di protocollo è incorporato nel seguente metodo conveniente: [executeAsync](/docs/api/browser/executeAsync). Si consiglia di utilizzare questo comando.
+Questo comando di protocollo è incorporato nel seguente metodo conveniente: [execute](/docs/api/browser/execute). Si consiglia di utilizzare questo comando.
 
 :::
 

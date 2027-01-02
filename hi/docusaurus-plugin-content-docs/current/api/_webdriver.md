@@ -1843,7 +1843,7 @@ The Execute Async Script command causes JavaScript to execute as an anonymous fu
 
 :::info
 
-This protocol command is embedded in the following convenient method: [executeAsync](/docs/api/browser/executeAsync). It is recommended to use this command instead.
+This protocol command is embedded in the following convenient method: [execute](/docs/api/browser/execute). It is recommended to use this command instead.
 
 :::
 

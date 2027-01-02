@@ -1843,7 +1843,7 @@ La commande Execute Async Script amène JavaScript à exécuter en tant que fonc
 
 :::info
 
-Cette commande de protocole est intégrée dans la méthode pratique suivante: [executeAsync](/docs/api/browser/executeAsync). Il est recommandé d'utiliser cette commande à la place.
+Cette commande de protocole est intégrée dans la méthode pratique suivante: [execute](/docs/api/browser/execute). Il est recommandé d'utiliser cette commande à la place.
 
 :::
 

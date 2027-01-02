@@ -1843,7 +1843,7 @@ Komenda Execute Async Script powoduje wykonanie JavaScriptu jako funkcji anonimo
 
 :::info
 
-Ta komenda protokołu jest osadzona w następującej wygodnej metodzie: [executeAsync](/docs/api/browser/executeAsync). Zalecane jest używanie tej komendy zamiast protokołu.
+Ta komenda protokołu jest osadzona w następującej wygodnej metodzie: [execute](/docs/api/browser/execute). Zalecane jest używanie tej komendy zamiast protokołu.
 
 :::
 

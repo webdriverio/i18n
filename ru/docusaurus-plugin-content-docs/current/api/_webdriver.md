@@ -1843,7 +1843,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::info
 
-Эта команда протокола встроена в следующий удобный метод: [executeAsync](/docs/api/browser/executeAsync). Рекомендуется использовать эту команду вместо протокольной.
+Эта команда протокола встроена в следующий удобный метод: [execute](/docs/api/browser/execute). Рекомендуется использовать эту команду вместо протокольной.
 
 :::
 

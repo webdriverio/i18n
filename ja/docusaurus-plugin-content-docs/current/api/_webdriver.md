@@ -1843,7 +1843,7 @@ Execute Async Scriptコマンドは、JavaScriptを匿名関数として実行�
 
 :::info
 
-このプロトコルコマンドは、以下の便利なメソッドに組み込まれています：[executeAsync](/docs/api/browser/executeAsync)。代わりにこのコマンドを使用することをお勧めします。
+このプロトコルコマンドは、以下の便利なメソッドに組み込まれています：[execute](/docs/api/browser/execute)。代わりにこのコマンドを使用することをお勧めします。
 
 :::
 

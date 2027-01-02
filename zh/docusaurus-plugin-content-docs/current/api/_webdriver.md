@@ -1843,7 +1843,7 @@ Execute Async Script 命令使 JavaScript 作为匿名函数执行。与 Execute
 
 :::info
 
-此协议命令嵌入在以下便捷方法中：[executeAsync](/docs/api/browser/executeAsync)。建议使用此命令替代。
+此协议命令嵌入在以下便捷方法中：[execute](/docs/api/browser/execute)。建议使用此命令替代。
 
 :::
 
