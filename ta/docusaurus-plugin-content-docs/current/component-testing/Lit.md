@@ -6,7 +6,7 @@ description: "Lit web components-க்காக WebdriverIO browser runner-ஐ 
 
 Lit என்பது வேகமான, இலகுவான web components-ஐ உருவாக்குவதற்கான ஒரு எளிய library ஆகும். WebdriverIO-வின் [shadow DOM selectors](/docs/selectors#deep-selectors) காரணமாக, Lit web components-ஐ WebdriverIO மூலம் சோதிப்பது மிகவும் எளிது. ஒரே ஒரு command மூலம் shadow roots-க்குள் nested ஆக உள்ள elements-ஐ நீங்கள் query செய்யலாம்.
 
-## அமைப்பு
+## அமைப்பு {#setup}
 
 உங்கள் Lit project-இல் WebdriverIO-வை அமைக்க, எங்கள் component testing ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். Lit web components ஒரு compiler மூலம் இயங்க வேண்டிய அவசியமில்லை, அவை தூய web component மேம்பாடுகள் என்பதால், Lit-க்கு உங்களுக்கு preset தேவையில்லை.
 
@@ -16,7 +16,7 @@ Lit என்பது வேகமான, இலகுவான web components-
 npx wdio run ./wdio.conf.js
 ```
 
-## Tests எழுதுதல்
+## Tests எழுதுதல் {#writing-tests}
 
 உங்களிடம் பின்வரும் Lit component இருப்பதாக வைத்துக்கொள்வோம்:
 

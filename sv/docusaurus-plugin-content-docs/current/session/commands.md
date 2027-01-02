@@ -13,7 +13,7 @@ Alla åtgärder i `wdio session`. Globala flaggor gäller för alla. Samma text 
 npx wdio session <action> [arguments] [flags]
 ```
 
-## Globala flaggor
+## Globala flaggor {#global-flags}
 
 | Flagga | Beskrivning |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 Avslutningskoder: 0 lyckat, 1 åtgärden eller din kod misslyckades, 2 användningsfel, 3 saknat beroende eller saknade inloggningsuppgifter, 4 ingen session med det namnet.
 
-## `open`
+## `open` {#open}
 
 Starta en session: webbläsare, android, ios, macos, windows, electron, tauri, dioxus eller en wdio-konfigurationsfil.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 Se även: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 Avsluta sessionen och stoppa dess daemon.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 Se även: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 Lista körande sessioner.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 Se även: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 Visa sessionsdetaljer.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 Se även: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 Stäng och öppna igen med samma mål och flaggor.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 Se även: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 Avslutas med 0 om sessionen körs, 4 om inte.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 Se även: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 Kör WebdriverIO-kod från stdin, -e eller en fil.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 Se även: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 Lista projekthjälpare från .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 Se även: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 Tillgänglighets-snapshot med refs. Gäller webb, native mobil, native desktop.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 Se även: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 Läs sidans text som Markdown. Gäller webb.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 Se även: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 Sök efter text i en ny snapshot. Gäller webb, native mobil, native desktop.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 Se även: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 Jämför en ny snapshot med den föregående. Gäller webb, native mobil, native desktop.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 Se även: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 Spara en PNG av viewporten, ett element eller hela sidan. Gäller webb, native mobil, native desktop.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 Se även: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 Spara den aktuella sidan som PDF. Gäller webb.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 Se även: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 Spara sidans HTML eller appens XML. Gäller webb, native mobil, native desktop.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 Se även: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 Läs text, html, värde, ett attribut, titeln, URL:en, ett antal eller en ruta. Gäller webb.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 Se även: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 Kontrollera om ett element är synligt, aktiverat eller markerat. Gäller webb.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 Se även: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 Skriv ut konsol-, sidfel-, nätverks- och enhetsloggar sedan senaste anropet. Gäller webb, native mobil.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 Se även: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 Öppna en URL. Gäller webb.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 Se även: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 Gå bakåt. Gäller webb.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 Se även: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 Gå framåt. Gäller webb.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 Se även: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 Ladda om sidan. Gäller webb.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 Se även: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 Vänta på ett element, en text, en URL, ett laddningstillstånd, ett villkor eller några millisekunder. Gäller webb.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 Se även: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 Klicka på ett element. Gäller webb, native mobil, native desktop.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 Se även: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 Tryck på ett element (mobil). Gäller native mobil.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 Se även: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 Ersätt värdet i ett inmatningsfält. Gäller webb, native mobil, native desktop.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 Se även: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 Skriv i ett element eller i elementet som har fokus. Gäller webb, native mobil, native desktop.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 Se även: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 Tryck på tangenter, t.ex. Enter, Control+a. Gäller webb, native desktop.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 Se även: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 Välj ett alternativ i en `<select>`. Gäller webb.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 Se även: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 Ange en fil i ett filinmatningsfält. Gäller webb.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 Se även: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 Flytta pekaren över ett element. Gäller webb, native desktop.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 Se även: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 Ge fokus till ett element. Gäller webb.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 Se även: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 Markera en kryssruta eller alternativknapp. Gäller webb.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 Se även: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 Avmarkera en kryssruta. Gäller webb.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 Se även: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 Dra ett element till ett annat. Gäller webb, native mobil, native desktop.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 Se även: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 Rulla ett element in i vyn eller rulla sidan. Gäller webb.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 Se även: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 Svep på skärmen (mobil). Gäller native mobil.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 Se även: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 Långtryck på ett element (mobil). Gäller native mobil.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 Se även: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 Lista, öppna, växla eller stäng flikar. Gäller webb.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 Se även: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 Lista eller växla fönster. Gäller webb, native desktop.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 Se även: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 Växla in i en iframe, till föräldern eller till toppen. Gäller webb.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 Se även: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 Lista eller växla native-/webview-kontexter. Gäller native mobil.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 Se även: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 Acceptera, avvisa eller rapportera en öppen dialog. Gäller webb, native mobil.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 Se även: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 Starta, avsluta, installera eller fråga efter en app. Gäller native mobil, native desktop.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 Se även: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 Öppna en djuplänk. Gäller native mobil.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 Se även: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 Rotera enheten. Gäller native mobil.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 Dölj skärmtangentbordet. Gäller native mobil.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 Skicka appen till bakgrunden. Gäller native mobil.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 Se även: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 Lås enheten. Gäller native mobil.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 Se även: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 Lås upp enheten. Gäller native mobil.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 Se även: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 Ange geografisk position. Gäller webb, native mobil.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 Se även: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 Emulera en enhet, viewport, nätverk, cpu, klocka eller ett BiDi-emuleringsområde. Gäller webb.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 Se även: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 Lista fångade nätverksförfrågningar (BiDi). Gäller webb.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 Se även: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 Mocka svar för ett URL-mönster (BiDi). Gäller webb.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 Se även: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 Ta bort mockar. Gäller webb.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 Se även: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 Hämta, ange eller rensa cookies. Gäller webb.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 Se även: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 Hämta, ange eller rensa localStorage (eller sessionStorage). Gäller webb.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 Se även: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 Spara eller läs in cookies och lagring. Gäller webb.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 Se även: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 Visuella snapshots via @wdio/visual-service. Gäller webb, native mobil, native desktop.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 Se även: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 Spela in varje steg med skärmdumpar och snapshots.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 Se även: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 Spela in en video. Gäller webb, native mobil.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 Se även: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 Skriv ut de inspelade stegen.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 Se även: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 Generera en spec från historiken.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 Se även: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 Fortsätt ett test som pausats av wdio run --debug=agent.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 Se även: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 Kontrollera din miljö.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 Se även: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 Skriv ut agent-skill.
 

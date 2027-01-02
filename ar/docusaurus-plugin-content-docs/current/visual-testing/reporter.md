@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # الاستخدام
 
-## بناء التقرير المرئي
+## بناء التقرير المرئي {#building-the-visual-report}
 
 بمجرد تشغيل اختباراتك المرئية وإنشائها لملف `output.json`، يمكنك بناء التقرير المرئي باستخدام واجهة سطر الأوامر (CLI) أو المطالبات التفاعلية.
 
-### استخدام واجهة سطر الأوامر (CLI)
+### استخدام واجهة سطر الأوامر (CLI) {#cli-usage}
 
 يمكنك استخدام أمر CLI لإنشاء التقرير عن طريق تشغيل:
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### الخيارات المطلوبة:
+#### الخيارات المطلوبة: {#required-options}
 
 -   `--jsonOutput`: المسار النسبي لملف `output.json` الذي أنشأته خدمة الاختبار المرئي. هذا المسار نسبي إلى المجلد الذي تنفّذ منه الأمر.
 -   `--reportFolder`: المجلد النسبي الذي سيتم تخزين التقرير المُنشأ فيه. هذا المسار أيضًا نسبي إلى المجلد الذي تنفّذ منه الأمر.
 
-#### الخيارات الاختيارية:
+#### الخيارات الاختيارية: {#optional-options}
 
 -   `--logLevel`: اضبطه على `debug` للحصول على سجلات مفصلة، وهو مفيد بشكل خاص لاستكشاف الأخطاء وإصلاحها.
 
-#### مثال
+#### مثال {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### عرض التقرير
+#### عرض التقرير {#viewing-the-report}
 
 :::warning
 فتح `path/to/report/index.html` مباشرةً في المتصفح **دون تقديمه من خادم محلي** **لن** يعمل.
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 يمكنك الآن عرض التقرير عن طريق فتح عنوان URL المقدم في متصفحك.
 
-### استخدام المطالبات التفاعلية
+### استخدام المطالبات التفاعلية {#using-interactive-prompts}
 
 بدلًا من ذلك، يمكنك تشغيل الأمر التالي والإجابة على المطالبات لإنشاء التقرير:
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### عرض التقرير
+#### عرض التقرير {#viewing-the-report-1}
 
 :::warning
 فتح `path/to/report/index.html` مباشرةً في المتصفح **دون تقديمه من خادم محلي** **لن** يعمل.

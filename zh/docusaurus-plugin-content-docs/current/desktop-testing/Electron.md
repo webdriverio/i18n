@@ -22,7 +22,7 @@ WebdriverIO 提供了一个集成服务，可简化与 Electron 应用的交互�
 
 或者按照下一节中的指南操作。
 
-## 入门
+## 入门 {#getting-started}
 
 要初始化一个新的 WebdriverIO 项目，请运行：
 
@@ -34,7 +34,7 @@ npm create wdio@latest ./
 
 配置向导将安装所有必需的包，并创建一个包含测试应用程序所需配置的 `wdio.conf.js` 或 `wdio.conf.ts` 文件。如果你同意自动生成一些测试文件，就可以通过 `npm run wdio` 运行你的第一个测试。
 
-## 手动设置
+## 手动设置 {#manual-setup}
 
 如果你的项目中已经在使用 WebdriverIO，可以跳过安装向导，只需添加以下依赖项：
 

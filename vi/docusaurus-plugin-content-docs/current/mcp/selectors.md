@@ -12,7 +12,7 @@ Máy chủ WebdriverIO MCP hỗ trợ nhiều chiến lược bộ chọn (selec
 
 :::
 
-## Bộ chọn Web
+## Bộ chọn Web {#web-selectors}
 
 Đối với tự động hóa trình duyệt, máy chủ MCP hỗ trợ tất cả các bộ chọn tiêu chuẩn của WebdriverIO. Các bộ chọn được sử dụng phổ biến nhất bao gồm:
 
@@ -26,11 +26,11 @@ Máy chủ WebdriverIO MCP hỗ trợ nhiều chiến lược bộ chọn (selec
 
 Để xem ví dụ chi tiết và các phương pháp hay nhất, hãy xem tài liệu [Selectors](/docs/selectors).
 
-## Bộ chọn di động
+## Bộ chọn di động {#mobile-selectors}
 
 Bộ chọn di động hoạt động trên cả nền tảng iOS và Android thông qua Appium.
 
-### Accessibility ID (Khuyến nghị)
+### Accessibility ID (Khuyến nghị) {#accessibility-id-recommended}
 
 Accessibility ID là **bộ chọn đa nền tảng đáng tin cậy nhất**. Chúng hoạt động trên cả iOS và Android và ổn định qua các bản cập nhật ứng dụng.
 
@@ -52,9 +52,9 @@ Luôn ưu tiên accessibility ID khi có sẵn. Chúng mang lại:
 - Cải thiện khả năng truy cập (accessibility) cho ứng dụng của bạn
 :::
 
-### Bộ chọn Android
+### Bộ chọn Android {#android-selectors}
 
-#### UiAutomator
+#### UiAutomator {#uiautomator}
 
 Bộ chọn UiAutomator mạnh mẽ và nhanh trên Android.
 
@@ -81,7 +81,7 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### Resource ID
+#### Resource ID {#resource-id}
 
 Resource ID cung cấp cách nhận dạng phần tử ổn định trên Android.
 
@@ -93,7 +93,7 @@ id=com.example.app:id/login_button
 id=login_button
 ```
 
-#### XPath (Android)
+#### XPath (Android) {#xpath-android}
 
 XPath hoạt động trên Android nhưng chậm hơn UiAutomator.
 
@@ -111,9 +111,9 @@ XPath hoạt động trên Android nhưng chậm hơn UiAutomator.
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
-### Bộ chọn iOS
+### Bộ chọn iOS {#ios-selectors}
 
-#### Predicate String
+#### Predicate String {#predicate-string}
 
 iOS Predicate String nhanh và mạnh mẽ cho tự động hóa iOS.
 
@@ -157,7 +157,7 @@ iOS Predicate String nhanh và mạnh mẽ cho tự động hóa iOS.
 | `AND`        | AND logic                 |
 | `OR`         | OR logic                  |
 
-#### Class Chain
+#### Class Chain {#class-chain}
 
 iOS Class Chain cung cấp khả năng định vị phần tử theo phân cấp với hiệu năng tốt.
 
@@ -181,7 +181,7 @@ iOS Class Chain cung cấp khả năng định vị phần tử theo phân cấp
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
-#### XPath (iOS)
+#### XPath (iOS) {#xpath-ios}
 
 XPath hoạt động trên iOS nhưng chậm hơn predicate string.
 
@@ -199,18 +199,18 @@ XPath hoạt động trên iOS nhưng chậm hơn predicate string.
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## Chiến lược bộ chọn đa nền tảng
+## Chiến lược bộ chọn đa nền tảng {#cross-platform-selector-strategy}
 
 Khi viết kiểm thử cần hoạt động trên cả iOS và Android, hãy sử dụng thứ tự ưu tiên sau:
 
-### 1. Accessibility ID (Tốt nhất)
+### 1. Accessibility ID (Tốt nhất) {#1-accessibility-id-best}
 
 ```text
 # Hoạt động trên cả hai nền tảng
 ~loginButton
 ```
 
-### 2. Bộ chọn riêng cho từng nền tảng với logic điều kiện
+### 2. Bộ chọn riêng cho từng nền tảng với logic điều kiện {#2-platform-specific-with-conditional-logic}
 
 Khi không có accessibility ID, hãy sử dụng bộ chọn riêng cho từng nền tảng:
 
@@ -224,7 +224,7 @@ android=new UiSelector().text("Login")
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (Phương án cuối cùng)
+### 3. XPath (Phương án cuối cùng) {#3-xpath-last-resort}
 
 XPath hoạt động trên cả hai nền tảng nhưng với các loại phần tử khác nhau:
 
@@ -238,9 +238,9 @@ XPath hoạt động trên cả hai nền tảng nhưng với các loại phần
 //XCUIElementTypeButton[@label='Login']
 ```
 
-## Tham khảo các loại phần tử
+## Tham khảo các loại phần tử {#element-types-reference}
 
-### Các loại phần tử Android
+### Các loại phần tử Android {#android-element-types}
 
 | Loại                          | Mô tả              |
 | ----------------------------- | ------------------ |
@@ -257,7 +257,7 @@ XPath hoạt động trên cả hai nền tảng nhưng với các loại phần
 | `android.widget.RecyclerView` | Recycler view      |
 | `android.widget.ScrollView`   | Vùng chứa cuộn     |
 
-### Các loại phần tử iOS
+### Các loại phần tử iOS {#ios-element-types}
 
 | Loại                             | Mô tả               |
 | -------------------------------- | ------------------- |
@@ -274,9 +274,9 @@ XPath hoạt động trên cả hai nền tảng nhưng với các loại phần
 | `XCUIElementTypeCollectionView`  | Collection view     |
 | `XCUIElementTypeScrollView`      | Chế độ xem cuộn     |
 
-## Các phương pháp hay nhất
+## Các phương pháp hay nhất {#best-practices}
 
-### Nên
+### Nên {#do}
 
 - **Sử dụng accessibility ID** để có bộ chọn ổn định, đa nền tảng
 - **Thêm thuộc tính data-testid** vào phần tử web để phục vụ kiểm thử
@@ -284,14 +284,14 @@ XPath hoạt động trên cả hai nền tảng nhưng với các loại phần
 - **Ưu tiên predicate string** thay vì XPath trên iOS
 - **Giữ bộ chọn đơn giản** và cụ thể
 
-### Không nên
+### Không nên {#dont}
 
 - **Tránh biểu thức XPath dài** - chúng chậm và dễ hỏng
 - **Không dựa vào chỉ số** cho danh sách động
 - **Tránh bộ chọn dựa trên văn bản** cho ứng dụng được bản địa hóa
 - **Không sử dụng XPath tuyệt đối** (bắt đầu từ gốc)
 
-### Ví dụ về bộ chọn tốt và xấu
+### Ví dụ về bộ chọn tốt và xấu {#examples-of-good-vs-bad-selectors}
 
 ```text
 # Tốt - Accessibility ID ổn định
@@ -313,23 +313,23 @@ android=new UiSelector().resourceId("com.app:id/submit")
 android=new UiSelector().text("Submit")
 ```
 
-## Gỡ lỗi bộ chọn
+## Gỡ lỗi bộ chọn {#debugging-selectors}
 
-### Web (Chrome DevTools)
+### Web (Chrome DevTools) {#web-chrome-devtools}
 
 1. Mở Chrome DevTools (F12)
 2. Sử dụng bảng Elements để kiểm tra phần tử
 3. Nhấp chuột phải vào phần tử → Copy → Copy selector
 4. Kiểm tra bộ chọn trong Console: `document.querySelector('your-selector')`
 
-### Di động (Appium Inspector)
+### Di động (Appium Inspector) {#mobile-appium-inspector}
 
 1. Khởi động Appium Inspector
 2. Kết nối với phiên đang chạy của bạn
 3. Nhấp vào các phần tử để xem tất cả các thuộc tính có sẵn
 4. Sử dụng tính năng "Search for element" để kiểm tra bộ chọn
 
-### Sử dụng `get_elements`
+### Sử dụng `get_elements` {#using-get_elements}
 
 Trên các phiên iOS, Android và Electron, công cụ `get_elements` trả về nhiều chiến lược bộ chọn cho mỗi phần tử:
 
@@ -339,7 +339,7 @@ Ask: "Get all visible elements on the screen"
 
 Lệnh này trả về các phần tử kèm bộ chọn được tạo sẵn mà bạn có thể sử dụng trực tiếp.
 
-#### Tùy chọn nâng cao
+#### Tùy chọn nâng cao {#advanced-options}
 
 Để kiểm soát tốt hơn việc tìm kiếm phần tử:
 
@@ -356,7 +356,7 @@ Get visible elements with includeContainers enabled
 
 Phản hồi được phân trang: một đối tượng với các trường `total`, `showing`, `hasMore` và `elements`, được mã hóa dưới dạng TOON thay vì JSON.
 
-### Sử dụng `snapshot` (Trình duyệt)
+### Sử dụng `snapshot` (Trình duyệt) {#using-snapshot-browser}
 
 Trong trình duyệt, `get_elements` không được liệt kê, vì vậy hãy sử dụng `snapshot`. Công cụ này trả về trang dưới dạng cây trợ năng (accessibility tree) kèm các ref, chẳng hạn như `button "Save" [ref=e3]`. Truyền một ref cho `click_element`, `set_value` hoặc `select_option`, hoặc nhiều ref cho `perform_actions`.
 
@@ -371,7 +371,7 @@ Take a snapshot with find "Save"
 Take a snapshot with full enabled
 ```
 
-### Sử dụng `get_accessibility_tree` (Phiên Electron)
+### Sử dụng `get_accessibility_tree` (Phiên Electron) {#using-get_accessibility_tree-electron-sessions}
 
 `get_accessibility_tree` chỉ được liệt kê cho các phiên Electron. Công cụ này lọc theo vai trò ARIA và hỗ trợ phân trang:
 

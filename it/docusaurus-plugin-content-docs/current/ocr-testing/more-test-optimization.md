@@ -61,7 +61,7 @@ Execution of 1 workers started at 2024-05-26T04:52:53.405Z
 Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 ```
 
-## Ritagliare l'area di ricerca di uno schermo
+## Ritagliare l'area di ricerca di uno schermo {#cropping-the-search-area-of-a-screen}
 
 Puoi ottimizzare il tempo di esecuzione fornendo un'area ritagliata su cui eseguire l'OCR.
 
@@ -126,7 +126,7 @@ Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 Questo ha ridotto il tempo di esecuzione locale da **5,9** a **4,8 secondi**. Si tratta di una riduzione di quasi il **19%**. Immagina cosa può fare per uno script più grande con più dati.
 :::
 
-## Utilizzare un'installazione locale di Tesseract
+## Utilizzare un'installazione locale di Tesseract {#using-a-local-installation-of-tesseract}
 
 Puoi ridurre ulteriormente il tempo di esecuzione se hai un'installazione locale di Tesseract sulla tua macchina e/o nella tua pipeline (maggiori informazioni sull'installazione di Tesseract sul tuo sistema locale sono disponibili [qui](https://tesseract-ocr.github.io/tessdoc/Installation.html)). Di seguito puoi trovare il tempo di esecuzione dello stesso script utilizzando un'installazione locale di Tesseract.
 

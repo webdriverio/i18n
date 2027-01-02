@@ -5,7 +5,7 @@ description: "@wdio/cli の run、repl、install、config コマンドがどの�
 ---
 このフローチャートは、@wdio/cli の run、repl、config、install コマンドの概要を示しています。
 
-## CLI 引数の解析
+## CLI 引数の解析 {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## `run` コマンド
+## `run` コマンド {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## `repl`、`install`、`config` コマンド
+## `repl`、`install`、`config` コマンド {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

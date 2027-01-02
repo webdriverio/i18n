@@ -16,7 +16,7 @@ custom_edit_url: https://github.com/delta-reporter/delta-reporter-wdio/edit/mast
 ![Screenshot of Delta reporter](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## Installation
+## Installation {#installation}
 
 
 Am einfachsten ist es, `@delta-reporter/wdio-delta-reporter-service` als devDependency in Ihrer `package.json` zu behalten.
@@ -35,7 +35,7 @@ Sie können es einfach tun durch:
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## Configuration
+## Configuration {#configuration}
 
 
 Das Delta Reporter WebdriverIO-Plugin besteht aus einer Mischung aus einem [WebdriverIO Service](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) und [Reporter](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter), daher muss es in der Konfigurationsdatei sowohl als Reporter als auch als Service deklariert werden.
@@ -64,7 +64,7 @@ exports.config = {
 ```
 
 
-## Add screenshots and videos
+## Add screenshots and videos {#add-screenshots-and-videos}
 
 Screenshots können dem Bericht hinzugefügt werden, indem der Befehl `sendFileToTest` im afterTest-Hook in der wdio-Konfigurationsdatei verwendet wird. Die Parameter sind `type`, `file` und `description`:
 - `type`: Kann `img` oder `video` sein
@@ -153,7 +153,7 @@ exports.config = {
 }
 ```
 
-## Usage
+## Usage {#usage}
 
 Für jeden Testlauf überwacht das Delta-Plugin DELTA_LAUNCH_ID. Es gibt zwei Hauptfälle:
 
@@ -191,7 +191,7 @@ Hier ist ein Beispielcode für eine Konfigurationsdatei für einen Jenkins-Job:
   }
 ```
 
-## Sending extra data to Delta Reporter
+## Sending extra data to Delta Reporter {#sending-extra-data-to-delta-reporter}
 
 Es ist möglich, benutzerdefinierte Daten zu senden, die in Delta Reporter mit der SmartLinks-Funktion angezeigt werden.
 

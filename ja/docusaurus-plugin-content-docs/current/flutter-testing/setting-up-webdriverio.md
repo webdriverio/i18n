@@ -12,7 +12,7 @@ description: "wdio.conf.ts と Appium の capabilities を設定し、Android �
 制限事項、サポートされているコマンド、プロトコル拡張について十分に理解するには、ツールの公式リポジトリを参照してください: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver)。
 :::
 
-### Capabilities の設定(Android & iOS)
+### Capabilities の設定(Android & iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### ファイルパス(appium:app)に関する重要な注意事項
+### ファイルパス(appium:app)に関する重要な注意事項 {#important-observations-on-file-paths-appium}
 
 `appium:app` プロパティ内でバイナリアプリケーションのパス(Android の場合は `.apk`、iOS の場合は `.app` または `.ipa`)を定義する際は、オペレーティングシステムや対象環境に応じて注意が必要です:
 

@@ -18,16 +18,16 @@ description: "लाइव ब्राउज़र प्रीव्यू औ
 - **स्क्रॉल करने योग्य इतिहास** - टेस्ट निष्पादन के किसी भी बिंदु की समीक्षा करें
 - **वॉच मोड** - `wdio run wdio.conf.ts --watch` के अंतर्गत, किसी spec फ़ाइल में बदलाव के बाद होने वाला हर रन उसी डैशबोर्ड पर रिपोर्ट करता है: रीरन उस ब्राउज़र सेशन से जुड़ता है जिसे पिछले रन ने खुला छोड़ा था और एक नए रन के रूप में दिखाई देता है
 
-## डेमो
+## डेमो {#demo}
 
-### ▶️ टेस्ट रनर
+### ▶️ टेस्ट रनर {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ टेस्ट रीरनर
+### 🛠️ टेस्ट रीरनर {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 टेस्ट रनर रोकें
+### 🛑 टेस्ट रनर रोकें {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ एक्शन, स्नैपशॉट और कमांड लॉग
+### ⚡ एक्शन, स्नैपशॉट और कमांड लॉग {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

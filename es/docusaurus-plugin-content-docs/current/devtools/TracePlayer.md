@@ -8,11 +8,11 @@ El reproductor `show-trace` abre cualquier traza generada en [Modo de traza](/do
 
 El mismo reproductor también se ejecuta como página web en [trace.webdriver.io](https://trace.webdriver.io), sin nada que instalar; consulta [Reproductor alojado](#hosted-player).
 
-## Demostración
+## Demostración {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace`: el reproductor propio
+## `show-trace`: el reproductor propio {#show-trace--the-first-party-player}
 
 Abre una traza en la interfaz de DevTools:
 
@@ -34,7 +34,7 @@ El bin `show-trace` se incluye con cada adaptador (`@wdio/devtools-service`, `@w
 
 > Acepta archivos `.zip` o carpetas en las que se buscan; comprime primero una traza `ndjson-directory` en un zip, o ábrela en otro visor compatible. Los mismos atajos funcionan en el panel en vivo (`←`/`→` recorren la lista de comandos, `?` muestra la ayuda).
 
-### Abrir una ejecución completa
+### Abrir una ejecución completa {#opening-a-whole-run}
 
 Con [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity) cada prueba escribe su propio `trace.zip`, por lo que una ejecución es una carpeta de ellos. Pasa a `show-trace` la carpeta, o varios zips, y el reproductor lista todas las trazas junto a la línea de tiempo: una fila por prueba con su resultado, primero los fallos y luego en el orden en que se ejecutaron. Al elegir una fila se reproduce esa traza sin recargar (`↑`/`↓` se mueven entre filas, `Enter` abre una).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - Un zip no registra el estado de la prueba, así que el resultado se lee de la propia traza: **failed** cuando una acción o un paso en ella falló, **passed** cuando contiene acciones y ninguna falló, **unknown** cuando no contiene ninguna. Una aserción que no registra ninguna fila (la API `expect` de Nightwatch, o un `expect` que un spec importa de `@jest/globals` en lugar de usar el global de jest) puede hacer fallar una prueba cuya traza aun así aparezca como superada.
 - Un solo zip se abre exactamente igual que antes, sin lista.
 
-### Abrir una traza grabada por otra persona
+### Abrir una traza grabada por otra persona {#opening-a-trace-someone-else-recorded}
 
 Una traza reproducida no ejecuta ningún script. La página que registró una traza se renderiza en un marco aislado (sandbox), y sus scripts, manejadores de eventos en línea, `srcdoc` y URL `javascript:` se descartan en cada actualización, tanto en `show-trace` como en el panel en vivo, por lo que una traza de otra persona se puede abrir de forma segura. Sus hojas de estilo y fuentes se reproducen desde la traza cuando esta las almacenó (`traceResources`, activado por defecto); sus imágenes, y las hojas de estilo que la traza no almacenó, se siguen cargando desde el sitio bajo prueba.
 
 Abrir una traza sigue siendo abrir una grabación de esa ejecución: contiene todo lo que la ejecución mostró o escribió (consulta [Limitaciones del modo de traza](/docs/devtools/limitations)).
 
-### Funciones del reproductor de trazas
+### Funciones del reproductor de trazas {#trace-player-features}
 
 Más allá de avanzar fotograma a fotograma de forma estática, el reproductor reconstruye la ejecución y establece referencias cruzadas:
 
@@ -67,7 +67,7 @@ Más allá de avanzar fotograma a fotograma de forma estática, el reproductor r
 - **Desplazamiento por tira de fotogramas densa**: con [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) activado, la línea de tiempo agrupa los fotogramas densos para un desplazamiento fluido en lugar de saltos de un fotograma por acción.
 - **Hojas de estilo y fuentes almacenadas**: la página reproducida se renderiza con las hojas de estilo y fuentes que usó la ejecución, servidas desde el archivo en lugar del sitio bajo prueba, por lo que se renderiza igual después de que el sitio cambie, para un sitio al que el visor no pueda acceder y desde una página `https` que reproduce un sitio `http`. Las imágenes se siguen cargando desde el sitio. La opción del adaptador `traceResources` decide qué almacena una traza: `'styles'` (el valor por defecto) almacena hojas de estilo y fuentes, `'none'` no almacena nada.
 
-## Reproductor alojado
+## Reproductor alojado {#hosted-player}
 
 [trace.webdriver.io](https://trace.webdriver.io) es el mismo reproductor como página web, para abrir una traza sin instalar nada. Elige uno o varios archivos `.zip` con su botón Open, o arrastra zips o una carpeta de ellos a la página; varios zips se abren como una ejecución, listados por prueba, igual que en `show-trace`. El diálogo de archivos de un navegador permite elegir archivos o carpetas, nunca ambos, así que arrastra una carpeta en lugar de seleccionarla.
 
@@ -76,7 +76,7 @@ Más allá de avanzar fotograma a fotograma de forma estática, el reproductor r
 - **Las trazas no confiables se pueden abrir de forma segura.** Una traza de otra persona no ejecuta ningún script: su página reproducida se renderiza sin ninguno de sus scripts, tanto en el reproductor alojado como en `show-trace` y en el panel en vivo.
 - **Los estilos provienen del archivo.** Una página reproducida toma sus hojas de estilo y fuentes de la traza y carga sus imágenes desde el sitio bajo prueba, igual que en `show-trace`. Desde una página `https`, el navegador bloquea las imágenes `http` y cualquier hoja de estilo que la traza no haya almacenado, por lo que una traza de un sitio `http` escrita con `traceResources: 'none'` puede renderizarse sin estilos en el reproductor alojado y completa en `show-trace`.
 
-### Abrir una traza desde una URL
+### Abrir una traza desde una URL {#opening-a-trace-from-a-url}
 
 Añade `?trace=<url>` para descargar un zip y abrirlo, de modo que un trabajo de CI o un informe de error pueda enlazar directamente a una traza:
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 El zip descargado se analiza luego en la pestaña como un archivo elegido y no se envía a ninguna parte.
 
-## Enlaces
+## Enlaces {#links}
 
 La parte de la dirección después de `#` indica una posición en la traza, tanto en el reproductor alojado como en `show-trace`:
 
@@ -107,7 +107,7 @@ El reproductor reescribe la dirección a medida que eliges acciones y pestañas,
 
 Al abrir una traza se mantiene la pestaña inferior que tenías abierta por última vez en lugar de cambiar a **Log**; el `tab=` de un enlace tiene prioridad. Al elegir una acción se muestra entonces su detalle en **Log**.
 
-## Otros visores de trazas
+## Otros visores de trazas {#other-trace-viewers}
 
 Como el artefacto usa un formato en disco de visor de trazas estándar y portable, el mismo `.zip` (o directorio) también se abre en **visores de trazas independientes** compatibles y, al compartir ese formato, dentro del **visor de trazas integrado de un informe de Allure** (Allure ≥ 2.35). Estos muestran:
 - Línea de tiempo de acciones con sus tiempos

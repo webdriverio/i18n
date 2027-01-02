@@ -6,11 +6,11 @@ description: "Довідник усіх параметрів конфігура�
 
 Залежно від [типу налаштування](/docs/setuptypes) (наприклад, використання прямих прив'язок протоколу, WebdriverIO як автономного пакета або тестраннера WDIO) для керування середовищем доступні різні набори параметрів.
 
-## Параметри WebDriver
+## Параметри WebDriver {#webdriver-options}
 
 Наведені нижче параметри визначаються під час використання пакета протоколу [`webdriver`](https://www.npmjs.com/package/webdriver):
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ description: "Довідник усіх параметрів конфігура�
 
 Якщо ви запускаєте вебтести або нативні тести на мобільних пристроях, `capabilities` відрізняються від протоколу WebDriver. Докладніше див. у [документації Appium](https://appium.io/docs/en/latest/guides/caps/).
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ description: "Довідник усіх параметрів конфігура�
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Наведені нижче параметри (включно з переліченими вище) можна використовувати з WebdriverIO в автономному режимі:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __Примітка:__ Це має ефект лише тоді, коли ви н
 </Option>
 *(лише для VM та/або емуляторів/симуляторів, за винятком `us-east-4` та `asia-south-2`, де розміщено лише реальні пристрої)*
 
-## Параметри тестраннера
+## Параметри тестраннера {#testrunner-options}
 
 Наведені нижче параметри (включно з переліченими вище) визначені лише для запуску WebdriverIO з тестраннером WDIO:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ __Примітка:__ Це має ефект лише тоді, коли ви н
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ __Примітка:__ Це має ефект лише тоді, коли ви н
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ __Примітка:__ Це має ефект лише тоді, коли ви н
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ __Примітка:__ Це має ефект лише тоді, коли ви н
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ __Примітка:__ це число може бути високим, аж д�
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ __Примітка:__ це число може бути високим, аж д�
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ snapshots: [
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ snapshots: [
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ snapshots: [
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ reporters: [
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ reporters: [
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ reporters: [
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ reporters: [
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ reporters: [
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ reporters: [
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ reporters: [
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 </Option>
 
-## Хуки
+## Хуки {#hooks}
 
 Тестраннер WDIO дає змогу налаштовувати хуки, які спрацьовують у певні моменти життєвого циклу тесту. Це дозволяє виконувати власні дії (наприклад, робити знімок екрана, якщо тест не пройшов).
 
@@ -775,7 +775,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 **Помилки, про які не повідомляє жоден тест:** у Jasmine та Cucumber проміс, який відхиляється, коли не виконується жоден тест чи крок, до завершення воркера (наприклад, команда без `await` в останньому хуку `afterEach` або в хуку `after`), призводить до невдачі запуску, і воркер записує його в лог як `Unhandled promise rejection that no test reports`. Воркер продовжує роботу, тож репортери все одно записують свої звіти. Якщо хук очікує на цей проміс, воркер завершується через 60 секунд після своєї останньої активності, також зі звітами. Помилка, викинута, коли не виконується жоден тест чи крок (наприклад, у таймері), після початку тестів одразу завершує воркер з його звітами. Коли воркер завершується таким чином, хуки, які ще не виконалися (наприклад, `after` або `afterSession`), не виконуються. До початку тестів (у хуках `beforeSession` і `before` або під час запуску сесії) викинута помилка одразу завершує воркер без звітів, оскільки ще не виконано жодного тесту, а проміс, що відхиляється, підпорядковується наведеним вище правилам. Під час виконання тестів Mocha сам обробляє ці помилки: він ігнорує необроблене відхилення, а помилка, викинута після завершення запуску, завершує воркер. Браузерний раннер (`runner: 'browser'`) ці правила не використовує.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 Виконується один раз перед запуском усіх воркерів.
 
@@ -784,7 +784,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `config` (`object`): об'єкт конфігурації WebdriverIO
 - `param` (`object[]`): список деталей capabilities
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 Виконується перед створенням робочого процесу й може використовуватися для ініціалізації певного сервісу для цього воркера, а також для асинхронної зміни середовища виконання.
 
@@ -796,7 +796,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `args` (`object`): об'єкт, який буде об'єднано з основною конфігурацією після ініціалізації воркера
 - `execArgv` (`string[]`): список рядкових аргументів, переданих робочому процесу
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 Виконується одразу після завершення робочого процесу.
 
@@ -808,7 +808,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `retries` (`number`): кількість використаних повторів на рівні специфікацій, як визначено в [_"Додавання повторів для кожного файлу специфікації"_](./Retry.md#add-retries-on-a-per-specfile-basis)
 - `signal` (`string`): сигнал, який завершив воркер, наприклад `SIGSEGV`, або `null`, якщо він завершився самостійно
 
-### beforeSession
+### beforeSession {#beforesession}
 
 Виконується безпосередньо перед ініціалізацією сесії webdriver і тестового фреймворку. Дає змогу змінювати конфігурацію залежно від capability або специфікації.
 
@@ -818,7 +818,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `caps` (`object`): містить capabilities для сесії, яку буде створено у воркері
 - `specs` (`string[]`): специфікації, які буде запущено в робочому процесі
 
-### before
+### before {#before}
 
 Виконується перед початком виконання тестів. На цьому етапі ви маєте доступ до всіх глобальних змінних, як-от `browser`. Це ідеальне місце для визначення власних команд.
 
@@ -828,7 +828,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `specs` (`string[]`): специфікації, які буде запущено в робочому процесі
 - `browser` (`object`): екземпляр створеної сесії браузера/пристрою
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 Хук, що виконується перед початком набору тестів (лише в Mocha/Jasmine)
 
@@ -836,7 +836,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 - `suite` (`object`): деталі набору тестів
 
-### beforeHook
+### beforeHook {#beforehook}
 
 Хук, що виконується *перед* початком хука в межах набору тестів (наприклад, виконується перед викликом beforeEach у Mocha)
 
@@ -845,7 +845,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `test` (`object`): деталі тесту
 - `context` (`object`): контекст тесту (відповідає об'єкту World у Cucumber)
 
-### afterHook
+### afterHook {#afterhook}
 
 Хук, що виконується *після* завершення хука в межах набору тестів (наприклад, виконується після виклику afterEach у Mocha)
 
@@ -855,7 +855,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `context` (`object`): контекст тесту (відповідає об'єкту World у Cucumber)
 - `result` (`object`): результат хука (містить властивості `error`, `result`, `duration`, `passed`, `retries`)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 Функція, що виконується перед тестом (лише в Mocha, Jasmine та Vitest).
 
@@ -866,7 +866,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 У Mocha та Jasmine викидання [`SevereServiceError`](./CustomServices.md#service-error-handling) у цьому хуку призводить до невдачі тесту: його тіло не виконується, а `afterTest` все одно викликається з помилкою.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 Виконується перед виконанням команди WebdriverIO. Для команди елемента він виконується до того, як WebdriverIO почне очікувати на елемент (див. [Автоматичне очікування](./AutoWait.md)).
 
@@ -875,7 +875,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `commandName` (`string`): назва команди
 - `args` (`*`): аргументи, які отримала б команда
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 Виконується після виконання команди WebdriverIO. Для команди елемента він виконується після очікування на елемент. Коли WebdriverIO повторює команду елемента (наприклад, після застарілого елемента), хук отримує результат або помилку останньої спроби.
 
@@ -886,7 +886,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `result` (`*`): результат команди
 - `error` (`Error`): об'єкт помилки, якщо вона є
 
-### afterTest
+### afterTest {#aftertest}
 
 Функція, що виконується після завершення тесту (у Mocha, Jasmine та Vitest). Вона також виконується після того, як тест перевищив тайм-аут. У Mocha наступний тест починається після завершення цього хука (Mocha очікує на нього ще до одного тайм-ауту тесту, див. [Тайм-аути](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)).
 
@@ -903,7 +903,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 У Mocha та Jasmine викидання [`SevereServiceError`](./CustomServices.md#service-error-handling) у цьому хуку призводить до невдачі тесту, який пройшов, наприклад якщо браузер записав помилки в лог під час тесту. Тест, який уже не пройшов, зберігає власну помилку, а пропущений тест залишається пропущеним. Усі хуки `afterTest` викликаються до того, як тест буде позначено невдалим, тому вони все ще отримують `result.passed` зі значенням `true`.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 Хук, що виконується після завершення набору тестів (лише в Mocha/Jasmine)
 
@@ -911,7 +911,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 
 - `suite` (`object`): деталі набору тестів
 
-### after
+### after {#after}
 
 Виконується після завершення всіх тестів. Ви все ще маєте доступ до всіх глобальних змінних із тесту.
 
@@ -921,7 +921,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `caps` (`object`): містить capabilities для сесії, яку буде створено у воркері
 - `specs` (`string[]`): специфікації, які буде запущено в робочому процесі
 
-### afterSession
+### afterSession {#aftersession}
 
 Виконується одразу після завершення сесії webdriver.
 
@@ -931,7 +931,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `caps` (`object`): містить capabilities для сесії, яку буде створено у воркері
 - `specs` (`string[]`): специфікації, які буде запущено в робочому процесі
 
-### onComplete
+### onComplete {#oncomplete}
 
 Виконується після того, як усі воркери завершили роботу і процес ось-ось завершиться. Помилка, викинута в хуку onComplete, призведе до невдачі тестового запуску.
 
@@ -942,7 +942,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `caps` (`object`): містить capabilities для сесії, яку буде створено у воркері
 - `result` (`object`): об'єкт результатів, що містить результати тестів
 
-### onReload
+### onReload {#onreload}
 
 Виконується, коли відбувається оновлення.
 
@@ -951,7 +951,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `oldSessionId` (`string`): ID старої сесії
 - `newSessionId` (`string`): ID нової сесії
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 Виконується перед функцією (Feature) Cucumber.
 
@@ -960,7 +960,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `uri` (`string`): шлях до feature-файлу
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): об'єкт функції Cucumber
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 Виконується після функції (Feature) Cucumber.
 
@@ -969,7 +969,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `uri` (`string`): шлях до feature-файлу
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): об'єкт функції Cucumber
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 Виконується перед сценарієм Cucumber.
 
@@ -978,7 +978,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): об'єкт world, що містить інформацію про pickle та тестовий крок
 - `context` (`object`): об'єкт World Cucumber
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 Виконується після сценарію Cucumber.
 
@@ -991,7 +991,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `result.duration` (`number`): тривалість сценарію в мілісекундах
 - `context` (`object`): об'єкт World Cucumber
 
-### beforeStep
+### beforeStep {#beforestep}
 
 Виконується перед кроком Cucumber.
 
@@ -1001,7 +1001,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): об'єкт сценарію Cucumber
 - `context` (`object`): об'єкт World Cucumber
 
-### afterStep
+### afterStep {#afterstep}
 
 Виконується після кроку Cucumber.
 
@@ -1015,7 +1015,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `result.duration` (`number`): тривалість сценарію в мілісекундах
 - `context` (`object`): об'єкт World Cucumber
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 Хук, що виконується перед твердженням WebdriverIO.
 
@@ -1026,7 +1026,7 @@ WDIO використовує `tsx` для компіляції файлів Typ
 - `params.expectedValue`: значення, передане в матчер
 - `params.options`: параметри твердження
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 Хук, що виконується після твердження WebdriverIO.
 

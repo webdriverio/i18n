@@ -8,7 +8,7 @@ description: "Αποστολή των αποτελεσμάτων δοκιμών 
 
 Το πακέτο εξάγει τυπικό OTLP/HTTP, οπότε λειτουργεί με οποιοδήποτε backend OTLP. Η στοίβα του παραδείγματος χρησιμοποιεί Grafana με Tempo.
 
-## Εγκατάσταση
+## Εγκατάσταση {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 Το `@wdio/opentelemetry` είναι προαιρετικό peer του `@wdio/devtools-service`, με εύρος `>=1.0.0 <2`. Η επιλογή `otel` απαιτεί `@wdio/devtools-service` 11.5.0 ή νεότερο. Χωρίς το `@wdio/opentelemetry`, ο ορισμός του `otel` καταγράφει `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` και η εκτέλεση συνεχίζεται.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Ορίστε την επιλογή υπηρεσίας `otel`. Λειτουργεί σε `mode: 'trace'` και `mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - Μια αποτυχημένη αποστολή ή αποστολή που έληξε λόγω χρονικού ορίου καταγράφει μόνο μια προειδοποίηση. Ο κωδικός εξόδου της εκτέλεσης δεν αλλάζει.
 - Σε `mode: 'live'` η επιλογή αγνοείται με την προειδοποίηση `otel is ignored in live mode; use trace or telemetry`.
 
-### Λειτουργία telemetry
+### Λειτουργία telemetry {#telemetry-mode}
 
 Το `mode: 'telemetry'` γράφει το manifest των artifacts και κανένα zip. Λαμβάνετε ένα root span ανά προσπάθεια, χωρίς spans ενεργειών και χωρίς `devtools.failed_action`. Χρησιμοποιήστε το όταν χρειάζεστε μόνο τα αποτελέσματα. Το `traceZips` δεν έχει καμία επίδραση εκεί, και η υπηρεσία εμφανίζει την προειδοποίηση `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## Διαμόρφωση του collector
+## Διαμόρφωση του collector {#configure-the-collector}
 
 Ο collector ορίζεται με τις τυπικές μεταβλητές του OpenTelemetry, οι οποίες διαβάζονται από το `process.env`:
 
@@ -74,7 +74,7 @@ npx wdio run wdio.conf.ts
 
 Αν η διεργασία που ξεκινά την εκτέλεση έχει μια μεταβλητή `TRACEPARENT`, όπως μπορεί να ορίσει μια εργασία CI, κάθε προσπάθεια εντάσσεται σε αυτό το trace ως θυγατρικό του span του CI, ώστε ολόκληρη η εργασία να είναι ένα trace. Ένα μη έγκυρο `TRACEPARENT` καταγράφεται και αγνοείται.
 
-## Nightwatch και Selenium
+## Nightwatch και Selenium {#nightwatch-and-selenium}
 
 Κανένα από τα δύο δεν έχει επιλογή `otel`. Καταγράψτε ένα manifest κατά την εκτέλεση και, στη συνέχεια, αποστείλτε το με το CLI.
 
@@ -113,7 +113,7 @@ npx --package=@wdio/opentelemetry wdio-otel push test-results/devtools-artifacts
 Το query του βασικού URL εξάγεται σε κάθε attribute `devtools.artifact.url`. Χρησιμοποιήστε ένα token με εμβέλεια container, ποτέ ένα pre-signed URL ανά αντικείμενο, το οποίο δεν μπορεί να αποτελέσει βάση. Η αποστολή δεν προσθέτει δική της απόκρυψη: το κείμενο των spans αποκρύπτεται μόνο όπου τα `maskInputs` και `secrets` το είχαν ήδη καλύψει στο manifest και στα zips. Εξάγονται τα εξής: μηνύματα αποτυχημένων δοκιμών και αποτυχημένων ενεργειών, ο τίτλος και ο selector κάθε ενέργειας (με `traceZips` / `--trace-zips`), οι διαδρομές αποτυχημένων αιτημάτων και το κείμενο της κονσόλας (με `--console-messages`). Οποιοσδήποτε έχει πρόσβαση στο bucket μπορεί να κατεβάσει τα zips του χωρίς διαπιστευτήρια. Τα zips περιέχουν ό,τι πληκτρολόγησε και εμφάνισε η εκτέλεση, και τα `maskInputs` και `secrets` αποκρύπτουν μόνο ό,τι καλύπτουν ([Απόκρυψη μυστικών](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## Δοκιμάστε το τοπικά
+## Δοκιμάστε το τοπικά {#try-it-locally}
 
 Το [παράδειγμα o11y](https://github.com/webdriverio/devtools/tree/main/examples/o11y) στο αποθετήριο devtools εκτελεί ολόκληρη τη στοίβα. Από τον φάκελό του:
 
@@ -129,7 +129,7 @@ docker compose up -d
 
 Ανοίξτε το dashboard "WebdriverIO DevTools - Test Results". Τα panels του είναι τα Results by status, Test executions, Failures, Flaky (μόνο επαναλήψεις εντός διεργασίας), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) και Test results. Η στήλη Replay ανοίγει τα zips στη μεταβλητή `player_base`, η οποία έχει προεπιλογή `https://trace.webdriver.io`. Το panel Flaky μετρά κάθε δοκιμή που πέρασε μετά από επανάληψη, συμπεριλαμβανομένων των επανεκτελέσεων `specFileRetries`, παρά το ότι ο τίτλος και η περιγραφή του αναφέρουν μόνο εντός διεργασίας. Ορίστε το χρονικό εύρος του dashboard στο διάστημα που εκτελέστηκαν οι δοκιμές· η προεπιλογή είναι οι τελευταίες 6 ώρες.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: εγκαταστήστε το πακέτο. Δείτε [Εγκατάσταση](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: αυξήστε το `pushTimeoutMs` ή ελέγξτε τον collector. Η επανεκτέλεση της αποστολής στέλνει ξανά ολόκληρο το σύνολο.
@@ -137,7 +137,7 @@ docker compose up -d
 - `wdio-otel: export failed: ...`: το CLI δεν μπόρεσε να εξαγάγει spans, οπότε ο collector δεν αποδέχθηκε μια παρτίδα. Διορθώστε τον collector και επανεκτελέστε την αποστολή.
 - `Could not open the trace URL: Only https URLs can be opened`: το zip βρίσκεται σε bucket `http`. Χρησιμοποιήστε ένα bucket `https` ή κατεβάστε το zip τοπικά.
 
-## Αναφορά
+## Αναφορά {#reference}
 
 Ο πίνακας των attributes βρίσκεται στο [README του πακέτου](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). Αυτά τα κλειδιά είναι τα πιο χρήσιμα όταν κάνετε ερωτήματα σε εκτελέσεις:
 

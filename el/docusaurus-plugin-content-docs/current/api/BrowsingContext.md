@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Λήψη ενός browsing context
+## Λήψη ενός browsing context {#get-a-browsing-context}
 
 | Κλήση | Επιστρέφει |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## Συνεδρίες WebDriver BiDi και Classic
+## Συνεδρίες WebDriver BiDi και Classic {#webdriver-bidi-and-classic-sessions}
 
 Τα browsing contexts απαιτούν μια συνεδρία WebDriver BiDi, η οποία είναι η προεπιλογή από την έκδοση v10 για Chrome, Edge και Firefox. Σε μια συνεδρία WebDriver Classic, π.χ. με Appium ή Safari, υπάρχει μόνο το τρέχον context της συνεδρίας. Εκεί:
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 Ελέγξτε το `browser.isBidi` όταν ο ίδιος κώδικας εκτελείται και στα δύο είδη συνεδρίας.
 
-## Ιδιότητες
+## Ιδιότητες {#properties}
 
 | Όνομα | Τύπος | Λεπτομέρειες |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | Αν η συνεδρία χρησιμοποιεί WebDriver BiDi. |
 | `isMobile` | `Boolean` | Αν η συνεδρία αυτοματοποιεί μια κινητή συσκευή. |
 
-## Μέθοδοι
+## Μέθοδοι {#methods}
 
-### Εντολές ενός browsing context
+### Εντολές ενός browsing context {#commands-of-a-browsing-context}
 
 Αυτές οι εντολές ενεργούν στο context στο οποίο καλούνται. Καθεμία έχει τη δική της σελίδα αναφοράς.
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Ανάγνωση του τίτλου ή της URL του εγγράφου που εμφανίζεται σε αυτό το context. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Απάντηση ή ανάγνωση του user prompt που είναι ανοιχτό σε αυτό το context. |
 
-### Εντολές browser που εκτελούνται σε ένα context
+### Εντολές browser που εκτελούνται σε ένα context {#browser-commands-that-run-in-a-context}
 
 Αυτές είναι οι ομώνυμες [εντολές browser](/docs/api/browser), που εφαρμόζονται σε αυτό το context αντί για το πρώτο context της συνεδρίας. Δέχονται τα ίδια ορίσματα.
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 Ένα mock μιας καρτέλας μπορεί να περιμένει την απόκριση, για παράδειγμα με ένα φίλτρο `statusCode`. Στον Chrome, το mock σε επίπεδο συνεδρίας απαντά όταν η απόκριση δεν ταιριάζει με αυτό το φίλτρο. Στον Firefox, ένα mock που περιμένει την απόκριση δεν μπορεί να στείλει body αφού το αίτημα έχει αποσταλεί. Υποχωρεί σε ένα mock σε επίπεδο συνεδρίας που απαντά νωρίς, και το WebdriverIO καταγράφει μία προειδοποίηση για αυτό το mock. Δείτε [Ποιο mock απαντά σε ένα αίτημα](/docs/api/mock#which-mock-answers-a-request).
 
-### Μόνο ανώτατου επιπέδου
+### Μόνο ανώτατου επιπέδου {#top-level-only}
 
 Ένα frame μοιράζεται το ιστορικό, το viewport, το δίκτυο και την εξομοίωση της καρτέλας του, επομένως αυτές οι εντολές απορρίπτονται σε ένα frame με `` `<command>` is only available on a top-level browsing context ``. Καλέστε τις στην καρτέλα: `frame.parent` μέχρι το `parent` να είναι `undefined`, ή στο context στο οποίο καλέσατε την `frame()`.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### Μη διαθέσιμες σε ένα browsing context
+### Μη διαθέσιμες σε ένα browsing context {#not-available-on-a-browsing-context}
 
 Οι εντολές συνεδρίας, όπως οι `deleteSession`, `newWindow` ή `browsingContexts`, υπάρχουν μόνο στο [αντικείμενο browser](/docs/api/browser). Το ίδιο ισχύει και για τις προσαρμοσμένες εντολές: οι [`addCommand`](/docs/customcommands) και `overwriteCommand` απορρίπτονται σε ένα context, καταχωρίστε τες στο `browser`.
 
-### Συμβάντα
+### Συμβάντα {#events}
 
 Οι `on`, `once`, `off`, `emit`, `removeListener` και `removeAllListeners` καταχωρίζουν listeners στον browser, επομένως τα συμβάντα είναι αυτά ολόκληρης της συνεδρίας. Για παράδειγμα, ένα συμβάν [`dialog`](/docs/api/dialog) ενεργοποιείται για ένα prompt σε οποιαδήποτε καρτέλα ή frame.
 
-## Στοιχεία ενός browsing context
+## Στοιχεία ενός browsing context {#elements-of-a-browsing-context}
 
 Ένα στοιχείο που λαμβάνετε μέσω ενός context ανήκει σε αυτό το context. Οι εντολές στοιχείων όπως `click`, `setValue` ή `getText` εκτελούνται στο έγγραφο αυτού του context, ακόμη και όταν είναι καρτέλα στο παρασκήνιο ή frame. Ακολουθούν την προδιαγραφή WebDriver όπως κάνουν οι drivers, επομένως επιστρέφουν τα ίδια αποτελέσματα και τα ίδια σφάλματα (π.χ. `element click intercepted`) με ένα στοιχείο της σελίδας στο προσκήνιο. Οι `getComputedRole` και `getComputedLabel` απορρίπτονται για ένα στοιχείο ενός context διαφορετικού από το πρώτο context της συνεδρίας.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // εμφανίζει: "BOTTOM"
 ```
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 | Σφάλμα | Αιτία και λύση |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // εμφανίζει: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Καταχωρίστε τις προσαρμοσμένες εντολές στο `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | Η σελίδα που περιείχε το frame πλοηγήθηκε αλλού. Λάβετε ξανά το frame με την `frame()` στη νέα σελίδα. |
 
-## Σχετικά
+## Σχετικά {#related}
 
 - [Το αντικείμενο Browser](/docs/api/browser)
 - [Μετάβαση στην v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

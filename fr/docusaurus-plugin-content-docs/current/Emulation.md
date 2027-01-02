@@ -23,7 +23,7 @@ Un navigateur qui n'implémente pas une commande rejette l'appel avec sa propre 
 
 `emulate` renvoie une fonction qui réinitialise cette portée. [`browser.restore()`](/docs/api/browser/restore) réinitialise toutes les portées actives, ou celles que vous indiquez.
 
-## Géolocalisation
+## Géolocalisation {#geolocation}
 
 Modifiez la géolocalisation du navigateur vers une zone spécifique, par exemple :
 
@@ -48,7 +48,7 @@ Pour que la page échoue à lire une position :
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Schéma de couleurs et autres fonctionnalités média
+## Schéma de couleurs et autres fonctionnalités média {#color-scheme-and-other-media-features}
 
 Modifiez la fonctionnalité média `prefers-color-scheme` :
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` est une commande différente. Elle définit le thème de couleurs forcées (`'light'` ou `'dark'`), et non la fonctionnalité média `forced-colors`. Cette fonctionnalité média reste dans `media` sous la forme `forcedColors: 'none' | 'active'`.
 
-## Agent utilisateur
+## Agent utilisateur {#user-agent}
 
 Modifiez l'agent utilisateur du navigateur via :
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Il s'agit de la modification de l'agent utilisateur par le navigateur. Ce n'est pas une propriété `navigator.userAgent` modifiée. Les éditeurs de navigateurs déprécient progressivement l'agent utilisateur.
 
-## État en ligne
+## État en ligne {#online-state}
 
 Mettez le contexte de navigation hors ligne :
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` envoie `emulation.setNetworkConditions` avec `{ type: 'offline' }`. Fetch, WebSocket et WebTransport échouent, et [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) suit. `true`, ainsi que la restauration de la portée, réinitialise la condition. Le débit et la latence restent gérés par [`throttleNetwork`](/docs/api/browser/throttleNetwork). Les conditions réseau BiDi ne prennent en charge que le mode hors ligne.
 
-## Langue, fuseau horaire et tactile
+## Langue, fuseau horaire et tactile {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` est une balise BCP 47. `timezone` est un nom IANA ou un décalage tel que `+02:00`. `touch` correspond à `maxTouchPoints` et doit être un entier `>= 1`. La restauration de `touch` réinitialise la modification. Il n'est pas possible de définir `0`.
 
-## Écran, orientation et mise en page
+## Écran, orientation et mise en page {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` n'accepte que `true`. La valeur de la spécification est `true | null`, il n'y a donc pas de `false`. La restauration la réinitialise. `textLayout` n'accepte que `'mobile'`. `scripting` peut uniquement être désactivé. La spécification ne permet pas de forcer l'activation du scripting. `scrollbar` vaut `'classic'` ou `'overlay'`.
 
-## Horloge
+## Horloge {#clock}
 
 Vous pouvez modifier l'horloge système du navigateur à l'aide de la commande [`emulate`](/docs/emulation). Elle remplace les fonctions globales natives liées au temps, ce qui permet de les contrôler de manière synchrone via `clock.tick()` ou l'objet horloge renvoyé. Cela inclut le contrôle de :
 
@@ -132,7 +132,7 @@ Vous pouvez modifier l'horloge système du navigateur à l'aide de la commande [
 
 L'horloge démarre à l'epoch Unix (horodatage de 0). Cela signifie que lorsque vous instanciez une nouvelle Date dans votre application, elle aura la date du 1er janvier 1970 si vous ne passez aucune autre option à la commande `emulate`.
 
-##### Exemple
+##### Exemple {#example}
 
 Lors de l'appel à `browser.emulate('clock', { ... })`, les fonctions globales seront immédiatement remplacées pour la page actuelle ainsi que pour toutes les pages suivantes, par exemple :
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Appareil
+## Appareil {#device}
 
 La commande `emulate` prend également en charge l'émulation d'un appareil mobile ou de bureau spécifique. Elle ne doit en aucun cas être utilisée pour les tests mobiles, car les moteurs des navigateurs de bureau diffèrent de ceux des navigateurs mobiles. Elle ne doit être utilisée que si votre application présente un comportement spécifique pour les petites tailles de viewport.
 

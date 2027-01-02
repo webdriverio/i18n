@@ -27,18 +27,18 @@ export const config = {
 
 # डिफ़ॉल्ट विकल्प
 
-## स्क्रीनशॉट कैप्चर
+## स्क्रीनशॉट कैप्चर {#screenshot-capture}
 
 ---
 
-### `hideScrollBars`
+### `hideScrollBars` {#hidescrollbars}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 एप्लिकेशन में स्क्रॉलबार छिपाएँ। `true` पर सेट करने पर स्क्रीनशॉट लेने से पहले सभी स्क्रॉलबार डिसेबल कर दिए जाएँगे। अतिरिक्त समस्याओं से बचने के लिए इसका डिफ़ॉल्ट मान `true` है।
 
 </Option>
-### `disableBlinkingCursor`
+### `disableBlinkingCursor` {#disableblinkingcursor}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -46,7 +46,7 @@ export const config = {
 और काम पूरा होने पर पहले जैसा कर दिया जाएगा।
 
 </Option>
-### `disableCSSAnimation`
+### `disableCSSAnimation` {#disablecssanimation}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -54,7 +54,7 @@ export const config = {
 और काम पूरा होने पर पहले जैसा कर दिए जाएँगे।
 
 </Option>
-### `enableLayoutTesting`
+### `enableLayoutTesting` {#enablelayouttesting}
 
 <Option type="boolean" default="false" required="No" contexts="Web">
 
@@ -67,25 +67,25 @@ export const config = {
 :::
 
 </Option>
-### `ignoreRegionPadding`
+### `ignoreRegionPadding` {#ignoreregionpadding}
 
 <Option type="number" default="1" required="No" contexts="Web, Hybrid App (Webview)">
 
 इग्नोर रीजन की हर तरफ़ जोड़ी जाने वाली पैडिंग, डिवाइस पिक्सेल में। इससे हर रीजन की चौड़ाई और ऊँचाई इस मान के 2× जितनी बढ़ जाती है। यह उन 1 px सीमा अंतरों से बचाता है जो हाई-DPR डिस्प्ले पर या BiDi स्क्रीनशॉट प्रोटोकॉल के साथ दिख सकते हैं। इसे डिसेबल करने के लिए `0` सेट करें।
 
 </Option>
-### `waitForFontsLoaded`
+### `waitForFontsLoaded` {#waitforfontsloaded}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 फ़ॉन्ट, जिनमें थर्ड-पार्टी फ़ॉन्ट भी शामिल हैं, सिंक्रोनस या एसिंक्रोनस रूप से लोड हो सकते हैं। एसिंक्रोनस लोडिंग में फ़ॉन्ट तब भी लोड हो सकते हैं जब WebdriverIO पेज को पूरी तरह लोड मान चुका हो। फ़ॉन्ट रेंडरिंग की समस्याओं से बचने के लिए यह मॉड्यूल डिफ़ॉल्ट रूप से स्क्रीनशॉट लेने से पहले सभी फ़ॉन्ट लोड होने का इंतज़ार करता है।
 
 </Option>
-## फ़ुल-पेज स्क्रीनशॉट
+## फ़ुल-पेज स्क्रीनशॉट {#full-page-screenshots}
 
 ---
 
-### `userBasedFullPageScreenshot`
+### `userBasedFullPageScreenshot` {#userbasedfullpagescreenshot}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview) **Introduced in visual-service@7.0.0">
 
@@ -95,7 +95,7 @@ export const config = {
 इस विकल्प का उपयोग तब करें जब आपके पेज का कंटेंट स्क्रॉल करते समय लोड होता हो, या जब आप पुराने स्क्रीनशॉट तरीकों वाला व्यवहार बनाए रखना चाहते हों।
 
 </Option>
-### `fullPageScrollTimeout`
+### `fullPageScrollTimeout` {#fullpagescrolltimeout}
 
 <Option type="number" default="1500" required="No" contexts="Web">
 
@@ -108,18 +108,18 @@ export const config = {
 :::
 
 </Option>
-## मोबाइल और डिवाइस
+## मोबाइल और डिवाइस {#mobile--device}
 
 ---
 
-### `isHybridApp`
+### `isHybridApp` {#ishybridapp}
 
 <Option type="boolean" default="false" required="No" contexts="Hybrid App (Webview)">
 
 हाइब्रिड ऐप (एक या अधिक एम्बेडेड वेबव्यू वाला नेटिव शेल) की टेस्टिंग करते समय इसे `true` पर सेट करें। इससे वेबव्यू-आधारित स्क्रीनों के लिए स्टेटस बार और एड्रेस बार के कटआउट को संभालने का तरीका बदल जाता है। नेटिव डिवाइस रेक्टेंगल डेटा उपलब्ध न होने पर मॉड्यूल सुरक्षित डिफ़ॉल्ट मानों का उपयोग करता है।
 
 </Option>
-### `addIOSBezelCorners`
+### `addIOSBezelCorners` {#addiosbezelcorners}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -161,25 +161,25 @@ iOS डिवाइसों के स्क्रीनशॉट में ब
 :::
 
 </Option>
-### `addressBarShadowPadding`
+### `addressBarShadowPadding` {#addressbarshadowpadding}
 
 <Option type="number" default="6" required="No" contexts="Web">
 
 iOS और Android पर व्यूपोर्ट का सही कटआउट करने के लिए एड्रेस बार में जोड़ी जाने वाली पैडिंग।
 
 </Option>
-### `toolBarShadowPadding`
+### `toolBarShadowPadding` {#toolbarshadowpadding}
 
 <Option type="number" default={`6 for Android and \`15\` for iOS (\`6\` by default and \`9\` will be added automatically for the possible home bar on iPhones with a notch or iPads that have a home bar)`} required="No" contexts="Web">
 
 iOS और Android पर व्यूपोर्ट का सही कटआउट करने के लिए टूलबार में जोड़ी जाने वाली पैडिंग।
 
 </Option>
-## फ़ाइल और फ़ोल्डर प्रबंधन
+## फ़ाइल और फ़ोल्डर प्रबंधन {#file--folder-management}
 
 ---
 
-### `baselineFolder`
+### `baselineFolder` {#baselinefolder}
 
 <Option type="string|()=> string" default=".path/to/testfile/__snapshots__/" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -199,7 +199,7 @@ iOS और Android पर व्यूपोर्ट का सही कटआ
 ```
 
 </Option>
-### `screenshotPath`
+### `screenshotPath` {#screenshotpath}
 
 <Option type="string | () => string" default=".tmp/" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -220,7 +220,7 @@ string लौटाने वाला फ़ंक्शन भी इस्त
 ```
 
 </Option>
-### `clearRuntimeFolder`
+### `clearRuntimeFolder` {#clearruntimefolder}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -231,14 +231,14 @@ string लौटाने वाला फ़ंक्शन भी इस्त
 :::
 
 </Option>
-### `savePerInstance`
+### `savePerInstance` {#saveperinstance}
 
 <Option type="boolean" default="false" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
 हर इंस्टेंस की इमेज एक अलग फ़ोल्डर में सेव करें। उदाहरण के लिए, सभी Chrome स्क्रीनशॉट `desktop_chrome` जैसे Chrome फ़ोल्डर में सेव होंगे।
 
 </Option>
-### `formatImageName`
+### `formatImageName` {#formatimagename}
 
 <Option type="string" default={`{tag}-{browserName}-{width}x{height}-dpr-{dpr}`} required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -274,25 +274,25 @@ string लौटाने वाला फ़ंक्शन भी इस्त
 :::
 
 </Option>
-## बेसलाइन और सेव व्यवहार
+## बेसलाइन और सेव व्यवहार {#baseline--save-behavior}
 
 ---
 
-### `autoSaveBaseline`
+### `autoSaveBaseline` {#autosavebaseline}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 अगर तुलना के दौरान कोई बेसलाइन इमेज नहीं मिलती, तो इमेज अपने-आप बेसलाइन फ़ोल्डर में कॉपी हो जाती है।
 
 </Option>
-### `autoElementScroll`
+### `autoElementScroll` {#autoelementscroll}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 एलिमेंट स्क्रीनशॉट बनाते समय एलिमेंट अपने-आप स्क्रॉल होकर व्यू में आ जाता है। इस विकल्प से आप यह ऑटोमैटिक स्क्रॉलिंग डिसेबल कर सकते हैं।
 
 </Option>
-### `alwaysSaveActualImage`
+### `alwaysSaveActualImage` {#alwayssaveactualimage}
 
 <Option type="boolean" default="true" required="No" contexts="All">
 
@@ -304,11 +304,11 @@ string लौटाने वाला फ़ंक्शन भी इस्त
 इससे परफ़ॉर्मेंस बेहतर होनी चाहिए, क्योंकि सिस्टम पर कोई फ़ाइल नहीं लिखी जाती। साथ ही `actual` फ़ोल्डर में बेवजह की फ़ाइलें भी जमा नहीं होंगी।
 
 </Option>
-## रिपोर्टिंग
+## रिपोर्टिंग {#reporting}
 
 ---
 
-### `createJsonReportFiles` **(नया)**
+### `createJsonReportFiles` **(नया)** {#createjsonreportfiles-new}
 
 <Option type="boolean" default="false" required="No">
 
@@ -432,18 +432,18 @@ string लौटाने वाला फ़ंक्शन भी इस्त
 :::
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 [`createJsonReportFiles`](#createjsonreportfiles) से बनी JSON रिपोर्ट में diff पिक्सेल्स को एक साथ समूहित करने के लिए इस्तेमाल होने वाली पिक्सेल निकटता। ज़्यादा मान रखने पर अधिक पिक्सेल कम बाउंडिंग बॉक्स में समूहित होते हैं। कम मान रखने पर बॉक्स ज़्यादा सटीक होते हैं, लेकिन उनकी संख्या भी ज़्यादा होती है।
 
 </Option>
-## सामान्य
+## सामान्य {#general}
 
 ---
 
-### `logLevel`
+### `logLevel` {#loglevel}
 
 <Option type="string" default="info" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -452,7 +452,7 @@ string लौटाने वाला फ़ंक्शन भी इस्त
 त्रुटियाँ हमेशा कंसोल में लॉग होती हैं।
 
 </Option>
-## Tabbable विकल्प
+## Tabbable विकल्प {#tabbable-options}
 
 :::info नोट
 
@@ -462,49 +462,49 @@ Tabbable एलिमेंट चुनने का तरीका मॉड�
 
 :::
 
-### `tabbableOptions`
+### `tabbableOptions` {#tabbableoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 `{save|check}Tabbable`-मेथड्स का उपयोग करते समय लाइनों और डॉट्स के लिए बदले जा सकने वाले विकल्प। इन विकल्पों की जानकारी नीचे दी गई है।
 
 </Option>
-#### `tabbableOptions.circle`
+#### `tabbableOptions.circle` {#tabbableoptionscircle}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल बदलने के विकल्प।
 
 </Option>
-##### `tabbableOptions.circle.backgroundColor`
+##### `tabbableOptions.circle.backgroundColor` {#tabbableoptionscirclebackgroundcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल का बैकग्राउंड रंग।
 
 </Option>
-##### `tabbableOptions.circle.borderColor`
+##### `tabbableOptions.circle.borderColor` {#tabbableoptionscirclebordercolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल के बॉर्डर का रंग।
 
 </Option>
-##### `tabbableOptions.circle.borderWidth`
+##### `tabbableOptions.circle.borderWidth` {#tabbableoptionscircleborderwidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल के बॉर्डर की चौड़ाई।
 
 </Option>
-##### `tabbableOptions.circle.fontColor`
+##### `tabbableOptions.circle.fontColor` {#tabbableoptionscirclefontcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल में दिखने वाले टेक्स्ट के फ़ॉन्ट का रंग। यह केवल तभी दिखेगा जब [`showNumber`](./#tabbableoptionscircleshownumber) को `true` पर सेट किया गया हो।
 
 </Option>
-##### `tabbableOptions.circle.fontFamily`
+##### `tabbableOptions.circle.fontFamily` {#tabbableoptionscirclefontfamily}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
@@ -513,51 +513,51 @@ Tabbable एलिमेंट चुनने का तरीका मॉड�
 ध्यान रखें कि आप वही फ़ॉन्ट सेट करें जो ब्राउज़र सपोर्ट करते हों।
 
 </Option>
-##### `tabbableOptions.circle.fontSize`
+##### `tabbableOptions.circle.fontSize` {#tabbableoptionscirclefontsize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल में दिखने वाले टेक्स्ट के फ़ॉन्ट का आकार। यह केवल तभी दिखेगा जब [`showNumber`](./#tabbableoptionscircleshownumber) को `true` पर सेट किया गया हो।
 
 </Option>
-##### `tabbableOptions.circle.size`
+##### `tabbableOptions.circle.size` {#tabbableoptionscirclesize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल का आकार।
 
 </Option>
-##### `tabbableOptions.circle.showNumber`
+##### `tabbableOptions.circle.showNumber` {#tabbableoptionscircleshownumber}
 
 <Option type="showNumber" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 सर्कल में टैब क्रम संख्या दिखाएँ।
 
 </Option>
-#### `tabbableOptions.line`
+#### `tabbableOptions.line` {#tabbableoptionsline}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 लाइन बदलने के विकल्प।
 
 </Option>
-##### `tabbableOptions.line.color`
+##### `tabbableOptions.line.color` {#tabbableoptionslinecolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 लाइन का रंग।
 
 </Option>
-##### `tabbableOptions.line.width`
+##### `tabbableOptions.line.width` {#tabbableoptionslinewidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 लाइन की चौड़ाई।
 
 </Option>
-## Compare विकल्प
+## Compare विकल्प {#compare-options}
 
-### `compareOptions`
+### `compareOptions` {#compareoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/6a988808c9adc58f58c5a66cd74296ae5c1ad6dc/packages/webdriver-image-comparison/src/helpers/options.ts#L46-L60) for all default values" required="No" contexts="Web, Hybrid App (Webview), Native App (See [Method Compare options](./method-options#compare-check-options) for more information)">
 

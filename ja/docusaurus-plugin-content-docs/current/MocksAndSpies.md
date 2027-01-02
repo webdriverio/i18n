@@ -12,7 +12,7 @@ WebdriverIO には、ネットワークレスポンスを変更するための�
 
 :::
 
-## モックの作成
+## モックの作成 {#creating-a-mock}
 
 レスポンスを変更する前に、まずモックを定義する必要があります。このモックはリソースの URL によって記述され、[リクエストメソッド](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)や[ヘッダー](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)でフィルタリングできます。リソースは [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern) を使用してマッチングされ、`*` は任意の文字列にマッチします。プロトコルを含まない URL はリクエストのパスのみに対してマッチングされるため、`*/users/list` は任意のオリジン上のそのパスにマッチします:
 
@@ -51,11 +51,11 @@ WebdriverIO は `URLPattern` オブジェクトを変更しません。オブジ
 
 :::
 
-## カスタムレスポンスの指定
+## カスタムレスポンスの指定 {#specifying-custom-responses}
 
 モックを定義したら、そのモックに対するカスタムレスポンスを定義できます。カスタムレスポンスには、JSON で応答するためのオブジェクト、カスタムフィクスチャで応答するためのローカルファイル、またはレスポンスをインターネット上のリソースに置き換えるための Web リソースを指定できます。
 
-### API リクエストのモック
+### API リクエストのモック {#mocking-api-requests}
 
 JSON レスポンスを期待する API リクエストをモックするには、返したい任意のオブジェクトを指定してモックオブジェクトの `respond` を呼び出すだけです。例:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### テキストリソースのモック
+### テキストリソースのモック {#mocking-text-resources}
 
 JavaScript や CSS ファイル、その他のテキストベースのリソースを変更したい場合は、ファイルパスを渡すだけで、WebdriverIO が元のリソースをそのファイルに置き換えます。例:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### Web リソースのリダイレクト
+### Web リソースのリダイレクト {#redirect-web-resources}
 
 目的のレスポンスがすでに Web 上でホストされている場合は、Web リソースを別の Web リソースに置き換えることもできます。これは個々のページリソースだけでなく、Web ページ自体にも機能します。例:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js" を返す
 ```
 
-### 動的レスポンス
+### 動的レスポンス {#dynamic-responses}
 
 モックレスポンスが元のリソースのレスポンスに依存する場合は、元のレスポンスをパラメータとして受け取る関数を渡し、その戻り値に基づいてモックを設定することで、リソースを動的に変更することもできます。例:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## モックの中断
+## モックの中断 {#aborting-mocks}
 
 カスタムレスポンスを返す代わりに、次のいずれかの HTTP エラーでリクエストを中断することもできます:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## スパイ
+## スパイ {#spies}
 
 すべてのモックは自動的にスパイとなり、ブラウザがそのリソースに対して行ったリクエストの数をカウントします。モックにカスタムレスポンスや中断理由を適用しない場合、通常受け取るデフォルトのレスポンスで処理が続行されます。これにより、ブラウザが特定の API エンドポイントなどに対してリクエストを行った回数を確認できます。
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 マッチするリクエストがレスポンスを返すまで待機する必要がある場合は、`mock.waitForResponse(options)` を使用してください。API リファレンス [waitForResponse](/docs/api/mock/waitForResponse) を参照してください。
 
-## マルチリモート
+## マルチリモート {#multi-remote}
 
 [マルチリモート](/docs/multiremote)ブラウザでは、`mock()` は単一の `Mock` ではなく `MultiRemoteMock` を返します。`respond()` や `restore()` などのメソッドはすべてのインスタンスで実行されます。`waitForResponse()` は、すべてのインスタンスがマッチするレスポンスを受け取るまで待機します。キャプチャされたリクエストは、そのブラウザのモックに保持されます:
 

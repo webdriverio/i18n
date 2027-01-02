@@ -14,11 +14,11 @@ import TabItem from '@theme/TabItem';
 
 ![example.png](https://github.com/QualityOps/wdio-timeline-reporter/blob/master/./images/example.png)
 
-## Dlaczego
+## Dlaczego {#why}
 
 Ponieważ spędzamy dużo czasu na debugowaniu nieudanych testów, przełączając się między wyjściem terminala a przeglądaniem zrzutów ekranu błędów. Ten reporter agreguje wszystkie typowe informacje, których potrzebujesz, w jednym raporcie. Uruchom testy i uzyskaj ładną oś czasu zdarzeń, do której możesz wrócić, aby dodatkowo zweryfikować, czy wszystko wygląda dobrze.
 
-#### Funkcje obejmują:
+#### Funkcje obejmują: {#features-include}
 
 - Świetnie współpracuje z frameworkami Mocha i Jasmine. Działa również z Cucumber, ale każdy krok będzie raportowany jako test
 - Głośne podsumowanie wyników testów.
@@ -33,7 +33,7 @@ Przykładowy raport html można znaleźć [tutaj](http://htmlpreview.github.io/?
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj](http://webdriver.io/guide/getstarted/install.html).
 
-## Instalacja
+## Instalacja {#installation}
 
 **ABY ZOBACZYĆ WERSJĘ KOMPATYBILNĄ Z WEBDRIVERIO V4, SPRAWDŹ [TUTAJ](https://github.com/QualityOps/wdio-timeline-reporter/tree/v4)**
 
@@ -51,7 +51,7 @@ Zależność zostanie dodana do twojego pliku `package.json`
 }
 ```
 
-### Użycie
+### Użycie {#usage}
 
 Dodaj `timeline` do tablicy reporterów w pliku konfiguracyjnym wdio.
 
@@ -72,7 +72,7 @@ exports.config = {
 };
 ```
 
-### Opcje reportera
+### Opcje reportera {#reporter-options}
 
 Jeśli chcesz zastąpić domyślną konfigurację reportera, dodaj obiekt reporterOptions do tablicy timeline w sekcji reporters, jak pokazano poniżej.
 
@@ -89,11 +89,11 @@ Jeśli chcesz zastąpić domyślną konfigurację reportera, dodaj obiekt report
 | 7.     | wartość zmniejszająca całkowitą liczbę pikseli. Istotne tylko, jeśli opcja `resize` ma wartość true. Domyślnie `1` Prawidłowe wartości `1 - 5`                                                         |
 | 8.     | jak często robić zrzuty ekranu. Obsługiwane wartości to `on:error`, `before:click`, `none`. Domyślnie `none`. `before:click` to świetna opcja do tworzenia osi czasu zrzutów ekranu testowanej aplikacji. |
 
-### Dodawanie dodatkowych informacji do kontekstu testowego
+### Dodawanie dodatkowych informacji do kontekstu testowego {#add-additional-information-to-test-context}
 
 Możliwe jest dodanie dodatkowych informacji do testu za pomocą statycznej metody `addContext`. Może to być przydatne do dodawania ważnych informacji, które mogą pomóc w debugowaniu nieudanych testów, na przykład użytkownika utworzonego podczas uruchomienia testu z dynamiczną nazwą użytkownika
 
-#### Podstawowe użycie
+#### Podstawowe użycie {#basic-usage}
 
 Statyczna metoda `TimelineReporter.addContext` akceptuje albo parametr string, albo obiekt literału z dwiema właściwościami `title` i `value`, np.
 
@@ -103,7 +103,7 @@ Statyczna metoda `TimelineReporter.addContext` akceptuje albo parametr string, a
 
 value może być również linkiem
 
-##### Przykład Mocha
+##### Przykład Mocha {#mocha-example}
 
 ```js
 const TimelineReporter = require('wdio-timeline-reporter').default;
@@ -128,6 +128,6 @@ describe('Suite', function() {
 });
 ```
 
-## Podziękowania
+## Podziękowania {#acknowledgement}
 
 Chciałbym wyrazić uznanie dla autorów i opiekunów [wdio-json-reporter](https://github.com/fijijavis/wdio-json-reporter). Przejrzenie ich rozwiązania v5 pomogło przyspieszyć moją pracę

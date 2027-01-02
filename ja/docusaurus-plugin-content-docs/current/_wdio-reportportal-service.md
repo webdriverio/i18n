@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > wdio-reportportal-service は、サードパーティのパッケージです。詳細については [GitHub](https://github.com/borisosipov/wdio-reportportal-service) | [npm](https://www.npmjs.com/package/wdio-reportportal-service) をご覧ください。
 
-## インストール
+## インストール {#installation}
 最も簡単な方法は、`wdio-reportportal-service` を `package.json` の devDependency として保持することです。
 ```json
 {
@@ -26,7 +26,7 @@ npm install wdio-reportportal-reporter --save-dev
 
 `WebdriverIO` のインストール方法は[こちら](https://webdriver.io/docs/gettingstarted)で確認できます。
 
-## 設定
+## 設定 {#configuration}
 wdio.conf.js ファイルで出力ディレクトリを設定します：
 ```js
 const RpService = require('wdio-reportportal-service');
@@ -38,6 +38,6 @@ exports.config = {
 }
 ```
 
-## ライセンス
+## ライセンス {#license}
 
 このプロジェクトは MIT ライセンスの下でライセンスされています - 詳細は [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-service/blob/master/LICENSE) ファイルをご覧ください。

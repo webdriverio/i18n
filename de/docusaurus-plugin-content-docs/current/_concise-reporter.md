@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 > Ein WebdriverIO-Plugin zur Berichterstattung im kompakten Stil.
 
-## Installation
+## Installation {#installation}
 
 Der einfachste Weg ist, `@wdio/concise-reporter` als devDependency in Ihrer `package.json` zu behalten, über:
 
@@ -17,7 +17,7 @@ npm install @wdio/concise-reporter --save-dev
 
 Anweisungen zur Installation von `WebdriverIO` finden Sie [hier](https://webdriver.io/docs/gettingstarted).
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Der folgende Code zeigt die Standardkonfiguration des wdio-Test-Runners. Fügen Sie einfach `'concise'` als Reporter zum Array hinzu.
 

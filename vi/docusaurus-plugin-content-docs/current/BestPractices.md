@@ -7,7 +7,7 @@ title: Các Phương Pháp Hay Nhất
 
 Hướng dẫn này nhằm chia sẻ các phương pháp hay nhất của chúng tôi giúp bạn viết các bài kiểm tra hiệu quả và linh hoạt.
 
-## Sử dụng bộ chọn linh hoạt
+## Sử dụng bộ chọn linh hoạt {#use-resilient-selectors}
 
 Sử dụng các bộ chọn linh hoạt với sự thay đổi trong DOM, bạn sẽ có ít hoặc thậm chí không có bài kiểm tra thất bại khi ví dụ một lớp bị xóa khỏi một phần tử.
 
@@ -29,7 +29,7 @@ await $('#submit-button')
 
 __Note:__ Để tìm hiểu tất cả các bộ chọn mà WebdriverIO hỗ trợ, hãy xem trang [Selectors](./Selectors.md) của chúng tôi.
 
-## Hạn chế số lượng truy vấn phần tử
+## Hạn chế số lượng truy vấn phần tử {#limit-the-amount-of-element-queries}
 
 Mỗi khi bạn sử dụng lệnh [`$`](https://webdriver.io/docs/api/browser/$) hoặc [`$$`](https://webdriver.io/docs/api/browser/$$) (bao gồm cả việc kết nối chúng), WebdriverIO cố gắng định vị phần tử trong DOM. Các truy vấn này tốn kém nên bạn nên cố gắng hạn chế chúng càng nhiều càng tốt.
 
@@ -55,7 +55,7 @@ Trong ví dụ, chúng tôi sử dụng [Deep Selectors](https://webdriver.io/do
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### Ưu tiên định vị một phần tử duy nhất thay vì lấy một phần tử từ danh sách
+### Ưu tiên định vị một phần tử duy nhất thay vì lấy một phần tử từ danh sách {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 Không phải lúc nào cũng có thể làm điều này nhưng sử dụng các lớp giả CSS như [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child) bạn có thể khớp các phần tử dựa trên chỉ mục của các phần tử trong danh sách con của cha chúng.
 
@@ -73,7 +73,7 @@ Truy vấn một hàng bảng duy nhất.
 await $('table tr:nth-child(15)')
 ```
 
-## Sử dụng các khẳng định tích hợp
+## Sử dụng các khẳng định tích hợp {#use-the-built-in-assertions}
 
 Đừng sử dụng các khẳng định thủ công không tự động chờ kết quả khớp vì điều này sẽ gây ra các bài kiểm tra không ổn định.
 
@@ -90,7 +90,7 @@ Nó đạt được điều này bằng cách tự động thử lại khẳng �
 await expect(button).toBeDisplayed()
 ```
 
-## Tải lười biếng và chuỗi promise
+## Tải lười biếng và chuỗi promise {#lazy-loading-and-promise-chaining}
 
 WebdriverIO có một số thủ thuật khi viết mã sạch vì nó có thể tải lười biếng phần tử cho phép bạn kết nối các promise và giảm số lượng `await`. Điều này cũng cho phép bạn truyền phần tử dưới dạng ChainablePromiseElement thay vì Element và để sử dụng dễ dàng hơn với các đối tượng trang.
 
@@ -114,7 +114,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## Đừng lạm dụng lệnh và khẳng định
+## Đừng lạm dụng lệnh và khẳng định {#dont-overuse-commands-and-assertions}
 
 Khi sử dụng expect.toBeDisplayed, bạn cũng ngầm đợi phần tử tồn tại. Không cần sử dụng các lệnh waitForXXX khi bạn đã có một khẳng định thực hiện cùng một việc.
 
@@ -155,15 +155,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## Kiểm tra động
+## Kiểm tra động {#dynamic-tests}
 
 Sử dụng biến môi trường để lưu trữ dữ liệu kiểm tra động, ví dụ: thông tin đăng nhập bí mật, trong môi trường của bạn thay vì mã hóa cứng chúng vào bài kiểm tra. Hãy truy cập trang [Parameterize Tests](parameterize-tests) để biết thêm thông tin về chủ đề này.
 
-## Lint mã của bạn
+## Lint mã của bạn {#lint-your-code}
 
 Sử dụng eslint để lint mã của bạn, bạn có thể phát hiện lỗi sớm, sử dụng [quy tắc lint](https://www.npmjs.com/package/eslint-plugin-wdio) của chúng tôi để đảm bảo rằng một số phương pháp hay nhất luôn được áp dụng.
 
-## Đừng tạm dừng
+## Đừng tạm dừng {#dont-pause}
 
 Có thể bạn muốn sử dụng lệnh tạm dừng nhưng sử dụng nó là một ý tưởng tồi vì nó không linh hoạt và chỉ gây ra các bài kiểm tra không ổn định về lâu dài.
 
@@ -179,7 +179,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## Vòng lặp bất đồng bộ
+## Vòng lặp bất đồng bộ {#async-loops}
 
 Khi bạn có một số mã bất đồng bộ mà bạn muốn lặp lại, điều quan trọng là biết rằng không phải tất cả các vòng lặp đều có thể làm điều này.
 Ví dụ, hàm forEach của Array không cho phép các lệnh gọi lại bất đồng bộ như có thể đọc trên [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach).
@@ -208,7 +208,7 @@ for (const character of characters) {
 }
 ```
 
-## Giữ đơn giản
+## Giữ đơn giản {#keep-it-simple}
 
 Đôi khi chúng tôi thấy người dùng của mình ánh xạ dữ liệu như văn bản hoặc giá trị. Điều này thường không cần thiết và thường là một mùi mã, hãy kiểm tra các ví dụ dưới đây tại sao trường hợp này.
 
@@ -284,7 +284,7 @@ class BetterExample {
 }
 ```
 
-## Thực thi mã song song
+## Thực thi mã song song {#executing-code-in-parallel}
 
 Nếu bạn không quan tâm đến thứ tự mà một số mã được chạy, bạn có thể sử dụng [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) để tăng tốc độ thực thi.
 

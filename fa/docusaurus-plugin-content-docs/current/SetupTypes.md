@@ -6,7 +6,7 @@ description: "روش‌های مختلف استفاده از WebdriverIO، از 
 
 WebdriverIO را می‌توان برای اهداف مختلفی استفاده کرد. این ابزار API پروتکل WebDriver را پیاده‌سازی می‌کند و می‌تواند یک مرورگر را به صورت خودکار اجرا کند. این فریم‌ورک به گونه‌ای طراحی شده است که در هر محیط دلخواه و برای هر نوع کاری کار کند. این فریم‌ورک مستقل از هر فریم‌ورک شخص ثالثی است و فقط برای اجرا به Node.js نیاز دارد.
 
-## اتصال‌های پروتکل (Protocol Bindings)
+## اتصال‌های پروتکل (Protocol Bindings) {#protocol-bindings}
 
 برای تعاملات پایه با پروتکل WebDriver، WebdriverIO از اتصال‌های پروتکل خود بر اساس بسته NPM [`webdriver`](https://www.npmjs.com/package/webdriver) استفاده می‌کند:
 
@@ -22,7 +22,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 [WebdriverIO DevTools](/docs/devtools) یک پروتکل اتوماسیون نیست. بلکه رابط کاربری اشکال‌زدایی برای تماشای زنده یک اجرا و بازپخش ردها (traces) پس از آن است.
 
-## حالت مستقل (Standalone Mode)
+## حالت مستقل (Standalone Mode) {#standalone-mode}
 
 برای ساده‌سازی تعامل با پروتکل WebDriver، بسته `webdriverio` انواع مختلفی از دستورات را بر روی پروتکل پیاده‌سازی می‌کند (مانند دستور [`dragAndDrop`](api/element/dragAndDrop)) و همچنین مفاهیم اصلی مانند [انتخابگرهای هوشمند](selectors) یا [انتظار خودکار](autowait) را ارائه می‌دهد. مثال بالا را می‌توان به این صورت ساده کرد:
 
@@ -36,7 +36,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 برای اطلاعات بیشتر درباره رابط‌های بسته `webdriverio`، به [API ماژول‌ها](/docs/api/modules) مراجعه کنید.
 
-## اجراکننده تست WDIO (The WDIO Testrunner)
+## اجراکننده تست WDIO (The WDIO Testrunner) {#the-wdio-testrunner}
 
 با این حال، هدف اصلی WebdriverIO، تست end-to-end در مقیاس بزرگ است. به همین دلیل ما یک اجراکننده تست پیاده‌سازی کردیم که به شما کمک می‌کند یک مجموعه تست قابل اعتماد بسازید که خواندن و نگهداری آن آسان باشد.
 

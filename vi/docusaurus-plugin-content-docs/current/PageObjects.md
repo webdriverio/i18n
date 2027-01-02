@@ -14,7 +14,7 @@ Không cần thêm gói bổ sung nào để tạo page object. Hóa ra các l�
 
 Mục tiêu của việc sử dụng page object là trừu tượng hóa mọi thông tin về trang ra khỏi các bài kiểm thử thực tế. Lý tưởng nhất, bạn nên lưu trữ tất cả các selector hoặc các chỉ dẫn cụ thể dành riêng cho một trang nhất định trong một page object, để bạn vẫn có thể chạy bài kiểm thử của mình sau khi đã thiết kế lại hoàn toàn trang.
 
-## Tạo Một Page Object
+## Tạo Một Page Object {#making-a-page-object}
 
 Trước tiên, chúng ta cần một page object chính mà chúng ta gọi là `Page.js`. Nó sẽ chứa các selector hoặc phương thức chung mà tất cả các page object sẽ kế thừa.
 
@@ -37,7 +37,7 @@ Tất nhiên, trình duyệt có thể mang thông tin phiên (session) và do �
 
 Hãy bắt đầu kiểm thử trang đầu tiên. Với mục đích minh họa, chúng ta sử dụng trang web [The Internet](http://the-internet.herokuapp.com) của [Elemental Selenium](http://elementalselenium.com) làm vật thử nghiệm. Hãy thử xây dựng một ví dụ page object cho [trang đăng nhập](http://the-internet.herokuapp.com/login).
 
-## `Get` Các Selector Của Bạn
+## `Get` Các Selector Của Bạn {#get--ing-your-selectors}
 
 Bước đầu tiên là viết tất cả các selector quan trọng cần thiết trong đối tượng `login.page` của chúng ta dưới dạng các hàm getter:
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Việc định nghĩa selector trong các hàm getter có thể trông hơi lạ, nhưng nó thực sự hữu ích. Các hàm này được đánh giá _khi bạn truy cập thuộc tính_, chứ không phải khi bạn tạo đối tượng. Nhờ đó, bạn luôn yêu cầu phần tử trước khi thực hiện một hành động trên nó.
 
-## Nối Chuỗi Các Lệnh
+## Nối Chuỗi Các Lệnh {#chaining-commands}
 
 WebdriverIO ghi nhớ nội bộ kết quả cuối cùng của một lệnh. Nếu bạn nối chuỗi một lệnh phần tử với một lệnh hành động, nó sẽ tìm phần tử từ lệnh trước đó và sử dụng kết quả để thực thi hành động. Nhờ đó, bạn có thể loại bỏ selector (tham số đầu tiên) và lệnh trông đơn giản như sau:
 
@@ -89,7 +89,7 @@ hoặc
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Sử Dụng Page Object Trong Bài Kiểm Thử Của Bạn
+## Sử Dụng Page Object Trong Bài Kiểm Thử Của Bạn {#using-page-objects-in-your-tests}
 
 Sau khi bạn đã định nghĩa các phần tử và phương thức cần thiết cho trang, bạn có thể bắt đầu viết bài kiểm thử cho nó. Tất cả những gì bạn cần làm để sử dụng page object là `import` (hoặc `require`) nó. Chỉ vậy thôi!
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Về mặt cấu trúc, việc tách các tệp spec và page object vào các thư mục khác nhau là hợp lý. Ngoài ra, bạn có thể đặt cho mỗi page object phần đuôi: `.page.js`. Điều này giúp làm rõ hơn rằng bạn đang import một page object.
 
-## Page Object Dưới Dạng Fixture
+## Page Object Dưới Dạng Fixture {#page-objects-as-fixtures}
 
 Với [framework Vitest](vitest-framework), bạn có thể truyền page object vào các bài kiểm thử của mình dưới dạng [Vitest fixture](https://vitest.dev/guide/test-context.html#test-extend) thay vì import một instance dùng chung. Khi đó, mỗi bài kiểm thử nhận được một page object mới, khai báo trong chữ ký của nó những trang nào cần dùng, và có thể dựa vào phần thiết lập và dọn dẹp (mở trang, đăng nhập, đăng xuất) mà fixture chạy bao quanh nó. Mocha, Jasmine và Cucumber không có fixture, vì vậy hãy tiếp tục sử dụng các instance được export ở đó.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Đi Xa Hơn
+## Đi Xa Hơn {#going-further}
 
 Đây là nguyên tắc cơ bản về cách viết page object với WebdriverIO. Nhưng bạn có thể xây dựng các cấu trúc page object phức tạp hơn nhiều! Ví dụ, bạn có thể có các page object riêng cho các modal, hoặc chia một page object lớn thành các lớp khác nhau (mỗi lớp đại diện cho một phần khác nhau của toàn bộ trang web) kế thừa từ page object chính. Mẫu này thực sự mang lại nhiều cơ hội để tách biệt thông tin trang khỏi các bài kiểm thử của bạn, điều này rất quan trọng để giữ cho bộ kiểm thử của bạn có cấu trúc và rõ ràng khi dự án và số lượng bài kiểm thử tăng lên.
 

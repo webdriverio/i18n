@@ -4,16 +4,16 @@ title: برای اپلیکیشن موبایل
 description: "تست‌های اپلیکیشن موبایل WebdriverIO را برای تست بصری با BrowserStack App Percy یکپارچه کنید، با شروع از تنظیم PERCY_TOKEN."
 ---
 
-## تست‌های WebdriverIO خود را با App Percy یکپارچه کنید
+## تست‌های WebdriverIO خود را با App Percy یکپارچه کنید {#integrate-your-webdriverio-tests-with-app-percy}
 
 پیش از یکپارچه‌سازی، می‌توانید [آموزش نمونه بیلد App Percy برای WebdriverIO](https://www.browserstack.com/docs/app-percy/sample-build/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) را بررسی کنید.
 مجموعه تست خود را با BrowserStack App Percy یکپارچه کنید. در ادامه مروری بر مراحل یکپارچه‌سازی آمده است:
 
-### مرحله ۱: ایجاد یک پروژه اپلیکیشن جدید در داشبورد Percy
+### مرحله ۱: ایجاد یک پروژه اپلیکیشن جدید در داشبورد Percy {#step-1-create-new-app-project-on-percy-dashboard}
 
 وارد Percy [شوید](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) و [یک پروژه جدید از نوع app ایجاد کنید](https://www.browserstack.com/docs/app-percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation). پس از ایجاد پروژه، یک متغیر محیطی `PERCY_TOKEN` به شما نمایش داده می‌شود. Percy از `PERCY_TOKEN` استفاده می‌کند تا بداند اسکرین‌شات‌ها را در کدام سازمان و پروژه بارگذاری کند. در مراحل بعدی به این `PERCY_TOKEN` نیاز خواهید داشت.
 
-### مرحله ۲: تنظیم توکن پروژه به‌عنوان متغیر محیطی
+### مرحله ۲: تنظیم توکن پروژه به‌عنوان متغیر محیطی {#step-2-set-the-project-token-as-an-environment-variable}
 
 دستور زیر را برای تنظیم PERCY_TOKEN به‌عنوان متغیر محیطی اجرا کنید:
 
@@ -23,7 +23,7 @@ $Env:PERCY_TOKEN="<your token here>"    // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### مرحله ۳: نصب پکیج‌های Percy
+### مرحله ۳: نصب پکیج‌های Percy {#step-3-install-percy-packages}
 
 اجزای لازم برای ایجاد محیط یکپارچه‌سازی مجموعه تست خود را نصب کنید.
 برای نصب وابستگی‌ها، دستور زیر را اجرا کنید:
@@ -32,7 +32,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli
 ```
 
-### مرحله ۴: نصب وابستگی‌ها
+### مرحله ۴: نصب وابستگی‌ها {#step-4-install-dependencies}
 
 اپلیکیشن Percy Appium را نصب کنید
 
@@ -40,7 +40,7 @@ npm install --save-dev @percy/cli
 npm install --save-dev @percy/appium-app
 ```
 
-### مرحله ۵: به‌روزرسانی اسکریپت تست
+### مرحله ۵: به‌روزرسانی اسکریپت تست {#step-5-update-test-script}
 حتماً @percy/appium-app را در کد خود import کنید.
 
 در زیر نمونه‌ای از یک تست با استفاده از تابع percyScreenshot آمده است. هر جا که نیاز به گرفتن اسکرین‌شات دارید از این تابع استفاده کنید.
@@ -60,7 +60,7 @@ describe('Appium webdriverio test example', function() {
 ```sh
 percyScreenshot(driver, name[, options])
 ```
-### مرحله ۶: اجرای اسکریپت تست
+### مرحله ۶: اجرای اسکریپت تست {#step-6-run-your-test-script}
 
 تست‌های خود را با استفاده از `percy app:exec` اجرا کنید.
 
@@ -81,7 +81,7 @@ $ percy app:exec -- appium test command
 [percy] Done!
 ```
 
-## برای جزئیات بیشتر به صفحات زیر مراجعه کنید:
+## برای جزئیات بیشتر به صفحات زیر مراجعه کنید: {#visit-the-following-pages-for-more-details}
 - [تست‌های WebdriverIO خود را با Percy یکپارچه کنید](https://www.browserstack.com/docs/app-percy/integrate/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [صفحه متغیرهای محیطی](https://www.browserstack.com/docs/app-percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [یکپارچه‌سازی با استفاده از BrowserStack SDK](https://www.browserstack.com/docs/app-percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) اگر از BrowserStack Automate استفاده می‌کنید.

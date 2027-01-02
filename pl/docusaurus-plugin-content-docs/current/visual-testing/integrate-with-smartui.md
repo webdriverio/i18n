@@ -6,7 +6,7 @@ description: "Dodaj wspomagane przez AI wizualne testy regresji do testów Webdr
 
 TestMu AI (wcześniej LambdaTest) [SmartUI](https://www.testmuai.com/support/docs/smart-visual-testing/) zapewnia wspomagane przez AI wizualne testy regresji dla Twoich testów WebdriverIO. Przechwytuje zrzuty ekranu, porównuje je z wzorcami (baseline) i wyróżnia różnice wizualne przy użyciu inteligentnych algorytmów porównujących.
 
-## Konfiguracja
+## Konfiguracja {#setup}
 
 **Utwórz projekt SmartUI**
 
@@ -51,7 +51,7 @@ exports.config = {
 }
 ```
 
-## Użycie
+## Użycie {#usage}
 
 Użyj `browser.execute('smartui.takeScreenshot')`, aby przechwytywać zrzuty ekranu:
 
@@ -83,7 +83,7 @@ npx wdio wdio.conf.js
 
 Wyniki możesz przeglądać w [SmartUI Dashboard](https://smartui.lambdatest.com/).
 
-## Opcje zaawansowane
+## Opcje zaawansowane {#advanced-options}
 
 **Ignorowanie elementów**
 
@@ -109,7 +109,7 @@ await browser.execute('smartui.takeScreenshot', {
 });
 ```
 
-## Zasoby
+## Zasoby {#resources}
 
 | Zasób                                                                                             | Opis                                         |
 |---------------------------------------------------------------------------------------------------|----------------------------------------------|

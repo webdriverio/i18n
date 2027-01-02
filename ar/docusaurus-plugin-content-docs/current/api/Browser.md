@@ -10,7 +10,7 @@ __يمتد من:__ [EventEmitter](https://nodejs.org/api/events.html#class-event
 
 يتم تهيئة الجلسة بواسطة مشغل الاختبار. وينطبق الأمر نفسه على إنهاء الجلسة، إذ تتم هذه العملية أيضًا بواسطة عملية مشغل الاختبار.
 
-## الخصائص
+## الخصائص {#properties}
 
 يمتلك كائن المتصفح الخصائص التالية:
 
@@ -35,7 +35,7 @@ __يمتد من:__ [EventEmitter](https://nodejs.org/api/events.html#class-event
 | `mobileContext` | `string`  | يوفر السياق **الحالي** الذي يوجد فيه المشغّل، على سبيل المثال `NATIVE_APP`، أو `WEBVIEW_<packageName>` لنظام Android أو `WEBVIEW_<pid>` لنظام iOS. وسيوفر عليك استدعاء WebDriver إضافيًا إلى `driver.getContext()`. اطلع على المزيد في [علامات الأجهزة المحمولة](#mobile-flags). |
 
 
-## الأساليب
+## الأساليب {#methods}
 
 بناءً على واجهة الأتمتة الخلفية المستخدمة في جلستك، يحدد WebdriverIO أي [أوامر البروتوكول](/docs/api/protocols) سيتم إرفاقها بـ[كائن المتصفح](/docs/api/browser). على سبيل المثال، إذا قمت بتشغيل جلسة مؤتمتة في Chrome، فستتمكن من الوصول إلى الأوامر الخاصة بـ Chromium مثل [`elementHover`](/docs/api/chromium#elementhover) ولكن ليس إلى أي من [أوامر Appium](/docs/api/appium). إذ يتم إرفاق هذه الأوامر بكل جلسة يتم تشغيلها بواسطة Appium، راجع [علامة Appium](#appium-flag).
 
@@ -49,9 +49,9 @@ __يمتد من:__ [EventEmitter](https://nodejs.org/api/events.html#class-event
 | `overwriteCommand` | - `commandName` (النوع: `String`)<br />- `fn` (النوع: `Function`)<br />- `attachToElement` (النوع: `boolean`) | يتيح استبدال أي أمر من أوامر المتصفح بوظيفة مخصصة. استخدمه بحذر لأنه قد يربك مستخدمي إطار العمل. اقرأ المزيد في دليل [الأوامر المخصصة](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (النوع: `String`)<br />- `fn` (النوع: `Function`) | يتيح تعريف استراتيجية محددات مخصصة، اقرأ المزيد في دليل [المحددات](/docs/selectors#custom-selector-strategies). |
 
-## ملاحظات
+## ملاحظات {#remarks}
 
-### علامات الأجهزة المحمولة
+### علامات الأجهزة المحمولة {#mobile-flags}
 
 إذا كنت بحاجة إلى تعديل اختبارك بناءً على ما إذا كانت جلستك تعمل على جهاز محمول أم لا، يمكنك الوصول إلى علامات الأجهزة المحمولة للتحقق من ذلك.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### علامة Appium
+### علامة Appium {#appium-flag}
 
 تكون العلامة `isAppium` بقيمة `true` لكل جلسة يتم تشغيلها بواسطة Appium. ويشمل ذلك جميع الجلسات المحمولة، بالإضافة إلى جلسات مشغّلات Appium التي لا تقوم بأتمتة جهاز محمول والتي تكون فيها `isMobile` بقيمة `false`، مثل مشغّل Appium `safari` أو `gecko` أو `chromium`:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### الأحداث
+### الأحداث {#events}
 كائن المتصفح هو EventEmitter، ويتم إصدار عدد من الأحداث لتلبية حالات الاستخدام الخاصة بك.
 
 فيما يلي قائمة بالأحداث. ضع في اعتبارك أن هذه ليست القائمة الكاملة للأحداث المتاحة بعد.
 لا تتردد في المساهمة في تحديث المستند بإضافة أوصاف لمزيد من الأحداث هنا.
 
-#### `command`
+#### `command` {#command}
 
 يتم إصدار هذا الحدث كلما أرسل WebdriverIO أمر WebDriver Classic. ويحتوي على المعلومات التالية:
 
@@ -161,13 +161,13 @@ if (driver.isAppium) {
 - `endpoint`: نقطة نهاية الأمر، مثل `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: حمولة الأمر، مثل `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 يتم إصدار هذا الحدث كلما تلقى WebdriverIO نتيجة أمر WebDriver Classic. ويحتوي على نفس المعلومات الموجودة في حدث `command` بالإضافة إلى المعلومات التالية:
 
 - `result`: نتيجة الأمر
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 يتم إصدار هذا الحدث كلما أرسل WebdriverIO أمر WebDriver Bidi إلى مشغّل المتصفح. ويحتوي على معلومات حول:
 
@@ -175,7 +175,7 @@ if (driver.isAppium) {
 - `params`: معامل الأمر المرتبط (راجع [API](/docs/api/webdriverBidi))
 - `id`: معرّف الأمر، وهو نفسه الموجود في حدث `bidiResult` لهذا الأمر
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 في حالة التنفيذ الناجح للأمر، ستكون حمولة الحدث:
 
@@ -191,7 +191,7 @@ if (driver.isAppium) {
 - `message`: تفاصيل حول الخطأ
 - `stacktrace`: تتبع المكدس
 
-#### `request.start`
+#### `request.start` {#requeststart}
 يتم إطلاق هذا الحدث قبل إرسال طلب WebDriver إلى المشغّل. ويحتوي على معلومات حول الطلب وحمولته.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 يتم إطلاق هذا الحدث بمجرد تلقي الطلب المرسل إلى المشغّل استجابة. ويحتوي كائن الحدث إما على نص الاستجابة كنتيجة أو على خطأ إذا فشل أمر WebDriver.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 يمكن أن يُعلمك حدث إعادة المحاولة عندما يحاول WebdriverIO إعادة تشغيل الأمر، على سبيل المثال بسبب مشكلة في الشبكة. ويحتوي على معلومات حول الخطأ الذي تسبب في إعادة المحاولة وعدد المحاولات التي تمت بالفعل.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 هذا حدث لقياس العمليات على مستوى WebDriver. كلما أرسل WebdriverIO طلبًا إلى واجهة WebDriver الخلفية، سيتم إصدار هذا الحدث مع بعض المعلومات المفيدة:
 
 - `durationMillisecond`: المدة الزمنية للطلب بالمللي ثانية.
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### الأوامر المخصصة
+### الأوامر المخصصة {#custom-commands}
 
 يمكنك تعيين أوامر مخصصة على نطاق المتصفح لتجريد سير العمل الشائع الاستخدام. اطلع على دليلنا حول [الأوامر المخصصة](/docs/customcommands#adding-custom-commands) لمزيد من المعلومات.

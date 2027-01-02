@@ -14,7 +14,7 @@ Flutter canvas-க்குள் உள்ள உள் elements-ஐ WebdriverI
 புதிய ஆப்களுக்கு Flutter பரிந்துரைக்கும் testing வழி `integration_test` package ஆகும். இருப்பினும், Appium Flutter Driver பழைய `flutter_driver` extension உடன் ஒருங்கிணைக்கிறது, அதனால்தான் இந்த வழிகாட்டி `enableFlutterDriverExtension()`-ஐப் பயன்படுத்துகிறது.
 :::
 
-### `pubspec.yaml`-ஐ கட்டமைத்தல்
+### `pubspec.yaml`-ஐ கட்டமைத்தல் {#configuring-pubspecyaml}
 
 உங்கள் Flutter project-இன் `pubspec.yaml` கோப்பில் `dev_dependencies`-இன் கீழ் `flutter_driver`-ஐச் சேர்க்கவும்:
 
@@ -32,7 +32,7 @@ Dependencies-ஐப் பெறவும்:
 flutter pub get
 ```
 
-### `main.dart`-இல் Extension-ஐ இயக்குதல்
+### `main.dart`-இல் Extension-ஐ இயக்குதல் {#enabling-the-extension-in-maindart}
 
 WebdriverIO-விலிருந்து வரும் கட்டளைகளுக்குப் பதிலளிக்கும் instrumentation server-ஐத் தொடங்க, `runApp`-க்கு முன் `enableFlutterDriverExtension()`-ஐ அழைக்கவும்:
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### அதிகாரப்பூர்வ குறிப்பு ஆவணங்கள்
+### அதிகாரப்பூர்வ குறிப்பு ஆவணங்கள் {#official-reference-documentation}
 
 Component வெளிப்படுத்தல் இயக்கமுறைகள் மற்றும் `enableFlutterDriverExtension()` பற்றி மேலும் அறிய, அதிகாரப்பூர்வ [Flutter API Reference](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) மற்றும் Flutter-இன் [Integration Testing Guide](https://docs.flutter.dev/testing/integration-tests)-ஐப் பார்க்கவும்.

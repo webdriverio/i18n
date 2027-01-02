@@ -20,11 +20,11 @@ description: "اضبط خيارات الحفظ والمقارنة والمجلد
 
 # خيارات الحفظ
 
-## العرض والتصيير
+## العرض والتصيير {#display--rendering}
 
 ---
 
-### `hideScrollBars`
+### `hideScrollBars` {#hidescrollbars}
 
 <Option type="boolean" default="true" required="No">
 
@@ -43,7 +43,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `disableBlinkingCursor`
+### `disableBlinkingCursor` {#disableblinkingcursor}
 
 <Option type="boolean" default="false" required="No">
 
@@ -63,7 +63,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `disableCSSAnimation`
+### `disableCSSAnimation` {#disablecssanimation}
 
 <Option type="boolean" default="false" required="No">
 
@@ -83,7 +83,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `enableLayoutTesting`
+### `enableLayoutTesting` {#enablelayouttesting}
 
 <Option type="boolean" default="false" required="No">
 
@@ -108,7 +108,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `enableLegacyScreenshotMethod`
+### `enableLegacyScreenshotMethod` {#enablelegacyscreenshotmethod}
 
 <Option type="boolean" default="false" required="No">
 
@@ -128,7 +128,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `ignoreRegionPadding`
+### `ignoreRegionPadding` {#ignoreregionpadding}
 
 <Option type="number" default="1" required="No">
 
@@ -147,7 +147,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `waitForFontsLoaded`
+### `waitForFontsLoaded` {#waitforfontsloaded}
 
 <Option type="boolean" default="true" required="No">
 
@@ -166,11 +166,11 @@ await browser.saveScreen(
 ```
 
 </Option>
-## ظهور العناصر
+## ظهور العناصر {#element-visibility}
 
 ---
 
-### `hideElements`
+### `hideElements` {#hideelements}
 
 <Option type="array" required="No">
 
@@ -192,7 +192,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `removeElements`
+### `removeElements` {#removeelements}
 
 <Option type="array" required="No">
 
@@ -214,11 +214,11 @@ await browser.saveScreen(
 ```
 
 </Option>
-## خاص بالعناصر
+## خاص بالعناصر {#element-specific}
 
 ---
 
-### `resizeDimensions`
+### `resizeDimensions` {#resizedimensions}
 
 <Option type="object" default={`{ top: 0, right: 0, bottom: 0, left: 0}`} required="No">
 
@@ -242,7 +242,7 @@ await browser.saveElement(
 ```
 
 </Option>
-### `biDiOrigin`
+### `biDiOrigin` {#bidiorigin}
 
 <Option type="'document' | 'viewport'" default="'document'" required="No">
 
@@ -265,11 +265,11 @@ await browser.saveElement(
 ```
 
 </Option>
-## خاص بالصفحة الكاملة
+## خاص بالصفحة الكاملة {#full-page-specific}
 
 ---
 
-### `userBasedFullPageScreenshot`
+### `userBasedFullPageScreenshot` {#userbasedfullpagescreenshot}
 
 <Option type="boolean" default="false" required="No">
 
@@ -290,7 +290,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `fullPageScrollTimeout`
+### `fullPageScrollTimeout` {#fullpagescrolltimeout}
 
 <Option type="number" default="1500" required="No">
 
@@ -311,7 +311,7 @@ await browser.saveFullPageScreen(
 ```
 
 </Option>
-### `hideAfterFirstScroll`
+### `hideAfterFirstScroll` {#hideafterfirstscroll}
 
 <Option type="array" required="No">
 
@@ -340,7 +340,7 @@ await browser.saveFullPageScreen(
 خيارات المقارنة هي الخيارات التي تؤثر على طريقة تنفيذ المقارنة.
 
 </Option>
-## الحساسية المرئية
+## الحساسية المرئية {#visual-sensitivity}
 
 ---
 
@@ -350,7 +350,7 @@ await browser.saveFullPageScreen(
 
 **ترتيب الأولوية للأخير:** عند تمكين أكثر من علامة `ignore*` في الوقت نفسه، يتم تطبيق إعداد مسبق واحد فقط، وفقاً لهذا الترتيب (الأخير يفوز): `ignoreAlpha` ← `ignoreAntialiasing` ← `ignoreColors` ← `ignoreLess` ← `ignoreNothing`. اعتباراً من الإصدار `v10.1.0` يتم تسجيل تحذير يذكر الإعداد المسبق الذي فاز.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="No">
 
@@ -370,7 +370,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="No">
 
@@ -390,7 +390,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="No">
 
@@ -410,7 +410,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="No">
 
@@ -430,7 +430,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="No">
 
@@ -450,7 +450,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `pixelmatch`
+### `pixelmatch` {#pixelmatch}
 
 <Option type="object" default="undefined" required="No">
 
@@ -472,7 +472,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="No">
 
@@ -491,11 +491,11 @@ await browser.checkScreen(
 ```
 
 </Option>
-## حجب عناصر الأجهزة المحمولة
+## حجب عناصر الأجهزة المحمولة {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="No">
 
@@ -514,7 +514,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="No">
 
@@ -533,7 +533,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="No">
 
@@ -552,11 +552,11 @@ await browser.checkScreen(
 ```
 
 </Option>
-## التعامل مع المناطق
+## التعامل مع المناطق {#region-handling}
 
 ---
 
-### `blockOut`
+### `blockOut` {#blockout}
 
 <Option type="array" required="No">
 
@@ -578,7 +578,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignore`
+### `ignore` {#ignore}
 
 <Option type="array" required="No">
 
@@ -606,11 +606,11 @@ await browser.checkScreen(
 ```
 
 </Option>
-## النتائج والتقارير
+## النتائج والتقارير {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="No">
 
@@ -629,7 +629,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="No">
 
@@ -648,7 +648,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="No">
 
@@ -667,7 +667,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="No">
 
@@ -711,21 +711,21 @@ await expect(
 ```
 
 </Option>
-### `actualFolder`
+### `actualFolder` {#actualfolder}
 
 <Option type="string" required="No" contexts="All">
 
 مجلد اللقطة التي تم التقاطها في الاختبار.
 
 </Option>
-### `baselineFolder`
+### `baselineFolder` {#baselinefolder}
 
 <Option type="string" required="No" contexts="All">
 
 مجلد الصورة الأساسية المستخدمة للمقارنة بها.
 
 </Option>
-### `diffFolder`
+### `diffFolder` {#difffolder}
 
 <Option type="string" required="No" contexts="All">
 

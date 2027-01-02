@@ -6,7 +6,7 @@ description: "Protege los datos sensibles de las pruebas siguiendo las mejores p
 
 WebdriverIO tiene en cuenta el aspecto de la seguridad al proporcionar soluciones. A continuación se presentan algunas formas de asegurar mejor tus pruebas.
 
-## Mejores prácticas
+## Mejores prácticas {#best-practice}
 
 - Nunca escribas directamente en el código datos sensibles que puedan perjudicar a tu organización si quedan expuestos en texto plano.
 - Utiliza un mecanismo (como un vault) para almacenar de forma segura claves y contraseñas y recuperarlas al iniciar tus pruebas end-to-end.
@@ -18,13 +18,13 @@ Incluso para los datos de prueba, es fundamental preguntarse si, en las manos eq
 
 :::
 
-## Enmascaramiento de datos sensibles
+## Enmascaramiento de datos sensibles {#masking-sensitive-data}
 
 Si utilizas datos sensibles durante tus pruebas, es fundamental asegurarse de que no sean visibles para todos, por ejemplo, en los registros. Además, al usar un proveedor en la nube, a menudo intervienen claves privadas. Esta información debe enmascararse en los registros, reporters y otros puntos de contacto. A continuación se ofrecen algunas soluciones de enmascaramiento para ejecutar pruebas sin exponer esos valores.
 
-### WebDriverIO
+### WebDriverIO {#webdriverio}
 
-#### Enmascarar el valor de texto de los comandos
+#### Enmascarar el valor de texto de los comandos {#mask-commands-text-value}
 
 Los comandos `addValue` y `setValue` admiten un valor booleano `mask` para enmascarar en los registros, así como en los reporters. Además, otras herramientas, como las herramientas de rendimiento y las de terceros, también recibirán la versión enmascarada, lo que mejora la seguridad.
 
@@ -64,7 +64,7 @@ Versión mínima requerida:
 
 :::
 
-#### Enmascarar en los registros de WDIO
+#### Enmascarar en los registros de WDIO {#mask-in-wdio-logs}
 
 Usando la configuración `maskingPatterns`, podemos enmascarar información sensible en los registros de WDIO. Sin embargo, los registros de Appium no están cubiertos.
 
@@ -116,7 +116,7 @@ Versión mínima requerida:
 Para los secretos pasados a través de la línea de comandos, el enmascaramiento puede fallar porque el archivo wdio.conf.ts se analiza más tarde en el ciclo de ejecución. En estos casos, se recomienda encarecidamente utilizar variables de entorno, ya que es mucho más seguro.
 :::
 
-#### Desactivar los loggers de WDIO
+#### Desactivar los loggers de WDIO {#disable-wdio-loggers}
 
 Otra forma de bloquear el registro de datos sensibles es reducir o silenciar el nivel de registro, o desactivar el logger.
 Se puede lograr de la siguiente manera:
@@ -139,9 +139,9 @@ export const withSilentLogger = async <T>(promise: () => Promise<T>): Promise<T>
 };
 ```
 
-### Soluciones de terceros
+### Soluciones de terceros {#thirds-party-solutions}
 
-#### Appium
+#### Appium {#appium}
 Appium ofrece su propia solución de enmascaramiento; consulta [Log filter](https://appium.io/docs/en/latest/guides/log-filters/)
  - Puede resultar complicado usar su solución. Una forma, si es posible, es incluir un token en tu cadena como `@mask@` y usarlo como expresión regular
  - En algunas versiones de Appium, los valores también se registran con cada carácter separado por comas, por lo que debemos tener cuidado.
@@ -179,7 +179,7 @@ const appium = [
 ] satisfies ServiceEntry;
 ```
 
-#### BrowserStack
+#### BrowserStack {#browserstack}
 
 BrowserStack también ofrece cierto nivel de enmascaramiento para ocultar algunos datos; consulta [hide sensitive data](https://www.browserstack.com/docs/automate/selenium/hide-sensitive-data)
  - Lamentablemente, la solución es de todo o nada, por lo que se enmascararán todos los valores de texto de los comandos indicados.

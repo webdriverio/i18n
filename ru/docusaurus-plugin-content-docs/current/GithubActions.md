@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 Подробнее о создании файлов рабочих процессов читайте в [документации Github](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli).
 
-## Firefox на раннерах Windows
+## Firefox на раннерах Windows {#firefox-on-windows-runners}
 
 По умолчанию Geckodriver создаёт каждый временный профиль Firefox в `%TEMP%`, на системном диске `C:`. На Windows-раннере, размещённом на GitHub, несколько одновременно запускаемых сессий Firefox переполняют очередь диска `C:`. В результате работающие сессии Firefox перестают отвечать на 5–20 секунд, и тесты завершаются по тайм-ауту.
 

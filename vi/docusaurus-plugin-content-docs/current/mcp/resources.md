@@ -6,16 +6,16 @@ description: "Đọc trạng thái phiên trực tiếp, lịch sử phiên và 
 
 Tài nguyên MCP cung cấp quyền truy cập chỉ đọc vào trạng thái phiên trực tiếp. Không giống như công cụ (tools), tài nguyên được mô hình AI truy xuất theo nhu cầu; chúng không thực thi hành động. Tất cả tài nguyên đều sử dụng lược đồ URI `wdio://`.
 
-## Khi nào nên dùng tài nguyên thay vì công cụ
+## Khi nào nên dùng tài nguyên thay vì công cụ {#when-to-use-resources-vs-tools}
 
 - **Tài nguyên** — trạng thái môi trường thay đổi khi bạn tương tác: các phần tử hiện tại, ảnh chụp màn hình, cookie, cây trợ năng (accessibility tree). Hãy đọc chúng trước khi hành động để hiểu những gì đang hiển thị trên màn hình.
 - **Công cụ** — các hành động làm thay đổi trạng thái: nhấp chuột, điều hướng, đặt giá trị.
 
 Hãy ưu tiên `wdio://session/current/elements` thay vì `get_screenshot` để khám phá phần tử; tài nguyên này trả về các selector sẵn sàng sử dụng và tốn ít token hơn nhiều.
 
-## Lịch sử phiên
+## Lịch sử phiên {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 Chỉ mục của tất cả các phiên trình duyệt và ứng dụng, kèm siêu dữ liệu và số bước.
 
@@ -36,31 +36,31 @@ Chỉ mục của tất cả các phiên trình duyệt và ứng dụng, kèm s
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 Nhật ký các bước dạng JSON cho phiên đang hoạt động. Chứa tất cả các bước tự động hóa đã được ghi lại, bao gồm tên công cụ, tham số và dấu thời gian.
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 Mã JavaScript WebdriverIO được tạo cho phiên đang hoạt động. Được tạo tự động từ các bước đã ghi lại. Dán vào một tệp kiểm thử WebdriverIO để phát lại phiên.
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 Nhật ký các bước của một phiên cụ thể theo ID. Mẫu URI — thay `{sessionId}` bằng ID lấy từ `wdio://sessions`.
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 Mã JavaScript WebdriverIO được tạo cho một phiên cụ thể theo ID. Mẫu URI — thay `{sessionId}` bằng ID lấy từ `wdio://sessions`.
 
-## Trạng thái trang trực tiếp (Phiên hiện tại)
+## Trạng thái trang trực tiếp (Phiên hiện tại) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 Các phần tử có thể tương tác trên trang hiện tại. Trả về các selector sẵn sàng sử dụng, văn bản của phần tử và thông tin hiển thị.
 
@@ -70,7 +70,7 @@ Các phần tử có thể tương tác trên trang hiện tại. Trả về cá
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 Cây trợ năng của trang hiện tại. Theo mặc định trả về tất cả các nút với các thuộc tính vai trò (role), tên, selector và trạng thái. Chỉ dành cho trình duyệt. Trên thiết bị di động, hãy dùng `wdio://session/current/elements`.
 
@@ -94,7 +94,7 @@ Cây trợ năng của trang hiện tại. Theo mặc định trả về tất c
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 Ảnh chụp trang hoặc màn hình hiện tại dưới dạng hình ảnh mã hóa base64. Tự động thay đổi kích thước (tối đa 2000px) và nén (tối đa 1 MB).
 
@@ -102,7 +102,7 @@ Sử dụng để xác minh trực quan hoặc gỡ lỗi bố cục. Để khá
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 Tất cả cookie của phiên trình duyệt hiện tại.
 
@@ -121,7 +121,7 @@ Tất cả cookie của phiên trình duyệt hiện tại.
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 Tất cả các tab trình duyệt đang mở trong phiên hiện tại. Chỉ dành cho trình duyệt.
 
@@ -140,7 +140,7 @@ Sử dụng trước `switch_tab` để tìm handle hoặc chỉ mục của tab
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 Các ngữ cảnh tự động hóa khả dụng (NATIVE_APP, WEBVIEW). Chỉ dành cho thiết bị di động.
 
@@ -150,7 +150,7 @@ Các ngữ cảnh tự động hóa khả dụng (NATIVE_APP, WEBVIEW). Chỉ d�
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 Ngữ cảnh tự động hóa đang hoạt động. Chỉ dành cho thiết bị di động.
 
@@ -160,7 +160,7 @@ Ngữ cảnh tự động hóa đang hoạt động. Chỉ dành cho thiết b�
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 Trạng thái vòng đời của ứng dụng cho một bundle ID nhất định. Chỉ dành cho thiết bị di động. Mẫu URI — thay `{bundleId}` bằng bundle ID của iOS hoặc tên package của Android.
 
@@ -175,7 +175,7 @@ Trả về một trong các giá trị:
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 Vị trí địa lý ghi đè hiện tại của thiết bị được thiết lập bởi `set_geolocation`.
 
@@ -189,7 +189,7 @@ Vị trí địa lý ghi đè hiện tại của thiết bị được thiết l
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 Nhật ký của phiên hiện tại. Trả về các thông báo console của trình duyệt và ngoại lệ JavaScript (phiên Chromium), đầu ra logcat (Android), hoặc crash/syslog (iOS).
 
@@ -205,13 +205,13 @@ Nhật ký của phiên hiện tại. Trả về các thông báo console của 
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 Các capabilities thô được máy chủ WebDriver hoặc Appium trả về cho phiên hiện tại. Sử dụng để gỡ lỗi; hiển thị các giá trị thực tế mà driver đã chấp nhận, bao gồm các giá trị mặc định được áp dụng bởi nhà cung cấp đám mây hoặc Appium.
 
-## Nhà cung cấp đám mây
+## Nhà cung cấp đám mây {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 URL tải xuống theo nền tảng và hướng dẫn thiết lập daemon cho tệp thực thi BrowserStack Local. Hãy đọc tài nguyên này trước khi sử dụng `tunnel: true` hoặc `tunnel: "external"` với `provider: "browserstack"`; nó chứa các lệnh chính xác cho hệ điều hành và kiến trúc của bạn.
 
@@ -231,7 +231,7 @@ URL tải xuống theo nền tảng và hướng dẫn thiết lập daemon cho 
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 URL tải xuống theo nền tảng và hướng dẫn thiết lập daemon cho Sauce Connect Proxy. Hãy đọc tài nguyên này trước khi sử dụng `tunnel: "external"` với `provider: "saucelabs"`; với `tunnel: true`, SDK sẽ tự động quản lý Sauce Connect.
 
@@ -251,7 +251,7 @@ URL tải xuống theo nền tảng và hướng dẫn thiết lập daemon cho 
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 URL tải xuống theo nền tảng và hướng dẫn thiết lập daemon cho TestMu Tunnel. Chỉ cần thiết cho `tunnel: "external"` với `provider: "testmu"` — với `tunnel: true`, SDK sẽ tự động quản lý tunnel thông qua `@lambdatest/node-tunnel`.
 
@@ -271,7 +271,7 @@ URL tải xuống theo nền tảng và hướng dẫn thiết lập daemon cho 
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 URL tải xuống và hướng dẫn thiết lập daemon cho TestingBot Tunnel. Tunnel là một tệp Java JAR đa nền tảng (yêu cầu Java 11+). Chỉ cần thiết cho `tunnel: "external"` với `provider: "testingbot"` — với `tunnel: true`, SDK sẽ tự động quản lý tunnel thông qua `testingbot-tunnel-launcher`.
 
@@ -292,16 +292,16 @@ URL tải xuống và hướng dẫn thiết lập daemon cho TestingBot Tunnel.
 }
 ```
 
-## Tài liệu WebdriverIO
+## Tài liệu WebdriverIO {#webdriverio-documentation}
 
 Các tài nguyên tài liệu cung cấp tài liệu chính thức của WebdriverIO. Kho tài liệu được tải từ `https://webdriver.io/llms-full.txt` và lưu vào bộ nhớ đệm cục bộ; `WDIO_MCP_CACHE_DIR` dùng để thay đổi vị trí bộ nhớ đệm. Hãy sử dụng các tài nguyên này khi đoạn trích từ `query_docs` không đủ.
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 Mỗi trang tài liệu được liệt kê dưới dạng các dòng phân tách bằng tab: tiêu đề, đường dẫn nguồn và slug. Hãy tìm tiêu đề chính xác tại đây trước khi tìm kiếm bằng `query_docs`, sau đó đọc trang thông qua `wdio://docs/page/{slug}`. Các trang không có đường dẫn trên trang tài liệu sẽ bị bỏ qua, vì chúng là các phần của trang gói bên thứ ba và không có slug.
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 Mẫu URI: thay `{slug}` bằng một slug từ `wdio://docs/index`. Trả về trang dưới dạng markdown, bị cắt ngắn ở 40.000 ký tự kèm theo một ghi chú. Slug là đường dẫn trang không có ký tự `/` ở đầu, với mỗi ký tự `/` còn lại được thay bằng `~`. Ví dụ: `/docs/appium.md` trở thành `docs~appium.md`. Một slug không xác định sẽ trả về thông báo dạng văn bản thuần.

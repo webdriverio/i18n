@@ -33,7 +33,7 @@ description: "CSS, 텍스트, XPath, 접근성 이름, ARIA 역할 및 기타 �
 | `$('aria/Submit')` | ✅ 좋음 | 좋음. 사용자가 페이지와 상호작용하는 방식과 유사합니다. 번역이 업데이트될 때 테스트가 깨지지 않도록 번역 파일을 사용하는 것이 좋습니다. WebDriver BiDi 세션에서는 브라우저 접근성 트리를 사용합니다. Classic 세션에서는 XPath로 대체되며 큰 페이지에서는 느려질 수 있습니다. |
 | `$('button=Submit')` | ✅ 항상 사용 | 최고. 사용자가 페이지와 상호작용하는 방식과 유사하며 빠릅니다. 번역이 업데이트될 때 테스트가 깨지지 않도록 번역 파일을 사용하는 것이 좋습니다. |
 
-## 엄격 모드
+## 엄격 모드 {#strict-mode}
 
 v10부터 [`$`](/docs/api/browser/$) 명령은 __엄격(strict)__ 합니다. 즉, 정확히 하나의 요소를 나타냅니다. 선택자가 둘 이상의 요소와 일치하면, 명령은 첫 번째 일치 항목을 조용히 선택하는 대신 `StrictSelectorError`를 발생시킵니다:
 
@@ -47,7 +47,7 @@ await $('button').click()
 
 이 규칙은 [체인](#chain-selectors)의 모든 단계와 `$`가 허용하는 모든 선택자 유형에 적용됩니다 — 문자열 선택자(섀도우 DOM을 관통하는 선택자 포함), [JS 함수](#js-function), [모바일 선택자](#mobile-selectors) 및 [사용자 정의 전략](#custom-selector-strategies) 참조.
 
-### 영향을 받지 않는 것
+### 영향을 받지 않는 것 {#what-is-not-affected}
 
 - `$$`는 계속해서 0개 또는 여러 개의 요소를 [`ElementArray`](/docs/api/browser/$$)로 반환합니다. 개수를 읽거나 `for...of`를 사용하기 전에 목록(또는 `.length`)을 await 하세요. `for await`는 목록에서 직접 동작합니다.
 - 전용 헬퍼 명령인 `custom$`, `shadow$`, `react$`는 엄격하지 않습니다 — 이들의 `$$` 대응 명령과 마찬가지로 여전히 첫 번째 일치 항목을 반환합니다.
@@ -60,7 +60,7 @@ await $('button').click()
 
 :::
 
-## CSS 쿼리 선택자
+## CSS 쿼리 선택자 {#css-query-selector}
 
 별도로 지정하지 않으면 WebdriverIO는 [CSS 선택자](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) 패턴을 사용하여 요소를 쿼리합니다. 예:
 
@@ -68,7 +68,7 @@ await $('button').click()
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## 링크 텍스트
+## 링크 텍스트 {#link-text}
 
 특정 텍스트가 포함된 앵커 요소를 가져오려면, 등호(`=`)로 시작하는 텍스트로 쿼리하세요.
 
@@ -84,7 +84,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## 부분 링크 텍스트
+## 부분 링크 텍스트 {#partial-link-text}
 
 표시되는 텍스트가 검색 값과 부분적으로 일치하는 앵커 요소를 찾으려면,
 쿼리 문자열 앞에 `*=`를 사용하여 쿼리하세요(예: `*=driver`).
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // 동작하지 않습니다!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## 특정 텍스트를 가진 요소
+## 특정 텍스트를 가진 요소 {#element-with-certain-text}
 
 같은 기법을 요소에도 적용할 수 있습니다. 또한 쿼리 내에서 `.=` 또는 `.*=`를 사용하여 대소문자를 구분하지 않는 일치도 가능합니다.
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // 동작하지 않습니다!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## 태그 이름
+## 태그 이름 {#tag-name}
 
 특정 태그 이름을 가진 요소를 쿼리하려면 `<tag>` 또는 `<tag />`를 사용하세요.
 
@@ -159,7 +159,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## Name 속성
+## Name 속성 {#name-attribute}
 
 특정 name 속성을 가진 요소를 쿼리하려면 `[name="some-name"]`과 같은 CSS 선택자를 사용하세요. 모바일 세션에서는 동일한 약식 표현이 Appium의 `name` 로케이터 전략으로 전송됩니다:
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __참고:__ `name` 로케이터 전략은 Appium 로케이터입니다. 데스크톱 세션에서는 `[name="some-name"]`이 CSS 전략으로 유지됩니다.
 
-## xPath
+## xPath {#xpath}
 
 특정 [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath)를 통해 요소를 쿼리하는 것도 가능합니다.
 
@@ -195,7 +195,7 @@ xPath를 사용하여 DOM 트리를 위아래로 탐색할 수도 있습니다:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## 접근성 이름 선택자
+## 접근성 이름 선택자 {#accessibility-name-selector}
 
 접근 가능한 이름(accessible name)으로 요소를 쿼리합니다. 접근 가능한 이름은 해당 요소가 포커스를 받을 때 스크린 리더가 읽어주는 내용입니다. 접근 가능한 이름의 값은 시각적 콘텐츠일 수도 있고 숨겨진 대체 텍스트일 수도 있습니다.
 
@@ -207,7 +207,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::
 
-### `aria-label`로 가져오기
+### `aria-label`로 가져오기 {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### `aria-labelledby`로 가져오기
+### `aria-labelledby`로 가져오기 {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### 콘텐츠로 가져오기
+### 콘텐츠로 가져오기 {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### title로 가져오기
+### title로 가져오기 {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### `alt` 속성으로 가져오기
+### `alt` 속성으로 가져오기 {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -257,7 +257,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L114-L115
 ```
 
-## 역할 선택자
+## 역할 선택자 {#role-selector}
 
 스크린 리더가 설명하는 방식("*Add to cart* 버튼")처럼 ARIA 역할과 접근 가능한 이름으로 요소를 쿼리합니다. 역할과 이름의 조합은 클래스 이름, 테스트 id 또는 DOM 구조가 변경되어도 계속 일치합니다.
 
@@ -284,7 +284,7 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 WebDriver Classic 세션에서, 그리고 브라우저가 역할 로케이터를 지원하지 않는 경우, WebdriverIO는 Testing Library가 사용하는 구현인 [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api)를 사용해 페이지에서 역할과 접근 가능한 이름을 계산합니다. 레이블이 없는 텍스트 필드는 브라우저와 마찬가지로 `placeholder`로 이름이 지정됩니다. 역할 선택자는 네이티브 모바일 앱 컨텍스트에서는 사용할 수 없습니다. 그곳에서는 [accessibility id](#accessibility-id)를 사용하세요.
 
-## ARIA - Role 속성
+## ARIA - Role 속성 {#aria---role-attribute}
 
 [ARIA 역할](https://www.w3.org/TR/html-aria/#docconformance)을 기반으로 요소를 쿼리하려면, 선택자 매개변수로 `[role=button]`처럼 요소의 역할을 직접 지정할 수 있습니다. 이 선택자는 요소 이름과 속성으로부터 역할을 근사합니다. 브라우저가 계산한 역할을 사용하고 접근 가능한 이름도 일치시킬 수 있는 [역할 선택자](#role-selector)를 사용하는 것이 좋습니다:
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## ID 속성
+## ID 속성 {#id-attribute}
 
 로케이터 전략 "id"는 WebDriver 프로토콜에서 지원되지 않으므로, ID를 사용해 요소를 찾으려면 CSS 또는 xPath 선택자 전략을 대신 사용해야 합니다.
 
@@ -314,7 +314,7 @@ const button = await $('//*[@id="someid"]')
 const button = await $('id=resource-id/iosname')
 ```
 
-## JS 함수
+## JS 함수 {#js-function}
 
 웹 네이티브 API를 사용하여 요소를 가져오기 위해 JavaScript 함수를 사용할 수도 있습니다. 물론 이는 웹 컨텍스트(예: `browser` 또는 모바일의 웹 컨텍스트) 내에서만 가능합니다.
 
@@ -330,7 +330,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## 딥 선택자
+## 딥 선택자 {#deep-selectors}
 
 :::warning
 
@@ -352,13 +352,13 @@ WebDriver BiDi 세션에서 `$`와 `$$`는 모든 열린 섀도우 루트를 탐
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L147-L149
 ```
 
-## 모바일 선택자
+## 모바일 선택자 {#mobile-selectors}
 
 하이브리드 모바일 테스트의 경우, 명령을 실행하기 전에 자동화 서버가 올바른 *컨텍스트*에 있는 것이 중요합니다. 제스처를 자동화하려면 드라이버가 이상적으로 네이티브 컨텍스트로 설정되어야 합니다. 하지만 DOM에서 요소를 선택하려면 드라이버가 플랫폼의 웹뷰 컨텍스트로 설정되어야 합니다. *그런 다음에야* 위에서 언급한 메서드를 사용할 수 있습니다.
 
 네이티브 모바일 테스트의 경우, 모바일 전략을 사용하고 기본 장치 자동화 기술을 직접 사용해야 하므로 컨텍스트 간 전환이 없습니다. 이는 테스트에서 요소를 찾는 데 세밀한 제어가 필요할 때 특히 유용합니다.
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 Android의 UI Automator 프레임워크는 요소를 찾는 여러 방법을 제공합니다. [UI Automator API](https://developer.android.com/tools/testing-support-library/index.html#uia-apis), 특히 [UiSelector 클래스](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector)를 사용하여 요소를 찾을 수 있습니다. Appium에서는 Java 코드를 문자열로 서버에 전송하고, 서버는 이를 애플리케이션 환경에서 실행하여 요소(들)를 반환합니다.
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher 및 ViewMatcher (Espresso 전용)
+### Android DataMatcher 및 ViewMatcher (Espresso 전용) {#android-datamatcher-and-viewmatcher-espresso-only}
 
 Android의 DataMatcher 전략은 [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)로 요소를 찾는 방법을 제공합니다.
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (Espresso 전용)
+### Android View Tag (Espresso 전용) {#android-view-tag-espresso-only}
 
 view tag 전략은 [태그](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29)로 요소를 찾는 편리한 방법을 제공합니다.
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 iOS 애플리케이션을 자동화할 때, Apple의 [UI Automation 프레임워크](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html)를 사용하여 요소를 찾을 수 있습니다.
 
@@ -414,7 +414,7 @@ await button.click()
 
 Appium의 iOS UI Automation 내에서 predicate 검색을 사용하여 요소 선택을 더욱 세밀하게 할 수도 있습니다. 자세한 내용은 [여기](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md)를 참조하세요.
 
-### iOS XCUITest predicate 문자열 및 class chain
+### iOS XCUITest predicate 문자열 및 class chain {#ios-xcuitest-predicate-strings-and-class-chains}
 
 iOS 10 이상(`XCUITest` 드라이버 사용)에서는 [predicate 문자열](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules)을 사용할 수 있습니다:
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### Android UiAutomator2 predicate 문자열 및 class chain
+### Android UiAutomator2 predicate 문자열 및 class chain {#android-uiautomator2-predicate-strings-and-class-chains}
 
 `appium-uiautomator2-driver` 10.2.0 이상에서는 `-android predicate string` 로케이터 전략을 사용할 수 있습니다:
 
@@ -450,7 +450,7 @@ const button = await $(`-android class chain:${selector}`)
 await button.click()
 ```
 
-### Accessibility ID
+### Accessibility ID {#accessibility-id}
 
 `accessibility id` 로케이터 전략은 UI 요소의 고유 식별자를 읽도록 설계되었습니다. 이는 현지화나 텍스트를 변경할 수 있는 다른 과정에서도 변경되지 않는다는 장점이 있습니다. 또한 기능적으로 동일한 요소들이 같은 accessibility id를 가진다면 크로스 플랫폼 테스트를 만드는 데 도움이 될 수 있습니다.
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### Class Name
+### Class Name {#class-name}
 
 `class name` 전략은 현재 뷰의 UI 요소를 나타내는 `string`입니다.
 
@@ -481,7 +481,7 @@ await $('android.widget.DatePicker').click()
 await $('CYIPushButtonView').click()
 ```
 
-## 체인 선택자
+## 체인 선택자 {#chain-selectors}
 
 쿼리를 더 구체적으로 하고 싶다면, 올바른 요소를 찾을 때까지 선택자를 체인으로 연결할 수 있습니다.
 실제 명령 전에 `element`를 호출하면, WebdriverIO는 해당 요소에서부터 쿼리를 시작합니다.
@@ -516,7 +516,7 @@ await $('CYIPushButtonView').click()
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### Appium 이미지 선택자
+### Appium 이미지 선택자 {#appium-image-selector}
 
 `-image` 로케이터 전략을 사용하면, 접근하려는 요소를 나타내는 이미지 파일을 Appium에 전송할 수 있습니다.
 
@@ -538,7 +538,7 @@ DPR이 1보다 큰 Retina 디스플레이를 가진 Mac에서도 발생합니다
 이 문제는 Appium Server 설정을 업데이트하여 해결할 수 있습니다. 설정에 대해서는 [Appium 문서](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)를,
 자세한 설명은 [이 댓글](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579)을 참조하세요.
 
-## React 선택자
+## React 선택자 {#react-selectors}
 
 WebdriverIO는 컴포넌트 이름을 기반으로 React 컴포넌트를 선택하는 방법을 제공합니다. 이를 위해 `react$`와 `react$$` 두 가지 명령 중에서 선택할 수 있습니다.
 
@@ -548,7 +548,7 @@ WebdriverIO는 컴포넌트 이름을 기반으로 React 컴포넌트를 선택�
 
 이 명령들은 `createRoot` 또는 `ReactDOM.render`로 시작하는 앱에서 React 16부터 19까지 동작합니다. 현재 렌더의 컴포넌트를 읽으므로, 상태 변경으로 추가된 컴포넌트도 찾습니다. React가 아직 페이지의 루트를 렌더링하지 않았다면, 최대 5초 동안 기다립니다.
 
-#### 기본 예제
+#### 기본 예제 {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 이제 WebdriverIO 요소가 `myCmp` 변수에 저장되었으므로, 이에 대해 요소 명령을 실행할 수 있습니다.
 
-#### 컴포넌트 필터링
+#### 컴포넌트 필터링 {#filtering-components}
 
 컴포넌트의 props 및/또는 state로 선택을 필터링할 수 있습니다. 이를 위해 명령의 두 번째 인수에 `props` 및/또는 `state`를 전달하세요.
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 필터는 컴포넌트도 가지고 있는 각 키가 일치할 때 일치합니다. 컴포넌트에 없는 키는 무시됩니다. 중첩된 객체도 같은 방식으로 일치하며, 배열은 컴포넌트의 배열과 공통된 값이 하나라도 있으면 일치합니다. `null`, `false`, `0`은 같은 값과 일치합니다. hooks를 사용하는 함수 컴포넌트의 경우, state는 첫 번째 hook(`useState` 또는 `useReducer`)의 state입니다. 첫 번째 hook이 다른 hook(예: `useRef`)이라면 state 필터는 일치하지 않습니다. `props`와 `state`를 모두 지정하면, 컴포넌트는 둘 다 일치해야 합니다.
 
-#### 선택자 규칙
+#### 선택자 규칙 {#selector-rules}
 
 - `*`는 하나 이상의 문자와 일치합니다: `browser.react$$('My*')`는 `MyComponent`와 `MyOtherComponent`를 찾습니다.
 - 공백으로 구분된 이름은 다른 컴포넌트 안의 컴포넌트를 찾습니다: `browser.react$$('List Item')`은 `List` 안의 각 `Item`을 찾습니다.
@@ -642,7 +642,7 @@ const myCmp = await browser.react$('MyComponent', {
 - 텍스트만 렌더링하는 컴포넌트는 텍스트 노드를 반환합니다. WebDriver Classic에서는 텍스트 노드를 반환할 수 없으며, 명령은 `javascript error: circular reference`와 함께 실패합니다.
 - React가 서버 렌더링된 페이지의 `Suspense` 경계를 하이드레이션하는 동안에는, 그 안의 컴포넌트가 아직 존재하지 않습니다. 페이지의 하이드레이션이 완료될 때까지 기다리세요.
 
-#### `React.Fragment` 다루기
+#### `React.Fragment` 다루기 {#dealing-with-reactfragment}
 
 `react$` 명령을 사용하여 React [프래그먼트](https://reactjs.org/docs/fragments.html)를 선택할 때, WebdriverIO는 해당 컴포넌트의 첫 번째 자식을 컴포넌트의 노드로 반환합니다. `react$$`를 사용하면, 선택자와 일치하는 프래그먼트 내부의 모든 HTML 노드를 포함하는 배열을 받게 됩니다.
 
@@ -680,7 +680,7 @@ await browser.react$$('MyComponent') // 배열 [<div />, <div />]에 대한 Webd
 
 **참고:** `MyComponent`의 인스턴스가 여러 개 있고 `react$$`를 사용하여 이러한 프래그먼트 컴포넌트를 선택하면, 모든 노드로 이루어진 1차원 배열을 반환받게 됩니다. 즉, `<MyComponent />` 인스턴스가 3개 있다면, 6개의 WebdriverIO 요소가 담긴 배열을 반환받게 됩니다.
 
-## 사용자 정의 선택자 전략
+## 사용자 정의 선택자 전략 {#custom-selector-strategies}
 
 
 앱에서 요소를 가져오는 특정한 방법이 필요하다면, `custom$`와 `custom$$`에서 사용할 수 있는 사용자 정의 선택자 전략을 직접 정의할 수 있습니다. 이를 위해 테스트 시작 시, 예를 들어 `before` 훅에서 전략을 한 번 등록하세요:

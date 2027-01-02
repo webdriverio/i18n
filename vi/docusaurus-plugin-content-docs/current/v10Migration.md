@@ -22,17 +22,17 @@ npx skills add webdriverio/webdriverio --skill wdio-v10-migration
 
 Strict selector và các danh sách `specs` / `exclude` trần trong capability chỉ lộ ra khi bộ test chạy. Skill không thể quyết định những điều đó chỉ từ mã nguồn.
 
-## Node.js
+## Node.js {#nodejs}
 
 WebdriverIO v10 yêu cầu Node.js 22.23.4, 24.22.1 hoặc 26.12.1, hoặc một bản phát hành mới hơn của các dòng này. Đây là những bản phát hành đầu tiên có [kho CA được cập nhật](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) cho sự cố xâm phạm CA trung gian eMudhra. Node.js 18 và 20 không còn được hỗ trợ, và Node.js 23 và 25 không được hỗ trợ. CI bao gồm Node.js 22, 24 và 26.
 
-## Component test
+## Component test {#component-tests}
 
 Browser runner vẫn chạy trên Chrome 90, Edge 90, Firefox 90 và Safari 14.1 trở lên. Xem [Hỗ trợ trình duyệt](/docs/component-testing#browser-support).
 
 Mã được truyền cho `browser.execute` vẫn ở mức ES2021, để có thể chạy trên các trình duyệt cũ hơn đang được test. Mức tối thiểu đó không thay đổi.
 
-## Mocha
+## Mocha {#mocha}
 
 `@wdio/mocha-framework` và `@wdio/browser-runner` phụ thuộc vào [Mocha 12](https://mochajs.org/blog/mocha-12-stable/). Mocha 12 cần Node.js `^20.19.0 || >=22.12.0`, đã được bao gồm bởi mức tối thiểu Node.js 22.23.4 của v10.
 
@@ -59,7 +59,7 @@ Các thay đổi của Mocha 12 có thể lộ ra qua `mochaOpts`:
 
 Mocha 12 ưu tiên ESM (`"type": "module"`). `require('mocha')` theo cách lập trình vẫn hoạt động trên Node 22 nhờ `require(esm)`. WDIO Mocha CLI (`wdio run … --mochaOpts.*`) không thay đổi; CLI riêng của Mocha giờ dùng `util.parseArgs` thay vì yargs.
 
-## Cucumber
+## Cucumber {#cucumber}
 
 `@wdio/cucumber-framework` phụ thuộc vào [`@cucumber/cucumber` 13](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300).
 
@@ -76,23 +76,23 @@ Cucumber 13 không còn export `Cli`. Các lần chạy theo cách lập trình 
 
 Các thay đổi không tương thích khác của Cucumber 13 (đường dẫn formatter mơ hồ, worker song song, `BeforeAll` / `AfterAll`) được mô tả trong [hướng dẫn nâng cấp của Cucumber](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300).
 
-### `strict` và profile
+### `strict` và profile {#strict-and-profiles}
 
 `cucumberOpts.strict` mặc định là `true`, như trong Cucumber: một step đang chờ (pending) làm lần chạy thất bại, và các reporter vẫn hiển thị step đó là pending. Đặt `strict: false` để giữ hành vi của v9.
 
 Các giá trị trong một profile hoặc tệp cấu hình Cucumber được sử dụng: tệp trong `cucumberOpts.file`, hoặc, nếu không có, tệp mặc định của Cucumber trong thư mục làm việc (`cucumber.js`, `.cjs`, `.mjs`, `.json`, `.yaml` hoặc `.yml`). Một giá trị trong `cucumberOpts` được ưu tiên hơn profile; trước đây, các giá trị mặc định của WebdriverIO (ví dụ `retry: 0`) cũng được ưu tiên, nên một profile chỉ có thể đặt vài tùy chọn. Các danh sách `require` và `import` của profile cũng được nạp, cùng với các danh sách trong `cucumberOpts`. `paths`, `requireModule` và `loader` của profile không được dùng, và worker ghi một cảnh báo: hãy dùng `specs` và `cucumberOpts.requireModule` (WebdriverIO có loader TypeScript riêng). Một thư mục trong `require` hoặc `import` của profile cũng không được nạp, kèm một cảnh báo: hãy dùng glob như `features/support/**/*.js`. Xóa tệp cấu hình Cucumber mà bạn không dùng, hoặc đặt `cucumberOpts.file: false`.
 
-### Hook `BeforeAll` và `AfterAll`
+### Hook `BeforeAll` và `AfterAll` {#beforeall-and-afterall-hooks}
 
 Một `BeforeAll` / `AfterAll` của Cucumber giờ được báo cáo là hook của feature, dù thành công hay thất bại (trước đây, một hook thất bại không xuất hiện trong báo cáo nào). Các lệnh trình duyệt và log console trong thân của nó thuộc về hook: trước đây, những thứ của `AfterAll` nằm ở step cuối cùng của scenario cuối cùng. Allure hiển thị mỗi hook như một fixture của feature (đặt `disableMochaHooks: true` để ẩn các hook thành công), và `@wdio/json-reporter` liệt kê nó trong `hooks` của feature. Các hook `beforeFeature` / `afterFeature` riêng của WebdriverIO không được báo cáo.
 
-### uid của feature
+### uid của feature {#feature-uid}
 
 uid của một feature Cucumber là đường dẫn của tệp feature tính từ `rootDir`, không phải tên tệp: `features/admin/login.feature:1:1` thay vì `login.feature:1:1`. Hai tệp feature trùng tên ở các thư mục khác nhau không còn dùng chung một uid. `parent` và `fullTitle` của một scenario dùng uid này. `%`, `:` và `#` trong đường dẫn được mã hóa thành `%25`, `%3A` và `%23`, nên `uid.split(':')[1]` vẫn là dòng và `#` chỉ bắt đầu một số thứ tự phần. Trong các spec được nhóm với thứ tự ngẫu nhiên, một feature bắt đầu lại có uid suite là `<uid>#2`.
 
 Với `scenarioLevelReporter: true`, `historyId` của Allure đến từ `fullTitle`, nên lịch sử Allure của mỗi scenario bắt đầu lại với thay đổi này. Nó cũng bắt đầu lại khi `rootDir` hoặc đường dẫn của tệp feature thay đổi. Để giữ một lịch sử chung cho các tệp cấu hình ở các thư mục khác nhau, hãy đặt cùng một `rootDir` trong mỗi tệp.
 
-## Jasmine
+## Jasmine {#jasmine}
 
 `@wdio/jasmine-framework` phụ thuộc vào [Jasmine 6](https://jasmine.github.io/upgrade-guides/6.0). Jasmine 6 được test trên Node.js 20, 22 và 24. Mức tối thiểu Node.js 22.23.4 của v10 đã nằm trong phạm vi đó.
 
@@ -175,7 +175,7 @@ Các kiểu cũng theo cùng quy tắc. `@wdio/jasmine-framework` giờ định 
 
 `expect.oneOf()` và `expect.multiRemote()` giờ cũng hoạt động trong các spec Jasmine. Trước đây, chúng không có trên `expect` của Jasmine lúc runtime.
 
-## expect-webdriverio 8
+## expect-webdriverio 8 {#expect-webdriverio-8}
 
 `@wdio/globals`, `@wdio/runner` và `@wdio/browser-runner` yêu cầu `expect-webdriverio` 8 làm peer dependency. Trong v9, đó là `expect-webdriverio` 5, 6 hoặc 7. Nếu `package.json` của bạn liệt kê `expect-webdriverio`, hãy cập nhật nó lên phiên bản 8 trong cùng thay đổi với các package `@wdio/*`.
 
@@ -196,7 +196,7 @@ Trên một browser multi-remote, một assertion kiểm tra mọi instance, và
 
 `autoAssertOnTestEnd: false` giờ có hiệu lực. v9 bỏ qua nó, nên các lỗi soft assertion luôn làm test thất bại. Nếu bạn đặt tùy chọn này, hãy gọi `expect.assertSoftFailures()` trong các test, hoặc xóa tùy chọn: nếu không, một lỗi soft assertion sẽ không còn làm test thất bại.
 
-## Các package driver
+## Các package driver {#driver-packages}
 
 WebdriverIO v10 khởi động Firefox, Edge và Safari bằng `geckodriver` 8, `edgedriver` 8 và `safaridriver` 3. Trong v9, nó dùng `geckodriver` và `edgedriver` 6 hoặc 7, và `safaridriver` 1 hoặc 2. WebdriverIO tự cài đặt chúng, nên bạn không cần tự liệt kê. Nếu `package.json` của bạn liệt kê một trong số chúng, hãy cập nhật nó trong cùng thay đổi với các package `@wdio/*`.
 
@@ -208,17 +208,17 @@ WebdriverIO v10 khởi động Firefox, Edge và Safari bằng `geckodriver` 8, 
 - `geckodriver` không còn đọc `GECKODRIVER_FILEPATH`. Hãy dùng `GECKODRIVER_PATH`.
 - `wdio:edgedriverOptions` và `wdio:safaridriverOptions` chấp nhận `spawnOpts`, giống như `wdio:chromedriverOptions`.
 
-## Tải trình duyệt
+## Tải trình duyệt {#browser-downloads}
 
 Trong v9, WebdriverIO tự giải nén các tệp zip của Chrome, Chromium và Chromedriver. Trong v10, nó dùng lệnh `unzip` của hệ thống trên Linux và macOS (`tar.exe` hoặc PowerShell trên Windows). Các Docker image tối giản, như `node:24-slim`, không có lệnh này: hãy cài đặt nó, xem [Docker](/docs/docker#images-where-webdriverio-downloads-the-browser).
 
 Trong v9, việc tải Chrome, Chromium, Firefox và Chromedriver dùng `HTTPS_PROXY` và `HTTP_PROXY`. Trong v10, chúng chỉ dùng các biến này khi `proxy-agent` được cài trong dự án của bạn, hoặc khi Node.js chạy với `NODE_USE_ENV_PROXY=1`. WebdriverIO ghi một cảnh báo khi một biến proxy được đặt nhưng việc tải sẽ bỏ qua nó. Xem [Proxy cho việc tải trình duyệt và driver](/docs/proxy#proxy-for-browser-and-driver-downloads).
 
-## Proxy với `setGlobalDispatcher`
+## Proxy với `setGlobalDispatcher` {#proxy-with-setglobaldispatcher}
 
 WebdriverIO v10 dùng `undici` 8. Trong v9, nó dùng `undici` 6. Nếu cấu hình của bạn gọi `setGlobalDispatcher` từ `undici` của riêng bạn, hãy cập nhật package đó lên phiên bản 8. WebdriverIO không thấy dispatcher được đặt bởi `undici` 6, hoặc `undici` 7 cũ hơn 7.27: khi đó các request của nó bỏ qua proxy đó mà không báo lỗi.
 
-## Profile Chrome trên Windows
+## Profile Chrome trên Windows {#chrome-profile-on-windows}
 
 Trong v9, một worker của testrunner trên Windows cấp cho Chrome thư mục profile `wdio-chrome-<worker id>-<time>` trong `outputDir` (hoặc thư mục tạm) khi capability của bạn không đặt `--user-data-dir`. Thư mục này vẫn còn trên đĩa sau lần chạy, và hai session của cùng một worker, ví dụ các instance của một worker multi-remote, có thể nhận cùng một thư mục.
 
@@ -248,7 +248,7 @@ Các thư mục này vẫn còn trên đĩa sau lần chạy: hãy xóa chúng k
 
 Trong cấu hình multi-remote, `capabilities` có một mục cho mỗi instance: hãy làm tương tự cho mỗi `capabilities[name].capabilities`. Với capability W3C, hãy dùng `capabilities.alwaysMatch`.
 
-## Biến toàn cục multi-remote
+## Biến toàn cục multi-remote {#multi-remote-global}
 
 Biến toàn cục viết thường `multiremotebrowser` đã bị loại bỏ, khỏi `@wdio/globals` và cả khỏi các biến toàn cục của `eslint-plugin-wdio`. Hãy dùng `multiRemoteBrowser`.
 
@@ -257,7 +257,7 @@ Biến toàn cục viết thường `multiremotebrowser` đã bị loại bỏ, 
 + import { multiRemoteBrowser } from '@wdio/globals'
 ```
 
-## Capability
+## Capability {#capabilities}
 
 `specs` và `exclude` trong capability không còn được đọc. Hãy dùng `wdio:specs` và `wdio:exclude`.
 
@@ -275,11 +275,11 @@ Các khóa cấu hình cấp cao nhất vẫn là `specs` và `exclude`. Một d
 
 Các alias `tunnelIdentifier` và `parentTunnel` đã bị loại bỏ khỏi các kiểu tùy chọn Sauce Labs. Hãy dùng `tunnelName` và `tunnelOwner`.
 
-## `--shard`
+## `--shard` {#--shard}
 
 `--shard` đánh số bắt đầu từ 1. Trong v9, `--shard 0/4` không chạy spec nào và vẫn thành công, còn `--shard 0/1` chạy tất cả spec. Cả hai giờ đều thất bại với `the "shard.current" value has to be an integer between 1 and "shard.total"`. Một ma trận CI dùng chỉ số bắt đầu từ 0 phải dùng 1 đến 4.
 
-## TypeScript
+## TypeScript {#typescript}
 
 Các kiểu `Element`, `MultiRemoteBrowser` và `MultiRemoteElement` được export bởi `webdriverio` đã bị loại bỏ. Hãy dùng namespace toàn cục `WebdriverIO`.
 
@@ -388,7 +388,7 @@ Trong hook `afterAssertion`, kiểu của `params.result` giờ là `{ pass, mes
 
 `pass` là `true` khi giá trị khớp với giá trị kỳ vọng, kể cả với `.not`. Do đó với `.not`, assertion thành công khi `pass` là `false`. Hook không cho biết test có dùng `.not` hay không.
 
-## Hook của lệnh
+## Hook của lệnh {#command-hooks}
 
 Một lệnh trên phần tử chạy các hook `beforeCommand` và `afterCommand` một lần, với các đối số của lệnh. Trong v9, nó chạy chúng 2 hoặc 3 lần, và lần gọi đầu tiên nhận `[]` làm `args`. Một lệnh chạy bên trong một lệnh khác (ví dụ `getElementText` trong `getText`) vẫn có cặp hook riêng. Các hook không chạy cho hàm sự kiện `emit`. Một hook đếm số lệnh hoặc đo thời gian của chúng sẽ thấy mỗi lệnh một lần.
 
@@ -396,7 +396,7 @@ Với một lệnh trên phần tử, `beforeCommand` chạy trước khi Webdri
 
 Một lệnh được thay đổi bằng `overwriteCommand()`, và một truy vấn xâu chuỗi trên một promise (`$('a').$('b')`), vẫn có thể chạy các hook nhiều hơn một lần.
 
-## Reporter
+## Reporter {#reporters}
 
 Sự kiện `result` của trình duyệt được chuyển tới các reporter dưới dạng `client:afterCommand`. Payload đó và kiểu `AfterCommandArgs` không còn thuộc tính `name`. Hãy đọc `command` thay thế. Các lệnh tùy chỉnh vốn đã gửi `command`.
 
@@ -407,25 +407,25 @@ Sự kiện `result` của trình duyệt được chuyển tới các reporter 
   }
 ```
 
-### Reporter tùy chỉnh với Cucumber
+### Reporter tùy chỉnh với Cucumber {#custom-reporters-with-cucumber}
 
 Trong một lần chạy tuần tự, Cucumber giờ gửi `test:end` sau mỗi step (hoặc mỗi scenario với `scenarioLevelReporter`), nên `onTestEnd` chạy giống như với Mocha và Jasmine. Một lần thử scenario mà Cucumber chạy lại với `scenarioLevelReporter` kết thúc bằng `onTestRetry` và không nhận `onTestEnd`. Hãy hoàn tất công việc cho một test trong `onTestEnd`, và cho một lần thử như vậy trong `onTestRetry`. Một reporter làm công việc này trong `onTestPass` hoặc `onTestFail` cũng như trong `onTestEnd`, vì Cucumber đã không gửi `onTestEnd`, giờ sẽ làm nó 2 lần.
 
 Step thất bại trong một lần thử mà Cucumber chạy lại giờ gọi `onTestRetry`, không phải `onTestFail`. WebdriverIO xóa lần thử đó khỏi `this.counts` trước khi gọi `onSuiteRetry`. Xem [Reporter tùy chỉnh](/docs/customreporter).
 
-### Allure
+### Allure {#allure}
 
 `addEnvironment(name, value)` trên `@wdio/allure-reporter` đã bị loại bỏ. Nó không có tác dụng. Hãy đặt các dòng môi trường bằng [`reportedEnvironmentVars`](/docs/allure-reporter) trong các tùy chọn của Allure reporter.
 
-### JSON reporter
+### JSON reporter {#json-reporter}
 
 `state.failed` chỉ đếm lần thử cuối cùng của một test được chạy lại. Trong v9, nó đếm mọi lần thử thất bại. Với `retries` của Mocha, `retry` của Cucumber cùng `scenarioLevelReporter` và `retry` của Vitest, các lần thử trước vẫn nằm trong `suites[].tests` với `state: 'failed'` và `retried: true`: hãy bỏ qua chúng khi script của bạn đếm test. Với `retry` của Cucumber ở cấp step, các lần thử trước không có trong tệp. Với Vitest, một hook của lần thử được chạy lại, và một hook có lỗi là lỗi của test của nó, không được tính vào `state.failed`.
 
-### JUnit reporter
+### JUnit reporter {#junit-reporter}
 
 Trong một lần chạy multi-remote, `classname` của một test case và thuộc tính `capabilities` nêu tên từng instance và trình duyệt của nó, ví dụ `chromeA-chrome_155_0_8059_85_mac+chromeB-chrome_155_0_8059_85_mac.a_test_case`. Trong v9, phần này để trống (`.a_test_case`). Hãy cập nhật các bộ lọc trên các giá trị này. Lịch sử test của những test này trong công cụ CI của bạn sẽ bắt đầu lại một lần.
 
-### Cucumber JSON reporter
+### Cucumber JSON reporter {#cucumber-json-reporter}
 
 `wdio-cucumberjs-json-reporter` đã được chuyển vào repository WebdriverIO thành [`@wdio/cucumberjs-json-reporter`](/docs/cucumberjs-json-reporter). Package cộng đồng chỉ dành cho v9: nó cài `@wdio/reporter` 9 và `@wdio/logger` 9.
 
@@ -460,7 +460,7 @@ Các tùy chọn giữ nguyên. Các tệp JSON tuân theo định dạng Cucumb
 
 Những thứ sau trước đây bị thiếu hoặc sai: các step `*`, từ khóa của step `But`, các tệp đính kèm từ hook `before` của WebdriverIO, một đối tượng được đính kèm dưới dạng `text/plain` (nó là văn bản JSON, không phải `[object Object]`), và một chuỗi JSON được đính kèm dưới dạng `application/json` (nó được giữ nguyên, không bị mã hóa lần thứ hai). Các từ khóa step tuân theo header `# language:` của tệp feature, sau đó là `cucumberOpts.language` (tùy chọn `language` của reporter chỉ khi `cucumberOpts.language` không được đặt). Với `cucumberOpts.scenarioLevelReporter: true`, reporter không ghi tệp nào và ghi một cảnh báo: định dạng này cần các step.
 
-### Video reporter
+### Video reporter {#video-reporter}
 
 `wdio-video-reporter` đã được chuyển vào repository WebdriverIO thành [`@wdio/video-reporter`](/docs/video-reporter). Package cộng đồng chỉ dành cho v9: nó cài `@wdio/reporter` 9 và `@wdio/logger` 9.
 
@@ -488,7 +488,7 @@ winget install --id Gyan.FFmpeg -e                          # Windows
 - `videoFormat` chấp nhận `webm` (mặc định) và `mp4`. Trước đây, `videoFormat: 'default'` tạo video mp4; giờ nó ghi một cảnh báo và tạo video webm. Hãy dùng `videoFormat: 'mp4'`.
 - Với Allure reporter, một test không có video không còn nhận tệp đính kèm video rỗng.
 
-### HTML reporter
+### HTML reporter {#html-reporter}
 
 `wdio-html-nice-reporter` đã được chuyển vào repository WebdriverIO thành [`@wdio/html-reporter`](/docs/html-reporter). Package cũ chỉ dành cho v9.
 
@@ -517,7 +517,7 @@ Các tùy chọn giữ nguyên. Cũng hãy thay đổi những điều sau:
 - Script `makeReport.js` kết thúc với mã thoát 1 khi nó không tạo được báo cáo hoàn chỉnh, nên một bước CI giờ có thể thất bại. Trước đây, nó luôn kết thúc với 0. Giờ nó dùng đối số thư mục, nhận tiêu đề báo cáo làm đối số thứ ba, và không mở trình duyệt khi `CI` được đặt.
 - Các tệp JSON không chứa thông tin đăng nhập. `info` chỉ giữ các trường mà báo cáo dùng, và `info.capabilities` chỉ giữ tên của trình duyệt, nền tảng và thiết bị. Suite không có `hooksAndTests`, và `info.retry` là lần thử của tệp spec. Hãy kiểm tra các script đọc những tệp này.
 
-## `$` là strict
+## `$` là strict {#-is-strict}
 
 `$` giờ đại diện cho __chính xác một__ phần tử. Nếu selector resolve ra nhiều hơn một phần tử, lệnh sẽ ném `StrictSelectorError` thay vì âm thầm dùng kết quả khớp đầu tiên:
 
@@ -536,14 +536,14 @@ await $('button').click()
 
 Quy tắc này áp dụng cho mọi bước của một chuỗi (`$('form').$('input')`) và cho mọi loại selector mà `$` chấp nhận — selector dạng chuỗi (kể cả những selector xuyên qua shadow DOM), hàm JS, selector mobile và tham chiếu chiến lược tùy chỉnh.
 
-### Những gì không thay đổi
+### Những gì không thay đổi {#what-did-not-change}
 
 - `$$` vẫn trả về không hoặc nhiều phần tử.
 - Các lệnh trợ giúp chuyên dụng `custom$`, `shadow$` và `react$` không strict — chúng vẫn trả về kết quả khớp đầu tiên, cũng như các phiên bản `$$` tương ứng.
 - Một selector không khớp gì vẫn trả về một phần tử được resolve lười (lazy), nên `waitForExist` và [tự động chờ](/docs/autowait) hoạt động như trước.
 - Truyền một tham chiếu phần tử, ví dụ `$(await browser.getActiveElement())`, luôn trỏ đến một node duy nhất và không bao giờ bị kiểm tra.
 
-### Cách rà soát bộ test của bạn
+### Cách rà soát bộ test của bạn {#how-to-audit-your-suite}
 
 Không có codemod cho việc này: chỉ bạn mới biết một kết quả khớp thứ hai là lỗi hay là có chủ ý. Hai cách thực tế:
 
@@ -562,7 +562,7 @@ await $('button[type="submit"]').click()
 await $$('button')[0].click()
 ```
 
-### Tắt chế độ strict
+### Tắt chế độ strict {#opting-out}
 
 Cho một truy vấn đơn lẻ:
 
@@ -587,7 +587,7 @@ Bên dưới, một `$` strict gửi request `findElements` thay vì `findElemen
 
 :::
 
-## Selector văn bản liên kết
+## Selector văn bản liên kết {#link-text-selectors}
 
 Trong một session WebDriver BiDi, `=text` và `*=text` giờ chỉ khớp với liên kết, như trong WebDriver Classic. Trong v9, trong một session BiDi, chúng cũng khớp với các phần tử khác, ví dụ một `<button>` có văn bản đó. Selector như vậy giờ không tìm thấy phần tử nào. Với phần tử khác, hãy nêu tên thẻ hoặc dùng tên truy cập (accessible name) của nó:
 
@@ -601,7 +601,7 @@ Trong một session WebDriver BiDi, `=text` và `*=text` giờ chỉ khớp vớ
 
 `aria/Save` cũng hoạt động. Xem [Selector](/docs/selectors).
 
-## Danh sách phần tử trước khi `await`
+## Danh sách phần tử trước khi `await` {#element-lists-before-await}
 
 Từ v10, `$$()` trả về một [`ElementArray`](/docs/api/browser/$$): một mảng thực sự mà bạn có thể `await`. Trong v9, một `$$()` chưa được await là một promise.
 
@@ -656,7 +656,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v10 ./e2e/
 
 Dùng `--parser=tsx` cho các tệp TypeScript.
 
-### `addCommand` và `overwriteCommand`
+### `addCommand` và `overwriteCommand` {#addcommand-and-overwritecommand}
 
 ```diff
 - browser.addCommand('myFn', fn, true)
@@ -674,7 +674,7 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 
 `proto` và `instances` thuộc về cùng đối tượng tùy chọn đó. Bỏ đối số thứ ba để gắn lệnh vào browser.
 
-### `getCookies`
+### `getCookies` {#getcookies}
 
 Các bộ lọc dạng chuỗi và mảng chuỗi bị từ chối. Hãy truyền một [đối tượng bộ lọc cookie](https://w3c.github.io/webdriver-bidi/#type-storage-CookieFilter). Một lời gọi lọc một tên; hãy gọi lại cho tên khác.
 
@@ -687,7 +687,7 @@ Các bộ lọc dạng chuỗi và mảng chuỗi bị từ chối. Hãy truyề
 
 `getCookies()` không có đối số vẫn trả về mọi cookie mà trang nhìn thấy.
 
-### `getHTML`
+### `getHTML` {#gethtml}
 
 ```diff
 - await $('h1').getHTML(false)
@@ -696,7 +696,7 @@ Các bộ lọc dạng chuỗi và mảng chuỗi bị từ chối. Hãy truyề
 
 `getHTML()` không có đối số vẫn bao gồm thẻ của chính phần tử.
 
-### `newWindow`
+### `newWindow` {#newwindow}
 
 `windowName` và `windowFeatures` đã bị loại bỏ. Chúng chỉ áp dụng cho WebDriver Classic. Lệnh vẫn chấp nhận `type`:
 
@@ -725,7 +725,7 @@ Trong TypeScript, kiểu kết quả là `WebdriverIO.BrowsingContext | { handle
 
 Trình duyệt vẫn ở tab đầu tiên. Hãy xóa lời gọi `switchWindow()` dùng để quay lại tab đó: `switchWindow` ném lỗi trong một session BiDi. Xem [`switchToFrame`](#switchtoframe) để biết mô hình browsing context.
 
-### `startActivity`
+### `startActivity` {#startactivity}
 
 Chỉ đối tượng tùy chọn được chấp nhận. `appWaitPackage`, `appWaitActivity` và `optionalIntentArguments` đã bị loại bỏ. Chúng chỉ áp dụng cho endpoint HTTP của Appium đã bị gỡ. `mobile: startActivity` không chấp nhận chúng, và truyền chúng sẽ ném lỗi.
 
@@ -744,7 +744,7 @@ Chỉ đối tượng tùy chọn được chấp nhận. `appWaitPackage`, `app
 + })
 ```
 
-## Các lệnh đã bị loại bỏ
+## Các lệnh đã bị loại bỏ {#removed-commands}
 
 `browser.throttle` và các lệnh `touchAction` đã deprecated đã bị loại bỏ.
 
@@ -764,7 +764,7 @@ await browser.action('pointer', { parameters: { pointerType: 'touch' } })
     .perform()
 ```
 
-## `setValue` trên input ngày, giờ, range và màu
+## `setValue` trên input ngày, giờ, range và màu {#setvalue-on-date-time-range-and-color-inputs}
 
 Trên một input có type `range`, `date`, `datetime-local`, `month`, `week`, `time` hoặc `color`, `setValue` giờ đặt giá trị trực tiếp và chỉ kích hoạt các sự kiện `input` và `change`. Trong v9, nó xóa input và gõ các phím, nên định dạng ngày theo locale của trình duyệt.
 
@@ -777,7 +777,7 @@ Hãy truyền giá trị theo định dạng của input. Một giá trị mà t
 
 Dùng `2026-10-04` cho ngày, `14:30` cho giờ, `#rrggbb` cho màu và một số cho range. Một ứng dụng hoặc test chờ các sự kiện phím trên những input này sẽ không nhận được sự kiện nào.
 
-## `uploadFile`
+## `uploadFile` {#uploadfile}
 
 `browser.uploadFile()` đã bị loại bỏ. Nó nén một tệp cục bộ và gửi tới endpoint `file` của Selenium, vốn không thuộc WebDriver hay WebDriver BiDi. Hãy đặt một file input bằng [`element.setFiles()`](/docs/api/element/setFiles).
 
@@ -792,7 +792,7 @@ Dùng `2026-10-04` cho ngày, `14:30` cho giờ, `#rrggbb` cho màu và một s�
 
 Trên một session classic cục bộ, `element.setValue('/local/path')` vẫn gõ một đường dẫn mà trình duyệt cục bộ đã thấy được. Endpoint Selenium thô vẫn là `browser.file()` cho người dùng Grid gọi trực tiếp.
 
-## `executeAsync`
+## `executeAsync` {#executeasync}
 
 `browser.executeAsync` và `element.executeAsync` đã bị loại bỏ. Hãy truyền một hàm `async` cho [`execute`](/docs/api/browser/execute). Giá trị trả về của hàm, kể cả một promise được trả về, là kết quả của lệnh. Timeout `script` vẫn áp dụng, kể cả trong session WebDriver BiDi: một script chạy lâu hơn sẽ thất bại với lỗi `script timeout`. Với timeout `script` dài hơn [`bidiResponseTimeout`](/docs/configuration#bidiresponsetimeout) (mặc định 180 giây), hãy tăng cả hai.
 
@@ -805,7 +805,7 @@ const result = await browser.execute(async (a, b) => {
 
 Bỏ callback `done` của WebDriver. Một script dạng chuỗi mong đợi callback đó làm đối số cuối phải trả về một promise thay thế. Lúc runtime, `executeAsync` không phải là một hàm.
 
-## `switchToFrame`
+## `switchToFrame` {#switchtoframe}
 
 `browser.switchToFrame` không còn là lệnh công khai.
 
@@ -831,7 +831,7 @@ Trong một session Classic, hãy tiếp tục gọi `switchFrame` với một p
 + await browser.switchFrame(null)
 ```
 
-## `setTimeout`
+## `setTimeout` {#settimeout}
 
 Khóa JSON Wire Protocol `page load` bị từ chối. Hãy dùng `pageLoad`.
 
@@ -842,7 +842,7 @@ Khóa JSON Wire Protocol `page load` bị từ chối. Hãy dùng `pageLoad`.
 
 `implicit` và `script` không thay đổi.
 
-## Truy cập instance multi-remote
+## Truy cập instance multi-remote {#multi-remote-instance-access}
 
 Một browser multi-remote không còn lưu mỗi session như một thuộc tính riêng. Điều tương tự đúng với phần tử multi-remote. `getInstance` và `select` là cách bạn chỉ định một session.
 
@@ -891,7 +891,7 @@ Các phương thức `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `e
 
 `WDIO_ENABLE_MULTI_REMOTE_SELECT` và `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY` đã bị loại bỏ. `select()` luôn có sẵn, và `$$()` luôn trả về mảng phần tử nói trên. Hãy xóa cả hai biến.
 
-## Phản hồi mock nhị phân
+## Phản hồi mock nhị phân {#binary-mock-responses}
 
 `mock.respond()` và `mock.respondOnce()` chấp nhận payload `Uint8Array` và `ArrayBuffer`, bao gồm `Buffer` được polyfill trong component test không có `Buffer` toàn cục.
 
@@ -903,7 +903,7 @@ Các phương thức `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `e
 + const base64 = bytes === null ? undefined : Buffer.from(bytes).toString('base64')
 ```
 
-## Mock mạng multi-remote
+## Mock mạng multi-remote {#multi-remote-network-mocks}
 
 `browser.mock()` trên một browser multi-remote trả về `WebdriverIO.MultiRemoteMock`, không phải một mảng các mock. `respond`, `restore` và các phương thức mock khác chạy trên mọi instance. Đọc các request đã ghi nhận từ mock của một trình duyệt. Dùng kiểu `WebdriverIO.MultiRemoteMock` từ namespace toàn cục `WebdriverIO`.
 
@@ -918,7 +918,7 @@ Các phương thức `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `e
 
 `getInstance` ném `Multi-remote object has no instance named "<name>"` khi tên không thuộc `instances`. Một mock từ `browser.select('myFirefoxBrowser', 'myChromeBrowser')` liệt kê các instance đó theo thứ tự đó, có thể khác với `browser.instances`. Đừng giả định `mocks[0]` là một trình duyệt cụ thể.
 
-## Phản hồi mock bỏ qua backend
+## Phản hồi mock bỏ qua backend {#mock-responses-that-skip-the-backend}
 
 `mock.respond(..., { fetchResponse: false })` không gọi backend. Trong v9, một mock cũng lọc theo `statusCode` hoặc `responseHeaders` đã bỏ qua bộ lọc đó và vẫn trả lời mọi request khớp. Trong v10, `respond()` và `respondOnce()` ném lỗi, vì những bộ lọc đó chỉ có thể quyết định dựa trên phản hồi của backend.
 
@@ -931,7 +931,7 @@ Các phương thức `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `e
 
 Để giữ bộ lọc, hãy bỏ `fetchResponse` để mock lấy phản hồi, kiểm tra trạng thái hoặc header, rồi thay thế body.
 
-## Mock và `reloadSession`
+## Mock và `reloadSession` {#mocks-and-reloadsession}
 
 `browser.reloadSession()` khôi phục (restore) các mock của session cũ. Chúng ngừng trả lời request, `calls` của chúng bị xóa, và `respond()`, `abort()` hoặc `request()` trên chúng ném `This can't be done on restored mock`. Trong v9, `calls` vẫn đọc được sau khi reload. Hãy đọc `calls` trước khi reload, và tạo lại các mock sau đó.
 
@@ -964,7 +964,7 @@ Với WebDriver BiDi, một script trả về `NodeList` (ví dụ từ `querySe
   )
 ```
 
-## Selector React
+## Selector React {#react-selectors}
 
 `react$` và `react$$` giờ hoạt động với React 16 đến 19, cho một ứng dụng khởi động bằng `createRoot` hoặc bằng `ReactDOM.render`. Trước đây, `browser.react$` và `browser.react$$` thất bại với React 18 trở lên (`Could not find the root element of your application`), và ở mọi phiên bản, một kết quả có thể đến từ lần render trước lần cập nhật cuối, nên một component được thêm bởi thay đổi state không được tìm thấy.
 
@@ -982,7 +982,7 @@ Các lệnh không còn dùng thư viện [resq](https://github.com/baruchvlz/re
 
 Script nội bộ `webdriverio/scripts/resq` đã bị loại bỏ.
 
-## Component testing
+## Component testing {#component-testing}
 
 `@wdio/browser-runner` re-export `fn`, `spyOn` và các kiểu mock từ `@vitest/spy` 5 (trước đây là 3). Một mock mà mã của bạn gọi bằng `new` cần một triển khai dạng `function` hoặc `class`. Một arrow function sẽ ném `is not a constructor`, và `mockReturnValue` ném lỗi khi mock được gọi bằng `new`.
 
@@ -993,11 +993,11 @@ Script nội bộ `webdriverio/scripts/resq` đã bị loại bỏ.
 
 Với các thay đổi spy khác, xem [hướng dẫn di chuyển của Vitest](https://vitest.dev/guide/migration).
 
-## Puppeteer
+## Puppeteer {#puppeteer}
 
 `webdriverio` chấp nhận `puppeteer-core` `>=24 <26`, bao gồm Puppeteer 25. `getPuppeteer()` và `@wdio/lighthouse-service` được test với dòng phiên bản đó.
 
-## ESLint
+## ESLint {#eslint}
 
 `eslint-plugin-wdio` yêu cầu ESLint 10. ESLint 9 đã [hết vòng đời](https://eslint.org/version-support/) vào 2026-08-06 và không còn được hỗ trợ. Với TypeScript, hãy dùng `typescript-eslint` 8.56.0 trở lên.
 
@@ -1033,25 +1033,25 @@ export default [
 
 Một tệp JavaScript được khớp nhưng không thuộc dự án TypeScript, như `wdio.conf.js`, sẽ thất bại với "was not found by the project service". Để lint cả tệp JavaScript, hãy đặt `"allowJs": true`, thêm chúng vào `include` trong `tsconfig.json`, và mở rộng pattern thành `**/*.{js,mjs,cjs,ts,mts,cts,tsx}`.
 
-## Framework tùy chỉnh
+## Framework tùy chỉnh {#custom-frameworks}
 
 `setupExpect` trên một adapter framework tùy chỉnh không còn chấp nhận một `Map` các matcher, và runner không còn thêm phương thức `entries` vào đối tượng matcher. Hãy lặp bằng `Object.entries(wdioMatchers)`.
 
-## Profile Firefox
+## Profile Firefox {#firefox-profile}
 
 `@wdio/firefox-profile-service` không còn coi `legacy` là một tùy chọn service. Cờ đó chỉ áp dụng cho Firefox 55 trở về trước. Hãy xóa nó. Một `legacy: true` sót lại sẽ được ghi vào profile như một preference tên `legacy`.
 
-## Shared store service
+## Shared store service {#shared-store-service}
 
 `get`, `getValue` và `getValueFromPool` của `@wdio/shared-store-service` trả về một `null` đã lưu là `null`. Trong v9, chúng trả về `undefined`. `get` và `getValue` vẫn trả về `undefined` cho một khóa không tồn tại. Nếu bạn xóa một giá trị bằng `set(key, null)`, hãy kiểm tra cả `null`.
 
-## Giao thức WebDriver
+## Giao thức WebDriver {#webdriver-protocol}
 
 Mọi session đều là session [W3C WebDriver](https://w3c.github.io/webdriver/). WebdriverIO không dùng JSON Wire Protocol hay Mobile JSON Wire Protocol. v9 đã loại bỏ các lệnh đó. v10 còn bỏ cả lớp bọc phản hồi mà các giao thức đó dùng, nên một server vẫn trả về lớp bọc này sẽ không thể bắt đầu session.
 
 `browser.isW3C` đã bị loại bỏ, bao gồm cả giá trị trước đây được chuyển tiếp trong thông điệp `sessionStarted` của worker. Truyền `isW3C` cho `attach` sẽ bị bỏ qua. Tập lệnh BiDi vẫn ở trên client. Một kết nối BiDi đang hoạt động vẫn phụ thuộc vào `webSocketUrl`.
 
-### `browser.back()` và `browser.forward()` trên BiDi
+### `browser.back()` và `browser.forward()` trên BiDi {#browserback-and-browserforward-on-bidi}
 
 Các chỗ gọi vẫn là `await browser.back()` và `await browser.forward()`. Không lệnh nào nhận đối số hay trả về giá trị.
 
@@ -1059,7 +1059,7 @@ Trên một session BiDi, các lệnh này gọi `browsingContext.traverseHistor
 
 Một mục lịch sử không tồn tại vẫn bị reject. Trên BiDi, thông điệp đến từ `browsingContext.traverseHistory` và chứa `no such history entry`, thay vì văn bản lỗi WebDriver classic. Một lần traversal không bao giờ đạt mức sẵn sàng mong đợi sẽ bị reject với `History traversal timed out after <ms>ms waiting for browsingContext.domContentLoaded` hoặc `browsingContext.load`.
 
-### Phản hồi tạo session mới
+### Phản hồi tạo session mới {#new-session-response}
 
 Create Session phải trả về body W3C. WebdriverIO đọc `value.sessionId` và `value.capabilities`:
 
@@ -1092,7 +1092,7 @@ Khi đó việc tạo session ném `WebDriver new session response is missing a 
 
 Một đối tượng capability phẳng trong cấu hình của bạn vẫn hợp lệ. WebdriverIO bọc `{ browserName: 'chrome' }` vào `alwaysMatch` trước khi gửi request. Các khóa có tiền tố nhà cung cấp trộn lẫn với các khóa nằm ngoài tập capability W3C vẫn bị từ chối. Hãy đặt cài đặt của nhà cung cấp trong `sauce:options`, `bstack:options`, `appium:options` hoặc một khóa có tiền tố khác.
 
-### Phản hồi lệnh
+### Phản hồi lệnh {#command-responses}
 
 Kết quả của một lệnh là `{ "value": … }`. HTTP 200 không có `error` trong `value` là thành công. Một phần tử không tồn tại là HTTP 404 với `value.error` là `"no such element"`, vẫn cho phép tra cứu phần tử lười. Một `status` dạng số trong body sẽ bị bỏ qua, bao gồm `status: 0` và mã cũ `status: 7` ("no such element"). Hãy gửi đối tượng lỗi W3C thay thế.
 
@@ -1100,7 +1100,7 @@ Hầu hết các lỗi W3C đúng định dạng, như `session not created`, `t
 
 Kiểu lỗi được export `JSONWPCommandError` giờ là `SessionRequestError`.
 
-### Server
+### Server {#servers}
 
 Các driver mà WebdriverIO chạy cùng đã dùng W3C trên kết nối client:
 
@@ -1117,7 +1117,7 @@ Các server sau vẫn dùng JSON Wire Protocol và không được hỗ trợ: S
 
 Khóa timeout `page load` được đề cập trong [`setTimeout`](#settimeout). Id phần tử được đề cập trong [Tham chiếu phần tử](#element-references). Trên desktop, `[name="..."]` là một CSS selector. Chiến lược locator `name` vẫn còn cho các session mobile.
 
-## Appium
+## Appium {#appium}
 
 WebdriverIO 10 yêu cầu **Appium 3** và các driver chính thức hiện tại (UiAutomator2, XCUITest, Espresso, Windows, Mac2, v.v.). Appium 1.x và 2.x không được hỗ trợ. Hãy ở lại WebdriverIO 9 nếu bạn không thể nâng cấp server.
 
@@ -1130,19 +1130,19 @@ appium driver update installed
 
 Các nhà cung cấp cloud vẫn cung cấp Appium 2 cần một image Appium 3, nếu không bạn cần ở lại WebdriverIO 9.
 
-### Lệnh mobile không còn quay về HTTP
+### Lệnh mobile không còn quay về HTTP {#mobile-commands-no-longer-fall-back-to-http}
 
 Trong v9, nhiều trợ giúp mobile thử `browser.execute('mobile: …')` và, khi gặp lỗi phương thức không xác định, quay về một endpoint HTTP của Appium đã bị gỡ. Trong v10, cơ chế dự phòng đó không còn: cùng lỗi đó sẽ bảo bạn nâng cấp lên Appium 3. Hãy ưu tiên các lệnh mobile của WebdriverIO (`browser.lock()`, `browser.shake()`, …) hoặc gọi trực tiếp `browser.execute('mobile: …')`.
 
-### Các lệnh giao thức đã bị loại bỏ
+### Các lệnh giao thức đã bị loại bỏ {#removed-protocol-commands}
 
 Appium 3 [đã gỡ nhiều endpoint base-driver deprecated](https://appium.io/docs/en/latest/guides/migrating-2-to-3/). WebdriverIO không còn cung cấp phương thức client cho hầu hết các route đó (ví dụ `appiumLock`, `touchPerform` và bản đồ Mobile JSON Wire Protocol). Hãy dùng W3C Actions, lệnh mobile tương ứng, hoặc một phương thức execute `mobile:` của driver thay thế.
 
-### Phạm vi `--allow-insecure` của Appium
+### Phạm vi `--allow-insecure` của Appium {#appium---allow-insecure-scope}
 
 Appium 3 yêu cầu tiền tố phạm vi driver hoặc `*` trên các tính năng `--allow-insecure`, ví dụ `uiautomator2:adb_shell` hoặc `*:adb_shell`.
 
-### Capability Appium không có tiền tố không còn chọn session Appium
+### Capability Appium không có tiền tố không còn chọn session Appium {#unprefixed-appium-capabilities-no-longer-select-an-appium-session}
 
 `automationName`, `deviceName` và `appiumVersion` không có tiền tố `appium:` không còn báo cho WebdriverIO bỏ qua driver trình duyệt và gắn Appium service. Hãy dùng capability có tiền tố, hoặc lồng nó dưới `appium:options`:
 
@@ -1157,11 +1157,11 @@ Appium 3 yêu cầu tiền tố phạm vi driver hoặc `*` trên các tính nă
 
 `wdio repl` giờ xuất ra các khóa có tiền tố đó, bao gồm `appium:app`, `appium:platformVersion` và `appium:udid`.
 
-### `getValue` trên mobile đọc property của phần tử
+### `getValue` trên mobile đọc property của phần tử {#getvalue-on-mobile-reads-the-element-property}
 
 `element.getValue()` gọi Get Element Property trên mọi session, kể cả Appium 3. Trên session mobile, trước đây nó gọi Get Element Attribute.
 
-### Chữ ký `stopRecordingScreen` được thống nhất với `startRecordingScreen`
+### Chữ ký `stopRecordingScreen` được thống nhất với `startRecordingScreen` {#stoprecordingscreen-signature-aligned-with-startrecordingscreen}
 
 `driver.stopRecordingScreen` giờ chỉ chấp nhận một đối số `options` duy nhất, thay vì 4 đối số như trước, để thống nhất với `driver.startRecordingScreen`. Hãy chuyển các đối số riêng lẻ vào một đối tượng:
 
@@ -1170,7 +1170,7 @@ Appium 3 yêu cầu tiền tố phạm vi driver hoặc `*` trên các tính nă
 + driver.stopRecordingScreen({ remotePath: 'webdriver.io', method: 'POST' })
 ```
 
-## Đặt tên multi-remote
+## Đặt tên multi-remote {#multi-remote-naming}
 
 Các API viết là `multiremote` hoặc `Multiremote` giờ được viết theo camelCase / PascalCase là `multiRemote` / `MultiRemote`. Các tên cũ không có alias.
 
@@ -1188,7 +1188,7 @@ Các API viết là `multiremote` hoặc `Multiremote` giờ được viết the
 
 Hãy tìm `multiremote` và `Multiremote` (phân biệt hoa thường) và thay thế mọi kết quả khớp. Báo cáo Allure cũng gắn nhãn các test multi-remote bằng `isMultiRemote` thay vì `isMultiremote`.
 
-## Màn hình ảo trên Linux
+## Màn hình ảo trên Linux {#virtual-displays-on-linux}
 
 `@wdio/xvfb` được thay bằng `@wdio/display-server`. Thay vì bọc mỗi worker trong `xvfb-run`, testrunner khởi động một display server cho toàn bộ lần chạy, trước hook `onPrepare` của bất kỳ service nào. Nó ưu tiên Weston ở chế độ headless và quay về Xvfb. Xem [Headless & Display Server](/docs/headless-and-display-servers) để biết chi tiết.
 
@@ -1242,7 +1242,7 @@ Các thay đổi khác bạn có thể nhận thấy:
   }
   ```
 
-## Giả lập (Emulation)
+## Giả lập (Emulation) {#emulation}
 
 `browser.emulate()` điều khiển module emulation của WebDriver BiDi cho browsing context cấp cao nhất hiện tại. v9 chèn một preload script vá `navigator.geolocation.getCurrentPosition`, `navigator.userAgent`, `window.matchMedia` và `navigator.onLine`. Các script đó đã bị loại bỏ. `browser.emulate('clock', …)` vẫn cài đặt fake timer vào trang hiện tại và vào các trang được mở sau đó.
 
@@ -1265,7 +1265,7 @@ Các phạm vi mới là `media`, `locale`, `timezone`, `touch`, `orientation`, 
 
 `wdio session emulate` chấp nhận cùng các phạm vi. Nó không còn bảo bạn reload cho một ghi đè có hiệu lực ngay lập tức. Các preset `emulate network` và `emulate cpu` không thay đổi và vẫn chỉ dành cho Chromium. Xem [Giả lập](/docs/emulation).
 
-## Bước tiếp theo
+## Bước tiếp theo {#next-steps}
 
 - Sao chép [skill di chuyển](#migrate-with-a-coding-agent) vào dự án và yêu cầu một agent áp dụng nó.
 - [WebdriverIO cho Coding Agent](/docs/ai-agents) để viết test v10 mới.

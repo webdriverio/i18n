@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 > wdio-slack-service is a 3rd party package, for more information please see [GitHub](https://github.com/carmenmitru/wdio-slack-service) | [npm](https://www.npmjs.com/package/wdio-slack-service)
 Webdriverio library to send test results as a slack notification/message to channels
 
-## Installation
+## Installation {#installation}
 
 The easiest way is to keep `wdio-slack-service` as a devDependency in your `package.json`.
 
@@ -30,7 +30,7 @@ npm install wdio-slack-service --save-dev
 
 Instructions on how to install `WebdriverIO` can be found [here.](https://webdriver.io/docs/gettingstarted.html)
 
-## Configuration
+## Configuration {#configuration}
 
 At first, import the service to wdio config file `wdio.conf.js`
 
@@ -55,7 +55,7 @@ export.config = {
         }]
 ]
 ```
-## Features
+## Features {#features}
 
 - Send notification irrespective of test results
 - Send notification only on test failure
@@ -66,14 +66,14 @@ export.config = {
 - Cucumber scenario/step reporting
 - Browser and Version info
 
-## How it works
+## How it works {#how-it-works}
 For `mocha`/`jasmine`, notification will be sent on spec level and for `cucumber`, it will be on feature level. Let's say, if you have 10 spec/feature files, you will receive 10 notifications as it is triggered in `after` hook
 
-## Options
+## Options {#options}
 
 To send a notification, you should have slack webhook url. To know how to create slack webhook URL, see this [page](https://api.slack.com/messaging/webhooks)
 
-### webHookUrl
+### webHookUrl {#webhookurl}
 
 This url is used to identity/authenticate the post message and sends it to a slack channel
 
@@ -81,7 +81,7 @@ Type: `String` <br/>
 Optional: `NO` <br/>
 Default: `NA`
 
-### notifyOnlyOnFailure
+### notifyOnlyOnFailure {#notifyonlyonfailure}
 
 If you want to receive slack notifications only on test failure, then set this option to `true`. Otherwise, it sends notification for all test executions irrespective of pass/fail
 
@@ -89,7 +89,7 @@ Type: `Boolean` <br/>
 Optional: `YES` <br/>
 Default: `false`
 
-### messageTitle
+### messageTitle {#messagetitle}
 
 Title of the notification
 
@@ -97,29 +97,29 @@ Type: `String` <br/>
 Optional: `YES` <br/>
 Default: `Webdriverio Slack Reporter`
 
-## Screenshots
+## Screenshots {#screenshots}
 
-### Cucumber Pass/Fail
+### Cucumber Pass/Fail {#cucumber-passfail}
 
 ![Cucumber Pass/fail](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumber.PNG)
 
-### Cucumber Retry
+### Cucumber Retry {#cucumber-retry}
 
 ![Cucumber Retry](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumberretry.PNG)
 
-### All Pass
+### All Pass {#all-pass}
 
 ![All Pass](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/allpass.PNG)
 
-### Fail Pass
+### Fail Pass {#fail-pass}
 
 ![Fail Pass](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/failpass.PNG)
 
-### Retry Failed
+### Retry Failed {#retry-failed}
 
 ![Retry Failed](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retryfail.PNG)
 
-### Retry Passed
+### Retry Passed {#retry-passed}
 
 ![Retry Passed](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retrypassed.PNG)
 

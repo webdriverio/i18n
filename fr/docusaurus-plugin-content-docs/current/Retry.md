@@ -6,7 +6,7 @@ description: "Réessayez les tests instables dans Mocha, Jasmine ou Cucumber, re
 
 Vous pouvez relancer avec le testrunner WebdriverIO certains tests qui s'avèrent instables en raison de problèmes tels qu'un réseau peu fiable ou des conditions de concurrence. (Cependant, il n'est pas recommandé d'augmenter simplement le taux de relance si les tests deviennent instables !)
 
-## Relancer des suites dans Mocha
+## Relancer des suites dans Mocha {#rerun-suites-in-mocha}
 
 Depuis la version 3 de Mocha, vous pouvez relancer des suites de tests entières (tout ce qui se trouve dans un bloc `describe`). Si vous utilisez Mocha, vous devriez privilégier ce mécanisme de relance plutôt que l'implémentation de WebdriverIO, qui ne permet de relancer que certains blocs de test (tout ce qui se trouve dans un bloc `it`). Pour utiliser la méthode `this.retries()`, le bloc de suite `describe` doit utiliser une fonction non liée `function(){}` au lieu d'une fonction fléchée `() => {}`, comme décrit dans la [documentation de Mocha](https://mochajs.org/#arrow-functions). Avec Mocha, vous pouvez également définir un nombre de relances pour toutes les specs en utilisant `mochaOpts.retries` dans votre `wdio.conf.js`.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Relancer des tests individuels dans Jasmine ou Mocha
+## Relancer des tests individuels dans Jasmine ou Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 Pour relancer un bloc de test particulier, il vous suffit d'indiquer le nombre de relances comme dernier paramètre après la fonction du bloc de test :
 
@@ -109,13 +109,13 @@ Ce mécanisme de relance permet uniquement de réessayer des hooks ou des blocs 
 
 Avec Mocha, toutes les tentatives d'un test ou d'un hook partagent son timeout : Mocha démarre le minuteur une seule fois et fait échouer le test lorsque l'ensemble des tentatives dure plus longtemps que le timeout. Ce mécanisme réessaie donc un test ou un hook qui échoue (par exemple une assertion ou une commande en échec), mais pas un test ou un hook qui atteint son timeout, car une tentative ultérieure ne pourrait pas se terminer à temps. L'erreur de timeout d'un test ou d'un hook avec les relances de WebdriverIO indique la tentative qui a dépassé le délai, par exemple `(WDIO attempt 2/3)`. Pour les tests susceptibles de dépasser leur timeout, utilisez les [relances de Mocha](https://mochajs.org/#retry-tests) (`this.retries()`) : Mocha exécute alors chaque tentative avec un timeout complet.
 
-## Relancer dans Cucumber
+## Relancer dans Cucumber {#rerunning-in-cucumber}
 
-### Relancer des suites complètes dans Cucumber
+### Relancer des suites complètes dans Cucumber {#rerun-full-suites-in-cucumber}
 
 Pour cucumber >=6, vous pouvez fournir l'option de configuration [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) ainsi qu'un paramètre facultatif `retryTagFilter` afin que tous vos scénarios en échec, ou certains d'entre eux, bénéficient de relances supplémentaires jusqu'à ce qu'ils réussissent.
 
-### Relancer des définitions d'étapes dans Cucumber
+### Relancer des définitions d'étapes dans Cucumber {#rerun-step-definitions-in-cucumber}
 
 Pour définir un taux de relance pour certaines définitions d'étapes, il suffit de leur appliquer une option de relance, comme ceci :
 
@@ -133,7 +133,7 @@ export default function () {
 
 Les relances ne peuvent être définies que dans votre fichier de définitions d'étapes, jamais dans votre fichier de fonctionnalité (feature file).
 
-## Ajouter des relances par fichier de spécification
+## Ajouter des relances par fichier de spécification {#add-retries-on-a-per-specfile-basis}
 
 Auparavant, seules les relances au niveau des tests et des suites étaient disponibles, ce qui convient dans la plupart des cas.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Exécuter un test spécifique plusieurs fois
+## Exécuter un test spécifique plusieurs fois {#run-a-specific-test-multiple-times}
 
 Cela permet d'éviter l'introduction de tests instables dans une base de code. En ajoutant l'option cli `--repeat`, les specs ou suites spécifiées seront exécutées N fois. Lorsque vous utilisez ce flag cli, le flag `--spec` ou `--suite` doit également être spécifié.
 

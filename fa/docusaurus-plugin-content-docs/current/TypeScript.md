@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 WebdriverIO به طور خودکار تشخیص می‌دهد که آیا این وابستگی‌ها نصب شده‌اند یا خیر و پیکربندی و تست‌های شما را کامپایل می‌کند. اطمینان حاصل کنید که یک فایل `tsconfig.json` در همان دایرکتوری پیکربندی WDIO خود دارید.
 
-#### TSConfig سفارشی
+#### TSConfig سفارشی {#custom-tsconfig}
 
 اگر نیاز دارید مسیر متفاوتی برای `tsconfig.json` تنظیم کنید، لطفاً متغیر محیطی TSCONFIG_PATH را با مسیر مورد نظر خود تنظیم کنید، یا از [تنظیم tsConfigPath](/docs/configurationfile) در پیکربندی wdio استفاده کنید.
 
 به عنوان جایگزین، می‌توانید از [متغیر محیطی](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) مربوط به `tsx` استفاده کنید.
 
-#### شرایط Export سفارشی
+#### شرایط Export سفارشی {#custom-export-conditions}
 
 اگر یک پکیج از یک شرط (condition) سفارشی در `exports` یا `imports` فایل `package.json` خود استفاده کند، برای مثال یک monorepo که از شرط `development` برای بارگذاری سورس TypeScript به جای JavaScript ساخته‌شده استفاده می‌کند، باید هنگام اجرای WebdriverIO آن شرط را در Node.js فعال کنید. تنظیم `compilerOptions.customConditions` در `tsconfig.json` کافی نیست: این تنظیم فقط resolution نوع‌ها در TypeScript را پیکربندی می‌کند و [`tsx` آن را در زمان اجرا در نظر نمی‌گیرد](https://github.com/privatenumber/tsx/issues/574).
 
@@ -47,11 +47,11 @@ export const config: WebdriverIO.Config = {
 
 برای آشنایی با نحوه انتخاب exportهای پکیج توسط شرط‌ها، مستندات Node.js درباره [resolve کردن شرط‌های کاربر](https://nodejs.org/api/packages.html#resolving-user-conditions) را ببینید.
 
-#### بررسی نوع (Type Checking)
+#### بررسی نوع (Type Checking) {#type-checking}
 
 توجه داشته باشید که `tsx` از بررسی نوع پشتیبانی نمی‌کند - اگر می‌خواهید نوع‌های خود را بررسی کنید، باید این کار را در یک مرحله جداگانه با `tsc` انجام دهید.
 
-## راه‌اندازی فریم‌ورک
+## راه‌اندازی فریم‌ورک {#framework-setup}
 
 فایل `tsconfig.json` شما به موارد زیر نیاز دارد:
 
@@ -66,7 +66,7 @@ export const config: WebdriverIO.Config = {
 لطفاً از import کردن صریح `webdriverio` یا `@wdio/sync` خودداری کنید.
 نوع‌های `WebdriverIO` و `WebDriver` پس از اضافه شدن به `types` در `tsconfig.json` از هر جایی قابل دسترسی هستند. اگر از سرویس‌ها، پلاگین‌های اضافی WebdriverIO یا پکیج اتوماسیون `devtools` استفاده می‌کنید، لطفاً آن‌ها را نیز به لیست `types` اضافه کنید، زیرا بسیاری از آن‌ها تایپ‌های اضافی ارائه می‌دهند.
 
-## نوع‌های فریم‌ورک
+## نوع‌های فریم‌ورک {#framework-types}
 
 بسته به فریم‌ورکی که استفاده می‌کنید، باید نوع‌های آن فریم‌ورک را به ویژگی types در `tsconfig.json` اضافه کنید و همچنین تعاریف نوع آن را نصب کنید. این موضوع به‌ویژه زمانی اهمیت دارد که بخواهید از پشتیبانی نوع برای کتابخانه assertion داخلی [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio) برخوردار باشید.
 
@@ -129,7 +129,7 @@ export const config: WebdriverIO.Config = {
 </TabItem>
 </Tabs>
 
-## سرویس‌ها
+## سرویس‌ها {#services}
 
 اگر از سرویس‌هایی استفاده می‌کنید که دستوراتی را به scope مرورگر اضافه می‌کنند، باید آن‌ها را نیز در `tsconfig.json` خود بگنجانید. برای مثال، اگر از `@wdio/lighthouse-service` استفاده می‌کنید، مطمئن شوید که آن را نیز به `types` اضافه کرده‌اید، برای مثال:
 
@@ -148,7 +148,7 @@ export const config: WebdriverIO.Config = {
 
 افزودن سرویس‌ها و گزارش‌دهنده‌ها (reporters) به پیکربندی TypeScript، ایمنی نوع فایل پیکربندی WebdriverIO شما را نیز تقویت می‌کند.
 
-## تعاریف نوع
+## تعاریف نوع {#type-definitions}
 
 هنگام اجرای دستورات WebdriverIO، معمولاً همه ویژگی‌ها نوع‌دهی شده‌اند، بنابراین نیازی به import کردن نوع‌های اضافی ندارید. با این حال، مواردی وجود دارد که می‌خواهید متغیرها را از پیش تعریف کنید. برای اطمینان از ایمنی نوع این متغیرها، می‌توانید از تمام نوع‌های تعریف‌شده در پکیج [`@wdio/types`](https://www.npmjs.com/package/@wdio/types) استفاده کنید. برای مثال، اگر می‌خواهید گزینه remote را برای `webdriverio` تعریف کنید، می‌توانید این کار را انجام دهید:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## نکات و راهنمایی‌ها
+## نکات و راهنمایی‌ها {#tips-and-hints}
 
-### کامپایل و Lint
+### کامپایل و Lint {#compile--lint}
 
 برای اطمینان کامل، می‌توانید بهترین روش‌ها را دنبال کنید: کد خود را با کامپایلر TypeScript کامپایل کنید (اجرای `tsc` یا `npx tsc`) و [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) را روی [pre-commit hook](https://github.com/typicode/husky) اجرا کنید.

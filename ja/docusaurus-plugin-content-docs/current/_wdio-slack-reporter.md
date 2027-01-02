@@ -16,20 +16,20 @@ import TabItem from '@theme/TabItem';
 
 [WebdriverIO](https://webdriver.io/) から [Incoming webhook](https://api.slack.com/incoming-webhooks) と [Web API](https://api.slack.com/web) を使用して結果を [Slack](https://slack.com/) に送信するレポーター。
 
-## 📢 重要なお知らせ
+## 📢 重要なお知らせ {#-important-notice}
 
-### [files.upload の非推奨化](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) により [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) への移行
+### [files.upload の非推奨化](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) により [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) への移行 {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## Slack 通知のスクリーンショット
+## Slack 通知のスクリーンショット {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## WebdriverIO バージョンサポートポリシー
+## WebdriverIO バージョンサポートポリシー {#webdriverio-version-support-policy}
 
 > このプロジェクトでサポートされている WebdriverIO のバージョンは、WebdriverIO のサポートポリシーに従います。
 > WebdriverIO のサポートポリシーは[こちら](https://webdriver.io/versions)で確認できます。
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、`@moroo/wdio-slack-reporter` を `package.json` の devDependency として保持することです。
 
@@ -57,7 +57,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 `WebdriverIO` のインストール方法は[こちら](https://webdriver.io/docs/gettingstarted.html)で確認できます。
 
-## 設定
+## 設定 {#configuration}
 
 レポーターを使用するには、wdio.conf.js の reporters 配列に slack を追加する必要があります。
 
@@ -81,22 +81,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## 設定オプション
+## 設定オプション {#configuration-options}
 
 以下の設定オプションがサポートされています。
 通知を送信するには、`webhook` または `web-api` を設定する必要があります。
 `web-api` と `webhook` の両方が設定されている場合は、`web-api` が使用されます。
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`必須`)**
+#### **webhook (`必須`)** {#webhook-required}
 
 通知を送信する Slack チャンネルの [**Incoming Webhook**](https://api.slack.com/incoming-webhooks)。URL が設定されていない場合、通知は送信されません。
 
 - スコープ: `webhook`
 - タイプ: `string`
 
-#### **username (`オプション`)**
+#### **username (`オプション`)** {#username-optional}
 
 username の値は、送信者として Slack 通知に表示されます。
 
@@ -104,7 +104,7 @@ username の値は、送信者として Slack 通知に表示されます。
 - タイプ: `string`
 - デフォルト: `"WebdriverIO Reporter"`
 
-#### **icon_url (`オプション`)**
+#### **icon_url (`オプション`)** {#icon_url-optional}
 
 Slack に表示されるアイコンの URL
 
@@ -115,9 +115,9 @@ Slack に表示されるアイコンの URL
 > [!TIP]
 > これらの他に、[Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook) の仕様で定義されているすべてのオプションも使用できます。
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`必須`)**
+#### **token (`必須`)** {#token-required}
 
 通知を送信する Slack チャンネルの [**Web API**](https://api.slack.com/web)。[ボットユーザートークン](https://api.slack.com/legacy/oauth#bots)が必要です。ボットアクセストークンは常に `xoxb` で始まります。
 ボットトークンには [`chat:write`](https://api.slack.com/scopes/chat:write)、[`files:write`](https://api.slack.com/scopes/files:write) の OAuth スコープが必要です。
@@ -126,7 +126,7 @@ Slack に表示されるアイコンの URL
 - スコープ: `web-api`
 - タイプ: `string`
 
-#### **channel (`必須`)**
+#### **channel (`必須`)** {#channel-required}
 
 メッセージを送信するチャンネル、プライベートグループ、または IM チャンネル。エンコードされた ID、または名前を指定できます。詳細は[こちら](https://api.slack.com/legacy/oauth-scopes)をご覧ください。
 [_`「チャンネル ID の見つけ方」 - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -137,7 +137,7 @@ Slack に表示されるアイコンの URL
 > [!TIP]
 > これらの他に、[Slack Web API](https://www.npmjs.com/package/@slack/web-api) の仕様で定義されているすべてのオプションも使用できます。
 
-#### **uploadScreenshotOfFailedCase (`オプション`)**
+#### **uploadScreenshotOfFailedCase (`オプション`)** {#uploadscreenshotoffailedcase-optional}
 
 失敗したケースにスクリーンショットを添付するには、このオプションを true に設定します。
 
@@ -145,7 +145,7 @@ Slack に表示されるアイコンの URL
 - タイプ: `boolean`
 - デフォルト: `true`
 
-#### **notifyDetailResultThread (`オプション`)**
+#### **notifyDetailResultThread (`オプション`)** {#notifydetailresultthread-optional}
 
 > このオプションは notifyTestFinishMessage オプションが true の場合にのみ機能します。
 
@@ -155,7 +155,7 @@ Slack に投稿されたテスト結果の通知に結果の詳細を含むス�
 - タイプ: `boolean`
 - デフォルト: `true`
 
-#### **filterForDetailResults (`オプション`)**
+#### **filterForDetailResults (`オプション`)** {#filterfordetailresults-optional}
 
 > このオプションは notifyDetailResultThread オプションが true の場合にのみ機能します。
 
@@ -167,37 +167,37 @@ _(フィルターがない場合（配列が空または未定義）、すべて
 - タイプ: `array (passed | failed | pending | skipped)`
 - デフォルト: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`オプション`)**
+#### **createScreenshotPayload (`オプション`)** {#createscreenshotpayload-optional}
 
 このオプションは、テストの失敗に対するスクリーンショットのアップロードペイロードをカスタマイズします。
 
 - スコープ: `web-api`
 - タイプ: `function`
 
-#### **createResultDetailPayload (`オプション`)**
+#### **createResultDetailPayload (`オプション`)** {#createresultdetailpayload-optional}
 
 このオプションは、テストの詳細結果の通知ペイロードをカスタマイズします。
 
 - スコープ: `web-api`
 - タイプ: `function`
 
-### 共通
+### 共通 {#common}
 
-#### **title (`オプション`)**
+#### **title (`オプション`)** {#title-optional}
 
 テストのタイトルを設定します。
 
 - スコープ: `webhook`, `web-api`
 - タイプ: `string`
 
-#### **resultsUrl (`オプション`)**
+#### **resultsUrl (`オプション`)** {#resultsurl-optional}
 
 テスト結果へのリンクを提供します。通知内でクリック可能なリンクになります。
 
 - スコープ: `webhook`, `web-api`
 - タイプ: `string`
 
-#### **notifyTestStartMessage (`オプション`)**
+#### **notifyTestStartMessage (`オプション`)** {#notifyteststartmessage-optional}
 
 テスト開始の通知を送信するには、このオプションを true に設定します。
 
@@ -205,7 +205,7 @@ _(フィルターがない場合（配列が空または未定義）、すべて
 - タイプ: `boolean`
 - デフォルト: `true`
 
-#### **notifyFailedCase (`オプション`)**
+#### **notifyFailedCase (`オプション`)** {#notifyfailedcase-optional}
 
 Slack に報告されるテスト結果に失敗したケースを添付するには、このオプションを true に設定します。
 
@@ -213,7 +213,7 @@ Slack に報告されるテスト結果に失敗したケースを添付する�
 - タイプ: `boolean`
 - デフォルト: `true`
 
-#### **notifyTestFinishMessage (`オプション`)**
+#### **notifyTestFinishMessage (`オプション`)** {#notifytestfinishmessage-optional}
 
 テスト終了の通知を送信するには、このオプションを true に設定します。
 
@@ -221,7 +221,7 @@ Slack に報告されるテスト結果に失敗したケースを添付する�
 - タイプ: `boolean`
 - デフォルト: `true`
 
-#### **useScenarioBasedStateCounts (`オプション`) - Cucumber のみ**
+#### **useScenarioBasedStateCounts (`オプション`) - Cucumber のみ** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 状態カウントをテスト（ステップ）ベースからシナリオベースに変更するには、このオプションを true に設定します。（Cucumber のみ）
 
@@ -229,7 +229,7 @@ Slack に報告されるテスト結果に失敗したケースを添付する�
 - タイプ: `boolean`
 - デフォルト: `false`
 
-#### **emojiSymbols (`オプション`)**
+#### **emojiSymbols (`オプション`)** {#emojisymbols-optional}
 
 このオプションはデフォルトで設定されている絵文字セットを変更します。
 
@@ -244,33 +244,33 @@ Slack に報告されるテスト結果に失敗したケースを添付する�
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`オプション`)**
+#### **createStartPayload (`オプション`)** {#createstartpayload-optional}
 
 このオプションはテスト開始時に通知されるペイロードをカスタマイズします。
 
 - スコープ: `webhook`, `web-api`
 - タイプ: `function`
 
-#### **createFailedTestPayload (`オプション`)**
+#### **createFailedTestPayload (`オプション`)** {#createfailedtestpayload-optional}
 
 このオプションはテスト失敗時に通知されるペイロードをカスタマイズします。
 
 - スコープ: `webhook`, `web-api`
 - タイプ: `function`
 
-#### **createResultPayload (`オプション`)**
+#### **createResultPayload (`オプション`)** {#createresultpayload-optional}
 
 このオプションはテスト結果の通知ペイロードをカスタマイズします。
 
 - スコープ: `webhook`, `web-api`
 - タイプ: `function`
 
-## Incoming Webhook の使用
+## Incoming Webhook の使用 {#use-the-incoming-webhook}
 
 webhook を使用している場合、スレッドとアップロードはできません。  
 したがって、`upload` と `thread` に関連する機能は利用できません。
 
-### 設定例
+### 設定例 {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -332,12 +332,12 @@ export.config = {
 };
 ```
 
-## Web API の使用
+## Web API の使用 {#use-the-web-api}
 
 API を使用するには、以下のようなスコープが必要です。  
 [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write) 詳細は[こちら](https://api.slack.com/legacy/oauth-scopes)をご覧ください。  
 
-### 設定例
+### 設定例 {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -423,9 +423,9 @@ export.config = {
 };
 ```
 
-## サポートされるAPI
+## サポートされるAPI {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **type**: `() => string | undefined`
 
@@ -448,7 +448,7 @@ describe('Get the resultsUrl value', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **type**: `(url: string) => void`
 
@@ -471,7 +471,7 @@ describe('Set the resultsUrl value', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **type**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -495,7 +495,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **type**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -524,7 +524,7 @@ describe('Post Function Test', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **type**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -561,7 +561,7 @@ describe('Upload Function Test', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **type**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -590,7 +590,7 @@ describe('Sand Function Test', function () {
 });
 ```
 
-## スクリーンショットの追加
+## スクリーンショットの追加 {#add-screenshot}
 
 失敗したテスト通知にスレッドとしてスクリーンショットを追加したい場合は、スクリーンショットを撮った後に `uploadFailedTestScreenshot` 関数を追加します。
 
@@ -606,9 +606,9 @@ export.config = {
 }
 ```
 
-## 既知の問題
+## 既知の問題 {#known-issues}
 
-### 同期されていない
+### 同期されていない {#unsynced}
 
 次のエラーが発生した場合は、`wdio.conf.js` で `reporterSyncInterval`、`reporterSyncTimeout` を設定してください。
 
@@ -627,7 +627,7 @@ export.config = {
 }
 ```
 
-### Jasmine オプション - expectationResultHandler
+### Jasmine オプション - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 ここに uploadFailedTestScreenshot 関数を追加しても機能しません。  
 これは、この関数がすべてのテスト後に動作するため、現在のテストが不明なためです。

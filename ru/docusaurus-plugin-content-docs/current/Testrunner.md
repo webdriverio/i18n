@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Описание всех опций `wdio.conf.ts` см. в разделе [Конфигурационный файл](/docs/configurationfile).
 
-## Команды
+## Команды {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Каждая команда выводит собственные опции с флагом `--help`, например `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 Команда `config` запускает мастер конфигурации и создаёт `wdio.conf.ts` (или `wdio.conf.js`) на основе ваших ответов.
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 `npx wdio config --help` выводит список флагов мастера и допустимых для них значений. Флаг для вопроса, который мастер не задаёт при вашей конфигурации, приводит к ошибке, как и значение, которое мастер не предлагает. Примеры см. в разделе [Ответы на вопросы мастера с помощью флагов](/docs/gettingstarted#answer-the-wizard-with-flags).
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > Это команда по умолчанию для запуска вашей конфигурации.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` переопределяет настройку [`tsConfigPath`](/docs/configurationfile) в вашей конфигурации. О том, как WebdriverIO компилирует спецификации с помощью `tsx`, см. в разделе [TypeScript](/docs/typescript).
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 Команда `install` добавляет репортер, сервис, фреймворк, плагин или раннер в существующий проект. Она устанавливает пакет, добавляет его в `package.json` и обновляет конфигурационный файл.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` выводит все поддерживаемые пакеты с их именами в npm.
 
-#### Список поддерживаемых сервисов
+#### Список поддерживаемых сервисов {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Список поддерживаемых репортеров
+#### Список поддерживаемых репортеров {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Список поддерживаемых фреймворков
+#### Список поддерживаемых фреймворков {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Список поддерживаемых плагинов и раннеров
+#### Список поддерживаемых плагинов и раннеров {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 Команда `repl` запускает сессию WebDriver и открывает интерактивную консоль, в которой можно выполнять команды WebdriverIO. Используйте её, чтобы опробовать селекторы и команды без написания спецификации. Подробнее см. в разделе [Интерфейс REPL](/docs/repl).
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 Команда `session` управляет браузером, мобильным или десктопным приложением из командной оболочки — по одной команде за вызов. Она создана для агентов, пишущих код: они открывают сессию, делают снимки, кликают и вводят текст, а затем экспортируют свои действия в виде теста. Описание рабочего процесса см. в разделе [wdio session](/docs/session), а все действия — в разделе [Команды wdio session](/docs/session-commands).
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## Дальнейшие шаги
+## Дальнейшие шаги {#next-steps}
 
 - [Конфигурационный файл](/docs/configurationfile): все опции `wdio.conf.ts`
 - [Начало работы](/docs/gettingstarted): настройка проекта с помощью мастера

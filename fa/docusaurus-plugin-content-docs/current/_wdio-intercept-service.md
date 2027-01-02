@@ -17,21 +17,21 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-intercept-service
 
 البته یک محدودیت وجود دارد: شما نمی‌توانید فراخوانی‌های HTTP که هنگام بارگذاری صفحه آغاز می‌شوند (مانند اکثر SPA‌ها) را رهگیری کنید، زیرا نیاز به برخی کارهای راه‌اندازی دارد که فقط پس از بارگذاری صفحه می‌تواند انجام شود (به دلیل محدودیت‌های selenium). **این بدان معناست که شما فقط می‌توانید درخواست‌هایی را ثبت کنید که در داخل یک تست آغاز شده‌اند.** اگر با این محدودیت مشکلی ندارید، این افزونه ممکن است مناسب شما باشد، پس ادامه مطلب را بخوانید.
 
-## پیش‌نیازها
+## پیش‌نیازها {#prerequisites}
 
 * webdriver.io **v5.x** یا جدیدتر.
 
 **توجه! اگر هنوز از webdriver.io v4 استفاده می‌کنید، لطفاً از شاخه v2.x این افزونه استفاده کنید!**
 
-## نصب
+## نصب {#installation}
 
 ```shell
 npm install wdio-intercept-service -D
 ```
 
-## استفاده
+## استفاده {#usage}
 
-### استفاده با WebDriver CLI
+### استفاده با WebDriver CLI {#usage-with-webdriver-cli}
 
 باید به سادگی اضافه کردن wdio-intercept-service به `wdio.conf.js` شما باشد:
 
@@ -45,7 +45,7 @@ exports.config = {
 
 و همه چیز آماده است.
 
-### استفاده با WebDriver Standalone
+### استفاده با WebDriver Standalone {#usage-with-webdriver-standalone}
 
 هنگام استفاده از WebdriverIO Standalone، توابع `before` و `beforeTest` / `beforeScenario` باید به صورت دستی فراخوانی شوند.
 
@@ -84,7 +84,7 @@ describe('', async () => {
 
 پس از راه‌اندازی، برخی توابع مرتبط به زنجیره دستورات مرورگر شما اضافه می‌شوند (به [API](#api) مراجعه کنید).
 
-## شروع سریع
+## شروع سریع {#quickstart}
 
 مثال استفاده:
 
@@ -112,36 +112,36 @@ assert.equal(request.method, 'GET');
 assert.equal(request.response.headers['content-length'], '42');
 ```
 
-## مرورگرهای پشتیبانی شده
+## مرورگرهای پشتیبانی شده {#supported-browsers}
 
 باید با نسخه‌های نسبتاً جدیدتر همه مرورگرها کار کند. لطفاً اگر با مرورگر شما کار نمی‌کند، یک مسئله گزارش دهید.
 
-## API
+## API {#api}
 
 برای نحو کامل دستورات سفارشی اضافه شده به شیء مرورگر WebdriverIO، فایل اعلان TypeScript را مشاهده کنید. به طور کلی، هر متدی که یک شیء "options" را به عنوان پارامتر می‌پذیرد، می‌تواند بدون آن پارامتر فراخوانی شود تا رفتار پیش‌فرض را بدست آورد. این اشیاء "options اختیاری" با `?: = {}` دنبال می‌شوند و مقادیر پیش‌فرض استنباط شده برای هر متد توضیح داده شده است.
 
-### توضیحات گزینه‌ها
+### توضیحات گزینه‌ها {#option-descriptions}
 
 این کتابخانه مقدار کمی پیکربندی هنگام صدور دستورات ارائه می‌دهد. گزینه‌های پیکربندی که توسط چندین متد استفاده می‌شوند در اینجا توضیح داده شده‌اند (برای تعیین پشتیبانی خاص به تعریف هر متد مراجعه کنید).
 
 * `orderBy` (`'START' | 'END'`): این گزینه ترتیب درخواست‌های ثبت شده توسط رهگیر را هنگام بازگشت به تست شما کنترل می‌کند. برای سازگاری با نسخه‌های موجود این کتابخانه، ترتیب پیش‌فرض `'END'` است که مطابق با زمان تکمیل درخواست است. اگر گزینه `orderBy` را بر روی `'START'` تنظیم کنید، درخواست‌ها بر اساس زمان شروع مرتب می‌شوند.
 * `includePending` (`boolean`): این گزینه کنترل می‌کند که آیا درخواست‌های هنوز تکمیل نشده برگردانده می‌شوند یا خیر. برای سازگاری با نسخه‌های موجود این کتابخانه، مقدار پیش‌فرض `false` است و فقط درخواست‌های تکمیل شده برگردانده می‌شوند.
 
-### browser.setupInterceptor()
+### browser.setupInterceptor() {#browsersetupinterceptor}
 
 فراخوانی‌های ajax را در مرورگر ثبت می‌کند. همیشه باید تابع راه‌اندازی را فراخوانی کنید تا بتوانید بعداً درخواست‌ها را ارزیابی کنید.
 
-### browser.disableInterceptor()
+### browser.disableInterceptor() {#browserdisableinterceptor}
 
 از ثبت بیشتر فراخوانی‌های ajax در مرورگر جلوگیری می‌کند. تمام اطلاعات درخواست ثبت شده حذف می‌شوند. اکثر کاربران نیازی به غیرفعال کردن رهگیر ندارند، اما اگر یک تست به طور خاص طولانی مدت است یا از ظرفیت ذخیره‌سازی نشست فراتر می‌رود، غیرفعال کردن رهگیر می‌تواند مفید باشد.
 
-### `browser.excludeUrls(urlRegexes: (string | RegExp)[])`
+### `browser.excludeUrls(urlRegexes: (string | RegExp)[])` {#browserexcludeurlsurlregexes-string--regexp}
 
 درخواست‌های از URLهای خاص را از ثبت شدن مستثنی می‌کند. یک آرایه از رشته‌ها یا عبارات منظم می‌گیرد. قبل از نوشتن در حافظه،
 URL درخواست را در برابر هر رشته یا عبارت منظم آزمایش می‌کند. اگر مطابقت داشته باشد، درخواست در حافظه نوشته نمی‌شود. مانند disableInterceptor، این می‌تواند
 اگر با مشکلات مربوط به بیش از حد شدن ظرفیت ذخیره‌سازی نشست مواجه هستید، مفید باشد.
 
-### browser.expectRequest(method: string, url: string, statusCode: number)
+### browser.expectRequest(method: string, url: string, statusCode: number) {#browserexpectrequestmethod-string-url-string-statuscode-number}
 
 انتظاراتی درباره درخواست‌های ajax که قرار است در طول تست آغاز شوند، ایجاد می‌کند. می‌تواند (و باید) زنجیره‌ای شود. ترتیب انتظارات باید با ترتیب درخواست‌هایی که انجام می‌شوند مطابقت داشته باشد.
 
@@ -149,15 +149,15 @@ URL درخواست را در برابر هر رشته یا عبارت منظم �
 * `url` (`String`|`RegExp`): URL دقیقی که در درخواست فراخوانی می‌شود به صورت رشته یا RegExp برای تطبیق
 * `statusCode` (`Number`): کد وضعیت مورد انتظار از پاسخ
 
-### browser.getExpectations()
+### browser.getExpectations() {#browsergetexpectations}
 
 متد کمکی. تمام انتظاراتی که تا آن نقطه ایجاد کرده‌اید را برمی‌گرداند
 
-### browser.resetExpectations()
+### browser.resetExpectations() {#browserresetexpectations}
 
 متد کمکی. تمام انتظاراتی که تا آن نقطه ایجاد کرده‌اید را بازنشانی می‌کند
 
-### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})` {#browserassertrequests-orderby-start--end---}
 
 این متد را زمانی فراخوانی کنید که تمام درخواست‌های ajax مورد انتظار به پایان رسیده باشند. انتظارات را با درخواست‌های واقعی انجام شده مقایسه می‌کند و موارد زیر را تأیید می‌کند:
 
@@ -166,11 +166,11 @@ URL درخواست را در برابر هر رشته یا عبارت منظم �
 - روش، URL و کد وضعیت باید برای هر درخواست انجام شده مطابقت داشته باشند
 - شیء گزینه‌ها به طور پیش‌فرض `{ orderBy: 'END' }` است، یعنی زمانی که درخواست‌ها تکمیل شدند، تا با رفتار نسخه v4.1.10 و قبل‌تر سازگار باشد. هنگامی که گزینه `orderBy` روی `'START'` تنظیم شده باشد، درخواست‌ها بر اساس زمانی که توسط صفحه آغاز شده‌اند، مرتب می‌شوند.
 
-### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browserassertexpectedrequestsonly-inorder-boolean-orderby-start--end---}
 
 مشابه `browser.assertRequests`، اما فقط درخواست‌هایی را که در دستورات `expectRequest` خود مشخص کرده‌اید را تأیید می‌کند، بدون اینکه مجبور باشید تمام درخواست‌های شبکه که ممکن است در اطراف آن رخ دهد را ترسیم کنید. اگر گزینه `inOrder` برابر با `true` باشد (پیش‌فرض)، انتظار می‌رود درخواست‌ها به همان ترتیبی که با `expectRequest` راه‌اندازی شده‌اند، یافت شوند.
 
-### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequestindex-number--includepending-boolean-orderby-start--end---}
 
 برای ایجاد تأییدهای پیچیده‌تر درباره یک درخواست خاص، می‌توانید جزئیات را برای یک درخواست خاص دریافت کنید. باید شاخص مبتنی بر 0 درخواستی را که می‌خواهید به آن دسترسی پیدا کنید، به ترتیبی که درخواست‌ها تکمیل شده‌اند (پیش‌فرض)، یا آغاز شده‌اند (با گذراندن گزینه `orderBy: 'START'`) ارائه دهید.
 
@@ -201,19 +201,19 @@ URL درخواست را در برابر هر رشته یا عبارت منظم �
 
 **برای API `fetch`، ما فقط از داده‌های رشته و JSON پشتیبانی می‌کنیم!**
 
-### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequests-includepending-boolean-orderby-start--end---}
 
 تمام درخواست‌های ثبت شده را به صورت یک آرایه دریافت می‌کند، با پشتیبانی از همان گزینه‌های اختیاری مانند `getRequest`.
 
 **برمی‌گرداند** آرایه‌ای از اشیاء `request`.
 
-### browser.hasPendingRequests()
+### browser.hasPendingRequests() {#browserhaspendingrequests}
 
 یک متد کمکی که بررسی می‌کند آیا هنوز درخواست‌های HTTP در حال انجام وجود دارند. می‌تواند توسط تست‌ها برای اطمینان از اینکه تمام درخواست‌ها در یک مدت زمان معقول تکمیل شده‌اند یا برای تأیید اینکه فراخوانی `getRequests()` یا `assertRequests()` شامل تمام درخواست‌های HTTP مورد نظر خواهد بود، استفاده شود.
 
 **برمی‌گرداند** بولی
 
-## پشتیبانی از TypeScript
+## پشتیبانی از TypeScript {#typescript-support}
 
 این افزونه انواع TS خود را ارائه می‌دهد. فقط tsconfig خود را به توسعه‌های نوع مانند آنچه [اینجا](https://webdriver.io/docs/typescript.html#framework-types) ذکر شده است، اشاره دهید:
 
@@ -224,7 +224,7 @@ URL درخواست را در برابر هر رشته یا عبارت منظم �
 },
 ```
 
-## اجرای تست‌ها
+## اجرای تست‌ها {#running-the-tests}
 
 نسخه‌های اخیر Chrome و Firefox برای اجرای تست‌ها به صورت محلی مورد نیاز است. ممکن است نیاز داشته باشید وابستگی‌های `chromedriver` و `geckodriver` را برای مطابقت با نسخه نصب شده در سیستم خود به‌روزرسانی کنید.
 
@@ -232,11 +232,11 @@ URL درخواست را در برابر هر رشته یا عبارت منظم �
 npm test
 ```
 
-## مشارکت
+## مشارکت {#contributing}
 
 از هر مشارکتی خوشحال می‌شوم. فقط یک مسئله باز کنید یا مستقیماً یک PR ارسال کنید.  
 لطفاً توجه داشته باشید که این کتابخانه رهگیر برای کار با مرورگرهای قدیمی مانند Internet Explorer نوشته شده است. به عنوان چنین، هر کدی که در `lib/interceptor.js` استفاده می‌شود باید حداقل توسط زمان اجرای JavaScript مرورگر Internet Explorer قابل تجزیه باشد.
 
-## مجوز
+## مجوز {#license}
 
 MIT

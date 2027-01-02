@@ -5,7 +5,7 @@ description: "Följ flödesscheman över hur kommandona run, repl, install och c
 ---
 Detta flödesschema ger en översikt på hög nivå över kommandona run, repl, config och install i @wdio/cli.
 
-## Tolka CLI-argument
+## Tolka CLI-argument {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## Kommandot `run`
+## Kommandot `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Kommandona `repl`, `install` och `config`
+## Kommandona `repl`, `install` och `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

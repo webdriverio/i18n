@@ -6,16 +6,16 @@ description: "Consultez l'état des sessions en direct, l'historique des session
 
 Les ressources MCP offrent un accès en lecture seule à l'état des sessions en direct. Contrairement aux outils, les ressources sont récupérées par le modèle d'IA à sa guise ; elles n'exécutent aucune action. Toutes les ressources utilisent le schéma d'URI `wdio://`.
 
-## Quand utiliser les ressources plutôt que les outils
+## Quand utiliser les ressources plutôt que les outils {#when-to-use-resources-vs-tools}
 
 - **Ressources** — état ambiant qui évolue au fil de vos interactions : éléments actuels, capture d'écran, cookies, arbre d'accessibilité. Consultez-les avant d'agir pour comprendre ce qui est affiché à l'écran.
 - **Outils** — actions qui modifient l'état : cliquer, naviguer, définir une valeur.
 
 Privilégiez `wdio://session/current/elements` plutôt que `get_screenshot` pour découvrir les éléments ; cette ressource renvoie des sélecteurs prêts à l'emploi et consomme beaucoup moins de tokens.
 
-## Historique des sessions
+## Historique des sessions {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 Index de toutes les sessions de navigateur et d'application, avec leurs métadonnées et leur nombre d'étapes.
 
@@ -36,31 +36,31 @@ Index de toutes les sessions de navigateur et d'application, avec leurs métadon
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 Journal des étapes au format JSON pour la session actuellement active. Contient toutes les étapes d'automatisation enregistrées avec les noms des outils, les paramètres et les horodatages.
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 Code JavaScript WebdriverIO généré pour la session actuellement active. Généré automatiquement à partir des étapes enregistrées. Collez-le dans un fichier de test WebdriverIO pour rejouer la session.
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 Journal des étapes d'une session spécifique, par ID. Modèle d'URI — remplacez `{sessionId}` par l'ID obtenu depuis `wdio://sessions`.
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 Code JavaScript WebdriverIO généré pour une session spécifique, par ID. Modèle d'URI — remplacez `{sessionId}` par l'ID obtenu depuis `wdio://sessions`.
 
-## État de la page en direct (session actuelle)
+## État de la page en direct (session actuelle) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 Éléments interactifs de la page actuelle. Renvoie des sélecteurs prêts à l'emploi, le texte des éléments et des informations de visibilité.
 
@@ -70,7 +70,7 @@ Pour un filtrage avancé (uniquement le viewport, conteneurs, boîtes englobante
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 Arbre d'accessibilité de la page actuelle. Renvoie par défaut tous les nœuds avec leurs attributs de rôle, de nom, de sélecteur et d'état. Navigateur uniquement. Sur mobile, utilisez `wdio://session/current/elements`.
 
@@ -94,7 +94,7 @@ Pour des résultats filtrés (par rôle, paginés), utilisez l'outil `get_access
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 Capture d'écran de la page ou de l'écran actuel sous forme d'image encodée en base64. Automatiquement redimensionnée (2000px max) et compressée (1 Mo max).
 
@@ -102,7 +102,7 @@ Capture d'écran de la page ou de l'écran actuel sous forme d'image encodée en
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 Tous les cookies de la session de navigateur actuelle.
 
@@ -121,7 +121,7 @@ Tous les cookies de la session de navigateur actuelle.
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 Tous les onglets de navigateur ouverts dans la session actuelle. Navigateur uniquement.
 
@@ -140,7 +140,7 @@ Tous les onglets de navigateur ouverts dans la session actuelle. Navigateur uniq
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 Contextes d'automatisation disponibles (NATIVE_APP, WEBVIEW). Mobile uniquement.
 
@@ -150,7 +150,7 @@ Contextes d'automatisation disponibles (NATIVE_APP, WEBVIEW). Mobile uniquement.
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 Contexte d'automatisation actuellement actif. Mobile uniquement.
 
@@ -160,7 +160,7 @@ Contexte d'automatisation actuellement actif. Mobile uniquement.
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 État du cycle de vie de l'application pour un bundle ID donné. Mobile uniquement. Modèle d'URI — remplacez `{bundleId}` par un bundle ID iOS ou un nom de package Android.
 
@@ -175,7 +175,7 @@ Pour obtenir un résultat nommé, utilisez plutôt l'outil `get_app_state`.
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 Géolocalisation simulée actuelle de l'appareil, définie par `set_geolocation`.
 
@@ -189,7 +189,7 @@ Géolocalisation simulée actuelle de l'appareil, définie par `set_geolocation`
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 Journaux de la session actuelle. Renvoie les messages de la console du navigateur et les exceptions JavaScript (sessions Chromium), la sortie logcat (Android) ou les journaux de plantage/syslog (iOS).
 
@@ -205,13 +205,13 @@ Journaux de la session actuelle. Renvoie les messages de la console du navigateu
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 Capabilities brutes renvoyées par le serveur WebDriver ou Appium pour la session actuelle. À utiliser pour le débogage ; affiche les valeurs réellement acceptées par le driver, y compris les valeurs par défaut appliquées par le fournisseur cloud ou Appium.
 
-## Fournisseurs cloud
+## Fournisseurs cloud {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 URL de téléchargement spécifique à la plateforme et instructions de configuration du daemon pour le binaire BrowserStack Local. Consultez cette ressource avant d'utiliser `tunnel: true` ou `tunnel: "external"` avec `provider: "browserstack"` ; elle contient les commandes exactes pour votre système d'exploitation et votre architecture.
 
@@ -231,7 +231,7 @@ URL de téléchargement spécifique à la plateforme et instructions de configur
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 URL de téléchargement spécifique à la plateforme et instructions de configuration du daemon pour Sauce Connect Proxy. Consultez cette ressource avant d'utiliser `tunnel: "external"` avec `provider: "saucelabs"` ; avec `tunnel: true`, le SDK gère automatiquement Sauce Connect.
 
@@ -251,7 +251,7 @@ URL de téléchargement spécifique à la plateforme et instructions de configur
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 URL de téléchargement spécifique à la plateforme et instructions de configuration du daemon pour TestMu Tunnel. Nécessaire uniquement pour `tunnel: "external"` avec `provider: "testmu"` — avec `tunnel: true`, le SDK gère automatiquement le tunnel via `@lambdatest/node-tunnel`.
 
@@ -271,7 +271,7 @@ URL de téléchargement spécifique à la plateforme et instructions de configur
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 URL de téléchargement et instructions de configuration du daemon pour TestingBot Tunnel. Le tunnel est un JAR Java multiplateforme (nécessite Java 11+). Nécessaire uniquement pour `tunnel: "external"` avec `provider: "testingbot"` — avec `tunnel: true`, le SDK gère automatiquement le tunnel via `testingbot-tunnel-launcher`.
 
@@ -292,16 +292,16 @@ URL de téléchargement et instructions de configuration du daemon pour TestingB
 }
 ```
 
-## Documentation WebdriverIO
+## Documentation WebdriverIO {#webdriverio-documentation}
 
 Les ressources de documentation fournissent la documentation officielle de WebdriverIO. Le corpus est récupéré depuis `https://webdriver.io/llms-full.txt` et mis en cache localement ; `WDIO_MCP_CACHE_DIR` permet de déplacer le cache. Utilisez ces ressources lorsqu'un extrait issu de `query_docs` ne suffit pas.
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 Toutes les pages de la documentation sous forme de lignes séparées par des tabulations : titre, chemin source et slug. Trouvez ici le titre exact avant de lancer une recherche avec `query_docs`, puis consultez la page via `wdio://docs/page/{slug}`. Les pages sans chemin sur le site de documentation sont omises, car il s'agit de sections de pages de packages tiers qui n'ont pas de slug.
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 Modèle d'URI : remplacez `{slug}` par un slug issu de `wdio://docs/index`. Renvoie la page au format Markdown, tronquée à 40 000 caractères avec une note. Un slug correspond au chemin de la page sans le `/` initial, chaque `/` restant étant remplacé par `~`. Par exemple, `/docs/appium.md` devient `docs~appium.md`. Un slug inconnu renvoie un message en texte brut.

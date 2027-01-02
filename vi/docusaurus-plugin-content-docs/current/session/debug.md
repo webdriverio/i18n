@@ -17,7 +17,7 @@ npx wdio session -s debug-0-0 resume
 
 `browser.debug()` khi không có `--debug=agent` vẫn mở [REPL](/docs/repl) bên trong bài kiểm thử. `--debug=agent` là cách cho phép một tiến trình khác, bao gồm cả một coding agent, điều khiển worker đang tạm dừng bằng `wdio session`.
 
-## Gắn một REPL
+## Gắn một REPL {#attach-a-repl}
 
 `wdio repl --session <name>` gắn vào một phiên đã mở sẵn và giữ cho phiên đó tiếp tục chạy khi bạn thoát:
 
@@ -28,11 +28,11 @@ npx wdio repl --session default
 
 Mỗi dòng trong REPL được chạy dưới dạng `wdio session exec`. `.exit` in ra `Detached from "default" (still running)`.
 
-## Doctor
+## Doctor {#doctor}
 
 `npx wdio session doctor` kiểm tra Node.js, trình duyệt, Appium, các SDK và thông tin xác thực đám mây trước khi bạn mở một phiên. `doctor <target>` chỉ kiểm tra những gì target đó cần. Tiến trình thoát với mã 1 khi một bước kiểm tra thất bại. Một phiên vẫn đang khởi động sẽ được giữ nguyên. Một phiên có tiến trình đã không còn tồn tại sẽ bị xóa.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 | Thông báo | Cách xử lý |
 | --- | --- |
@@ -40,7 +40,7 @@ Mỗi dòng trong REPL được chạy dưới dạng `wdio session exec`. `.exi
 | Không có phiên `debug-0-0` | Lần chạy chưa tạm dừng, hoặc nó đã dùng một worker id khác. `wdio session list` sẽ in ra các tên phiên. |
 | Việc tạm dừng không bao giờ xảy ra | Lệnh phải là `wdio run --debug=agent`. Một bài kiểm thử thành công sẽ không tạm dừng trừ khi nó gọi `browser.debug()`. |
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Gỡ lỗi](/docs/debugging) — `browser.debug()`, breakpoint và các bài kiểm thử không ổn định (flaky)
 - [REPL](/docs/repl) — shell tương tác

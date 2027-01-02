@@ -4,7 +4,7 @@ title: Completamento automatico
 description: "Ottieni il completamento automatico e la documentazione API inline per i comandi WebdriverIO in IntelliJ, WebStorm e Visual Studio Code."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 Il completamento automatico funziona immediatamente in IDEA e WebStorm.
 
@@ -20,7 +20,7 @@ Usa le scorciatoie standard <kbd>⇧ + ⌥ + SPACE</kbd> sulla piattaforma Intel
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code di solito ha il supporto dei tipi integrato automaticamente e non è necessaria alcuna azione.
 

@@ -6,7 +6,7 @@ description: "Teilen Sie Ihre Testsuite mit der Option --shard auf mehrere Masch
 
 Standardmäßig führt WebdriverIO Tests parallel aus und strebt eine optimale Auslastung der CPU-Kerne auf Ihrem Rechner an. Um eine noch stärkere Parallelisierung zu erreichen, können Sie die Testausführung von WebdriverIO weiter skalieren, indem Sie Tests gleichzeitig auf mehreren Maschinen ausführen. Wir nennen diesen Betriebsmodus „Sharding“.
 
-## Tests auf mehrere Maschinen aufteilen
+## Tests auf mehrere Maschinen aufteilen {#sharding-tests-between-multiple-machines}
 
 Um die Testsuite aufzuteilen, übergeben Sie `--shard=x/y` an die Kommandozeile. Um die Suite beispielsweise in vier Shards aufzuteilen, von denen jeder ein Viertel der Tests ausführt:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 Wenn Sie diese Shards nun parallel auf verschiedenen Computern ausführen, wird Ihre Testsuite viermal schneller abgeschlossen.
 
-## Beispiel für GitHub Actions
+## Beispiel für GitHub Actions {#github-actions-example}
 
 GitHub Actions unterstützt das [Aufteilen von Tests auf mehrere Jobs](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) mithilfe der Option [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix). Die Matrix-Option führt für jede mögliche Kombination der angegebenen Optionen einen separaten Job aus.
 

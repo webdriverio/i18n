@@ -22,7 +22,7 @@ Sauce Labs へのより良い統合を提供する WebdriverIO サービスで�
 - [Sauce Connect](https://docs.saucelabs.com/secure-connections/) を自動的に設定して起動することができます
 - コマンドリストにコンテキストポイントを設定し、どのテストでどのコマンドが実行されたかを識別します
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、`@wdio/sauce-service` を `package.json` の devDependency として維持することです：
 
@@ -32,7 +32,7 @@ npm install @wdio/sauce-service --save-dev
 
 `WebdriverIO` のインストール方法は[こちら](https://webdriver.io/docs/gettingstarted)で確認できます。
 
-## 設定
+## 設定 {#configuration}
 
 仮想デスクトップ/エミュレータ/シミュレータマシンおよび実機クラウド用にサービスを利用するには、`wdio.conf.js` ファイルで `user` と `key` を設定する必要があります。これにより自動的に Sauce Labs を使用して統合テストを実行します。Sauce Labs でテストを実行する場合、`region` プロパティを通じてテストを実行するリージョンを指定できます。リージョンの短縮表記は `us`（デフォルト）と `eu` です。これらのリージョンは Sauce Labs VM クラウドと Sauce Labs 実機クラウドで使用されます。リージョンを指定しない場合、デフォルトで `us` が使用されます。
 
@@ -117,25 +117,25 @@ export const config = {
 </TabItem>
 </Tabs>
 
-## Sauce サービスオプション
+## Sauce サービスオプション {#sauce-service-options}
 
 Sauce Labs サービスを認証するには、設定に [`user`](https://webdriver.io/docs/options#user) と [`key`](https://webdriver.io/docs/options#key) オプションが含まれている必要があります。
 
-### maxErrorStackLength
+### maxErrorStackLength {#maxerrorstacklength}
 
 このサービスは、テストが失敗した時に自動的にエラースタックを Sauce Labs にプッシュします。デフォルトでは最初の5行のみをプッシュしますが、必要に応じてこれを変更できます。行数が多いほど WebDriver 呼び出しが増え、実行が遅くなる可能性があることに注意してください。
 
 タイプ: `number`<br />
 デフォルト: `5`
 
-### sauceConnect
+### sauceConnect {#sauceconnect}
 
 `true` の場合、Sauce Connect を実行し、ブラウザテストを実行している Sauce Labs 仮想マシンとの安全な接続を開きます。
 
 タイプ: `Boolean`<br />
 デフォルト: `false`
 
-### sauceConnectOpts
+### sauceConnectOpts {#sauceconnectopts}
 
 Sauce Connect オプションを適用します（例：ポート番号やログファイル設定を変更するため）。詳細については[このリスト](https://docs.saucelabs.com/dev/cli/sauce-connect-5/run/)を参照してください。
 
@@ -144,14 +144,14 @@ Sauce Connect オプションを適用します（例：ポート番号やログ
 タイプ: `Object`<br />
 デフォルト: `{ }`
 
-### uploadLogs
+### uploadLogs {#uploadlogs}
 
 `true` の場合、このオプションはすべての WebdriverIO ログファイルを Sauce Labs プラットフォームにアップロードし、さらなる検査を可能にします。ログをファイルに書き込むために wdio 設定で [`outputDir`](https://webdriver.io/docs/options#outputdir) が設定されていることを確認してください。そうでない場合、データは stdout にストリーミングされ、アップロードできません。
 
 タイプ: `Boolean`<br />
 デフォルト: `true`
 
-### setJobName
+### setJobName {#setjobname}
 
 ユーザーが WebdriverIO 設定、使用されている機能、元のスイートタイトルなどのワーカーパラメータに基づいてジョブ名を動的に設定できるようにします。
 
@@ -160,7 +160,7 @@ Sauce Connect オプションを適用します（例：ポート番号やログ
 
 ----
 
-## 生成された名前メタデータのオーバーライド
+## 生成された名前メタデータのオーバーライド {#overriding-generated-name-metadata}
 
 このサービスは、スイート名、ブラウザ名、その他の情報から各テストの名前を自動的に生成します。
 

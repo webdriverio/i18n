@@ -19,7 +19,7 @@ Nó được thiết kế để giúp điều phối nhiều trình duyệt và/
 
 Hầu hết các lệnh multi-remote trả về một mảng kết quả. Kết quả đầu tiên đại diện cho capability được định nghĩa đầu tiên trong đối tượng capability, kết quả thứ hai cho capability thứ hai, và cứ thế tiếp tục. `mock()` trả về một `MultiRemoteMock` thay vì một mảng. Xem [mock() trả về gì](#what-mock-returns).
 
-## Sử dụng Chế độ Standalone
+## Sử dụng Chế độ Standalone {#using-standalone-mode}
 
 Dưới đây là ví dụ về cách tạo một instance multi-remote ở __chế độ standalone__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Sử dụng WDIO Testrunner
+## Sử dụng WDIO Testrunner {#using-wdio-testrunner}
 
 Để sử dụng multi-remote trong WDIO testrunner, chỉ cần định nghĩa đối tượng `capabilities` trong `wdio.conf.js` của bạn dưới dạng một đối tượng với tên trình duyệt làm khóa (thay vì một danh sách các capabilities):
 
@@ -188,7 +188,7 @@ Trong ví dụ này, instance `myFirefoxBrowser` sẽ bắt đầu chờ tin nh�
 
 MultiRemote giúp việc điều khiển nhiều trình duyệt trở nên dễ dàng và thuận tiện, cho dù bạn muốn chúng làm cùng một việc song song, hay làm những việc khác nhau một cách phối hợp.
 
-### `$` trả về gì
+### `$` trả về gì {#what--returns}
 
 Trên một trình duyệt multi-remote, `$`, `custom$` và `react$` trả về một `MultiRemoteElement`. Trên một phần tử multi-remote, `shadow$`, `nextElement`, `previousElement` và `parentElement` cũng trả về một `MultiRemoteElement`. Các lệnh của nó chạy trên mọi instance, và `getInstance` cho bạn phần tử của một trình duyệt.
 
@@ -200,7 +200,7 @@ await button.click()                                  // nhấp trên mọi trì
 await button.getInstance('myChromeBrowser').click()  // chỉ nhấp trên Chrome
 ```
 
-### `$$` trả về gì
+### `$$` trả về gì {#what--returns-1}
 
 Trên một trình duyệt multi-remote, `$$` trả về một `MultiRemoteElementArray`. Mỗi mục là một `MultiRemoteElement` tác động đến mọi instance cùng lúc, và bản thân mảng mang cùng thông tin như một `ElementArray` thông thường. `custom$$`, `react$$` và, trên một phần tử multi-remote, `shadow$$` trả về cùng loại danh sách.
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // mock của Chrome, bất kể thứ t
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Truy cập các instance trình duyệt bằng chuỗi thông qua đối tượng browser
+## Truy cập các instance trình duyệt bằng chuỗi thông qua đối tượng browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 Ngoài việc truy cập instance trình duyệt thông qua các biến toàn cục của chúng (ví dụ: `myChromeBrowser`, `myFirefoxBrowser`), bạn cũng có thể truy cập chúng thông qua đối tượng `browser`, ví dụ: `browser["myChromeBrowser"]` hoặc `browser["myFirefoxBrowser"]`. Bạn có thể lấy danh sách tất cả các instance của mình thông qua `browser.instances`. Điều này đặc biệt hữu ích khi viết các bước kiểm thử có thể tái sử dụng và có thể được thực hiện trên bất kỳ trình duyệt nào, ví dụ:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Assertions
+## Assertions {#assertions}
 
 Các matcher `expect` hỗ trợ trình duyệt, phần tử và mock multi-remote. Theo mặc định, mọi instance phải khớp với giá trị mong đợi:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Để biết tất cả các matcher được hỗ trợ và cấu hình cần thiết, hãy xem [hướng dẫn multi-remote của expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Truy cập một instance
+## Truy cập một instance {#accessing-one-instance}
 
 Tên instance không phải là thuộc tính của trình duyệt multi-remote hay của một phần tử multi-remote. `browser.myChromeBrowser` và `elem.myChromeDriver` không được thiết lập. Hãy lấy phiên bằng `getInstance`, hoặc thu hẹp đối tượng multi-remote bằng `select`:
 

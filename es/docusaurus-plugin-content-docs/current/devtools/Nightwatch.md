@@ -8,7 +8,7 @@ Adaptador de Nightwatch para [WebdriverIO DevTools](https://github.com/webdriver
 
 Para averiguar por qué falla una prueba, en tu máquina o solo en CI, sigue [Depurar pruebas de Nightwatch](/docs/devtools/debug-nightwatch-tests). Esta página es la referencia de cada configuración y opción.
 
-## Instalación
+## Instalación {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -16,9 +16,9 @@ npm install @wdio/nightwatch-devtools
 
 Requiere Node.js 22.23.4+, 24.22.1+ o 26.15.1+ y Nightwatch 3 o posterior. Para Cucumber, `@cucumber/cucumber` debe estar instalado en tu proyecto; el adaptador usa tu copia en lugar de incluir una propia.
 
-## Configuración
+## Configuración {#setup}
 
-### Nightwatch estándar (estilo mocha)
+### Nightwatch estándar (estilo mocha) {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 En el modo live, la ejecución permanece abierta después de que terminen tus pruebas para que puedas revisar los resultados. Cierra la ventana de DevTools para finalizarla, o pulsa Ctrl+C para salir y dejar la ventana abierta.
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 Importa `cucumberHooksPath` junto con la exportación principal y pásalo a la opción `require` de Cucumber. Esto registra los hooks de escenario `Before` / `After` y los hooks de paso `BeforeStep` / `AfterStep`, que replican el comportamiento de `beforeScenario` / `afterScenario` del servicio de WebdriverIO. Un hook `After` previo al cierre vuelca la traza de cada escenario mientras su sesión del navegador sigue activa.
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## Opciones de configuración
+## Opciones de configuración {#configuration-options}
 
 | Opción | Tipo | Predeterminado | Descripción |
 |--------|------|---------|-------------|
@@ -116,7 +116,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-## Screencast
+## Screencast {#screencast}
 
 Graba un vídeo `.webm` continuo de la sesión del navegador. Cada sesión de WebDriver obtiene su propia grabación: un `browser.end()` a mitad de la ejecución, o el cierre del navegador por escenario en Cucumber, finaliza el vídeo actual e inicia uno nuevo para la siguiente sesión. La última grabación se finaliza en el hook `after()` de Nightwatch, y cada grabación se puede elegir en el desplegable de la pestaña Screencast.
 
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 Para la referencia completa de la función de screencast (compatibilidad con navegadores, rutas de salida en los tres adaptadores), consulta la [página de Screencast](/docs/devtools/wdio/screencast).
 
-## Captura BiDi (opcional)
+## Captura BiDi (opcional) {#bidi-capture-opt-in}
 
 Activa la captura WebDriver BiDi para los mensajes de consola del navegador, las excepciones JS y las solicitudes de red. Equivale a la ruta que usa selenium-devtools: ambos adaptadores comparten la misma lógica de conexión en `@wdio/devtools-core`.
 
@@ -168,13 +168,13 @@ Cuando BiDi está conectado, la ruta de captura de red basada en el registro de 
 
 **Establece `webSocketUrl: true` incluso sin `bidi: true`.** Con ello, el adaptador registra su recolector de página al inicio del documento en cada página, de modo que el viaje en el tiempo del DOM se mantiene preciso entre navegaciones. Sin ello, el adaptador recurre a inyectar el recolector después de cada navegación, lo que puede perder los primeros momentos de una nueva página.
 
-## Lecturas directas de WebDriver y grids remotos
+## Lecturas directas de WebDriver y grids remotos {#direct-webdriver-reads-and-remote-grids}
 
 Algunas lecturas que hace el plugin van directamente al driver por el transporte HTTP de WebDriver en lugar de pasar por la cola de comandos de Nightwatch: los sondeos y vaciados del recolector de página, los sondeos de instantáneas y capturas de pantalla por acción, las capturas de pantalla del screencast y, en una sesión sin BiDi, el registro de rendimiento de Chrome. Un comando emitido a través de la cola mientras se ejecuta un comando de prueba pasaría a formar parte de ese comando y haría que su `await` regresara antes de terminar, así que estas lecturas nunca se unen a la cola y nunca interrumpen un comando de prueba.
 
 Usan la conexión con la que está configurado el propio Nightwatch: https cuando `webdriver.ssl` está establecido, o cuando no lo está y el puerto es 443, y autenticación básica a partir de `webdriver.username` y `webdriver.access_key`. Por tanto, un grid remoto con https o detrás de credenciales no necesita configuración adicional para el plugin.
 
-## Modo trace
+## Modo trace {#trace-mode}
 
 Ruta de captura headless: no se abre ninguna ventana de la interfaz de DevTools. Al final de la sesión, el adaptador escribe un `trace-<sessionId>.zip` portable (o directorio) en una carpeta `test-results/` (junto al directorio de prueba / configuración resuelto), con la misma forma que el artefacto de traza de WebdriverIO.
 
@@ -185,7 +185,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### Granularidad y Cucumber
+### Granularidad y Cucumber {#granularity-and-cucumber}
 
 `traceGranularity` elige qué abarca un artefacto: `'session'` (predeterminado), `'spec'` o `'test'`.
 
@@ -218,11 +218,11 @@ Consulta la página [Trace Player](/docs/devtools/trace-player) para ver el reco
 
 Para abrir una traza sin instalar nada, o para compartir un enlace a una, usa el [reproductor alojado](/docs/devtools/trace-player#hosted-player) en [trace.webdriver.io](https://trace.webdriver.io): analiza el zip en la pestaña de tu navegador y no sube nada, abre un zip desde una URL con `?trace=<url>`, y un [enlace](/docs/devtools/trace-player#links) puede indicar la acción y la pestaña en las que abrirse.
 
-### Segmentación por prueba y la advertencia de BDD `describe/it`
+### Segmentación por prueba y la advertencia de BDD `describe/it` {#per-test-slicing--the-bdd-describeit-caveat}
 
 Las opciones por prueba —`traceGranularity: 'test'`, y las opciones `tracePolicy`, `screenshot` y `video` que se combinan con ella— necesitan un hook por prueba para cortar el segmento de cada prueba. La interfaz de **objeto de exportaciones (estilo mocha)** y **Cucumber** (hooks por escenario) exponen uno, así que obtienen una segmentación por prueba real. La interfaz **BDD `describe/it`** es la excepción: Nightwatch ejecuta cada `it()` internamente y dispara el hook por prueba del plugin solo una vez por módulo, así que `traceGranularity: 'test'` se reduce a un único segmento **con alcance de sesión** asociado a la primera prueba. El manifiesto de artefactos sigue listando cada testcase con su estado correcto; solo se reduce la asociación de segmentos/artefactos por prueba. Las trazas con granularidad de sesión y de spec no se ven afectadas.
 
-## Ejemplos
+## Ejemplos {#examples}
 
 Los ejemplos funcionales se encuentran en el directorio `examples/` de nivel superior del repositorio. Compila el workspace una vez (`pnpm install && pnpm build`) y luego ejecuta desde la raíz del repositorio:
 
@@ -232,7 +232,7 @@ Los ejemplos funcionales se encuentran en el directorio `examples/` de nivel sup
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) (`nightwatch.mobile.conf.cjs`) | Appium (app Reloj de Android; Ajustes de iOS con `DEVTOOLS_MOBILE_PLATFORM=ios`) | `pnpm demo:nightwatch:mobile` |
 
-## Móvil (Appium)
+## Móvil (Appium) {#mobile-appium}
 
 Las sesiones de Appium se capturan en modo live y en modo trace. Declara Appium bajo `selenium` con `use_appium: true`, `start_process: false` y `default_path_prefix: ''`. Para una app nativa establece `browserName: null`; de lo contrario, Nightwatch rellena Firefox y el adaptador trata la sesión como si tuviera una página web. Deja `bidi` desactivado, ya que Appium no ofrece BiDi. La red de una app nativa se captura cuando `desiredCapabilities` establece `'appium:intercept': true` y Appium ejecuta el plugin appium-interceptor; consulta [Red de apps nativas](/docs/devtools/mobile#native-app-network).
 
@@ -263,7 +263,7 @@ module.exports = {
 
 Las sesiones nativas registran comandos, capturas de pantalla y datos de elementos a partir del árbol XML de la plataforma, sin DOM: en modo trace, la lista de elementos y el árbol de accesibilidad de cada acción se construyen a partir del código fuente de la página de la app, leído junto a su captura de pantalla, lo que en iOS supone la mayor parte del coste de la captura. El webview de una app híbrida se captura como si siguiera siendo nativo. Pruébalo con `pnpm demo:nightwatch:mobile`, ejecutado desde la raíz de una copia compilada del repositorio de devtools (pasos de configuración en [Ejecutar un ejemplo](/docs/devtools/mobile#running-an-example)). Consulta la [página de Pruebas móviles](/docs/devtools/mobile) para la referencia móvil completa.
 
-## Funcionalidades
+## Funcionalidades {#features}
 
 El adaptador de Nightwatch ofrece la misma experiencia de interfaz de DevTools que WebdriverIO. Cada funcionalidad de abajo se captura automáticamente con la configuración base `globals: nightwatchDevtools({ port: 3000 })`, sin configuración por funcionalidad (los registros de red necesitan además `'goog:loggingPrefs': { performance: 'ALL' }`, como se muestra en [Configuración](#setup)). Los enlaces llevan a la referencia completa de cada funcionalidad.
 
@@ -283,7 +283,7 @@ Screencast es la única funcionalidad con opciones propias (lista completa en [S
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## Limitaciones
+## Limitaciones {#limitations}
 
 Nightwatch no ofrece la misma profundidad de hooks de framework que WebdriverIO, por lo que hay algunas diferencias respecto al servicio DevTools de WDIO:
 

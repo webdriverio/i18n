@@ -14,7 +14,7 @@ WebdriverIO और Appium को Flutter कैनवास के अंदर 
 नए ऐप्स के लिए Flutter का अनुशंसित टेस्टिंग तरीका `integration_test` पैकेज है। हालाँकि, Appium Flutter Driver लीगेसी `flutter_driver` एक्सटेंशन के साथ इंटीग्रेट होता है, इसीलिए यह गाइड `enableFlutterDriverExtension()` का उपयोग करती है।
 :::
 
-### `pubspec.yaml` को कॉन्फ़िगर करना
+### `pubspec.yaml` को कॉन्फ़िगर करना {#configuring-pubspecyaml}
 
 अपने Flutter प्रोजेक्ट की `pubspec.yaml` फ़ाइल में `dev_dependencies` के अंतर्गत `flutter_driver` जोड़ें:
 
@@ -32,7 +32,7 @@ dev_dependencies:
 flutter pub get
 ```
 
-### `main.dart` में एक्सटेंशन सक्षम करना
+### `main.dart` में एक्सटेंशन सक्षम करना {#enabling-the-extension-in-maindart}
 
 WebdriverIO से आने वाले कमांड्स का जवाब देने वाले इंस्ट्रुमेंटेशन सर्वर को शुरू करने के लिए, `runApp` से पहले `enableFlutterDriverExtension()` को कॉल करें:
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### आधिकारिक संदर्भ दस्तावेज़
+### आधिकारिक संदर्भ दस्तावेज़ {#official-reference-documentation}
 
 कंपोनेंट एक्सपोज़र की कार्यप्रणाली और `enableFlutterDriverExtension()` के बारे में अधिक जानने के लिए, आधिकारिक [Flutter API Reference](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) और Flutter की [Integration Testing Guide](https://docs.flutter.dev/testing/integration-tests) देखें।

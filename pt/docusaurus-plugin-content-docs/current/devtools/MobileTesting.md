@@ -11,7 +11,7 @@ O DevTools captura sessões do Appium tanto no modo ao vivo quanto no [Trace Mod
 
 Para descobrir por que um teste do Appium falhou, siga [Depurar Testes do Appium](/docs/devtools/debug-appium-tests). Esta página é a referência sobre o que é capturado e como executar os exemplos.
 
-## Três tipos de sessão
+## Três tipos de sessão {#three-kinds-of-session}
 
 | Sessão | Tem um documento | O que é capturado |
 |---|---|---|
@@ -21,13 +21,13 @@ Para descobrir por que um teste do Appium falhou, siga [Depurar Testes do Appium
 
 O discriminador é o **nome do navegador nas capabilities**, não o dispositivo: um navegador móvel declara um, um app nativo não declara nenhum. Um dispositivo também não é obrigatório — uma sessão Mac2, WinAppDriver ou tvOS não tem documento e é tratada da mesma forma.
 
-## Apps híbridos e o contexto ativo
+## Apps híbridos e o contexto ativo {#hybrid-apps-and-the-active-context}
 
 Um app híbrido é o caso que as capabilities sozinhas não conseguem responder, porque a resposta muda durante a execução. O Appium informa `NATIVE_APP` ou um contexto de webview, e **qualquer coisa que não seja `NATIVE_APP` conta como webview** — o prefixo `WEBVIEW_` é uma convenção, e um driver que nomeasse sua webview de outra forma teria, caso contrário, a captura do DOM ignorada.
 
 Acompanhar o contexto não custa nenhuma ida e volta extra: o comando de troca de contexto carrega seu destino nos próprios argumentos, e uma troca que falhou é ignorada.
 
-## Suporte dos adaptadores
+## Suporte dos adaptadores {#adapter-support}
 
 Todos os quatro adaptadores detectam uma sessão nativa e ignoram a captura do lado da página nela. Eles diferem apenas em apps híbridos:
 
@@ -58,13 +58,13 @@ Todos os quatro adaptadores detectam uma sessão nativa e ignoram a captura do l
 
 O **próprio dispositivo** não precisa de suporte do adaptador: ele é derivado das capabilities da sessão pelo exportador de trace compartilhado no caminho para o arquivo, e pelo dashboard no caso de uma sessão ao vivo cujo adaptador não enviou nenhum. Todo adaptador, portanto, recebe a moldura do dispositivo.
 
-## No dashboard
+## No dashboard {#in-the-dashboard}
 
 Uma captura de celular é enquadrada como o dispositivo: uma coluna do dispositivo em altura total com a lista de ações e o dock ao lado, **tanto** no modo ao vivo quanto no [trace player](/docs/devtools/trace-player). O `context-options` do trace registra a plataforma, o modelo e a versão do sistema operacional, lidos novamente ao abrir para que o player rotule os quadros sem adivinhar.
 
 Em uma sessão nativa, a aba A11y e os dados de elementos vêm da árvore XML da plataforma (seu page source, lido uma vez por ação no trace mode por todos os adaptadores) em vez do DOM, então os localizadores aparecem como `android=new UiSelector()…` ou `-ios predicate string:…` em vez de CSS ou XPath sobre HTML. Ler o page source é a parte custosa de uma captura nativa (a maior parte dela no iOS); `DEVTOOLS_CAPTURE_TIMING=1` a reporta como a sonda `pageSource` (veja [Medindo o custo da captura](/docs/devtools/wdio/trace-mode#measuring-capture-cost)).
 
-## Rede de app nativo
+## Rede de app nativo {#native-app-network}
 
 Um app nativo não tem documento e o Appium não fornece eventos de rede BiDi, então, por padrão, a aba Network de uma sessão nativa fica vazia. Em vez disso, todo adaptador pode ler o tráfego do app a partir do plugin [appium-interceptor](https://github.com/AppiumTestDistribution/appium-interceptor-plugin), que direciona o dispositivo por um proxy próprio. Instale o plugin e inicie o Appium com ele:
 
@@ -135,7 +135,7 @@ Somente Appium 3: o appium-interceptor 1.0.x declara um peer de `appium@^3.0.1`,
 
 Isso se aplica apenas a sessões nativas; uma sessão de navegador móvel já captura sua rede através da página. O plugin suporta Android. Para tráfego HTTPS, o app precisa confiar no certificado que o plugin instala no dispositivo, o que uma build de release geralmente não faz (veja a configuração de segurança de rede do Android).
 
-## O que um trace móvel não contém
+## O que um trace móvel não contém {#what-a-mobile-trace-does-not-contain}
 
 Os snapshots por ação são emitidos de dentro do hook de comando, e o Appium serializa uma sonda atrás do comando que ela está observando. Quando uma sessão tem um documento para sondar, esse snapshot é, portanto, ignorado.
 
@@ -143,7 +143,7 @@ Na prática: **as ações de webview de um app híbrido não trazem dados de ele
 
 Essas ausências são intencionais. Não são uma falha de captura, e são a principal coisa a saber antes de depurar um trace híbrido.
 
-## Executando um exemplo
+## Executando um exemplo {#running-an-example}
 
 O repositório traz um exemplo móvel por adaptador, e todos os quatro executam o mesmo
 fluxo, então uma diferença entre dois dashboards é uma diferença no adaptador
@@ -203,7 +203,7 @@ controla o próprio navegador do dispositivo em vez de um app — Chrome no Andr
 iOS — e `APPIUM_APP` aponta um deles para um app real. [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md)
 no repositório é o guia completo de configuração.
 
-## iOS
+## iOS {#ios}
 
 ```sh
 DEVTOOLS_MOBILE_PLATFORM=ios pnpm demo:wdio:mobile
@@ -253,7 +253,7 @@ já que a 13.x requer Appium 4 (veja [Appium 3 ou Appium 4](#appium-3-or-appium-
 já estava rodando quando você instalou o driver informará que não consegue encontrar o
 XCUITest até que você o reinicie.
 
-## Pré-requisitos
+## Pré-requisitos {#prerequisites}
 
 Executar em um emulador Android local exige, além de [Primeiros Passos](/docs/devtools/getting-started):
 
@@ -263,7 +263,7 @@ Executar em um emulador Android local exige, além de [Primeiros Passos](/docs/d
 4. **Um Chromedriver compatível**, para um navegador móvel ou um app híbrido. Uma webview é controlada pelo Chromedriver, e o download automático do Appium frequentemente não tem um build compatível com o Chrome da imagem de sistema, em qualquer direção. Isso aparece como `No Chromedriver found that can automate Chrome '<version>'` ao entrar em uma webview, o que parece uma falha de captura, mas é uma lacuna do ambiente. Inicie o Appium com `--default-capabilities '{"appium:chromedriverExecutableDir": "<path>"}'` mais `--allow-insecure=uiautomator2:chromedriver_autodownload`. O UiAutomator2 10.x e posteriores também verificam o binário do chromedriver contra uma allowlist SHA-256; adicione `uiautomator2:chromedriver_allow_any_executable` à mesma flag quando ele recusar o seu. **Uma execução de app nativo não precisa de nada disso.**
 5. **Protocolo WebDriver clássico** para o WebdriverIO — o shim BiDi do Appium para UiAutomator2 não implementa todos os comandos BiDi, então defina `'wdio:enforceWebDriverClassic': true` no bloco de capabilities.
 
-### Appium 3 ou Appium 4
+### Appium 3 ou Appium 4 {#appium-3-or-appium-4}
 
 O Appium 4 precisa do Node `^22.22.2 || ^24.15.0 || >=26`, e cada versão principal de driver suporta uma versão principal do Appium. `appium driver install uiautomator2` escolhe o driver mais recente, que em um servidor Appium 3 é um que esse servidor não consegue carregar, então no Appium 3 especifique a versão principal:
 

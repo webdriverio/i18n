@@ -5,7 +5,7 @@ title: 分片
 
 默认情况下，WebdriverIO 并行运行测试，并努力在您的机器上实现 CPU 核心的最佳利用率。为了实现更大的并行化，您可以通过同时在多台机器上运行测试来进一步扩展 WebdriverIO 测试执行。我们称这种操作模式为"分片"。
 
-## 在多台机器之间分片测试
+## 在多台机器之间分片测试 {#sharding-tests-between-multiple-machines}
 
 要对测试套件进行分片，请在命令行中传递 `--shard=x/y`。例如，要将套件分成四个分片，每个分片运行四分之一的测试：
 
@@ -18,7 +18,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 现在，如果您在不同的计算机上并行运行这些分片，您的测试套件完成速度将提高四倍。
 
-## GitHub Actions 示例
+## GitHub Actions 示例 {#github-actions-example}
 
 GitHub Actions 支持[在多个作业之间分片测试](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs)，使用 [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix) 选项。矩阵选项将为提供的选项的每种可能组合运行单独的作业。
 

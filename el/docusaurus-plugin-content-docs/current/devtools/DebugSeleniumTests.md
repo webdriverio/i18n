@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Ένα αποτυχημένο τεστ Selenium σάς δίνει ένα stack trace, όπως ένα `NoSuchElementException` ή μια αναμονή που έληξε, αλλά όχι το πώς έμοιαζε η σελίδα, ποιο αίτημα απέτυχε ή τι έγραφε η κονσόλα του browser εκείνη τη στιγμή. Το [WebdriverIO DevTools](/docs/devtools) καταγράφει όλα αυτά για κάθε εντολή WebDriver ενός τεστ Selenium, σε JavaScript (Mocha, Jest, Cucumber ή απλό script) και Python (pytest ή απλό script). Χρησιμοποιήστε το **live mode** για να παρακολουθήσετε ένα αποτυχημένο τεστ, να επιθεωρήσετε κάθε βήμα και να το εκτελέσετε ξανά στο μηχάνημά σας, και το **trace mode** για να κρατάτε ένα αρχείο με δυνατότητα αναπαραγωγής για κάθε αποτυχία στο CI. Δεν χρειάζεται να ξαναγράψετε τα τεστ σας ή να μεταβείτε στο WebdriverIO.
 
-## Αποσφαλμάτωση αποτυχημένου τεστ Selenium σε Python με pytest
+## Αποσφαλμάτωση αποτυχημένου τεστ Selenium σε Python με pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Οι χρήστες Python εγκαθιστούν το `selenium-devtools-py` από το PyPI, όχι το πακέτο npm `@wdio/selenium-devtools`. Ολόκληρη η διαδικασία είναι τρεις εντολές, και τα αρχεία των τεστ σας μένουν ως έχουν:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 Το `--devtools` ανοίγει το dashboard όσο εκτελούνται τα τεστ. Στο CI, προσθέστε αντί αυτού `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` για να κρατάτε ένα trace με δυνατότητα αναπαραγωγής για κάθε αποτυχημένο τεστ. Επιλέξτε **Python** στις καρτέλες παρακάτω για τις λεπτομέρειες κάθε βήματος.
 
-## Ρύθμιση του DevTools
+## Ρύθμιση του DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ def test_login(driver):
 </TabItem>
 </Tabs>
 
-## Αποσφαλμάτωση αποτυχημένου τεστ στο μηχάνημά σας
+## Αποσφαλμάτωση αποτυχημένου τεστ στο μηχάνημά σας {#debug-a-failing-test-on-your-machine}
 
 Εκτελέστε το τεστ που αποτυγχάνει:
 
@@ -142,7 +142,7 @@ pytest --devtools tests/test_login.py
 
 Οι assertions, από το `node:assert` σε JavaScript και το απλό `assert` στο pytest, εμφανίζονται ως ξεχωριστές γραμμές με την αναμενόμενη και την πραγματική τιμή, οπότε μια λανθασμένη τιμή φαίνεται στη λίστα δίπλα στις εντολές που τη διάβασαν.
 
-## Αποσφαλμάτωση τεστ που περνά τοπικά αλλά αποτυγχάνει στο CI
+## Αποσφαλμάτωση τεστ που περνά τοπικά αλλά αποτυγχάνει στο CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 Το CI δεν έχει οθόνη για να ανοίξει dashboard, οπότε καταγράψτε αντί αυτού ένα trace και κρατήστε μόνο τα τεστ που απέτυχαν.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 Τα traces αποκρύπτουν από προεπιλογή τα πεδία κωδικών πρόσβασης και τα headers `Authorization`, `Cookie` και `Set-Cookie`. Προσθέστε [secrets](/docs/devtools/dashboard#secret-redaction) για άλλες τιμές, όπως API tokens, πριν μοιραστείτε ένα trace: την επιλογή `secrets` σε JavaScript, `--devtools-secret-env <NAME>` στο pytest.
 
-## Αποσφαλμάτωση ασταθούς (flaky) τεστ
+## Αποσφαλμάτωση ασταθούς (flaky) τεστ {#debug-a-flaky-test}
 
 Ένα flaky τεστ αποτυγχάνει σε μία εκτέλεση και περνά στην επόμενη. Συγκρίνετε τις δύο εκτελέσεις αντί να διαβάζετε δύο logs δίπλα-δίπλα.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## Παράδοση μιας αποτυχίας σε coding agent
+## Παράδοση μιας αποτυχίας σε coding agent {#hand-a-failure-to-a-coding-agent}
 
 Κάθε trace περιέχει το `transcript.md`, μια σύνοψη σε Markdown των εντολών του τεστ με τους selectors, τις τιμές και τα σφάλματά τους. Κατευθύνετε τον agent σας στο trace του αποτυχημένου τεστ και ζητήστε του να διαβάσει πρώτα το `transcript.md`, ή κάντε κλικ στο **Copy** στην καρτέλα **Transcript** του player για να επικολλήσετε το transcript και τα σφάλματα της αποτυχίας σε μια συνομιλία.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). Ο adapter δεν βρήκε το Chrome για να ανοίξει το παράθυρο του dashboard. Η εκτέλεση συνεχίζεται· ανοίξτε το URL που εμφανίζεται σε οποιονδήποτε browser.
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **Εμφανίζονται δύο γραμμές για ένα τεστ.** Τα `DevTools.startTest()` και `DevTools.endTest()` προορίζονται μόνο για απλά scripts. Σε Mocha, Jest ή Cucumber ο adapter γνωρίζει ήδη πού ξεκινά και πού τελειώνει κάθε τεστ· αφαιρέστε τις κλήσεις.
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): όλες οι επιλογές για JavaScript και Python, και οι ρυθμίσεις για Jest, Cucumber και απλό script.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): τι περιέχει ένα trace και πώς λειτουργούν το granularity και η διατήρηση.

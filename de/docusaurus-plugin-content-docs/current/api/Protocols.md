@@ -20,19 +20,19 @@ $('#lst-ib').getText()
 
 Der folgende Abschnitt erklärt jedes einzelne Protokoll.
 
-## WebDriver-Protokoll
+## WebDriver-Protokoll {#webdriver-protocol}
 
 Das [WebDriver](https://w3c.github.io/webdriver/#elements)-Protokoll ist ein Webstandard zur Automatisierung von Browsern. Im Gegensatz zu einigen anderen E2E-Tools garantiert es, dass die Automatisierung in echten Browsern durchgeführt werden kann, die von Ihren Benutzern verwendet werden, z. B. Firefox, Safari und Chrome sowie Chromium-basierte Browser wie Edge, und nicht nur in Browser-Engines wie WebKit, die sich stark davon unterscheiden.
 
 Der Vorteil der Verwendung des WebDriver-Protokolls gegenüber Debugging-Protokollen wie [Chrome DevTools](https://w3c.github.io/webdriver/#elements) besteht darin, dass Sie über einen bestimmten Satz von Befehlen verfügen, mit denen Sie in allen Browsern auf die gleiche Weise mit dem Browser interagieren können, was die Wahrscheinlichkeit von instabilen Tests (Flakiness) verringert. Darüber hinaus bietet dieses Protokoll Möglichkeiten zur massiven Skalierbarkeit durch die Nutzung von Cloud-Anbietern wie [Sauce Labs](https://saucelabs.com/), [BrowserStack](https://www.browserstack.com/) und [anderen](https://github.com/christian-bromann/awesome-selenium#cloud-services).
 
-## WebDriver-Bidi-Protokoll
+## WebDriver-Bidi-Protokoll {#webdriver-bidi-protocol}
 
 Das [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/)-Protokoll ist die zweite Generation des Protokolls und wird derzeit von den meisten Browserherstellern entwickelt. Im Vergleich zu seinem Vorgänger unterstützt das Protokoll eine bidirektionale Kommunikation (daher „Bidi“) zwischen dem Framework und dem Remote-Gerät. Außerdem führt es zusätzliche Primitive für eine bessere Browser-Introspektion ein, um moderne Webanwendungen im Browser besser automatisieren zu können.
 
 Da sich dieses Protokoll derzeit noch in Entwicklung befindet, werden im Laufe der Zeit weitere Funktionen hinzugefügt und von den Browsern unterstützt. Wenn Sie die praktischen Befehle von WebdriverIO verwenden, ändert sich für Sie nichts. WebdriverIO wird diese neuen Protokollfunktionen nutzen, sobald sie verfügbar sind und vom Browser unterstützt werden.
 
-## Appium
+## Appium {#appium}
 
 Das [Appium](https://appium.io/)-Projekt bietet Möglichkeiten zur Automatisierung von mobilen Geräten, Desktop-Geräten und allen anderen Arten von IoT-Geräten. Während sich WebDriver auf Browser und das Web konzentriert, besteht die Vision von Appium darin, denselben Ansatz für beliebige Geräte zu verwenden. Zusätzlich zu den von WebDriver definierten Befehlen verfügt es über spezielle Befehle, die oft spezifisch für das zu automatisierende Remote-Gerät sind. Für mobile Testszenarien ist dies ideal, wenn Sie dieselben Tests für Android- und iOS-Anwendungen schreiben und ausführen möchten.
 
@@ -43,18 +43,18 @@ Laut der Appium-[Dokumentation](https://appium.github.io/appium.io/docs/en/about
 - Ein Framework für mobile Automatisierung sollte das Rad nicht neu erfinden, wenn es um Automatisierungs-APIs geht.
 - Ein Framework für mobile Automatisierung sollte Open Source sein – im Geiste und in der Praxis ebenso wie dem Namen nach!
 
-## Chromium
+## Chromium {#chromium}
 
 Das Chromium-Protokoll bietet eine Obermenge von Befehlen zusätzlich zum WebDriver-Protokoll, die nur unterstützt wird, wenn automatisierte Sitzungen über [Chromedriver](https://chromedriver.chromium.org/chromedriver-canary) oder [Edgedriver](https://developer.microsoft.com/fr-fr/microsoft-edge/tools/webdriver) ausgeführt werden.
 
-## Firefox
+## Firefox {#firefox}
 
 Das Firefox-Protokoll bietet eine Obermenge von Befehlen zusätzlich zum WebDriver-Protokoll, die nur unterstützt wird, wenn automatisierte Sitzungen über [Geckodriver](https://github.com/mozilla/geckodriver) ausgeführt werden.
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 Das [Sauce Labs](https://saucelabs.com/)-Protokoll bietet eine Obermenge von Befehlen zusätzlich zum WebDriver-Protokoll, die nur unterstützt wird, wenn automatisierte Sitzungen über die Sauce Labs Cloud ausgeführt werden.
 
-## Selenium Standalone
+## Selenium Standalone {#selenium-standalone}
 
 Das [Selenium Standalone](https://www.selenium.dev/documentation/grid/advanced_features/endpoints/)-Protokoll bietet eine Obermenge von Befehlen zusätzlich zum WebDriver-Protokoll, die nur unterstützt wird, wenn automatisierte Sitzungen über das Selenium Grid ausgeführt werden.

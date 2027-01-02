@@ -6,13 +6,13 @@ description: "使用 Chrome DevTools Recorder 录制用户流程，并将其导�
 
 Chrome DevTools 有一个 _Recorder_（录制器）面板，允许用户在 Chrome 中录制和回放自动化步骤。这些步骤可以[通过扩展程序导出为 WebdriverIO 测试](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en)，使编写测试变得非常简单。
 
-## 什么是 Chrome DevTools Recorder
+## 什么是 Chrome DevTools Recorder {#what-is-chrome-devtools-recorder}
 
 [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) 是一个工具，它允许你直接在浏览器中录制和回放测试操作，还可以将其导出为 JSON（或导出为 e2e 测试），并测量测试性能。
 
 该工具简单直观，而且由于它内置于浏览器中，我们无需切换上下文，也无需处理任何第三方工具，非常方便。
 
-## 如何使用 Chrome DevTools Recorder 录制测试
+## 如何使用 Chrome DevTools Recorder 录制测试 {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 如果你使用的是最新版 Chrome，Recorder 已经安装好并可以直接使用。只需打开任意网站，点击右键并选择 _"检查"_。在 DevTools 中，你可以按 `CMD/Control` + `Shift` + `p` 并输入 _"Show Recorder"_ 来打开 Recorder。
 
@@ -31,7 +31,7 @@ Chrome DevTools 有一个 _Recorder_（录制器）面板，允许用户在 Chro
 
 就是这样！
 
-## 导出录制
+## 导出录制 {#export-recording}
 
 如果你将流程导出为 WebdriverIO 测试脚本，它会下载一个脚本，你可以将其复制粘贴到你的测试套件中。例如，上面的录制结果如下所示：
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 请务必重新检查部分定位器，必要时将其替换为更可靠的[选择器类型](/docs/selectors)。你也可以将流程导出为 JSON 文件，并使用 [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) 包将其转换为实际的测试脚本。
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 你可以使用此流程轻松地为你的应用程序创建测试。Chrome DevTools Recorder 还有各种其他功能，例如：
 

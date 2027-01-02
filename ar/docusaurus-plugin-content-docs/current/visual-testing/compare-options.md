@@ -10,7 +10,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 يمكن استخدام جميع خيارات المقارنة أثناء تهيئة الخدمة أو لكل استدعاء منفرد لـ `checkElement` و`checkScreen` و`checkFullPageScreen`. إذا كان لخيار الدالة نفس مفتاح خيار تم تعيينه أثناء تهيئة الخدمة، فإن خيار المقارنة الخاص بالدالة سيتجاوز قيمة خيار المقارنة الخاص بالخدمة.
 :::
 
-## الحساسية البصرية
+## الحساسية البصرية {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 
 **ترتيب الأخير يفوز:** عند تفعيل أكثر من علامة `ignore*` في الوقت نفسه، يُطبَّق إعداد مسبق واحد فقط فعليًا، وفق الترتيب التالي (الأخير يفوز): `ignoreAlpha` ← `ignoreAntialiasing` ← `ignoreColors` ← `ignoreLess` ← `ignoreNothing`. ويُسجَّل تحذير يذكر الإعداد المسبق الذي فاز.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 **استخدمه عندما** يكون من المتوقع أن يتغير اللون نفسه (مثل واجهة مستخدم قابلة لتغيير السمات، أو صور يتغير لونها حسب البيئة) لكنك لا تزال ترغب في رصد تغييرات التخطيط أو السطوع.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 **استخدمه عندما** يكون عرض الشفافية/العتامة غير مستقر (مثل الطبقات المتراكبة، أو العناصر شبه الشفافة) لكن ألوان البكسلات الفعلية تحتها مهمة.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 **استخدمه من أجل** حل المصدر الأكثر شيوعًا لعدم استقرار الاختبارات البصرية: حواف النصوص والأشكال التي تُعرض بتنعيم مختلف قليلًا بين الأجهزة/المتصفحات رغم عدم تغير أي شيء فعليًا.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 **استخدمه عندما** تريد هامشًا بسيطًا لضجيج العرض الطفيف (آثار ضغط شبيهة بـ JPEG، أو تقريب طفيف للألوان) دون التسامح مع التنعيم.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 **استخدمه عندما** تحتاج إلى إثبات دقيق على مستوى البكسل بأن شيئًا لم يتغير إطلاقًا، مثل التحقق من أن إصلاحًا ما لم يُدخل أي تراجع مهما كان صغيرًا.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 يغيّر حجم صورتين إلى الحجم نفسه قبل تنفيذ المقارنة. يُوصى بشدة بتفعيل `ignoreAntialiasing` و`ignoreAlpha`
 
 </Option>
-## التحكم المباشر في pixelmatch
+## التحكم المباشر في pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "اضبط طريقة مقارنة لقطات الشاشة باست�
 لا يوجد مكافئ لـ `compareOptions.pixelmatch` في v9 (ResembleJS). إنها طريقة جديدة كليًا للتحكم في محرك المقارنة مباشرةً، بدلًا من استخدام إعداد مسبق `ignore*`.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 راجع [توثيق pixelmatch](https://github.com/mapbox/pixelmatch) للاطلاع على الدلالات الكاملة للخيارات.
 
 </Option>
-## الحجب على الأجهزة المحمولة
+## الحجب على الأجهزة المحمولة {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 يحجب تلقائيًا شريط الحالة وشريط العنوان أثناء المقارنات. يمنع هذا حالات الفشل الناتجة عن الوقت أو حالة الواي فاي أو البطارية.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 يحجب شريط الأدوات تلقائيًا.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 يحجب تلقائيًا الشريط الجانبي لأجهزة iPad في الوضع الأفقي أثناء المقارنات. يمنع هذا حالات الفشل الناتجة عن المكوّن الأصلي للتبويبات/التصفح الخاص/الإشارات المرجعية.
 
 </Option>
-## النتائج والتقارير
+## النتائج والتقارير {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 إذا كانت القيمة true فستكون النسبة المُعادة مثل `0.12345678`، والقيمة الافتراضية هي `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ compareOptions: {
 سيُعيد هذا جميع بيانات المقارنة، وليس نسبة عدم التطابق فقط
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ compareOptions: {
 القيمة المسموح بها لـ `misMatchPercentage` التي تمنع حفظ الصور التي تحتوي على اختلافات
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

@@ -6,13 +6,13 @@ description: "Viteを基盤とするWebdriverIOブラウザランナーを使用
 
 WebdriverIOの[ブラウザランナー](/docs/runner#browser-runner)を使用すると、実際のデスクトップまたはモバイルブラウザ内でテストを実行しながら、WebdriverIOとWebDriverプロトコルを使ってページ上にレンダリングされた内容を自動化し、操作することができます。このアプローチには、[JSDOM](https://www.npmjs.com/package/jsdom)に対するテストしかできない他のテストフレームワークと比べて[多くの利点](/docs/runner#browser-runner)があります。
 
-## ブラウザサポート
+## ブラウザサポート {#browser-support}
 
 ブラウザランナーはテストバンドルをブラウザ内で実行します。このバンドルは、Chrome 90、Edge 90、Firefox 90、Safari 14.1、およびそれ以降のバージョンのブラウザで動作します。
 
 エンドツーエンドテストはNode.jsで実行されます。一方、[`browser.execute`](/docs/api/browser/execute)に渡されたコードは自動化されたブラウザ内で実行されるため、上記のバージョンよりも古いブラウザで実行される可能性があります。そのコードはES2021の範囲内に収めてください。
 
-## どのように動作するのか？
+## どのように動作するのか？ {#how-does-it-work}
 
 ブラウザランナーは[Vite](https://vitejs.dev/)を使用してテストページをレンダリングし、テストフレームワークを初期化してブラウザ内でテストを実行します。現在はMochaのみをサポートしていますが、JasmineとCucumberも[ロードマップに含まれています](https://github.com/orgs/webdriverio/projects/1)。これにより、Viteを使用していないプロジェクトであっても、あらゆる種類のコンポーネントをテストできます。
 
@@ -23,7 +23,7 @@ WebdriverIOは以下のフレームワークを標準でサポートしていま
 - [__Nuxt__](https://nuxt.com/)：WebdriverIOのテストランナーはNuxtアプリケーションを検出し、プロジェクトのコンポーザブルを自動的にセットアップし、Nuxtバックエンドのモック化を支援します。詳しくは[Nuxtのドキュメント](/docs/component-testing/vue#testing-vue-components-in-nuxt)をご覧ください
 - [__TailwindCSS__](https://tailwindcss.com/)：WebdriverIOのテストランナーはTailwindCSSを使用しているかどうかを検出し、テストページに環境を適切に読み込みます
 
-## セットアップ
+## セットアップ {#setup}
 
 ブラウザでのユニットテストまたはコンポーネントテスト用にWebdriverIOをセットアップするには、以下のコマンドで新しいWebdriverIOプロジェクトを開始します：
 
@@ -58,7 +58,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
     title="Getting Started with Component Testing in WebdriverIO"
 />
 
-## テストハーネス
+## テストハーネス {#test-harness}
 
 テストで何を実行し、コンポーネントをどのようにレンダリングするかは完全にあなた次第です。ただし、React、Preact、Svelte、Vueなどのさまざまなコンポーネントフレームワーク向けのプラグインを提供している[Testing Library](https://testing-library.com/)をユーティリティフレームワークとして使用することをお勧めします。Testing Libraryはコンポーネントをテストページにレンダリングするのに非常に便利で、各テストの後にこれらのコンポーネントを自動的にクリーンアップします。
 
@@ -70,7 +70,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 __注意：__ Testing Libraryのrenderメソッドを使用すると、テスト間で作成されたコンポーネントを削除するのに役立ちます。Testing Libraryを使用しない場合は、テストコンポーネントをテスト間でクリーンアップされるコンテナにアタッチするようにしてください。
 
-## セットアップスクリプト
+## セットアップスクリプト {#setup-scripts}
 
 Node.jsまたはブラウザで任意のスクリプトを実行することで、テストをセットアップできます。例えば、スタイルの注入、ブラウザAPIのモック化、サードパーティサービスへの接続などです。WebdriverIOの[フック](/docs/configuration#hooks)を使用するとNode.jsでコードを実行でき、[`mochaOpts.require`](/docs/frameworks#require)を使用するとテストが読み込まれる前にブラウザにスクリプトをインポートできます。例：
 
@@ -109,7 +109,7 @@ export const mochaGlobalTeardown = () => {
 
 これで、テスト内ですべてのブラウザリクエストに対してカスタムのレスポンス値を提供できます。グローバルフィクスチャの詳細については、[Mochaのドキュメント](https://mochajs.org/#global-fixtures)をご覧ください。
 
-## テストファイルとアプリケーションファイルの監視
+## テストファイルとアプリケーションファイルの監視 {#watch-test-and-application-files}
 
 ブラウザテストをデバッグする方法は複数あります。最も簡単なのは、`--watch`フラグを付けてWebdriverIOテストランナーを起動することです。例：
 
@@ -119,7 +119,7 @@ $ npx wdio run ./wdio.conf.js --watch
 
 これにより、最初にすべてのテストが実行され、すべてのテストが完了すると停止します。その後、個々のファイルに変更を加えると、それらが個別に再実行されます。アプリケーションファイルを指す[`filesToWatch`](/docs/configuration#filestowatch)を設定すると、アプリに変更が加えられたときにすべてのテストが再実行されます。
 
-## デバッグ
+## デバッグ {#debugging}
 
 IDEでブレークポイントを設定し、それをリモートブラウザに認識させることは（まだ）できませんが、[`debug`](/docs/api/browser/debug)コマンドを使用して任意の時点でテストを停止できます。これにより、DevToolsを開いて[Sourcesタブ](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools)でブレークポイントを設定し、テストをデバッグできます。
 
@@ -133,7 +133,7 @@ You can now go into the browser or use the command line as REPL
 
 `Ctrl`または`Command` + `c`を押すか、`.exit`と入力するとテストが続行されます。
 
-## Selenium Gridを使用した実行
+## Selenium Gridを使用した実行 {#run-using-a-selenium-grid}
 
 [Selenium Grid](https://www.selenium.dev/documentation/grid/)をセットアップしており、そのグリッドを通じてブラウザを実行する場合は、ブラウザがテストファイルを提供している正しいホストにアクセスできるように、ブラウザランナーの`host`オプションを設定する必要があります。例：
 
@@ -148,6 +148,6 @@ export const config: WebdriverIO.Config = {
 
 これにより、ブラウザはWebdriverIOテストを実行しているインスタンス上でホストされている正しいサーバーインスタンスを確実に開くことができます。
 
-## 例
+## 例 {#examples}
 
 人気のあるコンポーネントフレームワークを使用したコンポーネントテストのさまざまな例は、[サンプルリポジトリ](https://github.com/webdriverio/component-testing-examples)で確認できます。

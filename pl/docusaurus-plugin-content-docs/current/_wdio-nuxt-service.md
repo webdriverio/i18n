@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Ta usługa pomaga w uruchomieniu aplikacji, gdy używasz [Nuxt](https://nuxt.com/) jako narzędzia budowania. Automatycznie uruchamia serwer Nuxt przy użyciu pliku `nuxt.conf.js` przed rozpoczęciem testów.
 
-## Instalacja
+## Instalacja {#installation}
 
 Jeśli zaczynasz pracę z WebdriverIO, możesz użyć kreatora konfiguracji, aby wszystko skonfigurować:
 
@@ -25,7 +25,7 @@ Kreator wykryje Twój projekt jako projekt Nuxt i zainstaluje wszystkie niezbęd
 npm install wdio-nuxt-service --save-dev
 ```
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Aby włączyć usługę, wystarczy dodać ją do listy `services` w pliku `wdio.conf.js`, np.:
 
@@ -53,7 +53,7 @@ export const config = {
 };
 ```
 
-## Użycie
+## Użycie {#usage}
 
 Jeśli Twoja konfiguracja jest odpowiednio ustawiona, usługa ustawi opcję [`baseUrl`](https://webdriver.io/docs/configuration#baseurl) wskazującą na Twoją aplikację. Możesz przejść do niej za pomocą komendy [`url`](https://webdriver.io/docs/api/browser/url), np.:
 
@@ -63,50 +63,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## Opcje
+## Opcje {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 Katalog główny projektu.
 
 Typ: `string`<br />
 Domyślnie: `process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 Plik środowiskowy, który zostanie załadowany przed uruchomieniem serwera.
 
 Typ: `string`<br />
 Domyślnie: `.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 Nazwa hosta, na którym uruchomiony zostanie serwer.
 
 Typ: `string`<br />
 Domyślnie: `localhost`
 
-### `port`
+### `port` {#port}
 
 Port, na którym uruchomiony zostanie serwer.
 
 Typ: `number`<br />
 Domyślnie: `process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 Ustaw na true, jeśli serwer testowy powinien być uruchomiony z https (certyfikaty muszą być skonfigurowane w konfiguracji Nuxt).
 
 Typ: `boolean`<br />
 Domyślnie: `false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 Certyfikat SSL używany do uruchomienia serwera z https.
 
 Typ: `string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 Klucz SSL używany do uruchomienia serwera z https.
 

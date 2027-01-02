@@ -10,18 +10,18 @@ Esta es la forma más rápida de diagnosticar una prueba inestable (flaky): el c
 
 Disponible en todos los adaptadores: **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** (JavaScript y Python) y **[Nightwatch.js](/docs/devtools/nightwatch)**. El filtro de re-ejecución difiere según el framework (WebdriverIO `--spec` más un grep, Selenium `--grep` / `--testNamePattern`, Nightwatch `DEVTOOLS_RERUN_LABEL`, node ids de pytest); el panel es idéntico.
 
-## Demo
+## Demo {#demo}
 
 ![Preserve & Rerun Demo](/img/devtools/preserve-rerun.gif)
 
-## Cómo funciona
+## Cómo funciona {#how-it-works}
 
 1. Ejecuta tus pruebas como de costumbre. Cuando una prueba termine en estado **fallido**, pasa el cursor sobre su fila en la barra lateral.
 2. Aparece un icono de bug-play (🐞▶) junto al botón ▶ de re-ejecución habitual. Solo se muestra en filas de pruebas/suites fallidas, allí donde ya se admite una re-ejecución simple (p. ej., escenarios de Cucumber en la fila del escenario, pruebas de Mocha/Jasmine en la fila de la prueba o de la suite).
 3. Haz clic en él. DevTools captura una instantánea de la ejecución fallida y luego vuelve a lanzar solo esa prueba con las respuestas de red que registró la ejecución fallida (consulta [Reproducir la red grabada o volver a ejecutar en vivo](#replay-the-recorded-network-or-rerun-live)).
 4. Se abre la pestaña **Compare** con las dos ejecuciones alineadas por comando. Se destacan el punto de divergencia y el error de aserción (**Expected vs Received**).
 
-## Reproducir la red grabada o volver a ejecutar en vivo
+## Reproducir la red grabada o volver a ejecutar en vivo {#replay-the-recorded-network-or-rerun-live}
 
 Preservar y volver a ejecutar repite el fallo tal como ocurrió: con las respuestas de red que grabó la ejecución fallida. Una vez que hayas elegido **Rerun live** en Compare, Preservar y volver a ejecutar en esa prueba también se re-ejecuta en vivo, hasta que vuelvas a elegir **Replay network**. La pestaña **Compare** vuelve entonces a ejecutar la prueba contra esa misma línea base, tantas veces como quieras, de dos maneras:
 
@@ -43,7 +43,7 @@ En una re-ejecución reproducida, la sección de red de Compare marca cada petic
 
 La reproducción requiere WebDriver BiDi, que proporcionan Chrome, Edge y Firefox. En Chrome y Edge, las cargas de página, los scripts y las imágenes siempre llegan al servidor: ChromeDriver no puede responder a una carga de página retenida mientras un clic u otro comando de WebDriver la espera. Si la línea base no grabó nada que este navegador pueda servir (una página renderizada en el servidor en Chrome, o una sesión de Safari o Appium), Preservar y volver a ejecutar se re-ejecuta en vivo y **Replay network** no re-ejecuta, y un aviso en el panel explica el motivo. Un navegador de re-ejecución sin BiDi registra una advertencia y deja que sus peticiones lleguen al servidor.
 
-## Características principales
+## Características principales {#key-features}
 
 - **Instantánea + re-ejecución con un clic**: preserva la ejecución fallida y vuelve a ejecutarla con su red grabada en una sola acción, sin cambios de código ni reinicio de toda la suite.
 - **Alineación comando por comando**: ambas ejecuciones se muestran una junto a otra y alineadas por comando, de modo que las diferencias destacan al instante.
@@ -57,13 +57,13 @@ La reproducción requiere WebDriver BiDi, que proporcionan Chrome, Edge y Firefo
 - **Triaje de pruebas inestables**: ve qué comando difirió entre una ejecución exitosa y una fallida sin releer logs.
 - **Reproducir o re-ejecutar en vivo**: re-ejecuta contra la misma línea base con respuestas de API grabadas o en vivo, para distinguir una causa de datos de una de temporización o de código.
 
-## Limitaciones
+## Limitaciones {#limitations}
 
 - **Replay** solo sirve las llamadas que la página realizó con `fetch` o `XMLHttpRequest` (y, en Firefox, las cargas de página cuyo HTML se grabó). Una redirección no se reproduce en sí misma; sí la petición a la que conduce.
 - **Orden de red y desfase de reloj**: la posición de una petición se calcula a partir del reloj del navegador y la de cada comando a partir del del ejecutor de pruebas. En un grid remoto cuyos relojes difieren, una petición puede quedar en el lado equivocado de un comando y mostrar una diferencia `order` que no ocurrió.
 - **Cucumber**: la re-ejecución por paso está deshabilitada porque el filtro `--name` de Cucumber apunta a escenarios, no a pasos individuales de Gherkin. Preservar y volver a ejecutar a nivel de escenario sigue funcionando.
 
-## Grabar el orden de los eventos de la página
+## Grabar el orden de los eventos de la página {#recording-the-order-of-page-events}
 
 Una re-ejecución reproducida responde a cada petición con el cuerpo que tuvo en la ejecución preservada. Una prueba que falla solo cuando las mismas respuestas llegan en un orden distinto, una inestabilidad de temporización, seguiría pasando o fallando al azar si la reproducción ignorara ese orden. `recordOrder: true` lo graba, y Replay network lo repite.
 
@@ -75,19 +75,19 @@ Con la opción activada, cada página numera los eventos que le llegan desde fue
 
 Cada comando de prueba también se sitúa en ese orden: antes de ejecutarse, el adaptador lee la posición de la página, lo que cuesta una llamada a la página por comando. Todos los adaptadores lo graban: WebdriverIO, Selenium (JavaScript) y Nightwatch con `recordOrder: true`, y el adaptador de Python con `record_order` (consulta [Selenium](/docs/devtools/selenium)). El orden se guarda con la prueba que preserva Preservar y volver a ejecutar, y los archivos de traza lo incluyen como `trace.order`. Con la opción desactivada, el valor por defecto, no se graba nada y no se realizan llamadas adicionales.
 
-### Reproducir en el orden grabado
+### Reproducir en el orden grabado {#replaying-in-the-recorded-order}
 
 Cuando la ejecución preservada grabó su orden, Replay network reproduce ese orden además de los cuerpos. Cada respuesta de `fetch` o `XMLHttpRequest`, temporizador y animation frame se retiene y luego se libera uno a uno en el orden en que lo vio la página de la ejecución preservada, antes del comando de prueba que vino después en esa ejecución. El reloj de la página avanza solo hasta el tiempo grabado de cada evento liberado, y `Math.random` recibe una semilla. Un fallo causado por el orden en que ocurrieron las cosas, como que una respuesta llegue antes que otra o después de un clic, falla entonces en cada reproducción.
 
 Lo que la reproducción no puede seguir (una petición que la página nunca hace, un temporizador que nunca establece) se omite y se registra en el log, y las propias aserciones de la prueba deciden el resultado. Solo se ordena el frame superior, y un temporizador retenido que la reproducción no ha liberado 5 segundos después de su vencimiento se ejecuta por sí solo, para que un script que lo espera no se quede colgado.
 
-### Marcas de orden en Compare
+### Marcas de orden en Compare {#order-marks-in-compare}
 
 La sección de red de Compare marca una petición como `order` cuando su respuesta llegó antes de un comando en una ejecución y después en la otra, y como `answer order` cuando fue respondida antes que otra petición en una ejecución y después en la otra. Cada `fetch` o XHR respondido en ambas ejecuciones muestra su lugar entre las respuestas de esa ejecución ("answered 1st"), en rojo donde se movió. Con `recordOrder`, la línea bajo el veredicto también indica el orden en que la página de la ejecución fallida vio sus respuestas, temporizadores e inputs, por ejemplo "Failed run's page saw: answer /settings › timer › answer /user › click", de modo que una reproducción que mantuvo ese orden, y por tanto coincide con él en cada fila, lo sigue indicando.
 
 Una reproducción sin orden grabado responde a cada petición grabada en cuanto la página la solicita, por lo que las peticiones que respondió no llevan ni marca ni posición; sus peticiones en vivo sí se comparan.
 
-### Si una reproducción siguió la grabación
+### Si una reproducción siguió la grabación {#whether-a-replay-followed-the-recording}
 
 Cada reproducción se verifica a sí misma contra la grabación, y la interpretación de Compare bajo **Latest run** comienza con el resultado. No hay un modo separado que elegir.
 
@@ -97,7 +97,7 @@ Cada reproducción se verifica a sí misma contra la grabación, y la interpreta
 
 WebdriverIO, Selenium (JavaScript) y Nightwatch comparan la página con la grabación cuando la ejecución grabó su orden. El adaptador de Python informa de los eventos y las llamadas, sin la comparación de la página.
 
-### Peticiones que la grabación no tiene
+### Peticiones que la grabación no tiene {#requests-the-recording-does-not-have}
 
 Un `fetch` o `XMLHttpRequest` que la grabación no tiene nunca llega al servidor durante una reproducción. La página rechaza aquella cuyo método y ruta la ejecución preservada nunca solicitó antes de que salga, como haría un error de red, y una llamada que excede las que la grabación hizo a una URL se hace fallar en la intercepción. Una petición cuya URL cambia en cada ejecución, como una query de cache-busting o de sesión, sigue coincidiendo: cuando su URL exacta no coincide, toma la siguiente llamada grabada con el mismo método y ruta.
 

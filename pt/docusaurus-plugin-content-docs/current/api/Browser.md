@@ -10,7 +10,7 @@ O objeto browser é a instância de sessão que você usa para controlar o naveg
 
 A sessão é inicializada pelo test runner. O mesmo vale para o encerramento da sessão. Isso também é feito pelo processo do test runner.
 
-## Propriedades
+## Propriedades {#properties}
 
 Um objeto browser possui as seguintes propriedades:
 
@@ -35,7 +35,7 @@ Um objeto browser possui as seguintes propriedades:
 | `mobileContext` | `string`  | Fornece o contexto **atual** em que o driver está, por exemplo `NATIVE_APP`, `WEBVIEW_<packageName>` para Android ou `WEBVIEW_<pid>` para iOS. Isso economiza uma chamada WebDriver extra para `driver.getContext()`. Veja mais em [Flags Móveis](#mobile-flags). |
 
 
-## Métodos
+## Métodos {#methods}
 
 Com base no backend de automação usado para sua sessão, o WebdriverIO identifica quais [Comandos de Protocolo](/docs/api/protocols) serão anexados ao [objeto browser](/docs/api/browser). Por exemplo, se você executar uma sessão automatizada no Chrome, terá acesso a comandos específicos do Chromium como [`elementHover`](/docs/api/chromium#elementhover), mas não a nenhum dos [comandos do Appium](/docs/api/appium). Estes são anexados a toda sessão controlada pelo Appium, veja [Flag do Appium](#appium-flag).
 
@@ -49,9 +49,9 @@ Além disso, os seguintes comandos estão disponíveis:
 | `overwriteCommand` | - `commandName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`)<br />- `attachToElement` (Tipo: `boolean`) | Permite sobrescrever qualquer comando do navegador com funcionalidade personalizada. Use com cuidado, pois isso pode confundir os usuários do framework. Leia mais no guia de [Comandos Personalizados](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`) | Permite definir uma estratégia de seletor personalizada, leia mais no guia de [Seletores](/docs/selectors#custom-selector-strategies). |
 
-## Observações
+## Observações {#remarks}
 
-### Flags Móveis
+### Flags Móveis {#mobile-flags}
 
 Se você precisar modificar seu teste com base em se sua sessão é executada ou não em um dispositivo móvel, pode acessar as flags móveis para verificar.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Flag do Appium
+### Flag do Appium {#appium-flag}
 
 A flag `isAppium` é `true` para toda sessão controlada pelo Appium. Isso inclui todas as sessões móveis, bem como sessões de drivers Appium que não automatizam um dispositivo móvel e para as quais `isMobile` é `false`, por exemplo, o driver Appium `safari`, `gecko` ou `chromium`:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### Eventos
+### Eventos {#events}
 O objeto browser é um EventEmitter e alguns eventos são emitidos para seus casos de uso.
 
 Aqui está uma lista de eventos. Tenha em mente que esta ainda não é a lista completa de eventos disponíveis.
 Sinta-se à vontade para contribuir atualizando o documento com descrições de mais eventos aqui.
 
-#### `command`
+#### `command` {#command}
 
 Este evento é emitido sempre que o WebdriverIO envia um comando WebDriver Classic. Ele contém as seguintes informações:
 
@@ -161,13 +161,13 @@ Este evento é emitido sempre que o WebdriverIO envia um comando WebDriver Class
 - `endpoint`: o endpoint do comando, por exemplo, `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: o payload do comando, por exemplo, `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 Este evento é emitido sempre que o WebdriverIO recebe o resultado de um comando WebDriver Classic. Ele contém as mesmas informações do evento `command`, com a adição da seguinte informação:
 
 - `result`: o resultado do comando
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 Este evento é emitido sempre que o WebdriverIO envia um comando WebDriver Bidi para o driver do navegador. Ele contém informações sobre:
 
@@ -175,7 +175,7 @@ Este evento é emitido sempre que o WebdriverIO envia um comando WebDriver Bidi 
 - `params`: parâmetro associado ao comando (veja a [API](/docs/api/webdriverBidi))
 - `id`: o id do comando, o mesmo do evento `bidiResult` deste comando
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 Em caso de execução bem-sucedida do comando, o payload do evento será:
 
@@ -191,7 +191,7 @@ Em caso de erro no comando, o payload do evento será:
 - `message`: detalhes sobre o erro
 - `stacktrace`: um stack trace
 
-#### `request.start`
+#### `request.start` {#requeststart}
 Este evento é disparado antes de uma requisição WebDriver ser enviada ao driver. Ele contém informações sobre a requisição e seu payload.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 Este evento é disparado quando a requisição ao driver recebe uma resposta. O objeto do evento contém o corpo da resposta como resultado ou um erro, caso o comando WebDriver tenha falhado.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 O evento de retry pode notificá-lo quando o WebdriverIO tenta executar novamente o comando, por exemplo, devido a um problema de rede. Ele contém informações sobre o erro que causou a nova tentativa e a quantidade de tentativas já realizadas.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 Este é um evento para medir operações no nível do WebDriver. Sempre que o WebdriverIO envia uma requisição ao backend WebDriver, este evento é emitido com algumas informações úteis:
 
 - `durationMillisecond`: Duração da requisição em milissegundos.
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### Comandos Personalizados
+### Comandos Personalizados {#custom-commands}
 
 Você pode definir comandos personalizados no escopo do browser para abstrair fluxos de trabalho comumente usados. Confira nosso guia sobre [Comandos Personalizados](/docs/customcommands#adding-custom-commands) para mais informações.

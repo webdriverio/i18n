@@ -14,7 +14,7 @@ Do tworzenia obiektów stron (page objects) nie są wymagane żadne dodatkowe pa
 
 Celem używania obiektów stron jest oddzielenie wszelkich informacji o stronie od właściwych testów. Idealnie powinieneś przechowywać wszystkie selektory lub specyficzne instrukcje, które są unikalne dla danej strony, w obiekcie strony, tak aby nadal móc uruchomić swój test po całkowitym przeprojektowaniu strony.
 
-## Tworzenie obiektu strony
+## Tworzenie obiektu strony {#making-a-page-object}
 
 Przede wszystkim potrzebujemy głównego obiektu strony, który nazwiemy `Page.js`. Będzie on zawierał ogólne selektory lub metody, które odziedziczą wszystkie obiekty stron.
 
@@ -37,7 +37,7 @@ Oczywiście przeglądarka może przechowywać informacje o sesji i w związku z 
 
 Zacznijmy testować pierwszą stronę. Na potrzeby demonstracji używamy strony [The Internet](http://the-internet.herokuapp.com) autorstwa [Elemental Selenium](http://elementalselenium.com) jako królika doświadczalnego. Spróbujmy zbudować przykładowy obiekt strony dla [strony logowania](http://the-internet.herokuapp.com/login).
 
-## Pobieranie selektorów za pomocą `Get`
+## Pobieranie selektorów za pomocą `Get` {#get--ing-your-selectors}
 
 Pierwszym krokiem jest zapisanie wszystkich ważnych selektorów wymaganych w naszym obiekcie `login.page` jako funkcji typu getter:
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Definiowanie selektorów w funkcjach typu getter może wyglądać nieco dziwnie, ale jest naprawdę przydatne. Te funkcje są wykonywane _w momencie dostępu do właściwości_, a nie podczas tworzenia obiektu. Dzięki temu zawsze pobierasz element, zanim wykonasz na nim jakąś akcję.
 
-## Łączenie poleceń w łańcuchy
+## Łączenie poleceń w łańcuchy {#chaining-commands}
 
 WebdriverIO wewnętrznie zapamiętuje ostatni wynik polecenia. Jeśli połączysz polecenie elementu z poleceniem akcji, znajdzie ono element z poprzedniego polecenia i użyje wyniku do wykonania akcji. Dzięki temu możesz usunąć selektor (pierwszy parametr), a polecenie wygląda tak prosto jak:
 
@@ -89,7 +89,7 @@ lub
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Używanie obiektów stron w testach
+## Używanie obiektów stron w testach {#using-page-objects-in-your-tests}
 
 Po zdefiniowaniu niezbędnych elementów i metod dla strony możesz zacząć pisać dla niej test. Aby użyć obiektu strony, wystarczy go zaimportować (`import`, lub `require`). To wszystko!
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Ze strukturalnego punktu widzenia sensowne jest rozdzielenie plików specyfikacji i obiektów stron do różnych katalogów. Dodatkowo możesz nadać każdemu obiektowi strony końcówkę: `.page.js`. Dzięki temu jest bardziej oczywiste, że importujesz obiekt strony.
 
-## Obiekty stron jako fixtures
+## Obiekty stron jako fixtures {#page-objects-as-fixtures}
 
 Za pomocą [frameworka Vitest](vitest-framework) możesz przekazywać obiekty stron do swoich testów jako [fixtures Vitest](https://vitest.dev/guide/test-context.html#test-extend) zamiast importować współdzieloną instancję. Każdy test otrzymuje wtedy świeży obiekt strony, deklaruje w swojej sygnaturze, których stron potrzebuje, i może polegać na przygotowaniu i sprzątaniu (otwarcie strony, zalogowanie, wylogowanie), które fixture wykonuje wokół niego. Mocha, Jasmine i Cucumber nie mają fixtures, więc w ich przypadku nadal używaj eksportowanych instancji.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Idąc dalej
+## Idąc dalej {#going-further}
 
 To jest podstawowa zasada pisania obiektów stron w WebdriverIO. Możesz jednak budować znacznie bardziej złożone struktury obiektów stron! Na przykład możesz mieć dedykowane obiekty stron dla okien modalnych lub podzielić ogromny obiekt strony na różne klasy (każda reprezentująca inną część całej strony internetowej), które dziedziczą po głównym obiekcie strony. Ten wzorzec naprawdę daje wiele możliwości oddzielenia informacji o stronie od testów, co jest ważne, aby utrzymać zestaw testów uporządkowany i przejrzysty w miarę rozwoju projektu i wzrostu liczby testów.
 

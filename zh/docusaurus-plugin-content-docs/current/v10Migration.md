@@ -275,7 +275,7 @@ capabilities 中的 `specs` 和 `exclude` 不再被读取。请使用 `wdio:spec
 
 Sauce Labs 选项类型中的 `tunnelIdentifier` 和 `parentTunnel` 别名已被移除。请使用 `tunnelName` 和 `tunnelOwner`。
 
-## `--shard` {#shard}
+## `--shard` {#--shard}
 
 `--shard` 从 1 开始计数。在 v9 中，`--shard 0/4` 不运行任何 spec 且通过，`--shard 0/1` 会运行所有 spec。现在两者都会失败，并报 `the "shard.current" value has to be an integer between 1 and "shard.total"`。使用从 0 开始的索引的 CI 矩阵必须改为使用 1 到 4。
 
@@ -517,7 +517,7 @@ npm install @wdio/html-reporter --save-dev
 - 当 `makeReport.js` 脚本未生成完整报告时，会以退出码 1 结束，因此 CI 步骤现在可能失败。此前它总是以 0 结束。它现在会使用其文件夹参数，将报告标题作为第三个参数，并且在设置了 `CI` 时不会打开浏览器。
 - JSON 文件中不包含凭据。`info` 只保留报告使用的字段，`info.capabilities` 只保留浏览器、平台和设备的名称。套件不再有 `hooksAndTests`，`info.retry` 是 spec 文件的尝试次数。请检查读取这些文件的脚本。
 
-## `$` 是严格的 {#dollar-is-strict}
+## `$` 是严格的 {#-is-strict}
 
 `$` 现在表示__恰好一个__元素。如果选择器解析到多个元素，命令会抛出 `StrictSelectorError`，而不是静默地使用第一个匹配项：
 
@@ -1138,7 +1138,7 @@ appium driver update installed
 
 Appium 3 [移除了许多已弃用的基础驱动端点](https://appium.io/docs/en/latest/guides/migrating-2-to-3/)。WebdriverIO 不再为其中大多数路由提供客户端方法（例如 `appiumLock`、`touchPerform` 以及 Mobile JSON Wire Protocol 映射）。请改用 W3C Actions、对应的移动端命令或驱动的 `mobile:` execute 方法。
 
-### Appium `--allow-insecure` 作用域 {#appium-allow-insecure-scope}
+### Appium `--allow-insecure` 作用域 {#appium---allow-insecure-scope}
 
 Appium 3 要求 `--allow-insecure` 特性带有驱动或 `*` 作用域前缀，例如 `uiautomator2:adb_shell` 或 `*:adb_shell`。
 

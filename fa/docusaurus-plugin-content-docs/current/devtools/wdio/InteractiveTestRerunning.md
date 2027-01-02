@@ -18,16 +18,16 @@ description: "اجرای تست‌ها را با پیش‌نمایش زنده م
 - **تاریخچه قابل پیمایش** - هر نقطه‌ای از اجرای تست را بازبینی کنید
 - **حالت Watch** - در `wdio run wdio.conf.ts --watch`، هر اجرایی که پس از تغییر یک فایل spec انجام شود به همان داشبورد گزارش داده می‌شود: اجرای مجدد به نشست مرورگری که آخرین اجرا باز گذاشته است متصل می‌شود و به‌عنوان یک اجرای تازه نمایش داده می‌شود
 
-## نمایش
+## نمایش {#demo}
 
-### ▶️ اجراکننده تست
+### ▶️ اجراکننده تست {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ اجراکننده مجدد تست
+### 🛠️ اجراکننده مجدد تست {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 توقف اجراکننده تست
+### 🛑 توقف اجراکننده تست {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ اکشن‌ها، اسنپ‌شات و لاگ‌های دستورات
+### ⚡ اکشن‌ها، اسنپ‌شات و لاگ‌های دستورات {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

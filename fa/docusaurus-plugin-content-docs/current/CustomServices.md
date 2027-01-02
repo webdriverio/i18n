@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## سرویس‌های Worker شرطی
+## سرویس‌های Worker شرطی {#conditional-worker-services}
 
 یک سرویس می‌تواند تصمیم بگیرد که آیا کد worker آن برای یک اجرای تست یا برای یک worker خاص مورد نیاز است یا خیر. دو بررسی اختیاری وجود دارد:
 
@@ -144,7 +144,7 @@ export default class CustomWorkerService {
 
 اگر هر یک از این بررسی‌ها خطا پرتاب کند یا reject شود، مقداردهی اولیه سرویس با خطایی که سرویس را مشخص می‌کند شکست می‌خورد. این با خطاهای پرتاب‌شده توسط هوک‌های سرویس که در ادامه توضیح داده شده‌اند، متفاوت است.
 
-## مدیریت خطای سرویس
+## مدیریت خطای سرویس {#service-error-handling}
 
 خطایی که در حین اجرای یک هوک سرویس پرتاب شود، ثبت (log) می‌شود و runner به کار خود ادامه می‌دهد. اگر هوکی در سرویس شما برای راه‌اندازی یا پایان‌دهی test runner حیاتی است، می‌توان از `SevereServiceError` که از پکیج `webdriverio` ارائه می‌شود برای متوقف کردن runner استفاده کرد.
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 در هوک‌های `beforeTest` و `afterTest`، یک `SevereServiceError` به جای runner، تست فعلی را ناموفق می‌کند و runner با تست بعدی ادامه می‌دهد. این موضوع برای تست‌های Mocha و Jasmine که در Node.js اجرا می‌شوند صدق می‌کند؛ در [browser runner](./Runner.md#browser-runner) خطا فقط ثبت می‌شود.
 
-## Import کردن سرویس از ماژول
+## Import کردن سرویس از ماژول {#import-service-from-module}
 
 تنها کاری که اکنون برای استفاده از این سرویس باید انجام دهید، اختصاص دادن آن به ویژگی `services` است.
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## انتشار سرویس در NPM
+## انتشار سرویس در NPM {#publish-service-on-npm}
 
 برای اینکه استفاده و کشف سرویس‌ها توسط جامعه WebdriverIO آسان‌تر شود، لطفاً این توصیه‌ها را دنبال کنید:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### افزودن سرویس منتشرشده به WDIO CLI و مستندات
+### افزودن سرویس منتشرشده به WDIO CLI و مستندات {#add-published-service-to-wdio-cli-and-docs}
 
 ما واقعاً از هر پلاگین جدیدی که بتواند به دیگران در اجرای تست‌های بهتر کمک کند، قدردانی می‌کنیم! اگر چنین پلاگینی ایجاد کرده‌اید، لطفاً افزودن آن به CLI و مستندات ما را در نظر بگیرید تا پیدا کردن آن آسان‌تر شود.
 

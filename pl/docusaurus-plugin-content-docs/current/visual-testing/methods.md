@@ -6,17 +6,17 @@ description: "Używaj metod save i check usługi wizualnej, aby przechwytywać z
 
 Poniższe metody są dodawane do globalnego obiektu WebdriverIO [`browser`](/docs/api/browser).
 
-## Metody zapisu
+## Metody zapisu {#save-methods}
 
 :::info WSKAZÓWKA
 Używaj metod zapisu tylko wtedy, gdy **nie** chcesz porównywać ekranów, a jedynie chcesz uzyskać zrzut elementu/ekranu.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 Zapisuje obraz elementu.
 
-#### Użycie
+#### Użycie {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support}
 
 - Przeglądarki desktopowe
 - Przeglądarki mobilne
 - Mobilne aplikacje hybrydowe
 - Mobilne aplikacje natywne
 
-#### Parametry
+#### Parametry {#parameters}
 
 -   **`element`:**
     -   **Wymagany:** Tak
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje zapisu](./method-options#save-options)
 
-#### Wynik:
+#### Wynik: {#output}
 
 Zobacz stronę [Wynik testu](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 Zapisuje obraz obszaru widoku (viewport).
 
-#### Użycie
+#### Użycie {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support-1}
 
 - Przeglądarki desktopowe
 - Przeglądarki mobilne
 - Mobilne aplikacje hybrydowe
 - Mobilne aplikacje natywne
 
-#### Parametry
+#### Parametry {#parameters-1}
 -   **`tag`:**
     -   **Wymagany:** Tak
     -   **Typ:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje zapisu](./method-options#save-options)
 
-#### Wynik:
+#### Wynik: {#output-1}
 
 Zobacz stronę [Wynik testu](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### Użycie
+#### Użycie {#usage-2}
 
 Zapisuje obraz całego ekranu.
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support-2}
 
 - Przeglądarki desktopowe
 - Przeglądarki mobilne
 
-#### Parametry
+#### Parametry {#parameters-2}
 -   **`tag`:**
     -   **Wymagany:** Tak
     -   **Typ:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje zapisu](./method-options#save-options)
 
-#### Wynik:
+#### Wynik: {#output-2}
 
 Zobacz stronę [Wynik testu](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 Zapisuje obraz całego ekranu z liniami i punktami oznaczającymi elementy dostępne za pomocą klawisza Tab.
 
-#### Użycie
+#### Użycie {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support-3}
 
 - Przeglądarki desktopowe
 
-#### Parametry
+#### Parametry {#parameters-3}
 -   **`tag`:**
     -   **Wymagany:** Tak
     -   **Typ:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje zapisu](./method-options#save-options)
 
-#### Wynik:
+#### Wynik: {#output-3}
 
 Zobacz stronę [Wynik testu](./test-output#savescreenelementfullpagescreen).
 
-## Metody sprawdzania
+## Metody sprawdzania {#check-methods}
 
 :::info WSKAZÓWKA
 Przy pierwszym użyciu metod `check` w logach pojawi się poniższe ostrzeżenie. Oznacza to, że nie musisz łączyć metod `save` i `check`, jeśli chcesz utworzyć obraz bazowy.
@@ -174,11 +174,11 @@ Przy pierwszym użyciu metod `check` w logach pojawi się poniższe ostrzeżenie
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 Porównuje obraz elementu z obrazem bazowym.
 
-#### Użycie
+#### Użycie {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support-4}
 
 - Przeglądarki desktopowe
 - Przeglądarki mobilne
 - Mobilne aplikacje hybrydowe
 - Mobilne aplikacje natywne
 
-#### Parametry
+#### Parametry {#parameters-4}
 -   **`element`:**
     -   **Wymagany:** Tak
     -   **Typ:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje porównania/sprawdzania](./method-options#compare-check-options)
 
-#### Wynik:
+#### Wynik: {#output-4}
 
 Zobacz stronę [Wynik testu](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 Porównuje obraz obszaru widoku (viewport) z obrazem bazowym.
 
-#### Użycie
+#### Użycie {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support-5}
 
 - Przeglądarki desktopowe
 - Przeglądarki mobilne
 - Mobilne aplikacje hybrydowe
 - Mobilne aplikacje natywne
 
-#### Parametry
+#### Parametry {#parameters-5}
 -   **`tag`:**
     -   **Wymagany:** Tak
     -   **Typ:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje porównania/sprawdzania](./method-options#compare-check-options)
 
-#### Wynik:
+#### Wynik: {#output-5}
 
 Zobacz stronę [Wynik testu](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 Porównuje obraz całego ekranu z obrazem bazowym.
 
-#### Użycie
+#### Użycie {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support-6}
 
 - Przeglądarki desktopowe
 - Przeglądarki mobilne
 
-#### Parametry
+#### Parametry {#parameters-6}
 -   **`tag`:**
     -   **Wymagany:** Tak
     -   **Typ:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje porównania/sprawdzania](./method-options#compare-check-options)
 
-#### Wynik:
+#### Wynik: {#output-6}
 
 Zobacz stronę [Wynik testu](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 Porównuje obraz całego ekranu z liniami i punktami oznaczającymi elementy dostępne za pomocą klawisza Tab z obrazem bazowym.
 
-#### Użycie
+#### Użycie {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### Obsługa
+#### Obsługa {#support-7}
 
 - Przeglądarki desktopowe
 
-#### Parametry
+#### Parametry {#parameters-7}
 -   **`tag`:**
     -   **Wymagany:** Tak
     -   **Typ:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **Wymagany:** Nie
     -   **Typ:** obiekt opcji, zobacz [Opcje porównania/sprawdzania](./method-options#compare-check-options)
 
-#### Wynik:
+#### Wynik: {#output-7}
 
 Zobacz stronę [Wynik testu](./test-output#checkscreenelementfullpagescreen).

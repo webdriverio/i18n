@@ -10,7 +10,7 @@ description: "Comprendi l'output e le immagini prodotte dai metodi save e check 
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Questa opzione può essere impostata nelle [Opzioni del servizio](./service-options#enablelayouttesting) così come a livello di [Metodo](./method-options).
 
@@ -35,7 +35,7 @@ export const config = {
 
 L'output delle immagini per le [Opzioni del servizio](./service-options#enablelayouttesting) è uguale a quello del [Metodo](./method-options), vedi sotto.
 
-### Output delle immagini
+### Output delle immagini {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Output della console
+### Output della console {#console-output}
 
 I metodi `save(Screen/Element/FullPageScreen)` forniranno le seguenti informazioni dopo l'esecuzione del metodo:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Output delle immagini
+### Output delle immagini {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Output della console
+### Output della console {#console-output-1}
 
 Per impostazione predefinita, i metodi `check(Screen/Element/FullPageScreen)` forniranno solo una percentuale di mismatch come `1.23`, ma quando il plugin ha l'opzione `returnAllCompareData: true`, dopo l'esecuzione del metodo vengono fornite le seguenti informazioni:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Output delle immagini
+### Output delle immagini {#image-output-2}
 
 :::info
 Le immagini seguenti mostreranno solo le differenze risultanti dall'esecuzione dei comandi check. Viene mostrato solo il diff in un browser, ma l'output per Android e iOS è lo stesso.
@@ -299,7 +299,7 @@ Il testo del pulsante è stato modificato da `Get Started` a `Getting Started!` 
 
 </Tabs>
 
-## Block-Out
+## Block-Out {#block-outs}
 
 Qui troverai un esempio di output dei block-out in Android NativeWebScreenshot e iOS, in cui la barra di stato + indirizzo e la barra degli strumenti sono oscurate.
 

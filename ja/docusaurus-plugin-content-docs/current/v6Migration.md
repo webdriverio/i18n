@@ -51,7 +51,7 @@ WebdriverIO `v4`以前を使用している場合は、まず`v5`にアップグ
 
 これを完全に自動化されたプロセスにできれば理想的ですが、現実は異なります。セットアップは人それぞれ異なります。各ステップは、段階的な手順書というよりも、ガイダンスとして捉えてください。移行に関して問題がある場合は、遠慮なく[お問い合わせください](https://github.com/webdriverio/codemod/discussions/new)。
 
-## セットアップ
+## セットアップ {#setup}
 
 他の移行と同様に、WebdriverIOの[codemod](https://github.com/webdriverio/codemod)を使用できます。codemodをインストールするには、次を実行します：
 
@@ -59,7 +59,7 @@ WebdriverIO `v4`以前を使用している場合は、まず`v5`にアップグ
 npm install jscodeshift @wdio/codemod
 ```
 
-## WebdriverIOの依存関係をアップグレードする
+## WebdriverIOの依存関係をアップグレードする {#upgrade-webdriverio-dependencies}
 
 すべてのWebdriverIOのバージョンは互いに密接に結びついているため、常に特定のタグ（例：`6.12.0`）にアップグレードするのが最善です。`v5`から直接`v7`にアップグレードすることにした場合は、タグを省略してすべてのパッケージの最新バージョンをインストールできます。そのためには、`package.json`からWebdriverIO関連のすべての依存関係をコピーし、次のように再インストールします：
 
@@ -75,7 +75,7 @@ npm show webdriverio versions
 
 すべてのコアWebdriverIOパッケージについて、利用可能な最新のバージョン6をインストールするようにしてください。コミュニティパッケージについては、パッケージごとに異なる場合があります。ここでは、どのバージョンがまだv6と互換性があるかについて、変更履歴（changelog）を確認することをお勧めします。
 
-## 設定ファイルを変換する
+## 設定ファイルを変換する {#transform-config-file}
 
 最初のステップとしては、設定ファイルから始めるのが良いでしょう。すべての破壊的変更は、codemodを使用して完全に自動で解決できます：
 
@@ -89,7 +89,7 @@ codemodはまだTypeScriptプロジェクトをサポートしていません。
 
 :::
 
-## スペックファイルとページオブジェクトを更新する
+## スペックファイルとページオブジェクトを更新する {#update-spec-files-and-page-objects}
 
 すべてのコマンドの変更を更新するには、WebdriverIOコマンドを含むすべてのe2eファイルに対してcodemodを実行します。例：
 
@@ -99,7 +99,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v6 ./e2e/*
 
 以上です！これ以上の変更は必要ありません 🎉
 
-## まとめ
+## まとめ {#conclusion}
 
 このチュートリアルが、WebdriverIO `v6`への移行プロセスの一助となれば幸いです。`v7`への更新は破壊的変更がほとんどないため簡単なので、引き続き最新バージョンへのアップグレードを強くお勧めします。[v7へのアップグレード](v7-migration)の移行ガイドをご確認ください。
 

@@ -7,7 +7,7 @@ description: "Γράψτε οπτικά τεστ με Mocha, Jasmine ή Cucumber
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Υποστήριξη Πλαισίων Testrunner
+## Υποστήριξη Πλαισίων Testrunner {#testrunner-framework-support}
 
 Το `@wdio/visual-service` είναι ανεξάρτητο από το πλαίσιο εκτέλεσης τεστ (test-runner framework), πράγμα που σημαίνει ότι μπορείτε να το χρησιμοποιήσετε με όλα τα πλαίσια που υποστηρίζει το WebdriverIO, όπως:
 

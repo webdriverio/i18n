@@ -8,7 +8,7 @@ description: "تست دسترس‌پذیری TestMu AI (با نام قبلی Lam
 
 شما می‌توانید با استفاده از [تست دسترس‌پذیری TestMu AI](https://www.testmuai.com/support/docs/accessibility-automation-settings/) به‌راحتی تست‌های دسترس‌پذیری را در مجموعه تست‌های WebdriverIO خود ادغام کنید.
 
-## مزایای تست دسترس‌پذیری TestMu AI
+## مزایای تست دسترس‌پذیری TestMu AI {#advantages-of-testmu-ai-accessibility-testing}
 
 تست دسترس‌پذیری TestMu AI به شما کمک می‌کند تا مشکلات دسترس‌پذیری را در برنامه‌های وب خود شناسایی و برطرف کنید. مزایای کلیدی آن عبارتند از:
 
@@ -19,7 +19,7 @@ description: "تست دسترس‌پذیری TestMu AI (با نام قبلی Lam
 * پشتیبانی از چندین استاندارد WCAG (WCAG 2.0، WCAG 2.1، WCAG 2.2).
 * بینش‌های لحظه‌ای دسترس‌پذیری در داشبورد TestMu AI.
 
-## شروع کار با تست دسترس‌پذیری TestMu AI
+## شروع کار با تست دسترس‌پذیری TestMu AI {#get-started-with-testmu-ai-accessibility-testing}
 
 برای ادغام مجموعه تست‌های WebdriverIO خود با تست دسترس‌پذیری TestMu AI، این مراحل را دنبال کنید:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## گزینه‌های پیکربندی
+## گزینه‌های پیکربندی {#configuration-options}
 
 شیء `accessibilityOptions` از پارامترهای زیر پشتیبانی می‌کند:
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**: شامل کردن مشکلاتی که نیاز به بررسی دستی دارند (پیش‌فرض: `true`)
 
-## مشاهده گزارش‌های دسترس‌پذیری
+## مشاهده گزارش‌های دسترس‌پذیری {#viewing-accessibility-reports}
 
 پس از اتمام تست‌ها، می‌توانید گزارش‌های دقیق دسترس‌پذیری را در [داشبورد TestMu AI](https://automation.lambdatest.com/) مشاهده کنید:
 

@@ -4,11 +4,11 @@ title: MCP（模型上下文协议）
 description: "通过 WebdriverIO MCP 服务器让 AI 助手自动化操作浏览器和移动应用，包括安装、与 Claude 配合使用以及可用工具。"
 ---
 
-## 它能做什么？
+## 它能做什么？ {#what-can-it-do}
 
 WebdriverIO MCP 是一个 **Model Context Protocol (MCP) 服务器**，使 AI 助手能够自动化操作并与 Web 浏览器和移动应用程序进行交互。
 
-### 为什么选择 WebdriverIO MCP？
+### 为什么选择 WebdriverIO MCP？ {#why-webdriverio-mcp}
 
 -   **移动优先**：与仅支持浏览器的 MCP 服务器不同，WebdriverIO MCP 通过 Appium 支持 iOS 和 Android 原生应用自动化
 -   **跨平台选择器**：智能元素检测可自动生成多种定位策略（accessibility ID、XPath、UiAutomator、iOS predicates）
@@ -44,7 +44,7 @@ WebdriverIO MCP 是一个 **Model Context Protocol (MCP) 服务器**，使 AI �
 
 :::
 
-## 安装
+## 安装 {#installation}
 
 使用 `@wdio/mcp` 最简单的方式是通过 npx，无需任何本地安装：
 
@@ -58,7 +58,7 @@ npx @wdio/mcp
 npm install -g @wdio/mcp
 ```
 
-## 与 Claude 配合使用
+## 与 Claude 配合使用 {#usage-with-claude}
 
 要在 Claude 中使用 WebdriverIO MCP，请修改配置文件：
 
@@ -75,7 +75,7 @@ npm install -g @wdio/mcp
 
 添加配置后，重启你的客户端。WebdriverIO MCP 工具即可用于浏览器和移动自动化任务。
 
-### 与 Claude Code 配合使用
+### 与 Claude Code 配合使用 {#usage-with-claude-code}
 
 Claude Code 会自动检测 MCP 服务器。你可以在项目的 `.claude/settings.json` 或 `.mcp.json` 中进行配置。
 
@@ -85,9 +85,9 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 ```
 在 Claude Code 中运行 `/mcp` 命令进行验证。
 
-## 快速入门示例
+## 快速入门示例 {#quick-start-examples}
 
-### 浏览器自动化
+### 浏览器自动化 {#browser-automation}
 
 让 Claude 自动执行浏览器任务：
 
@@ -98,7 +98,7 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 "Find all visible links on the page"
 ```
 
-### 移动应用自动化
+### 移动应用自动化 {#mobile-app-automation}
 
 让 Claude 自动操作移动应用：
 
@@ -109,9 +109,9 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 "Take a screenshot of the current screen"
 ```
 
-## 功能
+## 功能 {#capabilities}
 
-### 浏览器自动化
+### 浏览器自动化 {#browser-automation-1}
 
 | 功能 | 描述 |
 |---------|-------------|
@@ -125,7 +125,7 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 | **设备模拟** | 在浏览器中模拟移动设备/平板视口（需要 BiDi） |
 | **脚本执行** | 在浏览器上下文中执行自定义 JavaScript |
 
-### Electron 自动化
+### Electron 自动化 {#electron-automation}
 
 | 功能 | 描述 |
 |---------|-------------|
@@ -135,7 +135,7 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 | **深度链接** | 通过正在运行的应用触发深度链接 |
 | **模拟** | 模拟 Electron API 函数（需要通过 `enable_tools` 启用 `mocks` 组） |
 
-### 移动应用自动化（iOS/Android）
+### 移动应用自动化（iOS/Android） {#mobile-app-automation-iosandroid}
 
 | 功能 | 描述 |
 |---------|-------------|
@@ -148,7 +148,7 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 | **权限** | 自动处理权限和弹窗 |
 | **脚本执行** | 执行 Appium 移动命令（pressKey、deepLink、shell 等） |
 
-### 云服务提供商
+### 云服务提供商 {#cloud-providers}
 
 | 功能 | 描述 |
 |---------|-------------|
@@ -160,14 +160,14 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 
 ## 前提条件 {#prerequisites}
 
-### 浏览器自动化
+### 浏览器自动化 {#browser-automation-2}
 
 -   必须安装 **Chrome、Firefox、Edge 或 Safari**
 -   WebdriverIO 会自动管理驱动程序
 
-### 移动自动化
+### 移动自动化 {#mobile-automation}
 
-#### iOS
+#### iOS {#ios}
 
 1. 从 Mac App Store **安装 Xcode**
 2. **安装 Xcode 命令行工具**：
@@ -189,7 +189,7 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 6. **对于模拟器**：打开 Xcode → Window → Devices and Simulators 来创建/管理模拟器
 7. **对于真机**：你需要设备的 UDID（40 个字符的唯一标识符）
 
-#### Android
+#### Android {#android}
 
 1. **安装 Android Studio** 并设置 Android SDK
 2. **设置环境变量**：
@@ -213,9 +213,9 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 6. 通过 Android Studio → Virtual Device Manager **创建模拟器**
 7. 在运行测试之前**启动模拟器**
 
-## 架构
+## 架构 {#architecture}
 
-### 工作原理
+### 工作原理 {#how-it-works}
 
 WebdriverIO MCP 充当 AI 助手与浏览器/移动自动化之间的桥梁：
 
@@ -235,22 +235,22 @@ WebdriverIO MCP 充当 AI 助手与浏览器/移动自动化之间的桥梁：
             └───────────────┘             └───────────────┘             └───────────────┘
 ```
 
-### 会话管理
+### 会话管理 {#session-management}
 
 -   **命名多会话**：在 `start_session` 或 `attach_session` 中为会话指定 `name`，当使用 `onExisting: "keep"` 启动时，它会与其他会话并行运行。如果不使用 `keep`，新会话将替换当前活动会话
 -   **目标指定**：除无会话工具（`start_session`、`attach_session`、`launch_chrome`、`list_apps`、`upload_app`、`query_docs`、`enable_tools`）外，每个工具都接受一个 `session` 参数，其值为会话名称或 ID。如果不提供，该工具将使用默认会话。当传入目标或存在多个活动会话时，结果会带有 `[session: name (id8)]` 前缀
 -   **会话状态**在各次工具调用之间全局保持
 -   **自动分离**：保留状态的会话（`noReset: true`）在关闭时会自动分离
 
-### 元素检测
+### 元素检测 {#element-detection}
 
-#### 浏览器（Web）
+#### 浏览器（Web） {#browser-web}
 
 -   使用经过优化的浏览器脚本查找所有可见、可交互的元素
 -   返回包含 CSS 选择器、ID、类名和 ARIA 信息的元素
 -   支持视口过滤和分页
 
-#### 移动端（原生应用）
+#### 移动端（原生应用） {#mobile-native-apps}
 
 -   使用高效的 XML 页面源码解析（仅需 2 次 HTTP 调用，而传统查询需要 600 次以上）
 -   针对 Android 和 iOS 的平台特定元素分类
@@ -261,11 +261,11 @@ WebdriverIO MCP 充当 AI 助手与浏览器/移动自动化之间的桥梁：
     -   XPath（完整版和简化版）
     -   UiAutomator（Android）/ Predicates（iOS）
 
-## 选择器语法
+## 选择器语法 {#selector-syntax}
 
 MCP 服务器支持多种选择器策略。详细文档请参阅 [选择器](./mcp/selectors)。
 
-### Web（CSS/XPath）
+### Web（CSS/XPath） {#web-cssxpath}
 
 ```
 # CSS 选择器
@@ -282,7 +282,7 @@ button=Exact Button Text
 a*=Partial Link Text
 ```
 
-### 移动端（跨平台）
+### 移动端（跨平台） {#mobile-cross-platform}
 
 ```
 # Accessibility ID（推荐 - 适用于 iOS 和 Android）
@@ -302,11 +302,11 @@ android=new UiSelector().text("Login")
 //XCUIElementTypeButton[@label="Login"]
 ```
 
-## 可用工具
+## 可用工具 {#available-tools}
 
 MCP 服务器提供 42 个用于浏览器、Electron 和移动自动化的工具。完整参考请参阅 [工具](./mcp/tools)，其中包括哪些工具在通过 `enable_tools` 启用对应组之前是隐藏的（参见 [工具可见性](./mcp/tools#tool-visibility)）。
 
-### 推荐工作流程
+### 推荐工作流程 {#recommended-workflow}
 
 1. 使用 `snapshot` 读取页面。其中的引用（例如 `e12`）可作为其他工具的选择器使用。
 2. 使用 `click_element`、`set_value` 或 `select_option` 对这些引用执行操作。
@@ -359,7 +359,7 @@ MCP 服务器提供 42 个用于浏览器、Electron 和移动自动化的工具
 | `upload_app` | cloud | 将 `.apk`/`.ipa` 上传到云服务提供商（`cloud-apps` 组） |
 | `enable_tools` | all | 显示一个或多个组中的隐藏工具 |
 
-## MCP 资源
+## MCP 资源 {#mcp-resources}
 
 除工具外，服务器还以 MCP 资源的形式公开实时会话状态。完整参考请参阅 [资源](./mcp/resources)。
 
@@ -386,17 +386,17 @@ MCP 服务器提供 42 个用于浏览器、Electron 和移动自动化的工具
 | `wdio://testmu/local-binary` | TestMu Tunnel 设置说明 |
 | `wdio://testingbot/local-binary` | TestingBot Tunnel 设置说明 |
 
-## 自动处理
+## 自动处理 {#automatic-handling}
 
-### 权限
+### 权限 {#permissions}
 
 默认情况下，MCP 服务器会自动授予应用权限（`autoGrantPermissions: true`），无需在自动化过程中手动处理权限对话框。
 
-### 系统弹窗
+### 系统弹窗 {#system-alerts}
 
 默认情况下，系统弹窗（如"是否允许通知？"）会被自动接受（`autoAcceptAlerts: true`）。也可以通过 `autoDismissAlerts: true` 配置为自动拒绝。
 
-## 传输方式
+## 传输方式 {#transport}
 
 默认情况下，服务器通过 **stdio** 运行（由 AI 客户端作为子进程启动）。对于不支持基于子进程的 MCP 的客户端（llama.cpp、Codex 安全模式），请使用 **HTTP 传输**：
 
@@ -406,7 +406,7 @@ npx @wdio/mcp --http --port 3000
 
 包括 `--allowedHosts` 和 `--allowedOrigins` 在内的完整选项请参阅 [传输方式](./mcp/transport)。
 
-## 性能优化
+## 性能优化 {#performance-optimization}
 
 MCP 服务器针对与 AI 助手的高效通信进行了优化：
 
@@ -416,7 +416,7 @@ MCP 服务器针对与 AI 助手的高效通信进行了优化：
 -   **视口过滤**：默认仅返回可见元素
 -   **分页**：可对大型元素列表进行分页以减小响应大小
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 所有工具都设计了健壮的错误处理机制：
 
@@ -424,59 +424,59 @@ MCP 服务器针对与 AI 助手的高效通信进行了优化：
 -   描述性的错误信息有助于诊断问题
 -   即使单个操作失败，会话状态也会被保留
 
-## 使用场景
+## 使用场景 {#use-cases}
 
-### 质量保证
+### 质量保证 {#quality-assurance}
 
 -   AI 驱动的测试用例执行
 -   基于截图的视觉回归测试
 -   通过无障碍树分析进行无障碍审计
 
-### 网页抓取与数据提取
+### 网页抓取与数据提取 {#web-scraping--data-extraction}
 
 -   浏览复杂的多页面流程
 -   从动态内容中提取结构化数据
 -   处理身份验证和会话管理
 
-### 移动应用测试
+### 移动应用测试 {#mobile-app-testing}
 
 -   跨平台测试自动化（iOS + Android）
 -   新用户引导流程验证
 -   深度链接和导航测试
 
-### 集成测试
+### 集成测试 {#integration-testing}
 
 -   端到端工作流测试
 -   API + UI 集成验证
 -   多平台一致性检查
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
-### 浏览器无法启动
+### 浏览器无法启动 {#browser-wont-start}
 
 -   确保已安装目标浏览器
 -   检查是否有其他进程占用了默认调试端口（9222）
 -   如果出现显示问题，请尝试无头模式
 
-### Appium 连接失败
+### Appium 连接失败 {#appium-connection-failed}
 
 -   确认 Appium 服务器正在运行（`appium`）
 -   检查 `appiumConfig` 中的 Appium 主机和端口
 -   确保已安装相应的驱动（`appium driver list`）
 
-### iOS 模拟器问题
+### iOS 模拟器问题 {#ios-simulator-issues}
 
 -   确保 Xcode 已安装并为最新版本
 -   检查模拟器是否可用（`xcrun simctl list devices`）
 -   对于真机，请确认 UDID 正确
 
-### Android 模拟器问题
+### Android 模拟器问题 {#android-emulator-issues}
 
 -   确保 Android SDK 配置正确
 -   确认模拟器正在运行（`adb devices`）
 -   检查是否已设置 `ANDROID_HOME` 环境变量
 
-## 资源
+## 资源 {#resources}
 
 -   [工具参考](./mcp/tools) - 可用工具的完整列表
 -   [资源参考](./mcp/resources) - 用于实时会话状态的 MCP 资源

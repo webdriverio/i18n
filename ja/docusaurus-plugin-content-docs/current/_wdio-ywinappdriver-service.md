@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 このサービスは、[WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html)でテストを実行する際に、ywinappdriver サーバーをシームレスに実行するのに役立ちます。子プロセスで[ywinappdriver](https://github.com/licanhua/YWinAppDriver)を起動します。
 
-## インストール
+## インストール {#installation}
 
 ```bash
 npm install wdio-ywinappdriver-service --save-dev
@@ -19,7 +19,7 @@ npm install wdio-ywinappdriver-service --save-dev
 
 `WebdriverIO`のインストール方法については[こちら](https://webdriver.io/docs/gettingstarted.html)をご覧ください。
 
-## 設定
+## 設定 {#configuration}
 
 このサービスを使用するには、サービス配列に`ywinappdriver`を追加する必要があります：
 
@@ -32,7 +32,7 @@ export.config = {
 };
 ```
 
-## オプション
+## オプション {#options}
 
 以下のオプションをwdio.conf.jsファイルに追加できます。サービスのオプションを定義するには、次のように`services`リストにサービスを追加する必要があります：
 
@@ -50,7 +50,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 ywinappdriver サーバーからのすべてのログを保存するパス。
 
@@ -70,7 +70,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 グローバルにインストールされているなど、独自のwinappdriver インストールを使用するには、起動するコマンドを指定します。
 
@@ -90,7 +90,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 `ywinappdriver`に直接渡される引数のリスト。
 

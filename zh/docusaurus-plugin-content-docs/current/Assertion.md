@@ -21,11 +21,11 @@ await expect(selectOptions).toHaveChildren({ gte: 1 })
 
 完整列表请参见[expect API 文档](/docs/api/expect-webdriverio)。
 
-## 软断言
+## 软断言 {#soft-assertions}
 
 WebdriverIO 从 expect-webdriver(5.2.0) 开始默认包含软断言。软断言允许您的测试在断言失败时继续执行。所有失败都会被收集并在测试结束时报告。
 
-### 使用方法
+### 使用方法 {#usage}
 
 ```js
 // 这些断言失败时不会立即抛出错误
@@ -36,13 +36,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## 从 Chai 迁移
+## 从 Chai 迁移 {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) 和 [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) 可以共存，通过一些小调整可以平滑过渡到 expect-webdriverio。如果您已升级到 WebdriverIO v6，那么默认情况下您可以直接使用 `expect-webdriverio` 的所有断言。这意味着在任何地方使用 `expect` 时，您都会调用 `expect-webdriverio` 断言。除非您将 [`injectGlobals`](/docs/configuration#injectglobals) 设置为 `false` 或明确地覆盖了全局 `expect` 以使用 Chai。在这种情况下，没有明确导入 expect-webdriverio 包，您将无法访问任何 expect-webdriverio 断言。
 
 本指南将展示如果 Chai 在本地被覆盖以及如果 Chai 在全局被覆盖时如何迁移的示例。
 
-### 本地
+### 本地 {#local}
 
 假设在文件中明确导入了 Chai，例如：
 
@@ -91,7 +91,7 @@ describe('Other element', () => {
 })
 ```
 
-### 全局
+### 全局 {#global}
 
 假设 `expect` 被全局覆盖以使用 Chai。为了使用 expect-webdriverio 断言，我们需要在 "before" 钩子中全局设置一个变量，例如：
 

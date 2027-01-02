@@ -6,11 +6,11 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 بسته به [نوع راه‌اندازی](/docs/setuptypes) (مثلاً استفاده از bindingهای خام پروتکل، WebdriverIO به‌عنوان بسته مستقل یا WDIO testrunner)، مجموعه متفاوتی از گزینه‌ها برای کنترل محیط در دسترس است.
 
-## گزینه‌های WebDriver
+## گزینه‌های WebDriver {#webdriver-options}
 
 گزینه‌های زیر هنگام استفاده از بسته پروتکل [`webdriver`](https://www.npmjs.com/package/webdriver) تعریف می‌شوند:
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ description: "همه گزینه‌های پیکربندی WebDriver، WebdriverI
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 اگر تست‌های وب یا native را روی دستگاه‌های موبایل اجرا می‌کنید، `capabilities` با پروتکل WebDriver تفاوت دارد. برای جزئیات بیشتر به [مستندات Appium](https://appium.io/docs/en/latest/guides/caps/) مراجعه کنید.
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ capabilityهایی را که می‌خواهید در نشست WebDriver خود 
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 گزینه‌های زیر (شامل گزینه‌های فهرست‌شده در بالا) را می‌توان با WebdriverIO در حالت مستقل استفاده کرد:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __نکته:__ این گزینه فقط در صورتی تأثیر دارد که 
 </Option>
 *(فقط برای vm و یا em/شبیه‌سازها، به‌جز `us-east-4` و `asia-south-2` که فقط دستگاه‌های واقعی را میزبانی می‌کنند)*
 
-## گزینه‌های Testrunner
+## گزینه‌های Testrunner {#testrunner-options}
 
 گزینه‌های زیر (شامل گزینه‌های فهرست‌شده در بالا) فقط برای اجرای WebdriverIO با WDIO testrunner تعریف شده‌اند:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ specها را برای اجرای تست تعریف کنید. می‌توانی�
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ specها را از اجرای تست مستثنی کنید. همه مسیرها 
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ specها را از اجرای تست مستثنی کنید. همه مسیرها 
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ specها را از اجرای تست مستثنی کنید. همه مسیرها 
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ __نکته:__ این عدد ممکن است تا `100` بالا باشد، زم�
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ __نکته:__ این عدد ممکن است تا `100` بالا باشد، زم�
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ snapshots: [
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ snapshots: [
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ snapshots: [
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ reporters: [
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ reporters: [
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ reporters: [
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ reporters: [
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ reporters: [
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ reporters: [
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ reporters: [
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ WDIO از `tsx` برای کامپایل فایل‌های TypeScript استفا�
 
 </Option>
 
-## هوک‌ها
+## هوک‌ها {#hooks}
 
 WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظیم کنید که در زمان‌های مشخصی از چرخه حیات تست فعال شوند. این امکان انجام اقدامات سفارشی را فراهم می‌کند (مثلاً گرفتن اسکرین‌شات در صورت شکست یک تست).
 
@@ -775,7 +775,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 
 **خطاهایی که هیچ تستی گزارش نمی‌کند:** با Jasmine و Cucumber، promiseی که در زمانی که هیچ تست یا stepی در حال اجرا نیست، پیش از پایان worker، reject می‌شود (برای مثال فرمانی بدون `await` در آخرین هوک `afterEach` یا در هوک `after`)، باعث شکست اجرا می‌شود و worker آن را با عنوان `Unhandled promise rejection that no test reports` لاگ می‌کند. worker ادامه می‌دهد، بنابراین reporterها همچنان گزارش‌های خود را می‌نویسند. اگر یک هوک منتظر آن promise باشد، worker ۶۰ ثانیه پس از آخرین فعالیت خود، باز هم همراه با گزارش‌هایش، پایان می‌یابد. خطایی که در زمانی که هیچ تست یا stepی در حال اجرا نیست (برای مثال در یک تایمر) پس از شروع تست‌ها پرتاب شود، worker را فوراً همراه با گزارش‌هایش پایان می‌دهد. وقتی worker به این شکل پایان می‌یابد، هوک‌هایی که هنوز اجرا نشده‌اند (برای مثال `after` یا `afterSession`) اجرا نمی‌شوند. پیش از شروع تست‌ها (در هوک‌های `beforeSession` و `before`، یا در حین شروع نشست)، یک خطای پرتاب‌شده worker را فوراً و بدون گزارش پایان می‌دهد، زیرا هنوز هیچ تستی اجرا نشده است، و promiseی که reject شود از قوانین بالا پیروی می‌کند. در حین اجرای تست‌های Mocha، خود Mocha این خطاها را مدیریت می‌کند: یک rejection مدیریت‌نشده را نادیده می‌گیرد و خطایی که پس از اجرا پرتاب شود worker را پایان می‌دهد. browser runner (`runner: 'browser'`) از این قوانین استفاده نمی‌کند.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 یک بار پیش از راه‌اندازی همه workerها اجرا می‌شود.
 
@@ -784,7 +784,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `config` (`object`): شیء پیکربندی WebdriverIO
 - `param` (`object[]`): فهرست جزئیات capabilityها
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 پیش از ایجاد یک فرایند worker اجرا می‌شود و می‌توان از آن برای مقداردهی اولیه سرویس خاص برای آن worker و همچنین تغییر محیط‌های اجرا به‌صورت ناهمگام استفاده کرد.
 
@@ -796,7 +796,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `args` (`object`): شیئی که پس از مقداردهی اولیه worker با پیکربندی اصلی ادغام می‌شود
 - `execArgv` (`string[]`): فهرست آرگومان‌های رشته‌ای ارسال‌شده به فرایند worker
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 درست پس از خروج یک فرایند worker اجرا می‌شود.
 
@@ -808,7 +808,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `retries` (`number`): تعداد تلاش‌های مجدد در سطح spec که طبق [_"افزودن تلاش مجدد به‌صورت جداگانه برای هر فایل spec"_](./Retry.md#add-retries-on-a-per-specfile-basis) تعریف شده‌اند
 - `signal` (`string`): سیگنالی که worker را خاتمه داده است، مثلاً `SIGSEGV`، یا `null` اگر خودش خارج شده باشد
 
-### beforeSession
+### beforeSession {#beforesession}
 
 درست پیش از مقداردهی اولیه نشست webdriver و فریم‌ورک تست اجرا می‌شود. به شما امکان می‌دهد پیکربندی‌ها را بسته به capability یا spec تغییر دهید.
 
@@ -818,7 +818,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `caps` (`object`): شامل capabilityهای نشستی که در worker ایجاد خواهد شد
 - `specs` (`string[]`): specهایی که در فرایند worker اجرا می‌شوند
 
-### before
+### before {#before}
 
 پیش از شروع اجرای تست اجرا می‌شود. در این نقطه به همه متغیرهای سراسری مانند `browser` دسترسی دارید. این مکان ایده‌آلی برای تعریف فرمان‌های سفارشی است.
 
@@ -828,7 +828,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `specs` (`string[]`): specهایی که در فرایند worker اجرا می‌شوند
 - `browser` (`object`): نمونه نشست مرورگر/دستگاه ایجادشده
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 هوکی که پیش از شروع suite اجرا می‌شود (فقط در Mocha/Jasmine)
 
@@ -836,7 +836,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 
 - `suite` (`object`): جزئیات suite
 
-### beforeHook
+### beforeHook {#beforehook}
 
 هوکی که *پیش از* شروع یک هوک درون suite اجرا می‌شود (مثلاً پیش از فراخوانی beforeEach در Mocha اجرا می‌شود)
 
@@ -845,7 +845,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `test` (`object`): جزئیات تست
 - `context` (`object`): context تست (نماینده شیء World در Cucumber)
 
-### afterHook
+### afterHook {#afterhook}
 
 هوکی که *پس از* پایان یک هوک درون suite اجرا می‌شود (مثلاً پس از فراخوانی afterEach در Mocha اجرا می‌شود)
 
@@ -855,7 +855,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `context` (`object`): context تست (نماینده شیء World در Cucumber)
 - `result` (`object`): نتیجه هوک (شامل ویژگی‌های `error`، `result`، `duration`، `passed`، `retries`)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 تابعی که پیش از یک تست اجرا می‌شود (فقط در Mocha، Jasmine و Vitest).
 
@@ -866,7 +866,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 
 در Mocha و Jasmine، پرتاب یک [`SevereServiceError`](./CustomServices.md#service-error-handling) در این هوک باعث شکست تست می‌شود: بدنه آن اجرا نمی‌شود، در حالی که `afterTest` همچنان با آن خطا فراخوانی می‌شود.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 پیش از اجرای یک فرمان WebdriverIO اجرا می‌شود. برای یک فرمان عنصر، پیش از آنکه WebdriverIO منتظر عنصر بماند اجرا می‌شود ([انتظار خودکار](./AutoWait.md) را ببینید).
 
@@ -875,7 +875,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `commandName` (`string`): نام فرمان
 - `args` (`*`): آرگومان‌هایی که فرمان دریافت می‌کند
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 پس از اجرای یک فرمان WebdriverIO اجرا می‌شود. برای یک فرمان عنصر، پس از انتظار برای عنصر اجرا می‌شود. وقتی WebdriverIO یک فرمان عنصر را دوباره تلاش می‌کند (مثلاً پس از یک عنصر stale)، هوک نتیجه یا خطای آخرین تلاش را دریافت می‌کند.
 
@@ -886,7 +886,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `result` (`*`): نتیجه فرمان
 - `error` (`Error`): شیء خطا در صورت وجود
 
-### afterTest
+### afterTest {#aftertest}
 
 تابعی که پس از پایان یک تست (در Mocha، Jasmine و Vitest) اجرا می‌شود. همچنین پس از اتمام مهلت زمانی یک تست نیز اجرا می‌شود. با Mocha، تست بعدی پس از پایان این هوک شروع می‌شود (Mocha حداکثر به اندازه یک مهلت زمانی دیگر تست منتظر آن می‌ماند، [مهلت‌های زمانی](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks) را ببینید).
 
@@ -903,7 +903,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 
 در Mocha و Jasmine، پرتاب یک [`SevereServiceError`](./CustomServices.md#service-error-handling) در این هوک باعث شکست تستی می‌شود که موفق بوده است، مثلاً اگر مرورگر در طول تست خطاهایی را لاگ کرده باشد. تستی که از قبل شکست خورده است خطای خودش را حفظ می‌کند و تست skip‌شده همچنان skip‌شده باقی می‌ماند. همه هوک‌های `afterTest` پیش از شکست خوردن تست فراخوانی می‌شوند، بنابراین همچنان `result.passed` را به‌صورت `true` دریافت می‌کنند.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 هوکی که پس از پایان suite اجرا می‌شود (فقط در Mocha/Jasmine)
 
@@ -911,7 +911,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 
 - `suite` (`object`): جزئیات suite
 
-### after
+### after {#after}
 
 پس از اتمام همه تست‌ها اجرا می‌شود. شما همچنان به همه متغیرهای سراسری تست دسترسی دارید.
 
@@ -921,7 +921,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `caps` (`object`): شامل capabilityهای نشستی که در worker ایجاد خواهد شد
 - `specs` (`string[]`): specهایی که در فرایند worker اجرا می‌شوند
 
-### afterSession
+### afterSession {#aftersession}
 
 درست پس از خاتمه نشست webdriver اجرا می‌شود.
 
@@ -931,7 +931,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `caps` (`object`): شامل capabilityهای نشستی که در worker ایجاد خواهد شد
 - `specs` (`string[]`): specهایی که در فرایند worker اجرا می‌شوند
 
-### onComplete
+### onComplete {#oncomplete}
 
 پس از خاموش شدن همه workerها و زمانی که فرایند در آستانه خروج است اجرا می‌شود. خطایی که در هوک onComplete پرتاب شود باعث شکست اجرای تست می‌شود.
 
@@ -942,7 +942,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `caps` (`object`): شامل capabilityهای نشستی که در worker ایجاد خواهد شد
 - `result` (`object`): شیء نتایج شامل نتایج تست
 
-### onReload
+### onReload {#onreload}
 
 هنگام وقوع یک refresh اجرا می‌شود.
 
@@ -951,7 +951,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `oldSessionId` (`string`): شناسه نشست قدیمی
 - `newSessionId` (`string`): شناسه نشست جدید
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 پیش از یک Feature در Cucumber اجرا می‌شود.
 
@@ -960,7 +960,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `uri` (`string`): مسیر فایل feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): شیء feature در Cucumber
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 پس از یک Feature در Cucumber اجرا می‌شود.
 
@@ -969,7 +969,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `uri` (`string`): مسیر فایل feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): شیء feature در Cucumber
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 پیش از یک Scenario در Cucumber اجرا می‌شود.
 
@@ -978,7 +978,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): شیء world شامل اطلاعات pickle و step تست
 - `context` (`object`): شیء World در Cucumber
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 پس از یک Scenario در Cucumber اجرا می‌شود.
 
@@ -991,7 +991,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `result.duration` (`number`): مدت زمان scenario بر حسب میلی‌ثانیه
 - `context` (`object`): شیء World در Cucumber
 
-### beforeStep
+### beforeStep {#beforestep}
 
 پیش از یک Step در Cucumber اجرا می‌شود.
 
@@ -1001,7 +1001,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): شیء scenario در Cucumber
 - `context` (`object`): شیء World در Cucumber
 
-### afterStep
+### afterStep {#afterstep}
 
 پس از یک Step در Cucumber اجرا می‌شود.
 
@@ -1015,7 +1015,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `result.duration` (`number`): مدت زمان scenario بر حسب میلی‌ثانیه
 - `context` (`object`): شیء World در Cucumber
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 هوکی که پیش از وقوع یک assertion در WebdriverIO اجرا می‌شود.
 
@@ -1026,7 +1026,7 @@ WDIO testrunner به شما امکان می‌دهد هوک‌هایی تنظی�
 - `params.expectedValue`: مقداری که به matcher ارسال می‌شود
 - `params.options`: گزینه‌های assertion
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 هوکی که پس از وقوع یک assertion در WebdriverIO اجرا می‌شود.
 

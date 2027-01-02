@@ -8,7 +8,7 @@ description: "Skicka DevTools-testresultat till en OpenTelemetry-backend som spa
 
 Paketet exporterar standard-OTLP/HTTP, så det fungerar med alla OTLP-backends. Exempelstacken använder Grafana med Tempo.
 
-## Installera
+## Installera {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` är ett valfritt peer-beroende till `@wdio/devtools-service`, med intervallet `>=1.0.0 <2`. Alternativet `otel` kräver `@wdio/devtools-service` 11.5.0 eller senare. Utan `@wdio/opentelemetry` loggar en inställning av `otel` meddelandet `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` och körningen fortsätter.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Ange tjänstealternativet `otel`. Det fungerar i `mode: 'trace'` och `mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - En misslyckad eller tidsutlöst överföring loggar bara en varning. Körningens slutkod ändras inte.
 - I `mode: 'live'` ignoreras alternativet med varningen `otel is ignored in live mode; use trace or telemetry`.
 
-### Telemetriläge
+### Telemetriläge {#telemetry-mode}
 
 `mode: 'telemetry'` skriver artefaktmanifestet och inga zippar. Du får ett rot-span per försök, utan åtgärds-spans och utan `devtools.failed_action`. Använd det när resultaten är allt du behöver. `traceZips` har ingen effekt där, och tjänsten varnar `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## Konfigurera collectorn
+## Konfigurera collectorn {#configure-the-collector}
 
 Collectorn konfigureras med de vanliga OpenTelemetry-variablerna, som läses från `process.env`:
 
@@ -74,7 +74,7 @@ Under GitHub Actions och GitLab CI läggs pipeline och gren till som resursattri
 
 Om processen som startar körningen har en `TRACEPARENT`-variabel, vilket ett CI-jobb kan sätta, ansluter varje försök till den tracen som ett underordnat span till CI-spannet, så att hela jobbet blir en enda trace. En ogiltig `TRACEPARENT` loggas och ignoreras.
 
-## Nightwatch och Selenium
+## Nightwatch och Selenium {#nightwatch-and-selenium}
 
 Ingen av dem har ett `otel`-alternativ. Spela in ett manifest under körningen och skicka det sedan med CLI:t.
 
@@ -103,7 +103,7 @@ Globmönstret fångar även upp manifest som tidigare körningar lämnat i `test
 
 Ett oläsbart eller ogiltigt manifest stoppar hela överföringen innan något exporteras, och CLI:t avslutas med en slutkod som inte är noll.
 
-## Uppspelningslänkar
+## Uppspelningslänkar {#replay-links}
 
 Ladda upp `test-results/` till bucketen med mappstrukturen intakt. En zips `devtools.artifact.url` är bas-URL:en med zippens sökväg, relativ till manifestets mapp, tillagd. En query på basen, till exempel en SAS-token för hela containern, finns kvar på varje länk. Endast det sista försöket får `devtools.artifact.url`.
 
@@ -113,7 +113,7 @@ Ladda upp `test-results/` till bucketen med mappstrukturen intakt. En zips `devt
 Bas-URL:ens query exporteras i varje `devtools.artifact.url`-attribut. Använd en token med container-omfattning, aldrig en försignerad URL per objekt, som inte kan användas som bas. Överföringen lägger inte till någon egen maskering: span-text maskeras endast där `maskInputs` och `secrets` redan täckte den i manifestet och zipparna. Följande exporteras: meddelanden för misslyckade tester och misslyckade åtgärder, varje åtgärds titel och selektor (med `traceZips` / `--trace-zips`), sökvägar för misslyckade förfrågningar och konsoltext (med `--console-messages`). Alla som kan nå bucketen kan ladda ner dess zippar utan inloggningsuppgifter. Zippar innehåller det som körningen skrev in och visade, och `maskInputs` och `secrets` maskerar bara det de täcker ([Maskering av hemligheter](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## Prova lokalt
+## Prova lokalt {#try-it-locally}
 
 [o11y-exemplet](https://github.com/webdriverio/devtools/tree/main/examples/o11y) i devtools-repot kör hela stacken. Från dess mapp:
 
@@ -129,7 +129,7 @@ Använd `127.0.0.1`, inte `localhost`. Portarna är:
 
 Öppna dashboarden "WebdriverIO DevTools - Test Results". Dess paneler är Results by status, Test executions, Failures, Flaky (endast omförsök inom processen), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) och Test results. Kolumnen Replay öppnar zippar via variabeln `player_base`, som har standardvärdet `https://trace.webdriver.io`. Panelen Flaky räknar varje test som lyckades efter ett omförsök, inklusive omkörningar via `specFileRetries`, trots att dess titel och beskrivning säger endast inom processen. Ställ in dashboardens tidsintervall till när testerna kördes; standard är de senaste 6 timmarna.
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: installera paketet. Se [Installera](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: höj `pushTimeoutMs`, eller kontrollera collectorn. Om överföringen körs igen skickas hela uppsättningen på nytt.
@@ -137,7 +137,7 @@ Använd `127.0.0.1`, inte `localhost`. Portarna är:
 - `wdio-otel: export failed: ...`: CLI:t kunde inte exportera spans, så collectorn accepterade inte en batch. Åtgärda collectorn och kör överföringen igen.
 - `Could not open the trace URL: Only https URLs can be opened`: zippen ligger i en `http`-bucket. Använd en `https`-bucket, eller ladda ner zippen lokalt.
 
-## Referens
+## Referens {#reference}
 
 Attributtabellen finns i [paketets README](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). Dessa nycklar är mest användbara när du söker bland körningar:
 

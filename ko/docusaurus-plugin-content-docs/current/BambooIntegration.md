@@ -45,7 +45,7 @@ module.exports = {
 
 이제 테스트가 작성되어 있고, 결과가 ```./testresults/``` 폴더에 생성되며, Bamboo가 실행 중이라고 가정하겠습니다.
 
-## Bamboo에 테스트 통합하기
+## Bamboo에 테스트 통합하기 {#integrate-your-tests-in-bamboo}
 
 1. Bamboo 프로젝트를 엽니다
     > 새 플랜을 생성하고, 리포지토리를 연결한 다음(항상 리포지토리의 최신 버전을 가리키도록 하세요) 스테이지를 생성합니다
@@ -72,15 +72,15 @@ module.exports = {
 
 위의 *고난도 작업*이 완료되면 플랜을 활성화하고 실행하세요. 최종 결과는 다음과 같습니다:
 
-## 성공한 테스트
+## 성공한 테스트 {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## 실패한 테스트
+## 실패한 테스트 {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## 실패 후 수정됨
+## 실패 후 수정됨 {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

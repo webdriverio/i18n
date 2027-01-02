@@ -8,7 +8,7 @@ description: "Envoyez les résultats de tests DevTools vers un backend OpenTelem
 
 Le package exporte en OTLP/HTTP standard, il fonctionne donc avec n'importe quel backend OTLP. La stack d'exemple utilise Grafana avec Tempo.
 
-## Installation
+## Installation {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` est une dépendance peer optionnelle de `@wdio/devtools-service`, dans la plage `>=1.0.0 <2`. L'option `otel` nécessite `@wdio/devtools-service` 11.5.0 ou une version ultérieure. Sans `@wdio/opentelemetry`, définir `otel` affiche `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` et l'exécution continue.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Définissez l'option de service `otel`. Elle fonctionne en `mode: 'trace'` et en `mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - Un envoi en échec ou ayant expiré n'affiche qu'un avertissement. Le code de sortie de l'exécution ne change pas.
 - En `mode: 'live'`, l'option est ignorée avec l'avertissement `otel is ignored in live mode; use trace or telemetry`.
 
-### Mode télémétrie
+### Mode télémétrie {#telemetry-mode}
 
 `mode: 'telemetry'` écrit le manifeste d'artefacts et aucun zip. Vous obtenez un span racine par tentative, sans spans d'action ni `devtools.failed_action`. Utilisez-le lorsque seuls les résultats vous intéressent. `traceZips` n'a alors aucun effet, et le service affiche l'avertissement `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## Configurer le collecteur
+## Configurer le collecteur {#configure-the-collector}
 
 Le collecteur se configure avec les variables OpenTelemetry standard, lues depuis `process.env` :
 
@@ -74,7 +74,7 @@ Sous GitHub Actions et GitLab CI, le pipeline et la branche sont ajoutés automa
 
 Si le processus qui démarre l'exécution possède une variable `TRACEPARENT`, comme peut en définir un job CI, chaque tentative rejoint cette trace en tant qu'enfant du span CI, de sorte que tout le job forme une seule trace. Un `TRACEPARENT` invalide est journalisé et ignoré.
 
-## Nightwatch et Selenium
+## Nightwatch et Selenium {#nightwatch-and-selenium}
 
 Aucun des deux ne dispose d'une option `otel`. Enregistrez un manifeste pendant l'exécution, puis envoyez-le avec la CLI.
 
@@ -103,7 +103,7 @@ Le glob récupère aussi les manifestes laissés dans `test-results/` par des ex
 
 Un manifeste illisible ou invalide interrompt tout l'envoi avant que quoi que ce soit ne soit exporté, et la CLI se termine avec un code non nul.
 
-## Liens de relecture
+## Liens de relecture {#replay-links}
 
 Téléversez `test-results/` dans le bucket en conservant sa structure de dossiers. Le `devtools.artifact.url` d'un zip correspond à l'URL de base à laquelle est ajouté le chemin du zip, relatif au dossier du manifeste. Une query sur la base, comme un jeton SAS valable pour tout le conteneur, est conservée sur chaque lien. Seule la tentative finale reçoit `devtools.artifact.url`.
 
@@ -113,7 +113,7 @@ L'envoi lit les zips depuis le disque, il n'attend donc pas le téléversement. 
 La query de l'URL de base est exportée dans chaque attribut `devtools.artifact.url`. Utilisez un jeton limité au conteneur, jamais une URL pré-signée par objet, qui ne peut pas servir de base. L'envoi n'ajoute aucun masquage propre : le texte des spans n'est masqué que là où `maskInputs` et `secrets` l'ont déjà couvert dans le manifeste et les zips. Sont exportés : les messages des tests et actions en échec, le titre et le sélecteur de chaque action (avec `traceZips` / `--trace-zips`), les chemins des requêtes en échec et le texte de la console (avec `--console-messages`). Toute personne pouvant accéder au bucket peut télécharger ses zips sans identifiants. Les zips contiennent ce que l'exécution a saisi et affiché, et `maskInputs` et `secrets` ne masquent que ce qu'ils couvrent ([Masquage des secrets](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## Essayer en local
+## Essayer en local {#try-it-locally}
 
 L'[exemple o11y](https://github.com/webdriverio/devtools/tree/main/examples/o11y) du dépôt devtools exécute toute la stack. Depuis son dossier :
 
@@ -129,7 +129,7 @@ Utilisez `127.0.0.1`, pas `localhost`. Les ports sont :
 
 Ouvrez le tableau de bord « WebdriverIO DevTools - Test Results ». Ses panneaux sont Results by status, Test executions, Failures, Flaky (relances en cours de processus uniquement), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) et Test results. La colonne Replay ouvre les zips à l'adresse de la variable `player_base`, qui vaut par défaut `https://trace.webdriver.io`. Le panneau Flaky compte tous les tests ayant réussi après une relance, y compris les réexécutions `specFileRetries`, bien que son titre et sa description indiquent uniquement les relances en cours de processus. Réglez la plage temporelle du tableau de bord sur la période d'exécution des tests ; elle correspond par défaut aux 6 dernières heures.
 
-## Dépannage
+## Dépannage {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` : installez le package. Voir [Installation](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete` : augmentez `pushTimeoutMs`, ou vérifiez le collecteur. Relancer l'envoi renvoie l'ensemble complet.
@@ -137,7 +137,7 @@ Ouvrez le tableau de bord « WebdriverIO DevTools - Test Results ». Ses panneau
 - `wdio-otel: export failed: ...` : la CLI n'a pas pu exporter les spans, le collecteur n'a donc pas accepté un lot. Corrigez le collecteur et relancez l'envoi.
 - `Could not open the trace URL: Only https URLs can be opened` : le zip se trouve sur un bucket `http`. Utilisez un bucket `https`, ou téléchargez le zip en local.
 
-## Référence
+## Référence {#reference}
 
 La table des attributs se trouve dans le [README du package](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). Ces clés sont les plus utiles pour interroger les exécutions :
 

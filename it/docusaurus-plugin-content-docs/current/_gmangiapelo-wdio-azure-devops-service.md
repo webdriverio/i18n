@@ -21,7 +21,7 @@ Funzionalità principali:
 * Supporto per più suite
 
 
-## Installazione
+## Installazione {#installation}
 
 Installa questo modulo localmente con il seguente comando da utilizzare come dipendenza (di sviluppo):
 
@@ -32,13 +32,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 Le istruzioni su come installare `WebdriverIO` si trovano [qui.](https://webdriver.io/docs/gettingstarted)
 
-## Utilizzo
+## Utilizzo {#usage}
 
 > _wdio-azure-devops-service_ supporta **NodeJS 8 o versioni successive**
 
 > _wdio-azure-devops-service_ supporta **commonjs** ed **esm**
 
-### Configurazione
+### Configurazione {#configuration}
 
 Poiché `@gmangiapelo/wdio-azure-devops-service` è un servizio, puoi configurarlo nel tuo file `wdio.conf.js` come segue
 
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### Configurazione del caso di test
+### Configurazione del caso di test {#test-case-setup}
 
 I tuoi test WDIO dovrebbero includere l'ID del tuo caso di test Azure. Assicurati che gli ID dei tuoi casi di test siano distinti dai titoli dei test:
 
@@ -95,16 +95,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Esempio di report Azure DevOps
+### Esempio di report Azure DevOps {#azure-devops-report-example}
 
 Questo è un esempio dei risultati pubblicati su AZ Test Plans durante una sessione di test
 ![Esempio AzureDevops Test Plans](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## Opzioni del servizio
+## Opzioni del servizio {#service-options}
 
-### pat
+### pat {#pat}
 
 Il Personal Access Token generato in Azure DevOps con i permessi API impostati.
 
@@ -114,7 +114,7 @@ Tipo: `string`
 
 Obbligatorio: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 L'URL base della tua istanza Azure DevOps.
 
@@ -124,7 +124,7 @@ Tipo: `string`
 
 Obbligatorio: `true`
 
-### projectId
+### projectId {#projectid}
 
 L'ID del progetto in Azure DevOps.
 
@@ -136,7 +136,7 @@ Tipo: `string`
 
 Obbligatorio: `true`
 
-### planId
+### planId {#planid}
 
 L'ID del test plan che puoi recuperare nella sezione Azure DevOps Test Plan.
 
@@ -146,7 +146,7 @@ Tipo: `integer`
 
 Obbligatorio: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 L'ID della suite che puoi recuperare nella sezione Azure DevOps Test Plan, in caso di suite annidate, ottieni l'ID della suite principale, il servizio itera su tutte le suite figlie.
 
@@ -156,7 +156,7 @@ Tipo: `integer`
 
 Obbligatorio: `true`
 
-### runName
+### runName {#runname}
 
 Un nome descrittivo per la sessione di test.
 
@@ -166,7 +166,7 @@ Tipo: `string`
 
 Obbligatorio: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 Espressione regolare personalizzata per abbinare il testCaseId dal tag o dal titolo del caso di test.
 
@@ -176,5 +176,5 @@ Predefinito: `"@?[cC](https://github.com/gianlucamangiapelo/wdio-azure-devops-se
 
 Obbligatorio: `false`
 
-## Autore
+## Autore {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

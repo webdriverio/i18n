@@ -6,7 +6,7 @@ description: "Appium மற்றும் Mac2 driver-ஐப் பயன்ப
 
 WebdriverIO, [Appium](https://appium.io/) பயன்படுத்தி எந்தவொரு MacOS பயன்பாட்டையும் தானியக்கமாக்க முடியும். உங்களுக்குத் தேவையானது, உங்கள் கணினியில் நிறுவப்பட்ட [XCode](https://developer.apple.com/xcode/), dependency-ஆக நிறுவப்பட்ட Appium மற்றும் [Mac2 Driver](https://appium.github.io/appium-mac2-driver/), மற்றும் சரியாக அமைக்கப்பட்ட capabilities மட்டுமே.
 
-## தொடங்குதல்
+## தொடங்குதல் {#getting-started}
 
 புதிய WebdriverIO project-ஐத் தொடங்க, இதை இயக்கவும்:
 
@@ -22,7 +22,7 @@ Configuration wizard தேவையான அனைத்து Appium packages
 
 அவ்வளவுதான் 🎉
 
-## எடுத்துக்காட்டு
+## எடுத்துக்காட்டு {#example}
 
 Calculator பயன்பாட்டைத் திறந்து, ஒரு கணக்கீட்டைச் செய்து, அதன் முடிவைச் சரிபார்க்கும் ஒரு எளிய test இப்படி இருக்கலாம்:
 
@@ -40,6 +40,6 @@ describe('My Login application', () => {
 
 __குறிப்பு:__ `'appium:bundleId': 'com.apple.calculator'` என்பது capability option-ஆக வரையறுக்கப்பட்டிருந்ததால், session-இன் தொடக்கத்திலேயே calculator app தானாகத் திறக்கப்பட்டது. Session-இன் போது எப்போது வேண்டுமானாலும் நீங்கள் apps-க்கு இடையே மாறலாம்.
 
-## மேலும் தகவல்
+## மேலும் தகவல் {#more-information}
 
 MacOS-இல் testing செய்வது தொடர்பான குறிப்பிட்ட விவரங்களுக்கு, [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) project-ஐப் பார்க்குமாறு பரிந்துரைக்கிறோம்.

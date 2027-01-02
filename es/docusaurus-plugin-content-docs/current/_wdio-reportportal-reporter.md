@@ -12,7 +12,7 @@ custom_edit_url: https://github.com/borisosipov/wdio-reportportal-reporter/edit/
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > Un plugin reportador de WebdriverIO para informar resultados a Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## Instalación
+## Instalación {#installation}
 
 La forma más sencilla es mantener `wdio-reportportal-reporter` y `wdio-reportportal-service` como una devDependency en tu `package.json`.
 
@@ -27,7 +27,7 @@ La forma más sencilla es mantener `wdio-reportportal-reporter` y `wdio-reportpo
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí](https://webdriver.io/docs/gettingstarted.html).
 
-## Configuración
+## Configuración {#configuration}
 
 Configura el directorio de salida en tu archivo wdio.conf.js:
 
@@ -89,7 +89,7 @@ Los métodos de la API pueden ser accedidos usando:
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Descripción de métodos
+### Descripción de métodos {#methods-description}
 
 * `reporter.addAttribute({key, value})` – añadir un atributo a la prueba actual.
   * `key` (*string*, opcional) -  clave del atributo. Debe ser una cadena no vacía.
@@ -190,7 +190,7 @@ exports.config = {
 }
 ```
 
-## Obtener enlace a la página de lanzamiento de la interfaz de usuario de Report Portal
+## Obtener enlace a la página de lanzamiento de la interfaz de usuario de Report Portal {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -217,7 +217,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Reportar prueba a un lanzamiento existente
+## Reportar prueba a un lanzamiento existente {#reporting-test-to-existing-launch}
 
 Si quieres reportar una prueba a un lanzamiento activo existente, puedes pasarlo al reportador mediante la variable de entorno `REPORT_PORTAL_LAUNCH_ID`
 Eres responsable de finalizar el lanzamiento, así como de iniciar dicho lanzamiento.
@@ -227,6 +227,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## Licencia
+## Licencia {#license}
 
 Este proyecto está licenciado bajo la Licencia MIT - consulta el archivo [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) para más detalles

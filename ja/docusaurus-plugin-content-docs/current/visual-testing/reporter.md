@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # 使用方法
 
-## ビジュアルレポートのビルド
+## ビジュアルレポートのビルド {#building-the-visual-report}
 
 ビジュアルテストを実行して`output.json`ファイルが生成されたら、CLIまたは対話型プロンプトのいずれかを使用してビジュアルレポートをビルドできます。
 
-### CLIの使用
+### CLIの使用 {#cli-usage}
 
 次のCLIコマンドを実行してレポートを生成できます：
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### 必須オプション：
+#### 必須オプション： {#required-options}
 
 -   `--jsonOutput`：Visual Testingサービスによって生成された`output.json`ファイルへの相対パスです。このパスは、コマンドを実行するディレクトリからの相対パスです。
 -   `--reportFolder`：生成されたレポートを保存する相対ディレクトリです。このパスも、コマンドを実行するディレクトリからの相対パスです。
 
-#### オプション：
+#### オプション： {#optional-options}
 
 -   `--logLevel`：`debug`に設定すると詳細なログが出力され、特にトラブルシューティングに役立ちます。
 
-#### 例
+#### 例 {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### レポートの表示
+#### レポートの表示 {#viewing-the-report}
 
 :::warning
 **ローカルサーバーから配信せずに**`path/to/report/index.html`をブラウザで直接開いても、**動作しません**。
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 表示されたURLをブラウザで開くと、レポートを確認できます。
 
-### 対話型プロンプトの使用
+### 対話型プロンプトの使用 {#using-interactive-prompts}
 
 別の方法として、次のコマンドを実行し、プロンプトに回答することでレポートを生成することもできます：
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### レポートの表示
+#### レポートの表示 {#viewing-the-report-1}
 
 :::warning
 **ローカルサーバーから配信せずに**`path/to/report/index.html`をブラウザで直接開いても、**動作しません**。

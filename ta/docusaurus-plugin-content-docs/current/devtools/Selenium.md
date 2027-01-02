@@ -15,7 +15,7 @@ JavaScript, **Mocha**, **Jest**, **Cucumber** அல்லது ஒரு ச�
 
 கீழே உள்ள tabs-இல் உங்கள் மொழியைத் தேர்ந்தெடுங்கள். அந்தத் தேர்வு பக்கம் முழுவதும் தொடரும்.
 
-## நிறுவுதல்
+## நிறுவுதல் {#installation}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -48,7 +48,7 @@ pip இதை உங்களுக்காகச் செய்ய முட�
 </TabItem>
 </Tabs>
 
-## அமைப்பு
+## அமைப்பு {#setup}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -57,7 +57,7 @@ pip இதை உங்களுக்காகச் செய்ய முட�
 
 கீழே உள்ள ஒவ்வொரு தொகுதியும் `DevTools.configure(...)` அழைப்பு உட்பட, **முழுமையான, நேரடியாக நகலெடுத்து ஒட்டக்கூடிய எடுத்துக்காட்டு** ஆகும். நீங்கள் பயன்படுத்தும் runner-ஐத் தேர்ந்தெடுத்து, snippet-ஐ உங்கள் project-இல் சேர்த்து இயக்குங்கள்.
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > மாற்று வழி: ஒவ்வொரு கோப்பிலும் import செய்வதைத் தவிர்த்து, `mocha --require @wdio/selenium-devtools` மூலம் முழு run-க்கும் plugin-ஐ ஒருமுறை மட்டும் load செய்யலாம். இயல்புநிலை அல்லாத விருப்பத்தேர்வுகள் வேண்டுமெனில், எங்காவது ஒருமுறை `DevTools.configure(...)` அழைப்பது இன்னும் தேவை.
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ describe('login flow', () => {
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 Cucumber-இன் பிரிக்கப்பட்ட அமைப்பு முறையில் மூன்று சிறிய கோப்புகள் தேவை: plugin-ஐ load செய்ய ஒன்று, World/hooks-க்கு ஒன்று, step definitions-க்கு ஒன்று.
 
@@ -223,7 +223,7 @@ After(async function () {
 cucumber-js --config cucumber.json
 ```
 
-### சாதாரண Node script (test runner இல்லாமல்)
+### சாதாரண Node script (test runner இல்லாமல்) {#plain-node-script-no-test-runner}
 
 `node tests/google.test.js`-ஐ நேரடியாக இயக்கினால், plugin தானாக hook செய்ய எந்த runner-உம் இருக்காது. இயல்பாக, முழு script-ஐயும் குறிக்கும் ஒரே ஒரு "Selenium Session" சோதனை dashboard-இல் தோன்றும். Script முடியும்போது அது passed என மூடப்படும் (அல்லது ஏற்கனவே இருந்த நிலையையே தக்கவைக்கும்). அதன் suite-உம் இறுதிசெய்யப்படும், எனவே run முடிந்ததாக dashboard காட்டும். ஒரு driver-ஐ quit செய்துவிட்டு இன்னொன்றை உருவாக்கும் script-உம் அதே ஒரு சோதனையாகவே கணக்கிடப்படும். பெயரிடப்பட்ட சோதனை எல்லை வேண்டுமெனில், உங்கள் வேலையைச் சுற்றி `DevTools.startTest` / `endTest` ஐ அழையுங்கள். `startTest` மூலம் திறக்கப்பட்ட சோதனையை, script முடியும்போது அல்ல, நீங்கள் அழைக்கும் `endTest` தான் மூடும்:
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 உங்கள் சோதனைக் கோப்புகளில் எதையும் சேர்க்க வேண்டியதில்லை. Plugin தானாகக் கண்டறியப்படும், ஒரு flag மூலம் அந்த run-க்கு அது இயக்கப்படும்:
 
@@ -300,7 +300,7 @@ Capture எப்போதும் நீங்களாக இயக்கி�
 
 நேரலை mode-இல் dashboard ஒரு தனி browser window-இல் திறக்கும். என்ன நடந்தது என்பதை நீங்கள் ஆய்வு செய்ய வசதியாக, **run முடிந்த பிறகும் அது திறந்தே இருக்கும்**. முடிக்க அதை மூடுங்கள் (அல்லது `Ctrl-C` அழுத்துங்கள்). நீங்கள் இயக்கியிருந்தாலும் இரண்டு வகை runs capture செய்யப்படாது: எதுவும் இயங்காத `--collect-only`, மற்றும் எந்தச் சோதனையையும் சேகரிக்காத run. இல்லையெனில், தவறாகத் தட்டச்சு செய்யப்பட்ட ஒரு path உங்கள் terminal-ஐ ஒரு காலியான dashboard-இல் நிறுத்தி வைத்துவிடும்.
 
-### சாதாரண Python script (test runner இல்லாமல்)
+### சாதாரண Python script (test runner இல்லாமல்) {#plain-python-script-no-test-runner}
 
 உங்கள் தற்போதைய Selenium code-ஐச் சுற்றி இரண்டு வரிகள் போதும்:
 
@@ -322,13 +322,13 @@ devtools.disable()
 
 Backend-ஐத் தொடங்கவோ அடையவோ முடியவில்லையெனில், `enable()` ஒரு எச்சரிக்கையைப் பதிவு செய்து `None`-ஐத் திருப்பித் தரும். Capture தவிர்க்கப்படும், ஆனால் உங்கள் சோதனைகள் தொடர்ந்து இயங்கும். Dashboard இல்லாதது ஒருபோதும் suite-ஐத் தோல்வியடையச் செய்யாது.
 
-### இணை runs (`pytest -n`)
+### இணை runs (`pytest -n`) {#parallel-runs-pytest--n}
 
 **pytest-xdist கூடுதல் configuration இல்லாமலேயே வேலை செய்யும்.** ஒரே run-க்குத் தகவல் அனுப்பும் ஒவ்வொரு process-உம் ஒரே run id-ஐப் பகிர வேண்டும். இல்லையெனில், ஒவ்வொரு இணைப்பையும் backend ஒரு புதிய run ஆகக் கருதி, முந்தையது capture செய்தவற்றை அழித்துவிடும். xdist உடன் அவை ஒரே id-ஐப் பகிர்கின்றன: plugin **controller**-இலும் load ஆகிறது. அங்கே capture-ஐ இயக்கும்போது, xdist எந்த worker-ஐயும் உருவாக்குவதற்கு முன்பே id தீர்மானிக்கப்படுகிறது. Workers child processes என்பதால், அவை அதைப் பெற்றுக்கொள்கின்றன.
 
 உண்மையிலேயே தனித்தனி runs ஆகக் கருதப்படுபவை: இரண்டு சுயாதீன `pytest` அழைப்புகள், அல்லது environment இல்லாமல் தொடங்கப்பட்ட ஒரு worker. அத்தகைய processes-ஐ ஒரே run-இல் இணைக்க `DEVTOOLS_RUN_ID`-ஐ நீங்களே export செய்யுங்கள்.
 
-### Run கட்டுப்பாடுகள் (Run, Rerun, Run-all)
+### Run கட்டுப்பாடுகள் (Run, Rerun, Run-all) {#run-controls-run-rerun-run-all}
 
 மூன்றும் pytest-இன் கீழும், சாதாரண script-க்கும் வேலை செய்யும். Rerun என்பது இயங்கிக்கொண்டிருக்கும் process-க்கு அனுப்பப்படும் செய்தி அல்ல. தொடக்கத்தில் adapter வெளியிடும் command-இலிருந்து backend ஒரு புதிய process-ஐ உருவாக்குகிறது. Backend நிறைவேற்ற முடியாத கட்டுப்பாடு, காரணத்துடன் முடக்கப்பட்டே இருக்கும்.
 
@@ -339,7 +339,7 @@ Backend-ஐத் தொடங்கவோ அடையவோ முடியவ
 
 இரண்டு வரம்புகள் உள்ளன: நீங்கள் இணைந்தபோது ஏற்கனவே இயங்கிக்கொண்டிருந்த dashboard, தான் தொடங்கப்பட்ட directory-யையே வைத்திருக்கும். `pytest -n`-இன் கீழ், dashboard-இன் நிலை கடைசியாக இணைந்த worker-க்கே சொந்தமாகும்.
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 தோல்வியடைந்த வரிசையில், Rerun-க்கு அருகில் இரண்டாவது பொத்தான் ஒன்று இருக்கும். அது அந்த முயற்சியின் snapshot-ஐ எடுத்து, சோதனையை மீண்டும் இயக்கும். பிறகு **Compare** tab இரண்டையும் ஒப்பிட்டுக் காட்டும்: commands, console மற்றும் network ஆகியவை பக்கவாட்டில் காட்டப்படும். Rerun தொடங்குவதற்கு முன்பே snapshot எடுக்கப்படுகிறது. புதிய run இணைந்த பிறகு preserve செய்ய முயன்றால் அது மறுக்கப்படும் (HTTP 409). சாதாரண Rerun ஒவ்வொரு baseline-ஐயும் நீக்கிவிடும், எனவே வழக்கமான rerun-க்குப் பிறகு Compare tab மறைந்துவிடும்.
 
@@ -474,7 +474,7 @@ DevTools.configure({
 
 Trace mode-இல் backend port-bind, UI window மற்றும் `screencast` விருப்பத்தேர்வு அனைத்தும் தவிர்க்கப்படும். முழு அம்சக் குறிப்புக்கு (artifact உள்ளடக்கம், viewer, mobile testing, `zip` அல்லது `ndjson-directory`-ஐ எப்போது தேர்ந்தெடுப்பது), [Trace Mode பக்கத்தைப்](/docs/devtools/wdio/trace-mode) பாருங்கள்.
 
-### ஒவ்வொரு சோதனைக்குமான artifacts மற்றும் தக்கவைப்பு
+### ஒவ்வொரு சோதனைக்குமான artifacts மற்றும் தக்கவைப்பு {#per-test-artifacts-and-retention}
 
 `traceGranularity: 'test'`-இல் ஒவ்வொரு சோதனைக்கும் தனி artifact கோப்புறை கிடைக்கும். எவை வைத்துக்கொள்ளப்படும் என்பதை `tracePolicy` தீர்மானிக்கும் (எ.கா. `retain-on-failure`). அந்த mode-இல், ஒவ்வொரு சோதனைக்குமான `screenshot` (PNG) மற்றும் `video` (`.webm`)-ஐயும் capture செய்யலாம். Frame-by-frame ஆக நகர்த்திப் பார்க்க, trace-இல் பதிவு செய்யப்படும் அடர்த்தியான `filmstrip`-ஐயும் இயக்கலாம். `allure-js-commons` runner adapter செயலில் இருக்கும்போது, ஒவ்வொரு சோதனைக்குமான traces / screenshots / videos, Allure report-இல் inline ஆக இணைக்கப்படும் (`emitArtifactsManifest`-உம் தானாக இயங்கும்). இல்லையெனில் அவை `test-results/`-இல் எழுதப்பட்டு manifest-இல் பதிவு செய்யப்படும்.
 
@@ -597,7 +597,7 @@ pytest-இன் கீழ், வெளிப்படையான `devtools_tr
 </TabItem>
 </Tabs>
 
-### Trace-ஐப் பார்த்தல்
+### Trace-ஐப் பார்த்தல் {#viewing-the-trace}
 
 எந்த trace `.zip`-ஐயும் first-party player-இல் திறக்கலாம் — அதே DevTools UI, ஒரு தனி **player** mode-இல்:
 
@@ -615,7 +615,7 @@ Trace ஒரு portable NDJSON schema-வைப் பயன்படுத்�
 
 எதையும் நிறுவாமல் ஒரு trace-ஐத் திறக்கவோ, அதற்கான link-ஐப் பகிரவோ, [trace.webdriver.io](https://trace.webdriver.io)-இல் உள்ள [hosted player](/docs/devtools/trace-player#hosted-player)-ஐப் பயன்படுத்துங்கள். அது உங்கள் browser tab-இலேயே zip-ஐ parse செய்கிறது, எதையும் upload செய்வதில்லை. `?trace=<url>` மூலம் ஒரு URL-இலிருந்து zip-ஐத் திறக்கும். ஒரு [link](/docs/devtools/trace-player#links), திறக்க வேண்டிய action மற்றும் tab-ஐயும் குறிப்பிடலாம்.
 
-## பொது API
+## பொது API {#public-api}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -661,7 +661,7 @@ pytest-இன் கீழ், plugin இவை அனைத்தையும�
 </TabItem>
 </Tabs>
 
-## எடுத்துக்காட்டுகள்
+## எடுத்துக்காட்டுகள் {#examples}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -691,7 +691,7 @@ Python எடுத்துக்காட்டுகள் [`examples/seleniu
 </TabItem>
 </Tabs>
 
-## அம்சங்கள்
+## அம்சங்கள் {#features}
 
 இரண்டு மொழிகளிலும், Selenium adapter WebdriverIO-வின் அதே DevTools UI அனுபவத்தை வழங்குகிறது. கீழே உள்ள ஒவ்வொரு அம்சமும், அம்சம் வாரியான config எதுவும் இல்லாமல் தானாக capture செய்யப்படும் — JavaScript-இல் அடிப்படை `DevTools.configure({})`, அல்லது Python-இல் `pytest --devtools` போதும். Console மற்றும் network, Selenium-இன் BiDi handlers வழியாக stream ஆகின்றன; JavaScript-இல் injected-collector மாற்று வழியும் உண்டு. Links ஒவ்வொரு அம்சத்தின் முழுக் குறிப்புக்கும் செல்கின்றன.
 
@@ -716,7 +716,7 @@ Python-இல், run-இன் சொந்த output-உம் Console tab-ஐ
 
 Python-இல் screencast-க்கு எந்த configuration-உம் தேவையில்லை: Chrome, CDP வழியாக frames-ஐ stream செய்கிறது. மற்ற browsers ஒவ்வொரு command-இன் screenshot-க்கு மாறுகின்றன. `.webm`-ஐ encode செய்ய `PATH`-இல் `ffmpeg` தேவை. Trace mode-இல் அதே frames, `.webm`-க்குப் பதிலாக archive-இன் அடர்த்தியான filmstrip ஆகின்றன. எனவே எதுவும் encode செய்யப்படுவதில்லை, `ffmpeg` தேவையில்லை. Push செய்யப்பட்ட stream இல்லாதபோது, அந்த filmstrip, capture செய்யப்பட்ட commands-இன் screenshots-இலிருந்தும், அதிகபட்சம் 200 ms-க்கு ஒருமுறை நடக்கும் wait polls மற்றும் வாசிப்புகளிலிருந்தும் உருவாக்கப்படும் ([Trace mode](#trace-mode)-ஐப் பாருங்கள்).
 
-## இது எப்படி வேலை செய்கிறது
+## இது எப்படி வேலை செய்கிறது {#how-it-works}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -750,13 +750,13 @@ Console, JavaScript exceptions மற்றும் network, selenium-இன்
 </TabItem>
 </Tabs>
 
-## Mobile (Appium)
+## Mobile (Appium) {#mobile-appium}
 
 இரண்டு மொழிகளிலும், Appium sessions நேரலை mode மற்றும் trace mode இரண்டிலும் capture செய்யப்படுகின்றன. Mobile-browser session, desktop session போலவே capture செய்யப்படுகிறது. ஒரு native app, DOM இல்லாமல், platform-இன் XML tree-இலிருந்து commands, screenshots மற்றும் element தரவைப் பெறுகிறது. Trace mode-இல், ஒவ்வொரு action-இன் element பட்டியலும் accessibility tree-உம், அதன் screenshot-உடன் படிக்கப்படும் app-இன் page source-இலிருந்து உருவாக்கப்படுகின்றன. iOS-இல் capture-இன் பெரும்பாலான செலவு இதுவே. Python adapter page source-ஐ dashboard backend-க்கு அனுப்புகிறது; trace-ஐ எழுதும்போது backend அவற்றை உருவாக்குகிறது. இந்த adapter தொடக்க capabilities-இலிருந்தே முடிவெடுக்கிறது. எனவே ஒரு hybrid app-இன் webview பகுதி, இன்னும் native-ஆக இருப்பது போலவே capture செய்யப்படுகிறது (context switches-ஐப் பின்தொடர்வது WebdriverIO service மட்டுமே).
 
 Build செய்யப்பட்ட devtools repo checkout-இன் root-இலிருந்து, `pnpm demo:selenium:mobile` (JavaScript) அல்லது `pnpm demo:python:mobile` (Python) மூலம் முயற்சி செய்யுங்கள் (அமைப்புப் படிகள் [ஒரு எடுத்துக்காட்டை இயக்குதல்](/docs/devtools/mobile#running-an-example)-இல் உள்ளன). `DEVTOOLS_MOBILE_PLATFORM=ios` iOS spec-ஐ இயக்கும். `DEVTOOLS_MOBILE=web` சாதனத்தின் சொந்த browser-ஐ இயக்கும். முன்நிபந்தனைகள் [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md)-இல் உள்ளன. முழு mobile குறிப்புக்கு [Mobile Testing பக்கத்தைப்](/docs/devtools/mobile) பாருங்கள். Session `appium:intercept: true`-ஐ அமைத்து, Appium appium-interceptor plugin-ஐ இயக்கும்போது, native app-இன் network capture செய்யப்படும்; [Native app network](/docs/devtools/mobile#native-app-network)-ஐப் பாருங்கள்.
 
-## வரம்புகள்
+## வரம்புகள் {#limitations}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>

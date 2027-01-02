@@ -16,7 +16,7 @@ npx wdio session close
 
 اسم الجلسة هو `default`. مرّر `-s <name>` فقط عندما تحتاج إلى جلستين في الوقت نفسه. تقود صفحة [الأهداف](/docs/session/targets) تطبيق Expo التجريبي (guinea pig) نفسه في نافذة Chrome مرئية وفي نافذة Electron، وكلتاهما بحجم سطح المكتب. وتوجد أوامر Android وiOS للتطبيق نفسه في تلك الصفحة.
 
-## التثبيت
+## التثبيت {#install}
 
 يُعدّ `wdio session` جزءًا من واجهة سطر أوامر WebdriverIO. يقوم `npx wdio` بتثبيت الحزمة غير المقيّدة بنطاق [`wdio`](https://www.npmjs.com/package/wdio) ويشغّل واجهة سطر الأوامر تلك. لا تحتاج إلى تثبيت `@wdio/session` بنفسك.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 يتحقق `npx wdio session doctor` من Node.js والمتصفح وAppium وحزم SDK وبيانات اعتماد الخدمات السحابية. ويتحقق `doctor <target>` فقط مما يحتاجه ذلك الهدف. وتنتهي العملية برمز الخروج 1 عند فشل أي فحص.
 
-## فتح صفحة والتفاعل معها
+## فتح صفحة والتفاعل معها {#open-a-page-and-act-on-it}
 
 افتح Chrome في الوضع الخفي (headless) (أضف `--headed` لإظهار النافذة). يطبع `open` العناصر التفاعلية في الصفحة:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 تقبل الأوامر `open firefox` و`open edge` و`open safari` عنوان URL نفسه. يتم تنزيل Chrome وFirefox وEdge عند أول استخدام إذا لم تكن مثبّتة. يتطلب Safari المحلي نظام macOS. أما Safari السحابي أو البعيد فيعمل من أي مضيف.
 
-### Android
+### Android {#android}
 
 يعمل Android وiOS عبر Appium 3. يُبلغ `doctor android` عن الخادم أو المشغّل المفقود مع أمر التثبيت.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: ‏`open ios --bundle-id com.example.shop`. سطح المكتب الأصلي: `open macos --bundle-id com.example.shop` و`open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 يحتاج `open tauri ./my-app` و`open dioxus ./my-app` إلى وجود المشغّل الخاص بهما في `PATH`. على Linux بدون `DISPLAY` أو `WAYLAND_DISPLAY`، ثبّت Xvfb أو weston.
 
-## الملاحظة والمراجع
+## الملاحظة والمراجع {#observation-and-refs}
 
 | الأمر | استخدمه لـ |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 تأتي المراجع من أحدث لقطة. بعد التنقل، التقط لقطة مجددًا. يفشل المرجع القديم بالخطأ `REF_STALE`. ويفشل المرجع غير المعروف بالخطأ `REF_NOT_FOUND`.
 
-## `exec`
+## `exec` {#exec}
 
 يشغّل `exec` شيفرة WebdriverIO. استخدم `await` دائمًا مع الأوامر. يُرجع `$` عنصرًا واحدًا ويرمي استثناءً عندما يكون مفقودًا. لا يوجد وضع متزامن (sync) ولا `browser.element`.
 
@@ -109,7 +109,7 @@ JS
 
 ضع التأكيدات (assertions) في `exec` باستخدام `expect-webdriverio`. استخدم `visual check <tag>` (يتطلب `@wdio/visual-service`) عندما يتعلق السؤال بمظهر الشاشة.
 
-## التصدير
+## التصدير {#export}
 
 يكتب `export` ملف مواصفات (spec) من الخطوات المسجّلة. وتُستبدل المراجع بمحددات (selectors) مستقرة.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 تقبل الأوامر `open firefox` و`open edge` و`open safari` عنوان URL نفسه. أما الأهداف الأخرى، واللقطات، و`exec`، والتصدير، وتشغيل اختبار متوقف مؤقتًا، فلكل منها صفحة منفصلة في هذا القسم.
 
-## هذا القسم
+## هذا القسم {#this-section}
 
 | الصفحة | استخدمها لـ |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [تصحيح اختبار](/docs/session/debug) | `wdio run --debug=agent` و`wdio repl --session` |
 | [الأوامر](/docs/session-commands) | كل إجراء وخيار |
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 | الرسالة | ما يجب فعله |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 رموز الخروج: 0 نجاح، 1 فشل الإجراء، 2 خطأ في الاستخدام، 3 تبعية أو بيانات اعتماد مفقودة، 4 لا توجد جلسة بهذا الاسم.
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - [الأهداف](/docs/session/targets) — افتح متصفحًا، أو تطبيق Android أو iOS، أو نافذة Electron
 - [WebdriverIO لوكلاء البرمجة](/docs/ai-agents) — المهارة، والتوثيق، وقواعد المشروع

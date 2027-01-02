@@ -37,7 +37,7 @@ export const config = {
 
 1つのスペックファイル *内* のテストも、それぞれ独自のブラウザウィンドウで同時に実行するには、[Parallel Tests in a Spec File](./ParallelTests.md)を参照してください。
 
-## メイン設定ファイルからの継承
+## メイン設定ファイルからの継承 {#inherit-from-main-config-file}
 
 テストスイートを複数の環境（例：開発環境と統合環境）で実行する場合、複数の設定ファイルを使用すると管理しやすくなります。
 
@@ -67,7 +67,7 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## テストスペックをスイートにグループ化する
+## テストスペックをスイートにグループ化する {#grouping-test-specs-in-suites}
 
 テストスペックをスイートにグループ化し、すべてではなく特定のスイートのみを実行できます。
 
@@ -105,7 +105,7 @@ wdio wdio.conf.js --suite login
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## テストスペックをグループ化して順次実行する
+## テストスペックをグループ化して順次実行する {#grouping-test-specs-to-run-sequentially}
 
 前述のとおり、テストを同時実行することには利点があります。しかし、テストをグループ化して単一のインスタンスで順次実行する方が有益な場合もあります。主な例としては、コードのトランスパイルやクラウドインスタンスのプロビジョニングなど、セットアップのコストが大きい場合が挙げられますが、この機能の恩恵を受ける高度な使用モデルもあります。
 
@@ -156,7 +156,7 @@ wdio wdio.conf.js --suite login --suite otherFeature
   ]
 ```
 
-## 選択したテストを実行する
+## 選択したテストを実行する {#run-selected-tests}
 
 場合によっては、スイートのうち単一のテスト（またはテストのサブセット）のみを実行したいことがあります。
 
@@ -188,7 +188,7 @@ wdio wdio.conf.js --spec dialog
 
 `--spec` オプションが指定されると、設定の `specs` やケイパビリティの `wdio:specs` で定義されたパターンはすべて上書きされます。
 
-## 選択したテストを除外する
+## 選択したテストを除外する {#exclude-selected-tests}
 
 必要に応じて、特定のスペックファイルを実行から除外したい場合は、`--exclude` パラメータ（Mocha、Jasmine）またはフィーチャー（Cucumber）を使用できます。
 
@@ -220,7 +220,7 @@ wdio wdio.conf.js --suite login --exclude ./test/specs/e2e/login.js
 wdio wdio.conf.js --exclude dialog
 ```
 
-### スイート全体を除外する
+### スイート全体を除外する {#exclude-an-entire-suite}
 
 名前を指定してスイート全体を除外することもできます。除外する値が設定で定義されたスイート名と一致し、ファイルパスのように見えない場合、そのスイート全体がスキップされます：
 
@@ -244,7 +244,7 @@ wdio wdio.conf.js --suite login --exclude dialog --exclude signup
 
 `--exclude` オプションが指定されると、設定の `exclude` のパターンが置き換えられます。ケイパビリティの `wdio:exclude` は引き続き適用されます。
 
-## スイートとテストスペックを実行する
+## スイートとテストスペックを実行する {#run-suites-and-test-specs}
 
 スイート全体と個別のスペックを一緒に実行します。
 
@@ -252,7 +252,7 @@ wdio wdio.conf.js --suite login --exclude dialog --exclude signup
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## 複数の特定のテストスペックを実行する
+## 複数の特定のテストスペックを実行する {#run-multiple-specific-test-specs}
 
 継続的インテグレーションなどの状況において、実行するスペックのセットを複数指定する必要がある場合があります。WebdriverIOの `wdio` コマンドラインユーティリティは、（`find`、`grep` などから）パイプで渡されたファイル名を受け付けます。
 
@@ -264,7 +264,7 @@ grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 
 _**注意：** これは単一のスペックを実行するための `--spec` フラグを_上書きしません_。_
 
-## MochaOptsで特定のテストを実行する
+## MochaOptsで特定のテストを実行する {#running-specific-tests-with-mochaopts}
 
 Mocha固有の引数 `--mochaOpts.grep` をwdio CLIに渡すことで、実行したい特定の `suite|describe` や `it|test` をフィルタリングすることもできます。
 
@@ -275,7 +275,7 @@ wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 
 _**注意：** MochaはWDIOテストランナーがインスタンスを作成した後にテストをフィルタリングするため、複数のインスタンスが起動されても実際には実行されない場合があります。_
 
-## MochaOptsで特定のテストを除外する
+## MochaOptsで特定のテストを除外する {#exclude-specific-tests-with-mochaopts}
 
 Mocha固有の引数 `--mochaOpts.invert` をwdio CLIに渡すことで、除外したい特定の `suite|describe` や `it|test` をフィルタリングすることもできます。`--mochaOpts.invert` は `--mochaOpts.grep` の逆の動作をします
 
@@ -286,7 +286,7 @@ wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|rege
 
 _**注意：** MochaはWDIOテストランナーがインスタンスを作成した後にテストをフィルタリングするため、複数のインスタンスが起動されても実際には実行されない場合があります。_
 
-## 失敗後にテストを停止する
+## 失敗後にテストを停止する {#stop-testing-after-failure}
 
 `bail` オプションを使用すると、いずれかのテストが失敗した後にテストを停止するようWebdriverIOに指示できます。
 
@@ -295,7 +295,7 @@ _**注意：** MochaはWDIOテストランナーがインスタンスを作成�
 `bail` オプションには数値を指定します。これは、WebDriverがテスト実行全体を停止するまでに許容されるテスト失敗の数を指定します。デフォルトは `0` で、見つかったすべてのテストスペックを常に実行することを意味します。
 
 bail設定の詳細については、[オプションページ](configuration)を参照してください。
-## 実行オプションの優先順位
+## 実行オプションの優先順位 {#run-options-hierarchy}
 
 実行するスペックを宣言する際には、どのパターンが優先されるかを定める一定の優先順位があります。現在、優先度の高いものから低いものへ、次のように動作します：
 
@@ -304,7 +304,7 @@ bail設定の詳細については、[オプションページ](configuration)�
 
 設定パラメータのみが指定されている場合、それがすべてのケイパビリティに使用されます。ただし、ケイパビリティレベルでパターンを定義した場合は、設定のパターンの代わりにそれが使用されます。最後に、コマンドラインで定義されたスペックパターンは、指定された他のすべてのパターンを上書きします。
 
-### ケイパビリティで定義されたスペックパターンの使用
+### ケイパビリティで定義されたスペックパターンの使用 {#using-capability-defined-spec-patterns}
 
 ケイパビリティレベルでスペックパターンを定義すると、設定レベルで定義されたパターンが上書きされます。これは、デバイスのケイパビリティの違いに基づいてテストを分ける必要がある場合に便利です。このような場合、設定レベルでは汎用的なスペックパターンを使用し、ケイパビリティレベルではより具体的なパターンを使用すると効果的です。
 

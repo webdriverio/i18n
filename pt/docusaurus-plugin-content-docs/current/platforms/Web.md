@@ -6,7 +6,7 @@ description: Configure e execute testes end-to-end, de componentes, visuais e de
 
 O WebdriverIO automatiza navegadores desktop (Chrome, Chromium, Firefox, Microsoft Edge e Safari) por meio de drivers de navegador padrão. Por padrão, ele tenta abrir uma sessão [WebDriver BiDi](/docs/automationProtocols), a sucessora bidirecional do protocolo WebDriver clássico. O BiDi possibilita recursos como mocking de rede e emulação de Web APIs. Defina `wdio:enforceWebDriverClassic: true` nas suas capabilities para desativá-lo. Você não precisa instalar drivers por conta própria: defina um `browserName` e o WebdriverIO baixa e inicia o Chromedriver, Geckodriver ou Edgedriver correspondente. Ele também instala o Chrome, Chromium ou Firefox quando nenhuma instalação local é encontrada. O Microsoft Edge já deve estar instalado, e o Safaridriver vem incluído no macOS. O mesmo testrunner também pode executar testes dentro do navegador com o Browser Runner. Isso abrange testes unitários e de componentes para React, Vue, Svelte, SolidJS, Preact, Lit e Stencil.
 
-## Início rápido
+## Início rápido {#quick-start}
 
 Crie a estrutura de um projeto de forma interativa com `npm init wdio@latest .`. Passar `--yes` escolhe as opções padrão: Mocha, Chrome e page objects. Para configurar um projeto manualmente, instale o testrunner, um adaptador de framework, um reporter e o `tsx` para TypeScript:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 Cada capability recebe seus próprios processos worker, então isso executa a spec tanto no Chrome quanto no Firefox. Outros valores válidos de `browserName` são `chromium`, `msedge` e `safari`. Para executar em modo headless, adicione argumentos do navegador como `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. Veja [Executar Navegador em Modo Headless](/docs/capabilities#run-browser-headless) para Firefox e Edge; o Safari não possui modo headless.
 
-## Escolha seu caminho
+## Escolha seu caminho {#choose-your-path}
 
 Testes end-to-end em vários navegadores:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 O Browser Runner requer `@wdio/browser-runner`. O preset do React também precisa de `@vitejs/plugin-react`, e os guias recomendam `@testing-library/react` para renderização. Existem presets para `vue`, `svelte`, `solid`, `react`, `preact` e `stencil`. Para qualquer outro caso, use `viteConfig`.
 
-## Solução de problemas
+## Solução de problemas {#troubleshooting}
 
 - O Chrome não inicia no CI com "user data directory is already in use" ou "DevToolsActivePort file doesn't exist": veja [Headless e Servidores de Display](/docs/headless-and-display-servers#troubleshooting).
 - Testes de hover ou `moveTo()` falham de forma intermitente com um navegador com interface e workers paralelos, no Windows ou sob Xvfb no Linux: quando a janela do navegador de outro worker abre ou fecha sob o ponteiro do sistema operacional, a página abaixo dele recebe eventos reais de mouse. Execute em modo headless, com `wdio run --headless` ou com os argumentos em [Executar Navegador em Modo Headless](/docs/capabilities#run-browser-headless). No Linux, o [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`) também evita isso.
@@ -127,7 +127,7 @@ O Browser Runner requer `@wdio/browser-runner`. O preset do React também precis
 - Drivers ou navegadores não podem ser baixados por trás de um proxy: veja [Host Personalizado para Download de Drivers](/docs/capabilities#custom-driver-download-host) e [Configuração de Proxy](/docs/proxy).
 - Testes instáveis: veja [Repetir Testes Instáveis](/docs/retry) e [Depuração](/docs/debugging).
 
-## Próximos passos
+## Próximos passos {#next-steps}
 
 - Referência de [Configuração](/docs/configuration) para todas as opções do `wdio.conf.ts`.
 - [Configuração do TypeScript](/docs/typescript) e [Frameworks](/docs/frameworks) (Mocha, Jasmine, Cucumber).

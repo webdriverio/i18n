@@ -3,7 +3,7 @@ id: getting-started
 title: Bắt Đầu
 ---
 
-## Installation
+## Installation {#installation}
 
 Cách dễ nhất là giữ `@wdio/ocr-service` như một dependency trong tệp `package.json` của bạn.
 
@@ -25,7 +25,7 @@ Hướng dẫn cách cài đặt Tesseract như một dependency hệ thống tr
 Đối với các câu hỏi/lỗi khi cài đặt Tesseract, vui lòng tham khảo dự án [Tesseract](https://github.com/tesseract-ocr/tesseract).
 :::
 
-## Hỗ trợ Typescript
+## Hỗ trợ Typescript {#typescript-support}
 
 Đảm bảo rằng bạn thêm `@wdio/ocr-service` vào tệp cấu hình `tsconfig.json` của bạn.
 
@@ -37,7 +37,7 @@ Hướng dẫn cách cài đặt Tesseract như một dependency hệ thống tr
 }
 ```
 
-## Cấu hình
+## Cấu hình {#configuration}
 
 Để sử dụng dịch vụ này, bạn cần thêm `ocr` vào mảng services trong `wdio.conf.ts`
 
@@ -59,9 +59,9 @@ exports.config = {
 };
 ```
 
-### Tùy chọn cấu hình
+### Tùy chọn cấu hình {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 -   **Loại:** `number`
 -   **Bắt buộc:** Không
@@ -69,7 +69,7 @@ exports.config = {
 
 Độ tương phản càng cao, hình ảnh càng tối và ngược lại. Điều này có thể giúp tìm văn bản trong hình ảnh. Nó chấp nhận giá trị từ `-1` đến `1`.
 
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 -   **Loại:** `string`
 -   **Bắt buộc:** Không
@@ -81,7 +81,7 @@ Thư mục nơi lưu trữ kết quả OCR.
 Nếu bạn cung cấp một `imagesFolder` tùy chỉnh, thì dịch vụ sẽ tự động thêm thư mục con `ocr` vào nó.
 :::
 
-#### `language`
+#### `language` {#language}
 
 -   **Loại:** `string`
 -   **Bắt buộc:** Không
@@ -89,7 +89,7 @@ Nếu bạn cung cấp một `imagesFolder` tùy chỉnh, thì dịch vụ sẽ 
 
 Ngôn ngữ mà Tesseract sẽ nhận dạng. Thông tin thêm có thể được tìm thấy [tại đây](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) và các ngôn ngữ được hỗ trợ có thể được tìm thấy [tại đây](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
-## Logs
+## Logs {#logs}
 
 Module này sẽ tự động thêm các log bổ sung vào log của WebdriverIO. Nó ghi vào log `INFO` và `WARN` với tên `@wdio/ocr-service`.
 Các ví dụ có thể được tìm thấy dưới đây.

@@ -6,7 +6,7 @@ description: "使用 preact 预设为 Preact 项目设置 WebdriverIO 浏览器�
 
 [Preact](https://preactjs.com/) 是一个快速的 3kB React 替代方案，拥有相同的现代 API。你可以使用 WebdriverIO 及其[浏览器运行器](/docs/runner#browser-runner)直接在真实浏览器中测试 Preact 组件。
 
-## 设置
+## 设置 {#setup}
 
 要在你的 Preact 项目中设置 WebdriverIO，请按照我们组件测试文档中的[说明](/docs/component-testing#set-up)进行操作。请确保在运行器选项中选择 `preact` 作为预设，例如：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## 编写测试
+## 编写测试 {#writing-tests}
 
 假设你有以下 Preact 组件：
 

@@ -59,7 +59,7 @@ Execution of 1 workers started at 2024-05-26T04:52:53.405Z
 Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 ```
 
-## 화면의 검색 영역 자르기
+## 화면의 검색 영역 자르기 {#cropping-the-search-area-of-a-screen}
 
 OCR을 실행할 영역을 잘라서 제공하여 실행 시간을 최적화할 수 있습니다.
 
@@ -124,7 +124,7 @@ Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 이렇게 하면 로컬 실행 시간이 **5.9**초에서 **4.8초**로 줄어듭니다. 이는 거의 **19%**의 감소입니다. 더 많은 데이터가 있는 더 큰 스크립트에서는 어떤 효과가 있을지 상상해 보세요.
 :::
 
-## Tesseract의 로컬 설치 사용하기
+## Tesseract의 로컬 설치 사용하기 {#using-a-local-installation-of-tesseract}
 
 로컬 시스템이나 파이프라인에 Tesseract가 로컬로 설치되어 있다면 실행 시간을 1분도 안 되게 단축할 수 있습니다(로컬 시스템에 Tesseract 설치에 대한 자세한 정보는 [여기](https://tesseract-ocr.github.io/tessdoc/Installation.html)에서 찾을 수 있습니다). 아래에서 Tesseract의 로컬 설치를 사용한 동일한 스크립트의 실행 시간을 확인할 수 있습니다.
 

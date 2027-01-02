@@ -8,7 +8,7 @@ Nel corso del tempo, la nostra community ha sviluppato diversi progetti che puoi
 
 # Progetti Boilerplate v9
 
-## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate)
+## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate) {#webdriveriocucumber-boilerplate}
 
 Il nostro boilerplate per suite di test Cucumber. Abbiamo creato per te oltre 150 definizioni di step predefinite, così puoi iniziare subito a scrivere file feature nel tuo progetto.
 
@@ -20,7 +20,7 @@ Il nostro boilerplate per suite di test Cucumber. Abbiamo creato per te oltre 15
     - Integra la funzionalità multi-remote di WebdriverIO
     - App demo propria
 
-## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate)
+## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate) {#webdriveriojasmine-boilerplate}
 Progetto boilerplate per eseguire test WebdriverIO con Jasmine utilizzando le funzionalità di Babel e il pattern page objects.
 
 - Framework
@@ -30,7 +30,7 @@ Progetto boilerplate per eseguire test WebdriverIO con Jasmine utilizzando le fu
     - Page Object Pattern
     - Integrazione con Sauce Labs
 
-## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate)
+## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate) {#webdriverioelectron-boilerplate}
 Progetto boilerplate per eseguire test WebdriverIO su un'applicazione Electron minimale.
 
 - Framework
@@ -39,7 +39,7 @@ Progetto boilerplate per eseguire test WebdriverIO su un'applicazione Electron m
 - Funzionalità
     - Mocking delle API di Electron
 
-## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate)
+## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate) {#syamphaneendrawebdriverio9-boilerplate}
 
 Questo progetto boilerplate contiene test mobile WebdriverIO 9 con Cucumber, TypeScript e Appium per le piattaforme Android e iOS, seguendo il pattern Page Object Model. Include logging completo, reportistica, gesture mobile, navigazione da app a web e integrazione CI/CD.
 
@@ -70,8 +70,8 @@ Questo progetto boilerplate contiene test mobile WebdriverIO 9 con Cucumber, Typ
       - Cambio di piattaforma semplice
     - Esempio di struttura delle directory per JavaScript / TypeScript. Di seguito è riportata la versione JS, la versione TS ha la stessa struttura.
 
-## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js)
-## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts)
+## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js) {#amiya-pattnaikwdio-testgen-from-gherkin-js}
+## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts) {#amiya-pattnaikwdio-testgen-from-gherkin-ts}
 Genera automaticamente classi Page Object di WebdriverIO e spec di test Mocha a partire da file .feature Gherkin, riducendo il lavoro manuale, migliorando la coerenza e velocizzando l'automazione QA. Questo progetto non solo produce codice compatibile con webdriver.io, ma ne potenzia anche tutte le funzionalità. Abbiamo creato due versioni, una per gli utenti JavaScript e l'altra per gli utenti TypeScript. Entrambi i progetti funzionano allo stesso modo.
 
 ***Come funziona?***
@@ -113,7 +113,7 @@ project-root/
 ---
 # Progetti Boilerplate v8
 
-## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD)
+## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD) {#amiya-pattnaikwebdriverio-with-cucumberbdd}
 
 - Framework: WDIO-V8 con Cucumber (V8x).
 - Funzionalità:
@@ -127,7 +127,7 @@ project-root/
     - Esempi con app demo https://search.yahoo.com/  e http://the-internet.herokuapp.com.
     - File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per la riproduzione su dispositivo mobile). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, fai riferimento a [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
-## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD)
+## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD) {#amiya-pattnaikwebdriverio-with-mochabdd}
 
 - Framework: WDIO-V8 con Mocha (V10x).
 - Funzionalità:
@@ -140,7 +140,7 @@ project-root/
     -  Esempi di connessione DB a qualsiasi RDBMS (Oracle, MySql, TeraData, Vertica ecc.), esecuzione di query / recupero di result set ecc. con esempi per test E2E
     -  File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per la riproduzione su dispositivo mobile). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, fai riferimento a [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
-## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD)
+## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD) {#amiya-pattnaikwebdriverio-with-jasminebdd}
 
 - Framework: WDIO-V8 con Jasmine (V4x).
 - Funzionalità:
@@ -153,7 +153,7 @@ project-root/
     -  Esempi di connessione DB a qualsiasi RDBMS (Oracle, MySql, TeraData, Vertica ecc.), esecuzione di query / recupero di result set ecc. con esempi per test E2E
     -  File `.config` specifici per BrowserStack, Sauce Labs, TestMu AI (precedentemente LambdaTest) e Appium (per la riproduzione su dispositivo mobile). Per una configurazione di Appium con un clic sulla macchina locale per iOS e Android, fai riferimento a [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
-## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate)
+## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate) {#syamphaneendrawebdriverio-web-mobile-boilerplate}
 
 Questo progetto boilerplate contiene test WebdriverIO 8 con cucumber e typescript, seguendo il pattern page objects.
 
@@ -190,7 +190,7 @@ Questo progetto boilerplate contiene test WebdriverIO 8 con cucumber e typescrip
     - Meccanismo di log
 
 
-## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git)
+## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git) {#klassijsklassi-js-cucumber-template}
 
 - Framework
     - WebdriverIO (v8)
@@ -204,7 +204,7 @@ Questo progetto boilerplate contiene test WebdriverIO 8 con cucumber e typescrip
     - Funzionalità email integrata
     - Bucket s3 integrato per l'archiviazione e il recupero dei report di test
 
-## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/)
+## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/) {#serenity-jsserenity-js-mocha-webdriverio-template}
 
 Progetto template [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) per aiutarti a iniziare con i test di accettazione delle tue applicazioni web utilizzando le ultime versioni di WebdriverIO, Mocha e Serenity/JS.
 
@@ -222,7 +222,7 @@ Progetto template [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_sou
     - TypeScript
     - ESLint
 
-## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/)
+## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/) {#serenity-jsserenity-js-cucumber-webdriverio-template}
 
 Progetto template [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) per aiutarti a iniziare con i test di accettazione delle tue applicazioni web utilizzando le ultime versioni di WebdriverIO, Cucumber e Serenity/JS.
 
@@ -240,7 +240,7 @@ Progetto template [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_sou
     - TypeScript
     - ESLint
 
-## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/)
+## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/) {#muralijcwdio-headspin-boilerplate}
 Progetto boilerplate per eseguire test WebdriverIO nel cloud Headspin (https://www.headspin.io/) utilizzando le feature di Cucumber e il pattern page objects.
 - Framework
     - WebdriverIO (v8)
@@ -255,7 +255,7 @@ Progetto boilerplate per eseguire test WebdriverIO nel cloud Headspin (https://w
 # Progetti Boilerplate v7
 ---
 
-## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/)
+## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/) {#webdriverioappium-boilerplate}
 
 Progetto boilerplate per eseguire test Appium con WebdriverIO per:
 
@@ -282,7 +282,7 @@ Questo boilerplate include quanto segue:
         - Swipe
         - Browser
 
-## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler)
+## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler) {#serhatbolsuwebdriverio-mocha-uiautomation-boiler}
 Test WEB ATDD con Mocha, WebdriverIO v6 con PageObject
 
 - Framework
@@ -296,7 +296,7 @@ Test WEB ATDD con Mocha, WebdriverIO v6 con PageObject
   - Esempio CircleCI
   - ESLint
 
-## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha)
+## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha) {#warleygabrieldemo-webdriverio-mocha}
 
 Progetto boilerplate per eseguire test E2E con Mocha.
 
@@ -315,7 +315,7 @@ Progetto boilerplate per eseguire test E2E con Mocha.
     -   Esempio di Github Actions
     -   Report Allure (screenshot in caso di errore)
 
-## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master)
+## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master) {#17thsepwebdriverio_master}
 
 Progetto boilerplate per eseguire test **WebdriverIO v7** per quanto segue:
 
@@ -332,7 +332,7 @@ Progetto boilerplate per:
 - Verificare i parametri della risposta
 - Salvare tutte le risposte in un file separato
 
-## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git)
+## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git) {#arjun-ar91wdio7-appium-cucumber}
 
 Progetto boilerplate per eseguire test appium per app native e browser mobile utilizzando cucumber v7 e wdio v7 con il pattern page object.
 
@@ -349,7 +349,7 @@ Progetto boilerplate per eseguire test appium per app native e browser mobile ut
     - Contiene scenari di test di esempio in cucumber
     - Integrato con report html cucumber multipli
 
-## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate)
+## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate) {#praveendvdwebdriveriodockerboilerplate}
 
 Questo è un progetto template per mostrarti come eseguire test webdriverio su applicazioni Web utilizzando le ultime versioni di WebdriverIO e del framework Cucumber. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test WebdriverIO in docker
 
@@ -360,7 +360,7 @@ Questo progetto include:
 
 Maggiori informazioni su: [Medium Blog](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
 
-## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate)
+## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate) {#praveendvdwebdriverio_electronappautomation_boilerplate}
 
 Questo è un progetto template per mostrarti come eseguire test electronJS utilizzando WebdriverIO. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test WebdriverIO su electronJS.
 
@@ -371,13 +371,13 @@ Questo progetto include:
 
 Maggiori informazioni su: [Medium Blog](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
 
-## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate)
+## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate) {#praveendvdwebdriverio_winappdriver_boilerplate}
 
 Questo è un progetto template per mostrarti come automatizzare applicazioni Windows utilizzando winappdriver e WebdriverIO. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test con winappdriver e WebdriverIO.
 
 Maggiori informazioni su: [Medium Blog](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
 
-## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate)
+## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate) {#praveendvdappium-chromedriver-multiremote-wdio-boilerplate}
 
 
 Questo è un progetto template per mostrarti come utilizzare la funzionalità multi-remote di webdriverio con le ultime versioni di WebdriverIO e del framework Jasmine. Questo progetto intende fungere da immagine di base che puoi utilizzare per capire come eseguire test WebdriverIO in docker
@@ -387,7 +387,7 @@ Questo progetto utilizza:
      - jasmine
      - appium
 
-## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium)
+## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium) {#webdriverio-roku-appium-boilerplate}
 
 Progetto template per eseguire test appium su dispositivi Roku reali utilizzando mocha con il pattern page object.
 
@@ -403,7 +403,7 @@ Progetto template per eseguire test appium su dispositivi Roku reali utilizzando
     - Screenshot in caso di errore
     - Test di esempio che utilizzano un canale Roku di esempio
 
-## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc)
+## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc) {#krishnapolluwdio-cucumber-poc}
 
 Progetto PoC per test Cucumber E2E multi-remote e test Mocha data driven
 
@@ -422,7 +422,7 @@ Progetto PoC per test Cucumber E2E multi-remote e test Mocha data driven
     - Dati di test (JSON / XLSX) gestiti globalmente in modo da scrivere i dati (creati al volo) su un file dopo l'esecuzione dei test
     - Workflow Github per eseguire i test e caricare il report allure
 
-## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate)
+## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate) {#rondleysgwdio-multiremote-appium-chromedriver-boilerplate}
 
 Questo è un progetto boilerplate per mostrare come eseguire webdriverio in modalità multi-remote utilizzando appium e il servizio chromedriver con l'ultima versione di WebdriverIO.
 

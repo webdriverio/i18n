@@ -17,7 +17,7 @@ trong các tệp spec hoặc step definition của bạn.
 Lưu ý rằng WebdriverIO cũng sẽ đảm nhận việc khởi tạo và kết thúc phiên Selenium, vì vậy bạn không cần phải tự
 làm điều đó.
 
-## Sử dụng Mocha
+## Sử dụng Mocha {#using-mocha}
 
 Đầu tiên, cài đặt gói adapter từ NPM:
 
@@ -59,7 +59,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Tùy chọn Mocha
+### Tùy chọn Mocha {#mocha-options}
 
 Các tùy chọn sau có thể được áp dụng trong `wdio.conf.js` để cấu hình môi trường Mocha của bạn. __Lưu ý:__ không phải tất cả các tùy chọn Mocha đều được hỗ trợ. `parallel` vẫn thuộc về worker pool riêng của Mocha và sẽ gây lỗi ở đây — WDIO testrunner đã chạy song song các spec trên các capability và worker. Để chạy đồng thời các bài kiểm thử của một tệp spec, hãy sử dụng [`parallelMode`](#parallelmode). CLI của Mocha 12 cũng đã chuyển từ yargs sang `util.parseArgs` của Node; điều đó chỉ ảnh hưởng đến việc gọi `mocha` trực tiếp, không ảnh hưởng đến `mochaOpts` được truyền qua `wdio`. Bạn có thể truyền các tùy chọn framework này dưới dạng đối số, ví dụ:
 
@@ -79,7 +79,7 @@ Lệnh này sẽ truyền các tùy chọn Mocha sau:
 
 Các tùy chọn Mocha sau được hỗ trợ:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ Tùy chọn `require` hữu ích khi bạn muốn thêm hoặc mở rộng một
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ Lan truyền các lỗi không được bắt.
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ Dừng lại sau lần kiểm thử thất bại đầu tiên.
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ Kiểm tra rò rỉ biến global.
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ Trì hoãn việc thực thi root suite.
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ Báo cáo mỗi bài kiểm thử bị bỏ qua do hook `before` hoặc `beforeE
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ Lọc bài kiểm thử theo chuỗi cho trước.
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ Các bài kiểm thử được đánh dấu `only` sẽ làm suite thất bại
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ Các bài kiểm thử đang chờ (pending) sẽ làm suite thất bại.
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ Hiển thị stacktrace đầy đủ khi thất bại.
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ Các biến được mong đợi trong phạm vi global.
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ Lọc bài kiểm thử theo biểu thức chính quy cho trước. Mocha 12 ch�
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ Lọc bài kiểm thử theo biểu thức chính quy cho trước. Mocha 12 ch�
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ Số lượng bài kiểm thử chạy đồng thời khi [`parallelMode`](#para
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ Chạy đồng thời các bài kiểm thử của một tệp spec, mỗi bài 
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ Số lần thử lại các bài kiểm thử thất bại.
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -215,7 +215,7 @@ Giá trị ngưỡng timeout (tính bằng ms).
 
 </Option>
 
-## Sử dụng Jasmine
+## Sử dụng Jasmine {#using-jasmine}
 
 Đầu tiên, cài đặt gói adapter từ NPM:
 
@@ -225,7 +225,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 Sau đó, bạn có thể cấu hình môi trường Jasmine bằng cách thiết lập thuộc tính `jasmineOpts` trong cấu hình. Danh sách tất cả các tùy chọn có thể được tìm thấy trên [trang web dự án Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
 
-### Tùy chọn Jasmine
+### Tùy chọn Jasmine {#jasmine-options}
 
 Các tùy chọn sau có thể được áp dụng trong `wdio.conf.js` để cấu hình môi trường Jasmine của bạn bằng thuộc tính `jasmineOpts`. Để biết thêm thông tin về các tùy chọn cấu hình này, hãy xem [tài liệu Jasmine](https://jasmine.github.io/api/edge/Configuration). Bạn có thể truyền các tùy chọn framework này dưới dạng đối số, ví dụ:
 
@@ -245,7 +245,7 @@ Lệnh này sẽ truyền các tùy chọn Jasmine sau:
 
 Các tùy chọn Jasmine sau được hỗ trợ:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ Khoảng thời gian timeout mặc định cho các thao tác Jasmine.
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ Mảng các đường dẫn tệp (và glob) tương đối so với spec_dir đ
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ Tùy chọn `requires` hữu ích khi bạn muốn thêm hoặc mở rộng mộ
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ Có ngẫu nhiên hóa thứ tự thực thi spec hay không. Mặc định củ
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ Seed được sử dụng làm cơ sở cho việc ngẫu nhiên hóa. Null khi�
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ Có làm spec thất bại nếu nó không chạy expectation nào hay không. 
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ Dừng một spec tại expectation thất bại đầu tiên của nó. Một m
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ Hàm được sử dụng để lọc các spec.
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ Chỉ chạy các bài kiểm thử khớp với chuỗi hoặc regexp này. (Ch
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ Nếu là true, nó đảo ngược các bài kiểm thử khớp và chỉ ch�
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ Dừng tệp spec tại spec (`it`) thất bại đầu tiên của nó: các sp
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ Loại bỏ các dòng của các gói `node_modules` khỏi stack trace của c
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -349,7 +349,7 @@ Loại bỏ các dòng của các gói `node_modules` khỏi stack trace của c
 
 </Option>
 
-### Assertion
+### Assertion {#assertions}
 
 Với Jasmine, `expect` global kết hợp các matcher của Jasmine và các [matcher của WebdriverIO](/docs/api/expect-webdriverio):
 
@@ -380,7 +380,7 @@ Các phần Jest của `expect` không có sẵn với Jasmine: các matcher ch�
 
 Đối với TypeScript, hãy thêm `jasmine` vào `types`, xem [Thiết lập TypeScript](/docs/typescript).
 
-## Sử dụng Cucumber
+## Sử dụng Cucumber {#using-cucumber}
 
 Đầu tiên, cài đặt gói adapter từ NPM:
 
@@ -394,7 +394,7 @@ Các tùy chọn cho Cucumber có thể được cung cấp trong tệp cấu h�
 
 Để bắt đầu nhanh với Cucumber, hãy xem dự án [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate) của chúng tôi, đi kèm với tất cả các step definition bạn cần để bắt đầu, và bạn sẽ có thể viết các tệp feature ngay lập tức.
 
-### Tùy chọn Cucumber
+### Tùy chọn Cucumber {#cucumber-options}
 
 Các tùy chọn sau có thể được áp dụng trong `wdio.conf.js` để cấu hình môi trường Cucumber của bạn bằng thuộc tính `cucumberOpts`:
 
@@ -413,7 +413,7 @@ Lệnh này đặt tùy chọn `tags` trong `cucumberOpts` thành `@smoke`, đ�
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ Hiển thị backtrace đầy đủ cho các lỗi.
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ Hủy lần chạy khi gặp thất bại đầu tiên.
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ Chỉ thực thi các scenario có tên khớp với biểu thức (có thể l�
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ Làm lần chạy thất bại khi có một step đang chờ (pending). Mặc �
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ Vui lòng xem [tài liệu Cucumber](https://docs.cucumber.io/cucumber/api/#tag-
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ Timeout tính bằng mili giây cho các step definition.
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ Chỉ định số lần thử lại các test case thất bại.
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ Chỉ thử lại các scenario có tag khớp với biểu thức tag. Yêu c�
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ Ngôn ngữ mặc định cho các tệp feature của bạn
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ Chạy các scenario theo thứ tự của các tệp feature (`'defined'`) ho�
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ WebdriverIO chủ yếu chỉ hỗ trợ các [Formatter](https://github.com/cuc
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ Các tùy chọn được cung cấp cho formatter
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ Thêm tag cucumber vào tên feature hoặc scenario
 </Option>
 ***Xin lưu ý rằng đây là tùy chọn dành riêng cho @wdio/cucumber-framework và không được cucumber-js nhận diện***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ Báo cáo một step chưa được định nghĩa là pending, với ` (undefin
 </Option>
 ***Xin lưu ý rằng đây là tùy chọn dành riêng cho @wdio/cucumber-framework và không được cucumber-js nhận diện***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ Báo cáo một step mơ hồ (một step khớp với nhiều hơn một step d
 </Option>
 ***Xin lưu ý rằng đây là tùy chọn dành riêng cho @wdio/cucumber-framework và không được cucumber-js nhận diện***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ Các profile của tệp cấu hình Cucumber được sử dụng.
 </Option>
 Cucumber hợp nhất các giá trị theo thứ tự sau: các giá trị mặc định của Cucumber, sau đó là các profile hoặc tệp cấu hình (khi không có [`file`](#file), là tệp mặc định của Cucumber trong thư mục làm việc, ví dụ `cucumber.js`), rồi đến `cucumberOpts`. Vì vậy, một giá trị trong `cucumberOpts` được ưu tiên hơn profile, và một giá trị của profile được ưu tiên hơn giá trị mặc định của Cucumber. `tags` và `retryTagFilter` của cả hai được nối với nhau bằng `and`, và các danh sách (ví dụ `require`, `import`, `name`) được cộng gộp lại. Một thư mục trong `require` hoặc `import` của profile sẽ không được tải (hãy sử dụng glob). `paths`, `requireModule` và `loader` của một profile hoặc tệp cấu hình không được sử dụng: các tệp feature đến từ `specs`, các module đến từ `cucumberOpts.requireModule`, và worker sẽ ghi log một cảnh báo. `parallel` và `shard` của profile cũng không được sử dụng (WebdriverIO chạy các worker), và profile không bật `publish`: hãy thiết lập nó trong `cucumberOpts`.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ Cucumber hợp nhất các giá trị theo thứ tự sau: các giá trị mặc
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ Không chạy step và hook nào: Cucumber chỉ khớp mỗi step với các st
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ Các tham số cho World của bạn, dưới dạng `this.parameters`.
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ Báo cáo mỗi scenario như một bài kiểm thử. Các step và hook của 
 </Option>
 ***Xin lưu ý rằng đây là tùy chọn dành riêng cho @wdio/cucumber-framework và không được cucumber-js nhận diện***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ Chạy đồng thời các scenario của một tệp feature, mỗi scenario tr
 </Option>
 ***Xin lưu ý rằng đây là tùy chọn dành riêng cho @wdio/cucumber-framework và không được cucumber-js nhận diện***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -653,7 +653,7 @@ Số lượng scenario chạy đồng thời khi [`parallelMode`](#parallelmode-
 </Option>
 ***Xin lưu ý rằng đây là tùy chọn dành riêng cho @wdio/cucumber-framework và không được cucumber-js nhận diện***<br/>
 
-### Bỏ qua bài kiểm thử trong cucumber
+### Bỏ qua bài kiểm thử trong cucumber {#skipping-tests-in-cucumber}
 
 Lưu ý rằng nếu bạn muốn bỏ qua một bài kiểm thử bằng các khả năng lọc kiểm thử thông thường của cucumber có sẵn trong `cucumberOpts`, bạn sẽ bỏ qua nó cho tất cả các trình duyệt và thiết bị được cấu hình trong capabilities. Để có thể bỏ qua các scenario chỉ cho những tổ hợp capability cụ thể mà không cần khởi động phiên khi không cần thiết, webdriverio cung cấp cú pháp tag đặc biệt sau cho cucumber:
 
@@ -670,7 +670,7 @@ Dưới đây là một số ví dụ về cú pháp này:
 - `@skip(browserName=["chrome","firefox"])`: các mục được gắn tag sẽ bị bỏ qua cho cả trình duyệt chrome và firefox.
 - `@skip(browserName=/i.*explorer/)`: các capability có trình duyệt khớp với regexp sẽ bị bỏ qua (như `iexplorer`, `internet explorer`, `internet-explorer`, ...).
 
-### Import Step Definition Helper
+### Import Step Definition Helper {#import-step-definition-helper}
 
 Để sử dụng các step definition helper như `Given`, `When` hoặc `Then` hoặc các hook, bạn cần import chúng từ `@cucumber/cucumber`, ví dụ như sau:
 
@@ -686,7 +686,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 Điều này đảm bảo rằng bạn sử dụng đúng các helper trong framework WebdriverIO và cho phép bạn sử dụng một phiên bản Cucumber độc lập cho các loại kiểm thử khác.
 
-### Xuất bản báo cáo
+### Xuất bản báo cáo {#publishing-report}
 
 Cucumber cung cấp tính năng xuất bản báo cáo lần chạy kiểm thử của bạn lên `https://reports.cucumber.io/`, có thể được kiểm soát bằng cách thiết lập cờ `publish` trong `cucumberOpts` hoặc bằng cách cấu hình biến môi trường `CUCUMBER_PUBLISH_TOKEN`. Tuy nhiên, khi bạn sử dụng `WebdriverIO` để thực thi kiểm thử, cách tiếp cận này có một hạn chế. Nó cập nhật báo cáo riêng biệt cho từng tệp feature, khiến việc xem một báo cáo tổng hợp trở nên khó khăn.
 
@@ -721,7 +721,7 @@ export const config = {
 
 Xin lưu ý rằng `./reports/` là thư mục nơi các báo cáo `cucumber message` sẽ được lưu trữ.
 
-## Sử dụng Vitest
+## Sử dụng Vitest {#using-vitest}
 
 `@wdio/vitest-framework` chạy các spec được viết theo cú pháp [Vitest](https://vitest.dev/) thông qua WDIO testrunner. Hãy sử dụng nó khi bạn muốn dùng API của Vitest, đặc biệt là [fixture](pageobjects#page-objects-as-fixtures) và `test.concurrent`. Nếu không, Mocha là lựa chọn mặc định. Hướng dẫn [Framework Vitest](vitest-framework) trình bày về các tùy chọn, global, hook, mocking, snapshot, retry và các hạn chế.
 
@@ -751,7 +751,7 @@ export const config: WebdriverIO.Config = {
 
 Chạy nó bằng `npx wdio run wdio.conf.ts`.
 
-## Sử dụng Serenity/JS
+## Sử dụng Serenity/JS {#using-serenityjs}
 
 [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) là một framework mã nguồn mở được thiết kế để giúp việc kiểm thử chấp nhận và kiểm thử hồi quy các hệ thống phần mềm phức tạp trở nên nhanh hơn, mang tính cộng tác cao hơn và dễ mở rộng hơn.
 
@@ -766,7 +766,7 @@ Chạy nó bằng `npx wdio run wdio.conf.ts`.
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### Cài đặt Serenity/JS
+### Cài đặt Serenity/JS {#installing-serenityjs}
 
 Để thêm Serenity/JS vào một [dự án WebdriverIO hiện có](https://webdriver.io/docs/gettingstarted), hãy cài đặt các module Serenity/JS sau từ NPM:
 
@@ -782,7 +782,7 @@ Tìm hiểu thêm về các module Serenity/JS:
 - [`@serenity-js/console-reporter`](https://serenity-js.org/api/console-reporter/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io)
 
-### Cấu hình Serenity/JS
+### Cấu hình Serenity/JS {#configuring-serenityjs}
 
 Để kích hoạt tích hợp với Serenity/JS, hãy cấu hình WebdriverIO như sau:
 
@@ -894,7 +894,7 @@ Tìm hiểu thêm về:
 - [Các tùy chọn cấu hình Mocha của Serenity/JS](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [Tệp cấu hình WebdriverIO](configurationfile)
 
-### Tạo báo cáo Serenity BDD và tài liệu sống
+### Tạo báo cáo Serenity BDD và tài liệu sống {#producing-serenity-bdd-reports-and-living-documentation}
 
 [Báo cáo Serenity BDD và tài liệu sống](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports) được tạo bởi [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli),
 một chương trình Java được tải xuống và quản lý bởi module [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
@@ -927,7 +927,7 @@ trên việc sử dụng:
 - các ví dụ cấu hình trong [tài liệu API `SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io),
 - [các ví dụ Serenity/JS trên GitHub](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### Sử dụng API Screenplay Pattern của Serenity/JS
+### Sử dụng API Screenplay Pattern của Serenity/JS {#using-serenityjs-screenplay-pattern-apis}
 
 [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) là một cách tiếp cận sáng tạo, lấy người dùng làm trung tâm để viết các bài kiểm thử chấp nhận tự động chất lượng cao. Nó hướng bạn tới việc sử dụng hiệu quả các lớp trừu tượng,
 giúp các scenario kiểm thử của bạn nắm bắt được ngôn ngữ nghiệp vụ trong lĩnh vực của bạn, và khuyến khích các thói quen kiểm thử và kỹ thuật phần mềm tốt trong nhóm của bạn.

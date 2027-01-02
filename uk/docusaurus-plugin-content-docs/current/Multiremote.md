@@ -19,7 +19,7 @@ MultiRemote _не_ призначений для паралельного вик
 
 Більшість команд multi-remote повертають масив результатів. Перший результат відповідає capability, визначеній першою в об'єкті capabilities, другий результат — другій capability і так далі. `mock()` повертає `MultiRemoteMock` замість масиву. Див. [Що повертає mock()](#what-mock-returns).
 
-## Використання автономного режиму
+## Використання автономного режиму {#using-standalone-mode}
 
 Ось приклад того, як створити екземпляр multi-remote в __автономному режимі__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Використання WDIO Testrunner
+## Використання WDIO Testrunner {#using-wdio-testrunner}
 
 Щоб використовувати multi-remote у WDIO testrunner, просто визначте об'єкт `capabilities` у вашому `wdio.conf.js` як об'єкт з іменами браузерів як ключами (замість списку capabilities):
 
@@ -188,7 +188,7 @@ assert.true(
 
 MultiRemote дозволяє легко і зручно керувати кількома браузерами, незалежно від того, чи хочете ви, щоб вони робили одне й те саме паралельно, чи різні речі узгоджено.
 
-### Що повертає `$`
+### Що повертає `$` {#what--returns}
 
 На multi-remote браузері `$`, `custom$` і `react$` повертають один `MultiRemoteElement`. На multi-remote елементі `shadow$`, `nextElement`, `previousElement` і `parentElement` також повертають один такий елемент. Його команди виконуються на кожному екземплярі, а `getInstance` повертає елемент одного браузера.
 
@@ -200,7 +200,7 @@ await button.click()                                  // клікає в кож�
 await button.getInstance('myChromeBrowser').click()  // клікає лише в Chrome
 ```
 
-### Що повертає `$$`
+### Що повертає `$$` {#what--returns-1}
 
 На multi-remote браузері `$$` повертає `MultiRemoteElementArray`. Кожен запис є `MultiRemoteElement`, що звертається до всіх екземплярів одночасно, а сам масив містить ту саму інформацію, що й звичайний `ElementArray`. `custom$$`, `react$$` і, на multi-remote елементі, `shadow$$` повертають такий самий тип списку.
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // mock для Chrome, незалежн�
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Доступ до екземплярів браузера за допомогою рядків через об'єкт browser
+## Доступ до екземплярів браузера за допомогою рядків через об'єкт browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 Окрім доступу до екземпляра браузера через їхні глобальні змінні (наприклад, `myChromeBrowser`, `myFirefoxBrowser`), ви також можете отримати доступ до них через об'єкт `browser`, наприклад `browser["myChromeBrowser"]` або `browser["myFirefoxBrowser"]`. Список усіх ваших екземплярів можна отримати через `browser.instances`. Це особливо корисно при написанні багаторазових кроків тесту, які можна виконати в будь-якому браузері, наприклад:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Перевірки
+## Перевірки {#assertions}
 
 Матчери `expect` підтримують multi-remote браузери, елементи та mock. За замовчуванням кожен екземпляр має відповідати очікуваному значенню:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Усі підтримувані матчери та необхідну конфігурацію дивіться в [посібнику expect-webdriverio щодо multi-remote](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Доступ до одного екземпляра
+## Доступ до одного екземпляра {#accessing-one-instance}
 
 Імена екземплярів не є властивостями multi-remote браузера чи multi-remote елемента. `browser.myChromeBrowser` і `elem.myChromeDriver` не встановлені. Запитуйте сесію за допомогою `getInstance` або звужуйте multi-remote об'єкт за допомогою `select`:
 

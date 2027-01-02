@@ -5,11 +5,11 @@ title: 드라이버 바이너리
 
 WebDriver 프로토콜 기반 자동화를 실행하려면 자동화 명령을 번역하고 브라우저에서 실행할 수 있는 브라우저 드라이버를 설정해야 합니다.
 
-## 자동화된 설정
+## 자동화된 설정 {#automated-setup}
 
 WebdriverIO `v8.14` 이상에서는 WebdriverIO가 브라우저 드라이버를 자동으로 처리하기 때문에 수동으로 브라우저 드라이버를 다운로드하고 설정할 필요가 없습니다. 테스트하려는 브라우저를 지정하기만 하면 WebdriverIO가 나머지를 처리합니다.
 
-### 자동화 수준 커스터마이징
+### 자동화 수준 커스터마이징 {#customizing-the-level-of-automation}
 
 WebdriverIO의 자동화 수준은 세 가지입니다:
 
@@ -75,7 +75,7 @@ WebdriverIO는 Safari 드라이버를 자동으로 다운로드하지 않습니�
 - [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path)에 대한 기본값과 다른 값.
 - [user](configuration#user)와 [key](configuration#key) 모두에 대한 값.
 
-## 수동 설정
+## 수동 설정 {#manual-setup}
 
 다음은 각 드라이버를 개별적으로 설정하는 방법을 설명합니다. [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver) README에서 모든 드라이버 목록을 찾을 수 있습니다.
 
@@ -85,7 +85,7 @@ WebdriverIO는 Safari 드라이버를 자동으로 다운로드하지 않습니�
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Chrome을 자동화하려면 [프로젝트 웹사이트](http://chromedriver.chromium.org/downloads)에서 직접 Chromedriver를 다운로드하거나 NPM 패키지를 통해 설치할 수 있습니다:
 
@@ -99,7 +99,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Firefox를 자동화하려면 환경에 맞는 최신 버전의 `geckodriver`를 다운로드하고 프로젝트 디렉토리에 압축을 풉니다:
 
@@ -181,7 +181,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Microsoft Edge용 드라이버는 [프로젝트 웹사이트](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/)에서 다운로드하거나 NPM 패키지를 통해 설치할 수 있습니다:
 
@@ -190,7 +190,7 @@ npm install -g edgedriver
 edgedriver --version # prints: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver는 MacOS에 사전 설치되어 있으며 다음과 같이 직접 시작할 수 있습니다:
 

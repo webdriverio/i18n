@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## Καθολικές σημαίες
+## Καθολικές σημαίες {#global-flags}
 
 | Σημαία | Περιγραφή |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 Κωδικοί εξόδου: 0 επιτυχία, 1 η ενέργεια ή ο κώδικάς σας απέτυχε, 2 σφάλμα χρήσης, 3 λείπει εξάρτηση ή διαπιστευτήρια, 4 δεν υπάρχει session με αυτό το όνομα.
 
-## `open`
+## `open` {#open}
 
 Έναρξη session: browser, android, ios, macos, windows, electron, tauri, dioxus ή ένα αρχείο ρυθμίσεων wdio.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 Δείτε επίσης: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 Τερματισμός του session και διακοπή του daemon του.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 Δείτε επίσης: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 Λίστα των ενεργών sessions.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 Δείτε επίσης: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 Εμφάνιση λεπτομερειών του session.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 Δείτε επίσης: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 Κλείσιμο και επανεκκίνηση με τον ίδιο στόχο και τις ίδιες σημαίες.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 Δείτε επίσης: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 Έξοδος με 0 αν το session εκτελείται, 4 αν όχι.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 Δείτε επίσης: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 Εκτέλεση κώδικα WebdriverIO από stdin, -e ή αρχείο.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 Δείτε επίσης: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 Λίστα των helpers του έργου από το .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 Δείτε επίσης: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 Στιγμιότυπο προσβασιμότητας με refs. Ισχύει για web, native mobile, native desktop.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 Δείτε επίσης: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 Ανάγνωση του κειμένου της σελίδας ως Markdown. Ισχύει για web.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 Δείτε επίσης: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 Αναζήτηση κειμένου σε ένα νέο στιγμιότυπο. Ισχύει για web, native mobile, native desktop.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 Δείτε επίσης: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 Σύγκριση ενός νέου στιγμιότυπου με το προηγούμενο. Ισχύει για web, native mobile, native desktop.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 Δείτε επίσης: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 Αποθήκευση PNG του viewport, ενός στοιχείου ή ολόκληρης της σελίδας. Ισχύει για web, native mobile, native desktop.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 Δείτε επίσης: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 Αποθήκευση της τρέχουσας σελίδας ως PDF. Ισχύει για web.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 Δείτε επίσης: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 Αποθήκευση του HTML της σελίδας ή του XML της εφαρμογής. Ισχύει για web, native mobile, native desktop.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 Δείτε επίσης: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 Ανάγνωση κειμένου, html, τιμής, attribute, του τίτλου, του URL, ενός πλήθους ή ενός box. Ισχύει για web.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 Δείτε επίσης: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 Έλεγχος αν ένα στοιχείο είναι ορατό, ενεργό ή επιλεγμένο. Ισχύει για web.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 Δείτε επίσης: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 Εκτύπωση καταγραφών κονσόλας, σφαλμάτων σελίδας, δικτύου και συσκευής από την τελευταία κλήση. Ισχύει για web, native mobile.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 Δείτε επίσης: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 Άνοιγμα ενός URL. Ισχύει για web.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 Δείτε επίσης: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 Μετάβαση πίσω. Ισχύει για web.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 Δείτε επίσης: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 Μετάβαση μπροστά. Ισχύει για web.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 Δείτε επίσης: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 Επαναφόρτωση της σελίδας. Ισχύει για web.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 Δείτε επίσης: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 Αναμονή για ένα στοιχείο, κείμενο, URL, κατάσταση φόρτωσης, συνθήκη ή μερικά χιλιοστά του δευτερολέπτου. Ισχύει για web.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 Δείτε επίσης: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 Click σε ένα στοιχείο. Ισχύει για web, native mobile, native desktop.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 Δείτε επίσης: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 Tap σε ένα στοιχείο (mobile). Ισχύει για native mobile.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 Δείτε επίσης: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 Αντικατάσταση της τιμής ενός πεδίου εισαγωγής. Ισχύει για web, native mobile, native desktop.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 Δείτε επίσης: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 Πληκτρολόγηση σε ένα στοιχείο ή στο στοιχείο που έχει το focus. Ισχύει για web, native mobile, native desktop.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 Δείτε επίσης: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 Πάτημα πλήκτρων, π.χ. Enter, Control+a. Ισχύει για web, native desktop.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 Δείτε επίσης: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 Επιλογή μιας επιλογής ενός `<select>`. Ισχύει για web.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 Δείτε επίσης: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 Ορισμός ενός πεδίου αρχείου. Ισχύει για web.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 Δείτε επίσης: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 Μετακίνηση του δείκτη πάνω από ένα στοιχείο. Ισχύει για web, native desktop.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 Δείτε επίσης: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 Εστίαση (focus) σε ένα στοιχείο. Ισχύει για web.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 Δείτε επίσης: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 Επιλογή ενός checkbox ή radio. Ισχύει για web.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 Δείτε επίσης: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 Αποεπιλογή ενός checkbox. Ισχύει για web.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 Δείτε επίσης: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 Σύρσιμο ενός στοιχείου πάνω σε άλλο. Ισχύει για web, native mobile, native desktop.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 Δείτε επίσης: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 Κύλιση ενός στοιχείου ώστε να είναι ορατό ή κύλιση της σελίδας. Ισχύει για web.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 Δείτε επίσης: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 Swipe στην οθόνη (mobile). Ισχύει για native mobile.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 Δείτε επίσης: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 Παρατεταμένο πάτημα σε ένα στοιχείο (mobile). Ισχύει για native mobile.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 Δείτε επίσης: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 Λίστα, άνοιγμα, εναλλαγή ή κλείσιμο καρτελών. Ισχύει για web.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 Δείτε επίσης: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 Λίστα ή εναλλαγή παραθύρων. Ισχύει για web, native desktop.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 Δείτε επίσης: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 Μετάβαση σε ένα iframe, στο γονικό ή στο ανώτατο επίπεδο. Ισχύει για web.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 Δείτε επίσης: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 Λίστα ή εναλλαγή contexts native/webview. Ισχύει για native mobile.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 Δείτε επίσης: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 Αποδοχή, απόρριψη ή αναφορά ενός ανοιχτού διαλόγου. Ισχύει για web, native mobile.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 Δείτε επίσης: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 Εκκίνηση, τερματισμός, εγκατάσταση ή ερώτηση κατάστασης μιας εφαρμογής. Ισχύει για native mobile, native desktop.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 Δείτε επίσης: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 Άνοιγμα ενός deep link. Ισχύει για native mobile.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 Δείτε επίσης: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 Περιστροφή της συσκευής. Ισχύει για native mobile.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 Απόκρυψη του πληκτρολογίου οθόνης. Ισχύει για native mobile.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 Αποστολή της εφαρμογής στο παρασκήνιο. Ισχύει για native mobile.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 Δείτε επίσης: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 Κλείδωμα της συσκευής. Ισχύει για native mobile.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 Δείτε επίσης: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 Ξεκλείδωμα της συσκευής. Ισχύει για native mobile.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 Δείτε επίσης: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 Ορισμός της γεωγραφικής θέσης. Ισχύει για web, native mobile.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 Δείτε επίσης: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 Εξομοίωση συσκευής, viewport, δικτύου, cpu, ρολογιού ή ενός εύρους εξομοίωσης BiDi. Ισχύει για web.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 Δείτε επίσης: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 Λίστα των καταγεγραμμένων αιτημάτων δικτύου (BiDi). Ισχύει για web.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 Δείτε επίσης: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 Mock αποκρίσεων για ένα μοτίβο URL (BiDi). Ισχύει για web.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 Δείτε επίσης: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 Αφαίρεση mocks. Ισχύει για web.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 Δείτε επίσης: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 Ανάγνωση, ορισμός ή διαγραφή cookies. Ισχύει για web.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 Δείτε επίσης: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 Ανάγνωση, ορισμός ή εκκαθάριση του localStorage (ή του sessionStorage). Ισχύει για web.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 Δείτε επίσης: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 Αποθήκευση ή φόρτωση cookies και storage. Ισχύει για web.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 Δείτε επίσης: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 Οπτικά στιγμιότυπα μέσω του @wdio/visual-service. Ισχύει για web, native mobile, native desktop.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 Δείτε επίσης: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 Καταγραφή κάθε βήματος με screenshots και στιγμιότυπα.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 Δείτε επίσης: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 Εγγραφή βίντεο. Ισχύει για web, native mobile.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 Δείτε επίσης: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 Εκτύπωση των καταγεγραμμένων βημάτων.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 Δείτε επίσης: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 Δημιουργία spec από το ιστορικό.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 Δείτε επίσης: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 Συνέχιση ενός τεστ που τέθηκε σε παύση από το wdio run --debug=agent.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 Δείτε επίσης: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 Έλεγχος του περιβάλλοντός σας.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 Δείτε επίσης: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 Εκτύπωση του agent skill.
 

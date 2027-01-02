@@ -11,14 +11,14 @@ import TabItem from '@theme/TabItem';
 
 [webdriver.io](https://webdriver.io/)向けの`cleanup-total`サービスを使用すると、各テスト後の適切なクリーンアップを簡単に確保できます。このサービスは、作成後すぐにエンティティを削除対象としてマークする体系的な方法を提供します。これは、投資プランと預金を持つ銀行口座など、複雑な構造を作成するテストで特に役立ちます。適切なクリーンアップがなければ、アカウントの削除を試みると、アカウントが空でないなどの理由で拒否されるなどのエラーが発生する可能性があります。しかし、__cleanup-total__を使用すると、エンティティは正しい順序で削除され、テストが自身のクリーンアップを行い、互いに干渉しないことを保証します。
 
-## インストール
+## インストール {#installation}
 このモジュールを（開発）依存関係として最も簡単にインストールする方法は、次のコマンドを使用することです：
 
 ```
 npm install wdio-cleanuptotal-service --save-dev
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 `wdio.conf.ts`にwdio-cleanuptotal-serviceを追加します：
 
@@ -55,7 +55,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## テストでの使用方法
+## テストでの使用方法 {#usage-in-test}
 
 __cleanuptotal__サービスは、テストファイルや他のクラスなど、必要な場所でインポートできます。
 
@@ -90,10 +90,10 @@ it("should keep things tidy", () => {
 // 実際のクリーンアップコードはテスト完了後に実行されることに注意してください
 ```
 
-## Typescriptサポート
+## Typescriptサポート {#typescript-support}
 
 このプラグインはTypescriptをサポートしています。
 
-## サポート
+## サポート {#support}
 
 サポートや提案については、[tzur.paldi@outlook.com](https://github.com/tzurp/cleanup-total/blob/master/mailto:tzur.paldi@outlook.com)までお気軽にご連絡ください。

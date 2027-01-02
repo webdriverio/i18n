@@ -5,7 +5,7 @@ title: SmartUI
 
 TestMu AI（原LambdaTest）的[SmartUI](https://www.testmuai.com/support/docs/smart-visual-testing/)为您的WebdriverIO测试提供AI驱动的视觉回归测试。它捕获截图，与基准进行比较，并通过智能比较算法突显视觉差异。
 
-## 设置
+## 设置 {#setup}
 
 **创建SmartUI项目**
 
@@ -50,7 +50,7 @@ exports.config = {
 }
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 使用`browser.execute('smartui.takeScreenshot')`捕获截图：
 
@@ -82,7 +82,7 @@ npx wdio wdio.conf.js
 
 在[SmartUI Dashboard](https://smartui.lambdatest.com/)查看结果。
 
-## 高级选项
+## 高级选项 {#advanced-options}
 
 **忽略元素**
 
@@ -108,7 +108,7 @@ await browser.execute('smartui.takeScreenshot', {
 });
 ```
 
-## 资源
+## 资源 {#resources}
 
 | 资源                                                                                          | 描述                              |
 |---------------------------------------------------------------------------------------------------|------------------------------------------|

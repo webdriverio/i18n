@@ -16,7 +16,7 @@ custom_edit_url: https://github.com/jwplayer/wdio-rerun-service/edit/master/READ
 
 _نکته_: کاربران چارچوب Cucumber که از نسخه‌های `5.x` و `6.x` WebdriverIO استفاده می‌کنند باید از نسخه `1.6.x` استفاده کنند. اگر از آخرین نسخه اصلی `7.x` استفاده می‌کنید، از آخرین نسخه `1.7.x` این سرویس استفاده کنید.
 
-## Re-run در مقابل Retry
+## Re-run در مقابل Retry {#re-run-vs-retry}
 
 منطق `retry` داخلی WebdriverIO برای Cucumber و Mocha/Jasmine برای رسیدگی به مراحل ناپایدار مفید است. بازنشانی در هر چارچوب معایبی دارد:
 * Cucumber: در نظر نمی‌گیرد که برخی از مراحل ممکن است قابل تکرار در میانه یک تست نباشند. اجرای یک مرحله دو بار ممکن است بقیه سناریو را خراب کند یا ممکن است در متن تست امکان‌پذیر نباشد.
@@ -31,7 +31,7 @@ _نکته_: کاربران چارچوب Cucumber که از نسخه‌های `5.
 
 توصیه می‌شود برای ارزیابی گزینه‌های موجود زمان بگذارید. یک راه حل ترکیبی ممکن است بهترین راه حل برای ارائه بهترین نتایج تست واقعی و قابل اجرا باشد.
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه، افزودن `wdio-rerun-service` به `devDependencies` در `package.json` شماست.
 
@@ -64,7 +64,7 @@ export.config = {
 
 دستورالعمل‌های نصب `WebdriverIO` را می‌توان [اینجا](https://webdriver.io/docs/gettingstarted.html) یافت.
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 گزینه‌های زیر را می‌توان به فایل wdio.conf.js اضافه کرد. برای تعریف گزینه‌های سرویس، باید سرویس را به لیست `services` به شکل زیر اضافه کنید:
 
@@ -82,7 +82,7 @@ export.config = {
 };
 ```
 
-### rerunDataDir
+### rerunDataDir {#rerundatadir}
 دایرکتوری که تمام داده‌های JSON اجرای مجدد در طول اجرا در آن نگهداری می‌شود.
 
 نوع: `String`
@@ -103,7 +103,7 @@ export.config = {
 }
 ```
 
-### rerunScriptPath
+### rerunScriptPath {#rerunscriptpath}
 مسیر برای نوشتن اسکریپت Bash اجرای مجدد.
 
 نوع: `String`
@@ -124,7 +124,7 @@ export.config = {
 }
 ```
 
-### ignoredTags
+### ignoredTags {#ignoredtags}
 (فقط Cucumber) مجموعه‌ای از برچسب‌های Cucumber برای استثنا. اگر سناریو شامل یک برچسب باشد، سرویس اجرای مجدد تحلیل را رد می‌کند.
 
 نوع: `Array`
@@ -145,7 +145,7 @@ export.config = {
 }
 ```
 
-### commandPrefix
+### commandPrefix {#commandprefix}
 پیشوندی که به دستور اجرای مجدد تولید شده اضافه می‌شود.
 
 نوع: `String`

@@ -6,7 +6,7 @@ description: "Συγκρίνετε τους τρόπους χρήσης του W
 
 Το WebdriverIO μπορεί να χρησιμοποιηθεί για διάφορους σκοπούς. Υλοποιεί το API του πρωτοκόλλου WebDriver και μπορεί να εκτελέσει έναν browser με αυτοματοποιημένο τρόπο. Το framework είναι σχεδιασμένο να λειτουργεί σε οποιοδήποτε περιβάλλον και για κάθε είδους εργασία. Είναι ανεξάρτητο από frameworks τρίτων και απαιτεί μόνο το Node.js για να εκτελεστεί.
 
-## Protocol Bindings
+## Protocol Bindings {#protocol-bindings}
 
 Για βασικές αλληλεπιδράσεις με το πρωτόκολλο WebDriver, το WebdriverIO χρησιμοποιεί τα δικά του protocol bindings που βασίζονται στο NPM πακέτο [`webdriver`](https://www.npmjs.com/package/webdriver):
 
@@ -22,7 +22,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 Το [WebdriverIO DevTools](/docs/devtools) δεν είναι πρωτόκολλο αυτοματοποίησης. Είναι το UI αποσφαλμάτωσης για την παρακολούθηση μιας εκτέλεσης σε πραγματικό χρόνο και την αναπαραγωγή των traces στη συνέχεια.
 
-## Standalone Mode
+## Standalone Mode {#standalone-mode}
 
 Για να απλοποιήσει την αλληλεπίδραση με το πρωτόκολλο WebDriver, το πακέτο `webdriverio` υλοποιεί μια ποικιλία εντολών πάνω από το πρωτόκολλο (π.χ. την εντολή [`dragAndDrop`](api/element/dragAndDrop)) καθώς και βασικές έννοιες όπως [έξυπνους selectors](selectors) ή [αυτόματες αναμονές](autowait). Το παραπάνω παράδειγμα μπορεί να απλοποιηθεί ως εξής:
 
@@ -36,7 +36,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 Για περισσότερες πληροφορίες σχετικά με τις διεπαφές του πακέτου `webdriverio`, δείτε το [Modules API](/docs/api/modules).
 
-## Ο WDIO Testrunner
+## Ο WDIO Testrunner {#the-wdio-testrunner}
 
 Ο κύριος σκοπός του WebdriverIO, ωστόσο, είναι το end-to-end testing σε μεγάλη κλίμακα. Γι' αυτό υλοποιήσαμε έναν test runner που σας βοηθά να δημιουργήσετε ένα αξιόπιστο test suite, εύκολο στην ανάγνωση και τη συντήρηση.
 

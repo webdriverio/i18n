@@ -6,7 +6,7 @@ description: "react preset உடன் React திட்டத்திற்�
 
 [React](https://reactjs.org/) ஊடாடும் UI-களை உருவாக்குவதை எளிதாக்குகிறது. உங்கள் பயன்பாட்டின் ஒவ்வொரு நிலைக்கும் எளிய காட்சிகளை வடிவமைக்கவும், உங்கள் தரவு மாறும்போது React சரியான components-ஐ மட்டும் திறமையாகப் புதுப்பித்து render செய்யும். WebdriverIO மற்றும் அதன் [browser runner](/docs/runner#browser-runner) ஐப் பயன்படுத்தி React components-ஐ நேரடியாக ஒரு உண்மையான உலாவியில் சோதிக்கலாம்.
 
-## அமைப்பு
+## அமைப்பு {#setup}
 
 உங்கள் React திட்டத்தில் WebdriverIO-ஐ அமைக்க, எங்கள் component testing ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் runner விருப்பங்களில் preset ஆக `react` ஐத் தேர்ந்தெடுக்கவும், எ.கா.:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/react @vitejs/plugin-react
 npx wdio run ./wdio.conf.js
 ```
 
-## சோதனைகளை எழுதுதல்
+## சோதனைகளை எழுதுதல் {#writing-tests}
 
 உங்களிடம் பின்வரும் React component இருப்பதாகக் கொள்வோம்:
 

@@ -19,7 +19,7 @@ MultiRemote _ليس_ مخصصًا لتنفيذ جميع اختباراتك با�
 
 تُرجع معظم أوامر multi-remote مصفوفة من النتائج. تمثل النتيجة الأولى الـ capability المعرّفة أولًا في كائن الـ capabilities، والنتيجة الثانية الـ capability الثانية، وهكذا. تُرجع `mock()` كائن `MultiRemoteMock` بدلًا من مصفوفة. راجع [ما الذي تُرجعه mock()](#what-mock-returns).
 
-## استخدام الوضع المستقل
+## استخدام الوضع المستقل {#using-standalone-mode}
 
 إليك مثالًا على كيفية إنشاء نسخة multi-remote في __الوضع المستقل__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## استخدام مشغّل اختبارات WDIO
+## استخدام مشغّل اختبارات WDIO {#using-wdio-testrunner}
 
 لاستخدام multi-remote في مشغّل اختبارات WDIO، عرّف فقط كائن `capabilities` في ملف `wdio.conf.js` ككائن تكون مفاتيحه أسماء المتصفحات (بدلًا من قائمة من الـ capabilities):
 
@@ -188,7 +188,7 @@ assert.true(
 
 يجعل MultiRemote التحكم في عدة متصفحات أمرًا سهلًا ومريحًا، سواء أردتها أن تقوم بالشيء نفسه بالتوازي، أو بأشياء مختلفة بشكل منسّق.
 
-### ما الذي تُرجعه `$`
+### ما الذي تُرجعه `$` {#what--returns}
 
 على متصفح multi-remote، تُرجع `$` و`custom$` و`react$` عنصر `MultiRemoteElement` واحدًا. وعلى عنصر multi-remote، تُرجع `shadow$` و`nextElement` و`previousElement` و`parentElement` أيضًا عنصرًا واحدًا. تُنفَّذ أوامره على كل نسخة، وتعطيك `getInstance` العنصر الخاص بمتصفح واحد.
 
@@ -200,7 +200,7 @@ await button.click()                                  // ينقر في كل مت
 await button.getInstance('myChromeBrowser').click()  // ينقر في Chrome فقط
 ```
 
-### ما الذي تُرجعه `$$`
+### ما الذي تُرجعه `$$` {#what--returns-1}
 
 على متصفح multi-remote، تُرجع `$$` كائن `MultiRemoteElementArray`. كل عنصر فيها هو `MultiRemoteElement` يخاطب جميع النسخ في آنٍ واحد، والمصفوفة نفسها تحمل المعلومات نفسها التي تحملها `ElementArray` العادية. تُرجع `custom$$` و`react$$`، وكذلك `shadow$$` على عنصر multi-remote، النوع نفسه من القوائم.
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // الـ mock الخاص بـ Chrome، 
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## الوصول إلى نسخ المتصفح باستخدام السلاسل النصية عبر كائن browser
+## الوصول إلى نسخ المتصفح باستخدام السلاسل النصية عبر كائن browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 بالإضافة إلى الوصول إلى نسخة المتصفح عبر متغيراتها العامة (مثل `myChromeBrowser` و`myFirefoxBrowser`)، يمكنك أيضًا الوصول إليها عبر الكائن `browser`، مثل `browser["myChromeBrowser"]` أو `browser["myFirefoxBrowser"]`. يمكنك الحصول على قائمة بجميع نسخك عبر `browser.instances`. هذا مفيد بشكل خاص عند كتابة خطوات اختبار قابلة لإعادة الاستخدام يمكن تنفيذها في أي من المتصفحين، مثلًا:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## التحققات (Assertions)
+## التحققات (Assertions) {#assertions}
 
 تدعم مُطابِقات `expect` متصفحات وعناصر وmocks الخاصة بـ multi-remote. افتراضيًا، يجب أن تطابق كل نسخة القيمة المتوقعة:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 للاطلاع على جميع المُطابِقات المدعومة والإعدادات المطلوبة، راجع [دليل multi-remote الخاص بـ expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## الوصول إلى نسخة واحدة
+## الوصول إلى نسخة واحدة {#accessing-one-instance}
 
 أسماء النسخ ليست خصائص لمتصفح multi-remote ولا لعنصر multi-remote. لا يتم تعيين `browser.myChromeBrowser` ولا `elem.myChromeDriver`. اطلب الجلسة باستخدام `getInstance`، أو قلّص كائن multi-remote باستخدام `select`:
 

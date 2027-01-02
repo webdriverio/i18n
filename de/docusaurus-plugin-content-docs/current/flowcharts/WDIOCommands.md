@@ -5,7 +5,7 @@ description: "Folgen Sie den Flussdiagrammen, die zeigen, wie die @wdio/cli-Befe
 ---
 Dieses Flussdiagramm bietet einen allgemeinen Überblick über die @wdio/cli-Befehle run, repl, config und install.
 
-## CLI-Argumente parsen
+## CLI-Argumente parsen {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## Der `run`-Befehl
+## Der `run`-Befehl {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Die Befehle `repl`, `install` und `config`
+## Die Befehle `repl`, `install` und `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

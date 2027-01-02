@@ -8,7 +8,7 @@ description: "使用 DevTools 追踪模式以无头方式捕获追踪产物，�
 
 追踪模式与**实时模式互斥**。每个会话只能选择其一：交互式调试的人员需要实时模式；比对运行结果的代理或收集产物的 CI 机器人需要追踪模式。
 
-## 启用
+## 启用 {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Selenium 和 Nightwatch 提供相同的追踪管道——有关框架特定的启用语法，请参阅各自的适配器页面：[Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode)。
 
-## 产物中包含什么
+## 产物中包含什么 {#whats-inside-the-artifact}
 
 | 文件 | 内容 |
 |---|---|
@@ -53,7 +53,7 @@ Selenium 和 Nightwatch 提供相同的追踪管道——有关框架特定的�
 | `resources/<sha1>` | 网络响应体，以及页面使用的样式表和字体（参见 [`traceResources`](#stylesheets-and-fonts-traceresources)），按内容寻址 |
 | `page-resources.ndjson` | 已存储样式表和字体的索引，每个 URL 一行；若未存储任何内容则省略 |
 
-### 什么算作"操作"
+### 什么算作"操作" {#what-counts-as-an-action}
 
 命令在生成追踪条目之前会经过一个允许列表过滤。会进入追踪的示例：
 
@@ -64,13 +64,13 @@ Selenium 和 Nightwatch 提供相同的追踪管道——有关框架特定的�
 
 定位器解析（`$`、`$$`、`findElement(s)`）、Selenium 的 `executeScript` 轮询以及 `setValue` 内部触发的 `clearValue` 被刻意排除：它们并不代表面向用户的意图，只会给时间线增加噪音。显式等待（`waitFor*`、`waitUntil`、Nightwatch 的 `waitForElement*`、Selenium 的 `driver.wait`、Python 的 `WebDriverWait`；参见 [Waits](#waits)）、元素读取（`getText`、`isDisplayed`、……）、诸如 `getTitle` 的页面读取以及 `execute` 则会出现。允许列表为 [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts) 中的 `ACTION_MAP`。
 
-### 哪些操作会捕获页面
+### 哪些操作会捕获页面 {#which-actions-capture-the-page}
 
 追踪模式下的操作行会携带一份页面捕获：截图、无障碍树和元素列表，在原生应用上还包括页面源码。每次捕获都需要通过驱动程序读取页面，因此每个适配器只对可能改变页面的命令进行捕获。读取和等待（`getText`、`isDisplayed`、`waitForDisplayed`、……）以及断言不进行捕获：它们的行仍会出现在追踪中，并显示最后一个进行了捕获的命令的捕获内容。每个测试的第一个被追踪命令即使是读取也会被捕获，这样以读取开始的测试也有帧可供显示（在 Nightwatch 的 `describe`/`it` 接口上，是每个模块的第一个命令）。
 
 Selenium、Nightwatch 和 Python 会捕获所有其他命令，包括那些不在允许列表中但可能引起导航的命令（`executeScript`、`actions`、Nightwatch 的 `submitForm`），并且当测试最后一次捕获之后还有读取时，会在测试结束时再进行一次捕获，因此在引起导航的点击之后进行的读取会显示点击所导向的页面。
 
-### 等待
+### 等待 {#waits}
 
 测试中编写的一个等待即为一行，按其等待的内容命名：等待元素定位器时为针对其选择器的 `Element.waitForExist`，等待元素可见性时为 `Element.waitForDisplayed`，等待任何其他条件时为 `Browser.waitForFunction`。该行在等待开始时即出现，并在等待结束时更新，因此实时仪表板会将长时间的等待显示为正在运行，而不是等其结束后才列出。超时的等待是一个携带超时信息的失败行，出现在 Actions 列表、Errors 标签页和追踪中。
 
@@ -87,7 +87,7 @@ Selenium、Nightwatch 和 Python 会捕获所有其他命令，包括那些不�
 | Selenium（JavaScript） | `driver.wait(...)`。`until.elementLocated` 是针对其定位器的 `waitForElementLocated`（`Element.waitForExist`），`until.elementIsVisible` 是 `waitForElementVisible`（`Element.waitForDisplayed`），其他任何条件都是 `wait`（`Browser.waitForFunction`），并以条件的描述作为标签。 | 条件发出的命令。元素等待的 `findElement(s)` 轮询会在实时仪表板中嵌套显示，但与所有定位器查找一样不会进入追踪。 |
 | Selenium（Python） | `WebDriverWait(...).until(...)` 和 `until_not(...)`。`EC.presence_of_element_located` 是 `waitForElementLocated`（`Element.waitForExist`），`EC.visibility_of_element_located` 是 `waitForElementVisible`（`Element.waitForDisplayed`），其他任何条件（包括所有 `until_not`）都是 `wait`（`Browser.waitForFunction`），并以条件作为标签（`expected_conditions` 条件以其名称和参数表示）。 | 与 JavaScript 相同。 |
 
-## 输出格式 — `traceFormat`
+## 输出格式 — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -101,7 +101,7 @@ Selenium、Nightwatch 和 Python 会捕获所有其他命令，包括那些不�
 
 `zip` 可在官方的 [`show-trace` 播放器](/docs/devtools/trace-player) 或位于 trace.webdriver.io 的[托管播放器](/docs/devtools/trace-player#hosted-player)中打开；`ndjson-directory` 追踪可在其他兼容的追踪查看器中打开，或先将其压缩为 zip 后再在 `show-trace` 中打开。
 
-## 追踪粒度 — `traceGranularity`
+## 追踪粒度 — `traceGranularity` {#trace-granularity--tracegranularity}
 
 一次运行产生多少个追踪产物：
 
@@ -122,7 +122,7 @@ Selenium、Nightwatch 和 Python 会捕获所有其他命令，包括那些不�
 
 使用 `npx show-trace test-results/` 一次性打开整个运行：播放器会列出每个测试及其结果，失败的测试排在前面（参见 [Opening a whole run](/docs/devtools/trace-player#opening-a-whole-run)）。
 
-## 保留策略 — `tracePolicy`
+## 保留策略 — `tracePolicy` {#retention--tracepolicy}
 
 默认情况下会保留所有追踪（`'on'`）。若只想保留有价值的追踪——非常适合与 `traceGranularity: 'test'` 搭配：
 
@@ -147,7 +147,7 @@ Selenium、Nightwatch 和 Python 会捕获所有其他命令，包括那些不�
 
 > 感知重试的保留策略已在 **WebdriverIO**（mocha / cucumber）和 **Selenium**（mocha）上进行了端到端验证。对于 **Nightwatch**，`retain-on-failure` 可以正常工作，但其他感知重试的策略会降级为它，因为 Nightwatch 的 `--retries` 会在内部重新运行测试用例，而不会重新触发每个测试的钩子。WDIO 的跨进程 `specFileRetries` 也不在（按 worker 维护的）台账范围之内。具体细节请参阅 [Nightwatch 适配器页面](/docs/devtools/nightwatch#trace-mode)。
 
-## 密集胶片 — `filmstrip`
+## 密集胶片 — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **默认情况下**，追踪会录制**密集、连续**的屏幕录像，使播放器能够平滑地拖动播放，而不是逐帧跳跃。密集帧与每个操作的帧（携带 DOM 快照）并存。设置 `filmstrip: false` 可仅为每个操作录制一帧——追踪更小，且没有连续录制器：
 
@@ -166,7 +166,7 @@ Selenium、Nightwatch 和 Python 会捕获所有其他命令，包括那些不�
 
 `filmstrip` 在所有三个适配器（WebdriverIO / Selenium / Nightwatch）上均可用。
 
-## 样式表和字体：`traceResources`
+## 样式表和字体：`traceResources` {#stylesheets-and-fonts-traceresources}
 
 默认情况下，追踪会存储其页面所使用的样式表和字体，播放器会使用归档中的这些资源回放页面，而不是从被测站点加载。因此，即使站点发生变化，或查看者无法访问该站点，回放的页面也会呈现相同的效果。图片仍从站点加载。
 
@@ -192,7 +192,7 @@ Python 适配器同样会存储它们：可通过 `--devtools-trace-resources no
 - 只有在确定是读取时才会丢弃网络行。没有浏览器自身开始时间的行，或浏览器标记为样式表或字体加载的行会被保留，因此读取偶尔可能会以第二行的形式出现。
 - 原生应用没有文档，因此不会存储任何内容。
 
-## 按测试截图和视频 — `screenshot` / `video`
+## 按测试截图和视频 — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 在 `traceGranularity: 'test'` 下，每个测试还可以生成独立的截图和/或按测试的视频片段，沿用熟悉的失败时截图/录像的使用方式：
 
@@ -218,7 +218,7 @@ Python 适配器同样会存储它们：可通过 `--devtools-trace-resources no
 
 > `screencast.enabled` 是单独的**实时模式**连续 `.webm` 录制，在追踪模式下会被忽略。在追踪模式下请使用 `filmstrip`（将密集帧写入追踪）或按测试的 `video`；屏幕录像调优字段（`quality`、`maxWidth`、`pollIntervalMs`、……）仍适用于实际运行的录制器。
 
-## 产物清单 — `emitArtifactsManifest`
+## 产物清单 — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 在追踪旁边写入 `devtools-artifacts-<sessionId>.json`——这是一个通用索引，供报告器和 CI 用来发现生成的产物（每个追踪 / 截图 / 视频，以及每个测试的状态）：
 
@@ -234,7 +234,7 @@ Python 适配器同样会存储它们：可通过 `--devtools-trace-resources no
 
 清单格式版本为 2（`manifestVersion: 2`）。产物路径相对于清单所在目录，因此该目录可以移动；位于另一个 Windows 驱动器上的路径保持为绝对路径。决定测试结果的那次尝试带有 `final: true`。位于运行工作目录下的 `specFile` 以相对于该目录的形式存储，位于其外部的则保持适配器报告的原样，因此仍可能是绝对路径。在没有 `TRACEPARENT` 的情况下，同一测试的每次尝试共享一个由 `DEVTOOLS_RUN_ID` 和测试 uid 派生的追踪 id。字段级参考：[`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts)。
 
-## 断言 — `captureAssertions`
+## 断言 — `captureAssertions` {#assertions--captureassertions}
 
 断言会作为一等操作行出现在追踪中（默认开启；设置 `captureAssertions: false` 可关闭）：
 
@@ -246,7 +246,7 @@ Python 适配器同样会存储它们：可通过 `--devtools-trace-resources no
 
 断言行会指明其所涉及的元素，因此选中它会在快照中框出该元素。`node:assert` 调用（或 Python 的 `assert`）接收的是值而不是元素，因此其元素来自断言值被读取的位置：`assert.equal(await heading.getText(), 'Secure Area')` 指明 `heading` 的选择器，来自任何其他元素读取（包括 `getHTML` 和 `getComputedRole`）的值也是如此。只有在同一测试（或 Cucumber 场景）中较早进行的读取才算数，而从页面本身而非元素读取的值（例如标题或 URL）不会指明任何元素，即使某个元素的文本与之相同：`assert.notEqual(await browser.getTitle(), 'Secure Area')` 不会框出任何内容。WebdriverIO 的 `browser.getTitle()` 是一个独立的 `Page.getTitle` 行，而 `expect(browser).toHaveTitle(...)` 会合并到该读取中，作为一个 `expect.toHaveTitle` 行。
 
-## 测量捕获开销
+## 测量捕获开销 {#measuring-capture-cost}
 
 追踪模式的运行比实时模式慢，因为对于每个被捕获的操作，适配器都会通过驱动程序读取页面：url、标题、无障碍树、元素列表和截图。原生应用没有这些页面读取：其捕获是一张截图加上页面源码，元素列表和无障碍树由页面源码构建，而页面源码是开销较大的那一半（约占 Android 捕获的一半，以及 iOS 捕获的大部分）。在追踪模式运行时设置 `DEVTOOLS_CAPTURE_TIMING=1` 即可查看时间花在了哪里：
 
@@ -262,7 +262,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 该变量仅用于测量：捕获方式不会有任何不同，未设置时不会计时或写入任何内容。它在每个适配器上的工作方式都相同。
 
-## 移动端测试
+## 移动端测试 {#mobile-testing}
 
 Appium 会话在实时模式和追踪模式下都会被捕获。区分依据是 capabilities 中的**浏览器名称**，而不是设备：
 
@@ -272,7 +272,7 @@ Appium 会话在实时模式和追踪模式下都会被捕获。区分依据是 
 
 追踪的 `context-options` 会记录平台、型号和操作系统版本，以便查看器正确标注帧。使用 `pnpm demo:wdio:mobile`（以及 `:selenium:mobile`、`:nightwatch:mobile`、`:python:mobile`）运行示例。完整参考请参阅 **[Mobile Testing](/docs/devtools/mobile)**。
 
-## 查看产物
+## 查看产物 {#viewing-the-artifact}
 
 在官方的 **[Trace Player](/docs/devtools/trace-player)** 中打开追踪——即以专用只读播放器模式运行的 WebdriverIO DevTools UI：
 
@@ -286,7 +286,7 @@ npx show-trace test-results/              # every zip under a folder, listed by 
 
 若想无需安装任何东西即可打开追踪，或分享追踪链接，请使用位于 [trace.webdriver.io](https://trace.webdriver.io) 的[托管播放器](/docs/devtools/trace-player#hosted-player)：它在你的浏览器标签页中解析 zip，不会上传任何内容；可通过 `?trace=<url>` 从 URL 打开 zip；并且[链接](/docs/devtools/trace-player#links)可以指定要打开的操作和标签页。
 
-## A11y 标签页中的定位器
+## A11y 标签页中的定位器 {#locators-in-the-a11y-tab}
 
 每个适配器附带的 `show-trace` bin 会在 DevTools 播放器中打开同一个归档，该播放器额外提供一个 **A11y 标签页**：即每个操作捕获的无障碍树，点击某一行即可复制该元素的定位器。
 
@@ -294,7 +294,7 @@ npx show-trace test-results/              # every zip under a folder, listed by 
 
 供 LLM / 代理使用时，请直接读取 `transcript.md`——它是包含选择器和值的操作的精简 Markdown 呈现。
 
-## 了解更多
+## 了解更多 {#learn-more}
 
 - **[Trace Player](/docs/devtools/trace-player)**——完整的 `show-trace` 播放器演练、功能和键盘快捷键。
 - **[Allure Integration](/docs/devtools/allure)**——追踪 / 截图 / 视频产物如何附加到 Allure 报告。

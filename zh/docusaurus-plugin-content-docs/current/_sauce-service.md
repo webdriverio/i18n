@@ -22,7 +22,7 @@ WebdriverIO服务，提供与Sauce Labs更好的集成。此服务可用于：
 - 它允许您自动配置和启动[Sauce Connect](https://docs.saucelabs.com/secure-connections/)
 - 它会在您的命令列表中设置上下文点，以识别在哪个测试中执行了哪些命令
 
-## 安装
+## 安装 {#installation}
 
 最简单的方法是通过以下方式将`@wdio/sauce-service`作为devDependency保留在您的`package.json`中：
 
@@ -32,7 +32,7 @@ npm install @wdio/sauce-service --save-dev
 
 有关如何安装`WebdriverIO`的说明可以在[这里](https://webdriver.io/docs/gettingstarted)找到。
 
-## 配置
+## 配置 {#configuration}
 
 要使用虚拟桌面/模拟器/仿真器和真机云的服务，您需要在`wdio.conf.js`文件中设置`user`和`key`。它将自动使用Sauce Labs运行您的集成测试。如果您在Sauce Labs上运行测试，可以通过`region`属性指定要在其中运行测试的区域。区域的可用简称为`us`（默认）和`eu`。这些区域用于Sauce Labs VM云和Sauce Labs真机云。如果您不提供区域，则默认为`us`。
 
@@ -117,25 +117,25 @@ export const config = {
 </TabItem>
 </Tabs>
 
-## Sauce 服务选项
+## Sauce 服务选项 {#sauce-service-options}
 
 为了授权Sauce Labs服务，您的配置需要包含[`user`](https://webdriver.io/docs/options#user)和[`key`](https://webdriver.io/docs/options#key)选项。
 
-### maxErrorStackLength
+### maxErrorStackLength {#maxerrorstacklength}
 
 此服务将在测试失败时自动将错误堆栈推送到Sauce Labs。默认情况下，它只会推送前5行，但如果需要，可以更改这一点。请注意，更多行会导致更多WebDriver调用，这可能会减慢执行速度。
 
 类型：`number`<br />
 默认值：`5`
 
-### sauceConnect
+### sauceConnect {#sauceconnect}
 
 如果为`true`，它会运行Sauce Connect并在运行浏览器测试的Sauce Labs虚拟机之间打开安全连接。
 
 类型：`Boolean`<br />
 默认值：`false`
 
-### sauceConnectOpts
+### sauceConnectOpts {#sauceconnectopts}
 
 应用Sauce Connect选项（例如更改端口号或logFile设置）。有关更多信息，请参阅[此列表](https://docs.saucelabs.com/dev/cli/sauce-connect-5/run/)。
 
@@ -144,14 +144,14 @@ export const config = {
 类型：`Object`<br />
 默认值：`{ }`
 
-### uploadLogs
+### uploadLogs {#uploadlogs}
 
 如果为`true`，此选项将所有WebdriverIO日志文件上传到Sauce Labs平台以供进一步检查。确保您在wdio配置中设置了[`outputDir`](https://webdriver.io/docs/options#outputdir)以将日志写入文件，否则数据将流式传输到stdout，无法上传。
 
 类型：`Boolean`<br />
 默认值：`true`
 
-### setJobName
+### setJobName {#setjobname}
 
 允许用户根据工作参数（如WebdriverIO配置、使用的capabilities和原始套件标题）动态设置任务名称。
 
@@ -160,7 +160,7 @@ export const config = {
 
 ----
 
-## 覆盖生成的名称元数据
+## 覆盖生成的名称元数据 {#overriding-generated-name-metadata}
 
 服务会自动从套件名称、浏览器名称和其他信息生成每个测试的名称。
 

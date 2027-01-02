@@ -14,7 +14,7 @@ Granska hela kontexten för varje webbläsarsession som ditt test öppnar. Flike
 
 Detta är ovärderligt för att diagnostisera miljöspecifika fel, verifiera att rätt capabilities tillämpades och förstå hur tester med flera sessioner betedde sig.
 
-## Demo
+## Demo {#demo}
 
-### 📋 Metadata
+### 📋 Metadata {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

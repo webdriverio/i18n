@@ -6,7 +6,7 @@ description: "使用 react 预设为 React 项目设置 WebdriverIO 浏览器运
 
 [React](https://reactjs.org/) 让创建交互式 UI 变得轻而易举。为应用程序中的每个状态设计简单的视图，当数据发生变化时，React 会高效地更新并渲染恰当的组件。你可以使用 WebdriverIO 及其[浏览器运行器](/docs/runner#browser-runner)直接在真实浏览器中测试 React 组件。
 
-## 设置
+## 设置 {#setup}
 
 要在 React 项目中设置 WebdriverIO，请按照组件测试文档中的[说明](/docs/component-testing#set-up)进行操作。请确保在运行器选项中选择 `react` 作为预设，例如：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/react @vitejs/plugin-react
 npx wdio run ./wdio.conf.js
 ```
 
-## 编写测试
+## 编写测试 {#writing-tests}
 
 假设你有以下 React 组件：
 

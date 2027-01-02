@@ -6,13 +6,13 @@ description: "Позвольте WebdriverIO автоматически загр
 
 Чтобы запускать автоматизацию на основе протокола WebDriver, вам необходимо настроить драйверы браузеров, которые транслируют команды автоматизации и способны выполнять их в браузере.
 
-## Автоматическая настройка
+## Автоматическая настройка {#automated-setup}
 
 Начиная с WebdriverIO `v8.14` больше нет необходимости вручную загружать и настраивать какие-либо драйверы браузеров, так как этим занимается WebdriverIO. Всё, что вам нужно сделать, — это указать браузер, который вы хотите тестировать, а WebdriverIO сделает всё остальное.
 
 Для ARM64 см. [Chromedriver на ARM64](arm64-chromedriver), чтобы узнать, как работает настройка драйвера на macOS, Windows и Linux и что делать, если его не удаётся настроить автоматически.
 
-### Настройка уровня автоматизации
+### Настройка уровня автоматизации {#customizing-the-level-of-automation}
 
 WebdriverIO имеет три уровня автоматизации:
 
@@ -104,7 +104,7 @@ Firefox использует для браузера иную схему вер�
 - Любое значение, отличное от значения по умолчанию, для [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path).
 - Любые значения одновременно для [user](configuration#user) и [key](configuration#key).
 
-## Ручная настройка
+## Ручная настройка {#manual-setup}
 
 Ниже описано, как по-прежнему можно настроить каждый драйвер по отдельности. Список всех драйверов можно найти в README [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver).
 
@@ -114,7 +114,7 @@ Firefox использует для браузера иную схему вер�
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Для автоматизации Chrome вы можете загрузить Chromedriver напрямую с [сайта проекта](http://chromedriver.chromium.org/downloads) или через пакет NPM:
 
@@ -128,7 +128,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Для автоматизации Firefox загрузите последнюю версию `geckodriver` для вашего окружения и распакуйте её в директорию проекта:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Вы можете загрузить драйвер для Microsoft Edge с [сайта проекта](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) или как пакет NPM:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # выводит: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver предустановлен в вашей MacOS и может быть запущен напрямую командой:
 

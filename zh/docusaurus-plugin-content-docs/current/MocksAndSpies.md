@@ -12,7 +12,7 @@ WebdriverIO 内置了修改网络响应的支持，使你可以专注于测试�
 
 :::
 
-## 创建模拟
+## 创建模拟 {#creating-a-mock}
 
 在修改任何响应之前，你必须先定义一个模拟。该模拟由资源 url 描述，并可以通过[请求方法](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)或[请求头](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)进行过滤。资源使用 [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern) 进行匹配，其中 `*` 匹配任意字符序列。不带协议的 url 仅与请求的路径进行匹配，因此 `*/users/list` 会匹配任何源上的该路径：
 
@@ -51,11 +51,11 @@ WebdriverIO 不会修改 `URLPattern` 对象。在对象中请使用单个 `*`�
 
 :::
 
-## 指定自定义响应
+## 指定自定义响应 {#specifying-custom-responses}
 
 定义模拟后，你可以为其定义自定义响应。这些自定义响应可以是用于返回 JSON 的对象、用于返回自定义夹具的本地文件，或是用于将响应替换为互联网资源的网络资源。
 
-### 模拟 API 请求
+### 模拟 API 请求 {#mocking-api-requests}
 
 要模拟期望返回 JSON 响应的 API 请求，你只需在模拟对象上调用 `respond`，并传入你想返回的任意对象，例如：
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### 模拟文本资源
+### 模拟文本资源 {#mocking-text-resources}
 
 如果你想修改 JavaScript、CSS 文件或其他基于文本的资源，只需传入一个文件路径，WebdriverIO 就会用它替换原始资源，例如：
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### 重定向网络资源
+### 重定向网络资源 {#redirect-web-resources}
 
 如果你想要的响应已经托管在网络上，你也可以直接用另一个网络资源替换某个网络资源。这既适用于单个页面资源，也适用于网页本身，例如：
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // 返回 "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### 动态响应
+### 动态响应 {#dynamic-responses}
 
 如果你的模拟响应依赖于原始资源响应，你还可以通过传入一个函数来动态修改资源，该函数接收原始响应作为参数，并根据返回值设置模拟，例如：
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## 中止模拟
+## 中止模拟 {#aborting-mocks}
 
 除了返回自定义响应，你还可以使用以下 HTTP 错误之一直接中止请求：
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## 侦听器
+## 侦听器 {#spies}
 
 每个模拟都自动是一个侦听器，它会统计浏览器对该资源发出的请求数量。如果你没有为模拟设置自定义响应或中止原因，它会继续使用你通常会收到的默认响应。这使你可以检查浏览器发出请求的次数，例如对某个 API 端点的请求。
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 如果你需要等待某个匹配的请求完成响应，请使用 `mock.waitForResponse(options)`。参见 API 参考：[waitForResponse](/docs/api/mock/waitForResponse)。
 
-## 多远程
+## 多远程 {#multi-remote}
 
 在[多远程](/docs/multiremote)浏览器上，`mock()` 返回的是一个 `MultiRemoteMock`，而不是单个 `Mock`。`respond()` 和 `restore()` 等方法会在每个实例上运行。`waitForResponse()` 会等待直到每个实例都收到匹配的响应。捕获的请求保存在对应浏览器的模拟上：
 

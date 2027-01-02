@@ -14,7 +14,7 @@ WebdriverIOとAppiumがFlutterキャンバス内部の要素を検査・操作�
 新しいアプリに対してFlutterが推奨するテスト手法は`integration_test`パッケージです。しかし、Appium Flutter Driverはレガシーの`flutter_driver`拡張機能と連携するため、このガイドでは`enableFlutterDriverExtension()`を使用しています。
 :::
 
-### `pubspec.yaml`の設定
+### `pubspec.yaml`の設定 {#configuring-pubspecyaml}
 
 Flutterプロジェクトの`pubspec.yaml`ファイルの`dev_dependencies`に`flutter_driver`を追加します：
 
@@ -32,7 +32,7 @@ dev_dependencies:
 flutter pub get
 ```
 
-### `main.dart`での拡張機能の有効化
+### `main.dart`での拡張機能の有効化 {#enabling-the-extension-in-maindart}
 
 WebdriverIOからのコマンドに応答するインストルメンテーションサーバーを起動するには、`runApp`の前に`enableFlutterDriverExtension()`を呼び出します：
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### 公式リファレンスドキュメント
+### 公式リファレンスドキュメント {#official-reference-documentation}
 
 コンポーネント公開の仕組みや`enableFlutterDriverExtension()`の詳細については、公式の[Flutter API Reference](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html)およびFlutterの[Integration Testing Guide](https://docs.flutter.dev/testing/integration-tests)を参照してください。

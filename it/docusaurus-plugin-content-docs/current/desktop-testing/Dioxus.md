@@ -14,7 +14,7 @@ I vantaggi dell'utilizzo di WebdriverIO per testare le applicazioni Dioxus sono:
 - 🔗 test di deeplink + gestori di protocollo
 - 🪵 inoltro dei log Rust + frontend nel reporter dei test di WebdriverIO
 
-## Per Iniziare
+## Per Iniziare {#getting-started}
 
 Per avviare un nuovo progetto WebdriverIO, esegui:
 
@@ -26,7 +26,7 @@ Quando la procedura guidata chiede quale tipo di test vuoi eseguire, seleziona _
 
 La procedura guidata installa automaticamente i pacchetti npm e stampa su stdout le aggiunte Cargo necessarie, da incollare nel tuo `Cargo.toml`.
 
-## Configurazione Manuale
+## Configurazione Manuale {#manual-setup}
 
 Se hai già un progetto WebdriverIO, installa il servizio:
 

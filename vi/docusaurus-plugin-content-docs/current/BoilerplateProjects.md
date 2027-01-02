@@ -8,7 +8,7 @@ Theo thời gian, cộng đồng của chúng tôi đã phát triển một số
 
 # Các dự án Boilerplate v9
 
-## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate)
+## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate) {#webdriveriocucumber-boilerplate}
 
 Boilerplate của chính chúng tôi dành cho các bộ kiểm thử Cucumber. Chúng tôi đã tạo sẵn hơn 150 step definition cho bạn, vì vậy bạn có thể bắt đầu viết các tệp feature trong dự án của mình ngay lập tức.
 
@@ -20,7 +20,7 @@ Boilerplate của chính chúng tôi dành cho các bộ kiểm thử Cucumber. 
     - Tích hợp chức năng multi-remote của WebdriverIO
     - Ứng dụng demo riêng
 
-## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate)
+## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate) {#webdriveriojasmine-boilerplate}
 Dự án boilerplate để chạy các bài kiểm thử WebdriverIO với Jasmine, sử dụng các tính năng của Babel và mẫu page objects.
 
 - Framework
@@ -30,7 +30,7 @@ Dự án boilerplate để chạy các bài kiểm thử WebdriverIO với Jasmi
     - Page Object Pattern
     - Tích hợp Sauce Labs
 
-## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate)
+## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate) {#webdriverioelectron-boilerplate}
 Dự án boilerplate để chạy các bài kiểm thử WebdriverIO trên một ứng dụng Electron tối giản.
 
 - Framework
@@ -39,7 +39,7 @@ Dự án boilerplate để chạy các bài kiểm thử WebdriverIO trên một
 - Tính năng
     - Mock Electron API
 
-## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate)
+## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate) {#syamphaneendrawebdriverio9-boilerplate}
 
 Dự án boilerplate này chứa các bài kiểm thử di động WebdriverIO 9 với Cucumber, TypeScript và Appium cho các nền tảng Android và iOS, tuân theo mẫu Page Object Model. Dự án có tính năng ghi log toàn diện, báo cáo, cử chỉ trên thiết bị di động, điều hướng từ ứng dụng sang web và tích hợp CI/CD.
 
@@ -70,8 +70,8 @@ Dự án boilerplate này chứa các bài kiểm thử di động WebdriverIO 9
       - Dễ dàng chuyển đổi nền tảng
     - Ví dụ về cấu trúc thư mục cho JavaScript / TypeScript. Dưới đây là cho phiên bản JS, phiên bản TS cũng có cấu trúc tương tự.
 
-## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js)
-## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts)
+## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js) {#amiya-pattnaikwdio-testgen-from-gherkin-js}
+## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts) {#amiya-pattnaikwdio-testgen-from-gherkin-ts}
 Tự động tạo các lớp Page Object của WebdriverIO và các spec kiểm thử Mocha từ các tệp .feature Gherkin — giảm công sức thủ công, cải thiện tính nhất quán và tăng tốc tự động hóa QA. Dự án này không chỉ tạo ra mã tương thích với webdriver.io mà còn nâng cao mọi chức năng của webdriver.io. Chúng tôi đã tạo hai phiên bản, một cho người dùng JavaScript và một cho người dùng TypeScript. Nhưng cả hai dự án đều hoạt động theo cùng một cách.
 
 ***Cách hoạt động***
@@ -113,7 +113,7 @@ project-root/
 ---
 # Các dự án Boilerplate v8
 
-## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD)
+## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD) {#amiya-pattnaikwebdriverio-with-cucumberbdd}
 
 - Framework: WDIO-V8 với Cucumber (V8x).
 - Tính năng:
@@ -127,7 +127,7 @@ project-root/
     - Ví dụ với ứng dụng demo https://search.yahoo.com/  và http://the-internet.herokuapp.com.
     - Tệp `.config` dành riêng cho BrowserStack, Sauce Labs, TestMu AI (trước đây là LambdaTest) và Appium (để chạy lại trên thiết bị di động). Để thiết lập Appium chỉ với một cú nhấp trên máy cục bộ cho iOS và Android, hãy tham khảo [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
-## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD)
+## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD) {#amiya-pattnaikwebdriverio-with-mochabdd}
 
 - Framework: WDIO-V8 với Mocha (V10x).
 - Tính năng:
@@ -140,7 +140,7 @@ project-root/
     -  Ví dụ về kết nối DB tới mọi RDBMS (Oracle, MySql, TeraData, Vertica, v.v.), thực thi mọi truy vấn / lấy tập kết quả, v.v. kèm ví dụ cho kiểm thử E2E
     -  Tệp `.config` dành riêng cho BrowserStack, Sauce Labs, TestMu AI (trước đây là LambdaTest) và Appium (để chạy lại trên thiết bị di động). Để thiết lập Appium chỉ với một cú nhấp trên máy cục bộ cho iOS và Android, hãy tham khảo [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
-## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD)
+## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD) {#amiya-pattnaikwebdriverio-with-jasminebdd}
 
 - Framework: WDIO-V8 với Jasmine (V4x).
 - Tính năng:
@@ -153,7 +153,7 @@ project-root/
     -  Ví dụ về kết nối DB tới mọi RDBMS (Oracle, MySql, TeraData, Vertica, v.v.), thực thi mọi truy vấn / lấy tập kết quả, v.v. kèm ví dụ cho kiểm thử E2E
     -  Tệp `.config` dành riêng cho BrowserStack, Sauce Labs, TestMu AI (trước đây là LambdaTest) và Appium (để chạy lại trên thiết bị di động). Để thiết lập Appium chỉ với một cú nhấp trên máy cục bộ cho iOS và Android, hãy tham khảo [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX).
 
-## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate)
+## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate) {#syamphaneendrawebdriverio-web-mobile-boilerplate}
 
 Dự án boilerplate này chứa các bài kiểm thử WebdriverIO 8 với cucumber và typescript, tuân theo mẫu page objects.
 
@@ -190,7 +190,7 @@ Dự án boilerplate này chứa các bài kiểm thử WebdriverIO 8 với cucu
     - Cơ chế ghi log
 
 
-## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git)
+## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git) {#klassijsklassi-js-cucumber-template}
 
 - Framework
     - WebdriverIO (v8)
@@ -204,7 +204,7 @@ Dự án boilerplate này chứa các bài kiểm thử WebdriverIO 8 với cucu
     - Tích hợp chức năng Email
     - Tích hợp s3 bucket để lưu trữ và truy xuất báo cáo kiểm thử
 
-## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/)
+## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/) {#serenity-jsserenity-js-mocha-webdriverio-template}
 
 Dự án mẫu [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) giúp bạn bắt đầu kiểm thử chấp nhận các ứng dụng web của mình bằng cách sử dụng phiên bản mới nhất của WebdriverIO, Mocha và Serenity/JS.
 
@@ -222,7 +222,7 @@ Dự án mẫu [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source
     - TypeScript
     - ESLint
 
-## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/)
+## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/) {#serenity-jsserenity-js-cucumber-webdriverio-template}
 
 Dự án mẫu [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) giúp bạn bắt đầu kiểm thử chấp nhận các ứng dụng web của mình bằng cách sử dụng phiên bản mới nhất của WebdriverIO, Cucumber và Serenity/JS.
 
@@ -240,7 +240,7 @@ Dự án mẫu [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source
     - TypeScript
     - ESLint
 
-## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/)
+## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/) {#muralijcwdio-headspin-boilerplate}
 Dự án boilerplate để chạy các bài kiểm thử WebdriverIO trên Headspin Cloud (https://www.headspin.io/) sử dụng các feature Cucumber và mẫu page objects.
 - Framework
     - WebdriverIO (v8)
@@ -255,7 +255,7 @@ Dự án boilerplate để chạy các bài kiểm thử WebdriverIO trên Heads
 # Các dự án Boilerplate v7
 ---
 
-## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/)
+## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/) {#webdriverioappium-boilerplate}
 
 Dự án boilerplate để chạy các bài kiểm thử Appium với WebdriverIO cho:
 
@@ -282,7 +282,7 @@ Boilerplate này bao gồm:
         - Vuốt (Swipe)
         - Trình duyệt
 
-## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler)
+## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler) {#serhatbolsuwebdriverio-mocha-uiautomation-boiler}
 Kiểm thử WEB theo ATDD với Mocha, WebdriverIO v6 cùng PageObject
 
 - Framework
@@ -296,7 +296,7 @@ Kiểm thử WEB theo ATDD với Mocha, WebdriverIO v6 cùng PageObject
   - Ví dụ CircleCI
   - ESLint
 
-## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha)
+## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha) {#warleygabrieldemo-webdriverio-mocha}
 
 Dự án boilerplate để chạy các bài kiểm thử E2E với Mocha.
 
@@ -315,7 +315,7 @@ Dự án boilerplate để chạy các bài kiểm thử E2E với Mocha.
     -   Ví dụ Github Actions
     -   Báo cáo Allure (ảnh chụp màn hình khi thất bại)
 
-## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master)
+## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master) {#17thsepwebdriverio_master}
 
 Dự án boilerplate để chạy các bài kiểm thử **WebdriverIO v7** cho những nội dung sau:
 
@@ -332,7 +332,7 @@ Dự án boilerplate để:
 - Kiểm tra (assert) các tham số Response
 - Lưu trữ toàn bộ response vào một tệp riêng
 
-## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git)
+## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git) {#arjun-ar91wdio7-appium-cucumber}
 
 Dự án boilerplate để chạy các bài kiểm thử appium cho ứng dụng native và trình duyệt di động sử dụng cucumber v7 và wdio v7 với mẫu page object.
 
@@ -349,7 +349,7 @@ Dự án boilerplate để chạy các bài kiểm thử appium cho ứng dụng
     - Chứa các kịch bản kiểm thử mẫu trong cucumber
     - Tích hợp nhiều báo cáo html cucumber
 
-## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate)
+## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate) {#praveendvdwebdriveriodockerboilerplate}
 
 Đây là một dự án mẫu giúp bạn thấy cách chạy kiểm thử webdriverio cho các ứng dụng Web sử dụng phiên bản mới nhất của WebdriverIO và framework Cucumber. Dự án này nhằm đóng vai trò như một image cơ sở mà bạn có thể sử dụng để hiểu cách chạy các bài kiểm thử WebdriverIO trong docker
 
@@ -360,7 +360,7 @@ Dự án này bao gồm:
 
 Đọc thêm tại: [Medium Blog](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
 
-## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate)
+## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate) {#praveendvdwebdriverio_electronappautomation_boilerplate}
 
 Đây là một dự án mẫu giúp bạn thấy cách chạy các bài kiểm thử electronJS sử dụng WebdriverIO. Dự án này nhằm đóng vai trò như một image cơ sở mà bạn có thể sử dụng để hiểu cách chạy các bài kiểm thử electronJS với WebdriverIO.
 
@@ -371,13 +371,13 @@ Dự án này bao gồm:
 
 Đọc thêm tại: [Medium Blog](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
 
-## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate)
+## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate) {#praveendvdwebdriverio_winappdriver_boilerplate}
 
 Đây là một dự án mẫu giúp bạn thấy cách tự động hóa ứng dụng windows sử dụng winappdriver và WebdriverIO. Dự án này nhằm đóng vai trò như một image cơ sở mà bạn có thể sử dụng để hiểu cách chạy các bài kiểm thử windappdriver và WebdriverIO.
 
 Đọc thêm tại: [Medium Blog](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
 
-## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate)
+## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate) {#praveendvdappium-chromedriver-multiremote-wdio-boilerplate}
 
 
 Đây là một dự án mẫu giúp bạn thấy cách chạy khả năng multi-remote của webdriverio với phiên bản mới nhất của WebdriverIO và framework Jasmine. Dự án này nhằm đóng vai trò như một image cơ sở mà bạn có thể sử dụng để hiểu cách chạy các bài kiểm thử WebdriverIO trong docker
@@ -387,7 +387,7 @@ Dự án này sử dụng:
      - jasmine
      - appium
 
-## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium)
+## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium) {#webdriverio-roku-appium-boilerplate}
 
 Dự án mẫu để chạy các bài kiểm thử appium trên các thiết bị Roku thật sử dụng mocha với mẫu page object.
 
@@ -403,7 +403,7 @@ Dự án mẫu để chạy các bài kiểm thử appium trên các thiết b�
     - Chụp ảnh màn hình khi thất bại
     - Ví dụ kiểm thử sử dụng một kênh Roku mẫu
 
-## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc)
+## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc) {#krishnapolluwdio-cucumber-poc}
 
 Dự án PoC cho các bài kiểm thử Cucumber E2E multi-remote cũng như các bài kiểm thử Mocha hướng dữ liệu (Data driven)
 
@@ -422,7 +422,7 @@ Dự án PoC cho các bài kiểm thử Cucumber E2E multi-remote cũng như cá
     - Dữ liệu kiểm thử (JSON / XLSX) được xử lý toàn cục để ghi dữ liệu (được tạo trong quá trình chạy) vào tệp sau khi thực thi kiểm thử
     - Github workflow để chạy kiểm thử và tải lên báo cáo allure
 
-## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate)
+## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate) {#rondleysgwdio-multiremote-appium-chromedriver-boilerplate}
 
 Đây là một dự án boilerplate giúp minh họa cách chạy webdriverio multi-remote sử dụng appium và dịch vụ chromedriver với phiên bản mới nhất của WebdriverIO.
 

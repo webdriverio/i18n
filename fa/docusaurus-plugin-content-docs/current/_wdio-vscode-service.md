@@ -26,7 +26,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-vscode-service/ed
 
 از نسخه VSCode v1.86 به بعد، استفاده از `webdriverio` نسخه v8.14 یا بالاتر برای نصب Chromedriver بدون نیاز به پیکربندی لازم است. اگر نیاز به تست نسخه‌های قدیمی‌تر VSCode دارید، به بخش [پیکربندی Chromedriver](#chromedriver) در زیر مراجعه کنید.
 
-## نصب
+## نصب {#installation}
 
 برای شروع یک پروژه جدید WebdriverIO، اجرا کنید:
 
@@ -40,7 +40,7 @@ npm create wdio ./
 
 برای اطلاعات بیشتر در مورد نحوه نصب `WebdriverIO`، لطفاً به [مستندات پروژه](https://webdriver.io/docs/gettingstarted) مراجعه کنید.
 
-## نمونه پیکربندی
+## نمونه پیکربندی {#example-configuration}
 
 برای استفاده از سرویس، شما باید `vscode` را به لیست سرویس‌های خود اضافه کنید که اختیاراً می‌تواند با یک شیء پیکربندی دنبال شود. این کار باعث می‌شود WebdriverIO باینری‌های VSCode مورد نظر و نسخه مناسب Chromedriver را دانلود کند:
 
@@ -88,7 +88,7 @@ export const config = {
 
 _نکته:_ هنگام تست افزونه‌های وب، شما فقط می‌توانید بین `stable` یا `insiders` به عنوان `browserVersion` انتخاب کنید.
 
-### تنظیمات TypeScript
+### تنظیمات TypeScript {#typescript-setup}
 
 در فایل `tsconfig.json` خود مطمئن شوید که `wdio-vscode-service` را به لیست types خود اضافه کرده‌اید:
 
@@ -109,7 +109,7 @@ _نکته:_ هنگام تست افزونه‌های وب، شما فقط می‌
 }
 ```
 
-## استفاده
+## استفاده {#usage}
 
 سپس می‌توانید از متد `getWorkbench` برای دسترسی به page object های مربوط به locator های مطابق با نسخه VSCode مورد نظر خود استفاده کنید:
 
@@ -123,7 +123,7 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-### دسترسی به API های VSCode
+### دسترسی به API های VSCode {#accessing-vscode-apis}
 
 اگر می‌خواهید اتوماسیون خاصی را از طریق [API های VSCode](https://code.visualstudio.com/api/references/vscode-api) اجرا کنید، می‌توانید این کار را با اجرای دستورات از راه دور از طریق دستور سفارشی `executeWorkbench` انجام دهید. این دستور به شما امکان می‌دهد کدی را از تست خود در محیط VSCode به صورت از راه دور اجرا کنید و به شما امکان دسترسی به API های VSCode را می‌دهد. می‌توانید پارامترهای دلخواه را به تابع منتقل کنید که سپس به تابع منتقل می‌شوند. شیء `vscode` همیشه به عنوان اولین آرگومان و پس از آن پارامترهای تابع خارجی ارسال می‌شود. توجه داشته باشید که نمی‌توانید به متغیرهای خارج از محدوده تابع دسترسی پیدا کنید زیرا کالبک به صورت از راه دور اجرا می‌شود. در اینجا یک مثال آمده است:
 
@@ -139,38 +139,38 @@ console.log(await notifs[0].getMessage()) // outputs: "I am an API call!"
 
 برای مستندات کامل page object، [مستندات](https://webdriverio-community.github.io/wdio-vscode-service/modules.html) را بررسی کنید. می‌توانید نمونه‌های مختلف استفاده را در [مجموعه تست‌های این پروژه](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs) پیدا کنید.
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 از طریق پیکربندی سرویس، می‌توانید نسخه VSCode و همچنین تنظیمات کاربر برای VSCode را مدیریت کنید:
 
-### گزینه‌های سرویس
+### گزینه‌های سرویس {#service-options}
 
 گزینه‌های سرویس، گزینه‌هایی هستند که برای راه‌اندازی محیط تست به سرویس نیاز دارند.
 
-#### `cachePath`
+#### `cachePath` {#cachepath}
 
 مسیر کش را تعریف کنید تا از دانلود مجدد بسته‌های VS Code جلوگیری شود. این برای CI/CD مفید است تا از دانلود مجدد VSCode برای هر اجرای تست جلوگیری شود.
 
 نوع: `string`<br />
 پیش‌فرض: `process.cwd()`
 
-### قابلیت‌های VSCode (`wdio:vscodeOptions`)
+### قابلیت‌های VSCode (`wdio:vscodeOptions`) {#vscode-capabilities-wdiovscodeoptions}
 
 برای اجرای تست‌ها از طریق VSCode، باید `vscode` را به عنوان `browserName` تعریف کنید. می‌توانید نسخه VSCode را با ارائه قابلیت `browserVersion` مشخص کنید. گزینه‌های سفارشی VSCode سپس در قابلیت سفارشی `wdio:vscodeOptions` تعریف می‌شوند. گزینه‌ها به شرح زیر هستند:
 
-#### `binary`
+#### `binary` {#binary}
 
 مسیر به نصب محلی VSCode. اگر این گزینه ارائه نشود، سرویس VSCode را بر اساس `browserVersion` داده شده (یا `stable` اگر داده نشده باشد) دانلود می‌کند.
 
 نوع: `string`
 
-#### `extensionPath`
+#### `extensionPath` {#extensionpath}
 
 دایرکتوری افزونه‌ای را که می‌خواهید تست کنید تعریف کنید.
 
 نوع: `string`
 
-#### `storagePath`
+#### `storagePath` {#storagepath}
 
 مکان سفارشی برای VS Code جهت ذخیره تمام داده‌های آن تعریف کنید. این ریشه برای دایرکتوری‌های داخلی VS Code مانند (لیست جزئی) است
 * **user-data-dir**: دایرکتوری که تمام تنظیمات کاربر (تنظیمات جهانی)، لاگ‌های افزونه و غیره در آن ذخیره می‌شوند.
@@ -180,26 +180,26 @@ console.log(await notifs[0].getMessage()) // outputs: "I am an API call!"
 
 نوع: `string`
 
-#### `userSettings`
+#### `userSettings` {#usersettings}
 
 تنظیمات کاربر سفارشی برای اعمال به VSCode تعریف کنید.
 
 نوع: `Record<string, number | string | object | boolean>`<br />
 پیش‌فرض: `{}`
 
-#### `workspacePath`
+#### `workspacePath` {#workspacepath}
 
 VSCode را برای یک فضای کاری خاص باز می‌کند. اگر ارائه نشود، VSCode بدون باز شدن فضای کاری شروع می‌شود.
 
 نوع: `string`
 
-#### `filePath`
+#### `filePath` {#filepath}
 
 VSCode را با یک فایل خاص باز شده باز می‌کند.
 
 نوع: `string`
 
-#### `vscodeArgs`
+#### `vscodeArgs` {#vscodeargs}
 
 آرگومان‌های اضافی راه‌اندازی به عنوان یک شیء، به عنوان مثال:
 
@@ -216,14 +216,14 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 نوع: `Record<string, string | boolean>`<br />
 پیش‌فرض: به [`constants.ts#L5-L14`](https://github.com/webdriverio-community/wdio-vscode-service/blob/196a69be3ac2fb82d9c7e4f19a2a1c8ccbaec1e2/src/constants.ts#L5-L14) مراجعه کنید
 
-#### `verboseLogging`
+#### `verboseLogging` {#verboselogging}
 
 اگر روی true تنظیم شود، سرویس خروجی VSCode از میزبان افزونه و API کنسول را ثبت می‌کند.
 
 نوع: `boolean`<br />
 پیش‌فرض: `false`
 
-#### `vscodeProxyOptions`
+#### `vscodeProxyOptions` {#vscodeproxyoptions}
 
 تنظیمات پروکسی API VSCode تعریف می‌کند که چگونه WebdriverIO به workbench VSCode متصل می‌شود تا به شما دسترسی به API VSCode را بدهد.
 
@@ -253,7 +253,7 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 }
 ```
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 از نسخه VSCode v1.86 به بعد، استفاده از `webdriverio` نسخه v8.14 یا بالاتر برای نصب Chromedriver بدون نیاز به پیکربندی لازم است. [تنظیمات ساده‌شده اتوماسیون مرورگر](https://webdriver.io/blog/2023/07/31/driver-management) همه کارها را برای شما انجام می‌دهد.
 
@@ -271,7 +271,7 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
             binary: path.join(cacheDir, 'chromedriver-108.0.5359.71')
 ```
 
-## ایجاد Page Object های خودتان
+## ایجاد Page Object های خودتان {#create-your-own-pageobjects}
 
 می‌توانید از اجزای مورد استفاده در این سرویس برای page object های بررسی خود استفاده کنید. برای این کار ابتدا فایلی ایجاد کنید که تمام selectors شما را تعریف می‌کند، به عنوان مثال:
 
@@ -330,7 +330,7 @@ describe('my extension', () => {
 })
 ```
 
-## پشتیبانی TypeScript
+## پشتیبانی TypeScript {#typescript-support}
 
 اگر از WebdriverIO با TypeScript استفاده می‌کنید، مطمئن شوید که `wdio-vscode-service` را به `types` در `tsconfig.json` خود اضافه کنید، به عنوان مثال:
 
@@ -350,7 +350,7 @@ describe('my extension', () => {
 }
 ```
 
-## پشتیبانی پروکسی
+## پشتیبانی پروکسی {#proxy-support}
 
 در طول راه‌اندازی این سرویس، یک توزیع ChromeDriver و VSCode دانلود می‌شود. می‌توانید این درخواست‌ها را از طریق یک پروکسی با تنظیم متغیر محیطی `HTTPS_PROXY` یا `https_proxy` ارسال کنید. به عنوان مثال:
 
@@ -358,7 +358,7 @@ describe('my extension', () => {
 HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 ```
 
-## منابع
+## منابع {#references}
 
 افزونه‌های VS Code زیر از `wdio-vscode-service` استفاده می‌کنند:
 
@@ -368,7 +368,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 - [Nx Console](https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console) (1.2m دانلود)
 - [inlang – i18n supercharged](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension) (3k دانلود)
 
-## مشارکت
+## مشارکت {#contributing}
 
 قبل از ارسال یک pull request، لطفاً موارد زیر را اجرا کنید:
 
@@ -378,7 +378,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 1. `npm run build`
 1. `npm run test` (یا `npm run ci`)
 
-## اطلاعات بیشتر
+## اطلاعات بیشتر {#learn-more}
 
 اگر می‌خواهید در مورد تست افزونه‌های VSCode بیشتر بدانید، سخنرانی [Christian Bromann](https://twitter.com/bromann) را در [OpenJS World 2022](https://www.youtube.com/watch?v=PhGNTioBUiU) بررسی کنید:
 

@@ -8,7 +8,7 @@ description: "Skriv snabba och robusta tester med WebdriverIO genom att använda
 
 Den här guiden syftar till att dela med oss av vår bästa praxis som hjälper dig att skriva prestandaeffektiva och robusta tester.
 
-## Använd robusta selektorer
+## Använd robusta selektorer {#use-resilient-selectors}
 
 Genom att använda selektorer som är robusta mot förändringar i DOM:en får du färre eller till och med inga tester som misslyckas när till exempel en klass tas bort från ett element.
 
@@ -30,7 +30,7 @@ await $('#submit-button')
 
 __Obs:__ För att ta reda på alla möjliga selektorer som WebdriverIO stöder, kolla in vår sida om [Selektorer](./Selectors.md).
 
-## Begränsa antalet elementförfrågningar
+## Begränsa antalet elementförfrågningar {#limit-the-amount-of-element-queries}
 
 Varje gång du använder kommandot [`$`](https://webdriver.io/docs/api/browser/$) eller [`$$`](https://webdriver.io/docs/api/browser/$$) (detta inkluderar när de kedjas) försöker WebdriverIO hitta elementet i DOM:en. Dessa förfrågningar är kostsamma, så du bör försöka begränsa dem så mycket som möjligt.
 
@@ -56,7 +56,7 @@ I exemplet använder vi [Deep Selectors](https://webdriver.io/docs/selectors#dee
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### Föredra att hitta ett enskilt element istället för att ta ett från en lista
+### Föredra att hitta ett enskilt element istället för att ta ett från en lista {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 Det är inte alltid möjligt att göra detta, men med hjälp av CSS-pseudoklasser som [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child) kan du matcha element baserat på deras index i föräldraelementets lista av barn.
 
@@ -74,7 +74,7 @@ Söker efter en enda tabellrad.
 await $('table tr:nth-child(15)')
 ```
 
-## Använd de inbyggda assertions
+## Använd de inbyggda assertions {#use-the-built-in-assertions}
 
 Använd inte manuella assertions som inte automatiskt väntar på att resultaten ska matcha, eftersom detta leder till instabila (flaky) tester.
 
@@ -91,7 +91,7 @@ Detta uppnås genom att assertion automatiskt försöks igen tills den lyckas el
 await expect(button).toBeDisplayed()
 ```
 
-## Lazy loading och kedjning av promises
+## Lazy loading och kedjning av promises {#lazy-loading-and-promise-chaining}
 
 WebdriverIO har några knep i rockärmen när det gäller att skriva ren kod, eftersom det kan lazy-loada elementet, vilket gör att du kan kedja dina promises och minska antalet `await`. Detta gör det också möjligt att skicka elementet som ett ChainablePromiseElement istället för ett Element, vilket underlättar användningen med page objects.
 
@@ -115,7 +115,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## Överanvänd inte kommandon och assertions
+## Överanvänd inte kommandon och assertions {#dont-overuse-commands-and-assertions}
 
 När du använder expect.toBeDisplayed väntar du implicit också på att elementet ska existera. Det finns inget behov av att använda waitForXXX-kommandona när du redan har en assertion som gör samma sak.
 
@@ -156,15 +156,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## Dynamiska tester
+## Dynamiska tester {#dynamic-tests}
 
 Använd miljövariabler för att lagra dynamisk testdata, t.ex. hemliga inloggningsuppgifter, i din miljö istället för att hårdkoda dem i testet. Gå till sidan [Parametrisera tester](parameterize-tests) för mer information om detta ämne.
 
-## Linta din kod
+## Linta din kod {#lint-your-code}
 
 Genom att använda eslint för att linta din kod kan du potentiellt fånga fel tidigt. Använd våra [lintingregler](https://www.npmjs.com/package/eslint-plugin-wdio) för att säkerställa att en del av den bästa praxisen alltid tillämpas.
 
-## Pausa inte
+## Pausa inte {#dont-pause}
 
 Det kan vara frestande att använda kommandot pause, men det är en dålig idé eftersom det inte är robust och i längden bara leder till instabila tester.
 
@@ -180,7 +180,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## Asynkrona loopar
+## Asynkrona loopar {#async-loops}
 
 När du har asynkron kod som du vill upprepa är det viktigt att veta att inte alla loopar klarar detta.
 Till exempel tillåter inte Arrays forEach-funktion asynkrona callbacks, vilket du kan läsa om på [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach).
@@ -209,7 +209,7 @@ for (const character of characters) {
 }
 ```
 
-## Håll det enkelt
+## Håll det enkelt {#keep-it-simple}
 
 Ibland ser vi att våra användare mappar data som text eller värden. Detta behövs ofta inte och är ofta en code smell. Se exemplen nedan för varför det är så.
 
@@ -285,7 +285,7 @@ class BetterExample {
 }
 ```
 
-## Köra kod parallellt
+## Köra kod parallellt {#executing-code-in-parallel}
 
 Om du inte bryr dig om i vilken ordning viss kod körs kan du använda [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) för att snabba upp exekveringen.
 

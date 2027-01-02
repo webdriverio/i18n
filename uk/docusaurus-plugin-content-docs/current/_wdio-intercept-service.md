@@ -19,21 +19,21 @@ import TabItem from '@theme/TabItem';
 
 Але є одне застереження: ви не можете перехоплювати HTTP-виклики, які ініціюються при завантаженні сторінки (як у більшості SPA), оскільки це вимагає деяких налаштувань, які можуть бути виконані тільки після завантаження сторінки (через обмеження в selenium). **Це означає, що ви можете просто захоплювати запити, які були ініційовані всередині тесту.** Якщо вас це влаштовує, цей плагін може бути для вас, тому читайте далі.
 
-## Передумови
+## Передумови {#prerequisites}
 
 * webdriver.io **v5.x** або новіший.
 
 **Увага! Якщо ви все ще використовуєте webdriver.io v4, будь ласка, використовуйте гілку v2.x цього плагіна!**
 
-## Встановлення
+## Встановлення {#installation}
 
 ```shell
 npm install wdio-intercept-service -D
 ```
 
-## Використання
+## Використання {#usage}
 
-### Використання з WebDriver CLI
+### Використання з WebDriver CLI {#usage-with-webdriver-cli}
 
 Це повинно бути так само просто, як додавання wdio-intercept-service до вашого `wdio.conf.js`:
 
@@ -47,7 +47,7 @@ exports.config = {
 
 і все готово.
 
-### Використання з WebDriver Standalone
+### Використання з WebDriver Standalone {#usage-with-webdriver-standalone}
 
 При використанні WebdriverIO Standalone, функції `before` та `beforeTest` / `beforeScenario` потрібно викликати вручну.
 
@@ -86,7 +86,7 @@ describe('', async () => {
 
 Після ініціалізації, деякі пов'язані функції додаються до ланцюга команд вашого браузера (див. [API](#api)).
 
-## Швидкий старт
+## Швидкий старт {#quickstart}
 
 Приклад використання:
 
@@ -114,36 +114,36 @@ assert.equal(request.method, 'GET');
 assert.equal(request.response.headers['content-length'], '42');
 ```
 
-## Підтримувані браузери
+## Підтримувані браузери {#supported-browsers}
 
 Повинно працювати з досить новими версіями всіх браузерів. Будь ласка, повідомте про проблему, якщо щось не працює з вашим браузером.
 
-## API
+## API {#api}
 
 Зверніться до файлу декларації TypeScript для повного синтаксису користувацьких команд, доданих до об'єкта браузера WebdriverIO. Загалом, будь-який метод, який приймає об'єкт "options" як параметр, може бути викликаний без цього параметра для отримання поведінки за замовчуванням. Ці "необов'язкові" об'єкти options позначені `?: = {}` і їхні значення за замовчуванням описані для кожного методу.
 
-### Опис опцій
+### Опис опцій {#option-descriptions}
 
 Ця бібліотека пропонує невелику кількість конфігурацій при виклику команд. Тут описані параметри конфігурації, які використовуються багатьма методами (дивіться визначення кожного методу, щоб визначити конкретну підтримку).
 
 * `orderBy` (`'START' | 'END'`): Ця опція контролює порядок запитів, перехоплених перехоплювачем, коли вони повертаються до вашого тесту. Для зворотної сумісності з існуючими версіями цієї бібліотеки, порядок за замовчуванням - `'END'`, що відповідає моменту завершення запиту. Якщо ви встановите опцію `orderBy` на `'START'`, тоді запити будуть впорядковані відповідно до часу їх початку.
 * `includePending` (`boolean`): Ця опція контролює, чи будуть повертатися ще не завершені запити. Для зворотної сумісності з існуючими версіями цієї бібліотеки, значення за замовчуванням `false`, і будуть повертатися тільки завершені запити.
 
-### browser.setupInterceptor()
+### browser.setupInterceptor() {#browsersetupinterceptor}
 
 Перехоплює ajax-виклики в браузері. Ви завжди повинні викликати функцію налаштування, щоб пізніше оцінити запити.
 
-### browser.disableInterceptor()
+### browser.disableInterceptor() {#browserdisableinterceptor}
 
 Запобігає подальшому перехопленню ajax-викликів у браузері. Вся інформація про перехоплені запити видаляється. Більшість користувачів не потребують відключення перехоплювача, але якщо тест працює особливо довго або перевищує ємність сесійного сховища, то відключення перехоплювача може бути корисним.
 
-### `browser.excludeUrls(urlRegexes: (string | RegExp)[])`
+### `browser.excludeUrls(urlRegexes: (string | RegExp)[])` {#browserexcludeurlsurlregexes-string--regexp}
 
 Виключає запити з певних URL-адрес з записування. Він приймає масив рядків або регулярних виразів. Перед записом у сховище,
 перевіряє URL запиту на кожен рядок або регулярний вираз. Якщо він відповідає, запит не записується в сховище. Як і disableInterceptor, це може бути корисно 
 якщо виникають проблеми з перевищенням ємності сесійного сховища.
 
-### browser.expectRequest(method: string, url: string, statusCode: number)
+### browser.expectRequest(method: string, url: string, statusCode: number) {#browserexpectrequestmethod-string-url-string-statuscode-number}
 
 Створює очікування щодо ajax-запитів, які будуть ініційовані під час тесту. Може (і повинно) бути ланцюговим. Порядок очікувань повинен відповідати порядку запитів, що виконуються.
 
@@ -151,15 +151,15 @@ assert.equal(request.response.headers['content-length'], '42');
 * `url` (`String`|`RegExp`): точний URL, який викликається в запиті, як рядок або RegExp для збігу
 * `statusCode` (`Number`): очікуваний код статусу відповіді
 
-### browser.getExpectations()
+### browser.getExpectations() {#browsergetexpectations}
 
 Допоміжний метод. Повертає всі очікування, які ви створили до цього моменту
 
-### browser.resetExpectations()
+### browser.resetExpectations() {#browserresetexpectations}
 
 Допоміжний метод. Скидає всі очікування, які ви створили до цього моменту
 
-### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})` {#browserassertrequests-orderby-start--end---}
 
 Викличте цей метод, коли всі очікувані ajax-запити завершені. Він порівнює очікування з фактичними зробленими запитами і перевіряє наступне:
 
@@ -168,11 +168,11 @@ assert.equal(request.response.headers['content-length'], '42');
 - Метод, URL та statusCode повинні збігатися для кожного зробленого запиту
 - Об'єкт options за замовчуванням має значення `{ orderBy: 'END' }`, тобто за часом завершення запитів, щоб бути узгодженим з поведінкою v4.1.10 і раніше. Коли опція `orderBy` встановлена на `'START'`, запити будуть упорядковані за часом їх ініціювання сторінкою.
 
-### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browserassertexpectedrequestsonly-inorder-boolean-orderby-start--end---}
 
 Подібно до `browser.assertRequests`, але перевіряє тільки запити, які ви вказали у своїх директивах `expectRequest`, без необхідності відображати всі мережеві запити, які можуть відбуватися навколо цього. Якщо опція `inOrder` встановлена в `true` (за замовчуванням), очікується, що запити будуть знайдені в тому ж порядку, в якому вони були налаштовані за допомогою `expectRequest`.
 
-### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequestindex-number--includepending-boolean-orderby-start--end---}
 
 Для більш складних тверджень про конкретний запит ви можете отримати деталі для певного запиту. Ви повинні надати 0-based індекс запиту, до якого ви хочете отримати доступ, в порядку, в якому запити були завершені (за замовчуванням), або ініційовані (передавши опцію `orderBy: 'START'`).
 
@@ -203,19 +203,19 @@ assert.equal(request.response.headers['content-length'], '42');
 
 **Для API `fetch` ми підтримуємо тільки рядкові та JSON дані!**
 
-### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequests-includepending-boolean-orderby-start--end---}
 
 Отримати всі перехоплені запити як масив, з підтримкою тих же необов'язкових опцій, що і `getRequest`.
 
 **Повертає** масив об'єктів `request`.
 
-### browser.hasPendingRequests()
+### browser.hasPendingRequests() {#browserhaspendingrequests}
 
 Службовий метод, який перевіряє, чи є ще HTTP-запити в очікуванні. Може використовуватися тестами для забезпечення того, щоб всі запити завершилися протягом розумного проміжку часу, або для перевірки того, що виклик `getRequests()` або `assertRequests()` включатиме всі бажані HTTP-запити.
 
 **Повертає** булеве значення
 
-## Підтримка TypeScript
+## Підтримка TypeScript {#typescript-support}
 
 Цей плагін надає власні типи TS. Просто вкажіть свій tsconfig на розширення типів, як зазначено [тут](https://webdriver.io/docs/typescript.html#framework-types):
 
@@ -226,7 +226,7 @@ assert.equal(request.response.headers['content-length'], '42');
 },
 ```
 
-## Запуск тестів
+## Запуск тестів {#running-the-tests}
 
 Для локального запуску тестів потрібні останні версії Chrome та Firefox. Можливо, вам доведеться оновити залежності `chromedriver` та `geckodriver` відповідно до версії, встановленої у вашій системі.
 
@@ -234,11 +234,11 @@ assert.equal(request.response.headers['content-length'], '42');
 npm test
 ```
 
-## Внесення змін
+## Внесення змін {#contributing}
 
 Я радий кожному внеску. Просто відкрийте issue або безпосередньо надішліть PR.  
 Зверніть увагу, що ця бібліотека перехоплювача написана для роботи з legacy-браузерами, такими як Internet Explorer. Таким чином, будь-який код, використаний у `lib/interceptor.js`, повинен бути принаймні розпізнаваним для середовища виконання JavaScript Internet Explorer.
 
-## Ліцензія
+## Ліцензія {#license}
 
 MIT

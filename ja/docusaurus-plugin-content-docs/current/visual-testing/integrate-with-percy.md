@@ -4,17 +4,17 @@ title: Webアプリケーション向け
 description: "Webアプリケーション向けのWebdriverIOテストをBrowserStack Percyと統合してビジュアルテストを行う方法を、プロジェクトの作成からビルドの実行まで説明します。"
 ---
 
-## WebdriverIOテストをPercyと統合する
+## WebdriverIOテストをPercyと統合する {#integrate-your-webdriverio-tests-with-percy}
 
 統合を始める前に、[WebdriverIO向けPercyサンプルビルドチュートリアル](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)を確認できます。
 WebdriverIOの自動テストをBrowserStack Percyと統合するための手順の概要は以下のとおりです。
 
-### ステップ1: Percyプロジェクトを作成する
+### ステップ1: Percyプロジェクトを作成する {#step-1-create-a-percy-project}
 Percyに[サインイン](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)します。Percyで、タイプがWebのプロジェクトを作成し、プロジェクトに名前を付けます。プロジェクトが作成されると、Percyはトークンを生成します。このトークンを控えておいてください。次のステップで環境変数を設定する際に使用します。
 
 プロジェクトの作成の詳細については、[Percyプロジェクトの作成](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)を参照してください。
 
-### ステップ2: プロジェクトトークンを環境変数として設定する
+### ステップ2: プロジェクトトークンを環境変数として設定する {#step-2-set-the-project-token-as-an-environment-variable}
 
 以下のコマンドを実行して、PERCY_TOKENを環境変数として設定します。
 
@@ -24,7 +24,7 @@ $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### ステップ3: Percyの依存関係をインストールする
+### ステップ3: Percyの依存関係をインストールする {#step-3-install-percy-dependencies}
 
 テストスイートの統合環境を構築するために必要なコンポーネントをインストールします。
 
@@ -34,7 +34,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### ステップ4: テストスクリプトを更新する
+### ステップ4: テストスクリプトを更新する {#step-4-update-your-test-script}
 
 スクリーンショットの取得に必要なメソッドと属性を使用するために、Percyライブラリをインポートします。
 次の例では、非同期モードでpercySnapshot()関数を使用しています。
@@ -78,7 +78,7 @@ await browser.deleteSession();
 ```sh
 percySnapshot(name[, options])
 ```
-### スタンドアロンモード
+### スタンドアロンモード {#standalone-mode}
 
 ```sh
 percySnapshot(browser, name[, options])
@@ -90,7 +90,7 @@ percySnapshot(browser, name[, options])
 
 詳細については、[Percyスナップショット](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)を参照してください。
 
-### ステップ5: Percyを実行する
+### ステップ5: Percyを実行する {#step-5-run-percy}
 以下に示すように、`percy exec`コマンドを使用してテストを実行します。
 
 `percy:exec`コマンドを使用できない場合や、IDEの実行オプションを使用してテストを実行したい場合は、`percy:exec:start`および`percy:exec:stop`コマンドを使用できます。詳細については、[Percyの実行](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)を参照してください。
@@ -114,7 +114,7 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## 詳細については、以下のページを参照してください:
+## 詳細については、以下のページを参照してください: {#visit-the-following-pages-for-more-details}
 - [WebdriverIOテストをPercyと統合する](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [環境変数のページ](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - BrowserStack Automateを使用している場合は、[BrowserStack SDKを使用した統合](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)

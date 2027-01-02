@@ -23,7 +23,7 @@ description: "Эмулируйте геолокацию, медиафункци�
 
 `emulate` возвращает функцию, которая сбрасывает эту область. [`browser.restore()`](/docs/api/browser/restore) сбрасывает все активные области или только перечисленные вами.
 
-## Геолокация
+## Геолокация {#geolocation}
 
 Измените геолокацию браузера на определённую область, например:
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // выводит: "https://www.google.com/m
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Цветовая схема и другие медиафункции
+## Цветовая схема и другие медиафункции {#color-scheme-and-other-media-features}
 
 Измените медиафункцию `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` — это другая команда. Она задаёт тему принудительных цветов (`'light'` или `'dark'`), а не медиафункцию `forced-colors`. Эта медиафункция остаётся в `media` как `forcedColors: 'none' | 'active'`.
 
-## User Agent
+## User Agent {#user-agent}
 
 Измените user agent браузера с помощью:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Это переопределение user agent на уровне браузера. Это не подменённое свойство `navigator.userAgent`. Производители браузеров постепенно отказываются от User Agent.
 
-## Состояние сети
+## Состояние сети {#online-state}
 
 Переведите контекст просмотра в офлайн:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` отправляет `emulation.setNetworkConditions` с `{ type: 'offline' }`. Fetch, WebSocket и WebTransport завершаются ошибкой, а [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) меняется соответственно. `true`, как и восстановление области, сбрасывает это условие. Пропускная способность и задержка по-прежнему задаются через [`throttleNetwork`](/docs/api/browser/throttleNetwork). Сетевые условия BiDi поддерживают только режим офлайн.
 
-## Локаль, часовой пояс и сенсорный ввод
+## Локаль, часовой пояс и сенсорный ввод {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` — это тег BCP 47. `timezone` — это имя IANA или смещение, например `+02:00`. `touch` — это `maxTouchPoints`, и значение должно быть целым числом `>= 1`. Восстановление `touch` сбрасывает переопределение. Установить `0` нельзя.
 
-## Экран, ориентация и макет
+## Экран, ориентация и макет {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` принимает только `true`. В спецификации значение — `true | null`, поэтому `false` не существует. Восстановление сбрасывает его. `textLayout` принимает только `'mobile'`. `scripting` можно только отключить. Спецификация не позволяет принудительно включить выполнение скриптов. `scrollbar` — это `'classic'` или `'overlay'`.
 
-## Часы
+## Часы {#clock}
 
 Вы можете изменить системные часы браузера с помощью команды [`emulate`](/docs/emulation). Она переопределяет нативные глобальные функции, связанные со временем, позволяя управлять ими синхронно через `clock.tick()` или возвращаемый объект часов. Это включает управление:
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 Часы начинают отсчёт с начала эпохи unix (временная метка 0). Это означает, что при создании нового объекта Date в вашем приложении он будет иметь время 1 января 1970 года, если вы не передадите другие параметры в команду `emulate`.
 
-##### Пример
+##### Пример {#example}
 
 При вызове `browser.emulate('clock', { ... })` глобальные функции будут немедленно перезаписаны для текущей страницы, а также для всех последующих страниц, например:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Устройство
+## Устройство {#device}
 
 Команда `emulate` также поддерживает эмуляцию определённого мобильного или настольного устройства. Ни в коем случае не следует использовать это для мобильного тестирования, поскольку движки настольных браузеров отличаются от мобильных. Это следует использовать только в том случае, если ваше приложение имеет особое поведение для меньших размеров области просмотра.
 

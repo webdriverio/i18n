@@ -28,7 +28,7 @@ Este projeto foi altamente inspirado no projeto [vscode-extension-tester](https:
 
 A partir do VSCode v1.86, é necessário usar `webdriverio` v8.14 ou posterior para instalar o Chromedriver sem necessidade de configuração. Se você precisa testar versões anteriores do VSCode, consulte a seção [configuração do Chromedriver](#chromedriver) abaixo.
 
-## Instalação
+## Instalação {#installation}
 
 Para iniciar um novo projeto WebdriverIO, execute:
 
@@ -42,7 +42,7 @@ Um assistente de instalação irá guiá-lo pelo processo. Certifique-se de sele
 
 Para mais informações sobre como instalar o `WebdriverIO`, consulte a [documentação do projeto](https://webdriver.io/docs/gettingstarted).
 
-## Exemplo de Configuração
+## Exemplo de Configuração {#example-configuration}
 
 Para usar o serviço, você precisa adicionar `vscode` à sua lista de serviços, opcionalmente seguido por um objeto de configuração. Isso fará com que o WebdriverIO baixe os binários específicos do VSCode e a versão apropriada do Chromedriver:
 
@@ -90,7 +90,7 @@ export const config = {
 
 _Nota:_ ao testar extensões web, você só pode escolher entre `stable` ou `insiders` como `browserVersion`.
 
-### Configuração TypeScript
+### Configuração TypeScript {#typescript-setup}
 
 No seu `tsconfig.json`, certifique-se de adicionar `wdio-vscode-service` à sua lista de tipos:
 
@@ -111,7 +111,7 @@ No seu `tsconfig.json`, certifique-se de adicionar `wdio-vscode-service` à sua 
 }
 ```
 
-## Uso
+## Uso {#usage}
 
 Você pode então usar o método `getWorkbench` para acessar os page objects para os localizadores correspondentes à sua versão desejada do VSCode:
 
@@ -125,7 +125,7 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-### Acessando APIs do VSCode
+### Acessando APIs do VSCode {#accessing-vscode-apis}
 
 Se você deseja executar determinada automação através da [API do VSCode](https://code.visualstudio.com/api/references/vscode-api), pode fazer isso executando comandos remotos através do comando personalizado `executeWorkbench`. Este comando permite que você execute remotamente código do seu teste dentro do ambiente VSCode e permite acessar a API do VSCode. Você pode passar parâmetros arbitrários para a função, que serão então propagados para a função. O objeto `vscode` sempre será passado como o primeiro argumento, seguido pelos parâmetros da função externa. Observe que você não pode acessar variáveis fora do escopo da função, pois o callback é executado remotamente. Aqui está um exemplo:
 
@@ -141,38 +141,38 @@ console.log(await notifs[0].getMessage()) // saída: "I am an API call!"
 
 Para a documentação completa dos page objects, consulte a [documentação](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Você pode encontrar vários exemplos de uso na [suíte de testes deste projeto](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
-## Configuração
+## Configuração {#configuration}
 
 Através da configuração do serviço, você pode gerenciar a versão do VSCode, bem como as configurações de usuário para o VSCode:
 
-### Opções de Serviço
+### Opções de Serviço {#service-options}
 
 As opções de serviço são opções necessárias para o serviço configurar o ambiente de teste.
 
-#### `cachePath`
+#### `cachePath` {#cachepath}
 
 Define um caminho de cache para evitar o download repetido dos pacotes do VS Code. Isso é útil para CI/CD para evitar o download do VSCode a cada execução de teste.
 
 Tipo: `string`<br />
 Padrão: `process.cwd()`
 
-### Capabilities do VSCode (`wdio:vscodeOptions`)
+### Capabilities do VSCode (`wdio:vscodeOptions`) {#vscode-capabilities-wdiovscodeoptions}
 
 Para executar testes através do VSCode, você deve definir `vscode` como `browserName`. Você pode especificar a versão do VSCode fornecendo uma capability `browserVersion`. As opções personalizadas do VSCode são então definidas dentro da capability personalizada `wdio:vscodeOptions`. As opções são as seguintes:
 
-#### `binary`
+#### `binary` {#binary}
 
 Caminho para uma instalação local do VSCode. Se a opção não for fornecida, o serviço baixará o VSCode com base no `browserVersion` fornecido (ou `stable` se não for especificado).
 
 Tipo: `string`
 
-#### `extensionPath`
+#### `extensionPath` {#extensionpath}
 
 Define o diretório da extensão que você deseja testar.
 
 Tipo: `string`
 
-#### `storagePath`
+#### `storagePath` {#storagepath}
 
 Define um local personalizado para o VS Code armazenar todos os seus dados. Este é o diretório raiz para diretórios internos do VS Code, como (lista parcial)
 * **user-data-dir**: O diretório onde todas as configurações do usuário (configurações globais), logs de extensão, etc. são armazenados.
@@ -182,26 +182,26 @@ Se não for fornecido, um diretório temporário é usado.
 
 Tipo: `string`
 
-#### `userSettings`
+#### `userSettings` {#usersettings}
 
 Define configurações personalizadas de usuário a serem aplicadas ao VSCode.
 
 Tipo: `Record<string, number | string | object | boolean>`<br />
 Padrão: `{}`
 
-#### `workspacePath`
+#### `workspacePath` {#workspacepath}
 
 Abre o VSCode para um workspace específico. Se não for fornecido, o VSCode inicia sem um workspace aberto.
 
 Tipo: `string`
 
-#### `filePath`
+#### `filePath` {#filepath}
 
 Abre o VSCode com um arquivo específico aberto.
 
 Tipo: `string`
 
-#### `vscodeArgs`
+#### `vscodeArgs` {#vscodeargs}
 
 Argumentos adicionais de inicialização como um objeto, por exemplo:
 
@@ -218,14 +218,14 @@ será passado como:
 Tipo: `Record<string, string | boolean>`<br />
 Padrão: veja [`constants.ts#L5-L14`](https://github.com/webdriverio-community/wdio-vscode-service/blob/196a69be3ac2fb82d9c7e4f19a2a1c8ccbaec1e2/src/constants.ts#L5-L14)
 
-#### `verboseLogging`
+#### `verboseLogging` {#verboselogging}
 
 Se definido como true, o serviço registra a saída do VSCode do host de extensão e da API do console.
 
 Tipo: `boolean`<br />
 Padrão: `false`
 
-#### `vscodeProxyOptions`
+#### `vscodeProxyOptions` {#vscodeproxyoptions}
 
 As configurações de proxy da API do VSCode definem como o WebdriverIO se conecta ao workbench do VSCode para dar acesso à API do VSCode.
 
@@ -255,7 +255,7 @@ Padrão:
 }
 ```
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 A partir do VSCode v1.86, é necessário usar `webdriverio` v8.14 ou posterior para instalar o Chromedriver sem necessidade de configuração. O [setup simplificado de automação de navegador](https://webdriver.io/blog/2023/07/31/driver-management) cuida de tudo para você.
 
@@ -273,7 +273,7 @@ Para testar versões anteriores do VS Code, encontre a versão esperada do Chrom
             binary: path.join(cacheDir, 'chromedriver-108.0.5359.71')
 ```
 
-## Crie Seus Próprios PageObjects
+## Crie Seus Próprios PageObjects {#create-your-own-pageobjects}
 
 Você pode reutilizar os componentes usados neste serviço para seus próprios page objects. Para isso, primeiro crie um arquivo que define todos os seus seletores, por exemplo:
 
@@ -332,7 +332,7 @@ describe('minha extensão', () => {
 })
 ```
 
-## Suporte a TypeScript
+## Suporte a TypeScript {#typescript-support}
 
 Se você usa WebdriverIO com TypeScript, certifique-se de adicionar `wdio-vscode-service` aos seus `types` no seu `tsconfig.json`, por exemplo:
 
@@ -352,7 +352,7 @@ Se você usa WebdriverIO com TypeScript, certifique-se de adicionar `wdio-vscode
 }
 ```
 
-## Suporte a Proxy
+## Suporte a Proxy {#proxy-support}
 
 Durante a inicialização deste serviço, um ChromeDriver e uma distribuição do VSCode são baixados. Você pode fazer o túnel dessas solicitações através de um proxy definindo a variável de ambiente `HTTPS_PROXY` ou `https_proxy`. Por exemplo:
 
@@ -360,7 +360,7 @@ Durante a inicialização deste serviço, um ChromeDriver e uma distribuição d
 HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 ```
 
-## Referências
+## Referências {#references}
 
 As seguintes extensões do VS Code usam `wdio-vscode-service`:
 
@@ -370,7 +370,7 @@ As seguintes extensões do VS Code usam `wdio-vscode-service`:
 - [Nx Console](https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console) (1.2m downloads)
 - [inlang – i18n supercharged](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension) (3k downloads)
 
-## Contribuindo
+## Contribuindo {#contributing}
 
 Antes de enviar um pull request, execute o seguinte:
 
@@ -380,7 +380,7 @@ Antes de enviar um pull request, execute o seguinte:
 1. `npm run build`
 1. `npm run test` (ou `npm run ci`)
 
-## Saiba Mais
+## Saiba Mais {#learn-more}
 
 Se você quiser aprender mais sobre testes de extensões VSCode, confira a palestra de [Christian Bromann](https://twitter.com/bromann) no [OpenJS World 2022](https://www.youtube.com/watch?v=PhGNTioBUiU):
 

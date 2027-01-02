@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 **Nota:** actualmente este servicio solo es compatible con pruebas que se ejecutan en Google Chrome o Chromium. Dado que la mayoría de los proveedores en la nube no exponen acceso al Protocolo de DevTools de Chrome, este servicio generalmente solo funciona cuando se ejecutan pruebas localmente o a través de [Selenium Grid](https://www.selenium.dev/documentation/grid/) v4 o superior.
 
-## Instalación
+## Instalación {#installation}
 
 La forma más sencilla es mantener `@wdio/lighthouse-service` como una dependencia de desarrollo en tu `package.json`, mediante:
 
@@ -19,7 +19,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí](https://webdriver.io/docs/gettingstarted).
 
-## Configuración
+## Configuración {#configuration}
 
 Para utilizar el servicio solo necesitas agregarlo a tu lista de servicios en tu `wdio.conf.js`, así:
 
@@ -32,11 +32,11 @@ export const config = {
 };
 ```
 
-## Uso
+## Uso {#usage}
 
 El servicio `@wdio/lighthouse-service` te permite ejecutar pruebas de accesibilidad y rendimiento de Google Lighthouse a través de WebdriverIO.
 
-### Pruebas de Rendimiento
+### Pruebas de Rendimiento {#performance-testing}
 
 El servicio Lighthouse te permite capturar datos de rendimiento de cada carga de página o transición de página causada por un clic. Para habilitarlo, llama a `browser.enablePerformanceAudits(<options>)`. Después de capturar todos los datos de rendimiento necesarios, desactívalo para revertir la configuración de limitación, por ejemplo:
 
@@ -77,7 +77,7 @@ describe('JSON.org page', () => {
 
 Los siguientes comandos con sus resultados están disponibles:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 Obtiene las métricas de rendimiento más utilizadas, por ejemplo:
 
@@ -102,7 +102,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 Obtiene diagnósticos útiles sobre la carga de la página.
 
@@ -129,7 +129,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 Devuelve una lista con un desglose de todas las tareas del hilo principal y su duración total.
 
@@ -145,7 +145,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 Devuelve la [Puntuación de Rendimiento de Lighthouse](https://developers.google.com/web/tools/lighthouse/scoring) que es una media ponderada de las siguientes métricas: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` o `cumulativeLayoutShift`.
 
@@ -156,7 +156,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 Habilita auditorías automáticas de rendimiento para todas las cargas de páginas causadas por llamar al comando `url` o hacer clic en un enlace o cualquier cosa que cause una carga de página. Puedes pasar un objeto de configuración para determinar algunas opciones de limitación. El perfil de limitación predeterminado es la red `Good 3G` con una limitación de CPU de 4x.
 
@@ -171,7 +171,7 @@ await browser.enablePerformanceAudits({
 
 Los siguientes perfiles de limitación de red están disponibles: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` y `online` (sin limitación).
 
-### Pruebas PWA
+### Pruebas PWA {#pwa-testing}
 
 Con el comando `checkPWA`, puedes validar si tu aplicación web cumple con los últimos estándares web en lo que se refiere a aplicaciones web progresivas. Comprueba:
 
@@ -191,7 +191,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### Comando `startTracing(categories, samplingFrequency)`
+### Comando `startTracing(categories, samplingFrequency)` {#starttracingcategories-samplingfrequency-command}
 
 Empieza a rastrear el navegador. Opcionalmente puedes pasar categorías de rastreo personalizadas (por defecto [esta lista](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) y la frecuencia de muestreo (por defecto `10000`).
 
@@ -199,7 +199,7 @@ Empieza a rastrear el navegador. Opcionalmente puedes pasar categorías de rastr
 await browser.startTracing()
 ```
 
-### Comando `endTracing`
+### Comando `endTracing` {#endtracing-command}
 
 Detiene el rastreo del navegador.
 
@@ -207,7 +207,7 @@ Detiene el rastreo del navegador.
 await browser.endTracing()
 ```
 
-### Comando `getTraceLogs`
+### Comando `getTraceLogs` {#gettracelogs-command}
 
 Devuelve los registros de rastreo que fueron capturados dentro del período de rastreo. Puedes usar este comando para almacenar los registros de rastreo en el sistema de archivos para analizar el rastreo a través de la interfaz de Chrome DevTools.
 
@@ -221,7 +221,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### Comando `getPageWeight`
+### Comando `getPageWeight` {#getpageweight-command}
 
 Devuelve información del peso de la página de la última carga de página.
 

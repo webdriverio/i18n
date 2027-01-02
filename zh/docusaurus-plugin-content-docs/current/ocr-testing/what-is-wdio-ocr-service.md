@@ -14,7 +14,7 @@ description: "当常规选择器无法满足需求时，使用 OCR 服务通过�
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### 工作原理
+### 工作原理 {#how-does-it-work}
 
 该服务将会
 

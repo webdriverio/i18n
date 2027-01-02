@@ -10,7 +10,7 @@ Jämförelsealternativ är alternativ som påverkar hur jämförelsen utförs.
 Alla jämförelsealternativ kan användas när tjänsten instansieras eller för varje enskilt anrop till `checkElement`,`checkScreen` och `checkFullPageScreen`. Om ett metodalternativ har samma nyckel som ett alternativ som har angetts när tjänsten instansierades, kommer metodens jämförelsealternativ att åsidosätta tjänstens värde för jämförelsealternativet.
 :::
 
-## Visuell känslighet
+## Visuell känslighet {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ Alla jämförelsealternativ kan användas när tjänsten instansieras eller för
 
 **Sista vinner-ordning:** när mer än en `ignore*`-flagga är aktiverad samtidigt tillämpas endast en förinställning, enligt följande ordning (senare vinner): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. En varning loggas som anger vilken förinställning som vann.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ Jämför endast ljusstyrka och ignorerar skillnader i nyans/färg. Förinställn
 **Använd detta när** själva färgen förväntas variera (t.ex. temabaserat UI, bilder som byter färg beroende på miljö) men du ändå vill fånga ändringar i layout eller ljusstyrka.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ Jämför bilder och bortser från skillnader i alfakanalen. Förinställning: st
 **Använd detta när** rendering av transparens/opacitet är instabil (t.ex. överlägg, halvtransparenta element) men de faktiska pixelfärgerna under spelar roll.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ Förlåter kantutjämnade pixlar under jämförelsen (avslappnad tröskel ~32/25
 **Använd detta för att** lösa den vanligaste orsaken till instabila visuella tester: text- och formkanter som renderas med något olika kantutjämning mellan maskiner/webbläsare trots att ingenting faktiskt har ändrats.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ Jämför bilder med en avslappnad RGB-tolerans (~16/255 per kanal i YIQ-rymden).
 **Använd detta när** du vill ha lite marginal för mindre renderingsbrus (JPEG-liknande komprimeringsartefakter, lätt färgavrundning) utan att förlåta kantutjämning.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ Använd nolltolerans: varje pixelskillnad räknas som en avvikelse, inklusive ka
 **Använd detta när** du behöver pixelperfekt bevis på att ingenting alls har ändrats, t.ex. för att verifiera att en korrigering inte har infört någon regression, hur liten den än är.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ Använd nolltolerans: varje pixelskillnad räknas som en avvikelse, inklusive ka
 Skalar 2 bilder till samma storlek innan jämförelsen utförs. Det rekommenderas starkt att aktivera `ignoreAntialiasing` och `ignoreAlpha`
 
 </Option>
-## Direkt styrning av pixelmatch
+## Direkt styrning av pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ Skalar 2 bilder till samma storlek innan jämförelsen utförs. Det rekommendera
 `compareOptions.pixelmatch` har ingen motsvarighet i v9 (ResembleJS). Det är ett helt nytt sätt att styra jämförelsemotorn direkt, i stället för att använda en `ignore*`-förinställning.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 Se [pixelmatch-dokumentationen](https://github.com/mapbox/pixelmatch) för fullständig semantik för alternativen.
 
 </Option>
-## Maskering på mobil
+## Maskering på mobil {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ Se [pixelmatch-dokumentationen](https://github.com/mapbox/pixelmatch) för fulls
 Maskerar automatiskt status- och adressfältet under jämförelser. Detta förhindrar fel på grund av tid, wifi- eller batteristatus.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ Maskerar automatiskt status- och adressfältet under jämförelser. Detta förhi
 Maskerar automatiskt verktygsfältet.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ Maskerar automatiskt verktygsfältet.
 Maskerar automatiskt sidofältet för iPads i liggande läge under jämförelser. Detta förhindrar fel på den inbyggda komponenten för flikar/privat/bokmärken.
 
 </Option>
-## Resultat och rapportering
+## Resultat och rapportering {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ Maskerar automatiskt sidofältet för iPads i liggande läge under jämförelser
 Om true blir den returnerade procentsatsen som `0.12345678`, standard är `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ Om true blir den returnerade procentsatsen som `0.12345678`, standard är `0.12`
 Detta returnerar all jämförelsedata, inte bara avvikelseprocenten
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ Detta returnerar all jämförelsedata, inte bara avvikelseprocenten
 Tillåtet värde för `misMatchPercentage` som förhindrar att bilder med skillnader sparas
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

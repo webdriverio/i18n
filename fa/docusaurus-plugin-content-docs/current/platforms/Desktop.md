@@ -13,11 +13,11 @@ description: پیکربندی مناسب WebdriverIO را برای برنامه�
 | Tauri | بله | بله | بله | `@wdio/tauri-service` (افزونه تعبیه‌شده، `tauri-driver` یا CrabNebula) |
 | Dioxus | بله | بله | بله | `@wdio/dioxus-service` (درایور تعبیه‌شده؛ درایور خارجی فقط در Windows) |
 
-## شروع سریع
+## شروع سریع {#quick-start}
 
 دستور `npm create wdio@latest ./` همه این موارد را راه‌اندازی می‌کند. گزینه "Desktop Testing - of Electron, Tauri, Dioxus, or macOS Applications" و سپس فریم‌ورک خود را انتخاب کنید. هر یک از پیکربندی‌های زیر همچنین به `@wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter tsx` و یک فایل `tsconfig.json` با `"types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]` نیاز دارد.
 
-### Electron (macOS، Windows، Linux)
+### Electron (macOS، Windows، Linux) {#electron-macos-windows-linux}
 
 ```sh
 npm install --save-dev @wdio/electron-service
@@ -58,7 +58,7 @@ describe('Electron Testing', () => {
 
 از `browser.electron.execute((electron, ...args) => { ... })` برای اجرای کد در فرایند اصلی و از `browser.electron.mock()` برای ماک کردن APIهای Electron استفاده کنید.
 
-### برنامه بومی macOS (Appium Mac2)
+### برنامه بومی macOS (Appium Mac2) {#native-macos-app-appium-mac2}
 
 ```sh
 npm install --save-dev @wdio/appium-service appium appium-mac2-driver
@@ -100,14 +100,14 @@ describe('MacOS Testing', () => {
 
 `appium:bundleId` برنامه‌ای را که باید در شروع جلسه (session) اجرا شود انتخاب می‌کند.
 
-### Tauri و Dioxus
+### Tauri و Dioxus {#tauri-and-dioxus}
 
 هر دو به افزودن بخشی در سمت Rust به برنامه شما نیاز دارند، بنابراین راهنمای شروع سریع آن‌ها را دنبال کنید:
 
 - Tauri: کریت `tauri-plugin-wdio-webdriver` (ارائه‌دهنده تعبیه‌شده) را اضافه کنید، سپس از `services: [['tauri', { appBinaryPath: './src-tauri/target/release/my-tauri-app', driverProvider: 'embedded' }]]` استفاده کنید. [شروع سریع Tauri](/docs/desktop-testing/tauri/quick-start) را ببینید.
 - Dioxus: کریت `wdio-dioxus-bridge` را اضافه کنید و یک بیلد دیباگ (`cargo build`) بسازید. سپس از `services: [['dioxus', { driverProvider: 'embedded' }]]` همراه با `browserName: 'dioxus'` و `'dioxus:options': { application: './target/debug/my-app' }` استفاده کنید. [شروع سریع Dioxus](/docs/desktop-testing/dioxus/quick-start) را ببینید.
 
-## مسیر خود را انتخاب کنید
+## مسیر خود را انتخاب کنید {#choose-your-path}
 
 - [macOS](/docs/desktop-testing/macos): برنامه‌های بومی macOS با Appium و درایور Mac2.
 - [Windows](/docs/desktop-testing/windows): وضعیت فعلی خودکارسازی برنامه‌های بومی Windows.
@@ -116,7 +116,7 @@ describe('MacOS Testing', () => {
 - [Dioxus](/docs/desktop-testing/dioxus): [پشتیبانی پلتفرم](/docs/desktop-testing/dioxus/platform-support)، [پیکربندی](/docs/desktop-testing/dioxus/configuration)، [راه‌اندازی bridge](/docs/desktop-testing/dioxus/plugin-setup)، [حالت مرورگر](/docs/desktop-testing/dioxus/browser-mode) (تست‌های فقط فرانت‌اند در Chrome با دستورات ماک‌شده)، [نمونه‌های استفاده](/docs/desktop-testing/dioxus/usage-examples) و [مرجع API](/docs/desktop-testing/dioxus/api).
 - [Multi-remote](/docs/multiremote): سرویس‌های Electron، Tauri و Dioxus از جلسات multi-remote پشتیبانی می‌کنند، برای مثال دو نمونه از برنامه در یک تست.
 
-## Linux
+## Linux {#linux}
 
 در Linux، WebdriverIO برنامه‌های Electron، Tauri و Dioxus را کنترل می‌کند. نکاتی که باید بدانید:
 
@@ -125,14 +125,14 @@ describe('MacOS Testing', () => {
 - Dioxus در Linux فقط از ارائه‌دهنده `embedded` پشتیبانی می‌کند و ساخت برنامه‌های Dioxus به کتابخانه‌های توسعه WebKitGTK نیاز دارد.
 - Electron در Ubuntu 24.04+ و سایر توزیع‌هایی که AppArmor در آن‌ها فعال است: اگر Electron اجرا نشد، گزینه سرویس `apparmorAutoInstall` را تنظیم کنید.
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 - Electron: [مشکلات رایج](/docs/desktop-testing/electron/common-issues)، برای مثال خطای "DevToolsActivePort file doesn't exist" در CI.
 - Tauri: [عیب‌یابی](/docs/desktop-testing/tauri/troubleshooting)، شامل عدم تطابق نسخه‌های Edge WebDriver و WebView2.
 - Dioxus: [عیب‌یابی](/docs/desktop-testing/dioxus/troubleshooting).
 - macOS: برای راه‌اندازی‌های مختص درایور مانند Xcode، پروژه [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) را ببینید.
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - مرجع [پیکربندی](/docs/configuration) برای تمام گزینه‌های `wdio.conf.ts`.
 - گزینه‌های [سرویس Appium](/docs/appium-service) برای راه‌اندازی Mac2.

@@ -12,7 +12,7 @@ description: "WebdriverIO, Selenium மற்றும் Nightwatch அடா�
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Mode & live-mode விருப்பங்கள்
+## Mode & live-mode விருப்பங்கள் {#mode--live-mode-options}
 
 | விருப்பம் | வகை / மதிப்புகள் | இயல்புநிலை | குறிப்புகள் |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "WebdriverIO, Selenium மற்றும் Nightwatch அடா�
 | `warmReruns` | `boolean` | `true` | ஒவ்வொரு spec கோப்புக்கும் திறந்தே வைக்கப்படும் browser session-இல் dashboard-இன் reruns-ஐ இயக்குகிறது. WebdriverIO, live mode-இல் மட்டும்: local runner-இல் ஒரு capability உடன் Mocha மற்றும் Jasmine. [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning) பார்க்கவும். |
 | `recordOrder` | `boolean` | `false` | ஒவ்வொரு பக்கமும் தனது `fetch`/XHR பதில்கள், timers, animation frames மற்றும் input events-ஐப் பெற்ற வரிசையையும், ஒவ்வொரு test command அதில் எங்கு இடம்பெற்றது என்பதையும் பதிவு செய்கிறது (ஒவ்வொரு command-க்கும் ஒரு கூடுதல் page call), இது பாதுகாக்கப்பட்ட test உடனும் trace கோப்புகளிலும் வைக்கப்படுகிறது. பின்னர் Replay network அந்த வரிசையில் மீண்டும் இயக்குகிறது. Python அடாப்டர் இதை `record_order` ஆக ஏற்கிறது. [Recording the order of page events](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Masking விருப்பங்கள்
+## Masking விருப்பங்கள் {#masking-options}
 
 Live மற்றும் trace mode இரண்டிலும் ஒரே மாதிரி பொருந்தும். எவை உள்ளடக்கப்படுகின்றன, எவை இல்லை என்பதற்கு [Password masking](/docs/devtools/dashboard#password-masking) பார்க்கவும்.
 
@@ -34,7 +34,7 @@ Live மற்றும் trace mode இரண்டிலும் ஒரே �
 | `maskSelectors` | `string[]` | `[]` | Replay செய்யப்பட்ட பக்கத்தில், இந்த CSS selectors பொருந்தும் ஒவ்வொரு element-இன் text, value மற்றும் text கொண்ட attributes-ஐயும், அதனுள் உள்ள அனைத்தையும் மறைக்கிறது. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | `maskInputs` மறைக்கும் தட்டச்சு செய்யப்பட்ட passwords-க்கு கூடுதலாக, dashboard மற்றும் trace பெறும் அனைத்திலும் `••••` கொண்டு மாற்றப்படும் மதிப்புகள்: command rows, console, network, DOM, sources. `{ env: 'NAME' }` தொடக்கத்தில் அந்த variable-இலிருந்து மதிப்பைப் படிக்கிறது; 4 எழுத்துகளுக்குக் குறைவான மதிப்பு ஒரு எச்சரிக்கையுடன் புறக்கணிக்கப்படும் ([Secret redaction](/docs/devtools/dashboard#secret-redaction) பார்க்கவும்) |
 
-## Trace-mode விருப்பங்கள்
+## Trace-mode விருப்பங்கள் {#trace-mode-options}
 
 `mode: 'trace'` ஆக இருக்கும்போது மட்டுமே பொருந்தும்.
 
@@ -50,13 +50,13 @@ Live மற்றும் trace mode இரண்டிலும் ஒரே �
 | `emitArtifactsManifest` | `boolean` | `false` | `devtools-artifacts-<sessionId>.json`-ஐ எழுதுகிறது. Allure reporter கண்டறியப்படும்போது தானாக இயக்கப்படும் (Nightwatch-இல் விருப்பத்தின் பேரில்). Telemetry mode எப்போதும் இதை எழுதுகிறது; WebdriverIO-இல், `otel` இதை கட்டாயமாக இயக்குகிறது. [Artifacts manifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | `node:assert`-ஐ (ஆதரிக்கப்படும் இடங்களில் framework `expect` matchers-ஐயும்) trace actions ஆகப் பிடிக்கிறது. [Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## WebdriverIO-க்கு மட்டும்
+## WebdriverIO-க்கு மட்டும் {#webdriverio-only}
 
 | விருப்பம் | வகை / மதிப்புகள் | இயல்புநிலை | குறிப்புகள் |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Trace மற்றும் telemetry modes; live mode-இல் ஒரு எச்சரிக்கையுடன் புறக்கணிக்கப்படுகிறது. Artifacts manifest-ஐ கட்டாயமாக இயக்குகிறது. ஓட்டத்தின் முடிவில், விருப்பத்தேர்வான peer `@wdio/opentelemetry` வழியாக ஓட்டத்தின் manifests-ஐ OpenTelemetry-க்கு push செய்கிறது. `pushTimeoutMs` (இயல்புநிலை `30000`) காத்திருப்பை வரம்பிடுகிறது. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Selenium-க்கு மட்டும் (JavaScript)
+## Selenium-க்கு மட்டும் (JavaScript) {#selenium-only-javascript}
 
 | விருப்பம் | வகை / மதிப்புகள் | இயல்புநிலை | குறிப்புகள் |
 |---|---|---|---|
@@ -64,13 +64,13 @@ Live மற்றும் trace mode இரண்டிலும் ஒரே �
 | `headless` | `boolean` | `false` | Test browser-ஐ headless ஆக இயக்குகிறது (`--headless=old`). Dashboard சாளரம் பாதிக்கப்படாது. |
 | `rerunCommand` | `string` | auto | Per-test rerun-க்கான command template; `{{testName}}` மாற்றீடு செய்யப்படுகிறது. குறிப்பிடப்படாதபோது runner-இன் argv-இலிருந்து பெறப்படுகிறது. |
 
-## Nightwatch-க்கு மட்டும்
+## Nightwatch-க்கு மட்டும் {#nightwatch-only}
 
 | விருப்பம் | வகை / மதிப்புகள் | இயல்புநிலை | குறிப்புகள் |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | WebDriver BiDi capture-ஐ (console + JS exceptions + network) தேர்ந்தெடுக்கிறது. Capabilities-இல் `webSocketUrl: true` தேவை. WebdriverIO மற்றும் Selenium-இல், BiDi தானாக இணைக்கப்படுகிறது. [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in) பார்க்கவும். |
 
-## அடாப்டர் வாரியான வேறுபாடுகள்
+## அடாப்டர் வாரியான வேறுபாடுகள் {#per-adapter-differences}
 
 சில trace திறன்கள் குறிப்பிட்ட அடாப்டர்களில் குறைவாகச் செயல்படுகின்றன — முழு விவரத்திற்கு [cross-framework support matrix](/docs/devtools/cross-framework) பார்க்கவும். குறிப்பிடத்தக்கவை:
 

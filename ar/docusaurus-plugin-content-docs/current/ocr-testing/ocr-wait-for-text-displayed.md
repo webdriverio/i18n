@@ -6,7 +6,7 @@ description: "انتظر حتى يتم عرض نص معين على الشاشة 
 
 انتظر حتى يتم عرض نص معين على الشاشة.
 
-## الاستخدام
+## الاستخدام {#usage}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -14,9 +14,9 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-## المخرجات
+## المخرجات {#output}
 
-### السجلات
+### السجلات {#logs}
 
 ```log
 [0-0] 2024-05-26T04:32:52.005Z INFO webdriver: COMMAND ocrWaitForTextDisplayed(<object>)
@@ -25,29 +25,29 @@ await browser.ocrWaitForTextDisplayed({
 [0-0] 2024-05-26T04:32:52.735Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "specFileRetries". The match "specFileRetries" with score "100%" will be used.
 ```
 
-## الخيارات
+## الخيارات {#options}
 
-### `text`
+### `text` {#text}
 
 <Option type="string" required="yes">
 
 النص الذي تريد البحث عنه للنقر عليه.
 
 </Option>
-#### مثال
+#### مثال {#example}
 
 ```js
 await browser.ocrWaitForTextDisplayed({ text: "specFileRetries" });
 ```
 
-### `timeout`
+### `timeout` {#timeout}
 
 <Option type="number" default="18000 (18 seconds)" required="no">
 
 الوقت بالمللي ثانية. انتبه إلى أن عملية OCR قد تستغرق بعض الوقت، لذا لا تضبطه على قيمة منخفضة جدًا.
 
 </Option>
-#### مثال
+#### مثال {#example-1}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -56,14 +56,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `timeoutMsg`
+### `timeoutMsg` {#timeoutmsg}
 
 <Option type="string" default={`Could not find the text "{selector}" within the requested time.`} required="no">
 
 يتجاوز رسالة الخطأ الافتراضية.
 
 </Option>
-#### مثال
+#### مثال {#example-2}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -72,14 +72,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 كلما زاد التباين، أصبحت الصورة أغمق والعكس صحيح. يمكن أن يساعد ذلك في العثور على النص في الصورة. يقبل قيمًا بين `-1` و `1`.
 
 </Option>
-#### مثال
+#### مثال {#example-3}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -88,14 +88,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 هذه هي منطقة البحث في الشاشة التي يحتاج OCR إلى البحث فيها عن النص. يمكن أن يكون هذا عنصرًا أو مستطيلًا يحتوي على `x` و `y` و `width` و `height`
 
 </Option>
-#### مثال
+#### مثال {#example-4}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -121,14 +121,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 اللغة التي سيتعرف عليها Tesseract. يمكن العثور على مزيد من المعلومات [هنا](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) ويمكن العثور على اللغات المدعومة [هنا](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-#### مثال
+#### مثال {#example-5}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
@@ -139,18 +139,18 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `fuzzyFindOptions`
+### `fuzzyFindOptions` {#fuzzyfindoptions}
 
 يمكنك تعديل المنطق التقريبي (fuzzy logic) للعثور على النص باستخدام الخيارات التالية. قد يساعد ذلك في العثور على تطابق أفضل
 
-#### `fuzzyFindOptions.distance`
+#### `fuzzyFindOptions.distance` {#fuzzyfindoptionsdistance}
 
 <Option type="number" default="100" required="no">
 
 يحدد مدى قرب التطابق من الموقع التقريبي (المحدد بواسطة location). أي تطابق تام للأحرف يبعد بمقدار distance من الأحرف عن الموقع التقريبي سيُحتسب كعدم تطابق كامل. تتطلب المسافة 0 أن يكون التطابق في الموقع المحدد بالضبط. أما المسافة 1000 فتتطلب أن يكون التطابق التام ضمن 800 حرف من الموقع ليتم العثور عليه باستخدام عتبة (threshold) قدرها 0.8.
 
 </Option>
-##### مثال
+##### مثال {#example-6}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -161,14 +161,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.location`
+#### `fuzzyFindOptions.location` {#fuzzyfindoptionslocation}
 
 <Option type="number" default="0" required="no">
 
 يحدد تقريبًا المكان في النص الذي يُتوقع العثور فيه على النمط.
 
 </Option>
-##### مثال
+##### مثال {#example-7}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -179,14 +179,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.threshold`
+#### `fuzzyFindOptions.threshold` {#fuzzyfindoptionsthreshold}
 
 <Option type="number" default="0.6" required="no">
 
 النقطة التي تتوقف عندها خوارزمية المطابقة. تتطلب العتبة 0 تطابقًا تامًا (لكل من الأحرف والموقع)، بينما العتبة 1.0 ستطابق أي شيء.
 
 </Option>
-##### مثال
+##### مثال {#example-8}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -197,14 +197,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.isCaseSensitive`
+#### `fuzzyFindOptions.isCaseSensitive` {#fuzzyfindoptionsiscasesensitive}
 
 <Option type="boolean" default="false" required="no">
 
 ما إذا كان البحث يجب أن يكون حساسًا لحالة الأحرف.
 
 </Option>
-##### مثال
+##### مثال {#example-9}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -215,14 +215,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.minMatchCharLength`
+#### `fuzzyFindOptions.minMatchCharLength` {#fuzzyfindoptionsminmatchcharlength}
 
 <Option type="number" default="2" required="no">
 
 سيتم إرجاع التطابقات التي يتجاوز طولها هذه القيمة فقط. (على سبيل المثال، إذا كنت تريد تجاهل التطابقات المكونة من حرف واحد في النتيجة، فاضبطها على 2)
 
 </Option>
-##### مثال
+##### مثال {#example-10}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -233,14 +233,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.findAllMatches`
+#### `fuzzyFindOptions.findAllMatches` {#fuzzyfindoptionsfindallmatches}
 
 <Option type="number" default="false" required="no">
 
 عندما تكون القيمة `true`، ستستمر دالة المطابقة حتى نهاية نمط البحث حتى لو تم العثور بالفعل على تطابق تام في السلسلة النصية.
 
 </Option>
-##### مثال
+##### مثال {#example-11}
 
 ```js
 await browser.ocrWaitForTextDisplayed({

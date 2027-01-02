@@ -6,7 +6,7 @@ description: "إعداد مشغل المتصفح الخاص بـ WebdriverIO ل�
 
 يُعد [Svelte](https://svelte.dev/) نهجًا جديدًا جذريًا لبناء واجهات المستخدم. فبينما تؤدي الأطر التقليدية مثل React وVue الجزء الأكبر من عملها في المتصفح، ينقل Svelte هذا العمل إلى خطوة تصريف (compile) تحدث عند بناء تطبيقك. يمكنك اختبار مكونات Svelte مباشرةً في متصفح حقيقي باستخدام WebdriverIO و[مشغل المتصفح](/docs/runner#browser-runner) الخاص به.
 
-## الإعداد
+## الإعداد {#setup}
 
 لإعداد WebdriverIO داخل مشروع Svelte الخاص بك، اتبع [التعليمات](/docs/component-testing#set-up) الواردة في وثائق اختبار المكونات لدينا. تأكد من اختيار `svelte` كإعداد مسبق (preset) ضمن خيارات المشغل، على سبيل المثال:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
 npx wdio run ./wdio.conf.js
 ```
 
-## كتابة الاختبارات
+## كتابة الاختبارات {#writing-tests}
 
 بافتراض أن لديك مكون Svelte التالي:
 

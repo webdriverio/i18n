@@ -17,7 +17,7 @@ eslint是一个很好的工具，可以在运行前捕获各种错误，而这�
 
 推荐的配置是使用unresolved运行器只检查缺失的导入，但如果需要，你也可以配置服务以使用npm或yarn运行器在你的项目中运行eslinter，或者通过传入一个标志，告诉系统也使用你的.eslintrc配置。
 
-## 安装
+## 安装 {#installation}
 
 安装wdio-eslinter-service：
 
@@ -26,7 +26,7 @@ $ npm i wdio-eslinter-service --save-dev
 ```
 
 
-### 快速开始 - 仅检查缺失或未解析的导入
+### 快速开始 - 仅检查缺失或未解析的导入 {#quick-start---check-for-missing-or-unresolved-imports-only}
 
 默认情况下，这个最小配置，即"unresolved"运行器，会检查未解析的require导入，并在发现未解析的导入时抛出错误。然后服务停止执行。如果需要，你可以自定义.eslintrc.js以使用"npm"或"yarn"运行器执行更多检查。详情请参阅[eslint](https://www.npmjs.com/package/eslint)。
 
@@ -49,7 +49,7 @@ $ npx wdio
 ```
 
 
-#### 可选 - 如果使用module-alias
+#### 可选 - 如果使用module-alias {#optional---if-using-module-alias}
 
 如果你使用[module-alias](https://www.npmjs.com/package/module-alias)模块，它允许你配置别名来替换相对路径，你需要使用eslint-import-resolver-custom-alias插件将其传递到eslinter配置中。下面是一个例子：
 
@@ -88,14 +88,14 @@ $ npm i eslint-import-resolver-custom-alias
 $ npx wdio
 ```
 
-#### 实验性 - 与项目中现有的eslintrc配置一起使用
+#### 实验性 - 与项目中现有的eslintrc配置一起使用 {#experimental---use-along-with-an-existing-eslintrc-configuration-in-your-project}
 
 要让eslinter服务也使用你项目中现有的eslintrc配置，请在wdio.conf.js配置services数组中将`includeProjectEslintrc`设置为true。
 
 我遇到过插件冲突的问题。如果你的项目eslint设置也在查找未解析的导入，那么这可能不起作用，并且可能需要调整你的.eslintrc.js。目前不推荐这样做。
 
 
-### 高级替代方案 - 使用npm和yarn运行器
+### 高级替代方案 - 使用npm和yarn运行器 {#advanced-alternatives---using-the-npm-and-yarn-runners}
 
 npm和yarn运行器可以帮助你对在项目中运行现有的eslinter设置进行额外控制。使用此配置，你可以在package.json的run-scripts部分定义要运行的额外命令：
 
@@ -171,7 +171,7 @@ module.exports = {
     ]
 ```
 
-## 在WebdriverIO中使用
+## 在WebdriverIO中使用 {#using-in-webdriverio}
 
 正常启动WebdriverIO的测试运行器。eslint将检查代码。如果发现错误，执行立即停止。
 

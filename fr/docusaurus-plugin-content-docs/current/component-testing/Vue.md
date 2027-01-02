@@ -6,7 +6,7 @@ description: "Configurez le browser runner de WebdriverIO pour Vue.js, écrivez 
 
 [Vue.js](https://vuejs.org/) est un framework accessible, performant et polyvalent pour créer des interfaces utilisateur web. Vous pouvez tester des composants Vue.js directement dans un vrai navigateur en utilisant WebdriverIO et son [browser runner](/docs/runner#browser-runner).
 
-## Configuration
+## Configuration {#setup}
 
 Pour configurer WebdriverIO dans votre projet Vue.js, suivez les [instructions](/docs/component-testing#set-up) de notre documentation sur les tests de composants. Assurez-vous de sélectionner `vue` comme preset dans les options de votre runner, par exemple :
 
@@ -39,7 +39,7 @@ Vous pouvez ensuite lancer les tests en exécutant :
 npx wdio run ./wdio.conf.js
 ```
 
-## Écrire des tests
+## Écrire des tests {#writing-tests}
 
 Supposons que vous ayez le composant Vue.js suivant :
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Vous pouvez trouver un exemple complet de suite de tests de composants WebdriverIO pour Vue.js dans notre [dépôt d'exemples](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
 
-## Tester des composants asynchrones dans Vue3
+## Tester des composants asynchrones dans Vue3 {#testing-async-components-in-vue3}
 
 Si vous utilisez Vue v3 et testez des [composants asynchrones](https://vuejs.org/guide/built-ins/suspense.html#async-setup) comme celui-ci :
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Tester des composants Vue dans Nuxt
+## Tester des composants Vue dans Nuxt {#testing-vue-components-in-nuxt}
 
 Si vous utilisez le framework web [Nuxt](https://nuxt.com/), WebdriverIO activera automatiquement la fonctionnalité d'[auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) et facilitera le test de vos composants Vue et de vos pages Nuxt. Cependant, les [modules Nuxt](https://nuxt.com/modules) que vous pourriez définir dans votre configuration et qui nécessitent un contexte de l'application Nuxt ne peuvent pas être pris en charge.
 
@@ -229,7 +229,7 @@ WebdriverIO fournit également un service pour exécuter des tests e2e sur des a
 
 :::
 
-### Mocker les composables intégrés
+### Mocker les composables intégrés {#mocking-built-in-composables}
 
 Si votre composant utilise un composable natif de Nuxt, par exemple [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO mockera automatiquement ces fonctions et vous permettra de modifier leur comportement ou d'effectuer des assertions sur celles-ci, par exemple :
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### Gérer les composables tiers
+### Gérer les composables tiers {#handling-3rd-party-composables}
 
 Tous les [modules tiers](https://nuxt.com/modules) qui peuvent enrichir votre projet Nuxt ne peuvent pas être mockés automatiquement. Dans ces cas, vous devez les mocker manuellement, par exemple si votre application utilise le plugin de module [Supabase](https://nuxt.com/modules/supabase) :
 

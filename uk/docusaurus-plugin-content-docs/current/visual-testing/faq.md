@@ -4,11 +4,11 @@ title: Часті запитання
 description: "Знайдіть відповіді на поширені запитання щодо візуального тестування, зокрема про оновлення базових зображень, виправлення помилок встановлення canvas та оновлення до v10."
 ---
 
-### Чи потрібно використовувати методи `save(Screen/Element/FullPageScreen)`, якщо я хочу запустити `check(Screen/Element/FullPageScreen)`?
+### Чи потрібно використовувати методи `save(Screen/Element/FullPageScreen)`, якщо я хочу запустити `check(Screen/Element/FullPageScreen)`? {#do-i-need-to-use-a-savescreenelementfullpagescreen-methods-when-i-want-to-run-checkscreenelementfullpagescreen}
 
 Ні, цього робити не потрібно. `check(Screen/Element/FullPageScreen)` зробить це автоматично за вас.
 
-### Мої візуальні тести падають через виявлену різницю, як оновити базове зображення?
+### Мої візуальні тести падають через виявлену різницю, як оновити базове зображення? {#my-visual-tests-fail-with-a-difference-how-can-i-update-my-baseline}
 
 Ви можете оновити базові зображення через командний рядок, додавши аргумент `--update-visual-baseline`. Це
 
@@ -33,11 +33,11 @@ npm run test.local.desktop  --update-visual-baseline
 [0-0] ..........
 ```
 
-### Width and height cannot be negative
+### Width and height cannot be negative {#width-and-height-cannot-be-negative}
 
 Може статися, що буде викинуто помилку `Width and height cannot be negative`. У 9 випадках із 10 це пов'язано зі створенням зображення елемента, який не знаходиться в області видимості. Будь ласка, завжди переконуйтеся, що елемент знаходиться в області видимості, перш ніж намагатися створити зображення цього елемента.
 
-### Встановлення Canvas у Windows завершилося невдачею з логами Node-Gyp
+### Встановлення Canvas у Windows завершилося невдачею з логами Node-Gyp {#installation-of-canvas-on-windows-failed-with-node-gyp-logs}
 
 Якщо у вас виникли проблеми зі встановленням Canvas у Windows через помилки Node-Gyp, зверніть увагу, що це стосується лише версії 4 і нижче. Щоб уникнути цих проблем, розгляньте можливість оновлення до версії 5 або вище, яка не має цих залежностей. Версії з 5 по 9 використовували [Jimp](https://github.com/jimp-dev/jimp) для обробки зображень; версія 10 і вище використовують [fast-png](https://github.com/image-js/fast-png) та [Pixelmatch](https://github.com/mapbox/pixelmatch) без нативних залежностей.
 
@@ -46,10 +46,10 @@ npm run test.local.desktop  --update-visual-baseline
 -   розділ Node Canvas у посібнику [Початок роботи](/docs/visual-testing#system-requirements)
 -   [цю публікацію](https://spin.atomicobject.com/2019/03/27/node-gyp-windows/) про виправлення проблем Node-Gyp у Windows. (Дякуємо [IgorSasovets](https://github.com/IgorSasovets))
 
-### Я оновився до v11, чому змінився відсоток невідповідності?
+### Я оновився до v11, чому змінився відсоток невідповідності? {#i-upgraded-to-v11-why-did-a-mismatch-percentage-change}
 
 У v11 механізмом порівняння є pixelmatch 8, який вимірює колірні відмінності в колірному просторі OKLab за допомогою відстані HyAB замість YIQ. Шкала порогу (від `0` до `1`) та пресети `ignore*` не змінилися, але кількість відмінних пікселів для тих самих зображень може трохи змінитися (приблизно від −3 % до +3 % на реальних знімках екрана). Якщо перевірка залежить від точного відсотка невідповідності або жорсткого допуску, перевірте її ще раз і оновлюйте базове зображення за допомогою `--update-visual-baseline` лише тоді, коли новий результат правильний. Деякі виправлення також можуть одноразово змінити базове зображення, наприклад знімки екрана елементів в iOS, більших за область перегляду, які більше не мають чорної області. Дивіться [посібник з міграції на v11](https://github.com/webdriverio/visual-testing/blob/main/docs/v11-migration.md).
 
-### Я оновився до v10, чому мої візуальні тести падають?
+### Я оновився до v10, чому мої візуальні тести падають? {#i-upgraded-to-v10-why-are-my-visual-tests-failing}
 
 У v10 механізм порівняння змінився з ResembleJS на [Pixelmatch](https://github.com/mapbox/pixelmatch). Pixelmatch використовує перцептивну (YIQ) колірну модель замість сирого RGB, тому відсотки невідповідності відрізняються від v9. Ваші тести не зламалися; базові зображення просто потрібно один раз згенерувати заново. Запустіть тести з `--update-visual-baseline`, щоб прийняти нові значення, або видаліть папку базових зображень і дозвольте `autoSaveBaseline` створити її заново.

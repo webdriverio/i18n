@@ -8,7 +8,7 @@ WebdriverIO는 브라우저를 자동화하기에 이상적인 도구입니다. 
 
 첫 번째 탐색 전에 아래의 capability 설정으로 확장 프로그램을 로드하세요. [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension) 세션 도중에 확장 프로그램을 설치하고 제거하려면 [`installExtension`](/docs/api/browser/installExtension)과 [`uninstallExtension`](/docs/api/browser/uninstallExtension)을 사용하세요.
 
-## 브라우저에 웹 확장 프로그램 로드하기
+## 브라우저에 웹 확장 프로그램 로드하기 {#loading-a-web-extension-into-the-browser}
 
 첫 번째 단계로, 테스트 대상 확장 프로그램을 세션의 일부로 브라우저에 로드해야 합니다. 이 방법은 Chrome과 Firefox에서 다르게 작동합니다.
 
@@ -18,7 +18,7 @@ WebdriverIO는 브라우저를 자동화하기에 이상적인 도구입니다. 
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Chrome에서 웹 확장 프로그램을 로드하려면 `crx` 파일을 `base64`로 인코딩한 문자열을 제공하거나 웹 확장 프로그램 폴더의 경로를 제공하면 됩니다. 가장 쉬운 방법은 후자로, 다음과 같이 Chrome capabilities를 정의하는 것입니다:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 확장 프로그램이 포함된 Firefox 프로필을 만들려면 [Firefox Profile Service](/docs/firefox-profile-service)를 사용하여 세션을 적절히 설정할 수 있습니다. 하지만 로컬에서 개발한 확장 프로그램이 서명 문제로 인해 로드되지 않는 문제가 발생할 수 있습니다. 이 경우 `before` 훅에서 [`installAddOn`](/docs/api/gecko#installaddon) 명령을 통해 확장 프로그램을 로드할 수도 있습니다. 예:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## 세션 도중 확장 프로그램 설치하기
+## 세션 도중 확장 프로그램 설치하기 {#install-an-extension-during-the-session}
 
 v10부터 [`browser.installExtension`](/docs/api/browser/installExtension)과 [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension)은 WebDriver BiDi 세션 도중에 웹 확장 프로그램을 설치하고 해당 id를 반환합니다. 브라우저 실행 시점에 확장 프로그램이 존재하면 안 되는 경우, 또는 하나의 테스트에서 확장 프로그램을 설치하고, 실행해 보고, 제거하는 경우에 사용하세요.
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 `uninstallExtension`은 `installExtension`이 반환한 id 문자열을 인자로 받습니다.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome과 Edge는 `webExtension.install`을 구현하지만, `--enable-unsafe-extension-debugging` 및 `--remote-debugging-pipe`와 함께 브라우저를 시작하기 전까지는 비활성화되어 있습니다. Chrome 136 이상에서는 `--remote-debugging-pipe`가 설정된 경우 `--user-data-dir`도 필요합니다. 이러한 인자가 없으면 명령은 `unknown error - Method not available`로 실패합니다.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Edge의 경우 `ms:edgeOptions`를 사용하세요. Firefox는 일반 BiDi 세션에서 확장 프로그램을 로드하므로 이러한 인자가 필요하지 않습니다.
 
-## 팁과 요령
+## 팁과 요령 {#tips--tricks}
 
 다음 섹션에는 웹 확장 프로그램을 테스트할 때 도움이 될 수 있는 유용한 팁과 요령이 담겨 있습니다.
 
-### Chrome에서 팝업 모달 테스트하기
+### Chrome에서 팝업 모달 테스트하기 {#test-popup-modal-in-chrome}
 
 [확장 프로그램 매니페스트](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action)에 `default_popup` 브라우저 액션 항목을 정의한 경우, 브라우저 상단 바의 확장 프로그램 아이콘을 클릭하는 방식은 작동하지 않으므로 해당 HTML 페이지를 직접 테스트할 수 있습니다. 대신 팝업 html 파일을 직접 열어야 합니다.
 

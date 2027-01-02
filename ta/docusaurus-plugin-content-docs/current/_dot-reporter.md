@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ![Dot Reporter](/img/dot.png "Dot Reporter")
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 எளிதான வழி `@wdio/dot-reporter` ஐ உங்கள் `package.json` இல் devDependency ஆக வைத்திருப்பது:
 
@@ -21,7 +21,7 @@ npm install @wdio/dot-reporter --save-dev
 
 `WebdriverIO` எவ்வாறு நிறுவுவது என்பதற்கான வழிமுறைகள் [இங்கே](/docs/gettingstarted) காணலாம்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 பின்வரும் குறியீடு இயல்புநிலை wdio சோதனை இயக்கி கட்டமைப்பைக் காட்டுகிறது. அணியில் அறிக்கையாளராக `'dot'` ஐ சேர்க்கவும்.
 

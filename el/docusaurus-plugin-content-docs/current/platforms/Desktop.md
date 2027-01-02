@@ -13,11 +13,11 @@ description: Επιλέξτε τη σωστή διαμόρφωση του Webdri
 | Tauri | Ναι | Ναι | Ναι | `@wdio/tauri-service` (ενσωματωμένο plugin, `tauri-driver` ή CrabNebula) |
 | Dioxus | Ναι | Ναι | Ναι | `@wdio/dioxus-service` (ενσωματωμένος driver· εξωτερικός driver μόνο στα Windows) |
 
-## Γρήγορη εκκίνηση
+## Γρήγορη εκκίνηση {#quick-start}
 
 Η εντολή `npm create wdio@latest ./` δημιουργεί τη βασική δομή για όλα αυτά. Επιλέξτε "Desktop Testing - of Electron, Tauri, Dioxus, or macOS Applications" και στη συνέχεια το framework σας. Κάθε διαμόρφωση παρακάτω χρειάζεται επίσης τα `@wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter tsx` και ένα `tsconfig.json` με `"types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]`.
 
-### Electron (macOS, Windows, Linux)
+### Electron (macOS, Windows, Linux) {#electron-macos-windows-linux}
 
 ```sh
 npm install --save-dev @wdio/electron-service
@@ -58,7 +58,7 @@ describe('Electron Testing', () => {
 
 Χρησιμοποιήστε το `browser.electron.execute((electron, ...args) => { ... })` για να εκτελέσετε κώδικα στο main process και το `browser.electron.mock()` για να κάνετε mock τα APIs του Electron.
 
-### Εγγενής εφαρμογή macOS (Appium Mac2)
+### Εγγενής εφαρμογή macOS (Appium Mac2) {#native-macos-app-appium-mac2}
 
 ```sh
 npm install --save-dev @wdio/appium-service appium appium-mac2-driver
@@ -100,14 +100,14 @@ describe('MacOS Testing', () => {
 
 Το `appium:bundleId` επιλέγει την εφαρμογή που θα εκκινηθεί κατά την έναρξη της συνεδρίας.
 
-### Tauri και Dioxus
+### Tauri και Dioxus {#tauri-and-dioxus}
 
 Και τα δύο απαιτούν μια προσθήκη στην πλευρά Rust της εφαρμογής σας, οπότε ακολουθήστε τους αντίστοιχους οδηγούς γρήγορης εκκίνησης:
 
 - Tauri: προσθέστε το crate `tauri-plugin-wdio-webdriver` (τον ενσωματωμένο provider) και στη συνέχεια χρησιμοποιήστε `services: [['tauri', { appBinaryPath: './src-tauri/target/release/my-tauri-app', driverProvider: 'embedded' }]]`. Δείτε τη [Γρήγορη Εκκίνηση του Tauri](/docs/desktop-testing/tauri/quick-start).
 - Dioxus: προσθέστε το crate `wdio-dioxus-bridge` και δημιουργήστε ένα debug build (`cargo build`). Στη συνέχεια χρησιμοποιήστε `services: [['dioxus', { driverProvider: 'embedded' }]]` με `browserName: 'dioxus'` και `'dioxus:options': { application: './target/debug/my-app' }`. Δείτε τη [Γρήγορη Εκκίνηση του Dioxus](/docs/desktop-testing/dioxus/quick-start).
 
-## Επιλέξτε τη διαδρομή σας
+## Επιλέξτε τη διαδρομή σας {#choose-your-path}
 
 - [macOS](/docs/desktop-testing/macos): εγγενείς εφαρμογές macOS με το Appium και τον driver Mac2.
 - [Windows](/docs/desktop-testing/windows): τρέχουσα κατάσταση της αυτοματοποίησης εγγενών εφαρμογών Windows.
@@ -116,7 +116,7 @@ describe('MacOS Testing', () => {
 - [Dioxus](/docs/desktop-testing/dioxus): [υποστήριξη πλατφορμών](/docs/desktop-testing/dioxus/platform-support), [διαμόρφωση](/docs/desktop-testing/dioxus/configuration), [εγκατάσταση bridge](/docs/desktop-testing/dioxus/plugin-setup), [λειτουργία περιηγητή](/docs/desktop-testing/dioxus/browser-mode) (τεστ μόνο για το frontend στο Chrome με mocked εντολές), [παραδείγματα χρήσης](/docs/desktop-testing/dioxus/usage-examples) και η [αναφορά API](/docs/desktop-testing/dioxus/api).
 - [Multi-remote](/docs/multiremote): οι υπηρεσίες Electron, Tauri και Dioxus υποστηρίζουν συνεδρίες multi-remote, π.χ. δύο στιγμιότυπα της εφαρμογής σε ένα τεστ.
 
-## Linux
+## Linux {#linux}
 
 Στο Linux, το WebdriverIO ελέγχει εφαρμογές Electron, Tauri και Dioxus. Τι πρέπει να γνωρίζετε:
 
@@ -125,14 +125,14 @@ describe('MacOS Testing', () => {
 - Το Dioxus υποστηρίζει μόνο τον provider `embedded` στο Linux, και η κατασκευή εφαρμογών Dioxus απαιτεί τις βιβλιοθήκες ανάπτυξης του WebKitGTK.
 - Electron σε Ubuntu 24.04+ και άλλες διανομές με ενεργοποιημένο το AppArmor: ορίστε την επιλογή υπηρεσίας `apparmorAutoInstall` αν το Electron αποτυγχάνει να εκκινήσει.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 - Electron: [Συνήθη Προβλήματα](/docs/desktop-testing/electron/common-issues), π.χ. "DevToolsActivePort file doesn't exist" στο CI.
 - Tauri: [Αντιμετώπιση προβλημάτων](/docs/desktop-testing/tauri/troubleshooting), συμπεριλαμβανομένων των ασυμφωνιών εκδόσεων μεταξύ Edge WebDriver και WebView2.
 - Dioxus: [Αντιμετώπιση προβλημάτων](/docs/desktop-testing/dioxus/troubleshooting).
 - macOS: δείτε το έργο [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) για ρυθμίσεις που αφορούν ειδικά τον driver, όπως το Xcode.
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - Αναφορά [Διαμόρφωσης](/docs/configuration) για κάθε επιλογή του `wdio.conf.ts`.
 - Επιλογές της [Υπηρεσίας Appium](/docs/appium-service) για τη διαμόρφωση Mac2.

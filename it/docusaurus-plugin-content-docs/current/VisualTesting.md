@@ -7,7 +7,7 @@ description: "Confronta screenshot di schermate, elementi o pagine intere con le
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Cosa può fare?
+## Cosa può fare? {#what-can-it-do}
 
 WebdriverIO fornisce confronti di immagini su schermate, elementi o pagine intere per
 
@@ -64,7 +64,7 @@ Consulta la [guida alla migrazione v11](https://github.com/webdriverio/visual-te
 
 :::
 
-## Installazione
+## Installazione {#installation}
 
 Il modo più semplice è mantenere `@wdio/visual-service` come dev-dependency nel tuo `package.json`, tramite:
 
@@ -78,7 +78,7 @@ Questo installa la v11, che richiede WebdriverIO v10. Per un progetto WebdriverI
 npm install --save-dev @wdio/visual-service@10
 ```
 
-## Utilizzo
+## Utilizzo {#usage}
 
 `@wdio/visual-service` può essere usato come un normale servizio. Puoi configurarlo nel tuo file di configurazione con quanto segue:
 
@@ -112,7 +112,7 @@ Altre opzioni del servizio sono disponibili [qui](/docs/visual-testing/service-o
 
 Una volta configurato nella tua configurazione WebdriverIO, puoi procedere ad aggiungere asserzioni visive ai [tuoi test](/docs/visual-testing/writing-tests).
 
-### Capabilities
+### Capabilities {#capabilities}
 Per usare il modulo Visual Testing, **non è necessario aggiungere opzioni extra alle tue capabilities**. Tuttavia, in alcuni casi, potresti voler aggiungere metadati aggiuntivi ai tuoi test visivi, come un `logName`.
 
 Il `logName` ti permette di assegnare un nome personalizzato a ciascuna capability, che può poi essere incluso nei nomi dei file delle immagini. Questo è particolarmente utile per distinguere gli screenshot acquisiti su browser, dispositivi o configurazioni diverse.
@@ -159,7 +159,7 @@ export const config = {
 };
 ```
 
-#### Come funziona
+#### Come funziona {#how-it-works}
 1. Configurazione del `logName`:
 
     - Nella sezione `capabilities`, assegna un `logName` univoco a ciascun browser o dispositivo. Ad esempio, `chrome-mac-15` identifica i test eseguiti su Chrome su macOS versione 15.
@@ -178,7 +178,7 @@ export const config = {
 
     -Se `logName` non è impostato nelle capabilities, l'opzione `formatImageName` lo mostrerà come stringa vuota nei nomi dei file (`homepage--15-1920x1080.png`)
 
-### WebdriverIO multi-remote
+### WebdriverIO multi-remote {#webdriverio-multi-remote}
 
 Supportiamo anche il [multi-remote](https://webdriver.io/docs/multiremote/). Per farlo funzionare correttamente, assicurati di aggiungere `wdio-ics:options` alle tue
 capabilities come puoi vedere qui sotto. Questo garantirà che ogni screenshot abbia il proprio nome univoco.
@@ -217,7 +217,7 @@ export const config = {
 };
 ```
 
-### Esecuzione programmatica
+### Esecuzione programmatica {#running-programmatically}
 
 Ecco un esempio minimo di come usare `@wdio/visual-service` tramite le opzioni `remote`:
 
@@ -250,7 +250,7 @@ await browser.checkFullPageScreen("examplePaged", {});
 await browser.deleteSession();
 ```
 
-### Navigare con il tab in un sito web
+### Navigare con il tab in un sito web {#tabbing-through-a-website}
 
 Puoi verificare se un sito web è accessibile usando il tasto <kbd>TAB</kbd> della tastiera. Testare questa parte dell'accessibilità è sempre stato un lavoro (manuale) dispendioso in termini di tempo e piuttosto difficile da fare tramite automazione.
 Con i metodi `saveTabbablePage` e `checkTabbablePage`, ora puoi disegnare linee e punti sul tuo sito web per verificare l'ordine di tabulazione.
@@ -265,7 +265,7 @@ Il modo in cui vengono selezionati gli elementi raggiungibili con il tab si basa
 
 :::
 
-#### Come funziona
+#### Come funziona {#how-does-it-work}
 
 Entrambi i metodi creeranno un elemento `canvas` sul tuo sito web e disegneranno linee e punti per mostrarti dove andrebbe il TAB se un utente finale lo usasse. Successivamente, creeranno uno screenshot a pagina intera per darti una buona panoramica del flusso.
 
@@ -278,17 +278,17 @@ Entrambi i metodi creeranno un elemento `canvas` sul tuo sito web e disegneranno
 Quando vuoi confrontare il flusso di tabulazione con una baseline, puoi usare il metodo `checkTabbablePage`. **NON** è necessario usare i due metodi insieme. Se è già stata creata un'immagine baseline, cosa che può essere fatta automaticamente fornendo `autoSaveBaseline: true` quando istanzi il servizio,
 `checkTabbablePage` creerà prima l'immagine _effettiva_ e poi la confronterà con la baseline.
 
-##### Opzioni
+##### Opzioni {#options}
 
 Entrambi i metodi usano le stesse opzioni di `saveFullPageScreen` o `compareFullPageScreen`.
 
-#### Esempio
+#### Esempio {#example}
 
 Questo è un esempio di come funziona la tabulazione sul nostro [sito web cavia](https://guinea-pig.webdriver.io/image-compare.html):
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### Aggiornare automaticamente gli snapshot visivi falliti
+### Aggiornare automaticamente gli snapshot visivi falliti {#automatically-update-failed-visual-snapshots}
 
 Aggiorna le immagini baseline tramite la riga di comando aggiungendo l'argomento `--update-visual-baseline`. Questo
 
@@ -313,11 +313,11 @@ Quando esegui con log in modalità info/debug vedrai aggiunti i seguenti log
 [0-0] ..........
 ```
 
-## Supporto TypeScript
+## Supporto TypeScript {#typescript-support}
 
 Questo modulo include il supporto TypeScript, che ti permette di beneficiare di autocompletamento, sicurezza dei tipi e una migliore esperienza di sviluppo quando usi il servizio Visual Testing.
 
-### Passo 1: Aggiungere le definizioni dei tipi
+### Passo 1: Aggiungere le definizioni dei tipi {#step-1-add-type-definitions}
 Per assicurarti che TypeScript riconosca i tipi del modulo, aggiungi la seguente voce al campo types nel tuo tsconfig.json:
 
 ```json
@@ -328,7 +328,7 @@ Per assicurarti che TypeScript riconosca i tipi del modulo, aggiungi la seguente
 }
 ```
 
-### Passo 2: Abilitare la sicurezza dei tipi per le opzioni del servizio
+### Passo 2: Abilitare la sicurezza dei tipi per le opzioni del servizio {#step-2-enable-type-safety-for-service-options}
 Per imporre il controllo dei tipi sulle opzioni del servizio, aggiorna la tua configurazione WebdriverIO:
 
 ```ts
@@ -357,23 +357,23 @@ export const config = {
 };
 ```
 
-## Requisiti di sistema
+## Requisiti di sistema {#system-requirements}
 
-### Versione 10 e successive (attuale)
+### Versione 10 e successive (attuale) {#version-10-and-up-current}
 
 Per la versione 10 e successive, questo modulo non ha dipendenze di sistema aggiuntive oltre ai [requisiti generali del progetto](/docs/gettingstarted#system-requirements). Usa [Pixelmatch](https://github.com/mapbox/pixelmatch) per il confronto percettivo delle immagini e [fast-png](https://github.com/image-js/fast-png) per la codifica/decodifica delle immagini. Entrambi sono scritti interamente in JavaScript senza dipendenze native.
 
 La versione 11 richiede WebdriverIO v10 e Node.js 22.23.4+, 24.22.1+ o 26.12.1+. La versione 10 funziona con WebdriverIO v9 (9.29.1 o successiva) e v10.
 
-### Dalla versione 5 alla 9 (legacy)
+### Dalla versione 5 alla 9 (legacy) {#version-5-to-9-legacy}
 
 Le versioni dalla 5 alla 9 usavano [Jimp](https://github.com/jimp-dev/jimp), una libreria di elaborazione delle immagini per Node scritta interamente in JavaScript, senza dipendenze native. Non erano richieste dipendenze di sistema aggiuntive.
 
-### Versione 4 e precedenti
+### Versione 4 e precedenti {#version-4-and-lower}
 
 Per la versione 4 e precedenti, questo modulo si basa su [Canvas](https://github.com/Automattic/node-canvas), un'implementazione di canvas per Node.js. Canvas dipende da [Cairo](https://cairographics.org/).
 
-#### Dettagli di installazione
+#### Dettagli di installazione {#installation-details}
 
 Per impostazione predefinita, i binari per macOS, Linux e Windows verranno scaricati durante l'`npm install` del tuo progetto. Se non hai un sistema operativo o un'architettura di processore supportati, il modulo verrà compilato sul tuo sistema. Questo richiede diverse dipendenze, tra cui Cairo e Pango.
 

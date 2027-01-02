@@ -6,26 +6,26 @@ description: Tài liệu về các mô-đun mà WebdriverIO xuất bản lên NP
 
 WebdriverIO xuất bản nhiều mô-đun lên NPM và các registry khác mà bạn có thể sử dụng để xây dựng framework tự động hóa của riêng mình. Xem thêm tài liệu về các kiểu thiết lập WebdriverIO [tại đây](/docs/setuptypes).
 
-## `webdriver` và `devtools`
+## `webdriver` và `devtools` {#webdriver-and-devtools}
 
 Các gói giao thức ([`webdriver`](https://www.npmjs.com/package/webdriver) và [`devtools`](https://www.npmjs.com/package/devtools)) cung cấp một class với các hàm tĩnh sau đây cho phép bạn khởi tạo phiên:
 
-#### `newSession(options, modifier, userPrototype, customCommandWrapper)`
+#### `newSession(options, modifier, userPrototype, customCommandWrapper)` {#newsessionoptions-modifier-userprototype-customcommandwrapper}
 
 Bắt đầu một phiên mới với các capabilities cụ thể. Dựa trên phản hồi của phiên, các lệnh từ các giao thức khác nhau sẽ được cung cấp.
 
-##### Tham số
+##### Tham số {#paramaters}
 
 - `options`: [Tùy chọn WebDriver](/docs/configuration#webdriver-options)
 - `modifier`: hàm cho phép sửa đổi instance của client trước khi nó được trả về
 - `userPrototype`: đối tượng thuộc tính cho phép mở rộng prototype của instance
 - `customCommandWrapper`: hàm cho phép bao bọc chức năng xung quanh các lệnh gọi hàm
 
-##### Giá trị trả về
+##### Giá trị trả về {#returns}
 
 - Đối tượng [Browser](/docs/api/browser)
 
-##### Ví dụ
+##### Ví dụ {#example}
 
 ```js
 const client = await WebDriver.newSession({
@@ -33,61 +33,61 @@ const client = await WebDriver.newSession({
 })
 ```
 
-#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)`
+#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)` {#attachtosessionattachinstance-modifier-userprototype-customcommandwrapper}
 
 Gắn vào một phiên WebDriver hoặc DevTools đang chạy.
 
-##### Tham số
+##### Tham số {#paramaters-1}
 
 - `attachInstance`: instance để gắn phiên vào hoặc ít nhất là một đối tượng có thuộc tính `sessionId` (ví dụ: `{ sessionId: 'xxx' }`)
 - `modifier`: hàm cho phép sửa đổi instance của client trước khi nó được trả về
 - `userPrototype`: đối tượng thuộc tính cho phép mở rộng prototype của instance
 - `customCommandWrapper`: hàm cho phép bao bọc chức năng xung quanh các lệnh gọi hàm
 
-##### Giá trị trả về
+##### Giá trị trả về {#returns-1}
 
 - Đối tượng [Browser](/docs/api/browser)
 
-##### Ví dụ
+##### Ví dụ {#example-1}
 
 ```js
 const client = await WebDriver.newSession({...})
 const clonedClient = await WebDriver.attachToSession(client)
 ```
 
-#### `reloadSession(instance)`
+#### `reloadSession(instance)` {#reloadsessioninstance}
 
 Tải lại một phiên dựa trên instance được cung cấp.
 
-##### Tham số
+##### Tham số {#paramaters-2}
 
 - `instance`: instance của gói cần tải lại
 
-##### Ví dụ
+##### Ví dụ {#example-2}
 
 ```js
 const client = await WebDriver.newSession({...})
 await WebDriver.reloadSession(client)
 ```
 
-## `webdriverio`
+## `webdriverio` {#webdriverio}
 
 Tương tự như các gói giao thức (`webdriver` và `devtools`), bạn cũng có thể sử dụng các API của gói WebdriverIO để quản lý phiên. Các API có thể được import bằng `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` và bao gồm các chức năng sau:
 
-#### `remote(options, modifier)`
+#### `remote(options, modifier)` {#remoteoptions-modifier}
 
 Bắt đầu một phiên WebdriverIO. Instance chứa tất cả các lệnh giống như gói giao thức nhưng có thêm các hàm bậc cao hơn, xem [tài liệu API](/docs/api).
 
-##### Tham số
+##### Tham số {#paramaters-3}
 
 - `options`: [Tùy chọn WebdriverIO](/docs/configuration#webdriverio)
 - `modifier`: hàm cho phép sửa đổi instance của client trước khi nó được trả về
 
-##### Giá trị trả về
+##### Giá trị trả về {#returns-2}
 
 - Đối tượng [Browser](/docs/api/browser)
 
-##### Ví dụ
+##### Ví dụ {#example-3}
 
 ```js
 import { remote } from 'webdriverio'
@@ -97,19 +97,19 @@ const browser = await remote({
 })
 ```
 
-#### `attach(attachOptions)`
+#### `attach(attachOptions)` {#attachattachoptions}
 
 Gắn vào một phiên WebdriverIO đang chạy.
 
-##### Tham số
+##### Tham số {#paramaters-4}
 
 - `attachOptions`: instance để gắn phiên vào hoặc ít nhất là một đối tượng có thuộc tính `sessionId` (ví dụ: `{ sessionId: 'xxx' }`)
 
-##### Giá trị trả về
+##### Giá trị trả về {#returns-3}
 
 - Đối tượng [Browser](/docs/api/browser)
 
-##### Ví dụ
+##### Ví dụ {#example-4}
 
 ```js
 import { remote, attach } from 'webdriverio'
@@ -118,19 +118,19 @@ const browser = await remote({...})
 const newBrowser = await attach(browser)
 ```
 
-#### `multiRemote(multiRemoteOptions)`
+#### `multiRemote(multiRemoteOptions)` {#multiremotemultiremoteoptions}
 
 Khởi tạo một instance multi-remote cho phép bạn điều khiển nhiều phiên trong một instance duy nhất. Hãy xem [các ví dụ multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) của chúng tôi để biết các trường hợp sử dụng cụ thể.
 
-##### Tham số
+##### Tham số {#paramaters-5}
 
 - `multiRemoteOptions`: một đối tượng với các khóa đại diện cho tên trình duyệt và [Tùy chọn WebdriverIO](/docs/configuration#webdriverio) của chúng.
 
-##### Giá trị trả về
+##### Giá trị trả về {#returns-4}
 
 - Đối tượng [Browser](/docs/api/browser)
 
-##### Ví dụ
+##### Ví dụ {#example-5}
 
 ```js
 import { multiRemote } from 'webdriverio'
@@ -150,20 +150,20 @@ console.log(await matrix.getTitle())
 // returns ['Google', 'JSON']
 ```
 
-#### `attachMultiRemote(attachOptions, { automationProtocol })`
+#### `attachMultiRemote(attachOptions, { automationProtocol })` {#attachmultiremoteattachoptions--automationprotocol-}
 
 Gắn một instance multi-remote vào các phiên đang chạy, ví dụ để tái sử dụng các phiên của một lệnh gọi `multiRemote` trước đó. Nếu một instance không gắn được, hàm sẽ reject với lỗi đó và các phiên vẫn được giữ mở: chúng thuộc về bên gọi. Các instance đã gắn thành công sẽ đóng kết nối WebDriver Bidi của chúng.
 
-##### Tham số
+##### Tham số {#paramaters-6}
 
 - `attachOptions`: một đối tượng với các khóa đại diện cho tên trình duyệt và các tùy chọn [`attach`](#attachattachoptions) của phiên tương ứng (ít nhất là `sessionId`)
 - `automationProtocol` (tùy chọn): giao thức tự động hóa của instance multi-remote, giống như với `multiRemote`
 
-##### Giá trị trả về
+##### Giá trị trả về {#returns-5}
 
 - Đối tượng [Browser](/docs/api/browser) chứa các instance đã được gắn, theo thứ tự của `attachOptions`
 
-##### Ví dụ
+##### Ví dụ {#example-6}
 
 ```js
 import { multiRemote, attachMultiRemote } from 'webdriverio'
@@ -180,11 +180,11 @@ const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
 const sameMatrix = await attachMultiRemote(attachOptions)
 ```
 
-#### `Key`
+#### `Key` {#key}
 
 Một đối tượng chứa các hằng số ký tự đặc biệt để sử dụng với lệnh [`browser.keys`](/docs/api/browser/keys). Các hằng số này đại diện cho các phím đặc biệt có thể được gửi đến trình duyệt, chẳng hạn như `Enter`, `Tab`, `Escape`, các phím mũi tên, các phím chức năng, và nhiều phím khác.
 
-##### Ví dụ
+##### Ví dụ {#example-7}
 
 ```js
 import { Key } from 'webdriverio'
@@ -199,7 +199,7 @@ await browser.keys([Key.Ctrl, 'a'])
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
-##### Các phím có sẵn
+##### Các phím có sẵn {#available-keys}
 
 Các phím đặc biệt sau đây có sẵn thông qua đối tượng `Key`:
 
@@ -276,7 +276,7 @@ Hằng số `Key.Ctrl` cung cấp một cách tiện lợi để sử dụng ph�
 
 :::
 
-## `@wdio/cli`
+## `@wdio/cli` {#wdiocli}
 
 Thay vì gọi lệnh `wdio`, bạn cũng có thể đưa test runner vào dưới dạng mô-đun và chạy nó trong một môi trường tùy ý. Để làm điều đó, bạn cần require gói `@wdio/cli` dưới dạng mô-đun, như sau:
 
@@ -305,16 +305,16 @@ const Launcher = require('@wdio/cli').default
 
 Sau đó, tạo một instance của launcher và chạy bài kiểm thử.
 
-#### `Launcher(configPath, opts)`
+#### `Launcher(configPath, opts)` {#launcherconfigpath-opts}
 
 Constructor của class `Launcher` nhận vào URL tới tệp cấu hình và một đối tượng `opts` chứa các thiết lập sẽ ghi đè các thiết lập trong tệp cấu hình.
 
-##### Tham số
+##### Tham số {#paramaters-7}
 
 - `configPath`: đường dẫn tới tệp `wdio.conf.js` cần chạy
 - `opts`: các đối số ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) để ghi đè các giá trị từ tệp cấu hình
 
-##### Ví dụ
+##### Ví dụ {#example-8}
 
 ```js
 const wdio = new Launcher(
@@ -332,7 +332,7 @@ wdio.run().then((exitCode) => {
 
 Lệnh `run` trả về một [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Promise được resolve nếu các bài kiểm thử đã chạy xong (dù thành công hay thất bại), và bị reject nếu launcher không thể bắt đầu chạy các bài kiểm thử.
 
-## `@wdio/browser-runner`
+## `@wdio/browser-runner` {#wdiobrowser-runner}
 
 Khi chạy unit test hoặc component test bằng [browser runner](/docs/runner#browser-runner) của WebdriverIO, bạn có thể import các tiện ích mocking cho bài kiểm thử của mình, ví dụ:
 
@@ -342,24 +342,24 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 Các named export sau đây có sẵn:
 
-#### `fn`
+#### `fn` {#fn}
 
 Hàm mock, xem thêm trong [tài liệu chính thức của Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
-#### `spyOn`
+#### `spyOn` {#spyon}
 
 Hàm spy, xem thêm trong [tài liệu chính thức của Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
-#### `mock`
+#### `mock` {#mock}
 
 Phương thức để mock tệp hoặc mô-đun phụ thuộc.
 
-##### Tham số
+##### Tham số {#paramaters-8}
 
 - `moduleName`: đường dẫn tương đối tới tệp cần mock hoặc tên mô-đun.
 - `factory`: hàm trả về giá trị được mock (tùy chọn)
 
-##### Ví dụ
+##### Ví dụ {#example-9}
 
 ```js
 mock('../src/constants.ts', () => ({
@@ -375,15 +375,15 @@ mock('lodash', (origModuleFactory) => {
 })
 ```
 
-#### `unmock`
+#### `unmock` {#unmock}
 
 Bỏ mock phụ thuộc được định nghĩa trong thư mục mock thủ công (`__mocks__`).
 
-##### Tham số
+##### Tham số {#paramaters-9}
 
 - `moduleName`: tên của mô-đun cần bỏ mock.
 
-##### Ví dụ
+##### Ví dụ {#example-10}
 
 ```js
 unmock('lodash')

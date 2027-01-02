@@ -8,7 +8,7 @@ description: "BrowserStack Automate पर चल रहे WebdriverIO टे�
 
 आप [BrowserStack एक्सेसिबिलिटी टेस्टिंग की स्वचालित टेस्ट सुविधा](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) का उपयोग करके अपने WebdriverIO टेस्ट सूट में एक्सेसिबिलिटी टेस्ट आसानी से एकीकृत कर सकते हैं।
 
-## BrowserStack एक्सेसिबिलिटी टेस्टिंग में स्वचालित टेस्ट के लाभ
+## BrowserStack एक्सेसिबिलिटी टेस्टिंग में स्वचालित टेस्ट के लाभ {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 BrowserStack एक्सेसिबिलिटी टेस्टिंग में स्वचालित टेस्ट का उपयोग करने के लिए, आपके टेस्ट BrowserStack Automate पर चलने चाहिए।
 
@@ -19,7 +19,7 @@ BrowserStack एक्सेसिबिलिटी टेस्टिंग �
 * एक्सेसिबिलिटी टेस्टिंग के लिए किसी अतिरिक्त रखरखाव की आवश्यकता नहीं है।
 * ऐतिहासिक रुझानों को समझें और टेस्ट-केस से जुड़ी जानकारी प्राप्त करें।
 
-## BrowserStack एक्सेसिबिलिटी टेस्टिंग के साथ शुरुआत करें
+## BrowserStack एक्सेसिबिलिटी टेस्टिंग के साथ शुरुआत करें {#get-started-with-browserstack-accessibility-testing}
 
 अपने WebdriverIO टेस्ट सूट को BrowserStack की एक्सेसिबिलिटी टेस्टिंग के साथ एकीकृत करने के लिए इन चरणों का पालन करें:
 

@@ -14,11 +14,11 @@ import TabItem from '@theme/TabItem';
 
 ![example.png](https://github.com/QualityOps/wdio-timeline-reporter/blob/master/./images/example.png)
 
-## なぜ使うのか
+## なぜ使うのか {#why}
 
 私たちは失敗したテストのデバッグに多くの時間を費やし、ターミナル出力からエラースクリーンショットの確認まで切り替えています。このレポーターは必要な一般的な情報をすべて1つのレポートに集約します。テストを実行し、後から確認できるイベントのタイムラインを作成することで、すべてが正常であることを確認できます。
 
-#### 特徴：
+#### 特徴： {#features-include}
 
 - MochaとJasmineフレームワークで優れた動作をします。Cucumberでも動作しますが、各ステップがテストとして報告されます
 - テスト結果の明確なサマリー
@@ -33,7 +33,7 @@ import TabItem from '@theme/TabItem';
 
 `WebdriverIO`のインストール方法は[こちら](http://webdriver.io/guide/getstarted/install.html)で確認できます。
 
-## インストール
+## インストール {#installation}
 
 **WEBDRIVERIO V4と互換性のあるバージョンについては[こちら](https://github.com/QualityOps/wdio-timeline-reporter/tree/v4)をご覧ください**
 
@@ -51,7 +51,7 @@ npm install --save wdio-timeline-reporter
 }
 ```
 
-### 使用方法
+### 使用方法 {#usage}
 
 wdio設定ファイルのreporters配列に`timeline`を追加します。
 
@@ -72,7 +72,7 @@ exports.config = {
 };
 ```
 
-### レポーターオプション
+### レポーターオプション {#reporter-options}
 
 デフォルトのレポーター設定をオーバーライドしたい場合は、以下のように、reportersの下のtimeline配列にreporterOptionsオブジェクトリテラルを追加します。
 
@@ -89,11 +89,11 @@ exports.config = {
 | 7.    | ピクセル総数を減らす値。`resize`オプションが`true`の場合のみ関連。デフォルトは`1`、有効な値は`1～5`                                                                                |
 | 8.    | スクリーンショットを撮影する頻度。サポートされる値は`on:error`、`before:click`、`none`。デフォルトは`none`。`before:click`はテスト中のアプリケーションのスクリーンショットのタイムラインを作成するための優れたオプションです。 |
 
-### テストコンテキストに追加情報を加える
+### テストコンテキストに追加情報を加える {#add-additional-information-to-test-context}
 
 `addContext`静的メソッドを使用して、テストに追加情報を加えることができます。これは、テスト実行中に動的なユーザー名で作成されたユーザーなど、失敗したテストのデバッグに役立つ重要な情報を追加するのに役立ちます。
 
-#### 基本的な使用方法
+#### 基本的な使用方法 {#basic-usage}
 
 `TimelineReporter.addContext`静的メソッドは、文字列パラメータまたは`title`と`value`の2つのプロパティを持つオブジェクトリテラルを受け入れます。例：
 
@@ -103,7 +103,7 @@ exports.config = {
 
 値はリンクにすることもできます
 
-##### Mochaの例
+##### Mochaの例 {#mocha-example}
 
 ```js
 const TimelineReporter = require('wdio-timeline-reporter').default;
@@ -128,6 +128,6 @@ describe('Suite', function() {
 });
 ```
 
-## 謝辞
+## 謝辞 {#acknowledgement}
 
 [wdio-json-reporter](https://github.com/fijijavis/wdio-json-reporter)の作者とメンテナに感謝します。彼らのv5ソリューションを調査することで、作業のスピードアップに役立ちました

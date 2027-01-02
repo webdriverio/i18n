@@ -6,11 +6,11 @@ description: "Настройка MCP-сервера WebdriverIO, включая 
 
 На этой странице описаны все параметры конфигурации MCP-сервера WebdriverIO.
 
-## Конфигурация MCP-сервера
+## Конфигурация MCP-сервера {#mcp-server-configuration}
 
 MCP-сервер настраивается с помощью конфигурационных файлов или команд.
 
-### Базовая конфигурация
+### Базовая конфигурация {#basic-configuration}
 
 Отредактируйте файл конфигурации MCP (например, `./.mcp.json`) и добавьте следующее:
 
@@ -25,7 +25,7 @@ MCP-сервер настраивается с помощью конфигура
 }
 ```
 
-## Переменные окружения
+## Переменные окружения {#environment-variables}
 
 Сервер считывает эти переменные из окружения, в котором он запускается.
 
@@ -41,59 +41,59 @@ MCP-сервер настраивается с помощью конфигура
 
 `appiumConfig` в `start_session` переопределяет значения `APPIUM_*` для данной сессии.
 
-## Параметры сессии
+## Параметры сессии {#session-options}
 
 Все параметры сессии передаются в инструмент `start_session`. Существует единый инструмент для браузерных и мобильных сессий; тип сессии определяется параметром `platform`.
 
-### Общие параметры
+### Общие параметры {#common-options}
 
-#### `platform`
+#### `platform` {#platform}
 
 <Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
 Платформа для автоматизации. Для `"electron"` см. [Параметры сессии Electron](#electron-session-options).
 
 </Option>
-#### `provider`
+#### `provider` {#provider}
 
 <Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
 Где запускается сессия. Для удалённых устройств укажите имя облачного провайдера; каждый из них требует собственных переменных окружения. Используйте `external` для любой конечной точки W3C WebDriver. Подробнее см. в разделе [Облачные провайдеры](./cloud-providers).
 
 </Option>
-## Параметры браузерной сессии
+## Параметры браузерной сессии {#browser-session-options}
 
 Параметры для сессий с `platform: "browser"`.
 
-### `browser`
+### `browser` {#browser}
 
 <Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Yes (for browser platform)">
 
 Запускаемый браузер.
 
 </Option>
-### `browserVersion`
+### `browserVersion` {#browserversion}
 
 <Option type="string" default={`"latest"`} required="No">
 
 Версия браузера. Только для облачных провайдеров (по умолчанию: latest).
 
 </Option>
-### `os` / `osVersion`
+### `os` / `osVersion` {#os--osversion}
 
 <Option type="string" required="No">
 
 Операционная система для браузерных сессий у облачных провайдеров. Значения задаются в формате провайдера и передаются без изменений; см. [Значения операционных систем](./cloud-providers#operating-system-values).
 
 </Option>
-### `headless`
+### `headless` {#headless}
 
 <Option type="boolean" default="true" required="No">
 
 Запуск браузера в headless-режиме (без видимого окна). Установите `false`, чтобы видеть браузер.
 
 </Option>
-### `windowWidth`
+### `windowWidth` {#windowwidth}
 
 <Option type="number" default="1280" required="No">
 
@@ -102,7 +102,7 @@ MCP-сервер настраивается с помощью конфигура
 Начальная ширина окна браузера в пикселях.
 
 </Option>
-### `windowHeight`
+### `windowHeight` {#windowheight}
 
 <Option type="number" default="800" required="No">
 
@@ -111,32 +111,32 @@ MCP-сервер настраивается с помощью конфигура
 Начальная высота окна браузера в пикселях.
 
 </Option>
-### `navigationUrl`
+### `navigationUrl` {#navigationurl}
 
 <Option type="string" required="No">
 
 URL, на который нужно перейти сразу после запуска браузера. Эффективнее, чем вызывать `start_session`, а затем отдельно `navigate`.
 
 </Option>
-### `attach`
+### `attach` {#attach}
 
 <Option type="boolean" default="false" required="No">
 
 Подключиться к уже запущенному экземпляру Chrome вместо запуска нового. Используйте после `launch_chrome` для подключения через CDP.
 
 </Option>
-### `attachConfig`
+### `attachConfig` {#attachconfig}
 
 <Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="No">
 
 Настройки подключения для удалённой отладки Chrome. Применяется только при `attach: true`.
 
 </Option>
-## Параметры мобильной сессии
+## Параметры мобильной сессии {#mobile-session-options}
 
 Параметры для сессий с `platform: "ios"` или `platform: "android"`.
 
-### `deviceName`
+### `deviceName` {#devicename}
 
 <Option type="string" required="Yes (for mobile platforms)">
 
@@ -148,21 +148,21 @@ URL, на который нужно перейти сразу после зап�
 -   Реальное устройство: имя устройства, отображаемое в вашей системе
 
 </Option>
-### `platformVersion`
+### `platformVersion` {#platformversion}
 
 <Option type="string" required="No">
 
 Версия ОС устройства/симулятора/эмулятора (например, `"18.0"` для iOS, `"14"` для Android).
 
 </Option>
-### `automationName`
+### `automationName` {#automationname}
 
 <Option type={`"XCUITest" | "UiAutomator2"`} required="No">
 
 Драйвер автоматизации. По умолчанию `XCUITest` для iOS и `UiAutomator2` для Android.
 
 </Option>
-### `udid`
+### `udid` {#udid}
 
 <Option type="string" required="No (Required for real iOS devices)">
 
@@ -173,7 +173,7 @@ URL, на который нужно перейти сразу после зап�
 -   **Android:** выполните `adb devices` в терминале
 
 </Option>
-### `appPath`
+### `appPath` {#apppath}
 
 <Option type="string" required="No">
 
@@ -187,14 +187,14 @@ URL, на который нужно перейти сразу после зап�
 Необходимо указать либо `appPath`, либо `noReset: true` для подключения к уже запущенному приложению.
 
 </Option>
-### `app`
+### `app` {#app}
 
 <Option type="string" required="No">
 
 URL приложения у облачного провайдера (`bs://...` для BrowserStack, `storage:filename=` для Sauce Labs, `lt://...` для TestMu, app_url для TestingBot, `cloud:<name>` для Digital.ai) или `customId`. Используется вместо `appPath` для облачных мобильных сессий.
 
 </Option>
-### `appWaitActivity`
+### `appWaitActivity` {#appwaitactivity}
 
 <Option type="string" required="No (Android only)">
 
@@ -203,9 +203,9 @@ Activity, запуска которой нужно дождаться при с�
 **Пример:** `"com.example.app.MainActivity"`
 
 </Option>
-### Параметры состояния сессии
+### Параметры состояния сессии {#session-state-options}
 
-#### `noReset`
+#### `noReset` {#noreset}
 
 <Option type="boolean" required="No">
 
@@ -215,7 +215,7 @@ Activity, запуска которой нужно дождаться при с�
 -   Можно использовать без `appPath` для подключения к уже запущенному приложению
 
 </Option>
-#### `fullReset`
+#### `fullReset` {#fullreset}
 
 <Option type="boolean" required="No">
 
@@ -226,18 +226,18 @@ Activity, запуска которой нужно дождаться при с�
 Установите `fullReset: false` вместе с `noReset: true`, чтобы полностью сохранить состояние приложения.
 
 </Option>
-### Тайм-аут сессии
+### Тайм-аут сессии {#session-timeout}
 
-#### `newCommandTimeout`
+#### `newCommandTimeout` {#newcommandtimeout}
 
 <Option type="number" default="300" required="No">
 
 Сколько времени (в секундах) Appium будет ждать новую команду, прежде чем завершить сессию. Увеличьте значение для более длительных сессий отладки.
 
 </Option>
-### Автоматическая обработка
+### Автоматическая обработка {#automatic-handling}
 
-#### `autoGrantPermissions`
+#### `autoGrantPermissions` {#autograntpermissions}
 
 <Option type="boolean" default="true" required="No">
 
@@ -248,21 +248,21 @@ Activity, запуска которой нужно дождаться при с�
 :::
 
 </Option>
-#### `autoAcceptAlerts`
+#### `autoAcceptAlerts` {#autoacceptalerts}
 
 <Option type="boolean" default="true" required="No">
 
 Автоматически принимать системные оповещения (диалоги) во время автоматизации («Разрешить уведомления?» и т. д.).
 
 </Option>
-#### `autoDismissAlerts`
+#### `autoDismissAlerts` {#autodismissalerts}
 
 <Option type="boolean" default="false" required="No">
 
 Отклонять системные оповещения вместо их принятия. При значении `true` имеет приоритет над `autoAcceptAlerts`.
 
 </Option>
-### Подключение к серверу Appium
+### Подключение к серверу Appium {#appium-server-connection}
 
 Переопределите подключение к серверу Appium для отдельной сессии с помощью `appiumConfig`:
 
@@ -275,36 +275,36 @@ start_session({
 })
 ```
 
-#### `appiumConfig`
+#### `appiumConfig` {#appiumconfig}
 
 <Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
 Подключение к серверу Appium. По умолчанию используются переменные окружения `APPIUM_*` или `{ host: "127.0.0.1", port: 4723, path: "/" }`, если они не заданы.
 
 </Option>
-## Параметры сессии Electron
+## Параметры сессии Electron {#electron-session-options}
 
 Параметры для сессий с `platform: "electron"`. Electron запускается только локально (`provider: "local"`), и сервер управляет его жизненным циклом: к сессиям Electron нельзя подключиться, а `close_session` не может их отсоединить.
 
 Укажите приложение для сессии с помощью `electronRootDir` или через `capabilities`, содержащие `wdio:electronServiceOptions` с `appBinaryPath` или `appEntryPoint`.
 
-### `electronRootDir`
+### `electronRootDir` {#electronrootdir}
 
 <Option type="string" required="Conditional">
 
 Корневой каталог проекта, используемый для поиска конфигурации Electron Builder или Forge. Обязателен, если в `capabilities` не задан `wdio:electronServiceOptions` с `appBinaryPath` или `appEntryPoint`.
 
 </Option>
-### `electronDeeplinkScheme`
+### `electronDeeplinkScheme` {#electrondeeplinkscheme}
 
 <Option type="string" required="No">
 
 URI-схема без двоеточия (например, `myapp`), которую использует `trigger_electron_deeplink`. Хранится в нижнем регистре.
 
 </Option>
-## Параметры облачных провайдеров
+## Параметры облачных провайдеров {#cloud-provider-options}
 
-### Учётные данные
+### Учётные данные {#credentials}
 
 Каждый облачный провайдер требует собственных переменных окружения:
 
@@ -318,14 +318,14 @@ URI-схема без двоеточия (например, `myapp`), котор
 
 Задайте их перед запуском MCP-сервера.
 
-### `region`
+### `region` {#region}
 
 <Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="No">
 
 Регион дата-центра Sauce Labs. Игнорируется для других провайдеров.
 
 </Option>
-### `tunnel`
+### `tunnel` {#tunnel}
 
 <Option type={`boolean | "external"`} default="false" required="No">
 
@@ -337,39 +337,39 @@ URI-схема без двоеточия (например, `myapp`), котор
 Прежде чем использовать `true`, прочитайте ресурс local-binary провайдера (`wdio://browserstack/local-binary`, `wdio://saucelabs/local-binary`, `wdio://testmu/local-binary` или `wdio://testingbot/local-binary`), чтобы получить инструкции по настройке для вашей ОС и архитектуры.
 
 </Option>
-### `tunnelName`
+### `tunnelName` {#tunnelname}
 
 <Option type="string" required="No">
 
 Имя-идентификатор туннеля. Обязательно при `tunnel: "external"` для сопоставления с запущенным туннелем. При `tunnel: true`, если имя не указано, генерируется уникальное имя.
 
 </Option>
-### `reporting`
+### `reporting` {#reporting}
 
 <Option type={`{ project?: string; build?: string; session?: string }`} required="No">
 
 Метки сессии облачного провайдера, отображаемые в панели управления провайдера. Работает одинаково для BrowserStack, Sauce Labs, TestMu и TestingBot. Digital.ai использует метку сессии, а если она не задана — метку проекта, в качестве имени теста; `build` не передаётся.
 
 </Option>
-### `trace`
+### `trace` {#trace}
 
 <Option type="boolean" default="false" required="No">
 
 Включить запись трассировки. Когда сессия закрывается или заменяется последующим вызовом `start_session`, сервер записывает совместимый с Playwright zip-архив в `.trace/` в рабочем каталоге с именем `<timestamp>-<id8>.zip`. `<timestamp>` — время в формате ISO, в котором `:` и `.` заменены на `-`, а `<id8>` — первые восемь символов идентификатора сессии. См. [Просмотр трассировок](#viewing-traces).
 
 </Option>
-## Параметры обнаружения элементов
+## Параметры обнаружения элементов {#element-detection-options}
 
 Параметры для инструмента `get_elements`.
 
-### `inViewportOnly`
+### `inViewportOnly` {#inviewportonly}
 
 <Option type="boolean" default="false" required="No">
 
 Возвращать только элементы, видимые в текущей области просмотра. Установите `true`, чтобы сократить количество результатов на длинных страницах.
 
 </Option>
-### `includeContainers`
+### `includeContainers` {#includecontainers}
 
 <Option type="boolean" default="false" required="No">
 
@@ -380,23 +380,23 @@ URI-схема без двоеточия (например, `myapp`), котор
 **Контейнеры iOS:** `View`, `StackView`, `CollectionView`, `ScrollView`, `TableView`
 
 </Option>
-### `includeBounds`
+### `includeBounds` {#includebounds}
 
 <Option type="boolean" default="false" required="No">
 
 Включать в ответ координаты ограничивающего прямоугольника элемента (x, y, width, height).
 
 </Option>
-### Пагинация
+### Пагинация {#pagination}
 
-#### `limit`
+#### `limit` {#limit}
 
 <Option type="number" default="0 (unlimited)" required="No">
 
 Максимальное количество возвращаемых элементов.
 
 </Option>
-#### `offset`
+#### `offset` {#offset}
 
 <Option type="number" default="0" required="No">
 
@@ -408,25 +408,25 @@ Get elements with limit 20 and offset 20
 ```
 
 </Option>
-## Параметры дерева доступности
+## Параметры дерева доступности {#accessibility-tree-options}
 
 Параметры для инструмента `get_accessibility_tree`, который доступен только для сессий Electron. Браузеры используют `snapshot`.
 
-### `limit`
+### `limit` {#limit-1}
 
 <Option type="number" default="0 (unlimited)" required="No">
 
 Максимальное количество возвращаемых узлов.
 
 </Option>
-### `offset`
+### `offset` {#offset-1}
 
 <Option type="number" default="0" required="No">
 
 Количество узлов, пропускаемых при пагинации.
 
 </Option>
-### `roles`
+### `roles` {#roles}
 
 <Option type="string[]" default="All roles" required="No">
 
@@ -440,7 +440,7 @@ Get accessibility tree filtered to button and link roles
 ```
 
 </Option>
-## Скриншот
+## Скриншот {#screenshot}
 
 Инструмент `get_screenshot` не принимает параметров. Скриншоты обрабатываются автоматически:
 
@@ -450,7 +450,7 @@ Get accessibility tree filtered to button and link roles
 | Макс. размер файла     | 1MB      | Изображения сжимаются, чтобы не превышать 1MB             |
 | Формат                 | PNG/JPEG | PNG с максимальным сжатием; JPEG, если нужно для размера  |
 
-## Просмотр трассировок
+## Просмотр трассировок {#viewing-traces}
 
 `wdio-show-trace` — исполняемый файл (bin) пакета `@wdio/mcp`. Он раздаёт один zip-архив трассировки на локальном порту и открывает его в просмотрщике трассировок на [player.vibium.dev](https://player.vibium.dev).
 
@@ -464,9 +464,9 @@ npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
 
 Без указания пути открывается самый новый по времени изменения `.zip` в `./.trace`. Нажмите Ctrl+C, чтобы остановить сервер.
 
-## Поведение сессий
+## Поведение сессий {#session-behavior}
 
-### Типы сессий
+### Типы сессий {#session-types}
 
 | Тип        | Описание                   | Автоотсоединение                            |
 | ---------- | -------------------------- | ------------------------------------------- |
@@ -475,7 +475,7 @@ npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
 | `ios`      | Сессия приложения iOS      | Да (если `noReset: true` или нет `appPath`) |
 | `android`  | Сессия приложения Android  | Да (если `noReset: true` или нет `appPath`) |
 
-### Именованные сессии
+### Именованные сессии {#named-sessions}
 
 Сервер может одновременно выполнять несколько сессий. У каждой сессии есть идентификатор, а также может быть имя.
 
@@ -492,7 +492,7 @@ start_session({ name: "admin", onExisting: "keep", platform: "browser", browser:
 snapshot({ session: "admin" })
 ```
 
-### Отсоединение и закрытие
+### Отсоединение и закрытие {#detach-vs-close}
 
 | Действие              | `detach: false` (Закрытие)          | `detach: true` (Отсоединение)                     |
 | --------------------- | ----------------------------------- | ------------------------------------------------- |
@@ -500,23 +500,23 @@ snapshot({ session: "admin" })
 | Мобильное приложение  | Завершает приложение                | Приложение продолжает работать в текущем состоянии |
 | Сценарий использования | Чистый старт для следующей сессии  | Сохранение состояния, ручная проверка             |
 
-## Вопросы производительности
+## Вопросы производительности {#performance-considerations}
 
-### Автоматизация браузера
+### Автоматизация браузера {#browser-automation}
 
 -   **Headless-режим** работает быстрее, но не отрисовывает визуальные элементы
 -   **Меньший размер окна** сокращает время создания скриншотов
 -   **Обнаружение элементов** оптимизировано за счёт однократного выполнения скрипта
 -   **Оптимизация скриншотов** удерживает размер изображений ниже 1MB для эффективной обработки
 
-### Мобильная автоматизация
+### Мобильная автоматизация {#mobile-automation}
 
 -   **Разбор XML-исходника страницы** требует всего 2 HTTP-вызова (против 600+ при традиционных запросах элементов)
 -   **Селекторы Accessibility ID** самые быстрые и надёжные
 -   **Селекторы XPath** самые медленные; используйте их только в крайнем случае
 -   **Пагинация** (`limit` и `offset`) снижает расход токенов на экранах с большим количеством элементов
 
-### Советы по расходу токенов
+### Советы по расходу токенов {#token-usage-tips}
 
 | Настройка                  | Эффект                                                        |
 | -------------------------- | ------------------------------------------------------------- |
@@ -525,11 +525,11 @@ snapshot({ session: "admin" })
 | `includeBounds: false`     | Опускает данные x/y/width/height                              |
 | `limit` с пагинацией       | Обработка элементов порциями, а не всех сразу                 |
 
-## Настройка сервера Appium
+## Настройка сервера Appium {#appium-server-setup}
 
 Перед использованием мобильной автоматизации убедитесь, что Appium правильно настроен.
 
-### Базовая настройка
+### Базовая настройка {#basic-setup}
 
 ```sh
 # Install Appium globally
@@ -543,7 +543,7 @@ appium driver install uiautomator2  # Android
 appium
 ```
 
-### Пользовательская конфигурация сервера
+### Пользовательская конфигурация сервера {#custom-server-configuration}
 
 ```sh
 # Start with custom host and port
@@ -556,7 +556,7 @@ appium --log-level debug
 appium --base-path /wd/hub
 ```
 
-### Проверка установки
+### Проверка установки {#verify-installation}
 
 ```sh
 # Check installed drivers
@@ -569,28 +569,28 @@ appium --version
 curl http://localhost:4723/status
 ```
 
-## Устранение проблем с конфигурацией
+## Устранение проблем с конфигурацией {#troubleshooting-configuration}
 
-### MCP-сервер не запускается
+### MCP-сервер не запускается {#mcp-server-not-starting}
 
 1. Убедитесь, что npm/npx установлен: `npm --version`
 2. Попробуйте запустить вручную: `npx @wdio/mcp`
 3. Проверьте журналы вашей среды (harness) на наличие ошибок
 
-### Проблемы с подключением к Appium
+### Проблемы с подключением к Appium {#appium-connection-issues}
 
 1. Убедитесь, что Appium запущен: `curl http://localhost:4723/status`
 2. Проверьте, что `appiumConfig` в `start_session` соответствует настройкам сервера Appium
 3. Убедитесь, что брандмауэр разрешает подключения к порту Appium
 
-### Сессия не запускается
+### Сессия не запускается {#session-wont-start}
 
 1. **Браузер:** убедитесь, что целевой браузер установлен
 2. **iOS:** убедитесь, что Xcode и симуляторы доступны
 3. **Android:** проверьте `ANDROID_HOME` и что эмулятор запущен
 4. Изучите журналы сервера Appium для получения подробных сообщений об ошибках
 
-### Тайм-ауты сессии
+### Тайм-ауты сессии {#session-timeouts}
 
 Если сессии завершаются по тайм-ауту во время отладки:
 1. Увеличьте `newCommandTimeout` при запуске сессии

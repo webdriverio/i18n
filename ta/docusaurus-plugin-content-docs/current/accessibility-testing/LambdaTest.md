@@ -8,7 +8,7 @@ description: "உங்கள் WebdriverIO சோதனைத் தொகு�
 
 [TestMu AI அணுகல்தன்மை சோதனை](https://www.testmuai.com/support/docs/accessibility-automation-settings/) மூலம் உங்கள் WebdriverIO சோதனைத் தொகுப்புகளில் அணுகல்தன்மை சோதனைகளை எளிதாக ஒருங்கிணைக்கலாம்.
 
-## TestMu AI அணுகல்தன்மை சோதனையின் நன்மைகள்
+## TestMu AI அணுகல்தன்மை சோதனையின் நன்மைகள் {#advantages-of-testmu-ai-accessibility-testing}
 
 TestMu AI அணுகல்தன்மை சோதனை உங்கள் வலைப் பயன்பாடுகளில் உள்ள அணுகல்தன்மை சிக்கல்களைக் கண்டறிந்து சரிசெய்ய உதவுகிறது. முக்கிய நன்மைகள் பின்வருமாறு:
 
@@ -19,7 +19,7 @@ TestMu AI அணுகல்தன்மை சோதனை உங்கள் �
 * பல WCAG தரநிலைகளுக்கான ஆதரவு (WCAG 2.0, WCAG 2.1, WCAG 2.2).
 * TestMu AI டாஷ்போர்டில் நிகழ்நேர அணுகல்தன்மை நுண்ணறிவுகள்.
 
-## TestMu AI அணுகல்தன்மை சோதனையுடன் தொடங்குங்கள்
+## TestMu AI அணுகல்தன்மை சோதனையுடன் தொடங்குங்கள் {#get-started-with-testmu-ai-accessibility-testing}
 
 உங்கள் WebdriverIO சோதனைத் தொகுப்புகளை TestMu AI-இன் அணுகல்தன்மை சோதனையுடன் ஒருங்கிணைக்க இந்தப் படிகளைப் பின்பற்றவும்:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## உள்ளமைவு விருப்பங்கள்
+## உள்ளமைவு விருப்பங்கள் {#configuration-options}
 
 `accessibilityOptions` object பின்வரும் அளவுருக்களை ஆதரிக்கிறது:
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**: கைமுறை மதிப்பாய்வு தேவைப்படும் சிக்கல்களைச் சேர்க்கவும் (இயல்புநிலை: `true`)
 
-## அணுகல்தன்மை அறிக்கைகளைப் பார்த்தல்
+## அணுகல்தன்மை அறிக்கைகளைப் பார்த்தல் {#viewing-accessibility-reports}
 
 உங்கள் சோதனைகள் முடிந்த பிறகு, [TestMu AI டாஷ்போர்டில்](https://automation.lambdatest.com/) விரிவான அணுகல்தன்மை அறிக்கைகளைப் பார்க்கலாம்:
 

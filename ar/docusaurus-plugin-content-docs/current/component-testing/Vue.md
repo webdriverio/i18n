@@ -6,7 +6,7 @@ description: "إعداد مُشغّل المتصفح في WebdriverIO لـ Vue.j
 
 [Vue.js](https://vuejs.org/) هو إطار عمل سهل الاستخدام وعالي الأداء ومتعدد الاستخدامات لبناء واجهات مستخدم الويب. يمكنك اختبار مكونات Vue.js مباشرةً في متصفح حقيقي باستخدام WebdriverIO و[مُشغّل المتصفح](/docs/runner#browser-runner) الخاص به.
 
-## الإعداد
+## الإعداد {#setup}
 
 لإعداد WebdriverIO داخل مشروع Vue.js الخاص بك، اتبع [التعليمات](/docs/component-testing#set-up) في وثائق اختبار المكونات لدينا. تأكد من اختيار `vue` كإعداد مسبق (preset) ضمن خيارات المُشغّل، على سبيل المثال:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## كتابة الاختبارات
+## كتابة الاختبارات {#writing-tests}
 
 لنفترض أن لديك مكوّن Vue.js التالي:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 يمكنك العثور على مثال كامل لمجموعة اختبارات مكونات WebdriverIO لـ Vue.js في [مستودع الأمثلة](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite) الخاص بنا.
 
-## اختبار المكونات غير المتزامنة في Vue3
+## اختبار المكونات غير المتزامنة في Vue3 {#testing-async-components-in-vue3}
 
 إذا كنت تستخدم Vue v3 وتختبر [مكونات غير متزامنة](https://vuejs.org/guide/built-ins/suspense.html#async-setup) مثل ما يلي:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## اختبار مكونات Vue في Nuxt
+## اختبار مكونات Vue في Nuxt {#testing-vue-components-in-nuxt}
 
 إذا كنت تستخدم إطار عمل الويب [Nuxt](https://nuxt.com/)، فسيقوم WebdriverIO تلقائيًا بتفعيل ميزة [الاستيراد التلقائي](https://nuxt.com/docs/guide/concepts/auto-imports) مما يجعل اختبار مكونات Vue وصفحات Nuxt أمرًا سهلًا. ومع ذلك، لا يمكن دعم أي [وحدات Nuxt](https://nuxt.com/modules) قد تقوم بتعريفها في إعداداتك وتتطلب سياق تطبيق Nuxt.
 
@@ -229,7 +229,7 @@ __أسباب ذلك هي:__
 
 :::
 
-### محاكاة الدوال القابلة للتركيب (composables) المدمجة
+### محاكاة الدوال القابلة للتركيب (composables) المدمجة {#mocking-built-in-composables}
 
 في حال كان المكوّن الخاص بك يستخدم دالة قابلة للتركيب (composable) أصلية من Nuxt، مثل [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data)، فسيقوم WebdriverIO تلقائيًا بمحاكاة (mock) هذه الدوال ويتيح لك تعديل سلوكها أو التحقق منها، على سبيل المثال:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### التعامل مع الدوال القابلة للتركيب (composables) من جهات خارجية
+### التعامل مع الدوال القابلة للتركيب (composables) من جهات خارجية {#handling-3rd-party-composables}
 
 لا يمكن محاكاة جميع [الوحدات الخارجية](https://nuxt.com/modules) التي يمكنها تعزيز مشروع Nuxt الخاص بك تلقائيًا. في تلك الحالات، تحتاج إلى محاكاتها يدويًا، على سبيل المثال، بافتراض أن تطبيقك يستخدم إضافة وحدة [Supabase](https://nuxt.com/modules/supabase):
 

@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 Weitere Informationen zum Erstellen von Workflow-Dateien finden Sie in den [Github Docs](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli).
 
-## Firefox auf Windows-Runnern
+## Firefox auf Windows-Runnern {#firefox-on-windows-runners}
 
 Standardmäßig erstellt Geckodriver jedes temporäre Firefox-Profil in `%TEMP%` auf dem Systemlaufwerk `C:`. Auf einem von GitHub gehosteten Windows-Runner füllen mehrere gleichzeitig startende Firefox-Sitzungen die Festplatten-Warteschlange von `C:`. Die laufenden Firefox-Sitzungen reagieren dann 5 bis 20 Sekunden lang nicht mehr, und Tests laufen in ein Timeout.
 

@@ -34,12 +34,12 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### Uwierzytelnianie podstawowe z chronionym Selenium Grid
+### Uwierzytelnianie podstawowe z chronionym Selenium Grid {#basic-authentication-with-protected-selenium-grid}
 
 Zdecydowanie zaleca się zabezpieczenie Selenium Grid. Jeśli masz chroniony Selenium Grid, który wymaga uwierzytelniania, możesz przekazać nagłówki uwierzytelniające za pomocą opcji. 
 Więcej informacji znajdziesz w sekcji [headers](https://webdriver.io/docs/configuration/#headers) w dokumentacji.
 
-### Konfiguracja limitów czasu z dynamicznym Selenium Grid
+### Konfiguracja limitów czasu z dynamicznym Selenium Grid {#timeout-configurations-with-dynamic-selenium-grid}
 
 W przypadku korzystania z dynamicznego Selenium Grid, w którym pody przeglądarek są uruchamiane na żądanie, tworzenie sesji może napotkać zimny start. W takich przypadkach zaleca się zwiększenie limitów czasu tworzenia sesji. Domyślna wartość w opcjach wynosi 120 sekund, ale możesz ją zwiększyć, jeśli Twój grid potrzebuje więcej czasu na utworzenie nowej sesji. 
 
@@ -47,15 +47,15 @@ W przypadku korzystania z dynamicznego Selenium Grid, w którym pody przeglądar
 connectionRetryTimeout: 180000,
 ```
 
-### Zaawansowane konfiguracje
+### Zaawansowane konfiguracje {#advanced-configurations}
 
 W przypadku zaawansowanych konfiguracji zapoznaj się z [plikiem konfiguracyjnym](https://webdriver.io/docs/configurationfile) Testrunnera.
 
-### Operacje na plikach z Selenium Grid
+### Operacje na plikach z Selenium Grid {#file-operations-with-selenium-grid}
 
 Podczas uruchamiania przypadków testowych ze zdalnym Selenium Grid przeglądarka działa na zdalnej maszynie, dlatego należy zachować szczególną ostrożność w przypadku testów obejmujących przesyłanie i pobieranie plików.
 
-### Pobieranie plików
+### Pobieranie plików {#file-downloads}
 
 W przypadku przeglądarek opartych na Chromium możesz zapoznać się z dokumentacją [Download file](https://webdriver.io/docs/api/browser/downloadFile). Jeśli Twoje skrypty testowe muszą odczytać zawartość pobranego pliku, musisz pobrać go ze zdalnego węzła Selenium na maszynę test runnera. Oto przykładowy fragment kodu z przykładowej konfiguracji `wdio.conf.ts` dla przeglądarki Chrome:
 
@@ -75,7 +75,7 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### Przesyłanie plików ze zdalnym Selenium Grid
+### Przesyłanie plików ze zdalnym Selenium Grid {#file-upload-with-remote-selenium-grid}
 
 [`element.setFiles()`](/docs/api/element/setFiles) ustawia pole wyboru pliku za pomocą WebDriver BiDi. Przekazywane ścieżki są otwierane przez przeglądarkę, więc muszą istnieć na maszynie, na której działa przeglądarka. WebdriverIO nie przenosi lokalnego pliku na węzeł Selenium.
 
@@ -85,12 +85,12 @@ await $('#file-upload').setFiles('/path/on/the/node/file.png')
 
 Zestaw testów, który używał `browser.uploadFile()` do przesyłania danych na węzeł, musi umieścić plik w miejscu, z którego przeglądarka może go odczytać, a następnie wywołać `setFiles`. Endpoint Selenium [`file`](/docs/api/selenium#file) jest nadal dostępny jako `browser.file()` dla Chromedriver, Edgedriver i Selenium Grid. Nie jest to polecenie WebDriver ani WebDriver BiDi.
 
-### Inne operacje na plikach/gridzie
+### Inne operacje na plikach/gridzie {#other-filegrid-operations}
 
 Istnieje jeszcze kilka innych operacji, które możesz wykonać z Selenium Grid. Instrukcje dla Selenium Standalone powinny działać poprawnie również z Selenium Grid. Dostępne opcje znajdziesz w dokumentacji [Selenium Standalone](https://webdriver.io/docs/api/selenium/).
 
 
-### Oficjalna dokumentacja Selenium Grid
+### Oficjalna dokumentacja Selenium Grid {#selenium-grid-official-documentation}
 
 Więcej informacji o Selenium Grid znajdziesz w oficjalnej [dokumentacji](https://www.selenium.dev/documentation/grid/) Selenium Grid. 
 

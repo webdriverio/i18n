@@ -6,13 +6,13 @@ custom_edit_url: https://github.com/viktor-silakov/wdio-cucumber-viewport-logger
 
 
 > wdio-cucumber-viewport-logger-service è un pacchetto di terze parti, per maggiori informazioni consultare [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Servizio Logger Viewport per Cucumber per WebdriverIO
+## Servizio Logger Viewport per Cucumber per WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Questo servizio aggiunge la possibilità di registrare i tuoi step Cucumber e altre informazioni di debug direttamente nella finestra del browser nella tua soluzione basata su WebdriverIO. Può essere particolarmente utile nei casi in cui si utilizzano dispositivi o macchine virtuali senza accesso *fisico* diretto e la possibilità di impostare una sessione interattiva per il debug approfondito dei test e2e.
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Guida Rapida
+### Guida Rapida {#quick-start}
 
 Installa il pacchetto:
 
@@ -30,7 +30,7 @@ Aggiungi il servizio alla sezione di configurazione `services`, ad esempio:
 ]
 ```
 
-### Opzioni del servizio
+### Opzioni del servizio {#service-options}
 
 | Opzione  | Descrizione | Tipo |Valore predefinito |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - mostra un messaggio personalizzato con uno stile CSS personalizzato (non obbligatorio), puoi usarlo nelle tue definizioni di step
 ad esempio:
@@ -77,7 +77,7 @@ ad esempio:
 
 > `removeViewportLogMessage()` - rimuove la sezione dei messaggi del viewport, può essere utile ad esempio per fare un'asserzione visiva
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 Per impostazione predefinita, tutti gli eventi del mouse (clic, hover, ecc.) passano attraverso la sezione dei messaggi, ad esempio: invece di fare clic sulla sezione dei messaggi, il clic "passa" all'elemento accanto al messaggio (elemento della tua app), se desideri modificare questo comportamento imposta l'opzione dello stile del wrapper 'pointerEvents' su 'auto', esempio:
 ```js

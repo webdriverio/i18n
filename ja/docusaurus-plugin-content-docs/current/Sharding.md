@@ -6,7 +6,7 @@ description: "--shard オプションを使用してテストスイートを複�
 
 デフォルトでは、WebdriverIO はテストを並列に実行し、マシンの CPU コアを最適に活用するよう努めます。さらに高い並列化を実現するために、複数のマシンで同時にテストを実行することで、WebdriverIO のテスト実行をさらにスケールさせることができます。この動作モードを「シャーディング」と呼びます。
 
-## 複数のマシン間でテストをシャーディングする
+## 複数のマシン間でテストをシャーディングする {#sharding-tests-between-multiple-machines}
 
 テストスイートをシャーディングするには、コマンドラインに `--shard=x/y` を渡します。例えば、スイートを 4 つのシャードに分割し、それぞれがテストの 4 分の 1 を実行するには次のようにします:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 これらのシャードを異なるコンピューター上で並列に実行すれば、テストスイートは 4 倍速く完了します。
 
-## GitHub Actions の例
+## GitHub Actions の例 {#github-actions-example}
 
 GitHub Actions は、[`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix) オプションを使用して[複数のジョブ間でテストをシャーディングする](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs)ことをサポートしています。matrix オプションは、指定されたオプションのすべての可能な組み合わせごとに個別のジョブを実行します。
 

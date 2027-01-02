@@ -8,7 +8,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 WebdriverIOにおけるランナーは、テストランナーを使用する際に、テストをどのように、どこで実行するかを統括します。WebdriverIOは現在、ローカルランナーとブラウザランナーの2種類のランナーをサポートしています。
 
-## ローカルランナー
+## ローカルランナー {#local-runner}
 
 [ローカルランナー](https://www.npmjs.com/package/@wdio/local-runner)は、ワーカープロセス内でフレームワーク（例：Mocha、JasmineまたはCucumber）を起動し、すべてのテストファイルをNode.js環境内で実行します。各テストファイルはケイパビリティごとに個別のワーカープロセスで実行されるため、最大限の並列実行が可能です。各ワーカープロセスは単一のブラウザインスタンスを使用し、独自のブラウザセッションを実行するため、最大限の分離が実現されます。
 
@@ -19,7 +19,7 @@ WebdriverIOにおけるランナーは、テストランナーを使用する際
 
 `wdio.conf.js`で他に何も定義されていない場合、ローカルランナーがWebdriverIOのデフォルトのランナーになります。
 
-### インストール
+### インストール {#install}
 
 ローカルランナーを使用するには、次のようにインストールします：
 
@@ -27,7 +27,7 @@ WebdriverIOにおけるランナーは、テストランナーを使用する際
 npm install --save-dev @wdio/local-runner
 ```
 
-### セットアップ
+### セットアップ {#setup}
 
 ローカルランナーはWebdriverIOのデフォルトのランナーであるため、`wdio.conf.js`内で定義する必要はありません。明示的に設定したい場合は、次のように定義できます：
 
@@ -40,7 +40,7 @@ export const {
 }
 ```
 
-## ブラウザランナー
+## ブラウザランナー {#browser-runner}
 
 [ローカルランナー](https://www.npmjs.com/package/@wdio/local-runner)とは対照的に、[ブラウザランナー](https://www.npmjs.com/package/@wdio/browser-runner)はブラウザ内でフレームワークを起動して実行します。これにより、他の多くのテストフレームワークのようにJSDOM内ではなく、実際のブラウザでユニットテストやコンポーネントテストを実行できます。テストバンドルはChrome 90、Edge 90、Firefox 90、Safari 14.1以降で動作します。[ブラウザサポート](/docs/component-testing#browser-support)を参照してください。
 
@@ -68,7 +68,7 @@ export const {
 
 各テストファイル／テストファイルグループは単一のページ内で実行されます。つまり、テスト間の分離を保証するために、各テストの間でページがリロードされます。
 
-### インストール
+### インストール {#install-1}
 
 ブラウザランナーを使用するには、次のようにインストールします：
 
@@ -76,7 +76,7 @@ export const {
 npm install --save-dev @wdio/browser-runner
 ```
 
-### セットアップ
+### セットアップ {#setup-1}
 
 ブラウザランナーを使用するには、`wdio.conf.js`ファイル内で`runner`プロパティを定義する必要があります。例：
 
@@ -89,11 +89,11 @@ export const {
 }
 ```
 
-### ランナーオプション
+### ランナーオプション {#runner-options}
 
 ブラウザランナーでは、以下の設定が可能です：
 
-#### `preset`
+#### `preset` {#preset}
 
 上記のフレームワークのいずれかを使用してコンポーネントをテストする場合、すぐに使えるようにすべてが設定されるプリセットを定義できます。このオプションは`viteConfig`と併用できません。
 
@@ -110,7 +110,7 @@ export const {
 }
 ```
 
-#### `viteConfig`
+#### `viteConfig` {#viteconfig}
 
 独自の[Vite設定](https://vitejs.dev/config/)を定義します。カスタムオブジェクトを渡すか、開発にVite.jsを使用している場合は既存の`vite.conf.ts`ファイルをインポートできます。WebdriverIOはテストハーネスをセットアップするためにカスタムVite設定を保持することに注意してください。
 
@@ -136,46 +136,46 @@ export const {
 }
 ```
 
-#### `headless`
+#### `headless` {#headless}
 
 `true`に設定すると、ランナーはテストをヘッドレスで実行するようにケイパビリティを更新します。デフォルトでは、`CI`環境変数が`'1'`または`'true'`に設定されているCI環境内で有効になります。
 
 __型:__ `boolean`<br />
 __デフォルト:__ `false`、`CI`環境変数が設定されている場合は`true`
 
-#### `rootDir`
+#### `rootDir` {#rootdir}
 
 プロジェクトのルートディレクトリ。
 
 __型:__ `string`<br />
 __デフォルト:__ `process.cwd()`
 
-#### `coverage`
+#### `coverage` {#coverage}
 
 WebdriverIOは[`istanbul`](https://istanbul.js.org/)を通じたテストカバレッジレポートをサポートしています。詳細は[カバレッジオプション](#coverage-options)を参照してください。
 
 __型:__ `object`<br />
 __デフォルト:__ `undefined`
 
-### カバレッジオプション
+### カバレッジオプション {#coverage-options}
 
 以下のオプションでカバレッジレポートを設定できます。
 
-#### `enabled`
+#### `enabled` {#enabled}
 
 カバレッジの収集を有効にします。
 
 __型:__ `boolean`<br />
 __デフォルト:__ `false`
 
-#### `include`
+#### `include` {#include}
 
 カバレッジに含めるファイルのリスト（globパターン）。
 
 __型:__ `string[]`<br />
 __デフォルト:__ `[**]`
 
-#### `exclude`
+#### `exclude` {#exclude}
 
 カバレッジから除外するファイルのリスト（globパターン）。
 
@@ -199,75 +199,75 @@ __デフォルト:__
 ]
 ```
 
-#### `extension`
+#### `extension` {#extension}
 
 レポートに含めるファイル拡張子のリスト。
 
 __型:__ `string | string[]`<br />
 __デフォルト:__ `['.js', '.cjs', '.mjs', '.ts', '.mts', '.cts', '.tsx', '.jsx', '.vue', '.svelte']`
 
-#### `reportsDirectory`
+#### `reportsDirectory` {#reportsdirectory}
 
 カバレッジレポートを書き込むディレクトリ。
 
 __型:__ `string`<br />
 __デフォルト:__ `./coverage`
 
-#### `reporter`
+#### `reporter` {#reporter}
 
 使用するカバレッジレポーター。すべてのレポーターの詳細なリストについては、[istanbulのドキュメント](https://istanbul.js.org/docs/advanced/alternative-reporters/)を参照してください。
 
 __型:__ `string[]`<br />
 __デフォルト:__ `['text', 'html', 'clover', 'json-summary']`
 
-#### `perFile`
+#### `perFile` {#perfile}
 
 ファイルごとにしきい値をチェックします。実際のしきい値については`lines`、`functions`、`branches`、`statements`を参照してください。
 
 __型:__ `boolean`<br />
 __デフォルト:__ `false`
 
-#### `clean`
+#### `clean` {#clean}
 
 テストを実行する前にカバレッジ結果をクリーンアップします。レポートディレクトリは`enabled`が`true`の場合にのみクリーンアップされるため、カバレッジが無効になっている間は、ディレクトリ内の既存の出力はそのまま残されます。
 
 __型:__ `boolean`<br />
 __デフォルト:__ `true`
 
-#### `lines`
+#### `lines` {#lines}
 
 行のしきい値。
 
 __型:__ `number`<br />
 __デフォルト:__ `undefined`
 
-#### `functions`
+#### `functions` {#functions}
 
 関数のしきい値。
 
 __型:__ `number`<br />
 __デフォルト:__ `undefined`
 
-#### `branches`
+#### `branches` {#branches}
 
 分岐のしきい値。
 
 __型:__ `number`<br />
 __デフォルト:__ `undefined`
 
-#### `statements`
+#### `statements` {#statements}
 
 ステートメントのしきい値。
 
 __型:__ `number`<br />
 __デフォルト:__ `undefined`
 
-### 制限事項
+### 制限事項 {#limitations}
 
 WebdriverIOのブラウザランナーを使用する場合、`alert`や`confirm`のようなスレッドをブロックするダイアログはネイティブに使用できないことに注意することが重要です。これらはWebページをブロックするため、WebdriverIOがページとの通信を継続できなくなり、実行がハングしてしまうからです。
 
 このような状況のために、WebdriverIOはこれらのAPIに対してデフォルトの戻り値を持つデフォルトのモックを提供しています。これにより、ユーザーが誤って同期的なポップアップWeb APIを使用した場合でも、実行がハングしないようになっています。ただし、より良い体験のために、ユーザーがこれらのWeb APIをモックすることを推奨します。詳細は[モック](/docs/component-testing/mocking)を参照してください。
 
-### 例
+### 例 {#examples}
 
 [コンポーネントテスト](https://webdriver.io/docs/component-testing)に関するドキュメントを確認し、これらのフレームワークやその他さまざまなフレームワークを使用した例については[サンプルリポジトリ](https://github.com/webdriverio/component-testing-examples)をご覧ください。

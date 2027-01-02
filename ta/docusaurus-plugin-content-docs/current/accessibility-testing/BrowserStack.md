@@ -8,7 +8,7 @@ description: "BrowserStack Automate-இல் இயங்கும் Webdriver
 
 [BrowserStack அணுகல்தன்மை சோதனையின் தானியங்கு சோதனைகள் அம்சத்தைப்](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) பயன்படுத்தி, உங்கள் WebdriverIO சோதனைத் தொகுப்புகளில் அணுகல்தன்மை சோதனைகளை எளிதாக ஒருங்கிணைக்கலாம்.
 
-## BrowserStack அணுகல்தன்மை சோதனையில் தானியங்கு சோதனைகளின் நன்மைகள்
+## BrowserStack அணுகல்தன்மை சோதனையில் தானியங்கு சோதனைகளின் நன்மைகள் {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 BrowserStack அணுகல்தன்மை சோதனையில் தானியங்கு சோதனைகளைப் பயன்படுத்த, உங்கள் சோதனைகள் BrowserStack Automate-இல் இயங்க வேண்டும்.
 
@@ -19,7 +19,7 @@ BrowserStack அணுகல்தன்மை சோதனையில் த�
 * அணுகல்தன்மை சோதனைக்குக் கூடுதல் பராமரிப்பு எதுவும் தேவையில்லை.
 * வரலாற்றுப் போக்குகளைப் புரிந்துகொண்டு, சோதனை நிகழ்வுகள் குறித்த நுண்ணறிவுகளைப் பெறலாம்.
 
-## BrowserStack அணுகல்தன்மை சோதனையுடன் தொடங்குங்கள்
+## BrowserStack அணுகல்தன்மை சோதனையுடன் தொடங்குங்கள் {#get-started-with-browserstack-accessibility-testing}
 
 உங்கள் WebdriverIO சோதனைத் தொகுப்புகளை BrowserStack-இன் அணுகல்தன்மை சோதனையுடன் ஒருங்கிணைக்க இந்தப் படிகளைப் பின்பற்றவும்:
 

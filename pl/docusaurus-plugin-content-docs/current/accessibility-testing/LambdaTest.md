@@ -8,7 +8,7 @@ description: "Włącz testowanie dostępności TestMu AI (wcześniej LambdaTest)
 
 Możesz łatwo zintegrować testy dostępności ze swoimi zestawami testów WebdriverIO, korzystając z [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
 
-## Zalety testowania dostępności TestMu AI
+## Zalety testowania dostępności TestMu AI {#advantages-of-testmu-ai-accessibility-testing}
 
 TestMu AI Accessibility Testing pomaga identyfikować i naprawiać problemy z dostępnością w aplikacjach internetowych. Oto kluczowe zalety:
 
@@ -19,7 +19,7 @@ TestMu AI Accessibility Testing pomaga identyfikować i naprawiać problemy z do
 * Obsługa wielu standardów WCAG (WCAG 2.0, WCAG 2.1, WCAG 2.2).
 * Informacje o dostępności w czasie rzeczywistym w panelu TestMu AI.
 
-## Pierwsze kroki z testowaniem dostępności TestMu AI
+## Pierwsze kroki z testowaniem dostępności TestMu AI {#get-started-with-testmu-ai-accessibility-testing}
 
 Wykonaj poniższe kroki, aby zintegrować swoje zestawy testów WebdriverIO z testowaniem dostępności TestMu AI:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## Opcje konfiguracji
+## Opcje konfiguracji {#configuration-options}
 
 Obiekt `accessibilityOptions` obsługuje następujące parametry:
 
@@ -80,7 +80,7 @@ Obiekt `accessibilityOptions` obsługuje następujące parametry:
 
 * **needsReview**: Uwzględnia problemy wymagające ręcznej weryfikacji (domyślnie: `true`)
 
-## Przeglądanie raportów dostępności
+## Przeglądanie raportów dostępności {#viewing-accessibility-reports}
 
 Po zakończeniu testów możesz przeglądać szczegółowe raporty dostępności w [panelu TestMu AI](https://automation.lambdatest.com/):
 

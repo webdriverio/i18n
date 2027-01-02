@@ -14,7 +14,7 @@ Các kỹ sư tự động hóa (QA) thường không có quyền truy cập tr�
 Hướng kiểm thử được Flutter khuyến nghị cho các ứng dụng mới là package `integration_test`. Tuy nhiên, Appium Flutter Driver tích hợp với extension cũ `flutter_driver`, đó là lý do hướng dẫn này sử dụng `enableFlutterDriverExtension()`.
 :::
 
-### Cấu hình `pubspec.yaml`
+### Cấu hình `pubspec.yaml` {#configuring-pubspecyaml}
 
 Thêm `flutter_driver` vào mục `dev_dependencies` trong file `pubspec.yaml` của dự án Flutter:
 
@@ -32,7 +32,7 @@ Tải các dependency:
 flutter pub get
 ```
 
-### Bật extension trong `main.dart`
+### Bật extension trong `main.dart` {#enabling-the-extension-in-maindart}
 
 Để khởi động máy chủ instrumentation phản hồi các lệnh từ WebdriverIO, hãy gọi `enableFlutterDriverExtension()` trước `runApp`:
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### Tài liệu tham khảo chính thức
+### Tài liệu tham khảo chính thức {#official-reference-documentation}
 
 Để tìm hiểu thêm về cơ chế hiển thị component và `enableFlutterDriverExtension()`, hãy tham khảo [Flutter API Reference](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) chính thức và [Hướng dẫn Integration Testing](https://docs.flutter.dev/testing/integration-tests) của Flutter.

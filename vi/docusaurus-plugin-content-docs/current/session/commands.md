@@ -13,7 +13,7 @@ Tất cả các action của `wdio session`. Các cờ toàn cục áp dụng ch
 npx wdio session <action> [arguments] [flags]
 ```
 
-## Cờ toàn cục
+## Cờ toàn cục {#global-flags}
 
 | Cờ | Mô tả |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 Mã thoát: 0 thành công, 1 action hoặc code của bạn bị lỗi, 2 lỗi cách dùng, 3 thiếu dependency hoặc thông tin xác thực, 4 không có session với tên đó.
 
-## `open`
+## `open` {#open}
 
 Khởi động một session: browser, android, ios, macos, windows, electron, tauri, dioxus hoặc một file cấu hình wdio.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 Xem thêm: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 Kết thúc session và dừng daemon của nó.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 Xem thêm: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 Liệt kê các session đang chạy.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 Xem thêm: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 Hiển thị chi tiết session.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 Xem thêm: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 Đóng và mở lại với cùng target và cờ.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 Xem thêm: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 Thoát với mã 0 nếu session đang chạy, 4 nếu không.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 Xem thêm: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 Chạy code WebdriverIO từ stdin, -e hoặc một file.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 Xem thêm: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 Liệt kê các helper của dự án từ .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 Xem thêm: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 Snapshot accessibility kèm ref. Áp dụng cho web, native mobile, native desktop.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 Xem thêm: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 Đọc văn bản của trang dưới dạng Markdown. Áp dụng cho web.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 Xem thêm: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 Tìm văn bản trong một snapshot mới. Áp dụng cho web, native mobile, native desktop.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 Xem thêm: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 So sánh một snapshot mới với snapshot trước đó. Áp dụng cho web, native mobile, native desktop.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 Xem thêm: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 Lưu ảnh PNG của viewport, một phần tử hoặc toàn bộ trang. Áp dụng cho web, native mobile, native desktop.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 Xem thêm: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 Lưu trang hiện tại dưới dạng PDF. Áp dụng cho web.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 Xem thêm: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 Lưu HTML của trang hoặc XML của ứng dụng. Áp dụng cho web, native mobile, native desktop.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 Xem thêm: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 Đọc text, html, value, một thuộc tính, tiêu đề, URL, số lượng hoặc box. Áp dụng cho web.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 Xem thêm: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 Kiểm tra một phần tử có hiển thị, được bật hoặc được chọn hay không. Áp dụng cho web.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 Xem thêm: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 In log console, lỗi trang, mạng và thiết bị kể từ lần gọi trước. Áp dụng cho web, native mobile.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 Xem thêm: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 Mở một URL. Áp dụng cho web.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 Xem thêm: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 Quay lại. Áp dụng cho web.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 Xem thêm: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 Đi tới. Áp dụng cho web.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 Xem thêm: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 Tải lại trang. Áp dụng cho web.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 Xem thêm: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 Chờ một phần tử, văn bản, URL, trạng thái tải, điều kiện hoặc vài mili giây. Áp dụng cho web.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 Xem thêm: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 Click vào một phần tử. Áp dụng cho web, native mobile, native desktop.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 Xem thêm: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 Chạm vào một phần tử (di động). Áp dụng cho native mobile.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 Xem thêm: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 Thay thế giá trị của một input. Áp dụng cho web, native mobile, native desktop.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 Xem thêm: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 Gõ vào một phần tử hoặc phần tử đang có focus. Áp dụng cho web, native mobile, native desktop.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 Xem thêm: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 Nhấn phím, ví dụ Enter, Control+a. Áp dụng cho web, native desktop.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 Xem thêm: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 Chọn một option của `<select>`. Áp dụng cho web.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 Xem thêm: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 Đặt giá trị cho một file input. Áp dụng cho web.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 Xem thêm: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 Di chuyển con trỏ lên trên một phần tử. Áp dụng cho web, native desktop.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 Xem thêm: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 Đặt focus vào một phần tử. Áp dụng cho web.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 Xem thêm: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 Chọn một checkbox hoặc radio. Áp dụng cho web.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 Xem thêm: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 Bỏ chọn một checkbox. Áp dụng cho web.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 Xem thêm: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 Kéo một phần tử thả lên phần tử khác. Áp dụng cho web, native mobile, native desktop.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 Xem thêm: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 Cuộn một phần tử vào tầm nhìn hoặc cuộn trang. Áp dụng cho web.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 Xem thêm: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 Vuốt màn hình (di động). Áp dụng cho native mobile.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 Xem thêm: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 Nhấn giữ một phần tử (di động). Áp dụng cho native mobile.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 Xem thêm: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 Liệt kê, mở, chuyển đổi hoặc đóng tab. Áp dụng cho web.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 Xem thêm: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 Liệt kê hoặc chuyển đổi cửa sổ. Áp dụng cho web, native desktop.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 Xem thêm: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 Chuyển vào một iframe, lên frame cha hoặc lên cấp cao nhất. Áp dụng cho web.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 Xem thêm: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 Liệt kê hoặc chuyển đổi context native/webview. Áp dụng cho native mobile.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 Xem thêm: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 Chấp nhận, bỏ qua hoặc báo cáo một hộp thoại đang mở. Áp dụng cho web, native mobile.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 Xem thêm: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 Khởi chạy, kết thúc, cài đặt hoặc truy vấn một ứng dụng. Áp dụng cho native mobile, native desktop.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 Xem thêm: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 Mở một deep link. Áp dụng cho native mobile.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 Xem thêm: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 Xoay thiết bị. Áp dụng cho native mobile.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 Ẩn bàn phím trên màn hình. Áp dụng cho native mobile.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 Đưa ứng dụng xuống nền. Áp dụng cho native mobile.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 Xem thêm: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 Khóa thiết bị. Áp dụng cho native mobile.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 Xem thêm: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 Mở khóa thiết bị. Áp dụng cho native mobile.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 Xem thêm: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 Đặt vị trí địa lý. Áp dụng cho web, native mobile.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 Xem thêm: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 Giả lập thiết bị, viewport, mạng, cpu, đồng hồ hoặc một phạm vi giả lập BiDi. Áp dụng cho web.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 Xem thêm: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 Liệt kê các request mạng đã bắt được (BiDi). Áp dụng cho web.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 Xem thêm: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 Mock response cho một mẫu URL (BiDi). Áp dụng cho web.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 Xem thêm: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 Xóa mock. Áp dụng cho web.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 Xem thêm: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 Lấy, đặt hoặc xóa cookie. Áp dụng cho web.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 Xem thêm: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 Lấy, đặt hoặc xóa localStorage (hoặc sessionStorage). Áp dụng cho web.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 Xem thêm: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 Lưu hoặc nạp cookie và storage. Áp dụng cho web.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 Xem thêm: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 Snapshot hình ảnh thông qua @wdio/visual-service. Áp dụng cho web, native mobile, native desktop.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 Xem thêm: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 Ghi lại mọi bước kèm ảnh chụp màn hình và snapshot.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 Xem thêm: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 Quay video. Áp dụng cho web, native mobile.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 Xem thêm: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 In các bước đã được ghi lại.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 Xem thêm: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 Tạo một spec từ lịch sử.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 Xem thêm: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 Tiếp tục một test đã bị tạm dừng bởi wdio run --debug=agent.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 Xem thêm: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 Kiểm tra môi trường của bạn.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 Xem thêm: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 In agent skill.
 

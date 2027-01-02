@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Jan-André Zinser இன் [wdio-visual-regression-service](https://github.com/zinserjan/wdio-visual-regression-service) மற்றும் [wdio-screenshot](https://github.com/zinserjan/wdio-screenshot) பணியின் அடிப்படையில் உருவாக்கப்பட்டது
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 நீங்கள் wdio-novus-visual-regression-service ஐ வழக்கம் போல் NPM மூலம் நிறுவலாம்:
 
@@ -25,7 +25,7 @@ $ npm install wdio-novus-visual-regression-service --save-dev
 
 `WebdriverIO` ஐ எவ்வாறு நிறுவுவது என்பதற்கான வழிமுறைகளை [இங்கே](https://webdriver.io/docs/gettingstarted) காணலாம்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 உங்கள் WebdriverIO கட்டமைப்பின் சேவை பிரிவில் `novus-visual-regression` ஐச் சேர்த்து, சேவை விருப்பங்களில் உங்கள் விரும்பிய ஒப்பீட்டு உத்தியை வரையறுத்து wdio-novus-visual-regression-service ஐ அமைக்கவும்.
 
 ```js
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### விருப்பங்கள்
+### விருப்பங்கள் {#options}
 உங்கள் wdio.config.js இல் `visualRegression` என்ற கீ இன் கீழ் பின்வரும் அமைப்புடன் ஒரு கட்டமைப்பு பொருளை அனுப்பலாம்:
 
 * **compare** `Object` <br />
@@ -85,10 +85,10 @@ exports.config = {
 * **orientations** `String[] {landscape, portrait}`  ( இயல்புநிலை: *[current-orientation]* ) (**mobile மட்டும்**)<br />
     அனைத்து திரைப்பிடிப்புகளும் வெவ்வேறு திரை திசைகளில் எடுக்கப்படும் (எ.கா. ரெஸ்பான்சிவ் டிசைன் சோதனைகளுக்கு)
 
-### ஒப்பீட்டு முறைகள்
+### ஒப்பீட்டு முறைகள் {#compare-methods}
 wdio-novus-visual-regression-service வெவ்வேறு திரைப்பிடிப்பு ஒப்பீட்டு முறைகளைப் பயன்படுத்த அனுமதிக்கிறது.
 
-#### VisualRegressionCompare.LocalCompare
+#### VisualRegressionCompare.LocalCompare {#visualregressioncomparelocalcompare}
 அதன் பெயர் குறிப்பிடுவது போல் *LocalCompare* உங்கள் கணினியில் உள்ளூரில் திரைப்பிடிப்புகளைக் கைப்பற்றி, முந்தைய ரன்களுடன் ஒப்பிடுகிறது.
 
 அதன் கன்ஸ்ட்ரக்டருக்கு பின்வரும் விருப்பங்களை ஒரு பொருளாக அனுப்பலாம்:
@@ -110,7 +110,7 @@ wdio-novus-visual-regression-service வெவ்வேறு திரைப்
 
 தற்போதைய சோதனைப் பெயரைப் பொறுத்து திரைப்பிடிப்பு கோப்புப் பெயர்களை உருவாக்குவதற்கான எடுத்துக்காட்டிற்கு, [Configuration](#configuration) இன் மாதிரி குறியீட்டைப் பார்க்கவும்.
 
-#### VisualRegressionCompare.SaveScreenshot
+#### VisualRegressionCompare.SaveScreenshot {#visualregressioncomparesavescreenshot}
 இந்த முறையானது `VisualRegressionCompare.LocalCompare` இன் மாற்றப்பட்ட வகையாகும், இது திரைப்பிடிப்புகளை மட்டும் கைப்பற்றுகிறது. நீங்கள் வேறுபாடுகளைக் காண்பிக்காமல் மாதிரி திரைப்பிடிப்புகளை உருவாக்கி முந்தையதை மேலெழுத விரும்பும்போது இது மிகவும் பயனுள்ளதாக இருக்கும்.
 
 அதன் கன்ஸ்ட்ரக்டருக்கு பின்வரும் விருப்பங்களை ஒரு பொருளாக அனுப்பலாம்:
@@ -118,7 +118,7 @@ wdio-novus-visual-regression-service வெவ்வேறு திரைப்
 * **screenshotName** `Function` <br />
 தற்போதைய திரைப்பிடிப்புக்கான கோப்பு பெயரை திருப்பி அளிக்கும் செயல்பாட்டை அனுப்பவும். செயல்பாடானது முதல் அளவுருவாக கட்டளையைப் பற்றிய அனைத்து தொடர்புடைய தகவல்களையும் கொண்ட ஒரு *context* பொருளைப் பெறுகிறது.
 
-#### VisualRegressionCompare.Spectre
+#### VisualRegressionCompare.Spectre {#visualregressioncomparespectre}
 இந்த முறையானது [Spectre](https://github.com/wearefriday/spectre) வலை பயன்பாட்டிற்கு திரைப்பிடிப்புகளை பதிவேற்றுவதற்கு பயன்படுத்தப்படுகிறது.
 Spectre என்பது விஷுவல் ரிகிரஷன் சோதனைக்கான ஒரு UI ஆகும். இது திரைப்பிடிப்புகளை சேமித்து ஒப்பிடுகிறது, இது தொடர்ச்சியான ஒருங்கிணைப்புக்கு மிகவும் பயனுள்ளதாக இருக்கும்.
 
@@ -183,7 +183,7 @@ exports.config = {
 };
 ```
 
-## பயன்பாடு
+## பயன்பாடு {#usage}
 wdio-novus-visual-regression-service ஒரு WebdriverIO நிகழ்வை பின்வரும் கட்டளைகளுடன் மேம்படுத்துகிறது:
 * `browser.checkViewport([{options}]);`
 * `browser.checkDocument([{options}]);`
@@ -220,6 +220,6 @@ wdio-novus-visual-regression-service ஒரு WebdriverIO நிகழ்வை
 * **viewportChangePause**  `Number` <br />
     இந்த கட்டளைக்கான உலகளாவிய *viewportChangePause* மதிப்பை மேலெழுதுகிறது. திரைக்காட்சி மாற்றத்திற்குப் பிறகு x மில்லி வினாடிகள் காத்திருக்கவும்.
 
-### உரிமம்
+### உரிமம் {#license}
 
 MIT

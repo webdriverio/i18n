@@ -10,17 +10,17 @@ custom_edit_url: https://github.com/stsvilik/wdio-docker-service/edit/master/REA
 Este servicio está destinado a usarse con [WebdriverIO](http://webdriver.io/) y ayuda a ejecutar pruebas funcionales/de integración 
 contra/usando aplicaciones en contenedores. Utiliza el popular servicio [Docker](https://www.docker.com/) (instalado por separado) para ejecutar contenedores.
 
-## ¿Por qué usarlo?
+## ¿Por qué usarlo? {#why-use-it}
 Idealmente, tus pruebas se ejecutarían en alguna variedad de pipeline CI/CD donde a menudo no hay navegadores "reales" y otros recursos
 de los que depende tu aplicación. Con la llegada de Docker, prácticamente todas las dependencias necesarias de la aplicación pueden ser containerizadas.
 Con este servicio puedes ejecutar el contenedor de tu aplicación o un [docker-selenium](https://github.com/SeleniumHQ/docker-selenium) en tu CI y en completo aislamiento 
 (asumiendo que CI puede tener Docker instalado como dependencia). Lo mismo puede aplicarse al desarrollo local si tu aplicación necesita tener un nivel
 de aislamiento de tu sistema operativo principal.
 
-## Cómo funciona
+## Cómo funciona {#how-it-works}
 El servicio ejecutará una imagen docker existente y una vez que esté lista, iniciará las pruebas de WebdriverIO que deberían ejecutarse contra tu aplicación en contenedor.
 
-## Instalación
+## Instalación {#installation}
 
 Ejecuta:
 
@@ -30,7 +30,7 @@ npm install wdio-docker-service --save-dev
 
 Las instrucciones sobre cómo instalar WebdriverIO se pueden encontrar [aquí](https://webdriver.io/docs/gettingstarted).
 
-## Configuración
+## Configuración {#configuration}
 Por defecto, Google Chrome, Firefox y PhantomJS están disponibles cuando se instalan en el sistema host. 
 Para usar el servicio, necesitas agregar `docker` a tu array de servicios:
 
@@ -43,9 +43,9 @@ exports.config = {
 };
 ```
 
-## Opciones
+## Opciones {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 Varias opciones necesarias para ejecutar el contenedor docker
 
 Tipo: `Object`
@@ -69,14 +69,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 Etiqueta de nombre del contenedor Docker. Puede ser local o de Docker HUB.
 
 Tipo: `String`
 
 Requerido: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 Configuración que verifica la disponibilidad de tus contenedores antes de iniciar las pruebas. Normalmente, esta sería una url de localhost.
 Si healthCheck no está configurado, Webdriver comenzará a ejecutar pruebas inmediatamente después de que inicie el contenedor Docker, lo que
 puede ser demasiado pronto considerando que el servicio web tarda en iniciarse dentro del contenedor Docker.
@@ -102,7 +102,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 Mapa de opciones utilizadas por el comando `docker run`. Para más detalles sobre el comando `run` haz clic [aquí](https://docs.docker.com/edge/engine/reference/commandline/run/).
 
 Cualquier opción de una sola letra se convertirá a `-[option]` (por ejemplo, `d: true` -> `-d`). 
@@ -125,25 +125,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 Cualquier argumento que quieras pasar al contenedor. Corresponde a `[ARG...]` en Docker run CLI.
 
 Tipo: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 Cualquier comando que quieras pasar al contenedor. Corresponde a `[COMMAND]` en Docker run CLI.
 
 Tipo: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 Un método de callback que se llama cuando la aplicación Docker está lista. La disponibilidad se determina por la capacidad de hacer ping a la url de `healthCheck`.
 
 Tipo: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 Ruta donde se deben almacenar los logs del contenedor docker
 
 Tipo: `String`
 
-## Casos de uso de pruebas / Recetas
+## Casos de uso de pruebas / Recetas {#testing-use-cases--recipes}
 Por favor, visita nuestra [Wiki](https://github.com/stsvilik/wdio-docker-service/wiki) para más detalles.

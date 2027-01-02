@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-gmail-service/edi
 
 إضافة لـ WebdriverIO تسمح بجلب رسائل البريد الإلكتروني من جوجل ميل باستخدام [Gmail Tester](https://github.com/levz0r/gmail-tester).
 
-## التثبيت
+## التثبيت {#installation}
 
 أسهل طريقة هي الاحتفاظ بـ `wdio-gmail-service` كـ `devDependency` في ملف package.json الخاص بك.
 
@@ -27,13 +27,13 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-gmail-service/edi
 npm install wdio-gmail-service --save-dev
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
-### مصادقة جيميل
+### مصادقة جيميل {#gmail-authentication}
 
 ستحتاج إلى اتباع التعليمات في [Gmail Tester](https://github.com/levz0r/gmail-tester) لإنشاء `credentials.json` (ملف مصادقة OAuth2) و `token.json` (رمز OAuth2).
 
-### التكوين
+### التكوين {#configuration}
 
 أضف الخدمة عن طريق إضافة `gmail` إلى قائمة الخدمات، على سبيل المثال:
 
@@ -53,23 +53,23 @@ export const config = {
 };
 ```
 
-## خيارات الخدمة
+## خيارات الخدمة {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 المسار المطلق لملف بيانات الاعتماد JSON.
 
 النوع: `string`
 
 مطلوب: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 المسار المطلق لملف رمز JSON.
 
 النوع: `string`
 
 مطلوب: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 الفاصل الزمني بين عمليات فحص بريد جيميل الوارد.
 
 النوع: `number`
@@ -78,7 +78,7 @@ export const config = {
 
 مطلوب: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 الحد الأقصى للوقت المستغرق للانتظار للعثور على البريد الإلكتروني للمرشحات المحددة.
 
 النوع: `number`
@@ -88,7 +88,7 @@ export const config = {
 مطلوب: `false`
 
 
-## كتابة الاختبارات
+## كتابة الاختبارات {#writing-tests}
 
 في اختبار WebdriverIO الخاص بك، يمكنك الآن التحقق مما إذا تم استلام بريد إلكتروني.
 
@@ -102,46 +102,46 @@ describe('Example', () => {
 })
 ```
 
-## معلمات `checkInbox`
+## معلمات `checkInbox` {#checkinbox-parameters}
 
 تتطلب معلمات الأمر واحدًا على الأقل من `from` أو `to` أو `subject`:
 
-### `from`
+### `from` {#from}
 التصفية على عنوان البريد الإلكتروني للمرسل.
 
 النوع: `String`
 
-### `to`
+### `to` {#to}
 التصفية على عنوان البريد الإلكتروني للمستلم.
 
 النوع: `String`
 
-### `subject`
+### `subject` {#subject}
 التصفية على موضوع البريد الإلكتروني.
 
 النوع: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 قم بتعيينه على true لجلب محتويات البريد الإلكتروني المفككة.
 
 النوع: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 قم بتعيينه على true لجلب مرفقات البريد الإلكتروني المشفرة بـ base64.
 
 النوع: `boolean`
 
-### `before`
+### `before` {#before}
 تصفية الرسائل المستلمة قبل التاريخ المحدد.
 
 النوع: `Date`
 
-### `after`
+### `after` {#after}
 تصفية الرسائل المستلمة بعد التاريخ المحدد.
 
 النوع: `Date`
 
-### `label`
+### `label` {#label}
 التسمية الافتراضية هي 'INBOX'، ولكن يمكن تغييرها إلى 'SPAM'، 'TRASH' أو تسمية مخصصة. للحصول على قائمة كاملة بالتسميات المدمجة، راجع https://developers.google.com/gmail/api/guides/labels?hl=en
 
 النوع: `String`

@@ -6,17 +6,17 @@ description: "Χρησιμοποιήστε τις μεθόδους save και c
 
 Οι παρακάτω μέθοδοι προστίθενται στο καθολικό αντικείμενο [`browser`](/docs/api/browser) του WebdriverIO.
 
-## Μέθοδοι Αποθήκευσης
+## Μέθοδοι Αποθήκευσης {#save-methods}
 
 :::info ΣΥΜΒΟΥΛΗ
 Χρησιμοποιήστε τις Μεθόδους Αποθήκευσης μόνο όταν **δεν** θέλετε να συγκρίνετε οθόνες, αλλά θέλετε μόνο να έχετε ένα στιγμιότυπο στοιχείου/οθόνης.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 Αποθηκεύει μια εικόνα ενός στοιχείου.
 
-#### Χρήση
+#### Χρήση {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support}
 
 - Desktop Browsers
 - Mobile Browsers
 - Mobile Hybrid Apps
 - Mobile Native Apps
 
-#### Παράμετροι
+#### Παράμετροι {#parameters}
 
 -   **`element`:**
     -   **Υποχρεωτικό:** Ναι
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Αποθήκευσης](./method-options#save-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 Αποθηκεύει μια εικόνα του viewport.
 
-#### Χρήση
+#### Χρήση {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support-1}
 
 - Desktop Browsers
 - Mobile Browsers
 - Mobile Hybrid Apps
 - Mobile Native Apps
 
-#### Παράμετροι
+#### Παράμετροι {#parameters-1}
 -   **`tag`:**
     -   **Υποχρεωτικό:** Ναι
     -   **Τύπος:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Αποθήκευσης](./method-options#save-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output-1}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### Χρήση
+#### Χρήση {#usage-2}
 
 Αποθηκεύει μια εικόνα ολόκληρης της οθόνης.
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support-2}
 
 - Desktop Browsers
 - Mobile Browsers
 
-#### Παράμετροι
+#### Παράμετροι {#parameters-2}
 -   **`tag`:**
     -   **Υποχρεωτικό:** Ναι
     -   **Τύπος:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Αποθήκευσης](./method-options#save-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output-2}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 Αποθηκεύει μια εικόνα ολόκληρης της οθόνης με τις γραμμές και τις κουκκίδες πλοήγησης με Tab (tabbable).
 
-#### Χρήση
+#### Χρήση {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support-3}
 
 - Desktop Browsers
 
-#### Παράμετροι
+#### Παράμετροι {#parameters-3}
 -   **`tag`:**
     -   **Υποχρεωτικό:** Ναι
     -   **Τύπος:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Αποθήκευσης](./method-options#save-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output-3}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#savescreenelementfullpagescreen).
 
-## Μέθοδοι Ελέγχου
+## Μέθοδοι Ελέγχου {#check-methods}
 
 :::info ΣΥΜΒΟΥΛΗ
 Όταν οι μέθοδοι `check` χρησιμοποιούνται για πρώτη φορά, θα δείτε την παρακάτω προειδοποίηση στα logs. Αυτό σημαίνει ότι δεν χρειάζεται να συνδυάσετε τις μεθόδους `save` και `check` αν θέλετε να δημιουργήσετε την εικόνα αναφοράς (baseline) σας.
@@ -174,11 +174,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 Συγκρίνει μια εικόνα ενός στοιχείου με μια εικόνα αναφοράς.
 
-#### Χρήση
+#### Χρήση {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support-4}
 
 - Desktop Browsers
 - Mobile Browsers
 - Mobile Hybrid Apps
 - Mobile Native Apps
 
-#### Παράμετροι
+#### Παράμετροι {#parameters-4}
 -   **`element`:**
     -   **Υποχρεωτικό:** Ναι
     -   **Τύπος:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Σύγκρισης/Ελέγχου](./method-options#compare-check-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output-4}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 Συγκρίνει μια εικόνα του viewport με μια εικόνα αναφοράς.
 
-#### Χρήση
+#### Χρήση {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support-5}
 
 - Desktop Browsers
 - Mobile Browsers
 - Mobile Hybrid Apps
 - Mobile Native Apps
 
-#### Παράμετροι
+#### Παράμετροι {#parameters-5}
 -   **`tag`:**
     -   **Υποχρεωτικό:** Ναι
     -   **Τύπος:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Σύγκρισης/Ελέγχου](./method-options#compare-check-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output-5}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 Συγκρίνει μια εικόνα ολόκληρης της οθόνης με μια εικόνα αναφοράς.
 
-#### Χρήση
+#### Χρήση {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support-6}
 
 - Desktop Browsers
 - Mobile Browsers
 
-#### Παράμετροι
+#### Παράμετροι {#parameters-6}
 -   **`tag`:**
     -   **Υποχρεωτικό:** Ναι
     -   **Τύπος:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Σύγκρισης/Ελέγχου](./method-options#compare-check-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output-6}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 Συγκρίνει μια εικόνα ολόκληρης της οθόνης με τις γραμμές και τις κουκκίδες πλοήγησης με Tab (tabbable) με μια εικόνα αναφοράς.
 
-#### Χρήση
+#### Χρήση {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### Υποστήριξη
+#### Υποστήριξη {#support-7}
 
 - Desktop Browsers
 
-#### Παράμετροι
+#### Παράμετροι {#parameters-7}
 -   **`tag`:**
     -   **Υποχρεωτικό:** Ναι
     -   **Τύπος:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **Υποχρεωτικό:** Όχι
     -   **Τύπος:** ένα αντικείμενο επιλογών, δείτε [Επιλογές Σύγκρισης/Ελέγχου](./method-options#compare-check-options)
 
-#### Έξοδος:
+#### Έξοδος: {#output-7}
 
 Δείτε τη σελίδα [Έξοδος Δοκιμών](./test-output#checkscreenelementfullpagescreen).

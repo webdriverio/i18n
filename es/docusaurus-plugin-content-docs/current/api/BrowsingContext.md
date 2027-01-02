@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Obtener un contexto de navegación
+## Obtener un contexto de navegación {#get-a-browsing-context}
 
 | Llamada | Devuelve |
 | --- | --- |
@@ -39,7 +39,7 @@ Conserva el objeto y llama comandos sobre él. No existe una pestaña o frame "a
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## Sesiones WebDriver BiDi y Classic
+## Sesiones WebDriver BiDi y Classic {#webdriver-bidi-and-classic-sessions}
 
 Los contextos de navegación necesitan una sesión WebDriver BiDi, que es la predeterminada desde la v10 para Chrome, Edge y Firefox. En una sesión WebDriver Classic, p. ej. con Appium o Safari, solo existe el contexto actual de la sesión. Allí:
 
@@ -48,7 +48,7 @@ Los contextos de navegación necesitan una sesión WebDriver BiDi, que es la pre
 
 Comprueba `browser.isBidi` cuando el mismo código se ejecute en ambos tipos de sesión.
 
-## Propiedades
+## Propiedades {#properties}
 
 | Nombre | Tipo | Detalles |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ Comprueba `browser.isBidi` cuando el mismo código se ejecute en ambos tipos de 
 | `isBidi` | `Boolean` | Si la sesión usa WebDriver BiDi. |
 | `isMobile` | `Boolean` | Si la sesión automatiza un dispositivo móvil. |
 
-## Métodos
+## Métodos {#methods}
 
-### Comandos de un contexto de navegación
+### Comandos de un contexto de navegación {#commands-of-a-browsing-context}
 
 Estos comandos actúan sobre el contexto en el que se llaman. Cada uno tiene su propia página de referencia.
 
@@ -81,7 +81,7 @@ Estos comandos actúan sobre el contexto en el que se llaman. Cada uno tiene su 
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Lee el título o la URL del documento mostrado en este contexto. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Responde o lee el aviso al usuario abierto en este contexto. |
 
-### Comandos del navegador que se ejecutan en un contexto
+### Comandos del navegador que se ejecutan en un contexto {#browser-commands-that-run-in-a-context}
 
 Estos son los [comandos del navegador](/docs/api/browser) del mismo nombre, aplicados a este contexto en lugar del primero de la sesión. Aceptan los mismos argumentos.
 
@@ -117,21 +117,21 @@ Cuando un mock de toda la sesión creado con `browser.mock()` tiene la misma URL
 
 Un mock de una pestaña puede esperar a la respuesta, por ejemplo con un filtro `statusCode`. En Chrome, el mock de toda la sesión responde cuando la respuesta no coincide con ese filtro. En Firefox, un mock que espera a la respuesta no puede enviar un cuerpo una vez que la solicitud ha salido. Cede el paso a un mock de toda la sesión que responda antes, y WebdriverIO registra una advertencia para ese mock. Consulta [Qué mock responde a una solicitud](/docs/api/mock#which-mock-answers-a-request).
 
-### Solo de nivel superior
+### Solo de nivel superior {#top-level-only}
 
 Un frame comparte el historial, el viewport, la red y la emulación de su pestaña, por lo que estos comandos se rechazan en un frame con `` `<command>` is only available on a top-level browsing context ``. Llámalos en la pestaña: `frame.parent` hasta que `parent` sea `undefined`, o el contexto sobre el que llamaste a `frame()`.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### No disponibles en un contexto de navegación
+### No disponibles en un contexto de navegación {#not-available-on-a-browsing-context}
 
 Los comandos de sesión, como `deleteSession`, `newWindow` o `browsingContexts`, solo están en el [objeto browser](/docs/api/browser). Lo mismo ocurre con los comandos personalizados: [`addCommand`](/docs/customcommands) y `overwriteCommand` se rechazan en un contexto; regístralos en `browser`.
 
-### Eventos
+### Eventos {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` y `removeAllListeners` registran listeners en el navegador, por lo que los eventos son los de toda la sesión. Por ejemplo, un evento [`dialog`](/docs/api/dialog) se dispara para un aviso en cualquier pestaña o frame.
 
-## Elementos de un contexto de navegación
+## Elementos de un contexto de navegación {#elements-of-a-browsing-context}
 
 Un elemento que obtienes a través de un contexto pertenece a ese contexto. Los comandos de elemento como `click`, `setValue` o `getText` se ejecutan en el documento de ese contexto, también cuando es una pestaña en segundo plano o un frame. Siguen la especificación WebDriver igual que los drivers, por lo que devuelven los mismos resultados y los mismos errores (p. ej. `element click intercepted`) que para un elemento de la página que está al frente. `getComputedRole` y `getComputedLabel` se rechazan para un elemento de un contexto distinto del primero de la sesión.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // muestra: "BOTTOM"
 ```
 
-## Solución de problemas
+## Solución de problemas {#troubleshooting}
 
 | Error | Causa y solución |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // muestra: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Registra los comandos personalizados en `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | La página que contenía el frame navegó a otra ubicación. Obtén el frame de nuevo con `frame()` en la nueva página. |
 
-## Relacionado
+## Relacionado {#related}
 
 - [El objeto Browser](/docs/api/browser)
 - [Migrar a v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

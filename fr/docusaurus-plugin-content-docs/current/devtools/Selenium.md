@@ -15,7 +15,7 @@ Pour comprendre pourquoi un test échoue, sur votre machine ou uniquement en CI,
 
 Choisissez votre langage dans les onglets ci-dessous ; ce choix s'applique à toute la page.
 
-## Installation
+## Installation {#installation}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -48,7 +48,7 @@ Un `chromedriver` présent dans le `PATH` qui ne correspond pas à votre Chrome 
 </TabItem>
 </Tabs>
 
-## Mise en place
+## Mise en place {#setup}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -57,7 +57,7 @@ Le minimum est un seul import, `import '@wdio/selenium-devtools'`, dans votre fi
 
 Chaque bloc ci-dessous est un **exemple complet, prêt à copier-coller**, incluant l'appel à `DevTools.configure(...)`. Choisissez l'exécuteur que vous utilisez, placez l'extrait dans votre projet et lancez-le.
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > Alternative : évitez l'import dans chaque fichier et utilisez `mocha --require @wdio/selenium-devtools` pour charger le plugin une seule fois pour toute l'exécution. Il vous faut toujours un appel unique à `DevTools.configure(...)` quelque part si vous voulez des options autres que celles par défaut.
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ Lancez-le (ESM nécessite le flag expérimental) :
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 L'organisation éclatée de Cucumber implique trois petits fichiers : un pour charger le plugin, un pour le World et les hooks, et un pour les définitions d'étapes.
 
@@ -223,7 +223,7 @@ Lancez-le :
 cucumber-js --config cucumber.json
 ```
 
-### Script Node simple (sans exécuteur de tests)
+### Script Node simple (sans exécuteur de tests) {#plain-node-script-no-test-runner}
 
 Si vous lancez directement `node tests/google.test.js`, il n'y a aucun exécuteur auquel le plugin puisse se brancher automatiquement. Par défaut, vous obtenez un unique test « Selenium Session » dans le tableau de bord, qui représente l'ensemble du script : à la fin du script, il est clôturé comme réussi (ou conserve l'état qu'il avait déjà) et sa suite est finalisée, de sorte que le tableau de bord affiche l'exécution comme terminée. Un script qui quitte son driver et en construit un autre reste ce même test. Pour obtenir une limite de test nommée, appelez `DevTools.startTest` / `endTest` autour de votre code ; un test ouvert avec `startTest` est clôturé par votre propre `endTest`, et non à la fin du script :
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 Rien ne va dans vos fichiers de test : le plugin est découvert automatiquement, et un flag l'active pour l'exécution :
 
@@ -300,7 +300,7 @@ La priorité la plus haute l'emporte : CLI, puis ini, puis environnement. `pytes
 
 En mode live, le tableau de bord s'ouvre dans une fenêtre de navigateur dédiée et **reste ouvert après l'exécution** pour que vous puissiez inspecter ce qui s'est passé ; fermez-le (ou `Ctrl-C`) pour terminer. Deux types d'exécution ne sont pas capturés même si vous avez activé la capture : `--collect-only`, où rien ne s'exécute, et une exécution qui n'a collecté aucun test - sinon une faute de frappe dans un chemin bloquerait votre terminal sur un tableau de bord vide.
 
-### Script Python simple (sans exécuteur de tests)
+### Script Python simple (sans exécuteur de tests) {#plain-python-script-no-test-runner}
 
 Deux lignes autour de votre code Selenium existant :
 
@@ -322,13 +322,13 @@ devtools.disable()
 
 Si le backend ne peut pas être lancé ou joint, `enable()` émet un avertissement et renvoie `None`. La capture est ignorée et vos tests s'exécutent quand même : un tableau de bord absent ne fait jamais échouer une suite.
 
-### Exécutions parallèles (`pytest -n`)
+### Exécutions parallèles (`pytest -n`) {#parallel-runs-pytest--n}
 
 **pytest-xdist fonctionne sans configuration supplémentaire.** Tous les processus qui rapportent vers une même exécution doivent s'accorder sur un identifiant d'exécution, sinon le backend traite chaque connexion comme une nouvelle exécution et efface ce que la précédente a capturé. Avec xdist, ils sont d'accord : le plugin se charge aussi dans le **contrôleur**, et l'activation de la capture à cet endroit résout l'identifiant avant que xdist ne lance le moindre worker - les workers étant des processus enfants, ils en héritent.
 
 Ce qui apparaît réellement comme des exécutions distinctes : deux invocations `pytest` indépendantes, ou un worker lancé sans l'environnement. Exportez vous-même `DEVTOOLS_RUN_ID` pour réunir ces processus en une seule exécution.
 
-### Contrôles d'exécution (Run, Rerun, Run-all)
+### Contrôles d'exécution (Run, Rerun, Run-all) {#run-controls-run-rerun-run-all}
 
 Les trois fonctionnent sous pytest et pour un simple script. Une relance n'est pas un message envoyé au processus en cours : le backend en lance un nouveau à partir d'une commande que l'adaptateur publie au démarrage, et un contrôle qu'il ne peut pas prendre en charge reste désactivé avec une raison.
 
@@ -339,7 +339,7 @@ Les trois fonctionnent sous pytest et pour un simple script. Une relance n'est p
 
 Deux limites : un tableau de bord déjà en cours d'exécution au moment de votre connexion conserve le répertoire dans lequel il a été démarré, et sous `pytest -n` l'état du tableau de bord appartient au dernier worker connecté.
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 Une ligne en échec comporte un second bouton à côté de Rerun. Il prend un instantané de la tentative, relance le test, et l'onglet **Compare** affiche les différences entre les deux : commandes, console et réseau côte à côte. L'instantané est pris avant le début de la relance ; préserver après qu'une nouvelle exécution s'est connectée est refusé (HTTP 409). Un simple Rerun supprime toutes les références, donc l'onglet Compare disparaît après une relance ordinaire.
 
@@ -441,7 +441,7 @@ Définies pour vous plutôt que par vous (listées pour qu'une valeur inattendue
 
 Le backend est une application Node, donc **Node.js 22.23.4+, 24.22.1+ ou 26.15.1+ doit être disponible dans tous les modes** (les premières versions intégrant le correctif du magasin de CA pour la compromission de la CA intermédiaire eMudhra, et sur la 26 la première avec le correctif `JSON.parse` pour la CVE-2026-143945 ; les lignes impaires 23 et 25 sont refusées) - même en mode trace, où aucune fenêtre de tableau de bord ne s'ouvre. Il ne s'agit pas seulement de l'UI : le collecteur de page est servi par le backend, tout le flux d'événements transite par son WebSocket, et en mode trace c'est aussi lui qui construit l'archive. `enable()` vérifie la présence de Node dès le départ et nomme ce qui manque, plutôt que d'échouer plus tard par un délai de lancement dépassé. L'adaptateur trouve ou lance le backend pour vous, dans cet ordre : un backend ayant lancé cette exécution comme relance, puis `DEVTOOLS_PORT` (connexion), puis `DEVTOOLS_BACKEND_CMD`, puis le backend installé par `selenium-devtools install-backend`, puis `npx @wdio/devtools-backend@<pinned version>`. La version épinglée est fixée pour chaque version de l'adaptateur, afin que le backend respecte toujours le contrat de protocole de l'adaptateur. Le backend sert aussi les scripts de page que l'adaptateur exécute après chaque commande (la sonde de disponibilité du collecteur, son injection et sa vidange, et la lecture des timings de navigation), si bien que ces scripts sont les mêmes que ceux exécutés par les adaptateurs JavaScript. Un backend que vous démarrez vous-même ou auquel vous vous connectez avec `DEVTOOLS_PORT` ou `DEVTOOLS_BACKEND_CMD` doit être au moins aussi récent que la version épinglée de l'adaptateur : face à un backend plus ancien, l'exécution émet un avertissement et continue avec le rejeu du DOM et les timings de navigation désactivés. Voir [exécuter le backend seul](/docs/devtools/dashboard#running-the-backend-on-its-own) si vous préférez le gérer vous-même, ou pointez `DEVTOOLS_PORT` vers un backend que vous exécutez déjà, auquel cas aucun Node local n'est nécessaire.
 
-### Assertions
+### Assertions {#assertions-1}
 
 Les instructions `assert` réussies et échouées apparaissent comme des lignes portant **expected** et **actual**, et les échecs arrivent dans l'onglet Errors. En Python, `assert` est une instruction et non un appel : contrairement au patch de `node:assert` de l'adaptateur Node, il n'y a donc rien à envelopper - le résultat provient de l'exécuteur.
 
@@ -474,7 +474,7 @@ DevTools.configure({
 
 La liaison du port du backend, la fenêtre d'UI et l'option `screencast` sont toutes ignorées en mode trace. Pour la référence complète des fonctionnalités (contenu de l'artefact, visionneuse, tests mobiles, quand choisir `zip` ou `ndjson-directory`), voir la [page Trace Mode](/docs/devtools/wdio/trace-mode).
 
-### Artefacts par test et rétention
+### Artefacts par test et rétention {#per-test-artifacts-and-retention}
 
 Avec `traceGranularity: 'test'`, chaque test obtient son propre dossier d'artefacts, et `tracePolicy` décide lesquels sont conservés (par exemple `retain-on-failure`). Dans ce mode, vous pouvez aussi capturer un `screenshot` (PNG) et une `video` (`.webm`) par test, et activer une `filmstrip` dense enregistrée dans la trace pour un parcours image par image. Lorsqu'un adaptateur d'exécuteur `allure-js-commons` est actif, les traces / captures d'écran / vidéos par test sont jointes en ligne au rapport Allure (et `emitArtifactsManifest` s'active automatiquement) ; sinon, elles sont écrites dans `test-results/` et enregistrées dans le manifeste.
 
@@ -597,7 +597,7 @@ Il n'existe pas de flag pour « trace désactivée », c'est donc `-o devtools_t
 </TabItem>
 </Tabs>
 
-### Visualiser la trace
+### Visualiser la trace {#viewing-the-trace}
 
 Ouvrez n'importe quel `.zip` de trace dans le player officiel — la même UI DevTools dans un mode **player** dédié :
 
@@ -615,7 +615,7 @@ La trace utilise un schéma NDJSON portable, donc le même `.zip` (ou répertoir
 
 Pour ouvrir une trace sans rien installer, ou pour partager un lien vers l'une d'elles, utilisez le [player hébergé](/docs/devtools/trace-player#hosted-player) sur [trace.webdriver.io](https://trace.webdriver.io) : il analyse le zip dans l'onglet de votre navigateur sans rien téléverser, ouvre un zip depuis une URL avec `?trace=<url>`, et un [lien](/docs/devtools/trace-player#links) peut indiquer l'action et l'onglet à ouvrir.
 
-## API publique
+## API publique {#public-api}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -661,7 +661,7 @@ Sous pytest, le plugin pilote tout cela à partir de `--devtools` / `--devtools-
 </TabItem>
 </Tabs>
 
-## Exemples
+## Exemples {#examples}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -691,7 +691,7 @@ Les exemples Python se trouvent dans [`examples/selenium-py/`](https://github.co
 </TabItem>
 </Tabs>
 
-## Fonctionnalités
+## Fonctionnalités {#features}
 
 L'adaptateur Selenium offre la même expérience d'UI DevTools que WebdriverIO, dans les deux langages. Chaque fonctionnalité ci-dessous est capturée automatiquement sans configuration spécifique — le `DevTools.configure({})` de base en JavaScript, ou `pytest --devtools` en Python. La console et le réseau sont transmis via les handlers BiDi de Selenium, avec un repli sur un collecteur injecté en JavaScript. Les liens mènent à la référence complète de chaque fonctionnalité.
 
@@ -716,7 +716,7 @@ En Python, la sortie propre à l'exécution arrive aussi dans l'onglet Console :
 
 En Python, le screencast ne nécessite aucune configuration : Chrome transmet les images via CDP, les autres navigateurs se rabattent sur la capture d'écran de chaque commande, et l'encodage du `.webm` nécessite `ffmpeg` dans le `PATH`. En mode trace, ces mêmes images deviennent la filmstrip dense de l'archive au lieu d'un `.webm`, donc rien n'est encodé et `ffmpeg` n'est pas nécessaire ; sans flux poussé, cette filmstrip est construite à partir des captures d'écran des commandes capturées, plus les interrogations d'attente et les lectures au plus toutes les 200 ms (voir [Mode trace](#trace-mode)).
 
-## Fonctionnement
+## Fonctionnement {#how-it-works}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -750,13 +750,13 @@ Le **flux de mutations DOM** provient du même collecteur côté navigateur qu'e
 </TabItem>
 </Tabs>
 
-## Mobile (Appium)
+## Mobile (Appium) {#mobile-appium}
 
 Les sessions Appium sont capturées en mode live et en mode trace, dans les deux langages. Une session de navigateur mobile est capturée comme une session desktop ; une application native obtient les commandes, les captures d'écran et les données d'éléments à partir de l'arbre XML de la plateforme, sans DOM : en mode trace, la liste d'éléments et l'arbre d'accessibilité de chaque action sont construits à partir du source de la page de l'application, lu à côté de sa capture d'écran, ce qui représente sur iOS l'essentiel du coût de la capture. L'adaptateur Python envoie le source de la page au backend du tableau de bord, qui les construit lors de l'écriture de la trace. Cet adaptateur se base sur les capabilities de démarrage, donc la partie webview d'une application hybride est capturée comme si elle était toujours native (seul le service WebdriverIO suit les changements de contexte).
 
 Essayez-le avec `pnpm demo:selenium:mobile` (JavaScript) ou `pnpm demo:python:mobile` (Python), lancé depuis la racine d'un checkout construit du dépôt devtools (étapes de configuration dans [Exécuter un exemple](/docs/devtools/mobile#running-an-example)). `DEVTOOLS_MOBILE_PLATFORM=ios` exécute la spec iOS, et `DEVTOOLS_MOBILE=web` pilote le navigateur de l'appareil. Les prérequis se trouvent dans [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md) ; voir la [page Tests mobiles](/docs/devtools/mobile) pour la référence mobile complète. Le réseau d'une application native est capturé lorsque la session définit `appium:intercept: true` et qu'Appium exécute le plugin appium-interceptor ; voir [Réseau des applications natives](/docs/devtools/mobile#native-app-network).
 
-## Limitations
+## Limitations {#limitations}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>

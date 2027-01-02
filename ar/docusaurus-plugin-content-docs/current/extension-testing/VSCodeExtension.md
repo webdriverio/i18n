@@ -13,7 +13,7 @@ description: "اختبر إضافات VS Code من البداية إلى الن�
 - 🌐 أو تقديم VSCode من خادم ليتم الوصول إليه من أي متصفح لاختبار إضافات الويب
 - 📔 تهيئة كائنات الصفحة (page objects) بمحددات تتوافق مع إصدار VSCode الخاص بك
 
-## البدء
+## البدء {#getting-started}
 
 لإنشاء مشروع WebdriverIO جديد، نفّذ:
 
@@ -23,7 +23,7 @@ npm create wdio@latest ./
 
 سيرشدك معالج التثبيت خلال العملية. تأكد من اختيار _"VS Code Extension Testing"_ عندما يسألك عن نوع الاختبار الذي ترغب في إجرائه، وبعد ذلك احتفظ بالإعدادات الافتراضية أو عدّلها حسب تفضيلاتك.
 
-## مثال على الإعدادات
+## مثال على الإعدادات {#example-configuration}
 
 لاستخدام الخدمة، تحتاج إلى إضافة `vscode` إلى قائمة الخدمات الخاصة بك، متبوعة اختياريًا بكائن إعدادات. سيؤدي هذا إلى جعل WebdriverIO يقوم بتنزيل ملفات VSCode التنفيذية المحددة وإصدار Chromedriver المناسب:
 
@@ -72,7 +72,7 @@ export const config = {
 
 _ملاحظة:_ عند اختبار إضافات الويب، يمكنك فقط الاختيار بين `stable` أو `insiders` كقيمة لـ `browserVersion`.
 
-### إعداد TypeScript
+### إعداد TypeScript {#typescript-setup}
 
 في ملف `tsconfig.json` الخاص بك، تأكد من إضافة `wdio-vscode-service` إلى قائمة الأنواع:
 
@@ -92,7 +92,7 @@ _ملاحظة:_ عند اختبار إضافات الويب، يمكنك فقط 
 }
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 يمكنك بعد ذلك استخدام التابع `getWorkbench` للوصول إلى كائنات الصفحة الخاصة بالمحددات المتوافقة مع إصدار VSCode الذي تريده:
 
@@ -108,7 +108,7 @@ describe('WDIO VSCode Service', () => {
 
 من هناك يمكنك الوصول إلى جميع كائنات الصفحة باستخدام توابع كائنات الصفحة المناسبة. تعرّف على المزيد حول جميع كائنات الصفحة المتاحة وتوابعها في [توثيق كائنات الصفحة](https://webdriverio-community.github.io/wdio-vscode-service/).
 
-### الوصول إلى واجهات برمجة تطبيقات VSCode
+### الوصول إلى واجهات برمجة تطبيقات VSCode {#accessing-vscode-apis}
 
 إذا كنت ترغب في تنفيذ أتمتة معينة من خلال [واجهة برمجة تطبيقات VSCode](https://code.visualstudio.com/api/references/vscode-api)، يمكنك القيام بذلك عن طريق تشغيل أوامر عن بُعد عبر الأمر المخصص `executeWorkbench`. يتيح هذا الأمر تنفيذ التعليمات البرمجية عن بُعد من اختبارك داخل بيئة VSCode ويمكّنك من الوصول إلى واجهة برمجة تطبيقات VSCode. يمكنك تمرير معاملات عشوائية إلى الدالة والتي سيتم تمريرها بعد ذلك إلى داخل الدالة. سيتم دائمًا تمرير الكائن `vscode` كوسيط أول تليه معاملات الدالة الخارجية. لاحظ أنه لا يمكنك الوصول إلى المتغيرات خارج نطاق الدالة لأن دالة الاستدعاء (callback) يتم تنفيذها عن بُعد. إليك مثال:
 
@@ -124,7 +124,7 @@ console.log(await notifs[0].getMessage()) // المخرجات: "I am an API call
 
 للاطلاع على التوثيق الكامل لكائنات الصفحة، راجع [التوثيق](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). يمكنك العثور على أمثلة استخدام متنوعة في [مجموعة اختبارات هذا المشروع](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
-## مزيد من المعلومات
+## مزيد من المعلومات {#more-information}
 
 يمكنك معرفة المزيد حول كيفية إعداد [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) وكيفية إنشاء كائنات صفحة مخصصة في [توثيق الخدمة](/docs/wdio-vscode-service). يمكنك أيضًا مشاهدة المحاضرة التالية لـ [Christian Bromann](https://twitter.com/bromann) بعنوان [_اختبار إضافات VSCode المعقدة بقوة معايير الويب_](https://www.youtube.com/watch?v=PhGNTioBUiU):
 

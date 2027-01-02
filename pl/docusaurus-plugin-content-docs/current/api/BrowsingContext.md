@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Uzyskiwanie kontekstu przeglądania
+## Uzyskiwanie kontekstu przeglądania {#get-a-browsing-context}
 
 | Wywołanie | Zwraca |
 | --- | --- |
@@ -39,7 +39,7 @@ Zachowaj obiekt i wywołuj na nim polecenia. Nie istnieje „bieżąca” karta 
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## Sesje WebDriver BiDi i Classic
+## Sesje WebDriver BiDi i Classic {#webdriver-bidi-and-classic-sessions}
 
 Konteksty przeglądania wymagają sesji WebDriver BiDi, która od wersji v10 jest domyślna dla Chrome, Edge i Firefox. W sesji WebDriver Classic, np. z Appium lub Safari, istnieje tylko bieżący kontekst sesji. W takim przypadku:
 
@@ -48,7 +48,7 @@ Konteksty przeglądania wymagają sesji WebDriver BiDi, która od wersji v10 jes
 
 Sprawdzaj `browser.isBidi`, gdy ten sam kod działa w obu rodzajach sesji.
 
-## Właściwości
+## Właściwości {#properties}
 
 | Nazwa | Typ | Szczegóły |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ Sprawdzaj `browser.isBidi`, gdy ten sam kod działa w obu rodzajach sesji.
 | `isBidi` | `Boolean` | Czy sesja używa WebDriver BiDi. |
 | `isMobile` | `Boolean` | Czy sesja automatyzuje urządzenie mobilne. |
 
-## Metody
+## Metody {#methods}
 
-### Polecenia kontekstu przeglądania
+### Polecenia kontekstu przeglądania {#commands-of-a-browsing-context}
 
 Te polecenia działają na kontekście, na którym zostały wywołane. Każde z nich ma własną stronę dokumentacji.
 
@@ -81,7 +81,7 @@ Te polecenia działają na kontekście, na którym zostały wywołane. Każde z 
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Odczytuje tytuł lub URL dokumentu wyświetlanego w tym kontekście. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Odpowiada na monit użytkownika otwarty w tym kontekście lub odczytuje jego treść. |
 
-### Polecenia przeglądarki wykonywane w kontekście
+### Polecenia przeglądarki wykonywane w kontekście {#browser-commands-that-run-in-a-context}
 
 Są to [polecenia przeglądarki](/docs/api/browser) o tej samej nazwie, stosowane do tego kontekstu zamiast do pierwszego kontekstu sesji. Przyjmują te same argumenty.
 
@@ -117,21 +117,21 @@ Gdy mock obejmujący całą sesję, utworzony przez `browser.mock()`, ma ten sam
 
 Mock karty może czekać na odpowiedź, na przykład z filtrem `statusCode`. W Chrome mock całej sesji odpowiada, gdy odpowiedź nie pasuje do tego filtra. W Firefoksie mock czekający na odpowiedź nie może wysłać treści po wysłaniu żądania. Ustępuje wtedy mockowi całej sesji, który odpowiada wcześniej, a WebdriverIO zapisuje w logach jedno ostrzeżenie dla tego mocka. Zobacz [Który mock odpowiada na żądanie](/docs/api/mock#which-mock-answers-a-request).
 
-### Tylko najwyższy poziom
+### Tylko najwyższy poziom {#top-level-only}
 
 Ramka współdzieli historię, obszar widoku, sieć i emulację ze swoją kartą, dlatego te polecenia wywołane na ramce zwracają błąd `` `<command>` is only available on a top-level browsing context ``. Wywołuj je na karcie: `frame.parent`, aż `parent` będzie `undefined`, lub na kontekście, na którym wywołano `frame()`.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### Niedostępne w kontekście przeglądania
+### Niedostępne w kontekście przeglądania {#not-available-on-a-browsing-context}
 
 Polecenia sesji, takie jak `deleteSession`, `newWindow` czy `browsingContexts`, są dostępne tylko w [obiekcie przeglądarki](/docs/api/browser). Dotyczy to również poleceń niestandardowych: [`addCommand`](/docs/customcommands) i `overwriteCommand` zwracają błąd w kontekście – rejestruj je na `browser`.
 
-### Zdarzenia
+### Zdarzenia {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` i `removeAllListeners` rejestrują nasłuchiwacze na przeglądarce, więc zdarzenia dotyczą całej sesji. Na przykład zdarzenie [`dialog`](/docs/api/dialog) jest wywoływane dla monitu w dowolnej karcie lub ramce.
 
-## Elementy kontekstu przeglądania
+## Elementy kontekstu przeglądania {#elements-of-a-browsing-context}
 
 Element uzyskany przez kontekst należy do tego kontekstu. Polecenia elementu, takie jak `click`, `setValue` czy `getText`, są wykonywane w dokumencie tego kontekstu, również gdy jest to karta w tle lub ramka. Są zgodne ze specyfikacją WebDriver, podobnie jak sterowniki, więc zwracają te same wyniki i te same błędy (np. `element click intercepted`) co dla elementu strony na pierwszym planie. `getComputedRole` i `getComputedLabel` zwracają błąd dla elementu kontekstu innego niż pierwszy kontekst sesji.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // wypisuje: "BOTTOM"
 ```
 
-## Rozwiązywanie problemów
+## Rozwiązywanie problemów {#troubleshooting}
 
 | Błąd | Przyczyna i rozwiązanie |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // wypisuje: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Rejestruj polecenia niestandardowe na `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | Strona zawierająca ramkę przeszła do innego adresu. Pobierz ramkę ponownie za pomocą `frame()` na nowej stronie. |
 
-## Powiązane
+## Powiązane {#related}
 
 - [Obiekt Browser](/docs/api/browser)
 - [Migracja do v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

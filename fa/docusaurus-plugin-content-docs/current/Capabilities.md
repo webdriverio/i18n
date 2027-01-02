@@ -12,17 +12,17 @@ description: "قابلیت‌ها را تعریف کنید تا مرورگر ی�
 
 :::
 
-## قابلیت‌های سفارشی
+## قابلیت‌های سفارشی {#custom-capabilities}
 
 در حالی که تعداد قابلیت‌های از پیش تعریف‌شده بسیار کم است، همه می‌توانند قابلیت‌های سفارشی را که مختص درایور اتوماسیون یا رابط راه دور هستند ارائه داده و بپذیرند:
 
-### افزونه‌های قابلیت مختص مرورگر
+### افزونه‌های قابلیت مختص مرورگر {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: افزونه‌های [Chromedriver](https://chromedriver.chromium.org/capabilities)، فقط برای تست در Chrome قابل استفاده است
 - `moz:firefoxOptions`: افزونه‌های [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)، فقط برای تست در Firefox قابل استفاده است
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) برای مشخص کردن محیط هنگام استفاده از EdgeDriver برای تست Chromium Edge
 
-### افزونه‌های قابلیت فروشندگان ابری
+### افزونه‌های قابلیت فروشندگان ابری {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ description: "قابلیت‌ها را تعریف کنید تا مرورگر ی�
 - `LT:Options`: [TestMu AI (Formerly LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - و بسیاری موارد دیگر...
 
-### افزونه‌های قابلیت موتور اتوماسیون
+### افزونه‌های قابلیت موتور اتوماسیون {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - و بسیاری موارد دیگر...
 
-### قابلیت‌های WebdriverIO برای مدیریت گزینه‌های درایور مرورگر
+### قابلیت‌های WebdriverIO برای مدیریت گزینه‌های درایور مرورگر {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO نصب و اجرای درایور مرورگر را برای شما مدیریت می‌کند. WebdriverIO از یک قابلیت سفارشی استفاده می‌کند که به شما اجازه می‌دهد پارامترهایی را به درایور ارسال کنید.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 گزینه‌های خاصی که هنگام راه‌اندازی Chromedriver به آن ارسال می‌شوند.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 گزینه‌های خاصی که هنگام راه‌اندازی Geckodriver به آن ارسال می‌شوند. برای مثال، `profileRoot` پوشه‌ای است که Geckodriver پروفایل موقت Firefox را در آن ایجاد می‌کند. در Windows در GitHub Actions، WebdriverIO آن را روی `RUNNER_TEMP` تنظیم می‌کند؛ به [Firefox on Windows runners](githubactions#firefox-on-windows-runners) مراجعه کنید.
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 گزینه‌های خاصی که هنگام راه‌اندازی Edgedriver به آن ارسال می‌شوند.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 گزینه‌های خاصی که هنگام راه‌اندازی Safari به آن ارسال می‌شوند.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ WebdriverIO نصب و اجرای درایور مرورگر را برای شما 
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ specها را برای اجرای تست در آن مرورگر/قابلیت ت�
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ specها را از اجرای تست برای آن مرورگر/قابلیت م�
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ specها را از اجرای تست برای آن مرورگر/قابلیت م�
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome و Edge نسخه‌های 137 تا 156 پس از هر پیام BiDi بز�
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Chrome و Edge نسخه‌های 137 تا 156 پس از هر پیام BiDi بز�
 
 </Option>
 
-#### استفاده از Chromium مربوط به Playwright
+#### استفاده از Chromium مربوط به Playwright {#use-playwrights-chromium}
 
 با نصب `playwright-core` و دانلود مرورگر آن (`npx playwright-core install chromium`)، باینری Chrome را به Chromium نصب‌شده توسط Playwright اشاره دهید:
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 در Windows، WebdriverIO نمی‌تواند نسخه این باینری را بخواند، بنابراین Chromedriver مربوط به Chrome نصب‌شده شما را در صورت وجود انتخاب می‌کند، در غیر این صورت آخرین نسخه پایدار را. برای دریافت Chromedriver منطبق، `browserVersion` را روی نسخه‌ای که `npx playwright-core install --dry-run chromium` چاپ می‌کند تنظیم کنید، برای مثال `browserVersion: '160.0.8195.19'`.
 
-#### گزینه‌های رایج درایور
+#### گزینه‌های رایج درایور {#common-driver-options}
 
 در حالی که همه درایورها پارامترهای متفاوتی برای پیکربندی ارائه می‌دهند، برخی موارد رایج وجود دارند که WebdriverIO آن‌ها را درک کرده و برای راه‌اندازی درایور یا مرورگر شما استفاده می‌کند:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ export const config: WebdriverIO.Config = {
 
 :::
 
-#### میزبان سفارشی دانلود درایور
+#### میزبان سفارشی دانلود درایور {#custom-driver-download-host}
 
 اگر CDNهای عمومی درایور از محیط شما قابل دسترسی نیستند، برای مثال به این دلیل که تست‌های خود را پشت یک پراکسی سازمانی اجرا می‌کنید یا درایورها را در یک رجیستری artifact داخلی آینه (mirror) می‌کنید، می‌توانید با استفاده از متغیرهای محیطی زیر دانلود را به یک میزبان سفارشی هدایت کنید:
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### گزینه‌های درایور مختص مرورگر
+#### گزینه‌های درایور مختص مرورگر {#browser-specific-driver-options}
 
 برای انتقال گزینه‌ها به درایور می‌توانید از قابلیت‌های سفارشی زیر استفاده کنید:
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-## قابلیت‌های ویژه برای موارد استفاده خاص
+## قابلیت‌های ویژه برای موارد استفاده خاص {#special-capabilities-for-specific-use-cases}
 
 این فهرستی از مثال‌هاست که نشان می‌دهد برای دستیابی به یک مورد استفاده خاص، کدام قابلیت‌ها باید اعمال شوند.
 
-### اجرای مرورگر به صورت Headless
+### اجرای مرورگر به صورت Headless {#run-browser-headless}
 
 اجرای یک مرورگر headless به معنای اجرای یک نمونه مرورگر بدون پنجره یا رابط کاربری است. این بیشتر در محیط‌های CI/CD استفاده می‌شود که در آن‌ها از نمایشگر استفاده نمی‌شود. برای اجرای یک مرورگر در حالت headless، قابلیت‌های زیر را اعمال کنید:
 
@@ -409,7 +409,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-### خودکارسازی کانال‌های مختلف مرورگر
+### خودکارسازی کانال‌های مختلف مرورگر {#automate-different-browser-channels}
 
 اگر می‌خواهید نسخه‌ای از مرورگر را تست کنید که هنوز به صورت پایدار منتشر نشده است، برای مثال Chrome Canary، می‌توانید این کار را با تنظیم قابلیت‌ها و اشاره به مرورگری که می‌خواهید راه‌اندازی کنید انجام دهید، برای مثال:
 
@@ -537,7 +537,7 @@ WebdriverIO به طور خودکار نسخه درایور مورد نظر را 
 </TabItem>
 </Tabs>
 
-## گسترش قابلیت‌های سفارشی
+## گسترش قابلیت‌های سفارشی {#extend-custom-capabilities}
 
 اگر می‌خواهید مجموعه قابلیت‌های خود را تعریف کنید تا برای مثال داده‌های دلخواهی را برای استفاده در تست‌های مربوط به آن قابلیت خاص ذخیره کنید، می‌توانید این کار را برای مثال با تنظیم زیر انجام دهید:
 

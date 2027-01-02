@@ -58,7 +58,7 @@ export const config = {
 
 Vous pouvez également publier le reporter sur NPM afin que tout le monde puisse l'utiliser. Nommez le package comme les autres reporters `wdio-<reportername>-reporter`, et ajoutez-lui des mots-clés comme `wdio` ou `wdio-reporter`.
 
-## Gestionnaire d'événements
+## Gestionnaire d'événements {#event-handler}
 
 Vous pouvez enregistrer un gestionnaire d'événements pour plusieurs événements déclenchés pendant les tests. Tous les gestionnaires suivants recevront des payloads contenant des informations utiles sur l'état et la progression en cours.
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## Reporters et tests parallèles
+## Reporters et tests parallèles {#reporters-and-parallel-tests}
 
 Avec les [tests parallèles dans un fichier de spec](./ParallelTests.md), les tests d'un même fichier de spec se chevauchent : le `onTestStart` d'un test peut arriver avant le `onTestEnd` d'un autre, et les commandes de différents tests s'entremêlent. `WDIOReporter` gère cela pour vous. En mode parallèle, les événements du framework transportent deux champs supplémentaires :
 
@@ -187,7 +187,7 @@ Les hooks `afterEach` et `after` d'un test parallèle s'exécutent après son `t
 
 :::
 
-### Unités
+### Unités {#units}
 
 Une unité est un test ou un scénario avec toutes ses tentatives. En mode parallèle, une unité est un contexte de navigation, de son premier événement jusqu'à `context:end`. Dans une exécution séquentielle, une unité est un test, ou un scénario Cucumber (au niveau des steps, la suite du scénario). L'unité est la clé à utiliser pour l'état par test d'un reporter, dans les deux modes.
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### Helpers d'arbre
+### Helpers d'arbre {#tree-helpers}
 
 Le reporter conserve la suite de chaque objet stats. Utilisez ces méthodes pour lire l'arbre sans avoir à tenir votre propre comptabilité :
 
@@ -254,11 +254,11 @@ Le reporter conserve la suite de chaque objet stats. Utilisez ces méthodes pour
 - `this.pathOf(stats)` : les suites au-dessus des stats, de la plus externe à la plus interne, sans la suite racine.
 - `this.depthOf(stats)` : le nombre de ces suites.
 
-### Propriétaire d'un log et d'une commande
+### Propriétaire d'un log et d'une commande {#owner-of-a-log-and-a-command}
 
 Pour un log sans événement, `getContextTest()` ne renvoie pas toujours son propriétaire. Dans un hook, elle peut renvoyer `undefined` ou le test qui a démarré en dernier. Appelez `this.getContextOwner()` pour obtenir les stats qui possèdent la sortie de l'appelant : le test de son contexte parallèle, sinon le hook ouvert de ce contexte (avant son test, et après un `suite:retry` jusqu'à ce que la tentative suivante démarre un step), sinon le hook `beforeAll` / `afterAll` ouvert qui possède un `hookKind` et aucun contexte, sinon, dans un scénario Cucumber séquentiel avant son premier step, le hook ouvert (avec un `hookKind`) de ce scénario. S'il n'y a pas de contexte dans une exécution parallèle et qu'aucun test parallèle ne s'exécute, le propriétaire est le dernier test de l'unité ouverte en dernier, et non le test qui a démarré en dernier. Dans tous les autres cas, c'est la même chose que `getContextTest()`. Le comportement de `getContextTest()` et de `getContextId()` ne change pas.
 
-### Hooks
+### Hooks {#hooks}
 
 Les frameworks peuvent envoyer ces champs sur un hook. Un framework qui n'envoie pas de `hookKind` conserve les anciennes règles de propriété du reporter, qui utilisent le titre du hook. Si vous écrivez un adaptateur pour un framework, envoyez `hookKind` pour bénéficier des nouvelles règles.
 
@@ -272,7 +272,7 @@ Les frameworks peuvent envoyer ces champs sur un hook. Un framework qui n'envoie
 - `test.file` : le chemin du fichier de spec du test (le fichier de feature pour Cucumber), lorsque le framework l'envoie (c'est le cas de Mocha, Jasmine, Cucumber et Vitest). Avec des fichiers de spec groupés, chaque test Mocha en dehors de tout `describe()` a son propre fichier de spec. Un test Jasmine en dehors de tout `describe()` n'a pas de fichier.
 - `hookStats.state` : le reporter de base définit `'failed'` lorsque le hook a échoué, ou `'skipped'` lorsque le framework a ignoré le hook (`this.skip()` de Mocha, résultat de hook Cucumber `SKIPPED`). Un hook réussi conserve `undefined`. Un reporter peut définir `'passed'` sur ses propres stats (c'est ce que fait `AllureReporter`). Chaque reporter possède ses propres `HookStats`.
 
-### Nom du navigateur
+### Nom du navigateur {#browser-name}
 
 `runner.capabilities` sont les capabilities de la session (dans une exécution multi-remote, une map associant les noms des instances à leurs capabilities). Pour afficher le navigateur utilisé, utilisez `getBrowserNames(runner.capabilities, runner.isMultiRemote)` (un export de `@wdio/reporter`). Elle renvoie un nom pour chaque session, dans l'ordre des instances multi-remote : le résultat de `getBrowserName(caps)` (le navigateur, sinon l'app Appium), sinon le nom de l'appareil Appium. Une session ne possédant aucun de ces éléments n'a pas d'entrée. Si votre reporter possède une option pour le nom du navigateur, affichez cette option lorsque l'utilisateur la définit, sinon ces noms. Pour mettre les capabilities dans un nom de fichier ou un nom de package, utilisez `sanitizeCaps(caps)` : elle renvoie une chaîne de capabilities. Pour obtenir les capabilities de chaque session avec le nom de son instance multi-remote, utilisez `getSessions(runner.capabilities, runner.isMultiRemote)` : elle renvoie `{ name?, capabilities }[]` (`name` n'est défini que dans une exécution multi-remote), déballe `alwaysMatch`, et conserve une instance multi-remote sans capabilities avec son nom et des capabilities vides. Pour afficher une session mobile avec son appareil et sa plateforme, utilisez `getSessionNames(runner.capabilities, runner.isMultiRemote)` : elle ajoute ` on <device> (<platform> <version>)` au nom, par exemple `MyApp.app on iPhone 17 (iOS 18.2)`, et laisse un navigateur de bureau tel quel.
 
@@ -284,7 +284,7 @@ L'API des unités, `getBrowserNames`, `getSessionNames`, `getSessions`, `sanitiz
 
 :::
 
-## Attendre jusqu'à `isSynchronised`
+## Attendre jusqu'à `isSynchronised` {#wait-until-issynchronised}
 
 Si votre reporter doit exécuter des opérations asynchrones pour rapporter les données (par ex. l'upload de fichiers de log ou d'autres ressources), vous pouvez surcharger la méthode `isSynchronised` dans votre reporter personnalisé pour que le runner WebdriverIO attende jusqu'à ce que vous ayez tout traité. Un exemple est visible dans le [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts) :
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 De cette façon, le runner attendra que toutes les informations de log aient été uploadées.
 
-## Publier le reporter sur NPM
+## Publier le reporter sur NPM {#publish-reporter-on-npm}
 
 Pour que le reporter soit plus facile à utiliser et à découvrir par la communauté WebdriverIO, veuillez suivre ces recommandations :
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### Ajouter le service publié au CLI WDIO et à la documentation
+### Ajouter le service publié au CLI WDIO et à la documentation {#add-published-service-to-wdio-cli-and-docs}
 
 Nous apprécions vraiment chaque nouveau plugin qui pourrait aider d'autres personnes à mieux exécuter leurs tests ! Si vous avez créé un tel plugin, pensez à l'ajouter à notre CLI et à notre documentation pour qu'il soit plus facile à trouver.
 

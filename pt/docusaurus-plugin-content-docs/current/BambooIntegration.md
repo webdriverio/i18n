@@ -45,7 +45,7 @@ Os relatórios serão semelhantes para todos os frameworks e você pode usar qua
 
 A esta altura, acreditamos que você já tenha os testes escritos, os resultados sejam gerados na pasta ```./testresults/``` e seu Bamboo esteja em funcionamento.
 
-## Integre seus testes no Bamboo
+## Integre seus testes no Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Abra seu projeto no Bamboo
     > Crie um novo plano, vincule seu repositório (certifique-se de que ele sempre aponte para a versão mais recente do seu repositório) e crie seus estágios
@@ -72,15 +72,15 @@ A esta altura, acreditamos que você já tenha os testes escritos, os resultados
 
 Depois que essa *ciência de foguetes* acima estiver concluída, habilite o plano e execute-o. Sua saída final será assim:
 
-## Teste bem-sucedido
+## Teste bem-sucedido {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Teste com falha
+## Teste com falha {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Com falha e corrigido
+## Com falha e corrigido {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

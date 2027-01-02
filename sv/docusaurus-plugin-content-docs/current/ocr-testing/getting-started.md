@@ -4,7 +4,7 @@ title: Kom igång
 description: "Installera och konfigurera @wdio/ocr-service, konfigurera TypeScript-stöd och justera alternativ för kontrast, bildmapp och språk."
 ---
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att ha `@wdio/ocr-service` som ett beroende i din `package.json`.
 
@@ -27,7 +27,7 @@ För installationsfrågor/fel med Tesseract, vänligen hänvisa till
 [Tesseract](https://github.com/tesseract-ocr/tesseract)-projektet.
 :::
 
-## Typescript-stöd
+## Typescript-stöd {#typescript-support}
 
 Se till att du lägger till `@wdio/ocr-service` i din konfigurationsfil `tsconfig.json`.
 
@@ -39,7 +39,7 @@ Se till att du lägger till `@wdio/ocr-service` i din konfigurationsfil `tsconfi
 }
 ```
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 För att använda tjänsten behöver du lägga till `ocr` i din services-array i `wdio.conf.ts`
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### Konfigurationsalternativ
+### Konfigurationsalternativ {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 Ju högre kontrast, desto mörkare bild och vice versa. Detta kan hjälpa till att hitta text i en bild. Den accepterar värden mellan `-1` och `1`.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ Om du anger en anpassad `imagesFolder` kommer tjänsten automatiskt att lägga t
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Språket som Tesseract ska känna igen. Mer information finns [här](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) och de språk som stöds finns [här](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-## Loggar
+## Loggar {#logs}
 
 Den här modulen lägger automatiskt till extra loggar i WebdriverIO-loggarna. Den skriver till `INFO`- och `WARN`-loggarna med namnet `@wdio/ocr-service`.
 Exempel finns nedan.

@@ -25,7 +25,7 @@ export const config = {
 
 Điều này giúp bạn dễ dàng gỡ lỗi JavaScript, theo dõi hành vi của ứng dụng và xem các hoạt động nội bộ của WebDriverIO trong quá trình thực thi kiểm thử.
 
-## Demo
+## Demo {#demo}
 
-### >_ Nhật ký Console
+### >_ Nhật ký Console {#_-console-logs}
 ![Console Logs](/img/devtools/console-logs.gif)

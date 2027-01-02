@@ -28,7 +28,7 @@ import TabItem from '@theme/TabItem';
 
 VSCode v1.86からは、設定なしでChromedriverをインストールするために`webdriverio` v8.14以降を使用する必要があります。以前のバージョンのVSCodeをテストする必要がある場合は、下記の[Chromedriver設定](#chromedriver)セクションを参照してください。
 
-## インストール
+## インストール {#installation}
 
 新しいWebdriverIOプロジェクトを開始するには、以下を実行します：
 
@@ -42,7 +42,7 @@ npm create wdio ./
 
 `WebdriverIO`のインストール方法について詳しくは、[プロジェクトドキュメント](https://webdriver.io/docs/gettingstarted)をご確認ください。
 
-## 設定例
+## 設定例 {#example-configuration}
 
 このサービスを使用するには、サービスのリストに`vscode`を追加し、必要に応じて設定オブジェクトを続けて指定します。これにより、WebdriverIOは指定されたVSCodeバイナリと適切なChromedriverバージョンをダウンロードします：
 
@@ -90,7 +90,7 @@ export const config = {
 
 _注意：_ Web拡張機能をテストする場合、`browserVersion`として`stable`または`insiders`のみを選択できます。
 
-### TypeScript設定
+### TypeScript設定 {#typescript-setup}
 
 `tsconfig.json`で、`wdio-vscode-service`をタイプのリストに追加してください：
 
@@ -111,7 +111,7 @@ _注意：_ Web拡張機能をテストする場合、`browserVersion`として`
 }
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 `getWorkbench`メソッドを使用して、希望するVSCodeバージョンに対応するロケーターのページオブジェクトにアクセスできます：
 
@@ -125,7 +125,7 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-### VSCode APIへのアクセス
+### VSCode APIへのアクセス {#accessing-vscode-apis}
 
 [VSCode API](https://code.visualstudio.com/api/references/vscode-api)を通じて特定の自動化を実行したい場合は、カスタム`executeWorkbench`コマンドを使用してリモートコマンドを実行できます。このコマンドを使用すると、テストからVSCode環境内でコードをリモート実行し、VSCode APIにアクセスできます。関数に任意のパラメータを渡すと、それらが関数に伝播されます。`vscode`オブジェクトは、常に外部関数パラメータに続く最初の引数として渡されます。コールバックはリモートで実行されるため、関数スコープ外の変数にはアクセスできないことに注意してください。例：
 
@@ -141,38 +141,38 @@ console.log(await notifs[0].getMessage()) // 出力: "I am an API call!"
 
 ページオブジェクトの完全なドキュメントは、[docs](https://webdriverio-community.github.io/wdio-vscode-service/modules.html)をご確認ください。さまざまな使用例は、この[プロジェクトのテストスイート](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs)で確認できます。
 
-## 設定
+## 設定 {#configuration}
 
 サービス設定を通じて、VSCodeのバージョンやユーザー設定を管理できます：
 
-### サービスオプション
+### サービスオプション {#service-options}
 
 サービスオプションは、テスト環境をセットアップするためにサービスが必要とするオプションです。
 
-#### `cachePath`
+#### `cachePath` {#cachepath}
 
 VSCodeバンドルの再ダウンロードを避けるためのキャッシュパスを定義します。これはCI/CDでテスト実行ごとにVSCodeを再ダウンロードしないようにするのに役立ちます。
 
 タイプ: `string`<br />
 デフォルト: `process.cwd()`
 
-### VSCode機能（`wdio:vscodeOptions`）
+### VSCode機能（`wdio:vscodeOptions`） {#vscode-capabilities-wdiovscodeoptions}
 
 VSCodeを通じてテストを実行するには、`browserName`として`vscode`を定義する必要があります。`browserVersion`機能を提供することでVSCodeバージョンを指定できます。カスタムVSCodeオプションは、カスタム`wdio:vscodeOptions`機能内で定義されます。オプションは以下の通りです：
 
-#### `binary`
+#### `binary` {#binary}
 
 ローカルにインストールされたVSCodeインストールへのパス。このオプションが提供されていない場合、サービスは指定された`browserVersion`（または指定がない場合は`stable`）に基づいてVSCodeをダウンロードします。
 
 タイプ: `string`
 
-#### `extensionPath`
+#### `extensionPath` {#extensionpath}
 
 テストしたい拡張機能のディレクトリを定義します。
 
 タイプ: `string`
 
-#### `storagePath`
+#### `storagePath` {#storagepath}
 
 VS Codeがすべてのデータを保存するカスタムロケーションを定義します。これは内部VS Codeディレクトリのルートであり、以下のようなディレクトリが含まれます（一部）
 * **user-data-dir**: すべてのユーザー設定（グローバル設定）、拡張機能ログなどが保存されるディレクトリ。
@@ -182,26 +182,26 @@ VS Codeがすべてのデータを保存するカスタムロケーションを�
 
 タイプ: `string`
 
-#### `userSettings`
+#### `userSettings` {#usersettings}
 
 VSCodeに適用するカスタムユーザー設定を定義します。
 
 タイプ: `Record<string, number | string | object | boolean>`<br />
 デフォルト: `{}`
 
-#### `workspacePath`
+#### `workspacePath` {#workspacepath}
 
 特定のワークスペース用にVSCodeを開きます。提供されていない場合、VSCodeはワークスペースを開かずに起動します。
 
 タイプ: `string`
 
-#### `filePath`
+#### `filePath` {#filepath}
 
 特定のファイルを開いた状態でVSCodeを開きます。
 
 タイプ: `string`
 
-#### `vscodeArgs`
+#### `vscodeArgs` {#vscodeargs}
 
 オブジェクトとしての追加の起動引数。例：
 
@@ -218,14 +218,14 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 タイプ: `Record<string, string | boolean>`<br />
 デフォルト: [`constants.ts#L5-L14`](https://github.com/webdriverio-community/wdio-vscode-service/blob/196a69be3ac2fb82d9c7e4f19a2a1c8ccbaec1e2/src/constants.ts#L5-L14)を参照
 
-#### `verboseLogging`
+#### `verboseLogging` {#verboselogging}
 
 trueに設定すると、サービスは拡張機能ホストとコンソールAPIからのVSCode出力をログに記録します。
 
 タイプ: `boolean`<br />
 デフォルト: `false`
 
-#### `vscodeProxyOptions`
+#### `vscodeProxyOptions` {#vscodeproxyoptions}
 
 VSCode APIプロキシ設定は、WebdriverIOがVSCode APIへのアクセスを提供するためにVSCodeワークベンチに接続する方法を定義します。
 
@@ -255,7 +255,7 @@ VSCode APIプロキシ設定は、WebdriverIOがVSCode APIへのアクセスを�
 }
 ```
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 VSCode v1.86からは、設定なしでChromedriverをインストールするために`webdriverio` v8.14以降を使用する必要があります。[簡素化されたブラウザ自動化セットアップ](https://webdriver.io/blog/2023/07/31/driver-management)がすべてを処理します。
 
@@ -273,7 +273,7 @@ VSCode v1.86からは、設定なしでChromedriverをインストールする�
             binary: path.join(cacheDir, 'chromedriver-108.0.5359.71')
 ```
 
-## 独自のPageObjectsを作成する
+## 独自のPageObjectsを作成する {#create-your-own-pageobjects}
 
 このサービスで使用されているコンポーネントを自分のレビューページオブジェクトに再利用できます。まず、すべてのセレクタを定義するファイルを作成します：
 
@@ -332,7 +332,7 @@ describe('my extension', () => {
 })
 ```
 
-## TypeScriptサポート
+## TypeScriptサポート {#typescript-support}
 
 WebdriverIOをTypeScriptで使用する場合は、`tsconfig.json`の`types`に`wdio-vscode-service`を追加してください：
 
@@ -352,7 +352,7 @@ WebdriverIOをTypeScriptで使用する場合は、`tsconfig.json`の`types`に`
 }
 ```
 
-## プロキシサポート
+## プロキシサポート {#proxy-support}
 
 このサービスの初期化中に、ChromeDriverとVSCodeディストリビューションがダウンロードされます。環境変数`HTTPS_PROXY`または`https_proxy`を設定することで、これらのリクエストをプロキシ経由でトンネリングできます。例：
 
@@ -360,7 +360,7 @@ WebdriverIOをTypeScriptで使用する場合は、`tsconfig.json`の`types`に`
 HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 ```
 
-## 参考
+## 参考 {#references}
 
 以下のVS Code拡張機能は`wdio-vscode-service`を使用しています：
 
@@ -370,7 +370,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 - [Nx Console](https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console) (1.2mダウンロード)
 - [inlang – i18n supercharged](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension) (3kダウンロード)
 
-## 貢献
+## 貢献 {#contributing}
 
 プルリクエストを投稿する前に、以下を実行してください：
 
@@ -380,7 +380,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 1. `npm run build`
 1. `npm run test` (または`npm run ci`)
 
-## 詳細情報
+## 詳細情報 {#learn-more}
 
 VSCode拡張機能のテストについてさらに学びたい場合は、[OpenJS World 2022](https://www.youtube.com/watch?v=PhGNTioBUiU)での[Christian Bromann](https://twitter.com/bromann)の講演をご覧ください：
 

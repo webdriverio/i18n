@@ -6,7 +6,7 @@ description: "Felsök Nightwatch.js-tester utan att ändra dem genom att spela u
 
 Ett misslyckat Nightwatch-test talar om vilket kommando eller vilken assertion som gick sönder, men inte hur sidan såg ut, vilken förfrågan som misslyckades eller vad webbläsarkonsolen sa i just det ögonblicket. [WebdriverIO DevTools](/docs/devtools) spelar in allt detta för varje Nightwatch-kommando, med en enda post i din Nightwatch-konfiguration och utan några ändringar i dina testfiler. Använd **live mode** för att följa ett misslyckat test, inspektera varje steg och köra om det på din dator, och **trace mode** för att spara en uppspelningsbar fil med fel i CI. Det fungerar med Nightwatchs `describe`/`it`- och exports-object-gränssnitt samt Cucumber, i webbläsare på dator och mobil och i Appium-appar. En native-app har ingen sida eller webbläsarkonsol, så där spelar DevTools i stället in varje stegs skärmbild och elementträd; se [Mobile Testing](/docs/devtools/mobile).
 
-## Konfigurera DevTools
+## Konfigurera DevTools {#set-up-devtools}
 
 Installera adaptern:
 
@@ -52,7 +52,7 @@ describe('login', function () {
 })
 ```
 
-## Felsök ett misslyckat test på din dator
+## Felsök ett misslyckat test på din dator {#debug-a-failing-test-on-your-machine}
 
 Kör testet som misslyckas:
 
@@ -77,7 +77,7 @@ DevTools-dashboarden öppnas i ett nytt webbläsarfönster och fylls på medan t
 
 `browser.assert`- och `browser.verify`-kontroller, inklusive `.not`-varianter, är egna rader med förväntade och faktiska värden.
 
-## Felsök ett test som passerar lokalt men misslyckas i CI
+## Felsök ett test som passerar lokalt men misslyckas i CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI har ingen skärm att öppna en dashboard på, så spela in en trace i stället. Växla till trace mode endast i CI:
 
@@ -134,7 +134,7 @@ npx show-trace test-results/
 
 Traces maskerar lösenordsfält samt headers `Authorization`, `Cookie` och `Set-Cookie` som standard. Lägg till alternativet [`secrets`](/docs/devtools/dashboard#secret-redaction) för andra värden, till exempel API-tokens, innan du delar en trace.
 
-## Felsök ett instabilt test
+## Felsök ett instabilt test {#debug-a-flaky-test}
 
 Ett instabilt (flaky) test misslyckas vid en körning och passerar vid nästa. Jämför de två körningarna i stället för att läsa två loggar sida vid sida.
 
@@ -142,11 +142,11 @@ På din dator hovrar du över det misslyckade testets rad och klickar på bugg-o
 
 I CI kör Nightwatchs `--retries` om ett test inom samma körning utan att meddela adaptern, så en trace kan inte behållas bara för att ett test behövde ett nytt försök: ett test som misslyckades och sedan passerade räknas som godkänt. För att fånga ett instabilt test i CI behåller du alla traces i de körningar där du letar efter det: utelämna `tracePolicy`, så att trace mode behåller allt, som i den första CI-konfigurationen ovan.
 
-## Lämna över ett fel till en kodagent
+## Lämna över ett fel till en kodagent {#hand-a-failure-to-a-coding-agent}
 
 Varje trace innehåller `transcript.md`, en Markdown-sammanfattning av testets kommandon med deras selektorer, värden och fel. Peka din agent mot det misslyckade testets trace och be den läsa `transcript.md` först, eller klicka på **Copy** på spelarens flik **Transcript** för att klistra in transkriptet och de misslyckade felen i en chatt.
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 **Fliken Network är tom.** Lägg till `'goog:loggingPrefs': { performance: 'ALL' }` i `desiredCapabilities` som visas i konfigurationen. För konsolmeddelanden och nätverksförfrågningar i realtid skickar du även `bidi: true` till `nightwatchDevtools()` med `webSocketUrl: true` i capabilities.
 
@@ -154,7 +154,7 @@ Varje trace innehåller `transcript.md`, en Markdown-sammanfattning av testets k
 
 **Körningen avslutas inte när testerna är klara.** I live mode väntar körningen på att du stänger dashboard-fönstret. Tryck på Ctrl+C för att avsluta den och låta fönstret vara öppet, eller använd trace mode i CI.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Nightwatch DevTools](/docs/devtools/nightwatch): alla alternativ, Cucumber-konfiguration, skärminspelningar och BiDi-insamling.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): vad en trace innehåller och hur granularitet och lagring fungerar.

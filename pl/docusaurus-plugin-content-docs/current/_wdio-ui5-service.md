@@ -19,7 +19,7 @@ Jest używana do testów end-to-end aplikacji internetowych UI5.
 :speech_balloon: [Kanał Slack #wdi5](https://openui5.slack.com/) to miejsce przyjaznych rozmów o `wdi5` napędzanych ciekawością ([link do rejestracji](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/))  
 :mega: śledź [Dyskusje](https://github.com/ui5-community/wdi5/discussions), konto [@\_wdi5\_ na Twitterze](https://twitter.com/_wdi5_) oraz konto [@\_wdi5\_ na FOSStodon](https://fosstodon.org/@_wdi5_), aby być na bieżąco z ogłoszeniami  
 
-## Komitet Sterujący
+## Komitet Sterujący {#steering-committee}
 
 `wdi5` jest zarządzany przez znakomitą grupę osób decydujących o strategii i kolejnych krokach dla narzędzia (w kolejności alfabetycznej według nazwiska):
 
@@ -31,7 +31,7 @@ Jest używana do testów end-to-end aplikacji internetowych UI5.
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### Byli Członkowie Komitetu
+### Byli Członkowie Komitetu {#former-committee-members}
 
 Dziękujemy za towarzyszenie nam w tej podróży! 🏅
 
@@ -39,7 +39,7 @@ Dziękujemy za towarzyszenie nam w tej podróży! 🏅
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - Lipiec 2022..Październik 2022
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - Październik 2022..Październik 2023
 
-## Podziękowania
+## Podziękowania {#credits}
 
 :raised_hands: za udostępnienie infrastruktury dla:
 
@@ -48,7 +48,7 @@ Dziękujemy za towarzyszenie nam w tej podróży! 🏅
 
 (odwołanie do <a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>)
 
-## Licencja
+## Licencja {#license}
 
 Ta praca jest objęta podwójną licencją Apache 2.0 oraz pochodną licencją Beer-ware 🍺. Oficjalną licencją będzie Apache 2.0, ale ostatecznie możesz wybrać jedną z nich, jeśli korzystasz z tej pracy.
 

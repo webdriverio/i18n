@@ -8,7 +8,7 @@ Headless insamlingsväg – inget DevTools UI-fönster öppnas. När sessionen a
 
 Spårningsläget är **ömsesidigt uteslutande med live-läget**. Välj ett per session: människor som felsöker interaktivt vill ha live; agenter som jämför körningar eller CI-botar som samlar in artefakter vill ha spårning.
 
-## Aktivera
+## Aktivera {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ För att prova, kör mocha-exemplet i spårningsläge med `DEVTOOLS_MODE=trace p
 
 Selenium och Nightwatch levereras med samma spårningspipeline – se deras adaptersidor för ramverksspecifik syntax för aktivering: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Vad som finns i artefakten
+## Vad som finns i artefakten {#whats-inside-the-artifact}
 
 | Fil | Innehåll |
 |---|---|
@@ -53,7 +53,7 @@ Selenium och Nightwatch levereras med samma spårningspipeline – se deras adap
 | `resources/<sha1>` | Nätverkssvarskroppar, samt de stilmallar och typsnitt som sidorna använde (se [`traceResources`](#stylesheets-and-fonts-traceresources)), innehållsadresserade |
 | `page-resources.ndjson` | Index över lagrade stilmallar och typsnitt, en rad per URL; utelämnas när inget lagrades |
 
-### Vad som räknas som en "åtgärd"
+### Vad som räknas som en "åtgärd" {#what-counts-as-an-action}
 
 Kommandon filtreras genom en tillåtelselista innan de ger upphov till spårningsposter. Exempel som hamnar i spårningen:
 
@@ -64,13 +64,13 @@ Kommandon filtreras genom en tillåtelselista innan de ger upphov till spårning
 
 Lokaliseringsupplösning (`$`, `$$`, `findElement(s)`), Seleniums `executeScript`-pollning och den `clearValue` som `setValue` utlöser internt är medvetet undantagna: de representerar inte användarriktad avsikt och skulle skapa brus i tidslinjen. Explicita väntningar (`waitFor*`, `waitUntil`, Nightwatch `waitForElement*`, Selenium `driver.wait`, Python `WebDriverWait`; se [Väntningar](#waits)), elementläsningar (`getText`, `isDisplayed`, …), sidläsningar som `getTitle` och `execute` visas däremot. Tillåtelselistan är `ACTION_MAP` i [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts).
 
-### Vilka åtgärder som fångar sidan
+### Vilka åtgärder som fångar sidan {#which-actions-capture-the-page}
 
 En åtgärdsrad i spårningsläget bär en insamling av sidan: en skärmdump, tillgänglighetsträdet och elementlistan, samt sidkällan i en native-app. Varje insamling kostar sidläsningar via drivrutinen, så varje adapter tar en bara för kommandon som kan ändra sidan. Läsningar och väntningar (`getText`, `isDisplayed`, `waitForDisplayed`, …) samt assertions tar ingen: deras rader visas fortfarande i spårningen och visar insamlingen från det senaste kommandot som tog en. Det första spårade kommandot i varje test fångas även om det är en läsning, så att ett test som börjar med en läsning har en bildruta att visa (i Nightwatchs `describe`/`it`-gränssnitt, det första kommandot i varje modul).
 
 Selenium, Nightwatch och Python fångar alla andra kommandon, inklusive sådana som kan navigera utan att finnas i tillåtelselistan (`executeScript`, `actions`, Nightwatch `submitForm`), och tar ytterligare en insamling i slutet av ett test när läsningar följer dess senaste insamling, så att läsningar efter ett klick som navigerar visar sidan som klicket ledde till.
 
-### Väntningar
+### Väntningar {#waits}
 
 En väntan som testet skrev är en rad, namngiven efter vad den väntade på: `Element.waitForExist` på sin selektor för en väntan på en elementlokaliserare, `Element.waitForDisplayed` för en väntan på ett elements synlighet, och `Browser.waitForFunction` för en väntan på något annat villkor. Raden visas så snart väntan börjar och uppdateras när den slutar, så live-instrumentpanelen visar en lång väntan som pågående i stället för att lista den först när den är över. En väntan som når timeout är en misslyckad rad med timeouten, i Actions-listan, fliken Errors och spårningen.
 
@@ -87,7 +87,7 @@ Vad varje adapter visar:
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated` är `waitForElementLocated` (`Element.waitForExist`) på sin lokaliserare, `until.elementIsVisible` är `waitForElementVisible` (`Element.waitForDisplayed`), och alla andra villkor är `wait` (`Browser.waitForFunction`), märkta med villkorets beskrivning. | De kommandon som villkoret utfärdade. En elementväntans `findElement(s)`-pollningar kapslas i live-instrumentpanelen men utelämnas från spårningen, precis som alla lokaliseringsuppslag. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` och `until_not(...)`. `EC.presence_of_element_located` är `waitForElementLocated` (`Element.waitForExist`), `EC.visibility_of_element_located` är `waitForElementVisible` (`Element.waitForDisplayed`), och alla andra villkor, inklusive varje `until_not`, är `wait` (`Browser.waitForFunction`), märkta med villkoret (ett `expected_conditions`-villkor med sitt namn och sina argument). | Som för JavaScript. |
 
-## Utdataformat — `traceFormat`
+## Utdataformat — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -101,7 +101,7 @@ Vad varje adapter visar:
 
 `zip`-filen öppnas i förstapartens [`show-trace`-spelare](/docs/devtools/trace-player) eller den [hostade spelaren](/docs/devtools/trace-player#hosted-player) på trace.webdriver.io; en `ndjson-directory`-spårning öppnas i andra kompatibla spårningsvisare, eller zippa den först för att öppna den i `show-trace`.
 
-## Spårningsgranularitet — `traceGranularity`
+## Spårningsgranularitet — `traceGranularity` {#trace-granularity--tracegranularity}
 
 Hur många spårningsartefakter en körning producerar:
 
@@ -122,7 +122,7 @@ För granulariteten `test` byggs mappnamnet av spec-filens basnamn, en slug av t
 
 Öppna hela körningen på en gång med `npx show-trace test-results/`: spelaren listar varje test med dess utfall, fel först (se [Öppna en hel körning](/docs/devtools/trace-player#opening-a-whole-run)).
 
-## Lagring — `tracePolicy`
+## Lagring — `tracePolicy` {#retention--tracepolicy}
 
 Som standard behålls varje spårning (`'on'`). För att bara behålla de intressanta — idealiskt med `traceGranularity: 'test'`:
 
@@ -147,7 +147,7 @@ Ett segment som inte behålls väljs bort och skrivs aldrig till disk. De omför
 
 > Omförsöksmedveten lagring är verifierad end-to-end för **WebdriverIO** (mocha / cucumber) och **Selenium** (mocha). För **Nightwatch** fungerar `retain-on-failure`, men de andra omförsöksmedvetna policyerna degraderas till den eftersom Nightwatchs `--retries` kör om ett testfall internt utan att utlösa hookarna per test igen. WDIO:s processöverskridande `specFileRetries` faller också utanför liggaren (som är per worker). Se [Nightwatch-adaptersidan](/docs/devtools/nightwatch#trace-mode) för detaljerna.
 
-## Tät filmremsa — `filmstrip`
+## Tät filmremsa — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **Som standard** spelar spårningen in en **tät, kontinuerlig** skärminspelning så att spelaren kan skrubba med mjuk uppspelning i stället för att hoppa bildruta för bildruta. De täta bildrutorna ligger bredvid bildrutorna per åtgärd (som bär DOM-ögonblicksbilderna). Sätt `filmstrip: false` för att bara spela in en bildruta per åtgärd — en mindre spårning utan kontinuerlig inspelare:
 
@@ -166,7 +166,7 @@ Ett segment som inte behålls väljs bort och skrivs aldrig till disk. De omför
 
 `filmstrip` är tillgängligt i alla tre adaptrar (WebdriverIO / Selenium / Nightwatch).
 
-## Stilmallar och typsnitt: `traceResources`
+## Stilmallar och typsnitt: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 Som standard lagrar en spårning de stilmallar och typsnitt som dess sidor använde, och spelaren spelar upp sidan med dem från arkivet i stället för att ladda dem från webbplatsen som testas. En uppspelad sida renderas därför likadant efter att webbplatsen har ändrats, och för en betraktare som inte kan nå webbplatsen. Bilder laddas fortfarande från webbplatsen.
 
@@ -192,7 +192,7 @@ Vad det inte täcker:
 - En nätverksrad tas bara bort när den med säkerhet är en läsning. En rad utan webbläsarens egen starttid, eller en som webbläsaren markerat som laddning av stilmall eller typsnitt, blir kvar, så en läsning kan ibland visas som en andra rad.
 - En native-app har inget dokument, så ingenting lagras.
 
-## Skärmdump och video per test — `screenshot` / `video`
+## Skärmdump och video per test — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 Vid `traceGranularity: 'test'` kan varje test även producera en fristående skärmdump och/eller ett videosegment per test, i linje med den välbekanta ergonomin för skärmdump/video vid fel:
 
@@ -218,7 +218,7 @@ Båda är begränsade till spårningsläge + `traceGranularity: 'test'` (den omf
 
 > `screencast.enabled` är den separata kontinuerliga `.webm`-inspelningen för **live-läget** och ignoreras i spårningsläget. I spårningsläget använder du `filmstrip` (täta bildrutor i spårningen) eller `video` per test; inställningsfälten för skärminspelning (`quality`, `maxWidth`, `pollIntervalMs`, …) gäller fortfarande för den inspelare som körs.
 
-## Artefaktmanifest — `emitArtifactsManifest`
+## Artefaktmanifest — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 Skriver en `devtools-artifacts-<sessionId>.json` bredvid spårningen — ett generiskt index som reportrar och CI använder för att upptäcka de producerade artefakterna (varje spårning / skärmdump / video, plus varje tests tillstånd):
 
@@ -234,7 +234,7 @@ Skriver en `devtools-artifacts-<sessionId>.json` bredvid spårningen — ett gen
 
 Manifestet har formatversion 2 (`manifestVersion: 2`). Artefaktsökvägar är relativa till manifestets katalog, så katalogen kan flyttas; en sökväg på en annan Windows-enhet förblir absolut. Försöket som avgjorde ett test har `final: true`. En `specFile` under körningens arbetskatalog lagras relativt till den, och en utanför den förblir som adaptern rapporterade den, så den kan fortfarande vara absolut. Utan en `TRACEPARENT` delar varje försök av ett test ett spårnings-id som härleds från `DEVTOOLS_RUN_ID` och testets uid. Referens på fältnivå: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Assertions — `captureAssertions`
+## Assertions — `captureAssertions` {#assertions--captureassertions}
 
 Assertions visas som förstklassiga åtgärdsrader i spårningen (på som standard; sätt `captureAssertions: false` för att välja bort):
 
@@ -246,7 +246,7 @@ Lyckade assertions visas i grönt; misslyckade visas i rött med felmeddelandet.
 
 En assertion-rad namnger elementet den gäller, så att välja den ramar in det elementet i ögonblicksbilden. Ett `node:assert`-anrop (eller en Python-`assert`) tar värden snarare än element, så dess element kommer från var det kontrollerade värdet lästes: `assert.equal(await heading.getText(), 'Secure Area')` namnger `heading`:s selektor, och det gör även ett värde från vilken annan elementläsning som helst, inklusive `getHTML` och `getComputedRole`. Endast en läsning som gjorts tidigare i samma test (eller Cucumber-scenario) räknas, och ett värde som lästs från själva sidan snarare än från ett element, till exempel titeln eller URL:en, namnger inget element, även när något elements text lyder likadant: `assert.notEqual(await browser.getTitle(), 'Secure Area')` ramar inte in något. WebdriverIO:s `browser.getTitle()` är en egen `Page.getTitle`-rad, och `expect(browser).toHaveTitle(...)` viks in i den läsningen som en `expect.toHaveTitle`-rad.
 
-## Mäta insamlingskostnad
+## Mäta insamlingskostnad {#measuring-capture-cost}
 
 En körning i spårningsläge är långsammare än en live-körning eftersom adaptern för varje insamlad åtgärd läser sidan via drivrutinen: url, titel, tillgänglighetsträd, elementlista och en skärmdump. En native-app har inga av sidläsningarna: dess insamling är en skärmdump plus sidkällan, från vilken elementlistan och tillgänglighetsträdet byggs, och sidkällan är den kostsamma halvan (ungefär hälften av en Android-insamling och större delen av en iOS-insamling). Sätt `DEVTOOLS_CAPTURE_TIMING=1` på en körning i spårningsläge för att se vart den tiden tar vägen:
 
@@ -262,7 +262,7 @@ När spårningen skrivs skriver körningen ut en tabell till stderr med varje l�
 
 Variabeln mäter bara: ingenting fångas annorlunda, och när den inte är satt tidsmäts eller skrivs ingenting. Den fungerar likadant i alla adaptrar.
 
-## Mobiltestning
+## Mobiltestning {#mobile-testing}
 
 Appium-sessioner fångas i live- och spårningsläge. Det som avgör är **webbläsarnamnet** i capabilities, inte enheten:
 
@@ -272,7 +272,7 @@ Appium-sessioner fångas i live- och spårningsläge. Det som avgör är **webbl
 
 Spårningens `context-options` registrerar plattform, modell och OS-version så att visaren märker bildrutorna korrekt. Kör exemplen med `pnpm demo:wdio:mobile` (även `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`). Se **[Mobiltestning](/docs/devtools/mobile)** för den fullständiga referensen.
 
-## Visa artefakten
+## Visa artefakten {#viewing-the-artifact}
 
 Öppna en spårning i förstapartens **[Trace Player](/docs/devtools/trace-player)** — WebdriverIO DevTools UI i ett dedikerat skrivskyddat spelarläge:
 
@@ -286,7 +286,7 @@ Spelaren ger dig DOM-tidsresor, fliken A11y och överlägget för att välja lok
 
 För att öppna en spårning utan att installera något, eller för att dela en länk till en, använd den [hostade spelaren](/docs/devtools/trace-player#hosted-player) på [trace.webdriver.io](https://trace.webdriver.io): den tolkar zip-filen i din webbläsarflik och laddar inte upp något, öppnar en zip från en URL med `?trace=<url>`, och en [länk](/docs/devtools/trace-player#links) kan ange vilken åtgärd och flik som ska öppnas.
 
-## Lokaliserare i fliken A11y
+## Lokaliserare i fliken A11y {#locators-in-the-a11y-tab}
 
 `show-trace`-binären som levereras med varje adapter öppnar samma arkiv i DevTools-spelaren, som dessutom exponerar en **A11y-flik**: tillgänglighetsträdet som fångats per åtgärd, där ett klick på en rad kopierar elementets lokaliserare.
 
@@ -294,7 +294,7 @@ Dessa lokaliserare skrivs på den inspelande runnerns egen dialekt, så de kan k
 
 För LLM-/agentkonsumtion, läs `transcript.md` direkt — det är en kompakt Markdown-återgivning av åtgärderna med selektorer och värden.
 
-## Läs mer
+## Läs mer {#learn-more}
 
 - **[Trace Player](/docs/devtools/trace-player)** — den fullständiga genomgången av `show-trace`-spelaren, funktioner och kortkommandon.
 - **[Allure-integration](/docs/devtools/allure)** — hur spårnings-/skärmdumps-/videoartefakter bifogas till en Allure-rapport.

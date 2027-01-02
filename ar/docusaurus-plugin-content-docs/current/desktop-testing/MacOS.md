@@ -6,7 +6,7 @@ description: "أتمتة تطبيقات macOS الأصلية باستخدام We
 
 يمكن لـ WebdriverIO أتمتة أي تطبيق MacOS باستخدام [Appium](https://appium.io/). كل ما تحتاجه هو تثبيت [XCode](https://developer.apple.com/xcode/) على نظامك، وتثبيت Appium و[مشغل Mac2](https://appium.github.io/appium-mac2-driver/) كاعتماديات، وتعيين الإمكانيات (capabilities) الصحيحة.
 
-## البدء
+## البدء {#getting-started}
 
 لبدء مشروع WebdriverIO جديد، قم بتشغيل:
 
@@ -22,7 +22,7 @@ npm create wdio@latest ./
 
 هذا كل شيء 🎉
 
-## مثال
+## مثال {#example}
 
 هكذا يمكن أن يبدو اختبار بسيط يفتح تطبيق الآلة الحاسبة، ويجري عملية حسابية، ويتحقق من نتيجتها:
 
@@ -40,6 +40,6 @@ describe('My Login application', () => {
 
 __ملاحظة:__ تم فتح تطبيق الآلة الحاسبة تلقائيًا في بداية الجلسة لأنه تم تعريف `'appium:bundleId': 'com.apple.calculator'` كخيار ضمن الإمكانيات (capabilities). يمكنك التبديل بين التطبيقات أثناء الجلسة في أي وقت.
 
-## مزيد من المعلومات
+## مزيد من المعلومات {#more-information}
 
 للحصول على معلومات حول تفاصيل الاختبار على MacOS، نوصي بالاطلاع على مشروع [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/).

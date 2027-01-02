@@ -17,7 +17,7 @@ Se utiliza para pruebas end-to-end de aplicaciones web UI5.
 :speech_balloon: El [canal de Slack #wdi5](https://openui5.slack.com/) es un lugar para charlas amistosas impulsadas por la curiosidad sobre `wdi5` ([enlace de registro](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/))  
 :mega: siga las [Discusiones](https://github.com/ui5-community/wdi5/discussions), la [cuenta de Twitter @\_wdi5\_](https://twitter.com/_wdi5_) y la [cuenta de FOSStodon @\_wdi5\_](https://fosstodon.org/@_wdi5_) para anuncios  
 
-## Comité Directivo
+## Comité Directivo {#steering-committee}
 
 `wdi5` está gobernado por un excelente grupo de personas que deciden sobre la estrategia y los próximos pasos para la herramienta (en orden alfabético de apellido):
 
@@ -29,7 +29,7 @@ Se utiliza para pruebas end-to-end de aplicaciones web UI5.
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### Antiguos Miembros del Comité
+### Antiguos Miembros del Comité {#former-committee-members}
 
 ¡Gracias por haber acompañado nuestro viaje! 🏅
 
@@ -37,7 +37,7 @@ Se utiliza para pruebas end-to-end de aplicaciones web UI5.
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - Julio 2022..Octubre 2022
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - Octubre 2022..Octubre 2023
 
-## Créditos
+## Créditos {#credits}
 
 :raised_hands: por proporcionarnos infraestructura va para:
 
@@ -46,7 +46,7 @@ Se utiliza para pruebas end-to-end de aplicaciones web UI5.
 
 (ping de vuelta a <a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>)
 
-## Licencia
+## Licencia {#license}
 
 Este trabajo tiene una licencia dual bajo Apache 2.0 y la Licencia Derivada Beer-ware 🍺. La licencia oficial será Apache 2.0, pero finalmente puedes elegir entre una de ellas si utilizas este trabajo.
 

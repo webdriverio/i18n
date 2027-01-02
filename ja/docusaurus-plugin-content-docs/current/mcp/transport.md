@@ -6,7 +6,7 @@ description: "WebdriverIO MCPサーバーをデフォルトのstdioトランス�
 
 WebdriverIO MCPサーバーは、**stdio**（デフォルト）と**HTTP**の2つのトランスポートモードをサポートしています。
 
-## stdio (default)
+## stdio (default) {#stdio-default}
 
 stdioは標準的なMCPトランスポートです。AIクライアントがサーバーを子プロセスとして起動し、stdin/stdout経由で通信します。
 
@@ -23,7 +23,7 @@ stdioは標準的なMCPトランスポートです。AIクライアントがサ�
 
 Claude Desktop、Claude Code、Cursorなど、サーバーのライフサイクルを自身で管理するクライアントを使用したローカル環境では、stdioを使用してください。
 
-## HTTP (Streamable HTTP)
+## HTTP (Streamable HTTP) {#http-streamable-http}
 
 HTTPモードでは、サーバーはポートをリッスンするスタンドアロンプロセスとして実行されます。クライアントはサーバーをサブプロセスとして起動するのではなく、HTTP経由で接続します。次のような場合に使用してください：
 
@@ -32,7 +32,7 @@ HTTPモードでは、サーバーはポートをリッスンするスタンド�
 - サブプロセスの実行が制限されているCodexのセキュアモードで実行している場合
 - 複数のクライアントセッションにわたってサーバーを実行し続けたい場合
 
-### HTTPモードでの起動
+### HTTPモードでの起動 {#starting-in-http-mode}
 
 ```bash
 npx @wdio/mcp --http --port 3000
@@ -40,7 +40,7 @@ npx @wdio/mcp --http --port 3000
 
 サーバーは単一のエンドポイント`http://localhost:<port>/mcp`を公開します。
 
-### 全オプション
+### 全オプション {#full-options}
 
 ```bash
 npx @wdio/mcp --http \
@@ -56,7 +56,7 @@ npx @wdio/mcp --http \
 | `--allowedHosts`   | `localhost,127.0.0.1,::1`   | 許可する`Host`ヘッダー値のカンマ区切りリスト（DNSリバインディング保護）         |
 | `--allowedOrigins` | _（なし — ブラウザはブロック）_ | CORSで許可する`Origin`値のカンマ区切りリスト。すべてのオリジンを許可するには`*`を使用します。 |
 
-### セキュリティ
+### セキュリティ {#security}
 
 **`--allowedHosts`** — DNSリバインディング攻撃から保護します。このリストに一致する`Host`ヘッダーを持つリクエストのみが受け入れられます。デフォルト（`localhost,127.0.0.1,::1`）はローカルでの使用において安全です。サーバーをパブリックインターフェースで公開する場合は、ここにホスト名を追加してください。
 
@@ -64,13 +64,13 @@ npx @wdio/mcp --http \
 
 ブラウザ以外のクライアントからのリクエスト（`Origin`ヘッダーなし）はCORSチェックの対象外であり、`--allowedHosts`のみが適用されます。
 
-### リクエストサイズ
+### リクエストサイズ {#request-size}
 
 ボディが1 MiB（1,048,576バイト）を超えるHTTPリクエストは、MCPハンドラーに到達する前に`413 Payload too large`で拒否されます。
 
-## ユースケース
+## ユースケース {#use-cases}
 
-### llama.cpp Web UI
+### llama.cpp Web UI {#llamacpp-web-ui}
 
 llama.cppのWeb UIはブラウザ上で動作し、すべてのリクエストで`Origin`ヘッダーを送信します。UIのオリジンに一致する`--allowedOrigins`を指定してサーバーを起動してください：
 
@@ -86,7 +86,7 @@ llama.cppの設定で、`http://localhost:3000/mcp`を指すMCPサーバーを�
 
 ---
 
-### Codexセキュアモード
+### Codexセキュアモード {#codex-secure-mode}
 
 OpenAI Codexはサブプロセスをサポートしないサンドボックス環境で実行されます。Codexがホストマシン上で実行されているMCPサーバーにアクセスできるよう、HTTPトランスポートを使用してください：
 
@@ -99,7 +99,7 @@ CodexのMCP設定で、サーバーURLを`http://localhost:3000/mcp`（CodexがV
 
 ---
 
-### リクエストごとのアーキテクチャ
+### リクエストごとのアーキテクチャ {#per-request-architecture}
 
 各HTTPリクエストごとに新しいMCPサーバーインスタンスが作成されます。これは次のことを意味します：
 

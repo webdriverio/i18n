@@ -14,7 +14,7 @@ Inspecione o contexto completo de cada sessão de navegador que seu teste abre. 
 
 Isso é inestimável para diagnosticar falhas específicas de ambiente, verificar se as capacidades corretas foram aplicadas e entender como os testes com múltiplas sessões se comportaram.
 
-## Demonstração
+## Demonstração {#demo}
 
-### 📋 Metadados
+### 📋 Metadados {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

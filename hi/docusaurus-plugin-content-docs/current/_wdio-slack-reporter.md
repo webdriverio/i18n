@@ -16,20 +16,20 @@ import TabItem from '@theme/TabItem';
 
 [WebdriverIO](https://webdriver.io/) से [Incoming webhook](https://api.slack.com/incoming-webhooks) और [Web API](https://api.slack.com/web) का उपयोग करके परिणाम [Slack](https://slack.com/) पर भेजने के लिए रिपोर्टर।
 
-## 📢 महत्वपूर्ण सूचना
+## 📢 महत्वपूर्ण सूचना {#-important-notice}
 
-### [files.upload deprecation](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) के कारण [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) में माइग्रेशन
+### [files.upload deprecation](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) के कारण [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) में माइग्रेशन {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## स्लैक अधिसूचना स्क्रीनशॉट
+## स्लैक अधिसूचना स्क्रीनशॉट {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## WebdriverIO संस्करण समर्थन नीति
+## WebdriverIO संस्करण समर्थन नीति {#webdriverio-version-support-policy}
 
 > इस प्रोजेक्ट में समर्थित WebdriverIO संस्करण WebdriverIO की समर्थन नीति का पालन करते हैं।
 > WebdriverIO की समर्थन नीति [यहां](https://webdriver.io/versions) देखी जा सकती है।
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 सबसे आसान तरीका है `@moroo/wdio-slack-reporter` को अपने `package.json` में devDependency के रूप में रखना।
 
@@ -57,7 +57,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 `WebdriverIO` को कैसे इंस्टॉल करें इसकी जानकारी [यहां](https://webdriver.io/docs/gettingstarted.html) मिल सकती है।
 
-## कॉन्फ़िगरेशन
+## कॉन्फ़िगरेशन {#configuration}
 
 रिपोर्टर का उपयोग करने के लिए आपको अपने wdio.conf.js में slack को अपनी reporters array में जोड़ना होगा
 
@@ -81,22 +81,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## कॉन्फ़िगरेशन विकल्प
+## कॉन्फ़िगरेशन विकल्प {#configuration-options}
 
 निम्नलिखित कॉन्फ़िगरेशन विकल्प समर्थित हैं।
 अधिसूचनाएँ भेजने के लिए, आपको `webhook` या `web-api` सेट करना होगा।
 यदि `web-api` और `webhook` दोनों सेट हैं, तो `web-api` का उपयोग किया जाता है।
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`आवश्यक`)**
+#### **webhook (`आवश्यक`)** {#webhook-required}
 
 स्लैक चैनल का [**Incoming Webhook**](https://api.slack.com/incoming-webhooks) जिस पर अधिसूचनाएँ भेजी जानी चाहिए। यदि URL कॉन्फ़िगर नहीं किया गया है, तो अधिसूचनाएँ नहीं भेजी जाएंगी।
 
 - Scope: `webhook`
 - Type: `string`
 
-#### **username (`वैकल्पिक`)**
+#### **username (`वैकल्पिक`)** {#username-optional}
 
 username का मान स्लैक अधिसूचना में उस उपयोगकर्ता के रूप में दिखाई देगा जिसने इसे भेजा है।
 
@@ -104,7 +104,7 @@ username का मान स्लैक अधिसूचना में उ
 - Type: `string`
 - Default: `"WebdriverIO Reporter"`
 
-#### **icon_url (`वैकल्पिक`)**
+#### **icon_url (`वैकल्पिक`)** {#icon_url-optional}
 
 स्लैक में प्रदर्शित होने वाले आइकन का url
 
@@ -115,9 +115,9 @@ username का मान स्लैक अधिसूचना में उ
 > [!TIP]
 > इनके अलावा, [Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook) स्पेसिफिकेशन में परिभाषित सभी विकल्पों का भी उपयोग किया जा सकता है।
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`आवश्यक`)**
+#### **token (`आवश्यक`)** {#token-required}
 
 स्लैक चैनल का [**Web API**](https://api.slack.com/web) जिस पर अधिसूचनाएँ भेजी जानी चाहिए। [एक बॉट यूजर टोकन](https://api.slack.com/legacy/oauth#bots) आवश्यक है। बॉट एक्सेस टोकन हमेशा `xoxb` से शुरू होते हैं।
 बॉट टोकन को [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write) OAuth स्कोप की आवश्यकता होती है।
@@ -126,7 +126,7 @@ username का मान स्लैक अधिसूचना में उ
 - Scope: `web-api`
 - Type: `string`
 
-#### **channel (`आवश्यक`)**
+#### **channel (`आवश्यक`)** {#channel-required}
 
 चैनल, प्राइवेट ग्रुप, या IM चैनल जिस पर संदेश भेजना है। एक एनकोडेड ID, या नाम हो सकता है। [अधिक विवरण के लिए नीचे देखें](https://api.slack.com/legacy/oauth-scopes)।
 [_`"चैनल ID कैसे खोजें" - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -137,7 +137,7 @@ username का मान स्लैक अधिसूचना में उ
 > [!TIP]
 > इनके अलावा, [Slack Web API](https://www.npmjs.com/package/@slack/web-api) स्पेसिफिकेशन में परिभाषित सभी विकल्पों का भी उपयोग किया जा सकता है।
 
-#### **uploadScreenshotOfFailedCase (`वैकल्पिक`)**
+#### **uploadScreenshotOfFailedCase (`वैकल्पिक`)** {#uploadscreenshotoffailedcase-optional}
 
 विफल केस के लिए स्क्रीनशॉट अटैच करने के लिए इस विकल्प को true पर सेट करें।
 
@@ -145,7 +145,7 @@ username का मान स्लैक अधिसूचना में उ
 - Type: `boolean`
 - Default: `true`
 
-#### **notifyDetailResultThread (`वैकल्पिक`)**
+#### **notifyDetailResultThread (`वैकल्पिक`)** {#notifydetailresultthread-optional}
 
 > यह विकल्प तभी काम करता है जब notifyTestFinishMessage विकल्प true हो।
 
@@ -155,7 +155,7 @@ username का मान स्लैक अधिसूचना में उ
 - Type: `boolean`
 - Default: `true`
 
-#### **filterForDetailResults (`वैकल्पिक`)**
+#### **filterForDetailResults (`वैकल्पिक`)** {#filterfordetailresults-optional}
 
 > यह विकल्प तभी काम करता है जब notifyDetailResultThread विकल्प true हो।
 
@@ -167,37 +167,37 @@ _(अगर कोई फ़िल्टर नहीं हैं (array खा
 - Type: `array (passed | failed | pending | skipped)`
 - Default: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`वैकल्पिक`)**
+#### **createScreenshotPayload (`वैकल्पिक`)** {#createscreenshotpayload-optional}
 
 यह विकल्प टेस्ट की विफलता के लिए अपलोड किए गए स्क्रीनशॉट के पेलोड को कस्टमाइज़ करता है।
 
 - Scope: `web-api`
 - Type: `function`
 
-#### **createResultDetailPayload (`वैकल्पिक`)**
+#### **createResultDetailPayload (`वैकल्पिक`)** {#createresultdetailpayload-optional}
 
 यह विकल्प टेस्ट के विस्तृत परिणामों के लिए अधिसूचना के पेलोड को कस्टमाइज़ करता है।
 
 - Scope: `web-api`
 - Type: `function`
 
-### Common
+### Common {#common}
 
-#### **title (`वैकल्पिक`)**
+#### **title (`वैकल्पिक`)** {#title-optional}
 
 इस विकल्प को टेस्ट शीर्षक पर सेट करें।
 
 - Scope: `webhook`, `web-api`
 - Type: `string`
 
-#### **resultsUrl (`वैकल्पिक`)**
+#### **resultsUrl (`वैकल्पिक`)** {#resultsurl-optional}
 
 टेस्ट परिणामों के लिए एक लिंक प्रदान करें। यह अधिसूचना में एक क्लिक करने योग्य लिंक है।
 
 - Scope: `webhook`, `web-api`
 - Type: `string`
 
-#### **notifyTestStartMessage (`वैकल्पिक`)**
+#### **notifyTestStartMessage (`वैकल्पिक`)** {#notifyteststartmessage-optional}
 
 टेस्ट शुरू की अधिसूचनाएँ भेजने के लिए इस विकल्प को true पर सेट करें।
 
@@ -205,7 +205,7 @@ _(अगर कोई फ़िल्टर नहीं हैं (array खा
 - Type: `boolean`
 - Default: `true`
 
-#### **notifyFailedCase (`वैकल्पिक`)**
+#### **notifyFailedCase (`वैकल्पिक`)** {#notifyfailedcase-optional}
 
 स्लैक को रिपोर्ट किए गए टेस्ट परिणामों में विफल केस संलग्न करने के लिए इस विकल्प को true पर सेट करें।
 
@@ -213,7 +213,7 @@ _(अगर कोई फ़िल्टर नहीं हैं (array खा
 - Type: `boolean`
 - Default: `true`
 
-#### **notifyTestFinishMessage (`वैकल्पिक`)**
+#### **notifyTestFinishMessage (`वैकल्पिक`)** {#notifytestfinishmessage-optional}
 
 टेस्ट समाप्त की अधिसूचनाएँ भेजने के लिए इस विकल्प को true पर सेट करें।
 
@@ -221,7 +221,7 @@ _(अगर कोई फ़िल्टर नहीं हैं (array खा
 - Type: `boolean`
 - Default: `true`
 
-#### **useScenarioBasedStateCounts (`वैकल्पिक`) - केवल Cucumber**
+#### **useScenarioBasedStateCounts (`वैकल्पिक`) - केवल Cucumber** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 स्टेट काउंट को टेस्ट (स्टेप्स) आधारित से सिनेरियो-आधारित में बदलने के लिए इस विकल्प को true पर सेट करें। (केवल Cucumber)
 
@@ -229,7 +229,7 @@ _(अगर कोई फ़िल्टर नहीं हैं (array खा
 - Type: `boolean`
 - Default: `false`
 
-#### **emojiSymbols (`वैकल्पिक`)**
+#### **emojiSymbols (`वैकल्पिक`)** {#emojisymbols-optional}
 
 यह विकल्प डिफ़ॉल्ट रूप से सेट किए गए इमोजी सेट को बदलता है।
 
@@ -244,33 +244,33 @@ _(अगर कोई फ़िल्टर नहीं हैं (array खा
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`वैकल्पिक`)**
+#### **createStartPayload (`वैकल्पिक`)** {#createstartpayload-optional}
 
 यह विकल्प टेस्ट के प्रारंभ में अधिसूचित पेलोड को कस्टमाइज़ करता है।
 
 - Scope: `webhook`, `web-api`
 - Type: `function`
 
-#### **createFailedTestPayload (`वैकल्पिक`)**
+#### **createFailedTestPayload (`वैकल्पिक`)** {#createfailedtestpayload-optional}
 
 यह विकल्प टेस्ट की विफलता पर अधिसूचित पेलोड को कस्टमाइज़ करता है।
 
 - Scope: `webhook`, `web-api`
 - Type: `function`
 
-#### **createResultPayload (`वैकल्पिक`)**
+#### **createResultPayload (`वैकल्पिक`)** {#createresultpayload-optional}
 
 यह विकल्प टेस्ट के परिणामों के लिए अधिसूचित पेलोड को कस्टमाइज़ करता है।
 
 - Scope: `webhook`, `web-api`
 - Type: `function`
 
-## Incoming Webhook का उपयोग
+## Incoming Webhook का उपयोग {#use-the-incoming-webhook}
 
 यदि आप webhook का उपयोग कर रहे हैं, तो thread और upload नहीं कर सकते।  
 इसलिए, `upload` और `thread` से संबंधित फ़ंक्शन उपलब्ध नहीं हैं।
 
-### कॉन्फ़िगरेशन उदाहरण
+### कॉन्फ़िगरेशन उदाहरण {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -332,12 +332,12 @@ export.config = {
 };
 ```
 
-## Web API का उपयोग
+## Web API का उपयोग {#use-the-web-api}
 
 API का उपयोग करने के लिए, आपको नीचे दिए गए जैसे स्कोप्स की आवश्यकता होती है।  
 [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write)। [अधिक विवरण के लिए नीचे देखें](https://api.slack.com/legacy/oauth-scopes)।  
 
-### कॉन्फ़िगरेशन उदाहरण
+### कॉन्फ़िगरेशन उदाहरण {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -423,9 +423,9 @@ export.config = {
 };
 ```
 
-## समर्थित API
+## समर्थित API {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **type**: `() => string | undefined`
 
@@ -448,7 +448,7 @@ describe('Get the resultsUrl value', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **type**: `(url: string) => void`
 
@@ -471,7 +471,7 @@ describe('Set the resultsUrl value', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **type**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -495,7 +495,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **type**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -524,7 +524,7 @@ describe('Post Function Test', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **type**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -561,7 +561,7 @@ describe('Upload Function Test', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **type**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -590,7 +590,7 @@ describe('Sand Function Test', function () {
 });
 ```
 
-## स्क्रीनशॉट जोड़ें
+## स्क्रीनशॉट जोड़ें {#add-screenshot}
 
 यदि आप विफल टेस्ट अधिसूचना के लिए एक थ्रेड के रूप में स्क्रीनशॉट जोड़ना चाहते हैं, तो स्क्रीनशॉट लेने के बाद `uploadFailedTestScreenshot` फ़ंक्शन जोड़ें।
 
@@ -606,9 +606,9 @@ export.config = {
 }
 ```
 
-## ज्ञात समस्याएँ
+## ज्ञात समस्याएँ {#known-issues}
 
-### Unsynced
+### Unsynced {#unsynced}
 
 यदि निम्न त्रुटि होती है, तो `wdio.conf.js` में `reporterSyncInterval`, `reporterSyncTimeout` सेट करें।
 
@@ -627,7 +627,7 @@ export.config = {
 }
 ```
 
-### Jasmine Option - expectationResultHandler
+### Jasmine Option - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 uploadFailedTestScreenshot फ़ंक्शन को यहां जोड़ना भी काम नहीं करता है।  
 ऐसा इसलिए है क्योंकि फ़ंक्शन हर टेस्ट के बाद काम करता है, इसलिए वर्तमान टेस्ट अज्ञात है।

@@ -14,7 +14,7 @@ Ceci est distinct de [`maxInstances`](./OrganizingTestSuites.md), qui exécute d
 Le mode parallèle nécessite la capability expérimentale `'wdio:experimentalBiDiCommands'`, qui modifie l'implémentation des commandes d'élément dans tous les tests, pas seulement les tests parallèles. Voir [Changements de comportement des commandes d'élément BiDi](#behavior-changes-of-the-bidi-element-commands).
 :::
 
-## Activer le mode parallèle
+## Activer le mode parallèle {#enable-parallel-mode}
 
 Vous avez besoin de :
 
@@ -26,7 +26,7 @@ Chrome et Edge 137 à 156 ralentissent après chaque message BiDi volumineux, pa
 
 Si la session n'utilise pas BiDi, ou si la capability est absente, WebdriverIO affiche un avertissement et exécute les tests les uns après les autres. Sans `parallelMode`, rien ne change.
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 Les deux tests s'exécutent en même temps, chacun dans sa propre fenêtre. `browser.url()`, `$()` et `expect()` agissent sur la fenêtre du test qui les appelle.
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -86,7 +86,7 @@ export const config: WebdriverIO.Config = {
 
 Chaque scénario d'un fichier feature s'exécute dans sa propre fenêtre. Les profils (`cucumberOpts.profiles`, `cucumberOpts.file`), les specs avec numéros de ligne (`--spec ./features/login.feature:5`) et les options `tags`, `name`, `order`, `strict`, `dryRun`, `failFast`, `retry` et `retryTagFilter` fonctionnent comme lors d'une exécution séquentielle. Les features, scénarios, steps et hooks sont rapportés comme lors d'une exécution séquentielle, y compris avec `ignoreUndefinedDefinitions`, `failAmbiguousDefinitions`, `tagsInTitle` et `scenarioLevelReporter`.
 
-## Options
+## Options {#options}
 
 | Option | Valeurs | Défaut | Description |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Définissez les deux dans `mochaOpts` ou dans `cucumberOpts`.
 
 `maxParallelContexts` définit le nombre de slots. Chaque slot exécute un test à la fois, ouvre la fenêtre de son test suivant pendant que le test en cours s'exécute, et ferme la fenêtre précédente en arrière-plan. Jusqu'à 3 × `maxParallelContexts` fenêtres, plus la première fenêtre de la session, peuvent donc être ouvertes pendant un court instant : chaque slot peut contenir une fenêtre active, une fenêtre pré-ouverte et une fenêtre en cours de fermeture. Le mode parallèle ne ferme que les fenêtres qu'il a ouvertes.
 
-## Choisir entre `contexts` et `userContexts`
+## Choisir entre `contexts` et `userContexts` {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## Ce que possède chaque test
+## Ce que possède chaque test {#what-each-test-owns}
 
 Dans un test parallèle, ces commandes agissent sur la propre fenêtre du test :
 
@@ -148,9 +148,9 @@ WebdriverIO ferme automatiquement les prompts sauf si quelque chose écoute l'é
 
 Toutes les autres commandes WebDriver Classic lèvent également une erreur. Seules `status`, `getTimeouts` et `getWindowHandles` sont autorisées. Si une commande WebdriverIO se rabat sur WebDriver Classic en mode parallèle sans que vous ayez appelé une commande Classic, veuillez [le signaler](https://github.com/webdriverio/webdriverio/issues/new/choose).
 
-## Hooks et timeouts
+## Hooks et timeouts {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - `before()` et `after()` dans un fichier de spec s'exécutent **une fois par test**, et non une fois par `describe`, car chaque test possède sa propre fenêtre. Chaque test exécute `before`, `beforeEach`, le test, `afterEach` et `after` dans sa fenêtre. Placez la configuration qui doit s'exécuter une seule fois par fichier de spec dans les hooks `beforeSuite` / `afterSuite` de `wdio.conf.ts`. Ceux-ci s'exécutent une seule fois, en dehors de toute fenêtre de test.
 - Comme chaque test exécute ses propres hooks, un hook en échec n'affecte que son propre test. Un `before()` ou `after()` en échec est rapporté une fois pour chaque test, et non une fois pour le `describe`, car le mode parallèle l'exécute une fois pour chaque test. Un `beforeEach()` ou `afterEach()` en échec n'arrête pas les autres tests du `describe`. Lors d'une exécution séquentielle, Mocha les ignore. Avec `failHookAffectedTests` (le défaut), le test qu'un `before()` ou `beforeEach()` en échec fait ignorer échoue avec le même texte que lors d'une exécution séquentielle. Seul le titre du hook peut différer : un `beforeEach()` en échec nomme le test de sa propre fenêtre (`"before each" hook for "t2"`), alors qu'une exécution séquentielle nomme le premier test pour tous.
@@ -160,7 +160,7 @@ Toutes les autres commandes WebDriver Classic lèvent également une erreur. Seu
 - Une erreur qu'aucun test n'attend (par exemple un timer qui lève une erreur) fait échouer le test ou le hook de la fenêtre d'où elle provient, et les autres tests continuent. Comme lors d'une exécution séquentielle, un rejet non géré ne fait pas échouer un test, et avec `mochaOpts.allowUncaught` l'erreur met fin au worker. Une erreur qui survient après la fin de son test, alors que d'autres tests s'exécutent encore, fait échouer l'exécution et est journalisée, mais aucun test ne l'affiche (une exécution séquentielle l'affiche sur le test en cours à ce moment-là). Une fois la dernière fenêtre fermée, une telle erreur met fin au worker, comme lors d'une exécution séquentielle. Il en va de même pour une erreur provenant d'un event emitter que votre code a créé en dehors d'un test, et sous Node.js 22 pour une erreur provenant de `queueMicrotask()`, car la fenêtre du test n'y est pas connue.
 - `mochaOpts.dryRun`, `forbidPending` et `checkLeaks` ne s'appliquent pas encore en mode parallèle : les tests s'exécutent, un test en attente (pending) n'échoue pas, et une fuite globale n'est pas signalée.
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - `BeforeAll` / `AfterAll` et les hooks `beforeFeature` / `afterFeature` de `wdio.conf.ts` s'exécutent une fois par worker, et non une fois par feature. Un `BeforeAll` / `AfterAll` est rapporté une seule fois, à son démarrage et à sa fin : un `BeforeAll` comme hook de la première feature, un `AfterAll` comme hook de la dernière feature, comme lors d'une exécution séquentielle. `beforeFeature` / `afterFeature` reçoivent l'uri et la feature du premier fichier feature uniquement, ce qui compte lorsqu'un worker exécute plusieurs fichiers feature, par exemple des specs groupées. Ils s'exécutent en dehors de la fenêtre de tout scénario, ils ne doivent donc pas utiliser de commandes qui en nécessitent une.
 - `Before` / `After`, `BeforeStep` / `AfterStep` et les hooks de scénario et de step de `wdio.conf.ts` s'exécutent pour chaque scénario, dans la fenêtre de ce scénario.
@@ -170,7 +170,7 @@ Toutes les autres commandes WebDriver Classic lèvent également une erreur. Seu
 - Les formatters Cucumber (`format`, `formatOptions`, `publish`) ne s'exécutent pas, ils n'écrivent donc aucun fichier.
 - Une erreur qu'aucun step n'attend (par exemple un timer qui lève une erreur, ou un rejet non géré) fait échouer le step ou le hook de la fenêtre d'où elle provient, comme lors d'une exécution séquentielle, et les autres scénarios continuent. Une erreur qui survient après la fin de son scénario, alors que d'autres scénarios s'exécutent encore, fait échouer l'exécution et est journalisée, mais aucun step ne l'affiche (une exécution séquentielle l'affiche sur le step en cours à ce moment-là). Il en va de même pour une erreur provenant d'un event emitter que votre code a créé en dehors d'un scénario, et sous Node.js 22 pour une erreur provenant de `queueMicrotask()`, car la fenêtre du scénario n'y est pas connue. Une erreur dans `BeforeAll` / `AfterAll` fait échouer ce hook, comme lors d'une exécution séquentielle.
 
-### Les deux frameworks
+### Les deux frameworks {#both-frameworks}
 
 La fenêtre d'un test se ferme dès que le test se termine. Ne démarrez pas de timers ou de promesses qui continuent de s'exécuter après la fin du test.
 
@@ -186,7 +186,7 @@ La fenêtre d'un test se ferme dès que le test se termine. Ne démarrez pas de 
 
 Exécutez votre suite une fois avec la capability et sans `parallelMode` pour trouver les tests qui dépendent du comportement Classic.
 
-## Reporters
+## Reporters {#reporters}
 
 Les reporters qui étendent [`@wdio/reporter`](./CustomReporter.md) rapportent les tests parallèles sous la bonne suite, et rattachent une commande au test dont le browsing context l'a envoyée.
 
@@ -202,39 +202,39 @@ Les reporters qui étendent [`@wdio/reporter`](./CustomReporter.md) rapportent l
 
 Un reporter personnalisé ne doit pas supposer qu'un test se termine avant que le suivant ne commence. Voir [Reporters and parallel tests](./CustomReporter.md#reporters-and-parallel-tests).
 
-## Fournisseurs cloud
+## Fournisseurs cloud {#cloud-vendors}
 
 Les fournisseurs cloud enregistrent une vidéo, un ensemble de logs et un statut de test par session de navigateur. En mode parallèle, de nombreux tests partagent cette session, le tableau de bord du fournisseur ne peut donc pas séparer la vidéo, les logs ou le statut réussite/échec par test. `userContexts` nécessite également que la grille du fournisseur prenne en charge `browser.createUserContext` (et `browser.removeUserContext` avec Mocha). Le mode parallèle n'a encore été testé sur aucun fournisseur cloud.
 
 Nous vous recommandons de désactiver le mode parallèle lorsque vous exécutez vos tests chez un fournisseur cloud et d'utiliser [`maxInstances`](./OrganizingTestSuites.md) pour exécuter les fichiers de spec en parallèle. Pour le désactiver, supprimez `parallelMode` des options du framework. Si vous supprimez uniquement `'wdio:experimentalBiDiCommands'`, les tests s'exécutent les uns après les autres et chaque exécution affiche un avertissement.
 
-## Dépannage
+## Dépannage {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 Ajoutez `'wdio:experimentalBiDiCommands': true` à la capability. Sans elle, les tests s'exécutent les uns après les autres. Avec Cucumber, le message est `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities`.
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 La session utilise WebDriver Classic. Supprimez `'wdio:enforceWebDriverClassic': true` de la capability, ou utilisez un navigateur et un driver prenant en charge WebDriver BiDi. Avec Cucumber, le message est `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.`
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 Le driver ne peut pas créer de user contexts. Utilisez `parallelMode: 'contexts'` ou mettez à jour le navigateur et le driver. Avec Cucumber, le message est `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).`
 
-### `... is not supported inside parallel mode tests because ...` or `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` or `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 Le test a appelé une commande listée dans [Commandes qui lèvent une erreur en mode parallèle](#commands-that-throw-in-parallel-mode). Utilisez l'alternative indiquée dans le tableau.
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 Supprimez `mochaOpts.bail` ou `mochaOpts.retries`, ou le `this.retries(n)` / `.retries(n)` du test nommé par l'erreur, ou exécutez le fichier de spec sans `parallelMode`. Pour retenter un test en mode parallèle, utilisez les [retries WebdriverIO](./Retry.md) (`it(title, fn, retries)`).
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 Le fichier de spec contient des hooks `before()` ou `after()`. Ils s'exécutent pour chaque test. Déplacez la configuration qui ne doit s'exécuter qu'une seule fois vers `beforeSuite` / `afterSuite` dans `wdio.conf.ts`.
 
-## Pages associées
+## Pages associées {#related-pages}
 
 - [Organizing Test Suites](./OrganizingTestSuites.md) : exécuter des fichiers de spec en parallèle avec `maxInstances`
 - [Sharding](./Sharding.md) : répartir la suite sur plusieurs machines

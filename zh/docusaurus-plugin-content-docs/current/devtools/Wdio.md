@@ -6,7 +6,7 @@ description: "安装并配置 WebdriverIO DevTools 服务，借助 DOM 回放、
 
 一个用于调试 WebdriverIO 测试的 WebdriverIO 服务：提供实时仪表板和可回放的 trace 文件，其中包含每个步骤的截图，在浏览器中还包含 DOM、网络请求和控制台，在原生 Appium 应用中则包含元素树。它还会为每个会话录制录屏，并可从仪表板重新运行单个测试。
 
-## 安装
+## 安装 {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 需要 Node.js 22.23.4+、24.22.1+ 或 26.15.1+，以及 WebdriverIO v9。
 
-## 使用
+## 使用 {#usage}
 
-### 测试运行器
+### 测试运行器 {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### 独立模式
+### 独立模式 {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 需要支持 WebDriver BiDi 的浏览器会话（Chrome 114+、Firefox 130+），WebdriverIO 会自动启用它。Appium 会话会跳过需要 BiDi 的页面捕获；请在 Appium capability 块中设置 `'wdio:enforceWebDriverClassic': true`（参见[移动端测试](/docs/devtools/mobile)）。
 
-## 服务选项
+## 服务选项 {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | 在仪表板和 trace 接收的所有内容中被替换为 `••••` 的值，是对 `maskInputs` 所隐去的已输入密码的补充：包括命令行、控制台、网络、DOM、源码。`{ env: 'NAME' }` 会在启动时从该环境变量读取值；少于 4 个字符的值会被忽略并给出警告（[参见机密信息隐去](/docs/devtools/dashboard#secret-redaction)） |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | 适用于 trace 和 telemetry 模式；在 live 模式下会被忽略并给出警告。在运行结束时通过可选的对等依赖 `@wdio/opentelemetry` 将本次运行的清单推送到 OpenTelemetry。`pushTimeoutMs` 是运行等待推送完成的时长（默认 `30000`）。参见 [OpenTelemetry](/docs/devtools/opentelemetry)。 |
 
-## 测试树
+## 测试树 {#test-tree}
 
 侧边栏会在运行时列出每个 spec 的 suite 和测试（以及每个 Cucumber feature 的 scenario 和 step），在 WebdriverIO 9 和 10 上表现相同。
 
 - **重试。** 被重试的测试只占一行。其下一次尝试会原地替换失败的那次，该行显示最终尝试的结果及其重试次数；对于使用 `cucumberOpts.retry` 重试的 Cucumber scenario，次数显示在 scenario 上。失败的尝试仍会被记录，因此支持重试的 `tracePolicy` 取值能够识别它。
 - **失败的 Cucumber hook。** Hook 失败不会导致任何 step 失败，因此失败的 `BeforeAll` 或 `AfterAll` 会显示为其 feature 下的一个失败行（`AfterAll` 位于 scenario 下方），失败的 `Before` 或 `After` 会显示为其 scenario 下的一个失败行，并带有该 hook 的错误。每个失败的 hook 各占一行，其标题为它在同一 feature 或 scenario 中同类 hook 里的位置，无论这些 hook 是通过还是失败：即使第一个 `After` hook 通过了，第二个 `After` hook 仍为 `After #2`。当被重试的 scenario 再次运行时，上一次尝试中失败的 hook 会随该次尝试的其余部分一起从树中移除。Mocha 和 Jasmine 的 hook 则交由框架自身的报告处理。
 
-## 运行时快照
+## 运行时快照 {#runtime-snapshot}
 
 该服务新增了一个 `browser.getSnapshot()` 命令，它返回当前页面的 AI 可读无障碍树（`text`），以及一个从短引用（`e1`、`e2`、…）到选择器的 `elements` 映射：
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 它直接读取实时页面，没有 trace 模式的开销。其定位器始终使用可移植的 CSS / XPath，因此文本定位器可能与 trace 播放器 A11y 标签页中显示的 WebdriverIO 风格定位器有所不同。
 
-## 快速开始
+## 快速开始 {#getting-started}
 
 1. 运行你的 WebdriverIO 测试
 2. DevTools UI 会自动在外部浏览器窗口中打开
@@ -96,7 +96,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 6. 随时点击停止按钮以终止正在运行的测试
 7. 在工作台标签页中浏览操作、元数据、控制台日志和源代码
 
-## 功能
+## 功能 {#features}
 
 详细了解 WebDriverIO DevTools 的各项功能：
 
@@ -110,19 +110,19 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 - **[会话录屏](/docs/devtools/wdio/screencast)** - 自动录制浏览器会话视频
 - **[Trace 模式](/docs/devtools/wdio/trace-mode)** - 无界面的捕获方式，生成可移植的 `trace.zip` 产物（不打开 UI 窗口）；支持 `zip` 和 `ndjson-directory` 输出格式、按会话/spec/测试的粒度、支持重试的保留策略，以及可选的密集 `filmstrip`，均可在官方的 `show-trace` 播放器中查看。`DEVTOOLS_CAPTURE_TIMING=1` 会报告捕获时间的消耗分布；参见[测量捕获开销](/docs/devtools/wdio/trace-mode#measuring-capture-cost)
 
-## Trace 播放器
+## Trace 播放器 {#trace-player}
 
 使用 `mode: 'trace'` 录制的 trace 可在官方的 `show-trace` 播放器中打开（`npx show-trace path/to/trace.zip`）——支持 DOM 时间回溯、A11y 标签页与拾取定位器的元素覆盖层、带有 Copy-for-LLM 的 Transcript 标签页、Errors / Console / Network / Source 标签页，以及可拖动的时间线（密集胶片条、Cucumber Scenario → Step 嵌套）。
 
 完整的使用说明及其他兼容的查看器，请参见 **[Trace 播放器](/docs/devtools/trace-player)** 页面。
 
-## Allure 报告
+## Allure 报告 {#allure-reporting}
 
 当配置中包含 `@wdio/allure-reporter` 时，trace 模式的产物（trace zip，以及在 `traceGranularity: 'test'` 下每个测试的截图和视频）会自动附加到 Allure 报告中，并且 `emitArtifactsManifest` 会自动启用。
 
 有关附件的详细信息以及报告器的 step 静默选项，请参见 **[Allure 集成](/docs/devtools/allure)**。
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 设置 `otel` 后，运行结束时会将每次测试尝试作为 span 推送到 OpenTelemetry 后端。它需要安装 `@wdio/opentelemetry`（可选的对等依赖），并可在 trace 和 telemetry 模式下使用。
 

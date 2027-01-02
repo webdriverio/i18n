@@ -16,13 +16,13 @@ title: كائن المحاكاة
 
 يمكنك قراءة المزيد حول محاكاة الطلبات والاستجابات في WebdriverIO في دليل [المحاكاة والتجسس](/docs/mocksandspies) الخاص بنا.
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 في متصفح [multi-remote](/docs/multiremote)، يُرجع [`browser.mock()`](/docs/api/browser/mock) كائن `MultiRemoteMock` بدلاً من هذا الكائن. تسرد `instances` أسماء المتصفحات، ويُرجع `getInstance(name)` كائن `Mock` الخاص بذلك المتصفح. تعمل `respond()` و `restore()` والطرق الأخرى أدناه على كل نسخة. تبقى `calls` على محاكاة كل نسخة: `mock.getInstance('myChromeBrowser').calls`.
 
 يرمي `getInstance` الخطأ `Multi-remote object has no instance named "<name>"` عندما لا يكون `name` أحد عناصر `instances`.
 
-## الخصائص
+## الخصائص {#properties}
 
 يحتوي كائن المحاكاة على الخصائص التالية:
 
@@ -33,7 +33,7 @@ title: كائن المحاكاة
 | `browser` | `Object` | [كائن المتصفح](/docs/api/browser) المستخدم للحصول على كائن المحاكاة. |
 | `calls` | `Object[]` | معلومات حول طلبات المتصفح المطابقة، تحتوي على خصائص مثل `url` و `method` و `headers` و `initialPriority` و `referrerPolic` و `statusCode` و `responseHeaders` و `body` |
 
-## الطرق
+## الطرق {#methods}
 
 توفر كائنات المحاكاة أوامر متنوعة، مدرجة في قسم `mock`، تسمح للمستخدمين بتعديل سلوك الطلب أو الاستجابة.
 
@@ -47,13 +47,13 @@ title: كائن المحاكاة
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## الأحداث
+## الأحداث {#events}
 
 كائن المحاكاة هو EventEmitter ويتم إطلاق عدد من الأحداث لحالات الاستخدام الخاصة بك.
 
 فيما يلي قائمة بالأحداث.
 
-### `request`
+### `request` {#request}
 
 يتم إطلاق هذا الحدث عند بدء طلب شبكة يطابق أنماط المحاكاة. يتم تمرير الطلب في دالة رد النداء للحدث.
 
@@ -67,7 +67,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 يتم إطلاق هذا الحدث عندما يتم استبدال استجابة الشبكة باستخدام [`respond`](/docs/api/mock/respond) أو [`respondOnce`](/docs/api/mock/respondOnce). يتم تمرير الاستجابة في دالة رد النداء للحدث.
 
@@ -81,7 +81,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 يتم إطلاق هذا الحدث عندما يتم إلغاء طلب الشبكة باستخدام [`abort`](/docs/api/mock/abort) أو [`abortOnce`](/docs/api/mock/abortOnce). يتم تمرير الفشل في دالة رد النداء للحدث.
 
@@ -93,7 +93,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 يتم إطلاق هذا الحدث عند إضافة تطابق جديد، قبل `continue` أو `overwrite`. يتم تمرير التطابق في دالة رد النداء للحدث.
 
@@ -117,11 +117,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 يتم إطلاق هذا الحدث عندما لا تكون استجابة الشبكة قد تم استبدالها أو مقاطعتها، أو إذا كانت الاستجابة قد أُرسلت بالفعل بواسطة محاكاة أخرى. يتم تمرير `requestId` في دالة رد النداء للحدث.
 
-## أي محاكاة تجيب على الطلب
+## أي محاكاة تجيب على الطلب {#which-mock-answers-a-request}
 
 يمكن لعدة محاكاات أن تطابق طلبًا واحدًا. في كل مرحلة من مراحل الطلب (قبل إرسال الطلب، وعند بدء الاستجابة)، تتصرف محاكاة واحدة فيه، وفق هذا الترتيب:
 
@@ -143,7 +143,7 @@ interface MatchEvent {
 
 ينطبق هذا الترتيب على محاكاات كائن متصفح واحد. لا يتشارك عميلا `attach()` لجلسة واحدة هذا الترتيب: فمحاكاة أحد العميلين لا تتنحى لصالح محاكاة العميل الآخر. لكن `browser.mock()` بنفس تعريف عنوان URL على أحد العميلين تستبدل محاكاة العميل الآخر، لأن كلا العميلين يستخدمان نفس الجلسة.
 
-## أمثلة
+## أمثلة {#examples}
 
 الحصول على عدد الطلبات المعلقة:
 

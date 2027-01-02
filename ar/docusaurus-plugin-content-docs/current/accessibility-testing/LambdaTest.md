@@ -8,7 +8,7 @@ description: "فعّل اختبار إمكانية الوصول باستخدام
 
 يمكنك بسهولة دمج اختبارات إمكانية الوصول في مجموعات اختبارات WebdriverIO الخاصة بك باستخدام [اختبار إمكانية الوصول من TestMu AI](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
 
-## مزايا اختبار إمكانية الوصول باستخدام TestMu AI
+## مزايا اختبار إمكانية الوصول باستخدام TestMu AI {#advantages-of-testmu-ai-accessibility-testing}
 
 يساعدك اختبار إمكانية الوصول من TestMu AI على تحديد مشكلات إمكانية الوصول في تطبيقات الويب الخاصة بك وإصلاحها. فيما يلي المزايا الرئيسية:
 
@@ -19,7 +19,7 @@ description: "فعّل اختبار إمكانية الوصول باستخدام
 * دعم لمعايير WCAG متعددة (WCAG 2.0 وWCAG 2.1 وWCAG 2.2).
 * رؤى فورية حول إمكانية الوصول في لوحة تحكم TestMu AI.
 
-## البدء باختبار إمكانية الوصول باستخدام TestMu AI
+## البدء باختبار إمكانية الوصول باستخدام TestMu AI {#get-started-with-testmu-ai-accessibility-testing}
 
 اتبع هذه الخطوات لدمج مجموعات اختبارات WebdriverIO الخاصة بك مع اختبار إمكانية الوصول من TestMu AI:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## خيارات الإعداد
+## خيارات الإعداد {#configuration-options}
 
 يدعم الكائن `accessibilityOptions` المعاملات التالية:
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**: تضمين المشكلات التي تحتاج إلى مراجعة يدوية (الافتراضي: `true`)
 
-## عرض تقارير إمكانية الوصول
+## عرض تقارير إمكانية الوصول {#viewing-accessibility-reports}
 
 بعد اكتمال اختباراتك، يمكنك عرض تقارير تفصيلية حول إمكانية الوصول في [لوحة تحكم TestMu AI](https://automation.lambdatest.com/):
 

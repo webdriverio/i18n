@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 Encuentra más información sobre la creación de archivos de flujo de trabajo en la [documentación de Github](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli).
 
-## Firefox en runners de Windows
+## Firefox en runners de Windows {#firefox-on-windows-runners}
 
 De forma predeterminada, Geckodriver crea cada perfil temporal de Firefox en `%TEMP%`, en el disco del sistema `C:`. En un runner de Windows alojado en GitHub, varias sesiones de Firefox que se inician al mismo tiempo llenan la cola de disco de `C:`. Las sesiones de Firefox en ejecución dejan entonces de responder durante 5 a 20 segundos, y las pruebas exceden el tiempo de espera.
 

@@ -34,7 +34,7 @@ describe('page components', () => {
 })
 ```
 
-## Truyền Biến Môi trường
+## Truyền Biến Môi trường {#passing-environment-variables}
 
 Bạn có thể sử dụng biến môi trường để cấu hình các bài kiểm thử từ dòng lệnh.
 
@@ -132,7 +132,7 @@ npx wdio run wdio.conf.js
 </TabItem>
 </Tabs>
 
-## Tệp `.env`
+## Tệp `.env` {#env-files}
 
 Để quản lý biến môi trường dễ dàng hơn, hãy xem xét sử dụng tệp `.env`. WebdriverIO tự động tải các tệp `.env` vào môi trường của bạn. Thay vì định nghĩa biến môi trường như một phần của lệnh gọi, bạn có thể định nghĩa tệp `.env` sau:
 
@@ -149,7 +149,7 @@ Chạy các bài kiểm thử như thường lệ, các biến môi trường c�
 npx wdio run wdio.conf.js
 ```
 
-## Tạo bài kiểm thử thông qua tệp CSV
+## Tạo bài kiểm thử thông qua tệp CSV {#create-tests-via-a-csv-file}
 
 WebdriverIO test-runner chạy trong Node.js, điều này có nghĩa là bạn có thể trực tiếp đọc tệp từ hệ thống tệp và phân tích chúng bằng thư viện CSV ưa thích của bạn.
 

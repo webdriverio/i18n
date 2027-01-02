@@ -23,7 +23,7 @@ description: "شبیه‌سازی موقعیت جغرافیایی، ویژگی�
 
 `emulate` تابعی برمی‌گرداند که آن scope را پاک می‌کند. [`browser.restore()`](/docs/api/browser/restore) همهٔ scopeهای فعال یا scopeهایی را که مشخص کنید پاک می‌کند.
 
-## موقعیت جغرافیایی
+## موقعیت جغرافیایی {#geolocation}
 
 موقعیت جغرافیایی مرورگر را به یک منطقهٔ خاص تغییر دهید، برای مثال:
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## طرح رنگی و سایر ویژگی‌های رسانه
+## طرح رنگی و سایر ویژگی‌های رسانه {#color-scheme-and-other-media-features}
 
 ویژگی رسانهٔ `prefers-color-scheme` را تغییر دهید:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` دستور متفاوتی است. این دستور تم forced-colors (`'light'` یا `'dark'`) را تنظیم می‌کند، نه ویژگی رسانهٔ `forced-colors` را. آن ویژگی رسانه در `media` به صورت `forcedColors: 'none' | 'active'` باقی می‌ماند.
 
-## User Agent
+## User Agent {#user-agent}
 
 user agent مرورگر را از این طریق تغییر دهید:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 این بازنویسی user agent خود مرورگر است، نه یک ویژگی `navigator.userAgent` وصله‌شده. سازندگان مرورگرها به تدریج User Agent را منسوخ می‌کنند.
 
-## وضعیت آنلاین
+## وضعیت آنلاین {#online-state}
 
 browsing context را آفلاین کنید:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 مقدار `false` دستور `emulation.setNetworkConditions` را با `{ type: 'offline' }` ارسال می‌کند. Fetch، WebSocket و WebTransport با شکست مواجه می‌شوند و [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) نیز از آن پیروی می‌کند. مقدار `true` و همچنین بازگرداندن scope، این وضعیت را پاک می‌کند. توان عملیاتی و تأخیر همچنان در [`throttleNetwork`](/docs/api/browser/throttleNetwork) قرار دارند. شرایط شبکهٔ BiDi فقط از حالت آفلاین پشتیبانی می‌کند.
 
-## Locale، منطقهٔ زمانی و لمس
+## Locale، منطقهٔ زمانی و لمس {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` یک تگ BCP 47 است. `timezone` یک نام IANA یا یک offset مانند `+02:00` است. `touch` همان `maxTouchPoints` است و باید یک عدد صحیح `>= 1` باشد. بازگرداندن `touch` بازنویسی را پاک می‌کند. نمی‌توان آن را روی `0` تنظیم کرد.
 
-## صفحه‌نمایش، جهت و چیدمان
+## صفحه‌نمایش، جهت و چیدمان {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` فقط `true` را می‌پذیرد. مقدار تعریف‌شده در مشخصات `true | null` است، بنابراین `false` وجود ندارد. بازگرداندن آن را پاک می‌کند. `textLayout` فقط `'mobile'` را می‌پذیرد. `scripting` فقط می‌تواند غیرفعال شود؛ مشخصات نمی‌تواند اجرای اسکریپت را به اجبار فعال کند. `scrollbar` برابر `'classic'` یا `'overlay'` است.
 
-## ساعت
+## ساعت {#clock}
 
 می‌توانید ساعت سیستم مرورگر را با استفاده از دستور [`emulate`](/docs/emulation) تغییر دهید. این دستور توابع سراسری بومی مرتبط با زمان را بازنویسی می‌کند و امکان کنترل همگام آن‌ها را از طریق `clock.tick()` یا شیء clock بازگردانده‌شده فراهم می‌کند. این شامل کنترل موارد زیر است:
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 ساعت از unix epoch (مهر زمانی 0) شروع می‌شود. این یعنی وقتی در برنامهٔ خود یک Date جدید می‌سازید، اگر گزینهٔ دیگری به دستور `emulate` ندهید، زمان آن اول ژانویهٔ ۱۹۷۰ خواهد بود.
 
-##### مثال
+##### مثال {#example}
 
 هنگام فراخوانی `browser.emulate('clock', { ... })`، توابع سراسری بلافاصله برای صفحهٔ فعلی و همچنین همهٔ صفحات بعدی بازنویسی می‌شوند، برای مثال:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## دستگاه
+## دستگاه {#device}
 
 دستور `emulate` همچنین از شبیه‌سازی یک دستگاه موبایل یا دسکتاپ خاص پشتیبانی می‌کند. این قابلیت به هیچ وجه نباید برای تست موبایل استفاده شود، زیرا موتورهای مرورگر دسکتاپ با موتورهای موبایل متفاوت‌اند. فقط زمانی باید از آن استفاده کنید که برنامهٔ شما رفتار خاصی برای اندازه‌های کوچک‌تر viewport ارائه می‌دهد.
 

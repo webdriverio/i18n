@@ -6,11 +6,11 @@ description: "WebdriverIO のテストを同期コマンド実行から非同期
 
 V8 の変更により、WebdriverIO チームは 2023 年 4 月までに同期コマンド実行を非推奨にすることを[発表](https://webdriver.io/blog/2021/07/28/sync-api-deprecation)しました。チームは移行をできるだけ簡単にするために懸命に取り組んできました。このガイドでは、テストスイートを同期から非同期へ少しずつ移行する方法を説明します。サンプルプロジェクトとして [Cucumber Boilerplate](https://github.com/webdriverio/cucumber-boilerplate) を使用しますが、他のすべてのプロジェクトでも同じアプローチが使えます。
 
-## JavaScript における Promise
+## JavaScript における Promise {#promises-in-javascript}
 
 WebdriverIO で同期実行が人気だった理由は、Promise を扱う複雑さを取り除いてくれるからです。特に、この概念がこのような形で存在しない他の言語から来た場合、最初は戸惑うかもしれません。しかし、Promise は非同期コードを扱うための非常に強力なツールであり、今日の JavaScript では実際に簡単に扱うことができます。Promise を使ったことがない場合は、ここで説明するには範囲外となるため、[MDN リファレンスガイド](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)を確認することをお勧めします。
 
-## 非同期への移行
+## 非同期への移行 {#async-transition}
 
 WebdriverIO テストランナーは、同じテストスイート内で非同期実行と同期実行の両方を扱うことができます。つまり、テストと PageObject を自分のペースで段階的に移行できます。例えば、Cucumber Boilerplate では、プロジェクトにコピーして使える[大量のステップ定義](https://github.com/webdriverio/cucumber-boilerplate/tree/main/src/support/action)が定義されています。ステップ定義を 1 つずつ、またはファイルを 1 つずつ移行していくことができます。
 
@@ -38,7 +38,7 @@ export default async (selector: Selector) => {
 
 これだけです。すべての書き換え例を含む完全なコミットはこちらで確認できます:
 
-#### コミット:
+#### コミット: {#commits}
 
 - _すべてのステップ定義を変換_ [[af6625f]](https://github.com/webdriverio/cucumber-boilerplate/pull/481/commits/af6625fcd01dc087479e84562f237ecf38b3537d)
 
@@ -46,11 +46,11 @@ export default async (selector: Selector) => {
 この移行は TypeScript を使用しているかどうかに関係ありません。TypeScript を使用している場合は、最終的に `tsconfig.json` の `types` プロパティを `webdriverio/sync` から `@wdio/globals/types` に変更してください。また、コンパイルターゲットが少なくとも `ES2018` に設定されていることを確認してください。
 :::
 
-## 特殊なケース
+## 特殊なケース {#special-cases}
 
 もちろん、もう少し注意が必要な特殊なケースも常に存在します。
 
-### ForEach ループ
+### ForEach ループ {#foreach-loops}
 
 例えば要素を反復処理するための `forEach` ループがある場合、イテレーターのコールバックが非同期で適切に処理されるようにする必要があります。例:
 
@@ -111,7 +111,7 @@ for await (const elem of $$('div')) {
 
 `for (const elem of $$('div'))` は、同期ループではクエリを待機できないため、リストが解決されるまでエラーをスローします。上記の例のように最初にリストを await するか、`for await` を使用してください。
 
-### WebdriverIO アサーション
+### WebdriverIO アサーション {#webdriverio-assertions}
 
 WebdriverIO のアサーションヘルパー [`expect-webdriverio`](https://webdriver.io/docs/api/expect-webdriverio) を使用している場合は、すべての `expect` 呼び出しの前に `await` を付けてください。例:
 
@@ -125,7 +125,7 @@ expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 await expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 ```
 
-### 同期 PageObject メソッドと非同期テスト
+### 同期 PageObject メソッドと非同期テスト {#sync-pageobject-methods-and-async-tests}
 
 テストスイートで PageObject を同期的に記述してきた場合、それらを非同期テストで使用することはできなくなります。同期テストと非同期テストの両方で PageObject メソッドを使用する必要がある場合は、メソッドを複製して両方の環境向けに提供することをお勧めします。例:
 
@@ -160,6 +160,6 @@ browser.call(() => MyPageObject.someMethod())
 
 `call` コマンドは、次のコマンドに進む前に非同期の `someMethod` が解決されることを保証します。
 
-## まとめ
+## まとめ {#conclusion}
 
 [書き換えの結果となる PR](https://github.com/webdriverio/cucumber-boilerplate/pull/481/files) を見るとわかるように、この書き換えの複雑さはかなり低いものです。ステップ定義は 1 つずつ書き換えられることを覚えておいてください。WebdriverIO は、単一のフレームワーク内で同期実行と非同期実行の両方を問題なく扱うことができます。

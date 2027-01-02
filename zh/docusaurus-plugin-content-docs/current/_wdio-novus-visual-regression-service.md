@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 基于 Jan-André Zinser 在 [wdio-visual-regression-service](https://github.com/zinserjan/wdio-visual-regression-service) 和 [wdio-screenshot](https://github.com/zinserjan/wdio-screenshot) 上的工作
 
-## 安装
+## 安装 {#installation}
 
 您可以通过 NPM 安装 wdio-novus-visual-regression-service：
 
@@ -25,7 +25,7 @@ $ npm install wdio-novus-visual-regression-service --save-dev
 
 有关如何安装 `WebdriverIO` 的说明可以在[这里](https://webdriver.io/docs/gettingstarted)找到。
 
-## 配置
+## 配置 {#configuration}
 通过在 WebdriverIO 配置的服务部分添加 `novus-visual-regression` 并在服务选项中定义所需的比较策略来设置 wdio-novus-visual-regression-service。
 
 ```js
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### 选项
+### 选项 {#options}
 在 wdio.config.js 中的 `visualRegression` 键下，您可以传递具有以下结构的配置对象：
 
 * **compare** `Object` <br />
@@ -85,10 +85,10 @@ exports.config = {
 * **orientations** `String[] {landscape, portrait}`  ( 默认值: *[当前方向]* ) (**仅限移动设备**)<br />
     所有屏幕截图将在不同的屏幕方向下拍摄（例如，用于响应式设计测试）
 
-### 比较方法
+### 比较方法 {#compare-methods}
 wdio-novus-visual-regression-service 允许使用不同的屏幕截图比较方法。
 
-#### VisualRegressionCompare.LocalCompare
+#### VisualRegressionCompare.LocalCompare {#visualregressioncomparelocalcompare}
 顾名思义，*LocalCompare* 在您的计算机上本地捕获屏幕截图，并将它们与先前的运行进行比较。
 
 您可以向其构造函数传递以下选项作为对象：
@@ -110,7 +110,7 @@ wdio-novus-visual-regression-service 允许使用不同的屏幕截图比较方�
 
 有关根据当前测试名称生成屏幕截图文件名的示例，请查看[配置](#configuration)的示例代码。
 
-#### VisualRegressionCompare.SaveScreenshot
+#### VisualRegressionCompare.SaveScreenshot {#visualregressioncomparesavescreenshot}
 此方法是 `VisualRegressionCompare.LocalCompare` 的精简变体，仅用于捕获屏幕截图。当您只想创建参考截图并覆盖先前的截图而不进行差异比较时，这非常有用。
 
 您可以向其构造函数传递以下选项作为对象：
@@ -118,7 +118,7 @@ wdio-novus-visual-regression-service 允许使用不同的屏幕截图比较方�
 * **screenshotName** `Function` <br />
 传入一个返回当前截图文件名的函数。该函数接收一个包含有关命令所有相关信息的 *context* 对象作为第一个参数。
 
-#### VisualRegressionCompare.Spectre
+#### VisualRegressionCompare.Spectre {#visualregressioncomparespectre}
 此方法用于将屏幕截图上传到 Web 应用程序 [Spectre](https://github.com/wearefriday/spectre)。
 Spectre 是视觉回归测试的 UI。它存储屏幕截图并比较它们，这对于持续集成非常有用。
 
@@ -183,7 +183,7 @@ exports.config = {
 };
 ```
 
-## 使用
+## 使用 {#usage}
 wdio-novus-visual-regression-service 使用以下命令增强 WebdriverIO 实例：
 * `browser.checkViewport([{options}]);`
 * `browser.checkDocument([{options}]);`
@@ -221,6 +221,6 @@ wdio-novus-visual-regression-service 使用以下命令增强 WebdriverIO 实例
 * **viewportChangePause**  `Number` <br />
     覆盖此命令的全局 *viewportChangePause* 值。视口改变后等待 x 毫秒。
 
-### 许可证
+### 许可证 {#license}
 
 MIT

@@ -17,7 +17,7 @@ if (process.env.CI) {
 }
 ```
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 உங்கள் சோதனைகளை [Sauce Labs](https://saucelabs.com)-இல் தொலைநிலையில் இயங்கும்படி அமைக்கலாம்.
 
@@ -25,7 +25,7 @@ if (process.env.CI) {
 
 எந்த உலாவிக்கும் capabilities-இல் key/value ஆக எந்தவொரு விருப்பத்தேர்வு [சோதனை உள்ளமைவு விருப்பத்தையும்](https://docs.saucelabs.com/dev/test-configuration-options/) அனுப்பலாம்.
 
-### Sauce Connect
+### Sauce Connect {#sauce-connect}
 
 இணையத்திலிருந்து அணுக முடியாத ஒரு சர்வருக்கு எதிராக (`localhost` போன்றவை) சோதனைகளை இயக்க விரும்பினால், நீங்கள் [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy)-ஐப் பயன்படுத்த வேண்டும்.
 
@@ -33,7 +33,7 @@ if (process.env.CI) {
 
 நீங்கள் WDIO testrunner-ஐப் பயன்படுத்தினால், உங்கள் `wdio.conf.js`-இல் [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service)-ஐப் பதிவிறக்கி உள்ளமைக்கவும். இது Sauce Connect-ஐ இயக்க உதவுகிறது, மேலும் உங்கள் சோதனைகளை Sauce சேவையுடன் சிறப்பாக ஒருங்கிணைக்கும் கூடுதல் அம்சங்களுடன் வருகிறது.
 
-### Travis CI உடன்
+### Travis CI உடன் {#with-travis-ci}
 
 இருப்பினும், ஒவ்வொரு சோதனைக்கும் முன் Sauce Connect-ஐத் தொடங்குவதற்கு Travis CI [ஆதரவைக் கொண்டுள்ளது](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect), எனவே அதற்கான அவர்களின் வழிமுறைகளைப் பின்பற்றுவது ஒரு விருப்பமாகும்.
 
@@ -54,13 +54,13 @@ name: 'integration',
 build: process.env.TRAVIS_BUILD_NUMBER
 ```
 
-### Timeouts
+### Timeouts {#timeouts}
 
 நீங்கள் உங்கள் சோதனைகளைத் தொலைநிலையில் இயக்குவதால், சில timeouts-ஐ அதிகரிக்க வேண்டியிருக்கலாம்.
 
 `idle-timeout`-ஐ சோதனை உள்ளமைவு விருப்பமாக அனுப்புவதன் மூலம் [idle timeout](https://docs.saucelabs.com/dev/test-configuration-options/#idletimeout)-ஐ மாற்றலாம். இணைப்பை மூடுவதற்கு முன் கட்டளைகளுக்கு இடையில் Sauce எவ்வளவு நேரம் காத்திருக்கும் என்பதை இது கட்டுப்படுத்துகிறது.
 
-## BrowserStack
+## BrowserStack {#browserstack}
 
 WebdriverIO-வில் [Browserstack](https://www.browserstack.com) ஒருங்கிணைப்பும் உள்ளமைக்கப்பட்டுள்ளது.
 
@@ -68,7 +68,7 @@ WebdriverIO-வில் [Browserstack](https://www.browserstack.com) ஒரு�
 
 எந்த உலாவிக்கும் capabilities-இல் key/value ஆக எந்தவொரு விருப்பத்தேர்வு [ஆதரிக்கப்படும் capabilities](https://www.browserstack.com/automate/capabilities)-ஐயும் அனுப்பலாம். நீங்கள் `browserstack.debug`-ஐ `true` என அமைத்தால், அது அமர்வின் screencast-ஐப் பதிவுசெய்யும், இது உதவியாக இருக்கலாம்.
 
-### உள்ளூர் சோதனை
+### உள்ளூர் சோதனை {#local-testing}
 
 இணையத்திலிருந்து அணுக முடியாத ஒரு சர்வருக்கு எதிராக (`localhost` போன்றவை) சோதனைகளை இயக்க விரும்பினால், நீங்கள் [Local Testing](https://www.browserstack.com/local-testing#command-line)-ஐப் பயன்படுத்த வேண்டும்.
 
@@ -78,7 +78,7 @@ WebdriverIO-வில் [Browserstack](https://www.browserstack.com) ஒரு�
 
 நீங்கள் WDIO testrunner-ஐப் பயன்படுத்தினால், உங்கள் `wdio.conf.js`-இல் [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service)-ஐப் பதிவிறக்கி உள்ளமைக்கவும். இது BrowserStack-ஐ இயக்க உதவுகிறது, மேலும் உங்கள் சோதனைகளை BrowserStack சேவையுடன் சிறப்பாக ஒருங்கிணைக்கும் கூடுதல் அம்சங்களுடன் வருகிறது.
 
-### Travis CI உடன்
+### Travis CI உடன் {#with-travis-ci-1}
 
 Travis-இல் Local Testing-ஐச் சேர்க்க விரும்பினால், நீங்களே அதைத் தொடங்க வேண்டும்.
 
@@ -104,13 +104,13 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'browserstack.debug': 'true'
 ```
 
-## TestingBot
+## TestingBot {#testingbot}
 
 உங்கள் config-இல் (`wdio.conf.js` மூலம் export செய்யப்பட்டதாகவோ அல்லது `webdriverio.remote(...)`-க்குள் அனுப்பப்பட்டதாகவோ) `user` மற்றும் `key`-ஐ உங்கள் [TestingBot](https://testingbot.com) பயனர்பெயர் மற்றும் ரகசிய விசைக்கு அமைப்பது மட்டுமே ஒரே தேவை.
 
 எந்த உலாவிக்கும் capabilities-இல் key/value ஆக எந்தவொரு விருப்பத்தேர்வு [ஆதரிக்கப்படும் capabilities](https://testingbot.com/support/other/test-options)-ஐயும் அனுப்பலாம்.
 
-### உள்ளூர் சோதனை
+### உள்ளூர் சோதனை {#local-testing-1}
 
 இணையத்திலிருந்து அணுக முடியாத ஒரு சர்வருக்கு எதிராக (`localhost` போன்றவை) சோதனைகளை இயக்க விரும்பினால், நீங்கள் [Local Testing](https://testingbot.com/support/other/tunnel)-ஐப் பயன்படுத்த வேண்டும். இணையத்திலிருந்து அணுக முடியாத இணையதளங்களைச் சோதிக்க அனுமதிக்க TestingBot ஒரு Java அடிப்படையிலான tunnel-ஐ வழங்குகிறது.
 
@@ -118,7 +118,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 நீங்கள் WDIO testrunner-ஐப் பயன்படுத்தினால், உங்கள் `wdio.conf.js`-இல் [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service)-ஐப் பதிவிறக்கி உள்ளமைக்கவும். இது TestingBot-ஐ இயக்க உதவுகிறது, மேலும் உங்கள் சோதனைகளை TestingBot சேவையுடன் சிறப்பாக ஒருங்கிணைக்கும் கூடுதல் அம்சங்களுடன் வருகிறது.
 
-## TestMu AI (முன்னர் LambdaTest)
+## TestMu AI (முன்னர் LambdaTest) {#testmu-ai-formerly-lambdatest}
 
 [TestMu AI](https://www.testmuai.com/) ஒருங்கிணைப்பும் உள்ளமைக்கப்பட்டுள்ளது.
 
@@ -126,7 +126,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 எந்த உலாவிக்கும் capabilities-இல் key/value ஆக எந்தவொரு விருப்பத்தேர்வு [ஆதரிக்கப்படும் capabilities](https://www.testmuai.com/capabilities-generator/)-ஐயும் அனுப்பலாம். நீங்கள் `visual`-ஐ `true` என அமைத்தால், அது அமர்வின் screencast-ஐப் பதிவுசெய்யும், இது உதவியாக இருக்கலாம்.
 
-### உள்ளூர் சோதனைக்கான Tunnel
+### உள்ளூர் சோதனைக்கான Tunnel {#tunnel-for-local-testing}
 
 இணையத்திலிருந்து அணுக முடியாத ஒரு சர்வருக்கு எதிராக (`localhost` போன்றவை) சோதனைகளை இயக்க விரும்பினால், நீங்கள் [Local Testing](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)-ஐப் பயன்படுத்த வேண்டும்.
 
@@ -136,7 +136,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 நீங்கள் WDIO testrunner-ஐப் பயன்படுத்தினால், உங்கள் `wdio.conf.js`-இல் [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service)-ஐப் பதிவிறக்கி உள்ளமைக்கவும். இது TestMu AI-ஐ இயக்க உதவுகிறது, மேலும் உங்கள் சோதனைகளை TestMu AI சேவையுடன் சிறப்பாக ஒருங்கிணைக்கும் கூடுதல் அம்சங்களுடன் வருகிறது.
 
-### Travis CI உடன்
+### Travis CI உடன் {#with-travis-ci-2}
 
 Travis-இல் Local Testing-ஐச் சேர்க்க விரும்பினால், நீங்களே அதைத் தொடங்க வேண்டும்.
 
@@ -162,7 +162,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'visual': 'true'
 ```
 
-## Perfecto
+## Perfecto {#perfecto}
 
 [`Perfecto`](https://www.perfecto.io) உடன் wdio-ஐப் பயன்படுத்தும்போது, ஒவ்வொரு பயனருக்கும் ஒரு security token-ஐ உருவாக்கி, அதை capabilities கட்டமைப்பில் (பிற capabilities-உடன் கூடுதலாக) பின்வருமாறு சேர்க்க வேண்டும்:
 
@@ -183,7 +183,7 @@ export const config = {
   protocol: "https",
 ```
 
-## RobotActions
+## RobotActions {#robotactions}
 
 [RobotActions](https://robotactions.com) ஒரே endpoint-க்குப் பின்னால் உலாவி nodes-உடன் உண்மையான Android மற்றும் iOS சாதனங்களை வழங்குகிறது. இது `user` மற்றும் `key` ஜோடிக்குப் பதிலாக API token மூலம் அங்கீகரிக்கிறது. token-ஐ bearer header ஆக அனுப்பவும்:
 

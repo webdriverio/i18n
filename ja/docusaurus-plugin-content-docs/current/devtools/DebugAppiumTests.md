@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Appium テストが失敗すると、`NoSuchElementError` やタイムアウトした待機などのエラーは得られますが、その時点で画面に何が表示されていたか、どの要素が存在していたかはわかりません。[WebdriverIO DevTools](/docs/devtools) は Appium のテスト実行をステップごとに記録します。すべてのコマンドをその引数と結果とともに記録し、画面を変更する可能性のあるコマンド(タップ、入力、スワイプ)の後には、スクリーンショットと、ネイティブアプリの場合はその時点のアプリの要素ツリーを記録します。実行後に記録を再生できるので、テストを再実行することなく失敗の原因を確認できます。WebdriverIO、Selenium (JavaScript)、Nightwatch、および Appium クライアントを使った Python で動作し、Android と iOS の両方で、ネイティブアプリ、ハイブリッドアプリ、モバイルブラウザに対応しています。ローカルマシンでも CI でも動作し、記録は保存可能なファイルとして残ります。
 
-## 記録に含まれる内容
+## 記録に含まれる内容 {#what-a-recording-contains}
 
 | セッション | 各ステップに含まれる内容 |
 | --- | --- |
@@ -19,7 +19,7 @@ Appium テストが失敗すると、`NoSuchElementError` やタイムアウト�
 
 ネイティブアプリには DOM やコンソールがなく、Appium はネットワークイベントを提供しません。ネイティブ Android アプリのリクエストを一覧表示するには、[ネイティブアプリのネットワーク](/docs/devtools/mobile#native-app-network)で説明されているとおりに appium-interceptor プラグインを追加してください。各アダプターが取得する内容の完全な一覧は [Mobile Testing](/docs/devtools/mobile) ページにあります。
 
-## DevTools のセットアップ
+## DevTools のセットアップ {#set-up-devtools}
 
 以下のセットアップは **トレースモード** で記録します。テストごとに再生可能なトレースを 1 つ書き出し、失敗したテストのトレースのみを保持します(Nightwatch はセッションごとに 1 つ書き出し、すべて保持します)。ネイティブのステップに要素ツリーが記録されるのはトレースモードの場合です。Appium は普段どおりに起動してください。例では `127.0.0.1:4723` で待ち受けていることを前提としています。
 
@@ -169,7 +169,7 @@ def test_open_login(driver):
 
 iOS の場合は、`'appium:automationName': 'XCUITest'` と、アプリの `.app` またはバンドル ID を使用してください。デバイスのセットアップ、ドライバーのバージョン、Appium 3 または 4 については [前提条件](/docs/devtools/mobile#prerequisites) で説明しています。
 
-## 失敗した Appium テストをステップごとに再生する
+## 失敗した Appium テストをステップごとに再生する {#replay-a-failed-appium-test-step-by-step}
 
 失敗するテストを実行します:
 
@@ -258,7 +258,7 @@ npx -p @wdio/devtools-backend show-trace tests/test-results/
 
 何もインストールせずにトレースを開くには、フォルダーを [trace.webdriver.io](https://trace.webdriver.io) にドロップしてください。ファイルはブラウザのタブ内で読み込まれ、どこにもアップロードされません。
 
-## CI でのみ失敗するテストを再生する
+## CI でのみ失敗するテストを再生する {#replay-a-test-that-fails-only-in-ci}
 
 同じ設定は、ウィンドウを開けない CI でも動作します。`test-results/` フォルダーをビルドアーティファクトとしてアップロードし、上記と同じ方法で開きます。`retain-on-failure` の場合、成功した実行ではアップロードするものは何も残りません。GitHub Actions では次のようになります:
 
@@ -276,7 +276,7 @@ npx -p @wdio/devtools-backend show-trace tests/test-results/
 
 トレースを共有する前に、パスワード、API トークン、その他の値に対して [secrets](/docs/devtools/dashboard#secret-redaction) を追加してください。
 
-## 不安定な Appium テストをデバッグする
+## 不安定な Appium テストをデバッグする {#debug-a-flaky-appium-test}
 
 不安定なテストは、ある実行では失敗し、次の実行では成功します。多くの場合、要素がまだ画面上になかった、アニメーションがまだ実行中だった、キーボードが対象を覆っていた、といったことが原因です。失敗した試行を成功した試行と並べて保持し、ステップを比較してください。
 
@@ -288,15 +288,15 @@ Mocha 上の WebdriverIO または Selenium では、失敗したテストを 1 
 
 各試行はそれぞれ独自のフォルダーに書き出され、リトライには `-retry1` サフィックスが付きます。両方を開き、スクリーンショットまたは要素ツリーが異なる最初のステップを見つけてください。Python と Nightwatch のアダプターは記録している試行がどれかを認識しないため、不安定さを調査する実行ではすべてのトレースを保持してください。pytest では `--devtools-trace-policy on` を使用します。上記の Nightwatch の設定はすでにすべてのトレースを保持しています。
 
-## 実行をライブで監視する
+## 実行をライブで監視する {#watch-a-run-live}
 
 `mode: 'trace'` を省略すると(pytest では `--devtools-trace-*` オプションを省略し、代わりに `--devtools` を渡すと)、テストの実行中に DevTools ダッシュボードが開きます。各コマンドとそのスクリーンショットがリアルタイムで表示されます。ステップごとの要素ツリーはトレースモードでのみ記録されます。
 
-## 失敗をコーディングエージェントに渡す
+## 失敗をコーディングエージェントに渡す {#hand-a-failure-to-a-coding-agent}
 
 すべてのトレースには `transcript.md` が含まれています。これは、テストのコマンドをそのセレクター、値、エラーとともにまとめた Markdown の要約です。エージェントに失敗したテストのトレースを指定して最初に `transcript.md` を読むよう依頼するか、プレイヤーの **Transcript** タブで **Copy** をクリックしてください。そのセットアップの残りについては [AI Agents](/docs/ai-agents) で説明しています。
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [Mobile Testing](/docs/devtools/mobile): Android と iOS で各アダプターが取得する内容、ネイティブアプリのネットワーク、実行可能なモバイルの例。
 - [Trace Mode](/docs/devtools/wdio/trace-mode): 粒度や保持を含む、すべてのトレースオプション。

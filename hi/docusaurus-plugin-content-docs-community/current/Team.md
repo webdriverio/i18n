@@ -5,7 +5,7 @@ title: टीम
 
 WebdriverIO का विकास विभिन्न कंपनियों के समर्पित डेवलपर्स और SDETs की टीम द्वारा नेतृत्व किया जाता है, साथ ही दुनिया भर के लोगों के योगदान से भी।
 
-## तकनीकी स्टीयरिंग कमेटी
+## तकनीकी स्टीयरिंग कमेटी {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ WebdriverIO का विकास विभिन्न कंपनियो�
     सीनियर सॉल्यूशंस आर्किटेक्ट <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## प्रोजेक्ट कोलैबोरेटर्स
+## प्रोजेक्ट कोलैबोरेटर्स {#project-collaborators}
 
 <Card
     name="Baruch Velez"

@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 `history` in ra các bước trước khi bạn xuất. `history clear` xóa chúng.
 
-## Page object
+## Page object {#page-objects}
 
 `--page-objects` tạo một page object bên cạnh spec. Các selector được nhóm theo đường dẫn mà chúng đã chạy. Một `$('…')` dạng literal trong một bước đã ghi sẽ trở thành một getter. `$$`, các chuỗi tình cờ chứa `$('…')`, và `$(selector)` động được giữ nguyên.
 
@@ -27,7 +27,7 @@ Lệnh sẽ từ chối ghi đè một page object đã tồn tại trong thư m
 
 Một `import` ở đầu một bước `exec` sẽ được đưa lên đầu spec, bên ngoài hàm kiểm thử.
 
-## Helper
+## Helper {#helpers}
 
 Thêm một tệp vào `.wdio/helpers/` khi một bước quá dài cho `exec`. Mỗi tệp default-export một hàm nhận browser và đăng ký các lệnh bằng `addCommand`. Các import tương đối vẫn tương đối so với tệp đó. Các import package trực tiếp được phân giải từ dự án.
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 Các helper được tải khi phiên mở và được tải lại với `npx wdio session helpers --reload`. Nếu `.wdio/helpers` chưa tồn tại, phiên sẽ theo dõi để phát hiện khi nó được tạo. Các helper trở thành custom command trong bài kiểm thử được xuất.
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Chạy code](/docs/session/exec) — các bước mà `export` ghi lại
 - [Lệnh](/docs/session-commands) — các flag của `export`, `history` và `helpers`

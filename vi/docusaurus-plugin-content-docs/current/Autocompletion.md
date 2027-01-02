@@ -3,7 +3,7 @@ id: autocompletion
 title: Tự động hoàn thành
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 Tính năng tự động hoàn thành hoạt động ngay từ đầu trong IDEA và WebStorm.
 
@@ -19,7 +19,7 @@ Sử dụng phím tắt tiêu chuẩn <kbd>⇧ + ⌥ + SPACE</kbd> trên nền t
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code thường có hỗ trợ kiểu được tích hợp tự động và không cần thực hiện thêm bất kỳ hành động nào.
 

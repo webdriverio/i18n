@@ -4,7 +4,7 @@ title: Autokomplettering
 description: "Få autokomplettering och inbyggd API-dokumentation för WebdriverIO-kommandon i IntelliJ, WebStorm och Visual Studio Code."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 Autokomplettering fungerar direkt i IDEA och WebStorm.
 
@@ -20,7 +20,7 @@ Använd standardgenvägarna <kbd>⇧ + ⌥ + SPACE</kbd> på IntelliJ-plattforme
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code har vanligtvis typstöd automatiskt integrerat och ingen åtgärd behövs.
 

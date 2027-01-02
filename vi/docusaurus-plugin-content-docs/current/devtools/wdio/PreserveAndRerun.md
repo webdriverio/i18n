@@ -10,18 +10,18 @@ Khi một test thất bại, vòng lặp debug thông thường là: chạy lạ
 
 Có sẵn trên mọi adapter - **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** (JavaScript và Python), và **[Nightwatch.js](/docs/devtools/nightwatch)**. Bộ lọc chạy lại khác nhau tùy framework (WebdriverIO `--spec` kèm grep, Selenium `--grep` / `--testNamePattern`, Nightwatch `DEVTOOLS_RERUN_LABEL`, pytest node id); dashboard thì giống hệt nhau.
 
-## Demo
+## Demo {#demo}
 
 ![Preserve & Rerun Demo](/img/devtools/preserve-rerun.gif)
 
-## Cách hoạt động
+## Cách hoạt động {#how-it-works}
 
 1. Chạy test như bình thường. Khi một test kết thúc ở trạng thái **failed**, di chuột lên hàng của nó trong sidebar.
 2. Một biểu tượng bug-play (🐞▶) xuất hiện cạnh nút chạy lại ▶ thông thường. Biểu tượng này chỉ hiện trên các hàng test/suite thất bại, ở những nơi đã hỗ trợ chạy lại thông thường (ví dụ: scenario Cucumber ở hàng scenario, test Mocha/Jasmine ở hàng test hoặc suite).
 3. Nhấp vào đó. DevTools chụp lại snapshot của lần chạy thất bại, sau đó khởi chạy lại chỉ riêng test đó với các network response mà lần chạy thất bại đã ghi lại (xem [Phát lại network đã ghi, hoặc chạy lại trực tiếp](#replay-the-recorded-network-or-rerun-live)).
 4. Tab **Compare** mở ra với hai lần chạy được căn chỉnh theo lệnh. Điểm phân kỳ và lỗi assertion (**Expected vs Received**) được chỉ rõ.
 
-## Phát lại network đã ghi, hoặc chạy lại trực tiếp
+## Phát lại network đã ghi, hoặc chạy lại trực tiếp {#replay-the-recorded-network-or-rerun-live}
 
 Preserve & Rerun chạy lại lỗi đúng như khi nó xảy ra: với các network response mà lần chạy thất bại đã ghi lại. Một khi bạn đã chọn **Rerun live** trong Compare, Preserve & Rerun trên test đó cũng sẽ chạy lại trực tiếp, cho đến khi bạn chọn lại **Replay network**. Tab **Compare** sau đó chạy lại test dựa trên cùng baseline đó, bao nhiêu lần tùy ý, theo hai cách:
 
@@ -43,7 +43,7 @@ Trong một lần rerun có replay, phần network của Compare đánh dấu m�
 
 Replay cần WebDriver BiDi, được Chrome, Edge và Firefox hỗ trợ. Trong Chrome và Edge, việc tải trang, script và hình ảnh luôn tới server: ChromeDriver không thể trả lời một lần tải trang bị giữ lại trong khi một cú click hoặc một lệnh WebDriver khác đang chờ nó. Nếu baseline không ghi lại được gì mà trình duyệt này có thể phục vụ (một trang render phía server trong Chrome, hoặc một session Safari hay Appium), Preserve & Rerun sẽ chạy lại trực tiếp thay thế và **Replay network** sẽ không chạy lại, đồng thời một thông báo trong dashboard sẽ giải thích lý do. Trình duyệt chạy lại không có BiDi sẽ ghi log cảnh báo và để các request của nó tới server.
 
-## Tính năng chính
+## Tính năng chính {#key-features}
 
 - **Snapshot + chạy lại chỉ với một cú nhấp** - Lưu giữ lần chạy thất bại và thực thi lại với network đã ghi trong một thao tác duy nhất, không cần thay đổi code hay khởi động lại toàn bộ suite.
 - **Căn chỉnh theo từng lệnh** - Hai lần chạy được bố trí cạnh nhau và căn chỉnh theo lệnh, nên các khác biệt hiện ra ngay lập tức.
@@ -57,13 +57,13 @@ Replay cần WebDriver BiDi, được Chrome, Edge và Firefox hỗ trợ. Trong
 - **Phân loại flaky test** - Xem lệnh nào khác nhau giữa lần pass và lần fail mà không cần đọc lại log.
 - **Replay hoặc chạy lại trực tiếp** - Chạy lại với cùng baseline bằng API response đã ghi hoặc trực tiếp, để phân biệt nguyên nhân do dữ liệu với nguyên nhân do timing hoặc code.
 
-## Hạn chế
+## Hạn chế {#limitations}
 
 - **Replay** chỉ phục vụ các lời gọi mà trang thực hiện bằng `fetch` hoặc `XMLHttpRequest` (và, trong Firefox, các lần tải trang có HTML đã được ghi lại). Bản thân redirect không được phát lại; request mà nó dẫn tới thì có.
 - **Thứ tự network và lệch đồng hồ**: vị trí của một request được tính từ đồng hồ của trình duyệt, còn vị trí của mỗi lệnh được tính từ đồng hồ của test runner. Trên một grid từ xa có đồng hồ lệch nhau, một request có thể rơi sai phía của một lệnh và hiển thị khác biệt `order` không thực sự xảy ra.
 - **Cucumber**: tính năng chạy lại từng step bị vô hiệu hóa vì bộ lọc `--name` của Cucumber nhắm vào scenario, không phải từng Gherkin step riêng lẻ. Preserve & Rerun ở cấp scenario vẫn hoạt động.
 
-## Ghi lại thứ tự các sự kiện của trang
+## Ghi lại thứ tự các sự kiện của trang {#recording-the-order-of-page-events}
 
 Một lần rerun có replay trả lời mỗi request bằng body mà nó có trong lần chạy được lưu giữ. Một test chỉ thất bại khi cùng các response đến theo thứ tự khác - một flake do timing - sẽ vẫn pass hoặc fail ngẫu nhiên nếu replay bỏ qua thứ tự đó. `recordOrder: true` ghi lại thứ tự này, và Replay network sau đó sẽ lặp lại nó.
 
@@ -75,19 +75,19 @@ Khi bật tùy chọn này, mỗi trang sẽ đánh số các sự kiện tác �
 
 Mỗi lệnh test cũng được đặt vào thứ tự đó: trước khi lệnh chạy, adapter đọc vị trí hiện tại của trang, tốn một lời gọi tới trang cho mỗi lệnh. Mọi adapter đều ghi lại thứ tự này: WebdriverIO, Selenium (JavaScript) và Nightwatch với `recordOrder: true`, và adapter Python với `record_order` (xem [Selenium](/docs/devtools/selenium)). Thứ tự được lưu cùng với test mà Preserve & Rerun lưu giữ, và các file trace mang nó dưới dạng `trace.order`. Khi tắt tùy chọn này (mặc định), không có gì được ghi lại và không có lời gọi bổ sung nào.
 
-### Phát lại theo thứ tự đã ghi
+### Phát lại theo thứ tự đã ghi {#replaying-in-the-recorded-order}
 
 Khi lần chạy được lưu giữ đã ghi lại thứ tự, Replay network phát lại cả thứ tự đó lẫn các body. Mỗi response `fetch` hoặc `XMLHttpRequest`, timer và animation frame đều được giữ lại, rồi giải phóng từng cái một theo thứ tự mà trang trong lần chạy được lưu giữ đã nhận thấy, trước lệnh test đứng sau nó trong lần chạy đó. Đồng hồ của trang chỉ tiến tới thời điểm đã ghi của từng sự kiện được giải phóng, và `Math.random` được seed. Khi đó, một lỗi gây ra bởi thứ tự xảy ra của các sự việc, chẳng hạn một response đến trước một response khác hoặc sau một cú click, sẽ thất bại ở mọi lần replay.
 
 Những gì replay không thể theo (một request mà trang không bao giờ thực hiện, một timer mà trang không bao giờ đặt) sẽ bị bỏ qua và ghi log, và chính các assertion của test quyết định kết quả. Chỉ top frame được sắp thứ tự, và một timer bị giữ mà replay chưa giải phóng sau 5 giây kể từ thời điểm đến hạn sẽ tự chạy, nên script đang chờ nó sẽ không bị treo.
 
-### Dấu thứ tự trong Compare
+### Dấu thứ tự trong Compare {#order-marks-in-compare}
 
 Phần network của Compare đánh dấu một request là `order` khi response của nó đến trước một lệnh ở lần chạy này và sau lệnh đó ở lần chạy kia, và `answer order` khi nó được trả lời trước một request khác ở lần chạy này và sau request đó ở lần chạy kia. Mỗi `fetch` hoặc XHR được trả lời ở cả hai lần chạy hiển thị vị trí của nó trong số các response của lần chạy đó ("answered 1st"), tô đỏ ở nơi nó bị thay đổi vị trí. Với `recordOrder`, dòng dưới kết luận cũng cho biết thứ tự mà trang của lần chạy thất bại đã nhận thấy các response, timer và input, ví dụ "Failed run's page saw: answer /settings › timer › answer /user › click", để một lần replay đã giữ nguyên thứ tự đó, và do đó khớp ở mọi hàng, vẫn nêu tên được thứ tự ấy.
 
 Một lần replay không có thứ tự đã ghi sẽ trả lời mỗi request đã ghi ngay khi trang yêu cầu, nên các request mà nó trả lời không có dấu lẫn thứ hạng; các request live của nó vẫn được so sánh.
 
-### Replay có bám theo bản ghi hay không
+### Replay có bám theo bản ghi hay không {#whether-a-replay-followed-the-recording}
 
 Mọi lần replay đều tự đối chiếu với bản ghi, và phần kết luận của Compare dưới **Latest run** bắt đầu bằng kết quả đó. Không có chế độ riêng nào cần chọn.
 
@@ -97,7 +97,7 @@ Mọi lần replay đều tự đối chiếu với bản ghi, và phần kết 
 
 WebdriverIO, Selenium (JavaScript) và Nightwatch so sánh trang với bản ghi khi lần chạy có ghi lại thứ tự. Adapter Python báo cáo các sự kiện và lời gọi, nhưng không so sánh trang.
 
-### Các request không có trong bản ghi
+### Các request không có trong bản ghi {#requests-the-recording-does-not-have}
 
 Một `fetch` hoặc `XMLHttpRequest` không có trong bản ghi sẽ không bao giờ tới server trong lúc replay. Trang từ chối request có method và path mà lần chạy được lưu giữ chưa từng gọi trước khi nó được gửi đi, giống như một lỗi network, và một lời gọi vượt quá số lần mà bản ghi đã gọi tới một URL sẽ bị làm thất bại tại bước intercept. Một request có URL thay đổi mỗi lần chạy, chẳng hạn query cache-busting hoặc session, vẫn được khớp: khi URL chính xác không khớp, nó nhận lời gọi đã ghi tiếp theo có cùng method và path.
 

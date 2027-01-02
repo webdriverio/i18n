@@ -20,7 +20,7 @@ För WebdriverIO v6 använd version 1.x.x.
 
 Med denna plugin för [webdriver.io](https://webdriver.io/) kan du enkelt lägga till prestandaanalys till alla flöden i dina tester, oavsett om det är ett rent UI, API eller en kombination av båda. Denna plugin erbjuder ett enkelt och effektivt sätt att mäta svarstider för olika procedurer och identifiera potentiella flaskhalsar i din applikation. Med denna information kan du fatta välgrundade beslut om optimeringar och förbättringar för att förbättra den övergripande prestandan i din applikation.
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet att installera denna modul som en dev-beroende är genom att använda följande kommando:
 
@@ -28,7 +28,7 @@ Det enklaste sättet att installera denna modul som en dev-beroende är genom at
 npm install wdio-performancetotal-service --save-dev
 ```
 
-## Användning
+## Användning {#usage}
 
 Lägg till wdio-performancetotal-service i din `wdio.conf.js`:
 
@@ -60,9 +60,9 @@ exports.config = {
 };
 ```
 
-### Alternativ
+### Alternativ {#options}
 
-#### __disableAppendToExistingFile__
+#### __disableAppendToExistingFile__ {#disableappendtoexistingfile}
 
 När inställd på `true` kommer nya testköningar att starta från början och skriva över befintlig prestandadata.
 När inställd på `false` (standard) kommer prestandadata att läggas till i den befintliga datan.
@@ -71,7 +71,7 @@ När inställd på `false` (standard) kommer prestandadata att läggas till i de
 >
 > Denna åtgärd kommer att radera all din prestandadata permanent. Se till att du har en säkerhetskopia innan du fortsätter.
 
-#### __performanceResultsFileName__
+#### __performanceResultsFileName__ {#performanceresultsfilename}
 
 Du kan åsidosätta standardnamnet för resultatfilen (`performance-results`).
 En nyligen skapad resultatfil skriver normalt över den gamla filen. Om du vill behålla gamla filer rekommenderas det att lägga till en tidsstämpel i filnamnet. Till exempel:
@@ -82,15 +82,15 @@ performanceResultsFileName: `performance-results_${new Date().getTime()}`
 ...
 ```
 
-#### __dropResultsFromFailedTest__
+#### __dropResultsFromFailedTest__ {#dropresultsfromfailedtest}
 
 Standard är `false`. När värdet är inställt på `true` skulle prestandaanalys från misslyckade tester uteslutas.
 
-#### __recentDays__
+#### __recentDays__ {#recentdays}
 
 Standard är `0` (ingen gräns). För att ställa in antalet dagar att beakta för prestandaanalys, ange antalet dagar. Delar av dagar stöds också (t.ex. `recentDays: 0.5`)
 
-#### __performanceResultsDirectory__
+#### __performanceResultsDirectory__ {#performanceresultsdirectory}
 
 Du kan åsidosätta standardsökvägen för resultatmappen i projektets rotmapp.
 Till exempel:
@@ -101,12 +101,12 @@ performanceResultsDirectory: "results-dir/performance-total-results"
 ...
 ```
 
-#### __analyzeByBrowser__
+#### __analyzeByBrowser__ {#analyzebybrowser}
 
 Standard är `false`. Om `true` skulle prestandadata också analyseras utifrån webbläsartypen.
 
 
-### Användning i test
+### Användning i test {#usage-in-test}
 
 Importera bara __performancetotal__ där du behöver det, oavsett om det är i din testfil eller någon annan klass. Detta objekt tillhandahåller metoder för att mäta prestandadata i dina tester, inklusive sampleStart och sampleEnd för att starta och avsluta prestandamätningar.
 Här är ett exempel på hur du kan använda performancetotal-objektet för att mäta startprestandan för två webbplatser:
@@ -148,18 +148,18 @@ const sampleTime = performancetotal.getSampleTime(sampleName);
 
 ```
 
-## Få resultaten
+## Få resultaten {#getting-the-results}
 
 När alla tester är slutförda skapas en ny resultatmapp i projektets rotmapp (standardmappnamnet är performance-results). I denna mapp skapas två filer: performance-results.json och performance-results.csv. Dessa filer innehåller analyserad data för varje prov, inklusive genomsnittlig tid, standardfel för medelvärdet (SEM), antal prover, minimivärde, maximivärde, tidigaste tid och senaste tid. Du kan använda denna data för att identifiera eventuella prestandaförsämringar eller förbättringar över tid.
 
-### Analysera prestandadata i bulk
+### Analysera prestandadata i bulk {#analyzing-performance-data-in-bulk}
 
 För att analysera befintlig prestandadata i bulk utan att generera nya tester rekommenderas att använda [__performancetotal-cli__ verktyget](https://www.npmjs.com/package/performancetotal-cli).
 
-## Typescript-stöd
+## Typescript-stöd {#typescript-support}
 
 Typescript stöds för denna plugin.
 
-## Support
+## Support {#support}
 
 För support och förslag, känn dig fri att kontakta mig på [tzur.paldi@outlook.com](https://github.com/tzurp/performance-total/blob/master/mailto:tzur.paldi@outlook.com).

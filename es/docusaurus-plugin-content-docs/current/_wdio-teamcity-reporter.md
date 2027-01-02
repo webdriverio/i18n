@@ -10,7 +10,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-teamcity-reporter
 WebdriverIO Teamcity reporter permite mostrar los resultados de las pruebas en tiempo real, hace que la información de las pruebas esté disponible en la pestaña Tests de la página de Resultados de Compilación.
 
 
-## Instalación
+## Instalación {#installation}
 
 ```bash
 npm install wdio-teamcity-reporter --save-dev
@@ -19,7 +19,7 @@ npm install wdio-teamcity-reporter --save-dev
 Las instrucciones sobre cómo instalar WebdriverIO se pueden encontrar aquí: https://webdriver.io/docs/gettingstarted
 
 
-## Configuración
+## Configuración {#configuration}
 
 Añade el reportero en tu archivo [wdio.conf.js](http://webdriver.io/guide/testrunner/configurationfile.html):
 
@@ -40,19 +40,19 @@ exports.config = {
 }
 ```
 
-### Opciones
+### Opciones {#options}
 
 - `captureStandardOutput (boolean)` — si es `true`, todos los mensajes de salida estándar (y error estándar) recibidos entre los mensajes `testStarted` y `testFinished` se considerarán salida de prueba. El valor predeterminado es `false` y asume el uso de mensajes de servicio testStdOut y testStdErr para informar la salida de la prueba. Predeterminado `false`.
 - `flowId (boolean)` — si es `true`, la propiedad `flowId` se agregará a todos los mensajes. El seguimiento del flujo es necesario, por ejemplo, para distinguir procesos separados que se ejecutan en paralelo. Predeterminado `true`.
 - `message (string)` — posibilidad de proporcionar un formato particular para la propiedad name. Claves posibles: `[browser]`, `[title]`. Ejemplo, `[browser] / [title]`. Predeterminado `[title]`.
 
 
-## Enlaces
+## Enlaces {#links}
 
 - Referencia a la documentación de Teamcity sobre mensajes de informes: https://confluence.jetbrains.com/display/TCD65/Build+Script+Interaction+with+TeamCity
 - Prueba de manejo de Teamcity: https://blog.jetbrains.com/teamcity/2019/08/getting-started-with-teamcity-testdrive/
 
 
-## Licencia
+## Licencia {#license}
 
 > The MIT License

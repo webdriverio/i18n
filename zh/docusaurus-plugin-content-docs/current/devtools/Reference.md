@@ -12,7 +12,7 @@ description: "查阅 WebdriverIO、Selenium 和 Nightwatch 适配器在实时模
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## 模式与实时模式选项
+## 模式与实时模式选项 {#mode--live-mode-options}
 
 | 选项 | 类型 / 取值 | 默认值 | 说明 |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "查阅 WebdriverIO、Selenium 和 Nightwatch 适配器在实时模
 | `warmReruns` | `boolean` | `true` | 在为每个 spec 文件保持打开的浏览器会话中运行仪表板发起的重新运行。仅限 WebdriverIO 实时模式：本地 runner 上使用单个 capability 的 Mocha 和 Jasmine。参见 [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning)。 |
 | `recordOrder` | `boolean` | `false` | 记录每个页面接收其 `fetch`/XHR 响应、定时器、动画帧和输入事件的顺序，以及每条测试命令在该顺序中所处的位置（每条命令额外进行一次页面调用），并随保留的测试和追踪文件一起保存。之后重放网络时将按该顺序重放。Python 适配器中对应为 `record_order`。[Recording the order of page events](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## 遮盖选项
+## 遮盖选项 {#masking-options}
 
 同样适用于实时模式和追踪模式。有关覆盖范围和未覆盖的内容，请参阅 [Password masking](/docs/devtools/dashboard#password-masking)。
 
@@ -34,7 +34,7 @@ description: "查阅 WebdriverIO、Selenium 和 Nightwatch 适配器在实时模
 | `maskSelectors` | `string[]` | `[]` | 在重放页面中，同样遮盖这些 CSS 选择器匹配的每个元素的文本、值和承载文本的属性，以及其内部的所有内容。 |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | 在 `maskInputs` 隐去的已输入密码之外，在仪表板和追踪接收的所有内容中替换为 `••••` 的值：命令行、控制台、网络、DOM、源码。`{ env: 'NAME' }` 在启动时从该变量读取值；少于 4 个字符的值会被忽略并给出警告（[参见 Secret redaction](/docs/devtools/dashboard#secret-redaction)） |
 
-## 追踪模式选项
+## 追踪模式选项 {#trace-mode-options}
 
 仅在 `mode: 'trace'` 时生效。
 
@@ -50,13 +50,13 @@ description: "查阅 WebdriverIO、Selenium 和 Nightwatch 适配器在实时模
 | `emitArtifactsManifest` | `boolean` | `false` | 写出 `devtools-artifacts-<sessionId>.json`。检测到 Allure reporter 时自动启用（在 Nightwatch 上需手动启用）。遥测模式始终会写出该文件；在 WebdriverIO 上，`otel` 会强制启用。[Artifacts manifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | 将 `node:assert`（以及在支持的情况下框架的 `expect` 匹配器）捕获为追踪操作。[Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## 仅限 WebdriverIO
+## 仅限 WebdriverIO {#webdriverio-only}
 
 | 选项 | 类型 / 取值 | 默认值 | 说明 |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | 适用于追踪模式和遥测模式；在实时模式下会被忽略并给出警告。强制启用产物清单。在运行结束时通过可选的 peer 依赖 `@wdio/opentelemetry` 将本次运行的清单推送到 OpenTelemetry。`pushTimeoutMs`（默认 `30000`）限定等待时长。[OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## 仅限 Selenium（JavaScript）
+## 仅限 Selenium（JavaScript） {#selenium-only-javascript}
 
 | 选项 | 类型 / 取值 | 默认值 | 说明 |
 |---|---|---|---|
@@ -64,13 +64,13 @@ description: "查阅 WebdriverIO、Selenium 和 Nightwatch 适配器在实时模
 | `headless` | `boolean` | `false` | 以无头模式运行测试浏览器（`--headless=old`）。仪表板窗口不受影响。 |
 | `rerunCommand` | `string` | 自动 | 按测试重新运行的命令模板；`{{testName}}` 会被替换。省略时根据 runner 的 argv 推导。 |
 
-## 仅限 Nightwatch
+## 仅限 Nightwatch {#nightwatch-only}
 
 | 选项 | 类型 / 取值 | 默认值 | 说明 |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | 启用 WebDriver BiDi 捕获（控制台 + JS 异常 + 网络）。需要在 capabilities 中设置 `webSocketUrl: true`。在 WebdriverIO 和 Selenium 上，BiDi 会自动附加。参见 [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in)。 |
 
-## 各适配器间的差异
+## 各适配器间的差异 {#per-adapter-differences}
 
 部分追踪功能在某些适配器上会降级——完整情况请参阅[跨框架支持矩阵](/docs/devtools/cross-framework)。值得注意的有：
 

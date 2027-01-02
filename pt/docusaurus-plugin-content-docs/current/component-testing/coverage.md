@@ -6,7 +6,7 @@ description: "Colete cobertura de código para testes de componentes com o brows
 
 O browser runner do WebdriverIO suporta relatórios de cobertura de código usando [`istanbul`](https://istanbul.js.org/). O testrunner irá instrumentar automaticamente seu código usando Vite e capturar a cobertura de código para você.
 
-## Como Funciona
+## Como Funciona {#how-it-works}
 
 O `@wdio/browser-runner` usa Vite para servir sua aplicação. Quando você habilita a cobertura, ele adiciona um plugin ao servidor Vite que tenta instrumentar seu código-fonte em tempo real à medida que ele é solicitado pelo navegador.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## Configuração
+## Configuração {#setup}
 
 Para habilitar os relatórios de cobertura de código, habilite-os através da configuração do browser runner do WebdriverIO, por exemplo:
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## Ignorando Código
+## Ignorando Código {#ignoring-code}
 
 Pode haver algumas seções da sua base de código que você deseja excluir propositalmente do rastreamento de cobertura. Para isso, você pode usar as seguintes dicas de análise:
 

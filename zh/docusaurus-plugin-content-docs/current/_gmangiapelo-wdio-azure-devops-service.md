@@ -23,7 +23,7 @@ import TabItem from '@theme/TabItem';
 * 多套件支持
 
 
-## 安装
+## 安装 {#installation}
 
 使用以下命令在本地安装此模块，作为（开发）依赖项：
 
@@ -34,13 +34,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 有关如何安装 `WebdriverIO` 的说明可以在[此处](https://webdriver.io/docs/gettingstarted)找到。
 
-## 使用
+## 使用 {#usage}
 
 > _wdio-azure-devops-service_ 支持 **NodeJS 8 或更高版本**
 
 > _wdio-azure-devops-service_ 支持 **commonjs** 和 **esm**
 
-### 配置
+### 配置 {#configuration}
 
 由于 `@gmangiapelo/wdio-azure-devops-service` 是一个服务，您可以在 `wdio.conf.js` 文件中按如下方式设置它
 
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### 测试用例设置
+### 测试用例设置 {#test-case-setup}
 
 您的 WDIO 测试应包含 Azure 测试用例的 ID。确保您的测试用例 ID 与测试标题明显区分：
 
@@ -97,16 +97,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Azure DevOps 报告示例
+### Azure DevOps 报告示例 {#azure-devops-report-example}
 
 这是在测试运行期间推送到 AZ Test Plans 的结果示例
 ![AzureDevops Test Plans example](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## 服务选项
+## 服务选项 {#service-options}
 
-### pat
+### pat {#pat}
 
 在 Azure DevOps 中生成的具有 API 权限设置的个人访问令牌。
 
@@ -116,7 +116,7 @@ Scenario Can authenticate a valid user
 
 必填: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 您的 Azure DevOps 实例的基本 URL。
 
@@ -126,7 +126,7 @@ Scenario Can authenticate a valid user
 
 必填: `true`
 
-### projectId
+### projectId {#projectid}
 
 Azure DevOps 中项目的 ID。
 
@@ -138,7 +138,7 @@ Azure DevOps 中项目的 ID。
 
 必填: `true`
 
-### planId
+### planId {#planid}
 
 您可以在 Azure DevOps Test Plan 部分中检索到的测试计划 ID。
 
@@ -148,7 +148,7 @@ Azure DevOps 中项目的 ID。
 
 必填: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 您可以在 Azure DevOps Test Plan 部分中检索到的套件 ID，在嵌套套件的情况下，获取根套件 ID，服务会迭代所有子套件。
 
@@ -158,7 +158,7 @@ Azure DevOps 中项目的 ID。
 
 必填: `true`
 
-### runName
+### runName {#runname}
 
 测试运行的描述性名称。
 
@@ -168,7 +168,7 @@ Azure DevOps 中项目的 ID。
 
 必填: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 从标签或标题测试用例匹配 testCaseId 的自定义正则表达式。
 
@@ -178,5 +178,5 @@ Azure DevOps 中项目的 ID。
 
 必填: `false`
 
-## 作者
+## 作者 {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

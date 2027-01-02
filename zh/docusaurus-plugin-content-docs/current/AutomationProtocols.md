@@ -6,13 +6,13 @@ description: "了解 WebDriver Bidi 和 WebDriver 自动化协议，并选择 We
 
 使用 WebdriverIO，在本地或云端运行 E2E 测试时，你可以在多种自动化技术之间进行选择。默认情况下，WebdriverIO 会尝试使用 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) 协议启动本地自动化会话。
 
-## WebDriver Bidi 协议
+## WebDriver Bidi 协议 {#webdriver-bidi-protocol}
 
 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) 是一种通过双向通信来自动化浏览器的自动化协议。它是 [WebDriver](https://w3c.github.io/webdriver/) 协议的继任者，为各种测试用例提供了更多的内省能力。
 
 该协议目前仍在开发中，将来可能会添加新的原语。所有浏览器厂商都已承诺实现这一 Web 标准，并且许多[原语](https://wpt.fyi/results/webdriver/tests/bidi?label=experimental&label=master&aligned)已经在浏览器中实现。
 
-## WebDriver 协议
+## WebDriver 协议 {#webdriver-protocol}
 
 > [WebDriver](https://w3c.github.io/webdriver/) 是一种远程控制接口，能够对用户代理进行内省和控制。它提供了一种与平台和语言无关的通信协议，使进程外程序能够远程指示 Web 浏览器的行为。
 

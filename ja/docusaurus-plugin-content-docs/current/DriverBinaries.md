@@ -6,13 +6,13 @@ description: "WebdriverIOにブラウザドライバーを自動的にダウン�
 
 WebDriverプロトコルに基づいた自動化を実行するには、自動化コマンドを変換してブラウザ内で実行できるブラウザドライバーをセットアップする必要があります。
 
-## 自動セットアップ
+## 自動セットアップ {#automated-setup}
 
 WebdriverIO `v8.14`以降では、ブラウザドライバーを手動でダウンロードしてセットアップする必要はなくなりました。これはWebdriverIOによって処理されます。テストしたいブラウザを指定するだけで、残りはWebdriverIOが行います。
 
 ARM64では、macOS、Windows、Linuxでドライバーのセットアップがどのように機能するか、また自動的にセットアップできない場合の対処方法について、[ARM64でのChromedriver](arm64-chromedriver)を参照してください。
 
-### 自動化レベルのカスタマイズ
+### 自動化レベルのカスタマイズ {#customizing-the-level-of-automation}
 
 WebdriverIOには3つの自動化レベルがあります：
 
@@ -104,7 +104,7 @@ Firefoxはブラウザに対して（例：`stable_151.0.1`）、[Geckodriver](h
 - [protocol](configuration#protocol)、[hostname](configuration#hostname)、[path](configuration#path)にデフォルトとは異なる値を指定した場合。
 - [user](configuration#user)と[key](configuration#key)の両方に任意の値を指定した場合。
 
-## 手動セットアップ
+## 手動セットアップ {#manual-setup}
 
 以下では、各ドライバーを個別にセットアップする方法について説明します。すべてのドライバーのリストは[`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver)のREADMEで確認できます。
 
@@ -114,7 +114,7 @@ Firefoxはブラウザに対して（例：`stable_151.0.1`）、[Geckodriver](h
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Chromeを自動化するには、[プロジェクトのウェブサイト](http://chromedriver.chromium.org/downloads)から直接、またはNPMパッケージを通じてChromedriverをダウンロードできます：
 
@@ -128,7 +128,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Firefoxを自動化するには、お使いの環境に合った最新バージョンの`geckodriver`をダウンロードし、プロジェクトディレクトリに解凍します：
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Microsoft Edge用のドライバーは、[プロジェクトのウェブサイト](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/)から、または次のようにNPMパッケージとしてダウンロードできます：
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # 出力: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 SafaridriverはMacOSにプリインストールされており、次のように直接起動できます：
 

@@ -36,7 +36,7 @@ description: "مرجع ابزارهای سرور MCP در WebdriverIO برای �
 
 **همه‌چیز از ابتدا.** بعضی کلاینت‌ها اعلان‌های تغییر فهرست ابزارها را نادیده می‌گیرند. برای این کلاینت‌ها، `WDIO_MCP_TOOLS=all` را در محیط سرور تنظیم کنید. در این حالت همهٔ ابزارها از ابتدا فهرست می‌شوند و قواعد پلتفرم و گروه بالا دیگر چیزی را پنهان نمی‌کنند. در این حالت `enable_tools` اصلاً ثبت نمی‌شود، پس سرور به‌جای 42 ابزار، 41 ابزار ارائه می‌دهد. فراخوانی ابزاری که برای نشست فعال کاربرد ندارد همچنان خطا برمی‌گرداند.
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 ابزارهای یک یا چند گروه را به فهرست اضافه می‌کند. گروه‌های فعال‌شده تا پایان عمر فرایند سرور فعال می‌مانند و ابزارها بلافاصله در کلاینت‌هایی که تغییرات فهرست ابزارها را رعایت می‌کنند ظاهر می‌شوند. فقط‌خواندنی و بدون نشست.
 
@@ -51,9 +51,9 @@ description: "مرجع ابزارهای سرور MCP در WebdriverIO برای �
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## مدیریت نشست
+## مدیریت نشست {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 یک نشست مرورگر، اپلیکیشن Electron یا اپلیکیشن موبایل را شروع می‌کند. به‌طور پیش‌فرض ابتدا نشست فعال را می‌بندد. با `onExisting: "keep"` نشست جدید در کنار نشست‌های زندهٔ موجود اجرا می‌شود و می‌توانید با استفاده از `name` در آرگومان `session` آن را هدف بگیرید. مرورگرها به‌طور پیش‌فرض به‌صورت headless و با ابعاد 1280×800 اجرا می‌شوند. برای باز کردن فوری یک صفحه، `navigationUrl` را ارسال کنید.
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 بدون ایجاد نشست جدید، با استفاده از شناسه به یک نشست راه دور WebDriver یا Appium موجود متصل می‌شود. نشست فعال را می‌بندد، مگر اینکه `onExisting: "keep"` را ارسال کنید. اگر فقط `name` داده شود و `sessionId` نباشد، نشستی را جست‌وجو می‌کند که از قبل با آن نام زنده است. دامنهٔ نام‌ها محدود به همین فرایند سرور است. نشستی که به‌صورت خارجی مدیریت می‌شود، هنگام بسته شدن به‌طور پیش‌فرض جدا (detach) می‌شود، نه خاتمه. بدون نشست است و تا `enable_tools({ groups: ["attach"] })` پنهان می‌ماند. امکان اتصال به نشست‌های Electron وجود ندارد.
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 نشست فعلی را می‌بندد یا از آن جدا می‌شود.
 
@@ -180,7 +180,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 یک نمونه از Chrome را با remote debugging فعال آماده می‌کند تا `start_session({ attach: true })` بتواند به آن متصل شود. بدون نشست است و تا `enable_tools({ groups: ["attach"] })` پنهان می‌ماند. دو حالت دارد:
 
@@ -195,9 +195,9 @@ attach_session({ name: "device" })
 
 پس از موفقیت این ابزار، `start_session({ platform: "browser", browser: "chrome", attach: true })` را فراخوانی کنید.
 
-## پیمایش و زبانه‌ها
+## پیمایش و زبانه‌ها {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 یک URL را در زبانهٔ فعلی بارگذاری می‌کند و منتظر رویداد load صفحه می‌ماند. وضعیت صفحه (DOM، محیط اجرای JS) را بازنشانی می‌کند. **فقط مرورگر.**
 
@@ -207,7 +207,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 همهٔ زبانه‌های مرورگر را همراه با handle، عنوان، URL و زبانهٔ فعال فهرست می‌کند. پیش از `switch_tab` برای یافتن handle مقصد از آن استفاده کنید. **فقط مرورگر.**
 
@@ -215,7 +215,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 یک زبانهٔ مرورگر را با window handle یا اندیس مبتنی بر صفر فعال می‌کند. همهٔ فراخوانی‌های بعدی ابزارها روی زبانهٔ تازه فعال‌شده انجام می‌شوند. **فقط مرورگر.**
 
@@ -228,7 +228,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 context فریم WebDriver را با یک selector از نوع CSS/XPath به داخل یک iframe می‌برد، یا اگر selector حذف شود به سطح بالا برمی‌گرداند. این تغییر پایدار است؛ همهٔ فراخوانی‌های بعدی `click_element`، `set_value` و `get_elements` تا زمانی که برگردید درون فریم انتخاب‌شده اجرا می‌شوند. تا 5 ثانیه منتظر iframe می‌ماند. **فقط مرورگر.**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## تعامل با عناصر
+## تعامل با عناصر {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 روی یک عنصر کلیک می‌کند. در صفحات وب، نتیجه تغییرات را فهرست می‌کند: عناصر جدید همراه با refها یا صفحهٔ جدید. در اپلیکیشن‌ها این کار انجام نمی‌شود، پس برای دیدن صفحهٔ جدید یک snapshot بگیرید. چند گام پشت سر هم باید در یک فراخوانی `perform_actions` قرار بگیرند.
 
@@ -259,7 +259,7 @@ switch_frame()
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 متن یک input یا textarea را جایگزین می‌کند. در صفحات وب، نتیجه تغییرات را فهرست می‌کند. در اپلیکیشن‌ها این کار انجام نمی‌شود، پس برای دیدن صفحهٔ جدید یک snapshot بگیرید. برای پر کردن چند فیلد، یا پر کردن و سپس کلیک، از یک فراخوانی `perform_actions` استفاده کنید.
 
@@ -270,7 +270,7 @@ switch_frame()
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 یک گزینه از `<select>` را بر اساس متن آن انتخاب می‌کند. نتیجه تغییرات صفحه را فهرست می‌کند. **فقط مرورگر.**
 
@@ -281,7 +281,7 @@ switch_frame()
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 یک کلید یا ترکیب کلید را در عنصر دارای فوکوس فشار می‌دهد، مانند `Enter`، `Tab`، `Escape` یا `Control+a`. نتیجه تغییرات صفحه را فهرست می‌کند. **فقط مرورگر.**
 
@@ -292,7 +292,7 @@ switch_frame()
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 چند عمل را در یک فراخوانی روی صفحه یا صفحهٔ اپلیکیشن اجرا می‌کند، مثلاً پر کردن یک فرم و سپس ارسال آن. در صفحات وب، تغییرات هر گام را برمی‌گرداند. همهٔ گام‌های یک توالی را در یک فراخوانی قرار دهید، به‌جای اینکه برای هر گام یک فراخوانی ابزار جداگانه بفرستید.
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 صفحه را به اندازهٔ تعداد مشخصی پیکسل اسکرول می‌کند. **فقط مرورگر.** برای موبایل از `swipe` استفاده کنید.
 
@@ -327,9 +327,9 @@ perform_actions({ actions: [
 | `direction` | `"up" \| "down"` | ✓        | —       | جهت اسکرول           |
 | `pixels`    | number           | —        | `500`   | تعداد پیکسل اسکرول   |
 
-## تحلیل عناصر
+## تحلیل عناصر {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 صفحه یا صفحهٔ اپلیکیشن را به‌صورت یک درخت دسترس‌پذیری همراه با refها برمی‌گرداند، مانند `button "Save" [ref=e3]`. این روش اصلی خواندن صفحه است: یک snapshot بگیرید، سپس refی مانند `e12` را به `click_element`، `set_value`، `select_option` یا `perform_actions` بدهید. refهای آخرین نتیجه تا زمان تغییر صفحه معتبر می‌مانند.
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 عناصر قابل تعامل صفحهٔ فعلی را همراه با selectorهای آمادهٔ استفاده برمی‌گرداند. برای آگاهی کلی از محیط، resource `wdio://session/current/elements` را ترجیح دهید؛ وقتی به فیلتر یا صفحه‌بندی نیاز دارید از این ابزار استفاده کنید.
 
@@ -369,7 +369,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 درخت دسترس‌پذیری را همراه با نقش‌ها، نام‌ها و selectorها برمی‌گرداند. از فیلتر و صفحه‌بندی پشتیبانی می‌کند. **در نشست‌های Electron فهرست می‌شود:** محدودیت پلتفرم در [نمایش ابزارها](#tool-visibility) آن را فقط در نشست‌های `electron` فهرست می‌کند. این ابزار در هر context وب کار می‌کند، پس با `WDIO_MCP_TOOLS=all` در نشست‌های browser هم اجرا می‌شود؛ اما iOS و Android بومی را رد می‌کند.
 
@@ -379,19 +379,19 @@ snapshot({ find: "Shipping address" })
 | `offset`  | number   | —        | `0`     | تعداد گره‌هایی که رد می‌شوند (صفحه‌بندی)                   |
 | `roles`   | string[] | —        | —       | فیلتر بر اساس نقش‌های ARIA، مثلاً `["button", "link", "heading"]` |
 
-## اسکرین‌شات‌ها
+## اسکرین‌شات‌ها {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 از صفحهٔ فعلی یا صفحه‌نمایش اسکرین‌شات می‌گیرد. یک تصویر کدگذاری‌شده با base64 برمی‌گرداند که به‌طور خودکار تغییر اندازه داده و فشرده می‌شود تا در محدودهٔ context مدل بماند (حداکثر 1 MB، حداکثر 2000px).
 
 بدون پارامتر. برای کشف عناصر، `wdio://session/current/elements` را به اسکرین‌شات ترجیح دهید؛ سریع‌تر است و توکن بسیار کمتری مصرف می‌کند. از اسکرین‌شات برای تأیید بصری یا اشکال‌زدایی چیدمان استفاده کنید.
 
-## مدیریت کوکی‌ها
+## مدیریت کوکی‌ها {#cookie-management}
 
 ابزارهای کوکی تا `enable_tools({ groups: ["cookies"] })` پنهان هستند.
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 همهٔ کوکی‌های نشست فعلی یا یک کوکی خاص را بر اساس نام برمی‌گرداند. **فقط مرورگر.**
 
@@ -401,7 +401,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 یک کوکی مرورگر تنظیم می‌کند. مرورگر باید از قبل روی دامنهٔ مقصد باشد؛ کوکی را نمی‌توان میان‌دامنه‌ای تنظیم کرد. برای تزریق توکن‌های نشست یا feature flagها بدون گذر از فرایند ورود استفاده کنید. **فقط مرورگر.**
 
@@ -418,7 +418,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 همهٔ کوکی‌ها یا یک کوکی خاص را بر اساس نام حذف می‌کند. **فقط مرورگر.**
 
@@ -426,9 +426,9 @@ snapshot({ find: "Shipping address" })
 | --------- | ------ | -------- | ---------------------------------------------------- |
 | `name`    | string | —        | نام کوکی برای حذف. برای حذف همهٔ کوکی‌ها آن را حذف کنید. |
 
-## ژست‌های لمسی (موبایل)
+## ژست‌های لمسی (موبایل) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 `element.tap()` را روی یک عنصر منطبق فراخوانی می‌کند یا روی مختصات مطلق صفحه ضربه می‌زند. در iOS وقتی `click_element` نادیده گرفته می‌شود از آن استفاده کنید؛ tap ژست بومی‌ای است که iOS به آن پاسخ می‌دهد. **فقط موبایل.**
 
@@ -442,7 +442,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 یک ژست swipe تمام‌صفحه انجام می‌دهد. جهت، همان جهت حرکت محتواست (مثلاً `"up"` یک فهرست را رو به بالا اسکرول می‌کند). برای اسکرول فراتر از محدودهٔ قابل مشاهده استفاده کنید. برای جابه‌جایی یک عنصر خاص، از `drag_and_drop` استفاده کنید. **فقط موبایل.** برای مرورگرها از `scroll` استفاده کنید.
 
@@ -454,7 +454,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 یک عنصر را به عنصری دیگر یا به مختصاتی مشخص می‌کشد. **فقط موبایل.**
 
@@ -466,9 +466,9 @@ snapshot({ find: "Shipping address" })
 | `y`              | number | —        | —       | جابه‌جایی Y مقصد (اگر targetSelector نباشد) |
 | `duration`       | number | —        | —       | مدت کشیدن (میلی‌ثانیه، 100–5000)           |
 
-## تغییر context (موبایل)
+## تغییر context (موبایل) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 contextهای اتوماسیون موجود و context فعال فعلی را برمی‌گرداند. پیش از `switch_context` برای یافتن مقصدهای `NATIVE_APP` و `WEBVIEW_*` از آن استفاده کنید. **فقط موبایل.**
 
@@ -476,7 +476,7 @@ contextهای اتوماسیون موجود و context فعال فعلی را ب
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 در یک اپلیکیشن موبایل هیبریدی، بین contextهای اتوماسیون native و webview جابه‌جا می‌شود. پیش از استفاده از selectorهای CSS/XPath درون یک webview تعبیه‌شده الزامی است. **فقط موبایل.**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## کنترل دستگاه (موبایل)
+## کنترل دستگاه (موبایل) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 دستگاه را به حالت عمودی یا افقی می‌چرخاند و منتظر تکمیل چرخش توسط سیستم‌عامل می‌ماند. برای آزمودن چیدمان‌های وابسته به جهت صفحه استفاده کنید. **فقط موبایل.**
 
@@ -513,7 +513,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 صفحه‌کلید نرم‌افزاری را می‌بندد. پس از ورود متن، وقتی صفحه‌کلید عناصری را که در ادامه لازم دارید می‌پوشاند، آن را فراخوانی کنید. اگر صفحه‌کلید از قبل پنهان باشد کاری انجام نمی‌دهد. **فقط موبایل.**
 
@@ -521,7 +521,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 مختصات GPS دستگاه را برای نشست بازنویسی می‌کند. روی `navigator.geolocation` در وب و سرویس‌های موقعیت مکانی در موبایل اثر می‌گذارد. مجوزهای موقعیت مکانی باید از قبل به اپلیکیشن داده شده باشند. تا `enable_tools({ groups: ["device"] })` پنهان است.
 
@@ -531,9 +531,9 @@ switch_context({ context: "NATIVE_APP" })
 | `longitude` | number | ✓        | طول جغرافیایی (−180 تا 180) |
 | `altitude`  | number | —        | ارتفاع بر حسب متر           |
 
-## چرخهٔ عمر اپلیکیشن (موبایل)
+## چرخهٔ عمر اپلیکیشن (موبایل) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 وضعیت فعلی چرخهٔ عمر یک اپلیکیشن موبایل را برمی‌گرداند. **فقط موبایل.**
 
@@ -543,9 +543,9 @@ switch_context({ context: "NATIVE_APP" })
 
 یکی از این مقادیر را برمی‌گرداند: `not installed`، `not running`، `background (suspended)`، `background`، `foreground`.
 
-## ابزارهای کمکی مرورگر
+## ابزارهای کمکی مرورگر {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 یک دستگاه موبایل یا تبلت را در نشست مرورگر فعلی شبیه‌سازی می‌کند (viewport، DPR، user-agent و رویدادهای لمسی را تنظیم می‌کند). به یک نشست با BiDi فعال نیاز دارد: `start_session({ capabilities: { webSocketUrl: true } })`. **فقط مرورگر.** تا `enable_tools({ groups: ["device"] })` پنهان است.
 
@@ -555,7 +555,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 JavaScript را در مرورگر، یا فرمان‌های موبایل را از طریق Appium اجرا می‌کند.
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 یک افزونهٔ وب را از طریق WebDriver BiDi نصب می‌کند و یکی از صفحات آن را باز می‌کند تا ابزارهای دیگر بتوانند رابط کاربری آن را بررسی و کنترل کنند. **فقط مرورگر.** به یک نشست با BiDi فعال نیاز دارد: `start_session({ capabilities: { webSocketUrl: true } })`. تا `enable_tools({ groups: ["extensions"] })` پنهان است.
 
@@ -605,11 +605,11 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 ابزارهای Electron فقط در نشست‌های Electron اجرا می‌شوند که با `start_session({ platform: "electron" })` شروع شده‌اند. این ابزارها فقط زمانی فهرست می‌شوند که چنین نشستی فعال باشد.
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 JavaScript را در main process در Electron و با دسترسی به APIهای Electron اجرا می‌کند. این اجرای کد با دسترسی ممتاز است، پس فقط با اسکریپت‌های مورد اعتماد از آن استفاده کنید. **فقط Electron.**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 یک deeplink را از طریق اپلیکیشن Electron در حال اجرا فعال می‌کند. نشست باید با `electronDeeplinkScheme` شروع شده باشد و scheme مربوط به URL باید با آن مطابقت داشته باشد. برای deeplink در Windows و Linux به باینری‌های بسته‌بندی‌شده نیاز است. **فقط Electron.**
 
@@ -634,7 +634,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | URI مربوط به deeplink، مانند `myapp://route/settings`. باید یک URL معتبر با scheme نشست باشد |
 
-## Mock کردن
+## Mock کردن {#mocking}
 
 دامنهٔ mockها محدود به نشستی است که آن‌ها را ساخته است. سه ابزار mock تا `enable_tools({ groups: ["mocks"] })` پنهان هستند. یک mock یا مرورگر را هدف می‌گیرد یا یک API در Electron را، که با `mockType` انتخاب می‌شود. مقدار پیش‌فرض `mockType` در نشست‌های WebDriver برابر `browser` است و در نشست‌های Electron الزامی است. نشست‌های Appium از mock پشتیبانی نمی‌کنند.
 
@@ -646,7 +646,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | `url`        | string                  | mockهای `browser`         | الگوی glob برای URLهایی که رهگیری می‌شوند، مانند `**/api/todos`                   |
 | `method`     | string                  | —                         | فقط mockهای مرورگر: فیلتر متد درخواست، مانند `get`                                |
 
-### `mock`
+### `mock` {#mock}
 
 یک mock با دامنهٔ نشست پیکربندی می‌کند. mockهای مرورگر درخواست‌های شبکه‌ای را که با `url` منطبق‌اند رهگیری می‌کنند. این mockها به یک نشست با BiDi فعال نیاز دارند که با `capabilities: { webSocketUrl: true }` شروع شده باشد. mockهای Electron یک تابع API در Electron را در main process جایگزین می‌کنند و به یک نشست Electron نیاز دارند.
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 آرگومان‌های همهٔ فراخوانی‌های ثبت‌شده برای یک mock را با همان فیلدهای هدف `mock` می‌خواند. `{ "calls": [...], "callCount": n }` را به‌صورت JSON برمی‌گرداند. اگر هنوز mockی برای آن هدف وجود نداشته باشد، با شکست مواجه می‌شود. **فقط‌خواندنی.**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 یک mock موجود را با همان فیلدهای هدف `mock` مدیریت می‌کند. `action` تعیین می‌کند پاک‌سازی تا چه حد پیش برود:
 
@@ -699,9 +699,9 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## ارائه‌دهندگان ابری
+## ارائه‌دهندگان ابری {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 اپلیکیشن‌های آپلودشده روی یک ارائه‌دهندهٔ ابری (BrowserStack App Automate، Sauce Labs App Storage، TestMu، TestingBot Storage یا Digital.ai Applications) را فهرست می‌کند. اطلاعات احراز هویت مخصوص هر ارائه‌دهنده را از متغیرهای محیطی می‌خواند. بدون نشست است و تا `enable_tools({ groups: ["cloud-apps"] })` پنهان می‌ماند.
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 یک فایل محلی `.apk` یا `.ipa` را روی یک ارائه‌دهندهٔ ابری (BrowserStack، Sauce Labs، TestMu، TestingBot یا Digital.ai) آپلود می‌کند. URL اپلیکیشن را برای استفاده در `start_session` برمی‌گرداند. بدون نشست است و تا `enable_tools({ groups: ["cloud-apps"] })` پنهان می‌ماند.
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## مستندات
+## مستندات {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 مستندات رسمی WebdriverIO را جست‌وجو می‌کند و مرتبط‌ترین بخش‌ها را برمی‌گرداند، هر کدام همراه با عنوان صفحه، مسیر بخش‌ها، `path` و امتیاز. مجموعهٔ مستندات در اولین استفاده دریافت و به‌صورت محلی cache می‌شود. بدون نشست و فقط‌خواندنی است و روی همهٔ پلتفرم‌ها فهرست می‌شود. نتایج در قالب TOON برگردانده می‌شوند.
 

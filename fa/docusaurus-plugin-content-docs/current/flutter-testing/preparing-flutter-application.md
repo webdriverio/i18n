@@ -14,7 +14,7 @@ description: "افزونهٔ flutter_driver را در یک اپلیکیشن Flut
 مسیر توصیه‌شدهٔ Flutter برای تست اپلیکیشن‌های جدیدتر، پکیج `integration_test` است. با این حال، Appium Flutter Driver با افزونهٔ قدیمی `flutter_driver` یکپارچه می‌شود و به همین دلیل این راهنما از `enableFlutterDriverExtension()` استفاده می‌کند.
 :::
 
-### پیکربندی `pubspec.yaml`
+### پیکربندی `pubspec.yaml` {#configuring-pubspecyaml}
 
 `flutter_driver` را زیر `dev_dependencies` در فایل `pubspec.yaml` پروژهٔ Flutter خود اضافه کنید:
 
@@ -32,7 +32,7 @@ dev_dependencies:
 flutter pub get
 ```
 
-### فعال‌سازی افزونه در `main.dart`
+### فعال‌سازی افزونه در `main.dart` {#enabling-the-extension-in-maindart}
 
 برای راه‌اندازی سرور instrumentation که به دستورات WebdriverIO پاسخ می‌دهد، `enableFlutterDriverExtension()` را پیش از `runApp` فراخوانی کنید:
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### مستندات مرجع رسمی
+### مستندات مرجع رسمی {#official-reference-documentation}
 
 برای کسب اطلاعات بیشتر دربارهٔ سازوکار در دسترس قرار دادن کامپوننت‌ها و `enableFlutterDriverExtension()`، به [مرجع API فلاتر](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) رسمی و [راهنمای تست یکپارچه‌سازی](https://docs.flutter.dev/testing/integration-tests) فلاتر مراجعه کنید.

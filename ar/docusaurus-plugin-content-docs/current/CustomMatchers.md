@@ -18,7 +18,7 @@ description: "سجّل مطابقات مخصصة للمتصفح والعناصر
 
 :::
 
-## مطابقات المتصفح المخصصة
+## مطابقات المتصفح المخصصة {#custom-browser-matchers}
 
 لتسجيل مطابق مخصص للمتصفح، استدعِ `extend` على كائن `expect` إما في ملف الاختبار مباشرةً أو كجزء من خطاف `before` مثلًا في ملف `wdio.conf.js` الخاص بك:
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## مطابقات العناصر المخصصة
+## مطابقات العناصر المخصصة {#custom-element-matchers}
 
 على غرار مطابقات المتصفح المخصصة، لا تختلف مطابقات العناصر. إليك مثالًا على كيفية إنشاء مطابق مخصص للتحقق من قيمة aria-label لعنصر ما:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## دعم TypeScript
+## دعم TypeScript {#typescript-support}
 
 إذا كنت تستخدم TypeScript، فهناك خطوة إضافية مطلوبة لضمان سلامة الأنواع في مطابقاتك المخصصة. من خلال توسيع واجهة `Matcher` بمطابقاتك المخصصة، تختفي جميع مشكلات الأنواع:
 

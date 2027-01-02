@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # Χρήση
 
-## Δημιουργία της Οπτικής Αναφοράς
+## Δημιουργία της Οπτικής Αναφοράς {#building-the-visual-report}
 
 Αφού εκτελέσετε τις οπτικές δοκιμές σας και αυτές δημιουργήσουν το αρχείο `output.json`, μπορείτε να δημιουργήσετε την οπτική αναφορά χρησιμοποιώντας είτε το CLI είτε τις διαδραστικές ερωτήσεις (interactive prompts).
 
-### Χρήση μέσω CLI
+### Χρήση μέσω CLI {#cli-usage}
 
 Μπορείτε να χρησιμοποιήσετε την εντολή CLI για να δημιουργήσετε την αναφορά εκτελώντας:
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Απαιτούμενες επιλογές:
+#### Απαιτούμενες επιλογές: {#required-options}
 
 -   `--jsonOutput`: Η σχετική διαδρομή προς το αρχείο `output.json` που δημιουργήθηκε από την υπηρεσία Visual Testing. Αυτή η διαδρομή είναι σχετική με τον κατάλογο από τον οποίο εκτελείτε την εντολή.
 -   `--reportFolder`: Ο σχετικός κατάλογος όπου θα αποθηκευτεί η παραγόμενη αναφορά. Αυτή η διαδρομή είναι επίσης σχετική με τον κατάλογο από τον οποίο εκτελείτε την εντολή.
 
-#### Προαιρετικές επιλογές:
+#### Προαιρετικές επιλογές: {#optional-options}
 
 -   `--logLevel`: Ορίστε το σε `debug` για να λάβετε λεπτομερή καταγραφή, ιδιαίτερα χρήσιμη για την αντιμετώπιση προβλημάτων.
 
-#### Παράδειγμα
+#### Παράδειγμα {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### Προβολή της Αναφοράς
+#### Προβολή της Αναφοράς {#viewing-the-report}
 
 :::warning
 Το άνοιγμα του `path/to/report/index.html` απευθείας σε έναν browser **χωρίς να εξυπηρετείται από έναν τοπικό server** **ΔΕΝ** θα λειτουργήσει.
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 Μπορείτε τώρα να δείτε την αναφορά ανοίγοντας το παρεχόμενο URL στον browser σας.
 
-### Χρήση Διαδραστικών Ερωτήσεων
+### Χρήση Διαδραστικών Ερωτήσεων {#using-interactive-prompts}
 
 Εναλλακτικά, μπορείτε να εκτελέσετε την ακόλουθη εντολή και να απαντήσετε στις ερωτήσεις για να δημιουργήσετε την αναφορά:
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Προβολή της Αναφοράς
+#### Προβολή της Αναφοράς {#viewing-the-report-1}
 
 :::warning
 Το άνοιγμα του `path/to/report/index.html` απευθείας σε έναν browser **χωρίς να εξυπηρετείται από έναν τοπικό server** **ΔΕΝ** θα λειτουργήσει.

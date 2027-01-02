@@ -6,11 +6,11 @@ description: "مهاجرت گام‌به‌گام تست‌های WebdriverIO ا
 
 به دلیل تغییرات در V8، تیم WebdriverIO [اعلام کرد](https://webdriver.io/blog/2021/07/28/sync-api-deprecation) که اجرای همگام دستورات را تا آوریل ۲۰۲۳ منسوخ خواهد کرد. این تیم سخت تلاش کرده است تا این انتقال را تا حد ممکن آسان کند. در این راهنما توضیح می‌دهیم که چگونه می‌توانید مجموعه تست خود را به‌تدریج از همگام به ناهمگام منتقل کنید. به عنوان پروژه نمونه از [Cucumber Boilerplate](https://github.com/webdriverio/cucumber-boilerplate) استفاده می‌کنیم، اما این رویکرد برای سایر پروژه‌ها نیز یکسان است.
 
-## Promiseها در JavaScript
+## Promiseها در JavaScript {#promises-in-javascript}
 
 دلیل محبوبیت اجرای همگام در WebdriverIO این است که پیچیدگی کار با promiseها را از بین می‌برد. به‌ویژه اگر از زبان‌های دیگری می‌آیید که این مفهوم به این شکل در آن‌ها وجود ندارد، ممکن است در ابتدا گیج‌کننده باشد. با این حال، Promiseها ابزاری بسیار قدرتمند برای کار با کد ناهمگام هستند و JavaScript امروزی کار با آن‌ها را در واقع آسان کرده است. اگر تاکنون با Promiseها کار نکرده‌اید، توصیه می‌کنیم [راهنمای مرجع MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) را مطالعه کنید، زیرا توضیح آن در اینجا خارج از حوصله این راهنما است.
 
-## انتقال به ناهمگام
+## انتقال به ناهمگام {#async-transition}
 
 اجراکننده تست WebdriverIO می‌تواند اجرای ناهمگام و همگام را در یک مجموعه تست واحد مدیریت کند. این بدان معناست که می‌توانید تست‌ها و PageObjectهای خود را به‌تدریج و گام‌به‌گام با سرعت دلخواه خود منتقل کنید. برای مثال، Cucumber Boilerplate [مجموعه بزرگی از step definitionها](https://github.com/webdriverio/cucumber-boilerplate/tree/main/src/support/action) را تعریف کرده است تا آن‌ها را در پروژه خود کپی کنید. ما می‌توانیم در هر نوبت یک step definition یا یک فایل را منتقل کنیم.
 
@@ -38,7 +38,7 @@ export default async (selector: Selector) => {
 
 همین. می‌توانید commit کامل با تمام نمونه‌های بازنویسی را در اینجا ببینید:
 
-#### Commitها:
+#### Commitها: {#commits}
 
 - _تبدیل تمام step definitionها_ [[af6625f]](https://github.com/webdriverio/cucumber-boilerplate/pull/481/commits/af6625fcd01dc087479e84562f237ecf38b3537d)
 
@@ -46,11 +46,11 @@ export default async (selector: Selector) => {
 این انتقال مستقل از این است که از TypeScript استفاده می‌کنید یا خیر. اگر از TypeScript استفاده می‌کنید، فقط مطمئن شوید که در نهایت ویژگی `types` را در `tsconfig.json` خود از `webdriverio/sync` به `@wdio/globals/types` تغییر دهید. همچنین مطمئن شوید که هدف کامپایل (compile target) شما حداقل روی `ES2018` تنظیم شده باشد.
 :::
 
-## موارد خاص
+## موارد خاص {#special-cases}
 
 البته همیشه موارد خاصی وجود دارد که باید کمی بیشتر به آن‌ها توجه کنید.
 
-### حلقه‌های ForEach
+### حلقه‌های ForEach {#foreach-loops}
 
 اگر یک حلقه `forEach` دارید، مثلاً برای پیمایش روی عناصر، باید مطمئن شوید که callback تکرارکننده به‌درستی و به شیوه ناهمگام مدیریت می‌شود، برای مثال:
 
@@ -111,7 +111,7 @@ for await (const elem of $$('div')) {
 
 `for (const elem of $$('div'))` تا زمانی که لیست resolve نشده باشد خطا می‌دهد، زیرا یک حلقه همگام نمی‌تواند منتظر کوئری بماند. ابتدا لیست را await کنید، مانند مثال بالا، یا از `for await` استفاده کنید.
 
-### اعتبارسنجی‌های WebdriverIO
+### اعتبارسنجی‌های WebdriverIO {#webdriverio-assertions}
 
 اگر از ابزار کمکی اعتبارسنجی WebdriverIO یعنی [`expect-webdriverio`](https://webdriver.io/docs/api/expect-webdriverio) استفاده می‌کنید، مطمئن شوید که قبل از هر فراخوانی `expect` یک `await` قرار دهید، برای مثال:
 
@@ -125,7 +125,7 @@ expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 await expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 ```
 
-### متدهای PageObject همگام و تست‌های ناهمگام
+### متدهای PageObject همگام و تست‌های ناهمگام {#sync-pageobject-methods-and-async-tests}
 
 اگر PageObjectهای مجموعه تست خود را به شیوه همگام نوشته‌اید، دیگر نمی‌توانید از آن‌ها در تست‌های ناهمگام استفاده کنید. اگر نیاز دارید از یک متد PageObject هم در تست‌های همگام و هم ناهمگام استفاده کنید، توصیه می‌کنیم متد را تکثیر کرده و آن را برای هر دو محیط ارائه دهید، برای مثال:
 
@@ -160,6 +160,6 @@ browser.call(() => MyPageObject.someMethod())
 
 دستور `call` اطمینان حاصل می‌کند که `someMethod` ناهمگام قبل از رفتن به دستور بعدی resolve شده باشد.
 
-## نتیجه‌گیری
+## نتیجه‌گیری {#conclusion}
 
 همان‌طور که در [PR بازنویسی حاصل](https://github.com/webdriverio/cucumber-boilerplate/pull/481/files) می‌بینید، پیچیدگی این بازنویسی نسبتاً کم است. به یاد داشته باشید که می‌توانید در هر نوبت یک step-definition را بازنویسی کنید. WebdriverIO کاملاً قادر است اجرای همگام و ناهمگام را در یک فریم‌ورک واحد مدیریت کند.

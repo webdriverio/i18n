@@ -6,17 +6,17 @@ description: "ビジュアルサービスの save および check メソッド�
 
 以下のメソッドは、グローバルな WebdriverIO の [`browser`](/docs/api/browser) オブジェクトに追加されます。
 
-## Save メソッド
+## Save メソッド {#save-methods}
 
 :::info TIP
 Save メソッドは、画面を比較する必要が**なく**、要素のスクリーンショットやスクリーンショットだけが欲しい場合にのみ使用してください。
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 要素の画像を保存します。
 
-#### 使用方法
+#### 使用方法 {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### サポート
+#### サポート {#support}
 
 - デスクトップブラウザ
 - モバイルブラウザ
 - モバイルハイブリッドアプリ
 - モバイルネイティブアプリ
 
-#### パラメータ
+#### パラメータ {#parameters}
 
 -   **`element`:**
     -   **必須:** はい
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Save オプション](./method-options#save-options)を参照してください
 
-#### 出力:
+#### 出力: {#output}
 
 [テスト出力](./test-output#savescreenelementfullpagescreen)ページを参照してください。
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 ビューポートの画像を保存します。
 
-#### 使用方法
+#### 使用方法 {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### サポート
+#### サポート {#support-1}
 
 - デスクトップブラウザ
 - モバイルブラウザ
 - モバイルハイブリッドアプリ
 - モバイルネイティブアプリ
 
-#### パラメータ
+#### パラメータ {#parameters-1}
 -   **`tag`:**
     -   **必須:** はい
     -   **型:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Save オプション](./method-options#save-options)を参照してください
 
-#### 出力:
+#### 出力: {#output-1}
 
 [テスト出力](./test-output#savescreenelementfullpagescreen)ページを参照してください。
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### 使用方法
+#### 使用方法 {#usage-2}
 
 画面全体の画像を保存します。
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### サポート
+#### サポート {#support-2}
 
 - デスクトップブラウザ
 - モバイルブラウザ
 
-#### パラメータ
+#### パラメータ {#parameters-2}
 -   **`tag`:**
     -   **必須:** はい
     -   **型:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Save オプション](./method-options#save-options)を参照してください
 
-#### 出力:
+#### 出力: {#output-2}
 
 [テスト出力](./test-output#savescreenelementfullpagescreen)ページを参照してください。
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 タブ移動可能な要素を示す線とドットを含む、画面全体の画像を保存します。
 
-#### 使用方法
+#### 使用方法 {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### サポート
+#### サポート {#support-3}
 
 - デスクトップブラウザ
 
-#### パラメータ
+#### パラメータ {#parameters-3}
 -   **`tag`:**
     -   **必須:** はい
     -   **型:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Save オプション](./method-options#save-options)を参照してください
 
-#### 出力:
+#### 出力: {#output-3}
 
 [テスト出力](./test-output#savescreenelementfullpagescreen)ページを参照してください。
 
-## Check メソッド
+## Check メソッド {#check-methods}
 
 :::info TIP
 `check` メソッドを初めて使用すると、ログに以下の警告が表示されます。つまり、ベースラインを作成したい場合でも、`save` メソッドと `check` メソッドを組み合わせる必要はありません。
@@ -174,11 +174,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 要素の画像をベースライン画像と比較します。
 
-#### 使用方法
+#### 使用方法 {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### サポート
+#### サポート {#support-4}
 
 - デスクトップブラウザ
 - モバイルブラウザ
 - モバイルハイブリッドアプリ
 - モバイルネイティブアプリ
 
-#### パラメータ
+#### パラメータ {#parameters-4}
 -   **`element`:**
     -   **必須:** はい
     -   **型:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Compare/Check オプション](./method-options#compare-check-options)を参照してください
 
-#### 出力:
+#### 出力: {#output-4}
 
 [テスト出力](./test-output#checkscreenelementfullpagescreen)ページを参照してください。
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 ビューポートの画像をベースライン画像と比較します。
 
-#### 使用方法
+#### 使用方法 {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### サポート
+#### サポート {#support-5}
 
 - デスクトップブラウザ
 - モバイルブラウザ
 - モバイルハイブリッドアプリ
 - モバイルネイティブアプリ
 
-#### パラメータ
+#### パラメータ {#parameters-5}
 -   **`tag`:**
     -   **必須:** はい
     -   **型:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Compare/Check オプション](./method-options#compare-check-options)を参照してください
 
-#### 出力:
+#### 出力: {#output-5}
 
 [テスト出力](./test-output#checkscreenelementfullpagescreen)ページを参照してください。
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 画面全体の画像をベースライン画像と比較します。
 
-#### 使用方法
+#### 使用方法 {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### サポート
+#### サポート {#support-6}
 
 - デスクトップブラウザ
 - モバイルブラウザ
 
-#### パラメータ
+#### パラメータ {#parameters-6}
 -   **`tag`:**
     -   **必須:** はい
     -   **型:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Compare/Check オプション](./method-options#compare-check-options)を参照してください
 
-#### 出力:
+#### 出力: {#output-6}
 
 [テスト出力](./test-output#checkscreenelementfullpagescreen)ページを参照してください。
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 タブ移動可能な要素を示す線とドットを含む画面全体の画像を、ベースライン画像と比較します。
 
-#### 使用方法
+#### 使用方法 {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### サポート
+#### サポート {#support-7}
 
 - デスクトップブラウザ
 
-#### パラメータ
+#### パラメータ {#parameters-7}
 -   **`tag`:**
     -   **必須:** はい
     -   **型:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **必須:** いいえ
     -   **型:** オプションのオブジェクト。[Compare/Check オプション](./method-options#compare-check-options)を参照してください
 
-#### 出力:
+#### 出力: {#output-7}
 
 [テスト出力](./test-output#checkscreenelementfullpagescreen)ページを参照してください。

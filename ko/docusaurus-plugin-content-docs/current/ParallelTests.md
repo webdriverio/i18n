@@ -14,7 +14,7 @@ v10부터 WebdriverIO는 하나의 스펙 파일에 있는 테스트를 동시�
 병렬 모드에는 실험적 기능인 `'wdio:experimentalBiDiCommands'` capability가 필요합니다. 이 capability는 병렬 테스트뿐 아니라 모든 테스트에서 요소 명령의 구현 방식을 변경합니다. [BiDi 요소 명령의 동작 변경](#behavior-changes-of-the-bidi-element-commands)을 참고하세요.
 :::
 
-## 병렬 모드 활성화
+## 병렬 모드 활성화 {#enable-parallel-mode}
 
 필요한 것:
 
@@ -26,7 +26,7 @@ Chrome 및 Edge 137~156 버전은 스크린샷 같은 큰 BiDi 메시지를 처�
 
 세션이 BiDi를 사용하지 않거나 capability가 없으면, WebdriverIO는 경고를 기록하고 테스트를 하나씩 순차적으로 실행합니다. `parallelMode`를 설정하지 않으면 아무것도 바뀌지 않습니다.
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 두 테스트는 각자의 창에서 동시에 실행됩니다. `browser.url()`, `$()`, `expect()`는 이를 호출한 테스트의 창에서 동작합니다.
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -86,7 +86,7 @@ export const config: WebdriverIO.Config = {
 
 feature 파일의 모든 시나리오는 각자의 창에서 실행됩니다. 프로필(`cucumberOpts.profiles`, `cucumberOpts.file`), 줄 번호가 지정된 스펙(`--spec ./features/login.feature:5`), 그리고 `tags`, `name`, `order`, `strict`, `dryRun`, `failFast`, `retry`, `retryTagFilter` 옵션은 순차 실행과 동일하게 동작합니다. feature, 시나리오, 스텝, 훅은 `ignoreUndefinedDefinitions`, `failAmbiguousDefinitions`, `tagsInTitle`, `scenarioLevelReporter`를 사용할 때도 순차 실행과 동일하게 보고됩니다.
 
-## 옵션
+## 옵션 {#options}
 
 | 옵션 | 값 | 기본값 | 설명 |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ feature 파일의 모든 시나리오는 각자의 창에서 실행됩니다. �
 
 `maxParallelContexts`는 슬롯 수를 설정합니다. 각 슬롯은 한 번에 하나의 테스트를 실행하며, 현재 테스트가 실행되는 동안 다음 테스트를 위한 창을 미리 열고, 이전 창은 백그라운드에서 닫습니다. 따라서 세션의 첫 번째 창에 더해 최대 3 × `maxParallelContexts`개의 창이 잠시 동안 열려 있을 수 있습니다. 각 슬롯은 실행 중인 창, 미리 열린 창, 닫히는 중인 창을 하나씩 가질 수 있기 때문입니다. 병렬 모드는 자신이 연 창만 닫습니다.
 
-## `contexts`와 `userContexts` 중 선택하기
+## `contexts`와 `userContexts` 중 선택하기 {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## 각 테스트가 소유하는 것
+## 각 테스트가 소유하는 것 {#what-each-test-owns}
 
 병렬 테스트 안에서 다음 명령은 테스트 자체의 창에서 동작합니다:
 
@@ -148,9 +148,9 @@ WebdriverIO는 `dialog` 이벤트를 수신하는 리스너가 없으면 프롬�
 
 그 밖의 모든 WebDriver Classic 명령도 예외를 발생시킵니다. `status`, `getTimeouts`, `getWindowHandles`만 허용됩니다. Classic 명령을 호출하지 않았는데도 병렬 모드에서 WebdriverIO 명령이 WebDriver Classic으로 대체된다면 [이슈로 보고](https://github.com/webdriverio/webdriverio/issues/new/choose)해 주세요.
 
-## 훅과 타임아웃
+## 훅과 타임아웃 {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - 스펙 파일의 `before()`와 `after()`는 모든 테스트가 자체 창을 가지므로 `describe`마다 한 번이 아니라 **테스트마다 한 번** 실행됩니다. 각 테스트는 자신의 창에서 `before`, `beforeEach`, 테스트, `afterEach`, `after`를 실행합니다. 스펙 파일당 한 번만 실행해야 하는 설정은 `wdio.conf.ts`의 `beforeSuite` / `afterSuite` 훅에 두세요. 이 훅들은 테스트 창 밖에서 한 번만 실행됩니다.
 - 각 테스트가 자체 훅을 실행하므로, 실패한 훅은 해당 테스트에만 영향을 줍니다. 실패한 `before()` 또는 `after()`는 병렬 모드에서 테스트마다 한 번씩 실행되므로, `describe`에 대해 한 번이 아니라 테스트마다 한 번씩 보고됩니다. 실패한 `beforeEach()` 또는 `afterEach()`는 `describe`의 다른 테스트를 중단시키지 않습니다. 순차 실행에서는 Mocha가 해당 테스트들을 건너뜁니다. `failHookAffectedTests`(기본값)를 사용하면, 실패한 `before()` 또는 `beforeEach()`로 인해 건너뛴 테스트는 순차 실행과 같은 메시지로 실패합니다. 훅 제목만 다를 수 있습니다. 실패한 `beforeEach()`는 자신의 창에 해당하는 테스트 이름(`"before each" hook for "t2"`)을 사용하는 반면, 순차 실행에서는 모두 첫 번째 테스트 이름을 사용합니다.
@@ -160,7 +160,7 @@ WebdriverIO는 `dialog` 이벤트를 수신하는 리스너가 없으면 프롬�
 - 어떤 테스트도 await하지 않는 오류(예: 예외를 던지는 타이머)는 해당 오류가 발생한 창의 테스트나 훅을 실패시키고, 다른 테스트는 계속 진행됩니다. 순차 실행과 마찬가지로 처리되지 않은 rejection은 테스트를 실패시키지 않으며, `mochaOpts.allowUncaught`를 사용하면 오류가 워커를 종료시킵니다. 테스트가 끝난 후 다른 테스트가 아직 실행 중일 때 발생한 오류는 실행을 실패시키고 로그에 기록되지만, 어떤 테스트에도 표시되지 않습니다(순차 실행에서는 그 시점에 실행 중인 테스트에 표시됩니다). 마지막 창이 닫힌 후에 발생한 이러한 오류는 순차 실행과 마찬가지로 워커를 종료시킵니다. 코드가 테스트 밖에서 만든 이벤트 이미터에서 발생한 오류, 그리고 Node.js 22에서 `queueMicrotask()`에서 발생한 오류도 테스트의 창을 알 수 없으므로 같은 방식으로 처리됩니다.
 - `mochaOpts.dryRun`, `forbidPending`, `checkLeaks`는 아직 병렬 모드에 적용되지 않습니다. 테스트가 실행되고, pending 테스트는 실패하지 않으며, 전역 변수 누수는 보고되지 않습니다.
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - `BeforeAll` / `AfterAll`과 `wdio.conf.ts`의 `beforeFeature` / `afterFeature` 훅은 feature마다 한 번이 아니라 워커마다 한 번 실행됩니다. `BeforeAll` / `AfterAll`은 시작할 때와 끝날 때 한 번 보고됩니다. 순차 실행과 마찬가지로 `BeforeAll`은 첫 번째 feature의 훅으로, `AfterAll`은 마지막 feature의 훅으로 보고됩니다. `beforeFeature` / `afterFeature`는 첫 번째 feature 파일의 uri와 feature만 받으며, 이는 그룹화된 스펙처럼 하나의 워커가 여러 feature 파일을 실행할 때 중요합니다. 이 훅들은 어떤 시나리오의 창에도 속하지 않은 채 실행되므로 창이 필요한 명령을 사용해서는 안 됩니다.
 - `Before` / `After`, `BeforeStep` / `AfterStep` 및 `wdio.conf.ts`의 시나리오 및 스텝 훅은 모든 시나리오마다 해당 시나리오의 창에서 실행됩니다.
@@ -170,7 +170,7 @@ WebdriverIO는 `dialog` 이벤트를 수신하는 리스너가 없으면 프롬�
 - Cucumber 포매터(`format`, `formatOptions`, `publish`)는 실행되지 않으므로 파일을 작성하지 않습니다.
 - 어떤 스텝도 await하지 않는 오류(예: 예외를 던지는 타이머나 처리되지 않은 rejection)는 순차 실행과 마찬가지로 해당 오류가 발생한 창의 스텝이나 훅을 실패시키고, 다른 시나리오는 계속 진행됩니다. 시나리오가 끝난 후 다른 시나리오가 아직 실행 중일 때 발생한 오류는 실행을 실패시키고 로그에 기록되지만, 어떤 스텝에도 표시되지 않습니다(순차 실행에서는 그 시점에 실행 중인 스텝에 표시됩니다). 코드가 시나리오 밖에서 만든 이벤트 이미터에서 발생한 오류, 그리고 Node.js 22에서 `queueMicrotask()`에서 발생한 오류도 시나리오의 창을 알 수 없으므로 같은 방식으로 처리됩니다. `BeforeAll` / `AfterAll`에서 발생한 오류는 순차 실행과 마찬가지로 해당 훅을 실패시킵니다.
 
-### 두 프레임워크 공통
+### 두 프레임워크 공통 {#both-frameworks}
 
 테스트의 창은 테스트가 끝나자마자 닫힙니다. 테스트가 끝난 후에도 계속 실행되는 타이머나 프로미스를 시작하지 마세요.
 
@@ -186,7 +186,7 @@ WebdriverIO는 `dialog` 이벤트를 수신하는 리스너가 없으면 프롬�
 
 Classic 동작에 의존하는 테스트를 찾으려면, capability를 설정하고 `parallelMode` 없이 테스트 스위트를 한 번 실행해 보세요.
 
-## 리포터
+## 리포터 {#reporters}
 
 [`@wdio/reporter`](./CustomReporter.md)를 확장하는 리포터는 병렬 테스트를 올바른 스위트 아래에 보고하고, 명령을 해당 명령을 보낸 브라우징 컨텍스트의 테스트에 연결합니다.
 
@@ -202,39 +202,39 @@ Classic 동작에 의존하는 테스트를 찾으려면, capability를 설정�
 
 커스텀 리포터는 다음 테스트가 시작되기 전에 이전 테스트가 끝난다고 가정해서는 안 됩니다. [리포터와 병렬 테스트](./CustomReporter.md#reporters-and-parallel-tests)를 참고하세요.
 
-## 클라우드 벤더
+## 클라우드 벤더 {#cloud-vendors}
 
 클라우드 벤더는 브라우저 세션마다 하나의 비디오, 하나의 로그 세트, 하나의 테스트 상태를 기록합니다. 병렬 모드에서는 여러 테스트가 해당 세션을 공유하므로, 벤더 대시보드에서 비디오, 로그, 통과/실패 상태를 테스트별로 나눌 수 없습니다. `userContexts`는 벤더의 그리드가 `browser.createUserContext`(Mocha에서는 `browser.removeUserContext`도)를 지원해야 합니다. 병렬 모드는 아직 어떤 클라우드 벤더에서도 테스트되지 않았습니다.
 
 클라우드 벤더에서 실행할 때는 병렬 모드를 끄고 [`maxInstances`](./OrganizingTestSuites.md)를 사용해 스펙 파일을 병렬로 실행할 것을 권장합니다. 병렬 모드를 끄려면 프레임워크 옵션에서 `parallelMode`를 제거하세요. `'wdio:experimentalBiDiCommands'`만 제거하면 테스트가 하나씩 순차적으로 실행되고, 실행할 때마다 경고가 기록됩니다.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 capability에 `'wdio:experimentalBiDiCommands': true`를 추가하세요. 이 설정이 없으면 테스트가 하나씩 순차적으로 실행됩니다. Cucumber에서는 메시지가 `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities`로 표시됩니다.
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 세션이 WebDriver Classic을 사용하고 있습니다. capability에서 `'wdio:enforceWebDriverClassic': true`를 제거하거나, WebDriver BiDi를 지원하는 브라우저와 드라이버를 사용하세요. Cucumber에서는 메시지가 `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.`로 표시됩니다.
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 드라이버가 user context를 생성할 수 없습니다. `parallelMode: 'contexts'`를 사용하거나 브라우저와 드라이버를 업데이트하세요. Cucumber에서는 메시지가 `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).`로 표시됩니다.
 
-### `... is not supported inside parallel mode tests because ...` 또는 `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` 또는 `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 테스트가 [병렬 모드에서 예외를 발생시키는 명령](#commands-that-throw-in-parallel-mode)에 있는 명령을 호출했습니다. 표에 있는 대안을 사용하세요.
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 `mochaOpts.bail` 또는 `mochaOpts.retries`를 제거하거나, 오류에 명시된 테스트의 `this.retries(n)` / `.retries(n)`을 제거하거나, 해당 스펙 파일을 `parallelMode` 없이 실행하세요. 병렬 모드에서 테스트를 재시도하려면 [WebdriverIO 재시도](./Retry.md)(`it(title, fn, retries)`)를 사용하세요.
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 스펙 파일에 `before()` 또는 `after()` 훅이 있습니다. 이 훅들은 모든 테스트마다 실행됩니다. 한 번만 실행해야 하는 설정은 `wdio.conf.ts`의 `beforeSuite` / `afterSuite`로 옮기세요.
 
-## 관련 페이지
+## 관련 페이지 {#related-pages}
 
 - [테스트 스위트 구성](./OrganizingTestSuites.md): `maxInstances`로 스펙 파일을 병렬 실행
 - [샤딩](./Sharding.md): 테스트 스위트를 여러 머신에 분할

@@ -17,13 +17,13 @@ Mockオブジェクトは、ネットワークモックを表すオブジェク�
 
 WebdriverIOにおけるリクエストとレスポンスのモックについては、[Mocks and Spies](/docs/mocksandspies)ガイドで詳しく読むことができます。
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 [multi-remote](/docs/multiremote)ブラウザでは、[`browser.mock()`](/docs/api/browser/mock)はこのオブジェクトの代わりに`MultiRemoteMock`を返します。`instances`はブラウザ名の一覧を示し、`getInstance(name)`はそのブラウザの`Mock`を返します。`respond()`、`restore()`、および以下のその他のメソッドは、すべてのインスタンスで実行されます。`calls`は各インスタンスのモックに保持されます：`mock.getInstance('myChromeBrowser').calls`。
 
 `name`が`instances`のいずれでもない場合、`getInstance`は`Multi-remote object has no instance named "<name>"`をスローします。
 
-## プロパティ
+## プロパティ {#properties}
 
 Mockオブジェクトには以下のプロパティが含まれます：
 
@@ -34,7 +34,7 @@ Mockオブジェクトには以下のプロパティが含まれます：
 | `browser` | `Object` | Mockオブジェクトの取得に使用された[Browserオブジェクト](/docs/api/browser)。 |
 | `calls` | `Object[]` | 一致したブラウザリクエストに関する情報。`url`、`method`、`headers`、`initialPriority`、`referrerPolic`、`statusCode`、`responseHeaders`、`body`などのプロパティを含みます |
 
-## メソッド
+## メソッド {#methods}
 
 Mockオブジェクトは、`mock`セクションに記載されているさまざまなコマンドを提供しており、ユーザーはリクエストやレスポンスの動作を変更できます。
 
@@ -48,13 +48,13 @@ Mockオブジェクトは、`mock`セクションに記載されているさま�
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## イベント
+## イベント {#events}
 
 MockオブジェクトはEventEmitterであり、ユースケースに応じて利用できるいくつかのイベントが発行されます。
 
 以下はイベントの一覧です。
 
-### `request`
+### `request` {#request}
 
 このイベントは、モックパターンに一致するネットワークリクエストが開始されたときに発行されます。イベントコールバックにはリクエストが渡されます。
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 このイベントは、ネットワークレスポンスが[`respond`](/docs/api/mock/respond)または[`respondOnce`](/docs/api/mock/respondOnce)によって上書きされたときに発行されます。イベントコールバックにはレスポンスが渡されます。
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 このイベントは、ネットワークリクエストが[`abort`](/docs/api/mock/abort)または[`abortOnce`](/docs/api/mock/abortOnce)によって中断されたときに発行されます。イベントコールバックにはFailが渡されます。
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 このイベントは、`continue`または`overwrite`の前に、新しい一致が追加されたときに発行されます。イベントコールバックにはMatchが渡されます。
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 このイベントは、ネットワークレスポンスが上書きも中断もされなかった場合、またはレスポンスが別のモックによってすでに送信されていた場合に発行されます。イベントコールバックには`requestId`が渡されます。
 
-## どのモックがリクエストに応答するか
+## どのモックがリクエストに応答するか {#which-mock-answers-a-request}
 
 1つのリクエストに複数のモックが一致する場合があります。リクエストの各フェーズ（リクエストが送信される前、およびレスポンスが開始されるとき）において、1つのモックが次の順序でリクエストに作用します：
 
@@ -144,7 +144,7 @@ interface MatchEvent {
 
 この順序は、1つのbrowserオブジェクトのモックに適用されます。1つのセッションの2つの`attach()`クライアントは、これを共有しません：一方のクライアントのモックは、もう一方のクライアントのモックに優先権を譲りません。ただし、両方のクライアントが同じセッションを使用するため、一方のクライアントで同じURL定義の`browser.mock()`を実行すると、もう一方のクライアントのモックが置き換えられます。
 
-## 例
+## 例 {#examples}
 
 保留中のリクエスト数を取得する：
 

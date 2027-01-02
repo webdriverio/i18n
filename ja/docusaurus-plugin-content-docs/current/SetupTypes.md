@@ -6,7 +6,7 @@ description: "WebdriverIOの利用方法を、生のプロトコルバインデ�
 
 WebdriverIOはさまざまな目的で使用できます。WebDriverプロトコルAPIを実装しており、ブラウザを自動化された方法で実行できます。このフレームワークは、あらゆる環境で、あらゆる種類のタスクに対応できるように設計されています。サードパーティのフレームワークに依存せず、実行に必要なのはNode.jsだけです。
 
-## プロトコルバインディング
+## プロトコルバインディング {#protocol-bindings}
 
 WebDriverプロトコルとの基本的なやり取りのために、WebdriverIOは[`webdriver`](https://www.npmjs.com/package/webdriver) NPMパッケージに基づく独自のプロトコルバインディングを使用しています：
 
@@ -22,7 +22,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 [WebdriverIO DevTools](/docs/devtools)は自動化プロトコルではありません。実行をライブで監視し、後からトレースを再生するためのデバッグUIです。
 
-## スタンドアロンモード
+## スタンドアロンモード {#standalone-mode}
 
 WebDriverプロトコルとのやり取りを簡素化するために、`webdriverio`パッケージはプロトコルの上にさまざまなコマンド（例：[`dragAndDrop`](api/element/dragAndDrop)コマンド）や、[スマートセレクター](selectors)や[自動待機](autowait)などのコアコンセプトを実装しています。上記の例は次のように簡素化できます：
 
@@ -36,7 +36,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 `webdriverio`パッケージのインターフェースの詳細については、[Modules API](/docs/api/modules)を参照してください。
 
-## WDIOテストランナー
+## WDIOテストランナー {#the-wdio-testrunner}
 
 とはいえ、WebdriverIOの主な目的は大規模なエンドツーエンドテストです。そのため、読みやすく保守しやすい、信頼性の高いテストスイートの構築を支援するテストランナーを実装しました。
 

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > Wtyczka WebdriverIO do raportowania w zwięzłym stylu.
 
-## Instalacja
+## Instalacja {#installation}
 
 Najłatwiejszym sposobem jest zachowanie `@wdio/concise-reporter` jako devDependency w pliku `package.json`, poprzez:
 
@@ -19,7 +19,7 @@ npm install @wdio/concise-reporter --save-dev
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj](https://webdriver.io/docs/gettingstarted).
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Poniższy kod pokazuje domyślną konfigurację test runnera wdio. Wystarczy dodać `'concise'` jako reporter do tablicy.
 

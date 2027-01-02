@@ -27,18 +27,18 @@ export const config = {
 
 # デフォルトオプション
 
-## スクリーンショットのキャプチャ
+## スクリーンショットのキャプチャ {#screenshot-capture}
 
 ---
 
-### `hideScrollBars`
+### `hideScrollBars` {#hidescrollbars}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 アプリケーション内のスクロールバーを非表示にします。true に設定すると、スクリーンショットを撮影する前にすべてのスクロールバーが無効になります。余計な問題を防ぐため、デフォルトでは `true` に設定されています。
 
 </Option>
-### `disableBlinkingCursor`
+### `disableBlinkingCursor` {#disableblinkingcursor}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -46,7 +46,7 @@ export const config = {
 完了後に元に戻されます。
 
 </Option>
-### `disableCSSAnimation`
+### `disableCSSAnimation` {#disablecssanimation}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -54,7 +54,7 @@ export const config = {
 完了後に元に戻されます。
 
 </Option>
-### `enableLayoutTesting`
+### `enableLayoutTesting` {#enablelayouttesting}
 
 <Option type="boolean" default="false" required="No" contexts="Web">
 
@@ -67,25 +67,25 @@ export const config = {
 :::
 
 </Option>
-### `ignoreRegionPadding`
+### `ignoreRegionPadding` {#ignoreregionpadding}
 
 <Option type="number" default="1" required="No" contexts="Web, Hybrid App (Webview)">
 
 無視領域の各辺に追加されるパディング（デバイスピクセル単位）で、各領域の幅と高さがこの値の 2 倍大きくなります。これにより、高 DPR ディスプレイや BiDi スクリーンショットプロトコルで発生しうる 1 px の境界差異を回避できます。無効にするには `0` に設定します。
 
 </Option>
-### `waitForFontsLoaded`
+### `waitForFontsLoaded` {#waitforfontsloaded}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 サードパーティのフォントを含むフォントは、同期的または非同期的に読み込まれます。非同期読み込みでは、WebdriverIO がページの読み込み完了を判断した後にフォントが読み込まれる可能性があります。フォントのレンダリングの問題を防ぐため、このモジュールはデフォルトで、スクリーンショットを撮影する前にすべてのフォントが読み込まれるのを待機します。
 
 </Option>
-## フルページスクリーンショット
+## フルページスクリーンショット {#full-page-screenshots}
 
 ---
 
-### `userBasedFullPageScreenshot`
+### `userBasedFullPageScreenshot` {#userbasedfullpagescreenshot}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview) **Introduced in visual-service@7.0.0">
 
@@ -95,7 +95,7 @@ userBasedFullPageScreenshot を true に設定すると、スクリーンショ�
 ページがスクロール中のコンテンツ読み込みに依存している場合や、従来のスクリーンショット方式の動作を維持したい場合にこのオプションを使用してください。
 
 </Option>
-### `fullPageScrollTimeout`
+### `fullPageScrollTimeout` {#fullpagescrolltimeout}
 
 <Option type="number" default="1500" required="No" contexts="Web">
 
@@ -108,18 +108,18 @@ userBasedFullPageScreenshot を true に設定すると、スクリーンショ�
 :::
 
 </Option>
-## モバイルとデバイス
+## モバイルとデバイス {#mobile--device}
 
 ---
 
-### `isHybridApp`
+### `isHybridApp` {#ishybridapp}
 
 <Option type="boolean" default="false" required="No" contexts="Hybrid App (Webview)">
 
 ハイブリッドアプリ（1 つ以上の埋め込み Webview を持つネイティブシェル）をテストする場合は、これを `true` に設定します。これにより、Webview ベースの画面におけるステータスバーとアドレスバーの切り取り処理が調整され、ネイティブのデバイス矩形データが利用できない場合は安全なデフォルト値にフォールバックします。
 
 </Option>
-### `addIOSBezelCorners`
+### `addIOSBezelCorners` {#addiosbezelcorners}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -161,25 +161,25 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 :::
 
 </Option>
-### `addressBarShadowPadding`
+### `addressBarShadowPadding` {#addressbarshadowpadding}
 
 <Option type="number" default="6" required="No" contexts="Web">
 
 ビューポートを適切に切り取るために、iOS および Android のアドレスバーに追加する必要があるパディングです。
 
 </Option>
-### `toolBarShadowPadding`
+### `toolBarShadowPadding` {#toolbarshadowpadding}
 
 <Option type="number" default={`6 for Android and \`15\` for iOS (\`6\` by default and \`9\` will be added automatically for the possible home bar on iPhones with a notch or iPads that have a home bar)`} required="No" contexts="Web">
 
 ビューポートを適切に切り取るために、iOS および Android のツールバーに追加する必要があるパディングです。
 
 </Option>
-## ファイルとフォルダの管理
+## ファイルとフォルダの管理 {#file--folder-management}
 
 ---
 
-### `baselineFolder`
+### `baselineFolder` {#baselinefolder}
 
 <Option type="string|()=> string" default=".path/to/testfile/__snapshots__/" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -199,7 +199,7 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 ```
 
 </Option>
-### `screenshotPath`
+### `screenshotPath` {#screenshotpath}
 
 <Option type="string | () => string" default=".tmp/" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -220,7 +220,7 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 ```
 
 </Option>
-### `clearRuntimeFolder`
+### `clearRuntimeFolder` {#clearruntimefolder}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -231,14 +231,14 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 :::
 
 </Option>
-### `savePerInstance`
+### `savePerInstance` {#saveperinstance}
 
 <Option type="boolean" default="false" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
 画像をインスタンスごとに別々のフォルダに保存します。例えば、すべての Chrome のスクリーンショットは `desktop_chrome` のような Chrome フォルダに保存されます。
 
 </Option>
-### `formatImageName`
+### `formatImageName` {#formatimagename}
 
 <Option type="string" default={`{tag}-{browserName}-{width}x{height}-dpr-{dpr}`} required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -274,25 +274,25 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 :::
 
 </Option>
-## ベースラインと保存の動作
+## ベースラインと保存の動作 {#baseline--save-behavior}
 
 ---
 
-### `autoSaveBaseline`
+### `autoSaveBaseline` {#autosavebaseline}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 比較時にベースライン画像が見つからない場合、画像が自動的にベースラインフォルダにコピーされます。
 
 </Option>
-### `autoElementScroll`
+### `autoElementScroll` {#autoelementscroll}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 このオプションを使用すると、要素のスクリーンショットを作成する際に、要素を自動的にビュー内へスクロールする動作を無効にできます。
 
 </Option>
-### `alwaysSaveActualImage`
+### `alwaysSaveActualImage` {#alwayssaveactualimage}
 
 <Option type="boolean" default="true" required="No" contexts="All">
 
@@ -304,11 +304,11 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 システムにファイルが書き込まれないためパフォーマンスが向上し、`actual` フォルダに不要なファイルが大量に溜まるのを防ぐことができます。
 
 </Option>
-## レポート
+## レポート {#reporting}
 
 ---
 
-### `createJsonReportFiles` **(NEW)**
+### `createJsonReportFiles` **(NEW)** {#createjsonreportfiles-new}
 
 <Option type="boolean" default="false" required="No">
 
@@ -432,18 +432,18 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 :::
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 [`createJsonReportFiles`](#createjsonreportfiles) によって生成される JSON レポートで、差分ピクセルをグループ化する際に使用されるピクセルの近接度です。値を大きくすると、より多くのピクセルがより少ないバウンディングボックスにまとめられ、値を小さくすると、より正確ですが数の多いボックスが生成されます。
 
 </Option>
-## 全般
+## 全般 {#general}
 
 ---
 
-### `logLevel`
+### `logLevel` {#loglevel}
 
 <Option type="string" default="info" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -452,7 +452,7 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 エラーは常にコンソールに出力されます。
 
 </Option>
-## Tabbable オプション
+## Tabbable オプション {#tabbable-options}
 
 :::info NOTE
 
@@ -462,49 +462,49 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 
 :::
 
-### `tabbableOptions`
+### `tabbableOptions` {#tabbableoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 `{save|check}Tabbable` メソッドを使用する場合に変更できる線と点のオプションです。各オプションについては以下で説明します。
 
 </Option>
-#### `tabbableOptions.circle`
+#### `tabbableOptions.circle` {#tabbableoptionscircle}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円を変更するためのオプションです。
 
 </Option>
-##### `tabbableOptions.circle.backgroundColor`
+##### `tabbableOptions.circle.backgroundColor` {#tabbableoptionscirclebackgroundcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円の背景色です。
 
 </Option>
-##### `tabbableOptions.circle.borderColor`
+##### `tabbableOptions.circle.borderColor` {#tabbableoptionscirclebordercolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円の枠線の色です。
 
 </Option>
-##### `tabbableOptions.circle.borderWidth`
+##### `tabbableOptions.circle.borderWidth` {#tabbableoptionscircleborderwidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円の枠線の幅です。
 
 </Option>
-##### `tabbableOptions.circle.fontColor`
+##### `tabbableOptions.circle.fontColor` {#tabbableoptionscirclefontcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円内のテキストのフォントの色です。これは [`showNumber`](./#tabbableoptionscircleshownumber) が `true` に設定されている場合にのみ表示されます。
 
 </Option>
-##### `tabbableOptions.circle.fontFamily`
+##### `tabbableOptions.circle.fontFamily` {#tabbableoptionscirclefontfamily}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
@@ -513,51 +513,51 @@ iOS デバイスのスクリーンショットにベゼルの角とノッチ/ダ
 ブラウザでサポートされているフォントを設定してください。
 
 </Option>
-##### `tabbableOptions.circle.fontSize`
+##### `tabbableOptions.circle.fontSize` {#tabbableoptionscirclefontsize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円内のテキストのフォントサイズです。これは [`showNumber`](./#tabbableoptionscircleshownumber) が `true` に設定されている場合にのみ表示されます。
 
 </Option>
-##### `tabbableOptions.circle.size`
+##### `tabbableOptions.circle.size` {#tabbableoptionscirclesize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円のサイズです。
 
 </Option>
-##### `tabbableOptions.circle.showNumber`
+##### `tabbableOptions.circle.showNumber` {#tabbableoptionscircleshownumber}
 
 <Option type="showNumber" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 円内にタブ順序の番号を表示します。
 
 </Option>
-#### `tabbableOptions.line`
+#### `tabbableOptions.line` {#tabbableoptionsline}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 線を変更するためのオプションです。
 
 </Option>
-##### `tabbableOptions.line.color`
+##### `tabbableOptions.line.color` {#tabbableoptionslinecolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 線の色です。
 
 </Option>
-##### `tabbableOptions.line.width`
+##### `tabbableOptions.line.width` {#tabbableoptionslinewidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 線の幅です。
 
 </Option>
-## 比較オプション
+## 比較オプション {#compare-options}
 
-### `compareOptions`
+### `compareOptions` {#compareoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/6a988808c9adc58f58c5a66cd74296ae5c1ad6dc/packages/webdriver-image-comparison/src/helpers/options.ts#L46-L60) for all default values" required="No" contexts="Web, Hybrid App (Webview), Native App (See [Method Compare options](./method-options#compare-check-options) for more information)">
 

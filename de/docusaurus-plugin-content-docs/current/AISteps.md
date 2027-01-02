@@ -6,7 +6,7 @@ description: Schreibe Testschritte als Absicht mit browser.act() und lies typisi
 
 Mit `@wdio/ai-service` kann ein Test einen Schritt beschreiben, statt ihn zu skripten: `browser.act('Add a blue shirt to the cart')` bittet dein Modell, ihn auszuführen, zeichnet die ausgeführten WebdriverIO-Befehle auf und spielt sie bei jedem späteren Lauf aus einer Cache-Datei ab. Das Modell wird nur dann erneut aufgerufen, wenn sich die Seite geändert hat und ein aufgezeichneter Schritt ohne das Modell nicht mehr repariert werden kann. Verwende den Service für Abläufe, deren Markup sich häufig ändert, oder um einen Test zum Laufen zu bringen, bevor du die Selektoren kennst. Verwende normale WebdriverIO-Befehle für alles, was du bereits skripten kannst.
 
-## Den Service einrichten
+## Den Service einrichten {#set-up-the-service}
 
 Installiere den Service und das LangChain-Paket deines Modellanbieters:
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` öffnet eine WebDriver-BiDi-Session. Der Service funktioniert auch über WebDriver Classic, aber mit BiDi kann er prüfen, was jeder Schritt bewirkt hat, und die API-Antworten der Seite lesen. Auf der Seite [AI Service](/docs/ai-service) findest du alle Optionen und Anbieter, einschließlich lokaler Modelle über Ollama.
 
-## Einen Test schreiben
+## Einen Test schreiben {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## Einmal aufzeichnen, ohne Modell abspielen
+## Einmal aufzeichnen, ohne Modell abspielen {#record-once-replay-without-a-model}
 
 Der erste Lauf zeichnet die Schritte jedes `act`-Aufrufs in `__act__/<spec file>.json` neben der Spec auf:
 
@@ -88,7 +88,7 @@ Checke das Verzeichnis `__act__` ein. Spätere Läufe spielen die aufgezeichnete
 
 Führe `npx wdio run wdio.conf.ts -s` aus, um jeden `act`-Aufruf erneut aufzuzeichnen.
 
-## Reparaturen prüfen
+## Reparaturen prüfen {#review-heals}
 
 Wenn ein aufgezeichneter Schritt fehlschlägt, probiert der Service zuerst die anderen Selektoren, die er für das Element aufgezeichnet hat, und dann dessen Rolle und zugänglichen Namen. Erst wenn das fehlschlägt, macht das Modell ab dem fehlschlagenden Schritt weiter. Jeder abgespielte oder reparierte Schritt muss das bewirken, was er bei der Aufzeichnung bewirkt hat: dieselben Requests senden, zur selben Seite navigieren und dieselben Teile der Seite ändern. Eine Reparatur auf einen ähnlichen, aber falschen Button wird abgelehnt.
 
@@ -103,7 +103,7 @@ Healed:
 
 Der Evidence-Ordner enthält einen Screenshot der Seite zum Zeitpunkt des Fehlschlags, einen nach jedem Reparaturschritt und ein Video der Reparatur in Browsern, die einen WebDriver-BiDi-Screencast aufzeichnen (derzeit Firefox). Prüfe die Reparatur und checke dann die aktualisierte Cache-Datei ein.
 
-## Schritte in normalen Code umwandeln
+## Schritte in normalen Code umwandeln {#turn-steps-into-plain-code}
 
 Sobald ein Ablauf stabil ist, ersetze seine `act`-Aufrufe durch die aufgezeichneten Befehle:
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 | Fehler | Lösung |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | Das Element ist noch vorhanden, bewirkt aber etwas anderes: eine Regression, keine Markup-Änderung. Überprüfe die App. |
 | `act("…") failed: …` gefolgt von `Evidence: <folder>` | Das Modell konnte die Anweisung nicht ausführen. Der Ordner enthält jeden Snapshot, den es erstellt hat, die Konsolen- und Netzwerkereignisse sowie die ausgeführten Schritte. |
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [AI Service](/docs/ai-service): alle Optionen, das Cache-Format, Schritteffekte und der Workspace
 - [Selektoren](/docs/selectors#role-selector): der `role/`-Selektor, den aufgezeichnete Schritte verwenden

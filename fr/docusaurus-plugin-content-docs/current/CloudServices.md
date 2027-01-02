@@ -17,7 +17,7 @@ if (process.env.CI) {
 }
 ```
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 Vous pouvez configurer vos tests pour qu'ils s'exécutent à distance dans [Sauce Labs](https://saucelabs.com).
 
@@ -25,7 +25,7 @@ La seule exigence est de définir le `user` et la `key` dans votre configuration
 
 Vous pouvez également passer n'importe quelle [option de configuration de test](https://docs.saucelabs.com/dev/test-configuration-options/) facultative sous forme de clé/valeur dans les capacités de n'importe quel navigateur.
 
-### Sauce Connect
+### Sauce Connect {#sauce-connect}
 
 Si vous souhaitez exécuter des tests sur un serveur qui n'est pas accessible depuis Internet (comme sur `localhost`), vous devez alors utiliser [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy).
 
@@ -33,7 +33,7 @@ La prise en charge de cette fonctionnalité dépasse le cadre de WebdriverIO, vo
 
 Si vous utilisez le testrunner WDIO, téléchargez et configurez le [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) dans votre `wdio.conf.js`. Il aide à faire fonctionner Sauce Connect et offre des fonctionnalités supplémentaires qui intègrent mieux vos tests dans le service Sauce.
 
-### Avec Travis CI
+### Avec Travis CI {#with-travis-ci}
 
 Travis CI, cependant, [prend en charge](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect) le démarrage de Sauce Connect avant chaque test, donc suivre leurs instructions à ce sujet est une option.
 
@@ -54,13 +54,13 @@ name: 'integration',
 build: process.env.TRAVIS_BUILD_NUMBER
 ```
 
-### Délais d'attente
+### Délais d'attente {#timeouts}
 
 Étant donné que vous exécutez vos tests à distance, il peut être nécessaire d'augmenter certains délais d'attente.
 
 Vous pouvez modifier le [délai d'inactivité](https://docs.saucelabs.com/dev/test-configuration-options/#idletimeout) en passant `idle-timeout` comme option de configuration de test. Cela contrôle combien de temps Sauce attendra entre les commandes avant de fermer la connexion.
 
-## BrowserStack
+## BrowserStack {#browserstack}
 
 WebdriverIO dispose également d'une intégration [Browserstack](https://www.browserstack.com) intégrée.
 
@@ -68,7 +68,7 @@ La seule exigence est de définir le `user` et la `key` dans votre configuration
 
 Vous pouvez également passer n'importe quelle [capacité prise en charge](https://www.browserstack.com/automate/capabilities) facultative sous forme de clé/valeur dans les capacités de n'importe quel navigateur. Si vous définissez `browserstack.debug` sur `true`, un enregistrement vidéo de la session sera réalisé, ce qui peut s'avérer utile.
 
-### Tests locaux
+### Tests locaux {#local-testing}
 
 Si vous souhaitez exécuter des tests sur un serveur qui n'est pas accessible depuis Internet (comme sur `localhost`), vous devez alors utiliser [Local Testing](https://www.browserstack.com/local-testing#command-line).
 
@@ -78,7 +78,7 @@ Si vous utilisez le mode local, vous devez définir `browserstack.local` sur `tr
 
 Si vous utilisez le testrunner WDIO, téléchargez et configurez le [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service) dans votre `wdio.conf.js`. Il aide à faire fonctionner BrowserStack et offre des fonctionnalités supplémentaires qui intègrent mieux vos tests dans le service BrowserStack.
 
-### Avec Travis CI
+### Avec Travis CI {#with-travis-ci-1}
 
 Si vous souhaitez ajouter Local Testing dans Travis, vous devez le démarrer vous-même.
 
@@ -104,13 +104,13 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'browserstack.debug': 'true'
 ```
 
-## TestingBot
+## TestingBot {#testingbot}
 
 La seule exigence est de définir le `user` et la `key` dans votre configuration (soit exportée par `wdio.conf.js`, soit passée dans `webdriverio.remote(...)`) avec votre nom d'utilisateur et votre clé secrète [TestingBot](https://testingbot.com).
 
 Vous pouvez également passer n'importe quelle [capacité prise en charge](https://testingbot.com/support/other/test-options) facultative sous forme de clé/valeur dans les capacités de n'importe quel navigateur.
 
-### Tests locaux
+### Tests locaux {#local-testing-1}
 
 Si vous souhaitez exécuter des tests sur un serveur qui n'est pas accessible depuis Internet (comme sur `localhost`), vous devez alors utiliser [Local Testing](https://testingbot.com/support/other/tunnel). TestingBot fournit un tunnel basé sur Java pour vous permettre de tester des sites web non accessibles depuis Internet.
 
@@ -118,7 +118,7 @@ Leur page d'assistance sur le tunnel contient les informations nécessaires pour
 
 Si vous utilisez le testrunner WDIO, téléchargez et configurez le [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service) dans votre `wdio.conf.js`. Il aide à faire fonctionner TestingBot et offre des fonctionnalités supplémentaires qui intègrent mieux vos tests dans le service TestingBot.
 
-## TestMu AI (anciennement LambdaTest)
+## TestMu AI (anciennement LambdaTest) {#testmu-ai-formerly-lambdatest}
 
 L'intégration [TestMu AI](https://www.testmuai.com/) est également intégrée.
 
@@ -126,7 +126,7 @@ La seule exigence est de définir le `user` et la `key` dans votre configuration
 
 Vous pouvez également passer n'importe quelle [capacité prise en charge](https://www.testmuai.com/capabilities-generator/) facultative sous forme de clé/valeur dans les capacités de n'importe quel navigateur. Si vous définissez `visual` sur `true`, un enregistrement vidéo de la session sera réalisé, ce qui peut s'avérer utile.
 
-### Tunnel pour les tests locaux
+### Tunnel pour les tests locaux {#tunnel-for-local-testing}
 
 Si vous souhaitez exécuter des tests sur un serveur qui n'est pas accessible depuis Internet (comme sur `localhost`), vous devez alors utiliser [Local Testing](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
@@ -136,7 +136,7 @@ Si vous utilisez le mode local, vous devez définir `tunnel` sur `true` dans vos
 
 Si vous utilisez le testrunner WDIO, téléchargez et configurez le [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service) dans votre `wdio.conf.js`. Il aide à faire fonctionner TestMu AI et offre des fonctionnalités supplémentaires qui intègrent mieux vos tests dans le service TestMu AI.
 
-### Avec Travis CI
+### Avec Travis CI {#with-travis-ci-2}
 
 Si vous souhaitez ajouter Local Testing dans Travis, vous devez le démarrer vous-même.
 
@@ -162,7 +162,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'visual': 'true'
 ```
 
-## Perfecto
+## Perfecto {#perfecto}
 
 Lorsque vous utilisez wdio avec [`Perfecto`](https://www.perfecto.io), vous devez créer un jeton de sécurité pour chaque utilisateur et l'ajouter dans la structure des capacités (en plus des autres capacités), comme suit :
 
@@ -183,7 +183,7 @@ De plus, vous devez ajouter la configuration cloud, comme suit :
   protocol: "https",
 ```
 
-## RobotActions
+## RobotActions {#robotactions}
 
 [RobotActions](https://robotactions.com) fournit de véritables appareils Android et iOS ainsi que des nœuds de navigateurs derrière un point de terminaison unique. L'authentification se fait avec un jeton d'API plutôt qu'avec une paire `user` et `key`. Envoyez le jeton sous forme d'en-tête bearer :
 

@@ -20,11 +20,11 @@ description: "サービスレベルのオプションを上書きする、ビジ
 
 # Save Options
 
-## 表示とレンダリング
+## 表示とレンダリング {#display--rendering}
 
 ---
 
-### `hideScrollBars`
+### `hideScrollBars` {#hidescrollbars}
 
 <Option type="boolean" default="true" required="No">
 
@@ -43,7 +43,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `disableBlinkingCursor`
+### `disableBlinkingCursor` {#disableblinkingcursor}
 
 <Option type="boolean" default="false" required="No">
 
@@ -63,7 +63,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `disableCSSAnimation`
+### `disableCSSAnimation` {#disablecssanimation}
 
 <Option type="boolean" default="false" required="No">
 
@@ -83,7 +83,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `enableLayoutTesting`
+### `enableLayoutTesting` {#enablelayouttesting}
 
 <Option type="boolean" default="false" required="No">
 
@@ -108,7 +108,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `enableLegacyScreenshotMethod`
+### `enableLegacyScreenshotMethod` {#enablelegacyscreenshotmethod}
 
 <Option type="boolean" default="false" required="No">
 
@@ -128,7 +128,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `ignoreRegionPadding`
+### `ignoreRegionPadding` {#ignoreregionpadding}
 
 <Option type="number" default="1" required="No">
 
@@ -147,7 +147,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `waitForFontsLoaded`
+### `waitForFontsLoaded` {#waitforfontsloaded}
 
 <Option type="boolean" default="true" required="No">
 
@@ -166,11 +166,11 @@ await browser.saveScreen(
 ```
 
 </Option>
-## 要素の表示制御
+## 要素の表示制御 {#element-visibility}
 
 ---
 
-### `hideElements`
+### `hideElements` {#hideelements}
 
 <Option type="array" required="No">
 
@@ -192,7 +192,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `removeElements`
+### `removeElements` {#removeelements}
 
 <Option type="array" required="No">
 
@@ -214,11 +214,11 @@ await browser.saveScreen(
 ```
 
 </Option>
-## 要素固有
+## 要素固有 {#element-specific}
 
 ---
 
-### `resizeDimensions`
+### `resizeDimensions` {#resizedimensions}
 
 <Option type="object" default={`{ top: 0, right: 0, bottom: 0, left: 0}`} required="No">
 
@@ -242,7 +242,7 @@ await browser.saveElement(
 ```
 
 </Option>
-### `biDiOrigin`
+### `biDiOrigin` {#bidiorigin}
 
 <Option type="'document' | 'viewport'" default="'document'" required="No">
 
@@ -265,11 +265,11 @@ await browser.saveElement(
 ```
 
 </Option>
-## フルページ固有
+## フルページ固有 {#full-page-specific}
 
 ---
 
-### `userBasedFullPageScreenshot`
+### `userBasedFullPageScreenshot` {#userbasedfullpagescreenshot}
 
 <Option type="boolean" default="false" required="No">
 
@@ -290,7 +290,7 @@ await browser.saveScreen(
 ```
 
 </Option>
-### `fullPageScrollTimeout`
+### `fullPageScrollTimeout` {#fullpagescrolltimeout}
 
 <Option type="number" default="1500" required="No">
 
@@ -311,7 +311,7 @@ await browser.saveFullPageScreen(
 ```
 
 </Option>
-### `hideAfterFirstScroll`
+### `hideAfterFirstScroll` {#hideafterfirstscroll}
 
 <Option type="array" required="No">
 
@@ -340,7 +340,7 @@ await browser.saveFullPageScreen(
 比較オプションは、比較の実行方法に影響を与えるオプションです。
 
 </Option>
-## 視覚的な感度
+## 視覚的な感度 {#visual-sensitivity}
 
 ---
 
@@ -350,7 +350,7 @@ await browser.saveFullPageScreen(
 
 **後勝ちの順序:** 複数の `ignore*` フラグが同時に有効になっている場合、適用されるプリセットは 1 つだけで、次の順序に従います（後のものが優先）: `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`。`v10.1.0` 以降では、どのプリセットが優先されたかを示す警告がログに出力されます。
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="No">
 
@@ -370,7 +370,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="No">
 
@@ -390,7 +390,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="No">
 
@@ -410,7 +410,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="No">
 
@@ -430,7 +430,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="No">
 
@@ -450,7 +450,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `pixelmatch`
+### `pixelmatch` {#pixelmatch}
 
 <Option type="object" default="undefined" required="No">
 
@@ -472,7 +472,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="No">
 
@@ -491,11 +491,11 @@ await browser.checkScreen(
 ```
 
 </Option>
-## モバイルのブロックアウト
+## モバイルのブロックアウト {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="No">
 
@@ -514,7 +514,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="No">
 
@@ -533,7 +533,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="No">
 
@@ -552,11 +552,11 @@ await browser.checkScreen(
 ```
 
 </Option>
-## 領域の処理
+## 領域の処理 {#region-handling}
 
 ---
 
-### `blockOut`
+### `blockOut` {#blockout}
 
 <Option type="array" required="No">
 
@@ -578,7 +578,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `ignore`
+### `ignore` {#ignore}
 
 <Option type="array" required="No">
 
@@ -606,11 +606,11 @@ await browser.checkScreen(
 ```
 
 </Option>
-## 結果とレポート
+## 結果とレポート {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="No">
 
@@ -629,7 +629,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="No">
 
@@ -648,7 +648,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="No">
 
@@ -667,7 +667,7 @@ await browser.checkScreen(
 ```
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="No">
 
@@ -711,21 +711,21 @@ await expect(
 ```
 
 </Option>
-### `actualFolder`
+### `actualFolder` {#actualfolder}
 
 <Option type="string" required="No" contexts="All">
 
 テストでキャプチャされたスナップショット用のフォルダーです。
 
 </Option>
-### `baselineFolder`
+### `baselineFolder` {#baselinefolder}
 
 <Option type="string" required="No" contexts="All">
 
 比較対象として使用されるベースライン画像用のフォルダーです。
 
 </Option>
-### `diffFolder`
+### `diffFolder` {#difffolder}
 
 <Option type="string" required="No" contexts="All">
 

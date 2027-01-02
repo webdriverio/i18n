@@ -64,7 +64,7 @@ docker run -it mytest
 
 Docker இமேஜை எவ்வாறு கட்டமைப்பது என்பது பற்றிய கூடுதல் தகவலுக்கு, [Docker ஆவணங்களைப்](https://docs.docker.com/) பார்க்கவும்.
 
-## WebdriverIO உலாவியைப் பதிவிறக்கும் இமேஜ்கள்
+## WebdriverIO உலாவியைப் பதிவிறக்கும் இமேஜ்கள் {#images-where-webdriverio-downloads-the-browser}
 
 இமேஜில் உலாவி இல்லாதபோது, WebdriverIO தானே Chrome, Chromium, Firefox மற்றும் Chromedriver ஐப் பதிவிறக்குகிறது. Chrome, Chromium மற்றும் Chromedriver ஆகியவை zip கோப்புகளாக வருகின்றன, மேலும் WebdriverIO அவற்றை Linux மற்றும் macOS இல் `unzip` கட்டளையுடன் (Windows இல் `tar.exe` அல்லது PowerShell) பிரித்தெடுக்கிறது. `node:24-slim` போன்ற slim இமேஜ்கள் மற்றும் குறைந்தபட்ச Alpine இமேஜ்களில் `unzip` இல்லை, எனவே அதை உங்கள் `Dockerfile` இல் நிறுவவும்:
 

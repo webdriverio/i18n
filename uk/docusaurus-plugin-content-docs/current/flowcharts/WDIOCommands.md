@@ -5,7 +5,7 @@ description: "Блок-схеми того, як команди @wdio/cli run, r
 ---
 Ця блок-схема надає загальний огляд команд @wdio/cli run, repl, config та install.
 
-## Обробка аргументів CLI
+## Обробка аргументів CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## Команда `run`
+## Команда `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Команди `repl`, `install` та `config`
+## Команди `repl`, `install` та `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

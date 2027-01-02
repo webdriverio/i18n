@@ -4,11 +4,11 @@ title: MCP (Model Context Protocol)
 description: "WebdriverIO MCP 서버를 통해 AI 어시스턴트가 브라우저와 모바일 앱을 자동화할 수 있도록 합니다. 설치 방법, Claude에서의 사용법, 사용 가능한 도구를 다룹니다."
 ---
 
-## 무엇을 할 수 있나요?
+## 무엇을 할 수 있나요? {#what-can-it-do}
 
 WebdriverIO MCP는 AI 어시스턴트가 웹 브라우저 및 모바일 애플리케이션을 자동화하고 상호작용할 수 있도록 해주는 **Model Context Protocol (MCP) 서버**입니다.
 
-### 왜 WebdriverIO MCP인가요?
+### 왜 WebdriverIO MCP인가요? {#why-webdriverio-mcp}
 
 -   **모바일 우선**: 브라우저 전용 MCP 서버와 달리, WebdriverIO MCP는 Appium을 통해 iOS 및 Android 네이티브 앱 자동화를 지원합니다
 -   **크로스 플랫폼 선택자**: 스마트 요소 감지 기능이 여러 로케이터 전략(accessibility ID, XPath, UiAutomator, iOS predicates)을 자동으로 생성합니다
@@ -44,7 +44,7 @@ WebdriverIO MCP는 AI 어시스턴트가 웹 브라우저 및 모바일 애플�
 
 :::
 
-## 설치
+## 설치 {#installation}
 
 `@wdio/mcp`를 사용하는 가장 쉬운 방법은 로컬 설치 없이 npx를 통해 실행하는 것입니다:
 
@@ -58,7 +58,7 @@ npx @wdio/mcp
 npm install -g @wdio/mcp
 ```
 
-## Claude에서 사용하기
+## Claude에서 사용하기 {#usage-with-claude}
 
 Claude에서 WebdriverIO MCP를 사용하려면 구성 파일을 수정하세요:
 
@@ -75,7 +75,7 @@ Claude에서 WebdriverIO MCP를 사용하려면 구성 파일을 수정하세요
 
 구성을 추가한 후 하네스를 재시작하세요. 그러면 브라우저 및 모바일 자동화 작업에 WebdriverIO MCP 도구를 사용할 수 있습니다.
 
-### Claude Code에서 사용하기
+### Claude Code에서 사용하기 {#usage-with-claude-code}
 
 Claude Code는 MCP 서버를 자동으로 감지합니다. 프로젝트의 `.claude/settings.json` 또는 `.mcp.json`에서 구성할 수 있습니다.
 
@@ -85,9 +85,9 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 ```
 Claude Code 내에서 `/mcp` 명령을 실행하여 확인하세요.
 
-## 빠른 시작 예제
+## 빠른 시작 예제 {#quick-start-examples}
 
-### 브라우저 자동화
+### 브라우저 자동화 {#browser-automation}
 
 Claude에게 브라우저 작업 자동화를 요청하세요:
 
@@ -98,7 +98,7 @@ Claude에게 브라우저 작업 자동화를 요청하세요:
 "Find all visible links on the page"
 ```
 
-### 모바일 앱 자동화
+### 모바일 앱 자동화 {#mobile-app-automation}
 
 Claude에게 모바일 앱 자동화를 요청하세요:
 
@@ -109,9 +109,9 @@ Claude에게 모바일 앱 자동화를 요청하세요:
 "Take a screenshot of the current screen"
 ```
 
-## 기능
+## 기능 {#capabilities}
 
-### 브라우저 자동화
+### 브라우저 자동화 {#browser-automation-1}
 
 | 기능 | 설명 |
 |---------|-------------|
@@ -125,7 +125,7 @@ Claude에게 모바일 앱 자동화를 요청하세요:
 | **기기 에뮬레이션** | 브라우저에서 모바일/태블릿 뷰포트 에뮬레이션(BiDi 필요) |
 | **스크립트 실행** | 브라우저 컨텍스트에서 사용자 지정 JavaScript 실행 |
 
-### Electron 자동화
+### Electron 자동화 {#electron-automation}
 
 | 기능 | 설명 |
 |---------|-------------|
@@ -135,7 +135,7 @@ Claude에게 모바일 앱 자동화를 요청하세요:
 | **딥링크** | 실행 중인 앱을 통해 딥링크 트리거 |
 | **모킹** | Electron API 함수 모킹(`mocks` 그룹에 대해 `enable_tools` 필요) |
 
-### 모바일 앱 자동화 (iOS/Android)
+### 모바일 앱 자동화 (iOS/Android) {#mobile-app-automation-iosandroid}
 
 | 기능 | 설명 |
 |---------|-------------|
@@ -148,7 +148,7 @@ Claude에게 모바일 앱 자동화를 요청하세요:
 | **권한** | 권한 및 알림 자동 처리 |
 | **스크립트 실행** | Appium 모바일 명령 실행(pressKey, deepLink, shell 등) |
 
-### 클라우드 제공업체
+### 클라우드 제공업체 {#cloud-providers}
 
 | 기능 | 설명 |
 |---------|-------------|
@@ -158,16 +158,16 @@ Claude에게 모바일 앱 자동화를 요청하세요:
 | **로컬 터널** | localhost 접근을 위한 제공업체별 터널 바이너리 자동 관리 |
 | **리포팅** | 프로젝트/빌드/세션 레이블로 세션 태그 지정(모든 제공업체에서 동일하게 작동) |
 
-## 사전 요구 사항
+## 사전 요구 사항 {#prerequisites}
 
-### 브라우저 자동화
+### 브라우저 자동화 {#browser-automation-2}
 
 -   **Chrome, Firefox, Edge 또는 Safari**가 설치되어 있어야 합니다
 -   WebdriverIO가 드라이버 관리를 자동으로 처리합니다
 
-### 모바일 자동화
+### 모바일 자동화 {#mobile-automation}
 
-#### iOS
+#### iOS {#ios}
 
 1. Mac App Store에서 **Xcode 설치**
 2. **Xcode Command Line Tools 설치**:
@@ -189,7 +189,7 @@ Claude에게 모바일 앱 자동화를 요청하세요:
 6. **시뮬레이터의 경우**: Xcode → Window → Devices and Simulators를 열어 시뮬레이터를 생성/관리하세요
 7. **실제 기기의 경우**: 기기 UDID(40자 고유 식별자)가 필요합니다
 
-#### Android
+#### Android {#android}
 
 1. **Android Studio를 설치**하고 Android SDK를 설정하세요
 2. **환경 변수 설정**:
@@ -213,9 +213,9 @@ Claude에게 모바일 앱 자동화를 요청하세요:
 6. Android Studio → Virtual Device Manager를 통해 **에뮬레이터 생성**
 7. 테스트를 실행하기 전에 **에뮬레이터 시작**
 
-## 아키텍처
+## 아키텍처 {#architecture}
 
-### 작동 방식
+### 작동 방식 {#how-it-works}
 
 WebdriverIO MCP는 AI 어시스턴트와 브라우저/모바일 자동화 사이의 브리지 역할을 합니다:
 
@@ -235,22 +235,22 @@ WebdriverIO MCP는 AI 어시스턴트와 브라우저/모바일 자동화 사이
             └───────────────┘             └───────────────┘             └───────────────┘
 ```
 
-### 세션 관리
+### 세션 관리 {#session-management}
 
 -   **이름 지정 다중 세션**: `start_session` 또는 `attach_session`에서 세션에 `name`을 지정하면, `onExisting: "keep"`으로 시작했을 때 다른 세션과 함께 실행됩니다. `keep` 없이 시작하면 새 세션이 활성 세션을 대체합니다
 -   **대상 지정**: 세션이 필요 없는 도구(`start_session`, `attach_session`, `launch_chrome`, `list_apps`, `upload_app`, `query_docs`, `enable_tools`)를 제외한 모든 도구는 세션 이름 또는 ID를 지정하는 `session` 인수를 받습니다. 이 인수가 없으면 도구는 기본 세션을 사용합니다. 대상이 전달되었거나 둘 이상의 세션이 활성 상태일 때 결과 앞에 `[session: name (id8)]` 접두사가 붙습니다
 -   **세션 상태**는 도구 호출 간에 전역적으로 유지됩니다
 -   **자동 분리**: 상태가 보존된 세션(`noReset: true`)은 종료 시 자동으로 분리됩니다
 
-### 요소 감지
+### 요소 감지 {#element-detection}
 
-#### 브라우저 (웹)
+#### 브라우저 (웹) {#browser-web}
 
 -   최적화된 브라우저 스크립트를 사용하여 표시되고 상호작용 가능한 모든 요소를 찾습니다
 -   CSS 선택자, ID, 클래스 및 ARIA 정보와 함께 요소를 반환합니다
 -   뷰포트 필터링 및 페이지네이션을 지원합니다
 
-#### 모바일 (네이티브 앱)
+#### 모바일 (네이티브 앱) {#mobile-native-apps}
 
 -   효율적인 XML 페이지 소스 파싱을 사용합니다(기존 쿼리의 600회 이상 대비 2회의 HTTP 호출)
 -   Android 및 iOS에 대한 플랫폼별 요소 분류
@@ -261,11 +261,11 @@ WebdriverIO MCP는 AI 어시스턴트와 브라우저/모바일 자동화 사이
     -   XPath(전체 및 간소화)
     -   UiAutomator(Android) / Predicates(iOS)
 
-## 선택자 구문
+## 선택자 구문 {#selector-syntax}
 
 MCP 서버는 여러 선택자 전략을 지원합니다. 자세한 문서는 [선택자](./mcp/selectors)를 참조하세요.
 
-### 웹 (CSS/XPath)
+### 웹 (CSS/XPath) {#web-cssxpath}
 
 ```
 # CSS 선택자
@@ -282,7 +282,7 @@ button=Exact Button Text
 a*=Partial Link Text
 ```
 
-### 모바일 (크로스 플랫폼)
+### 모바일 (크로스 플랫폼) {#mobile-cross-platform}
 
 ```
 # Accessibility ID (권장 - iOS 및 Android에서 작동)
@@ -302,11 +302,11 @@ android=new UiSelector().text("Login")
 //XCUIElementTypeButton[@label="Login"]
 ```
 
-## 사용 가능한 도구
+## 사용 가능한 도구 {#available-tools}
 
 MCP 서버는 브라우저, Electron 및 모바일 자동화를 위한 42개의 도구를 제공합니다. `enable_tools`로 그룹을 활성화하기 전까지 숨겨져 있는 도구를 포함한 전체 레퍼런스는 [도구](./mcp/tools)를 참조하세요([도구 표시 여부](./mcp/tools#tool-visibility) 참조).
 
-### 권장 워크플로
+### 권장 워크플로 {#recommended-workflow}
 
 1. `snapshot`을 사용하여 페이지를 읽습니다. `e12`와 같은 ref는 다른 도구에서 선택자로 사용할 수 있습니다.
 2. `click_element`, `set_value` 또는 `select_option`으로 해당 ref에 대해 작업을 수행합니다.
@@ -359,7 +359,7 @@ MCP 서버는 브라우저, Electron 및 모바일 자동화를 위한 42개의 
 | `upload_app` | cloud | 클라우드 제공업체에 `.apk`/`.ipa` 업로드(`cloud-apps` 그룹) |
 | `enable_tools` | all | 하나 이상의 그룹에 속한 숨겨진 도구 표시 |
 
-## MCP 리소스
+## MCP 리소스 {#mcp-resources}
 
 도구 외에도 서버는 실시간 세션 상태를 MCP 리소스로 노출합니다. 전체 레퍼런스는 [리소스](./mcp/resources)를 참조하세요.
 
@@ -386,17 +386,17 @@ MCP 서버는 브라우저, Electron 및 모바일 자동화를 위한 42개의 
 | `wdio://testmu/local-binary` | TestMu Tunnel 설정 안내 |
 | `wdio://testingbot/local-binary` | TestingBot Tunnel 설정 안내 |
 
-## 자동 처리
+## 자동 처리 {#automatic-handling}
 
-### 권한
+### 권한 {#permissions}
 
 기본적으로 MCP 서버는 앱 권한을 자동으로 부여하므로(`autoGrantPermissions: true`), 자동화 중에 권한 대화 상자를 수동으로 처리할 필요가 없습니다.
 
-### 시스템 알림
+### 시스템 알림 {#system-alerts}
 
 시스템 알림("알림을 허용하시겠습니까?" 등)은 기본적으로 자동 수락됩니다(`autoAcceptAlerts: true`). `autoDismissAlerts: true`를 사용하여 대신 닫도록 구성할 수 있습니다.
 
-## 전송 방식
+## 전송 방식 {#transport}
 
 기본적으로 서버는 **stdio**를 통해 실행됩니다(AI 클라이언트가 하위 프로세스로 실행). 하위 프로세스 기반 MCP를 지원하지 않는 클라이언트(llama.cpp, Codex 보안 모드)의 경우 **HTTP 전송 방식**을 사용하세요:
 
@@ -406,7 +406,7 @@ npx @wdio/mcp --http --port 3000
 
 `--allowedHosts` 및 `--allowedOrigins`를 포함한 전체 옵션은 [전송 방식](./mcp/transport)을 참조하세요.
 
-## 성능 최적화
+## 성능 최적화 {#performance-optimization}
 
 MCP 서버는 효율적인 AI 어시스턴트 통신을 위해 최적화되어 있습니다:
 
@@ -416,7 +416,7 @@ MCP 서버는 효율적인 AI 어시스턴트 통신을 위해 최적화되어 �
 -   **뷰포트 필터링**: 기본적으로 보이는 요소만 반환됩니다
 -   **페이지네이션**: 큰 요소 목록을 페이지로 나누어 응답 크기를 줄일 수 있습니다
 
-## 오류 처리
+## 오류 처리 {#error-handling}
 
 모든 도구는 견고한 오류 처리를 염두에 두고 설계되었습니다:
 
@@ -424,59 +424,59 @@ MCP 서버는 효율적인 AI 어시스턴트 통신을 위해 최적화되어 �
 -   설명적인 오류 메시지가 문제 진단에 도움을 줍니다
 -   개별 작업이 실패하더라도 세션 상태는 유지됩니다
 
-## 사용 사례
+## 사용 사례 {#use-cases}
 
-### 품질 보증
+### 품질 보증 {#quality-assurance}
 
 -   AI 기반 테스트 케이스 실행
 -   스크린샷을 활용한 시각적 회귀 테스트
 -   접근성 트리 분석을 통한 접근성 감사
 
-### 웹 스크래핑 및 데이터 추출
+### 웹 스크래핑 및 데이터 추출 {#web-scraping--data-extraction}
 
 -   복잡한 다중 페이지 흐름 탐색
 -   동적 콘텐츠에서 구조화된 데이터 추출
 -   인증 및 세션 관리 처리
 
-### 모바일 앱 테스트
+### 모바일 앱 테스트 {#mobile-app-testing}
 
 -   크로스 플랫폼 테스트 자동화(iOS + Android)
 -   온보딩 흐름 검증
 -   딥링크 및 탐색 테스트
 
-### 통합 테스트
+### 통합 테스트 {#integration-testing}
 
 -   엔드투엔드 워크플로 테스트
 -   API + UI 통합 검증
 -   다중 플랫폼 일관성 검사
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
-### 브라우저가 시작되지 않는 경우
+### 브라우저가 시작되지 않는 경우 {#browser-wont-start}
 
 -   대상 브라우저가 설치되어 있는지 확인하세요
 -   다른 프로세스가 기본 디버깅 포트(9222)를 사용하고 있지 않은지 확인하세요
 -   디스플레이 문제가 발생하면 headless 모드를 사용해 보세요
 
-### Appium 연결 실패
+### Appium 연결 실패 {#appium-connection-failed}
 
 -   Appium 서버가 실행 중인지 확인하세요(`appium`)
 -   `appiumConfig`에서 Appium 호스트와 포트를 확인하세요
 -   적절한 드라이버가 설치되어 있는지 확인하세요(`appium driver list`)
 
-### iOS 시뮬레이터 문제
+### iOS 시뮬레이터 문제 {#ios-simulator-issues}
 
 -   Xcode가 설치되어 있고 최신 상태인지 확인하세요
 -   시뮬레이터를 사용할 수 있는지 확인하세요(`xcrun simctl list devices`)
 -   실제 기기의 경우 UDID가 올바른지 확인하세요
 
-### Android 에뮬레이터 문제
+### Android 에뮬레이터 문제 {#android-emulator-issues}
 
 -   Android SDK가 올바르게 구성되어 있는지 확인하세요
 -   에뮬레이터가 실행 중인지 확인하세요(`adb devices`)
 -   `ANDROID_HOME` 환경 변수가 설정되어 있는지 확인하세요
 
-## 리소스
+## 리소스 {#resources}
 
 -   [도구 레퍼런스](./mcp/tools) - 사용 가능한 도구의 전체 목록
 -   [리소스 레퍼런스](./mcp/resources) - 실시간 세션 상태를 위한 MCP 리소스

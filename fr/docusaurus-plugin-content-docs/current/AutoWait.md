@@ -10,7 +10,7 @@ Un élément est considéré comme interactif lorsque les conditions de [isClick
 Bien que WebdriverIO attende automatiquement que les éléments deviennent interactifs, il existe de rares cas pour lesquels vous pourriez avoir besoin d'attendre manuellement. Pour ces rares cas, nous proposons des commandes telles que [`waitForDisplayed`](/docs/api/element/waitForDisplayed).
 
 
-## Délais d'attente implicites (non recommandé)
+## Délais d'attente implicites (non recommandé) {#implicit-timeouts-not-recommended}
 
 Bien que nous ne recommandions pas leur utilisation, le protocole WebDriver propose des [délais d'attente implicites](https://w3c.github.io/webdriver/#timeouts) qui permettent de spécifier combien de temps le driver doit attendre qu'un élément apparaisse. Par défaut, ce délai est fixé à `0`, ce qui fait que le driver renvoie immédiatement une erreur `no such element` si un élément est introuvable sur la page. Augmenter ce délai à l'aide de [`setTimeout`](/docs/api/browser/setTimeout) ferait attendre le driver et augmenterait les chances que l'élément finisse par apparaître.
 

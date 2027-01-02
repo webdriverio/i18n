@@ -14,7 +14,7 @@ description: "فعّل امتداد flutter_driver في تطبيق Flutter وأ�
 المسار الموصى به من Flutter لاختبار التطبيقات الأحدث هو الحزمة `integration_test`. ومع ذلك، يتكامل Appium Flutter Driver مع الامتداد القديم `flutter_driver`، ولهذا يستخدم هذا الدليل `enableFlutterDriverExtension()`.
 :::
 
-### إعداد `pubspec.yaml`
+### إعداد `pubspec.yaml` {#configuring-pubspecyaml}
 
 أضف `flutter_driver` ضمن `dev_dependencies` في ملف `pubspec.yaml` الخاص بمشروع Flutter:
 
@@ -32,7 +32,7 @@ dev_dependencies:
 flutter pub get
 ```
 
-### تفعيل الامتداد في `main.dart`
+### تفعيل الامتداد في `main.dart` {#enabling-the-extension-in-maindart}
 
 لتشغيل خادم القياس (instrumentation server) الذي يستجيب للأوامر الصادرة من WebdriverIO، استدعِ `enableFlutterDriverExtension()` قبل `runApp`:
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### الوثائق المرجعية الرسمية
+### الوثائق المرجعية الرسمية {#official-reference-documentation}
 
 لمعرفة المزيد حول آليات كشف المكونات و`enableFlutterDriverExtension()`، راجع [مرجع Flutter API](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) الرسمي و[دليل اختبار التكامل](https://docs.flutter.dev/testing/integration-tests) الخاص بـ Flutter.

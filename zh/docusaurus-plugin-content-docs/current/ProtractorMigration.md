@@ -8,7 +8,7 @@ description: "借助 codemod，逐步将 Protractor 测试套件迁移到 Webdri
 
 虽然我们很希望能有一个完全自动化的迁移流程，但现实情况并非如此。每个人的设置都不同，使用 Protractor 的方式也各不相同。每个步骤都应被视为指导，而不是严格的逐步说明。如果您在迁移过程中遇到问题，请随时[联系我们](https://github.com/webdriverio/codemod/discussions/new)。
 
-## 设置
+## 设置 {#setup}
 
 Protractor 和 WebdriverIO 的 API 实际上非常相似，以至于大多数命令都可以通过 [codemod](https://github.com/webdriverio/codemod) 自动重写。
 
@@ -18,11 +18,11 @@ Protractor 和 WebdriverIO 的 API 实际上非常相似，以至于大多数命
 npm install jscodeshift @wdio/codemod
 ```
 
-## 策略
+## 策略 {#strategy}
 
 迁移策略有很多种。根据团队规模、测试文件数量以及迁移的紧迫程度，您可以尝试一次性转换所有测试，也可以逐个文件进行转换。鉴于 Protractor 将持续维护到 Angular 15 版本（2022 年底），您仍有足够的时间。您可以让 Protractor 和 WebdriverIO 测试同时运行，并开始使用 WebdriverIO 编写新测试。根据您的时间预算，您可以先迁移重要的测试用例，然后逐步处理那些甚至可能可以删除的测试。
 
-## 首先处理配置文件
+## 首先处理配置文件 {#first-the-config-file}
 
 安装 codemod 后，我们就可以开始转换第一个文件了。首先请查看 [WebdriverIO 的配置选项](configuration)。配置文件可能会变得非常复杂，因此只迁移必要的部分可能更为合理，其余部分可以在迁移需要特定选项的相应测试时再看如何添加。
 
@@ -38,7 +38,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/protractor ./conf.ts
 
 :::
 
-## 安装 WebdriverIO 依赖项
+## 安装 WebdriverIO 依赖项 {#install-webdriverio-dependencies}
 
 下一步是配置一个最小化的 WebdriverIO 设置，我们将在从一个框架迁移到另一个框架的过程中逐步完善它。首先，我们通过以下命令安装 WebdriverIO CLI：
 
@@ -64,13 +64,13 @@ npx wdio config
 
 在完成这个简短的问卷后，向导将安装所有必要的包并将它们保存到您的 `package.json` 中。
 
-## 迁移配置文件
+## 迁移配置文件 {#migrate-configuration-file}
 
 在得到转换后的 `conf.ts` 和新的 `wdio.conf.ts` 之后，现在是时候将配置从一个配置文件迁移到另一个配置文件了。请确保只迁移所有测试运行所必需的代码。在我们的示例中，我们迁移了钩子函数和框架超时设置。
 
 从现在开始，我们只需处理 `wdio.conf.ts` 文件，因此不再需要对原始的 Protractor 配置进行任何更改。我们可以还原这些更改，使两个框架可以并行运行，并一次迁移一个文件。
 
-## 迁移测试文件
+## 迁移测试文件 {#migrate-test-file}
 
 现在我们已准备好迁移第一个测试文件。为了从简单的开始，让我们选择一个对第三方包或其他文件（如 PageObjects）依赖较少的文件。在我们的示例中，第一个要迁移的文件是 `first-test.spec.ts`。首先创建新 WebdriverIO 配置所期望的文件目录，然后将文件移过去：
 
@@ -93,7 +93,7 @@ npx wdio run wdio.conf.ts
 
 恭喜 🥳 您刚刚迁移了第一个文件！
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 从这里开始，您可以继续逐个转换测试和页面对象。codemod 有可能在处理某些文件时失败，并出现如下错误：
 
@@ -110,6 +110,6 @@ The command "submit" is not supported in WebdriverIO. We advise to use the click
 
 对于某些 Protractor 命令，WebdriverIO 中根本没有对应的替代命令。在这种情况下，codemod 会为您提供一些重构建议。如果您经常遇到此类错误消息，请随时[提交 issue](https://github.com/webdriverio/codemod/issues/new) 并请求添加特定的转换。虽然 codemod 已经可以转换大部分 Protractor API，但仍有很大的改进空间。
 
-## 结论
+## 结论 {#conclusion}
 
 我们希望本教程能在您迁移到 WebdriverIO 的过程中为您提供一些指导。社区在与不同组织的各个团队一起测试 codemod 的同时，也在不断对其进行改进。如果您有反馈，请随时[提交 issue](https://github.com/webdriverio/codemod/issues/new)；如果您在迁移过程中遇到困难，也可以[发起讨论](https://github.com/webdriverio/codemod/discussions/new)。

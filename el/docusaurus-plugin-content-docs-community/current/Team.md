@@ -5,7 +5,7 @@ title: Ομάδα
 
 Η ανάπτυξη του WebdriverIO καθοδηγείται από μια αφοσιωμένη ομάδα προγραμματιστών και SDET από διάφορες εταιρείες καθώς και από συνεισφορές ανθρώπων από όλο τον κόσμο.
 
-## Τεχνική Καθοδηγητική Επιτροπή
+## Τεχνική Καθοδηγητική Επιτροπή {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ title: Ομάδα
     Ανώτερος Αρχιτέκτονας Λύσεων <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## Συνεργάτες Έργου
+## Συνεργάτες Έργου {#project-collaborators}
 
 <Card
     name="Baruch Velez"

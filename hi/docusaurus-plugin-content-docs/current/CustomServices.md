@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## सशर्त Worker सर्विसेज़
+## सशर्त Worker सर्विसेज़ {#conditional-worker-services}
 
 एक सर्विस यह तय कर सकती है कि उसके worker कोड की किसी टेस्ट रन या किसी विशेष worker के लिए आवश्यकता है या नहीं। इसके लिए दो वैकल्पिक जाँचें हैं:
 
@@ -144,7 +144,7 @@ export default class CustomWorkerService {
 
 यदि कोई भी जाँच throw या reject करती है, तो सर्विस इनिशियलाइज़ेशन एक ऐसी त्रुटि के साथ विफल हो जाता है जो सर्विस की पहचान बताती है। यह सर्विस hooks द्वारा throw की गई त्रुटियों से भिन्न है, जिनका वर्णन नीचे किया गया है।
 
-## सर्विस त्रुटि प्रबंधन
+## सर्विस त्रुटि प्रबंधन {#service-error-handling}
 
 किसी सर्विस hook के दौरान throw की गई Error लॉग की जाएगी जबकि runner चलता रहेगा। यदि आपकी सर्विस में कोई hook test runner के setup या teardown के लिए महत्वपूर्ण है, तो runner को रोकने के लिए `webdriverio` पैकेज से expose किए गए `SevereServiceError` का उपयोग किया जा सकता है।
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 `beforeTest` और `afterTest` hooks में एक `SevereServiceError` runner के बजाय वर्तमान टेस्ट को विफल करता है, और runner अगले टेस्ट के साथ जारी रहता है। यह Node.js में चलाए गए Mocha और Jasmine टेस्ट पर लागू होता है; [browser runner](./Runner.md#browser-runner) के साथ त्रुटि केवल लॉग की जाती है।
 
-## मॉड्यूल से सर्विस Import करें
+## मॉड्यूल से सर्विस Import करें {#import-service-from-module}
 
 अब इस सर्विस का उपयोग करने के लिए बस इसे `services` प्रॉपर्टी को असाइन करना है।
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## NPM पर सर्विस प्रकाशित करें
+## NPM पर सर्विस प्रकाशित करें {#publish-service-on-npm}
 
 WebdriverIO समुदाय द्वारा सर्विसेज़ को उपयोग करना और खोजना आसान बनाने के लिए, कृपया इन अनुशंसाओं का पालन करें:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### प्रकाशित सर्विस को WDIO CLI और Docs में जोड़ें
+### प्रकाशित सर्विस को WDIO CLI और Docs में जोड़ें {#add-published-service-to-wdio-cli-and-docs}
 
 हम हर उस नए प्लगइन की वास्तव में सराहना करते हैं जो अन्य लोगों को बेहतर टेस्ट चलाने में मदद कर सकता है! यदि आपने ऐसा कोई प्लगइन बनाया है, तो कृपया इसे आसानी से खोजे जाने योग्य बनाने के लिए हमारे CLI और docs में जोड़ने पर विचार करें।
 

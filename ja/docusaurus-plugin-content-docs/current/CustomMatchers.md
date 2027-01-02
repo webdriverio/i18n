@@ -18,7 +18,7 @@ Jasmine フレームワークでは、テストが実行される前に、スペ
 
 :::
 
-## カスタムブラウザマッチャー
+## カスタムブラウザマッチャー {#custom-browser-matchers}
 
 カスタムブラウザマッチャーを登録するには、スペックファイル内で直接、または `wdio.conf.js` の `before` フックなどの一部として、`expect` オブジェクトの `extend` を呼び出します：
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## カスタム要素マッチャー
+## カスタム要素マッチャー {#custom-element-matchers}
 
 カスタムブラウザマッチャーと同様に、要素マッチャーにも違いはありません。以下は、要素の aria-label をアサートするカスタムマッチャーを作成する方法の例です：
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## TypeScript サポート
+## TypeScript サポート {#typescript-support}
 
 TypeScript を使用している場合、カスタムマッチャーの型安全性を確保するためにもう 1 つの手順が必要です。カスタムマッチャーで `Matcher` インターフェースを拡張することで、すべての型の問題が解消されます：
 

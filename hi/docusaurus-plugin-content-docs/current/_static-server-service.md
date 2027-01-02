@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 कुछ प्रोजेक्ट केवल फ्रंट-एंड एसेट्स हैं, और स्टेटिक सर्वर से अधिक पर नहीं चलते हैं। यह सेवा आपको परीक्षण के दौरान स्टेटिक फाइल सर्वर चलाने में मदद करती है।
 
-## इंस्टॉलेशन
+## इंस्टॉलेशन {#installation}
 
 सबसे आसान तरीका है `@wdio/static-server-service` को अपने `package.json` में `devDependency` के रूप में जोड़ना, इसके माध्यम से:
 
@@ -19,7 +19,7 @@ npm install @wdio/static-server-service --save-dev
 
 `WebdriverIO` को कैसे इंस्टॉल करें, इस पर निर्देश [यहां](https://webdriver.io/docs/gettingstarted) मिल सकते हैं।
 
-## कॉन्फिगरेशन
+## कॉन्फिगरेशन {#configuration}
 
 स्टेटिक सर्वर सेवा का उपयोग करने के लिए, अपनी सेवा सरणी में `static-server` जोड़ें:
 
@@ -32,9 +32,9 @@ export const config = {
 };
 ```
 
-## विकल्प
+## विकल्प {#options}
 
-### `folders` (आवश्यक)
+### `folders` (आवश्यक) {#folders-required}
 
 फोल्डर पथों और माउंट पॉइंट्स की सरणी।
 
@@ -59,7 +59,7 @@ export const config = {
  };
 ```
 
-### `port`
+### `port` {#port}
 
 सर्वर को बाइंड करने के लिए पोर्ट।
 
@@ -67,7 +67,7 @@ export const config = {
 
 डिफ़ॉल्ट: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 मिडलवेयर ऑब्जेक्ट्स की सरणी। इन्हें कॉन्फ़िग में लोड और इंस्टैंटिएट करें, और स्टेटिक सर्वर को उपयोग करने के लिए उन्हें पास करें।
 

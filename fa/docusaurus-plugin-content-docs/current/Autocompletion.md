@@ -4,7 +4,7 @@ title: تکمیل خودکار
 description: "تکمیل خودکار و مستندات درون‌خطی API را برای دستورات WebdriverIO در IntelliJ، WebStorm و Visual Studio Code دریافت کنید."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 تکمیل خودکار به‌صورت پیش‌فرض در IDEA و WebStorm کار می‌کند.
 
@@ -20,7 +20,7 @@ description: "تکمیل خودکار و مستندات درون‌خطی API ر
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code معمولاً پشتیبانی از نوع‌ها را به‌طور خودکار یکپارچه کرده است و نیازی به انجام کاری نیست.
 

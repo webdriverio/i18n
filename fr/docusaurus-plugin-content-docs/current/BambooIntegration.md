@@ -45,7 +45,7 @@ Les rapports seront similaires pour tous les frameworks et vous pouvez utiliser 
 
 À ce stade, nous supposons que vos tests sont écrits, que les résultats sont générés dans le dossier ```./testresults/```, et que votre Bamboo est opérationnel.
 
-## Intégrer vos tests dans Bamboo
+## Intégrer vos tests dans Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Ouvrez votre projet Bamboo
     > Créez un nouveau plan, liez votre dépôt (assurez-vous qu'il pointe toujours vers la version la plus récente de votre dépôt) et créez vos étapes (stages)
@@ -72,15 +72,15 @@ Les rapports seront similaires pour tous les frameworks et vous pouvez utiliser 
 
 Une fois cette *science de haut vol* terminée, activez le plan et exécutez-le. Votre résultat final ressemblera à ceci :
 
-## Test réussi
+## Test réussi {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Test échoué
+## Test échoué {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Échoué puis corrigé
+## Échoué puis corrigé {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

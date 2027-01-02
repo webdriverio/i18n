@@ -6,7 +6,7 @@ description: "Настройка браузерного раннера Webdriver
 
 [Vue.js](https://vuejs.org/) — это доступный, производительный и универсальный фреймворк для создания пользовательских веб-интерфейсов. Вы можете тестировать компоненты Vue.js непосредственно в реальном браузере с помощью WebdriverIO и его [браузерного раннера](/docs/runner#browser-runner).
 
-## Настройка
+## Настройка {#setup}
 
 Чтобы настроить WebdriverIO в вашем проекте Vue.js, следуйте [инструкциям](/docs/component-testing#set-up) в нашей документации по компонентному тестированию. Обязательно выберите `vue` в качестве пресета в параметрах раннера, например:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## Написание тестов
+## Написание тестов {#writing-tests}
 
 Предположим, у вас есть следующий компонент Vue.js:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Полный пример набора компонентных тестов WebdriverIO для Vue.js можно найти в нашем [репозитории примеров](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
 
-## Тестирование асинхронных компонентов во Vue3
+## Тестирование асинхронных компонентов во Vue3 {#testing-async-components-in-vue3}
 
 Если вы используете Vue v3 и тестируете [асинхронные компоненты](https://vuejs.org/guide/built-ins/suspense.html#async-setup), например такой:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Тестирование компонентов Vue в Nuxt
+## Тестирование компонентов Vue в Nuxt {#testing-vue-components-in-nuxt}
 
 Если вы используете веб-фреймворк [Nuxt](https://nuxt.com/), WebdriverIO автоматически включит функцию [автоимпорта](https://nuxt.com/docs/guide/concepts/auto-imports), что упрощает тестирование ваших компонентов Vue и страниц Nuxt. Однако любые [модули Nuxt](https://nuxt.com/modules), которые вы можете определить в своей конфигурации и которым требуется контекст приложения Nuxt, не поддерживаются.
 
@@ -229,7 +229,7 @@ WebdriverIO также предоставляет сервис для запус
 
 :::
 
-### Мокирование встроенных composables
+### Мокирование встроенных composables {#mocking-built-in-composables}
 
 Если ваш компонент использует нативный composable Nuxt, например [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO автоматически замокирует эти функции и позволит вам изменять их поведение или выполнять проверки с ними, например:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### Работа со сторонними composables
+### Работа со сторонними composables {#handling-3rd-party-composables}
 
 Все [сторонние модули](https://nuxt.com/modules), расширяющие возможности вашего проекта Nuxt, не могут быть замокированы автоматически. В таких случаях их нужно мокировать вручную. Например, если ваше приложение использует плагин-модуль [Supabase](https://nuxt.com/modules/supabase):
 

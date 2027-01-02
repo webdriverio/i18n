@@ -5,7 +5,7 @@ description: "@wdio/cli இன் run, repl, install மற்றும் confi
 ---
 இந்தப் பாய்வு வரைபடம் @wdio/cli இன் run, repl, config மற்றும் install கட்டளைகளின் உயர்நிலை மேலோட்டத்தை வழங்குகிறது.
 
-## CLI args-ஐப் பகுப்பாய்வு செய்தல்
+## CLI args-ஐப் பகுப்பாய்வு செய்தல் {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## `run` கட்டளை
+## `run` கட்டளை {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## `repl`, `install`, மற்றும் `config` கட்டளைகள்
+## `repl`, `install`, மற்றும் `config` கட்டளைகள் {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

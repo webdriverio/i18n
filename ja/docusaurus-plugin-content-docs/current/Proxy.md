@@ -9,11 +9,11 @@ description: "テストとドライバー間、またはブラウザとインタ
 - テストスクリプトとブラウザドライバー（またはWebDriverエンドポイント）間の接続
 - ブラウザとインターネット間の接続
 
-## ドライバーとテスト間のプロキシ
+## ドライバーとテスト間のプロキシ {#proxy-between-driver-and-test}
 
 会社にすべての送信リクエスト用の企業プロキシ（例：`http://my.corp.proxy.com:9090`）がある場合、WebdriverIOがそのプロキシを使用するように設定する方法は2つあります：
 
-### オプション1：環境変数を使用する（推奨）
+### オプション1：環境変数を使用する（推奨） {#option-1-using-environment-variables-recommended}
 
 WebdriverIO v9.12.0以降では、標準のプロキシ環境変数を設定するだけで済みます：
 
@@ -26,11 +26,11 @@ export NO_PROXY=localhost,127.0.0.1,.internal.domain
 
 その後、通常どおりテストを実行します。WebdriverIOはこれらの環境変数を自動的にプロキシ設定に使用します。
 
-### オプション2：undiciのsetGlobalDispatcherを使用する
+### オプション2：undiciのsetGlobalDispatcherを使用する {#option-2-using-undicis-setglobaldispatcher}
 
 より高度なプロキシ設定が必要な場合や、プログラムで制御する必要がある場合は、undiciの`setGlobalDispatcher`メソッドを使用できます：
 
-#### undiciのインストール
+#### undiciのインストール {#install-undici}
 
 ```bash npm2yarn
 npm install undici@8 --save-dev
@@ -38,7 +38,7 @@ npm install undici@8 --save-dev
 
 v10以降、WebdriverIOは`undici` 8を使用しています。`undici` 6、または7.27より古い`undici` 7で設定されたディスパッチャーは認識されません。その場合、リクエストはエラーなしにプロキシをスキップします。
 
-#### 設定ファイルにundiciのsetGlobalDispatcherを追加する
+#### 設定ファイルにundiciのsetGlobalDispatcherを追加する {#add-undici-setglobaldispatcher-to-your-config-file}
 
 設定ファイルの先頭に次のrequire文を追加します。
 
@@ -55,14 +55,14 @@ export const config = {
 
 プロキシの設定に関する詳細情報は[こちら](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md)で確認できます。
 
-### どの方法を使用すべきか？
+### どの方法を使用すべきか？ {#which-method-should-i-use}
 
 - **環境変数を使用する**：さまざまなツール間で機能し、コードの変更を必要としない、シンプルで標準的なアプローチを求める場合。
 - **setGlobalDispatcherを使用する**：カスタム認証、環境ごとに異なるプロキシ設定などの高度なプロキシ機能が必要な場合や、プロキシの動作をプログラムで制御したい場合。
 
 どちらの方法も完全にサポートされており、WebdriverIOはまずグローバルディスパッチャーを確認し、なければ環境変数にフォールバックします。
 
-### Sauce Connect Proxy
+### Sauce Connect Proxy {#sauce-connect-proxy}
 
 [Sauce Connect Proxy](https://docs.saucelabs.com/secure-connections/sauce-connect-5)を使用する場合は、次のように起動します：
 
@@ -70,7 +70,7 @@ export const config = {
 sc -u $SAUCE_USERNAME -k $SAUCE_ACCESS_KEY --no-autodetect -p http://my.corp.proxy.com:9090
 ```
 
-## ブラウザとドライバーのダウンロード用プロキシ
+## ブラウザとドライバーのダウンロード用プロキシ {#proxy-for-browser-and-driver-downloads}
 
 WebdriverIOは、必要なブラウザとドライバーがまだインストールされていない場合、それらをダウンロードします。
 
@@ -90,7 +90,7 @@ WebdriverIOは、必要なブラウザとドライバーがまだインストー
 
   WebdriverIOは`proxy-agent`を自動的にインストールしません。その依存関係ツリーに修正されていないセキュリティアドバイザリが存在するためです。プロキシ変数が設定されていて、どちらのオプションも有効になっていない場合、WebdriverIOは最初のダウンロードの前に警告をログに出力します。
 
-## ブラウザとインターネット間のプロキシ
+## ブラウザとインターネット間のプロキシ {#proxy-between-browser-and-internet}
 
 ブラウザとインターネット間の接続をトンネリングするために、プロキシを設定することができます。これは、例えば[BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy)のようなツールでネットワーク情報やその他のデータをキャプチャする際に役立ちます。
 

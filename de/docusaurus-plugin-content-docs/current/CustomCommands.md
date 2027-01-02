@@ -6,9 +6,9 @@ description: "Fügen Sie mit addCommand eigene Browser- und Element-Befehle hinz
 
 Wenn Sie die `browser`-Instanz mit Ihren eigenen Befehlen erweitern möchten, steht Ihnen die Browser-Methode `addCommand` zur Verfügung. Sie können Ihren Befehl asynchron schreiben, genau wie in Ihren Specs.
 
-## Parameter
+## Parameter {#parameters}
 
-### Befehlsname
+### Befehlsname {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ Ein Name, der den Befehl definiert und an den Browser- oder Element-Scope angeh�
 
 </Option>
 
-### Benutzerdefinierte Funktion
+### Benutzerdefinierte Funktion {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ Eine Funktion, die ausgeführt wird, wenn der Befehl aufgerufen wird. Der `this`
 
 </Option>
 
-### Optionen
+### Optionen {#options}
 
 Objekt mit Konfigurationsoptionen, die das Verhalten des benutzerdefinierten Befehls verändern
 
-#### Ziel-Scope
+#### Ziel-Scope {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ Flag, um den Befehl an jeden Browsing-Kontext anzuhängen: die Tabs, Fenster und
 
 </Option>
 
-#### implicitWait deaktivieren
+#### implicitWait deaktivieren {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ Flag, das festlegt, ob implizit darauf gewartet werden soll, dass das Element ex
 
 </Option>
 
-## Beispiele
+## Beispiele {#examples}
 
 Dieses Beispiel zeigt, wie man einen neuen Befehl hinzufügt, der die aktuelle URL und den Titel als ein Ergebnis zurückgibt. Der Scope (`this`) ist ein [`WebdriverIO.Browser`](/docs/api/browser)-Objekt.
 
@@ -131,7 +131,7 @@ Achten Sie darauf, den `browser`-Scope nicht mit zu vielen benutzerdefinierten B
 
 Wir empfehlen, benutzerdefinierte Logik in [Page Objects](pageobjects) zu definieren, damit sie an eine bestimmte Seite gebunden ist.
 
-### Browsing-Kontexte
+### Browsing-Kontexte {#browsing-contexts}
 
 In einer WebDriver-BiDi-Session sind ein Tab, ein Fenster und ein Frame jeweils ein `WebdriverIO.BrowsingContext`. Setzen Sie `attachToBrowsingContext` auf `true`, um allen von ihnen einen Befehl hinzuzufügen. Der Scope (`this`) ist der Kontext, auf dem der Befehl aufgerufen wurde, und `this.browser` ist der Browser, zu dem er gehört:
 
@@ -152,7 +152,7 @@ Der Befehl ist auf bereits existierenden Kontexten und auf jedem später erstell
 
 `addCommand` und `overwriteCommand` auf einem Browsing-Kontext selbst werfen einen Fehler. Registrieren Sie den Befehl auf dem Browser.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 `addCommand` funktioniert bei Multi-remote auf ähnliche Weise, mit dem Unterschied, dass der neue Befehl an die untergeordneten Instanzen weitergegeben wird. Sie müssen bei der Verwendung des `this`-Objekts aufmerksam sein, da der Multi-remote-`browser` und seine untergeordneten Instanzen unterschiedliche `this` haben.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## Typdefinitionen erweitern
+## Typdefinitionen erweitern {#extend-type-definitions}
 
 Mit TypeScript ist es einfach, WebdriverIO-Interfaces zu erweitern. Fügen Sie Ihren benutzerdefinierten Befehlen Typen wie folgt hinzu:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## Bibliotheken von Drittanbietern integrieren
+## Bibliotheken von Drittanbietern integrieren {#integrate-3rd-party-libraries}
 
 Wenn Sie externe Bibliotheken verwenden (z. B. für Datenbankaufrufe), die Promises unterstützen, ist es ein guter Ansatz, bestimmte API-Methoden mit einem benutzerdefinierten Befehl zu umschließen, um sie zu integrieren.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **Hinweis:** Das Ergebnis Ihres benutzerdefinierten Befehls ist das Ergebnis des Promises, das Sie zurückgeben.
 
-## Befehle überschreiben
+## Befehle überschreiben {#overwriting-commands}
 
 Sie können auch native Befehle mit `overwriteCommand` überschreiben.
 
@@ -326,7 +326,7 @@ Es wird nicht empfohlen, dies zu tun, da es zu unvorhersehbarem Verhalten des Fr
 
 Der grundsätzliche Ansatz ist ähnlich wie bei `addCommand`, der einzige Unterschied ist, dass das erste Argument der Befehlsfunktion die ursprüngliche Funktion ist, die Sie überschreiben möchten. Sehen Sie sich dazu die folgenden Beispiele an.
 
-### Browser-Befehle überschreiben
+### Browser-Befehle überschreiben {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Element-Befehle überschreiben
+### Element-Befehle überschreiben {#overwriting-element-commands}
 
 Das Überschreiben von Befehlen auf Element-Ebene funktioniert fast genauso. Setzen Sie `attachToElement` auf `true`:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Browsing-Kontext-Befehle überschreiben
+### Browsing-Kontext-Befehle überschreiben {#overwriting-browsing-context-commands}
 
 Setzen Sie `attachToBrowsingContext` auf `true`, um einen eingebauten oder benutzerdefinierten Befehl jedes Tabs, Fensters und Frames zu überschreiben. Der ursprüngliche Befehl ist an den Kontext gebunden, auf dem er aufgerufen wurde:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## Weitere WebDriver-Befehle hinzufügen
+## Weitere WebDriver-Befehle hinzufügen {#add-more-webdriver-commands}
 
 Wenn Sie das WebDriver-Protokoll verwenden und Tests auf einer Plattform ausführen, die zusätzliche Befehle unterstützt, die in keiner der Protokolldefinitionen in [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) definiert sind, können Sie diese manuell über das `addCommand`-Interface hinzufügen. Das `webdriver`-Paket bietet einen Befehls-Wrapper, mit dem diese neuen Endpunkte auf dieselbe Weise wie andere Befehle registriert werden können, mit denselben Parameterprüfungen und derselben Fehlerbehandlung. Um diesen neuen Endpunkt zu registrieren, importieren Sie den Befehls-Wrapper und registrieren damit einen neuen Befehl wie folgt:
 

@@ -19,7 +19,7 @@ UI5 Webアプリケーションのエンドツーエンドテストに使用さ�
 :speech_balloon: [#wdi5 slackチャンネル](https://openui5.slack.com/)は`wdi5`について友好的な好奇心駆動の話し合いの場です（[サインアップリンク](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/)）  
 :mega: アナウンスについては[Discussions](https://github.com/ui5-community/wdi5/discussions)、[@\_wdi5\_ twitterアカウント](https://twitter.com/_wdi5_)、[@\_wdi5\_ FOSStodonアカウント](https://fosstodon.org/@_wdi5_)をご覧ください  
 
-## 運営委員会
+## 運営委員会 {#steering-committee}
 
 `wdi5`は、ツールの戦略と次のステップを決定する素晴らしい人々のグループによって管理されています（姓のアルファベット順）：
 
@@ -31,7 +31,7 @@ UI5 Webアプリケーションのエンドツーエンドテストに使用さ�
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### 元委員会メンバー
+### 元委員会メンバー {#former-committee-members}
 
 私たちの旅に同行してくれてありがとうございます！🏅
 
@@ -39,7 +39,7 @@ UI5 Webアプリケーションのエンドツーエンドテストに使用さ�
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - 2022年7月〜2022年10月
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - 2022年10月〜2023年10月
 
-## クレジット
+## クレジット {#credits}
 
 インフラを提供してくれた:raised_hands:：
 
@@ -48,7 +48,7 @@ UI5 Webアプリケーションのエンドツーエンドテストに使用さ�
 
 (ping back to <a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>)
 
-## ライセンス
+## ライセンス {#license}
 
 この作品はApache 2.0とDerived Beer-ware 🍺 Licenseのデュアルライセンスです。公式のライセンスはApache 2.0ですが、最終的にはこの作品を使用する場合、どちらか一方を選ぶことができます。
 

@@ -6,7 +6,7 @@ description: "خودکارسازی برنامه‌های بومی macOS با Web
 
 WebdriverIO می‌تواند هر برنامه دلخواه MacOS را با استفاده از [Appium](https://appium.io/) خودکارسازی کند. تنها چیزی که نیاز دارید این است که [XCode](https://developer.apple.com/xcode/) روی سیستم شما نصب باشد، Appium و [Mac2 Driver](https://appium.github.io/appium-mac2-driver/) به‌عنوان وابستگی نصب شده باشند و capabilities صحیح تنظیم شده باشند.
 
-## شروع به کار
+## شروع به کار {#getting-started}
 
 برای ایجاد یک پروژه جدید WebdriverIO، دستور زیر را اجرا کنید:
 
@@ -22,7 +22,7 @@ npm create wdio@latest ./
 
 همین 🎉
 
-## مثال
+## مثال {#example}
 
 یک تست ساده که برنامه Calculator را باز می‌کند، یک محاسبه انجام می‌دهد و نتیجه آن را بررسی می‌کند، می‌تواند به این شکل باشد:
 
@@ -40,6 +40,6 @@ describe('My Login application', () => {
 
 __نکته:__ برنامه ماشین‌حساب در ابتدای جلسه به‌طور خودکار باز شد، زیرا `'appium:bundleId': 'com.apple.calculator'` به‌عنوان گزینه capability تعریف شده بود. شما می‌توانید در هر زمانی در طول جلسه بین برنامه‌ها جابه‌جا شوید.
 
-## اطلاعات بیشتر
+## اطلاعات بیشتر {#more-information}
 
 برای کسب اطلاعات درباره جزئیات تست روی MacOS، توصیه می‌کنیم پروژه [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) را بررسی کنید.

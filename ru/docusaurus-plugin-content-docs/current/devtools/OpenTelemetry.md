@@ -8,7 +8,7 @@ description: "Отправка результатов тестов DevTools в �
 
 Пакет экспортирует данные по стандартному OTLP/HTTP, поэтому работает с любым OTLP-бэкендом. В примере используется Grafana с Tempo.
 
-## Установка
+## Установка {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` — необязательная peer-зависимость `@wdio/devtools-service` с диапазоном версий `>=1.0.0 <2`. Для опции `otel` требуется `@wdio/devtools-service` версии 11.5.0 или новее. Если `@wdio/opentelemetry` не установлен, при заданной опции `otel` в лог выводится `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`, и запуск продолжается.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Задайте опцию сервиса `otel`. Она работает в режимах `mode: 'trace'` и `mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - Неудачная отправка или отправка с превышением времени ожидания лишь выводит предупреждение. Код завершения запуска не меняется.
 - В режиме `mode: 'live'` опция игнорируется с предупреждением `otel is ignored in live mode; use trace or telemetry`.
 
-### Режим телеметрии
+### Режим телеметрии {#telemetry-mode}
 
 `mode: 'telemetry'` записывает манифест артефактов без zip-архивов. Вы получаете корневой спан для каждой попытки, без спанов действий и без `devtools.failed_action`. Используйте этот режим, когда вам нужны только результаты. `traceZips` в нём не действует, и сервис выводит предупреждение `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## Настройка коллектора
+## Настройка коллектора {#configure-the-collector}
 
 Коллектор настраивается стандартными переменными OpenTelemetry, которые читаются из `process.env`:
 
@@ -74,7 +74,7 @@ npx wdio run wdio.conf.ts
 
 Если у процесса, запускающего тесты, есть переменная `TRACEPARENT` (её может задать задача CI), каждая попытка присоединяется к этому трейсу как дочерний элемент спана CI, так что вся задача становится одним трейсом. Некорректный `TRACEPARENT` логируется и игнорируется.
 
-## Nightwatch и Selenium
+## Nightwatch и Selenium {#nightwatch-and-selenium}
 
 Ни в одном из них нет опции `otel`. Запишите манифест во время запуска, а затем отправьте его с помощью CLI.
 
@@ -113,7 +113,7 @@ Glob также захватывает манифесты, оставшиеся 
 Query-параметры базового URL экспортируются в каждом атрибуте `devtools.artifact.url`. Используйте токен с областью действия на контейнер, а не предподписанный URL для отдельного объекта, который не может быть базовым. Отправка не добавляет собственного маскирования: текст спанов маскируется только там, где его уже покрыли `maskInputs` и `secrets` в манифесте и zip-архивах. Экспортируются: сообщения упавших тестов и упавших действий, заголовок и селектор каждого действия (с `traceZips` / `--trace-zips`), пути неудавшихся запросов и текст консоли (с `--console-messages`). Любой, у кого есть доступ к бакету, может скачать его zip-архивы без учётных данных. Zip-архивы содержат то, что вводилось и отображалось во время запуска, а `maskInputs` и `secrets` маскируют только то, что они покрывают ([Маскирование секретов](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## Попробуйте локально
+## Попробуйте локально {#try-it-locally}
 
 [Пример o11y](https://github.com/webdriverio/devtools/tree/main/examples/o11y) в репозитории devtools запускает весь стек. Из его папки выполните:
 
@@ -129,7 +129,7 @@ docker compose up -d
 
 Откройте дашборд «WebdriverIO DevTools - Test Results». Его панели: Results by status, Test executions, Failures, Flaky (только повторы внутри процесса), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) и Test results. Столбец Replay открывает zip-архивы по адресу из переменной `player_base`, которая по умолчанию равна `https://trace.webdriver.io`. Панель Flaky учитывает каждый тест, прошедший после повтора, включая перезапуски `specFileRetries`, несмотря на то что в её заголовке и описании указано «только внутри процесса». Установите временной диапазон дашборда на время выполнения тестов; по умолчанию это последние 6 часов.
 
-## Устранение неполадок
+## Устранение неполадок {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: установите пакет. См. [Установка](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: увеличьте `pushTimeoutMs` или проверьте коллектор. Повторная отправка снова передаёт весь набор.
@@ -137,7 +137,7 @@ docker compose up -d
 - `wdio-otel: export failed: ...`: CLI не смог экспортировать спаны, то есть коллектор не принял пакет. Исправьте коллектор и повторите отправку.
 - `Could not open the trace URL: Only https URLs can be opened`: zip находится в бакете по `http`. Используйте бакет с `https` или скачайте zip локально.
 
-## Справочник
+## Справочник {#reference}
 
 Таблица атрибутов приведена в [README пакета](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). Эти ключи наиболее полезны при запросах по запускам:
 

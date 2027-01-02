@@ -18,16 +18,16 @@ Po zakończeniu pierwszego uruchomienia testów kliknij dowolny przypadek testow
 - **Przewijalna historia** - Przeglądaj dowolny moment wykonania testu
 - **Tryb obserwowania** - Przy `wdio run wdio.conf.ts --watch` każdy przebieg po zmianie pliku spec raportuje do tego samego dashboardu: ponowne uruchomienie dołącza do sesji przeglądarki pozostawionej otwartej przez ostatni przebieg i jest wyświetlane jako nowy przebieg
 
-## Demo
+## Demo {#demo}
 
-### ▶️ Test Runner
+### ▶️ Test Runner {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Ponowne uruchamianie testów
+### 🛠️ Ponowne uruchamianie testów {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Zatrzymywanie Test Runnera
+### 🛑 Zatrzymywanie Test Runnera {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ Akcje, migawki i logi komend
+### ⚡ Akcje, migawki i logi komend {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

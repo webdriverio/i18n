@@ -45,7 +45,7 @@ module.exports = {
 
 К этому моменту мы предполагаем, что ваши тесты уже написаны, результаты генерируются в папке ```./testresults/```, а ваш Bamboo запущен и работает.
 
-## Интеграция тестов в Bamboo
+## Интеграция тестов в Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Откройте свой проект в Bamboo
     > Создайте новый план, подключите свой репозиторий (убедитесь, что он всегда указывает на самую новую версию вашего репозитория) и создайте стадии
@@ -72,15 +72,15 @@ module.exports = {
 
 Когда вся эта *ракетная наука* будет позади, включите план и запустите его. Итоговый результат будет выглядеть так:
 
-## Успешный тест
+## Успешный тест {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Проваленный тест
+## Проваленный тест {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Проваленный и исправленный
+## Проваленный и исправленный {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

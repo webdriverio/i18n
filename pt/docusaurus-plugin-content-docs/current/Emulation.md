@@ -23,7 +23,7 @@ Um navegador que não implementa um comando rejeita a chamada com seu próprio e
 
 `emulate` retorna uma função que limpa aquele escopo. [`browser.restore()`](/docs/api/browser/restore) limpa todos os escopos ativos, ou os escopos que você listar.
 
-## Geolocalização
+## Geolocalização {#geolocation}
 
 Altere a geolocalização do navegador para uma área específica, por exemplo:
 
@@ -48,7 +48,7 @@ Para fazer a página falhar ao ler uma posição:
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Esquema de cores e outros recursos de mídia
+## Esquema de cores e outros recursos de mídia {#color-scheme-and-other-media-features}
 
 Altere o recurso de mídia `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` é um comando diferente. Ele define o tema de cores forçadas (`'light'` ou `'dark'`), não o recurso de mídia `forced-colors`. Esse recurso de mídia permanece em `media` como `forcedColors: 'none' | 'active'`.
 
-## User Agent
+## User Agent {#user-agent}
 
 Altere o user agent do navegador via:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Esta é a substituição de user agent do próprio navegador. Não é uma propriedade `navigator.userAgent` modificada. Os fornecedores de navegadores estão progressivamente descontinuando o User Agent.
 
-## Estado online
+## Estado online {#online-state}
 
 Coloque o contexto de navegação offline:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` envia `emulation.setNetworkConditions` com `{ type: 'offline' }`. Fetch, WebSocket e WebTransport falham, e o [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) acompanha. `true`, assim como restaurar o escopo, limpa a condição. Taxa de transferência e latência permanecem em [`throttleNetwork`](/docs/api/browser/throttleNetwork). As condições de rede do BiDi suportam apenas offline.
 
-## Localidade, fuso horário e toque
+## Localidade, fuso horário e toque {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` é uma tag BCP 47. `timezone` é um nome IANA ou um deslocamento como `+02:00`. `touch` é `maxTouchPoints` e deve ser um inteiro `>= 1`. Restaurar `touch` limpa a substituição. Não é possível definir `0`.
 
-## Tela, orientação e layout
+## Tela, orientação e layout {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` aceita apenas `true`. O valor da especificação é `true | null`, então não existe `false`. Restaurar o limpa. `textLayout` aceita apenas `'mobile'`. `scripting` só pode ser desabilitado. A especificação não permite forçar a ativação de scripts. `scrollbar` é `'classic'` ou `'overlay'`.
 
-## Relógio
+## Relógio {#clock}
 
 Você pode modificar o relógio do sistema do navegador usando o comando [`emulate`](/docs/emulation). Ele substitui funções globais nativas relacionadas ao tempo, permitindo que sejam controladas de forma síncrona via `clock.tick()` ou pelo objeto clock retornado. Isso inclui o controle de:
 
@@ -132,7 +132,7 @@ Você pode modificar o relógio do sistema do navegador usando o comando [`emula
 
 O relógio começa na época unix (timestamp 0). Isso significa que, quando você instancia um novo Date em sua aplicação, ele terá a data de 1º de janeiro de 1970 se você não passar nenhuma outra opção para o comando `emulate`.
 
-##### Exemplo
+##### Exemplo {#example}
 
 Ao chamar `browser.emulate('clock', { ... })`, as funções globais serão imediatamente sobrescritas para a página atual, assim como para todas as páginas seguintes, por exemplo:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Dispositivo
+## Dispositivo {#device}
 
 O comando `emulate` também suporta a emulação de um determinado dispositivo móvel ou desktop. Isso não deve, de forma alguma, ser usado para testes mobile, pois os motores de navegadores desktop diferem dos mobile. Isso só deve ser usado se sua aplicação oferecer um comportamento específico para tamanhos de viewport menores.
 

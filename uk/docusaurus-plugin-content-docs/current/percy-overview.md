@@ -3,7 +3,7 @@ id: percy-overview
 title: Розкриття можливостей Percy - Огляд 
 ---
 
-## Introduction
+## Introduction {#introduction}
 
 [Percy](https://percy.io/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) - це універсальна платформа для візуального тестування та перевірки. Вона робить знімки екрану, порівнює їх з базовими зображеннями та виділяє візуальні зміни. Завдяки розширеному візуальному покриттю, команди можуть впевнено розгортати зміни коду з кожним комітом.
 
@@ -16,11 +16,11 @@ WebdriverIO підтримує кросбраузерне візуальне т�
 - Співпраця: Покращує співпрацю між розробниками, дизайнерами та QA-командами, надаючи візуальне представлення змін.
 - Запобігання регресії: Запобігає виникненню небажаних візуальних регресій.
 
-## How does Percy work?
+## How does Percy work? {#how-does-percy-work}
 
 Percy порівнює нові знімки з відповідними базовими, щоб виявити візуальні зміни. Percy керує вибором базових зображень для різних гілок, тому ваші тести завжди актуальні. Якщо виявлено візуальні зміни, Percy виділяє та групує відмінності для вашого перегляду.
 
-## Next steps
+## Next steps {#next-steps}
 
 - [Use Percy for web applications](https://webdriver.io/docs/visual-testing/integrate-with-percy)
 - [Use App Percy for mobile applications](https://webdriver.io/docs/visual-testing/integrate-with-app-percy)

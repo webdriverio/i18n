@@ -8,11 +8,11 @@ Trình phát `show-trace` mở bất kỳ trace nào được tạo trong [Trace
 
 Trình phát này cũng chạy dưới dạng một trang web tại [trace.webdriver.io](https://trace.webdriver.io), không cần cài đặt gì; xem [Trình phát được lưu trữ](#hosted-player).
 
-## Demo
+## Demo {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` — trình phát chính chủ
+## `show-trace` — trình phát chính chủ {#show-trace--the-first-party-player}
 
 Mở một trace trong giao diện DevTools:
 
@@ -34,7 +34,7 @@ Bin `show-trace` đi kèm với mỗi adapter (`@wdio/devtools-service`, `@wdio/
 
 > Chấp nhận các tệp `.zip`, hoặc các thư mục để tìm kiếm chúng; hãy nén trace dạng `ndjson-directory` trước, hoặc mở nó trong một viewer tương thích khác. Các phím tắt tương tự cũng hoạt động trong dashboard trực tiếp (`←`/`→` duyệt danh sách lệnh, `?` hiển thị trợ giúp).
 
-### Mở toàn bộ một lần chạy
+### Mở toàn bộ một lần chạy {#opening-a-whole-run}
 
 Với [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity), mỗi test ghi `trace.zip` riêng, vì vậy một lần chạy là một thư mục chứa các tệp đó. Hãy đưa cho `show-trace` thư mục đó, hoặc nhiều tệp zip, và player sẽ liệt kê mọi trace bên cạnh timeline: mỗi test một hàng kèm kết quả của nó, các test thất bại được xếp trước, sau đó theo thứ tự chúng đã chạy. Chọn một hàng sẽ phát trace đó mà không cần tải lại (`↑`/`↓` di chuyển giữa các hàng, `Enter` mở một hàng).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - Tệp zip không ghi lại trạng thái test, nên kết quả được đọc từ chính trace: **failed** khi một action hoặc step trong đó thất bại, **passed** khi nó có chứa action và không action nào thất bại, **unknown** khi nó không chứa action nào. Một assertion không ghi lại hàng nào (API `expect` của Nightwatch, hoặc một `expect` mà spec import từ `@jest/globals` thay vì dùng bản global của jest) có thể khiến một test thất bại trong khi trace của nó vẫn hiển thị là passed.
 - Khi mở một tệp zip duy nhất, nó sẽ mở y như trước, không có danh sách.
 
-### Mở một trace do người khác ghi
+### Mở một trace do người khác ghi {#opening-a-trace-someone-else-recorded}
 
 Một trace được phát lại không chạy bất kỳ script nào. Trang mà trace đã ghi lại được hiển thị trong một frame sandbox, và các script, inline event handler, `srcdoc` cùng URL `javascript:` của nó đều bị loại bỏ ở mỗi lần cập nhật, trong cả `show-trace` lẫn dashboard trực tiếp, vì vậy có thể mở trace của người khác một cách an toàn. Stylesheet và font của trang được phát lại từ trace khi trace có lưu chúng (`traceResources`, bật theo mặc định); hình ảnh, cùng các stylesheet mà trace không lưu, vẫn được tải từ trang web đang được kiểm thử.
 
 Tuy vậy, mở một trace vẫn là mở bản ghi của lần chạy đó: nó chứa mọi thứ mà lần chạy đã hiển thị hoặc đã nhập (xem [Hạn chế của Trace Mode](/docs/devtools/limitations)).
 
-### Tính năng của Trace player
+### Tính năng của Trace player {#trace-player-features}
 
 Không chỉ đi qua từng frame tĩnh, player còn tái dựng và đối chiếu chéo lần chạy:
 
@@ -76,7 +76,7 @@ Không chỉ đi qua từng frame tĩnh, player còn tái dựng và đối chi�
 - **Mở trace không đáng tin cậy vẫn an toàn.** Trace của người khác không chạy script nào: trang được phát lại của nó được hiển thị mà không có bất kỳ script nào, trong trình phát được lưu trữ cũng như trong `show-trace` và dashboard trực tiếp.
 - **Style lấy từ archive.** Trang được phát lại lấy stylesheet và font từ trace và tải hình ảnh từ trang web đang được kiểm thử, giống như trong `show-trace`. Từ một trang `https`, trình duyệt chặn các hình ảnh `http` và mọi stylesheet mà trace không lưu, vì vậy trace của một trang web `http` được ghi với `traceResources: 'none'` có thể hiển thị không có style trong trình phát được lưu trữ nhưng hiển thị đầy đủ trong `show-trace`.
 
-### Mở trace từ một URL
+### Mở trace từ một URL {#opening-a-trace-from-a-url}
 
 Thêm `?trace=<url>` để tải xuống một tệp zip và mở nó, nhờ đó một CI job hoặc một báo cáo lỗi có thể liên kết thẳng đến trace:
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 Tệp zip đã tải xuống sau đó được phân tích trong tab giống như một tệp được chọn và không được gửi đi đâu cả.
 
-## Liên kết
+## Liên kết {#links}
 
 Phần địa chỉ sau `#` chỉ định một vị trí trong trace, trong trình phát được lưu trữ cũng như trong `show-trace`:
 
@@ -107,7 +107,7 @@ Player cập nhật lại địa chỉ khi bạn chọn action và tab, mà khô
 
 Khi mở một trace, tab phía dưới mà bạn mở gần nhất được giữ nguyên thay vì chuyển sang **Log**; `tab=` của liên kết được ưu tiên hơn. Sau đó, việc chọn một action sẽ hiển thị chi tiết của nó trong **Log**.
 
-## Các trace viewer khác
+## Các trace viewer khác {#other-trace-viewers}
 
 Vì artifact sử dụng một định dạng lưu trữ trace-viewer chuẩn và có tính di động, cùng tệp `.zip` (hoặc thư mục) đó cũng mở được trong các **trace viewer độc lập** tương thích, và — nhờ dùng chung định dạng đó — bên trong **trace viewer nhúng của báo cáo Allure** (Allure ≥ 2.35). Chúng hiển thị:
 - Timeline các action kèm thời gian

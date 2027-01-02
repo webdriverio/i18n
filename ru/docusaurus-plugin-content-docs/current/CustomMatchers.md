@@ -18,7 +18,7 @@ WebdriverIO использует библиотеку утверждений [`e
 
 :::
 
-## Пользовательские матчеры для браузера
+## Пользовательские матчеры для браузера {#custom-browser-matchers}
 
 Чтобы зарегистрировать пользовательский матчер для браузера, вызовите `extend` у объекта `expect` либо непосредственно в файле спецификации, либо, например, в хуке `before` в вашем `wdio.conf.js`:
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## Пользовательские матчеры для элементов
+## Пользовательские матчеры для элементов {#custom-element-matchers}
 
 Матчеры для элементов ничем не отличаются от пользовательских матчеров для браузера. Вот пример того, как создать пользовательский матчер для проверки aria-label элемента:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## Поддержка TypeScript
+## Поддержка TypeScript {#typescript-support}
 
 Если вы используете TypeScript, требуется ещё один шаг, чтобы обеспечить типобезопасность ваших пользовательских матчеров. Если расширить интерфейс `Matcher` вашими пользовательскими матчерами, все проблемы с типами исчезнут:
 

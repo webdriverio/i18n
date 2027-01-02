@@ -8,7 +8,7 @@ description: "Thêm các lần quét khả năng truy cập tự động vào c�
 
 Bạn có thể dễ dàng tích hợp các bài kiểm thử khả năng truy cập vào bộ kiểm thử WebdriverIO của mình bằng cách sử dụng [tính năng Automated tests của BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-## Ưu điểm của Automated Tests trong BrowserStack Accessibility Testing
+## Ưu điểm của Automated Tests trong BrowserStack Accessibility Testing {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 Để sử dụng Automated tests trong BrowserStack Accessibility Testing, các bài kiểm thử của bạn cần được chạy trên BrowserStack Automate.
 
@@ -19,7 +19,7 @@ Sau đây là những ưu điểm của Automated tests:
 * Không cần bảo trì thêm cho việc kiểm thử khả năng truy cập.
 * Nắm bắt xu hướng theo thời gian và có được thông tin chi tiết về các test case.
 
-## Bắt đầu với BrowserStack Accessibility Testing
+## Bắt đầu với BrowserStack Accessibility Testing {#get-started-with-browserstack-accessibility-testing}
 
 Làm theo các bước sau để tích hợp bộ kiểm thử WebdriverIO của bạn với Accessibility Testing của BrowserStack:
 

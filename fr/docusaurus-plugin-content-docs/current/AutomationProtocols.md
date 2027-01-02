@@ -6,13 +6,13 @@ description: "Comprenez les protocoles d'automatisation WebDriver Bidi et WebDri
 
 Avec WebdriverIO, vous pouvez choisir entre plusieurs technologies d'automatisation lorsque vous exécutez vos tests E2E localement ou dans le cloud. Par défaut, WebdriverIO tentera de démarrer une session d'automatisation locale en utilisant le protocole [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/).
 
-## Protocole WebDriver Bidi
+## Protocole WebDriver Bidi {#webdriver-bidi-protocol}
 
 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) est un protocole d'automatisation permettant d'automatiser les navigateurs grâce à une communication bidirectionnelle. Il est le successeur du protocole [WebDriver](https://w3c.github.io/webdriver/) et offre beaucoup plus de capacités d'introspection pour divers cas d'utilisation de test.
 
 Ce protocole est actuellement en cours de développement et de nouvelles primitives pourraient être ajoutées à l'avenir. Tous les fournisseurs de navigateurs se sont engagés à implémenter ce standard web et de nombreuses [primitives](https://wpt.fyi/results/webdriver/tests/bidi?label=experimental&label=master&aligned) ont déjà été intégrées dans les navigateurs.
 
-## Protocole WebDriver
+## Protocole WebDriver {#webdriver-protocol}
 
 > [WebDriver](https://w3c.github.io/webdriver/) est une interface de contrôle à distance qui permet l'introspection et le contrôle des agents utilisateurs. Il fournit un protocole de communication neutre en termes de plateforme et de langage, permettant à des programmes externes de diriger à distance le comportement des navigateurs web.
 

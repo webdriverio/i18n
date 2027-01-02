@@ -10,7 +10,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 Όλες οι επιλογές σύγκρισης μπορούν να χρησιμοποιηθούν κατά την αρχικοποίηση της υπηρεσίας ή για κάθε μεμονωμένη κλήση των `checkElement`,`checkScreen` και `checkFullPageScreen`. Αν μια επιλογή μεθόδου έχει το ίδιο κλειδί με μια επιλογή που έχει οριστεί κατά την αρχικοποίηση της υπηρεσίας, τότε η επιλογή σύγκρισης της μεθόδου θα παρακάμψει την τιμή της επιλογής σύγκρισης της υπηρεσίας.
 :::
 
-## Οπτική ευαισθησία
+## Οπτική ευαισθησία {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 
 **Σειρά «κερδίζει το τελευταίο»:** όταν είναι ενεργοποιημένες περισσότερες από μία σημαίες `ignore*` ταυτόχρονα, εφαρμόζεται στην πραγματικότητα μόνο μία προεπιλογή, σύμφωνα με την εξής σειρά (το τελευταίο κερδίζει): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. Καταγράφεται μια προειδοποίηση που αναφέρει ποια προεπιλογή επικράτησε.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 **Χρησιμοποιήστε το όταν** το ίδιο το χρώμα αναμένεται να διαφέρει (π.χ. UI με θέματα, εικόνες που αλλάζουν χρώμα ανά περιβάλλον) αλλά θέλετε ακόμα να εντοπίζετε αλλαγές διάταξης ή φωτεινότητας.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 **Χρησιμοποιήστε το όταν** η απόδοση διαφάνειας/αδιαφάνειας είναι ασταθής (π.χ. επικαλύψεις, ημιδιαφανή στοιχεία) αλλά τα πραγματικά χρώματα των pixel από κάτω έχουν σημασία.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 **Χρησιμοποιήστε το για να** λύσετε την πιο συνηθισμένη πηγή αστάθειας στα οπτικά τεστ: άκρες κειμένου και σχημάτων που αποδίδονται με ελαφρώς διαφορετικό anti-aliasing μεταξύ μηχανημάτων/browsers, παρόλο που στην πραγματικότητα τίποτα δεν άλλαξε.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 **Χρησιμοποιήστε το όταν** θέλετε λίγο περιθώριο για μικρό θόρυβο απόδοσης (τεχνουργήματα συμπίεσης τύπου JPEG, ελαφριά στρογγυλοποίηση χρωμάτων) χωρίς να παραβλέπεται το anti-aliasing.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 **Χρησιμοποιήστε το όταν** χρειάζεστε απόδειξη ακριβείας pixel ότι δεν άλλαξε απολύτως τίποτα, π.χ. για να επαληθεύσετε ότι μια διόρθωση δεν εισήγαγε καμία παλινδρόμηση, όσο μικρή κι αν είναι.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 Κλιμακώνει 2 εικόνες στο ίδιο μέγεθος πριν από την εκτέλεση της σύγκρισης. Συνιστάται ιδιαίτερα να ενεργοποιήσετε τα `ignoreAntialiasing` και `ignoreAlpha`
 
 </Option>
-## Άμεσος έλεγχος του pixelmatch
+## Άμεσος έλεγχος του pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "Ρυθμίστε τον τρόπο σύγκρισης των στ�
 Το `compareOptions.pixelmatch` δεν έχει αντίστοιχο στην v9 (ResembleJS). Είναι ένας εντελώς νέος τρόπος για άμεσο έλεγχο της μηχανής σύγκρισης, αντί για χρήση μιας προεπιλογής `ignore*`.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 Δείτε την [τεκμηρίωση του pixelmatch](https://github.com/mapbox/pixelmatch) για την πλήρη σημασιολογία των επιλογών.
 
 </Option>
-## Απόκρυψη περιοχών σε κινητά
+## Απόκρυψη περιοχών σε κινητά {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 Αποκρύπτει αυτόματα τη γραμμή κατάστασης και τη γραμμή διευθύνσεων κατά τις συγκρίσεις. Αυτό αποτρέπει αποτυχίες λόγω ώρας, wifi ή κατάστασης μπαταρίας.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 Αποκρύπτει αυτόματα τη γραμμή εργαλείων.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 Αποκρύπτει αυτόματα την πλαϊνή γραμμή στα iPad σε οριζόντιο προσανατολισμό κατά τις συγκρίσεις. Αυτό αποτρέπει αποτυχίες που οφείλονται στο εγγενές στοιχείο καρτελών/ιδιωτικής περιήγησης/σελιδοδεικτών.
 
 </Option>
-## Αποτελέσματα & αναφορές
+## Αποτελέσματα & αναφορές {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 Αν είναι true, το ποσοστό που επιστρέφεται θα είναι της μορφής `0.12345678`, η προεπιλογή είναι `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ compareOptions: {
 Θα επιστρέψει όλα τα δεδομένα σύγκρισης, όχι μόνο το ποσοστό απόκλισης
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ compareOptions: {
 Επιτρεπόμενη τιμή του `misMatchPercentage` που αποτρέπει την αποθήκευση εικόνων με διαφορές
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

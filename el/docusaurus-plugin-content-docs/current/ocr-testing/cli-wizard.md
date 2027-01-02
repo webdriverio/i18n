@@ -17,22 +17,22 @@ npx ocr-service
 
 Αυτό θα ξεκινήσει έναν οδηγό που θα σας καθοδηγήσει στα βήματα για να επιλέξετε μια εικόνα και να χρησιμοποιήσετε ένα haystack καθώς και τη λειτουργία για προχωρημένους (advanced mode). Τίθενται οι ακόλουθες ερωτήσεις
 
-## How would you like to specify the file?
+## How would you like to specify the file? {#how-would-you-like-to-specify-the-file}
 
 Μπορείτε να επιλέξετε τις ακόλουθες επιλογές
 
 -   Use a "file explorer"
 -   Type the file path manually
 
-### Use a "file explorer"
+### Use a "file explorer" {#use-a-file-explorer}
 
 Ο οδηγός CLI παρέχει την επιλογή χρήσης ενός "εξερευνητή αρχείων" για την αναζήτηση αρχείων στο σύστημά σας. Ξεκινά από τον φάκελο από τον οποίο καλείτε την εντολή. Αφού επιλέξετε μια εικόνα (χρησιμοποιήστε τα πλήκτρα βέλους και το πλήκτρο ENTER), θα προχωρήσετε στην επόμενη ερώτηση
 
-### Type the file path manually
+### Type the file path manually {#type-the-file-path-manually}
 
 Πρόκειται για μια απευθείας διαδρομή προς ένα αρχείο κάπου στον τοπικό σας υπολογιστή
 
-### Would you like to use a haystack?
+### Would you like to use a haystack? {#would-you-like-to-use-a-haystack}
 
 Εδώ έχετε τη δυνατότητα να επιλέξετε μια περιοχή που πρέπει να υποβληθεί σε επεξεργασία. Αυτό μπορεί να επιταχύνει τη διαδικασία ή να μειώσει/περιορίσει την ποσότητα κειμένου που μπορεί να βρει η μηχανή OCR. Πρέπει να δώσετε τιμές για `x`, `y`, `width`, `height` με βάση τις ακόλουθες ερωτήσεις:
 
@@ -41,14 +41,14 @@ npx ocr-service
 -   Enter the width:
 -   Enter the height:
 
-## Do you want to use the advanced mode?
+## Do you want to use the advanced mode? {#do-you-want-to-use-the-advanced-mode}
 
 Η λειτουργία για προχωρημένους θα περιλαμβάνει επιπλέον δυνατότητες όπως:
 
 -   ρύθμιση της αντίθεσης
 -   περισσότερες θα ακολουθήσουν στο μέλλον
 
-## Επίδειξη
+## Επίδειξη {#demo}
 
 Ακολουθεί μια επίδειξη
 

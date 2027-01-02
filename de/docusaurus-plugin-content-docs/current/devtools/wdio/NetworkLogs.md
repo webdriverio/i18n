@@ -14,19 +14,19 @@ description: "Untersuchen Sie jede HTTP-Anfrage und -Antwort, die DevTools währ
 
 Dies ist von unschätzbarem Wert, um API-Probleme zu debuggen, langsame Anfragen zu identifizieren, Daten-Payloads zu validieren und das Netzwerkverhalten Ihrer Anwendung während der Tests zu verstehen.
 
-## Noch ausstehende Anfragen
+## Noch ausstehende Anfragen {#requests-still-waiting}
 
 Eine Anfrage wird aufgelistet, sobald der Browser sie sendet, und ihre Zeile wird vervollständigt, wenn die Antwort eintrifft. Eine Anfrage, die beim Ende des Tests noch aussteht, etwa eine langsame API, bei der der Test in ein Timeout gelaufen ist, bleibt ohne Status in der Liste – im Dashboard und in einem erneut geöffneten Trace –, sodass der Trace zeigt, dass sie gesendet wurde. Eine Anfrage, die der Browser aufgegeben hat, wird als fehlgeschlagen mit ihrem Fehler aufgeführt, den eine noch ausstehende Anfrage nie hat.
 
 Bei Nightwatch ohne dessen `bidi`-Option listet das Chrome-Performance-Log eine Anfrage auf, sobald ein Auslesen des Logs ihren Start zeigt, und vervollständigt ihre Zeile bei dem Auslesen, das ihr Ende zeigt. Wo nur das seiteneigene Resource Timing den Tab füllt (siehe unten), erscheint eine Anfrage erst, wenn sie abgeschlossen ist.
 
-## Mit WebDriver BiDi
+## Mit WebDriver BiDi {#with-webdriver-bidi}
 
 Chrome- und Firefox-Sessions melden jede Anfrage über WebDriver BiDi, mit dem Timing, dem Status und den Headern des Treibers. BiDi meldet keine Bodies, daher wird ein `fetch`- / `XMLHttpRequest`-Aufruf, den die Seite tätigt, zusätzlich durch den Patch des injizierten Collectors aufgezeichnet, und seine BiDi-Zeile enthält die Request- und Response-Bodies, die dieser Patch ausgelesen hat. Die Anfrage wird trotzdem nur einmal aufgelistet, bei jedem Adapter. Ein weitergeleiteter Aufruf ist für die Seite eine Anfrage, aber eine Zeile pro Hop: Sein Request-Body steht in der Zeile, als die er gesendet wurde (und in der nächsten, wenn die Weiterleitung ihn erneut sendet: bei einem 307 oder 308, oder bei einem 301 oder 302 für alles außer einem `POST`), und sein Response-Body in der Zeile der Seite, auf der er gelandet ist.
 
 Die Zeile eines Seitenaufrufs oder eines Formularversands enthält außerdem das HTML, mit dem geantwortet wurde. Die Events von BiDi enthalten nie einen Body, daher registriert jeder Adapter beim Anhängen einen WebDriver-BiDi-Data-Collector (WebdriverIO erneut nach `reloadSession`) und liest die Antwort jeder Seite aus dem Browser aus, bis zu 10 MiB pro Seite. Es werden nur HTML-Seiten ausgelesen, die als UTF-8 ausgeliefert werden; eine Weiterleitung, der der Browser gefolgt ist, ein direkt geöffnetes PDF, Skripte, Stylesheets und Bilder werden ohne ihren Inhalt aufgelistet. Ein Browser oder Client ohne Data-Collectors (WebdriverIO vor Version 10) listet Seitenaufrufe wie bisher auf.
 
-## Ohne WebDriver BiDi
+## Ohne WebDriver BiDi {#without-webdriver-bidi}
 
 Safari und jede Session, die Appium bedient (Safari auf iOS, Chrome auf Android), stellen kein WebDriver BiDi bereit, daher wird der Network-Tab dort von der Seite selbst befüllt, über denselben injizierten Collector, der das DOM aufzeichnet. Er nutzt zwei seiteneigene Quellen:
 
@@ -39,7 +39,7 @@ Wenn BiDi die Session bedient, also ein Netzwerk-Event geliefert und nicht bloß
 
 Eine native App-Session hat kein Dokument, daher greift keine der beiden Quellen. Ihr Netzwerk kann stattdessen über das appium-interceptor-Plugin ausgelesen werden, wenn die Session auf einem Appium-3-Server `appium:intercept: true` setzt; siehe [Native app network](/docs/devtools/mobile#native-app-network).
 
-## Demo
+## Demo {#demo}
 
-### 🌐 Netzwerkprotokolle
+### 🌐 Netzwerkprotokolle {#-network-logs}
 ![Network Logs](/img/devtools/network-logs.gif)

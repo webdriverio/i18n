@@ -7,7 +7,7 @@ description: "使用 @wdio/visual-service 将屏幕、元素或整页的截图�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## 它能做什么？
+## 它能做什么？ {#what-can-it-do}
 
 WebdriverIO 通过 [`@wdio/visual-service`](https://www.npmjs.com/package/@wdio/visual-service)（一个轻量级的 WebdriverIO 服务）为以下平台提供屏幕、元素或整页的图像比较：
 
@@ -62,7 +62,7 @@ v11 中的一些修复也可能会一次性改变基线：
 
 :::
 
-## 安装
+## 安装 {#installation}
 
 最简单的方法是将 `@wdio/visual-service` 作为开发依赖项保存在你的 `package.json` 中，通过：
 
@@ -76,7 +76,7 @@ npm install --save-dev @wdio/visual-service
 npm install --save-dev @wdio/visual-service@10
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 `@wdio/visual-service` 可以作为普通服务使用。你可以在配置文件中按如下方式设置：
 
@@ -110,7 +110,7 @@ export const config = {
 
 在 WebdriverIO 配置中设置完成后，你就可以开始向[你的测试](/docs/visual-testing/writing-tests)添加视觉断言了。
 
-### Capabilities
+### Capabilities {#capabilities}
 要使用视觉测试模块，**你无需在 capabilities 中添加任何额外选项**。但是，在某些情况下，你可能希望为视觉测试添加额外的元数据，例如 `logName`。
 
 `logName` 允许你为每个 capability 分配一个自定义名称，然后可以将其包含在图像文件名中。这对于区分在不同浏览器、设备或配置中拍摄的截图特别有用。
@@ -157,7 +157,7 @@ export const config = {
 };
 ```
 
-#### 工作原理
+#### 工作原理 {#how-it-works}
 1. 设置 `logName`：
 
     - 在 `capabilities` 部分中，为每个浏览器或设备分配一个唯一的 `logName`。例如，`chrome-mac-15` 标识在 macOS 15 版本上的 Chrome 中运行的测试。
@@ -176,7 +176,7 @@ export const config = {
 
     -如果未在 capabilities 中设置 `logName`，`formatImageName` 选项会在文件名中将其显示为空字符串（`homepage--15-1920x1080.png`）
 
-### WebdriverIO multi-remote
+### WebdriverIO multi-remote {#webdriverio-multi-remote}
 
 我们也支持 [multi-remote](https://webdriver.io/docs/multiremote/)。为了使其正常工作，请确保按如下所示将 `wdio-ics:options` 添加到你的
 capabilities 中。这将确保每张截图都有自己唯一的名称。
@@ -215,7 +215,7 @@ export const config = {
 };
 ```
 
-### 以编程方式运行
+### 以编程方式运行 {#running-programmatically}
 
 以下是通过 `remote` 选项使用 `@wdio/visual-service` 的最小示例：
 
@@ -248,7 +248,7 @@ await browser.checkFullPageScreen("examplePaged", {});
 await browser.deleteSession();
 ```
 
-### 在网站中进行 Tab 切换
+### 在网站中进行 Tab 切换 {#tabbing-through-a-website}
 
 你可以通过使用键盘 <kbd>TAB</kbd> 键来检查网站是否具有可访问性。测试可访问性的这一部分一直是一项耗时的（手动）工作，并且很难通过自动化来完成。
 借助 `saveTabbablePage` 和 `checkTabbablePage` 方法，你现在可以在网站上绘制线条和圆点来验证 Tab 切换顺序。
@@ -263,7 +263,7 @@ await browser.deleteSession();
 
 :::
 
-#### 它是如何工作的
+#### 它是如何工作的 {#how-does-it-work}
 
 这两种方法都会在你的网站上创建一个 `canvas` 元素，并绘制线条和圆点，以显示终端用户使用 TAB 键时焦点会移动到哪里。之后，它会创建一张整页截图，让你对整个流程有一个清晰的概览。
 
@@ -276,17 +276,17 @@ await browser.deleteSession();
 当你想将 Tab 切换流程与基线进行比较时，可以使用 `checkTabbablePage` 方法。你**不需要**同时使用这两种方法。如果已经创建了基线图像（可以在实例化服务时提供 `autoSaveBaseline: true` 来自动完成），
 `checkTabbablePage` 将首先创建_实际_图像，然后将其与基线进行比较。
 
-##### 选项
+##### 选项 {#options}
 
 这两种方法使用与 `saveFullPageScreen` 或 `compareFullPageScreen` 相同的选项。
 
-#### 示例
+#### 示例 {#example}
 
 以下是 Tab 切换在我们的[测试网站](https://guinea-pig.webdriver.io/image-compare.html)上如何工作的示例：
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### 自动更新失败的视觉快照
+### 自动更新失败的视觉快照 {#automatically-update-failed-visual-snapshots}
 
 通过在命令行中添加参数 `--update-visual-baseline` 来更新基线图像。这将会
 
@@ -311,11 +311,11 @@ npm run test.local.desktop  --update-visual-baseline
 [0-0] ..........
 ```
 
-## Typescript 支持
+## Typescript 支持 {#typescript-support}
 
 该模块包含 TypeScript 支持，使你在使用视觉测试服务时能够受益于自动补全、类型安全和更好的开发体验。
 
-### 步骤 1：添加类型定义
+### 步骤 1：添加类型定义 {#step-1-add-type-definitions}
 为确保 TypeScript 能够识别模块类型，请将以下条目添加到 tsconfig.json 的 types 字段中：
 
 ```json
@@ -326,7 +326,7 @@ npm run test.local.desktop  --update-visual-baseline
 }
 ```
 
-### 步骤 2：为服务选项启用类型安全
+### 步骤 2：为服务选项启用类型安全 {#step-2-enable-type-safety-for-service-options}
 要对服务选项强制进行类型检查，请更新你的 WebdriverIO 配置：
 
 ```ts
@@ -355,23 +355,23 @@ export const config = {
 };
 ```
 
-## 系统要求
+## 系统要求 {#system-requirements}
 
-### 版本 10 及以上（当前）
+### 版本 10 及以上（当前） {#version-10-and-up-current}
 
 对于版本 10 及以上，除了一般的[项目要求](/docs/gettingstarted#system-requirements)之外，该模块没有其他系统依赖。它使用 [Pixelmatch](https://github.com/mapbox/pixelmatch) 进行感知图像比较，并使用 [fast-png](https://github.com/image-js/fast-png) 进行图像编码/解码。两者都是纯 JavaScript 实现，零原生依赖。
 
 版本 11 需要 WebdriverIO v10 和 Node.js 22.23.4+、24.22.1+ 或 26.12.1+。版本 10 适用于 WebdriverIO v9（9.29.1 或更高版本）和 v10。
 
-### 版本 5 至 9（旧版）
+### 版本 5 至 9（旧版） {#version-5-to-9-legacy}
 
 版本 5 至 9 使用 [Jimp](https://github.com/jimp-dev/jimp)，这是一个完全用 JavaScript 编写、零原生依赖的 Node 图像处理库。无需额外的系统依赖。
 
-### 版本 4 及更低版本
+### 版本 4 及更低版本 {#version-4-and-lower}
 
 对于版本 4 及更低版本，该模块依赖于 [Canvas](https://github.com/Automattic/node-canvas)，这是一个 Node.js 的 canvas 实现。Canvas 依赖于 [Cairo](https://cairographics.org/)。
 
-#### 安装详情
+#### 安装详情 {#installation-details}
 
 默认情况下，在项目执行 `npm install` 期间会下载适用于 macOS、Linux 和 Windows 的二进制文件。如果你的操作系统或处理器架构不受支持，该模块将在你的系统上进行编译。这需要多个依赖项，包括 Cairo 和 Pango。
 

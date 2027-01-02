@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Цей сервіс допомагає вам запускати [WireMock](http://wiremock.org/) без проблем при запуску тестів з [WebdriverIO](https://webdriver.io). Він використовує відомий репозиторій [Maven](https://mvnrepository.com/repos/central) для завантаження WireMock jar для вас, який потім автоматично встановлюється, запускається та зупиняється. Будьте в курсі подій, приєднавшись до спільноти в [Gitter](https://gitter.im/erwinheitzman/wdio-wiremock-service) для допомоги та підтримки.
 
-## Встановлення
+## Встановлення {#installation}
 
 ```bash
 npm i -D wdio-wiremock-service
@@ -22,13 +22,13 @@ npm i -D wdio-wiremock-service
 
 Інструкції щодо встановлення `WebdriverIO` можна знайти [тут.](https://webdriver.io/docs/gettingstarted.html)
 
-## Використання
+## Використання {#usage}
 
 У кореневому каталозі (за замовчуванням `./mock`) ви знайдете два підкаталоги, `__files` та `mappings`, які використовуються для ваших фікстур та моків.
 
 Для отримання додаткової інформації перегляньте [офіційну документацію WireMock](https://wiremock.org/docs/standalone/).
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 Щоб використовувати сервіс із тестовим раннером wdio, вам потрібно додати його до масиву сервісів:
 
@@ -43,11 +43,11 @@ export.config = {
 
 При використанні webdriverio в автономному режимі вам потрібно додати сервіс і вручну викликати хуки `onPrepare` та `onComplete`. Приклад можна знайти [тут](####webdriverio-standalone) (приклад використовує [Jest](https://jestjs.io/en/)):
 
-## Опції
+## Опції {#options}
 
 До сервісу можна додати такі опції.
 
-### port
+### port {#port}
 
 Порт, на якому повинен працювати WireMock.
 
@@ -66,7 +66,7 @@ export const config = {
 };
 ```
 
-### rootDir
+### rootDir {#rootdir}
 
 Шлях, де WireMock шукатиме файли.
 
@@ -85,7 +85,7 @@ export const config = {
 };
 ```
 
-### version
+### version {#version}
 
 Версія WireMock, яку потрібно завантажити та використовувати.
 
@@ -104,7 +104,7 @@ export const config = {
 };
 ```
 
-### skipWiremockInstall
+### skipWiremockInstall {#skipwiremockinstall}
 
 Вказує сервісу пропустити завантаження WireMock.
 
@@ -123,7 +123,7 @@ export const config = {
 };
 ```
 
-### binPath
+### binPath {#binpath}
 
 Власний шлях до локального бінарного файлу Wiremock (часто використовується разом з skipWiremockInstall).
 
@@ -142,7 +142,7 @@ export const config = {
 };
 ```
 
-### silent
+### silent {#silent}
 
 Тихий режим для логування виводу WireMock (включаючи додаткове логування самого сервісу).
 
@@ -161,7 +161,7 @@ export const config = {
 };
 ```
 
-### mavenBaseUrl
+### mavenBaseUrl {#mavenbaseurl}
 
 Базовий URL для завантаження з Maven.
 
@@ -180,7 +180,7 @@ export const config = {
 };
 ```
 
-### args
+### args {#args}
 
 Список, де ви можете передавати всі підтримувані аргументи для налаштування WireMock
 
@@ -206,11 +206,11 @@ export const config = {
 };
 ```
 
-### Написання тестів
+### Написання тестів {#writing-tests}
 
 Написання вашого першого тесту дуже просте:
 
-#### Використання тестового раннера WDIO
+#### Використання тестового раннера WDIO {#using-the-wdio-testrunner}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like
@@ -224,7 +224,7 @@ describe('example', () => {
 });
 ```
 
-#### Використання WebdriverIO в автономному режимі
+#### Використання WebdriverIO в автономному режимі {#using-webdriverio-standalone}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like

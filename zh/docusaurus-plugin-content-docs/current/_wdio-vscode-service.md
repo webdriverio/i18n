@@ -28,7 +28,7 @@ import TabItem from '@theme/TabItem';
 
 从 VSCode v1.86 开始，需要使用 `webdriverio` v8.14 或更高版本来安装 Chromedriver，无需任何配置。如果你需要测试早期版本的 VSCode，请参阅下面的 [Chromedriver 配置](#chromedriver) 部分。
 
-## 安装
+## 安装 {#installation}
 
 要初始化一个新的 WebdriverIO 项目，运行：
 
@@ -42,7 +42,7 @@ npm create wdio ./
 
 关于如何安装 `WebdriverIO` 的更多信息，请查看[项目文档](https://webdriver.io/docs/gettingstarted)。
 
-## 示例配置
+## 示例配置 {#example-configuration}
 
 要使用该服务，你需要将 `vscode` 添加到你的服务列表中，后面可以跟一个可选的配置对象。这将使 WebdriverIO 下载指定的 VSCode 二进制文件和相应的 Chromedriver 版本：
 
@@ -90,7 +90,7 @@ export const config = {
 
 _注意：_ 在测试网页扩展时，你只能在 `stable` 或 `insiders` 之间选择作为 `browserVersion`。
 
-### TypeScript 设置
+### TypeScript 设置 {#typescript-setup}
 
 在你的 `tsconfig.json` 中，确保将 `wdio-vscode-service` 添加到你的类型列表中：
 
@@ -111,7 +111,7 @@ _注意：_ 在测试网页扩展时，你只能在 `stable` 或 `insiders` 之�
 }
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 你可以使用 `getWorkbench` 方法来访问与你所需 VSCode 版本匹配的定位器的页面对象：
 
@@ -125,7 +125,7 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-### 访问 VSCode API
+### 访问 VSCode API {#accessing-vscode-apis}
 
 如果你想通过 [VSCode API](https://code.visualstudio.com/api/references/vscode-api) 执行某些自动化操作，你可以通过自定义 `executeWorkbench` 命令运行远程命令。此命令允许你从测试中远程执行代码到 VSCode 环境中，并使你能够访问 VSCode API。你可以将任意参数传递给该函数，这些参数将传递给函数。`vscode` 对象将始终作为第一个参数传入，后跟外部函数参数。请注意，你不能访问函数作用域之外的变量，因为回调是远程执行的。示例如下：
 
@@ -141,38 +141,38 @@ console.log(await notifs[0].getMessage()) // 输出：「I am an API call!」
 
 完整的页面对象文档，请查看[文档](https://webdriverio-community.github.io/wdio-vscode-service/modules.html)。你可以在这个[项目的测试套件](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs)中找到各种使用示例。
 
-## 配置
+## 配置 {#configuration}
 
 通过服务配置，你可以管理 VSCode 版本以及 VSCode 的用户设置：
 
-### 服务选项
+### 服务选项 {#service-options}
 
 服务选项是服务设置测试环境所需的选项。
 
-#### `cachePath`
+#### `cachePath` {#cachepath}
 
 定义缓存路径以避免重新下载 VS Code 包。这对于 CI/CD 很有用，可以避免每次测试运行都重新下载 VSCode。
 
 类型：`string`<br />
 默认值：`process.cwd()`
 
-### VSCode 能力 (`wdio:vscodeOptions`)
+### VSCode 能力 (`wdio:vscodeOptions`) {#vscode-capabilities-wdiovscodeoptions}
 
 为了通过 VSCode 运行测试，你必须将 `vscode` 定义为 `browserName`。你可以通过提供 `browserVersion` 能力来指定 VSCode 版本。自定义 VSCode 选项然后在自定义 `wdio:vscodeOptions` 能力中定义。选项如下：
 
-#### `binary`
+#### `binary` {#binary}
 
 本地安装的 VSCode 安装路径。如果未提供该选项，服务将根据给定的 `browserVersion`（如果未给定则为 `stable`）下载 VSCode。
 
 类型：`string`
 
-#### `extensionPath`
+#### `extensionPath` {#extensionpath}
 
 定义要测试的扩展的目录。
 
 类型：`string`
 
-#### `storagePath`
+#### `storagePath` {#storagepath}
 
 为 VS Code 定义自定义位置来存储所有数据。这是 VS Code 内部目录的根目录，例如（部分列表）
 * **user-data-dir**：存储所有用户设置（全局设置）、扩展日志等的目录。
@@ -182,26 +182,26 @@ console.log(await notifs[0].getMessage()) // 输出：「I am an API call!」
 
 类型：`string`
 
-#### `userSettings`
+#### `userSettings` {#usersettings}
 
 定义要应用于 VSCode 的自定义用户设置。
 
 类型：`Record<string, number | string | object | boolean>`<br />
 默认值：`{}`
 
-#### `workspacePath`
+#### `workspacePath` {#workspacepath}
 
 为特定工作区打开 VSCode。如果未提供，VSCode 将在没有打开工作区的情况下启动。
 
 类型：`string`
 
-#### `filePath`
+#### `filePath` {#filepath}
 
 打开 VSCode 并打开特定文件。
 
 类型：`string`
 
-#### `vscodeArgs`
+#### `vscodeArgs` {#vscodeargs}
 
 作为对象的附加启动参数，例如：
 
@@ -218,14 +218,14 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 类型：`Record<string, string | boolean>`<br />
 默认值：参见 [`constants.ts#L5-L14`](https://github.com/webdriverio-community/wdio-vscode-service/blob/196a69be3ac2fb82d9c7e4f19a2a1c8ccbaec1e2/src/constants.ts#L5-L14)
 
-#### `verboseLogging`
+#### `verboseLogging` {#verboselogging}
 
 如果设置为 true，服务会记录来自扩展主机和控制台 API 的 VSCode 输出。
 
 类型：`boolean`<br />
 默认值：`false`
 
-#### `vscodeProxyOptions`
+#### `vscodeProxyOptions` {#vscodeproxyoptions}
 
 VSCode API 代理配置定义了 WebdriverIO 如何连接到 VSCode 工作台，以便你访问 VSCode API。
 
@@ -255,7 +255,7 @@ VSCode API 代理配置定义了 WebdriverIO 如何连接到 VSCode 工作台，
 }
 ```
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 从 VSCode v1.86 开始，需要使用 `webdriverio` v8.14 或更高版本才能安装 Chromedriver，无需任何配置。[简化的浏览器自动化设置](https://webdriver.io/blog/2023/07/31/driver-management) 会为你处理一切。
 
@@ -273,7 +273,7 @@ VSCode API 代理配置定义了 WebdriverIO 如何连接到 VSCode 工作台，
             binary: path.join(cacheDir, 'chromedriver-108.0.5359.71')
 ```
 
-## 创建你自己的 PageObjects
+## 创建你自己的 PageObjects {#create-your-own-pageobjects}
 
 你可以重用此服务中使用的组件来创建自己的审查页面对象。首先创建一个定义所有选择器的文件，例如：
 
@@ -332,7 +332,7 @@ describe('my extension', () => {
 })
 ```
 
-## TypeScript 支持
+## TypeScript 支持 {#typescript-support}
 
 如果你使用带有 TypeScript 的 WebdriverIO，请确保在 `tsconfig.json` 的 `types` 中添加 `wdio-vscode-service`，例如：
 
@@ -352,7 +352,7 @@ describe('my extension', () => {
 }
 ```
 
-## 代理支持
+## 代理支持 {#proxy-support}
 
 在此服务初始化期间，会下载 ChromeDriver 和 VSCode 发行版。你可以通过设置环境变量 `HTTPS_PROXY` 或 `https_proxy` 来通过代理隧道这些请求。例如：
 
@@ -360,7 +360,7 @@ describe('my extension', () => {
 HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 ```
 
-## 参考
+## 参考 {#references}
 
 以下 VS Code 扩展使用了 `wdio-vscode-service`：
 
@@ -370,7 +370,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 - [Nx Console](https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console) (1.2m 下载量)
 - [inlang – i18n supercharged](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension) (3k 下载量)
 
-## 贡献
+## 贡献 {#contributing}
 
 在提交拉取请求之前，请运行以下命令：
 
@@ -380,7 +380,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 1. `npm run build`
 1. `npm run test` (或 `npm run ci`)
 
-## 了解更多
+## 了解更多 {#learn-more}
 
 如果你想了解更多关于测试 VSCode 扩展的信息，查看 [Christian Bromann](https://twitter.com/bromann) 在 [OpenJS World 2022](https://www.youtube.com/watch?v=PhGNTioBUiU) 的演讲：
 

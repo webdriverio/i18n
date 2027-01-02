@@ -12,17 +12,17 @@ custom_edit_url: https://github.com/udarrr/wdio-robonut-service/edit/main/README
 
 ![image](https://raw.githubusercontent.com/udarrr/wdio-robonut-service/HEAD/READMELOGO.png)
 
-### الوصف
+### الوصف {#description}
 
 wdio-robonut-service هي خدمة متعددة المنصات (ويندوز، داروين، لينكس) مع إمكانية الوصول إلى ماوس النظام، لوحة المفاتيح، الحافظة، الشاشة والبحث عن قوالب الصور على الشاشة المرئية باستخدام [nutjs](https://nutjs.dev/) تحت الغطاء. مع هذه الخدمة يمكن تنفيذ حركة النظام، النقر، النسخ، اللصق، الكتابة وما إلى ذلك. من الممكن التحقق من وجود والحصول على إحداثيات قالب الصورة، السحب والإفلات وما إلى ذلك.
 
-### التثبيت
+### التثبيت {#instalation}
 
 ```nodejs
 npm install wdio-robonut-service
 ```
 
-##### الإعدادات
+##### الإعدادات {#config}
 
 ```typescript
 interface RobotConfig {
@@ -44,7 +44,7 @@ interface RobotConfig {
 }
 ```
 
-##### كخدمة wdio في wdio.conf.ts
+##### كخدمة wdio في wdio.conf.ts {#like-wdio-service-in-wdioconfts}
 
 ```typescript
 import RobotService from 'wdio-robonut-service';
@@ -58,7 +58,7 @@ services: [[RobotService, robotConfig]],
 }
 ```
 
-##### لـ wdio standalone/remote
+##### لـ wdio standalone/remote {#for-wdio-standaloneremote}
 
 قم بتنفيذه مرة واحدة بعد تهيئة المتصفح
 
@@ -70,7 +70,7 @@ const robotConfig: RobotConfig = {};
 new RobotCommands(browser, robotConfig).addCommands()
 ```
 
-##### مستقل
+##### مستقل {#standalone}
 
 ```typescript
 const robotConfig: RobotConfig = {};
@@ -78,15 +78,15 @@ const robotConfig: RobotConfig = {};
 new RobotDirect(robotConfig).instance()
 ```
 
-### الاستخدام
+### الاستخدام {#usage}
 
-##### نقطة الوصول الرئيسية
+##### نقطة الوصول الرئيسية {#main-point-access}
 
 ```typescript
 browser.robot
 ```
 
-##### أمثلة
+##### أمثلة {#examples}
 
 ```typescript
 async function dragAndDropImage(imageDrag: ImageElement,imageDrop: ImageElement, timeout: number = 10000) {
@@ -127,7 +127,7 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
 }
 ```
 
-### واجهة برمجة التطبيقات (API)
+### واجهة برمجة التطبيقات (API) {#api}
 
 ```typescript
     interface Browser {
@@ -155,13 +155,13 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
     }
 ```
 
-### الميزات
+### الميزات {#features}
 
 - [x] واجهات الروبوت
 - [x] روبوت الصور
 - [ ] روبوت عنصر Dom (عن طريق المحددات)
 
-### القيود
+### القيود {#constraints}
 
 - تعمل مع العرض المرئي (ليس بدون واجهة)
 - تعمل في مسار/نسخة واحدة

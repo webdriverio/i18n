@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 WebdriverIO 会自动检测这些依赖是否已安装，并为你编译配置和测试。请确保在与 WDIO 配置相同的目录中有一个 `tsconfig.json`。
 
-#### 自定义 TSConfig
+#### 自定义 TSConfig {#custom-tsconfig}
 
 如果你需要为 `tsconfig.json` 设置不同的路径，请将 TSCONFIG_PATH 环境变量设置为你想要的路径，或者使用 wdio 配置的 [tsConfigPath 设置](/docs/configurationfile)。
 
 或者，你也可以使用 `tsx` 的[环境变量](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path)。
 
-#### 自定义导出条件
+#### 自定义导出条件 {#custom-export-conditions}
 
 如果某个包在其 `package.json` 的 `exports` 或 `imports` 中使用了自定义条件，例如某个 monorepo 使用 `development` 条件来加载 TypeScript 源码而不是构建后的 JavaScript，那么你需要在启动 WebdriverIO 时在 Node.js 中启用该条件。仅在 `tsconfig.json` 中设置 `compilerOptions.customConditions` 是不够的：它只配置 TypeScript 的类型解析，而 [`tsx` 在运行时不会读取它](https://github.com/privatenumber/tsx/issues/574)。
 
@@ -47,11 +47,11 @@ export const config: WebdriverIO.Config = {
 
 有关条件如何选择包导出的信息，请参阅 Node.js 文档中关于[解析用户条件](https://nodejs.org/api/packages.html#resolving-user-conditions)的内容。
 
-#### 类型检查
+#### 类型检查 {#type-checking}
 
 请注意，`tsx` 不支持类型检查——如果你希望检查类型，则需要使用 `tsc` 在单独的步骤中进行。
 
-## 框架设置
+## 框架设置 {#framework-setup}
 
 你的 `tsconfig.json` 需要包含以下内容：
 
@@ -66,7 +66,7 @@ export const config: WebdriverIO.Config = {
 请避免显式导入 `webdriverio` 或 `@wdio/sync`。
 一旦将 `WebdriverIO` 和 `WebDriver` 类型添加到 `tsconfig.json` 的 `types` 中，就可以在任何地方访问它们。如果你使用了额外的 WebdriverIO 服务、插件或 `devtools` 自动化包，也请将它们添加到 `types` 列表中，因为其中许多都提供了额外的类型定义。
 
-## 框架类型
+## 框架类型 {#framework-types}
 
 根据你使用的框架，你需要将该框架的类型添加到 `tsconfig.json` 的 types 属性中，并安装其类型定义。如果你希望获得内置断言库 [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio) 的类型支持，这一点尤为重要。
 
@@ -129,7 +129,7 @@ export const config: WebdriverIO.Config = {
 </TabItem>
 </Tabs>
 
-## 服务
+## 服务 {#services}
 
 如果你使用了向浏览器作用域添加命令的服务，也需要将它们包含到 `tsconfig.json` 中。例如，如果你使用 `@wdio/lighthouse-service`，请确保也将其添加到 `types` 中，例如：
 
@@ -148,7 +148,7 @@ export const config: WebdriverIO.Config = {
 
 将服务和报告器添加到你的 TypeScript 配置中，还可以增强 WebdriverIO 配置文件的类型安全性。
 
-## 类型定义
+## 类型定义 {#type-definitions}
 
 运行 WebdriverIO 命令时，所有属性通常都已带有类型，因此你无需处理额外类型的导入。但在某些情况下，你希望预先定义变量。为了确保这些变量是类型安全的，你可以使用 [`@wdio/types`](https://www.npmjs.com/package/@wdio/types) 包中定义的所有类型。例如，如果你想为 `webdriverio` 定义 remote 选项，可以这样做：
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## 技巧与提示
+## 技巧与提示 {#tips-and-hints}
 
-### 编译与 Lint
+### 编译与 Lint {#compile--lint}
 
 为了完全安全，你可以考虑遵循以下最佳实践：使用 TypeScript 编译器编译代码（运行 `tsc` 或 `npx tsc`），并在 [pre-commit hook](https://github.com/typicode/husky) 上运行 [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin)。

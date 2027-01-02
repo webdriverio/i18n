@@ -4,7 +4,7 @@ title: はじめに
 description: "@wdio/ocr-service のインストールと設定、TypeScript サポートのセットアップ、コントラスト、画像フォルダ、言語オプションの調整について説明します。"
 ---
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、`@wdio/ocr-service` を `package.json` の依存関係として追加することです。
 
@@ -27,7 +27,7 @@ Tesseract のインストールに関する質問やエラーについては、
 [Tesseract](https://github.com/tesseract-ocr/tesseract) プロジェクトを参照してください。
 :::
 
-## Typescript サポート
+## Typescript サポート {#typescript-support}
 
 `tsconfig.json` 設定ファイルに `@wdio/ocr-service` を追加してください。
 
@@ -39,7 +39,7 @@ Tesseract のインストールに関する質問やエラーについては、
 }
 ```
 
-## 設定
+## 設定 {#configuration}
 
 サービスを使用するには、`wdio.conf.ts` の services 配列に `ocr` を追加する必要があります。
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### 設定オプション
+### 設定オプション {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 コントラストが高いほど画像は暗くなり、低いほど明るくなります。これは画像内のテキストを見つけるのに役立ちます。`-1` から `1` までの値を受け付けます。
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ OCR の結果が保存されるフォルダです。
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Tesseract が認識する言語です。詳細は[こちら](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions)、サポートされている言語は[こちら](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts)でご確認いただけます。
 
 </Option>
-## ログ
+## ログ {#logs}
 
 このモジュールは、WebdriverIO のログに追加のログを自動的に出力します。`@wdio/ocr-service` という名前で `INFO` および `WARN` ログに書き込みます。
 以下に例を示します。

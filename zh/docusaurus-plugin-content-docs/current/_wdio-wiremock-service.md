@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 这个服务帮助您在使用 [WebdriverIO](https://webdriver.io) 运行测试时无缝运行 [WireMock](http://wiremock.org/)。它使用知名的 [Maven](https://mvnrepository.com/repos/central) 仓库为您下载 WireMock jar 包，然后自动安装、启动和停止。加入 [Gitter](https://gitter.im/erwinheitzman/wdio-wiremock-service) 社区获取帮助和支持，及时获取最新信息。
 
-## 安装
+## 安装 {#installation}
 
 ```bash
 npm i -D wdio-wiremock-service
@@ -22,13 +22,13 @@ npm i -D wdio-wiremock-service
 
 关于如何安装 `WebdriverIO` 的说明可以在[这里](https://webdriver.io/docs/gettingstarted.html)找到。
 
-## 使用方法
+## 使用方法 {#usage}
 
 在根目录（默认为 `./mock`）中，您会找到两个子目录，`__files` 和 `mappings`，用于存放您的固定数据和模拟。
 
 更多信息，请查看 [WireMock 的官方文档](https://wiremock.org/docs/standalone/)。
 
-## 配置
+## 配置 {#configuration}
 
 为了在 wdio 测试运行器中使用该服务，您需要将其添加到服务数组中：
 
@@ -43,11 +43,11 @@ export.config = {
 
 当使用 webdriverio 独立模式时，您需要手动添加服务并触发 `onPrepare` 和 `onComplete` 钩子。示例可以在[这里](####webdriverio-standalone)找到（示例使用了 [Jest](https://jestjs.io/en/)）：
 
-## 选项
+## 选项 {#options}
 
 以下选项可以添加到服务中。
 
-### port
+### port {#port}
 
 WireMock 应该运行的端口。
 
@@ -66,7 +66,7 @@ export const config = {
 };
 ```
 
-### rootDir
+### rootDir {#rootdir}
 
 WireMock 查找文件的路径。
 
@@ -85,7 +85,7 @@ export const config = {
 };
 ```
 
-### version
+### version {#version}
 
 要下载和使用的 WireMock 版本。
 
@@ -104,7 +104,7 @@ export const config = {
 };
 ```
 
-### skipWiremockInstall
+### skipWiremockInstall {#skipwiremockinstall}
 
 告诉服务跳过下载 WireMock。
 
@@ -123,7 +123,7 @@ export const config = {
 };
 ```
 
-### binPath
+### binPath {#binpath}
 
 本地 Wiremock 二进制文件的自定义路径（通常与 skipWiremockInstall 结合使用）。
 
@@ -142,7 +142,7 @@ export const config = {
 };
 ```
 
-### silent
+### silent {#silent}
 
 WireMock 输出的静默模式（包括来自服务本身的额外日志记录）。
 
@@ -161,7 +161,7 @@ export const config = {
 };
 ```
 
-### mavenBaseUrl
+### mavenBaseUrl {#mavenbaseurl}
 
 Maven 的基础下载 URL。
 
@@ -180,7 +180,7 @@ export const config = {
 };
 ```
 
-### args
+### args {#args}
 
 您可以传递所有支持的 WireMock 配置参数的列表。
 
@@ -206,11 +206,11 @@ export const config = {
 };
 ```
 
-### 编写测试
+### 编写测试 {#writing-tests}
 
 编写您的第一个测试非常简单：
 
-#### 使用 WDIO 测试运行器
+#### 使用 WDIO 测试运行器 {#using-the-wdio-testrunner}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like
@@ -224,7 +224,7 @@ describe('example', () => {
 });
 ```
 
-#### 使用 WebdriverIO 独立模式
+#### 使用 WebdriverIO 独立模式 {#using-webdriverio-standalone}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like

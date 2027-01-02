@@ -8,7 +8,7 @@ description: "为在 BrowserStack Automate 上运行的 WebdriverIO 测试添加
 
 您可以使用 [BrowserStack 无障碍测试的自动化测试功能](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)，轻松地将无障碍测试集成到您的 WebdriverIO 测试套件中。
 
-## BrowserStack 无障碍测试中自动化测试的优势
+## BrowserStack 无障碍测试中自动化测试的优势 {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 要在 BrowserStack 无障碍测试中使用自动化测试，您的测试需要在 BrowserStack Automate 上运行。
 
@@ -19,7 +19,7 @@ description: "为在 BrowserStack Automate 上运行的 WebdriverIO 测试添加
 * 无障碍测试无需任何额外维护。
 * 了解历史趋势并获得测试用例洞察。
 
-## BrowserStack 无障碍测试入门
+## BrowserStack 无障碍测试入门 {#get-started-with-browserstack-accessibility-testing}
 
 按照以下步骤将您的 WebdriverIO 测试套件与 BrowserStack 的无障碍测试集成：
 

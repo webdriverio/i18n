@@ -12,7 +12,7 @@ description: "Διαμορφώστε το wdio.conf.ts και τα capabilities 
 Για να κατανοήσετε πλήρως τους περιορισμούς, τις υποστηριζόμενες εντολές και τις επεκτάσεις του πρωτοκόλλου, ανατρέξτε στο επίσημο αποθετήριο του εργαλείου: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### Διαμόρφωση Capabilities (Android & iOS)
+### Διαμόρφωση Capabilities (Android & iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### Σημαντικές παρατηρήσεις για τις διαδρομές αρχείων (appium:app)
+### Σημαντικές παρατηρήσεις για τις διαδρομές αρχείων (appium:app) {#important-observations-on-file-paths-appium}
 
 Ο ορισμός της διαδρομής του εκτελέσιμου αρχείου της εφαρμογής (`.apk` για Android, `.app` ή `.ipa` για iOS) στην ιδιότητα `appium:app` απαιτεί ιδιαίτερη προσοχή, ανάλογα με το λειτουργικό σύστημα και το περιβάλλον-στόχο:
 

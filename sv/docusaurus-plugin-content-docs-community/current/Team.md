@@ -5,7 +5,7 @@ title: Team
 
 WebdriverIO-utvecklingen leds av ett dedikerat team av utvecklare och SDETs från olika företag samt bidrag från människor över hela världen.
 
-## Technical Steering Committee
+## Technical Steering Committee {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ WebdriverIO-utvecklingen leds av ett dedikerat team av utvecklare och SDETs frå
     Senior Solutions Architect <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## Project Collaborators
+## Project Collaborators {#project-collaborators}
 
 <Card
     name="Baruch Velez"

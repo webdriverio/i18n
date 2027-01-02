@@ -12,20 +12,20 @@ import TabItem from '@theme/TabItem';
 
 क्यूमेट सर्विस वेब एप्लिकेशन और API के परीक्षण के लिए टाइपस्क्रिप्ट में निर्मित एक कस्टम WebdriverIO सेवा है।
 
-## पेजेस
+## पेजेस {#pages}
 कृपया हमारा आधिकारिक और अधिक विस्तृत दस्तावेज़ीकरण [यहां](https://sap.github.io/wdio-qmate-service/) देखें।
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 सेवा के नवीनतम संस्करण को इंस्टॉल करने के लिए, बस निम्न कमांड निष्पादित करें:
 ```bash
 npm install @sap_oss/wdio-qmate-service@latest
 ```
 
-## संपर्क
+## संपर्क {#contact}
 - [Benjamin Warth](mailto:benjamin.warth@sap.com)
 - [Georgios Treska](mailto:georgios.treska@sap.com)
 - [Marvin Grüßinger](mailto:marvin.gruessinger@sap.com)
 
 
-## लाइसेंस
+## लाइसेंस {#license}
 कॉपीराइट (c) 2021-2022 SAP SE या SAP सहयोगी कंपनी और wdio-qmate-service योगदानकर्ता। कॉपीराइट और लाइसेंस जानकारी के लिए कृपया हमारा [LICENSE](https://github.com/SAP/wdio-qmate-service/blob/main/./LICENSES/Apache-2.0.txt) देखें। तृतीय-पक्ष घटकों और उनकी लाइसेंसिंग/कॉपीराइट जानकारी सहित विस्तृत जानकारी [REUSE टूल के माध्यम से](https://api.reuse.software/info/github.com/SAP/wdio-qmate-service) उपलब्ध है।

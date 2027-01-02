@@ -17,7 +17,7 @@ npx wdio session -s debug-0-0 resume
 
 `--debug=agent` 없이 `browser.debug()`를 사용하면 여전히 테스트 내부에서 [REPL](/docs/repl)이 열립니다. `--debug=agent`는 코딩 에이전트를 포함한 다른 프로세스가 `wdio session`으로 일시 중지된 워커를 제어할 수 있게 해주는 방법입니다.
 
-## REPL 연결하기
+## REPL 연결하기 {#attach-a-repl}
 
 `wdio repl --session <name>`은 이미 열려 있는 세션에 연결하며, 종료할 때 세션을 계속 실행 상태로 둡니다:
 
@@ -28,11 +28,11 @@ npx wdio repl --session default
 
 각 REPL 줄은 `wdio session exec`로 실행됩니다. `.exit`를 입력하면 `Detached from "default" (still running)`이 출력됩니다.
 
-## Doctor
+## Doctor {#doctor}
 
 `npx wdio session doctor`는 세션을 열기 전에 Node.js, 브라우저, Appium, SDK 및 클라우드 자격 증명을 확인합니다. `doctor <target>`은 해당 대상에 필요한 항목만 확인합니다. 검사에 실패하면 프로세스가 종료 코드 1로 종료됩니다. 아직 시작 중인 세션은 그대로 유지됩니다. 프로세스가 사라진 세션은 제거됩니다.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 | 메시지 | 해결 방법 |
 | --- | --- |
@@ -40,7 +40,7 @@ npx wdio repl --session default
 | `debug-0-0` 세션이 없음 | 실행이 아직 일시 중지되지 않았거나 다른 워커 id를 사용했습니다. `wdio session list`로 이름을 확인할 수 있습니다. |
 | 일시 중지가 발생하지 않음 | 명령은 `wdio run --debug=agent`여야 합니다. 통과하는 테스트는 `browser.debug()`를 호출하지 않는 한 일시 중지되지 않습니다. |
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [디버깅](/docs/debugging) — `browser.debug()`, 중단점 및 불안정한 테스트
 - [REPL](/docs/repl) — 대화형 셸

@@ -6,7 +6,7 @@ description: Skonfiguruj i uruchamiaj testy end-to-end, komponentowe, wizualne o
 
 WebdriverIO automatyzuje przeglądarki desktopowe (Chrome, Chromium, Firefox, Microsoft Edge i Safari) za pomocą standardowych sterowników przeglądarek. Domyślnie próbuje otworzyć sesję [WebDriver BiDi](/docs/automationProtocols), czyli dwukierunkowego następcy klasycznego protokołu WebDriver. BiDi umożliwia korzystanie z takich funkcji jak mockowanie sieci i emulacja Web API. Aby z tego zrezygnować, ustaw `wdio:enforceWebDriverClassic: true` w swoich capabilities. Nie musisz samodzielnie instalować sterowników: wystarczy ustawić `browserName`, a WebdriverIO pobierze i uruchomi odpowiedni Chromedriver, Geckodriver lub Edgedriver. Instaluje również Chrome, Chromium lub Firefox, jeśli nie znajdzie lokalnej instalacji. Microsoft Edge musi być już zainstalowany, a Safaridriver jest dostarczany razem z macOS. Ten sam testrunner może również uruchamiać testy wewnątrz przeglądarki za pomocą Browser Runnera. Obejmuje to testy jednostkowe i komponentowe dla React, Vue, Svelte, SolidJS, Preact, Lit i Stencil.
 
-## Szybki start
+## Szybki start {#quick-start}
 
 Utwórz szkielet projektu interaktywnie za pomocą `npm init wdio@latest .`. Przekazanie `--yes` wybiera ustawienia domyślne: Mocha, Chrome i page objects. Aby skonfigurować projekt ręcznie, zainstaluj testrunner, adapter frameworka, reporter oraz `tsx` dla TypeScript:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 Każda capability otrzymuje własne procesy robocze (workery), więc spec zostanie uruchomiony zarówno w Chrome, jak i w Firefox. Inne prawidłowe wartości `browserName` to `chromium`, `msedge` i `safari`. Aby uruchomić przeglądarkę w trybie headless, dodaj argumenty przeglądarki, takie jak `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. Informacje dla Firefox i Edge znajdziesz w sekcji [Uruchamianie przeglądarki w trybie headless](/docs/capabilities#run-browser-headless); Safari nie ma trybu headless.
 
-## Wybierz swoją ścieżkę
+## Wybierz swoją ścieżkę {#choose-your-path}
 
 Testy end-to-end w różnych przeglądarkach:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Browser Runner wymaga `@wdio/browser-runner`. Preset React potrzebuje również `@vitejs/plugin-react`, a przewodniki zalecają `@testing-library/react` do renderowania. Presety istnieją dla `vue`, `svelte`, `solid`, `react`, `preact` i `stencil`. W pozostałych przypadkach użyj zamiast tego `viteConfig`.
 
-## Rozwiązywanie problemów
+## Rozwiązywanie problemów {#troubleshooting}
 
 - Chrome nie uruchamia się w CI z komunikatem "user data directory is already in use" lub "DevToolsActivePort file doesn't exist": zobacz [Tryb headless i serwery wyświetlania](/docs/headless-and-display-servers#troubleshooting).
 - Testy z hoverem lub `moveTo()` sporadycznie kończą się niepowodzeniem przy przeglądarce z interfejsem graficznym i równoległych workerach, w systemie Windows lub pod Xvfb w Linuksie: gdy okno przeglądarki innego workera otwiera się lub zamyka pod kursorem systemowym, strona znajdująca się pod nim otrzymuje rzeczywiste zdarzenia myszy. Uruchamiaj testy w trybie headless, za pomocą `wdio run --headless` lub argumentów opisanych w sekcji [Uruchamianie przeglądarki w trybie headless](/docs/capabilities#run-browser-headless). W Linuksie problemu pozwala również uniknąć [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`).
@@ -127,7 +127,7 @@ Browser Runner wymaga `@wdio/browser-runner`. Preset React potrzebuje również 
 - Nie można pobrać sterowników lub przeglądarek za serwerem proxy: zobacz [Własny host pobierania sterowników](/docs/capabilities#custom-driver-download-host) i [Konfiguracja proxy](/docs/proxy).
 - Niestabilne testy: zobacz [Ponawianie niestabilnych testów](/docs/retry) i [Debugowanie](/docs/debugging).
 
-## Kolejne kroki
+## Kolejne kroki {#next-steps}
 
 - Dokumentacja [Konfiguracji](/docs/configuration) opisująca każdą opcję `wdio.conf.ts`.
 - [Konfiguracja TypeScript](/docs/typescript) i [Frameworki](/docs/frameworks) (Mocha, Jasmine, Cucumber).

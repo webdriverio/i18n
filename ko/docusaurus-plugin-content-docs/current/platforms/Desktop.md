@@ -13,11 +13,11 @@ WebdriverIO가 데스크톱 앱을 자동화하는 방식은 앱이 어떻게 �
 | Tauri | 지원 | 지원 | 지원 | `@wdio/tauri-service` (임베디드 플러그인, `tauri-driver` 또는 CrabNebula) |
 | Dioxus | 지원 | 지원 | 지원 | `@wdio/dioxus-service` (임베디드 드라이버, 외부 드라이버는 Windows 전용) |
 
-## 빠른 시작
+## 빠른 시작 {#quick-start}
 
 `npm create wdio@latest ./`로 이 모든 설정의 기본 구조를 생성할 수 있습니다. "Desktop Testing - of Electron, Tauri, Dioxus, or macOS Applications"를 선택한 다음 사용하는 프레임워크를 선택하세요. 아래의 모든 설정에는 `@wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter tsx`와 `"types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]`가 포함된 `tsconfig.json`도 필요합니다.
 
-### Electron (macOS, Windows, Linux)
+### Electron (macOS, Windows, Linux) {#electron-macos-windows-linux}
 
 ```sh
 npm install --save-dev @wdio/electron-service
@@ -58,7 +58,7 @@ describe('Electron Testing', () => {
 
 메인 프로세스에서 코드를 실행하려면 `browser.electron.execute((electron, ...args) => { ... })`를 사용하고, Electron API를 모킹하려면 `browser.electron.mock()`을 사용하세요.
 
-### macOS 네이티브 앱 (Appium Mac2)
+### macOS 네이티브 앱 (Appium Mac2) {#native-macos-app-appium-mac2}
 
 ```sh
 npm install --save-dev @wdio/appium-service appium appium-mac2-driver
@@ -100,14 +100,14 @@ describe('MacOS Testing', () => {
 
 `appium:bundleId`는 세션 시작 시 실행할 앱을 지정합니다.
 
-### Tauri 및 Dioxus
+### Tauri 및 Dioxus {#tauri-and-dioxus}
 
 두 프레임워크 모두 앱에 Rust 측 추가 작업이 필요하므로 각각의 빠른 시작 가이드를 따르세요.
 
 - Tauri: `tauri-plugin-wdio-webdriver` 크레이트(임베디드 프로바이더)를 추가한 다음 `services: [['tauri', { appBinaryPath: './src-tauri/target/release/my-tauri-app', driverProvider: 'embedded' }]]`를 사용하세요. [Tauri 빠른 시작](/docs/desktop-testing/tauri/quick-start)을 참고하세요.
 - Dioxus: `wdio-dioxus-bridge` 크레이트를 추가하고 디버그 빌드(`cargo build`)를 생성하세요. 그런 다음 `browserName: 'dioxus'` 및 `'dioxus:options': { application: './target/debug/my-app' }`와 함께 `services: [['dioxus', { driverProvider: 'embedded' }]]`를 사용하세요. [Dioxus 빠른 시작](/docs/desktop-testing/dioxus/quick-start)을 참고하세요.
 
-## 경로 선택하기
+## 경로 선택하기 {#choose-your-path}
 
 - [macOS](/docs/desktop-testing/macos): Appium과 Mac2 드라이버를 사용하는 macOS 네이티브 앱.
 - [Windows](/docs/desktop-testing/windows): Windows 네이티브 앱 자동화의 현재 상황.
@@ -116,7 +116,7 @@ describe('MacOS Testing', () => {
 - [Dioxus](/docs/desktop-testing/dioxus): [플랫폼 지원](/docs/desktop-testing/dioxus/platform-support), [구성](/docs/desktop-testing/dioxus/configuration), [브리지 설정](/docs/desktop-testing/dioxus/plugin-setup), [브라우저 모드](/docs/desktop-testing/dioxus/browser-mode)(모킹된 명령을 사용하여 Chrome에서 실행하는 프런트엔드 전용 테스트), [사용 예제](/docs/desktop-testing/dioxus/usage-examples) 및 [API 레퍼런스](/docs/desktop-testing/dioxus/api).
 - [멀티리모트](/docs/multiremote): Electron, Tauri, Dioxus 서비스는 멀티리모트 세션을 지원합니다. 예를 들어 하나의 테스트에서 두 개의 앱 인스턴스를 실행할 수 있습니다.
 
-## Linux
+## Linux {#linux}
 
 Linux에서 WebdriverIO는 Electron, Tauri, Dioxus 앱을 제어합니다. 알아두어야 할 사항은 다음과 같습니다.
 
@@ -125,14 +125,14 @@ Linux에서 WebdriverIO는 Electron, Tauri, Dioxus 앱을 제어합니다. 알�
 - Dioxus는 Linux에서 `embedded` 프로바이더만 지원하며, Dioxus 앱을 빌드하려면 WebKitGTK 개발 라이브러리가 필요합니다.
 - Ubuntu 24.04 이상 및 기타 AppArmor가 활성화된 배포판의 Electron: Electron이 시작되지 않으면 서비스 옵션 `apparmorAutoInstall`을 설정하세요.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 - Electron: [일반적인 문제](/docs/desktop-testing/electron/common-issues). 예: CI에서 발생하는 "DevToolsActivePort file doesn't exist" 오류.
 - Tauri: Edge WebDriver와 WebView2 버전 불일치를 포함한 [문제 해결](/docs/desktop-testing/tauri/troubleshooting).
 - Dioxus: [문제 해결](/docs/desktop-testing/dioxus/troubleshooting).
 - macOS: Xcode와 같은 드라이버별 설정은 [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) 프로젝트를 참고하세요.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - 모든 `wdio.conf.ts` 옵션에 대한 [구성](/docs/configuration) 레퍼런스.
 - Mac2 설정을 위한 [Appium 서비스](/docs/appium-service) 옵션.

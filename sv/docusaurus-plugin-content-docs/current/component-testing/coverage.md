@@ -6,7 +6,7 @@ description: "Samla in kodtäckning för komponenttester med browser runner, som
 
 WebdriverIO:s browser runner stöder rapportering av kodtäckning med hjälp av [`istanbul`](https://istanbul.js.org/). Testrunnern instrumenterar automatiskt din kod med Vite och samlar in kodtäckning åt dig.
 
-## Hur det fungerar
+## Hur det fungerar {#how-it-works}
 
 `@wdio/browser-runner` använder Vite för att serva din applikation. När du aktiverar kodtäckning lägger den till ett plugin i Vite-servern som försöker instrumentera din källkod i farten när den efterfrågas av webbläsaren.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## Installation
+## Installation {#setup}
 
 För att aktivera rapportering av kodtäckning, aktivera den via konfigurationen för WebdriverIO:s browser runner, t.ex.:
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## Ignorera kod
+## Ignorera kod {#ignoring-code}
 
 Det kan finnas delar av din kodbas som du medvetet vill utesluta från spårning av kodtäckning. För att göra det kan du använda följande tolkningsdirektiv:
 

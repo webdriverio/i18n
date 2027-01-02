@@ -14,7 +14,7 @@ description: "வழக்கமான selectors போதுமானதாக 
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### இது எவ்வாறு செயல்படுகிறது
+### இது எவ்வாறு செயல்படுகிறது {#how-does-it-work}
 
 இந்த service பின்வருவனவற்றைச் செய்யும்:
 

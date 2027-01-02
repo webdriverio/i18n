@@ -12,7 +12,7 @@ description: "Προσομοιώστε αιτήματα και αποκρίσε�
 
 :::
 
-## Δημιουργία ενός mock
+## Δημιουργία ενός mock {#creating-a-mock}
 
 Πριν μπορέσετε να τροποποιήσετε οποιεσδήποτε αποκρίσεις, πρέπει πρώτα να ορίσετε ένα mock. Αυτό το mock περιγράφεται από το url του πόρου και μπορεί να φιλτραριστεί με βάση τη [μέθοδο αιτήματος](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) ή τα [headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Ο πόρος αντιστοιχίζεται χρησιμοποιώντας ένα [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), όπου το `*` αντιστοιχεί σε οποιαδήποτε ακολουθία χαρακτήρων. Ένα url χωρίς πρωτόκολλο αντιστοιχίζεται μόνο με τη διαδρομή (path) του αιτήματος, οπότε το `*/users/list` αντιστοιχεί σε αυτή τη διαδρομή σε οποιοδήποτε origin:
 
@@ -51,11 +51,11 @@ const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' 
 
 :::
 
-## Καθορισμός προσαρμοσμένων αποκρίσεων
+## Καθορισμός προσαρμοσμένων αποκρίσεων {#specifying-custom-responses}
 
 Αφού ορίσετε ένα mock, μπορείτε να ορίσετε προσαρμοσμένες αποκρίσεις για αυτό. Αυτές οι προσαρμοσμένες αποκρίσεις μπορεί να είναι είτε ένα αντικείμενο για απόκριση με JSON, είτε ένα τοπικό αρχείο για απόκριση με ένα προσαρμοσμένο fixture, είτε ένας πόρος του web για την αντικατάσταση της απόκρισης με έναν πόρο από το διαδίκτυο.
 
-### Mocking αιτημάτων API
+### Mocking αιτημάτων API {#mocking-api-requests}
 
 Για να κάνετε mock αιτήματα API όπου αναμένετε απόκριση JSON, το μόνο που χρειάζεται είναι να καλέσετε το `respond` στο αντικείμενο mock με ένα αυθαίρετο αντικείμενο που θέλετε να επιστραφεί, π.χ.:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### Mocking πόρων κειμένου
+### Mocking πόρων κειμένου {#mocking-text-resources}
 
 Αν θέλετε να τροποποιήσετε πόρους κειμένου όπως JavaScript, αρχεία CSS ή άλλους πόρους βασισμένους σε κείμενο, μπορείτε απλώς να περάσετε μια διαδρομή αρχείου και το WebdriverIO θα αντικαταστήσει τον αρχικό πόρο με αυτό, π.χ.:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### Ανακατεύθυνση πόρων web
+### Ανακατεύθυνση πόρων web {#redirect-web-resources}
 
 Μπορείτε επίσης απλώς να αντικαταστήσετε έναν πόρο web με έναν άλλο πόρο web, αν η επιθυμητή απόκρισή σας φιλοξενείται ήδη στο web. Αυτό λειτουργεί τόσο με μεμονωμένους πόρους σελίδας όσο και με την ίδια την ιστοσελίδα, π.χ.:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // επιστρέφει "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### Δυναμικές αποκρίσεις
+### Δυναμικές αποκρίσεις {#dynamic-responses}
 
 Αν η απόκριση του mock σας εξαρτάται από την αρχική απόκριση του πόρου, μπορείτε επίσης να τροποποιήσετε δυναμικά τον πόρο περνώντας μια συνάρτηση που λαμβάνει την αρχική απόκριση ως παράμετρο και ορίζει το mock με βάση την τιμή επιστροφής, π.χ.:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## Ακύρωση mocks
+## Ακύρωση mocks {#aborting-mocks}
 
 Αντί να επιστρέψετε μια προσαρμοσμένη απόκριση, μπορείτε επίσης απλώς να ακυρώσετε το αίτημα με ένα από τα ακόλουθα σφάλματα HTTP:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## Spies
+## Spies {#spies}
 
 Κάθε mock είναι αυτόματα ένα spy που μετράει τον αριθμό των αιτημάτων που έκανε ο browser σε αυτόν τον πόρο. Αν δεν εφαρμόσετε μια προσαρμοσμένη απόκριση ή λόγο ακύρωσης στο mock, συνεχίζει με την προεπιλεγμένη απόκριση που θα λαμβάνατε κανονικά. Αυτό σας επιτρέπει να ελέγξετε πόσες φορές έκανε ο browser το αίτημα, π.χ. σε ένα συγκεκριμένο API endpoint.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 Αν χρειάζεται να περιμένετε μέχρι να λάβει απόκριση ένα αίτημα που ταιριάζει, χρησιμοποιήστε το `mock.waitForResponse(options)`. Δείτε την αναφορά API: [waitForResponse](/docs/api/mock/waitForResponse).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Σε έναν browser [multi-remote](/docs/multiremote), το `mock()` επιστρέφει ένα `MultiRemoteMock` αντί για ένα μεμονωμένο `Mock`. Μέθοδοι όπως οι `respond()` και `restore()` εκτελούνται σε κάθε instance. Το `waitForResponse()` περιμένει μέχρι κάθε instance να έχει μια απόκριση που ταιριάζει. Τα αιτήματα που καταγράφονται παραμένουν στο mock του αντίστοιχου browser:
 

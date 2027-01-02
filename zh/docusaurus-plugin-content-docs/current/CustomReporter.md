@@ -58,7 +58,7 @@ export const config = {
 
 你也可以将报告器发布到 NPM，让所有人都能使用。请像其他报告器一样将包命名为 `wdio-<reportername>-reporter`，并添加 `wdio` 或 `wdio-reporter` 等关键词。
 
-## 事件处理器
+## 事件处理器 {#event-handler}
 
 你可以为测试期间触发的多个事件注册事件处理器。以下所有处理器都会接收包含当前状态和进度等有用信息的载荷。
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## 报告器与并行测试
+## 报告器与并行测试 {#reporters-and-parallel-tests}
 
 使用[spec 文件内的并行测试](./ParallelTests.md)时，同一个 spec 文件中的测试会相互重叠：一个测试的 `onTestStart` 可能出现在另一个测试的 `onTestEnd` 之前，不同测试的命令也会交错。`WDIOReporter` 会为你处理这些情况。在并行模式下，框架事件会携带两个额外字段：
 
@@ -187,7 +187,7 @@ export default class CountingReporter extends WDIOReporter {
 
 :::
 
-### 单元
+### 单元 {#units}
 
 单元是一个测试或场景及其所有尝试。在并行模式下，一个单元是一个浏览上下文，从其第一个事件到 `context:end`。在顺序运行中，一个单元是一个测试或一个 Cucumber 场景（在步骤级别下为该场景的套件）。在两种模式下，单元都是报告器存储每个测试状态时应使用的键。
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### 树辅助方法
+### 树辅助方法 {#tree-helpers}
 
 报告器会记录每个统计信息对象所属的套件。使用以下方法即可读取树结构，无需自行记录：
 
@@ -254,11 +254,11 @@ export default class PerTestReporter extends WDIOReporter {
 - `this.pathOf(stats)`：该统计信息之上的套件，从最外层开始，不包括根套件。
 - `this.depthOf(stats)`：这些套件的数量。
 
-### 日志和命令的归属者
+### 日志和命令的归属者 {#owner-of-a-log-and-a-command}
 
 对于没有事件的日志，`getContextTest()` 并不总是返回其归属者。在钩子中，它可能返回 `undefined` 或最后开始的测试。调用 `this.getContextOwner()` 可获取拥有调用方输出的统计信息：其并行上下文的测试；否则为该上下文中打开的钩子（在其测试之前，以及在 `suite:retry` 之后直到下一次尝试开始一个步骤为止）；否则为带有 `hookKind` 且没有上下文的打开的 `beforeAll` / `afterAll` 钩子；否则在顺序运行的 Cucumber 场景中，在其第一个步骤之前，为该场景中打开的钩子（带有 `hookKind`）。如果在并行运行中没有上下文且没有并行测试在运行，则归属者是最后打开的单元的最后一个测试，而不是最后开始的测试。在所有其他情况下，它与 `getContextTest()` 相同。`getContextTest()` 和 `getContextId()` 的行为不变。
 
-### 钩子
+### 钩子 {#hooks}
 
 框架可以在钩子上发送以下字段。不发送 `hookKind` 的框架会保留报告器旧的归属规则，即根据钩子的标题判断。如果你为某个框架编写适配器，请发送 `hookKind` 以使用新规则。
 
@@ -272,7 +272,7 @@ export default class PerTestReporter extends WDIOReporter {
 - `test.file`：测试所在 spec 文件的路径（对于 Cucumber 为 feature 文件），前提是框架发送了该字段（Mocha、Jasmine、Cucumber 和 Vitest 都会发送）。在分组 spec 文件的情况下，每个位于所有 `describe()` 之外的 Mocha 测试都有自己的 spec 文件。位于所有 `describe()` 之外的 Jasmine 测试没有文件。
 - `hookStats.state`：当钩子失败时，基础报告器会设置为 `'failed'`；当框架跳过该钩子时（Mocha `this.skip()`、Cucumber 钩子结果 `SKIPPED`），设置为 `'skipped'`。通过的钩子保持为 `undefined`。报告器可以在其自己的统计信息上设置 `'passed'`（`AllureReporter` 就是这样做的）。每个报告器都有自己的 `HookStats`。
 
-### 浏览器名称
+### 浏览器名称 {#browser-name}
 
 `runner.capabilities` 是会话的 capabilities（在多远程运行中，是实例名称到其 capabilities 的映射）。要显示运行的浏览器，请使用 `getBrowserNames(runner.capabilities, runner.isMultiRemote)`（`@wdio/reporter` 的导出）。它为每个会话返回一个名称，顺序与多远程实例的顺序一致：`getBrowserName(caps)` 的结果（浏览器，否则为 Appium 应用），否则为 Appium 设备名称。不具备上述任何一项的会话没有对应条目。如果你的报告器有浏览器名称选项，请在用户设置该选项时显示它，否则显示这些名称。要将 capabilities 放入文件名或包名中，请使用 `sanitizeCaps(caps)`：它返回一个 capability 字符串。要获取每个会话的 capabilities 及其多远程实例名称，请使用 `getSessions(runner.capabilities, runner.isMultiRemote)`：它返回 `{ name?, capabilities }[]`（仅在多远程运行中设置 `name`），会解包 `alwaysMatch`，并保留没有 capabilities 的多远程实例及其名称和空的 capabilities。要显示移动会话及其设备和平台，请使用 `getSessionNames(runner.capabilities, runner.isMultiRemote)`：它会在名称后添加 ` on <device> (<platform> <version>)`，例如 `MyApp.app on iPhone 17 (iOS 18.2)`，而桌面浏览器保持不变。
 
@@ -284,7 +284,7 @@ export default class PerTestReporter extends WDIOReporter {
 
 :::
 
-## 等待直到 `isSynchronised`
+## 等待直到 `isSynchronised` {#wait-until-issynchronised}
 
 如果你的报告器需要执行异步操作来报告数据（例如上传日志文件或其他资源），你可以在自定义报告器中重写 `isSynchronised` 方法，让 WebdriverIO 运行器等待直到你完成所有计算。可以在 [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts) 中看到这样的示例：
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 这样，运行器将等待直到所有日志信息都上传完毕。
 
-## 在 NPM 上发布报告器
+## 在 NPM 上发布报告器 {#publish-reporter-on-npm}
 
 为了让 WebdriverIO 社区更容易使用和发现报告器，请遵循以下建议：
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### 将已发布的服务添加到 WDIO CLI 和文档
+### 将已发布的服务添加到 WDIO CLI 和文档 {#add-published-service-to-wdio-cli-and-docs}
 
 我们非常感谢每一个能帮助他人更好地运行测试的新插件！如果你创建了这样的插件，请考虑将其添加到我们的 CLI 和文档中，以便更容易被找到。
 

@@ -8,11 +8,11 @@ Enregistre les sessions du navigateur sous forme de vidéos `.webm`. Les vidéos
 
 Disponible avec les trois adaptateurs : **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** et **[Nightwatch.js](/docs/devtools/nightwatch#screencast)**. Le mode de capture diffère selon le framework (push CDP lorsque c'est possible, polling sinon - voir [Compatibilité des navigateurs](#browser-support) ci-dessous).
 
-## Démo
+## Démo {#demo}
 
 ![Screencast Demo](/img/devtools/screencast.gif)
 
-## Installation
+## Installation {#setup}
 
 L'encodage du screencast nécessite le binaire **ffmpeg** dans le `PATH`. Le wrapper `fluent-ffmpeg` est installé avec l'adaptateur, il n'y a donc rien d'autre à ajouter :
 
@@ -24,7 +24,7 @@ sudo apt install ffmpeg    # Ubuntu/Debian
 
 Sans ffmpeg, l'enregistreur fonctionne toujours, mais l'étape d'encodage affiche un avertissement et n'écrit aucun fichier.
 
-## Configuration
+## Configuration {#configuration}
 
 ```ts
 services: [
@@ -43,7 +43,7 @@ services: [
 ]
 ```
 
-## Options
+## Options {#options}
 
 | Option | Type | Défaut | Description |
 |---|---|---|---|
@@ -55,7 +55,7 @@ services: [
 | `pollIntervalMs` | `number` | `200` | Intervalle entre les captures d'écran en millisecondes pour les navigateurs autres que Chrome (mode polling). Plus la valeur est faible, plus la vidéo est fluide, mais plus il y a d'allers-retours WebDriver pendant l'exécution des tests |
 | `maxBufferFrames` | `number` | `2000` | Nombre maximal de frames conservées en mémoire. Au-delà, le buffer est allégé sur place, en conservant la première et la dernière frame |
 
-## Compatibilité des navigateurs
+## Compatibilité des navigateurs {#browser-support}
 
 L'enregistrement fonctionne sur tous les principaux navigateurs grâce à une sélection automatique du mode :
 
@@ -66,14 +66,14 @@ L'enregistrement fonctionne sur tous les principaux navigateurs grâce à une s�
 
 Aucune modification de configuration n'est nécessaire pour changer de mode - le service détecte automatiquement les capacités du navigateur et indique dans les logs quel mode est actif.
 
-## Comportement
+## Comportement {#behaviour}
 
 - L'enregistrement démarre à l'ouverture de la session du navigateur et s'arrête à sa fermeture.
 - Les frames vides initiales (capturées avant la première navigation vers une URL) sont automatiquement supprimées afin que les vidéos commencent à la première action significative sur la page.
 - Si `browser.reloadSession()` est appelé en cours d'exécution, le service finalise l'enregistrement en cours et en démarre un nouveau pour la nouvelle session. Chaque session produit son propre fichier `.webm`.
 - Lorsque plusieurs enregistrements existent, l'interface DevTools affiche une liste déroulante **Recording N** permettant de passer de l'un à l'autre.
 
-### Emplacement des fichiers de sortie
+### Emplacement des fichiers de sortie {#where-output-files-land}
 
 Chaque adaptateur écrit dans un dossier `test-results/` ; le répertoire de base dans lequel il se trouve diffère, car les adaptateurs partagent un même résolveur mais lui fournissent des entrées différentes :
 
@@ -85,7 +85,7 @@ Chaque adaptateur écrit dans un dossier `test-results/` ; le répertoire de bas
 
 Les répertoires situés sous `node_modules/` sont ignorés pour Selenium/Nightwatch afin que les workspaces liés par symlink ne déposent pas de vidéos dans un dossier de dépendance, et un répertoire non accessible en écriture passe au candidat suivant.
 
-## Fichiers de sortie
+## Fichiers de sortie {#output-files}
 
 Le mode live diffuse les données capturées vers le tableau de bord via WebSocket et n'écrit **aucun fichier de trace sur le disque** — pour obtenir un artefact portable, utilisez le [mode trace](/docs/devtools/wdio/trace-mode) (`trace.zip`). Le seul fichier écrit par le mode live est la vidéo du screencast, et uniquement lorsque `screencast.enabled: true`. Les noms de fichiers sont spécifiques à chaque adaptateur (le nom du framework apparaît dans le préfixe) :
 

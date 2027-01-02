@@ -8,7 +8,7 @@ description: "சோதனைகளை மாற்றாமலேயே Nightwa
 
 ஒரு சோதனை ஏன் தோல்வியடைகிறது என்பதைக் கண்டறிய [Debug Nightwatch Tests](/docs/devtools/debug-nightwatch-tests)-ஐப் பின்பற்றவும். தோல்வி உங்கள் கணினியில் நடந்தாலும் CI-இல் மட்டும் நடந்தாலும் இது பொருந்தும். ஒவ்வொரு setup மற்றும் option-க்குமான குறிப்பு ஆவணம் இந்தப் பக்கம்.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -18,7 +18,7 @@ Node.js 22.23.4+, 24.22.1+ அல்லது 26.15.1+ மற்றும் Nig
 
 ## அமைப்பு {#setup}
 
-### நிலையான Nightwatch (mocha-style)
+### நிலையான Nightwatch (mocha-style) {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 Live mode-இல், சோதனைகள் முடிந்த பிறகும் run திறந்தே இருக்கும். இதனால் நீங்கள் முடிவுகளை மதிப்பாய்வு செய்யலாம். Run-ஐ முடிக்க DevTools சாளரத்தை மூடவும். அல்லது Ctrl+C-ஐ அழுத்தி வெளியேறலாம்; அப்போது சாளரம் திறந்தே இருக்கும்.
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 Main export உடன் `cucumberHooksPath`-ஐயும் import செய்து, அதை Cucumber `require` option-க்கு அனுப்பவும். இது `Before` / `After` scenario hooks மற்றும் `BeforeStep` / `AfterStep` step hooks-ஐப் பதிவு செய்கிறது. இவை WebdriverIO service-இன் `beforeScenario` / `afterScenario` நடத்தையைப் பிரதிபலிக்கின்றன. ஒரு pre-quit `After` hook, ஒவ்வொரு scenario-வின் browser session இன்னும் உயிருடன் இருக்கும்போதே அதன் trace-ஐ flush செய்கிறது.
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## உள்ளமைவு விருப்பங்கள்
+## உள்ளமைவு விருப்பங்கள் {#configuration-options}
 
 | விருப்பம் | வகை | இயல்புநிலை | விளக்கம் |
 |--------|------|---------|-------------|
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 முழு screencast அம்சக் குறிப்புக்கு (browser ஆதரவு, மூன்று adapters-இன் output பாதைகள்), [Screencast page](/docs/devtools/wdio/screencast)-ஐப் பார்க்கவும்.
 
-## BiDi capture (விருப்பத்தேர்வு)
+## BiDi capture (விருப்பத்தேர்வு) {#bidi-capture-opt-in}
 
 Browser console messages, JS exceptions மற்றும் network requests-க்கு WebDriver BiDi capture-ஐ இயக்கவும். இது selenium-devtools பயன்படுத்தும் அதே வழிமுறை - இரண்டு adapters-உம் `@wdio/devtools-core`-இல் உள்ள ஒரே attach logic-ஐப் பகிர்ந்துகொள்கின்றன.
 
@@ -173,13 +173,13 @@ Chrome-இல், performance log பின்னர் அந்த Resource Ti
 
 **`bidi: true` இல்லாவிட்டாலும் `webSocketUrl: true`-ஐ அமைக்கவும்.** இது அமைக்கப்பட்டிருந்தால், adapter ஒவ்வொரு page-இலும் document தொடங்கும்போதே தனது page collector-ஐப் பதிவு செய்கிறது. இதனால் navigations முழுவதும் DOM time-travel துல்லியமாக இருக்கும். இது இல்லாவிட்டால், adapter ஒவ்வொரு navigation-க்குப் பிறகே collector-ஐ inject செய்கிறது. அப்போது புதிய page-இன் முதல் சில தருணங்கள் தவறவிடப்படலாம்.
 
-## நேரடி WebDriver reads மற்றும் remote grids
+## நேரடி WebDriver reads மற்றும் remote grids {#direct-webdriver-reads-and-remote-grids}
 
 Plugin செய்யும் சில reads, Nightwatch-இன் command queue வழியாகச் செல்லாமல், WebDriver HTTP transport மூலம் நேரடியாக driver-க்குச் செல்கின்றன. அவை: page collector-இன் probes மற்றும் drains, per-action snapshot probes மற்றும் screenshots, screencast-இன் screenshots, மற்றும் BiDi இல்லாத session-இல் Chrome-இன் performance log. ஒரு test command இயங்கிக்கொண்டிருக்கும்போது queue வழியாக வேறொரு command அனுப்பப்பட்டால், அது அந்த test command-இன் ஒரு பகுதியாகிவிடும். அப்போது test command முடிவதற்கு முன்பே அதன் `await` திரும்பிவிடும். இதைத் தவிர்க்கவே இந்த reads queue-இல் சேர்வதில்லை; எனவே அவை எந்த test command-ஐயும் இடையில் துண்டிப்பதில்லை.
 
 இவை Nightwatch-க்கு உள்ளமைக்கப்பட்ட அதே connection-ஐப் பயன்படுத்துகின்றன. `webdriver.ssl` அமைக்கப்பட்டிருந்தால், அல்லது அது அமைக்கப்படாமல் port 443 ஆக இருந்தால், https பயன்படுத்தப்படும். `webdriver.username` மற்றும் `webdriver.access_key` இருந்தால், அவற்றிலிருந்து basic authentication பயன்படுத்தப்படும். எனவே https-இல் இயங்கும் அல்லது credentials தேவைப்படும் remote grid-க்கு, plugin-க்காகக் கூடுதல் உள்ளமைவு எதுவும் தேவையில்லை.
 
-## Trace mode
+## Trace mode {#trace-mode}
 
 இது headless capture முறை — DevTools UI சாளரம் எதுவும் திறக்காது. Session முடிவில், adapter ஒரு portable `trace-<sessionId>.zip`-ஐ (அல்லது directory-ஐ) `test-results/` folder-இல் எழுதுகிறது. இந்த folder, தீர்மானிக்கப்பட்ட test / config directory-க்கு அருகில் இருக்கும். இதன் வடிவம் WebdriverIO trace artifact-இன் வடிவத்தைப் போன்றதே.
 
@@ -190,7 +190,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### Granularity மற்றும் Cucumber
+### Granularity மற்றும் Cucumber {#granularity-and-cucumber}
 
 ஒரு artifact எதை உள்ளடக்குகிறது என்பதை `traceGranularity` தீர்மானிக்கிறது — `'session'` (இயல்புநிலை), `'spec'`, அல்லது `'test'`.
 
@@ -234,7 +234,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # devtools monorepo-இல�
 
 Per-test options — `traceGranularity: 'test'`, மற்றும் அதனுடன் இணைந்து பயன்படும் `tracePolicy`, `screenshot`, `video` — ஒவ்வொரு test-இன் slice-ஐயும் பிரிக்க ஒரு per-test hook தேவைப்படுகிறது. **exports-object (mocha-style)** interface-உம் **Cucumber**-உம் (per-scenario hooks) அத்தகைய hook-ஐ வழங்குகின்றன. எனவே அவற்றில் உண்மையான per-test slicing கிடைக்கிறது. **BDD `describe/it`** interface இதற்கு விதிவிலக்கு. Nightwatch ஒவ்வொரு `it()`-ஐயும் உள்ளுக்குள் இயக்கினாலும், plugin-இன் per-test hook-ஐ ஒரு module-க்கு ஒருமுறை மட்டுமே தூண்டுகிறது. எனவே `traceGranularity: 'test'` ஒரே **session-scoped** slice ஆகச் சுருங்குகிறது; அது முதல் test-இன் பெயரில் பதிவாகிறது. Artifacts manifest ஒவ்வொரு testcase-ஐயும் அதன் சரியான நிலையுடன் பட்டியலிடுகிறது; per-test slice/artifact பிரிப்பு மட்டுமே சுருங்குகிறது. Session- மற்றும் spec-granularity traces இதனால் பாதிக்கப்படுவதில்லை.
 
-## எடுத்துக்காட்டுகள்
+## எடுத்துக்காட்டுகள் {#examples}
 
 செயல்படும் எடுத்துக்காட்டுகள் repo-இன் top-level `examples/` directory-இல் உள்ளன. முதலில் workspace-ஐ ஒருமுறை build செய்யவும் (`pnpm install && pnpm build`). பின்னர் repo root-இலிருந்து இயக்கவும்:
 
@@ -244,7 +244,7 @@ Per-test options — `traceGranularity: 'test'`, மற்றும் அதன
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) (`nightwatch.mobile.conf.cjs`) | Appium (Android Clock app; `DEVTOOLS_MOBILE_PLATFORM=ios` உடன் iOS Settings) | `pnpm demo:nightwatch:mobile` |
 
-## Mobile (Appium)
+## Mobile (Appium) {#mobile-appium}
 
 Appium sessions live மற்றும் trace mode இரண்டிலும் பதிவு செய்யப்படுகின்றன. `selenium`-இன் கீழ் Appium-ஐ `use_appium: true`, `start_process: false` மற்றும் `default_path_prefix: ''` உடன் அறிவிக்கவும். Native app-க்கு `browserName: null` என அமைக்கவும். இல்லாவிட்டால் Nightwatch தானாக Firefox-ஐ நிரப்பிவிடும்; அப்போது adapter அந்த session-இல் ஒரு web page இருப்பதாகக் கருதும். Appium BiDi-ஐ வழங்காததால் `bidi`-ஐ முடக்கியே வைக்கவும். Native app-இன் network-ஐப் பதிவு செய்ய, `desiredCapabilities`-இல் `'appium:intercept': true` என அமைத்து, Appium-இல் appium-interceptor plugin-ஐ இயக்கவும். [Native app network](/docs/devtools/mobile#native-app-network)-ஐப் பார்க்கவும்.
 
@@ -275,7 +275,7 @@ module.exports = {
 
 Native sessions-இல் DOM இல்லை. அவை commands, screenshots மற்றும் element data-வை platform-இன் XML tree-இலிருந்து பதிவு செய்கின்றன. Trace mode-இல், ஒவ்வொரு action-இன் element பட்டியலும் accessibility tree-உம் app-இன் page source-இலிருந்து உருவாக்கப்படுகின்றன. இந்த page source, screenshot எடுக்கப்படும் அதே நேரத்தில் படிக்கப்படுகிறது. iOS-இல் capture நேரத்தின் பெரும்பகுதி இதற்கே செலவாகிறது. Hybrid app-இன் webview-உம் native ஆகவே பதிவு செய்யப்படுகிறது. இதை `pnpm demo:nightwatch:mobile` மூலம் முயற்சிக்கலாம். இந்தக் கட்டளையை devtools repo-இன் build செய்யப்பட்ட checkout-இன் root-இலிருந்து இயக்கவும் (setup படிகள் [Running an example](/docs/devtools/mobile#running-an-example)-இல் உள்ளன). முழு mobile குறிப்புக்கு [Mobile Testing page](/docs/devtools/mobile)-ஐப் பார்க்கவும்.
 
-## அம்சங்கள்
+## அம்சங்கள் {#features}
 
 Nightwatch adapter, WebdriverIO வழங்கும் அதே DevTools UI அனுபவத்தை வழங்குகிறது. கீழே உள்ள ஒவ்வொரு அம்சமும் அடிப்படை `globals: nightwatchDevtools({ port: 3000 })` setup உடனேயே தானாகப் பதிவு செய்யப்படுகிறது; ஒவ்வொரு அம்சத்துக்கும் தனி config தேவையில்லை. Network logs-க்கு மட்டும் கூடுதலாக `'goog:loggingPrefs': { performance: 'ALL' }` தேவை; இது [Setup](#setup)-இல் காட்டப்பட்டுள்ளது. ஒவ்வொரு link-உம் அந்த அம்சத்தின் முழுக் குறிப்புக்குச் செல்கிறது.
 
@@ -295,7 +295,7 @@ Nightwatch adapter, WebdriverIO வழங்கும் அதே DevTools UI �
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## வரம்புகள்
+## வரம்புகள் {#limitations}
 
 Nightwatch, WebdriverIO அளவுக்கு ஆழமான framework hooks-ஐ வழங்குவதில்லை. எனவே WDIO DevTools service-இலிருந்து சில வேறுபாடுகள் உள்ளன:
 

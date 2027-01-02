@@ -17,22 +17,22 @@ npx ocr-service
 
 Questo avvierà una procedura guidata che ti accompagnerà attraverso i passaggi per selezionare un'immagine e utilizzare un haystack più la modalità avanzata. Vengono poste le seguenti domande
 
-## How would you like to specify the file?
+## How would you like to specify the file? {#how-would-you-like-to-specify-the-file}
 
 È possibile selezionare le seguenti opzioni
 
 -   Use a "file explorer"
 -   Type the file path manually
 
-### Use a "file explorer"
+### Use a "file explorer" {#use-a-file-explorer}
 
 La procedura guidata CLI offre l'opzione di utilizzare un "file explorer" per cercare file sul tuo sistema. Parte dalla cartella da cui richiami il comando. Dopo aver selezionato un'immagine (usa i tasti freccia e il tasto INVIO) passerai alla domanda successiva
 
-### Type the file path manually
+### Type the file path manually {#type-the-file-path-manually}
 
 Si tratta di un percorso diretto a un file da qualche parte sul tuo computer locale
 
-### Would you like to use a haystack?
+### Would you like to use a haystack? {#would-you-like-to-use-a-haystack}
 
 Qui hai la possibilità di selezionare un'area che deve essere elaborata. Questo può velocizzare il processo o ridurre/restringere la quantità di testo che il motore OCR potrebbe trovare. Devi fornire i dati `x`, `y`, `width`, `height` in base alle seguenti domande:
 
@@ -41,14 +41,14 @@ Qui hai la possibilità di selezionare un'area che deve essere elaborata. Questo
 -   Enter the width:
 -   Enter the height:
 
-## Do you want to use the advanced mode?
+## Do you want to use the advanced mode? {#do-you-want-to-use-the-advanced-mode}
 
 La modalità avanzata includerà funzionalità extra come:
 
 -   l'impostazione del contrasto
 -   altre funzionalità in arrivo in futuro
 
-## Demo
+## Demo {#demo}
 
 Ecco una demo
 

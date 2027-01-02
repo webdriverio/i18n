@@ -4,16 +4,16 @@ title: Dla aplikacji mobilnych
 description: "Zintegruj testy aplikacji mobilnych WebdriverIO z BrowserStack App Percy do testowania wizualnego, zaczynając od ustawienia zmiennej PERCY_TOKEN."
 ---
 
-## Zintegruj swoje testy WebdriverIO z App Percy
+## Zintegruj swoje testy WebdriverIO z App Percy {#integrate-your-webdriverio-tests-with-app-percy}
 
 Przed integracją możesz zapoznać się z [samouczkiem przykładowego buildu App Percy dla WebdriverIO](https://www.browserstack.com/docs/app-percy/sample-build/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Zintegruj swój zestaw testów z BrowserStack App Percy. Oto przegląd kroków integracji:
 
-### Krok 1: Utwórz nowy projekt aplikacji w panelu Percy
+### Krok 1: Utwórz nowy projekt aplikacji w panelu Percy {#step-1-create-new-app-project-on-percy-dashboard}
 
 [Zaloguj się](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) do Percy i [utwórz nowy projekt typu aplikacja](https://www.browserstack.com/docs/app-percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation). Po utworzeniu projektu zostanie wyświetlona zmienna środowiskowa `PERCY_TOKEN`. Percy użyje `PERCY_TOKEN`, aby ustalić, do której organizacji i projektu przesłać zrzuty ekranu. Ten `PERCY_TOKEN` będzie potrzebny w kolejnych krokach.
 
-### Krok 2: Ustaw token projektu jako zmienną środowiskową
+### Krok 2: Ustaw token projektu jako zmienną środowiskową {#step-2-set-the-project-token-as-an-environment-variable}
 
 Uruchom podane polecenie, aby ustawić PERCY_TOKEN jako zmienną środowiskową:
 
@@ -23,7 +23,7 @@ $Env:PERCY_TOKEN="<your token here>"    // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Krok 3: Zainstaluj pakiety Percy
+### Krok 3: Zainstaluj pakiety Percy {#step-3-install-percy-packages}
 
 Zainstaluj komponenty wymagane do przygotowania środowiska integracji dla swojego zestawu testów.
 Aby zainstalować zależności, uruchom następujące polecenie:
@@ -32,7 +32,7 @@ Aby zainstalować zależności, uruchom następujące polecenie:
 npm install --save-dev @percy/cli
 ```
 
-### Krok 4: Zainstaluj zależności
+### Krok 4: Zainstaluj zależności {#step-4-install-dependencies}
 
 Zainstaluj aplikację Percy Appium
 
@@ -40,7 +40,7 @@ Zainstaluj aplikację Percy Appium
 npm install --save-dev @percy/appium-app
 ```
 
-### Krok 5: Zaktualizuj skrypt testowy
+### Krok 5: Zaktualizuj skrypt testowy {#step-5-update-test-script}
 Upewnij się, że importujesz @percy/appium-app w swoim kodzie.
 
 Poniżej znajduje się przykładowy test wykorzystujący funkcję percyScreenshot. Używaj tej funkcji wszędzie tam, gdzie musisz wykonać zrzut ekranu.
@@ -60,7 +60,7 @@ Argumenty metody wykonującej zrzut ekranu to:
 ```sh
 percyScreenshot(driver, name[, options])
 ```
-### Krok 6: Uruchom skrypt testowy
+### Krok 6: Uruchom skrypt testowy {#step-6-run-your-test-script}
 
 Uruchom testy za pomocą `percy app:exec`.
 
@@ -81,7 +81,7 @@ To polecenie uruchamia Percy, tworzy nowy build Percy, wykonuje snapshoty i prze
 [percy] Done!
 ```
 
-## Odwiedź następujące strony, aby uzyskać więcej informacji:
+## Odwiedź następujące strony, aby uzyskać więcej informacji: {#visit-the-following-pages-for-more-details}
 - [Zintegruj swoje testy WebdriverIO z Percy](https://www.browserstack.com/docs/app-percy/integrate/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Strona zmiennych środowiskowych](https://www.browserstack.com/docs/app-percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Integracja za pomocą BrowserStack SDK](https://www.browserstack.com/docs/app-percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), jeśli korzystasz z BrowserStack Automate.

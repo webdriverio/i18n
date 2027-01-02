@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 `history` एक्सपोर्ट करने से पहले स्टेप्स को प्रिंट करता है। `history clear` उन्हें हटा देता है।
 
-## पेज ऑब्जेक्ट्स
+## पेज ऑब्जेक्ट्स {#page-objects}
 
 `--page-objects` spec के बगल में एक पेज ऑब्जेक्ट लिखता है। सेलेक्टर्स को उस path के अनुसार समूहित किया जाता है जिस पर वे चले थे। किसी रिकॉर्ड किए गए स्टेप में मौजूद literal `$('…')` एक getter बन जाता है। `$$`, ऐसी strings जिनमें संयोग से `$('…')` मौजूद हो, और dynamic `$(selector)` जैसे हैं वैसे ही रहते हैं।
 
@@ -27,7 +27,7 @@ npx wdio session export --page-objects --out test/specs/cart.e2e.ts
 
 किसी `exec` स्टेप के शीर्ष पर मौजूद `import` को spec के शीर्ष पर, टेस्ट फ़ंक्शन के बाहर, ले जाया (hoist किया) जाता है।
 
-## हेल्पर्स
+## हेल्पर्स {#helpers}
 
 जब कोई स्टेप `exec` के लिए बहुत लंबा हो, तो `.wdio/helpers/` के अंतर्गत एक फ़ाइल जोड़ें। हर फ़ाइल एक फ़ंक्शन को default-export करती है जो browser को प्राप्त करता है और `addCommand` के साथ कमांड्स रजिस्टर करता है। Relative imports उस फ़ाइल के सापेक्ष ही रहते हैं। Bare package imports प्रोजेक्ट से resolve होते हैं।
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 हेल्पर्स तब लोड होते हैं जब सेशन खुलता है, और फिर से `npx wdio session helpers --reload` के साथ। यदि `.wdio/helpers` अभी मौजूद नहीं है, तो सेशन उस पर नज़र रखता है। एक्सपोर्ट किए गए टेस्ट में हेल्पर्स कस्टम कमांड्स बन जाते हैं।
 
-## अगले चरण
+## अगले चरण {#next-steps}
 
 - [कोड चलाएँ](/docs/session/exec) — वे स्टेप्स जिन्हें `export` रिकॉर्ड करता है
 - [कमांड्स](/docs/session-commands) — `export`, `history` और `helpers` फ़्लैग्स

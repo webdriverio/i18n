@@ -12,17 +12,17 @@ custom_edit_url: https://github.com/udarrr/wdio-robonut-service/edit/main/README
 
 ![image](https://raw.githubusercontent.com/udarrr/wdio-robonut-service/HEAD/READMELOGO.png)
 
-### Description
+### Description {#description}
 
 wdio-robonut-service est un service multiplateforme (windows, darwin, linux) avec accès à la souris système, au clavier, au presse-papiers, à l'écran et à la recherche de modèles d'images sur l'écran visible avec [nutjs](https://nutjs.dev/) sous le capot. Avec ce service, il est possible d'effectuer des déplacements système, des clics, des copies, des collages, des saisies, etc. Il est possible de vérifier l'existence et d'obtenir les coordonnées d'un modèle d'image, de le glisser-déposer, etc.
 
-### Installation
+### Installation {#instalation}
 
 ```nodejs
 npm install wdio-robonut-service
 ```
 
-##### Config
+##### Config {#config}
 
 ```typescript
 interface RobotConfig {
@@ -44,7 +44,7 @@ interface RobotConfig {
 }
 ```
 
-##### Comme service wdio dans wdio.conf.ts
+##### Comme service wdio dans wdio.conf.ts {#like-wdio-service-in-wdioconfts}
 
 ```typescript
 import RobotService from 'wdio-robonut-service';
@@ -58,7 +58,7 @@ services: [[RobotService, robotConfig]],
 }
 ```
 
-##### Pour wdio standalone/remote
+##### Pour wdio standalone/remote {#for-wdio-standaloneremote}
 
 exécutez-le une fois après l'initialisation du navigateur
 
@@ -70,7 +70,7 @@ const robotConfig: RobotConfig = {};
 new RobotCommands(browser, robotConfig).addCommands()
 ```
 
-##### Standalone
+##### Standalone {#standalone}
 
 ```typescript
 const robotConfig: RobotConfig = {};
@@ -78,15 +78,15 @@ const robotConfig: RobotConfig = {};
 new RobotDirect(robotConfig).instance()
 ```
 
-### Utilisation
+### Utilisation {#usage}
 
-##### Point d'accès principal
+##### Point d'accès principal {#main-point-access}
 
 ```typescript
 browser.robot
 ```
 
-##### Exemples
+##### Exemples {#examples}
 
 ```typescript
 async function dragAndDropImage(imageDrag: ImageElement,imageDrop: ImageElement, timeout: number = 10000) {
@@ -127,7 +127,7 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
 }
 ```
 
-### API
+### API {#api}
 
 ```typescript
     interface Browser {
@@ -155,13 +155,13 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
     }
 ```
 
-### Fonctionnalités
+### Fonctionnalités {#features}
 
 - [x] Interfaces robot
 - [x] Robot d'image
 - [ ] Robot d'élément Dom (par localisateurs)
 
-### Contraintes
+### Contraintes {#constraints}
 
 - Fonctionne avec un affichage visible (pas en mode headless)
 - Fonctionne dans un seul thread/instance;

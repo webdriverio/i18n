@@ -8,7 +8,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 Ένας runner στο WebdriverIO ενορχηστρώνει πώς και πού εκτελούνται τα τεστ όταν χρησιμοποιείτε το testrunner. Το WebdriverIO υποστηρίζει αυτή τη στιγμή δύο διαφορετικούς τύπους runner: τον τοπικό (local) και τον browser runner.
 
-## Local Runner
+## Local Runner {#local-runner}
 
 Ο [Local Runner](https://www.npmjs.com/package/@wdio/local-runner) εκκινεί το framework σας (π.χ. Mocha, Jasmine ή Cucumber) μέσα σε μια διεργασία worker και εκτελεί όλα τα αρχεία τεστ μέσα στο περιβάλλον Node.js. Κάθε αρχείο τεστ εκτελείται σε ξεχωριστή διεργασία worker ανά capability, επιτρέποντας μέγιστη ταυτόχρονη εκτέλεση. Κάθε διεργασία worker χρησιμοποιεί ένα μόνο στιγμιότυπο browser και επομένως εκτελεί τη δική της συνεδρία browser, επιτρέποντας μέγιστη απομόνωση.
 
@@ -19,7 +19,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 Αν δεν ορίζεται τίποτα άλλο στο `wdio.conf.js`, ο Local Runner είναι ο προεπιλεγμένος runner στο WebdriverIO.
 
-### Εγκατάσταση
+### Εγκατάσταση {#install}
 
 Για να χρησιμοποιήσετε τον Local Runner μπορείτε να τον εγκαταστήσετε μέσω:
 
@@ -27,7 +27,7 @@ import CodeBlock from '@theme/CodeBlock';
 npm install --save-dev @wdio/local-runner
 ```
 
-### Ρύθμιση
+### Ρύθμιση {#setup}
 
 Ο Local Runner είναι ο προεπιλεγμένος runner στο WebdriverIO, οπότε δεν χρειάζεται να τον ορίσετε μέσα στο `wdio.conf.js`. Αν θέλετε να τον ορίσετε ρητά, μπορείτε να το κάνετε ως εξής:
 
@@ -40,7 +40,7 @@ export const {
 }
 ```
 
-## Browser Runner
+## Browser Runner {#browser-runner}
 
 Σε αντίθεση με τον [Local Runner](https://www.npmjs.com/package/@wdio/local-runner), ο [Browser Runner](https://www.npmjs.com/package/@wdio/browser-runner) εκκινεί και εκτελεί το framework μέσα στον browser. Αυτό σας επιτρέπει να εκτελείτε unit tests ή component tests σε έναν πραγματικό browser αντί για ένα JSDOM όπως πολλά άλλα frameworks τεστ. Το bundle των τεστ εκτελείται σε Chrome 90, Edge 90, Firefox 90 και Safari 14.1 ή νεότερες εκδόσεις. Δείτε [Υποστήριξη browser](/docs/component-testing#browser-support).
 
@@ -68,7 +68,7 @@ export const {
 
 Κάθε αρχείο τεστ / ομάδα αρχείων τεστ εκτελείται μέσα σε μία μόνο σελίδα, πράγμα που σημαίνει ότι μεταξύ κάθε τεστ η σελίδα επαναφορτώνεται για να διασφαλιστεί η απομόνωση μεταξύ των τεστ.
 
-### Εγκατάσταση
+### Εγκατάσταση {#install-1}
 
 Για να χρησιμοποιήσετε τον Browser Runner μπορείτε να τον εγκαταστήσετε μέσω:
 
@@ -76,7 +76,7 @@ export const {
 npm install --save-dev @wdio/browser-runner
 ```
 
-### Ρύθμιση
+### Ρύθμιση {#setup-1}
 
 Για να χρησιμοποιήσετε τον Browser runner, πρέπει να ορίσετε μια ιδιότητα `runner` μέσα στο αρχείο `wdio.conf.js`, π.χ.:
 
@@ -89,11 +89,11 @@ export const {
 }
 ```
 
-### Επιλογές Runner
+### Επιλογές Runner {#runner-options}
 
 Ο Browser runner επιτρέπει τις ακόλουθες ρυθμίσεις:
 
-#### `preset`
+#### `preset` {#preset}
 
 Αν ελέγχετε components χρησιμοποιώντας ένα από τα παραπάνω frameworks, μπορείτε να ορίσετε ένα preset που διασφαλίζει ότι όλα είναι ρυθμισμένα από την αρχή. Αυτή η επιλογή δεν μπορεί να χρησιμοποιηθεί μαζί με το `viteConfig`.
 
@@ -110,7 +110,7 @@ export const {
 }
 ```
 
-#### `viteConfig`
+#### `viteConfig` {#viteconfig}
 
 Ορίστε τη δική σας [ρύθμιση Vite](https://vitejs.dev/config/). Μπορείτε είτε να περάσετε ένα προσαρμοσμένο αντικείμενο είτε να εισαγάγετε ένα υπάρχον αρχείο `vite.conf.ts` αν χρησιμοποιείτε το Vite.js για ανάπτυξη. Σημειώστε ότι το WebdriverIO διατηρεί τις προσαρμοσμένες ρυθμίσεις Vite για να στήσει το test harness.
 
@@ -136,46 +136,46 @@ export const {
 }
 ```
 
-#### `headless`
+#### `headless` {#headless}
 
 Αν οριστεί σε `true`, ο runner θα ενημερώσει τα capabilities ώστε να εκτελεί τα τεστ σε headless λειτουργία. Από προεπιλογή αυτό είναι ενεργοποιημένο σε περιβάλλοντα CI όπου μια μεταβλητή περιβάλλοντος `CI` έχει οριστεί σε `'1'` ή `'true'`.
 
 __Τύπος:__ `boolean`<br />
 __Προεπιλογή:__ `false`, ορίζεται σε `true` αν έχει οριστεί η μεταβλητή περιβάλλοντος `CI`
 
-#### `rootDir`
+#### `rootDir` {#rootdir}
 
 Ριζικός κατάλογος του project.
 
 __Τύπος:__ `string`<br />
 __Προεπιλογή:__ `process.cwd()`
 
-#### `coverage`
+#### `coverage` {#coverage}
 
 Το WebdriverIO υποστηρίζει αναφορές κάλυψης τεστ μέσω του [`istanbul`](https://istanbul.js.org/). Δείτε τις [Επιλογές Κάλυψης](#coverage-options) για περισσότερες λεπτομέρειες.
 
 __Τύπος:__ `object`<br />
 __Προεπιλογή:__ `undefined`
 
-### Επιλογές Κάλυψης
+### Επιλογές Κάλυψης {#coverage-options}
 
 Οι ακόλουθες επιλογές επιτρέπουν τη ρύθμιση των αναφορών κάλυψης.
 
-#### `enabled`
+#### `enabled` {#enabled}
 
 Ενεργοποιεί τη συλλογή κάλυψης.
 
 __Τύπος:__ `boolean`<br />
 __Προεπιλογή:__ `false`
 
-#### `include`
+#### `include` {#include}
 
 Λίστα αρχείων που περιλαμβάνονται στην κάλυψη ως glob patterns.
 
 __Τύπος:__ `string[]`<br />
 __Προεπιλογή:__ `[**]`
 
-#### `exclude`
+#### `exclude` {#exclude}
 
 Λίστα αρχείων που εξαιρούνται από την κάλυψη ως glob patterns.
 
@@ -199,75 +199,75 @@ __Προεπιλογή:__
 ]
 ```
 
-#### `extension`
+#### `extension` {#extension}
 
 Λίστα επεκτάσεων αρχείων που πρέπει να περιλαμβάνει η αναφορά.
 
 __Τύπος:__ `string | string[]`<br />
 __Προεπιλογή:__ `['.js', '.cjs', '.mjs', '.ts', '.mts', '.cts', '.tsx', '.jsx', '.vue', '.svelte']`
 
-#### `reportsDirectory`
+#### `reportsDirectory` {#reportsdirectory}
 
 Κατάλογος στον οποίο γράφεται η αναφορά κάλυψης.
 
 __Τύπος:__ `string`<br />
 __Προεπιλογή:__ `./coverage`
 
-#### `reporter`
+#### `reporter` {#reporter}
 
 Reporters κάλυψης που θα χρησιμοποιηθούν. Δείτε την [τεκμηρίωση του istanbul](https://istanbul.js.org/docs/advanced/alternative-reporters/) για αναλυτική λίστα όλων των reporters.
 
 __Τύπος:__ `string[]`<br />
 __Προεπιλογή:__ `['text', 'html', 'clover', 'json-summary']`
 
-#### `perFile`
+#### `perFile` {#perfile}
 
 Έλεγχος ορίων ανά αρχείο. Δείτε τα `lines`, `functions`, `branches` και `statements` για τα πραγματικά όρια.
 
 __Τύπος:__ `boolean`<br />
 __Προεπιλογή:__ `false`
 
-#### `clean`
+#### `clean` {#clean}
 
 Καθαρισμός των αποτελεσμάτων κάλυψης πριν από την εκτέλεση των τεστ. Ο κατάλογος αναφορών καθαρίζεται μόνο όταν το `enabled` είναι `true`, επομένως το υπάρχον περιεχόμενό του παραμένει ανέπαφο όσο η κάλυψη είναι απενεργοποιημένη.
 
 __Τύπος:__ `boolean`<br />
 __Προεπιλογή:__ `true`
 
-#### `lines`
+#### `lines` {#lines}
 
 Όριο για γραμμές.
 
 __Τύπος:__ `number`<br />
 __Προεπιλογή:__ `undefined`
 
-#### `functions`
+#### `functions` {#functions}
 
 Όριο για συναρτήσεις.
 
 __Τύπος:__ `number`<br />
 __Προεπιλογή:__ `undefined`
 
-#### `branches`
+#### `branches` {#branches}
 
 Όριο για διακλαδώσεις.
 
 __Τύπος:__ `number`<br />
 __Προεπιλογή:__ `undefined`
 
-#### `statements`
+#### `statements` {#statements}
 
 Όριο για δηλώσεις.
 
 __Τύπος:__ `number`<br />
 __Προεπιλογή:__ `undefined`
 
-### Περιορισμοί
+### Περιορισμοί {#limitations}
 
 Όταν χρησιμοποιείτε τον browser runner του WebdriverIO, είναι σημαντικό να σημειωθεί ότι διάλογοι που μπλοκάρουν το thread, όπως `alert` ή `confirm`, δεν μπορούν να χρησιμοποιηθούν εγγενώς. Αυτό συμβαίνει επειδή μπλοκάρουν την ιστοσελίδα, πράγμα που σημαίνει ότι το WebdriverIO δεν μπορεί να συνεχίσει να επικοινωνεί με τη σελίδα, με αποτέλεσμα η εκτέλεση να κολλάει.
 
 Σε τέτοιες περιπτώσεις, το WebdriverIO παρέχει προεπιλεγμένα mocks με προεπιλεγμένες τιμές επιστροφής για αυτά τα APIs. Αυτό διασφαλίζει ότι αν ο χρήστης κατά λάθος χρησιμοποιήσει σύγχρονα popup web APIs, η εκτέλεση δεν θα κολλήσει. Ωστόσο, συνιστάται στον χρήστη να κάνει mock αυτά τα web APIs για καλύτερη εμπειρία. Διαβάστε περισσότερα στο [Mocking](/docs/component-testing/mocking).
 
-### Παραδείγματα
+### Παραδείγματα {#examples}
 
 Βεβαιωθείτε ότι έχετε δει την τεκμηρίωση σχετικά με το [component testing](https://webdriver.io/docs/component-testing) και ρίξτε μια ματιά στο [αποθετήριο παραδειγμάτων](https://github.com/webdriverio/component-testing-examples) για παραδείγματα που χρησιμοποιούν αυτά και διάφορα άλλα frameworks.

@@ -17,22 +17,22 @@ npx ocr-service
 
 Запустится мастер, который проведёт вас через шаги выбора изображения и использования haystack, а также расширенного режима. Задаются следующие вопросы
 
-## How would you like to specify the file?
+## How would you like to specify the file? {#how-would-you-like-to-specify-the-file}
 
 Можно выбрать один из следующих вариантов
 
 -   Use a "file explorer"
 -   Type the file path manually
 
-### Use a "file explorer"
+### Use a "file explorer" {#use-a-file-explorer}
 
 CLI-мастер позволяет использовать «проводник» для поиска файлов в вашей системе. Поиск начинается с папки, из которой вы вызываете команду. После выбора изображения (используйте клавиши со стрелками и клавишу ENTER) вы перейдёте к следующему вопросу
 
-### Type the file path manually
+### Type the file path manually {#type-the-file-path-manually}
 
 Это прямой путь к файлу где-либо на вашем локальном компьютере
 
-### Would you like to use a haystack?
+### Would you like to use a haystack? {#would-you-like-to-use-a-haystack}
 
 Здесь вы можете выбрать область, которую необходимо обработать. Это может ускорить процесс или сократить/сузить объём текста, который может найти движок OCR. Вам нужно указать данные `x`, `y`, `width`, `height`, отвечая на следующие вопросы:
 
@@ -41,14 +41,14 @@ CLI-мастер позволяет использовать «проводни�
 -   Enter the width:
 -   Enter the height:
 
-## Do you want to use the advanced mode?
+## Do you want to use the advanced mode? {#do-you-want-to-use-the-advanced-mode}
 
 Расширенный режим включает дополнительные возможности, такие как:
 
 -   настройка контраста
 -   другие возможности появятся в будущем
 
-## Демонстрация
+## Демонстрация {#demo}
 
 Вот демонстрация
 

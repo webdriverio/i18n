@@ -14,7 +14,7 @@ description: "برنامه‌های دسکتاپ Tauri را روی Windows، mac
 - 🔗 تست deeplink و protocol handler
 - 🪵 انتقال لاگ‌های Rust و فرانت‌اند به گزارشگر تست WebdriverIO
 
-## شروع به کار
+## شروع به کار {#getting-started}
 
 برای ایجاد یک پروژه جدید WebdriverIO، دستور زیر را اجرا کنید:
 
@@ -26,7 +26,7 @@ npm create wdio@latest ./
 
 ویزارد بسته‌های npm را به‌طور خودکار نصب می‌کند و هرگونه افزودنی لازم Cargo را در stdout چاپ می‌کند تا آن‌ها را در فایل `src-tauri/Cargo.toml` خود قرار دهید.
 
-## راه‌اندازی دستی
+## راه‌اندازی دستی {#manual-setup}
 
 اگر از قبل یک پروژه WebdriverIO دارید، سرویس را نصب کنید:
 

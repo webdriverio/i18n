@@ -25,7 +25,7 @@ Das Textlayout eines Snapshots und die Struktur, die `--json` dafür ausgibt, si
 
 :::
 
-## Was du ausführen solltest
+## Was du ausführen solltest {#what-to-run}
 
 | Befehl | Verwendung |
 | --- | --- |
@@ -37,7 +37,7 @@ Das Textlayout eines Snapshots und die Struktur, die `--json` dafür ausgibt, si
 
 `snapshot` ohne `--interactive` enthält mehr vom Baum. Verwende bevorzugt `--interactive`, wenn du gleich klicken oder tippen willst.
 
-## Was eine Aktion geändert hat
+## Was eine Aktion geändert hat {#what-an-action-changed}
 
 In einer Web-Session gibt `open` den interaktiven Snapshot der geöffneten Seite aus, und jede Aktion, die die Seite verändern kann (`click`, `fill`, `type`, `press`, `select`, `check`, `navigate`, `frame`, …), meldet, was sich geändert hat:
 
@@ -51,7 +51,7 @@ Wenn die Aktion einen Tab geöffnet hat, steht das im Bericht (`Opened a new tab
 
 Auf derselben Seite erhältst du die neuen oder geänderten Zeilen mit ihren Refs, einschließlich nicht interaktiven Texts wie dem Status oben. Nach einer Navigation erhältst du die interaktiven Elemente der neuen Seite oder, bei einer großen Seite, eine einzeilige Zusammenfassung, die auf `find` verweist. Daher brauchst du nach einer Aktion selten einen separaten `snapshot`. Setze `WDIO_SESSION_CHANGES=0`, um den Bericht abzuschalten, und übergib `open --no-snapshot`, um den Snapshot nach `open` zu überspringen.
 
-## Frames
+## Frames {#frames}
 
 In einer WebDriver-BiDi-Session zeigt der Snapshot den Inhalt der iframes der Seite, einschließlich Cross-Origin-iframes, unterhalb des iframes, in dem sie sich befinden:
 
@@ -63,7 +63,7 @@ In einer WebDriver-BiDi-Session zeigt der Snapshot den Inhalt der iframes der Se
 
 Aktionen auf diesen Refs betreten den Frame, führen die Aktion aus und kehren zur Seite zurück, und der ausgegebene Code tut dasselbe. Es werden bis zu fünf iframes angezeigt, jeweils bei 300 Elementen abgeschnitten; `frame e4` und `snapshot` zeigen einen abgeschnittenen Frame vollständig an. iframes, die kleiner als 100 Quadratpixel sind, wie etwa Tracking-Pixel, werden ausgelassen.
 
-## Shadow DOM und klickbare Elemente ohne Rolle
+## Shadow DOM und klickbare Elemente ohne Rolle {#shadow-dom-and-clickable-elements-without-a-role}
 
 Mit WebDriver BiDi deckt der Snapshot auch geschlossene Shadow Roots ab, und Elemente, die nur einen Klick-Listener haben (ein Icon, das mit `addEventListener` verbunden ist), erhalten eine Ref. Ein solches Element hat keinen zugänglichen Namen, daher beschreibt der Snapshot es stattdessen:
 
@@ -73,7 +73,7 @@ Mit WebDriver BiDi deckt der Snapshot auch geschlossene Shadow Roots ab, und Ele
 
 Unter Android, iOS, macOS und Windows stammt der Snapshot aus dem Appium-Page-Source. Zwei Controls, die sich eine Accessibility-ID teilen, bleiben separate Refs, wenn sich der Rest ihrer Selektoren unterscheidet. `snapshot --scope e3` beschränkt den Baum auf diese Ref.
 
-## Wiederholte Controls
+## Wiederholte Controls {#repeated-controls}
 
 Wenn sich mehrere Controls eine Rolle und einen Namen teilen, etwa der „Add to cart“-Button jeder Zeile in einer Produkttabelle, endet die Ref-Zeile mit `∈ "<text>"`, dem Text der Zeile, Karte oder des Listeneintrags, der dieses Control und kein anderes mit demselben Namen enthält:
 
@@ -83,7 +83,7 @@ Wenn sich mehrere Controls eine Rolle und einen Namen teilen, etwa der „Add to
 
 Der Text wird bei 80 Zeichen abgeschnitten. Ein Control, dessen Element eine Seiten-Landmark ist (ein „Sign in“-Link sowohl im Header als auch im Footer), erhält keinen. Das Label eines sichtbaren Formular-Controls wird nicht aufgeführt: Das Control trägt den Namen.
 
-## Native Taps
+## Native Taps {#native-taps}
 
 Web-Sessions verwenden `click`. Mobile und native Desktop-Sessions verwenden `tap` auf derselben Ref:
 
@@ -93,7 +93,7 @@ npx wdio session snapshot --interactive
 npx wdio session tap e3
 ```
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 | Meldung | Was zu tun ist |
 | --- | --- |
@@ -102,7 +102,7 @@ npx wdio session tap e3
 | `NO_MATCH` | `find` hat diesen Text nicht gefunden. Erstelle einen Snapshot und lies die Namen, die tatsächlich vorhanden sind. |
 | `NOT_EDITABLE` | Das Ziel von `fill` ist kein bearbeitbares Feld und enthält kein einzelnes bearbeitbares Feld (auch nicht hinter `aria-controls`/`aria-owns`/Label). Führe `snapshot --scope <target>` aus und fülle die Ref des Feldes. |
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Code ausführen](/docs/session/exec) — Assertions und Schritte, die mehr als einen Befehl umfassen
 - [Befehle](/docs/session-commands) — Flags für `snapshot`, `find`, `diff`, `screenshot` und `source`

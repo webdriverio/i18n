@@ -12,7 +12,7 @@ description: "WebdriverIO, Selenium और Nightwatch एडेप्टर म�
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Mode और live-mode विकल्प
+## Mode और live-mode विकल्प {#mode--live-mode-options}
 
 | विकल्प | प्रकार / मान | डिफ़ॉल्ट | टिप्पणियाँ |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "WebdriverIO, Selenium और Nightwatch एडेप्टर म�
 | `warmReruns` | `boolean` | `true` | डैशबोर्ड के reruns को प्रत्येक spec फ़ाइल के लिए खुले रखे गए browser session में चलाएँ। WebdriverIO, केवल live mode: local runner पर एक capability के साथ Mocha और Jasmine। [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning) देखें। |
 | `recordOrder` | `boolean` | `false` | रिकॉर्ड करें कि प्रत्येक पेज ने अपने `fetch`/XHR उत्तरों, timers, animation frames और input events को किस क्रम में देखा, और प्रत्येक test command उस क्रम में कहाँ आया (प्रति command एक अतिरिक्त page call), जिसे preserved test के साथ और trace फ़ाइलों में रखा जाता है। इसके बाद Replay network उसी क्रम में replay करता है। Python एडेप्टर इसे `record_order` के रूप में लेता है। [पेज events का क्रम रिकॉर्ड करना](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Masking विकल्प
+## Masking विकल्प {#masking-options}
 
 live और trace mode दोनों में समान रूप से लागू होते हैं। क्या कवर होता है और क्या नहीं, इसके लिए [Password masking](/docs/devtools/dashboard#password-masking) देखें।
 
@@ -34,7 +34,7 @@ live और trace mode दोनों में समान रूप से �
 | `maskSelectors` | `string[]` | `[]` | replay किए गए पेज में उन सभी elements के text, value और text वाले attributes को, और उनके अंदर की हर चीज़ को भी mask करें, जो इन CSS selectors से मेल खाते हैं। |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | वे मान जिन्हें डैशबोर्ड और trace को मिलने वाली हर चीज़ में `••••` से बदल दिया जाता है, `maskInputs` द्वारा redact किए गए टाइप किए गए passwords के अतिरिक्त: command rows, console, network, DOM, sources। `{ env: 'NAME' }` शुरुआत में उस variable से मान पढ़ता है; 4 अक्षरों से कम का मान एक चेतावनी के साथ अनदेखा कर दिया जाता है ([Secret redaction](/docs/devtools/dashboard#secret-redaction) देखें) |
 
-## Trace-mode विकल्प
+## Trace-mode विकल्प {#trace-mode-options}
 
 केवल तब लागू होते हैं जब `mode: 'trace'` हो।
 
@@ -50,13 +50,13 @@ live और trace mode दोनों में समान रूप से �
 | `emitArtifactsManifest` | `boolean` | `false` | `devtools-artifacts-<sessionId>.json` लिखें। Allure reporter का पता चलने पर स्वतः सक्षम (Nightwatch पर opt-in)। Telemetry mode इसे हमेशा लिखता है; WebdriverIO पर, `otel` इसे ज़बरदस्ती चालू कर देता है। [Artifacts manifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | `node:assert` (और जहाँ समर्थित हो, framework के `expect` matchers) को trace actions के रूप में capture करें। [Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## केवल WebdriverIO
+## केवल WebdriverIO {#webdriverio-only}
 
 | विकल्प | प्रकार / मान | डिफ़ॉल्ट | टिप्पणियाँ |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Trace और telemetry modes; live mode में एक चेतावनी के साथ अनदेखा किया जाता है। artifacts manifest को ज़बरदस्ती चालू करता है। run के अंत में, वैकल्पिक peer `@wdio/opentelemetry` के माध्यम से, run के manifests को OpenTelemetry पर push करता है। `pushTimeoutMs` (डिफ़ॉल्ट `30000`) प्रतीक्षा समय को सीमित करता है। [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## केवल Selenium (JavaScript)
+## केवल Selenium (JavaScript) {#selenium-only-javascript}
 
 | विकल्प | प्रकार / मान | डिफ़ॉल्ट | टिप्पणियाँ |
 |---|---|---|---|
@@ -64,13 +64,13 @@ live और trace mode दोनों में समान रूप से �
 | `headless` | `boolean` | `false` | test browser को headless (`--headless=old`) चलाएँ। डैशबोर्ड विंडो पर कोई प्रभाव नहीं पड़ता। |
 | `rerunCommand` | `string` | auto | प्रति-test rerun के लिए command template; `{{testName}}` प्रतिस्थापित किया जाता है। छोड़ दिए जाने पर runner के argv से प्राप्त किया जाता है। |
 
-## केवल Nightwatch
+## केवल Nightwatch {#nightwatch-only}
 
 | विकल्प | प्रकार / मान | डिफ़ॉल्ट | टिप्पणियाँ |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | WebDriver BiDi capture (console + JS exceptions + network) के लिए opt in करें। capabilities में `webSocketUrl: true` आवश्यक है। WebdriverIO और Selenium पर, BiDi स्वतः attach होता है। [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in) देखें। |
 
-## प्रति-एडेप्टर अंतर
+## प्रति-एडेप्टर अंतर {#per-adapter-differences}
 
 कुछ trace क्षमताएँ कुछ एडेप्टर पर सीमित हो जाती हैं — पूरी जानकारी के लिए [cross-framework support matrix](/docs/devtools/cross-framework) देखें। उल्लेखनीय अंतर:
 

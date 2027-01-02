@@ -8,11 +8,11 @@ Odtwarzacz `show-trace` otwiera każdy ślad wygenerowany w [Trybie śledzenia](
 
 Ten sam odtwarzacz działa także jako strona internetowa pod adresem [trace.webdriver.io](https://trace.webdriver.io), bez konieczności instalowania czegokolwiek; zobacz [Hostowany odtwarzacz](#hosted-player).
 
-## Demo
+## Demo {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` — własny odtwarzacz
+## `show-trace` — własny odtwarzacz {#show-trace--the-first-party-player}
 
 Otwórz ślad w interfejsie DevTools:
 
@@ -34,7 +34,7 @@ Plik wykonywalny `show-trace` jest dostarczany z każdym adapterem (`@wdio/devto
 
 > Akceptuje pliki `.zip` lub foldery, w których są one wyszukiwane; ślad `ndjson-directory` najpierw spakuj do zip albo otwórz go w innej zgodnej przeglądarce. Te same skróty działają w panelu na żywo (`←`/`→` przechodzą po liście poleceń, `?` wyświetla pomoc).
 
-### Otwieranie całego przebiegu
+### Otwieranie całego przebiegu {#opening-a-whole-run}
 
 Przy [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity) każdy test zapisuje własny `trace.zip`, więc przebieg to folder takich plików. Przekaż `show-trace` folder lub kilka plików zip, a odtwarzacz wyświetli wszystkie ślady obok osi czasu: jeden wiersz na test wraz z jego wynikiem, najpierw niepowodzenia, a potem w kolejności uruchamiania. Wybranie wiersza odtwarza dany ślad bez przeładowania (`↑`/`↓` przechodzą między wierszami, `Enter` otwiera wiersz).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - Plik zip nie zapisuje stanu testu, więc wynik jest odczytywany z samego śladu: **failed**, gdy jakaś akcja lub krok w nim zakończył się niepowodzeniem, **passed**, gdy zawiera akcje i żadna nie zakończyła się niepowodzeniem, **unknown**, gdy nie zawiera żadnych. Asercja, która nie zapisuje żadnego wiersza (API `expect` w Nightwatch lub `expect` importowany przez specyfikację z `@jest/globals` zamiast globalnego `expect` z jest), może sprawić, że test zakończy się niepowodzeniem, a jego ślad nadal będzie odczytany jako passed.
 - Pojedynczy plik zip otwiera się dokładnie tak jak wcześniej, bez listy.
 
-### Otwieranie śladu nagranego przez kogoś innego
+### Otwieranie śladu nagranego przez kogoś innego {#opening-a-trace-someone-else-recorded}
 
 Odtwarzany ślad nie wykonuje żadnych skryptów. Strona zapisana w śladzie jest renderowana w odizolowanej ramce (sandbox), a jej skrypty, wbudowane procedury obsługi zdarzeń, `srcdoc` i adresy URL `javascript:` są usuwane przy każdej aktualizacji, zarówno w `show-trace`, jak i w panelu na żywo, więc ślad od kogoś innego można bezpiecznie otworzyć. Arkusze stylów i czcionki są odtwarzane ze śladu, jeśli zostały w nim zapisane (`traceResources`, domyślnie włączone); obrazy oraz arkusze stylów, których ślad nie zapisał, nadal są wczytywane z testowanej witryny.
 
 Otwarcie śladu to nadal otwarcie nagrania danego przebiegu: zawiera ono wszystko, co przebieg wyświetlił lub wpisał (zobacz [Ograniczenia trybu śledzenia](/docs/devtools/limitations)).
 
-### Funkcje odtwarzacza śladów
+### Funkcje odtwarzacza śladów {#trace-player-features}
 
 Poza statycznym przechodzeniem klatka po klatce odtwarzacz rekonstruuje przebieg i powiązuje ze sobą jego elementy:
 
@@ -67,7 +67,7 @@ Poza statycznym przechodzeniem klatka po klatce odtwarzacz rekonstruuje przebieg
 - **Przewijanie gęstego filmstripu** — przy włączonym [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) oś czasu zawiera gęste klatki, co zapewnia płynne przewijanie zamiast skoków o jedną klatkę na akcję.
 - **Zapisane arkusze stylów i czcionki**: odtwarzana strona jest renderowana z arkuszami stylów i czcionkami użytymi w przebiegu, serwowanymi z archiwum, a nie z testowanej witryny, więc renderuje się tak samo po zmianach witryny, dla witryny, do której przeglądający nie ma dostępu, oraz ze strony `https` odtwarzającej witrynę `http`. Obrazy nadal są wczytywane z witryny. Opcja adaptera `traceResources` decyduje, co zapisuje ślad: `'styles'` (domyślnie) zapisuje arkusze stylów i czcionki, `'none'` nie zapisuje niczego.
 
-## Hostowany odtwarzacz
+## Hostowany odtwarzacz {#hosted-player}
 
 [trace.webdriver.io](https://trace.webdriver.io) to ten sam odtwarzacz w formie strony internetowej, pozwalający otworzyć ślad bez instalowania czegokolwiek. Wybierz jeden lub kilka plików `.zip` przyciskiem Open albo upuść pliki zip lub folder z nimi na stronę; kilka plików zip otwiera się jako przebieg z listą testów, tak jak w `show-trace`. Okno wyboru plików w przeglądarce pozwala wybrać pliki albo foldery, nigdy jedno i drugie, więc folder lepiej upuścić, niż go wybierać.
 
@@ -76,7 +76,7 @@ Poza statycznym przechodzeniem klatka po klatce odtwarzacz rekonstruuje przebieg
 - **Niezaufane ślady można bezpiecznie otwierać.** Ślad od kogoś innego nie wykonuje żadnych skryptów: odtwarzana strona jest renderowana bez żadnych swoich skryptów, zarówno w hostowanym odtwarzaczu, jak i w `show-trace` oraz panelu na żywo.
 - **Style pochodzą z archiwum.** Odtwarzana strona pobiera arkusze stylów i czcionki ze śladu, a obrazy wczytuje z testowanej witryny, tak jak w `show-trace`. Na stronie `https` przeglądarka blokuje obrazy `http` oraz każdy arkusz stylów, którego ślad nie zapisał, więc ślad witryny `http` zapisany z `traceResources: 'none'` może wyświetlić się bez stylów w hostowanym odtwarzaczu, a w pełni w `show-trace`.
 
-### Otwieranie śladu z adresu URL
+### Otwieranie śladu z adresu URL {#opening-a-trace-from-a-url}
 
 Dodaj `?trace=<url>`, aby pobrać plik zip i go otworzyć — dzięki temu zadanie CI lub zgłoszenie błędu może linkować bezpośrednio do śladu:
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 Pobrany plik zip jest następnie analizowany w karcie tak jak wybrany plik i nigdzie nie jest wysyłany.
 
-## Linki
+## Linki {#links}
 
 Część adresu po `#` wskazuje pozycję w śladzie, zarówno w hostowanym odtwarzaczu, jak i w `show-trace`:
 
@@ -107,7 +107,7 @@ Odtwarzacz aktualizuje adres w miarę wybierania akcji i zakładek, bez dodawani
 
 Otwarcie śladu zachowuje ostatnio otwartą dolną zakładkę zamiast przełączać na **Log**; parametr `tab=` w linku ma pierwszeństwo. Wybranie akcji wyświetla następnie jej szczegóły w **Log**.
 
-## Inne przeglądarki śladów
+## Inne przeglądarki śladów {#other-trace-viewers}
 
 Ponieważ artefakt korzysta z przenośnego, standardowego formatu dyskowego przeglądarek śladów, ten sam plik `.zip` (lub katalog) otwiera się także w zgodnych **samodzielnych przeglądarkach śladów**, a — dzięki wspólnemu formatowi — również we **wbudowanej przeglądarce śladów raportu Allure** (Allure ≥ 2.35). Wyświetlają one:
 - Oś czasu akcji wraz z czasami

@@ -16,7 +16,7 @@ custom_edit_url: https://github.com/jwplayer/wdio-rerun-service/edit/master/READ
 
 _ملاحظة_: يجب على مستخدمي إطار Cucumber الذين يشغلون إصدارات WebdriverIO `5.x` و`6.x` استخدام الإصدار `1.6.x`. إذا كنت تستخدم أحدث إصدار رئيسي من `7.x`، فاستخدم أحدث إصدار `1.7.x` من هذه الخدمة.
 
-## إعادة التشغيل مقابل إعادة المحاولة
+## إعادة التشغيل مقابل إعادة المحاولة {#re-run-vs-retry}
 
 منطق `إعادة المحاولة` المدمج في WebdriverIO لـ Cucumber و Mocha/Jasmine مفيد للتعامل مع الخطوات غير المستقرة في Cucumber و Mocha/Jasmine. إعادة المحاولة في كل إطار لها محاذير:
 * Cucumber: لا يأخذ في الاعتبار أن بعض الخطوات قد لا تكون قابلة لإعادة المحاولة في وسط الاختبار. تشغيل خطوة مرتين قد يكسر بقية السيناريو أو قد لا يكون ممكناً في سياق الاختبار.
@@ -31,7 +31,7 @@ _ملاحظة_: يجب على مستخدمي إطار Cucumber الذين يشغ
 
 يوصى بتخصيص بعض الوقت لتقييم الخيارات المتاحة. قد يكون الحل الهجين هو الأفضل لتوفير أفضل نتائج اختبار حقيقية وقابلة للتنفيذ.
 
-## التثبيت
+## التثبيت {#installation}
 
 أسهل طريقة هي إضافة `wdio-rerun-service` إلى `devDependencies` في ملف `package.json` الخاص بك.
 
@@ -64,7 +64,7 @@ export.config = {
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا.](https://webdriver.io/docs/gettingstarted.html)
 
-## التكوين
+## التكوين {#configuration}
 
 يمكن إضافة الخيارات التالية إلى ملف wdio.conf.js. لتحديد خيارات للخدمة، تحتاج إلى إضافة الخدمة إلى قائمة `services` بالطريقة التالية:
 
@@ -82,7 +82,7 @@ export.config = {
 };
 ```
 
-### rerunDataDir
+### rerunDataDir {#rerundatadir}
 الدليل حيث سيتم الاحتفاظ بجميع بيانات JSON لإعادة التشغيل أثناء التنفيذ.
 
 النوع: `String`
@@ -103,7 +103,7 @@ export.config = {
 }
 ```
 
-### rerunScriptPath
+### rerunScriptPath {#rerunscriptpath}
 المسار لكتابة نص Bash لإعادة التشغيل.
 
 النوع: `String`
@@ -124,7 +124,7 @@ export.config = {
 }
 ```
 
-### ignoredTags
+### ignoredTags {#ignoredtags}
 (Cucumber فقط) مجموعة من علامات Cucumber لاستبعادها. إذا كان السيناريو يحتوي على علامة، فإن خدمة إعادة التشغيل ستتخطى التحليل.
 
 النوع: `Array`
@@ -145,7 +145,7 @@ export.config = {
 }
 ```
 
-### commandPrefix
+### commandPrefix {#commandprefix}
 البادئة التي سيتم إضافتها إلى أمر إعادة التشغيل الذي يتم إنشاؤه.
 
 النوع: `String`

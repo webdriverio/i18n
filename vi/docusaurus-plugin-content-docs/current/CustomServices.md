@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## Worker Service có điều kiện
+## Worker Service có điều kiện {#conditional-worker-services}
 
 Một service có thể quyết định liệu mã worker của nó có cần thiết cho một lần chạy kiểm thử hoặc cho một worker cụ thể hay không. Có hai bước kiểm tra tùy chọn:
 
@@ -144,7 +144,7 @@ Cả hai bước kiểm tra đều có thể trả về một giá trị boolean
 
 Nếu một trong hai bước kiểm tra throw hoặc reject, quá trình khởi tạo service sẽ thất bại với một lỗi xác định service đó. Điều này khác với các lỗi được throw bởi hook của service, được mô tả bên dưới.
 
-## Xử lý lỗi của Service
+## Xử lý lỗi của Service {#service-error-handling}
 
 Một Error được throw trong một hook của service sẽ được ghi log trong khi runner vẫn tiếp tục. Nếu một hook trong service của bạn là quan trọng đối với việc thiết lập hoặc dọn dẹp của test runner, bạn có thể sử dụng `SevereServiceError` được export từ package `webdriverio` để dừng runner.
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 Trong các hook `beforeTest` và `afterTest`, một `SevereServiceError` sẽ làm thất bại bài kiểm thử hiện tại thay vì runner, và runner sẽ tiếp tục với bài kiểm thử tiếp theo. Điều này áp dụng cho các bài kiểm thử Mocha và Jasmine chạy trong Node.js; với [browser runner](./Runner.md#browser-runner), lỗi chỉ được ghi log.
 
-## Import Service từ Module
+## Import Service từ Module {#import-service-from-module}
 
 Việc duy nhất cần làm bây giờ để sử dụng service này là gán nó cho thuộc tính `services`.
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## Xuất bản Service lên NPM
+## Xuất bản Service lên NPM {#publish-service-on-npm}
 
 Để giúp cộng đồng WebdriverIO dễ dàng sử dụng và khám phá các service hơn, vui lòng tuân theo các khuyến nghị sau:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### Thêm Service đã xuất bản vào WDIO CLI và Tài liệu
+### Thêm Service đã xuất bản vào WDIO CLI và Tài liệu {#add-published-service-to-wdio-cli-and-docs}
 
 Chúng tôi thực sự trân trọng mọi plugin mới có thể giúp người khác chạy kiểm thử tốt hơn! Nếu bạn đã tạo một plugin như vậy, vui lòng cân nhắc thêm nó vào CLI và tài liệu của chúng tôi để giúp nó dễ được tìm thấy hơn.
 

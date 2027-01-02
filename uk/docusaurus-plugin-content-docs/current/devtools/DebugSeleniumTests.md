@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Тест Selenium, що падає, дає вам трасування стека, наприклад `NoSuchElementException` або вичерпаний час очікування, але не показує, як виглядала сторінка, який запит завершився помилкою або що повідомляла консоль браузера в той момент. [WebdriverIO DevTools](/docs/devtools) записує все це для кожної команди WebDriver тесту Selenium на JavaScript (Mocha, Jest, Cucumber або звичайний скрипт) і Python (pytest або звичайний скрипт). Використовуйте **live mode**, щоб спостерігати за тестом, що падає, перевіряти кожен крок і перезапускати його на своєму комп'ютері, а **trace mode** — щоб зберігати файл для відтворення кожної помилки в CI. Вам не потрібно переписувати тести або переходити на WebdriverIO.
 
-## Налагодження тесту Selenium, що падає, на Python з pytest
+## Налагодження тесту Selenium, що падає, на Python з pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Користувачі Python встановлюють `selenium-devtools-py` з PyPI, а не npm-пакет `@wdio/selenium-devtools`. Увесь цикл складається з трьох команд, а ваші тестові файли залишаються без змін:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` відкриває панель під час виконання тестів. У CI натомість додайте `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure`, щоб зберегти трасу для відтворення кожного тесту, що впав. Виберіть **Python** у вкладках нижче, щоб переглянути подробиці кожного кроку.
 
-## Налаштування DevTools
+## Налаштування DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ def test_login(driver):
 </TabItem>
 </Tabs>
 
-## Налагодження тесту, що падає, на вашому комп'ютері
+## Налагодження тесту, що падає, на вашому комп'ютері {#debug-a-failing-test-on-your-machine}
 
 Запустіть тест, що падає:
 
@@ -142,7 +142,7 @@ pytest --devtools tests/test_login.py
 
 Перевірки (assertions) — з `node:assert` у JavaScript і звичайний `assert` у pytest — відображаються окремими рядками з очікуваним і фактичним значеннями, тож неправильне значення видно у списку поруч із командами, які його прочитали.
 
-## Налагодження тесту, який проходить локально, але падає в CI
+## Налагодження тесту, який проходить локально, але падає в CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 У CI немає екрана, на якому можна відкрити панель, тому натомість запишіть трасу й зберігайте лише тести, що впали.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 За замовчуванням траси маскують поля паролів і заголовки `Authorization`, `Cookie` і `Set-Cookie`. Перш ніж ділитися трасою, додайте [секрети](/docs/devtools/dashboard#secret-redaction) для інших значень, наприклад API-токенів: параметр `secrets` у JavaScript, `--devtools-secret-env <NAME>` у pytest.
 
-## Налагодження нестабільного тесту
+## Налагодження нестабільного тесту {#debug-a-flaky-test}
 
 Нестабільний тест падає під час одного запуску й проходить під час наступного. Порівнюйте два запуски замість того, щоб читати два журнали поруч.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## Передача помилки агенту для програмування
+## Передача помилки агенту для програмування {#hand-a-failure-to-a-coding-agent}
 
 Кожна траса містить `transcript.md` — підсумок у форматі Markdown команд тесту з їхніми селекторами, значеннями та помилками. Вкажіть агенту на трасу тесту, що впав, і попросіть спочатку прочитати `transcript.md`, або натисніть **Copy** на вкладці **Transcript** програвача, щоб вставити транскрипт і помилки в чат.
 
-## Усунення несправностей
+## Усунення несправностей {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). Адаптер не зміг знайти Chrome, щоб відкрити в ньому вікно панелі. Запуск продовжується; відкрийте виведену URL-адресу в будь-якому браузері.
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **Для одного тесту з'являються два рядки.** `DevTools.startTest()` і `DevTools.endTest()` призначені лише для звичайних скриптів. У Mocha, Jest або Cucumber адаптер уже знає, де кожен тест починається й закінчується; видаліть ці виклики.
 
-## Наступні кроки
+## Наступні кроки {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): усі параметри для JavaScript і Python, а також налаштування для Jest, Cucumber і звичайних скриптів.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): що містить траса та як працюють granularity і retention.

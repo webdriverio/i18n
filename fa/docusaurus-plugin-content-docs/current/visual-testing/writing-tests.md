@@ -7,7 +7,7 @@ description: "با Mocha، Jasmine یا Cucumber تست‌های بصری بنو
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## پشتیبانی از فریم‌ورک‌های اجراکننده تست
+## پشتیبانی از فریم‌ورک‌های اجراکننده تست {#testrunner-framework-support}
 
 `@wdio/visual-service` مستقل از فریم‌ورک اجراکننده تست است، به این معنی که می‌توانید آن را با تمام فریم‌ورک‌هایی که WebdriverIO پشتیبانی می‌کند استفاده کنید، مانند:
 

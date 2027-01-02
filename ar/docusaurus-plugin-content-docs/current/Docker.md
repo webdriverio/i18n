@@ -64,7 +64,7 @@ docker run -it mytest
 
 لمزيد من المعلومات حول كيفية إعداد صورة Docker، اطلع على [وثائق Docker](https://docs.docker.com/).
 
-## الصور التي يقوم فيها WebdriverIO بتنزيل المتصفح
+## الصور التي يقوم فيها WebdriverIO بتنزيل المتصفح {#images-where-webdriverio-downloads-the-browser}
 
 عندما لا تحتوي الصورة على متصفح، يقوم WebdriverIO بتنزيل Chrome وChromium وFirefox وChromedriver بنفسه. تأتي Chrome وChromium وChromedriver كملفات zip، ويقوم WebdriverIO باستخراجها باستخدام الأمر `unzip` على Linux وmacOS (و`tar.exe` أو PowerShell على Windows). لا تحتوي الصور المصغّرة، مثل `node:24-slim`، وصور Alpine البسيطة على `unzip`، لذا قم بتثبيته في ملف `Dockerfile` الخاص بك:
 

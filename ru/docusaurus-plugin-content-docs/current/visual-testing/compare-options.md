@@ -10,7 +10,7 @@ description: "Настройка сравнения скриншотов в visu
 Все параметры сравнения можно использовать при создании экземпляра сервиса или для каждого отдельного вызова `checkElement`,`checkScreen` и `checkFullPageScreen`. Если параметр метода имеет тот же ключ, что и параметр, заданный при создании экземпляра сервиса, то параметр сравнения метода переопределит значение параметра сравнения сервиса.
 :::
 
-## Визуальная чувствительность
+## Визуальная чувствительность {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "Настройка сравнения скриншотов в visu
 
 **Порядок «побеждает последний»:** если одновременно включено несколько флагов `ignore*`, фактически применяется только один пресет в следующем порядке (побеждает более поздний): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. В лог выводится предупреждение с названием победившего пресета.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "Настройка сравнения скриншотов в visu
 **Используйте, когда** ожидается, что сам цвет может меняться (например, UI с поддержкой тем, изображения, перекрашиваемые в зависимости от окружения), но вы всё равно хотите отлавливать изменения макета или яркости.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "Настройка сравнения скриншотов в visu
 **Используйте, когда** отрисовка прозрачности/непрозрачности нестабильна (например, оверлеи, полупрозрачные элементы), но реальные цвета пикселей под ними важны.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "Настройка сравнения скриншотов в visu
 **Используйте, чтобы** устранить самую распространённую причину нестабильности визуальных тестов: края текста и фигур, которые отрисовываются с немного разным сглаживанием на разных машинах/браузерах, хотя на самом деле ничего не изменилось.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "Настройка сравнения скриншотов в visu
 **Используйте, когда** нужен небольшой запас на незначительный шум отрисовки (артефакты сжатия в стиле JPEG, небольшое округление цветов), но без прощения сглаживания.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "Настройка сравнения скриншотов в visu
 **Используйте, когда** нужно попиксельное доказательство того, что вообще ничего не изменилось, например, чтобы убедиться, что исправление не внесло никакой регрессии, даже самой незначительной.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "Настройка сравнения скриншотов в visu
 Масштабирует 2 изображения до одинакового размера перед выполнением сравнения. Настоятельно рекомендуется включить `ignoreAntialiasing` и `ignoreAlpha`
 
 </Option>
-## Прямое управление pixelmatch
+## Прямое управление pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "Настройка сравнения скриншотов в visu
 У `compareOptions.pixelmatch` нет эквивалента в v9 (ResembleJS). Это совершенно новый способ напрямую управлять движком сравнения вместо использования пресета `ignore*`.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 Полное описание семантики параметров см. в [документации pixelmatch](https://github.com/mapbox/pixelmatch).
 
 </Option>
-## Скрытие элементов на мобильных устройствах
+## Скрытие элементов на мобильных устройствах {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 Автоматически скрывает строку состояния и адресную строку при сравнении. Это предотвращает провалы из-за времени, состояния Wi-Fi или заряда батареи.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 Автоматически скрывает панель инструментов.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 Автоматически скрывает боковую панель на iPad в альбомной ориентации при сравнении. Это предотвращает провалы из-за нативного компонента вкладок/приватного режима/закладок.
 
 </Option>
-## Результаты и отчёты
+## Результаты и отчёты {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 Если `true`, возвращаемый процент будет иметь вид `0.12345678`, по умолчанию — `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ compareOptions: {
 Возвращает все данные сравнения, а не только процент несовпадения
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ compareOptions: {
 Допустимое значение `misMatchPercentage`, при котором изображения с различиями не сохраняются
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

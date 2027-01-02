@@ -14,7 +14,7 @@ description: 使用 npm init wdio@latest 创建 WebdriverIO 项目，运行你�
 将其指向 [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt)，或连接位于 `https://webdriver.io/mcp` 的文档 MCP 服务器。请参阅[面向编码代理的 WebdriverIO](/docs/ai-agents)。
 :::
 
-## 初始化 WebdriverIO 设置
+## 初始化 WebdriverIO 设置 {#initiate-a-webdriverio-setup}
 
 [WebdriverIO 入门工具包](https://www.npmjs.com/package/create-wdio)可以为现有项目或新项目添加完整的 WebdriverIO 设置。在现有项目的根目录中运行：
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### 使用标志回答向导问题
+### 使用标志回答向导问题 {#answer-the-wizard-with-flags}
 
 向导中的每个问题都有对应的命令行标志。标志会回答对应的问题，向导只会询问其余问题。与 `--yes` 一起使用时，向导会对其余问题使用默认值且从不提示，这正是编码代理或 CI 作业所需要的：
 
@@ -189,7 +189,7 @@ npm init wdio@latest . -- --yes --no-npm-install
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## 手动安装 CLI
+## 手动安装 CLI {#install-cli-manually}
 
 你也可以通过以下方式手动将 CLI 包添加到项目中：
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## 运行测试
+## 运行测试 {#run-test}
 
 你可以使用 `run` 命令并指向刚刚创建的 WebdriverIO 配置来启动测试套件：
 
@@ -229,7 +229,7 @@ npx wdio run ./wdio.conf.js --spec example.e2e.js
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## 在脚本中运行
+## 在脚本中运行 {#run-in-a-script}
 
 如果你想在 Node.JS 脚本中以[独立模式](/docs/setuptypes#standalone-mode)将 WebdriverIO 用作自动化引擎，也可以直接安装 WebdriverIO 并将其作为包使用，例如生成网站的截图：
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __注意：__所有 WebdriverIO 命令都是异步的，需要使用 [`async/await`](https://javascript.info/async-await) 正确处理。
 
-## 录制测试
+## 录制测试 {#record-tests}
 
 WebdriverIO 提供了一些工具，通过录制你在屏幕上的测试操作并自动生成 WebdriverIO 测试脚本，帮助你快速入门。更多信息请参阅[使用 Chrome DevTools Recorder 录制测试](/docs/record)。
 
-## 系统要求
+## 系统要求 {#system-requirements}
 
 你需要安装 [Node.js](http://nodejs.org)。
 
@@ -252,7 +252,7 @@ WebdriverIO 提供了一些工具，通过录制你在屏幕上的测试操作�
 
 如果你的系统当前未安装 Node，我们建议使用 [NVM](https://github.com/creationix/nvm) 或 [Volta](https://volta.sh/) 等工具来帮助管理多个 Node.js 版本。NVM 是一个流行的选择，Volta 也是一个不错的替代方案。
 
-## 观看介绍视频
+## 观看介绍视频 {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ WebdriverIO 提供了一些工具，通过录制你在屏幕上的测试操作�
 
 更多视频请访问[官方 YouTube 频道](https://youtube.com/@webdriverio)。
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - 选择你的平台：[Web 浏览器](/docs/platforms/web)、[移动应用](/docs/platforms/mobile)、[桌面应用](/docs/platforms/desktop)或[扩展与编辑器](/docs/platforms/apps-and-extensions)
 - 了解如何[选择元素](/docs/selectors)和编写[断言](/docs/assertion)

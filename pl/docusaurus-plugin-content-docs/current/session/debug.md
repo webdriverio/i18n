@@ -17,7 +17,7 @@ npx wdio session -s debug-0-0 resume
 
 `browser.debug()` bez `--debug=agent` nadal otwiera [REPL](/docs/repl) wewnątrz testu. `--debug=agent` to ścieżka, która pozwala innemu procesowi, w tym agentowi kodującemu, sterować wstrzymanym workerem za pomocą `wdio session`.
 
-## Podłączanie REPL
+## Podłączanie REPL {#attach-a-repl}
 
 `wdio repl --session <name>` podłącza się do już otwartej sesji i pozostawia ją uruchomioną po wyjściu:
 
@@ -28,11 +28,11 @@ npx wdio repl --session default
 
 Każda linia REPL jest wykonywana jako `wdio session exec`. `.exit` wypisuje `Detached from "default" (still running)`.
 
-## Doctor
+## Doctor {#doctor}
 
 `npx wdio session doctor` sprawdza Node.js, przeglądarkę, Appium, SDK oraz dane uwierzytelniające chmury przed otwarciem sesji. `doctor <target>` sprawdza tylko to, czego potrzebuje dany cel. Proces kończy się kodem 1, gdy któreś sprawdzenie się nie powiedzie. Sesja, która wciąż się uruchamia, pozostaje nienaruszona. Sesja, której proces już nie istnieje, zostaje usunięta.
 
-## Rozwiązywanie problemów
+## Rozwiązywanie problemów {#troubleshooting}
 
 | Komunikat | Co zrobić |
 | --- | --- |
@@ -40,7 +40,7 @@ Każda linia REPL jest wykonywana jako `wdio session exec`. `.exit` wypisuje `De
 | Brak sesji `debug-0-0` | Uruchomienie jeszcze się nie wstrzymało lub użyło innego identyfikatora workera. `wdio session list` wypisuje nazwy. |
 | Wstrzymanie nigdy nie następuje | Polecenie musi mieć postać `wdio run --debug=agent`. Test zakończony powodzeniem nie zostaje wstrzymany, chyba że wywołuje `browser.debug()`. |
 
-## Następne kroki
+## Następne kroki {#next-steps}
 
 - [Debugowanie](/docs/debugging) — `browser.debug()`, punkty przerwania i niestabilne testy
 - [REPL](/docs/repl) — interaktywna powłoka

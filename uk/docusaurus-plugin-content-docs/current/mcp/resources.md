@@ -6,16 +6,16 @@ description: "Читайте поточний стан сесії, історі�
 
 Ресурси MCP надають доступ лише для читання до поточного стану сесії. На відміну від інструментів, ресурси запитуються AI-моделлю на її розсуд; вони не виконують дій. Усі ресурси використовують схему URI `wdio://`.
 
-## Коли використовувати ресурси, а коли інструменти
+## Коли використовувати ресурси, а коли інструменти {#when-to-use-resources-vs-tools}
 
 - **Ресурси** — фоновий стан, який змінюється під час взаємодії: поточні елементи, знімок екрана, cookies, дерево доступності. Читайте їх перед виконанням дій, щоб зрозуміти, що відображається на екрані.
 - **Інструменти** — дії, які змінюють стан: клік, навігація, встановлення значення.
 
 Для пошуку елементів надавайте перевагу `wdio://session/current/elements` замість `get_screenshot`; цей ресурс повертає готові до використання селектори й витрачає значно менше токенів.
 
-## Історія сесій
+## Історія сесій {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 Індекс усіх сесій браузера та застосунків із метаданими та кількістю кроків.
 
@@ -36,31 +36,31 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 Журнал кроків у форматі JSON для поточної активної сесії. Містить усі записані кроки автоматизації з назвами інструментів, параметрами та мітками часу.
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 Згенерований JavaScript-код WebdriverIO для поточної активної сесії. Автоматично генерується із записаних кроків. Вставте його у файл тесту WebdriverIO, щоб відтворити сесію.
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 Журнал кроків для конкретної сесії за ID. Шаблон URI — замініть `{sessionId}` на ID із `wdio://sessions`.
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 Згенерований JavaScript-код WebdriverIO для конкретної сесії за ID. Шаблон URI — замініть `{sessionId}` на ID із `wdio://sessions`.
 
-## Поточний стан сторінки (поточна сесія)
+## Поточний стан сторінки (поточна сесія) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 Інтерактивні елементи на поточній сторінці. Повертає готові до використання селектори, текст елементів та інформацію про видимість.
 
@@ -70,7 +70,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 Дерево доступності для поточної сторінки. За замовчуванням повертає всі вузли з атрибутами ролі, імені, селектора та стану. Лише для браузера. На мобільних пристроях використовуйте `wdio://session/current/elements`.
 
@@ -94,7 +94,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 Знімок поточної сторінки або екрана як зображення, закодоване в base64. Автоматично змінює розмір (максимум 2000px) і стискається (максимум 1 МБ).
 
@@ -102,7 +102,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 Усі cookies для поточної сесії браузера.
 
@@ -121,7 +121,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 Усі відкриті вкладки браузера в поточній сесії. Лише для браузера.
 
@@ -140,7 +140,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 Доступні контексти автоматизації (NATIVE_APP, WEBVIEW). Лише для мобільних пристроїв.
 
@@ -150,7 +150,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 Поточний активний контекст автоматизації. Лише для мобільних пристроїв.
 
@@ -160,7 +160,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 Стан життєвого циклу застосунку для заданого bundle ID. Лише для мобільних пристроїв. Шаблон URI — замініть `{bundleId}` на bundle ID для iOS або назву пакета для Android.
 
@@ -175,7 +175,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 Поточне перевизначення геолокації пристрою, встановлене через `set_geolocation`.
 
@@ -189,7 +189,7 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 Журнали поточної сесії. Повертає повідомлення консолі браузера та винятки JavaScript (сесії Chromium), вивід logcat (Android) або журнали збоїв/syslog (iOS).
 
@@ -205,13 +205,13 @@ description: "Читайте поточний стан сесії, історі�
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 Необроблені capabilities, повернуті сервером WebDriver або Appium для поточної сесії. Використовуйте для налагодження; показує фактичні значення, які прийняв драйвер, включно зі значеннями за замовчуванням, застосованими хмарним провайдером або Appium.
 
-## Хмарні провайдери
+## Хмарні провайдери {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 URL для завантаження, специфічний для платформи, та інструкції з налаштування демона для бінарного файлу BrowserStack Local. Прочитайте це перед використанням `tunnel: true` або `tunnel: "external"` з `provider: "browserstack"`; тут містяться точні команди для вашої ОС та архітектури.
 
@@ -231,7 +231,7 @@ URL для завантаження, специфічний для платфо�
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 URL для завантаження, специфічний для платформи, та інструкції з налаштування демона для Sauce Connect Proxy. Прочитайте це перед використанням `tunnel: "external"` з `provider: "saucelabs"`; для `tunnel: true` SDK автоматично керує Sauce Connect.
 
@@ -251,7 +251,7 @@ URL для завантаження, специфічний для платфо�
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 URL для завантаження, специфічний для платформи, та інструкції з налаштування демона для TestMu Tunnel. Потрібно лише для `tunnel: "external"` з `provider: "testmu"` — для `tunnel: true` SDK автоматично керує тунелем через `@lambdatest/node-tunnel`.
 
@@ -271,7 +271,7 @@ URL для завантаження, специфічний для платфо�
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 URL для завантаження та інструкції з налаштування демона для TestingBot Tunnel. Тунель є кросплатформним Java JAR (потребує Java 11+). Потрібно лише для `tunnel: "external"` з `provider: "testingbot"` — для `tunnel: true` SDK автоматично керує тунелем через `testingbot-tunnel-launcher`.
 
@@ -292,16 +292,16 @@ URL для завантаження та інструкції з налашту�
 }
 ```
 
-## Документація WebdriverIO
+## Документація WebdriverIO {#webdriverio-documentation}
 
 Ресурси документації надають офіційну документацію WebdriverIO. Корпус завантажується з `https://webdriver.io/llms-full.txt` і кешується локально; `WDIO_MCP_CACHE_DIR` змінює розташування кешу. Використовуйте ці ресурси, коли фрагмента з `query_docs` недостатньо.
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 Кожна сторінка документації у вигляді рядків, розділених табуляцією: заголовок, шлях до джерела та slug. Знайдіть тут точний заголовок перед пошуком через `query_docs`, а потім прочитайте сторінку через `wdio://docs/page/{slug}`. Сторінки без шляху на сайті документації пропускаються, оскільки вони є розділами сторінок сторонніх пакетів і не мають slug.
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 Шаблон URI: замініть `{slug}` на slug із `wdio://docs/index`. Повертає сторінку у форматі markdown, обрізану до 40 000 символів із відповідною приміткою. Slug — це шлях до сторінки без початкового `/`, у якому кожен наступний `/` замінено на `~`. Наприклад, `/docs/appium.md` перетворюється на `docs~appium.md`. Для невідомого slug повертається повідомлення у вигляді звичайного тексту.

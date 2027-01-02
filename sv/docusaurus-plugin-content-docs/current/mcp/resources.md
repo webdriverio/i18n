@@ -6,16 +6,16 @@ description: "Läs aktuellt sessionstillstånd, sessionshistorik och konfigurati
 
 MCP-resurser ger skrivskyddad åtkomst till aktuellt sessionstillstånd. Till skillnad från verktyg hämtas resurser av AI-modellen när den själv vill; de utför inga åtgärder. Alla resurser använder URI-schemat `wdio://`.
 
-## När du ska använda resurser respektive verktyg
+## När du ska använda resurser respektive verktyg {#when-to-use-resources-vs-tools}
 
 - **Resurser** — omgivande tillstånd som ändras när du interagerar: aktuella element, skärmbild, cookies, tillgänglighetsträd. Läs dem innan du agerar för att förstå vad som visas på skärmen.
 - **Verktyg** — åtgärder som ändrar tillståndet: klicka, navigera, ange värde.
 
 Använd hellre `wdio://session/current/elements` än `get_screenshot` för att hitta element; den returnerar färdiga selektorer och kostar betydligt färre tokens.
 
-## Sessionshistorik
+## Sessionshistorik {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 Index över alla webbläsar- och appsessioner med metadata och antal steg.
 
@@ -36,31 +36,31 @@ Index över alla webbläsar- och appsessioner med metadata och antal steg.
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 JSON-steglogg för den aktuella sessionen. Innehåller alla inspelade automationssteg med verktygsnamn, parametrar och tidsstämplar.
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 Genererad WebdriverIO-JavaScript för den aktuella sessionen. Genereras automatiskt från inspelade steg. Klistra in i en WebdriverIO-testfil för att spela upp sessionen igen.
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 Steglogg för en specifik session via ID. URI-mall — ersätt `{sessionId}` med ID:t från `wdio://sessions`.
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 Genererad WebdriverIO-JavaScript för en specifik session via ID. URI-mall — ersätt `{sessionId}` med ID:t från `wdio://sessions`.
 
-## Aktuellt sidtillstånd (aktuell session)
+## Aktuellt sidtillstånd (aktuell session) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 Interaktiva element på den aktuella sidan. Returnerar färdiga selektorer, elementtext och synlighetsinformation.
 
@@ -70,7 +70,7 @@ För avancerad filtrering (endast viewport, containrar, avgränsningsrutor, pagi
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 Tillgänglighetsträd för den aktuella sidan. Returnerar som standard alla noder med roll, namn, selektor och tillståndsattribut. Endast webbläsare. På mobil, använd `wdio://session/current/elements`.
 
@@ -94,7 +94,7 @@ För filtrerade resultat (efter roll, paginerade), använd verktyget `get_access
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 Skärmbild av den aktuella sidan eller skärmen som en base64-kodad bild. Storleksändras automatiskt (max 2000px) och komprimeras (max 1 MB).
 
@@ -102,7 +102,7 @@ Använd för visuell verifiering eller felsökning av layout. För att hitta ele
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 Alla cookies för den aktuella webbläsarsessionen.
 
@@ -121,7 +121,7 @@ Alla cookies för den aktuella webbläsarsessionen.
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 Alla öppna webbläsarflikar i den aktuella sessionen. Endast webbläsare.
 
@@ -140,7 +140,7 @@ Använd före `switch_tab` för att hitta målets handle eller index.
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 Tillgängliga automationskontexter (NATIVE_APP, WEBVIEW). Endast mobil.
 
@@ -150,7 +150,7 @@ Tillgängliga automationskontexter (NATIVE_APP, WEBVIEW). Endast mobil.
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 Aktuell aktiv automationskontext. Endast mobil.
 
@@ -160,7 +160,7 @@ Aktuell aktiv automationskontext. Endast mobil.
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 Appens livscykeltillstånd för ett givet bundle-ID. Endast mobil. URI-mall — ersätt `{bundleId}` med ett iOS-bundle-ID eller ett Android-paketnamn.
 
@@ -175,7 +175,7 @@ För namngiven utdata, använd istället verktyget `get_app_state`.
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 Aktuell åsidosättning av enhetens geolokalisering, angiven med `set_geolocation`.
 
@@ -189,7 +189,7 @@ Aktuell åsidosättning av enhetens geolokalisering, angiven med `set_geolocatio
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 Sessionsloggar för den aktuella sessionen. Returnerar webbläsarens konsolmeddelanden och JavaScript-undantag (Chromium-sessioner), logcat-utdata (Android) eller krasch-/systemloggar (iOS).
 
@@ -205,13 +205,13 @@ Sessionsloggar för den aktuella sessionen. Returnerar webbläsarens konsolmedde
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 Råa capabilities som returneras av WebDriver- eller Appium-servern för den aktuella sessionen. Använd för felsökning; visar de faktiska värden som drivrutinen accepterade, inklusive standardvärden som tillämpats av molnleverantören eller Appium.
 
-## Molnleverantörer
+## Molnleverantörer {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 Plattformsspecifik nedladdnings-URL och instruktioner för daemon-konfiguration av BrowserStack Local-binären. Läs detta innan du använder `tunnel: true` eller `tunnel: "external"` med `provider: "browserstack"`; den innehåller de exakta kommandona för ditt operativsystem och din arkitektur.
 
@@ -231,7 +231,7 @@ Plattformsspecifik nedladdnings-URL och instruktioner för daemon-konfiguration 
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 Plattformsspecifik nedladdnings-URL och instruktioner för daemon-konfiguration av Sauce Connect Proxy. Läs detta innan du använder `tunnel: "external"` med `provider: "saucelabs"`; för `tunnel: true` hanterar SDK:n Sauce Connect automatiskt.
 
@@ -251,7 +251,7 @@ Plattformsspecifik nedladdnings-URL och instruktioner för daemon-konfiguration 
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 Plattformsspecifik nedladdnings-URL och instruktioner för daemon-konfiguration av TestMu Tunnel. Behövs endast för `tunnel: "external"` med `provider: "testmu"` — för `tunnel: true` hanterar SDK:n tunneln automatiskt via `@lambdatest/node-tunnel`.
 
@@ -271,7 +271,7 @@ Plattformsspecifik nedladdnings-URL och instruktioner för daemon-konfiguration 
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 Nedladdnings-URL och instruktioner för daemon-konfiguration av TestingBot Tunnel. Tunneln är en plattformsoberoende Java-JAR (kräver Java 11+). Behövs endast för `tunnel: "external"` med `provider: "testingbot"` — för `tunnel: true` hanterar SDK:n tunneln automatiskt via `testingbot-tunnel-launcher`.
 
@@ -292,16 +292,16 @@ Nedladdnings-URL och instruktioner för daemon-konfiguration av TestingBot Tunne
 }
 ```
 
-## WebdriverIO-dokumentation
+## WebdriverIO-dokumentation {#webdriverio-documentation}
 
 Dokumentationsresurserna tillhandahåller den officiella WebdriverIO-dokumentationen. Innehållet hämtas från `https://webdriver.io/llms-full.txt` och cachas lokalt; `WDIO_MCP_CACHE_DIR` flyttar cachen. Använd dessa resurser när ett utdrag från `query_docs` inte räcker.
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 Varje dokumentationssida som tabbseparerade rader: titel, källsökväg och slug. Hitta den exakta titeln här innan du söker med `query_docs`, och läs sedan sidan via `wdio://docs/page/{slug}`. Sidor utan sökväg på dokumentationswebbplatsen utelämnas, eftersom de är avsnitt av sidor för tredjepartspaket och saknar slug.
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 URI-mall: ersätt `{slug}` med en slug från `wdio://docs/index`. Returnerar sidan som markdown, trunkerad vid 40 000 tecken med en notering. En slug är sidans sökväg utan inledande `/`, där varje återstående `/` ersatts med `~`. Till exempel blir `/docs/appium.md` till `docs~appium.md`. En okänd slug returnerar ett meddelande i klartext.

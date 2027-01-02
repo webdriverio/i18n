@@ -8,7 +8,7 @@ description: "أضف واجهة تصحيح الأخطاء DevTools إلى مجم
 
 لمعرفة سبب فشل اختبار ما، سواء على جهازك أو في CI فقط، اتبع [تصحيح أخطاء اختبارات Nightwatch](/docs/devtools/debug-nightwatch-tests). هذه الصفحة هي المرجع لكل إعداد وخيار.
 
-## التثبيت
+## التثبيت {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -16,9 +16,9 @@ npm install @wdio/nightwatch-devtools
 
 يتطلب Node.js 22.23.4+ أو 24.22.1+ أو 26.15.1+ و Nightwatch 3 أو أحدث. بالنسبة لـ Cucumber، يجب تثبيت `@cucumber/cucumber` في مشروعك؛ إذ يستخدم المحوّل نسختك بدلاً من تضمين نسخة خاصة به.
 
-## الإعداد
+## الإعداد {#setup}
 
-### Nightwatch القياسي (بأسلوب mocha)
+### Nightwatch القياسي (بأسلوب mocha) {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 في الوضع المباشر يبقى التشغيل مفتوحاً بعد انتهاء اختباراتك حتى تتمكن من مراجعة النتائج. أغلق نافذة DevTools لإنهائه، أو اضغط Ctrl+C للخروج مع إبقاء النافذة مفتوحة.
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 استورد `cucumberHooksPath` إلى جانب التصدير الرئيسي ومرّره إلى خيار `require` في Cucumber. يسجّل هذا خطافات السيناريو `Before` / `After` وخطافات الخطوات `BeforeStep` / `AfterStep` التي تحاكي سلوك `beforeScenario` / `afterScenario` في خدمة WebdriverIO. ويقوم خطاف `After` يسبق الإنهاء بتفريغ تتبع كل سيناريو بينما لا تزال جلسة المتصفح الخاصة به نشطة.
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## خيارات التكوين
+## خيارات التكوين {#configuration-options}
 
 | الخيار | النوع | القيمة الافتراضية | الوصف |
 |--------|------|---------|-------------|
@@ -116,7 +116,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-## تسجيل الشاشة
+## تسجيل الشاشة {#screencast}
 
 سجّل فيديو `.webm` متواصلاً لجلسة المتصفح. تحصل كل جلسة WebDriver على تسجيلها الخاص: استدعاء `browser.end()` في منتصف التشغيل، أو إنهاء المتصفح لكل سيناريو في Cucumber، يُنهي الفيديو الحالي ويبدأ فيديو جديداً للجلسة التالية. يُنهى التسجيل الأخير في خطاف `after()` الخاص بـ Nightwatch، ويمكن اختيار كل تسجيل من القائمة المنسدلة في تبويب Screencast.
 
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 للاطلاع على المرجع الكامل لميزة تسجيل الشاشة (دعم المتصفحات، ومسارات المخرجات عبر المحوّلات الثلاثة)، راجع [صفحة تسجيل الشاشة](/docs/devtools/wdio/screencast).
 
-## التقاط BiDi (اختياري)
+## التقاط BiDi (اختياري) {#bidi-capture-opt-in}
 
 فعّل التقاط WebDriver BiDi لرسائل وحدة تحكم المتصفح واستثناءات JS وطلبات الشبكة. مكافئ للمسار الذي يستخدمه selenium-devtools - إذ يتشارك المحوّلان منطق الارتباط نفسه في `@wdio/devtools-core`.
 
@@ -168,13 +168,13 @@ desiredCapabilities: {
 
 **اضبط `webSocketUrl: true` حتى بدون `bidi: true`.** بوجوده، يسجّل المحوّل مُجمِّع الصفحة عند بداية المستند في كل صفحة، فيبقى السفر عبر الزمن في DOM دقيقاً عبر عمليات التنقل. وبدونه، يعود المحوّل إلى حقن المُجمِّع بعد كل عملية تنقل، مما قد يفوّت اللحظات الأولى من الصفحة الجديدة.
 
-## القراءات المباشرة من WebDriver والشبكات البعيدة
+## القراءات المباشرة من WebDriver والشبكات البعيدة {#direct-webdriver-reads-and-remote-grids}
 
 بعض القراءات التي تجريها الإضافة تذهب مباشرة إلى برنامج التشغيل عبر نقل WebDriver HTTP بدلاً من المرور بطابور أوامر Nightwatch: مجسّات مُجمِّع الصفحة وعمليات تفريغه، ومجسّات اللقطات لكل إجراء ولقطات الشاشة، ولقطات شاشة التسجيل، وفي الجلسة التي لا تستخدم BiDi، سجل أداء Chrome. فالأمر المُصدَر عبر الطابور أثناء تشغيل أمر اختبار سيصبح جزءاً من ذلك الأمر ويجعل `await` الخاص به يعود قبل انتهائه، لذا لا تنضم هذه القراءات إلى الطابور أبداً ولا تقطع أمر اختبار قبل اكتماله.
 
 تستخدم هذه القراءات الاتصال الذي ضُبط عليه Nightwatch نفسه: https عند ضبط `webdriver.ssl`، أو عندما لا يكون مضبوطاً والمنفذ 443، والمصادقة الأساسية من `webdriver.username` و `webdriver.access_key`. لذلك لا تحتاج الشبكة البعيدة على https أو خلف بيانات اعتماد إلى أي تكوين إضافي للإضافة.
 
-## وضع التتبع
+## وضع التتبع {#trace-mode}
 
 مسار التقاط دون واجهة — لا تُفتح نافذة واجهة DevTools. عند نهاية الجلسة يكتب المحوّل ملف `trace-<sessionId>.zip` قابلاً للنقل (أو مجلداً) في مجلد `test-results/` (بجوار مجلد الاختبار / التكوين المحدد)، بالبنية نفسها لأداة تتبع WebdriverIO.
 
@@ -185,7 +185,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### الدقة و Cucumber
+### الدقة و Cucumber {#granularity-and-cucumber}
 
 يحدد `traceGranularity` ما تغطيه الأداة الواحدة — `'session'` (افتراضي)، أو `'spec'`، أو `'test'`.
 
@@ -218,11 +218,11 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # من المستودع ال
 
 لفتح تتبع دون تثبيت أي شيء، أو لمشاركة رابط إليه، استخدم [المشغّل المستضاف](/docs/devtools/trace-player#hosted-player) على [trace.webdriver.io](https://trace.webdriver.io): فهو يحلّل ملف zip في تبويب متصفحك ولا يرفع شيئاً، ويفتح ملف zip من عنوان URL باستخدام `?trace=<url>`، ويمكن لـ[الرابط](/docs/devtools/trace-player#links) أن يحدد الإجراء والتبويب اللذين يُفتح عليهما.
 
-### التقسيم لكل اختبار وتنبيه BDD `describe/it`
+### التقسيم لكل اختبار وتنبيه BDD `describe/it` {#per-test-slicing--the-bdd-describeit-caveat}
 
 تحتاج الخيارات الخاصة بكل اختبار — `traceGranularity: 'test'`، وخيارات `tracePolicy` و `screenshot` و `video` المرتبطة به — إلى خطاف لكل اختبار لقطع شريحة كل اختبار. توفّر واجهة **كائن التصدير (بأسلوب mocha)** وواجهة **Cucumber** (خطافات لكل سيناريو) مثل هذا الخطاف، فتحصلان على تقسيم حقيقي لكل اختبار. أما واجهة **BDD `describe/it`** فهي الاستثناء: يشغّل Nightwatch كل `it()` داخلياً ويطلق خطاف الإضافة لكل اختبار مرة واحدة فقط لكل وحدة، لذا تنهار `traceGranularity: 'test'` إلى شريحة واحدة **على مستوى الجلسة** مرتبطة بالاختبار الأول. ويظل بيان الأدوات يُدرج كل حالة اختبار بحالتها الصحيحة؛ فقط ربط الشريحة/الأداة لكل اختبار هو الذي ينهار. ولا تتأثر التتبعات بدقة الجلسة أو ملف المواصفات.
 
-## أمثلة
+## أمثلة {#examples}
 
 توجد أمثلة عاملة في المجلد `examples/` على المستوى الأعلى من المستودع. ابنِ مساحة العمل مرة واحدة (`pnpm install && pnpm build`)، ثم شغّل من جذر المستودع:
 
@@ -232,7 +232,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # من المستودع ال
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) (`nightwatch.mobile.conf.cjs`) | Appium (تطبيق الساعة في Android؛ الإعدادات في iOS مع `DEVTOOLS_MOBILE_PLATFORM=ios`) | `pnpm demo:nightwatch:mobile` |
 
-## الأجهزة المحمولة (Appium)
+## الأجهزة المحمولة (Appium) {#mobile-appium}
 
 تُلتقط جلسات Appium في الوضع المباشر ووضع التتبع. عرّف Appium تحت `selenium` مع `use_appium: true` و `start_process: false` و `default_path_prefix: ''`. للتطبيق الأصلي اضبط `browserName: null`؛ وإلا سيملأ Nightwatch القيمة بـ Firefox وسيعامل المحوّل الجلسة على أنها تحتوي على صفحة ويب. اترك `bidi` معطلاً، لأن Appium لا يخدم BiDi. تُلتقط شبكة التطبيق الأصلي عندما يضبط `desiredCapabilities` القيمة `'appium:intercept': true` ويشغّل Appium إضافة appium-interceptor؛ راجع [شبكة التطبيق الأصلي](/docs/devtools/mobile#native-app-network).
 
@@ -263,7 +263,7 @@ module.exports = {
 
 تسجّل الجلسات الأصلية الأوامر ولقطات الشاشة وبيانات العناصر من شجرة XML الخاصة بالمنصة، دون DOM: في وضع التتبع تُبنى قائمة عناصر كل إجراء وشجرة إمكانية الوصول من مصدر صفحة التطبيق، المقروء بجوار لقطة شاشته، وهو ما يشكّل في iOS معظم تكلفة الالتقاط. يُلتقط عرض الويب (webview) في التطبيق الهجين كما لو كان لا يزال أصلياً. جرّبه باستخدام `pnpm demo:nightwatch:mobile`، مع التشغيل من جذر نسخة مبنية من مستودع devtools (خطوات الإعداد في [تشغيل مثال](/docs/devtools/mobile#running-an-example)). راجع [صفحة اختبار الأجهزة المحمولة](/docs/devtools/mobile) للاطلاع على المرجع الكامل للأجهزة المحمولة.
 
-## الميزات
+## الميزات {#features}
 
 يوفّر محوّل Nightwatch تجربة واجهة DevTools نفسها التي يوفرها WebdriverIO. كل ميزة أدناه تُلتقط تلقائياً بالإعداد الأساسي `globals: nightwatchDevtools({ port: 3000 })` — دون تكوين لكل ميزة (تحتاج سجلات الشبكة إضافةً إلى ذلك إلى `'goog:loggingPrefs': { performance: 'ALL' }`، كما هو موضح في [الإعداد](#setup)). تشير الروابط إلى المرجع الكامل لكل ميزة.
 
@@ -283,7 +283,7 @@ module.exports = {
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## القيود
+## القيود {#limitations}
 
 لا يوفّر Nightwatch العمق نفسه من خطافات إطار العمل الذي يوفره WebdriverIO، لذا توجد بعض الاختلافات عن خدمة WDIO DevTools:
 

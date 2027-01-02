@@ -11,7 +11,7 @@ DevTools fångar Appium-sessioner i både live-läge och [Trace Mode](/docs/devt
 
 För att ta reda på varför ett Appium-test misslyckades, följ [Felsök Appium-tester](/docs/devtools/debug-appium-tests). Den här sidan är referensen för vad som fångas och hur exemplen körs.
 
-## Tre sorters sessioner
+## Tre sorters sessioner {#three-kinds-of-session}
 
 | Session | Har ett dokument | Vad som fångas |
 |---|---|---|
@@ -21,13 +21,13 @@ För att ta reda på varför ett Appium-test misslyckades, följ [Felsök Appium
 
 Det som avgör är **webbläsarnamnet i capabilities**, inte enheten: en mobilwebbläsare anger ett, en native-app anger inget. En enhet krävs inte heller — en Mac2-, WinAppDriver- eller tvOS-session har inget dokument och behandlas på samma sätt.
 
-## Hybridappar och den aktiva kontexten
+## Hybridappar och den aktiva kontexten {#hybrid-apps-and-the-active-context}
 
 En hybridapp är fallet som capabilities ensamma inte kan besvara, eftersom svaret ändras under körningen. Appium rapporterar antingen `NATIVE_APP` eller en webview-kontext, och **allt som inte är `NATIVE_APP` räknas som en webview** — prefixet `WEBVIEW_` är en konvention, och en drivrutin som namnger sin webview annorlunda skulle annars få sin DOM-fångst överhoppad.
 
 Att följa kontexten kostar ingen extra rundresa: kontextbyteskommandot bär sin destination i sina egna argument, och ett byte som misslyckades ignoreras.
 
-## Adapterstöd
+## Adapterstöd {#adapter-support}
 
 Alla fyra adaptrar upptäcker en native-session och hoppar över fångst på sidsidan i en sådan. De skiljer sig endast åt för hybridappar:
 
@@ -58,13 +58,13 @@ Alla fyra adaptrar upptäcker en native-session och hoppar över fångst på sid
 
 **Själva enheten** behöver inget adapterstöd: den härleds från sessionens capabilities av den delade trace-exportören på väg in i arkivet, och av dashboarden för en live-session vars adapter inte skickade någon. Varje adapter får därför enhetsramen.
 
-## I dashboarden
+## I dashboarden {#in-the-dashboard}
 
 En telefonfångst ramas in som enheten: en enhetskolumn i full höjd med åtgärdslistan och dockan bredvid, i **både** live-läge och [trace-spelaren](/docs/devtools/trace-player). Tracens `context-options` registrerar plattform, modell och OS-version, som läses tillbaka vid öppning så att spelaren märker bildrutor utan att gissa.
 
 I en native-session kommer A11y-fliken och elementdata från plattformens XML-träd (dess page source, som läses en gång per åtgärd i trace-läge av varje adapter) snarare än från DOM, så lokaliserare ser ut som `android=new UiSelector()…` eller `-ios predicate string:…` snarare än CSS eller XPath över HTML. Att läsa page source är den kostsamma delen av en native-fångst (största delen på iOS); `DEVTOOLS_CAPTURE_TIMING=1` rapporterar den som proben `pageSource` (se [Mäta fångstkostnad](/docs/devtools/wdio/trace-mode#measuring-capture-cost)).
 
-## Native-appnätverk
+## Native-appnätverk {#native-app-network}
 
 En native-app har inget dokument och Appium tillhandahåller inga BiDi-nätverkshändelser, så som standard är Network-fliken för en native-session tom. Varje adapter kan i stället läsa appens trafik från pluginet [appium-interceptor](https://github.com/AppiumTestDistribution/appium-interceptor-plugin), som dirigerar enheten via en egen proxy. Installera pluginet och starta Appium med det:
 
@@ -135,7 +135,7 @@ Endast Appium 3: appium-interceptor 1.0.x deklarerar en peer av `appium@^3.0.1`,
 
 Detta gäller endast native-sessioner; en mobilwebbläsarsession fångar redan sitt nätverk via sidan. Pluginet stöder Android. För HTTPS-trafik måste appen lita på certifikatet som pluginet installerar på enheten, vilket ett release-bygge vanligtvis inte gör (se Androids nätverkssäkerhetskonfiguration).
 
-## Vad en mobil trace inte innehåller
+## Vad en mobil trace inte innehåller {#what-a-mobile-trace-does-not-contain}
 
 Ögonblicksbilder per åtgärd utfärdas inifrån kommandohooken, och Appium serialiserar en probe bakom kommandot den observerar. Där en session har ett dokument att proba hoppas den ögonblicksbilden därför över.
 
@@ -143,7 +143,7 @@ I praktiken: **en hybridapps webview-åtgärder saknar elementdata, tillgänglig
 
 Dessa avsaknader är avsiktliga. De är inte ett fångstfel, och de är det viktigaste att känna till innan man felsöker en hybrid-trace.
 
-## Köra ett exempel
+## Köra ett exempel {#running-an-example}
 
 Repot innehåller ett mobilexempel per adapter, och alla fyra kör samma
 flöde, så en skillnad mellan två dashboards är en skillnad i adaptern
@@ -203,7 +203,7 @@ styr enhetens egen webbläsare i stället för en app — Chrome på Android, Sa
 iOS — och `APPIUM_APP` pekar ett av dem mot en riktig app. [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md)
 i repot är den fullständiga installationsguiden.
 
-## iOS
+## iOS {#ios}
 
 ```sh
 DEVTOOLS_MOBILE_PLATFORM=ios pnpm demo:wdio:mobile
@@ -253,7 +253,7 @@ eftersom 13.x kräver Appium 4 (se [Appium 3 eller Appium 4](#appium-3-or-appium
 redan körde när du installerade drivrutinen kommer att rapportera att den inte hittar
 XCUITest tills du startar om den.
 
-## Förutsättningar
+## Förutsättningar {#prerequisites}
 
 Att köra mot en lokal Android-emulator kräver, utöver [Kom igång](/docs/devtools/getting-started):
 
@@ -263,7 +263,7 @@ Att köra mot en lokal Android-emulator kräver, utöver [Kom igång](/docs/devt
 4. **En matchande Chromedriver**, för en mobilwebbläsare eller en hybridapp. En webview styrs av Chromedriver, och Appiums automatiska nedladdning har ofta inget bygge som matchar Chrome i systemavbilden, åt något av hållen. Det visar sig som `No Chromedriver found that can automate Chrome '<version>'` när man går in i en webview, vilket ser ut som ett fångstfel men är en brist i miljön. Starta Appium med `--default-capabilities '{"appium:chromedriverExecutableDir": "<path>"}'` plus `--allow-insecure=uiautomator2:chromedriver_autodownload`. UiAutomator2 10.x och senare kontrollerar också chromedriver-binären mot en SHA-256-tillåtelselista; lägg till `uiautomator2:chromedriver_allow_any_executable` i samma flagga när den vägrar din. **En körning med native-app behöver inget av detta.**
 5. **Klassiskt WebDriver-protokoll** för WebdriverIO — Appiums BiDi-shim för UiAutomator2 implementerar inte alla BiDi-kommandon, så sätt `'wdio:enforceWebDriverClassic': true` i capability-blocket.
 
-### Appium 3 eller Appium 4
+### Appium 3 eller Appium 4 {#appium-3-or-appium-4}
 
 Appium 4 kräver Node `^22.22.2 || ^24.15.0 || >=26`, och varje drivrutins huvudversion stöder en huvudversion av Appium. `appium driver install uiautomator2` väljer den senaste drivrutinen, vilket på en Appium 3-server är en som servern inte kan läsa in, så ange huvudversionen på Appium 3:
 

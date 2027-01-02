@@ -16,7 +16,7 @@ npx wdio session close
 
 Сесія має назву `default`. Передавайте `-s <name>` лише тоді, коли вам потрібні дві сесії одночасно. Сторінка [цілей](/docs/session/targets) керує одним тестовим застосунком Expo у видимому вікні Chrome та у вікні Electron, обидва в десктопному розмірі. Команди Android та iOS для того самого застосунку наведено на цій сторінці.
 
-## Встановлення
+## Встановлення {#install}
 
 `wdio session` є частиною WebdriverIO CLI. `npx wdio` встановлює пакет [`wdio`](https://www.npmjs.com/package/wdio) без області видимості та запускає цей CLI. Вам не потрібно встановлювати `@wdio/session` самостійно.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` перевіряє Node.js, браузер, Appium, SDK та облікові дані хмарних сервісів. `doctor <target>` перевіряє лише те, що потрібно цій цілі. Процес завершується з кодом 1, якщо перевірка не пройшла.
 
-## Відкрийте сторінку та взаємодійте з нею
+## Відкрийте сторінку та взаємодійте з нею {#open-a-page-and-act-on-it}
 
 Відкрийте Chrome у режимі headless (додайте `--headed`, щоб показати вікно). `open` виводить інтерактивні елементи сторінки:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` та `open safari` приймають той самий URL. Chrome, Firefox та Edge завантажуються під час першого використання, якщо вони не встановлені. Локальний Safari потребує macOS. Хмарний або віддалений Safari працює з будь-якого хоста.
 
-### Android
+### Android {#android}
 
 Android та iOS працюють через Appium 3. `doctor android` повідомляє про відсутній сервер або драйвер разом із командою встановлення.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Нативні десктопні застосунки: `open macos --bundle-id com.example.shop` та `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` та `open dioxus ./my-app` потребують наявності свого драйвера в `PATH`. У Linux без `DISPLAY` або `WAYLAND_DISPLAY` встановіть Xvfb або weston.
 
-## Спостереження та refs
+## Спостереження та refs {#observation-and-refs}
 
 | Команда | Для чого використовувати |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Refs беруться з останнього знімка. Після навігації зробіть знімок знову. Застарілий ref завершується помилкою `REF_STALE`. Невідомий ref завершується помилкою `REF_NOT_FOUND`.
 
-## `exec`
+## `exec` {#exec}
 
 `exec` виконує код WebdriverIO. Завжди використовуйте `await` для команд. `$` повертає один елемент і викидає помилку, якщо його немає. Синхронного режиму та `browser.element` немає.
 
@@ -109,7 +109,7 @@ JS
 
 Розміщуйте перевірки в `exec` за допомогою `expect-webdriverio`. Використовуйте `visual check <tag>` (потребує `@wdio/visual-service`), коли питання полягає в тому, як виглядає екран.
 
-## Експорт
+## Експорт {#export}
 
 `export` записує специфікацію із записаних кроків. Refs замінюються на стабільні селектори.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` та `open safari` приймають той самий URL. Інші цілі, знімки, `exec`, експорт та призупинений запуск тесту описано на окремих сторінках цього розділу.
 
-## Цей розділ
+## Цей розділ {#this-section}
 
 | Сторінка | Для чого використовувати |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Налагодження тесту](/docs/session/debug) | `wdio run --debug=agent` та `wdio repl --session` |
 | [Команди](/docs/session-commands) | Усі дії та прапорці |
 
-## Усунення несправностей
+## Усунення несправностей {#troubleshooting}
 
 | Повідомлення | Що робити |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Коди виходу: 0 — успіх, 1 — дія не вдалася, 2 — неправильне використання, 3 — відсутня залежність або облікові дані, 4 — немає сесії з такою назвою.
 
-## Наступні кроки
+## Наступні кроки {#next-steps}
 
 - [Цілі](/docs/session/targets) — відкрийте браузер, застосунок Android або iOS чи вікно Electron
 - [WebdriverIO для агентів програмування](/docs/ai-agents) — навичка, документація та правила проєкту

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 يمنحك اختبار Selenium الفاشل تتبّعًا للمكدّس (stack trace)، مثل `NoSuchElementException` أو انتظار انتهت مهلته، لكنه لا يُظهر لك كيف بدت الصفحة، ولا الطلب الذي فشل، ولا ما قالته وحدة تحكم المتصفح في تلك اللحظة. تسجّل [WebdriverIO DevTools](/docs/devtools) كل ذلك لكل أمر WebDriver في اختبار Selenium، سواء بلغة JavaScript (‏Mocha أو Jest أو Cucumber أو سكربت عادي) أو Python (‏pytest أو سكربت عادي). استخدم **الوضع المباشر (live mode)** لمشاهدة اختبار فاشل وفحص كل خطوة وإعادة تشغيله على جهازك، و**وضع التتبّع (trace mode)** للاحتفاظ بملف قابل لإعادة التشغيل لكل فشل في CI. لا تحتاج إلى إعادة كتابة اختباراتك أو الانتقال إلى WebdriverIO.
 
-## تصحيح أخطاء اختبار Selenium فاشل في Python باستخدام pytest
+## تصحيح أخطاء اختبار Selenium فاشل في Python باستخدام pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 يثبّت مستخدمو Python الحزمة `selenium-devtools-py` من PyPI، وليس حزمة npm المسماة `@wdio/selenium-devtools`. تتكوّن الحلقة كاملةً من ثلاثة أوامر، وتبقى ملفات اختبارك كما هي:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 يفتح `--devtools` لوحة التحكم أثناء تشغيل الاختبارات. في CI، أضف بدلًا من ذلك `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` للاحتفاظ بتتبّع قابل لإعادة التشغيل لكل اختبار فاشل. اختر **Python** في علامات التبويب أدناه للاطلاع على تفاصيل كل خطوة.
 
-## إعداد DevTools
+## إعداد DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ def test_login(driver):
 </TabItem>
 </Tabs>
 
-## تصحيح أخطاء اختبار فاشل على جهازك
+## تصحيح أخطاء اختبار فاشل على جهازك {#debug-a-failing-test-on-your-machine}
 
 شغّل الاختبار الذي يفشل:
 
@@ -142,7 +142,7 @@ pytest --devtools tests/test_login.py
 
 التأكيدات (assertions)، من `node:assert` في JavaScript و`assert` العادي مع pytest، تظهر كصفوف مستقلة تحمل القيمتين المتوقعة والفعلية، فتظهر القيمة الخاطئة في القائمة بجانب الأوامر التي قرأتها.
 
-## تصحيح أخطاء اختبار ينجح محليًا ويفشل في CI
+## تصحيح أخطاء اختبار ينجح محليًا ويفشل في CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 لا توجد شاشة في CI لفتح لوحة التحكم عليها، لذا سجّل تتبّعًا بدلًا من ذلك، واحتفظ فقط بالاختبارات التي فشلت.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 تُخفي التتبّعات حقول كلمات المرور والترويسات `Authorization` و`Cookie` و`Set-Cookie` افتراضيًا. أضف [أسرارًا](/docs/devtools/dashboard#secret-redaction) لقيم أخرى، مثل رموز API، قبل مشاركة أي تتبّع: الخيار `secrets` في JavaScript، و`--devtools-secret-env <NAME>` مع pytest.
 
-## تصحيح أخطاء اختبار متقلّب
+## تصحيح أخطاء اختبار متقلّب {#debug-a-flaky-test}
 
 الاختبار المتقلّب (flaky) يفشل في تشغيل وينجح في التالي. قارن بين التشغيلين بدلًا من قراءة سجلّين جنبًا إلى جنب.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## تسليم فشل إلى وكيل برمجة
+## تسليم فشل إلى وكيل برمجة {#hand-a-failure-to-a-coding-agent}
 
 يحتوي كل تتبّع على `transcript.md`، وهو ملخص بصيغة Markdown لأوامر الاختبار مع محدِّداتها وقيمها وأخطائها. وجّه وكيلك إلى تتبّع الاختبار الفاشل واطلب منه قراءة `transcript.md` أولًا، أو انقر **Copy** في علامة التبويب **Transcript** في المشغّل للصق النص والأخطاء الفاشلة في محادثة.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). لم يتمكن المحوّل من العثور على Chrome لفتح نافذة لوحة التحكم فيه. يستمر التشغيل؛ افتح عنوان URL المطبوع في أي متصفح.
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **يظهر صفّان لاختبار واحد.** الدالتان `DevTools.startTest()` و`DevTools.endTest()` مخصصتان للسكربتات العادية فقط. مع Mocha أو Jest أو Cucumber يعرف المحوّل مسبقًا أين يبدأ كل اختبار وأين ينتهي؛ احذف هذه الاستدعاءات.
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): جميع الخيارات لـ JavaScript وPython، وإعدادات Jest وCucumber والسكربت العادي.
 - [وضع التتبّع](/docs/devtools/wdio/trace-mode): ما يحتويه التتبّع وكيف تعمل درجة التفصيل والاحتفاظ.

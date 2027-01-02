@@ -64,7 +64,7 @@ docker run -it mytest
 
 För mer information om hur du konfigurerar Docker-imagen, se [Docker-dokumentationen](https://docs.docker.com/).
 
-## Images där WebdriverIO laddar ner webbläsaren
+## Images där WebdriverIO laddar ner webbläsaren {#images-where-webdriverio-downloads-the-browser}
 
 När imagen saknar webbläsare laddar WebdriverIO själv ner Chrome, Chromium, Firefox och Chromedriver. Chrome, Chromium och Chromedriver levereras som zip-filer, och WebdriverIO packar upp dem med kommandot `unzip` på Linux och macOS (`tar.exe` eller PowerShell på Windows). Slimmade images, såsom `node:24-slim`, och minimala Alpine-images har inte `unzip`, så installera det i din `Dockerfile`:
 

@@ -5,7 +5,7 @@ title: 샤딩
 
 기본적으로 WebdriverIO는 테스트를 병렬로 실행하며 기기의 CPU 코어를 최적으로 활용하기 위해 노력합니다. 더 높은 병렬화를 달성하기 위해 여러 기기에서 동시에 테스트를 실행하여 WebdriverIO 테스트 실행을 확장할 수 있습니다. 이러한 작동 모드를 "샤딩"이라고 합니다.
 
-## 여러 기기 간 테스트 샤딩
+## 여러 기기 간 테스트 샤딩 {#sharding-tests-between-multiple-machines}
 
 테스트 스위트를 샤딩하려면 명령줄에 `--shard=x/y`를 전달하세요. 예를 들어, 스위트를 4개의 샤드로 나누어 각각 테스트의 4분의 1을 실행하려면:
 
@@ -18,7 +18,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 이제 이러한 샤드를 다른 컴퓨터에서 병렬로 실행하면 테스트 스위트가 4배 빠르게 완료됩니다.
 
-## GitHub Actions 예제
+## GitHub Actions 예제 {#github-actions-example}
 
 GitHub Actions는 [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix) 옵션을 사용하여 [여러 작업 간 테스트 샤딩](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs)을 지원합니다. 매트릭스 옵션은 제공된 옵션의 모든 가능한 조합에 대해 별도의 작업을 실행합니다.
 

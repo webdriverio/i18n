@@ -6,7 +6,7 @@ description: "Chạy lại các bài kiểm thử không ổn định (flaky) tr
 
 Bạn có thể chạy lại một số bài kiểm thử nhất định bằng testrunner của WebdriverIO khi chúng tỏ ra không ổn định do những yếu tố như mạng chập chờn hoặc race condition. (Tuy nhiên, không nên chỉ đơn giản tăng số lần chạy lại nếu các bài kiểm thử trở nên không ổn định!)
 
-## Chạy lại các suite trong Mocha
+## Chạy lại các suite trong Mocha {#rerun-suites-in-mocha}
 
 Kể từ phiên bản 3 của Mocha, bạn có thể chạy lại toàn bộ test suite (mọi thứ bên trong một khối `describe`). Nếu bạn sử dụng Mocha, bạn nên ưu tiên cơ chế thử lại này thay vì cách triển khai của WebdriverIO vốn chỉ cho phép bạn chạy lại một số khối kiểm thử nhất định (mọi thứ bên trong một khối `it`). Để sử dụng phương thức `this.retries()`, khối suite `describe` phải sử dụng một hàm không ràng buộc `function(){}` thay vì hàm mũi tên `() => {}`, như được mô tả trong [tài liệu Mocha](https://mochajs.org/#arrow-functions). Khi sử dụng Mocha, bạn cũng có thể đặt số lần thử lại cho tất cả các spec bằng `mochaOpts.retries` trong tệp `wdio.conf.js` của bạn.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Chạy lại từng bài kiểm thử riêng lẻ trong Jasmine hoặc Mocha
+## Chạy lại từng bài kiểm thử riêng lẻ trong Jasmine hoặc Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 Để chạy lại một khối kiểm thử nhất định, bạn chỉ cần truyền số lần chạy lại làm tham số cuối cùng sau hàm của khối kiểm thử:
 
@@ -109,13 +109,13 @@ Cơ chế thử lại này chỉ cho phép thử lại từng hook hoặc khối
 
 Với Mocha, tất cả các lần thử của một bài kiểm thử hoặc hook dùng chung timeout của nó: Mocha khởi động bộ đếm thời gian một lần và đánh dấu bài kiểm thử là thất bại khi tổng thời gian của tất cả các lần thử vượt quá timeout. Vì vậy, cơ chế này thử lại một bài kiểm thử hoặc hook bị thất bại (ví dụ như một assertion hoặc lệnh thất bại), nhưng không thử lại khi bị hết timeout, vì lần thử sau sẽ không thể hoàn thành kịp thời gian. Lỗi timeout của một bài kiểm thử hoặc hook có sử dụng cơ chế thử lại của WebdriverIO sẽ ghi rõ lần thử bị hết thời gian, ví dụ `(WDIO attempt 2/3)`. Đối với các bài kiểm thử có thể bị hết timeout, hãy sử dụng [cơ chế thử lại của Mocha](https://mochajs.org/#retry-tests) (`this.retries()`): Mocha chạy lại mỗi lần thử với đầy đủ thời gian timeout.
 
-## Chạy lại trong Cucumber
+## Chạy lại trong Cucumber {#rerunning-in-cucumber}
 
-### Chạy lại toàn bộ suite trong Cucumber
+### Chạy lại toàn bộ suite trong Cucumber {#rerun-full-suites-in-cucumber}
 
 Đối với cucumber >=6, bạn có thể cung cấp tùy chọn cấu hình [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) cùng với tham số tùy chọn `retryTagFilter` để tất cả hoặc một số kịch bản (scenario) thất bại của bạn được thử lại thêm cho đến khi thành công.
 
-### Chạy lại Step Definition trong Cucumber
+### Chạy lại Step Definition trong Cucumber {#rerun-step-definitions-in-cucumber}
 
 Để định nghĩa số lần chạy lại cho một step definition nhất định, chỉ cần áp dụng tùy chọn retry cho nó, như sau:
 
@@ -133,7 +133,7 @@ export default function () {
 
 Việc chạy lại chỉ có thể được định nghĩa trong tệp step definition của bạn, không bao giờ trong tệp feature.
 
-## Thêm thử lại theo từng tệp spec
+## Thêm thử lại theo từng tệp spec {#add-retries-on-a-per-specfile-basis}
 
 Trước đây, chỉ có cơ chế thử lại ở cấp độ bài kiểm thử và suite, vốn phù hợp trong hầu hết các trường hợp.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Chạy một bài kiểm thử cụ thể nhiều lần
+## Chạy một bài kiểm thử cụ thể nhiều lần {#run-a-specific-test-multiple-times}
 
 Điều này giúp ngăn chặn việc đưa các bài kiểm thử không ổn định vào codebase. Bằng cách thêm tùy chọn cli `--repeat`, nó sẽ chạy các spec hoặc suite được chỉ định N lần. Khi sử dụng cờ cli này, cờ `--spec` hoặc `--suite` cũng phải được chỉ định.
 

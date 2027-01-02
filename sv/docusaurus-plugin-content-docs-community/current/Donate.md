@@ -9,11 +9,11 @@ Besök gärna vår [OpenCollective-sida](https://opencollective.com/webdriverio)
 
 Tack till alla som kommer att eller har donerat pengar till kollektivet och därmed stöttat projektet och alla som bidragit till det. Det betyder verkligen mycket ❤️
 
-## Kostnadspolicyer
+## Kostnadspolicyer {#expense-policies}
 
 Vi vill vara transparenta i hur vi accepterar utgifter till kollektivet. Alla ska ha möjlighet att delta och skicka in utgifter för utveckling av vissa funktioner. Vi vill också ge tillbaka till gemenskapen genom att låta oss ersätta evenemangskostnader. Följande utgiftstyper kan vara berättigade till ersättning från kollektivet:
 
-### Evenemangskostnader
+### Evenemangskostnader {#event-expenses}
 
 Om du är värd för ett evenemang som har en talare som pratar om att använda WebdriverIO och dess funktioner kan du få ersättning för upp till __$100__. Kraven för ersättning av evenemangskostnader inkluderar:
 
@@ -22,7 +22,7 @@ Om du är värd för ett evenemang som har en talare som pratar om att använda 
 - Du måste använda medlen för kvalificerade evenemangskostnader som mat, dryck, hyra av lokal eller utrustning.
 - Du måste skicka in kvitton med din ersättningsbegäran.
 
-### Utvecklingskostnader
+### Utvecklingskostnader {#development-expenses}
 
 Om du har utfört utvecklingsarbete på någon av repositorierna inom GitHub WebdriverIO-organisationen kan du få ersättning för upp till __$1000__ om följande krav uppfylls:
 
@@ -34,7 +34,7 @@ Om du har utfört utvecklingsarbete på någon av repositorierna inom GitHub Web
 - Du måste göra anspråk på ett [`Expensable 💸`](https://github.com/webdriverio/webdriverio/labels/Expensable%20%F0%9F%92%B8)-ärende genom att kommentera i ärendetråden för att säkerställa att ingen annan arbetar med samma ärende.
 - Alla som bidrar till WebdriverIO kan få ersättning för sitt arbete om de implementerade funktionerna eller buggfixarna inte är mål för ett kommersiellt jobb.
 
-### Resekostnader
+### Resekostnader {#travel-expenses}
 
 Om du är medlem i [Technical Steering Committee-teamet](https://github.com/webdriverio/webdriverio/blob/main/AUTHORS.md#tsc-technical-steering-committee) är du berättigad att få ersättning för flyg och hotellboende för resor till konferenser eller meetups som en del av ett föredrag om WebdriverIO, som inte betalas av själva evenemanget eller ett företag. Du kan få ersättning för upp till $500. Kraven för ersättning av resekostnader inkluderar:
 

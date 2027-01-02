@@ -25,7 +25,7 @@ refகள் சமீபத்திய ஸ்னாப்ஷாட்டில
 
 :::
 
-## எதை இயக்க வேண்டும்
+## எதை இயக்க வேண்டும் {#what-to-run}
 
 | கட்டளை | இதற்குப் பயன்படுத்துங்கள் |
 | --- | --- |
@@ -37,7 +37,7 @@ refகள் சமீபத்திய ஸ்னாப்ஷாட்டில
 
 `--interactive` இல்லாத `snapshot` tree-இன் அதிகப் பகுதியை உள்ளடக்குகிறது. நீங்கள் கிளிக் செய்யவோ தட்டச்சு செய்யவோ போகும்போது `--interactive`-ஐ விரும்புங்கள்.
 
-## ஒரு action என்ன மாற்றியது
+## ஒரு action என்ன மாற்றியது {#what-an-action-changed}
 
 ஒரு web session-இல், `open` அது திறந்த பக்கத்தின் interactive ஸ்னாப்ஷாட்டை அச்சிடுகிறது, மேலும் பக்கத்தை மாற்றக்கூடிய ஒவ்வொரு action-உம் (`click`, `fill`, `type`, `press`, `select`, `check`, `navigate`, `frame`, …) என்ன மாறியது என்பதைத் தெரிவிக்கிறது:
 
@@ -51,7 +51,7 @@ action ஒரு tab-ஐத் திறந்தால், அறிக்க�
 
 அதே பக்கத்தில், மேலே உள்ள status போன்ற interactive அல்லாத உரை உட்பட, புதிய அல்லது மாறிய வரிகளை அவற்றின் refகளுடன் பெறுவீர்கள். ஒரு navigation-க்குப் பிறகு புதிய பக்கத்தின் interactive elementகளைப் பெறுவீர்கள், அல்லது பெரிய பக்கத்திற்கு `find`-ஐச் சுட்டிக்காட்டும் ஒரு வரி சுருக்கத்தைப் பெறுவீர்கள். எனவே ஒரு action-க்குப் பிறகு தனியாக `snapshot` தேவைப்படுவது அரிது. அறிக்கையை முடக்க `WDIO_SESSION_CHANGES=0` அமைக்கவும், `open`-க்குப் பிறகு ஸ்னாப்ஷாட்டைத் தவிர்க்க `open --no-snapshot` அனுப்பவும்.
 
-## Frameகள்
+## Frameகள் {#frames}
 
 WebDriver BiDi session-இல், ஸ்னாப்ஷாட் பக்கத்தின் iframeகளின் உள்ளடக்கத்தை, cross-origin iframeகள் உட்பட, அவை இருக்கும் iframe-இன் கீழ் காட்டுகிறது:
 
@@ -63,7 +63,7 @@ WebDriver BiDi session-இல், ஸ்னாப்ஷாட் பக்கத
 
 இந்த refகள் மீதான actionகள் frame-க்குள் நுழைந்து, செயல்பட்டு, பக்கத்திற்குத் திரும்புகின்றன, அச்சிடப்படும் code-உம் அதையே செய்கிறது. அதிகபட்சம் ஐந்து iframeகள் காட்டப்படுகின்றன, ஒவ்வொன்றும் 300 elementகளில் வெட்டப்படுகிறது; `frame e4` மற்றும் `snapshot` ஆகியவை வெட்டப்பட்ட frame-இன் அனைத்தையும் காட்டுகின்றன. tracking pixelகள் போன்ற 100 சதுர pixelகளை விடச் சிறிய iframeகள் விடுபடுகின்றன.
 
-## Shadow DOM மற்றும் role இல்லாத கிளிக் செய்யக்கூடிய elementகள்
+## Shadow DOM மற்றும் role இல்லாத கிளிக் செய்யக்கூடிய elementகள் {#shadow-dom-and-clickable-elements-without-a-role}
 
 WebDriver BiDi உடன், ஸ்னாப்ஷாட் மூடிய shadow rootகளையும் உள்ளடக்குகிறது, மேலும் click listener மட்டுமே உள்ள elementகள் (`addEventListener` மூலம் இணைக்கப்பட்ட ஒரு icon) ஒரு ref-ஐப் பெறுகின்றன. அத்தகைய element-க்கு accessible name இல்லை, எனவே ஸ்னாப்ஷாட் அதற்குப் பதிலாக அதை விவரிக்கிறது:
 
@@ -73,7 +73,7 @@ WebDriver BiDi உடன், ஸ்னாப்ஷாட் மூடிய shad
 
 Android, iOS, macOS மற்றும் Windows-இல் ஸ்னாப்ஷாட் Appium page source-இலிருந்து வருகிறது. ஒரே accessibility id-ஐப் பகிரும் இரண்டு controlகள், அவற்றின் மீதமுள்ள selectorகள் வேறுபடும்போது தனித்தனி refகளாக இருக்கும். `snapshot --scope e3` tree-ஐ அந்த ref-க்கு மட்டுப்படுத்துகிறது.
 
-## மீண்டும் வரும் controlகள்
+## மீண்டும் வரும் controlகள் {#repeated-controls}
 
 பல controlகள் ஒரு role மற்றும் பெயரைப் பகிரும்போது, எடுத்துக்காட்டாக ஒரு product table-இன் ஒவ்வொரு row-இலும் உள்ள "Add to cart" button, ref வரி `∈ "<text>"` உடன் முடிகிறது; இது அந்த control-ஐயும், அதே பெயருள்ள வேறு எதையும் கொண்டிராத row, card அல்லது list item-இன் உரையாகும்:
 
@@ -83,7 +83,7 @@ Android, iOS, macOS மற்றும் Windows-இல் ஸ்னாப்�
 
 உரை 80 எழுத்துகளில் வெட்டப்படுகிறது. item ஒரு page landmark ஆக இருக்கும் control (header மற்றும் footer இரண்டிலும் உள்ள "Sign in" link) எதையும் பெறாது. தெரியும் form control-இன் label பட்டியலிடப்படவில்லை: control அந்தப் பெயரைக் கொண்டுள்ளது.
 
-## Native tapகள்
+## Native tapகள் {#native-taps}
 
 Web sessionகள் `click`-ஐப் பயன்படுத்துகின்றன. Mobile மற்றும் native desktop sessionகள் அதே ref மீது `tap`-ஐப் பயன்படுத்துகின்றன:
 
@@ -93,7 +93,7 @@ npx wdio session snapshot --interactive
 npx wdio session tap e3
 ```
 
-## சிக்கல் தீர்த்தல்
+## சிக்கல் தீர்த்தல் {#troubleshooting}
 
 | செய்தி | என்ன செய்ய வேண்டும் |
 | --- | --- |
@@ -102,7 +102,7 @@ npx wdio session tap e3
 | `NO_MATCH` | `find` அந்த உரையைக் காணவில்லை. ஸ்னாப்ஷாட் எடுத்து உண்மையில் அங்குள்ள பெயர்களைப் படியுங்கள். |
 | `NOT_EDITABLE` | `fill` இலக்கு திருத்தக்கூடிய field அல்ல, அதற்குள் (அல்லது `aria-controls`/`aria-owns`/label-க்குப் பின்னால்) ஒற்றைத் திருத்தக்கூடிய field-உம் இல்லை. `snapshot --scope <target>` இயக்கி field ref-ஐ நிரப்புங்கள். |
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [Code இயக்குதல்](/docs/session/exec) — ஒரு கட்டளையை விட அதிகமான assertionகள் மற்றும் படிகள்
 - [கட்டளைகள்](/docs/session-commands) — `snapshot`, `find`, `diff`, `screenshot` மற்றும் `source` flagகள்

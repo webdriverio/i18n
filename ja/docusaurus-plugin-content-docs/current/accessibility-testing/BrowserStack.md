@@ -8,7 +8,7 @@ description: "BrowserStack Automate 上で実行される WebdriverIO テスト�
 
 [BrowserStack Accessibility Testing の自動テスト機能](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)を使用すると、WebdriverIO のテストスイートにアクセシビリティテストを簡単に統合できます。
 
-## BrowserStack アクセシビリティテストにおける自動テストの利点
+## BrowserStack アクセシビリティテストにおける自動テストの利点 {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 BrowserStack Accessibility Testing で自動テストを使用するには、テストが BrowserStack Automate 上で実行されている必要があります。
 
@@ -19,7 +19,7 @@ BrowserStack Accessibility Testing で自動テストを使用するには、テ
 * アクセシビリティテストのための追加のメンテナンスは一切不要です。
 * 過去の傾向を把握し、テストケースに関するインサイトを得られます。
 
-## BrowserStack アクセシビリティテストを始める
+## BrowserStack アクセシビリティテストを始める {#get-started-with-browserstack-accessibility-testing}
 
 WebdriverIO のテストスイートを BrowserStack の Accessibility Testing と統合するには、次の手順に従ってください：
 

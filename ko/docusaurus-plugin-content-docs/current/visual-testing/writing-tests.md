@@ -6,7 +6,7 @@ title: 테스트 작성하기
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## 테스트러너 프레임워크 지원
+## 테스트러너 프레임워크 지원 {#testrunner-framework-support}
 
 `@wdio/visual-service`는 테스트 러너 프레임워크에 구애받지 않습니다. 즉, WebdriverIO가 지원하는 모든 프레임워크에서 사용할 수 있습니다:
 

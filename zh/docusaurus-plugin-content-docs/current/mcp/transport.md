@@ -6,7 +6,7 @@ description: "通过默认的 stdio 传输或 Streamable HTTP 运行 WebdriverIO
 
 WebdriverIO MCP 服务器支持两种传输模式：**stdio**（默认）和 **HTTP**。
 
-## stdio（默认）
+## stdio（默认） {#stdio-default}
 
 stdio 是标准的 MCP 传输方式。AI 客户端将服务器作为子进程启动，并通过 stdin/stdout 进行通信。
 
@@ -23,7 +23,7 @@ stdio 是标准的 MCP 传输方式。AI 客户端将服务器作为子进程启
 
 对于使用 Claude Desktop、Claude Code、Cursor 以及其他自行管理服务器生命周期的类似客户端的本地环境，请使用 stdio。
 
-## HTTP（Streamable HTTP）
+## HTTP（Streamable HTTP） {#http-streamable-http}
 
 HTTP 模式将服务器作为监听某个端口的独立进程运行。客户端通过 HTTP 连接到服务器，而不是将其作为子进程启动。在以下情况下使用此模式：
 
@@ -32,7 +32,7 @@ HTTP 模式将服务器作为监听某个端口的独立进程运行。客户端
 - 你在 Codex 安全模式下运行，子进程执行受到限制
 - 你希望服务器在多个客户端会话之间保持运行
 
-### 以 HTTP 模式启动
+### 以 HTTP 模式启动 {#starting-in-http-mode}
 
 ```bash
 npx @wdio/mcp --http --port 3000
@@ -40,7 +40,7 @@ npx @wdio/mcp --http --port 3000
 
 服务器只暴露一个端点：`http://localhost:<port>/mcp`
 
-### 完整选项
+### 完整选项 {#full-options}
 
 ```bash
 npx @wdio/mcp --http \
@@ -56,7 +56,7 @@ npx @wdio/mcp --http \
 | `--allowedHosts`   | `localhost,127.0.0.1,::1`   | 以逗号分隔的允许的 `Host` 请求头值（DNS 重绑定防护）                            |
 | `--allowedOrigins` | _（无 — 浏览器请求被阻止）_ | 以逗号分隔的 CORS 允许的 `Origin` 值。使用 `*` 允许所有来源。                   |
 
-### 安全性
+### 安全性 {#security}
 
 **`--allowedHosts`** — 防御 DNS 重绑定攻击。只有 `Host` 请求头与此列表匹配的请求才会被接受。默认值（`localhost,127.0.0.1,::1`）对于本地使用是安全的。如果你在公共网络接口上暴露服务器，请在此处添加你的主机名。
 
@@ -64,13 +64,13 @@ npx @wdio/mcp --http \
 
 来自非浏览器客户端的请求（没有 `Origin` 请求头）不受 CORS 检查约束；仅适用 `--allowedHosts`。
 
-### 请求大小
+### 请求大小 {#request-size}
 
 请求体超过 1 MiB（1,048,576 字节）的 HTTP 请求会在到达 MCP 处理程序之前被拒绝，并返回 `413 Payload too large`。
 
-## 使用场景
+## 使用场景 {#use-cases}
 
-### llama.cpp Web UI
+### llama.cpp Web UI {#llamacpp-web-ui}
 
 llama.cpp 的 Web UI 在浏览器中运行，并会在每个请求中发送 `Origin` 请求头。启动服务器时，请使用与 UI 来源匹配的 `--allowedOrigins`：
 
@@ -86,7 +86,7 @@ npx @wdio/mcp --http --port 3000 --allowedOrigins "*"
 
 ---
 
-### Codex 安全模式
+### Codex 安全模式 {#codex-secure-mode}
 
 OpenAI Codex 在不支持子进程的沙盒环境中运行。请使用 HTTP 传输，以便 Codex 能够访问在你的主机上运行的 MCP 服务器：
 
@@ -99,7 +99,7 @@ npx @wdio/mcp --http --port 3000
 
 ---
 
-### 按请求架构
+### 按请求架构 {#per-request-architecture}
 
 每个 HTTP 请求都会创建一个全新的 MCP 服务器实例。这意味着：
 

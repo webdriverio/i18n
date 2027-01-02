@@ -8,7 +8,7 @@ description: "Adicione verificações automatizadas de acessibilidade aos testes
 
 Você pode integrar facilmente testes de acessibilidade em suas suítes de testes WebdriverIO usando o [recurso de testes automatizados do BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-## Vantagens dos Testes Automatizados no BrowserStack Accessibility Testing
+## Vantagens dos Testes Automatizados no BrowserStack Accessibility Testing {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 Para usar testes automatizados no BrowserStack Accessibility Testing, seus testes devem estar sendo executados no BrowserStack Automate.
 
@@ -19,7 +19,7 @@ A seguir estão as vantagens dos testes automatizados:
 * Não requer nenhuma manutenção adicional para testes de acessibilidade.
 * Entenda tendências históricas e obtenha insights sobre os casos de teste.
 
-## Primeiros Passos com o BrowserStack Accessibility Testing
+## Primeiros Passos com o BrowserStack Accessibility Testing {#get-started-with-browserstack-accessibility-testing}
 
 Siga estas etapas para integrar suas suítes de testes WebdriverIO ao Accessibility Testing do BrowserStack:
 

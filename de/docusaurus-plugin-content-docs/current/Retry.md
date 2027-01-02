@@ -6,7 +6,7 @@ description: "Wiederholen Sie instabile Tests in Mocha, Jasmine oder Cucumber, f
 
 Sie können mit dem WebdriverIO-Testrunner bestimmte Tests erneut ausführen, die sich aufgrund von Dingen wie einem instabilen Netzwerk oder Race Conditions als instabil erweisen. (Es wird jedoch nicht empfohlen, einfach die Wiederholungsrate zu erhöhen, wenn Tests instabil werden!)
 
-## Suites in Mocha erneut ausführen
+## Suites in Mocha erneut ausführen {#rerun-suites-in-mocha}
 
 Seit Version 3 von Mocha können Sie ganze Test-Suites erneut ausführen (alles innerhalb eines `describe`-Blocks). Wenn Sie Mocha verwenden, sollten Sie diesen Wiederholungsmechanismus der WebdriverIO-Implementierung vorziehen, die es nur erlaubt, bestimmte Testblöcke erneut auszuführen (alles innerhalb eines `it`-Blocks). Um die Methode `this.retries()` verwenden zu können, muss der Suite-Block `describe` eine ungebundene Funktion `function(){}` anstelle einer Arrow-Funktion `() => {}` verwenden, wie in der [Mocha-Dokumentation](https://mochajs.org/#arrow-functions) beschrieben. Mit Mocha können Sie außerdem über `mochaOpts.retries` in Ihrer `wdio.conf.js` eine Anzahl von Wiederholungen für alle Specs festlegen.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Einzelne Tests in Jasmine oder Mocha erneut ausführen
+## Einzelne Tests in Jasmine oder Mocha erneut ausführen {#rerun-single-tests-in-jasmine-or-mocha}
 
 Um einen bestimmten Testblock erneut auszuführen, können Sie einfach die Anzahl der Wiederholungen als letzten Parameter nach der Testblock-Funktion angeben:
 
@@ -109,13 +109,13 @@ Dieser Wiederholungsmechanismus erlaubt es nur, einzelne Hooks oder Testblöcke 
 
 Bei Mocha teilen sich alle Versuche eines Tests oder Hooks dessen Timeout: Mocha startet den Timer einmal und lässt den Test fehlschlagen, wenn alle Versuche zusammen länger als das Timeout dauern. Dieser Mechanismus wiederholt also einen Test oder Hook, der fehlschlägt (zum Beispiel durch eine fehlgeschlagene Assertion oder einen fehlgeschlagenen Befehl), aber nicht einen, der sein Timeout erreicht, da ein späterer Versuch nicht rechtzeitig abgeschlossen werden könnte. Der Timeout-Fehler eines Tests oder Hooks mit WebdriverIO-Wiederholungen nennt den Versuch, bei dem das Timeout aufgetreten ist, zum Beispiel `(WDIO attempt 2/3)`. Für Tests, die ein Timeout erreichen können, verwenden Sie [Mochas Wiederholungen](https://mochajs.org/#retry-tests) (`this.retries()`): Mocha führt jeden Versuch erneut mit einem vollständigen Timeout aus.
 
-## Erneute Ausführung in Cucumber
+## Erneute Ausführung in Cucumber {#rerunning-in-cucumber}
 
-### Vollständige Suites in Cucumber erneut ausführen
+### Vollständige Suites in Cucumber erneut ausführen {#rerun-full-suites-in-cucumber}
 
 Für Cucumber >=6 können Sie die Konfigurationsoption [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) zusammen mit einem optionalen Parameter `retryTagFilter` angeben, damit alle oder einige Ihrer fehlschlagenden Szenarien zusätzliche Wiederholungen erhalten, bis sie erfolgreich sind.
 
-### Step-Definitionen in Cucumber erneut ausführen
+### Step-Definitionen in Cucumber erneut ausführen {#rerun-step-definitions-in-cucumber}
 
 Um eine Wiederholungsrate für bestimmte Step-Definitionen festzulegen, wenden Sie einfach eine Retry-Option darauf an, zum Beispiel:
 
@@ -133,7 +133,7 @@ export default function () {
 
 Wiederholungen können nur in Ihrer Step-Definitionsdatei definiert werden, niemals in Ihrer Feature-Datei.
 
-## Wiederholungen pro Spec-Datei hinzufügen
+## Wiederholungen pro Spec-Datei hinzufügen {#add-retries-on-a-per-specfile-basis}
 
 Bisher waren nur Wiederholungen auf Test- und Suite-Ebene verfügbar, die in den meisten Fällen ausreichen.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Einen bestimmten Test mehrmals ausführen
+## Einen bestimmten Test mehrmals ausführen {#run-a-specific-test-multiple-times}
 
 Dies soll helfen zu verhindern, dass instabile Tests in eine Codebasis eingeführt werden. Durch Hinzufügen der CLI-Option `--repeat` werden die angegebenen Specs oder Suites N-mal ausgeführt. Bei Verwendung dieses CLI-Flags muss auch das Flag `--spec` oder `--suite` angegeben werden.
 

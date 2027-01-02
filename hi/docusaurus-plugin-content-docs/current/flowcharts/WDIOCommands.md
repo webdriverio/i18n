@@ -5,7 +5,7 @@ description: "फ़्लोचार्ट के माध्यम से �
 ---
 यह फ़्लोचार्ट @wdio/cli की run, repl, config और install कमांड्स का एक उच्च-स्तरीय अवलोकन प्रदान करता है।
 
-## CLI आर्ग्युमेंट्स पार्स करें
+## CLI आर्ग्युमेंट्स पार्स करें {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## `run` कमांड
+## `run` कमांड {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## `repl`, `install`, और `config` कमांड्स
+## `repl`, `install`, और `config` कमांड्स {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

@@ -22,17 +22,17 @@ npx skills add webdriverio/webdriverio --skill wdio-v10-migration
 
 엄격한 선택자(strict selectors)와 capability의 접두사 없는 `specs` / `exclude` 목록은 스위트를 실행해야만 드러납니다. 스킬은 소스 코드만으로 이를 판단할 수 없습니다.
 
-## Node.js
+## Node.js {#nodejs}
 
 WebdriverIO v10은 Node.js 22.23.4, 24.22.1 또는 26.12.1, 혹은 이 라인들의 이후 릴리스가 필요합니다. 이 버전들은 eMudhra 중간 CA 유출 사고에 대응해 [업데이트된 CA 저장소](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)를 포함한 첫 릴리스입니다. Node.js 18과 20은 더 이상 지원되지 않으며, Node.js 23과 25도 지원되지 않습니다. CI는 Node.js 22, 24, 26을 대상으로 합니다.
 
-## 컴포넌트 테스트
+## 컴포넌트 테스트 {#component-tests}
 
 브라우저 러너는 여전히 Chrome 90, Edge 90, Firefox 90, Safari 14.1 이상에서 실행됩니다. [브라우저 지원](/docs/component-testing#browser-support)을 참고하세요.
 
 `browser.execute`에 전달되는 코드는 테스트 대상인 구형 브라우저에서도 실행될 수 있도록 ES2021로 유지됩니다. 이 하한선은 바뀌지 않았습니다.
 
-## Mocha
+## Mocha {#mocha}
 
 `@wdio/mocha-framework`와 `@wdio/browser-runner`는 [Mocha 12](https://mochajs.org/blog/mocha-12-stable/)에 의존합니다. Mocha 12는 Node.js `^20.19.0 || >=22.12.0`이 필요하며, 이는 v10의 하한선인 Node.js 22.23.4로 충족됩니다.
 
@@ -59,7 +59,7 @@ WebdriverIO는 Mocha 타임아웃을 따릅니다. 테스트나 훅 안의 `this
 
 Mocha 12는 ESM 우선(`"type": "module"`)입니다. 프로그래밍 방식의 `require('mocha')`는 Node 22에서 `require(esm)`을 통해 여전히 동작합니다. WDIO Mocha CLI(`wdio run … --mochaOpts.*`)는 바뀌지 않았으며, Mocha 자체 CLI는 이제 yargs 대신 `util.parseArgs`를 사용합니다.
 
-## Cucumber
+## Cucumber {#cucumber}
 
 `@wdio/cucumber-framework`는 [`@cucumber/cucumber` 13](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300)에 의존합니다.
 
@@ -76,23 +76,23 @@ Cucumber 13은 더 이상 `Cli`를 export하지 않습니다. 프로그래밍 �
 
 그 밖의 Cucumber 13 변경 사항(모호한 포매터 경로, 병렬 워커, `BeforeAll` / `AfterAll`)은 [Cucumber 업그레이드 가이드](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300)에 설명되어 있습니다.
 
-### `strict`와 프로필
+### `strict`와 프로필 {#strict-and-profiles}
 
 `cucumberOpts.strict`의 기본값은 Cucumber와 같이 `true`입니다. pending 스텝은 실행을 실패시키며, 리포터는 여전히 그 스텝을 pending으로 표시합니다. v9 동작을 유지하려면 `strict: false`로 설정하세요.
 
 Cucumber 프로필 또는 설정 파일의 값이 사용됩니다. `cucumberOpts.file`에 지정된 파일, 또는 지정되지 않은 경우 작업 폴더에 있는 Cucumber 기본 파일(`cucumber.js`, `.cjs`, `.mjs`, `.json`, `.yaml`, `.yml`)입니다. `cucumberOpts`의 값이 프로필보다 우선합니다. 이전에는 WebdriverIO 기본값(예: `retry: 0`)도 우선했기 때문에, 프로필로는 몇몇 옵션만 설정할 수 있었습니다. 프로필의 `require`와 `import` 목록도 `cucumberOpts`의 목록과 함께 로드됩니다. 프로필의 `paths`, `requireModule`, `loader`는 사용되지 않으며, 워커가 경고를 기록합니다. 대신 `specs`와 `cucumberOpts.requireModule`을 사용하세요(WebdriverIO에는 자체 TypeScript 로더가 있습니다). 프로필의 `require` 또는 `import`에 있는 폴더도 경고와 함께 로드되지 않습니다. `features/support/**/*.js` 같은 glob을 사용하세요. 사용하지 않는 Cucumber 설정 파일은 삭제하거나 `cucumberOpts.file: false`로 설정하세요.
 
-### `BeforeAll` 및 `AfterAll` 훅
+### `BeforeAll` 및 `AfterAll` 훅 {#beforeall-and-afterall-hooks}
 
 Cucumber의 `BeforeAll` / `AfterAll`은 이제 성공이든 실패든 feature의 훅으로 보고됩니다(이전에는 실패한 훅이 어떤 리포트에도 나오지 않았습니다). 훅 본문의 브라우저 명령과 콘솔 로그는 해당 훅에 속합니다. 이전에는 `AfterAll`의 것들이 마지막 시나리오의 마지막 스텝에 붙었습니다. Allure는 각각을 feature의 fixture로 표시하며(성공한 것을 숨기려면 `disableMochaHooks: true`로 설정), `@wdio/json-reporter`는 이를 feature의 `hooks`에 나열합니다. WebdriverIO 자체의 `beforeFeature` / `afterFeature` 훅은 보고되지 않습니다.
 
-### Feature uid
+### Feature uid {#feature-uid}
 
 Cucumber feature의 uid는 파일 이름이 아니라 `rootDir` 기준의 feature 파일 경로입니다. `login.feature:1:1` 대신 `features/admin/login.feature:1:1`이 됩니다. 다른 폴더에 있는 같은 이름의 두 feature 파일은 더 이상 uid를 공유하지 않습니다. 시나리오의 `parent`와 `fullTitle`은 이 uid를 사용합니다. 경로의 `%`, `:`, `#`는 `%25`, `%3A`, `%23`으로 인코딩되므로, `uid.split(':')[1]`은 여전히 줄 번호이고 `#`는 파트 번호의 시작만을 나타냅니다. 무작위 순서로 그룹화된 spec에서 다시 시작하는 feature는 suite uid가 `<uid>#2`가 됩니다.
 
 `scenarioLevelReporter: true`일 때 Allure `historyId`는 `fullTitle`에서 나오므로, 이 변경으로 각 시나리오의 Allure 히스토리가 새로 시작됩니다. `rootDir`이나 feature 파일 경로가 바뀔 때도 새로 시작됩니다. 서로 다른 폴더에 있는 설정 파일들이 하나의 히스토리를 유지하려면, 각 설정에 같은 `rootDir`을 지정하세요.
 
-## Jasmine
+## Jasmine {#jasmine}
 
 `@wdio/jasmine-framework`는 [Jasmine 6](https://jasmine.github.io/upgrade-guides/6.0)에 의존합니다. Jasmine 6은 Node.js 20, 22, 24에서 테스트됩니다. v10의 하한선인 Node.js 22.23.4는 이미 그 범위에 포함됩니다.
 
@@ -175,7 +175,7 @@ await expect($('#logo')).toHaveSize({ width: 32, height: 32 }) // WebdriverIO, �
 
 `expect.oneOf()`와 `expect.multiRemote()`도 이제 Jasmine spec에서 동작합니다. 이전에는 런타임에 Jasmine `expect`에 존재하지 않았습니다.
 
-## expect-webdriverio 8
+## expect-webdriverio 8 {#expect-webdriverio-8}
 
 `@wdio/globals`, `@wdio/runner`, `@wdio/browser-runner`는 `expect-webdriverio` 8을 peer dependency로 요구합니다. v9에서는 `expect-webdriverio` 5, 6 또는 7이었습니다. `package.json`에 `expect-webdriverio`가 있다면 `@wdio/*` 패키지와 같은 변경에서 버전 8로 업데이트하세요.
 
@@ -196,7 +196,7 @@ await expect($('#logo')).toHaveSize({ width: 32, height: 32 }) // WebdriverIO, �
 
 `autoAssertOnTestEnd: false`가 이제 적용됩니다. v9에서는 이를 무시했기 때문에 soft assertion 실패가 항상 테스트를 실패시켰습니다. 이 옵션을 설정했다면 테스트에서 `expect.assertSoftFailures()`를 호출하거나 옵션을 제거하세요. 그렇지 않으면 soft assertion 실패가 더 이상 테스트를 실패시키지 않습니다.
 
-## 드라이버 패키지
+## 드라이버 패키지 {#driver-packages}
 
 WebdriverIO v10은 Firefox, Edge, Safari를 `geckodriver` 8, `edgedriver` 8, `safaridriver` 3으로 시작합니다. v9에서는 `geckodriver`와 `edgedriver` 6 또는 7, `safaridriver` 1 또는 2를 사용했습니다. WebdriverIO가 이를 설치하므로 직접 나열할 필요는 없습니다. `package.json`에 이 중 하나가 있다면 `@wdio/*` 패키지와 같은 변경에서 업데이트하세요.
 
@@ -208,17 +208,17 @@ WebdriverIO v10은 Firefox, Edge, Safari를 `geckodriver` 8, `edgedriver` 8, `sa
 - `geckodriver`는 더 이상 `GECKODRIVER_FILEPATH`를 읽지 않습니다. `GECKODRIVER_PATH`를 사용하세요.
 - `wdio:edgedriverOptions`와 `wdio:safaridriverOptions`는 `wdio:chromedriverOptions`처럼 `spawnOpts`를 받습니다.
 
-## 브라우저 다운로드
+## 브라우저 다운로드 {#browser-downloads}
 
 v9에서는 WebdriverIO가 Chrome, Chromium, Chromedriver zip 파일을 직접 압축 해제했습니다. v10에서는 Linux와 macOS에서 시스템 `unzip` 명령을 사용합니다(Windows에서는 `tar.exe` 또는 PowerShell). `node:24-slim` 같은 slim Docker 이미지에는 이것이 없으므로 설치하세요. [Docker](/docs/docker#images-where-webdriverio-downloads-the-browser)를 참고하세요.
 
 v9에서는 Chrome, Chromium, Firefox, Chromedriver 다운로드가 `HTTPS_PROXY`와 `HTTP_PROXY`를 사용했습니다. v10에서는 프로젝트에 `proxy-agent`가 설치되어 있거나 Node.js가 `NODE_USE_ENV_PROXY=1`로 실행될 때만 이를 사용합니다. 프록시 변수가 설정되어 있지만 다운로드가 이를 무시하게 될 경우 WebdriverIO가 경고를 기록합니다. [브라우저 및 드라이버 다운로드용 프록시](/docs/proxy#proxy-for-browser-and-driver-downloads)를 참고하세요.
 
-## `setGlobalDispatcher`를 사용한 프록시
+## `setGlobalDispatcher`를 사용한 프록시 {#proxy-with-setglobaldispatcher}
 
 WebdriverIO v10은 `undici` 8을 사용합니다. v9에서는 `undici` 6을 사용했습니다. 설정에서 직접 설치한 `undici`의 `setGlobalDispatcher`를 호출한다면 해당 패키지를 버전 8로 업데이트하세요. WebdriverIO는 `undici` 6 또는 7.27 미만의 `undici` 7이 설정한 dispatcher를 인식하지 못합니다. 그러면 요청이 아무 오류 없이 해당 프록시를 건너뜁니다.
 
-## Windows의 Chrome 프로필
+## Windows의 Chrome 프로필 {#chrome-profile-on-windows}
 
 v9에서는 capabilities에 `--user-data-dir`이 설정되지 않은 경우, Windows의 테스트러너 워커가 `outputDir`(또는 임시 폴더)에 있는 `wdio-chrome-<worker id>-<time>` 프로필 폴더를 Chrome에 지정했습니다. 이 폴더는 실행 후에도 디스크에 남았고, 한 워커의 두 세션(예: 멀티리모트 워커의 인스턴스들)이 같은 폴더를 받을 수 있었습니다.
 
@@ -248,7 +248,7 @@ export const config = {
 
 멀티리모트 설정에서는 `capabilities`에 인스턴스마다 하나의 항목이 있으므로, 각 `capabilities[name].capabilities`에 대해 같은 작업을 하세요. W3C capabilities에서는 `capabilities.alwaysMatch`를 사용하세요.
 
-## 멀티리모트 전역 변수
+## 멀티리모트 전역 변수 {#multi-remote-global}
 
 소문자 `multiremotebrowser` 전역 변수가 `@wdio/globals`와 `eslint-plugin-wdio`의 전역 변수에서 모두 제거되었습니다. `multiRemoteBrowser`를 사용하세요.
 
@@ -257,7 +257,7 @@ export const config = {
 + import { multiRemoteBrowser } from '@wdio/globals'
 ```
 
-## Capabilities
+## Capabilities {#capabilities}
 
 capabilities 안의 `specs`와 `exclude`는 더 이상 읽히지 않습니다. `wdio:specs`와 `wdio:exclude`를 사용하세요.
 
@@ -275,11 +275,11 @@ capabilities 안의 `specs`와 `exclude`는 더 이상 읽히지 않습니다. `
 
 Sauce Labs 옵션 타입에서 `tunnelIdentifier`와 `parentTunnel` 별칭이 제거되었습니다. `tunnelName`과 `tunnelOwner`를 사용하세요.
 
-## `--shard`
+## `--shard` {#--shard}
 
 `--shard`는 1부터 시작합니다. v9에서는 `--shard 0/4`가 spec을 하나도 실행하지 않고 통과했고, `--shard 0/1`은 모든 spec을 실행했습니다. 이제 둘 다 `the "shard.current" value has to be an integer between 1 and "shard.total"`로 실패합니다. 0부터 시작하는 인덱스를 쓰는 CI 매트릭스는 1부터 4를 사용해야 합니다.
 
-## TypeScript
+## TypeScript {#typescript}
 
 `webdriverio`가 export하던 `Element`, `MultiRemoteBrowser`, `MultiRemoteElement` 타입이 제거되었습니다. 전역 `WebdriverIO` 네임스페이스를 사용하세요.
 
@@ -388,7 +388,7 @@ TypeScript 6은 또한 `types`의 기본값을 `[]`로 바꾸므로, 설치된 �
 
 `pass`는 `.not`을 사용한 경우에도 값이 기대값과 일치할 때 `true`입니다. 따라서 `.not`에서는 `pass`가 `false`일 때 assertion이 통과합니다. 훅은 테스트가 `.not`을 사용했는지 알려주지 않습니다.
 
-## 명령 훅
+## 명령 훅 {#command-hooks}
 
 요소 명령은 `beforeCommand`와 `afterCommand` 훅을 명령의 인수와 함께 한 번 실행합니다. v9에서는 2~3번 실행했고, 첫 번째 호출은 `args`로 `[]`를 받았습니다. 다른 명령 안에서 실행되는 명령(예: `getText` 안의 `getElementText`)은 여전히 자체 훅 쌍을 가집니다. `emit` 이벤트 함수에 대해서는 훅이 실행되지 않습니다. 명령을 세거나 시간을 측정하는 훅은 각 명령을 한 번씩만 봅니다.
 
@@ -396,7 +396,7 @@ TypeScript 6은 또한 `types`의 기본값을 `[]`로 바꾸므로, 설치된 �
 
 `overwriteCommand()`로 변경한 명령과 promise에 대한 체이닝된 쿼리(`$('a').$('b')`)는 여전히 훅을 여러 번 실행할 수 있습니다.
 
-## 리포터
+## 리포터 {#reporters}
 
 브라우저의 `result` 이벤트는 `client:afterCommand`로 리포터에 전달됩니다. 해당 페이로드와 `AfterCommandArgs` 타입에는 더 이상 `name` 속성이 없습니다. 대신 `command`를 읽으세요. 커스텀 명령은 이미 `command`를 보냈습니다.
 
@@ -407,25 +407,25 @@ TypeScript 6은 또한 `types`의 기본값을 `[]`로 바꾸므로, 설치된 �
   }
 ```
 
-### Cucumber와 커스텀 리포터
+### Cucumber와 커스텀 리포터 {#custom-reporters-with-cucumber}
 
 순차 실행에서 Cucumber는 이제 각 스텝 이후에(`scenarioLevelReporter`를 사용하면 각 시나리오 이후에) `test:end`를 보내므로, Mocha나 Jasmine처럼 `onTestEnd`가 실행됩니다. `scenarioLevelReporter`에서 Cucumber가 다시 실행하는 시나리오 시도는 `onTestRetry`로 끝나며 `onTestEnd`를 받지 않습니다. 테스트에 대한 작업은 `onTestEnd`에서, 그러한 시도에 대한 작업은 `onTestRetry`에서 마무리하세요. Cucumber가 `onTestEnd`를 보내지 않았기 때문에 이 작업을 `onTestEnd`뿐 아니라 `onTestPass`나 `onTestFail`에서도 하던 리포터는 이제 작업을 2번 하게 됩니다.
 
 Cucumber가 다시 실행하는 시도에서 실패한 스텝은 이제 `onTestFail`이 아니라 `onTestRetry`를 호출합니다. WebdriverIO는 `onSuiteRetry`를 호출하기 전에 해당 시도를 `this.counts`에서 제거합니다. [커스텀 리포터](/docs/customreporter)를 참고하세요.
 
-### Allure
+### Allure {#allure}
 
 `@wdio/allure-reporter`의 `addEnvironment(name, value)`가 제거되었습니다. 아무 효과가 없었기 때문입니다. 환경 행은 Allure 리포터 옵션의 [`reportedEnvironmentVars`](/docs/allure-reporter)로 설정하세요.
 
-### JSON 리포터
+### JSON 리포터 {#json-reporter}
 
 `state.failed`는 재시도된 테스트의 마지막 시도만 셉니다. v9에서는 실패한 각 시도를 셌습니다. Mocha `retries`, `scenarioLevelReporter`와 함께 쓰는 Cucumber `retry`, Vitest `retry`에서는 이전 시도들이 `state: 'failed'`와 `retried: true`로 `suites[].tests`에 남아 있습니다. 스크립트에서 테스트를 셀 때는 이를 건너뛰세요. 스텝 레벨의 Cucumber `retry`에서는 이전 시도들이 파일에 없습니다. Vitest에서는 재시도된 시도의 훅과, 오류가 테스트의 실패가 된 훅은 `state.failed`에 포함되지 않습니다.
 
-### JUnit 리포터
+### JUnit 리포터 {#junit-reporter}
 
 멀티리모트 실행에서 테스트 케이스의 `classname`과 `capabilities` 속성은 각 인스턴스와 그 브라우저의 이름을 포함합니다. 예: `chromeA-chrome_155_0_8059_85_mac+chromeB-chrome_155_0_8059_85_mac.a_test_case`. v9에서는 이 부분이 비어 있었습니다(`.a_test_case`). 이 값에 대한 필터를 업데이트하세요. CI 도구에서 이 테스트들의 테스트 히스토리가 한 번 새로 시작됩니다.
 
-### Cucumber JSON 리포터
+### Cucumber JSON 리포터 {#cucumber-json-reporter}
 
 `wdio-cucumberjs-json-reporter`가 [`@wdio/cucumberjs-json-reporter`](/docs/cucumberjs-json-reporter)로 WebdriverIO 저장소에 통합되었습니다. 커뮤니티 패키지는 v9 전용이며, `@wdio/reporter` 9와 `@wdio/logger` 9를 설치합니다.
 
@@ -460,7 +460,7 @@ npm install @wdio/cucumberjs-json-reporter --save-dev
 
 다음 항목들은 이전에 누락되었거나 잘못되어 있었습니다: `*` 스텝, `But` 스텝의 키워드, WebdriverIO `before` 훅의 첨부 파일, `text/plain`으로 첨부된 객체(`[object Object]`가 아니라 JSON 텍스트), `application/json`으로 첨부된 JSON 문자열(그대로 유지되며 두 번 인코딩되지 않음). 스텝 키워드는 feature 파일의 `# language:` 헤더를 따르고, 그 다음 `cucumberOpts.language`를 따릅니다(리포터의 `language` 옵션은 `cucumberOpts.language`가 설정되지 않은 경우에만). `cucumberOpts.scenarioLevelReporter: true`에서는 리포터가 파일을 쓰지 않고 경고를 기록합니다. 이 형식에는 스텝이 필요하기 때문입니다.
 
-### 비디오 리포터
+### 비디오 리포터 {#video-reporter}
 
 `wdio-video-reporter`가 [`@wdio/video-reporter`](/docs/video-reporter)로 WebdriverIO 저장소에 통합되었습니다. 커뮤니티 패키지는 v9 전용이며, `@wdio/reporter` 9와 `@wdio/logger` 9를 설치합니다.
 
@@ -488,7 +488,7 @@ winget install --id Gyan.FFmpeg -e                          # Windows
 - `videoFormat`은 `webm`(기본값)과 `mp4`를 받습니다. 이전에는 `videoFormat: 'default'`가 mp4 비디오를 만들었지만, 이제는 경고를 기록하고 webm 비디오를 만듭니다. `videoFormat: 'mp4'`를 사용하세요.
 - Allure 리포터에서 비디오가 없는 테스트는 더 이상 빈 비디오 첨부 파일을 받지 않습니다.
 
-### HTML 리포터
+### HTML 리포터 {#html-reporter}
 
 `wdio-html-nice-reporter`가 [`@wdio/html-reporter`](/docs/html-reporter)로 WebdriverIO 저장소에 통합되었습니다. 이전 패키지는 v9 전용입니다.
 
@@ -517,7 +517,7 @@ npm install @wdio/html-reporter --save-dev
 - `makeReport.js` 스크립트는 완전한 리포트를 만들지 못하면 종료 코드 1로 끝나므로, CI 스텝이 이제 실패할 수 있습니다. 이전에는 항상 0으로 끝났습니다. 이제 폴더 인수를 사용하고, 세 번째 인수로 리포트 제목을 받으며, `CI`가 설정되어 있으면 브라우저를 열지 않습니다.
 - JSON 파일에는 자격 증명이 없습니다. `info`는 리포트가 사용하는 필드만 유지하고, `info.capabilities`는 브라우저, 플랫폼, 기기의 이름만 유지합니다. suite에는 `hooksAndTests`가 없으며, `info.retry`는 spec 파일의 시도 번호입니다. 이 파일을 읽는 스크립트를 확인하세요.
 
-## `$`는 엄격합니다
+## `$`는 엄격합니다 {#-is-strict}
 
 `$`는 이제 __정확히 하나의__ 요소를 나타냅니다. 선택자가 둘 이상의 요소로 resolve되면, 명령은 첫 번째 일치 항목을 조용히 사용하는 대신 `StrictSelectorError`를 발생시킵니다:
 
@@ -536,14 +536,14 @@ await $('button').click()
 
 이 규칙은 체인의 모든 단계(`$('form').$('input')`)와 `$`가 받는 모든 선택자 유형에 적용됩니다. 문자열 선택자(shadow DOM을 관통하는 선택자 포함), JS 함수, 모바일 선택자, 커스텀 전략 참조가 모두 해당됩니다.
 
-### 바뀌지 않은 것
+### 바뀌지 않은 것 {#what-did-not-change}
 
 - `$$`는 여전히 0개 이상의 요소를 반환합니다.
 - 전용 헬퍼 명령인 `custom$`, `shadow$`, `react$`는 엄격하지 않습니다. 이들의 `$$` 버전과 마찬가지로 여전히 첫 번째 일치 항목을 반환합니다.
 - 아무것도 일치하지 않는 선택자는 여전히 지연 resolve되는 요소를 반환하므로, `waitForExist`와 [자동 대기](/docs/autowait)는 이전과 같이 동작합니다.
 - `$(await browser.getActiveElement())`처럼 요소 참조를 전달하면 항상 단일 노드를 가리키므로 검사하지 않습니다.
 
-### 스위트를 점검하는 방법
+### 스위트를 점검하는 방법 {#how-to-audit-your-suite}
 
 이를 위한 codemod는 없습니다. 두 번째 일치가 버그인지 의도된 것인지는 여러분만 판단할 수 있습니다. 실용적인 두 가지 접근 방법이 있습니다:
 
@@ -562,7 +562,7 @@ await $('button[type="submit"]').click()
 await $$('button')[0].click()
 ```
 
-### 비활성화하기
+### 비활성화하기 {#opting-out}
 
 단일 쿼리의 경우:
 
@@ -587,7 +587,7 @@ export const config = {
 
 :::
 
-## 링크 텍스트 선택자
+## 링크 텍스트 선택자 {#link-text-selectors}
 
 WebDriver BiDi 세션에서 `=text`와 `*=text`는 이제 WebDriver Classic처럼 링크에만 일치합니다. v9의 BiDi 세션에서는 해당 텍스트를 가진 다른 요소(예: `<button>`)에도 일치했습니다. 이런 선택자는 이제 요소를 찾지 못합니다. 다른 요소에 대해서는 태그를 지정하거나 접근 가능한 이름(accessible name)을 사용하세요:
 
@@ -601,7 +601,7 @@ WebDriver BiDi 세션에서 `=text`와 `*=text`는 이제 WebDriver Classic처�
 
 `aria/Save`도 동작합니다. [선택자](/docs/selectors)를 참고하세요.
 
-## `await` 이전의 요소 리스트
+## `await` 이전의 요소 리스트 {#element-lists-before-await}
 
 v10부터 `$$()`는 [`ElementArray`](/docs/api/browser/$$)를 반환합니다. 이는 `await`할 수 있는 실제 배열입니다. v9에서는 await하지 않은 `$$()`가 promise였습니다.
 
@@ -656,7 +656,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v10 ./e2e/
 
 TypeScript 파일에는 `--parser=tsx`를 사용하세요.
 
-### `addCommand`와 `overwriteCommand`
+### `addCommand`와 `overwriteCommand` {#addcommand-and-overwritecommand}
 
 ```diff
 - browser.addCommand('myFn', fn, true)
@@ -674,7 +674,7 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 
 `proto`와 `instances`는 같은 옵션 객체에 넣습니다. 명령을 브라우저에 연결하려면 세 번째 인수를 생략하세요.
 
-### `getCookies`
+### `getCookies` {#getcookies}
 
 문자열 및 문자열 배열 필터는 거부됩니다. [쿠키 필터 객체](https://w3c.github.io/webdriver-bidi/#type-storage-CookieFilter)를 전달하세요. 한 번의 호출은 하나의 이름만 필터링합니다. 다른 이름은 다시 호출하세요.
 
@@ -687,7 +687,7 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 
 인수 없는 `getCookies()`는 여전히 페이지에서 보이는 모든 쿠키를 반환합니다.
 
-### `getHTML`
+### `getHTML` {#gethtml}
 
 ```diff
 - await $('h1').getHTML(false)
@@ -696,7 +696,7 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 
 인수 없는 `getHTML()`은 여전히 요소 자체의 태그를 포함합니다.
 
-### `newWindow`
+### `newWindow` {#newwindow}
 
 `windowName`과 `windowFeatures`가 제거되었습니다. 이들은 WebDriver Classic에만 적용되었습니다. 명령은 여전히 `type`을 받습니다:
 
@@ -725,7 +725,7 @@ TypeScript에서 결과 타입은 `WebdriverIO.BrowsingContext | { handle, type 
 
 브라우저는 첫 번째 탭에 머뭅니다. 첫 번째 탭으로 돌아가던 `switchWindow()` 호출은 제거하세요. BiDi 세션에서는 `switchWindow`가 오류를 발생시킵니다. browsing context 모델은 [`switchToFrame`](#switchtoframe)을 참고하세요.
 
-### `startActivity`
+### `startActivity` {#startactivity}
 
 옵션 객체만 받습니다. `appWaitPackage`, `appWaitActivity`, `optionalIntentArguments`가 제거되었습니다. 이들은 제거된 Appium HTTP 엔드포인트에만 적용되었습니다. `mobile: startActivity`는 이들을 받지 않으며, 전달하면 오류가 발생합니다.
 
@@ -744,7 +744,7 @@ TypeScript에서 결과 타입은 `WebdriverIO.BrowsingContext | { handle, type 
 + })
 ```
 
-## 제거된 명령
+## 제거된 명령 {#removed-commands}
 
 `browser.throttle`과 deprecated된 `touchAction` 명령이 제거되었습니다.
 
@@ -764,7 +764,7 @@ await browser.action('pointer', { parameters: { pointerType: 'touch' } })
     .perform()
 ```
 
-## date, time, range, color 입력의 `setValue`
+## date, time, range, color 입력의 `setValue` {#setvalue-on-date-time-range-and-color-inputs}
 
 `range`, `date`, `datetime-local`, `month`, `week`, `time`, `color` 타입의 input에서 `setValue`는 이제 값을 직접 설정하고 `input`과 `change` 이벤트만 발생시킵니다. v9에서는 input을 비우고 키를 입력했기 때문에, 날짜 형식이 브라우저의 로케일을 따랐습니다.
 
@@ -777,7 +777,7 @@ input의 형식에 맞는 값을 전달하세요. 브라우저가 파싱할 수 
 
 날짜는 `2026-10-04`, 시간은 `14:30`, 색상은 `#rrggbb`, range는 숫자를 사용하세요. 이 input들에서 키 이벤트를 기다리는 앱이나 테스트는 아무 이벤트도 받지 못합니다.
 
-## `uploadFile`
+## `uploadFile` {#uploadfile}
 
 `browser.uploadFile()`이 제거되었습니다. 이 명령은 로컬 파일을 zip으로 압축해 Selenium `file` 엔드포인트에 전송했는데, 이 엔드포인트는 WebDriver나 WebDriver BiDi의 일부가 아닙니다. 파일 input은 [`element.setFiles()`](/docs/api/element/setFiles)로 설정하세요.
 
@@ -792,7 +792,7 @@ input의 형식에 맞는 값을 전달하세요. 브라우저가 파싱할 수 
 
 classic 로컬 세션에서는 `element.setValue('/local/path')`가 여전히 로컬 브라우저가 이미 볼 수 있는 경로를 입력합니다. Grid를 직접 호출하는 사용자를 위한 원시 Selenium 엔드포인트는 `browser.file()`로 남아 있습니다.
 
-## `executeAsync`
+## `executeAsync` {#executeasync}
 
 `browser.executeAsync`와 `element.executeAsync`가 제거되었습니다. [`execute`](/docs/api/browser/execute)에 `async` 함수를 전달하세요. 함수의 반환값(반환된 promise 포함)이 명령의 결과입니다. `script` 타임아웃은 WebDriver BiDi 세션에서도 여전히 적용됩니다. 더 오래 실행되는 스크립트는 `script timeout` 오류로 실패합니다. [`bidiResponseTimeout`](/docs/configuration#bidiresponsetimeout)(기본값 180초)보다 긴 `script` 타임아웃을 쓰려면 둘 다 늘리세요.
 
@@ -805,7 +805,7 @@ const result = await browser.execute(async (a, b) => {
 
 WebDriver `done` 콜백은 제거하세요. 마지막 인수로 그 콜백을 기대하던 문자열 스크립트는 대신 promise를 반환해야 합니다. 런타임에서 `executeAsync`는 함수가 아닙니다.
 
-## `switchToFrame`
+## `switchToFrame` {#switchtoframe}
 
 `browser.switchToFrame`은 더 이상 공개 명령이 아닙니다.
 
@@ -831,7 +831,7 @@ Classic 세션에서는 계속 요소를, 또는 최상위 프레임에 대해�
 + await browser.switchFrame(null)
 ```
 
-## `setTimeout`
+## `setTimeout` {#settimeout}
 
 JSON Wire Protocol 키 `page load`는 거부됩니다. `pageLoad`를 사용하세요.
 
@@ -842,7 +842,7 @@ JSON Wire Protocol 키 `page load`는 거부됩니다. `pageLoad`를 사용하�
 
 `implicit`와 `script`는 바뀌지 않았습니다.
 
-## 멀티리모트 인스턴스 접근
+## 멀티리모트 인스턴스 접근 {#multi-remote-instance-access}
 
 멀티리모트 브라우저는 더 이상 각 세션을 자체 속성으로 저장하지 않습니다. 멀티리모트 요소도 마찬가지입니다. 하나의 세션에 접근하려면 `getInstance`와 `select`를 사용합니다.
 
@@ -891,7 +891,7 @@ JSON Wire Protocol 키 `page load`는 거부됩니다. `pageLoad`를 사용하�
 
 `WDIO_ENABLE_MULTI_REMOTE_SELECT`와 `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY`가 제거되었습니다. `select()`는 항상 사용할 수 있고, `$$()`는 항상 위의 요소 배열을 반환합니다. 두 변수를 모두 삭제하세요.
 
-## 바이너리 mock 응답
+## 바이너리 mock 응답 {#binary-mock-responses}
 
 `mock.respond()`와 `mock.respondOnce()`는 `Uint8Array`와 `ArrayBuffer` 페이로드를 받으며, 전역 `Buffer`가 없는 컴포넌트 테스트의 polyfill된 `Buffer`도 받습니다.
 
@@ -903,7 +903,7 @@ JSON Wire Protocol 키 `page load`는 거부됩니다. `pageLoad`를 사용하�
 + const base64 = bytes === null ? undefined : Buffer.from(bytes).toString('base64')
 ```
 
-## 멀티리모트 네트워크 mock
+## 멀티리모트 네트워크 mock {#multi-remote-network-mocks}
 
 멀티리모트 브라우저의 `browser.mock()`은 mock 배열이 아니라 `WebdriverIO.MultiRemoteMock`을 반환합니다. `respond`, `restore` 및 기타 mock 메서드는 모든 인스턴스에서 실행됩니다. 캡처된 요청은 한 브라우저의 mock에서 읽으세요. 전역 `WebdriverIO` 네임스페이스의 `WebdriverIO.MultiRemoteMock` 타입을 사용하세요.
 
@@ -918,7 +918,7 @@ JSON Wire Protocol 키 `page load`는 거부됩니다. `pageLoad`를 사용하�
 
 `getInstance`는 이름이 `instances` 중 하나가 아니면 `Multi-remote object has no instance named "<name>"` 오류를 발생시킵니다. `browser.select('myFirefoxBrowser', 'myChromeBrowser')`에서 나온 mock은 그 순서대로 인스턴스를 나열하며, 이는 `browser.instances`와 다를 수 있습니다. `mocks[0]`이 특정 브라우저라고 가정하지 마세요.
 
-## 백엔드를 건너뛰는 mock 응답
+## 백엔드를 건너뛰는 mock 응답 {#mock-responses-that-skip-the-backend}
 
 `mock.respond(..., { fetchResponse: false })`는 백엔드를 호출하지 않습니다. v9에서는 `statusCode`나 `responseHeaders`로도 필터링하는 mock이 그 필터를 무시하고 일치하는 모든 요청에 응답했습니다. v10에서는 `respond()`와 `respondOnce()`가 오류를 발생시킵니다. 이 필터들은 백엔드 응답으로만 판단할 수 있기 때문입니다.
 
@@ -931,7 +931,7 @@ JSON Wire Protocol 키 `page load`는 거부됩니다. `pageLoad`를 사용하�
 
 필터를 유지하려면 `fetchResponse`를 생략하세요. 그러면 mock이 응답을 가져와 상태나 헤더를 확인한 다음 본문을 교체합니다.
 
-## Mock과 `reloadSession`
+## Mock과 `reloadSession` {#mocks-and-reloadsession}
 
 `browser.reloadSession()`은 이전 세션의 mock을 복원(restore)합니다. 해당 mock은 요청에 응답하지 않게 되고, `calls`가 비워지며, 그 위에서 `respond()`, `abort()`, `request()`를 호출하면 `This can't be done on restored mock` 오류가 발생합니다. v9에서는 리로드 후에도 `calls`를 읽을 수 있었습니다. 리로드 전에 `calls`를 읽고, 리로드 후에 mock을 다시 생성하세요.
 
@@ -964,7 +964,7 @@ WebDriver BiDi에서 `NodeList`(예: `querySelectorAll`의 결과)나 `HTMLColle
   )
 ```
 
-## React 선택자
+## React 선택자 {#react-selectors}
 
 `react$`와 `react$$`는 이제 `createRoot` 또는 `ReactDOM.render`로 시작하는 앱에서 React 16부터 19까지 동작합니다. 이전에는 `browser.react$`와 `browser.react$$`가 React 18 이상에서 실패했고(`Could not find the root element of your application`), 모든 버전에서 결과가 마지막 업데이트 이전의 렌더에서 나올 수 있었기 때문에, 상태 변경으로 추가된 컴포넌트를 찾지 못했습니다.
 
@@ -982,7 +982,7 @@ React가 아직 루트를 렌더링하지 않은 페이지에서는 명령이 �
 
 내부 스크립트 `webdriverio/scripts/resq`가 제거되었습니다.
 
-## 컴포넌트 테스트
+## 컴포넌트 테스트 {#component-testing}
 
 `@wdio/browser-runner`는 `@vitest/spy` 5(이전에는 3)의 `fn`, `spyOn` 및 mock 타입을 다시 export합니다. 코드에서 `new`로 호출하는 mock은 `function` 또는 `class` 구현이 필요합니다. 화살표 함수는 `is not a constructor` 오류를 발생시키며, `mockReturnValue`는 mock이 `new`로 호출되면 오류를 발생시킵니다.
 
@@ -993,11 +993,11 @@ React가 아직 루트를 렌더링하지 않은 페이지에서는 명령이 �
 
 그 밖의 spy 변경 사항은 [Vitest 마이그레이션 가이드](https://vitest.dev/guide/migration)를 참고하세요.
 
-## Puppeteer
+## Puppeteer {#puppeteer}
 
 `webdriverio`는 Puppeteer 25를 포함한 `puppeteer-core` `>=24 <26`을 받습니다. `getPuppeteer()`와 `@wdio/lighthouse-service`는 이 라인에 대해 테스트됩니다.
 
-## ESLint
+## ESLint {#eslint}
 
 `eslint-plugin-wdio`는 ESLint 10이 필요합니다. ESLint 9는 2026-08-06에 [지원 종료](https://eslint.org/version-support/)되어 더 이상 지원되지 않습니다. TypeScript와 함께 사용한다면 `typescript-eslint` 8.56.0 이상을 사용하세요.
 
@@ -1033,25 +1033,25 @@ export default [
 
 `wdio.conf.js`처럼 TypeScript 프로젝트에 포함되지 않은 JavaScript 파일이 일치하면 "was not found by the project service"로 실패합니다. JavaScript 파일도 린트하려면 `"allowJs": true`를 설정하고, `tsconfig.json`의 `include`에 추가한 다음, 패턴을 `**/*.{js,mjs,cjs,ts,mts,cts,tsx}`로 넓히세요.
 
-## 커스텀 프레임워크
+## 커스텀 프레임워크 {#custom-frameworks}
 
 커스텀 프레임워크 어댑터의 `setupExpect`는 더 이상 matcher의 `Map`을 받지 않으며, 러너는 더 이상 matcher 객체에 `entries` 메서드를 추가하지 않습니다. `Object.entries(wdioMatchers)`로 순회하세요.
 
-## Firefox 프로필
+## Firefox 프로필 {#firefox-profile}
 
 `@wdio/firefox-profile-service`는 더 이상 `legacy`를 서비스 옵션으로 취급하지 않습니다. 이 플래그는 Firefox 55 이하에만 적용되었습니다. 삭제하세요. 남아 있는 `legacy: true`는 `legacy`라는 이름의 환경설정 항목으로 프로필에 기록됩니다.
 
-## Shared store 서비스
+## Shared store 서비스 {#shared-store-service}
 
 `@wdio/shared-store-service`의 `get`, `getValue`, `getValueFromPool`은 저장된 `null`을 `null`로 반환합니다. v9에서는 `undefined`를 반환했습니다. `get`과 `getValue`는 존재하지 않는 키에 대해서는 여전히 `undefined`를 반환합니다. `set(key, null)`로 값을 지운다면 `null`도 확인하세요.
 
-## WebDriver 프로토콜
+## WebDriver 프로토콜 {#webdriver-protocol}
 
 모든 세션은 [W3C WebDriver](https://w3c.github.io/webdriver/) 세션입니다. WebdriverIO는 JSON Wire Protocol이나 Mobile JSON Wire Protocol을 사용하지 않습니다. v9에서 해당 명령들이 제거되었습니다. v10은 그 프로토콜들이 사용하던 응답 봉투(envelope)도 제거하므로, 여전히 이를 반환하는 서버는 세션을 시작할 수 없습니다.
 
 워커 `sessionStarted` 메시지로 전달되던 값을 포함해 `browser.isW3C`가 제거되었습니다. `attach`에 `isW3C`를 전달하면 무시됩니다. BiDi 명령 세트는 클라이언트에 그대로 남아 있습니다. 실제 BiDi 연결은 여전히 `webSocketUrl`에 의존합니다.
 
-### BiDi에서의 `browser.back()`과 `browser.forward()`
+### BiDi에서의 `browser.back()`과 `browser.forward()` {#browserback-and-browserforward-on-bidi}
 
 호출 코드는 그대로 `await browser.back()`과 `await browser.forward()`입니다. 두 명령 모두 인수를 받지 않고 값을 반환하지 않습니다.
 
@@ -1059,7 +1059,7 @@ BiDi 세션에서 이 명령들은 최상위 browsing context에 대해 `delta`�
 
 히스토리 항목이 없으면 여전히 거부됩니다. BiDi에서는 메시지가 `browsingContext.traverseHistory`에서 오며, classic WebDriver 오류 텍스트 대신 `no such history entry`를 포함합니다. 기대한 준비 상태에 도달하지 못하는 탐색은 `History traversal timed out after <ms>ms waiting for browsingContext.domContentLoaded` 또는 `browsingContext.load`로 거부됩니다.
 
-### 새 세션 응답
+### 새 세션 응답 {#new-session-response}
 
 Create Session은 W3C 본문을 반환해야 합니다. WebdriverIO는 `value.sessionId`와 `value.capabilities`를 읽습니다:
 
@@ -1092,7 +1092,7 @@ JSON Wire Protocol 본문은 거부됩니다. 그 본문은 `sessionId`와 `stat
 
 설정의 평탄한 capability 객체는 여전히 유효합니다. WebdriverIO는 요청을 보내기 전에 `{ browserName: 'chrome' }`을 `alwaysMatch`로 감쌉니다. W3C capability 집합에 없는 키와 벤더 접두사 키를 섞으면 여전히 거부됩니다. 벤더 설정은 `sauce:options`, `bstack:options`, `appium:options` 또는 기타 접두사가 붙은 키에 넣으세요.
 
-### 명령 응답
+### 명령 응답 {#command-responses}
 
 명령 결과는 `{ "value": … }`입니다. `value`에 `error`가 없는 HTTP 200은 성공입니다. 요소가 없으면 HTTP 404에 `value.error`가 `"no such element"`이며, 이는 여전히 지연 요소 조회를 허용합니다. 본문의 숫자 `status`는 `status: 0`과 이전의 `status: 7`("no such element") 코드를 포함해 무시됩니다. 대신 W3C 오류 객체를 보내세요.
 
@@ -1100,7 +1100,7 @@ JSON Wire Protocol 본문은 거부됩니다. 그 본문은 `sessionId`와 `stat
 
 export된 오류 타입 `JSONWPCommandError`는 이제 `SessionRequestError`입니다.
 
-### 서버
+### 서버 {#servers}
 
 WebdriverIO가 대상으로 실행하는 드라이버들은 이미 클라이언트 연결에서 W3C를 사용합니다:
 
@@ -1117,7 +1117,7 @@ WebdriverIO가 대상으로 실행하는 드라이버들은 이미 클라이언�
 
 `page load` 타임아웃 키는 [`setTimeout`](#settimeout)에서 다룹니다. 요소 id는 [요소 참조](#element-references)에서 다룹니다. 데스크톱에서 `[name="..."]`은 CSS 선택자입니다. `name` locator 전략은 모바일 세션용으로 남아 있습니다.
 
-## Appium
+## Appium {#appium}
 
 WebdriverIO 10은 **Appium 3**과 최신 공식 드라이버(UiAutomator2, XCUITest, Espresso, Windows, Mac2 등)가 필요합니다. Appium 1.x와 2.x는 지원되지 않습니다. 서버를 업그레이드할 수 없다면 WebdriverIO 9에 머무르세요.
 
@@ -1130,19 +1130,19 @@ appium driver update installed
 
 여전히 Appium 2를 제공하는 클라우드 벤더에는 Appium 3 이미지가 필요하며, 그렇지 않다면 WebdriverIO 9에 머물러야 합니다.
 
-### 모바일 명령은 더 이상 HTTP로 폴백하지 않습니다
+### 모바일 명령은 더 이상 HTTP로 폴백하지 않습니다 {#mobile-commands-no-longer-fall-back-to-http}
 
 v9에서는 많은 모바일 헬퍼가 `browser.execute('mobile: …')`를 시도하고, 알 수 없는 메서드 오류가 나면 제거된 Appium HTTP 엔드포인트로 폴백했습니다. v10에서는 이 폴백이 없어졌으며, 같은 오류가 Appium 3으로 업그레이드하라고 알려줍니다. WebdriverIO 모바일 명령(`browser.lock()`, `browser.shake()`, …)을 사용하거나 `browser.execute('mobile: …')`를 직접 사용하세요.
 
-### 제거된 프로토콜 명령
+### 제거된 프로토콜 명령 {#removed-protocol-commands}
 
 Appium 3은 [deprecated된 많은 base-driver 엔드포인트를 제거했습니다](https://appium.io/docs/en/latest/guides/migrating-2-to-3/). WebdriverIO는 그 라우트 대부분에 대한 클라이언트 메서드(예: `appiumLock`, `touchPerform`, Mobile JSON Wire Protocol 맵)를 더 이상 제공하지 않습니다. 대신 W3C Actions, 해당 모바일 명령, 또는 드라이버의 `mobile:` execute 메서드를 사용하세요.
 
-### Appium `--allow-insecure` 범위
+### Appium `--allow-insecure` 범위 {#appium---allow-insecure-scope}
 
 Appium 3은 `--allow-insecure` 기능에 드라이버 또는 `*` 범위 접두사를 요구합니다. 예: `uiautomator2:adb_shell` 또는 `*:adb_shell`.
 
-### 접두사 없는 Appium capability는 더 이상 Appium 세션을 선택하지 않습니다
+### 접두사 없는 Appium capability는 더 이상 Appium 세션을 선택하지 않습니다 {#unprefixed-appium-capabilities-no-longer-select-an-appium-session}
 
 `appium:` 접두사가 없는 `automationName`, `deviceName`, `appiumVersion`은 더 이상 WebdriverIO가 브라우저 드라이버를 건너뛰고 Appium 서비스를 연결하도록 하지 않습니다. 접두사가 붙은 capability를 사용하거나 `appium:options` 아래에 중첩하세요:
 
@@ -1157,11 +1157,11 @@ Appium 3은 `--allow-insecure` 기능에 드라이버 또는 `*` 범위 접두�
 
 `wdio repl`은 이제 `appium:app`, `appium:platformVersion`, `appium:udid`를 포함해 접두사가 붙은 키를 출력합니다.
 
-### 모바일에서 `getValue`는 요소 property를 읽습니다
+### 모바일에서 `getValue`는 요소 property를 읽습니다 {#getvalue-on-mobile-reads-the-element-property}
 
 `element.getValue()`는 Appium 3을 포함한 모든 세션에서 Get Element Property를 호출합니다. 이전에는 모바일 세션에서 Get Element Attribute를 호출했습니다.
 
-### `startRecordingScreen`과 맞춘 `stopRecordingScreen` 시그니처
+### `startRecordingScreen`과 맞춘 `stopRecordingScreen` 시그니처 {#stoprecordingscreen-signature-aligned-with-startrecordingscreen}
 
 `driver.stopRecordingScreen`은 이제 `driver.startRecordingScreen`과 맞춰, 이전의 4개 인수 대신 하나의 `options` 인수만 받습니다. 개별 인수를 객체 안으로 옮기세요:
 
@@ -1170,7 +1170,7 @@ Appium 3은 `--allow-insecure` 기능에 드라이버 또는 `*` 범위 접두�
 + driver.stopRecordingScreen({ remotePath: 'webdriver.io', method: 'POST' })
 ```
 
-## 멀티리모트 명명 규칙
+## 멀티리모트 명명 규칙 {#multi-remote-naming}
 
 `multiremote` 또는 `Multiremote`로 표기되던 API는 이제 camelCase / PascalCase인 `multiRemote` / `MultiRemote`로 표기됩니다. 이전 이름에는 별칭이 없습니다.
 
@@ -1188,7 +1188,7 @@ Appium 3은 `--allow-insecure` 기능에 드라이버 또는 `*` 범위 접두�
 
 `multiremote`와 `Multiremote`를 (대소문자를 구분하여) 검색하고 일치하는 모든 항목을 바꾸세요. Allure 리포트도 멀티리모트 테스트에 `isMultiremote` 대신 `isMultiRemote` 레이블을 붙입니다.
 
-## Linux의 가상 디스플레이
+## Linux의 가상 디스플레이 {#virtual-displays-on-linux}
 
 `@wdio/xvfb`가 `@wdio/display-server`로 대체되었습니다. 각 워커를 `xvfb-run`으로 감싸는 대신, 테스트러너가 모든 서비스의 `onPrepare` 훅보다 먼저 전체 실행을 위한 하나의 디스플레이 서버를 시작합니다. 헤드리스 모드의 Weston을 우선 사용하고, 실패하면 Xvfb로 폴백합니다. 자세한 내용은 [헤드리스 및 디스플레이 서버](/docs/headless-and-display-servers)를 참고하세요.
 
@@ -1242,7 +1242,7 @@ Appium 3은 `--allow-insecure` 기능에 드라이버 또는 `*` 범위 접두�
   }
   ```
 
-## 에뮬레이션
+## 에뮬레이션 {#emulation}
 
 `browser.emulate()`는 현재 최상위 browsing context에 대해 WebDriver BiDi emulation 모듈을 구동합니다. v9는 `navigator.geolocation.getCurrentPosition`, `navigator.userAgent`, `window.matchMedia`, `navigator.onLine`을 패치하는 preload 스크립트를 주입했습니다. 이 스크립트들은 제거되었습니다. `browser.emulate('clock', …)`는 여전히 현재 페이지와 이후에 열리는 페이지에 가짜 타이머를 설치합니다.
 
@@ -1265,7 +1265,7 @@ BiDi 범위에 대해서는 더 이상 리로드가 필요하지 않습니다.
 
 `wdio session emulate`는 같은 범위를 받습니다. 즉시 적용되는 재정의에 대해서는 더 이상 리로드하라고 안내하지 않습니다. `emulate network` 프리셋과 `emulate cpu`는 바뀌지 않았으며 여전히 Chromium 전용입니다. [에뮬레이션](/docs/emulation)을 참고하세요.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [마이그레이션 스킬](#migrate-with-a-coding-agent)을 프로젝트에 복사하고 에이전트에게 적용하도록 요청하세요.
 - 새 v10 테스트 작성에 대해서는 [코딩 에이전트를 위한 WebdriverIO](/docs/ai-agents)를 참고하세요.

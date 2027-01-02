@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 برخی از پروژه‌ها فقط دارایی‌های فرانت‌اند هستند و بیشتر از یک سرور استاتیک نیازی ندارند. این سرویس به شما کمک می‌کند تا یک سرور فایل استاتیک را در هنگام تست اجرا کنید.
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه، افزودن `@wdio/static-server-service` به عنوان یک `devDependency` در فایل `package.json` شما است، از طریق:
 
@@ -17,7 +17,7 @@ npm install @wdio/static-server-service --save-dev
 
 دستورالعمل‌های نصب `WebdriverIO` را می‌توانید [اینجا](https://webdriver.io/docs/gettingstarted) پیدا کنید.
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 برای استفاده از سرویس سرور استاتیک، `static-server` را به آرایه سرویس‌های خود اضافه کنید:
 
@@ -30,9 +30,9 @@ export const config = {
 };
 ```
 
-## گزینه‌ها
+## گزینه‌ها {#options}
 
-### `folders` (الزامی)
+### `folders` (الزامی) {#folders-required}
 
 آرایه‌ای از مسیرهای پوشه و نقاط اتصال.
 
@@ -57,7 +57,7 @@ export const config = {
  };
 ```
 
-### `port`
+### `port` {#port}
 
 پورتی که سرور به آن متصل می‌شود.
 
@@ -65,7 +65,7 @@ export const config = {
 
 پیش‌فرض: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 آرایه‌ای از اشیاء میان‌افزار. این‌ها را در پیکربندی بارگذاری و نمونه‌سازی کنید و آن‌ها را برای استفاده سرور استاتیک منتقل کنید.
 

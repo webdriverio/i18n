@@ -6,7 +6,7 @@ description: Thiết lập và chạy các bài kiểm thử WebdriverIO cho ứ
 
 WebdriverIO tự động hóa Android và iOS thông qua [Appium](/docs/appium), công cụ sử dụng giao thức WebDriver. Các bài kiểm thử của bạn dùng cùng đối tượng `browser` (có bí danh là `driver`), các selector `$`/`$$` và các matcher `expect` như khi kiểm thử trình duyệt. Appium định tuyến mỗi phiên đến một platform driver được chọn bởi `appium:automationName`. Với Android, đó là `UiAutomator2`, cùng với Espresso là lựa chọn thay thế mở ra thêm các chiến lược selector. Với iOS và iPadOS, đó là `XCUITest`. Với các driver này, bạn có thể kiểm thử ứng dụng native và web di động trên Chrome trên Android hoặc Safari trên iOS. Bạn cũng có thể kiểm thử ứng dụng hybrid, chuyển đổi giữa native context và các webview được nhúng. Các phiên có thể chạy trên Android emulator, iOS simulator, thiết bị thật hoặc các device cloud như Sauce Labs, BrowserStack, TestingBot và TestMu AI. [`@wdio/appium-service`](/docs/appium-service) sẽ tự động khởi động và dừng một Appium server cục bộ cho bạn. Bên cạnh Appium API gốc, WebdriverIO bổ sung các [lệnh di động](/docs/api/mobile) đa nền tảng như `tap`, `swipe`, `longPress`, `scrollIntoView` và `switchContext`.
 
-## Bắt đầu nhanh
+## Bắt đầu nhanh {#quick-start}
 
 Điều kiện tiên quyết: Android Studio với Android SDK và một emulator cho Android; Xcode và một simulator trên macOS cho iOS. `npx appium-installer` sẽ hướng dẫn bạn thiết lập môi trường, và `npm init wdio@latest .` tạo khung cho một dự án di động (chọn Android hoặc iOS). Để thiết lập thủ công:
 
@@ -94,7 +94,7 @@ Các mục tiêu khác chỉ cần thay đổi capabilities:
 
 Với web di động trên iOS, hãy dùng `platformName: 'iOS'`, `browserName: 'Safari'` và `'appium:automationName': 'XCUITest'`.
 
-## Chọn hướng đi của bạn
+## Chọn hướng đi của bạn {#choose-your-path}
 
 - [Thiết lập Appium](/docs/appium): các nền tảng mà Appium hỗ trợ (iOS, Android, Tizen, ứng dụng TV) và cách cài đặt bộ công cụ.
 - [Appium Service](/docs/appium-service): các tùy chọn của service (`args`, `command`, `logPath`), `npx start-appium-inspector` để mở Appium Inspector, và một trình tối ưu hóa (beta) cho các selector XPath chậm.
@@ -108,14 +108,14 @@ Với web di động trên iOS, hãy dùng `platformName: 'iOS'`, `browserName: 
 
 Giả lập viewport của thiết bị trong trình duyệt desktop bằng [`browser.emulate('device', ...)`](/docs/emulation) không phải là kiểm thử di động. Engine của trình duyệt desktop khác với engine trên di động, vì vậy hãy dùng Appium với một trình duyệt di động thật.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 - Phiên không khởi động: hãy đảm bảo Appium driver tương ứng với `appium:automationName` của bạn đã được cài đặt và emulator hoặc simulator đang chạy. Dùng `port: 4723` trừ khi bạn đã thay đổi cổng Appium.
 - iOS không tìm thấy webview: thử `appium:webviewConnectRetries`, `appium:webviewConnectTimeout` hoặc `appium:includeSafariInWebviews` (xem [Ứng dụng Hybrid](/docs/api/mobile#hybrid-apps)).
 - Webview Android xuất hiện chậm: điều chỉnh `androidWebviewConnectionRetryTime` và `androidWebviewConnectTimeout` trên `getContexts`/`switchContext`.
 - Không tìm thấy widget Flutter bằng selector native: điều này là bình thường. Hãy dùng Flutter driver và các finder được mô tả trong [hướng dẫn Flutter](/docs/flutter-testing/introduction).
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - Tài liệu tham khảo về [Cấu hình](/docs/configuration) và [Capabilities](/docs/capabilities).
 - [Page Object Pattern](/docs/pageobjects) để chia sẻ các màn hình giữa spec Android và iOS.

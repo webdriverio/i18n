@@ -6,7 +6,7 @@ description: "Instale e configure o serviço WebdriverIO DevTools para depurar t
 
 Um serviço do WebdriverIO para depurar testes do WebdriverIO: um painel ao vivo e arquivos de trace reproduzíveis com a captura de tela de cada passo, além do DOM, das requisições de rede e do console em navegadores, ou da árvore de elementos em apps nativos com Appium. Ele também grava um screencast de cada sessão e executa novamente um único teste a partir do painel.
 
-## Instalação
+## Instalação {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 Requer Node.js 22.23.4+, 24.22.1+ ou 26.15.1+, além do WebdriverIO v9.
 
-## Uso
+## Uso {#usage}
 
-### Test Runner
+### Test Runner {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### Standalone
+### Standalone {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 Requer uma sessão de navegador com WebDriver BiDi (Chrome 114+, Firefox 130+), que o WebdriverIO habilita automaticamente. Sessões do Appium ignoram a captura de página que depende dele; defina `'wdio:enforceWebDriverClassic': true` em um bloco de capability do Appium (veja [Testes Mobile](/docs/devtools/mobile)).
 
-## Opções do Serviço
+## Opções do Serviço {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Valores substituídos por `••••` em tudo o que o painel e o trace recebem, além das senhas digitadas que `maskInputs` oculta: linhas de comando, console, rede, DOM, sources. `{ env: 'NAME' }` lê o valor dessa variável no início; um valor com menos de 4 caracteres é ignorado com um aviso ([veja Ocultação de segredos](/docs/devtools/dashboard#secret-redaction)) |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Modos trace e telemetry; ignorado com um aviso no modo live. Envia os manifestos desta execução ao OpenTelemetry ao final da execução, por meio do peer opcional `@wdio/opentelemetry`. `pushTimeoutMs` é quanto tempo a execução aguarda o envio (padrão `30000`). Veja [OpenTelemetry](/docs/devtools/opentelemetry). |
 
-## Árvore de testes
+## Árvore de testes {#test-tree}
 
 A barra lateral lista as suites e os testes de cada spec (os cenários e passos de cada feature do Cucumber) conforme são executados, da mesma forma no WebdriverIO 9 e 10.
 
 - **Retentativas.** Um teste com retentativa é uma única linha. A próxima tentativa substitui a que falhou no mesmo lugar, e a linha mostra o resultado da tentativa final com sua contagem de retentativas; para um cenário do Cucumber repetido com `cucumberOpts.retry`, a contagem fica no cenário. A tentativa que falhou continua registrada, de modo que os valores de `tracePolicy` que consideram retentativas a enxergam.
 - **Hooks do Cucumber com falha.** Um hook não faz nenhum passo falhar, então um `BeforeAll` ou `AfterAll` com falha aparece como uma linha com falha da sua feature (um `AfterAll` abaixo dos cenários), e um `Before` ou `After` com falha como uma linha com falha do seu cenário, contendo o erro do hook. Cada hook com falha é uma linha própria, intitulada com sua posição entre os hooks desse tipo na mesma feature ou cenário, tenham eles passado ou falhado: o segundo hook `After` é `After #2` mesmo quando o primeiro passou. Quando um cenário com retentativa é executado novamente, os hooks com falha da tentativa anterior saem da árvore junto com o restante dessa tentativa. Hooks do Mocha e do Jasmine ficam a cargo do próprio relatório do framework.
 
-## Snapshot em tempo de execução
+## Snapshot em tempo de execução {#runtime-snapshot}
 
 O serviço adiciona um comando `browser.getSnapshot()` que retorna uma árvore de acessibilidade legível por IA da página atual (`text`) mais um mapa `elements` de referências curtas (`e1`, `e2`, …) para seletores:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 Ele lê a página ao vivo diretamente, sem a sobrecarga do modo trace. Seus localizadores sempre usam CSS / XPath portáveis, então um localizador de texto pode diferir daquele no dialeto do WebdriverIO exibido na aba A11y do trace player.
 
-## Primeiros Passos
+## Primeiros Passos {#getting-started}
 
 1. Execute seus testes do WebdriverIO
 2. A UI do DevTools abre automaticamente em uma janela de navegador externa
@@ -96,7 +96,7 @@ Ele lê a página ao vivo diretamente, sem a sobrecarga do modo trace. Seus loca
 6. Clique no botão de parar a qualquer momento para encerrar os testes em execução
 7. Explore ações, metadados, logs do console e código-fonte nas abas do workbench
 
-## Funcionalidades
+## Funcionalidades {#features}
 
 Explore em detalhes as funcionalidades do WebDriverIO DevTools:
 
@@ -110,19 +110,19 @@ Explore em detalhes as funcionalidades do WebDriverIO DevTools:
 - **[Screencast da Sessão](/docs/devtools/wdio/screencast)** - Gravação automática de vídeo das sessões de navegador
 - **[Modo Trace](/docs/devtools/wdio/trace-mode)** - Caminho de captura headless que produz um artefato portátil `trace.zip` (sem janela de UI); suporta os formatos de saída `zip` e `ndjson-directory`, granularidade por sessão/spec/teste, políticas de retenção que consideram retentativas e um `filmstrip` denso opcional, tudo visualizável no player próprio `show-trace`. `DEVTOOLS_CAPTURE_TIMING=1` informa onde o tempo de captura é gasto; veja [Medindo o custo de captura](/docs/devtools/wdio/trace-mode#measuring-capture-cost)
 
-## Trace Player
+## Trace Player {#trace-player}
 
 Um trace gravado com `mode: 'trace'` abre no player próprio `show-trace` (`npx show-trace path/to/trace.zip`) — viagem no tempo pelo DOM, a aba A11y e a sobreposição de elementos do pick-locator, a aba Transcript com Copy-for-LLM, as abas Errors / Console / Network / Source e uma linha do tempo navegável (filmstrip denso, aninhamento Scenario → Step do Cucumber).
 
 Veja a página **[Trace Player](/docs/devtools/trace-player)** para o passo a passo completo e outros visualizadores compatíveis.
 
-## Relatórios com Allure
+## Relatórios com Allure {#allure-reporting}
 
 Com `@wdio/allure-reporter` na configuração, os artefatos do modo trace (o zip do trace, além da captura de tela e do vídeo por teste com `traceGranularity: 'test'`) são anexados automaticamente ao relatório do Allure, e `emitArtifactsManifest` é habilitado automaticamente.
 
 Veja **[Integração com Allure](/docs/devtools/allure)** para os detalhes dos anexos e as opções de silenciamento de passos do reporter.
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 Defina `otel` para enviar cada tentativa de teste a um backend OpenTelemetry como um span quando a execução terminar. É necessário ter `@wdio/opentelemetry` instalado (um peer opcional) e funciona nos modos trace e telemetry.
 

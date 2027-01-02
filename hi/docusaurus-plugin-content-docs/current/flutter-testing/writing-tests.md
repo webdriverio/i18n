@@ -6,7 +6,7 @@ description: "Flutter कॉन्टेक्स्ट पर स्विच �
 
 यह सेक्शन स्वचालित टेस्ट परिदृश्य बनाने की व्यावहारिक संरचना को कवर करता है, और बताता है कि WebdriverIO का उपयोग करके Flutter के आंतरिक कंपोनेंट ट्री के साथ सीधे कैसे इंटरैक्ट करें।
 
-### कॉन्टेक्स्ट स्विचिंग क्यों आवश्यक है?
+### कॉन्टेक्स्ट स्विचिंग क्यों आवश्यक है? {#why-is-context-switching-necessary}
 
 Appium के साथ ऑटोमेशन सेशन शुरू करते समय, ड्राइवर ऑपरेटिंग सिस्टम के नेटिव कॉन्टेक्स्ट को मैप करके निष्पादन शुरू करता है, जिसे `NATIVE_APP` कहा जाता है। यह कॉन्टेक्स्ट केवल एप्लिकेशन को घेरने वाले नेटिव शेल को देख सकता है (जैसे सिस्टम स्टेटस बार या नेटिव Android/iOS डायलॉग)।
 
@@ -16,13 +16,13 @@ Appium के साथ ऑटोमेशन सेशन शुरू कर�
 हर टेस्ट फ़ाइल में `beforeEach` हुक में `await driver.switchContext('FLUTTER')` शामिल करना एक अनुशंसित सर्वोत्तम अभ्यास है। यह सुनिश्चित करता है कि हर टेस्ट `FLUTTER` कॉन्टेक्स्ट में निष्पादन शुरू करे, जिससे अस्थिरता (flakiness) या स्टेट लीकेज से बचा जा सके, यदि किसी पिछले टेस्ट ने `NATIVE_APP` पर स्विच किया हो (उदाहरण के लिए, OS अनुमति डायलॉग को संभालने के लिए) या यदि कोई सेशन सक्रिय कॉन्टेक्स्ट को रीसेट कर दे।
 :::
 
-### `appium-flutter-finder` क्यों आवश्यक है?
+### `appium-flutter-finder` क्यों आवश्यक है? {#why-is-appium-flutter-finder-necessary}
 
 पारंपरिक WebdriverIO सेलेक्टर्स, जैसे `$('~selector')` या `$('#id')`, Web या मोबाइल नेटिव इंटरफ़ेस के लिए बनाई गई रणनीतियों (जैसे resource IDs या XPath) का उपयोग करके एलिमेंट्स को खोजने के लिए डिज़ाइन किए गए हैं।
 
 Flutter अपने आंतरिक एलिमेंट्स को स्वयं प्रबंधित करता है और अपनी स्वामित्व वाली खोज विधियों (जैसे `byValueKey`, `byText`, `byType`) का उपयोग करता है। `appium-flutter-finder` लाइब्रेरी आवश्यक है क्योंकि यह एक अनुवादक के रूप में कार्य करती है: यह इन Flutter-विशिष्ट लोकेटर रणनीतियों को एक सीरियलाइज़्ड फ़ॉर्मेट (Base64/JSON) में प्रस्तुत करती है जिसे `appium-flutter-driver` Dart Virtual Machine (VM) के अंदर समझ और निष्पादित कर सकता है।
 
-### व्यावहारिक टेस्ट उदाहरण
+### व्यावहारिक टेस्ट उदाहरण {#practical-test-examples}
 
 हम विजेट्स को खोजने के लिए `appium-flutter-finder` का उपयोग करते हुए सामान्य परिदृश्यों का दस्तावेज़ीकरण करते हैं, जिन्हें `driver.execute('flutter:<command>')` के माध्यम से निष्पादित सीधे एक्सटेंशन कमांड्स के साथ जोड़ा गया है।
 
@@ -36,7 +36,7 @@ Flutter अपने आंतरिक एलिमेंट्स को स�
 उपलब्ध कमांड्स, पैरामीटर्स और रिटर्न टाइप्स की पूरी सूची के लिए, [Appium Flutter Driver Commands Documentation](https://github.com/appium/appium-flutter-driver#commands), [Node.js Finder source code](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs), और [npm पर appium-flutter-finder](https://www.npmjs.com/package/appium-flutter-finder) देखें।
 :::
 
-### उदाहरण A — सरल इंटरैक्शन (Counter फ़्लो)
+### उदाहरण A — सरल इंटरैक्शन (Counter फ़्लो) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### उदाहरण B — स्थिर नेविगेशन (Timeouts से बचना)
+### उदाहरण B — स्थिर नेविगेशन (Timeouts से बचना) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### उदाहरण C — कॉन्टेक्स्ट स्विच करना (नेटिव OS डायलॉग और अनुमतियाँ)
+### उदाहरण C — कॉन्टेक्स्ट स्विच करना (नेटिव OS डायलॉग और अनुमतियाँ) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## बिल्ड और निष्पादन फ़्लो
+## बिल्ड और निष्पादन फ़्लो {#build-and-execution-flow}
 
 यह सुनिश्चित करने के लिए कि आपके हाल के Dart कोड और Key परिवर्तन टेस्ट्स को दिखाई दें, हमेशा इन चरणों का पालन करें:
 

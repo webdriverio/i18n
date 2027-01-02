@@ -12,7 +12,7 @@ description: "همه گزینه‌های DevTools برای حالت زنده (li
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## گزینه‌های حالت و حالت زنده
+## گزینه‌های حالت و حالت زنده {#mode--live-mode-options}
 
 | گزینه | نوع / مقادیر | پیش‌فرض | توضیحات |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "همه گزینه‌های DevTools برای حالت زنده (li
 | `warmReruns` | `boolean` | `true` | اجراهای مجدد داشبورد را در یک نشست مرورگر که برای هر فایل spec باز نگه داشته می‌شود اجرا می‌کند. WebdriverIO، فقط حالت زنده: Mocha و Jasmine با یک capability روی اجراکننده محلی. به [اجرای مجدد تعاملی تست](/docs/devtools/wdio/interactive-test-rerunning) مراجعه کنید. |
 | `recordOrder` | `boolean` | `false` | ترتیبی را که هر صفحه پاسخ‌های `fetch`/XHR، تایمرها، فریم‌های انیمیشن و رویدادهای ورودی را دریافت کرده و جایگاه هر فرمان تست در آن را (با یک فراخوانی اضافی صفحه برای هر فرمان) ثبت می‌کند و همراه با تست حفظ‌شده و در فایل‌های ردیابی نگه می‌دارد. سپس بازپخش شبکه با همان ترتیب انجام می‌شود. آداپتور Python آن را به صورت `record_order` می‌پذیرد. [ثبت ترتیب رویدادهای صفحه](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## گزینه‌های پوشاندن (Masking)
+## گزینه‌های پوشاندن (Masking) {#masking-options}
 
 در حالت زنده و حالت ردیابی به یک شکل اعمال می‌شوند. برای اینکه چه مواردی پوشش داده می‌شوند و چه مواردی نه، به [پوشاندن رمز عبور](/docs/devtools/dashboard#password-masking) مراجعه کنید.
 
@@ -34,7 +34,7 @@ description: "همه گزینه‌های DevTools برای حالت زنده (li
 | `maskSelectors` | `string[]` | `[]` | علاوه بر این، متن، مقدار و ویژگی‌های حاوی متن هر عنصری که با این انتخابگرهای CSS مطابقت دارد و همه محتوای داخل آن را در صفحه بازپخش‌شده می‌پوشاند. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | مقادیری که در هر آنچه داشبورد و ردیابی دریافت می‌کنند با `••••` جایگزین می‌شوند، علاوه بر رمزهای تایپ‌شده‌ای که `maskInputs` حذف می‌کند: ردیف‌های فرمان، کنسول، شبکه، DOM، منابع. `{ env: 'NAME' }` مقدار را در هنگام شروع از آن متغیر می‌خواند؛ مقدار کمتر از ۴ کاراکتر با یک هشدار نادیده گرفته می‌شود ([حذف اطلاعات محرمانه](/docs/devtools/dashboard#secret-redaction) را ببینید) |
 
-## گزینه‌های حالت ردیابی
+## گزینه‌های حالت ردیابی {#trace-mode-options}
 
 فقط زمانی اعمال می‌شوند که `mode: 'trace'` باشد.
 
@@ -50,13 +50,13 @@ description: "همه گزینه‌های DevTools برای حالت زنده (li
 | `emitArtifactsManifest` | `boolean` | `false` | فایل `devtools-artifacts-<sessionId>.json` را می‌نویسد. هنگام شناسایی یک گزارشگر Allure به‌طور خودکار فعال می‌شود (در Nightwatch باید دستی فعال شود). حالت telemetry همیشه آن را می‌نویسد؛ در WebdriverIO، `otel` آن را اجباری فعال می‌کند. [مانیفست فایل‌های خروجی](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | `node:assert` (و matcherهای `expect` فریم‌ورک در صورت پشتیبانی) را به‌عنوان اقدامات ردیابی ثبت می‌کند. [Assertionها](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## فقط WebdriverIO
+## فقط WebdriverIO {#webdriverio-only}
 
 | گزینه | نوع / مقادیر | پیش‌فرض | توضیحات |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | حالت‌های ردیابی و telemetry؛ در حالت زنده با یک هشدار نادیده گرفته می‌شود. مانیفست فایل‌های خروجی را اجباری فعال می‌کند. مانیفست‌های اجرا را در پایان اجرا، از طریق وابستگی همتای اختیاری `@wdio/opentelemetry`، به OpenTelemetry ارسال می‌کند. `pushTimeoutMs` (پیش‌فرض `30000`) مدت انتظار را محدود می‌کند. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## فقط Selenium (JavaScript)
+## فقط Selenium (JavaScript) {#selenium-only-javascript}
 
 | گزینه | نوع / مقادیر | پیش‌فرض | توضیحات |
 |---|---|---|---|
@@ -64,13 +64,13 @@ description: "همه گزینه‌های DevTools برای حالت زنده (li
 | `headless` | `boolean` | `false` | مرورگر تست را به‌صورت headless (`--headless=old`) اجرا می‌کند. پنجره داشبورد تحت تأثیر قرار نمی‌گیرد. |
 | `rerunCommand` | `string` | خودکار | الگوی فرمان برای اجرای مجدد هر تست؛ `{{testName}}` جایگزین می‌شود. در صورت حذف، از argv اجراکننده استخراج می‌شود. |
 
-## فقط Nightwatch
+## فقط Nightwatch {#nightwatch-only}
 
 | گزینه | نوع / مقادیر | پیش‌فرض | توضیحات |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | فعال‌سازی ثبت WebDriver BiDi (کنسول + استثناهای JS + شبکه). نیازمند `webSocketUrl: true` در capabilities است. در WebdriverIO و Selenium، BiDi به‌طور خودکار متصل می‌شود. به [Nightwatch → ثبت BiDi](/docs/devtools/nightwatch#bidi-capture-opt-in) مراجعه کنید. |
 
-## تفاوت‌های هر آداپتور
+## تفاوت‌های هر آداپتور {#per-adapter-differences}
 
 برخی قابلیت‌های ردیابی در آداپتورهای خاصی محدودتر عمل می‌کنند — برای تصویر کامل به [ماتریس پشتیبانی بین فریم‌ورک‌ها](/docs/devtools/cross-framework) مراجعه کنید. موارد قابل‌توجه:
 

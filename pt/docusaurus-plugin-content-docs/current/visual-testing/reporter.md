@@ -40,11 +40,11 @@ Isso garantirá que os arquivos necessários estejam disponíveis para gerar rel
 
 # Uso
 
-## Construindo o Relatório Visual
+## Construindo o Relatório Visual {#building-the-visual-report}
 
 Depois de executar seus testes visuais e eles terem gerado o arquivo `output.json`, você pode construir o relatório visual usando a CLI ou os prompts interativos.
 
-### Uso da CLI
+### Uso da CLI {#cli-usage}
 
 Você pode usar o comando da CLI para gerar o relatório executando:
 
@@ -52,16 +52,16 @@ Você pode usar o comando da CLI para gerar o relatório executando:
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Opções obrigatórias:
+#### Opções obrigatórias: {#required-options}
 
 -   `--jsonOutput`: O caminho relativo para o arquivo `output.json` gerado pelo serviço de Visual Testing. Este caminho é relativo ao diretório a partir do qual você executa o comando.
 -   `--reportFolder`: O diretório relativo onde o relatório gerado será armazenado. Este caminho também é relativo ao diretório a partir do qual você executa o comando.
 
-#### Opções opcionais:
+#### Opções opcionais: {#optional-options}
 
 -   `--logLevel`: Defina como `debug` para obter logs detalhados, especialmente úteis para solução de problemas.
 
-#### Exemplo
+#### Exemplo {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ Isso irá gerar o relatório na pasta especificada e fornecer feedback no consol
 ✔ Successfully generated the report assets.
 ```
 
-#### Visualizando o Relatório
+#### Visualizando o Relatório {#viewing-the-report}
 
 :::warning
 Abrir `path/to/report/index.html` diretamente em um navegador **sem servi-lo a partir de um servidor local** **NÃO** funcionará.
@@ -100,7 +100,7 @@ Isso produzirá logs semelhantes ao exemplo abaixo. Observe que o número da por
 
 Agora você pode visualizar o relatório abrindo a URL fornecida no seu navegador.
 
-### Usando Prompts Interativos
+### Usando Prompts Interativos {#using-interactive-prompts}
 
 Alternativamente, você pode executar o seguinte comando e responder aos prompts para gerar o relatório:
 
@@ -114,7 +114,7 @@ Os prompts irão guiá-lo no fornecimento dos caminhos e opções necessários. 
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Visualizando o Relatório
+#### Visualizando o Relatório {#viewing-the-report-1}
 
 :::warning
 Abrir `path/to/report/index.html` diretamente em um navegador **sem servi-lo a partir de um servidor local** **NÃO** funcionará.

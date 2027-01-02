@@ -6,14 +6,14 @@ description: "مرور مواردی که حالت trace در DevTools عمداً
 
 مواردی که [حالت Trace](/docs/devtools/wdio/trace-mode) عمداً از آن‌ها صرف‌نظر می‌کند، به‌علاوهٔ کاستی‌های شناخته‌شده در آداپتورهای مختلف.
 
-## مواردی که حالت trace از آن‌ها صرف‌نظر می‌کند
+## مواردی که حالت trace از آن‌ها صرف‌نظر می‌کند {#what-trace-mode-skips}
 
 - **پنجرهٔ رابط کاربری DevTools** — هیچ نمونه‌ای از Chrome برای داشبورد باز نمی‌شود.
 - **اشغال پورت توسط Backend**: آداپتورهای JavaScript هیچ پورتی روی localhost رزرو نمی‌کنند. آداپتور Python همچنان backend را راه‌اندازی می‌کند (یا به آن متصل می‌شود)، زیرا backend آرشیو را می‌سازد، اما هیچ پنجره‌ای باز نمی‌کند.
 - **`screencast.enabled`** — ضبط پیوستهٔ `.webm` مربوط به حالت live در حالت trace نادیده گرفته می‌شود (یک هشدار ثبت می‌شود). در عوض، حالت trace **به‌طور پیش‌فرض** یک [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) متراکم را در آرشیو ضبط می‌کند (برای یک فریم به‌ازای هر اقدام، `filmstrip: false` را تنظیم کنید)، به‌علاوهٔ برش‌های [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) به‌ازای هر تست در صورت فعال بودن. فیلدهای **تنظیمی** screencast (`quality`، `maxWidth`، `pollIntervalMs`، …) همچنان روی هر ضبط‌کننده‌ای که اجرا شود اعمال می‌شوند.
 - **خروجی `wdio-trace-<sessionId>.json`** — به‌طور کامل حذف شده است. فایل JSON یکپارچهٔ قدیمی که حالت live در WDIO می‌نوشت دیگر وجود ندارد؛ حالت live اکنون داده‌ها را به‌صورت جریانی به داشبورد می‌فرستد و چیزی روی دیسک نمی‌نویسد، و `trace.zip` تنها مصنوع trace است.
 
-## محدودیت‌های شناخته‌شده
+## محدودیت‌های شناخته‌شده {#known-limitations}
 
 - **`describe/it` در حالت BDD در Nightwatch** — `traceGranularity: 'test'` به **یک برش واحد در محدودهٔ session** تقلیل می‌یابد: Nightwatch هر `it` را به‌صورت داخلی و بدون hook مختص هر تست که افزونه بتواند آن را ببیند اجرا می‌کند، بنابراین برش به اولین تست نسبت داده می‌شود. ثبت فراداده (وضعیت هر testcase در manifest) تحت تأثیر قرار نمی‌گیرد، اما تفکیک trace/screenshot/video به‌ازای هر `it` و نگهداری مبتنی بر تلاش مجدد برای این رابط به محدودهٔ session تنزل می‌یابد. رابط‌های **exports-object** و **Cucumber** در Nightwatch، hookهای مختص هر سناریو/هر تست را در اختیار می‌گذارند و برش واقعی به‌ازای هر تست دریافت می‌کنند. (mocha/cucumber در WebdriverIO و mocha در Selenium تحت تأثیر قرار نمی‌گیرند.)
 - **نگهداری مبتنی بر تلاش مجدد در Nightwatch** — فقط `retain-on-failure` کار می‌کند؛ سایر سیاست‌های مبتنی بر تلاش مجدد تنزل می‌یابند، زیرا Nightwatch یک testcase را هنگام `--retries` به‌صورت داخلی دوباره اجرا می‌کند بدون اینکه hookهای مختص هر تست را دوباره فراخوانی کند. به [نگهداری](/docs/devtools/wdio/trace-mode#retention--tracepolicy) مراجعه کنید.

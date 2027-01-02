@@ -12,7 +12,7 @@ description: "قم بتهيئة ملف wdio.conf.ts وإمكانيات Appium ل
 لفهم القيود والأوامر المدعومة وامتدادات البروتوكول بشكل كامل، راجع المستودع الرسمي للأداة: [Appium Flutter Driver على GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### تهيئة الإمكانيات (Android وiOS)
+### تهيئة الإمكانيات (Android وiOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### ملاحظات مهمة حول مسارات الملفات (appium:app)
+### ملاحظات مهمة حول مسارات الملفات (appium:app) {#important-observations-on-file-paths-appium}
 
 يتطلب تحديد مسار التطبيق الثنائي (`.apk` لنظام Android، و`.app` أو `.ipa` لنظام iOS) داخل الخاصية `appium:app` اهتمامًا دقيقًا بحسب نظام التشغيل والبيئة المستهدفة:
 

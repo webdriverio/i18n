@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Baseado no trabalho de Jan-André Zinser em [wdio-visual-regression-service](https://github.com/zinserjan/wdio-visual-regression-service) e [wdio-screenshot](https://github.com/zinserjan/wdio-screenshot)
 
-## Instalação
+## Instalação {#installation}
 
 Você pode instalar o wdio-novus-visual-regression-service via NPM como de costume:
 
@@ -25,7 +25,7 @@ $ npm install wdio-novus-visual-regression-service --save-dev
 
 Instruções sobre como instalar o `WebdriverIO` podem ser encontradas [aqui.](https://webdriver.io/docs/gettingstarted)
 
-## Configuração
+## Configuração {#configuration}
 Configure o wdio-novus-visual-regression-service adicionando `novus-visual-regression` à seção de serviços da sua configuração WebdriverIO e defina sua estratégia de comparação desejada nas opções de serviço.
 
 ```js
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### Opções
+### Opções {#options}
 Sob a chave `visualRegression` em seu wdio.config.js você pode passar um objeto de configuração com a seguinte estrutura:
 
 * **compare** `Object` <br />
@@ -85,10 +85,10 @@ espere x milissegundos após a mudança de viewport. Pode levar algum tempo para
 * **orientations** `String[] {landscape, portrait}`  ( padrão: *[orientação-atual]* ) (**apenas móvel**)<br />
     todos os screenshots serão tirados em diferentes orientações de tela (ex: para testes de design responsivo)
 
-### Métodos de Comparação
+### Métodos de Comparação {#compare-methods}
 wdio-novus-visual-regression-service permite o uso de diferentes métodos de comparação de screenshots.
 
-#### VisualRegressionCompare.LocalCompare
+#### VisualRegressionCompare.LocalCompare {#visualregressioncomparelocalcompare}
 Como o nome sugere, *LocalCompare* captura screenshots localmente no seu computador e os compara com execuções anteriores.
 
 Você pode passar as seguintes opções para o construtor como objeto:
@@ -110,7 +110,7 @@ passe uma string com valor de `nothing`, `colors` ou `antialiasing` para ajustar
 
 Para um exemplo de geração de nomes de arquivos de screenshot dependendo do nome do teste atual, veja o código de exemplo na seção [Configuração](#configuration).
 
-#### VisualRegressionCompare.SaveScreenshot
+#### VisualRegressionCompare.SaveScreenshot {#visualregressioncomparesavescreenshot}
 Este método é uma variante simplificada de `VisualRegressionCompare.LocalCompare` para capturar apenas screenshots. Isso é bastante útil quando você deseja apenas criar screenshots de referência e sobrescrever os anteriores sem fazer comparações.
 
 Você pode passar as seguintes opções para o construtor como objeto:
@@ -118,7 +118,7 @@ Você pode passar as seguintes opções para o construtor como objeto:
 * **screenshotName** `Function` <br />
 passe uma função que retorna o nome do arquivo para o screenshot atual. A função recebe um objeto *context* como primeiro parâmetro com todas as informações relevantes sobre o comando.
 
-#### VisualRegressionCompare.Spectre
+#### VisualRegressionCompare.Spectre {#visualregressioncomparespectre}
 Este método é usado para enviar screenshots para a aplicação web [Spectre](https://github.com/wearefriday/spectre).
 Spectre é uma interface para testes de regressão visual. Ele armazena os screenshots e os compara, o que é bastante útil para Integração Contínua.
 
@@ -183,7 +183,7 @@ exports.config = {
 };
 ```
 
-## Uso
+## Uso {#usage}
 wdio-novus-visual-regression-service aprimora uma instância WebdriverIO com os seguintes comandos:
 * `browser.checkViewport([{options}]);`
 * `browser.checkDocument([{options}]);`
@@ -221,6 +221,6 @@ Todos esses fornecem opções que ajudarão você a capturar screenshots em dife
 * **viewportChangePause**  `Number` <br />
     Substitui o valor global *viewportChangePause* para este comando. Espere x milissegundos após a mudança de viewport.
 
-### Licença
+### Licença {#license}
 
 MIT

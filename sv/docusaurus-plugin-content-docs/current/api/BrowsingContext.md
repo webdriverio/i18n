@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Hämta en webbläsarkontext
+## Hämta en webbläsarkontext {#get-a-browsing-context}
 
 | Anrop | Returnerar |
 | --- | --- |
@@ -39,7 +39,7 @@ Behåll objektet och anropa kommandon på det. Det finns ingen "aktuell" flik el
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## WebDriver BiDi- och Classic-sessioner
+## WebDriver BiDi- och Classic-sessioner {#webdriver-bidi-and-classic-sessions}
 
 Webbläsarkontexter kräver en WebDriver BiDi-session, vilket är standard sedan v10 för Chrome, Edge och Firefox. I en WebDriver Classic-session, t.ex. med Appium eller Safari, finns det bara sessionens aktuella kontext. Där gäller:
 
@@ -48,7 +48,7 @@ Webbläsarkontexter kräver en WebDriver BiDi-session, vilket är standard sedan
 
 Kontrollera `browser.isBidi` när samma kod körs i båda typerna av session.
 
-## Egenskaper
+## Egenskaper {#properties}
 
 | Namn | Typ | Detaljer |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ Kontrollera `browser.isBidi` när samma kod körs i båda typerna av session.
 | `isBidi` | `Boolean` | Om sessionen använder WebDriver BiDi. |
 | `isMobile` | `Boolean` | Om sessionen automatiserar en mobil enhet. |
 
-## Metoder
+## Metoder {#methods}
 
-### Kommandon för en webbläsarkontext
+### Kommandon för en webbläsarkontext {#commands-of-a-browsing-context}
 
 Dessa kommandon verkar på den kontext de anropas på. Vart och ett har en egen referenssida.
 
@@ -81,7 +81,7 @@ Dessa kommandon verkar på den kontext de anropas på. Vart och ett har en egen 
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Läs titeln eller URL:en för dokumentet som visas i denna kontext. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Besvara eller läs den användardialog som är öppen i denna kontext. |
 
-### Webbläsarkommandon som körs i en kontext
+### Webbläsarkommandon som körs i en kontext {#browser-commands-that-run-in-a-context}
 
 Detta är [webbläsarkommandona](/docs/api/browser) med samma namn, tillämpade på denna kontext i stället för sessionens första. De tar samma argument.
 
@@ -117,21 +117,21 @@ När en sessionsomfattande mock från `browser.mock()` har samma URL svarar flik
 
 En flikmock kan vänta på svaret, till exempel med ett `statusCode`-filter. I Chrome svarar den sessionsomfattande mocken när svaret inte matchar det filtret. I Firefox kan en mock som väntar på svaret inte skicka en body efter att förfrågningen har skickats iväg. Den ger då vika för en sessionsomfattande mock som svarar tidigt, och WebdriverIO loggar en varning för den mocken. Se [Vilken mock som besvarar en förfrågan](/docs/api/mock#which-mock-answers-a-request).
 
-### Endast toppnivå
+### Endast toppnivå {#top-level-only}
 
 En ram delar sin fliks historik, visningsområde, nätverk och emulering, så dessa kommandon avvisas på en ram med `` `<command>` is only available on a top-level browsing context ``. Anropa dem på fliken: `frame.parent` tills `parent` är `undefined`, eller den kontext som du anropade `frame()` på.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### Inte tillgängligt på en webbläsarkontext
+### Inte tillgängligt på en webbläsarkontext {#not-available-on-a-browsing-context}
 
 Sessionskommandon, som `deleteSession`, `newWindow` eller `browsingContexts`, finns bara på [webbläsarobjektet](/docs/api/browser). Detsamma gäller anpassade kommandon: [`addCommand`](/docs/customcommands) och `overwriteCommand` avvisas på en kontext, registrera dem på `browser`.
 
-### Händelser
+### Händelser {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` och `removeAllListeners` registrerar lyssnare på webbläsaren, så händelserna är de för hela sessionen. Till exempel utlöses en [`dialog`](/docs/api/dialog)-händelse för en dialog i vilken flik eller ram som helst.
 
-## Element i en webbläsarkontext
+## Element i en webbläsarkontext {#elements-of-a-browsing-context}
 
 Ett element som du hämtar via en kontext tillhör den kontexten. Elementkommandon som `click`, `setValue` eller `getText` körs i den kontextens dokument, även när den är en bakgrundsflik eller en ram. De följer WebDriver-specifikationen precis som drivrutinerna gör, så de returnerar samma resultat och samma fel (t.ex. `element click intercepted`) som för ett element på sidan i förgrunden. `getComputedRole` och `getComputedLabel` avvisas för ett element i en annan kontext än sessionens första.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // skriver ut: "BOTTOM"
 ```
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 | Fel | Orsak och åtgärd |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // skriver ut: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Registrera anpassade kommandon på `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | Sidan som innehöll ramen navigerade bort. Hämta ramen igen med `frame()` på den nya sidan. |
 
-## Relaterat
+## Relaterat {#related}
 
 - [Browser-objektet](/docs/api/browser)
 - [Migrera till v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

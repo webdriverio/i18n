@@ -34,7 +34,7 @@ describe('page components', () => {
 })
 ```
 
-## 환경 변수 전달하기
+## 환경 변수 전달하기 {#passing-environment-variables}
 
 명령줄에서 환경 변수를 사용하여 테스트를 구성할 수 있습니다.
 
@@ -132,7 +132,7 @@ npx wdio run wdio.conf.js
 </TabItem>
 </Tabs>
 
-## `.env` 파일
+## `.env` 파일 {#env-files}
 
 환경 변수를 더 쉽게 관리하기 위해 `.env` 파일과 같은 것을 고려해 보세요. WebdriverIO는 `.env` 파일을 자동으로 환경에 로드합니다. 명령 호출의 일부로 환경 변수를 정의하는 대신 다음과 같은 `.env`를 정의할 수 있습니다:
 
@@ -149,7 +149,7 @@ PASSWORD=secret
 npx wdio run wdio.conf.js
 ```
 
-## CSV 파일을 통해 테스트 생성하기
+## CSV 파일을 통해 테스트 생성하기 {#create-tests-via-a-csv-file}
 
 WebdriverIO 테스트 러너는 Node.js에서 실행되므로 파일 시스템에서 직접 파일을 읽고 선호하는 CSV 라이브러리로 파싱할 수 있습니다.
 

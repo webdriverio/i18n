@@ -6,7 +6,7 @@ description: گام‌های تست را به‌صورت هدف با browser.act
 
 `@wdio/ai-service` به تست اجازه می‌دهد به‌جای اسکریپت‌نویسی یک گام، آن را توصیف کند: `browser.act('Add a blue shirt to the cart')` از مدل شما می‌خواهد آن را انجام دهد، دستورات WebdriverIO اجراشده را ثبت می‌کند و در هر اجرای بعدی آن‌ها را از یک فایل کش دوباره اجرا می‌کند. مدل فقط زمانی دوباره فراخوانی می‌شود که صفحه تغییر کرده باشد و یک گام ثبت‌شده دیگر بدون آن قابل ترمیم نباشد. از آن برای جریان‌هایی استفاده کنید که markup آن‌ها اغلب تغییر می‌کند، یا برای اجرای یک تست پیش از آنکه سلکتورها را بدانید. برای هر چیزی که از قبل می‌دانید چگونه اسکریپت کنید، از دستورات ساده WebdriverIO استفاده کنید.
 
-## راه‌اندازی سرویس
+## راه‌اندازی سرویس {#set-up-the-service}
 
 سرویس و بسته LangChain ارائه‌دهنده مدل خود را نصب کنید:
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` یک جلسه WebDriver BiDi باز می‌کند. این سرویس روی WebDriver Classic هم کار می‌کند، اما BiDi به آن اجازه می‌دهد بررسی کند هر گام چه کاری انجام داده و پاسخ‌های API صفحه را بخواند. برای مشاهده همه گزینه‌ها و ارائه‌دهندگان، از جمله مدل‌های محلی از طریق Ollama، صفحه [AI Service](/docs/ai-service) را ببینید.
 
-## نوشتن یک تست
+## نوشتن یک تست {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## یک بار ثبت کنید، بدون مدل دوباره اجرا کنید
+## یک بار ثبت کنید، بدون مدل دوباره اجرا کنید {#record-once-replay-without-a-model}
 
 اولین اجرا گام‌های هر فراخوانی `act` را در `__act__/<spec file>.json` در کنار فایل spec ثبت می‌کند:
 
@@ -88,7 +88,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 برای ثبت دوباره همه فراخوانی‌های `act`، دستور `npx wdio run wdio.conf.ts -s` را اجرا کنید.
 
-## بازبینی ترمیم‌ها
+## بازبینی ترمیم‌ها {#review-heals}
 
 وقتی یک گام ثبت‌شده شکست می‌خورد، سرویس ابتدا سلکتورهای دیگری را که برای المنت ثبت کرده امتحان می‌کند و سپس role و نام دسترس‌پذیر آن را. فقط اگر این کار شکست بخورد، مدل از گام ناموفق ادامه می‌دهد. هر گام اجراشده یا ترمیم‌شده باید همان کاری را انجام دهد که هنگام ثبت انجام داده بود: همان درخواست‌ها را ارسال کند، به همان صفحه برود و همان بخش‌های صفحه را تغییر دهد. ترمیمی که روی دکمه‌ای مشابه اما اشتباه انجام شود، رد می‌شود.
 
@@ -103,7 +103,7 @@ Healed:
 
 پوشه evidence شامل یک اسکرین‌شات از صفحه در زمان شکست گام، یک اسکرین‌شات پس از هر گام ترمیم، و یک ویدیو از ترمیم در مرورگرهایی است که screencast مربوط به WebDriver BiDi را ضبط می‌کنند (در حال حاضر Firefox). ترمیم را بازبینی کنید، سپس فایل کش به‌روزشده را کامیت کنید.
 
-## تبدیل گام‌ها به کد ساده
+## تبدیل گام‌ها به کد ساده {#turn-steps-into-plain-code}
 
 وقتی یک جریان پایدار شد، فراخوانی‌های `act` آن را با دستورات ثبت‌شده جایگزین کنید:
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 | خطا | راه‌حل |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | المنت هنوز وجود دارد اما کار دیگری انجام می‌دهد: این یک regression است، نه تغییر markup. برنامه را بررسی کنید. |
 | `act("…") failed: …` و پس از آن `Evidence: <folder>` | مدل نتوانست دستورالعمل را کامل کند. این پوشه شامل همه snapshotهایی است که گرفته، رویدادهای console و شبکه و گام‌هایی که اجرا شده‌اند. |
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - [AI Service](/docs/ai-service): همه گزینه‌ها، قالب کش، اثرات گام‌ها و workspace
 - [Selectors](/docs/selectors#role-selector): سلکتور `role/` که گام‌های ثبت‌شده از آن استفاده می‌کنند

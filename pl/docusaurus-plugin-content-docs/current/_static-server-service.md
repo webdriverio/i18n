@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Niektóre projekty składają się wyłącznie z zasobów front-endowych i nie wymagają niczego więcej niż serwer statyczny. Ta usługa pomaga uruchomić serwer plików statycznych podczas testowania.
 
-## Instalacja
+## Instalacja {#installation}
 
 Najłatwiejszym sposobem jest dodanie `@wdio/static-server-service` jako `devDependency` w pliku `package.json`, poprzez:
 
@@ -19,7 +19,7 @@ npm install @wdio/static-server-service --save-dev
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj](https://webdriver.io/docs/gettingstarted).
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Aby korzystać z usługi serwera statycznego, dodaj `static-server` do tablicy usług:
 
@@ -32,9 +32,9 @@ export const config = {
 };
 ```
 
-## Opcje
+## Opcje {#options}
 
-### `folders` (wymagane)
+### `folders` (wymagane) {#folders-required}
 
 Tablica ścieżek folderów i punktów montowania.
 
@@ -59,7 +59,7 @@ Właściwości:
  };
 ```
 
-### `port`
+### `port` {#port}
 
 Port, na którym zostanie uruchomiony serwer.
 
@@ -67,7 +67,7 @@ Typ: `Number`
 
 Domyślnie: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 Tablica obiektów middleware. Załaduj i zainicjuj je w konfiguracji, a następnie przekaż je do użycia przez serwer statyczny.
 

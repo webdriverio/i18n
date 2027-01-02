@@ -6,9 +6,9 @@ description: "أضف أوامرك الخاصة للمتصفح والعناصر �
 
 إذا كنت تريد توسيع كائن `browser` بمجموعة أوامرك الخاصة، فإن دالة المتصفح `addCommand` موجودة لهذا الغرض. يمكنك كتابة أمرك بطريقة غير متزامنة، تمامًا كما تفعل في ملفات الاختبار (specs).
 
-## المعاملات
+## المعاملات {#parameters}
 
-### اسم الأمر
+### اسم الأمر {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "أضف أوامرك الخاصة للمتصفح والعناصر �
 
 </Option>
 
-### الدالة المخصصة
+### الدالة المخصصة {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "أضف أوامرك الخاصة للمتصفح والعناصر �
 
 </Option>
 
-### الخيارات
+### الخيارات {#options}
 
 كائن يحتوي على خيارات الإعداد التي تعدّل سلوك الأمر المخصص
 
-#### النطاق المستهدف
+#### النطاق المستهدف {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "أضف أوامرك الخاصة للمتصفح والعناصر �
 
 </Option>
 
-#### تعطيل implicitWait
+#### تعطيل implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "أضف أوامرك الخاصة للمتصفح والعناصر �
 
 </Option>
 
-## أمثلة
+## أمثلة {#examples}
 
 يوضح هذا المثال كيفية إضافة أمر جديد يُرجع عنوان URL الحالي والعنوان كنتيجة واحدة. النطاق (`this`) هو كائن [`WebdriverIO.Browser`](/docs/api/browser).
 
@@ -131,7 +131,7 @@ await browser.user$('foo').user$('bar').click()
 
 نوصي بتعريف المنطق المخصص في [كائنات الصفحات](pageobjects)، بحيث تكون مرتبطة بصفحة محددة.
 
-### سياقات التصفح
+### سياقات التصفح {#browsing-contexts}
 
 في جلسة WebDriver BiDi، تُعد كل من علامة التبويب والنافذة والإطار `WebdriverIO.BrowsingContext`. عيّن `attachToBrowsingContext` إلى `true` لإضافة أمر إليها جميعًا. النطاق (`this`) هو السياق الذي استُدعي عليه الأمر، و`this.browser` هو المتصفح الذي ينتمي إليه:
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 يؤدي استدعاء `addCommand` و`overwriteCommand` على سياق التصفح نفسه إلى إطلاق خطأ. سجّل الأمر على المتصفح.
 
-### التشغيل المتعدد عن بُعد (Multi-remote)
+### التشغيل المتعدد عن بُعد (Multi-remote) {#multi-remote}
 
 يعمل `addCommand` بطريقة مماثلة في وضع multi-remote، باستثناء أن الأمر الجديد سينتقل إلى النسخ الفرعية. يجب أن تكون حذرًا عند استخدام الكائن `this` لأن `browser` في وضع multi-remote ونسخه الفرعية لها `this` مختلف.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## توسيع تعريفات الأنواع
+## توسيع تعريفات الأنواع {#extend-type-definitions}
 
 مع TypeScript، من السهل توسيع واجهات WebdriverIO. أضف الأنواع إلى أوامرك المخصصة على هذا النحو:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## دمج مكتبات الطرف الثالث
+## دمج مكتبات الطرف الثالث {#integrate-3rd-party-libraries}
 
 إذا كنت تستخدم مكتبات خارجية (مثلًا لإجراء استدعاءات قاعدة البيانات) تدعم الوعود (promises)، فإن أحد الأساليب الجيدة لدمجها هو تغليف بعض دوال واجهة برمجة التطبيقات (API) بأمر مخصص.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **ملاحظة:** نتيجة أمرك المخصص هي نتيجة الوعد الذي تُرجعه.
 
-## استبدال الأوامر
+## استبدال الأوامر {#overwriting-commands}
 
 يمكنك أيضًا استبدال الأوامر الأصلية باستخدام `overwriteCommand`.
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 النهج العام مشابه لـ `addCommand`، والفرق الوحيد هو أن الوسيط الأول في دالة الأمر هو الدالة الأصلية التي توشك على استبدالها. يرجى الاطلاع على بعض الأمثلة أدناه.
 
-### استبدال أوامر المتصفح
+### استبدال أوامر المتصفح {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### استبدال أوامر العناصر
+### استبدال أوامر العناصر {#overwriting-element-commands}
 
 استبدال الأوامر على مستوى العنصر مماثل تقريبًا. عيّن `attachToElement` إلى `true`:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### استبدال أوامر سياقات التصفح
+### استبدال أوامر سياقات التصفح {#overwriting-browsing-context-commands}
 
 عيّن `attachToBrowsingContext` إلى `true` لاستبدال أمر مدمج أو مخصص لكل علامة تبويب ونافذة وإطار. يكون الأمر الأصلي مرتبطًا بالسياق الذي استُدعي عليه:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## إضافة المزيد من أوامر WebDriver
+## إضافة المزيد من أوامر WebDriver {#add-more-webdriver-commands}
 
 إذا كنت تستخدم بروتوكول WebDriver وتشغّل الاختبارات على منصة تدعم أوامر إضافية غير معرّفة في أي من تعريفات البروتوكول في [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols)، فيمكنك إضافتها يدويًا من خلال واجهة `addCommand`. توفر حزمة `webdriver` مُغلِّفًا للأوامر يتيح تسجيل نقاط النهاية الجديدة هذه بنفس طريقة الأوامر الأخرى، مع توفير نفس عمليات التحقق من المعاملات ومعالجة الأخطاء. لتسجيل نقطة النهاية الجديدة هذه، استورد مُغلِّف الأوامر وسجّل أمرًا جديدًا به على النحو التالي:
 

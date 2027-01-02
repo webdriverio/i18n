@@ -6,7 +6,7 @@ description: "preact preset உடன் ஒரு Preact திட்டத்�
 
 [Preact](https://preactjs.com/) என்பது அதே நவீன API-ஐக் கொண்ட, React-க்கு மாற்றான வேகமான 3kB நூலகமாகும். WebdriverIO மற்றும் அதன் [browser runner](/docs/runner#browser-runner) ஐப் பயன்படுத்தி Preact components-ஐ நேரடியாக ஒரு உண்மையான உலாவியில் சோதிக்கலாம்.
 
-## அமைப்பு
+## அமைப்பு {#setup}
 
 உங்கள் Preact திட்டத்தில் WebdriverIO-ஐ அமைக்க, எங்கள் component testing ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் runner விருப்பங்களில் preset ஆக `preact` ஐத் தேர்ந்தெடுப்பதை உறுதிசெய்யவும், எ.கா.:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## சோதனைகளை எழுதுதல்
+## சோதனைகளை எழுதுதல் {#writing-tests}
 
 உங்களிடம் பின்வரும் Preact component உள்ளது என்று வைத்துக்கொள்வோம்:
 

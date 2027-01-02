@@ -19,7 +19,7 @@ MultiRemote _non_ è pensato per eseguire tutti i tuoi test in parallelo.
 
 La maggior parte dei comandi multi-remote restituisce un array di risultati. Il primo risultato rappresenta la capability definita per prima nell'oggetto delle capability, il secondo risultato la seconda capability, e così via. `mock()` restituisce un `MultiRemoteMock` invece di un array. Vedi [Cosa restituisce mock()](#what-mock-returns).
 
-## Utilizzo della modalità Standalone
+## Utilizzo della modalità Standalone {#using-standalone-mode}
 
 Ecco un esempio di come creare un'istanza multi-remote in __modalità standalone__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Utilizzo del Testrunner WDIO
+## Utilizzo del Testrunner WDIO {#using-wdio-testrunner}
 
 Per usare multi-remote nel testrunner WDIO, definisci semplicemente l'oggetto `capabilities` nel tuo `wdio.conf.js` come un oggetto con i nomi dei browser come chiavi (invece di una lista di capability):
 
@@ -188,7 +188,7 @@ In questo esempio, l'istanza `myFirefoxBrowser` inizierà ad attendere un messag
 
 MultiRemote rende facile e comodo controllare più browser, sia che tu voglia far fare loro la stessa cosa in parallelo, sia cose diverse in modo coordinato.
 
-### Cosa restituisce `$`
+### Cosa restituisce `$` {#what--returns}
 
 Su un browser multi-remote, `$`, `custom$` e `react$` restituiscono un `MultiRemoteElement`. Su un elemento multi-remote, anche `shadow$`, `nextElement`, `previousElement` e `parentElement` ne restituiscono uno. I suoi comandi vengono eseguiti su ogni istanza, e `getInstance` fornisce l'elemento di un singolo browser.
 
@@ -200,7 +200,7 @@ await button.click()                                  // clicca in ogni browser
 await button.getInstance('myChromeBrowser').click()  // clicca solo in Chrome
 ```
 
-### Cosa restituisce `$$`
+### Cosa restituisce `$$` {#what--returns-1}
 
 Su un browser multi-remote, `$$` restituisce un `MultiRemoteElementArray`. Ogni voce è un `MultiRemoteElement` che si rivolge a tutte le istanze contemporaneamente, e l'array stesso contiene le stesse informazioni di un normale `ElementArray`. `custom$$`, `react$$` e, su un elemento multi-remote, `shadow$$` restituiscono lo stesso tipo di lista.
 
@@ -272,7 +272,7 @@ Per eseguire il mock su un solo browser, chiama `mock()` su quell'istanza:
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Accedere alle istanze del browser tramite stringhe attraverso l'oggetto browser
+## Accedere alle istanze del browser tramite stringhe attraverso l'oggetto browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 Oltre ad accedere all'istanza del browser tramite le loro variabili globali (ad es. `myChromeBrowser`, `myFirefoxBrowser`), puoi anche accedervi tramite l'oggetto `browser`, ad es. `browser["myChromeBrowser"]` o `browser["myFirefoxBrowser"]`. Puoi ottenere una lista di tutte le tue istanze tramite `browser.instances`. Questo è particolarmente utile quando si scrivono step di test riutilizzabili che possono essere eseguiti in entrambi i browser, ad es.:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Asserzioni
+## Asserzioni {#assertions}
 
 I matcher `expect` supportano browser, elementi e mock multi-remote. Per impostazione predefinita, ogni istanza deve corrispondere al valore atteso:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Per tutti i matcher supportati e la configurazione richiesta, consulta la [guida multi-remote di expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Accedere a una singola istanza
+## Accedere a una singola istanza {#accessing-one-instance}
 
 I nomi delle istanze non sono proprietà del browser multi-remote né di un elemento multi-remote. `browser.myChromeBrowser` e `elem.myChromeDriver` non sono impostati. Richiedi la sessione con `getInstance`, oppure restringi l'oggetto multi-remote con `select`:
 

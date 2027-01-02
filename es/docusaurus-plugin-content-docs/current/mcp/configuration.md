@@ -6,11 +6,11 @@ description: "Configura el servidor MCP de WebdriverIO, incluidas las opciones d
 
 Esta página documenta todas las opciones de configuración del servidor MCP de WebdriverIO.
 
-## Configuración del servidor MCP
+## Configuración del servidor MCP {#mcp-server-configuration}
 
 El servidor MCP se configura mediante archivos de configuración o comandos.
 
-### Configuración básica
+### Configuración básica {#basic-configuration}
 
 Edita tu archivo de configuración de MCP (p. ej., `./.mcp.json`) y añade lo siguiente:
 
@@ -25,7 +25,7 @@ Edita tu archivo de configuración de MCP (p. ej., `./.mcp.json`) y añade lo si
 }
 ```
 
-## Variables de entorno
+## Variables de entorno {#environment-variables}
 
 El servidor lee estas variables del entorno que lo inicia.
 
@@ -41,59 +41,59 @@ El servidor lee estas variables del entorno que lo inicia.
 
 `appiumConfig` en `start_session` sobrescribe los valores `APPIUM_*` para esa sesión.
 
-## Opciones de sesión
+## Opciones de sesión {#session-options}
 
 Todas las opciones de sesión se pasan a la herramienta `start_session`. Existe una única herramienta unificada para sesiones de navegador y móviles; el parámetro `platform` determina el tipo de sesión.
 
-### Opciones comunes
+### Opciones comunes {#common-options}
 
-#### `platform`
+#### `platform` {#platform}
 
 <Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
 La plataforma que se va a automatizar. Consulta [Opciones de sesión de Electron](#electron-session-options) para `"electron"`.
 
 </Option>
-#### `provider`
+#### `provider` {#provider}
 
 <Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
 Dónde se ejecuta la sesión. Usa el nombre de un proveedor en la nube para dispositivos remotos; cada uno requiere sus propias variables de entorno. Usa `external` para cualquier endpoint W3C WebDriver. Consulta [Proveedores en la nube](./cloud-providers) para más detalles.
 
 </Option>
-## Opciones de sesión de navegador
+## Opciones de sesión de navegador {#browser-session-options}
 
 Opciones para sesiones con `platform: "browser"`.
 
-### `browser`
+### `browser` {#browser}
 
 <Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Yes (for browser platform)">
 
 Navegador que se va a iniciar.
 
 </Option>
-### `browserVersion`
+### `browserVersion` {#browserversion}
 
 <Option type="string" default={`"latest"`} required="No">
 
 Versión del navegador. Solo para proveedores en la nube (predeterminado: latest).
 
 </Option>
-### `os` / `osVersion`
+### `os` / `osVersion` {#os--osversion}
 
 <Option type="string" required="No">
 
 Sistema operativo para sesiones de navegador en proveedores en la nube. Los valores son nativos del proveedor y se transmiten sin cambios; consulta [Valores del sistema operativo](./cloud-providers#operating-system-values).
 
 </Option>
-### `headless`
+### `headless` {#headless}
 
 <Option type="boolean" default="true" required="No">
 
 Ejecuta el navegador en modo headless (sin ventana visible). Establécelo en `false` para ver el navegador.
 
 </Option>
-### `windowWidth`
+### `windowWidth` {#windowwidth}
 
 <Option type="number" default="1280" required="No">
 
@@ -102,7 +102,7 @@ Ejecuta el navegador en modo headless (sin ventana visible). Establécelo en `fa
 Ancho inicial de la ventana del navegador en píxeles.
 
 </Option>
-### `windowHeight`
+### `windowHeight` {#windowheight}
 
 <Option type="number" default="800" required="No">
 
@@ -111,32 +111,32 @@ Ancho inicial de la ventana del navegador en píxeles.
 Alto inicial de la ventana del navegador en píxeles.
 
 </Option>
-### `navigationUrl`
+### `navigationUrl` {#navigationurl}
 
 <Option type="string" required="No">
 
 URL a la que navegar inmediatamente después de iniciar el navegador. Es más eficiente que llamar a `start_session` y luego a `navigate` por separado.
 
 </Option>
-### `attach`
+### `attach` {#attach}
 
 <Option type="boolean" default="false" required="No">
 
 Se conecta a una instancia de Chrome existente en lugar de iniciar una nueva. Úsalo después de `launch_chrome` para conectarte mediante CDP.
 
 </Option>
-### `attachConfig`
+### `attachConfig` {#attachconfig}
 
 <Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="No">
 
 Configuración de conexión de depuración remota de Chrome. Solo se aplica cuando `attach: true`.
 
 </Option>
-## Opciones de sesión móvil
+## Opciones de sesión móvil {#mobile-session-options}
 
 Opciones para sesiones con `platform: "ios"` o `platform: "android"`.
 
-### `deviceName`
+### `deviceName` {#devicename}
 
 <Option type="string" required="Yes (for mobile platforms)">
 
@@ -148,21 +148,21 @@ Nombre del dispositivo, simulador o emulador.
 -   Dispositivo real: el nombre del dispositivo tal como se muestra en tu sistema
 
 </Option>
-### `platformVersion`
+### `platformVersion` {#platformversion}
 
 <Option type="string" required="No">
 
 Versión del sistema operativo del dispositivo/simulador/emulador (p. ej., `"18.0"` para iOS, `"14"` para Android).
 
 </Option>
-### `automationName`
+### `automationName` {#automationname}
 
 <Option type={`"XCUITest" | "UiAutomator2"`} required="No">
 
 Driver de automatización. De forma predeterminada es `XCUITest` para iOS y `UiAutomator2` para Android.
 
 </Option>
-### `udid`
+### `udid` {#udid}
 
 <Option type="string" required="No (Required for real iOS devices)">
 
@@ -173,7 +173,7 @@ Identificador único del dispositivo (Unique Device Identifier). Obligatorio par
 -   **Android:** Ejecuta `adb devices` en la terminal
 
 </Option>
-### `appPath`
+### `appPath` {#apppath}
 
 <Option type="string" required="No">
 
@@ -187,14 +187,14 @@ Ruta al archivo de la aplicación que se va a instalar e iniciar.
 Se debe proporcionar `appPath`, o bien `noReset: true` para conectarse a una aplicación que ya se está ejecutando.
 
 </Option>
-### `app`
+### `app` {#app}
 
 <Option type="string" required="No">
 
 URL de la aplicación en el proveedor en la nube (`bs://...` para BrowserStack, `storage:filename=` para Sauce Labs, `lt://...` para TestMu, app_url de TestingBot, `cloud:<name>` para Digital.ai) o `customId`. Se usa en lugar de `appPath` para sesiones móviles en la nube.
 
 </Option>
-### `appWaitActivity`
+### `appWaitActivity` {#appwaitactivity}
 
 <Option type="string" required="No (Android only)">
 
@@ -203,9 +203,9 @@ Activity que se debe esperar al iniciar la aplicación. Si no se especifica, se 
 **Ejemplo:** `"com.example.app.MainActivity"`
 
 </Option>
-### Opciones de estado de sesión
+### Opciones de estado de sesión {#session-state-options}
 
-#### `noReset`
+#### `noReset` {#noreset}
 
 <Option type="boolean" required="No">
 
@@ -215,7 +215,7 @@ Conserva el estado de la aplicación entre sesiones. Cuando es `true`:
 -   Se puede usar sin `appPath` para conectarse a una aplicación que ya se está ejecutando
 
 </Option>
-#### `fullReset`
+#### `fullReset` {#fullreset}
 
 <Option type="boolean" required="No">
 
@@ -226,18 +226,18 @@ Restablece completamente la aplicación antes de la sesión:
 Establece `fullReset: false` con `noReset: true` para conservar por completo el estado de la aplicación.
 
 </Option>
-### Tiempo de espera de la sesión
+### Tiempo de espera de la sesión {#session-timeout}
 
-#### `newCommandTimeout`
+#### `newCommandTimeout` {#newcommandtimeout}
 
 <Option type="number" default="300" required="No">
 
 Cuánto tiempo (en segundos) esperará Appium un nuevo comando antes de finalizar la sesión. Auméntalo para sesiones de depuración más largas.
 
 </Option>
-### Gestión automática
+### Gestión automática {#automatic-handling}
 
-#### `autoGrantPermissions`
+#### `autoGrantPermissions` {#autograntpermissions}
 
 <Option type="boolean" default="true" required="No">
 
@@ -248,21 +248,21 @@ Esta opción afecta principalmente a Android. Los permisos de iOS deben gestiona
 :::
 
 </Option>
-#### `autoAcceptAlerts`
+#### `autoAcceptAlerts` {#autoacceptalerts}
 
 <Option type="boolean" default="true" required="No">
 
 Acepta automáticamente las alertas del sistema (diálogos) durante la automatización ("¿Permitir notificaciones?", etc.).
 
 </Option>
-#### `autoDismissAlerts`
+#### `autoDismissAlerts` {#autodismissalerts}
 
 <Option type="boolean" default="false" required="No">
 
 Descarta las alertas del sistema en lugar de aceptarlas. Tiene prioridad sobre `autoAcceptAlerts` cuando es `true`.
 
 </Option>
-### Conexión con el servidor Appium
+### Conexión con el servidor Appium {#appium-server-connection}
 
 Sobrescribe la conexión con el servidor Appium por sesión usando `appiumConfig`:
 
@@ -275,36 +275,36 @@ start_session({
 })
 ```
 
-#### `appiumConfig`
+#### `appiumConfig` {#appiumconfig}
 
 <Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
 Conexión con el servidor Appium. De forma predeterminada usa las variables de entorno `APPIUM_*`, o `{ host: "127.0.0.1", port: 4723, path: "/" }` cuando no están definidas.
 
 </Option>
-## Opciones de sesión de Electron
+## Opciones de sesión de Electron {#electron-session-options}
 
 Opciones para sesiones con `platform: "electron"`. Electron solo se ejecuta localmente (`provider: "local"`), y el servidor gestiona su ciclo de vida: las sesiones de Electron no se pueden adjuntar y `close_session` no puede desconectarlas.
 
 Indica a la sesión la aplicación con `electronRootDir`, o con `capabilities` que contengan `wdio:electronServiceOptions` con `appBinaryPath` o `appEntryPoint`.
 
-### `electronRootDir`
+### `electronRootDir` {#electronrootdir}
 
 <Option type="string" required="Conditional">
 
 Raíz del proyecto utilizada para descubrir la configuración de Electron Builder o Forge. Obligatorio a menos que `capabilities` establezca `wdio:electronServiceOptions` con `appBinaryPath` o `appEntryPoint`.
 
 </Option>
-### `electronDeeplinkScheme`
+### `electronDeeplinkScheme` {#electrondeeplinkscheme}
 
 <Option type="string" required="No">
 
 Esquema URI sin los dos puntos (por ejemplo, `myapp`) que utiliza `trigger_electron_deeplink`. Se almacena en minúsculas.
 
 </Option>
-## Opciones de proveedores en la nube
+## Opciones de proveedores en la nube {#cloud-provider-options}
 
-### Credenciales
+### Credenciales {#credentials}
 
 Cada proveedor en la nube requiere sus propias variables de entorno:
 
@@ -318,14 +318,14 @@ Cada proveedor en la nube requiere sus propias variables de entorno:
 
 Defínelas antes de iniciar el servidor MCP.
 
-### `region`
+### `region` {#region}
 
 <Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="No">
 
 Región del centro de datos de Sauce Labs. Se ignora para otros proveedores.
 
 </Option>
-### `tunnel`
+### `tunnel` {#tunnel}
 
 <Option type={`boolean | "external"`} default="false" required="No">
 
@@ -337,39 +337,39 @@ Habilita el enrutamiento mediante túnel local para sesiones en proveedores en l
 Antes de usar `true`, lee el recurso local-binary del proveedor (`wdio://browserstack/local-binary`, `wdio://saucelabs/local-binary`, `wdio://testmu/local-binary` o `wdio://testingbot/local-binary`) para obtener instrucciones de configuración específicas para tu sistema operativo y arquitectura.
 
 </Option>
-### `tunnelName`
+### `tunnelName` {#tunnelname}
 
 <Option type="string" required="No">
 
 Nombre identificador del túnel. Obligatorio cuando `tunnel: "external"` para coincidir con el túnel en ejecución. Cuando `tunnel: true`, se genera automáticamente un nombre único si no se proporciona.
 
 </Option>
-### `reporting`
+### `reporting` {#reporting}
 
 <Option type={`{ project?: string; build?: string; session?: string }`} required="No">
 
 Etiquetas de sesión del proveedor en la nube visibles en el panel del proveedor. Funciona de forma idéntica en BrowserStack, Sauce Labs, TestMu y TestingBot. Digital.ai usa la etiqueta de sesión, o la etiqueta de proyecto cuando no se define ninguna, como nombre de la prueba; `build` no se envía.
 
 </Option>
-### `trace`
+### `trace` {#trace}
 
 <Option type="boolean" default="false" required="No">
 
 Habilita la grabación de trazas. Cuando la sesión se cierra, o un `start_session` posterior la reemplaza, el servidor escribe un zip compatible con Playwright en `.trace/` dentro del directorio de trabajo, con el nombre `<timestamp>-<id8>.zip`. `<timestamp>` es la hora ISO con `:` y `.` reemplazados por `-`, y `<id8>` son los primeros ocho caracteres del ID de sesión. Consulta [Visualización de trazas](#viewing-traces).
 
 </Option>
-## Opciones de detección de elementos
+## Opciones de detección de elementos {#element-detection-options}
 
 Opciones para la herramienta `get_elements`.
 
-### `inViewportOnly`
+### `inViewportOnly` {#inviewportonly}
 
 <Option type="boolean" default="false" required="No">
 
 Devuelve solo los elementos visibles en el viewport actual. Establécelo en `true` para reducir los resultados en páginas largas.
 
 </Option>
-### `includeContainers`
+### `includeContainers` {#includecontainers}
 
 <Option type="boolean" default="false" required="No">
 
@@ -380,23 +380,23 @@ Incluye elementos contenedores/de diseño en los resultados:
 **Contenedores de iOS:** `View`, `StackView`, `CollectionView`, `ScrollView`, `TableView`
 
 </Option>
-### `includeBounds`
+### `includeBounds` {#includebounds}
 
 <Option type="boolean" default="false" required="No">
 
 Incluye las coordenadas del cuadro delimitador del elemento (x, y, ancho, alto) en la respuesta.
 
 </Option>
-### Paginación
+### Paginación {#pagination}
 
-#### `limit`
+#### `limit` {#limit}
 
 <Option type="number" default="0 (unlimited)" required="No">
 
 Número máximo de elementos a devolver.
 
 </Option>
-#### `offset`
+#### `offset` {#offset}
 
 <Option type="number" default="0" required="No">
 
@@ -408,25 +408,25 @@ Get elements with limit 20 and offset 20
 ```
 
 </Option>
-## Opciones del árbol de accesibilidad
+## Opciones del árbol de accesibilidad {#accessibility-tree-options}
 
 Opciones para la herramienta `get_accessibility_tree`, que solo aparece para sesiones de Electron. Los navegadores usan `snapshot`.
 
-### `limit`
+### `limit` {#limit-1}
 
 <Option type="number" default="0 (unlimited)" required="No">
 
 Número máximo de nodos a devolver.
 
 </Option>
-### `offset`
+### `offset` {#offset-1}
 
 <Option type="number" default="0" required="No">
 
 Número de nodos que se omiten para la paginación.
 
 </Option>
-### `roles`
+### `roles` {#roles}
 
 <Option type="string[]" default="All roles" required="No">
 
@@ -440,7 +440,7 @@ Get accessibility tree filtered to button and link roles
 ```
 
 </Option>
-## Captura de pantalla
+## Captura de pantalla {#screenshot}
 
 La herramienta `get_screenshot` no acepta parámetros. Las capturas de pantalla se procesan automáticamente:
 
@@ -450,7 +450,7 @@ La herramienta `get_screenshot` no acepta parámetros. Las capturas de pantalla 
 | Tamaño máximo       | 1MB      | Las imágenes se comprimen para quedar por debajo de 1MB |
 | Formato             | PNG/JPEG | PNG con compresión máxima; JPEG si es necesario por tamaño |
 
-## Visualización de trazas
+## Visualización de trazas {#viewing-traces}
 
 `wdio-show-trace` es un ejecutable (bin) del paquete `@wdio/mcp`. Sirve un zip de trazas en un puerto local y lo abre en el visor de trazas en [player.vibium.dev](https://player.vibium.dev).
 
@@ -464,9 +464,9 @@ npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
 
 Sin una ruta, abre el `.zip` más reciente en `./.trace` según la fecha de modificación. Pulsa Ctrl+C para detener el servidor.
 
-## Comportamiento de la sesión
+## Comportamiento de la sesión {#session-behavior}
 
-### Tipos de sesión
+### Tipos de sesión {#session-types}
 
 | Tipo       | Descripción                   | Desconexión automática                   |
 | ---------- | ----------------------------- | ---------------------------------------- |
@@ -475,7 +475,7 @@ Sin una ruta, abre el `.zip` más reciente en `./.trace` según la fecha de modi
 | `ios`      | Sesión de aplicación iOS      | Sí (si `noReset: true` o no hay `appPath`) |
 | `android`  | Sesión de aplicación Android  | Sí (si `noReset: true` o no hay `appPath`) |
 
-### Sesiones con nombre
+### Sesiones con nombre {#named-sessions}
 
 El servidor puede ejecutar varias sesiones a la vez. Cada sesión tiene un ID de sesión y también puede tener un nombre.
 
@@ -492,7 +492,7 @@ start_session({ name: "admin", onExisting: "keep", platform: "browser", browser:
 snapshot({ session: "admin" })
 ```
 
-### Desconectar frente a cerrar
+### Desconectar frente a cerrar {#detach-vs-close}
 
 | Acción          | `detach: false` (Cerrar)              | `detach: true` (Desconectar)                      |
 | --------------- | ------------------------------------- | ------------------------------------------------- |
@@ -500,23 +500,23 @@ snapshot({ session: "admin" })
 | App móvil       | Finaliza la aplicación                | Mantiene la aplicación en ejecución en su estado actual |
 | Caso de uso     | Empezar desde cero en la siguiente sesión | Conservar el estado, inspección manual        |
 
-## Consideraciones de rendimiento
+## Consideraciones de rendimiento {#performance-considerations}
 
-### Automatización de navegador
+### Automatización de navegador {#browser-automation}
 
 -   **El modo headless** es más rápido, pero no renderiza los elementos visuales
 -   **Los tamaños de ventana más pequeños** reducen el tiempo de captura de pantalla
 -   **La detección de elementos** está optimizada con una única ejecución de script
 -   **La optimización de capturas de pantalla** mantiene las imágenes por debajo de 1MB para un procesamiento eficiente
 
-### Automatización móvil
+### Automatización móvil {#mobile-automation}
 
 -   **El análisis del código fuente XML de la página** usa solo 2 llamadas HTTP (frente a más de 600 con las consultas de elementos tradicionales)
 -   **Los selectores Accessibility ID** son los más rápidos y fiables
 -   **Los selectores XPath** son los más lentos; úsalos solo como último recurso
 -   **La paginación** (`limit` y `offset`) reduce el uso de tokens en pantallas con muchos elementos
 
-### Consejos sobre el uso de tokens
+### Consejos sobre el uso de tokens {#token-usage-tips}
 
 | Ajuste                     | Impacto                                                          |
 | -------------------------- | ---------------------------------------------------------------- |
@@ -525,11 +525,11 @@ snapshot({ session: "admin" })
 | `includeBounds: false`     | Omite los datos x/y/ancho/alto                                   |
 | `limit` con paginación     | Procesa los elementos por lotes en lugar de todos a la vez       |
 
-## Configuración del servidor Appium
+## Configuración del servidor Appium {#appium-server-setup}
 
 Antes de usar la automatización móvil, asegúrate de que Appium esté configurado correctamente.
 
-### Configuración básica
+### Configuración básica {#basic-setup}
 
 ```sh
 # Instalar Appium globalmente
@@ -543,7 +543,7 @@ appium driver install uiautomator2  # Android
 appium
 ```
 
-### Configuración personalizada del servidor
+### Configuración personalizada del servidor {#custom-server-configuration}
 
 ```sh
 # Iniciar con host y puerto personalizados
@@ -556,7 +556,7 @@ appium --log-level debug
 appium --base-path /wd/hub
 ```
 
-### Verificar la instalación
+### Verificar la instalación {#verify-installation}
 
 ```sh
 # Comprobar los drivers instalados
@@ -569,28 +569,28 @@ appium --version
 curl http://localhost:4723/status
 ```
 
-## Solución de problemas de configuración
+## Solución de problemas de configuración {#troubleshooting-configuration}
 
-### El servidor MCP no se inicia
+### El servidor MCP no se inicia {#mcp-server-not-starting}
 
 1. Verifica que npm/npx esté instalado: `npm --version`
 2. Intenta ejecutarlo manualmente: `npx @wdio/mcp`
 3. Revisa los registros de tu harness en busca de errores
 
-### Problemas de conexión con Appium
+### Problemas de conexión con Appium {#appium-connection-issues}
 
 1. Verifica que Appium se esté ejecutando: `curl http://localhost:4723/status`
 2. Comprueba que `appiumConfig` en `start_session` coincida con la configuración del servidor Appium
 3. Asegúrate de que el firewall permita conexiones en el puerto de Appium
 
-### La sesión no se inicia
+### La sesión no se inicia {#session-wont-start}
 
 1. **Navegador:** asegúrate de que el navegador de destino esté instalado
 2. **iOS:** verifica que Xcode y los simuladores estén disponibles
 3. **Android:** comprueba `ANDROID_HOME` y que el emulador se esté ejecutando
 4. Revisa los registros del servidor Appium para obtener mensajes de error detallados
 
-### Tiempos de espera de sesión
+### Tiempos de espera de sesión {#session-timeouts}
 
 Si las sesiones agotan el tiempo de espera durante la depuración:
 1. Aumenta `newCommandTimeout` al iniciar la sesión

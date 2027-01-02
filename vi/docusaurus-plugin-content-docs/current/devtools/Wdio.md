@@ -6,7 +6,7 @@ description: "Cài đặt và cấu hình dịch vụ WebdriverIO DevTools để
 
 Một dịch vụ WebdriverIO dùng để gỡ lỗi các bài kiểm thử WebdriverIO: một dashboard trực tiếp và các tệp trace có thể phát lại, kèm ảnh chụp màn hình của từng bước, cùng với DOM, các yêu cầu mạng và console trong trình duyệt, hoặc cây phần tử trong các ứng dụng Appium native. Dịch vụ này cũng ghi lại screencast của mỗi phiên và cho phép chạy lại một bài kiểm thử riêng lẻ từ dashboard.
 
-## Cài đặt
+## Cài đặt {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 Yêu cầu Node.js 22.23.4+, 24.22.1+ hoặc 26.15.1+, cùng với WebdriverIO v9.
 
-## Cách sử dụng
+## Cách sử dụng {#usage}
 
-### Test Runner
+### Test Runner {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### Standalone
+### Standalone {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 Yêu cầu một phiên trình duyệt có WebDriver BiDi (Chrome 114+, Firefox 130+), được WebdriverIO tự động bật. Các phiên Appium bỏ qua việc ghi lại trang cần đến nó; hãy đặt `'wdio:enforceWebDriverClassic': true` trong một khối capability của Appium (xem [Kiểm thử di động](/docs/devtools/mobile)).
 
-## Tùy chọn của dịch vụ
+## Tùy chọn của dịch vụ {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Các giá trị được thay bằng `••••` trong mọi thứ mà dashboard và trace nhận được, bên cạnh các mật khẩu đã gõ mà `maskInputs` che đi: các hàng lệnh, console, mạng, DOM, mã nguồn. `{ env: 'NAME' }` đọc giá trị từ biến đó khi khởi động; giá trị dưới 4 ký tự sẽ bị bỏ qua kèm cảnh báo ([xem Che thông tin bí mật](/docs/devtools/dashboard#secret-redaction)) |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Dành cho chế độ trace và telemetry; bị bỏ qua kèm cảnh báo ở chế độ live. Đẩy các manifest của lần chạy này lên OpenTelemetry khi kết thúc lần chạy, thông qua peer tùy chọn `@wdio/opentelemetry`. `pushTimeoutMs` là thời gian lần chạy chờ việc đẩy hoàn tất (mặc định `30000`). Xem [OpenTelemetry](/docs/devtools/opentelemetry). |
 
-## Cây kiểm thử
+## Cây kiểm thử {#test-tree}
 
 Thanh bên liệt kê các suite và bài kiểm thử của mỗi spec (các scenario và step của mỗi feature Cucumber) trong khi chúng chạy, giống nhau trên cả WebdriverIO 9 và 10.
 
 - **Chạy lại (Retries).** Một bài kiểm thử được chạy lại chỉ chiếm một hàng. Lần thử tiếp theo sẽ thay thế lần thất bại ngay tại chỗ, và hàng đó hiển thị kết quả của lần thử cuối cùng kèm số lần chạy lại; với một scenario Cucumber được chạy lại bằng `cucumberOpts.retry`, số lần chạy lại được hiển thị trên scenario. Lần thử thất bại vẫn được ghi lại, nên các giá trị `tracePolicy` có xét đến việc chạy lại vẫn nhìn thấy nó.
 - **Hook Cucumber thất bại.** Một hook không làm thất bại step nào, nên một `BeforeAll` hoặc `AfterAll` thất bại sẽ hiển thị dưới dạng một hàng thất bại của feature tương ứng (một `AfterAll` nằm bên dưới các scenario), và một `Before` hoặc `After` thất bại sẽ hiển thị dưới dạng một hàng thất bại của scenario tương ứng, kèm theo lỗi của hook. Mỗi hook thất bại là một hàng riêng, được đặt tên theo vị trí của nó trong số các hook cùng loại trên cùng feature hoặc scenario, bất kể các hook đó đạt hay thất bại: hook `After` thứ hai là `After #2` ngay cả khi hook đầu tiên đạt. Khi một scenario được chạy lại, các hook thất bại của lần thử trước sẽ rời khỏi cây cùng với phần còn lại của lần thử đó. Hook của Mocha và Jasmine được để cho framework tự báo cáo.
 
-## Snapshot lúc chạy
+## Snapshot lúc chạy {#runtime-snapshot}
 
 Dịch vụ thêm lệnh `browser.getSnapshot()` trả về một cây accessibility mà AI có thể đọc được của trang hiện tại (`text`) cùng với một map `elements` từ các ref ngắn (`e1`, `e2`, …) tới các selector:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 Lệnh này đọc trực tiếp trang đang chạy, không có chi phí của chế độ trace. Các locator của nó luôn dùng CSS / XPath di động, nên một locator dạng văn bản có thể khác với locator theo cú pháp WebdriverIO mà tab A11y của trình phát trace hiển thị.
 
-## Bắt đầu
+## Bắt đầu {#getting-started}
 
 1. Chạy các bài kiểm thử WebdriverIO của bạn
 2. DevTools UI tự động mở trong một cửa sổ trình duyệt bên ngoài
@@ -96,7 +96,7 @@ Lệnh này đọc trực tiếp trang đang chạy, không có chi phí của c
 6. Nhấn nút stop bất cứ lúc nào để dừng các bài kiểm thử đang chạy
 7. Khám phá các hành động, metadata, log console và mã nguồn trong các tab của workbench
 
-## Tính năng
+## Tính năng {#features}
 
 Tìm hiểu chi tiết các tính năng của WebDriverIO DevTools:
 
@@ -110,19 +110,19 @@ Tìm hiểu chi tiết các tính năng của WebDriverIO DevTools:
 - **[Screencast phiên](/docs/devtools/wdio/screencast)** - Tự động ghi video các phiên trình duyệt
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** - Cách ghi không giao diện tạo ra một artifact `trace.zip` di động (không có cửa sổ UI); hỗ trợ các định dạng đầu ra `zip` và `ndjson-directory`, độ chi tiết theo phiên/spec/bài kiểm thử, các chính sách lưu giữ có xét đến việc chạy lại, và `filmstrip` dày đặc tùy chọn, tất cả đều xem được trong trình phát chính thức `show-trace`. `DEVTOOLS_CAPTURE_TIMING=1` báo cáo thời gian ghi được dùng vào đâu; xem [Đo chi phí ghi](/docs/devtools/wdio/trace-mode#measuring-capture-cost)
 
-## Trình phát Trace
+## Trình phát Trace {#trace-player}
 
 Một trace được ghi với `mode: 'trace'` sẽ mở trong trình phát chính thức `show-trace` (`npx show-trace path/to/trace.zip`) — du hành thời gian trên DOM, tab A11y và lớp phủ phần tử chọn locator, tab Transcript với Copy-for-LLM, các tab Errors / Console / Network / Source, và một dòng thời gian có thể tua (filmstrip dày đặc, lồng Scenario → Step của Cucumber).
 
 Xem trang **[Trình phát Trace](/docs/devtools/trace-player)** để có hướng dẫn đầy đủ và các trình xem tương thích khác.
 
-## Báo cáo Allure
+## Báo cáo Allure {#allure-reporting}
 
 Khi có `@wdio/allure-reporter` trong cấu hình, các artifact của chế độ trace (tệp trace zip, cùng ảnh chụp màn hình và video cho mỗi bài kiểm thử khi `traceGranularity: 'test'`) sẽ tự động được đính kèm vào báo cáo Allure, và `emitArtifactsManifest` được tự động bật.
 
 Xem **[Tích hợp Allure](/docs/devtools/allure)** để biết chi tiết về tệp đính kèm và các tùy chọn ẩn step của reporter.
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 Đặt `otel` để đẩy mỗi lần thử kiểm thử lên một backend OpenTelemetry dưới dạng một span khi lần chạy kết thúc. Tính năng này cần cài đặt `@wdio/opentelemetry` (một peer tùy chọn) và hoạt động ở chế độ trace và telemetry.
 

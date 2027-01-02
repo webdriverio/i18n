@@ -6,17 +6,17 @@ description: "Используйте методы save и check визуальн
 
 Следующие методы добавляются к глобальному объекту WebdriverIO [`browser`](/docs/api/browser).
 
-## Методы сохранения
+## Методы сохранения {#save-methods}
 
 :::info СОВЕТ
 Используйте методы сохранения только тогда, когда вы **не** хотите сравнивать экраны, а хотите лишь получить скриншот элемента или экрана.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 Сохраняет изображение элемента.
 
-#### Использование
+#### Использование {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support}
 
 - Десктопные браузеры
 - Мобильные браузеры
 - Мобильные гибридные приложения
 - Мобильные нативные приложения
 
-#### Параметры
+#### Параметры {#parameters}
 
 -   **`element`:**
     -   **Обязательный:** Да
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сохранения](./method-options#save-options)
 
-#### Результат:
+#### Результат: {#output}
 
 См. страницу [Результаты тестов](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 Сохраняет изображение области просмотра (viewport).
 
-#### Использование
+#### Использование {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support-1}
 
 - Десктопные браузеры
 - Мобильные браузеры
 - Мобильные гибридные приложения
 - Мобильные нативные приложения
 
-#### Параметры
+#### Параметры {#parameters-1}
 -   **`tag`:**
     -   **Обязательный:** Да
     -   **Тип:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сохранения](./method-options#save-options)
 
-#### Результат:
+#### Результат: {#output-1}
 
 См. страницу [Результаты тестов](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### Использование
+#### Использование {#usage-2}
 
 Сохраняет изображение всего экрана.
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support-2}
 
 - Десктопные браузеры
 - Мобильные браузеры
 
-#### Параметры
+#### Параметры {#parameters-2}
 -   **`tag`:**
     -   **Обязательный:** Да
     -   **Тип:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сохранения](./method-options#save-options)
 
-#### Результат:
+#### Результат: {#output-2}
 
 См. страницу [Результаты тестов](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 Сохраняет изображение всего экрана с линиями и точками, отображающими порядок перехода по клавише Tab.
 
-#### Использование
+#### Использование {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support-3}
 
 - Десктопные браузеры
 
-#### Параметры
+#### Параметры {#parameters-3}
 -   **`tag`:**
     -   **Обязательный:** Да
     -   **Тип:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сохранения](./method-options#save-options)
 
-#### Результат:
+#### Результат: {#output-3}
 
 См. страницу [Результаты тестов](./test-output#savescreenelementfullpagescreen).
 
-## Методы проверки
+## Методы проверки {#check-methods}
 
 :::info СОВЕТ
 При первом использовании методов `check` вы увидите в логах приведённое ниже предупреждение. Это означает, что вам не нужно комбинировать методы `save` и `check`, если вы хотите создать эталонное изображение.
@@ -174,11 +174,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 Сравнивает изображение элемента с эталонным изображением.
 
-#### Использование
+#### Использование {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support-4}
 
 - Десктопные браузеры
 - Мобильные браузеры
 - Мобильные гибридные приложения
 - Мобильные нативные приложения
 
-#### Параметры
+#### Параметры {#parameters-4}
 -   **`element`:**
     -   **Обязательный:** Да
     -   **Тип:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сравнения/проверки](./method-options#compare-check-options)
 
-#### Результат:
+#### Результат: {#output-4}
 
 См. страницу [Результаты тестов](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 Сравнивает изображение области просмотра (viewport) с эталонным изображением.
 
-#### Использование
+#### Использование {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support-5}
 
 - Десктопные браузеры
 - Мобильные браузеры
 - Мобильные гибридные приложения
 - Мобильные нативные приложения
 
-#### Параметры
+#### Параметры {#parameters-5}
 -   **`tag`:**
     -   **Обязательный:** Да
     -   **Тип:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сравнения/проверки](./method-options#compare-check-options)
 
-#### Результат:
+#### Результат: {#output-5}
 
 См. страницу [Результаты тестов](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 Сравнивает изображение всего экрана с эталонным изображением.
 
-#### Использование
+#### Использование {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support-6}
 
 - Десктопные браузеры
 - Мобильные браузеры
 
-#### Параметры
+#### Параметры {#parameters-6}
 -   **`tag`:**
     -   **Обязательный:** Да
     -   **Тип:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сравнения/проверки](./method-options#compare-check-options)
 
-#### Результат:
+#### Результат: {#output-6}
 
 См. страницу [Результаты тестов](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 Сравнивает изображение всего экрана с линиями и точками, отображающими порядок перехода по клавише Tab, с эталонным изображением.
 
-#### Использование
+#### Использование {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### Поддержка
+#### Поддержка {#support-7}
 
 - Десктопные браузеры
 
-#### Параметры
+#### Параметры {#parameters-7}
 -   **`tag`:**
     -   **Обязательный:** Да
     -   **Тип:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **Обязательный:** Нет
     -   **Тип:** объект опций, см. [Опции сравнения/проверки](./method-options#compare-check-options)
 
-#### Результат:
+#### Результат: {#output-7}
 
 См. страницу [Результаты тестов](./test-output#checkscreenelementfullpagescreen).

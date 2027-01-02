@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Consultez [Fichier de configuration](/docs/configurationfile) pour découvrir toutes les options de `wdio.conf.ts`.
 
-## Commandes
+## Commandes {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Chaque commande affiche ses propres options avec `--help`, par exemple `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 La commande `config` lance l'assistant de configuration et crée un fichier `wdio.conf.ts` (ou `wdio.conf.js`) en fonction de vos réponses.
 
@@ -94,7 +94,7 @@ L'assistant installe les packages avec le gestionnaire de packages qui l'exécut
 
 `npx wdio config --help` liste les flags de l'assistant et les valeurs qu'ils acceptent. Un flag correspondant à une question que l'assistant ne pose pas pour votre configuration provoque une erreur, tout comme une valeur qu'il ne propose pas. Consultez [Répondre à l'assistant avec des flags](/docs/gettingstarted#answer-the-wizard-with-flags) pour des exemples.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > C'est la commande par défaut pour exécuter votre configuration.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` remplace le paramètre [`tsConfigPath`](/docs/configurationfile) de votre configuration. Consultez [TypeScript](/docs/typescript) pour savoir comment WebdriverIO compile vos specs avec `tsx`.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 La commande `install` ajoute un reporter, un service, un framework, un plugin ou un runner à un projet existant. Elle installe le package, l'ajoute à votre `package.json` et met à jour votre fichier de configuration.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` affiche tous les packages pris en charge avec leur nom npm.
 
-#### Liste des services pris en charge
+#### Liste des services pris en charge {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Liste des reporters pris en charge
+#### Liste des reporters pris en charge {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Liste des frameworks pris en charge
+#### Liste des frameworks pris en charge {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Liste des plugins et runners pris en charge
+#### Liste des plugins et runners pris en charge {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 La commande `repl` démarre une session WebDriver et ouvre une invite interactive dans laquelle vous exécutez des commandes WebdriverIO. Utilisez-la pour tester des sélecteurs et des commandes sans écrire de spec. Consultez [Interface REPL](/docs/repl) pour en savoir plus.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 La commande `session` pilote un navigateur, une application mobile ou une application de bureau depuis le shell, une commande par appel. Elle est conçue pour les agents de code : ils ouvrent une session, prennent des snapshots, cliquent et saisissent du texte, puis exportent ce qu'ils ont fait sous forme de test. Consultez [wdio session](/docs/session) pour le workflow et [Commandes wdio session](/docs/session-commands) pour toutes les actions.
 
@@ -279,7 +279,7 @@ La commande `session` pilote un navigateur, une application mobile ou une applic
 npx wdio session --help
 ```
 
-## Étapes suivantes
+## Étapes suivantes {#next-steps}
 
 - [Fichier de configuration](/docs/configurationfile) : toutes les options de `wdio.conf.ts`
 - [Premiers pas](/docs/gettingstarted) : configurer un projet avec l'assistant

@@ -14,7 +14,7 @@ TestLens offre une navigation intelligente dans le code entre l'interface DevToo
 
 Cette connexion fluide entre l'interface et le code accélère le débogage en éliminant la recherche manuelle dans le code lors de l'analyse des échecs de tests.
 
-## Démo
+## Démo {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

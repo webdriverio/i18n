@@ -6,7 +6,7 @@ description: "Porównaj sposoby korzystania z WebdriverIO, od surowych powiąza�
 
 WebdriverIO może być używany do różnych celów. Implementuje API protokołu WebDriver i może uruchamiać przeglądarkę w sposób zautomatyzowany. Framework został zaprojektowany do pracy w dowolnym środowisku i do wykonywania dowolnego rodzaju zadań. Jest niezależny od jakichkolwiek frameworków zewnętrznych i do działania wymaga jedynie Node.js.
 
-## Powiązania protokołu
+## Powiązania protokołu {#protocol-bindings}
 
 Do podstawowych interakcji z protokołem WebDriver WebdriverIO używa własnych powiązań protokołu opartych na pakiecie NPM [`webdriver`](https://www.npmjs.com/package/webdriver):
 
@@ -22,7 +22,7 @@ Więcej informacji na temat interfejsu pakietu `webdriver` znajdziesz w [Modules
 
 [WebdriverIO DevTools](/docs/devtools) nie jest protokołem automatyzacji. Jest to interfejs debugowania, który pozwala obserwować przebieg testów na żywo i odtwarzać ślady (traces) po ich zakończeniu.
 
-## Tryb samodzielny
+## Tryb samodzielny {#standalone-mode}
 
 Aby uprościć interakcję z protokołem WebDriver, pakiet `webdriverio` implementuje szereg komend zbudowanych na bazie protokołu (np. komendę [`dragAndDrop`](api/element/dragAndDrop)) oraz kluczowe koncepcje, takie jak [inteligentne selektory](selectors) czy [automatyczne oczekiwanie](autowait). Powyższy przykład można uprościć w następujący sposób:
 
@@ -36,7 +36,7 @@ Jeśli nie ustawiono żadnych konkretnych opcji, WebdriverIO zawsze spróbuje po
 
 Więcej informacji na temat interfejsów pakietu `webdriverio` znajdziesz w [Modules API](/docs/api/modules).
 
-## Testrunner WDIO
+## Testrunner WDIO {#the-wdio-testrunner}
 
 Głównym celem WebdriverIO są jednak testy end-to-end na dużą skalę. Dlatego zaimplementowaliśmy test runner, który pomaga zbudować niezawodny zestaw testów, łatwy do czytania i utrzymania.
 

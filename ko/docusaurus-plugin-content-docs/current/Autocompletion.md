@@ -3,7 +3,7 @@ id: autocompletion
 title: 자동 완성
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 자동 완성은 IDEA 및 WebStorm에서 별도의 설정 없이 작동합니다.
 
@@ -19,7 +19,7 @@ IntelliJ 플랫폼에서 표준 단축키 <kbd>⇧ + ⌥ + SPACE</kbd>를 사용
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code는 일반적으로 타입 지원이 자동으로 통합되어 있어 별도의 조치가 필요하지 않습니다.
 

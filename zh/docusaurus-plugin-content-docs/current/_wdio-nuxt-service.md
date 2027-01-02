@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 这个服务可以帮助您在使用 [Nuxt](https://nuxt.com/) 作为构建工具时启动应用程序。它会在启动测试之前使用您的 `nuxt.conf.js` 自动启动 Nuxt 服务器。
 
-## 安装
+## 安装 {#installation}
 
 如果您刚开始使用 WebdriverIO，可以使用配置向导来设置所有内容：
 
@@ -25,7 +25,7 @@ npm init wdio@latest .
 npm install wdio-nuxt-service --save-dev
 ```
 
-## 配置
+## 配置 {#configuration}
 
 要启用此服务，只需将其添加到 `wdio.conf.js` 文件中的 `services` 列表中，例如：
 
@@ -53,7 +53,7 @@ export const config = {
 };
 ```
 
-## 使用
+## 使用 {#usage}
 
 如果您的配置设置正确，该服务将设置 [`baseUrl`](https://webdriver.io/docs/configuration#baseurl) 选项指向您的应用程序。您可以通过 [`url`](https://webdriver.io/docs/api/browser/url) 命令导航到它，例如：
 
@@ -63,50 +63,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## 选项
+## 选项 {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 项目的根目录。
 
 类型：`string`<br />
 默认值：`process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 服务器启动前要加载的环境文件。
 
 类型：`string`<br />
 默认值：`.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 服务器要启动的主机名。
 
 类型：`string`<br />
 默认值：`localhost`
 
-### `port`
+### `port` {#port}
 
 服务器要启动的端口。
 
 类型：`number`<br />
 默认值：`process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 如果测试服务器应该在 https 上启动，则设置为 true（证书需要在 Nuxt 配置中配置）。
 
 类型：`boolean`<br />
 默认值：`false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 用于在 https 上启动服务器的 SSL 证书。
 
 类型：`string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 用于在 https 上启动服务器的 SSL 密钥。
 

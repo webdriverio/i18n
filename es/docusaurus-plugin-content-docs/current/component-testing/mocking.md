@@ -6,7 +6,7 @@ description: "Simula funciones, módulos y solicitudes de red en pruebas de comp
 
 Al escribir pruebas, es solo cuestión de tiempo antes de que necesites crear una versión "falsa" de un servicio interno o externo. Esto se conoce comúnmente como mocking. WebdriverIO proporciona funciones de utilidad para ayudarte. Puedes usar `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` para acceder a ellas. Consulta más información sobre las utilidades de mocking disponibles en la [documentación de la API](/docs/api/modules#wdiobrowser-runner).
 
-## Funciones
+## Funciones {#functions}
 
 Para validar si ciertos manejadores de funciones se llaman como parte de tus pruebas de componentes, el módulo `@wdio/browser-runner` exporta primitivas de mocking que puedes usar para comprobar si estas funciones han sido llamadas. Puedes importar estos métodos mediante:
 
@@ -100,13 +100,13 @@ WebdriverIO simplemente reexporta aquí [`@vitest/spy`](https://www.npmjs.com/pa
 
 Por supuesto, también puedes instalar e importar cualquier otro framework de espías, por ejemplo [SinonJS](https://sinonjs.org/), siempre que sea compatible con el entorno del navegador.
 
-## Módulos
+## Módulos {#modules}
 
 Simula módulos locales u observa bibliotecas de terceros que se invocan en algún otro código, lo que te permite probar argumentos, resultados o incluso redeclarar su implementación.
 
 Hay dos formas de simular funciones: creando una función mock para usar en el código de prueba, o escribiendo un mock manual para sobrescribir una dependencia de módulo.
 
-### Simular importaciones de archivos
+### Simular importaciones de archivos {#mocking-file-imports}
 
 Imaginemos que nuestro componente importa un método de utilidad desde un archivo para manejar un clic.
 
@@ -155,7 +155,7 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### Simular dependencias
+### Simular dependencias {#mocking-dependencies}
 
 Supongamos que tenemos una clase que obtiene usuarios de nuestra API. La clase usa [`axios`](https://github.com/axios/axios) para llamar a la API y luego devuelve el atributo data que contiene todos los usuarios:
 
@@ -205,7 +205,7 @@ describe('User API', () => {
 })
 ```
 
-## Parciales
+## Parciales {#partials}
 
 Se pueden simular subconjuntos de un módulo y el resto del módulo puede mantener su implementación real:
 
@@ -244,7 +244,7 @@ describe('partial mock', () => {
 })
 ```
 
-## Mocks manuales
+## Mocks manuales {#manual-mocks}
 
 Los mocks manuales se definen escribiendo un módulo en un subdirectorio `__mocks__/` (consulta también la opción `automockDir`). Si el módulo que estás simulando es un módulo de Node (por ejemplo: `lodash`), el mock debe colocarse en el directorio `__mocks__` y se simulará automáticamente. No es necesario llamar explícitamente a `mock('module_name')`.
 
@@ -270,7 +270,7 @@ import { unmock } from '@wdio/browser-runner'
 unmock('lodash')
 ```
 
-## Hoisting
+## Hoisting {#hoisting}
 
 Para que el mocking funcione en el navegador, WebdriverIO reescribe los archivos de prueba y eleva (hoisting) las llamadas a mock por encima de todo lo demás (consulta también [esta publicación de blog](https://www.coolcomputerclub.com/posts/jest-hoist-await/) sobre el problema del hoisting en Jest). Esto limita la forma en que puedes pasar variables al resolvedor del mock, por ejemplo:
 
@@ -304,7 +304,7 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## Solicitudes
+## Solicitudes {#requests}
 
 Si buscas simular solicitudes del navegador, por ejemplo llamadas a una API, dirígete a la sección [Request Mock and Spies](/docs/mocksandspies).
 

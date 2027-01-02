@@ -16,7 +16,7 @@ npx wdio session close
 
 Phiên có tên là `default`. Chỉ truyền `-s <name>` khi bạn cần hai phiên cùng lúc. Trang [targets](/docs/session/targets) điều khiển một ứng dụng thử nghiệm Expo trong cửa sổ Chrome có giao diện (headed) và trong cửa sổ Electron, cả hai đều ở kích thước desktop. Các lệnh Android và iOS cho cùng ứng dụng đó nằm trên trang này.
 
-## Cài đặt
+## Cài đặt {#install}
 
 `wdio session` là một phần của WebdriverIO CLI. `npx wdio` cài đặt package không có scope [`wdio`](https://www.npmjs.com/package/wdio) và chạy CLI đó. Bạn không cần tự cài đặt `@wdio/session`.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` kiểm tra Node.js, trình duyệt, Appium, các SDK và thông tin xác thực cloud. `doctor <target>` chỉ kiểm tra những gì target đó cần. Tiến trình thoát với mã 1 khi một bước kiểm tra thất bại.
 
-## Mở một trang và thao tác trên đó
+## Mở một trang và thao tác trên đó {#open-a-page-and-act-on-it}
 
 Mở Chrome ở chế độ headless (thêm `--headed` để hiển thị cửa sổ). `open` in ra các phần tử tương tác được của trang:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` và `open safari` nhận cùng một URL. Chrome, Firefox và Edge được tải xuống ở lần sử dụng đầu tiên nếu chưa được cài đặt. Safari cục bộ yêu cầu macOS. Safari trên cloud hoặc từ xa hoạt động từ bất kỳ máy chủ nào.
 
-### Android
+### Android {#android}
 
 Android và iOS chạy thông qua Appium 3. `doctor android` báo cáo server hoặc driver bị thiếu kèm lệnh cài đặt.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Desktop native: `open macos --bundle-id com.example.shop` và `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` và `open dioxus ./my-app` cần driver tương ứng có trong `PATH`. Trên Linux không có `DISPLAY` hoặc `WAYLAND_DISPLAY`, hãy cài đặt Xvfb hoặc weston.
 
-## Quan sát và ref
+## Quan sát và ref {#observation-and-refs}
 
 | Lệnh | Dùng cho |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Ref đến từ snapshot mới nhất. Sau khi điều hướng, hãy chụp snapshot lại. Một ref cũ sẽ thất bại với `REF_STALE`. Một ref không xác định sẽ thất bại với `REF_NOT_FOUND`.
 
-## `exec`
+## `exec` {#exec}
 
 `exec` chạy mã WebdriverIO. Luôn `await` các lệnh. `$` trả về một phần tử và ném lỗi khi phần tử đó không tồn tại. Không có chế độ đồng bộ (sync mode) và không có `browser.element`.
 
@@ -109,7 +109,7 @@ JS
 
 Đặt các assertion trong `exec` với `expect-webdriverio`. Dùng `visual check <tag>` (cần `@wdio/visual-service`) khi câu hỏi là màn hình trông như thế nào.
 
-## Xuất
+## Xuất {#export}
 
 `export` ghi một spec từ các bước đã được ghi lại. Các ref được thay thế bằng các selector ổn định.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` và `open safari` nhận cùng một URL. Các target khác, snapshot, `exec`, export và việc tạm dừng một lần chạy test được trình bày ở các trang riêng trong phần này.
 
-## Phần này
+## Phần này {#this-section}
 
 | Trang | Dùng cho |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Gỡ lỗi một bài test](/docs/session/debug) | `wdio run --debug=agent` và `wdio repl --session` |
 | [Lệnh](/docs/session-commands) | Mọi hành động và cờ |
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 | Thông báo | Cách xử lý |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Mã thoát: 0 thành công, 1 hành động thất bại, 2 sai cách sử dụng, 3 thiếu dependency hoặc thông tin xác thực, 4 không có phiên nào với tên đó.
 
-## Bước tiếp theo
+## Bước tiếp theo {#next-steps}
 
 - [Targets](/docs/session/targets) — mở trình duyệt, ứng dụng Android hoặc iOS, hoặc cửa sổ Electron
 - [WebdriverIO cho Coding Agent](/docs/ai-agents) — skill, tài liệu và quy tắc dự án

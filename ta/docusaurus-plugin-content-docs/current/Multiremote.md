@@ -19,7 +19,7 @@ MultiRemote உங்கள் அனைத்து சோதனைகளைய
 
 பெரும்பாலான multi-remote கட்டளைகள் முடிவுகளின் array-ஐத் திருப்பி அனுப்புகின்றன. முதல் முடிவு capability object-இல் முதலில் வரையறுக்கப்பட்ட capability-ஐக் குறிக்கிறது, இரண்டாவது முடிவு இரண்டாவது capability-ஐக் குறிக்கிறது, இப்படியே தொடரும். `mock()` ஒரு array-க்குப் பதிலாக `MultiRemoteMock`-ஐத் திருப்பி அனுப்புகிறது. [mock() எதைத் திருப்பி அனுப்புகிறது](#what-mock-returns) என்பதைப் பார்க்கவும்.
 
-## Standalone பயன்முறையைப் பயன்படுத்துதல்
+## Standalone பயன்முறையைப் பயன்படுத்துதல் {#using-standalone-mode}
 
 __standalone பயன்முறையில்__ ஒரு multi-remote instance-ஐ எவ்வாறு உருவாக்குவது என்பதற்கான எடுத்துக்காட்டு இங்கே:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## WDIO Testrunner-ஐப் பயன்படுத்துதல்
+## WDIO Testrunner-ஐப் பயன்படுத்துதல் {#using-wdio-testrunner}
 
 WDIO testrunner-இல் multi-remote-ஐப் பயன்படுத்த, உங்கள் `wdio.conf.js`-இல் `capabilities` object-ஐ (capabilities பட்டியலுக்குப் பதிலாக) உலாவிப் பெயர்களை key-களாகக் கொண்ட ஒரு object-ஆக வரையறுக்கவும்:
 
@@ -188,7 +188,7 @@ assert.true(
 
 பல உலாவிகள் ஒரே விஷயத்தை இணையாகச் செய்ய வேண்டுமா, அல்லது வெவ்வேறு விஷயங்களை ஒருங்கிணைந்து செய்ய வேண்டுமா என்பதைப் பொருட்படுத்தாமல், MultiRemote அவற்றைக் கட்டுப்படுத்துவதை எளிதாகவும் வசதியாகவும் ஆக்குகிறது.
 
-### `$` எதைத் திருப்பி அனுப்புகிறது
+### `$` எதைத் திருப்பி அனுப்புகிறது {#what--returns}
 
 ஒரு multi-remote உலாவியில், `$`, `custom$` மற்றும் `react$` ஒரு `MultiRemoteElement`-ஐத் திருப்பி அனுப்புகின்றன. ஒரு multi-remote element-இல், `shadow$`, `nextElement`, `previousElement` மற்றும் `parentElement` ஆகியவையும் ஒன்றைத் திருப்பி அனுப்புகின்றன. அதன் கட்டளைகள் ஒவ்வொரு instance-இலும் இயங்குகின்றன, மேலும் `getInstance` ஒரு உலாவியின் element-ஐத் தருகிறது.
 
@@ -200,7 +200,7 @@ await button.click()                                  // ஒவ்வொரு �
 await button.getInstance('myChromeBrowser').click()  // Chrome-இல் மட்டும் கிளிக் செய்கிறது
 ```
 
-### `$$` எதைத் திருப்பி அனுப்புகிறது
+### `$$` எதைத் திருப்பி அனுப்புகிறது {#what--returns-1}
 
 ஒரு multi-remote உலாவியில், `$$` ஒரு `MultiRemoteElementArray`-ஐத் திருப்பி அனுப்புகிறது. ஒவ்வொரு உள்ளீடும் அனைத்து instances-ஐயும் ஒரே நேரத்தில் அணுகும் ஒரு `MultiRemoteElement` ஆகும், மேலும் array தானே ஒரு சாதாரண `ElementArray` கொண்டிருக்கும் அதே தகவலைக் கொண்டுள்ளது. `custom$$`, `react$$` மற்றும், ஒரு multi-remote element-இல், `shadow$$` ஆகியவை அதே வகையான பட்டியலைத் திருப்பி அனுப்புகின்றன.
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // வரிசை எதுவாக �
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## browser object மூலம் strings பயன்படுத்தி உலாவி instances-ஐ அணுகுதல்
+## browser object மூலம் strings பயன்படுத்தி உலாவி instances-ஐ அணுகுதல் {#accessing-browser-instances-using-strings-via-the-browser-object}
 உலாவி instance-ஐ அவற்றின் global மாறிகள் (எ.கா. `myChromeBrowser`, `myFirefoxBrowser`) மூலம் அணுகுவதுடன், `browser` object மூலமாகவும் அணுகலாம், எ.கா. `browser["myChromeBrowser"]` அல்லது `browser["myFirefoxBrowser"]`. உங்கள் அனைத்து instances-இன் பட்டியலையும் `browser.instances` மூலம் பெறலாம். எந்த உலாவியிலும் செய்யக்கூடிய மீண்டும் பயன்படுத்தக்கூடிய சோதனைப் படிகளை எழுதும்போது இது குறிப்பாகப் பயனுள்ளதாக இருக்கும், எ.கா.:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Assertions
+## Assertions {#assertions}
 
 `expect` matchers multi-remote உலாவிகள், element-கள் மற்றும் mocks-ஐ ஆதரிக்கின்றன. இயல்பாக, ஒவ்வொரு instance-உம் எதிர்பார்க்கப்படும் மதிப்புடன் பொருந்த வேண்டும்:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 ஆதரிக்கப்படும் அனைத்து matchers மற்றும் தேவையான உள்ளமைவுக்கு, [expect-webdriverio multi-remote வழிகாட்டியைப்](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md) பார்க்கவும்.
 
-## ஒரு instance-ஐ அணுகுதல்
+## ஒரு instance-ஐ அணுகுதல் {#accessing-one-instance}
 
 Instance பெயர்கள் multi-remote உலாவியின் அல்லது multi-remote element-இன் properties அல்ல. `browser.myChromeBrowser` மற்றும் `elem.myChromeDriver` அமைக்கப்படுவதில்லை. `getInstance` மூலம் அமர்வைக் கேட்கவும், அல்லது `select` மூலம் multi-remote object-ஐச் சுருக்கவும்:
 

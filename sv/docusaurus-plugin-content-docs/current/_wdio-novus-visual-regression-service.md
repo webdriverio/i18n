@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Baserat på arbetet av Jan-André Zinser på [wdio-visual-regression-service](https://github.com/zinserjan/wdio-visual-regression-service) och [wdio-screenshot](https://github.com/zinserjan/wdio-screenshot)
 
-## Installation
+## Installation {#installation}
 
 Du kan installera wdio-novus-visual-regression-service via NPM som vanligt:
 
@@ -25,7 +25,7 @@ $ npm install wdio-novus-visual-regression-service --save-dev
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här.](https://webdriver.io/docs/gettingstarted)
 
-## Konfiguration
+## Konfiguration {#configuration}
 Konfigurera wdio-novus-visual-regression-service genom att lägga till `novus-visual-regression` i tjänstavsnittet i din WebdriverIO-konfiguration och definiera din önskade jämförelsestrategi i tjänstalternativen.
 
 ```js
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### Alternativ
+### Alternativ {#options}
 Under nyckeln `visualRegression` i din wdio.config.js kan du skicka ett konfigurationsobjekt med följande struktur:
 
 * **compare** `Object` <br />
@@ -85,10 +85,10 @@ vänta x millisekunder efter viewportändring. Det kan ta en stund för webbläs
 * **orientations** `String[] {landscape, portrait}`  ( standard: *[aktuell-orientering]* ) (**endast mobil**)<br />
     alla skärmdumpar kommer att tas i olika skärmorientering (t.ex. för responsiva designtester)
 
-### Jämförelsemetoder
+### Jämförelsemetoder {#compare-methods}
 wdio-novus-visual-regression-service möjliggör användning av olika metoder för skärmdumpsjämförelse.
 
-#### VisualRegressionCompare.LocalCompare
+#### VisualRegressionCompare.LocalCompare {#visualregressioncomparelocalcompare}
 Som namnet antyder tar *LocalCompare* skärmdumpar lokalt på din dator och jämför dem med tidigare körningar.
 
 Du kan skicka följande alternativ till konstruktören som objekt:
@@ -110,7 +110,7 @@ skicka in en sträng med värdet `nothing`, `colors` eller `antialiasing` för a
 
 För ett exempel på generering av skärmdumpsfilnamn beroende på det aktuella testnamnet, ta en titt på exempelkoden i [Konfiguration](#configuration).
 
-#### VisualRegressionCompare.SaveScreenshot
+#### VisualRegressionCompare.SaveScreenshot {#visualregressioncomparesavescreenshot}
 Denna metod är en förenklad variant av `VisualRegressionCompare.LocalCompare` för att endast ta skärmdumpar. Detta är ganska användbart när du bara vill skapa referensskärmdumpar och skriva över den tidigare utan att jämföra.
 
 Du kan skicka följande alternativ till konstruktören som objekt:
@@ -118,7 +118,7 @@ Du kan skicka följande alternativ till konstruktören som objekt:
 * **screenshotName** `Function` <br />
 skicka in en funktion som returnerar filnamnet för den aktuella skärmdumpen. Funktionen tar emot ett *context*-objekt som första parameter med all relevant information om kommandot.
 
-#### VisualRegressionCompare.Spectre
+#### VisualRegressionCompare.Spectre {#visualregressioncomparespectre}
 Denna metod används för att ladda upp skärmdumpar till webbapplikationen [Spectre](https://github.com/wearefriday/spectre).
 Spectre är ett användargränssnitt för visuell regressionstestning. Det lagrar skärmdumparna och jämför dem, vilket är ganska användbart för kontinuerlig integration.
 
@@ -183,7 +183,7 @@ exports.config = {
 };
 ```
 
-## Användning
+## Användning {#usage}
 wdio-novus-visual-regression-service utökar en WebdriverIO-instans med följande kommandon:
 * `browser.checkViewport([{options}]);`
 * `browser.checkDocument([{options}]);`
@@ -222,6 +222,6 @@ tillgängliga:
 * **viewportChangePause**  `Number` <br />
     Åsidosätter det globala *viewportChangePause*-värdet för detta kommando. Vänta x millisekunder efter viewportändring.
 
-### Licens
+### Licens {#license}
 
 MIT

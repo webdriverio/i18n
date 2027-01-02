@@ -23,7 +23,7 @@ import TabItem from '@theme/TabItem';
 * பல suite ஆதரவு
 
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 (dev-)சார்புநிலையாகப் பயன்படுத்த பின்வரும் கட்டளையுடன் இந்த தொகுதியை உள்ளூரில் நிறுவவும்:
 
@@ -34,13 +34,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 `WebdriverIO` எவ்வாறு நிறுவுவது என்பதற்கான வழிமுறைகளை [இங்கே.](https://webdriver.io/docs/gettingstarted) காணலாம்.
 
-## பயன்பாடு
+## பயன்பாடு {#usage}
 
 > _wdio-azure-devops-service_ **NodeJS 8 அல்லது அதற்கு மேற்பட்டதை** ஆதரிக்கிறது
 
 > _wdio-azure-devops-service_ **commonjs** மற்றும் **esm** ஆகியவற்றை ஆதரிக்கிறது
 
-### கட்டமைப்பு
+### கட்டமைப்பு {#configuration}
 
 `@gmangiapelo/wdio-azure-devops-service` ஒரு சேவையாக இருப்பதால், உங்கள் `wdio.conf.js` கோப்பில் பின்வருமாறு அமைக்கலாம்
 
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### சோதனை வழக்கு அமைப்பு
+### சோதனை வழக்கு அமைப்பு {#test-case-setup}
 
 உங்கள் WDIO சோதனைகள் உங்கள் Azure சோதனை வழக்கின் ID-ஐ உள்ளடக்க வேண்டும். உங்கள் சோதனை வழக்கு ID-கள் உங்கள் சோதனை தலைப்புகளிலிருந்து வேறுபட்டதாக இருப்பதை உறுதிப்படுத்தவும்:
 
@@ -97,16 +97,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Azure DevOps அறிக்கை உதாரணம்
+### Azure DevOps அறிக்கை உதாரணம் {#azure-devops-report-example}
 
 இது ஒரு சோதனை இயக்கத்தின் போது AZ Test Plans இல் தள்ளப்பட்ட முடிவுகளுக்கான உதாரணம்
 ![AzureDevops Test Plans example](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## சேவை விருப்பங்கள்
+## சேவை விருப்பங்கள் {#service-options}
 
-### pat
+### pat {#pat}
 
 API அனுமதியுடன் Azure DevOps இல் உருவாக்கப்பட்ட தனிப்பட்ட அணுகல் டோக்கன்.
 
@@ -116,7 +116,7 @@ API அனுமதியுடன் Azure DevOps இல் உருவாக�
 
 தேவை: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 உங்கள் Azure DevOps நிறுவனத்தின் அடிப்படை url.
 
@@ -126,7 +126,7 @@ API அனுமதியுடன் Azure DevOps இல் உருவாக�
 
 தேவை: `true`
 
-### projectId
+### projectId {#projectid}
 
 Azure DevOps இல் உள்ள திட்டத்தின் அடையாளம்.
 
@@ -138,7 +138,7 @@ projectId-ஐக் கண்டறிய `GET {organizationUrl}/_apis/projects?
 
 தேவை: `true`
 
-### planId
+### planId {#planid}
 
 Azure DevOps Test Plan பிரிவில் நீங்கள் பெறக்கூடிய சோதனை plainId.
 
@@ -148,7 +148,7 @@ Azure DevOps Test Plan பிரிவில் நீங்கள் பெற�
 
 தேவை: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 Azure DevOps Test Plan பிரிவில் நீங்கள் பெறக்கூடிய suiteId, இணைக்கப்பட்ட suite-களின் சந்தர்ப்பத்தில், root suiteId-ஐப் பெறவும், சேவை அனைத்து குழந்தை suite-களின் மீதும் செயல்படுகிறது.
 
@@ -158,7 +158,7 @@ Azure DevOps Test Plan பிரிவில் நீங்கள் பெற�
 
 தேவை: `true`
 
-### runName
+### runName {#runname}
 
 சோதனை ஓட்டத்திற்கான விளக்கமான பெயர்.
 
@@ -168,7 +168,7 @@ Azure DevOps Test Plan பிரிவில் நீங்கள் பெற�
 
 தேவை: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 டேக் அல்லது தலைப்பு சோதனை வழக்கிலிருந்து testCaseId-ஐப் பொருத்துவதற்கான தனிப்பயன் வழக்கமான வெளிப்பாடு.
 
@@ -178,5 +178,5 @@ Azure DevOps Test Plan பிரிவில் நீங்கள் பெற�
 
 தேவை: `false`
 
-## ஆசிரியர்
+## ஆசிரியர் {#author}
 ஜியான்லுகா மாங்கியாபெலோ - [github](https://github.com/gianlucamangiapelo)

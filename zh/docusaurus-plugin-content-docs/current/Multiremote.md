@@ -19,7 +19,7 @@ MultiRemote _并不_ 用于并行执行所有测试。
 
 大多数多远程命令会返回一个结果数组。第一个结果对应 capability 对象中第一个定义的 capability，第二个结果对应第二个 capability，依此类推。`mock()` 返回的是 `MultiRemoteMock` 而不是数组。请参阅 [mock() 返回什么](#what-mock-returns)。
 
-## 使用独立模式
+## 使用独立模式 {#using-standalone-mode}
 
 以下是在 __独立模式__ 下创建多远程实例的示例：
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## 使用 WDIO 测试运行器
+## 使用 WDIO 测试运行器 {#using-wdio-testrunner}
 
 要在 WDIO 测试运行器中使用多远程，只需在 `wdio.conf.js` 中将 `capabilities` 对象定义为以浏览器名称为键的对象（而不是 capability 列表）：
 
@@ -188,7 +188,7 @@ assert.true(
 
 MultiRemote 使控制多个浏览器变得简单方便，无论你希望它们并行执行相同的操作，还是协同执行不同的操作。
 
-### `$` 返回什么
+### `$` 返回什么 {#what--returns}
 
 在多远程浏览器上，`$`、`custom$` 和 `react$` 返回一个 `MultiRemoteElement`。在多远程元素上，`shadow$`、`nextElement`、`previousElement` 和 `parentElement` 同样返回一个 `MultiRemoteElement`。它的命令会在每个实例上运行，而 `getInstance` 则返回某个浏览器中的元素。
 
@@ -200,7 +200,7 @@ await button.click()                                  // 在每个浏览器中�
 await button.getInstance('myChromeBrowser').click()  // 仅在 Chrome 中点击
 ```
 
-### `$$` 返回什么
+### `$$` 返回什么 {#what--returns-1}
 
 在多远程浏览器上，`$$` 返回一个 `MultiRemoteElementArray`。其中每一项都是一个同时指向所有实例的 `MultiRemoteElement`，而数组本身携带的信息与普通 `ElementArray` 相同。`custom$$`、`react$$` 以及多远程元素上的 `shadow$$` 也返回同类列表。
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // 无论顺序如何，都返回 Chrome
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## 通过 browser 对象使用字符串访问浏览器实例
+## 通过 browser 对象使用字符串访问浏览器实例 {#accessing-browser-instances-using-strings-via-the-browser-object}
 除了通过全局变量（例如 `myChromeBrowser`、`myFirefoxBrowser`）访问浏览器实例外，你还可以通过 `browser` 对象访问它们，例如 `browser["myChromeBrowser"]` 或 `browser["myFirefoxBrowser"]`。你可以通过 `browser.instances` 获取所有实例的列表。这在编写可在任一浏览器中执行的可复用测试步骤时尤其有用，例如：
 
 wdio.conf.js：
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## 断言
+## 断言 {#assertions}
 
 `expect` 匹配器支持多远程浏览器、元素和 mock。默认情况下，每个实例都必须匹配预期值：
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 有关所有支持的匹配器及所需配置，请参阅 [expect-webdriverio 多远程指南](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md)。
 
-## 访问单个实例
+## 访问单个实例 {#accessing-one-instance}
 
 实例名称不是多远程浏览器或多远程元素的属性。`browser.myChromeBrowser` 和 `elem.myChromeDriver` 并未被设置。请使用 `getInstance` 获取会话，或使用 `select` 缩小多远程对象的范围：
 

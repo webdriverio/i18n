@@ -35,7 +35,7 @@ describe('page components', () => {
 })
 ```
 
-## 環境変数の受け渡し
+## 環境変数の受け渡し {#passing-environment-variables}
 
 環境変数を使用して、コマンドラインからテストを設定できます。
 
@@ -133,7 +133,7 @@ npx wdio run wdio.conf.js
 </TabItem>
 </Tabs>
 
-## `.env` ファイル
+## `.env` ファイル {#env-files}
 
 環境変数をより簡単に管理するために、`.env` ファイルのようなものの利用を検討してください。WebdriverIOは `.env` ファイルを自動的に環境に読み込みます。コマンド呼び出しの一部として環境変数を定義する代わりに、次のような `.env` を定義できます：
 
@@ -150,7 +150,7 @@ PASSWORD=secret
 npx wdio run wdio.conf.js
 ```
 
-## CSVファイルからテストを作成する
+## CSVファイルからテストを作成する {#create-tests-via-a-csv-file}
 
 WebdriverIOのテストランナーはNode.js上で動作するため、ファイルシステムから直接ファイルを読み込み、お好みのCSVライブラリで解析できます。
 

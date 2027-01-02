@@ -6,7 +6,7 @@ description: "Suddividi la tua suite di test su più macchine con l'opzione --sh
 
 Per impostazione predefinita, WebdriverIO esegue i test in parallelo e cerca di utilizzare in modo ottimale i core della CPU della tua macchina. Per ottenere una parallelizzazione ancora maggiore, puoi scalare ulteriormente l'esecuzione dei test WebdriverIO eseguendo i test su più macchine contemporaneamente. Chiamiamo questa modalità operativa "sharding".
 
-## Suddividere i test tra più macchine
+## Suddividere i test tra più macchine {#sharding-tests-between-multiple-machines}
 
 Per suddividere la suite di test, passa `--shard=x/y` alla riga di comando. Ad esempio, per dividere la suite in quattro shard, ognuno dei quali esegue un quarto dei test:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 Ora, se esegui questi shard in parallelo su computer diversi, la tua suite di test verrà completata quattro volte più velocemente.
 
-## Esempio con GitHub Actions
+## Esempio con GitHub Actions {#github-actions-example}
 
 GitHub Actions supporta la [suddivisione dei test tra più job](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) tramite l'opzione [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix). L'opzione matrix eseguirà un job separato per ogni possibile combinazione delle opzioni fornite.
 

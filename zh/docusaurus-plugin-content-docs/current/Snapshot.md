@@ -13,7 +13,7 @@ title: 快照
 
 :::
 
-## 使用快照
+## 使用快照 {#use-snapshots}
 要对一个值进行快照，您可以使用[`expect()`](/docs/api/expect-webdriverio) API中的`toMatchSnapshot()`：
 
 ```ts
@@ -43,7 +43,7 @@ npx wdio run wdio.conf.js -s
 
 __注意：__如果您使用多个浏览器并行运行测试，只会创建并比较一个快照。如果您希望每个功能有单独的快照，请[提出问题](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E)并让我们了解您的用例。
 
-## 内联快照
+## 内联快照 {#inline-snapshots}
 
 类似地，您可以使用`toMatchInlineSnapshot()`在测试文件中内联存储快照。
 
@@ -80,7 +80,7 @@ it('can take inline DOM snapshots', () => {
 
 这允许您直接查看预期输出，而无需在不同文件之间跳转。
 
-## 视觉快照
+## 视觉快照 {#visual-snapshots}
 
 对元素进行DOM快照可能不是最好的方法，特别是当DOM结构太大并且包含动态元素属性时。在这些情况下，建议依靠元素的视觉快照。
 

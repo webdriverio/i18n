@@ -6,16 +6,16 @@ description: "通过 WebdriverIO MCP 服务器的只读 wdio:// 资源读取实�
 
 MCP 资源提供对实时会话状态的只读访问。与工具不同，资源由 AI 模型按需拉取；它们不执行任何操作。所有资源都使用 `wdio://` URI 方案。
 
-## 何时使用资源与工具
+## 何时使用资源与工具 {#when-to-use-resources-vs-tools}
 
 - **资源** — 随交互而变化的环境状态：当前元素、截图、cookies、无障碍树。在执行操作之前读取它们，以了解屏幕上的内容。
 - **工具** — 改变状态的操作：点击、导航、设置值。
 
 在发现元素时，优先使用 `wdio://session/current/elements` 而非 `get_screenshot`；它会返回可直接使用的选择器，并且消耗的 token 少得多。
 
-## 会话历史
+## 会话历史 {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 所有浏览器和应用会话的索引，包含元数据和步骤计数。
 
@@ -36,31 +36,31 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 当前活动会话的 JSON 步骤日志。包含所有已记录的自动化步骤，以及工具名称、参数和时间戳。
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 为当前活动会话生成的 WebdriverIO JavaScript 代码。根据已记录的步骤自动生成。将其粘贴到 WebdriverIO 测试文件中即可重放该会话。
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 按 ID 获取特定会话的步骤日志。URI 模板 — 将 `{sessionId}` 替换为 `wdio://sessions` 中的 ID。
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 按 ID 获取为特定会话生成的 WebdriverIO JavaScript 代码。URI 模板 — 将 `{sessionId}` 替换为 `wdio://sessions` 中的 ID。
 
-## 实时页面状态（当前会话）
+## 实时页面状态（当前会话） {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 当前页面上的可交互元素。返回可直接使用的选择器、元素文本和可见性信息。
 
@@ -70,7 +70,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 当前页面的无障碍树。默认返回所有节点，包含角色、名称、选择器和状态属性。仅限浏览器。在移动端，请使用 `wdio://session/current/elements`。
 
@@ -94,7 +94,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 当前页面或屏幕的截图，以 base64 编码图像形式返回。会自动调整大小（最大 2000px）并压缩（最大 1 MB）。
 
@@ -102,7 +102,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 当前浏览器会话的所有 cookies。
 
@@ -121,7 +121,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 当前会话中所有打开的浏览器标签页。仅限浏览器。
 
@@ -140,7 +140,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 可用的自动化上下文（NATIVE_APP、WEBVIEW）。仅限移动端。
 
@@ -150,7 +150,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 当前活动的自动化上下文。仅限移动端。
 
@@ -160,7 +160,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 给定 bundle ID 的应用生命周期状态。仅限移动端。URI 模板 — 将 `{bundleId}` 替换为 iOS bundle ID 或 Android 包名。
 
@@ -175,7 +175,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 由 `set_geolocation` 设置的当前设备地理位置覆盖值。
 
@@ -189,7 +189,7 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 当前会话的会话日志。返回浏览器控制台消息和 JavaScript 异常（Chromium 会话）、logcat 输出（Android）或崩溃日志/系统日志（iOS）。
 
@@ -205,13 +205,13 @@ MCP 资源提供对实时会话状态的只读访问。与工具不同，资源�
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 WebDriver 或 Appium 服务器为当前会话返回的原始 capabilities。用于调试；显示驱动程序实际接受的值，包括云服务提供商或 Appium 应用的默认值。
 
-## 云服务提供商
+## 云服务提供商 {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 BrowserStack Local 二进制文件的平台特定下载 URL 和守护进程设置说明。在与 `provider: "browserstack"` 一起使用 `tunnel: true` 或 `tunnel: "external"` 之前请先阅读此资源；它包含适用于你的操作系统和架构的确切命令。
 
@@ -231,7 +231,7 @@ BrowserStack Local 二进制文件的平台特定下载 URL 和守护进程设�
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 Sauce Connect Proxy 的平台特定下载 URL 和守护进程设置说明。在与 `provider: "saucelabs"` 一起使用 `tunnel: "external"` 之前请先阅读此资源；对于 `tunnel: true`，SDK 会自动管理 Sauce Connect。
 
@@ -251,7 +251,7 @@ Sauce Connect Proxy 的平台特定下载 URL 和守护进程设置说明。在�
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 TestMu Tunnel 的平台特定下载 URL 和守护进程设置说明。仅在与 `provider: "testmu"` 一起使用 `tunnel: "external"` 时需要 — 对于 `tunnel: true`，SDK 会通过 `@lambdatest/node-tunnel` 自动管理隧道。
 
@@ -271,7 +271,7 @@ TestMu Tunnel 的平台特定下载 URL 和守护进程设置说明。仅在与 
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 TestingBot Tunnel 的下载 URL 和守护进程设置说明。该隧道是一个跨平台的 Java JAR（需要 Java 11+）。仅在与 `provider: "testingbot"` 一起使用 `tunnel: "external"` 时需要 — 对于 `tunnel: true`，SDK 会通过 `testingbot-tunnel-launcher` 自动管理隧道。
 
@@ -292,16 +292,16 @@ TestingBot Tunnel 的下载 URL 和守护进程设置说明。该隧道是一个
 }
 ```
 
-## WebdriverIO 文档
+## WebdriverIO 文档 {#webdriverio-documentation}
 
 文档资源提供官方 WebdriverIO 文档。文档语料从 `https://webdriver.io/llms-full.txt` 获取并缓存在本地；`WDIO_MCP_CACHE_DIR` 可更改缓存位置。当 `query_docs` 返回的摘录不够用时，请使用这些资源。
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 以制表符分隔的行列出每个文档页面：标题、源路径和 slug。在使用 `query_docs` 搜索之前先在这里找到确切的标题，然后通过 `wdio://docs/page/{slug}` 阅读该页面。没有文档站点路径的页面会被省略，因为它们是第三方包页面的章节，没有 slug。
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 URI 模板：将 `{slug}` 替换为 `wdio://docs/index` 中的 slug。以 markdown 形式返回页面，超过 40,000 个字符时会被截断并附带说明。slug 是去掉开头 `/` 的页面路径，其余每个 `/` 都替换为 `~`。例如，`/docs/appium.md` 会变为 `docs~appium.md`。未知的 slug 会返回一条纯文本消息。

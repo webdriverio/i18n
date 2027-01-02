@@ -17,7 +17,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 :speech_balloon: قناة [#wdi5 في slack](https://openui5.slack.com/) هي مكان للمحادثات الودية المدفوعة بالفضول حول `wdi5` ([رابط التسجيل](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/))  
 :mega: تابع [المناقشات](https://github.com/ui5-community/wdi5/discussions) وحساب تويتر [@\_wdi5\_](https://twitter.com/_wdi5_) وحساب FOSStodon [@\_wdi5\_](https://fosstodon.org/@_wdi5_) للإعلانات  
 
-## لجنة التوجيه
+## لجنة التوجيه {#steering-committee}
 
 تدار `wdi5` بواسطة مجموعة متميزة من الأشخاص الذين يقررون الاستراتيجية والخطوات التالية للأداة (بالترتيب الأبجدي للاسم الأخير):
 
@@ -29,7 +29,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### أعضاء اللجنة السابقون
+### أعضاء اللجنة السابقون {#former-committee-members}
 
 شكراً لمرافقتكم في رحلتنا! 🏅
 
@@ -37,7 +37,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - يوليو 2022..أكتوبر 2022
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - أكتوبر 2022..أكتوبر 2023
 
-## شكر وتقدير
+## شكر وتقدير {#credits}
 
 :raised_hands: لتوفير البنية التحتية لنا:
 
@@ -46,7 +46,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 
 (ارتباط عودة إلى <a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>)
 
-## الترخيص
+## الترخيص {#license}
 
 هذا العمل مرخص بترخيص مزدوج بموجب Apache 2.0 و Derived Beer-ware 🍺 License. سيكون الترخيص الرسمي هو Apache 2.0 ولكن يمكنك في النهاية الاختيار بينهما إذا كنت تستخدم هذا العمل.
 

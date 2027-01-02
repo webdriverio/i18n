@@ -10,7 +10,7 @@ __توسعه می‌دهد:__ [EventEmitter](https://nodejs.org/api/events.html#
 
 session توسط test runner مقداردهی اولیه می‌شود. همین موضوع درباره‌ی پایان دادن به session نیز صادق است. این کار نیز توسط فرآیند test runner انجام می‌شود.
 
-## ویژگی‌ها
+## ویژگی‌ها {#properties}
 
 یک شیء browser دارای ویژگی‌های زیر است:
 
@@ -35,7 +35,7 @@ session توسط test runner مقداردهی اولیه می‌شود. همین
 | `mobileContext` | `string`  | این ویژگی context **فعلی** که درایور در آن قرار دارد را ارائه می‌دهد، برای مثال `NATIVE_APP`، `WEBVIEW_<packageName>` برای Android یا `WEBVIEW_<pid>` برای iOS. این کار یک فراخوانی اضافی WebDriver به `driver.getContext()` را صرفه‌جویی می‌کند. در بخش [پرچم‌های موبایل](#mobile-flags) بیشتر بخوانید. |
 
 
-## متدها
+## متدها {#methods}
 
 بر اساس backend اتوماسیونی که برای session شما استفاده می‌شود، WebdriverIO تشخیص می‌دهد که کدام [دستورات پروتکل](/docs/api/protocols) به [شیء browser](/docs/api/browser) متصل شوند. برای مثال اگر یک session خودکار را در Chrome اجرا کنید، به دستورات مختص Chromium مانند [`elementHover`](/docs/api/chromium#elementhover) دسترسی خواهید داشت، اما به هیچ‌یک از [دستورات Appium](/docs/api/appium) دسترسی نخواهید داشت. این دستورات به هر sessionی که توسط Appium هدایت می‌شود متصل می‌شوند، [پرچم Appium](#appium-flag) را ببینید.
 
@@ -49,9 +49,9 @@ session توسط test runner مقداردهی اولیه می‌شود. همین
 | `overwriteCommand` | - `commandName` (نوع: `String`)<br />- `fn` (نوع: `Function`)<br />- `attachToElement` (نوع: `boolean`) | امکان بازنویسی هر دستور browser با عملکرد سفارشی را فراهم می‌کند. با احتیاط استفاده کنید، زیرا ممکن است کاربران فریم‌ورک را سردرگم کند. در راهنمای [دستورات سفارشی](/docs/customcommands#overwriting-native-commands) بیشتر بخوانید. |
 | `addLocatorStrategy` | - `strategyName` (نوع: `String`)<br />- `fn` (نوع: `Function`) | امکان تعریف یک استراتژی selector سفارشی را فراهم می‌کند، در راهنمای [Selectorها](/docs/selectors#custom-selector-strategies) بیشتر بخوانید. |
 
-## نکات
+## نکات {#remarks}
 
-### پرچم‌های موبایل
+### پرچم‌های موبایل {#mobile-flags}
 
 اگر لازم است تست خود را بر اساس اینکه session شما روی دستگاه موبایل اجرا می‌شود یا نه تغییر دهید، می‌توانید برای بررسی به پرچم‌های موبایل دسترسی داشته باشید.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### پرچم Appium
+### پرچم Appium {#appium-flag}
 
 پرچم `isAppium` برای هر sessionی که توسط Appium هدایت می‌شود `true` است. این شامل همه‌ی sessionهای موبایل و همچنین sessionهای درایورهای Appium است که یک دستگاه موبایل را خودکارسازی نمی‌کنند و برای آن‌ها `isMobile` برابر `false` است، مثلاً درایورهای `safari`، `gecko` یا `chromium` در Appium:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### رویدادها
+### رویدادها {#events}
 شیء browser یک EventEmitter است و چند رویداد برای موارد استفاده‌ی شما منتشر می‌شوند.
 
 در اینجا فهرستی از رویدادها آمده است. به خاطر داشته باشید که این هنوز فهرست کامل رویدادهای موجود نیست.
 با خیال راحت با افزودن توضیحات رویدادهای بیشتر در اینجا، در به‌روزرسانی این سند مشارکت کنید.
 
-#### `command`
+#### `command` {#command}
 
 این رویداد هر زمان که WebdriverIO یک دستور WebDriver Classic ارسال می‌کند منتشر می‌شود. این رویداد شامل اطلاعات زیر است:
 
@@ -161,13 +161,13 @@ if (driver.isAppium) {
 - `endpoint`: endpoint دستور، مثلاً `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: محتوای (payload) دستور، مثلاً `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 این رویداد هر زمان که WebdriverIO نتیجه‌ی یک دستور WebDriver Classic را دریافت می‌کند منتشر می‌شود. این رویداد شامل همان اطلاعات رویداد `command` به‌علاوه‌ی اطلاعات زیر است:
 
 - `result`: نتیجه‌ی دستور
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 این رویداد هر زمان که WebdriverIO یک دستور WebDriver Bidi را به درایور مرورگر ارسال می‌کند منتشر می‌شود. این رویداد شامل اطلاعاتی درباره‌ی موارد زیر است:
 
@@ -175,7 +175,7 @@ if (driver.isAppium) {
 - `params`: پارامترهای مرتبط با دستور (به [API](/docs/api/webdriverBidi) مراجعه کنید)
 - `id`: شناسه‌ی دستور، همان شناسه‌ای که در رویداد `bidiResult` این دستور وجود دارد
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 در صورت اجرای موفق دستور، محتوای رویداد به این صورت خواهد بود:
 
@@ -191,7 +191,7 @@ if (driver.isAppium) {
 - `message`: جزئیات خطا
 - `stacktrace`: یک stack trace
 
-#### `request.start`
+#### `request.start` {#requeststart}
 این رویداد پیش از ارسال یک درخواست WebDriver به درایور فعال می‌شود. این رویداد شامل اطلاعاتی درباره‌ی درخواست و محتوای آن است.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 این رویداد زمانی فعال می‌شود که درخواست ارسال شده به درایور پاسخی دریافت کند. شیء رویداد یا شامل بدنه‌ی پاسخ به‌عنوان نتیجه است یا در صورت شکست دستور WebDriver، شامل یک خطا است.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 رویداد retry می‌تواند زمانی که WebdriverIO تلاش می‌کند اجرای دستور را دوباره امتحان کند، مثلاً به دلیل یک مشکل شبکه، به شما اطلاع دهد. این رویداد شامل اطلاعاتی درباره‌ی خطایی است که باعث تلاش مجدد شده و تعداد تلاش‌های مجددی که تاکنون انجام شده است.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 این رویدادی برای اندازه‌گیری عملیات در سطح WebDriver است. هر زمان که WebdriverIO درخواستی به backend مربوط به WebDriver ارسال می‌کند، این رویداد با برخی اطلاعات مفید منتشر می‌شود:
 
 - `durationMillisecond`: مدت زمان درخواست بر حسب میلی‌ثانیه.
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### دستورات سفارشی
+### دستورات سفارشی {#custom-commands}
 
 می‌توانید دستورات سفارشی را در scope مربوط به browser تعریف کنید تا workflowهایی که به‌طور رایج استفاده می‌شوند را انتزاعی کنید. برای اطلاعات بیشتر راهنمای ما درباره‌ی [دستورات سفارشی](/docs/customcommands#adding-custom-commands) را مطالعه کنید.

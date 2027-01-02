@@ -14,7 +14,7 @@ WebdriverIO MCP-servern har inbyggt stöd för att köra automatiseringssessione
 
 Alla fem leverantörer delar samma arbetsflöde: ange inloggningsuppgifter, ladda eventuellt upp en mobilapp och anropa sedan `start_session` med leverantörens namn. Skillnader, som tunnelstöd och rapporteringsetiketter, listas under Leverantörsspecifika anteckningar. För alla andra W3C WebDriver-endpoints, se [Extern leverantör](#external-provider).
 
-## Förutsättningar
+## Förutsättningar {#prerequisites}
 
 Ange dina inloggningsuppgifter som miljövariabler innan du startar MCP-servern:
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`        | [Kontoinställningar](https://testingbot.com/membership)                 |
 | Digital.ai   | `DIGITALAI_CLOUD_URL` (värd) | `DIGITALAI_ACCESS_KEY`     | Ditt Digital.ai Testing-konto                                           |
 
-## Webbläsarautomatisering
+## Webbläsarautomatisering {#browser-automation}
 
 Kör en webbläsarsession hos valfri molnleverantör genom att ange `provider` i `start_session`:
 
@@ -95,7 +95,7 @@ start_session({
 
 Alla leverantörer stöder `browser`: `"chrome"`, `"firefox"`, `"edge"`, `"safari"`. Om du utelämnar `os` / `osVersion` använder leverantören rimliga standardvärden (vanligtvis senaste Linux för webbläsarsessioner).
 
-### Värden för operativsystem
+### Värden för operativsystem {#operating-system-values}
 
 `os` och `osVersion` skickas oförändrade till leverantören, så använd de namn som leverantörens API och dokumentation använder. Värdena är leverantörsspecifika och normaliseras inte mellan leverantörer:
 
@@ -109,7 +109,7 @@ Alla leverantörer stöder `browser`: `"chrome"`, `"firefox"`, `"edge"`, `"safar
 
 BrowserStack skickar `os` och `osVersion` som separata capabilities. Sauce Labs, TestMu, TestingBot och Digital.ai sammanfogar dem med ett mellanslag till ett plattformsnamn, så `macOS` och `15` blir `macOS 15`. En tom `osVersion` utelämnas.
 
-### Sauce Labs-regioner
+### Sauce Labs-regioner {#sauce-labs-regions}
 
 Sauce Labs stöder flera datacenterregioner. Ange parametern `region` i `start_session`:
 
@@ -124,11 +124,11 @@ start_session({
 
 Värden som stöds: `"us-west-1"`, `"eu-central-1"` (standard), `"apac-southeast-1"`.
 
-## Automatisering av mobilappar
+## Automatisering av mobilappar {#mobile-app-automation}
 
 Mobilarbetsflödet har tre steg, identiska för alla leverantörer:
 
-### Steg 1: Ladda upp din app
+### Steg 1: Ladda upp din app {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 För Sauce Labs, lägg till `region` som matchar din lagringsregion (standard `"eu-central-1"`).
 
-### Steg 2: Lista tillgängliga appar
+### Steg 2: Lista tillgängliga appar {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ Valfria parametrar för alla leverantörer:
 
 BrowserStack stöder även `organizationWide: true` för att lista alla uppladdningar i organisationen. Sauce Labs accepterar `region`.
 
-### Steg 3: Starta sessionen
+### Steg 3: Starta sessionen {#step-3-start-the-session}
 
 Använd appreferensen från `upload_app`, eller ett `customId`:
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## Lokal tunnel
+## Lokal tunnel {#local-tunnel}
 
 BrowserStack, Sauce Labs, TestMu och TestingBot stöder en lokal tunnel så att molnsessioner kan nå servrar på din maskin (localhost, stagingmiljöer, interna tjänster). Digital.ai har inget tunnelstöd, och `tunnel` har ingen effekt med `provider: "digitalai"` eller `provider: "external"`.
 
 MCP-servern använder en **enhetlig `tunnel`-parameter** som fungerar identiskt för alla leverantörer:
 
-### Automatiskt hanterad tunnel (rekommenderas)
+### Automatiskt hanterad tunnel (rekommenderas) {#auto-managed-tunnel-recommended}
 
 MCP-servern startar och stoppar tunneln automatiskt:
 
@@ -239,7 +239,7 @@ Inför din första session med `tunnel: true` hanterar MCP-servern nedladdning o
 
 Tunneln stoppas automatiskt när du stänger sessionen.
 
-### Extern tunnel
+### Extern tunnel {#external-tunnel}
 
 Om du redan kör tunneln i en separat process:
 
@@ -255,7 +255,7 @@ start_session({
 
 `"external"` talar om för MCP-servern att en tunnel redan körs; den sätter lämpliga capability-flaggor men startar eller stoppar inte någon process. Ange `tunnelName` så att det matchar den körande tunneln.
 
-### Manuell tunnelkonfiguration
+### Manuell tunnelkonfiguration {#manual-tunnel-setup}
 
 Om du föredrar att köra tunneln manuellt kan du läsa konfigurationsinstruktionerna från MCP-resursen för din leverantör och plattform. Till exempel:
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 Varje resurs returnerar nedladdnings-URL, plattformsspecifika kommandon och instruktioner för att köra som daemon.
 
-## Rapportering
+## Rapportering {#reporting}
 
 Märk sessioner med projekt-, bygg- och sessionsetiketter för leverantörens dashboard. Detta fungerar identiskt för BrowserStack, Sauce Labs, TestMu och TestingBot. Digital.ai använder sessionsetiketten, eller projektetiketten om ingen är angiven, som testnamn; `build` skickas inte.
 
@@ -290,28 +290,28 @@ Sessioner visas i leverantörens dashboard under angivet projekt och bygge:
 - TestMu: [Automatiseringsdashboard](https://automation.lambdatest.com)
 - TestingBot: [Testresultat](https://testingbot.com/members)
 
-## Leverantörsspecifika anteckningar
+## Leverantörsspecifika anteckningar {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - Webbläsarsessioner: `os` accepterar `"Windows"` eller `"OS X"`. Windows-versioner: `"10"`, `"11"`. macOS-versioner: `"Ventura"`, `"Sonoma"`, `"Sequoia"`.
 - API för apphantering: `organizationWide: true` på `list_apps` listar alla teamets uppladdningar.
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **Regioner spelar roll.** Standardregionen är `eu-central-1`. Om ditt konto finns i en annan region, ange `region` på `start_session`, `list_apps` och `upload_app` så att den matchar.
 - Mobilsessioner stöder `automationName` (`"XCUITest"` eller `"UiAutomator2"`); standardvärdena är rimliga per plattform.
 - `SAUCE_REGION` ändrar endast regionen i startkommandot som returneras av `wdio://saucelabs/local-binary` (standard `eu-central-1`). Den anger inte regionen för `start_session`; skicka `region` för det.
 - Sauce Connect-tunneln hanteras automatiskt via npm-paketet `saucelabs`. Ingen extern binärfil behövs för `tunnel: true`.
 
-### TestMu
+### TestMu {#testmu}
 
 - Leverantörsnamnet är `"testmu"` i `start_session`, `list_apps` och `upload_app`.
 - Webbläsarsessioner ansluter till `hub.lambdatest.com`; mobilsessioner ansluter till `mobile-hub.lambdatest.com`; detta hanteras automatiskt.
 - Tunneln hanteras automatiskt via npm-paketet `@lambdatest/node-tunnel`.
 - Hantering av mobilappar hämtar både Android- och iOS-appar via separata API-anrop och slår sedan samman resultaten.
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - Leverantörsnamnet är `"testingbot"` i `start_session`, `list_apps` och `upload_app`.
 - Både webbläsar- och mobilsessioner ansluter till `hub.testingbot.com` på port 443 (hanteras automatiskt).
@@ -320,7 +320,7 @@ Sessioner visas i leverantörens dashboard under angivet projekt och bygge:
 - Ingen regionparameter — TestingBots hub är global.
 - Läget för mobilwebbläsare/emulator stöds: ange `platform: "android"` eller `"ios"` med ett `browser`-namn (t.ex. `"chrome"`) i stället för `app`.
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **Värd.** `DIGITALAI_CLOUD_URL` är din molnvärd. Ett schema, ett avslutande `/wd/hub` och avslutande snedstreck tas bort, så både `https://cloud.example.com` och `cloud.example.com` fungerar. Sessioner ansluter till `https://<host>/wd/hub` på port 443.
 - **Inloggningsuppgifter.** Sessioner skickar `DIGITALAI_ACCESS_KEY` som capability för åtkomstnyckeln. `list_apps` och `upload_app` skickar den som en Bearer-token.

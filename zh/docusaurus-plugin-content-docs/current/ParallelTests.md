@@ -14,7 +14,7 @@ description: "通过 mochaOpts.parallelMode 或 cucumberOpts.parallelMode，让�
 并行模式需要实验性的 `'wdio:experimentalBiDiCommands'` capability，它会改变所有测试（而不仅仅是并行测试）中元素命令的实现方式。请参阅 [BiDi 元素命令的行为变化](#behavior-changes-of-the-bidi-element-commands)。
 :::
 
-## 启用并行模式
+## 启用并行模式 {#enable-parallel-mode}
 
 你需要：
 
@@ -26,7 +26,7 @@ Chrome 和 Edge 137 至 156 版本在每次收到较大的 BiDi 消息（例如�
 
 如果会话不使用 BiDi，或者缺少该 capability，WebdriverIO 会记录一条警告，并依次运行测试。如果不设置 `parallelMode`，则一切保持不变。
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 这两个测试会同时运行，各自在自己的窗口中执行。`browser.url()`、`$()` 和 `expect()` 作用于调用它们的测试所在的窗口。
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -86,7 +86,7 @@ export const config: WebdriverIO.Config = {
 
 特性文件中的每个场景都在自己的窗口中运行。配置文件（`cucumberOpts.profiles`、`cucumberOpts.file`）、带行号的规范（`--spec ./features/login.feature:5`）以及 `tags`、`name`、`order`、`strict`、`dryRun`、`failFast`、`retry` 和 `retryTagFilter` 选项的工作方式与顺序运行时相同。特性、场景、步骤和钩子的报告方式也与顺序运行时相同，使用 `ignoreUndefinedDefinitions`、`failAmbiguousDefinitions`、`tagsInTitle` 和 `scenarioLevelReporter` 时同样如此。
 
-## 选项
+## 选项 {#options}
 
 | 选项 | 取值 | 默认值 | 描述 |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ export const config: WebdriverIO.Config = {
 
 `maxParallelContexts` 设置槽位的数量。每个槽位一次运行一个测试，在当前测试运行时为下一个测试打开窗口，并在后台关闭上一个窗口。因此，短时间内最多可能同时打开 3 × `maxParallelContexts` 个窗口，外加会话的第一个窗口：每个槽位可以持有一个活动窗口、一个预取窗口和一个正在关闭的窗口。并行模式只会关闭它自己打开的窗口。
 
-## 在 `contexts` 和 `userContexts` 之间选择
+## 在 `contexts` 和 `userContexts` 之间选择 {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## 每个测试拥有的内容
+## 每个测试拥有的内容 {#what-each-test-owns}
 
 在并行测试中，以下命令作用于测试自己的窗口：
 
@@ -129,7 +129,7 @@ await outside.$('h1').getText()
 - `mockClearAll()`、`mockRestoreAll()`：只作用于该测试创建的 mock，包括在其 `before()` 钩子中以及在其打开的标签页上创建的 mock。在 `wdio.conf.ts` 的 `beforeSuite` 钩子中（测试窗口之外）创建的 mock 会保留
 - 截图：`saveScreenshot`、`takeElementScreenshot`
 
-## 在并行模式下会抛出错误的命令
+## 在并行模式下会抛出错误的命令 {#commands-that-throw-in-parallel-mode}
 
 有些命令作用于整个浏览器或整个会话，因此无法只针对单个测试的窗口。在并行测试中，它们会抛出错误，而不是影响其他测试：
 
@@ -148,9 +148,9 @@ await outside.$('h1').getText()
 
 其他所有 WebDriver Classic 命令也都会抛出错误。只允许使用 `status`、`getTimeouts` 和 `getWindowHandles`。如果在并行模式下，你并未调用 Classic 命令，但某个 WebdriverIO 命令回退到了 WebDriver Classic，请[报告该问题](https://github.com/webdriverio/webdriverio/issues/new/choose)。
 
-## 钩子和超时
+## 钩子和超时 {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - 规范文件中的 `before()` 和 `after()` 会**每个测试运行一次**，而不是每个 `describe` 运行一次，因为每个测试都有自己的窗口。每个测试会在其窗口中依次运行 `before`、`beforeEach`、测试本身、`afterEach` 和 `after`。应当每个规范文件只运行一次的初始化代码，请放在 `wdio.conf.ts` 的 `beforeSuite` / `afterSuite` 钩子中。这些钩子只运行一次，且在任何测试窗口之外运行。
 - 由于每个测试都运行自己的钩子，失败的钩子只会影响它所属的测试。失败的 `before()` 或 `after()` 会针对每个测试报告一次，而不是针对 `describe` 报告一次，因为并行模式会为每个测试运行一次它。失败的 `beforeEach()` 或 `afterEach()` 不会阻止该 `describe` 中的其他测试运行；而在顺序运行中，Mocha 会跳过它们。启用 `failHookAffectedTests`（默认）时，因 `before()` 或 `beforeEach()` 失败而被跳过的测试会以与顺序运行相同的文本失败。只有钩子标题可能不同：失败的 `beforeEach()` 会指明其所在窗口的测试（`"before each" hook for "t2"`），而顺序运行中所有测试都会指明第一个测试。
@@ -160,7 +160,7 @@ await outside.$('h1').getText()
 - 没有被任何测试 await 的错误（例如抛出错误的定时器）会使其来源窗口中的测试或钩子失败，其他测试则继续运行。与顺序运行一样，未处理的 rejection 不会使测试失败，而使用 `mochaOpts.allowUncaught` 时，该错误会终止 worker。如果错误发生在其测试结束之后、而其他测试仍在运行时，它会导致运行失败并被记录到日志中，但不会显示在任何测试上（顺序运行会将其显示在当时正在运行的测试上）。在最后一个窗口关闭之后，这样的错误会终止 worker，与顺序运行相同。对于你的代码在测试之外创建的事件发射器所产生的错误，以及在 Node.js 22 上由 `queueMicrotask()` 产生的错误，情况也是如此，因为此时无法得知测试所在的窗口。
 - `mochaOpts.dryRun`、`forbidPending` 和 `checkLeaks` 目前在并行模式下尚不生效：测试会照常运行，待定测试不会失败，全局变量泄漏也不会被报告。
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - `BeforeAll` / `AfterAll` 以及 `wdio.conf.ts` 中的 `beforeFeature` / `afterFeature` 钩子每个 worker 运行一次，而不是每个特性运行一次。`BeforeAll` / `AfterAll` 在开始和结束时各报告一次：与顺序运行一样，`BeforeAll` 作为第一个特性的钩子报告，`AfterAll` 作为最后一个特性的钩子报告。`beforeFeature` / `afterFeature` 只会接收第一个特性文件的 uri 和特性，这在一个 worker 运行多个特性文件时（例如分组规范）需要注意。它们在任何场景的窗口之外运行，因此不能使用需要窗口的命令。
 - `Before` / `After`、`BeforeStep` / `AfterStep` 以及 `wdio.conf.ts` 中的场景和步骤钩子会为每个场景运行，并在该场景的窗口中执行。
@@ -170,11 +170,11 @@ await outside.$('h1').getText()
 - Cucumber 格式化器（`format`、`formatOptions`、`publish`）不会运行，因此不会写入任何文件。
 - 没有被任何步骤 await 的错误（例如抛出错误的定时器或未处理的 rejection）会使其来源窗口中的步骤或钩子失败，与顺序运行相同，其他场景则继续运行。如果错误发生在其场景结束之后、而其他场景仍在运行时，它会导致运行失败并被记录到日志中，但不会显示在任何步骤上（顺序运行会将其显示在当时正在运行的步骤上）。对于你的代码在场景之外创建的事件发射器所产生的错误，以及在 Node.js 22 上由 `queueMicrotask()` 产生的错误，情况也是如此，因为此时无法得知场景所在的窗口。`BeforeAll` / `AfterAll` 中的错误会使该钩子失败，与顺序运行相同。
 
-### 两种框架通用
+### 两种框架通用 {#both-frameworks}
 
 测试一结束，其窗口就会关闭。不要启动在测试结束后仍继续运行的定时器或 promise。
 
-## BiDi 元素命令的行为变化
+## BiDi 元素命令的行为变化 {#behavior-changes-of-the-bidi-element-commands}
 
 `'wdio:experimentalBiDiCommands': true` 会替换会话中每个测试（无论顺序还是并行）的多个元素命令的实现：
 
@@ -186,7 +186,7 @@ await outside.$('h1').getText()
 
 请先在启用该 capability 但不设置 `parallelMode` 的情况下运行一次测试套件，以找出依赖 Classic 行为的测试。
 
-## 报告器
+## 报告器 {#reporters}
 
 继承自 [`@wdio/reporter`](./CustomReporter.md) 的报告器会将并行测试报告在正确的套件下，并将命令关联到发送该命令的浏览上下文所属的测试。
 
@@ -202,39 +202,39 @@ await outside.$('h1').getText()
 
 自定义报告器不能假设一个测试会在下一个测试开始之前结束。请参阅 [报告器与并行测试](./CustomReporter.md#reporters-and-parallel-tests)。
 
-## 云服务商
+## 云服务商 {#cloud-vendors}
 
 云服务商会为每个浏览器会话记录一个视频、一组日志和一个测试状态。在并行模式下，许多测试共享同一个会话，因此服务商的仪表板无法按测试拆分视频、日志或通过/失败状态。`userContexts` 还需要服务商的 grid 支持 `browser.createUserContext`（使用 Mocha 时还需支持 `browser.removeUserContext`）。并行模式目前尚未在任何云服务商上经过测试。
 
 我们建议在云服务商上运行时关闭并行模式，并使用 [`maxInstances`](./OrganizingTestSuites.md) 来并行运行规范文件。要关闭它，请从框架选项中移除 `parallelMode`。如果只移除 `'wdio:experimentalBiDiCommands'`，测试会依次运行，并且每次运行都会记录一条警告。
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 在 capability 中添加 `'wdio:experimentalBiDiCommands': true`。没有它，测试会依次运行。使用 Cucumber 时，消息为 `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities`。
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 该会话使用的是 WebDriver Classic。请从 capability 中移除 `'wdio:enforceWebDriverClassic': true`，或使用支持 WebDriver BiDi 的浏览器和驱动。使用 Cucumber 时，消息为 `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.`
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 该驱动无法创建用户上下文。请使用 `parallelMode: 'contexts'`，或更新浏览器和驱动。使用 Cucumber 时，消息为 `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).`
 
-### `... is not supported inside parallel mode tests because ...` 或 `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` 或 `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 测试调用了 [在并行模式下会抛出错误的命令](#commands-that-throw-in-parallel-mode) 中的某个命令。请使用表中列出的替代方案。
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 移除 `mochaOpts.bail` 或 `mochaOpts.retries`，或者移除错误信息中指明的测试的 `this.retries(n)` / `.retries(n)`，或者在不设置 `parallelMode` 的情况下运行该规范文件。要在并行模式下重试测试，请使用 [WebdriverIO 重试](./Retry.md)（`it(title, fn, retries)`）。
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 该规范文件包含 `before()` 或 `after()` 钩子。它们会为每个测试运行。请将只应运行一次的初始化代码移到 `wdio.conf.ts` 中的 `beforeSuite` / `afterSuite`。
 
-## 相关页面
+## 相关页面 {#related-pages}
 
 - [组织测试套件](./OrganizingTestSuites.md)：使用 `maxInstances` 并行运行规范文件
 - [分片](./Sharding.md)：将测试套件拆分到多台机器上

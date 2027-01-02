@@ -3,16 +3,16 @@ id: integrate-with-app-percy
 title: மொபைல் பயன்பாட்டிற்கு
 ---
 
-## உங்கள் WebdriverIO சோதனைகளை App Percy உடன் ஒருங்கிணைக்கவும்
+## உங்கள் WebdriverIO சோதனைகளை App Percy உடன் ஒருங்கிணைக்கவும் {#integrate-your-webdriverio-tests-with-app-percy}
 
 ஒருங்கிணைப்பிற்கு முன், நீங்கள் [WebdriverIO க்கான App Percy மாதிரி உருவாக்க பயிற்சியை](https://www.browserstack.com/docs/app-percy/sample-build/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) ஆராயலாம்.
 உங்கள் சோதனை தொகுப்பை BrowserStack App Percy உடன் ஒருங்கிணைக்கவும், இங்கே ஒருங்கிணைப்பு படிகளின் கண்ணோட்டம்:
 
-### படி 1: percy டாஷ்போர்டில் புதிய ஆப் திட்டத்தை உருவாக்கவும்
+### படி 1: percy டாஷ்போர்டில் புதிய ஆப் திட்டத்தை உருவாக்கவும் {#step-1-create-new-app-project-on-percy-dashboard}
 
 Percy இல் [உள்நுழையவும்](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) மற்றும் [புதிய ஆப் வகை திட்டத்தை உருவாக்கவும்](https://www.browserstack.com/docs/app-percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation). திட்டத்தை உருவாக்கிய பிறகு, உங்களுக்கு `PERCY_TOKEN` சுற்றுச்சூழல் மாறி காட்டப்படும். ஸ்கிரீன்ஷாட்களை எந்த நிறுவனம் மற்றும் திட்டத்திற்கு பதிவேற்றுவது என்பதை அறிய Percy `PERCY_TOKEN` ஐப் பயன்படுத்தும். அடுத்த படிகளில் இந்த `PERCY_TOKEN` உங்களுக்கு தேவைப்படும்.
 
-### படி 2: திட்டத்தின் டோக்கனை சுற்றுச்சூழல் மாறியாக அமைக்கவும்
+### படி 2: திட்டத்தின் டோக்கனை சுற்றுச்சூழல் மாறியாக அமைக்கவும் {#step-2-set-the-project-token-as-an-environment-variable}
 
 PERCY_TOKEN ஐ சுற்றுச்சூழல் மாறியாக அமைக்க கொடுக்கப்பட்ட கட்டளையை இயக்கவும்:
 
@@ -22,7 +22,7 @@ $Env:PERCY_TOKEN="<your token here>"    // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### படி 3: Percy பாக்கேஜ்களை நிறுவவும்
+### படி 3: Percy பாக்கேஜ்களை நிறுவவும் {#step-3-install-percy-packages}
 
 உங்கள் சோதனை தொகுப்பிற்கான ஒருங்கிணைப்பு சூழலை நிறுவுவதற்கு தேவையான கூறுகளை நிறுவவும்.
 சார்புகளை நிறுவ, பின்வரும் கட்டளையை இயக்கவும்:
@@ -31,7 +31,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli
 ```
 
-### படி 4: சார்புகளை நிறுவவும்
+### படி 4: சார்புகளை நிறுவவும் {#step-4-install-dependencies}
 
 Percy Appium பயன்பாட்டை நிறுவவும்
 
@@ -39,7 +39,7 @@ Percy Appium பயன்பாட்டை நிறுவவும்
 npm install --save-dev @percy/appium-app
 ```
 
-### படி 5: சோதனை ஸ்கிரிப்டை புதுப்பிக்கவும்
+### படி 5: சோதனை ஸ்கிரிப்டை புதுப்பிக்கவும் {#step-5-update-test-script}
 உங்கள் குறியீட்டில் @percy/appium-app ஐ இறக்குமதி செய்வதை உறுதிசெய்யவும்.
 
 percyScreenshot செயல்பாட்டைப் பயன்படுத்தி ஒரு மாதிரி சோதனை கீழே உள்ளது. ஸ்கிரீன்ஷாட் எடுக்க வேண்டிய இடங்களில் எல்லாம் இந்த செயல்பாட்டைப் பயன்படுத்தவும்.
@@ -59,7 +59,7 @@ describe('Appium webdriverio test example', function() {
 ```sh
 percyScreenshot(driver, name[, options])
 ```
-### படி 6: உங்கள் சோதனை ஸ்கிரிப்டை இயக்கவும்
+### படி 6: உங்கள் சோதனை ஸ்கிரிப்டை இயக்கவும் {#step-6-run-your-test-script}
 
 `percy app:exec` பயன்படுத்தி உங்கள் சோதனைகளை இயக்கவும்.
 
@@ -80,7 +80,7 @@ $ percy app:exec -- appium test command
 [percy] Done!
 ```
 
-## மேலும் விவரங்களுக்கு பின்வரும் பக்கங்களைப் பார்வையிடவும்:
+## மேலும் விவரங்களுக்கு பின்வரும் பக்கங்களைப் பார்வையிடவும்: {#visit-the-following-pages-for-more-details}
 - [உங்கள் WebdriverIO சோதனைகளை Percy உடன் ஒருங்கிணைக்கவும்](https://www.browserstack.com/docs/app-percy/integrate/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [சுற்றுச்சூழல் மாறி பக்கம்](https://www.browserstack.com/docs/app-percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - நீங்கள் BrowserStack Automate பயன்படுத்தினால் [BrowserStack SDK பயன்படுத்தி ஒருங்கிணைக்கவும்](https://www.browserstack.com/docs/app-percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).

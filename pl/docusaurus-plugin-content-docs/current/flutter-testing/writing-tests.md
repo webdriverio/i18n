@@ -6,7 +6,7 @@ description: "Pisz testy WebdriverIO dla aplikacji Flutter, przełączając się
 
 Ta sekcja omawia praktyczną strukturę tworzenia scenariuszy testów automatycznych oraz sposób bezpośredniej interakcji z wewnętrznym drzewem komponentów Fluttera przy użyciu WebdriverIO.
 
-### Dlaczego przełączanie kontekstu jest konieczne?
+### Dlaczego przełączanie kontekstu jest konieczne? {#why-is-context-switching-necessary}
 
 Podczas inicjowania sesji automatyzacji z Appium sterownik rozpoczyna działanie od mapowania natywnego kontekstu systemu operacyjnego, znanego jako `NATIVE_APP`. Ten kontekst widzi jedynie natywną powłokę otaczającą aplikację (taką jak systemowy pasek stanu czy natywne okna dialogowe Androida/iOS).
 
@@ -16,13 +16,13 @@ Ponieważ Flutter renderuje swój interfejs użytkownika wewnątrz odizolowanego
 Zalecaną dobrą praktyką jest umieszczenie `await driver.switchContext('FLUTTER')` w hooku `beforeEach` w każdym pliku testowym. Gwarantuje to, że każdy test rozpoczyna wykonywanie w kontekście `FLUTTER`, co pozwala uniknąć niestabilności lub przenikania stanu, jeśli poprzedni test przełączył się na `NATIVE_APP` (np. w celu obsługi systemowych okien dialogowych z uprawnieniami) lub jeśli sesja resetuje aktywny kontekst.
 :::
 
-### Dlaczego `appium-flutter-finder` jest konieczny?
+### Dlaczego `appium-flutter-finder` jest konieczny? {#why-is-appium-flutter-finder-necessary}
 
 Tradycyjne selektory WebdriverIO, takie jak `$('~selector')` lub `$('#id')`, są zaprojektowane do lokalizowania elementów przy użyciu strategii przeznaczonych dla interfejsów webowych lub natywnych interfejsów mobilnych (takich jak identyfikatory zasobów czy XPath).
 
 Flutter zarządza własnymi wewnętrznymi elementami i używa własnych metod wyszukiwania (takich jak `byValueKey`, `byText`, `byType`). Biblioteka `appium-flutter-finder` jest wymagana, ponieważ działa jak tłumacz: udostępnia te specyficzne dla Fluttera strategie lokalizowania w serializowanym formacie (Base64/JSON), który `appium-flutter-driver` potrafi zinterpretować i wykonać wewnątrz maszyny wirtualnej Dart (VM).
 
-### Praktyczne przykłady testów
+### Praktyczne przykłady testów {#practical-test-examples}
 
 Dokumentujemy typowe scenariusze wykorzystujące `appium-flutter-finder` do lokalizowania widżetów w połączeniu z bezpośrednimi poleceniami rozszerzenia wykonywanymi za pomocą `driver.execute('flutter:<command>')`.
 
@@ -36,7 +36,7 @@ Dokumentujemy typowe scenariusze wykorzystujące `appium-flutter-finder` do loka
 Pełną listę dostępnych poleceń, parametrów i zwracanych typów znajdziesz w [dokumentacji poleceń Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands), [kodzie źródłowym findera dla Node.js](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) oraz na stronie [appium-flutter-finder w npm](https://www.npmjs.com/package/appium-flutter-finder).
 :::
 
-### Przykład A — Prosta interakcja (przepływ licznika)
+### Przykład A — Prosta interakcja (przepływ licznika) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### Przykład B — Stabilna nawigacja (unikanie przekroczeń limitu czasu)
+### Przykład B — Stabilna nawigacja (unikanie przekroczeń limitu czasu) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### Przykład C — Przełączanie kontekstów (natywne okna dialogowe systemu i uprawnienia)
+### Przykład C — Przełączanie kontekstów (natywne okna dialogowe systemu i uprawnienia) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## Proces budowania i uruchamiania
+## Proces budowania i uruchamiania {#build-and-execution-flow}
 
 Aby mieć pewność, że najnowsze zmiany w kodzie Dart i kluczach (Key) są widoczne dla testów, zawsze wykonuj następujące kroki:
 

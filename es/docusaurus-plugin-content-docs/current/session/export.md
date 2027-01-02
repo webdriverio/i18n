@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 `history` muestra los pasos antes de exportar. `history clear` los descarta.
 
-## Page objects
+## Page objects {#page-objects}
 
 `--page-objects` escribe un page object junto al spec. Los selectores se agrupan según la ruta en la que se ejecutaron. Un `$('…')` literal en un paso grabado se convierte en un getter. `$$`, las cadenas que casualmente contienen `$('…')` y un `$(selector)` dinámico se mantienen tal cual.
 
@@ -27,7 +27,7 @@ El comando se niega a sobrescribir un page object que ya exista en el directorio
 
 Un `import` al principio de un paso `exec` se eleva al principio del spec, fuera de la función de test.
 
-## Helpers
+## Helpers {#helpers}
 
 Añade un archivo en `.wdio/helpers/` cuando un paso sea demasiado largo para `exec`. Cada archivo exporta por defecto una función que recibe el navegador y registra comandos con `addCommand`. Los imports relativos se resuelven de forma relativa a ese archivo. Los imports de paquetes sin ruta se resuelven desde el proyecto.
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 Los helpers se cargan al abrir la sesión y de nuevo con `npx wdio session helpers --reload`. Si `.wdio/helpers` todavía no existe, la sesión vigila su creación. Los helpers se convierten en comandos personalizados en el test exportado.
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - [Ejecutar código](/docs/session/exec) — los pasos que graba `export`
 - [Comandos](/docs/session-commands) — flags de `export`, `history` y `helpers`

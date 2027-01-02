@@ -20,7 +20,7 @@ Qué más hará este servicio por ti:
 - Te permitirá configurar y lanzar automáticamente [Sauce Connect](https://docs.saucelabs.com/secure-connections/)
 - Y establecerá puntos de contexto en tu lista de comandos para identificar qué comandos se ejecutaron en qué prueba
 
-## Instalación
+## Instalación {#installation}
 
 La forma más sencilla es mantener `@wdio/sauce-service` como una devDependency en tu `package.json`, a través de:
 
@@ -30,7 +30,7 @@ npm install @wdio/sauce-service --save-dev
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí.](https://webdriver.io/docs/gettingstarted)
 
-## Configuración
+## Configuración {#configuration}
 
 Para usar el servicio para la Máquina Virtual Desktop/Emulador/Simulador y la nube de Dispositivos Reales, necesitas establecer `user` y `key` en tu archivo `wdio.conf.js`. Automáticamente utilizará Sauce Labs para ejecutar tus pruebas de integración. Si ejecutas tus pruebas en Sauce Labs, puedes especificar la región en la que quieres ejecutar tus pruebas mediante la propiedad `region`. Los identificadores disponibles para las regiones son `us` (por defecto) y `eu`. Estas regiones se utilizan para la nube VM de Sauce Labs y la nube de Dispositivos Reales de Sauce Labs. Si no proporcionas la región, será por defecto `us`.
 
@@ -115,25 +115,25 @@ export const config = {
 </TabItem>
 </Tabs>
 
-## Opciones del Servicio de Sauce
+## Opciones del Servicio de Sauce {#sauce-service-options}
 
 Para autorizar el servicio de Sauce Labs, tu configuración debe contener las opciones [`user`](https://webdriver.io/docs/options#user) y [`key`](https://webdriver.io/docs/options#key).
 
-### maxErrorStackLength
+### maxErrorStackLength {#maxerrorstacklength}
 
 Este servicio enviará automáticamente la pila de errores a Sauce Labs cuando una prueba falle. Por defecto, solo enviará las primeras 5 líneas, pero si es necesario, esto puede cambiarse. Ten en cuenta que más líneas resultarán en más llamadas WebDriver, lo que podría ralentizar la ejecución.
 
 Tipo: `number`<br />
 Por defecto: `5`
 
-### sauceConnect
+### sauceConnect {#sauceconnect}
 
 Si es `true`, ejecuta Sauce Connect y abre una conexión segura entre una máquina virtual de Sauce Labs que ejecuta tus pruebas de navegador.
 
 Tipo: `Boolean`<br />
 Por defecto: `false`
 
-### sauceConnectOpts
+### sauceConnectOpts {#sauceconnectopts}
 
 Aplica opciones de Sauce Connect (por ejemplo, para cambiar la configuración del número de puerto o archivo de registro). Consulta [esta lista](https://docs.saucelabs.com/dev/cli/sauce-connect-5/run/) para más información.
 
@@ -142,14 +142,14 @@ NOTA: Al especificar las opciones, el `--` debe omitirse. También puede convert
 Tipo: `Object`<br />
 Por defecto: `{ }`
 
-### uploadLogs
+### uploadLogs {#uploadlogs}
 
 Si es `true`, esta opción carga todos los archivos de registro de WebdriverIO a la plataforma de Sauce Labs para su posterior inspección. Asegúrate de tener configurado [`outputDir`](https://webdriver.io/docs/options#outputdir) en tu configuración wdio para escribir registros en archivos; de lo contrario, los datos se transmitirán a stdout y no se podrán cargar.
 
 Tipo: `Boolean`<br />
 Por defecto: `true`
 
-### setJobName
+### setJobName {#setjobname}
 
 Permite a los usuarios establecer dinámicamente el nombre del trabajo basado en parámetros del trabajador como la configuración de WebdriverIO, las capacidades utilizadas y el título original de la suite.
 
@@ -158,7 +158,7 @@ Por defecto: `(config, capabilities, suiteTitle) => suiteTitle`
 
 ----
 
-## Sobrescribir los metadatos de nombre generados
+## Sobrescribir los metadatos de nombre generados {#overriding-generated-name-metadata}
 
 El servicio genera automáticamente un nombre para cada prueba a partir del nombre de la suite, el nombre del navegador y otra información.
 

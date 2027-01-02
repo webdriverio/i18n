@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 WebdriverIOはこれらの依存関係がインストールされているかを自動的に検出し、設定ファイルとテストをコンパイルします。WDIOの設定ファイルと同じディレクトリに`tsconfig.json`があることを確認してください。
 
-#### カスタムTSConfig
+#### カスタムTSConfig {#custom-tsconfig}
 
 `tsconfig.json`に別のパスを設定する必要がある場合は、TSCONFIG_PATH環境変数に目的のパスを設定するか、wdio設定の[tsConfigPath設定](/docs/configurationfile)を使用してください。
 
 あるいは、`tsx`の[環境変数](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path)を使用することもできます。
 
-#### カスタムエクスポート条件
+#### カスタムエクスポート条件 {#custom-export-conditions}
 
 パッケージが`package.json`の`exports`または`imports`でカスタム条件を使用している場合（たとえば、ビルド済みのJavaScriptではなくTypeScriptのソースを読み込むために`development`条件を使用するモノレポなど）、WebdriverIOの起動時にNode.jsでその条件を有効にする必要があります。`tsconfig.json`で`compilerOptions.customConditions`を設定するだけでは不十分です。これはTypeScriptの型解決を設定するだけであり、実行時に[`tsx`はこれを読み取りません](https://github.com/privatenumber/tsx/issues/574)。
 
@@ -47,11 +47,11 @@ export const config: WebdriverIO.Config = {
 
 条件がパッケージのエクスポートをどのように選択するかについては、Node.jsドキュメントの[ユーザー条件の解決](https://nodejs.org/api/packages.html#resolving-user-conditions)を参照してください。
 
-#### 型チェック
+#### 型チェック {#type-checking}
 
 `tsx`は型チェックをサポートしていないことに注意してください。型をチェックしたい場合は、`tsc`を使用して別のステップで行う必要があります。
 
-## フレームワークのセットアップ
+## フレームワークのセットアップ {#framework-setup}
 
 `tsconfig.json`には以下が必要です：
 
@@ -66,7 +66,7 @@ export const config: WebdriverIO.Config = {
 `webdriverio`や`@wdio/sync`を明示的にインポートすることは避けてください。
 `WebdriverIO`と`WebDriver`の型は、`tsconfig.json`の`types`に追加すると、どこからでもアクセスできるようになります。追加のWebdriverIOサービス、プラグイン、または`devtools`自動化パッケージを使用する場合は、多くのものが追加の型定義を提供しているため、それらも`types`リストに追加してください。
 
-## フレームワークの型
+## フレームワークの型 {#framework-types}
 
 使用するフレームワークに応じて、そのフレームワークの型を`tsconfig.json`のtypesプロパティに追加し、その型定義をインストールする必要があります。これは、組み込みのアサーションライブラリ[`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio)の型サポートを利用したい場合に特に重要です。
 
@@ -129,7 +129,7 @@ export const config: WebdriverIO.Config = {
 </TabItem>
 </Tabs>
 
-## サービス
+## サービス {#services}
 
 ブラウザスコープにコマンドを追加するサービスを使用する場合は、それらも`tsconfig.json`に含める必要があります。たとえば、`@wdio/lighthouse-service`を使用する場合は、次のように`types`にも追加してください：
 
@@ -148,7 +148,7 @@ export const config: WebdriverIO.Config = {
 
 サービスとレポーターをTypeScript設定に追加すると、WebdriverIO設定ファイルの型安全性も強化されます。
 
-## 型定義
+## 型定義 {#type-definitions}
 
 WebdriverIOコマンドを実行する際、通常はすべてのプロパティに型が付いているため、追加の型をインポートする必要はありません。しかし、変数を事前に定義したい場合もあります。これらが型安全であることを保証するために、[`@wdio/types`](https://www.npmjs.com/package/@wdio/types)パッケージで定義されているすべての型を使用できます。たとえば、`webdriverio`のリモートオプションを定義したい場合は、次のようにします：
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## ヒントとコツ
+## ヒントとコツ {#tips-and-hints}
 
-### コンパイルとLint
+### コンパイルとLint {#compile--lint}
 
 完全に安全を期すために、ベストプラクティスに従うことを検討してください：TypeScriptコンパイラでコードをコンパイルし（`tsc`または`npx tsc`を実行）、[pre-commitフック](https://github.com/typicode/husky)で[eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin)を実行するようにします。

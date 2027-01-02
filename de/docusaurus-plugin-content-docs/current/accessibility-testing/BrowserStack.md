@@ -8,7 +8,7 @@ description: "Fügen Sie automatisierte Barrierefreiheitsscans zu WebdriverIO-Te
 
 Sie können Barrierefreiheitstests ganz einfach in Ihre WebdriverIO-Testsuiten integrieren, indem Sie die [Funktion für automatisierte Tests von BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) nutzen.
 
-## Vorteile automatisierter Tests in BrowserStack Accessibility Testing
+## Vorteile automatisierter Tests in BrowserStack Accessibility Testing {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 Um automatisierte Tests in BrowserStack Accessibility Testing zu verwenden, sollten Ihre Tests auf BrowserStack Automate ausgeführt werden.
 
@@ -19,7 +19,7 @@ Die folgenden Vorteile bieten automatisierte Tests:
 * Kein zusätzlicher Wartungsaufwand für Barrierefreiheitstests.
 * Verstehen Sie historische Trends und gewinnen Sie Einblicke in Testfälle.
 
-## Erste Schritte mit BrowserStack Accessibility Testing
+## Erste Schritte mit BrowserStack Accessibility Testing {#get-started-with-browserstack-accessibility-testing}
 
 Befolgen Sie diese Schritte, um Ihre WebdriverIO-Testsuiten in BrowserStack Accessibility Testing zu integrieren:
 

@@ -22,7 +22,7 @@ Il vous suffit de quelques étapes simples pour commencer. Regardez ce tutoriel 
 
 Ou suivez le guide de la section suivante.
 
-## Premiers pas
+## Premiers pas {#getting-started}
 
 Pour initialiser un nouveau projet WebdriverIO, exécutez :
 
@@ -34,7 +34,7 @@ Un assistant d'installation vous guidera tout au long du processus. Lorsqu'on vo
 
 L'assistant de configuration installera tous les paquets requis et créera un fichier `wdio.conf.js` ou `wdio.conf.ts` avec la configuration nécessaire pour tester votre application. Si vous acceptez de générer automatiquement des fichiers de test, vous pouvez exécuter votre premier test via `npm run wdio`.
 
-## Configuration manuelle
+## Configuration manuelle {#manual-setup}
 
 Si vous utilisez déjà WebdriverIO dans votre projet, vous pouvez ignorer l'assistant d'installation et simplement ajouter les dépendances suivantes :
 

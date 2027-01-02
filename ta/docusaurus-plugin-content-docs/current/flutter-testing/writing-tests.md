@@ -6,7 +6,7 @@ description: "Flutter context-க்கு மாறி, flutter_driver extensio
 
 இந்தப் பகுதி, தானியங்கு டெஸ்ட் சூழ்நிலைகளை உருவாக்குவதற்கான நடைமுறை கட்டமைப்பையும், WebdriverIO-ஐப் பயன்படுத்தி Flutter-இன் உள் component tree-உடன் நேரடியாக எவ்வாறு தொடர்புகொள்வது என்பதையும் விளக்குகிறது.
 
-### Context Switching ஏன் அவசியம்?
+### Context Switching ஏன் அவசியம்? {#why-is-context-switching-necessary}
 
 Appium உடன் ஒரு automation session-ஐத் தொடங்கும்போது, driver இயக்க முறைமையின் native context-ஐ, அதாவது `NATIVE_APP`-ஐ mapping செய்வதன் மூலம் செயல்பாட்டைத் தொடங்குகிறது. இந்த context, பயன்பாட்டைச் சுற்றியுள்ள native shell-ஐ மட்டுமே பார்க்க முடியும் (எடுத்துக்காட்டாக system status bar அல்லது native Android/iOS dialogs).
 
@@ -16,13 +16,13 @@ Flutter அதன் user interface-ஐ ஒரு தனிமைப்படு
 ஒவ்வொரு test file-இலும் `beforeEach` hook-இல் `await driver.switchContext('FLUTTER')`-ஐச் சேர்ப்பது பரிந்துரைக்கப்படும் சிறந்த நடைமுறையாகும். முந்தைய டெஸ்ட் `NATIVE_APP`-க்கு மாறியிருந்தால் (எ.கா., OS permission dialogs-ஐக் கையாள) அல்லது ஒரு session செயலில் உள்ள context-ஐ reset செய்தால் ஏற்படக்கூடிய flakiness அல்லது state leakage-ஐத் தவிர்த்து, ஒவ்வொரு டெஸ்டும் `FLUTTER` context-இல் இயங்கத் தொடங்குவதை இது உறுதிசெய்கிறது.
 :::
 
-### `appium-flutter-finder` ஏன் அவசியம்?
+### `appium-flutter-finder` ஏன் அவசியம்? {#why-is-appium-flutter-finder-necessary}
 
 `$('~selector')` அல்லது `$('#id')` போன்ற பாரம்பரிய WebdriverIO selectors, Web அல்லது mobile native interfaces-க்கான உத்திகளைப் பயன்படுத்தி (resource IDs அல்லது XPath போன்றவை) elements-ஐக் கண்டறிய வடிவமைக்கப்பட்டுள்ளன.
 
 Flutter அதன் சொந்த உள் elements-ஐ நிர்வகிக்கிறது மற்றும் தனியுரிமை தேடல் முறைகளைப் (`byValueKey`, `byText`, `byType` போன்றவை) பயன்படுத்துகிறது. `appium-flutter-finder` library ஒரு மொழிபெயர்ப்பாளராகச் செயல்படுவதால் அது அவசியமாகிறது: இது இந்த Flutter-க்குரிய locator உத்திகளை, `appium-flutter-driver` Dart Virtual Machine (VM)-க்குள் புரிந்துகொண்டு இயக்கக்கூடிய serialized வடிவத்தில் (Base64/JSON) வெளிப்படுத்துகிறது.
 
-### நடைமுறை டெஸ்ட் எடுத்துக்காட்டுகள்
+### நடைமுறை டெஸ்ட் எடுத்துக்காட்டுகள் {#practical-test-examples}
 
 widgets-ஐக் கண்டறிய `appium-flutter-finder`-ஐப் பயன்படுத்தி, `driver.execute('flutter:<command>')` மூலம் இயக்கப்படும் நேரடி extension commands-உடன் இணைத்து, பொதுவான சூழ்நிலைகளை நாங்கள் ஆவணப்படுத்துகிறோம்.
 
@@ -36,7 +36,7 @@ widgets-ஐக் கண்டறிய `appium-flutter-finder`-ஐப் பய
 கிடைக்கக்கூடிய commands, parameters மற்றும் return types-இன் முழுப் பட்டியலுக்கு, [Appium Flutter Driver Commands Documentation](https://github.com/appium/appium-flutter-driver#commands), [Node.js Finder source code](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) மற்றும் [npm-இல் appium-flutter-finder](https://www.npmjs.com/package/appium-flutter-finder) ஆகியவற்றைப் பார்க்கவும்.
 :::
 
-### எடுத்துக்காட்டு A — எளிய தொடர்பு (Counter flow)
+### எடுத்துக்காட்டு A — எளிய தொடர்பு (Counter flow) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### எடுத்துக்காட்டு B — நிலையான Navigation (Timeouts-ஐத் தவிர்த்தல்)
+### எடுத்துக்காட்டு B — நிலையான Navigation (Timeouts-ஐத் தவிர்த்தல்) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### எடுத்துக்காட்டு C — Contexts-ஐ மாற்றுதல் (Native OS Dialogs & Permissions)
+### எடுத்துக்காட்டு C — Contexts-ஐ மாற்றுதல் (Native OS Dialogs & Permissions) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## Build மற்றும் Execution Flow
+## Build மற்றும் Execution Flow {#build-and-execution-flow}
 
 உங்கள் சமீபத்திய Dart code மற்றும் Key மாற்றங்கள் டெஸ்ட்களுக்குத் தெரிவதை உறுதிசெய்ய, எப்போதும் இந்தப் படிகளைப் பின்பற்றவும்:
 

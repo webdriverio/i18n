@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-#### コンポーネントテストハーネス
+#### コンポーネントテストハーネス {#component-test-harnesses}
 
 > コンポーネントハーネスは、テストがサポートされたAPIを通じてコンポーネントと対話できるようにするクラスです。各ハーネスのAPIは、ユーザーが行うのと同じ方法でコンポーネントと対話します。ハーネスAPIを使用することで、テストはコンポーネントの内部構造（DOMの構造の変更など）に対する更新から自分自身を保護します。コンポーネントハーネスのアイデアは、統合テストで一般的に使用される[PageObject](https://martinfowler.com/bliki/PageObject.html)パターンから来ています。
 
@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-## インストール
+## インストール {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -53,7 +53,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## 使用方法
+## 使用方法 {#usage}
 
 __メソッド__
 
@@ -93,20 +93,20 @@ describe('Angular Material Harness', () => {
 より多くの例は[こちら][examples]をご覧ください。
 
 
-## 開発
+## 開発 {#development}
 
 [開発者ドキュメント][developer]をご覧ください。
 
 
-## 貢献
+## 貢献 {#contributing}
 
-#### > 協力したい方へ
+#### > 協力したい方へ {#-want-to-help-}
 
 バグを報告したり、コードを貢献したり、ドキュメントを改善したりしたいですか？素晴らしいです！
 
 ただし、まず[貢献ガイドライン][contributing]を読み、提出プロセス、コーディングルールなどについて学んでください。
 
-#### > 行動規範
+#### > 行動規範 {#-code-of-conduct}
 
 [行動規範][codeofconduct]を読んで従い、このプロジェクトをオープンで包括的に保つのを手伝ってください。
 

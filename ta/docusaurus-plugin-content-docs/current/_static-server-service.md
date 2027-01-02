@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 சில திட்டங்கள் முன்-முனை சொத்துக்கள் மட்டுமே, மேலும் நிலையான சேவையகத்தைத் தவிர வேறு எதிலும் இயங்காது. இந்த சேவை சோதனையின் போது நிலையான கோப்பு சேவையகத்தை இயக்க உதவுகிறது.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 எளிதான வழி `@wdio/static-server-service` ஐ `package.json` இல் `devDependency` ஆக சேர்ப்பது:
 
@@ -19,7 +19,7 @@ npm install @wdio/static-server-service --save-dev
 
 `WebdriverIO` எவ்வாறு நிறுவுவது என்ற வழிமுறைகளைப் [இங்கே](https://webdriver.io/docs/gettingstarted) காணலாம்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 நிலையான சேவையக சேவையைப் பயன்படுத்த, உங்கள் சேவை வரிசையில் `static-server` ஐச் சேர்க்கவும்:
 
@@ -32,9 +32,9 @@ export const config = {
 };
 ```
 
-## விருப்பங்கள்
+## விருப்பங்கள் {#options}
 
-### `folders` (தேவை)
+### `folders` (தேவை) {#folders-required}
 
 கோப்புறை பாதைகள் மற்றும் இணைப்பு புள்ளிகளின் வரிசை.
 
@@ -59,7 +59,7 @@ export const config = {
  };
 ```
 
-### `port`
+### `port` {#port}
 
 சேவையகத்தைப் பிணைக்க போர்ட்.
 
@@ -67,7 +67,7 @@ export const config = {
 
 இயல்புநிலை: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 இடைநிலை பொருள்களின் வரிசை. இவற்றை கட்டமைப்பில் ஏற்றி துவக்கி, நிலையான சேவையகம் பயன்படுத்த அவற்றை அனுப்பவும்.
 

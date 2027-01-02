@@ -4,7 +4,7 @@ title: Αυτόματη συμπλήρωση
 description: "Αποκτήστε αυτόματη συμπλήρωση και ενσωματωμένη τεκμηρίωση API για τις εντολές του WebdriverIO στο IntelliJ, το WebStorm και το Visual Studio Code."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 Η αυτόματη συμπλήρωση λειτουργεί απευθείας, χωρίς επιπλέον ρυθμίσεις, στο IDEA και στο WebStorm.
 
@@ -20,7 +20,7 @@ description: "Αποκτήστε αυτόματη συμπλήρωση και ε
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Το Visual Studio Code συνήθως έχει ενσωματωμένη αυτόματα την υποστήριξη τύπων και δεν απαιτείται καμία ενέργεια.
 

@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Δείτε το [Αρχείο Διαμόρφωσης](/docs/configurationfile) για όλες τις επιλογές του `wdio.conf.ts`.
 
-## Εντολές
+## Εντολές {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Κάθε εντολή εμφανίζει τις δικές της επιλογές με το `--help`, π.χ. `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 Η εντολή `config` εκτελεί τον οδηγό διαμόρφωσης και δημιουργεί ένα `wdio.conf.ts` (ή `wdio.conf.js`) με βάση τις απαντήσεις σας.
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 Το `npx wdio config --help` παραθέτει τα flags του οδηγού και τις τιμές που δέχονται. Ένα flag για ερώτηση που ο οδηγός δεν κάνει για τη δική σας ρύθμιση προκαλεί σφάλμα, όπως και μια τιμή που δεν προσφέρει. Δείτε το [Απαντήστε στον οδηγό με flags](/docs/gettingstarted#answer-the-wizard-with-flags) για παραδείγματα.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > Αυτή είναι η προεπιλεγμένη εντολή για την εκτέλεση της διαμόρφωσής σας.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 Το `--tsConfigPath` υπερισχύει της ρύθμισης [`tsConfigPath`](/docs/configurationfile) της διαμόρφωσής σας. Δείτε το [TypeScript](/docs/typescript) για το πώς το WebdriverIO μεταγλωττίζει τα specs σας με το `tsx`.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 Η εντολή `install` προσθέτει έναν reporter, service, framework, plugin ή runner σε ένα υπάρχον έργο. Εγκαθιστά το πακέτο, το προσθέτει στο `package.json` σας και ενημερώνει το αρχείο διαμόρφωσής σας.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 Το `npx wdio install --help` εμφανίζει κάθε υποστηριζόμενο πακέτο μαζί με το όνομά του στο npm.
 
-#### Λίστα υποστηριζόμενων services
+#### Λίστα υποστηριζόμενων services {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Λίστα υποστηριζόμενων reporters
+#### Λίστα υποστηριζόμενων reporters {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Λίστα υποστηριζόμενων frameworks
+#### Λίστα υποστηριζόμενων frameworks {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Λίστα υποστηριζόμενων plugins και runners
+#### Λίστα υποστηριζόμενων plugins και runners {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 Η εντολή `repl` ξεκινά ένα WebDriver session και ανοίγει ένα διαδραστικό prompt όπου εκτελείτε εντολές του WebdriverIO. Χρησιμοποιήστε την για να δοκιμάσετε selectors και εντολές χωρίς να γράψετε spec. Δείτε το [REPL interface](/docs/repl) για περισσότερα.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 Η εντολή `session` χειρίζεται έναν browser, μια εφαρμογή κινητού ή μια εφαρμογή desktop από το shell, με μία εντολή ανά κλήση. Έχει σχεδιαστεί για coding agents: ανοίγουν ένα session, λαμβάνουν snapshots, κάνουν κλικ και πληκτρολογούν, και εξάγουν όσα έκαναν ως δοκιμή. Δείτε το [wdio session](/docs/session) για τη ροή εργασίας και το [wdio session commands](/docs/session-commands) για κάθε ενέργεια.
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - [Αρχείο Διαμόρφωσης](/docs/configurationfile): όλες οι επιλογές του `wdio.conf.ts`
 - [Ξεκινώντας](/docs/gettingstarted): ρύθμιση ενός έργου με τον οδηγό

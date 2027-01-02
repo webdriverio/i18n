@@ -9,11 +9,11 @@ Per favore consulta la nostra [pagina OpenCollective](https://opencollective.com
 
 Grazie a tutti coloro che doneranno o hanno donato denaro alla collettività e quindi hanno sostenuto il progetto e tutti coloro che hanno contribuito. Significa davvero molto ❤️
 
-## Politiche di Spesa
+## Politiche di Spesa {#expense-policies}
 
 Vogliamo essere trasparenti nel modo in cui accettiamo le spese per la collettività. Tutti dovrebbero essere idonei a partecipare e inviare spese per lo sviluppo di determinate funzionalità. Vogliamo anche restituire alla comunità permettendo di rimborsare le spese per eventi. I seguenti tipi di spese possono essere idonei al rimborso dalla collettività:
 
-### Spese per Eventi
+### Spese per Eventi {#event-expenses}
 
 Se organizzi un evento con un relatore che parla dell'utilizzo di WebdriverIO e delle sue funzionalità, puoi richiedere un rimborso fino a __$100__. I requisiti di rimborso per le spese degli eventi includono:
 
@@ -22,7 +22,7 @@ Se organizzi un evento con un relatore che parla dell'utilizzo di WebdriverIO e 
 - Devi utilizzare i fondi per spese qualificate come cibo, bevande, affitto di sale o attrezzature
 - Devi presentare le ricevute con la tua richiesta di rimborso
 
-### Spese di Sviluppo
+### Spese di Sviluppo {#development-expenses}
 
 Se hai svolto lavoro di sviluppo su qualsiasi repository all'interno dell'organizzazione GitHub di WebdriverIO, puoi richiedere un rimborso fino a __$1000__ se vengono soddisfatti i seguenti requisiti:
 
@@ -34,7 +34,7 @@ Se hai svolto lavoro di sviluppo su qualsiasi repository all'interno dell'organi
 - Devi rivendicare un problema [`Expensable 💸`](https://github.com/webdriverio/webdriverio/labels/Expensable%20%F0%9F%92%B8) commentando il thread del problema per assicurarti che nessun altro stia lavorando allo stesso problema
 - Chiunque contribuisca a WebdriverIO è idoneo a richiedere il rimborso del proprio lavoro se le funzionalità implementate o le correzioni di bug non sono obiettivi di un lavoro commerciale
 
-### Spese di Viaggio
+### Spese di Viaggio {#travel-expenses}
 
 Se sei un membro del [Comitato Direttivo Tecnico](https://github.com/webdriverio/webdriverio/blob/main/AUTHORS.md#tsc-technical-steering-committee), sei idoneo a richiedere il rimborso di voli e alloggi in hotel per viaggi a conferenze o meetup come parte di un impegno di presentazione su WebdriverIO, non pagati dall'evento stesso o da un'azienda. Puoi richiedere fino a $500. I requisiti di rimborso per le spese di viaggio includono:
 

@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # பயன்பாடு
 
-## விஷுவல் அறிக்கையை உருவாக்குதல்
+## விஷுவல் அறிக்கையை உருவாக்குதல் {#building-the-visual-report}
 
 உங்கள் விஷுவல் சோதனைகளை இயக்கி, அவை `output.json` கோப்பை உருவாக்கியதும், CLI அல்லது ஊடாடும் தூண்டல்களை (interactive prompts) பயன்படுத்தி விஷுவல் அறிக்கையை உருவாக்கலாம்.
 
-### CLI பயன்பாடு
+### CLI பயன்பாடு {#cli-usage}
 
 பின்வரும் CLI கட்டளையை இயக்குவதன் மூலம் அறிக்கையை உருவாக்கலாம்:
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### தேவையான விருப்பங்கள்:
+#### தேவையான விருப்பங்கள்: {#required-options}
 
 -   `--jsonOutput`: விஷுவல் டெஸ்டிங் சேவையால் உருவாக்கப்பட்ட `output.json` கோப்பிற்கான சார்புப் பாதை (relative path). இந்தப் பாதை, நீங்கள் கட்டளையை இயக்கும் கோப்பகத்தைப் பொறுத்தது.
 -   `--reportFolder`: உருவாக்கப்படும் அறிக்கை சேமிக்கப்படும் சார்புக் கோப்பகம். இந்தப் பாதையும் நீங்கள் கட்டளையை இயக்கும் கோப்பகத்தைப் பொறுத்தது.
 
-#### விருப்பத் தேர்வுகள்:
+#### விருப்பத் தேர்வுகள்: {#optional-options}
 
 -   `--logLevel`: விரிவான பதிவுகளைப் பெற `debug` என அமைக்கவும்; இது குறிப்பாகச் சிக்கல்களைத் தீர்க்கப் பயனுள்ளதாக இருக்கும்.
 
-#### எடுத்துக்காட்டு
+#### எடுத்துக்காட்டு {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### அறிக்கையைப் பார்த்தல்
+#### அறிக்கையைப் பார்த்தல் {#viewing-the-report}
 
 :::warning
 `path/to/report/index.html` ஐ **ஒரு உள்ளூர் சர்வரிலிருந்து வழங்காமல்** நேரடியாக உலாவியில் திறந்தால் அது **வேலை செய்யாது**.
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 வழங்கப்பட்ட URL ஐ உங்கள் உலாவியில் திறப்பதன் மூலம் இப்போது அறிக்கையைப் பார்க்கலாம்.
 
-### ஊடாடும் தூண்டல்களைப் பயன்படுத்துதல்
+### ஊடாடும் தூண்டல்களைப் பயன்படுத்துதல் {#using-interactive-prompts}
 
 மாற்றாக, பின்வரும் கட்டளையை இயக்கி, தூண்டல்களுக்குப் பதிலளிப்பதன் மூலம் அறிக்கையை உருவாக்கலாம்:
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### அறிக்கையைப் பார்த்தல்
+#### அறிக்கையைப் பார்த்தல் {#viewing-the-report-1}
 
 :::warning
 `path/to/report/index.html` ஐ **ஒரு உள்ளூர் சர்வரிலிருந்து வழங்காமல்** நேரடியாக உலாவியில் திறந்தால் அது **வேலை செய்யாது**.

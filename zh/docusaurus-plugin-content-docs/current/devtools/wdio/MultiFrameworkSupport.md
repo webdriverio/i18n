@@ -13,7 +13,7 @@ DevTools 可自动与 Mocha、Jasmine 和 Cucumber 配合使用，无需任何�
 
 相同的调试界面、测试重新运行和可视化功能在所有框架中表现一致。
 
-## 配置
+## 配置 {#configuration}
 
 ```js
 // wdio.conf.js

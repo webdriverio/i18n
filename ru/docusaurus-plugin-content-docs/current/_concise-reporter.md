@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > Плагин WebdriverIO для создания отчетов в кратком стиле.
 
-## Установка
+## Установка {#installation}
 
 Самый простой способ - сохранить `@wdio/concise-reporter` как devDependency в вашем `package.json`, с помощью:
 
@@ -19,7 +19,7 @@ npm install @wdio/concise-reporter --save-dev
 
 Инструкции по установке `WebdriverIO` можно найти [здесь](https://webdriver.io/docs/gettingstarted).
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Следующий код показывает стандартную конфигурацию тест-раннера wdio. Просто добавьте `'concise'` как репортер
 в массив.

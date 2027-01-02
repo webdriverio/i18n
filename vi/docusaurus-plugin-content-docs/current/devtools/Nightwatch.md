@@ -8,7 +8,7 @@ Adapter Nightwatch dành cho [WebdriverIO DevTools](https://github.com/webdriver
 
 Để tìm hiểu vì sao một bài kiểm thử thất bại, dù trên máy của bạn hay chỉ trên CI, hãy làm theo [Gỡ lỗi bài kiểm thử Nightwatch](/docs/devtools/debug-nightwatch-tests). Trang này là tài liệu tham khảo cho mọi cách thiết lập và tùy chọn.
 
-## Cài đặt
+## Cài đặt {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -18,7 +18,7 @@ Yêu cầu Node.js 22.23.4+, 24.22.1+ hoặc 26.15.1+ và Nightwatch 3 trở lê
 
 ## Thiết lập {#setup}
 
-### Nightwatch tiêu chuẩn (kiểu mocha)
+### Nightwatch tiêu chuẩn (kiểu mocha) {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 Ở chế độ live, phiên chạy vẫn mở sau khi các bài kiểm thử kết thúc để bạn xem lại kết quả. Đóng cửa sổ DevTools để kết thúc phiên chạy, hoặc nhấn Ctrl+C để thoát mà vẫn giữ cửa sổ mở.
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 Import `cucumberHooksPath` cùng với export chính và truyền nó vào tùy chọn `require` của Cucumber. Thao tác này đăng ký các hook kịch bản `Before` / `After` và các hook bước `BeforeStep` / `AfterStep`, tương ứng với hành vi `beforeScenario` / `afterScenario` của service WebdriverIO. Một hook `After` chạy trước khi thoát sẽ ghi trace của từng kịch bản trong lúc phiên trình duyệt vẫn còn hoạt động.
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## Các tùy chọn cấu hình
+## Các tùy chọn cấu hình {#configuration-options}
 
 | Tùy chọn | Kiểu | Mặc định | Mô tả |
 |--------|------|---------|-------------|
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 Để xem tài liệu tham khảo đầy đủ về tính năng screencast (hỗ trợ trình duyệt, đường dẫn đầu ra trên cả ba adapter), hãy xem [trang Screencast](/docs/devtools/wdio/screencast).
 
-## Thu thập BiDi (bật thủ công)
+## Thu thập BiDi (bật thủ công) {#bidi-capture-opt-in}
 
 Bật thu thập WebDriver BiDi cho thông báo console của trình duyệt, ngoại lệ JS và các yêu cầu mạng. Đây là cùng một cơ chế mà selenium-devtools sử dụng: cả hai adapter dùng chung logic kết nối trong `@wdio/devtools-core`.
 
@@ -177,7 +177,7 @@ Trên Chrome, performance log sau đó nâng cấp tại chỗ các hàng Resour
 
 **Hãy đặt `webSocketUrl: true` ngay cả khi không dùng `bidi: true`.** Với tùy chọn này, adapter đăng ký bộ thu thập trang ngay từ lúc tài liệu bắt đầu tải trên mọi trang, nhờ đó tính năng du hành thời gian DOM vẫn chính xác qua các lần điều hướng. Nếu không có nó, adapter sẽ chuyển sang chèn bộ thu thập sau mỗi lần điều hướng, và có thể bỏ lỡ những khoảnh khắc đầu tiên của một trang mới.
 
-## Đọc trực tiếp qua WebDriver và grid từ xa
+## Đọc trực tiếp qua WebDriver và grid từ xa {#direct-webdriver-reads-and-remote-grids}
 
 Một số thao tác đọc của plugin đi thẳng tới driver qua giao thức truyền tải HTTP của WebDriver thay vì qua hàng đợi lệnh của Nightwatch. Các thao tác này gồm:
 
@@ -190,7 +190,7 @@ Một lệnh được đưa qua hàng đợi trong lúc một lệnh kiểm th�
 
 Chúng sử dụng đúng kết nối mà Nightwatch được cấu hình. Kết nối dùng https khi `webdriver.ssl` được đặt, hoặc khi tùy chọn này không được đặt và cổng là 443. Xác thực cơ bản lấy từ `webdriver.username` và `webdriver.access_key`. Do đó, một grid từ xa dùng https hoặc yêu cầu thông tin đăng nhập không cần cấu hình thêm gì cho plugin.
 
-## Chế độ trace
+## Chế độ trace {#trace-mode}
 
 Đây là cơ chế thu thập không giao diện: không có cửa sổ giao diện DevTools nào được mở. Khi phiên kết thúc, adapter ghi một tệp `trace-<sessionId>.zip` di động (hoặc một thư mục) vào thư mục `test-results/` (bên cạnh thư mục kiểm thử / cấu hình đã xác định). Artifact này có cùng cấu trúc với artifact trace của WebdriverIO.
 
@@ -201,7 +201,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### Mức độ chi tiết và Cucumber
+### Mức độ chi tiết và Cucumber {#granularity-and-cucumber}
 
 `traceGranularity` xác định phạm vi mà một artifact bao phủ: `'session'` (mặc định), `'spec'` hoặc `'test'`.
 
@@ -247,7 +247,7 @@ Các tùy chọn theo từng bài kiểm thử, gồm `traceGranularity: 'test'`
 
 Giao diện **BDD `describe/it`** là ngoại lệ: Nightwatch chạy mỗi `it()` ở bên trong và chỉ kích hoạt hook theo từng bài kiểm thử của plugin một lần cho mỗi module. Do đó, `traceGranularity: 'test'` bị gộp thành một lát cắt duy nhất ở **phạm vi phiên**, gắn với bài kiểm thử đầu tiên. Manifest artifact vẫn liệt kê mọi testcase với trạng thái chính xác; chỉ việc gắn lát cắt/artifact theo từng bài kiểm thử bị gộp lại. Các trace ở mức phiên và mức spec không bị ảnh hưởng.
 
-## Ví dụ
+## Ví dụ {#examples}
 
 Các ví dụ hoạt động được nằm trong thư mục `examples/` cấp cao nhất của repo. Build workspace một lần (`pnpm install && pnpm build`), sau đó chạy từ thư mục gốc của repo:
 
@@ -257,7 +257,7 @@ Các ví dụ hoạt động được nằm trong thư mục `examples/` cấp c
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) (`nightwatch.mobile.conf.cjs`) | Appium (ứng dụng Clock trên Android; Settings trên iOS với `DEVTOOLS_MOBILE_PLATFORM=ios`) | `pnpm demo:nightwatch:mobile` |
 
-## Di động (Appium)
+## Di động (Appium) {#mobile-appium}
 
 Các phiên Appium được thu thập ở cả chế độ live và trace. Để cấu hình:
 
@@ -296,7 +296,7 @@ Các phiên gốc ghi lại lệnh, ảnh chụp màn hình và dữ liệu ph�
 
 Hãy thử với `pnpm demo:nightwatch:mobile`, chạy từ thư mục gốc của một bản checkout đã build của repo devtools (các bước thiết lập có trong [Chạy một ví dụ](/docs/devtools/mobile#running-an-example)). Xem [trang Kiểm thử di động](/docs/devtools/mobile) để có tài liệu tham khảo đầy đủ về di động.
 
-## Tính năng
+## Tính năng {#features}
 
 Adapter Nightwatch mang lại trải nghiệm giao diện DevTools giống như WebdriverIO. Mọi tính năng dưới đây đều được thu thập tự động với thiết lập cơ bản `globals: nightwatchDevtools({ port: 3000 })`, không cần cấu hình riêng cho từng tính năng (riêng nhật ký mạng cần thêm `'goog:loggingPrefs': { performance: 'ALL' }`, như trong phần [Thiết lập](#setup)). Các liên kết dẫn tới tài liệu tham khảo đầy đủ của từng tính năng.
 
@@ -316,7 +316,7 @@ Screencast là tính năng duy nhất có các tùy chọn riêng (danh sách đ
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## Hạn chế
+## Hạn chế {#limitations}
 
 Nightwatch không cung cấp hệ thống hook framework sâu như WebdriverIO, nên có một vài khác biệt so với service WDIO DevTools:
 

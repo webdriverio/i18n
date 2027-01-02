@@ -13,7 +13,7 @@ Bạn có thể sửa đổi đồng hồ hệ thống trình duyệt bằng cá
 
 Đồng hồ bắt đầu từ thời điểm unix epoch (timestamp 0). Điều này có nghĩa là khi bạn khởi tạo new Date trong ứng dụng của mình, nó sẽ có thời gian là ngày 1 tháng 1 năm 1970 nếu bạn không truyền bất kỳ tùy chọn nào khác cho lệnh `emulate`.
 
-## Ví dụ
+## Ví dụ {#example}
 
 Khi gọi `browser.emulate('clock', { ... })`, nó sẽ ngay lập tức ghi đè các hàm toàn cục cho trang hiện tại cũng như tất cả các trang tiếp theo, ví dụ:
 

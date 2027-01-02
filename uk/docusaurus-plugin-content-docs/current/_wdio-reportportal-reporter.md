@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > Плагін репортера WebdriverIO для звітування результатів у Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## Installation
+## Installation {#installation}
 
 Найпростіший спосіб - тримати `wdio-reportportal-reporter` та `wdio-reportportal-service` як devDependency у вашому `package.json`.
 
@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 Інструкції щодо встановлення `WebdriverIO` можна знайти [тут](https://webdriver.io/docs/gettingstarted.html).
 
-## Configuration
+## Configuration {#configuration}
 
 Налаштуйте вихідний каталог у файлі wdio.conf.js:
 
@@ -91,7 +91,7 @@ exports.config = {
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Methods description
+### Methods description {#methods-description}
 
 * `reporter.addAttribute({key, value})` – додати атрибут до поточного тесту.
   * `key` (*string*, optional) - ключ атрибута. Повинен бути непорожнім рядком.
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Getting link to Report Portal UI launch page
+## Getting link to Report Portal UI launch page {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Reporting test to existing launch
+## Reporting test to existing launch {#reporting-test-to-existing-launch}
 
 Якщо ви хочете звітувати тест до існуючого активного запуску, ви можете передати його до репортера через змінну середовища `REPORT_PORTAL_LAUNCH_ID`
 Ви відповідаєте за завершення запуску, а також за запуск такого запуску.
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## License
+## License {#license}
 
 Цей проект ліцензований під ліцензією MIT - див. файл [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) для деталей

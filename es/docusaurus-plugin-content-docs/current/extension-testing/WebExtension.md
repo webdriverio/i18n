@@ -8,7 +8,7 @@ WebdriverIO es la herramienta ideal para automatizar un navegador. Las extension
 
 Carga la extensión antes de la primera navegación con la configuración de capabilities que se muestra a continuación. Para instalar y eliminar una a mitad de una sesión de [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension), usa [`installExtension`](/docs/api/browser/installExtension) y [`uninstallExtension`](/docs/api/browser/uninstallExtension).
 
-## Cargar una extensión web en el navegador
+## Cargar una extensión web en el navegador {#loading-a-web-extension-into-the-browser}
 
 Como primer paso, tenemos que cargar la extensión bajo prueba en el navegador como parte de nuestra sesión. Esto funciona de manera diferente para Chrome y Firefox.
 
@@ -18,7 +18,7 @@ Esta documentación omite las extensiones web de Safari, ya que su soporte está
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Cargar una extensión web en Chrome se puede hacer proporcionando una cadena codificada en `base64` del archivo `crx` o proporcionando una ruta a la carpeta de la extensión web. Lo más sencillo es hacer lo segundo, definiendo tus capabilities de Chrome de la siguiente manera:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 Para crear un perfil de Firefox que incluya extensiones, puedes usar el [Firefox Profile Service](/docs/firefox-profile-service) para configurar tu sesión en consecuencia. Sin embargo, podrías encontrarte con problemas en los que tu extensión desarrollada localmente no se pueda cargar debido a problemas de firma. En ese caso, también puedes cargar una extensión en el hook `before` mediante el comando [`installAddOn`](/docs/api/gecko#installaddon), p. ej.:
 
@@ -97,7 +97,7 @@ Para generar un archivo `.xpi`, se recomienda usar el paquete NPM [`web-ext`](ht
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## Instalar una extensión durante la sesión
+## Instalar una extensión durante la sesión {#install-an-extension-during-the-session}
 
 Desde la v10, [`browser.installExtension`](/docs/api/browser/installExtension) y [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) instalan una extensión web a mitad de una sesión de WebDriver BiDi y devuelven su id. Úsalos cuando la extensión no deba estar presente al iniciar, o cuando la misma prueba la instala, la ejercita y la elimina.
 
@@ -140,7 +140,7 @@ La sesión tiene que hablar WebDriver BiDi. Una sesión clásica lanza `installE
 
 `uninstallExtension` recibe la cadena de id que devolvió `installExtension`.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome y Edge implementan `webExtension.install` y lo mantienen desactivado hasta que inicias el navegador con `--enable-unsafe-extension-debugging` y `--remote-debugging-pipe`. Chrome 136 y versiones posteriores también requieren `--user-data-dir` siempre que se establezca `--remote-debugging-pipe`. Sin esos argumentos, el comando falla con `unknown error - Method not available`.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Usa `ms:edgeOptions` para Edge. Firefox carga la extensión en una sesión BiDi normal y no necesita estos argumentos.
 
-## Consejos y trucos
+## Consejos y trucos {#tips--tricks}
 
 La siguiente sección contiene un conjunto de consejos y trucos útiles que pueden ser de ayuda al probar una extensión web.
 
-### Probar el modal emergente en Chrome
+### Probar el modal emergente en Chrome {#test-popup-modal-in-chrome}
 
 Si defines una entrada de browser action `default_popup` en el [manifiesto de tu extensión](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action), puedes probar esa página HTML directamente, ya que hacer clic en el icono de la extensión en la barra superior del navegador no funcionará. En su lugar, tienes que abrir directamente el archivo html del popup.
 

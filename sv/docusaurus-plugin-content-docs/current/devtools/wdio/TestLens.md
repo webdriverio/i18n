@@ -14,7 +14,7 @@ TestLens erbjuder intelligent kodnavigering mellan DevTools-gränssnittet och di
 
 Denna sömlösa koppling mellan gränssnitt och kod snabbar upp felsökningen genom att eliminera manuellt kodsökande när du undersöker misslyckade tester.
 
-## Demo
+## Demo {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

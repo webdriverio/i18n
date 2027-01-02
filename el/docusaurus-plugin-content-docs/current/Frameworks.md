@@ -17,7 +17,7 @@ description: "Διαμορφώστε το Mocha, το Jasmine, το Cucumber.js 
 Σημειώστε ότι το WebdriverIO αναλαμβάνει επίσης τη δημιουργία και τον τερματισμό της συνεδρίας Selenium, οπότε δεν χρειάζεται να το κάνετε
 εσείς.
 
-## Χρήση του Mocha
+## Χρήση του Mocha {#using-mocha}
 
 Αρχικά, εγκαταστήστε το πακέτο προσαρμογέα από το NPM:
 
@@ -59,7 +59,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Επιλογές Mocha
+### Επιλογές Mocha {#mocha-options}
 
 Οι παρακάτω επιλογές μπορούν να εφαρμοστούν στο `wdio.conf.js` σας για να διαμορφώσετε το περιβάλλον του Mocha. __Σημείωση:__ δεν υποστηρίζονται όλες οι επιλογές του Mocha. Η επιλογή `parallel` εξακολουθεί να αφορά το δικό του worker pool του Mocha και θα προκαλέσει σφάλμα εδώ — το WDIO testrunner ήδη εκτελεί παράλληλα τα specs σε διαφορετικά capabilities και workers. Για να εκτελέσετε ταυτόχρονα τις δοκιμές ενός αρχείου spec, χρησιμοποιήστε το [`parallelMode`](#parallelmode). Το CLI του Mocha 12 μετακινήθηκε επίσης από το yargs στο `util.parseArgs` του Node· αυτό επηρεάζει μόνο την άμεση κλήση του `mocha`, όχι τα `mochaOpts` που περνούν μέσω του `wdio`. Μπορείτε να περάσετε αυτές τις επιλογές πλαισίου ως ορίσματα, π.χ.:
 
@@ -79,7 +79,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 Υποστηρίζονται οι ακόλουθες επιλογές του Mocha:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -215,7 +215,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-## Χρήση του Jasmine
+## Χρήση του Jasmine {#using-jasmine}
 
 Αρχικά, εγκαταστήστε το πακέτο προσαρμογέα από το NPM:
 
@@ -225,7 +225,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 Στη συνέχεια, μπορείτε να διαμορφώσετε το περιβάλλον του Jasmine ορίζοντας μια ιδιότητα `jasmineOpts` στη διαμόρφωσή σας. Μια λίστα με όλες τις επιλογές υπάρχει στον [ιστότοπο του έργου Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
 
-### Επιλογές Jasmine
+### Επιλογές Jasmine {#jasmine-options}
 
 Οι παρακάτω επιλογές μπορούν να εφαρμοστούν στο `wdio.conf.js` σας για να διαμορφώσετε το περιβάλλον του Jasmine μέσω της ιδιότητας `jasmineOpts`. Για περισσότερες πληροφορίες σχετικά με αυτές τις επιλογές διαμόρφωσης, δείτε την [τεκμηρίωση του Jasmine](https://jasmine.github.io/api/edge/Configuration). Μπορείτε να περάσετε αυτές τις επιλογές πλαισίου ως ορίσματα, π.χ.:
 
@@ -245,7 +245,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 Υποστηρίζονται οι ακόλουθες επιλογές του Jasmine:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -349,7 +349,7 @@ Seed που χρησιμοποιείται ως βάση για την τυχα�
 
 </Option>
 
-### Assertions
+### Assertions {#assertions}
 
 Με το Jasmine, το καθολικό `expect` συνδυάζει τους matchers του Jasmine και τους [matchers του WebdriverIO](/docs/api/expect-webdriverio):
 
@@ -380,7 +380,7 @@ await expect(some($$('li'))).toHaveAttribute('data-state', 'on')
 
 Για TypeScript, προσθέστε το `jasmine` στα `types`, δείτε [Ρύθμιση TypeScript](/docs/typescript).
 
-## Χρήση του Cucumber
+## Χρήση του Cucumber {#using-cucumber}
 
 Αρχικά, εγκαταστήστε το πακέτο προσαρμογέα από το NPM:
 
@@ -394,7 +394,7 @@ npm install @wdio/cucumber-framework --save-dev
 
 Για να ξεκινήσετε γρήγορα με το Cucumber, ρίξτε μια ματιά στο έργο μας [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate), το οποίο περιλαμβάνει όλους τους ορισμούς βημάτων που χρειάζεστε για να ξεκινήσετε, και θα γράφετε αρχεία feature αμέσως.
 
-### Επιλογές Cucumber
+### Επιλογές Cucumber {#cucumber-options}
 
 Οι παρακάτω επιλογές μπορούν να εφαρμοστούν στο `wdio.conf.js` σας για να διαμορφώσετε το περιβάλλον του Cucumber μέσω της ιδιότητας `cucumberOpts`:
 
@@ -413,7 +413,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ cucumberOpts: {
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ cucumberOpts: {
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ cucumberOpts: {
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ cucumberOpts: {
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ cucumberOpts: {
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ cucumberOpts: {
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ cucumberOpts: {
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ cucumberOpts: {
 </Option>
 ***Σημειώστε ότι αυτή είναι επιλογή ειδική για το @wdio/cucumber-framework και δεν αναγνωρίζεται από το ίδιο το cucumber-js***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ cucumberOpts: {
 </Option>
 ***Σημειώστε ότι αυτή είναι επιλογή ειδική για το @wdio/cucumber-framework και δεν αναγνωρίζεται από το ίδιο το cucumber-js***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ cucumberOpts: {
 </Option>
 ***Σημειώστε ότι αυτή είναι επιλογή ειδική για το @wdio/cucumber-framework και δεν αναγνωρίζεται από το ίδιο το cucumber-js***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ cucumberOpts: {
 </Option>
 Το Cucumber συγχωνεύει τις τιμές με την εξής σειρά: τις προεπιλογές του Cucumber, έπειτα τα profiles ή το αρχείο διαμόρφωσης (χωρίς το [`file`](#file), το προεπιλεγμένο αρχείο του Cucumber στον φάκελο εργασίας, για παράδειγμα `cucumber.js`), και έπειτα το `cucumberOpts`. Έτσι, μια τιμή στο `cucumberOpts` υπερισχύει του profile, και μια τιμή του profile υπερισχύει της προεπιλογής του Cucumber. Τα `tags` και `retryTagFilter` και των δύο συνδέονται με `and`, και οι λίστες (για παράδειγμα `require`, `import`, `name`) προστίθενται μεταξύ τους. Ένας φάκελος στο `require` ή στο `import` ενός profile δεν φορτώνεται (χρησιμοποιήστε glob). Τα `paths`, `requireModule` και `loader` ενός profile ή αρχείου διαμόρφωσης δεν χρησιμοποιούνται: τα αρχεία feature προέρχονται από τα `specs`, τα modules από το `cucumberOpts.requireModule`, και ο worker καταγράφει μια προειδοποίηση. Ούτε τα `parallel` και `shard` ενός profile χρησιμοποιούνται (το WebdriverIO εκτελεί τους workers), και ένα profile δεν ενεργοποιεί το `publish`: ορίστε το στο `cucumberOpts`.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ cucumberOpts: {
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ cucumberOpts: {
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ cucumberOpts: {
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ cucumberOpts: {
 </Option>
 ***Σημειώστε ότι αυτή είναι επιλογή ειδική για το @wdio/cucumber-framework και δεν αναγνωρίζεται από το ίδιο το cucumber-js***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ cucumberOpts: {
 </Option>
 ***Σημειώστε ότι αυτή είναι επιλογή ειδική για το @wdio/cucumber-framework και δεν αναγνωρίζεται από το ίδιο το cucumber-js***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -653,7 +653,7 @@ cucumberOpts: {
 </Option>
 ***Σημειώστε ότι αυτή είναι επιλογή ειδική για το @wdio/cucumber-framework και δεν αναγνωρίζεται από το ίδιο το cucumber-js***<br/>
 
-### Παράλειψη δοκιμών στο cucumber
+### Παράλειψη δοκιμών στο cucumber {#skipping-tests-in-cucumber}
 
 Σημειώστε ότι αν θέλετε να παραλείψετε μια δοκιμή χρησιμοποιώντας τις συνήθεις δυνατότητες φιλτραρίσματος δοκιμών του cucumber που είναι διαθέσιμες στο `cucumberOpts`, αυτό θα γίνει για όλους τους browsers και τις συσκευές που έχουν διαμορφωθεί στα capabilities. Για να μπορείτε να παραλείπετε σενάρια μόνο για συγκεκριμένους συνδυασμούς capabilities χωρίς να ξεκινά συνεδρία όταν δεν είναι απαραίτητο, το webdriverio παρέχει την ακόλουθη ειδική σύνταξη tag για το cucumber:
 
@@ -670,7 +670,7 @@ cucumberOpts: {
 - `@skip(browserName=["chrome","firefox"])`: τα στοιχεία με το tag θα παραλείπονται τόσο για τον browser chrome όσο και για τον firefox.
 - `@skip(browserName=/i.*explorer/)`: τα capabilities με browsers που ταιριάζουν με την κανονική έκφραση θα παραλείπονται (όπως `iexplorer`, `internet explorer`, `internet-explorer`, ...).
 
-### Εισαγωγή βοηθητικών συναρτήσεων ορισμού βημάτων
+### Εισαγωγή βοηθητικών συναρτήσεων ορισμού βημάτων {#import-step-definition-helper}
 
 Για να χρησιμοποιήσετε βοηθητικές συναρτήσεις ορισμού βημάτων όπως `Given`, `When` ή `Then` ή hooks, πρέπει να τις κάνετε import από το `@cucumber/cucumber`, π.χ. ως εξής:
 
@@ -686,7 +686,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 Αυτό διασφαλίζει ότι χρησιμοποιείτε τις σωστές βοηθητικές συναρτήσεις μέσα στο πλαίσιο του WebdriverIO και σας επιτρέπει να χρησιμοποιείτε μια ανεξάρτητη έκδοση του Cucumber για άλλους τύπους δοκιμών.
 
-### Δημοσίευση αναφοράς
+### Δημοσίευση αναφοράς {#publishing-report}
 
 Το Cucumber παρέχει μια δυνατότητα δημοσίευσης των αναφορών εκτέλεσης δοκιμών σας στο `https://reports.cucumber.io/`, η οποία μπορεί να ελεγχθεί είτε ορίζοντας το flag `publish` στο `cucumberOpts` είτε διαμορφώνοντας τη μεταβλητή περιβάλλοντος `CUCUMBER_PUBLISH_TOKEN`. Ωστόσο, όταν χρησιμοποιείτε το `WebdriverIO` για την εκτέλεση δοκιμών, υπάρχει ένας περιορισμός με αυτή την προσέγγιση. Ενημερώνει τις αναφορές ξεχωριστά για κάθε αρχείο feature, καθιστώντας δύσκολη την προβολή μιας ενοποιημένης αναφοράς.
 
@@ -721,7 +721,7 @@ export const config = {
 
 Σημειώστε ότι το `./reports/` είναι ο κατάλογος όπου θα αποθηκεύονται οι αναφορές `cucumber message`.
 
-## Χρήση του Vitest
+## Χρήση του Vitest {#using-vitest}
 
 Το `@wdio/vitest-framework` εκτελεί specs γραμμένα σε σύνταξη [Vitest](https://vitest.dev/) μέσω του WDIO testrunner. Χρησιμοποιήστε το όταν θέλετε το API του Vitest, ιδιαίτερα τα [fixtures](pageobjects#page-objects-as-fixtures) και το `test.concurrent`. Διαφορετικά, το Mocha είναι η προεπιλεγμένη επιλογή. Ο οδηγός [πλαισίου Vitest](vitest-framework) καλύπτει τις επιλογές, τα globals, τα hooks, το mocking, τα snapshots, τις επαναλήψεις και τους περιορισμούς.
 
@@ -751,7 +751,7 @@ export const config: WebdriverIO.Config = {
 
 Εκτελέστε το με `npx wdio run wdio.conf.ts`.
 
-## Χρήση του Serenity/JS
+## Χρήση του Serenity/JS {#using-serenityjs}
 
 Το [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) είναι ένα πλαίσιο ανοιχτού κώδικα σχεδιασμένο ώστε οι δοκιμές αποδοχής και παλινδρόμησης πολύπλοκων συστημάτων λογισμικού να γίνονται ταχύτερα, πιο συνεργατικά και να κλιμακώνονται πιο εύκολα.
 
@@ -766,7 +766,7 @@ export const config: WebdriverIO.Config = {
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### Εγκατάσταση του Serenity/JS
+### Εγκατάσταση του Serenity/JS {#installing-serenityjs}
 
 Για να προσθέσετε το Serenity/JS σε ένα [υπάρχον έργο WebdriverIO](https://webdriver.io/docs/gettingstarted), εγκαταστήστε τα ακόλουθα modules του Serenity/JS από το NPM:
 
@@ -782,7 +782,7 @@ npm install @serenity-js/{core,web,webdriverio,assertions,console-reporter,seren
 - [`@serenity-js/console-reporter`](https://serenity-js.org/api/console-reporter/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io)
 
-### Διαμόρφωση του Serenity/JS
+### Διαμόρφωση του Serenity/JS {#configuring-serenityjs}
 
 Για να ενεργοποιήσετε την ενσωμάτωση με το Serenity/JS, διαμορφώστε το WebdriverIO ως εξής:
 
@@ -894,7 +894,7 @@ export const config = {
 - [Επιλογές διαμόρφωσης Mocha του Serenity/JS](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [Αρχείο διαμόρφωσης WebdriverIO](configurationfile)
 
-### Δημιουργία αναφορών Serenity BDD και ζωντανής τεκμηρίωσης
+### Δημιουργία αναφορών Serenity BDD και ζωντανής τεκμηρίωσης {#producing-serenity-bdd-reports-and-living-documentation}
 
 Οι [αναφορές Serenity BDD και η ζωντανή τεκμηρίωση](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports) δημιουργούνται από το [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli),
 ένα πρόγραμμα Java που λαμβάνεται και διαχειρίζεται από το module [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
@@ -927,7 +927,7 @@ export const config = {
 - τα παραδείγματα διαμόρφωσης στην [τεκμηρίωση API του `SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io),
 - τα [παραδείγματα Serenity/JS στο GitHub](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### Χρήση των APIs του Screenplay Pattern του Serenity/JS
+### Χρήση των APIs του Screenplay Pattern του Serenity/JS {#using-serenityjs-screenplay-pattern-apis}
 
 Το [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) είναι μια καινοτόμος, ανθρωποκεντρική προσέγγιση για τη συγγραφή αυτοματοποιημένων δοκιμών αποδοχής υψηλής ποιότητας. Σας κατευθύνει προς την αποτελεσματική χρήση επιπέδων αφαίρεσης,
 βοηθά τα σενάρια δοκιμών σας να αποτυπώνουν την επιχειρησιακή ορολογία του τομέα σας και ενθαρρύνει καλές συνήθειες δοκιμών και μηχανικής λογισμικού στην ομάδα σας.

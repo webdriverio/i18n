@@ -5,11 +5,11 @@ title: 동기식에서 비동기식으로
 
 V8의 변경 사항으로 인해 WebdriverIO 팀은 2023년 4월까지 동기식 명령 실행을 폐지할 것을 [발표했습니다](https://webdriver.io/blog/2021/07/28/sync-api-deprecation). 팀은 전환을 최대한 쉽게 만들기 위해 열심히 노력해 왔습니다. 이 가이드에서는 테스트 스위트를 동기식에서 비동기식으로 점진적으로 마이그레이션하는 방법을 설명합니다. 예제 프로젝트로 [Cucumber Boilerplate](https://github.com/webdriverio/cucumber-boilerplate)를 사용하지만 접근 방식은 다른 모든 프로젝트에서도 동일합니다.
 
-## JavaScript의 프로미스
+## JavaScript의 프로미스 {#promises-in-javascript}
 
 WebdriverIO에서 동기식 실행이 인기 있었던 이유는 프로미스 처리의 복잡성을 제거했기 때문입니다. 특히 이러한 개념이 이런 방식으로 존재하지 않는 다른 언어에서 온 경우, 처음에는 혼란스러울 수 있습니다. 그러나 프로미스는 비동기 코드를 다루는 매우 강력한 도구이며, 오늘날의 JavaScript는 실제로 이를 쉽게 다룰 수 있게 합니다. 프로미스를 사용해 본 적이 없다면, 여기서 설명하기에는 범위를 벗어나기 때문에 [MDN 참조 가이드](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)를 확인하는 것이 좋습니다.
 
-## 비동기 전환
+## 비동기 전환 {#async-transition}
 
 WebdriverIO 테스트러너는 동일한 테스트 스위트 내에서 비동기 및 동기 실행을 모두 처리할 수 있습니다. 이는 테스트와 PageObject를 자신의 속도에 맞게 단계별로 천천히 마이그레이션할 수 있음을 의미합니다. 예를 들어, Cucumber Boilerplate는 프로젝트에 복사할 수 있는 [대규모 스텝 정의 세트](https://github.com/webdriverio/cucumber-boilerplate/tree/main/src/support/action)를 정의했습니다. 한 번에 하나의 스텝 정의 또는 하나의 파일을 마이그레이션할 수 있습니다.
 
@@ -37,7 +37,7 @@ export default async (selector: Selector) => {
 
 이게 전부입니다. 모든 재작성 예제가 포함된 전체 커밋은 여기에서 확인할 수 있습니다:
 
-#### 커밋:
+#### 커밋: {#commits}
 
 - _모든 스텝 정의 변환_ [[af6625f]](https://github.com/webdriverio/cucumber-boilerplate/pull/481/commits/af6625fcd01dc087479e84562f237ecf38b3537d)
 
@@ -45,11 +45,11 @@ export default async (selector: Selector) => {
 이 전환은 TypeScript 사용 여부와 관계없이 독립적입니다. TypeScript를 사용하는 경우 `tsconfig.json`의 `types` 속성을 `webdriverio/sync`에서 `@wdio/globals/types`로 변경하세요. 또한 컴파일 대상이 최소한 `ES2018`로 설정되어 있는지 확인하세요.
 :::
 
-## 특별한 케이스
+## 특별한 케이스 {#special-cases}
 
 물론 더 많은 주의가 필요한 특별한 경우가 항상 있습니다.
 
-### ForEach 루프
+### ForEach 루프 {#foreach-loops}
 
 엘리먼트를 반복하는 등의 `forEach` 루프가 있는 경우, 반복자 콜백이 비동기 방식으로 제대로 처리되는지 확인해야 합니다. 예:
 
@@ -100,7 +100,7 @@ for (const elem of elems) {
 }
 ```
 
-### WebdriverIO 어서션
+### WebdriverIO 어서션 {#webdriverio-assertions}
 
 WebdriverIO 어서션 헬퍼 [`expect-webdriverio`](https://webdriver.io/docs/api/expect-webdriverio)를 사용하는 경우 모든 `expect` 호출 앞에 `await`를 설정해야 합니다. 예:
 
@@ -114,7 +114,7 @@ expect($('input')).toHaveAttributeContaining('class', 'form')
 await expect($('input')).toHaveAttributeContaining('class', 'form')
 ```
 
-### 동기식 PageObject 메서드와 비동기 테스트
+### 동기식 PageObject 메서드와 비동기 테스트 {#sync-pageobject-methods-and-async-tests}
 
 테스트 스위트에서 동기식으로 PageObject를 작성했다면, 더 이상 비동기 테스트에서 사용할 수 없습니다. 동기 및 비동기 테스트 모두에서 PageObject 메서드를 사용해야 하는 경우, 메서드를 복제하고 두 환경 모두에 제공하는 것을 권장합니다. 예:
 
@@ -149,6 +149,6 @@ browser.call(() => MyPageObject.someMethod())
 
 `call` 명령은 다음 명령으로 이동하기 전에 비동기 `someMethod`가 해결되도록 합니다.
 
-## 결론
+## 결론 {#conclusion}
 
 [결과적인 재작성 PR](https://github.com/webdriverio/cucumber-boilerplate/pull/481/files)에서 볼 수 있듯이 이 재작성의 복잡성은 상당히 간단합니다. 한 번에 하나의 스텝 정의를 재작성할 수 있다는 것을 기억하세요. WebdriverIO는 단일 프레임워크 내에서 동기 및 비동기 실행을 완벽하게 처리할 수 있습니다.

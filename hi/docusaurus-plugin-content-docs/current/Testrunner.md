@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 `wdio.conf.ts` के हर विकल्प के लिए [Configuration File](/docs/configurationfile) देखें।
 
-## कमांड्स
+## कमांड्स {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 हर कमांड `--help` के साथ अपने स्वयं के विकल्प प्रिंट करता है, उदाहरण के लिए `npx wdio run --help`।
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 `config` कमांड कॉन्फ़िगरेशन विज़ार्ड चलाता है और आपके उत्तरों के आधार पर एक `wdio.conf.ts` (या `wdio.conf.js`) बनाता है।
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 `npx wdio config --help` विज़ार्ड flags और उनके द्वारा स्वीकार किए जाने वाले मानों को सूचीबद्ध करता है। ऐसे प्रश्न के लिए flag देना जो विज़ार्ड आपके सेटअप के लिए नहीं पूछता, एक त्रुटि है, और ऐसा मान देना भी त्रुटि है जो विज़ार्ड प्रदान नहीं करता। उदाहरणों के लिए [Answer the wizard with flags](/docs/gettingstarted#answer-the-wizard-with-flags) देखें।
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > यह आपके कॉन्फ़िगरेशन को चलाने के लिए डिफ़ॉल्ट कमांड है।
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` आपके कॉन्फ़िगरेशन की [`tsConfigPath`](/docs/configurationfile) सेटिंग को ओवरराइड करता है। WebdriverIO `tsx` के साथ आपके specs को कैसे कंपाइल करता है, इसके लिए [TypeScript](/docs/typescript) देखें।
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 `install` कमांड किसी मौजूदा प्रोजेक्ट में एक reporter, service, framework, plugin या runner जोड़ता है। यह पैकेज इंस्टॉल करता है, इसे आपके `package.json` में जोड़ता है और आपकी कॉन्फ़िगरेशन फ़ाइल को अपडेट करता है।
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` हर समर्थित पैकेज को उसके npm नाम के साथ प्रिंट करता है।
 
-#### समर्थित services की सूची
+#### समर्थित services की सूची {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### समर्थित reporters की सूची
+#### समर्थित reporters की सूची {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### समर्थित frameworks की सूची
+#### समर्थित frameworks की सूची {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### समर्थित plugins और runners की सूची
+#### समर्थित plugins और runners की सूची {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 `repl` कमांड एक WebDriver session शुरू करता है और एक इंटरैक्टिव प्रॉम्प्ट खोलता है जहाँ आप WebdriverIO कमांड चलाते हैं। बिना spec लिखे selectors और कमांड्स आज़माने के लिए इसका उपयोग करें। अधिक जानकारी के लिए [REPL interface](/docs/repl) देखें।
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 `session` कमांड shell से एक ब्राउज़र, मोबाइल ऐप या डेस्कटॉप ऐप को चलाता है, प्रति कॉल एक कमांड। यह coding agents के लिए बनाया गया है: वे एक session खोलते हैं, snapshots लेते हैं, क्लिक और टाइप करते हैं, और जो उन्होंने किया उसे एक टेस्ट के रूप में export करते हैं। वर्कफ़्लो के लिए [wdio session](/docs/session) और हर action के लिए [wdio session commands](/docs/session-commands) देखें।
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## अगले कदम
+## अगले कदम {#next-steps}
 
 - [Configuration File](/docs/configurationfile): `wdio.conf.ts` का हर विकल्प
 - [Getting Started](/docs/gettingstarted): विज़ार्ड के साथ एक प्रोजेक्ट सेट अप करें

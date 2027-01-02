@@ -20,7 +20,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 - ستسمح لك بتكوين وتشغيل [Sauce Connect](https://docs.saucelabs.com/secure-connections/) تلقائيًا
 - وستضع نقاط سياق في قائمة الأوامر الخاصة بك لتحديد الأوامر التي تم تنفيذها في أي اختبار
 
-## التثبيت
+## التثبيت {#installation}
 
 الطريقة الأسهل هي الاحتفاظ بـ `@wdio/sauce-service` كتبعية تطوير في ملف `package.json` الخاص بك، عبر:
 
@@ -30,7 +30,7 @@ npm install @wdio/sauce-service --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا.](https://webdriver.io/docs/gettingstarted)
 
-## التكوين
+## التكوين {#configuration}
 
 لاستخدام الخدمة لسحابة الأجهزة الافتراضية/المحاكي/محاكي الجهاز وسحابة الأجهزة الحقيقية ، تحتاج إلى تعيين `user` و `key` في ملف `wdio.conf.js` الخاص بك. سيستخدم تلقائيًا Sauce Labs لتشغيل اختبارات التكامل الخاصة بك. إذا كنت تقوم بتشغيل اختباراتك على Sauce Labs ، يمكنك تحديد المنطقة التي تريد تشغيل اختباراتك فيها عبر خاصية `region`. العناوين المختصرة المتاحة للمناطق هي `us` (افتراضي) و `eu`. يتم استخدام هذه المناطق لسحابة Sauce Labs VM وسحابة الأجهزة الحقيقية Sauce Labs. إذا لم تقم بتوفير المنطقة، فإن القيمة الافتراضية هي `us`.
 
@@ -115,25 +115,25 @@ export const config = {
 </TabItem>
 </Tabs>
 
-## خيارات خدمة Sauce
+## خيارات خدمة Sauce {#sauce-service-options}
 
 لترخيص خدمة Sauce Labs، يجب أن يحتوي التكوين الخاص بك على خيار [`user`](https://webdriver.io/docs/options#user) و [`key`](https://webdriver.io/docs/options#key).
 
-### maxErrorStackLength
+### maxErrorStackLength {#maxerrorstacklength}
 
 ستقوم هذه الخدمة تلقائيًا بدفع مكدس الخطأ إلى Sauce Labs عند فشل الاختبار. بشكل افتراضي، سيتم دفع الخطوط الخمسة الأولى فقط، ولكن يمكن تغيير ذلك إذا لزم الأمر. كن على علم بأن المزيد من الخطوط سيؤدي إلى المزيد من استدعاءات WebDriver مما قد يبطئ التنفيذ.
 
 النوع: `number`<br />
 القيمة الافتراضية: `5`
 
-### sauceConnect
+### sauceConnect {#sauceconnect}
 
 إذا كانت `true`، فإنها تقوم بتشغيل Sauce Connect وتفتح اتصالاً آمنًا بين جهاز Sauce Labs الافتراضي الذي يقوم بتشغيل اختبارات المتصفح الخاصة بك.
 
 النوع: `Boolean`<br />
 القيمة الافتراضية: `false`
 
-### sauceConnectOpts
+### sauceConnectOpts {#sauceconnectopts}
 
 تطبيق خيارات Sauce Connect (مثل تغيير إعدادات رقم المنفذ أو ملف السجل). انظر [هذه القائمة](https://docs.saucelabs.com/dev/cli/sauce-connect-5/run/) لمزيد من المعلومات.
 
@@ -142,14 +142,14 @@ export const config = {
 النوع: `Object`<br />
 القيمة الافتراضية: `{ }`
 
-### uploadLogs
+### uploadLogs {#uploadlogs}
 
 إذا كانت `true`، فسيقوم هذا الخيار بتحميل جميع ملفات سجل WebdriverIO إلى منصة Sauce Labs لمزيد من الفحص. تأكد من تعيين [`outputDir`](https://webdriver.io/docs/options#outputdir) في تكوين wdio الخاص بك لكتابة السجلات في الملفات، وإلا سيتم توجيه البيانات إلى stdout ولا يمكن تحميلها.
 
 النوع: `Boolean`<br />
 القيمة الافتراضية: `true`
 
-### setJobName
+### setJobName {#setjobname}
 
 يسمح للمستخدمين بتعيين اسم الوظيفة ديناميكيًا بناءً على معلمات العامل مثل تكوين WebdriverIO والقدرات المستخدمة وعنوان المجموعة الأصلي.
 
@@ -158,7 +158,7 @@ export const config = {
 
 ----
 
-## تجاوز البيانات الوصفية للاسم المُنشأ
+## تجاوز البيانات الوصفية للاسم المُنشأ {#overriding-generated-name-metadata}
 
 تقوم الخدمة تلقائيًا بإنشاء اسم لكل اختبار من اسم المجموعة واسم المتصفح ومعلومات أخرى.
 

@@ -14,7 +14,7 @@ Esses recursos de snapshot estão disponíveis para executar testes end-to-end n
 
 :::
 
-## Usar Snapshots
+## Usar Snapshots {#use-snapshots}
 Para tirar um snapshot de um valor, você pode usar o `toMatchSnapshot()` da API [`expect()`](/docs/api/expect-webdriverio):
 
 ```ts
@@ -44,7 +44,7 @@ npx wdio run wdio.conf.js -s
 
 __Nota:__ se você executar testes com vários navegadores em paralelo, apenas um snapshot é criado e usado para comparação. Se você quiser ter um snapshot separado por capability, por favor [abra uma issue](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E) e conte-nos sobre o seu caso de uso.
 
-## Snapshots Inline
+## Snapshots Inline {#inline-snapshots}
 
 Da mesma forma, você pode usar o `toMatchInlineSnapshot()` para armazenar o snapshot inline dentro do arquivo de teste.
 
@@ -81,7 +81,7 @@ it('can take inline DOM snapshots', () => {
 
 Isso permite que você veja a saída esperada diretamente, sem precisar alternar entre diferentes arquivos.
 
-## Snapshots Visuais
+## Snapshots Visuais {#visual-snapshots}
 
 Tirar um snapshot do DOM de um elemento pode não ser a melhor ideia, especialmente se a estrutura DOM for muito grande e contiver propriedades de elementos dinâmicas. Nesses casos, recomenda-se utilizar snapshots visuais para os elementos.
 

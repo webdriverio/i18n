@@ -8,7 +8,7 @@ WebdriverIO verwendet Appium, um Tests auf mobilen Emulatoren, Simulatoren und e
 
 Informationen zur allgemeinen Appium-Einrichtung und zu den Capability-Optionen findest du in der [Appium Service Dokumentation](https://webdriver.io/docs/appium-service/).
 
-## Abhängigkeiten installieren
+## Abhängigkeiten installieren {#installing-dependencies}
 
 Um Flutter-Anwendungen zu testen, installiere den Appium-Service und das Flutter-Finder-Paket:
 
@@ -16,11 +16,11 @@ Um Flutter-Anwendungen zu testen, installiere den Appium-Service und das Flutter
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### Den Appium Flutter Driver installieren
+### Den Appium Flutter Driver installieren {#installing-the-appium-flutter-driver}
 
 Du kannst den Appium Flutter Driver (`appium-flutter-driver`) auf eine von zwei Arten installieren:
 
-#### Option 1: Als Dev-Abhängigkeit (empfohlen für CI/CD)
+#### Option 1: Als Dev-Abhängigkeit (empfohlen für CI/CD) {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 Wenn du den Treiber direkt zu deinen `devDependencies` hinzufügst, wird sichergestellt, dass alle Teammitglieder und CI/CD-Pipelines den Treiber automatisch installiert haben, ohne dass zusätzliche Einrichtungsschritte erforderlich sind:
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### Option 2: Über die Appium CLI (lokale Einrichtung)
+#### Option 2: Über die Appium CLI (lokale Einrichtung) {#option-2-via-appium-cli-local-setup}
 
 Alternativ kannst du den Treiber mithilfe der Appium CLI lokal in deiner Appium-Umgebung installieren:
 
@@ -41,7 +41,7 @@ Alternativ kannst du den Treiber mithilfe der Appium CLI lokal in deiner Appium-
 npx appium driver install flutter
 ```
 
-### Paketübersicht
+### Paketübersicht {#package-overview}
 
 Diese Pakete bieten Folgendes:
 - **`@wdio/appium-service` & `appium`**: Startet und verwaltet den Appium-Server während der Testläufe.

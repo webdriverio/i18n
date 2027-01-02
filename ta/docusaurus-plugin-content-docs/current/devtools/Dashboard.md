@@ -8,14 +8,14 @@ Live mode, DevTools UI-ஐ ஒரு வெளிப்புற உலாவி
 
 உங்கள் சோதனைகளை இயக்கும்போது, DevTools UI தானாகவே ஒரு வெளிப்புற உலாவி சாளரத்தில் திறக்கிறது, மேலும் சோதனைகள் நிகழ்நேரக் காட்சிப்படுத்தலுடன் உடனடியாக இயங்கத் தொடங்குகின்றன. ஆரம்ப ஓட்டம் முடிந்த பிறகு, தனிப்பட்ட சோதனைகள் அல்லது suites-ஐ மீண்டும் இயக்க play பொத்தான்களையும், இயங்கிக்கொண்டிருக்கும் சோதனைகளை எந்த நேரத்திலும் நிறுத்த stop பொத்தானையும் பயன்படுத்துங்கள்.
 
-## டாஷ்போர்டு என்ன காட்டுகிறது
+## டாஷ்போர்டு என்ன காட்டுகிறது {#what-the-dashboard-shows}
 
 - **நேரலை உலாவி முன்னோட்டம்** — கட்டளைகள் இயங்கும்போது சோதிக்கப்படும் உலாவியைக் காணுங்கள்.
 - **சோதனை முன்னேற்றம்** — suites மற்றும் சோதனைகள் இயங்கும்போதே புதுப்பிக்கப்படுகின்றன.
 - **கட்டளை இயக்கம்** — ஒவ்வொரு செயலும் நிகழும்போதே ஒளிபரப்பாகி வருகிறது. ஒரு wait தொடங்கியவுடனேயே தோன்றுகிறது; அதன் நிபந்தனை வெளியிடும் கட்டளைகள் அதன் கீழ் உட்பொதிந்த ஒரே வரிசையாக அது காட்டப்படுகிறது; [Waits](/docs/devtools/wdio/trace-mode#waits) பார்க்கவும். WebdriverIO-வில் ஒரு பக்க ஏற்றம் அல்லது click (`url`, `navigateTo`, `click`, `elementClick`) கூட தொடங்கியவுடனேயே தோன்றுகிறது, எனவே மெதுவாக ஏறும் முதல் பக்கம் பட்டியலை வெறுமையாக விடுவதில்லை. இன்னும் இயங்கிக்கொண்டிருக்கும் ஒரு வரிசை, அது முடியும் வரை அதன் கால அளவுக்குப் பதிலாக "running" எனக் காட்டுகிறது.
 - **Workbench tabs** — Actions மற்றும் Metadata, கூடவே Source, Log, Console, Network மற்றும் Errors (ஒவ்வொன்றிலும் எண்ணிக்கையுடன் கூடிய badge), மேலும் ஒரு [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun)-க்குப் பிறகு Compare.
 
-## Live-mode அம்சங்கள்
+## Live-mode அம்சங்கள் {#live-mode-features}
 
 - **[ஊடாடும் சோதனை மறு இயக்கம் & காட்சிப்படுத்தல்](/docs/devtools/wdio/interactive-test-rerunning)** — சோதனை மறு இயக்கத்துடன் கூடிய நிகழ்நேர உலாவி முன்னோட்டங்கள்
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — தோல்வியடையும் சோதனையை snapshot எடுத்து, மீண்டும் இயக்கி, இரண்டு ஓட்டங்களையும் அருகருகே வைத்து ஒப்பிடுங்கள்
@@ -26,7 +26,7 @@ Live mode, DevTools UI-ஐ ஒரு வெளிப்புற உலாவி
 - **[பல-Framework ஆதரவு](/docs/devtools/wdio/multi-framework-support)** — Mocha, Jasmine மற்றும் Cucumber உடன் வேலை செய்கிறது
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — உலாவி sessions-இன் தானியங்கி வீடியோ பதிவு
 
-## கடவுச்சொல் மறைப்பு
+## கடவுச்சொல் மறைப்பு {#password-masking}
 
 ஒரு ஓட்டம் மீண்டும் இயக்கிக் காட்டும் பக்கம், கடவுச்சொல் புலத்தில் தட்டச்சு செய்யப்பட்டதை ஒருபோதும் காட்டுவதில்லை — live மற்றும் trace mode இரண்டிலும், நான்கு adapters-இலும். Collector ஒவ்வொரு `<input type="password">`-இன் மதிப்பையும், அது உலாவியை விட்டு வெளியேறும் முன்பே, அதன் நீளத்தை மறைக்கும் நிலையான placeholder ஆன `••••` கொண்டு மாற்றுகிறது: DOM anchor-இல், field-state பதிவுகளில், மற்றும் ஒவ்வொரு `value` attribute mutation-இலும், ஒவ்வொரு keystroke-க்கும். show-password toggle மூலம் text input ஆக மாற்றப்பட்ட புலமும் மறைக்கப்பட்டே இருக்கும். வெற்றுப் புலம் வெறுமையாகவே இருக்கும், மற்ற ஒவ்வொரு புலமும் (text, email, search, textareas, editable regions) தட்டச்சு செய்யப்பட்டபடியே பதிவு செய்யப்படுகிறது.
 
@@ -43,7 +43,7 @@ Python adapter இதே options-ஐ `enable(mask_inputs=..., mask_selectors=[..
 
 பக்க மறைப்பால் **உள்ளடக்கப்படாதவை**: ஒரு `maskSelectors` உள்ளீடு உள்ளடக்காத வரை, பக்கம் தானாகக் காட்டும் text (ஒரு selector-இன் கீழ், `value`, `aria-label`, `title`, `alt` மற்றும் `placeholder` தவிர்த்த `data-*` அல்லது `href` போன்ற attributes எழுதப்பட்டபடியே மீண்டும் இயக்கப்படுகின்றன); பக்கம் `type="password"` ஆக உருவாக்கி, collector அதைப் படிக்கும் முன்பே text புலமாக மாற்றும் புலம்; ஒரு driver உருவாக்கப்பட்ட பிறகு Selenium-இன் `configure()` மூலம் மாற்றப்பட்ட கொள்கை — இது அடுத்த session முதல் பொருந்தும்; மற்றும் DOM இல்லாத native apps. Redaction விட்டுவிடுபவை கீழே பட்டியலிடப்பட்டுள்ளன.
 
-## Secret redaction
+## Secret redaction {#secret-redaction}
 
 **கடவுச்சொற்களும் credentials-உம் இயல்பாகவே நீக்கப்படுகின்றன (redacted).** ஒரு சோதனை `<input type="password">`-இல் தட்டச்சு செய்யும் முன் (WebdriverIO `setValue` / `addValue`, Selenium `sendKeys`, Nightwatch `setValue` / `setPassword` / `sendKeys` / `updateValue`, Python `send_keys`), adapter அந்தப் புலத்தின் type-ஐப் படிக்கிறது; அது கடவுச்சொல் புலமாக இருந்தால், தட்டச்சு செய்யப்பட்ட மதிப்பை ஓட்டத்தின் redaction தொகுப்பில் சேர்க்கிறது, எனவே அதைத் தட்டச்சு செய்யும் வரிசையிலேயே அதன் நீளத்தை மறைக்கும் நிலையான placeholder ஆன `••••` ஏற்கனவே இருக்கும். அதிலிருந்து, adapter அனுப்பும் அல்லது எழுதும் அனைத்திலும் அந்த மதிப்பு மாற்றப்படுகிறது: ஒவ்வொரு வரிசை, முடிவு மற்றும் பிழை (Actions பட்டியல், மீண்டும் அனுப்பப்பட்டவுடன் step titles, Log மற்றும் Errors பிரிவுகள்), `transcript.md` மற்றும் trace-இன் action events, console வரிகள் மற்றும் பிடிக்கப்பட்ட stdout, network URLs, headers மற்றும் bodies, DOM anchor மற்றும் ஒவ்வொரு mutation, element மற்றும் accessibility captures, சோதனை மூலக் குறியீடு, suite tree மற்றும் ஓட்டத்தின் metadata. எந்தத் தட்டச்சிலிருந்தும் சுயாதீனமாக, `Authorization`, `Proxy-Authorization`, `Cookie` மற்றும் `Set-Cookie` ஆகியவற்றின் மதிப்புகள் ஒவ்வொரு network வரிசையின் `headers`, `requestHeaders` மற்றும் `responseHeaders`-இலும், அதனால் trace-இன் HAR-இலும், header பெயர்களை வைத்துக்கொண்டு மாற்றப்படுகின்றன; ஒரு navigation வரிசையின் `cookies` (`document.cookie`)-இல் உள்ள ஒவ்வொரு cookie-இன் மதிப்பும் அதன் பெயரை வைத்துக்கொண்டு மாற்றப்படுகிறது, ஒரு கட்டளை திருப்பித் தரும் (`getCookies`) ஒவ்வொரு cookie object-இன் `value`-உம் அப்படியே. இவை அனைத்தும் `maskInputs`-ஐப் பின்பற்றுகின்றன: `maskInputs: false` பக்க மறைப்புடன் சேர்த்து இதையும் முடக்குகிறது.
 
@@ -79,11 +79,11 @@ Python adapter `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`, `--devtools
 - பிடிக்கப்பட்ட தரவில் உள்ள **Object keys** (JSON body-இன் key) மற்றும் கோப்புப் பெயர்கள் — தரவு அதன் வடிவத்தைத் தக்கவைக்க இவை வைக்கப்படுகின்றன.
 - **Terminal.** Test runner தானே அச்சிடுவது runner-உடையது, adapter-உடையது அல்ல.
 
-## டாஷ்போர்டு சாளரத்தைக் கட்டமைத்தல்
+## டாஷ்போர்டு சாளரத்தைக் கட்டமைத்தல் {#configuring-the-dashboard-window}
 
 `port`, `hostname`, மற்றும் `devtoolsCapabilities` options, DevTools UI server-ஐயும் அது திறக்கும் சாளரத்தையும் கட்டுப்படுத்துகின்றன. விவரங்களுக்கு [Configuration Reference](/docs/devtools/reference) பார்க்கவும். WebdriverIO-வில் launcher முதலில் server-ஐத் தொடங்கி, முதல் சோதனையுடன் சேர்த்துச் சாளரத்தைத் திறக்கிறது, எனவே சாளரத்தின் உலாவி தொடங்குவதற்காகச் சோதனைகள் காத்திருப்பதில்லை; சாளரம் இணைவதற்கு முன் அவை அனுப்புவது, அது இணைந்தவுடன் காட்டப்படுகிறது.
 
-## Backend-ஐத் தனியாக இயக்குதல்
+## Backend-ஐத் தனியாக இயக்குதல் {#running-the-backend-on-its-own}
 
 Adapters டாஷ்போர்டு server-ஐ in-process ஆகத் தொடங்குகின்றன, எனவே பொதுவாக நீங்கள் அதைத் தொட வேண்டியதே இல்லை. அது ஒரு தனித்த binary ஆகவும் வழங்கப்படுகிறது; டாஷ்போர்டு ஒரு ஓட்டத்தைத் தாண்டியும் இயங்க வேண்டும் என்றால் - அல்லது Python adapter போல சோதனைகள் JavaScript இல்லையெனில் - உங்களுக்குத் தேவையானது இதுவே ([Selenium](/docs/devtools/selenium) பக்கத்தைப் பார்க்கவும்).
 

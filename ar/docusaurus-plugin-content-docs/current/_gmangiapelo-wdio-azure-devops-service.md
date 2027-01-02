@@ -21,7 +21,7 @@ custom_edit_url: https://github.com/gianlucamangiapelo/wdio-azure-devops-service
 * دعم المجموعات المتعددة
 
 
-## التثبيت
+## التثبيت {#installation}
 
 قم بتثبيت هذه الوحدة محليًا باستخدام الأمر التالي لاستخدامها كاعتماد (تطوير):
 
@@ -32,13 +32,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا.](https://webdriver.io/docs/gettingstarted)
 
-## الاستخدام
+## الاستخدام {#usage}
 
 > _wdio-azure-devops-service_ تدعم **NodeJS 8 أو أعلى**
 
 > _wdio-azure-devops-service_ تدعم **commonjs** و **esm**
 
-### التكوين
+### التكوين {#configuration}
 
 نظرًا لأن `@gmangiapelo/wdio-azure-devops-service` عبارة عن خدمة، يمكنك إعدادها في ملف `wdio.conf.js` الخاص بك على النحو التالي
 
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### إعداد حالة الاختبار
+### إعداد حالة الاختبار {#test-case-setup}
 
 يجب أن تتضمن اختبارات WDIO الخاصة بك معرف حالة اختبار Azure. تأكد من أن معرفات حالة الاختبار الخاصة بك متميزة عن عناوين الاختبار الخاصة بك:
 
@@ -95,16 +95,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### مثال تقرير Azure DevOps
+### مثال تقرير Azure DevOps {#azure-devops-report-example}
 
 هذا مثال للنتائج المدفوعة على خطط اختبار AZ، أثناء تشغيل الاختبار
 ![مثال خطط اختبار AzureDevops](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## خيارات الخدمة
+## خيارات الخدمة {#service-options}
 
-### pat
+### pat {#pat}
 
 رمز الوصول الشخصي المُنشأ في Azure DevOps مع تعيين إذن API.
 
@@ -114,7 +114,7 @@ Scenario Can authenticate a valid user
 
 مطلوب: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 عنوان URL الأساسي لمثيل Azure DevOps الخاص بك.
 
@@ -124,7 +124,7 @@ Scenario Can authenticate a valid user
 
 مطلوب: `true`
 
-### projectId
+### projectId {#projectid}
 
 معرف المشروع في Azure DevOps.
 
@@ -136,7 +136,7 @@ Scenario Can authenticate a valid user
 
 مطلوب: `true`
 
-### planId
+### planId {#planid}
 
 معرف خطة الاختبار الذي يمكنك استرداده في قسم خطة اختبار Azure DevOps.
 
@@ -146,7 +146,7 @@ Scenario Can authenticate a valid user
 
 مطلوب: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 معرف المجموعة الذي يمكنك استرداده في قسم خطة اختبار Azure DevOps، في حالة المجموعات المتداخلة، احصل على معرف المجموعة الجذر، ستتكرر الخدمة عبر جميع المجموعات الفرعية.
 
@@ -156,7 +156,7 @@ Scenario Can authenticate a valid user
 
 مطلوب: `true`
 
-### runName
+### runName {#runname}
 
 اسم وصفي لتشغيل الاختبار.
 
@@ -166,7 +166,7 @@ Scenario Can authenticate a valid user
 
 مطلوب: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 تعبير منتظم مخصص لمطابقة معرف حالة الاختبار من العلامة أو عنوان حالة الاختبار.
 
@@ -176,5 +176,5 @@ Scenario Can authenticate a valid user
 
 مطلوب: `false`
 
-## المؤلف
+## المؤلف {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## グローバルフラグ
+## グローバルフラグ {#global-flags}
 
 | フラグ | 説明 |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 終了コード: 0 は成功、1 はアクションまたはコードの失敗、2 は使用方法のエラー、3 は依存関係または認証情報の不足、4 はその名前のセッションが存在しない。
 
-## `open`
+## `open` {#open}
 
 セッションを開始します: browser、android、ios、macos、windows、electron、tauri、dioxus、または wdio 設定ファイル。
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 関連項目: [`snapshot`](#snapshot)、[`close`](#close)、[`doctor`](#doctor)。
 
-## `close`
+## `close` {#close}
 
 セッションを終了し、そのデーモンを停止します。
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 関連項目: [`open`](#open)、[`list`](#list)。
 
-## `list`
+## `list` {#list}
 
 実行中のセッションを一覧表示します。
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 関連項目: [`info`](#info)、[`status`](#status)。
 
-## `info`
+## `info` {#info}
 
 セッションの詳細を表示します。
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 関連項目: [`list`](#list)、[`get`](#get)。
 
-## `restart`
+## `restart` {#restart}
 
 閉じてから、同じターゲットとフラグで再度開きます。
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 関連項目: [`open`](#open)、[`close`](#close)。
 
-## `status`
+## `status` {#status}
 
 セッションが実行中であれば 0、そうでなければ 4 で終了します。
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 関連項目: [`list`](#list)、[`open`](#open)。
 
-## `exec`
+## `exec` {#exec}
 
 stdin、-e、またはファイルから WebdriverIO のコードを実行します。
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 関連項目: [`helpers`](#helpers)、[`history`](#history)、[`export`](#export)。
 
-## `helpers`
+## `helpers` {#helpers}
 
 .wdio/helpers にあるプロジェクトのヘルパーを一覧表示します。
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 関連項目: [`exec`](#exec)、[`export`](#export)。
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 ref 付きのアクセシビリティスナップショットです。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 関連項目: [`find`](#find)、[`diff`](#diff)、[`screenshot`](#screenshot)。
 
-## `read`
+## `read` {#read}
 
 ページのテキストを Markdown として読み取ります。Web に適用されます。
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 関連項目: [`find`](#find)、[`snapshot`](#snapshot)、[`get`](#get)。
 
-## `find`
+## `find` {#find}
 
 新しいスナップショットからテキストを検索します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 関連項目: [`snapshot`](#snapshot)、[`wait`](#wait)。
 
-## `diff`
+## `diff` {#diff}
 
 新しいスナップショットを前回のものと比較します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 関連項目: [`snapshot`](#snapshot)、[`find`](#find)。
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 ビューポート、要素、またはページ全体の PNG を保存します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 関連項目: [`visual`](#visual)、[`pdf`](#pdf)、[`snapshot`](#snapshot)。
 
-## `pdf`
+## `pdf` {#pdf}
 
 現在のページを PDF として保存します。Web に適用されます。
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 関連項目: [`screenshot`](#screenshot)。
 
-## `source`
+## `source` {#source}
 
 ページの HTML またはアプリの XML を保存します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 関連項目: [`snapshot`](#snapshot)、[`get`](#get)。
 
-## `get`
+## `get` {#get}
 
 テキスト、html、値、属性、タイトル、URL、件数、またはボックスを読み取ります。Web に適用されます。
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 関連項目: [`is`](#is)、[`wait`](#wait)、[`exec`](#exec)。
 
-## `is`
+## `is` {#is}
 
 要素が表示されているか、有効か、チェックされているかを確認します。Web に適用されます。
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 関連項目: [`get`](#get)、[`wait`](#wait)。
 
-## `logs`
+## `logs` {#logs}
 
 前回の呼び出し以降のコンソール、ページエラー、ネットワーク、デバイスのログを出力します。Web、ネイティブモバイルに適用されます。
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 関連項目: [`requests`](#requests)。
 
-## `navigate`
+## `navigate` {#navigate}
 
 URL を開きます。Web に適用されます。
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 関連項目: [`back`](#back)、[`reload`](#reload)、[`wait`](#wait)。
 
-## `back`
+## `back` {#back}
 
 戻ります。Web に適用されます。
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 関連項目: [`forward`](#forward)、[`navigate`](#navigate)。
 
-## `forward`
+## `forward` {#forward}
 
 進みます。Web に適用されます。
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 関連項目: [`back`](#back)、[`navigate`](#navigate)。
 
-## `reload`
+## `reload` {#reload}
 
 ページを再読み込みします。Web に適用されます。
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 関連項目: [`navigate`](#navigate)、[`wait`](#wait)。
 
-## `wait`
+## `wait` {#wait}
 
 要素、テキスト、URL、読み込み状態、条件、または数ミリ秒を待機します。Web に適用されます。
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 関連項目: [`find`](#find)、[`is`](#is)、[`get`](#get)。
 
-## `click`
+## `click` {#click}
 
 要素をクリックします。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 関連項目: [`tap`](#tap)、[`fill`](#fill)、[`wait`](#wait)、[`snapshot`](#snapshot)。
 
-## `tap`
+## `tap` {#tap}
 
 要素をタップします（モバイル）。ネイティブモバイルに適用されます。
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 関連項目: [`click`](#click)、[`long-press`](#long-press)、[`swipe`](#swipe)。
 
-## `fill`
+## `fill` {#fill}
 
 入力欄の値を置き換えます。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 関連項目: [`type`](#type)、[`press`](#press)、[`select`](#select)、[`check`](#check)。
 
-## `type`
+## `type` {#type}
 
 要素またはフォーカスされている要素に入力します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 関連項目: [`fill`](#fill)、[`press`](#press)、[`focus`](#focus)。
 
-## `press`
+## `press` {#press}
 
 キーを押します（例: Enter、Control+a）。Web、ネイティブデスクトップに適用されます。
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 関連項目: [`type`](#type)、[`fill`](#fill)。
 
-## `select`
+## `select` {#select}
 
 `<select>` のオプションを選択します。Web に適用されます。
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 関連項目: [`fill`](#fill)、[`check`](#check)。
 
-## `upload`
+## `upload` {#upload}
 
 ファイル入力を設定します。Web に適用されます。
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 関連項目: [`fill`](#fill)。
 
-## `hover`
+## `hover` {#hover}
 
 ポインターを要素の上に移動します。Web、ネイティブデスクトップに適用されます。
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 関連項目: [`click`](#click)。
 
-## `focus`
+## `focus` {#focus}
 
 要素にフォーカスします。Web に適用されます。
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 関連項目: [`type`](#type)、[`press`](#press)。
 
-## `check`
+## `check` {#check}
 
 チェックボックスまたはラジオボタンをチェックします。Web に適用されます。
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 関連項目: [`uncheck`](#uncheck)、[`is`](#is)。
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 チェックボックスのチェックを外します。Web に適用されます。
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 関連項目: [`check`](#check)、[`is`](#is)。
 
-## `drag`
+## `drag` {#drag}
 
 要素を別の要素の上にドラッグします。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 関連項目: [`scroll`](#scroll)。
 
-## `scroll`
+## `scroll` {#scroll}
 
 要素をスクロールして表示するか、ページをスクロールします。Web に適用されます。
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 関連項目: [`swipe`](#swipe)、[`snapshot`](#snapshot)。
 
-## `swipe`
+## `swipe` {#swipe}
 
 画面をスワイプします（モバイル）。ネイティブモバイルに適用されます。
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 関連項目: [`scroll`](#scroll)、[`tap`](#tap)。
 
-## `long-press`
+## `long-press` {#long-press}
 
 要素を長押しします（モバイル）。ネイティブモバイルに適用されます。
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 関連項目: [`tap`](#tap)。
 
-## `tabs`
+## `tabs` {#tabs}
 
 タブを一覧表示、開く、切り替え、または閉じます。Web に適用されます。
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 関連項目: [`windows`](#windows)、[`frame`](#frame)。
 
-## `windows`
+## `windows` {#windows}
 
 ウィンドウを一覧表示または切り替えます。Web、ネイティブデスクトップに適用されます。
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 関連項目: [`tabs`](#tabs)。
 
-## `frame`
+## `frame` {#frame}
 
 iframe の中、親、またはトップに切り替えます。Web に適用されます。
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 関連項目: [`tabs`](#tabs)、[`snapshot`](#snapshot)。
 
-## `contexts`
+## `contexts` {#contexts}
 
 ネイティブ/WebView のコンテキストを一覧表示または切り替えます。ネイティブモバイルに適用されます。
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 関連項目: [`snapshot`](#snapshot)。
 
-## `dialog`
+## `dialog` {#dialog}
 
 開いているダイアログを承認、却下、または報告します。Web、ネイティブモバイルに適用されます。
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 関連項目: [`click`](#click)。
 
-## `app`
+## `app` {#app}
 
 アプリを起動、終了、インストール、または状態を照会します。ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 関連項目: [`deeplink`](#deeplink)、[`background`](#background)。
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 ディープリンクを開きます。ネイティブモバイルに適用されます。
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 関連項目: [`app`](#app)。
 
-## `rotate`
+## `rotate` {#rotate}
 
 デバイスを回転させます。ネイティブモバイルに適用されます。
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 画面上のキーボードを非表示にします。ネイティブモバイルに適用されます。
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 アプリをバックグラウンドに送ります。ネイティブモバイルに適用されます。
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 関連項目: [`app`](#app)。
 
-## `lock`
+## `lock` {#lock}
 
 デバイスをロックします。ネイティブモバイルに適用されます。
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 関連項目: [`unlock`](#unlock)。
 
-## `unlock`
+## `unlock` {#unlock}
 
 デバイスのロックを解除します。ネイティブモバイルに適用されます。
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 関連項目: [`lock`](#lock)。
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 位置情報を設定します。Web、ネイティブモバイルに適用されます。
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 関連項目: [`emulate`](#emulate)。
 
-## `emulate`
+## `emulate` {#emulate}
 
 デバイス、ビューポート、ネットワーク、CPU、時計、または BiDi のエミュレーションスコープをエミュレートします。Web に適用されます。
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 関連項目: [`geolocation`](#geolocation)、[`screenshot`](#screenshot)。
 
-## `requests`
+## `requests` {#requests}
 
 キャプチャされたネットワークリクエストを一覧表示します（BiDi）。Web に適用されます。
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 関連項目: [`mock`](#mock)、[`logs`](#logs)。
 
-## `mock`
+## `mock` {#mock}
 
 URL パターンに対するレスポンスをモックします（BiDi）。Web に適用されます。
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 関連項目: [`unmock`](#unmock)、[`requests`](#requests)。
 
-## `unmock`
+## `unmock` {#unmock}
 
 モックを削除します。Web に適用されます。
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 関連項目: [`mock`](#mock)。
 
-## `cookies`
+## `cookies` {#cookies}
 
 Cookie を取得、設定、またはクリアします。Web に適用されます。
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 関連項目: [`storage`](#storage)、[`state`](#state)。
 
-## `storage`
+## `storage` {#storage}
 
 localStorage（または sessionStorage）を取得、設定、またはクリアします。Web に適用されます。
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 関連項目: [`cookies`](#cookies)、[`state`](#state)。
 
-## `state`
+## `state` {#state}
 
 Cookie とストレージを保存または読み込みます。Web に適用されます。
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 関連項目: [`cookies`](#cookies)、[`storage`](#storage)。
 
-## `visual`
+## `visual` {#visual}
 
 @wdio/visual-service によるビジュアルスナップショットです。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 関連項目: [`screenshot`](#screenshot)。
 
-## `trace`
+## `trace` {#trace}
 
 すべてのステップをスクリーンショットとスナップショット付きで記録します。
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 関連項目: [`record`](#record)、[`history`](#history)。
 
-## `record`
+## `record` {#record}
 
 動画を録画します。Web、ネイティブモバイルに適用されます。
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 関連項目: [`trace`](#trace)、[`screenshot`](#screenshot)。
 
-## `history`
+## `history` {#history}
 
 記録されたステップを出力します。
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 関連項目: [`export`](#export)、[`exec`](#exec)。
 
-## `export`
+## `export` {#export}
 
 履歴からスペックを生成します。
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 関連項目: [`history`](#history)、[`helpers`](#helpers)。
 
-## `resume`
+## `resume` {#resume}
 
 wdio run --debug=agent によって一時停止されたテストを続行します。
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 関連項目: [`close`](#close)、[`list`](#list)。
 
-## `doctor`
+## `doctor` {#doctor}
 
 環境をチェックします。
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 関連項目: [`open`](#open)。
 
-## `skill`
+## `skill` {#skill}
 
 エージェントスキルを出力します。
 

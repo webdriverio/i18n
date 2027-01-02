@@ -28,11 +28,11 @@ Con el framework Jasmine, `expect` combina los matchers de Jasmine y los matcher
 
 :::
 
-## Aserciones suaves
+## Aserciones suaves {#soft-assertions}
 
 WebdriverIO incluye aserciones suaves (soft assertions) por defecto desde `expect-webdriverio` (desde la versión 5.2.0). Las aserciones suaves permiten que tus pruebas continúen ejecutándose incluso cuando una aserción falla. Todos los fallos se recopilan y se informan al final de la prueba.
 
-### Uso
+### Uso {#usage}
 
 ```js
 // Estas no lanzarán un error inmediatamente si fallan
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Migración desde Chai
+## Migración desde Chai {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) y [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) pueden coexistir, y con algunos ajustes menores se puede lograr una transición fluida a expect-webdriverio. Si has actualizado a WebdriverIO v6, por defecto tendrás acceso a todas las aserciones de `expect-webdriverio` desde el primer momento. Esto significa que, globalmente, siempre que uses `expect` estarás llamando a una aserción de `expect-webdriverio`. Esto es así a menos que hayas establecido [`injectGlobals`](/docs/configuration#injectglobals) en `false` o hayas sobrescrito explícitamente el `expect` global para usar Chai. En ese caso, no tendrías acceso a ninguna de las aserciones de expect-webdriverio sin importar explícitamente el paquete expect-webdriverio donde lo necesites.
 
 Esta guía mostrará ejemplos de cómo migrar desde Chai si ha sido sobrescrito localmente y cómo migrar desde Chai si ha sido sobrescrito globalmente.
 
-### Local
+### Local {#local}
 
 Supongamos que Chai se importó explícitamente en un archivo, por ejemplo:
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### Global
+### Global {#global}
 
 Supongamos que `expect` se sobrescribió globalmente para usar Chai. Para poder usar las aserciones de expect-webdriverio, necesitamos establecer globalmente una variable en el hook "before", por ejemplo:
 

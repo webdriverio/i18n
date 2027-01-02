@@ -6,7 +6,7 @@ description: "Jämför de olika sätten att använda WebdriverIO, från råa pro
 
 WebdriverIO kan användas för olika ändamål. Det implementerar WebDriver-protokollets API och kan köra en webbläsare på ett automatiserat sätt. Ramverket är utformat för att fungera i vilken miljö som helst och för alla typer av uppgifter. Det är oberoende av tredjepartsramverk och kräver endast Node.js för att köras.
 
-## Protokollbindningar
+## Protokollbindningar {#protocol-bindings}
 
 För grundläggande interaktioner med WebDriver-protokollet använder WebdriverIO sina egna protokollbindningar baserade på NPM-paketet [`webdriver`](https://www.npmjs.com/package/webdriver):
 
@@ -22,7 +22,7 @@ För mer information om gränssnittet för paketet `webdriver`, se [Modules API]
 
 [WebdriverIO DevTools](/docs/devtools) är inte ett automatiseringsprotokoll. Det är felsökningsgränssnittet för att följa en körning live och spela upp spårningar i efterhand.
 
-## Fristående läge
+## Fristående läge {#standalone-mode}
 
 För att förenkla interaktionen med WebDriver-protokollet implementerar paketet `webdriverio` en mängd kommandon ovanpå protokollet (t.ex. kommandot [`dragAndDrop`](api/element/dragAndDrop)) samt kärnkoncept som [smarta selektorer](selectors) eller [automatiska väntetider](autowait). Exemplet ovan kan förenklas så här:
 
@@ -36,7 +36,7 @@ Om inga specifika alternativ anges kommer WebdriverIO alltid att försöka ladda
 
 För mer information om gränssnitten för paketet `webdriverio`, se [Modules API](/docs/api/modules).
 
-## WDIO-testrunnern
+## WDIO-testrunnern {#the-wdio-testrunner}
 
 Huvudsyftet med WebdriverIO är dock end-to-end-testning i stor skala. Vi har därför implementerat en testrunner som hjälper dig att bygga en pålitlig testsvit som är lätt att läsa och underhålla.
 

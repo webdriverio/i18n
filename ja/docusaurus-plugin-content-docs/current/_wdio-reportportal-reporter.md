@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > WebdriverIOのレポータープラグインで、結果をReport Portal([http://reportportal.io/](http://reportportal.io/))に報告します。
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、`package.json`に`wdio-reportportal-reporter`と`wdio-reportportal-service`をdevDependencyとして保持することです。
 
@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 `WebdriverIO`のインストール方法は[こちら](https://webdriver.io/docs/gettingstarted.html)で確認できます。
 
-## 設定
+## 設定 {#configuration}
 
 wdio.conf.jsファイルで出力ディレクトリを設定します：
 
@@ -91,7 +91,7 @@ APIメソッドには以下のようにアクセスできます：
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### メソッドの説明
+### メソッドの説明 {#methods-description}
 
 * `reporter.addAttribute({key, value})` – 現在のテストに属性を追加します。
   * `key` (*string*, 任意) - 属性キー。空でない文字列である必要があります。
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Report Portal UIの起動ページへのリンクを取得する
+## Report Portal UIの起動ページへのリンクを取得する {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## 既存の起動にテストを報告する
+## 既存の起動にテストを報告する {#reporting-test-to-existing-launch}
 
 既存のアクティブな起動にテストを報告したい場合は、環境変数`REPORT_PORTAL_LAUNCH_ID`でレポーターに渡すことができます。
 そのような起動を開始するとともに、起動を終了する責任もあなたにあります。
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## ライセンス
+## ライセンス {#license}
 
 このプロジェクトはMITライセンスの下でライセンスされています - 詳細は[LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE)ファイルをご覧ください

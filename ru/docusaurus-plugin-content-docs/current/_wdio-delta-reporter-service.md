@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 ![Скриншот Delta репортера](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## Установка
+## Установка {#installation}
 
 
 Самый простой способ - держать `@delta-reporter/wdio-delta-reporter-service` как devDependency в вашем `package.json`.
@@ -37,7 +37,7 @@ import TabItem from '@theme/TabItem';
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 
 Плагин Delta reporter для WebdriverIO представляет собой комбинацию [WebdriverIO Service](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) и [Reporter](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter), поэтому он должен быть объявлен как репортер и как сервис в конфигурационном файле.
@@ -66,7 +66,7 @@ exports.config = {
 ```
 
 
-## Добавление скриншотов и видео
+## Добавление скриншотов и видео {#add-screenshots-and-videos}
 
 Скриншоты могут быть прикреплены к отчету с помощью команды `sendFileToTest` в хуке afterTest в конфигурационном файле wdio. Параметры: `type`, `file` и `description`:
 - `type`: Может быть `img` или `video`
@@ -155,7 +155,7 @@ exports.config = {
 }
 ```
 
-## Использование
+## Использование {#usage}
 
 Для каждого запуска теста плагин Delta слушает DELTA_LAUNCH_ID. Есть два основных случая:
 
@@ -193,7 +193,7 @@ exports.config = {
   }
 ```
 
-## Отправка дополнительных данных в Delta Reporter
+## Отправка дополнительных данных в Delta Reporter {#sending-extra-data-to-delta-reporter}
 
 Возможно отправлять пользовательские данные для отображения в Delta Reporter с использованием функции SmartLinks.
 

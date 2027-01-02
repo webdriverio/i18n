@@ -6,7 +6,7 @@ description: Viết các bước kiểm thử dưới dạng ý định với br
 
 `@wdio/ai-service` cho phép một bài kiểm thử mô tả một bước thay vì viết script cho nó: `browser.act('Add a blue shirt to the cart')` yêu cầu mô hình của bạn thực hiện bước đó, ghi lại các lệnh WebdriverIO mà nó đã chạy và phát lại chúng từ một tệp bộ nhớ đệm trong mọi lần chạy sau. Mô hình chỉ được gọi lại khi trang đã thay đổi và một bước đã ghi không còn sửa được nếu không có nó. Hãy dùng dịch vụ này cho những luồng có markup thường xuyên thay đổi, hoặc để chạy được bài kiểm thử trước khi bạn biết các selector. Hãy dùng các lệnh WebdriverIO thông thường cho mọi thứ bạn đã biết cách viết script.
 
-## Thiết lập dịch vụ
+## Thiết lập dịch vụ {#set-up-the-service}
 
 Cài đặt dịch vụ và gói LangChain của nhà cung cấp mô hình của bạn:
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` mở một phiên WebDriver BiDi. Dịch vụ cũng hoạt động qua WebDriver Classic, nhưng BiDi cho phép nó kiểm tra những gì mỗi bước đã làm và đọc các phản hồi API của trang. Xem trang [AI Service](/docs/ai-service) để biết mọi tùy chọn và nhà cung cấp, bao gồm cả các mô hình cục bộ thông qua Ollama.
 
-## Viết một bài kiểm thử
+## Viết một bài kiểm thử {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## Ghi một lần, phát lại không cần mô hình
+## Ghi một lần, phát lại không cần mô hình {#record-once-replay-without-a-model}
 
 Lần chạy đầu tiên ghi lại các bước của mọi lệnh gọi `act` vào `__act__/<spec file>.json` nằm cạnh tệp spec:
 
@@ -88,7 +88,7 @@ Hãy commit thư mục `__act__`. Các lần chạy sau sẽ phát lại những
 
 Chạy `npx wdio run wdio.conf.ts -s` để ghi lại mọi lệnh gọi `act` một lần nữa.
 
-## Xem xét các lần tự sửa
+## Xem xét các lần tự sửa {#review-heals}
 
 Khi một bước đã ghi bị lỗi, trước tiên dịch vụ thử các selector khác mà nó đã ghi cho phần tử, sau đó là role và accessible name của phần tử. Chỉ khi cách đó thất bại thì mô hình mới tiếp tục từ bước bị lỗi. Mỗi bước được phát lại hoặc tự sửa phải làm đúng những gì nó đã làm khi được ghi: gửi cùng các request, điều hướng đến cùng một trang và thay đổi cùng các phần của trang. Một lần tự sửa nhắm vào một nút tương tự nhưng sai sẽ bị từ chối.
 
@@ -103,7 +103,7 @@ Healed:
 
 Thư mục bằng chứng chứa một ảnh chụp màn hình của trang khi bước bị lỗi, một ảnh sau mỗi bước tự sửa, và một video về quá trình tự sửa ở các trình duyệt có ghi screencast WebDriver BiDi (hiện tại là Firefox). Hãy xem xét lần tự sửa, sau đó commit tệp bộ nhớ đệm đã cập nhật.
 
-## Chuyển các bước thành mã thông thường
+## Chuyển các bước thành mã thông thường {#turn-steps-into-plain-code}
 
 Khi một luồng đã ổn định, hãy thay thế các lệnh gọi `act` của nó bằng các lệnh đã ghi:
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 | Lỗi | Cách khắc phục |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | Phần tử vẫn còn nhưng làm việc khác: đây là lỗi hồi quy, không phải thay đổi markup. Hãy kiểm tra ứng dụng. |
 | `act("…") failed: …` theo sau là `Evidence: <folder>` | Mô hình không thể hoàn thành chỉ dẫn. Thư mục chứa mọi snapshot mà nó đã chụp, các sự kiện console và mạng, cùng các bước đã chạy. |
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [AI Service](/docs/ai-service): mọi tùy chọn, định dạng bộ nhớ đệm, tác động của các bước và workspace
 - [Selectors](/docs/selectors#role-selector): selector `role/` mà các bước đã ghi sử dụng

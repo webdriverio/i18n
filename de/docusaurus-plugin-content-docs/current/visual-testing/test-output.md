@@ -10,7 +10,7 @@ description: "Verstehen Sie die Ausgabe und die Bilder, die von den save- und ch
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Dies kann sowohl in den [Service-Optionen](./service-options#enablelayouttesting) als auch auf [Methoden](./method-options)-Ebene festgelegt werden.
 
@@ -35,7 +35,7 @@ export const config = {
 
 Die Bildausgabe für die [Service-Optionen](./service-options#enablelayouttesting) entspricht der der [Methode](./method-options), siehe unten.
 
-### Bildausgabe
+### Bildausgabe {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Konsolenausgabe
+### Konsolenausgabe {#console-output}
 
 Die `save(Screen/Element/FullPageScreen)`-Methoden liefern nach ihrer Ausführung die folgenden Informationen:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Bildausgabe
+### Bildausgabe {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Konsolenausgabe
+### Konsolenausgabe {#console-output-1}
 
 Standardmäßig liefern die `check(Screen/Element/FullPageScreen)`-Methoden nur einen Abweichungsprozentsatz wie `1.23`. Wenn das Plugin jedoch die Option `returnAllCompareData: true` hat, werden nach der Ausführung der Methode die folgenden Informationen bereitgestellt:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Bildausgabe
+### Bildausgabe {#image-output-2}
 
 :::info
 Die folgenden Bilder zeigen nur Unterschiede, die sich aus der Ausführung der check-Befehle ergeben. Es wird nur der Diff in einem Browser gezeigt, die Ausgabe für Android und iOS ist jedoch dieselbe.
@@ -299,7 +299,7 @@ Der Button-Text wurde von `Get Started` zu `Getting Started!` geändert und als 
 
 </Tabs>
 
-## Block-Outs
+## Block-Outs {#block-outs}
 
 Hier finden Sie eine Beispielausgabe für Block-Outs in Android NativeWebScreenshot und iOS, bei denen die Status- und Adressleiste sowie die Toolbar ausgeblendet sind.
 

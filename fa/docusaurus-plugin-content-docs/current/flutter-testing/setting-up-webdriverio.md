@@ -12,7 +12,7 @@ description: "پیکربندی wdio.conf.ts و قابلیت‌های Appium بر
 برای درک کامل محدودیت‌ها، دستورات پشتیبانی‌شده و افزونه‌های پروتکل، به مخزن رسمی این ابزار مراجعه کنید: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### پیکربندی Capabilities (Android و iOS)
+### پیکربندی Capabilities (Android و iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### نکات مهم درباره مسیر فایل‌ها (appium:app)
+### نکات مهم درباره مسیر فایل‌ها (appium:app) {#important-observations-on-file-paths-appium}
 
 تعریف مسیر فایل باینری برنامه (`.apk` برای Android، و `.app` یا `.ipa` برای iOS) در ویژگی `appium:app` بسته به سیستم‌عامل و محیط هدف نیازمند دقت است:
 

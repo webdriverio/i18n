@@ -6,7 +6,7 @@ description: "比较使用 WebdriverIO 的各种方式，从原始协议绑定�
 
 WebdriverIO 可用于多种用途。它实现了 WebDriver 协议 API，并能以自动化方式运行浏览器。该框架被设计为可在任意环境中工作，并适用于任何类型的任务。它不依赖任何第三方框架，只需要 Node.js 即可运行。
 
-## 协议绑定
+## 协议绑定 {#protocol-bindings}
 
 对于与 WebDriver 协议的基本交互，WebdriverIO 使用其基于 [`webdriver`](https://www.npmjs.com/package/webdriver) NPM 包的自有协议绑定：
 
@@ -22,7 +22,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 [WebdriverIO DevTools](/docs/devtools) 并不是一种自动化协议。它是一个调试界面，用于实时观看运行过程并在事后回放追踪记录。
 
-## 独立模式
+## 独立模式 {#standalone-mode}
 
 为了简化与 WebDriver 协议的交互，`webdriverio` 包在协议之上实现了各种命令（例如 [`dragAndDrop`](api/element/dragAndDrop) 命令）以及诸如[智能选择器](selectors)或[自动等待](autowait)等核心概念。上面的示例可以简化为如下形式：
 
@@ -36,7 +36,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 有关 `webdriverio` 包接口的更多信息，请参阅 [Modules API](/docs/api/modules)。
 
-## WDIO 测试运行器
+## WDIO 测试运行器 {#the-wdio-testrunner}
 
 不过，WebdriverIO 的主要用途是大规模的端到端测试。因此，我们实现了一个测试运行器，帮助你构建一个可靠、易于阅读和维护的测试套件。
 

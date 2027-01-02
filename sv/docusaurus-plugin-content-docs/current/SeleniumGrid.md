@@ -34,12 +34,12 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### Grundläggande autentisering med skyddat Selenium Grid
+### Grundläggande autentisering med skyddat Selenium Grid {#basic-authentication-with-protected-selenium-grid}
 
 Det rekommenderas starkt att du skyddar ditt Selenium Grid. Om du har ett skyddat Selenium Grid som kräver autentisering kan du skicka autentiseringsheaders via alternativen. 
 Se avsnittet [headers](https://webdriver.io/docs/configuration/#headers) i dokumentationen för mer information.
 
-### Timeout-konfigurationer med dynamiskt Selenium Grid
+### Timeout-konfigurationer med dynamiskt Selenium Grid {#timeout-configurations-with-dynamic-selenium-grid}
 
 När du använder ett dynamiskt Selenium Grid där webbläsarpoddar startas vid behov kan skapandet av sessioner drabbas av en kallstart. I sådana fall rekommenderas det att öka timeout-värdena för att skapa sessioner. Standardvärdet i alternativen är 120 sekunder, men du kan öka det om ditt grid tar längre tid på sig att skapa en ny session. 
 
@@ -47,15 +47,15 @@ När du använder ett dynamiskt Selenium Grid där webbläsarpoddar startas vid 
 connectionRetryTimeout: 180000,
 ```
 
-### Avancerade konfigurationer
+### Avancerade konfigurationer {#advanced-configurations}
 
 För avancerade konfigurationer, se Testrunnerns [konfigurationsfil](https://webdriver.io/docs/configurationfile).
 
-### Filoperationer med Selenium Grid
+### Filoperationer med Selenium Grid {#file-operations-with-selenium-grid}
 
 När du kör testfall med ett fjärranslutet Selenium Grid körs webbläsaren på en fjärrmaskin, och du behöver vara särskilt uppmärksam på testfall som involverar uppladdning och nedladdning av filer.
 
-### Filnedladdningar
+### Filnedladdningar {#file-downloads}
 
 För Chromium-baserade webbläsare kan du läsa dokumentationen för [Ladda ner fil](https://webdriver.io/docs/api/browser/downloadFile). Om dina testskript behöver läsa innehållet i en nedladdad fil måste du ladda ner den från den fjärranslutna Selenium-noden till maskinen där testrunnern körs. Här är ett exempel på kod från exempelkonfigurationen `wdio.conf.ts` för webbläsaren Chrome:
 
@@ -75,7 +75,7 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### Filuppladdning med fjärranslutet Selenium Grid
+### Filuppladdning med fjärranslutet Selenium Grid {#file-upload-with-remote-selenium-grid}
 
 [`element.setFiles()`](/docs/api/element/setFiles) anger en filinmatning via WebDriver BiDi. Sökvägarna du skickar öppnas av webbläsaren, så de måste finnas på maskinen som kör webbläsaren. WebdriverIO överför inte en lokal fil till en Selenium-nod.
 
@@ -85,12 +85,12 @@ await $('#file-upload').setFiles('/path/on/the/node/file.png')
 
 En testsvit som använde `browser.uploadFile()` för att skicka bytes till noden måste placera filen där webbläsaren kan läsa den och sedan anropa `setFiles`. Seleniums [`file`](/docs/api/selenium#file)-endpoint är fortfarande tillgänglig som `browser.file()` för Chromedriver, Edgedriver och Selenium Grid. Det är inte ett WebDriver- eller WebDriver BiDi-kommando.
 
-### Andra fil-/grid-operationer
+### Andra fil-/grid-operationer {#other-filegrid-operations}
 
 Det finns ytterligare några operationer som du kan utföra med Selenium Grid. Instruktionerna för Selenium Standalone bör fungera bra även med Selenium Grid. Se dokumentationen för [Selenium Standalone](https://webdriver.io/docs/api/selenium/) för tillgängliga alternativ.
 
 
-### Officiell dokumentation för Selenium Grid
+### Officiell dokumentation för Selenium Grid {#selenium-grid-official-documentation}
 
 För mer information om Selenium Grid kan du läsa den officiella [dokumentationen](https://www.selenium.dev/documentation/grid/) för Selenium Grid. 
 

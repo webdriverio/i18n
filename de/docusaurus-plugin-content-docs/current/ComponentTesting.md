@@ -6,13 +6,13 @@ description: "Führen Sie Unit- und Komponententests in echten Browsern mit dem 
 
 Mit dem [Browser Runner](/docs/runner#browser-runner) von WebdriverIO können Sie Tests in einem echten Desktop- oder mobilen Browser ausführen und dabei WebdriverIO und das WebDriver-Protokoll nutzen, um das, was auf der Seite gerendert wird, zu automatisieren und damit zu interagieren. Dieser Ansatz hat [viele Vorteile](/docs/runner#browser-runner) gegenüber anderen Test-Frameworks, die nur Tests gegen [JSDOM](https://www.npmjs.com/package/jsdom) ermöglichen.
 
-## Browser-Unterstützung
+## Browser-Unterstützung {#browser-support}
 
 Der Browser Runner führt das Test-Bundle im Browser aus. Dieses Bundle läuft in Chrome 90, Edge 90, Firefox 90 und Safari 14.1 sowie in neueren Versionen dieser Browser.
 
 End-to-End-Tests laufen in Node.js. Code, der an [`browser.execute`](/docs/api/browser/execute) übergeben wird, läuft hingegen im automatisierten Browser, der älter sein kann als die oben genannten Versionen. Halten Sie diesen Code auf dem Stand von ES2021.
 
-## Wie funktioniert es?
+## Wie funktioniert es? {#how-does-it-work}
 
 Der Browser Runner verwendet [Vite](https://vitejs.dev/), um eine Testseite zu rendern und ein Test-Framework zu initialisieren, das Ihre Tests im Browser ausführt. Derzeit wird nur Mocha unterstützt, Jasmine und Cucumber stehen jedoch [auf der Roadmap](https://github.com/orgs/webdriverio/projects/1). Dadurch lassen sich beliebige Arten von Komponenten testen, auch in Projekten, die Vite nicht verwenden.
 
@@ -23,7 +23,7 @@ WebdriverIO bietet integrierte Unterstützung für die folgenden Frameworks:
 - [__Nuxt__](https://nuxt.com/): Der Testrunner von WebdriverIO erkennt eine Nuxt-Anwendung, richtet automatisch die Composables Ihres Projekts ein und hilft beim Mocken des Nuxt-Backends. Mehr dazu in der [Nuxt-Dokumentation](/docs/component-testing/vue#testing-vue-components-in-nuxt)
 - [__TailwindCSS__](https://tailwindcss.com/): Der Testrunner von WebdriverIO erkennt, ob Sie TailwindCSS verwenden, und lädt die Umgebung korrekt in die Testseite
 
-## Einrichtung
+## Einrichtung {#setup}
 
 Um WebdriverIO für Unit- oder Komponententests im Browser einzurichten, initiieren Sie ein neues WebdriverIO-Projekt mit:
 
@@ -58,7 +58,7 @@ Wenn Sie noch unsicher sind, wie alles funktioniert, sehen Sie sich das folgende
     title="Getting Started with Component Testing in WebdriverIO"
 />
 
-## Test-Harness
+## Test-Harness {#test-harness}
 
 Es liegt ganz bei Ihnen, was Sie in Ihren Tests ausführen und wie Sie die Komponenten rendern möchten. Wir empfehlen jedoch, die [Testing Library](https://testing-library.com/) als Utility-Framework zu verwenden, da sie Plugins für verschiedene Komponenten-Frameworks wie React, Preact, Svelte und Vue bereitstellt. Sie ist sehr nützlich, um Komponenten in die Testseite zu rendern, und räumt diese Komponenten nach jedem Test automatisch auf.
 
@@ -70,7 +70,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 __Hinweis:__ Die Verwendung der Render-Methoden der Testing Library hilft dabei, erstellte Komponenten zwischen den Tests zu entfernen. Wenn Sie die Testing Library nicht verwenden, stellen Sie sicher, dass Sie Ihre Testkomponenten an einen Container anhängen, der zwischen den Tests aufgeräumt wird.
 
-## Setup-Skripte
+## Setup-Skripte {#setup-scripts}
 
 Sie können Ihre Tests vorbereiten, indem Sie beliebige Skripte in Node.js oder im Browser ausführen, z. B. um Styles einzufügen, Browser-APIs zu mocken oder eine Verbindung zu einem Drittanbieterdienst herzustellen. Die WebdriverIO-[Hooks](/docs/configuration#hooks) können verwendet werden, um Code in Node.js auszuführen, während Sie mit [`mochaOpts.require`](/docs/frameworks#require) Skripte in den Browser importieren können, bevor die Tests geladen werden, z. B.:
 
@@ -109,7 +109,7 @@ export const mochaGlobalTeardown = () => {
 
 Nun können Sie in Ihren Tests benutzerdefinierte Antwortwerte für alle Browser-Anfragen bereitstellen. Mehr über globale Fixtures erfahren Sie in der [Mocha-Dokumentation](https://mochajs.org/#global-fixtures).
 
-## Test- und Anwendungsdateien beobachten
+## Test- und Anwendungsdateien beobachten {#watch-test-and-application-files}
 
 Es gibt mehrere Möglichkeiten, Ihre Browsertests zu debuggen. Am einfachsten ist es, den WebdriverIO-Testrunner mit dem Flag `--watch` zu starten, z. B.:
 
@@ -119,7 +119,7 @@ $ npx wdio run ./wdio.conf.js --watch
 
 Dadurch werden zunächst alle Tests durchlaufen und anschließend angehalten, sobald alle ausgeführt wurden. Sie können dann Änderungen an einzelnen Dateien vornehmen, die daraufhin einzeln erneut ausgeführt werden. Wenn Sie [`filesToWatch`](/docs/configuration#filestowatch) so setzen, dass es auf Ihre Anwendungsdateien verweist, werden alle Tests erneut ausgeführt, sobald Änderungen an Ihrer App vorgenommen werden.
 
-## Debugging
+## Debugging {#debugging}
 
 Obwohl es (noch) nicht möglich ist, Breakpoints in Ihrer IDE zu setzen und diese vom Remote-Browser erkennen zu lassen, können Sie den Befehl [`debug`](/docs/api/browser/debug) verwenden, um den Test an beliebiger Stelle anzuhalten. So können Sie die DevTools öffnen und den Test debuggen, indem Sie Breakpoints im [Sources-Tab](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools) setzen.
 
@@ -133,7 +133,7 @@ You can now go into the browser or use the command line as REPL
 
 Drücken Sie `Ctrl` bzw. `Command` + `c` oder geben Sie `.exit` ein, um mit dem Test fortzufahren.
 
-## Ausführung über ein Selenium Grid
+## Ausführung über ein Selenium Grid {#run-using-a-selenium-grid}
 
 Wenn Sie ein [Selenium Grid](https://www.selenium.dev/documentation/grid/) eingerichtet haben und Ihren Browser über dieses Grid ausführen, müssen Sie die Browser-Runner-Option `host` setzen, damit der Browser auf den richtigen Host zugreifen kann, auf dem die Testdateien bereitgestellt werden, z. B.:
 
@@ -148,6 +148,6 @@ export const config: WebdriverIO.Config = {
 
 Dadurch wird sichergestellt, dass der Browser die richtige Serverinstanz öffnet, die auf der Instanz gehostet wird, auf der die WebdriverIO-Tests laufen.
 
-## Beispiele
+## Beispiele {#examples}
 
 Verschiedene Beispiele für das Testen von Komponenten mit gängigen Komponenten-Frameworks finden Sie in unserem [Beispiel-Repository](https://github.com/webdriverio/component-testing-examples).

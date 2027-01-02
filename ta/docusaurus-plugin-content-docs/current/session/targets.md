@@ -12,7 +12,7 @@ Chrome, Android மற்றும் Electron players அனைத்தும�
 
 <a id="postcard"></a>
 
-## உலாவிகள்
+## உலாவிகள் {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome இயல்பாக headless ஆகத் திறக்கிறது. சாளரத்தைக் காட்ட `--headed` ஐச் சேர்க்கவும். Chrome, Firefox மற்றும் Edge நிறுவப்படவில்லை என்றால், முதல் பயன்பாட்டின்போது அவை பதிவிறக்கப்படுகின்றன. உள்ளூர் Safari க்கு macOS தேவை. கிளவுட் அல்லது remote Safari எந்த host இலிருந்தும் வேலை செய்யும்.
 
-### Headless பயன்முறையில் User agent
+### Headless பயன்முறையில் User agent {#user-agent-in-headless-mode}
 
 Headless Chrome மற்றும் Edge, user agent இல் தங்களை `HeadlessChrome/<version>` என அடையாளப்படுத்துகின்றன. அதே உலாவியின் தெரியும் சாளரம் `Chrome/<version>` ஐ அனுப்புகிறது. பல தளங்கள் headless token உள்ள கோரிக்கைகளை மறுக்கின்றன: Akamai "Access Denied" எனப் பதிலளிக்கிறது, Cloudflare "Just a moment..." எனக் காட்டுகிறது. எந்தப் பக்க script உம் இயங்குவதற்கு முன்பே, கோரிக்கையை வைத்தே அவை முடிவு செய்கின்றன. இதனால், அதே தளத்தைத் திறக்கும் ஒரு நபர் ஒருபோதும் காணாத block பக்கத்தை ஒரு agent காண நேரிடும்.
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android மற்றும் iOS
+## Android மற்றும் iOS {#android-and-ios}
 
 Android மற்றும் iOS, Appium 3 மூலம் இயங்குகின்றன. `doctor android` விடுபட்ட server அல்லது driver ஐ, அதற்கான நிறுவல் கட்டளையுடன் தெரிவிக்கிறது.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. ஏற்கனவே நிறு
 
 <a id="native-boarding-pass"></a>
 
-### Native demo ஆப்
+### Native demo ஆப் {#native-demo-app}
 
 Emulator அல்லது சாதனத்தில், அதே guinea pig ஆப் v2.2.0 apk ஆக உள்ளது:
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### iOS simulator
+### iOS simulator {#ios-simulator}
 
 இதே திரைகள் v2.2.0 simulator build இலும் உள்ளன: [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). அதை unzip செய்து, boot செய்யப்பட்ட simulator இல் `wdiodemoapp.app` ஐ நிறுவவும் (`xcrun simctl install booted`). Bundle id `org.wdiodemoapp`. அந்த binary ஒரு iPhone Simulator ஆப் (arm64, iOS 15.1 அல்லது அதற்குப் புதியது). அதற்கு macOS மற்றும் Xcode தேவை. இந்தப் பக்கத்தில் iOS player இல்லை.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 மீதமுள்ள எட்டு துண்டுகளுக்கும், Android இல் உள்ள அதே tray வரிசையில், `drag` ஐ மீண்டும் செய்யவும்.
 
-## டெஸ்க்டாப் ஆப்கள்
+## டெஸ்க்டாப் ஆப்கள் {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron, Tauri மற்றும் Dioxus
+## Electron, Tauri மற்றும் Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## கிளவுட் சாதனங்கள்
+## கிளவுட் சாதனங்கள் {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 பெயர் குறிப்பிடாமல் `--tunnel true` பயன்படுத்தினால், tunnel க்கு ஒரு உருவாக்கப்பட்ட பெயர் (`wdio-session-<id>`) வழங்கப்படுகிறது; இதனால் இரண்டு அமர்வுகள் தற்செயலாக ஒரே tunnel ஐப் பகிர்வதில்லை. ஒரே process இல் ஒரே tunnel பெயரைக் குறிப்பிடும் அமர்வுகள் அதைப் பகிர்கின்றன; அவற்றில் கடைசி அமர்வு மூடப்பட்ட பிறகு அது நிறுத்தப்படுகிறது. ஒவ்வொரு CLI அமர்வும் அதன் சொந்த daemon process இல் இயங்கி, அதன் சொந்த tunnel ஐத் தொடங்குகிறது; எனவே ஒரே நேரத்தில் இயங்கும் CLI அமர்வுகளுக்கு வெவ்வேறு tunnel பெயர்களைக் கொடுக்கவும். உருவாக்கப்பட்ட பெயருடன் BrowserStack Local `force` இல்லாமல் தொடங்குகிறது, எனவே ஒரே நேரத்தில் இயங்கும் பெயரற்ற அமர்வுகள் ஒவ்வொன்றும் அதன் சொந்த tunnel ஐத் தக்கவைக்கின்றன. பெயரிடப்பட்ட BrowserStack tunnel (`--tunnel <name>` அல்லது `--tunnel-name <name>`) `force` உடன் தொடங்குகிறது; இதனால் தொடங்குவதற்கு முன், அதே key இல் இயங்கும் மற்ற Local instances ஐ BrowserStack நிறுத்திவிடும். எனவே அவை பயன்பாட்டில் இல்லாத பழைய instances ஆக இருக்கும்போது மட்டும் பெயரிடப்பட்ட tunnel ஐப் பயன்படுத்தவும்.
 
-## WebdriverIO config
+## WebdriverIO config {#a-webdriverio-config}
 
 `open` இலக்குப் பெயருக்குப் பதிலாக ஒரு config கோப்பையும் capability index ஐயும் ஏற்கலாம்:
 
@@ -255,7 +255,7 @@ npx wdio session open ./wdio.conf.ts 0
 
 `--hostname`, `--port`, `--path` மற்றும் `--protocol` ஆகியவை ஏற்கனவே இயங்கும் WebDriver endpoint உடன் அமர்வை இணைக்கின்றன. அமர்வை மூடுவது அந்த endpoint ஐ நிறுத்தாது.
 
-## சிக்கல் தீர்த்தல்
+## சிக்கல் தீர்த்தல் {#troubleshooting}
 
 | செய்தி | என்ன செய்வது |
 | --- | --- |
@@ -272,7 +272,7 @@ npx wdio session open ./wdio.conf.ts 0
 | `App not found:` | உண்மையில் இருக்கும் apk path ஐக் கொடுக்கவும், அல்லது ஏற்கனவே நிறுவப்பட்ட ஆப்பிற்கு `--package` மற்றும் `--activity` ஐப் பயன்படுத்தவும். |
 | `Pass --package <id>.` | Android இல் `deeplink` க்கு `--package` தேவை. |
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [Snapshots மற்றும் refs](/docs/session/snapshots) — `open` க்குப் பிறகு திரையைப் படிக்கவும்
 - [கட்டளைகள்](/docs/session-commands) — ஒவ்வொரு `open` flag உம்

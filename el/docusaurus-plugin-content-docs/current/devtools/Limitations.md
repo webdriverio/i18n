@@ -6,14 +6,14 @@ description: "Δείτε τι παραλείπει σκόπιμα η λειτο�
 
 Τι παραλείπει σκόπιμα το [Trace Mode](/docs/devtools/wdio/trace-mode), καθώς και τα γνωστά κενά στους διάφορους adapters.
 
-## Τι παραλείπει το trace mode
+## Τι παραλείπει το trace mode {#what-trace-mode-skips}
 
 - **Παράθυρο UI του DevTools** — δεν ανοίγει κανένα instance του Chrome για το dashboard.
 - **Δέσμευση θύρας backend**: οι JavaScript adapters δεν δεσμεύουν καμία θύρα localhost. Ο Python adapter εξακολουθεί να εκκινεί (ή να συνδέεται με) το backend, επειδή το backend δημιουργεί το αρχείο του, αλλά δεν ανοίγει κανένα παράθυρο.
 - **`screencast.enabled`** — η συνεχής εγγραφή `.webm` του live mode αγνοείται στο trace mode (καταγράφεται μια προειδοποίηση). Αντ' αυτού, το trace mode καταγράφει ένα πυκνό [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) στο αρχείο **από προεπιλογή** (ορίστε `filmstrip: false` για ένα frame ανά ενέργεια), καθώς και τμήματα [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) ανά test όταν είναι ενεργοποιημένα. Τα πεδία **ρύθμισης** του screencast (`quality`, `maxWidth`, `pollIntervalMs`, …) εξακολουθούν να ισχύουν για όποιον recorder εκτελείται.
 - **Dump `wdio-trace-<sessionId>.json`** — αφαιρέθηκε εντελώς. Το παλαιό μονολιθικό JSON που έγραφε το live mode του WDIO δεν υπάρχει πλέον· το live mode πλέον κάνει streaming στο dashboard και δεν γράφει τίποτα στον δίσκο, και το `trace.zip` είναι το μοναδικό artifact του trace.
 
-## Γνωστοί περιορισμοί
+## Γνωστοί περιορισμοί {#known-limitations}
 
 - **Nightwatch BDD `describe/it`** — το `traceGranularity: 'test'` συμπτύσσεται σε **ένα μόνο τμήμα σε επίπεδο session**: το Nightwatch εκτελεί τα μεμονωμένα `it` εσωτερικά χωρίς hook ανά test που να μπορεί να δει το plugin, οπότε το τμήμα αντιστοιχίζεται στο πρώτο test. Η καταγραφή μεταδεδομένων (κατάσταση ανά testcase στο manifest) δεν επηρεάζεται, αλλά η αντιστοίχιση trace/screenshot/video ανά `it` και η διατήρηση με επίγνωση των επαναλήψεων υποβαθμίζονται σε επίπεδο session για αυτό το interface. Τα interfaces **exports-object** και **Cucumber** του Nightwatch παρέχουν hooks ανά σενάριο/ανά test και έχουν πραγματικό διαχωρισμό ανά test. (Τα WebdriverIO mocha/cucumber και Selenium mocha δεν επηρεάζονται.)
 - **Διατήρηση με επίγνωση επαναλήψεων στο Nightwatch** — λειτουργεί μόνο το `retain-on-failure`· οι άλλες πολιτικές που βασίζονται σε επαναλήψεις υποβαθμίζονται, επειδή το Nightwatch επανεκτελεί ένα testcase εσωτερικά με `--retries` χωρίς να ενεργοποιεί ξανά τα hooks ανά test. Δείτε [Διατήρηση](/docs/devtools/wdio/trace-mode#retention--tracepolicy).

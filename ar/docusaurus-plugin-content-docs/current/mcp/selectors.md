@@ -12,7 +12,7 @@ description: "اختر المحددات لتحديد موقع العناصر ف�
 
 :::
 
-## محددات الويب
+## محددات الويب {#web-selectors}
 
 لأتمتة المتصفح، يدعم خادم MCP جميع محددات WebdriverIO القياسية. وتشمل الأكثر استخدامًا ما يلي:
 
@@ -26,11 +26,11 @@ description: "اختر المحددات لتحديد موقع العناصر ف�
 
 للاطلاع على أمثلة مفصلة وأفضل الممارسات، راجع توثيق [المحددات](/docs/selectors).
 
-## محددات الجوال
+## محددات الجوال {#mobile-selectors}
 
 تعمل محددات الجوال مع منصتي iOS وAndroid من خلال Appium.
 
-### Accessibility ID (موصى به)
+### Accessibility ID (موصى به) {#accessibility-id-recommended}
 
 تُعد معرّفات إمكانية الوصول (Accessibility IDs) **المحدد الأكثر موثوقية عبر المنصات**. فهي تعمل على كل من iOS وAndroid وتظل مستقرة عبر تحديثات التطبيق.
 
@@ -52,9 +52,9 @@ description: "اختر المحددات لتحديد موقع العناصر ف�
 - تحسين إمكانية الوصول في تطبيقك
 :::
 
-### محددات Android
+### محددات Android {#android-selectors}
 
-#### UiAutomator
+#### UiAutomator {#uiautomator}
 
 محددات UiAutomator قوية وسريعة على Android.
 
@@ -81,7 +81,7 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### Resource ID
+#### Resource ID {#resource-id}
 
 توفر معرّفات الموارد (Resource IDs) تعريفًا مستقرًا للعناصر على Android.
 
@@ -93,7 +93,7 @@ id=com.example.app:id/login_button
 id=login_button
 ```
 
-#### XPath (Android)
+#### XPath (Android) {#xpath-android}
 
 يعمل XPath على Android لكنه أبطأ من UiAutomator.
 
@@ -111,9 +111,9 @@ id=login_button
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
-### محددات iOS
+### محددات iOS {#ios-selectors}
 
-#### Predicate String
+#### Predicate String {#predicate-string}
 
 تُعد سلاسل Predicate في iOS سريعة وقوية لأتمتة iOS.
 
@@ -157,7 +157,7 @@ id=login_button
 | `AND`        | AND المنطقي        |
 | `OR`         | OR المنطقي         |
 
-#### Class Chain
+#### Class Chain {#class-chain}
 
 توفر سلاسل الفئات (Class Chains) في iOS تحديدًا هرميًا لموقع العناصر بأداء جيد.
 
@@ -181,7 +181,7 @@ id=login_button
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
-#### XPath (iOS)
+#### XPath (iOS) {#xpath-ios}
 
 يعمل XPath على iOS لكنه أبطأ من سلاسل Predicate.
 
@@ -199,18 +199,18 @@ id=login_button
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## استراتيجية المحددات عبر المنصات
+## استراتيجية المحددات عبر المنصات {#cross-platform-selector-strategy}
 
 عند كتابة اختبارات يجب أن تعمل على كل من iOS وAndroid، استخدم ترتيب الأولوية التالي:
 
-### 1. Accessibility ID (الأفضل)
+### 1. Accessibility ID (الأفضل) {#1-accessibility-id-best}
 
 ```text
 # يعمل على كلا المنصتين
 ~loginButton
 ```
 
-### 2. محددات خاصة بالمنصة مع منطق شرطي
+### 2. محددات خاصة بالمنصة مع منطق شرطي {#2-platform-specific-with-conditional-logic}
 
 عندما لا تتوفر معرّفات إمكانية الوصول، استخدم محددات خاصة بكل منصة:
 
@@ -224,7 +224,7 @@ android=new UiSelector().text("Login")
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (الملاذ الأخير)
+### 3. XPath (الملاذ الأخير) {#3-xpath-last-resort}
 
 يعمل XPath على كلا المنصتين ولكن بأنواع عناصر مختلفة:
 
@@ -238,9 +238,9 @@ android=new UiSelector().text("Login")
 //XCUIElementTypeButton[@label='Login']
 ```
 
-## مرجع أنواع العناصر
+## مرجع أنواع العناصر {#element-types-reference}
 
-### أنواع عناصر Android
+### أنواع عناصر Android {#android-element-types}
 
 | النوع                          | الوصف      |
 | ----------------------------- | ---------------- |
@@ -257,7 +257,7 @@ android=new UiSelector().text("Login")
 | `android.widget.RecyclerView` | عرض Recycler    |
 | `android.widget.ScrollView`   | حاوية تمرير |
 
-### أنواع عناصر iOS
+### أنواع عناصر iOS {#ios-element-types}
 
 | النوع                             | الوصف     |
 | -------------------------------- | --------------- |
@@ -274,9 +274,9 @@ android=new UiSelector().text("Login")
 | `XCUIElementTypeCollectionView`  | عرض مجموعة |
 | `XCUIElementTypeScrollView`      | عرض تمرير     |
 
-## أفضل الممارسات
+## أفضل الممارسات {#best-practices}
 
-### افعل
+### افعل {#do}
 
 - **استخدم معرّفات إمكانية الوصول** للحصول على محددات مستقرة تعمل عبر المنصات
 - **أضف سمات data-testid** إلى عناصر الويب لأغراض الاختبار
@@ -284,14 +284,14 @@ android=new UiSelector().text("Login")
 - **فضّل سلاسل Predicate** على XPath في iOS
 - **اجعل المحددات بسيطة** ومحددة
 
-### لا تفعل
+### لا تفعل {#dont}
 
 - **تجنب تعبيرات XPath الطويلة** - فهي بطيئة وهشة
 - **لا تعتمد على الفهارس** في القوائم الديناميكية
 - **تجنب المحددات المعتمدة على النص** في التطبيقات المترجمة
 - **لا تستخدم XPath المطلق** (الذي يبدأ من الجذر)
 
-### أمثلة على المحددات الجيدة مقابل السيئة
+### أمثلة على المحددات الجيدة مقابل السيئة {#examples-of-good-vs-bad-selectors}
 
 ```text
 # جيد - معرّف إمكانية وصول مستقر
@@ -313,23 +313,23 @@ android=new UiSelector().resourceId("com.app:id/submit")
 android=new UiSelector().text("Submit")
 ```
 
-## تصحيح أخطاء المحددات
+## تصحيح أخطاء المحددات {#debugging-selectors}
 
-### الويب (Chrome DevTools)
+### الويب (Chrome DevTools) {#web-chrome-devtools}
 
 1. افتح Chrome DevTools (F12)
 2. استخدم لوحة Elements لفحص العناصر
 3. انقر بزر الماوس الأيمن على عنصر ← Copy ← Copy selector
 4. اختبر المحددات في Console: `document.querySelector('your-selector')`
 
-### الجوال (Appium Inspector)
+### الجوال (Appium Inspector) {#mobile-appium-inspector}
 
 1. شغّل Appium Inspector
 2. اتصل بجلستك الجارية
 3. انقر على العناصر لرؤية جميع السمات المتاحة
 4. استخدم ميزة "Search for element" لاختبار المحددات
 
-### استخدام `get_elements`
+### استخدام `get_elements` {#using-get_elements}
 
 في جلسات iOS وAndroid وElectron، تُرجع أداة `get_elements` استراتيجيات محددات متعددة لكل عنصر:
 
@@ -339,7 +339,7 @@ Ask: "Get all visible elements on the screen"
 
 يُرجع هذا العناصر مع محددات مُنشأة مسبقًا يمكنك استخدامها مباشرة.
 
-#### خيارات متقدمة
+#### خيارات متقدمة {#advanced-options}
 
 لمزيد من التحكم في اكتشاف العناصر:
 
@@ -356,7 +356,7 @@ Get visible elements with includeContainers enabled
 
 تكون الاستجابة مقسّمة إلى صفحات: كائن يحتوي على الحقول `total` و`showing` و`hasMore` و`elements`، ومُرمَّز بصيغة TOON بدلاً من JSON.
 
-### استخدام `snapshot` (المتصفح)
+### استخدام `snapshot` (المتصفح) {#using-snapshot-browser}
 
 في المتصفحات، لا تكون أداة `get_elements` مدرجة، لذا استخدم `snapshot`. فهي تُرجع الصفحة على هيئة شجرة إمكانية وصول مع مراجع (refs)، مثل `button "Save" [ref=e3]`. مرّر مرجعًا إلى `click_element` أو `set_value` أو `select_option`، أو عدة مراجع إلى `perform_actions`.
 
@@ -371,7 +371,7 @@ Take a snapshot with find "Save"
 Take a snapshot with full enabled
 ```
 
-### استخدام `get_accessibility_tree` (جلسات Electron)
+### استخدام `get_accessibility_tree` (جلسات Electron) {#using-get_accessibility_tree-electron-sessions}
 
 تكون أداة `get_accessibility_tree` مدرجة فقط لجلسات Electron. وهي تُصفّي حسب دور ARIA وتقسّم النتائج إلى صفحات:
 

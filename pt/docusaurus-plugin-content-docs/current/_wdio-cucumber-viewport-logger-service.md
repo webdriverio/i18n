@@ -8,7 +8,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 > wdio-cucumber-viewport-logger-service é um pacote de terceiros, para mais informações visite [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Serviço de Logger de Viewport para Cucumber no WebdriverIO
+## Serviço de Logger de Viewport para Cucumber no WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Este serviço adiciona a possibilidade de registrar seus passos do Cucumber e outras informações de depuração diretamente na janela do seu navegador em
 sua solução baseada em WebdriverIO. Isso pode ser especialmente útil em casos que usam dispositivos ou máquinas virtuais sem acesso
@@ -16,7 +16,7 @@ sua solução baseada em WebdriverIO. Isso pode ser especialmente útil em casos
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Início Rápido
+### Início Rápido {#quick-start}
 
 Instale o pacote:
 
@@ -34,7 +34,7 @@ Adicione o serviço à seção `services` da sua configuração, por exemplo:
 ]
 ```
 
-### Opções do serviço
+### Opções do serviço {#service-options}
 
 | Opção  | Descrição | Tipo | Valor padrão |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - renderiza uma mensagem personalizada com estilo CSS personalizado (não obrigatório), você pode usar isso em suas definições de passos
 por exemplo:
@@ -81,7 +81,7 @@ por exemplo:
 
 > `removeViewportLogMessage()` - remove a seção de mensagens do viewport, pode ser útil, por exemplo, para fazer uma verificação visual
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 Por padrão, todos os eventos de mouse (cliques, hover, etc.) passam pela seção de mensagens, por exemplo: em vez de clicar na seção de mensagens, seu clique "passa" para o elemento próximo à mensagem (o elemento do seu app), se você deseja alterar esse comportamento, defina a opção de estilo do wrapper 'pointerEvents' como 'auto', por exemplo:
 ```js

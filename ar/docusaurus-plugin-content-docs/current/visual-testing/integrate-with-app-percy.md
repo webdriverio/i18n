@@ -4,16 +4,16 @@ title: لتطبيقات الهاتف المحمول
 description: "ادمج اختبارات تطبيقات الهاتف المحمول في WebdriverIO مع BrowserStack App Percy للاختبار المرئي، بدءًا من تعيين PERCY_TOKEN الخاص بك."
 ---
 
-## ادمج اختبارات WebdriverIO الخاصة بك مع App Percy
+## ادمج اختبارات WebdriverIO الخاصة بك مع App Percy {#integrate-your-webdriverio-tests-with-app-percy}
 
 قبل الدمج، يمكنك استكشاف [البرنامج التعليمي للبناء النموذجي من App Percy لـ WebdriverIO](https://www.browserstack.com/docs/app-percy/sample-build/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 ادمج مجموعة اختباراتك مع BrowserStack App Percy، وإليك نظرة عامة على خطوات الدمج:
 
-### الخطوة 1: إنشاء مشروع تطبيق جديد على لوحة تحكم Percy
+### الخطوة 1: إنشاء مشروع تطبيق جديد على لوحة تحكم Percy {#step-1-create-new-app-project-on-percy-dashboard}
 
 [سجّل الدخول](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) إلى Percy و[أنشئ مشروعًا جديدًا من نوع التطبيق](https://www.browserstack.com/docs/app-percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation). بعد إنشاء المشروع، سيظهر لك متغير البيئة `PERCY_TOKEN`. سيستخدم Percy المتغير `PERCY_TOKEN` لمعرفة المؤسسة والمشروع اللذين سيرفع إليهما لقطات الشاشة. ستحتاج إلى `PERCY_TOKEN` هذا في الخطوات التالية.
 
-### الخطوة 2: تعيين رمز المشروع كمتغير بيئة
+### الخطوة 2: تعيين رمز المشروع كمتغير بيئة {#step-2-set-the-project-token-as-an-environment-variable}
 
 شغّل الأمر التالي لتعيين PERCY_TOKEN كمتغير بيئة:
 
@@ -23,7 +23,7 @@ $Env:PERCY_TOKEN="<your token here>"    // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### الخطوة 3: تثبيت حزم Percy
+### الخطوة 3: تثبيت حزم Percy {#step-3-install-percy-packages}
 
 ثبّت المكونات المطلوبة لإعداد بيئة الدمج لمجموعة اختباراتك.
 لتثبيت التبعيات، شغّل الأمر التالي:
@@ -32,7 +32,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli
 ```
 
-### الخطوة 4: تثبيت التبعيات
+### الخطوة 4: تثبيت التبعيات {#step-4-install-dependencies}
 
 ثبّت تطبيق Percy Appium
 
@@ -40,7 +40,7 @@ npm install --save-dev @percy/cli
 npm install --save-dev @percy/appium-app
 ```
 
-### الخطوة 5: تحديث سكربت الاختبار
+### الخطوة 5: تحديث سكربت الاختبار {#step-5-update-test-script}
 تأكد من استيراد @percy/appium-app في الكود الخاص بك.
 
 فيما يلي مثال على اختبار يستخدم الدالة percyScreenshot. استخدم هذه الدالة في كل موضع تحتاج فيه إلى التقاط لقطة شاشة.
@@ -60,7 +60,7 @@ describe('Appium webdriverio test example', function() {
 ```sh
 percyScreenshot(driver, name[, options])
 ```
-### الخطوة 6: تشغيل سكربت الاختبار
+### الخطوة 6: تشغيل سكربت الاختبار {#step-6-run-your-test-script}
 
 شغّل اختباراتك باستخدام `percy app:exec`.
 
@@ -81,7 +81,7 @@ $ percy app:exec -- appium test command
 [percy] Done!
 ```
 
-## تفضل بزيارة الصفحات التالية لمزيد من التفاصيل:
+## تفضل بزيارة الصفحات التالية لمزيد من التفاصيل: {#visit-the-following-pages-for-more-details}
 - [ادمج اختبارات WebdriverIO الخاصة بك مع Percy](https://www.browserstack.com/docs/app-percy/integrate/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [صفحة متغيرات البيئة](https://www.browserstack.com/docs/app-percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [الدمج باستخدام BrowserStack SDK](https://www.browserstack.com/docs/app-percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) إذا كنت تستخدم BrowserStack Automate.

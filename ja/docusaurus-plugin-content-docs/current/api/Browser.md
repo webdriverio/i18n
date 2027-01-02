@@ -10,7 +10,7 @@ __継承元:__ [EventEmitter](https://nodejs.org/api/events.html#class-eventemit
 
 セッションはテストランナーによって初期化されます。セッションの終了も同様で、これもテストランナープロセスによって行われます。
 
-## プロパティ
+## プロパティ {#properties}
 
 ブラウザオブジェクトには以下のプロパティがあります：
 
@@ -35,7 +35,7 @@ __継承元:__ [EventEmitter](https://nodejs.org/api/events.html#class-eventemit
 | `mobileContext` | `string`  | ドライバーの**現在の**コンテキストを提供します。例えば`NATIVE_APP`、Androidの場合は`WEBVIEW_<packageName>`、iOSの場合は`WEBVIEW_<pid>`などです。これにより`driver.getContext()`への余分なWebDriver呼び出しを省略できます。詳細は[モバイルフラグ](#mobile-flags)を参照してください。 |
 
 
-## メソッド
+## メソッド {#methods}
 
 セッションで使用される自動化バックエンドに基づいて、WebdriverIOはどの[プロトコルコマンド](/docs/api/protocols)を[ブラウザオブジェクト](/docs/api/browser)にアタッチするかを判断します。例えば、Chromeで自動化セッションを実行する場合、[`elementHover`](/docs/api/chromium#elementhover)のようなChromium固有のコマンドにはアクセスできますが、[Appiumコマンド](/docs/api/appium)にはアクセスできません。Appiumコマンドは、Appiumによって駆動されるすべてのセッションにアタッチされます。[Appiumフラグ](#appium-flag)を参照してください。
 
@@ -49,9 +49,9 @@ __継承元:__ [EventEmitter](https://nodejs.org/api/events.html#class-eventemit
 | `overwriteCommand` | - `commandName` (型: `String`)<br />- `fn` (型: `Function`)<br />- `attachToElement` (型: `boolean`) | 任意のブラウザコマンドをカスタム機能で上書きできます。フレームワークのユーザーを混乱させる可能性があるため、慎重に使用してください。詳細は[カスタムコマンド](/docs/customcommands#overwriting-native-commands)ガイドを参照してください。 |
 | `addLocatorStrategy` | - `strategyName` (型: `String`)<br />- `fn` (型: `Function`) | カスタムセレクター戦略を定義できます。詳細は[セレクター](/docs/selectors#custom-selector-strategies)ガイドを参照してください。 |
 
-## 備考
+## 備考 {#remarks}
 
-### モバイルフラグ
+### モバイルフラグ {#mobile-flags}
 
 セッションがモバイルデバイス上で実行されているかどうかに基づいてテストを変更する必要がある場合は、モバイルフラグにアクセスして確認できます。
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Appiumフラグ
+### Appiumフラグ {#appium-flag}
 
 `isAppium`フラグは、Appiumによって駆動されるすべてのセッションで`true`になります。これにはすべてのモバイルセッションに加え、モバイルデバイスを自動化せず`isMobile`が`false`となるAppiumドライバー（例：Appiumの`safari`、`gecko`、`chromium`ドライバー）のセッションも含まれます：
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### イベント
+### イベント {#events}
 ブラウザオブジェクトはEventEmitterであり、ユースケースに応じていくつかのイベントが発行されます。
 
 以下はイベントのリストです。これはまだ利用可能なイベントの完全なリストではないことに注意してください。
 ここにさらに多くのイベントの説明を追加して、ドキュメントの更新に貢献していただけると幸いです。
 
-#### `command`
+#### `command` {#command}
 
 このイベントは、WebdriverIOがWebDriver Classicコマンドを送信するたびに発行されます。以下の情報が含まれます：
 
@@ -161,13 +161,13 @@ if (driver.isAppium) {
 - `endpoint`: コマンドのエンドポイント。例：`/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: コマンドのペイロード。例：`{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 このイベントは、WebdriverIOがWebDriver Classicコマンドの結果を受信するたびに発行されます。`command`イベントと同じ情報に加えて、以下の情報が含まれます：
 
 - `result`: コマンドの結果
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 このイベントは、WebdriverIOがブラウザドライバーにWebDriver Bidiコマンドを送信するたびに発行されます。以下に関する情報が含まれます：
 
@@ -175,7 +175,7 @@ if (driver.isAppium) {
 - `params`: 関連するコマンドパラメータ（[API](/docs/api/webdriverBidi)を参照）
 - `id`: コマンドID。このコマンドの`bidiResult`イベントのものと同じです
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 コマンドの実行が成功した場合、イベントのペイロードは次のようになります：
 
@@ -191,7 +191,7 @@ if (driver.isAppium) {
 - `message`: エラーの詳細
 - `stacktrace`: スタックトレース
 
-#### `request.start`
+#### `request.start` {#requeststart}
 このイベントは、WebDriverリクエストがドライバーに送信される前に発生します。リクエストとそのペイロードに関する情報が含まれます。
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 このイベントは、ドライバーへのリクエストがレスポンスを受信すると発生します。イベントオブジェクトには、結果としてレスポンスボディが含まれるか、WebDriverコマンドが失敗した場合はエラーが含まれます。
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 retryイベントは、ネットワークの問題などによりWebdriverIOがコマンドの実行を再試行しようとしたときに通知します。再試行の原因となったエラーと、すでに実行された再試行の回数に関する情報が含まれます。
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 これはWebDriverレベルの操作を計測するためのイベントです。WebdriverIOがWebDriverバックエンドにリクエストを送信するたびに、このイベントがいくつかの有用な情報とともに発行されます：
 
 - `durationMillisecond`: リクエストの所要時間（ミリ秒）。
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### カスタムコマンド
+### カスタムコマンド {#custom-commands}
 
 よく使用されるワークフローを抽象化するために、ブラウザスコープにカスタムコマンドを設定できます。詳細については、[カスタムコマンド](/docs/customcommands#adding-custom-commands)のガイドを参照してください。

@@ -6,7 +6,7 @@ description: "Debuggen Sie Nightwatch.js-Tests, ohne sie zu ändern, indem Sie f
 
 Ein fehlschlagender Nightwatch-Test sagt Ihnen, welcher Befehl oder welche Assertion fehlgeschlagen ist, aber nicht, wie die Seite aussah, welche Anfrage fehlschlug oder was die Browserkonsole in diesem Moment ausgegeben hat. [WebdriverIO DevTools](/docs/devtools) zeichnet all das für jeden Nightwatch-Befehl auf – mit einem einzigen Eintrag in Ihrer Nightwatch-Konfiguration und ohne Änderung an Ihren Testdateien. Verwenden Sie den **Live-Modus**, um einen fehlschlagenden Test zu beobachten, jeden Schritt zu untersuchen und ihn auf Ihrem Rechner erneut auszuführen, und den **Trace-Modus**, um in CI eine wiedergabefähige Datei der Fehlschläge aufzubewahren. Es funktioniert mit Nightwatchs `describe`/`it`- und Exports-Object-Schnittstellen sowie mit Cucumber, in Desktop- und mobilen Browsern und in Appium-Apps. Eine native App hat keine Seite und keine Browserkonsole, daher zeichnet DevTools dort stattdessen für jeden Schritt den Screenshot und den Elementbaum auf; siehe [Mobile Testing](/docs/devtools/mobile).
 
-## DevTools einrichten
+## DevTools einrichten {#set-up-devtools}
 
 Installieren Sie den Adapter:
 
@@ -52,7 +52,7 @@ describe('login', function () {
 })
 ```
 
-## Einen fehlschlagenden Test auf Ihrem Rechner debuggen
+## Einen fehlschlagenden Test auf Ihrem Rechner debuggen {#debug-a-failing-test-on-your-machine}
 
 Führen Sie den fehlschlagenden Test aus:
 
@@ -77,7 +77,7 @@ Das DevTools-Dashboard öffnet sich in einem neuen Browserfenster und füllt sic
 
 `browser.assert`- und `browser.verify`-Prüfungen, einschließlich `.not`-Prüfungen, sind eigene Zeilen mit den erwarteten und tatsächlichen Werten.
 
-## Einen Test debuggen, der lokal besteht, aber in CI fehlschlägt
+## Einen Test debuggen, der lokal besteht, aber in CI fehlschlägt {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 In CI gibt es keinen Bildschirm, auf dem ein Dashboard geöffnet werden könnte, zeichnen Sie daher stattdessen einen Trace auf. Wechseln Sie nur in CI in den Trace-Modus:
 
@@ -134,7 +134,7 @@ Der [Trace Player](/docs/devtools/trace-player) listet jeden Trace mit seinem Er
 
 Traces maskieren standardmäßig Passwortfelder sowie die Header `Authorization`, `Cookie` und `Set-Cookie`. Fügen Sie die Option [`secrets`](/docs/devtools/dashboard#secret-redaction) für weitere Werte wie API-Tokens hinzu, bevor Sie einen Trace teilen.
 
-## Einen instabilen (flaky) Test debuggen
+## Einen instabilen (flaky) Test debuggen {#debug-a-flaky-test}
 
 Ein flaky Test schlägt in einem Lauf fehl und besteht im nächsten. Vergleichen Sie die beiden Läufe, anstatt zwei Logs nebeneinander zu lesen.
 
@@ -142,11 +142,11 @@ Bewegen Sie auf Ihrem Rechner den Mauszeiger über die Zeile des fehlgeschlagene
 
 In CI führt Nightwatchs `--retries` einen Test innerhalb desselben Laufs erneut aus, ohne den Adapter zu informieren, sodass ein Trace nicht allein deshalb behalten werden kann, weil ein Test einen Wiederholungsversuch benötigte: Ein Test, der fehlschlug und dann bestand, gilt als bestanden. Um einen flaky Test in CI zu erwischen, behalten Sie bei den Läufen, in denen Sie danach suchen, jeden Trace: Lassen Sie `tracePolicy` weg, sodass der Trace-Modus alles behält, wie in der ersten CI-Konfiguration oben.
 
-## Einen Fehlschlag an einen Coding-Agenten übergeben
+## Einen Fehlschlag an einen Coding-Agenten übergeben {#hand-a-failure-to-a-coding-agent}
 
 Jeder Trace enthält `transcript.md`, eine Markdown-Zusammenfassung der Befehle des Tests mit ihren Selektoren, Werten und Fehlern. Verweisen Sie Ihren Agenten auf den Trace des fehlgeschlagenen Tests und bitten Sie ihn, zuerst `transcript.md` zu lesen, oder klicken Sie im Tab **Transcript** des Players auf **Copy**, um das Transkript und die Fehler in einen Chat einzufügen.
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 **Der Network-Tab ist leer.** Fügen Sie `'goog:loggingPrefs': { performance: 'ALL' }` zu `desiredCapabilities` hinzu, wie in der Einrichtung gezeigt. Für Konsolenmeldungen und Netzwerkanfragen in Echtzeit übergeben Sie zusätzlich `bidi: true` an `nightwatchDevtools()` und setzen `webSocketUrl: true` in den Capabilities.
 
@@ -154,7 +154,7 @@ Jeder Trace enthält `transcript.md`, eine Markdown-Zusammenfassung der Befehle 
 
 **Der Lauf endet nach Abschluss der Tests nicht.** Im Live-Modus wartet der Lauf darauf, dass Sie das Dashboard-Fenster schließen. Drücken Sie Strg+C, um ihn zu beenden und das Fenster geöffnet zu lassen, oder verwenden Sie in CI den Trace-Modus.
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Nightwatch DevTools](/docs/devtools/nightwatch): alle Optionen, Cucumber-Einrichtung, Screencasts und BiDi-Erfassung.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): was ein Trace enthält und wie Granularität und Aufbewahrung funktionieren.

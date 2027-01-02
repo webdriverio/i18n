@@ -14,7 +14,7 @@ Dessa snapshot-funktioner är tillgängliga både för end-to-end-tester som kö
 
 :::
 
-## Använda ögonblicksbilder
+## Använda ögonblicksbilder {#use-snapshots}
 För att ta en ögonblicksbild av ett värde kan du använda `toMatchSnapshot()` från [`expect()`](/docs/api/expect-webdriverio)-API:et:
 
 ```ts
@@ -44,7 +44,7 @@ npx wdio run wdio.conf.js -s
 
 __Obs:__ om du kör tester med flera webbläsare parallellt skapas och jämförs endast en ögonblicksbild. Om du vill ha en separat ögonblicksbild per capability, [skapa ett ärende](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E) och berätta om ditt användningsfall.
 
-## Inline-ögonblicksbilder
+## Inline-ögonblicksbilder {#inline-snapshots}
 
 På liknande sätt kan du använda `toMatchInlineSnapshot()` för att lagra ögonblicksbilden direkt i testfilen.
 
@@ -81,7 +81,7 @@ it('can take inline DOM snapshots', () => {
 
 Detta gör att du kan se det förväntade resultatet direkt utan att behöva hoppa mellan olika filer.
 
-## Visuella ögonblicksbilder
+## Visuella ögonblicksbilder {#visual-snapshots}
 
 Att ta en DOM-ögonblicksbild av ett element är kanske inte den bästa idén, särskilt om DOM-strukturen är för stor och innehåller dynamiska elementegenskaper. I dessa fall rekommenderas det att förlita sig på visuella ögonblicksbilder av element.
 

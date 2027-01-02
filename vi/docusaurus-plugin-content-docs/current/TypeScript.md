@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 WebdriverIO sẽ tự động phát hiện nếu các dependency này đã được cài đặt và sẽ biên dịch cấu hình cũng như các bài kiểm thử cho bạn. Hãy đảm bảo có một tệp `tsconfig.json` trong cùng thư mục với tệp cấu hình WDIO của bạn.
 
-#### TSConfig tùy chỉnh
+#### TSConfig tùy chỉnh {#custom-tsconfig}
 
 Nếu bạn cần đặt một đường dẫn khác cho `tsconfig.json`, hãy đặt biến môi trường TSCONFIG_PATH với đường dẫn mong muốn, hoặc sử dụng [thiết lập tsConfigPath](/docs/configurationfile) trong cấu hình wdio.
 
 Ngoài ra, bạn có thể sử dụng [biến môi trường](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) dành cho `tsx`.
 
-#### Điều kiện export tùy chỉnh
+#### Điều kiện export tùy chỉnh {#custom-export-conditions}
 
 Nếu một package sử dụng điều kiện tùy chỉnh trong `exports` hoặc `imports` của `package.json`, ví dụ một monorepo sử dụng điều kiện `development` để tải mã nguồn TypeScript thay vì JavaScript đã được build, bạn cần bật điều kiện đó trong Node.js khi khởi động WebdriverIO. Việc đặt `compilerOptions.customConditions` trong `tsconfig.json` là không đủ: nó chỉ cấu hình việc phân giải kiểu của TypeScript và [`tsx` không nhận nó](https://github.com/privatenumber/tsx/issues/574) khi chạy.
 
@@ -47,11 +47,11 @@ Lưu ý rằng `runnerEnv` chỉ ảnh hưởng đến các worker process. Nó 
 
 Xem tài liệu Node.js về [phân giải điều kiện người dùng](https://nodejs.org/api/packages.html#resolving-user-conditions) để biết cách các điều kiện chọn export của package.
 
-#### Kiểm tra kiểu
+#### Kiểm tra kiểu {#type-checking}
 
 Lưu ý rằng `tsx` không hỗ trợ kiểm tra kiểu - nếu bạn muốn kiểm tra kiểu thì bạn cần thực hiện điều này trong một bước riêng biệt với `tsc`.
 
-## Thiết lập Framework
+## Thiết lập Framework {#framework-setup}
 
 Tệp `tsconfig.json` của bạn cần có nội dung sau:
 
@@ -66,7 +66,7 @@ Tệp `tsconfig.json` của bạn cần có nội dung sau:
 Vui lòng tránh import `webdriverio` hoặc `@wdio/sync` một cách tường minh.
 Các kiểu `WebdriverIO` và `WebDriver` có thể truy cập từ bất kỳ đâu sau khi được thêm vào `types` trong `tsconfig.json`. Nếu bạn sử dụng thêm các service, plugin của WebdriverIO hoặc package tự động hóa `devtools`, vui lòng thêm chúng vào danh sách `types` vì nhiều package cung cấp thêm các định nghĩa kiểu.
 
-## Các kiểu Framework
+## Các kiểu Framework {#framework-types}
 
 Tùy thuộc vào framework bạn sử dụng, bạn sẽ cần thêm các kiểu cho framework đó vào thuộc tính types trong `tsconfig.json`, cũng như cài đặt các định nghĩa kiểu của nó. Điều này đặc biệt quan trọng nếu bạn muốn có hỗ trợ kiểu cho thư viện assertion tích hợp sẵn [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
 
@@ -129,7 +129,7 @@ Ví dụ, nếu bạn quyết định sử dụng framework Mocha, bạn cần c
 </TabItem>
 </Tabs>
 
-## Các Service
+## Các Service {#services}
 
 Nếu bạn sử dụng các service thêm lệnh vào phạm vi browser, bạn cũng cần đưa chúng vào `tsconfig.json`. Ví dụ, nếu bạn sử dụng `@wdio/lighthouse-service`, hãy đảm bảo rằng bạn cũng thêm nó vào `types`, ví dụ:
 
@@ -148,7 +148,7 @@ Nếu bạn sử dụng các service thêm lệnh vào phạm vi browser, bạn 
 
 Việc thêm các service và reporter vào cấu hình TypeScript cũng giúp tăng cường tính an toàn kiểu cho tệp cấu hình WebdriverIO của bạn.
 
-## Định nghĩa kiểu
+## Định nghĩa kiểu {#type-definitions}
 
 Khi chạy các lệnh WebdriverIO, tất cả các thuộc tính thường đã được định kiểu nên bạn không phải xử lý việc import thêm các kiểu. Tuy nhiên, có những trường hợp bạn muốn định nghĩa biến từ trước. Để đảm bảo chúng an toàn về kiểu, bạn có thể sử dụng tất cả các kiểu được định nghĩa trong package [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). Ví dụ, nếu bạn muốn định nghĩa tùy chọn remote cho `webdriverio`, bạn có thể làm như sau:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## Mẹo và gợi ý
+## Mẹo và gợi ý {#tips-and-hints}
 
-### Biên dịch & Lint
+### Biên dịch & Lint {#compile--lint}
 
 Để hoàn toàn an toàn, bạn có thể cân nhắc tuân theo các phương pháp tốt nhất: biên dịch mã của bạn bằng trình biên dịch TypeScript (chạy `tsc` hoặc `npx tsc`) và chạy [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) trên [pre-commit hook](https://github.com/typicode/husky).

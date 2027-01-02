@@ -25,7 +25,7 @@ export const config = {
 
 इससे JavaScript त्रुटियों को डीबग करना, एप्लिकेशन के व्यवहार को ट्रैक करना और टेस्ट निष्पादन के दौरान WebDriverIO के आंतरिक संचालन को देखना आसान हो जाता है।
 
-## डेमो
+## डेमो {#demo}
 
-### >_ कंसोल लॉग्स
+### >_ कंसोल लॉग्स {#_-console-logs}
 ![Console Logs](/img/devtools/console-logs.gif)

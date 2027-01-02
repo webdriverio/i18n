@@ -16,7 +16,7 @@ npx wdio session close
 
 Die Session heißt `default`. Übergib `-s <name>` nur, wenn du zwei Sessions gleichzeitig benötigst. Die Seite [Targets](/docs/session/targets) steuert eine Expo-Guinea-Pig-App in einem sichtbaren Chrome-Fenster und in einem Electron-Fenster, beide in Desktop-Größe. Android- und iOS-Befehle für dieselbe App finden sich auf dieser Seite.
 
-## Installation
+## Installation {#install}
 
 `wdio session` ist Teil der WebdriverIO CLI. `npx wdio` installiert das Paket [`wdio`](https://www.npmjs.com/package/wdio) ohne Scope und führt diese CLI aus. Du installierst `@wdio/session` nicht selbst.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` prüft Node.js, den Browser, Appium, SDKs und Cloud-Zugangsdaten. `doctor <target>` prüft nur, was dieses Target benötigt. Der Prozess beendet sich mit 1, wenn eine Prüfung fehlschlägt.
 
-## Eine Seite öffnen und damit interagieren
+## Eine Seite öffnen und damit interagieren {#open-a-page-and-act-on-it}
 
 Öffne Chrome im Headless-Modus (füge `--headed` hinzu, um das Fenster anzuzeigen). `open` gibt die interaktiven Elemente der Seite aus:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` und `open safari` akzeptieren dieselbe URL. Chrome, Firefox und Edge werden bei der ersten Verwendung heruntergeladen, wenn sie nicht installiert sind. Lokales Safari erfordert macOS. Safari in der Cloud oder remote funktioniert von jedem Host aus.
 
-### Android
+### Android {#android}
 
 Android und iOS laufen über Appium 3. `doctor android` meldet einen fehlenden Server oder Treiber zusammen mit dem Installationsbefehl.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Native Desktop-Apps: `open macos --bundle-id com.example.shop` und `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` und `open dioxus ./my-app` benötigen ihren Treiber im `PATH`. Installiere unter Linux ohne `DISPLAY` oder `WAYLAND_DISPLAY` Xvfb oder weston.
 
-## Beobachtung und Refs
+## Beobachtung und Refs {#observation-and-refs}
 
 | Befehl | Verwende ihn für |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Refs stammen aus dem neuesten Snapshot. Erstelle nach einer Navigation erneut einen Snapshot. Eine alte Ref schlägt mit `REF_STALE` fehl. Eine unbekannte Ref schlägt mit `REF_NOT_FOUND` fehl.
 
-## `exec`
+## `exec` {#exec}
 
 `exec` führt WebdriverIO-Code aus. Verwende bei Befehlen immer `await`. `$` gibt ein Element zurück und wirft einen Fehler, wenn es fehlt. Es gibt keinen Sync-Modus und kein `browser.element`.
 
@@ -109,7 +109,7 @@ JS
 
 Schreibe Assertions mit `expect-webdriverio` in `exec`. Verwende `visual check <tag>` (benötigt `@wdio/visual-service`), wenn es darum geht, wie der Bildschirm aussieht.
 
-## Export
+## Export {#export}
 
 `export` schreibt aus den aufgezeichneten Schritten eine Spec. Refs werden durch stabile Selektoren ersetzt.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` und `open safari` akzeptieren dieselbe URL. Weitere Targets, Snapshots, `exec`, Export und ein pausierter Testlauf werden auf separaten Seiten in diesem Abschnitt behandelt.
 
-## Dieser Abschnitt
+## Dieser Abschnitt {#this-section}
 
 | Seite | Verwende sie für |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Einen Test debuggen](/docs/session/debug) | `wdio run --debug=agent` und `wdio repl --session` |
 | [Befehle](/docs/session-commands) | Jede Aktion und jedes Flag |
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 | Meldung | Was zu tun ist |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Exit-Codes: 0 Erfolg, 1 die Aktion ist fehlgeschlagen, 2 falsche Verwendung, 3 eine fehlende Abhängigkeit oder fehlende Zugangsdaten, 4 keine Session mit diesem Namen.
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Targets](/docs/session/targets) — einen Browser, eine Android- oder iOS-App oder ein Electron-Fenster öffnen
 - [WebdriverIO für Coding Agents](/docs/ai-agents) — Skill, Dokumentation und Projektregeln

@@ -12,7 +12,7 @@ description: "Android और iOS पर Appium Flutter Driver के साथ F
 सीमाओं, समर्थित कमांड्स और प्रोटोकॉल एक्सटेंशन को पूरी तरह समझने के लिए, टूल की आधिकारिक रिपॉज़िटरी देखें: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver)।
 :::
 
-### Capabilities कॉन्फ़िगरेशन (Android और iOS)
+### Capabilities कॉन्फ़िगरेशन (Android और iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### फ़ाइल पाथ (appium:app) पर महत्वपूर्ण टिप्पणियाँ
+### फ़ाइल पाथ (appium:app) पर महत्वपूर्ण टिप्पणियाँ {#important-observations-on-file-paths-appium}
 
 `appium:app` प्रॉपर्टी के अंदर बाइनरी एप्लिकेशन पाथ (Android के लिए `.apk`, iOS के लिए `.app` या `.ipa`) को परिभाषित करते समय ऑपरेटिंग सिस्टम और टारगेट एनवायरनमेंट के आधार पर सावधानी बरतनी आवश्यक है:
 

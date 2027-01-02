@@ -12,17 +12,17 @@ custom_edit_url: https://github.com/udarrr/wdio-robonut-service/edit/main/README
 
 ![image](https://raw.githubusercontent.com/udarrr/wdio-robonut-service/HEAD/READMELOGO.png)
 
-### توضیحات
+### توضیحات {#description}
 
 wdio-robonut-service یک سرویس چند سکویی (ویندوز، داروین، لینوکس) با دسترسی به ماوس سیستم، صفحه کلید، کلیپ‌بورد، صفحه نمایش و جستجوی الگوهای تصویری در صفحه نمایش قابل مشاهده با استفاده از [nutjs](https://nutjs.dev/) است. با این سرویس می‌توان عملیات سیستمی مانند حرکت، کلیک، کپی، پیست، تایپ و غیره را انجام داد. همچنین امکان بررسی وجود و به دست آوردن مختصات الگوی تصویری، کشیدن و رها کردن آن و غیره وجود دارد.
 
-### نصب
+### نصب {#instalation}
 
 ```nodejs
 npm install wdio-robonut-service
 ```
 
-##### پیکربندی
+##### پیکربندی {#config}
 
 ```typescript
 interface RobotConfig {
@@ -44,7 +44,7 @@ interface RobotConfig {
 }
 ```
 
-##### به عنوان سرویس wdio در wdio.conf.ts
+##### به عنوان سرویس wdio در wdio.conf.ts {#like-wdio-service-in-wdioconfts}
 
 ```typescript
 import RobotService from 'wdio-robonut-service';
@@ -58,7 +58,7 @@ services: [[RobotService, robotConfig]],
 }
 ```
 
-##### برای wdio standalone/remote
+##### برای wdio standalone/remote {#for-wdio-standaloneremote}
 
 آن را یک بار پس از راه‌اندازی مرورگر اجرا کنید
 
@@ -70,7 +70,7 @@ const robotConfig: RobotConfig = {};
 new RobotCommands(browser, robotConfig).addCommands()
 ```
 
-##### استقلالی
+##### استقلالی {#standalone}
 
 ```typescript
 const robotConfig: RobotConfig = {};
@@ -78,15 +78,15 @@ const robotConfig: RobotConfig = {};
 new RobotDirect(robotConfig).instance()
 ```
 
-### استفاده
+### استفاده {#usage}
 
-##### نقطه دسترسی اصلی
+##### نقطه دسترسی اصلی {#main-point-access}
 
 ```typescript
 browser.robot
 ```
 
-##### مثال‌ها
+##### مثال‌ها {#examples}
 
 ```typescript
 async function dragAndDropImage(imageDrag: ImageElement,imageDrop: ImageElement, timeout: number = 10000) {
@@ -127,7 +127,7 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
 }
 ```
 
-### API
+### API {#api}
 
 ```typescript
     interface Browser {
@@ -155,13 +155,13 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
     }
 ```
 
-### ویژگی‌ها
+### ویژگی‌ها {#features}
 
 - [x] رابط‌های ربات
 - [x] ربات تصویر
 - [ ] ربات عنصر DOM (توسط یابنده‌ها)
 
-### محدودیت‌ها
+### محدودیت‌ها {#constraints}
 
 - کار با نمایشگر قابل مشاهده (نه headless)
 - کار در یک نخ/نمونه

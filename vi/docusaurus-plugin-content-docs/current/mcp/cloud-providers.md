@@ -14,7 +14,7 @@ Máy chủ WebdriverIO MCP hỗ trợ sẵn việc chạy các phiên tự độ
 
 Cả năm nhà cung cấp đều có chung quy trình làm việc: thiết lập thông tin xác thực, tùy chọn tải lên ứng dụng di động, sau đó gọi `start_session` với tên nhà cung cấp. Những điểm khác biệt, chẳng hạn như hỗ trợ tunnel và nhãn báo cáo, được liệt kê trong phần Ghi chú riêng cho từng nhà cung cấp. Đối với bất kỳ endpoint W3C WebDriver nào khác, xem [Nhà cung cấp bên ngoài](#external-provider).
 
-## Điều kiện tiên quyết
+## Điều kiện tiên quyết {#prerequisites}
 
 Thiết lập thông tin xác thực của bạn dưới dạng biến môi trường trước khi khởi động máy chủ MCP:
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [Cài đặt tài khoản](https://testingbot.com/membership)              |
 | Digital.ai   | `DIGITALAI_CLOUD_URL` (host) | `DIGITALAI_ACCESS_KEY`    | Tài khoản Digital.ai Testing của bạn                               |
 
-## Tự động hóa trình duyệt
+## Tự động hóa trình duyệt {#browser-automation}
 
 Chạy một phiên trình duyệt trên bất kỳ nhà cung cấp đám mây nào bằng cách thiết lập `provider` trong `start_session`:
 
@@ -95,7 +95,7 @@ start_session({
 
 Tất cả các nhà cung cấp đều hỗ trợ `browser`: `"chrome"`, `"firefox"`, `"edge"`, `"safari"`. Nếu bạn bỏ qua `os` / `osVersion`, nhà cung cấp sẽ sử dụng các giá trị mặc định hợp lý (thường là Linux mới nhất cho các phiên trình duyệt).
 
-### Giá trị hệ điều hành
+### Giá trị hệ điều hành {#operating-system-values}
 
 `os` và `osVersion` được truyền nguyên vẹn đến nhà cung cấp, vì vậy hãy sử dụng các tên mà API và tài liệu của nhà cung cấp đó sử dụng. Các giá trị này là giá trị gốc của từng nhà cung cấp và không được chuẩn hóa giữa các nhà cung cấp:
 
@@ -109,7 +109,7 @@ Tất cả các nhà cung cấp đều hỗ trợ `browser`: `"chrome"`, `"firef
 
 BrowserStack gửi `os` và `osVersion` dưới dạng các capability riêng biệt. Sauce Labs, TestMu, TestingBot và Digital.ai nối chúng lại bằng một dấu cách thành một tên nền tảng duy nhất, vì vậy `macOS` và `15` trở thành `macOS 15`. Một `osVersion` rỗng sẽ bị bỏ qua.
 
-### Các khu vực của Sauce Labs
+### Các khu vực của Sauce Labs {#sauce-labs-regions}
 
 Sauce Labs hỗ trợ nhiều khu vực trung tâm dữ liệu. Thiết lập tham số `region` trong `start_session`:
 
@@ -124,11 +124,11 @@ start_session({
 
 Các giá trị được hỗ trợ: `"us-west-1"`, `"eu-central-1"` (mặc định), `"apac-southeast-1"`.
 
-## Tự động hóa ứng dụng di động
+## Tự động hóa ứng dụng di động {#mobile-app-automation}
 
 Quy trình cho di động gồm ba bước, giống nhau ở tất cả các nhà cung cấp:
 
-### Bước 1: Tải lên ứng dụng của bạn
+### Bước 1: Tải lên ứng dụng của bạn {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 Đối với Sauce Labs, hãy thêm `region` để khớp với khu vực lưu trữ của bạn (mặc định `"eu-central-1"`).
 
-### Bước 2: Liệt kê các ứng dụng có sẵn
+### Bước 2: Liệt kê các ứng dụng có sẵn {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ Các tham số tùy chọn cho tất cả nhà cung cấp:
 
 BrowserStack còn hỗ trợ `organizationWide: true` để liệt kê tất cả các bản tải lên của tổ chức. Sauce Labs chấp nhận `region`.
 
-### Bước 3: Bắt đầu phiên
+### Bước 3: Bắt đầu phiên {#step-3-start-the-session}
 
 Sử dụng tham chiếu ứng dụng từ `upload_app`, hoặc một `customId`:
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## Tunnel cục bộ
+## Tunnel cục bộ {#local-tunnel}
 
 BrowserStack, Sauce Labs, TestMu và TestingBot hỗ trợ tunnel cục bộ để các phiên đám mây có thể truy cập các máy chủ trên máy của bạn (localhost, môi trường staging, dịch vụ nội bộ). Digital.ai không hỗ trợ tunnel, và `tunnel` không có tác dụng với `provider: "digitalai"` hoặc `provider: "external"`.
 
 Máy chủ MCP sử dụng một **tham số `tunnel` thống nhất** hoạt động giống nhau ở tất cả các nhà cung cấp:
 
-### Tunnel được quản lý tự động (khuyến nghị)
+### Tunnel được quản lý tự động (khuyến nghị) {#auto-managed-tunnel-recommended}
 
 Máy chủ MCP tự động khởi động và dừng tunnel:
 
@@ -239,7 +239,7 @@ Trước phiên đầu tiên của bạn với `tunnel: true`, máy chủ MCP s�
 
 Tunnel sẽ tự động dừng khi bạn đóng phiên.
 
-### Tunnel bên ngoài
+### Tunnel bên ngoài {#external-tunnel}
 
 Nếu bạn đang chạy tunnel trong một tiến trình riêng:
 
@@ -255,7 +255,7 @@ start_session({
 
 `"external"` cho máy chủ MCP biết rằng một tunnel đang chạy; nó thiết lập các cờ capability phù hợp nhưng không khởi động hay dừng bất kỳ tiến trình nào. Thiết lập `tunnelName` để khớp với tunnel đang chạy.
 
-### Thiết lập tunnel thủ công
+### Thiết lập tunnel thủ công {#manual-tunnel-setup}
 
 Nếu bạn muốn chạy tunnel thủ công, hãy đọc hướng dẫn thiết lập từ tài nguyên MCP dành cho nhà cung cấp và nền tảng của bạn. Ví dụ:
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 Mỗi tài nguyên trả về URL tải xuống, các lệnh dành riêng cho từng nền tảng và hướng dẫn chạy daemon.
 
-## Báo cáo
+## Báo cáo {#reporting}
 
 Gắn nhãn dự án, bản build và phiên cho các phiên để hiển thị trên bảng điều khiển của nhà cung cấp. Tính năng này hoạt động giống nhau trên BrowserStack, Sauce Labs, TestMu và TestingBot. Digital.ai sử dụng nhãn phiên, hoặc nhãn dự án khi không có nhãn phiên, làm tên bài kiểm thử; `build` không được gửi đi.
 
@@ -290,28 +290,28 @@ Các phiên xuất hiện trên bảng điều khiển của nhà cung cấp the
 - TestMu: [Bảng điều khiển Automation](https://automation.lambdatest.com)
 - TestingBot: [Kết quả kiểm thử](https://testingbot.com/members)
 
-## Ghi chú riêng cho từng nhà cung cấp
+## Ghi chú riêng cho từng nhà cung cấp {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - Phiên trình duyệt: `os` chấp nhận `"Windows"` hoặc `"OS X"`. Phiên bản Windows: `"10"`, `"11"`. Phiên bản macOS: `"Ventura"`, `"Sonoma"`, `"Sequoia"`.
 - API quản lý ứng dụng: `organizationWide: true` trên `list_apps` liệt kê tất cả các bản tải lên của nhóm.
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **Khu vực rất quan trọng.** Khu vực mặc định là `eu-central-1`. Nếu tài khoản của bạn ở khu vực khác, hãy thiết lập `region` trên `start_session`, `list_apps` và `upload_app` cho khớp.
 - Phiên di động hỗ trợ `automationName` (`"XCUITest"` hoặc `"UiAutomator2"`); giá trị mặc định hợp lý theo từng nền tảng.
 - `SAUCE_REGION` chỉ thay đổi khu vực trong lệnh khởi động được trả về bởi `wdio://saucelabs/local-binary` (mặc định `eu-central-1`). Nó không thiết lập khu vực cho `start_session`; hãy truyền `region` cho việc đó.
 - Tunnel Sauce Connect được quản lý tự động thông qua gói npm `saucelabs`. Không cần binary bên ngoài cho `tunnel: true`.
 
-### TestMu
+### TestMu {#testmu}
 
 - Tên nhà cung cấp là `"testmu"` trong `start_session`, `list_apps` và `upload_app`.
 - Phiên trình duyệt kết nối đến `hub.lambdatest.com`; phiên di động kết nối đến `mobile-hub.lambdatest.com`; việc này được xử lý tự động.
 - Tunnel được quản lý tự động thông qua gói npm `@lambdatest/node-tunnel`.
 - Quản lý ứng dụng di động lấy cả ứng dụng Android và iOS qua các lệnh gọi API riêng biệt, sau đó gộp kết quả lại.
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - Tên nhà cung cấp là `"testingbot"` trong `start_session`, `list_apps` và `upload_app`.
 - Cả phiên trình duyệt và phiên di động đều kết nối đến `hub.testingbot.com` trên cổng 443 (được xử lý tự động).
@@ -320,7 +320,7 @@ Các phiên xuất hiện trên bảng điều khiển của nhà cung cấp the
 - Không có tham số khu vực — hub của TestingBot là toàn cầu.
 - Hỗ trợ chế độ trình duyệt di động/trình giả lập: thiết lập `platform: "android"` hoặc `"ios"` với tên `browser` (ví dụ: `"chrome"`) thay vì `app`.
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **Host.** `DIGITALAI_CLOUD_URL` là host đám mây của bạn. Scheme, phần `/wd/hub` ở cuối và các dấu gạch chéo ở cuối sẽ bị loại bỏ, vì vậy cả `https://cloud.example.com` và `cloud.example.com` đều hoạt động. Các phiên kết nối đến `https://<host>/wd/hub` trên cổng 443.
 - **Thông tin xác thực.** Các phiên gửi `DIGITALAI_ACCESS_KEY` dưới dạng capability access key. `list_apps` và `upload_app` gửi nó dưới dạng Bearer token.

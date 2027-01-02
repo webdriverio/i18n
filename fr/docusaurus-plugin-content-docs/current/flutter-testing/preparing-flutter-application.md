@@ -14,7 +14,7 @@ Les ingénieurs en automatisation (QA) n'ont souvent pas d'accès direct au code
 La méthode de test recommandée par Flutter pour les applications récentes est le package `integration_test`. Cependant, l'Appium Flutter Driver s'intègre avec l'extension héritée `flutter_driver`, c'est pourquoi ce guide utilise `enableFlutterDriverExtension()`.
 :::
 
-### Configurer `pubspec.yaml`
+### Configurer `pubspec.yaml` {#configuring-pubspecyaml}
 
 Ajoutez `flutter_driver` sous `dev_dependencies` dans le fichier `pubspec.yaml` de votre projet Flutter :
 
@@ -32,7 +32,7 @@ Récupérez les dépendances :
 flutter pub get
 ```
 
-### Activer l'extension dans `main.dart`
+### Activer l'extension dans `main.dart` {#enabling-the-extension-in-maindart}
 
 Pour démarrer le serveur d'instrumentation qui répond aux commandes de WebdriverIO, appelez `enableFlutterDriverExtension()` avant `runApp` :
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### Documentation de référence officielle
+### Documentation de référence officielle {#official-reference-documentation}
 
 Pour en savoir plus sur les mécanismes d'exposition des composants et sur `enableFlutterDriverExtension()`, consultez la [référence de l'API Flutter](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) officielle ainsi que le [guide des tests d'intégration](https://docs.flutter.dev/testing/integration-tests) de Flutter.

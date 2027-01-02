@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 यह सेवा आपको [WebdriverIO](https://webdriver.io) के साथ परीक्षण चलाते समय [WireMock](http://wiremock.org/) को निर्बाध रूप से चलाने में मदद करती है। यह सुप्रसिद्ध [Maven](https://mvnrepository.com/repos/central) रिपॉजिटरी का उपयोग करके आपके लिए WireMock jar डाउनलोड करती है जो फिर स्वचालित रूप से इंस्टॉल, शुरू और बंद हो जाती है। सहायता और समर्थन के लिए [Gitter](https://gitter.im/erwinheitzman/wdio-wiremock-service) पर समुदाय में शामिल होकर अपडेट रहें।
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 ```bash
 npm i -D wdio-wiremock-service
@@ -22,13 +22,13 @@ npm i -D wdio-wiremock-service
 
 `WebdriverIO` कैसे इंस्टॉल करें, इस पर निर्देश [यहाँ](https://webdriver.io/docs/gettingstarted.html) मिल सकते हैं।
 
-## उपयोग
+## उपयोग {#usage}
 
 रूट डायरेक्टरी (डिफ़ॉल्ट `./mock`) में आपको दो उप-डायरेक्टरी मिलेंगी, `__files` और `mappings` जिनका उपयोग आपके फिक्स्चर्स और मॉक्स के लिए किया जाता है।
 
 अधिक जानकारी के लिए, [WireMock के आधिकारिक दस्तावेज़](https://wiremock.org/docs/standalone/) देखें।
 
-## कॉन्फ़िगरेशन
+## कॉन्फ़िगरेशन {#configuration}
 
 wdio टेस्टरनर के साथ सेवा का उपयोग करने के लिए आपको इसे अपनी सेवा सरणी में जोड़ना होगा:
 
@@ -43,11 +43,11 @@ export.config = {
 
 webdriverio स्टैंडअलोन का उपयोग करते समय आपको सेवा को जोड़ने और `onPrepare` और `onComplete` हुक को मैन्युअल रूप से ट्रिगर करने की आवश्यकता होती है। एक उदाहरण [यहाँ](####webdriverio-standalone) मिल सकता है (उदाहरण [Jest](https://jestjs.io/en/) का उपयोग करता है):
 
-## विकल्प
+## विकल्प {#options}
 
 निम्नलिखित विकल्प सेवा में जोड़े जा सकते हैं।
 
-### port
+### port {#port}
 
 वह पोर्ट जहां WireMock को चलना चाहिए।
 
@@ -66,7 +66,7 @@ export const config = {
 };
 ```
 
-### rootDir
+### rootDir {#rootdir}
 
 वह पथ जहां WireMock फ़ाइलों को देखेगा।
 
@@ -85,7 +85,7 @@ export const config = {
 };
 ```
 
-### version
+### version {#version}
 
 WireMock का वर्जन जो डाउनलोड और उपयोग किया जाएगा।
 
@@ -104,7 +104,7 @@ export const config = {
 };
 ```
 
-### skipWiremockInstall
+### skipWiremockInstall {#skipwiremockinstall}
 
 सेवा को WireMock डाउनलोड करने को छोड़ने के लिए बताएं।
 
@@ -123,7 +123,7 @@ export const config = {
 };
 ```
 
-### binPath
+### binPath {#binpath}
 
 स्थानीय Wiremock बाइनरी के लिए कस्टम पथ (अक्सर skipWiremockInstall के साथ उपयोग किया जाता है)।
 
@@ -142,7 +142,7 @@ export const config = {
 };
 ```
 
-### silent
+### silent {#silent}
 
 WireMock के आउटपुट के लिए साइलेंट मोड (सेवा से अतिरिक्त लॉगिंग सहित)।
 
@@ -161,7 +161,7 @@ export const config = {
 };
 ```
 
-### mavenBaseUrl
+### mavenBaseUrl {#mavenbaseurl}
 
 Maven के लिए बेस डाउनलोड url।
 
@@ -180,7 +180,7 @@ export const config = {
 };
 ```
 
-### args
+### args {#args}
 
 सूची जहां आप WireMock के कॉन्फ़िगर करने के लिए सभी समर्थित तर्क पास कर सकते हैं
 
@@ -206,11 +206,11 @@ export const config = {
 };
 ```
 
-### परीक्षण लिखना
+### परीक्षण लिखना {#writing-tests}
 
 अपना पहला परीक्षण लिखना वास्तव में सीधा है:
 
-#### WDIO टेस्टरनर का उपयोग करना
+#### WDIO टेस्टरनर का उपयोग करना {#using-the-wdio-testrunner}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like
@@ -224,7 +224,7 @@ describe('example', () => {
 });
 ```
 
-#### WebdriverIO स्टैंडअलोन का उपयोग करना
+#### WebdriverIO स्टैंडअलोन का उपयोग करना {#using-webdriverio-standalone}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like

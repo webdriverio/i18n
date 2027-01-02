@@ -6,9 +6,9 @@ description: "Adicione seus próprios comandos de navegador e de elemento com ad
 
 Se você quiser estender a instância `browser` com seu próprio conjunto de comandos, o método do navegador `addCommand` está aqui para você. Você pode escrever seu comando de forma assíncrona, assim como em suas specs.
 
-## Parâmetros
+## Parâmetros {#parameters}
 
-### Nome do Comando
+### Nome do Comando {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ Um nome que define o comando e que será anexado ao escopo do navegador ou do el
 
 </Option>
 
-### Função Personalizada
+### Função Personalizada {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ Uma função que é executada quando o comando é chamado. O escopo `this` é [`
 
 </Option>
 
-### Opções
+### Opções {#options}
 
 Objeto com opções de configuração que modificam o comportamento do comando personalizado
 
-#### Escopo de Destino
+#### Escopo de Destino {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ Flag para anexar o comando a todos os contextos de navegação: as abas, janelas
 
 </Option>
 
-#### Desativar implicitWait
+#### Desativar implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ Flag para decidir se deve aguardar implicitamente que o elemento exista antes de
 
 </Option>
 
-## Exemplos
+## Exemplos {#examples}
 
 Este exemplo mostra como adicionar um novo comando que retorna a URL atual e o título como um único resultado. O escopo (`this`) é um objeto [`WebdriverIO.Browser`](/docs/api/browser).
 
@@ -152,7 +152,7 @@ O comando fica disponível nos contextos que já existem e em todos os contextos
 
 `addCommand` e `overwriteCommand` chamados no próprio contexto de navegação lançam um erro. Registre o comando no navegador.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 `addCommand` funciona de forma semelhante para multi-remote, exceto que o novo comando será propagado para as instâncias filhas. Você precisa ter atenção ao usar o objeto `this`, já que o `browser` multi-remote e suas instâncias filhas têm `this` diferentes.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## Estender Definições de Tipo
+## Estender Definições de Tipo {#extend-type-definitions}
 
 Com TypeScript, é fácil estender as interfaces do WebdriverIO. Adicione tipos aos seus comandos personalizados assim:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## Integrar Bibliotecas de Terceiros
+## Integrar Bibliotecas de Terceiros {#integrate-3rd-party-libraries}
 
 Se você usa bibliotecas externas (por exemplo, para fazer chamadas a banco de dados) que suportam promises, uma boa abordagem para integrá-las é encapsular determinados métodos da API com um comando personalizado.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **Nota:** O resultado do seu comando personalizado é o resultado da promise que você retorna.
 
-## Sobrescrevendo Comandos
+## Sobrescrevendo Comandos {#overwriting-commands}
 
 Você também pode sobrescrever comandos nativos com `overwriteCommand`.
 
@@ -326,7 +326,7 @@ Não é recomendado fazer isso, pois pode levar a um comportamento imprevisível
 
 A abordagem geral é semelhante à do `addCommand`; a única diferença é que o primeiro argumento na função do comando é a função original que você está prestes a sobrescrever. Veja alguns exemplos abaixo.
 
-### Sobrescrevendo Comandos do Navegador
+### Sobrescrevendo Comandos do Navegador {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Sobrescrevendo Comandos de Elemento
+### Sobrescrevendo Comandos de Elemento {#overwriting-element-commands}
 
 Sobrescrever comandos no nível do elemento é quase a mesma coisa. Defina `attachToElement` como `true`:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Sobrescrevendo Comandos de Contexto de Navegação
+### Sobrescrevendo Comandos de Contexto de Navegação {#overwriting-browsing-context-commands}
 
 Defina `attachToBrowsingContext` como `true` para sobrescrever um comando nativo ou personalizado de todas as abas, janelas e frames. O comando original fica vinculado ao contexto no qual foi chamado:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## Adicionar Mais Comandos WebDriver
+## Adicionar Mais Comandos WebDriver {#add-more-webdriver-commands}
 
 Se você estiver usando o protocolo WebDriver e executando testes em uma plataforma que suporta comandos adicionais não definidos por nenhuma das definições de protocolo em [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), você pode adicioná-los manualmente por meio da interface `addCommand`. O pacote `webdriver` oferece um wrapper de comando que permite registrar esses novos endpoints da mesma forma que outros comandos, fornecendo as mesmas verificações de parâmetros e o mesmo tratamento de erros. Para registrar esse novo endpoint, importe o wrapper de comando e registre um novo comando com ele da seguinte forma:
 

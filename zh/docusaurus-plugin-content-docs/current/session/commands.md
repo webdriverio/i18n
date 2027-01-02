@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## 全局标志
+## 全局标志 {#global-flags}
 
 | 标志 | 描述 |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 退出码：0 表示成功，1 表示操作或你的代码失败，2 表示用法错误，3 表示缺少依赖或凭据，4 表示不存在该名称的会话。
 
-## `open`
+## `open` {#open}
 
 启动会话：browser、android、ios、macos、windows、electron、tauri、dioxus 或 wdio 配置文件。
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 另请参阅：[`snapshot`](#snapshot)、[`close`](#close)、[`doctor`](#doctor)。
 
-## `close`
+## `close` {#close}
 
 结束会话并停止其守护进程。
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 另请参阅：[`open`](#open)、[`list`](#list)。
 
-## `list`
+## `list` {#list}
 
 列出正在运行的会话。
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 另请参阅：[`info`](#info)、[`status`](#status)。
 
-## `info`
+## `info` {#info}
 
 显示会话详情。
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 另请参阅：[`list`](#list)、[`get`](#get)。
 
-## `restart`
+## `restart` {#restart}
 
 以相同的目标和标志关闭并重新打开。
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 另请参阅：[`open`](#open)、[`close`](#close)。
 
-## `status`
+## `status` {#status}
 
 如果会话正在运行则以 0 退出，否则以 4 退出。
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 另请参阅：[`list`](#list)、[`open`](#open)。
 
-## `exec`
+## `exec` {#exec}
 
 运行来自 stdin、-e 或文件的 WebdriverIO 代码。
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 另请参阅：[`helpers`](#helpers)、[`history`](#history)、[`export`](#export)。
 
-## `helpers`
+## `helpers` {#helpers}
 
 列出 .wdio/helpers 中的项目辅助函数。
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 另请参阅：[`exec`](#exec)、[`export`](#export)。
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 带有 ref 的无障碍快照。适用于 Web、原生移动端、原生桌面端。
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 另请参阅：[`find`](#find)、[`diff`](#diff)、[`screenshot`](#screenshot)。
 
-## `read`
+## `read` {#read}
 
 以 Markdown 形式读取页面文本。适用于 Web。
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 另请参阅：[`find`](#find)、[`snapshot`](#snapshot)、[`get`](#get)。
 
-## `find`
+## `find` {#find}
 
 在新快照中搜索文本。适用于 Web、原生移动端、原生桌面端。
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 另请参阅：[`snapshot`](#snapshot)、[`wait`](#wait)。
 
-## `diff`
+## `diff` {#diff}
 
 将新快照与上一个快照进行对比。适用于 Web、原生移动端、原生桌面端。
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 另请参阅：[`snapshot`](#snapshot)、[`find`](#find)。
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 将视口、元素或整个页面保存为 PNG。适用于 Web、原生移动端、原生桌面端。
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 另请参阅：[`visual`](#visual)、[`pdf`](#pdf)、[`snapshot`](#snapshot)。
 
-## `pdf`
+## `pdf` {#pdf}
 
 将当前页面保存为 PDF。适用于 Web。
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 另请参阅：[`screenshot`](#screenshot)。
 
-## `source`
+## `source` {#source}
 
 保存页面 HTML 或应用 XML。适用于 Web、原生移动端、原生桌面端。
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 另请参阅：[`snapshot`](#snapshot)、[`get`](#get)。
 
-## `get`
+## `get` {#get}
 
 读取文本、html、值、属性、标题、URL、数量或边界框。适用于 Web。
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 另请参阅：[`is`](#is)、[`wait`](#wait)、[`exec`](#exec)。
 
-## `is`
+## `is` {#is}
 
 检查元素是否可见、已启用或已勾选。适用于 Web。
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 另请参阅：[`get`](#get)、[`wait`](#wait)。
 
-## `logs`
+## `logs` {#logs}
 
 输出自上次调用以来的控制台、页面错误、网络和设备日志。适用于 Web、原生移动端。
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 另请参阅：[`requests`](#requests)。
 
-## `navigate`
+## `navigate` {#navigate}
 
 打开 URL。适用于 Web。
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 另请参阅：[`back`](#back)、[`reload`](#reload)、[`wait`](#wait)。
 
-## `back`
+## `back` {#back}
 
 后退。适用于 Web。
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 另请参阅：[`forward`](#forward)、[`navigate`](#navigate)。
 
-## `forward`
+## `forward` {#forward}
 
 前进。适用于 Web。
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 另请参阅：[`back`](#back)、[`navigate`](#navigate)。
 
-## `reload`
+## `reload` {#reload}
 
 重新加载页面。适用于 Web。
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 另请参阅：[`navigate`](#navigate)、[`wait`](#wait)。
 
-## `wait`
+## `wait` {#wait}
 
 等待元素、文本、URL、加载状态、条件或若干毫秒。适用于 Web。
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 另请参阅：[`find`](#find)、[`is`](#is)、[`get`](#get)。
 
-## `click`
+## `click` {#click}
 
 点击元素。适用于 Web、原生移动端、原生桌面端。
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 另请参阅：[`tap`](#tap)、[`fill`](#fill)、[`wait`](#wait)、[`snapshot`](#snapshot)。
 
-## `tap`
+## `tap` {#tap}
 
 轻触元素（移动端）。适用于原生移动端。
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 另请参阅：[`click`](#click)、[`long-press`](#long-press)、[`swipe`](#swipe)。
 
-## `fill`
+## `fill` {#fill}
 
 替换输入框的值。适用于 Web、原生移动端、原生桌面端。
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 另请参阅：[`type`](#type)、[`press`](#press)、[`select`](#select)、[`check`](#check)。
 
-## `type`
+## `type` {#type}
 
 向元素或获得焦点的元素输入。适用于 Web、原生移动端、原生桌面端。
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 另请参阅：[`fill`](#fill)、[`press`](#press)、[`focus`](#focus)。
 
-## `press`
+## `press` {#press}
 
 按键，例如 Enter、Control+a。适用于 Web、原生桌面端。
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 另请参阅：[`type`](#type)、[`fill`](#fill)。
 
-## `select`
+## `select` {#select}
 
 选择 `<select>` 的选项。适用于 Web。
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 另请参阅：[`fill`](#fill)、[`check`](#check)。
 
-## `upload`
+## `upload` {#upload}
 
 设置文件输入框。适用于 Web。
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 另请参阅：[`fill`](#fill)。
 
-## `hover`
+## `hover` {#hover}
 
 将指针移到元素上方。适用于 Web、原生桌面端。
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 另请参阅：[`click`](#click)。
 
-## `focus`
+## `focus` {#focus}
 
 使元素获得焦点。适用于 Web。
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 另请参阅：[`type`](#type)、[`press`](#press)。
 
-## `check`
+## `check` {#check}
 
 勾选复选框或单选按钮。适用于 Web。
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 另请参阅：[`uncheck`](#uncheck)、[`is`](#is)。
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 取消勾选复选框。适用于 Web。
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 另请参阅：[`check`](#check)、[`is`](#is)。
 
-## `drag`
+## `drag` {#drag}
 
 将一个元素拖放到另一个元素上。适用于 Web、原生移动端、原生桌面端。
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 另请参阅：[`scroll`](#scroll)。
 
-## `scroll`
+## `scroll` {#scroll}
 
 将元素滚动到可见位置或滚动页面。适用于 Web。
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 另请参阅：[`swipe`](#swipe)、[`snapshot`](#snapshot)。
 
-## `swipe`
+## `swipe` {#swipe}
 
 滑动屏幕（移动端）。适用于原生移动端。
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 另请参阅：[`scroll`](#scroll)、[`tap`](#tap)。
 
-## `long-press`
+## `long-press` {#long-press}
 
 长按元素（移动端）。适用于原生移动端。
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 另请参阅：[`tap`](#tap)。
 
-## `tabs`
+## `tabs` {#tabs}
 
 列出、打开、切换或关闭标签页。适用于 Web。
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 另请参阅：[`windows`](#windows)、[`frame`](#frame)。
 
-## `windows`
+## `windows` {#windows}
 
 列出或切换窗口。适用于 Web、原生桌面端。
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 另请参阅：[`tabs`](#tabs)。
 
-## `frame`
+## `frame` {#frame}
 
 切换到 iframe、父级或顶层。适用于 Web。
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 另请参阅：[`tabs`](#tabs)、[`snapshot`](#snapshot)。
 
-## `contexts`
+## `contexts` {#contexts}
 
 列出或切换原生/webview 上下文。适用于原生移动端。
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 另请参阅：[`snapshot`](#snapshot)。
 
-## `dialog`
+## `dialog` {#dialog}
 
 接受、关闭或报告打开的对话框。适用于 Web、原生移动端。
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 另请参阅：[`click`](#click)。
 
-## `app`
+## `app` {#app}
 
 启动、终止、安装或查询应用。适用于原生移动端、原生桌面端。
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 另请参阅：[`deeplink`](#deeplink)、[`background`](#background)。
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 打开深层链接。适用于原生移动端。
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 另请参阅：[`app`](#app)。
 
-## `rotate`
+## `rotate` {#rotate}
 
 旋转设备。适用于原生移动端。
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 隐藏屏幕键盘。适用于原生移动端。
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 将应用切换到后台。适用于原生移动端。
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 另请参阅：[`app`](#app)。
 
-## `lock`
+## `lock` {#lock}
 
 锁定设备。适用于原生移动端。
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 另请参阅：[`unlock`](#unlock)。
 
-## `unlock`
+## `unlock` {#unlock}
 
 解锁设备。适用于原生移动端。
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 另请参阅：[`lock`](#lock)。
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 设置地理位置。适用于 Web、原生移动端。
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 另请参阅：[`emulate`](#emulate)。
 
-## `emulate`
+## `emulate` {#emulate}
 
 模拟设备、视口、网络、CPU、时钟或 BiDi 模拟范围。适用于 Web。
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 另请参阅：[`geolocation`](#geolocation)、[`screenshot`](#screenshot)。
 
-## `requests`
+## `requests` {#requests}
 
 列出捕获的网络请求（BiDi）。适用于 Web。
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 另请参阅：[`mock`](#mock)、[`logs`](#logs)。
 
-## `mock`
+## `mock` {#mock}
 
 为 URL 模式模拟响应（BiDi）。适用于 Web。
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 另请参阅：[`unmock`](#unmock)、[`requests`](#requests)。
 
-## `unmock`
+## `unmock` {#unmock}
 
 移除 mock。适用于 Web。
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 另请参阅：[`mock`](#mock)。
 
-## `cookies`
+## `cookies` {#cookies}
 
 获取、设置或清除 cookie。适用于 Web。
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 另请参阅：[`storage`](#storage)、[`state`](#state)。
 
-## `storage`
+## `storage` {#storage}
 
 获取、设置或清除 localStorage（或 sessionStorage）。适用于 Web。
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 另请参阅：[`cookies`](#cookies)、[`state`](#state)。
 
-## `state`
+## `state` {#state}
 
 保存或加载 cookie 和存储。适用于 Web。
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 另请参阅：[`cookies`](#cookies)、[`storage`](#storage)。
 
-## `visual`
+## `visual` {#visual}
 
 通过 @wdio/visual-service 进行视觉快照。适用于 Web、原生移动端、原生桌面端。
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 另请参阅：[`screenshot`](#screenshot)。
 
-## `trace`
+## `trace` {#trace}
 
 记录每一步，并附带截图和快照。
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 另请参阅：[`record`](#record)、[`history`](#history)。
 
-## `record`
+## `record` {#record}
 
 录制视频。适用于 Web、原生移动端。
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 另请参阅：[`trace`](#trace)、[`screenshot`](#screenshot)。
 
-## `history`
+## `history` {#history}
 
 输出已记录的步骤。
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 另请参阅：[`export`](#export)、[`exec`](#exec)。
 
-## `export`
+## `export` {#export}
 
 从历史生成测试规范文件。
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 另请参阅：[`history`](#history)、[`helpers`](#helpers)。
 
-## `resume`
+## `resume` {#resume}
 
 继续运行被 wdio run --debug=agent 暂停的测试。
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 另请参阅：[`close`](#close)、[`list`](#list)。
 
-## `doctor`
+## `doctor` {#doctor}
 
 检查你的环境。
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 另请参阅：[`open`](#open)。
 
-## `skill`
+## `skill` {#skill}
 
 输出 agent skill。
 

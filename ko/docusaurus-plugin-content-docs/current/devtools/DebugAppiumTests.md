@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 실패한 Appium 테스트는 `NoSuchElementError`나 시간 초과된 대기와 같은 오류를 알려 주지만, 그 순간 화면에 무엇이 표시되었는지 또는 어떤 요소가 있었는지는 알려 주지 않습니다. [WebdriverIO DevTools](/docs/devtools)는 Appium 테스트 실행을 단계별로 기록합니다. 모든 명령을 인수 및 결과와 함께 기록하고, 화면을 변경할 수 있는 각 명령(탭, 입력, 스와이프) 이후에는 스크린샷과, 네이티브 앱의 경우 그 시점의 앱 요소 트리를 기록합니다. 실행이 끝난 후 기록을 재생할 수 있으므로, 테스트를 다시 실행하지 않고도 테스트가 실패한 이유를 확인할 수 있습니다. WebdriverIO, Selenium(JavaScript), Nightwatch 및 Appium 클라이언트를 사용하는 Python에서 동작하며, Android와 iOS에서 네이티브 앱, 하이브리드 앱, 모바일 브라우저를 지원합니다. 로컬 머신과 CI에서 실행되며, 기록은 보관할 수 있는 파일로 남습니다.
 
-## 기록에 포함되는 내용
+## 기록에 포함되는 내용 {#what-a-recording-contains}
 
 | 세션 | 각 단계에 포함되는 내용 |
 | --- | --- |
@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 
 네이티브 앱에는 DOM이나 콘솔이 없으며, Appium은 네트워크 이벤트를 제공하지 않습니다. 네이티브 Android 앱의 요청 목록을 보려면 [네이티브 앱 네트워크](/docs/devtools/mobile#native-app-network)에 설명된 대로 appium-interceptor 플러그인을 추가하세요. 각 어댑터가 캡처하는 항목의 전체 목록은 [모바일 테스트](/docs/devtools/mobile) 페이지에 있습니다.
 
-## DevTools 설정
+## DevTools 설정 {#set-up-devtools}
 
 아래 설정은 **trace 모드**로 기록합니다. 테스트마다 재생 가능한 trace를 하나씩 작성하고, 실패한 테스트의 trace만 보관합니다(Nightwatch는 세션마다 하나씩 작성하고 모두 보관합니다). 네이티브 단계의 요소 트리는 trace 모드에서만 기록됩니다. 평소처럼 Appium을 시작하세요. 예제는 Appium이 `127.0.0.1:4723`에서 수신 대기한다고 가정합니다.
 
@@ -169,7 +169,7 @@ trace 옵션은 다음 섹션에서 명령줄로 전달합니다. 어댑터에�
 
 iOS의 경우 `'appium:automationName': 'XCUITest'`와 앱의 `.app` 또는 번들 id를 사용하세요. 기기 설정, 드라이버 버전, Appium 3 또는 4에 대한 내용은 [사전 요구 사항](/docs/devtools/mobile#prerequisites)에서 다룹니다.
 
-## 실패한 Appium 테스트를 단계별로 재생하기
+## 실패한 Appium 테스트를 단계별로 재생하기 {#replay-a-failed-appium-test-step-by-step}
 
 실패하는 테스트를 실행합니다:
 
@@ -258,7 +258,7 @@ npx -p @wdio/devtools-backend show-trace tests/test-results/
 
 아무것도 설치하지 않고 trace를 열려면 폴더를 [trace.webdriver.io](https://trace.webdriver.io)에 끌어다 놓으세요. 파일은 브라우저 탭에서 읽히며 어디에도 업로드되지 않습니다.
 
-## CI에서만 실패하는 테스트 재생하기
+## CI에서만 실패하는 테스트 재생하기 {#replay-a-test-that-fails-only-in-ci}
 
 동일한 구성이 창을 열 수 없는 CI에서도 동작합니다. `test-results/` 폴더를 빌드 아티팩트로 업로드하고 위와 같이 여세요. `retain-on-failure`를 사용하면 성공한 실행에서는 업로드할 것이 남지 않습니다. GitHub Actions의 경우:
 
@@ -276,7 +276,7 @@ npx -p @wdio/devtools-backend show-trace tests/test-results/
 
 trace를 공유하기 전에 비밀번호, API 토큰 및 기타 값에 대한 [secrets](/docs/devtools/dashboard#secret-redaction)를 추가하세요.
 
-## 불안정한(flaky) Appium 테스트 디버깅
+## 불안정한(flaky) Appium 테스트 디버깅 {#debug-a-flaky-appium-test}
 
 불안정한 테스트는 한 번은 실패하고 다음 번에는 통과하는데, 대개 요소가 아직 화면에 나타나지 않았거나, 애니메이션이 아직 진행 중이었거나, 키보드가 대상을 가렸기 때문입니다. 실패한 시도와 통과한 시도를 함께 보관하고 단계를 비교하세요.
 
@@ -288,15 +288,15 @@ Mocha에서 WebdriverIO 또는 Selenium을 사용하는 경우, 실패한 테스
 
 각 시도는 자체 폴더를 작성하며, 재시도에는 `-retry1` 접미사가 붙습니다. 두 폴더를 모두 열고 스크린샷이나 요소 트리가 달라지는 첫 번째 단계를 찾으세요. Python과 Nightwatch 어댑터는 자신이 기록하는 시도가 몇 번째인지 알지 못하므로, 불안정성을 추적하는 실행에서는 모든 trace를 보관하세요. pytest에서는 `--devtools-trace-policy on`을 사용합니다. 위의 Nightwatch 구성은 이미 모든 trace를 보관합니다.
 
-## 실행을 실시간으로 보기
+## 실행을 실시간으로 보기 {#watch-a-run-live}
 
 `mode: 'trace'`를 빼면(pytest에서는 `--devtools-trace-*` 옵션을 빼고 대신 `--devtools`를 전달) 테스트가 실행되는 동안 DevTools 대시보드가 열립니다. 대시보드는 각 명령과 스크린샷을 실시간으로 보여 줍니다. 단계별 요소 트리는 trace 모드에서만 기록됩니다.
 
-## 코딩 에이전트에게 실패 넘기기
+## 코딩 에이전트에게 실패 넘기기 {#hand-a-failure-to-a-coding-agent}
 
 모든 trace에는 테스트의 명령과 그 선택자, 값, 오류를 Markdown으로 요약한 `transcript.md`가 포함되어 있습니다. 에이전트에게 실패한 테스트의 trace를 알려 주고 먼저 `transcript.md`를 읽도록 요청하거나, 플레이어의 **Transcript** 탭에서 **Copy**를 클릭하세요. 나머지 설정은 [AI 에이전트](/docs/ai-agents)에서 다룹니다.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [모바일 테스트](/docs/devtools/mobile): Android와 iOS에서 각 어댑터가 캡처하는 항목, 네이티브 앱 네트워크, 실행 가능한 모바일 예제.
 - [Trace 모드](/docs/devtools/wdio/trace-mode): 세분성과 보관 정책을 포함한 모든 trace 옵션.

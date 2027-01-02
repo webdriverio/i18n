@@ -3,7 +3,7 @@ id: autocompletion
 title: Автодоповнення
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 Автодоповнення працює без додаткових налаштувань в IDEA та WebStorm.
 
@@ -19,7 +19,7 @@ title: Автодоповнення
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code зазвичай має автоматично інтегровану підтримку типів, і ніяких додаткових дій не потрібно.
 

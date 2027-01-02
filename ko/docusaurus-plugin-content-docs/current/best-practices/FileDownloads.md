@@ -8,7 +8,7 @@ description: "Chrome, Firefox, Edge의 다운로드 디렉터리를 구성하고
 
 여기서는 파일 다운로드에 대한 모범 사례를 제공하고, **Google Chrome**, **Mozilla Firefox**, **Microsoft Edge**의 다운로드 디렉터리를 구성하는 방법을 보여줍니다.
 
-## 다운로드 경로
+## 다운로드 경로 {#download-paths}
 
 테스트 스크립트에 다운로드 경로를 **하드코딩**하면 유지 관리 문제와 이식성 문제가 발생할 수 있습니다. 다양한 환경에서 이식성과 호환성을 보장하려면 다운로드 디렉터리에 **상대 경로**를 사용하세요.
 
@@ -22,7 +22,7 @@ const downloadPath = '/path/to/downloads';
 const downloadPath = path.join(__dirname, 'downloads');
 ```
 
-## 대기 전략
+## 대기 전략 {#wait-strategies}
 
 적절한 대기 전략을 구현하지 않으면 특히 다운로드 완료 시점과 관련하여 경쟁 상태(race condition)가 발생하거나 테스트의 신뢰성이 떨어질 수 있습니다. 파일 다운로드가 완료될 때까지 기다리는 **명시적** 대기 전략을 구현하여 테스트 단계 간의 동기화를 보장하세요.
 
@@ -36,7 +36,7 @@ await browser.pause(5000);
 await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 ```
 
-## 다운로드 디렉터리 구성
+## 다운로드 디렉터리 구성 {#configuring-download-directories}
 
 **Google Chrome**, **Mozilla Firefox**, **Microsoft Edge**의 파일 다운로드 동작을 재정의하려면 WebDriverIO capabilities에 다운로드 디렉터리를 지정하세요:
 
@@ -83,7 +83,7 @@ https://github.com/webdriverio/example-recipes/blob/84dda93011234d0b2a34ee0cfb3c
 
 구현 예시는 [WebdriverIO Test Download Behavior Recipe](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior)를 참조하세요.
 
-## Chromium 브라우저 다운로드 구성
+## Chromium 브라우저 다운로드 구성 {#configuring-chromium-browser-downloads}
 
 __Chromium 기반__ 브라우저(Chrome, Edge, Brave 등)의 다운로드 경로를 변경하려면 Chrome DevTools에 접근하기 위한 WebDriverIO의 `getPuppeteer` 메서드를 사용하세요.
 
@@ -95,7 +95,7 @@ const cdpSession = await page.target().createCDPSession();
 await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadPath });
 ```
 
-## 여러 파일 다운로드 처리
+## 여러 파일 다운로드 처리 {#handling-multiple-file-downloads}
 
 여러 파일을 다운로드하는 시나리오를 다룰 때는 각 다운로드를 효과적으로 관리하고 검증하기 위한 전략을 구현하는 것이 중요합니다. 다음 접근 방식을 고려하세요:
 
@@ -103,7 +103,7 @@ __순차적 다운로드 처리:__ 파일을 하나씩 다운로드하고 다음
 
 __병렬 다운로드 처리:__ 비동기 프로그래밍 기법을 활용하여 여러 파일 다운로드를 동시에 시작함으로써 테스트 실행 시간을 최적화합니다. 완료 시 모든 다운로드를 검증할 수 있는 견고한 검증 메커니즘을 구현하세요.
 
-## 크로스 브라우저 호환성 고려 사항
+## 크로스 브라우저 호환성 고려 사항 {#cross-browser-compatibility-considerations}
 
 WebDriverIO는 브라우저 자동화를 위한 통합 인터페이스를 제공하지만, 브라우저 동작과 기능의 차이를 고려하는 것이 중요합니다. 호환성과 일관성을 보장하기 위해 다양한 브라우저에서 파일 다운로드 기능을 테스트하는 것을 고려하세요.
 

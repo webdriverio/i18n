@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 தோல்வியடையும் ஒரு Selenium சோதனை உங்களுக்கு `NoSuchElementException` அல்லது நேரம் கடந்த wait போன்ற ஒரு stack trace-ஐத் தருகிறது, ஆனால் அந்தத் தருணத்தில் பக்கம் எப்படித் தோன்றியது, எந்தக் கோரிக்கை தோல்வியடைந்தது அல்லது browser console என்ன சொன்னது என்பதைத் தருவதில்லை. [WebdriverIO DevTools](/docs/devtools) ஒரு Selenium சோதனையின் ஒவ்வொரு WebDriver கட்டளைக்கும் அவை அனைத்தையும் பதிவு செய்கிறது, JavaScript (Mocha, Jest, Cucumber அல்லது சாதாரண script) மற்றும் Python (pytest அல்லது சாதாரண script) இரண்டிலும். தோல்வியடையும் சோதனையைக் கவனிக்கவும், ஒவ்வொரு படியையும் ஆய்வு செய்யவும், அதை உங்கள் கணினியில் மீண்டும் இயக்கவும் **live mode**-ஐப் பயன்படுத்துங்கள்; CI-யில் ஒவ்வொரு தோல்விக்கும் மீண்டும் இயக்கக்கூடிய ஒரு கோப்பை வைத்திருக்க **trace mode**-ஐப் பயன்படுத்துங்கள். உங்கள் சோதனைகளை மீண்டும் எழுதவோ WebdriverIO-க்கு மாறவோ தேவையில்லை.
 
-## pytest உடன் Python-இல் தோல்வியடையும் Selenium சோதனையைப் பிழைத்திருத்துதல்
+## pytest உடன் Python-இல் தோல்வியடையும் Selenium சோதனையைப் பிழைத்திருத்துதல் {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Python பயனர்கள் npm package ஆன `@wdio/selenium-devtools`-ஐ அல்ல, PyPI-இலிருந்து `selenium-devtools-py`-ஐ நிறுவுகிறார்கள். முழுச் சுழற்சியும் மூன்று கட்டளைகள் மட்டுமே, உங்கள் சோதனைக் கோப்புகள் அப்படியே இருக்கும்:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 சோதனைகள் இயங்கும்போது `--devtools` dashboard-ஐத் திறக்கிறது. CI-யில், தோல்வியடைந்த ஒவ்வொரு சோதனையின் மீண்டும் இயக்கக்கூடிய trace-ஐ வைத்திருக்க, அதற்குப் பதிலாக `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` சேர்க்கவும். ஒவ்வொரு படியின் விவரங்களுக்கும் கீழே உள்ள tabs-இல் **Python**-ஐத் தேர்ந்தெடுங்கள்.
 
-## DevTools-ஐ அமைத்தல்
+## DevTools-ஐ அமைத்தல் {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ adapter-க்கு Python 3.10+, `selenium>=4.44`, மற்றும் `PATH
 </TabItem>
 </Tabs>
 
-## உங்கள் கணினியில் தோல்வியடையும் சோதனையைப் பிழைத்திருத்துதல்
+## உங்கள் கணினியில் தோல்வியடையும் சோதனையைப் பிழைத்திருத்துதல் {#debug-a-failing-test-on-your-machine}
 
 தோல்வியடையும் சோதனையை இயக்கவும்:
 
@@ -142,7 +142,7 @@ DevTools dashboard ஒரு புதிய browser சாளரத்தில
 
 JavaScript-இல் `node:assert`-இலிருந்தும் pytest-இல் சாதாரண `assert`-இலிருந்தும் வரும் assertions, எதிர்பார்த்த மற்றும் உண்மையான மதிப்புகளுடன் தனித்தனி வரிசைகளாகத் தோன்றும், எனவே தவறான மதிப்பு அதைப் படித்த கட்டளைகளுக்கு அருகில் பட்டியலில் தெரியும்.
 
-## உள்ளூரில் வெற்றிபெற்று CI-யில் தோல்வியடையும் சோதனையைப் பிழைத்திருத்துதல்
+## உள்ளூரில் வெற்றிபெற்று CI-யில் தோல்வியடையும் சோதனையைப் பிழைத்திருத்துதல் {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI-யில் dashboard-ஐத் திறக்கத் திரை இல்லை, எனவே அதற்குப் பதிலாக ஒரு trace-ஐப் பதிவு செய்து, தோல்வியடைந்த சோதனைகளை மட்டும் வைத்திருங்கள்.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 இயல்பாக, traces password புலங்களையும் `Authorization`, `Cookie` மற்றும் `Set-Cookie` headers-ஐயும் மறைக்கின்றன. ஒரு trace-ஐப் பகிர்வதற்கு முன், API tokens போன்ற பிற மதிப்புகளுக்கு [secrets](/docs/devtools/dashboard#secret-redaction)-ஐச் சேர்க்கவும்: JavaScript-இல் `secrets` option, pytest-இல் `--devtools-secret-env <NAME>`.
 
-## நிலையற்ற (flaky) சோதனையைப் பிழைத்திருத்துதல்
+## நிலையற்ற (flaky) சோதனையைப் பிழைத்திருத்துதல் {#debug-a-flaky-test}
 
 flaky சோதனை ஒரு இயக்கத்தில் தோல்வியடைந்து அடுத்ததில் வெற்றிபெறும். இரண்டு logs-ஐ அருகருகே வைத்துப் படிப்பதற்குப் பதிலாக இரண்டு இயக்கங்களையும் ஒப்பிடுங்கள்.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## ஒரு தோல்வியை coding agent-இடம் ஒப்படைத்தல்
+## ஒரு தோல்வியை coding agent-இடம் ஒப்படைத்தல் {#hand-a-failure-to-a-coding-agent}
 
 ஒவ்வொரு trace-இலும் `transcript.md` உள்ளது, இது சோதனையின் கட்டளைகளை அவற்றின் selectors, மதிப்புகள் மற்றும் பிழைகளுடன் கொண்ட ஒரு Markdown சுருக்கம். உங்கள் agent-ஐத் தோல்வியடைந்த சோதனையின் trace-க்குச் சுட்டிக்காட்டி, முதலில் `transcript.md`-ஐப் படிக்கச் சொல்லுங்கள், அல்லது transcript-ஐயும் தோல்வியடையும் பிழைகளையும் ஒரு chat-இல் ஒட்ட player-இன் **Transcript** tab-இல் உள்ள **Copy**-ஐக் கிளிக் செய்யவும்.
 
-## சிக்கல் தீர்த்தல்
+## சிக்கல் தீர்த்தல் {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). dashboard சாளரத்தைத் திறக்க adapter-ஆல் Chrome-ஐக் கண்டறிய முடியவில்லை. இயக்கம் தொடர்கிறது; அச்சிடப்பட்ட URL-ஐ எந்த browser-இலும் திறக்கவும்.
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **ஒரு சோதனைக்கு இரண்டு வரிசைகள் தோன்றுகின்றன.** `DevTools.startTest()` மற்றும் `DevTools.endTest()` சாதாரண scripts-க்கு மட்டுமே. Mocha, Jest அல்லது Cucumber-இல் ஒவ்வொரு சோதனையும் எங்கே தொடங்கி எங்கே முடிகிறது என்பது adapter-க்கு ஏற்கனவே தெரியும்; அந்த அழைப்புகளை நீக்கவும்.
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): JavaScript மற்றும் Python-க்கான ஒவ்வொரு option-உம், Jest, Cucumber மற்றும் சாதாரண script அமைப்புகளும்.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): ஒரு trace-இல் என்ன உள்ளது, granularity மற்றும் retention எப்படி வேலை செய்கின்றன.

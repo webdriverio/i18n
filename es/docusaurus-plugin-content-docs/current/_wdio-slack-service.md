@@ -8,7 +8,7 @@ custom_edit_url: https://github.com/carmenmitru/wdio-slack-service/edit/master/R
 > wdio-slack-service es un paquete de terceros, para más información vea [GitHub](https://github.com/carmenmitru/wdio-slack-service) | [npm](https://www.npmjs.com/package/wdio-slack-service)
 Biblioteca de Webdriverio para enviar resultados de pruebas como notificación/mensaje de Slack a canales
 
-## Instalación
+## Instalación {#installation}
 
 La forma más fácil es mantener `wdio-slack-service` como una devDependency en tu `package.json`.
 
@@ -28,7 +28,7 @@ npm install wdio-slack-service --save-dev
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí.](https://webdriver.io/docs/gettingstarted.html)
 
-## Configuración
+## Configuración {#configuration}
 
 Primero, importa el servicio al archivo de configuración wdio `wdio.conf.js`
 
@@ -53,7 +53,7 @@ export.config = {
         }]
 ]
 ```
-## Características
+## Características {#features}
 
 - Enviar notificación independientemente de los resultados de las pruebas
 - Enviar notificación solo en caso de fallo en las pruebas
@@ -64,14 +64,14 @@ export.config = {
 - Informe de escenario/paso de Cucumber
 - Información del navegador y versión
 
-## Cómo funciona
+## Cómo funciona {#how-it-works}
 Para `mocha`/`jasmine`, la notificación se enviará a nivel de especificación y para `cucumber`, será a nivel de característica. Por ejemplo, si tienes 10 archivos de especificación/característica, recibirás 10 notificaciones ya que se activa en el hook `after`
 
-## Opciones
+## Opciones {#options}
 
 Para enviar una notificación, debes tener una URL de webhook de Slack. Para saber cómo crear una URL de webhook de Slack, consulta esta [página](https://api.slack.com/messaging/webhooks)
 
-### webHookUrl
+### webHookUrl {#webhookurl}
 
 Esta URL se utiliza para identificar/autenticar el mensaje publicado y enviarlo a un canal de Slack
 
@@ -79,7 +79,7 @@ Tipo: `String` <br/>
 Opcional: `NO` <br/>
 Predeterminado: `NA`
 
-### notifyOnlyOnFailure
+### notifyOnlyOnFailure {#notifyonlyonfailure}
 
 Si deseas recibir notificaciones de Slack solo cuando falla una prueba, establece esta opción en `true`. De lo contrario, enviará notificaciones para todas las ejecuciones de prueba independientemente de si pasan o fallan
 
@@ -87,7 +87,7 @@ Tipo: `Boolean` <br/>
 Opcional: `SÍ` <br/>
 Predeterminado: `false`
 
-### messageTitle
+### messageTitle {#messagetitle}
 
 Título de la notificación
 
@@ -95,29 +95,29 @@ Tipo: `String` <br/>
 Opcional: `SÍ` <br/>
 Predeterminado: `Webdriverio Slack Reporter`
 
-## Capturas de pantalla
+## Capturas de pantalla {#screenshots}
 
-### Cucumber Pasa/Falla
+### Cucumber Pasa/Falla {#cucumber-passfail}
 
 ![Cucumber Pasa/falla](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumber.PNG)
 
-### Cucumber Reintento
+### Cucumber Reintento {#cucumber-retry}
 
 ![Cucumber Reintento](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumberretry.PNG)
 
-### Todos Pasan
+### Todos Pasan {#all-pass}
 
 ![Todos Pasan](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/allpass.PNG)
 
-### Fallo Pasa
+### Fallo Pasa {#fail-pass}
 
 ![Fallo Pasa](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/failpass.PNG)
 
-### Reintento Fallido
+### Reintento Fallido {#retry-failed}
 
 ![Reintento Fallido](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retryfail.PNG)
 
-### Reintento Pasado
+### Reintento Pasado {#retry-passed}
 
 ![Reintento Pasado](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retrypassed.PNG)
 

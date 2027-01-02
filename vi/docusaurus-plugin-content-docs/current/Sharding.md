@@ -5,7 +5,7 @@ title: Phân vùng
 
 Theo mặc định, WebdriverIO chạy các bài kiểm thử song song và nỗ lực tối ưu hóa việc sử dụng CPU trên máy của bạn. Để đạt được sự song song hóa tốt hơn, bạn có thể mở rộng quy mô thực thi kiểm thử WebdriverIO bằng cách chạy kiểm thử trên nhiều máy cùng một lúc. Chúng ta gọi chế độ hoạt động này là "phân vùng" (sharding).
 
-## Phân vùng kiểm thử giữa nhiều máy
+## Phân vùng kiểm thử giữa nhiều máy {#sharding-tests-between-multiple-machines}
 
 Để phân vùng bộ kiểm thử, truyền `--shard=x/y` vào dòng lệnh. Ví dụ, để chia bộ kiểm thử thành bốn phân vùng, mỗi phân vùng chạy một phần tư các bài kiểm thử:
 
@@ -18,7 +18,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 Bây giờ, nếu bạn chạy các phân vùng này song song trên các máy tính khác nhau, bộ kiểm thử của bạn sẽ hoàn thành nhanh hơn bốn lần.
 
-## Ví dụ về GitHub Actions
+## Ví dụ về GitHub Actions {#github-actions-example}
 
 GitHub Actions hỗ trợ [phân vùng kiểm thử giữa nhiều công việc](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) bằng cách sử dụng tùy chọn [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix). Tùy chọn matrix sẽ chạy một công việc riêng biệt cho mọi kết hợp có thể của các tùy chọn được cung cấp.
 

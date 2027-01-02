@@ -14,7 +14,7 @@ description: npm init wdio@latest로 WebdriverIO 프로젝트를 만들고, 첫 
 에이전트에 [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt)를 알려주거나 `https://webdriver.io/mcp`에서 문서 MCP 서버를 연결하세요. [코딩 에이전트를 위한 WebdriverIO](/docs/ai-agents)를 참조하세요.
 :::
 
-## WebdriverIO 설정 시작하기
+## WebdriverIO 설정 시작하기 {#initiate-a-webdriverio-setup}
 
 [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio)은 기존 프로젝트나 새 프로젝트에 완전한 WebdriverIO 설정을 추가합니다. 기존 프로젝트의 루트 디렉터리에서 다음을 실행하세요:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### 플래그로 마법사에 답하기
+### 플래그로 마법사에 답하기 {#answer-the-wizard-with-flags}
 
 마법사의 모든 질문에는 명령줄 플래그가 있습니다. 플래그는 해당 질문에 답하며, 마법사는 나머지 질문만 묻습니다. `--yes`와 함께 사용하면 마법사는 나머지 질문에 기본값을 사용하고 아무것도 묻지 않는데, 이는 코딩 에이전트나 CI 작업에 필요한 방식입니다:
 
@@ -189,7 +189,7 @@ Yarn, pnpm, bun에서는 `--` 구분자 없이 플래그를 전달하세요. 예
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## CLI 수동 설치
+## CLI 수동 설치 {#install-cli-manually}
 
 다음과 같이 CLI 패키지를 프로젝트에 수동으로 추가할 수도 있습니다:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## 테스트 실행
+## 테스트 실행 {#run-test}
 
 `run` 명령어를 사용하고 방금 생성한 WebdriverIO 구성 파일을 지정하여 테스트 스위트를 시작할 수 있습니다:
 
@@ -229,7 +229,7 @@ npx wdio run ./wdio.conf.js --spec example.e2e.js
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## 스크립트에서 실행
+## 스크립트에서 실행 {#run-in-a-script}
 
 Node.JS 스크립트 내에서 [Standalone 모드](/docs/setuptypes#standalone-mode)의 자동화 엔진으로 WebdriverIO를 사용하려면 WebdriverIO를 직접 설치하고 패키지로 사용할 수도 있습니다. 예를 들어 웹사이트의 스크린샷을 생성하려면:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __참고:__ 모든 WebdriverIO 명령은 비동기식이며 [`async/await`](https://javascript.info/async-await)를 사용하여 적절히 처리해야 합니다.
 
-## 테스트 녹화
+## 테스트 녹화 {#record-tests}
 
 WebdriverIO는 화면에서 테스트 동작을 녹화하고 WebdriverIO 테스트 스크립트를 자동으로 생성하여 시작을 도와주는 도구를 제공합니다. 자세한 내용은 [Chrome DevTools Recorder로 테스트 녹화하기](/docs/record)를 참조하세요.
 
-## 시스템 요구 사항
+## 시스템 요구 사항 {#system-requirements}
 
 [Node.js](http://nodejs.org)가 설치되어 있어야 합니다.
 
@@ -252,7 +252,7 @@ WebdriverIO는 화면에서 테스트 동작을 녹화하고 WebdriverIO 테스�
 
 현재 시스템에 Node가 설치되어 있지 않다면, 여러 활성 Node.js 버전을 관리하는 데 도움이 되는 [NVM](https://github.com/creationix/nvm)이나 [Volta](https://volta.sh/) 같은 도구를 사용하는 것을 권장합니다. NVM은 널리 사용되는 선택지이며, Volta도 좋은 대안입니다.
 
-## 소개 영상 보기
+## 소개 영상 보기 {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ WebdriverIO는 화면에서 테스트 동작을 녹화하고 WebdriverIO 테스�
 
 더 많은 영상은 [공식 YouTube 채널](https://youtube.com/@webdriverio)에서 볼 수 있습니다.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - 플랫폼 선택: [웹 브라우저](/docs/platforms/web), [모바일 앱](/docs/platforms/mobile), [데스크톱 앱](/docs/platforms/desktop) 또는 [확장 프로그램 및 에디터](/docs/platforms/apps-and-extensions)
 - [요소 선택](/docs/selectors) 및 [어설션](/docs/assertion) 작성 방법 알아보기

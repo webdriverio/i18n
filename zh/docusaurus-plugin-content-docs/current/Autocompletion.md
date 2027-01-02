@@ -3,7 +3,7 @@ id: autocompletion
 title: 自动补全
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 IDEA 和 WebStorm 中的自动补全功能开箱即用。
 
@@ -19,7 +19,7 @@ IDEA 和 WebStorm 中的自动补全功能开箱即用。
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code 通常自动集成了类型支持，无需额外操作。
 

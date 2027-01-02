@@ -23,7 +23,7 @@ description: "Εξομοιώστε γεωγραφική θέση, χαρακτη
 
 Η `emulate` επιστρέφει μια συνάρτηση που καθαρίζει το συγκεκριμένο scope. Η [`browser.restore()`](/docs/api/browser/restore) καθαρίζει κάθε ενεργό scope ή τα scopes που καθορίζετε.
 
-## Γεωγραφική θέση
+## Γεωγραφική θέση {#geolocation}
 
 Αλλάξτε τη γεωγραφική θέση του προγράμματος περιήγησης σε μια συγκεκριμένη περιοχή, π.χ.:
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Χρωματικό σχήμα και άλλα χαρακτηριστικά μέσων
+## Χρωματικό σχήμα και άλλα χαρακτηριστικά μέσων {#color-scheme-and-other-media-features}
 
 Αλλάξτε το χαρακτηριστικό μέσων `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 Το `forcedColors` είναι διαφορετική εντολή. Ορίζει το θέμα forced-colors (`'light'` ή `'dark'`), όχι το χαρακτηριστικό μέσων `forced-colors`. Αυτό το χαρακτηριστικό μέσων παραμένει στο `media` ως `forcedColors: 'none' | 'active'`.
 
-## User Agent
+## User Agent {#user-agent}
 
 Αλλάξτε το user agent του προγράμματος περιήγησης μέσω:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Αυτή είναι η παράκαμψη user agent του ίδιου του προγράμματος περιήγησης. Δεν πρόκειται για τροποποιημένη ιδιότητα `navigator.userAgent`. Οι κατασκευαστές προγραμμάτων περιήγησης καταργούν σταδιακά το User Agent.
 
-## Κατάσταση σύνδεσης
+## Κατάσταση σύνδεσης {#online-state}
 
 Θέστε το browsing context εκτός σύνδεσης:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 Το `false` στέλνει το `emulation.setNetworkConditions` με `{ type: 'offline' }`. Τα Fetch, WebSocket και WebTransport αποτυγχάνουν, και το [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) ακολουθεί. Το `true`, καθώς και η επαναφορά του scope, καθαρίζει τη συνθήκη. Ο ρυθμός μετάδοσης και η καθυστέρηση παραμένουν στο [`throttleNetwork`](/docs/api/browser/throttleNetwork). Οι συνθήκες δικτύου του BiDi υποστηρίζουν μόνο την κατάσταση εκτός σύνδεσης.
 
-## Τοπικές ρυθμίσεις, ζώνη ώρας και αφή
+## Τοπικές ρυθμίσεις, ζώνη ώρας και αφή {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 Το `locale` είναι ένα tag BCP 47. Το `timezone` είναι ένα όνομα IANA ή μια μετατόπιση όπως `+02:00`. Το `touch` είναι το `maxTouchPoints` και πρέπει να είναι ακέραιος `>= 1`. Η επαναφορά του `touch` καθαρίζει την παράκαμψη. Δεν μπορεί να οριστεί σε `0`.
 
-## Οθόνη, προσανατολισμός και διάταξη
+## Οθόνη, προσανατολισμός και διάταξη {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 Το `viewportMeta` δέχεται μόνο `true`. Η τιμή της προδιαγραφής είναι `true | null`, οπότε δεν υπάρχει `false`. Η επαναφορά το καθαρίζει. Το `textLayout` δέχεται μόνο `'mobile'`. Το `scripting` μπορεί μόνο να απενεργοποιηθεί. Η προδιαγραφή δεν μπορεί να επιβάλει την ενεργοποίηση του scripting. Το `scrollbar` είναι `'classic'` ή `'overlay'`.
 
-## Ρολόι
+## Ρολόι {#clock}
 
 Μπορείτε να τροποποιήσετε το ρολόι συστήματος του προγράμματος περιήγησης χρησιμοποιώντας την εντολή [`emulate`](/docs/emulation). Παρακάμπτει τις εγγενείς καθολικές συναρτήσεις που σχετίζονται με τον χρόνο, επιτρέποντας τον σύγχρονο έλεγχό τους μέσω του `clock.tick()` ή του αντικειμένου ρολογιού που επιστρέφεται. Αυτό περιλαμβάνει τον έλεγχο των:
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 Το ρολόι ξεκινά από την εποχή unix (χρονοσφραγίδα 0). Αυτό σημαίνει ότι όταν δημιουργείτε ένα νέο Date στην εφαρμογή σας, θα έχει ώρα 1η Ιανουαρίου 1970 εάν δεν περάσετε άλλες επιλογές στην εντολή `emulate`.
 
-##### Παράδειγμα
+##### Παράδειγμα {#example}
 
 Όταν καλείτε το `browser.emulate('clock', { ... })`, αντικαθιστά αμέσως τις καθολικές συναρτήσεις για την τρέχουσα σελίδα καθώς και για όλες τις επόμενες σελίδες, π.χ.:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Συσκευή
+## Συσκευή {#device}
 
 Η εντολή `emulate` υποστηρίζει επίσης την εξομοίωση μιας συγκεκριμένης κινητής συσκευής ή συσκευής desktop. Αυτό δεν πρέπει σε καμία περίπτωση να χρησιμοποιείται για τεστ σε κινητές συσκευές, καθώς οι μηχανές των προγραμμάτων περιήγησης desktop διαφέρουν από εκείνες των κινητών. Θα πρέπει να χρησιμοποιείται μόνο εάν η εφαρμογή σας προσφέρει συγκεκριμένη συμπεριφορά για μικρότερα μεγέθη viewport.
 

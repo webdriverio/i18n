@@ -6,7 +6,7 @@ description: "Ponawiaj niestabilne testy w Mocha, Jasmine lub Cucumber, uruchami
 
 Za pomocą testrunnera WebdriverIO możesz ponownie uruchamiać określone testy, które okazują się niestabilne z powodu np. zawodnej sieci lub wyścigów (race conditions). (Nie zaleca się jednak po prostu zwiększania liczby ponownych uruchomień, gdy testy stają się niestabilne!)
 
-## Ponowne uruchamianie zestawów testów w Mocha
+## Ponowne uruchamianie zestawów testów w Mocha {#rerun-suites-in-mocha}
 
 Od wersji 3 Mocha możesz ponownie uruchamiać całe zestawy testów (wszystko wewnątrz bloku `describe`). Jeśli używasz Mocha, powinieneś preferować ten mechanizm ponawiania zamiast implementacji WebdriverIO, która pozwala jedynie na ponowne uruchamianie określonych bloków testowych (wszystkiego wewnątrz bloku `it`). Aby użyć metody `this.retries()`, blok zestawu `describe` musi używać niepowiązanej funkcji `function(){}` zamiast funkcji strzałkowej `() => {}`, zgodnie z opisem w [dokumentacji Mocha](https://mochajs.org/#arrow-functions). Korzystając z Mocha, możesz również ustawić liczbę ponowień dla wszystkich specyfikacji za pomocą `mochaOpts.retries` w pliku `wdio.conf.js`.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Ponowne uruchamianie pojedynczych testów w Jasmine lub Mocha
+## Ponowne uruchamianie pojedynczych testów w Jasmine lub Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 Aby ponownie uruchomić określony blok testowy, wystarczy podać liczbę ponownych uruchomień jako ostatni parametr po funkcji bloku testowego:
 
@@ -109,13 +109,13 @@ Ten mechanizm ponawiania pozwala jedynie na ponawianie pojedynczych hooków lub 
 
 W Mocha wszystkie próby testu lub hooka współdzielą jego limit czasu: Mocha uruchamia licznik czasu raz i oznacza test jako nieudany, gdy wszystkie próby łącznie trwają dłużej niż limit czasu. Dlatego ten mechanizm ponawia test lub hook, który zakończy się niepowodzeniem (na przykład nieudana asercja lub komenda), ale nie taki, który przekroczy limit czasu, ponieważ kolejna próba nie zdążyłaby się zakończyć na czas. Błąd przekroczenia limitu czasu testu lub hooka z ponowieniami WebdriverIO wskazuje próbę, w której nastąpiło przekroczenie, na przykład `(WDIO attempt 2/3)`. W przypadku testów, które mogą przekroczyć limit czasu, używaj [ponowień Mocha](https://mochajs.org/#retry-tests) (`this.retries()`): Mocha uruchamia każdą próbę ponownie z pełnym limitem czasu.
 
-## Ponowne uruchamianie w Cucumber
+## Ponowne uruchamianie w Cucumber {#rerunning-in-cucumber}
 
-### Ponowne uruchamianie pełnych zestawów w Cucumber
+### Ponowne uruchamianie pełnych zestawów w Cucumber {#rerun-full-suites-in-cucumber}
 
 Dla cucumber >=6 możesz podać opcję konfiguracyjną [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) wraz z opcjonalnym parametrem `retryTagFilter`, aby wszystkie lub niektóre z nieudanych scenariuszy były dodatkowo ponawiane aż do skutku.
 
-### Ponowne uruchamianie definicji kroków w Cucumber
+### Ponowne uruchamianie definicji kroków w Cucumber {#rerun-step-definitions-in-cucumber}
 
 Aby zdefiniować liczbę ponownych uruchomień dla określonych definicji kroków, wystarczy zastosować do nich opcję retry, na przykład:
 
@@ -133,7 +133,7 @@ export default function () {
 
 Ponowne uruchomienia można definiować wyłącznie w pliku definicji kroków, nigdy w pliku feature.
 
-## Dodawanie ponowień na poziomie pliku specyfikacji
+## Dodawanie ponowień na poziomie pliku specyfikacji {#add-retries-on-a-per-specfile-basis}
 
 Wcześniej dostępne były jedynie ponowienia na poziomie testu i zestawu testów, które w większości przypadków są wystarczające.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Wielokrotne uruchamianie konkretnego testu
+## Wielokrotne uruchamianie konkretnego testu {#run-a-specific-test-multiple-times}
 
 Pomaga to zapobiegać wprowadzaniu niestabilnych testów do bazy kodu. Dodanie opcji CLI `--repeat` spowoduje uruchomienie wskazanych specyfikacji lub zestawów N razy. Przy użyciu tej flagi CLI należy również podać flagę `--spec` lub `--suite`.
 

@@ -10,7 +10,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 सभी तुलना विकल्पों का उपयोग सर्विस इंस्टेंशिएशन के दौरान या प्रत्येक एकल `checkElement`,`checkScreen` और `checkFullPageScreen` के लिए किया जा सकता है। यदि किसी मेथड विकल्प की key वही है जो सर्विस के इंस्टेंशिएशन के दौरान सेट किए गए किसी विकल्प की है, तो मेथड तुलना विकल्प सर्विस तुलना विकल्प के मान को ओवरराइड कर देगा।
 :::
 
-## विज़ुअल संवेदनशीलता
+## विज़ुअल संवेदनशीलता {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 
 **अंतिम-विजेता क्रम:** जब एक से अधिक `ignore*` फ़्लैग एक साथ सक्षम होते हैं, तो वास्तव में केवल एक प्रीसेट लागू होता है, इस क्रम का पालन करते हुए (बाद वाला जीतता है): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`। एक चेतावनी लॉग की जाती है जिसमें बताया जाता है कि कौन सा प्रीसेट जीता।
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 **इसका उपयोग तब करें जब** रंग स्वयं बदलने की उम्मीद हो (जैसे थीम योग्य UI, ऐसी इमेज जो हर एनवायरनमेंट में रंग बदलती हैं) लेकिन आप फिर भी लेआउट या ब्राइटनेस में बदलाव पकड़ना चाहते हैं।
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 **इसका उपयोग तब करें जब** ट्रांसपेरेंसी/ओपेसिटी रेंडरिंग अस्थिर हो (जैसे ओवरले, अर्ध-पारदर्शी एलिमेंट) लेकिन नीचे के वास्तविक पिक्सेल रंग मायने रखते हों।
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 **इसका उपयोग करें** विज़ुअल-टेस्ट अस्थिरता के सबसे सामान्य स्रोत को हल करने के लिए: टेक्स्ट और आकृति के किनारे जो मशीनों/ब्राउज़रों के बीच थोड़ी अलग एंटी-एलियासिंग के साथ रेंडर होते हैं, भले ही वास्तव में कुछ भी नहीं बदला हो।
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 **इसका उपयोग तब करें जब** आप एंटी-एलियासिंग को माफ़ किए बिना मामूली रेंडरिंग नॉइज़ (JPEG-शैली के कम्प्रेशन आर्टिफैक्ट, हल्की रंग राउंडिंग) के लिए थोड़ी गुंजाइश चाहते हैं।
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 **इसका उपयोग तब करें जब** आपको पिक्सेल-परफेक्ट प्रमाण चाहिए कि कुछ भी नहीं बदला, जैसे यह सत्यापित करना कि किसी फ़िक्स ने कोई भी रिग्रेशन नहीं लाया, चाहे वह कितना भी छोटा हो।
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 तुलना के निष्पादन से पहले 2 इमेज को एक ही आकार में स्केल करता है। `ignoreAntialiasing` और `ignoreAlpha` को सक्षम करने की अत्यधिक अनुशंसा की जाती है
 
 </Option>
-## प्रत्यक्ष pixelmatch नियंत्रण
+## प्रत्यक्ष pixelmatch नियंत्रण {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "विज़ुअल सर्विस के लिए वि�
 `compareOptions.pixelmatch` का v9 (ResembleJS) में कोई समकक्ष नहीं है। यह `ignore*` प्रीसेट का उपयोग करने के बजाय तुलना इंजन को सीधे नियंत्रित करने का एक बिल्कुल नया तरीका है।
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 पूर्ण विकल्प सिमैंटिक्स के लिए [pixelmatch दस्तावेज़ीकरण](https://github.com/mapbox/pixelmatch) देखें।
 
 </Option>
-## मोबाइल ब्लॉक-आउट
+## मोबाइल ब्लॉक-आउट {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 तुलना के दौरान स्टेटस और एड्रेस बार को स्वचालित रूप से ब्लॉक आउट करें। यह समय, वाईफ़ाई या बैटरी स्टेटस के कारण होने वाली विफलताओं को रोकता है।
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 टूलबार को स्वचालित रूप से ब्लॉक आउट करें।
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 तुलना के दौरान लैंडस्केप मोड में iPads के लिए साइडबार को स्वचालित रूप से ब्लॉक आउट करें। यह टैब/प्राइवेट/बुकमार्क नेटिव कंपोनेंट के कारण होने वाली विफलताओं को रोकता है।
 
 </Option>
-## परिणाम और रिपोर्टिंग
+## परिणाम और रिपोर्टिंग {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 यदि true है तो लौटाया गया प्रतिशत `0.12345678` जैसा होगा, डिफ़ॉल्ट `0.12` है
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ compareOptions: {
 यह केवल मिसमैच प्रतिशत ही नहीं, बल्कि सभी तुलना डेटा लौटाएगा
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ compareOptions: {
 `misMatchPercentage` का स्वीकार्य मान जो अंतर वाली इमेज को सेव होने से रोकता है
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

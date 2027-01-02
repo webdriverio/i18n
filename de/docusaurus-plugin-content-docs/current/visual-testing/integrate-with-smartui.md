@@ -6,7 +6,7 @@ description: "Fügen Sie Ihren WebdriverIO-Tests KI-gestützte visuelle Regressi
 
 TestMu AI (ehemals LambdaTest) [SmartUI](https://www.testmuai.com/support/docs/smart-visual-testing/) bietet KI-gestützte visuelle Regressionstests für Ihre WebdriverIO-Tests. Es erstellt Screenshots, vergleicht sie mit Baselines und hebt visuelle Unterschiede mithilfe intelligenter Vergleichsalgorithmen hervor.
 
-## Einrichtung
+## Einrichtung {#setup}
 
 **Ein SmartUI-Projekt erstellen**
 
@@ -51,7 +51,7 @@ exports.config = {
 }
 ```
 
-## Verwendung
+## Verwendung {#usage}
 
 Verwenden Sie `browser.execute('smartui.takeScreenshot')`, um Screenshots zu erstellen:
 
@@ -83,7 +83,7 @@ npx wdio wdio.conf.js
 
 Sehen Sie sich die Ergebnisse im [SmartUI Dashboard](https://smartui.lambdatest.com/) an.
 
-## Erweiterte Optionen
+## Erweiterte Optionen {#advanced-options}
 
 **Elemente ignorieren**
 
@@ -109,7 +109,7 @@ await browser.execute('smartui.takeScreenshot', {
 });
 ```
 
-## Ressourcen
+## Ressourcen {#resources}
 
 | Ressource                                                                                         | Beschreibung                                       |
 |---------------------------------------------------------------------------------------------------|----------------------------------------------------|

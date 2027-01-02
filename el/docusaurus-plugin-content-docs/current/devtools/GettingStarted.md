@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Το WebdriverIO DevTools προσφέρει στα end-to-end browser tests σας ένα περιβάλλον developer tools για την εκτέλεση, την αποσφαλμάτωση και την επιθεώρηση του automation — αναπαραγωγή DOM, screenshots ανά εντολή, καταγραφή δικτύου και κονσόλας, καθώς και screencasts των sessions. Λειτουργεί σε δύο modes. Το **Live mode** ανοίγει ένα διαδραστικό [dashboard](/docs/devtools/dashboard) σε ένα παράθυρο του browser ενώ εκτελούνται τα tests σας, ώστε να μπορείτε να τα παρακολουθείτε και να τα επανεκτελείτε σε πραγματικό χρόνο. Το **Trace mode** παρακάμπτει το UI και δημιουργεί ένα φορητό, offline [trace artifact](/docs/devtools/wdio/trace-mode) (`trace.zip`) που μπορείτε να ανοίξετε αργότερα στον player `show-trace` — ιδανικό για CI. Αυτή η σελίδα σας βάζει γρήγορα σε live mode· το trace mode απέχει μόλις μία επιλογή.
 
-## Εγκατάσταση & πρώτη εκτέλεση
+## Εγκατάσταση & πρώτη εκτέλεση {#install--first-run}
 
 Επιλέξτε τον adapter σας, εγκαταστήστε τον και προσθέστε την ελάχιστη διασύνδεση παρακάτω. Εκτελέστε τα tests σας όπως συνήθως — το DevTools dashboard ανοίγει αυτόματα σε ένα νέο παράθυρο του browser.
 
@@ -150,7 +150,7 @@ pytest --devtools-trace tests/    # δημιουργία trace archive αντί 
 </TabItem>
 </Tabs>
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - **Αποσφαλμάτωση ενός test που αποτυγχάνει**: οδηγοί βήμα προς βήμα για [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) και [Nightwatch](/docs/devtools/debug-nightwatch-tests), στον υπολογιστή σας και στο CI.
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** — ορίστε `mode: 'trace'` για να παρακάμψετε το UI και να δημιουργήσετε ένα φορητό, offline trace artifact για CI.

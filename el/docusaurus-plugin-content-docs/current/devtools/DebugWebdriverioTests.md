@@ -6,7 +6,7 @@ description: "Μάθετε γιατί αποτυγχάνει ένα test του 
 
 Ένα test του WebdriverIO που αποτυγχάνει σας λέει ποια εντολή ή ποιο assertion απέτυχε, αλλά όχι πώς έμοιαζε η σελίδα, ποιο αίτημα απέτυχε ή τι έγραφε η κονσόλα του browser εκείνη τη στιγμή. Το [WebdriverIO DevTools](/docs/devtools) καταγράφει όλα αυτά για κάθε εντολή. Χρησιμοποιήστε το **live mode** για να παρακολουθήσετε ένα test που αποτυγχάνει, να εξετάσετε κάθε βήμα και να το εκτελέσετε ξανά στον υπολογιστή σας, και το **trace mode** για να διατηρείτε ένα αρχείο με δυνατότητα αναπαραγωγής για κάθε αποτυχία στο CI. Λειτουργεί με Mocha, Jasmine και Cucumber, σε browsers για desktop και κινητά, καθώς και σε εφαρμογές Appium. Μια native εφαρμογή δεν έχει σελίδα ή κονσόλα browser, οπότε εκεί το DevTools καταγράφει αντί αυτών το στιγμιότυπο οθόνης και το δέντρο στοιχείων κάθε βήματος· δείτε το [Mobile Testing](/docs/devtools/mobile).
 
-## Ρύθμιση του DevTools
+## Ρύθμιση του DevTools {#set-up-devtools}
 
 Εγκαταστήστε το service:
 
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
 
 Το service απαιτεί Node.js 22.23.4+, 24.22.1+ ή 26.15.1+ και ένα browser session με WebDriver BiDi (Chrome 114+, Firefox 130+), το οποίο το WebdriverIO ενεργοποιεί αυτόματα. Όλες οι επιλογές βρίσκονται στη σελίδα [WebdriverIO DevTools](/docs/devtools/wdio).
 
-## Αποσφαλμάτωση ενός test που αποτυγχάνει στον υπολογιστή σας
+## Αποσφαλμάτωση ενός test που αποτυγχάνει στον υπολογιστή σας {#debug-a-failing-test-on-your-machine}
 
 Εκτελέστε το spec που αποτυγχάνει:
 
@@ -50,7 +50,7 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 
 Για να σταματήσετε σε ένα σημείο του test και να δοκιμάσετε εντολές χειροκίνητα, χρησιμοποιήστε το [`browser.debug()`](/docs/debugging#the-debug-command).
 
-## Αποσφαλμάτωση ενός test που περνά τοπικά αλλά αποτυγχάνει στο CI
+## Αποσφαλμάτωση ενός test που περνά τοπικά αλλά αποτυγχάνει στο CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 Το CI δεν έχει οθόνη για να ανοίξει ένα dashboard, οπότε καταγράψτε ένα trace. Ενεργοποιήστε το trace mode μόνο στο CI και κρατήστε μόνο τα tests που απέτυχαν:
 
@@ -99,7 +99,7 @@ npx show-trace test-results/
 
 Τα traces αποκρύπτουν από προεπιλογή τα πεδία κωδικών πρόσβασης και τα headers `Authorization`, `Cookie` και `Set-Cookie`. Προσθέστε την επιλογή [`secrets`](/docs/devtools/dashboard#secret-redaction) για άλλες τιμές, όπως API tokens, πριν μοιραστείτε ένα trace.
 
-## Αποσφαλμάτωση ενός ασταθούς (flaky) test
+## Αποσφαλμάτωση ενός ασταθούς (flaky) test {#debug-a-flaky-test}
 
 Ένα flaky test αποτυγχάνει σε μία εκτέλεση και περνά στην επόμενη. Συγκρίνετε τις δύο εκτελέσεις αντί να διαβάζετε δύο logs δίπλα-δίπλα.
 
@@ -124,17 +124,17 @@ export const config: WebdriverIO.Config = {
 
 Κάθε προσπάθεια γράφει τον δικό της φάκελο, για παράδειγμα `test-results/login_e2e-logs-in-chrome/trace.zip` για την πρώτη προσπάθεια και `test-results/login_e2e-logs-in-chrome-retry1/trace.zip` για την επανάληψη, ώστε να μπορείτε να ανοίξετε την αποτυχημένη προσπάθεια δίπλα σε αυτήν που πέρασε. Οι επαναλήψεις που ορίζονται με `specFileRetries` εκτελούνται σε νέο worker και δεν καταγράφονται ως επαναλήψεις· χρησιμοποιήστε τις επαναλήψεις του ίδιου του framework (`mochaOpts.retries` ή `cucumberOpts.retry`). Οι υπόλοιπες πολιτικές παρατίθενται στην ενότητα [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
 
-## Παράδοση μιας αποτυχίας σε έναν coding agent
+## Παράδοση μιας αποτυχίας σε έναν coding agent {#hand-a-failure-to-a-coding-agent}
 
 Κάθε trace περιέχει το `transcript.md`, μια σύνοψη σε Markdown των εντολών του test με τους selectors, τις τιμές και τα σφάλματά τους. Κατευθύνετε τον agent σας στον φάκελο του test που απέτυχε και ζητήστε του να διαβάσει πρώτα το `transcript.md`, ή κάντε κλικ στο **Copy** στην καρτέλα **Transcript** του player για να επικολλήσετε το transcript και τα σφάλματα της αποτυχίας σε μια συνομιλία. Ορίστε `traceFormat: 'ndjson-directory'` για να γράφεται το trace ως απλά αρχεία που ο agent μπορεί να διαβάσει χωρίς αποσυμπίεση. Η σελίδα [AI Agents](/docs/ai-agents) καλύπτει την υπόλοιπη ρύθμιση.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 **Ο φάκελος `test-results/` είναι κενός μετά από μια εκτέλεση που απέτυχε.** Ελέγξτε ότι το job εκτελείται με ορισμένη τη μεταβλητή `CI`, ώστε το παραπάνω config να επιλέξει το trace mode, και αναζητήστε τη γραμμή `DevTools trace saved to` στην έξοδο. Με `tracePolicy: 'retain-on-failure'`, ένα test που απέτυχε και μετά πέρασε σε επανάληψη θεωρείται επιτυχημένο και δεν διατηρείται· χρησιμοποιήστε `'retain-on-failure-and-retries'` για να το διατηρήσετε.
 
 **Η καρτέλα Network είναι κενή για μια native εφαρμογή.** Μια native εφαρμογή δεν έχει σελίδα από την οποία να διαβαστούν αιτήματα, και το Appium δεν παρέχει WebDriver BiDi. Καταγράψτε την κίνηση της εφαρμογής με το plugin appium-interceptor, το οποίο λειτουργεί σε Android με Appium 3, όπως περιγράφεται στο [Native app network](/docs/devtools/mobile#native-app-network). Για sessions του Appium, ορίστε επίσης `'wdio:enforceWebDriverClassic': true` στο μπλοκ capabilities.
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - [Trace Mode](/docs/devtools/wdio/trace-mode): κάθε επιλογή trace, συμπεριλαμβανομένων granularity, retention, στιγμιοτύπων οθόνης και βίντεο.
 - [Trace Player](/docs/devtools/trace-player): οι καρτέλες του player, οι συντομεύσεις πληκτρολογίου και οι σύνδεσμοι κοινής χρήσης.

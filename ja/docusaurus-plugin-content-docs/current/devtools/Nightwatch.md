@@ -8,7 +8,7 @@ description: "テストを変更せずに Nightwatch のテストスイートへ
 
 テストが失敗する原因（ローカルマシン上でも、CI 上でのみ失敗する場合でも）を調べるには、[Nightwatch テストのデバッグ](/docs/devtools/debug-nightwatch-tests)を参照してください。このページは、すべてのセットアップとオプションのリファレンスです。
 
-## インストール
+## インストール {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -18,7 +18,7 @@ Node.js 22.23.4 以降、24.22.1 以降、または 26.15.1 以降と、Nightwat
 
 ## セットアップ {#setup}
 
-### 標準の Nightwatch（mocha スタイル）
+### 標準の Nightwatch（mocha スタイル） {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 ライブモードでは、テスト終了後も実行が開いたままになり、結果を確認できます。終了するには DevTools ウィンドウを閉じるか、Ctrl+C を押してウィンドウを開いたまま終了します。
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 メインのエクスポートと一緒に `cucumberHooksPath` をインポートし、Cucumber の `require` オプションに渡します。これにより、WebdriverIO サービスの `beforeScenario` / `afterScenario` の動作を再現する、シナリオフック `Before` / `After` とステップフック `BeforeStep` / `AfterStep` が登録されます。終了前に実行される `After` フックが、ブラウザセッションがまだ生きている間に各シナリオのトレースをフラッシュします。
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## 設定オプション
+## 設定オプション {#configuration-options}
 
 | オプション | 型 | デフォルト | 説明 |
 |--------|------|---------|-------------|
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 スクリーンキャスト機能の完全なリファレンス（ブラウザサポート、3 つのアダプターすべての出力パス）については、[スクリーンキャストのページ](/docs/devtools/wdio/screencast)を参照してください。
 
-## BiDi キャプチャ（オプトイン）
+## BiDi キャプチャ（オプトイン） {#bidi-capture-opt-in}
 
 ブラウザのコンソールメッセージ、JS 例外、ネットワークリクエストの WebDriver BiDi キャプチャを有効にします。selenium-devtools が使用する経路と同等で、両アダプターは `@wdio/devtools-core` の同じアタッチロジックを共有しています。
 
@@ -168,13 +168,13 @@ BiDi がアタッチされると、コマンドごとの Chrome パフォーマ�
 
 **`bidi: true` を使わない場合でも `webSocketUrl: true` を設定してください。** これを設定すると、アダプターはすべてのページでドキュメント開始時にページコレクターを登録するため、ナビゲーションをまたいでも DOM のタイムトラベルが正確に保たれます。設定しない場合、アダプターは各ナビゲーション後にコレクターを注入する方式にフォールバックし、新しいページの最初の瞬間を取りこぼすことがあります。
 
-## WebDriver への直接読み取りとリモートグリッド
+## WebDriver への直接読み取りとリモートグリッド {#direct-webdriver-reads-and-remote-grids}
 
 プラグインが行う一部の読み取りは、Nightwatch のコマンドキューを経由せず、WebDriver の HTTP トランスポートでドライバーに直接送られます: ページコレクターのプローブとドレイン、アクションごとのスナップショットのプローブとスクリーンショット、スクリーンキャストのスクリーンショット、そして BiDi なしのセッションでは Chrome のパフォーマンスログです。テストコマンドの実行中にキュー経由で発行されたコマンドはそのコマンドの一部となり、完了前に `await` が返ってしまうため、これらの読み取りはキューに加わらず、テストコマンドを途中で打ち切ることはありません。
 
 これらは Nightwatch 自身に設定されている接続を使用します: `webdriver.ssl` が設定されている場合、または未設定でポートが 443 の場合は https を使い、`webdriver.username` と `webdriver.access_key` からベーシック認証を行います。そのため、https 上や認証情報の背後にあるリモートグリッドでも、プラグイン用の追加設定は不要です。
 
-## トレースモード
+## トレースモード {#trace-mode}
 
 ヘッドレスなキャプチャ経路です — DevTools UI ウィンドウは開きません。セッション終了時に、アダプターはポータブルな `trace-<sessionId>.zip`（またはディレクトリ）を `test-results/` フォルダー（解決されたテスト / 設定ディレクトリの隣）に書き出します。形状は WebdriverIO のトレースアーティファクトと同じです。
 
@@ -185,7 +185,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### 粒度と Cucumber
+### 粒度と Cucumber {#granularity-and-cucumber}
 
 `traceGranularity` は 1 つのアーティファクトがカバーする範囲を選択します — `'session'`（デフォルト）、`'spec'`、または `'test'`。
 
@@ -222,7 +222,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # devtools モノレポか�
 
 テストごとのオプション — `traceGranularity: 'test'` と、それと組み合わせる `tracePolicy`、`screenshot`、`video` オプション — は、各テストのスライスを切り出すためにテストごとのフックを必要とします。**exports-object（mocha スタイル）** インターフェースと **Cucumber**（シナリオごとのフック）はこれを提供するため、本当のテストごとのスライスが得られます。例外は **BDD `describe/it`** インターフェースです: Nightwatch は各 `it()` を内部的に実行し、プラグインのテストごとのフックをモジュールごとに 1 回しか発火しないため、`traceGranularity: 'test'` は最初のテストに紐づく単一の**セッション単位**のスライスにまとめられます。アーティファクトマニフェストには引き続きすべてのテストケースが正しい状態で記載されます。まとめられるのはテストごとのスライス/アーティファクトの紐づけのみです。セッション単位および spec 単位のトレースは影響を受けません。
 
-## 例
+## 例 {#examples}
 
 動作するサンプルは、リポジトリのトップレベルの `examples/` ディレクトリにあります。ワークスペースを一度ビルド（`pnpm install && pnpm build`）してから、リポジトリのルートで実行します:
 
@@ -232,7 +232,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # devtools モノレポか�
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch)（`nightwatch.mobile.conf.cjs`） | Appium（Android の時計アプリ。`DEVTOOLS_MOBILE_PLATFORM=ios` で iOS の設定アプリ） | `pnpm demo:nightwatch:mobile` |
 
-## モバイル（Appium）
+## モバイル（Appium） {#mobile-appium}
 
 Appium セッションはライブモードとトレースモードでキャプチャされます。`selenium` の下で `use_appium: true`、`start_process: false`、`default_path_prefix: ''` を指定して Appium を宣言します。ネイティブアプリの場合は `browserName: null` を設定してください。そうしないと Nightwatch が Firefox を補完し、アダプターはセッションに Web ページがあるものとして扱います。Appium は BiDi を提供しないため、`bidi` はオフのままにしてください。ネイティブアプリのネットワークは、`desiredCapabilities` で `'appium:intercept': true` を設定し、Appium が appium-interceptor プラグインを実行している場合にキャプチャされます。[ネイティブアプリのネットワーク](/docs/devtools/mobile#native-app-network)を参照してください。
 
@@ -263,7 +263,7 @@ module.exports = {
 
 ネイティブセッションでは、コマンド、スクリーンショット、およびプラットフォームの XML ツリーからの要素データが記録され、DOM はありません: トレースモードでは、各アクションの要素一覧とアクセシビリティツリーは、スクリーンショットと一緒に読み取られるアプリのページソースから構築されます。iOS ではこれがキャプチャコストの大部分を占めます。ハイブリッドアプリの WebView は、ネイティブのままであるかのようにキャプチャされます。devtools リポジトリのビルド済みチェックアウトのルートから `pnpm demo:nightwatch:mobile` を実行して試してみてください（セットアップ手順は[サンプルの実行](/docs/devtools/mobile#running-an-example)を参照）。モバイルの完全なリファレンスについては、[モバイルテストのページ](/docs/devtools/mobile)を参照してください。
 
-## 機能
+## 機能 {#features}
 
 Nightwatch アダプターは、WebdriverIO と同じ DevTools UI の体験を提供します。以下のすべての機能は、基本の `globals: nightwatchDevtools({ port: 3000 })` セットアップで自動的にキャプチャされます — 機能ごとの設定は不要です（ネットワークログには追加で `'goog:loggingPrefs': { performance: 'ALL' }` が必要です。[セットアップ](#setup)を参照）。リンク先は各機能の完全なリファレンスです。
 
@@ -283,7 +283,7 @@ Nightwatch アダプターは、WebdriverIO と同じ DevTools UI の体験を�
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## 制限事項
+## 制限事項 {#limitations}
 
 Nightwatch は WebdriverIO ほど深いフレームワークフックを提供していないため、WDIO DevTools サービスとはいくつかの違いがあります:
 

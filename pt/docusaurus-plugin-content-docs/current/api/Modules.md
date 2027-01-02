@@ -6,26 +6,26 @@ description: Conheça os módulos que o WebdriverIO publica no NPM e em outros r
 
 O WebdriverIO publica vários módulos no NPM e em outros registros que você pode usar para construir seu próprio framework de automação. Veja mais documentação sobre os tipos de configuração do WebdriverIO [aqui](/docs/setuptypes).
 
-## `webdriver` e `devtools`
+## `webdriver` e `devtools` {#webdriver-and-devtools}
 
 Os pacotes de protocolo ([`webdriver`](https://www.npmjs.com/package/webdriver) e [`devtools`](https://www.npmjs.com/package/devtools)) expõem uma classe com as seguintes funções estáticas anexadas que permitem iniciar sessões:
 
-#### `newSession(options, modifier, userPrototype, customCommandWrapper)`
+#### `newSession(options, modifier, userPrototype, customCommandWrapper)` {#newsessionoptions-modifier-userprototype-customcommandwrapper}
 
 Inicia uma nova sessão com capacidades específicas. Com base na resposta da sessão, serão fornecidos comandos de diferentes protocolos.
 
-##### Parâmetros
+##### Parâmetros {#paramaters}
 
 - `options`: [Opções do WebDriver](/docs/configuration#webdriver-options)
 - `modifier`: função que permite modificar a instância do cliente antes de ela ser retornada
 - `userPrototype`: objeto de propriedades que permite estender o protótipo da instância
 - `customCommandWrapper`: função que permite envolver funcionalidades em torno de chamadas de função
 
-##### Retorna
+##### Retorna {#returns}
 
 - Objeto [Browser](/docs/api/browser)
 
-##### Exemplo
+##### Exemplo {#example}
 
 ```js
 const client = await WebDriver.newSession({
@@ -33,61 +33,61 @@ const client = await WebDriver.newSession({
 })
 ```
 
-#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)`
+#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)` {#attachtosessionattachinstance-modifier-userprototype-customcommandwrapper}
 
 Conecta-se a uma sessão WebDriver ou DevTools em execução.
 
-##### Parâmetros
+##### Parâmetros {#paramaters-1}
 
 - `attachInstance`: instância à qual anexar uma sessão ou pelo menos um objeto com uma propriedade `sessionId` (ex.: `{ sessionId: 'xxx' }`)
 - `modifier`: função que permite modificar a instância do cliente antes de ela ser retornada
 - `userPrototype`: objeto de propriedades que permite estender o protótipo da instância
 - `customCommandWrapper`: função que permite envolver funcionalidades em torno de chamadas de função
 
-##### Retorna
+##### Retorna {#returns-1}
 
 - Objeto [Browser](/docs/api/browser)
 
-##### Exemplo
+##### Exemplo {#example-1}
 
 ```js
 const client = await WebDriver.newSession({...})
 const clonedClient = await WebDriver.attachToSession(client)
 ```
 
-#### `reloadSession(instance)`
+#### `reloadSession(instance)` {#reloadsessioninstance}
 
 Recarrega uma sessão a partir da instância fornecida.
 
-##### Parâmetros
+##### Parâmetros {#paramaters-2}
 
 - `instance`: instância do pacote a ser recarregada
 
-##### Exemplo
+##### Exemplo {#example-2}
 
 ```js
 const client = await WebDriver.newSession({...})
 await WebDriver.reloadSession(client)
 ```
 
-## `webdriverio`
+## `webdriverio` {#webdriverio}
 
 Assim como nos pacotes de protocolo (`webdriver` e `devtools`), você também pode usar as APIs do pacote WebdriverIO para gerenciar sessões. As APIs podem ser importadas usando `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` e contêm as seguintes funcionalidades:
 
-#### `remote(options, modifier)`
+#### `remote(options, modifier)` {#remoteoptions-modifier}
 
 Inicia uma sessão do WebdriverIO. A instância contém todos os comandos do pacote de protocolo, mas com funções adicionais de ordem superior; veja a [documentação da API](/docs/api).
 
-##### Parâmetros
+##### Parâmetros {#paramaters-3}
 
 - `options`: [Opções do WebdriverIO](/docs/configuration#webdriverio)
 - `modifier`: função que permite modificar a instância do cliente antes de ela ser retornada
 
-##### Retorna
+##### Retorna {#returns-2}
 
 - Objeto [Browser](/docs/api/browser)
 
-##### Exemplo
+##### Exemplo {#example-3}
 
 ```js
 import { remote } from 'webdriverio'
@@ -97,19 +97,19 @@ const browser = await remote({
 })
 ```
 
-#### `attach(attachOptions)`
+#### `attach(attachOptions)` {#attachattachoptions}
 
 Conecta-se a uma sessão do WebdriverIO em execução.
 
-##### Parâmetros
+##### Parâmetros {#paramaters-4}
 
 - `attachOptions`: instância à qual anexar uma sessão ou pelo menos um objeto com uma propriedade `sessionId` (ex.: `{ sessionId: 'xxx' }`)
 
-##### Retorna
+##### Retorna {#returns-3}
 
 - Objeto [Browser](/docs/api/browser)
 
-##### Exemplo
+##### Exemplo {#example-4}
 
 ```js
 import { remote, attach } from 'webdriverio'
@@ -118,19 +118,19 @@ const browser = await remote({...})
 const newBrowser = await attach(browser)
 ```
 
-#### `multiRemote(multiRemoteOptions)`
+#### `multiRemote(multiRemoteOptions)` {#multiremotemultiremoteoptions}
 
 Inicia uma instância multi-remote que permite controlar várias sessões dentro de uma única instância. Confira nossos [exemplos de multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) para casos de uso concretos.
 
-##### Parâmetros
+##### Parâmetros {#paramaters-5}
 
 - `multiRemoteOptions`: um objeto com chaves representando o nome do navegador e suas [Opções do WebdriverIO](/docs/configuration#webdriverio).
 
-##### Retorna
+##### Retorna {#returns-4}
 
 - Objeto [Browser](/docs/api/browser)
 
-##### Exemplo
+##### Exemplo {#example-5}
 
 ```js
 import { multiRemote } from 'webdriverio'
@@ -150,20 +150,20 @@ console.log(await matrix.getTitle())
 // retorna ['Google', 'JSON']
 ```
 
-#### `attachMultiRemote(attachOptions, { automationProtocol })`
+#### `attachMultiRemote(attachOptions, { automationProtocol })` {#attachmultiremoteattachoptions--automationprotocol-}
 
 Conecta uma instância multi-remote a sessões que já estão em execução, por exemplo, para reutilizar as sessões de uma chamada anterior de `multiRemote`. Se uma instância falhar ao se conectar, a função é rejeitada com esse erro e as sessões permanecem abertas: elas pertencem a quem fez a chamada. As instâncias que conseguiram se conectar fecham sua conexão WebDriver Bidi.
 
-##### Parâmetros
+##### Parâmetros {#paramaters-6}
 
 - `attachOptions`: um objeto com chaves representando o nome do navegador e as opções de [`attach`](#attachattachoptions) de sua sessão (pelo menos `sessionId`)
 - `automationProtocol` (opcional): protocolo de automação da instância multi-remote, como em `multiRemote`
 
-##### Retorna
+##### Retorna {#returns-5}
 
 - Objeto [Browser](/docs/api/browser) com as instâncias conectadas, na ordem de `attachOptions`
 
-##### Exemplo
+##### Exemplo {#example-6}
 
 ```js
 import { multiRemote, attachMultiRemote } from 'webdriverio'
@@ -180,11 +180,11 @@ const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
 const sameMatrix = await attachMultiRemote(attachOptions)
 ```
 
-#### `Key`
+#### `Key` {#key}
 
 Um objeto contendo constantes de caracteres especiais para uso com o comando [`browser.keys`](/docs/api/browser/keys). Essas constantes representam teclas especiais que podem ser enviadas ao navegador, como `Enter`, `Tab`, `Escape`, teclas de seta, teclas de função e mais.
 
-##### Exemplo
+##### Exemplo {#example-7}
 
 ```js
 import { Key } from 'webdriverio'
@@ -199,7 +199,7 @@ await browser.keys([Key.Ctrl, 'a'])
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
-##### Teclas Disponíveis
+##### Teclas Disponíveis {#available-keys}
 
 As seguintes teclas especiais estão disponíveis através do objeto `Key`:
 
@@ -276,7 +276,7 @@ A constante `Key.Ctrl` oferece uma forma conveniente de usar o modificador "cont
 
 :::
 
-## `@wdio/cli`
+## `@wdio/cli` {#wdiocli}
 
 Em vez de chamar o comando `wdio`, você também pode incluir o test runner como módulo e executá-lo em um ambiente arbitrário. Para isso, você precisará importar o pacote `@wdio/cli` como módulo, assim:
 
@@ -305,16 +305,16 @@ const Launcher = require('@wdio/cli').default
 
 Depois disso, crie uma instância do launcher e execute o teste.
 
-#### `Launcher(configPath, opts)`
+#### `Launcher(configPath, opts)` {#launcherconfigpath-opts}
 
 O construtor da classe `Launcher` espera a URL do arquivo de configuração e um objeto `opts` com configurações que sobrescreverão as do arquivo de configuração.
 
-##### Parâmetros
+##### Parâmetros {#paramaters-7}
 
 - `configPath`: caminho para o `wdio.conf.js` a ser executado
 - `opts`: argumentos ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) para sobrescrever valores do arquivo de configuração
 
-##### Exemplo
+##### Exemplo {#example-8}
 
 ```js
 const wdio = new Launcher(
@@ -332,7 +332,7 @@ wdio.run().then((exitCode) => {
 
 O comando `run` retorna uma [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Ela é resolvida se os testes foram executados com sucesso ou falharam, e é rejeitada se o launcher não conseguiu iniciar a execução dos testes.
 
-## `@wdio/browser-runner`
+## `@wdio/browser-runner` {#wdiobrowser-runner}
 
 Ao executar testes unitários ou de componentes usando o [browser runner](/docs/runner#browser-runner) do WebdriverIO, você pode importar utilitários de mock para seus testes, por exemplo:
 
@@ -342,24 +342,24 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 Os seguintes exports nomeados estão disponíveis:
 
-#### `fn`
+#### `fn` {#fn}
 
 Função mock, veja mais na [documentação oficial do Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
-#### `spyOn`
+#### `spyOn` {#spyon}
 
 Função spy, veja mais na [documentação oficial do Vitest](https://vitest.dev/api/mock.html#mock-functions).
 
-#### `mock`
+#### `mock` {#mock}
 
 Método para fazer mock de um arquivo ou módulo de dependência.
 
-##### Parâmetros
+##### Parâmetros {#paramaters-8}
 
 - `moduleName`: um caminho relativo para o arquivo a ser mockado ou um nome de módulo.
 - `factory`: função que retorna o valor mockado (opcional)
 
-##### Exemplo
+##### Exemplo {#example-9}
 
 ```js
 mock('../src/constants.ts', () => ({
@@ -375,15 +375,15 @@ mock('lodash', (origModuleFactory) => {
 })
 ```
 
-#### `unmock`
+#### `unmock` {#unmock}
 
 Remove o mock de uma dependência definida no diretório de mocks manuais (`__mocks__`).
 
-##### Parâmetros
+##### Parâmetros {#paramaters-9}
 
 - `moduleName`: nome do módulo cujo mock deve ser removido.
 
-##### Exemplo
+##### Exemplo {#example-10}
 
 ```js
 unmock('lodash')

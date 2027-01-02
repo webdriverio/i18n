@@ -64,7 +64,7 @@ docker run -it mytest
 
 Docker इमेज को कॉन्फ़िगर करने के बारे में अधिक जानकारी के लिए, [Docker डॉक्स](https://docs.docker.com/) देखें।
 
-## ऐसी इमेज जहाँ WebdriverIO ब्राउज़र डाउनलोड करता है
+## ऐसी इमेज जहाँ WebdriverIO ब्राउज़र डाउनलोड करता है {#images-where-webdriverio-downloads-the-browser}
 
 जब इमेज में कोई ब्राउज़र नहीं होता, तो WebdriverIO स्वयं Chrome, Chromium, Firefox और Chromedriver डाउनलोड करता है। Chrome, Chromium और Chromedriver zip फ़ाइलों के रूप में आते हैं, और WebdriverIO उन्हें Linux और macOS पर `unzip` कमांड से (Windows पर `tar.exe` या PowerShell से) एक्सट्रैक्ट करता है। स्लिम इमेज, जैसे `node:24-slim`, और न्यूनतम Alpine इमेज में `unzip` नहीं होता, इसलिए इसे अपनी `Dockerfile` में इंस्टॉल करें:
 

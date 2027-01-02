@@ -10,7 +10,7 @@ Das Browser-Objekt ist die Session-Instanz, mit der Sie den Browser oder das mob
 
 Die Session wird vom Testrunner initialisiert. Dasselbe gilt für das Beenden der Session. Auch dies übernimmt der Testrunner-Prozess.
 
-## Eigenschaften
+## Eigenschaften {#properties}
 
 Ein Browser-Objekt hat die folgenden Eigenschaften:
 
@@ -35,7 +35,7 @@ Ein Browser-Objekt hat die folgenden Eigenschaften:
 | `mobileContext` | `string`  | Liefert den **aktuellen** Kontext, in dem sich der Treiber befindet, zum Beispiel `NATIVE_APP`, `WEBVIEW_<packageName>` für Android oder `WEBVIEW_<pid>` für iOS. Dadurch wird ein zusätzlicher WebDriver-Aufruf von `driver.getContext()` eingespart. Mehr unter [Mobile Flags](#mobile-flags). |
 
 
-## Methoden
+## Methoden {#methods}
 
 Basierend auf dem für Ihre Session verwendeten Automatisierungs-Backend ermittelt WebdriverIO, welche [Protokollbefehle](/docs/api/protocols) an das [Browser-Objekt](/docs/api/browser) angehängt werden. Wenn Sie beispielsweise eine automatisierte Session in Chrome ausführen, haben Sie Zugriff auf Chromium-spezifische Befehle wie [`elementHover`](/docs/api/chromium#elementhover), aber nicht auf die [Appium-Befehle](/docs/api/appium). Diese werden an jede Session angehängt, die von Appium gesteuert wird, siehe [Appium Flag](#appium-flag).
 
@@ -49,9 +49,9 @@ Zusätzlich stehen die folgenden Befehle zur Verfügung:
 | `overwriteCommand` | - `commandName` (Typ: `String`)<br />- `fn` (Typ: `Function`)<br />- `attachToElement` (Typ: `boolean`) | Ermöglicht das Überschreiben beliebiger Browser-Befehle mit eigener Funktionalität. Mit Vorsicht verwenden, da dies Framework-Nutzer verwirren kann. Mehr dazu im Leitfaden [Custom Command](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Typ: `String`)<br />- `fn` (Typ: `Function`) | Ermöglicht das Definieren einer eigenen Selektor-Strategie, mehr dazu im Leitfaden [Selektoren](/docs/selectors#custom-selector-strategies). |
 
-## Anmerkungen
+## Anmerkungen {#remarks}
 
-### Mobile Flags
+### Mobile Flags {#mobile-flags}
 
 Wenn Sie Ihren Test abhängig davon anpassen müssen, ob Ihre Session auf einem mobilen Gerät läuft, können Sie die Mobile Flags abfragen.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Appium Flag
+### Appium Flag {#appium-flag}
 
 Das Flag `isAppium` ist für jede Session `true`, die von Appium gesteuert wird. Dazu gehören alle mobilen Sessions sowie Sessions von Appium-Treibern, die kein mobiles Gerät automatisieren und für die `isMobile` `false` ist, z. B. der Appium-Treiber `safari`, `gecko` oder `chromium`:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### Events
+### Events {#events}
 Das Browser-Objekt ist ein EventEmitter, und für Ihre Anwendungsfälle werden einige Events ausgelöst.
 
 Hier ist eine Liste der Events. Beachten Sie, dass dies noch nicht die vollständige Liste der verfügbaren Events ist.
 Tragen Sie gerne dazu bei, das Dokument zu aktualisieren, indem Sie hier Beschreibungen weiterer Events hinzufügen.
 
-#### `command`
+#### `command` {#command}
 
 Dieses Event wird immer dann ausgelöst, wenn WebdriverIO einen WebDriver-Classic-Befehl sendet. Es enthält die folgenden Informationen:
 
@@ -161,13 +161,13 @@ Dieses Event wird immer dann ausgelöst, wenn WebdriverIO einen WebDriver-Classi
 - `endpoint`: der Endpunkt des Befehls, z. B. `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: die Nutzdaten des Befehls, z. B. `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 Dieses Event wird immer dann ausgelöst, wenn WebdriverIO ein Ergebnis eines WebDriver-Classic-Befehls empfängt. Es enthält dieselben Informationen wie das `command`-Event sowie zusätzlich die folgenden Informationen:
 
 - `result`: das Ergebnis des Befehls
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 Dieses Event wird immer dann ausgelöst, wenn WebdriverIO einen WebDriver-Bidi-Befehl an den Browsertreiber sendet. Es enthält Informationen über:
 
@@ -175,7 +175,7 @@ Dieses Event wird immer dann ausgelöst, wenn WebdriverIO einen WebDriver-Bidi-B
 - `params`: zugehörige Befehlsparameter (siehe [API](/docs/api/webdriverBidi))
 - `id`: die Befehls-ID, identisch mit der im `bidiResult`-Event dieses Befehls
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 Bei erfolgreicher Befehlsausführung lauten die Nutzdaten des Events:
 
@@ -191,7 +191,7 @@ Bei einem Befehlsfehler lauten die Nutzdaten des Events:
 - `message`: Details zum Fehler
 - `stacktrace`: ein Stacktrace
 
-#### `request.start`
+#### `request.start` {#requeststart}
 Dieses Event wird ausgelöst, bevor eine WebDriver-Anfrage an den Treiber gesendet wird. Es enthält Informationen über die Anfrage und ihre Nutzdaten.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 Dieses Event wird ausgelöst, sobald die Anfrage an den Treiber eine Antwort erhalten hat. Das Event-Objekt enthält entweder den Antwort-Body als Ergebnis oder einen Fehler, falls der WebDriver-Befehl fehlgeschlagen ist.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 Das Retry-Event kann Sie benachrichtigen, wenn WebdriverIO versucht, die Ausführung des Befehls zu wiederholen, z. B. aufgrund eines Netzwerkproblems. Es enthält Informationen über den Fehler, der die Wiederholung verursacht hat, sowie die Anzahl der bereits durchgeführten Wiederholungen.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 Dies ist ein Event zur Messung von Operationen auf WebDriver-Ebene. Immer wenn WebdriverIO eine Anfrage an das WebDriver-Backend sendet, wird dieses Event mit einigen nützlichen Informationen ausgelöst:
 
 - `durationMillisecond`: Dauer der Anfrage in Millisekunden.
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### Eigene Befehle
+### Eigene Befehle {#custom-commands}
 
 Sie können eigene Befehle im Browser-Scope festlegen, um häufig verwendete Abläufe zu abstrahieren. Weitere Informationen finden Sie in unserem Leitfaden zu [Custom Commands](/docs/customcommands#adding-custom-commands).

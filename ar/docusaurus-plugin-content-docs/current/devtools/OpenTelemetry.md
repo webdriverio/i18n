@@ -8,7 +8,7 @@ description: "إرسال نتائج اختبارات DevTools إلى واجهة 
 
 تُصدِّر الحزمة بروتوكول OTLP/HTTP القياسي، لذا تعمل مع أي واجهة خلفية تدعم OTLP. تستخدم حزمة الأدوات في المثال Grafana مع Tempo.
 
-## التثبيت
+## التثبيت {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 تُعد `@wdio/opentelemetry` تبعية نظيرة (peer) اختيارية لـ `@wdio/devtools-service`، ضمن النطاق `>=1.0.0 <2`. يتطلب الخيار `otel` الإصدار 11.5.0 أو أحدث من `@wdio/devtools-service`. في حال عدم وجود `@wdio/opentelemetry`، يؤدي تعيين `otel` إلى تسجيل الرسالة `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` ويستمر التشغيل.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 عيِّن خيار الخدمة `otel`. يعمل في `mode: 'trace'` و`mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - لا يؤدي فشل الإرسال أو انتهاء مهلته إلا إلى تسجيل تحذير. ولا يتغير رمز الخروج الخاص بالتشغيل.
 - في `mode: 'live'` يُتجاهل الخيار مع التحذير `otel is ignored in live mode; use trace or telemetry`.
 
-### وضع Telemetry
+### وضع Telemetry {#telemetry-mode}
 
 يكتب `mode: 'telemetry'` بيان العناصر دون أي ملفات zip. تحصل على span جذري لكل محاولة، دون spans للإجراءات ودون `devtools.failed_action`. استخدمه عندما تكون النتائج كل ما تحتاجه. لا يكون لـ `traceZips` أي تأثير هنا، وتُصدر الخدمة التحذير `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## إعداد المُجمِّع (collector)
+## إعداد المُجمِّع (collector) {#configure-the-collector}
 
 يُعَد المُجمِّع باستخدام متغيرات OpenTelemetry القياسية، والتي تُقرأ من `process.env`:
 
@@ -74,7 +74,7 @@ npx wdio run wdio.conf.ts
 
 إذا كانت العملية التي تبدأ التشغيل تحتوي على متغير `TRACEPARENT`، كما يمكن أن تعيّنه مهمة CI، فإن كل محاولة تنضم إلى ذلك الـ trace كفرع من span الخاص بـ CI، بحيث تصبح المهمة بأكملها trace واحدًا. أما قيمة `TRACEPARENT` غير الصالحة فتُسجَّل وتُتجاهل.
 
-## Nightwatch وSelenium
+## Nightwatch وSelenium {#nightwatch-and-selenium}
 
 لا يملك أي منهما خيار `otel`. سجِّل بيانًا أثناء التشغيل، ثم أرسله باستخدام CLI.
 
@@ -113,7 +113,7 @@ npx --package=@wdio/opentelemetry wdio-otel push test-results/devtools-artifacts
 يُصدَّر استعلام عنوان URL الأساسي في كل سمة `devtools.artifact.url`. استخدم رمزًا مميزًا على مستوى الحاوية، ولا تستخدم أبدًا عنوان URL موقَّعًا مسبقًا لكل كائن، إذ لا يمكن أن يكون عنوانًا أساسيًا. لا يضيف الإرسال أي تنقيح (redaction) خاص به: يُنقَّح نص الـ span فقط حيث يكون `maskInputs` و`secrets` قد غطّياه بالفعل في البيان وملفات zip. يُصدَّر ما يلي: رسائل الاختبارات الفاشلة والإجراءات الفاشلة، وعنوان كل إجراء ومُحدِّده (selector) (مع `traceZips` / `--trace-zips`)، ومسارات الطلبات الفاشلة، ونص وحدة التحكم (مع `--console-messages`). يمكن لأي شخص يستطيع الوصول إلى الحاوية تنزيل ملفات zip الخاصة بها دون بيانات اعتماد. تحتوي ملفات zip على ما كتبه التشغيل وعرضه، ولا ينقِّح `maskInputs` و`secrets` إلا ما يغطيانه ([تنقيح الأسرار](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## جرّبه محليًا
+## جرّبه محليًا {#try-it-locally}
 
 يُشغِّل [مثال o11y](https://github.com/webdriverio/devtools/tree/main/examples/o11y) في مستودع devtools حزمة الأدوات بأكملها. من داخل مجلده:
 
@@ -129,7 +129,7 @@ docker compose up -d
 
 افتح لوحة المعلومات "WebdriverIO DevTools - Test Results". لوحاتها هي: Results by status، وTest executions، وFailures، وFlaky (إعادات المحاولة داخل العملية فقط)، وExecutions by status، وp95 test duration، وTop failing actions، وFailing test traces (Tempo)، وTest results. يفتح عمود Replay ملفات zip عند المتغير `player_base`، وقيمته الافتراضية `https://trace.webdriver.io`. تحسب لوحة Flaky كل اختبار نجح بعد إعادة محاولة، بما في ذلك إعادات التشغيل عبر `specFileRetries`، رغم أن عنوانها ووصفها يشيران إلى إعادات المحاولة داخل العملية فقط. اضبط النطاق الزمني للوحة المعلومات على وقت تشغيل الاختبارات؛ إذ إن قيمته الافتراضية هي آخر 6 ساعات.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: ثبِّت الحزمة. راجع [التثبيت](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: ارفع قيمة `pushTimeoutMs`، أو افحص المُجمِّع. تؤدي إعادة تشغيل الإرسال إلى إرسال المجموعة كاملة مرة أخرى.
@@ -137,7 +137,7 @@ docker compose up -d
 - `wdio-otel: export failed: ...`: لم يتمكن CLI من تصدير الـ spans، أي أن المُجمِّع لم يقبل دفعة ما. أصلح المُجمِّع وأعد تشغيل الإرسال.
 - `Could not open the trace URL: Only https URLs can be opened`: ملف zip موجود على حاوية `http`. استخدم حاوية `https`، أو نزِّل ملف zip محليًا.
 
-## المرجع
+## المرجع {#reference}
 
 يوجد جدول السمات في [ملف README الخاص بالحزمة](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). هذه المفاتيح هي الأكثر فائدة عند الاستعلام عن التشغيلات:
 

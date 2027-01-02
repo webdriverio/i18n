@@ -6,7 +6,7 @@ description: Ρυθμίστε και εκτελέστε end-to-end, component, �
 
 Το WebdriverIO αυτοματοποιεί προγράμματα περιήγησης desktop (Chrome, Chromium, Firefox, Microsoft Edge και Safari) μέσω τυπικών browser drivers. Από προεπιλογή προσπαθεί να ανοίξει μια συνεδρία [WebDriver BiDi](/docs/automationProtocols), τον αμφίδρομο διάδοχο του κλασικού πρωτοκόλλου WebDriver. Το BiDi τροφοδοτεί λειτουργίες όπως το network mocking και την εξομοίωση Web API. Ορίστε `wdio:enforceWebDriverClassic: true` στα capabilities σας για να το απενεργοποιήσετε. Δεν χρειάζεται να εγκαταστήσετε drivers μόνοι σας: ορίστε ένα `browserName` και το WebdriverIO κατεβάζει και εκκινεί τον αντίστοιχο Chromedriver, Geckodriver ή Edgedriver. Επίσης εγκαθιστά Chrome, Chromium ή Firefox όταν δεν βρεθεί τοπική εγκατάσταση. Το Microsoft Edge πρέπει να είναι ήδη εγκατεστημένο, και ο Safaridriver περιλαμβάνεται στο macOS. Ο ίδιος testrunner μπορεί επίσης να εκτελεί τεστ μέσα στο πρόγραμμα περιήγησης με τον Browser Runner. Αυτό καλύπτει unit και component τεστ για React, Vue, Svelte, SolidJS, Preact, Lit και Stencil.
 
-## Γρήγορη εκκίνηση
+## Γρήγορη εκκίνηση {#quick-start}
 
 Δημιουργήστε ένα project διαδραστικά με `npm init wdio@latest .`. Περνώντας το `--yes` επιλέγονται οι προεπιλογές: Mocha, Chrome και page objects. Για να ρυθμίσετε ένα project χειροκίνητα, εγκαταστήστε τον testrunner, έναν framework adapter, έναν reporter και το `tsx` για TypeScript:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 Κάθε capability αποκτά τις δικές του worker διεργασίες, οπότε αυτό εκτελεί το spec τόσο σε Chrome όσο και σε Firefox. Άλλες έγκυρες τιμές για το `browserName` είναι `chromium`, `msedge` και `safari`. Για εκτέλεση σε headless λειτουργία, προσθέστε ορίσματα προγράμματος περιήγησης όπως `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. Δείτε το [Run Browser Headless](/docs/capabilities#run-browser-headless) για Firefox και Edge· το Safari δεν διαθέτει headless λειτουργία.
 
-## Επιλέξτε τη διαδρομή σας
+## Επιλέξτε τη διαδρομή σας {#choose-your-path}
 
 End-to-end testing σε διάφορα προγράμματα περιήγησης:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Ο Browser Runner απαιτεί το `@wdio/browser-runner`. Το React preset χρειάζεται επίσης το `@vitejs/plugin-react`, και οι οδηγοί προτείνουν το `@testing-library/react` για rendering. Υπάρχουν presets για `vue`, `svelte`, `solid`, `react`, `preact` και `stencil`. Για οτιδήποτε άλλο, χρησιμοποιήστε το `viteConfig`.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 - Το Chrome αποτυγχάνει να ξεκινήσει στο CI με "user data directory is already in use" ή "DevToolsActivePort file doesn't exist": δείτε το [Headless & Display Servers](/docs/headless-and-display-servers#troubleshooting).
 - Τα τεστ hover ή `moveTo()` αποτυγχάνουν περιστασιακά με headed πρόγραμμα περιήγησης και παράλληλους workers, σε Windows ή υπό Xvfb σε Linux: όταν το παράθυρο προγράμματος περιήγησης ενός άλλου worker ανοίγει ή κλείνει κάτω από τον δείκτη του λειτουργικού συστήματος, η σελίδα από κάτω λαμβάνει πραγματικά συμβάντα ποντικιού. Εκτελέστε σε headless λειτουργία, με `wdio run --headless` ή με τα ορίσματα στο [Run Browser Headless](/docs/capabilities#run-browser-headless). Σε Linux, ο [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`) επίσης το αποτρέπει.
@@ -127,7 +127,7 @@ export const config: WebdriverIO.Config = {
 - Οι drivers ή τα προγράμματα περιήγησης δεν μπορούν να ληφθούν πίσω από proxy: δείτε τα [Custom Driver Download Host](/docs/capabilities#custom-driver-download-host) και [Proxy Setup](/docs/proxy).
 - Ασταθή τεστ: δείτε τα [Retry Flaky Tests](/docs/retry) και [Debugging](/docs/debugging).
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - Αναφορά [Configuration](/docs/configuration) για κάθε επιλογή του `wdio.conf.ts`.
 - [TypeScript Setup](/docs/typescript) και [Frameworks](/docs/frameworks) (Mocha, Jasmine, Cucumber).

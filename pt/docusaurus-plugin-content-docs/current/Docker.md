@@ -64,7 +64,7 @@ docker run -it mytest
 
 Para mais informações sobre como configurar a imagem Docker, confira a [documentação do Docker](https://docs.docker.com/).
 
-## Imagens em que o WebdriverIO baixa o navegador
+## Imagens em que o WebdriverIO baixa o navegador {#images-where-webdriverio-downloads-the-browser}
 
 Quando a imagem não possui um navegador, o próprio WebdriverIO baixa o Chrome, o Chromium, o Firefox e o Chromedriver. O Chrome, o Chromium e o Chromedriver vêm como arquivos zip, e o WebdriverIO os extrai com o comando `unzip` no Linux e no macOS (`tar.exe` ou PowerShell no Windows). Imagens slim, como `node:24-slim`, e imagens Alpine mínimas não possuem o `unzip`, então instale-o no seu `Dockerfile`:
 

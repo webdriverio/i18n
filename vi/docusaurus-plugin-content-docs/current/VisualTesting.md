@@ -7,7 +7,7 @@ description: "So sánh ảnh chụp màn hình của màn hình, phần tử ho�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Nó có thể làm gì?
+## Nó có thể làm gì? {#what-can-it-do}
 
 WebdriverIO cung cấp tính năng so sánh hình ảnh trên màn hình, phần tử hoặc toàn bộ trang cho
 
@@ -64,7 +64,7 @@ Xem [hướng dẫn chuyển đổi sang v11](https://github.com/webdriverio/vis
 
 :::
 
-## Cài đặt
+## Cài đặt {#installation}
 
 Cách dễ nhất là thêm `@wdio/visual-service` làm dev-dependency trong `package.json` của bạn, bằng lệnh:
 
@@ -78,7 +78,7 @@ Lệnh này cài đặt v11, yêu cầu WebdriverIO v10. Đối với dự án W
 npm install --save-dev @wdio/visual-service@10
 ```
 
-## Sử dụng
+## Sử dụng {#usage}
 
 `@wdio/visual-service` có thể được sử dụng như một service thông thường. Bạn có thể thiết lập nó trong tệp cấu hình như sau:
 
@@ -112,7 +112,7 @@ Các tùy chọn service khác có thể được tìm thấy [tại đây](/doc
 
 Sau khi đã thiết lập trong cấu hình WebdriverIO, bạn có thể bắt đầu thêm các assertion trực quan vào [các bài kiểm thử của bạn](/docs/visual-testing/writing-tests).
 
-### Capabilities
+### Capabilities {#capabilities}
 Để sử dụng module Visual Testing, **bạn không cần thêm bất kỳ tùy chọn bổ sung nào vào capabilities**. Tuy nhiên, trong một số trường hợp, bạn có thể muốn thêm metadata bổ sung cho các bài kiểm thử trực quan, chẳng hạn như `logName`.
 
 `logName` cho phép bạn gán một tên tùy chỉnh cho mỗi capability, tên này sau đó có thể được đưa vào tên tệp hình ảnh. Điều này đặc biệt hữu ích để phân biệt các ảnh chụp màn hình được chụp trên các trình duyệt, thiết bị hoặc cấu hình khác nhau.
@@ -159,7 +159,7 @@ export const config = {
 };
 ```
 
-#### Cách hoạt động
+#### Cách hoạt động {#how-it-works}
 1. Thiết lập `logName`:
 
     - Trong phần `capabilities`, gán một `logName` duy nhất cho mỗi trình duyệt hoặc thiết bị. Ví dụ, `chrome-mac-15` xác định các bài kiểm thử chạy trên Chrome trên macOS phiên bản 15.
@@ -178,7 +178,7 @@ export const config = {
 
     -Nếu `logName` không được thiết lập trong capabilities, tùy chọn `formatImageName` sẽ hiển thị nó dưới dạng chuỗi rỗng trong tên tệp (`homepage--15-1920x1080.png`)
 
-### WebdriverIO multi-remote
+### WebdriverIO multi-remote {#webdriverio-multi-remote}
 
 Chúng tôi cũng hỗ trợ [multi-remote](https://webdriver.io/docs/multiremote/). Để tính năng này hoạt động đúng, hãy đảm bảo rằng bạn thêm `wdio-ics:options` vào
 capabilities như bạn có thể thấy bên dưới. Điều này sẽ đảm bảo rằng mỗi ảnh chụp màn hình sẽ có tên riêng duy nhất.
@@ -217,7 +217,7 @@ export const config = {
 };
 ```
 
-### Chạy theo cách lập trình
+### Chạy theo cách lập trình {#running-programmatically}
 
 Dưới đây là một ví dụ tối giản về cách sử dụng `@wdio/visual-service` thông qua các tùy chọn `remote`:
 
@@ -265,7 +265,7 @@ Cách các phần tử có thể tab được lựa chọn dựa trên module [t
 
 :::
 
-#### Cách hoạt động
+#### Cách hoạt động {#how-does-it-work}
 
 Cả hai phương thức sẽ tạo một phần tử `canvas` trên trang web của bạn và vẽ các đường và điểm để cho bạn thấy phím TAB sẽ đi đến đâu nếu người dùng cuối sử dụng nó. Sau đó, nó sẽ tạo một ảnh chụp toàn trang để cung cấp cho bạn cái nhìn tổng quan tốt về luồng điều hướng.
 
@@ -278,17 +278,17 @@ Cả hai phương thức sẽ tạo một phần tử `canvas` trên trang web c
 Khi bạn muốn so sánh luồng điều hướng bằng phím Tab với một baseline, bạn có thể sử dụng phương thức `checkTabbablePage`. Bạn **KHÔNG** cần sử dụng cả hai phương thức cùng nhau. Nếu đã có ảnh baseline được tạo, điều này có thể được thực hiện tự động bằng cách cung cấp `autoSaveBaseline: true` khi bạn khởi tạo service,
 `checkTabbablePage` sẽ trước tiên tạo ảnh _thực tế_ và sau đó so sánh nó với baseline.
 
-##### Tùy chọn
+##### Tùy chọn {#options}
 
 Cả hai phương thức sử dụng các tùy chọn giống như `saveFullPageScreen` hoặc `compareFullPageScreen`.
 
-#### Ví dụ
+#### Ví dụ {#example}
 
 Đây là một ví dụ về cách điều hướng bằng phím Tab hoạt động trên [trang web thử nghiệm](https://guinea-pig.webdriver.io/image-compare.html) của chúng tôi:
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### Tự động cập nhật các Visual Snapshot bị lỗi
+### Tự động cập nhật các Visual Snapshot bị lỗi {#automatically-update-failed-visual-snapshots}
 
 Cập nhật ảnh baseline thông qua dòng lệnh bằng cách thêm đối số `--update-visual-baseline`. Điều này sẽ
 
@@ -313,11 +313,11 @@ Khi chạy log ở chế độ info/debug, bạn sẽ thấy các log sau đư�
 [0-0] ..........
 ```
 
-## Hỗ trợ Typescript
+## Hỗ trợ Typescript {#typescript-support}
 
 Module này bao gồm hỗ trợ TypeScript, cho phép bạn tận dụng tính năng tự động hoàn thành, an toàn kiểu dữ liệu và trải nghiệm phát triển được cải thiện khi sử dụng service Visual Testing.
 
-### Bước 1: Thêm định nghĩa kiểu
+### Bước 1: Thêm định nghĩa kiểu {#step-1-add-type-definitions}
 Để đảm bảo TypeScript nhận diện được các kiểu của module, hãy thêm mục sau vào trường types trong tsconfig.json của bạn:
 
 ```json
@@ -328,7 +328,7 @@ Module này bao gồm hỗ trợ TypeScript, cho phép bạn tận dụng tính 
 }
 ```
 
-### Bước 2: Bật an toàn kiểu cho tùy chọn service
+### Bước 2: Bật an toàn kiểu cho tùy chọn service {#step-2-enable-type-safety-for-service-options}
 Để áp dụng kiểm tra kiểu cho các tùy chọn service, hãy cập nhật cấu hình WebdriverIO của bạn:
 
 ```ts
@@ -357,23 +357,23 @@ export const config = {
 };
 ```
 
-## Yêu cầu hệ thống
+## Yêu cầu hệ thống {#system-requirements}
 
-### Phiên bản 10 trở lên (hiện tại)
+### Phiên bản 10 trở lên (hiện tại) {#version-10-and-up-current}
 
 Đối với phiên bản 10 trở lên, module này không có phụ thuộc hệ thống bổ sung nào ngoài các [yêu cầu chung của dự án](/docs/gettingstarted#system-requirements). Nó sử dụng [Pixelmatch](https://github.com/mapbox/pixelmatch) để so sánh hình ảnh theo cảm nhận thị giác và [fast-png](https://github.com/image-js/fast-png) để mã hóa/giải mã hình ảnh. Cả hai đều là JavaScript thuần túy, không có phụ thuộc native.
 
 Phiên bản 11 yêu cầu WebdriverIO v10 và Node.js 22.23.4+, 24.22.1+ hoặc 26.12.1+. Phiên bản 10 hoạt động với WebdriverIO v9 (9.29.1 trở lên) và v10.
 
-### Phiên bản 5 đến 9 (cũ)
+### Phiên bản 5 đến 9 (cũ) {#version-5-to-9-legacy}
 
 Các phiên bản 5 đến 9 sử dụng [Jimp](https://github.com/jimp-dev/jimp), một thư viện xử lý hình ảnh cho Node được viết hoàn toàn bằng JavaScript, không có phụ thuộc native. Không yêu cầu phụ thuộc hệ thống bổ sung nào.
 
-### Phiên bản 4 trở xuống
+### Phiên bản 4 trở xuống {#version-4-and-lower}
 
 Đối với phiên bản 4 trở xuống, module này dựa vào [Canvas](https://github.com/Automattic/node-canvas), một triển khai canvas cho Node.js. Canvas phụ thuộc vào [Cairo](https://cairographics.org/).
 
-#### Chi tiết cài đặt
+#### Chi tiết cài đặt {#installation-details}
 
 Theo mặc định, các tệp nhị phân cho macOS, Linux và Windows sẽ được tải xuống trong quá trình `npm install` của dự án. Nếu bạn không có hệ điều hành hoặc kiến trúc bộ xử lý được hỗ trợ, module sẽ được biên dịch trên hệ thống của bạn. Điều này yêu cầu một số phụ thuộc, bao gồm Cairo và Pango.
 

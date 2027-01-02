@@ -11,14 +11,14 @@ import TabItem from '@theme/TabItem';
 
 Com o serviço `cleanup-total` para [webdriver.io](https://webdriver.io/), você pode facilmente garantir uma limpeza adequada após cada teste. O serviço fornece uma maneira sistemática de marcar entidades para exclusão imediatamente após a criação. Isso é particularmente útil quando os testes envolvem a criação de estruturas complexas, como uma conta bancária com um plano de investimento e um depósito. Sem a limpeza adequada, tentar excluir a conta pode resultar em erros, como uma recusa devido à conta não estar vazia. No entanto, com o __cleanup-total__, as entidades são excluídas na ordem correta, garantindo que os testes limpem após si mesmos e não interfiram uns com os outros.
 
-## Instalação
+## Instalação {#installation}
 A maneira mais fácil de instalar este módulo como uma (dev-)dependência é usando o seguinte comando:
 
 ```
 npm install wdio-cleanuptotal-service --save-dev
 ```
 
-## Uso
+## Uso {#usage}
 
 Adicione wdio-cleanuptotal-service ao seu `wdio.conf.ts`:
 
@@ -55,7 +55,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## Uso em teste
+## Uso em teste {#usage-in-test}
 
 Você pode importar o serviço __cleanuptotal__ onde for necessário, seja no seu arquivo de teste ou em qualquer outra classe.
 
@@ -90,10 +90,10 @@ it("should keep things tidy", () => {
 // Observe que o código de limpeza real será executado após a conclusão do teste
 ```
 
-## Suporte a Typescript
+## Suporte a Typescript {#typescript-support}
 
 Typescript é suportado para este plugin.
 
-## Suporte
+## Suporte {#support}
 
 Para suporte e sugestões, sinta-se à vontade para entrar em contato comigo em [tzur.paldi@outlook.com](https://github.com/tzurp/cleanup-total/blob/master/mailto:tzur.paldi@outlook.com).

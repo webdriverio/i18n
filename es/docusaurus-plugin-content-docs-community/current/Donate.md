@@ -9,11 +9,11 @@ Por favor, visita nuestra [página de OpenCollective](https://opencollective.com
 
 Gracias a todos los que donarán o han donado dinero al colectivo y, por lo tanto, han apoyado el proyecto y a todos los que contribuyeron a él. Realmente significa mucho ❤️
 
-## Políticas de Gastos
+## Políticas de Gastos {#expense-policies}
 
 Queremos ser transparentes en la forma en que aceptamos gastos para el colectivo. Todos deberían ser elegibles para participar y enviar gastos por el desarrollo de ciertas funcionalidades. También queremos retribuir a la comunidad permitiendo que los gastos de eventos sean cubiertos. Los siguientes tipos de gastos pueden ser elegibles para ser reembolsados por el colectivo:
 
-### Gastos de Eventos
+### Gastos de Eventos {#event-expenses}
 
 Si organizas un evento que tiene un ponente hablando sobre el uso de WebdriverIO y sus características, puedes presentar gastos de hasta __$100__. Los requisitos de reembolso para gastos de eventos incluyen:
 
@@ -22,7 +22,7 @@ Si organizas un evento que tiene un ponente hablando sobre el uso de WebdriverIO
 - Debes usar los fondos para gastos calificados del evento como comida, bebida, alquiler de sala o equipo.
 - Debes presentar recibos con tu solicitud de reembolso.
 
-### Gastos de Desarrollo
+### Gastos de Desarrollo {#development-expenses}
 
 Si has realizado trabajo de desarrollo en cualquiera de los repositorios dentro de la organización GitHub de WebdriverIO, puedes reembolsar hasta __$1000__ si se cumplen los siguientes requisitos:
 
@@ -34,7 +34,7 @@ Si has realizado trabajo de desarrollo en cualquiera de los repositorios dentro 
 - Debes reclamar un issue [`Expensable 💸`](https://github.com/webdriverio/webdriverio/labels/Expensable%20%F0%9F%92%B8) comentando en el hilo del issue para asegurar que nadie más esté trabajando en el mismo issue.
 - Cualquier persona que contribuya a WebdriverIO es elegible para presentar gastos por su trabajo si las características implementadas o correcciones de errores no son objetivos de un trabajo comercial.
 
-### Gastos de Viaje
+### Gastos de Viaje {#travel-expenses}
 
 Si eres miembro del [equipo del Comité Directivo Técnico](https://github.com/webdriverio/webdriverio/blob/main/AUTHORS.md#tsc-technical-steering-committee), eres elegible para presentar gastos de vuelos y alojamiento en hotel para viajes a conferencias o meetups como parte de una presentación sobre WebdriverIO, no pagada por el evento mismo o una empresa. Puedes presentar gastos de hasta $500. Los requisitos de reembolso para gastos de viaje incluyen:
 

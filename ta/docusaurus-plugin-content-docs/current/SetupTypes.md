@@ -6,7 +6,7 @@ description: "மூல protocol bindings முதல் standalone mode மற
 
 WebdriverIO-வைப் பல்வேறு நோக்கங்களுக்காகப் பயன்படுத்தலாம். இது WebDriver protocol API-ஐச் செயல்படுத்துகிறது மற்றும் ஒரு உலாவியைத் தானியங்கு முறையில் இயக்க முடியும். இந்த framework எந்தவொரு சூழலிலும், எந்த வகையான பணிக்கும் வேலை செய்யும்படி வடிவமைக்கப்பட்டுள்ளது. இது எந்த மூன்றாம் தரப்பு frameworks-ஐயும் சார்ந்திருக்கவில்லை, இயங்குவதற்கு Node.js மட்டுமே தேவை.
 
-## Protocol Bindings
+## Protocol Bindings {#protocol-bindings}
 
 WebDriver protocol உடனான அடிப்படை தொடர்புகளுக்கு, WebdriverIO [`webdriver`](https://www.npmjs.com/package/webdriver) NPM package-ஐ அடிப்படையாகக் கொண்ட தனது சொந்த protocol bindings-ஐப் பயன்படுத்துகிறது:
 
@@ -22,7 +22,7 @@ Instance-க்குப் பயன்படுத்தப்படும் 
 
 [WebdriverIO DevTools](/docs/devtools) ஒரு automation protocol அல்ல. இது ஒரு run-ஐ நேரலையில் பார்ப்பதற்கும், பின்னர் traces-ஐ மீண்டும் இயக்கிப் பார்ப்பதற்குமான debugging UI ஆகும்.
 
-## Standalone Mode
+## Standalone Mode {#standalone-mode}
 
 WebDriver protocol உடனான தொடர்பை எளிதாக்க, `webdriverio` package ஆனது protocol-இன் மேல் பல்வேறு commands-ஐயும் (எ.கா. [`dragAndDrop`](api/element/dragAndDrop) command), [smart selectors](selectors) அல்லது [auto-waits](autowait) போன்ற முக்கிய கருத்துகளையும் செயல்படுத்துகிறது. மேலே உள்ள எடுத்துக்காட்டை இவ்வாறு எளிமைப்படுத்தலாம்:
 
@@ -36,7 +36,7 @@ Standalone mode-இல் WebdriverIO-வைப் பயன்படுத்�
 
 `webdriverio` package interfaces பற்றிய கூடுதல் தகவலுக்கு, [Modules API](/docs/api/modules)-ஐப் பார்க்கவும்.
 
-## WDIO Testrunner
+## WDIO Testrunner {#the-wdio-testrunner}
 
 இருப்பினும், WebdriverIO-வின் முக்கிய நோக்கம் பெரிய அளவிலான end-to-end testing ஆகும். எனவே, படிக்கவும் பராமரிக்கவும் எளிதான நம்பகமான test suite-ஐ உருவாக்க உதவும் ஒரு test runner-ஐ நாங்கள் செயல்படுத்தியுள்ளோம்.
 

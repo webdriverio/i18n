@@ -10,17 +10,17 @@ custom_edit_url: https://github.com/stsvilik/wdio-docker-service/edit/master/REA
 این سرویس برای استفاده با [WebdriverIO](http://webdriver.io/) در نظر گرفته شده است و به اجرای تست‌های عملکردی/یکپارچگی 
 با استفاده از برنامه‌های کانتینری کمک می‌کند. این سرویس از [Docker](https://www.docker.com/) محبوب (که جداگانه نصب می‌شود) برای اجرای کانتینرها استفاده می‌کند.
 
-## چرا از آن استفاده کنیم؟
+## چرا از آن استفاده کنیم؟ {#why-use-it}
 در حالت ایده‌آل، تست‌های شما در انواع مختلفی از خط لوله CI/CD اجرا می‌شوند که اغلب در آنها مرورگرهای "واقعی" و سایر منابعی که
 برنامه شما به آنها وابسته است وجود ندارد. با ظهور Docker، تقریباً تمام وابستگی‌های لازم برنامه می‌توانند در کانتینر قرار گیرند.
 با این سرویس می‌توانید کانتینر برنامه خود یا [docker-selenium](https://github.com/SeleniumHQ/docker-selenium) را در CI و در انزوای کامل 
 اجرا کنید (با فرض اینکه CI می‌تواند Docker را به عنوان یک وابستگی نصب کند). همین امر می‌تواند برای توسعه محلی نیز صدق کند اگر برنامه شما نیاز به سطحی
 از انزوا از سیستم عامل اصلی شما داشته باشد.
 
-## چگونه کار می‌کند
+## چگونه کار می‌کند {#how-it-works}
 سرویس یک تصویر docker موجود را اجرا می‌کند و هنگامی که آماده شد، تست‌های WebdriverIO را شروع می‌کند که باید در برابر برنامه کانتینری شما اجرا شوند.
 
-## نصب
+## نصب {#installation}
 
 اجرا کنید:
 
@@ -30,7 +30,7 @@ npm install wdio-docker-service --save-dev
 
 دستورالعمل‌های نحوه نصب WebdriverIO را می‌توانید [اینجا](https://webdriver.io/docs/gettingstarted) پیدا کنید.
 
-## پیکربندی
+## پیکربندی {#configuration}
 به طور پیش‌فرض، Google Chrome، Firefox و PhantomJS زمانی که روی سیستم میزبان نصب شده باشند در دسترس هستند.
 برای استفاده از سرویس، باید `docker` را به آرایه سرویس خود اضافه کنید:
 
@@ -43,9 +43,9 @@ exports.config = {
 };
 ```
 
-## گزینه‌ها
+## گزینه‌ها {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 گزینه‌های مختلف مورد نیاز برای اجرای کانتینر docker
 
 نوع: `Object`
@@ -69,14 +69,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 برچسب نام کانتینر Docker. می‌تواند محلی یا از Docker HUB باشد.
 
 نوع: `String`
 
 الزامی: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 پیکربندی که آمادگی کانتینرهای شما را قبل از شروع تست‌ها بررسی می‌کند. معمولاً این یک آدرس localhost خواهد بود.
 اگر healthCheck پیکربندی نشده باشد، Webdriver بلافاصله پس از شروع کانتینر Docker، اجرای تست‌ها را شروع می‌کند، که
 ممکن است با توجه به اینکه راه‌اندازی سرویس وب در داخل کانتینر Docker زمان می‌برد، خیلی زود باشد.
@@ -102,7 +102,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 نقشه گزینه‌های استفاده شده توسط دستور `docker run`. برای جزئیات بیشتر در مورد دستور `run` [اینجا](https://docs.docker.com/edge/engine/reference/commandline/run/) کلیک کنید.
 
 هر گزینه تک‌حرفی به `-[option]` تبدیل می‌شود (مثلاً `d: true` -> `-d`). 
@@ -125,25 +125,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 هر آرگومانی که ممکن است بخواهید به کانتینر منتقل کنید. مطابق با `[ARG...]` در Docker run CLI است.
 
 نوع: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 هر دستوری که ممکن است بخواهید به کانتینر منتقل کنید. مطابق با `[COMMAND]` در Docker run CLI است.
 
 نوع: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 یک متد بازگشتی که وقتی برنامه Docker آماده باشد فراخوانی می‌شود. آمادگی با توانایی پینگ کردن آدرس `healthCheck` تعیین می‌شود.
 
 نوع: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 مسیری که لاگ‌های کانتینر docker باید در آن ذخیره شوند
 
 نوع: `String`
 
-## موارد استفاده از تست / دستورالعمل‌ها
+## موارد استفاده از تست / دستورالعمل‌ها {#testing-use-cases--recipes}
 لطفاً برای جزئیات بیشتر به [Wiki](https://github.com/stsvilik/wdio-docker-service/wiki) ما مراجعه کنید.

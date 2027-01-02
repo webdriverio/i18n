@@ -6,7 +6,7 @@ description: Configura Cursor, Claude Code, Copilot o qualsiasi altro coding age
 
 La maggior parte dei test WebdriverIO oggi viene scritta insieme a un coding agent. Questa pagina mostra come fornire a un agent le tre cose di cui ha bisogno per farlo bene: **documentazione aggiornata** (così scrive codice v10 invece di tirare a indovinare), **un modo per pilotare l'applicazione da testare** (così può esplorare la UI e verificare i selettori) e **esecuzioni dei test di cui è possibile fare il debug** (così può correggere autonomamente i test che falliscono).
 
-## 1. Fornisci la documentazione al tuo agent
+## 1. Fornisci la documentazione al tuo agent {#1-give-your-agent-the-documentation}
 
 Ogni pagina di questo sito è disponibile come Markdown pulito, senza navigazione, script o stili:
 
@@ -19,7 +19,7 @@ Ogni pagina di questo sito è disponibile come Markdown pulito, senza navigazion
 
 Ogni pagina della documentazione dispone inoltre di un menu **Copy page** con opzioni per copiare la pagina come Markdown o aprirla direttamente in ChatGPT, Claude o Cursor.
 
-### Server MCP della documentazione
+### Server MCP della documentazione {#docs-mcp-server}
 
 La documentazione è disponibile anche come server MCP remoto all'indirizzo `https://webdriver.io/mcp`. Fornisce a un agent tre strumenti: `search_docs` per trovare la pagina giusta, `get_page` per leggerla come Markdown e `list_sections` per caricare un'intera sezione in una volta. Aggiungilo accanto al server MCP di WebdriverIO descritto di seguito:
 
@@ -35,7 +35,7 @@ La documentazione è disponibile anche come server MCP remoto all'indirizzo `htt
 
 Per Claude Code, esegui `claude mcp add --transport http webdriverio-docs https://webdriver.io/mcp`.
 
-## Consenti al tuo agent di usare `wdio session`
+## Consenti al tuo agent di usare `wdio session` {#let-your-agent-use-wdio-session}
 
 [`wdio session`](/docs/session) mantiene attiva una sessione WebdriverIO tra un comando di shell e l'altro. Un agent può aprire un browser, un telefono o un'app desktop, acquisire uno snapshot di ciò che è sullo schermo, agire sui ref ed esportare come test i passaggi che hanno funzionato. Questo è il modo predefinito per pilotare un'app da un coding agent. Il [server MCP](/docs/mcp) nella sezione successiva è l'alternativa quando l'agent deve chiamare strumenti invece della shell.
 
@@ -55,14 +55,14 @@ npm init wdio@latest . -- --yes --typescript --framework mocha --browsers chrome
 
 `npm init wdio@latest -- --help` elenca tutti i flag e i relativi valori. Vedi [Rispondere al wizard con i flag](/docs/gettingstarted#answer-the-wizard-with-flags). La sezione [WebdriverIO Session](/docs/session) tratta target, snapshot, `exec`, esportazione e debug. Riferimento dei comandi: [comandi di wdio session](/docs/session-commands).
 
-### Aggiungi la documentazione al tuo agent
+### Aggiungi la documentazione al tuo agent {#add-the-docs-to-your-agent}
 
 Per rendere la documentazione disponibile in ogni chat, aggiungi l'indice al tuo agent:
 
 - **Cursor**: aggiungi `https://webdriver.io/llms.txt` come documentazione personalizzata nelle impostazioni di Cursor (_Indexing & Docs_), quindi fai riferimento ad essa in chat con `@` e il nome che le hai assegnato.
 - **Claude Code / Codex / altri agent CLI**: aggiungi il link al file `AGENTS.md` o `CLAUDE.md` del tuo progetto (vedi [regole di progetto](#3-add-project-rules) più sotto). Gli agent recuperano le pagine di cui hanno bisogno su richiesta.
 
-## 2. Consenti al tuo agent di pilotare il browser o l'app
+## 2. Consenti al tuo agent di pilotare il browser o l'app {#2-let-your-agent-drive-the-browser-or-app}
 
 Il [server MCP di WebdriverIO](/docs/mcp) (`@wdio/mcp`) consente a un agent di aprire browser (Chrome, Firefox, Edge, Safari), app mobili native e ibride (tramite Appium) e dispositivi cloud, ispezionare l'albero di accessibilità, fare clic, digitare e acquisire screenshot. Gli agent lo utilizzano per esplorare una pagina prima di scrivere un test, per trovare selettori robusti e per riprodurre un errore passo dopo passo.
 
@@ -87,7 +87,7 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 
 Consulta la [configurazione MCP](/docs/mcp/configuration) per le opzioni di sessione e [Cloud Providers](/docs/mcp/cloud-providers) per eseguire su BrowserStack, Sauce Labs, TestMu AI o TestingBot.
 
-## 3. Aggiungi regole di progetto
+## 3. Aggiungi regole di progetto {#3-add-project-rules}
 
 Gli agent seguono le convenzioni di un progetto in modo molto più affidabile quando sono messe per iscritto. Aggiungi una sezione come la seguente al file `AGENTS.md` (o `CLAUDE.md`, `.cursor/rules`) del tuo progetto di test e adatta percorsi e comandi:
 
@@ -108,7 +108,7 @@ Gli agent seguono le convenzioni di un progetto in modo molto più affidabile qu
 
 Le regole sopra riportate riflettono le raccomandazioni presenti in [Best Practices](/docs/bestpractices), [Selettori](/docs/selectors) e [Auto-waiting](/docs/autowait).
 
-## 4. Consenti all'agent di fare il debug dei test che falliscono
+## 4. Consenti all'agent di fare il debug dei test che falliscono {#4-let-the-agent-debug-failing-tests}
 
 Il servizio [WebdriverIO DevTools](/docs/devtools) può registrare una **trace** di ogni esecuzione: un artefatto portabile con una trascrizione Markdown passo dopo passo, screenshot, snapshot dell'albero di accessibilità e log di rete per ogni azione. Questo fornisce a un agent le stesse informazioni che un essere umano ottiene osservando il test, senza bisogno di una finestra del browser.
 
@@ -135,14 +135,14 @@ export const config: WebdriverIO.Config = {
 
 Dopo un'esecuzione, le trace vengono scritte in `test-results/`. Indirizza il tuo agent alla cartella del test che fallisce e chiedigli di leggere prima `transcript.md`. Consulta [Trace Mode](/docs/devtools/wdio/trace-mode) per tutte le opzioni, incluse granularità e conservazione.
 
-## Flusso di lavoro consigliato
+## Flusso di lavoro consigliato {#recommended-workflow}
 
 1. Chiedi all'agent di esplorare la funzionalità da testare con il server MCP e di proporre dei selettori.
 2. Lascia che scriva la spec e il page object seguendo le regole del tuo progetto, recuperando le pagine della documentazione di WebdriverIO secondo necessità.
 3. Fagli eseguire la singola spec con `--spec` e iterare finché non passa.
 4. Se un test fallisce in CI, fornisci all'agent la trace di quel test e lascia che corregga il test o segnali il bug.
 
-## Prossimi passi
+## Prossimi passi {#next-steps}
 
 - [Per iniziare](/docs/gettingstarted) - crea un progetto con `npm init wdio@latest`
 - [WebdriverIO MCP](/docs/mcp) - tutti gli strumenti forniti dal server MCP

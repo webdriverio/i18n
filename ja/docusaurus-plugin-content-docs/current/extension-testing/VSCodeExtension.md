@@ -13,7 +13,7 @@ WebdriverIOを使用すると、[VS Code](https://code.visualstudio.com/)拡張�
 - 🌐 または、Web拡張機能のテスト用に、任意のブラウザからアクセスできるようサーバーからVSCodeを提供
 - 📔 VSCodeのバージョンに一致するロケーターを持つページオブジェクトのブートストラップ
 
-## はじめに
+## はじめに {#getting-started}
 
 新しいWebdriverIOプロジェクトを開始するには、次を実行します：
 
@@ -23,7 +23,7 @@ npm create wdio@latest ./
 
 インストールウィザードがプロセスをガイドします。どのような種類のテストを行いたいかを尋ねられたら、_"VS Code Extension Testing"_ を選択してください。その後は、デフォルトのままにするか、好みに応じて変更してください。
 
-## 設定例
+## 設定例 {#example-configuration}
 
 サービスを使用するには、サービスのリストに`vscode`を追加し、必要に応じて設定オブジェクトを続けて指定します。これにより、WebdriverIOは指定されたVSCodeバイナリと適切なバージョンのChromedriverをダウンロードします：
 
@@ -72,7 +72,7 @@ export const config = {
 
 _注意：_ Web拡張機能をテストする場合、`browserVersion`として選択できるのは`stable`または`insiders`のみです。
 
-### TypeScriptのセットアップ
+### TypeScriptのセットアップ {#typescript-setup}
 
 `tsconfig.json`で、typesのリストに`wdio-vscode-service`を必ず追加してください：
 
@@ -92,7 +92,7 @@ _注意：_ Web拡張機能をテストする場合、`browserVersion`として�
 }
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 その後、`getWorkbench`メソッドを使用して、目的のVSCodeバージョンに一致するロケーターのページオブジェクトにアクセスできます：
 
@@ -108,7 +108,7 @@ describe('WDIO VSCode Service', () => {
 
 そこから、適切なページオブジェクトメソッドを使用してすべてのページオブジェクトにアクセスできます。利用可能なすべてのページオブジェクトとそのメソッドの詳細については、[ページオブジェクトのドキュメント](https://webdriverio-community.github.io/wdio-vscode-service/)を参照してください。
 
-### VSCode APIへのアクセス
+### VSCode APIへのアクセス {#accessing-vscode-apis}
 
 [VSCode API](https://code.visualstudio.com/api/references/vscode-api)を通じて特定の自動化を実行したい場合は、カスタムの`executeWorkbench`コマンドを使用してリモートコマンドを実行することで実現できます。このコマンドを使用すると、テストからVSCode環境内でコードをリモート実行でき、VSCode APIにアクセスできます。関数には任意のパラメータを渡すことができ、それらは関数内に伝播されます。`vscode`オブジェクトは常に最初の引数として渡され、その後に外側の関数のパラメータが続きます。コールバックはリモートで実行されるため、関数スコープ外の変数にはアクセスできないことに注意してください。以下に例を示します：
 
@@ -124,7 +124,7 @@ console.log(await notifs[0].getMessage()) // 出力: "I am an API call!"
 
 ページオブジェクトの完全なドキュメントについては、[ドキュメント](https://webdriverio-community.github.io/wdio-vscode-service/modules.html)をご確認ください。さまざまな使用例は、この[プロジェクトのテストスイート](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs)で確認できます。
 
-## 詳細情報
+## 詳細情報 {#more-information}
 
 [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service)の設定方法やカスタムページオブジェクトの作成方法については、[サービスのドキュメント](/docs/wdio-vscode-service)で詳しく学ぶことができます。また、[Christian Bromann](https://twitter.com/bromann)による[_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU)のトークもご覧いただけます：
 

@@ -6,26 +6,26 @@ description: "Wspieraj finansowo WebdriverIO jako firma lub osoba prywatna za po
 
 WebdriverIO, projekt open source na licencji MIT, jest dostępny do użytku bezpłatnie. Utrzymanie tego rozległego ekosystemu, a także rozwój innowacyjnych funkcji, jest możliwe dzięki hojnemu wsparciu finansowemu naszych sponsorów, którzy w znacznym stopniu przyczyniają się do utrzymania i ciągłego rozwoju projektu.
 
-## Jak zostać sponsorem​
+## Jak zostać sponsorem​ {#how-to-sponsor}
 Sponsorowanie jest możliwe za pośrednictwem [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) lub [OpenCollective](https://opencollective.com/webdriverio). Faktury można uzyskać poprzez system płatności GitHub. Akceptujemy zarówno comiesięczne sponsorowanie cykliczne, jak i jednorazowe darowizny. Sponsorzy cykliczni mają prawo do umieszczenia logo zgodnie z opisem w sekcji Poziomy sponsorowania.
 
 Jeśli masz pytania dotyczące poziomów, kwestii płatności lub danych o ekspozycji sponsorów, skontaktuj się z nami pod adresem [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
 Możesz również odwiedzić [Swag Store](https://shop.webdriver.io/) WebdriverIO, w którym cały dochód z zakupów zostanie przeznaczony na rozwój projektu.
 
-## Sponsorowanie WebdriverIO jako firma​
+## Sponsorowanie WebdriverIO jako firma​ {#sponsoring-webdriverio-as-a-business}
 Sponsorowanie WebdriverIO zapewnia świetną ekspozycję na naszej stronie internetowej (ponad 60 tys. wyświetleń stron miesięcznie) oraz w plikach README projektów na GitHubie. Ponadto wspieranie OSS poprawia reputację Twojej marki, co jest ważnym atutem dla każdej firmy współpracującej z programistami.
 
 Jeśli używasz WebdriverIO do testowania produktu generującego przychody, sponsorowanie rozwoju WebdriverIO ma sens biznesowy: gwarantuje, że projekt, na którym opiera się Twój produkt, pozostaje w dobrej kondycji i jest aktywnie utrzymywany. Ekspozycja i pozytywny wizerunek marki w społeczności WebdriverIO ułatwiają również przyciąganie i rekrutację programistów oraz inżynierów QA z doświadczeniem w WebdriverIO.
 
 __Uwaga:__ Nie przyjmujemy darowizn od serwisów hazardowych, firm piszących prace na zlecenie, ugrupowań politycznych, grup szerzących nienawiść, serwisów z treściami dla dorosłych ani żadnych innych organizacji, które naszym zdaniem nie przyczyniają się do dobra projektu. Nie oferujemy reklam — jesteśmy projektem open source, który szuka wsparcia finansowego od swoich użytkowników.
 
-## Sponsorowanie WebdriverIO jako osoba prywatna​
+## Sponsorowanie WebdriverIO jako osoba prywatna​ {#sponsoring-webdriverio-as-an-individual}
 Jeśli jesteś użytkownikiem indywidualnym i doceniasz produktywność, jaką daje korzystanie z WebdriverIO, rozważ darowiznę w dowód uznania — na przykład stawiając nam od czasu do czasu kawę. Wielu członków naszego zespołu przyjmuje sponsorowanie i darowizny za pośrednictwem GitHub Sponsors.
 
 Możesz też spróbować przekonać swojego pracodawcę, aby sponsorował WebdriverIO jako firma. Może to nie być łatwe, ale sponsorowanie biznesowe zazwyczaj ma znacznie większy wpływ na stabilność projektów OSS niż indywidualne darowizny, więc jeśli Ci się uda, pomożesz nam znacznie bardziej.
 
-## Korzyści poszczególnych poziomów​
+## Korzyści poszczególnych poziomów​ {#tier-benefits}
 
 - __<TierIcon tier="premium" /> Premium (1000 USD/mies. lub więcej):__
   - Ograniczony do dwóch sponsorów na całym świecie
@@ -45,7 +45,7 @@ Możesz też spróbować przekonać swojego pracodawcę, aby sponsorował Webdri
 - __<TierIcon tier="individual" /> Individual Backer (5 USD / mies.):__
   - Imię i nazwisko wymienione w pliku [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) repozytorium [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 
-## Obecni sponsorzy
+## Obecni sponsorzy {#current-sponsors}
 
 ### Premium <TierIcon tier="premium" /> {#premium}
 

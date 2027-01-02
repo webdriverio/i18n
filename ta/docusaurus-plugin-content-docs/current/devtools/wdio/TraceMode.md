@@ -8,7 +8,7 @@ description: "DevTools டிரேஸ் பயன்முறை மூலம�
 
 டிரேஸ் பயன்முறையும் **live பயன்முறையும் ஒன்றையொன்று விலக்குபவை**. ஒவ்வொரு session-க்கும் ஒன்றை மட்டும் தேர்வுசெய்யுங்கள். ஊடாடும் முறையில் debug செய்யும் மனிதர்களுக்கு live பொருத்தமானது. ஓட்டங்களை ஒப்பிடும் agents அல்லது கலைப்பொருட்களைச் சேகரிக்கும் CI bots-க்கு trace பொருத்தமானது.
 
-## இயக்குதல்
+## இயக்குதல் {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Selenium மற்றும் Nightwatch-உம் இதே டிரேஸ் pipeline-ஐக் கொண்டுள்ளன. framework-க்குரிய இயக்கும் தொடரியலுக்கு அவற்றின் adapter பக்கங்களைப் பார்க்கவும்: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## கலைப்பொருளுக்குள் என்ன உள்ளது
+## கலைப்பொருளுக்குள் என்ன உள்ளது {#whats-inside-the-artifact}
 
 | கோப்பு | உள்ளடக்கம் |
 |---|---|
@@ -53,7 +53,7 @@ Selenium மற்றும் Nightwatch-உம் இதே டிரேஸ்
 | `resources/<sha1>` | Network response bodies, மற்றும் பக்கங்கள் பயன்படுத்திய stylesheets, fonts ([`traceResources`](#stylesheets-and-fonts-traceresources) பார்க்கவும்). உள்ளடக்கத்தின் அடிப்படையில் முகவரியிடப்படும் |
 | `page-resources.ndjson` | சேமிக்கப்பட்ட stylesheets மற்றும் fonts-இன் அட்டவணை, ஒவ்வொரு URL-க்கும் ஒரு வரி. எதுவும் சேமிக்கப்படாவிட்டால் இந்தக் கோப்பு இருக்காது |
 
-### எது "action" ஆகக் கணக்கிடப்படுகிறது
+### எது "action" ஆகக் கணக்கிடப்படுகிறது {#what-counts-as-an-action}
 
 Commands டிரேஸ் பதிவுகளை உருவாக்கும் முன் ஒரு allow-list மூலம் வடிகட்டப்படுகின்றன. டிரேஸில் இடம்பெறும் உதாரணங்கள்:
 
@@ -64,13 +64,13 @@ Commands டிரேஸ் பதிவுகளை உருவாக்கு
 
 சில commands வேண்டுமென்றே விலக்கப்படுகின்றன: Locator resolution (`$`, `$$`, `findElement(s)`), Selenium-இன் `executeScript` polling, மற்றும் `setValue` உள்ளுக்குள் இயக்கும் `clearValue`. இவை பயனர் நோக்கத்தைப் பிரதிபலிப்பதில்லை, மேலும் timeline-இல் தேவையற்ற இரைச்சலைச் சேர்க்கும். பின்வருபவை டிரேஸில் தோன்றும்: வெளிப்படையான waits (`waitFor*`, `waitUntil`, Nightwatch `waitForElement*`, Selenium `driver.wait`, Python `WebDriverWait`; [Waits](#waits) பார்க்கவும்), element reads (`getText`, `isDisplayed`, …), `getTitle` போன்ற page reads, மற்றும் `execute`. allow-list என்பது [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts)-இல் உள்ள `ACTION_MAP` ஆகும்.
 
-### எந்த actions பக்கத்தைப் பதிவுசெய்கின்றன
+### எந்த actions பக்கத்தைப் பதிவுசெய்கின்றன {#which-actions-capture-the-page}
 
 டிரேஸ் பயன்முறையில் ஒரு action வரிசை பக்கத்தின் ஒரு பதிவைக் கொண்டிருக்கும். அதில் screenshot, accessibility tree, element பட்டியல் ஆகியவை இருக்கும். native app-இல் page source-உம் சேரும். ஒவ்வொரு பதிவும் driver வழியாகப் பக்கத்தைப் படிக்க வேண்டியிருப்பதால் நேரம் செலவாகிறது. எனவே ஒவ்வொரு adapter-உம் பக்கத்தை மாற்றக்கூடிய commands-க்கு மட்டுமே பதிவை எடுக்கிறது. Reads, waits (`getText`, `isDisplayed`, `waitForDisplayed`, …) மற்றும் assertions பதிவு எதையும் எடுப்பதில்லை. அவற்றின் வரிசைகள் டிரேஸில் தோன்றும், ஆனால் கடைசியாகப் பதிவு எடுத்த command-இன் பதிவையே காட்டும். ஒவ்வொரு சோதனையின் முதல் டிரேஸ் செய்யப்பட்ட command, அது ஒரு read ஆக இருந்தாலும், பதிவுசெய்யப்படுகிறது. இதனால் read உடன் தொடங்கும் சோதனைக்கும் காட்ட ஒரு frame இருக்கும் (Nightwatch-இன் `describe`/`it` interface-இல், ஒவ்வொரு module-இன் முதல் command).
 
 Selenium, Nightwatch மற்றும் Python மற்ற எல்லா commands-ஐயும் பதிவுசெய்கின்றன. allow-list-இல் இல்லாமலேயே navigate செய்யக்கூடியவையும் (`executeScript`, `actions`, Nightwatch `submitForm`) இதில் அடங்கும். ஒரு சோதனையின் கடைசிப் பதிவுக்குப் பின் reads இருந்தால், சோதனையின் முடிவில் இன்னும் ஒரு பதிவையும் எடுக்கின்றன. இதனால் navigate செய்யும் ஒரு click-க்குப் பின் வரும் reads, அந்த click அழைத்துச் சென்ற பக்கத்தைக் காட்டும்.
 
-### Waits
+### Waits {#waits}
 
 சோதனையில் எழுதப்பட்ட ஒரு wait ஒரே வரிசையாகத் தோன்றும். அது எதற்காகக் காத்திருந்ததோ அதன் பெயரைப் பெறும்: element locator மீதான wait-க்கு அதன் selector உடன் `Element.waitForExist`, ஒரு element-இன் தெரிநிலை மீதான wait-க்கு `Element.waitForDisplayed`, வேறு எந்த நிபந்தனை மீதான wait-க்கும் `Browser.waitForFunction`. wait தொடங்கியவுடனே வரிசை தோன்றி, அது முடியும்போது புதுப்பிக்கப்படுகிறது. எனவே live dashboard ஒரு நீண்ட wait-ஐ அது முடிந்த பிறகு மட்டும் பட்டியலிடாமல், இயங்கிக்கொண்டிருப்பதாகக் காட்டுகிறது. timeout ஆகும் wait, timeout விவரத்துடன் தோல்வியடைந்த வரிசையாக Actions பட்டியல், Errors tab மற்றும் டிரேஸில் தோன்றும்.
 
@@ -87,7 +87,7 @@ wait வெற்றி பெறுவதற்கு முன் தோல்
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated` என்பது அதன் locator மீதான `waitForElementLocated` (`Element.waitForExist`). `until.elementIsVisible` என்பது `waitForElementVisible` (`Element.waitForDisplayed`). வேறு எந்த நிபந்தனையும் `wait` (`Browser.waitForFunction`), நிபந்தனையின் விளக்கத்துடன் குறிக்கப்படும். | நிபந்தனை இயக்கிய commands. ஒரு element wait-இன் `findElement(s)` polls live dashboard-இல் அடுக்கப்படும், ஆனால் மற்ற எல்லா locator lookups போலவே டிரேஸிலிருந்து விலக்கப்படும். |
 | Selenium (Python) | `WebDriverWait(...).until(...)` மற்றும் `until_not(...)`. `EC.presence_of_element_located` என்பது `waitForElementLocated` (`Element.waitForExist`). `EC.visibility_of_element_located` என்பது `waitForElementVisible` (`Element.waitForDisplayed`). ஒவ்வொரு `until_not` உட்பட வேறு எந்த நிபந்தனையும் `wait` (`Browser.waitForFunction`), நிபந்தனையுடன் குறிக்கப்படும் (ஒரு `expected_conditions` நிபந்தனை அதன் பெயர் மற்றும் arguments மூலம் குறிக்கப்படும்). | JavaScript-இல் உள்ளது போலவே. |
 
-## வெளியீட்டு வடிவம் — `traceFormat`
+## வெளியீட்டு வடிவம் — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -101,7 +101,7 @@ wait வெற்றி பெறுவதற்கு முன் தோல்
 
 `zip` கோப்பு first-party [`show-trace` player](/docs/devtools/trace-player) அல்லது trace.webdriver.io-இல் உள்ள [hosted player](/docs/devtools/trace-player#hosted-player)-இல் திறக்கும். `ndjson-directory` டிரேஸ் மற்ற இணக்கமான trace viewers-இல் திறக்கும். அதை `show-trace`-இல் திறக்க முதலில் zip செய்யவும்.
 
-## டிரேஸ் granularity — `traceGranularity`
+## டிரேஸ் granularity — `traceGranularity` {#trace-granularity--tracegranularity}
 
 ஒரு ஓட்டம் எத்தனை டிரேஸ் கலைப்பொருட்களை உருவாக்குகிறது என்பதை இது தீர்மானிக்கிறது:
 
@@ -122,7 +122,7 @@ wait வெற்றி பெறுவதற்கு முன் தோல்
 
 `npx show-trace test-results/` மூலம் முழு ஓட்டத்தையும் ஒரே நேரத்தில் திறக்கலாம். player ஒவ்வொரு சோதனையையும் அதன் முடிவுடன் பட்டியலிடும், தோல்விகள் முதலில் வரும் ([முழு ஓட்டத்தைத் திறத்தல்](/docs/devtools/trace-player#opening-a-whole-run) பார்க்கவும்).
 
-## Retention — `tracePolicy`
+## Retention — `tracePolicy` {#retention--tracepolicy}
 
 இயல்பாக ஒவ்வொரு டிரேஸும் வைக்கப்படுகிறது (`'on'`). முக்கியமானவற்றை மட்டும் வைக்க இதைப் பயன்படுத்துங்கள். இது `traceGranularity: 'test'` உடன் மிகவும் பொருத்தமானது:
 
@@ -147,7 +147,7 @@ wait வெற்றி பெறுவதற்கு முன் தோல்
 
 > retry-ஐக் கணக்கில் கொள்ளும் retention, **WebdriverIO** (mocha / cucumber) மற்றும் **Selenium** (mocha) ஆகியவற்றுக்கு முழுமையாகச் சரிபார்க்கப்பட்டுள்ளது. **Nightwatch**-இல் `retain-on-failure` வேலை செய்கிறது. ஆனால் மற்ற retry-ஐக் கணக்கில் கொள்ளும் policies அதற்குக் குறைகின்றன. காரணம், Nightwatch-இன் `--retries` ஒரு testcase-ஐ உள்ளுக்குள் மீண்டும் இயக்குகிறது, ஒவ்வொரு சோதனைக்குமான hooks-ஐ மீண்டும் இயக்குவதில்லை. WDIO-வின் process-களுக்கு இடையிலான `specFileRetries`-உம் (worker-வாரியான) ledger-க்கு வெளியே உள்ளது. விவரங்களுக்கு [Nightwatch adapter பக்கம்](/docs/devtools/nightwatch#trace-mode) பார்க்கவும்.
 
-## அடர்த்தியான filmstrip — `filmstrip`
+## அடர்த்தியான filmstrip — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **இயல்பாக** டிரேஸ் ஒரு **அடர்த்தியான, தொடர்ச்சியான** screencast-ஐப் பதிவுசெய்கிறது. இதனால் player ஒரு frame-இலிருந்து அடுத்த frame-க்குத் தாவாமல், மென்மையான playback-ஐ scrub செய்கிறது. அடர்த்தியான frames, action-வாரியான frames-உடன் (DOM snapshots கொண்டவை) சேர்ந்து இருக்கும். ஒவ்வொரு action-க்கும் ஒரு frame மட்டும் பதிவுசெய்ய `filmstrip: false` அமைக்கவும். இது தொடர்ச்சியான recorder இல்லாத சிறிய டிரேஸை உருவாக்கும்:
 
@@ -166,7 +166,7 @@ wait வெற்றி பெறுவதற்கு முன் தோல்
 
 `filmstrip` மூன்று adapters-இலும் (WebdriverIO / Selenium / Nightwatch) கிடைக்கிறது.
 
-## Stylesheets மற்றும் fonts: `traceResources`
+## Stylesheets மற்றும் fonts: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 இயல்பாக ஒரு டிரேஸ் அதன் பக்கங்கள் பயன்படுத்திய stylesheets மற்றும் fonts-ஐச் சேமிக்கிறது. player அவற்றைச் சோதிக்கப்படும் தளத்திலிருந்து ஏற்றாமல், archive-இலிருந்தே பயன்படுத்திப் பக்கத்தை replay செய்கிறது. எனவே தளம் மாறிய பிறகும், தளத்தை அணுக முடியாத ஒருவருக்கும் replay செய்யப்பட்ட பக்கம் ஒரே மாதிரியாகத் தோன்றும். படங்கள் இன்னும் தளத்திலிருந்தே ஏற்றப்படும்.
 
@@ -192,7 +192,7 @@ Python adapter-உம் இவற்றைச் சேமிக்கிறத
 - ஒரு network வரிசை உறுதியாக ஒரு read எனத் தெரிந்தால் மட்டுமே நீக்கப்படுகிறது. browser-இன் சொந்தத் தொடக்க நேரம் இல்லாத வரிசை, அல்லது browser ஒரு stylesheet அல்லது font ஏற்றமாகக் குறித்த வரிசை நீக்கப்படாது. எனவே ஒரு read எப்போதாவது இரண்டாவது வரிசையாகத் தோன்றலாம்.
 - native app-இல் document இல்லாததால் எதுவும் சேமிக்கப்படாது.
 
-## ஒவ்வொரு சோதனைக்குமான screenshot மற்றும் video — `screenshot` / `video`
+## ஒவ்வொரு சோதனைக்குமான screenshot மற்றும் video — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 `traceGranularity: 'test'`-இல் ஒவ்வொரு சோதனையும் ஒரு தனி screenshot மற்றும்/அல்லது அந்தச் சோதனைக்கான video பகுதியையும் உருவாக்கலாம். இது பழக்கமான screenshot/video-on-failure முறையைப் போலவே செயல்படுகிறது:
 
@@ -218,7 +218,7 @@ Python adapter-உம் இவற்றைச் சேமிக்கிறத
 
 > `screencast.enabled` என்பது தனியான **live-mode** தொடர்ச்சியான `.webm` பதிவு. டிரேஸ் பயன்முறையில் அது புறக்கணிக்கப்படுகிறது. டிரேஸ் பயன்முறையில் `filmstrip` (டிரேஸுக்குள் அடர்த்தியான frames) அல்லது சோதனை-வாரியான `video` பயன்படுத்தவும். screencast tuning fields (`quality`, `maxWidth`, `pollIntervalMs`, …) எந்த recorder இயங்கினாலும் அதற்குப் பொருந்தும்.
 
-## கலைப்பொருட்கள் manifest — `emitArtifactsManifest`
+## கலைப்பொருட்கள் manifest — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 டிரேஸின் அருகில் ஒரு `devtools-artifacts-<sessionId>.json` கோப்பை எழுதுகிறது. இது ஒரு பொதுவான அட்டவணை. reporters மற்றும் CI இதைப் பயன்படுத்தி உருவாக்கப்பட்ட கலைப்பொருட்களைக் கண்டறிகின்றன (ஒவ்வொரு trace / screenshot / video, மற்றும் ஒவ்வொரு சோதனையின் நிலை):
 
@@ -234,7 +234,7 @@ Python adapter-உம் இவற்றைச் சேமிக்கிறத
 
 manifest வடிவப் பதிப்பு 2 (`manifestVersion: 2`). கலைப்பொருள் பாதைகள் manifest-இன் கோப்பகத்தைச் சார்ந்தவை. எனவே கோப்பகத்தை நகர்த்தலாம். வேறொரு Windows drive-இல் உள்ள பாதை absolute ஆகவே இருக்கும். ஒரு சோதனையின் முடிவைத் தீர்மானித்த attempt `final: true` கொண்டிருக்கும். ஓட்டத்தின் working directory-க்குக் கீழ் உள்ள `specFile` அதைச் சார்ந்து சேமிக்கப்படுகிறது. அதற்கு வெளியே உள்ளது adapter புகாரளித்தபடியே இருக்கும், எனவே அது இன்னும் absolute ஆக இருக்கலாம். `TRACEPARENT` இல்லாதபோது, ஒரு சோதனையின் ஒவ்வொரு attempt-உம் `DEVTOOLS_RUN_ID` மற்றும் சோதனையின் uid-இலிருந்து பெறப்பட்ட ஒரே trace id-ஐப் பகிர்கிறது. Field வாரியான குறிப்பு: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Assertions — `captureAssertions`
+## Assertions — `captureAssertions` {#assertions--captureassertions}
 
 Assertions டிரேஸில் முதன்மை action வரிசைகளாகத் தோன்றுகின்றன (இயல்பாக இயக்கப்பட்டுள்ளது; விலக `captureAssertions: false` அமைக்கவும்):
 
@@ -246,7 +246,7 @@ Assertions டிரேஸில் முதன்மை action வரிசை
 
 ஒரு assertion வரிசை அது எந்த element பற்றியது என்பதைக் குறிப்பிடுகிறது. எனவே அதைத் தேர்ந்தெடுத்தால் snapshot-இல் அந்த element-ஐச் சுற்றி ஒரு பெட்டி தோன்றும். ஒரு `node:assert` அழைப்பு (அல்லது ஒரு Python `assert`) elements-ஐ அல்லாமல் மதிப்புகளை எடுக்கிறது. எனவே அதன் element, assert செய்யப்பட்ட மதிப்பு எங்கிருந்து படிக்கப்பட்டதோ அங்கிருந்து பெறப்படுகிறது. `assert.equal(await heading.getText(), 'Secure Area')` என்பது `heading`-இன் selector-ஐக் குறிப்பிடுகிறது. `getHTML` மற்றும் `getComputedRole` உட்பட வேறு எந்த element read-இலிருந்து வரும் மதிப்புக்கும் இது பொருந்தும். அதே சோதனையில் (அல்லது Cucumber scenario-வில்) முன்பு செய்யப்பட்ட read மட்டுமே கணக்கில் கொள்ளப்படும். title அல்லது URL போல, ஒரு element-இலிருந்து அல்லாமல் பக்கத்திலிருந்தே படிக்கப்பட்ட மதிப்பு எந்த element-ஐயும் குறிப்பிடாது, ஏதாவது ஒரு element-இன் உரை அதே மாதிரி இருந்தாலும் கூட. `assert.notEqual(await browser.getTitle(), 'Secure Area')` எதையும் பெட்டியிடாது. WebdriverIO-வின் `browser.getTitle()` தனியான ஒரு `Page.getTitle` வரிசை. `expect(browser).toHaveTitle(...)` அந்த read-உடன் இணைந்து ஒரே `expect.toHaveTitle` வரிசையாகத் தோன்றும்.
 
-## பதிவுச் செலவை அளவிடுதல்
+## பதிவுச் செலவை அளவிடுதல் {#measuring-capture-cost}
 
 டிரேஸ் பயன்முறை ஓட்டம் live ஓட்டத்தை விட மெதுவானது. காரணம், பதிவுசெய்யப்படும் ஒவ்வொரு action-க்கும் adapter driver வழியாகப் பக்கத்தைப் படிக்கிறது: url, title, accessibility tree, element பட்டியல் மற்றும் ஒரு screenshot. native app-இல் இந்த page reads எதுவும் இல்லை. அதன் பதிவு ஒரு screenshot-உம் page source-உம் ஆகும். element பட்டியலும் accessibility tree-உம் page source-இலிருந்து உருவாக்கப்படுகின்றன. page source தான் அதிகச் செலவான பாதி (Android பதிவில் சுமார் பாதி, iOS பதிவில் பெரும்பகுதி). அந்த நேரம் எங்கே செல்கிறது என்று பார்க்க, டிரேஸ் பயன்முறை ஓட்டத்தில் `DEVTOOLS_CAPTURE_TIMING=1` அமைக்கவும்:
 
@@ -262,7 +262,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 இந்த மாறி அளவிட மட்டுமே செய்கிறது. எதுவும் வேறுவிதமாகப் பதிவுசெய்யப்படுவதில்லை. அது அமைக்கப்படாவிட்டால் எதுவும் அளவிடப்படுவதும் இல்லை, எழுதப்படுவதும் இல்லை. எல்லா adapters-இலும் இது ஒரே மாதிரி செயல்படுகிறது.
 
-## மொபைல் சோதனை
+## மொபைல் சோதனை {#mobile-testing}
 
 Appium sessions live மற்றும் டிரேஸ் பயன்முறைகளில் பதிவுசெய்யப்படுகின்றன. வேறுபடுத்துவது சாதனம் அல்ல, capabilities-இல் உள்ள **browser name** தான்:
 
@@ -272,7 +272,7 @@ Appium sessions live மற்றும் டிரேஸ் பயன்மு
 
 viewer frames-ஐச் சரியாகக் குறிக்க, டிரேஸின் `context-options` platform, model மற்றும் OS பதிப்பைப் பதிவுசெய்கிறது. உதாரணங்களை `pnpm demo:wdio:mobile` மூலம் இயக்கவும் (`:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`-உம் உள்ளன). முழுக் குறிப்புக்கு **[மொபைல் சோதனை](/docs/devtools/mobile)** பார்க்கவும்.
 
-## கலைப்பொருளைப் பார்த்தல்
+## கலைப்பொருளைப் பார்த்தல் {#viewing-the-artifact}
 
 ஒரு டிரேஸை first-party **[Trace Player](/docs/devtools/trace-player)**-இல் திறக்கவும். இது ஒரு பிரத்யேக read-only player பயன்முறையில் இயங்கும் WebdriverIO DevTools UI:
 
@@ -286,7 +286,7 @@ player பின்வருவனவற்றை வழங்குகிறத
 
 எதையும் நிறுவாமல் ஒரு டிரேஸைத் திறக்க, அல்லது அதற்கான link-ஐப் பகிர, [trace.webdriver.io](https://trace.webdriver.io)-இல் உள்ள [hosted player](/docs/devtools/trace-player#hosted-player)-ஐப் பயன்படுத்தவும். அது zip-ஐ உங்கள் browser tab-இலேயே parse செய்கிறது, எதையும் upload செய்வதில்லை. `?trace=<url>` மூலம் ஒரு URL-இலிருந்து zip-ஐத் திறக்கிறது. ஒரு [link](/docs/devtools/trace-player#links) திறக்க வேண்டிய action மற்றும் tab-ஐயும் குறிப்பிடலாம்.
 
-## A11y tab-இல் உள்ள locators
+## A11y tab-இல் உள்ள locators {#locators-in-the-a11y-tab}
 
 ஒவ்வொரு adapter-உடனும் வரும் `show-trace` bin அதே archive-ஐ DevTools player-இல் திறக்கிறது. அது கூடுதலாக ஒரு **A11y tab**-ஐ வழங்குகிறது. அதில் ஒவ்வொரு action-க்கும் பதிவுசெய்யப்பட்ட accessibility tree இருக்கும். ஒரு வரிசையைக் click செய்தால் அந்த element-இன் locator நகலெடுக்கப்படும்.
 
@@ -294,7 +294,7 @@ player பின்வருவனவற்றை வழங்குகிறத
 
 LLM / agent பயன்பாட்டுக்கு `transcript.md`-ஐ நேரடியாகப் படிக்கவும். அது selectors மற்றும் மதிப்புகளுடன் actions-ஐ சுருக்கமாக வழங்கும் Markdown வடிவம்.
 
-## மேலும் அறிய
+## மேலும் அறிய {#learn-more}
 
 - **[Trace Player](/docs/devtools/trace-player)** — `show-trace` player-இன் முழு வழிகாட்டல், அம்சங்கள் மற்றும் keyboard shortcuts.
 - **[Allure ஒருங்கிணைப்பு](/docs/devtools/allure)** — trace / screenshot / video கலைப்பொருட்கள் ஒரு Allure report-இல் எப்படி இணைக்கப்படுகின்றன.

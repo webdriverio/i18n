@@ -8,7 +8,7 @@ WebdriverIO là công cụ lý tưởng để tự động hóa trình duyệt. 
 
 Tải extension trước lần điều hướng đầu tiên bằng cách thiết lập capability như bên dưới. Để cài đặt và gỡ bỏ extension giữa một phiên [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension), hãy sử dụng [`installExtension`](/docs/api/browser/installExtension) và [`uninstallExtension`](/docs/api/browser/uninstallExtension).
 
-## Tải Web Extension vào trình duyệt
+## Tải Web Extension vào trình duyệt {#loading-a-web-extension-into-the-browser}
 
 Bước đầu tiên, chúng ta phải tải extension cần kiểm thử vào trình duyệt như một phần của phiên. Cách thực hiện khác nhau giữa Chrome và Firefox.
 
@@ -18,7 +18,7 @@ Tài liệu này không đề cập đến web extension của Safari vì mức 
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Có thể tải web extension trong Chrome bằng cách cung cấp chuỗi mã hóa `base64` của tệp `crx` hoặc cung cấp đường dẫn đến thư mục web extension. Cách dễ nhất là dùng cách thứ hai bằng cách định nghĩa capability của Chrome như sau:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 Để tạo một Firefox profile bao gồm extension, bạn có thể sử dụng [Firefox Profile Service](/docs/firefox-profile-service) để thiết lập phiên tương ứng. Tuy nhiên, bạn có thể gặp vấn đề khi extension phát triển cục bộ không thể tải được do lỗi ký (signing). Trong trường hợp này, bạn cũng có thể tải extension trong hook `before` thông qua lệnh [`installAddOn`](/docs/api/gecko#installaddon), ví dụ:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## Cài đặt extension trong phiên
+## Cài đặt extension trong phiên {#install-an-extension-during-the-session}
 
 Kể từ v10, [`browser.installExtension`](/docs/api/browser/installExtension) và [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) cho phép cài đặt một web extension giữa một phiên WebDriver BiDi và trả về id của nó. Hãy sử dụng chúng khi extension không được có mặt lúc khởi chạy, hoặc khi cùng một bài kiểm thử cần cài đặt, sử dụng và gỡ bỏ extension.
 
@@ -140,7 +140,7 @@ Phiên phải sử dụng WebDriver BiDi. Một phiên classic sẽ ném lỗi `
 
 `uninstallExtension` nhận chuỗi id mà `installExtension` đã trả về.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome và Edge có triển khai `webExtension.install` nhưng để ở trạng thái tắt cho đến khi bạn khởi động trình duyệt với `--enable-unsafe-extension-debugging` và `--remote-debugging-pipe`. Chrome 136 trở lên cũng yêu cầu `--user-data-dir` bất cứ khi nào `--remote-debugging-pipe` được thiết lập. Nếu thiếu các tham số này, lệnh sẽ thất bại với `unknown error - Method not available`.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Sử dụng `ms:edgeOptions` cho Edge. Firefox tải extension trong một phiên BiDi thông thường và không cần các tham số này.
 
-## Mẹo & Thủ thuật
+## Mẹo & Thủ thuật {#tips--tricks}
 
 Phần sau đây bao gồm một số mẹo và thủ thuật hữu ích khi kiểm thử web extension.
 
-### Kiểm thử Popup Modal trong Chrome
+### Kiểm thử Popup Modal trong Chrome {#test-popup-modal-in-chrome}
 
 Nếu bạn định nghĩa mục browser action `default_popup` trong [manifest của extension](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action), bạn có thể kiểm thử trực tiếp trang HTML đó, vì việc nhấp vào biểu tượng extension trên thanh trên cùng của trình duyệt sẽ không hoạt động. Thay vào đó, bạn phải mở trực tiếp tệp html của popup.
 

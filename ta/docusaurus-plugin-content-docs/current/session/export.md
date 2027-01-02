@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 நீங்கள் ஏற்றுமதி செய்வதற்கு முன் `history` படிகளை அச்சிடுகிறது. `history clear` அவற்றை நீக்குகிறது.
 
-## Page objects
+## Page objects {#page-objects}
 
 `--page-objects` spec-க்கு அருகில் ஒரு page object-ஐ எழுதுகிறது. Selectors அவை இயங்கிய path-இன் அடிப்படையில் குழுவாக்கப்படுகின்றன. பதிவுசெய்யப்பட்ட படியில் உள்ள ஒரு literal `$('…')` ஒரு getter ஆக மாறுகிறது. `$$`, தற்செயலாக `$('…')`-ஐக் கொண்டிருக்கும் strings, மற்றும் ஒரு dynamic `$(selector)` ஆகியவை உள்ளபடியே இருக்கும்.
 
@@ -27,7 +27,7 @@ Output directory-இல் ஏற்கனவே உள்ள ஒரு page obj
 
 ஒரு `exec` படியின் மேற்பகுதியில் உள்ள `import`, test function-க்கு வெளியே spec-இன் மேற்பகுதிக்கு நகர்த்தப்படுகிறது.
 
-## Helpers
+## Helpers {#helpers}
 
 ஒரு படி `exec`-க்கு மிக நீளமாக இருக்கும்போது `.wdio/helpers/`-இன் கீழ் ஒரு கோப்பைச் சேர்க்கவும். ஒவ்வொரு கோப்பும் browser-ஐப் பெற்று `addCommand` மூலம் commands-ஐப் பதிவுசெய்யும் ஒரு function-ஐ default-export செய்கிறது. Relative imports அந்தக் கோப்பைப் பொறுத்தே relative ஆக இருக்கும். Bare package imports project-இலிருந்து resolve செய்யப்படுகின்றன.
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 Session திறக்கும்போதும், மீண்டும் `npx wdio session helpers --reload` மூலமும் helpers ஏற்றப்படுகின்றன. `.wdio/helpers` இன்னும் இல்லையெனில், session அதற்காகக் கண்காணிக்கிறது. ஏற்றுமதி செய்யப்பட்ட சோதனையில் helpers custom commands ஆக மாறுகின்றன.
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [Code-ஐ இயக்குதல்](/docs/session/exec) — `export` பதிவுசெய்யும் படிகள்
 - [Commands](/docs/session-commands) — `export`, `history` மற்றும் `helpers` flags

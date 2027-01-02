@@ -14,7 +14,7 @@ Các lệnh tùy chỉnh sau đây sẽ được cung cấp và thêm vào đố
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Cách hoạt động
+### Cách hoạt động {#how-does-it-work}
 
 Dịch vụ này sẽ
 

@@ -27,18 +27,18 @@ export const config = {
 
 # گزینه‌های پیش‌فرض
 
-## ثبت اسکرین‌شات
+## ثبت اسکرین‌شات {#screenshot-capture}
 
 ---
 
-### `hideScrollBars`
+### `hideScrollBars` {#hidescrollbars}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 پنهان کردن نوارهای اسکرول در برنامه. اگر روی true تنظیم شود، تمام نوارهای اسکرول قبل از گرفتن اسکرین‌شات غیرفعال می‌شوند. این گزینه به‌طور پیش‌فرض روی `true` تنظیم شده است تا از بروز مشکلات اضافی جلوگیری شود.
 
 </Option>
-### `disableBlinkingCursor`
+### `disableBlinkingCursor` {#disableblinkingcursor}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -46,7 +46,7 @@ export const config = {
 و پس از اتمام کار به حالت قبل بازمی‌گردد
 
 </Option>
-### `disableCSSAnimation`
+### `disableCSSAnimation` {#disablecssanimation}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -54,7 +54,7 @@ export const config = {
 و پس از اتمام کار به حالت قبل بازمی‌گردند
 
 </Option>
-### `enableLayoutTesting`
+### `enableLayoutTesting` {#enablelayouttesting}
 
 <Option type="boolean" default="false" required="No" contexts="Web">
 
@@ -67,25 +67,25 @@ export const config = {
 :::
 
 </Option>
-### `ignoreRegionPadding`
+### `ignoreRegionPadding` {#ignoreregionpadding}
 
 <Option type="number" default="1" required="No" contexts="Web, Hybrid App (Webview)">
 
 فاصله (padding) بر حسب پیکسل دستگاه که به هر طرف نواحی نادیده‌گرفته‌شده اضافه می‌شود و باعث می‌شود هر ناحیه به اندازه ۲ برابر این مقدار عریض‌تر و بلندتر شود. این کار به جلوگیری از تفاوت‌های مرزی ۱ پیکسلی کمک می‌کند که ممکن است در نمایشگرهای با DPR بالا یا با پروتکل اسکرین‌شات BiDi ظاهر شوند. برای غیرفعال کردن، مقدار را روی `0` تنظیم کنید.
 
 </Option>
-### `waitForFontsLoaded`
+### `waitForFontsLoaded` {#waitforfontsloaded}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 فونت‌ها، از جمله فونت‌های شخص ثالث، می‌توانند به‌صورت همزمان یا ناهمزمان بارگذاری شوند. بارگذاری ناهمزمان به این معناست که فونت‌ها ممکن است پس از آنکه WebdriverIO تشخیص داد صفحه به‌طور کامل بارگذاری شده است، بارگذاری شوند. برای جلوگیری از مشکلات رندر فونت، این ماژول به‌طور پیش‌فرض قبل از گرفتن اسکرین‌شات منتظر بارگذاری تمام فونت‌ها می‌ماند.
 
 </Option>
-## اسکرین‌شات‌های تمام‌صفحه
+## اسکرین‌شات‌های تمام‌صفحه {#full-page-screenshots}
 
 ---
 
-### `userBasedFullPageScreenshot`
+### `userBasedFullPageScreenshot` {#userbasedfullpagescreenshot}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview) **Introduced in visual-service@7.0.0">
 
@@ -95,7 +95,7 @@ export const config = {
 اگر صفحه شما به بارگذاری محتوا در حین اسکرول متکی است یا می‌خواهید رفتار روش‌های قدیمی‌تر گرفتن اسکرین‌شات را حفظ کنید، از این گزینه استفاده کنید.
 
 </Option>
-### `fullPageScrollTimeout`
+### `fullPageScrollTimeout` {#fullpagescrolltimeout}
 
 <Option type="number" default="1500" required="No" contexts="Web">
 
@@ -108,18 +108,18 @@ export const config = {
 :::
 
 </Option>
-## موبایل و دستگاه
+## موبایل و دستگاه {#mobile--device}
 
 ---
 
-### `isHybridApp`
+### `isHybridApp` {#ishybridapp}
 
 <Option type="boolean" default="false" required="No" contexts="Hybrid App (Webview)">
 
 هنگام تست یک برنامه هیبریدی (یک پوسته نیتیو با یک یا چند webview تعبیه‌شده) این گزینه را روی `true` تنظیم کنید. این کار نحوه مدیریت برش نوار وضعیت و نوار آدرس را برای صفحات مبتنی بر webview تنظیم می‌کند و زمانی که داده‌های مستطیل نیتیو دستگاه در دسترس نباشد، به مقادیر پیش‌فرض امن بازمی‌گردد.
 
 </Option>
-### `addIOSBezelCorners`
+### `addIOSBezelCorners` {#addiosbezelcorners}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -161,25 +161,25 @@ export const config = {
 :::
 
 </Option>
-### `addressBarShadowPadding`
+### `addressBarShadowPadding` {#addressbarshadowpadding}
 
 <Option type="number" default="6" required="No" contexts="Web">
 
 فاصله‌ای (padding) که باید به نوار آدرس در iOS و Android اضافه شود تا برش صحیحی از viewport انجام شود.
 
 </Option>
-### `toolBarShadowPadding`
+### `toolBarShadowPadding` {#toolbarshadowpadding}
 
 <Option type="number" default={`6 for Android and \`15\` for iOS (\`6\` by default and \`9\` will be added automatically for the possible home bar on iPhones with a notch or iPads that have a home bar)`} required="No" contexts="Web">
 
 فاصله‌ای (padding) که باید به نوار ابزار در iOS و Android اضافه شود تا برش صحیحی از viewport انجام شود.
 
 </Option>
-## مدیریت فایل و پوشه
+## مدیریت فایل و پوشه {#file--folder-management}
 
 ---
 
-### `baselineFolder`
+### `baselineFolder` {#baselinefolder}
 
 <Option type="string|()=> string" default=".path/to/testfile/__snapshots__/" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -199,7 +199,7 @@ export const config = {
 ```
 
 </Option>
-### `screenshotPath`
+### `screenshotPath` {#screenshotpath}
 
 <Option type="string | () => string" default=".tmp/" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -220,7 +220,7 @@ export const config = {
 ```
 
 </Option>
-### `clearRuntimeFolder`
+### `clearRuntimeFolder` {#clearruntimefolder}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -231,14 +231,14 @@ export const config = {
 :::
 
 </Option>
-### `savePerInstance`
+### `savePerInstance` {#saveperinstance}
 
 <Option type="boolean" default="false" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
 ذخیره تصاویر هر نمونه (instance) در یک پوشه جداگانه؛ به‌عنوان مثال، تمام اسکرین‌شات‌های Chrome در یک پوشه Chrome مانند `desktop_chrome` ذخیره می‌شوند.
 
 </Option>
-### `formatImageName`
+### `formatImageName` {#formatimagename}
 
 <Option type="string" default={`{tag}-{browserName}-{width}x{height}-dpr-{dpr}`} required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -274,25 +274,25 @@ export const config = {
 :::
 
 </Option>
-## رفتار تصویر مرجع و ذخیره‌سازی
+## رفتار تصویر مرجع و ذخیره‌سازی {#baseline--save-behavior}
 
 ---
 
-### `autoSaveBaseline`
+### `autoSaveBaseline` {#autosavebaseline}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 اگر در طول مقایسه هیچ تصویر مرجعی (baseline) یافت نشود، تصویر به‌طور خودکار در پوشه baseline کپی می‌شود.
 
 </Option>
-### `autoElementScroll`
+### `autoElementScroll` {#autoelementscroll}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 این گزینه به شما اجازه می‌دهد اسکرول خودکار عنصر به داخل دید را هنگام ایجاد اسکرین‌شات از یک عنصر غیرفعال کنید.
 
 </Option>
-### `alwaysSaveActualImage`
+### `alwaysSaveActualImage` {#alwayssaveactualimage}
 
 <Option type="boolean" default="true" required="No" contexts="All">
 
@@ -304,11 +304,11 @@ export const config = {
 این کار باید عملکرد بهتری ایجاد کند، زیرا هیچ فایلی در سیستم نوشته نمی‌شود و اطمینان حاصل می‌کند که پوشه `actual` شلوغ نشود.
 
 </Option>
-## گزارش‌دهی
+## گزارش‌دهی {#reporting}
 
 ---
 
-### `createJsonReportFiles` **(جدید)**
+### `createJsonReportFiles` **(جدید)** {#createjsonreportfiles-new}
 
 <Option type="boolean" default="false" required="No">
 
@@ -432,18 +432,18 @@ export const config = {
 :::
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 میزان مجاورت پیکسلی که برای گروه‌بندی پیکسل‌های متفاوت در گزارش JSON تولیدشده توسط [`createJsonReportFiles`](#createjsonreportfiles) استفاده می‌شود. مقادیر بالاتر پیکسل‌های بیشتری را در کادرهای محدودکننده (bounding box) کمتری گروه‌بندی می‌کنند؛ مقادیر پایین‌تر کادرهای دقیق‌تر اما بیشتری تولید می‌کنند.
 
 </Option>
-## عمومی
+## عمومی {#general}
 
 ---
 
-### `logLevel`
+### `logLevel` {#loglevel}
 
 <Option type="string" default="info" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -452,7 +452,7 @@ export const config = {
 خطاها همیشه در کنسول ثبت می‌شوند.
 
 </Option>
-## گزینه‌های Tabbable
+## گزینه‌های Tabbable {#tabbable-options}
 
 :::info NOTE
 
@@ -462,49 +462,49 @@ export const config = {
 
 :::
 
-### `tabbableOptions`
+### `tabbableOptions` {#tabbableoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 گزینه‌هایی که در صورت استفاده از متدهای `{save|check}Tabbable` می‌توان برای خطوط و نقاط تغییر داد. این گزینه‌ها در ادامه توضیح داده شده‌اند.
 
 </Option>
-#### `tabbableOptions.circle`
+#### `tabbableOptions.circle` {#tabbableoptionscircle}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 گزینه‌های تغییر دایره.
 
 </Option>
-##### `tabbableOptions.circle.backgroundColor`
+##### `tabbableOptions.circle.backgroundColor` {#tabbableoptionscirclebackgroundcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 رنگ پس‌زمینه دایره.
 
 </Option>
-##### `tabbableOptions.circle.borderColor`
+##### `tabbableOptions.circle.borderColor` {#tabbableoptionscirclebordercolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 رنگ حاشیه دایره.
 
 </Option>
-##### `tabbableOptions.circle.borderWidth`
+##### `tabbableOptions.circle.borderWidth` {#tabbableoptionscircleborderwidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 ضخامت حاشیه دایره.
 
 </Option>
-##### `tabbableOptions.circle.fontColor`
+##### `tabbableOptions.circle.fontColor` {#tabbableoptionscirclefontcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 رنگ فونت متن داخل دایره. این مورد فقط در صورتی نمایش داده می‌شود که [`showNumber`](./#tabbableoptionscircleshownumber) روی `true` تنظیم شده باشد.
 
 </Option>
-##### `tabbableOptions.circle.fontFamily`
+##### `tabbableOptions.circle.fontFamily` {#tabbableoptionscirclefontfamily}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
@@ -513,51 +513,51 @@ export const config = {
 مطمئن شوید فونت‌هایی را تنظیم می‌کنید که توسط مرورگرها پشتیبانی می‌شوند.
 
 </Option>
-##### `tabbableOptions.circle.fontSize`
+##### `tabbableOptions.circle.fontSize` {#tabbableoptionscirclefontsize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 اندازه فونت متن داخل دایره. این مورد فقط در صورتی نمایش داده می‌شود که [`showNumber`](./#tabbableoptionscircleshownumber) روی `true` تنظیم شده باشد.
 
 </Option>
-##### `tabbableOptions.circle.size`
+##### `tabbableOptions.circle.size` {#tabbableoptionscirclesize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 اندازه دایره.
 
 </Option>
-##### `tabbableOptions.circle.showNumber`
+##### `tabbableOptions.circle.showNumber` {#tabbableoptionscircleshownumber}
 
 <Option type="showNumber" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 نمایش شماره ترتیب tab در داخل دایره.
 
 </Option>
-#### `tabbableOptions.line`
+#### `tabbableOptions.line` {#tabbableoptionsline}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 گزینه‌های تغییر خط.
 
 </Option>
-##### `tabbableOptions.line.color`
+##### `tabbableOptions.line.color` {#tabbableoptionslinecolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 رنگ خط.
 
 </Option>
-##### `tabbableOptions.line.width`
+##### `tabbableOptions.line.width` {#tabbableoptionslinewidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 ضخامت خط.
 
 </Option>
-## گزینه‌های مقایسه
+## گزینه‌های مقایسه {#compare-options}
 
-### `compareOptions`
+### `compareOptions` {#compareoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/6a988808c9adc58f58c5a66cd74296ae5c1ad6dc/packages/webdriver-image-comparison/src/helpers/options.ts#L46-L60) for all default values" required="No" contexts="Web, Hybrid App (Webview), Native App (See [Method Compare options](./method-options#compare-check-options) for more information)">
 

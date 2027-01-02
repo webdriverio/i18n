@@ -12,20 +12,20 @@ import TabItem from '@theme/TabItem';
 
 Qmate Service è un servizio WebdriverIO personalizzato sviluppato in TypeScript per testare applicazioni web e API.
 
-## Pages
+## Pages {#pages}
 La nostra documentazione ufficiale e più dettagliata è disponibile [qui](https://sap.github.io/wdio-qmate-service/).
 
-## Installation
+## Installation {#installation}
 Per installare l'ultima versione del servizio, è sufficiente eseguire il seguente comando:
 ```bash
 npm install @sap_oss/wdio-qmate-service@latest
 ```
 
-## Contact
+## Contact {#contact}
 - [Benjamin Warth](mailto:benjamin.warth@sap.com)
 - [Georgios Treska](mailto:georgios.treska@sap.com)
 - [Marvin Grüßinger](mailto:marvin.gruessinger@sap.com)
 
 
-## License
+## License {#license}
 Copyright (c) 2021-2022 SAP SE o un'azienda affiliata SAP e contributori di wdio-qmate-service. Si prega di consultare la nostra [LICENSE](https://github.com/SAP/wdio-qmate-service/blob/main/./LICENSES/Apache-2.0.txt) per informazioni sul copyright e sulla licenza. Informazioni dettagliate, inclusi i componenti di terze parti e le loro informazioni di licenza/copyright, sono disponibili [tramite lo strumento REUSE](https://api.reuse.software/info/github.com/SAP/wdio-qmate-service).

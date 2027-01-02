@@ -13,9 +13,9 @@ WebdriverIO의 각 명령은 비동기 작업입니다. 요청이 Selenium 서�
     title="Timeouts"
 />
 
-## WebDriver 타임아웃
+## WebDriver 타임아웃 {#webdriver-timeouts}
 
-### 세션 스크립트 타임아웃
+### 세션 스크립트 타임아웃 {#session-script-timeout}
 
 세션에는 비동기 스크립트가 실행될 때까지 대기하는 시간을 지정하는 세션 스크립트 타임아웃이 연결되어 있습니다. 별도로 지정하지 않으면 30초입니다. 이 타임아웃은 다음과 같이 설정할 수 있습니다:
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### 세션 페이지 로드 타임아웃
+### 세션 페이지 로드 타임아웃 {#session-page-load-timeout}
 
 세션에는 페이지 로딩이 완료될 때까지 대기하는 시간을 지정하는 세션 페이지 로드 타임아웃이 연결되어 있습니다. 별도로 지정하지 않으면 300,000밀리초입니다.
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad`는 WebDriver [타임아웃](https://www.w3.org/TR/webdriver/#set-timeouts) 이름입니다. WebdriverIO v10에서는 이 키만 허용합니다.
 
-### 세션 암시적 대기 타임아웃
+### 세션 암시적 대기 타임아웃 {#session-implicit-wait-timeout}
 
 세션에는 세션 암시적 대기 타임아웃이 연결되어 있습니다. 이는 [`findElement`](/docs/api/webdriver#findelement) 또는 [`findElements`](/docs/api/webdriver#findelements) 명령(WDIO 테스트러너 사용 여부와 관계없이 WebdriverIO를 실행할 때는 각각 [`$`](/docs/api/browser/$) 또는 [`$$`](/docs/api/browser/$$))을 사용하여 요소를 찾을 때 암시적 요소 탐색 전략을 위해 대기하는 시간을 지정합니다. 별도로 지정하지 않으면 0밀리초입니다.
 
@@ -49,9 +49,9 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## WebdriverIO 관련 타임아웃
+## WebdriverIO 관련 타임아웃 {#webdriverio-related-timeouts}
 
-### `WaitFor*` 타임아웃
+### `WaitFor*` 타임아웃 {#waitfor-timeout}
 
 WebdriverIO는 요소가 특정 상태(예: 활성화됨, 표시됨, 존재함)에 도달할 때까지 대기하는 여러 명령을 제공합니다. 이러한 명령은 선택자 인수와 타임아웃 숫자를 받으며, 이 숫자는 인스턴스가 해당 요소가 그 상태에 도달할 때까지 얼마나 오래 대기해야 하는지를 결정합니다. `waitforTimeout` 옵션을 사용하면 모든 `waitFor*` 명령에 대한 전역 타임아웃을 설정할 수 있으므로 같은 타임아웃을 반복해서 설정할 필요가 없습니다. _(소문자 `f`에 주의하세요!)_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### 페이지에서 제거된 요소
+### 페이지에서 제거된 요소 {#an-element-that-the-page-removed}
 
 페이지가 요소를 제거하거나 다시 렌더링하면, WebdriverIO는 선택자로 해당 요소를 다시 찾으며 최대 `waitforTimeout`까지 대기합니다. 요소가 있으면 명령이 해당 요소에서 실행됩니다. 없으면 명령은 다음과 같이 실패합니다:
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## 프레임워크 관련 타임아웃
+## 프레임워크 관련 타임아웃 {#framework-related-timeouts}
 
 WebdriverIO와 함께 사용하는 테스트 프레임워크는 특히 모든 것이 비동기이기 때문에 타임아웃을 처리해야 합니다. 이를 통해 문제가 발생하더라도 테스트 프로세스가 멈추지 않도록 보장합니다.
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### Mocha 타임아웃과 WebdriverIO 훅
+### Mocha 타임아웃과 WebdriverIO 훅 {#mocha-timeouts-and-the-webdriverio-hooks}
 
 Mocha 테스트나 훅은 `this.timeout(ms)`로 자체 타임아웃을 변경할 수 있습니다. `this`를 사용하려면 화살표 함수가 아닌 `function`을 사용하세요. WebdriverIO는 이 변경 사항을 따르며, 타임아웃을 끄는 `this.timeout(0)`도 마찬가지입니다. `mochaOpts.parallelMode`를 사용하면 `mochaOpts.timeout`만 적용됩니다. 테스트나 훅에서 `this.timeout()`을 호출하면 예외가 발생하며, 스위트의 타임아웃이나 `it(...).timeout()`의 타임아웃은 경고와 함께 무시됩니다. [스펙 파일 내 병렬 테스트](./ParallelTests.md#hooks-and-timeouts)를 참조하세요.
 

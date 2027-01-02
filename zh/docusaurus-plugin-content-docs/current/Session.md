@@ -16,7 +16,7 @@ npx wdio session close
 
 会话默认名为 `default`。只有在需要同时运行两个会话时才需要传入 `-s <name>`。[目标](/docs/session/targets)页面演示了如何在有界面的 Chrome 窗口和 Electron 窗口中驱动同一个 Expo 示例应用（guinea pig），两者均使用桌面尺寸。同一应用的 Android 和 iOS 命令也在该页面中。
 
-## 安装
+## 安装 {#install}
 
 `wdio session` 是 WebdriverIO CLI 的一部分。`npx wdio` 会安装无作用域的 [`wdio`](https://www.npmjs.com/package/wdio) 包并运行该 CLI。你无需自行安装 `@wdio/session`。
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` 会检查 Node.js、浏览器、Appium、SDK 和云服务凭据。`doctor <target>` 只检查该目标所需的内容。任何检查失败时，进程以退出码 1 退出。
 
-## 打开页面并进行操作
+## 打开页面并进行操作 {#open-a-page-and-act-on-it}
 
 打开无头 Chrome（添加 `--headed` 可显示窗口）。`open` 会输出页面上的可交互元素：
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`、`open edge` 和 `open safari` 接受相同的 URL。如果未安装 Chrome、Firefox 和 Edge，首次使用时会自动下载。本地 Safari 需要 macOS，云端或远程 Safari 可在任何主机上使用。
 
-### Android
+### Android {#android}
 
 Android 和 iOS 通过 Appium 3 运行。`doctor android` 会报告缺失的服务器或驱动，并给出安装命令。
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS：`open ios --bundle-id com.example.shop`。原生桌面应用：`open macos --bundle-id com.example.shop` 和 `open windows --app Root`。
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` 和 `open dioxus ./my-app` 需要其驱动位于 `PATH` 中。在没有 `DISPLAY` 或 `WAYLAND_DISPLAY` 的 Linux 上，请安装 Xvfb 或 weston。
 
-## 观察与 ref
+## 观察与 ref {#observation-and-refs}
 
 | 命令 | 用途 |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 ref 来自最新的快照。页面导航后，请重新生成快照。旧的 ref 会以 `REF_STALE` 失败，未知的 ref 会以 `REF_NOT_FOUND` 失败。
 
-## `exec`
+## `exec` {#exec}
 
 `exec` 用于运行 WebdriverIO 代码。命令必须始终使用 `await`。`$` 返回单个元素，元素不存在时会抛出异常。不存在同步模式，也没有 `browser.element`。
 
@@ -109,7 +109,7 @@ JS
 
 在 `exec` 中使用 `expect-webdriverio` 编写断言。当问题涉及屏幕的外观时，请使用 `visual check <tag>`（需要 `@wdio/visual-service`）。
 
-## 导出
+## 导出 {#export}
 
 `export` 会根据录制的步骤生成一个测试规范文件（spec）。ref 会被替换为稳定的选择器。
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`、`open edge` 和 `open safari` 接受相同的 URL。其他目标、快照、`exec`、导出以及暂停的测试运行，分别在本节的其他页面中介绍。
 
-## 本节内容
+## 本节内容 {#this-section}
 
 | 页面 | 用途 |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [调试测试](/docs/session/debug) | `wdio run --debug=agent` 和 `wdio repl --session` |
 | [命令](/docs/session-commands) | 所有操作和标志 |
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 | 消息 | 处理方法 |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 退出码：0 表示成功，1 表示操作失败，2 表示用法错误，3 表示缺少依赖或凭据，4 表示不存在该名称的会话。
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [目标](/docs/session/targets) — 打开浏览器、Android 或 iOS 应用，或 Electron 窗口
 - [面向编码智能体的 WebdriverIO](/docs/ai-agents) — 技能、文档和项目规则

@@ -21,7 +21,7 @@ Fonctionnalités principales :
 * Prise en charge de suites multiples
 
 
-## Installation
+## Installation {#installation}
 
 Installez ce module localement avec la commande suivante pour l'utiliser comme dépendance (de développement) :
 
@@ -32,13 +32,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 Les instructions sur comment installer `WebdriverIO` peuvent être trouvées [ici.](https://webdriver.io/docs/gettingstarted)
 
-## Utilisation
+## Utilisation {#usage}
 
 > _wdio-azure-devops-service_ prend en charge **NodeJS 8 ou supérieur**
 
 > _wdio-azure-devops-service_ prend en charge **commonjs** et **esm**
 
-### Configuration
+### Configuration {#configuration}
 
 Comme `@gmangiapelo/wdio-azure-devops-service` est un service, vous pouvez le configurer dans votre fichier `wdio.conf.js` comme suit
 
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### Configuration des cas de test
+### Configuration des cas de test {#test-case-setup}
 
 Vos tests WDIO doivent inclure l'ID de votre cas de test Azure. Assurez-vous que vos IDs de cas de test sont distincts de vos titres de test :
 
@@ -95,16 +95,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Exemple de rapport Azure DevOps
+### Exemple de rapport Azure DevOps {#azure-devops-report-example}
 
 Voici un exemple des résultats envoyés sur AZ Test Plans, pendant une exécution de test
 ![Exemple de AZ Test Plans](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## Options du service
+## Options du service {#service-options}
 
-### pat
+### pat {#pat}
 
 Le jeton d'accès personnel généré dans Azure DevOps avec les permissions API configurées.
 
@@ -114,7 +114,7 @@ Type : `string`
 
 Requis : `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 L'URL de base de votre instance Azure DevOps.
 
@@ -124,7 +124,7 @@ Type : `string`
 
 Requis : `true`
 
-### projectId
+### projectId {#projectid}
 
 L'ID du projet dans Azure DevOps.
 
@@ -136,7 +136,7 @@ Type : `string`
 
 Requis : `true`
 
-### planId
+### planId {#planid}
 
 L'ID du plan de test que vous pouvez récupérer dans la section Test Plan d'Azure DevOps.
 
@@ -146,7 +146,7 @@ Type : `integer`
 
 Requis : `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 L'ID de la suite que vous pouvez récupérer dans la section Test Plan d'Azure DevOps. Dans le cas de suites imbriquées, obtenez l'ID de la suite racine, le service itère sur toutes les suites enfants.
 
@@ -156,7 +156,7 @@ Type : `integer`
 
 Requis : `true`
 
-### runName
+### runName {#runname}
 
 Un nom descriptif pour l'exécution du test.
 
@@ -166,7 +166,7 @@ Type : `string`
 
 Requis : `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 Expression régulière personnalisée pour extraire le testCaseId à partir du tag ou du titre du cas de test.
 
@@ -176,5 +176,5 @@ Par défaut : `"@?[cC](https://github.com/gianlucamangiapelo/wdio-azure-devops-s
 
 Requis : `false`
 
-## Auteur
+## Auteur {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

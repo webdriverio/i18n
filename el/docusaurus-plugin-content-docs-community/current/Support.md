@@ -12,11 +12,11 @@ title: Χρειάζεστε Βοήθεια;
 - [Kevin Lamping](https://www.codementor.io/@kevinlamping)
 - [Προσθέστε το όνομά σας σε αυτή τη λίστα](https://github.com/webdriverio/webdriverio/edit/master/website/docs/Support.md)
 
-## Stack Overflow
+## Stack Overflow {#stack-overflow}
 
 Το Stack Overflow είναι ένα δημοφιλές φόρουμ για ερωτήσεις σχετικά με τον κώδικα ή αν έχετε κολλήσει με ένα συγκεκριμένο σφάλμα. Διαβάστε τις [υπάρχουσες ερωτήσεις](https://stackoverflow.com/questions/tagged/webdriver-io) με την ετικέτα webdriver-io ή [υποβάλετε τη δική σας](https://stackoverflow.com/questions/ask?tags=webdriver-io)!
 
-## Φόρουμ Συζητήσεων
+## Φόρουμ Συζητήσεων {#discussion-forums}
 
 Υπάρχουν πολλά διαδικτυακά φόρουμ που αποτελούν εξαιρετικό μέρος για συζήτηση σχετικά με τις λειτουργίες, τα προβλήματα και τα σφάλματα του WebdriverIO, π.χ.:
 
@@ -24,6 +24,6 @@ title: Χρειάζεστε Βοήθεια;
 - [Discord Community Server](https://discord.webdriver.io)
 - [#webdriverio Channel on SeleniumHQ Slack](https://join.slack.com/t/seleniumhq/shared_invite/zt-vv33sc0w-VKKQop3WDV_lfrLXGGHvDw)
 
-## Νέα
+## Νέα {#news}
 
 Για τα τελευταία νέα σχετικά με το WebdriverIO, [ακολουθήστε το @webdriverio στο 𝕏](https://x.com/webdriverio) και το επίσημο [ιστολόγιο του WebdriverIO](/blog) σε αυτόν τον ιστότοπο.

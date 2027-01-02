@@ -6,13 +6,13 @@ description: "WebdriverIO உலாவி டிரைவர்களைத் �
 
 WebDriver நெறிமுறையை அடிப்படையாகக் கொண்ட ஆட்டோமேஷனை இயக்க, ஆட்டோமேஷன் கட்டளைகளை மொழிபெயர்த்து அவற்றை உலாவியில் செயல்படுத்தக்கூடிய உலாவி டிரைவர்கள் அமைக்கப்பட்டிருக்க வேண்டும்.
 
-## தானியங்கு அமைப்பு
+## தானியங்கு அமைப்பு {#automated-setup}
 
 WebdriverIO `v8.14` மற்றும் அதற்குப் பிந்தைய பதிப்புகளில், உலாவி டிரைவர்களைக் கைமுறையாகப் பதிவிறக்கி அமைக்க வேண்டிய அவசியம் இல்லை, ஏனெனில் இதை WebdriverIO கையாளுகிறது. நீங்கள் சோதிக்க விரும்பும் உலாவியைக் குறிப்பிட்டால் போதும், மீதமுள்ளவற்றை WebdriverIO பார்த்துக்கொள்ளும்.
 
 ARM64-இல், macOS, Windows மற்றும் Linux-இல் டிரைவர் அமைப்பு எவ்வாறு செயல்படுகிறது என்பதையும், அதைத் தானாக அமைக்க முடியாதபோது என்ன செய்ய வேண்டும் என்பதையும் அறிய [ARM64-இல் Chromedriver](arm64-chromedriver) பார்க்கவும்.
 
-### ஆட்டோமேஷன் அளவைத் தனிப்பயனாக்குதல்
+### ஆட்டோமேஷன் அளவைத் தனிப்பயனாக்குதல் {#customizing-the-level-of-automation}
 
 WebdriverIO-வில் மூன்று நிலை ஆட்டோமேஷன் உள்ளது:
 
@@ -104,7 +104,7 @@ Firefox உலாவிக்கு (எ.கா. `stable_151.0.1`) [Geckodriver]
 - [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path) ஆகியவற்றுக்கு இயல்பு மதிப்பிலிருந்து வேறுபட்ட ஏதேனும் மதிப்பு.
 - [user](configuration#user) மற்றும் [key](configuration#key) இரண்டுக்குமான ஏதேனும் மதிப்பு.
 
-## கைமுறை அமைப்பு
+## கைமுறை அமைப்பு {#manual-setup}
 
 ஒவ்வொரு டிரைவரையும் தனித்தனியாக நீங்கள் எவ்வாறு அமைக்கலாம் என்பதைப் பின்வருவது விவரிக்கிறது. அனைத்து டிரைவர்களின் பட்டியலை [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver) README-இல் காணலாம்.
 
@@ -114,7 +114,7 @@ Firefox உலாவிக்கு (எ.கா. `stable_151.0.1`) [Geckodriver]
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Chrome-ஐ ஆட்டோமேட் செய்ய, Chromedriver-ஐ நேரடியாக [திட்ட இணையதளத்தில்](http://chromedriver.chromium.org/downloads) அல்லது NPM தொகுப்பு மூலம் பதிவிறக்கலாம்:
 
@@ -128,7 +128,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Firefox-ஐ ஆட்டோமேட் செய்ய, உங்கள் சூழலுக்கான `geckodriver`-இன் சமீபத்திய பதிப்பைப் பதிவிறக்கி, உங்கள் திட்டக் கோப்பகத்தில் பிரித்தெடுக்கவும்:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Microsoft Edge-க்கான டிரைவரை [திட்ட இணையதளத்தில்](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) அல்லது NPM தொகுப்பாக இதன் மூலம் பதிவிறக்கலாம்:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # அச்சிடுவது: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver உங்கள் MacOS-இல் முன்பே நிறுவப்பட்டு வருகிறது, மேலும் இதை நேரடியாக இதன் மூலம் தொடங்கலாம்:
 

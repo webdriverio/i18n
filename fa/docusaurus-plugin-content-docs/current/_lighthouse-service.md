@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 **توجه:** این سرویس در حال حاضر فقط از آزمون‌هایی که روی Google Chrome یا Chromium اجرا می‌شوند پشتیبانی می‌کند! با توجه به اینکه اکثر ارائه‌دهندگان ابری دسترسی به پروتکل Chrome DevTools را فراهم نمی‌کنند، این سرویس معمولاً فقط هنگامی کار می‌کند که آزمون‌ها به صورت محلی یا از طریق [Selenium Grid](https://www.selenium.dev/documentation/grid/) نسخه 4 یا بالاتر اجرا شوند.
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه این است که `@wdio/lighthouse-service` را به عنوان وابستگی توسعه در `package.json` خود نگه دارید، از طریق:
 
@@ -19,7 +19,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 دستورالعمل‌های نصب `WebdriverIO` را می‌توانید [اینجا](https://webdriver.io/docs/gettingstarted) پیدا کنید.
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 برای استفاده از این سرویس، فقط کافی است آن را به لیست سرویس‌های خود در فایل `wdio.conf.js` اضافه کنید، مانند:
 
@@ -32,11 +32,11 @@ export const config = {
 };
 ```
 
-## استفاده
+## استفاده {#usage}
 
 سرویس `@wdio/lighthouse-service` به شما امکان می‌دهد آزمون‌های دسترسی‌پذیری و عملکرد Google Lighthouse را از طریق WebdriverIO اجرا کنید.
 
-### آزمون عملکرد
+### آزمون عملکرد {#performance-testing}
 
 سرویس Lighthouse به شما امکان می‌دهد داده‌های عملکرد را از هر بارگذاری صفحه یا انتقال صفحه که با کلیک ایجاد شده است، ضبط کنید. برای فعال‌سازی آن، `browser.enablePerformanceAudits(<options>)` را فراخوانی کنید. پس از اتمام ضبط تمام داده‌های عملکرد مورد نیاز، آن را غیرفعال کنید تا تنظیمات محدودسازی بازگردانده شوند، مثلاً:
 
@@ -77,7 +77,7 @@ describe('JSON.org page', () => {
 
 دستورات زیر به همراه نتایج آنها در دسترس هستند:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 رایج‌ترین معیارهای عملکرد را دریافت می‌کند، مثلاً:
 
@@ -102,7 +102,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 اطلاعات تشخیصی مفیدی درباره بارگذاری صفحه دریافت می‌کند.
 
@@ -129,7 +129,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 فهرستی با تفکیک همه وظایف thread اصلی و مدت زمان کل آنها را برمی‌گرداند.
 
@@ -145,7 +145,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 [امتیاز عملکرد Lighthouse](https://developers.google.com/web/tools/lighthouse/scoring) را برمی‌گرداند که میانگین وزنی معیارهای زیر است: `firstContentfulPaint`، `speedIndex`، `largestContentfulPaint`، `cumulativeLayoutShift`، `totalBlockingTime`، `interactive`، `maxPotentialFID` یا `cumulativeLayoutShift`.
 
@@ -156,7 +156,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 ممیزی خودکار عملکرد را برای تمام بارگذاری‌های صفحه که با فراخوانی دستور `url` یا کلیک روی پیوند یا هر چیزی که باعث بارگذاری صفحه می‌شود، فعال می‌کند. می‌توانید یک شیء پیکربندی را برای تعیین برخی گزینه‌های محدودسازی وارد کنید. پروفایل محدودسازی پیش‌فرض شبکه `Good 3G` با محدودسازی 4 برابری CPU است.
 
@@ -171,7 +171,7 @@ await browser.enablePerformanceAudits({
 
 پروفایل‌های محدودسازی شبکه زیر در دسترس هستند: `offline`، `GPRS`، `Regular 2G`، `Good 2G`، `Regular 3G`، `Good 3G`، `Regular 4G`، `DSL`، `Wifi` و `online` (بدون محدودسازی).
 
-### آزمون PWA
+### آزمون PWA {#pwa-testing}
 
 با دستور `checkPWA`، می‌توانید بررسی کنید که آیا برنامه وب شما با آخرین استانداردهای وب در زمینه برنامه‌های وب پیشرفته مطابقت دارد یا خیر. این موارد را بررسی می‌کند:
 
@@ -191,7 +191,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### دستور `startTracing(categories, samplingFrequency)`
+### دستور `startTracing(categories, samplingFrequency)` {#starttracingcategories-samplingfrequency-command}
 
 ردیابی مرورگر را شروع کنید. می‌توانید به صورت اختیاری دسته‌های ردیابی سفارشی (پیش‌فرض [این لیست](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) و فرکانس نمونه‌برداری (پیش‌فرض `10000`) را وارد کنید.
 
@@ -199,7 +199,7 @@ expect(result.passed).toBe(true)
 await browser.startTracing()
 ```
 
-### دستور `endTracing`
+### دستور `endTracing` {#endtracing-command}
 
 ردیابی مرورگر را متوقف کنید.
 
@@ -207,7 +207,7 @@ await browser.startTracing()
 await browser.endTracing()
 ```
 
-### دستور `getTraceLogs`
+### دستور `getTraceLogs` {#gettracelogs-command}
 
 لاگ‌های ردیابی را که در دوره ردیابی ضبط شده‌اند، برمی‌گرداند. می‌توانید از این دستور برای ذخیره لاگ‌های ردیابی در سیستم فایل استفاده کنید تا ردیابی را از طریق رابط Chrome DevTools تجزیه و تحلیل کنید.
 
@@ -221,7 +221,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### دستور `getPageWeight`
+### دستور `getPageWeight` {#getpageweight-command}
 
 اطلاعات وزن صفحه از آخرین بارگذاری صفحه را برمی‌گرداند.
 

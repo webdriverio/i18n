@@ -14,7 +14,7 @@ TestLens는 DevTools UI와 테스트 소스 파일 간의 지능적인 코드 �
 
 UI와 코드 간의 이러한 매끄러운 연결 덕분에 테스트 실패를 조사할 때 코드를 직접 찾아볼 필요가 없어 디버깅 속도가 빨라집니다.
 
-## 데모
+## 데모 {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

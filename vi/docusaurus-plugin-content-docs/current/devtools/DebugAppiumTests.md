@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Một kiểm thử Appium thất bại sẽ cho bạn một lỗi, chẳng hạn `NoSuchElementError` hoặc một lệnh chờ bị hết thời gian, nhưng không cho biết màn hình hiển thị gì hay những phần tử nào có trên đó tại thời điểm ấy. [WebdriverIO DevTools](/docs/devtools) ghi lại từng bước của một lần chạy kiểm thử Appium: mọi lệnh cùng với tham số và kết quả của nó, và sau mỗi lệnh có thể làm thay đổi màn hình (chạm, nhập liệu, vuốt), một ảnh chụp màn hình và, với ứng dụng native, cây phần tử của ứng dụng tại thời điểm đó. Bạn phát lại bản ghi sau khi chạy xong, nhờ đó có thể thấy lý do kiểm thử thất bại mà không cần chạy lại. Công cụ này hoạt động với WebdriverIO, Selenium (JavaScript), Nightwatch và Python với Appium client, trên Android và iOS, cho ứng dụng native, ứng dụng hybrid và trình duyệt di động. Nó chạy trên máy của bạn và trong CI của bạn, và bản ghi là một tệp mà bạn có thể lưu giữ.
 
-## Nội dung của một bản ghi
+## Nội dung của một bản ghi {#what-a-recording-contains}
 
 | Phiên | Mỗi bước có |
 | --- | --- |
@@ -19,7 +19,7 @@ Một kiểm thử Appium thất bại sẽ cho bạn một lỗi, chẳng hạn
 
 Ứng dụng native không có DOM hay console, và Appium không cung cấp sự kiện mạng. Để liệt kê các yêu cầu của một ứng dụng Android native, hãy thêm plugin appium-interceptor như mô tả trong [Mạng của ứng dụng native](/docs/devtools/mobile#native-app-network). Trang [Kiểm thử di động](/docs/devtools/mobile) có danh sách đầy đủ những gì mỗi adapter thu thập.
 
-## Thiết lập DevTools
+## Thiết lập DevTools {#set-up-devtools}
 
 Thiết lập dưới đây ghi ở **chế độ trace**: nó ghi một trace có thể phát lại cho mỗi kiểm thử và chỉ giữ lại các kiểm thử đã thất bại (Nightwatch ghi một trace cho mỗi phiên và giữ lại tất cả). Chế độ trace là nơi các bước native có được cây phần tử. Khởi động Appium như bạn vẫn thường làm; các ví dụ giả định Appium lắng nghe tại `127.0.0.1:4723`.
 
@@ -169,7 +169,7 @@ Các tùy chọn trace được truyền qua dòng lệnh trong phần tiếp th
 
 Với iOS, hãy dùng `'appium:automationName': 'XCUITest'` cùng tệp `.app` hoặc bundle id của ứng dụng. Thiết lập thiết bị, phiên bản driver và Appium 3 hoặc 4 được đề cập trong [Điều kiện tiên quyết](/docs/devtools/mobile#prerequisites).
 
-## Phát lại từng bước một kiểm thử Appium thất bại
+## Phát lại từng bước một kiểm thử Appium thất bại {#replay-a-failed-appium-test-step-by-step}
 
 Chạy kiểm thử bị thất bại:
 
@@ -258,7 +258,7 @@ Một selector thất bại với lỗi "element not found" trong khi ảnh ch�
 
 Để mở một trace mà không cần cài đặt gì, hãy thả thư mục vào [trace.webdriver.io](https://trace.webdriver.io); tệp được đọc ngay trong tab trình duyệt của bạn và không được tải lên đâu cả.
 
-## Phát lại một kiểm thử chỉ thất bại trong CI
+## Phát lại một kiểm thử chỉ thất bại trong CI {#replay-a-test-that-fails-only-in-ci}
 
 Cấu hình tương tự hoạt động trong CI, nơi không thể mở cửa sổ nào. Hãy tải các thư mục `test-results/` lên dưới dạng build artifact và mở như trên; với `retain-on-failure`, một lần chạy thành công sẽ không để lại gì để tải lên. Trên GitHub Actions:
 
@@ -276,7 +276,7 @@ Cấu hình tương tự hoạt động trong CI, nơi không thể mở cửa s
 
 Hãy thêm [secrets](/docs/devtools/dashboard#secret-redaction) cho mật khẩu, API token và các giá trị khác trước khi chia sẻ một trace.
 
-## Gỡ lỗi một kiểm thử Appium không ổn định
+## Gỡ lỗi một kiểm thử Appium không ổn định {#debug-a-flaky-appium-test}
 
 Một kiểm thử không ổn định (flaky) thất bại ở lần chạy này và thành công ở lần chạy sau, thường là do một phần tử chưa xuất hiện trên màn hình, một hiệu ứng chuyển động vẫn đang chạy hoặc bàn phím che mất mục tiêu. Hãy giữ lần thử thất bại cạnh một lần thành công và so sánh các bước của chúng.
 
@@ -288,15 +288,15 @@ Với WebdriverIO hoặc Selenium chạy dưới Mocha, hãy thử lại các ki
 
 Mỗi lần thử ghi vào một thư mục riêng, với hậu tố `-retry1` cho lần thử lại. Mở cả hai và tìm bước đầu tiên mà ảnh chụp màn hình hoặc cây phần tử khác nhau. Các adapter Python và Nightwatch không biết chúng đang ghi lần thử nào, vì vậy hãy giữ lại mọi trace trong những lần chạy bạn truy tìm lỗi không ổn định: dùng `--devtools-trace-policy on` với pytest. Cấu hình Nightwatch ở trên đã giữ lại mọi trace.
 
-## Theo dõi một lần chạy trực tiếp
+## Theo dõi một lần chạy trực tiếp {#watch-a-run-live}
 
 Bỏ `mode: 'trace'` (hoặc các tùy chọn `--devtools-trace-*` với pytest, và truyền `--devtools` thay thế) để mở bảng điều khiển DevTools trong khi kiểm thử đang chạy. Nó hiển thị từng lệnh và ảnh chụp màn hình của lệnh ngay khi diễn ra. Cây phần tử cho từng bước chỉ được ghi ở chế độ trace.
 
-## Chuyển một lỗi cho coding agent
+## Chuyển một lỗi cho coding agent {#hand-a-failure-to-a-coding-agent}
 
 Mỗi trace đều chứa `transcript.md`, một bản tóm tắt dạng Markdown về các lệnh của kiểm thử cùng selector, giá trị và lỗi của chúng. Hãy trỏ agent của bạn đến trace của kiểm thử thất bại và yêu cầu nó đọc `transcript.md` trước, hoặc nhấp **Copy** trên tab **Transcript** của trình phát. [AI Agents](/docs/ai-agents) trình bày phần còn lại của thiết lập đó.
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Kiểm thử di động](/docs/devtools/mobile): những gì mỗi adapter thu thập trên Android và iOS, mạng của ứng dụng native, và các ví dụ di động có thể chạy được.
 - [Chế độ Trace](/docs/devtools/wdio/trace-mode): mọi tùy chọn trace, bao gồm độ chi tiết và việc lưu giữ.

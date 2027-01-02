@@ -6,7 +6,7 @@ description: "اكتشف سبب فشل اختبار WebdriverIO، سواء عل�
 
 يخبرك اختبار WebdriverIO الفاشل بالأمر أو التأكيد الذي تعطّل، لكنه لا يخبرك كيف كانت تبدو الصفحة، أو أي طلب فشل، أو ماذا قالت وحدة تحكم المتصفح في تلك اللحظة. تسجّل [WebdriverIO DevTools](/docs/devtools) كل ذلك لكل أمر. استخدم **الوضع المباشر (live mode)** لمشاهدة اختبار فاشل وفحص كل خطوة وإعادة تشغيلها على جهازك، و**وضع التتبع (trace mode)** للاحتفاظ بملف قابل لإعادة التشغيل لكل فشل في CI. يعمل مع Mocha وJasmine وCucumber، في متصفحات سطح المكتب والهواتف المحمولة وفي تطبيقات Appium. لا يحتوي التطبيق الأصلي (native app) على صفحة أو وحدة تحكم متصفح، لذا تسجّل DevTools هناك لقطة الشاشة وشجرة العناصر لكل خطوة بدلاً من ذلك؛ راجع [Mobile Testing](/docs/devtools/mobile).
 
-## إعداد DevTools
+## إعداد DevTools {#set-up-devtools}
 
 ثبّت الخدمة:
 
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
 
 تتطلب الخدمة Node.js بالإصدار 22.23.4+ أو 24.22.1+ أو 26.15.1+ وجلسة متصفح تدعم WebDriver BiDi ‏(Chrome 114+ وFirefox 130+)، والتي يفعّلها WebdriverIO تلقائياً. جميع الخيارات موجودة في صفحة [WebdriverIO DevTools](/docs/devtools/wdio).
 
-## تصحيح اختبار فاشل على جهازك
+## تصحيح اختبار فاشل على جهازك {#debug-a-failing-test-on-your-machine}
 
 شغّل ملف المواصفات الذي يفشل:
 
@@ -50,7 +50,7 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 
 للتوقف عند نقطة معينة في الاختبار وتجربة الأوامر يدوياً بدلاً من ذلك، استخدم [`browser.debug()`](/docs/debugging#the-debug-command).
 
-## تصحيح اختبار ينجح محلياً لكنه يفشل في CI
+## تصحيح اختبار ينجح محلياً لكنه يفشل في CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 لا تتوفر في CI شاشة لفتح لوحة التحكم عليها، لذا سجّل تتبعاً (trace) بدلاً من ذلك. انتقل إلى وضع التتبع في CI فقط، واحتفظ بالاختبارات الفاشلة فقط:
 
@@ -99,7 +99,7 @@ npx show-trace test-results/
 
 تُخفي التتبعات افتراضياً حقول كلمات المرور وترويسات `Authorization` و`Cookie` و`Set-Cookie`. أضف خيار [`secrets`](/docs/devtools/dashboard#secret-redaction) لإخفاء قيم أخرى، مثل رموز API، قبل مشاركة التتبع.
 
-## تصحيح اختبار متقلّب (flaky)
+## تصحيح اختبار متقلّب (flaky) {#debug-a-flaky-test}
 
 يفشل الاختبار المتقلّب في تشغيل وينجح في التشغيل التالي. قارن بين التشغيلين بدلاً من قراءة سجلين جنباً إلى جنب.
 
@@ -124,17 +124,17 @@ export const config: WebdriverIO.Config = {
 
 تكتب كل محاولة مجلدها الخاص، على سبيل المثال `test-results/login_e2e-logs-in-chrome/trace.zip` للمحاولة الأولى و`test-results/login_e2e-logs-in-chrome-retry1/trace.zip` لإعادة المحاولة، بحيث يمكنك فتح المحاولة الفاشلة بجوار المحاولة الناجحة. إعادات المحاولة المُعيّنة باستخدام `specFileRetries` تعمل في عامل جديد ولا تُتتبّع كإعادات محاولة؛ استخدم إعادات المحاولة الخاصة بإطار العمل (`mochaOpts.retries` أو `cucumberOpts.retry`). السياسات الأخرى مدرجة تحت [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
 
-## تسليم حالة فشل إلى وكيل برمجي
+## تسليم حالة فشل إلى وكيل برمجي {#hand-a-failure-to-a-coding-agent}
 
 يحتوي كل تتبع على `transcript.md`، وهو ملخص بصيغة Markdown لأوامر الاختبار مع محدِّداتها وقيمها وأخطائها. وجّه وكيلك إلى مجلد الاختبار الفاشل واطلب منه قراءة `transcript.md` أولاً، أو انقر على **Copy** في علامة التبويب **Transcript** في المشغّل للصق النص والأخطاء الفاشلة في محادثة. عيّن `traceFormat: 'ndjson-directory'` لكتابة التتبع كملفات عادية يمكن للوكيل قراءتها دون فك الضغط. تغطي صفحة [AI Agents](/docs/ai-agents) بقية ذلك الإعداد.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 **المجلد `test-results/` فارغ بعد تشغيل فاشل.** تحقق من أن المهمة تعمل مع تعيين `CI`، حتى تختار الإعدادات أعلاه وضع التتبع، وابحث عن السطر `DevTools trace saved to` في المخرجات. مع `tracePolicy: 'retain-on-failure'`، يُعدّ الاختبار الذي فشل ثم نجح في إعادة المحاولة ناجحاً ولا يُحتفظ به؛ استخدم `'retain-on-failure-and-retries'` للاحتفاظ به.
 
 **علامة التبويب Network فارغة لتطبيق أصلي.** لا يحتوي التطبيق الأصلي على صفحة لقراءة الطلبات منها، ولا يوفّر Appium دعم WebDriver BiDi. التقط حركة مرور التطبيق باستخدام الإضافة appium-interceptor، التي تعمل على Android مع Appium 3، كما هو موضح في [Native app network](/docs/devtools/mobile#native-app-network). بالنسبة لجلسات Appium، عيّن أيضاً `'wdio:enforceWebDriverClassic': true` في كتلة القدرات (capabilities).
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - [Trace Mode](/docs/devtools/wdio/trace-mode): جميع خيارات التتبع، بما في ذلك الدقة والاحتفاظ ولقطات الشاشة والفيديو.
 - [Trace Player](/docs/devtools/trace-player): علامات تبويب المشغّل واختصارات لوحة المفاتيح والروابط القابلة للمشاركة.

@@ -18,7 +18,7 @@ Questo servizio tiene traccia dei test Mocha o Jasmine falliti e degli scenari C
 
 _NOTA_: Gli utenti di Cucumber Framework che eseguono le versioni WebdriverIO `5.x` e `6.x` dovrebbero utilizzare la versione `1.6.x`. Se si utilizza l'ultima versione principale `7.x`, utilizzare l'ultima versione `1.7.x` di questo servizio.
 
-## Ri-esecuzione vs. Riprova
+## Ri-esecuzione vs. Riprova {#re-run-vs-retry}
 
 La logica di `retry` integrata in WebdriverIO per Cucumber e Mocha/Jasmine è utile per gestire passaggi instabili in Cucumber e Mocha/Jasmine. Il ritentare in ciascun framework ha delle limitazioni:
 * Cucumber: Non tiene conto che alcuni passaggi potrebbero non essere ripetibili a metà di un test. Eseguire un passaggio due volte potrebbe compromettere il resto dello Scenario o potrebbe non essere possibile nel contesto del test.
@@ -33,7 +33,7 @@ Le principali distinzioni del `re-run`:
 
 Si consiglia di dedicare del tempo alla valutazione delle opzioni disponibili. Una soluzione ibrida potrebbe essere la soluzione migliore per fornire i risultati dei test più reali e utilizzabili.
 
-## Installazione
+## Installazione {#installation}
 
 Il modo più semplice è aggiungere `wdio-rerun-service` a `devDependencies` nel tuo `package.json`.
 
@@ -66,7 +66,7 @@ export.config = {
 
 Le istruzioni su come installare `WebdriverIO` possono essere trovate [qui.](https://webdriver.io/docs/gettingstarted.html)
 
-## Configurazione
+## Configurazione {#configuration}
 
 Le seguenti opzioni possono essere aggiunte al file wdio.conf.js. Per definire le opzioni per il servizio è necessario aggiungere il servizio all'elenco `services` nel seguente modo:
 
@@ -84,7 +84,7 @@ export.config = {
 };
 ```
 
-### rerunDataDir
+### rerunDataDir {#rerundatadir}
 Directory dove verranno conservati tutti i dati JSON di ri-esecuzione durante l'esecuzione.
 
 Tipo: `String`
@@ -105,7 +105,7 @@ export.config = {
 }
 ```
 
-### rerunScriptPath
+### rerunScriptPath {#rerunscriptpath}
 Percorso per scrivere lo script Bash di ri-esecuzione.
 
 Tipo: `String`
@@ -126,7 +126,7 @@ export.config = {
 }
 ```
 
-### ignoredTags
+### ignoredTags {#ignoredtags}
 (Solo per Cucumber) Set di tag Cucumber da escludere. Se lo scenario contiene un tag, il servizio di ri-esecuzione salterà l'analisi.
 
 Tipo: `Array`
@@ -147,7 +147,7 @@ export.config = {
 }
 ```
 
-### commandPrefix
+### commandPrefix {#commandprefix}
 Prefisso che verrà aggiunto al comando di ri-esecuzione generato.
 
 Tipo: `String`

@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## 条件付きワーカーサービス
+## 条件付きワーカーサービス {#conditional-worker-services}
 
 サービスは、そのワーカーコードがテスト実行や特定のワーカーに必要かどうかを判断できます。オプションのチェックが 2 つあります:
 
@@ -144,7 +144,7 @@ export default class CustomWorkerService {
 
 いずれかのチェックが例外をスローするか reject された場合、サービスの初期化は、そのサービスを特定するエラーとともに失敗します。これは、以下で説明するサービスフックでスローされるエラーとは異なります。
 
-## サービスのエラー処理
+## サービスのエラー処理 {#service-error-handling}
 
 サービスフック中にスローされた Error はログに記録され、ランナーは処理を続行します。サービス内のフックがテストランナーのセットアップやティアダウンにとって重要である場合は、`webdriverio` パッケージから公開されている `SevereServiceError` を使用してランナーを停止できます。
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 `beforeTest` および `afterTest` フックでは、`SevereServiceError` はランナーではなく現在のテストを失敗させ、ランナーは次のテストに進みます。これは Node.js で実行される Mocha および Jasmine のテストに適用されます。[ブラウザランナー](./Runner.md#browser-runner) の場合、エラーはログに記録されるだけです。
 
-## モジュールからサービスをインポートする
+## モジュールからサービスをインポートする {#import-service-from-module}
 
 このサービスを使用するために必要なのは、`services` プロパティに割り当てることだけです。
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## NPM でサービスを公開する
+## NPM でサービスを公開する {#publish-service-on-npm}
 
 WebdriverIO コミュニティがサービスを利用・発見しやすくするために、以下の推奨事項に従ってください:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### 公開したサービスを WDIO CLI とドキュメントに追加する
+### 公開したサービスを WDIO CLI とドキュメントに追加する {#add-published-service-to-wdio-cli-and-docs}
 
 他の人がより良いテストを実行するのに役立つ新しいプラグインは、どれも大歓迎です！そのようなプラグインを作成した場合は、見つけやすくするために CLI とドキュメントへの追加をご検討ください。
 

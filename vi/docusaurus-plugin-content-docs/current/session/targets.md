@@ -12,7 +12,7 @@ Luồng chung là: mở ứng dụng, đăng nhập bằng `alice@webdriver.io` 
 
 <a id="postcard"></a>
 
-## Trình duyệt
+## Trình duyệt {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome mở ở chế độ headless. Thêm `--headed` để hiển thị cửa sổ. Chrome, Firefox và Edge được tải xuống ở lần dùng đầu tiên nếu chưa được cài đặt. Safari cục bộ yêu cầu macOS. Safari trên đám mây hoặc từ xa hoạt động từ bất kỳ máy chủ nào.
 
-### User agent ở chế độ headless
+### User agent ở chế độ headless {#user-agent-in-headless-mode}
 
 Chrome và Edge headless tự nhận là `HeadlessChrome/<version>` trong user agent. Một cửa sổ hiển thị của cùng trình duyệt gửi `Chrome/<version>`. Nhiều trang web từ chối yêu cầu có token headless: Akamai trả lời "Access Denied" và Cloudflare hiển thị "Just a moment...". Chúng quyết định dựa trên yêu cầu, trước khi bất kỳ script nào của trang chạy. Khi đó agent sẽ thấy một trang chặn mà người mở cùng trang web đó không bao giờ gặp.
 
@@ -79,7 +79,7 @@ Lặp lại `drag` cho `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` và `l3`.
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android và iOS
+## Android và iOS {#android-and-ios}
 
 Android và iOS chạy thông qua Appium 3. `doctor android` báo cáo máy chủ hoặc driver bị thiếu kèm lệnh cài đặt.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. Một gói Android đã cài đặ
 
 <a id="native-boarding-pass"></a>
 
-### Ứng dụng demo native
+### Ứng dụng demo native {#native-demo-app}
 
 Trên trình giả lập hoặc thiết bị, ứng dụng thử nghiệm đó là apk v2.2.0:
 
@@ -132,7 +132,7 @@ Lặp lại `drag` cho `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` và `l3`.
 
 <SessionTarget id="android" />
 
-### Trình giả lập iOS
+### Trình giả lập iOS {#ios-simulator}
 
 Các màn hình tương tự có trong bản build simulator v2.2.0, [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). Giải nén và cài đặt `wdiodemoapp.app` trên một simulator đã khởi động (`xcrun simctl install booted`). Bundle id là `org.wdiodemoapp`. Tệp nhị phân đó là ứng dụng iPhone Simulator (arm64, iOS 15.1 trở lên). Nó cần macOS và Xcode. Không có trình phát iOS trên trang này.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 Lặp lại `drag` cho tám mảnh còn lại, theo cùng thứ tự khay như Android.
 
-## Ứng dụng máy tính
+## Ứng dụng máy tính {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron, Tauri và Dioxus
+## Electron, Tauri và Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ Lặp lại `drag` cho `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` và `l3`.
 
 <SessionTarget id="electron" />
 
-## Thiết bị đám mây
+## Thiết bị đám mây {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 `--tunnel true` không có tên sẽ đặt cho tunnel một tên được tạo tự động (`wdio-session-<id>`), để hai phiên không vô tình dùng chung một tunnel. Các phiên trong cùng tiến trình đặt cùng tên tunnel sẽ dùng chung nó, và nó dừng sau khi phiên cuối cùng trong số đó đóng. Mỗi phiên CLI chạy trong tiến trình daemon riêng và khởi động tunnel riêng, vì vậy hãy đặt tên tunnel khác nhau cho các phiên CLI chạy đồng thời. BrowserStack Local khởi động không có `force` dưới tên được tạo tự động, nên các phiên đồng thời không đặt tên đều giữ tunnel riêng. Một tunnel BrowserStack có tên (`--tunnel <name>` hoặc `--tunnel-name <name>`) khởi động với `force`, khiến BrowserStack dừng các phiên bản Local khác đang chạy trên cùng key trước khi khởi động; chỉ dùng tunnel có tên khi các phiên bản đó đã lỗi thời.
 
-## Một cấu hình WebdriverIO
+## Một cấu hình WebdriverIO {#a-webdriverio-config}
 
 `open` có thể nhận một tệp cấu hình và một chỉ số capability thay vì tên đích:
 
@@ -255,7 +255,7 @@ Một cấu hình TypeScript được tải bằng `tsx` khi dự án của bạ
 
 `--hostname`, `--port`, `--path` và `--protocol` trỏ phiên đến một endpoint WebDriver đang chạy sẵn. Đóng phiên không dừng endpoint đó.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 | Thông báo | Cách xử lý |
 | --- | --- |
@@ -272,7 +272,7 @@ Một cấu hình TypeScript được tải bằng `tsx` khi dự án của bạ
 | `App not found:` | Truyền đường dẫn apk tồn tại, hoặc dùng `--package` và `--activity` cho ứng dụng đã được cài đặt. |
 | `Pass --package <id>.` | `deeplink` cần `--package` trên Android. |
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Snapshot và ref](/docs/session/snapshots) — đọc màn hình sau `open`
 - [Lệnh](/docs/session-commands) — mọi cờ của `open`

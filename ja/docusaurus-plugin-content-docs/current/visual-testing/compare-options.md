@@ -10,7 +10,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 すべての比較オプションは、サービスのインスタンス化時、または個々の `checkElement`、`checkScreen`、`checkFullPageScreen` ごとに使用できます。メソッドのオプションが、サービスのインスタンス化時に設定されたオプションと同じキーを持つ場合、メソッドの比較オプションがサービスの比較オプションの値を上書きします。
 :::
 
-## 視覚的な感度
+## 視覚的な感度 {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 
 **後勝ちの順序：** 複数の `ignore*` フラグが同時に有効になっている場合、実際に適用されるプリセットは1つだけで、次の順序に従います（後のものが優先）：`ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`。どのプリセットが優先されたかを示す警告がログに出力されます。
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 **次のような場合に使用します：** 色自体が変化することが想定される場合（例：テーマ変更可能な UI、環境ごとに色が変わる画像）でも、レイアウトや輝度の変化は検出したい場合。
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 **次のような場合に使用します：** 透明度/不透明度のレンダリングが不安定な場合（例：オーバーレイ、半透明の要素）でも、その下にある実際のピクセルの色は重要な場合。
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 **次の目的で使用します：** ビジュアルテストの不安定さの最も一般的な原因を解決するため。つまり、実際には何も変更されていないにもかかわらず、マシン/ブラウザ間でテキストや図形のエッジのアンチエイリアスがわずかに異なってレンダリングされる問題です。
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 **次のような場合に使用します：** アンチエイリアスは許容せずに、軽微なレンダリングノイズ（JPEG のような圧縮アーティファクト、わずかな色の丸め）に対して少し余裕を持たせたい場合。
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 **次のような場合に使用します：** 何も変更されていないことをピクセル単位で完全に証明する必要がある場合。例えば、修正によってどんなに小さなリグレッションも発生していないことを検証する場合。
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 比較を実行する前に、2つの画像を同じサイズにスケーリングします。`ignoreAntialiasing` と `ignoreAlpha` を有効にすることを強く推奨します
 
 </Option>
-## pixelmatch の直接制御
+## pixelmatch の直接制御 {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "ビジュアルサービスにおいて、視覚的な感度、pix
 `compareOptions.pixelmatch` には v9（ResembleJS）に相当するものはありません。`ignore*` プリセットを使用する代わりに、比較エンジンを直接制御するまったく新しい方法です。
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 オプションのセマンティクスの詳細については、[pixelmatch のドキュメント](https://github.com/mapbox/pixelmatch)を参照してください。
 
 </Option>
-## モバイルのブロックアウト
+## モバイルのブロックアウト {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 比較時にステータスバーとアドレスバーを自動的にブロックアウトします。これにより、時刻、Wi-Fi、バッテリーの状態による失敗を防ぎます。
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 ツールバーを自動的にブロックアウトします。
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 比較時に、横向きモードの iPad のサイドバーを自動的にブロックアウトします。これにより、タブ/プライベート/ブックマークのネイティブコンポーネントによる失敗を防ぎます。
 
 </Option>
-## 結果とレポート
+## 結果とレポート {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 true の場合、返されるパーセンテージは `0.12345678` のようになります。デフォルトは `0.12` です
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ true の場合、返されるパーセンテージは `0.12345678` のように�
 不一致率だけでなく、すべての比較データを返します
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ true の場合、返されるパーセンテージは `0.12345678` のように�
 差分のある画像の保存を防ぐ `misMatchPercentage` の許容値
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

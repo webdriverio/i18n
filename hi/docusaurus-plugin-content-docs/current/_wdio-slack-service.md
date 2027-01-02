@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 > wdio-slack-service एक तृतीय पक्ष पैकेज है, अधिक जानकारी के लिए कृपया देखें [GitHub](https://github.com/carmenmitru/wdio-slack-service) | [npm](https://www.npmjs.com/package/wdio-slack-service)
 Webdriverio लाइब्रेरी जो परीक्षण परिणामों को स्लैक अधिसूचना/संदेश के रूप में चैनलों पर भेजती है
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 सबसे आसान तरीका है `wdio-slack-service` को अपने `package.json` में एक devDependency के रूप में रखना।
 
@@ -30,7 +30,7 @@ npm install wdio-slack-service --save-dev
 
 `WebdriverIO` को कैसे इंस्टॉल करें, इस पर निर्देश [यहां](https://webdriver.io/docs/gettingstarted.html) पाए जा सकते हैं।
 
-## कॉन्फिगरेशन
+## कॉन्फिगरेशन {#configuration}
 
 सबसे पहले, सेवा को wdio कॉन्फिग फाइल `wdio.conf.js` में इम्पोर्ट करें
 
@@ -55,7 +55,7 @@ export.config = {
         }]
 ]
 ```
-## विशेषताएं
+## विशेषताएं {#features}
 
 - परीक्षण परिणामों की परवाह किए बिना अधिसूचना भेजें
 - केवल परीक्षण विफलता पर अधिसूचना भेजें
@@ -66,14 +66,14 @@ export.config = {
 - Cucumber सिनारियो/स्टेप रिपोर्टिंग
 - ब्राउज़र और संस्करण जानकारी
 
-## यह कैसे काम करता है
+## यह कैसे काम करता है {#how-it-works}
 `mocha`/`jasmine` के लिए, अधिसूचना स्पेक स्तर पर भेजी जाएगी और `cucumber` के लिए, यह फीचर स्तर पर होगी। मान लीजिए, यदि आपके पास 10 स्पेक/फीचर फाइलें हैं, तो आपको 10 अधिसूचनाएं प्राप्त होंगी क्योंकि यह `after` हुक में ट्रिगर होती है
 
-## विकल्प
+## विकल्प {#options}
 
 अधिसूचना भेजने के लिए, आपके पास स्लैक वेबहुक URL होना चाहिए। स्लैक वेबहुक URL कैसे बनाएं, यह जानने के लिए, इस [पेज](https://api.slack.com/messaging/webhooks) को देखें
 
-### webHookUrl
+### webHookUrl {#webhookurl}
 
 इस URL का उपयोग पोस्ट संदेश की पहचान/प्रमाणीकरण के लिए किया जाता है और इसे एक स्लैक चैनल पर भेजा जाता है
 
@@ -81,7 +81,7 @@ export.config = {
 वैकल्पिक: `नहीं` <br/>
 डिफ़ॉल्ट: `NA`
 
-### notifyOnlyOnFailure
+### notifyOnlyOnFailure {#notifyonlyonfailure}
 
 यदि आप केवल परीक्षण विफलता पर स्लैक अधिसूचनाएं प्राप्त करना चाहते हैं, तो इस विकल्प को `true` पर सेट करें। अन्यथा, यह सभी परीक्षण निष्पादनों के लिए पास/फेल की परवाह किए बिना अधिसूचना भेजता है
 
@@ -89,7 +89,7 @@ export.config = {
 वैकल्पिक: `हां` <br/>
 डिफ़ॉल्ट: `false`
 
-### messageTitle
+### messageTitle {#messagetitle}
 
 अधिसूचना का शीर्षक
 
@@ -97,29 +97,29 @@ export.config = {
 वैकल्पिक: `हां` <br/>
 डिफ़ॉल्ट: `Webdriverio Slack Reporter`
 
-## स्क्रीनशॉट
+## स्क्रीनशॉट {#screenshots}
 
-### Cucumber पास/फेल
+### Cucumber पास/फेल {#cucumber-passfail}
 
 ![Cucumber पास/फेल](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumber.PNG)
 
-### Cucumber रीट्राई
+### Cucumber रीट्राई {#cucumber-retry}
 
 ![Cucumber रीट्राई](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumberretry.PNG)
 
-### सभी पास
+### सभी पास {#all-pass}
 
 ![सभी पास](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/allpass.PNG)
 
-### फेल पास
+### फेल पास {#fail-pass}
 
 ![फेल पास](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/failpass.PNG)
 
-### रीट्राई विफल
+### रीट्राई विफल {#retry-failed}
 
 ![रीट्राई विफल](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retryfail.PNG)
 
-### रीट्राई सफल
+### रीट्राई सफल {#retry-passed}
 
 ![रीट्राई सफल](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retrypassed.PNG)
 

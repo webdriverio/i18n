@@ -12,17 +12,17 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 
 :::
 
-## Προσαρμοσμένα Capabilities
+## Προσαρμοσμένα Capabilities {#custom-capabilities}
 
 Ενώ ο αριθμός των σταθερά ορισμένων capabilities είναι πολύ μικρός, οποιοσδήποτε μπορεί να παρέχει και να αποδέχεται προσαρμοσμένα capabilities που είναι συγκεκριμένα για τον driver αυτοματοποίησης ή την απομακρυσμένη διεπαφή:
 
-### Επεκτάσεις Capabilities για Συγκεκριμένους Περιηγητές
+### Επεκτάσεις Capabilities για Συγκεκριμένους Περιηγητές {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: Επεκτάσεις του [Chromedriver](https://chromedriver.chromium.org/capabilities), εφαρμόζονται μόνο για δοκιμές στον Chrome
 - `moz:firefoxOptions`: Επεκτάσεις του [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html), εφαρμόζονται μόνο για δοκιμές στον Firefox
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) για τον καθορισμό του περιβάλλοντος κατά τη χρήση του EdgeDriver για δοκιμές στον Chromium Edge
 
-### Επεκτάσεις Capabilities Παρόχων Cloud
+### Επεκτάσεις Capabilities Παρόχων Cloud {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 - `LT:Options`: [TestMu AI (Πρώην LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - και πολλά άλλα...
 
-### Επεκτάσεις Capabilities Μηχανών Αυτοματοποίησης
+### Επεκτάσεις Capabilities Μηχανών Αυτοματοποίησης {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - και πολλά άλλα...
 
-### Capabilities του WebdriverIO για τη διαχείριση επιλογών του browser driver
+### Capabilities του WebdriverIO για τη διαχείριση επιλογών του browser driver {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 Το WebdriverIO διαχειρίζεται την εγκατάσταση και την εκτέλεση του browser driver για εσάς. Το WebdriverIO χρησιμοποιεί ένα προσαρμοσμένο capability που σας επιτρέπει να περάσετε παραμέτρους στον driver.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Συγκεκριμένες επιλογές που περνούν στον Chromedriver κατά την εκκίνησή του.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Συγκεκριμένες επιλογές που περνούν στον Geckodriver κατά την εκκίνησή του. Για παράδειγμα, το `profileRoot` είναι ο φάκελος στον οποίο ο Geckodriver δημιουργεί το προσωρινό προφίλ του Firefox. Σε Windows στο GitHub Actions, το WebdriverIO το ορίζει σε `RUNNER_TEMP`· δείτε [Firefox σε Windows runners](githubactions#firefox-on-windows-runners).
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Συγκεκριμένες επιλογές που περνούν στον Edgedriver κατά την εκκίνησή του.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Συγκεκριμένες επιλογές που περνούν στον Safari κατά την εκκίνησή του.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ description: "Ορίστε capabilities για να επιλέξετε το πε
 
 </Option>
 
-#### Χρήση του Chromium του Playwright
+#### Χρήση του Chromium του Playwright {#use-playwrights-chromium}
 
 Με εγκατεστημένο το `playwright-core` και ληφθέντα τον περιηγητή του (`npx playwright-core install chromium`), κατευθύνετε το binary του Chrome στο Chromium που εγκατέστησε το Playwright:
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 Σε Windows, το WebdriverIO δεν μπορεί να διαβάσει την έκδοση αυτού του binary, οπότε επιλέγει τον Chromedriver για τον εγκατεστημένο Chrome σας εάν υπάρχει, διαφορετικά την πιο πρόσφατη σταθερή έκδοση. Ορίστε το `browserVersion` στην έκδοση που εμφανίζει η εντολή `npx playwright-core install --dry-run chromium`, π.χ. `browserVersion: '160.0.8195.19'`, για να λάβετε τον αντίστοιχο Chromedriver.
 
-#### Κοινές Επιλογές Driver
+#### Κοινές Επιλογές Driver {#common-driver-options}
 
 Ενώ όλοι οι drivers προσφέρουν διαφορετικές παραμέτρους διαμόρφωσης, υπάρχουν ορισμένες κοινές που το WebdriverIO κατανοεί και χρησιμοποιεί για τη ρύθμιση του driver ή του περιηγητή σας:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ export const config: WebdriverIO.Config = {
 
 :::
 
-#### Προσαρμοσμένος Host Λήψης Driver
+#### Προσαρμοσμένος Host Λήψης Driver {#custom-driver-download-host}
 
 Εάν τα δημόσια CDN των drivers δεν είναι προσβάσιμα από το περιβάλλον σας, π.χ. επειδή εκτελείτε τις δοκιμές σας πίσω από έναν εταιρικό proxy ή διατηρείτε αντίγραφα (mirror) των drivers σε ένα εσωτερικό αποθετήριο artifacts, μπορείτε να κατευθύνετε τη λήψη σε έναν προσαρμοσμένο host χρησιμοποιώντας τις ακόλουθες μεταβλητές περιβάλλοντος:
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### Επιλογές Driver για Συγκεκριμένους Περιηγητές
+#### Επιλογές Driver για Συγκεκριμένους Περιηγητές {#browser-specific-driver-options}
 
 Για να μεταβιβάσετε επιλογές στον driver, μπορείτε να χρησιμοποιήσετε τα ακόλουθα προσαρμοσμένα capabilities:
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-## Ειδικά Capabilities για Συγκεκριμένες Περιπτώσεις Χρήσης
+## Ειδικά Capabilities για Συγκεκριμένες Περιπτώσεις Χρήσης {#special-capabilities-for-specific-use-cases}
 
 Αυτή είναι μια λίστα με παραδείγματα που δείχνουν ποια capabilities πρέπει να εφαρμοστούν για την επίτευξη μιας συγκεκριμένης περίπτωσης χρήσης.
 
-### Εκτέλεση Περιηγητή σε Headless Λειτουργία
+### Εκτέλεση Περιηγητή σε Headless Λειτουργία {#run-browser-headless}
 
 Η εκτέλεση ενός headless περιηγητή σημαίνει την εκτέλεση ενός στιγμιοτύπου περιηγητή χωρίς παράθυρο ή UI. Αυτό χρησιμοποιείται κυρίως σε περιβάλλοντα CI/CD όπου δεν χρησιμοποιείται οθόνη. Για να εκτελέσετε έναν περιηγητή σε headless λειτουργία, εφαρμόστε τα ακόλουθα capabilities:
 
@@ -409,7 +409,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-### Αυτοματοποίηση Διαφορετικών Καναλιών Περιηγητή
+### Αυτοματοποίηση Διαφορετικών Καναλιών Περιηγητή {#automate-different-browser-channels}
 
 Εάν θέλετε να δοκιμάσετε μια έκδοση περιηγητή που δεν έχει κυκλοφορήσει ακόμη ως σταθερή, π.χ. τον Chrome Canary, μπορείτε να το κάνετε ορίζοντας capabilities και υποδεικνύοντας τον περιηγητή που θέλετε να εκκινήσετε, π.χ.:
 
@@ -537,7 +537,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-## Επέκταση Προσαρμοσμένων Capabilities
+## Επέκταση Προσαρμοσμένων Capabilities {#extend-custom-capabilities}
 
 Εάν θέλετε να ορίσετε το δικό σας σύνολο capabilities, ώστε π.χ. να αποθηκεύσετε αυθαίρετα δεδομένα που θα χρησιμοποιηθούν μέσα στις δοκιμές για το συγκεκριμένο capability, μπορείτε να το κάνετε π.χ. ορίζοντας:
 

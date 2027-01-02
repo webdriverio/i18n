@@ -58,7 +58,7 @@ export const config = {
 
 리포터를 NPM에 게시하여 모두가 사용할 수 있도록 할 수도 있습니다. 다른 리포터처럼 패키지 이름을 `wdio-<reportername>-reporter`로 지정하고, `wdio` 또는 `wdio-reporter` 같은 키워드로 태그를 달아주세요.
 
-## 이벤트 핸들러
+## 이벤트 핸들러 {#event-handler}
 
 테스트 중에 발생하는 여러 이벤트에 대해 이벤트 핸들러를 등록할 수 있습니다. 다음의 모든 핸들러는 현재 상태와 진행 상황에 대한 유용한 정보가 담긴 페이로드를 받습니다.
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## 리포터와 병렬 테스트
+## 리포터와 병렬 테스트 {#reporters-and-parallel-tests}
 
 [스펙 파일 내 병렬 테스트](./ParallelTests.md)를 사용하면 하나의 스펙 파일에 있는 테스트들이 겹쳐서 실행됩니다. 한 테스트의 `onTestStart`가 다른 테스트의 `onTestEnd`보다 먼저 올 수 있고, 서로 다른 테스트의 명령이 뒤섞입니다. `WDIOReporter`가 이를 대신 처리합니다. 병렬 모드에서 프레임워크 이벤트는 두 개의 추가 필드를 가집니다:
 
@@ -187,7 +187,7 @@ export default class CountingReporter extends WDIOReporter {
 
 :::
 
-### Units
+### Units {#units}
 
 unit은 모든 시도를 포함한 하나의 테스트 또는 시나리오입니다. 병렬 모드에서 unit은 첫 이벤트부터 `context:end`까지의 하나의 브라우징 컨텍스트입니다. 순차 실행에서 unit은 테스트 또는 Cucumber 시나리오(스텝 수준에서는 시나리오의 스위트)입니다. unit은 두 모드 모두에서 리포터의 테스트별 상태에 사용할 키입니다.
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### 트리 헬퍼
+### 트리 헬퍼 {#tree-helpers}
 
 리포터는 각 stats 객체의 스위트를 보관합니다. 별도의 관리 작업 없이 트리를 읽으려면 다음 메서드를 사용하세요:
 
@@ -254,11 +254,11 @@ export default class PerTestReporter extends WDIOReporter {
 - `this.pathOf(stats)`: stats 위에 있는 스위트들로, 가장 바깥쪽이 먼저 오며 루트 스위트는 제외됩니다.
 - `this.depthOf(stats)`: 이 스위트들의 개수.
 
-### 로그와 명령의 소유자
+### 로그와 명령의 소유자 {#owner-of-a-log-and-a-command}
 
 이벤트가 없는 로그의 경우 `getContextTest()`가 항상 그 소유자를 반환하지는 않습니다. 훅 안에서는 `undefined` 또는 마지막에 시작된 테스트를 반환할 수 있습니다. `this.getContextOwner()`를 호출하면 호출자의 출력을 소유하는 stats를 얻을 수 있습니다. 즉, 병렬 컨텍스트의 테스트, 그렇지 않으면 해당 컨텍스트의 열린 훅(테스트 이전, 그리고 `suite:retry` 이후 다음 시도가 스텝을 시작할 때까지), 그렇지 않으면 `hookKind`가 있고 컨텍스트가 없는 열린 `beforeAll` / `afterAll` 훅, 그렇지 않으면 순차 Cucumber 시나리오에서 첫 스텝 이전이라면 해당 시나리오의 열린 훅(`hookKind` 포함)입니다. 병렬 실행에서 컨텍스트가 없고 실행 중인 병렬 테스트가 없다면, 소유자는 마지막에 시작된 테스트가 아니라 마지막으로 열린 unit의 마지막 테스트입니다. 그 외의 모든 경우에는 `getContextTest()`와 같습니다. `getContextTest()`와 `getContextId()`의 동작은 변경되지 않습니다.
 
-### 훅
+### 훅 {#hooks}
 
 프레임워크는 훅에 다음 필드를 보낼 수 있습니다. `hookKind`를 보내지 않는 프레임워크는 훅의 제목을 사용하는 리포터의 기존 소유자 규칙을 유지합니다. 프레임워크용 어댑터를 작성한다면, 새 규칙을 적용받기 위해 `hookKind`를 보내세요.
 
@@ -272,7 +272,7 @@ export default class PerTestReporter extends WDIOReporter {
 - `test.file`: 프레임워크가 보내는 경우(Mocha, Jasmine, Cucumber, Vitest가 보냄) 테스트의 스펙 파일 경로(Cucumber의 경우 feature 파일). 그룹화된 스펙 파일의 경우, 모든 `describe()` 밖에 있는 각 Mocha 테스트는 자체 스펙 파일을 가집니다. 모든 `describe()` 밖에 있는 Jasmine 테스트는 파일을 가지지 않습니다.
 - `hookStats.state`: 베이스 리포터는 훅이 실패하면 `'failed'`로, 프레임워크가 훅을 건너뛰면(Mocha `this.skip()`, Cucumber 훅 결과 `SKIPPED`) `'skipped'`로 설정합니다. 통과한 훅은 `undefined`를 유지합니다. 리포터는 자체 stats에 `'passed'`를 설정할 수 있습니다(`AllureReporter`가 그렇게 함). 각 리포터는 자체 `HookStats`를 가집니다.
 
-### 브라우저 이름
+### 브라우저 이름 {#browser-name}
 
 `runner.capabilities`는 세션의 capabilities입니다(멀티리모트 실행에서는 인스턴스 이름과 해당 capabilities의 맵). 실행된 브라우저를 표시하려면 `getBrowserNames(runner.capabilities, runner.isMultiRemote)`(`@wdio/reporter`의 export)를 사용하세요. 이 함수는 멀티리모트 인스턴스 순서대로 각 세션마다 하나의 이름을 반환합니다. 즉, `getBrowserName(caps)`의 결과(브라우저, 그렇지 않으면 Appium 앱), 그렇지 않으면 Appium 기기 이름입니다. 이 중 아무것도 없는 세션은 항목이 없습니다. 리포터에 브라우저 이름 옵션이 있다면, 사용자가 설정한 경우 그 옵션을 표시하고, 그렇지 않으면 이 이름들을 표시하세요. capabilities를 파일 이름이나 패키지 이름에 넣으려면 `sanitizeCaps(caps)`를 사용하세요. 이 함수는 하나의 capability 문자열을 반환합니다. 각 세션의 capabilities를 멀티리모트 인스턴스 이름과 함께 얻으려면 `getSessions(runner.capabilities, runner.isMultiRemote)`를 사용하세요. 이 함수는 `{ name?, capabilities }[]`를 반환하며(`name`은 멀티리모트 실행에서만 설정됨), `alwaysMatch`를 풀어내고, capabilities가 없는 멀티리모트 인스턴스는 이름과 빈 capabilities로 유지합니다. 모바일 세션을 기기 및 플랫폼과 함께 표시하려면 `getSessionNames(runner.capabilities, runner.isMultiRemote)`를 사용하세요. 이 함수는 이름에 ` on <device> (<platform> <version>)`를 추가하며(예: `MyApp.app on iPhone 17 (iOS 18.2)`), 데스크톱 브라우저는 그대로 둡니다.
 
@@ -284,7 +284,7 @@ unit API, `getBrowserNames`, `getSessionNames`, `getSessions`, `sanitizeCaps`, `
 
 :::
 
-## `isSynchronised`까지 대기하기
+## `isSynchronised`까지 대기하기 {#wait-until-issynchronised}
 
 리포터가 데이터를 보고하기 위해 비동기 작업(예: 로그 파일이나 기타 자산 업로드)을 실행해야 하는 경우, 사용자 정의 리포터에서 `isSynchronised` 메서드를 재정의하여 WebdriverIO 러너가 모든 계산이 끝날 때까지 기다리도록 할 수 있습니다. 이에 대한 예는 [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts)에서 확인할 수 있습니다:
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 이렇게 하면 러너는 모든 로그 정보가 업로드될 때까지 기다립니다.
 
-## NPM에 리포터 게시하기
+## NPM에 리포터 게시하기 {#publish-reporter-on-npm}
 
 WebdriverIO 커뮤니티가 리포터를 더 쉽게 사용하고 찾을 수 있도록 다음 권장 사항을 따라주세요:
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### 게시된 서비스를 WDIO CLI 및 문서에 추가하기
+### 게시된 서비스를 WDIO CLI 및 문서에 추가하기 {#add-published-service-to-wdio-cli-and-docs}
 
 다른 사람들이 더 나은 테스트를 실행하는 데 도움이 될 수 있는 모든 새로운 플러그인에 진심으로 감사드립니다! 그런 플러그인을 만들었다면, 더 쉽게 찾을 수 있도록 CLI와 문서에 추가하는 것을 고려해 주세요.
 

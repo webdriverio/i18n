@@ -58,7 +58,7 @@ export const config = {
 
 Bạn cũng có thể xuất bản reporter lên NPM để mọi người có thể sử dụng. Hãy đặt tên package giống như các reporter khác là `wdio-<reportername>-reporter`, và gắn thẻ với các từ khóa như `wdio` hoặc `wdio-reporter`.
 
-## Event Handler
+## Event Handler {#event-handler}
 
 Bạn có thể đăng ký event handler cho một số sự kiện được kích hoạt trong quá trình kiểm thử. Tất cả các handler sau đây sẽ nhận được payload chứa thông tin hữu ích về trạng thái và tiến trình hiện tại.
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## Reporter và kiểm thử song song
+## Reporter và kiểm thử song song {#reporters-and-parallel-tests}
 
 Với [kiểm thử song song trong một spec file](./ParallelTests.md), các test của một spec file chồng chéo lên nhau: `onTestStart` của một test có thể đến trước `onTestEnd` của test khác, và các lệnh của những test khác nhau đan xen. `WDIOReporter` xử lý điều này cho bạn. Ở chế độ song song, các sự kiện của framework mang thêm hai trường:
 
@@ -187,7 +187,7 @@ Các hook `afterEach` và `after` của một test song song chạy sau `test:en
 
 :::
 
-### Unit
+### Unit {#units}
 
 Một unit là một test hoặc scenario cùng với tất cả các lần thử của nó. Ở chế độ song song, một unit là một browsing context, từ sự kiện đầu tiên của nó đến `context:end`. Trong lần chạy tuần tự, một unit là một test, hoặc một scenario Cucumber (ở cấp step, là suite của scenario). Unit là khóa để dùng cho trạng thái theo từng test của một reporter, ở cả hai chế độ.
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### Helper cho cây
+### Helper cho cây {#tree-helpers}
 
 Reporter giữ suite của mỗi đối tượng stats. Dùng các phương thức sau để đọc cây mà không cần tự quản lý:
 
@@ -254,11 +254,11 @@ Reporter giữ suite của mỗi đối tượng stats. Dùng các phương th�
 - `this.pathOf(stats)`: các suite phía trên stats, ngoài cùng trước, không bao gồm root suite.
 - `this.depthOf(stats)`: số lượng các suite này.
 
-### Chủ sở hữu của một log và một lệnh
+### Chủ sở hữu của một log và một lệnh {#owner-of-a-log-and-a-command}
 
 Với một log không có sự kiện, `getContextTest()` không phải lúc nào cũng trả về chủ sở hữu của nó. Trong một hook, nó có thể trả về `undefined` hoặc test bắt đầu gần nhất. Gọi `this.getContextOwner()` để lấy stats sở hữu output của bên gọi: test của context song song của nó, nếu không thì hook đang mở của context đó (trước test của nó, và sau một `suite:retry` cho đến khi lần thử tiếp theo bắt đầu một step), nếu không thì hook `beforeAll` / `afterAll` đang mở có `hookKind` và không có context, nếu không thì trong một scenario Cucumber tuần tự trước step đầu tiên của nó là hook đang mở (có `hookKind`) của scenario đó. Nếu không có context trong lần chạy song song và không có test song song nào đang chạy, chủ sở hữu là test cuối cùng của unit mở gần nhất, không phải test bắt đầu gần nhất. Trong mọi trường hợp khác, nó giống như `getContextTest()`. Hành vi của `getContextTest()` và `getContextId()` không thay đổi.
 
-### Hook
+### Hook {#hooks}
 
 Các framework có thể gửi các trường sau trên một hook. Một framework không gửi `hookKind` sẽ giữ các quy tắc chủ sở hữu cũ của reporter, vốn dựa trên tiêu đề của hook. Nếu bạn viết adapter cho một framework, hãy gửi `hookKind` để có các quy tắc mới.
 
@@ -272,7 +272,7 @@ Các framework có thể gửi các trường sau trên một hook. Một framew
 - `test.file`: đường dẫn của spec file của test (file feature với Cucumber), khi framework gửi nó (Mocha, Jasmine, Cucumber và Vitest có gửi). Với các spec file được nhóm, mỗi test Mocha nằm ngoài mọi `describe()` có spec file riêng. Một test Jasmine nằm ngoài mọi `describe()` không có file.
 - `hookStats.state`: reporter cơ sở đặt `'failed'` khi hook thất bại, hoặc `'skipped'` khi framework bỏ qua hook (Mocha `this.skip()`, kết quả hook Cucumber `SKIPPED`). Hook thành công giữ `undefined`. Một reporter có thể tự đặt `'passed'` trên stats của riêng nó (`AllureReporter` làm vậy). Mỗi reporter có `HookStats` riêng.
 
-### Tên trình duyệt
+### Tên trình duyệt {#browser-name}
 
 `runner.capabilities` là các capability của session (trong lần chạy multi-remote, là một map từ tên instance tới capability của chúng). Để hiển thị trình duyệt đã chạy, hãy dùng `getBrowserNames(runner.capabilities, runner.isMultiRemote)` (một export của `@wdio/reporter`). Nó trả về một tên cho mỗi session, theo thứ tự của các instance multi-remote: kết quả của `getBrowserName(caps)` (trình duyệt, nếu không thì ứng dụng Appium), nếu không thì tên thiết bị Appium. Một session không có những thông tin này sẽ không có mục nào. Nếu reporter của bạn có tùy chọn cho tên trình duyệt, hãy hiển thị tùy chọn đó khi người dùng đặt nó, nếu không thì hiển thị các tên này. Để đưa các capability vào tên file hoặc tên package, hãy dùng `sanitizeCaps(caps)`: nó trả về một chuỗi capability. Để lấy capability của mỗi session cùng tên instance multi-remote của nó, hãy dùng `getSessions(runner.capabilities, runner.isMultiRemote)`: nó trả về `{ name?, capabilities }[]` (`name` chỉ được đặt trong lần chạy multi-remote), gỡ bỏ `alwaysMatch`, và giữ một instance multi-remote không có capability với tên của nó và capability rỗng. Để hiển thị một session di động cùng thiết bị và nền tảng của nó, hãy dùng `getSessionNames(runner.capabilities, runner.isMultiRemote)`: nó thêm ` on <device> (<platform> <version>)` vào tên, ví dụ `MyApp.app on iPhone 17 (iOS 18.2)`, và giữ nguyên trình duyệt desktop.
 
@@ -284,7 +284,7 @@ Unit API, `getBrowserNames`, `getSessionNames`, `getSessions`, `sanitizeCaps`, `
 
 :::
 
-## Chờ đến khi `isSynchronised`
+## Chờ đến khi `isSynchronised` {#wait-until-issynchronised}
 
 Nếu reporter của bạn phải thực thi các thao tác bất đồng bộ để báo cáo dữ liệu (ví dụ: tải lên file log hoặc các tài nguyên khác), bạn có thể ghi đè phương thức `isSynchronised` trong reporter tùy chỉnh của mình để WebdriverIO runner chờ cho đến khi bạn đã xử lý xong mọi thứ. Một ví dụ về điều này có thể thấy trong [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts):
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 Bằng cách này, runner sẽ chờ cho đến khi toàn bộ thông tin log được tải lên.
 
-## Xuất bản Reporter lên NPM
+## Xuất bản Reporter lên NPM {#publish-reporter-on-npm}
 
 Để giúp cộng đồng WebdriverIO dễ dàng sử dụng và khám phá reporter hơn, vui lòng tuân theo các khuyến nghị sau:
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### Thêm Service đã xuất bản vào WDIO CLI và Tài liệu
+### Thêm Service đã xuất bản vào WDIO CLI và Tài liệu {#add-published-service-to-wdio-cli-and-docs}
 
 Chúng tôi thực sự trân trọng mọi plugin mới có thể giúp người khác chạy test tốt hơn! Nếu bạn đã tạo một plugin như vậy, hãy cân nhắc thêm nó vào CLI và tài liệu của chúng tôi để nó dễ được tìm thấy hơn.
 

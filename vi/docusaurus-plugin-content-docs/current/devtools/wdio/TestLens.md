@@ -14,7 +14,7 @@ TestLens cung cấp khả năng điều hướng mã thông minh giữa giao di�
 
 Sự kết nối liền mạch giữa giao diện và mã này giúp tăng tốc quá trình gỡ lỗi bằng cách loại bỏ việc tìm kiếm mã thủ công khi điều tra các test bị lỗi.
 
-## Demo
+## Demo {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

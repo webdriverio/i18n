@@ -6,7 +6,7 @@ description: "为 Vue.js 设置 WebdriverIO 浏览器运行器，使用 Testing 
 
 [Vue.js](https://vuejs.org/) 是一个易学易用、性能出色且适用场景丰富的 Web 用户界面构建框架。你可以使用 WebdriverIO 及其[浏览器运行器](/docs/runner#browser-runner)直接在真实浏览器中测试 Vue.js 组件。
 
-## 设置
+## 设置 {#setup}
 
 要在你的 Vue.js 项目中设置 WebdriverIO，请按照我们组件测试文档中的[说明](/docs/component-testing#set-up)进行操作。请确保在运行器选项中选择 `vue` 作为预设，例如：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## 编写测试
+## 编写测试 {#writing-tests}
 
 假设你有以下 Vue.js 组件：
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 你可以在我们的[示例仓库](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite)中找到 Vue.js 的 WebdriverIO 组件测试套件的完整示例。
 
-## 在 Vue3 中测试异步组件
+## 在 Vue3 中测试异步组件 {#testing-async-components-in-vue3}
 
 如果你使用的是 Vue v3，并且要测试如下所示的[异步组件](https://vuejs.org/guide/built-ins/suspense.html#async-setup)：
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## 在 Nuxt 中测试 Vue 组件
+## 在 Nuxt 中测试 Vue 组件 {#testing-vue-components-in-nuxt}
 
 如果你使用的是 Web 框架 [Nuxt](https://nuxt.com/)，WebdriverIO 将自动启用[自动导入](https://nuxt.com/docs/guide/concepts/auto-imports)功能，让测试 Vue 组件和 Nuxt 页面变得简单。但是，你在配置中定义的、需要 Nuxt 应用上下文的 [Nuxt 模块](https://nuxt.com/modules)均无法得到支持。
 
@@ -229,7 +229,7 @@ WebdriverIO 还提供了一个用于在 Nuxt 应用上运行 e2e 测试的服务
 
 :::
 
-### 模拟内置组合式函数
+### 模拟内置组合式函数 {#mocking-built-in-composables}
 
 如果你的组件使用了原生 Nuxt 组合式函数，例如 [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data)，WebdriverIO 会自动模拟这些函数，并允许你修改它们的行为或对其进行断言，例如：
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### 处理第三方组合式函数
+### 处理第三方组合式函数 {#handling-3rd-party-composables}
 
 所有能够增强 Nuxt 项目功能的[第三方模块](https://nuxt.com/modules)都无法被自动模拟。在这些情况下，你需要手动模拟它们，例如，假设你的应用使用了 [Supabase](https://nuxt.com/modules/supabase) 模块插件：
 

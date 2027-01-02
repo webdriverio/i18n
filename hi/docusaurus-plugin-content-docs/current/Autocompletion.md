@@ -4,7 +4,7 @@ title: ऑटोकम्प्लीशन
 description: "IntelliJ, WebStorm और Visual Studio Code में WebdriverIO कमांड्स के लिए ऑटोकम्प्लीशन और इनलाइन API डॉक्यूमेंटेशन प्राप्त करें।"
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 IDEA और WebStorm में ऑटोकम्प्लीशन बिना किसी अतिरिक्त सेटअप के काम करता है।
 
@@ -20,7 +20,7 @@ IDEA और WebStorm में ऑटोकम्प्लीशन बिना
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code में आमतौर पर टाइप सपोर्ट स्वचालित रूप से इंटीग्रेटेड होता है और कोई कार्रवाई करने की आवश्यकता नहीं होती है।
 

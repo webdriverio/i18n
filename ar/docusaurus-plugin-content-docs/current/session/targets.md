@@ -12,7 +12,7 @@ description: افتح متصفحًا أو تطبيق هاتف محمول أو ت
 
 <a id="postcard"></a>
 
-## المتصفحات
+## المتصفحات {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 يُفتح Chrome دون واجهة (headless). أضف `--headed` لإظهار النافذة. يُنزَّل Chrome وFirefox وEdge عند أول استخدام إذا لم تكن مثبّتة. يتطلب Safari المحلي نظام macOS. أما Safari السحابي أو البعيد فيعمل من أي مضيف.
 
-### وكيل المستخدم في الوضع دون واجهة
+### وكيل المستخدم في الوضع دون واجهة {#user-agent-in-headless-mode}
 
 يعرّف Chrome وEdge في الوضع دون واجهة نفسيهما بالرمز `HeadlessChrome/<version>` في وكيل المستخدم. أما النافذة المرئية للمتصفح نفسه فترسل `Chrome/<version>`. ترفض مواقع كثيرة الطلبات التي تحمل رمز الوضع دون واجهة: يردّ Akamai بـ "Access Denied" ويعرض Cloudflare "Just a moment...". يتخذان القرار بناءً على الطلب، قبل تشغيل أي نص برمجي في الصفحة. وعندها سيرى الوكيل صفحة حظر لا يراها أبدًا الشخص الذي يفتح الموقع نفسه.
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android وiOS
+## Android وiOS {#android-and-ios}
 
 يعمل Android وiOS عبر Appium 3. يبلّغ `doctor android` عن الخادم أو المشغّل المفقود مع أمر التثبيت.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. تستخدم حزمة Android ال
 
 <a id="native-boarding-pass"></a>
 
-### التطبيق التجريبي الأصلي
+### التطبيق التجريبي الأصلي {#native-demo-app}
 
 على المحاكي أو الجهاز، تطبيق الاختبار نفسه هو ملف apk للإصدار v2.2.0:
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### محاكي iOS
+### محاكي iOS {#ios-simulator}
 
 الشاشات نفسها موجودة في إصدار المحاكي v2.2.0، [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). فك ضغطه وثبّت `wdiodemoapp.app` على محاكٍ قيد التشغيل (`xcrun simctl install booted`). معرّف الحزمة هو `org.wdiodemoapp`. هذا الملف الثنائي تطبيق لمحاكي iPhone (arm64، iOS 15.1 أو أحدث). يحتاج إلى macOS وXcode. لا يوجد مشغّل iOS في هذه الصفحة.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 كرّر `drag` للقطع الثماني الأخرى، بترتيب الصينية نفسه المستخدم في Android.
 
-## تطبيقات سطح المكتب
+## تطبيقات سطح المكتب {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron وTauri وDioxus
+## Electron وTauri وDioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## الأجهزة السحابية
+## الأجهزة السحابية {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 يمنح `--tunnel true` بدون اسم النفقَ اسمًا مُولَّدًا (`wdio-session-<id>`)، حتى لا تتشارك جلستان نفقًا بالخطأ. تتشارك الجلسات في العملية نفسها التي تسمّي النفق نفسه ذلك النفق، ويتوقف بعد إغلاق آخرها. تعمل كل جلسة CLI في عملية daemon خاصة بها وتبدأ نفقها الخاص، لذا امنح جلسات CLI المتزامنة أسماء أنفاق مختلفة. يبدأ BrowserStack Local بدون `force` تحت اسم مُولَّد، لذا تحتفظ كل جلسة من الجلسات المتزامنة غير المسمّاة بنفقها الخاص. يبدأ نفق BrowserStack المسمّى (`--tunnel <name>` أو `--tunnel-name <name>`) مع `force`، ما يجعل BrowserStack ينهي مثيلات Local الأخرى العاملة على المفتاح نفسه قبل أن يبدأ؛ لذا استخدم نفقًا مسمّى فقط عندما تكون تلك المثيلات قديمة.
 
-## ملف إعدادات WebdriverIO
+## ملف إعدادات WebdriverIO {#a-webdriverio-config}
 
 يمكن أن يأخذ `open` ملف إعدادات وفهرس إمكانية بدلًا من اسم الهدف:
 
@@ -255,7 +255,7 @@ npx wdio session open ./wdio.conf.ts 0
 
 توجّه `--hostname` و`--port` و`--path` و`--protocol` الجلسة إلى نقطة نهاية WebDriver تعمل بالفعل. لا يؤدي إغلاق الجلسة إلى إيقاف نقطة النهاية تلك.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 | الرسالة | ما يجب فعله |
 | --- | --- |
@@ -272,7 +272,7 @@ npx wdio session open ./wdio.conf.ts 0
 | `App not found:` | مرّر مسار apk موجودًا، أو استخدم `--package` و`--activity` لتطبيق مثبّت بالفعل. |
 | `Pass --package <id>.` | يحتاج `deeplink` إلى `--package` على Android. |
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - [اللقطات والمراجع](/docs/session/snapshots) — اقرأ الشاشة بعد `open`
 - [الأوامر](/docs/session-commands) — جميع علامات `open`

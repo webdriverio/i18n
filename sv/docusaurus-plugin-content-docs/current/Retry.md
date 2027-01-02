@@ -6,7 +6,7 @@ description: "Kör om instabila tester i Mocha, Jasmine eller Cucumber, kör om 
 
 Du kan köra om vissa tester med WebdriverIO-testrunnern som visar sig vara instabila på grund av saker som ett instabilt nätverk eller race conditions. (Det rekommenderas dock inte att bara öka antalet omkörningar om tester blir instabila!)
 
-## Kör om sviter i Mocha
+## Kör om sviter i Mocha {#rerun-suites-in-mocha}
 
 Sedan version 3 av Mocha kan du köra om hela testsviter (allt inuti ett `describe`-block). Om du använder Mocha bör du föredra denna omkörningsmekanism framför WebdriverIO-implementationen som endast låter dig köra om vissa testblock (allt inom ett `it`-block). För att kunna använda metoden `this.retries()` måste svitblocket `describe` använda en obunden funktion `function(){}` istället för en pilfunktion `() => {}`, som beskrivs i [Mocha-dokumentationen](https://mochajs.org/#arrow-functions). Med Mocha kan du också ange ett antal omkörningar för alla specs med `mochaOpts.retries` i din `wdio.conf.js`.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Kör om enskilda tester i Jasmine eller Mocha
+## Kör om enskilda tester i Jasmine eller Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 För att köra om ett visst testblock kan du helt enkelt ange antalet omkörningar som sista parameter efter testblockets funktion:
 
@@ -109,13 +109,13 @@ Denna omkörningsmekanism tillåter endast omkörning av enskilda hooks eller te
 
 Med Mocha delar alla försök för ett test eller en hook på samma timeout: Mocha startar timern en gång och underkänner testet när alla försök tillsammans tar längre tid än timeouten. Denna mekanism kör alltså om ett test eller en hook som misslyckas (till exempel en misslyckad assertion eller ett misslyckat kommando), men inte ett som når sin timeout, eftersom ett senare försök inte skulle hinna slutföras i tid. Timeout-felet för ett test eller en hook med WebdriverIO-omkörningar anger vilket försök som fick timeout, till exempel `(WDIO attempt 2/3)`. För tester som kan få timeout, använd [Mochas omkörningar](https://mochajs.org/#retry-tests) (`this.retries()`): Mocha kör varje försök igen med en full timeout.
 
-## Omkörning i Cucumber
+## Omkörning i Cucumber {#rerunning-in-cucumber}
 
-### Kör om hela sviter i Cucumber
+### Kör om hela sviter i Cucumber {#rerun-full-suites-in-cucumber}
 
 För cucumber >=6 kan du ange konfigurationsalternativet [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) tillsammans med den valfria parametern `retryTagFilter` för att låta alla eller några av dina misslyckade scenarier få ytterligare omkörningar tills de lyckas.
 
-### Kör om stegdefinitioner i Cucumber
+### Kör om stegdefinitioner i Cucumber {#rerun-step-definitions-in-cucumber}
 
 För att definiera ett antal omkörningar för vissa stegdefinitioner applicerar du helt enkelt ett retry-alternativ på dem, till exempel:
 
@@ -133,7 +133,7 @@ export default function () {
 
 Omkörningar kan endast definieras i din fil med stegdefinitioner, aldrig i din feature-fil.
 
-## Lägg till omkörningar per spec-fil
+## Lägg till omkörningar per spec-fil {#add-retries-on-a-per-specfile-basis}
 
 Tidigare fanns endast omkörningar på test- och svitnivå, vilket fungerar bra i de flesta fall.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Kör ett specifikt test flera gånger
+## Kör ett specifikt test flera gånger {#run-a-specific-test-multiple-times}
 
 Detta är till för att hjälpa till att förhindra att instabila tester introduceras i en kodbas. Genom att lägga till cli-alternativet `--repeat` körs de angivna specs eller sviterna N gånger. När denna cli-flagga används måste även flaggan `--spec` eller `--suite` anges.
 

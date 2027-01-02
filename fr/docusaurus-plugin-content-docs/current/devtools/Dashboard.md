@@ -8,14 +8,14 @@ Le mode live ouvre l'interface DevTools dans une fenêtre de navigateur externe 
 
 Lorsque vous exécutez vos tests, l'interface DevTools s'ouvre automatiquement dans une fenêtre de navigateur externe et les tests commencent immédiatement avec une visualisation en temps réel. Une fois la première exécution terminée, utilisez les boutons de lecture pour relancer des tests ou des suites individuellement, et le bouton d'arrêt pour interrompre à tout moment les tests en cours.
 
-## Ce qu'affiche le tableau de bord
+## Ce qu'affiche le tableau de bord {#what-the-dashboard-shows}
 
 - **Aperçu du navigateur en direct** — observez le navigateur testé pendant l'exécution des commandes.
 - **Progression des tests** — les suites et les tests se mettent à jour au fil de leur exécution.
 - **Exécution des commandes** — chaque action apparaît en flux au moment où elle se produit. Une attente apparaît dès qu'elle commence, sous la forme d'une ligne regroupant les commandes émises par sa condition ; voir [Waits](/docs/devtools/wdio/trace-mode#waits). Dans WebdriverIO, un chargement de page ou un clic (`url`, `navigateTo`, `click`, `elementClick`) apparaît également dès qu'il commence, de sorte qu'une première page lente ne laisse pas la liste vide. Une ligne encore en cours affiche « running » à la place de sa durée jusqu'à ce qu'elle se termine.
 - **Onglets de l'espace de travail** — Actions et Metadata, ainsi que Source, Log, Console, Network et Errors (chacun avec un badge indiquant un nombre), et Compare après un [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
 
-## Fonctionnalités du mode live
+## Fonctionnalités du mode live {#live-mode-features}
 
 - **[Réexécution et visualisation interactives des tests](/docs/devtools/wdio/interactive-test-rerunning)** — Aperçus du navigateur en temps réel avec réexécution des tests
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — Capturez un test en échec, relancez-le et comparez les deux exécutions côte à côte
@@ -26,7 +26,7 @@ Lorsque vous exécutez vos tests, l'interface DevTools s'ouvre automatiquement d
 - **[Prise en charge de plusieurs frameworks](/docs/devtools/wdio/multi-framework-support)** — Fonctionne avec Mocha, Jasmine et Cucumber
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — Enregistrement vidéo automatique des sessions de navigateur
 
-## Masquage des mots de passe
+## Masquage des mots de passe {#password-masking}
 
 La page rejouée par une exécution n'affiche jamais ce qui a été saisi dans un champ de mot de passe, en mode live comme en mode trace, sur les quatre adaptateurs. Le collecteur remplace la valeur de chaque `<input type="password">` par `••••`, un espace réservé fixe qui en masque la longueur, avant qu'elle ne quitte le navigateur : dans l'ancre DOM, dans les enregistrements d'état des champs et dans chaque mutation de l'attribut `value`, frappe après frappe. Un champ transformé en champ texte par un bouton « afficher le mot de passe » reste masqué. Un champ vide reste vide, et tous les autres champs (texte, e-mail, recherche, zones de texte, régions éditables) sont enregistrés tels que saisis.
 
@@ -79,11 +79,11 @@ L'adaptateur Python accepte `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`
 - **Les clés d'objet** dans les données capturées (la clé d'un corps JSON) et les noms de fichiers, qui sont conservés afin que les données gardent leur structure.
 - **Le terminal.** Ce que le lanceur de tests affiche lui-même relève du lanceur, pas de l'adaptateur.
 
-## Configurer la fenêtre du tableau de bord
+## Configurer la fenêtre du tableau de bord {#configuring-the-dashboard-window}
 
 Les options `port`, `hostname` et `devtoolsCapabilities` contrôlent le serveur de l'interface DevTools et la fenêtre dans laquelle elle s'ouvre. Consultez la [référence de configuration](/docs/devtools/reference) pour plus de détails. Dans WebdriverIO, le launcher démarre d'abord le serveur et ouvre la fenêtre en même temps que le premier test, afin que les tests n'attendent pas le démarrage du navigateur de la fenêtre ; ce qu'ils envoient avant la connexion de la fenêtre s'affiche dès qu'elle se connecte.
 
-## Exécuter le backend de manière autonome
+## Exécuter le backend de manière autonome {#running-the-backend-on-its-own}
 
 Les adaptateurs démarrent le serveur du tableau de bord dans le même processus, vous n'avez donc normalement jamais à vous en occuper. Il est également distribué sous forme de binaire autonome, ce qui est utile lorsque le tableau de bord doit survivre à une seule exécution — ou lorsque les tests ne sont pas en JavaScript, comme avec l'adaptateur Python (voir la page [Selenium](/docs/devtools/selenium)).
 

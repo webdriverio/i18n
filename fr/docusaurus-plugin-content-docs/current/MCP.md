@@ -4,11 +4,11 @@ title: MCP (Model Context Protocol)
 description: "Permettez aux assistants IA d'automatiser les navigateurs et les applications mobiles grâce au serveur MCP de WebdriverIO, y compris l'installation, l'utilisation avec Claude et les outils disponibles."
 ---
 
-## Que peut-il faire ?
+## Que peut-il faire ? {#what-can-it-do}
 
 WebdriverIO MCP est un **serveur Model Context Protocol (MCP)** qui permet aux assistants IA d'automatiser et d'interagir avec les navigateurs web et les applications mobiles.
 
-### Pourquoi WebdriverIO MCP ?
+### Pourquoi WebdriverIO MCP ? {#why-webdriverio-mcp}
 
 -   **Priorité au mobile** : contrairement aux serveurs MCP limités aux navigateurs, WebdriverIO MCP prend en charge l'automatisation des applications natives iOS et Android via Appium
 -   **Sélecteurs multiplateformes** : la détection intelligente des éléments génère automatiquement plusieurs stratégies de localisation (accessibility ID, XPath, UiAutomator, prédicats iOS)
@@ -44,7 +44,7 @@ L'automatisation mobile nécessite un serveur Appium en cours d'exécution avec 
 
 :::
 
-## Installation
+## Installation {#installation}
 
 La façon la plus simple d'utiliser `@wdio/mcp` est via npx, sans aucune installation locale :
 
@@ -58,7 +58,7 @@ Ou installez-le globalement :
 npm install -g @wdio/mcp
 ```
 
-## Utilisation avec Claude
+## Utilisation avec Claude {#usage-with-claude}
 
 Pour utiliser WebdriverIO MCP avec Claude, modifiez le fichier de configuration :
 
@@ -75,7 +75,7 @@ Pour utiliser WebdriverIO MCP avec Claude, modifiez le fichier de configuration 
 
 Après avoir ajouté la configuration, redémarrez votre environnement. Les outils WebdriverIO MCP seront disponibles pour les tâches d'automatisation de navigateurs et d'applications mobiles.
 
-### Utilisation avec Claude Code
+### Utilisation avec Claude Code {#usage-with-claude-code}
 
 Claude Code détecte automatiquement les serveurs MCP. Vous pouvez le configurer dans le fichier `.claude/settings.json` ou `.mcp.json` de votre projet.
 
@@ -85,9 +85,9 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 ```
 Vérifiez-le en exécutant la commande `/mcp` dans Claude Code.
 
-## Exemples de démarrage rapide
+## Exemples de démarrage rapide {#quick-start-examples}
 
-### Automatisation de navigateur
+### Automatisation de navigateur {#browser-automation}
 
 Demandez à Claude d'automatiser des tâches dans le navigateur :
 
@@ -98,7 +98,7 @@ Demandez à Claude d'automatiser des tâches dans le navigateur :
 "Find all visible links on the page"
 ```
 
-### Automatisation d'applications mobiles
+### Automatisation d'applications mobiles {#mobile-app-automation}
 
 Demandez à Claude d'automatiser des applications mobiles :
 
@@ -109,9 +109,9 @@ Demandez à Claude d'automatiser des applications mobiles :
 "Take a screenshot of the current screen"
 ```
 
-## Fonctionnalités
+## Fonctionnalités {#capabilities}
 
-### Automatisation de navigateur
+### Automatisation de navigateur {#browser-automation-1}
 
 | Fonctionnalité | Description |
 |---------|-------------|
@@ -125,7 +125,7 @@ Demandez à Claude d'automatiser des applications mobiles :
 | **Émulation d'appareils** | Émuler des viewports mobile/tablette dans le navigateur (BiDi requis) |
 | **Exécution de scripts** | Exécuter du JavaScript personnalisé dans le contexte du navigateur |
 
-### Automatisation Electron
+### Automatisation Electron {#electron-automation}
 
 | Fonctionnalité | Description |
 |---------|-------------|
@@ -135,7 +135,7 @@ Demandez à Claude d'automatiser des applications mobiles :
 | **Deeplinks** | Déclencher des deeplinks via l'application en cours d'exécution |
 | **Mocking** | Simuler des fonctions de l'API Electron (nécessite `enable_tools` pour le groupe `mocks`) |
 
-### Automatisation d'applications mobiles (iOS/Android)
+### Automatisation d'applications mobiles (iOS/Android) {#mobile-app-automation-iosandroid}
 
 | Fonctionnalité | Description |
 |---------|-------------|
@@ -148,7 +148,7 @@ Demandez à Claude d'automatiser des applications mobiles :
 | **Autorisations** | Gestion automatique des autorisations et des alertes |
 | **Exécution de scripts** | Exécuter des commandes mobiles Appium (pressKey, deepLink, shell, etc.) |
 
-### Fournisseurs cloud
+### Fournisseurs cloud {#cloud-providers}
 
 | Fonctionnalité | Description |
 |---------|-------------|
@@ -158,16 +158,16 @@ Demandez à Claude d'automatiser des applications mobiles :
 | **Tunnel local** | Gérer automatiquement les binaires de tunnel propres à chaque fournisseur pour accéder à localhost |
 | **Rapports** | Étiqueter les sessions avec des libellés de projet/build/session (fonctionne de la même manière chez tous les fournisseurs) |
 
-## Prérequis
+## Prérequis {#prerequisites}
 
-### Automatisation de navigateur
+### Automatisation de navigateur {#browser-automation-2}
 
 -   **Chrome, Firefox, Edge ou Safari** doit être installé
 -   WebdriverIO gère automatiquement les pilotes
 
-### Automatisation mobile
+### Automatisation mobile {#mobile-automation}
 
-#### iOS
+#### iOS {#ios}
 
 1. **Installez Xcode** depuis le Mac App Store
 2. **Installez les outils en ligne de commande Xcode** :
@@ -189,7 +189,7 @@ Demandez à Claude d'automatiser des applications mobiles :
 6. **Pour les simulateurs** : ouvrez Xcode → Window → Devices and Simulators pour créer/gérer des simulateurs
 7. **Pour les appareils réels** : vous aurez besoin de l'UDID de l'appareil (identifiant unique de 40 caractères)
 
-#### Android
+#### Android {#android}
 
 1. **Installez Android Studio** et configurez le SDK Android
 2. **Définissez les variables d'environnement** :
@@ -213,9 +213,9 @@ Demandez à Claude d'automatiser des applications mobiles :
 6. **Créez un émulateur** via Android Studio → Virtual Device Manager
 7. **Démarrez l'émulateur** avant d'exécuter les tests
 
-## Architecture
+## Architecture {#architecture}
 
-### Fonctionnement
+### Fonctionnement {#how-it-works}
 
 WebdriverIO MCP sert de passerelle entre les assistants IA et l'automatisation de navigateurs/mobiles :
 
@@ -235,22 +235,22 @@ WebdriverIO MCP sert de passerelle entre les assistants IA et l'automatisation d
             └───────────────┘             └───────────────┘             └───────────────┘
 ```
 
-### Gestion des sessions
+### Gestion des sessions {#session-management}
 
 -   **Sessions multiples nommées** : donnez un `name` à une session dans `start_session` ou `attach_session`, et elle s'exécute en parallèle des autres lorsqu'elle est démarrée avec `onExisting: "keep"`. Sans `keep`, une nouvelle session remplace la session active
 -   **Ciblage** : tous les outils, à l'exception de ceux sans session (`start_session`, `attach_session`, `launch_chrome`, `list_apps`, `upload_app`, `query_docs`, `enable_tools`), acceptent un argument `session` contenant un nom ou un ID de session. Sans cet argument, l'outil utilise la session par défaut. Les résultats sont préfixés par `[session: name (id8)]` lorsqu'une cible est transmise ou que plusieurs sessions sont actives
 -   **L'état de la session** est conservé globalement entre les appels d'outils
 -   **Détachement automatique** : les sessions dont l'état est préservé (`noReset: true`) se détachent automatiquement à la fermeture
 
-### Détection des éléments
+### Détection des éléments {#element-detection}
 
-#### Navigateur (Web)
+#### Navigateur (Web) {#browser-web}
 
 -   Utilise un script de navigateur optimisé pour trouver tous les éléments visibles et interactifs
 -   Renvoie les éléments avec leurs sélecteurs CSS, ID, classes et informations ARIA
 -   Prend en charge le filtrage par viewport et la pagination
 
-#### Mobile (applications natives)
+#### Mobile (applications natives) {#mobile-native-apps}
 
 -   Utilise une analyse efficace de la source XML de la page (2 appels HTTP contre plus de 600 pour les requêtes traditionnelles)
 -   Classification des éléments propre à chaque plateforme pour Android et iOS
@@ -261,11 +261,11 @@ WebdriverIO MCP sert de passerelle entre les assistants IA et l'automatisation d
     -   XPath (complet et simplifié)
     -   UiAutomator (Android) / Prédicats (iOS)
 
-## Syntaxe des sélecteurs
+## Syntaxe des sélecteurs {#selector-syntax}
 
 Le serveur MCP prend en charge plusieurs stratégies de sélection. Consultez [Sélecteurs](./mcp/selectors) pour une documentation détaillée.
 
-### Web (CSS/XPath)
+### Web (CSS/XPath) {#web-cssxpath}
 
 ```
 # Sélecteurs CSS
@@ -282,7 +282,7 @@ button=Exact Button Text
 a*=Partial Link Text
 ```
 
-### Mobile (multiplateforme)
+### Mobile (multiplateforme) {#mobile-cross-platform}
 
 ```
 # Accessibility ID (recommandé - fonctionne sur iOS et Android)
@@ -302,11 +302,11 @@ android=new UiSelector().text("Login")
 //XCUIElementTypeButton[@label="Login"]
 ```
 
-## Outils disponibles
+## Outils disponibles {#available-tools}
 
 Le serveur MCP fournit 42 outils pour l'automatisation de navigateurs, d'Electron et d'applications mobiles. Consultez [Outils](./mcp/tools) pour la référence complète, y compris les outils masqués jusqu'à ce qu'un groupe soit activé avec `enable_tools` (voir [Visibilité des outils](./mcp/tools#tool-visibility)).
 
-### Flux de travail recommandé
+### Flux de travail recommandé {#recommended-workflow}
 
 1. Prenez un `snapshot` pour lire la page. Ses refs, comme `e12`, sont ce que les autres outils acceptent comme sélecteurs.
 2. Agissez sur ces refs avec `click_element`, `set_value` ou `select_option`.
@@ -359,7 +359,7 @@ Les refs du dernier résultat restent valides jusqu'à ce que la page change. En
 | `upload_app` | cloud | Téléverser un `.apk`/`.ipa` chez un fournisseur cloud (groupe `cloud-apps`) |
 | `enable_tools` | all | Afficher les outils masqués d'un ou plusieurs groupes |
 
-## Ressources MCP
+## Ressources MCP {#mcp-resources}
 
 En plus des outils, le serveur expose l'état des sessions en temps réel sous forme de ressources MCP. Consultez [Ressources](./mcp/resources) pour la référence complète.
 
@@ -386,17 +386,17 @@ En plus des outils, le serveur expose l'état des sessions en temps réel sous f
 | `wdio://testmu/local-binary` | Instructions de configuration de TestMu Tunnel |
 | `wdio://testingbot/local-binary` | Instructions de configuration de TestingBot Tunnel |
 
-## Gestion automatique
+## Gestion automatique {#automatic-handling}
 
-### Autorisations
+### Autorisations {#permissions}
 
 Par défaut, le serveur MCP accorde automatiquement les autorisations aux applications (`autoGrantPermissions: true`), ce qui évite d'avoir à gérer manuellement les boîtes de dialogue d'autorisation pendant l'automatisation.
 
-### Alertes système
+### Alertes système {#system-alerts}
 
 Les alertes système (comme « Autoriser les notifications ? ») sont acceptées automatiquement par défaut (`autoAcceptAlerts: true`). Il est possible de les configurer pour qu'elles soient plutôt rejetées avec `autoDismissAlerts: true`.
 
-## Transport
+## Transport {#transport}
 
 Par défaut, le serveur fonctionne via **stdio** (lancé comme sous-processus par le client IA). Pour les clients qui ne prennent pas en charge le MCP basé sur des sous-processus (llama.cpp, mode sécurisé de Codex), utilisez le **transport HTTP** :
 
@@ -406,7 +406,7 @@ npx @wdio/mcp --http --port 3000
 
 Consultez [Transport](./mcp/transport) pour toutes les options, y compris `--allowedHosts` et `--allowedOrigins`.
 
-## Optimisation des performances
+## Optimisation des performances {#performance-optimization}
 
 Le serveur MCP est optimisé pour une communication efficace avec les assistants IA :
 
@@ -416,7 +416,7 @@ Le serveur MCP est optimisé pour une communication efficace avec les assistants
 -   **Filtrage par viewport** : seuls les éléments visibles sont renvoyés par défaut
 -   **Pagination** : les grandes listes d'éléments peuvent être paginées pour réduire la taille des réponses
 
-## Gestion des erreurs
+## Gestion des erreurs {#error-handling}
 
 Tous les outils sont conçus avec une gestion robuste des erreurs :
 
@@ -424,59 +424,59 @@ Tous les outils sont conçus avec une gestion robuste des erreurs :
 -   Des messages d'erreur descriptifs aident à diagnostiquer les problèmes
 -   L'état de la session est conservé même lorsque des opérations individuelles échouent
 
-## Cas d'utilisation
+## Cas d'utilisation {#use-cases}
 
-### Assurance qualité
+### Assurance qualité {#quality-assurance}
 
 -   Exécution de cas de test assistée par l'IA
 -   Tests de régression visuelle avec captures d'écran
 -   Audit d'accessibilité via l'analyse de l'arbre d'accessibilité
 
-### Web scraping et extraction de données
+### Web scraping et extraction de données {#web-scraping--data-extraction}
 
 -   Naviguer dans des parcours complexes sur plusieurs pages
 -   Extraire des données structurées à partir de contenu dynamique
 -   Gérer l'authentification et les sessions
 
-### Tests d'applications mobiles
+### Tests d'applications mobiles {#mobile-app-testing}
 
 -   Automatisation des tests multiplateforme (iOS + Android)
 -   Validation des parcours d'onboarding
 -   Tests des deep links et de la navigation
 
-### Tests d'intégration
+### Tests d'intégration {#integration-testing}
 
 -   Tests de workflows de bout en bout
 -   Vérification de l'intégration API + UI
 -   Contrôles de cohérence multiplateforme
 
-## Dépannage
+## Dépannage {#troubleshooting}
 
-### Le navigateur ne démarre pas
+### Le navigateur ne démarre pas {#browser-wont-start}
 
 -   Assurez-vous que le navigateur cible est installé
 -   Vérifiez qu'aucun autre processus n'utilise le port de débogage par défaut (9222)
 -   Essayez le mode headless en cas de problèmes d'affichage
 
-### Échec de la connexion à Appium
+### Échec de la connexion à Appium {#appium-connection-failed}
 
 -   Vérifiez que le serveur Appium est en cours d'exécution (`appium`)
 -   Vérifiez l'hôte et le port Appium dans `appiumConfig`
 -   Assurez-vous que le pilote approprié est installé (`appium driver list`)
 
-### Problèmes avec le simulateur iOS
+### Problèmes avec le simulateur iOS {#ios-simulator-issues}
 
 -   Assurez-vous que Xcode est installé et à jour
 -   Vérifiez que des simulateurs sont disponibles (`xcrun simctl list devices`)
 -   Pour les appareils réels, vérifiez que l'UDID est correct
 
-### Problèmes avec l'émulateur Android
+### Problèmes avec l'émulateur Android {#android-emulator-issues}
 
 -   Assurez-vous que le SDK Android est correctement configuré
 -   Vérifiez que l'émulateur est en cours d'exécution (`adb devices`)
 -   Vérifiez que la variable d'environnement `ANDROID_HOME` est définie
 
-## Ressources
+## Ressources {#resources}
 
 -   [Référence des outils](./mcp/tools) - Liste complète des outils disponibles
 -   [Référence des ressources](./mcp/resources) - Ressources MCP pour l'état des sessions en temps réel

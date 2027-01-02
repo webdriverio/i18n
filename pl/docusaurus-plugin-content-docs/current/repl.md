@@ -28,7 +28,7 @@ REPL można również uruchomić przy użyciu capabilities z pliku konfiguracyjn
 
 Jeśli plik konfiguracyjny używa obiektu capabilities, wystarczy przekazać ścieżkę do pliku konfiguracyjnego. W przeciwnym razie, jeśli są to capabilities multi-remote, określ za pomocą argumentu pozycyjnego, której capability z listy lub z multi-remote użyć. Uwaga: w przypadku listy stosujemy indeksowanie od zera.
 
-### Przykład
+### Przykład {#example}
 
 WebdriverIO z tablicą capabilities:
 
@@ -137,7 +137,7 @@ wdio repl ios -v 11.3 -d 'iPhone 7' -u 123432abc
 
 Możesz zastosować dowolne opcje (zobacz `wdio repl --help`) dostępne dla twojej sesji REPL.
 
-### Podłączanie do `wdio session`
+### Podłączanie do `wdio session` {#attach-to-a-wdio-session}
 
 `wdio repl --session <name>` (alias `-s`) nie uruchamia przeglądarki. Podłącza REPL do sesji, którą [`wdio session`](/docs/session) już otworzyło, a odłączenie pozostawia tę sesję uruchomioną. Wstrzymywanie przebiegu testu zostało opisane w [Debugowanie testu za pomocą sesji](/docs/session/debug):
 

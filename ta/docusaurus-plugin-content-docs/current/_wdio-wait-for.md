@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 > wdio-wait-for என்பது [WebdriverIO](http://webdriver.io/) க்கான Node.js நூலகமாகும், இது வரையறுக்கப்பட்ட பணி முடிக்கப்படும் வரை குறிப்பிட்ட நிபந்தனைகளுக்காக காத்திருக்க செயல்பாடுகளை வழங்கும் பொதுவான நிபந்தனைகளின் தொகுப்பை வழங்குகிறது.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 உங்கள் திட்டத்தில் `wdio-wait-for` ஐப் பயன்படுத்த, இயக்கவும்:
 
 ```shell
@@ -24,7 +24,7 @@ npm i -D wdio-wait-for
 yarn add --dev wdio-wait-for
 ```
 
-## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md)
+## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md) {#api}
 
 - [alertIsPresent](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_alertispresent.md)
 - [numberOfWindowsToBe​](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_numberofwindowstobe_.md)
@@ -49,10 +49,10 @@ yarn add --dev wdio-wait-for
 - [not](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_not.md)
 - [or](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_or.md)
 
-## எடுத்துக்காட்டுகள்
+## எடுத்துக்காட்டுகள் {#examples}
 
-### இறக்குமதி
-#### CommonJS
+### இறக்குமதி {#import}
+#### CommonJS {#commonjs}
 
 நீங்கள் WebdriverIO v7 மற்றும் அதற்கு கீழ் [CommonJS](https://en.wikipedia.org/wiki/CommonJS) உடன் பயன்படுத்தினால், தொகுப்பை இறக்குமதி செய்ய `require` ஐப் பயன்படுத்த வேண்டும், எ.கா.:
 
@@ -70,7 +70,7 @@ const { alertIsPresent } = require('wdio-wait-for');
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-#### ESM
+#### ESM {#esm}
 
 TypeScript அல்லது WebdriverIO v8 மற்றும் அதற்கு மேல் நீங்கள் அனைத்து உதவி முறைகளையும் இறக்குமதி செய்ய `import` அறிக்கையைப் பயன்படுத்தலாம், எ.கா.:
 
@@ -90,14 +90,14 @@ import { elementToBeEnabled } from 'wdio-wait-for';
 browser.waitUntil(elementToBeEnabled('input'), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the element to be enabled' })
 ```
 
-### விழிப்பூட்டலுக்காக காத்திரு
+### விழிப்பூட்டலுக்காக காத்திரு {#wait-for-alert}
 இந்த குறியீடு துணுக்கு நிபந்தனைகளை எவ்வாறு பயன்படுத்துவது என்பதைக் காட்டுகிறது
 
 ```typescript
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-### உறுப்புகளுக்காக காத்திரு
+### உறுப்புகளுக்காக காத்திரு {#wait-for-elements}
 
 இந்த குறியீடு துணுக்கு நிபந்தனைகளை எவ்வாறு பயன்படுத்துவது என்பதைக் காட்டுகிறது, எ.கா. குறிப்பிட்ட எண்ணிக்கையிலான உறுப்புகள் இருப்பதற்காக காத்திருப்பது:
 
@@ -105,11 +105,11 @@ browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after 
 browser.waitUntil(numberOfElementsToBe('.links', 2), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the 2 elements' })
 ```
 
-## உரிமம்
+## உரிமம் {#license}
 
 [MIT உரிமம் பெற்றது](https://github.com/webdriverio/wdio-wait-for/blob/main/./LICENSE).
 
-## ஆசிரியர்
+## ஆசிரியர் {#author}
 
 யெவ்ஹென் லைச்சென்கோவ் - `elaichenkov@gmail.com`<br />
 கிறிஸ்டியன் ப்ரோமன் - `mail@bromann.dev`

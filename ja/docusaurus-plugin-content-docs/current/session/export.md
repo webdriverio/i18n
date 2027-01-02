@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 `history` はエクスポート前にステップを表示します。`history clear` はステップを破棄します。
 
-## ページオブジェクト
+## ページオブジェクト {#page-objects}
 
 `--page-objects` はスペックの隣にページオブジェクトを書き出します。セレクターは実行されたパスごとにグループ化されます。記録されたステップ内のリテラルな `$('…')` はゲッターになります。`$$`、たまたま `$('…')` を含む文字列、および動的な `$(selector)` はそのまま残ります。
 
@@ -27,7 +27,7 @@ npx wdio session export --page-objects --out test/specs/cart.e2e.ts
 
 `exec` ステップの先頭にある `import` は、テスト関数の外側、スペックの先頭に巻き上げられます。
 
-## ヘルパー
+## ヘルパー {#helpers}
 
 ステップが `exec` には長すぎる場合は、`.wdio/helpers/` の下にファイルを追加します。各ファイルは、ブラウザーを受け取り `addCommand` でコマンドを登録する関数をデフォルトエクスポートします。相対インポートはそのファイルからの相対パスのまま扱われます。ベアパッケージインポートはプロジェクトから解決されます。
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 ヘルパーはセッションの開始時に読み込まれ、`npx wdio session helpers --reload` でも再読み込みされます。`.wdio/helpers` がまだ存在しない場合、セッションはその作成を監視します。ヘルパーはエクスポートされたテスト内でカスタムコマンドになります。
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [コードを実行する](/docs/session/exec) — `export` が記録するステップ
 - [コマンド](/docs/session-commands) — `export`、`history`、`helpers` のフラグ

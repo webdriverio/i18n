@@ -23,7 +23,7 @@ WebdriverIO では、[`emulate`](/docs/api/browser/emulate) コマンドを使�
 
 `emulate` は、そのスコープをクリアする関数を返します。[`browser.restore()`](/docs/api/browser/restore) は、アクティブなすべてのスコープ、または指定したスコープをクリアします。
 
-## 位置情報
+## 位置情報 {#geolocation}
 
 ブラウザの位置情報を特定の地域に変更します。例：
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## カラースキームとその他のメディア機能
+## カラースキームとその他のメディア機能 {#color-scheme-and-other-media-features}
 
 `prefers-color-scheme` メディア機能を変更します：
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` は別のコマンドです。これは強制カラーテーマ（`'light'` または `'dark'`）を設定するもので、`forced-colors` メディア機能を設定するものではありません。そのメディア機能は、`media` で `forcedColors: 'none' | 'active'` として設定します。
 
-## ユーザーエージェント
+## ユーザーエージェント {#user-agent}
 
 ブラウザのユーザーエージェントを次のように変更します：
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 これはブラウザのユーザーエージェントのオーバーライドです。`navigator.userAgent` プロパティにパッチを当てるものではありません。ブラウザベンダーはユーザーエージェントを段階的に非推奨にしています。
 
-## オンライン状態
+## オンライン状態 {#online-state}
 
 ブラウジングコンテキストをオフラインにします：
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` を指定すると、`{ type: 'offline' }` を指定して `emulation.setNetworkConditions` を送信します。Fetch、WebSocket、WebTransport は失敗し、[`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) もそれに従います。`true` を指定するか、スコープを復元すると、この条件はクリアされます。スループットとレイテンシーは引き続き [`throttleNetwork`](/docs/api/browser/throttleNetwork) で設定します。BiDi のネットワーク条件はオフラインのみをサポートしています。
 
-## ロケール、タイムゾーン、タッチ
+## ロケール、タイムゾーン、タッチ {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` は BCP 47 タグです。`timezone` は IANA 名、または `+02:00` のようなオフセットです。`touch` は `maxTouchPoints` であり、`>= 1` の整数である必要があります。`touch` を復元するとオーバーライドがクリアされます。`0` を設定することはできません。
 
-## 画面、向き、レイアウト
+## 画面、向き、レイアウト {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` は `true` のみを受け付けます。仕様上の値は `true | null` であるため、`false` はありません。復元するとクリアされます。`textLayout` は `'mobile'` のみを受け付けます。`scripting` は無効化のみ可能です。仕様上、スクリプトを強制的に有効にすることはできません。`scrollbar` は `'classic'` または `'overlay'` です。
 
-## クロック
+## クロック {#clock}
 
 [`emulate`](/docs/emulation) コマンドを使用して、ブラウザのシステムクロックを変更できます。このコマンドは時間に関連するネイティブのグローバル関数をオーバーライドし、`clock.tick()` または返されたクロックオブジェクトを介して同期的に制御できるようにします。制御できるものは以下の通りです：
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 クロックは Unix エポック（タイムスタンプ 0）から開始します。つまり、`emulate` コマンドに他のオプションを渡さない場合、アプリケーション内で new Date をインスタンス化すると、1970 年 1 月 1 日の時刻になります。
 
-##### 例
+##### 例 {#example}
 
 `browser.emulate('clock', { ... })` を呼び出すと、現在のページおよびそれ以降のすべてのページのグローバル関数が即座に上書きされます。例：
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## デバイス
+## デバイス {#device}
 
 `emulate` コマンドは、特定のモバイルデバイスやデスクトップデバイスのエミュレートもサポートしています。デスクトップブラウザのエンジンはモバイルのものとは異なるため、これを決してモバイルテストに使用しないでください。アプリケーションが小さいビューポートサイズに対して特定の動作を提供する場合にのみ使用してください。
 

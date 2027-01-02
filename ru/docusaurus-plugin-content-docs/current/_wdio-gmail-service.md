@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Плагин WebdriverIO для получения электронных писем из Google Mail с использованием [Gmail Tester](https://github.com/levz0r/gmail-tester).
 
-## Установка
+## Установка {#installation}
 
 Самый простой способ — сохранить `wdio-gmail-service` как `devDependency` в вашем package.json.
 
@@ -29,13 +29,13 @@ import TabItem from '@theme/TabItem';
 npm install wdio-gmail-service --save-dev
 ```
 
-## Использование
+## Использование {#usage}
 
-### Аутентификация Gmail
+### Аутентификация Gmail {#gmail-authentication}
 
 Вам нужно следовать инструкциям в [Gmail Tester](https://github.com/levz0r/gmail-tester) для создания `credentials.json` (файл аутентификации OAuth2) и `token.json` (токен OAuth2).
 
-### Конфигурация
+### Конфигурация {#configuration}
 
 Добавьте сервис, добавив `gmail` в список сервисов, например:
 
@@ -55,23 +55,23 @@ export const config = {
 };
 ```
 
-## Параметры сервиса
+## Параметры сервиса {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 Абсолютный путь к файлу учетных данных JSON.
 
 Тип: `string`
 
 Обязательно: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 Абсолютный путь к файлу токена JSON.
 
 Тип: `string`
 
 Обязательно: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 Интервал между проверками входящих писем Gmail.
 
 Тип: `number`
@@ -80,7 +80,7 @@ export const config = {
 
 Обязательно: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 Максимальное время ожидания для поиска письма с заданными фильтрами.
 
 Тип: `number`
@@ -90,7 +90,7 @@ export const config = {
 Обязательно: `false`
 
 
-## Написание тестов
+## Написание тестов {#writing-tests}
 
 В вашем тесте WebdriverIO теперь можно проверить, было ли получено письмо.
 
@@ -104,46 +104,46 @@ describe('Example', () => {
 })
 ```
 
-## Параметры `checkInbox`
+## Параметры `checkInbox` {#checkinbox-parameters}
 
 Параметры команды требуют хотя бы один из `from`, `to` или `subject`:
 
-### `from`
+### `from` {#from}
 Фильтр по адресу электронной почты отправителя.
 
 Тип: `String`
 
-### `to`
+### `to` {#to}
 Фильтр по адресу электронной почты получателя.
 
 Тип: `String`
 
-### `subject`
+### `subject` {#subject}
 Фильтр по теме письма.
 
 Тип: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 Установите в true, чтобы получить декодированные тела писем.
 
 Тип: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 Установите в true, чтобы получить вложения электронной почты в кодировке base64.
 
 Тип: `boolean`
 
-### `before`
+### `before` {#before}
 Фильтровать сообщения, полученные до указанной даты.
 
 Тип: `Date`
 
-### `after`
+### `after` {#after}
 Фильтровать сообщения, полученные после указанной даты.
 
 Тип: `Date`
 
-### `label`
+### `label` {#label}
 Метка по умолчанию — 'INBOX', но может быть изменена на 'SPAM', 'TRASH' или пользовательскую метку. Полный список встроенных меток см. на https://developers.google.com/gmail/api/guides/labels?hl=en
 
 Тип: `String`

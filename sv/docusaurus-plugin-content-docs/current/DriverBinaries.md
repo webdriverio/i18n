@@ -6,13 +6,13 @@ description: "Låt WebdriverIO ladda ner och hantera webbläsardrivrutiner autom
 
 För att köra automatisering baserad på WebDriver-protokollet behöver du ha webbläsardrivrutiner konfigurerade som översätter automatiseringskommandona och kan köra dem i webbläsaren.
 
-## Automatisk konfiguration
+## Automatisk konfiguration {#automated-setup}
 
 Med WebdriverIO `v8.14` och senare behöver du inte längre manuellt ladda ner och konfigurera några webbläsardrivrutiner, eftersom detta hanteras av WebdriverIO. Allt du behöver göra är att ange vilken webbläsare du vill testa så sköter WebdriverIO resten.
 
 På ARM64, se [Chromedriver på ARM64](arm64-chromedriver) för hur konfigurationen av drivrutiner fungerar på macOS, Windows och Linux, och vad du ska göra när den inte kan konfigureras automatiskt.
 
-### Anpassa automatiseringsnivån
+### Anpassa automatiseringsnivån {#customizing-the-level-of-automation}
 
 WebdriverIO har tre automatiseringsnivåer:
 
@@ -104,7 +104,7 @@ Som standard startar och stoppar WebdriverIO drivrutinen automatiskt med en godt
 - Valfritt värde som skiljer sig från standardvärdet för [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path).
 - Valfritt värde för både [user](configuration#user) och [key](configuration#key).
 
-## Manuell konfiguration
+## Manuell konfiguration {#manual-setup}
 
 Följande beskriver hur du fortfarande kan konfigurera varje drivrutin individuellt. Du hittar en lista med alla drivrutiner i README-filen för [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver).
 
@@ -114,7 +114,7 @@ Om du vill konfigurera mobila och andra UI-plattformar, ta en titt på vår guid
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 För att automatisera Chrome kan du ladda ner Chromedriver direkt från [projektets webbplats](http://chromedriver.chromium.org/downloads) eller via NPM-paketet:
 
@@ -128,7 +128,7 @@ Du kan sedan starta den via:
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 För att automatisera Firefox, ladda ner den senaste versionen av `geckodriver` för din miljö och packa upp den i din projektkatalog:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Du kan ladda ner drivrutinen för Microsoft Edge från [projektets webbplats](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) eller som NPM-paket via:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # skriver ut: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver är förinstallerad på din MacOS och kan startas direkt via:
 

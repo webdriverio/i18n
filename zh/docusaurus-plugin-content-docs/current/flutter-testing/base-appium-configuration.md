@@ -8,7 +8,7 @@ WebdriverIO 使用 Appium 在移动模拟器（emulator 和 simulator）以及�
 
 有关通用的 Appium 设置和 capability 选项，请参阅 [Appium Service 文档](https://webdriver.io/docs/appium-service/)。
 
-## 安装依赖
+## 安装依赖 {#installing-dependencies}
 
 要测试 Flutter 应用，请安装 Appium 服务和 Flutter finder 包：
 
@@ -16,11 +16,11 @@ WebdriverIO 使用 Appium 在移动模拟器（emulator 和 simulator）以及�
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### 安装 Appium Flutter Driver
+### 安装 Appium Flutter Driver {#installing-the-appium-flutter-driver}
 
 你可以通过以下两种方式之一安装 Appium Flutter Driver（`appium-flutter-driver`）：
 
-#### 方式 1：作为开发依赖（推荐用于 CI/CD）
+#### 方式 1：作为开发依赖（推荐用于 CI/CD） {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 将驱动直接添加到 `devDependencies` 中，可以确保所有团队成员和 CI/CD 流水线都会自动安装该驱动，而无需额外的设置步骤：
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### 方式 2：通过 Appium CLI（本地设置）
+#### 方式 2：通过 Appium CLI（本地设置） {#option-2-via-appium-cli-local-setup}
 
 或者，你也可以使用 Appium CLI 将驱动安装到本地 Appium 环境中：
 
@@ -41,7 +41,7 @@ npm install --save-dev appium-flutter-driver
 npx appium driver install flutter
 ```
 
-### 包概览
+### 包概览 {#package-overview}
 
 这些包提供以下功能：
 - **`@wdio/appium-service` & `appium`**：在测试运行期间启动并管理 Appium 服务器。

@@ -6,7 +6,7 @@ description: "Protégez les données de test sensibles en suivant les bonnes pra
 
 WebdriverIO prend en compte l'aspect sécurité lorsqu'il propose des solutions. Voici quelques moyens de mieux sécuriser vos tests.
 
-## Bonnes pratiques
+## Bonnes pratiques {#best-practice}
 
 - Ne codez jamais en dur des données sensibles qui pourraient nuire à votre organisation si elles étaient exposées en texte clair.
 - Utilisez un mécanisme (tel qu'un coffre-fort) pour stocker de manière sécurisée les clés et les mots de passe et les récupérer au démarrage de vos tests de bout en bout.
@@ -18,13 +18,13 @@ Même pour des données de test, il est essentiel de se demander si, entre de ma
 
 :::
 
-## Masquage des données sensibles
+## Masquage des données sensibles {#masking-sensitive-data}
 
 Si vous utilisez des données sensibles pendant vos tests, il est essentiel de vous assurer qu'elles ne sont pas visibles par tous, par exemple dans les journaux. De plus, lors de l'utilisation d'un fournisseur cloud, des clés privées sont souvent impliquées. Ces informations doivent être masquées dans les journaux, les rapporteurs et les autres points de contact. Voici quelques solutions de masquage permettant d'exécuter des tests sans exposer ces valeurs.
 
-### WebDriverIO
+### WebDriverIO {#webdriverio}
 
-#### Masquer la valeur textuelle des commandes
+#### Masquer la valeur textuelle des commandes {#mask-commands-text-value}
 
 Les commandes `addValue` et `setValue` prennent en charge une valeur booléenne `mask` permettant de masquer le texte dans les journaux ainsi que dans les rapporteurs. De plus, d'autres outils, tels que les outils de performance et les outils tiers, recevront également la version masquée, ce qui renforce la sécurité.
 
@@ -64,7 +64,7 @@ Version minimale requise :
 
 :::
 
-#### Masquer dans les journaux WDIO
+#### Masquer dans les journaux WDIO {#mask-in-wdio-logs}
 
 Grâce à la configuration `maskingPatterns`, nous pouvons masquer les informations sensibles dans les journaux WDIO. Cependant, les journaux Appium ne sont pas couverts.
 
@@ -116,7 +116,7 @@ Version minimale requise :
 Pour les secrets transmis via la ligne de commande, le masquage peut échouer car le fichier wdio.conf.ts est analysé plus tard dans le cycle d'exécution. L'utilisation de variables d'environnement dans ces cas est fortement recommandée et beaucoup plus sûre.
 :::
 
-#### Désactiver les loggers WDIO
+#### Désactiver les loggers WDIO {#disable-wdio-loggers}
 
 Une autre façon d'empêcher la journalisation de données sensibles est d'abaisser ou de rendre silencieux le niveau de journalisation, ou de désactiver le logger.
 Cela peut être réalisé comme suit :
@@ -139,9 +139,9 @@ export const withSilentLogger = async <T>(promise: () => Promise<T>): Promise<T>
 };
 ```
 
-### Solutions tierces
+### Solutions tierces {#thirds-party-solutions}
 
-#### Appium
+#### Appium {#appium}
 Appium propose sa propre solution de masquage ; voir [Log filter](https://appium.io/docs/en/latest/guides/log-filters/)
  - Leur solution peut être délicate à utiliser. Une méthode, si possible, consiste à insérer un jeton dans votre chaîne, comme `@mask@`, et à l'utiliser comme expression régulière
  - Dans certaines versions d'Appium, les valeurs sont également journalisées avec chaque caractère séparé par une virgule, il faut donc être prudent.
@@ -179,7 +179,7 @@ const appium = [
 ] satisfies ServiceEntry;
 ```
 
-#### BrowserStack
+#### BrowserStack {#browserstack}
 
 BrowserStack offre également un certain niveau de masquage pour cacher certaines données ; voir [hide sensitive data](https://www.browserstack.com/docs/automate/selenium/hide-sensitive-data)
  - Malheureusement, la solution fonctionne en tout-ou-rien : toutes les valeurs textuelles des commandes fournies seront donc masquées.

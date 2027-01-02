@@ -5,7 +5,7 @@ description: "Sigue los diagramas de flujo que muestran cómo los comandos run, 
 ---
 Este diagrama de flujo ofrece una visión general de alto nivel de los comandos run, repl, config e install de @wdio/cli.
 
-## Análisis de los argumentos de la CLI
+## Análisis de los argumentos de la CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## El comando `run`
+## El comando `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Los comandos `repl`, `install` y `config`
+## Los comandos `repl`, `install` y `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

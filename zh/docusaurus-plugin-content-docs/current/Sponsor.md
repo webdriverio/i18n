@@ -6,26 +6,26 @@ description: "以企业或个人身份通过 GitHub Sponsors、Tidelift 或 Open
 
 WebdriverIO 是一个基于 MIT 许可证的开源项目，可供所有人免费使用。这个庞大生态系统的可持续发展以及创新功能的开发，都离不开赞助商们慷慨的资金支持，他们为项目的维护和持续发展做出了重要贡献。
 
-## 如何赞助​
+## 如何赞助​ {#how-to-sponsor}
 您可以通过 [GitHub Sponsors](https://github.com/sponsors/webdriverio)、[Tidelift](enterprise) 或 [OpenCollective](https://opencollective.com/webdriverio) 进行赞助。发票可通过 GitHub 的支付系统获取。我们同时接受按月定期赞助和一次性捐赠。定期赞助者可按照赞助等级中的规定获得 Logo 展示位。
 
 如果您对赞助等级、付款事宜或赞助商曝光数据有任何疑问，请联系 [sponsor@webdriver.io](mailto:sponsor@webdriver.io)。
 
 您还可以前往 WebdriverIO [周边商店](https://shop.webdriver.io/)，所有购买收益都将用于项目开发。
 
-## 以企业身份赞助 WebdriverIO​
+## 以企业身份赞助 WebdriverIO​ {#sponsoring-webdriverio-as-a-business}
 赞助 WebdriverIO 可以让您通过我们的网站（每月 6 万以上的页面浏览量）和 GitHub 项目的 README 获得极大的曝光度。此外，支持开源软件还能提升您的品牌声誉，这对于任何与开发者打交道的公司来说都是一项重要资产。
 
 如果您正在使用 WebdriverIO 测试一款能够创造收入的产品，那么赞助 WebdriverIO 的开发具有商业意义：它能确保您的产品所依赖的项目保持健康并得到积极维护。在 WebdriverIO 社区中获得的曝光度和积极的品牌形象，也能让您更容易吸引和招聘具有 WebdriverIO 经验的开发人员和 QA 工程师。
 
 __注意：__ 我们不接受来自赌博网站、论文代写服务、政治团体、仇恨团体、成人娱乐网站或任何其他我们认为无益于项目发展的组织的捐赠。我们不提供广告服务，我们是一个寻求用户资金支持的开源项目。
 
-## 以个人身份赞助 WebdriverIO​
+## 以个人身份赞助 WebdriverIO​ {#sponsoring-webdriverio-as-an-individual}
 如果您是个人用户，并且享受到了使用 WebdriverIO 带来的高效体验，不妨考虑捐赠以表达感谢——就像偶尔请我们喝杯咖啡一样。我们的许多团队成员都通过 GitHub Sponsors 接受赞助和捐赠。
 
 您也可以尝试说服您的雇主以企业身份赞助 WebdriverIO。这可能并不容易，但企业赞助对开源项目可持续发展的影响通常远大于个人捐赠，因此如果您能成功，将会给我们带来更大的帮助。
 
-## 等级权益​
+## 等级权益​ {#tier-benefits}
 
 - __<TierIcon tier="premium" /> 至尊（每月 1000 美元或更高）：__
   - 全球仅限两位赞助商
@@ -45,7 +45,7 @@ __注意：__ 我们不接受来自赌博网站、论文代写服务、政治团
 - __<TierIcon tier="individual" /> 个人支持者（每月 5 美元）：__
   - 名字将列在 [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio) 仓库的 [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) 文件中。
 
-## 当前赞助商
+## 当前赞助商 {#current-sponsors}
 
 ### 至尊 <TierIcon tier="premium" /> {#premium}
 

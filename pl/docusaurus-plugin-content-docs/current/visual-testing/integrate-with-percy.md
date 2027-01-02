@@ -4,17 +4,17 @@ title: Dla aplikacji webowych
 description: "Zintegruj testy WebdriverIO dla aplikacji webowych z BrowserStack Percy w celu przeprowadzania testów wizualnych – od utworzenia projektu po uruchamianie buildów."
 ---
 
-## Zintegruj swoje testy WebdriverIO z Percy
+## Zintegruj swoje testy WebdriverIO z Percy {#integrate-your-webdriverio-tests-with-percy}
 
 Przed integracją możesz zapoznać się z [samouczkiem przykładowego buildu Percy dla WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Zintegruj swoje zautomatyzowane testy WebdriverIO z BrowserStack Percy. Oto przegląd kroków integracji:
 
-### Krok 1: Utwórz projekt Percy
+### Krok 1: Utwórz projekt Percy {#step-1-create-a-percy-project}
 [Zaloguj się](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) do Percy. W Percy utwórz projekt typu Web, a następnie nadaj mu nazwę. Po utworzeniu projektu Percy wygeneruje token. Zanotuj go. Będzie potrzebny do ustawienia zmiennej środowiskowej w następnym kroku.
 
 Szczegółowe informacje na temat tworzenia projektu znajdziesz w sekcji [Utwórz projekt Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Krok 2: Ustaw token projektu jako zmienną środowiskową
+### Krok 2: Ustaw token projektu jako zmienną środowiskową {#step-2-set-the-project-token-as-an-environment-variable}
 
 Uruchom podane polecenie, aby ustawić PERCY_TOKEN jako zmienną środowiskową:
 
@@ -24,7 +24,7 @@ $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Krok 3: Zainstaluj zależności Percy
+### Krok 3: Zainstaluj zależności Percy {#step-3-install-percy-dependencies}
 
 Zainstaluj komponenty wymagane do przygotowania środowiska integracji dla Twojego zestawu testów.
 
@@ -34,7 +34,7 @@ Aby zainstalować zależności, uruchom następujące polecenie:
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### Krok 4: Zaktualizuj swój skrypt testowy
+### Krok 4: Zaktualizuj swój skrypt testowy {#step-4-update-your-test-script}
 
 Zaimportuj bibliotekę Percy, aby korzystać z metody i atrybutów wymaganych do wykonywania zrzutów ekranu.
 Poniższy przykład używa funkcji percySnapshot() w trybie asynchronicznym:
@@ -78,7 +78,7 @@ Argumenty metody snapshot to:
 ```sh
 percySnapshot(name[, options])
 ```
-### Tryb standalone
+### Tryb standalone {#standalone-mode}
 
 ```sh
 percySnapshot(browser, name[, options])
@@ -90,7 +90,7 @@ percySnapshot(browser, name[, options])
 
 Aby dowiedzieć się więcej, zobacz [Percy snapshot](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Krok 5: Uruchom Percy
+### Krok 5: Uruchom Percy {#step-5-run-percy}
 Uruchom swoje testy za pomocą polecenia `percy exec`, jak pokazano poniżej:
 
 Jeśli nie możesz użyć polecenia `percy:exec` lub wolisz uruchamiać testy za pomocą opcji uruchamiania w IDE, możesz użyć poleceń `percy:exec:start` i `percy:exec:stop`. Aby dowiedzieć się więcej, odwiedź stronę [Uruchom Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
@@ -114,7 +114,7 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## Odwiedź poniższe strony, aby uzyskać więcej szczegółów:
+## Odwiedź poniższe strony, aby uzyskać więcej szczegółów: {#visit-the-following-pages-for-more-details}
 - [Zintegruj swoje testy WebdriverIO z Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Strona dotycząca zmiennych środowiskowych](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Integracja za pomocą BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), jeśli korzystasz z BrowserStack Automate.

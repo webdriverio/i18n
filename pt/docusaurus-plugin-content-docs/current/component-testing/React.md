@@ -6,7 +6,7 @@ description: "Configure o browser runner do WebdriverIO para um projeto React co
 
 [React](https://reactjs.org/) torna fácil a criação de UIs interativas. Projete visualizações simples para cada estado da sua aplicação, e o React atualizará e renderizará de forma eficiente apenas os componentes certos quando seus dados mudarem. Você pode testar componentes React diretamente em um navegador real usando o WebdriverIO e seu [browser runner](/docs/runner#browser-runner).
 
-## Configuração
+## Configuração {#setup}
 
 Para configurar o WebdriverIO no seu projeto React, siga as [instruções](/docs/component-testing#set-up) na nossa documentação de testes de componentes. Certifique-se de selecionar `react` como preset nas opções do seu runner, por exemplo:
 
@@ -39,7 +39,7 @@ Você pode então iniciar os testes executando:
 npx wdio run ./wdio.conf.js
 ```
 
-## Escrevendo Testes
+## Escrevendo Testes {#writing-tests}
 
 Considerando que você tenha o seguinte componente React:
 

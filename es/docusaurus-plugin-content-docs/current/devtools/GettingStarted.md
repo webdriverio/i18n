@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools proporciona a tus pruebas de navegador de extremo a extremo una interfaz de herramientas para desarrolladores con la que ejecutar, depurar e inspeccionar la automatización: reproducción del DOM, capturas de pantalla por comando, captura de red y de consola, y grabaciones de pantalla de la sesión. Funciona en dos modos. El **modo en vivo** abre un [panel](/docs/devtools/dashboard) interactivo en una ventana del navegador mientras se ejecutan tus pruebas, para que puedas observarlas y volver a ejecutarlas en tiempo real. El **modo de traza** omite la interfaz y genera un [artefacto de traza](/docs/devtools/wdio/trace-mode) portátil y sin conexión (`trace.zip`) que puedes abrir más tarde en el reproductor `show-trace`, ideal para CI. Esta página te pone en marcha rápidamente con el modo en vivo; el modo de traza está a solo una opción de distancia.
 
-## Instalación y primera ejecución
+## Instalación y primera ejecución {#install--first-run}
 
 Elige tu adaptador, instálalo y añade la configuración mínima que se muestra a continuación. Ejecuta tus pruebas como de costumbre: el panel de DevTools se abre automáticamente en una nueva ventana del navegador.
 
@@ -150,7 +150,7 @@ Consulta las pestañas de Python en la [página de Selenium](/docs/devtools/sele
 </TabItem>
 </Tabs>
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - **Depurar una prueba fallida**: guías paso a paso para [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) y [Nightwatch](/docs/devtools/debug-nightwatch-tests), en tu máquina y en CI.
 - **[Modo de traza](/docs/devtools/wdio/trace-mode)**: establece `mode: 'trace'` para omitir la interfaz y generar un artefacto de traza portátil y sin conexión para CI.

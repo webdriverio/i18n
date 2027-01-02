@@ -6,14 +6,14 @@ description: "DevTools trace mode வேண்டுமென்றே பதி
 
 [Trace Mode](/docs/devtools/wdio/trace-mode) வேண்டுமென்றே தவிர்ப்பவையும், adapters முழுவதும் அறியப்பட்ட குறைபாடுகளும்.
 
-## Trace mode தவிர்ப்பவை
+## Trace mode தவிர்ப்பவை {#what-trace-mode-skips}
 
 - **DevTools UI சாளரம்**: dashboard-க்காக எந்த Chrome instance-உம் திறக்கப்படுவதில்லை.
 - **Backend port-bind**: JavaScript adapters எந்த localhost port-ஐயும் ஒதுக்குவதில்லை. Python adapter இன்னும் backend-ஐத் தொடங்குகிறது (அல்லது ஏற்கனவே இயங்கும் backend-உடன் இணைகிறது), ஏனெனில் archive-ஐ உருவாக்குவது backend தான். ஆனால் அது எந்த சாளரத்தையும் திறப்பதில்லை.
 - **`screencast.enabled`**: live mode-இன் தொடர்ச்சியான `.webm` பதிவு trace mode-இல் புறக்கணிக்கப்படுகிறது (ஒரு எச்சரிக்கை log செய்யப்படும்). அதற்குப் பதிலாக, trace mode **இயல்பாகவே** archive-இல் அடர்த்தியான [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip)-ஐப் பதிவு செய்கிறது (ஒவ்வொரு action-க்கும் ஒரு frame மட்டும் வேண்டுமெனில் `filmstrip: false` என அமைக்கவும்). இயக்கப்பட்டிருந்தால், ஒவ்வொரு test-க்குமான [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) slices-ஐயும் பதிவு செய்கிறது. Screencast **tuning** புலங்கள் (`quality`, `maxWidth`, `pollIntervalMs`, …) எந்த recorder இயங்கினாலும் அதற்குத் தொடர்ந்து பொருந்தும்.
 - **`wdio-trace-<sessionId>.json` dump**: இது முழுவதுமாக நீக்கப்பட்டுவிட்டது. WDIO live mode முன்பு எழுதிவந்த legacy monolithic JSON இனி இல்லை. Live mode இப்போது dashboard-க்கு stream செய்கிறது, disk-இல் எதையும் எழுதுவதில்லை. `trace.zip` மட்டுமே ஒரே trace artifact.
 
-## அறியப்பட்ட வரம்புகள்
+## அறியப்பட்ட வரம்புகள் {#known-limitations}
 
 - **Nightwatch BDD `describe/it`**: `traceGranularity: 'test'` ஒரே ஒரு **session-scoped slice**-ஆகச் சுருங்கிவிடுகிறது. காரணம், Nightwatch தனித்தனி `it`-களை உள்ளுக்குள்ளேயே இயக்குகிறது, plugin காணக்கூடிய per-test hook எதுவும் இல்லை. எனவே slice முதல் test-உடன் இணைக்கப்படுகிறது. Metadata பதிவு (manifest-இல் உள்ள ஒவ்வொரு testcase-இன் நிலை) பாதிக்கப்படுவதில்லை. ஆனால் இந்த interface-இல், ஒவ்வொரு `it`-க்குமான trace/screenshot/video keying மற்றும் retry-aware retention ஆகியவை session அளவுக்குக் குறைகின்றன. Nightwatch-இன் **exports-object** மற்றும் **Cucumber** interfaces ஒவ்வொரு scenario/test-க்குமான hooks-ஐ வழங்குவதால், அவற்றில் உண்மையான per-test slicing கிடைக்கும். (WebdriverIO mocha/cucumber மற்றும் Selenium mocha பாதிக்கப்படுவதில்லை.)
 - **Nightwatch retry-aware retention**: `retain-on-failure` மட்டுமே வேலை செய்கிறது. `--retries` பயன்படுத்தும்போது Nightwatch ஒரு testcase-ஐ per-test hooks-ஐ மீண்டும் இயக்காமல் உள்ளுக்குள்ளேயே மீண்டும் இயக்குகிறது. அதனால் மற்ற retry-aware policies முழுமையாகச் செயல்படுவதில்லை. [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy)-ஐப் பார்க்கவும்.

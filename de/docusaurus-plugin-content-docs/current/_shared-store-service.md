@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 > Datenaustausch zwischen Hauptprozess und Workern (Specs).
 
-## Installation
+## Installation {#installation}
 
 Der einfachste Weg ist, `@wdio/shared-store-service` als Dev-Dependency in Ihrer `package.json` zu behalten, über:
 
@@ -17,11 +17,11 @@ npm install @wdio/shared-store-service --save-dev
 
 Anleitungen zur Installation von `WebdriverIO` finden Sie [hier.](https://webdriver.io/docs/gettingstarted)
 
-## Verwendung
+## Verwendung {#usage}
 
 Holen/Setzen Sie einen Wert (ein einfaches Objekt) in/aus dem Speicher über einen Schlüssel (String). Der Schlüssel kann eine beliebige Zeichenfolge sein, außer `*`, welcher reserviert ist, da er Ihnen erlaubt, den gesamten Speicher abzurufen.
 
-### Werte setzen
+### Werte setzen {#set-values}
 
 Um Werte im Speicher zu setzen, rufen Sie:
 
@@ -29,7 +29,7 @@ Um Werte im Speicher zu setzen, rufen Sie:
 await browser.sharedStore.set('key', 'foobar123')
 ```
 
-### Werte abrufen
+### Werte abrufen {#get-values}
 
 Um Werte aus dem Speicher abzurufen, rufen Sie:
 
@@ -45,7 +45,7 @@ const store = await browser.sharedStore.get('*')
 console.log(value) // gibt `{ key: "foobar" }` zurück
 ```
 
-### Zugriff auf den Speicher in WDIO Hooks
+### Zugriff auf den Speicher in WDIO Hooks {#access-store-in-wdio-hooks}
 
 Sie können auch direkt auf die asynchronen Handler `setValue` und `getValue` zugreifen.
 Stellen Sie sicher, dass Sie sie korrekt mit dem `await`-Schlüsselwort aufrufen.
@@ -70,7 +70,7 @@ WICHTIG! Jede Spec-Datei sollte atomar und isoliert von anderen Specs sein.
 Die Idee des Service ist es, mit sehr spezifischen Umgebungseinrichtungsproblemen umzugehen.
 Bitte vermeiden Sie das Teilen von Testausführungsdaten!
 
-### Ressourcen-Pools
+### Ressourcen-Pools {#resource-pools}
 
 Wenn die Worker-Threads um Ressourcen konkurrieren, die jedem Worker zugewiesen werden müssen, können Sie die Resource Pool API verwenden:
 
@@ -97,7 +97,7 @@ export const config = {
 
 Dieses Beispiel stellt sicher, dass beide Worker niemals die gleiche `baseUrl` verwenden. Eine eindeutige URL wird nur einem Worker zugewiesen, bis dieser sie freigibt.
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Fügen Sie `shared-store` zur Liste der Services hinzu und das `sharedStore`-Objekt wird Ihnen im [`browser`-Bereich](https://webdriver.io/docs/api/browser) in Ihrem Test zugänglich sein.
 

@@ -3,7 +3,7 @@ id: getting-started
 title: Початок роботи
 ---
 
-## Встановлення
+## Встановлення {#installation}
 
 Найлегший спосіб - зберігати `@wdio/ocr-service` як залежність у вашому `package.json` через.
 
@@ -26,7 +26,7 @@ npm install @wdio/ocr-service --save-dev
 [Tesseract](https://github.com/tesseract-ocr/tesseract).
 :::
 
-## Підтримка Typescript
+## Підтримка Typescript {#typescript-support}
 
 Переконайтеся, що ви додали `@wdio/ocr-service` до вашого конфігураційного файлу `tsconfig.json`.
 
@@ -38,7 +38,7 @@ npm install @wdio/ocr-service --save-dev
 }
 ```
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 Щоб використовувати сервіс, вам потрібно додати `ocr` до вашого масиву сервісів у `wdio.conf.ts`
 
@@ -60,9 +60,9 @@ exports.config = {
 };
 ```
 
-### Опції конфігурації
+### Опції конфігурації {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 -   **Тип:** `number`
 -   **Обов'язково:** Ні
@@ -70,7 +70,7 @@ exports.config = {
 
 Чим вищий контраст, тим темніше зображення і навпаки. Це може допомогти знайти текст у зображенні. Приймає значення між `-1` та `1`.
 
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 -   **Тип:** `string`
 -   **Обов'язково:** Ні
@@ -82,7 +82,7 @@ exports.config = {
 Якщо ви надаєте власну `imagesFolder`, сервіс автоматично додасть до неї підпапку `ocr`.
 :::
 
-#### `language`
+#### `language` {#language}
 
 -   **Тип:** `string`
 -   **Обов'язково:** Ні
@@ -90,7 +90,7 @@ exports.config = {
 
 Мова, яку Tesseract буде розпізнавати. Більше інформації можна знайти [тут](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), а підтримувані мови можна знайти [тут](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
-## Логи
+## Логи {#logs}
 
 Цей модуль автоматично додає додаткові логи до логів WebdriverIO. Він пише в логи `INFO` та `WARN` з іменем `@wdio/ocr-service`.
 Приклади можна знайти нижче.

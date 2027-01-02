@@ -45,7 +45,7 @@ Los informes serán similares para todos los frameworks y puedes usar cualquiera
 
 Para este momento, suponemos que ya tienes las pruebas escritas, que los resultados se generan en la carpeta ```./testresults/``` y que tu Bamboo está en funcionamiento.
 
-## Integra tus pruebas en Bamboo
+## Integra tus pruebas en Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Abre tu proyecto de Bamboo
     > Crea un nuevo plan, vincula tu repositorio (asegúrate de que siempre apunte a la versión más reciente de tu repositorio) y crea tus etapas
@@ -72,15 +72,15 @@ Para este momento, suponemos que ya tienes las pruebas escritas, que los resulta
 
 Una vez completada la *ciencia espacial* anterior, habilita el plan y ejecútalo. Tu resultado final será así:
 
-## Prueba exitosa
+## Prueba exitosa {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Prueba fallida
+## Prueba fallida {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Fallida y corregida
+## Fallida y corregida {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

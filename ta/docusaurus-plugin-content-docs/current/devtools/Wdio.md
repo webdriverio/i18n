@@ -6,7 +6,7 @@ description: "DOM மறுஇயக்கம், திரைப்பிடி
 
 WebdriverIO சோதனைகளை டீபக் செய்வதற்கான ஒரு WebdriverIO சேவை: நேரலை டாஷ்போர்டும், மீண்டும் இயக்கக்கூடிய trace கோப்புகளும் இதில் உள்ளன. அவை ஒவ்வொரு படியின் திரைப்பிடிப்பையும், உலாவிகளில் DOM, நெட்வொர்க் கோரிக்கைகள் மற்றும் கன்சோலையும், நேட்டிவ் Appium செயலிகளில் element tree-ஐயும் கொண்டிருக்கும். இது ஒவ்வொரு அமர்வின் ஸ்கிரீன்காஸ்டையும் பதிவு செய்கிறது, மேலும் டாஷ்போர்டிலிருந்து ஒரு தனிச் சோதனையை மீண்டும் இயக்க அனுமதிக்கிறது.
 
-## நிறுவுதல்
+## நிறுவுதல் {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 Node.js 22.23.4+, 24.22.1+ அல்லது 26.15.1+ தேவை, மேலும் WebdriverIO v9-உம் தேவை.
 
-## பயன்பாடு
+## பயன்பாடு {#usage}
 
-### Test Runner
+### Test Runner {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### Standalone
+### Standalone {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 WebDriver BiDi கொண்ட உலாவி அமர்வு தேவை (Chrome 114+, Firefox 130+); இதை WebdriverIO தானாகவே இயக்குகிறது. Appium அமர்வுகள் அதைச் சார்ந்த பக்கப் பதிவைத் தவிர்க்கின்றன; Appium capability தொகுதியில் `'wdio:enforceWebDriverClassic': true` என அமைக்கவும் ([Mobile Testing](/docs/devtools/mobile) பார்க்கவும்).
 
-## சேவை விருப்பங்கள்
+## சேவை விருப்பங்கள் {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | `maskInputs` மறைக்கும் தட்டச்சு செய்யப்பட்ட passwords-உடன் கூடுதலாக, டாஷ்போர்டும் trace-உம் பெறும் அனைத்திலும் `••••` ஆல் மாற்றப்படும் மதிப்புகள்: command வரிகள், console, network, DOM, sources. `{ env: 'NAME' }` தொடக்கத்தில் அந்த variable-இலிருந்து மதிப்பைப் படிக்கும்; 4 எழுத்துகளுக்குக் குறைவான மதிப்பு எச்சரிக்கையுடன் புறக்கணிக்கப்படும் ([Secret redaction பார்க்கவும்](/docs/devtools/dashboard#secret-redaction)) |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Trace மற்றும் telemetry modes; live mode-இல் எச்சரிக்கையுடன் புறக்கணிக்கப்படும். இந்த run-இன் manifests-ஐ run முடிவில், விருப்பத்தேர்வு peer ஆன `@wdio/opentelemetry` மூலம் OpenTelemetry-க்கு அனுப்பும். `pushTimeoutMs` என்பது push-க்காக run எவ்வளவு நேரம் காத்திருக்கும் என்பது (இயல்புநிலை `30000`). [OpenTelemetry](/docs/devtools/opentelemetry) பார்க்கவும். |
 
-## Test tree
+## Test tree {#test-tree}
 
 பக்கப்பட்டி ஒவ்வொரு spec-இன் suites மற்றும் tests-ஐ (ஒவ்வொரு Cucumber feature-இன் scenarios மற்றும் steps-ஐ) அவை இயங்கும்போதே பட்டியலிடுகிறது; இது WebdriverIO 9 மற்றும் 10 இரண்டிலும் ஒரே மாதிரி இருக்கும்.
 
 - **மறுமுயற்சிகள்.** மறுமுயற்சி செய்யப்பட்ட test ஒரே வரியாக இருக்கும். அதன் அடுத்த முயற்சி தோல்வியடைந்ததை அதே இடத்தில் மாற்றுகிறது, மேலும் அந்த வரி இறுதி முயற்சியின் முடிவை அதன் retry எண்ணிக்கையுடன் காட்டுகிறது; `cucumberOpts.retry` மூலம் மறுமுயற்சி செய்யப்பட்ட Cucumber scenario-க்கு, எண்ணிக்கை scenario-வில் இருக்கும். தோல்வியடைந்த முயற்சி இன்னும் பதிவு செய்யப்படுகிறது, எனவே retry-aware `tracePolicy` மதிப்புகள் அதைக் காண்கின்றன.
 - **தோல்வியடைந்த Cucumber hooks.** ஒரு hook எந்த step-ஐயும் தோல்வியடையச் செய்வதில்லை, எனவே தோல்வியடைந்த `BeforeAll` அல்லது `AfterAll` அதன் feature-இன் தோல்வியடைந்த வரியாகவும் (`AfterAll` scenarios-க்குக் கீழே), தோல்வியடைந்த `Before` அல்லது `After` அதன் scenario-வின் தோல்வியடைந்த வரியாகவும், hook-இன் பிழையுடன் காட்டப்படும். ஒவ்வொரு தோல்வியடைந்த hook-உம் தனி வரியாக இருக்கும்; அதே feature அல்லது scenario-வில் உள்ள அதே வகை hooks-இடையே அதன் நிலையைக் கொண்டு தலைப்பிடப்படும், அவை வெற்றிபெற்றிருந்தாலும் தோல்வியடைந்திருந்தாலும்: முதலாவது வெற்றிபெற்றாலும் இரண்டாவது `After` hook `After #2` ஆகவே இருக்கும். மறுமுயற்சி செய்யப்பட்ட scenario மீண்டும் இயங்கும்போது, முந்தைய முயற்சியின் தோல்வியடைந்த hooks அந்த முயற்சியின் மற்றவற்றுடன் tree-இலிருந்து நீங்கும். Mocha மற்றும் Jasmine hooks, framework-இன் சொந்த அறிக்கையிடலுக்கு விடப்படுகின்றன.
 
-## Runtime snapshot
+## Runtime snapshot {#runtime-snapshot}
 
 இந்தச் சேவை `browser.getSnapshot()` என்ற command-ஐச் சேர்க்கிறது; இது தற்போதைய பக்கத்தின் AI படிக்கக்கூடிய accessibility tree-ஐயும் (`text`), குறுகிய refs (`e1`, `e2`, …) இலிருந்து selectors-க்கான `elements` map-ஐயும் திருப்பித் தரும்:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 இது trace-mode கூடுதல் சுமை இல்லாமல் நேரலைப் பக்கத்தை நேரடியாகப் படிக்கிறது. இதன் locators எப்போதும் portable CSS / XPath-ஐப் பயன்படுத்துகின்றன, எனவே ஒரு text locator, trace player-இன் A11y tab காட்டும் WebdriverIO-dialect locator-இலிருந்து வேறுபடலாம்.
 
-## தொடங்குதல்
+## தொடங்குதல் {#getting-started}
 
 1. உங்கள் WebdriverIO சோதனைகளை இயக்கவும்
 2. DevTools UI தானாகவே ஒரு வெளிப்புற உலாவி சாளரத்தில் திறக்கும்
@@ -96,7 +96,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 6. இயங்கும் சோதனைகளை நிறுத்த எப்போது வேண்டுமானாலும் stop பொத்தானைக் கிளிக் செய்யவும்
 7. Workbench tabs-இல் actions, metadata, console logs மற்றும் source code-ஐ ஆராயவும்
 
-## அம்சங்கள்
+## அம்சங்கள் {#features}
 
 WebDriverIO DevTools அம்சங்களை விரிவாக ஆராயுங்கள்:
 
@@ -110,19 +110,19 @@ WebDriverIO DevTools அம்சங்களை விரிவாக ஆரா
 - **[Session Screencast](/docs/devtools/wdio/screencast)** - உலாவி அமர்வுகளின் தானியங்கி வீடியோ பதிவு
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** - எடுத்துச் செல்லக்கூடிய `trace.zip` artifact-ஐ உருவாக்கும் headless capture வழி (UI சாளரம் இல்லை); `zip` மற்றும் `ndjson-directory` வெளியீட்டு வடிவங்கள், per-session/spec/test granularity, retry-aware retention policies, விருப்பத்தேர்வான அடர்த்தியான `filmstrip` ஆகியவற்றை ஆதரிக்கிறது; இவை அனைத்தையும் first-party `show-trace` player-இல் பார்க்கலாம். `DEVTOOLS_CAPTURE_TIMING=1` capture நேரம் எங்கே செலவாகிறது என்பதைத் தெரிவிக்கும்; [Measuring capture cost](/docs/devtools/wdio/trace-mode#measuring-capture-cost) பார்க்கவும்
 
-## Trace Player
+## Trace Player {#trace-player}
 
 `mode: 'trace'` மூலம் பதிவு செய்யப்பட்ட trace, first-party `show-trace` player-இல் திறக்கும் (`npx show-trace path/to/trace.zip`) — DOM time-travel, A11y tab மற்றும் pick-locator element overlay, Copy-for-LLM உடன் கூடிய Transcript tab, Errors / Console / Network / Source tabs, மற்றும் நகர்த்திப் பார்க்கக்கூடிய timeline (அடர்த்தியான filmstrip, Cucumber Scenario → Step nesting).
 
 முழு வழிகாட்டுதலுக்கும் பிற இணக்கமான viewers-க்கும் **[Trace Player](/docs/devtools/trace-player)** பக்கத்தைப் பார்க்கவும்.
 
-## Allure அறிக்கையிடல்
+## Allure அறிக்கையிடல் {#allure-reporting}
 
 Config-இல் `@wdio/allure-reporter` இருந்தால், trace-mode artifacts (trace zip, மேலும் `traceGranularity: 'test'`-இல் ஒவ்வொரு test-க்குமான திரைப்பிடிப்பு மற்றும் வீடியோ) தானாகவே Allure அறிக்கையில் இணைக்கப்படும், மேலும் `emitArtifactsManifest` தானாக இயக்கப்படும்.
 
 இணைப்பு விவரங்கள் மற்றும் reporter step-silencing விருப்பங்களுக்கு **[Allure Integration](/docs/devtools/allure)** பார்க்கவும்.
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 Run முடியும்போது ஒவ்வொரு test முயற்சியையும் ஒரு span-ஆக OpenTelemetry backend-க்கு அனுப்ப `otel`-ஐ அமைக்கவும். இதற்கு `@wdio/opentelemetry` நிறுவப்பட்டிருக்க வேண்டும் (ஒரு விருப்பத்தேர்வு peer), மேலும் இது trace மற்றும் telemetry modes-இல் செயல்படும்.
 

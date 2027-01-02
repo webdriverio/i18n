@@ -8,11 +8,11 @@ Graba las sesiones del navegador como videos `.webm`. Los videos se muestran en 
 
 Disponible en los tres adaptadores: **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** y **[Nightwatch.js](/docs/devtools/nightwatch#screencast)**. El modo de captura varía según el framework (CDP push cuando es posible, polling en caso contrario; consulta [Compatibilidad con navegadores](#browser-support) más abajo).
 
-## Demo
+## Demo {#demo}
 
 ![Screencast Demo](/img/devtools/screencast.gif)
 
-## Configuración inicial
+## Configuración inicial {#setup}
 
 La codificación de la grabación de pantalla requiere el binario **ffmpeg** en el `PATH`. El wrapper `fluent-ffmpeg` se instala con el adaptador, así que no hay que añadir nada más:
 
@@ -24,7 +24,7 @@ sudo apt install ffmpeg    # Ubuntu/Debian
 
 Sin ffmpeg, el grabador sigue funcionando, pero el paso de codificación registra una advertencia y no escribe ningún archivo.
 
-## Configuración
+## Configuración {#configuration}
 
 ```ts
 services: [
@@ -43,7 +43,7 @@ services: [
 ]
 ```
 
-## Opciones
+## Opciones {#options}
 
 | Opción | Tipo | Valor predeterminado | Descripción |
 |---|---|---|---|
@@ -55,7 +55,7 @@ services: [
 | `pollIntervalMs` | `number` | `200` | Intervalo entre capturas de pantalla en milisegundos para navegadores que no son Chrome (modo polling). Un valor menor produce un video más fluido, pero más viajes de ida y vuelta de WebDriver durante la ejecución de las pruebas |
 | `maxBufferFrames` | `number` | `2000` | Límite de fotogramas mantenidos en memoria. Al superarlo, el búfer se reduce en el lugar, conservando el primer y el último fotograma |
 
-## Compatibilidad con navegadores
+## Compatibilidad con navegadores {#browser-support}
 
 La grabación funciona en todos los navegadores principales mediante la selección automática del modo:
 
@@ -66,14 +66,14 @@ La grabación funciona en todos los navegadores principales mediante la selecci�
 
 No es necesario cambiar la configuración para cambiar de modo: el servicio detecta automáticamente las capacidades del navegador y registra qué modo está activo.
 
-## Comportamiento
+## Comportamiento {#behaviour}
 
 - La grabación comienza cuando se abre la sesión del navegador y se detiene cuando se cierra.
 - Los fotogramas en blanco iniciales (capturados antes de la primera navegación a una URL) se recortan automáticamente para que los videos comiencen en la primera acción significativa en la página.
 - Si se llama a `browser.reloadSession()` durante la ejecución, el servicio finaliza la grabación actual e inicia una nueva para la nueva sesión. Cada sesión produce su propio archivo `.webm`.
 - Cuando existen varias grabaciones, la interfaz de DevTools muestra un desplegable **Recording N** para cambiar entre ellas.
 
-### Dónde se guardan los archivos de salida
+### Dónde se guardan los archivos de salida {#where-output-files-land}
 
 Cada adaptador escribe en una carpeta `test-results/`; el directorio base en el que se encuentra varía, porque los adaptadores comparten un mismo resolvedor pero le proporcionan entradas diferentes:
 
@@ -85,7 +85,7 @@ Cada adaptador escribe en una carpeta `test-results/`; el directorio base en el 
 
 Los directorios bajo `node_modules/` se omiten en la ruta de Selenium/Nightwatch para que los workspaces con enlaces simbólicos no vuelquen videos en una carpeta de dependencias, y un directorio sin permisos de escritura pasa al siguiente candidato.
 
-## Archivos de salida
+## Archivos de salida {#output-files}
 
 El modo en vivo transmite los datos capturados al panel mediante WebSocket y **no escribe ningún archivo de traza en el disco**; para obtener un artefacto portátil, usa el [modo de traza](/docs/devtools/wdio/trace-mode) (`trace.zip`). El único archivo que escribe el modo en vivo es el video de la grabación de pantalla, y solo cuando `screencast.enabled: true`. Los nombres de archivo son específicos de cada adaptador (el nombre del framework aparece en el prefijo):
 

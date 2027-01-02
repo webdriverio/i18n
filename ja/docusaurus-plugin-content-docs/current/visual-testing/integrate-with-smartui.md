@@ -6,7 +6,7 @@ description: "TestMu AI（旧 LambdaTest）SmartUI を使用して、WebdriverIO
 
 TestMu AI（旧 LambdaTest）の [SmartUI](https://www.testmuai.com/support/docs/smart-visual-testing/) は、WebdriverIO テスト向けに AI を活用したビジュアルリグレッションテストを提供します。スクリーンショットをキャプチャしてベースラインと比較し、インテリジェントな比較アルゴリズムによって視覚的な差異をハイライトします。
 
-## セットアップ
+## セットアップ {#setup}
 
 **SmartUI プロジェクトを作成する**
 
@@ -51,7 +51,7 @@ exports.config = {
 }
 ```
 
-## 使い方
+## 使い方 {#usage}
 
 スクリーンショットをキャプチャするには `browser.execute('smartui.takeScreenshot')` を使用します：
 
@@ -83,7 +83,7 @@ npx wdio wdio.conf.js
 
 結果は [SmartUI Dashboard](https://smartui.lambdatest.com/) で確認できます。
 
-## 高度なオプション
+## 高度なオプション {#advanced-options}
 
 **要素を無視する**
 
@@ -109,7 +109,7 @@ await browser.execute('smartui.takeScreenshot', {
 });
 ```
 
-## リソース
+## リソース {#resources}
 
 | リソース                                                                                          | 説明                              |
 |---------------------------------------------------------------------------------------------------|------------------------------------------|

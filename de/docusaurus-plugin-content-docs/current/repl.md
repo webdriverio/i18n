@@ -28,7 +28,7 @@ Die REPL kann auch mit den Capabilities aus der WebdriverIO-Konfigurationsdatei 
 
 Wenn die Konfigurationsdatei ein Capabilities-Objekt verwendet, übergeben Sie einfach den Pfad zur Konfigurationsdatei. Handelt es sich hingegen um eine Multi-Remote-Capability, geben Sie über das Positionsargument an, welche Capability aus der Liste oder aus Multi-Remote verwendet werden soll. Hinweis: Bei Listen wird ein nullbasierter Index verwendet.
 
-### Beispiel
+### Beispiel {#example}
 
 WebdriverIO mit Capability-Array:
 
@@ -137,7 +137,7 @@ wdio repl ios -v 11.3 -d 'iPhone 7' -u 123432abc
 
 Sie können alle verfügbaren Optionen (siehe `wdio repl --help`) für Ihre REPL-Session anwenden.
 
-### An eine `wdio session` anhängen
+### An eine `wdio session` anhängen {#attach-to-a-wdio-session}
 
 `wdio repl --session <name>` (Alias `-s`) startet keinen Browser. Es verbindet die REPL mit einer Session, die [`wdio session`](/docs/session) bereits geöffnet hat, und beim Trennen bleibt diese Session weiterhin aktiv. Das Pausieren eines Testlaufs wird in [Einen Test mit einer Session debuggen](/docs/session/debug) behandelt:
 

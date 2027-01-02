@@ -15,7 +15,7 @@ För att ta reda på varför ett test misslyckas, på din dator eller bara i CI,
 
 Välj ditt språk i flikarna nedan; valet följer med dig nedåt på sidan.
 
-## Installation
+## Installation {#installation}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -48,7 +48,7 @@ En `chromedriver` på `PATH` som inte matchar din Chrome förstör varje Seleniu
 </TabItem>
 </Tabs>
 
-## Uppsättning
+## Uppsättning {#setup}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -57,7 +57,7 @@ Minimum är en import, `import '@wdio/selenium-devtools'`, i din testfil. Under 
 
 Varje block nedan är ett **komplett exempel redo att kopiera och klistra in**, inklusive anropet `DevTools.configure(...)`. Välj den testkörare du använder, lägg in kodsnutten i ditt projekt och kör den.
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > Alternativ: hoppa över importen per fil och använd `mocha --require @wdio/selenium-devtools` för att läsa in pluginet en gång för hela körningen. Du behöver fortfarande ett engångsanrop till `DevTools.configure(...)` någonstans om du vill ha andra alternativ än standard.
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ Kör det (ESM kräver den experimentella flaggan):
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 Cucumbers uppdelade struktur innebär tre små filer - en för att läsa in pluginet, en för World/hooks och en för stegdefinitioner.
 
@@ -223,7 +223,7 @@ Kör det:
 cucumber-js --config cucumber.json
 ```
 
-### Vanligt Node-skript (ingen testkörare)
+### Vanligt Node-skript (ingen testkörare) {#plain-node-script-no-test-runner}
 
 Om du kör `node tests/google.test.js` direkt finns det ingen testkörare som pluginet kan haka i automatiskt. Som standard får du ett enda test, "Selenium Session", i dashboarden, som representerar hela skriptet: när skriptet avslutas stängs det som godkänt (eller behåller det tillstånd det redan hade) och dess svit slutförs, så att dashboarden visar körningen som avslutad. Ett skript som avslutar sin driver och bygger en ny är fortfarande samma test. För att få en namngiven testgräns anropar du `DevTools.startTest` / `endTest` runt ditt arbete; ett test som öppnats med `startTest` stängs av ditt eget `endTest`, inte när skriptet avslutas:
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 Inget behöver läggas i dina testfiler - pluginet upptäcks automatiskt, och en flagga slår på det för körningen:
 
@@ -300,7 +300,7 @@ Högst vinner: CLI, sedan ini, sedan miljö. `pytest -o devtools=false` stänger
 
 I live-läge öppnas dashboarden i ett eget webbläsarfönster och **förblir öppen efter körningen** så att du kan granska vad som hände; stäng den (eller `Ctrl-C`) för att avsluta. Två typer av körningar förblir oinsamlade även när du aktiverar: `--collect-only`, där inget körs, och en körning som inte samlade in några tester - en felskriven sökväg skulle annars parkera din terminal på en tom dashboard.
 
-### Vanligt Python-skript (ingen testkörare)
+### Vanligt Python-skript (ingen testkörare) {#plain-python-script-no-test-runner}
 
 Två rader runt din befintliga Selenium-kod:
 
@@ -322,13 +322,13 @@ devtools.disable()
 
 Om backend inte kan startas eller nås loggar `enable()` en varning och returnerar `None`. Insamlingen hoppas över och dina tester körs ändå - en saknad dashboard får aldrig en svit att misslyckas.
 
-### Parallella körningar (`pytest -n`)
+### Parallella körningar (`pytest -n`) {#parallel-runs-pytest--n}
 
 **pytest-xdist fungerar utan extra konfiguration.** Varje process som rapporterar in i en körning måste vara överens om ett körnings-id, annars behandlar backend varje anslutning som en ny körning och raderar det den föregående fångade. Med xdist är de överens: pluginet läses in i **controllern** också, och när insamling aktiveras där bestäms id:t innan xdist startar någon worker - workers är barnprocesser, så de ärver det.
 
 Det som verkligen blir separata körningar: två oberoende `pytest`-anrop, eller en worker som startats utan miljön. Exportera `DEVTOOLS_RUN_ID` själv för att slå ihop sådana processer till en körning.
 
-### Körkontroller (Run, Rerun, Run-all)
+### Körkontroller (Run, Rerun, Run-all) {#run-controls-run-rerun-run-all}
 
 Alla tre fungerar under pytest och för ett vanligt skript. En omkörning är inte ett meddelande till den körande processen: backend startar en ny från ett kommando som adaptern publicerar vid uppstart, och en kontroll som den inte kan betjäna förblir inaktiverad med en förklaring.
 
@@ -339,7 +339,7 @@ Alla tre fungerar under pytest och för ett vanligt skript. En omkörning är in
 
 Två begränsningar: en dashboard som redan körde när du anslöt behåller katalogen den startades i, och under `pytest -n` tillhör dashboardens tillstånd den worker som anslöt sist.
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 En misslyckad rad har en andra knapp bredvid Rerun. Den tar en ögonblicksbild av försöket, kör om testet, och fliken **Compare** jämför de två: kommandon, konsol och nätverk sida vid sida. Ögonblicksbilden tas innan omkörningen startar; att bevara efter att en ny körning har anslutit nekas (HTTP 409). En vanlig Rerun tar bort alla baslinjer, så Compare-fliken försvinner efter en vanlig omkörning.
 
@@ -441,7 +441,7 @@ Sätts åt dig snarare än av dig (listade så att ett oväntat värde går att 
 
 Backend är en Node-applikation, så **Node.js 22.23.4+, 24.22.1+ eller 26.15.1+ måste finnas tillgängligt i alla lägen** (de första versionerna med CA-lagerfixen för komprometteringen av eMudhras mellanliggande CA, och på 26 den första med `JSON.parse`-fixen för CVE-2026-143945; de udda linjerna 23 och 25 nekas) - även i trace-läge, där inget dashboardfönster någonsin öppnas. Det gäller inte bara gränssnittet: sidinsamlaren serveras av backend, hela händelseströmmen går över dess WebSocket, och i trace-läge är det också den som bygger arkivet. `enable()` kontrollerar Node i förväg och anger vad som saknas i stället för att misslyckas senare med en timeout vid start. Adaptern hittar eller startar backend åt dig, i denna ordning: en backend som startade den här körningen som en omkörning, sedan `DEVTOOLS_PORT` (anslut), sedan `DEVTOOLS_BACKEND_CMD`, sedan den backend som installerats av `selenium-devtools install-backend`, sedan `npx @wdio/devtools-backend@<pinned version>`. Den låsta versionen är fast per adapterrelease så att backend alltid talar adapterns protokollkontrakt. Backend serverar också de sidskript som adaptern kör efter varje kommando (insamlarens beredskapskontroll, dess injicering och tömning, och läsningen av navigeringstider), så skripten är samma som JavaScript-adaptrarna kör. En backend som du startar själv eller ansluter till med `DEVTOOLS_PORT` eller `DEVTOOLS_BACKEND_CMD` måste vara minst lika ny som adapterns låsta version: mot en äldre loggar körningen en varning och fortsätter med DOM-uppspelning och navigeringstider avstängda. Se [köra backend fristående](/docs/devtools/dashboard#running-the-backend-on-its-own) om du hellre vill hantera den själv, eller peka `DEVTOOLS_PORT` mot en som du redan kör, i vilket fall ingen lokal Node behövs.
 
-### Assertions {#assertions}
+### Assertions {#assertions-1}
 
 Godkända och misslyckade `assert`-satser visas som rader med **expected** och **actual**, och misslyckanden når Errors-fliken. Pythons `assert` är en sats snarare än ett anrop, så till skillnad från Node-adapterns patchning av `node:assert` finns det inget att omsluta - utfallet kommer från testköraren.
 
@@ -474,7 +474,7 @@ DevTools.configure({
 
 Backendens portbindning, gränssnittsfönstret och alternativet `screencast` hoppas alla över i trace-läge. För den fullständiga funktionsreferensen (artefaktinnehåll, visare, mobiltestning, när man ska välja `zip` respektive `ndjson-directory`), se [sidan Trace-läge](/docs/devtools/wdio/trace-mode).
 
-### Artefakter per test och kvarhållning
+### Artefakter per test och kvarhållning {#per-test-artifacts-and-retention}
 
 Vid `traceGranularity: 'test'` får varje test en egen artefaktmapp, och `tracePolicy` avgör vilka som behålls (t.ex. `retain-on-failure`). I det läget kan du också fånga en `screenshot` (PNG) och `video` (`.webm`) per test, och aktivera en tät `filmstrip` som spelas in i trace-filen för bild-för-bild-bläddring. När en `allure-js-commons`-adapter för testköraren är aktiv bifogas traces / skärmbilder / videor per test inline i Allure-rapporten (och `emitArtifactsManifest` aktiveras automatiskt); annars skrivs de till `test-results/` och registreras i manifestet.
 
@@ -597,7 +597,7 @@ Det finns ingen flagga för "trace av", så `-o devtools_trace=false` är hur ko
 </TabItem>
 </Tabs>
 
-### Visa trace-filen
+### Visa trace-filen {#viewing-the-trace}
 
 Öppna valfri trace-`.zip` i förstapartsspelaren — samma DevTools-gränssnitt i ett dedikerat **player**-läge:
 
@@ -615,7 +615,7 @@ Trace-filen använder ett portabelt NDJSON-schema, så samma `.zip` (eller katal
 
 För att öppna en trace utan att installera något, eller för att dela en länk till en, använd den [hostade spelaren](/docs/devtools/trace-player#hosted-player) på [trace.webdriver.io](https://trace.webdriver.io): den tolkar zip-filen i din webbläsarflik och laddar inte upp något, öppnar en zip från en URL med `?trace=<url>`, och en [länk](/docs/devtools/trace-player#links) kan ange vilken åtgärd och flik som ska öppnas.
 
-## Publikt API
+## Publikt API {#public-api}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -661,7 +661,7 @@ Under pytest styr pluginet allt detta från `--devtools` / `--devtools-trace` (e
 </TabItem>
 </Tabs>
 
-## Exempel
+## Exempel {#examples}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -691,7 +691,7 @@ Python-exemplen finns i [`examples/selenium-py/`](https://github.com/webdriverio
 </TabItem>
 </Tabs>
 
-## Funktioner
+## Funktioner {#features}
 
 Selenium-adaptern ger samma DevTools-gränssnittsupplevelse som WebdriverIO, i båda språken. Varje funktion nedan fångas automatiskt utan konfiguration per funktion — grundläggande `DevTools.configure({})` i JavaScript, eller `pytest --devtools` i Python. Konsol och nätverk strömmas via Seleniums BiDi-hanterare, med en injicerad insamlare som reserv i JavaScript. Länkarna leder till varje funktions fullständiga referens.
 
@@ -716,7 +716,7 @@ I Python når även körningens egen utdata Console-fliken: Python `logging`-pos
 
 I Python behöver screencast ingen konfiguration: Chrome strömmar bildrutor över CDP, andra webbläsare faller tillbaka på varje kommandos skärmbild, och kodning av `.webm` kräver `ffmpeg` på `PATH`. I trace-läge blir samma bildrutor arkivets täta filmremsa i stället för en `.webm`, så inget kodas och `ffmpeg` behövs inte; utan en pushad ström byggs filmremsan från de fångade kommandonas skärmbilder plus väntepollningar och läsningar högst var 200:e ms (se [Trace-läge](#trace-mode)).
 
-## Hur det fungerar
+## Hur det fungerar {#how-it-works}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -750,13 +750,13 @@ Konsol, JavaScript-undantag och nätverk strömmas över seleniums BiDi-lager (4
 </TabItem>
 </Tabs>
 
-## Mobil (Appium)
+## Mobil (Appium) {#mobile-appium}
 
 Appium-sessioner fångas i live- och trace-läge, i båda språken. En mobilwebbläsarsession fångas som en desktopsession; en native-app får kommandon, skärmbilder och elementdata från plattformens XML-träd, utan DOM: i trace-läge byggs varje åtgärds elementlista och tillgänglighetsträd från appens sidkälla, läst bredvid dess skärmbild, vilket på iOS står för merparten av insamlingens kostnad. Python-adaptern skickar sidkällan till dashboardens backend, som bygger dem när den skriver trace-filen. Den här adaptern avgör utifrån capabilities vid start, så en hybridapps webview-del fångas som om den fortfarande vore native (bara WebdriverIO-tjänsten följer kontextbyten).
 
 Prova med `pnpm demo:selenium:mobile` (JavaScript) eller `pnpm demo:python:mobile` (Python), körda från roten av en byggd utcheckning av devtools-repot (uppsättningssteg i [Köra ett exempel](/docs/devtools/mobile#running-an-example)). `DEVTOOLS_MOBILE_PLATFORM=ios` kör iOS-specen, och `DEVTOOLS_MOBILE=web` styr enhetens egen webbläsare. Förutsättningarna finns i [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md); se [sidan Mobiltestning](/docs/devtools/mobile) för den fullständiga mobilreferensen. En native-apps nätverk fångas när sessionen sätter `appium:intercept: true` och Appium kör pluginet appium-interceptor; se [Nätverk för native-appar](/docs/devtools/mobile#native-app-network).
 
-## Begränsningar
+## Begränsningar {#limitations}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>

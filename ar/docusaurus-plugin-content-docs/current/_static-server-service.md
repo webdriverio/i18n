@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 بعض المشاريع هي أصول واجهة أمامية فقط، ولا تعمل على أكثر من خادم ثابت. تساعدك هذه الخدمة على تشغيل خادم ملفات ثابت أثناء الاختبار.
 
-## التثبيت
+## التثبيت {#installation}
 
 الطريقة الأسهل هي إضافة `@wdio/static-server-service` كـ `devDependency` في ملف `package.json` الخاص بك، عبر:
 
@@ -17,7 +17,7 @@ npm install @wdio/static-server-service --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا](https://webdriver.io/docs/gettingstarted).
 
-## التكوين
+## التكوين {#configuration}
 
 لاستخدام خدمة الخادم الثابت، أضف `static-server` إلى مصفوفة الخدمات الخاصة بك:
 
@@ -30,9 +30,9 @@ export const config = {
 };
 ```
 
-## الخيارات
+## الخيارات {#options}
 
-### `folders` (مطلوب)
+### `folders` (مطلوب) {#folders-required}
 
 مصفوفة من مسارات المجلدات ونقاط التركيب.
 
@@ -57,7 +57,7 @@ export const config = {
  };
 ```
 
-### `port`
+### `port` {#port}
 
 المنفذ لربط الخادم.
 
@@ -65,7 +65,7 @@ export const config = {
 
 الافتراضي: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 مصفوفة من كائنات الوسيط. قم بتحميل وإنشاء هذه في التكوين، ومررها للخادم الثابت لاستخدامها.
 

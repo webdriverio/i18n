@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 > إضافة WebdriverIO للإبلاغ بأسلوب موجز.
 
-## التثبيت
+## التثبيت {#installation}
 
 الطريقة الأسهل هي الاحتفاظ بـ `@wdio/concise-reporter` كاعتماد تطويري في ملف `package.json` الخاص بك، عبر:
 
@@ -17,7 +17,7 @@ npm install @wdio/concise-reporter --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا](https://webdriver.io/docs/gettingstarted).
 
-## التكوين
+## التكوين {#configuration}
 
 يوضح الكود التالي التكوين الافتراضي لمشغل اختبار wdio. ما عليك سوى إضافة `'concise'` كمراسل
 إلى المصفوفة.

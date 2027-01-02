@@ -25,7 +25,7 @@ Bố cục văn bản của snapshot, và cấu trúc mà `--json` in ra cho nó
 
 :::
 
-## Nên chạy gì
+## Nên chạy gì {#what-to-run}
 
 | Lệnh | Dùng để |
 | --- | --- |
@@ -37,7 +37,7 @@ Bố cục văn bản của snapshot, và cấu trúc mà `--json` in ra cho nó
 
 `snapshot` không có `--interactive` sẽ bao gồm nhiều phần hơn của cây. Hãy ưu tiên `--interactive` khi bạn sắp click hoặc gõ.
 
-## Một hành động đã thay đổi gì
+## Một hành động đã thay đổi gì {#what-an-action-changed}
 
 Trong một web session, `open` in ra snapshot tương tác của trang mà nó đã mở, và mọi hành động có thể thay đổi trang (`click`, `fill`, `type`, `press`, `select`, `check`, `navigate`, `frame`, …) đều báo cáo những gì đã thay đổi:
 
@@ -51,7 +51,7 @@ Khi hành động mở một tab, báo cáo sẽ nói điều đó (`Opened a ne
 
 Trên cùng một trang, bạn nhận được các dòng mới hoặc đã thay đổi kèm ref của chúng, bao gồm cả văn bản không tương tác, như status ở trên. Sau một lần điều hướng, bạn nhận được các phần tử tương tác của trang mới, hoặc với trang lớn thì là bản tóm tắt một dòng chỉ đến `find`. Vì vậy bạn hiếm khi cần chạy `snapshot` riêng sau một hành động. Đặt `WDIO_SESSION_CHANGES=0` để tắt báo cáo, và truyền `open --no-snapshot` để bỏ qua snapshot sau `open`.
 
-## Frame
+## Frame {#frames}
 
 Trong một WebDriver BiDi session, snapshot hiển thị nội dung các iframe của trang, kể cả các iframe cross-origin, bên dưới iframe chứa chúng:
 
@@ -63,7 +63,7 @@ Trong một WebDriver BiDi session, snapshot hiển thị nội dung các iframe
 
 Các hành động trên những ref này sẽ đi vào frame, thực hiện thao tác, rồi quay lại trang, và mã được in ra cũng làm như vậy. Tối đa năm iframe được hiển thị, mỗi iframe bị cắt ở 300 phần tử; `frame e4` và `snapshot` hiển thị toàn bộ một frame đã bị cắt ngắn. Các iframe nhỏ hơn 100 pixel vuông, như tracking pixel, sẽ bị bỏ qua.
 
-## Shadow DOM và các phần tử có thể click nhưng không có role
+## Shadow DOM và các phần tử có thể click nhưng không có role {#shadow-dom-and-clickable-elements-without-a-role}
 
 Với WebDriver BiDi, snapshot cũng bao gồm các closed shadow root, và các phần tử chỉ có click listener (một icon được gắn bằng `addEventListener`) cũng nhận được ref. Một phần tử như vậy không có accessible name, nên snapshot sẽ mô tả nó thay thế:
 
@@ -73,7 +73,7 @@ Với WebDriver BiDi, snapshot cũng bao gồm các closed shadow root, và các
 
 Trên Android, iOS, macOS và Windows, snapshot đến từ page source của Appium. Hai control dùng chung một accessibility id vẫn là các ref riêng biệt khi phần còn lại của selector của chúng khác nhau. `snapshot --scope e3` giới hạn cây trong ref đó.
 
-## Các control lặp lại
+## Các control lặp lại {#repeated-controls}
 
 Khi nhiều control có cùng role và name, chẳng hạn như nút "Add to cart" ở mỗi hàng trong bảng sản phẩm, dòng ref sẽ kết thúc bằng `∈ "<text>"`, là văn bản của hàng, thẻ hoặc mục danh sách chứa control đó và không chứa control nào khác cùng tên:
 
@@ -83,7 +83,7 @@ Khi nhiều control có cùng role và name, chẳng hạn như nút "Add to car
 
 Văn bản bị cắt ở 80 ký tự. Một control mà mục chứa nó là landmark của trang (một liên kết "Sign in" ở cả header và footer) sẽ không có phần này. Label của một form control đang hiển thị không được liệt kê: control đã mang name đó.
 
-## Tap native
+## Tap native {#native-taps}
 
 Web session dùng `click`. Session mobile và desktop native dùng `tap` trên cùng ref:
 
@@ -93,7 +93,7 @@ npx wdio session snapshot --interactive
 npx wdio session tap e3
 ```
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 | Thông báo | Cách xử lý |
 | --- | --- |
@@ -102,7 +102,7 @@ npx wdio session tap e3
 | `NO_MATCH` | `find` không thấy văn bản đó. Hãy chụp snapshot và đọc các name thực sự có ở đó. |
 | `NOT_EDITABLE` | Mục tiêu của `fill` không phải là trường có thể chỉnh sửa và không chứa duy nhất một trường có thể chỉnh sửa bên trong (hoặc thông qua `aria-controls`/`aria-owns`/label). Chạy `snapshot --scope <target>` và fill vào ref của trường đó. |
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Chạy mã](/docs/session/exec) — các assertion và bước cần nhiều hơn một lệnh
 - [Lệnh](/docs/session-commands) — các flag của `snapshot`, `find`, `diff`, `screenshot` và `source`

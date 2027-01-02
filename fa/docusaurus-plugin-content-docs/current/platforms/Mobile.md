@@ -6,7 +6,7 @@ description: راه‌اندازی و اجرای تست‌های WebdriverIO ب�
 
 WebdriverIO پلتفرم‌های Android و iOS را از طریق [Appium](/docs/appium) خودکارسازی می‌کند که با پروتکل WebDriver کار می‌کند. تست‌های شما از همان شیء `browser` (با نام مستعار `driver`)، انتخابگرهای `$`/`$$` و تطبیق‌دهنده‌های `expect` استفاده می‌کنند که در تست‌های مرورگر به کار می‌روند. Appium هر نشست را به یک درایور پلتفرم هدایت می‌کند که با `appium:automationName` انتخاب می‌شود. برای Android این درایور `UiAutomator2` است و Espresso به‌عنوان جایگزینی که راهبردهای انتخابگر بیشتری را فراهم می‌کند در دسترس است. برای iOS و iPadOS این درایور `XCUITest` است. با این درایورها می‌توانید اپلیکیشن‌های نیتیو و وب موبایل را در Chrome روی Android یا Safari روی iOS تست کنید. همچنین می‌توانید اپلیکیشن‌های هیبرید را تست کنید و بین کانتکست نیتیو و webviewهای تعبیه‌شده جابه‌جا شوید. نشست‌ها می‌توانند روی شبیه‌سازهای Android، شبیه‌سازهای iOS، دستگاه‌های واقعی یا سرویس‌های ابری دستگاه مانند Sauce Labs، BrowserStack، TestingBot و TestMu AI اجرا شوند. سرویس [`@wdio/appium-service`](/docs/appium-service) یک سرور محلی Appium را برای شما راه‌اندازی و متوقف می‌کند. WebdriverIO علاوه بر API خام Appium، [دستورات موبایل](/docs/api/mobile) چندسکویی مانند `tap`، `swipe`، `longPress`، `scrollIntoView` و `switchContext` را نیز اضافه می‌کند.
 
-## شروع سریع
+## شروع سریع {#quick-start}
 
 پیش‌نیازها: برای Android، نرم‌افزار Android Studio به همراه Android SDK و یک شبیه‌ساز؛ برای iOS، نرم‌افزار Xcode و یک شبیه‌ساز روی macOS. دستور `npx appium-installer` شما را در راه‌اندازی محیط راهنمایی می‌کند و دستور `npm init wdio@latest .` یک پروژه موبایل ایجاد می‌کند (Android یا iOS را انتخاب کنید). برای راه‌اندازی دستی:
 
@@ -94,7 +94,7 @@ npx wdio run ./wdio.conf.ts
 
 برای وب موبایل در iOS، از `platformName: 'iOS'`، `browserName: 'Safari'` و `'appium:automationName': 'XCUITest'` استفاده کنید.
 
-## مسیر خود را انتخاب کنید
+## مسیر خود را انتخاب کنید {#choose-your-path}
 
 - [راه‌اندازی Appium](/docs/appium): Appium چه پلتفرم‌هایی را پوشش می‌دهد (iOS، Android، Tizen، اپلیکیشن‌های TV) و نحوه نصب ابزارهای مورد نیاز.
 - [سرویس Appium](/docs/appium-service): گزینه‌های سرویس (`args`، `command`، `logPath`)، دستور `npx start-appium-inspector` برای باز کردن Appium Inspector و یک بهینه‌ساز بتا برای انتخابگرهای کند XPath.
@@ -108,14 +108,14 @@ npx wdio run ./wdio.conf.ts
 
 شبیه‌سازی viewport یک دستگاه در مرورگر دسکتاپ با [`browser.emulate('device', ...)`](/docs/emulation) تست موبایل محسوب نمی‌شود. موتورهای مرورگر دسکتاپ با موتورهای موبایل تفاوت دارند، بنابراین به‌جای آن از Appium با یک مرورگر موبایل واقعی استفاده کنید.
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 - نشست شروع نمی‌شود: مطمئن شوید که درایور Appium مربوط به `appium:automationName` شما نصب شده و شبیه‌ساز در حال اجراست. از `port: 4723` استفاده کنید، مگر اینکه پورت Appium را تغییر داده باشید.
 - iOS نمی‌تواند webview را پیدا کند: `appium:webviewConnectRetries`، `appium:webviewConnectTimeout` یا `appium:includeSafariInWebviews` را امتحان کنید ([اپلیکیشن‌های هیبرید](/docs/api/mobile#hybrid-apps) را ببینید).
 - webview در Android دیر ظاهر می‌شود: مقادیر `androidWebviewConnectionRetryTime` و `androidWebviewConnectTimeout` را در `getContexts`/`switchContext` تنظیم کنید.
 - ویجت‌های Flutter با انتخابگرهای نیتیو پیدا نمی‌شوند: این رفتار مورد انتظار است. از درایور Flutter و finderهایی که در [راهنمای Flutter](/docs/flutter-testing/introduction) توضیح داده شده‌اند استفاده کنید.
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - مراجع [پیکربندی](/docs/configuration) و [Capabilities](/docs/capabilities).
 - [الگوی Page Object](/docs/pageobjects) برای اشتراک‌گذاری صفحه‌ها بین specهای Android و iOS.

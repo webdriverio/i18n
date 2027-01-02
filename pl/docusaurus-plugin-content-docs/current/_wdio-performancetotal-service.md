@@ -20,7 +20,7 @@ Dla WebdriverIO v6 używaj wersji 1.x.x.
 
 Dzięki tej wtyczce do [webdriver.io](https://webdriver.io/) możesz łatwo dodać analizę wydajności do dowolnego przepływu w swoich testach, czy to czysty UI, API, czy kombinacja obu. Ta wtyczka zapewnia prosty i wydajny sposób pomiaru czasów odpowiedzi różnych procedur i identyfikacji potencjalnych wąskich gardeł w Twojej aplikacji. Dzięki tym informacjom możesz podejmować świadome decyzje dotyczące optymalizacji i ulepszeń, aby poprawić ogólną wydajność swojej aplikacji.
 
-## Instalacja
+## Instalacja {#installation}
 
 Najprostszym sposobem instalacji tego modułu jako dev dependency jest użycie następującego polecenia:
 
@@ -28,7 +28,7 @@ Najprostszym sposobem instalacji tego modułu jako dev dependency jest użycie n
 npm install wdio-performancetotal-service --save-dev
 ```
 
-## Użycie
+## Użycie {#usage}
 
 Dodaj wdio-performancetotal-service do swojego pliku `wdio.conf.js`:
 
@@ -60,9 +60,9 @@ exports.config = {
 };
 ```
 
-### Opcje
+### Opcje {#options}
 
-#### __disableAppendToExistingFile__
+#### __disableAppendToExistingFile__ {#disableappendtoexistingfile}
 
 Gdy ustawione na `true`, nowe uruchomienia testów zaczną się od nowa i nadpiszą istniejące dane wydajnościowe.
 Gdy ustawione na `false` (domyślnie), dane wydajnościowe będą dodawane do istniejących danych.
@@ -71,7 +71,7 @@ Gdy ustawione na `false` (domyślnie), dane wydajnościowe będą dodawane do is
 >
 > Ta akcja spowoduje trwałe usunięcie wszystkich danych wydajnościowych. Upewnij się, że masz kopię zapasową przed kontynuowaniem.
 
-#### __performanceResultsFileName__
+#### __performanceResultsFileName__ {#performanceresultsfilename}
 
 Możesz nadpisać domyślną nazwę pliku wyników (`performance-results`).
 Nowo utworzony plik wyników zwykle nadpisuje stary plik. Jeśli chcesz zachować stare pliki, zaleca się dodanie znacznika czasowego do nazwy pliku. Na przykład:
@@ -82,15 +82,15 @@ performanceResultsFileName: `performance-results_${new Date().getTime()}`
 ...
 ```
 
-#### __dropResultsFromFailedTest__
+#### __dropResultsFromFailedTest__ {#dropresultsfromfailedtest}
 
 Domyślnie `false`. Gdy wartość jest ustawiona na `true`, analiza wydajności z nieudanych testów zostanie wykluczona.
 
-#### __recentDays__
+#### __recentDays__ {#recentdays}
 
 Domyślnie `0` (brak limitu). Aby ustawić liczbę dni do uwzględnienia w analizie wydajności, ustaw liczbę dni. Obsługiwane są również niepełne dni (np. `recentDays: 0.5`)
 
-#### __performanceResultsDirectory__
+#### __performanceResultsDirectory__ {#performanceresultsdirectory}
 
 Możesz nadpisać domyślną ścieżkę do katalogu wyników w katalogu głównym projektu.
 Na przykład:
@@ -101,12 +101,12 @@ performanceResultsDirectory: "results-dir/performance-total-results"
 ...
 ```
 
-#### __analyzeByBrowser__
+#### __analyzeByBrowser__ {#analyzebybrowser}
 
 Domyślnie `false`. Jeśli `true`, dane wydajnościowe będą również analizowane według typu przeglądarki.
 
 
-### Użycie w testach
+### Użycie w testach {#usage-in-test}
 
 Wystarczy zaimportować __performancetotal__ tam, gdzie go potrzebujesz, czy to w pliku testowym, czy w dowolnej innej klasie. Ten obiekt udostępnia metody do mierzenia danych wydajnościowych w testach, w tym sampleStart i sampleEnd do rozpoczynania i kończenia pomiarów wydajności.
 Oto przykład, jak można użyć obiektu performancetotal do zmierzenia wydajności startu dwóch stron internetowych:
@@ -148,18 +148,18 @@ const sampleTime = performancetotal.getSampleTime(sampleName);
 
 ```
 
-## Uzyskiwanie wyników
+## Uzyskiwanie wyników {#getting-the-results}
 
 Po zakończeniu wszystkich testów w głównym folderze projektu tworzony jest nowy katalog wyników (domyślna nazwa katalogu to performance-results). W tym katalogu tworzone są dwa pliki: performance-results.json i performance-results.csv. Te pliki zawierają przeanalizowane dane dla każdej próbki, w tym średni czas, standardowy błąd średniej (SEM), liczbę próbek, wartość minimalną, wartość maksymalną, najwcześniejszy czas i najpóźniejszy czas. Możesz użyć tych danych do identyfikacji wszelkich regresji lub poprawy wydajności w czasie.
 
-### Analiza danych wydajnościowych zbiorczo
+### Analiza danych wydajnościowych zbiorczo {#analyzing-performance-data-in-bulk}
 
 Do analizy istniejących danych wydajnościowych zbiorczo bez generowania nowych testów zaleca się użycie narzędzia [__performancetotal-cli__](https://www.npmjs.com/package/performancetotal-cli).
 
-## Wsparcie dla Typescript
+## Wsparcie dla Typescript {#typescript-support}
 
 Ta wtyczka obsługuje Typescript.
 
-## Wsparcie
+## Wsparcie {#support}
 
 W celu uzyskania wsparcia i sugestii, skontaktuj się ze mną pod adresem [tzur.paldi@outlook.com](https://github.com/tzurp/performance-total/blob/master/mailto:tzur.paldi@outlook.com).

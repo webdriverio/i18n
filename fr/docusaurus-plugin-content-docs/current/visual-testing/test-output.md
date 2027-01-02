@@ -10,7 +10,7 @@ description: "Comprendre la sortie et les images produites par les méthodes sav
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Cette option peut être définie dans les [Options du service](./service-options#enablelayouttesting) ainsi qu'au niveau de la [Méthode](./method-options).
 
@@ -35,7 +35,7 @@ export const config = {
 
 L'image produite avec les [Options du service](./service-options#enablelayouttesting) est identique à celle produite avec la [Méthode](./method-options), voir ci-dessous.
 
-### Images de sortie
+### Images de sortie {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Sortie console
+### Sortie console {#console-output}
 
 Les méthodes `save(Screen/Element/FullPageScreen)` fourniront les informations suivantes après leur exécution :
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Images de sortie
+### Images de sortie {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Sortie console
+### Sortie console {#console-output-1}
 
 Par défaut, les méthodes `check(Screen/Element/FullPageScreen)` ne fourniront qu'un pourcentage de différence comme `1.23`, mais lorsque le plugin a l'option `returnAllCompareData: true`, les informations suivantes sont fournies après l'exécution de la méthode :
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Images de sortie
+### Images de sortie {#image-output-2}
 
 :::info
 Les images ci-dessous ne montrent que les différences résultant de l'exécution des commandes check. Seul le diff dans un navigateur est montré, mais la sortie pour Android et iOS est identique.
@@ -299,7 +299,7 @@ Le texte du bouton a été modifié de `Get Started` à `Getting Started!` et d�
 
 </Tabs>
 
-## Zones masquées
+## Zones masquées {#block-outs}
 
 Vous trouverez ici un exemple de sortie pour les zones masquées sur Android NativeWebScreenshot et iOS, où la barre d'état + d'adresse et la barre d'outils sont masquées.
 

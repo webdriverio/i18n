@@ -12,7 +12,7 @@ description: "انتخابگرهایی را برای یافتن عناصر در 
 
 :::
 
-## انتخابگرهای وب
+## انتخابگرهای وب {#web-selectors}
 
 برای خودکارسازی مرورگر، سرور MCP از تمام انتخابگرهای استاندارد WebdriverIO پشتیبانی می‌کند. پرکاربردترین آن‌ها عبارتند از:
 
@@ -26,11 +26,11 @@ description: "انتخابگرهایی را برای یافتن عناصر در 
 
 برای مثال‌های دقیق و بهترین شیوه‌ها، مستندات [انتخابگرها](/docs/selectors) را ببینید.
 
-## انتخابگرهای موبایل
+## انتخابگرهای موبایل {#mobile-selectors}
 
 انتخابگرهای موبایل از طریق Appium با هر دو پلتفرم iOS و Android کار می‌کنند.
 
-### Accessibility ID (توصیه‌شده)
+### Accessibility ID (توصیه‌شده) {#accessibility-id-recommended}
 
 Accessibility IDها **قابل‌اعتمادترین انتخابگر چندپلتفرمی** هستند. آن‌ها هم روی iOS و هم روی Android کار می‌کنند و در به‌روزرسانی‌های اپلیکیشن پایدار می‌مانند.
 
@@ -52,9 +52,9 @@ Accessibility IDها **قابل‌اعتمادترین انتخابگر چندپ
 - بهبود دسترس‌پذیری اپلیکیشن شما
 :::
 
-### انتخابگرهای Android
+### انتخابگرهای Android {#android-selectors}
 
-#### UiAutomator
+#### UiAutomator {#uiautomator}
 
 انتخابگرهای UiAutomator برای Android قدرتمند و سریع هستند.
 
@@ -81,7 +81,7 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### Resource ID
+#### Resource ID {#resource-id}
 
 Resource IDها شناسایی پایدار عناصر را در Android فراهم می‌کنند.
 
@@ -93,7 +93,7 @@ id=com.example.app:id/login_button
 id=login_button
 ```
 
-#### XPath (Android)
+#### XPath (Android) {#xpath-android}
 
 XPath روی Android کار می‌کند اما کندتر از UiAutomator است.
 
@@ -111,9 +111,9 @@ XPath روی Android کار می‌کند اما کندتر از UiAutomator ا�
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
-### انتخابگرهای iOS
+### انتخابگرهای iOS {#ios-selectors}
 
-#### Predicate String
+#### Predicate String {#predicate-string}
 
 Predicate Stringهای iOS برای خودکارسازی iOS سریع و قدرتمند هستند.
 
@@ -157,7 +157,7 @@ Predicate Stringهای iOS برای خودکارسازی iOS سریع و قدر�
 | `AND`        | AND منطقی            |
 | `OR`         | OR منطقی             |
 
-#### Class Chain
+#### Class Chain {#class-chain}
 
 Class Chainهای iOS امکان یافتن سلسله‌مراتبی عناصر را با عملکرد خوب فراهم می‌کنند.
 
@@ -181,7 +181,7 @@ Class Chainهای iOS امکان یافتن سلسله‌مراتبی عناصر
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
-#### XPath (iOS)
+#### XPath (iOS) {#xpath-ios}
 
 XPath روی iOS کار می‌کند اما کندتر از Predicate Stringها است.
 
@@ -199,18 +199,18 @@ XPath روی iOS کار می‌کند اما کندتر از Predicate Stringه�
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## استراتژی انتخابگر چندپلتفرمی
+## استراتژی انتخابگر چندپلتفرمی {#cross-platform-selector-strategy}
 
 هنگام نوشتن تست‌هایی که باید روی هر دو پلتفرم iOS و Android کار کنند، از این ترتیب اولویت استفاده کنید:
 
-### ۱. Accessibility ID (بهترین)
+### ۱. Accessibility ID (بهترین) {#1-accessibility-id-best}
 
 ```text
 # روی هر دو پلتفرم کار می‌کند
 ~loginButton
 ```
 
-### ۲. انتخابگرهای مختص پلتفرم با منطق شرطی
+### ۲. انتخابگرهای مختص پلتفرم با منطق شرطی {#2-platform-specific-with-conditional-logic}
 
 وقتی Accessibility IDها در دسترس نیستند، از انتخابگرهای مختص پلتفرم استفاده کنید:
 
@@ -224,7 +224,7 @@ android=new UiSelector().text("Login")
 -ios predicate string:label == "Login"
 ```
 
-### ۳. XPath (آخرین راه‌حل)
+### ۳. XPath (آخرین راه‌حل) {#3-xpath-last-resort}
 
 XPath روی هر دو پلتفرم کار می‌کند اما با انواع عناصر متفاوت:
 
@@ -238,9 +238,9 @@ XPath روی هر دو پلتفرم کار می‌کند اما با انواع 
 //XCUIElementTypeButton[@label='Login']
 ```
 
-## مرجع انواع عناصر
+## مرجع انواع عناصر {#element-types-reference}
 
-### انواع عناصر Android
+### انواع عناصر Android {#android-element-types}
 
 | نوع                           | توضیحات           |
 | ----------------------------- | ----------------- |
@@ -257,7 +257,7 @@ XPath روی هر دو پلتفرم کار می‌کند اما با انواع 
 | `android.widget.RecyclerView` | Recycler view     |
 | `android.widget.ScrollView`   | کانتینر اسکرول    |
 
-### انواع عناصر iOS
+### انواع عناصر iOS {#ios-element-types}
 
 | نوع                              | توضیحات          |
 | -------------------------------- | ---------------- |
@@ -274,9 +274,9 @@ XPath روی هر دو پلتفرم کار می‌کند اما با انواع 
 | `XCUIElementTypeCollectionView`  | Collection view  |
 | `XCUIElementTypeScrollView`      | نمای اسکرول      |
 
-## بهترین شیوه‌ها
+## بهترین شیوه‌ها {#best-practices}
 
-### انجام دهید
+### انجام دهید {#do}
 
 - **از Accessibility IDها استفاده کنید** برای انتخابگرهای پایدار و چندپلتفرمی
 - **ویژگی‌های data-testid را اضافه کنید** به عناصر وب برای تست
@@ -284,14 +284,14 @@ XPath روی هر دو پلتفرم کار می‌کند اما با انواع 
 - **Predicate Stringها را ترجیح دهید** به XPath در iOS
 - **انتخابگرها را ساده** و مشخص نگه دارید
 
-### انجام ندهید
+### انجام ندهید {#dont}
 
 - **از عبارات XPath طولانی پرهیز کنید** - آن‌ها کند و شکننده هستند
 - **به اندیس‌ها تکیه نکنید** برای لیست‌های پویا
 - **از انتخابگرهای مبتنی بر متن پرهیز کنید** برای اپلیکیشن‌های بومی‌سازی‌شده
 - **از XPath مطلق استفاده نکنید** (شروع از ریشه)
 
-### نمونه‌هایی از انتخابگرهای خوب در مقابل بد
+### نمونه‌هایی از انتخابگرهای خوب در مقابل بد {#examples-of-good-vs-bad-selectors}
 
 ```text
 # خوب - Accessibility ID پایدار
@@ -313,23 +313,23 @@ android=new UiSelector().resourceId("com.app:id/submit")
 android=new UiSelector().text("Submit")
 ```
 
-## اشکال‌زدایی انتخابگرها
+## اشکال‌زدایی انتخابگرها {#debugging-selectors}
 
-### وب (Chrome DevTools)
+### وب (Chrome DevTools) {#web-chrome-devtools}
 
 1. Chrome DevTools را باز کنید (F12)
 2. از پنل Elements برای بررسی عناصر استفاده کنید
 3. روی یک عنصر راست‌کلیک کنید ← Copy ← Copy selector
 4. انتخابگرها را در Console تست کنید: `document.querySelector('your-selector')`
 
-### موبایل (Appium Inspector)
+### موبایل (Appium Inspector) {#mobile-appium-inspector}
 
 1. Appium Inspector را اجرا کنید
 2. به نشست در حال اجرای خود متصل شوید
 3. روی عناصر کلیک کنید تا تمام ویژگی‌های موجود را ببینید
 4. از قابلیت "Search for element" برای تست انتخابگرها استفاده کنید
 
-### استفاده از `get_elements`
+### استفاده از `get_elements` {#using-get_elements}
 
 در نشست‌های iOS، Android و Electron، ابزار `get_elements` چندین استراتژی انتخابگر را برای هر عنصر برمی‌گرداند:
 
@@ -339,7 +339,7 @@ Ask: "Get all visible elements on the screen"
 
 این کار عناصر را همراه با انتخابگرهای از پیش تولیدشده‌ای برمی‌گرداند که می‌توانید مستقیماً از آن‌ها استفاده کنید.
 
-#### گزینه‌های پیشرفته
+#### گزینه‌های پیشرفته {#advanced-options}
 
 برای کنترل بیشتر بر کشف عناصر:
 
@@ -356,7 +356,7 @@ Get visible elements with includeContainers enabled
 
 پاسخ صفحه‌بندی‌شده است: یک شیء با فیلدهای `total`، `showing`، `hasMore` و `elements` که به‌جای JSON با فرمت TOON کدگذاری شده است.
 
-### استفاده از `snapshot` (مرورگر)
+### استفاده از `snapshot` (مرورگر) {#using-snapshot-browser}
 
 در مرورگرها، `get_elements` فهرست نشده است، پس از `snapshot` استفاده کنید. این ابزار صفحه را به‌صورت یک درخت دسترس‌پذیری همراه با refها برمی‌گرداند، مانند `button "Save" [ref=e3]`. یک ref را به `click_element`، `set_value` یا `select_option` ارسال کنید، یا چند ref را به `perform_actions` بدهید.
 
@@ -371,7 +371,7 @@ Take a snapshot with find "Save"
 Take a snapshot with full enabled
 ```
 
-### استفاده از `get_accessibility_tree` (نشست‌های Electron)
+### استفاده از `get_accessibility_tree` (نشست‌های Electron) {#using-get_accessibility_tree-electron-sessions}
 
 `get_accessibility_tree` فقط برای نشست‌های Electron فهرست شده است. این ابزار بر اساس نقش ARIA فیلتر و صفحه‌بندی می‌کند:
 

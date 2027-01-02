@@ -6,7 +6,7 @@ description: "solid 프리셋으로 SolidJS 프로젝트에 WebdriverIO 브라�
 
 [SolidJS](https://www.solidjs.com/)는 간단하고 성능이 뛰어난 반응성(reactivity)을 갖춘 사용자 인터페이스를 구축하기 위한 프레임워크입니다. WebdriverIO와 WebdriverIO의 [브라우저 러너](/docs/runner#browser-runner)를 사용하면 실제 브라우저에서 SolidJS 컴포넌트를 직접 테스트할 수 있습니다.
 
-## 설정
+## 설정 {#setup}
 
 SolidJS 프로젝트에 WebdriverIO를 설정하려면 컴포넌트 테스트 문서의 [지침](/docs/component-testing#set-up)을 따르세요. 러너 옵션에서 프리셋으로 `solid`를 선택해야 합니다. 예:
 
@@ -39,7 +39,7 @@ npm install --save-dev vite-plugin-solid
 npx wdio run ./wdio.conf.js
 ```
 
-## 테스트 작성
+## 테스트 작성 {#writing-tests}
 
 다음과 같은 SolidJS 컴포넌트가 있다고 가정해 보겠습니다:
 

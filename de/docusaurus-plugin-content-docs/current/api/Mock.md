@@ -17,13 +17,13 @@ Tests in der Cloud ausgeführt werden. Mehr dazu erfahren Sie im Abschnitt [Auto
 
 Mehr über das Mocken von Anfragen und Antworten in WebdriverIO erfahren Sie in unserem Leitfaden [Mocks und Spies](/docs/mocksandspies).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Bei einem [Multi-remote](/docs/multiremote)-Browser gibt [`browser.mock()`](/docs/api/browser/mock) anstelle dieses Objekts ein `MultiRemoteMock` zurück. `instances` listet die Browsernamen auf, und `getInstance(name)` gibt das `Mock` für diesen Browser zurück. `respond()`, `restore()` und die anderen unten aufgeführten Methoden werden auf jeder Instanz ausgeführt. `calls` bleibt auf dem Mock der jeweiligen Instanz: `mock.getInstance('myChromeBrowser').calls`.
 
 `getInstance` wirft `Multi-remote object has no instance named "<name>"`, wenn `name` nicht in `instances` enthalten ist.
 
-## Eigenschaften
+## Eigenschaften {#properties}
 
 Ein Mock-Objekt enthält die folgenden Eigenschaften:
 
@@ -34,7 +34,7 @@ Ein Mock-Objekt enthält die folgenden Eigenschaften:
 | `browser` | `Object` | Das [Browser-Objekt](/docs/api/browser), das verwendet wurde, um das Mock-Objekt zu erhalten. |
 | `calls` | `Object[]` | Informationen über passende Browser-Anfragen, mit Eigenschaften wie `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` und `body` |
 
-## Methoden
+## Methoden {#methods}
 
 Mock-Objekte stellen verschiedene Befehle bereit, die im Abschnitt `mock` aufgeführt sind und es Benutzern ermöglichen, das Verhalten der Anfrage oder Antwort zu ändern.
 
@@ -48,13 +48,13 @@ Mock-Objekte stellen verschiedene Befehle bereit, die im Abschnitt `mock` aufgef
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## Events
+## Events {#events}
 
 Das Mock-Objekt ist ein EventEmitter, und für Ihre Anwendungsfälle werden einige Events ausgelöst.
 
 Hier ist eine Liste der Events.
 
-### `request`
+### `request` {#request}
 
 Dieses Event wird ausgelöst, wenn eine Netzwerkanfrage gestartet wird, die auf die Mock-Muster passt. Die Anfrage wird an den Event-Callback übergeben.
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 Dieses Event wird ausgelöst, wenn die Netzwerkantwort mit [`respond`](/docs/api/mock/respond) oder [`respondOnce`](/docs/api/mock/respondOnce) überschrieben wird. Die Antwort wird an den Event-Callback übergeben.
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 Dieses Event wird ausgelöst, wenn die Netzwerkanfrage mit [`abort`](/docs/api/mock/abort) oder [`abortOnce`](/docs/api/mock/abortOnce) abgebrochen wird. Fail wird an den Event-Callback übergeben.
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 Dieses Event wird ausgelöst, wenn ein neuer Treffer hinzugefügt wird, vor `continue` oder `overwrite`. Match wird an den Event-Callback übergeben.
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 Dieses Event wird ausgelöst, wenn die Netzwerkantwort weder überschrieben noch unterbrochen wurde oder wenn die Antwort bereits von einem anderen Mock gesendet wurde. `requestId` wird an den Event-Callback übergeben.
 
-## Welches Mock eine Anfrage beantwortet
+## Welches Mock eine Anfrage beantwortet {#which-mock-answers-a-request}
 
 Mehrere Mocks können auf eine Anfrage passen. In jeder Phase der Anfrage (bevor die Anfrage gesendet wird und wenn die Antwort beginnt) wirkt ein Mock auf sie ein, und zwar in dieser Reihenfolge:
 
@@ -144,7 +144,7 @@ Wenn eine Filterfunktion oder ein `request`-Event-Handler eines passenden Mocks 
 
 Diese Reihenfolge gilt für die Mocks eines Browser-Objekts. Zwei `attach()`-Clients einer Sitzung teilen sie nicht: Ein Mock des einen Clients tritt nicht zugunsten eines Mocks des anderen Clients zurück. Ein `browser.mock()` mit derselben URL-Definition auf einem Client ersetzt jedoch das Mock des anderen Clients, da beide Clients dieselbe Sitzung verwenden.
 
-## Beispiele
+## Beispiele {#examples}
 
 Die Anzahl ausstehender Anfragen ermitteln:
 

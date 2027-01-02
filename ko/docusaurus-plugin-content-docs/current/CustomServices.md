@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## 조건부 워커 서비스
+## 조건부 워커 서비스 {#conditional-worker-services}
 
 서비스는 테스트 실행 또는 특정 워커에 자신의 워커 코드가 필요한지 여부를 결정할 수 있습니다. 두 가지 선택적 검사가 있습니다:
 
@@ -144,7 +144,7 @@ export default class CustomWorkerService {
 
 두 검사 중 하나라도 예외를 던지거나 reject되면, 해당 서비스를 식별하는 오류와 함께 서비스 초기화가 실패합니다. 이는 아래에서 설명하는 서비스 훅에서 발생하는 오류와는 다릅니다.
 
-## 서비스 오류 처리
+## 서비스 오류 처리 {#service-error-handling}
 
 서비스 훅 실행 중에 발생한 Error는 로그에 기록되며 러너는 계속 실행됩니다. 서비스의 훅이 테스트 러너의 설정 또는 정리에 필수적인 경우, `webdriverio` 패키지에서 노출하는 `SevereServiceError`를 사용하여 러너를 중지할 수 있습니다.
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 `beforeTest` 및 `afterTest` 훅에서 `SevereServiceError`는 러너가 아닌 현재 테스트를 실패시키며, 러너는 다음 테스트로 계속 진행합니다. 이는 Node.js에서 실행되는 Mocha 및 Jasmine 테스트에 적용됩니다. [브라우저 러너](./Runner.md#browser-runner)에서는 오류가 로그에만 기록됩니다.
 
-## 모듈에서 서비스 가져오기
+## 모듈에서 서비스 가져오기 {#import-service-from-module}
 
 이제 이 서비스를 사용하기 위해 해야 할 일은 `services` 속성에 할당하는 것뿐입니다.
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## NPM에 서비스 게시하기
+## NPM에 서비스 게시하기 {#publish-service-on-npm}
 
 WebdriverIO 커뮤니티가 서비스를 더 쉽게 사용하고 찾을 수 있도록, 다음 권장 사항을 따라주세요:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### 게시된 서비스를 WDIO CLI 및 문서에 추가하기
+### 게시된 서비스를 WDIO CLI 및 문서에 추가하기 {#add-published-service-to-wdio-cli-and-docs}
 
 다른 사람들이 더 나은 테스트를 실행하는 데 도움이 될 수 있는 모든 새로운 플러그인에 진심으로 감사드립니다! 그러한 플러그인을 만드셨다면, 더 쉽게 찾을 수 있도록 CLI와 문서에 추가하는 것을 고려해 주세요.
 

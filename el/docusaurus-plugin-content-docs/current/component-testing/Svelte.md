@@ -6,7 +6,7 @@ description: "Ρυθμίστε τον browser runner του WebdriverIO για �
 
 Το [Svelte](https://svelte.dev/) είναι μια ριζικά νέα προσέγγιση στη δημιουργία διεπαφών χρήστη. Ενώ τα παραδοσιακά frameworks όπως το React και το Vue εκτελούν το μεγαλύτερο μέρος της δουλειάς τους στον browser, το Svelte μεταφέρει αυτή τη δουλειά σε ένα βήμα μεταγλώττισης που πραγματοποιείται όταν κάνετε build την εφαρμογή σας. Μπορείτε να δοκιμάσετε τα Svelte components απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
-## Ρύθμιση
+## Ρύθμιση {#setup}
 
 Για να ρυθμίσετε το WebdriverIO στο έργο Svelte σας, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για τις δοκιμές components. Βεβαιωθείτε ότι έχετε επιλέξει το `svelte` ως preset στις επιλογές του runner σας, π.χ.:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
 npx wdio run ./wdio.conf.js
 ```
 
-## Συγγραφή Δοκιμών
+## Συγγραφή Δοκιμών {#writing-tests}
 
 Δεδομένου ότι έχετε το ακόλουθο Svelte component:
 

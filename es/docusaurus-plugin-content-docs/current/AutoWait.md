@@ -10,7 +10,7 @@ Un elemento se considera interactuable cuando se cumplen las condiciones de [isC
 Aunque WebdriverIO espera automáticamente a que los elementos sean interactuables, hay casos poco frecuentes en los que podrías necesitar esperar manualmente. Para estos casos poco frecuentes ofrecemos comandos como [`waitForDisplayed`](/docs/api/element/waitForDisplayed).
 
 
-## Timeouts implícitos (no recomendado)
+## Timeouts implícitos (no recomendado) {#implicit-timeouts-not-recommended}
 
 Aunque no recomendamos su uso, el protocolo WebDriver ofrece [timeouts implícitos](https://w3c.github.io/webdriver/#timeouts) que permiten especificar cuánto tiempo debe esperar el driver a que aparezca un elemento. Por defecto, este timeout está establecido en `0` y, por lo tanto, hace que el driver devuelva inmediatamente un error `no such element` si no se pudo encontrar un elemento en la página. Aumentar este timeout mediante [`setTimeout`](/docs/api/browser/setTimeout) haría que el driver esperara y aumentaría las probabilidades de que el elemento termine apareciendo.
 

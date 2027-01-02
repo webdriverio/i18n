@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## الخيارات العامة
+## الخيارات العامة {#global-flags}
 
 | الخيار | الوصف |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 رموز الخروج: 0 نجاح، و1 فشل الإجراء أو فشل الكود الخاص بك، و2 خطأ في الاستخدام، و3 تبعية أو بيانات اعتماد مفقودة، و4 لا توجد جلسة بهذا الاسم.
 
-## `open`
+## `open` {#open}
 
 بدء جلسة: browser أو android أو ios أو macos أو windows أو electron أو tauri أو dioxus أو ملف إعدادات wdio.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 انظر أيضًا: [`snapshot`](#snapshot)، [`close`](#close)، [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 إنهاء الجلسة وإيقاف العملية الخلفية الخاصة بها.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 انظر أيضًا: [`open`](#open)، [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 عرض الجلسات قيد التشغيل.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 انظر أيضًا: [`info`](#info)، [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 عرض تفاصيل الجلسة.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 انظر أيضًا: [`list`](#list)، [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 الإغلاق ثم إعادة الفتح بالهدف والخيارات نفسها.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 انظر أيضًا: [`open`](#open)، [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 الخروج بالرمز 0 إذا كانت الجلسة قيد التشغيل، و4 إن لم تكن كذلك.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 انظر أيضًا: [`list`](#list)، [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 تشغيل كود WebdriverIO من stdin أو -e أو ملف.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 انظر أيضًا: [`helpers`](#helpers)، [`history`](#history)، [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 عرض الدوال المساعدة للمشروع من .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 انظر أيضًا: [`exec`](#exec)، [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 لقطة إمكانية الوصول مع refs. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 انظر أيضًا: [`find`](#find)، [`diff`](#diff)، [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 قراءة نص الصفحة بصيغة Markdown. ينطبق على: الويب.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 انظر أيضًا: [`find`](#find)، [`snapshot`](#snapshot)، [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 البحث عن نص في لقطة جديدة. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 انظر أيضًا: [`snapshot`](#snapshot)، [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 مقارنة لقطة جديدة باللقطة السابقة. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 انظر أيضًا: [`snapshot`](#snapshot)، [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 حفظ صورة PNG لمنفذ العرض أو لعنصر أو للصفحة كاملة. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 انظر أيضًا: [`visual`](#visual)، [`pdf`](#pdf)، [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 حفظ الصفحة الحالية كملف PDF. ينطبق على: الويب.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 انظر أيضًا: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 حفظ HTML الصفحة أو XML التطبيق. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 انظر أيضًا: [`snapshot`](#snapshot)، [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 قراءة النص أو html أو القيمة أو سمة أو العنوان أو عنوان URL أو العدد أو المربع المحيط. ينطبق على: الويب.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 انظر أيضًا: [`is`](#is)، [`wait`](#wait)، [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 التحقق مما إذا كان العنصر مرئيًا أو مفعّلًا أو محددًا. ينطبق على: الويب.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 انظر أيضًا: [`get`](#get)، [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 طباعة سجلات وحدة التحكم وأخطاء الصفحة والشبكة والجهاز منذ آخر استدعاء. ينطبق على: الويب، وتطبيقات الجوال الأصلية.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 انظر أيضًا: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 فتح عنوان URL. ينطبق على: الويب.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 انظر أيضًا: [`back`](#back)، [`reload`](#reload)، [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 الرجوع للخلف. ينطبق على: الويب.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 انظر أيضًا: [`forward`](#forward)، [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 التقدم للأمام. ينطبق على: الويب.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 انظر أيضًا: [`back`](#back)، [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 إعادة تحميل الصفحة. ينطبق على: الويب.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 انظر أيضًا: [`navigate`](#navigate)، [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 انتظار عنصر أو نص أو عنوان URL أو حالة تحميل أو شرط أو بضع مللي ثوانٍ. ينطبق على: الويب.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 انظر أيضًا: [`find`](#find)، [`is`](#is)، [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 النقر على عنصر. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 انظر أيضًا: [`tap`](#tap)، [`fill`](#fill)، [`wait`](#wait)، [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 لمس عنصر (الجوال). ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 انظر أيضًا: [`click`](#click)، [`long-press`](#long-press)، [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 استبدال قيمة حقل إدخال. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 انظر أيضًا: [`type`](#type)، [`press`](#press)، [`select`](#select)، [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 الكتابة في عنصر أو في العنصر الذي عليه التركيز. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 انظر أيضًا: [`fill`](#fill)، [`press`](#press)، [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 الضغط على مفاتيح، مثل Enter وControl+a. ينطبق على: الويب، وتطبيقات سطح المكتب الأصلية.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 انظر أيضًا: [`type`](#type)، [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 اختيار خيار من `<select>`. ينطبق على: الويب.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 انظر أيضًا: [`fill`](#fill)، [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 تعيين ملف لحقل إدخال ملفات. ينطبق على: الويب.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 انظر أيضًا: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 تحريك المؤشر فوق عنصر. ينطبق على: الويب، وتطبيقات سطح المكتب الأصلية.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 انظر أيضًا: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 وضع التركيز على عنصر. ينطبق على: الويب.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 انظر أيضًا: [`type`](#type)، [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 تحديد مربع اختيار أو زر راديو. ينطبق على: الويب.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 انظر أيضًا: [`uncheck`](#uncheck)، [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 إلغاء تحديد مربع اختيار. ينطبق على: الويب.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 انظر أيضًا: [`check`](#check)، [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 سحب عنصر وإفلاته على عنصر آخر. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 انظر أيضًا: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 تمرير عنصر إلى مجال العرض أو تمرير الصفحة. ينطبق على: الويب.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 انظر أيضًا: [`swipe`](#swipe)، [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 السحب على الشاشة (الجوال). ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 انظر أيضًا: [`scroll`](#scroll)، [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 ضغط مطوّل على عنصر (الجوال). ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 انظر أيضًا: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 عرض علامات التبويب أو فتحها أو التبديل بينها أو إغلاقها. ينطبق على: الويب.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 انظر أيضًا: [`windows`](#windows)، [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 عرض النوافذ أو التبديل بينها. ينطبق على: الويب، وتطبيقات سطح المكتب الأصلية.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 انظر أيضًا: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 الانتقال إلى داخل iframe، أو إلى الإطار الأب، أو إلى المستوى الأعلى. ينطبق على: الويب.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 انظر أيضًا: [`tabs`](#tabs)، [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 عرض سياقات native/webview أو التبديل بينها. ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 انظر أيضًا: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 قبول مربع حوار مفتوح أو رفضه أو الإبلاغ عنه. ينطبق على: الويب، وتطبيقات الجوال الأصلية.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 انظر أيضًا: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 تشغيل تطبيق أو إنهاؤه أو تثبيته أو الاستعلام عن حالته. ينطبق على: تطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 انظر أيضًا: [`deeplink`](#deeplink)، [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 فتح رابط عميق (deep link). ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 انظر أيضًا: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 تدوير الجهاز. ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 إخفاء لوحة المفاتيح على الشاشة. ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 إرسال التطبيق إلى الخلفية. ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 انظر أيضًا: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 قفل الجهاز. ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 انظر أيضًا: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 فتح قفل الجهاز. ينطبق على: تطبيقات الجوال الأصلية.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 انظر أيضًا: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 تعيين الموقع الجغرافي. ينطبق على: الويب، وتطبيقات الجوال الأصلية.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 انظر أيضًا: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 محاكاة جهاز أو منفذ عرض أو شبكة أو معالج أو ساعة أو نطاق محاكاة BiDi. ينطبق على: الويب.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 انظر أيضًا: [`geolocation`](#geolocation)، [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 عرض طلبات الشبكة الملتقطة (BiDi). ينطبق على: الويب.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 انظر أيضًا: [`mock`](#mock)، [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 محاكاة الاستجابات لنمط عنوان URL (BiDi). ينطبق على: الويب.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 انظر أيضًا: [`unmock`](#unmock)، [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 إزالة عمليات المحاكاة. ينطبق على: الويب.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 انظر أيضًا: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 جلب ملفات تعريف الارتباط (cookies) أو تعيينها أو مسحها. ينطبق على: الويب.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 انظر أيضًا: [`storage`](#storage)، [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 جلب localStorage (أو sessionStorage) أو تعيينها أو مسحها. ينطبق على: الويب.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 انظر أيضًا: [`cookies`](#cookies)، [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 حفظ ملفات تعريف الارتباط والتخزين أو تحميلها. ينطبق على: الويب.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 انظر أيضًا: [`cookies`](#cookies)، [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 لقطات مرئية عبر @wdio/visual-service. ينطبق على: الويب، وتطبيقات الجوال الأصلية، وتطبيقات سطح المكتب الأصلية.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 انظر أيضًا: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 تسجيل كل خطوة مع لقطات الشاشة واللقطات.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 انظر أيضًا: [`record`](#record)، [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 تسجيل فيديو. ينطبق على: الويب، وتطبيقات الجوال الأصلية.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 انظر أيضًا: [`trace`](#trace)، [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 طباعة الخطوات المسجلة.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 انظر أيضًا: [`export`](#export)، [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 إنشاء ملف اختبار (spec) من السجل.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 انظر أيضًا: [`history`](#history)، [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 متابعة اختبار أوقفه wdio run --debug=agent مؤقتًا.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 انظر أيضًا: [`close`](#close)، [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 فحص بيئتك.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 انظر أيضًا: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 طباعة مهارة الوكيل (agent skill).
 

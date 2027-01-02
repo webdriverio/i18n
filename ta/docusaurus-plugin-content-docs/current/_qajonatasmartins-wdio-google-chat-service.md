@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 கூகுள் சாட் ஸ்பேஸ்களுக்கு சோதனை முடிவுகளை அறிவிப்பாக/செய்தியாக அனுப்ப உதவும் Webdriverio நூலகம்.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 `npm install wdio-google-chat-service --save-dev`
 
@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 
 `yarn add wdio-google-chat-service`
 
-## அமைப்புகள்
+## அமைப்புகள் {#settings}
 
 முதலில், wdio கட்டமைப்பு கோப்பில் `wdio.conf.js` சேவையை இறக்குமதி செய்யவும்
 
@@ -40,7 +40,7 @@ services: [[GoogleChatService, {
 ],
 ```
 
-## கூகுள் சாட் webhook பெறுதல்
+## கூகுள் சாட் webhook பெறுதல் {#getting-google-chat-webhook}
 
 குறிப்பு: கூகுள் சாட்டில் வணிக கணக்குகளுக்கு மட்டுமே webhook உள்ளது. நீங்கள் தனிப்பட்ட கணக்கைப் பயன்படுத்தினால், webhook விருப்பம் இருக்காது.
 
@@ -50,12 +50,12 @@ services: [[GoogleChatService, {
 4. ஒன்றைச் சேர்க்கவும் அல்லது காட்டப்பட்ட webhook Url ஐ நகலெடுக்கவும்.
 5. மேலே உள்ள எடுத்துக்காட்டில் உள்ளது போல 'webhookUrl' விருப்பத்திற்குள் சேவையில் webhook இன் URL ஐ ஒட்டவும்.
 
-## அம்சங்கள்
+## அம்சங்கள் {#features}
 
 - mocha ரன்னருக்கான ஆதரவு
 - பிழை விவரங்கள்
 - சோதனை தோல்வியின் போது மட்டுமே அறிவிப்பை அனுப்பவும்
 
-## முடிவுகள்
+## முடிவுகள் {#results}
 
 ![Test pass and fail](https://github.com/qajonatasmartins/wdio-google-chat-service/blob/main/./img/testPassAndFail.png)

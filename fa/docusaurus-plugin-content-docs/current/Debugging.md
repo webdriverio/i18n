@@ -26,7 +26,7 @@ export const config = {
 }
 ```
 
-## دستور Debug
+## دستور Debug {#the-debug-command}
 
 در بسیاری از موارد، می‌توانید از [`browser.debug()`](/docs/api/browser/debug) برای متوقف کردن تست و بررسی مرورگر استفاده کنید.
 
@@ -46,7 +46,7 @@ jasmineOpts: {
 
 برای ادامه تست‌ها پس از دیباگ، در shell از میانبر `^C` یا دستور `.exit` استفاده کنید.
 
-### توقف برای یک عامل کدنویسی (`--debug=agent`)
+### توقف برای یک عامل کدنویسی (`--debug=agent`) {#pause-for-a-coding-agent---debugagent}
 
 `wdio run --debug=agent` مقدار timeout فریم‌ورک را به ۲۴ ساعت افزایش می‌دهد و هنگامی که یک spec دستور `await browser.debug()` را فراخوانی می‌کند یا یک تست ناموفق می‌شود، worker را متوقف می‌کند. اجرا خطی مانند این را چاپ می‌کند:
 
@@ -56,13 +56,13 @@ Paused in cart.e2e.ts › adds a blue t-shirt. Inspect with `wdio session -s deb
 
 مرورگر متوقف‌شده را با [`wdio session`](/docs/session/debug) (`snapshot`، `exec`، …) بررسی کنید، سپس با `wdio session -s debug-0-0 resume` ادامه دهید. `wdio session -s debug-0-0 close` تست متوقف‌شده را با پیام `Session closed from wdio session` ناموفق می‌کند. نام session به صورت `debug-<cid>` است (`debug-0-0` برای اولین worker). ادامه این گردش کار در بخش [WebdriverIO Session](/docs/session) آمده است.
 
-## بازپخش یک تست ناموفق با DevTools
+## بازپخش یک تست ناموفق با DevTools {#replay-a-failed-test-with-devtools}
 
 `browser.debug()` تستی را که هنوز در حال اجراست متوقف می‌کند. برای اینکه بفهمید چرا یک تست قبلاً ناموفق شده است، از جمله تستی که فقط در CI ناموفق می‌شود، [WebdriverIO DevTools](/docs/devtools) صفحه، اسکرین‌شات، درخواست‌های شبکه و خروجی کنسول هر دستور را ضبط می‌کند تا بتوانید بعداً قدم به قدم اجرا را مرور کنید. `@wdio/devtools-service` را نصب کنید، `'devtools'` را به `services` در `wdio.conf` اضافه کنید، spec ناموفق را اجرا کنید و دستور ناموفق را در داشبورد انتخاب کنید. در CI، حالت trace یک فایل قابل بازپخش از هر تست ناموفق نگه می‌دارد.
 
 راهنمای [Debug WebdriverIO Tests](/docs/devtools/debug-webdriverio-tests) شما را در بررسی یک تست ناموفق روی سیستم خودتان، تستی که فقط در CI ناموفق می‌شود و یک تست ناپایدار (flaky) همراهی می‌کند. همین روش برای تست‌های [Selenium](/docs/devtools/debug-selenium-tests) (جاوااسکریپت و پایتون) و [Nightwatch](/docs/devtools/debug-nightwatch-tests) نیز کار می‌کند.
 
-## پیکربندی پویا
+## پیکربندی پویا {#dynamic-configuration}
 
 توجه داشته باشید که `wdio.conf.js` می‌تواند شامل کد جاوااسکریپت باشد. از آنجا که احتمالاً نمی‌خواهید مقدار timeout خود را به‌طور دائمی به ۱ روز تغییر دهید، اغلب مفید است که این تنظیمات را از خط فرمان با استفاده از یک متغیر محیطی تغییر دهید.
 
@@ -94,13 +94,13 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 
 ...و فایل spec خود را با DevTools دیباگ کنید!
 
-## دیباگ کردن با Visual Studio Code (VSCode)
+## دیباگ کردن با Visual Studio Code (VSCode) {#debugging-with-visual-studio-code-vscode}
 
 اگر می‌خواهید تست‌های خود را با breakpoint در آخرین نسخه VSCode دیباگ کنید، دو گزینه برای راه‌اندازی دیباگر دارید که گزینه ۱ ساده‌ترین روش است:
  1. متصل کردن خودکار دیباگر
  2. متصل کردن دیباگر با استفاده از یک فایل پیکربندی
 
-### VSCode Toggle Auto Attach
+### VSCode Toggle Auto Attach {#vscode-toggle-auto-attach}
 
 می‌توانید با دنبال کردن این مراحل در VSCode، دیباگر را به‌صورت خودکار متصل کنید:
  - کلیدهای CMD + Shift + P (لینوکس و macOS) یا CTRL + Shift + P (ویندوز) را فشار دهید
@@ -110,7 +110,7 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 
  تمام! اکنون وقتی تست‌های خود را اجرا می‌کنید (به یاد داشته باشید که همان‌طور که قبلاً نشان داده شد، باید فلگ --inspect را در پیکربندی خود تنظیم کرده باشید)، دیباگر به‌طور خودکار شروع به کار می‌کند و روی اولین breakpoint که به آن برسد متوقف می‌شود.
 
-### فایل پیکربندی VSCode
+### فایل پیکربندی VSCode {#vscode-configuration-file}
 
 امکان اجرای همه فایل‌های spec یا فایل(های) انتخاب‌شده وجود دارد. پیکربندی(های) دیباگ باید به `.vscode/launch.json` اضافه شوند. برای دیباگ کردن spec انتخاب‌شده، پیکربندی زیر را اضافه کنید:
 ```
@@ -137,36 +137,36 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 
 اطلاعات بیشتر: https://code.visualstudio.com/docs/nodejs/nodejs-debugging
 
-## REPL پویا با Atom
+## REPL پویا با Atom {#dynamic-repl-with-atom}
 
 اگر از کاربران حرفه‌ای [Atom](https://atom.io/) هستید، می‌توانید [`wdio-repl`](https://github.com/kurtharriger/wdio-repl) ساخته [@kurtharriger](https://github.com/kurtharriger) را امتحان کنید که یک REPL پویاست و به شما اجازه می‌دهد خطوط تکی کد را در Atom اجرا کنید. برای دیدن یک نمایش، [این](https://www.youtube.com/watch?v=kdM05ChhLQE) ویدیوی یوتیوب را تماشا کنید.
 
-## دیباگ کردن با WebStorm / Intellij
+## دیباگ کردن با WebStorm / Intellij {#debugging-with-webstorm--intellij}
 می‌توانید یک پیکربندی دیباگ node.js مانند این ایجاد کنید:
 ![Screenshot from 2021-05-29 17-33-33](https://user-images.githubusercontent.com/18728354/120088460-81844c00-c0a5-11eb-916b-50f21c8472a8.png)
 برای اطلاعات بیشتر درباره نحوه ایجاد یک پیکربندی، این [ویدیوی یوتیوب](https://www.youtube.com/watch?v=Qcqnmle6Wu8) را تماشا کنید.
 
-## دیباگ کردن تست‌های ناپایدار (flaky)
+## دیباگ کردن تست‌های ناپایدار (flaky) {#debugging-flaky-tests}
 
 دیباگ کردن تست‌های ناپایدار می‌تواند واقعاً دشوار باشد، بنابراین در اینجا چند نکته آورده شده است که چگونه می‌توانید نتیجه ناپایداری را که در CI دریافت کرده‌اید، به‌صورت محلی بازتولید کنید.
 
-### مقایسه یک اجرای ناموفق با یک اجرای موفق
+### مقایسه یک اجرای ناموفق با یک اجرای موفق {#compare-a-failed-run-with-a-passing-one}
 قابلیت [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) در DevTools اجرای ناموفق را نگه می‌دارد، تست را دوباره اجرا می‌کند و دو اجرا را دستور به دستور، همراه با شبکه و کنسول‌شان، کنار هم قرار می‌دهد تا اولین نقطه‌ای که با هم تفاوت دارند برجسته شود. [Debug a flaky test](/docs/devtools/debug-webdriverio-tests#debug-a-flaky-test) را ببینید.
 
-### شبکه
+### شبکه {#network}
 برای دیباگ کردن ناپایداری مرتبط با شبکه از دستور [throttleNetwork](https://webdriver.io/docs/api/browser/throttleNetwork) استفاده کنید.
 ```js
 await browser.throttleNetwork('Regular3G')
 ```
 
-### سرعت رندر
+### سرعت رندر {#rendering-speed}
 برای دیباگ کردن ناپایداری مرتبط با سرعت دستگاه از دستور [throttleCPU](https://webdriver.io/docs/api/browser/throttleCPU) استفاده کنید.
 این باعث می‌شود صفحات شما کندتر رندر شوند؛ وضعیتی که می‌تواند به دلایل مختلفی مانند اجرای چندین فرایند در CI رخ دهد که ممکن است تست‌های شما را کند کند.
 ```js
 await browser.throttleCPU(4)
 ```
 
-### سرعت اجرای تست
+### سرعت اجرای تست {#test-execution-speed}
 
 اگر به نظر می‌رسد تست‌های شما تحت تأثیر قرار نمی‌گیرند، ممکن است WebdriverIO سریع‌تر از به‌روزرسانی فریم‌ورک فرانت‌اند / مرورگر باشد. این اتفاق هنگام استفاده از assertionهای همگام (synchronous) رخ می‌دهد، زیرا WebdriverIO دیگر فرصتی برای تلاش مجدد این assertionها ندارد. چند نمونه از کدهایی که به همین دلیل ممکن است دچار مشکل شوند:
 ```js
@@ -183,11 +183,11 @@ await expect(elem).toBeDisplayed()
 با استفاده از این assertionها، WebdriverIO به‌طور خودکار صبر می‌کند تا شرط برقرار شود. هنگام بررسی متن، این یعنی عنصر باید وجود داشته باشد و متن باید برابر با مقدار مورد انتظار باشد.
 در [راهنمای بهترین روش‌ها](https://webdriver.io/docs/bestpractices#use-the-built-in-assertions) بیشتر درباره این موضوع صحبت می‌کنیم.
 
-## پروفایل‌گیری عملکرد
+## پروفایل‌گیری عملکرد {#performance-profiling}
 
 WebdriverIO به شما اجازه می‌دهد پروفایل‌های عملکرد تست‌های خود را ثبت کنید تا گلوگاه‌های اجرای تست یا نشت‌های حافظه را شناسایی کنید. این قابلیت از امکانات بومی پروفایل‌گیری Node.js استفاده می‌کند.
 
-### پروفایل‌گیری CPU
+### پروفایل‌گیری CPU {#cpu-profiling}
 
 برای ثبت یک پروفایل CPU، می‌توانید از فلگ CLI `--cpu-prof` استفاده کنید یا `cpuProf: true` را در پیکربندی خود تنظیم کنید.
 
@@ -197,7 +197,7 @@ npx wdio run wdio.conf.js --cpu-prof
 
 این کار برای هر فرایند worker یک فایل `.cpuprofile` در دایرکتوری `./profiles` (پیش‌فرض) ایجاد می‌کند. می‌توانید این فایل را در **Chrome DevTools > Performance > Load Profile** بارگذاری کنید تا اجرا را تحلیل کنید.
 
-### پروفایل‌گیری Heap
+### پروفایل‌گیری Heap {#heap-profiling}
 
 برای ثبت یک پروفایل Heap، از فلگ CLI `--heap-prof` استفاده کنید یا `heapProf: true` را در پیکربندی خود تنظیم کنید.
 
@@ -207,7 +207,7 @@ npx wdio run wdio.conf.js --heap-prof
 
 این کار یک فایل `.heapprofile` در دایرکتوری `./profiles` ایجاد می‌کند (از sampling heap profiler استفاده می‌کند). می‌توانید این فایل را در **Chrome DevTools > Memory > Load** بارگذاری کنید تا مصرف حافظه را تحلیل کنید.
 
-### معیارهای زمان‌بندی
+### معیارهای زمان‌بندی {#timing-metrics}
 
 وقتی پروفایل‌گیری فعال باشد، WebdriverIO همچنین به‌طور خودکار معیارهای زمان‌بندی مراحل راه‌اندازی، اجرا و پاک‌سازی تست شما را ثبت می‌کند و به شما کمک می‌کند بفهمید زمان در کجا صرف می‌شود.
 

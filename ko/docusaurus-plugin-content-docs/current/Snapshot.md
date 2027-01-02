@@ -13,7 +13,7 @@ title: 스냅샷
 
 :::
 
-## 스냅샷 사용하기
+## 스냅샷 사용하기 {#use-snapshots}
 값의 스냅샷을 만들려면 [`expect()`](/docs/api/expect-webdriverio) API의 `toMatchSnapshot()`을 사용할 수 있습니다:
 
 ```ts
@@ -43,7 +43,7 @@ npx wdio run wdio.conf.js -s
 
 __참고:__ 여러 브라우저에서 병렬로 테스트를 실행하더라도 하나의 스냅샷만 생성되고 비교됩니다. 기능별로 별도의 스냅샷을 갖고 싶다면, [이슈를 제기](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E)하고 사용 사례를 알려주세요.
 
-## 인라인 스냅샷
+## 인라인 스냅샷 {#inline-snapshots}
 
 마찬가지로, `toMatchInlineSnapshot()`을 사용하여 테스트 파일 내에 스냅샷을 인라인으로 저장할 수 있습니다.
 
@@ -80,7 +80,7 @@ it('can take inline DOM snapshots', () => {
 
 이를 통해 다른 파일로 이동하지 않고도 예상 출력을 직접 확인할 수 있습니다.
 
-## 시각적 스냅샷
+## 시각적 스냅샷 {#visual-snapshots}
 
 요소의 DOM 스냅샷을 찍는 것은 특히 DOM 구조가 너무 크고 동적 요소 속성을 포함하는 경우 최선의 방법이 아닐 수 있습니다. 이러한 경우에는 요소에 대한 시각적 스냅샷에 의존하는 것이 좋습니다.
 

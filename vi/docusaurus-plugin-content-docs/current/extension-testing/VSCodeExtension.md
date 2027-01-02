@@ -13,7 +13,7 @@ WebdriverIO cho phép bạn kiểm thử liền mạch các tiện ích mở r�
 - 🌐 Hoặc phục vụ VSCode từ một máy chủ để bất kỳ trình duyệt nào cũng có thể truy cập nhằm kiểm thử web extension
 - 📔 Khởi tạo các page object với các locator phù hợp với phiên bản VSCode của bạn
 
-## Bắt đầu
+## Bắt đầu {#getting-started}
 
 Để khởi tạo một dự án WebdriverIO mới, hãy chạy:
 
@@ -23,7 +23,7 @@ npm create wdio@latest ./
 
 Một trình hướng dẫn cài đặt sẽ dẫn dắt bạn qua quá trình này. Hãy đảm bảo bạn chọn _"VS Code Extension Testing"_ khi được hỏi bạn muốn thực hiện loại kiểm thử nào, sau đó chỉ cần giữ các giá trị mặc định hoặc điều chỉnh theo ý thích của bạn.
 
-## Cấu hình mẫu
+## Cấu hình mẫu {#example-configuration}
 
 Để sử dụng service, bạn cần thêm `vscode` vào danh sách services của mình, có thể kèm theo một đối tượng cấu hình. Điều này sẽ khiến WebdriverIO tải xuống các tệp nhị phân VSCode đã chỉ định và phiên bản Chromedriver phù hợp:
 
@@ -72,7 +72,7 @@ export const config = {
 
 _Lưu ý:_ khi kiểm thử web extension, bạn chỉ có thể chọn giữa `stable` hoặc `insiders` cho `browserVersion`.
 
-### Thiết lập TypeScript
+### Thiết lập TypeScript {#typescript-setup}
 
 Trong tệp `tsconfig.json` của bạn, hãy đảm bảo thêm `wdio-vscode-service` vào danh sách types:
 
@@ -92,7 +92,7 @@ Trong tệp `tsconfig.json` của bạn, hãy đảm bảo thêm `wdio-vscode-se
 }
 ```
 
-## Cách sử dụng
+## Cách sử dụng {#usage}
 
 Sau đó, bạn có thể sử dụng phương thức `getWorkbench` để truy cập các page object cho các locator phù hợp với phiên bản VSCode mong muốn:
 
@@ -108,7 +108,7 @@ describe('WDIO VSCode Service', () => {
 
 Từ đó, bạn có thể truy cập tất cả các page object bằng cách sử dụng các phương thức page object phù hợp. Tìm hiểu thêm về tất cả các page object có sẵn và các phương thức của chúng trong [tài liệu page object](https://webdriverio-community.github.io/wdio-vscode-service/).
 
-### Truy cập VSCode API
+### Truy cập VSCode API {#accessing-vscode-apis}
 
 Nếu bạn muốn thực thi một số thao tác tự động hóa thông qua [VSCode API](https://code.visualstudio.com/api/references/vscode-api), bạn có thể làm điều đó bằng cách chạy các lệnh từ xa thông qua lệnh tùy chỉnh `executeWorkbench`. Lệnh này cho phép thực thi từ xa mã từ bài kiểm thử của bạn bên trong môi trường VSCode và cho phép truy cập VSCode API. Bạn có thể truyền các tham số tùy ý vào hàm, các tham số này sau đó sẽ được chuyển tiếp vào hàm. Đối tượng `vscode` sẽ luôn được truyền vào làm đối số đầu tiên, theo sau là các tham số của hàm bên ngoài. Lưu ý rằng bạn không thể truy cập các biến nằm ngoài phạm vi của hàm vì callback được thực thi từ xa. Đây là một ví dụ:
 
@@ -124,7 +124,7 @@ console.log(await notifs[0].getMessage()) // xuất ra: "I am an API call!"
 
 Để xem tài liệu đầy đủ về page object, hãy tham khảo [tài liệu](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Bạn có thể tìm thấy nhiều ví dụ sử dụng khác nhau trong [bộ kiểm thử của dự án này](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
-## Thông tin thêm
+## Thông tin thêm {#more-information}
 
 Bạn có thể tìm hiểu thêm về cách cấu hình [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) và cách tạo các page object tùy chỉnh trong [tài liệu service](/docs/wdio-vscode-service). Bạn cũng có thể xem bài nói chuyện sau đây của [Christian Bromann](https://twitter.com/bromann) về chủ đề [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU):
 

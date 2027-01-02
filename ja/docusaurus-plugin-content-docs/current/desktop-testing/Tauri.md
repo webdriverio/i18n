@@ -14,7 +14,7 @@ Tauri アプリケーションのテストに WebdriverIO を使用する利点�
 - 🔗 ディープリンクおよびプロトコルハンドラーのテスト
 - 🪵 Rust およびフロントエンドのログを WebdriverIO のテストレポーターに転送
 
-## はじめに
+## はじめに {#getting-started}
 
 新しい WebdriverIO プロジェクトを開始するには、次のコマンドを実行します：
 
@@ -26,7 +26,7 @@ npm create wdio@latest ./
 
 ウィザードは npm パッケージを自動的にインストールし、必要な Cargo の追加内容を標準出力に表示するので、それを `src-tauri/Cargo.toml` に貼り付けてください。
 
-## 手動セットアップ
+## 手動セットアップ {#manual-setup}
 
 既に WebdriverIO プロジェクトがある場合は、サービスをインストールします：
 

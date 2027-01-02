@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 **नोट:** यह सर्विस वर्तमान में केवल Google Chrome या Chromium पर चलने वाले टेस्ट का समर्थन करती है! क्योंकि अधिकांश क्लाउड वेंडर Chrome DevTools प्रोटोकॉल तक पहुंच को एक्सपोज़ नहीं करते हैं, यह सर्विस आमतौर पर केवल तब काम करती है जब टेस्ट स्थानीय रूप से या [Selenium Grid](https://www.selenium.dev/documentation/grid/) v4 या उच्चतर के माध्यम से चलाए जाते हैं।
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 सबसे आसान तरीका है `@wdio/lighthouse-service` को अपने `package.json` में एक dev dependency के रूप में रखना, इसके माध्यम से:
 
@@ -21,7 +21,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 `WebdriverIO` को कैसे इंस्टॉल करें, इस पर निर्देश [यहां](https://webdriver.io/docs/gettingstarted) मिल सकते हैं।
 
-## कॉन्फिगरेशन
+## कॉन्फिगरेशन {#configuration}
 
 सर्विस का उपयोग करने के लिए आपको बस अपने `wdio.conf.js` में अपनी सर्विस लिस्ट में सर्विस को जोड़ना होगा, जैसे:
 
@@ -34,11 +34,11 @@ export const config = {
 };
 ```
 
-## उपयोग
+## उपयोग {#usage}
 
 `@wdio/lighthouse-service` आपको WebdriverIO के माध्यम से Google Lighthouse एक्सेसिबिलिटी और परफॉरमेंस टेस्ट चलाने की अनुमति देती है।
 
-### परफॉरमेंस टेस्टिंग
+### परफॉरमेंस टेस्टिंग {#performance-testing}
 
 Lighthouse सर्विस आपको हर पेज लोड या क्लिक के कारण होने वाले पेज ट्रांजिशन से परफॉरमेंस डेटा कैप्चर करने की अनुमति देती है। इसे सक्षम करने के लिए `browser.enablePerformanceAudits(<options>)` कॉल करें। सभी आवश्यक परफॉरमेंस डेटा कैप्चर करने के बाद थ्रॉटलिंग सेटिंग्स को रिवर्ट करने के लिए इसे अक्षम करें, उदाहरण के लिए:
 
@@ -79,7 +79,7 @@ describe('JSON.org page', () => {
 
 निम्नलिखित कमांड अपने परिणामों के साथ उपलब्ध हैं:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 सबसे अधिक इस्तेमाल किए जाने वाले परफॉरमेंस मेट्रिक्स प्राप्त करता है, उदाहरण के लिए:
 
@@ -104,7 +104,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 पेज लोड के बारे में कुछ उपयोगी डायग्नोस्टिक्स प्राप्त करें।
 
@@ -131,7 +131,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 सभी मेन थ्रेड टास्क और उनकी कुल अवधि के ब्रेकडाउन के साथ एक सूची देता है।
 
@@ -147,7 +147,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 [Lighthouse Performance Score](https://developers.google.com/web/tools/lighthouse/scoring) देता है जो निम्नलिखित मेट्रिक्स का भारित माध्य है: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` या `cumulativeLayoutShift`।
 
@@ -158,7 +158,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 सभी पेज लोड के लिए ऑटो परफॉरमेंस ऑडिट को सक्षम करता है जो `url` कमांड को कॉल करने या किसी लिंक पर क्लिक करने या किसी भी चीज़ के कारण होता है जो पेज लोड का कारण बनता है। आप कुछ थ्रॉटलिंग विकल्पों को निर्धारित करने के लिए एक कॉन्फिग ऑब्जेक्ट पास कर सकते हैं। डिफ़ॉल्ट थ्रॉटलिंग प्रोफाइल 4x CPU थ्रॉटलिंग के साथ `Good 3G` नेटवर्क है।
 
@@ -173,7 +173,7 @@ await browser.enablePerformanceAudits({
 
 निम्नलिखित नेटवर्क थ्रॉटलिंग प्रोफाइल उपलब्ध हैं: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` और `online` (कोई थ्रॉटलिंग नहीं)।
 
-### PWA टेस्टिंग
+### PWA टेस्टिंग {#pwa-testing}
 
 `checkPWA` कमांड के साथ, आप सत्यापित कर सकते हैं कि क्या आपका वेब ऐप प्रोग्रेसिव वेब ऐप्स के लिए नवीनतम वेब मानकों के अनुरूप है। यह जांचता है:
 
@@ -193,7 +193,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### `startTracing(categories, samplingFrequency)` कमांड
+### `startTracing(categories, samplingFrequency)` कमांड {#starttracingcategories-samplingfrequency-command}
 
 ब्राउज़र को ट्रेस करना शुरू करें। आप वैकल्पिक रूप से कस्टम ट्रेसिंग कैटेगरी (डिफ़ॉल्ट रूप से [इस सूची](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) और सैंपलिंग फ्रीक्वेंसी (डिफ़ॉल्ट रूप से `10000`) पास कर सकते हैं।
 
@@ -201,7 +201,7 @@ expect(result.passed).toBe(true)
 await browser.startTracing()
 ```
 
-### `endTracing` कमांड
+### `endTracing` कमांड {#endtracing-command}
 
 ब्राउज़र को ट्रेस करना बंद करें।
 
@@ -209,7 +209,7 @@ await browser.startTracing()
 await browser.endTracing()
 ```
 
-### `getTraceLogs` कमांड
+### `getTraceLogs` कमांड {#gettracelogs-command}
 
 ट्रेसिंग अवधि के भीतर कैप्चर किए गए ट्रेस-लॉग देता है। आप Chrome DevTools इंटरफेस के माध्यम से ट्रेस का विश्लेषण करने के लिए फाइल सिस्टम पर ट्रेस लॉग स्टोर करने के लिए इस कमांड का उपयोग कर सकते हैं।
 
@@ -223,7 +223,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### `getPageWeight` कमांड
+### `getPageWeight` कमांड {#getpageweight-command}
 
 अंतिम पेज लोड की पेज वेट जानकारी देता है।
 

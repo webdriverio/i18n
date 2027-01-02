@@ -6,7 +6,7 @@ description: "solidプリセットを使用してSolidJSプロジェクトにWeb
 
 [SolidJS](https://www.solidjs.com/)は、シンプルで高性能なリアクティビティを備えたユーザーインターフェースを構築するためのフレームワークです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用して、実際のブラウザでSolidJSコンポーネントを直接テストできます。
 
-## セットアップ
+## セットアップ {#setup}
 
 SolidJSプロジェクト内でWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプション内でプリセットとして`solid`を選択してください。例:
 
@@ -39,7 +39,7 @@ npm install --save-dev vite-plugin-solid
 npx wdio run ./wdio.conf.js
 ```
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 次のようなSolidJSコンポーネントがあるとします:
 

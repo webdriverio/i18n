@@ -8,11 +8,11 @@ description: "ट्रेस-मोड आर्टिफैक्ट्स क
 
 यही प्लेयर [trace.webdriver.io](https://trace.webdriver.io) पर एक वेब पेज के रूप में भी चलता है, जिसके लिए कुछ भी इंस्टॉल करने की ज़रूरत नहीं है; देखें [होस्टेड प्लेयर](#hosted-player)।
 
-## डेमो
+## डेमो {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` — फ़र्स्ट-पार्टी प्लेयर
+## `show-trace` — फ़र्स्ट-पार्टी प्लेयर {#show-trace--the-first-party-player}
 
 DevTools UI में एक ट्रेस खोलें:
 
@@ -34,7 +34,7 @@ npx show-trace test-results/              # a folder of per-test zips opens as a
 
 > यह `.zip` फ़ाइलें स्वीकार करता है, या ऐसे फ़ोल्डर जिनमें उन्हें खोजा जाता है। `ndjson-directory` ट्रेस को पहले zip करें, या उसे किसी अन्य संगत व्यूअर में खोलें। यही शॉर्टकट लाइव डैशबोर्ड में भी काम करते हैं (`←`/`→` कमांड सूची में आगे-पीछे जाते हैं, `?` सहायता दिखाता है)।
 
-### पूरा रन खोलना
+### पूरा रन खोलना {#opening-a-whole-run}
 
 [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity) के साथ हर टेस्ट अपनी अलग `trace.zip` लिखता है, इसलिए एक रन उनका एक फ़ोल्डर होता है। `show-trace` को वह फ़ोल्डर या कई zips दें। प्लेयर timeline के बगल में हर ट्रेस की सूची दिखाता है: हर टेस्ट के लिए उसके परिणाम के साथ एक पंक्ति। विफलताएँ सबसे पहले आती हैं और फिर बाकी टेस्ट उसी क्रम में आते हैं जिसमें वे चले थे। कोई पंक्ति चुनने पर वह ट्रेस बिना रीलोड किए चलता है (`↑`/`↓` पंक्तियों के बीच जाते हैं, `Enter` एक को खोलता है)।
 
@@ -53,7 +53,7 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
   ध्यान दें कि जो assertion कोई पंक्ति दर्ज नहीं करता, वह किसी टेस्ट को विफल कर सकता है जबकि उसका ट्रेस फिर भी passed दिखता है। उदाहरण: Nightwatch का `expect` API, या ऐसा `expect` जिसे कोई spec jest के global `expect` की बजाय `@jest/globals` से import करता है।
 - एक अकेली zip पहले की तरह ही, बिना किसी सूची के खुलती है।
 
-### किसी और द्वारा रिकॉर्ड किया गया ट्रेस खोलना
+### किसी और द्वारा रिकॉर्ड किया गया ट्रेस खोलना {#opening-a-trace-someone-else-recorded}
 
 रीप्ले किया गया ट्रेस कोई स्क्रिप्ट नहीं चलाता। ट्रेस द्वारा रिकॉर्ड किया गया पेज एक sandboxed frame में रेंडर होता है। हर अपडेट पर उसकी scripts, inline event handlers, `srcdoc` और `javascript:` URLs हटा दिए जाते हैं। यह `show-trace` और लाइव डैशबोर्ड दोनों में समान रूप से होता है, इसलिए किसी और का ट्रेस सुरक्षित रूप से खोला जा सकता है। अगर ट्रेस ने stylesheets और fonts संग्रहीत किए हैं (`traceResources`, जो डिफ़ॉल्ट रूप से चालू है), तो वे ट्रेस से ही रीप्ले होते हैं। उसकी images, और वे stylesheets जिन्हें ट्रेस ने संग्रहीत नहीं किया, अब भी परीक्षणाधीन साइट से लोड होती हैं।
 
@@ -101,7 +101,7 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 
   इसलिए `traceResources: 'none'` के साथ लिखा गया किसी `http` साइट का ट्रेस होस्टेड प्लेयर में बिना styles के रेंडर हो सकता है, जबकि `show-trace` में पूरी तरह रेंडर होता है।
 
-### URL से ट्रेस खोलना
+### URL से ट्रेस खोलना {#opening-a-trace-from-a-url}
 
 zip डाउनलोड करके खोलने के लिए `?trace=<url>` जोड़ें। इस तरह कोई CI job या bug report सीधे किसी ट्रेस से लिंक कर सकता है:
 
@@ -122,7 +122,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 डाउनलोड की गई zip फिर टैब में किसी चुनी गई फ़ाइल की तरह parse होती है और कहीं नहीं भेजी जाती।
 
-## लिंक
+## लिंक {#links}
 
 address में `#` के बाद का हिस्सा ट्रेस में एक स्थिति बताता है। यह होस्टेड प्लेयर और `show-trace` दोनों में समान रूप से काम करता है:
 
@@ -142,7 +142,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 ट्रेस खोलने पर वही निचला टैब बना रहता है जो आपने आख़िरी बार खोला था, **Log** पर स्विच नहीं होता; लिंक का `tab=` प्राथमिकता लेता है। इसके बाद कोई action चुनने पर उसका विवरण **Log** में दिखता है।
 
-## अन्य ट्रेस व्यूअर्स
+## अन्य ट्रेस व्यूअर्स {#other-trace-viewers}
 
 artifact एक पोर्टेबल, मानक trace-viewer on-disk फ़ॉर्मेट का उपयोग करता है। इसलिए वही `.zip` (या directory) संगत **standalone trace viewers** में भी खुलती है। उसी फ़ॉर्मेट को साझा करने के कारण यह **Allure report के embedded trace viewer** (Allure ≥ 2.35) के भीतर भी खुलती है। वे यह रेंडर करते हैं:
 - timings के साथ actions की timeline

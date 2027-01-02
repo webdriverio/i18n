@@ -8,11 +8,11 @@ Il player `show-trace` apre qualsiasi trace prodotta in [Trace Mode](/docs/devto
 
 Lo stesso player è disponibile anche come pagina web su [trace.webdriver.io](https://trace.webdriver.io), senza nulla da installare; vedi [Player ospitato](#hosted-player).
 
-## Demo
+## Demo {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` — il player ufficiale
+## `show-trace` — il player ufficiale {#show-trace--the-first-party-player}
 
 Apri una trace nella UI di DevTools:
 
@@ -34,7 +34,7 @@ Il bin `show-trace` è incluso in ogni adapter (`@wdio/devtools-service`, `@wdio
 
 > Accetta file `.zip`, oppure cartelle in cui cercarli; comprimi prima in zip una trace `ndjson-directory`, oppure aprila in un altro visualizzatore compatibile. Le stesse scorciatoie funzionano nella dashboard live (`←`/`→` scorrono l'elenco dei comandi, `?` mostra l'aiuto).
 
-### Aprire un'intera esecuzione
+### Aprire un'intera esecuzione {#opening-a-whole-run}
 
 Con [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity) ogni test scrive il proprio `trace.zip`, quindi un'esecuzione è una cartella di questi file. Passa a `show-trace` la cartella, o più zip, e il player elenca ogni trace accanto alla timeline: una riga per test con il relativo esito, prima i fallimenti e poi nell'ordine di esecuzione. Selezionando una riga, quella trace viene riprodotta senza ricaricare la pagina (`↑`/`↓` si spostano tra le righe, `Enter` ne apre una).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - Uno zip non registra alcuno stato del test, quindi l'esito viene ricavato dalla trace stessa: **failed** quando un'azione o uno step al suo interno è fallito, **passed** quando contiene azioni e nessuna è fallita, **unknown** quando non ne contiene. Un'asserzione che non registra alcuna riga (l'API `expect` di Nightwatch, oppure un `expect` che una spec importa da `@jest/globals` invece di usare quello globale di jest) può far fallire un test la cui trace risulta comunque come superata.
 - Un singolo zip si apre esattamente come prima, senza elenco.
 
-### Aprire una trace registrata da qualcun altro
+### Aprire una trace registrata da qualcun altro {#opening-a-trace-someone-else-recorded}
 
 Una trace riprodotta non esegue alcuno script. La pagina registrata da una trace viene renderizzata in un frame sandbox, e i suoi script, gli event handler inline, gli URL `srcdoc` e `javascript:` vengono rimossi a ogni aggiornamento, sia in `show-trace` sia nella dashboard live, quindi una trace di qualcun altro può essere aperta in sicurezza. I suoi fogli di stile e font vengono riprodotti dalla trace quando questa li ha memorizzati (`traceResources`, attivo per impostazione predefinita); le sue immagini, e i fogli di stile che una trace non ha memorizzato, vengono comunque caricati dal sito sotto test.
 
 Aprire una trace significa comunque aprire una registrazione di quell'esecuzione: contiene tutto ciò che l'esecuzione ha mostrato o digitato (vedi [Trace Mode Limitations](/docs/devtools/limitations)).
 
-### Funzionalità del trace player
+### Funzionalità del trace player {#trace-player-features}
 
 Oltre allo scorrimento statico dei frame, il player ricostruisce e mette in relazione i dati dell'esecuzione:
 
@@ -67,7 +67,7 @@ Oltre allo scorrimento statico dei frame, il player ricostruisce e mette in rela
 - **Scorrimento della filmstrip densa**: con [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) abilitato, la timeline include i frame densi per uno scorrimento fluido invece di salti di un frame per azione.
 - **Fogli di stile e font memorizzati**: la pagina riprodotta viene renderizzata con i fogli di stile e i font usati dall'esecuzione, serviti dall'archivio anziché dal sito sotto test, così appare identica anche dopo che il sito è cambiato, per un sito che il visualizzatore non può raggiungere, e da una pagina `https` che riproduce un sito `http`. Le immagini vengono comunque caricate dal sito. L'opzione dell'adapter `traceResources` decide cosa memorizza una trace: `'styles'` (il valore predefinito) memorizza fogli di stile e font, `'none'` non memorizza nulla.
 
-## Player ospitato
+## Player ospitato {#hosted-player}
 
 [trace.webdriver.io](https://trace.webdriver.io) è lo stesso player sotto forma di pagina web, per aprire una trace senza installare nulla. Seleziona uno o più file `.zip` con il pulsante Open, oppure trascina degli zip o una cartella che li contiene sulla pagina; più zip si aprono come un'esecuzione, elencati per test, come avviene in `show-trace`. La finestra di selezione file di un browser consente di scegliere file o cartelle, mai entrambi, quindi trascina una cartella invece di selezionarla.
 
@@ -76,7 +76,7 @@ Oltre allo scorrimento statico dei frame, il player ricostruisce e mette in rela
 - **Le trace non attendibili si possono aprire in sicurezza.** Una trace di qualcun altro non esegue alcuno script: la pagina riprodotta viene renderizzata senza nessuno dei suoi script, nel player ospitato così come in `show-trace` e nella dashboard live.
 - **Gli stili provengono dall'archivio.** Una pagina riprodotta prende fogli di stile e font dalla trace e carica le immagini dal sito sotto test, come in `show-trace`. Da una pagina `https` il browser blocca le immagini `http` e qualsiasi foglio di stile non memorizzato nella trace, quindi una trace di un sito `http` scritta con `traceResources: 'none'` può apparire senza stili nel player ospitato e correttamente in `show-trace`.
 
-### Aprire una trace da un URL
+### Aprire una trace da un URL {#opening-a-trace-from-a-url}
 
 Aggiungi `?trace=<url>` per scaricare uno zip e aprirlo, così un job di CI o una segnalazione di bug può puntare direttamente a una trace:
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 Lo zip scaricato viene poi analizzato nella scheda come un file selezionato e non viene inviato da nessuna parte.
 
-## Link
+## Link {#links}
 
 La parte dell'indirizzo dopo `#` indica una posizione nella trace, sia nel player ospitato sia in `show-trace`:
 
@@ -107,7 +107,7 @@ Il player riscrive l'indirizzo mentre selezioni azioni e schede, senza aggiunger
 
 Aprire una trace mantiene l'ultima scheda in basso che avevi aperto invece di passare a **Log**; il `tab=` di un link ha la precedenza. Selezionando poi un'azione, i suoi dettagli vengono mostrati in **Log**.
 
-## Altri visualizzatori di trace
+## Altri visualizzatori di trace {#other-trace-viewers}
 
 Poiché l'artefatto utilizza un formato su disco portabile e standard per i trace viewer, lo stesso `.zip` (o directory) si apre anche in **visualizzatori di trace standalone** compatibili e, condividendo quel formato, all'interno del **visualizzatore di trace integrato di un report Allure** (Allure ≥ 2.35). Questi mostrano:
 - Timeline delle azioni con le tempistiche

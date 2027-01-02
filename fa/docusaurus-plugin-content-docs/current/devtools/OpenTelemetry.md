@@ -8,7 +8,7 @@ description: "نتایج تست DevTools را به‌صورت span به یک ب�
 
 این پکیج خروجی استاندارد OTLP/HTTP تولید می‌کند، بنابراین با هر بک‌اند OTLP کار می‌کند. استک نمونه از Grafana همراه با Tempo استفاده می‌کند.
 
-## نصب
+## نصب {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` یک وابستگی همتای (peer) اختیاری برای `@wdio/devtools-service` با بازه‌ی `>=1.0.0 <2` است. گزینه‌ی `otel` به `@wdio/devtools-service` نسخه‌ی 11.5.0 یا بالاتر نیاز دارد. بدون `@wdio/opentelemetry`، تنظیم `otel` پیام `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` را لاگ می‌کند و اجرا ادامه می‌یابد.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 گزینه‌ی سرویس `otel` را تنظیم کنید. این گزینه در `mode: 'trace'` و `mode: 'telemetry'` کار می‌کند.
 
@@ -48,11 +48,11 @@ export const config = {
 - ارسال ناموفق یا منقضی‌شده فقط یک هشدار لاگ می‌کند. کد خروج اجرا تغییر نمی‌کند.
 - در `mode: 'live'` این گزینه با هشدار `otel is ignored in live mode; use trace or telemetry` نادیده گرفته می‌شود.
 
-### حالت Telemetry
+### حالت Telemetry {#telemetry-mode}
 
 `mode: 'telemetry'` فقط manifest آرتیفکت‌ها را می‌نویسد و هیچ zipی تولید نمی‌کند. برای هر تلاش یک span ریشه دریافت می‌کنید، بدون span اکشن و بدون `devtools.failed_action`. زمانی از آن استفاده کنید که فقط به نتایج نیاز دارید. `traceZips` در این حالت اثری ندارد و سرویس هشدار `telemetry mode writes no zips, so otel.traceZips has no effect` را می‌دهد.
 
-## پیکربندی collector
+## پیکربندی collector {#configure-the-collector}
 
 collector با متغیرهای استاندارد OpenTelemetry تنظیم می‌شود که از `process.env` خوانده می‌شوند:
 
@@ -74,7 +74,7 @@ npx wdio run wdio.conf.ts
 
 اگر فرایندی که اجرا را آغاز می‌کند متغیر `TRACEPARENT` داشته باشد، همان‌طور که یک job در CI می‌تواند تنظیم کند، هر تلاش به‌عنوان فرزندِ span مربوط به CI به آن تریس می‌پیوندد، بنابراین کل job یک تریس واحد خواهد بود. یک `TRACEPARENT` نامعتبر لاگ و نادیده گرفته می‌شود.
 
-## Nightwatch و Selenium
+## Nightwatch و Selenium {#nightwatch-and-selenium}
 
 هیچ‌کدام گزینه‌ی `otel` ندارند. در طول اجرا یک manifest ضبط کنید، سپس آن را با CLI ارسال کنید.
 
@@ -103,7 +103,7 @@ npx --package=@wdio/opentelemetry wdio-otel push test-results/devtools-artifacts
 
 یک manifest ناخوانا یا نامعتبر، کل ارسال را پیش از export شدن هر چیزی متوقف می‌کند و CLI با کد غیرصفر خارج می‌شود.
 
-## لینک‌های بازپخش
+## لینک‌های بازپخش {#replay-links}
 
 `test-results/` را با حفظ ساختار پوشه‌ها در bucket آپلود کنید. مقدار `devtools.artifact.url` یک zip برابر است با URL پایه به‌علاوه‌ی مسیر zip نسبت به پوشه‌ی manifest. یک query روی URL پایه، مانند یک توکن SAS در سطح container، روی همه‌ی لینک‌ها باقی می‌ماند. فقط تلاش نهایی `devtools.artifact.url` دریافت می‌کند.
 
@@ -113,7 +113,7 @@ npx --package=@wdio/opentelemetry wdio-otel push test-results/devtools-artifacts
 query مربوط به URL پایه در همه‌ی attributeهای `devtools.artifact.url` صادر می‌شود. از یک توکن در سطح container استفاده کنید، هرگز از URL پیش‌امضاشده‌ی مختص یک شیء استفاده نکنید، چون نمی‌تواند به‌عنوان پایه به کار رود. ارسال هیچ پنهان‌سازی مستقلی انجام نمی‌دهد: متن span فقط در جاهایی پنهان می‌شود که `maskInputs` و `secrets` از قبل آن را در manifest و zipها پوشش داده‌اند. این موارد صادر می‌شوند: پیام‌های تست ناموفق و اکشن ناموفق، عنوان و selector هر اکشن (با `traceZips` / `--trace-zips`)، مسیرهای درخواست‌های ناموفق، و متن کنسول (با `--console-messages`). هر کسی که به bucket دسترسی داشته باشد می‌تواند zipهای آن را بدون اعتبارنامه دانلود کند. zipها شامل هر چیزی هستند که اجرا تایپ و نمایش داده است، و `maskInputs` و `secrets` فقط مواردی را که پوشش می‌دهند پنهان می‌کنند ([پنهان‌سازی اطلاعات محرمانه](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## امتحان به‌صورت محلی
+## امتحان به‌صورت محلی {#try-it-locally}
 
 [مثال o11y](https://github.com/webdriverio/devtools/tree/main/examples/o11y) در مخزن devtools کل استک را اجرا می‌کند. از پوشه‌ی آن:
 
@@ -129,7 +129,7 @@ docker compose up -d
 
 داشبورد "WebdriverIO DevTools - Test Results" را باز کنید. پنل‌های آن عبارت‌اند از: Results by status، Test executions، Failures، Flaky (فقط تلاش‌های مجدد درون‌فرایندی)، Executions by status، p95 test duration، Top failing actions، Failing test traces (Tempo) و Test results. ستون Replay، zipها را در متغیر `player_base` باز می‌کند که پیش‌فرض آن `https://trace.webdriver.io` است. پنل Flaky هر تستی را که پس از یک تلاش مجدد موفق شده می‌شمارد، از جمله اجراهای مجدد `specFileRetries`، با وجود اینکه عنوان و توضیحات آن می‌گوید فقط درون‌فرایندی. بازه‌ی زمانی داشبورد را روی زمانی که تست‌ها اجرا شدند تنظیم کنید؛ پیش‌فرض آن ۶ ساعت گذشته است.
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: پکیج را نصب کنید. [نصب](#install) را ببینید.
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: مقدار `pushTimeoutMs` را افزایش دهید یا collector را بررسی کنید. اجرای مجدد ارسال، کل مجموعه را دوباره می‌فرستد.
@@ -137,7 +137,7 @@ docker compose up -d
 - `wdio-otel: export failed: ...`: CLI نتوانست spanها را export کند، بنابراین collector یک دسته را نپذیرفت. collector را اصلاح کرده و ارسال را دوباره اجرا کنید.
 - `Could not open the trace URL: Only https URLs can be opened`: zip روی یک bucket با `http` قرار دارد. از یک bucket با `https` استفاده کنید یا zip را به‌صورت محلی دانلود کنید.
 
-## مرجع
+## مرجع {#reference}
 
 جدول attributeها در [README پکیج](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes) قرار دارد. این کلیدها هنگام کوئری گرفتن از اجراها بیشترین کاربرد را دارند:
 

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools 为你的端到端浏览器测试提供了一个开发者工具界面，用于运行、调试和检查自动化过程——包括 DOM 回放、逐命令截图、网络和控制台捕获以及会话录屏。它支持两种运行模式。**实时模式（Live mode）** 会在测试执行时于浏览器窗口中打开一个交互式[仪表板](/docs/devtools/dashboard)，让你可以实时观察并重新运行测试。**追踪模式（Trace mode）** 则跳过界面，生成一个可移植的离线[追踪产物](/docs/devtools/wdio/trace-mode)（`trace.zip`），你可以稍后在 `show-trace` 播放器中打开它——非常适合 CI 环境。本页将帮助你快速上手实时模式；追踪模式只需一个选项即可启用。
 
-## 安装与首次运行
+## 安装与首次运行 {#install--first-run}
 
 选择你的适配器，安装它，并添加下面的最小配置。像往常一样运行测试——DevTools 仪表板会在新的浏览器窗口中自动打开。
 
@@ -150,7 +150,7 @@ pytest --devtools-trace tests/    # 改为写入追踪归档
 </TabItem>
 </Tabs>
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - **调试失败的测试**：针对 [WebdriverIO](/docs/devtools/debug-webdriverio-tests)、[Selenium](/docs/devtools/debug-selenium-tests) 和 [Nightwatch](/docs/devtools/debug-nightwatch-tests) 的分步指南，涵盖本地机器和 CI 环境。
 - **[追踪模式](/docs/devtools/wdio/trace-mode)**——设置 `mode: 'trace'` 以跳过界面，为 CI 生成可移植的离线追踪产物。

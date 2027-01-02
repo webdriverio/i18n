@@ -16,7 +16,7 @@ npx wdio session close
 
 A sessão se chama `default`. Passe `-s <name>` somente quando precisar de duas sessões ao mesmo tempo. A página [targets](/docs/session/targets) controla um aplicativo Expo de exemplo (guinea pig) em uma janela do Chrome com interface visível (headed) e em uma janela do Electron, ambas em tamanho desktop. Os comandos Android e iOS para o mesmo aplicativo estão nessa página.
 
-## Instalação
+## Instalação {#install}
 
 `wdio session` faz parte da CLI do WebdriverIO. `npx wdio` instala o pacote sem escopo [`wdio`](https://www.npmjs.com/package/wdio) e executa essa CLI. Você não precisa instalar o `@wdio/session` por conta própria.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` verifica o Node.js, o navegador, o Appium, os SDKs e as credenciais de nuvem. `doctor <target>` verifica apenas o que aquele target precisa. O processo termina com código 1 quando uma verificação falha.
 
-## Abrir uma página e interagir com ela
+## Abrir uma página e interagir com ela {#open-a-page-and-act-on-it}
 
 Abra o Chrome em modo headless (adicione `--headed` para exibir a janela). `open` exibe os elementos interativos da página:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` e `open safari` aceitam a mesma URL. Chrome, Firefox e Edge são baixados no primeiro uso quando não estão instalados. O Safari local requer macOS. O Safari na nuvem ou remoto funciona a partir de qualquer host.
 
-### Android
+### Android {#android}
 
 Android e iOS são executados por meio do Appium 3. `doctor android` informa a ausência de um servidor ou driver junto com o comando de instalação.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Desktop nativo: `open macos --bundle-id com.example.shop` e `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` e `open dioxus ./my-app` precisam do respectivo driver no `PATH`. No Linux sem `DISPLAY` ou `WAYLAND_DISPLAY`, instale o Xvfb ou o weston.
 
-## Observação e refs
+## Observação e refs {#observation-and-refs}
 
 | Comando | Use-o para |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 As refs vêm do snapshot mais recente. Após uma navegação, faça um novo snapshot. Uma ref antiga falha com `REF_STALE`. Uma ref desconhecida falha com `REF_NOT_FOUND`.
 
-## `exec`
+## `exec` {#exec}
 
 `exec` executa código WebdriverIO. Sempre use `await` nos comandos. `$` retorna um elemento e lança um erro quando ele não existe. Não há modo síncrono nem `browser.element`.
 
@@ -109,7 +109,7 @@ JS
 
 Coloque asserções no `exec` com `expect-webdriverio`. Use `visual check <tag>` (requer `@wdio/visual-service`) quando a pergunta for sobre a aparência da tela.
 
-## Exportar
+## Exportar {#export}
 
 `export` grava uma spec a partir dos passos registrados. As refs são substituídas por seletores estáveis.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` e `open safari` aceitam a mesma URL. Outros targets, snapshots, `exec`, exportação e uma execução de teste pausada são páginas separadas nesta seção.
 
-## Nesta seção
+## Nesta seção {#this-section}
 
 | Página | Use-a para |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Depurar um teste](/docs/session/debug) | `wdio run --debug=agent` e `wdio repl --session` |
 | [Comandos](/docs/session-commands) | Todas as ações e flags |
 
-## Solução de problemas
+## Solução de problemas {#troubleshooting}
 
 | Mensagem | O que fazer |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Códigos de saída: 0 sucesso, 1 a ação falhou, 2 uso incorreto, 3 dependência ou credenciais ausentes, 4 nenhuma sessão com esse nome.
 
-## Próximos passos
+## Próximos passos {#next-steps}
 
 - [Targets](/docs/session/targets) — abra um navegador, um aplicativo Android ou iOS, ou uma janela do Electron
 - [WebdriverIO para Agentes de Código](/docs/ai-agents) — skill, documentação e regras do projeto

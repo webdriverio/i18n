@@ -6,7 +6,7 @@ description: "@wdio/ai-service를 사용해 browser.act()로 테스트 단계를
 
 `@wdio/ai-service`를 사용하면 테스트에서 단계를 스크립트로 작성하는 대신 설명할 수 있습니다. `browser.act('Add a blue shirt to the cart')`는 모델에게 해당 단계를 수행하도록 요청하고, 실행된 WebdriverIO 명령을 기록한 뒤, 이후의 모든 실행에서 캐시 파일로부터 이를 재생합니다. 모델은 페이지가 변경되어 기록된 단계를 모델 없이 더 이상 복구할 수 없을 때만 다시 호출됩니다. 마크업이 자주 바뀌는 흐름에 사용하거나, 셀렉터를 알기 전에 테스트를 먼저 실행해 보고 싶을 때 사용하세요. 이미 스크립트로 작성하는 방법을 알고 있는 작업에는 일반 WebdriverIO 명령을 사용하세요.
 
-## 서비스 설정
+## 서비스 설정 {#set-up-the-service}
 
 서비스와 사용하는 모델 제공자의 LangChain 패키지를 설치합니다:
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true`는 WebDriver BiDi 세션을 엽니다. 서비스는 WebDriver Classic에서도 동작하지만, BiDi를 사용하면 각 단계가 무엇을 했는지 확인하고 페이지의 API 응답을 읽을 수 있습니다. Ollama를 통한 로컬 모델을 포함한 모든 옵션과 제공자는 [AI Service](/docs/ai-service) 페이지를 참고하세요.
 
-## 테스트 작성
+## 테스트 작성 {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## 한 번 기록하고, 모델 없이 재생하기
+## 한 번 기록하고, 모델 없이 재생하기 {#record-once-replay-without-a-model}
 
 첫 실행에서는 모든 `act` 호출의 단계가 spec 옆의 `__act__/<spec file>.json`에 기록됩니다:
 
@@ -88,7 +88,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 모든 `act` 호출을 다시 기록하려면 `npx wdio run wdio.conf.ts -s`를 실행하세요.
 
-## 복구(heal) 검토
+## 복구(heal) 검토 {#review-heals}
 
 기록된 단계가 실패하면, 서비스는 먼저 해당 요소에 대해 기록해 둔 다른 셀렉터를 시도하고, 그다음 요소의 role과 접근 가능한 이름(accessible name)을 시도합니다. 이것마저 실패할 때만 모델이 실패한 단계부터 이어서 진행합니다. 재생되거나 복구된 모든 단계는 기록될 당시와 동일한 동작을 해야 합니다. 즉, 같은 요청을 보내고, 같은 페이지로 이동하며, 페이지의 같은 부분을 변경해야 합니다. 비슷하지만 잘못된 버튼으로 복구되는 경우는 거부됩니다.
 
@@ -103,7 +103,7 @@ Healed:
 
 evidence 폴더에는 단계가 실패했을 때의 페이지 스크린샷, 각 복구 단계 이후의 스크린샷, 그리고 WebDriver BiDi 화면 녹화(screencast)를 지원하는 브라우저(현재는 Firefox)에서의 복구 과정 동영상이 들어 있습니다. 복구 내용을 검토한 후 업데이트된 캐시 파일을 커밋하세요.
 
-## 단계를 일반 코드로 변환하기
+## 단계를 일반 코드로 변환하기 {#turn-steps-into-plain-code}
 
 흐름이 안정되면 `act` 호출을 기록된 명령으로 대체하세요:
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 | 오류 | 해결 방법 |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | 요소는 여전히 존재하지만 다른 동작을 합니다. 마크업 변경이 아니라 회귀(regression)입니다. 앱을 확인하세요. |
 | `act("…") failed: …` 다음에 `Evidence: <folder>` | 모델이 지시를 완료하지 못했습니다. 해당 폴더에는 모델이 찍은 모든 스냅샷, 콘솔 및 네트워크 이벤트, 실행된 단계가 들어 있습니다. |
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [AI Service](/docs/ai-service): 모든 옵션, 캐시 형식, 단계 효과(step effects) 및 워크스페이스
 - [Selectors](/docs/selectors#role-selector): 기록된 단계가 사용하는 `role/` 셀렉터

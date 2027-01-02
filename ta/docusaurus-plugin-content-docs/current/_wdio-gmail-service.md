@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 A WebdriverIO plugin to fetch e-mails from Google Mail using [Gmail Tester](https://github.com/levz0r/gmail-tester).
 
-## Installation
+## Installation {#installation}
 
 The easiest way is to keep `wdio-gmail-service` as a `devDependency` in your package.json.
 
@@ -29,13 +29,13 @@ You can simply do it by:
 npm install wdio-gmail-service --save-dev
 ```
 
-## Usage
+## Usage {#usage}
 
-### Gmail Authentication
+### Gmail Authentication {#gmail-authentication}
 
 You'll need to follow the instructions at [Gmail Tester](https://github.com/levz0r/gmail-tester) to create the `credentials.json` (the OAuth2 Authentication file) and `token.json` (the OAuth2 token).
 
-### Configuration
+### Configuration {#configuration}
 
 Add the service by adding `gmail` to the service list, e.g.:
 
@@ -55,23 +55,23 @@ export const config = {
 };
 ```
 
-## Service Options
+## Service Options {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 Absolute path to a credentials JSON file.
 
 Type: `string`
 
 Required: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 Absolute path to a token JSON file.
 
 Type: `string`
 
 Required: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 The interval between Gmail inbox checks.
 
 Type: `number`
@@ -80,7 +80,7 @@ Default: `10`
 
 Required: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 The maximum time to wait for finding the email for the given filters.
 
 Type: `number`
@@ -90,7 +90,7 @@ Default: `60`
 Required: `false`
 
 
-## Writing tests
+## Writing tests {#writing-tests}
 
 In your WebdriverIO test, you can now check if an email was received.
 
@@ -104,46 +104,46 @@ describe('Example', () => {
 })
 ```
 
-## `checkInbox` parameters
+## `checkInbox` parameters {#checkinbox-parameters}
 
 The command parameters require at least one of `from`, `to`, or `subject`:
 
-### `from`
+### `from` {#from}
 Filter on the email address of the receiver.
 
 Type: `String`
 
-### `to`
+### `to` {#to}
 Filter on the email address of the sender.
 
 Type: `String`
 
-### `subject`
+### `subject` {#subject}
 Filter on the subject of the email.
 
 Type: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 Set to true to fetch decoded email bodies.
 
 Type: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 Set to true to fetch the base64-encoded email attachments.
 
 Type: `boolean`
 
-### `before`
+### `before` {#before}
 Filter messages received before the specified date.
 
 Type: `Date`
 
-### `after`
+### `after` {#after}
 Filter messages received after the specified date.
 
 Type: `Date`
 
-### `label`
+### `label` {#label}
 The default label is 'INBOX', but can be changed to 'SPAM', 'TRASH' or a custom label. For a full list of built-in labels, see https://developers.google.com/gmail/api/guides/labels?hl=en
 
 Type: `String`

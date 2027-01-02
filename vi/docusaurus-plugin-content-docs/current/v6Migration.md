@@ -50,7 +50,7 @@ Nếu bạn đang sử dụng WebdriverIO `v4` hoặc thấp hơn, vui lòng nâ
 
 Mặc dù chúng tôi muốn có một quy trình tự động hoàn toàn cho việc này, thực tế lại khác. Mỗi người có một cài đặt khác nhau. Mỗi bước nên được xem như một hướng dẫn và ít giống như hướng dẫn từng bước. Nếu bạn gặp vấn đề với việc di chuyển, đừng ngần ngại [liên hệ với chúng tôi](https://github.com/webdriverio/codemod/discussions/new).
 
-## Thiết lập
+## Thiết lập {#setup}
 
 Tương tự như các lần di chuyển khác, chúng ta có thể sử dụng WebdriverIO [codemod](https://github.com/webdriverio/codemod). Để cài đặt codemod, hãy chạy:
 
@@ -58,7 +58,7 @@ Tương tự như các lần di chuyển khác, chúng ta có thể sử dụng 
 npm install jscodeshift @wdio/codemod
 ```
 
-## Nâng cấp các gói phụ thuộc của WebdriverIO
+## Nâng cấp các gói phụ thuộc của WebdriverIO {#upgrade-webdriverio-dependencies}
 
 Vì tất cả các phiên bản WebdriverIO đều gắn liền với nhau nên tốt nhất là luôn nâng cấp lên một tag cụ thể, ví dụ: `6.12.0`. Nếu bạn quyết định nâng cấp từ `v5` trực tiếp lên `v7`, bạn có thể bỏ qua tag và cài đặt các phiên bản mới nhất của tất cả các gói. Để làm điều đó, chúng ta sao chép tất cả các phụ thuộc liên quan đến WebdriverIO ra khỏi `package.json` và cài đặt lại chúng thông qua:
 
@@ -74,7 +74,7 @@ npm show webdriverio versions
 
 Cố gắng cài đặt phiên bản 6 mới nhất có sẵn cho tất cả các gói WebdriverIO cốt lõi. Đối với các gói cộng đồng, điều này có thể khác nhau từ gói này sang gói khác. Ở đây, chúng tôi khuyên bạn nên kiểm tra changelog để biết thông tin về phiên bản nào vẫn tương thích với v6.
 
-## Chuyển đổi tệp cấu hình
+## Chuyển đổi tệp cấu hình {#transform-config-file}
 
 Một bước đầu tiên tốt là bắt đầu với tệp cấu hình. Tất cả các thay đổi đột phá có thể được giải quyết bằng cách sử dụng codemod một cách hoàn toàn tự động:
 
@@ -88,7 +88,7 @@ Codemod chưa hỗ trợ các dự án TypeScript. Xem [`@webdriverio/codemod#10
 
 :::
 
-## Cập nhật các tệp Spec và Page Objects
+## Cập nhật các tệp Spec và Page Objects {#update-spec-files-and-page-objects}
 
 Để cập nhật tất cả các thay đổi lệnh, hãy chạy codemod trên tất cả các tệp e2e của bạn có chứa lệnh WebdriverIO, ví dụ:
 
@@ -98,7 +98,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v6 ./e2e/*
 
 Thế là xong! Không cần thêm thay đổi nào nữa 🎉
 
-## Kết luận
+## Kết luận {#conclusion}
 
 Chúng tôi hy vọng hướng dẫn này giúp bạn một chút trong quá trình di chuyển lên WebdriverIO `v6`. Chúng tôi khuyên bạn nên tiếp tục nâng cấp lên phiên bản mới nhất vì việc cập nhật lên `v7` là không đáng kể do hầu như không có thay đổi đột phá. Vui lòng xem hướng dẫn di chuyển [để nâng cấp lên v7](v7-migration).
 

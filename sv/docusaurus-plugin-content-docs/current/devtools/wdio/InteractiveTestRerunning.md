@@ -18,16 +18,16 @@ När din första testkörning är klar kan du klicka på valfritt testfall eller
 - **Rullningsbar historik** - Granska valfri tidpunkt i testkörningen
 - **Bevakningsläge** - Med `wdio run wdio.conf.ts --watch` rapporterar varje körning efter att en spec-fil ändrats till samma dashboard: omkörningen ansluter till den webbläsarsession som den senaste körningen lämnade öppen och visas som en ny körning
 
-## Demo
+## Demo {#demo}
 
-### ▶️ Testkörare
+### ▶️ Testkörare {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Testomkörare
+### 🛠️ Testomkörare {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Stoppa testkörare
+### 🛑 Stoppa testkörare {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ Åtgärder, ögonblicksbild och kommandologgar
+### ⚡ Åtgärder, ögonblicksbild och kommandologgar {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

@@ -13,7 +13,7 @@ Sie können die Browser-Systemuhr mit dem Befehl [`emulate`](/docs/emulation) mo
 
 Die Uhr beginnt bei der Unix-Epoche (Zeitstempel 0). Das bedeutet, wenn Sie in Ihrer Anwendung ein neues Date-Objekt instanziieren, wird es die Zeit des 1. Januar 1970 haben, sofern Sie keine anderen Optionen an den Befehl `emulate` übergeben.
 
-## Beispiel
+## Beispiel {#example}
 
 Wenn Sie `browser.emulate('clock', { ... })` aufrufen, werden sofort die globalen Funktionen für die aktuelle Seite sowie alle folgenden Seiten überschrieben, z.B.:
 

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Nieudany test Selenium daje ci stack trace, na przykład `NoSuchElementException` lub przekroczony czas oczekiwania, ale nie pokazuje, jak wyglądała strona, które żądanie się nie powiodło ani co w tym momencie wypisała konsola przeglądarki. [WebdriverIO DevTools](/docs/devtools) rejestruje to wszystko dla każdej komendy WebDriver w teście Selenium, w JavaScript (Mocha, Jest, Cucumber lub zwykły skrypt) i Pythonie (pytest lub zwykły skrypt). Używaj **trybu na żywo** (live mode), aby obserwować nieudany test, sprawdzać każdy krok i uruchamiać go ponownie na swojej maszynie, oraz **trybu śledzenia** (trace mode), aby zachować w CI plik do odtworzenia dla każdego niepowodzenia. Nie musisz przepisywać testów ani przechodzić na WebdriverIO.
 
-## Debugowanie nieudanego testu Selenium w Pythonie z pytest
+## Debugowanie nieudanego testu Selenium w Pythonie z pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Użytkownicy Pythona instalują `selenium-devtools-py` z PyPI, a nie pakiet npm `@wdio/selenium-devtools`. Cała procedura to trzy komendy, a twoje pliki testowe pozostają bez zmian:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` otwiera panel (dashboard) podczas wykonywania testów. W CI dodaj zamiast tego `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure`, aby zachować możliwy do odtworzenia ślad (trace) każdego nieudanego testu. Wybierz **Python** w zakładkach poniżej, aby zobaczyć szczegóły każdego kroku.
 
-## Konfiguracja DevTools
+## Konfiguracja DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ Adapter wymaga Pythona 3.10+, `selenium>=4.44` oraz Node.js 22.23.4+, 24.22.1+ l
 </TabItem>
 </Tabs>
 
-## Debugowanie nieudanego testu na własnej maszynie
+## Debugowanie nieudanego testu na własnej maszynie {#debug-a-failing-test-on-your-machine}
 
 Uruchom test, który kończy się niepowodzeniem:
 
@@ -142,7 +142,7 @@ Panel DevTools otwiera się w nowym oknie przeglądarki i wypełnia się w trakc
 
 Asercje, z `node:assert` w JavaScript i zwykłe `assert` w pytest, mają własne wiersze z wartościami oczekiwanymi i rzeczywistymi, więc błędna wartość pojawia się na liście obok komend, które ją odczytały.
 
-## Debugowanie testu, który przechodzi lokalnie, ale nie w CI
+## Debugowanie testu, który przechodzi lokalnie, ale nie w CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 W CI nie ma ekranu, na którym można otworzyć panel, więc zamiast tego zapisz ślad (trace) i zachowaj tylko testy, które się nie powiodły.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 Ślady domyślnie maskują pola haseł oraz nagłówki `Authorization`, `Cookie` i `Set-Cookie`. Zanim udostępnisz ślad, dodaj [sekrety](/docs/devtools/dashboard#secret-redaction) dla innych wartości, takich jak tokeny API: opcję `secrets` w JavaScript, `--devtools-secret-env <NAME>` w pytest.
 
-## Debugowanie niestabilnego testu
+## Debugowanie niestabilnego testu {#debug-a-flaky-test}
 
 Niestabilny (flaky) test nie przechodzi w jednym przebiegu, a w następnym przechodzi. Zamiast czytać dwa logi obok siebie, porównaj oba przebiegi.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## Przekazanie niepowodzenia agentowi kodującemu
+## Przekazanie niepowodzenia agentowi kodującemu {#hand-a-failure-to-a-coding-agent}
 
 Każdy ślad zawiera `transcript.md`, podsumowanie w Markdown komend testu wraz z ich selektorami, wartościami i błędami. Wskaż agentowi ślad nieudanego testu i poproś go, aby najpierw przeczytał `transcript.md`, albo kliknij **Copy** w zakładce **Transcript** odtwarzacza, aby wkleić transkrypt i błędy do czatu.
 
-## Rozwiązywanie problemów
+## Rozwiązywanie problemów {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). Adapter nie mógł znaleźć Chrome, aby otworzyć w nim okno panelu. Przebieg jest kontynuowany; otwórz wyświetlony URL w dowolnej przeglądarce.
 
@@ -281,7 +281,7 @@ Każdy ślad zawiera `transcript.md`, podsumowanie w Markdown komend testu wraz 
 
 **Dla jednego testu pojawiają się dwa wiersze.** `DevTools.startTest()` i `DevTools.endTest()` są przeznaczone tylko dla zwykłych skryptów. W Mocha, Jest lub Cucumber adapter już wie, gdzie każdy test się zaczyna i kończy; usuń te wywołania.
 
-## Kolejne kroki
+## Kolejne kroki {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): wszystkie opcje dla JavaScript i Pythona oraz konfiguracje dla Jest, Cucumber i zwykłego skryptu.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): co zawiera ślad oraz jak działają granularność i zachowywanie śladów.

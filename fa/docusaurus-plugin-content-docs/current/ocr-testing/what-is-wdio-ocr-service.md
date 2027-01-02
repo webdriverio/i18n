@@ -14,7 +14,7 @@ description: "هنگامی که سلکتورهای معمولی کافی نیس�
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### چگونه کار می‌کند
+### چگونه کار می‌کند {#how-does-it-work}
 
 این سرویس:
 

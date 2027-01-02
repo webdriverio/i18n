@@ -8,7 +8,7 @@ description: "浏览社区为 WebdriverIO 提供的样板项目，涵盖 Mocha�
 
 # v9 样板项目
 
-## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate)
+## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate) {#webdriveriocucumber-boilerplate}
 
 我们自己为 Cucumber 测试套件打造的样板项目。我们为你创建了 150 多个预定义的步骤定义，因此你可以立即开始在项目中编写 feature 文件。
 
@@ -20,7 +20,7 @@ description: "浏览社区为 WebdriverIO 提供的样板项目，涵盖 Mocha�
     - 集成了 WebdriverIO 的 multi-remote 功能
     - 自带演示应用
 
-## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate)
+## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate) {#webdriveriojasmine-boilerplate}
 使用 Babel 特性和页面对象模式，通过 Jasmine 运行 WebdriverIO 测试的样板项目。
 
 - 框架
@@ -30,7 +30,7 @@ description: "浏览社区为 WebdriverIO 提供的样板项目，涵盖 Mocha�
     - 页面对象模式
     - Sauce Labs 集成
 
-## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate)
+## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate) {#webdriverioelectron-boilerplate}
 在一个最小化 Electron 应用上运行 WebdriverIO 测试的样板项目。
 
 - 框架
@@ -39,7 +39,7 @@ description: "浏览社区为 WebdriverIO 提供的样板项目，涵盖 Mocha�
 - 特性
     - Electron API 模拟
 
-## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate)
+## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate) {#syamphaneendrawebdriverio9-boilerplate}
 
 该样板项目包含使用 Cucumber、TypeScript 和 Appium 编写的 WebdriverIO 9 移动端测试，适用于 Android 和 iOS 平台，并遵循页面对象模型（Page Object Model）模式。具备完善的日志记录、报告、移动手势、应用到 Web 的导航以及 CI/CD 集成。
 
@@ -70,8 +70,8 @@ description: "浏览社区为 WebdriverIO 提供的样板项目，涵盖 Mocha�
       - 轻松切换平台
     - JavaScript / TypeScript 的目录结构示例。以下为 JS 版本，TS 版本的结构与之相同。
 
-## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js)
-## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts)
+## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js) {#amiya-pattnaikwdio-testgen-from-gherkin-js}
+## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts) {#amiya-pattnaikwdio-testgen-from-gherkin-ts}
 从 Gherkin .feature 文件自动生成 WebdriverIO 页面对象类和 Mocha 测试规范——减少手动工作、提高一致性并加速 QA 自动化。该项目不仅生成与 webdriver.io 兼容的代码，还增强了 webdriver.io 的所有功能。我们创建了两个版本，一个面向 JavaScript 用户，另一个面向 TypeScript 用户。两个项目的工作方式相同。
 
 ***工作原理***
@@ -113,7 +113,7 @@ project-root/
 ---
 # v8 样板项目
 
-## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD)
+## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD) {#amiya-pattnaikwebdriverio-with-cucumberbdd}
 
 - 框架：WDIO-V8 搭配 Cucumber (V8x)。
 - 特性：
@@ -127,7 +127,7 @@ project-root/
     - 使用演示应用 https://search.yahoo.com/ 和 http://the-internet.herokuapp.com 的示例。
     - 针对 BrowserStack、Sauce Labs、TestMu AI（前身为 LambdaTest）和 Appium 的专用 `.config` 文件（用于在移动设备上回放）。如需在本地机器上一键设置 iOS 和 Android 的 Appium，请参阅 [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX)。
 
-## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD)
+## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD) {#amiya-pattnaikwebdriverio-with-mochabdd}
 
 - 框架：WDIO-V8 搭配 Mocha (V10x)。
 - 特性：
@@ -140,7 +140,7 @@ project-root/
     -  连接任意 RDBMS 数据库（Oracle、MySql、TeraData、Vertica 等）、执行任意查询 / 获取结果集等的示例，用于 E2E 测试
     -  针对 BrowserStack、Sauce Labs、TestMu AI（前身为 LambdaTest）和 Appium 的专用 `.config` 文件（用于在移动设备上回放）。如需在本地机器上一键设置 iOS 和 Android 的 Appium，请参阅 [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX)。
 
-## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD)
+## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD) {#amiya-pattnaikwebdriverio-with-jasminebdd}
 
 - 框架：WDIO-V8 搭配 Jasmine (V4x)。
 - 特性：
@@ -153,7 +153,7 @@ project-root/
     -  连接任意 RDBMS 数据库（Oracle、MySql、TeraData、Vertica 等）、执行任意查询 / 获取结果集等的示例，用于 E2E 测试
     -  针对 BrowserStack、Sauce Labs、TestMu AI（前身为 LambdaTest）和 Appium 的专用 `.config` 文件（用于在移动设备上回放）。如需在本地机器上一键设置 iOS 和 Android 的 Appium，请参阅 [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX)。
 
-## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate)
+## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate) {#syamphaneendrawebdriverio-web-mobile-boilerplate}
 
 该样板项目包含使用 cucumber 和 typescript 编写的 WebdriverIO 8 测试，并遵循页面对象模式。
 
@@ -190,7 +190,7 @@ project-root/
     - 日志机制
 
 
-## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git)
+## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git) {#klassijsklassi-js-cucumber-template}
 
 - 框架
     - WebdriverIO (v8)
@@ -204,7 +204,7 @@ project-root/
     - 集成了邮件功能
     - 集成了用于存储和检索测试报告的 s3 bucket
 
-## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/)
+## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/) {#serenity-jsserenity-js-mocha-webdriverio-template}
 
 [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) 模板项目，帮助你使用最新的 WebdriverIO、Mocha 和 Serenity/JS 开始对 Web 应用进行验收测试。
 
@@ -222,7 +222,7 @@ project-root/
     - TypeScript
     - ESLint
 
-## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/)
+## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/) {#serenity-jsserenity-js-cucumber-webdriverio-template}
 
 [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) 模板项目，帮助你使用最新的 WebdriverIO、Cucumber 和 Serenity/JS 开始对 Web 应用进行验收测试。
 
@@ -240,7 +240,7 @@ project-root/
     - TypeScript
     - ESLint
 
-## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/)
+## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/) {#muralijcwdio-headspin-boilerplate}
 使用 Cucumber 特性和页面对象模式，在 Headspin Cloud (https://www.headspin.io/) 中运行 WebdriverIO 测试的样板项目。
 - 框架
     - WebdriverIO (v8)
@@ -255,7 +255,7 @@ project-root/
 # v7 样板项目
 ---
 
-## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/)
+## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/) {#webdriverioappium-boilerplate}
 
 使用 WebdriverIO 运行 Appium 测试的样板项目，适用于：
 
@@ -282,7 +282,7 @@ project-root/
         - 滑动
         - 浏览器
 
-## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler)
+## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler) {#serhatbolsuwebdriverio-mocha-uiautomation-boiler}
 使用 Mocha、WebdriverIO v6 和 PageObject 进行 ATDD Web 测试
 
 - 框架
@@ -296,7 +296,7 @@ project-root/
   - CircleCI 示例
   - ESLint
 
-## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha)
+## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha) {#warleygabrieldemo-webdriverio-mocha}
 
 使用 Mocha 运行 E2E 测试的样板项目。
 
@@ -315,7 +315,7 @@ project-root/
     -   Github Actions 示例
     -   Allure 报告（失败时截图）
 
-## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master)
+## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master) {#17thsepwebdriverio_master}
 
 用于运行以下 **WebdriverIO v7** 测试的样板项目：
 
@@ -332,7 +332,7 @@ project-root/
 - 断言响应参数
 - 将所有响应存储到单独的文件中
 
-## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git)
+## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git) {#arjun-ar91wdio7-appium-cucumber}
 
 使用 cucumber v7 和 wdio v7 并结合页面对象模式，针对原生应用和移动浏览器运行 appium 测试的样板项目。
 
@@ -349,7 +349,7 @@ project-root/
     - 包含 cucumber 示例测试场景
     - 集成了多个 cucumber html 报告
 
-## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate)
+## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate) {#praveendvdwebdriveriodockerboilerplate}
 
 这是一个模板项目，向你展示如何使用最新的 WebdriverIO 和 Cucumber 框架对 Web 应用运行 webdriverio 测试。该项目旨在作为基础镜像，帮助你了解如何在 docker 中运行 WebdriverIO 测试。
 
@@ -360,7 +360,7 @@ project-root/
 
 了解更多：[Medium 博客](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
 
-## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate)
+## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate) {#praveendvdwebdriverio_electronappautomation_boilerplate}
 
 这是一个模板项目，向你展示如何使用 WebdriverIO 运行 electronJS 测试。该项目旨在作为基础镜像，帮助你了解如何运行 WebdriverIO electronJS 测试。
 
@@ -371,13 +371,13 @@ project-root/
 
 了解更多：[Medium 博客](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
 
-## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate)
+## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate) {#praveendvdwebdriverio_winappdriver_boilerplate}
 
 这是一个模板项目，向你展示如何使用 winappdriver 和 WebdriverIO 自动化 Windows 应用。该项目旨在作为基础镜像，帮助你了解如何运行 winappdriver 和 WebdriverIO 测试。
 
 了解更多：[Medium 博客](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
 
-## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate)
+## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate) {#praveendvdappium-chromedriver-multiremote-wdio-boilerplate}
 
 
 这是一个模板项目，向你展示如何使用最新的 WebdriverIO 和 Jasmine 框架运行 webdriverio 的 multi-remote 功能。该项目旨在作为基础镜像，帮助你了解如何在 docker 中运行 WebdriverIO 测试。
@@ -387,7 +387,7 @@ project-root/
      - jasmine
      - appium
 
-## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium)
+## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium) {#webdriverio-roku-appium-boilerplate}
 
 使用 mocha 并结合页面对象模式，在真实 Roku 设备上运行 appium 测试的模板项目。
 
@@ -403,7 +403,7 @@ project-root/
     - 失败时截图
     - 使用示例 Roku 频道的测试示例
 
-## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc)
+## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc) {#krishnapolluwdio-cucumber-poc}
 
 用于 E2E multi-remote Cucumber 测试以及数据驱动 Mocha 测试的 PoC 项目
 
@@ -422,7 +422,7 @@ project-root/
     - 全局处理测试数据（JSON / XLSX），以便在测试执行后将（动态创建的）数据写入文件
     - 用于运行测试并上传 allure 报告的 Github workflow
 
-## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate)
+## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate) {#rondleysgwdio-multiremote-appium-chromedriver-boilerplate}
 
 这是一个样板项目，展示如何使用最新的 WebdriverIO，通过 appium 和 chromedriver 服务运行 webdriverio multi-remote。
 

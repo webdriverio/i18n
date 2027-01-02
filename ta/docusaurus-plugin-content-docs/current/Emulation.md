@@ -23,7 +23,7 @@ WebdriverIO மூலம் [`emulate`](/docs/api/browser/emulate) கட்ட�
 
 `emulate` அந்த scope-ஐ அழிக்கும் ஒரு function-ஐத் திருப்பி அளிக்கிறது. [`browser.restore()`](/docs/api/browser/restore) செயலில் உள்ள அனைத்து scope-களையும், அல்லது நீங்கள் பட்டியலிடும் scope-களையும் அழிக்கிறது.
 
-## Geolocation
+## Geolocation {#geolocation}
 
 உலாவியின் geolocation-ஐ ஒரு குறிப்பிட்ட பகுதிக்கு மாற்றுங்கள், எ.கா.:
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Color Scheme மற்றும் பிற media அம்சங்கள்
+## Color Scheme மற்றும் பிற media அம்சங்கள் {#color-scheme-and-other-media-features}
 
 `prefers-color-scheme` media அம்சத்தை மாற்றுங்கள்:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` ஒரு வேறுபட்ட கட்டளை. இது forced-colors theme-ஐ (`'light'` அல்லது `'dark'`) அமைக்கிறது, `forced-colors` media அம்சத்தை அல்ல. அந்த media அம்சம் `media`-இல் `forcedColors: 'none' | 'active'` ஆகவே இருக்கும்.
 
-## User Agent
+## User Agent {#user-agent}
 
 உலாவியின் user agent-ஐ இவ்வாறு மாற்றுங்கள்:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 இது உலாவியின் user-agent override ஆகும். இது patch செய்யப்பட்ட `navigator.userAgent` property அல்ல. உலாவி vendor-கள் User Agent-ஐப் படிப்படியாக deprecate செய்து வருகின்றனர்.
 
-## Online நிலை
+## Online நிலை {#online-state}
 
 browsing context-ஐ offline ஆக்குங்கள்:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` என்பது `{ type: 'offline' }` உடன் `emulation.setNetworkConditions`-ஐ அனுப்புகிறது. Fetch, WebSocket மற்றும் WebTransport தோல்வியடையும், [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) அதைப் பின்பற்றும். `true`, மற்றும் scope-ஐ restore செய்வது, அந்த நிபந்தனையை அழிக்கிறது. Throughput மற்றும் latency [`throttleNetwork`](/docs/api/browser/throttleNetwork)-இலேயே இருக்கும். BiDi network conditions offline-ஐ மட்டுமே ஆதரிக்கின்றன.
 
-## Locale, timezone மற்றும் touch
+## Locale, timezone மற்றும் touch {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` என்பது ஒரு BCP 47 tag. `timezone` என்பது ஒரு IANA பெயர் அல்லது `+02:00` போன்ற offset. `touch` என்பது `maxTouchPoints` ஆகும், மேலும் அது `>= 1` என்ற முழு எண்ணாக இருக்க வேண்டும். `touch`-ஐ restore செய்வது override-ஐ அழிக்கிறது. அதனால் `0`-ஐ அமைக்க முடியாது.
 
-## திரை, orientation மற்றும் layout
+## திரை, orientation மற்றும் layout {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` `true`-ஐ மட்டுமே ஏற்கிறது. spec மதிப்பு `true | null` ஆகும், எனவே `false` இல்லை. Restore அதை அழிக்கிறது. `textLayout` `'mobile'`-ஐ மட்டுமே ஏற்கிறது. `scripting`-ஐ முடக்க மட்டுமே முடியும். spec-ஆல் scripting-ஐ கட்டாயமாக இயக்க முடியாது. `scrollbar` என்பது `'classic'` அல்லது `'overlay'`.
 
-## Clock
+## Clock {#clock}
 
 [`emulate`](/docs/emulation) கட்டளையைப் பயன்படுத்தி உலாவியின் system clock-ஐ மாற்றலாம். இது நேரம் தொடர்பான native global functions-ஐ மேலெழுதி, அவற்றை `clock.tick()` அல்லது வழங்கப்படும் clock object மூலம் synchronous-ஆகக் கட்டுப்படுத்த அனுமதிக்கிறது. இதில் பின்வருவனவற்றைக் கட்டுப்படுத்துவது அடங்கும்:
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 clock unix epoch-இல் (timestamp 0) தொடங்குகிறது. அதாவது, `emulate` கட்டளைக்கு வேறு எந்த விருப்பங்களையும் நீங்கள் அனுப்பவில்லை என்றால், உங்கள் பயன்பாட்டில் new Date-ஐ உருவாக்கும்போது அதன் நேரம் ஜனவரி 1, 1970 ஆக இருக்கும்.
 
-##### எடுத்துக்காட்டு
+##### எடுத்துக்காட்டு {#example}
 
 `browser.emulate('clock', { ... })`-ஐ அழைக்கும்போது, அது தற்போதைய பக்கத்திற்கும் அதைத் தொடர்ந்து வரும் அனைத்துப் பக்கங்களுக்கும் global functions-ஐ உடனடியாக மேலெழுதும், எ.கா.:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## சாதனம்
+## சாதனம் {#device}
 
 `emulate` கட்டளை ஒரு குறிப்பிட்ட mobile அல்லது desktop சாதனத்தை எமுலேட் செய்வதையும் ஆதரிக்கிறது. desktop உலாவி engines mobile engines-இலிருந்து வேறுபடுவதால், இதை mobile சோதனைக்கு எந்த வகையிலும் பயன்படுத்தக்கூடாது. உங்கள் பயன்பாடு சிறிய viewport அளவுகளுக்குக் குறிப்பிட்ட நடத்தையை வழங்கினால் மட்டுமே இதைப் பயன்படுத்த வேண்டும்.
 

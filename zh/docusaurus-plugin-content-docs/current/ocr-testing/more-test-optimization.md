@@ -59,7 +59,7 @@ Execution of 1 workers started at 2024-05-26T04:52:53.405Z
 Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 ```
 
-## 裁剪屏幕的搜索区域
+## 裁剪屏幕的搜索区域 {#cropping-the-search-area-of-a-screen}
 
 你可以通过提供一个裁剪区域来执行OCR，从而优化执行时间。
 
@@ -124,7 +124,7 @@ Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 这将本地执行时间从**5.9**秒减少到**4.8秒**。这是近**19%**的减少。想象一下对于包含更多数据的大型脚本，这可能带来的性能提升。
 :::
 
-## 使用本地安装的Tesseract
+## 使用本地安装的Tesseract {#using-a-local-installation-of-tesseract}
 
 如果你在本地机器或流水线中有Tesseract的本地安装（关于在本地系统上安装Tesseract的更多信息可以在[这里](https://tesseract-ocr.github.io/tessdoc/Installation.html)找到），你可以将执行时间加速到不到一分钟。下面是使用本地安装的Tesseract运行相同脚本的执行时间。
 

@@ -6,17 +6,17 @@ description: "استخدم طرق الحفظ والتحقق في الخدمة ا
 
 تتم إضافة الطرق التالية إلى كائن [`browser`](/docs/api/browser) العام في WebdriverIO.
 
-## طرق الحفظ
+## طرق الحفظ {#save-methods}
 
 :::info نصيحة
 استخدم طرق الحفظ فقط عندما **لا** تريد مقارنة الشاشات، وإنما تريد فقط الحصول على صورة لعنصر أو لقطة شاشة.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 يحفظ صورة لعنصر.
 
-#### الاستخدام
+#### الاستخدام {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### الدعم
+#### الدعم {#support}
 
 - متصفحات سطح المكتب
 - متصفحات الهاتف المحمول
 - تطبيقات الهاتف المحمول الهجينة
 - تطبيقات الهاتف المحمول الأصلية
 
-#### المعلمات
+#### المعلمات {#parameters}
 
 -   **`element`:**
     -   **إلزامي:** نعم
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات الحفظ](./method-options#save-options)
 
-#### المخرجات:
+#### المخرجات: {#output}
 
 راجع صفحة [مخرجات الاختبار](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 يحفظ صورة لإطار العرض.
 
-#### الاستخدام
+#### الاستخدام {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### الدعم
+#### الدعم {#support-1}
 
 - متصفحات سطح المكتب
 - متصفحات الهاتف المحمول
 - تطبيقات الهاتف المحمول الهجينة
 - تطبيقات الهاتف المحمول الأصلية
 
-#### المعلمات
+#### المعلمات {#parameters-1}
 -   **`tag`:**
     -   **إلزامي:** نعم
     -   **النوع:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات الحفظ](./method-options#save-options)
 
-#### المخرجات:
+#### المخرجات: {#output-1}
 
 راجع صفحة [مخرجات الاختبار](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### الاستخدام
+#### الاستخدام {#usage-2}
 
 يحفظ صورة للشاشة الكاملة.
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### الدعم
+#### الدعم {#support-2}
 
 - متصفحات سطح المكتب
 - متصفحات الهاتف المحمول
 
-#### المعلمات
+#### المعلمات {#parameters-2}
 -   **`tag`:**
     -   **إلزامي:** نعم
     -   **النوع:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات الحفظ](./method-options#save-options)
 
-#### المخرجات:
+#### المخرجات: {#output-2}
 
 راجع صفحة [مخرجات الاختبار](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 يحفظ صورة للشاشة الكاملة مع خطوط ونقاط التنقل بمفتاح Tab.
 
-#### الاستخدام
+#### الاستخدام {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### الدعم
+#### الدعم {#support-3}
 
 - متصفحات سطح المكتب
 
-#### المعلمات
+#### المعلمات {#parameters-3}
 -   **`tag`:**
     -   **إلزامي:** نعم
     -   **النوع:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات الحفظ](./method-options#save-options)
 
-#### المخرجات:
+#### المخرجات: {#output-3}
 
 راجع صفحة [مخرجات الاختبار](./test-output#savescreenelementfullpagescreen).
 
-## طرق التحقق
+## طرق التحقق {#check-methods}
 
 :::info نصيحة
 عند استخدام طرق `check` لأول مرة، سترى التحذير أدناه في السجلات. هذا يعني أنك لا تحتاج إلى الجمع بين طرق `save` و`check` إذا كنت تريد إنشاء الصورة المرجعية الخاصة بك.
@@ -174,11 +174,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 يقارن صورة لعنصر مع صورة مرجعية.
 
-#### الاستخدام
+#### الاستخدام {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### الدعم
+#### الدعم {#support-4}
 
 - متصفحات سطح المكتب
 - متصفحات الهاتف المحمول
 - تطبيقات الهاتف المحمول الهجينة
 - تطبيقات الهاتف المحمول الأصلية
 
-#### المعلمات
+#### المعلمات {#parameters-4}
 -   **`element`:**
     -   **إلزامي:** نعم
     -   **النوع:** عنصر WebdriverIO
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات المقارنة/التحقق](./method-options#compare-check-options)
 
-#### المخرجات:
+#### المخرجات: {#output-4}
 
 راجع صفحة [مخرجات الاختبار](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 يقارن صورة لإطار العرض مع صورة مرجعية.
 
-#### الاستخدام
+#### الاستخدام {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### الدعم
+#### الدعم {#support-5}
 
 - متصفحات سطح المكتب
 - متصفحات الهاتف المحمول
 - تطبيقات الهاتف المحمول الهجينة
 - تطبيقات الهاتف المحمول الأصلية
 
-#### المعلمات
+#### المعلمات {#parameters-5}
 -   **`tag`:**
     -   **إلزامي:** نعم
     -   **النوع:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات المقارنة/التحقق](./method-options#compare-check-options)
 
-#### المخرجات:
+#### المخرجات: {#output-5}
 
 راجع صفحة [مخرجات الاختبار](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 يقارن صورة للشاشة الكاملة مع صورة مرجعية.
 
-#### الاستخدام
+#### الاستخدام {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### الدعم
+#### الدعم {#support-6}
 
 - متصفحات سطح المكتب
 - متصفحات الهاتف المحمول
 
-#### المعلمات
+#### المعلمات {#parameters-6}
 -   **`tag`:**
     -   **إلزامي:** نعم
     -   **النوع:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات المقارنة/التحقق](./method-options#compare-check-options)
 
-#### المخرجات:
+#### المخرجات: {#output-6}
 
 راجع صفحة [مخرجات الاختبار](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 يقارن صورة للشاشة الكاملة مع خطوط ونقاط التنقل بمفتاح Tab مع صورة مرجعية.
 
-#### الاستخدام
+#### الاستخدام {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### الدعم
+#### الدعم {#support-7}
 
 - متصفحات سطح المكتب
 
-#### المعلمات
+#### المعلمات {#parameters-7}
 -   **`tag`:**
     -   **إلزامي:** نعم
     -   **النوع:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **إلزامي:** لا
     -   **النوع:** كائن من الخيارات، راجع [خيارات المقارنة/التحقق](./method-options#compare-check-options)
 
-#### المخرجات:
+#### المخرجات: {#output-7}
 
 راجع صفحة [مخرجات الاختبار](./test-output#checkscreenelementfullpagescreen).

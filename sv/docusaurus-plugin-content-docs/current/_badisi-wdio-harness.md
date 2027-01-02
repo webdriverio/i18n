@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-#### Komponenttestselar
+#### Komponenttestselar {#component-test-harnesses}
 
 > En komponenttestsele är en klass som låter ett test interagera med en komponent via ett stött API. Varje seles API interagerar med en komponent på samma sätt som en användare skulle. Genom att använda sele-API:et isolerar ett test sig mot uppdateringar av en komponents interna delar, som att ändra dess DOM-struktur. Idén för komponentselar kommer från [PageObject](https://martinfowler.com/bliki/PageObject.html)-mönstret som vanligtvis används för integrationstest.
 
@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-## Installation
+## Installation {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -53,7 +53,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## Användning
+## Användning {#usage}
 
 __Metoder__
 
@@ -93,20 +93,20 @@ describe('Angular Material Harness', () => {
 Fler exempel [här][examples].
 
 
-## Utveckling
+## Utveckling {#development}
 
 Se [utvecklardokumentationen][developer].
 
 
-## Bidra
+## Bidra {#contributing}
 
-#### > Vill du hjälpa till?
+#### > Vill du hjälpa till? {#-want-to-help-}
 
 Vill du rapportera en bugg, bidra med kod eller förbättra dokumentationen? Utmärkt!
 
 Men läs först igenom riktlinjerna för [bidrag][contributing], och lär dig om inskickningsprocessen, kodregler och mer.
 
-#### > Uppförandekod
+#### > Uppförandekod {#-code-of-conduct}
 
 Läs och följ [uppförandekoden][codeofconduct] och hjälp mig att hålla detta projekt öppet och inkluderande.
 

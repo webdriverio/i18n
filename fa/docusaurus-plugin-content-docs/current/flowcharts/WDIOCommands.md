@@ -5,7 +5,7 @@ description: "فلوچارت‌هایی را دنبال کنید که نشان �
 ---
 این فلوچارت یک نمای کلی سطح بالا از دستورات run، repl، config و install در @wdio/cli ارائه می‌دهد.
 
-## تجزیه آرگومان‌های CLI
+## تجزیه آرگومان‌های CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## دستور `run`
+## دستور `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## دستورات `repl`، `install` و `config`
+## دستورات `repl`، `install` و `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

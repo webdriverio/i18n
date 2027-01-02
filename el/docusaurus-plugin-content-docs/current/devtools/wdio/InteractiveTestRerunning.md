@@ -18,16 +18,16 @@ description: "Παρακολουθήστε την εκτέλεση των δοκ
 - **Ιστορικό με δυνατότητα κύλισης** - Ανατρέξτε σε οποιοδήποτε σημείο της εκτέλεσης των δοκιμών
 - **Watch mode** - Με το `wdio run wdio.conf.ts --watch`, κάθε εκτέλεση μετά από αλλαγή σε ένα spec αρχείο αναφέρεται στο ίδιο dashboard: η επανεκτέλεση συνδέεται στο browser session που άφησε ανοιχτό η τελευταία εκτέλεση και εμφανίζεται ως νέα εκτέλεση
 
-## Demo
+## Demo {#demo}
 
-### ▶️ Test Runner
+### ▶️ Test Runner {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Test Rerunner
+### 🛠️ Test Rerunner {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Διακοπή Test Runner
+### 🛑 Διακοπή Test Runner {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ Ενέργειες, Στιγμιότυπα & Logs Εντολών
+### ⚡ Ενέργειες, Στιγμιότυπα & Logs Εντολών {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

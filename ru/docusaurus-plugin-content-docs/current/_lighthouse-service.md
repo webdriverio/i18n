@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 **Примечание:** на данный момент этот сервис поддерживает только тесты, запущенные в Google Chrome или Chromium! Учитывая, что большинство облачных поставщиков не предоставляют доступ к Chrome DevTools Protocol, этот сервис обычно работает только при локальном запуске тестов или через [Selenium Grid](https://www.selenium.dev/documentation/grid/) версии 4 или выше.
 
-## Установка
+## Установка {#installation}
 
 Самый простой способ - это добавить `@wdio/lighthouse-service` как dev-зависимость в ваш `package.json`, с помощью:
 
@@ -21,7 +21,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 Инструкции по установке `WebdriverIO` можно найти [здесь](https://webdriver.io/docs/gettingstarted).
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Чтобы использовать сервис, вам просто нужно добавить его в список сервисов в вашем `wdio.conf.js`, например:
 
@@ -34,11 +34,11 @@ export const config = {
 };
 ```
 
-## Использование
+## Использование {#usage}
 
 Сервис `@wdio/lighthouse-service` позволяет вам запускать тесты доступности и производительности Google Lighthouse через WebdriverIO.
 
-### Тестирование производительности
+### Тестирование производительности {#performance-testing}
 
 Сервис Lighthouse позволяет вам собирать данные о производительности при каждой загрузке страницы или переходе, вызванном кликом. Чтобы включить его, вызовите `browser.enablePerformanceAudits(<options>)`. После того, как вы закончите сбор всех необходимых данных о производительности, отключите его, чтобы вернуть настройки дросселирования, например:
 
@@ -79,7 +79,7 @@ describe('JSON.org page', () => {
 
 Доступны следующие команды с их результатами:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 Получает наиболее часто используемые метрики производительности, например:
 
@@ -104,7 +104,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 Получает полезную диагностическую информацию о загрузке страницы.
 
@@ -131,7 +131,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 Возвращает список с разбивкой всех задач основного потока и их общей продолжительностью.
 
@@ -147,7 +147,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 Возвращает [оценку производительности Lighthouse](https://developers.google.com/web/tools/lighthouse/scoring), которая является взвешенным средним следующих метрик: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` или `cumulativeLayoutShift`.
 
@@ -158,7 +158,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 Включает автоматический аудит производительности для всех загрузок страниц, вызванных командой `url`, нажатием на ссылку или любым другим действием, вызывающим загрузку страницы. Вы можете передать объект конфигурации для определения некоторых параметров дросселирования. Профиль дросселирования по умолчанию - сеть `Good 3G` с 4-кратным ограничением CPU.
 
@@ -173,7 +173,7 @@ await browser.enablePerformanceAudits({
 
 Доступны следующие профили дросселирования сети: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` и `online` (без дросселирования).
 
-### Тестирование PWA
+### Тестирование PWA {#pwa-testing}
 
 С помощью команды `checkPWA` вы можете проверить, соответствует ли ваше веб-приложение последним веб-стандартам прогрессивных веб-приложений. Проверяется:
 
@@ -193,7 +193,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### Команда `startTracing(categories, samplingFrequency)`
+### Команда `startTracing(categories, samplingFrequency)` {#starttracingcategories-samplingfrequency-command}
 
 Начинает трассировку браузера. Вы можете опционально передать пользовательские категории трассировки (по умолчанию [этот список](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) и частоту выборки (по умолчанию `10000`).
 
@@ -201,7 +201,7 @@ expect(result.passed).toBe(true)
 await browser.startTracing()
 ```
 
-### Команда `endTracing`
+### Команда `endTracing` {#endtracing-command}
 
 Останавливает трассировку браузера.
 
@@ -209,7 +209,7 @@ await browser.startTracing()
 await browser.endTracing()
 ```
 
-### Команда `getTraceLogs`
+### Команда `getTraceLogs` {#gettracelogs-command}
 
 Возвращает логи трассировки, которые были собраны в период трассировки. Вы можете использовать эту команду для сохранения логов трассировки в файловой системе, чтобы анализировать трассировку через интерфейс Chrome DevTools.
 
@@ -223,7 +223,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### Команда `getPageWeight`
+### Команда `getPageWeight` {#getpageweight-command}
 
 Возвращает информацию о весе страницы последней загрузки.
 

@@ -12,17 +12,17 @@ Le format d'un objet de capacité est bien défini par la [spécification WebDri
 
 :::
 
-## Capacités personnalisées
+## Capacités personnalisées {#custom-capabilities}
 
 Bien que le nombre de capacités définies de manière fixe soit très faible, chacun peut fournir et accepter des capacités personnalisées spécifiques au driver d'automatisation ou à l'interface distante :
 
-### Extensions de capacités spécifiques aux navigateurs
+### Extensions de capacités spécifiques aux navigateurs {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions` : extensions [Chromedriver](https://chromedriver.chromium.org/capabilities), applicables uniquement pour les tests dans Chrome
 - `moz:firefoxOptions` : extensions [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html), applicables uniquement pour les tests dans Firefox
 - `ms:edgeOptions` : [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) pour spécifier l'environnement lors de l'utilisation d'EdgeDriver pour tester Chromium Edge
 
-### Extensions de capacités des fournisseurs cloud
+### Extensions de capacités des fournisseurs cloud {#cloud-vendor-capability-extensions}
 
 - `sauce:options` : [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options` : [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ Bien que le nombre de capacités définies de manière fixe soit très faible, c
 - `LT:Options` : [TestMu AI (anciennement LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - et bien d'autres...
 
-### Extensions de capacités des moteurs d'automatisation
+### Extensions de capacités des moteurs d'automatisation {#automation-engine-capability-extensions}
 
 - `appium:xxx` : [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx` : [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - et bien d'autres...
 
-### Capacités WebdriverIO pour gérer les options du driver de navigateur
+### Capacités WebdriverIO pour gérer les options du driver de navigateur {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO se charge d'installer et d'exécuter le driver de navigateur pour vous. WebdriverIO utilise une capacité personnalisée qui vous permet de transmettre des paramètres au driver.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Options spécifiques transmises à Chromedriver lors de son démarrage.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Options spécifiques transmises à Geckodriver lors de son démarrage. Par exemple, `profileRoot` est le dossier dans lequel Geckodriver crée le profil Firefox temporaire. Sous Windows dans GitHub Actions, WebdriverIO le définit sur `RUNNER_TEMP` ; voir [Firefox sur les runners Windows](githubactions#firefox-on-windows-runners).
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Options spécifiques transmises à Edgedriver lors de son démarrage.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Options spécifiques transmises à Safari lors de son démarrage.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ Nombre maximal total de workers exécutés en parallèle pour le navigateur/la c
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ Définit les specs à exécuter pour ce navigateur/cette capacité. Identique à
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ Exclut des specs de l'exécution des tests pour ce navigateur/cette capacité. I
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ Pour Chrome sur Android via Appium (driver UiAutomator2), WebdriverIO définit �
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome et Edge 137 à 156 ralentissent après chaque message BiDi volumineux, pa
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Télécharge le Chromedriver fourni avec cette version d'Electron au lieu de cel
 
 </Option>
 
-#### Utiliser le Chromium de Playwright
+#### Utiliser le Chromium de Playwright {#use-playwrights-chromium}
 
 Avec `playwright-core` installé et son navigateur téléchargé (`npx playwright-core install chromium`), faites pointer le binaire Chrome vers le Chromium installé par Playwright :
 
@@ -147,11 +147,11 @@ Cela s'applique uniquement lorsque WebdriverIO démarre le driver de navigateur 
 
 Sous Windows, WebdriverIO ne peut pas lire la version de ce binaire ; il choisit donc le Chromedriver correspondant à votre Chrome installé s'il y en a un, sinon la dernière version stable. Définissez `browserVersion` sur la version affichée par `npx playwright-core install --dry-run chromium`, par exemple `browserVersion: '160.0.8195.19'`, pour obtenir le Chromedriver correspondant.
 
-#### Options communes des drivers
+#### Options communes des drivers {#common-driver-options}
 
 Bien que tous les drivers proposent des paramètres de configuration différents, certains sont communs et WebdriverIO les comprend et les utilise pour configurer votre driver ou votre navigateur :
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ Le chemin vers la racine du répertoire de cache. Ce répertoire est utilisé po
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ Si le `binary` du driver est défini, WebdriverIO ne tentera pas de télécharge
 
 :::
 
-#### Hôte de téléchargement de driver personnalisé
+#### Hôte de téléchargement de driver personnalisé {#custom-driver-download-host}
 
 Si les CDN publics des drivers ne sont pas accessibles depuis votre environnement, par exemple parce que vous exécutez vos tests derrière un proxy d'entreprise ou que vous faites un miroir des drivers dans un registre d'artefacts interne, vous pouvez rediriger le téléchargement vers un hôte personnalisé à l'aide des variables d'environnement suivantes :
 
@@ -200,7 +200,7 @@ Ces variables ne redirigent que le téléchargement du driver. Pour empêcher to
 
 :::
 
-#### Options de driver spécifiques aux navigateurs
+#### Options de driver spécifiques aux navigateurs {#browser-specific-driver-options}
 
 Pour transmettre des options au driver, vous pouvez utiliser les capacités personnalisées suivantes :
 
@@ -220,7 +220,7 @@ Pour transmettre des options au driver, vous pouvez utiliser les capacités pers
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ Exemple : `9515`
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ Exemple : `/`
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ Exemple : `/`
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ Définit le niveau de journalisation. Options possibles : `ALL`, `DEBUG`, `INFO`
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ Journalisation détaillée (équivalent à `--log-level=ALL`)
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ Aucune journalisation (équivalent à `--log-level=OFF`)
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ Ajoute au fichier journal au lieu de le réécrire.
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ Journalisation détaillée sans tronquer les longues chaînes afin que le journa
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ Ajoute des horodatages lisibles au journal.
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ Affiche les journaux du navigateur (remplace les autres options de journalisatio
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ Chemin personnalisé du mapper bidi.
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ Liste d'autorisation, séparée par des virgules, des adresses IP distantes auto
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ Liste d'autorisation, séparée par des virgules, des origines de requêtes auto
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ Consultez toutes les options de Safaridriver dans le [package officiel du driver
 </TabItem>
 </Tabs>
 
-## Capacités spéciales pour des cas d'utilisation spécifiques
+## Capacités spéciales pour des cas d'utilisation spécifiques {#special-capabilities-for-specific-use-cases}
 
 Voici une liste d'exemples montrant quelles capacités doivent être appliquées pour réaliser un cas d'utilisation donné.
 
-### Exécuter le navigateur en mode headless
+### Exécuter le navigateur en mode headless {#run-browser-headless}
 
 Exécuter un navigateur en mode headless signifie exécuter une instance de navigateur sans fenêtre ni interface utilisateur. Ceci est principalement utilisé dans les environnements CI/CD où aucun écran n'est utilisé. Pour exécuter un navigateur en mode headless, appliquez les capacités suivantes :
 
@@ -409,7 +409,7 @@ Il semble que Safari [ne prenne pas en charge](https://discussions.apple.com/thr
 </TabItem>
 </Tabs>
 
-### Automatiser différents canaux de navigateur
+### Automatiser différents canaux de navigateur {#automate-different-browser-channels}
 
 Si vous souhaitez tester une version de navigateur qui n'est pas encore publiée en version stable, par exemple Chrome Canary, vous pouvez le faire en définissant des capacités et en pointant vers le navigateur que vous souhaitez démarrer, par exemple :
 
@@ -537,7 +537,7 @@ Lors des tests sur Safari, assurez-vous que [Safari Technology Preview](https://
 </TabItem>
 </Tabs>
 
-## Étendre les capacités personnalisées
+## Étendre les capacités personnalisées {#extend-custom-capabilities}
 
 Si vous souhaitez définir votre propre ensemble de capacités afin, par exemple, de stocker des données arbitraires à utiliser dans les tests pour cette capacité spécifique, vous pouvez le faire en définissant par exemple :
 

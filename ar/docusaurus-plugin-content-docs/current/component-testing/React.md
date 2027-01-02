@@ -6,7 +6,7 @@ description: "إعداد مشغل المتصفح في WebdriverIO لمشروع R
 
 تجعل [React](https://reactjs.org/) إنشاء واجهات المستخدم التفاعلية أمرًا سهلًا. صمّم عروضًا بسيطة لكل حالة في تطبيقك، وستقوم React بتحديث وعرض المكونات المناسبة بكفاءة عند تغيّر بياناتك. يمكنك اختبار مكونات React مباشرةً في متصفح حقيقي باستخدام WebdriverIO و[مشغل المتصفح](/docs/runner#browser-runner) الخاص به.
 
-## الإعداد
+## الإعداد {#setup}
 
 لإعداد WebdriverIO داخل مشروع React الخاص بك، اتبع [التعليمات](/docs/component-testing#set-up) الموجودة في وثائق اختبار المكونات لدينا. تأكد من اختيار `react` كإعداد مسبق (preset) ضمن خيارات المشغل، على سبيل المثال:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/react @vitejs/plugin-react
 npx wdio run ./wdio.conf.js
 ```
 
-## كتابة الاختبارات
+## كتابة الاختبارات {#writing-tests}
 
 بافتراض أن لديك مكون React التالي:
 

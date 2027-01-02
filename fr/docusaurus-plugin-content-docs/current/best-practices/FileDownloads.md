@@ -8,7 +8,7 @@ Lors de l'automatisation des téléchargements de fichiers dans les tests web, i
 
 Nous présentons ici les bonnes pratiques pour les téléchargements de fichiers et montrons comment configurer les répertoires de téléchargement pour **Google Chrome**, **Mozilla Firefox** et **Microsoft Edge**.
 
-## Chemins de téléchargement
+## Chemins de téléchargement {#download-paths}
 
 **Coder en dur** les chemins de téléchargement dans les scripts de test peut entraîner des problèmes de maintenance et de portabilité. Utilisez des **chemins relatifs** pour les répertoires de téléchargement afin d'assurer la portabilité et la compatibilité entre différents environnements.
 
@@ -22,7 +22,7 @@ const downloadPath = '/path/to/downloads';
 const downloadPath = path.join(__dirname, 'downloads');
 ```
 
-## Stratégies d'attente
+## Stratégies d'attente {#wait-strategies}
 
 L'absence de stratégies d'attente appropriées peut entraîner des conditions de concurrence ou des tests peu fiables, en particulier pour la fin des téléchargements. Mettez en œuvre des stratégies d'attente **explicites** pour attendre la fin des téléchargements de fichiers, garantissant ainsi la synchronisation entre les étapes de test.
 
@@ -36,7 +36,7 @@ await browser.pause(5000);
 await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 ```
 
-## Configuration des répertoires de téléchargement
+## Configuration des répertoires de téléchargement {#configuring-download-directories}
 
 Pour modifier le comportement de téléchargement des fichiers pour **Google Chrome**, **Mozilla Firefox** et **Microsoft Edge**, indiquez le répertoire de téléchargement dans les capabilities de WebDriverIO :
 
@@ -83,7 +83,7 @@ https://github.com/webdriverio/example-recipes/blob/84dda93011234d0b2a34ee0cfb3c
 
 Pour un exemple d'implémentation, consultez la [recette WebdriverIO Test Download Behavior](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior).
 
-## Configuration des téléchargements pour les navigateurs Chromium
+## Configuration des téléchargements pour les navigateurs Chromium {#configuring-chromium-browser-downloads}
 
 Pour modifier le chemin de téléchargement des navigateurs __basés sur Chromium__ (tels que Chrome, Edge, Brave, etc.), utilisez la méthode `getPuppeteer` de WebDriverIO pour accéder aux Chrome DevTools.
 
@@ -95,7 +95,7 @@ const cdpSession = await page.target().createCDPSession();
 await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadPath });
 ```
 
-## Gestion de téléchargements multiples
+## Gestion de téléchargements multiples {#handling-multiple-file-downloads}
 
 Dans les scénarios impliquant plusieurs téléchargements de fichiers, il est essentiel de mettre en œuvre des stratégies pour gérer et valider efficacement chaque téléchargement. Envisagez les approches suivantes :
 
@@ -103,7 +103,7 @@ __Gestion séquentielle des téléchargements :__ Téléchargez les fichiers un 
 
 __Gestion parallèle des téléchargements :__ Utilisez des techniques de programmation asynchrone pour lancer plusieurs téléchargements de fichiers simultanément, optimisant ainsi le temps d'exécution des tests. Mettez en place des mécanismes de validation robustes pour vérifier tous les téléchargements une fois terminés.
 
-## Considérations sur la compatibilité entre navigateurs
+## Considérations sur la compatibilité entre navigateurs {#cross-browser-compatibility-considerations}
 
 Bien que WebDriverIO fournisse une interface unifiée pour l'automatisation des navigateurs, il est essentiel de tenir compte des variations de comportement et de capacités entre navigateurs. Pensez à tester votre fonctionnalité de téléchargement de fichiers sur différents navigateurs afin d'en garantir la compatibilité et la cohérence.
 

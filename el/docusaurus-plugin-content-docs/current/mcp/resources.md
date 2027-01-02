@@ -6,16 +6,16 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 Οι πόροι MCP παρέχουν πρόσβαση μόνο για ανάγνωση στην τρέχουσα κατάσταση της συνεδρίας. Σε αντίθεση με τα εργαλεία, οι πόροι ανακτώνται από το μοντέλο AI κατά βούληση· δεν εκτελούν ενέργειες. Όλοι οι πόροι χρησιμοποιούν το σχήμα URI `wdio://`.
 
-## Πότε να χρησιμοποιείτε πόρους και πότε εργαλεία
+## Πότε να χρησιμοποιείτε πόρους και πότε εργαλεία {#when-to-use-resources-vs-tools}
 
 - **Πόροι** — περιβαλλοντική κατάσταση που αλλάζει καθώς αλληλεπιδράτε: τρέχοντα στοιχεία, στιγμιότυπο οθόνης, cookies, δέντρο προσβασιμότητας. Διαβάστε τους πριν ενεργήσετε, για να κατανοήσετε τι υπάρχει στην οθόνη.
 - **Εργαλεία** — ενέργειες που αλλάζουν την κατάσταση: κλικ, πλοήγηση, ορισμός τιμής.
 
 Προτιμήστε το `wdio://session/current/elements` αντί του `get_screenshot` για τον εντοπισμό στοιχείων· επιστρέφει έτοιμους προς χρήση selectors και κοστίζει πολύ λιγότερα tokens.
 
-## Ιστορικό συνεδριών
+## Ιστορικό συνεδριών {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 Ευρετήριο όλων των συνεδριών browser και εφαρμογών με μεταδεδομένα και πλήθος βημάτων.
 
@@ -36,31 +36,31 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 Αρχείο καταγραφής βημάτων σε μορφή JSON για την τρέχουσα ενεργή συνεδρία. Περιέχει όλα τα καταγεγραμμένα βήματα αυτοματοποίησης με ονόματα εργαλείων, παραμέτρους και χρονοσημάνσεις.
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 Παραγόμενος κώδικας JavaScript WebdriverIO για την τρέχουσα ενεργή συνεδρία. Δημιουργείται αυτόματα από τα καταγεγραμμένα βήματα. Επικολλήστε τον σε ένα αρχείο δοκιμών WebdriverIO για να αναπαράγετε τη συνεδρία.
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 Αρχείο καταγραφής βημάτων για μια συγκεκριμένη συνεδρία βάσει ID. Πρότυπο URI — αντικαταστήστε το `{sessionId}` με το ID από το `wdio://sessions`.
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 Παραγόμενος κώδικας JavaScript WebdriverIO για μια συγκεκριμένη συνεδρία βάσει ID. Πρότυπο URI — αντικαταστήστε το `{sessionId}` με το ID από το `wdio://sessions`.
 
-## Τρέχουσα κατάσταση σελίδας (τρέχουσα συνεδρία)
+## Τρέχουσα κατάσταση σελίδας (τρέχουσα συνεδρία) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 Διαδραστικά στοιχεία στην τρέχουσα σελίδα. Επιστρέφει έτοιμους προς χρήση selectors, κείμενο στοιχείων και πληροφορίες ορατότητας.
 
@@ -70,7 +70,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 Δέντρο προσβασιμότητας για την τρέχουσα σελίδα. Από προεπιλογή επιστρέφει όλους τους κόμβους με ιδιότητες role, name, selector και κατάστασης. Μόνο για browser. Σε κινητές συσκευές, χρησιμοποιήστε το `wdio://session/current/elements`.
 
@@ -94,7 +94,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 Στιγμιότυπο της τρέχουσας σελίδας ή οθόνης ως εικόνα κωδικοποιημένη σε base64. Αλλάζει αυτόματα μέγεθος (έως 2000px) και συμπιέζεται (έως 1 MB).
 
@@ -102,7 +102,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 Όλα τα cookies της τρέχουσας συνεδρίας browser.
 
@@ -121,7 +121,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 Όλες οι ανοιχτές καρτέλες του browser στην τρέχουσα συνεδρία. Μόνο για browser.
 
@@ -140,7 +140,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 Διαθέσιμα contexts αυτοματοποίησης (NATIVE_APP, WEBVIEW). Μόνο για κινητές συσκευές.
 
@@ -150,7 +150,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 Το τρέχον ενεργό context αυτοματοποίησης. Μόνο για κινητές συσκευές.
 
@@ -160,7 +160,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 Κατάσταση κύκλου ζωής της εφαρμογής για ένα δεδομένο bundle ID. Μόνο για κινητές συσκευές. Πρότυπο URI — αντικαταστήστε το `{bundleId}` με ένα bundle ID του iOS ή ένα όνομα πακέτου Android.
 
@@ -175,7 +175,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 Η τρέχουσα παράκαμψη γεωγραφικής θέσης της συσκευής που ορίστηκε μέσω του `set_geolocation`.
 
@@ -189,7 +189,7 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 Αρχεία καταγραφής της τρέχουσας συνεδρίας. Επιστρέφει μηνύματα της κονσόλας του browser και εξαιρέσεις JavaScript (συνεδρίες Chromium), έξοδο logcat (Android) ή crash/syslog (iOS).
 
@@ -205,13 +205,13 @@ description: "Διαβάστε την τρέχουσα κατάσταση της
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 Τα ακατέργαστα capabilities που επέστρεψε ο διακομιστής WebDriver ή Appium για την τρέχουσα συνεδρία. Χρησιμοποιήστε το για αποσφαλμάτωση· εμφανίζει τις πραγματικές τιμές που αποδέχτηκε ο driver, συμπεριλαμβανομένων των προεπιλογών που εφαρμόστηκαν από τον πάροχο cloud ή το Appium.
 
-## Πάροχοι cloud
+## Πάροχοι cloud {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 URL λήψης ανάλογα με την πλατφόρμα και οδηγίες ρύθμισης daemon για το εκτελέσιμο BrowserStack Local. Διαβάστε το πριν χρησιμοποιήσετε `tunnel: true` ή `tunnel: "external"` με `provider: "browserstack"`· περιέχει τις ακριβείς εντολές για το λειτουργικό σύστημα και την αρχιτεκτονική σας.
 
@@ -231,7 +231,7 @@ URL λήψης ανάλογα με την πλατφόρμα και οδηγίε
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 URL λήψης ανάλογα με την πλατφόρμα και οδηγίες ρύθμισης daemon για το Sauce Connect Proxy. Διαβάστε το πριν χρησιμοποιήσετε `tunnel: "external"` με `provider: "saucelabs"`· για `tunnel: true` το SDK διαχειρίζεται αυτόματα το Sauce Connect.
 
@@ -251,7 +251,7 @@ URL λήψης ανάλογα με την πλατφόρμα και οδηγίε
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 URL λήψης ανάλογα με την πλατφόρμα και οδηγίες ρύθμισης daemon για το TestMu Tunnel. Απαιτείται μόνο για `tunnel: "external"` με `provider: "testmu"` — για `tunnel: true` το SDK διαχειρίζεται αυτόματα το tunnel μέσω του `@lambdatest/node-tunnel`.
 
@@ -271,7 +271,7 @@ URL λήψης ανάλογα με την πλατφόρμα και οδηγίε
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 URL λήψης και οδηγίες ρύθμισης daemon για το TestingBot Tunnel. Το tunnel είναι ένα cross-platform Java JAR (απαιτεί Java 11+). Απαιτείται μόνο για `tunnel: "external"` με `provider: "testingbot"` — για `tunnel: true` το SDK διαχειρίζεται αυτόματα το tunnel μέσω του `testingbot-tunnel-launcher`.
 
@@ -292,16 +292,16 @@ URL λήψης και οδηγίες ρύθμισης daemon για το Testing
 }
 ```
 
-## Τεκμηρίωση WebdriverIO
+## Τεκμηρίωση WebdriverIO {#webdriverio-documentation}
 
 Οι πόροι τεκμηρίωσης παρέχουν την επίσημη τεκμηρίωση του WebdriverIO. Το σύνολο κειμένων ανακτάται από το `https://webdriver.io/llms-full.txt` και αποθηκεύεται τοπικά στην cache· η μεταβλητή `WDIO_MCP_CACHE_DIR` αλλάζει τη θέση της cache. Χρησιμοποιήστε αυτούς τους πόρους όταν ένα απόσπασμα από το `query_docs` δεν είναι αρκετό.
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 Κάθε σελίδα τεκμηρίωσης ως γραμμές διαχωρισμένες με tab: τίτλος, διαδρομή πηγής και slug. Βρείτε εδώ τον ακριβή τίτλο πριν από την αναζήτηση με το `query_docs` και, στη συνέχεια, διαβάστε τη σελίδα μέσω του `wdio://docs/page/{slug}`. Οι σελίδες χωρίς διαδρομή στον ιστότοπο τεκμηρίωσης παραλείπονται, επειδή αποτελούν ενότητες σελίδων πακέτων τρίτων και δεν έχουν slug.
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 Πρότυπο URI: αντικαταστήστε το `{slug}` με ένα slug από το `wdio://docs/index`. Επιστρέφει τη σελίδα σε μορφή markdown, περικομμένη στους 40.000 χαρακτήρες με σχετική σημείωση. Ένα slug είναι η διαδρομή της σελίδας χωρίς το αρχικό `/`, με κάθε υπόλοιπο `/` να αντικαθίσταται από `~`. Για παράδειγμα, το `/docs/appium.md` γίνεται `docs~appium.md`. Ένα άγνωστο slug επιστρέφει ένα μήνυμα απλού κειμένου.

@@ -14,7 +14,7 @@ Te funkcje snapshot są dostępne zarówno podczas uruchamiania testów end-to-e
 
 :::
 
-## Używanie snapshotów
+## Używanie snapshotów {#use-snapshots}
 Aby utworzyć snapshot wartości, możesz użyć `toMatchSnapshot()` z API [`expect()`](/docs/api/expect-webdriverio):
 
 ```ts
@@ -44,7 +44,7 @@ npx wdio run wdio.conf.js -s
 
 __Uwaga:__ jeśli uruchamiasz testy równolegle w wielu przeglądarkach, tworzony jest tylko jeden snapshot, z którym wykonywane jest porównanie. Jeśli chcesz mieć osobny snapshot dla każdej capability, [zgłoś issue](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E) i opisz nam swój przypadek użycia.
 
-## Snapshoty inline
+## Snapshoty inline {#inline-snapshots}
 
 Podobnie możesz użyć `toMatchInlineSnapshot()`, aby przechowywać snapshot bezpośrednio w pliku testowym.
 
@@ -81,7 +81,7 @@ it('can take inline DOM snapshots', () => {
 
 Pozwala to zobaczyć oczekiwany wynik bezpośrednio, bez przeskakiwania między różnymi plikami.
 
-## Snapshoty wizualne
+## Snapshoty wizualne {#visual-snapshots}
 
 Tworzenie snapshotu DOM elementu może nie być najlepszym pomysłem, zwłaszcza jeśli struktura DOM jest zbyt duża i zawiera dynamiczne właściwości elementów. W takich przypadkach zaleca się korzystanie ze snapshotów wizualnych dla elementów.
 

@@ -12,7 +12,7 @@ description: "Настройте wdio.conf.ts и capabilities Appium для за
 Чтобы полностью разобраться в ограничениях, поддерживаемых командах и расширениях протокола, обратитесь к официальному репозиторию инструмента: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### Настройка capabilities (Android и iOS)
+### Настройка capabilities (Android и iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### Важные замечания о путях к файлам (appium:app)
+### Важные замечания о путях к файлам (appium:app) {#important-observations-on-file-paths-appium}
 
 Указание пути к бинарному файлу приложения (`.apk` для Android, `.app` или `.ipa` для iOS) в свойстве `appium:app` требует особого внимания в зависимости от операционной системы и целевого окружения:
 

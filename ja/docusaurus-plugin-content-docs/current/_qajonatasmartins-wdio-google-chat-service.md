@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 テスト結果をGoogleチャットスペースに通知/メッセージとして送信するためのWebdriverioライブラリです。
 
-## インストール
+## インストール {#installation}
 
 `npm install wdio-google-chat-service --save-dev`
 
@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 
 `yarn add wdio-google-chat-service`
 
-## 設定
+## 設定 {#settings}
 
 まず、wdio設定ファイル`wdio.conf.js`にサービスをインポートします
 
@@ -40,7 +40,7 @@ services: [[GoogleChatService, {
 ],
 ```
 
-## Googleチャットのwebhookの取得方法
+## Googleチャットのwebhookの取得方法 {#getting-google-chat-webhook}
 
 注意：Googleチャットのwebhookはビジネスアカウントでのみ利用可能です。個人アカウントを使用している場合、webhook機能はご利用いただけません。
 
@@ -50,12 +50,12 @@ services: [[GoogleChatService, {
 4. 新しいwebhookを追加するか、表示されているwebhook URLをコピー
 5. webhookのURLを上記の例のように、サービス内の'webhookUrl'オプションに貼り付けます。
 
-## 機能
+## 機能 {#features}
 
 - mochaランナーのサポート
 - エラー詳細
 - テスト失敗の場合にのみ通知を送信
 
-## 結果
+## 結果 {#results}
 
 ![テスト合格と失敗](https://github.com/qajonatasmartins/wdio-google-chat-service/blob/main/./img/testPassAndFail.png)

@@ -14,7 +14,7 @@ TestLens 在 DevTools UI 与测试源文件之间提供智能代码导航。点�
 
 UI 与代码之间的这种无缝连接，使你在排查测试失败时无需手动搜索代码，从而加快调试速度。
 
-## 演示
+## 演示 {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

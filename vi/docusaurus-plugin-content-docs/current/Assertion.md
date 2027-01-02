@@ -21,11 +21,11 @@ await expect(selectOptions).toHaveChildren({ gte: 1 })
 
 Để xem danh sách đầy đủ, hãy xem [tài liệu API expect](/docs/api/expect-webdriverio).
 
-## Khẳng định mềm (Soft Assertions)
+## Khẳng định mềm (Soft Assertions) {#soft-assertions}
 
 WebdriverIO bao gồm các khẳng định mềm theo mặc định từ expect-webdriver(5.2.0). Khẳng định mềm cho phép các bài kiểm tra của bạn tiếp tục thực thi ngay cả khi một khẳng định thất bại. Tất cả các lỗi được thu thập và báo cáo vào cuối bài kiểm tra.
 
-### Cách sử dụng
+### Cách sử dụng {#usage}
 
 ```js
 // These won't throw immediately if they fail
@@ -36,13 +36,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Di chuyển từ Chai
+## Di chuyển từ Chai {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) và [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) có thể tồn tại song song, và với một số điều chỉnh nhỏ, việc chuyển đổi sang expect-webdriverio có thể được thực hiện một cách suôn sẻ. Nếu bạn đã nâng cấp lên WebdriverIO v6 thì theo mặc định bạn sẽ có quyền truy cập vào tất cả các khẳng định từ `expect-webdriverio` ngay từ đầu. Điều này có nghĩa là ở bất cứ đâu bạn sử dụng `expect` thì bạn sẽ gọi một khẳng định `expect-webdriverio`. Điều đó chỉ xảy ra khi bạn không đặt [`injectGlobals`](/docs/configuration#injectglobals) thành `false` hoặc không ghi đè rõ ràng biến `expect` toàn cục để sử dụng Chai. Trong trường hợp này, bạn sẽ không có quyền truy cập vào bất kỳ khẳng định expect-webdriverio nào mà không nhập gói expect-webdriverio một cách rõ ràng ở nơi bạn cần.
 
 Hướng dẫn này sẽ hiển thị các ví dụ về cách di chuyển từ Chai nếu nó đã bị ghi đè cục bộ và cách di chuyển từ Chai nếu nó đã bị ghi đè toàn cục.
 
-### Cục bộ
+### Cục bộ {#local}
 
 Giả sử Chai đã được nhập một cách rõ ràng trong một tệp, ví dụ:
 
@@ -91,7 +91,7 @@ describe('Other element', () => {
 })
 ```
 
-### Toàn cục
+### Toàn cục {#global}
 
 Giả sử `expect` đã bị ghi đè toàn cục để sử dụng Chai. Để sử dụng các khẳng định expect-webdriverio, chúng ta cần đặt một biến toàn cục trong hook "before", ví dụ:
 

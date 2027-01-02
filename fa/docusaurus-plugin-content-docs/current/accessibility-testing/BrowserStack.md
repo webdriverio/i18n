@@ -8,7 +8,7 @@ description: "اسکن‌های خودکار دسترسی‌پذیری را به
 
 شما می‌توانید به‌راحتی تست‌های دسترسی‌پذیری را با استفاده از [قابلیت تست‌های خودکار در BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) در مجموعه تست‌های WebdriverIO خود ادغام کنید.
 
-## مزایای تست‌های خودکار در BrowserStack Accessibility Testing
+## مزایای تست‌های خودکار در BrowserStack Accessibility Testing {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 برای استفاده از تست‌های خودکار در BrowserStack Accessibility Testing، تست‌های شما باید روی BrowserStack Automate اجرا شوند.
 
@@ -19,7 +19,7 @@ description: "اسکن‌های خودکار دسترسی‌پذیری را به
 * برای تست دسترسی‌پذیری به هیچ نگهداری اضافی نیاز ندارد.
 * روندهای تاریخی را درک کنید و بینش‌هایی درباره موارد تست به دست آورید.
 
-## شروع کار با BrowserStack Accessibility Testing
+## شروع کار با BrowserStack Accessibility Testing {#get-started-with-browserstack-accessibility-testing}
 
 برای ادغام مجموعه تست‌های WebdriverIO خود با BrowserStack Accessibility Testing، این مراحل را دنبال کنید:
 

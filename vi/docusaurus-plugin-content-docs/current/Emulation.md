@@ -23,7 +23,7 @@ Một trình duyệt không triển khai một lệnh sẽ từ chối lời g�
 
 `emulate` trả về một hàm dùng để xóa phạm vi đó. [`browser.restore()`](/docs/api/browser/restore) xóa mọi phạm vi đang hoạt động, hoặc các phạm vi bạn liệt kê.
 
-## Geolocation
+## Geolocation {#geolocation}
 
 Thay đổi vị trí địa lý của trình duyệt sang một khu vực cụ thể, ví dụ:
 
@@ -48,7 +48,7 @@ Cách này sử dụng ngăn xếp geolocation của trình duyệt, bao gồm `
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Color Scheme và các tính năng media khác
+## Color Scheme và các tính năng media khác {#color-scheme-and-other-media-features}
 
 Thay đổi tính năng media `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` là một lệnh khác. Nó thiết lập chủ đề forced-colors (`'light'` hoặc `'dark'`), không phải tính năng media `forced-colors`. Tính năng media đó vẫn nằm trong `media` dưới dạng `forcedColors: 'none' | 'active'`.
 
-## User Agent
+## User Agent {#user-agent}
 
 Thay đổi user agent của trình duyệt bằng cách:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Đây là cơ chế ghi đè user-agent của trình duyệt. Nó không phải là thuộc tính `navigator.userAgent` được vá lại. Các nhà phát triển trình duyệt đang dần loại bỏ User Agent.
 
-## Trạng thái trực tuyến
+## Trạng thái trực tuyến {#online-state}
 
 Chuyển browsing context sang chế độ ngoại tuyến:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` gửi `emulation.setNetworkConditions` với `{ type: 'offline' }`. Fetch, WebSocket và WebTransport sẽ thất bại, và [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) cũng thay đổi theo. `true`, và việc khôi phục phạm vi, sẽ xóa điều kiện này. Thông lượng và độ trễ vẫn thuộc về [`throttleNetwork`](/docs/api/browser/throttleNetwork). Điều kiện mạng của BiDi chỉ hỗ trợ chế độ ngoại tuyến.
 
-## Ngôn ngữ, múi giờ và cảm ứng
+## Ngôn ngữ, múi giờ và cảm ứng {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` là một thẻ BCP 47. `timezone` là một tên IANA hoặc một độ lệch như `+02:00`. `touch` là `maxTouchPoints` và phải là số nguyên `>= 1`. Khôi phục `touch` sẽ xóa việc ghi đè. Nó không thể đặt giá trị `0`.
 
-## Màn hình, hướng và bố cục
+## Màn hình, hướng và bố cục {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` chỉ chấp nhận `true`. Giá trị theo đặc tả là `true | null`, vì vậy không có `false`. Khôi phục sẽ xóa nó. `textLayout` chỉ chấp nhận `'mobile'`. `scripting` chỉ có thể bị vô hiệu hóa. Đặc tả không thể buộc bật scripting. `scrollbar` là `'classic'` hoặc `'overlay'`.
 
-## Clock
+## Clock {#clock}
 
 Bạn có thể sửa đổi đồng hồ hệ thống của trình duyệt bằng lệnh [`emulate`](/docs/emulation). Nó ghi đè các hàm toàn cục gốc liên quan đến thời gian, cho phép điều khiển chúng một cách đồng bộ thông qua `clock.tick()` hoặc đối tượng clock được trả về. Điều này bao gồm việc điều khiển:
 
@@ -132,7 +132,7 @@ Bạn có thể sửa đổi đồng hồ hệ thống của trình duyệt bằ
 
 Đồng hồ bắt đầu tại unix epoch (timestamp bằng 0). Điều này có nghĩa là khi bạn khởi tạo new Date trong ứng dụng, nó sẽ có thời gian là ngày 1 tháng 1 năm 1970 nếu bạn không truyền bất kỳ tùy chọn nào khác cho lệnh `emulate`.
 
-##### Ví dụ
+##### Ví dụ {#example}
 
 Khi gọi `browser.emulate('clock', { ... })`, nó sẽ ngay lập tức ghi đè các hàm toàn cục cho trang hiện tại cũng như tất cả các trang tiếp theo, ví dụ:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Thiết bị
+## Thiết bị {#device}
 
 Lệnh `emulate` cũng hỗ trợ giả lập một thiết bị di động hoặc máy tính để bàn cụ thể. Tuyệt đối không nên sử dụng tính năng này để kiểm thử trên thiết bị di động vì engine của trình duyệt máy tính để bàn khác với engine trên thiết bị di động. Chỉ nên sử dụng tính năng này nếu ứng dụng của bạn có hành vi cụ thể cho các kích thước viewport nhỏ hơn.
 

@@ -6,7 +6,7 @@ description: "Découvrez pourquoi un test WebdriverIO échoue, sur votre machine
 
 Un test WebdriverIO qui échoue vous indique quelle commande ou assertion a échoué, mais pas à quoi ressemblait la page, quelle requête a échoué ni ce que la console du navigateur affichait à ce moment-là. [WebdriverIO DevTools](/docs/devtools) enregistre tout cela pour chaque commande. Utilisez le **mode live** pour observer un test qui échoue, inspecter chaque étape et le relancer sur votre machine, et le **mode trace** pour conserver un fichier rejouable de chaque échec en CI. Il fonctionne avec Mocha, Jasmine et Cucumber, dans les navigateurs desktop et mobiles ainsi que dans les applications Appium. Une application native n'a ni page ni console de navigateur ; DevTools y enregistre donc plutôt la capture d'écran et l'arborescence des éléments de chaque étape ; voir [Tests mobiles](/docs/devtools/mobile).
 
-## Configurer DevTools
+## Configurer DevTools {#set-up-devtools}
 
 Installez le service :
 
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
 
 Le service nécessite Node.js 22.23.4+, 24.22.1+ ou 26.15.1+ et une session de navigateur avec WebDriver BiDi (Chrome 114+, Firefox 130+), que WebdriverIO active automatiquement. Toutes les options se trouvent sur la page [WebdriverIO DevTools](/docs/devtools/wdio).
 
-## Déboguer un test qui échoue sur votre machine
+## Déboguer un test qui échoue sur votre machine {#debug-a-failing-test-on-your-machine}
 
 Exécutez la spec qui échoue :
 
@@ -50,7 +50,7 @@ Le tableau de bord DevTools s'ouvre dans une nouvelle fenêtre de navigateur et 
 
 Pour plutôt vous arrêter à un point du test et essayer des commandes manuellement, utilisez [`browser.debug()`](/docs/debugging#the-debug-command).
 
-## Déboguer un test qui réussit en local mais échoue en CI
+## Déboguer un test qui réussit en local mais échoue en CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 La CI n'a pas d'écran sur lequel ouvrir un tableau de bord, enregistrez donc plutôt une trace. Passez en mode trace uniquement en CI, et ne conservez que les tests qui ont échoué :
 
@@ -99,7 +99,7 @@ Le [lecteur de traces](/docs/devtools/trace-player) liste chaque test avec son r
 
 Par défaut, les traces masquent les champs de mot de passe ainsi que les en-têtes `Authorization`, `Cookie` et `Set-Cookie`. Ajoutez l'option [`secrets`](/docs/devtools/dashboard#secret-redaction) pour d'autres valeurs, comme des jetons d'API, avant de partager une trace.
 
-## Déboguer un test instable
+## Déboguer un test instable {#debug-a-flaky-test}
 
 Un test instable échoue lors d'une exécution et réussit lors de la suivante. Comparez les deux exécutions plutôt que de lire deux journaux côte à côte.
 
@@ -124,17 +124,17 @@ export const config: WebdriverIO.Config = {
 
 Chaque tentative écrit son propre dossier, par exemple `test-results/login_e2e-logs-in-chrome/trace.zip` pour la première tentative et `test-results/login_e2e-logs-in-chrome-retry1/trace.zip` pour la relance, ce qui vous permet d'ouvrir la tentative en échec à côté de celle qui a réussi. Les relances définies avec `specFileRetries` s'exécutent dans un nouveau worker et ne sont pas suivies comme des relances ; utilisez les relances propres au framework (`mochaOpts.retries` ou `cucumberOpts.retry`). Les autres politiques sont listées dans [Rétention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
 
-## Confier un échec à un agent de code
+## Confier un échec à un agent de code {#hand-a-failure-to-a-coding-agent}
 
 Chaque trace contient `transcript.md`, un résumé Markdown des commandes du test avec leurs sélecteurs, valeurs et erreurs. Indiquez à votre agent le dossier du test en échec et demandez-lui de lire d'abord `transcript.md`, ou cliquez sur **Copy** dans l'onglet **Transcript** du lecteur pour coller la transcription et les erreurs dans une conversation. Définissez `traceFormat: 'ndjson-directory'` pour écrire la trace sous forme de fichiers bruts que l'agent peut lire sans décompression. [Agents IA](/docs/ai-agents) couvre le reste de cette configuration.
 
-## Dépannage
+## Dépannage {#troubleshooting}
 
 **`test-results/` est vide après une exécution en échec.** Vérifiez que le job s'exécute avec `CI` défini, afin que la configuration ci-dessus choisisse le mode trace, et recherchez la ligne `DevTools trace saved to` dans la sortie. Avec `tracePolicy: 'retain-on-failure'`, un test qui a échoué puis réussi lors d'une relance est considéré comme réussi et n'est pas conservé ; utilisez `'retain-on-failure-and-retries'` pour le conserver.
 
 **L'onglet Network est vide pour une application native.** Une application native n'a pas de page depuis laquelle lire les requêtes, et Appium ne fournit pas WebDriver BiDi. Capturez le trafic de l'application avec le plugin appium-interceptor, qui fonctionne sur Android avec Appium 3, comme décrit dans [Réseau des applications natives](/docs/devtools/mobile#native-app-network). Pour les sessions Appium, définissez également `'wdio:enforceWebDriverClassic': true` dans le bloc de capacités.
 
-## Étapes suivantes
+## Étapes suivantes {#next-steps}
 
 - [Mode trace](/docs/devtools/wdio/trace-mode) : toutes les options de trace, notamment la granularité, la rétention, les captures d'écran et la vidéo.
 - [Lecteur de traces](/docs/devtools/trace-player) : les onglets du lecteur, les raccourcis clavier et les liens partageables.

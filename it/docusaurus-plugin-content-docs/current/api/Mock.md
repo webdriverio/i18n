@@ -16,13 +16,13 @@ test automatizzati nel cloud. Scopri di più nella sezione [Protocolli di Automa
 
 Puoi leggere di più sul mocking di richieste e risposte in WebdriverIO nella nostra guida [Mock e Spy](/docs/mocksandspies).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Su un browser [multi-remote](/docs/multiremote), [`browser.mock()`](/docs/api/browser/mock) restituisce un `MultiRemoteMock` invece di questo oggetto. `instances` elenca i nomi dei browser, e `getInstance(name)` restituisce il `Mock` per quel browser. `respond()`, `restore()` e gli altri metodi elencati di seguito vengono eseguiti su ogni istanza. `calls` rimane sul mock di ciascuna istanza: `mock.getInstance('myChromeBrowser').calls`.
 
 `getInstance` genera l'errore `Multi-remote object has no instance named "<name>"` quando `name` non è uno degli `instances`.
 
-## Proprietà
+## Proprietà {#properties}
 
 Un oggetto mock contiene le seguenti proprietà:
 
@@ -33,7 +33,7 @@ Un oggetto mock contiene le seguenti proprietà:
 | `browser` | `Object` | L'[Oggetto Browser](/docs/api/browser) utilizzato per ottenere l'oggetto mock. |
 | `calls` | `Object[]` | Informazioni sulle richieste del browser corrispondenti, contenenti proprietà come `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` e `body` |
 
-## Metodi
+## Metodi {#methods}
 
 Gli oggetti mock forniscono vari comandi, elencati nella sezione `mock`, che consentono agli utenti di modificare il comportamento della richiesta o della risposta.
 
@@ -47,13 +47,13 @@ Gli oggetti mock forniscono vari comandi, elencati nella sezione `mock`, che con
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## Eventi
+## Eventi {#events}
 
 L'oggetto mock è un EventEmitter e vengono emessi alcuni eventi per i tuoi casi d'uso.
 
 Ecco un elenco degli eventi.
 
-### `request`
+### `request` {#request}
 
 Questo evento viene emesso quando viene avviata una richiesta di rete che corrisponde ai pattern del mock. La richiesta viene passata nel callback dell'evento.
 
@@ -67,7 +67,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 Questo evento viene emesso quando la risposta di rete viene sovrascritta con [`respond`](/docs/api/mock/respond) o [`respondOnce`](/docs/api/mock/respondOnce). La risposta viene passata nel callback dell'evento.
 
@@ -81,7 +81,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 Questo evento viene emesso quando la richiesta di rete viene interrotta con [`abort`](/docs/api/mock/abort) o [`abortOnce`](/docs/api/mock/abortOnce). Il fallimento viene passato nel callback dell'evento.
 
@@ -93,7 +93,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 Questo evento viene emesso quando viene aggiunta una nuova corrispondenza, prima di `continue` o `overwrite`. La corrispondenza viene passata nel callback dell'evento.
 
@@ -117,11 +117,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 Questo evento viene emesso quando la risposta di rete non è stata né sovrascritta né interrotta, o se la risposta era già stata inviata da un altro mock. `requestId` viene passato nel callback dell'evento.
 
-## Quale mock risponde a una richiesta
+## Quale mock risponde a una richiesta {#which-mock-answers-a-request}
 
 Più mock possono corrispondere a una stessa richiesta. In ogni fase della richiesta (prima che la richiesta venga inviata e quando inizia la risposta), un solo mock agisce su di essa, in questo ordine:
 
@@ -143,7 +143,7 @@ Se una funzione di filtro o un handler dell'evento `request` di un mock corrispo
 
 Questo ordine si applica ai mock di un singolo oggetto browser. Due client `attach()` della stessa sessione non lo condividono: un mock di un client non cede il passo a un mock dell'altro client. Tuttavia, un `browser.mock()` con la stessa definizione di URL su un client sostituisce il mock dell'altro client, perché entrambi i client utilizzano la stessa sessione.
 
-## Esempi
+## Esempi {#examples}
 
 Ottenere il numero di richieste in sospeso:
 

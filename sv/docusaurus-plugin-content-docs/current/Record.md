@@ -6,13 +6,13 @@ description: "Spela in användarflöden med Chrome DevTools Recorder och exporte
 
 Chrome DevTools har en _Recorder_-panel som låter användare spela in och spela upp automatiserade steg i Chrome. Dessa steg kan [exporteras till WebdriverIO-tester med ett tillägg](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en), vilket gör det mycket enkelt att skriva tester.
 
-## Vad är Chrome DevTools Recorder
+## Vad är Chrome DevTools Recorder {#what-is-chrome-devtools-recorder}
 
 [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) är ett verktyg som låter dig spela in och spela upp teståtgärder direkt i webbläsaren och även exportera dem som JSON (eller exportera dem som e2e-tester), samt mäta testprestanda.
 
 Verktyget är enkelt, och eftersom det är inbyggt i webbläsaren har vi fördelen att inte behöva byta kontext eller hantera något tredjepartsverktyg.
 
-## Hur man spelar in ett test med Chrome DevTools Recorder
+## Hur man spelar in ett test med Chrome DevTools Recorder {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 Om du har den senaste versionen av Chrome har du redan Recorder installerad och tillgänglig. Öppna bara valfri webbplats, högerklicka och välj _"Inspektera"_. I DevTools kan du öppna Recorder genom att trycka på `CMD/Control` + `Shift` + `p` och skriva _"Show Recorder"_.
 
@@ -31,7 +31,7 @@ Alternativet _"Export as a WebdriverIO Test Script"_ är endast tillgängligt om
 
 Det var allt!
 
-## Exportera inspelning
+## Exportera inspelning {#export-recording}
 
 Om du exporterade flödet som ett WebdriverIO-testskript bör det ladda ner ett skript som du kan kopiera och klistra in i din testsvit. Till exempel ser inspelningen ovan ut så här:
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 Se till att du går igenom några av lokaliserarna och ersätter dem med mer robusta [selektortyper](/docs/selectors) om det behövs. Du kan också exportera flödet som en JSON-fil och använda paketet [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) för att omvandla det till ett faktiskt testskript.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 Du kan använda detta flöde för att enkelt skapa tester för dina applikationer. Chrome DevTools Recorder har flera ytterligare funktioner, t.ex.:
 

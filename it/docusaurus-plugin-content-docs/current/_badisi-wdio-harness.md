@@ -32,7 +32,7 @@ custom_edit_url: https://github.com/Badisi/wdio-harness/edit/main/README.md
 
 <hr/>
 
-#### Test harness dei componenti
+#### Test harness dei componenti {#component-test-harnesses}
 
 > Un test harness di componente è una classe che consente a un test di interagire con un componente tramite un'API supportata. L'API di ciascun harness interagisce con un componente nello stesso modo in cui lo farebbe un utente. Utilizzando l'API dell'harness, un test si isola contro gli aggiornamenti delle parti interne di un componente, come la modifica della sua struttura DOM. L'idea dei test harness dei componenti deriva dal pattern [PageObject](https://martinfowler.com/bliki/PageObject.html) comunemente utilizzato per i test di integrazione.
 
@@ -40,7 +40,7 @@ custom_edit_url: https://github.com/Badisi/wdio-harness/edit/main/README.md
 
 <hr/>
 
-## Installazione
+## Installazione {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -51,7 +51,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## Utilizzo
+## Utilizzo {#usage}
 
 __Metodi__
 
@@ -91,20 +91,20 @@ describe('Angular Material Harness', () => {
 Altri esempi [qui][examples].
 
 
-## Sviluppo
+## Sviluppo {#development}
 
 Vedi la [documentazione per sviluppatori][developer].
 
 
-## Contribuire
+## Contribuire {#contributing}
 
-#### > Vuoi Aiutare?
+#### > Vuoi Aiutare? {#-want-to-help-}
 
 Vuoi segnalare un bug, contribuire con del codice o migliorare la documentazione? Eccellente!
 
 Ma per favore leggi prima le linee guida per [contribuire][contributing], e informati sul processo di invio, le regole di codifica e altro ancora.
 
-#### > Codice di Condotta
+#### > Codice di Condotta {#-code-of-conduct}
 
 Si prega di leggere e seguire il [Codice di Condotta][codeofconduct] e aiutami a mantenere questo progetto aperto e inclusivo.
 

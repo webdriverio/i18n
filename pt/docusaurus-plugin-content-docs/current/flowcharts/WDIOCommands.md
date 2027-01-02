@@ -5,7 +5,7 @@ description: "Acompanhe fluxogramas que mostram como os comandos run, repl, inst
 ---
 Este fluxograma fornece uma visão geral de alto nível dos comandos run, repl, config e install do @wdio/cli.
 
-## Analisar os argumentos da CLI
+## Analisar os argumentos da CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## O comando `run`
+## O comando `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Os comandos `repl`, `install` e `config`
+## Os comandos `repl`, `install` e `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

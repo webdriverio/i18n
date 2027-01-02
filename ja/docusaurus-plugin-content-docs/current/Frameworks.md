@@ -17,7 +17,7 @@ WebdriverIOをテストフレームワークと統合すると、スペックフ
 また、WebdriverIOはSeleniumセッションの生成と終了も処理するため、
 自分で行う必要はありません。
 
-## Mochaの使用
+## Mochaの使用 {#using-mocha}
 
 まず、NPMからアダプターパッケージをインストールします：
 
@@ -59,7 +59,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Mochaオプション
+### Mochaオプション {#mocha-options}
 
 以下のオプションを`wdio.conf.js`に適用して、Mocha環境を設定できます。__注意:__ すべてのMochaオプションがサポートされているわけではありません。`parallel`は引き続きMocha独自のワーカープールに属するため、ここではエラーになります。WDIOテストランナーはすでにケイパビリティとワーカーをまたいでスペックを並列実行しています。1つのスペックファイル内のテストを同時に実行するには、[`parallelMode`](#parallelmode)を使用してください。また、Mocha 12のCLIはyargsからNodeの`util.parseArgs`に移行しましたが、これは`mocha`を直接呼び出す場合にのみ影響し、`wdio`経由で渡される`mochaOpts`には影響しません。これらのフレームワークオプションは、次のように引数として渡すことができます：
 
@@ -79,7 +79,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 以下のMochaオプションがサポートされています：
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -215,7 +215,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-## Jasmineの使用
+## Jasmineの使用 {#using-jasmine}
 
 まず、NPMからアダプターパッケージをインストールします：
 
@@ -225,7 +225,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 次に、設定ファイルで`jasmineOpts`プロパティを設定することで、Jasmine環境を構成できます。すべてのオプションの一覧は[Jasmineプロジェクトのウェブサイト](https://jasmine.github.io/api/edge/Configuration.html)で確認できます。
 
-### Jasmineオプション
+### Jasmineオプション {#jasmine-options}
 
 以下のオプションを`wdio.conf.js`の`jasmineOpts`プロパティに適用して、Jasmine環境を設定できます。これらの設定オプションの詳細については、[Jasmineのドキュメント](https://jasmine.github.io/api/edge/Configuration)を参照してください。これらのフレームワークオプションは、次のように引数として渡すことができます：
 
@@ -245,7 +245,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 以下のJasmineオプションがサポートされています：
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ Jasmineの操作に対するデフォルトのタイムアウト間隔です。
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ Jasmineのスペックより前に読み込む、spec_dirからの相対ファ�
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ trueの場合、一致するテストを反転し、`grep`で使用された式�
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ trueの場合、一致するテストを反転し、`grep`で使用された式�
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ trueの場合、一致するテストを反転し、`grep`で使用された式�
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -349,7 +349,7 @@ trueの場合、一致するテストを反転し、`grep`で使用された式�
 
 </Option>
 
-### アサーション
+### アサーション {#assertions}
 
 Jasmineでは、グローバルな`expect`がJasmineのマッチャーと[WebdriverIOのマッチャー](/docs/api/expect-webdriverio)を組み合わせたものになります：
 
@@ -380,7 +380,7 @@ Jasmineでは、`expect`のJest部分は利用できません：`toStrictEqual`�
 
 TypeScriptの場合は、`types`に`jasmine`を追加してください。[TypeScriptのセットアップ](/docs/typescript)を参照してください。
 
-## Cucumberの使用
+## Cucumberの使用 {#using-cucumber}
 
 まず、NPMからアダプターパッケージをインストールします：
 
@@ -394,7 +394,7 @@ Cucumberのオプションは、設定ファイルの`cucumberOpts`で指定で�
 
 Cucumberをすぐに使い始めるには、[`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate)プロジェクトをご覧ください。始めるのに必要なすべてのステップ定義が含まれており、すぐにフィーチャーファイルを書き始めることができます。
 
-### Cucumberオプション
+### Cucumberオプション {#cucumber-options}
 
 以下のオプションを`wdio.conf.js`の`cucumberOpts`プロパティに適用して、Cucumber環境を設定できます：
 
@@ -413,7 +413,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ cucumberOpts: {
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ cucumberOpts: {
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ cucumberOpts: {
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ cucumberOpts: {
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ cucumberOpts: {
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ cucumberOpts: {
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ WebdriverIOは主に、ファイルに出力を書き込む[フォーマッタ�
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ WebdriverIOは主に、ファイルに出力を書き込む[フォーマッタ�
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ WebdriverIOは主に、ファイルに出力を書き込む[フォーマッタ�
 </Option>
 ***これは@wdio/cucumber-framework固有のオプションであり、cucumber-js自体では認識されないことに注意してください***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ WebdriverIOは主に、ファイルに出力を書き込む[フォーマッタ�
 </Option>
 ***これは@wdio/cucumber-framework固有のオプションであり、cucumber-js自体では認識されないことに注意してください***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ WebdriverIOは主に、ファイルに出力を書き込む[フォーマッタ�
 </Option>
 ***これは@wdio/cucumber-framework固有のオプションであり、cucumber-js自体では認識されないことに注意してください***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ WebdriverIOは主に、ファイルに出力を書き込む[フォーマッタ�
 </Option>
 Cucumberは次の順序で値をマージします：Cucumberのデフォルト、次にプロファイルまたは設定ファイル（[`file`](#file)がない場合は、作業フォルダ内のCucumberのデフォルトファイル、例：`cucumber.js`）、そして`cucumberOpts`です。つまり、`cucumberOpts`の値はプロファイルより優先され、プロファイルの値はCucumberのデフォルトより優先されます。両方の`tags`と`retryTagFilter`は`and`で結合され、リスト（例：`require`、`import`、`name`）は合算されます。プロファイルの`require`または`import`に指定されたフォルダは読み込まれません（globを使用してください）。プロファイルまたは設定ファイルの`paths`、`requireModule`、`loader`は使用されません：フィーチャーファイルは`specs`から、モジュールは`cucumberOpts.requireModule`から取得され、ワーカーは警告をログに出力します。プロファイルの`parallel`と`shard`も使用されません（ワーカーはWebdriverIOが実行します）。また、プロファイルで`publish`を有効にすることはできません：`cucumberOpts`で設定してください。
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ Cucumberは次の順序で値をマージします：Cucumberのデフォルト�
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ Cucumberは次の順序で値をマージします：Cucumberのデフォルト�
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ Worldのパラメーターで、`this.parameters`として利用できます。
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ Worldのパラメーターで、`this.parameters`として利用できます。
 </Option>
 ***これは@wdio/cucumber-framework固有のオプションであり、cucumber-js自体では認識されないことに注意してください***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ Worldのパラメーターで、`this.parameters`として利用できます。
 </Option>
 ***これは@wdio/cucumber-framework固有のオプションであり、cucumber-js自体では認識されないことに注意してください***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -653,7 +653,7 @@ Worldのパラメーターで、`this.parameters`として利用できます。
 </Option>
 ***これは@wdio/cucumber-framework固有のオプションであり、cucumber-js自体では認識されないことに注意してください***<br/>
 
-### Cucumberでのテストのスキップ
+### Cucumberでのテストのスキップ {#skipping-tests-in-cucumber}
 
 `cucumberOpts`で利用できる通常のCucumberのテストフィルタリング機能を使ってテストをスキップする場合、ケイパビリティで設定されたすべてのブラウザとデバイスに対してスキップされることに注意してください。不要な場合にセッションを開始せずに、特定のケイパビリティの組み合わせに対してのみシナリオをスキップできるように、WebdriverIOはCucumber向けに次の特別なタグ構文を提供しています：
 
@@ -670,7 +670,7 @@ Worldのパラメーターで、`this.parameters`として利用できます。
 - `@skip(browserName=["chrome","firefox"])`：タグ付けされた項目は、ChromeとFirefoxの両方のブラウザでスキップされます。
 - `@skip(browserName=/i.*explorer/)`：正規表現に一致するブラウザのケイパビリティ（`iexplorer`、`internet explorer`、`internet-explorer`など）はスキップされます。
 
-### ステップ定義ヘルパーのインポート
+### ステップ定義ヘルパーのインポート {#import-step-definition-helper}
 
 `Given`、`When`、`Then`などのステップ定義ヘルパーやフックを使用するには、次のように`@cucumber/cucumber`からインポートする必要があります：
 
@@ -686,7 +686,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 これにより、WebdriverIOフレームワーク内で正しいヘルパーを使用でき、他の種類のテストでは独立したバージョンのCucumberを使用できます。
 
-### レポートの公開
+### レポートの公開 {#publishing-report}
 
 Cucumberには、テスト実行レポートを`https://reports.cucumber.io/`に公開する機能があり、`cucumberOpts`の`publish`フラグを設定するか、`CUCUMBER_PUBLISH_TOKEN`環境変数を設定することで制御できます。しかし、テスト実行に`WebdriverIO`を使用する場合、この方法には制限があります。フィーチャーファイルごとに個別にレポートが更新されるため、統合されたレポートを確認するのが困難です。
 
@@ -721,7 +721,7 @@ export const config = {
 
 `./reports/`は`cucumber message`レポートが保存されるディレクトリであることに注意してください。
 
-## Vitestの使用
+## Vitestの使用 {#using-vitest}
 
 `@wdio/vitest-framework`は、[Vitest](https://vitest.dev/)の構文で書かれたスペックをWDIOテストランナーで実行します。VitestのAPI、特に[フィクスチャ](pageobjects#page-objects-as-fixtures)や`test.concurrent`を使いたい場合に使用してください。それ以外の場合は、Mochaがデフォルトの選択肢です。オプション、グローバル、フック、モック、スナップショット、リトライ、制限事項については[Vitestフレームワーク](vitest-framework)ガイドで説明しています。
 
@@ -766,7 +766,7 @@ WebdriverIOのテストスイート向けに、Serenity/JSは以下を提供し�
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### Serenity/JSのインストール
+### Serenity/JSのインストール {#installing-serenityjs}
 
 [既存のWebdriverIOプロジェクト](https://webdriver.io/docs/gettingstarted)にSerenity/JSを追加するには、NPMから以下のSerenity/JSモジュールをインストールします：
 
@@ -894,7 +894,7 @@ export const config = {
 - [Serenity/JS Mocha設定オプション](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [WebdriverIO設定ファイル](configurationfile)
 
-### Serenity BDDレポートとリビングドキュメントの生成
+### Serenity BDDレポートとリビングドキュメントの生成 {#producing-serenity-bdd-reports-and-living-documentation}
 
 [Serenity BDDレポートとリビングドキュメント](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports)は、[Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli)によって生成されます。
 これは[`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io)モジュールによってダウンロード・管理されるJavaプログラムです。
@@ -927,7 +927,7 @@ Serenity BDDレポートを生成するには、テストスイートで以下�
 - [`SerenityBDDReporter` APIドキュメント](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io)の設定例
 - [GitHub上のSerenity/JSのサンプル](https://github.com/serenity-js/serenity-js/tree/main/examples)
 
-### Serenity/JS Screenplay Pattern APIの使用
+### Serenity/JS Screenplay Pattern APIの使用 {#using-serenityjs-screenplay-pattern-apis}
 
 [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)は、高品質な自動受け入れテストを書くための革新的でユーザー中心のアプローチです。抽象化レイヤーを効果的に使用できるように導き、
 テストシナリオがドメインのビジネス用語を表現できるよう支援し、チームに良いテストとソフトウェアエンジニアリングの習慣を促します。

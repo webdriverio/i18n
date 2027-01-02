@@ -18,7 +18,7 @@ Ta usługa śledzi nieudane testy Mocha lub Jasmine oraz scenariusze Cucumber wy
 
 _UWAGA_: Użytkownicy frameworka Cucumber korzystający z WebdriverIO w wersji `5.x` i `6.x` powinni używać wersji `1.6.x`. Jeśli korzystasz z najnowszej głównej wersji `7.x`, użyj najnowszej wersji `1.7.x` tej usługi.
 
-## Re-run vs. Retry
+## Re-run vs. Retry {#re-run-vs-retry}
 
 Logika `retry` wbudowana w WebdriverIO dla Cucumber i Mocha/Jasmine jest pomocna w obsłudze niestabilnych kroków w Cucumber i Mocha/Jasmine. Ponowne próby w każdym frameworku mają swoje ograniczenia:
 * Cucumber: Nie bierze pod uwagę, że niektóre kroki mogą nie nadawać się do ponownego uruchomienia w środku testu. Dwukrotne uruchomienie kroku może zepsuć resztę scenariusza lub może nie być możliwe w kontekście testu.
@@ -33,7 +33,7 @@ Główne różnice `re-run`:
 
 Zaleca się poświęcenie czasu na ocenę dostępnych opcji. Rozwiązanie hybrydowe może być najlepszym rozwiązaniem zapewniającym najlepsze rzeczywiste i użyteczne wyniki testów.
 
-## Instalacja
+## Instalacja {#installation}
 
 Najłatwiejszym sposobem jest dodanie `wdio-rerun-service` do `devDependencies` w pliku `package.json`.
 
@@ -66,7 +66,7 @@ export.config = {
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj.](https://webdriver.io/docs/gettingstarted.html)
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Następujące opcje można dodać do pliku wdio.conf.js. Aby zdefiniować opcje dla usługi, musisz dodać usługę do listy `services` w następujący sposób:
 
@@ -84,7 +84,7 @@ export.config = {
 };
 ```
 
-### rerunDataDir
+### rerunDataDir {#rerundatadir}
 Katalog, w którym podczas wykonywania będą przechowywane wszystkie dane JSON ponownego uruchomienia.
 
 Typ: `String`
@@ -105,7 +105,7 @@ export.config = {
 }
 ```
 
-### rerunScriptPath
+### rerunScriptPath {#rerunscriptpath}
 Ścieżka do zapisu skryptu Bash ponownego uruchomienia.
 
 Typ: `String`
@@ -126,7 +126,7 @@ export.config = {
 }
 ```
 
-### ignoredTags
+### ignoredTags {#ignoredtags}
 (Tylko Cucumber) Zestaw tagów Cucumber do wykluczenia. Jeśli scenariusz zawiera tag, usługa ponownego uruchomienia pominie analizę.
 
 Typ: `Array`
@@ -147,7 +147,7 @@ export.config = {
 }
 ```
 
-### commandPrefix
+### commandPrefix {#commandprefix}
 Prefiks, który zostanie dodany do generowanego polecenia ponownego uruchomienia.
 
 Typ: `String`

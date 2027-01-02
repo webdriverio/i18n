@@ -18,7 +18,7 @@ description: "Καταχωρήστε προσαρμοσμένους matchers γ�
 
 :::
 
-## Προσαρμοσμένοι Matchers για τον Browser
+## Προσαρμοσμένοι Matchers για τον Browser {#custom-browser-matchers}
 
 Για να καταχωρήσετε έναν προσαρμοσμένο matcher για τον browser, καλέστε το `extend` στο αντικείμενο `expect` είτε απευθείας στο αρχείο spec σας είτε ως μέρος, για παράδειγμα, του hook `before` στο `wdio.conf.js` σας:
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## Προσαρμοσμένοι Matchers για Στοιχεία
+## Προσαρμοσμένοι Matchers για Στοιχεία {#custom-element-matchers}
 
 Όπως και οι προσαρμοσμένοι matchers για τον browser, οι matchers για στοιχεία δεν διαφέρουν. Ακολουθεί ένα παράδειγμα για το πώς να δημιουργήσετε έναν προσαρμοσμένο matcher για να ελέγξετε το aria-label ενός στοιχείου:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## Υποστήριξη TypeScript
+## Υποστήριξη TypeScript {#typescript-support}
 
 Αν χρησιμοποιείτε TypeScript, απαιτείται ένα ακόμη βήμα για να διασφαλίσετε την ασφάλεια τύπων (type safety) των προσαρμοσμένων matchers σας. Επεκτείνοντας το interface `Matcher` με τους προσαρμοσμένους matchers σας, όλα τα προβλήματα τύπων εξαφανίζονται:
 

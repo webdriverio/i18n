@@ -10,7 +10,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 Усі параметри порівняння можна використовувати під час створення екземпляра сервісу або для кожного окремого виклику `checkElement`, `checkScreen` і `checkFullPageScreen`. Якщо параметр методу має той самий ключ, що й параметр, заданий під час створення екземпляра сервісу, то параметр порівняння методу перевизначить значення параметра порівняння сервісу.
 :::
 
-## Візуальна чутливість
+## Візуальна чутливість {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 
 **Порядок «перемагає останній»:** якщо одночасно ввімкнено кілька прапорців `ignore*`, фактично застосовується лише один пресет у такому порядку (пізніший перемагає): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. У журнал записується попередження із зазначенням, який пресет переміг.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 **Використовуйте це, коли** сам колір може змінюватися (наприклад, UI з темами, зображення, що перефарбовуються залежно від середовища), але ви все одно хочете виявляти зміни макета або яскравості.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 **Використовуйте це, коли** рендеринг прозорості/непрозорості нестабільний (наприклад, накладання, напівпрозорі елементи), але фактичні кольори пікселів під ними мають значення.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 **Використовуйте це, щоб** усунути найпоширенішу причину нестабільності візуальних тестів: краї тексту та фігур, що рендеряться з дещо іншим згладжуванням на різних машинах/браузерах, хоча насправді нічого не змінилося.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 **Використовуйте це, коли** потрібен невеликий запас для незначного шуму рендерингу (артефакти стиснення на кшталт JPEG, незначне округлення кольорів) без пробачення згладжування.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 **Використовуйте це, коли** потрібне піксельно точне підтвердження того, що нічого не змінилося, наприклад, щоб перевірити, що виправлення не внесло жодної, навіть найменшої, регресії.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 Масштабує 2 зображення до однакового розміру перед виконанням порівняння. Наполегливо рекомендується ввімкнути `ignoreAntialiasing` і `ignoreAlpha`
 
 </Option>
-## Пряме керування pixelmatch
+## Пряме керування pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "Налаштуйте спосіб порівняння знімк�
 `compareOptions.pixelmatch` не має відповідника у v9 (ResembleJS). Це абсолютно новий спосіб безпосередньо керувати рушієм порівняння замість використання пресету `ignore*`.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 Повний опис семантики параметрів див. у [документації pixelmatch](https://github.com/mapbox/pixelmatch).
 
 </Option>
-## Приховування елементів на мобільних пристроях
+## Приховування елементів на мобільних пристроях {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 Автоматично приховує рядок стану та адресний рядок під час порівнянь. Це запобігає провалам через час, стан Wi-Fi або батареї.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 Автоматично приховує панель інструментів.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 Автоматично приховує бічну панель на iPad в альбомному режимі під час порівнянь. Це запобігає провалам через нативний компонент вкладок/приватного режиму/закладок.
 
 </Option>
-## Результати та звітування
+## Результати та звітування {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 Якщо true, повернений відсоток матиме вигляд `0.12345678`, за замовчуванням — `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ compareOptions: {
 Повертає всі дані порівняння, а не лише відсоток невідповідності
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ compareOptions: {
 Допустиме значення `misMatchPercentage`, яке запобігає збереженню зображень із відмінностями
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

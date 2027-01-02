@@ -13,7 +13,7 @@ Możesz modyfikować zegar systemowy przeglądarki za pomocą polecenia [`emulat
 
 Zegar startuje od początku ery uniksowej (znacznik czasu 0). Oznacza to, że kiedy tworzysz nowy obiekt Date w swojej aplikacji, będzie on miał czas 1 stycznia 1970 roku, jeśli nie przekażesz żadnych innych opcji do polecenia `emulate`.
 
-## Przykład
+## Przykład {#example}
 
 Gdy wywołujesz `browser.emulate('clock', { ... })`, natychmiast nadpisuje to globalne funkcje dla bieżącej strony, jak również dla wszystkich następnych stron, np.:
 

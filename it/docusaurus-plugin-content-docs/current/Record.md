@@ -6,13 +6,13 @@ description: "Registra i flussi utente con il Chrome DevTools Recorder ed esport
 
 Chrome DevTools dispone di un pannello _Recorder_ che consente agli utenti di registrare e riprodurre passaggi automatizzati all'interno di Chrome. Questi passaggi possono essere [esportati in test WebdriverIO con un'estensione](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en), rendendo la scrittura dei test molto semplice.
 
-## Cos'è Chrome DevTools Recorder
+## Cos'è Chrome DevTools Recorder {#what-is-chrome-devtools-recorder}
 
 Il [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) è uno strumento che consente di registrare e riprodurre azioni di test direttamente nel browser e anche di esportarle come JSON (o esportarle in test e2e), oltre a misurare le prestazioni dei test.
 
 Lo strumento è semplice e, poiché è integrato nel browser, abbiamo la comodità di non dover cambiare contesto o utilizzare strumenti di terze parti.
 
-## Come Registrare un Test con Chrome DevTools Recorder
+## Come Registrare un Test con Chrome DevTools Recorder {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 Se hai l'ultima versione di Chrome, avrai già il Recorder installato e disponibile. Basta aprire un qualsiasi sito web, fare clic con il tasto destro e selezionare _"Ispeziona"_. All'interno di DevTools puoi aprire il Recorder premendo `CMD/Control` + `Shift` + `p` e digitando _"Show Recorder"_.
 
@@ -31,7 +31,7 @@ L'opzione _"Export as a WebdriverIO Test Script"_ è disponibile solo se install
 
 Ecco fatto!
 
-## Esportare la Registrazione
+## Esportare la Registrazione {#export-recording}
 
 Se hai esportato il flusso come script di test WebdriverIO, dovrebbe essere scaricato uno script che puoi copiare e incollare nella tua suite di test. Ad esempio, la registrazione precedente appare come segue:
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 Assicurati di rivedere alcuni dei localizzatori e di sostituirli, se necessario, con [tipi di selettori](/docs/selectors) più robusti. Puoi anche esportare il flusso come file JSON e usare il pacchetto [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) per trasformarlo in un vero e proprio script di test.
 
-## Prossimi Passi
+## Prossimi Passi {#next-steps}
 
 Puoi usare questo flusso per creare facilmente test per le tue applicazioni. Il Chrome DevTools Recorder offre diverse funzionalità aggiuntive, ad esempio:
 

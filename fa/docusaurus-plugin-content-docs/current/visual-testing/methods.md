@@ -6,17 +6,17 @@ description: "از متدهای save و check سرویس بصری برای گر�
 
 متدهای زیر به آبجکت سراسری [`browser`](/docs/api/browser) در WebdriverIO اضافه می‌شوند.
 
-## متدهای ذخیره
+## متدهای ذخیره {#save-methods}
 
 :::info نکته
 از متدهای ذخیره فقط زمانی استفاده کنید که **نمی‌خواهید** صفحه‌ها را مقایسه کنید و فقط می‌خواهید از یک المنت یا صفحه اسکرین‌شات بگیرید.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 تصویری از یک المنت را ذخیره می‌کند.
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support}
 
 - مرورگرهای دسکتاپ
 - مرورگرهای موبایل
 - اپلیکیشن‌های هیبریدی موبایل
 - اپلیکیشن‌های نیتیو موبایل
 
-#### پارامترها
+#### پارامترها {#parameters}
 
 -   **`element`:**
     -   **اجباری:** بله
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های ذخیره](./method-options#save-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output}
 
 به صفحهٔ [خروجی تست](./test-output#savescreenelementfullpagescreen) مراجعه کنید.
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 تصویری از viewport را ذخیره می‌کند.
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support-1}
 
 - مرورگرهای دسکتاپ
 - مرورگرهای موبایل
 - اپلیکیشن‌های هیبریدی موبایل
 - اپلیکیشن‌های نیتیو موبایل
 
-#### پارامترها
+#### پارامترها {#parameters-1}
 -   **`tag`:**
     -   **اجباری:** بله
     -   **نوع:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های ذخیره](./method-options#save-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output-1}
 
 به صفحهٔ [خروجی تست](./test-output#savescreenelementfullpagescreen) مراجعه کنید.
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage-2}
 
 تصویری از کل صفحه را ذخیره می‌کند.
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support-2}
 
 - مرورگرهای دسکتاپ
 - مرورگرهای موبایل
 
-#### پارامترها
+#### پارامترها {#parameters-2}
 -   **`tag`:**
     -   **اجباری:** بله
     -   **نوع:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های ذخیره](./method-options#save-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output-2}
 
 به صفحهٔ [خروجی تست](./test-output#savescreenelementfullpagescreen) مراجعه کنید.
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 تصویری از کل صفحه به همراه خطوط و نقاط قابل پیمایش با Tab (tabbable) را ذخیره می‌کند.
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support-3}
 
 - مرورگرهای دسکتاپ
 
-#### پارامترها
+#### پارامترها {#parameters-3}
 -   **`tag`:**
     -   **اجباری:** بله
     -   **نوع:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های ذخیره](./method-options#save-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output-3}
 
 به صفحهٔ [خروجی تست](./test-output#savescreenelementfullpagescreen) مراجعه کنید.
 
-## متدهای بررسی
+## متدهای بررسی {#check-methods}
 
 :::info نکته
 هنگامی که متدهای `check` برای اولین بار استفاده می‌شوند، هشدار زیر را در لاگ‌ها مشاهده خواهید کرد. این بدان معناست که اگر می‌خواهید تصویر مبنای (baseline) خود را ایجاد کنید، نیازی به ترکیب متدهای `save` و `check` ندارید.
@@ -174,11 +174,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 تصویری از یک المنت را با یک تصویر مبنا مقایسه می‌کند.
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support-4}
 
 - مرورگرهای دسکتاپ
 - مرورگرهای موبایل
 - اپلیکیشن‌های هیبریدی موبایل
 - اپلیکیشن‌های نیتیو موبایل
 
-#### پارامترها
+#### پارامترها {#parameters-4}
 -   **`element`:**
     -   **اجباری:** بله
     -   **نوع:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های مقایسه/بررسی](./method-options#compare-check-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output-4}
 
 به صفحهٔ [خروجی تست](./test-output#checkscreenelementfullpagescreen) مراجعه کنید.
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 تصویری از viewport را با یک تصویر مبنا مقایسه می‌کند.
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support-5}
 
 - مرورگرهای دسکتاپ
 - مرورگرهای موبایل
 - اپلیکیشن‌های هیبریدی موبایل
 - اپلیکیشن‌های نیتیو موبایل
 
-#### پارامترها
+#### پارامترها {#parameters-5}
 -   **`tag`:**
     -   **اجباری:** بله
     -   **نوع:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های مقایسه/بررسی](./method-options#compare-check-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output-5}
 
 به صفحهٔ [خروجی تست](./test-output#checkscreenelementfullpagescreen) مراجعه کنید.
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 تصویری از کل صفحه را با یک تصویر مبنا مقایسه می‌کند.
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support-6}
 
 - مرورگرهای دسکتاپ
 - مرورگرهای موبایل
 
-#### پارامترها
+#### پارامترها {#parameters-6}
 -   **`tag`:**
     -   **اجباری:** بله
     -   **نوع:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های مقایسه/بررسی](./method-options#compare-check-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output-6}
 
 به صفحهٔ [خروجی تست](./test-output#checkscreenelementfullpagescreen) مراجعه کنید.
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 تصویری از کل صفحه به همراه خطوط و نقاط قابل پیمایش با Tab (tabbable) را با یک تصویر مبنا مقایسه می‌کند.
 
-#### نحوهٔ استفاده
+#### نحوهٔ استفاده {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### پشتیبانی
+#### پشتیبانی {#support-7}
 
 - مرورگرهای دسکتاپ
 
-#### پارامترها
+#### پارامترها {#parameters-7}
 -   **`tag`:**
     -   **اجباری:** بله
     -   **نوع:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **اجباری:** خیر
     -   **نوع:** آبجکتی از گزینه‌ها، به [گزینه‌های مقایسه/بررسی](./method-options#compare-check-options) مراجعه کنید
 
-#### خروجی:
+#### خروجی: {#output-7}
 
 به صفحهٔ [خروجی تست](./test-output#checkscreenelementfullpagescreen) مراجعه کنید.

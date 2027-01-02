@@ -28,7 +28,7 @@ import TabItem from '@theme/TabItem';
 
 Починаючи з VSCode v1.86 необхідно використовувати `webdriverio` v8.14 або новішої версії для встановлення Chromedriver без необхідності додаткової конфігурації. Якщо вам потрібно тестувати більш ранні версії VSCode, див. розділ [Налаштування Chromedriver](#chromedriver) нижче.
 
-## Встановлення
+## Встановлення {#installation}
 
 Щоб ініціювати новий проект WebdriverIO, виконайте:
 
@@ -42,7 +42,7 @@ npm create wdio ./
 
 Для отримання додаткової інформації про встановлення `WebdriverIO` перегляньте [документацію проекту](https://webdriver.io/docs/gettingstarted).
 
-## Приклад конфігурації
+## Приклад конфігурації {#example-configuration}
 
 Щоб використовувати сервіс, вам потрібно додати `vscode` до вашого списку сервісів, опціонально з об'єктом конфігурації. Це змусить WebdriverIO завантажити вказані бінарні файли VSCode і відповідну версію Chromedriver:
 
@@ -90,7 +90,7 @@ export const config = {
 
 _Примітка:_ при тестуванні веб-розширень ви можете вибирати лише між `stable` або `insiders` як `browserVersion`.
 
-### Налаштування TypeScript
+### Налаштування TypeScript {#typescript-setup}
 
 У вашому `tsconfig.json` переконайтеся, що ви додали `wdio-vscode-service` до списку типів:
 
@@ -111,7 +111,7 @@ _Примітка:_ при тестуванні веб-розширень ви �
 }
 ```
 
-## Використання
+## Використання {#usage}
 
 Ви можете використовувати метод `getWorkbench` для доступу до об'єктів сторінок для локаторів, що відповідають бажаній версії VSCode:
 
@@ -125,7 +125,7 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-### Доступ до API VSCode
+### Доступ до API VSCode {#accessing-vscode-apis}
 
 Якщо ви хочете виконати певну автоматизацію через [API VSCode](https://code.visualstudio.com/api/references/vscode-api), ви можете це зробити, виконуючи віддалені команди через власну команду `executeWorkbench`. Ця команда дозволяє віддалено виконувати код з вашого тесту в середовищі VSCode і надає вам доступ до API VSCode. Ви можете передавати довільні параметри у функцію, які потім будуть передані у функцію. Об'єкт `vscode` завжди буде переданий як перший аргумент, після якого йдуть зовнішні параметри функції. Зауважте, що ви не можете отримати доступ до змінних поза областю функції, оскільки зворотний виклик виконується віддалено. Ось приклад:
 
@@ -141,38 +141,38 @@ console.log(await notifs[0].getMessage()) // виведе: "I am an API call!"
 
 Для повної документації об'єктів сторінок перегляньте [документацію](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Ви можете знайти різні приклади використання в [наборі тестів цього проекту](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 За допомогою конфігурації сервісу ви можете керувати версією VSCode, а також користувацькими налаштуваннями для VSCode:
 
-### Опції сервісу
+### Опції сервісу {#service-options}
 
 Опції сервісу - це опції, необхідні для налаштування тестового середовища.
 
-#### `cachePath`
+#### `cachePath` {#cachepath}
 
 Визначте шлях до кешу, щоб уникнути повторного завантаження пакетів VS Code. Це корисно для CI/CD, щоб уникнути повторного завантаження VSCode для кожного тестового запуску.
 
 Тип: `string`<br />
 За замовчуванням: `process.cwd()`
 
-### Можливості VSCode (`wdio:vscodeOptions`)
+### Можливості VSCode (`wdio:vscodeOptions`) {#vscode-capabilities-wdiovscodeoptions}
 
 Щоб запускати тести через VSCode, ви повинні визначити `vscode` як `browserName`. Ви можете вказати версію VSCode, надавши можливість `browserVersion`. Користувацькі опції VSCode потім визначаються в межах спеціальної можливості `wdio:vscodeOptions`. Опції такі:
 
-#### `binary`
+#### `binary` {#binary}
 
 Шлях до локально встановленого VSCode. Якщо опція не надана, сервіс завантажить VSCode на основі заданого `browserVersion` (або `stable`, якщо не вказано).
 
 Тип: `string`
 
-#### `extensionPath`
+#### `extensionPath` {#extensionpath}
 
 Визначає директорію до розширення, яке ви хочете тестувати.
 
 Тип: `string`
 
-#### `storagePath`
+#### `storagePath` {#storagepath}
 
 Визначає власне розташування для VS Code для зберігання всіх своїх даних. Це корінь для внутрішніх директорій VS Code, таких як (неповний список)
 * **user-data-dir**: Директорія, де зберігаються всі налаштування користувача (глобальні налаштування), журнали розширень тощо.
@@ -182,26 +182,26 @@ console.log(await notifs[0].getMessage()) // виведе: "I am an API call!"
 
 Тип: `string`
 
-#### `userSettings`
+#### `userSettings` {#usersettings}
 
 Визначте користувацькі налаштування, які будуть застосовані до VSCode.
 
 Тип: `Record<string, number | string | object | boolean>`<br />
 За замовчуванням: `{}`
 
-#### `workspacePath`
+#### `workspacePath` {#workspacepath}
 
 Відкриває VSCode для конкретного робочого простору. Якщо не надано, VSCode запускається без відкритого робочого простору.
 
 Тип: `string`
 
-#### `filePath`
+#### `filePath` {#filepath}
 
 Відкриває VSCode з конкретним відкритим файлом.
 
 Тип: `string`
 
-#### `vscodeArgs`
+#### `vscodeArgs` {#vscodeargs}
 
 Додаткові аргументи запуску як об'єкт, наприклад:
 
@@ -218,14 +218,14 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 Тип: `Record<string, string | boolean>`<br />
 За замовчуванням: див. [`constants.ts#L5-L14`](https://github.com/webdriverio-community/wdio-vscode-service/blob/196a69be3ac2fb82d9c7e4f19a2a1c8ccbaec1e2/src/constants.ts#L5-L14)
 
-#### `verboseLogging`
+#### `verboseLogging` {#verboselogging}
 
 Якщо встановлено значення true, сервіс реєструє вихід VSCode з хоста розширення та API консолі.
 
 Тип: `boolean`<br />
 За замовчуванням: `false`
 
-#### `vscodeProxyOptions`
+#### `vscodeProxyOptions` {#vscodeproxyoptions}
 
 Конфігурації проксі API VSCode визначають, як WebdriverIO підключається до робочого середовища VSCode, щоб надати вам доступ до API VSCode.
 
@@ -255,7 +255,7 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 }
 ```
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Починаючи з VSCode v1.86 необхідно використовувати `webdriverio` v8.14 або новішої версії для встановлення Chromedriver без необхідності конфігурації. [Спрощене налаштування автоматизації браузера](https://webdriver.io/blog/2023/07/31/driver-management) обробляє все за вас.
 
@@ -273,7 +273,7 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
             binary: path.join(cacheDir, 'chromedriver-108.0.5359.71')
 ```
 
-## Створення власних PageObjects
+## Створення власних PageObjects {#create-your-own-pageobjects}
 
 Ви можете повторно використовувати компоненти, використовувані в цьому сервісі, для своїх власних об'єктів сторінок перегляду. Для цього спочатку створіть файл, який визначає всі ваші селектори, наприклад:
 
@@ -332,7 +332,7 @@ describe('my extension', () => {
 })
 ```
 
-## Підтримка TypeScript
+## Підтримка TypeScript {#typescript-support}
 
 Якщо ви використовуєте WebdriverIO з TypeScript, переконайтеся, що ви додали `wdio-vscode-service` до ваших `types` у вашому `tsconfig.json`, наприклад:
 
@@ -352,7 +352,7 @@ describe('my extension', () => {
 }
 ```
 
-## Підтримка проксі
+## Підтримка проксі {#proxy-support}
 
 Під час ініціалізації цього сервісу завантажуються ChromeDriver і дистрибутив VSCode. Ви можете провести ці запити через проксі, встановивши змінну середовища `HTTPS_PROXY` або `https_proxy`. Наприклад:
 
@@ -360,7 +360,7 @@ describe('my extension', () => {
 HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 ```
 
-## Посилання
+## Посилання {#references}
 
 Наступні розширення VS Code використовують `wdio-vscode-service`:
 
@@ -370,7 +370,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 - [Nx Console](https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console) (1.2m завантажень)
 - [inlang – i18n supercharged](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension) (3k завантажень)
 
-## Внесок
+## Внесок {#contributing}
 
 Перед публікацією запиту на злиття, будь ласка, виконайте наступне:
 
@@ -380,7 +380,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 1. `npm run build`
 1. `npm run test` (або `npm run ci`)
 
-## Дізнайтеся більше
+## Дізнайтеся більше {#learn-more}
 
 Якщо ви хочете дізнатися більше про тестування розширень VSCode, перегляньте доповідь [Christian Bromann'а](https://twitter.com/bromann) на [OpenJS World 2022](https://www.youtube.com/watch?v=PhGNTioBUiU):
 

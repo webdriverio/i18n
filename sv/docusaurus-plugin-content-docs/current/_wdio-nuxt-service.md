@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Denna tjänst hjälper dig att starta din applikation när du använder [Nuxt](https://nuxt.com/) som byggverktyg. Den startar automatiskt Nuxt-servern med hjälp av din `nuxt.conf.js` innan testet körs.
 
-## Installation
+## Installation {#installation}
 
 Om du är nybörjare med WebdriverIO kan du använda konfigurationsguiden för att ställa in allt:
 
@@ -25,7 +25,7 @@ Den kommer att upptäcka ditt projekt som ett Nuxt-projekt och installera alla n
 npm install wdio-nuxt-service --save-dev
 ```
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 För att aktivera tjänsten, lägg bara till den i din `services`-lista i din `wdio.conf.js`-fil, t.ex.:
 
@@ -53,7 +53,7 @@ export const config = {
 };
 ```
 
-## Användning
+## Användning {#usage}
 
 Om din konfiguration är korrekt inställd, kommer tjänsten att ställa in [`baseUrl`](https://webdriver.io/docs/configuration#baseurl)-alternativet för att peka på din applikation. Du kan navigera till den via [`url`](https://webdriver.io/docs/api/browser/url)-kommandot, t.ex.:
 
@@ -63,50 +63,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## Alternativ
+## Alternativ {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 Rotmappen för projektet.
 
 Typ: `string`<br />
 Standard: `process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 Miljöfil som ska laddas innan servern startar.
 
 Typ: `string`<br />
 Standard: `.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 Värdnamn som servern ska startas på.
 
 Typ: `string`<br />
 Standard: `localhost`
 
-### `port`
+### `port` {#port}
 
 Port som servern ska startas på.
 
 Typ: `number`<br />
 Standard: `process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 Sätt till true om testservern ska startas med https (certifikat måste konfigureras i Nuxt-konfigurationen).
 
 Typ: `boolean`<br />
 Standard: `false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 SSL-certifikat som ska användas för att starta servern med https.
 
 Typ: `string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 SSL-nyckel som ska användas för att starta servern med https.
 

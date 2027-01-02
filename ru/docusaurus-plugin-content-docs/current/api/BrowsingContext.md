@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Получение контекста просмотра
+## Получение контекста просмотра {#get-a-browsing-context}
 
 | Вызов | Возвращает |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## Сессии WebDriver BiDi и Classic
+## Сессии WebDriver BiDi и Classic {#webdriver-bidi-and-classic-sessions}
 
 Для контекстов просмотра нужна сессия WebDriver BiDi, которая начиная с v10 используется по умолчанию для Chrome, Edge и Firefox. В сессии WebDriver Classic, например с Appium или Safari, есть только текущий контекст сессии. В этом случае:
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 Проверяйте `browser.isBidi`, если один и тот же код выполняется в сессиях обоих типов.
 
-## Свойства
+## Свойства {#properties}
 
 | Имя | Тип | Подробности |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | Использует ли сессия WebDriver BiDi. |
 | `isMobile` | `Boolean` | Автоматизирует ли сессия мобильное устройство. |
 
-## Методы
+## Методы {#methods}
 
-### Команды контекста просмотра
+### Команды контекста просмотра {#commands-of-a-browsing-context}
 
 Эти команды действуют на контекст, на котором они вызваны. У каждой есть собственная справочная страница.
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Прочитать заголовок или URL документа, отображаемого в этом контексте. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Ответить на пользовательский диалог, открытый в этом контексте, или прочитать его. |
 
-### Команды браузера, выполняемые в контексте
+### Команды браузера, выполняемые в контексте {#browser-commands-that-run-in-a-context}
 
 Это одноимённые [команды браузера](/docs/api/browser), применяемые к этому контексту вместо первого контекста сессии. Они принимают те же аргументы.
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 Мок вкладки может ожидать ответа, например при использовании фильтра `statusCode`. В Chrome мок уровня сессии отвечает, если ответ не соответствует этому фильтру. В Firefox мок, ожидающий ответа, не может отправить тело после того, как запрос ушёл. Он уступает моку уровня сессии, который отвечает раньше, и WebdriverIO выводит одно предупреждение для этого мока. См. [Какой мок отвечает на запрос](/docs/api/mock#which-mock-answers-a-request).
 
-### Только верхний уровень
+### Только верхний уровень {#top-level-only}
 
 Фрейм разделяет со своей вкладкой историю, область просмотра, сеть и эмуляцию, поэтому эти команды на фрейме завершаются ошибкой `` `<command>` is only available on a top-level browsing context ``. Вызывайте их на вкладке: `frame.parent`, пока `parent` не станет `undefined`, или на контексте, на котором вы вызвали `frame()`.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### Недоступно в контексте просмотра
+### Недоступно в контексте просмотра {#not-available-on-a-browsing-context}
 
 Команды сессии, такие как `deleteSession`, `newWindow` или `browsingContexts`, есть только у [объекта browser](/docs/api/browser). То же касается пользовательских команд: [`addCommand`](/docs/customcommands) и `overwriteCommand` на контексте завершаются ошибкой — регистрируйте их на `browser`.
 
-### События
+### События {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` и `removeAllListeners` регистрируют слушатели на браузере, поэтому события относятся ко всей сессии. Например, событие [`dialog`](/docs/api/dialog) срабатывает для диалога в любой вкладке или фрейме.
 
-## Элементы контекста просмотра
+## Элементы контекста просмотра {#elements-of-a-browsing-context}
 
 Элемент, полученный через контекст, принадлежит этому контексту. Команды элементов, такие как `click`, `setValue` или `getText`, выполняются в документе этого контекста, даже если это фоновая вкладка или фрейм. Они следуют спецификации WebDriver так же, как драйверы, поэтому возвращают те же результаты и те же ошибки (например, `element click intercepted`), что и для элемента страницы на переднем плане. `getComputedRole` и `getComputedLabel` завершаются ошибкой для элемента контекста, отличного от первого контекста сессии.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // выводит: "BOTTOM"
 ```
 
-## Устранение неполадок
+## Устранение неполадок {#troubleshooting}
 
 | Ошибка | Причина и решение |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // выводит: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Регистрируйте пользовательские команды на `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | Страница, содержавшая фрейм, перешла на другой адрес. Получите фрейм заново с помощью `frame()` на новой странице. |
 
-## Связанные материалы
+## Связанные материалы {#related}
 
 - [Объект Browser](/docs/api/browser)
 - [Миграция на v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

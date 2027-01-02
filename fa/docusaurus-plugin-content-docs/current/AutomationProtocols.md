@@ -6,13 +6,13 @@ description: "با پروتکل‌های اتوماسیون WebDriver Bidi و We
 
 با WebdriverIO، می‌توانید هنگام اجرای تست‌های E2E خود به‌صورت محلی یا در فضای ابری، از میان چندین فناوری اتوماسیون یکی را انتخاب کنید. به‌طور پیش‌فرض، WebdriverIO تلاش می‌کند یک جلسه اتوماسیون محلی را با استفاده از پروتکل [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) راه‌اندازی کند.
 
-## پروتکل WebDriver Bidi
+## پروتکل WebDriver Bidi {#webdriver-bidi-protocol}
 
 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) یک پروتکل اتوماسیون برای خودکارسازی مرورگرها با استفاده از ارتباط دوطرفه است. این پروتکل جانشین پروتکل [WebDriver](https://w3c.github.io/webdriver/) است و قابلیت‌های بررسی و نظارت بسیار بیشتری را برای موارد استفاده مختلف در تست‌نویسی فراهم می‌کند.
 
 این پروتکل در حال حاضر در دست توسعه است و ممکن است در آینده primitiveهای جدیدی به آن اضافه شوند. همه سازندگان مرورگرها متعهد به پیاده‌سازی این استاندارد وب شده‌اند و بسیاری از [primitiveها](https://wpt.fyi/results/webdriver/tests/bidi?label=experimental&label=master&aligned) هم‌اکنون در مرورگرها پیاده‌سازی شده‌اند.
 
-## پروتکل WebDriver
+## پروتکل WebDriver {#webdriver-protocol}
 
 > [WebDriver](https://w3c.github.io/webdriver/) یک رابط کنترل از راه دور است که امکان بررسی و کنترل عامل‌های کاربر (user agents) را فراهم می‌کند. این رابط یک پروتکل ارتباطی مستقل از پلتفرم و زبان ارائه می‌دهد تا برنامه‌های خارج از فرایند بتوانند رفتار مرورگرهای وب را از راه دور هدایت کنند.
 

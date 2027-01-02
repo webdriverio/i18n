@@ -12,11 +12,11 @@ title: نیاز به کمک دارید؟
 - [Kevin Lamping](https://www.codementor.io/@kevinlamping)
 - [Add your name to this list](https://github.com/webdriverio/webdriverio/edit/master/website/docs/Support.md)
 
-## Stack Overflow
+## Stack Overflow {#stack-overflow}
 
 Stack Overflow یک انجمن محبوب برای سؤالات مرتبط با کد یا زمانی است که با خطای خاصی مواجه شده‌اید. [سؤالات موجود](https://stackoverflow.com/questions/tagged/webdriver-io) با برچسب webdriver-io را مطالعه کنید یا [سؤال خود را بپرسید](https://stackoverflow.com/questions/ask?tags=webdriver-io)!
 
-## انجمن‌های گفتگو
+## انجمن‌های گفتگو {#discussion-forums}
 
 انجمن‌های آنلاین زیادی وجود دارند که مکان مناسبی برای بحث درباره ویژگی‌ها، مشکلات و باگ‌های WebdriverIO هستند، از جمله:
 
@@ -24,6 +24,6 @@ Stack Overflow یک انجمن محبوب برای سؤالات مرتبط با 
 - [Discord Community Server](https://discord.webdriver.io)
 - [#webdriverio Channel on SeleniumHQ Slack](https://join.slack.com/t/seleniumhq/shared_invite/zt-vv33sc0w-VKKQop3WDV_lfrLXGGHvDw)
 
-## اخبار
+## اخبار {#news}
 
 برای آخرین اخبار درباره WebdriverIO، [حساب @webdriverio را در 𝕏 دنبال کنید](https://x.com/webdriverio) و [وبلاگ رسمی WebdriverIO](/blog) را در این وبسایت مشاهده نمایید.

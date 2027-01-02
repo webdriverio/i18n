@@ -64,7 +64,7 @@ docker run -it mytest
 
 有关如何配置 Docker 镜像的更多信息，请查看 [Docker 文档](https://docs.docker.com/)。
 
-## 由 WebdriverIO 下载浏览器的镜像
+## 由 WebdriverIO 下载浏览器的镜像 {#images-where-webdriverio-downloads-the-browser}
 
 当镜像中没有浏览器时，WebdriverIO 会自行下载 Chrome、Chromium、Firefox 和 Chromedriver。Chrome、Chromium 和 Chromedriver 以 zip 文件形式提供，WebdriverIO 在 Linux 和 macOS 上使用 `unzip` 命令解压它们（在 Windows 上使用 `tar.exe` 或 PowerShell）。精简镜像（例如 `node:24-slim`）以及最小化的 Alpine 镜像中没有 `unzip`，因此需要在 `Dockerfile` 中安装它：
 

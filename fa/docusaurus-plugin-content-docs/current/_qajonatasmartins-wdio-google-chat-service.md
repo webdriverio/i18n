@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/qajonatasmartins/wdio-google-chat-service/ed
 
 کتابخانه Webdriverio برای ارسال نتایج تست به عنوان اعلان/پیام به فضاهای گوگل چت.
 
-## نصب
+## نصب {#installation}
 
 `npm install wdio-google-chat-service --save-dev`
 
@@ -17,7 +17,7 @@ custom_edit_url: https://github.com/qajonatasmartins/wdio-google-chat-service/ed
 
 `yarn add wdio-google-chat-service`
 
-## تنظیمات
+## تنظیمات {#settings}
 
 ابتدا، سرویس را در فایل پیکربندی wdio وارد کنید `wdio.conf.js`
 
@@ -38,7 +38,7 @@ services: [[GoogleChatService, {
 ],
 ```
 
-## دریافت وب‌هوک گوگل چت
+## دریافت وب‌هوک گوگل چت {#getting-google-chat-webhook}
 
 توجه: گوگل چت فقط برای حساب‌های تجاری وب‌هوک دارد. اگر از حساب شخصی استفاده می‌کنید، احتمالاً گزینه وب‌هوک را نخواهید داشت.
 
@@ -48,12 +48,12 @@ services: [[GoogleChatService, {
 4. یک وب‌هوک اضافه کنید یا URL وب‌هوک نمایش داده شده را کپی کنید.
 5. URL وب‌هوک را در سرویس داخل گزینه 'webhookUrl' همانطور که در مثال بالا نشان داده شده است قرار دهید.
 
-## ویژگی‌ها
+## ویژگی‌ها {#features}
 
 - پشتیبانی از اجراکننده mocha
 - جزئیات خطا
 - ارسال اعلان فقط در صورت شکست تست
 
-## نتایج
+## نتایج {#results}
 
 ![Test pass and fail](https://github.com/qajonatasmartins/wdio-google-chat-service/blob/main/./img/testPassAndFail.png)

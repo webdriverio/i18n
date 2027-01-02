@@ -8,14 +8,14 @@ description: "在 DevTools 仪表板中实时观看测试运行，重新运行�
 
 运行测试时，DevTools UI 会自动在外部浏览器窗口中打开，测试随即开始执行，并提供实时可视化。首次运行完成后，可使用播放按钮重新运行单个测试或测试套件，并可随时使用停止按钮终止正在运行的测试。
 
-## 仪表板显示的内容
+## 仪表板显示的内容 {#what-the-dashboard-shows}
 
 - **实时浏览器预览** — 在命令执行时观看被测浏览器。
 - **测试进度** — 测试套件和测试在运行时实时更新。
 - **命令执行** — 每个操作在发生时即流式显示。等待操作一开始就会显示为一行，其条件发出的命令嵌套在其下方；参见 [Waits](/docs/devtools/wdio/trace-mode#waits)。在 WebdriverIO 中，页面加载或点击（`url`、`navigateTo`、`click`、`elementClick`）也会在开始时立即显示，因此较慢的首个页面不会让列表一直为空。仍在运行的行会在持续时间的位置显示 "running"，直到其结束。
 - **工作台标签页** — Actions 和 Metadata，以及 Source、Log、Console、Network 和 Errors（每个都带有计数徽标），在执行 [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) 之后还有 Compare。
 
-## 实时模式功能
+## 实时模式功能 {#live-mode-features}
 
 - **[交互式测试重新运行与可视化](/docs/devtools/wdio/interactive-test-rerunning)** — 实时浏览器预览与测试重新运行
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — 为失败的测试创建快照、重新运行，并并排比较两次运行的差异
@@ -26,7 +26,7 @@ description: "在 DevTools 仪表板中实时观看测试运行，重新运行�
 - **[多框架支持](/docs/devtools/wdio/multi-framework-support)** — 支持 Mocha、Jasmine 和 Cucumber
 - **[会话录屏](/docs/devtools/wdio/screencast)** — 自动录制浏览器会话视频
 
-## 密码遮蔽
+## 密码遮蔽 {#password-masking}
 
 无论是实时模式还是追踪模式，在全部四个适配器上，运行回放的页面都不会显示输入到密码字段中的内容。收集器会在数据离开浏览器之前，将每个 `<input type="password">` 的值替换为 `••••`——一个隐藏其长度的固定占位符：包括 DOM 锚点、字段状态记录以及每一次 `value` 属性变更，逐个按键进行替换。被“显示密码”开关变为文本输入框的字段仍保持遮蔽。空字段保持为空，其他所有字段（文本、电子邮件、搜索、textarea、可编辑区域）均按输入内容记录。
 
@@ -43,7 +43,7 @@ Python 适配器接受相同的选项，形式为 `enable(mask_inputs=..., mask_
 
 页面遮蔽**不涵盖**：页面自身显示的文本，除非有 `maskSelectors` 条目覆盖它（在选择器下，除 `value`、`aria-label`、`title`、`alt` 和 `placeholder` 之外的属性，例如 `data-*` 或 `href`，会按原样回放）；页面以 `type="password"` 创建、但在收集器读取之前就变为文本字段的字段；在 driver 构建之后通过 Selenium 的 `configure()` 更改的策略，它将从下一个会话开始生效；以及没有 DOM 的原生应用。脱敏所遗留的内容列于下文。
 
-## 密钥脱敏
+## 密钥脱敏 {#secret-redaction}
 
 **密码和凭据默认会被脱敏。** 在测试向 `<input type="password">` 输入内容之前（WebdriverIO `setValue` / `addValue`、Selenium `sendKeys`、Nightwatch `setValue` / `setPassword` / `sendKeys` / `updateValue`、Python `send_keys`），适配器会读取该字段的类型，如果是密码字段，则将输入的值加入本次运行的脱敏集合，因此输入该值的那一行已经显示为 `••••`——一个隐藏其长度的固定占位符。此后，该值会在适配器发送或写入的所有内容中被替换：每一行、每个结果和错误（Actions 列表、重新发送后的步骤标题、Log 和 Errors 部分）、`transcript.md` 以及追踪的 action 事件、控制台行和捕获的 stdout、网络 URL、header 和 body、DOM 锚点及每一次变更、元素和无障碍捕获、测试源码、套件树以及本次运行的元数据。与是否输入无关，`Authorization`、`Proxy-Authorization`、`Cookie` 和 `Set-Cookie` 的值会在每个网络行的 `headers`、`requestHeaders` 和 `responseHeaders` 中被替换，因而在追踪的 HAR 中也会被替换，但保留 header 名称；导航行 `cookies`（`document.cookie`）中每个 cookie 的值都会被替换，保留其名称，命令返回的每个 cookie 对象（`getCookies`）的 `value` 也会被替换。以上所有行为都遵循 `maskInputs`：`maskInputs: false` 会将其与页面遮蔽一同关闭。
 
@@ -79,11 +79,11 @@ Python 适配器接受 `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`、`-
 - 捕获数据中的**对象键**（JSON body 的键）和文件名，它们会被保留，以保持数据结构不变。
 - **终端。** 测试运行器自身打印的内容属于运行器，而非适配器。
 
-## 配置仪表板窗口
+## 配置仪表板窗口 {#configuring-the-dashboard-window}
 
 `port`、`hostname` 和 `devtoolsCapabilities` 选项控制 DevTools UI 服务器及其打开的窗口。详情请参阅 [配置参考](/docs/devtools/reference)。在 WebdriverIO 中，launcher 会先启动服务器，并在第一个测试运行的同时打开窗口，因此测试无需等待窗口的浏览器启动；在窗口连接之前发送的内容会在其连接后显示。
 
-## 单独运行后端
+## 单独运行后端 {#running-the-backend-on-its-own}
 
 适配器会在进程内启动仪表板服务器，因此通常你无需接触它。它也以独立二进制文件的形式提供，当你希望仪表板的生命周期超过单次运行时——或者当测试不是 JavaScript 编写的，例如使用 Python 适配器时（参见 [Selenium](/docs/devtools/selenium) 页面）——就需要使用它。
 

@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-gmail-service/edi
 
 Un plugin de WebdriverIO para obtener correos electrónicos de Google Mail usando [Gmail Tester](https://github.com/levz0r/gmail-tester).
 
-## Instalación
+## Instalación {#installation}
 
 La forma más sencilla es mantener `wdio-gmail-service` como una `devDependency` en tu package.json.
 
@@ -27,13 +27,13 @@ Puedes hacerlo simplemente con:
 npm install wdio-gmail-service --save-dev
 ```
 
-## Uso
+## Uso {#usage}
 
-### Autenticación de Gmail
+### Autenticación de Gmail {#gmail-authentication}
 
 Necesitarás seguir las instrucciones en [Gmail Tester](https://github.com/levz0r/gmail-tester) para crear el `credentials.json` (el archivo de autenticación OAuth2) y `token.json` (el token OAuth2).
 
-### Configuración
+### Configuración {#configuration}
 
 Añade el servicio agregando `gmail` a la lista de servicios, por ejemplo:
 
@@ -53,23 +53,23 @@ export const config = {
 };
 ```
 
-## Opciones del Servicio
+## Opciones del Servicio {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 Ruta absoluta a un archivo JSON de credenciales.
 
 Type: `string`
 
 Required: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 Ruta absoluta a un archivo JSON de token.
 
 Type: `string`
 
 Required: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 El intervalo entre las comprobaciones de la bandeja de entrada de Gmail.
 
 Type: `number`
@@ -78,7 +78,7 @@ Default: `10`
 
 Required: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 El tiempo máximo de espera para encontrar el correo electrónico con los filtros dados.
 
 Type: `number`
@@ -88,7 +88,7 @@ Default: `60`
 Required: `false`
 
 
-## Escribiendo pruebas
+## Escribiendo pruebas {#writing-tests}
 
 En tu prueba de WebdriverIO, ahora puedes comprobar si se recibió un correo electrónico.
 
@@ -102,46 +102,46 @@ describe('Example', () => {
 })
 ```
 
-## Parámetros de `checkInbox`
+## Parámetros de `checkInbox` {#checkinbox-parameters}
 
 Los parámetros del comando requieren al menos uno de `from`, `to` o `subject`:
 
-### `from`
+### `from` {#from}
 Filtrar por la dirección de correo electrónico del remitente.
 
 Type: `String`
 
-### `to`
+### `to` {#to}
 Filtrar por la dirección de correo electrónico del destinatario.
 
 Type: `String`
 
-### `subject`
+### `subject` {#subject}
 Filtrar por el asunto del correo electrónico.
 
 Type: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 Establecer a true para obtener los cuerpos de correo electrónico decodificados.
 
 Type: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 Establecer a true para obtener los archivos adjuntos de correo electrónico codificados en base64.
 
 Type: `boolean`
 
-### `before`
+### `before` {#before}
 Filtrar mensajes recibidos antes de la fecha especificada.
 
 Type: `Date`
 
-### `after`
+### `after` {#after}
 Filtrar mensajes recibidos después de la fecha especificada.
 
 Type: `Date`
 
-### `label`
+### `label` {#label}
 La etiqueta predeterminada es 'INBOX', pero puede cambiarse a 'SPAM', 'TRASH' o una etiqueta personalizada. Para una lista completa de etiquetas integradas, consulta https://developers.google.com/gmail/api/guides/labels?hl=en
 
 Type: `String`

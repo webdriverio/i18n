@@ -13,9 +13,9 @@ WebdriverIOの各コマンドは非同期操作です。リクエストはSeleni
     title="Timeouts"
 />
 
-## WebDriverのタイムアウト
+## WebDriverのタイムアウト {#webdriver-timeouts}
 
-### セッションスクリプトタイムアウト
+### セッションスクリプトタイムアウト {#session-script-timeout}
 
 セッションには、非同期スクリプトの実行を待機する時間を指定するセッションスクリプトタイムアウトが関連付けられています。特に指定がない限り、30秒です。このタイムアウトは次のように設定できます：
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### セッションページロードタイムアウト
+### セッションページロードタイムアウト {#session-page-load-timeout}
 
 セッションには、ページの読み込み完了を待機する時間を指定するセッションページロードタイムアウトが関連付けられています。特に指定がない限り、300,000ミリ秒です。
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad`はWebDriverの[タイムアウト](https://www.w3.org/TR/webdriver/#set-timeouts)の名前です。WebdriverIO v10はこのキーのみを受け付けます。
 
-### セッション暗黙的待機タイムアウト
+### セッション暗黙的待機タイムアウト {#session-implicit-wait-timeout}
 
 セッションには、セッション暗黙的待機タイムアウトが関連付けられています。これは、[`findElement`](/docs/api/webdriver#findelement)または[`findElements`](/docs/api/webdriver#findelements)コマンド（WDIOテストランナーの有無にかかわらずWebdriverIOを実行する場合は、それぞれ[`$`](/docs/api/browser/$)または[`$$`](/docs/api/browser/$$)）を使用して要素を検索する際に、暗黙的な要素検索戦略で待機する時間を指定します。特に指定がない限り、0ミリ秒です。
 
@@ -49,9 +49,9 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## WebdriverIO関連のタイムアウト
+## WebdriverIO関連のタイムアウト {#webdriverio-related-timeouts}
 
-### `WaitFor*`タイムアウト
+### `WaitFor*`タイムアウト {#waitfor-timeout}
 
 WebdriverIOは、要素が特定の状態（例：有効、表示、存在）になるまで待機するための複数のコマンドを提供しています。これらのコマンドはセレクター引数とタイムアウト値を受け取り、インスタンスがその要素の状態到達をどれだけ待つかを決定します。`waitforTimeout`オプションを使用すると、すべての`waitFor*`コマンドに対するグローバルなタイムアウトを設定できるため、同じタイムアウトを何度も設定する必要がなくなります。_（小文字の`f`に注意してください！）_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### ページによって削除された要素
+### ページによって削除された要素 {#an-element-that-the-page-removed}
 
 ページが要素を削除または再レンダリングすると、WebdriverIOはそのセレクターで要素を再度検索し、最大`waitforTimeout`まで待機します。要素が存在する場合、コマンドはその要素に対して実行されます。存在しない場合、コマンドは次のエラーで失敗します：
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## フレームワーク関連のタイムアウト
+## フレームワーク関連のタイムアウト {#framework-related-timeouts}
 
 WebdriverIOと共に使用するテストフレームワークは、特にすべてが非同期であるため、タイムアウトを扱う必要があります。これにより、何か問題が発生した場合でもテストプロセスが停止したままにならないようにします。
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### MochaのタイムアウトとWebdriverIOのフック
+### MochaのタイムアウトとWebdriverIOのフック {#mocha-timeouts-and-the-webdriverio-hooks}
 
 Mochaのテストまたはフックは、`this.timeout(ms)`で自身のタイムアウトを変更できます。`this`を取得するには、アロー関数ではなく`function`を使用してください。WebdriverIOはこの変更に追従し、タイムアウトを無効にする`this.timeout(0)`にも対応します。`mochaOpts.parallelMode`を使用する場合は、`mochaOpts.timeout`のみが適用されます：テストまたはフック内の`this.timeout()`は例外をスローし、スイートや`it(...).timeout()`のタイムアウトは警告とともに無視されます。[スペックファイル内の並列テスト](./ParallelTests.md#hooks-and-timeouts)を参照してください。
 

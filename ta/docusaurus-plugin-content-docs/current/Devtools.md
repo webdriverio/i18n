@@ -6,7 +6,7 @@ description: "WebdriverIO, Nightwatch.js மற்றும் Selenium WebDrive
 
 ஒரு end-to-end சோதனை ஏன் தோல்வியடைகிறது என்பதைக் கண்டறிய DevTools உதவுகிறது. உங்கள் சோதனைகள் இயங்கும்போது ஒவ்வொரு படியின் ஸ்கிரீன்ஷாட், பக்கம், நெட்வொர்க் கோரிக்கைகள் மற்றும் console வெளியீட்டை ஒரு நேரடி டாஷ்போர்டில் காட்டுகிறது, மேலும் CI-யில் ஏற்படும் தோல்விகளுக்காக அதே தகவல்களை மீண்டும் இயக்கக்கூடிய trace கோப்புகளில் சேமிக்கிறது. இது **WebdriverIO**, **Nightwatch.js**, **Selenium WebDriver** (எந்த runner-உடனும்) மற்றும் **Python Selenium** உடன், உலாவிகளிலும் Appium செயலிகளிலும் செயல்படுகிறது.
 
-## இது என்ன வழங்குகிறது
+## இது என்ன வழங்குகிறது {#what-it-provides}
 
 - **சோதனைகளைத் தேர்ந்தெடுத்து மீண்டும் இயக்குதல்** - எந்தவொரு சோதனை வழக்கையும் அல்லது தொகுப்பையும் கிளிக் செய்து உடனடியாக மீண்டும் இயக்கலாம் ([விவரங்கள்](/docs/devtools/wdio/interactive-test-rerunning))
 - **பாதுகாத்து மீண்டும் இயக்குதல் (ஒப்பீடு)** - தோல்வியடையும் சோதனையை snapshot எடுத்து, மீண்டும் இயக்கி, இரண்டு ஓட்டங்களையும் கட்டளை வாரியாக சீரமைத்து அருகருகே வேறுபாடுகளைக் காணலாம் ([விவரங்கள்](/docs/devtools/wdio/preserve-and-rerun))
@@ -18,14 +18,14 @@ description: "WebdriverIO, Nightwatch.js மற்றும் Selenium WebDrive
 - **மொபைல்** - நேரடி மற்றும் trace பயன்முறையில் Appium அமர்வுகள் (மொபைல் உலாவி, native மற்றும் hybrid செயலிகள்) ([விவரங்கள்](/docs/devtools/mobile))
 - **Trace பயன்முறை** - ஆஃப்லைன் மறுஇயக்கம் அல்லது agentic பயன்பாட்டிற்காக எடுத்துச் செல்லக்கூடிய `trace.zip` கோப்பை உருவாக்கும் headless பதிவு முறை ([விவரங்கள்](/docs/devtools/wdio/trace-mode))
 
-## இது எவ்வாறு செயல்படுகிறது
+## இது எவ்வாறு செயல்படுகிறது {#how-it-works}
 
 1. வழக்கம் போல உங்கள் சோதனைகளைத் தொடங்குங்கள்
 2. DevTools தானாகவே `http://localhost:3000` இல் ஒரு உலாவி சாளரத்தைத் திறக்கும்
 3. UI சோதனை படிநிலை, உலாவி முன்னோட்டம், கட்டளை காலவரிசை மற்றும் பதிவுகளை நிகழ்நேரத்தில் காட்டுகிறது
 4. சோதனைகள் முடிந்த பிறகு, எந்தவொரு சோதனையையும் கிளிக் செய்து மீண்டும் இயக்கலாம்; மறுஇயக்கம் ஒரு புதிய சோதனை process-இல் இயங்கி அதே டாஷ்போர்டு சாளரத்தில் ஸ்ட்ரீம் செய்யப்படும்
 
-## உங்கள் Framework-ஐத் தேர்ந்தெடுங்கள்
+## உங்கள் Framework-ஐத் தேர்ந்தெடுங்கள் {#choose-your-framework}
 
 - **[WebdriverIO](/docs/devtools/wdio)**: `@wdio/devtools-service` ஆனது Mocha, Jasmine அல்லது Cucumber உடன் இயக்கப்படும் WebdriverIO சோதனைகளை உலாவிகளிலும் Appium செயலிகளிலும் பிழைத்திருத்தம் செய்கிறது.
 - **[Nightwatch](/docs/devtools/nightwatch)**: `@wdio/nightwatch-devtools` ஆனது உங்கள் சோதனைகளில் எந்த மாற்றமும் இல்லாமல், Nightwatch.js சோதனைகளை உலாவிகளிலும் Appium செயலிகளிலும் பிழைத்திருத்தம் செய்கிறது.
@@ -34,6 +34,6 @@ description: "WebdriverIO, Nightwatch.js மற்றும் Selenium WebDrive
 
 ஒரு trace கோப்பைத் திறக்க, `show-trace` ஐ இயக்குங்கள். இது ஒவ்வொரு adapter உடனும், டாஷ்போர்டின் பின்னணியில் உள்ள சேவையகமான `@wdio/devtools-backend` உடனும் வழங்கப்படுகிறது ([Trace Player](/docs/devtools/trace-player)).
 
-## தோல்வியடையும் சோதனையைப் பிழைத்திருத்தம் செய்தல்
+## தோல்வியடையும் சோதனையைப் பிழைத்திருத்தம் செய்தல் {#debug-a-failing-test}
 
 ஒரு சோதனை உங்கள் கணினியில், நிலையற்ற (flaky) சோதனையாக, அல்லது CI-யில் மட்டும் ஏன் தோல்வியடைகிறது என்பதைக் கண்டறிவதற்கான படிப்படியான வழிகாட்டிகள்: [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) (JavaScript மற்றும் Python) மற்றும் [Nightwatch](/docs/devtools/debug-nightwatch-tests).

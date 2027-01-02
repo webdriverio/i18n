@@ -9,7 +9,7 @@ title: 自动等待
 虽然 WebdriverIO 会自动等待元素变得可交互，但在少数情况下，你可能需要手动等待。对于这些罕见的情况，我们提供了诸如 [`waitForDisplayed`](/docs/api/element/waitForDisplayed) 等命令。
 
 
-## 隐式超时（不推荐）
+## 隐式超时（不推荐） {#implicit-timeouts-not-recommended}
 
 虽然我们不推荐使用这种方法，但 WebDriver 协议提供了[隐式超时](https://w3c.github.io/webdriver/#timeouts)，允许指定驱动程序应该等待元素出现的时间。默认情况下，此超时设置为 `0`，因此如果在页面上找不到元素，驱动程序会立即返回 `no such element` 错误。使用 [`setTimeout`](/docs/api/browser/setTimeout) 增加此超时时间会使驱动程序等待，并增加元素最终显示的可能性。
 

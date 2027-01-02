@@ -5,11 +5,11 @@ title: 驱动程序二进制文件
 
 要基于WebDriver协议运行自动化测试，您需要设置浏览器驱动程序来转译自动化命令并能够在浏览器中执行它们。
 
-## 自动化设置
+## 自动化设置 {#automated-setup}
 
 使用WebdriverIO `v8.14`及以上版本，您不再需要手动下载和设置任何浏览器驱动程序，因为这些都由WebdriverIO处理。您只需指定要测试的浏览器，WebdriverIO将完成其余工作。
 
-### 自定义自动化级别
+### 自定义自动化级别 {#customizing-the-level-of-automation}
 
 WebdriverIO有三个自动化级别：
 
@@ -75,7 +75,7 @@ WebdriverIO不会自动下载Safari驱动程序，因为它已预装在macOS上�
 - 与[protocol](configuration#protocol)、[hostname](configuration#hostname)、[path](configuration#path)默认值不同的任何值。
 - [user](configuration#user)和[key](configuration#key)两者的任何值。
 
-## 手动设置
+## 手动设置 {#manual-setup}
 
 以下描述了如何单独设置每个驱动程序。您可以在[`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver) README中找到所有驱动程序的列表。
 
@@ -85,7 +85,7 @@ WebdriverIO不会自动下载Safari驱动程序，因为它已预装在macOS上�
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 要自动化Chrome，您可以直接在[项目网站](http://chromedriver.chromium.org/downloads)上下载Chromedriver，或通过NPM包：
 
@@ -99,7 +99,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 要自动化Firefox，请为您的环境下载最新版本的`geckodriver`并在项目目录中解压：
 
@@ -181,7 +181,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 您可以在[项目网站](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/)上下载Microsoft Edge的驱动程序，或通过NPM包：
 
@@ -190,7 +190,7 @@ npm install -g edgedriver
 edgedriver --version # prints: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver预装在您的MacOS上，可以直接通过以下方式启动：
 

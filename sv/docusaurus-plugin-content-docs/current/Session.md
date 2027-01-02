@@ -16,7 +16,7 @@ npx wdio session close
 
 Sessionen heter `default`. Ange `-s <name>` endast när du behöver två sessioner samtidigt. Sidan [targets](/docs/session/targets) styr en Expo-testapp (guinea pig) i ett synligt Chrome-fönster och i ett Electron-fönster, båda i skrivbordsstorlek. Android- och iOS-kommandon för samma app finns på den sidan.
 
-## Installera
+## Installera {#install}
 
 `wdio session` är en del av WebdriverIO CLI. `npx wdio` installerar det icke-scopade paketet [`wdio`](https://www.npmjs.com/package/wdio) och kör det CLI:t. Du installerar inte `@wdio/session` själv.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` kontrollerar Node.js, webbläsaren, Appium, SDK:er och molninloggningsuppgifter. `doctor <target>` kontrollerar bara det som det målet behöver. Processen avslutas med 1 när en kontroll misslyckas.
 
-## Öppna en sida och interagera med den
+## Öppna en sida och interagera med den {#open-a-page-and-act-on-it}
 
 Öppna Chrome i headless-läge (lägg till `--headed` för att visa fönstret). `open` skriver ut sidans interaktiva element:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` och `open safari` tar samma URL. Chrome, Firefox och Edge laddas ner vid första användningen om de inte är installerade. Lokal Safari kräver macOS. Safari i molnet eller på en fjärrdator fungerar från vilken värd som helst.
 
-### Android
+### Android {#android}
 
 Android och iOS körs via Appium 3. `doctor android` rapporterar en saknad server eller drivrutin tillsammans med installationskommandot.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Nativa skrivbordsappar: `open macos --bundle-id com.example.shop` och `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` och `open dioxus ./my-app` kräver att respektive drivrutin finns i `PATH`. På Linux utan `DISPLAY` eller `WAYLAND_DISPLAY`, installera Xvfb eller weston.
 
-## Observation och refs
+## Observation och refs {#observation-and-refs}
 
 | Kommando | Använd det för |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Refs kommer från den senaste snapshoten. Ta en ny snapshot efter navigering. En gammal ref misslyckas med `REF_STALE`. En okänd ref misslyckas med `REF_NOT_FOUND`.
 
-## `exec`
+## `exec` {#exec}
 
 `exec` kör WebdriverIO-kod. Använd alltid `await` för kommandon. `$` returnerar ett element och kastar ett fel när det saknas. Det finns inget synkront läge och ingen `browser.element`.
 
@@ -109,7 +109,7 @@ JS
 
 Lägg assertions i `exec` med `expect-webdriverio`. Använd `visual check <tag>` (kräver `@wdio/visual-service`) när frågan gäller hur skärmen ser ut.
 
-## Export
+## Export {#export}
 
 `export` skriver en spec från de inspelade stegen. Refs ersätts med stabila selektorer.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` och `open safari` tar samma URL. Andra mål, snapshots, `exec`, export och en pausad testkörning beskrivs på separata sidor i det här avsnittet.
 
-## Det här avsnittet
+## Det här avsnittet {#this-section}
 
 | Sida | Använd den för |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Felsök ett test](/docs/session/debug) | `wdio run --debug=agent` och `wdio repl --session` |
 | [Kommandon](/docs/session-commands) | Alla åtgärder och flaggor |
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 | Meddelande | Vad du ska göra |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Avslutningskoder: 0 lyckades, 1 åtgärden misslyckades, 2 felaktig användning, 3 ett saknat beroende eller saknade inloggningsuppgifter, 4 ingen session med det namnet.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Targets](/docs/session/targets) — öppna en webbläsare, en Android- eller iOS-app eller ett Electron-fönster
 - [WebdriverIO för kodagenter](/docs/ai-agents) — skill, dokumentation och projektregler

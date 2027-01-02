@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Alcuni progetti sono costituiti solo da asset front-end e non richiedono più di un server statico. Questo servizio ti aiuta a eseguire un server di file statici durante i test.
 
-## Installazione
+## Installazione {#installation}
 
 Il modo più semplice è aggiungere `@wdio/static-server-service` come `devDependency` nel tuo `package.json`, tramite:
 
@@ -19,7 +19,7 @@ npm install @wdio/static-server-service --save-dev
 
 Le istruzioni su come installare `WebdriverIO` possono essere trovate [qui](https://webdriver.io/docs/gettingstarted).
 
-## Configurazione
+## Configurazione {#configuration}
 
 Per utilizzare il servizio del server statico, aggiungi `static-server` al tuo array di servizi:
 
@@ -32,9 +32,9 @@ export const config = {
 };
 ```
 
-## Opzioni
+## Opzioni {#options}
 
-### `folders` (obbligatorio)
+### `folders` (obbligatorio) {#folders-required}
 
 Array di percorsi di cartelle e punti di montaggio.
 
@@ -59,7 +59,7 @@ Proprietà:
  };
 ```
 
-### `port`
+### `port` {#port}
 
 Porta su cui collegare il server.
 
@@ -67,7 +67,7 @@ Tipo: `Number`
 
 Predefinito: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 Array di oggetti middleware. Carica e istanzia questi nella configurazione, e passali affinché il server statico li utilizzi.
 

@@ -12,17 +12,17 @@ Capability là một định nghĩa cho một giao diện từ xa. Nó giúp Web
 
 :::
 
-## Capabilities tùy chỉnh
+## Capabilities tùy chỉnh {#custom-capabilities}
 
 Mặc dù số lượng capability được định nghĩa cố định là rất ít, bất kỳ ai cũng có thể cung cấp và chấp nhận các capability tùy chỉnh dành riêng cho driver tự động hóa hoặc giao diện từ xa:
 
-### Các phần mở rộng Capability dành riêng cho trình duyệt
+### Các phần mở rộng Capability dành riêng cho trình duyệt {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: Các phần mở rộng của [Chromedriver](https://chromedriver.chromium.org/capabilities), chỉ áp dụng khi kiểm thử trên Chrome
 - `moz:firefoxOptions`: Các phần mở rộng của [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html), chỉ áp dụng khi kiểm thử trên Firefox
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) để chỉ định môi trường khi sử dụng EdgeDriver để kiểm thử Chromium Edge
 
-### Các phần mở rộng Capability của nhà cung cấp đám mây
+### Các phần mở rộng Capability của nhà cung cấp đám mây {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ Mặc dù số lượng capability được định nghĩa cố định là rấ
 - `LT:Options`: [TestMu AI (trước đây là LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - và nhiều hơn nữa...
 
-### Các phần mở rộng Capability của công cụ tự động hóa
+### Các phần mở rộng Capability của công cụ tự động hóa {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - và nhiều hơn nữa...
 
-### Capabilities của WebdriverIO để quản lý các tùy chọn của browser driver
+### Capabilities của WebdriverIO để quản lý các tùy chọn của browser driver {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO quản lý việc cài đặt và chạy browser driver cho bạn. WebdriverIO sử dụng một capability tùy chỉnh cho phép bạn truyền tham số vào driver.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Các tùy chọn cụ thể được truyền vào Chromedriver khi khởi động nó.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Các tùy chọn cụ thể được truyền vào Geckodriver khi khởi động nó. Ví dụ, `profileRoot` là thư mục mà Geckodriver tạo profile Firefox tạm thời trong đó. Trên Windows trong GitHub Actions, WebdriverIO đặt nó thành `RUNNER_TEMP`; xem [Firefox trên Windows runners](githubactions#firefox-on-windows-runners).
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Các tùy chọn cụ thể được truyền vào Edgedriver khi khởi động nó.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Các tùy chọn cụ thể được truyền vào Safari khi khởi động nó.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ Số lượng tối đa tổng các worker chạy song song cho trình duyệt/c
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ Số lượng tối đa tổng các worker chạy song song cho trình duyệt/c
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ Loại trừ các spec khỏi việc thực thi kiểm thử cho trình duyệt/
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ Theo mặc định, WebdriverIO cố gắng thiết lập một phiên WebDriver
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome và Edge từ 137 đến 156 trở nên chậm hơn sau mỗi thông đi�
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Tải xuống Chromedriver đi kèm với bản phát hành Electron này thay v
 
 </Option>
 
-#### Sử dụng Chromium của Playwright
+#### Sử dụng Chromium của Playwright {#use-playwrights-chromium}
 
 Khi đã cài đặt `playwright-core` và tải xuống trình duyệt của nó (`npx playwright-core install chromium`), hãy trỏ binary của Chrome đến Chromium mà Playwright đã cài đặt:
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 Trên Windows, WebdriverIO không thể đọc phiên bản của binary này, vì vậy nó chọn Chromedriver cho Chrome đã cài đặt của bạn nếu có, nếu không thì chọn phiên bản stable mới nhất. Hãy đặt `browserVersion` thành phiên bản mà lệnh `npx playwright-core install --dry-run chromium` in ra, ví dụ `browserVersion: '160.0.8195.19'`, để có Chromedriver tương ứng.
 
-#### Các tùy chọn Driver chung
+#### Các tùy chọn Driver chung {#common-driver-options}
 
 Mặc dù tất cả các driver đều cung cấp các tham số cấu hình khác nhau, có một số tham số chung mà WebdriverIO hiểu và sử dụng để thiết lập driver hoặc trình duyệt của bạn:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ Mặc dù tất cả các driver đều cung cấp các tham số cấu hình kh
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ Nếu `binary` của driver được đặt, WebdriverIO sẽ không cố gắng
 
 :::
 
-#### Host tải xuống Driver tùy chỉnh
+#### Host tải xuống Driver tùy chỉnh {#custom-driver-download-host}
 
 Nếu không thể truy cập các CDN driver công khai từ môi trường của bạn, ví dụ vì bạn chạy các bài kiểm thử sau một proxy doanh nghiệp hoặc sao chép (mirror) các driver trong một kho lưu trữ artifact nội bộ, bạn có thể trỏ việc tải xuống đến một host tùy chỉnh bằng các biến môi trường sau:
 
@@ -200,7 +200,7 @@ Các biến này chỉ chuyển hướng việc tải xuống driver. Để ngă
 
 :::
 
-#### Các tùy chọn Driver dành riêng cho trình duyệt
+#### Các tùy chọn Driver dành riêng cho trình duyệt {#browser-specific-driver-options}
 
 Để truyền các tùy chọn đến driver, bạn có thể sử dụng các capability tùy chỉnh sau:
 
@@ -220,7 +220,7 @@ Các biến này chỉ chuyển hướng việc tải xuống driver. Để ngă
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ Ví dụ: `9515`
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ Ví dụ: `/`
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ Ghi log của máy chủ vào tệp thay vì stderr, tăng mức log lên `INFO`
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ Ghi log của máy chủ vào tệp thay vì stderr, tăng mức log lên `INFO`
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ Ghi log chi tiết (tương đương với `--log-level=ALL`)
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ Không ghi log gì (tương đương với `--log-level=OFF`)
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ Ghi nối tiếp vào tệp log thay vì ghi đè.
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ Ghi log chi tiết và không cắt bớt các chuỗi dài để log có thể 
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ Thêm dấu thời gian dễ đọc vào log.
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ Hiển thị log từ trình duyệt (ghi đè các tùy chọn ghi log khác).
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ Hiển thị log từ trình duyệt (ghi đè các tùy chọn ghi log khác).
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ Danh sách cho phép (phân tách bằng dấu phẩy) các địa chỉ IP từ
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ Danh sách cho phép (phân tách bằng dấu phẩy) các origin của yêu c�
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ Xem tất cả các tùy chọn của Safaridriver trong [gói driver](https://g
 </TabItem>
 </Tabs>
 
-## Capabilities đặc biệt cho các trường hợp sử dụng cụ thể
+## Capabilities đặc biệt cho các trường hợp sử dụng cụ thể {#special-capabilities-for-specific-use-cases}
 
 Đây là danh sách các ví dụ cho thấy những capability nào cần được áp dụng để đạt được một trường hợp sử dụng nhất định.
 
-### Chạy trình duyệt ở chế độ Headless
+### Chạy trình duyệt ở chế độ Headless {#run-browser-headless}
 
 Chạy trình duyệt headless có nghĩa là chạy một phiên bản trình duyệt không có cửa sổ hoặc giao diện người dùng. Điều này chủ yếu được sử dụng trong các môi trường CI/CD nơi không sử dụng màn hình hiển thị. Để chạy trình duyệt ở chế độ headless, hãy áp dụng các capability sau:
 
@@ -409,7 +409,7 @@ Có vẻ như Safari [không hỗ trợ](https://discussions.apple.com/thread/25
 </TabItem>
 </Tabs>
 
-### Tự động hóa các kênh trình duyệt khác nhau
+### Tự động hóa các kênh trình duyệt khác nhau {#automate-different-browser-channels}
 
 Nếu bạn muốn kiểm thử một phiên bản trình duyệt chưa được phát hành ở dạng stable, ví dụ Chrome Canary, bạn có thể làm điều đó bằng cách đặt capabilities và trỏ đến trình duyệt bạn muốn khởi động, ví dụ:
 
@@ -537,7 +537,7 @@ Khi kiểm thử trên Safari, hãy đảm bảo bạn đã cài đặt [Safari 
 </TabItem>
 </Tabs>
 
-## Mở rộng Capabilities tùy chỉnh
+## Mở rộng Capabilities tùy chỉnh {#extend-custom-capabilities}
 
 Nếu bạn muốn định nghĩa tập capability của riêng mình, chẳng hạn để lưu trữ dữ liệu tùy ý được sử dụng trong các bài kiểm thử cho capability cụ thể đó, bạn có thể làm như sau:
 

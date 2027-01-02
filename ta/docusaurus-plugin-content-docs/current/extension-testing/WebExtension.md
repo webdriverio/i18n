@@ -8,7 +8,7 @@ description: "WebdriverIO அமர்வுக்காக Chrome அல்ல�
 
 கீழே உள்ள capability அமைப்பின் மூலம் முதல் navigation-க்கு முன் எக்ஸ்டென்ஷனை ஏற்றவும். ஒரு [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension) அமர்வின் நடுவே ஒன்றை நிறுவவும் நீக்கவும், [`installExtension`](/docs/api/browser/installExtension) மற்றும் [`uninstallExtension`](/docs/api/browser/uninstallExtension) ஐப் பயன்படுத்தவும்.
 
-## உலாவியில் ஒரு வெப் எக்ஸ்டென்ஷனை ஏற்றுதல்
+## உலாவியில் ஒரு வெப் எக்ஸ்டென்ஷனை ஏற்றுதல் {#loading-a-web-extension-into-the-browser}
 
 முதல் படியாக, சோதிக்கப்படும் எக்ஸ்டென்ஷனை நமது அமர்வின் ஒரு பகுதியாக உலாவியில் ஏற்ற வேண்டும். இது Chrome மற்றும் Firefox-இல் வெவ்வேறு விதமாகச் செயல்படுகிறது.
 
@@ -18,7 +18,7 @@ Safari வெப் எக்ஸ்டென்ஷன்களுக்கான
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Chrome-இல் ஒரு வெப் எக்ஸ்டென்ஷனை ஏற்றுவது, `crx` கோப்பின் `base64` குறியாக்கம் செய்யப்பட்ட string-ஐ வழங்குவதன் மூலமோ அல்லது வெப் எக்ஸ்டென்ஷன் கோப்புறைக்கான பாதையை வழங்குவதன் மூலமோ செய்யலாம். உங்கள் Chrome capabilities-ஐ பின்வருமாறு வரையறுத்து இரண்டாவது முறையைப் பின்பற்றுவதே எளிதானது:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 எக்ஸ்டென்ஷன்களை உள்ளடக்கிய ஒரு Firefox profile-ஐ உருவாக்க, உங்கள் அமர்வை அதற்கேற்ப அமைக்க [Firefox Profile Service](/docs/firefox-profile-service)-ஐப் பயன்படுத்தலாம். இருப்பினும், signing சிக்கல்களால் உள்ளூரில் உருவாக்கப்பட்ட உங்கள் எக்ஸ்டென்ஷனை ஏற்ற முடியாத சிக்கல்களை நீங்கள் சந்திக்கக்கூடும். அப்படியானால், [`installAddOn`](/docs/api/gecko#installaddon) கட்டளை மூலம் `before` hook-இலும் ஒரு எக்ஸ்டென்ஷனை ஏற்றலாம், எ.கா.:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## அமர்வின்போது ஒரு எக்ஸ்டென்ஷனை நிறுவுதல்
+## அமர்வின்போது ஒரு எக்ஸ்டென்ஷனை நிறுவுதல் {#install-an-extension-during-the-session}
 
 v10 முதல், [`browser.installExtension`](/docs/api/browser/installExtension) மற்றும் [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) ஒரு WebDriver BiDi அமர்வின் நடுவே ஒரு வெப் எக்ஸ்டென்ஷனை நிறுவி அதன் id-ஐத் திருப்பித் தருகின்றன. தொடக்கத்தில் எக்ஸ்டென்ஷன் இருக்கக்கூடாத நிலையிலோ, அல்லது அதே சோதனை அதை நிறுவி, பயன்படுத்தி, நீக்கும் நிலையிலோ இவற்றைப் பயன்படுத்தவும்.
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 `uninstallExtension`, `installExtension` திருப்பித் தந்த id string-ஐ எடுத்துக்கொள்கிறது.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome மற்றும் Edge `webExtension.install`-ஐச் செயல்படுத்துகின்றன, ஆனால் `--enable-unsafe-extension-debugging` மற்றும் `--remote-debugging-pipe` உடன் உலாவியைத் தொடங்கும் வரை அதை முடக்கியே வைத்திருக்கின்றன. Chrome 136 மற்றும் புதியவற்றுக்கு `--remote-debugging-pipe` அமைக்கப்படும்போதெல்லாம் `--user-data-dir`-உம் தேவைப்படுகிறது. அந்த arguments இல்லாமல் கட்டளை `unknown error - Method not available` உடன் தோல்வியடையும்.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Edge-க்கு `ms:edgeOptions`-ஐப் பயன்படுத்தவும். Firefox ஒரு சாதாரண BiDi அமர்விலேயே எக்ஸ்டென்ஷனை ஏற்றுகிறது, இந்த arguments தேவையில்லை.
 
-## குறிப்புகள் & உத்திகள்
+## குறிப்புகள் & உத்திகள் {#tips--tricks}
 
 ஒரு வெப் எக்ஸ்டென்ஷனைச் சோதிக்கும்போது உதவியாக இருக்கக்கூடிய பயனுள்ள குறிப்புகள் மற்றும் உத்திகளின் தொகுப்பை பின்வரும் பகுதி கொண்டுள்ளது.
 
-### Chrome-இல் Popup Modal-ஐச் சோதித்தல்
+### Chrome-இல் Popup Modal-ஐச் சோதித்தல் {#test-popup-modal-in-chrome}
 
 உங்கள் [extension manifest](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action)-இல் ஒரு `default_popup` browser action உள்ளீட்டை வரையறுத்தால், அந்த HTML பக்கத்தை நேரடியாகச் சோதிக்கலாம், ஏனெனில் உலாவியின் மேல் பட்டியில் உள்ள எக்ஸ்டென்ஷன் ஐகானைக் கிளிக் செய்வது வேலை செய்யாது. அதற்குப் பதிலாக, popup html கோப்பை நேரடியாகத் திறக்க வேண்டும்.
 

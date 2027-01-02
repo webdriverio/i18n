@@ -58,7 +58,7 @@ export const config = {
 
 Μπορείτε επίσης να δημοσιεύσετε τον reporter στο NPM ώστε να μπορούν όλοι να τον χρησιμοποιήσουν. Ονομάστε το πακέτο όπως τους άλλους reporters `wdio-<reportername>-reporter` και προσθέστε keywords όπως `wdio` ή `wdio-reporter`.
 
-## Χειριστής Events
+## Χειριστής Events {#event-handler}
 
 Μπορείτε να καταχωρήσετε έναν event handler για διάφορα events που ενεργοποιούνται κατά τη διάρκεια των tests. Όλοι οι παρακάτω handlers λαμβάνουν payloads με χρήσιμες πληροφορίες για την τρέχουσα κατάσταση και την πρόοδο.
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## Reporters και παράλληλα tests
+## Reporters και παράλληλα tests {#reporters-and-parallel-tests}
 
 Με [παράλληλα tests σε ένα spec file](./ParallelTests.md), τα tests ενός spec file επικαλύπτονται: το `onTestStart` ενός test μπορεί να έρθει πριν από το `onTestEnd` ενός άλλου, και οι εντολές διαφορετικών tests εναλλάσσονται. Ο `WDIOReporter` το χειρίζεται αυτό για εσάς. Σε παράλληλη λειτουργία, τα events του framework φέρουν δύο επιπλέον πεδία:
 
@@ -187,7 +187,7 @@ export default class CountingReporter extends WDIOReporter {
 
 :::
 
-### Units
+### Units {#units}
 
 Ένα unit είναι ένα test ή scenario με όλες τις προσπάθειές του. Σε παράλληλη λειτουργία, ένα unit είναι ένα browsing context, από το πρώτο του event έως το `context:end`. Σε μια διαδοχική εκτέλεση, ένα unit είναι ένα test ή ένα Cucumber scenario (σε επίπεδο step, το suite του scenario). Το unit είναι το κλειδί που πρέπει να χρησιμοποιείτε για την κατάσταση ανά test ενός reporter, και στις δύο λειτουργίες.
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### Βοηθητικές μέθοδοι δέντρου
+### Βοηθητικές μέθοδοι δέντρου {#tree-helpers}
 
 Ο reporter διατηρεί το suite κάθε stats object. Χρησιμοποιήστε αυτές τις μεθόδους για να διαβάσετε το δέντρο χωρίς δική σας καταγραφή:
 
@@ -254,11 +254,11 @@ export default class PerTestReporter extends WDIOReporter {
 - `this.pathOf(stats)`: τα suites πάνω από τα stats, με το εξωτερικότερο πρώτο, χωρίς το root suite.
 - `this.depthOf(stats)`: ο αριθμός αυτών των suites.
 
-### Κάτοχος ενός log και μιας εντολής
+### Κάτοχος ενός log και μιας εντολής {#owner-of-a-log-and-a-command}
 
 Για ένα log που δεν έχει event, το `getContextTest()` δεν επιστρέφει πάντα τον κάτοχό του. Σε ένα hook, μπορεί να επιστρέψει `undefined` ή το test που ξεκίνησε τελευταίο. Καλέστε το `this.getContextOwner()` για να πάρετε τα stats που κατέχουν την έξοδο του καλούντος: το test του παράλληλου context του, αλλιώς το ανοιχτό hook αυτού του context (πριν από το test του, και μετά από ένα `suite:retry` μέχρι η επόμενη προσπάθεια να ξεκινήσει ένα step), αλλιώς το ανοιχτό hook `beforeAll` / `afterAll` που έχει `hookKind` και κανένα context, αλλιώς, σε ένα διαδοχικό Cucumber scenario πριν από το πρώτο του step, το ανοιχτό hook (με `hookKind`) αυτού του scenario. Αν δεν υπάρχει context σε μια παράλληλη εκτέλεση και δεν εκτελείται κανένα παράλληλο test, ο κάτοχος είναι το τελευταίο test του unit που άνοιξε τελευταίο, όχι το test που ξεκίνησε τελευταίο. Σε όλες τις άλλες περιπτώσεις, είναι το ίδιο με το `getContextTest()`. Η συμπεριφορά των `getContextTest()` και `getContextId()` δεν αλλάζει.
 
-### Hooks
+### Hooks {#hooks}
 
 Τα frameworks μπορούν να στείλουν αυτά τα πεδία σε ένα hook. Ένα framework που δεν στέλνει `hookKind` διατηρεί τους παλιούς κανόνες κατόχου του reporter, οι οποίοι χρησιμοποιούν τον τίτλο του hook. Αν γράφετε έναν adapter για ένα framework, στείλτε `hookKind` για να λάβετε τους νέους κανόνες.
 
@@ -272,7 +272,7 @@ export default class PerTestReporter extends WDIOReporter {
 - `test.file`: η διαδρομή του spec file του test (το feature file για το Cucumber), όταν το framework τη στέλνει (τα Mocha, Jasmine, Cucumber και Vitest το κάνουν). Με ομαδοποιημένα spec files, κάθε Mocha test εκτός κάθε `describe()` έχει το δικό του spec file. Ένα Jasmine test εκτός κάθε `describe()` δεν έχει αρχείο.
 - `hookStats.state`: ο βασικός reporter ορίζει `'failed'` όταν το hook απέτυχε, ή `'skipped'` όταν το framework παρέλειψε το hook (Mocha `this.skip()`, αποτέλεσμα hook του Cucumber `SKIPPED`). Ένα hook που πέρασε διατηρεί `undefined`. Ένας reporter μπορεί να ορίσει `'passed'` στα δικά του stats (ο `AllureReporter` το κάνει). Κάθε reporter έχει το δικό του `HookStats`.
 
-### Όνομα browser
+### Όνομα browser {#browser-name}
 
 Τα `runner.capabilities` είναι τα capabilities του session (σε μια multi-remote εκτέλεση, ένας χάρτης από τα ονόματα των instances στα capabilities τους). Για να εμφανίσετε τον browser που εκτελέστηκε, χρησιμοποιήστε το `getBrowserNames(runner.capabilities, runner.isMultiRemote)` (ένα export του `@wdio/reporter`). Επιστρέφει ένα όνομα για κάθε session, με τη σειρά των multi-remote instances: το αποτέλεσμα του `getBrowserName(caps)` (ο browser, αλλιώς η εφαρμογή Appium), αλλιώς το όνομα της συσκευής Appium. Ένα session χωρίς κανένα από αυτά δεν έχει καταχώρηση. Αν ο reporter σας έχει μια επιλογή για το όνομα του browser, εμφανίστε αυτή την επιλογή όταν ο χρήστης την ορίζει, αλλιώς αυτά τα ονόματα. Για να βάλετε τα capabilities σε ένα όνομα αρχείου ή όνομα πακέτου, χρησιμοποιήστε το `sanitizeCaps(caps)`: επιστρέφει ένα string capabilities. Για να πάρετε τα capabilities κάθε session με το όνομα του multi-remote instance του, χρησιμοποιήστε το `getSessions(runner.capabilities, runner.isMultiRemote)`: επιστρέφει `{ name?, capabilities }[]` (το `name` ορίζεται μόνο σε multi-remote εκτέλεση), ξεδιπλώνει το `alwaysMatch`, και διατηρεί ένα multi-remote instance χωρίς capabilities με το όνομά του και κενά capabilities. Για να εμφανίσετε ένα mobile session με τη συσκευή και την πλατφόρμα του, χρησιμοποιήστε το `getSessionNames(runner.capabilities, runner.isMultiRemote)`: προσθέτει ` on <device> (<platform> <version>)` στο όνομα, για παράδειγμα `MyApp.app on iPhone 17 (iOS 18.2)`, και αφήνει έναν desktop browser ως έχει.
 
@@ -284,7 +284,7 @@ export default class PerTestReporter extends WDIOReporter {
 
 :::
 
-## Αναμονή μέχρι `isSynchronised`
+## Αναμονή μέχρι `isSynchronised` {#wait-until-issynchronised}
 
 Αν ο reporter σας πρέπει να εκτελέσει async λειτουργίες για την αναφορά των δεδομένων (π.χ. ανέβασμα αρχείων log ή άλλων assets), μπορείτε να κάνετε overwrite τη μέθοδο `isSynchronised` στον προσαρμοσμένο reporter σας ώστε ο WebdriverIO runner να περιμένει μέχρι να ολοκληρώσετε τους υπολογισμούς σας. Ένα παράδειγμα αυτού φαίνεται στο [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts):
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 Με αυτόν τον τρόπο ο runner θα περιμένει μέχρι να ανέβουν όλες οι πληροφορίες log.
 
-## Δημοσίευση του Reporter στο NPM
+## Δημοσίευση του Reporter στο NPM {#publish-reporter-on-npm}
 
 Για να γίνει ο reporter πιο εύκολος στη χρήση και στην ανακάλυψη από την κοινότητα του WebdriverIO, ακολουθήστε αυτές τις συστάσεις:
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### Προσθήκη του δημοσιευμένου Service στο WDIO CLI και στα Docs
+### Προσθήκη του δημοσιευμένου Service στο WDIO CLI και στα Docs {#add-published-service-to-wdio-cli-and-docs}
 
 Εκτιμούμε πραγματικά κάθε νέο plugin που θα μπορούσε να βοηθήσει άλλους ανθρώπους να εκτελούν καλύτερα tests! Αν έχετε δημιουργήσει ένα τέτοιο plugin, σκεφτείτε να το προσθέσετε στο CLI και στα docs μας ώστε να βρίσκεται πιο εύκολα.
 

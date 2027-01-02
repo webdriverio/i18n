@@ -19,7 +19,7 @@ WebdriverIOでは、単一のテストで複数の自動化セッションを実
 
 ほとんどのマルチリモートコマンドは結果の配列を返します。最初の結果はケイパビリティオブジェクトで最初に定義されたケイパビリティを表し、2番目の結果は2番目のケイパビリティを表す、というようになります。`mock()`は配列ではなく`MultiRemoteMock`を返します。[mock()が返すもの](#what-mock-returns)を参照してください。
 
-## スタンドアロンモードの使用
+## スタンドアロンモードの使用 {#using-standalone-mode}
 
 以下は、__スタンドアロンモード__でマルチリモートインスタンスを作成する方法の例です:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## WDIOテストランナーの使用
+## WDIOテストランナーの使用 {#using-wdio-testrunner}
 
 WDIOテストランナーでマルチリモートを使用するには、`wdio.conf.js`の`capabilities`オブジェクトを(ケイパビリティのリストの代わりに)ブラウザ名をキーとするオブジェクトとして定義するだけです:
 
@@ -188,7 +188,7 @@ assert.true(
 
 マルチリモートを使用すると、複数のブラウザに並列で同じ操作をさせる場合でも、連携して異なる操作をさせる場合でも、簡単かつ便利に制御できます。
 
-### `$`が返すもの
+### `$`が返すもの {#what--returns}
 
 マルチリモートブラウザでは、`$`、`custom$`、`react$`は1つの`MultiRemoteElement`を返します。マルチリモート要素では、`shadow$`、`nextElement`、`previousElement`、`parentElement`も同様に1つを返します。そのコマンドはすべてのインスタンスで実行され、`getInstance`は1つのブラウザの要素を返します。
 
@@ -200,7 +200,7 @@ await button.click()                                  // すべてのブラウ�
 await button.getInstance('myChromeBrowser').click()  // Chromeでのみクリックする
 ```
 
-### `$$`が返すもの
+### `$$`が返すもの {#what--returns-1}
 
 マルチリモートブラウザでは、`$$`は`MultiRemoteElementArray`を返します。各エントリはすべてのインスタンスを一度に対象とする`MultiRemoteElement`であり、配列自体は通常の`ElementArray`と同じ情報を持ちます。`custom$$`、`react$$`、およびマルチリモート要素での`shadow$$`も同じ種類のリストを返します。
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // 順序に関係なくChromeのモッ�
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## browserオブジェクトを介して文字列でブラウザインスタンスにアクセスする
+## browserオブジェクトを介して文字列でブラウザインスタンスにアクセスする {#accessing-browser-instances-using-strings-via-the-browser-object}
 グローバル変数(例: `myChromeBrowser`、`myFirefoxBrowser`)を介してブラウザインスタンスにアクセスするだけでなく、`browser`オブジェクトを介して、例えば`browser["myChromeBrowser"]`や`browser["myFirefoxBrowser"]`のようにアクセスすることもできます。`browser.instances`を介してすべてのインスタンスのリストを取得できます。これは、どちらのブラウザでも実行できる再利用可能なテストステップを作成する際に特に便利です。例:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## アサーション
+## アサーション {#assertions}
 
 `expect`マッチャーは、マルチリモートのブラウザ、要素、モックをサポートしています。デフォルトでは、すべてのインスタンスが期待値に一致する必要があります:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 サポートされているすべてのマッチャーと必要な設定については、[expect-webdriverioのマルチリモートガイド](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md)を参照してください。
 
-## 1つのインスタンスへのアクセス
+## 1つのインスタンスへのアクセス {#accessing-one-instance}
 
 インスタンス名は、マルチリモートブラウザやマルチリモート要素のプロパティではありません。`browser.myChromeBrowser`や`elem.myChromeDriver`は設定されていません。`getInstance`でセッションを取得するか、`select`でマルチリモートオブジェクトを絞り込んでください:
 

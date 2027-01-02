@@ -13,9 +13,9 @@ Par conséquent, le temps est un élément crucial de l'ensemble du processus de
     title="Timeouts"
 />
 
-## Délais d'attente WebDriver
+## Délais d'attente WebDriver {#webdriver-timeouts}
 
-### Délai d'attente des scripts de session
+### Délai d'attente des scripts de session {#session-script-timeout}
 
 Une session possède un délai d'attente des scripts de session qui spécifie le temps d'attente pour l'exécution des scripts asynchrones. Sauf indication contraire, il est de 30 secondes. Vous pouvez définir ce délai d'attente comme ceci :
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### Délai d'attente de chargement de page de session
+### Délai d'attente de chargement de page de session {#session-page-load-timeout}
 
 Une session possède un délai d'attente de chargement de page de session qui spécifie le temps d'attente pour que le chargement de la page se termine. Sauf indication contraire, il est de 300 000 millisecondes.
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad` est le nom WebDriver des [timeouts](https://www.w3.org/TR/webdriver/#set-timeouts). WebdriverIO v10 accepte uniquement cette clé.
 
-### Délai d'attente implicite de session
+### Délai d'attente implicite de session {#session-implicit-wait-timeout}
 
 Une session possède un délai d'attente implicite de session. Celui-ci spécifie le temps d'attente pour la stratégie de localisation implicite des éléments lors de la recherche d'éléments à l'aide des commandes [`findElement`](/docs/api/webdriver#findelement) ou [`findElements`](/docs/api/webdriver#findelements) ([`$`](/docs/api/browser/$) ou [`$$`](/docs/api/browser/$$), respectivement, lors de l'exécution de WebdriverIO avec ou sans le testrunner WDIO). Sauf indication contraire, il est de 0 milliseconde.
 
@@ -49,9 +49,9 @@ Vous pouvez définir ce délai d'attente via :
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## Délais d'attente liés à WebdriverIO
+## Délais d'attente liés à WebdriverIO {#webdriverio-related-timeouts}
 
-### Délai d'attente `WaitFor*`
+### Délai d'attente `WaitFor*` {#waitfor-timeout}
 
 WebdriverIO fournit plusieurs commandes pour attendre que des éléments atteignent un certain état (par exemple activé, visible, existant). Ces commandes prennent un argument de sélecteur et un nombre de délai d'attente, qui détermine combien de temps l'instance doit attendre que cet élément atteigne l'état. L'option `waitforTimeout` vous permet de définir le délai d'attente global pour toutes les commandes `waitFor*`, afin que vous n'ayez pas à définir le même délai d'attente encore et encore. _(Notez le `f` en minuscule !)_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### Un élément que la page a supprimé
+### Un élément que la page a supprimé {#an-element-that-the-page-removed}
 
 Lorsque la page supprime ou affiche à nouveau un élément, WebdriverIO le retrouve à l'aide de son sélecteur et attend jusqu'à `waitforTimeout`. S'il est présent, la commande s'exécute sur celui-ci. Sinon, la commande échoue avec :
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## Délais d'attente liés au framework
+## Délais d'attente liés au framework {#framework-related-timeouts}
 
 Le framework de test que vous utilisez avec WebdriverIO doit gérer les délais d'attente, d'autant plus que tout est asynchrone. Il garantit que le processus de test ne reste pas bloqué si quelque chose se passe mal.
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### Délais d'attente Mocha et hooks WebdriverIO
+### Délais d'attente Mocha et hooks WebdriverIO {#mocha-timeouts-and-the-webdriverio-hooks}
 
 Un test ou un hook Mocha peut modifier son propre délai d'attente avec `this.timeout(ms)`. Utilisez une `function`, et non une fonction fléchée, pour obtenir `this`. WebdriverIO suit cette modification, y compris `this.timeout(0)`, qui désactive le délai d'attente. Avec `mochaOpts.parallelMode`, seul `mochaOpts.timeout` s'applique : `this.timeout()` dans un test ou un hook lève une erreur, et un délai d'attente d'une suite ou de `it(...).timeout()` est ignoré, avec un avertissement. Voir [Tests parallèles dans un fichier de spécification](./ParallelTests.md#hooks-and-timeouts).
 

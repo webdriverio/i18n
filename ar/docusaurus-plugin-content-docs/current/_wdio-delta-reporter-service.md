@@ -16,7 +16,7 @@ custom_edit_url: https://github.com/delta-reporter/delta-reporter-wdio/edit/mast
 ![لقطة شاشة لمراسل Delta](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## التثبيت
+## التثبيت {#installation}
 
 
 الطريقة الأسهل هي الاحتفاظ بـ `@delta-reporter/wdio-delta-reporter-service` كاعتماد تطوير في ملف `package.json` الخاص بك.
@@ -35,7 +35,7 @@ custom_edit_url: https://github.com/delta-reporter/delta-reporter-wdio/edit/mast
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## التكوين
+## التكوين {#configuration}
 
 
 يتكون ملحق Delta reporter لـ WebdriverIO من مزيج بين [خدمة WebdriverIO](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) و[مراسل](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter)، لذلك يجب تعريفه كمراسل وكخدمة في ملف التكوين.
@@ -64,7 +64,7 @@ exports.config = {
 ```
 
 
-## إضافة لقطات الشاشة والفيديوهات
+## إضافة لقطات الشاشة والفيديوهات {#add-screenshots-and-videos}
 
 يمكن إرفاق لقطات الشاشة بالتقرير باستخدام أمر `sendFileToTest` في خطاف afterTest في ملف تكوين wdio. المعلمات هي `type` و `file` و `description`:
 - `type`: يمكن أن يكون `img` أو `video`
@@ -153,7 +153,7 @@ exports.config = {
 }
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 لكل تشغيل اختبار، يستمع ملحق Delta إلى DELTA_LAUNCH_ID. هناك حالتان رئيسيتان:
 
@@ -191,7 +191,7 @@ exports.config = {
   }
 ```
 
-## إرسال بيانات إضافية إلى Delta Reporter
+## إرسال بيانات إضافية إلى Delta Reporter {#sending-extra-data-to-delta-reporter}
 
 من الممكن إرسال بيانات مخصصة لعرضها في Delta Reporter باستخدام ميزة SmartLinks.
 

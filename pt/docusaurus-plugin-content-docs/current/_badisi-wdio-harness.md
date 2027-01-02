@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-#### Testes de componentes
+#### Testes de componentes {#component-test-harnesses}
 
 > Um harness de componente é uma classe que permite que um teste interaja com um componente por meio de uma API suportada. A API de cada harness interage com um componente da mesma forma que um usuário faria. Ao usar a API de harness, um teste se isola contra atualizações nos detalhes internos de um componente, como a alteração de sua estrutura DOM. A ideia para os harnesses de componentes vem do padrão [PageObject](https://martinfowler.com/bliki/PageObject.html) comumente usado para testes de integração.
 
@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-## Instalação
+## Instalação {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -53,7 +53,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## Uso
+## Uso {#usage}
 
 __Métodos__
 
@@ -93,20 +93,20 @@ describe('Angular Material Harness', () => {
 Mais exemplos [aqui][examples].
 
 
-## Desenvolvimento
+## Desenvolvimento {#development}
 
 Veja a [documentação para desenvolvedores][developer].
 
 
-## Contribuindo
+## Contribuindo {#contributing}
 
-#### > Quer ajudar?
+#### > Quer ajudar? {#-want-to-help-}
 
 Quer relatar um bug, contribuir com código ou melhorar a documentação? Excelente!
 
 Mas, por favor, leia primeiro as diretrizes para [contribuir][contributing], e aprenda sobre o processo de submissão, regras de codificação e mais.
 
-#### > Código de Conduta
+#### > Código de Conduta {#-code-of-conduct}
 
 Por favor, leia e siga o [Código de Conduta][codeofconduct] e me ajude a manter este projeto aberto e inclusivo.
 

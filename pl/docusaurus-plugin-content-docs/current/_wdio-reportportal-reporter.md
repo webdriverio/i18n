@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > Wtyczka reportera WebdriverIO do raportowania wyników do Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## Instalacja
+## Instalacja {#installation}
 
 Najłatwiejszym sposobem jest zachowanie `wdio-reportportal-reporter` i `wdio-reportportal-service` jako devDependency w Twoim `package.json`.
 
@@ -29,7 +29,7 @@ Najłatwiejszym sposobem jest zachowanie `wdio-reportportal-reporter` i `wdio-re
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj](https://webdriver.io/docs/gettingstarted.html).
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Skonfiguruj katalog wyjściowy w pliku wdio.conf.js:
 
@@ -91,7 +91,7 @@ Metody API mogą być dostępne za pomocą:
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Opis metod
+### Opis metod {#methods-description}
 
 * `reporter.addAttribute({key, value})` – dodaje atrybut do bieżącego testu.
   * `key` (*string*, opcjonalnie) - klucz atrybutu. Musi być niepustym ciągiem znaków.
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Uzyskiwanie linku do strony uruchomienia w interfejsie Report Portal
+## Uzyskiwanie linku do strony uruchomienia w interfejsie Report Portal {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Raportowanie testu do istniejącego uruchomienia
+## Raportowanie testu do istniejącego uruchomienia {#reporting-test-to-existing-launch}
 
 Jeśli chcesz raportować test do istniejącego aktywnego uruchomienia, możesz przekazać go do reportera za pomocą zmiennej środowiskowej `REPORT_PORTAL_LAUNCH_ID`
 Jesteś odpowiedzialny za zakończenie uruchomienia, jak również rozpoczęcie takiego uruchomienia.
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## Licencja
+## Licencja {#license}
 
 Ten projekt jest objęty licencją MIT - więcej szczegółów w pliku [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE)

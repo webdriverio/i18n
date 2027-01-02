@@ -6,7 +6,7 @@ description: Android மற்றும் iOS எமுலேட்டர்க
 
 WebdriverIO, WebDriver புரோட்டோகாலைப் பயன்படுத்தும் [Appium](/docs/appium) மூலம் Android மற்றும் iOS-ஐ தானியக்கமாக்குகிறது. உங்கள் சோதனைகள் பிரவுசர் சோதனைகளைப் போலவே அதே `browser` ஆப்ஜெக்ட் (`driver` என்ற மாற்றுப் பெயருடன்), `$`/`$$` செலக்டர்கள் மற்றும் `expect` மேட்சர்களைப் பயன்படுத்துகின்றன. Appium ஒவ்வொரு செஷனையும் `appium:automationName` மூலம் தேர்ந்தெடுக்கப்பட்ட பிளாட்ஃபார்ம் டிரைவருக்கு அனுப்புகிறது. Android-க்கு அது `UiAutomator2` ஆகும், கூடுதல் செலக்டர் உத்திகளைத் திறக்கும் மாற்றாக Espresso உள்ளது. iOS மற்றும் iPadOS-க்கு அது `XCUITest` ஆகும். இந்த டிரைவர்களைக் கொண்டு நீங்கள் நேட்டிவ் ஆப்களையும், Android-இல் Chrome அல்லது iOS-இல் Safari-இல் மொபைல் வெப்பையும் சோதிக்கலாம். நேட்டிவ் கான்டெக்ஸ்ட் மற்றும் உட்பொதிக்கப்பட்ட வெப்வியூக்களுக்கு இடையே மாறி ஹைப்ரிட் ஆப்களையும் சோதிக்கலாம். செஷன்கள் Android எமுலேட்டர்கள், iOS சிமுலேட்டர்கள், உண்மையான சாதனங்கள் அல்லது Sauce Labs, BrowserStack, TestingBot மற்றும் TestMu AI போன்ற சாதன கிளவுட்களில் இயங்கலாம். [`@wdio/appium-service`](/docs/appium-service) உங்களுக்காக ஒரு லோக்கல் Appium சர்வரைத் தொடங்கி நிறுத்துகிறது. மூல Appium API-க்கு மேலாக, WebdriverIO `tap`, `swipe`, `longPress`, `scrollIntoView` மற்றும் `switchContext` போன்ற கிராஸ்-பிளாட்ஃபார்ம் [மொபைல் கட்டளைகளைச்](/docs/api/mobile) சேர்க்கிறது.
 
-## விரைவுத் தொடக்கம்
+## விரைவுத் தொடக்கம் {#quick-start}
 
 முன்தேவைகள்: Android-க்கு, Android SDK மற்றும் ஒரு எமுலேட்டருடன் கூடிய Android Studio; iOS-க்கு, macOS-இல் Xcode மற்றும் ஒரு சிமுலேட்டர். `npx appium-installer` சூழல் அமைப்பின் வழியாக உங்களுக்கு வழிகாட்டுகிறது, மேலும் `npm init wdio@latest .` ஒரு மொபைல் ப்ராஜெக்டை உருவாக்குகிறது (Android அல்லது iOS-ஐத் தேர்ந்தெடுக்கவும்). கைமுறையாக அமைக்க:
 
@@ -94,7 +94,7 @@ npx wdio run ./wdio.conf.ts
 
 iOS மொபைல் வெப்பிற்கு, `platformName: 'iOS'`, `browserName: 'Safari'` மற்றும் `'appium:automationName': 'XCUITest'` ஆகியவற்றைப் பயன்படுத்தவும்.
 
-## உங்கள் பாதையைத் தேர்ந்தெடுங்கள்
+## உங்கள் பாதையைத் தேர்ந்தெடுங்கள் {#choose-your-path}
 
 - [Appium அமைப்பு](/docs/appium): Appium எந்த பிளாட்ஃபார்ம்களை உள்ளடக்குகிறது (iOS, Android, Tizen, TV ஆப்கள்) மற்றும் டூல்செயினை எவ்வாறு நிறுவுவது.
 - [Appium சர்வீஸ்](/docs/appium-service): சர்வீஸ் விருப்பங்கள் (`args`, `command`, `logPath`), Appium Inspector-ஐத் திறக்க `npx start-appium-inspector`, மற்றும் மெதுவான XPath செலக்டர்களுக்கான பீட்டா ஆப்டிமைசர்.
@@ -108,14 +108,14 @@ iOS மொபைல் வெப்பிற்கு, `platformName: 'iOS'`, `b
 
 [`browser.emulate('device', ...)`](/docs/emulation) மூலம் டெஸ்க்டாப் பிரவுசரில் ஒரு சாதன வியூபோர்ட்டை எமுலேட் செய்வது மொபைல் சோதனை அல்ல. டெஸ்க்டாப் பிரவுசர் எஞ்சின்கள் மொபைல் எஞ்சின்களிலிருந்து வேறுபடுகின்றன, எனவே அதற்குப் பதிலாக உண்மையான மொபைல் பிரவுசருடன் Appium-ஐப் பயன்படுத்தவும்.
 
-## சிக்கல் தீர்வு
+## சிக்கல் தீர்வு {#troubleshooting}
 
 - செஷன் தொடங்கவில்லை: உங்கள் `appium:automationName`-க்கான Appium டிரைவர் நிறுவப்பட்டுள்ளதா என்பதையும், எமுலேட்டர் அல்லது சிமுலேட்டர் இயங்குகிறதா என்பதையும் உறுதிப்படுத்தவும். நீங்கள் Appium போர்ட்டை மாற்றவில்லை என்றால் `port: 4723`-ஐப் பயன்படுத்தவும்.
 - iOS-ஆல் வெப்வியூவைக் கண்டுபிடிக்க முடியவில்லை: `appium:webviewConnectRetries`, `appium:webviewConnectTimeout` அல்லது `appium:includeSafariInWebviews`-ஐ முயற்சிக்கவும் ([ஹைப்ரிட் ஆப்கள்](/docs/api/mobile#hybrid-apps) பார்க்கவும்).
 - Android வெப்வியூ தோன்ற தாமதமாகிறது: `getContexts`/`switchContext`-இல் `androidWebviewConnectionRetryTime` மற்றும் `androidWebviewConnectTimeout`-ஐ சரிசெய்யவும்.
 - நேட்டிவ் செலக்டர்களால் Flutter விட்ஜெட்கள் கண்டுபிடிக்கப்படவில்லை: இது எதிர்பார்க்கப்படுவதே. [Flutter வழிகாட்டியில்](/docs/flutter-testing/introduction) விவரிக்கப்பட்டுள்ள Flutter டிரைவர் மற்றும் ஃபைண்டர்களைப் பயன்படுத்தவும்.
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [கட்டமைப்பு](/docs/configuration) மற்றும் [கேபபிலிட்டிகள்](/docs/capabilities) குறிப்புகள்.
 - Android மற்றும் iOS ஸ்பெக்களுக்கு இடையே திரைகளைப் பகிர [Page Object Pattern](/docs/pageobjects).

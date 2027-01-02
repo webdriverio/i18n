@@ -12,7 +12,7 @@ Tệp `wdio.conf.ts` là tệp cấu hình cốt lõi của bất kỳ dự án 
 Để hiểu đầy đủ về các hạn chế, các lệnh được hỗ trợ và các phần mở rộng giao thức, hãy tham khảo kho lưu trữ chính thức của công cụ: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### Cấu hình Capabilities (Android & iOS)
+### Cấu hình Capabilities (Android & iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### Lưu ý quan trọng về đường dẫn tệp (appium:app)
+### Lưu ý quan trọng về đường dẫn tệp (appium:app) {#important-observations-on-file-paths-appium}
 
 Việc khai báo đường dẫn tệp nhị phân của ứng dụng (`.apk` cho Android, `.app` hoặc `.ipa` cho iOS) trong thuộc tính `appium:app` cần được chú ý cẩn thận tùy thuộc vào hệ điều hành và môi trường mục tiêu:
 

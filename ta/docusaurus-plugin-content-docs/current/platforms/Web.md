@@ -6,7 +6,7 @@ description: Chrome, Firefox, Microsoft Edge மற்றும் Safari-இல
 
 WebdriverIO நிலையான உலாவி டிரைவர்கள் மூலம் டெஸ்க்டாப் உலாவிகளை (Chrome, Chromium, Firefox, Microsoft Edge மற்றும் Safari) தானியக்கமாக்குகிறது. இயல்பாக, இது ஒரு [WebDriver BiDi](/docs/automationProtocols) அமர்வைத் திறக்க முயல்கிறது. இது கிளாசிக் WebDriver நெறிமுறையின் இருதிசை (bi-directional) வாரிசு ஆகும். நெட்வொர்க் மாக்கிங் மற்றும் Web API எமுலேஷன் போன்ற அம்சங்களை BiDi இயக்குகிறது. இதிலிருந்து விலக, உங்கள் capabilities-இல் `wdio:enforceWebDriverClassic: true` என அமைக்கவும். டிரைவர்களை நீங்களே நிறுவ வேண்டியதில்லை: ஒரு `browserName`-ஐ அமைத்தால், WebdriverIO பொருத்தமான Chromedriver, Geckodriver அல்லது Edgedriver-ஐப் பதிவிறக்கித் தொடங்குகிறது. உள்ளூர் நிறுவல் எதுவும் இல்லையெனில், இது Chrome, Chromium அல்லது Firefox-ஐயும் நிறுவுகிறது. Microsoft Edge ஏற்கனவே நிறுவப்பட்டிருக்க வேண்டும், மேலும் Safaridriver macOS உடன் வருகிறது. அதே testrunner, Browser Runner மூலம் உலாவிக்குள்ளேயே சோதனைகளையும் இயக்க முடியும். இது React, Vue, Svelte, SolidJS, Preact, Lit மற்றும் Stencil ஆகியவற்றுக்கான unit மற்றும் component சோதனைகளை உள்ளடக்குகிறது.
 
-## விரைவுத் தொடக்கம்
+## விரைவுத் தொடக்கம் {#quick-start}
 
 `npm init wdio@latest .` மூலம் ஒரு திட்டத்தை ஊடாடும் முறையில் உருவாக்குங்கள். `--yes` கொடுத்தால் இயல்புநிலைகள் தேர்ந்தெடுக்கப்படும்: Mocha, Chrome மற்றும் page objects. ஒரு திட்டத்தைக் கைமுறையாக அமைக்க, testrunner, ஒரு framework adapter, ஒரு reporter மற்றும் TypeScript-க்கான `tsx` ஆகியவற்றை நிறுவுங்கள்:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 ஒவ்வொரு capability-க்கும் தனித்தனி worker செயல்முறைகள் கிடைக்கின்றன, எனவே இது spec-ஐ Chrome மற்றும் Firefox இரண்டிலும் இயக்குகிறது. பிற செல்லுபடியான `browserName` மதிப்புகள் `chromium`, `msedge` மற்றும் `safari` ஆகும். headless முறையில் இயக்க, `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }` போன்ற உலாவி arguments-ஐச் சேர்க்கவும். Firefox மற்றும் Edge-க்கு [Run Browser Headless](/docs/capabilities#run-browser-headless) பார்க்கவும்; Safari-இல் headless முறை இல்லை.
 
-## உங்கள் பாதையைத் தேர்ந்தெடுங்கள்
+## உங்கள் பாதையைத் தேர்ந்தெடுங்கள் {#choose-your-path}
 
 உலாவிகள் முழுவதும் end-to-end சோதனை:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Browser Runner-க்கு `@wdio/browser-runner` தேவை. React preset-க்கு `@vitejs/plugin-react`-உம் தேவை, மேலும் rendering-க்கு `@testing-library/react`-ஐ வழிகாட்டிகள் பரிந்துரைக்கின்றன. `vue`, `svelte`, `solid`, `react`, `preact` மற்றும் `stencil` ஆகியவற்றுக்கு presets உள்ளன. பிற எதற்கும், அதற்குப் பதிலாக `viteConfig`-ஐப் பயன்படுத்துங்கள்.
 
-## சிக்கல் தீர்வு
+## சிக்கல் தீர்வு {#troubleshooting}
 
 - CI-இல் "user data directory is already in use" அல்லது "DevToolsActivePort file doesn't exist" பிழையுடன் Chrome தொடங்கத் தவறினால்: [Headless & Display Servers](/docs/headless-and-display-servers#troubleshooting) பார்க்கவும்.
 - Windows-இல் அல்லது Linux-இல் Xvfb-இன் கீழ், headed உலாவி மற்றும் இணை workers உடன் Hover அல்லது `moveTo()` சோதனைகள் இடையிடையே தோல்வியடைந்தால்: OS pointer-இன் கீழ் மற்றொரு worker-இன் உலாவிச் சாளரம் திறக்கும்போது அல்லது மூடும்போது, அதன் கீழுள்ள பக்கம் உண்மையான மவுஸ் நிகழ்வுகளைப் பெறுகிறது. `wdio run --headless` மூலம் அல்லது [Run Browser Headless](/docs/capabilities#run-browser-headless)-இல் உள்ள args மூலம் headless முறையில் இயக்குங்கள். Linux-இல், [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`) இதையும் தவிர்க்கிறது.
@@ -127,7 +127,7 @@ Browser Runner-க்கு `@wdio/browser-runner` தேவை. React preset-�
 - proxy-க்குப் பின்னால் டிரைவர்கள் அல்லது உலாவிகளைப் பதிவிறக்க முடியவில்லை என்றால்: [Custom Driver Download Host](/docs/capabilities#custom-driver-download-host) மற்றும் [Proxy Setup](/docs/proxy) பார்க்கவும்.
 - நிலையற்ற (flaky) சோதனைகள்: [Retry Flaky Tests](/docs/retry) மற்றும் [Debugging](/docs/debugging) பார்க்கவும்.
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - ஒவ்வொரு `wdio.conf.ts` விருப்பத்திற்குமான [Configuration](/docs/configuration) குறிப்பு.
 - [TypeScript Setup](/docs/typescript) மற்றும் [Frameworks](/docs/frameworks) (Mocha, Jasmine, Cucumber).

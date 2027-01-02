@@ -12,11 +12,11 @@ custom_edit_url: https://github.com/QualityOps/wdio-timeline-reporter/edit/maste
 
 ![example.png](https://github.com/QualityOps/wdio-timeline-reporter/blob/master/./images/example.png)
 
-## لماذا
+## لماذا {#why}
 
 لأننا نقضي الكثير من الوقت في تصحيح الاختبارات الفاشلة بالتبديل من إخراج المحطة الطرفية إلى عرض لقطات شاشة الخطأ وما إلى ذلك. يجمع هذا المراسل جميع المعلومات النموذجية التي ستحتاجها في تقرير واحد. قم بتشغيل الاختبارات واحصل على جدول زمني لطيف للأحداث يمكنك النظر إليها للتحقق بشكل أكبر من أن كل شيء يبدو على ما يرام.
 
-#### تتضمن الميزات:
+#### تتضمن الميزات: {#features-include}
 
 - يعمل بشكل رائع مع أطر Mocha و Jasmine. يعمل أيضًا مع Cucumber ولكن سيتم الإبلاغ عن كل خطوة كاختبار
 - ملخص صاخب لنتائج الاختبار.
@@ -31,7 +31,7 @@ custom_edit_url: https://github.com/QualityOps/wdio-timeline-reporter/edit/maste
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا](http://webdriver.io/guide/getstarted/install.html).
 
-## التثبيت
+## التثبيت {#installation}
 
 **للإصدار المتوافق مع WEBDRIVERIO V4 انظر [هنا](https://github.com/QualityOps/wdio-timeline-reporter/tree/v4)**
 
@@ -49,7 +49,7 @@ npm install --save wdio-timeline-reporter
 }
 ```
 
-### الاستخدام
+### الاستخدام {#usage}
 
 أضف `timeline` إلى مصفوفة المراسلين في ملف تكوين wdio الخاص بك.
 
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### خيارات المراسل
+### خيارات المراسل {#reporter-options}
 
 إذا كنت ترغب في تجاوز تكوين المراسل الافتراضي، أضف كائن حرفي reporterOptions إلى مصفوفة timeline ضمن reporters كما هو موضح أدناه.
 
@@ -87,11 +87,11 @@ exports.config = {
 | 7.    | قيمة لتقليل العدد الإجمالي للبكسل. ذات صلة فقط إذا كان خيار `resize` صحيحًا. الافتراضي إلى `1` القيم الصالحة `1 - 5`                                                                    |
 | 8.    | عدد مرات التقاط لقطات الشاشة. القيم المدعومة هي `on:error`، `before:click`، `none`. الافتراضي إلى `none`. `before:click` هو خيار رائع لإنشاء جدول زمني للقطات الشاشة للتطبيق قيد الاختبار. |
 
-### إضافة معلومات إضافية إلى سياق الاختبار
+### إضافة معلومات إضافية إلى سياق الاختبار {#add-additional-information-to-test-context}
 
 من الممكن إضافة معلومات إضافية إلى اختبار باستخدام الطريقة الثابتة `addContext`. يمكن أن يكون هذا مفيدًا لإضافة معلومات مهمة يمكن أن تساعد في تصحيح الاختبارات الفاشلة، على سبيل المثال، مستخدم تم إنشاؤه أثناء تشغيل الاختبار باسم مستخدم ديناميكي
 
-#### الاستخدام الأساسي
+#### الاستخدام الأساسي {#basic-usage}
 
 تقبل الطريقة الثابتة `TimelineReporter.addContext` إما معلمة سلسلة أو معلمة مكتوبة حرفيًا بخاصيتين `title` و `value` مثل
 
@@ -101,7 +101,7 @@ exports.config = {
 
 يمكن أن تكون القيمة أيضًا رابطًا
 
-##### مثال Mocha
+##### مثال Mocha {#mocha-example}
 
 ```js
 const TimelineReporter = require('wdio-timeline-reporter').default;
@@ -126,6 +126,6 @@ describe('Suite', function() {
 });
 ```
 
-## شكر وتقدير
+## شكر وتقدير {#acknowledgement}
 
 أود أن أوجه صيحة إلى مؤلفي ومشرفي [wdio-json-reporter](https://github.com/fijijavis/wdio-json-reporter) مرورًا بحل v5 الخاص بهم ساعد في تسريع عملي

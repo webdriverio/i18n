@@ -10,16 +10,16 @@ import TabItem from '@theme/TabItem';
 > wdio-zafira-listener-service 是第三方包，更多信息请查看 [GitHub](https://github.com/shashidharus/wdio-zafira-listener-service) | [npm](https://www.npmjs.com/package/wdio-zafira-listener-service)
 一个用于向 [Zafira Dashboard](http://demo.qaprosoft.com/zafira/) 报告测试的 WDIO 自定义服务
 
-## 如何使用
-### 要求
+## 如何使用 {#how-to-use}
+### 要求 {#requirements}
 
 - Node.js 10.x +
 
-### 安装
+### 安装 {#install}
 
 - npm install wdio-zafira-listener-service
 
-### wdio 配置示例
+### wdio 配置示例 {#example-wdio-config}
 
 ```
 const ZfService = require('wdio-zafira-listener-service')

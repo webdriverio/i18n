@@ -6,13 +6,13 @@ description: "WebDriver Bidi 및 WebDriver 자동화 프로토콜을 이해하�
 
 WebdriverIO를 사용하면 로컬 또는 클라우드에서 E2E 테스트를 실행할 때 여러 자동화 기술 중에서 선택할 수 있습니다. 기본적으로 WebdriverIO는 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) 프로토콜을 사용하여 로컬 자동화 세션을 시작하려고 시도합니다.
 
-## WebDriver Bidi 프로토콜
+## WebDriver Bidi 프로토콜 {#webdriver-bidi-protocol}
 
 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/)는 양방향 통신을 사용하여 브라우저를 자동화하는 자동화 프로토콜입니다. 이는 [WebDriver](https://w3c.github.io/webdriver/) 프로토콜의 후속 프로토콜이며, 다양한 테스트 사용 사례를 위해 훨씬 더 많은 내부 검사(introspection) 기능을 제공합니다.
 
 이 프로토콜은 현재 개발 중이며 향후 새로운 프리미티브가 추가될 수 있습니다. 모든 브라우저 벤더가 이 웹 표준을 구현하기로 약속했으며, 이미 많은 [프리미티브](https://wpt.fyi/results/webdriver/tests/bidi?label=experimental&label=master&aligned)가 브라우저에 적용되었습니다.
 
-## WebDriver 프로토콜
+## WebDriver 프로토콜 {#webdriver-protocol}
 
 > [WebDriver](https://w3c.github.io/webdriver/)는 사용자 에이전트의 내부 검사와 제어를 가능하게 하는 원격 제어 인터페이스입니다. 이는 프로세스 외부의 프로그램이 웹 브라우저의 동작을 원격으로 지시할 수 있도록 플랫폼 및 언어에 중립적인 와이어 프로토콜을 제공합니다.
 

@@ -27,18 +27,18 @@ export const config = {
 
 # Προεπιλεγμένες Επιλογές
 
-## Λήψη στιγμιότυπων οθόνης
+## Λήψη στιγμιότυπων οθόνης {#screenshot-capture}
 
 ---
 
-### `hideScrollBars`
+### `hideScrollBars` {#hidescrollbars}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 Απόκρυψη των γραμμών κύλισης στην εφαρμογή. Αν οριστεί σε true, όλες οι γραμμές κύλισης θα απενεργοποιηθούν πριν από τη λήψη ενός στιγμιότυπου οθόνης. Είναι ορισμένο από προεπιλογή σε `true` για την αποφυγή επιπλέον προβλημάτων.
 
 </Option>
-### `disableBlinkingCursor`
+### `disableBlinkingCursor` {#disableblinkingcursor}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -46,7 +46,7 @@ export const config = {
 και θα επαναφερθεί όταν ολοκληρωθεί
 
 </Option>
-### `disableCSSAnimation`
+### `disableCSSAnimation` {#disablecssanimation}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -54,7 +54,7 @@ export const config = {
 και θα επαναφερθούν όταν ολοκληρωθεί
 
 </Option>
-### `enableLayoutTesting`
+### `enableLayoutTesting` {#enablelayouttesting}
 
 <Option type="boolean" default="false" required="No" contexts="Web">
 
@@ -67,25 +67,25 @@ export const config = {
 :::
 
 </Option>
-### `ignoreRegionPadding`
+### `ignoreRegionPadding` {#ignoreregionpadding}
 
 <Option type="number" default="1" required="No" contexts="Web, Hybrid App (Webview)">
 
 Περιθώριο (padding) σε pixels συσκευής που προστίθεται σε κάθε πλευρά των περιοχών που αγνοούνται, κάνοντας κάθε περιοχή 2× αυτής της τιμής πλατύτερη και ψηλότερη. Αυτό βοηθά στην αποφυγή διαφορών 1 px στα όρια, οι οποίες μπορεί να εμφανιστούν σε οθόνες υψηλού DPR ή με το πρωτόκολλο στιγμιότυπων οθόνης BiDi. Ορίστε σε `0` για απενεργοποίηση.
 
 </Option>
-### `waitForFontsLoaded`
+### `waitForFontsLoaded` {#waitforfontsloaded}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 Οι γραμματοσειρές, συμπεριλαμβανομένων των γραμματοσειρών τρίτων, μπορούν να φορτωθούν συγχρονισμένα ή ασύγχρονα. Η ασύγχρονη φόρτωση σημαίνει ότι οι γραμματοσειρές ενδέχεται να φορτωθούν αφού το WebdriverIO κρίνει ότι μια σελίδα έχει φορτωθεί πλήρως. Για την αποφυγή προβλημάτων απόδοσης γραμματοσειρών, αυτό το module, από προεπιλογή, θα περιμένει να φορτωθούν όλες οι γραμματοσειρές πριν από τη λήψη ενός στιγμιότυπου οθόνης.
 
 </Option>
-## Στιγμιότυπα πλήρους σελίδας
+## Στιγμιότυπα πλήρους σελίδας {#full-page-screenshots}
 
 ---
 
-### `userBasedFullPageScreenshot`
+### `userBasedFullPageScreenshot` {#userbasedfullpagescreenshot}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview) **Introduced in visual-service@7.0.0">
 
@@ -95,7 +95,7 @@ export const config = {
 Χρησιμοποιήστε αυτή την επιλογή αν η σελίδα σας βασίζεται σε περιεχόμενο που φορτώνεται κατά την κύλιση ή αν θέλετε να διατηρήσετε τη συμπεριφορά παλαιότερων μεθόδων λήψης στιγμιότυπων.
 
 </Option>
-### `fullPageScrollTimeout`
+### `fullPageScrollTimeout` {#fullpagescrolltimeout}
 
 <Option type="number" default="1500" required="No" contexts="Web">
 
@@ -108,18 +108,18 @@ export const config = {
 :::
 
 </Option>
-## Κινητά & συσκευές
+## Κινητά & συσκευές {#mobile--device}
 
 ---
 
-### `isHybridApp`
+### `isHybridApp` {#ishybridapp}
 
 <Option type="boolean" default="false" required="No" contexts="Hybrid App (Webview)">
 
 Ορίστε το σε `true` όταν δοκιμάζετε μια υβριδική εφαρμογή (ένα native κέλυφος με ένα ή περισσότερα ενσωματωμένα webviews). Αυτό προσαρμόζει τον τρόπο με τον οποίο το module χειρίζεται τις αποκοπές της γραμμής κατάστασης και της γραμμής διευθύνσεων για οθόνες βασισμένες σε webview, επιστρέφοντας σε ασφαλείς προεπιλογές όταν τα δεδομένα native ορθογωνίων της συσκευής δεν είναι διαθέσιμα.
 
 </Option>
-### `addIOSBezelCorners`
+### `addIOSBezelCorners` {#addiosbezelcorners}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -161,25 +161,25 @@ export const config = {
 :::
 
 </Option>
-### `addressBarShadowPadding`
+### `addressBarShadowPadding` {#addressbarshadowpadding}
 
 <Option type="number" default="6" required="No" contexts="Web">
 
 Το περιθώριο (padding) που πρέπει να προστεθεί στη γραμμή διευθύνσεων σε iOS και Android για σωστή αποκοπή του viewport.
 
 </Option>
-### `toolBarShadowPadding`
+### `toolBarShadowPadding` {#toolbarshadowpadding}
 
 <Option type="number" default={`6 for Android and \`15\` for iOS (\`6\` by default and \`9\` will be added automatically for the possible home bar on iPhones with a notch or iPads that have a home bar)`} required="No" contexts="Web">
 
 Το περιθώριο (padding) που πρέπει να προστεθεί στη γραμμή εργαλείων σε iOS και Android για σωστή αποκοπή του viewport.
 
 </Option>
-## Διαχείριση αρχείων & φακέλων
+## Διαχείριση αρχείων & φακέλων {#file--folder-management}
 
 ---
 
-### `baselineFolder`
+### `baselineFolder` {#baselinefolder}
 
 <Option type="string|()=> string" default=".path/to/testfile/__snapshots__/" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -199,7 +199,7 @@ export const config = {
 ```
 
 </Option>
-### `screenshotPath`
+### `screenshotPath` {#screenshotpath}
 
 <Option type="string | () => string" default=".tmp/" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -220,7 +220,7 @@ export const config = {
 ```
 
 </Option>
-### `clearRuntimeFolder`
+### `clearRuntimeFolder` {#clearruntimefolder}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -231,14 +231,14 @@ export const config = {
 :::
 
 </Option>
-### `savePerInstance`
+### `savePerInstance` {#saveperinstance}
 
 <Option type="boolean" default="false" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
 Αποθήκευση των εικόνων ανά instance σε ξεχωριστό φάκελο, ώστε για παράδειγμα όλα τα στιγμιότυπα του Chrome να αποθηκεύονται σε έναν φάκελο Chrome όπως `desktop_chrome`.
 
 </Option>
-### `formatImageName`
+### `formatImageName` {#formatimagename}
 
 <Option type="string" default={`{tag}-{browserName}-{width}x{height}-dpr-{dpr}`} required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -274,25 +274,25 @@ export const config = {
 :::
 
 </Option>
-## Συμπεριφορά baseline & αποθήκευσης
+## Συμπεριφορά baseline & αποθήκευσης {#baseline--save-behavior}
 
 ---
 
-### `autoSaveBaseline`
+### `autoSaveBaseline` {#autosavebaseline}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 Αν δεν βρεθεί εικόνα baseline κατά τη σύγκριση, η εικόνα αντιγράφεται αυτόματα στον φάκελο baseline.
 
 </Option>
-### `autoElementScroll`
+### `autoElementScroll` {#autoelementscroll}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 Αυτή η επιλογή σας επιτρέπει να απενεργοποιήσετε την αυτόματη κύλιση του στοιχείου ώστε να γίνει ορατό όταν δημιουργείται ένα στιγμιότυπο στοιχείου.
 
 </Option>
-### `alwaysSaveActualImage`
+### `alwaysSaveActualImage` {#alwayssaveactualimage}
 
 <Option type="boolean" default="true" required="No" contexts="All">
 
@@ -304,11 +304,11 @@ export const config = {
 Αυτό θα πρέπει να βελτιώσει την απόδοση, επειδή δεν γράφονται αρχεία στο σύστημα, και θα πρέπει να διασφαλίσει ότι δεν υπάρχει πολύς "θόρυβος" στον φάκελο `actual`.
 
 </Option>
-## Αναφορές
+## Αναφορές {#reporting}
 
 ---
 
-### `createJsonReportFiles` **(ΝΕΟ)**
+### `createJsonReportFiles` **(ΝΕΟ)** {#createjsonreportfiles-new}
 
 <Option type="boolean" default="false" required="No">
 
@@ -432,18 +432,18 @@ export const config = {
 :::
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 Η εγγύτητα σε pixels που χρησιμοποιείται για την ομαδοποίηση των διαφορετικών pixels στην αναφορά JSON που δημιουργείται από το [`createJsonReportFiles`](#createjsonreportfiles). Υψηλότερες τιμές ομαδοποιούν περισσότερα pixels σε λιγότερα bounding boxes· χαμηλότερες τιμές παράγουν πιο ακριβή αλλά περισσότερα boxes.
 
 </Option>
-## Γενικά
+## Γενικά {#general}
 
 ---
 
-### `logLevel`
+### `logLevel` {#loglevel}
 
 <Option type="string" default="info" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -452,7 +452,7 @@ export const config = {
 Τα σφάλματα καταγράφονται πάντα στην κονσόλα.
 
 </Option>
-## Επιλογές Tabbable
+## Επιλογές Tabbable {#tabbable-options}
 
 :::info ΣΗΜΕΙΩΣΗ
 
@@ -462,49 +462,49 @@ export const config = {
 
 :::
 
-### `tabbableOptions`
+### `tabbableOptions` {#tabbableoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Οι επιλογές που μπορούν να αλλάξουν για τις γραμμές και τις κουκκίδες αν χρησιμοποιείτε τις μεθόδους `{save|check}Tabbable`. Οι επιλογές εξηγούνται παρακάτω.
 
 </Option>
-#### `tabbableOptions.circle`
+#### `tabbableOptions.circle` {#tabbableoptionscircle}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Οι επιλογές για την αλλαγή του κύκλου.
 
 </Option>
-##### `tabbableOptions.circle.backgroundColor`
+##### `tabbableOptions.circle.backgroundColor` {#tabbableoptionscirclebackgroundcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το χρώμα φόντου του κύκλου.
 
 </Option>
-##### `tabbableOptions.circle.borderColor`
+##### `tabbableOptions.circle.borderColor` {#tabbableoptionscirclebordercolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το χρώμα περιγράμματος του κύκλου.
 
 </Option>
-##### `tabbableOptions.circle.borderWidth`
+##### `tabbableOptions.circle.borderWidth` {#tabbableoptionscircleborderwidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το πάχος περιγράμματος του κύκλου.
 
 </Option>
-##### `tabbableOptions.circle.fontColor`
+##### `tabbableOptions.circle.fontColor` {#tabbableoptionscirclefontcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το χρώμα της γραμματοσειράς του κειμένου μέσα στον κύκλο. Αυτό θα εμφανίζεται μόνο αν το [`showNumber`](./#tabbableoptionscircleshownumber) έχει οριστεί σε `true`.
 
 </Option>
-##### `tabbableOptions.circle.fontFamily`
+##### `tabbableOptions.circle.fontFamily` {#tabbableoptionscirclefontfamily}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
@@ -513,51 +513,51 @@ export const config = {
 Βεβαιωθείτε ότι ορίζετε γραμματοσειρές που υποστηρίζονται από τους browsers.
 
 </Option>
-##### `tabbableOptions.circle.fontSize`
+##### `tabbableOptions.circle.fontSize` {#tabbableoptionscirclefontsize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το μέγεθος της γραμματοσειράς του κειμένου μέσα στον κύκλο. Αυτό θα εμφανίζεται μόνο αν το [`showNumber`](./#tabbableoptionscircleshownumber) έχει οριστεί σε `true`.
 
 </Option>
-##### `tabbableOptions.circle.size`
+##### `tabbableOptions.circle.size` {#tabbableoptionscirclesize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το μέγεθος του κύκλου.
 
 </Option>
-##### `tabbableOptions.circle.showNumber`
+##### `tabbableOptions.circle.showNumber` {#tabbableoptionscircleshownumber}
 
 <Option type="showNumber" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Εμφάνιση του αριθμού της σειράς tab μέσα στον κύκλο.
 
 </Option>
-#### `tabbableOptions.line`
+#### `tabbableOptions.line` {#tabbableoptionsline}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Οι επιλογές για την αλλαγή της γραμμής.
 
 </Option>
-##### `tabbableOptions.line.color`
+##### `tabbableOptions.line.color` {#tabbableoptionslinecolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το χρώμα της γραμμής.
 
 </Option>
-##### `tabbableOptions.line.width`
+##### `tabbableOptions.line.width` {#tabbableoptionslinewidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Το πάχος της γραμμής.
 
 </Option>
-## Επιλογές σύγκρισης
+## Επιλογές σύγκρισης {#compare-options}
 
-### `compareOptions`
+### `compareOptions` {#compareoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/6a988808c9adc58f58c5a66cd74296ae5c1ad6dc/packages/webdriver-image-comparison/src/helpers/options.ts#L46-L60) for all default values" required="No" contexts="Web, Hybrid App (Webview), Native App (See [Method Compare options](./method-options#compare-check-options) for more information)">
 

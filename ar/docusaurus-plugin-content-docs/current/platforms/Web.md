@@ -6,7 +6,7 @@ description: إعداد وتشغيل اختبارات WebdriverIO الشاملة
 
 يقوم WebdriverIO بأتمتة متصفحات سطح المكتب (Chrome وChromium وFirefox وMicrosoft Edge وSafari) من خلال برامج تشغيل المتصفحات القياسية. افتراضيًا، يحاول فتح جلسة [WebDriver BiDi](/docs/automationProtocols)، وهو الخلف ثنائي الاتجاه لبروتوكول WebDriver الكلاسيكي. يوفّر BiDi ميزات مثل محاكاة الشبكة (network mocking) ومحاكاة واجهات Web API. اضبط `wdio:enforceWebDriverClassic: true` في الإمكانيات (capabilities) الخاصة بك لإلغاء الاشتراك. لا تحتاج إلى تثبيت برامج التشغيل بنفسك: حدّد `browserName` وسيقوم WebdriverIO بتنزيل وتشغيل Chromedriver أو Geckodriver أو Edgedriver المطابق. كما يقوم بتثبيت Chrome أو Chromium أو Firefox عند عدم العثور على تثبيت محلي. يجب أن يكون Microsoft Edge مثبتًا مسبقًا، ويأتي Safaridriver مضمّنًا مع macOS. يمكن لنفس مشغّل الاختبارات أيضًا تشغيل الاختبارات داخل المتصفح باستخدام Browser Runner. ويشمل ذلك اختبارات الوحدات والمكونات لـ React وVue وSvelte وSolidJS وPreact وLit وStencil.
 
-## البدء السريع
+## البدء السريع {#quick-start}
 
 أنشئ هيكل مشروع بشكل تفاعلي باستخدام `npm init wdio@latest .`. يؤدي تمرير `--yes` إلى اختيار الإعدادات الافتراضية: Mocha وChrome وكائنات الصفحات (page objects). لإعداد مشروع يدويًا، قم بتثبيت مشغّل الاختبارات ومحوّل إطار العمل ومُعدّ التقارير و`tsx` لـ TypeScript:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 تحصل كل إمكانية (capability) على عمليات عاملة (worker processes) خاصة بها، لذا يتم تشغيل ملف المواصفات في كل من Chrome وFirefox. القيم الصالحة الأخرى لـ `browserName` هي `chromium` و`msedge` و`safari`. للتشغيل في الوضع الخفي (headless)، أضف وسائط المتصفح مثل `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. راجع [تشغيل المتصفح في الوضع الخفي](/docs/capabilities#run-browser-headless) لـ Firefox وEdge؛ لا يحتوي Safari على وضع خفي.
 
-## اختر مسارك
+## اختر مسارك {#choose-your-path}
 
 الاختبار الشامل (end-to-end) عبر المتصفحات:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 يتطلب Browser Runner الحزمة `@wdio/browser-runner`. يحتاج الإعداد المسبق لـ React أيضًا إلى `@vitejs/plugin-react`، وتوصي الأدلة باستخدام `@testing-library/react` للعرض. تتوفر إعدادات مسبقة لـ `vue` و`svelte` و`solid` و`react` و`preact` و`stencil`. لأي شيء آخر، استخدم `viteConfig` بدلاً من ذلك.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 - فشل Chrome في البدء في CI مع رسالة "user data directory is already in use" أو "DevToolsActivePort file doesn't exist": راجع [الوضع الخفي وخوادم العرض](/docs/headless-and-display-servers#troubleshooting).
 - فشل اختبارات التمرير (Hover) أو `moveTo()` بشكل متقطع مع متصفح مرئي وعمليات عاملة متوازية، على Windows أو تحت Xvfb على Linux: عندما تُفتح نافذة متصفح عامل آخر أو تُغلق تحت مؤشر نظام التشغيل، تتلقى الصفحة الموجودة تحته أحداث فأرة حقيقية. قم بالتشغيل في الوضع الخفي، باستخدام `wdio run --headless` أو الوسائط الموجودة في [تشغيل المتصفح في الوضع الخفي](/docs/capabilities#run-browser-headless). على Linux، يتجنب [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`) هذه المشكلة أيضًا.
@@ -127,7 +127,7 @@ export const config: WebdriverIO.Config = {
 - تعذّر تنزيل برامج التشغيل أو المتصفحات خلف وكيل (proxy): راجع [مضيف تنزيل برامج التشغيل المخصص](/docs/capabilities#custom-driver-download-host) و[إعداد الوكيل](/docs/proxy).
 - الاختبارات غير المستقرة: راجع [إعادة محاولة الاختبارات غير المستقرة](/docs/retry) و[تصحيح الأخطاء](/docs/debugging).
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - مرجع [الإعدادات](/docs/configuration) لكل خيار في `wdio.conf.ts`.
 - [إعداد TypeScript](/docs/typescript) و[أطر العمل](/docs/frameworks) (Mocha وJasmine وCucumber).

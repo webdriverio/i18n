@@ -4,7 +4,7 @@ title: Primeiros Passos
 description: "Instale e configure o @wdio/ocr-service, configure o suporte a TypeScript e ajuste as opções de contraste, pasta de imagens e idioma."
 ---
 
-## Instalação
+## Instalação {#installation}
 
 A maneira mais fácil é manter `@wdio/ocr-service` como uma dependência no seu `package.json`.
 
@@ -27,7 +27,7 @@ Para dúvidas/erros de instalação com o Tesseract, consulte o projeto
 [Tesseract](https://github.com/tesseract-ocr/tesseract).
 :::
 
-## Suporte a Typescript
+## Suporte a Typescript {#typescript-support}
 
 Certifique-se de adicionar `@wdio/ocr-service` ao seu arquivo de configuração `tsconfig.json`.
 
@@ -39,7 +39,7 @@ Certifique-se de adicionar `@wdio/ocr-service` ao seu arquivo de configuração 
 }
 ```
 
-## Configuração
+## Configuração {#configuration}
 
 Para usar o serviço, você precisa adicionar `ocr` ao array de serviços no `wdio.conf.ts`
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### Opções de Configuração
+### Opções de Configuração {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 Quanto maior o contraste, mais escura a imagem e vice-versa. Isso pode ajudar a encontrar texto em uma imagem. Aceita valores entre `-1` e `1`.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ Se você fornecer um `imagesFolder` personalizado, o serviço adicionará automa
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 O idioma que o Tesseract reconhecerá. Mais informações podem ser encontradas [aqui](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) e os idiomas suportados podem ser encontrados [aqui](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-## Logs
+## Logs {#logs}
 
 Este módulo adicionará automaticamente logs extras aos logs do WebdriverIO. Ele escreve nos logs `INFO` e `WARN` com o nome `@wdio/ocr-service`.
 Exemplos podem ser encontrados abaixo.

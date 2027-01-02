@@ -6,7 +6,7 @@ description: "preactプリセットを使用してPreactプロジェクト向け
 
 [Preact](https://preactjs.com/)は、同じモダンなAPIを持つReactの高速な3kBの代替ライブラリです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Preactコンポーネントを実際のブラウザで直接テストできます。
 
-## セットアップ
+## セットアップ {#setup}
 
 PreactプロジェクトでWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプション内でプリセットとして`preact`を選択してください。例：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 次のようなPreactコンポーネントがあるとします：
 

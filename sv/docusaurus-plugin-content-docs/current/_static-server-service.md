@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Vissa projekt består endast av frontend-tillgångar och körs inte på mer än en statisk server. Denna tjänst hjälper dig att köra en statisk filserver under testning.
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att lägga till `@wdio/static-server-service` som en `devDependency` i din `package.json`, via:
 
@@ -19,7 +19,7 @@ npm install @wdio/static-server-service --save-dev
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här](https://webdriver.io/docs/gettingstarted).
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 För att använda den statiska servertjänsten, lägg till `static-server` i din service-array:
 
@@ -32,9 +32,9 @@ export const config = {
 };
 ```
 
-## Alternativ
+## Alternativ {#options}
 
-### `folders` (obligatoriskt)
+### `folders` (obligatoriskt) {#folders-required}
 
 Array med mappsökvägar och monteringspunkter.
 
@@ -59,7 +59,7 @@ Props:
  };
 ```
 
-### `port`
+### `port` {#port}
 
 Port att binda servern till.
 
@@ -67,7 +67,7 @@ Typ: `Number`
 
 Standard: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 Array med middleware-objekt. Ladda och instansiera dessa i konfigurationen och skicka dem till den statiska servern för användning.
 

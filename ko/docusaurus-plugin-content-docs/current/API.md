@@ -9,6 +9,6 @@ WebdriverIO API 문서에 오신 것을 환영합니다. 이 페이지들은 구
 이것은 WebdriverIO의 최신 버전(__>=8.x__)에 대한 문서입니다. 이전 버전을 사용 중이라면 [이전 문서 웹사이트](/versions)를 방문해 주세요!
 :::
 
-## 기여하기
+## 기여하기 {#contribute}
 
 명령어에 대한 좋은 예제가 있다면, 주저하지 말고 PR을 열고 제출해 주세요. 왼쪽 하단에 있는 _"Edit this page"_ 라벨이 있는 주황색 링크를 클릭하면 됩니다. [기여하기](https://github.com/webdriverio/webdriverio/blob/main/CONTRIBUTING.md) 섹션을 확인하여 우리가 이 문서를 작성하는 방식을 이해했는지 확인하세요.

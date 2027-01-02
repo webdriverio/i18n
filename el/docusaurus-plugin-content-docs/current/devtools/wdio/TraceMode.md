@@ -8,7 +8,7 @@ description: "Καταγράψτε αρχεία trace σε headless λειτου
 
 Η λειτουργία trace **αποκλείει αμοιβαία τη ζωντανή λειτουργία**. Επιλέξτε μία ανά συνεδρία. Οι άνθρωποι που κάνουν διαδραστική αποσφαλμάτωση χρειάζονται τη ζωντανή λειτουργία. Οι agents που συγκρίνουν εκτελέσεις ή τα CI bots που συλλέγουν αρχεία χρειάζονται το trace.
 
-## Ενεργοποίηση
+## Ενεργοποίηση {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Τα Selenium και Nightwatch διαθέτουν την ίδια διαδικασία trace. Για τη σύνταξη ενεργοποίησης κάθε framework δείτε τις σελίδες των adapters τους: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Τι περιέχει το αρχείο
+## Τι περιέχει το αρχείο {#whats-inside-the-artifact}
 
 | Αρχείο | Περιεχόμενα |
 |---|---|
@@ -53,7 +53,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 | `resources/<sha1>` | Σώματα αποκρίσεων δικτύου, καθώς και τα stylesheets και οι γραμματοσειρές που χρησιμοποίησαν οι σελίδες (δείτε [`traceResources`](#stylesheets-and-fonts-traceresources)), διευθυνσιοδοτημένα βάσει περιεχομένου |
 | `page-resources.ndjson` | Ευρετήριο των αποθηκευμένων stylesheets και γραμματοσειρών, μία γραμμή ανά URL. Παραλείπεται όταν δεν αποθηκεύτηκε τίποτα |
 
-### Τι θεωρείται «ενέργεια»
+### Τι θεωρείται «ενέργεια» {#what-counts-as-an-action}
 
 Οι εντολές περνούν από μια λίστα επιτρεπόμενων πριν παράγουν καταχωρίσεις trace. Παραδείγματα εντολών που καταλήγουν στο trace:
 
@@ -77,7 +77,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Η λίστα επιτρεπόμενων είναι το `ACTION_MAP` στο [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts).
 
-### Ποιες ενέργειες καταγράφουν τη σελίδα
+### Ποιες ενέργειες καταγράφουν τη σελίδα {#which-actions-capture-the-page}
 
 Μια γραμμή ενέργειας σε λειτουργία trace φέρει μια καταγραφή της σελίδας: στιγμιότυπο οθόνης, δέντρο προσβασιμότητας και λίστα στοιχείων, καθώς και τον πηγαίο κώδικα της σελίδας σε native εφαρμογή. Κάθε καταγραφή κοστίζει αναγνώσεις της σελίδας μέσω του driver. Γι' αυτό κάθε adapter καταγράφει μόνο για εντολές που μπορούν να αλλάξουν τη σελίδα.
 
@@ -85,7 +85,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Τα Selenium, Nightwatch και Python καταγράφουν κάθε άλλη εντολή, συμπεριλαμβανομένων εκείνων που μπορούν να προκαλέσουν πλοήγηση χωρίς να βρίσκονται στη λίστα επιτρεπόμενων (`executeScript`, `actions`, `submitForm` του Nightwatch). Κάνουν επίσης μία επιπλέον καταγραφή στο τέλος ενός test, όταν ακολουθούν αναγνώσεις μετά την τελευταία καταγραφή. Έτσι, οι αναγνώσεις μετά από ένα κλικ που προκαλεί πλοήγηση δείχνουν τη σελίδα στην οποία οδήγησε το κλικ.
 
-### Αναμονές
+### Αναμονές {#waits}
 
 Μια αναμονή που έγραψε το test εμφανίζεται ως μία γραμμή, με όνομα βάσει του τι περίμενε:
 
@@ -108,7 +108,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 | Selenium (JavaScript) | `driver.wait(...)`. Το `until.elementLocated` γίνεται `waitForElementLocated` (`Element.waitForExist`) στον locator του. Το `until.elementIsVisible` γίνεται `waitForElementVisible` (`Element.waitForDisplayed`). Κάθε άλλη συνθήκη γίνεται `wait` (`Browser.waitForFunction`), με ετικέτα την περιγραφή της συνθήκης. | Οι εντολές που εξέδωσε η συνθήκη. Τα polls `findElement(s)` μιας αναμονής στοιχείου εμφωλεύονται στο ζωντανό dashboard αλλά εξαιρούνται από το trace, όπως κάθε αναζήτηση locator. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` και `until_not(...)`. Το `EC.presence_of_element_located` γίνεται `waitForElementLocated` (`Element.waitForExist`). Το `EC.visibility_of_element_located` γίνεται `waitForElementVisible` (`Element.waitForDisplayed`). Κάθε άλλη συνθήκη, συμπεριλαμβανομένου κάθε `until_not`, γίνεται `wait` (`Browser.waitForFunction`), με ετικέτα τη συνθήκη (μια συνθήκη `expected_conditions` εμφανίζεται με το όνομα και τα ορίσματά της). | Όπως στη JavaScript. |
 
-## Μορφή εξόδου — `traceFormat`
+## Μορφή εξόδου — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -122,7 +122,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Το `zip` ανοίγει στον επίσημο [player `show-trace`](/docs/devtools/trace-player) ή στον [φιλοξενούμενο player](/docs/devtools/trace-player#hosted-player) στο trace.webdriver.io. Ένα trace `ndjson-directory` ανοίγει σε άλλους συμβατούς trace viewers. Για να το ανοίξετε στο `show-trace`, συμπιέστε το πρώτα σε zip.
 
-## Λεπτομέρεια trace — `traceGranularity`
+## Λεπτομέρεια trace — `traceGranularity` {#trace-granularity--tracegranularity}
 
 Πόσα αρχεία trace παράγει μια εκτέλεση:
 
@@ -150,7 +150,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Ανοίξτε ολόκληρη την εκτέλεση με μία εντολή, `npx show-trace test-results/`. Ο player εμφανίζει κάθε test με το αποτέλεσμά του, με τις αποτυχίες πρώτες (δείτε [Άνοιγμα ολόκληρης εκτέλεσης](/docs/devtools/trace-player#opening-a-whole-run)).
 
-## Διατήρηση — `tracePolicy`
+## Διατήρηση — `tracePolicy` {#retention--tracepolicy}
 
 Από προεπιλογή διατηρείται κάθε trace (`'on'`). Για να κρατάτε μόνο τα ενδιαφέροντα, κάτι ιδανικό με `traceGranularity: 'test'`:
 
@@ -179,7 +179,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 > Η διατήρηση με επίγνωση επαναλήψεων έχει επαληθευτεί από άκρο σε άκρο για **WebdriverIO** (mocha / cucumber) και **Selenium** (mocha). Στο **Nightwatch** το `retain-on-failure` λειτουργεί, αλλά οι υπόλοιπες πολιτικές επαναλήψεων υποβαθμίζονται σε αυτό. Ο λόγος είναι ότι το `--retries` του Nightwatch επανεκτελεί ένα testcase εσωτερικά χωρίς να ενεργοποιεί ξανά τα hooks ανά test. Επίσης, το `specFileRetries` του WDIO, που λειτουργεί μεταξύ διεργασιών, βρίσκεται εκτός του μητρώου (που τηρείται ανά worker). Για λεπτομέρειες δείτε τη [σελίδα του adapter Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Πυκνό filmstrip — `filmstrip`
+## Πυκνό filmstrip — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **Από προεπιλογή** το trace καταγράφει ένα **πυκνό, συνεχές** screencast, ώστε ο player να αναπαράγει ομαλά αντί να πηδά από καρέ σε καρέ. Τα πυκνά καρέ αποθηκεύονται δίπλα στα καρέ ανά ενέργεια (που φέρουν τα στιγμιότυπα DOM). Ορίστε `filmstrip: false` για να καταγράφεται μόνο ένα καρέ ανά ενέργεια, με αποτέλεσμα μικρότερο trace χωρίς συνεχή καταγραφή:
 
@@ -202,7 +202,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Το `filmstrip` είναι διαθέσιμο και στους τρεις adapters (WebdriverIO / Selenium / Nightwatch).
 
-## Stylesheets και γραμματοσειρές: `traceResources`
+## Stylesheets και γραμματοσειρές: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 Από προεπιλογή ένα trace αποθηκεύει τα stylesheets και τις γραμματοσειρές που χρησιμοποίησαν οι σελίδες του. Ο player αναπαράγει τη σελίδα με αυτά από το αρχείο, αντί να τα φορτώνει από τον υπό δοκιμή ιστότοπο. Επομένως, μια αναπαραγόμενη σελίδα αποδίδεται το ίδιο ακόμη κι αφού αλλάξει ο ιστότοπος, καθώς και για έναν θεατή που δεν έχει πρόσβαση στον ιστότοπο. Οι εικόνες εξακολουθούν να φορτώνονται από τον ιστότοπο.
 
@@ -235,7 +235,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 - Μια γραμμή δικτύου αφαιρείται μόνο όταν είναι σίγουρα ανάγνωση. Μια γραμμή χωρίς τον χρόνο έναρξης του ίδιου του browser, ή μία που ο browser σήμανε ως φόρτωση stylesheet ή γραμματοσειράς, παραμένει. Έτσι, μια ανάγνωση μπορεί περιστασιακά να εμφανιστεί ως δεύτερη γραμμή.
 - Μια native εφαρμογή δεν έχει έγγραφο, οπότε δεν αποθηκεύεται τίποτα.
 
-## Στιγμιότυπο οθόνης & βίντεο ανά test — `screenshot` / `video`
+## Στιγμιότυπο οθόνης & βίντεο ανά test — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 Με `traceGranularity: 'test'` κάθε test μπορεί επίσης να παράγει ένα αυτόνομο στιγμιότυπο οθόνης ή/και ένα τμήμα βίντεο ανά test, κατά το γνωστό μοντέλο στιγμιοτύπου/βίντεο σε αποτυχία:
 
@@ -261,7 +261,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 > Το `screencast.enabled` είναι η ξεχωριστή συνεχής καταγραφή `.webm` της **ζωντανής λειτουργίας** και αγνοείται σε λειτουργία trace. Σε λειτουργία trace χρησιμοποιήστε το `filmstrip` (πυκνά καρέ μέσα στο trace) ή το `video` ανά test. Τα πεδία ρύθμισης του screencast (`quality`, `maxWidth`, `pollIntervalMs`, …) εξακολουθούν να ισχύουν για όποιον καταγραφέα εκτελείται.
 
-## Manifest αρχείων — `emitArtifactsManifest`
+## Manifest αρχείων — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 Γράφει ένα `devtools-artifacts-<sessionId>.json` δίπλα στο trace. Πρόκειται για ένα γενικό ευρετήριο που διαβάζουν οι reporters και το CI για να ανακαλύψουν τα παραγόμενα αρχεία: κάθε trace / στιγμιότυπο οθόνης / βίντεο, καθώς και την κατάσταση κάθε test.
 
@@ -285,7 +285,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Αναφορά σε επίπεδο πεδίων: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Assertions — `captureAssertions`
+## Assertions — `captureAssertions` {#assertions--captureassertions}
 
 Τα assertions εμφανίζονται ως πλήρεις γραμμές ενεργειών στο trace (ενεργοποιημένο από προεπιλογή· ορίστε `captureAssertions: false` για απενεργοποίηση):
 
@@ -305,7 +305,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Μια τιμή που διαβάστηκε από την ίδια τη σελίδα και όχι από στοιχείο, όπως ο τίτλος ή το URL, δεν κατονομάζει κανένα στοιχείο, ακόμη κι αν το κείμενο κάποιου στοιχείου είναι ίδιο. Για παράδειγμα, το `assert.notEqual(await browser.getTitle(), 'Secure Area')` δεν πλαισιώνει τίποτα. Το `browser.getTitle()` του WebdriverIO είναι ξεχωριστή γραμμή `Page.getTitle`, και το `expect(browser).toHaveTitle(...)` συγχωνεύεται σε αυτή την ανάγνωση ως μία γραμμή `expect.toHaveTitle`.
 
-## Μέτρηση του κόστους καταγραφής
+## Μέτρηση του κόστους καταγραφής {#measuring-capture-cost}
 
 Μια εκτέλεση σε λειτουργία trace είναι πιο αργή από μια ζωντανή, επειδή για κάθε ενέργεια που καταγράφεται ο adapter διαβάζει τη σελίδα μέσω του driver: url, τίτλο, δέντρο προσβασιμότητας, λίστα στοιχείων και στιγμιότυπο οθόνης.
 
@@ -339,7 +339,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 Η μεταβλητή μόνο μετρά: τίποτα δεν καταγράφεται διαφορετικά, και όταν δεν είναι ορισμένη τίποτα δεν χρονομετράται ούτε γράφεται. Λειτουργεί με τον ίδιο τρόπο σε κάθε adapter.
 
-## Δοκιμές σε κινητά
+## Δοκιμές σε κινητά {#mobile-testing}
 
 Οι συνεδρίες Appium καταγράφονται σε ζωντανή λειτουργία και σε λειτουργία trace. Το κριτήριο διάκρισης είναι το **όνομα του browser** στα capabilities, όχι η συσκευή:
 
@@ -349,7 +349,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 Το `context-options` του trace καταγράφει την πλατφόρμα, το μοντέλο και την έκδοση του λειτουργικού συστήματος, ώστε ο viewer να επισημαίνει σωστά τα καρέ. Εκτελέστε τα παραδείγματα με `pnpm demo:wdio:mobile` (επίσης `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`). Για την πλήρη αναφορά δείτε **[Δοκιμές σε κινητά](/docs/devtools/mobile)**.
 
-## Προβολή του αρχείου
+## Προβολή του αρχείου {#viewing-the-artifact}
 
 Ανοίξτε ένα trace στον επίσημο **[Trace Player](/docs/devtools/trace-player)**, δηλαδή το UI του WebdriverIO DevTools σε ειδική λειτουργία player μόνο για ανάγνωση:
 
@@ -375,7 +375,7 @@ npx show-trace test-results/              # κάθε zip κάτω από ένα�
 - ανοίγει zip από URL με `?trace=<url>`
 - ένας [σύνδεσμος](/docs/devtools/trace-player#links) μπορεί να ορίζει την ενέργεια και την καρτέλα που θα ανοίξουν
 
-## Locators στην καρτέλα A11y
+## Locators στην καρτέλα A11y {#locators-in-the-a11y-tab}
 
 Το bin `show-trace` που παρέχει κάθε adapter ανοίγει το ίδιο αρχείο στον player του DevTools, ο οποίος εκθέτει επιπλέον μια **καρτέλα A11y**. Εκεί εμφανίζεται το δέντρο προσβασιμότητας που καταγράφηκε ανά ενέργεια, και το κλικ σε μια γραμμή αντιγράφει τον locator του στοιχείου.
 
@@ -389,7 +389,7 @@ npx show-trace test-results/              # κάθε zip κάτω από ένα�
 
 Για κατανάλωση από LLM / agents, διαβάστε απευθείας το `transcript.md`. Είναι μια συμπαγής απόδοση των ενεργειών σε Markdown, με selectors και τιμές.
 
-## Μάθετε περισσότερα
+## Μάθετε περισσότερα {#learn-more}
 
 - **[Trace Player](/docs/devtools/trace-player)**: πλήρης περιήγηση στον player `show-trace`, δυνατότητες και συντομεύσεις πληκτρολογίου.
 - **[Ενσωμάτωση Allure](/docs/devtools/allure)**: πώς προσαρτώνται τα αρχεία trace / στιγμιοτύπων οθόνης / βίντεο σε μια αναφορά Allure.

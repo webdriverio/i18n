@@ -12,17 +12,17 @@ Capability 对象的格式由 [WebDriver 规范](https://w3c.github.io/webdriver
 
 :::
 
-## 自定义 Capabilities
+## 自定义 Capabilities {#custom-capabilities}
 
 虽然固定定义的 capabilities 数量很少，但任何人都可以提供和接受特定于自动化驱动程序或远程接口的自定义 capabilities：
 
-### 浏览器特定的 Capability 扩展
+### 浏览器特定的 Capability 扩展 {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`：[Chromedriver](https://chromedriver.chromium.org/capabilities) 扩展，仅适用于在 Chrome 中测试
 - `moz:firefoxOptions`：[Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html) 扩展，仅适用于在 Firefox 中测试
 - `ms:edgeOptions`：[EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options)，用于在使用 EdgeDriver 测试 Chromium Edge 时指定环境
 
-### 云服务商 Capability 扩展
+### 云服务商 Capability 扩展 {#cloud-vendor-capability-extensions}
 
 - `sauce:options`：[Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`：[BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ Capability 对象的格式由 [WebDriver 规范](https://w3c.github.io/webdriver
 - `LT:Options`：[TestMu AI（原 LambdaTest）](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - 以及更多……
 
-### 自动化引擎 Capability 扩展
+### 自动化引擎 Capability 扩展 {#automation-engine-capability-extensions}
 
 - `appium:xxx`：[Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`：[Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - 以及更多……
 
-### 用于管理浏览器驱动选项的 WebdriverIO Capabilities
+### 用于管理浏览器驱动选项的 WebdriverIO Capabilities {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO 会为你管理浏览器驱动的安装和运行。WebdriverIO 使用一个自定义 capability，允许你向驱动传递参数。
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 启动 Chromedriver 时传入的特定选项。
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 启动 Geckodriver 时传入的特定选项。例如，`profileRoot` 是 Geckodriver 创建临时 Firefox 配置文件的文件夹。在 GitHub Actions 的 Windows 环境中，WebdriverIO 会将其设置为 `RUNNER_TEMP`；参见 [Windows 运行器上的 Firefox](githubactions#firefox-on-windows-runners)。
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 启动 Edgedriver 时传入的特定选项。
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 启动 Safari 时传入的特定选项。
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ WebdriverIO 会为你管理浏览器驱动的安装和运行。WebdriverIO 使�
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ WebdriverIO 会为你管理浏览器驱动的安装和运行。WebdriverIO 使�
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ WebdriverIO 会为你管理浏览器驱动的安装和运行。WebdriverIO 使�
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ WebdriverIO 会为你管理浏览器驱动的安装和运行。WebdriverIO 使�
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome 和 Edge 137 至 156 版本在每次处理较大的 BiDi 消息（例如�
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Chrome 和 Edge 137 至 156 版本在每次处理较大的 BiDi 消息（例如�
 
 </Option>
 
-#### 使用 Playwright 的 Chromium
+#### 使用 Playwright 的 Chromium {#use-playwrights-chromium}
 
 在安装了 `playwright-core` 并下载了其浏览器（`npx playwright-core install chromium`）之后，将 Chrome 二进制文件指向 Playwright 安装的 Chromium：
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 在 Windows 上，WebdriverIO 无法读取此二进制文件的版本，因此如果已安装 Chrome，它会选择与已安装 Chrome 对应的 Chromedriver，否则选择最新的稳定版。将 `browserVersion` 设置为 `npx playwright-core install --dry-run chromium` 输出的版本，例如 `browserVersion: '160.0.8195.19'`，即可获得匹配的 Chromedriver。
 
-#### 通用驱动选项
+#### 通用驱动选项 {#common-driver-options}
 
 虽然所有驱动都提供不同的配置参数，但有一些通用参数是 WebdriverIO 能够理解并用于设置驱动或浏览器的：
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ export const config: WebdriverIO.Config = {
 
 :::
 
-#### 自定义驱动下载主机
+#### 自定义驱动下载主机 {#custom-driver-download-host}
 
 如果你的环境无法访问公共驱动 CDN，例如因为你在企业代理后运行测试，或在内部制品仓库中镜像了驱动，你可以使用以下环境变量将下载指向自定义主机：
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### 浏览器特定的驱动选项
+#### 浏览器特定的驱动选项 {#browser-specific-driver-options}
 
 为了将选项传递给驱动，你可以使用以下自定义 capabilities：
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ ADB 驱动运行的端口。
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ ADB 驱动运行的端口。
 </TabItem>
 </Tabs>
 
-## 特定用例的特殊 Capabilities
+## 特定用例的特殊 Capabilities {#special-capabilities-for-specific-use-cases}
 
 以下示例列出了为实现某种用例需要应用哪些 capabilities。
 
-### 以无头模式运行浏览器
+### 以无头模式运行浏览器 {#run-browser-headless}
 
 以无头模式运行浏览器是指在没有窗口或 UI 的情况下运行浏览器实例。这主要用于没有显示器的 CI/CD 环境中。要以无头模式运行浏览器，请应用以下 capabilities：
 
@@ -409,7 +409,7 @@ Safari 似乎[不支持](https://discussions.apple.com/thread/251837694)以无�
 </TabItem>
 </Tabs>
 
-### 自动化不同的浏览器渠道
+### 自动化不同的浏览器渠道 {#automate-different-browser-channels}
 
 如果你想测试尚未作为稳定版发布的浏览器版本，例如 Chrome Canary，可以通过设置 capabilities 并指向要启动的浏览器来实现，例如：
 
@@ -537,7 +537,7 @@ WebdriverIO 会根据定义的 `browserVersion` 自动为你下载所需的驱�
 </TabItem>
 </Tabs>
 
-## 扩展自定义 Capabilities
+## 扩展自定义 Capabilities {#extend-custom-capabilities}
 
 如果你想定义自己的一组 capabilities，例如用于存储在该特定 capability 的测试中使用的任意数据，可以通过如下设置来实现：
 

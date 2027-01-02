@@ -3,16 +3,16 @@ id: integrate-with-app-percy
 title: Cho Ứng Dụng Di Động
 ---
 
-## Integrate your WebdriverIO tests with App Percy
+## Integrate your WebdriverIO tests with App Percy {#integrate-your-webdriverio-tests-with-app-percy}
 
 Before integration, you can explore [App Percy's sample build tutorial for WebdriverIO](https://www.browserstack.com/docs/app-percy/sample-build/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Integrate your test suite with BrowserStack App Percy and here's an overview of the integration steps:
 
-### Step 1: Create new app project on percy dashboard
+### Step 1: Create new app project on percy dashboard {#step-1-create-new-app-project-on-percy-dashboard}
 
 [Sign in](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) to Percy and [create a new app type project](https://www.browserstack.com/docs/app-percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation). After you've created the project, you'll be shown a `PERCY_TOKEN` environment variable. Percy will use the `PERCY_TOKEN` to know which organisation and project to upload the screenshots to. You will need this `PERCY_TOKEN` in next steps.
 
-### Step 2: Set the project token as an environment variable
+### Step 2: Set the project token as an environment variable {#step-2-set-the-project-token-as-an-environment-variable}
 
 Run the given command to set PERCY_TOKEN as an environment variable:
 
@@ -22,7 +22,7 @@ $Env:PERCY_TOKEN="<your token here>"    // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Step 3: Install Percy packages
+### Step 3: Install Percy packages {#step-3-install-percy-packages}
 
 Install the components required to establish the integration environment for your test suite.
 To install the dependencies, run the following command:
@@ -31,7 +31,7 @@ To install the dependencies, run the following command:
 npm install --save-dev @percy/cli
 ```
 
-### Step 4: Install dependencies
+### Step 4: Install dependencies {#step-4-install-dependencies}
 
 Install the Percy Appium app
 
@@ -39,7 +39,7 @@ Install the Percy Appium app
 npm install --save-dev @percy/appium-app
 ```
 
-### Step 5: Update test script
+### Step 5: Update test script {#step-5-update-test-script}
 Make sure to import @percy/appium-app in your code.
 
 Below is an example test using the percyScreenshot function. Use this function wherever you have to take a screenshot.
@@ -59,7 +59,7 @@ The screenshot method arguments are:
 ```sh
 percyScreenshot(driver, name[, options])
 ```
-### Step 6: Run your test script
+### Step 6: Run your test script {#step-6-run-your-test-script}
 
 Run your tests using `percy app:exec`.
 
@@ -80,7 +80,7 @@ This command starts Percy, create a new Percy build, takes snapshots and uploads
 [percy] Done!
 ```
 
-## Visit the following pages for more details:
+## Visit the following pages for more details: {#visit-the-following-pages-for-more-details}
 - [Integrate your WebdriverIO tests with Percy](https://www.browserstack.com/docs/app-percy/integrate/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Environment variable page](https://www.browserstack.com/docs/app-percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Integrate using BrowserStack SDK](https://www.browserstack.com/docs/app-percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) if you are using BrowserStack Automate.

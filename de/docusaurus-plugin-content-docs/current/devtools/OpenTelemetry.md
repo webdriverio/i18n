@@ -8,7 +8,7 @@ description: "Übertragen Sie DevTools-Testergebnisse als Spans an ein OpenTelem
 
 Das Paket exportiert standardmäßiges OTLP/HTTP und funktioniert daher mit jedem OTLP-Backend. Der Beispiel-Stack verwendet Grafana mit Tempo.
 
-## Installation
+## Installation {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` ist eine optionale Peer-Abhängigkeit von `@wdio/devtools-service` mit dem Versionsbereich `>=1.0.0 <2`. Die Option `otel` erfordert `@wdio/devtools-service` 11.5.0 oder höher. Ohne `@wdio/opentelemetry` protokolliert das Setzen von `otel` die Meldung `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`, und der Lauf wird fortgesetzt.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Setzen Sie die Service-Option `otel`. Sie funktioniert in `mode: 'trace'` und `mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - Eine fehlgeschlagene oder abgelaufene Übertragung protokolliert nur eine Warnung. Der Exit-Code des Laufs ändert sich nicht.
 - Im `mode: 'live'` wird die Option mit der Warnung `otel is ignored in live mode; use trace or telemetry` ignoriert.
 
-### Telemetry-Modus
+### Telemetry-Modus {#telemetry-mode}
 
 `mode: 'telemetry'` schreibt das Artifacts-Manifest und keine Zips. Sie erhalten einen Root-Span pro Versuch, ohne Action-Spans und ohne `devtools.failed_action`. Verwenden Sie ihn, wenn Sie nur die Ergebnisse benötigen. `traceZips` hat dort keine Wirkung, und der Service warnt mit `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## Collector konfigurieren
+## Collector konfigurieren {#configure-the-collector}
 
 Der Collector wird über die standardmäßigen OpenTelemetry-Variablen konfiguriert, die aus `process.env` gelesen werden:
 
@@ -74,7 +74,7 @@ Unter GitHub Actions und GitLab CI werden Pipeline und Branch automatisch als Re
 
 Hat der Prozess, der den Lauf startet, eine `TRACEPARENT`-Variable, wie sie ein CI-Job setzen kann, tritt jeder Versuch diesem Trace als Child des CI-Spans bei, sodass der gesamte Job ein einziger Trace ist. Ein ungültiges `TRACEPARENT` wird protokolliert und ignoriert.
 
-## Nightwatch und Selenium
+## Nightwatch und Selenium {#nightwatch-and-selenium}
 
 Keines von beiden hat eine `otel`-Option. Zeichnen Sie während des Laufs ein Manifest auf und übertragen Sie es anschließend mit der CLI.
 
@@ -103,7 +103,7 @@ Das Glob-Muster erfasst auch Manifeste, die frühere Läufe in `test-results/` h
 
 Ein nicht lesbares oder ungültiges Manifest stoppt die gesamte Übertragung, bevor etwas exportiert wird, und die CLI beendet sich mit einem Exit-Code ungleich null.
 
-## Replay-Links
+## Replay-Links {#replay-links}
 
 Laden Sie `test-results/` mit intakter Ordnerstruktur in den Bucket hoch. Die `devtools.artifact.url` eines Zips ist die Basis-URL, an die der Pfad des Zips relativ zum Ordner des Manifests angehängt wird. Eine Query an der Basis, etwa ein containerweites SAS-Token, bleibt an jedem Link erhalten. Nur der letzte Versuch erhält `devtools.artifact.url`.
 
@@ -113,7 +113,7 @@ Die Übertragung liest Zips von der Festplatte und wartet daher nicht auf den Up
 Die Query der Basis-URL wird in jedem `devtools.artifact.url`-Attribut exportiert. Verwenden Sie ein containerbezogenes Token, niemals eine vorsignierte URL pro Objekt, da diese keine Basis sein kann. Die Übertragung fügt keine eigene Schwärzung hinzu: Span-Text wird nur dort geschwärzt, wo `maskInputs` und `secrets` ihn bereits im Manifest und in den Zips erfasst haben. Exportiert werden: Meldungen fehlgeschlagener Tests und fehlgeschlagener Aktionen, Titel und Selektor jeder Aktion (mit `traceZips` / `--trace-zips`), Pfade fehlgeschlagener Requests sowie Konsolentext (mit `--console-messages`). Jeder, der den Bucket erreichen kann, kann dessen Zips ohne Anmeldedaten herunterladen. Zips enthalten, was der Lauf eingegeben und angezeigt hat, und `maskInputs` sowie `secrets` schwärzen nur, was sie abdecken ([Schwärzung von Secrets](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## Lokal ausprobieren
+## Lokal ausprobieren {#try-it-locally}
 
 Das [o11y-Beispiel](https://github.com/webdriverio/devtools/tree/main/examples/o11y) im devtools-Repository führt den gesamten Stack aus. Aus dessen Ordner:
 
@@ -129,7 +129,7 @@ Verwenden Sie `127.0.0.1`, nicht `localhost`. Die Ports sind:
 
 Öffnen Sie das Dashboard „WebdriverIO DevTools - Test Results“. Seine Panels sind Results by status, Test executions, Failures, Flaky (nur In-Process-Retries), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) und Test results. Die Spalte Replay öffnet Zips über die Variable `player_base`, die standardmäßig `https://trace.webdriver.io` ist. Das Panel Flaky zählt jeden Test, der nach einem Retry bestanden hat, einschließlich Wiederholungen durch `specFileRetries` – obwohl Titel und Beschreibung nur In-Process angeben. Setzen Sie den Zeitraum des Dashboards auf den Zeitpunkt, zu dem die Tests liefen; standardmäßig sind es die letzten 6 Stunden.
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: Installieren Sie das Paket. Siehe [Installation](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: Erhöhen Sie `pushTimeoutMs` oder prüfen Sie den Collector. Eine erneute Übertragung sendet den gesamten Satz noch einmal.
@@ -137,7 +137,7 @@ Verwenden Sie `127.0.0.1`, nicht `localhost`. Die Ports sind:
 - `wdio-otel: export failed: ...`: Die CLI konnte keine Spans exportieren, der Collector hat also einen Batch nicht angenommen. Beheben Sie das Problem am Collector und führen Sie die Übertragung erneut aus.
 - `Could not open the trace URL: Only https URLs can be opened`: Das Zip liegt in einem `http`-Bucket. Verwenden Sie einen `https`-Bucket oder laden Sie das Zip lokal herunter.
 
-## Referenz
+## Referenz {#reference}
 
 Die Attributtabelle befindet sich in der [Paket-README](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). Diese Schlüssel sind bei der Abfrage von Läufen am nützlichsten:
 

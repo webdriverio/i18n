@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Ett misslyckat Appium-test ger dig ett fel, till exempel ett `NoSuchElementError` eller en väntan som fick timeout, men inte vad skärmen visade eller vilka element som fanns på den i det ögonblicket. [WebdriverIO DevTools](/docs/devtools) spelar in en Appium-testkörning steg för steg: varje kommando med dess argument och resultat och, efter varje kommando som kan ändra skärmen (ett tryck, inskrivning, ett svep), en skärmbild och, i en native-app, det elementträd som appen hade vid den tidpunkten. Du spelar upp inspelningen efter körningen, så att du kan se varför ett test misslyckades utan att köra det igen. Det fungerar med WebdriverIO, Selenium (JavaScript), Nightwatch och Python med Appium-klienten, på Android och iOS, för native-appar, hybridappar och mobila webbläsare. Det körs på din dator och i din CI, och inspelningen är en fil som du behåller.
 
-## Vad en inspelning innehåller
+## Vad en inspelning innehåller {#what-a-recording-contains}
 
 | Session | Varje steg har |
 | --- | --- |
@@ -19,7 +19,7 @@ Ett misslyckat Appium-test ger dig ett fel, till exempel ett `NoSuchElementError
 
 En native-app har ingen DOM eller konsol, och Appium tillhandahåller inga nätverkshändelser. För att lista en native Android-apps förfrågningar lägger du till pluginet appium-interceptor enligt beskrivningen i [Native app network](/docs/devtools/mobile#native-app-network). Sidan [Mobile Testing](/docs/devtools/mobile) har den fullständiga listan över vad varje adapter fångar.
 
-## Konfigurera DevTools
+## Konfigurera DevTools {#set-up-devtools}
 
 Konfigurationen nedan spelar in i **trace mode**: den skriver en uppspelningsbar trace per test och behåller bara de tester som misslyckades (Nightwatch skriver en per session och behåller alla). Det är i trace mode som native-steg får sitt elementträd. Starta Appium som du brukar; exemplen förutsätter att den lyssnar på `127.0.0.1:4723`.
 
@@ -169,7 +169,7 @@ Trace-alternativen anges på kommandoraden i nästa avsnitt. Adaptern kräver Py
 
 För iOS använder du `'appium:automationName': 'XCUITest'` och din apps `.app` eller bundle-id. Enhetskonfiguration, drivrutinsversioner och Appium 3 eller 4 beskrivs under [Prerequisites](/docs/devtools/mobile#prerequisites).
 
-## Spela upp ett misslyckat Appium-test steg för steg
+## Spela upp ett misslyckat Appium-test steg för steg {#replay-a-failed-appium-test-step-by-step}
 
 Kör testet som misslyckas:
 
@@ -258,7 +258,7 @@ En selektor som misslyckas med "element not found" medan skärmbilden visar elem
 
 För att öppna en trace utan att installera något släpper du mappen på [trace.webdriver.io](https://trace.webdriver.io); filen läses i din webbläsarflik och laddas inte upp någonstans.
 
-## Spela upp ett test som bara misslyckas i CI
+## Spela upp ett test som bara misslyckas i CI {#replay-a-test-that-fails-only-in-ci}
 
 Samma konfiguration fungerar i CI, där inget fönster kan öppnas. Ladda upp `test-results/`-mapparna som en build-artefakt och öppna den som ovan; med `retain-on-failure` lämnar en grön körning ingenting att ladda upp. På GitHub Actions:
 
@@ -276,7 +276,7 @@ Samma konfiguration fungerar i CI, där inget fönster kan öppnas. Ladda upp `t
 
 Lägg till [secrets](/docs/devtools/dashboard#secret-redaction) för lösenord, API-tokens och andra värden innan du delar en trace.
 
-## Felsök ett instabilt Appium-test
+## Felsök ett instabilt Appium-test {#debug-a-flaky-appium-test}
 
 Ett instabilt (flaky) test misslyckas vid en körning och lyckas vid nästa, ofta för att ett element inte fanns på skärmen ännu, en animation fortfarande pågick eller tangentbordet täckte målet. Behåll det misslyckade försöket bredvid ett som lyckades och jämför deras steg.
 
@@ -288,15 +288,15 @@ Med WebdriverIO eller Selenium under Mocha gör du om misslyckade tester en gån
 
 Varje försök skriver sin egen mapp, med suffixet `-retry1` på det nya försöket. Öppna båda och hitta det första steget där skärmbilderna eller elementträdet skiljer sig åt. Python- och Nightwatch-adaptrarna vet inte vilket försök de spelar in, så behåll alla traces för de körningar där du jagar instabiliteten: `--devtools-trace-policy on` under pytest. Nightwatch-konfigurationen ovan behåller redan alla traces.
 
-## Följ en körning live
+## Följ en körning live {#watch-a-run-live}
 
 Utelämna `mode: 'trace'` (eller `--devtools-trace-*`-alternativen under pytest, och ange `--devtools` i stället) för att öppna DevTools-dashboarden medan testet körs. Den visar varje kommando och dess skärmbild när det händer. Elementträdet per steg spelas bara in i trace mode.
 
-## Lämna över ett fel till en kodagent
+## Lämna över ett fel till en kodagent {#hand-a-failure-to-a-coding-agent}
 
 Varje trace innehåller `transcript.md`, en Markdown-sammanfattning av testets kommandon med deras selektorer, värden och fel. Peka din agent mot det misslyckade testets trace och be den läsa `transcript.md` först, eller klicka på **Copy** på spelarens flik **Transcript**. [AI Agents](/docs/ai-agents) beskriver resten av den konfigurationen.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Mobile Testing](/docs/devtools/mobile): vad varje adapter fångar på Android och iOS, nätverk för native-appar och de körbara mobilexemplen.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): alla trace-alternativ, inklusive granularitet och lagring.

@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## 获取浏览上下文
+## 获取浏览上下文 {#get-a-browsing-context}
 
 | 调用 | 返回值 |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## WebDriver BiDi 与 Classic 会话
+## WebDriver BiDi 与 Classic 会话 {#webdriver-bidi-and-classic-sessions}
 
 浏览上下文需要 WebDriver BiDi 会话，从 v10 开始，这是 Chrome、Edge 和 Firefox 的默认会话类型。在 WebDriver Classic 会话中（例如使用 Appium 或 Safari 时），只存在会话的当前上下文。在这种情况下：
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 当同一段代码需要在两种会话中运行时，请检查 `browser.isBidi`。
 
-## 属性
+## 属性 {#properties}
 
 | 名称 | 类型 | 详情 |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | 会话是否使用 WebDriver BiDi。 |
 | `isMobile` | `Boolean` | 会话是否在自动化移动设备。 |
 
-## 方法
+## 方法 {#methods}
 
-### 浏览上下文的命令
+### 浏览上下文的命令 {#commands-of-a-browsing-context}
 
 这些命令作用于调用它们的上下文。每个命令都有自己的参考页面。
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | 读取此上下文中显示的文档的标题或 URL。 |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | 响应或读取此上下文中打开的用户提示框。 |
 
-### 在上下文中运行的浏览器命令
+### 在上下文中运行的浏览器命令 {#browser-commands-that-run-in-a-context}
 
 这些是同名的[浏览器命令](/docs/api/browser)，作用于此上下文，而不是会话的第一个上下文。它们接受相同的参数。
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 标签页的 mock 可以等待响应，例如使用 `statusCode` 过滤器。在 Chrome 中，当响应不匹配该过滤器时，由会话级 mock 响应。在 Firefox 中，等待响应的 mock 在请求发出后无法再发送响应体。它会让位于提前响应的会话级 mock，并且 WebdriverIO 会为该 mock 记录一条警告。请参阅[哪个 mock 响应请求](/docs/api/mock#which-mock-answers-a-request)。
 
-### 仅限顶层上下文
+### 仅限顶层上下文 {#top-level-only}
 
 框架与其所属标签页共享历史记录、视口、网络和模拟设置，因此这些命令在框架上调用时会被拒绝，并报错 `` `<command>` is only available on a top-level browsing context ``。请在标签页上调用它们：沿着 `frame.parent` 向上查找，直到 `parent` 为 `undefined`，或者使用你调用 `frame()` 的那个上下文。
 
 `back`、`forward`、`activate`、`closeWindow`、`setViewport`、`addInitScript`、`mock`、`mockClearAll`、`mockRestoreAll`、`emulate`、`restore`
 
-### 浏览上下文上不可用的命令
+### 浏览上下文上不可用的命令 {#not-available-on-a-browsing-context}
 
 会话命令，例如 `deleteSession`、`newWindow` 或 `browsingContexts`，仅存在于[浏览器对象](/docs/api/browser)上。自定义命令也是如此：[`addCommand`](/docs/customcommands) 和 `overwriteCommand` 在上下文上会被拒绝，请在 `browser` 上注册它们。
 
-### 事件
+### 事件 {#events}
 
 `on`、`once`、`off`、`emit`、`removeListener` 和 `removeAllListeners` 会在浏览器上注册监听器，因此事件是整个会话的事件。例如，任何标签页或框架中出现提示框时都会触发 [`dialog`](/docs/api/dialog) 事件。
 
-## 浏览上下文的元素
+## 浏览上下文的元素 {#elements-of-a-browsing-context}
 
 通过某个上下文获取的元素属于该上下文。`click`、`setValue` 或 `getText` 等元素命令会在该上下文的文档中运行，即使它是后台标签页或框架也是如此。它们与驱动程序一样遵循 WebDriver 规范，因此返回的结果和错误（例如 `element click intercepted`）与前台页面中的元素相同。对于不属于会话第一个上下文的元素，`getComputedRole` 和 `getComputedLabel` 会被拒绝。
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // 输出: "BOTTOM"
 ```
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 | 错误 | 原因及解决方法 |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // 输出: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | 在 `browser` 上注册自定义命令。 |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | 包含该框架的页面已经导航离开。请在新页面上使用 `frame()` 重新获取该框架。 |
 
-## 相关内容
+## 相关内容 {#related}
 
 - [浏览器对象](/docs/api/browser)
 - [迁移到 v10：`switchToFrame`](/docs/v10-migration#switchtoframe)

@@ -6,7 +6,7 @@ description: "Ejecuta el servidor MCP de WebdriverIO sobre el transporte stdio p
 
 El servidor MCP de WebdriverIO admite dos modos de transporte: **stdio** (predeterminado) y **HTTP**.
 
-## stdio (predeterminado)
+## stdio (predeterminado) {#stdio-default}
 
 stdio es el transporte MCP estándar. El cliente de IA inicia el servidor como un proceso hijo y se comunica a través de stdin/stdout.
 
@@ -23,7 +23,7 @@ stdio es el transporte MCP estándar. El cliente de IA inicia el servidor como u
 
 Usa stdio para configuraciones locales con Claude Desktop, Claude Code, Cursor y clientes similares que gestionan por sí mismos el ciclo de vida del servidor.
 
-## HTTP (Streamable HTTP)
+## HTTP (Streamable HTTP) {#http-streamable-http}
 
 El modo HTTP ejecuta el servidor como un proceso independiente que escucha en un puerto. Los clientes se conectan a él a través de HTTP en lugar de iniciarlo como un subproceso. Úsalo cuando:
 
@@ -32,7 +32,7 @@ El modo HTTP ejecuta el servidor como un proceso independiente que escucha en un
 - Estás ejecutando Codex en modo seguro, donde la ejecución de subprocesos está restringida
 - Quieres mantener el servidor en ejecución a lo largo de varias sesiones de cliente
 
-### Iniciar en modo HTTP
+### Iniciar en modo HTTP {#starting-in-http-mode}
 
 ```bash
 npx @wdio/mcp --http --port 3000
@@ -40,7 +40,7 @@ npx @wdio/mcp --http --port 3000
 
 El servidor expone un único endpoint: `http://localhost:<port>/mcp`
 
-### Opciones completas
+### Opciones completas {#full-options}
 
 ```bash
 npx @wdio/mcp --http \
@@ -56,7 +56,7 @@ npx @wdio/mcp --http \
 | `--allowedHosts`   | `localhost,127.0.0.1,::1`           | Valores permitidos del encabezado `Host`, separados por comas (protección contra DNS rebinding)    |
 | `--allowedOrigins` | _(ninguno — navegadores bloqueados)_ | Valores `Origin` permitidos para CORS, separados por comas. Usa `*` para permitir todos los orígenes. |
 
-### Seguridad
+### Seguridad {#security}
 
 **`--allowedHosts`** — Protege contra ataques de DNS rebinding. Solo se aceptan solicitudes cuyo encabezado `Host` coincida con esta lista. El valor predeterminado (`localhost,127.0.0.1,::1`) es seguro para uso local. Si expones el servidor en una interfaz pública, añade aquí tu nombre de host.
 
@@ -64,13 +64,13 @@ npx @wdio/mcp --http \
 
 Las solicitudes de clientes que no son navegadores (sin encabezado `Origin`) no están sujetas a la comprobación de CORS; solo se aplica `--allowedHosts`.
 
-### Tamaño de la solicitud
+### Tamaño de la solicitud {#request-size}
 
 Las solicitudes HTTP con un cuerpo de más de 1 MiB (1.048.576 bytes) se rechazan con `413 Payload too large` antes de que lleguen al manejador MCP.
 
-## Casos de uso
+## Casos de uso {#use-cases}
 
-### Interfaz web de llama.cpp
+### Interfaz web de llama.cpp {#llamacpp-web-ui}
 
 La interfaz web de llama.cpp se ejecuta en el navegador y envía un encabezado `Origin` en cada solicitud. Inicia el servidor con `--allowedOrigins` coincidiendo con el origen de la interfaz:
 
@@ -86,7 +86,7 @@ En la configuración de llama.cpp, añade un servidor MCP que apunte a `http://l
 
 ---
 
-### Modo seguro de Codex
+### Modo seguro de Codex {#codex-secure-mode}
 
 OpenAI Codex se ejecuta en un entorno aislado (sandbox) sin soporte para subprocesos. Usa el transporte HTTP para que Codex pueda acceder al servidor MCP que se ejecuta en tu máquina anfitriona:
 
@@ -99,7 +99,7 @@ En tu configuración MCP de Codex, establece la URL del servidor en `http://loca
 
 ---
 
-### Arquitectura por solicitud
+### Arquitectura por solicitud {#per-request-architecture}
 
 Cada solicitud HTTP crea una nueva instancia del servidor MCP. Esto significa que:
 

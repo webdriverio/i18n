@@ -14,7 +14,7 @@ Les commandes personnalisées suivantes seront fournies et ajoutées à l'objet 
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Comment ça fonctionne
+### Comment ça fonctionne {#how-does-it-work}
 
 Ce service va
 

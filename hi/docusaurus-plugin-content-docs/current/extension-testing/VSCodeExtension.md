@@ -13,7 +13,7 @@ WebdriverIO आपको अपने [VS Code](https://code.visualstudio.com/) 
 - 🌐 या वेब एक्सटेंशन के परीक्षण के लिए किसी भी ब्राउज़र द्वारा एक्सेस किए जाने हेतु सर्वर से VSCode सर्व करना
 - 📔 आपके VSCode संस्करण से मेल खाने वाले लोकेटर के साथ पेज ऑब्जेक्ट्स को बूटस्ट्रैप करना
 
-## शुरुआत करना
+## शुरुआत करना {#getting-started}
 
 एक नया WebdriverIO प्रोजेक्ट शुरू करने के लिए, चलाएँ:
 
@@ -23,7 +23,7 @@ npm create wdio@latest ./
 
 एक इंस्टॉलेशन विज़ार्ड इस प्रक्रिया में आपका मार्गदर्शन करेगा। जब यह आपसे पूछे कि आप किस प्रकार की टेस्टिंग करना चाहते हैं, तो _"VS Code Extension Testing"_ का चयन करना सुनिश्चित करें, उसके बाद बस डिफ़ॉल्ट को बनाए रखें या अपनी पसंद के अनुसार बदलाव करें।
 
-## उदाहरण कॉन्फ़िगरेशन
+## उदाहरण कॉन्फ़िगरेशन {#example-configuration}
 
 सर्विस का उपयोग करने के लिए आपको अपनी सर्विसेज़ की सूची में `vscode` जोड़ना होगा, जिसके बाद वैकल्पिक रूप से एक कॉन्फ़िगरेशन ऑब्जेक्ट दिया जा सकता है। इससे WebdriverIO दिए गए VSCode बाइनरी और उपयुक्त Chromedriver संस्करण डाउनलोड करेगा:
 
@@ -72,7 +72,7 @@ export const config = {
 
 _नोट:_ वेब एक्सटेंशन का परीक्षण करते समय आप `browserVersion` के रूप में केवल `stable` या `insiders` में से ही चुन सकते हैं।
 
-### TypeScript सेटअप
+### TypeScript सेटअप {#typescript-setup}
 
 अपनी `tsconfig.json` में अपने टाइप्स की सूची में `wdio-vscode-service` जोड़ना सुनिश्चित करें:
 
@@ -92,7 +92,7 @@ _नोट:_ वेब एक्सटेंशन का परीक्षण 
 }
 ```
 
-## उपयोग
+## उपयोग {#usage}
 
 इसके बाद आप अपने इच्छित VSCode संस्करण से मेल खाने वाले लोकेटर के पेज ऑब्जेक्ट्स तक पहुँचने के लिए `getWorkbench` मेथड का उपयोग कर सकते हैं:
 
@@ -108,7 +108,7 @@ describe('WDIO VSCode Service', () => {
 
 वहाँ से आप सही पेज ऑब्जेक्ट मेथड्स का उपयोग करके सभी पेज ऑब्जेक्ट्स तक पहुँच सकते हैं। सभी उपलब्ध पेज ऑब्जेक्ट्स और उनके मेथड्स के बारे में अधिक जानकारी [पेज ऑब्जेक्ट डॉक्स](https://webdriverio-community.github.io/wdio-vscode-service/) में प्राप्त करें।
 
-### VSCode APIs तक पहुँचना
+### VSCode APIs तक पहुँचना {#accessing-vscode-apis}
 
 यदि आप [VSCode API](https://code.visualstudio.com/api/references/vscode-api) के माध्यम से कोई विशेष ऑटोमेशन निष्पादित करना चाहते हैं, तो आप कस्टम `executeWorkbench` कमांड के ज़रिए रिमोट कमांड चलाकर ऐसा कर सकते हैं। यह कमांड आपको अपने टेस्ट से VSCode एनवायरनमेंट के अंदर कोड को रिमोट रूप से निष्पादित करने देता है और VSCode API तक पहुँचने में सक्षम बनाता है। आप फ़ंक्शन में मनमाने पैरामीटर पास कर सकते हैं, जो फिर फ़ंक्शन में आगे भेज दिए जाएँगे। `vscode` ऑब्जेक्ट हमेशा पहले आर्गुमेंट के रूप में पास किया जाएगा, जिसके बाद बाहरी फ़ंक्शन पैरामीटर आएँगे। ध्यान दें कि आप फ़ंक्शन के स्कोप के बाहर के वेरिएबल्स तक नहीं पहुँच सकते क्योंकि कॉलबैक रिमोट रूप से निष्पादित होता है। यहाँ एक उदाहरण है:
 
@@ -124,7 +124,7 @@ console.log(await notifs[0].getMessage()) // आउटपुट: "I am an API ca
 
 पूर्ण पेज ऑब्जेक्ट डॉक्यूमेंटेशन के लिए, [डॉक्स](https://webdriverio-community.github.io/wdio-vscode-service/modules.html) देखें। आप इस [प्रोजेक्ट के टेस्ट सूट](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs) में उपयोग के विभिन्न उदाहरण पा सकते हैं।
 
-## अधिक जानकारी
+## अधिक जानकारी {#more-information}
 
 आप [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) को कॉन्फ़िगर करने और कस्टम पेज ऑब्जेक्ट्स बनाने के तरीके के बारे में [सर्विस डॉक्स](/docs/wdio-vscode-service) में अधिक जान सकते हैं। आप [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU) पर [Christian Bromann](https://twitter.com/bromann) की निम्नलिखित टॉक भी देख सकते हैं:
 

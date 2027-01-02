@@ -6,11 +6,11 @@ description: "Tra cứu mọi tùy chọn cấu hình cho WebDriver, WebdriverIO
 
 Tùy vào [kiểu thiết lập](/docs/setuptypes) (ví dụ: sử dụng trực tiếp các protocol binding, WebdriverIO dưới dạng gói độc lập hoặc WDIO testrunner), sẽ có một bộ tùy chọn khác nhau để kiểm soát môi trường.
 
-## Tùy chọn WebDriver
+## Tùy chọn WebDriver {#webdriver-options}
 
 Các tùy chọn sau được định nghĩa khi sử dụng gói giao thức [`webdriver`](https://www.npmjs.com/package/webdriver):
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ Giao thức sử dụng khi giao tiếp với driver server.
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ Host của driver server.
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ Cổng mà driver server đang chạy.
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ Cổng mà driver server đang chạy.
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ Các tham số truy vấn được truyền đến driver server.
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ Tên người dùng dịch vụ đám mây của bạn (chỉ hoạt động v�
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ Access key hoặc secret key của dịch vụ đám mây (chỉ hoạt động 
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ Ngoài ra, một tiện ích hữu ích là [Automated Test Configurator](https:
 
 Nếu bạn đang chạy kiểm thử web hoặc native trên thiết bị di động, `capabilities` sẽ khác với giao thức WebDriver. Xem [Tài liệu Appium](https://appium.io/docs/en/latest/guides/caps/) để biết thêm chi tiết.
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ Mức độ chi tiết của log.
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ Khi chạy ở chế độ độc lập, log duy nhất được WebdriverIO t�
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ Thời gian chờ cho bất kỳ request WebDriver nào đến driver hoặc gri
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ Số lần thử lại request tối đa đến WebDriver server. Các lỗi m�
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ Thời gian chờ (tính bằng ms) để một lệnh WebDriver Bidi nhận đ�
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ Tùy chọn này áp dụng cho các phiên trong Node.js. Trong trình duyệt,
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ Cho phép bạn sử dụng một [agent](https://www.npmjs.com/package/got#agen
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ Hàm chặn [các tùy chọn HTTP request](https://github.com/sindresorhus/got#
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ Hàm chặn các object HTTP response sau khi nhận được phản hồi WebDr
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ Có yêu cầu chứng chỉ SSL phải hợp lệ hay không.
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ Tùy chọn này không có tác dụng nếu response không chứa các key ph
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ Tùy chọn này không có tác dụng nếu response không chứa các key ph
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ Tùy chọn này không có tác dụng nếu response không chứa các key ph
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Các tùy chọn sau (bao gồm cả các tùy chọn được liệt kê ở trên) có thể được sử dụng với WebdriverIO ở chế độ độc lập:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ Rút gọn các lệnh gọi `url` bằng cách đặt một URL cơ sở.
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ Timeout mặc định cho tất cả các lệnh `waitFor*`. (Lưu ý chữ `f` 
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ Khoảng thời gian mặc định để tất cả các lệnh `waitFor*` kiể
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ Xem hướng dẫn [Selectors](/docs/selectors#strict-mode) để biết chi ti�
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ Kích thước tối đa của response body (tính bằng byte) có thể đư�
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __Lưu ý:__ Tùy chọn này chỉ có tác dụng nếu bạn cung cấp các 
 </Option>
 *(chỉ dành cho vm và/hoặc em/simulator, ngoại trừ `us-east-4` và `asia-south-2` chỉ lưu trữ thiết bị thật)*
 
-## Tùy chọn Testrunner
+## Tùy chọn Testrunner {#testrunner-options}
 
 Các tùy chọn sau (bao gồm cả các tùy chọn được liệt kê ở trên) chỉ được định nghĩa khi chạy WebdriverIO với WDIO testrunner:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ Các tùy chọn sau (bao gồm cả các tùy chọn được liệt kê ở tr
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ Loại trừ các spec khỏi việc thực thi kiểm thử. Tất cả các đ
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ Một object mô tả các suite khác nhau, mà bạn có thể chỉ định b
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ Bạn có thể áp dụng các capability riêng của nhà cung cấp và trì
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ Bạn cũng có thể áp dụng `maxInstances` trong các object capability b�
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ Số lượng tối đa các worker chạy song song cho mỗi capability.
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ Lưu ý: WebdriverIO không xử lý việc đưa vào các biến toàn cục r
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ Nếu bạn muốn quá trình chạy kiểm thử dừng lại sau một số l
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ Bạn cũng có thể truyền nó qua dòng lệnh: `npx wdio run wdio.conf.ts 
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ Số lần thử lại toàn bộ một file spec khi nó thất bại.
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ Số lần thử lại toàn bộ một file spec khi nó thất bại.
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ Các file spec được thử lại sẽ được thử lại ngay lập tức h
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ Mặc định, giá trị được đặt là `false` nên log được in ra th
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ Kiểm soát việc WebdriverIO có tự động kiểm tra tất cả các soft
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ Các service đảm nhận một công việc cụ thể mà bạn không muốn
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ snapshots: [
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ Các tùy chọn riêng liên quan đến framework. Xem tài liệu của frame
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ Danh sách các feature cucumber kèm số dòng (khi [sử dụng framework cuc
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ Xác định khoảng thời gian mà reporter kiểm tra xem chúng đã đư�
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ Xác định thời gian tối đa mà các reporter có để hoàn tất việ
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ Các tham số Node được chỉ định khi khởi chạy các process con.
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ Bật CPU profiling cho worker process. Profile sẽ được tạo tự động
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ Bật Heap profiling cho worker process. Snapshot sẽ được tạo tự độ
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ Thư mục lưu các CPU profile (`.cpuprofile`) và Heap profile (`.heapprofile
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ Danh sách các pattern chuỗi hỗ trợ glob để testrunner theo dõi thêm
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ Xem tài liệu `tsx`: https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ Khởi động một màn hình ảo cho quá trình chạy trên Linux khi cả
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ Display server nào sẽ được khởi động. `auto` thử Weston và chuy�
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ Cài đặt display server bị thiếu bằng trình quản lý gói của hệ
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ Cách thức chạy trình cài đặt tích hợp: `root` chỉ cài đặt khi
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ Một lệnh được chạy thay cho trình cài đặt tích hợp, nguyên tr
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ Chiều rộng màn hình của màn hình ảo tính bằng pixel.
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ Chiều cao màn hình của màn hình ảo tính bằng pixel.
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ Chiều cao màn hình của màn hình ảo tính bằng pixel.
 
 </Option>
 
-## Hooks
+## Hooks {#hooks}
 
 WDIO testrunner cho phép bạn đặt các hook được kích hoạt tại các thời điểm cụ thể trong vòng đời kiểm thử. Điều này cho phép thực hiện các hành động tùy chỉnh (ví dụ: chụp ảnh màn hình nếu kiểm thử thất bại).
 
@@ -775,7 +775,7 @@ Mỗi hook có tham số chứa thông tin cụ thể về vòng đời (ví d�
 
 **Các lỗi không được test nào báo cáo:** với Jasmine và Cucumber, một promise bị reject khi không có test hoặc step nào đang chạy, trước khi worker kết thúc (ví dụ một lệnh không có `await` trong hook `afterEach` cuối cùng, hoặc trong hook `after`), sẽ khiến quá trình chạy thất bại, và worker ghi log nó là `Unhandled promise rejection that no test reports`. Worker vẫn tiếp tục, vì vậy các reporter vẫn ghi báo cáo của chúng. Nếu một hook chờ promise đó, worker sẽ kết thúc 60 giây sau hoạt động cuối cùng, cũng kèm theo báo cáo. Một lỗi được ném ra khi không có test hoặc step nào đang chạy (ví dụ trong một timer) sau khi các test đã bắt đầu sẽ kết thúc worker ngay lập tức, kèm theo báo cáo. Khi worker kết thúc theo cách này, các hook chưa chạy (ví dụ `after` hoặc `afterSession`) sẽ không chạy. Trước khi các test bắt đầu (trong các hook `beforeSession` và `before`, hoặc trong khi phiên đang khởi động), một lỗi được ném ra sẽ kết thúc worker ngay lập tức mà không có báo cáo, vì chưa có test nào chạy, và một promise bị reject sẽ tuân theo các quy tắc ở trên. Trong khi các test Mocha đang chạy, Mocha tự xử lý các lỗi này: nó bỏ qua unhandled rejection, và một lỗi được ném ra sau khi chạy xong sẽ kết thúc worker. Browser runner (`runner: 'browser'`) không sử dụng các quy tắc này.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 Được thực thi một lần trước khi tất cả các worker được khởi chạy.
 
@@ -784,7 +784,7 @@ Tham số:
 - `config` (`object`): object cấu hình WebdriverIO
 - `param` (`object[]`): danh sách chi tiết các capability
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 Được thực thi trước khi một worker process được tạo và có thể được dùng để khởi tạo service cụ thể cho worker đó cũng như sửa đổi môi trường runtime theo cách bất đồng bộ.
 
@@ -796,7 +796,7 @@ Tham số:
 - `args` (`object`): object sẽ được hợp nhất với cấu hình chính khi worker được khởi tạo
 - `execArgv` (`string[]`): danh sách các tham số chuỗi được truyền vào worker process
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 Được thực thi ngay sau khi một worker process đã kết thúc.
 
@@ -808,7 +808,7 @@ Tham số:
 - `retries` (`number`): số lần thử lại ở cấp spec đã được sử dụng như được định nghĩa trong [_"Add retries on a per-specfile basis"_](./Retry.md#add-retries-on-a-per-specfile-basis)
 - `signal` (`string`): signal đã kết thúc worker, ví dụ `SIGSEGV`, hoặc `null` nếu worker tự kết thúc
 
-### beforeSession
+### beforeSession {#beforesession}
 
 Được thực thi ngay trước khi khởi tạo phiên webdriver và test framework. Nó cho phép bạn điều chỉnh cấu hình tùy theo capability hoặc spec.
 
@@ -818,7 +818,7 @@ Tham số:
 - `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
 - `specs` (`string[]`): các spec sẽ được chạy trong worker process
 
-### before
+### before {#before}
 
 Được thực thi trước khi bắt đầu thực thi kiểm thử. Tại thời điểm này bạn có thể truy cập tất cả các biến toàn cục như `browser`. Đây là nơi hoàn hảo để định nghĩa các lệnh tùy chỉnh.
 
@@ -828,7 +828,7 @@ Tham số:
 - `specs` (`string[]`): các spec sẽ được chạy trong worker process
 - `browser` (`object`): instance của phiên trình duyệt/thiết bị đã được tạo
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 Hook được thực thi trước khi suite bắt đầu (chỉ trong Mocha/Jasmine)
 
@@ -836,7 +836,7 @@ Tham số:
 
 - `suite` (`object`): chi tiết suite
 
-### beforeHook
+### beforeHook {#beforehook}
 
 Hook được thực thi *trước khi* một hook trong suite bắt đầu (ví dụ chạy trước khi gọi beforeEach trong Mocha)
 
@@ -845,7 +845,7 @@ Tham số:
 - `test` (`object`): chi tiết test
 - `context` (`object`): ngữ cảnh test (đại diện cho object World trong Cucumber)
 
-### afterHook
+### afterHook {#afterhook}
 
 Hook được thực thi *sau khi* một hook trong suite kết thúc (ví dụ chạy sau khi gọi afterEach trong Mocha)
 
@@ -855,7 +855,7 @@ Tham số:
 - `context` (`object`): ngữ cảnh test (đại diện cho object World trong Cucumber)
 - `result` (`object`): kết quả hook (chứa các thuộc tính `error`, `result`, `duration`, `passed`, `retries`)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 Hàm được thực thi trước một test (chỉ trong Mocha, Jasmine và Vitest).
 
@@ -866,7 +866,7 @@ Tham số:
 
 Trong Mocha và Jasmine, việc ném ra một [`SevereServiceError`](./CustomServices.md#service-error-handling) trong hook này sẽ khiến test thất bại: phần thân của test không được chạy, trong khi `afterTest` vẫn được gọi kèm theo lỗi.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 Chạy trước khi một lệnh WebdriverIO được thực thi. Với lệnh trên phần tử, hook chạy trước khi WebdriverIO chờ phần tử (xem [Auto-waiting](./AutoWait.md)).
 
@@ -875,7 +875,7 @@ Tham số:
 - `commandName` (`string`): tên lệnh
 - `args` (`*`): các tham số mà lệnh sẽ nhận
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 Chạy sau khi một lệnh WebdriverIO được thực thi. Với lệnh trên phần tử, hook chạy sau khi chờ phần tử. Khi WebdriverIO thử lại một lệnh trên phần tử (ví dụ sau khi gặp stale element), hook nhận kết quả hoặc lỗi của lần thử cuối cùng.
 
@@ -886,7 +886,7 @@ Tham số:
 - `result` (`*`): kết quả của lệnh
 - `error` (`Error`): object lỗi nếu có
 
-### afterTest
+### afterTest {#aftertest}
 
 Hàm được thực thi sau khi một test (trong Mocha, Jasmine và Vitest) kết thúc. Hàm cũng chạy sau khi một test bị timeout. Với Mocha, test tiếp theo bắt đầu sau khi hook này kết thúc (Mocha chờ hook tối đa thêm một khoảng timeout của test, xem [Timeouts](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)).
 
@@ -903,7 +903,7 @@ Tham số:
 
 Trong Mocha và Jasmine, việc ném ra một [`SevereServiceError`](./CustomServices.md#service-error-handling) trong hook này sẽ khiến một test đã thành công bị thất bại, ví dụ nếu trình duyệt ghi log lỗi trong quá trình test. Một test đã thất bại sẽ giữ nguyên lỗi của nó, và một test bị bỏ qua vẫn giữ trạng thái bị bỏ qua. Tất cả các hook `afterTest` được gọi trước khi test bị đánh dấu thất bại, vì vậy chúng vẫn nhận `result.passed` là `true`.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 Hook được thực thi sau khi suite đã kết thúc (chỉ trong Mocha/Jasmine)
 
@@ -911,7 +911,7 @@ Tham số:
 
 - `suite` (`object`): chi tiết suite
 
-### after
+### after {#after}
 
 Được thực thi sau khi tất cả các test đã hoàn thành. Bạn vẫn có quyền truy cập vào tất cả các biến toàn cục từ test.
 
@@ -921,7 +921,7 @@ Tham số:
 - `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
 - `specs` (`string[]`): các spec sẽ được chạy trong worker process
 
-### afterSession
+### afterSession {#aftersession}
 
 Được thực thi ngay sau khi kết thúc phiên webdriver.
 
@@ -931,7 +931,7 @@ Tham số:
 - `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
 - `specs` (`string[]`): các spec sẽ được chạy trong worker process
 
-### onComplete
+### onComplete {#oncomplete}
 
 Được thực thi sau khi tất cả các worker đã tắt và process sắp thoát. Một lỗi được ném ra trong hook onComplete sẽ khiến quá trình chạy kiểm thử thất bại.
 
@@ -942,7 +942,7 @@ Tham số:
 - `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
 - `result` (`object`): object kết quả chứa kết quả kiểm thử
 
-### onReload
+### onReload {#onreload}
 
 Được thực thi khi xảy ra refresh.
 
@@ -951,7 +951,7 @@ Tham số:
 - `oldSessionId` (`string`): session ID của phiên cũ
 - `newSessionId` (`string`): session ID của phiên mới
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 Chạy trước một Cucumber Feature.
 
@@ -960,7 +960,7 @@ Tham số:
 - `uri` (`string`): đường dẫn đến file feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): object feature của Cucumber
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 Chạy sau một Cucumber Feature.
 
@@ -969,7 +969,7 @@ Tham số:
 - `uri` (`string`): đường dẫn đến file feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): object feature của Cucumber
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 Chạy trước một Cucumber Scenario.
 
@@ -978,7 +978,7 @@ Tham số:
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): object world chứa thông tin về pickle và test step
 - `context` (`object`): object World của Cucumber
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 Chạy sau một Cucumber Scenario.
 
@@ -991,7 +991,7 @@ Tham số:
 - `result.duration` (`number`): thời lượng của scenario tính bằng mili giây
 - `context` (`object`): object World của Cucumber
 
-### beforeStep
+### beforeStep {#beforestep}
 
 Chạy trước một Cucumber Step.
 
@@ -1001,7 +1001,7 @@ Tham số:
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): object scenario của Cucumber
 - `context` (`object`): object World của Cucumber
 
-### afterStep
+### afterStep {#afterstep}
 
 Chạy sau một Cucumber Step.
 
@@ -1015,7 +1015,7 @@ Tham số:
 - `result.duration` (`number`): thời lượng của scenario tính bằng mili giây
 - `context` (`object`): object World của Cucumber
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 Hook được thực thi trước khi một assertion của WebdriverIO diễn ra.
 
@@ -1026,7 +1026,7 @@ Tham số:
 - `params.expectedValue`: giá trị được truyền vào matcher
 - `params.options`: các tùy chọn assertion
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 Hook được thực thi sau khi một assertion của WebdriverIO đã diễn ra.
 

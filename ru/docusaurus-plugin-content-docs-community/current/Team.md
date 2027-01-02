@@ -5,7 +5,7 @@ title: Команда
 
 Разработка WebdriverIO ведется преданной командой разработчиков и SDET из различных компаний, а также благодаря вкладу людей со всего мира.
 
-## Технический руководящий комитет
+## Технический руководящий комитет {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ title: Команда
     Старший архитектор решений <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## Сотрудники проекта
+## Сотрудники проекта {#project-collaborators}
 
 <Card
     name="Baruch Velez"

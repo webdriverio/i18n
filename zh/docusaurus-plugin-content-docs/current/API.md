@@ -9,6 +9,6 @@ title: 介绍
 这些是WebdriverIO最新版本（__>=8.x__）的文档。如果你仍在使用旧版本，请访问[旧文档网站](/versions)！
 :::
 
-## 贡献
+## 贡献 {#contribute}
 
 如果你认为你有一个命令的好例子，不要犹豫，打开一个PR并提交它。只需点击左下角带有标签"Edit this page"的橙色链接。确保你理解我们编写这些文档的方式，查看[贡献](https://github.com/webdriverio/webdriverio/blob/main/CONTRIBUTING.md)部分。

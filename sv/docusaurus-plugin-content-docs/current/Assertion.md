@@ -28,11 +28,11 @@ Med Jasmine-ramverket kombinerar `expect` Jasmines matchers och WebdriverIO:s ma
 
 :::
 
-## Soft Assertions
+## Soft Assertions {#soft-assertions}
 
 WebdriverIO inkluderar soft assertions som standard från `expect-webdriverio` (sedan 5.2.0). Soft assertions gör att dina tester kan fortsätta köras även när en assertion misslyckas. Alla fel samlas in och rapporteras i slutet av testet.
 
-### Användning
+### Användning {#usage}
 
 ```js
 // Dessa kastar inte ett fel direkt om de misslyckas
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Migrera från Chai
+## Migrera från Chai {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) och [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) kan samexistera, och med några mindre justeringar kan en smidig övergång till expect-webdriverio uppnås. Om du har uppgraderat till WebdriverIO v6 har du som standard tillgång till alla assertions från `expect-webdriverio` direkt. Det innebär att var du än använder `expect` globalt anropar du en `expect-webdriverio`-assertion. Det gäller såvida du inte har satt [`injectGlobals`](/docs/configuration#injectglobals) till `false` eller uttryckligen har skrivit över den globala `expect` för att använda Chai. I så fall har du inte tillgång till några av expect-webdriverio-assertionerna utan att uttryckligen importera expect-webdriverio-paketet där du behöver det.
 
 Den här guiden visar exempel på hur du migrerar från Chai om det har skrivits över lokalt och hur du migrerar från Chai om det har skrivits över globalt.
 
-### Lokalt
+### Lokalt {#local}
 
 Anta att Chai importerades uttryckligen i en fil, t.ex.:
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### Globalt
+### Globalt {#global}
 
 Anta att `expect` har skrivits över globalt för att använda Chai. För att kunna använda expect-webdriverio-assertions behöver vi sätta en global variabel i "before"-hooken, t.ex.:
 

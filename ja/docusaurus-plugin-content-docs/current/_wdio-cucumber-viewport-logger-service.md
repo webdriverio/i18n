@@ -8,13 +8,13 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 > wdio-cucumber-viewport-logger-serviceはサードパーティパッケージです。詳細については[GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)をご覧ください
-## WebdriverIOのためのCucumber ビューポートロガーサービス
+## WebdriverIOのためのCucumber ビューポートロガーサービス {#cucumber-viewport-logger-service-for-webdriverio}
 
 このサービスは、WebdriverIOベースのソリューションでCucumberステップやその他のデバッグ情報をブラウザウィンドウに直接ログ出力する機能を追加します。特に、デバイスや仮想マシンに直接*物理的*にアクセスできない場合や、e2eテストを深くデバッグするためのインタラクティブなセッションを設定できない場合に便利です。
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### クイックスタート
+### クイックスタート {#quick-start}
 
 パッケージをインストールします：
 
@@ -32,7 +32,7 @@ npm install wdio-cucumber-viewport-logger-service --save-dev
 ]
 ```
 
-### サービスオプション
+### サービスオプション {#service-options}
 
 | オプション  | 説明 | タイプ |デフォルト値 |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - カスタムメッセージをカスタムCSSスタイル（必須ではない）でレンダリングします。ステップ定義で使用できます。
 例：
@@ -79,7 +79,7 @@ exports.config = {
 
 > `removeViewportLogMessage()` - ビューポートメッセージセクションを削除します。例えば、ビジュアルアサーションを行う場合に便利です
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 デフォルトでは、すべてのマウスイベント（クリック、ホバーなど）はメッセージセクションを通過します。例えば、メッセージセクションをクリックする代わりに、クリックはメッセージの隣にある要素（アプリの要素）に「通過」します。この動作を変更したい場合は、ラッパースタイルの'pointerEvents'オプションを'auto'に設定します：
 ```js

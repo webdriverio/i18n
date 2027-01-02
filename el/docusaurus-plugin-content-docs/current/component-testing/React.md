@@ -6,7 +6,7 @@ description: "Ρυθμίστε τον browser runner του WebdriverIO για �
 
 Το [React](https://reactjs.org/) κάνει τη δημιουργία διαδραστικών διεπαφών χρήστη ανώδυνη. Σχεδιάστε απλές προβολές για κάθε κατάσταση της εφαρμογής σας και το React θα ενημερώνει και θα αποδίδει αποτελεσματικά ακριβώς τα σωστά components όταν αλλάζουν τα δεδομένα σας. Μπορείτε να δοκιμάσετε τα React components απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
-## Ρύθμιση
+## Ρύθμιση {#setup}
 
 Για να ρυθμίσετε το WebdriverIO στο έργο σας React, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για τις δοκιμές components. Βεβαιωθείτε ότι έχετε επιλέξει το `react` ως preset στις επιλογές του runner, π.χ.:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/react @vitejs/plugin-react
 npx wdio run ./wdio.conf.js
 ```
 
-## Συγγραφή Δοκιμών
+## Συγγραφή Δοκιμών {#writing-tests}
 
 Δεδομένου ότι έχετε το ακόλουθο React component:
 

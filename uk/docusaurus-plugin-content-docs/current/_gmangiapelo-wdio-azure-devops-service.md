@@ -23,7 +23,7 @@ import TabItem from '@theme/TabItem';
 * Підтримка кількох наборів тестів
 
 
-## Встановлення
+## Встановлення {#installation}
 
 Встановіть цей модуль локально за допомогою наступної команди для використання як (dev-)залежність:
 
@@ -34,13 +34,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 Інструкції щодо встановлення `WebdriverIO` можна знайти [тут.](https://webdriver.io/docs/gettingstarted)
 
-## Використання
+## Використання {#usage}
 
 > _wdio-azure-devops-service_ підтримує **NodeJS 8 або вище**
 
 > _wdio-azure-devops-service_ підтримує **commonjs** та **esm**
 
-### Конфігурація
+### Конфігурація {#configuration}
 
 Оскільки `@gmangiapelo/wdio-azure-devops-service` є сервісом, ви можете налаштувати його у вашому файлі `wdio.conf.js` наступним чином
 
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### Налаштування тестового випадку
+### Налаштування тестового випадку {#test-case-setup}
 
 Ваші тести WDIO повинні включати ID вашого тестового випадку Azure. Переконайтеся, що ID ваших тестових випадків відрізняються від заголовків тестів:
 
@@ -97,16 +97,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Приклад звіту Azure DevOps
+### Приклад звіту Azure DevOps {#azure-devops-report-example}
 
 Це приклад результатів, переданих у AZ Test Plans, під час виконання тесту
 ![Приклад AzureDevops Test Plans](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## Параметри сервісу
+## Параметри сервісу {#service-options}
 
-### pat
+### pat {#pat}
 
 Персональний токен доступу, згенерований в Azure DevOps з встановленими дозволами API.
 
@@ -116,7 +116,7 @@ Scenario Can authenticate a valid user
 
 Обов'язковий: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 Базова URL-адреса вашого екземпляра Azure DevOps.
 
@@ -126,7 +126,7 @@ Scenario Can authenticate a valid user
 
 Обов'язковий: `true`
 
-### projectId
+### projectId {#projectid}
 
 ID проекту в Azure DevOps.
 
@@ -138,7 +138,7 @@ ID проекту в Azure DevOps.
 
 Обов'язковий: `true`
 
-### planId
+### planId {#planid}
 
 ID тестового плану, який можна отримати в розділі Azure DevOps Test Plan.
 
@@ -148,7 +148,7 @@ ID тестового плану, який можна отримати в роз
 
 Обов'язковий: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 ID набору тестів, який можна отримати в розділі Azure DevOps Test Plan, у випадку вкладених наборів, отримайте кореневий suiteId, сервіс ітерується по всіх дочірніх наборах.
 
@@ -158,7 +158,7 @@ ID набору тестів, який можна отримати в розді
 
 Обов'язковий: `true`
 
-### runName
+### runName {#runname}
 
 Описова назва для тестового запуску.
 
@@ -168,7 +168,7 @@ ID набору тестів, який можна отримати в розді
 
 Обов'язковий: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 Спеціальний регулярний вираз для відповідності testCaseId з тегу або заголовка тестового випадку.
 
@@ -178,5 +178,5 @@ ID набору тестів, який можна отримати в розді
 
 Обов'язковий: `false`
 
-## Автор
+## Автор {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

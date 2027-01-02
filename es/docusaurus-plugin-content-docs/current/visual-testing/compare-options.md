@@ -10,7 +10,7 @@ Las opciones de comparación son opciones que influyen en la forma en que se eje
 Todas las opciones de comparación se pueden usar durante la instanciación del servicio o para cada `checkElement`, `checkScreen` y `checkFullPageScreen` individual. Si una opción de método tiene la misma clave que una opción establecida durante la instanciación del servicio, la opción de comparación del método sobrescribirá el valor de la opción de comparación del servicio.
 :::
 
-## Sensibilidad visual
+## Sensibilidad visual {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ Los preajustes `ignore*` cambiaron de comportamiento una vez, como un cambio inc
 
 **Orden "el último gana":** cuando se habilita más de un indicador `ignore*` al mismo tiempo, solo se aplica realmente un preajuste, siguiendo este orden (el posterior gana): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. Se registra una advertencia indicando qué preajuste ganó.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ Compara solo el brillo, ignorando las diferencias de tono/color. Preajuste: umbr
 **Úsalo cuando** se espera que el color en sí varíe (p. ej., interfaces con temas, imágenes que cambian de color según el entorno), pero aun así quieres detectar cambios de diseño o de brillo.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ Compara imágenes y descarta las diferencias del canal alfa. Preajuste: umbral e
 **Úsalo cuando** el renderizado de transparencia/opacidad sea inestable (p. ej., superposiciones, elementos semitransparentes), pero los colores reales de los píxeles subyacentes importen.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ Perdona los píxeles con antialiasing durante la comparación (umbral relajado ~
 **Úsalo para** resolver la fuente más común de inestabilidad en las pruebas visuales: bordes de texto y formas que se renderizan con un antialiasing ligeramente distinto entre máquinas/navegadores aunque nada haya cambiado realmente.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ Compara imágenes usando una tolerancia RGB relajada (~16/255 por canal en el es
 **Úsalo cuando** quieras un poco de margen para el ruido de renderizado menor (artefactos de compresión tipo JPEG, ligero redondeo de color) sin perdonar el antialiasing.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ Usa tolerancia cero: cualquier diferencia de píxel cuenta como discrepancia, in
 **Úsalo cuando** necesites una prueba perfecta a nivel de píxel de que no ha cambiado absolutamente nada, p. ej., para verificar que una corrección no introdujo ninguna regresión, por pequeña que sea.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ Usa tolerancia cero: cualquier diferencia de píxel cuenta como discrepancia, in
 Escala 2 imágenes al mismo tamaño antes de ejecutar la comparación. Se recomienda encarecidamente habilitar `ignoreAntialiasing` e `ignoreAlpha`
 
 </Option>
-## Control directo de pixelmatch
+## Control directo de pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ Escala 2 imágenes al mismo tamaño antes de ejecutar la comparación. Se recomi
 `compareOptions.pixelmatch` no tiene equivalente en v9 (ResembleJS). Es una forma totalmente nueva de controlar el motor de comparación directamente, en lugar de usar un preajuste `ignore*`.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 Consulta la [documentación de pixelmatch](https://github.com/mapbox/pixelmatch) para conocer la semántica completa de las opciones.
 
 </Option>
-## Bloqueo de áreas en móviles
+## Bloqueo de áreas en móviles {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ Consulta la [documentación de pixelmatch](https://github.com/mapbox/pixelmatch)
 Bloquea automáticamente la barra de estado y la barra de direcciones durante las comparaciones. Esto evita fallos debidos a la hora, el wifi o el estado de la batería.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ Bloquea automáticamente la barra de estado y la barra de direcciones durante la
 Bloquea automáticamente la barra de herramientas.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ Bloquea automáticamente la barra de herramientas.
 Bloquea automáticamente la barra lateral en iPads en modo horizontal durante las comparaciones. Esto evita fallos en el componente nativo de pestañas/privado/marcadores.
 
 </Option>
-## Resultados e informes
+## Resultados e informes {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ Bloquea automáticamente la barra lateral en iPads en modo horizontal durante la
 Si es true, el porcentaje devuelto será como `0.12345678`; el valor predeterminado es `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ Si es true, el porcentaje devuelto será como `0.12345678`; el valor predetermin
 Esto devolverá todos los datos de la comparación, no solo el porcentaje de discrepancia
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ Esto devolverá todos los datos de la comparación, no solo el porcentaje de dis
 Valor permitido de `misMatchPercentage` que evita guardar imágenes con diferencias
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

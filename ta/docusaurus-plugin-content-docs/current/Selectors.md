@@ -33,7 +33,7 @@ description: "CSS, உரை, XPath, அணுகல்தன்மைப் ப
 | `$('aria/Submit')` | ✅ நல்லது | நல்லது. பயனர் பக்கத்துடன் தொடர்புகொள்ளும் விதத்தை ஒத்திருக்கிறது. மொழிபெயர்ப்புகள் புதுப்பிக்கப்படும்போது உங்கள் சோதனைகள் உடையாமல் இருக்க மொழிபெயர்ப்புக் கோப்புகளைப் பயன்படுத்த பரிந்துரைக்கப்படுகிறது. WebDriver BiDi அமர்வுகளில் இது உலாவியின் accessibility tree-ஐப் பயன்படுத்துகிறது. Classic அமர்வுகளில் இது XPath-க்குத் திரும்புகிறது, பெரிய பக்கங்களில் மெதுவாக இருக்கலாம். |
 | `$('button=Submit')` | ✅ எப்போதும் | மிகச் சிறந்தது. பயனர் பக்கத்துடன் தொடர்புகொள்ளும் விதத்தை ஒத்திருக்கிறது, வேகமானதும் கூட. மொழிபெயர்ப்புகள் புதுப்பிக்கப்படும்போது உங்கள் சோதனைகள் உடையாமல் இருக்க மொழிபெயர்ப்புக் கோப்புகளைப் பயன்படுத்த பரிந்துரைக்கப்படுகிறது. |
 
-## கண்டிப்பான பயன்முறை (Strict Mode)
+## கண்டிப்பான பயன்முறை (Strict Mode) {#strict-mode}
 
 v10 முதல் [`$`](/docs/api/browser/$) கட்டளை __கண்டிப்பானது__: அது சரியாக ஒரே ஒரு எலிமென்டைக் குறிக்கிறது. செலக்டர் ஒன்றுக்கு மேற்பட்ட எலிமென்ட்களுடன் பொருந்தினால், முதல் பொருத்தத்தை அமைதியாகத் தேர்ந்தெடுப்பதற்குப் பதிலாக கட்டளை `StrictSelectorError`-ஐ வீசுகிறது:
 
@@ -47,7 +47,7 @@ await $('button').click()
 
 இந்த விதி ஒரு [சங்கிலியின்](#chain-selectors) ஒவ்வொரு படிக்கும், `$` ஏற்கும் ஒவ்வொரு செலக்டர் வகைக்கும் பொருந்தும் — string செலக்டர்கள் (shadow DOM-ஐ ஊடுருவுபவை உட்பட), [JS functions](#js-function), [மொபைல் செலக்டர்கள்](#mobile-selectors) மற்றும் [தனிப்பயன் உத்தி](#custom-selector-strategies) குறிப்புகள்.
 
-### எவை பாதிக்கப்படுவதில்லை
+### எவை பாதிக்கப்படுவதில்லை {#what-is-not-affected}
 
 - `$$` தொடர்ந்து பூஜ்ஜியம் அல்லது பல எலிமென்ட்களை ஒரு [`ElementArray`](/docs/api/browser/$$) ஆகத் திருப்பித் தருகிறது. எண்ணிக்கையைப் படிப்பதற்கு முன் அல்லது `for...of` பயன்படுத்துவதற்கு முன் பட்டியலை (அல்லது அதன் `.length`-ஐ) await செய்யவும். `for await` பட்டியலில் நேரடியாகவே வேலை செய்யும்.
 - பிரத்யேக உதவிக் கட்டளைகளான `custom$`, `shadow$` மற்றும் `react$` கண்டிப்பானவை அல்ல — அவை, அவற்றின் `$$` இணைகளைப் போலவே, இன்னும் முதல் பொருத்தத்தையே திருப்பித் தருகின்றன.
@@ -60,7 +60,7 @@ await $('button').click()
 
 :::
 
-## CSS Query Selector
+## CSS Query Selector {#css-query-selector}
 
 வேறுவிதமாகக் குறிப்பிடப்படாவிட்டால், WebdriverIO [CSS selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) முறையைப் பயன்படுத்தி எலிமென்ட்களைத் தேடும், எ.கா.:
 
@@ -68,7 +68,7 @@ await $('button').click()
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## இணைப்பு உரை (Link Text)
+## இணைப்பு உரை (Link Text) {#link-text}
 
 குறிப்பிட்ட உரையைக் கொண்ட ஒரு anchor எலிமென்டைப் பெற, சமக்குறி (`=`) உடன் தொடங்கும் உரையைக் கொண்டு தேடவும்.
 
@@ -84,7 +84,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## பகுதி இணைப்பு உரை (Partial Link Text)
+## பகுதி இணைப்பு உரை (Partial Link Text) {#partial-link-text}
 
 காணக்கூடிய உரை உங்கள் தேடல் மதிப்புடன் பகுதியளவு பொருந்தும் anchor எலிமென்டைக் கண்டறிய,
 தேடல் string-க்கு முன்னால் `*=` பயன்படுத்தித் தேடவும் (எ.கா. `*=driver`).
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // இது வேலை செய�
 const elem = await $('header').$('*=driver')
 ```
 
-## குறிப்பிட்ட உரையுடன் கூடிய எலிமென்ட்
+## குறிப்பிட்ட உரையுடன் கூடிய எலிமென்ட் {#element-with-certain-text}
 
 இதே நுட்பத்தை எலிமென்ட்களுக்கும் பயன்படுத்தலாம். கூடுதலாக, தேடலில் `.=` அல்லது `.*=` பயன்படுத்தி எழுத்து வடிவ வேறுபாடற்ற (case-insensitive) பொருத்தத்தையும் செய்யலாம்.
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // இது வேலை செய�
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## Tag பெயர்
+## Tag பெயர் {#tag-name}
 
 குறிப்பிட்ட tag பெயருடன் கூடிய எலிமென்டைத் தேட, `<tag>` அல்லது `<tag />` பயன்படுத்தவும்.
 
@@ -159,7 +159,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## Name பண்பு
+## Name பண்பு {#name-attribute}
 
 குறிப்பிட்ட name பண்புடன் கூடிய எலிமென்ட்களைத் தேட, `[name="some-name"]` போன்ற CSS செலக்டரைப் பயன்படுத்தவும். மொபைல் அமர்வில் அதே சுருக்கம் Appium-இன் `name` locator உத்தியுடன் அனுப்பப்படுகிறது:
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __குறிப்பு:__ `name` locator உத்தி ஒரு Appium locator ஆகும். டெஸ்க்டாப் அமர்வுகள் `[name="some-name"]`-ஐ CSS உத்தியிலேயே வைத்திருக்கின்றன.
 
-## xPath
+## xPath {#xpath}
 
 குறிப்பிட்ட [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath) மூலமும் எலிமென்ட்களைத் தேட முடியும்.
 
@@ -195,7 +195,7 @@ DOM tree-இல் மேலும் கீழும் பயணிக்க�
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## அணுகல்தன்மைப் பெயர் செலக்டர் (Accessibility Name Selector)
+## அணுகல்தன்மைப் பெயர் செலக்டர் (Accessibility Name Selector) {#accessibility-name-selector}
 
 எலிமென்ட்களை அவற்றின் அணுகல்தன்மைப் பெயரால் (accessible name) தேடவும். ஒரு எலிமென்ட் focus பெறும்போது screen reader அறிவிப்பதே அணுகல்தன்மைப் பெயர் ஆகும். அணுகல்தன்மைப் பெயரின் மதிப்பு காட்சி உள்ளடக்கமாகவோ அல்லது மறைக்கப்பட்ட மாற்று உரையாகவோ இருக்கலாம்.
 
@@ -207,7 +207,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::
 
-### `aria-label` மூலம் பெறுதல்
+### `aria-label` மூலம் பெறுதல் {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### `aria-labelledby` மூலம் பெறுதல்
+### `aria-labelledby` மூலம் பெறுதல் {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### உள்ளடக்கம் மூலம் பெறுதல்
+### உள்ளடக்கம் மூலம் பெறுதல் {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### தலைப்பு (title) மூலம் பெறுதல்
+### தலைப்பு (title) மூலம் பெறுதல் {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### `alt` பண்பு மூலம் பெறுதல்
+### `alt` பண்பு மூலம் பெறுதல் {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -257,7 +257,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L114-L115
 ```
 
-## Role செலக்டர்
+## Role செலக்டர் {#role-selector}
 
 ஒரு screen reader விவரிக்கும் விதத்தில், எலிமென்ட்களை அவற்றின் ARIA role மற்றும் அணுகல்தன்மைப் பெயரால் தேடவும்: "*Add to cart* பொத்தான்". class பெயர்கள், test id-கள் அல்லது DOM அமைப்பு மாறினாலும் ஒரு role மற்றும் பெயர் தொடர்ந்து பொருந்தும்.
 
@@ -284,7 +284,7 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 WebDriver Classic அமர்வில், மற்றும் ஒரு உலாவி role locator-ஐ ஆதரிக்காதபோது, Testing Library பயன்படுத்தும் செயலாக்கமான [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api) மூலம் WebdriverIO பக்கத்தில் role மற்றும் அணுகல்தன்மைப் பெயரைக் கணக்கிடுகிறது. label இல்லாத ஒரு உரைப் புலம், உலாவிகள் செய்வது போலவே, அதன் `placeholder` மூலம் பெயரிடப்படுகிறது. native மொபைல் app சூழலில் role செலக்டர் கிடைக்காது. அங்கு ஒரு [accessibility id](#accessibility-id)-ஐப் பயன்படுத்தவும்.
 
-## ARIA - Role பண்பு
+## ARIA - Role பண்பு {#aria---role-attribute}
 
 [ARIA roles](https://www.w3.org/TR/html-aria/#docconformance) அடிப்படையில் எலிமென்ட்களைத் தேட, செலக்டர் அளவுருவாக `[role=button]` போல எலிமென்டின் role-ஐ நேரடியாகக் குறிப்பிடலாம். இந்த செலக்டர் எலிமென்ட் பெயர் மற்றும் பண்புகளிலிருந்து role-ஐத் தோராயமாகக் கணிக்கிறது. உலாவி கணக்கிடும் role-ஐப் பயன்படுத்தும், அணுகல்தன்மைப் பெயருடனும் பொருந்தக்கூடிய [role செலக்டரை](#role-selector) முன்னுரிமையாகப் பயன்படுத்தவும்:
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## ID பண்பு
+## ID பண்பு {#id-attribute}
 
 "id" locator உத்தி WebDriver protocol-இல் ஆதரிக்கப்படவில்லை; ID பயன்படுத்தி எலிமென்ட்களைக் கண்டறிய CSS அல்லது xPath செலக்டர் உத்திகளில் ஒன்றைப் பயன்படுத்த வேண்டும்.
 
@@ -314,7 +314,7 @@ const button = await $('//*[@id="someid"]')
 const button = await $('id=resource-id/iosname')
 ```
 
-## JS Function
+## JS Function {#js-function}
 
 web native API-களைப் பயன்படுத்தி எலிமென்ட்களைப் பெற JavaScript functions-ஐயும் பயன்படுத்தலாம். நிச்சயமாக, இதை web சூழலுக்குள் மட்டுமே செய்ய முடியும் (எ.கா., `browser`, அல்லது மொபைலில் web சூழல்).
 
@@ -330,7 +330,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## ஆழமான செலக்டர்கள் (Deep Selectors)
+## ஆழமான செலக்டர்கள் (Deep Selectors) {#deep-selectors}
 
 :::warning
 
@@ -352,13 +352,13 @@ WebdriverIO-இன் `v9` முதல் இந்தச் சிறப்ப
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L147-L149
 ```
 
-## மொபைல் செலக்டர்கள்
+## மொபைல் செலக்டர்கள் {#mobile-selectors}
 
 hybrid மொபைல் சோதனையில், கட்டளைகளை இயக்குவதற்கு முன் automation server சரியான *சூழலில்* (context) இருப்பது முக்கியம். சைகைகளை (gestures) தானியக்கமாக்க, driver சிறப்பாக native சூழலுக்கு அமைக்கப்பட வேண்டும். ஆனால் DOM-இலிருந்து எலிமென்ட்களைத் தேர்ந்தெடுக்க, driver தளத்தின் webview சூழலுக்கு அமைக்கப்பட வேண்டும். *அதன் பிறகுதான்* மேலே குறிப்பிட்ட முறைகளைப் பயன்படுத்த முடியும்.
 
 native மொபைல் சோதனையில், சூழல்களுக்கு இடையே மாறுதல் இல்லை, ஏனெனில் நீங்கள் மொபைல் உத்திகளைப் பயன்படுத்தி அடிப்படை சாதன automation தொழில்நுட்பத்தை நேரடியாகப் பயன்படுத்த வேண்டும். எலிமென்ட்களைக் கண்டறிவதில் ஒரு சோதனைக்கு நுணுக்கமான கட்டுப்பாடு தேவைப்படும்போது இது குறிப்பாகப் பயனுள்ளதாக இருக்கும்.
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 Android-இன் UI Automator framework எலிமென்ட்களைக் கண்டறிய பல வழிகளை வழங்குகிறது. எலிமென்ட்களைக் கண்டறிய [UI Automator API](https://developer.android.com/tools/testing-support-library/index.html#uia-apis), குறிப்பாக [UiSelector class](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector)-ஐப் பயன்படுத்தலாம். Appium-இல் நீங்கள் Java குறியீட்டை string ஆக server-க்கு அனுப்புகிறீர்கள், அது அதைப் பயன்பாட்டின் சூழலில் இயக்கி, எலிமென்ட் அல்லது எலிமென்ட்களைத் திருப்பித் தருகிறது.
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher மற்றும் ViewMatcher (Espresso மட்டும்)
+### Android DataMatcher மற்றும் ViewMatcher (Espresso மட்டும்) {#android-datamatcher-and-viewmatcher-espresso-only}
 
 Android-இன் DataMatcher உத்தி [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction) மூலம் எலிமென்ட்களைக் கண்டறிய ஒரு வழியை வழங்குகிறது
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (Espresso மட்டும்)
+### Android View Tag (Espresso மட்டும்) {#android-view-tag-espresso-only}
 
 view tag உத்தி எலிமென்ட்களை அவற்றின் [tag](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29) மூலம் கண்டறிய வசதியான வழியை வழங்குகிறது.
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 ஒரு iOS பயன்பாட்டைத் தானியக்கமாக்கும்போது, எலிமென்ட்களைக் கண்டறிய Apple-இன் [UI Automation framework](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html)-ஐப் பயன்படுத்தலாம்.
 
@@ -414,7 +414,7 @@ await button.click()
 
 எலிமென்ட் தேர்வை மேலும் நுணுக்கமாக்க Appium-இல் iOS UI Automation-க்குள் predicate தேடலையும் பயன்படுத்தலாம். விவரங்களுக்கு [இங்கே](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) பார்க்கவும்.
 
-### iOS XCUITest predicate strings மற்றும் class chains
+### iOS XCUITest predicate strings மற்றும் class chains {#ios-xcuitest-predicate-strings-and-class-chains}
 
 iOS 10 மற்றும் அதற்கு மேல் (`XCUITest` driver பயன்படுத்தி), நீங்கள் [predicate strings](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules)-ஐப் பயன்படுத்தலாம்:
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### Android UiAutomator2 predicate strings மற்றும் class chains
+### Android UiAutomator2 predicate strings மற்றும் class chains {#android-uiautomator2-predicate-strings-and-class-chains}
 
 `appium-uiautomator2-driver` 10.2.0 மற்றும் அதற்கு மேல், நீங்கள் `-android predicate string` locator உத்தியைப் பயன்படுத்தலாம்:
 
@@ -450,7 +450,7 @@ const button = await $(`-android class chain:${selector}`)
 await button.click()
 ```
 
-### Accessibility ID
+### Accessibility ID {#accessibility-id}
 
 `accessibility id` locator உத்தி ஒரு UI எலிமென்டுக்கான தனித்துவமான அடையாளங்காட்டியைப் படிக்க வடிவமைக்கப்பட்டுள்ளது. மொழியாக்கம் (localization) அல்லது உரையை மாற்றக்கூடிய வேறு எந்தச் செயல்முறையின் போதும் இது மாறாது என்பது இதன் நன்மை. கூடுதலாக, செயல்பாட்டில் ஒரே மாதிரியான எலிமென்ட்களுக்கு ஒரே accessibility id இருந்தால், cross-platform சோதனைகளை உருவாக்க இது உதவியாக இருக்கும்.
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### Class பெயர்
+### Class பெயர் {#class-name}
 
 `class name` உத்தி என்பது தற்போதைய view-இல் உள்ள ஒரு UI எலிமென்டைக் குறிக்கும் ஒரு `string` ஆகும்.
 
@@ -481,7 +481,7 @@ await $('android.widget.DatePicker').click()
 await $('CYIPushButtonView').click()
 ```
 
-## சங்கிலி செலக்டர்கள் (Chain Selectors)
+## சங்கிலி செலக்டர்கள் (Chain Selectors) {#chain-selectors}
 
 உங்கள் தேடலில் மேலும் குறிப்பாக இருக்க விரும்பினால், சரியான எலிமென்டைக் கண்டறியும் வரை செலக்டர்களைச் சங்கிலியாக இணைக்கலாம்.
 உங்கள் உண்மையான கட்டளைக்கு முன் `element`-ஐ அழைத்தால், WebdriverIO அந்த எலிமென்டிலிருந்து தேடலைத் தொடங்கும்.
@@ -516,7 +516,7 @@ await $('CYIPushButtonView').click()
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### Appium Image Selector
+### Appium Image Selector {#appium-image-selector}
 
 `-image` locator உத்தியைப் பயன்படுத்தி, நீங்கள் அணுக விரும்பும் எலிமென்டைக் குறிக்கும் ஒரு படக் கோப்பை Appium-க்கு அனுப்ப முடியும்.
 
@@ -538,7 +538,7 @@ DPR 1-ஐ விடப் பெரியதாக இருப்பதால�
 Appium Server அமைப்புகளைப் புதுப்பிப்பதன் மூலம் இதைச் சரிசெய்யலாம்; அமைப்புகளுக்கு [Appium ஆவணங்களையும்](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)
 விரிவான விளக்கத்துக்கு [இந்தக் கருத்தையும்](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579) பார்க்கவும்.
 
-## React செலக்டர்கள்
+## React செலக்டர்கள் {#react-selectors}
 
 component பெயரின் அடிப்படையில் React components-ஐத் தேர்ந்தெடுக்க WebdriverIO ஒரு வழியை வழங்குகிறது. இதற்கு, `react$` மற்றும் `react$$` என்ற இரண்டு கட்டளைகளில் ஒன்றைத் தேர்வு செய்யலாம்.
 
@@ -548,7 +548,7 @@ component பெயரின் அடிப்படையில் React compo
 
 இந்தக் கட்டளைகள் `createRoot` அல்லது `ReactDOM.render` மூலம் தொடங்கும் பயன்பாட்டுக்கு React 16 முதல் 19 வரை வேலை செய்கின்றன. அவை தற்போதைய render-இன் components-ஐப் படிக்கின்றன, எனவே state மாற்றம் சேர்த்த components-ஐயும் கண்டறிகின்றன. React இன்னும் பக்கத்தின் root-ஐ render செய்யவில்லை என்றால், அவை அதற்காக 5 வினாடிகள் வரை காத்திருக்கும்.
 
-#### அடிப்படை எடுத்துக்காட்டு
+#### அடிப்படை எடுத்துக்காட்டு {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 இப்போது WebdriverIO எலிமென்ட் `myCmp` மாறியில் சேமிக்கப்பட்டுள்ளதால், அதன் மீது எலிமென்ட் கட்டளைகளை இயக்கலாம்.
 
-#### Components-ஐ வடிகட்டுதல்
+#### Components-ஐ வடிகட்டுதல் {#filtering-components}
 
 component-இன் props மற்றும்/அல்லது state மூலம் உங்கள் தேர்வை வடிகட்டலாம். அதற்கு, கட்டளையின் இரண்டாவது argument-இல் `props` மற்றும்/அல்லது `state`-ஐக் கொடுக்கவும்.
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 component-இலும் உள்ள வடிகட்டியின் ஒவ்வொரு key-யும் பொருந்தும்போது வடிகட்டி பொருந்துகிறது. component-இல் இல்லாத key புறக்கணிக்கப்படுகிறது. உள்ளமைந்த object அதே விதத்தில் பொருந்துகிறது, ஒரு array component-இன் array-உடன் ஒரு பொதுவான மதிப்பைக் கொண்டிருக்கும்போது பொருந்துகிறது. `null`, `false` மற்றும் `0` அதே மதிப்புடன் பொருந்துகின்றன. hooks கொண்ட function component-க்கு, state என்பது முதல் hook-இன் (`useState` அல்லது `useReducer`) state ஆகும்: முதல் hook வேறொரு hook ஆக இருந்தால், எடுத்துக்காட்டாக `useRef`, state வடிகட்டி பொருந்தாது. `props` மற்றும் `state` இரண்டும் இருந்தால், component இரண்டுடனும் பொருந்த வேண்டும்.
 
-#### செலக்டர் விதிகள்
+#### செலக்டர் விதிகள் {#selector-rules}
 
 - `*` ஒன்று அல்லது அதற்கு மேற்பட்ட எழுத்துகளுடன் பொருந்தும்: `browser.react$$('My*')` `MyComponent` மற்றும் `MyOtherComponent`-ஐக் கண்டறியும்.
 - இடைவெளிகளால் பிரிக்கப்பட்ட பெயர்கள் மற்றொன்றுக்குள் உள்ள component-ஐக் கண்டறியும்: `browser.react$$('List Item')` ஒரு `List`-க்குள் உள்ள ஒவ்வொரு `Item`-ஐயும் கண்டறியும்.
@@ -642,7 +642,7 @@ component-இலும் உள்ள வடிகட்டியின் ஒ�
 - உரையை மட்டும் render செய்யும் component ஒரு text node-ஐத் தரும். WebDriver Classic-இல், text node-ஐத் திருப்பி அனுப்ப முடியாது, கட்டளை `javascript error: circular reference` உடன் தோல்வியடையும்.
 - server-rendered பக்கத்தின் `Suspense` எல்லையை React hydrate செய்யும்போது, அதற்குள் உள்ள components இன்னும் இருப்பதில்லை. பக்கம் hydrate செய்து முடிக்கும் வரை காத்திருக்கவும்.
 
-#### `React.Fragment`-ஐக் கையாளுதல்
+#### `React.Fragment`-ஐக் கையாளுதல் {#dealing-with-reactfragment}
 
 React [fragments](https://reactjs.org/docs/fragments.html)-ஐத் தேர்ந்தெடுக்க `react$` கட்டளையைப் பயன்படுத்தும்போது, WebdriverIO அந்த component-இன் முதல் child-ஐ component-இன் node ஆகத் திருப்பித் தரும். நீங்கள் `react$$` பயன்படுத்தினால், செலக்டருடன் பொருந்தும் fragments-க்குள் உள்ள அனைத்து HTML nodes-ஐயும் கொண்ட array-ஐப் பெறுவீர்கள்.
 
@@ -680,7 +680,7 @@ await browser.react$$('MyComponent') // [<div />, <div />] array-க்கான
 
 **குறிப்பு:** உங்களிடம் `MyComponent`-இன் பல instances இருந்து, இந்த fragment components-ஐத் தேர்ந்தெடுக்க `react$$` பயன்படுத்தினால், அனைத்து nodes-இன் ஒற்றைப் பரிமாண array உங்களுக்குத் திருப்பித் தரப்படும். வேறுவிதமாகச் சொன்னால், உங்களிடம் 3 `<MyComponent />` instances இருந்தால், ஆறு WebdriverIO எலிமென்ட்களைக் கொண்ட array உங்களுக்குத் திருப்பித் தரப்படும்.
 
-## தனிப்பயன் செலக்டர் உத்திகள் (Custom Selector Strategies)
+## தனிப்பயன் செலக்டர் உத்திகள் (Custom Selector Strategies) {#custom-selector-strategies}
 
 
 உங்கள் பயன்பாட்டுக்கு எலிமென்ட்களைப் பெற ஒரு குறிப்பிட்ட வழி தேவைப்பட்டால், `custom$` மற்றும் `custom$$` உடன் பயன்படுத்தக்கூடிய தனிப்பயன் செலக்டர் உத்தியை நீங்களே வரையறுக்கலாம். அதற்கு, சோதனையின் தொடக்கத்தில் ஒருமுறை உங்கள் உத்தியைப் பதிவு செய்யவும், எ.கா. ஒரு `before` hook-இல்:

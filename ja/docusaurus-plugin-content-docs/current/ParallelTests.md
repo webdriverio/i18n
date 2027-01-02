@@ -14,7 +14,7 @@ v10 以降、WebdriverIO は 1 つのスペックファイルのテストを同�
 並列モードには実験的な `'wdio:experimentalBiDiCommands'` capability が必要です。これは並列テストだけでなく、すべてのテストで要素コマンドの実装方法を変更します。[BiDi 要素コマンドの動作の変更](#behavior-changes-of-the-bidi-element-commands)を参照してください。
 :::
 
-## 並列モードを有効にする
+## 並列モードを有効にする {#enable-parallel-mode}
 
 以下が必要です：
 
@@ -26,7 +26,7 @@ Chrome および Edge の 137 から 156 は、スクリーンショットなど
 
 セッションが BiDi を使用していない場合、または capability がない場合、WebdriverIO は警告をログに出力し、テストを 1 つずつ順番に実行します。`parallelMode` がなければ、何も変わりません。
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 両方のテストがそれぞれ独自のウィンドウで同時に実行されます。`browser.url()`、`$()`、`expect()` は、それらを呼び出したテストのウィンドウに対して動作します。
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -86,7 +86,7 @@ export const config: WebdriverIO.Config = {
 
 フィーチャーファイルの各シナリオは、それぞれ独自のウィンドウで実行されます。プロファイル（`cucumberOpts.profiles`、`cucumberOpts.file`）、行番号付きのスペック（`--spec ./features/login.feature:5`）、および `tags`、`name`、`order`、`strict`、`dryRun`、`failFast`、`retry`、`retryTagFilter` オプションは、順次実行と同様に動作します。フィーチャー、シナリオ、ステップ、フックは、`ignoreUndefinedDefinitions`、`failAmbiguousDefinitions`、`tagsInTitle`、`scenarioLevelReporter` を使用した場合も含め、順次実行と同様にレポートされます。
 
-## オプション
+## オプション {#options}
 
 | オプション | 値 | デフォルト | 説明 |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ export const config: WebdriverIO.Config = {
 
 `maxParallelContexts` はスロットの数を設定します。各スロットは一度に 1 つのテストを実行し、現在のテストの実行中に次のテストのウィンドウを開き、前のウィンドウをバックグラウンドで閉じます。そのため、最大で 3 × `maxParallelContexts` 個のウィンドウと、セッションの最初のウィンドウが短時間開いている可能性があります。各スロットは、実行中のウィンドウ、事前に開かれたウィンドウ、閉じている最中のウィンドウをそれぞれ 1 つずつ保持できます。並列モードは、自身が開いたウィンドウのみを閉じます。
 
-## `contexts` と `userContexts` の選択
+## `contexts` と `userContexts` の選択 {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## 各テストが所有するもの
+## 各テストが所有するもの {#what-each-test-owns}
 
 並列テスト内では、以下のコマンドはテスト自身のウィンドウに対して動作します：
 
@@ -129,7 +129,7 @@ await outside.$('h1').getText()
 - `mockClearAll()`、`mockRestoreAll()`：テストが作成したモックのみ（その `before()` フック内や、テストが開いたタブで作成されたものも含む）。`wdio.conf.ts` の `beforeSuite` フックでテストウィンドウの外側で作成されたモックは残ります
 - スクリーンショット：`saveScreenshot`、`takeElementScreenshot`
 
-## 並列モードで例外をスローするコマンド
+## 並列モードで例外をスローするコマンド {#commands-that-throw-in-parallel-mode}
 
 一部のコマンドはブラウザ全体またはセッション全体に作用するため、単一のテストのウィンドウを対象にできません。並列テスト内では、他のテストに影響を与える代わりに例外をスローします：
 
@@ -148,9 +148,9 @@ WebdriverIO は、`dialog` イベントをリッスンしているものがな�
 
 その他の WebDriver Classic コマンドもすべて例外をスローします。許可されているのは `status`、`getTimeouts`、`getWindowHandles` のみです。Classic コマンドを呼び出していないのに、並列モードで WebdriverIO のコマンドが WebDriver Classic にフォールバックする場合は、[報告してください](https://github.com/webdriverio/webdriverio/issues/new/choose)。
 
-## フックとタイムアウト
+## フックとタイムアウト {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - スペックファイル内の `before()` と `after()` は、各テストが独自のウィンドウを持つため、`describe` ごとに 1 回ではなく**テストごとに 1 回**実行されます。各テストは、そのウィンドウ内で `before`、`beforeEach`、テスト、`afterEach`、`after` を実行します。スペックファイルごとに 1 回だけ実行すべきセットアップは、`wdio.conf.ts` の `beforeSuite` / `afterSuite` フックに記述してください。これらはどのテストウィンドウの外側でも 1 回だけ実行されます。
 - 各テストが独自のフックを実行するため、失敗したフックは自身のテストにのみ影響します。失敗した `before()` や `after()` は、並列モードではテストごとに 1 回実行されるため、`describe` につき 1 回ではなく、テストごとに 1 回レポートされます。失敗した `beforeEach()` や `afterEach()` は、`describe` 内の他のテストを停止しません。順次実行では、Mocha はそれらをスキップします。`failHookAffectedTests`（デフォルト）では、失敗した `before()` や `beforeEach()` によってスキップされたテストは、順次実行と同じテキストで失敗します。異なる可能性があるのはフックのタイトルのみです。失敗した `beforeEach()` は自身のウィンドウのテスト名を示します（`"before each" hook for "t2"`）が、順次実行ではすべてについて最初のテスト名を示します。
@@ -160,7 +160,7 @@ WebdriverIO は、`dialog` イベントをリッスンしているものがな�
 - どのテストも await していないエラー（たとえば例外をスローするタイマー）は、そのエラーが発生したウィンドウのテストまたはフックを失敗させ、他のテストは続行されます。順次実行と同様に、未処理のリジェクションはテストを失敗させず、`mochaOpts.allowUncaught` ではエラーがワーカーを終了させます。テストの終了後、他のテストがまだ実行中に発生したエラーは、実行を失敗させてログに出力されますが、どのテストにも表示されません（順次実行では、その時点で実行中のテストに表示されます）。最後のウィンドウが閉じた後は、順次実行と同様に、そのようなエラーはワーカーを終了させます。テストの外側でコードが作成したイベントエミッターからのエラー、および Node.js 22 での `queueMicrotask()` からのエラーについても同様です。そこではテストのウィンドウがわからないためです。
 - `mochaOpts.dryRun`、`forbidPending`、`checkLeaks` は、まだ並列モードでは適用されません。テストは実行され、ペンディングのテストは失敗せず、グローバルリークはレポートされません。
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - `BeforeAll` / `AfterAll` および `wdio.conf.ts` の `beforeFeature` / `afterFeature` フックは、フィーチャーごとに 1 回ではなく、ワーカーごとに 1 回実行されます。`BeforeAll` / `AfterAll` は、開始時と終了時に 1 回ずつレポートされます。順次実行と同様に、`BeforeAll` は最初のフィーチャーのフックとして、`AfterAll` は最後のフィーチャーのフックとしてレポートされます。`beforeFeature` / `afterFeature` は最初のフィーチャーファイルの uri とフィーチャーのみを受け取ります。これは、グループ化されたスペックなど、1 つのワーカーが複数のフィーチャーファイルを実行する場合に重要です。これらはどのシナリオのウィンドウの外側でも実行されるため、ウィンドウを必要とするコマンドを使用してはなりません。
 - `Before` / `After`、`BeforeStep` / `AfterStep`、および `wdio.conf.ts` のシナリオフックとステップフックは、すべてのシナリオについて、そのシナリオのウィンドウ内で実行されます。
@@ -170,11 +170,11 @@ WebdriverIO は、`dialog` イベントをリッスンしているものがな�
 - Cucumber のフォーマッター（`format`、`formatOptions`、`publish`）は実行されないため、ファイルを書き込みません。
 - どのステップも await していないエラー（たとえば例外をスローするタイマーや未処理のリジェクション）は、順次実行と同様に、そのエラーが発生したウィンドウのステップまたはフックを失敗させ、他のシナリオは続行されます。シナリオの終了後、他のシナリオがまだ実行中に発生したエラーは、実行を失敗させてログに出力されますが、どのステップにも表示されません（順次実行では、その時点で実行中のステップに表示されます）。シナリオの外側でコードが作成したイベントエミッターからのエラー、および Node.js 22 での `queueMicrotask()` からのエラーについても同様です。そこではシナリオのウィンドウがわからないためです。`BeforeAll` / `AfterAll` 内のエラーは、順次実行と同様にそのフックを失敗させます。
 
-### 両方のフレームワーク
+### 両方のフレームワーク {#both-frameworks}
 
 テストのウィンドウは、テストが終了するとすぐに閉じられます。テスト終了後も実行し続けるタイマーや Promise を開始しないでください。
 
-## BiDi 要素コマンドの動作の変更
+## BiDi 要素コマンドの動作の変更 {#behavior-changes-of-the-bidi-element-commands}
 
 `'wdio:experimentalBiDiCommands': true` は、順次実行か並列実行かにかかわらず、セッションのすべてのテストで、いくつかの要素コマンドの実装を置き換えます：
 
@@ -186,7 +186,7 @@ WebdriverIO は、`dialog` イベントをリッスンしているものがな�
 
 Classic の動作に依存するテストを見つけるために、この capability を設定し、`parallelMode` なしで一度スイートを実行してください。
 
-## レポーター
+## レポーター {#reporters}
 
 [`@wdio/reporter`](./CustomReporter.md) を拡張するレポーターは、並列テストを正しいスイートの下にレポートし、コマンドをそれを送信したブラウジングコンテキストのテストに紐付けます。
 
@@ -202,39 +202,39 @@ Classic の動作に依存するテストを見つけるために、この capab
 
 カスタムレポーターは、次のテストが開始する前にテストが終了すると想定してはなりません。[レポーターと並列テスト](./CustomReporter.md#reporters-and-parallel-tests)を参照してください。
 
-## クラウドベンダー
+## クラウドベンダー {#cloud-vendors}
 
 クラウドベンダーは、ブラウザセッションごとに 1 つの動画、1 セットのログ、1 つのテストステータスを記録します。並列モードでは多数のテストがそのセッションを共有するため、ベンダーのダッシュボードは動画、ログ、成功/失敗ステータスをテストごとに分割できません。`userContexts` では、ベンダーのグリッドが `browser.createUserContext`（Mocha では `browser.removeUserContext` も）をサポートしている必要もあります。並列モードは、まだどのクラウドベンダーでもテストされていません。
 
 クラウドベンダーで実行する場合は、並列モードをオフのままにし、[`maxInstances`](./OrganizingTestSuites.md) を使用してスペックファイルを並列に実行することをお勧めします。オフにするには、フレームワークのオプションから `parallelMode` を削除してください。`'wdio:experimentalBiDiCommands'` のみを削除した場合、テストは 1 つずつ順番に実行され、毎回の実行で警告がログに出力されます。
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 capability に `'wdio:experimentalBiDiCommands': true` を追加してください。これがない場合、テストは 1 つずつ順番に実行されます。Cucumber では、メッセージは `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities` となります。
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 セッションが WebDriver Classic を使用しています。capability から `'wdio:enforceWebDriverClassic': true` を削除するか、WebDriver BiDi をサポートするブラウザとドライバーを使用してください。Cucumber では、メッセージは `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.` となります。
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 ドライバーが user context を作成できません。`parallelMode: 'contexts'` を使用するか、ブラウザとドライバーを更新してください。Cucumber では、メッセージは `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).` となります。
 
-### `... is not supported inside parallel mode tests because ...` または `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` または `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 テストが[並列モードで例外をスローするコマンド](#commands-that-throw-in-parallel-mode)のコマンドを呼び出しました。表に記載されている代替手段を使用してください。
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 `mochaOpts.bail` または `mochaOpts.retries`、あるいはエラーで示されたテストの `this.retries(n)` / `.retries(n)` を削除するか、`parallelMode` なしでスペックファイルを実行してください。並列モードでテストをリトライするには、[WebdriverIO のリトライ](./Retry.md)（`it(title, fn, retries)`）を使用してください。
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 スペックファイルに `before()` または `after()` フックがあります。これらはすべてのテストで実行されます。1 回だけ実行すべきセットアップは、`wdio.conf.ts` の `beforeSuite` / `afterSuite` に移動してください。
 
-## 関連ページ
+## 関連ページ {#related-pages}
 
 - [テストスイートの整理](./OrganizingTestSuites.md)：`maxInstances` でスペックファイルを並列に実行する
 - [シャーディング](./Sharding.md)：スイートを複数のマシンに分割する

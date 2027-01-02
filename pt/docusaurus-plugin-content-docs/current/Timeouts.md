@@ -13,9 +13,9 @@ Portanto, o tempo é um componente crucial em todo o processo de teste. Quando u
     title="Timeouts"
 />
 
-## Timeouts do WebDriver
+## Timeouts do WebDriver {#webdriver-timeouts}
 
-### Timeout de Script da Sessão
+### Timeout de Script da Sessão {#session-script-timeout}
 
 Uma sessão possui um timeout de script da sessão associado que especifica um tempo de espera para a execução de scripts assíncronos. Salvo indicação em contrário, é de 30 segundos. Você pode definir este timeout assim:
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### Timeout de Carregamento de Página da Sessão
+### Timeout de Carregamento de Página da Sessão {#session-page-load-timeout}
 
 Uma sessão possui um timeout de carregamento de página da sessão associado que especifica um tempo de espera para que o carregamento da página seja concluído. Salvo indicação em contrário, é de 300.000 milissegundos.
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad` é o nome dos [timeouts](https://www.w3.org/TR/webdriver/#set-timeouts) do WebDriver. O WebdriverIO v10 aceita apenas essa chave.
 
-### Timeout de Espera Implícita da Sessão
+### Timeout de Espera Implícita da Sessão {#session-implicit-wait-timeout}
 
 Uma sessão possui um timeout de espera implícita da sessão associado. Ele especifica o tempo de espera para a estratégia implícita de localização de elementos ao localizar elementos usando os comandos [`findElement`](/docs/api/webdriver#findelement) ou [`findElements`](/docs/api/webdriver#findelements) ([`$`](/docs/api/browser/$) ou [`$$`](/docs/api/browser/$$), respectivamente, ao executar o WebdriverIO com ou sem o testrunner do WDIO). Salvo indicação em contrário, é de 0 milissegundos.
 
@@ -49,9 +49,9 @@ Você pode definir este timeout via:
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## Timeouts relacionados ao WebdriverIO
+## Timeouts relacionados ao WebdriverIO {#webdriverio-related-timeouts}
 
-### Timeout `WaitFor*`
+### Timeout `WaitFor*` {#waitfor-timeout}
 
 O WebdriverIO fornece vários comandos para aguardar que os elementos atinjam um determinado estado (por exemplo, habilitado, visível, existente). Esses comandos recebem um argumento de seletor e um número de timeout, que determina quanto tempo a instância deve aguardar para que o elemento atinja o estado. A opção `waitforTimeout` permite definir o timeout global para todos os comandos `waitFor*`, para que você não precise definir o mesmo timeout repetidamente. _(Observe o `f` minúsculo!)_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### Um elemento que a página removeu
+### Um elemento que a página removeu {#an-element-that-the-page-removed}
 
 Quando a página remove ou renderiza novamente um elemento, o WebdriverIO o encontra novamente com seu seletor e aguarda até `waitforTimeout`. Se ele estiver lá, o comando é executado nele. Caso contrário, o comando falha com:
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## Timeouts relacionados ao framework
+## Timeouts relacionados ao framework {#framework-related-timeouts}
 
 O framework de teste que você está usando com o WebdriverIO precisa lidar com timeouts, especialmente porque tudo é assíncrono. Ele garante que o processo de teste não fique travado se algo der errado.
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### Timeouts do Mocha e os hooks do WebdriverIO
+### Timeouts do Mocha e os hooks do WebdriverIO {#mocha-timeouts-and-the-webdriverio-hooks}
 
 Um teste ou hook do Mocha pode alterar seu próprio timeout com `this.timeout(ms)`. Use uma `function`, e não uma arrow function, para obter `this`. O WebdriverIO acompanha a alteração, inclusive `this.timeout(0)`, que desativa o timeout. Com `mochaOpts.parallelMode`, apenas `mochaOpts.timeout` se aplica: `this.timeout()` em um teste ou hook lança um erro, e um timeout de uma suíte ou de `it(...).timeout()` é ignorado, com um aviso. Veja [Testes Paralelos em um Arquivo de Spec](./ParallelTests.md#hooks-and-timeouts).
 

@@ -8,7 +8,7 @@ WebdriverIO MCP 服务器提供 42 个按功能组织的工具。客户端能看
 
 除 `start_session`、`attach_session`、`launch_chrome`、`list_apps`、`upload_app`、`query_docs` 和 `enable_tools` 之外，每个工具都接受一个可选的 `session` 参数。它通过会话启动时使用的 `name` 或会话 ID 来指定一个活动会话，省略时则使用默认会话。当你传入 `session`，或当有多个会话处于活动状态时，结果会以类似 `[session: admin (1a2b3c4d)]` 的一行开头，便于你分辨是哪个会话作出的响应。无会话工具不接受 `session`，因为它们要么创建会话，要么根本不使用会话。
 
-## 工具可见性
+## 工具可见性 {#tool-visibility}
 
 每次模型请求都会发送所有工具定义，因此服务器会隐藏暂时无法使用的工具。决定列出哪些工具的因素有三个。
 
@@ -36,7 +36,7 @@ WebdriverIO MCP 服务器提供 42 个按功能组织的工具。客户端能看
 
 **一次性全部列出。** 有些客户端会忽略工具列表变更通知。对于这类客户端，请在服务器环境中设置 `WDIO_MCP_TOOLS=all`。这样所有工具从一开始就会被列出，上述平台和分组规则不再隐藏任何工具。在此模式下，`enable_tools` 根本不会被注册，因此服务器提供 41 个工具而不是 42 个。调用不适用于当前活动会话的工具仍会返回错误。
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 将一个或多个分组的工具添加到列表中。已启用的分组在服务器进程的剩余生命周期内保持启用状态，并且在支持工具列表变更的客户端中会立即出现。只读且无会话。
 
@@ -51,9 +51,9 @@ WebdriverIO MCP 服务器提供 42 个按功能组织的工具。客户端能看
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## 会话管理
+## 会话管理 {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 启动浏览器、Electron 应用或移动应用会话。默认情况下会先关闭当前活动会话。使用 `onExisting: "keep"` 时，新会话会与已有的活动会话并行运行，你可以通过 `session` 参数按 `name` 指定它。浏览器默认以 1280×800 无头模式运行；传入 `navigationUrl` 可立即打开页面。
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 通过 ID 附加到现有的远程 WebDriver 或 Appium 会话，而不创建新会话。除非传入 `onExisting: "keep"`，否则它会关闭当前活动会话。如果只提供 `name` 而没有 `sessionId`，它会查找以该名称注册的已有活动会话。名称的作用域仅限于当前服务器进程。默认情况下，外部管理的会话在关闭时会被分离而不是终止。无会话，且在执行 `enable_tools({ groups: ["attach"] })` 之前处于隐藏状态。无法附加 Electron 会话。
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 关闭或分离当前会话。
 
@@ -180,7 +180,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 准备一个启用远程调试的 Chrome 实例，以便 `start_session({ attach: true })` 可以连接。无会话，且在执行 `enable_tools({ groups: ["attach"] })` 之前处于隐藏状态。有两种模式：
 
@@ -195,9 +195,9 @@ attach_session({ name: "device" })
 
 此工具成功后，调用 `start_session({ platform: "browser", browser: "chrome", attach: true })`。
 
-## 导航与标签页
+## 导航与标签页 {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 在当前标签页中加载 URL 并等待页面 load 事件。会重置页面状态（DOM、JS 运行时）。**仅限浏览器。**
 
@@ -207,7 +207,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 列出所有浏览器标签页，包括句柄、标题、URL 以及哪个是活动标签页。在 `switch_tab` 之前使用以查找目标句柄。**仅限浏览器。**
 
@@ -215,7 +215,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 通过窗口句柄或从 0 开始的索引聚焦某个浏览器标签页。后续所有工具调用都作用于新的活动标签页。**仅限浏览器。**
 
@@ -228,7 +228,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 通过 CSS/XPath 选择器将 WebDriver frame 上下文切换到 iframe 中；省略选择器则切回顶层。此更改会持续生效；在切换回来之前，所有后续的 `click_element`、`set_value`、`get_elements` 调用都在切换后的 frame 中执行。最多等待 iframe 5 秒。**仅限浏览器。**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## 元素交互
+## 元素交互 {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 点击一个元素。在网页上，结果会列出发生的变化：带有 ref 的新元素，或新页面。在应用中则不会，因此需要获取快照来查看新屏幕。连续的多个步骤应放在一次 `perform_actions` 调用中。
 
@@ -259,7 +259,7 @@ switch_frame()
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 替换 input 或 textarea 的文本。在网页上，结果会列出发生的变化。在应用中则不会，因此需要获取快照来查看新屏幕。要填写多个字段，或先填写再点击，请使用一次 `perform_actions` 调用。
 
@@ -270,7 +270,7 @@ switch_frame()
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 按文本选择 `<select>` 的某个选项。结果会列出页面上发生的变化。**仅限浏览器。**
 
@@ -281,7 +281,7 @@ switch_frame()
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 在获得焦点的元素中按下某个键或组合键，例如 `Enter`、`Tab`、`Escape` 或 `Control+a`。结果会列出页面上发生的变化。**仅限浏览器。**
 
@@ -292,7 +292,7 @@ switch_frame()
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 在一次调用中于页面或应用屏幕上执行多个操作，例如填写表单然后提交。在网页上，它会返回每个步骤造成的变化。请将一个序列的所有步骤放在一次调用中，而不是每个步骤发送一次工具调用。
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 按指定像素数滚动页面。**仅限浏览器。** 移动端请使用 `swipe`。
 
@@ -327,9 +327,9 @@ perform_actions({ actions: [
 | `direction` | `"up" \| "down"` | ✓        | —       | 滚动方向 |
 | `pixels`    | number           | —        | `500`   | 滚动的像素数 |
 
-## 元素分析
+## 元素分析 {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 以带 ref 的无障碍树形式返回页面或应用屏幕，例如 `button "Save" [ref=e3]`。这是读取页面的主要方式：获取快照，然后将 `e12` 这样的 ref 传给 `click_element`、`set_value`、`select_option` 或 `perform_actions`。最新结果中的 ref 在页面发生变化之前一直有效。
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 返回当前页面上的可交互元素，并附带可直接使用的选择器。如需持续感知页面，优先使用 `wdio://session/current/elements` 资源；需要筛选或分页时再使用此工具。
 
@@ -369,7 +369,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 返回包含角色、名称和选择器的无障碍树。支持筛选和分页。**在 Electron 会话中列出：** [工具可见性](#tool-visibility)中的平台限制规定它仅在 `electron` 会话中列出。它适用于任何 Web 上下文，因此在 `WDIO_MCP_TOOLS=all` 下也能在浏览器会话中运行；它不支持原生 iOS 和 Android。
 
@@ -379,19 +379,19 @@ snapshot({ find: "Shipping address" })
 | `offset`  | number   | —        | `0`     | 跳过的节点数（分页）                                 |
 | `roles`   | string[] | —        | —       | 按 ARIA 角色筛选，例如 `["button", "link", "heading"]` |
 
-## 截图
+## 截图 {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 对当前页面或屏幕截图。返回 base64 编码的图像，会自动调整大小并压缩，以保持在模型上下文限制内（最大 1 MB，最大 2000px）。
 
 无参数。在发现元素时，优先使用 `wdio://session/current/elements` 而不是截图；它更快且消耗的 token 少得多。截图用于视觉验证或调试布局。
 
-## Cookie 管理
+## Cookie 管理 {#cookie-management}
 
 Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐藏状态。
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 返回当前会话的所有 cookie，或按名称返回单个 cookie。**仅限浏览器。**
 
@@ -401,7 +401,7 @@ Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐�
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 设置浏览器 cookie。浏览器必须已位于目标域名上——无法跨域设置 cookie。可用于注入会话令牌或功能开关，而无需走登录流程。**仅限浏览器。**
 
@@ -418,7 +418,7 @@ Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐�
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 删除所有 cookie 或按名称删除特定 cookie。**仅限浏览器。**
 
@@ -426,9 +426,9 @@ Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐�
 | --------- | ------ | -------- | -------------------------------------------------- |
 | `name`    | string | —        | 要删除的 cookie 名称。省略则删除所有 cookie。 |
 
-## 触摸手势（移动端）
+## 触摸手势（移动端） {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 对匹配的元素调用 `element.tap()`，或在屏幕绝对坐标处点按。当 iOS 上的 `click_element` 被忽略时使用；tap 是 iOS 响应的原生手势。**仅限移动端。**
 
@@ -442,7 +442,7 @@ Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐�
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 执行全屏滑动手势。方向指内容移动的方向（例如 `"up"` 会让列表向上滚动）。用于滚动到可见范围之外。要移动特定元素，请使用 `drag_and_drop`。**仅限移动端。** 浏览器请使用 `scroll`。
 
@@ -454,7 +454,7 @@ Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐�
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 将元素拖动到另一个元素或坐标处。**仅限移动端。**
 
@@ -466,9 +466,9 @@ Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐�
 | `y`              | number | —        | —       | 目标 Y 偏移（无 targetSelector 时） |
 | `duration`       | number | —        | —       | 拖动持续时间（毫秒，100–5000）           |
 
-## 上下文切换（移动端）
+## 上下文切换（移动端） {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 返回可用的自动化上下文以及当前活动的上下文。在 `switch_context` 之前使用，以发现 `NATIVE_APP` 和 `WEBVIEW_*` 目标。**仅限移动端。**
 
@@ -476,7 +476,7 @@ Cookie 工具在执行 `enable_tools({ groups: ["cookies"] })` 之前处于隐�
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 在混合移动应用中于原生和 webview 自动化上下文之间切换。在嵌入的 webview 中使用 CSS/XPath 选择器之前必须执行此操作。**仅限移动端。**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## 设备控制（移动端）
+## 设备控制（移动端） {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 将设备旋转为竖屏或横屏，并等待系统完成旋转。用于测试依赖屏幕方向的布局。**仅限移动端。**
 
@@ -513,7 +513,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 收起软键盘。在输入文本后，如果键盘遮挡了接下来需要操作的元素，请调用此工具。如果键盘已隐藏，则不执行任何操作。**仅限移动端。**
 
@@ -521,7 +521,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 为会话覆盖设备 GPS 坐标。影响 Web 上的 `navigator.geolocation` 以及移动端的定位服务。必须事先向应用授予位置权限。在执行 `enable_tools({ groups: ["device"] })` 之前处于隐藏状态。
 
@@ -531,9 +531,9 @@ switch_context({ context: "NATIVE_APP" })
 | `longitude` | number | ✓        | 经度（−180 到 180） |
 | `altitude`  | number | —        | 海拔（米）      |
 
-## 应用生命周期（移动端）
+## 应用生命周期（移动端） {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 返回移动应用当前的生命周期状态。**仅限移动端。**
 
@@ -543,9 +543,9 @@ switch_context({ context: "NATIVE_APP" })
 
 返回以下之一：`not installed`、`not running`、`background (suspended)`、`background`、`foreground`。
 
-## 浏览器实用工具
+## 浏览器实用工具 {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 在当前浏览器会话中模拟手机或平板设备（设置视口、DPR、user-agent、触摸事件）。需要启用 BiDi 的会话：`start_session({ capabilities: { webSocketUrl: true } })`。**仅限浏览器。** 在执行 `enable_tools({ groups: ["device"] })` 之前处于隐藏状态。
 
@@ -555,7 +555,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 在浏览器中执行 JavaScript，或通过 Appium 执行移动端命令。
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 通过 WebDriver BiDi 安装 Web 扩展并打开其某个扩展页面，以便其他工具可以检查和操作其 UI。**仅限浏览器。** 需要启用 BiDi 的会话：`start_session({ capabilities: { webSocketUrl: true } })`。在执行 `enable_tools({ groups: ["extensions"] })` 之前处于隐藏状态。
 
@@ -605,11 +605,11 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Electron 工具仅在通过 `start_session({ platform: "electron" })` 启动的 Electron 会话中运行。只有在此类会话处于活动状态时才会列出。
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 在 Electron 主进程中执行 JavaScript，可访问 Electron API。这属于特权代码执行，因此仅用于受信任的脚本。**仅限 Electron。**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 通过正在运行的 Electron 应用触发 deeplink。会话必须使用 `electronDeeplinkScheme` 启动，且 URL 的 scheme 必须与之匹配。在 Windows 和 Linux 上使用 deeplink 需要打包后的二进制文件。**仅限 Electron。**
 
@@ -634,7 +634,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | Deeplink URI，例如 `myapp://route/settings`。必须是使用该会话 scheme 的有效 URL |
 
-## 模拟
+## 模拟 {#mocking}
 
 模拟的作用域限于创建它们的会话。三个模拟工具在执行 `enable_tools({ groups: ["mocks"] })` 之前处于隐藏状态。模拟的目标是浏览器或 Electron API，通过 `mockType` 选择。在 WebDriver 会话中 `mockType` 默认为 `browser`，在 Electron 会话中则为必填。Appium 会话不支持模拟。
 
@@ -646,7 +646,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | `url`        | string                  | `browser` 模拟           | 要拦截的 URL glob，例如 `**/api/todos`                                      |
 | `method`     | string                  | —                         | 仅浏览器模拟：请求方法过滤，例如 `get`                          |
 
-### `mock`
+### `mock` {#mock}
 
 配置会话作用域的模拟。浏览器模拟会拦截与 `url` 匹配的网络请求，需要通过 `capabilities: { webSocketUrl: true }` 启动的启用 BiDi 的会话。Electron 模拟会替换主进程中的某个 Electron API 函数，需要 Electron 会话。
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 读取某个模拟每次被记录调用的参数，目标字段与 `mock` 相同。以 JSON 形式返回 `{ "calls": [...], "callCount": n }`。如果该目标尚不存在模拟，则会失败。**只读。**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 管理已有的模拟，目标字段与 `mock` 相同。`action` 决定清理的程度：
 
@@ -699,9 +699,9 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## 云提供方
+## 云提供方 {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 列出上传到云提供方的应用（BrowserStack App Automate、Sauce Labs App Storage、TestMu、TestingBot Storage 或 Digital.ai Applications）。从环境变量中读取各提供方的凭据。无会话，且在执行 `enable_tools({ groups: ["cloud-apps"] })` 之前处于隐藏状态。
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 将本地 `.apk` 或 `.ipa` 上传到云提供方（BrowserStack、Sauce Labs、TestMu、TestingBot 或 Digital.ai）。返回可在 `start_session` 中使用的应用 URL。无会话，且在执行 `enable_tools({ groups: ["cloud-apps"] })` 之前处于隐藏状态。
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## 文档
+## 文档 {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 搜索 WebdriverIO 官方文档并返回最相关的摘录，每条都附带页面标题、章节路径、`path` 和得分。语料库在首次使用时获取并缓存在本地。无会话、只读，并在所有平台上列出。结果以 TOON 格式返回。
 

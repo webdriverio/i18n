@@ -13,7 +13,7 @@ DevTools는 프레임워크별 설정 없이도 Mocha, Jasmine, Cucumber와 자�
 
 동일한 디버깅 인터페이스, 테스트 재실행 및 시각화 기능이 모든 프레임워크에서 일관되게 작동합니다.
 
-## 설정
+## 설정 {#configuration}
 
 ```js
 // wdio.conf.js

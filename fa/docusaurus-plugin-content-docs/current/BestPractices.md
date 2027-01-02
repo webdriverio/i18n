@@ -8,7 +8,7 @@ description: "با استفاده از انتخابگرهای پایدار، ک�
 
 هدف این راهنما به اشتراک گذاشتن بهترین روش‌های ما است که به شما کمک می‌کنند تست‌هایی کارآمد و پایدار بنویسید.
 
-## از انتخابگرهای پایدار استفاده کنید
+## از انتخابگرهای پایدار استفاده کنید {#use-resilient-selectors}
 
 با استفاده از انتخابگرهایی که در برابر تغییرات DOM پایدار هستند، زمانی که برای مثال یک کلاس از یک عنصر حذف می‌شود، تست‌های کمتری شکست می‌خورند یا حتی هیچ تستی شکست نمی‌خورد.
 
@@ -30,7 +30,7 @@ await $('#submit-button')
 
 __نکته:__ برای آشنایی با تمام انتخابگرهایی که WebdriverIO پشتیبانی می‌کند، صفحه [انتخابگرها](./Selectors.md) را ببینید.
 
-## تعداد کوئری‌های عناصر را محدود کنید
+## تعداد کوئری‌های عناصر را محدود کنید {#limit-the-amount-of-element-queries}
 
 هر بار که از دستور [`$`](https://webdriver.io/docs/api/browser/$) یا [`$$`](https://webdriver.io/docs/api/browser/$$) استفاده می‌کنید (از جمله زنجیره کردن آن‌ها)، WebdriverIO تلاش می‌کند عنصر را در DOM پیدا کند. این کوئری‌ها پرهزینه هستند، بنابراین باید تا حد امکان آن‌ها را محدود کنید.
 
@@ -56,7 +56,7 @@ await $('table tr td')
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### یافتن یک عنصر واحد را به انتخاب یکی از یک لیست ترجیح دهید
+### یافتن یک عنصر واحد را به انتخاب یکی از یک لیست ترجیح دهید {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 این کار همیشه امکان‌پذیر نیست، اما با استفاده از شبه‌کلاس‌های CSS مانند [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child) می‌توانید عناصر را بر اساس اندیس آن‌ها در لیست فرزندان والدشان تطبیق دهید.
 
@@ -74,7 +74,7 @@ await $$('table tr')[15]
 await $('table tr:nth-child(15)')
 ```
 
-## از assertionهای داخلی استفاده کنید
+## از assertionهای داخلی استفاده کنید {#use-the-built-in-assertions}
 
 از assertionهای دستی که به‌طور خودکار منتظر تطابق نتایج نمی‌مانند استفاده نکنید، زیرا این کار باعث ایجاد تست‌های ناپایدار (flaky) می‌شود.
 
@@ -91,7 +91,7 @@ expect(await button.isDisplayed()).toBe(true)
 await expect(button).toBeDisplayed()
 ```
 
-## بارگذاری تنبل (Lazy loading) و زنجیره‌سازی promiseها
+## بارگذاری تنبل (Lazy loading) و زنجیره‌سازی promiseها {#lazy-loading-and-promise-chaining}
 
 WebdriverIO ترفندهایی برای نوشتن کد تمیز در اختیار دارد، زیرا می‌تواند عنصر را به‌صورت تنبل بارگذاری کند که به شما امکان می‌دهد promiseهای خود را زنجیره کنید و تعداد `await`ها را کاهش دهید. این قابلیت همچنین به شما اجازه می‌دهد عنصر را به‌صورت ChainablePromiseElement به جای Element ارسال کنید و استفاده از page objectها را آسان‌تر می‌کند.
 
@@ -115,7 +115,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## در استفاده از دستورات و assertionها زیاده‌روی نکنید
+## در استفاده از دستورات و assertionها زیاده‌روی نکنید {#dont-overuse-commands-and-assertions}
 
 هنگام استفاده از expect.toBeDisplayed، به‌طور ضمنی منتظر وجود داشتن عنصر نیز می‌مانید. وقتی از قبل یک assertion دارید که همین کار را انجام می‌دهد، نیازی به استفاده از دستورات waitForXXX نیست.
 
@@ -156,15 +156,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## تست‌های پویا
+## تست‌های پویا {#dynamic-tests}
 
 از متغیرهای محیطی برای ذخیره داده‌های پویای تست، مانند اطلاعات اعتباری محرمانه، در محیط خود استفاده کنید، به جای اینکه آن‌ها را مستقیماً در تست بنویسید. برای اطلاعات بیشتر در این زمینه به صفحه [پارامتری کردن تست‌ها](parameterize-tests) مراجعه کنید.
 
-## کد خود را lint کنید
+## کد خود را lint کنید {#lint-your-code}
 
 با استفاده از eslint برای lint کردن کد، می‌توانید خطاها را زودتر شناسایی کنید. از [قوانین linting](https://www.npmjs.com/package/eslint-plugin-wdio) ما استفاده کنید تا مطمئن شوید برخی از بهترین روش‌ها همیشه اعمال می‌شوند.
 
-## از pause استفاده نکنید
+## از pause استفاده نکنید {#dont-pause}
 
 ممکن است استفاده از دستور pause وسوسه‌انگیز باشد، اما این کار ایده بدی است، زیرا پایدار نیست و در درازمدت فقط باعث ایجاد تست‌های ناپایدار می‌شود.
 
@@ -180,7 +180,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## حلقه‌های async
+## حلقه‌های async {#async-loops}
 
 زمانی که کدی ناهمگام دارید که می‌خواهید آن را تکرار کنید، مهم است بدانید که همه حلقه‌ها قادر به انجام این کار نیستند.
 برای مثال، تابع forEach آرایه‌ها از callbackهای ناهمگام پشتیبانی نمی‌کند، همان‌طور که در [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) می‌توانید بخوانید.
@@ -209,7 +209,7 @@ for (const character of characters) {
 }
 ```
 
-## ساده نگه دارید
+## ساده نگه دارید {#keep-it-simple}
 
 گاهی می‌بینیم که کاربران ما داده‌هایی مانند متن یا مقادیر را map می‌کنند. این کار اغلب لازم نیست و معمولاً نشانه‌ای از کد بد (code smell) است. مثال‌های زیر را ببینید تا متوجه شوید چرا.
 
@@ -285,7 +285,7 @@ class BetterExample {
 }
 ```
 
-## اجرای موازی کد
+## اجرای موازی کد {#executing-code-in-parallel}
 
 اگر ترتیب اجرای بخشی از کد برایتان اهمیتی ندارد، می‌توانید از [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) برای افزایش سرعت اجرا استفاده کنید.
 

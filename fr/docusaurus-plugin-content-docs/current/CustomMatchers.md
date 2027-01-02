@@ -18,7 +18,7 @@ Avec le framework Jasmine, appelez `expect.extend` dans un fichier de spécifica
 
 :::
 
-## Matchers personnalisés pour le navigateur
+## Matchers personnalisés pour le navigateur {#custom-browser-matchers}
 
 Pour enregistrer un matcher personnalisé pour le navigateur, appelez `extend` sur l'objet `expect`, soit directement dans votre fichier de spécification, soit dans le cadre, par exemple, du hook `before` de votre `wdio.conf.js` :
 
@@ -32,7 +32,7 @@ Comme le montre l'exemple, la fonction du matcher prend l'objet attendu, par exe
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## Matchers personnalisés pour les éléments
+## Matchers personnalisés pour les éléments {#custom-element-matchers}
 
 À l'instar des matchers personnalisés pour le navigateur, les matchers pour les éléments ne diffèrent pas. Voici un exemple de création d'un matcher personnalisé permettant de vérifier l'aria-label d'un élément :
 
@@ -46,7 +46,7 @@ Cela vous permet d'appeler l'assertion comme suit :
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## Prise en charge de TypeScript
+## Prise en charge de TypeScript {#typescript-support}
 
 Si vous utilisez TypeScript, une étape supplémentaire est nécessaire pour garantir la sécurité des types de vos matchers personnalisés. En étendant l'interface `Matcher` avec vos matchers personnalisés, tous les problèmes de typage disparaissent :
 

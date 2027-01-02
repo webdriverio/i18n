@@ -13,9 +13,9 @@ Por lo tanto, el tiempo es un componente crucial en todo el proceso de pruebas. 
     title="Timeouts"
 />
 
-## Tiempos de espera de WebDriver
+## Tiempos de espera de WebDriver {#webdriver-timeouts}
 
-### Tiempo de espera de script de sesión
+### Tiempo de espera de script de sesión {#session-script-timeout}
 
 Una sesión tiene asociado un tiempo de espera de script de sesión que especifica el tiempo de espera para que se ejecuten los scripts asíncronos. A menos que se indique lo contrario, es de 30 segundos. Puedes establecer este tiempo de espera así:
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### Tiempo de espera de carga de página de sesión
+### Tiempo de espera de carga de página de sesión {#session-page-load-timeout}
 
 Una sesión tiene asociado un tiempo de espera de carga de página de sesión que especifica el tiempo de espera para que se complete la carga de la página. A menos que se indique lo contrario, es de 300.000 milisegundos.
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad` es el nombre de [timeouts](https://www.w3.org/TR/webdriver/#set-timeouts) de WebDriver. WebdriverIO v10 solo acepta esa clave.
 
-### Tiempo de espera implícito de sesión
+### Tiempo de espera implícito de sesión {#session-implicit-wait-timeout}
 
 Una sesión tiene asociado un tiempo de espera implícito de sesión. Este especifica el tiempo de espera para la estrategia de localización implícita de elementos al localizar elementos usando los comandos [`findElement`](/docs/api/webdriver#findelement) o [`findElements`](/docs/api/webdriver#findelements) ([`$`](/docs/api/browser/$) o [`$$`](/docs/api/browser/$$), respectivamente, al ejecutar WebdriverIO con o sin el testrunner de WDIO). A menos que se indique lo contrario, es de 0 milisegundos.
 
@@ -49,9 +49,9 @@ Puedes establecer este tiempo de espera mediante:
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## Tiempos de espera relacionados con WebdriverIO
+## Tiempos de espera relacionados con WebdriverIO {#webdriverio-related-timeouts}
 
-### Tiempo de espera `WaitFor*`
+### Tiempo de espera `WaitFor*` {#waitfor-timeout}
 
 WebdriverIO proporciona múltiples comandos para esperar a que los elementos alcancen un determinado estado (p. ej., habilitado, visible, existente). Estos comandos reciben un argumento selector y un número de tiempo de espera, que determina cuánto tiempo debe esperar la instancia a que ese elemento alcance el estado. La opción `waitforTimeout` te permite establecer el tiempo de espera global para todos los comandos `waitFor*`, para que no necesites establecer el mismo tiempo de espera una y otra vez. _(¡Observa la `f` minúscula!)_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### Un elemento que la página eliminó
+### Un elemento que la página eliminó {#an-element-that-the-page-removed}
 
 Cuando la página elimina o vuelve a renderizar un elemento, WebdriverIO lo busca de nuevo con su selector y espera hasta `waitforTimeout`. Si está ahí, el comando se ejecuta sobre él. Si no, el comando falla con:
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## Tiempos de espera relacionados con el framework
+## Tiempos de espera relacionados con el framework {#framework-related-timeouts}
 
 El framework de pruebas que estás usando con WebdriverIO tiene que lidiar con tiempos de espera, especialmente porque todo es asíncrono. Esto garantiza que el proceso de pruebas no se quede atascado si algo sale mal.
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### Tiempos de espera de Mocha y los hooks de WebdriverIO
+### Tiempos de espera de Mocha y los hooks de WebdriverIO {#mocha-timeouts-and-the-webdriverio-hooks}
 
 Una prueba o hook de Mocha puede cambiar su propio tiempo de espera con `this.timeout(ms)`. Usa una `function`, no una función flecha, para obtener `this`. WebdriverIO sigue el cambio, también `this.timeout(0)`, que desactiva el tiempo de espera. Con `mochaOpts.parallelMode`, solo se aplica `mochaOpts.timeout`: `this.timeout()` en una prueba o hook lanza un error, y un tiempo de espera de una suite o de `it(...).timeout()` se ignora, con una advertencia. Consulta [Pruebas en paralelo en un archivo de especificación](./ParallelTests.md#hooks-and-timeouts).
 

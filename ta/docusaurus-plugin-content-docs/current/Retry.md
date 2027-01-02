@@ -6,7 +6,7 @@ description: "Mocha, Jasmine அல்லது Cucumber-இல் நிலை�
 
 நிலையற்ற நெட்வொர்க் அல்லது race conditions போன்ற காரணங்களால் நிலையற்றவையாக மாறும் குறிப்பிட்ட சோதனைகளை WebdriverIO testrunner மூலம் மீண்டும் இயக்கலாம். (இருப்பினும், சோதனைகள் நிலையற்றதாக மாறினால் மீண்டும் இயக்கும் விகிதத்தை வெறுமனே அதிகரிப்பது பரிந்துரைக்கப்படவில்லை!)
 
-## Mocha-வில் suites-ஐ மீண்டும் இயக்குதல்
+## Mocha-வில் suites-ஐ மீண்டும் இயக்குதல் {#rerun-suites-in-mocha}
 
 Mocha-வின் பதிப்பு 3 முதல், முழு test suites-ஐயும் (ஒரு `describe` block-க்குள் உள்ள அனைத்தையும்) மீண்டும் இயக்கலாம். நீங்கள் Mocha-வைப் பயன்படுத்தினால், குறிப்பிட்ட test blocks-ஐ (ஒரு `it` block-க்குள் உள்ள அனைத்தையும்) மட்டுமே மீண்டும் இயக்க அனுமதிக்கும் WebdriverIO செயல்படுத்தலுக்குப் பதிலாக இந்த retry பொறிமுறையையே விரும்ப வேண்டும். `this.retries()` method-ஐப் பயன்படுத்த, [Mocha docs](https://mochajs.org/#arrow-functions)-இல் விவரிக்கப்பட்டுள்ளபடி, suite block `describe` ஆனது fat arrow function `() => {}`-க்குப் பதிலாக unbound function `function(){}`-ஐப் பயன்படுத்த வேண்டும். Mocha-வைப் பயன்படுத்தி, உங்கள் `wdio.conf.js`-இல் `mochaOpts.retries`-ஐப் பயன்படுத்தி அனைத்து specs-க்கும் ஒரு retry எண்ணிக்கையையும் அமைக்கலாம்.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Jasmine அல்லது Mocha-வில் தனிப்பட்ட சோதனைகளை மீண்டும் இயக்குதல்
+## Jasmine அல்லது Mocha-வில் தனிப்பட்ட சோதனைகளை மீண்டும் இயக்குதல் {#rerun-single-tests-in-jasmine-or-mocha}
 
 ஒரு குறிப்பிட்ட test block-ஐ மீண்டும் இயக்க, test block function-க்குப் பிறகு கடைசி parameter-ஆக மீண்டும் இயக்கும் எண்ணிக்கையைக் கொடுத்தால் போதும்:
 
@@ -109,13 +109,13 @@ describe('my flaky app', () => {
 
 Mocha-வில், ஒரு சோதனை அல்லது hook-இன் அனைத்து முயற்சிகளும் அதன் timeout-ஐப் பகிர்ந்துகொள்கின்றன: Mocha timer-ஐ ஒருமுறை மட்டுமே தொடங்குகிறது, மேலும் அனைத்து முயற்சிகளும் சேர்ந்து timeout-ஐ விட அதிக நேரம் எடுத்தால் சோதனையைத் தோல்வியடையச் செய்கிறது. எனவே இந்தப் பொறிமுறை தோல்வியடையும் (எடுத்துக்காட்டாக, தோல்வியடைந்த assertion அல்லது command) சோதனை அல்லது hook-ஐ மீண்டும் முயற்சிக்கிறது, ஆனால் அதன் timeout-ஐ அடையும் ஒன்றை மீண்டும் முயற்சிப்பதில்லை, ஏனெனில் அடுத்த முயற்சி சரியான நேரத்தில் முடிக்க முடியாது. WebdriverIO retries கொண்ட ஒரு சோதனை அல்லது hook-இன் timeout பிழை, timeout ஆன முயற்சியைக் குறிப்பிடுகிறது, எடுத்துக்காட்டாக `(WDIO attempt 2/3)`. timeout ஆகக்கூடிய சோதனைகளுக்கு, [Mocha-வின் retries](https://mochajs.org/#retry-tests) (`this.retries()`)-ஐப் பயன்படுத்தவும்: Mocha ஒவ்வொரு முயற்சியையும் முழு timeout உடன் மீண்டும் இயக்குகிறது.
 
-## Cucumber-இல் மீண்டும் இயக்குதல்
+## Cucumber-இல் மீண்டும் இயக்குதல் {#rerunning-in-cucumber}
 
-### Cucumber-இல் முழு suites-ஐ மீண்டும் இயக்குதல்
+### Cucumber-இல் முழு suites-ஐ மீண்டும் இயக்குதல் {#rerun-full-suites-in-cucumber}
 
 cucumber >=6-க்கு, உங்கள் தோல்வியடைந்த scenarios அனைத்தும் அல்லது சில வெற்றிபெறும் வரை கூடுதல் retries பெற, [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) configuration option-ஐ விருப்பத்தேர்வான `retryTagFilter` parameter உடன் வழங்கலாம்.
 
-### Cucumber-இல் Step Definitions-ஐ மீண்டும் இயக்குதல்
+### Cucumber-இல் Step Definitions-ஐ மீண்டும் இயக்குதல் {#rerun-step-definitions-in-cucumber}
 
 ஒரு குறிப்பிட்ட step definition-க்கு மீண்டும் இயக்கும் விகிதத்தை வரையறுக்க, அதற்கு ஒரு retry option-ஐப் பயன்படுத்தவும், எடுத்துக்காட்டாக:
 
@@ -133,7 +133,7 @@ export default function () {
 
 மறு இயக்கங்களை உங்கள் step definitions கோப்பில் மட்டுமே வரையறுக்க முடியும், ஒருபோதும் உங்கள் feature கோப்பில் அல்ல.
 
-## ஒவ்வொரு specfile அடிப்படையில் retries-ஐச் சேர்த்தல்
+## ஒவ்வொரு specfile அடிப்படையில் retries-ஐச் சேர்த்தல் {#add-retries-on-a-per-specfile-basis}
 
 முன்பு, test மற்றும் suite நிலை retries மட்டுமே கிடைத்தன, அவை பெரும்பாலான சந்தர்ப்பங்களில் போதுமானவை.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## ஒரு குறிப்பிட்ட சோதனையைப் பலமுறை இயக்குதல்
+## ஒரு குறிப்பிட்ட சோதனையைப் பலமுறை இயக்குதல் {#run-a-specific-test-multiple-times}
 
 இது ஒரு codebase-இல் நிலையற்ற சோதனைகள் அறிமுகப்படுத்தப்படுவதைத் தடுக்க உதவுவதற்காகும். `--repeat` cli option-ஐச் சேர்ப்பதன் மூலம், குறிப்பிட்ட specs அல்லது suites N முறை இயக்கப்படும். இந்த cli flag-ஐப் பயன்படுத்தும்போது `--spec` அல்லது `--suite` flag-உம் குறிப்பிடப்பட வேண்டும்.
 

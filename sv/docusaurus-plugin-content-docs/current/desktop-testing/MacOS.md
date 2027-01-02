@@ -6,7 +6,7 @@ description: "Automatisera inbyggda macOS-applikationer med WebdriverIO med hjä
 
 WebdriverIO kan automatisera valfria MacOS-applikationer med hjälp av [Appium](https://appium.io/). Allt du behöver är att ha [XCode](https://developer.apple.com/xcode/) installerat på ditt system, Appium och [Mac2 Driver](https://appium.github.io/appium-mac2-driver/) installerade som beroenden samt rätt capabilities inställda.
 
-## Kom igång
+## Kom igång {#getting-started}
 
 För att starta ett nytt WebdriverIO-projekt, kör:
 
@@ -22,7 +22,7 @@ Konfigurationsguiden installerar alla nödvändiga Appium-paket och skapar en `w
 
 Det var allt 🎉
 
-## Exempel
+## Exempel {#example}
 
 Så här kan ett enkelt test se ut som öppnar Kalkylator-applikationen, gör en beräkning och verifierar resultatet:
 
@@ -40,6 +40,6 @@ describe('My Login application', () => {
 
 __Obs:__ Kalkylator-appen öppnades automatiskt i början av sessionen eftersom `'appium:bundleId': 'com.apple.calculator'` definierades som capability-alternativ. Du kan när som helst byta app under sessionen.
 
-## Mer information
+## Mer information {#more-information}
 
 För information om detaljer kring testning på MacOS rekommenderar vi att du kollar in projektet [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/).

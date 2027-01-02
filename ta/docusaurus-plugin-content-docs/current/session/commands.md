@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## உலகளாவிய ஃப்ளாக்குகள்
+## உலகளாவிய ஃப்ளாக்குகள் {#global-flags}
 
 | ஃப்ளாக் | விளக்கம் |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 வெளியேறும் குறியீடுகள்: 0 வெற்றி, 1 செயல் அல்லது உங்கள் குறியீடு தோல்வியடைந்தது, 2 பயன்பாட்டுப் பிழை, 3 சார்பு அல்லது சான்றுகள் இல்லை, 4 அந்தப் பெயரில் அமர்வு இல்லை.
 
-## `open`
+## `open` {#open}
 
 ஒரு அமர்வைத் தொடங்கும்: browser, android, ios, macos, windows, electron, tauri, dioxus அல்லது ஒரு wdio config கோப்பு.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 இதையும் பார்க்கவும்: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 அமர்வை முடித்து அதன் டீமனை நிறுத்தும்.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 இதையும் பார்க்கவும்: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 இயங்கும் அமர்வுகளைப் பட்டியலிடும்.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 இதையும் பார்க்கவும்: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 அமர்வின் விவரங்களைக் காட்டும்.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 இதையும் பார்க்கவும்: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 அதே இலக்கு மற்றும் ஃப்ளாக்குகளுடன் மூடி மீண்டும் திறக்கும்.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 இதையும் பார்க்கவும்: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 அமர்வு இயங்கினால் 0 உடனும், இயங்காவிட்டால் 4 உடனும் வெளியேறும்.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 இதையும் பார்க்கவும்: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 stdin, -e அல்லது ஒரு கோப்பிலிருந்து WebdriverIO குறியீட்டை இயக்கும்.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 இதையும் பார்க்கவும்: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 .wdio/helpers இலிருந்து திட்ட helpers ஐப் பட்டியலிடும்.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 இதையும் பார்க்கவும்: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 refs உடன் கூடிய accessibility ஸ்னாப்ஷாட். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 இதையும் பார்க்கவும்: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 பக்கத்தின் உரையை Markdown ஆகப் படிக்கும். வலைக்குப் பொருந்தும்.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 இதையும் பார்க்கவும்: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 புதிய ஸ்னாப்ஷாட்டில் உரையைத் தேடும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 இதையும் பார்க்கவும்: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 புதிய ஸ்னாப்ஷாட்டை முந்தையதுடன் ஒப்பிடும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 இதையும் பார்க்கவும்: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 viewport, ஒரு element அல்லது முழுப் பக்கத்தின் PNG ஐச் சேமிக்கும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 இதையும் பார்க்கவும்: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 தற்போதைய பக்கத்தை PDF ஆகச் சேமிக்கும். வலைக்குப் பொருந்தும்.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 இதையும் பார்க்கவும்: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 பக்கத்தின் HTML அல்லது app XML ஐச் சேமிக்கும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 இதையும் பார்க்கவும்: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 text, html, value, ஒரு attribute, தலைப்பு, URL, எண்ணிக்கை அல்லது box ஐப் படிக்கும். வலைக்குப் பொருந்தும்.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 இதையும் பார்க்கவும்: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 ஒரு element காணக்கூடியதா, இயக்கப்பட்டதா அல்லது தேர்வுசெய்யப்பட்டதா என்பதைச் சரிபார்க்கும். வலைக்குப் பொருந்தும்.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 இதையும் பார்க்கவும்: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 கடைசி அழைப்புக்குப் பிறகான console, page error, network மற்றும் device logs ஐ அச்சிடும். வலை, நேட்டிவ் மொபைல் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 இதையும் பார்க்கவும்: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 ஒரு URL ஐத் திறக்கும். வலைக்குப் பொருந்தும்.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 இதையும் பார்க்கவும்: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 பின்னோக்கிச் செல்லும். வலைக்குப் பொருந்தும்.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 இதையும் பார்க்கவும்: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 முன்னோக்கிச் செல்லும். வலைக்குப் பொருந்தும்.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 இதையும் பார்க்கவும்: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 பக்கத்தை மீண்டும் ஏற்றும். வலைக்குப் பொருந்தும்.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 இதையும் பார்க்கவும்: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 ஒரு element, உரை, URL, load நிலை, நிபந்தனை அல்லது சில மில்லிவினாடிகளுக்குக் காத்திருக்கும். வலைக்குப் பொருந்தும்.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 இதையும் பார்க்கவும்: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 ஒரு element ஐ click செய்யும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 இதையும் பார்க்கவும்: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 ஒரு element ஐ tap செய்யும் (மொபைல்). நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 இதையும் பார்க்கவும்: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 ஒரு input இன் மதிப்பை மாற்றும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 இதையும் பார்க்கவும்: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 ஒரு element இல் அல்லது focus உள்ள element இல் தட்டச்சு செய்யும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 இதையும் பார்க்கவும்: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 விசைகளை அழுத்தும், எ.கா. Enter, Control+a. வலை, நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 இதையும் பார்க்கவும்: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 ஒரு `<select>` இன் option ஐத் தேர்ந்தெடுக்கும். வலைக்குப் பொருந்தும்.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 இதையும் பார்க்கவும்: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 ஒரு file input ஐ அமைக்கும். வலைக்குப் பொருந்தும்.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 இதையும் பார்க்கவும்: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 pointer ஐ ஒரு element மீது நகர்த்தும். வலை, நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 இதையும் பார்க்கவும்: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 ஒரு element மீது focus செய்யும். வலைக்குப் பொருந்தும்.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 இதையும் பார்க்கவும்: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 ஒரு checkbox அல்லது radio ஐத் தேர்வுசெய்யும். வலைக்குப் பொருந்தும்.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 இதையும் பார்க்கவும்: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 ஒரு checkbox இன் தேர்வை நீக்கும். வலைக்குப் பொருந்தும்.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 இதையும் பார்க்கவும்: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 ஒரு element ஐ இழுத்து மற்றொன்றின் மீது விடும். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 இதையும் பார்க்கவும்: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 ஒரு element ஐப் பார்வைக்குக் கொண்டுவர அல்லது பக்கத்தை scroll செய்யும். வலைக்குப் பொருந்தும்.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 இதையும் பார்க்கவும்: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 திரையை swipe செய்யும் (மொபைல்). நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 இதையும் பார்க்கவும்: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 ஒரு element ஐ நீண்ட நேரம் அழுத்தும் (மொபைல்). நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 இதையும் பார்க்கவும்: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 tabs ஐப் பட்டியலிடும், திறக்கும், மாற்றும் அல்லது மூடும். வலைக்குப் பொருந்தும்.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 இதையும் பார்க்கவும்: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 சாளரங்களைப் பட்டியலிடும் அல்லது மாற்றும். வலை, நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 இதையும் பார்க்கவும்: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 ஒரு iframe க்குள், parent க்கு அல்லது top க்கு மாறும். வலைக்குப் பொருந்தும்.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 இதையும் பார்க்கவும்: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 native/webview contexts ஐப் பட்டியலிடும் அல்லது மாற்றும். நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 இதையும் பார்க்கவும்: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 திறந்திருக்கும் dialog ஐ ஏற்கும், நிராகரிக்கும் அல்லது அதன் நிலையைக் காட்டும். வலை, நேட்டிவ் மொபைல் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 இதையும் பார்க்கவும்: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 ஒரு app ஐத் தொடங்கும், நிறுத்தும், நிறுவும் அல்லது அதன் நிலையை வினவும். நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 இதையும் பார்க்கவும்: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 ஒரு deep link ஐத் திறக்கும். நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 இதையும் பார்க்கவும்: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 சாதனத்தைச் சுழற்றும். நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 திரை விசைப்பலகையை மறைக்கும். நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 app ஐப் பின்னணிக்கு அனுப்பும். நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 இதையும் பார்க்கவும்: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 சாதனத்தைப் பூட்டும். நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 இதையும் பார்க்கவும்: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 சாதனத்தின் பூட்டைத் திறக்கும். நேட்டிவ் மொபைலுக்குப் பொருந்தும்.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 இதையும் பார்க்கவும்: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 புவியிருப்பிடத்தை அமைக்கும். வலை, நேட்டிவ் மொபைல் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 இதையும் பார்க்கவும்: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 ஒரு சாதனம், viewport, network, cpu, clock அல்லது BiDi emulation scope ஐ emulate செய்யும். வலைக்குப் பொருந்தும்.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 இதையும் பார்க்கவும்: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 பிடிக்கப்பட்ட network கோரிக்கைகளைப் பட்டியலிடும் (BiDi). வலைக்குப் பொருந்தும்.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 இதையும் பார்க்கவும்: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 ஒரு URL pattern க்கான responses ஐ mock செய்யும் (BiDi). வலைக்குப் பொருந்தும்.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 இதையும் பார்க்கவும்: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 mocks ஐ நீக்கும். வலைக்குப் பொருந்தும்.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 இதையும் பார்க்கவும்: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 cookies ஐப் பெறும், அமைக்கும் அல்லது அழிக்கும். வலைக்குப் பொருந்தும்.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 இதையும் பார்க்கவும்: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 localStorage (அல்லது sessionStorage) ஐப் பெறும், அமைக்கும் அல்லது அழிக்கும். வலைக்குப் பொருந்தும்.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 இதையும் பார்க்கவும்: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 cookies மற்றும் storage ஐச் சேமிக்கும் அல்லது ஏற்றும். வலைக்குப் பொருந்தும்.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 இதையும் பார்க்கவும்: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 @wdio/visual-service மூலம் visual ஸ்னாப்ஷாட்கள். வலை, நேட்டிவ் மொபைல், நேட்டிவ் டெஸ்க்டாப் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 இதையும் பார்க்கவும்: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 ஒவ்வொரு படியையும் screenshots மற்றும் ஸ்னாப்ஷாட்களுடன் பதிவுசெய்யும்.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 இதையும் பார்க்கவும்: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 ஒரு வீடியோவைப் பதிவுசெய்யும். வலை, நேட்டிவ் மொபைல் ஆகியவற்றுக்குப் பொருந்தும்.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 இதையும் பார்க்கவும்: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 பதிவுசெய்யப்பட்ட படிகளை அச்சிடும்.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 இதையும் பார்க்கவும்: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 வரலாற்றிலிருந்து ஒரு spec ஐ உருவாக்கும்.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 இதையும் பார்க்கவும்: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 wdio run --debug=agent மூலம் இடைநிறுத்தப்பட்ட சோதனையைத் தொடரும்.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 இதையும் பார்க்கவும்: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 உங்கள் சூழலைச் சரிபார்க்கும்.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 இதையும் பார்க்கவும்: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 agent skill ஐ அச்சிடும்.
 

@@ -10,7 +10,7 @@ description: "افهم المخرجات والصور التي تنتجها دو�
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 يمكن تعيين هذا الخيار في [خيارات الخدمة](./service-options#enablelayouttesting) وكذلك على مستوى [الدالة](./method-options).
 
@@ -35,7 +35,7 @@ export const config = {
 
 مخرجات الصور لـ [خيارات الخدمة](./service-options#enablelayouttesting) مماثلة لمخرجات [الدالة](./method-options)، انظر أدناه.
 
-### مخرجات الصور
+### مخرجات الصور {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### مخرجات وحدة التحكم
+### مخرجات وحدة التحكم {#console-output}
 
 ستوفر دوال `save(Screen/Element/FullPageScreen)` المعلومات التالية بعد تنفيذ الدالة:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### مخرجات الصور
+### مخرجات الصور {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### مخرجات وحدة التحكم
+### مخرجات وحدة التحكم {#console-output-1}
 
 افتراضيًا، ستوفر دوال `check(Screen/Element/FullPageScreen)` نسبة عدم التطابق فقط مثل `1.23`، ولكن عندما يحتوي المكون الإضافي على الخيار `returnAllCompareData: true` يتم توفير المعلومات التالية بعد تنفيذ الدالة:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### مخرجات الصور
+### مخرجات الصور {#image-output-2}
 
 :::info
 ستعرض الصور أدناه الاختلافات الناتجة عن تشغيل أوامر التحقق فقط. يتم عرض الاختلاف في المتصفح فقط، لكن المخرجات لنظامي Android وiOS هي نفسها.
@@ -299,7 +299,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## المناطق المحجوبة
+## المناطق المحجوبة {#block-outs}
 
 ستجد هنا مثالًا على مخرجات المناطق المحجوبة في Android NativeWebScreenshot وiOS حيث يتم حجب شريط الحالة والعنوان وشريط الأدوات.
 

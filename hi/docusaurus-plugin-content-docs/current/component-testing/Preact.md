@@ -6,7 +6,7 @@ description: "preact प्रीसेट के साथ Preact प्रो�
 
 [Preact](https://preactjs.com/) React का एक तेज़ 3kB विकल्प है, जिसमें वही आधुनिक API है। आप WebdriverIO और इसके [ब्राउज़र रनर](/docs/runner#browser-runner) का उपयोग करके Preact कंपोनेंट्स को सीधे एक वास्तविक ब्राउज़र में टेस्ट कर सकते हैं।
 
-## सेटअप
+## सेटअप {#setup}
 
 अपने Preact प्रोजेक्ट में WebdriverIO सेट करने के लिए, हमारे कंपोनेंट टेस्टिंग डॉक्स में दिए गए [निर्देशों](/docs/component-testing#set-up) का पालन करें। अपने रनर विकल्पों में प्रीसेट के रूप में `preact` चुनना सुनिश्चित करें, उदाहरण के लिए:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## टेस्ट लिखना
+## टेस्ट लिखना {#writing-tests}
 
 मान लीजिए आपके पास निम्नलिखित Preact कंपोनेंट है:
 

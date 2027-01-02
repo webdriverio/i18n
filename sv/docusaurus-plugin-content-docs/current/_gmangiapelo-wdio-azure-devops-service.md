@@ -23,7 +23,7 @@ Kärnfunktioner:
 * Stöd för flera sviter
 
 
-## Installation
+## Installation {#installation}
 
 Installera denna modul lokalt med följande kommando för att användas som en (dev-)dependency:
 
@@ -34,13 +34,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här.](https://webdriver.io/docs/gettingstarted)
 
-## Användning
+## Användning {#usage}
 
 > _wdio-azure-devops-service_ stödjer **NodeJS 8 eller högre**
 
 > _wdio-azure-devops-service_ stödjer **commonjs** och **esm**
 
-### Konfiguration
+### Konfiguration {#configuration}
 
 Eftersom `@gmangiapelo/wdio-azure-devops-service` är en tjänst, kan du konfigurera den i din `wdio.conf.js`-fil enligt följande
 
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### Testfallsinställning
+### Testfallsinställning {#test-case-setup}
 
 Dina WDIO-tester bör inkludera ID för ditt Azure-testfall. Se till att dina testfalls-ID är skilda från dina testtitlar:
 
@@ -97,16 +97,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Azure DevOps Rapport Exempel
+### Azure DevOps Rapport Exempel {#azure-devops-report-example}
 
 Detta är ett exempel på resultat som skickats till AZ Test Plans under en testkörning
 ![AzureDevops Test Plans example](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## Tjänstealternativ
+## Tjänstealternativ {#service-options}
 
-### pat
+### pat {#pat}
 
 Den personliga åtkomsttoken som genererats i Azure DevOps med API-behörighet inställd.
 
@@ -116,7 +116,7 @@ Typ: `string`
 
 Krävs: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 Bas-URL för din Azure DevOps-instans.
 
@@ -126,7 +126,7 @@ Typ: `string`
 
 Krävs: `true`
 
-### projectId
+### projectId {#projectid}
 
 ID för projektet i Azure DevOps.
 
@@ -138,7 +138,7 @@ Typ: `string`
 
 Krävs: `true`
 
-### planId
+### planId {#planid}
 
 Test planId som du kan hämta i Azure DevOps Test Plan-sektionen.
 
@@ -148,7 +148,7 @@ Typ: `integer`
 
 Krävs: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 SuiteId som du kan hämta i Azure DevOps Test Plan-sektionen. Vid nästlade sviter, hämta rot-suiteId, tjänsten itererar över alla undersviter.
 
@@ -158,7 +158,7 @@ Typ: `integer`
 
 Krävs: `true`
 
-### runName
+### runName {#runname}
 
 Ett beskrivande namn för testkörningen.
 
@@ -168,7 +168,7 @@ Typ: `string`
 
 Krävs: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 Anpassat reguljärt uttryck för att matcha testCaseId från tagg eller titeltestfall.
 
@@ -178,5 +178,5 @@ Standard: `"@?[cC](https://github.com/gianlucamangiapelo/wdio-azure-devops-servi
 
 Krävs: `false`
 
-## Författare
+## Författare {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

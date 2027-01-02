@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## الحصول على سياق تصفح
+## الحصول على سياق تصفح {#get-a-browsing-context}
 
 | الاستدعاء | القيمة المُرجَعة |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## جلسات WebDriver BiDi وClassic
+## جلسات WebDriver BiDi وClassic {#webdriver-bidi-and-classic-sessions}
 
 تحتاج سياقات التصفح إلى جلسة WebDriver BiDi، وهي الافتراضية منذ الإصدار v10 لكل من Chrome وEdge وFirefox. في جلسة WebDriver Classic، مثلًا مع Appium أو Safari، لا يوجد سوى السياق الحالي للجلسة. وفي هذه الحالة:
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 تحقق من `browser.isBidi` عندما يعمل الكود نفسه في كلا نوعي الجلسات.
 
-## الخصائص
+## الخصائص {#properties}
 
 | الاسم | النوع | التفاصيل |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | ما إذا كانت الجلسة تستخدم WebDriver BiDi. |
 | `isMobile` | `Boolean` | ما إذا كانت الجلسة تقوم بأتمتة جهاز محمول. |
 
-## الدوال
+## الدوال {#methods}
 
-### أوامر سياق التصفح
+### أوامر سياق التصفح {#commands-of-a-browsing-context}
 
 تعمل هذه الأوامر على السياق الذي تُستدعى عليه. لكل منها صفحة مرجعية خاصة بها.
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | قراءة عنوان أو URL المستند المعروض في هذا السياق. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | الرد على موجّه المستخدم (user prompt) المفتوح في هذا السياق أو قراءته. |
 
-### أوامر المتصفح التي تُنفَّذ في سياق
+### أوامر المتصفح التي تُنفَّذ في سياق {#browser-commands-that-run-in-a-context}
 
 هذه هي [أوامر المتصفح](/docs/api/browser) التي تحمل الاسم نفسه، مطبّقة على هذا السياق بدلًا من السياق الأول للجلسة. وهي تأخذ نفس الوسائط.
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 يمكن لمحاكاة علامة التبويب أن تنتظر الاستجابة، على سبيل المثال باستخدام مرشّح `statusCode`. في Chrome، تجيب المحاكاة على مستوى الجلسة عندما لا تطابق الاستجابة ذلك المرشّح. في Firefox، لا يمكن للمحاكاة التي تنتظر الاستجابة إرسال محتوى (body) بعد مغادرة الطلب. فهي تفسح المجال لمحاكاة على مستوى الجلسة تجيب مبكرًا، ويسجّل WebdriverIO تحذيرًا واحدًا لتلك المحاكاة. راجع [أي محاكاة تجيب على الطلب](/docs/api/mock#which-mock-answers-a-request).
 
-### للسياق العلوي فقط
+### للسياق العلوي فقط {#top-level-only}
 
 يتشارك الإطار مع علامة التبويب التابع لها السجلَّ ومنفذ العرض والشبكة والمحاكاة، لذا ترفض هذه الأوامر التنفيذ على الإطار مع الرسالة `` `<command>` is only available on a top-level browsing context ``. استدعِها على علامة التبويب: اتبع `frame.parent` إلى أن تصبح قيمة `parent` هي `undefined`، أو استخدم السياق الذي استدعيت عليه `frame()`.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### غير متاحة على سياق التصفح
+### غير متاحة على سياق التصفح {#not-available-on-a-browsing-context}
 
 أوامر الجلسة، مثل `deleteSession` أو `newWindow` أو `browsingContexts`، متاحة فقط على [كائن المتصفح](/docs/api/browser). وكذلك الأوامر المخصصة: يرفض [`addCommand`](/docs/customcommands) و`overwriteCommand` التنفيذ على السياق، لذا سجّلها على `browser`.
 
-### الأحداث
+### الأحداث {#events}
 
 تسجّل `on` و`once` و`off` و`emit` و`removeListener` و`removeAllListeners` المستمعين على المتصفح، لذا تكون الأحداث هي أحداث الجلسة بأكملها. على سبيل المثال، يُطلق حدث [`dialog`](/docs/api/dialog) لأي موجّه في أي علامة تبويب أو إطار.
 
-## عناصر سياق التصفح
+## عناصر سياق التصفح {#elements-of-a-browsing-context}
 
 العنصر الذي تحصل عليه عبر سياق ما ينتمي إلى ذلك السياق. أوامر العناصر مثل `click` أو `setValue` أو `getText` تُنفَّذ في مستند ذلك السياق، حتى عندما يكون علامة تبويب في الخلفية أو إطارًا. وهي تتبع مواصفات WebDriver كما تفعل برامج التشغيل (drivers)، لذا تُرجع نفس النتائج ونفس الأخطاء (مثل `element click intercepted`) كما هو الحال مع عنصر في الصفحة الظاهرة في المقدمة. يرفض `getComputedRole` و`getComputedLabel` التنفيذ لعنصر ينتمي إلى سياق غير السياق الأول للجلسة.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // المخرجات: "BOTTOM"
 ```
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 | الخطأ | السبب والحل |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // المخرجات: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | سجّل الأوامر المخصصة على `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | انتقلت الصفحة التي كانت تحتوي على الإطار إلى عنوان آخر. احصل على الإطار مجددًا باستخدام `frame()` على الصفحة الجديدة. |
 
-## ذو صلة
+## ذو صلة {#related}
 
 - [كائن المتصفح](/docs/api/browser)
 - [الترحيل إلى v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## நிபந்தனைக்குட்பட்ட Worker சேவைகள்
+## நிபந்தனைக்குட்பட்ட Worker சேவைகள் {#conditional-worker-services}
 
 ஒரு test run-க்கோ அல்லது ஒரு குறிப்பிட்ட worker-க்கோ அதன் worker code தேவையா என்பதை ஒரு சேவை தீர்மானிக்க முடியும். இரண்டு விருப்பத்தேர்வு சோதனைகள் உள்ளன:
 
@@ -144,7 +144,7 @@ export default class CustomWorkerService {
 
 ஏதேனும் ஒரு சோதனை throw செய்தாலோ reject செய்தாலோ, சேவையை அடையாளம் காட்டும் பிழையுடன் சேவை initialization தோல்வியடையும். இது கீழே விவரிக்கப்பட்டுள்ள சேவை hooks மூலம் throw செய்யப்படும் பிழைகளிலிருந்து வேறுபட்டது.
 
-## சேவைப் பிழை கையாளுதல்
+## சேவைப் பிழை கையாளுதல் {#service-error-handling}
 
 ஒரு சேவை hook-இன் போது throw செய்யப்படும் Error பதிவு செய்யப்படும், runner தொடர்ந்து இயங்கும். உங்கள் சேவையில் உள்ள ஒரு hook, test runner-இன் setup அல்லது teardown-க்கு முக்கியமானதாக இருந்தால், runner-ஐ நிறுத்த `webdriverio` package-இலிருந்து expose செய்யப்படும் `SevereServiceError`-ஐப் பயன்படுத்தலாம்.
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 `beforeTest` மற்றும் `afterTest` hooks-இல், ஒரு `SevereServiceError` runner-ஐ அல்லாமல் தற்போதைய சோதனையைத் தோல்வியடையச் செய்கிறது, runner அடுத்த சோதனையுடன் தொடர்கிறது. இது Node.js-இல் இயங்கும் Mocha மற்றும் Jasmine சோதனைகளுக்குப் பொருந்தும்; [browser runner](./Runner.md#browser-runner) உடன் பிழை பதிவு மட்டுமே செய்யப்படும்.
 
-## Module-இலிருந்து சேவையை Import செய்தல்
+## Module-இலிருந்து சேவையை Import செய்தல் {#import-service-from-module}
 
 இந்தச் சேவையைப் பயன்படுத்த இப்போது செய்ய வேண்டிய ஒரே விஷயம், அதை `services` property-க்கு ஒதுக்குவதுதான்.
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## சேவையை NPM-இல் வெளியிடுதல்
+## சேவையை NPM-இல் வெளியிடுதல் {#publish-service-on-npm}
 
 WebdriverIO சமூகம் சேவைகளை எளிதாகப் பயன்படுத்தவும் கண்டறியவும், பின்வரும் பரிந்துரைகளைப் பின்பற்றவும்:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### வெளியிடப்பட்ட சேவையை WDIO CLI மற்றும் Docs-இல் சேர்த்தல்
+### வெளியிடப்பட்ட சேவையை WDIO CLI மற்றும் Docs-இல் சேர்த்தல் {#add-published-service-to-wdio-cli-and-docs}
 
 மற்றவர்கள் சிறந்த சோதனைகளை இயக்க உதவக்கூடிய ஒவ்வொரு புதிய plugin-ஐயும் நாங்கள் மிகவும் பாராட்டுகிறோம்! நீங்கள் அத்தகைய plugin-ஐ உருவாக்கியிருந்தால், அதை எளிதாகக் கண்டறிய எங்கள் CLI மற்றும் docs-இல் சேர்ப்பதைக் கருத்தில் கொள்ளவும்.
 

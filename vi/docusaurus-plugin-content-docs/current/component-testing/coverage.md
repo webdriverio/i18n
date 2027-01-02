@@ -6,7 +6,7 @@ description: "Thu thập độ bao phủ mã cho kiểm thử thành phần vớ
 
 Browser runner của WebdriverIO hỗ trợ báo cáo độ bao phủ mã (code coverage) bằng [`istanbul`](https://istanbul.js.org/). Testrunner sẽ tự động instrument mã của bạn bằng Vite và thu thập độ bao phủ mã cho bạn.
 
-## Cách hoạt động
+## Cách hoạt động {#how-it-works}
 
 `@wdio/browser-runner` sử dụng Vite để phục vụ ứng dụng của bạn. Khi bạn bật coverage, nó sẽ thêm một plugin vào máy chủ Vite, plugin này sẽ cố gắng instrument mã nguồn của bạn ngay lập tức khi trình duyệt yêu cầu.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## Thiết lập
+## Thiết lập {#setup}
 
 Để bật báo cáo độ bao phủ mã, hãy kích hoạt nó thông qua cấu hình browser runner của WebdriverIO, ví dụ:
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## Bỏ qua mã
+## Bỏ qua mã {#ignoring-code}
 
 Có thể có một số phần trong codebase mà bạn muốn chủ động loại trừ khỏi việc theo dõi độ bao phủ, để làm điều đó bạn có thể sử dụng các gợi ý phân tích cú pháp sau:
 

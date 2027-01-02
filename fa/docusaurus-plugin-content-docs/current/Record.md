@@ -6,13 +6,13 @@ description: "جریان‌های کاربری را با Recorder در Chrome De
 
 Chrome DevTools دارای یک پنل _Recorder_ است که به کاربران اجازه می‌دهد مراحل خودکار را در Chrome ضبط و بازپخش کنند. این مراحل را می‌توان [با استفاده از یک افزونه به تست‌های WebdriverIO خروجی گرفت](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en) که نوشتن تست را بسیار آسان می‌کند.
 
-## Chrome DevTools Recorder چیست
+## Chrome DevTools Recorder چیست {#what-is-chrome-devtools-recorder}
 
 [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) ابزاری است که به شما امکان می‌دهد اقدامات تست را مستقیماً در مرورگر ضبط و بازپخش کنید و همچنین آن‌ها را به‌صورت JSON خروجی بگیرید (یا به‌صورت تست e2e خروجی بگیرید)، و نیز عملکرد تست را اندازه‌گیری کنید.
 
 این ابزار ساده است، و از آنجایی که به مرورگر متصل است، این راحتی را داریم که نیازی به تغییر بستر کاری یا سروکار داشتن با هیچ ابزار شخص ثالثی نداشته باشیم.
 
-## چگونه یک تست را با Chrome DevTools Recorder ضبط کنیم
+## چگونه یک تست را با Chrome DevTools Recorder ضبط کنیم {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 اگر آخرین نسخه Chrome را داشته باشید، Recorder از قبل نصب شده و در دسترس شما خواهد بود. کافی است هر وب‌سایتی را باز کنید، کلیک راست کنید و _"Inspect"_ را انتخاب کنید. در DevTools می‌توانید Recorder را با فشردن `CMD/Control` + `Shift` + `p` و وارد کردن _"Show Recorder"_ باز کنید.
 
@@ -31,7 +31,7 @@ Chrome DevTools دارای یک پنل _Recorder_ است که به کاربرا�
 
 همین!
 
-## خروجی گرفتن از ضبط
+## خروجی گرفتن از ضبط {#export-recording}
 
 اگر جریان را به‌عنوان اسکریپت تست WebdriverIO خروجی گرفته باشید، باید اسکریپتی دانلود شود که می‌توانید آن را کپی کرده و در مجموعه تست خود قرار دهید. برای مثال، ضبط بالا به شکل زیر است:
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 حتماً برخی از مکان‌یاب‌ها (locators) را بازبینی کنید و در صورت لزوم آن‌ها را با [انواع سلکتورهای](/docs/selectors) مقاوم‌تر جایگزین کنید. همچنین می‌توانید جریان را به‌صورت فایل JSON خروجی بگیرید و از پکیج [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) برای تبدیل آن به یک اسکریپت تست واقعی استفاده کنید.
 
-## مراحل بعدی
+## مراحل بعدی {#next-steps}
 
 می‌توانید از این جریان برای ایجاد آسان تست برای برنامه‌های خود استفاده کنید. Chrome DevTools Recorder ویژگی‌های اضافی مختلفی دارد، به‌عنوان مثال:
 

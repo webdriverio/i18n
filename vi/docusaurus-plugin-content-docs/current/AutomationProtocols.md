@@ -6,13 +6,13 @@ description: "Tìm hiểu về các giao thức tự động hóa WebDriver Bidi
 
 Với WebdriverIO, bạn có thể lựa chọn giữa nhiều công nghệ tự động hóa khi chạy các bài kiểm thử E2E cục bộ hoặc trên đám mây. Theo mặc định, WebdriverIO sẽ cố gắng khởi động một phiên tự động hóa cục bộ bằng giao thức [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/).
 
-## Giao thức WebDriver Bidi
+## Giao thức WebDriver Bidi {#webdriver-bidi-protocol}
 
 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) là một giao thức tự động hóa dùng để tự động hóa trình duyệt thông qua giao tiếp hai chiều. Đây là giao thức kế nhiệm của giao thức [WebDriver](https://w3c.github.io/webdriver/) và cho phép nhiều khả năng quan sát nội tại hơn cho các trường hợp kiểm thử khác nhau.
 
 Giao thức này hiện đang được phát triển và các primitive mới có thể được bổ sung trong tương lai. Tất cả các nhà cung cấp trình duyệt đều đã cam kết triển khai tiêu chuẩn web này và rất nhiều [primitive](https://wpt.fyi/results/webdriver/tests/bidi?label=experimental&label=master&aligned) đã được đưa vào các trình duyệt.
 
-## Giao thức WebDriver
+## Giao thức WebDriver {#webdriver-protocol}
 
 > [WebDriver](https://w3c.github.io/webdriver/) là một giao diện điều khiển từ xa cho phép quan sát nội tại và điều khiển các user agent. Nó cung cấp một giao thức truyền tải (wire protocol) trung lập về nền tảng và ngôn ngữ, như một cách để các chương trình chạy ngoài tiến trình có thể điều khiển hành vi của trình duyệt web từ xa.
 

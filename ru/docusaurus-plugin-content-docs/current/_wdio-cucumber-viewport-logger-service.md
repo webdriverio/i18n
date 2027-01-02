@@ -8,7 +8,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 > wdio-cucumber-viewport-logger-service - это сторонний пакет, для получения дополнительной информации смотрите [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Сервис логирования области просмотра Cucumber для WebdriverIO
+## Сервис логирования области просмотра Cucumber для WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Этот сервис добавляет возможность записи шагов Cucumber и другой отладочной информации непосредственно в окно браузера в
 вашем решении на основе WebdriverIO. Особенно полезным это может быть в случаях использования устройств или виртуальных машин без прямого
@@ -16,7 +16,7 @@ import TabItem from '@theme/TabItem';
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Быстрый старт
+### Быстрый старт {#quick-start}
 
 Установите пакет:
 
@@ -34,7 +34,7 @@ npm install wdio-cucumber-viewport-logger-service --save-dev
 ]
 ```
 
-### Параметры сервиса
+### Параметры сервиса {#service-options}
 
 | Параметр  | Описание | Тип |Значение по умолчанию |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - отображает пользовательское сообщение с пользовательским CSS стилем (не обязательно), вы можете использовать это в определениях ваших шагов
 например:
@@ -81,7 +81,7 @@ exports.config = {
 
 > `removeViewportLogMessage()` - удалить секцию сообщений области просмотра, может быть полезно, например, для визуальной проверки
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 По умолчанию все события мыши (клики, наведение и т.д.) проходят через секцию сообщений, например: вместо клика по секции сообщений ваш клик "проходит" к элементу, находящемуся рядом с сообщением (элементу вашего приложения), если вы хотите изменить это поведение, установите опцию стиля обертки 'pointerEvents' в значение 'auto', например:
 ```js

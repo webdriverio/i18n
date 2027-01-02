@@ -15,7 +15,7 @@ eslint هي أداة رائعة لاكتشاف الأخطاء المختلفة �
 
 التكوين الموصى به هو استخدام مشغل unresolved للتحقق من الاستيرادات المفقودة فقط، ولكن إذا رغبت في ذلك، يمكنك أيضًا تكوين الخدمة لتشغيل eslinter في مشروعك باستخدام مشغل npm أو yarn، أو عن طريق تمرير علامة تخبر النظام باستخدام تكوين .eslintrc الخاص بك أيضًا.
 
-## التثبيت
+## التثبيت {#installation}
 
 قم بتثبيت wdio-eslinter-service:
 
@@ -24,7 +24,7 @@ $ npm i wdio-eslinter-service --save-dev
 ```
 
 
-### البدء السريع - التحقق من الاستيرادات المفقودة أو غير المحلولة فقط
+### البدء السريع - التحقق من الاستيرادات المفقودة أو غير المحلولة فقط {#quick-start---check-for-missing-or-unresolved-imports-only}
 
 بشكل افتراضي، هذا التكوين الأدنى، مشغل "unresolved"، يتحقق من استيرادات require غير المحلولة ويعرض خطأ إذا تم العثور على استيرادات غير محلولة. ثم تتوقف الخدمة عن التنفيذ. يمكنك تخصيص .eslintrc.js لإجراء المزيد من الفحوصات باستخدام مشغلات "npm" أو "yarn"، إذا رغبت في ذلك. راجع [eslint](https://www.npmjs.com/package/eslint) لمزيد من التفاصيل.
 
@@ -47,7 +47,7 @@ $ npx wdio
 ```
 
 
-#### اختياري - إذا كنت تستخدم module-alias
+#### اختياري - إذا كنت تستخدم module-alias {#optional---if-using-module-alias}
 
 إذا كنت تستخدم وحدة [module-alias](https://www.npmjs.com/package/module-alias)، والتي تتيح لك تكوين أسماء مستعارة لاستبدال المسارات النسبية، فستحتاج إلى تمريرها إلى تكوين eslinter باستخدام المكون الإضافي eslint-import-resolver-custom-alias. فيما يلي مثال:
 
@@ -86,14 +86,14 @@ $ npm i eslint-import-resolver-custom-alias
 $ npx wdio
 ```
 
-#### تجريبي - استخدامه إلى جانب تكوين eslintrc موجود في مشروعك
+#### تجريبي - استخدامه إلى جانب تكوين eslintrc موجود في مشروعك {#experimental---use-along-with-an-existing-eslintrc-configuration-in-your-project}
 
 لجعل خدمة eslinter تستخدم أيضًا تكوين eslintrc موجود في مشروعك، قم بتعيين `includeProjectEslintrc` إلى true في مصفوفة خدمات تكوين wdio.conf.js.
 
 لقد واجهت مشاكل مع المكونات الإضافية المتضاربة. إذا كان إعداد eslint في مشروعك يبحث أيضًا عن استيرادات غير محلولة، فقد لا يعمل هذا وقد يتطلب تعديلات على ملف .eslintrc.js الخاص بك. هذا غير موصى به في الوقت الحالي.
 
 
-### بدائل متقدمة - استخدام مشغلات npm و yarn
+### بدائل متقدمة - استخدام مشغلات npm و yarn {#advanced-alternatives---using-the-npm-and-yarn-runners}
 
 تساعد مشغلات npm و yarn في منحك تحكمًا إضافيًا في تشغيل إعداد eslinter موجود في مشروعك. مع هذا التكوين، يمكنك تحديد أوامر إضافية لتشغيلها في قسم run-scripts في package.json الخاص بك:
 
@@ -169,7 +169,7 @@ module.exports = {
     ]
 ```
 
-## الاستخدام في WebdriverIO
+## الاستخدام في WebdriverIO {#using-in-webdriverio}
 
 ابدأ مشغل اختبار WebdriverIO كالمعتاد. سيتحقق eslint من الكود. إذا تم العثور على أخطاء، يتوقف التنفيذ فورًا.
 

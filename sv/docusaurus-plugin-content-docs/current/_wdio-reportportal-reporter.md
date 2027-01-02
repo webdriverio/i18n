@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > En WebdriverIO reporter-plugin för att rapportera resultat till Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att behålla `wdio-reportportal-reporter` och `wdio-reportportal-service` som en devDependency i din `package.json`.
 
@@ -29,7 +29,7 @@ Det enklaste sättet är att behålla `wdio-reportportal-reporter` och `wdio-rep
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här](https://webdriver.io/docs/gettingstarted.html).
 
-## Configuration
+## Configuration {#configuration}
 
 Konfigurera utdatakatalogen i din wdio.conf.js-fil:
 
@@ -91,7 +91,7 @@ API-metoder kan nås med:
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Methods description
+### Methods description {#methods-description}
 
 * `reporter.addAttribute({key, value})` – lägg till ett attribut till aktuellt test.
   * `key` (*string*, valfritt) - attributnyckel. Det måste vara en icke-tom sträng.
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Getting link to Report Portal UI launch page
+## Getting link to Report Portal UI launch page {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Reporting test to existing launch
+## Reporting test to existing launch {#reporting-test-to-existing-launch}
 
 Om du vill rapportera test till befintlig aktiv lansering kan du skicka den till reporter via miljövariabeln `REPORT_PORTAL_LAUNCH_ID`
 Du ansvarar för att avsluta lanseringen samt starta en sådan lansering.
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## License
+## License {#license}
 
 Detta projekt är licensierat under MIT-licensen - se [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) filen för detaljer

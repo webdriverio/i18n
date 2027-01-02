@@ -7,7 +7,7 @@ description: "Mocha, Jasmine या Cucumber के साथ विज़ुअ
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## टेस्टरनर फ्रेमवर्क सपोर्ट
+## टेस्टरनर फ्रेमवर्क सपोर्ट {#testrunner-framework-support}
 
 `@wdio/visual-service` टेस्ट-रनर फ्रेमवर्क से स्वतंत्र है, जिसका अर्थ है कि आप इसे WebdriverIO द्वारा सपोर्ट किए जाने वाले सभी फ्रेमवर्क्स के साथ उपयोग कर सकते हैं, जैसे:
 

@@ -6,7 +6,7 @@ description: "@wdio/browser-runner의 fn, spyOn, mock을 사용하여 브라우�
 
 테스트를 작성하다 보면 내부 또는 외부 서비스의 "가짜" 버전을 만들어야 하는 상황이 반드시 찾아옵니다. 이를 일반적으로 모킹(mocking)이라고 합니다. WebdriverIO는 이를 돕기 위한 유틸리티 함수를 제공합니다. `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'`를 통해 사용할 수 있습니다. 사용 가능한 모킹 유틸리티에 대한 자세한 내용은 [API 문서](/docs/api/modules#wdiobrowser-runner)를 참조하세요.
 
-## 함수
+## 함수 {#functions}
 
 컴포넌트 테스트의 일부로 특정 함수 핸들러가 호출되는지 검증하기 위해, `@wdio/browser-runner` 모듈은 이러한 함수가 호출되었는지 테스트하는 데 사용할 수 있는 모킹 프리미티브를 내보냅니다. 다음과 같이 이 메서드들을 가져올 수 있습니다:
 
@@ -100,13 +100,13 @@ WebdriverIO는 여기서 [`@vitest/spy`](https://www.npmjs.com/package/@vitest/s
 
 물론 브라우저 환경을 지원하기만 한다면 [SinonJS](https://sinonjs.org/) 등 다른 스파이 프레임워크를 설치하여 가져와 사용할 수도 있습니다.
 
-## 모듈
+## 모듈 {#modules}
 
 다른 코드에서 호출되는 로컬 모듈을 모킹하거나 서드파티 라이브러리를 관찰하여, 인수와 출력을 테스트하거나 구현을 재정의할 수도 있습니다.
 
 함수를 모킹하는 방법은 두 가지입니다. 테스트 코드에서 사용할 모의 함수를 만들거나, 모듈 의존성을 재정의하는 수동 모킹을 작성하는 것입니다.
 
-### 파일 임포트 모킹하기
+### 파일 임포트 모킹하기 {#mocking-file-imports}
 
 컴포넌트가 클릭을 처리하기 위해 파일에서 유틸리티 메서드를 가져온다고 가정해 봅시다.
 
@@ -155,7 +155,7 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### 의존성 모킹하기
+### 의존성 모킹하기 {#mocking-dependencies}
 
 API에서 사용자를 가져오는 클래스가 있다고 가정해 봅시다. 이 클래스는 [`axios`](https://github.com/axios/axios)를 사용하여 API를 호출한 다음 모든 사용자를 포함하는 data 속성을 반환합니다:
 
@@ -205,7 +205,7 @@ describe('User API', () => {
 })
 ```
 
-## 부분 모킹
+## 부분 모킹 {#partials}
 
 모듈의 일부만 모킹하고 나머지는 실제 구현을 유지할 수 있습니다:
 
@@ -244,7 +244,7 @@ describe('partial mock', () => {
 })
 ```
 
-## 수동 모킹
+## 수동 모킹 {#manual-mocks}
 
 수동 모킹은 `__mocks__/` 하위 디렉터리(`automockDir` 옵션도 참조)에 모듈을 작성하여 정의합니다. 모킹하려는 모듈이 Node 모듈(예: `lodash`)인 경우, mock을 `__mocks__` 디렉터리에 배치하면 자동으로 모킹됩니다. `mock('module_name')`을 명시적으로 호출할 필요가 없습니다.
 
@@ -270,7 +270,7 @@ import { unmock } from '@wdio/browser-runner'
 unmock('lodash')
 ```
 
-## 호이스팅
+## 호이스팅 {#hoisting}
 
 브라우저에서 모킹이 작동하도록 하기 위해 WebdriverIO는 테스트 파일을 재작성하여 mock 호출을 다른 모든 코드보다 위로 호이스팅합니다(Jest의 호이스팅 문제에 대해서는 [이 블로그 게시물](https://www.coolcomputerclub.com/posts/jest-hoist-await/)도 참조하세요). 이로 인해 mock 리졸버에 변수를 전달하는 방식이 제한됩니다. 예:
 
@@ -304,7 +304,7 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## 요청
+## 요청 {#requests}
 
 API 호출과 같은 브라우저 요청을 모킹하려는 경우 [Request Mock and Spies](/docs/mocksandspies) 섹션을 참조하세요.
 

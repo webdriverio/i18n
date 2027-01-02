@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 वर्कफ़्लो फ़ाइलें बनाने के बारे में अधिक जानकारी के लिए [Github Docs](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli) देखें।
 
-## Windows रनर पर Firefox
+## Windows रनर पर Firefox {#firefox-on-windows-runners}
 
 डिफ़ॉल्ट रूप से, Geckodriver प्रत्येक अस्थायी Firefox प्रोफ़ाइल को `%TEMP%` में, `C:` सिस्टम डिस्क पर बनाता है। GitHub-होस्टेड Windows रनर पर, एक ही समय में शुरू होने वाले कई Firefox सेशन `C:` की डिस्क क्यू को भर देते हैं। इसके बाद चल रहे Firefox सेशन 5 से 20 सेकंड तक जवाब देना बंद कर देते हैं, और टेस्ट टाइम आउट हो जाते हैं।
 

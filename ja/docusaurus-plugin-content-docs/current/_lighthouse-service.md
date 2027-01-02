@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 **注意:** このサービスは現在、Google ChromeまたはChromiumで実行されるテストのみをサポートしています！ほとんどのクラウドベンダーはChrome DevTools Protocolへのアクセスを提供していないため、このサービスは通常、ローカルで、または[Selenium Grid](https://www.selenium.dev/documentation/grid/) v4以上を通じてテストを実行する場合にのみ機能します。
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、以下のコマンドを使用して`@wdio/lighthouse-service`を`package.json`の開発依存関係として保持することです：
 
@@ -21,7 +21,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 `WebdriverIO`のインストール方法については[こちら](https://webdriver.io/docs/gettingstarted)を参照してください。
 
-## 設定
+## 設定 {#configuration}
 
 このサービスを使用するには、`wdio.conf.js`のサービスリストにサービスを追加するだけです：
 
@@ -34,11 +34,11 @@ export const config = {
 };
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 `@wdio/lighthouse-service`を使用すると、WebdriverIOを通じてGoogle Lighthouseのアクセシビリティとパフォーマンステストを実行できます。
 
-### パフォーマンステスト
+### パフォーマンステスト {#performance-testing}
 
 Lighthouseサービスを使用すると、クリックによって引き起こされたすべてのページロードまたはページ遷移からパフォーマンスデータをキャプチャできます。これを有効にするには`browser.enablePerformanceAudits(<options>)`を呼び出します。必要なパフォーマンスデータをすべてキャプチャした後、スロットリング設定を元に戻すために無効にします：
 
@@ -79,7 +79,7 @@ describe('JSON.org page', () => {
 
 以下のコマンドとその結果が利用可能です：
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 最も一般的に使用されるパフォーマンスメトリクスを取得します：
 
@@ -104,7 +104,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 ページ読み込みに関する有用な診断情報を取得します。
 
@@ -131,7 +131,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 すべてのメインスレッドタスクとその合計時間の内訳を含むリストを返します。
 
@@ -147,7 +147,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 [Lighthouse Performance Score](https://developers.google.com/web/tools/lighthouse/scoring)を返します。これは以下のメトリクスの加重平均です：`firstContentfulPaint`、`speedIndex`、`largestContentfulPaint`、`cumulativeLayoutShift`、`totalBlockingTime`、`interactive`、`maxPotentialFID`または`cumulativeLayoutShift`。
 
@@ -158,7 +158,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 `url`コマンドを呼び出すか、リンクをクリックするか、ページ読み込みを引き起こす任意のアクションによって引き起こされるすべてのページ読み込みに対して自動パフォーマンス監査を有効にします。スロットリングオプションを決定するための設定オブジェクトを渡すことができます。デフォルトのスロットリングプロファイルは、4倍のCPUスロットリングを持つ`Good 3G`ネットワークです。
 
@@ -173,7 +173,7 @@ await browser.enablePerformanceAudits({
 
 以下のネットワークスロットリングプロファイルが利用可能です：`offline`、`GPRS`、`Regular 2G`、`Good 2G`、`Regular 3G`、`Good 3G`、`Regular 4G`、`DSL`、`Wifi`、`online`（スロットリングなし）。
 
-### PWAテスト
+### PWAテスト {#pwa-testing}
 
 `checkPWA`コマンドを使用すると、プログレッシブウェブアプリに関する最新のウェブ標準にあなたのウェブアプリが準拠しているかどうかを検証できます。以下のことをチェックします：
 
@@ -193,7 +193,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### `startTracing(categories, samplingFrequency)`コマンド
+### `startTracing(categories, samplingFrequency)`コマンド {#starttracingcategories-samplingfrequency-command}
 
 ブラウザのトレースを開始します。オプションでカスタムトレースカテゴリ（デフォルトは[このリスト](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)）とサンプリング頻度（デフォルトは`10000`）を渡すことができます。
 
@@ -201,7 +201,7 @@ expect(result.passed).toBe(true)
 await browser.startTracing()
 ```
 
-### `endTracing`コマンド
+### `endTracing`コマンド {#endtracing-command}
 
 ブラウザのトレースを停止します。
 
@@ -209,7 +209,7 @@ await browser.startTracing()
 await browser.endTracing()
 ```
 
-### `getTraceLogs`コマンド
+### `getTraceLogs`コマンド {#gettracelogs-command}
 
 トレース期間中にキャプチャされたトレースログを返します。このコマンドを使用して、トレースログをファイルシステムに保存し、Chrome DevToolsインターフェイスを通じてトレースを分析できます。
 
@@ -223,7 +223,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### `getPageWeight`コマンド
+### `getPageWeight`コマンド {#getpageweight-command}
 
 最後のページ読み込みのページウェイト情報を返します。
 

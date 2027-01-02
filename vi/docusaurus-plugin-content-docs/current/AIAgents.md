@@ -6,7 +6,7 @@ description: Thiết lập Cursor, Claude Code, Copilot hoặc bất kỳ coding
 
 Hầu hết các bài kiểm thử WebdriverIO ngày nay được viết cùng với một coding agent. Trang này hướng dẫn cách cung cấp cho agent ba thứ nó cần để làm tốt việc đó: **tài liệu cập nhật** (để nó viết code v10 thay vì phỏng đoán), **một cách để điều khiển ứng dụng đang được kiểm thử** (để nó có thể khám phá giao diện và xác minh selector), và **các lần chạy kiểm thử có thể gỡ lỗi** (để nó có thể tự sửa các bài kiểm thử bị lỗi).
 
-## 1. Cung cấp tài liệu cho agent của bạn
+## 1. Cung cấp tài liệu cho agent của bạn {#1-give-your-agent-the-documentation}
 
 Mọi trang trên trang web này đều có sẵn dưới dạng Markdown sạch, không có thanh điều hướng, script hay định dạng kiểu:
 
@@ -19,7 +19,7 @@ Mọi trang trên trang web này đều có sẵn dưới dạng Markdown sạch
 
 Mỗi trang tài liệu cũng có menu **Copy page** với các tùy chọn để sao chép trang dưới dạng Markdown hoặc mở trực tiếp trong ChatGPT, Claude hay Cursor.
 
-### Docs MCP server
+### Docs MCP server {#docs-mcp-server}
 
 Tài liệu cũng có sẵn dưới dạng một MCP server từ xa tại `https://webdriver.io/mcp`. Nó cung cấp cho agent ba công cụ: `search_docs` để tìm đúng trang, `get_page` để đọc trang dưới dạng Markdown, và `list_sections` để tải toàn bộ một phần cùng lúc. Hãy thêm nó bên cạnh WebdriverIO MCP server được mô tả bên dưới:
 
@@ -35,7 +35,7 @@ Tài liệu cũng có sẵn dưới dạng một MCP server từ xa tại `https
 
 Với Claude Code, hãy chạy `claude mcp add --transport http webdriverio-docs https://webdriver.io/mcp`.
 
-## Cho phép agent sử dụng `wdio session`
+## Cho phép agent sử dụng `wdio session` {#let-your-agent-use-wdio-session}
 
 [`wdio session`](/docs/session) giữ một phiên WebdriverIO hoạt động giữa các lệnh shell. Agent có thể mở trình duyệt, điện thoại hoặc ứng dụng desktop, chụp snapshot những gì hiển thị trên màn hình, thao tác trên các ref và xuất các bước đã thành công thành một bài kiểm thử. Đó là cách mặc định để điều khiển ứng dụng từ một coding agent. [MCP server](/docs/mcp) trong phần tiếp theo là giải pháp thay thế khi agent cần gọi công cụ thay vì dùng shell.
 
@@ -55,14 +55,14 @@ npm init wdio@latest . -- --yes --typescript --framework mocha --browsers chrome
 
 `npm init wdio@latest -- --help` liệt kê mọi flag và các giá trị của chúng. Xem [Trả lời wizard bằng flag](/docs/gettingstarted#answer-the-wizard-with-flags). Phần [WebdriverIO Session](/docs/session) trình bày về target, snapshot, `exec`, xuất và gỡ lỗi. Tham khảo lệnh: [các lệnh wdio session](/docs/session-commands).
 
-### Thêm tài liệu vào agent của bạn
+### Thêm tài liệu vào agent của bạn {#add-the-docs-to-your-agent}
 
 Để tài liệu có sẵn trong mọi cuộc trò chuyện, hãy thêm mục lục vào agent của bạn:
 
 - **Cursor**: thêm `https://webdriver.io/llms.txt` làm tài liệu tùy chỉnh trong phần cài đặt của Cursor (_Indexing & Docs_), sau đó tham chiếu nó trong chat bằng `@` và tên bạn đã đặt.
 - **Claude Code / Codex / các CLI agent khác**: thêm liên kết vào `AGENTS.md` hoặc `CLAUDE.md` của dự án (xem [quy tắc dự án](#3-add-project-rules) bên dưới). Các agent sẽ tải những trang cần thiết khi có nhu cầu.
 
-## 2. Cho phép agent điều khiển trình duyệt hoặc ứng dụng
+## 2. Cho phép agent điều khiển trình duyệt hoặc ứng dụng {#2-let-your-agent-drive-the-browser-or-app}
 
 [WebdriverIO MCP server](/docs/mcp) (`@wdio/mcp`) cho phép agent mở trình duyệt (Chrome, Firefox, Edge, Safari), ứng dụng di động native và hybrid (thông qua Appium) và thiết bị đám mây, kiểm tra cây accessibility, nhấp chuột, nhập liệu và chụp ảnh màn hình. Agent sử dụng nó để khám phá một trang trước khi viết bài kiểm thử, để tìm các selector ổn định, và để tái hiện lỗi từng bước một.
 
@@ -87,7 +87,7 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 
 Xem [cấu hình MCP](/docs/mcp/configuration) để biết các tùy chọn phiên, và [Cloud Providers](/docs/mcp/cloud-providers) để chạy trên BrowserStack, Sauce Labs, TestMu AI hoặc TestingBot.
 
-## 3. Thêm quy tắc dự án
+## 3. Thêm quy tắc dự án {#3-add-project-rules}
 
 Agent tuân theo các quy ước của dự án đáng tin cậy hơn nhiều khi chúng được ghi lại bằng văn bản. Hãy thêm một phần như sau vào `AGENTS.md` (hoặc `CLAUDE.md`, `.cursor/rules`) của dự án kiểm thử và điều chỉnh các đường dẫn cũng như lệnh:
 
@@ -108,7 +108,7 @@ Agent tuân theo các quy ước của dự án đáng tin cậy hơn nhiều kh
 
 Các quy tắc trên phản ánh những khuyến nghị trong [Best Practices](/docs/bestpractices), [Selectors](/docs/selectors) và [Auto-waiting](/docs/autowait).
 
-## 4. Cho phép agent gỡ lỗi các bài kiểm thử thất bại
+## 4. Cho phép agent gỡ lỗi các bài kiểm thử thất bại {#4-let-the-agent-debug-failing-tests}
 
 Service [WebdriverIO DevTools](/docs/devtools) có thể ghi lại một **trace** cho mỗi lần chạy: một artifact di động chứa bản ghi Markdown từng bước, ảnh chụp màn hình, snapshot cây accessibility và nhật ký mạng cho mỗi hành động. Điều này cung cấp cho agent cùng lượng thông tin mà con người có được khi quan sát bài kiểm thử, mà không cần cửa sổ trình duyệt.
 
@@ -135,14 +135,14 @@ export const config: WebdriverIO.Config = {
 
 Sau mỗi lần chạy, các trace được ghi vào `test-results/`. Hãy chỉ cho agent thư mục của bài kiểm thử bị lỗi và yêu cầu nó đọc `transcript.md` trước. Xem [Trace Mode](/docs/devtools/wdio/trace-mode) để biết tất cả các tùy chọn, bao gồm độ chi tiết (granularity) và thời gian lưu giữ (retention).
 
-## Quy trình làm việc được khuyến nghị
+## Quy trình làm việc được khuyến nghị {#recommended-workflow}
 
 1. Yêu cầu agent khám phá tính năng đang được kiểm thử bằng MCP server và đề xuất các selector.
 2. Để nó viết spec và page object theo quy tắc dự án của bạn, tải các trang tài liệu WebdriverIO khi cần.
 3. Yêu cầu nó chạy riêng spec đó với `--spec` và lặp lại cho đến khi bài kiểm thử thành công.
 4. Nếu một bài kiểm thử thất bại trong CI, hãy đưa cho agent trace của bài kiểm thử đó và để nó sửa bài kiểm thử hoặc báo cáo lỗi.
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Getting Started](/docs/gettingstarted) - tạo dự án với `npm init wdio@latest`
 - [WebdriverIO MCP](/docs/mcp) - tất cả các công cụ mà MCP server cung cấp

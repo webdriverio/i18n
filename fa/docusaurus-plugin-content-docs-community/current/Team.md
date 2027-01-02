@@ -5,7 +5,7 @@ title: تیم
 
 توسعه WebdriverIO توسط یک تیم متعهد از توسعه‌دهندگان و SDETها از شرکت‌های مختلف و همچنین مشارکت‌های افرادی از سراسر جهان هدایت می‌شود.
 
-## کمیته راهبری فنی
+## کمیته راهبری فنی {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ title: تیم
     معمار راه‌حل‌های ارشد <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## همکاران پروژه
+## همکاران پروژه {#project-collaborators}
 
 <Card
     name="Baruch Velez"

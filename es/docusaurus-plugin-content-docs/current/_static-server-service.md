@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 Algunos proyectos son solo activos front-end y no funcionan más que en un servidor estático. Este servicio te ayuda a ejecutar un servidor de archivos estáticos durante las pruebas.
 
-## Instalación
+## Instalación {#installation}
 
 La forma más sencilla es añadir `@wdio/static-server-service` como una `devDependency` en tu `package.json`, mediante:
 
@@ -17,7 +17,7 @@ npm install @wdio/static-server-service --save-dev
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí](https://webdriver.io/docs/gettingstarted).
 
-## Configuración
+## Configuración {#configuration}
 
 Para usar el servicio de servidor estático, añade `static-server` a tu array de servicios:
 
@@ -30,9 +30,9 @@ export const config = {
 };
 ```
 
-## Opciones
+## Opciones {#options}
 
-### `folders` (requerido)
+### `folders` (requerido) {#folders-required}
 
 Array de rutas de carpetas y puntos de montaje.
 
@@ -57,7 +57,7 @@ Propiedades:
  };
 ```
 
-### `port`
+### `port` {#port}
 
 Puerto donde se enlazará el servidor.
 
@@ -65,7 +65,7 @@ Tipo: `Number`
 
 Valor predeterminado: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 Array de objetos middleware. Carga e instancia estos en la configuración y pásalos para que el servidor estático los use.
 

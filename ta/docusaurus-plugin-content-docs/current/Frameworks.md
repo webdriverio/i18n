@@ -15,7 +15,7 @@ WebdriverIO நிறுவப்பட்டுள்ள அதே இடத்
 WebdriverIO-வை ஒரு டெஸ்ட் ஃப்ரேம்வொர்க்குடன் ஒருங்கிணைப்பதன் மூலம், உங்கள் spec கோப்புகள் அல்லது step definitions-இல் குளோபல் `browser` மாறியைப் பயன்படுத்தி WebDriver instance-ஐ அணுகலாம்.
 WebdriverIO, Selenium session-ஐ உருவாக்குவதையும் முடிப்பதையும் தானே கவனித்துக்கொள்ளும் என்பதைக் கவனிக்கவும், எனவே நீங்கள் அதைச் செய்ய வேண்டியதில்லை.
 
-## Mocha-வைப் பயன்படுத்துதல்
+## Mocha-வைப் பயன்படுத்துதல் {#using-mocha}
 
 முதலில், NPM-இலிருந்து அடாப்டர் பேக்கேஜை நிறுவவும்:
 
@@ -57,7 +57,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Mocha விருப்பங்கள்
+### Mocha விருப்பங்கள் {#mocha-options}
 
 உங்கள் Mocha சூழலைக் கட்டமைக்க, பின்வரும் விருப்பங்களை உங்கள் `wdio.conf.js`-இல் பயன்படுத்தலாம். __குறிப்பு:__ அனைத்து Mocha விருப்பங்களும் ஆதரிக்கப்படுவதில்லை. `parallel` இன்னும் Mocha-வின் சொந்த worker pool-க்கே உரியது, இங்கு பிழையை ஏற்படுத்தும் — WDIO testrunner ஏற்கனவே capabilities மற்றும் workers முழுவதும் specs-ஐ இணையாக இயக்குகிறது. ஒரு spec கோப்பின் டெஸ்ட்களை ஒரே நேரத்தில் இயக்க, [`parallelMode`](#parallelmode)-ஐப் பயன்படுத்தவும். Mocha 12-இன் CLI, yargs-இலிருந்து Node-இன் `util.parseArgs`-க்கு மாறியுள்ளது; இது நேரடியாக `mocha`-வை அழைப்பதை மட்டுமே பாதிக்கும், `wdio` வழியாக அனுப்பப்படும் `mochaOpts`-ஐ அல்ல. இந்த ஃப்ரேம்வொர்க் விருப்பங்களை arguments-ஆக அனுப்பலாம், எ.கா.:
 
@@ -77,7 +77,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 பின்வரும் Mocha விருப்பங்கள் ஆதரிக்கப்படுகின்றன:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -85,7 +85,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -93,7 +93,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -101,7 +101,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -109,7 +109,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -117,7 +117,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -125,7 +125,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -133,7 +133,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -141,7 +141,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -149,7 +149,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -157,7 +157,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -165,7 +165,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -173,7 +173,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -181,7 +181,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -189,7 +189,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -197,7 +197,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -205,7 +205,7 @@ root suite இயக்கத்தைத் தாமதப்படுத்�
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -213,7 +213,7 @@ Timeout வரம்பு மதிப்பு (ms-இல்).
 
 </Option>
 
-## Jasmine-ஐப் பயன்படுத்துதல்
+## Jasmine-ஐப் பயன்படுத்துதல் {#using-jasmine}
 
 முதலில், NPM-இலிருந்து அடாப்டர் பேக்கேஜை நிறுவவும்:
 
@@ -223,7 +223,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 பின்னர் உங்கள் config-இல் `jasmineOpts` பண்பை அமைப்பதன் மூலம் உங்கள் Jasmine சூழலைக் கட்டமைக்கலாம். அனைத்து விருப்பங்களின் பட்டியலையும் [Jasmine திட்ட இணையதளத்தில்](https://jasmine.github.io/api/edge/Configuration.html) காணலாம்.
 
-### Jasmine விருப்பங்கள்
+### Jasmine விருப்பங்கள் {#jasmine-options}
 
 `jasmineOpts` பண்பைப் பயன்படுத்தி உங்கள் Jasmine சூழலைக் கட்டமைக்க, பின்வரும் விருப்பங்களை உங்கள் `wdio.conf.js`-இல் பயன்படுத்தலாம். இந்தக் கட்டமைப்பு விருப்பங்கள் பற்றிய கூடுதல் தகவலுக்கு, [Jasmine ஆவணங்களைப்](https://jasmine.github.io/api/edge/Configuration) பார்க்கவும். இந்த ஃப்ரேம்வொர்க் விருப்பங்களை arguments-ஆக அனுப்பலாம், எ.கா.:
 
@@ -243,7 +243,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 பின்வரும் Jasmine விருப்பங்கள் ஆதரிக்கப்படுகின்றன:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -251,7 +251,7 @@ Jasmine செயல்பாடுகளுக்கான இயல்பு�
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -259,7 +259,7 @@ jasmine specs-க்கு முன் சேர்க்க வேண்டி
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -267,7 +267,7 @@ jasmine specs-க்கு முன் சேர்க்க வேண்டி
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -275,7 +275,7 @@ spec இயக்க வரிசையை சீரற்றதாக்க வ
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -283,7 +283,7 @@ spec இயக்க வரிசையை சீரற்றதாக்க வ
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -291,7 +291,7 @@ spec இயக்க வரிசையை சீரற்றதாக்க வ
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -299,7 +299,7 @@ spec இயக்க வரிசையை சீரற்றதாக்க வ
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -307,7 +307,7 @@ specs-ஐ வடிகட்டப் பயன்படுத்த வேண�
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -315,7 +315,7 @@ specs-ஐ வடிகட்டப் பயன்படுத்த வேண�
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -323,7 +323,7 @@ true எனில், பொருந்தும் டெஸ்ட்களை
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -331,7 +331,7 @@ spec கோப்பை அதன் முதல் தோல்வியடை
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -339,7 +339,7 @@ spec கோப்பை அதன் முதல் தோல்வியடை
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -347,7 +347,7 @@ spec கோப்பை அதன் முதல் தோல்வியடை
 
 </Option>
 
-### Assertions
+### Assertions {#assertions}
 
 Jasmine-உடன், குளோபல் `expect` Jasmine-இன் matchers மற்றும் [WebdriverIO matchers](/docs/api/expect-webdriverio) ஆகியவற்றை இணைக்கிறது:
 
@@ -378,7 +378,7 @@ await expect(some($$('li'))).toHaveAttribute('data-state', 'on')
 
 TypeScript-க்கு, `types`-இல் `jasmine`-ஐச் சேர்க்கவும், [TypeScript அமைப்பு](/docs/typescript) பார்க்கவும்.
 
-## Cucumber-ஐப் பயன்படுத்துதல்
+## Cucumber-ஐப் பயன்படுத்துதல் {#using-cucumber}
 
 முதலில், NPM-இலிருந்து அடாப்டர் பேக்கேஜை நிறுவவும்:
 
@@ -392,7 +392,7 @@ Cucumber-க்கான விருப்பங்களை config கோப�
 
 Cucumber-உடன் விரைவாகத் தொடங்க, எங்கள் [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate) திட்டத்தைப் பாருங்கள். தொடங்குவதற்குத் தேவையான அனைத்து step definitions-உடனும் இது வருகிறது, நீங்கள் உடனே feature கோப்புகளை எழுதத் தொடங்கலாம்.
 
-### Cucumber விருப்பங்கள்
+### Cucumber விருப்பங்கள் {#cucumber-options}
 
 `cucumberOpts` பண்பைப் பயன்படுத்தி உங்கள் Cucumber சூழலைக் கட்டமைக்க, பின்வரும் விருப்பங்களை உங்கள் `wdio.conf.js`-இல் பயன்படுத்தலாம்:
 
@@ -411,7 +411,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -419,7 +419,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -444,7 +444,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -452,7 +452,7 @@ cucumberOpts: {
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -460,7 +460,7 @@ expression-உடன் பொருந்தும் பெயர் கொண
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -475,7 +475,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -490,7 +490,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -498,7 +498,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -507,7 +507,7 @@ expression-உடன் பொருந்தும் tags கொண்ட feat
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -515,7 +515,7 @@ step definitions-க்கான Timeout (மில்லிவினாடி�
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -523,7 +523,7 @@ step definitions-க்கான Timeout (மில்லிவினாடி�
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -531,7 +531,7 @@ tag expression-உடன் பொருந்தும் tags கொண்ட 
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -539,7 +539,7 @@ tag expression-உடன் பொருந்தும் tags கொண்ட 
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -547,7 +547,7 @@ scenarios-ஐ feature கோப்புகளின் வரிசையில
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -556,7 +556,7 @@ WebdriverIO முதன்மையாக ஒரு கோப்பில் �
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -564,7 +564,7 @@ formatters-க்கு வழங்கப்பட வேண்டிய வி
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -573,7 +573,7 @@ feature அல்லது scenario பெயரில் cucumber tags-ஐச�
 </Option>
 ***இது @wdio/cucumber-framework-க்கு மட்டுமேயான விருப்பம், cucumber-js தானே இதை அங்கீகரிக்காது என்பதைக் கவனிக்கவும்***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -582,7 +582,7 @@ feature அல்லது scenario பெயரில் cucumber tags-ஐச�
 </Option>
 ***இது @wdio/cucumber-framework-க்கு மட்டுமேயான விருப்பம், cucumber-js தானே இதை அங்கீகரிக்காது என்பதைக் கவனிக்கவும்***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -591,7 +591,7 @@ feature அல்லது scenario பெயரில் cucumber tags-ஐச�
 </Option>
 ***இது @wdio/cucumber-framework-க்கு மட்டுமேயான விருப்பம், cucumber-js தானே இதை அங்கீகரிக்காது என்பதைக் கவனிக்கவும்***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -600,7 +600,7 @@ feature அல்லது scenario பெயரில் cucumber tags-ஐச�
 </Option>
 Cucumber மதிப்புகளை இந்த வரிசையில் இணைக்கிறது: Cucumber-இன் இயல்புநிலைகள், பின்னர் profiles அல்லது கட்டமைப்புக் கோப்பு ([`file`](#file) இல்லாமல், working folder-இல் உள்ள Cucumber-இன் இயல்புநிலைக் கோப்பு, எடுத்துக்காட்டாக `cucumber.js`), பின்னர் `cucumberOpts`. எனவே `cucumberOpts`-இல் உள்ள மதிப்பு profile-ஐ விட முன்னுரிமை பெறும், profile மதிப்பு Cucumber-இன் இயல்புநிலையை விட முன்னுரிமை பெறும். இரண்டின் `tags` மற்றும் `retryTagFilter`-உம் `and` உடன் இணைக்கப்படும், பட்டியல்கள் (எடுத்துக்காட்டாக `require`, `import`, `name`) ஒன்றாகச் சேர்க்கப்படும். ஒரு profile-இன் `require` அல்லது `import`-இல் உள்ள folder ஏற்றப்படாது (glob-ஐப் பயன்படுத்தவும்). ஒரு profile அல்லது கட்டமைப்புக் கோப்பின் `paths`, `requireModule` மற்றும் `loader` பயன்படுத்தப்படாது: feature கோப்புகள் `specs`-இலிருந்தும், modules `cucumberOpts.requireModule`-இலிருந்தும் வரும், worker ஒரு எச்சரிக்கையைப் பதிவு செய்யும். ஒரு profile-இன் `parallel` மற்றும் `shard`-உம் பயன்படுத்தப்படாது (WebdriverIO workers-ஐ இயக்குகிறது), மேலும் ஒரு profile `publish`-ஐ இயக்காது: அதை `cucumberOpts`-இல் அமைக்கவும்.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -608,7 +608,7 @@ Cucumber மதிப்புகளை இந்த வரிசையில்
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -616,7 +616,7 @@ Cucumber மதிப்புகளை இந்த வரிசையில்
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -624,7 +624,7 @@ Cucumber மதிப்புகளை இந்த வரிசையில்
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ Cucumber மதிப்புகளை இந்த வரிசையில்
 </Option>
 ***இது @wdio/cucumber-framework-க்கு மட்டுமேயான விருப்பம், cucumber-js தானே இதை அங்கீகரிக்காது என்பதைக் கவனிக்கவும்***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -642,7 +642,7 @@ Cucumber மதிப்புகளை இந்த வரிசையில்
 </Option>
 ***இது @wdio/cucumber-framework-க்கு மட்டுமேயான விருப்பம், cucumber-js தானே இதை அங்கீகரிக்காது என்பதைக் கவனிக்கவும்***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -651,7 +651,7 @@ Cucumber மதிப்புகளை இந்த வரிசையில்
 </Option>
 ***இது @wdio/cucumber-framework-க்கு மட்டுமேயான விருப்பம், cucumber-js தானே இதை அங்கீகரிக்காது என்பதைக் கவனிக்கவும்***<br/>
 
-### Cucumber-இல் டெஸ்ட்களைத் தவிர்த்தல்
+### Cucumber-இல் டெஸ்ட்களைத் தவிர்த்தல் {#skipping-tests-in-cucumber}
 
 `cucumberOpts`-இல் கிடைக்கும் வழக்கமான cucumber டெஸ்ட் வடிகட்டும் திறன்களைப் பயன்படுத்தி ஒரு டெஸ்டைத் தவிர்க்க விரும்பினால், capabilities-இல் கட்டமைக்கப்பட்ட அனைத்து browsers மற்றும் devices-க்கும் அதைச் செய்வீர்கள் என்பதைக் கவனிக்கவும். தேவையில்லாதபோது session-ஐத் தொடங்காமல், குறிப்பிட்ட capabilities சேர்க்கைகளுக்கு மட்டும் scenarios-ஐத் தவிர்க்க, webdriverio cucumber-க்கான பின்வரும் குறிப்பிட்ட tag தொடரியலை வழங்குகிறது:
 
@@ -668,7 +668,7 @@ Cucumber மதிப்புகளை இந்த வரிசையில்
 - `@skip(browserName=["chrome","firefox"])`: tag செய்யப்பட்ட உருப்படிகள் chrome மற்றும் firefox இரண்டு browsers-க்கும் தவிர்க்கப்படும்.
 - `@skip(browserName=/i.*explorer/)`: regexp-உடன் பொருந்தும் browsers கொண்ட capabilities தவிர்க்கப்படும் (`iexplorer`, `internet explorer`, `internet-explorer`, ... போன்றவை).
 
-### Step Definition Helper-ஐ Import செய்தல்
+### Step Definition Helper-ஐ Import செய்தல் {#import-step-definition-helper}
 
 `Given`, `When` அல்லது `Then` போன்ற step definition helper அல்லது hooks-ஐப் பயன்படுத்த, அவற்றை `@cucumber/cucumber`-இலிருந்து import செய்ய வேண்டும், எ.கா. இவ்வாறு:
 
@@ -684,7 +684,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 இது WebdriverIO ஃப்ரேம்வொர்க்கிற்குள் சரியான helpers-ஐப் பயன்படுத்துவதை உறுதிசெய்கிறது, மேலும் பிற வகை டெஸ்டிங்கிற்கு தனியான Cucumber பதிப்பைப் பயன்படுத்த அனுமதிக்கிறது.
 
-### அறிக்கையை வெளியிடுதல்
+### அறிக்கையை வெளியிடுதல் {#publishing-report}
 
 உங்கள் டெஸ்ட் இயக்க அறிக்கைகளை `https://reports.cucumber.io/`-இல் வெளியிடும் அம்சத்தை Cucumber வழங்குகிறது, இதை `cucumberOpts`-இல் `publish` flag-ஐ அமைப்பதன் மூலமோ அல்லது `CUCUMBER_PUBLISH_TOKEN` சூழல் மாறியைக் கட்டமைப்பதன் மூலமோ கட்டுப்படுத்தலாம். இருப்பினும், டெஸ்ட் இயக்கத்திற்கு `WebdriverIO`-வைப் பயன்படுத்தும்போது, இந்த அணுகுமுறையில் ஒரு வரம்பு உள்ளது. இது ஒவ்வொரு feature கோப்புக்கும் அறிக்கைகளைத் தனித்தனியாகப் புதுப்பிக்கிறது, இதனால் ஒருங்கிணைந்த அறிக்கையைப் பார்ப்பது கடினமாகிறது.
 
@@ -719,7 +719,7 @@ export const config = {
 
 `./reports/` என்பது `cucumber message` அறிக்கைகள் சேமிக்கப்படும் directory என்பதைக் கவனிக்கவும்.
 
-## Vitest-ஐப் பயன்படுத்துதல்
+## Vitest-ஐப் பயன்படுத்துதல் {#using-vitest}
 
 `@wdio/vitest-framework`, [Vitest](https://vitest.dev/) தொடரியலில் எழுதப்பட்ட specs-ஐ WDIO testrunner வழியாக இயக்குகிறது. Vitest-இன் API, குறிப்பாக [fixtures](pageobjects#page-objects-as-fixtures) மற்றும் `test.concurrent` தேவைப்படும்போது இதைப் பயன்படுத்தவும். இல்லையெனில் Mocha இயல்புநிலைத் தேர்வாகும். [Vitest ஃப்ரேம்வொர்க்](vitest-framework) வழிகாட்டி விருப்பங்கள், globals, hooks, mocking, snapshots, retries மற்றும் வரம்புகளை உள்ளடக்குகிறது.
 
@@ -764,7 +764,7 @@ WebdriverIO டெஸ்ட் தொகுப்புகளுக்கு, Se
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### Serenity/JS-ஐ நிறுவுதல்
+### Serenity/JS-ஐ நிறுவுதல் {#installing-serenityjs}
 
 [ஏற்கனவே உள்ள WebdriverIO திட்டத்தில்](https://webdriver.io/docs/gettingstarted) Serenity/JS-ஐச் சேர்க்க, NPM-இலிருந்து பின்வரும் Serenity/JS modules-ஐ நிறுவவும்:
 
@@ -892,7 +892,7 @@ export const config = {
 - [Serenity/JS Mocha கட்டமைப்பு விருப்பங்கள்](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [WebdriverIO கட்டமைப்புக் கோப்பு](configurationfile)
 
-### Serenity BDD அறிக்கைகள் மற்றும் living documentation-ஐ உருவாக்குதல்
+### Serenity BDD அறிக்கைகள் மற்றும் living documentation-ஐ உருவாக்குதல் {#producing-serenity-bdd-reports-and-living-documentation}
 
 [Serenity BDD அறிக்கைகள் மற்றும் living documentation](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports), [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli) மூலம் உருவாக்கப்படுகின்றன,
 இது [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io) module மூலம் பதிவிறக்கம் செய்யப்பட்டு நிர்வகிக்கப்படும் ஒரு Java நிரல் ஆகும்.
@@ -925,7 +925,7 @@ Serenity BDD அறிக்கைகளை உருவாக்க, உங்�
 - [`SerenityBDDReporter` API ஆவணங்களில்](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io) உள்ள கட்டமைப்பு எடுத்துக்காட்டுகள்,
 - [GitHub-இல் உள்ள Serenity/JS எடுத்துக்காட்டுகள்](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### Serenity/JS Screenplay Pattern APIs-ஐப் பயன்படுத்துதல்
+### Serenity/JS Screenplay Pattern APIs-ஐப் பயன்படுத்துதல் {#using-serenityjs-screenplay-pattern-apis}
 
 [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) என்பது உயர்தர தானியங்கு acceptance டெஸ்ட்களை எழுதுவதற்கான ஒரு புதுமையான, பயனர்-மையமான அணுகுமுறையாகும். இது abstraction அடுக்குகளைத் திறம்படப் பயன்படுத்த உங்களை வழிநடத்துகிறது,
 உங்கள் டெஸ்ட் scenarios உங்கள் domain-இன் வணிகச் சொல்வழக்கைப் பிரதிபலிக்க உதவுகிறது, மேலும் உங்கள் குழுவில் நல்ல டெஸ்டிங் மற்றும் மென்பொருள் பொறியியல் பழக்கங்களை ஊக்குவிக்கிறது.

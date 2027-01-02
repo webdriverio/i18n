@@ -17,7 +17,7 @@ if (process.env.CI) {
 }
 ```
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 आप अपने टेस्ट को [Sauce Labs](https://saucelabs.com) में रिमोट रूप से चलाने के लिए सेट कर सकते हैं।
 
@@ -25,7 +25,7 @@ if (process.env.CI) {
 
 आप किसी भी ब्राउज़र के लिए capabilities में key/value के रूप में कोई भी वैकल्पिक [टेस्ट कॉन्फ़िगरेशन विकल्प](https://docs.saucelabs.com/dev/test-configuration-options/) भी पास कर सकते हैं।
 
-### Sauce Connect
+### Sauce Connect {#sauce-connect}
 
 यदि आप ऐसे सर्वर के विरुद्ध टेस्ट चलाना चाहते हैं जो इंटरनेट से सुलभ नहीं है (जैसे `localhost` पर), तो आपको [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy) का उपयोग करना होगा।
 
@@ -33,7 +33,7 @@ if (process.env.CI) {
 
 यदि आप WDIO testrunner का उपयोग कर रहे हैं, तो अपनी `wdio.conf.js` में [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) को डाउनलोड और कॉन्फ़िगर करें। यह Sauce Connect को चलाने में मदद करता है और अतिरिक्त सुविधाओं के साथ आता है जो आपके टेस्ट को Sauce सेवा में बेहतर तरीके से एकीकृत करती हैं।
 
-### Travis CI के साथ
+### Travis CI के साथ {#with-travis-ci}
 
 हालाँकि, Travis CI प्रत्येक टेस्ट से पहले Sauce Connect शुरू करने के लिए [समर्थन प्रदान करता है](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect), इसलिए इसके लिए उनके निर्देशों का पालन करना एक विकल्प है।
 
@@ -54,13 +54,13 @@ name: 'integration',
 build: process.env.TRAVIS_BUILD_NUMBER
 ```
 
-### टाइमआउट
+### टाइमआउट {#timeouts}
 
 चूँकि आप अपने टेस्ट रिमोट रूप से चला रहे हैं, इसलिए कुछ टाइमआउट बढ़ाना आवश्यक हो सकता है।
 
 आप टेस्ट कॉन्फ़िगरेशन विकल्प के रूप में `idle-timeout` पास करके [idle timeout](https://docs.saucelabs.com/dev/test-configuration-options/#idletimeout) बदल सकते हैं। यह नियंत्रित करता है कि कनेक्शन बंद करने से पहले Sauce कमांड्स के बीच कितनी देर प्रतीक्षा करेगा।
 
-## BrowserStack
+## BrowserStack {#browserstack}
 
 WebdriverIO में [Browserstack](https://www.browserstack.com) इंटीग्रेशन भी बिल्ट-इन है।
 
@@ -68,7 +68,7 @@ WebdriverIO में [Browserstack](https://www.browserstack.com) इंटी�
 
 आप किसी भी ब्राउज़र के लिए capabilities में key/value के रूप में कोई भी वैकल्पिक [समर्थित capabilities](https://www.browserstack.com/automate/capabilities) भी पास कर सकते हैं। यदि आप `browserstack.debug` को `true` पर सेट करते हैं, तो यह सेशन का एक स्क्रीनकास्ट रिकॉर्ड करेगा, जो सहायक हो सकता है।
 
-### लोकल टेस्टिंग
+### लोकल टेस्टिंग {#local-testing}
 
 यदि आप ऐसे सर्वर के विरुद्ध टेस्ट चलाना चाहते हैं जो इंटरनेट से सुलभ नहीं है (जैसे `localhost` पर), तो आपको [Local Testing](https://www.browserstack.com/local-testing#command-line) का उपयोग करना होगा।
 
@@ -78,7 +78,7 @@ WebdriverIO में [Browserstack](https://www.browserstack.com) इंटी�
 
 यदि आप WDIO testrunner का उपयोग कर रहे हैं, तो अपनी `wdio.conf.js` में [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service) को डाउनलोड और कॉन्फ़िगर करें। यह BrowserStack को चलाने में मदद करता है, और अतिरिक्त सुविधाओं के साथ आता है जो आपके टेस्ट को BrowserStack सेवा में बेहतर तरीके से एकीकृत करती हैं।
 
-### Travis CI के साथ
+### Travis CI के साथ {#with-travis-ci-1}
 
 यदि आप Travis में Local Testing जोड़ना चाहते हैं, तो आपको इसे स्वयं शुरू करना होगा।
 
@@ -104,13 +104,13 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'browserstack.debug': 'true'
 ```
 
-## TestingBot
+## TestingBot {#testingbot}
 
 एकमात्र आवश्यकता यह है कि अपने कॉन्फ़िग (या तो `wdio.conf.js` द्वारा एक्सपोर्ट किया गया या `webdriverio.remote(...)` में पास किया गया) में `user` और `key` को अपने [TestingBot](https://testingbot.com) यूज़रनेम और सीक्रेट की पर सेट करें।
 
 आप किसी भी ब्राउज़र के लिए capabilities में key/value के रूप में कोई भी वैकल्पिक [समर्थित capabilities](https://testingbot.com/support/other/test-options) भी पास कर सकते हैं।
 
-### लोकल टेस्टिंग
+### लोकल टेस्टिंग {#local-testing-1}
 
 यदि आप ऐसे सर्वर के विरुद्ध टेस्ट चलाना चाहते हैं जो इंटरनेट से सुलभ नहीं है (जैसे `localhost` पर), तो आपको [Local Testing](https://testingbot.com/support/other/tunnel) का उपयोग करना होगा। TestingBot एक Java-आधारित टनल प्रदान करता है जिससे आप उन वेबसाइटों का टेस्ट कर सकते हैं जो इंटरनेट से सुलभ नहीं हैं।
 
@@ -118,7 +118,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 यदि आप WDIO testrunner का उपयोग कर रहे हैं, तो अपनी `wdio.conf.js` में [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service) को डाउनलोड और कॉन्फ़िगर करें। यह TestingBot को चलाने में मदद करता है, और अतिरिक्त सुविधाओं के साथ आता है जो आपके टेस्ट को TestingBot सेवा में बेहतर तरीके से एकीकृत करती हैं।
 
-## TestMu AI (पूर्व में LambdaTest)
+## TestMu AI (पूर्व में LambdaTest) {#testmu-ai-formerly-lambdatest}
 
 [TestMu AI](https://www.testmuai.com/) इंटीग्रेशन भी बिल्ट-इन है।
 
@@ -126,7 +126,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 आप किसी भी ब्राउज़र के लिए capabilities में key/value के रूप में कोई भी वैकल्पिक [समर्थित capabilities](https://www.testmuai.com/capabilities-generator/) भी पास कर सकते हैं। यदि आप `visual` को `true` पर सेट करते हैं, तो यह सेशन का एक स्क्रीनकास्ट रिकॉर्ड करेगा, जो सहायक हो सकता है।
 
-### लोकल टेस्टिंग के लिए टनल
+### लोकल टेस्टिंग के लिए टनल {#tunnel-for-local-testing}
 
 यदि आप ऐसे सर्वर के विरुद्ध टेस्ट चलाना चाहते हैं जो इंटरनेट से सुलभ नहीं है (जैसे `localhost` पर), तो आपको [Local Testing](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/) का उपयोग करना होगा।
 
@@ -136,7 +136,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 यदि आप WDIO testrunner का उपयोग कर रहे हैं, तो अपनी `wdio.conf.js` में [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service) को डाउनलोड और कॉन्फ़िगर करें। यह TestMu AI को चलाने में मदद करता है, और अतिरिक्त सुविधाओं के साथ आता है जो आपके टेस्ट को TestMu AI सेवा में बेहतर तरीके से एकीकृत करती हैं।
 
-### Travis CI के साथ
+### Travis CI के साथ {#with-travis-ci-2}
 
 यदि आप Travis में Local Testing जोड़ना चाहते हैं, तो आपको इसे स्वयं शुरू करना होगा।
 
@@ -162,7 +162,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'visual': 'true'
 ```
 
-## Perfecto
+## Perfecto {#perfecto}
 
 [`Perfecto`](https://www.perfecto.io) के साथ wdio का उपयोग करते समय, आपको प्रत्येक उपयोगकर्ता के लिए एक सिक्योरिटी टोकन बनाना होगा और इसे capabilities संरचना में (अन्य capabilities के अतिरिक्त) निम्नानुसार जोड़ना होगा:
 
@@ -183,7 +183,7 @@ export const config = {
   protocol: "https",
 ```
 
-## RobotActions
+## RobotActions {#robotactions}
 
 [RobotActions](https://robotactions.com) एक ही एंडपॉइंट के पीछे ब्राउज़र नोड्स के साथ-साथ वास्तविक Android और iOS डिवाइस प्रदान करता है। यह `user` और `key` जोड़ी के बजाय एक API टोकन के साथ प्रमाणीकरण करता है। टोकन को bearer हेडर के रूप में भेजें:
 

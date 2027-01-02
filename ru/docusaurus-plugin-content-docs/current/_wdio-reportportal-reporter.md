@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > Плагин-репортер WebdriverIO для отправки результатов в Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## Установка
+## Установка {#installation}
 
 Самый простой способ — это хранить `wdio-reportportal-reporter` и `wdio-reportportal-service` в качестве devDependency в вашем `package.json`.
 
@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 Инструкции по установке `WebdriverIO` можно найти [здесь](https://webdriver.io/docs/gettingstarted.html).
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Настройте выходной каталог в вашем файле wdio.conf.js:
 
@@ -91,7 +91,7 @@ exports.config = {
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Описание методов
+### Описание методов {#methods-description}
 
 * `reporter.addAttribute({key, value})` – добавить атрибут к текущему тесту.
   * `key` (*string*, опционально) - ключ атрибута. Должен быть непустой строкой.
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Получение ссылки на страницу запуска в UI Report Portal
+## Получение ссылки на страницу запуска в UI Report Portal {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Отправка тестов в существующий запуск
+## Отправка тестов в существующий запуск {#reporting-test-to-existing-launch}
 
 Если вы хотите отправить тест в существующий активный запуск, вы можете передать его репортеру с помощью переменной окружения `REPORT_PORTAL_LAUNCH_ID`
 Вы несете ответственность как за завершение запуска, так и за запуск такого запуска.
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## Лицензия
+## Лицензия {#license}
 
 Этот проект лицензирован под лицензией MIT - см. файл [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) для получения подробной информации

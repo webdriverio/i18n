@@ -13,9 +13,9 @@ description: "پیکربندی زمان‌های انتظار نشست WebDriver
     title="Timeouts"
 />
 
-## زمان‌های انتظار WebDriver
+## زمان‌های انتظار WebDriver {#webdriver-timeouts}
 
-### زمان انتظار اسکریپت نشست (Session Script Timeout)
+### زمان انتظار اسکریپت نشست (Session Script Timeout) {#session-script-timeout}
 
 هر نشست دارای یک زمان انتظار اسکریپت مرتبط است که مدت زمان انتظار برای اجرای اسکریپت‌های ناهمگام را مشخص می‌کند. مگر اینکه خلاف آن ذکر شده باشد، این مقدار ۳۰ ثانیه است. می‌توانید این زمان انتظار را به این صورت تنظیم کنید:
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### زمان انتظار بارگذاری صفحه نشست (Session Page Load Timeout)
+### زمان انتظار بارگذاری صفحه نشست (Session Page Load Timeout) {#session-page-load-timeout}
 
 هر نشست دارای یک زمان انتظار بارگذاری صفحه مرتبط است که مدت زمان انتظار برای تکمیل بارگذاری صفحه را مشخص می‌کند. مگر اینکه خلاف آن ذکر شده باشد، این مقدار ۳۰۰,۰۰۰ میلی‌ثانیه است.
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad` نام [زمان انتظار](https://www.w3.org/TR/webdriver/#set-timeouts) در WebDriver است. WebdriverIO v10 فقط همین کلید را می‌پذیرد.
 
-### زمان انتظار ضمنی نشست (Session Implicit Wait Timeout)
+### زمان انتظار ضمنی نشست (Session Implicit Wait Timeout) {#session-implicit-wait-timeout}
 
 هر نشست دارای یک زمان انتظار ضمنی مرتبط است. این مقدار، مدت زمان انتظار برای استراتژی یافتن ضمنی عنصر را هنگام یافتن عناصر با استفاده از دستورات [`findElement`](/docs/api/webdriver#findelement) یا [`findElements`](/docs/api/webdriver#findelements) (به ترتیب [`$`](/docs/api/browser/$) یا [`$$`](/docs/api/browser/$$)، هنگام اجرای WebdriverIO با یا بدون اجراکننده تست WDIO) مشخص می‌کند. مگر اینکه خلاف آن ذکر شده باشد، این مقدار ۰ میلی‌ثانیه است.
 
@@ -49,9 +49,9 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## زمان‌های انتظار مرتبط با WebdriverIO
+## زمان‌های انتظار مرتبط با WebdriverIO {#webdriverio-related-timeouts}
 
-### زمان انتظار `WaitFor*`
+### زمان انتظار `WaitFor*` {#waitfor-timeout}
 
 WebdriverIO دستورات متعددی برای انتظار تا رسیدن عناصر به وضعیت خاصی (مثلاً فعال، قابل مشاهده، موجود) ارائه می‌دهد. این دستورات یک آرگومان انتخابگر (selector) و یک عدد زمان انتظار دریافت می‌کنند که تعیین می‌کند نمونه چه مدت باید منتظر بماند تا آن عنصر به آن وضعیت برسد. گزینه `waitforTimeout` به شما اجازه می‌دهد زمان انتظار سراسری را برای همه دستورات `waitFor*` تنظیم کنید، تا نیازی نباشد همان زمان انتظار را بارها و بارها تنظیم کنید. _(به حرف کوچک `f` توجه کنید!)_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### عنصری که صفحه آن را حذف کرده است
+### عنصری که صفحه آن را حذف کرده است {#an-element-that-the-page-removed}
 
 وقتی صفحه یک عنصر را حذف می‌کند یا دوباره رندر می‌کند، WebdriverIO آن را دوباره با انتخابگرش پیدا می‌کند و حداکثر تا `waitforTimeout` منتظر می‌ماند. اگر عنصر وجود داشته باشد، دستور روی آن اجرا می‌شود. در غیر این صورت، دستور با خطای زیر شکست می‌خورد:
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## زمان‌های انتظار مرتبط با فریم‌ورک
+## زمان‌های انتظار مرتبط با فریم‌ورک {#framework-related-timeouts}
 
 فریم‌ورک تستی که با WebdriverIO استفاده می‌کنید باید با زمان‌های انتظار سروکار داشته باشد، به‌ویژه از آنجا که همه چیز ناهمگام است. این کار تضمین می‌کند که اگر مشکلی پیش بیاید، فرآیند تست متوقف (گیر) نشود.
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### زمان‌های انتظار Mocha و هوک‌های WebdriverIO
+### زمان‌های انتظار Mocha و هوک‌های WebdriverIO {#mocha-timeouts-and-the-webdriverio-hooks}
 
 یک تست یا هوک Mocha می‌تواند زمان انتظار خود را با `this.timeout(ms)` تغییر دهد. برای دسترسی به `this`، از یک `function` استفاده کنید، نه یک تابع پیکانی (arrow function). WebdriverIO این تغییر را دنبال می‌کند، از جمله `this.timeout(0)` که زمان انتظار را غیرفعال می‌کند. با `mochaOpts.parallelMode`، فقط `mochaOpts.timeout` اعمال می‌شود: `this.timeout()` در یک تست یا هوک خطا ایجاد می‌کند، و زمان انتظار یک suite یا `it(...).timeout()` همراه با یک هشدار نادیده گرفته می‌شود. به [تست‌های موازی در یک فایل Spec](./ParallelTests.md#hooks-and-timeouts) مراجعه کنید.
 

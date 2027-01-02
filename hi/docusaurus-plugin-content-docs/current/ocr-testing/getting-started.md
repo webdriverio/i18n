@@ -4,7 +4,7 @@ title: शुरुआत करें
 description: "@wdio/ocr-service को इंस्टॉल और कॉन्फ़िगर करें, TypeScript सपोर्ट सेट अप करें और contrast, image folder तथा language विकल्पों को समायोजित करें।"
 ---
 
-## इंस्टॉलेशन
+## इंस्टॉलेशन {#installation}
 
 सबसे आसान तरीका यह है कि `@wdio/ocr-service` को अपनी `package.json` में dependency के रूप में रखें।
 
@@ -27,7 +27,7 @@ Tesseract से संबंधित इंस्टॉलेशन प्र�
 [Tesseract](https://github.com/tesseract-ocr/tesseract) प्रोजेक्ट देखें।
 :::
 
-## Typescript सपोर्ट
+## Typescript सपोर्ट {#typescript-support}
 
 सुनिश्चित करें कि आप `@wdio/ocr-service` को अपनी `tsconfig.json` कॉन्फ़िगरेशन फ़ाइल में जोड़ें।
 
@@ -39,7 +39,7 @@ Tesseract से संबंधित इंस्टॉलेशन प्र�
 }
 ```
 
-## कॉन्फ़िगरेशन
+## कॉन्फ़िगरेशन {#configuration}
 
 सर्विस का उपयोग करने के लिए आपको `wdio.conf.ts` में अपने services array में `ocr` जोड़ना होगा
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### कॉन्फ़िगरेशन विकल्प
+### कॉन्फ़िगरेशन विकल्प {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 contrast जितना अधिक होगा, इमेज उतनी ही गहरी होगी और इसके विपरीत भी। यह इमेज में टेक्स्ट खोजने में मदद कर सकता है। यह `-1` और `1` के बीच के मान स्वीकार करता है।
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ contrast जितना अधिक होगा, इमेज उतनी �
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 वह भाषा जिसे Tesseract पहचानेगा। अधिक जानकारी [यहाँ](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) मिल सकती है और समर्थित भाषाएँ [यहाँ](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts) देखी जा सकती हैं।
 
 </Option>
-## लॉग्स
+## लॉग्स {#logs}
 
 यह मॉड्यूल स्वचालित रूप से WebdriverIO लॉग्स में अतिरिक्त लॉग्स जोड़ देगा। यह `@wdio/ocr-service` नाम के साथ `INFO` और `WARN` लॉग्स में लिखता है।
 उदाहरण नीचे दिए गए हैं।

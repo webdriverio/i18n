@@ -8,14 +8,14 @@ description: "DevTools 대시보드에서 테스트 실행을 실시간으로 �
 
 테스트를 실행하면 DevTools UI가 외부 브라우저 창에서 자동으로 열리고, 테스트가 즉시 실행되며 실시간으로 시각화됩니다. 첫 실행이 끝나면 재생 버튼으로 개별 테스트나 스위트를 다시 실행할 수 있고, 정지 버튼으로 실행 중인 테스트를 언제든지 종료할 수 있습니다.
 
-## 대시보드에 표시되는 내용
+## 대시보드에 표시되는 내용 {#what-the-dashboard-shows}
 
 - **라이브 브라우저 미리보기** — 명령이 실행되는 동안 테스트 대상 브라우저를 확인합니다.
 - **테스트 진행 상황** — 스위트와 테스트가 실행되는 대로 업데이트됩니다.
 - **명령 실행** — 각 동작이 발생하는 즉시 스트리밍됩니다. wait는 시작되자마자 하나의 행으로 표시되며, 그 조건이 발행하는 명령이 그 아래에 중첩됩니다. [Waits](/docs/devtools/wdio/trace-mode#waits)를 참조하세요. WebdriverIO에서는 페이지 로드나 클릭(`url`, `navigateTo`, `click`, `elementClick`)도 시작되자마자 표시되므로, 첫 페이지가 느리게 로드되어도 목록이 비어 있지 않습니다. 아직 실행 중인 행에는 종료될 때까지 소요 시간 대신 "running"이 표시됩니다.
 - **워크벤치 탭** — Actions와 Metadata, 그리고 Source, Log, Console, Network, Errors(각각 개수 배지 표시)가 있으며, [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) 이후에는 Compare 탭도 표시됩니다.
 
-## 라이브 모드 기능
+## 라이브 모드 기능 {#live-mode-features}
 
 - **[Interactive Test Rerunning & Visualization](/docs/devtools/wdio/interactive-test-rerunning)** — 테스트 재실행이 가능한 실시간 브라우저 미리보기
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — 실패한 테스트의 스냅샷을 저장하고, 다시 실행한 뒤, 두 실행 결과를 나란히 비교
@@ -26,7 +26,7 @@ description: "DevTools 대시보드에서 테스트 실행을 실시간으로 �
 - **[Multi-Framework Support](/docs/devtools/wdio/multi-framework-support)** — Mocha, Jasmine, Cucumber 지원
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — 브라우저 세션의 자동 동영상 녹화
 
-## 비밀번호 마스킹
+## 비밀번호 마스킹 {#password-masking}
 
 실행 결과로 재생되는 페이지에는 라이브 모드와 트레이스 모드 모두에서, 네 가지 어댑터 전부에서 비밀번호 필드에 입력된 내용이 표시되지 않습니다. 수집기는 모든 `<input type="password">`의 값을 브라우저 밖으로 내보내기 전에 길이를 숨기는 고정 플레이스홀더인 `••••`로 대체합니다. 이는 DOM 앵커, 필드 상태 레코드, 그리고 모든 `value` 속성 변경(mutation)에 키 입력 하나하나마다 적용됩니다. 비밀번호 표시 토글로 인해 텍스트 입력으로 바뀐 필드도 계속 마스킹됩니다. 빈 필드는 빈 상태로 유지되며, 다른 모든 필드(text, email, search, textarea, 편집 가능 영역)는 입력된 그대로 기록됩니다.
 
@@ -79,11 +79,11 @@ Python 어댑터는 `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`, `--dev
 - 캡처된 데이터의 **객체 키**(JSON 본문의 키)와 파일 이름은 데이터의 형태를 유지하기 위해 그대로 둡니다.
 - **터미널.** 테스트 러너 자체가 출력하는 내용은 어댑터가 아닌 러너의 출력입니다.
 
-## 대시보드 창 구성
+## 대시보드 창 구성 {#configuring-the-dashboard-window}
 
 `port`, `hostname`, `devtoolsCapabilities` 옵션은 DevTools UI 서버와 UI가 열리는 창을 제어합니다. 자세한 내용은 [Configuration Reference](/docs/devtools/reference)를 참조하세요. WebdriverIO에서는 런처가 먼저 서버를 시작하고 첫 번째 테스트와 함께 창을 열기 때문에, 테스트가 창의 브라우저가 시작되기를 기다리지 않습니다. 창이 연결되기 전에 테스트가 전송한 내용은 연결된 후에 표시됩니다.
 
-## 백엔드 단독 실행
+## 백엔드 단독 실행 {#running-the-backend-on-its-own}
 
 어댑터는 대시보드 서버를 프로세스 내에서 시작하므로 보통은 직접 다룰 일이 없습니다. 서버는 독립 실행형 바이너리로도 제공되며, 대시보드가 단일 실행보다 오래 유지되어야 하거나 Python 어댑터처럼 테스트가 JavaScript가 아닌 경우에 사용합니다([Selenium](/docs/devtools/selenium) 페이지 참조).
 

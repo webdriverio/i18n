@@ -6,26 +6,26 @@ description: تعرّف على الوحدات التي ينشرها WebdriverIO 
 
 ينشر WebdriverIO وحدات مختلفة على NPM وسجلات أخرى يمكنك استخدامها لبناء إطار الأتمتة الخاص بك. اطّلع على المزيد من الوثائق حول أنواع إعداد WebdriverIO [هنا](/docs/setuptypes).
 
-## `webdriver` و `devtools`
+## `webdriver` و `devtools` {#webdriver-and-devtools}
 
 تكشف حزم البروتوكول ([`webdriver`](https://www.npmjs.com/package/webdriver) و [`devtools`](https://www.npmjs.com/package/devtools)) عن فئة (class) مرفق بها الدوال الثابتة التالية التي تتيح لك بدء الجلسات:
 
-#### `newSession(options, modifier, userPrototype, customCommandWrapper)`
+#### `newSession(options, modifier, userPrototype, customCommandWrapper)` {#newsessionoptions-modifier-userprototype-customcommandwrapper}
 
 تبدأ جلسة جديدة بقدرات (capabilities) محددة. وبناءً على استجابة الجلسة، سيتم توفير أوامر من بروتوكولات مختلفة.
 
-##### المعاملات
+##### المعاملات {#paramaters}
 
 - `options`: [خيارات WebDriver](/docs/configuration#webdriver-options)
 - `modifier`: دالة تتيح تعديل نسخة العميل قبل إرجاعها
 - `userPrototype`: كائن خصائص يتيح توسيع النموذج الأولي (prototype) للنسخة
 - `customCommandWrapper`: دالة تتيح تغليف وظائف حول استدعاءات الدوال
 
-##### القيمة المُرجعة
+##### القيمة المُرجعة {#returns}
 
 - كائن [Browser](/docs/api/browser)
 
-##### مثال
+##### مثال {#example}
 
 ```js
 const client = await WebDriver.newSession({
@@ -33,61 +33,61 @@ const client = await WebDriver.newSession({
 })
 ```
 
-#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)`
+#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)` {#attachtosessionattachinstance-modifier-userprototype-customcommandwrapper}
 
 تتصل بجلسة WebDriver أو DevTools قيد التشغيل.
 
-##### المعاملات
+##### المعاملات {#paramaters-1}
 
 - `attachInstance`: النسخة المراد ربط جلسة بها أو على الأقل كائن يحتوي على الخاصية `sessionId` (مثل `{ sessionId: 'xxx' }`)
 - `modifier`: دالة تتيح تعديل نسخة العميل قبل إرجاعها
 - `userPrototype`: كائن خصائص يتيح توسيع النموذج الأولي (prototype) للنسخة
 - `customCommandWrapper`: دالة تتيح تغليف وظائف حول استدعاءات الدوال
 
-##### القيمة المُرجعة
+##### القيمة المُرجعة {#returns-1}
 
 - كائن [Browser](/docs/api/browser)
 
-##### مثال
+##### مثال {#example-1}
 
 ```js
 const client = await WebDriver.newSession({...})
 const clonedClient = await WebDriver.attachToSession(client)
 ```
 
-#### `reloadSession(instance)`
+#### `reloadSession(instance)` {#reloadsessioninstance}
 
 تعيد تحميل جلسة للنسخة المقدّمة.
 
-##### المعاملات
+##### المعاملات {#paramaters-2}
 
 - `instance`: نسخة الحزمة المراد إعادة تحميلها
 
-##### مثال
+##### مثال {#example-2}
 
 ```js
 const client = await WebDriver.newSession({...})
 await WebDriver.reloadSession(client)
 ```
 
-## `webdriverio`
+## `webdriverio` {#webdriverio}
 
 على غرار حزم البروتوكول (`webdriver` و `devtools`) يمكنك أيضًا استخدام واجهات برمجة التطبيقات (APIs) لحزمة WebdriverIO لإدارة الجلسات. يمكن استيراد واجهات برمجة التطبيقات باستخدام `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` وهي تحتوي على الوظائف التالية:
 
-#### `remote(options, modifier)`
+#### `remote(options, modifier)` {#remoteoptions-modifier}
 
 تبدأ جلسة WebdriverIO. تحتوي النسخة على جميع الأوامر الموجودة في حزمة البروتوكول ولكن مع دوال إضافية عالية المستوى (higher order functions)، راجع [وثائق API](/docs/api).
 
-##### المعاملات
+##### المعاملات {#paramaters-3}
 
 - `options`: [خيارات WebdriverIO](/docs/configuration#webdriverio)
 - `modifier`: دالة تتيح تعديل نسخة العميل قبل إرجاعها
 
-##### القيمة المُرجعة
+##### القيمة المُرجعة {#returns-2}
 
 - كائن [Browser](/docs/api/browser)
 
-##### مثال
+##### مثال {#example-3}
 
 ```js
 import { remote } from 'webdriverio'
@@ -97,19 +97,19 @@ const browser = await remote({
 })
 ```
 
-#### `attach(attachOptions)`
+#### `attach(attachOptions)` {#attachattachoptions}
 
 تتصل بجلسة WebdriverIO قيد التشغيل.
 
-##### المعاملات
+##### المعاملات {#paramaters-4}
 
 - `attachOptions`: النسخة المراد ربط جلسة بها أو على الأقل كائن يحتوي على الخاصية `sessionId` (مثل `{ sessionId: 'xxx' }`)
 
-##### القيمة المُرجعة
+##### القيمة المُرجعة {#returns-3}
 
 - كائن [Browser](/docs/api/browser)
 
-##### مثال
+##### مثال {#example-4}
 
 ```js
 import { remote, attach } from 'webdriverio'
@@ -118,19 +118,19 @@ const browser = await remote({...})
 const newBrowser = await attach(browser)
 ```
 
-#### `multiRemote(multiRemoteOptions)`
+#### `multiRemote(multiRemoteOptions)` {#multiremotemultiremoteoptions}
 
 تُنشئ نسخة multi-remote تتيح لك التحكم في جلسات متعددة ضمن نسخة واحدة. اطّلع على [أمثلة multi-remote](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote) الخاصة بنا لحالات استخدام عملية.
 
-##### المعاملات
+##### المعاملات {#paramaters-5}
 
 - `multiRemoteOptions`: كائن تمثّل مفاتيحه أسماء المتصفحات و[خيارات WebdriverIO](/docs/configuration#webdriverio) الخاصة بها.
 
-##### القيمة المُرجعة
+##### القيمة المُرجعة {#returns-4}
 
 - كائن [Browser](/docs/api/browser)
 
-##### مثال
+##### مثال {#example-5}
 
 ```js
 import { multiRemote } from 'webdriverio'
@@ -150,20 +150,20 @@ console.log(await matrix.getTitle())
 // returns ['Google', 'JSON']
 ```
 
-#### `attachMultiRemote(attachOptions, { automationProtocol })`
+#### `attachMultiRemote(attachOptions, { automationProtocol })` {#attachmultiremoteattachoptions--automationprotocol-}
 
 تربط نسخة multi-remote بجلسات قيد التشغيل بالفعل، على سبيل المثال لإعادة استخدام جلسات استدعاء سابق لـ `multiRemote`. إذا فشل ربط إحدى النسخ، تُرفض الدالة بذلك الخطأ وتبقى الجلسات مفتوحة: فهي تعود ملكيتها للمستدعي. أما النسخ التي تم ربطها بنجاح فتغلق اتصال WebDriver Bidi الخاص بها.
 
-##### المعاملات
+##### المعاملات {#paramaters-6}
 
 - `attachOptions`: كائن تمثّل مفاتيحه أسماء المتصفحات وخيارات [`attach`](#attachattachoptions) الخاصة بجلستها (على الأقل `sessionId`)
 - `automationProtocol` (اختياري): بروتوكول الأتمتة لنسخة multi-remote، كما في `multiRemote`
 
-##### القيمة المُرجعة
+##### القيمة المُرجعة {#returns-5}
 
 - كائن [Browser](/docs/api/browser) يحتوي على النسخ المرتبطة، بترتيب `attachOptions`
 
-##### مثال
+##### مثال {#example-6}
 
 ```js
 import { multiRemote, attachMultiRemote } from 'webdriverio'
@@ -180,11 +180,11 @@ const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
 const sameMatrix = await attachMultiRemote(attachOptions)
 ```
 
-#### `Key`
+#### `Key` {#key}
 
 كائن يحتوي على ثوابت الأحرف الخاصة لاستخدامها مع الأمر [`browser.keys`](/docs/api/browser/keys). تمثّل هذه الثوابت مفاتيح خاصة يمكن إرسالها إلى المتصفح، مثل `Enter` و `Tab` و `Escape` ومفاتيح الأسهم ومفاتيح الوظائف وغيرها.
 
-##### مثال
+##### مثال {#example-7}
 
 ```js
 import { Key } from 'webdriverio'
@@ -199,7 +199,7 @@ await browser.keys([Key.Ctrl, 'a'])
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
-##### المفاتيح المتاحة
+##### المفاتيح المتاحة {#available-keys}
 
 المفاتيح الخاصة التالية متاحة عبر الكائن `Key`:
 
@@ -276,7 +276,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 :::
 
-## `@wdio/cli`
+## `@wdio/cli` {#wdiocli}
 
 بدلًا من استدعاء الأمر `wdio`، يمكنك أيضًا تضمين مشغّل الاختبارات كوحدة وتشغيله في أي بيئة تريدها. لذلك، ستحتاج إلى استيراد الحزمة `@wdio/cli` كوحدة، على النحو التالي:
 
@@ -305,16 +305,16 @@ const Launcher = require('@wdio/cli').default
 
 بعد ذلك، أنشئ نسخة من المشغّل (launcher)، وشغّل الاختبار.
 
-#### `Launcher(configPath, opts)`
+#### `Launcher(configPath, opts)` {#launcherconfigpath-opts}
 
 يتوقع مُنشئ الفئة `Launcher` عنوان URL لملف الإعدادات، وكائن `opts` يحتوي على إعدادات ستستبدل تلك الموجودة في ملف الإعدادات.
 
-##### المعاملات
+##### المعاملات {#paramaters-7}
 
 - `configPath`: مسار ملف `wdio.conf.js` المراد تشغيله
 - `opts`: وسائط ([`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)) لاستبدال القيم الموجودة في ملف الإعدادات
 
-##### مثال
+##### مثال {#example-8}
 
 ```js
 const wdio = new Launcher(
@@ -332,7 +332,7 @@ wdio.run().then((exitCode) => {
 
 يُرجع الأمر `run` كائن [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). ويتم حلّه (resolved) إذا تم تشغيل الاختبارات بنجاح أو فشلت، ويتم رفضه (rejected) إذا لم يتمكن المشغّل من بدء تشغيل الاختبارات.
 
-## `@wdio/browser-runner`
+## `@wdio/browser-runner` {#wdiobrowser-runner}
 
 عند تشغيل اختبارات الوحدة أو اختبارات المكونات باستخدام [مشغّل المتصفح](/docs/runner#browser-runner) الخاص بـ WebdriverIO، يمكنك استيراد أدوات المحاكاة (mocking) لاختباراتك، على سبيل المثال:
 
@@ -342,24 +342,24 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 الصادرات المُسمّاة التالية متاحة:
 
-#### `fn`
+#### `fn` {#fn}
 
 دالة محاكاة (mock)، اطّلع على المزيد في [وثائق Vitest](https://vitest.dev/api/mock.html#mock-functions) الرسمية.
 
-#### `spyOn`
+#### `spyOn` {#spyon}
 
 دالة تجسس (spy)، اطّلع على المزيد في [وثائق Vitest](https://vitest.dev/api/mock.html#mock-functions) الرسمية.
 
-#### `mock`
+#### `mock` {#mock}
 
 طريقة لمحاكاة ملف أو وحدة تبعية.
 
-##### المعاملات
+##### المعاملات {#paramaters-8}
 
 - `moduleName`: إما مسار نسبي للملف المراد محاكاته أو اسم وحدة.
 - `factory`: دالة لإرجاع القيمة المُحاكاة (اختياري)
 
-##### مثال
+##### مثال {#example-9}
 
 ```js
 mock('../src/constants.ts', () => ({
@@ -375,15 +375,15 @@ mock('lodash', (origModuleFactory) => {
 })
 ```
 
-#### `unmock`
+#### `unmock` {#unmock}
 
 إلغاء محاكاة تبعية معرّفة داخل مجلد المحاكاة اليدوية (`__mocks__`).
 
-##### المعاملات
+##### المعاملات {#paramaters-9}
 
 - `moduleName`: اسم الوحدة المراد إلغاء محاكاتها.
 
-##### مثال
+##### مثال {#example-10}
 
 ```js
 unmock('lodash')

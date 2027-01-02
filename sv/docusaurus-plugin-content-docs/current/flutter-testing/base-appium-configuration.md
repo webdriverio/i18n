@@ -8,7 +8,7 @@ WebdriverIO använder Appium för att köra tester på mobila emulatorer, simula
 
 För allmän Appium-konfiguration och capability-alternativ, se [Appium Service-dokumentationen](https://webdriver.io/docs/appium-service/).
 
-## Installera beroenden
+## Installera beroenden {#installing-dependencies}
 
 För att testa Flutter-applikationer, installera Appium-tjänsten och Flutter finder-paketet:
 
@@ -16,11 +16,11 @@ För att testa Flutter-applikationer, installera Appium-tjänsten och Flutter fi
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### Installera Appium Flutter Driver
+### Installera Appium Flutter Driver {#installing-the-appium-flutter-driver}
 
 Du kan installera Appium Flutter Driver (`appium-flutter-driver`) på ett av två sätt:
 
-#### Alternativ 1: Som ett utvecklingsberoende (rekommenderas för CI/CD)
+#### Alternativ 1: Som ett utvecklingsberoende (rekommenderas för CI/CD) {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 Genom att lägga till drivrutinen direkt i dina `devDependencies` säkerställer du att alla teammedlemmar och CI/CD-pipelines får drivrutinen installerad automatiskt utan att extra konfigurationssteg krävs:
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### Alternativ 2: Via Appium CLI (lokal installation)
+#### Alternativ 2: Via Appium CLI (lokal installation) {#option-2-via-appium-cli-local-setup}
 
 Alternativt kan du installera drivrutinen lokalt i din Appium-miljö med hjälp av Appium CLI:
 
@@ -41,7 +41,7 @@ Alternativt kan du installera drivrutinen lokalt i din Appium-miljö med hjälp 
 npx appium driver install flutter
 ```
 
-### Paketöversikt
+### Paketöversikt {#package-overview}
 
 Dessa paket tillhandahåller:
 - **`@wdio/appium-service` & `appium`**: Startar och hanterar Appium-servern under testkörningar.

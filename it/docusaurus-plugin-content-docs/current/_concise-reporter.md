@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > Un plugin WebdriverIO per generare report in stile conciso.
 
-## Installazione
+## Installazione {#installation}
 
 Il modo più semplice è mantenere `@wdio/concise-reporter` come devDependency nel tuo `package.json`, tramite:
 
@@ -19,7 +19,7 @@ npm install @wdio/concise-reporter --save-dev
 
 Le istruzioni su come installare `WebdriverIO` possono essere trovate [qui](https://webdriver.io/docs/gettingstarted).
 
-## Configurazione
+## Configurazione {#configuration}
 
 Il seguente codice mostra la configurazione predefinita del test runner wdio. Basta aggiungere `'concise'` come reporter
 all'array.

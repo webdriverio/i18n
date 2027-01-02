@@ -5,7 +5,7 @@ title: Zespół
 
 Rozwój WebdriverIO jest prowadzony przez dedykowany zespół programistów i inżynierów SDET z różnych firm, a także przy udziale wkładu osób z całego świata.
 
-## Techniczny Komitet Sterujący
+## Techniczny Komitet Sterujący {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ Rozwój WebdriverIO jest prowadzony przez dedykowany zespół programistów i in
     Starszy Architekt Rozwiązań <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## Współpracownicy Projektu
+## Współpracownicy Projektu {#project-collaborators}
 
 <Card
     name="Baruch Velez"

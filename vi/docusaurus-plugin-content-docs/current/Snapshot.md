@@ -13,7 +13,7 @@ Các khả năng snapshot này có sẵn cho việc chạy các bài kiểm tra 
 
 :::
 
-## Sử dụng Snapshots
+## Sử dụng Snapshots {#use-snapshots}
 Để chụp snapshot một giá trị, bạn có thể sử dụng `toMatchSnapshot()` từ API [`expect()`](/docs/api/expect-webdriverio):
 
 ```ts
@@ -43,7 +43,7 @@ npx wdio run wdio.conf.js -s
 
 __Lưu ý:__ nếu bạn chạy kiểm tra với nhiều trình duyệt song song, chỉ một snapshot được tạo và so sánh. Nếu bạn muốn có snapshot riêng cho mỗi khả năng, vui lòng [tạo một vấn đề](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E) và cho chúng tôi biết về trường hợp sử dụng của bạn.
 
-## Inline Snapshots
+## Inline Snapshots {#inline-snapshots}
 
 Tương tự, bạn có thể sử dụng `toMatchInlineSnapshot()` để lưu trữ snapshot nội tuyến trong tệp kiểm tra.
 
@@ -80,7 +80,7 @@ it('can take inline DOM snapshots', () => {
 
 Điều này cho phép bạn thấy kết quả mong đợi trực tiếp mà không cần nhảy qua các tệp khác nhau.
 
-## Visual Snapshots
+## Visual Snapshots {#visual-snapshots}
 
 Việc chụp snapshot DOM của một phần tử có thể không phải là ý tưởng tốt nhất, đặc biệt nếu cấu trúc DOM quá lớn và chứa các thuộc tính phần tử động. Trong những trường hợp này, nên dựa vào visual snapshots cho các phần tử.
 

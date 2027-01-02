@@ -25,7 +25,7 @@ export const config = {
 
 Questo rende semplice il debug degli errori JavaScript, il monitoraggio del comportamento dell'applicazione e la visualizzazione delle operazioni interne di WebDriverIO durante l'esecuzione dei test.
 
-## Demo
+## Demo {#demo}
 
-### >_ Log della console
+### >_ Log della console {#_-console-logs}
 ![Console Logs](/img/devtools/console-logs.gif)

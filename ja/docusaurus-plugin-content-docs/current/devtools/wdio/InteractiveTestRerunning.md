@@ -18,16 +18,16 @@ description: "ライブブラウザプレビューとコマンドごとのスク
 - **スクロール可能な履歴** - テスト実行の任意の時点を確認
 - **ウォッチモード** - `wdio run wdio.conf.ts --watch`の下では、スペックファイルの変更後のすべての実行が同じダッシュボードにレポートされます。再実行は前回の実行で開いたままになっているブラウザセッションにアタッチされ、新しい実行として表示されます
 
-## デモ
+## デモ {#demo}
 
-### ▶️ テストランナー
+### ▶️ テストランナー {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ テストリランナー
+### 🛠️ テストリランナー {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 テストランナーの停止
+### 🛑 テストランナーの停止 {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ アクション、スナップショット＆コマンドログ
+### ⚡ アクション、スナップショット＆コマンドログ {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## ブラウジングコンテキストを取得する
+## ブラウジングコンテキストを取得する {#get-a-browsing-context}
 
 | 呼び出し | 戻り値 |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## WebDriver BiDi セッションと Classic セッション
+## WebDriver BiDi セッションと Classic セッション {#webdriver-bidi-and-classic-sessions}
 
 ブラウジングコンテキストには WebDriver BiDi セッションが必要です。v10 以降、Chrome、Edge、Firefox ではこれがデフォルトです。WebDriver Classic セッション（例：Appium や Safari）では、セッションの現在のコンテキストのみが存在します。その場合：
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 同じコードを両方の種類のセッションで実行する場合は、`browser.isBidi` を確認してください。
 
-## プロパティ
+## プロパティ {#properties}
 
 | 名前 | 型 | 詳細 |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | セッションが WebDriver BiDi を使用しているかどうか。 |
 | `isMobile` | `Boolean` | セッションがモバイルデバイスを自動化しているかどうか。 |
 
-## メソッド
+## メソッド {#methods}
 
-### ブラウジングコンテキストのコマンド
+### ブラウジングコンテキストのコマンド {#commands-of-a-browsing-context}
 
 これらのコマンドは、呼び出されたコンテキストに対して動作します。それぞれに専用のリファレンスページがあります。
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | このコンテキストに表示されているドキュメントのタイトルまたは URL を読み取ります。 |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | このコンテキストで開いているユーザープロンプトに応答したり、その内容を読み取ったりします。 |
 
-### コンテキスト内で実行されるブラウザコマンド
+### コンテキスト内で実行されるブラウザコマンド {#browser-commands-that-run-in-a-context}
 
 これらは同名の[ブラウザコマンド](/docs/api/browser)で、セッションの最初のコンテキストではなく、このコンテキストに適用されます。引数も同じです。
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 タブのモックは、例えば `statusCode` フィルターを使用してレスポンスを待機できます。Chrome では、レスポンスがそのフィルターに一致しない場合、セッション全体のモックが応答します。Firefox では、レスポンスを待機するモックは、リクエストが送信された後にボディを送信できません。そのため、早期に応答するセッション全体のモックに処理を譲り、WebdriverIO はそのモックについて警告を 1 回ログに出力します。[どのモックがリクエストに応答するか](/docs/api/mock#which-mock-answers-a-request)を参照してください。
 
-### トップレベルのみ
+### トップレベルのみ {#top-level-only}
 
 フレームはタブの履歴、ビューポート、ネットワーク、エミュレーションを共有するため、これらのコマンドはフレーム上では `` `<command>` is only available on a top-level browsing context `` というエラーでリジェクトされます。これらはタブに対して呼び出してください：`parent` が `undefined` になるまで `frame.parent` をたどるか、`frame()` を呼び出したコンテキストを使用します。
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### ブラウジングコンテキストでは使用できないもの
+### ブラウジングコンテキストでは使用できないもの {#not-available-on-a-browsing-context}
 
 `deleteSession`、`newWindow`、`browsingContexts` などのセッションコマンドは、[ブラウザオブジェクト](/docs/api/browser)でのみ使用できます。カスタムコマンドも同様です：[`addCommand`](/docs/customcommands) と `overwriteCommand` はコンテキスト上ではリジェクトされるため、`browser` に登録してください。
 
-### イベント
+### イベント {#events}
 
 `on`、`once`、`off`、`emit`、`removeListener`、`removeAllListeners` はブラウザにリスナーを登録するため、イベントはセッション全体のものになります。例えば、[`dialog`](/docs/api/dialog) イベントは、どのタブやフレームのプロンプトに対しても発火します。
 
-## ブラウジングコンテキストの要素
+## ブラウジングコンテキストの要素 {#elements-of-a-browsing-context}
 
 コンテキストを通じて取得した要素は、そのコンテキストに属します。`click`、`setValue`、`getText` などの要素コマンドは、バックグラウンドタブやフレームであっても、そのコンテキストのドキュメント内で実行されます。これらはドライバーと同様に WebDriver 仕様に従うため、前面にあるページの要素と同じ結果と同じエラー（例：`element click intercepted`）を返します。`getComputedRole` と `getComputedLabel` は、セッションの最初のコンテキスト以外のコンテキストの要素に対してはリジェクトされます。
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // 出力: "BOTTOM"
 ```
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 | エラー | 原因と対処法 |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // 出力: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | カスタムコマンドは `browser` に登録してください。 |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | フレームを含んでいたページがナビゲートされました。新しいページで `frame()` を使用してフレームを再取得してください。 |
 
-## 関連項目
+## 関連項目 {#related}
 
 - [Browser オブジェクト](/docs/api/browser)
 - [v10 への移行: `switchToFrame`](/docs/v10-migration#switchtoframe)

@@ -18,7 +18,7 @@ W przypadku frameworka Jasmine wywołaj `expect.extend` w pliku spec lub w hooku
 
 :::
 
-## Niestandardowe matchery przeglądarki
+## Niestandardowe matchery przeglądarki {#custom-browser-matchers}
 
 Aby zarejestrować niestandardowy matcher przeglądarki, wywołaj `extend` na obiekcie `expect` bezpośrednio w pliku spec lub na przykład w ramach hooka `before` w pliku `wdio.conf.js`:
 
@@ -32,7 +32,7 @@ Jak pokazano w przykładzie, funkcja matchera przyjmuje jako pierwszy parametr s
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## Niestandardowe matchery elementów
+## Niestandardowe matchery elementów {#custom-element-matchers}
 
 Matchery elementów nie różnią się od niestandardowych matcherów przeglądarki. Oto przykład, jak utworzyć niestandardowy matcher do sprawdzania atrybutu aria-label elementu:
 
@@ -46,7 +46,7 @@ Pozwala to wywołać asercję w następujący sposób:
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## Wsparcie dla TypeScript
+## Wsparcie dla TypeScript {#typescript-support}
 
 Jeśli używasz TypeScript, wymagany jest jeszcze jeden krok, aby zapewnić bezpieczeństwo typów dla Twoich niestandardowych matcherów. Po rozszerzeniu interfejsu `Matcher` o Twoje niestandardowe matchery wszystkie problemy z typami znikną:
 

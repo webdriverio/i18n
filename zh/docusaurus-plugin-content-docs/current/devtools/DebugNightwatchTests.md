@@ -6,7 +6,7 @@ description: "无需修改测试即可调试 Nightwatch.js 测试：在本地和
 
 失败的 Nightwatch 测试会告诉你是哪条命令或断言出错了，但不会告诉你那一刻页面是什么样子、哪个请求失败了，或者浏览器控制台输出了什么。[WebdriverIO DevTools](/docs/devtools) 会为每条 Nightwatch 命令记录所有这些信息，只需在 Nightwatch 配置中添加一项，无需修改测试文件。使用**实时模式（live mode）**观察失败的测试、检查每个步骤并在本地重新运行；使用**追踪模式（trace mode）**在 CI 中保存可回放的失败记录文件。它支持 Nightwatch 的 `describe`/`it` 和 exports-object 接口以及 Cucumber，适用于桌面和移动浏览器以及 Appium 应用。原生应用没有页面或浏览器控制台，因此 DevTools 会改为记录每个步骤的截图和元素树；参见[移动端测试](/docs/devtools/mobile)。
 
-## 设置 DevTools
+## 设置 DevTools {#set-up-devtools}
 
 安装适配器：
 
@@ -52,7 +52,7 @@ describe('login', function () {
 })
 ```
 
-## 在本地调试失败的测试
+## 在本地调试失败的测试 {#debug-a-failing-test-on-your-machine}
 
 运行失败的测试：
 
@@ -77,7 +77,7 @@ DevTools 仪表板会在新的浏览器窗口中打开，并随着测试运行�
 
 `browser.assert` 和 `browser.verify` 检查（包括 `.not` 检查）会单独成行，并带有预期值和实际值。
 
-## 调试本地通过但在 CI 中失败的测试
+## 调试本地通过但在 CI 中失败的测试 {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI 没有屏幕可以打开仪表板，因此改为录制追踪文件。仅在 CI 中切换到追踪模式：
 
@@ -134,7 +134,7 @@ npx show-trace test-results/
 
 追踪文件默认会遮蔽密码字段以及 `Authorization`、`Cookie` 和 `Set-Cookie` 请求头。在分享追踪文件之前，可以添加 [`secrets`](/docs/devtools/dashboard#secret-redaction) 选项来遮蔽其他值，例如 API 令牌。
 
-## 调试不稳定的测试
+## 调试不稳定的测试 {#debug-a-flaky-test}
 
 不稳定的测试在一次运行中失败，在下一次运行中却通过。与其并排阅读两份日志，不如直接比较两次运行。
 
@@ -142,11 +142,11 @@ npx show-trace test-results/
 
 在 CI 中，Nightwatch 的 `--retries` 会在同一次运行中重新执行测试而不通知适配器，因此无法仅因为测试需要重试就保留追踪文件：先失败后通过的测试会被计为通过。要在 CI 中捕获不稳定的测试，请在排查期间的运行中保留所有追踪文件：省略 `tracePolicy`，这样追踪模式会保留全部内容，就像上面第一个 CI 配置那样。
 
-## 将失败交给编程智能体处理
+## 将失败交给编程智能体处理 {#hand-a-failure-to-a-coding-agent}
 
 每个追踪文件都包含 `transcript.md`，这是一份 Markdown 格式的摘要，列出测试的命令及其选择器、值和错误。让你的智能体读取失败测试的追踪文件，并要求它先阅读 `transcript.md`；或者在播放器的 **Transcript** 标签页上点击 **Copy**，将记录和失败错误粘贴到聊天中。
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 **Network 标签页为空。** 按照设置部分所示，将 `'goog:loggingPrefs': { performance: 'ALL' }` 添加到 `desiredCapabilities` 中。若要实时获取控制台消息和网络请求，还需向 `nightwatchDevtools()` 传入 `bidi: true`，并在 capabilities 中设置 `webSocketUrl: true`。
 
@@ -154,7 +154,7 @@ npx show-trace test-results/
 
 **测试结束后运行没有结束。** 在实时模式下，运行会等待你关闭仪表板窗口。按 Ctrl+C 可结束运行并保留窗口，或者在 CI 中使用追踪模式。
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [Nightwatch DevTools](/docs/devtools/nightwatch)：所有选项、Cucumber 设置、录屏和 BiDi 捕获。
 - [追踪模式](/docs/devtools/wdio/trace-mode)：追踪文件包含哪些内容，以及粒度和保留策略的工作方式。

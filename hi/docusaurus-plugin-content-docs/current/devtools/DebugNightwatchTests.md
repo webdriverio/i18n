@@ -6,7 +6,7 @@ description: "Nightwatch.js टेस्ट को बिना बदले ड
 
 एक फेल होता Nightwatch टेस्ट आपको बताता है कि कौन-सी कमांड या assertion टूटी, लेकिन यह नहीं बताता कि उस समय पेज कैसा दिख रहा था, कौन-सी रिक्वेस्ट फेल हुई या ब्राउज़र कंसोल ने क्या कहा। [WebdriverIO DevTools](/docs/devtools) हर Nightwatch कमांड के लिए यह सब रिकॉर्ड करता है, आपके Nightwatch config में सिर्फ़ एक एंट्री से और आपकी टेस्ट फ़ाइलों में कोई बदलाव किए बिना। फेल होते टेस्ट को देखने, हर स्टेप की जाँच करने और उसे अपनी मशीन पर दोबारा चलाने के लिए **live mode** का उपयोग करें, और CI में फेल्योर की रीप्ले की जा सकने वाली फ़ाइल रखने के लिए **trace mode** का उपयोग करें। यह Nightwatch के `describe`/`it` और exports-object इंटरफ़ेस तथा Cucumber के साथ, डेस्कटॉप और मोबाइल ब्राउज़रों में और Appium ऐप्स में काम करता है। नेटिव ऐप में कोई पेज या ब्राउज़र कंसोल नहीं होता, इसलिए वहाँ DevTools इसके बजाय हर स्टेप का स्क्रीनशॉट और एलिमेंट ट्री रिकॉर्ड करता है; देखें [Mobile Testing](/docs/devtools/mobile)।
 
-## DevTools सेट अप करें
+## DevTools सेट अप करें {#set-up-devtools}
 
 एडैप्टर इंस्टॉल करें:
 
@@ -52,7 +52,7 @@ describe('login', function () {
 })
 ```
 
-## अपनी मशीन पर फेल होते टेस्ट को डीबग करें
+## अपनी मशीन पर फेल होते टेस्ट को डीबग करें {#debug-a-failing-test-on-your-machine}
 
 फेल होने वाला टेस्ट चलाएँ:
 
@@ -77,7 +77,7 @@ DevTools डैशबोर्ड एक नई ब्राउज़र वि�
 
 `browser.assert` और `browser.verify` चेक, जिनमें `.not` वाले भी शामिल हैं, अपनी अलग पंक्तियों के रूप में दिखते हैं जिनमें अपेक्षित और वास्तविक मान होते हैं।
 
-## ऐसे टेस्ट को डीबग करें जो लोकल पर पास होता है लेकिन CI में फेल होता है
+## ऐसे टेस्ट को डीबग करें जो लोकल पर पास होता है लेकिन CI में फेल होता है {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI में डैशबोर्ड खोलने के लिए कोई स्क्रीन नहीं होती, इसलिए इसके बजाय एक trace रिकॉर्ड करें। केवल CI में trace mode पर स्विच करें:
 
@@ -134,7 +134,7 @@ npx show-trace test-results/
 
 Traces डिफ़ॉल्ट रूप से password फ़ील्ड और `Authorization`, `Cookie` और `Set-Cookie` headers को मास्क करते हैं। trace साझा करने से पहले, API tokens जैसे अन्य मानों के लिए [`secrets`](/docs/devtools/dashboard#secret-redaction) विकल्प जोड़ें।
 
-## एक flaky टेस्ट को डीबग करें
+## एक flaky टेस्ट को डीबग करें {#debug-a-flaky-test}
 
 एक flaky टेस्ट एक रन में फेल होता है और अगले में पास हो जाता है। दो लॉग साथ-साथ पढ़ने के बजाय दोनों रन की तुलना करें।
 
@@ -142,11 +142,11 @@ Traces डिफ़ॉल्ट रूप से password फ़ील्ड औ
 
 CI में, Nightwatch का `--retries` एडैप्टर को बताए बिना उसी रन के भीतर टेस्ट को दोबारा चलाता है, इसलिए किसी trace को सिर्फ़ इसलिए नहीं रखा जा सकता कि टेस्ट को retry की ज़रूरत पड़ी: जो टेस्ट फेल हुआ और फिर पास हुआ, उसे पास गिना जाता है। CI में किसी flake को पकड़ने के लिए, जिन रन में आप उसे खोज रहे हैं उनमें हर trace रखें: `tracePolicy` को छोड़ दें, ताकि trace mode सब कुछ रखे, जैसा कि ऊपर के पहले CI config में है।
 
-## किसी फेल्योर को coding agent को सौंपें
+## किसी फेल्योर को coding agent को सौंपें {#hand-a-failure-to-a-coding-agent}
 
 हर trace में `transcript.md` होती है, जो टेस्ट की कमांड्स का उनके selectors, मानों और errors के साथ एक Markdown सारांश है। अपने agent को फेल हुए टेस्ट के trace की ओर इंगित करें और उसे पहले `transcript.md` पढ़ने को कहें, या transcript और फेल होने वाले errors को किसी चैट में पेस्ट करने के लिए player के **Transcript** टैब पर **Copy** क्लिक करें।
 
-## समस्या निवारण
+## समस्या निवारण {#troubleshooting}
 
 **Network टैब खाली है।** सेटअप में दिखाए अनुसार `desiredCapabilities` में `'goog:loggingPrefs': { performance: 'ALL' }` जोड़ें। कंसोल संदेशों और नेटवर्क रिक्वेस्ट को होते ही पाने के लिए, capabilities में `webSocketUrl: true` के साथ `nightwatchDevtools()` को `bidi: true` भी पास करें।
 
@@ -154,7 +154,7 @@ CI में, Nightwatch का `--retries` एडैप्टर को बत�
 
 **टेस्ट खत्म होने के बाद रन समाप्त नहीं होता।** live mode में रन आपके डैशबोर्ड विंडो बंद करने का इंतज़ार करता है। विंडो खुली छोड़कर इसे समाप्त करने के लिए Ctrl+C दबाएँ, या CI में trace mode का उपयोग करें।
 
-## अगले कदम
+## अगले कदम {#next-steps}
 
 - [Nightwatch DevTools](/docs/devtools/nightwatch): हर विकल्प, Cucumber सेटअप, screencasts और BiDi capture।
 - [Trace Mode](/docs/devtools/wdio/trace-mode): एक trace में क्या होता है और granularity तथा retention कैसे काम करते हैं।

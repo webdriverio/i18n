@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > WebdriverIO-tjänst som ger en bättre integration med TestingBot. Den uppdaterar jobbmetadata ('name', 'passed', 'tags', 'public', 'build', 'extra') och kör TestingBot Tunnel om så önskas.
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att behålla `@wdio/testingbot-service` som en devDependency i din `package.json`, via:
 
@@ -19,7 +19,7 @@ npm install @wdio/testingbot-service --save-dev
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här.](https://webdriver.io/docs/gettingstarted)
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 För att använda tjänsten behöver du ange `user` och `key` i din `wdio.conf.js`-fil, och ställa in `hostname`-alternativet till `hub.testingbot.com`. Om du vill använda [TestingBot Tunnel](https://testingbot.com/support/other/tunnel)
 behöver du ställa in `tbTunnel: true`.
@@ -39,17 +39,17 @@ export const config = {
 };
 ```
 
-## Alternativ
+## Alternativ {#options}
 
 För att auktorisera TestingBot-tjänsten måste din konfiguration innehålla alternativ för [`user`](https://webdriver.io/docs/options#user) och [`key`](https://webdriver.io/docs/options#key).
 
-### tbTunnel
+### tbTunnel {#tbtunnel}
 Om sant kör den TestingBot Tunnel och öppnar en säker anslutning mellan en TestingBot Virtual Machine som kör dina webbläsartester.
 
 Typ: `Boolean`<br />
 Standard: `false`
 
-### tbTunnelOpts
+### tbTunnelOpts {#tbtunnelopts}
 Tillämpa alternativ för TestingBot Tunnel (t.ex. för att ändra portnummer eller loggfilsinställningar). Se [denna lista](https://github.com/testingbot/testingbot-tunnel-launcher) för mer information.
 
 Typ: `Object`<br />

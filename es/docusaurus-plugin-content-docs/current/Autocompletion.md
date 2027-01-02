@@ -4,7 +4,7 @@ title: Autocompletado
 description: "Obtén autocompletado y documentación de la API en línea para los comandos de WebdriverIO en IntelliJ, WebStorm y Visual Studio Code."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 El autocompletado funciona de forma predeterminada en IDEA y WebStorm.
 
@@ -20,7 +20,7 @@ Utiliza los atajos estándar <kbd>⇧ + ⌥ + SPACE</kbd> en la plataforma Intel
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code normalmente tiene el soporte de tipos integrado automáticamente y no es necesario realizar ninguna acción.
 

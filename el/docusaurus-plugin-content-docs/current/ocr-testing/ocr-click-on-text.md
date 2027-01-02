@@ -6,15 +6,15 @@ description: "Κάντε κλικ σε ένα στοιχείο με βάση τ�
 
 Κάνει κλικ σε ένα στοιχείο με βάση τα παρεχόμενα κείμενα. Η εντολή θα αναζητήσει το παρεχόμενο κείμενο και θα προσπαθήσει να βρει μια αντιστοιχία με βάση την Ασαφή Λογική (Fuzzy Logic) από το [Fuse.js](https://fusejs.io/). Αυτό σημαίνει ότι ακόμη κι αν δώσετε έναν επιλογέα με τυπογραφικό λάθος ή το κείμενο που βρέθηκε δεν αντιστοιχεί 100%, η εντολή θα προσπαθήσει παρ' όλα αυτά να σας επιστρέψει ένα στοιχείο. Δείτε τα [logs](#logs) παρακάτω.
 
-## Χρήση
+## Χρήση {#usage}
 
 ```js
 await browser.ocrClickOnText({ text: "Start3d" });
 ```
 
-## Έξοδος
+## Έξοδος {#output}
 
-### Logs
+### Logs {#logs}
 
 ```log
 # Βρίσκει ακόμα αντιστοιχία παρόλο που αναζητήσαμε "Start3d" και το κείμενο που βρέθηκε ήταν "Started"
@@ -23,35 +23,35 @@ await browser.ocrClickOnText({ text: "Start3d" });
 [0-0] 2024-05-25T05:05:21.022Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "Start3d". The match "Started" with score "85.71%" will be used.
 ```
 
-### Εικόνα
+### Εικόνα {#image}
 
 Θα βρείτε μια εικόνα στον (προεπιλεγμένο) [`imagesFolder`](./getting-started#imagesfolder) σας με έναν στόχο που σας δείχνει πού έκανε κλικ η μονάδα.
 
 ![Process steps](/img/ocr/ocr-click-on-text-target.jpg)
 
-## Επιλογές
+## Επιλογές {#options}
 
-### `text`
+### `text` {#text}
 
 <Option type="string" required="yes">
 
 Το κείμενο που θέλετε να αναζητήσετε για να κάνετε κλικ σε αυτό.
 
 </Option>
-#### Παράδειγμα
+#### Παράδειγμα {#example}
 
 ```js
 await browser.ocrClickOnText({ text: "WebdriverIO" });
 ```
 
-### `clickDuration`
+### `clickDuration` {#clickduration}
 
 <Option type="number" default="500 milliseconds" required="no">
 
 Αυτή είναι η διάρκεια του κλικ. Αν θέλετε, μπορείτε επίσης να δημιουργήσετε ένα "παρατεταμένο κλικ" αυξάνοντας τον χρόνο.
 
 </Option>
-#### Παράδειγμα
+#### Παράδειγμα {#example-1}
 
 ```js
 await browser.ocrClickOnText({
@@ -60,14 +60,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 Όσο υψηλότερη είναι η αντίθεση, τόσο πιο σκούρα είναι η εικόνα και αντίστροφα. Αυτό μπορεί να βοηθήσει στην εύρεση κειμένου σε μια εικόνα. Δέχεται τιμές μεταξύ `-1` και `1`.
 
 </Option>
-#### Παράδειγμα
+#### Παράδειγμα {#example-2}
 
 ```js
 await browser.ocrClickOnText({
@@ -76,14 +76,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 Αυτή είναι η περιοχή αναζήτησης στην οθόνη όπου το OCR πρέπει να αναζητήσει κείμενο. Μπορεί να είναι ένα στοιχείο ή ένα ορθογώνιο που περιέχει `x`, `y`, `width` και `height`
 
 </Option>
-#### Παράδειγμα
+#### Παράδειγμα {#example-3}
 
 ```js
 await browser.ocrClickOnText({
@@ -109,14 +109,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Η γλώσσα που θα αναγνωρίσει το Tesseract. Περισσότερες πληροφορίες μπορείτε να βρείτε [εδώ](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) και τις υποστηριζόμενες γλώσσες μπορείτε να τις βρείτε [εδώ](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-#### Παράδειγμα
+#### Παράδειγμα {#example-4}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
@@ -127,7 +127,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `relativePosition`
+### `relativePosition` {#relativeposition}
 
 <Option type="object" required="no">
 
@@ -149,14 +149,14 @@ await browser.ocrClickOnText({
 :::
 
 </Option>
-#### `relativePosition.above`
+#### `relativePosition.above` {#relativepositionabove}
 
 <Option type="number" required="no">
 
 Κλικ x pixels πάνω (`above`) από το στοιχείο που αντιστοιχεί.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-5}
 
 ```js
 await browser.ocrClickOnText({
@@ -167,14 +167,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.right`
+#### `relativePosition.right` {#relativepositionright}
 
 <Option type="number" required="no">
 
 Κλικ x pixels δεξιά (`right`) από το στοιχείο που αντιστοιχεί.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-6}
 
 ```js
 await browser.ocrClickOnText({
@@ -185,14 +185,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.below`
+#### `relativePosition.below` {#relativepositionbelow}
 
 <Option type="number" required="no">
 
 Κλικ x pixels κάτω (`below`) από το στοιχείο που αντιστοιχεί.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-7}
 
 ```js
 await browser.ocrClickOnText({
@@ -203,14 +203,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.left`
+#### `relativePosition.left` {#relativepositionleft}
 
 <Option type="number" required="no">
 
 Κλικ x pixels αριστερά (`left`) από το στοιχείο που αντιστοιχεί.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-8}
 
 ```js
 await browser.ocrClickOnText({
@@ -221,18 +221,18 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `fuzzyFindOptions`
+### `fuzzyFindOptions` {#fuzzyfindoptions}
 
 Μπορείτε να τροποποιήσετε την ασαφή λογική εύρεσης κειμένου με τις ακόλουθες επιλογές. Αυτό μπορεί να βοηθήσει στην εύρεση καλύτερης αντιστοιχίας
 
-#### `fuzzyFindOptions.distance`
+#### `fuzzyFindOptions.distance` {#fuzzyfindoptionsdistance}
 
 <Option type="number" default="100" required="no">
 
 Καθορίζει πόσο κοντά πρέπει να βρίσκεται η αντιστοιχία στην ασαφή θέση (που ορίζεται από το location). Μια ακριβής αντιστοιχία γράμματος που απέχει distance χαρακτήρες από την ασαφή θέση θα βαθμολογηθεί ως πλήρης αναντιστοιχία. Ένα distance ίσο με 0 απαιτεί η αντιστοιχία να βρίσκεται ακριβώς στη θέση που ορίστηκε. Ένα distance ίσο με 1000 θα απαιτούσε μια τέλεια αντιστοιχία να βρίσκεται εντός 800 χαρακτήρων από τη θέση, ώστε να εντοπιστεί χρησιμοποιώντας threshold 0.8.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-9}
 
 ```js
 await browser.ocrClickOnText({
@@ -243,14 +243,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.location`
+#### `fuzzyFindOptions.location` {#fuzzyfindoptionslocation}
 
 <Option type="number" default="0" required="no">
 
 Καθορίζει κατά προσέγγιση πού στο κείμενο αναμένεται να βρεθεί το μοτίβο.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-10}
 
 ```js
 await browser.ocrClickOnText({
@@ -261,14 +261,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.threshold`
+#### `fuzzyFindOptions.threshold` {#fuzzyfindoptionsthreshold}
 
 <Option type="number" default="0.6" required="no">
 
 Σε ποιο σημείο εγκαταλείπει ο αλγόριθμος αντιστοίχισης. Ένα threshold ίσο με 0 απαιτεί τέλεια αντιστοιχία (τόσο των γραμμάτων όσο και της θέσης), ενώ ένα threshold ίσο με 1.0 θα αντιστοιχούσε σε οτιδήποτε.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-11}
 
 ```js
 await browser.ocrClickOnText({
@@ -279,14 +279,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.isCaseSensitive`
+#### `fuzzyFindOptions.isCaseSensitive` {#fuzzyfindoptionsiscasesensitive}
 
 <Option type="boolean" default="false" required="no">
 
 Αν η αναζήτηση πρέπει να κάνει διάκριση πεζών-κεφαλαίων.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-12}
 
 ```js
 await browser.ocrClickOnText({
@@ -297,14 +297,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.minMatchCharLength`
+#### `fuzzyFindOptions.minMatchCharLength` {#fuzzyfindoptionsminmatchcharlength}
 
 <Option type="number" default="2" required="no">
 
 Θα επιστρέφονται μόνο οι αντιστοιχίες των οποίων το μήκος υπερβαίνει αυτή την τιμή. (Για παράδειγμα, αν θέλετε να αγνοήσετε αντιστοιχίες ενός χαρακτήρα στο αποτέλεσμα, ορίστε την σε 2)
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-13}
 
 ```js
 await browser.ocrClickOnText({
@@ -315,14 +315,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.findAllMatches`
+#### `fuzzyFindOptions.findAllMatches` {#fuzzyfindoptionsfindallmatches}
 
 <Option type="number" default="false" required="no">
 
 Όταν είναι `true`, η συνάρτηση αντιστοίχισης θα συνεχίσει μέχρι το τέλος ενός μοτίβου αναζήτησης ακόμη κι αν έχει ήδη εντοπιστεί μια τέλεια αντιστοιχία στη συμβολοσειρά.
 
 </Option>
-##### Παράδειγμα
+##### Παράδειγμα {#example-14}
 
 ```js
 await browser.ocrClickOnText({

@@ -12,7 +12,7 @@ description: "Все параметры DevTools для режима live и р�
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Режим и параметры режима live
+## Режим и параметры режима live {#mode--live-mode-options}
 
 | Параметр | Тип / значения | По умолчанию | Примечания |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "Все параметры DevTools для режима live и р�
 | `warmReruns` | `boolean` | `true` | Выполнять повторные запуски из панели в сессии браузера, которая остаётся открытой для каждого файла спецификации. WebdriverIO, только режим live: Mocha и Jasmine с одной capability на локальном раннере. См. [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning). |
 | `recordOrder` | `boolean` | `false` | Записывать порядок, в котором каждая страница получала ответы `fetch`/XHR, таймеры, кадры анимации и события ввода, а также место каждой тестовой команды в этой последовательности (один дополнительный вызов страницы на команду); данные сохраняются вместе с сохранённым тестом и в файлах трассировки. Затем воспроизведение сети выполняется в этом порядке. Адаптер для Python принимает его как `record_order`. [Recording the order of page events](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Параметры маскирования
+## Параметры маскирования {#masking-options}
 
 Применяются одинаково в режимах live и trace. Что покрывается, а что нет, см. в разделе [Password masking](/docs/devtools/dashboard#password-masking).
 
@@ -34,7 +34,7 @@ description: "Все параметры DevTools для режима live и р�
 | `maskSelectors` | `string[]` | `[]` | Дополнительно маскировать текст, значение и текстовые атрибуты каждого элемента, соответствующего этим CSS-селекторам, и всего его содержимого на воспроизводимой странице. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Значения, заменяемые на `••••` во всём, что получают панель и трассировка, в дополнение к введённым паролям, которые скрывает `maskInputs`: строки команд, консоль, сеть, DOM, исходники. `{ env: 'NAME' }` считывает значение из этой переменной при запуске; значение короче 4 символов игнорируется с предупреждением ([см. Secret redaction](/docs/devtools/dashboard#secret-redaction)) |
 
-## Параметры режима trace
+## Параметры режима trace {#trace-mode-options}
 
 Применяются только при `mode: 'trace'`.
 
@@ -50,13 +50,13 @@ description: "Все параметры DevTools для режима live и р�
 | `emitArtifactsManifest` | `boolean` | `false` | Записывать `devtools-artifacts-<sessionId>.json`. Включается автоматически при обнаружении репортера Allure (в Nightwatch — по явному включению). Режим telemetry всегда записывает его; в WebdriverIO `otel` принудительно включает его. [Artifacts manifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | Захватывать `node:assert` (и матчеры `expect` фреймворка, где поддерживается) как действия трассировки. [Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## Только WebdriverIO
+## Только WebdriverIO {#webdriverio-only}
 
 | Параметр | Тип / значения | По умолчанию | Примечания |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Режимы trace и telemetry; в режиме live игнорируется с предупреждением. Принудительно включает манифест артефактов. В конце запуска отправляет манифесты запуска в OpenTelemetry через необязательную peer-зависимость `@wdio/opentelemetry`. `pushTimeoutMs` (по умолчанию `30000`) ограничивает время ожидания. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Только Selenium (JavaScript)
+## Только Selenium (JavaScript) {#selenium-only-javascript}
 
 | Параметр | Тип / значения | По умолчанию | Примечания |
 |---|---|---|---|
@@ -64,13 +64,13 @@ description: "Все параметры DevTools для режима live и р�
 | `headless` | `boolean` | `false` | Запускать тестовый браузер в headless-режиме (`--headless=old`). На окно панели не влияет. |
 | `rerunCommand` | `string` | auto | Шаблон команды для повторного запуска отдельного теста; подставляется `{{testName}}`. Если не указан, определяется из argv раннера. |
 
-## Только Nightwatch
+## Только Nightwatch {#nightwatch-only}
 
 | Параметр | Тип / значения | По умолчанию | Примечания |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | Явно включить захват через WebDriver BiDi (консоль + исключения JS + сеть). Требует `webSocketUrl: true` в capabilities. В WebdriverIO и Selenium BiDi подключается автоматически. См. [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in). |
 
-## Различия между адаптерами
+## Различия между адаптерами {#per-adapter-differences}
 
 Некоторые возможности трассировки в отдельных адаптерах работают ограниченно — полную картину см. в [матрице поддержки фреймворков](/docs/devtools/cross-framework). Основные из них:
 

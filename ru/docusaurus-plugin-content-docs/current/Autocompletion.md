@@ -4,7 +4,7 @@ title: Автодополнение
 description: "Получайте автодополнение и встроенную документацию API для команд WebdriverIO в IntelliJ, WebStorm и Visual Studio Code."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 Автодополнение работает «из коробки» в IDEA и WebStorm.
 
@@ -20,7 +20,7 @@ description: "Получайте автодополнение и встроен�
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 В Visual Studio Code поддержка типов обычно интегрирована автоматически, и никаких действий не требуется.
 

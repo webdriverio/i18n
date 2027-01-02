@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/borisosipov/wdio-reportportal-service/edit/m
 
 > wdio-reportportal-service هي حزمة من طرف ثالث، لمزيد من المعلومات يرجى زيارة [GitHub](https://github.com/borisosipov/wdio-reportportal-service) | [npm](https://www.npmjs.com/package/wdio-reportportal-service)
 
-## التثبيت
+## التثبيت {#installation}
 الطريقة الأسهل هي الاحتفاظ بـ `wdio-reportportal-service` كتبعية تطوير (devDependency) في ملف `package.json` الخاص بك.
 ```json
 {
@@ -24,7 +24,7 @@ npm install wdio-reportportal-reporter --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا](https://webdriver.io/docs/gettingstarted).
 
-## التكوين
+## التكوين {#configuration}
 قم بتكوين دليل الإخراج في ملف wdio.conf.js الخاص بك:
 ```js
 const RpService = require('wdio-reportportal-service');
@@ -36,6 +36,6 @@ exports.config = {
 }
 ```
 
-## الترخيص
+## الترخيص {#license}
 
 هذا المشروع مرخص بموجب ترخيص MIT - راجع ملف [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-service/blob/master/LICENSE) للحصول على التفاصيل

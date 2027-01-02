@@ -14,7 +14,7 @@ description: "Εκτελέστε τα Mocha tests ή τα Cucumber σενάρι�
 Η παράλληλη λειτουργία απαιτεί το πειραματικό capability `'wdio:experimentalBiDiCommands'`, το οποίο αλλάζει τον τρόπο υλοποίησης των element commands σε κάθε test, όχι μόνο στα παράλληλα. Δείτε [Αλλαγές συμπεριφοράς των BiDi element commands](#behavior-changes-of-the-bidi-element-commands).
 :::
 
-## Ενεργοποίηση της παράλληλης λειτουργίας
+## Ενεργοποίηση της παράλληλης λειτουργίας {#enable-parallel-mode}
 
 Χρειάζεστε:
 
@@ -26,7 +26,7 @@ description: "Εκτελέστε τα Mocha tests ή τα Cucumber σενάρι�
 
 Αν το session δεν χρησιμοποιεί BiDi ή λείπει το capability, το WebdriverIO καταγράφει μια προειδοποίηση και εκτελεί τα tests το ένα μετά το άλλο. Χωρίς `parallelMode`, τίποτα δεν αλλάζει.
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 Και τα δύο tests εκτελούνται ταυτόχρονα, το καθένα στο δικό του παράθυρο. Τα `browser.url()`, `$()` και `expect()` ενεργούν στο παράθυρο του test που τα καλεί.
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -86,7 +86,7 @@ export const config: WebdriverIO.Config = {
 
 Κάθε σενάριο ενός feature αρχείου εκτελείται στο δικό του παράθυρο. Τα profiles (`cucumberOpts.profiles`, `cucumberOpts.file`), τα specs με αριθμούς γραμμών (`--spec ./features/login.feature:5`) και οι επιλογές `tags`, `name`, `order`, `strict`, `dryRun`, `failFast`, `retry` και `retryTagFilter` λειτουργούν όπως σε μια σειριακή εκτέλεση. Τα features, τα σενάρια, τα steps και τα hooks αναφέρονται όπως σε μια σειριακή εκτέλεση, επίσης με `ignoreUndefinedDefinitions`, `failAmbiguousDefinitions`, `tagsInTitle` και `scenarioLevelReporter`.
 
-## Επιλογές
+## Επιλογές {#options}
 
 | Επιλογή | Τιμές | Προεπιλογή | Περιγραφή |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ export const config: WebdriverIO.Config = {
 
 Το `maxParallelContexts` ορίζει τον αριθμό των slots. Κάθε slot εκτελεί ένα test κάθε φορά, ανοίγει το παράθυρο για το επόμενο test του ενώ εκτελείται το τρέχον και κλείνει το προηγούμενο παράθυρο στο παρασκήνιο. Έτσι, έως 3 × `maxParallelContexts` παράθυρα, συν το πρώτο παράθυρο του session, μπορεί να είναι ανοιχτά για σύντομο χρονικό διάστημα: κάθε slot μπορεί να έχει ένα ενεργό, ένα προετοιμασμένο εκ των προτέρων και ένα παράθυρο που κλείνει. Η παράλληλη λειτουργία κλείνει μόνο τα παράθυρα που άνοιξε η ίδια.
 
-## Επιλογή μεταξύ `contexts` και `userContexts`
+## Επιλογή μεταξύ `contexts` και `userContexts` {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## Τι ανήκει σε κάθε test
+## Τι ανήκει σε κάθε test {#what-each-test-owns}
 
 Μέσα σε ένα παράλληλο test, τα παρακάτω commands ενεργούν στο δικό του παράθυρο του test:
 
@@ -148,9 +148,9 @@ await outside.$('h1').getText()
 
 Κάθε άλλο WebDriver Classic command προκαλεί επίσης σφάλμα. Επιτρέπονται μόνο τα `status`, `getTimeouts` και `getWindowHandles`. Αν ένα WebdriverIO command επιστρέψει σε WebDriver Classic στην παράλληλη λειτουργία χωρίς να έχετε καλέσει ένα Classic command, παρακαλούμε [αναφέρετέ το](https://github.com/webdriverio/webdriverio/issues/new/choose).
 
-## Hooks και timeouts
+## Hooks και timeouts {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - Τα `before()` και `after()` σε ένα spec αρχείο εκτελούνται **μία φορά ανά test**, όχι μία φορά ανά `describe`, επειδή κάθε test έχει το δικό του παράθυρο. Κάθε test εκτελεί τα `before`, `beforeEach`, το test, τα `afterEach` και `after` στο παράθυρό του. Τοποθετήστε τις ρυθμίσεις που πρέπει να εκτελούνται μία φορά ανά spec αρχείο στα `beforeSuite` / `afterSuite` hooks στο `wdio.conf.ts`. Αυτά εκτελούνται μία φορά, εκτός οποιουδήποτε παραθύρου test.
 - Επειδή κάθε test εκτελεί τα δικά του hooks, ένα hook που αποτυγχάνει επηρεάζει μόνο το δικό του test. Ένα `before()` ή `after()` που αποτυγχάνει αναφέρεται μία φορά για κάθε test, όχι μία φορά για το `describe`, επειδή η παράλληλη λειτουργία το εκτελεί μία φορά για κάθε test. Ένα `beforeEach()` ή `afterEach()` που αποτυγχάνει δεν σταματά τα άλλα tests του `describe`. Σε μια σειριακή εκτέλεση, το Mocha τα παραλείπει. Με το `failHookAffectedTests` (η προεπιλογή), το test που παραλείπει ένα αποτυχημένο `before()` ή `beforeEach()` αποτυγχάνει με το ίδιο κείμενο όπως σε μια σειριακή εκτέλεση. Μόνο ο τίτλος του hook μπορεί να διαφέρει: ένα αποτυχημένο `beforeEach()` αναφέρει το test του δικού του παραθύρου (`"before each" hook for "t2"`), ενώ μια σειριακή εκτέλεση αναφέρει το πρώτο test για όλα.
@@ -160,7 +160,7 @@ await outside.$('h1').getText()
 - Ένα σφάλμα που δεν το περιμένει (await) κανένα test (για παράδειγμα ένας timer που προκαλεί σφάλμα) κάνει να αποτύχει το test ή το hook του παραθύρου από το οποίο προέρχεται, και τα άλλα tests συνεχίζουν. Όπως σε μια σειριακή εκτέλεση, ένα unhandled rejection δεν προκαλεί αποτυχία ενός test, και με `mochaOpts.allowUncaught` το σφάλμα τερματίζει τον worker. Ένα σφάλμα που προκύπτει αφού έχει τελειώσει το test του, ενώ άλλα tests εκτελούνται ακόμα, κάνει την εκτέλεση να αποτύχει και καταγράφεται, αλλά κανένα test δεν το εμφανίζει (μια σειριακή εκτέλεση το εμφανίζει στο test που εκτελείται εκείνη τη στιγμή). Αφού κλείσει το τελευταίο παράθυρο, ένα τέτοιο σφάλμα τερματίζει τον worker, όπως σε μια σειριακή εκτέλεση. Το ίδιο ισχύει για ένα σφάλμα από έναν event emitter που δημιούργησε ο κώδικάς σας εκτός ενός test, και στο Node.js 22 για ένα σφάλμα από το `queueMicrotask()`, επειδή το παράθυρο του test δεν είναι γνωστό εκεί.
 - Τα `mochaOpts.dryRun`, `forbidPending` και `checkLeaks` δεν ισχύουν ακόμα στην παράλληλη λειτουργία: τα tests εκτελούνται, ένα pending test δεν αποτυγχάνει και μια global διαρροή δεν αναφέρεται.
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - Τα `BeforeAll` / `AfterAll` και τα `beforeFeature` / `afterFeature` hooks στο `wdio.conf.ts` εκτελούνται μία φορά ανά worker, όχι μία φορά ανά feature. Ένα `BeforeAll` / `AfterAll` αναφέρεται μία φορά, όταν ξεκινά και όταν τελειώνει: ένα `BeforeAll` ως hook του πρώτου feature, ένα `AfterAll` ως hook του τελευταίου feature, όπως σε μια σειριακή εκτέλεση. Τα `beforeFeature` / `afterFeature` λαμβάνουν το uri και το feature μόνο του πρώτου feature αρχείου, κάτι που έχει σημασία όταν ένας worker εκτελεί πολλά feature αρχεία, για παράδειγμα ομαδοποιημένα specs. Εκτελούνται εκτός του παραθύρου οποιουδήποτε σεναρίου, οπότε δεν πρέπει να χρησιμοποιούν commands που χρειάζονται παράθυρο.
 - Τα `Before` / `After`, `BeforeStep` / `AfterStep` και τα hooks σεναρίων και steps στο `wdio.conf.ts` εκτελούνται για κάθε σενάριο, στο παράθυρο αυτού του σεναρίου.
@@ -170,7 +170,7 @@ await outside.$('h1').getText()
 - Οι Cucumber formatters (`format`, `formatOptions`, `publish`) δεν εκτελούνται, οπότε δεν γράφουν κανένα αρχείο.
 - Ένα σφάλμα που δεν το περιμένει (await) κανένα step (για παράδειγμα ένας timer που προκαλεί σφάλμα ή ένα unhandled rejection) κάνει να αποτύχει το step ή το hook του παραθύρου από το οποίο προέρχεται, όπως σε μια σειριακή εκτέλεση, και τα άλλα σενάρια συνεχίζουν. Ένα σφάλμα που προκύπτει αφού έχει τελειώσει το σενάριό του, ενώ άλλα σενάρια εκτελούνται ακόμα, κάνει την εκτέλεση να αποτύχει και καταγράφεται, αλλά κανένα step δεν το εμφανίζει (μια σειριακή εκτέλεση το εμφανίζει στο step που εκτελείται εκείνη τη στιγμή). Το ίδιο ισχύει για ένα σφάλμα από έναν event emitter που δημιούργησε ο κώδικάς σας εκτός ενός σεναρίου, και στο Node.js 22 για ένα σφάλμα από το `queueMicrotask()`, επειδή το παράθυρο του σεναρίου δεν είναι γνωστό εκεί. Ένα σφάλμα σε `BeforeAll` / `AfterAll` κάνει να αποτύχει αυτό το hook, όπως σε μια σειριακή εκτέλεση.
 
-### Και τα δύο frameworks
+### Και τα δύο frameworks {#both-frameworks}
 
 Το παράθυρο ενός test κλείνει μόλις ολοκληρωθεί το test. Μην ξεκινάτε timers ή promises που συνεχίζουν να εκτελούνται μετά το τέλος του test.
 
@@ -186,7 +186,7 @@ await outside.$('h1').getText()
 
 Εκτελέστε τη σουίτα σας μία φορά με το capability και χωρίς `parallelMode` για να βρείτε tests που εξαρτώνται από τη Classic συμπεριφορά.
 
-## Reporters
+## Reporters {#reporters}
 
 Οι reporters που επεκτείνουν τον [`@wdio/reporter`](./CustomReporter.md) αναφέρουν τα παράλληλα tests κάτω από τη σωστή σουίτα και συνδέουν ένα command με το test του οποίου το browsing context το έστειλε.
 
@@ -202,39 +202,39 @@ await outside.$('h1').getText()
 
 Ένας custom reporter δεν πρέπει να υποθέτει ότι ένα test τελειώνει πριν ξεκινήσει το επόμενο. Δείτε [Reporters και παράλληλα tests](./CustomReporter.md#reporters-and-parallel-tests).
 
-## Cloud vendors
+## Cloud vendors {#cloud-vendors}
 
 Οι cloud vendors καταγράφουν ένα βίντεο, ένα σύνολο logs και μία κατάσταση test ανά browser session. Στην παράλληλη λειτουργία, πολλά tests μοιράζονται αυτό το session, οπότε το dashboard του vendor δεν μπορεί να διαχωρίσει το βίντεο, τα logs ή την κατάσταση pass/fail ανά test. Το `userContexts` χρειάζεται επίσης το grid του vendor να υποστηρίζει το `browser.createUserContext` (και το `browser.removeUserContext` με το Mocha). Η παράλληλη λειτουργία δεν έχει δοκιμαστεί ακόμα σε κανέναν cloud vendor.
 
 Συνιστούμε να αφήνετε την παράλληλη λειτουργία απενεργοποιημένη όταν εκτελείτε σε cloud vendor και να χρησιμοποιείτε το [`maxInstances`](./OrganizingTestSuites.md) για να εκτελείτε spec αρχεία παράλληλα. Για να την απενεργοποιήσετε, αφαιρέστε το `parallelMode` από τις επιλογές του framework. Αν αφαιρέσετε μόνο το `'wdio:experimentalBiDiCommands'`, τα tests εκτελούνται το ένα μετά το άλλο και κάθε εκτέλεση καταγράφει μια προειδοποίηση.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 Προσθέστε το `'wdio:experimentalBiDiCommands': true` στο capability. Χωρίς αυτό, τα tests εκτελούνται το ένα μετά το άλλο. Με το Cucumber, το μήνυμα είναι `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities`.
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 Το session χρησιμοποιεί WebDriver Classic. Αφαιρέστε το `'wdio:enforceWebDriverClassic': true` από το capability ή χρησιμοποιήστε έναν browser και driver με υποστήριξη WebDriver BiDi. Με το Cucumber, το μήνυμα είναι `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.`
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 Ο driver δεν μπορεί να δημιουργήσει user contexts. Χρησιμοποιήστε `parallelMode: 'contexts'` ή ενημερώστε τον browser και τον driver. Με το Cucumber, το μήνυμα είναι `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).`
 
-### `... is not supported inside parallel mode tests because ...` ή `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` ή `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 Το test κάλεσε ένα command από τα [Commands που προκαλούν σφάλμα στην παράλληλη λειτουργία](#commands-that-throw-in-parallel-mode). Χρησιμοποιήστε την εναλλακτική από τον πίνακα.
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 Αφαιρέστε το `mochaOpts.bail` ή το `mochaOpts.retries`, ή το `this.retries(n)` / `.retries(n)` του test που αναφέρει το σφάλμα, ή εκτελέστε το spec αρχείο χωρίς `parallelMode`. Για να επαναλάβετε ένα test στην παράλληλη λειτουργία, χρησιμοποιήστε τα [WebdriverIO retries](./Retry.md) (`it(title, fn, retries)`).
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 Το spec αρχείο έχει `before()` ή `after()` hooks. Εκτελούνται για κάθε test. Μεταφέρετε τις ρυθμίσεις που πρέπει να εκτελούνται μόνο μία φορά στα `beforeSuite` / `afterSuite` στο `wdio.conf.ts`.
 
-## Σχετικές σελίδες
+## Σχετικές σελίδες {#related-pages}
 
 - [Οργάνωση σουιτών tests](./OrganizingTestSuites.md): εκτέλεση spec αρχείων παράλληλα με `maxInstances`
 - [Sharding](./Sharding.md): διαχωρισμός της σουίτας σε πολλά μηχανήματα

@@ -9,11 +9,11 @@ Por favor, confira nossa [página OpenCollective](https://opencollective.com/web
 
 Obrigado a todos que irão ou já doaram dinheiro para a coletiva e, portanto, apoiaram o projeto e todos que contribuíram para ele. Isso realmente significa muito ❤️
 
-## Políticas de Despesas
+## Políticas de Despesas {#expense-policies}
 
 Queremos ser transparentes na forma como aceitamos despesas para a coletiva. Todos devem ser elegíveis para participar e enviar despesas para o desenvolvimento de certos recursos. Também queremos retribuir à comunidade, permitindo que reembolsemos despesas de eventos. Os seguintes tipos de despesas podem ser elegíveis para reembolso da coletiva:
 
-### Despesas de Eventos
+### Despesas de Eventos {#event-expenses}
 
 Se você organiza um evento que tem um palestrante falando sobre o uso do WebdriverIO e seus recursos, você pode gastar até __$100__. Os requisitos de reembolso para despesas de eventos incluem:
 
@@ -22,7 +22,7 @@ Se você organiza um evento que tem um palestrante falando sobre o uso do Webdri
 - Você deve usar os fundos para despesas qualificadas do evento, como comida, bebida, aluguel de sala ou equipamento.
 - Você deve enviar recibos com sua solicitação de reembolso.
 
-### Despesas de Desenvolvimento
+### Despesas de Desenvolvimento {#development-expenses}
 
 Se você fez trabalhos de desenvolvimento em qualquer um dos repositórios dentro da organização GitHub do WebdriverIO, você pode reembolsar até __$1000__ se os seguintes requisitos forem atendidos:
 
@@ -34,7 +34,7 @@ Se você fez trabalhos de desenvolvimento em qualquer um dos repositórios dentr
 - Você deve reivindicar um problema [`Expensable 💸`](https://github.com/webdriverio/webdriverio/labels/Expensable%20%F0%9F%92%B8) comentando no tópico do problema para garantir que ninguém mais esteja trabalhando no mesmo problema.
 - Qualquer pessoa que contribua para o WebdriverIO é elegível para reembolsar seu trabalho se os recursos implementados ou correções de bugs não forem objetivos de um trabalho comercial.
 
-### Despesas de Viagem
+### Despesas de Viagem {#travel-expenses}
 
 Se você é membro da [equipe do Comitê Diretor Técnico](https://github.com/webdriverio/webdriverio/blob/main/AUTHORS.md#tsc-technical-steering-committee), você é elegível para cobrir despesas de voos e acomodações em hotéis para viagens a conferências ou encontros como parte de um compromisso para falar sobre o WebdriverIO, não pago pelo próprio evento ou por uma empresa. Você pode gastar até $500. Os requisitos de reembolso para despesas de viagem incluem:
 

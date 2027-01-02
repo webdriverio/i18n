@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > A WebdriverIO reporter plugin to report results to Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 `wdio-reportportal-reporter` மற்றும் `wdio-reportportal-service` ஐ உங்கள் `package.json` இல் devDependency ஆக வைத்திருப்பதே எளிதான வழியாகும்.
 
@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 `WebdriverIO` ஐ எவ்வாறு நிறுவுவது என்பதற்கான வழிமுறைகளை [இங்கே](https://webdriver.io/docs/gettingstarted.html) காணலாம்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 உங்கள் wdio.conf.js கோப்பில் வெளியீட்டு அடைவை கட்டமைக்கவும்:
 
@@ -91,7 +91,7 @@ API முறைகளை பின்வருமாறு அணுகலா�
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### முறைகளின் விளக்கம்
+### முறைகளின் விளக்கம் {#methods-description}
 
 * `reporter.addAttribute({key, value})` – தற்போதைய சோதனைக்கு ஒரு பண்புக்கூறைச் சேர்க்கவும்.
   * `key` (*string*, optional) - பண்புக்கூறு விசை. இது வெற்று அல்லாத சரமாக இருக்க வேண்டும்.
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Report Portal UI இணைப்பை பெறுதல்
+## Report Portal UI இணைப்பை பெறுதல் {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## ஏற்கனவே உள்ள தொடக்கத்திற்கு சோதனையை அறிக்கை செய்தல்
+## ஏற்கனவே உள்ள தொடக்கத்திற்கு சோதனையை அறிக்கை செய்தல் {#reporting-test-to-existing-launch}
 
 நீங்கள் ஏற்கனவே உள்ள செயலில் உள்ள தொடக்கத்திற்கு சோதனையை அறிக்கை செய்ய விரும்பினால், அதை சுற்றுச்சூழல் மாறி `REPORT_PORTAL_LAUNCH_ID` மூலம் ரிப்போர்ட்டருக்கு அனுப்பலாம்
 அத்தகைய தொடக்கத்தை தொடங்குவது போலவே அதை முடிப்பதற்கும் நீங்கள் பொறுப்பாளி.
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## உரிமம்
+## உரிமம் {#license}
 
 இந்த திட்டம் MIT உரிமத்தின் கீழ் உரிமம் பெற்றுள்ளது - விவரங்களுக்கு [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) கோப்பைப் பார்க்கவும்

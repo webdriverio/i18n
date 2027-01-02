@@ -8,16 +8,16 @@ custom_edit_url: https://github.com/shashidharus/wdio-zafira-listener-service/ed
 > wdio-zafira-listener-service یک پکیج شخص ثالث است، برای اطلاعات بیشتر لطفا به [GitHub](https://github.com/shashidharus/wdio-zafira-listener-service) | [npm](https://www.npmjs.com/package/wdio-zafira-listener-service) مراجعه کنید
 یک سرویس سفارشی برای WDIO جهت گزارش آزمون‌ها به [داشبورد زفیرا](http://demo.qaprosoft.com/zafira/)
 
-## نحوه استفاده
-### نیازمندی‌ها
+## نحوه استفاده {#how-to-use}
+### نیازمندی‌ها {#requirements}
 
 - Node.js 10.x +
 
-### نصب
+### نصب {#install}
 
 - npm install wdio-zafira-listener-service
 
-### مثال پیکربندی wdio
+### مثال پیکربندی wdio {#example-wdio-config}
 
 ```
 const ZfService = require('wdio-zafira-listener-service')

@@ -10,7 +10,7 @@ description: "Poznaj wyniki i obrazy generowane przez metody save i check serwis
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Tę opcję można ustawić zarówno w [Opcjach serwisu](./service-options#enablelayouttesting), jak i na poziomie [Metody](./method-options).
 
@@ -35,7 +35,7 @@ export const config = {
 
 Obraz wynikowy dla [Opcji serwisu](./service-options#enablelayouttesting) jest taki sam jak dla [Metody](./method-options), zobacz poniżej.
 
-### Obraz wynikowy
+### Obraz wynikowy {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Wynik w konsoli
+### Wynik w konsoli {#console-output}
 
 Metody `save(Screen/Element/FullPageScreen)` po wykonaniu zwracają następujące informacje:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Obraz wynikowy
+### Obraz wynikowy {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Wynik w konsoli
+### Wynik w konsoli {#console-output-1}
 
 Domyślnie metody `check(Screen/Element/FullPageScreen)` zwracają jedynie procent niezgodności, np. `1.23`, ale gdy wtyczka ma ustawioną opcję `returnAllCompareData: true`, po wykonaniu metody zwracane są następujące informacje:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Obraz wynikowy
+### Obraz wynikowy {#image-output-2}
 
 :::info
 Poniższe obrazy pokazują jedynie różnice wykryte w wyniku uruchomienia poleceń check. Pokazano tylko różnice w przeglądarce, ale wynik dla Androida i iOS jest taki sam.
@@ -299,7 +299,7 @@ Tekst przycisku został zmieniony z `Get Started` na `Getting Started!` i wykryt
 
 </Tabs>
 
-## Block-Outs
+## Block-Outs {#block-outs}
 
 Poniżej znajdziesz przykładowy wynik zasłaniania obszarów (block-outs) dla Android NativeWebScreenshot oraz iOS, gdzie zasłonięty jest pasek stanu + pasek adresu oraz pasek narzędzi.
 

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 실패한 Selenium 테스트는 `NoSuchElementException`이나 시간 초과된 대기 같은 스택 트레이스를 제공하지만, 그 순간 페이지가 어떻게 보였는지, 어떤 요청이 실패했는지, 브라우저 콘솔에 무엇이 출력되었는지는 알려주지 않습니다. [WebdriverIO DevTools](/docs/devtools)는 JavaScript(Mocha, Jest, Cucumber 또는 일반 스크립트)와 Python(pytest 또는 일반 스크립트)으로 작성된 Selenium 테스트의 모든 WebDriver 명령에 대해 이 모든 정보를 기록합니다. **라이브 모드**를 사용하면 로컬 머신에서 실패한 테스트를 지켜보고, 각 단계를 검사하고, 다시 실행할 수 있습니다. **트레이스 모드**를 사용하면 CI에서 발생한 모든 실패를 재생 가능한 파일로 보관할 수 있습니다. 테스트를 다시 작성하거나 WebdriverIO로 전환할 필요가 없습니다.
 
-## pytest로 Python에서 실패한 Selenium 테스트 디버깅하기
+## pytest로 Python에서 실패한 Selenium 테스트 디버깅하기 {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Python 사용자는 npm 패키지 `@wdio/selenium-devtools`가 아닌 PyPI의 `selenium-devtools-py`를 설치합니다. 전체 과정은 세 개의 명령으로 이루어지며, 테스트 파일은 그대로 유지됩니다:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools`는 테스트가 실행되는 동안 대시보드를 엽니다. CI에서는 대신 `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure`를 추가하여 실패한 각 테스트의 재생 가능한 트레이스를 보관하세요. 각 단계의 자세한 내용은 아래 탭에서 **Python**을 선택하세요.
 
-## DevTools 설정하기
+## DevTools 설정하기 {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ def test_login(driver):
 </TabItem>
 </Tabs>
 
-## 로컬 머신에서 실패한 테스트 디버깅하기
+## 로컬 머신에서 실패한 테스트 디버깅하기 {#debug-a-failing-test-on-your-machine}
 
 실패하는 테스트를 실행합니다:
 
@@ -142,7 +142,7 @@ DevTools 대시보드가 새 브라우저 창에서 열리고 테스트가 실�
 
 JavaScript의 `node:assert`와 pytest의 일반 `assert`에서 나온 어설션은 예상값과 실제값을 담은 별도의 행으로 표시되므로, 잘못된 값이 해당 값을 읽은 명령 옆에 목록으로 나타납니다.
 
-## 로컬에서는 통과하지만 CI에서 실패하는 테스트 디버깅하기
+## 로컬에서는 통과하지만 CI에서 실패하는 테스트 디버깅하기 {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI에는 대시보드를 열 화면이 없으므로, 대신 트레이스를 기록하고 실패한 테스트만 보관합니다.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 트레이스는 기본적으로 비밀번호 필드와 `Authorization`, `Cookie`, `Set-Cookie` 헤더를 마스킹합니다. 트레이스를 공유하기 전에 API 토큰 같은 다른 값에 대해서는 [시크릿](/docs/devtools/dashboard#secret-redaction)을 추가하세요. JavaScript에서는 `secrets` 옵션을, pytest에서는 `--devtools-secret-env <NAME>`을 사용합니다.
 
-## 불안정한(flaky) 테스트 디버깅하기
+## 불안정한(flaky) 테스트 디버깅하기 {#debug-a-flaky-test}
 
 불안정한 테스트는 한 번 실행에서는 실패하고 다음 실행에서는 통과합니다. 두 로그를 나란히 읽기보다는 두 실행을 비교하세요.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## 코딩 에이전트에게 실패 전달하기
+## 코딩 에이전트에게 실패 전달하기 {#hand-a-failure-to-a-coding-agent}
 
 모든 트레이스에는 테스트 명령을 셀렉터, 값, 오류와 함께 요약한 Markdown 파일인 `transcript.md`가 포함되어 있습니다. 에이전트에게 실패한 테스트의 트레이스를 알려주고 먼저 `transcript.md`를 읽도록 요청하거나, 플레이어의 **Transcript** 탭에서 **Copy**를 클릭하여 트랜스크립트와 실패 오류를 채팅에 붙여 넣으세요.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). 어댑터가 대시보드 창을 열 Chrome을 찾지 못했습니다. 실행은 계속되므로, 출력된 URL을 아무 브라우저에서나 여세요.
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **하나의 테스트에 두 개의 행이 나타납니다.** `DevTools.startTest()`와 `DevTools.endTest()`는 일반 스크립트 전용입니다. Mocha, Jest 또는 Cucumber에서는 어댑터가 각 테스트의 시작과 끝을 이미 알고 있으므로, 해당 호출을 제거하세요.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): JavaScript와 Python의 모든 옵션, 그리고 Jest, Cucumber 및 일반 스크립트 설정.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): 트레이스에 포함되는 내용과 granularity 및 retention의 동작 방식.

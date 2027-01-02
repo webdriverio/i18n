@@ -14,7 +14,7 @@ WebdriverIO MCP 服务器原生支持在云端设备农场上运行浏览器和�
 
 这五家提供商共享相同的工作流程：设置凭据，可选地上传移动应用，然后使用提供商名称调用 `start_session`。各家的差异（例如隧道支持和报告标签）列在"提供商特定说明"中。对于其他任何 W3C WebDriver 端点，请参阅[外部提供商](#external-provider)。
 
-## 前提条件
+## 前提条件 {#prerequisites}
 
 在启动 MCP 服务器之前，将您的凭据设置为环境变量：
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [账户设置](https://testingbot.com/membership)              |
 | Digital.ai   | `DIGITALAI_CLOUD_URL`（主机）| `DIGITALAI_ACCESS_KEY`    | 您的 Digital.ai Testing 账户                               |
 
-## 浏览器自动化
+## 浏览器自动化 {#browser-automation}
 
 通过在 `start_session` 中设置 `provider`，即可在任意云服务提供商上运行浏览器会话：
 
@@ -95,7 +95,7 @@ start_session({
 
 所有提供商都支持以下 `browser` 值：`"chrome"`、`"firefox"`、`"edge"`、`"safari"`。如果省略 `os` / `osVersion`，提供商将使用合理的默认值（浏览器会话通常为最新的 Linux）。
 
-### 操作系统取值
+### 操作系统取值 {#operating-system-values}
 
 `os` 和 `osVersion` 会原样传递给提供商，因此请使用该提供商 API 和文档中使用的名称。这些值是提供商原生的，不会在不同提供商之间进行统一：
 
@@ -109,7 +109,7 @@ start_session({
 
 BrowserStack 将 `os` 和 `osVersion` 作为单独的 capability 发送。Sauce Labs、TestMu、TestingBot 和 Digital.ai 则用空格将两者连接为一个平台名称，因此 `macOS` 和 `15` 会变成 `macOS 15`。空的 `osVersion` 会被忽略。
 
-### Sauce Labs 区域
+### Sauce Labs 区域 {#sauce-labs-regions}
 
 Sauce Labs 支持多个数据中心区域。在 `start_session` 中设置 `region` 参数：
 
@@ -124,11 +124,11 @@ start_session({
 
 支持的值：`"us-west-1"`、`"eu-central-1"`（默认）、`"apac-southeast-1"`。
 
-## 移动应用自动化
+## 移动应用自动化 {#mobile-app-automation}
 
 移动端工作流程分为三个步骤，在所有提供商之间完全相同：
 
-### 步骤 1：上传您的应用
+### 步骤 1：上传您的应用 {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 对于 Sauce Labs，请添加 `region` 以匹配您的存储区域（默认为 `"eu-central-1"`）。
 
-### 步骤 2：列出可用应用
+### 步骤 2：列出可用应用 {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ list_apps({ provider: "digitalai" })
 
 BrowserStack 还支持 `organizationWide: true` 以列出组织内的所有上传。Sauce Labs 接受 `region` 参数。
 
-### 步骤 3：启动会话
+### 步骤 3：启动会话 {#step-3-start-the-session}
 
 使用 `upload_app` 返回的应用引用或 `customId`：
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## 本地隧道
+## 本地隧道 {#local-tunnel}
 
 BrowserStack、Sauce Labs、TestMu 和 TestingBot 支持本地隧道，使云端会话能够访问您机器上的服务器（localhost、预发布环境、内部服务）。Digital.ai 不支持隧道，并且在 `provider: "digitalai"` 或 `provider: "external"` 下 `tunnel` 不起作用。
 
 MCP 服务器使用一个**统一的 `tunnel` 参数**，在各提供商之间的工作方式完全相同：
 
-### 自动管理的隧道（推荐）
+### 自动管理的隧道（推荐） {#auto-managed-tunnel-recommended}
 
 MCP 服务器会自动启动和停止隧道：
 
@@ -239,7 +239,7 @@ start_session({
 
 关闭会话时，隧道会自动停止。
 
-### 外部隧道
+### 外部隧道 {#external-tunnel}
 
 如果您已经在单独的进程中运行隧道：
 
@@ -255,7 +255,7 @@ start_session({
 
 `"external"` 告诉 MCP 服务器隧道已在运行；它会设置相应的 capability 标志，但不会启动或停止任何进程。请将 `tunnelName` 设置为与正在运行的隧道一致。
 
-### 手动设置隧道
+### 手动设置隧道 {#manual-tunnel-setup}
 
 如果您更喜欢手动运行隧道，请从对应提供商和平台的 MCP 资源中读取设置说明。例如：
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 每个资源都会返回下载 URL、特定平台的命令以及守护进程说明。
 
-## 报告
+## 报告 {#reporting}
 
 为会话添加项目、构建和会话标签，以便在提供商的仪表板中显示。这在 BrowserStack、Sauce Labs、TestMu 和 TestingBot 之间的工作方式完全相同。Digital.ai 使用会话标签（未设置时使用项目标签）作为其测试名称；`build` 不会被发送。
 
@@ -290,28 +290,28 @@ start_session({
 - TestMu：[Automation 仪表板](https://automation.lambdatest.com)
 - TestingBot：[测试结果](https://testingbot.com/members)
 
-## 提供商特定说明
+## 提供商特定说明 {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - 浏览器会话：`os` 接受 `"Windows"` 或 `"OS X"`。Windows 版本：`"10"`、`"11"`。macOS 版本：`"Ventura"`、`"Sonoma"`、`"Sequoia"`。
 - 应用管理 API：在 `list_apps` 上使用 `organizationWide: true` 可列出团队的所有上传。
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **区域很重要。** 默认区域是 `eu-central-1`。如果您的账户位于其他区域，请在 `start_session`、`list_apps` 和 `upload_app` 上设置相应的 `region`。
 - 移动会话支持 `automationName`（`"XCUITest"` 或 `"UiAutomator2"`）；每个平台都有合理的默认值。
 - `SAUCE_REGION` 仅会更改 `wdio://saucelabs/local-binary` 返回的启动命令中的区域（默认 `eu-central-1`）。它不会为 `start_session` 设置区域；如需设置，请传入 `region`。
 - Sauce Connect 隧道通过 `saucelabs` npm 包自动管理。使用 `tunnel: true` 时无需外部二进制文件。
 
-### TestMu
+### TestMu {#testmu}
 
 - 在 `start_session`、`list_apps` 和 `upload_app` 中，提供商名称为 `"testmu"`。
 - 浏览器会话连接到 `hub.lambdatest.com`；移动会话连接到 `mobile-hub.lambdatest.com`；这是自动处理的。
 - 隧道通过 `@lambdatest/node-tunnel` npm 包自动管理。
 - 移动应用管理会通过单独的 API 调用分别获取 Android 和 iOS 应用，然后合并结果。
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - 在 `start_session`、`list_apps` 和 `upload_app` 中，提供商名称为 `"testingbot"`。
 - 浏览器和移动会话都通过 443 端口连接到 `hub.testingbot.com`（自动处理）。
@@ -320,7 +320,7 @@ start_session({
 - 没有区域参数 — TestingBot 的 hub 是全球性的。
 - 支持移动浏览器/模拟器模式：设置 `platform: "android"` 或 `"ios"`，并使用 `browser` 名称（例如 `"chrome"`）代替 `app`。
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **主机。** `DIGITALAI_CLOUD_URL` 是您的云主机。协议前缀、末尾的 `/wd/hub` 以及末尾的斜杠都会被去除，因此 `https://cloud.example.com` 和 `cloud.example.com` 都可以使用。会话通过 443 端口连接到 `https://<host>/wd/hub`。
 - **凭据。** 会话将 `DIGITALAI_ACCESS_KEY` 作为访问密钥 capability 发送。`list_apps` 和 `upload_app` 将其作为 Bearer 令牌发送。
@@ -352,7 +352,7 @@ start_session({
 })
 ```
 
-## External Provider
+## External Provider {#external-provider}
 
 `provider: "external"` 可在任意 W3C WebDriver 端点（例如 Selenium Grid 或独立驱动程序）上运行浏览器会话。服务器会连接到该端点并发送您的 `capabilities`。它不会启动、停止任何内容，也不会建立隧道。
 

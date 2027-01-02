@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-nuxt-service/edit
 
 تساعدك هذه الخدمة على تشغيل تطبيقك عند استخدام [Nuxt](https://nuxt.com/) كأداة بناء. تقوم تلقائيًا بتشغيل خادم Nuxt باستخدام ملف `nuxt.conf.js` الخاص بك قبل بدء الاختبار.
 
-## التثبيت
+## التثبيت {#installation}
 
 إذا كنت تبدأ مع WebdriverIO، يمكنك استخدام معالج التكوين لإعداد كل شيء:
 
@@ -23,7 +23,7 @@ npm init wdio@latest .
 npm install wdio-nuxt-service --save-dev
 ```
 
-## التكوين
+## التكوين {#configuration}
 
 لتمكين الخدمة، أضفها فقط إلى قائمة `services` في ملف `wdio.conf.js` الخاص بك، على سبيل المثال:
 
@@ -51,7 +51,7 @@ export const config = {
 };
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 إذا تم إعداد التكوين الخاص بك وفقًا لذلك، ستقوم الخدمة بتعيين خيار [`baseUrl`](https://webdriver.io/docs/configuration#baseurl) للإشارة إلى تطبيقك. يمكنك التنقل إليه عبر أمر [`url`](https://webdriver.io/docs/api/browser/url)، على سبيل المثال:
 
@@ -61,50 +61,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## الخيارات
+## الخيارات {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 الدليل الجذر للمشروع.
 
 النوع: `string`<br />
 الافتراضي: `process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 ملف البيئة الذي سيتم تحميله قبل بدء الخادم.
 
 النوع: `string`<br />
 الافتراضي: `.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 اسم المضيف لبدء الخادم عليه.
 
 النوع: `string`<br />
 الافتراضي: `localhost`
 
-### `port`
+### `port` {#port}
 
 المنفذ لبدء الخادم عليه.
 
 النوع: `number`<br />
 الافتراضي: `process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 قم بتعيينه على true إذا كان يجب بدء خادم الاختبار على https (يجب تكوين الشهادات في تكوين Nuxt).
 
 النوع: `boolean`<br />
 الافتراضي: `false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 شهادة SSL المراد استخدامها لبدء الخادم على https.
 
 النوع: `string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 مفتاح SSL المراد استخدامه لبدء الخادم على https.
 

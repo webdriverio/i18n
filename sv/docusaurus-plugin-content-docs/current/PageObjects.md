@@ -14,7 +14,7 @@ Det krävs inga ytterligare paket för att skapa page objects. Det visar sig att
 
 Målet med att använda page objects är att abstrahera bort all sidinformation från själva testerna. Helst bör du lagra alla selektorer eller specifika instruktioner som är unika för en viss sida i ett page object, så att du fortfarande kan köra ditt test efter att du har gjort om din sida helt.
 
-## Skapa ett Page Object
+## Skapa ett Page Object {#making-a-page-object}
 
 Först och främst behöver vi ett huvudsakligt page object som vi kallar `Page.js`. Det kommer att innehålla generella selektorer eller metoder som alla page objects ärver från.
 
@@ -37,7 +37,7 @@ Visst, webbläsaren kan bära sessionsinformation och kan därför visa olika si
 
 Låt oss börja testa den första sidan. I demonstrationssyfte använder vi webbplatsen [The Internet](http://the-internet.herokuapp.com) av [Elemental Selenium](http://elementalselenium.com) som försökskanin. Låt oss försöka bygga ett page object-exempel för [inloggningssidan](http://the-internet.herokuapp.com/login).
 
-## `Get`-a dina selektorer
+## `Get`-a dina selektorer {#get--ing-your-selectors}
 
 Det första steget är att skriva alla viktiga selektorer som krävs i vårt `login.page`-objekt som getter-funktioner:
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Att definiera selektorer i getter-funktioner kan se lite konstigt ut, men det är verkligen användbart. Dessa funktioner utvärderas _när du använder egenskapen_, inte när du skapar objektet. På så sätt begär du alltid elementet innan du utför en åtgärd på det.
 
-## Kedja kommandon
+## Kedja kommandon {#chaining-commands}
 
 WebdriverIO kommer internt ihåg det senaste resultatet av ett kommando. Om du kedjar ett elementkommando med ett åtgärdskommando hittar det elementet från det föregående kommandot och använder resultatet för att utföra åtgärden. Därmed kan du ta bort selektorn (första parametern) och kommandot ser så enkelt ut som:
 
@@ -89,7 +89,7 @@ eller
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Använda Page Objects i dina tester
+## Använda Page Objects i dina tester {#using-page-objects-in-your-tests}
 
 När du har definierat de nödvändiga elementen och metoderna för sidan kan du börja skriva testet för den. Allt du behöver göra för att använda page objectet är att `import`era (eller `require`) det. Det är allt!
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Strukturellt sett är det vettigt att separera spec-filer och page objects i olika kataloger. Dessutom kan du ge varje page object ändelsen: `.page.js`. Detta gör det tydligare att du importerar ett page object.
 
-## Page Objects som fixtures
+## Page Objects som fixtures {#page-objects-as-fixtures}
 
 Med [Vitest-ramverket](vitest-framework) kan du ge page objects till dina tester som [Vitest-fixtures](https://vitest.dev/guide/test-context.html#test-extend) i stället för att importera en delad instans. Varje test får då ett nytt page object, deklarerar i sin signatur vilka sidor det behöver och kan förlita sig på setup och teardown (öppna sidan, logga in, logga ut) som fixturen kör runt det. Mocha, Jasmine och Cucumber har inga fixtures, så fortsätt att använda exporterade instanser där.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Gå vidare
+## Gå vidare {#going-further}
 
 Detta är grundprincipen för hur man skriver page objects med WebdriverIO. Men du kan bygga upp mycket mer komplexa page object-strukturer än så här! Du kan till exempel ha specifika page objects för modaler, eller dela upp ett enormt page object i olika klasser (som var och en representerar en annan del av hela webbsidan) som ärver från huvudsidans page object. Mönstret ger verkligen många möjligheter att separera sidinformation från dina tester, vilket är viktigt för att hålla din testsvit strukturerad och tydlig när projektet och antalet tester växer.
 

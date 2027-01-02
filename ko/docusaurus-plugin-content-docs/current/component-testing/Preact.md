@@ -6,7 +6,7 @@ description: "preact 프리셋을 사용하여 Preact 프로젝트에 WebdriverI
 
 [Preact](https://preactjs.com/)는 동일한 최신 API를 제공하는 React의 빠른 3kB 대안입니다. WebdriverIO와 [브라우저 러너](/docs/runner#browser-runner)를 사용하면 실제 브라우저에서 Preact 컴포넌트를 직접 테스트할 수 있습니다.
 
-## 설정
+## 설정 {#setup}
 
 Preact 프로젝트에 WebdriverIO를 설정하려면 컴포넌트 테스트 문서의 [지침](/docs/component-testing#set-up)을 따르세요. 러너 옵션에서 프리셋으로 `preact`를 선택해야 합니다. 예:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## 테스트 작성
+## 테스트 작성 {#writing-tests}
 
 다음과 같은 Preact 컴포넌트가 있다고 가정해 보겠습니다:
 

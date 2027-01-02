@@ -37,7 +37,7 @@ export const config = {
 
 Aby jednocześnie uruchamiać również testy *wewnątrz* jednego pliku spec, każdy w osobnym oknie przeglądarki, zobacz [Testy równoległe w pliku spec](./ParallelTests.md).
 
-## Dziedziczenie z głównego pliku konfiguracyjnego
+## Dziedziczenie z głównego pliku konfiguracyjnego {#inherit-from-main-config-file}
 
 Jeśli uruchamiasz zestaw testów w wielu środowiskach (np. dev i integration), pomocne może być użycie wielu plików konfiguracyjnych, aby zachować porządek.
 
@@ -67,7 +67,7 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## Grupowanie specyfikacji testów w zestawy
+## Grupowanie specyfikacji testów w zestawy {#grouping-test-specs-in-suites}
 
 Możesz grupować specyfikacje testów w zestawy (suites) i uruchamiać pojedyncze, konkretne zestawy zamiast wszystkich.
 
@@ -105,7 +105,7 @@ Lub uruchomić kilka zestawów jednocześnie:
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## Grupowanie specyfikacji testów do uruchomienia sekwencyjnego
+## Grupowanie specyfikacji testów do uruchomienia sekwencyjnego {#grouping-test-specs-to-run-sequentially}
 
 Jak opisano powyżej, współbieżne uruchamianie testów ma swoje zalety. Istnieją jednak przypadki, w których korzystne byłoby zgrupowanie testów tak, aby uruchamiały się sekwencyjnie w jednej instancji. Przykładami są głównie sytuacje z dużym kosztem przygotowania, np. transpilacja kodu lub tworzenie instancji w chmurze, ale istnieją też zaawansowane modele użycia, które korzystają z tej możliwości.
 
@@ -156,7 +156,7 @@ Spowoduje to uruchomienie plików pasujących do powyższego wzorca w następuj�
   ]
 ```
 
-## Uruchamianie wybranych testów
+## Uruchamianie wybranych testów {#run-selected-tests}
 
 W niektórych przypadkach możesz chcieć wykonać tylko jeden test (lub podzbiór testów) ze swoich zestawów.
 
@@ -188,7 +188,7 @@ Ta funkcja pomoże Ci osiągnąć ten sam cel.
 
 Gdy podana jest opcja `--spec`, nadpisze ona wszelkie wzorce zdefiniowane w `specs` w konfiguracji lub w `wdio:specs` w capability.
 
-## Wykluczanie wybranych testów
+## Wykluczanie wybranych testów {#exclude-selected-tests}
 
 Jeśli musisz wykluczyć konkretne pliki spec z uruchomienia, możesz użyć parametru `--exclude` (Mocha, Jasmine) lub feature (Cucumber).
 
@@ -220,7 +220,7 @@ Aby wykluczyć wszystkie specyfikacje zawierające słowo „dialog” w nazwie 
 wdio wdio.conf.js --exclude dialog
 ```
 
-### Wykluczanie całego zestawu
+### Wykluczanie całego zestawu {#exclude-an-entire-suite}
 
 Możesz również wykluczyć cały zestaw po nazwie. Jeśli wartość wykluczenia pasuje do nazwy zestawu zdefiniowanego w konfiguracji i nie wygląda na ścieżkę pliku, cały zestaw zostanie pominięty:
 
@@ -244,7 +244,7 @@ Jeśli podasz jednocześnie `--suite X` i `--exclude X`, wykluczenie ma pierwsze
 
 Gdy podana jest opcja `--exclude`, zastępuje ona wzorce z `exclude` w konfiguracji. `wdio:exclude` w capability nadal obowiązuje.
 
-## Uruchamianie zestawów i specyfikacji testów
+## Uruchamianie zestawów i specyfikacji testów {#run-suites-and-test-specs}
 
 Uruchom cały zestaw wraz z pojedynczymi specyfikacjami.
 
@@ -252,7 +252,7 @@ Uruchom cały zestaw wraz z pojedynczymi specyfikacjami.
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## Uruchamianie wielu konkretnych specyfikacji testów
+## Uruchamianie wielu konkretnych specyfikacji testów {#run-multiple-specific-test-specs}
 
 Czasami konieczne jest — w kontekście ciągłej integracji i nie tylko — określenie wielu zestawów specyfikacji do uruchomienia. Narzędzie wiersza poleceń `wdio` w WebdriverIO akceptuje nazwy plików przekazane przez potok (z `find`, `grep` lub innych).
 
@@ -264,7 +264,7 @@ grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 
 _**Uwaga:** To_ nie _nadpisze flagi `--spec` służącej do uruchamiania pojedynczej specyfikacji._
 
-## Uruchamianie konkretnych testów za pomocą MochaOpts
+## Uruchamianie konkretnych testów za pomocą MochaOpts {#running-specific-tests-with-mochaopts}
 
 Możesz również filtrować, które konkretne `suite|describe` i/lub `it|test` chcesz uruchomić, przekazując argument specyficzny dla Mocha: `--mochaOpts.grep` do CLI wdio.
 
@@ -275,7 +275,7 @@ wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 
 _**Uwaga:** Mocha przefiltruje testy po utworzeniu instancji przez test runner WDIO, więc możesz zobaczyć uruchamianie kilku instancji, które w rzeczywistości nie zostaną wykonane._
 
-## Wykluczanie konkretnych testów za pomocą MochaOpts
+## Wykluczanie konkretnych testów za pomocą MochaOpts {#exclude-specific-tests-with-mochaopts}
 
 Możesz również filtrować, które konkretne `suite|describe` i/lub `it|test` chcesz wykluczyć, przekazując argument specyficzny dla Mocha: `--mochaOpts.invert` do CLI wdio. `--mochaOpts.invert` działa odwrotnie do `--mochaOpts.grep`
 
@@ -286,7 +286,7 @@ wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|rege
 
 _**Uwaga:** Mocha przefiltruje testy po utworzeniu instancji przez test runner WDIO, więc możesz zobaczyć uruchamianie kilku instancji, które w rzeczywistości nie zostaną wykonane._
 
-## Zatrzymanie testowania po niepowodzeniu
+## Zatrzymanie testowania po niepowodzeniu {#stop-testing-after-failure}
 
 Za pomocą opcji `bail` możesz nakazać WebdriverIO zatrzymanie testowania po niepowodzeniu dowolnego testu.
 
@@ -295,7 +295,7 @@ Jest to pomocne przy dużych zestawach testów, gdy już wiesz, że build się n
 Opcja `bail` oczekuje liczby, która określa, ile niepowodzeń testów może wystąpić, zanim WebDriver zatrzyma całe uruchomienie testów. Domyślna wartość to `0`, co oznacza, że zawsze uruchamiane są wszystkie znalezione specyfikacje testów.
 
 Więcej informacji o konfiguracji bail znajdziesz na [stronie opcji](configuration).
-## Hierarchia opcji uruchamiania
+## Hierarchia opcji uruchamiania {#run-options-hierarchy}
 
 Przy deklarowaniu, które specyfikacje mają zostać uruchomione, istnieje pewna hierarchia określająca, który wzorzec ma pierwszeństwo. Obecnie działa to następująco, od najwyższego do najniższego priorytetu:
 
@@ -304,7 +304,7 @@ Przy deklarowaniu, które specyfikacje mają zostać uruchomione, istnieje pewna
 
 Jeśli podany jest tylko parametr konfiguracji, zostanie on użyty dla wszystkich capabilities. Jeśli jednak wzorzec zostanie zdefiniowany na poziomie capability, zostanie użyty zamiast wzorca z konfiguracji. Wreszcie, każdy wzorzec spec zdefiniowany w wierszu poleceń nadpisze wszystkie inne podane wzorce.
 
-### Używanie wzorców spec zdefiniowanych w capability
+### Używanie wzorców spec zdefiniowanych w capability {#using-capability-defined-spec-patterns}
 
 Gdy zdefiniujesz wzorzec spec na poziomie capability, nadpisze on wszelkie wzorce zdefiniowane na poziomie konfiguracji. Jest to przydatne, gdy trzeba rozdzielić testy na podstawie różnych capabilities urządzeń. W takich przypadkach bardziej przydatne jest użycie ogólnego wzorca spec na poziomie konfiguracji i bardziej szczegółowych wzorców na poziomie capability.
 

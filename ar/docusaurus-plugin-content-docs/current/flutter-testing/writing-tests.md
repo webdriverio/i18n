@@ -6,7 +6,7 @@ description: "اكتب اختبارات WebdriverIO لتطبيقات Flutter م�
 
 يتناول هذا القسم البنية العملية لإنشاء سيناريوهات الاختبار الآلية، وكيفية التفاعل مباشرةً مع شجرة المكونات الداخلية لـ Flutter باستخدام WebdriverIO.
 
-### لماذا يُعد تبديل السياق ضروريًا؟
+### لماذا يُعد تبديل السياق ضروريًا؟ {#why-is-context-switching-necessary}
 
 عند بدء جلسة أتمتة باستخدام Appium، يبدأ برنامج التشغيل (driver) التنفيذ بتعيين السياق الأصلي لنظام التشغيل، والمعروف باسم `NATIVE_APP`. لا يمكن لهذا السياق أن يرى سوى الغلاف الأصلي المحيط بالتطبيق (مثل شريط حالة النظام أو مربعات الحوار الأصلية في Android/iOS).
 
@@ -16,13 +16,13 @@ description: "اكتب اختبارات WebdriverIO لتطبيقات Flutter م�
 من أفضل الممارسات الموصى بها تضمين `await driver.switchContext('FLUTTER')` في خطاف `beforeEach` في كل ملف اختبار. يضمن ذلك أن يبدأ كل اختبار تنفيذه في سياق `FLUTTER`، مما يتجنب عدم الاستقرار أو تسرب الحالة إذا قام اختبار سابق بالتبديل إلى `NATIVE_APP` (على سبيل المثال، للتعامل مع مربعات حوار أذونات نظام التشغيل) أو إذا أعادت جلسة ما تعيين السياق النشط.
 :::
 
-### لماذا تُعد `appium-flutter-finder` ضرورية؟
+### لماذا تُعد `appium-flutter-finder` ضرورية؟ {#why-is-appium-flutter-finder-necessary}
 
 صُممت محددات WebdriverIO التقليدية، مثل `$('~selector')` أو `$('#id')`، لتحديد موقع العناصر باستخدام استراتيجيات مخصصة لواجهات الويب أو الواجهات الأصلية للأجهزة المحمولة (مثل معرّفات الموارد أو XPath).
 
 يدير Flutter عناصره الداخلية الخاصة ويستخدم أساليب بحث خاصة به (مثل `byValueKey` و`byText` و`byType`). وتُعد مكتبة `appium-flutter-finder` مطلوبة لأنها تعمل كمترجم: فهي تعرض استراتيجيات تحديد المواقع الخاصة بـ Flutter بتنسيق متسلسل (Base64/JSON) يمكن لـ `appium-flutter-driver` تفسيره وتنفيذه داخل آلة Dart الافتراضية (VM).
 
-### أمثلة عملية على الاختبارات
+### أمثلة عملية على الاختبارات {#practical-test-examples}
 
 نوثّق هنا سيناريوهات شائعة تستخدم `appium-flutter-finder` لتحديد موقع عناصر الواجهة، إلى جانب أوامر الامتداد المباشرة التي تُنفَّذ عبر `driver.execute('flutter:<command>')`.
 
@@ -36,7 +36,7 @@ description: "اكتب اختبارات WebdriverIO لتطبيقات Flutter م�
 للاطلاع على القائمة الكاملة للأوامر المتاحة ومعاملاتها وأنواع القيم المُرجعة، راجع [توثيق أوامر Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands)، و[الشيفرة المصدرية لـ Node.js Finder](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs)، و[appium-flutter-finder على npm](https://www.npmjs.com/package/appium-flutter-finder).
 :::
 
-### المثال أ — تفاعل بسيط (تدفق العداد)
+### المثال أ — تفاعل بسيط (تدفق العداد) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### المثال ب — تنقل مستقر (تجنب انتهاء المهلة)
+### المثال ب — تنقل مستقر (تجنب انتهاء المهلة) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### المثال ج — تبديل السياقات (مربعات حوار نظام التشغيل الأصلية والأذونات)
+### المثال ج — تبديل السياقات (مربعات حوار نظام التشغيل الأصلية والأذونات) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## تدفق البناء والتنفيذ
+## تدفق البناء والتنفيذ {#build-and-execution-flow}
 
 لضمان أن تكون أحدث تغييرات شيفرة Dart والمفاتيح (Keys) مرئية للاختبارات، اتبع دائمًا الخطوات التالية:
 

@@ -28,7 +28,7 @@ REPLは、WebdriverIOの設定ファイルのcapabilitiesを使用して実行�
 
 設定ファイルがcapabilitiesオブジェクトを使用している場合は、設定ファイルへのパスを渡すだけです。capabilityのリストまたはmulti-remoteの場合は、位置引数を使用して、リストまたはmulti-remoteのどのcapabilityを使用するかを指定します。注：リストの場合、インデックスは0から始まります。
 
-### 例
+### 例 {#example}
 
 capability配列を使用したWebdriverIO：
 
@@ -137,7 +137,7 @@ wdio repl ios -v 11.3 -d 'iPhone 7' -u 123432abc
 
 REPLセッションでは、利用可能な任意のオプション（`wdio repl --help`を参照）を適用できます。
 
-### `wdio session`にアタッチする
+### `wdio session`にアタッチする {#attach-to-a-wdio-session}
 
 `wdio repl --session <name>`（エイリアス`-s`）はブラウザを起動しません。[`wdio session`](/docs/session)ですでに開かれているセッションにREPLをアタッチし、デタッチしてもそのセッションは実行されたままになります。テスト実行の一時停止については、[セッションを使用したテストのデバッグ](/docs/session/debug)で説明しています：
 

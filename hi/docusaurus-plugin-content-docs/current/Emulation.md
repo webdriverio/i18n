@@ -23,7 +23,7 @@ WebdriverIO के साथ आप [`emulate`](/docs/api/browser/emulate) क�
 
 `emulate` एक फ़ंक्शन लौटाता है जो उस स्कोप को साफ़ करता है। [`browser.restore()`](/docs/api/browser/restore) सभी सक्रिय स्कोप्स को, या आपके द्वारा सूचीबद्ध स्कोप्स को साफ़ करता है।
 
-## Geolocation
+## Geolocation {#geolocation}
 
 ब्राउज़र की geolocation को किसी विशिष्ट क्षेत्र में बदलें, उदाहरण के लिए:
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // आउटपुट: "https://www.google.c
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Color Scheme और अन्य media features
+## Color Scheme और अन्य media features {#color-scheme-and-other-media-features}
 
 `prefers-color-scheme` media feature को बदलें:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` एक अलग कमांड है। यह forced-colors थीम (`'light'` या `'dark'`) सेट करता है, न कि `forced-colors` media feature को। वह media feature `media` पर `forcedColors: 'none' | 'active'` के रूप में ही रहता है।
 
-## User Agent
+## User Agent {#user-agent}
 
 ब्राउज़र का user agent इस प्रकार बदलें:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 यह ब्राउज़र का user-agent ओवरराइड है। यह कोई पैच की गई `navigator.userAgent` प्रॉपर्टी नहीं है। ब्राउज़र वेंडर्स धीरे-धीरे User Agent को deprecate कर रहे हैं।
 
-## Online स्थिति
+## Online स्थिति {#online-state}
 
 ब्राउज़िंग कॉन्टेक्स्ट को ऑफ़लाइन करें:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false`, `{ type: 'offline' }` के साथ `emulation.setNetworkConditions` भेजता है। Fetch, WebSocket और WebTransport विफल हो जाते हैं, और [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) भी उसी के अनुसार बदलता है। `true`, और स्कोप को restore करना, इस स्थिति को साफ़ करता है। Throughput और latency [`throttleNetwork`](/docs/api/browser/throttleNetwork) पर ही रहते हैं। BiDi network conditions केवल offline को सपोर्ट करती हैं।
 
-## Locale, timezone और touch
+## Locale, timezone और touch {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` एक BCP 47 टैग है। `timezone` एक IANA नाम या `+02:00` जैसा ऑफ़सेट है। `touch`, `maxTouchPoints` है और यह `>= 1` का एक पूर्णांक होना चाहिए। `touch` को restore करने से ओवरराइड साफ़ हो जाता है। यह `0` सेट नहीं कर सकता।
 
-## Screen, orientation और layout
+## Screen, orientation और layout {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` केवल `true` स्वीकार करता है। spec मान `true | null` है, इसलिए कोई `false` नहीं है। Restore इसे साफ़ करता है। `textLayout` केवल `'mobile'` स्वीकार करता है। `scripting` को केवल अक्षम किया जा सकता है। spec scripting को ज़बरदस्ती चालू नहीं कर सकता। `scrollbar`, `'classic'` या `'overlay'` है।
 
-## Clock
+## Clock {#clock}
 
 आप [`emulate`](/docs/emulation) कमांड का उपयोग करके ब्राउज़र की सिस्टम क्लॉक को संशोधित कर सकते हैं। यह समय से संबंधित नेटिव ग्लोबल फ़ंक्शंस को ओवरराइड करता है, जिससे उन्हें `clock.tick()` या प्राप्त clock ऑब्जेक्ट के माध्यम से सिंक्रोनस रूप से नियंत्रित किया जा सकता है। इसमें निम्नलिखित का नियंत्रण शामिल है:
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 क्लॉक unix epoch (timestamp 0) से शुरू होती है। इसका अर्थ है कि जब आप अपने एप्लिकेशन में new Date बनाते हैं, तो उसका समय 1 जनवरी, 1970 होगा, यदि आप `emulate` कमांड को कोई अन्य विकल्प पास नहीं करते हैं।
 
-##### उदाहरण
+##### उदाहरण {#example}
 
 `browser.emulate('clock', { ... })` को कॉल करने पर यह वर्तमान पेज के साथ-साथ आगे के सभी पेजों के लिए ग्लोबल फ़ंक्शंस को तुरंत ओवरराइट कर देगा, उदाहरण के लिए:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Device
+## Device {#device}
 
 `emulate` कमांड किसी विशेष मोबाइल या डेस्कटॉप डिवाइस को एम्युलेट करने का भी समर्थन करती है। इसका उपयोग किसी भी स्थिति में मोबाइल टेस्टिंग के लिए नहीं किया जाना चाहिए, क्योंकि डेस्कटॉप ब्राउज़र इंजन मोबाइल इंजनों से भिन्न होते हैं। इसका उपयोग केवल तभी किया जाना चाहिए जब आपका एप्लिकेशन छोटे viewport आकारों के लिए कोई विशिष्ट व्यवहार प्रदान करता हो।
 

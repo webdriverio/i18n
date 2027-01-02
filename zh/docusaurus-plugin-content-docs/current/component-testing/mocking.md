@@ -6,7 +6,7 @@ description: "在浏览器运行器组件测试中，使用 @wdio/browser-runner
 
 在编写测试时，迟早你会需要为某个内部或外部服务创建一个"假"版本。这通常被称为模拟（mocking）。WebdriverIO 提供了一些实用函数来帮助你。你可以通过 `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` 来使用它们。有关可用模拟工具的更多信息，请参阅 [API 文档](/docs/api/modules#wdiobrowser-runner)。
 
-## 函数
+## 函数 {#functions}
 
 为了验证某些函数处理程序是否在组件测试中被调用，`@wdio/browser-runner` 模块导出了一些模拟原语，你可以用它们来测试这些函数是否已被调用。你可以通过以下方式导入这些方法：
 
@@ -100,13 +100,13 @@ WebdriverIO 在这里只是重新导出了 [`@vitest/spy`](https://www.npmjs.com
 
 当然，你也可以安装并导入任何其他间谍框架，例如 [SinonJS](https://sinonjs.org/)，只要它支持浏览器环境即可。
 
-## 模块
+## 模块 {#modules}
 
 模拟本地模块或观察在其他代码中调用的第三方库，使你能够测试参数、输出，甚至重新声明其实现。
 
 模拟函数有两种方式：一种是创建一个在测试代码中使用的模拟函数，另一种是编写手动模拟来覆盖模块依赖。
 
-### 模拟文件导入
+### 模拟文件导入 {#mocking-file-imports}
 
 假设我们的组件从一个文件中导入了一个实用方法来处理点击事件。
 
@@ -155,7 +155,7 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### 模拟依赖
+### 模拟依赖 {#mocking-dependencies}
 
 假设我们有一个从 API 获取用户的类。该类使用 [`axios`](https://github.com/axios/axios) 调用 API，然后返回包含所有用户的 data 属性：
 
@@ -205,7 +205,7 @@ describe('User API', () => {
 })
 ```
 
-## 部分模拟
+## 部分模拟 {#partials}
 
 可以只模拟模块的一部分，而模块的其余部分保留其实际实现：
 
@@ -244,7 +244,7 @@ describe('partial mock', () => {
 })
 ```
 
-## 手动模拟
+## 手动模拟 {#manual-mocks}
 
 手动模拟是通过在 `__mocks__/` 子目录（另请参阅 `automockDir` 选项）中编写模块来定义的。如果你要模拟的模块是一个 Node 模块（例如 `lodash`），则模拟文件应放在 `__mocks__` 目录中，并会被自动模拟。无需显式调用 `mock('module_name')`。
 
@@ -270,7 +270,7 @@ import { unmock } from '@wdio/browser-runner'
 unmock('lodash')
 ```
 
-## 提升
+## 提升 {#hoisting}
 
 为了让模拟在浏览器中正常工作，WebdriverIO 会重写测试文件，并将模拟调用提升到所有其他代码之上（另请参阅[这篇博客文章](https://www.coolcomputerclub.com/posts/jest-hoist-await/)，了解 Jest 中的提升问题）。这限制了你向模拟解析器传入变量的方式，例如：
 
@@ -304,7 +304,7 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## 请求
+## 请求 {#requests}
 
 如果你想模拟浏览器请求，例如 API 调用，请前往[请求模拟和间谍](/docs/mocksandspies)部分。
 

@@ -6,7 +6,7 @@ description: "Collectez la couverture de code pour les tests de composants avec 
 
 Le browser runner de WebdriverIO prend en charge les rapports de couverture de code à l'aide d'[`istanbul`](https://istanbul.js.org/). Le testrunner instrumentera automatiquement votre code à l'aide de Vite et capturera la couverture de code pour vous.
 
-## Comment ça fonctionne
+## Comment ça fonctionne {#how-it-works}
 
 Le `@wdio/browser-runner` utilise Vite pour servir votre application. Lorsque vous activez la couverture, il ajoute un plugin au serveur Vite qui tente d'instrumenter votre code source à la volée au fur et à mesure qu'il est demandé par le navigateur.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## Configuration
+## Configuration {#setup}
 
 Afin d'activer les rapports de couverture de code, activez-les via la configuration du browser runner de WebdriverIO, par exemple :
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## Ignorer du code
+## Ignorer du code {#ignoring-code}
 
 Il se peut que vous souhaitiez exclure délibérément certaines sections de votre base de code du suivi de couverture. Pour ce faire, vous pouvez utiliser les indications d'analyse suivantes :
 

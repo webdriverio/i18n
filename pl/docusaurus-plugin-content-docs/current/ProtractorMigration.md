@@ -8,7 +8,7 @@ Ten samouczek jest przeznaczony dla osób, które używają Protractora i chcą 
 
 Chociaż chcielibyśmy mieć w pełni zautomatyzowany proces, rzeczywistość wygląda inaczej. Każdy ma inną konfigurację i używa Protractora na różne sposoby. Każdy krok należy traktować raczej jako wskazówkę, a nie jako instrukcję krok po kroku. Jeśli masz problemy z migracją, nie wahaj się [skontaktować z nami](https://github.com/webdriverio/codemod/discussions/new).
 
-## Konfiguracja
+## Konfiguracja {#setup}
 
 API Protractora i WebdriverIO jest w rzeczywistości bardzo podobne, do tego stopnia, że większość poleceń można przepisać w sposób zautomatyzowany za pomocą [codemoda](https://github.com/webdriverio/codemod).
 
@@ -18,11 +18,11 @@ Aby zainstalować codemod, uruchom:
 npm install jscodeshift @wdio/codemod
 ```
 
-## Strategia
+## Strategia {#strategy}
 
 Istnieje wiele strategii migracji. W zależności od wielkości zespołu, liczby plików testowych i pilności migracji możesz spróbować przekształcić wszystkie testy naraz lub plik po pliku. Biorąc pod uwagę, że Protractor będzie nadal utrzymywany do wersji 15 Angulara (koniec 2022 roku), wciąż masz wystarczająco dużo czasu. Możesz jednocześnie uruchamiać testy Protractora i WebdriverIO oraz zacząć pisać nowe testy w WebdriverIO. W zależności od budżetu czasowego możesz następnie zacząć od migracji najważniejszych przypadków testowych i stopniowo przechodzić do testów, które być może nawet możesz usunąć.
 
-## Najpierw plik konfiguracyjny
+## Najpierw plik konfiguracyjny {#first-the-config-file}
 
 Po zainstalowaniu codemoda możemy zacząć przekształcać pierwszy plik. Najpierw zapoznaj się z [opcjami konfiguracyjnymi WebdriverIO](configuration). Pliki konfiguracyjne mogą stać się bardzo złożone i warto przenieść tylko najważniejsze części, a resztę dodawać w miarę migracji testów, które wymagają określonych opcji.
 
@@ -38,7 +38,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/protractor ./conf.ts
 
 :::
 
-## Instalacja zależności WebdriverIO
+## Instalacja zależności WebdriverIO {#install-webdriverio-dependencies}
 
 Kolejnym krokiem jest skonfigurowanie minimalnej konfiguracji WebdriverIO, którą będziemy rozbudowywać w miarę migracji z jednego frameworka do drugiego. Najpierw instalujemy WebdriverIO CLI za pomocą:
 
@@ -64,13 +64,13 @@ Nawet jeśli wcześniej używałeś Protractora z Jasmine, Mocha zapewnia lepsze
 
 Po krótkim kwestionariuszu kreator zainstaluje wszystkie niezbędne pakiety i zapisze je w twoim pliku `package.json`.
 
-## Migracja pliku konfiguracyjnego
+## Migracja pliku konfiguracyjnego {#migrate-configuration-file}
 
 Gdy mamy już przekształcony plik `conf.ts` i nowy plik `wdio.conf.ts`, nadszedł czas na przeniesienie konfiguracji z jednego pliku do drugiego. Upewnij się, że przenosisz tylko kod niezbędny do uruchomienia wszystkich testów. W naszym przypadku przenosimy funkcję hooka i timeout frameworka.
 
 Od teraz będziemy kontynuować wyłącznie z plikiem `wdio.conf.ts`, dlatego nie będą już potrzebne żadne zmiany w oryginalnej konfiguracji Protractora. Możemy je cofnąć, aby oba frameworki mogły działać obok siebie, a my mogli przenosić jeden plik na raz.
 
-## Migracja pliku testowego
+## Migracja pliku testowego {#migrate-test-file}
 
 Jesteśmy gotowi do przeniesienia pierwszego pliku testowego. Aby zacząć od czegoś prostego, wybierzmy plik, który nie ma wielu zależności od pakietów zewnętrznych ani innych plików, takich jak PageObjects. W naszym przykładzie pierwszym plikiem do migracji jest `first-test.spec.ts`. Najpierw utwórz katalog, w którym nowa konfiguracja WebdriverIO oczekuje plików, a następnie przenieś go tam:
 
@@ -93,7 +93,7 @@ npx wdio run wdio.conf.ts
 
 Gratulacje 🥳 właśnie przeprowadziłeś migrację pierwszego pliku!
 
-## Kolejne kroki
+## Kolejne kroki {#next-steps}
 
 Od tego momentu kontynuujesz przekształcanie test po teście i page object po page object. Istnieje możliwość, że codemod nie poradzi sobie z niektórymi plikami i zwróci błąd taki jak:
 
@@ -110,6 +110,6 @@ The command "submit" is not supported in WebdriverIO. We advise to use the click
 
 Dla niektórych poleceń Protractora po prostu nie ma zamienników w WebdriverIO. W takim przypadku codemod podpowie ci, jak przeprowadzić refaktoryzację. Jeśli zbyt często napotykasz takie komunikaty o błędach, śmiało [zgłoś problem](https://github.com/webdriverio/codemod/issues/new) i poproś o dodanie określonej transformacji. Chociaż codemod przekształca już większość API Protractora, wciąż jest wiele miejsca na ulepszenia.
 
-## Podsumowanie
+## Podsumowanie {#conclusion}
 
 Mamy nadzieję, że ten samouczek choć trochę przeprowadzi cię przez proces migracji do WebdriverIO. Społeczność nieustannie ulepsza codemod, testując go z różnymi zespołami w różnych organizacjach. Nie wahaj się [zgłosić problemu](https://github.com/webdriverio/codemod/issues/new), jeśli masz uwagi, lub [rozpocząć dyskusję](https://github.com/webdriverio/codemod/discussions/new), jeśli napotkasz trudności podczas procesu migracji.

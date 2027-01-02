@@ -6,7 +6,7 @@ description: "Richten Sie den WebdriverIO Browser-Runner für Stencil-Komponente
 
 [Stencil](https://stenciljs.com/) ist eine Bibliothek zum Erstellen wiederverwendbarer, skalierbarer Komponentenbibliotheken. Sie können Stencil-Komponenten direkt in einem echten Browser mit WebdriverIO und dessen [Browser-Runner](/docs/runner#browser-runner) testen.
 
-## Einrichtung
+## Einrichtung {#setup}
 
 Um WebdriverIO in Ihrem Stencil-Projekt einzurichten, folgen Sie den [Anweisungen](/docs/component-testing#set-up) in unserer Dokumentation zum Komponententesten. Stellen Sie sicher, dass Sie `stencil` als Preset in Ihren Runner-Optionen auswählen, z. B.:
 
@@ -33,7 +33,7 @@ Sie können die Tests dann starten, indem Sie Folgendes ausführen:
 npx wdio run ./wdio.conf.ts
 ```
 
-## Tests schreiben
+## Tests schreiben {#writing-tests}
 
 Angenommen, Sie haben die folgenden Stencil-Komponenten:
 
@@ -64,7 +64,7 @@ export class MyName {
 }
 ```
 
-### `render`
+### `render` {#render}
 
 Verwenden Sie in Ihrem Test die Methode `render` aus `@wdio/browser-runner/stencil`, um die Komponente an die Testseite anzuhängen. Um mit der Komponente zu interagieren, empfehlen wir die Verwendung von WebdriverIO-Befehlen, da sie sich näher an tatsächlichen Benutzerinteraktionen verhalten, z. B.:
 
@@ -87,103 +87,103 @@ describe('Stencil Component Testing', () => {
 })
 ```
 
-#### Render-Optionen
+#### Render-Optionen {#render-options}
 
 Die Methode `render` bietet die folgenden Optionen:
 
-##### `components`
+##### `components` {#components}
 
 Ein Array von Komponenten, die getestet werden sollen. Komponentenklassen können in die Spec-Datei importiert werden; anschließend sollte ihre Referenz zum `component`-Array hinzugefügt werden, damit sie im gesamten Test verwendet werden können.
 
 __Typ:__ `CustomElementConstructor[]`<br />
 __Standard:__ `[]`
 
-##### `flushQueue`
+##### `flushQueue` {#flushqueue}
 
 Wenn `false`, wird die Render-Warteschlange bei der anfänglichen Testeinrichtung nicht geleert.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `true`
 
-##### `template`
+##### `template` {#template}
 
 Das anfängliche JSX, das zum Generieren des Tests verwendet wird. Verwenden Sie `template`, wenn Sie eine Komponente über ihre Eigenschaften statt über ihre HTML-Attribute initialisieren möchten. Es rendert das angegebene Template (JSX) in `document.body`.
 
 __Typ:__ `JSX.Template`
 
-##### `html`
+##### `html` {#html}
 
 Das anfängliche HTML, das zum Generieren des Tests verwendet wird. Dies kann nützlich sein, um eine Sammlung zusammenarbeitender Komponenten zu erstellen und HTML-Attribute zuzuweisen.
 
 __Typ:__ `string`
 
-##### `language`
+##### `language` {#language}
 
 Setzt das gemockte `lang`-Attribut auf `<html>`.
 
 __Typ:__ `string`
 
-##### `autoApplyChanges`
+##### `autoApplyChanges` {#autoapplychanges}
 
 Standardmäßig muss bei allen Änderungen an Komponenteneigenschaften und -attributen `env.waitForChanges()` aufgerufen werden, um die Aktualisierungen zu testen. Optional leert `autoApplyChanges` die Warteschlange kontinuierlich im Hintergrund.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`
 
-##### `attachStyles`
+##### `attachStyles` {#attachstyles}
 
 Standardmäßig werden Styles nicht an das DOM angehängt und nicht im serialisierten HTML widergespiegelt. Wenn diese Option auf `true` gesetzt wird, werden die Styles der Komponente in die serialisierbare Ausgabe aufgenommen.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`
 
-#### Render-Umgebung
+#### Render-Umgebung {#render-environment}
 
 Die Methode `render` gibt ein Umgebungsobjekt zurück, das bestimmte Hilfsfunktionen zur Verwaltung der Umgebung der Komponente bereitstellt.
 
-##### `flushAll`
+##### `flushAll` {#flushall}
 
 Nachdem Änderungen an einer Komponente vorgenommen wurden, wie z. B. eine Aktualisierung einer Eigenschaft oder eines Attributs, wendet die Testseite die Änderungen nicht automatisch an. Um auf die Aktualisierung zu warten und sie anzuwenden, rufen Sie `await flushAll()` auf.
 
 __Typ:__ `() => void`
 
-##### `unmount`
+##### `unmount` {#unmount}
 
 Entfernt das Container-Element aus dem DOM.
 
 __Typ:__ `() => void`
 
-##### `styles`
+##### `styles` {#styles}
 
 Alle von Komponenten definierten Styles.
 
 __Typ:__ `Record<string, string>`
 
-##### `container`
+##### `container` {#container}
 
 Container-Element, in dem das Template gerendert wird.
 
 __Typ:__ `HTMLElement`
 
-##### `$container`
+##### `$container` {#container-1}
 
 Das Container-Element als WebdriverIO-Element.
 
 __Typ:__ `WebdriverIO.Element`
 
-##### `root`
+##### `root` {#root}
 
 Die Wurzelkomponente des Templates.
 
 __Typ:__ `HTMLElement`
 
-##### `$root`
+##### `$root` {#root-1}
 
 Die Wurzelkomponente als WebdriverIO-Element.
 
 __Typ:__ `WebdriverIO.Element`
 
-### `waitForChanges`
+### `waitForChanges` {#waitforchanges}
 
 Hilfsmethode, um zu warten, bis die Komponente bereit ist.
 
@@ -201,11 +201,11 @@ await waitForChanges()
 expect(page.root.querySelector('div')).toBeDefined()
 ```
 
-## Element-Aktualisierungen
+## Element-Aktualisierungen {#element-updates}
 
 Wenn Sie in Ihrer Stencil-Komponente Eigenschaften oder Zustände definieren, müssen Sie steuern, wann diese Änderungen auf die Komponente angewendet werden sollen, damit sie neu gerendert wird.
 
 
-## Beispiele
+## Beispiele {#examples}
 
 Ein vollständiges Beispiel einer WebdriverIO-Komponententest-Suite für Stencil finden Sie in unserem [Beispiel-Repository](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter).

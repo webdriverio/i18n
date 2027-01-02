@@ -6,7 +6,7 @@ description: "WebdriverIO DevTools サービスをインストールして設定
 
 WebdriverIO テストをデバッグするための WebdriverIO サービスです。ライブダッシュボードと、各ステップのスクリーンショットに加え、ブラウザでは DOM、ネットワークリクエスト、コンソールを、ネイティブ Appium アプリでは要素ツリーを含む、再生可能なトレースファイルを提供します。また、各セッションのスクリーンキャストを録画し、ダッシュボードから単一のテストを再実行することもできます。
 
-## インストール
+## インストール {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 Node.js 22.23.4+、24.22.1+ または 26.15.1+ と、WebdriverIO v9 が必要です。
 
-## 使い方
+## 使い方 {#usage}
 
-### テストランナー
+### テストランナー {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### スタンドアロン
+### スタンドアロン {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 WebDriver BiDi に対応したブラウザセッション（Chrome 114+、Firefox 130+）が必要で、WebdriverIO はこれを自動的に有効にします。Appium セッションでは、これを必要とするページキャプチャはスキップされます。Appium の capability ブロックで `'wdio:enforceWebDriverClassic': true` を設定してください（[モバイルテスト](/docs/devtools/mobile)を参照）。
 
-## サービスオプション
+## サービスオプション {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | `maskInputs` が秘匿化する入力済みパスワードに加えて、ダッシュボードとトレースが受け取るすべてのもの（コマンド行、コンソール、ネットワーク、DOM、ソース）で `••••` に置き換えられる値。`{ env: 'NAME' }` は起動時にその変数から値を読み取ります。4 文字未満の値は警告とともに無視されます（[シークレットの秘匿化を参照](/docs/devtools/dashboard#secret-redaction)） |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | トレースモードとテレメトリーモード用。ライブモードでは警告とともに無視されます。実行の終了時に、オプションのピア依存関係 `@wdio/opentelemetry` を介して、この実行のマニフェストを OpenTelemetry にプッシュします。`pushTimeoutMs` は実行がプッシュを待機する時間です（デフォルトは `30000`）。[OpenTelemetry](/docs/devtools/opentelemetry) を参照してください。 |
 
-## テストツリー
+## テストツリー {#test-tree}
 
 サイドバーには、各スペックのスイートとテスト（各 Cucumber フィーチャーのシナリオとステップ）が実行に合わせて一覧表示されます。これは WebdriverIO 9 と 10 で同じです。
 
 - **リトライ。** リトライされたテストは 1 行で表示されます。次の試行が失敗した試行をその場で置き換え、行には最終試行の結果とリトライ回数が表示されます。`cucumberOpts.retry` でリトライされた Cucumber シナリオの場合、回数はシナリオに表示されます。失敗した試行も引き続き記録されるため、リトライを考慮する `tracePolicy` の値はそれを参照できます。
 - **失敗した Cucumber フック。** フックはステップを失敗させないため、失敗した `BeforeAll` または `AfterAll` はそのフィーチャーの失敗した行として（`AfterAll` はシナリオの下に）表示され、失敗した `Before` または `After` はそのシナリオの失敗した行として、フックのエラーとともに表示されます。失敗した各フックはそれぞれ独立した行となり、同じフィーチャーまたはシナリオ上の同種のフックの中での位置（成功・失敗にかかわらず）がタイトルとして付けられます。最初のフックが成功した場合でも、2 番目の `After` フックは `After #2` となります。リトライされたシナリオが再実行されると、前回の試行で失敗したフックは、その試行の残りの部分とともにツリーから削除されます。Mocha と Jasmine のフックは、フレームワーク自体のレポートに任されます。
 
-## ランタイムスナップショット
+## ランタイムスナップショット {#runtime-snapshot}
 
 このサービスは `browser.getSnapshot()` コマンドを追加します。このコマンドは、現在のページの AI が読み取り可能なアクセシビリティツリー（`text`）と、短い参照（`e1`、`e2`、…）からセレクターへの `elements` マップを返します:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 トレースモードのオーバーヘッドなしで、ライブページを直接読み取ります。ロケーターには常にポータブルな CSS / XPath が使用されるため、テキストロケーターはトレースプレーヤーの A11y タブに表示される WebdriverIO 方言のものと異なる場合があります。
 
-## はじめに
+## はじめに {#getting-started}
 
 1. WebdriverIO テストを実行します
 2. DevTools UI が外部ブラウザウィンドウで自動的に開きます
@@ -96,7 +96,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 6. 停止ボタンをクリックすると、いつでも実行中のテストを終了できます
 7. ワークベンチのタブで、アクション、メタデータ、コンソールログ、ソースコードを確認します
 
-## 機能
+## 機能 {#features}
 
 WebDriverIO DevTools の機能を詳しく見てみましょう:
 
@@ -110,19 +110,19 @@ WebDriverIO DevTools の機能を詳しく見てみましょう:
 - **[セッションスクリーンキャスト](/docs/devtools/wdio/screencast)** - ブラウザセッションの自動ビデオ録画
 - **[トレースモード](/docs/devtools/wdio/trace-mode)** - ポータブルな `trace.zip` アーティファクトを生成するヘッドレスのキャプチャ方式（UI ウィンドウなし）。`zip` と `ndjson-directory` の出力形式、セッション/スペック/テストごとの粒度、リトライを考慮した保持ポリシー、オプションの密な `filmstrip` をサポートし、すべてファーストパーティの `show-trace` プレーヤーで表示できます。`DEVTOOLS_CAPTURE_TIMING=1` はキャプチャ時間の内訳を報告します。[キャプチャコストの測定](/docs/devtools/wdio/trace-mode#measuring-capture-cost)を参照してください
 
-## トレースプレーヤー
+## トレースプレーヤー {#trace-player}
 
 `mode: 'trace'` で記録されたトレースは、ファーストパーティの `show-trace` プレーヤー（`npx show-trace path/to/trace.zip`）で開けます — DOM のタイムトラベル、A11y タブとピックロケーターの要素オーバーレイ、Copy-for-LLM 付きの Transcript タブ、Errors / Console / Network / Source タブ、そしてスクラブ可能なタイムライン（密なフィルムストリップ、Cucumber の Scenario → Step のネスト）を備えています。
 
 詳しい手順とその他の互換ビューアーについては、**[トレースプレーヤー](/docs/devtools/trace-player)**ページを参照してください。
 
-## Allure レポート
+## Allure レポート {#allure-reporting}
 
 設定に `@wdio/allure-reporter` が含まれている場合、トレースモードのアーティファクト（トレース zip に加え、`traceGranularity: 'test'` の場合はテストごとのスクリーンショットとビデオ）が Allure レポートに自動的に添付され、`emitArtifactsManifest` が自動的に有効になります。
 
 添付の詳細とレポーターのステップ抑制オプションについては、**[Allure 連携](/docs/devtools/allure)**を参照してください。
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 `otel` を設定すると、実行終了時に各テストの試行がスパンとして OpenTelemetry バックエンドにプッシュされます。`@wdio/opentelemetry`（オプションのピア依存関係）のインストールが必要で、トレースモードとテレメトリーモードで動作します。
 

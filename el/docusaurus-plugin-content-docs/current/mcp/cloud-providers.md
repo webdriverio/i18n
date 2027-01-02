@@ -14,7 +14,7 @@ description: "Εκτελέστε συνεδρίες browser και mobile του
 
 Και οι πέντε πάροχοι ακολουθούν την ίδια ροή εργασίας: ορίζετε διαπιστευτήρια, προαιρετικά ανεβάζετε μια εφαρμογή κινητού και έπειτα καλείτε το `start_session` με το όνομα του παρόχου. Οι διαφορές, όπως η υποστήριξη tunnel και οι ετικέτες αναφορών, παρατίθενται στην ενότητα Σημειώσεις ανά Πάροχο. Για οποιοδήποτε άλλο W3C WebDriver endpoint, δείτε την ενότητα [Εξωτερικός Πάροχος](#external-provider).
 
-## Προαπαιτούμενα
+## Προαπαιτούμενα {#prerequisites}
 
 Ορίστε τα διαπιστευτήριά σας ως μεταβλητές περιβάλλοντος πριν ξεκινήσετε τον MCP server:
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [Ρυθμίσεις λογαριασμού](https://testingbot.com/membership)         |
 | Digital.ai   | `DIGITALAI_CLOUD_URL` (host) | `DIGITALAI_ACCESS_KEY`    | Ο λογαριασμός σας στο Digital.ai Testing                           |
 
-## Αυτοματοποίηση Browser
+## Αυτοματοποίηση Browser {#browser-automation}
 
 Εκτελέστε μια συνεδρία browser σε οποιονδήποτε πάροχο cloud ορίζοντας το `provider` στο `start_session`:
 
@@ -95,7 +95,7 @@ start_session({
 
 Όλοι οι πάροχοι υποστηρίζουν τις τιμές `browser`: `"chrome"`, `"firefox"`, `"edge"`, `"safari"`. Αν παραλείψετε τα `os` / `osVersion`, ο πάροχος χρησιμοποιεί λογικές προεπιλογές (συνήθως την πιο πρόσφατη έκδοση Linux για συνεδρίες browser).
 
-### Τιμές λειτουργικού συστήματος
+### Τιμές λειτουργικού συστήματος {#operating-system-values}
 
 Τα `os` και `osVersion` μεταβιβάζονται στον πάροχο αμετάβλητα, επομένως χρησιμοποιήστε τα ονόματα που χρησιμοποιούν το API και η τεκμηρίωση του συγκεκριμένου παρόχου. Οι τιμές είναι εγγενείς του κάθε παρόχου και δεν κανονικοποιούνται μεταξύ παρόχων:
 
@@ -109,7 +109,7 @@ start_session({
 
 Το BrowserStack στέλνει τα `os` και `osVersion` ως ξεχωριστά capabilities. Τα Sauce Labs, TestMu, TestingBot και Digital.ai τα ενώνουν με ένα κενό σε ένα ενιαίο όνομα πλατφόρμας, έτσι τα `macOS` και `15` γίνονται `macOS 15`. Ένα κενό `osVersion` παραλείπεται.
 
-### Περιοχές Sauce Labs
+### Περιοχές Sauce Labs {#sauce-labs-regions}
 
 Το Sauce Labs υποστηρίζει πολλές περιοχές data center. Ορίστε την παράμετρο `region` στο `start_session`:
 
@@ -124,11 +124,11 @@ start_session({
 
 Υποστηριζόμενες τιμές: `"us-west-1"`, `"eu-central-1"` (προεπιλογή), `"apac-southeast-1"`.
 
-## Αυτοματοποίηση Εφαρμογών Κινητών
+## Αυτοματοποίηση Εφαρμογών Κινητών {#mobile-app-automation}
 
 Η ροή εργασίας για κινητά έχει τρία βήματα, ίδια για όλους τους παρόχους:
 
-### Βήμα 1: Ανεβάστε την εφαρμογή σας
+### Βήμα 1: Ανεβάστε την εφαρμογή σας {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 Για το Sauce Labs, προσθέστε το `region` ώστε να αντιστοιχεί στην περιοχή αποθήκευσής σας (προεπιλογή `"eu-central-1"`).
 
-### Βήμα 2: Εμφανίστε τις διαθέσιμες εφαρμογές
+### Βήμα 2: Εμφανίστε τις διαθέσιμες εφαρμογές {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ list_apps({ provider: "digitalai" })
 
 Το BrowserStack υποστηρίζει επίσης το `organizationWide: true` για την εμφάνιση όλων των ανεβασμάτων του οργανισμού. Το Sauce Labs δέχεται το `region`.
 
-### Βήμα 3: Ξεκινήστε τη συνεδρία
+### Βήμα 3: Ξεκινήστε τη συνεδρία {#step-3-start-the-session}
 
 Χρησιμοποιήστε την αναφορά εφαρμογής από το `upload_app` ή ένα `customId`:
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## Τοπικό Tunnel
+## Τοπικό Tunnel {#local-tunnel}
 
 Τα BrowserStack, Sauce Labs, TestMu και TestingBot υποστηρίζουν τοπικό tunnel, ώστε οι συνεδρίες cloud να έχουν πρόσβαση σε servers στο μηχάνημά σας (localhost, περιβάλλοντα staging, εσωτερικές υπηρεσίες). Το Digital.ai δεν υποστηρίζει tunnel, και το `tunnel` δεν έχει καμία επίδραση με `provider: "digitalai"` ή `provider: "external"`.
 
 Ο MCP server χρησιμοποιεί μια **ενιαία παράμετρο `tunnel`** που λειτουργεί με τον ίδιο τρόπο σε όλους τους παρόχους:
 
-### Αυτόματα διαχειριζόμενο tunnel (συνιστάται)
+### Αυτόματα διαχειριζόμενο tunnel (συνιστάται) {#auto-managed-tunnel-recommended}
 
 Ο MCP server ξεκινά και σταματά το tunnel αυτόματα:
 
@@ -239,7 +239,7 @@ start_session({
 
 Το tunnel σταματά αυτόματα όταν κλείνετε τη συνεδρία.
 
-### Εξωτερικό tunnel
+### Εξωτερικό tunnel {#external-tunnel}
 
 Αν εκτελείτε ήδη το tunnel σε ξεχωριστή διεργασία:
 
@@ -255,7 +255,7 @@ start_session({
 
 Το `"external"` ενημερώνει τον MCP server ότι ένα tunnel εκτελείται ήδη· ορίζει τα κατάλληλα capability flags αλλά δεν ξεκινά ούτε σταματά καμία διεργασία. Ορίστε το `tunnelName` ώστε να αντιστοιχεί στο tunnel που εκτελείται.
 
-### Χειροκίνητη ρύθμιση tunnel
+### Χειροκίνητη ρύθμιση tunnel {#manual-tunnel-setup}
 
 Αν προτιμάτε να εκτελείτε το tunnel χειροκίνητα, διαβάστε τις οδηγίες ρύθμισης από το MCP resource για τον πάροχο και την πλατφόρμα σας. Για παράδειγμα:
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 Κάθε resource επιστρέφει το URL λήψης, εντολές ανά πλατφόρμα και οδηγίες για εκτέλεση ως daemon.
 
-## Αναφορές
+## Αναφορές {#reporting}
 
 Επισημάνετε τις συνεδρίες με ετικέτες project, build και session για το dashboard του παρόχου. Αυτό λειτουργεί με τον ίδιο τρόπο στα BrowserStack, Sauce Labs, TestMu και TestingBot. Το Digital.ai χρησιμοποιεί την ετικέτα session, ή την ετικέτα project όταν δεν έχει οριστεί καμία, ως όνομα του test· το `build` δεν αποστέλλεται.
 
@@ -290,28 +290,28 @@ start_session({
 - TestMu: [Automation dashboard](https://automation.lambdatest.com)
 - TestingBot: [Αποτελέσματα tests](https://testingbot.com/members)
 
-## Σημειώσεις ανά Πάροχο
+## Σημειώσεις ανά Πάροχο {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - Συνεδρίες browser: το `os` δέχεται `"Windows"` ή `"OS X"`. Εκδόσεις Windows: `"10"`, `"11"`. Εκδόσεις macOS: `"Ventura"`, `"Sonoma"`, `"Sequoia"`.
 - API διαχείρισης εφαρμογών: το `organizationWide: true` στο `list_apps` εμφανίζει όλα τα ανεβάσματα της ομάδας.
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **Οι περιοχές έχουν σημασία.** Η προεπιλεγμένη περιοχή είναι η `eu-central-1`. Αν ο λογαριασμός σας βρίσκεται σε διαφορετική περιοχή, ορίστε το `region` στα `start_session`, `list_apps` και `upload_app` ώστε να αντιστοιχεί.
 - Οι συνεδρίες κινητών υποστηρίζουν το `automationName` (`"XCUITest"` ή `"UiAutomator2"`)· οι προεπιλογές είναι λογικές ανά πλατφόρμα.
 - Το `SAUCE_REGION` αλλάζει μόνο την περιοχή στην εντολή εκκίνησης που επιστρέφεται από το `wdio://saucelabs/local-binary` (προεπιλογή `eu-central-1`). Δεν ορίζει την περιοχή για το `start_session`· για αυτό, περάστε το `region`.
 - Το Sauce Connect tunnel διαχειρίζεται αυτόματα μέσω του npm πακέτου `saucelabs`. Δεν απαιτείται εξωτερικό binary για το `tunnel: true`.
 
-### TestMu
+### TestMu {#testmu}
 
 - Το όνομα παρόχου είναι `"testmu"` στα `start_session`, `list_apps` και `upload_app`.
 - Οι συνεδρίες browser συνδέονται στο `hub.lambdatest.com`· οι συνεδρίες κινητών συνδέονται στο `mobile-hub.lambdatest.com`· αυτό γίνεται αυτόματα.
 - Το tunnel διαχειρίζεται αυτόματα μέσω του npm πακέτου `@lambdatest/node-tunnel`.
 - Η διαχείριση εφαρμογών κινητών ανακτά εφαρμογές Android και iOS μέσω ξεχωριστών κλήσεων API και στη συνέχεια συγχωνεύει τα αποτελέσματα.
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - Το όνομα παρόχου είναι `"testingbot"` στα `start_session`, `list_apps` και `upload_app`.
 - Οι συνεδρίες browser και κινητών συνδέονται και οι δύο στο `hub.testingbot.com` στη θύρα 443 (γίνεται αυτόματα).
@@ -320,7 +320,7 @@ start_session({
 - Δεν υπάρχει παράμετρος περιοχής — το hub του TestingBot είναι παγκόσμιο.
 - Υποστηρίζεται η λειτουργία mobile browser/emulator: ορίστε `platform: "android"` ή `"ios"` με ένα όνομα `browser` (π.χ. `"chrome"`) αντί για `app`.
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **Host.** Το `DIGITALAI_CLOUD_URL` είναι ο cloud host σας. Το scheme, ένα τελικό `/wd/hub` και οι τελικές κάθετοι αφαιρούνται, οπότε λειτουργούν τόσο το `https://cloud.example.com` όσο και το `cloud.example.com`. Οι συνεδρίες συνδέονται στο `https://<host>/wd/hub` στη θύρα 443.
 - **Διαπιστευτήρια.** Οι συνεδρίες στέλνουν το `DIGITALAI_ACCESS_KEY` ως access key capability. Τα `list_apps` και `upload_app` το στέλνουν ως Bearer token.

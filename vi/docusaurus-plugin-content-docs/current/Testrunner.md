@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Xem [Tệp cấu hình](/docs/configurationfile) để biết mọi tùy chọn của `wdio.conf.ts`.
 
-## Các lệnh
+## Các lệnh {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Mỗi lệnh đều in ra các tùy chọn riêng của nó với `--help`, ví dụ `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 Lệnh `config` chạy trình hướng dẫn cấu hình và tạo tệp `wdio.conf.ts` (hoặc `wdio.conf.js`) dựa trên câu trả lời của bạn.
 
@@ -94,7 +94,7 @@ Trình hướng dẫn cài đặt các gói bằng trình quản lý gói đã c
 
 `npx wdio config --help` liệt kê các flag của trình hướng dẫn và các giá trị mà chúng chấp nhận. Một flag dành cho câu hỏi mà trình hướng dẫn không hỏi đối với thiết lập của bạn sẽ gây ra lỗi, và một giá trị mà trình hướng dẫn không cung cấp cũng vậy. Xem [Trả lời trình hướng dẫn bằng flag](/docs/gettingstarted#answer-the-wizard-with-flags) để biết các ví dụ.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > Đây là lệnh mặc định để chạy cấu hình của bạn.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` ghi đè thiết lập [`tsConfigPath`](/docs/configurationfile) trong cấu hình của bạn. Xem [TypeScript](/docs/typescript) để biết cách WebdriverIO biên dịch các spec của bạn với `tsx`.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 Lệnh `install` thêm một reporter, service, framework, plugin hoặc runner vào một dự án hiện có. Nó cài đặt gói, thêm gói vào `package.json` của bạn và cập nhật tệp cấu hình.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` in ra mọi gói được hỗ trợ cùng với tên npm của chúng.
 
-#### Danh sách các service được hỗ trợ
+#### Danh sách các service được hỗ trợ {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Danh sách các reporter được hỗ trợ
+#### Danh sách các reporter được hỗ trợ {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Danh sách các framework được hỗ trợ
+#### Danh sách các framework được hỗ trợ {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Danh sách các plugin và runner được hỗ trợ
+#### Danh sách các plugin và runner được hỗ trợ {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 Lệnh `repl` khởi động một phiên WebDriver và mở một dấu nhắc tương tác, nơi bạn có thể chạy các lệnh WebdriverIO. Sử dụng nó để thử nghiệm các selector và lệnh mà không cần viết spec. Xem [Giao diện REPL](/docs/repl) để biết thêm.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 Lệnh `session` điều khiển một trình duyệt, ứng dụng di động hoặc ứng dụng desktop từ shell, mỗi lần gọi một lệnh. Nó được xây dựng dành cho các coding agent: chúng mở một phiên, chụp snapshot, nhấp và nhập liệu, rồi xuất những gì chúng đã làm thành một bài kiểm thử. Xem [wdio session](/docs/session) để biết quy trình làm việc và [các lệnh wdio session](/docs/session-commands) để biết mọi hành động.
 
@@ -279,7 +279,7 @@ Lệnh `session` điều khiển một trình duyệt, ứng dụng di động h
 npx wdio session --help
 ```
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Tệp cấu hình](/docs/configurationfile): mọi tùy chọn của `wdio.conf.ts`
 - [Bắt đầu](/docs/gettingstarted): thiết lập dự án bằng trình hướng dẫn

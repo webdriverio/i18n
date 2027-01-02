@@ -6,7 +6,7 @@ description: "Ρυθμίστε τον browser runner του WebdriverIO για V
 
 Το [Vue.js](https://vuejs.org/) είναι ένα προσιτό, αποδοτικό και ευέλικτο framework για τη δημιουργία διεπαφών χρήστη στο web. Μπορείτε να δοκιμάσετε components του Vue.js απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
-## Ρύθμιση
+## Ρύθμιση {#setup}
 
 Για να ρυθμίσετε το WebdriverIO στο έργο σας Vue.js, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για component testing. Βεβαιωθείτε ότι έχετε επιλέξει το `vue` ως preset στις επιλογές του runner σας, π.χ.:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## Συγγραφή Δοκιμών
+## Συγγραφή Δοκιμών {#writing-tests}
 
 Δεδομένου ότι έχετε το ακόλουθο component του Vue.js:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Μπορείτε να βρείτε ένα πλήρες παράδειγμα σουίτας δοκιμών components του WebdriverIO για Vue.js στο [αποθετήριο παραδειγμάτων](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite) μας.
 
-## Δοκιμή Async Components στο Vue3
+## Δοκιμή Async Components στο Vue3 {#testing-async-components-in-vue3}
 
 Αν χρησιμοποιείτε το Vue v3 και δοκιμάζετε [async components](https://vuejs.org/guide/built-ins/suspense.html#async-setup) όπως το ακόλουθο:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Δοκιμή Vue Components στο Nuxt
+## Δοκιμή Vue Components στο Nuxt {#testing-vue-components-in-nuxt}
 
 Αν χρησιμοποιείτε το web framework [Nuxt](https://nuxt.com/), το WebdriverIO θα ενεργοποιήσει αυτόματα τη λειτουργία [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) και κάνει εύκολη τη δοκιμή των Vue components και των σελίδων Nuxt σας. Ωστόσο, τυχόν [Nuxt modules](https://nuxt.com/modules) που ενδέχεται να ορίσετε στη διαμόρφωσή σας και απαιτούν context της εφαρμογής Nuxt δεν μπορούν να υποστηριχθούν.
 
@@ -229,7 +229,7 @@ __Οι λόγοι γι' αυτό είναι:__
 
 :::
 
-### Mocking ενσωματωμένων composables
+### Mocking ενσωματωμένων composables {#mocking-built-in-composables}
 
 Σε περίπτωση που το component σας χρησιμοποιεί ένα native composable του Nuxt, π.χ. το [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), το WebdriverIO θα κάνει αυτόματα mock αυτές τις συναρτήσεις και σας επιτρέπει να τροποποιήσετε τη συμπεριφορά τους ή να κάνετε assertions πάνω τους, π.χ.:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### Χειρισμός composables τρίτων
+### Χειρισμός composables τρίτων {#handling-3rd-party-composables}
 
 Όλα τα [modules τρίτων](https://nuxt.com/modules) που μπορούν να ενισχύσουν το έργο σας Nuxt δεν μπορούν να γίνουν mock αυτόματα. Σε αυτές τις περιπτώσεις, πρέπει να τα κάνετε mock χειροκίνητα, π.χ. δεδομένου ότι η εφαρμογή σας χρησιμοποιεί το module plugin [Supabase](https://nuxt.com/modules/supabase):
 

@@ -10,7 +10,7 @@ browser 객체는 브라우저나 모바일 기기를 제어할 때 사용하는
 
 세션은 테스트 러너가 초기화합니다. 세션 종료도 마찬가지로 테스트 러너 프로세스가 수행합니다.
 
-## 속성
+## 속성 {#properties}
 
 browser 객체는 다음과 같은 속성을 가집니다:
 
@@ -35,7 +35,7 @@ browser 객체는 다음과 같은 속성을 가집니다:
 | `mobileContext` | `string`  | 드라이버가 위치한 **현재** 컨텍스트를 제공합니다. 예를 들어 `NATIVE_APP`, Android의 경우 `WEBVIEW_<packageName>`, iOS의 경우 `WEBVIEW_<pid>`입니다. 이를 통해 `driver.getContext()`에 대한 추가 WebDriver 호출을 절약할 수 있습니다. 자세한 내용은 [모바일 플래그](#mobile-flags)를 참조하세요. |
 
 
-## 메서드
+## 메서드 {#methods}
 
 세션에 사용된 자동화 백엔드에 따라 WebdriverIO는 어떤 [프로토콜 명령어](/docs/api/protocols)를 [browser 객체](/docs/api/browser)에 연결할지 결정합니다. 예를 들어 Chrome에서 자동화 세션을 실행하면 [`elementHover`](/docs/api/chromium#elementhover)와 같은 Chromium 전용 명령어는 사용할 수 있지만 [Appium 명령어](/docs/api/appium)는 사용할 수 없습니다. Appium 명령어는 Appium으로 구동되는 모든 세션에 연결됩니다. [Appium 플래그](#appium-flag)를 참조하세요.
 
@@ -49,9 +49,9 @@ browser 객체는 다음과 같은 속성을 가집니다:
 | `overwriteCommand` | - `commandName` (타입: `String`)<br />- `fn` (타입: `Function`)<br />- `attachToElement` (타입: `boolean`) | 모든 browser 명령어를 사용자 정의 기능으로 덮어쓸 수 있습니다. 프레임워크 사용자에게 혼란을 줄 수 있으므로 신중하게 사용하세요. 자세한 내용은 [사용자 정의 명령어](/docs/customcommands#overwriting-native-commands) 가이드를 참조하세요. |
 | `addLocatorStrategy` | - `strategyName` (타입: `String`)<br />- `fn` (타입: `Function`) | 사용자 정의 선택자 전략을 정의할 수 있습니다. 자세한 내용은 [선택자](/docs/selectors#custom-selector-strategies) 가이드를 참조하세요. |
 
-## 참고 사항
+## 참고 사항 {#remarks}
 
-### 모바일 플래그
+### 모바일 플래그 {#mobile-flags}
 
 세션이 모바일 기기에서 실행되는지 여부에 따라 테스트를 수정해야 하는 경우, 모바일 플래그를 통해 확인할 수 있습니다.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Appium 플래그
+### Appium 플래그 {#appium-flag}
 
 `isAppium` 플래그는 Appium으로 구동되는 모든 세션에서 `true`입니다. 여기에는 모든 모바일 세션뿐만 아니라, 모바일 기기를 자동화하지 않아 `isMobile`이 `false`인 Appium 드라이버의 세션(예: Appium `safari`, `gecko` 또는 `chromium` 드라이버)도 포함됩니다:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### 이벤트
+### 이벤트 {#events}
 browser 객체는 EventEmitter이며, 사용 사례에 활용할 수 있도록 몇 가지 이벤트가 발생합니다.
 
 다음은 이벤트 목록입니다. 이 목록은 아직 사용 가능한 모든 이벤트를 포함하지 않는다는 점에 유의하세요.
 더 많은 이벤트에 대한 설명을 추가하여 문서 업데이트에 자유롭게 기여해 주세요.
 
-#### `command`
+#### `command` {#command}
 
 이 이벤트는 WebdriverIO가 WebDriver Classic 명령어를 보낼 때마다 발생합니다. 다음 정보를 포함합니다:
 
@@ -161,13 +161,13 @@ browser 객체는 EventEmitter이며, 사용 사례에 활용할 수 있도록 �
 - `endpoint`: 명령어 엔드포인트, 예: `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: 명령어 페이로드, 예: `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 이 이벤트는 WebdriverIO가 WebDriver Classic 명령어의 결과를 받을 때마다 발생합니다. `command` 이벤트와 동일한 정보에 더해 다음 정보를 포함합니다:
 
 - `result`: 명령어 결과
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 이 이벤트는 WebdriverIO가 브라우저 드라이버에 WebDriver Bidi 명령어를 보낼 때마다 발생합니다. 다음에 대한 정보를 포함합니다:
 
@@ -175,7 +175,7 @@ browser 객체는 EventEmitter이며, 사용 사례에 활용할 수 있도록 �
 - `params`: 관련 명령어 매개변수 ([API](/docs/api/webdriverBidi) 참조)
 - `id`: 명령어 id, 해당 명령어의 `bidiResult` 이벤트의 id와 동일합니다
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 명령어 실행이 성공한 경우 이벤트 페이로드는 다음과 같습니다:
 
@@ -191,7 +191,7 @@ browser 객체는 EventEmitter이며, 사용 사례에 활용할 수 있도록 �
 - `message`: 오류에 대한 세부 정보
 - `stacktrace`: 스택 트레이스
 
-#### `request.start`
+#### `request.start` {#requeststart}
 이 이벤트는 WebDriver 요청이 드라이버로 전송되기 전에 발생합니다. 요청과 그 페이로드에 대한 정보를 포함합니다.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 이 이벤트는 드라이버에 보낸 요청이 응답을 받으면 발생합니다. 이벤트 객체에는 결과로 응답 본문이 포함되거나, WebDriver 명령어가 실패한 경우 오류가 포함됩니다.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 retry 이벤트는 네트워크 문제 등으로 인해 WebdriverIO가 명령어 실행을 재시도할 때 알려줍니다. 재시도를 유발한 오류와 이미 수행된 재시도 횟수에 대한 정보를 포함합니다.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 WebDriver 수준의 작업을 측정하기 위한 이벤트입니다. WebdriverIO가 WebDriver 백엔드로 요청을 보낼 때마다 다음과 같은 유용한 정보와 함께 이 이벤트가 발생합니다:
 
 - `durationMillisecond`: 요청 소요 시간(밀리초 단위).
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### 사용자 정의 명령어
+### 사용자 정의 명령어 {#custom-commands}
 
 자주 사용하는 워크플로를 추상화하기 위해 browser 스코프에 사용자 정의 명령어를 설정할 수 있습니다. 자세한 내용은 [사용자 정의 명령어](/docs/customcommands#adding-custom-commands) 가이드를 확인하세요.

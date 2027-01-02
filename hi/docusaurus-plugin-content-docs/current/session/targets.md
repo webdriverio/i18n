@@ -12,7 +12,7 @@ Chrome, Android और Electron प्लेयर एक ही [WebdriverIO �
 
 <a id="postcard"></a>
 
-## ब्राउज़र
+## ब्राउज़र {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome headless मोड में खुलता है। विंडो दिखाने के लिए `--headed` जोड़ें। Chrome, Firefox और Edge इंस्टॉल न होने पर पहली बार उपयोग के समय डाउनलोड हो जाते हैं। लोकल Safari के लिए macOS ज़रूरी है। क्लाउड या रिमोट Safari किसी भी होस्ट से काम करता है।
 
-### Headless मोड में यूज़र एजेंट
+### Headless मोड में यूज़र एजेंट {#user-agent-in-headless-mode}
 
 Headless Chrome और Edge यूज़र एजेंट में खुद को `HeadlessChrome/<version>` के रूप में पहचानते हैं। उसी ब्राउज़र की दिखाई देने वाली विंडो `Chrome/<version>` भेजती है। कई साइटें headless टोकन वाली रिक्वेस्ट को अस्वीकार कर देती हैं: Akamai "Access Denied" जवाब देता है और Cloudflare "Just a moment..." दिखाता है। वे किसी भी पेज स्क्रिप्ट के चलने से पहले, रिक्वेस्ट से ही फ़ैसला करती हैं। तब एक एजेंट को ऐसा ब्लॉक पेज दिखेगा जो उसी साइट को खोलने वाले व्यक्ति को कभी नहीं दिखता।
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android और iOS
+## Android और iOS {#android-and-ios}
 
 Android और iOS, Appium 3 के माध्यम से चलते हैं। `doctor android` गायब सर्वर या ड्राइवर की रिपोर्ट इंस्टॉल कमांड के साथ करता है।
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`। इंस्टॉल किय�
 
 <a id="native-boarding-pass"></a>
 
-### नेटिव डेमो ऐप
+### नेटिव डेमो ऐप {#native-demo-app}
 
 एमुलेटर या डिवाइस पर वही guinea pig v2.2.0 apk है:
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### iOS सिम्युलेटर
+### iOS सिम्युलेटर {#ios-simulator}
 
 यही स्क्रीन v2.2.0 सिम्युलेटर बिल्ड [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip) में हैं। इसे अनज़िप करें और बूट किए गए सिम्युलेटर पर `wdiodemoapp.app` इंस्टॉल करें (`xcrun simctl install booted`)। बंडल id `org.wdiodemoapp` है। वह बाइनरी एक iPhone Simulator ऐप है (arm64, iOS 15.1 या नया)। इसके लिए macOS और Xcode ज़रूरी हैं। इस पेज पर कोई iOS प्लेयर नहीं है।
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 बाकी आठ टुकड़ों के लिए `drag` दोहराएँ, Android जैसे ही ट्रे क्रम में।
 
-## डेस्कटॉप ऐप
+## डेस्कटॉप ऐप {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron, Tauri और Dioxus
+## Electron, Tauri और Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## क्लाउड डिवाइस
+## क्लाउड डिवाइस {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 नाम के बिना `--tunnel true` टनल को एक जनरेट किया गया नाम (`wdio-session-<id>`) देता है, ताकि दो सेशन गलती से एक टनल साझा न करें। एक ही प्रोसेस के जो सेशन एक ही टनल का नाम देते हैं, वे उसे साझा करते हैं, और उनमें से आख़िरी के बंद होने के बाद यह रुक जाती है। हर CLI सेशन अपनी अलग daemon प्रोसेस में चलता है और अपनी टनल शुरू करता है, इसलिए समवर्ती CLI सेशनों को अलग-अलग टनल नाम दें। BrowserStack Local जनरेट किए गए नाम के तहत `force` के बिना शुरू होता है, इसलिए समवर्ती बिना नाम वाले सेशन अपनी-अपनी टनल रखते हैं। नाम वाली BrowserStack टनल (`--tunnel <name>` या `--tunnel-name <name>`) `force` के साथ शुरू होती है, जिससे BrowserStack शुरू होने से पहले उसी की पर चल रहे अन्य Local इंस्टेंस को बंद कर देता है; नाम वाली टनल का उपयोग केवल तभी करें जब वे पुराने (stale) हों।
 
-## WebdriverIO कॉन्फ़िग
+## WebdriverIO कॉन्फ़िग {#a-webdriverio-config}
 
 `open` टारगेट नाम के बजाय एक कॉन्फ़िग फ़ाइल और capability इंडेक्स ले सकता है:
 
@@ -255,7 +255,7 @@ npx wdio session open ./wdio.conf.ts 0
 
 `--hostname`, `--port`, `--path` और `--protocol` सेशन को पहले से चल रहे WebDriver एंडपॉइंट की ओर इंगित करते हैं। सेशन बंद करने से वह एंडपॉइंट नहीं रुकता।
 
-## समस्या निवारण
+## समस्या निवारण {#troubleshooting}
 
 | संदेश | क्या करें |
 | --- | --- |
@@ -272,7 +272,7 @@ npx wdio session open ./wdio.conf.ts 0
 | `App not found:` | मौजूद apk पाथ पास करें, या पहले से इंस्टॉल ऐप के लिए `--package` और `--activity` का उपयोग करें। |
 | `Pass --package <id>.` | Android पर `deeplink` को `--package` की ज़रूरत होती है। |
 
-## अगले कदम
+## अगले कदम {#next-steps}
 
 - [स्नैपशॉट और refs](/docs/session/snapshots) — `open` के बाद स्क्रीन पढ़ें
 - [कमांड](/docs/session-commands) — हर `open` फ़्लैग

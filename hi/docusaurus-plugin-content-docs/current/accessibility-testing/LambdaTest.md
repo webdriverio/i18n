@@ -8,7 +8,7 @@ description: "अपने WebdriverIO सूट में TestMu AI (पूर�
 
 आप [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/) का उपयोग करके अपने WebdriverIO टेस्ट सूट में एक्सेसिबिलिटी टेस्ट आसानी से इंटीग्रेट कर सकते हैं।
 
-## TestMu AI एक्सेसिबिलिटी टेस्टिंग के लाभ
+## TestMu AI एक्सेसिबिलिटी टेस्टिंग के लाभ {#advantages-of-testmu-ai-accessibility-testing}
 
 TestMu AI एक्सेसिबिलिटी टेस्टिंग आपके वेब एप्लिकेशन में एक्सेसिबिलिटी समस्याओं की पहचान करने और उन्हें ठीक करने में आपकी मदद करती है। इसके प्रमुख लाभ निम्नलिखित हैं:
 
@@ -19,7 +19,7 @@ TestMu AI एक्सेसिबिलिटी टेस्टिंग आ�
 * कई WCAG मानकों (WCAG 2.0, WCAG 2.1, WCAG 2.2) के लिए समर्थन।
 * TestMu AI डैशबोर्ड में रियल-टाइम एक्सेसिबिलिटी इनसाइट्स।
 
-## TestMu AI एक्सेसिबिलिटी टेस्टिंग के साथ शुरुआत करें
+## TestMu AI एक्सेसिबिलिटी टेस्टिंग के साथ शुरुआत करें {#get-started-with-testmu-ai-accessibility-testing}
 
 अपने WebdriverIO टेस्ट सूट को TestMu AI की एक्सेसिबिलिटी टेस्टिंग के साथ इंटीग्रेट करने के लिए इन चरणों का पालन करें:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## कॉन्फ़िगरेशन विकल्प
+## कॉन्फ़िगरेशन विकल्प {#configuration-options}
 
 `accessibilityOptions` ऑब्जेक्ट निम्नलिखित पैरामीटर का समर्थन करता है:
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**: उन समस्याओं को शामिल करें जिनकी मैन्युअल समीक्षा आवश्यक है (डिफ़ॉल्ट: `true`)
 
-## एक्सेसिबिलिटी रिपोर्ट देखना
+## एक्सेसिबिलिटी रिपोर्ट देखना {#viewing-accessibility-reports}
 
 आपके टेस्ट पूरे होने के बाद, आप [TestMu AI Dashboard](https://automation.lambdatest.com/) में विस्तृत एक्सेसिबिलिटी रिपोर्ट देख सकते हैं:
 

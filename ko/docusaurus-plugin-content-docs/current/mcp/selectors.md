@@ -12,7 +12,7 @@ WebdriverIO MCP 서버는 웹 페이지와 모바일 앱에서 요소를 찾기 
 
 :::
 
-## 웹 선택자
+## 웹 선택자 {#web-selectors}
 
 브라우저 자동화의 경우 MCP 서버는 모든 표준 WebdriverIO 선택자를 지원합니다. 가장 일반적으로 사용되는 선택자는 다음과 같습니다:
 
@@ -26,11 +26,11 @@ WebdriverIO MCP 서버는 웹 페이지와 모바일 앱에서 요소를 찾기 
 
 자세한 예시와 모범 사례는 [선택자](/docs/selectors) 문서를 참조하세요.
 
-## 모바일 선택자
+## 모바일 선택자 {#mobile-selectors}
 
 모바일 선택자는 Appium을 통해 iOS와 Android 플랫폼 모두에서 작동합니다.
 
-### Accessibility ID (권장)
+### Accessibility ID (권장) {#accessibility-id-recommended}
 
 Accessibility ID는 **가장 신뢰할 수 있는 크로스 플랫폼 선택자**입니다. iOS와 Android 모두에서 작동하며 앱 업데이트 간에도 안정적입니다.
 
@@ -52,9 +52,9 @@ Accessibility ID는 **가장 신뢰할 수 있는 크로스 플랫폼 선택자*
 - 앱의 접근성 향상
 :::
 
-### Android 선택자
+### Android 선택자 {#android-selectors}
 
-#### UiAutomator
+#### UiAutomator {#uiautomator}
 
 UiAutomator 선택자는 Android에서 강력하고 빠릅니다.
 
@@ -81,7 +81,7 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### Resource ID
+#### Resource ID {#resource-id}
 
 Resource ID는 Android에서 안정적인 요소 식별을 제공합니다.
 
@@ -93,7 +93,7 @@ id=com.example.app:id/login_button
 id=login_button
 ```
 
-#### XPath (Android)
+#### XPath (Android) {#xpath-android}
 
 XPath는 Android에서 작동하지만 UiAutomator보다 느립니다.
 
@@ -111,9 +111,9 @@ XPath는 Android에서 작동하지만 UiAutomator보다 느립니다.
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
-### iOS 선택자
+### iOS 선택자 {#ios-selectors}
 
-#### Predicate String
+#### Predicate String {#predicate-string}
 
 iOS Predicate String은 iOS 자동화에서 빠르고 강력합니다.
 
@@ -157,7 +157,7 @@ iOS Predicate String은 iOS 자동화에서 빠르고 강력합니다.
 | `AND`        | 논리 AND        |
 | `OR`         | 논리 OR         |
 
-#### Class Chain
+#### Class Chain {#class-chain}
 
 iOS Class Chain은 좋은 성능으로 계층적 요소 탐색을 제공합니다.
 
@@ -181,7 +181,7 @@ iOS Class Chain은 좋은 성능으로 계층적 요소 탐색을 제공합니�
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
-#### XPath (iOS)
+#### XPath (iOS) {#xpath-ios}
 
 XPath는 iOS에서 작동하지만 Predicate String보다 느립니다.
 
@@ -199,18 +199,18 @@ XPath는 iOS에서 작동하지만 Predicate String보다 느립니다.
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## 크로스 플랫폼 선택자 전략
+## 크로스 플랫폼 선택자 전략 {#cross-platform-selector-strategy}
 
 iOS와 Android 모두에서 작동해야 하는 테스트를 작성할 때는 다음 우선순위를 따르세요:
 
-### 1. Accessibility ID (최선)
+### 1. Accessibility ID (최선) {#1-accessibility-id-best}
 
 ```text
 # 두 플랫폼 모두에서 작동
 ~loginButton
 ```
 
-### 2. 조건부 로직을 사용한 플랫폼별 선택자
+### 2. 조건부 로직을 사용한 플랫폼별 선택자 {#2-platform-specific-with-conditional-logic}
 
 Accessibility ID를 사용할 수 없는 경우 플랫폼별 선택자를 사용하세요:
 
@@ -224,7 +224,7 @@ android=new UiSelector().text("Login")
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (최후의 수단)
+### 3. XPath (최후의 수단) {#3-xpath-last-resort}
 
 XPath는 두 플랫폼 모두에서 작동하지만 요소 타입이 다릅니다:
 
@@ -238,9 +238,9 @@ XPath는 두 플랫폼 모두에서 작동하지만 요소 타입이 다릅니�
 //XCUIElementTypeButton[@label='Login']
 ```
 
-## 요소 타입 참조
+## 요소 타입 참조 {#element-types-reference}
 
-### Android 요소 타입
+### Android 요소 타입 {#android-element-types}
 
 | 타입                          | 설명      |
 | ----------------------------- | ---------------- |
@@ -257,7 +257,7 @@ XPath는 두 플랫폼 모두에서 작동하지만 요소 타입이 다릅니�
 | `android.widget.RecyclerView` | 리사이클러 뷰    |
 | `android.widget.ScrollView`   | 스크롤 컨테이너 |
 
-### iOS 요소 타입
+### iOS 요소 타입 {#ios-element-types}
 
 | 타입                             | 설명     |
 | -------------------------------- | --------------- |
@@ -274,9 +274,9 @@ XPath는 두 플랫폼 모두에서 작동하지만 요소 타입이 다릅니�
 | `XCUIElementTypeCollectionView`  | 컬렉션 뷰 |
 | `XCUIElementTypeScrollView`      | 스크롤 뷰     |
 
-## 모범 사례
+## 모범 사례 {#best-practices}
 
-### 해야 할 것
+### 해야 할 것 {#do}
 
 - 안정적인 크로스 플랫폼 선택자를 위해 **Accessibility ID를 사용하세요**
 - 테스트를 위해 웹 요소에 **data-testid 속성을 추가하세요**
@@ -284,14 +284,14 @@ XPath는 두 플랫폼 모두에서 작동하지만 요소 타입이 다릅니�
 - iOS에서는 XPath보다 **Predicate String을 우선적으로 사용하세요**
 - **선택자를 간단하고** 구체적으로 유지하세요
 
-### 하지 말아야 할 것
+### 하지 말아야 할 것 {#dont}
 
 - **긴 XPath 표현식을 피하세요** - 느리고 깨지기 쉽습니다
 - 동적 리스트에서 **인덱스에 의존하지 마세요**
 - 현지화된 앱에서는 **텍스트 기반 선택자를 피하세요**
 - **절대 XPath를 사용하지 마세요** (루트부터 시작하는 경로)
 
-### 좋은 선택자와 나쁜 선택자의 예시
+### 좋은 선택자와 나쁜 선택자의 예시 {#examples-of-good-vs-bad-selectors}
 
 ```text
 # 좋음 - 안정적인 Accessibility ID
@@ -313,23 +313,23 @@ android=new UiSelector().resourceId("com.app:id/submit")
 android=new UiSelector().text("Submit")
 ```
 
-## 선택자 디버깅
+## 선택자 디버깅 {#debugging-selectors}
 
-### 웹 (Chrome DevTools)
+### 웹 (Chrome DevTools) {#web-chrome-devtools}
 
 1. Chrome DevTools를 엽니다 (F12)
 2. Elements 패널을 사용하여 요소를 검사합니다
 3. 요소를 마우스 오른쪽 버튼으로 클릭 → Copy → Copy selector
 4. Console에서 선택자를 테스트합니다: `document.querySelector('your-selector')`
 
-### 모바일 (Appium Inspector)
+### 모바일 (Appium Inspector) {#mobile-appium-inspector}
 
 1. Appium Inspector를 시작합니다
 2. 실행 중인 세션에 연결합니다
 3. 요소를 클릭하여 사용 가능한 모든 속성을 확인합니다
 4. "Search for element" 기능을 사용하여 선택자를 테스트합니다
 
-### `get_elements` 사용하기
+### `get_elements` 사용하기 {#using-get_elements}
 
 iOS, Android 및 Electron 세션에서 `get_elements` 도구는 각 요소에 대해 여러 선택자 전략을 반환합니다:
 
@@ -339,7 +339,7 @@ Ask: "Get all visible elements on the screen"
 
 이는 바로 사용할 수 있도록 미리 생성된 선택자와 함께 요소를 반환합니다.
 
-#### 고급 옵션
+#### 고급 옵션 {#advanced-options}
 
 요소 탐색을 더 세밀하게 제어하려면:
 
@@ -356,7 +356,7 @@ Get visible elements with includeContainers enabled
 
 응답은 페이지네이션되어 있으며, `total`, `showing`, `hasMore`, `elements` 필드를 가진 객체로 JSON이 아닌 TOON으로 인코딩됩니다.
 
-### `snapshot` 사용하기 (브라우저)
+### `snapshot` 사용하기 (브라우저) {#using-snapshot-browser}
 
 브라우저에서는 `get_elements`가 제공되지 않으므로 `snapshot`을 사용하세요. 이 도구는 페이지를 `button "Save" [ref=e3]`과 같은 ref가 포함된 접근성 트리로 반환합니다. ref를 `click_element`, `set_value` 또는 `select_option`에 전달하거나, 여러 ref를 `perform_actions`에 전달하세요.
 
@@ -371,7 +371,7 @@ Take a snapshot with find "Save"
 Take a snapshot with full enabled
 ```
 
-### `get_accessibility_tree` 사용하기 (Electron 세션)
+### `get_accessibility_tree` 사용하기 (Electron 세션) {#using-get_accessibility_tree-electron-sessions}
 
 `get_accessibility_tree`는 Electron 세션에서만 제공됩니다. ARIA 역할로 필터링하고 페이지네이션을 지원합니다:
 

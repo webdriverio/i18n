@@ -4,17 +4,17 @@ title: Для вебзастосунків
 description: "Інтеграція тестів WebdriverIO для вебзастосунків із BrowserStack Percy для візуального тестування: від створення проєкту до запуску збірок."
 ---
 
-## Інтегруйте свої тести WebdriverIO з Percy
+## Інтегруйте свої тести WebdriverIO з Percy {#integrate-your-webdriverio-tests-with-percy}
 
 Перед інтеграцією ви можете ознайомитися з [навчальним посібником Percy щодо зразкової збірки для WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Інтегруйте свої автоматизовані тести WebdriverIO з BrowserStack Percy. Ось огляд кроків інтеграції:
 
-### Крок 1: Створіть проєкт Percy
+### Крок 1: Створіть проєкт Percy {#step-1-create-a-percy-project}
 [Увійдіть](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) у Percy. У Percy створіть проєкт типу Web, а потім дайте проєкту назву. Після створення проєкту Percy згенерує токен. Запишіть його. Вам потрібно буде використати його для встановлення змінної середовища на наступному кроці.
 
 Докладніше про створення проєкту дивіться в розділі [Створення проєкту Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Крок 2: Встановіть токен проєкту як змінну середовища
+### Крок 2: Встановіть токен проєкту як змінну середовища {#step-2-set-the-project-token-as-an-environment-variable}
 
 Виконайте наведену команду, щоб встановити PERCY_TOKEN як змінну середовища:
 
@@ -24,7 +24,7 @@ $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Крок 3: Встановіть залежності Percy
+### Крок 3: Встановіть залежності Percy {#step-3-install-percy-dependencies}
 
 Встановіть компоненти, необхідні для налаштування середовища інтеграції для вашого набору тестів.
 
@@ -34,7 +34,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### Крок 4: Оновіть свій тестовий скрипт
+### Крок 4: Оновіть свій тестовий скрипт {#step-4-update-your-test-script}
 
 Імпортуйте бібліотеку Percy, щоб використовувати метод і атрибути, необхідні для створення знімків екрана.
 У наведеному нижче прикладі функція percySnapshot() використовується в асинхронному режимі:
@@ -78,7 +78,7 @@ await browser.deleteSession();
 ```sh
 percySnapshot(name[, options])
 ```
-### Автономний режим
+### Автономний режим {#standalone-mode}
 
 ```sh
 percySnapshot(browser, name[, options])
@@ -90,7 +90,7 @@ percySnapshot(browser, name[, options])
 
 Щоб дізнатися більше, дивіться [Знімок Percy](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Крок 5: Запустіть Percy
+### Крок 5: Запустіть Percy {#step-5-run-percy}
 Запустіть свої тести за допомогою команди `percy exec`, як показано нижче:
 
 Якщо ви не можете використовувати команду `percy:exec` або бажаєте запускати тести за допомогою параметрів запуску IDE, ви можете використовувати команди `percy:exec:start` і `percy:exec:stop`. Щоб дізнатися більше, відвідайте [Запуск Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
@@ -114,7 +114,7 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## Відвідайте наступні сторінки для отримання додаткової інформації:
+## Відвідайте наступні сторінки для отримання додаткової інформації: {#visit-the-following-pages-for-more-details}
 - [Інтеграція тестів WebdriverIO з Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Сторінка про змінні середовища](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Інтеграція за допомогою BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), якщо ви використовуєте BrowserStack Automate.

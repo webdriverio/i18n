@@ -8,11 +8,11 @@ Ghi lại các phiên trình duyệt dưới dạng video `.webm`. Video đượ
 
 Có sẵn trên cả ba adapter - **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** và **[Nightwatch.js](/docs/devtools/nightwatch#screencast)**. Chế độ ghi hình khác nhau tùy theo framework (CDP push khi có thể, nếu không thì dùng polling - xem [Hỗ trợ trình duyệt](#browser-support) bên dưới).
 
-## Demo
+## Demo {#demo}
 
 ![Screencast Demo](/img/devtools/screencast.gif)
 
-## Thiết lập
+## Thiết lập {#setup}
 
 Việc mã hóa screencast yêu cầu tệp thực thi **ffmpeg** có trong `PATH`. Wrapper `fluent-ffmpeg` được cài đặt cùng với adapter, vì vậy bạn không cần thêm gì khác:
 
@@ -24,7 +24,7 @@ sudo apt install ffmpeg    # Ubuntu/Debian
 
 Nếu không có ffmpeg, trình ghi hình vẫn chạy, nhưng bước mã hóa sẽ ghi log một cảnh báo và không tạo ra tệp nào.
 
-## Cấu hình
+## Cấu hình {#configuration}
 
 ```ts
 services: [
@@ -43,7 +43,7 @@ services: [
 ]
 ```
 
-## Tùy chọn
+## Tùy chọn {#options}
 
 | Tùy chọn | Kiểu | Mặc định | Mô tả |
 |---|---|---|---|
@@ -66,14 +66,14 @@ Tính năng ghi hình hoạt động trên tất cả các trình duyệt chính
 
 Không cần thay đổi cấu hình để chuyển chế độ - service tự động phát hiện khả năng của trình duyệt và ghi log chế độ đang hoạt động.
 
-## Hành vi
+## Hành vi {#behaviour}
 
 - Việc ghi hình bắt đầu khi phiên trình duyệt mở và dừng khi phiên đóng.
 - Các khung hình trống ở đầu (được ghi trước lần điều hướng URL đầu tiên) sẽ tự động bị cắt bỏ để video bắt đầu từ hành động có ý nghĩa đầu tiên trên trang.
 - Nếu `browser.reloadSession()` được gọi giữa chừng, service sẽ hoàn tất bản ghi hiện tại và bắt đầu một bản ghi mới cho phiên mới. Mỗi phiên tạo ra tệp `.webm` riêng.
 - Khi có nhiều bản ghi, giao diện DevTools hiển thị một dropdown **Recording N** để chuyển đổi giữa chúng.
 
-### Vị trí lưu tệp đầu ra
+### Vị trí lưu tệp đầu ra {#where-output-files-land}
 
 Mọi adapter đều ghi vào thư mục `test-results/`; thư mục gốc chứa nó thì khác nhau, vì các adapter dùng chung một bộ phân giải đường dẫn nhưng cung cấp đầu vào khác nhau:
 
@@ -85,7 +85,7 @@ Mọi adapter đều ghi vào thư mục `test-results/`; thư mục gốc chứ
 
 Các thư mục nằm trong `node_modules/` sẽ bị bỏ qua trên luồng Selenium/Nightwatch để các workspace dùng symlink không đổ video vào thư mục dependency, và thư mục không thể ghi sẽ được chuyển sang ứng viên tiếp theo.
 
-## Tệp đầu ra
+## Tệp đầu ra {#output-files}
 
 Chế độ live truyền dữ liệu đã ghi đến dashboard qua WebSocket và **không ghi tệp trace nào ra đĩa** — để có một artifact di động, hãy dùng [trace mode](/docs/devtools/wdio/trace-mode) (`trace.zip`). Tệp duy nhất mà chế độ live ghi ra là video screencast, và chỉ khi `screencast.enabled: true`. Tên tệp phụ thuộc vào từng adapter (tên framework xuất hiện trong tiền tố):
 

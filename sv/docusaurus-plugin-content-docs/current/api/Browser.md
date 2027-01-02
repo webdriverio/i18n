@@ -10,7 +10,7 @@ Browser-objektet är sessionsinstansen som du använder för att styra webbläsa
 
 Sessionen initieras av testköraren. Detsamma gäller för att avsluta sessionen. Detta görs också av testkörarprocessen.
 
-## Egenskaper
+## Egenskaper {#properties}
 
 Ett browser-objekt har följande egenskaper:
 
@@ -35,7 +35,7 @@ Ett browser-objekt har följande egenskaper:
 | `mobileContext` | `string`  | Denna ger den **aktuella** kontexten som drivrutinen befinner sig i, till exempel `NATIVE_APP`, `WEBVIEW_<packageName>` för Android eller `WEBVIEW_<pid>` för iOS. Den sparar ett extra WebDriver-anrop till `driver.getContext()`. Se mer under [Mobilflaggor](#mobile-flags). |
 
 
-## Metoder
+## Metoder {#methods}
 
 Baserat på den automatiseringsbackend som används för din session identifierar WebdriverIO vilka [protokollkommandon](/docs/api/protocols) som kommer att kopplas till [browser-objektet](/docs/api/browser). Om du till exempel kör en automatiserad session i Chrome har du tillgång till Chromium-specifika kommandon som [`elementHover`](/docs/api/chromium#elementhover) men inte till några av [Appium-kommandona](/docs/api/appium). Dessa kopplas till varje session som drivs av Appium, se [Appium-flagga](#appium-flag).
 
@@ -49,9 +49,9 @@ Utöver detta finns följande kommandon tillgängliga:
 | `overwriteCommand` | - `commandName` (Typ: `String`)<br />- `fn` (Typ: `Function`)<br />- `attachToElement` (Typ: `boolean`) | Gör det möjligt att skriva över valfritt webbläsarkommando med anpassad funktionalitet. Använd med försiktighet eftersom det kan förvirra ramverksanvändare. Läs mer i guiden [Anpassade kommandon](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Typ: `String`)<br />- `fn` (Typ: `Function`) | Gör det möjligt att definiera en anpassad selektorstrategi, läs mer i guiden [Selektorer](/docs/selectors#custom-selector-strategies). |
 
-## Anmärkningar
+## Anmärkningar {#remarks}
 
-### Mobilflaggor
+### Mobilflaggor {#mobile-flags}
 
 Om du behöver anpassa ditt test baserat på om din session körs på en mobil enhet eller inte, kan du använda mobilflaggorna för att kontrollera detta.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Appium-flagga
+### Appium-flagga {#appium-flag}
 
 Flaggan `isAppium` är `true` för varje session som drivs av Appium. Detta inkluderar alla mobila sessioner, samt sessioner med Appium-drivrutiner som inte automatiserar en mobil enhet och för vilka `isMobile` är `false`, t.ex. Appiums `safari`-, `gecko`- eller `chromium`-drivrutin:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### Händelser
+### Händelser {#events}
 Browser-objektet är en EventEmitter och ett antal händelser sänds ut för dina användningsfall.
 
 Här är en lista över händelser. Tänk på att detta ännu inte är den fullständiga listan över tillgängliga händelser.
 Bidra gärna till att uppdatera dokumentet genom att lägga till beskrivningar av fler händelser här.
 
-#### `command`
+#### `command` {#command}
 
 Denna händelse sänds ut när WebdriverIO skickar ett WebDriver Classic-kommando. Den innehåller följande information:
 
@@ -161,13 +161,13 @@ Denna händelse sänds ut när WebdriverIO skickar ett WebDriver Classic-kommand
 - `endpoint`: kommandots endpoint, t.ex. `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: kommandots payload, t.ex. `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 Denna händelse sänds ut när WebdriverIO tar emot ett resultat av ett WebDriver Classic-kommando. Den innehåller samma information som `command`-händelsen med tillägg av följande information:
 
 - `result`: kommandots resultat
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 Denna händelse sänds ut när WebdriverIO skickar ett WebDriver Bidi-kommando till webbläsardrivrutinen. Den innehåller information om:
 
@@ -175,7 +175,7 @@ Denna händelse sänds ut när WebdriverIO skickar ett WebDriver Bidi-kommando t
 - `params`: tillhörande kommandoparameter (se [API](/docs/api/webdriverBidi))
 - `id`: kommandots id, samma som i `bidiResult`-händelsen för detta kommando
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 Vid en lyckad kommandokörning kommer händelsens payload att vara:
 
@@ -191,7 +191,7 @@ Vid ett kommandofel kommer händelsens payload att vara:
 - `message`: detaljer om felet
 - `stacktrace`: en stackspårning
 
-#### `request.start`
+#### `request.start` {#requeststart}
 Denna händelse utlöses innan en WebDriver-förfrågan skickas till drivrutinen. Den innehåller information om förfrågan och dess payload.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 Denna händelse utlöses när förfrågan till drivrutinen har fått ett svar. Händelseobjektet innehåller antingen svarskroppen som resultat eller ett fel om WebDriver-kommandot misslyckades.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 Retry-händelsen kan meddela dig när WebdriverIO försöker köra kommandot igen, t.ex. på grund av ett nätverksproblem. Den innehåller information om felet som orsakade det nya försöket och antalet nya försök som redan gjorts.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 Detta är en händelse för att mäta operationer på WebDriver-nivå. Närhelst WebdriverIO skickar en förfrågan till WebDriver-backend kommer denna händelse att sändas ut med användbar information:
 
 - `durationMillisecond`: Förfrågans varaktighet i millisekunder.
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### Anpassade kommandon
+### Anpassade kommandon {#custom-commands}
 
 Du kan definiera anpassade kommandon i browser-omfånget för att abstrahera bort arbetsflöden som används ofta. Ta en titt på vår guide om [Anpassade kommandon](/docs/customcommands#adding-custom-commands) för mer information.

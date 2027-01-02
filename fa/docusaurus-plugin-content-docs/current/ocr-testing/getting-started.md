@@ -4,7 +4,7 @@ title: شروع به کار
 description: "نصب و پیکربندی @wdio/ocr-service، راه‌اندازی پشتیبانی از TypeScript و تنظیم گزینه‌های کنتراست، پوشه تصاویر و زبان."
 ---
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه این است که `@wdio/ocr-service` را به عنوان یک وابستگی در فایل `package.json` خود نگه دارید.
 
@@ -27,7 +27,7 @@ npm install @wdio/ocr-service --save-dev
 [Tesseract](https://github.com/tesseract-ocr/tesseract) مراجعه کنید.
 :::
 
-## پشتیبانی از Typescript
+## پشتیبانی از Typescript {#typescript-support}
 
 اطمینان حاصل کنید که `@wdio/ocr-service` را به فایل پیکربندی `tsconfig.json` خود اضافه کرده‌اید.
 
@@ -39,7 +39,7 @@ npm install @wdio/ocr-service --save-dev
 }
 ```
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 برای استفاده از این سرویس باید `ocr` را به آرایه services در `wdio.conf.ts` اضافه کنید
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### گزینه‌های پیکربندی
+### گزینه‌های پیکربندی {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 هرچه کنتراست بیشتر باشد، تصویر تیره‌تر است و برعکس. این می‌تواند به یافتن متن در یک تصویر کمک کند. این گزینه مقادیری بین `-1` و `1` را می‌پذیرد.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ exports.config = {
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 زبانی که Tesseract تشخیص خواهد داد. اطلاعات بیشتر را می‌توانید [اینجا](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) پیدا کنید و زبان‌های پشتیبانی‌شده را می‌توانید [اینجا](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts) ببینید.
 
 </Option>
-## لاگ‌ها
+## لاگ‌ها {#logs}
 
 این ماژول به طور خودکار لاگ‌های اضافی را به لاگ‌های WebdriverIO اضافه می‌کند. این ماژول در لاگ‌های `INFO` و `WARN` با نام `@wdio/ocr-service` می‌نویسد.
 نمونه‌ها را می‌توانید در زیر پیدا کنید.

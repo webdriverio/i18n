@@ -14,9 +14,9 @@ Para simplificar el proceso, WebdriverIO introduce **comandos móviles personali
     title="WebdriverIO Tutorials - Enhanced Mobile Commands"
 />
 
-## ¿Por qué comandos móviles personalizados?
+## ¿Por qué comandos móviles personalizados? {#why-custom-mobile-commands}
 
-### 1. **Simplificación de API complejas**
+### 1. **Simplificación de API complejas** {#1-simplifying-complex-apis}
 Algunos comandos de Appium, como los gestos o las interacciones con elementos, implican una sintaxis extensa y complicada. Por ejemplo, ejecutar una acción de pulsación larga con la API nativa de Appium requiere construir manualmente una cadena de `action`:
 
 ```ts
@@ -39,7 +39,7 @@ await $('~Contacts').longPress();
 
 Esto reduce drásticamente el código repetitivo, haciendo que tus scripts sean más limpios y fáciles de entender.
 
-### 2. **Abstracción multiplataforma**
+### 2. **Abstracción multiplataforma** {#2-cross-platform-abstraction}
 Las aplicaciones móviles a menudo requieren un manejo específico para cada plataforma. Por ejemplo, el desplazamiento en aplicaciones nativas difiere significativamente entre [Android](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/#mobile-scrollgesture) e [iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/#mobile-scroll). WebdriverIO cierra esta brecha proporcionando comandos unificados como `scrollIntoView()` que funcionan sin problemas en todas las plataformas, independientemente de la implementación subyacente.
 
 ```ts
@@ -48,15 +48,15 @@ await $('~element').scrollIntoView();
 
 Esta abstracción garantiza que tus pruebas sean portables y no requieran ramificaciones constantes ni lógica condicional para tener en cuenta las diferencias entre sistemas operativos.
 
-### 3. **Mayor productividad**
+### 3. **Mayor productividad** {#3-increased-productivity}
 Al reducir la necesidad de comprender e implementar comandos de Appium de bajo nivel, los comandos móviles de WebdriverIO te permiten centrarte en probar la funcionalidad de tu aplicación en lugar de lidiar con matices específicos de cada plataforma. Esto es especialmente beneficioso para equipos con experiencia limitada en automatización móvil o para aquellos que buscan acelerar su ciclo de desarrollo.
 
-### 4. **Consistencia y mantenibilidad**
+### 4. **Consistencia y mantenibilidad** {#4-consistency-and-maintainability}
 Los comandos personalizados aportan uniformidad a tus scripts de prueba. En lugar de tener implementaciones diferentes para acciones similares, tu equipo puede confiar en comandos estandarizados y reutilizables. Esto no solo hace que la base de código sea más fácil de mantener, sino que también facilita la incorporación de nuevos miembros al equipo.
 
-## ¿Por qué mejorar ciertos comandos móviles?
+## ¿Por qué mejorar ciertos comandos móviles? {#why-enhance-certain-mobile-commands}
 
-### 1. Mayor flexibilidad
+### 1. Mayor flexibilidad {#1-adding-flexibility}
 Ciertos comandos móviles se han mejorado para ofrecer opciones y parámetros adicionales que no están disponibles en las API predeterminadas de Appium. Por ejemplo, WebdriverIO añade lógica de reintentos, tiempos de espera y la capacidad de filtrar webviews según criterios específicos, lo que permite un mayor control sobre escenarios complejos.
 
 ```ts
@@ -70,7 +70,7 @@ await driver.getContexts({
 
 Estas opciones ayudan a adaptar los scripts de automatización al comportamiento dinámico de la aplicación sin código repetitivo adicional.
 
-### 2. Mejora de la usabilidad
+### 2. Mejora de la usabilidad {#2-improving-usability}
 Los comandos mejorados abstraen las complejidades y los patrones repetitivos presentes en las API nativas. Te permiten realizar más acciones con menos líneas de código, reduciendo la curva de aprendizaje para los nuevos usuarios y haciendo que los scripts sean más fáciles de leer y mantener.
 
 ```ts
@@ -82,7 +82,7 @@ await driver.switchContext({
 
 En comparación con los métodos predeterminados de Appium, los comandos mejorados eliminan la necesidad de pasos adicionales, como obtener manualmente los contextos disponibles y filtrarlos.
 
-### 3. Estandarización del comportamiento
+### 3. Estandarización del comportamiento {#3-standardizing-behavior}
 WebdriverIO garantiza que los comandos mejorados se comporten de forma coherente en plataformas como Android e iOS. Esta abstracción multiplataforma minimiza la necesidad de lógica condicional basada en el sistema operativo, lo que da lugar a scripts de prueba más fáciles de mantener.
 
 ```ts
@@ -92,7 +92,7 @@ await $('~element').scrollIntoView();
 
 Esta estandarización simplifica las bases de código, especialmente para los equipos que automatizan pruebas en múltiples plataformas.
 
-### 4. Mayor fiabilidad
+### 4. Mayor fiabilidad {#4-increasing-reliability}
 Al incorporar mecanismos de reintento, valores predeterminados inteligentes y mensajes de error detallados, los comandos mejorados reducen la probabilidad de pruebas inestables. Estas mejoras garantizan que tus pruebas sean resistentes a problemas como retrasos en la inicialización de webviews o estados transitorios de la aplicación.
 
 ```ts
@@ -106,7 +106,7 @@ await driver.switchContext({
 
 Esto hace que la ejecución de las pruebas sea más predecible y menos propensa a fallos causados por factores del entorno.
 
-### 5. Mejora de las capacidades de depuración
+### 5. Mejora de las capacidades de depuración {#5-enhancing-debugging-capabilities}
 Los comandos mejorados a menudo devuelven metadatos más completos, lo que facilita la depuración de escenarios complejos, especialmente en aplicaciones híbridas. Por ejemplo, comandos como getContext y getContexts pueden devolver información detallada sobre los webviews, incluidos el título, la URL y el estado de visibilidad.
 
 ```ts
@@ -120,34 +120,34 @@ Estos metadatos ayudan a identificar y resolver problemas más rápidamente, mej
 
 Al mejorar los comandos móviles, WebdriverIO no solo facilita la automatización, sino que también se alinea con su misión de proporcionar a los desarrolladores herramientas potentes, fiables e intuitivas.
 
-## Aplicaciones híbridas
+## Aplicaciones híbridas {#hybrid-apps}
 
 Las aplicaciones híbridas combinan contenido web con funcionalidad nativa y requieren un manejo especializado durante la automatización. Estas aplicaciones utilizan webviews para mostrar contenido web dentro de una aplicación nativa. WebdriverIO proporciona métodos mejorados para trabajar con aplicaciones híbridas de forma eficaz.
 
-### Comprender los webviews
+### Comprender los webviews {#understanding-webviews}
 Un webview es un componente similar a un navegador integrado en una aplicación nativa:
 
 - **Android:** Los webviews se basan en Chrome/System Webview y pueden contener varias páginas (similares a las pestañas del navegador). Estos webviews requieren ChromeDriver para automatizar las interacciones. Appium puede determinar automáticamente la versión de ChromeDriver necesaria en función de la versión de System WebView o de Chrome instalada en el dispositivo y descargarla automáticamente si aún no está disponible. Este enfoque garantiza una compatibilidad perfecta y minimiza la configuración manual. Consulta la [documentación de Appium UIAutomator2](https://appium.github.io/appium-uiautomator2-driver/latest/guides/hybrid/#automatic-discovery) para saber cómo Appium descarga automáticamente la versión correcta de ChromeDriver.
 - **iOS:** Los webviews funcionan con Safari (WebKit) y se identifican mediante ID genéricos como `WEBVIEW_{id}`.
 
-### Desafíos de las aplicaciones híbridas
+### Desafíos de las aplicaciones híbridas {#challenges-with-hybrid-apps}
 1. Identificar el webview correcto entre varias opciones.
 2. Obtener metadatos adicionales, como el título, la URL o el nombre del paquete, para tener un mejor contexto.
 3. Manejar las diferencias específicas de cada plataforma entre Android e iOS.
 4. Cambiar de forma fiable al contexto correcto en una aplicación híbrida.
 
-### Comandos clave para aplicaciones híbridas
+### Comandos clave para aplicaciones híbridas {#key-commands-for-hybrid-apps}
 
-#### 1. `getContext`
+#### 1. `getContext` {#1-getcontext}
 Obtiene el contexto actual de la sesión. De forma predeterminada, se comporta como el método getContext de Appium, pero puede proporcionar información detallada del contexto cuando se habilita `returnDetailedContext`. Para más información, consulta [`getContext`](/docs/api/mobile/getContext)
 
-#### 2. `getContexts`
+#### 2. `getContexts` {#2-getcontexts}
 Devuelve una lista detallada de los contextos disponibles, mejorando el método contexts de Appium. Esto facilita identificar el webview correcto para la interacción sin necesidad de llamar a comandos adicionales para determinar el título, la URL o el `bundleId|packageName` activo. Para más información, consulta [`getContexts`](/docs/api/mobile/getContexts)
 
-#### 3. `switchContext`
+#### 3. `switchContext` {#3-switchcontext}
 Cambia a un webview específico según su nombre, título o URL. Proporciona flexibilidad adicional, como el uso de expresiones regulares para la coincidencia. Para más información, consulta [`switchContext`](/docs/api/mobile/switchContext)
 
-### Características clave para aplicaciones híbridas
+### Características clave para aplicaciones híbridas {#key-features-for-hybrid-apps}
 1. Metadatos detallados: obtén detalles completos para la depuración y un cambio de contexto fiable.
 2. Consistencia multiplataforma: comportamiento unificado para Android e iOS, gestionando sin problemas las particularidades de cada plataforma.
 3. Lógica de reintentos personalizada (Android): ajusta los intervalos de reintento y los tiempos de espera para la detección de webviews.

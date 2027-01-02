@@ -6,7 +6,7 @@ description: "@wdio/browser-runner இலிருந்து fn, spyOn மற�
 
 சோதனைகளை எழுதும்போது, ஒரு உள் — அல்லது வெளிப்புற — சேவையின் "போலி" பதிப்பை உருவாக்க வேண்டிய தேவை விரைவில் அல்லது தாமதமாக வந்தே தீரும். இது பொதுவாக மாக்கிங் (mocking) என்று அழைக்கப்படுகிறது. WebdriverIO உங்களுக்கு உதவ utility functions-ஐ வழங்குகிறது. அவற்றை அணுக நீங்கள் `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` செய்யலாம். கிடைக்கக்கூடிய மாக்கிங் utilities பற்றிய கூடுதல் தகவல்களை [API ஆவணங்களில்](/docs/api/modules#wdiobrowser-runner) காணலாம்.
 
-## Functions
+## Functions {#functions}
 
 உங்கள் கூறு சோதனைகளின் ஒரு பகுதியாக குறிப்பிட்ட function handlers அழைக்கப்படுகின்றனவா என்பதைச் சரிபார்க்க, `@wdio/browser-runner` module மாக்கிங் primitives-ஐ export செய்கிறது. இந்த functions அழைக்கப்பட்டனவா என்பதைச் சோதிக்க அவற்றை நீங்கள் பயன்படுத்தலாம். இந்த methods-ஐ பின்வருமாறு import செய்யலாம்:
 
@@ -100,13 +100,13 @@ describe('Lit Component testing', () => {
 
 நிச்சயமாக, browser சூழலை ஆதரிக்கும் வரை, [SinonJS](https://sinonjs.org/) போன்ற வேறு எந்த spy framework-ஐயும் நீங்கள் நிறுவி import செய்யலாம்.
 
-## Modules
+## Modules {#modules}
 
 வேறு ஏதேனும் code-இல் அழைக்கப்படும் local modules-ஐ மாக் செய்யவும் அல்லது third-party libraries-ஐக் கண்காணிக்கவும். இதன் மூலம் arguments, output ஆகியவற்றைச் சோதிக்கலாம் அல்லது அதன் செயலாக்கத்தையே மீண்டும் வரையறுக்கலாம்.
 
 functions-ஐ மாக் செய்ய இரண்டு வழிகள் உள்ளன: சோதனை code-இல் பயன்படுத்த ஒரு mock function-ஐ உருவாக்குவது, அல்லது ஒரு module dependency-ஐ override செய்ய manual mock ஒன்றை எழுதுவது.
 
-### File Imports-ஐ மாக் செய்தல்
+### File Imports-ஐ மாக் செய்தல் {#mocking-file-imports}
 
 ஒரு click-ஐக் கையாள, நமது கூறு ஒரு கோப்பிலிருந்து utility method ஒன்றை import செய்கிறது என்று கற்பனை செய்து கொள்வோம்.
 
@@ -155,7 +155,7 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### Dependencies-ஐ மாக் செய்தல்
+### Dependencies-ஐ மாக் செய்தல் {#mocking-dependencies}
 
 நமது API-இலிருந்து users-ஐப் பெறும் ஒரு class நம்மிடம் இருப்பதாக வைத்துக் கொள்வோம். அந்த class API-ஐ அழைக்க [`axios`](https://github.com/axios/axios)-ஐப் பயன்படுத்தி, பின்னர் அனைத்து users-ஐயும் கொண்ட data attribute-ஐத் திருப்பி அனுப்புகிறது:
 
@@ -205,7 +205,7 @@ describe('User API', () => {
 })
 ```
 
-## Partials
+## Partials {#partials}
 
 ஒரு module-இன் துணைப் பகுதிகளை மாக் செய்யலாம், மீதமுள்ள module அதன் உண்மையான செயலாக்கத்தையே வைத்துக் கொள்ளலாம்:
 
@@ -244,7 +244,7 @@ describe('partial mock', () => {
 })
 ```
 
-## Manual Mocks
+## Manual Mocks {#manual-mocks}
 
 Manual mocks, `__mocks__/` துணை directory-இல் (`automockDir` option-ஐயும் பார்க்கவும்) ஒரு module-ஐ எழுதுவதன் மூலம் வரையறுக்கப்படுகின்றன. நீங்கள் மாக் செய்யும் module ஒரு Node module ஆக இருந்தால் (எ.கா.: `lodash`), mock-ஐ `__mocks__` directory-இல் வைக்க வேண்டும், அது தானாகவே மாக் செய்யப்படும். `mock('module_name')`-ஐ வெளிப்படையாக அழைக்க வேண்டிய அவசியமில்லை.
 
@@ -270,7 +270,7 @@ import { unmock } from '@wdio/browser-runner'
 unmock('lodash')
 ```
 
-## Hoisting
+## Hoisting {#hoisting}
 
 browser-இல் மாக்கிங் வேலை செய்ய, WebdriverIO சோதனைக் கோப்புகளை மீண்டும் எழுதி, mock அழைப்புகளை மற்ற அனைத்திற்கும் மேலே hoist செய்கிறது (Jest-இல் உள்ள hoisting சிக்கல் பற்றிய [இந்த வலைப்பதிவு இடுகையையும்](https://www.coolcomputerclub.com/posts/jest-hoist-await/) பார்க்கவும்). இது mock resolver-க்குள் variables-ஐ அனுப்பும் முறையைக் கட்டுப்படுத்துகிறது, எ.கா.:
 
@@ -304,7 +304,7 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## Requests
+## Requests {#requests}
 
 API அழைப்புகள் போன்ற browser requests-ஐ மாக் செய்ய நீங்கள் விரும்பினால், [Request Mock and Spies](/docs/mocksandspies) பகுதிக்குச் செல்லவும்.
 

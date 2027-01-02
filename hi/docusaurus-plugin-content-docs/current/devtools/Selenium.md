@@ -15,7 +15,7 @@ JavaScript **Mocha**, **Jest**, **Cucumber**, या एक साधारण �
 
 नीचे दिए गए टैब में अपनी भाषा चुनें; आपका चुनाव पूरे पेज पर लागू रहता है।
 
-## इंस्टॉलेशन
+## इंस्टॉलेशन {#installation}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -48,7 +48,7 @@ pip यह आपके लिए नहीं कर सकता: wheel मे
 </TabItem>
 </Tabs>
 
-## सेटअप
+## सेटअप {#setup}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -57,7 +57,7 @@ pip यह आपके लिए नहीं कर सकता: wheel मे
 
 नीचे दिया गया हर ब्लॉक `DevTools.configure(...)` कॉल सहित एक **पूर्ण, कॉपी-पेस्ट के लिए तैयार उदाहरण** है। जिस रनर का आप उपयोग करते हैं उसे चुनें, स्निपेट को अपने प्रोजेक्ट में डालें, और चलाएँ।
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > विकल्प: प्रति-फ़ाइल इम्पोर्ट छोड़ दें और पूरे रन के लिए प्लगइन को एक बार लोड करने के लिए `mocha --require @wdio/selenium-devtools` का उपयोग करें। यदि आप गैर-डिफ़ॉल्ट विकल्प चाहते हैं तो आपको फिर भी कहीं एक बार `DevTools.configure(...)` कॉल करना होगा।
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ describe('login flow', () => {
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 Cucumber की विभाजित संरचना का अर्थ है तीन छोटी फ़ाइलें - एक प्लगइन लोड करने के लिए, एक World/hooks के लिए, और एक स्टेप परिभाषाओं के लिए।
 
@@ -223,7 +223,7 @@ After(async function () {
 cucumber-js --config cucumber.json
 ```
 
-### साधारण Node स्क्रिप्ट (बिना टेस्ट रनर)
+### साधारण Node स्क्रिप्ट (बिना टेस्ट रनर) {#plain-node-script-no-test-runner}
 
 यदि आप सीधे `node tests/google.test.js` चलाते हैं तो प्लगइन के अपने-आप हुक करने के लिए कोई रनर नहीं होता। डिफ़ॉल्ट रूप से आपको डैशबोर्ड में एक "Selenium Session" टेस्ट मिलता है, जो पूरी स्क्रिप्ट का प्रतिनिधित्व करता है: स्क्रिप्ट समाप्त होने पर इसे passed के रूप में बंद कर दिया जाता है (या यह वही स्थिति बनाए रखता है जो इसकी पहले से थी) और इसका सुइट अंतिम रूप दे दिया जाता है, ताकि डैशबोर्ड रन को समाप्त दिखाए। एक स्क्रिप्ट जो अपना ड्राइवर बंद करके दूसरा बनाती है, वह भी वही एक टेस्ट रहती है। नामित टेस्ट सीमा पाने के लिए, अपने काम के चारों ओर `DevTools.startTest` / `endTest` कॉल करें; `startTest` से खोला गया टेस्ट आपके अपने `endTest` से बंद होता है, स्क्रिप्ट के अंत में नहीं:
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 आपकी टेस्ट फ़ाइलों में कुछ भी नहीं जाता - प्लगइन अपने-आप खोजा जाता है, और एक फ़्लैग इसे रन के लिए चालू करता है:
 
@@ -300,7 +300,7 @@ devtools = true
 
 लाइव मोड में डैशबोर्ड एक समर्पित ब्राउज़र विंडो में खुलता है और **रन के बाद भी खुला रहता है** ताकि आप देख सकें कि क्या हुआ; समाप्त करने के लिए इसे बंद करें (या `Ctrl-C`)। दो प्रकार के रन opt in करने पर भी कैप्चर नहीं होते: `--collect-only`, जहाँ कुछ भी निष्पादित नहीं होता, और ऐसा रन जिसने कोई टेस्ट एकत्र नहीं किया - अन्यथा गलत टाइप किया गया पाथ आपके टर्मिनल को एक खाली डैशबोर्ड पर अटका देता।
 
-### साधारण Python स्क्रिप्ट (बिना टेस्ट रनर)
+### साधारण Python स्क्रिप्ट (बिना टेस्ट रनर) {#plain-python-script-no-test-runner}
 
 आपके मौजूदा Selenium कोड के चारों ओर दो पंक्तियाँ:
 
@@ -322,13 +322,13 @@ devtools.disable()
 
 यदि बैकएंड लॉन्च या उस तक पहुँचा नहीं जा सकता, तो `enable()` एक चेतावनी लॉग करता है और `None` लौटाता है। कैप्चर छोड़ दिया जाता है और आपके टेस्ट फिर भी चलते हैं - डैशबोर्ड का न होना कभी किसी सुइट को विफल नहीं करता।
 
-### समानांतर रन (`pytest -n`)
+### समानांतर रन (`pytest -n`) {#parallel-runs-pytest--n}
 
 **pytest-xdist बिना किसी अतिरिक्त कॉन्फ़िगरेशन के काम करता है।** एक रन में रिपोर्ट करने वाली हर प्रक्रिया को एक run id पर सहमत होना पड़ता है, अन्यथा बैकएंड हर कनेक्शन को एक नया रन मानता है और पिछले द्वारा कैप्चर की गई चीज़ें मिटा देता है। xdist के साथ वे सहमत होती हैं: प्लगइन **controller** में भी लोड होता है, और वहाँ कैप्चर सक्षम करने से xdist किसी भी worker को स्पॉन करने से पहले id तय हो जाती है - workers चाइल्ड प्रोसेस हैं, इसलिए वे इसे विरासत में पाते हैं।
 
 जो वास्तव में अलग रन के रूप में दिखता है: दो स्वतंत्र `pytest` इनवोकेशन, या एनवायरनमेंट के बिना शुरू किया गया worker। ऐसी प्रक्रियाओं को एक रन में जोड़ने के लिए स्वयं `DEVTOOLS_RUN_ID` एक्सपोर्ट करें।
 
-### रन नियंत्रण (Run, Rerun, Run-all)
+### रन नियंत्रण (Run, Rerun, Run-all) {#run-controls-run-rerun-run-all}
 
 तीनों pytest के अंतर्गत और साधारण स्क्रिप्ट के लिए काम करते हैं। रीरन चल रही प्रक्रिया को भेजा गया संदेश नहीं है: बैकएंड एक ऐसी कमांड से नई प्रक्रिया स्पॉन करता है जिसे एडैप्टर स्टार्टअप पर प्रकाशित करता है, और जो नियंत्रण यह पूरा नहीं कर सकता वह एक कारण के साथ अक्षम रहता है।
 
@@ -339,7 +339,7 @@ devtools.disable()
 
 दो सीमाएँ: जो डैशबोर्ड आपके कनेक्ट होने के समय पहले से चल रहा था वह उसी डायरेक्टरी को रखता है जिसमें वह शुरू हुआ था, और `pytest -n` के अंतर्गत डैशबोर्ड की स्थिति उस worker की होती है जो अंत में कनेक्ट हुआ।
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 विफल पंक्ति में Rerun के बगल में एक दूसरा बटन होता है। यह प्रयास का स्नैपशॉट लेता है, टेस्ट को फिर से चलाता है, और **Compare** टैब दोनों का अंतर दिखाता है: कमांड, कंसोल और नेटवर्क अगल-बगल। स्नैपशॉट रीरन शुरू होने से पहले लिया जाता है; नए रन के कनेक्ट हो जाने के बाद preserve करना अस्वीकार कर दिया जाता है (HTTP 409)। एक साधारण Rerun हर बेसलाइन को हटा देता है, इसलिए सामान्य रीरन के बाद Compare टैब गायब हो जाता है।
 
@@ -441,7 +441,7 @@ DevTools.configure({
 
 बैकएंड एक Node एप्लिकेशन है, इसलिए **हर मोड में Node.js 22.23.4+, 24.22.1+ या 26.15.1+ उपलब्ध होना चाहिए** (eMudhra intermediate CA compromise के लिए CA store फ़िक्स वाली पहली रिलीज़, और 26 पर CVE-2026-143945 के लिए `JSON.parse` फ़िक्स वाली पहली; विषम लाइनें 23 और 25 अस्वीकार की जाती हैं) - ट्रेस मोड में भी, जहाँ कोई डैशबोर्ड विंडो कभी नहीं खुलती। यह केवल UI नहीं है: पेज collector बैकएंड द्वारा सर्व किया जाता है, पूरी इवेंट स्ट्रीम इसके WebSocket पर चलती है, और ट्रेस मोड में यही आर्काइव भी बनाता है। `enable()` पहले ही Node की जाँच करता है और बाद में spawn timeout के रूप में विफल होने के बजाय बताता है कि क्या गायब है। एडैप्टर आपके लिए बैकएंड को इस क्रम में ढूँढता या लॉन्च करता है: वह बैकएंड जिसने इस रन को रीरन के रूप में स्पॉन किया, फिर `DEVTOOLS_PORT` (attach), फिर `DEVTOOLS_BACKEND_CMD`, फिर `selenium-devtools install-backend` द्वारा इंस्टॉल किया गया बैकएंड, फिर `npx @wdio/devtools-backend@<pinned version>`। पिन प्रति एडैप्टर रिलीज़ निश्चित है ताकि बैकएंड हमेशा एडैप्टर का wire contract बोले। बैकएंड वे पेज स्क्रिप्ट भी सर्व करता है जिन्हें एडैप्टर हर कमांड के बाद चलाता है (collector की readiness probe, उसका injection और drain, और navigation timing read), इसलिए स्क्रिप्ट वही हैं जो JavaScript एडैप्टर चलाते हैं। जो बैकएंड आप स्वयं शुरू करते हैं या `DEVTOOLS_PORT` या `DEVTOOLS_BACKEND_CMD` के साथ जुड़ते हैं, वह कम से कम एडैप्टर के पिन किए गए संस्करण जितना नया होना चाहिए: पुराने के साथ रन एक चेतावनी लॉग करता है और DOM replay और navigation timings बंद करके जारी रहता है। यदि आप इसे स्वयं प्रबंधित करना पसंद करते हैं तो [बैकएंड को अलग से चलाना](/docs/devtools/dashboard#running-the-backend-on-its-own) देखें, या `DEVTOOLS_PORT` को उस बैकएंड की ओर इंगित करें जिसे आप पहले से चला रहे हैं, जिस स्थिति में किसी स्थानीय Node की आवश्यकता नहीं है।
 
-### Assertions
+### Assertions {#assertions-1}
 
 पास और फ़ेल होने वाले `assert` स्टेटमेंट **expected** और **actual** वाली पंक्तियों के रूप में दिखाई देते हैं, और विफलताएँ Errors टैब तक पहुँचती हैं। Python का `assert` एक कॉल के बजाय एक स्टेटमेंट है, इसलिए Node एडैप्टर के `node:assert` पैचिंग के विपरीत यहाँ रैप करने के लिए कुछ नहीं है - परिणाम रनर से आता है।
 
@@ -474,7 +474,7 @@ DevTools.configure({
 
 ट्रेस मोड में बैकएंड port-bind, UI विंडो, और `screencast` विकल्प सभी छोड़ दिए जाते हैं। पूर्ण फ़ीचर संदर्भ के लिए (आर्टिफ़ैक्ट सामग्री, viewer, मोबाइल टेस्टिंग, `zip` बनाम `ndjson-directory` कब चुनें), [Trace Mode पेज](/docs/devtools/wdio/trace-mode) देखें।
 
-### प्रति-टेस्ट आर्टिफ़ैक्ट और retention
+### प्रति-टेस्ट आर्टिफ़ैक्ट और retention {#per-test-artifacts-and-retention}
 
 `traceGranularity: 'test'` पर हर टेस्ट को अपना आर्टिफ़ैक्ट फ़ोल्डर मिलता है, और `tracePolicy` तय करता है कि कौन-से रखे जाएँ (जैसे `retain-on-failure`)। उस मोड में आप प्रति-टेस्ट `screenshot` (PNG) और `video` (`.webm`) भी कैप्चर कर सकते हैं, और फ़्रेम-दर-फ़्रेम स्क्रबिंग के लिए ट्रेस में रिकॉर्ड की गई सघन `filmstrip` सक्षम कर सकते हैं। जब `allure-js-commons` रनर एडैप्टर सक्रिय होता है, तो प्रति-टेस्ट ट्रेस / स्क्रीनशॉट / वीडियो Allure रिपोर्ट से inline संलग्न होते हैं (और `emitArtifactsManifest` अपने-आप सक्षम होता है); अन्यथा वे `test-results/` में लिखे जाते हैं और मैनिफ़ेस्ट में रिकॉर्ड होते हैं।
 
@@ -597,7 +597,7 @@ pytest के अंतर्गत, एक स्पष्ट `devtools_trace` 
 </TabItem>
 </Tabs>
 
-### ट्रेस देखना
+### ट्रेस देखना {#viewing-the-trace}
 
 किसी भी ट्रेस `.zip` को first-party प्लेयर में खोलें — वही DevTools UI एक समर्पित **player** मोड में:
 
@@ -615,7 +615,7 @@ pnpm show-trace path/to/trace.zip     # devtools monorepo से
 
 कुछ भी इंस्टॉल किए बिना ट्रेस खोलने के लिए, या उसका लिंक साझा करने के लिए, [trace.webdriver.io](https://trace.webdriver.io) पर [hosted player](/docs/devtools/trace-player#hosted-player) का उपयोग करें: यह zip को आपके ब्राउज़र टैब में parse करता है और कुछ भी अपलोड नहीं करता, `?trace=<url>` के साथ किसी URL से zip खोलता है, और एक [लिंक](/docs/devtools/trace-player#links) यह बता सकता है कि किस एक्शन और टैब पर खुलना है।
 
-## सार्वजनिक API
+## सार्वजनिक API {#public-api}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -661,7 +661,7 @@ pytest के अंतर्गत प्लगइन यह सब `--devtools
 </TabItem>
 </Tabs>
 
-## उदाहरण
+## उदाहरण {#examples}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -691,7 +691,7 @@ Python उदाहरण [`examples/selenium-py/`](https://github.com/webdriver
 </TabItem>
 </Tabs>
 
-## फ़ीचर्स
+## फ़ीचर्स {#features}
 
 Selenium एडैप्टर दोनों भाषाओं में WebdriverIO जैसा ही DevTools UI अनुभव प्रदान करता है। नीचे का हर फ़ीचर बिना किसी प्रति-फ़ीचर कॉन्फ़िग के अपने-आप कैप्चर होता है — JavaScript में मूल `DevTools.configure({})`, या Python में `pytest --devtools`। कंसोल और नेटवर्क Selenium के BiDi handlers के माध्यम से स्ट्रीम होते हैं, JavaScript में एक injected-collector फ़ॉलबैक के साथ। लिंक प्रत्येक फ़ीचर के पूर्ण संदर्भ पर जाते हैं।
 
@@ -716,7 +716,7 @@ Python में रन का अपना आउटपुट भी Console �
 
 Python में स्क्रीनकास्ट को किसी कॉन्फ़िगरेशन की आवश्यकता नहीं है: Chrome CDP पर फ़्रेम स्ट्रीम करता है, अन्य ब्राउज़र हर कमांड के स्क्रीनशॉट पर वापस जाते हैं, और `.webm` एन्कोड करने के लिए `PATH` पर `ffmpeg` की आवश्यकता होती है। ट्रेस मोड में वही फ़्रेम `.webm` के बजाय आर्काइव की सघन filmstrip बन जाते हैं, इसलिए कुछ भी एन्कोड नहीं होता और `ffmpeg` की आवश्यकता नहीं है; बिना pushed stream के वह filmstrip कैप्चर की गई कमांड के स्क्रीनशॉट और अधिकतम हर 200 ms पर wait polls और reads से बनती है (देखें [ट्रेस मोड](#trace-mode))।
 
-## यह कैसे काम करता है
+## यह कैसे काम करता है {#how-it-works}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -750,13 +750,13 @@ Python में स्क्रीनकास्ट को किसी कॉ
 </TabItem>
 </Tabs>
 
-## मोबाइल (Appium)
+## मोबाइल (Appium) {#mobile-appium}
 
 Appium सेशन दोनों भाषाओं में, लाइव और ट्रेस मोड में कैप्चर होते हैं। एक मोबाइल-ब्राउज़र सेशन डेस्कटॉप सेशन की तरह कैप्चर होता है; एक नेटिव ऐप को प्लेटफ़ॉर्म के XML ट्री से कमांड, स्क्रीनशॉट और एलिमेंट डेटा मिलता है, बिना DOM के: ट्रेस मोड में हर एक्शन की एलिमेंट सूची और accessibility ट्री ऐप के पेज source से बनाए जाते हैं, जो उसके स्क्रीनशॉट के साथ पढ़ा जाता है, और iOS पर यही कैप्चर की अधिकांश लागत है। Python एडैप्टर पेज source को डैशबोर्ड बैकएंड को भेजता है, जो ट्रेस लिखते समय उन्हें बनाता है। यह एडैप्टर स्टार्टअप capabilities से निर्णय लेता है, इसलिए एक hybrid ऐप का webview भाग ऐसे कैप्चर होता है जैसे वह अभी भी नेटिव हो (केवल WebdriverIO service context switches का अनुसरण करती है)।
 
 इसे devtools रिपो के बिल्ड किए गए checkout के रूट से `pnpm demo:selenium:mobile` (JavaScript) या `pnpm demo:python:mobile` (Python) के साथ आज़माएँ (सेटअप स्टेप्स [उदाहरण चलाना](/docs/devtools/mobile#running-an-example) में)। `DEVTOOLS_MOBILE_PLATFORM=ios` iOS spec चलाता है, और `DEVTOOLS_MOBILE=web` डिवाइस का अपना ब्राउज़र चलाता है। पूर्वापेक्षाएँ [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md) में हैं; पूर्ण मोबाइल संदर्भ के लिए [Mobile Testing पेज](/docs/devtools/mobile) देखें। एक नेटिव ऐप का नेटवर्क तब कैप्चर होता है जब सेशन `appium:intercept: true` सेट करता है और Appium appium-interceptor प्लगइन चलाता है; देखें [Native app network](/docs/devtools/mobile#native-app-network)।
 
-## सीमाएँ
+## सीमाएँ {#limitations}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>

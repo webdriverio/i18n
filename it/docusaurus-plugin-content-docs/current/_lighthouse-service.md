@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 **Nota:** questo servizio attualmente supporta solo test in esecuzione su Google Chrome o Chromium! Dato che la maggior parte dei fornitori cloud non espone l'accesso al Chrome DevTools Protocol, questo servizio solitamente funziona solo quando si eseguono test localmente o attraverso un [Selenium Grid](https://www.selenium.dev/documentation/grid/) v4 o superiore.
 
-## Installazione
+## Installazione {#installation}
 
 Il modo più semplice è mantenere `@wdio/lighthouse-service` come dipendenza di sviluppo nel tuo `package.json`, tramite:
 
@@ -21,7 +21,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 Le istruzioni su come installare `WebdriverIO` possono essere trovate [qui](https://webdriver.io/docs/gettingstarted).
 
-## Configurazione
+## Configurazione {#configuration}
 
 Per utilizzare il servizio devi solo aggiungere il servizio alla tua lista di servizi nel tuo `wdio.conf.js`, così:
 
@@ -34,11 +34,11 @@ export const config = {
 };
 ```
 
-## Utilizzo
+## Utilizzo {#usage}
 
 Il `@wdio/lighthouse-service` ti permette di eseguire test di accessibilità e performance di Google Lighthouse attraverso WebdriverIO.
 
-### Test di Performance
+### Test di Performance {#performance-testing}
 
 Il servizio Lighthouse ti permette di acquisire dati di performance da ogni caricamento di pagina o transizione di pagina causata da un clic. Per abilitarlo chiama `browser.enablePerformanceAudits(<options>)`. Dopo aver acquisito tutti i dati di performance necessari, disabilitalo per ripristinare le impostazioni di throttling, ad esempio:
 
@@ -79,7 +79,7 @@ describe('JSON.org page', () => {
 
 I seguenti comandi con i loro risultati sono disponibili:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 Ottiene le metriche di performance più comunemente utilizzate, ad esempio:
 
@@ -104,7 +104,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 Ottiene alcune diagnostiche utili sul caricamento della pagina.
 
@@ -131,7 +131,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 Restituisce un elenco con una suddivisione di tutte le attività del thread principale e la loro durata totale.
 
@@ -147,7 +147,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 Restituisce il [Lighthouse Performance Score](https://developers.google.com/web/tools/lighthouse/scoring) che è una media ponderata delle seguenti metriche: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` o `cumulativeLayoutShift`.
 
@@ -158,7 +158,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 Abilita gli audit automatici delle prestazioni per tutti i caricamenti di pagina causati dalla chiamata del comando `url` o cliccando su un link o qualsiasi cosa che provochi un caricamento di pagina. Puoi passare un oggetto di configurazione per determinare alcune opzioni di throttling. Il profilo di throttling predefinito è rete `Good 3G` con un throttling CPU 4x.
 
@@ -173,7 +173,7 @@ await browser.enablePerformanceAudits({
 
 I seguenti profili di throttling di rete sono disponibili: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` e `online` (nessun throttling).
 
-### Test PWA
+### Test PWA {#pwa-testing}
 
 Con il comando `checkPWA`, puoi verificare se la tua web app è conforme agli ultimi standard web per quanto riguarda le progressive web app. Controlla:
 
@@ -193,7 +193,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### Comando `startTracing(categories, samplingFrequency)`
+### Comando `startTracing(categories, samplingFrequency)` {#starttracingcategories-samplingfrequency-command}
 
 Inizia a tracciare il browser. Puoi facoltativamente passare categorie di tracciamento personalizzate (predefinito a [questa lista](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) e la frequenza di campionamento (predefinita a `10000`).
 
@@ -201,7 +201,7 @@ Inizia a tracciare il browser. Puoi facoltativamente passare categorie di tracci
 await browser.startTracing()
 ```
 
-### Comando `endTracing`
+### Comando `endTracing` {#endtracing-command}
 
 Interrompe il tracciamento del browser.
 
@@ -209,7 +209,7 @@ Interrompe il tracciamento del browser.
 await browser.endTracing()
 ```
 
-### Comando `getTraceLogs`
+### Comando `getTraceLogs` {#gettracelogs-command}
 
 Restituisce i log di tracciamento che sono stati catturati durante il periodo di tracciamento. Puoi utilizzare questo comando per archiviare i log di tracciamento sul file system per analizzare la traccia tramite l'interfaccia Chrome DevTools.
 
@@ -223,7 +223,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### Comando `getPageWeight`
+### Comando `getPageWeight` {#getpageweight-command}
 
 Restituisce informazioni sul peso della pagina dell'ultimo caricamento della pagina.
 

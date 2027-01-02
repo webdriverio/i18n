@@ -8,7 +8,7 @@ Al automatizar descargas de archivos en pruebas web, es esencial manejarlas de m
 
 Aquí presentamos las mejores prácticas para la descarga de archivos y mostramos cómo configurar los directorios de descarga para **Google Chrome**, **Mozilla Firefox** y **Microsoft Edge**.
 
-## Rutas de descarga
+## Rutas de descarga {#download-paths}
 
 **Codificar de forma fija** las rutas de descarga en los scripts de prueba puede generar problemas de mantenimiento y de portabilidad. Utiliza **rutas relativas** para los directorios de descarga para garantizar la portabilidad y la compatibilidad entre diferentes entornos.
 
@@ -22,7 +22,7 @@ const downloadPath = '/path/to/downloads';
 const downloadPath = path.join(__dirname, 'downloads');
 ```
 
-## Estrategias de espera
+## Estrategias de espera {#wait-strategies}
 
 No implementar estrategias de espera adecuadas puede provocar condiciones de carrera o pruebas poco confiables, especialmente en lo que respecta a la finalización de las descargas. Implementa estrategias de espera **explícitas** para esperar a que se completen las descargas de archivos, garantizando la sincronización entre los pasos de la prueba.
 
@@ -36,7 +36,7 @@ await browser.pause(5000);
 await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 ```
 
-## Configuración de los directorios de descarga
+## Configuración de los directorios de descarga {#configuring-download-directories}
 
 Para modificar el comportamiento de descarga de archivos en **Google Chrome**, **Mozilla Firefox** y **Microsoft Edge**, proporciona el directorio de descarga en las capacidades de WebDriverIO:
 
@@ -83,7 +83,7 @@ https://github.com/webdriverio/example-recipes/blob/84dda93011234d0b2a34ee0cfb3c
 
 Para ver un ejemplo de implementación, consulta la [receta de WebdriverIO sobre el comportamiento de descarga en pruebas](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior).
 
-## Configuración de descargas en navegadores Chromium
+## Configuración de descargas en navegadores Chromium {#configuring-chromium-browser-downloads}
 
 Para cambiar la ruta de descarga en navegadores __basados en Chromium__ (como Chrome, Edge, Brave, etc.), utiliza el método `getPuppeteer` de WebDriverIO para acceder a Chrome DevTools.
 
@@ -95,7 +95,7 @@ const cdpSession = await page.target().createCDPSession();
 await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadPath });
 ```
 
-## Manejo de múltiples descargas de archivos
+## Manejo de múltiples descargas de archivos {#handling-multiple-file-downloads}
 
 Al tratar con escenarios que involucran múltiples descargas de archivos, es esencial implementar estrategias para gestionar y validar cada descarga de manera efectiva. Considera los siguientes enfoques:
 
@@ -103,7 +103,7 @@ __Manejo secuencial de descargas:__ Descarga los archivos uno por uno y verifica
 
 __Manejo paralelo de descargas:__ Utiliza técnicas de programación asíncrona para iniciar múltiples descargas de archivos simultáneamente, optimizando el tiempo de ejecución de las pruebas. Implementa mecanismos de validación robustos para verificar todas las descargas una vez completadas.
 
-## Consideraciones de compatibilidad entre navegadores
+## Consideraciones de compatibilidad entre navegadores {#cross-browser-compatibility-considerations}
 
 Aunque WebDriverIO proporciona una interfaz unificada para la automatización de navegadores, es esencial tener en cuenta las variaciones en el comportamiento y las capacidades de cada navegador. Considera probar la funcionalidad de descarga de archivos en diferentes navegadores para garantizar la compatibilidad y la consistencia.
 

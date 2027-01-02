@@ -26,7 +26,7 @@ export const config = {
 }
 ```
 
-## La commande Debug
+## La commande Debug {#the-debug-command}
 
 Dans de nombreux cas, vous pouvez utiliser [`browser.debug()`](/docs/api/browser/debug) pour mettre votre test en pause et inspecter le navigateur.
 
@@ -46,7 +46,7 @@ Consultez [timeouts](timeouts) pour plus d'informations sur la manière de proc�
 
 Pour poursuivre les tests après le débogage, utilisez dans le shell le raccourci `^C` ou la commande `.exit`.
 
-### Mettre en pause pour un agent de codage (`--debug=agent`)
+### Mettre en pause pour un agent de codage (`--debug=agent`) {#pause-for-a-coding-agent---debugagent}
 
 `wdio run --debug=agent` porte le délai d'expiration du framework à 24 heures et met le worker en pause lorsqu'une spec appelle `await browser.debug()` ou lorsqu'un test échoue. L'exécution affiche une ligne comme :
 
@@ -56,13 +56,13 @@ Paused in cart.e2e.ts › adds a blue t-shirt. Inspect with `wdio session -s deb
 
 Inspectez le navigateur en pause avec [`wdio session`](/docs/session/debug) (`snapshot`, `exec`, …), puis utilisez `wdio session -s debug-0-0 resume` pour continuer. `wdio session -s debug-0-0 close` fait échouer le test en pause avec `Session closed from wdio session`. Le nom de la session est `debug-<cid>` (`debug-0-0` pour le premier worker). La suite de ce workflow se trouve dans la section [WebdriverIO Session](/docs/session).
 
-## Rejouer un test échoué avec DevTools
+## Rejouer un test échoué avec DevTools {#replay-a-failed-test-with-devtools}
 
 `browser.debug()` met en pause un test encore en cours d'exécution. Pour comprendre pourquoi un test a déjà échoué, y compris un test qui n'échoue qu'en CI, [WebdriverIO DevTools](/docs/devtools) enregistre pour chaque commande la page, une capture d'écran, les requêtes réseau et la sortie de la console, afin que vous puissiez parcourir l'exécution pas à pas par la suite. Installez `@wdio/devtools-service`, ajoutez `'devtools'` aux `services` dans `wdio.conf`, exécutez la spec qui échoue, puis sélectionnez la commande échouée dans le tableau de bord. En CI, le mode trace conserve un fichier rejouable pour chaque test échoué.
 
 Le guide [Déboguer les tests WebdriverIO](/docs/devtools/debug-webdriverio-tests) présente un test qui échoue sur votre machine, un test qui n'échoue qu'en CI et un test instable. Le même fonctionnement s'applique aux tests [Selenium](/docs/devtools/debug-selenium-tests) (JavaScript et Python) et [Nightwatch](/docs/devtools/debug-nightwatch-tests).
 
-## Configuration dynamique
+## Configuration dynamique {#dynamic-configuration}
 
 Notez que `wdio.conf.js` peut contenir du Javascript. Comme vous ne souhaitez probablement pas modifier définitivement votre délai d'expiration à 1 jour, il est souvent utile de modifier ces paramètres depuis la ligne de commande à l'aide d'une variable d'environnement.
 
@@ -94,13 +94,13 @@ $ DEBUG=true npx wdio wdio.conf.js --spec ./tests/e2e/myspec.test.js
 
 ...et déboguer votre fichier de spec avec les DevTools !
 
-## Débogage avec Visual Studio Code (VSCode)
+## Débogage avec Visual Studio Code (VSCode) {#debugging-with-visual-studio-code-vscode}
 
 Si vous souhaitez déboguer vos tests avec des points d'arrêt dans la dernière version de VSCode, vous disposez de deux options pour démarrer le débogueur, l'option 1 étant la méthode la plus simple :
  1. attacher automatiquement le débogueur
  2. attacher le débogueur à l'aide d'un fichier de configuration
 
-### VSCode Toggle Auto Attach
+### VSCode Toggle Auto Attach {#vscode-toggle-auto-attach}
 
 Vous pouvez attacher automatiquement le débogueur en suivant ces étapes dans VSCode :
  - Appuyez sur CMD + Shift + P (Linux et Macos) ou CTRL + Shift + P (Windows)
@@ -110,7 +110,7 @@ Vous pouvez attacher automatiquement le débogueur en suivant ces étapes dans V
 
  C'est tout ! Désormais, lorsque vous exécutez vos tests (n'oubliez pas que le drapeau --inspect doit être défini dans votre configuration, comme indiqué précédemment), le débogueur démarrera automatiquement et s'arrêtera au premier point d'arrêt rencontré.
 
-### Fichier de configuration VSCode
+### Fichier de configuration VSCode {#vscode-configuration-file}
 
 Il est possible d'exécuter tous les fichiers de spec ou seulement ceux sélectionnés. La ou les configurations de débogage doivent être ajoutées à `.vscode/launch.json`. Pour déboguer une spec sélectionnée, ajoutez la configuration suivante :
 ```
@@ -137,36 +137,36 @@ Exemple : [.vscode/launch.json](https://github.com/mgrybyk/webdriverio-devtools/
 
 Informations supplémentaires : https://code.visualstudio.com/docs/nodejs/nodejs-debugging
 
-## REPL dynamique avec Atom
+## REPL dynamique avec Atom {#dynamic-repl-with-atom}
 
 Si vous êtes un adepte d'[Atom](https://atom.io/), vous pouvez essayer [`wdio-repl`](https://github.com/kurtharriger/wdio-repl) de [@kurtharriger](https://github.com/kurtharriger), un REPL dynamique qui vous permet d'exécuter des lignes de code individuelles dans Atom. Regardez [cette](https://www.youtube.com/watch?v=kdM05ChhLQE) vidéo YouTube pour voir une démonstration.
 
-## Débogage avec WebStorm / Intellij
+## Débogage avec WebStorm / Intellij {#debugging-with-webstorm--intellij}
 Vous pouvez créer une configuration de débogage node.js comme ceci :
 ![Screenshot from 2021-05-29 17-33-33](https://user-images.githubusercontent.com/18728354/120088460-81844c00-c0a5-11eb-916b-50f21c8472a8.png)
 Regardez cette [vidéo YouTube](https://www.youtube.com/watch?v=Qcqnmle6Wu8) pour plus d'informations sur la création d'une configuration.
 
-## Débogage des tests instables
+## Débogage des tests instables {#debugging-flaky-tests}
 
 Les tests instables peuvent être très difficiles à déboguer. Voici donc quelques conseils pour essayer de reproduire localement le résultat instable obtenu dans votre CI.
 
-### Comparer une exécution échouée avec une exécution réussie
+### Comparer une exécution échouée avec une exécution réussie {#compare-a-failed-run-with-a-passing-one}
 La fonctionnalité [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun) de DevTools conserve l'exécution échouée, relance le test et aligne les deux exécutions commande par commande, avec leur réseau et leur console, afin de mettre en évidence le premier point où elles divergent. Consultez [Déboguer un test instable](/docs/devtools/debug-webdriverio-tests#debug-a-flaky-test).
 
-### Réseau
+### Réseau {#network}
 Pour déboguer une instabilité liée au réseau, utilisez la commande [throttleNetwork](https://webdriver.io/docs/api/browser/throttleNetwork).
 ```js
 await browser.throttleNetwork('Regular3G')
 ```
 
-### Vitesse de rendu
+### Vitesse de rendu {#rendering-speed}
 Pour déboguer une instabilité liée à la vitesse de l'appareil, utilisez la commande [throttleCPU](https://webdriver.io/docs/api/browser/throttleCPU).
 Cela ralentira le rendu de vos pages, ce qui peut avoir de nombreuses causes, comme l'exécution de plusieurs processus dans votre CI susceptibles de ralentir vos tests.
 ```js
 await browser.throttleCPU(4)
 ```
 
-### Vitesse d'exécution des tests
+### Vitesse d'exécution des tests {#test-execution-speed}
 
 Si vos tests ne semblent pas affectés, il est possible que WebdriverIO soit plus rapide que la mise à jour du framework frontend / du navigateur. Cela se produit lors de l'utilisation d'assertions synchrones, car WebdriverIO n'a alors plus la possibilité de réessayer ces assertions. Voici quelques exemples de code qui peuvent échouer pour cette raison :
 ```js
@@ -183,11 +183,11 @@ await expect(elem).toBeDisplayed()
 Avec ces assertions, WebdriverIO attendra automatiquement que la condition soit remplie. Pour une assertion sur du texte, cela signifie que l'élément doit exister et que le texte doit être égal à la valeur attendue.
 Nous en parlons plus en détail dans notre [Guide des bonnes pratiques](https://webdriver.io/docs/bestpractices#use-the-built-in-assertions).
 
-## Profilage des performances
+## Profilage des performances {#performance-profiling}
 
 WebdriverIO vous permet de capturer des profils de performance de vos tests afin d'identifier les goulots d'étranglement dans l'exécution de vos tests ou les fuites de mémoire. Cette fonctionnalité utilise les capacités de profilage natives de Node.js.
 
-### Profilage CPU
+### Profilage CPU {#cpu-profiling}
 
 Pour capturer un profil CPU, vous pouvez utiliser le drapeau CLI `--cpu-prof` ou définir `cpuProf: true` dans votre configuration.
 
@@ -197,7 +197,7 @@ npx wdio run wdio.conf.js --cpu-prof
 
 Cela générera un fichier `.cpuprofile` dans le répertoire `./profiles` (par défaut) pour chaque processus worker. Vous pouvez charger ce fichier dans **Chrome DevTools > Performance > Load Profile** pour analyser l'exécution.
 
-### Profilage du tas
+### Profilage du tas {#heap-profiling}
 
 Pour capturer un profil du tas, utilisez le drapeau CLI `--heap-prof` ou définissez `heapProf: true` dans votre configuration.
 
@@ -207,7 +207,7 @@ npx wdio run wdio.conf.js --heap-prof
 
 Cela génère un fichier `.heapprofile` dans le répertoire `./profiles` (en utilisant le profileur de tas par échantillonnage). Vous pouvez le charger dans **Chrome DevTools > Memory > Load** pour analyser l'utilisation de la mémoire.
 
-### Métriques de temps
+### Métriques de temps {#timing-metrics}
 
 Lorsque le profilage est activé, WebdriverIO enregistre également automatiquement des métriques de temps pour les phases de préparation, d'exécution et de nettoyage de votre test, ce qui vous aide à comprendre où le temps est consommé.
 

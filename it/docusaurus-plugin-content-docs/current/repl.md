@@ -28,7 +28,7 @@ Il REPL può anche essere eseguito utilizzando le capabilities dal file di confi
 
 Se il file di configurazione utilizza un oggetto capabilities, basta passare il percorso del file di configurazione; altrimenti, se si tratta di una capability multi-remote, specifica quale capability utilizzare dalla lista o dal multi-remote usando l'argomento posizionale. Nota: per la lista consideriamo un indice a base zero.
 
-### Esempio
+### Esempio {#example}
 
 WebdriverIO con array di capability:
 
@@ -137,7 +137,7 @@ wdio repl ios -v 11.3 -d 'iPhone 7' -u 123432abc
 
 Puoi applicare qualsiasi opzione (vedi `wdio repl --help`) disponibile per la tua sessione REPL.
 
-### Collegarsi a una `wdio session`
+### Collegarsi a una `wdio session` {#attach-to-a-wdio-session}
 
 `wdio repl --session <name>` (alias `-s`) non avvia un browser. Collega il REPL a una sessione già aperta da [`wdio session`](/docs/session), e scollegandosi la sessione rimane in esecuzione. La messa in pausa di un'esecuzione di test è trattata in [Eseguire il debug di un test con una sessione](/docs/session/debug):
 

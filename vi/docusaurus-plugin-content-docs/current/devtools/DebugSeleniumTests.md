@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Một bài kiểm thử Selenium thất bại chỉ cho bạn một stack trace, chẳng hạn như `NoSuchElementException` hoặc một lần chờ bị hết thời gian, nhưng không cho biết trang trông như thế nào, yêu cầu nào đã thất bại hay console của trình duyệt đã ghi gì vào thời điểm đó. [WebdriverIO DevTools](/docs/devtools) ghi lại tất cả những điều đó cho mọi lệnh WebDriver của một bài kiểm thử Selenium, trong JavaScript (Mocha, Jest, Cucumber hoặc script thuần) và Python (pytest hoặc script thuần). Dùng **live mode** để theo dõi một bài kiểm thử thất bại, kiểm tra từng bước và chạy lại nó trên máy của bạn, và dùng **trace mode** để lưu một tệp có thể phát lại cho mỗi lần thất bại trong CI. Bạn không cần viết lại các bài kiểm thử hay chuyển sang WebdriverIO.
 
-## Gỡ lỗi một bài kiểm thử Selenium thất bại trong Python với pytest
+## Gỡ lỗi một bài kiểm thử Selenium thất bại trong Python với pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Người dùng Python cài đặt `selenium-devtools-py` từ PyPI, không phải gói npm `@wdio/selenium-devtools`. Toàn bộ quy trình chỉ gồm ba lệnh, và các tệp kiểm thử của bạn giữ nguyên:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` mở dashboard trong khi các bài kiểm thử chạy. Trong CI, hãy thêm `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` thay vào đó để lưu một trace có thể phát lại cho mỗi bài kiểm thử thất bại. Chọn **Python** trong các tab bên dưới để xem chi tiết từng bước.
 
-## Thiết lập DevTools
+## Thiết lập DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ Adapter yêu cầu Python 3.10+, `selenium>=4.44`, và Node.js 22.23.4+, 24.22.1
 </TabItem>
 </Tabs>
 
-## Gỡ lỗi một bài kiểm thử thất bại trên máy của bạn
+## Gỡ lỗi một bài kiểm thử thất bại trên máy của bạn {#debug-a-failing-test-on-your-machine}
 
 Chạy bài kiểm thử bị thất bại:
 
@@ -142,7 +142,7 @@ Dashboard DevTools mở trong một cửa sổ trình duyệt mới và được
 
 Các assertion, từ `node:assert` trong JavaScript và `assert` thuần với pytest, là các hàng riêng chứa giá trị mong đợi và giá trị thực tế, nên một giá trị sai sẽ hiện ra trong danh sách bên cạnh các lệnh đã đọc nó.
 
-## Gỡ lỗi một bài kiểm thử vượt qua trên máy cục bộ nhưng thất bại trong CI
+## Gỡ lỗi một bài kiểm thử vượt qua trên máy cục bộ nhưng thất bại trong CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI không có màn hình để mở dashboard, vì vậy hãy ghi lại một trace thay thế, và chỉ giữ lại các bài kiểm thử đã thất bại.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 Theo mặc định, trace che các trường mật khẩu và các header `Authorization`, `Cookie` và `Set-Cookie`. Hãy thêm [secrets](/docs/devtools/dashboard#secret-redaction) cho các giá trị khác, chẳng hạn như API token, trước khi bạn chia sẻ một trace: tùy chọn `secrets` trong JavaScript, `--devtools-secret-env <NAME>` với pytest.
 
-## Gỡ lỗi một bài kiểm thử không ổn định (flaky)
+## Gỡ lỗi một bài kiểm thử không ổn định (flaky) {#debug-a-flaky-test}
 
 Một bài kiểm thử flaky thất bại ở lần chạy này và vượt qua ở lần chạy tiếp theo. Hãy so sánh hai lần chạy thay vì đọc hai bản log cạnh nhau.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## Giao một lỗi cho coding agent
+## Giao một lỗi cho coding agent {#hand-a-failure-to-a-coding-agent}
 
 Mỗi trace đều chứa `transcript.md`, một bản tóm tắt Markdown về các lệnh của bài kiểm thử cùng với selector, giá trị và lỗi của chúng. Hãy chỉ cho agent của bạn trace của bài kiểm thử thất bại và yêu cầu nó đọc `transcript.md` trước, hoặc nhấp **Copy** trên tab **Transcript** của player để dán transcript và các lỗi vào một cuộc trò chuyện.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). Adapter không tìm thấy Chrome để mở cửa sổ dashboard. Lần chạy vẫn tiếp tục; hãy mở URL được in ra trong bất kỳ trình duyệt nào.
 
@@ -281,7 +281,7 @@ Mỗi trace đều chứa `transcript.md`, một bản tóm tắt Markdown về 
 
 **Hai hàng xuất hiện cho một bài kiểm thử.** `DevTools.startTest()` và `DevTools.endTest()` chỉ dành cho script thuần. Với Mocha, Jest hoặc Cucumber, adapter đã biết mỗi bài kiểm thử bắt đầu và kết thúc ở đâu; hãy xóa các lệnh gọi đó.
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): mọi tùy chọn cho JavaScript và Python, cùng cách thiết lập cho Jest, Cucumber và script thuần.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): một trace chứa những gì và granularity cũng như retention hoạt động như thế nào.

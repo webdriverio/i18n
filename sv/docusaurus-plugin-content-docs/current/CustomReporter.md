@@ -58,7 +58,7 @@ export const config = {
 
 Du kan också publicera rapportören på NPM så att alla kan använda den. Namnge paketet som andra rapportörer, `wdio-<reportername>-reporter`, och tagga det med nyckelord som `wdio` eller `wdio-reporter`.
 
-## Händelsehanterare
+## Händelsehanterare {#event-handler}
 
 Du kan registrera en händelsehanterare för flera händelser som utlöses under testningen. Alla följande hanterare tar emot payloads med användbar information om aktuellt tillstånd och förlopp.
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## Rapportörer och parallella tester
+## Rapportörer och parallella tester {#reporters-and-parallel-tests}
 
 Med [parallella tester i en spec-fil](./ParallelTests.md) överlappar testerna i en spec-fil: `onTestStart` för ett test kan komma före `onTestEnd` för ett annat, och kommandon från olika tester flätas samman. `WDIOReporter` hanterar detta åt dig. I parallellt läge har ramverkets händelser två extra fält:
 
@@ -187,7 +187,7 @@ export default class CountingReporter extends WDIOReporter {
 
 :::
 
-### Enheter
+### Enheter {#units}
 
 En enhet är ett test eller scenario med alla dess försök. I parallellt läge är en enhet en webbläsarkontext, från dess första händelse till `context:end`. I en sekventiell körning är en enhet ett test, eller ett Cucumber-scenario (på stegnivå, scenariots svit). Enheten är nyckeln att använda för en rapportörs tillstånd per test, i båda lägena.
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### Trädhjälpare
+### Trädhjälpare {#tree-helpers}
 
 Rapportören håller reda på sviten för varje statistikobjekt. Använd dessa metoder för att läsa trädet utan egen bokföring:
 
@@ -254,11 +254,11 @@ Rapportören håller reda på sviten för varje statistikobjekt. Använd dessa m
 - `this.pathOf(stats)`: sviterna ovanför statistiken, den yttersta först, utan rotsviten.
 - `this.depthOf(stats)`: antalet sådana sviter.
 
-### Ägare till en logg och ett kommando
+### Ägare till en logg och ett kommando {#owner-of-a-log-and-a-command}
 
 För en logg som saknar händelse returnerar `getContextTest()` inte alltid dess ägare. I en hook kan den returnera `undefined` eller det test som startade senast. Anropa `this.getContextOwner()` för att få den statistik som äger anroparens utdata: testet i dess parallella kontext, annars den öppna hooken i den kontexten (före dess test, och efter en `suite:retry` tills nästa försök startar ett steg), annars den öppna `beforeAll` / `afterAll`-hooken som har ett `hookKind` och ingen kontext, annars, i ett sekventiellt Cucumber-scenario före dess första steg, scenariots öppna hook (med ett `hookKind`). Om det inte finns någon kontext i en parallell körning och inget parallellt test körs, är ägaren det sista testet i den enhet som öppnades senast, inte det test som startade senast. I alla andra fall är det samma som `getContextTest()`. Beteendet hos `getContextTest()` och `getContextId()` ändras inte.
 
-### Hooks
+### Hooks {#hooks}
 
 Ramverk kan skicka dessa fält på en hook. Ett ramverk som inte skickar något `hookKind` behåller rapportörens gamla ägarregler, som använder hookens titel. Om du skriver en adapter för ett ramverk, skicka `hookKind` för att få de nya reglerna.
 
@@ -272,7 +272,7 @@ Ramverk kan skicka dessa fält på en hook. Ett ramverk som inte skickar något 
 - `test.file`: sökvägen till testets spec-fil (feature-filen för Cucumber), när ramverket skickar den (Mocha, Jasmine, Cucumber och Vitest gör det). Med grupperade spec-filer har varje Mocha-test utanför alla `describe()` sin egen spec-fil. Ett Jasmine-test utanför alla `describe()` har ingen fil.
 - `hookStats.state`: basrapportören sätter `'failed'` när hooken misslyckades, eller `'skipped'` när ramverket hoppade över hooken (Mocha `this.skip()`, Cucumber-hookresultat `SKIPPED`). En hook som lyckas behåller `undefined`. En rapportör kan sätta `'passed'` på sin egen statistik (`AllureReporter` gör det). Varje rapportör har sin egen `HookStats`.
 
-### Webbläsarnamn
+### Webbläsarnamn {#browser-name}
 
 `runner.capabilities` är sessionens capabilities (i en multi-remote-körning, en mappning från instansnamnen till deras capabilities). För att visa vilken webbläsare som kördes, använd `getBrowserNames(runner.capabilities, runner.isMultiRemote)` (en export från `@wdio/reporter`). Den returnerar ett namn för varje session, i multi-remote-instansernas ordning: resultatet av `getBrowserName(caps)` (webbläsaren, annars Appium-appen), annars Appium-enhetens namn. En session som saknar alla dessa får ingen post. Om din rapportör har ett alternativ för webbläsarnamnet, visa det alternativet när användaren anger det, annars dessa namn. För att sätta in capabilities i ett filnamn eller paketnamn, använd `sanitizeCaps(caps)`: den returnerar en capability-sträng. För att få varje sessions capabilities med namnet på dess multi-remote-instans, använd `getSessions(runner.capabilities, runner.isMultiRemote)`: den returnerar `{ name?, capabilities }[]` (`name` sätts endast i en multi-remote-körning), packar upp `alwaysMatch` och behåller en multi-remote-instans utan capabilities med dess namn och tomma capabilities. För att visa en mobil session med dess enhet och plattform, använd `getSessionNames(runner.capabilities, runner.isMultiRemote)`: den lägger till ` on <device> (<platform> <version>)` till namnet, till exempel `MyApp.app on iPhone 17 (iOS 18.2)`, och lämnar en skrivbordswebbläsare som den är.
 
@@ -284,7 +284,7 @@ Enhets-API:t, `getBrowserNames`, `getSessionNames`, `getSessions`, `sanitizeCaps
 
 :::
 
-## Vänta tills `isSynchronised`
+## Vänta tills `isSynchronised` {#wait-until-issynchronised}
 
 Om din rapportör behöver utföra asynkrona operationer för att rapportera data (t.ex. uppladdning av loggfiler eller andra resurser) kan du skriva över metoden `isSynchronised` i din anpassade rapportör för att låta WebdriverIO-köraren vänta tills du har beräknat allt. Ett exempel på detta finns i [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts):
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 På så sätt väntar köraren tills all logginformation har laddats upp.
 
-## Publicera rapportören på NPM
+## Publicera rapportören på NPM {#publish-reporter-on-npm}
 
 För att göra rapportören lättare att använda och upptäcka för WebdriverIO-gemenskapen, följ gärna dessa rekommendationer:
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### Lägg till publicerad tjänst i WDIO CLI och dokumentationen
+### Lägg till publicerad tjänst i WDIO CLI och dokumentationen {#add-published-service-to-wdio-cli-and-docs}
 
 Vi uppskattar verkligen varje nytt plugin som kan hjälpa andra att köra bättre tester! Om du har skapat ett sådant plugin, överväg gärna att lägga till det i vår CLI och dokumentation så att det blir lättare att hitta.
 

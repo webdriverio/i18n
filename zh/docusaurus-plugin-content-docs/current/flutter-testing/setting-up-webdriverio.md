@@ -12,7 +12,7 @@ description: "配置 wdio.conf.ts 和 Appium capabilities，以便在 Android �
 要全面了解其限制、支持的命令和协议扩展，请参阅该工具的官方仓库：[Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver)。
 :::
 
-### Capabilities 配置（Android 和 iOS）
+### Capabilities 配置（Android 和 iOS） {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### 关于文件路径（appium:app）的重要说明
+### 关于文件路径（appium:app）的重要说明 {#important-observations-on-file-paths-appium}
 
 在 `appium:app` 属性中定义二进制应用路径（Android 为 `.apk`，iOS 为 `.app` 或 `.ipa`）时，需要根据操作系统和目标环境格外注意：
 

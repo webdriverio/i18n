@@ -8,7 +8,7 @@ description: "Đẩy kết quả kiểm thử của DevTools lên backend OpenTe
 
 Gói này xuất theo chuẩn OTLP/HTTP, nên hoạt động với mọi backend OTLP. Bộ ví dụ sử dụng Grafana cùng Tempo.
 
-## Cài đặt
+## Cài đặt {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` là một peer tùy chọn của `@wdio/devtools-service`, với phạm vi phiên bản `>=1.0.0 <2`. Tùy chọn `otel` yêu cầu `@wdio/devtools-service` 11.5.0 trở lên. Nếu không có `@wdio/opentelemetry`, việc đặt `otel` sẽ ghi log `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` và lần chạy vẫn tiếp tục.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Đặt tùy chọn dịch vụ `otel`. Tùy chọn này hoạt động ở `mode: 'trace'` và `mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - Quá trình đẩy thất bại hoặc hết thời gian chỉ ghi một cảnh báo. Mã thoát của lần chạy không thay đổi.
 - Ở `mode: 'live'`, tùy chọn này bị bỏ qua kèm cảnh báo `otel is ignored in live mode; use trace or telemetry`.
 
-### Chế độ telemetry
+### Chế độ telemetry {#telemetry-mode}
 
 `mode: 'telemetry'` ghi artifacts manifest và không ghi tệp zip nào. Bạn nhận được một span gốc cho mỗi lần chạy, không có span hành động và không có `devtools.failed_action`. Hãy dùng chế độ này khi bạn chỉ cần kết quả. `traceZips` không có tác dụng ở đây, và dịch vụ sẽ cảnh báo `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## Cấu hình collector
+## Cấu hình collector {#configure-the-collector}
 
 Collector được cấu hình bằng các biến OpenTelemetry tiêu chuẩn, đọc từ `process.env`:
 
@@ -74,7 +74,7 @@ Trong GitHub Actions và GitLab CI, pipeline và nhánh được tự động th
 
 Nếu tiến trình khởi động lần chạy có biến `TRACEPARENT`, như một job CI có thể đặt, thì mỗi lần chạy sẽ tham gia trace đó dưới dạng con của span CI, nhờ vậy toàn bộ job là một trace duy nhất. `TRACEPARENT` không hợp lệ sẽ được ghi log và bỏ qua.
 
-## Nightwatch và Selenium
+## Nightwatch và Selenium {#nightwatch-and-selenium}
 
 Cả hai đều không có tùy chọn `otel`. Hãy ghi một manifest trong lần chạy, sau đó đẩy nó bằng CLI.
 
@@ -113,7 +113,7 @@ Quá trình đẩy đọc tệp zip từ ổ đĩa, nên không cần chờ vi�
 Query của URL gốc được xuất trong mọi thuộc tính `devtools.artifact.url`. Hãy dùng token có phạm vi container, không bao giờ dùng URL ký sẵn theo từng đối tượng, vốn không thể làm URL gốc. Quá trình đẩy không tự che giấu thông tin: văn bản trong span chỉ được che ở những chỗ mà `maskInputs` và `secrets` đã xử lý trong manifest và tệp zip. Những thứ sau sẽ được xuất: thông báo của bài kiểm thử thất bại và hành động thất bại, tiêu đề và selector của mọi hành động (với `traceZips` / `--trace-zips`), đường dẫn của các request thất bại, và văn bản console (với `--console-messages`). Bất kỳ ai truy cập được bucket đều có thể tải các tệp zip mà không cần thông tin xác thực. Tệp zip chứa những gì lần chạy đã nhập và hiển thị, và `maskInputs` cùng `secrets` chỉ che những gì chúng bao phủ ([Che giấu bí mật](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## Thử nghiệm cục bộ
+## Thử nghiệm cục bộ {#try-it-locally}
 
 [Ví dụ o11y](https://github.com/webdriverio/devtools/tree/main/examples/o11y) trong repo devtools chạy toàn bộ hệ thống. Từ thư mục của ví dụ:
 
@@ -129,7 +129,7 @@ Hãy dùng `127.0.0.1`, không dùng `localhost`. Các cổng là:
 
 Mở dashboard "WebdriverIO DevTools - Test Results". Các panel của nó gồm Results by status, Test executions, Failures, Flaky (chỉ các lần thử lại trong tiến trình), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) và Test results. Cột Replay mở tệp zip tại biến `player_base`, mặc định là `https://trace.webdriver.io`. Panel Flaky đếm mọi bài kiểm thử đã đạt sau khi thử lại, bao gồm cả các lần chạy lại bằng `specFileRetries`, dù tiêu đề và mô tả của nó nói chỉ tính trong tiến trình. Hãy đặt khoảng thời gian của dashboard trùng với lúc các bài kiểm thử chạy; mặc định là 6 giờ gần nhất.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: cài đặt gói. Xem [Cài đặt](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: tăng `pushTimeoutMs`, hoặc kiểm tra collector. Chạy lại quá trình đẩy sẽ gửi lại toàn bộ dữ liệu.
@@ -137,7 +137,7 @@ Mở dashboard "WebdriverIO DevTools - Test Results". Các panel của nó gồm
 - `wdio-otel: export failed: ...`: CLI không thể xuất span, tức là collector đã không chấp nhận một batch. Khắc phục collector và chạy lại quá trình đẩy.
 - `Could not open the trace URL: Only https URLs can be opened`: tệp zip nằm trên bucket `http`. Hãy dùng bucket `https`, hoặc tải tệp zip về máy.
 
-## Tham khảo
+## Tham khảo {#reference}
 
 Bảng thuộc tính có trong [README của gói](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). Các khóa sau hữu ích nhất khi bạn truy vấn các lần chạy:
 

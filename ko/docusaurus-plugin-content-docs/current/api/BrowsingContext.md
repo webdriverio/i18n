@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## 브라우징 컨텍스트 가져오기
+## 브라우징 컨텍스트 가져오기 {#get-a-browsing-context}
 
 | 호출 | 반환값 |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## WebDriver BiDi 세션과 Classic 세션
+## WebDriver BiDi 세션과 Classic 세션 {#webdriver-bidi-and-classic-sessions}
 
 브라우징 컨텍스트에는 WebDriver BiDi 세션이 필요하며, v10부터 Chrome, Edge, Firefox에서는 이것이 기본값입니다. WebDriver Classic 세션(예: Appium 또는 Safari)에서는 세션의 현재 컨텍스트만 존재합니다. 이 경우:
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 동일한 코드가 두 종류의 세션 모두에서 실행되는 경우 `browser.isBidi`를 확인하세요.
 
-## 속성
+## 속성 {#properties}
 
 | 이름 | 타입 | 세부 정보 |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | 세션이 WebDriver BiDi를 사용하는지 여부. |
 | `isMobile` | `Boolean` | 세션이 모바일 기기를 자동화하는지 여부. |
 
-## 메서드
+## 메서드 {#methods}
 
-### 브라우징 컨텍스트의 명령
+### 브라우징 컨텍스트의 명령 {#commands-of-a-browsing-context}
 
 이 명령들은 호출된 컨텍스트에서 동작합니다. 각 명령에는 별도의 레퍼런스 페이지가 있습니다.
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | 이 컨텍스트에 표시된 문서의 제목이나 URL을 읽습니다. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | 이 컨텍스트에 열려 있는 사용자 프롬프트에 응답하거나 내용을 읽습니다. |
 
-### 컨텍스트에서 실행되는 브라우저 명령
+### 컨텍스트에서 실행되는 브라우저 명령 {#browser-commands-that-run-in-a-context}
 
 이 명령들은 같은 이름의 [브라우저 명령](/docs/api/browser)으로, 세션의 첫 번째 컨텍스트 대신 이 컨텍스트에 적용됩니다. 동일한 인수를 받습니다.
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 탭의 모의 객체는 예를 들어 `statusCode` 필터를 사용해 응답을 기다릴 수 있습니다. Chrome에서는 응답이 해당 필터와 일치하지 않으면 세션 전체 모의 객체가 응답합니다. Firefox에서는 응답을 기다리는 모의 객체가 요청이 전송된 후에는 본문을 보낼 수 없습니다. 이 경우 먼저 응답하는 세션 전체 모의 객체에 양보하며, WebdriverIO는 해당 모의 객체에 대해 경고를 한 번 기록합니다. [어떤 모의 객체가 요청에 응답하는지](/docs/api/mock#which-mock-answers-a-request)를 참조하세요.
 
-### 최상위 전용
+### 최상위 전용 {#top-level-only}
 
 프레임은 탭의 기록, 뷰포트, 네트워크, 에뮬레이션을 공유하므로 다음 명령들은 프레임에서 `` `<command>` is only available on a top-level browsing context `` 오류와 함께 거부됩니다. 탭에서 호출하세요: `parent`가 `undefined`가 될 때까지 `frame.parent`를 따라가거나, `frame()`을 호출했던 컨텍스트를 사용하세요.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### 브라우징 컨텍스트에서 사용할 수 없는 명령
+### 브라우징 컨텍스트에서 사용할 수 없는 명령 {#not-available-on-a-browsing-context}
 
 `deleteSession`, `newWindow`, `browsingContexts` 같은 세션 명령은 [browser 객체](/docs/api/browser)에만 있습니다. 사용자 정의 명령도 마찬가지입니다: [`addCommand`](/docs/customcommands)와 `overwriteCommand`는 컨텍스트에서 거부되므로 `browser`에 등록하세요.
 
-### 이벤트
+### 이벤트 {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener`, `removeAllListeners`는 브라우저에 리스너를 등록하므로, 이벤트는 세션 전체의 이벤트입니다. 예를 들어 [`dialog`](/docs/api/dialog) 이벤트는 모든 탭이나 프레임의 프롬프트에 대해 발생합니다.
 
-## 브라우징 컨텍스트의 요소
+## 브라우징 컨텍스트의 요소 {#elements-of-a-browsing-context}
 
 컨텍스트를 통해 가져온 요소는 해당 컨텍스트에 속합니다. `click`, `setValue`, `getText` 같은 요소 명령은 해당 컨텍스트가 백그라운드 탭이나 프레임인 경우에도 그 컨텍스트의 문서에서 실행됩니다. 이 명령들은 드라이버와 마찬가지로 WebDriver 사양을 따르므로, 앞에 표시된 페이지의 요소와 동일한 결과와 동일한 오류(예: `element click intercepted`)를 반환합니다. `getComputedRole`과 `getComputedLabel`은 세션의 첫 번째 컨텍스트가 아닌 다른 컨텍스트의 요소에 대해서는 거부됩니다.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // 출력: "BOTTOM"
 ```
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 | 오류 | 원인 및 해결 방법 |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // 출력: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | 사용자 정의 명령은 `browser`에 등록하세요. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | 프레임을 포함하던 페이지가 다른 곳으로 탐색했습니다. 새 페이지에서 `frame()`으로 프레임을 다시 가져오세요. |
 
-## 관련 문서
+## 관련 문서 {#related}
 
 - [Browser 객체](/docs/api/browser)
 - [v10으로 마이그레이션: `switchToFrame`](/docs/v10-migration#switchtoframe)

@@ -12,17 +12,17 @@ import TabItem from '@theme/TabItem';
 Ta usługa jest przeznaczona do użytku z [WebdriverIO](http://webdriver.io/) i pomaga uruchamiać testy funkcjonalne/integracyjne 
 przeciwko/przy użyciu aplikacji kontenerowych. Wykorzystuje popularną usługę [Docker](https://www.docker.com/) (instalowaną osobno) do uruchamiania kontenerów.
 
-## Dlaczego warto jej używać?
+## Dlaczego warto jej używać? {#why-use-it}
 Idealnie byłoby, gdyby testy działały w jakimś rodzaju potoku CI/CD, gdzie często nie ma "prawdziwych" przeglądarek i innych zasobów,
 od których zależy Twoja aplikacja. Wraz z nadejściem Dockera praktycznie wszystkie niezbędne zależności aplikacji mogą być konteneryzowane.
 Dzięki tej usłudze możesz uruchomić kontener aplikacji lub [docker-selenium](https://github.com/SeleniumHQ/docker-selenium) w swoim CI i w całkowitej izolacji
 (zakładając, że CI może mieć zainstalowany Docker jako zależność). To samo może dotyczyć lokalnego rozwoju, jeśli Twoja aplikacja musi mieć pewien poziom
 izolacji od głównego systemu operacyjnego.
 
-## Jak to działa
+## Jak to działa {#how-it-works}
 Usługa uruchomi istniejący obraz dockera, a gdy będzie gotowy, zainicjuje testy WebdriverIO, które powinny działać względem Twojej aplikacji w kontenerze.
 
-## Instalacja
+## Instalacja {#installation}
 
 Uruchom:
 
@@ -32,7 +32,7 @@ npm install wdio-docker-service --save-dev
 
 Instrukcje dotyczące instalacji WebdriverIO można znaleźć [tutaj](https://webdriver.io/docs/gettingstarted).
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 Domyślnie Google Chrome, Firefox i PhantomJS są dostępne po zainstalowaniu w systemie hosta.
 Aby korzystać z usługi, musisz dodać `docker` do tablicy usług:
 
@@ -45,9 +45,9 @@ exports.config = {
 };
 ```
 
-## Opcje
+## Opcje {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 Różne opcje wymagane do uruchomienia kontenera dockera
 
 Typ: `Object`
@@ -71,14 +71,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 Tag nazwy kontenera Dockera. Może być lokalny lub z Docker HUB.
 
 Typ: `String`
 
 Wymagany: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 Konfiguracja, która sprawdza gotowość Twoich kontenerów przed rozpoczęciem testów. Zwykle byłby to adres URL localhost.
 Jeśli healthCheck nie jest skonfigurowany, Webdriver zacznie uruchamiać testy natychmiast po uruchomieniu kontenera Docker, co
 może być zbyt wcześnie, biorąc pod uwagę, że uruchomienie usługi sieciowej w kontenerze Docker zajmuje trochę czasu.
@@ -104,7 +104,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 Mapa opcji używanych przez polecenie `docker run`. Aby uzyskać więcej informacji na temat polecenia `run`, kliknij [tutaj](https://docs.docker.com/edge/engine/reference/commandline/run/).
 
 Każda opcja jednoliterowa zostanie przekształcona na `-[opcja]` (np. `d: true` -> `-d`). 
@@ -127,25 +127,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 Wszelkie argumenty, które możesz chcieć przekazać do kontenera. Odpowiada `[ARG...]` w CLI Docker run.
 
 Typ: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 Dowolne polecenie, które możesz chcieć przekazać do kontenera. Odpowiada `[COMMAND]` w CLI Docker run.
 
 Typ: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 Metoda wywołania zwrotnego, która jest wywoływana, gdy aplikacja Docker jest gotowa. Gotowość jest określana przez możliwość pingowania adresu URL `healthCheck`.
 
 Typ: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 Ścieżka do miejsca, w którym powinny być przechowywane logi z kontenera docker
 
 Typ: `String`
 
-## Przypadki testowania / Receptury
+## Przypadki testowania / Receptury {#testing-use-cases--recipes}
 Odwiedź naszą [Wiki](https://github.com/stsvilik/wdio-docker-service/wiki), aby uzyskać więcej szczegółów.

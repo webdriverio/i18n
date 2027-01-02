@@ -14,7 +14,7 @@ Fördelarna med att använda WebdriverIO för att testa Tauri-applikationer är:
 - 🔗 testning av deeplinks och protokollhanterare
 - 🪵 vidarebefordran av Rust- och frontend-loggar till WebdriverIO:s testrapportör
 
-## Kom igång
+## Kom igång {#getting-started}
 
 För att starta ett nytt WebdriverIO-projekt, kör:
 
@@ -26,7 +26,7 @@ När guiden frågar vilken typ av testning du vill göra, välj _"Desktop Testin
 
 Guiden installerar npm-paketen automatiskt och skriver ut eventuella nödvändiga Cargo-tillägg till stdout så att du kan klistra in dem i din `src-tauri/Cargo.toml`.
 
-## Manuell installation
+## Manuell installation {#manual-setup}
 
 Om du redan har ett WebdriverIO-projekt, installera tjänsten:
 

@@ -14,7 +14,7 @@ description: Δημιουργήστε ένα έργο WebdriverIO με το npm 
 Κατευθύνετέ τον στο [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) ή συνδέστε τον MCP server της τεκμηρίωσης στο `https://webdriver.io/mcp`. Δείτε το [WebdriverIO για Coding Agents](/docs/ai-agents).
 :::
 
-## Έναρξη μιας εγκατάστασης WebdriverIO
+## Έναρξη μιας εγκατάστασης WebdriverIO {#initiate-a-webdriverio-setup}
 
 Το [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) προσθέτει μια πλήρη εγκατάσταση WebdriverIO σε ένα υπάρχον ή νέο έργο. Στον ριζικό κατάλογο ενός υπάρχοντος έργου, εκτελέστε:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Απαντήστε στον οδηγό με flags
+### Απαντήστε στον οδηγό με flags {#answer-the-wizard-with-flags}
 
 Κάθε ερώτηση του οδηγού έχει ένα αντίστοιχο flag γραμμής εντολών. Ένα flag απαντά στην ερώτησή του και ο οδηγός ρωτά μόνο τις υπόλοιπες. Σε συνδυασμό με το `--yes`, ο οδηγός χρησιμοποιεί τις προεπιλογές για τις υπόλοιπες και δεν εμφανίζει ποτέ ερωτήσεις, κάτι που χρειάζεται ένας coding agent ή ένα CI job:
 
@@ -189,7 +189,7 @@ npm init wdio@latest . -- --yes --no-npm-install
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## Χειροκίνητη εγκατάσταση του CLI
+## Χειροκίνητη εγκατάσταση του CLI {#install-cli-manually}
 
 Μπορείτε επίσης να προσθέσετε το πακέτο CLI στο έργο σας χειροκίνητα μέσω:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Εκτέλεση τεστ
+## Εκτέλεση τεστ {#run-test}
 
 Μπορείτε να ξεκινήσετε τη σουίτα τεστ σας χρησιμοποιώντας την εντολή `run` και δείχνοντας στο config του WebdriverIO που μόλις δημιουργήσατε:
 
@@ -229,7 +229,7 @@ npx wdio run ./wdio.conf.js --spec example.e2e.js
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## Εκτέλεση σε script
+## Εκτέλεση σε script {#run-in-a-script}
 
 Αν θέλετε να χρησιμοποιήσετε το WebdriverIO ως μηχανή αυτοματοποίησης σε [Standalone Mode](/docs/setuptypes#standalone-mode) μέσα σε ένα script Node.JS, μπορείτε επίσης να εγκαταστήσετε απευθείας το WebdriverIO και να το χρησιμοποιήσετε ως πακέτο, π.χ. για να δημιουργήσετε ένα στιγμιότυπο οθόνης ενός ιστότοπου:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Σημείωση:__ όλες οι εντολές του WebdriverIO είναι ασύγχρονες και πρέπει να χειρίζονται σωστά με χρήση [`async/await`](https://javascript.info/async-await).
 
-## Καταγραφή τεστ
+## Καταγραφή τεστ {#record-tests}
 
 Το WebdriverIO παρέχει εργαλεία που σας βοηθούν να ξεκινήσετε καταγράφοντας τις ενέργειες των τεστ σας στην οθόνη και δημιουργώντας αυτόματα scripts τεστ WebdriverIO. Δείτε το [Καταγραφή τεστ με το Chrome DevTools Recorder](/docs/record) για περισσότερες πληροφορίες.
 
-## Απαιτήσεις συστήματος
+## Απαιτήσεις συστήματος {#system-requirements}
 
 Θα χρειαστείτε εγκατεστημένο το [Node.js](http://nodejs.org).
 
@@ -252,7 +252,7 @@ __Σημείωση:__ όλες οι εντολές του WebdriverIO είναι
 
 Αν το Node δεν είναι εγκατεστημένο στο σύστημά σας, προτείνουμε να χρησιμοποιήσετε ένα εργαλείο όπως το [NVM](https://github.com/creationix/nvm) ή το [Volta](https://volta.sh/) για τη διαχείριση πολλαπλών ενεργών εκδόσεων του Node.js. Το NVM είναι μια δημοφιλής επιλογή, ενώ το Volta αποτελεί επίσης μια καλή εναλλακτική.
 
-## Παρακολουθήστε την εισαγωγή
+## Παρακολουθήστε την εισαγωγή {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ __Σημείωση:__ όλες οι εντολές του WebdriverIO είναι
 
 Περισσότερα βίντεο υπάρχουν στο [επίσημο κανάλι YouTube](https://youtube.com/@webdriverio).
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - Επιλέξτε την πλατφόρμα σας: [Web Browsers](/docs/platforms/web), [Mobile Apps](/docs/platforms/mobile), [Desktop Apps](/docs/platforms/desktop) ή [Extensions & Editors](/docs/platforms/apps-and-extensions)
 - Μάθετε πώς να [επιλέγετε στοιχεία](/docs/selectors) και να γράφετε [assertions](/docs/assertion)

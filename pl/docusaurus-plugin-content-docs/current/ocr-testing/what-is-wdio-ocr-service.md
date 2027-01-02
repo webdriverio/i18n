@@ -14,7 +14,7 @@ Poniższe niestandardowe komendy zostaną udostępnione i dodane do obiektu `bro
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Jak to działa
+### Jak to działa {#how-does-it-work}
 
 Ta usługa:
 

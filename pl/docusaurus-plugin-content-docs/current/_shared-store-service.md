@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > Wymiana danych między procesem głównym a procesami roboczymi (specyfikacjami).
 
-## Instalacja
+## Instalacja {#installation}
 
 Najłatwiejszy sposób to utrzymywanie `@wdio/shared-store-service` jako zależności deweloperskiej w `package.json`, poprzez:
 
@@ -19,11 +19,11 @@ npm install @wdio/shared-store-service --save-dev
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj.](https://webdriver.io/docs/gettingstarted)
 
-## Użycie
+## Użycie {#usage}
 
 Pobierz/ustaw wartość (zwykły obiekt) do/z magazynu za pomocą klucza (ciągu znaków). Klucz może być dowolnym ciągiem znaków z wyjątkiem `*`, który jest zarezerwowany, ponieważ pozwala na pobranie całego magazynu.
 
-### Ustawianie wartości
+### Ustawianie wartości {#set-values}
 
 Aby ustawić wartości w magazynie, wywołaj:
 
@@ -31,7 +31,7 @@ Aby ustawić wartości w magazynie, wywołaj:
 await browser.sharedStore.set('key', 'foobar123')
 ```
 
-### Pobieranie wartości
+### Pobieranie wartości {#get-values}
 
 Aby pobrać wartości z magazynu, wywołaj:
 
@@ -47,7 +47,7 @@ const store = await browser.sharedStore.get('*')
 console.log(value) // zwraca `{ key: "foobar" }`
 ```
 
-### Dostęp do magazynu w hookach WDIO
+### Dostęp do magazynu w hookach WDIO {#access-store-in-wdio-hooks}
 
 Możesz również bezpośrednio uzyskać dostęp do asynchronicznych procedur obsługi `setValue` i `getValue`.
 Upewnij się, że prawidłowo wywołujesz je ze słowem kluczowym `await`.
@@ -72,7 +72,7 @@ WAŻNE! Każdy plik specyfikacji powinien być atomowy i izolowany od innych spe
 Idea usługi polega na rozwiązywaniu bardzo specyficznych problemów z konfiguracją środowiska.
 Proszę unikać udostępniania danych wykonywania testów!
 
-### Pule zasobów
+### Pule zasobów {#resource-pools}
 
 Jeśli wątki robocze konkurują o zasoby, które muszą być przydzielone dla każdego pracownika, możesz użyć API puli zasobów:
 
@@ -99,7 +99,7 @@ export const config = {
 
 Ten przykład zapewnia, że oba procesy robocze nigdy nie używają tego samego `baseUrl`. Unikalny adres URL jest przypisany tylko do jednego procesu roboczego, dopóki nie zostanie przez niego zwolniony.
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Dodaj `shared-store` do listy usług, a obiekt `sharedStore` będzie dostępny dla ciebie w [zakresie `browser`](https://webdriver.io/docs/api/browser) w twoim teście.
 

@@ -14,11 +14,11 @@ import TabItem from '@theme/TabItem';
 
 ![example.png](https://github.com/QualityOps/wdio-timeline-reporter/blob/master/./images/example.png)
 
-## 为什么
+## 为什么 {#why}
 
 因为我们花费大量时间从终端输出切换到查看错误截图等方式来调试失败的测试。这个报告器将所有典型信息聚合到一个报告中。运行测试后，您可以查看漂亮的事件时间线，进一步验证一切是否正常。
 
-#### 功能包括：
+#### 功能包括： {#features-include}
 
 - 与Mocha和Jasmine框架配合良好。也可以与Cucumber一起使用，但每个步骤都会被报告为一个测试
 - 醒目的测试结果摘要
@@ -33,7 +33,7 @@ import TabItem from '@theme/TabItem';
 
 关于如何安装`WebdriverIO`的说明可以在[这里](http://webdriver.io/guide/getstarted/install.html)找到。
 
-## 安装
+## 安装 {#installation}
 
 **适用于WEBDRIVERIO V4版本的兼容版本见[这里](https://github.com/QualityOps/wdio-timeline-reporter/tree/v4)**
 
@@ -51,7 +51,7 @@ npm install --save wdio-timeline-reporter
 }
 ```
 
-### 使用
+### 使用 {#usage}
 
 在wdio配置文件中将`timeline`添加到reporters数组中。
 
@@ -72,7 +72,7 @@ exports.config = {
 };
 ```
 
-### Reporter选项
+### Reporter选项 {#reporter-options}
 
 如果您希望覆盖默认的reporter配置，请在reporters下的timeline数组中添加reporterOptions对象字面量，如下所示。
 
@@ -89,11 +89,11 @@ exports.config = {
 | 7.    | 减少总像素数的值。仅在`resize`选项为true时相关。默认为`1`有效值为`1 - 5`                                |
 | 8.    | 截图频率。支持的值有`on:error`、`before:click`、`none`。默认为`none`。`before:click`是创建被测应用截图时间线的绝佳选项 |
 
-### 向测试上下文添加额外信息
+### 向测试上下文添加额外信息 {#add-additional-information-to-test-context}
 
 可以使用`addContext`静态方法向测试添加额外信息。这对于添加可能有助于调试失败测试的重要信息非常有用，例如在测试运行期间创建的具有动态用户名的用户
 
-#### 基本用法
+#### 基本用法 {#basic-usage}
 
 `TimelineReporter.addContext`静态方法接受字符串参数或带有两个属性`title`和`value`的对象字面量，例如
 
@@ -103,7 +103,7 @@ exports.config = {
 
 value也可以是链接
 
-##### Mocha示例
+##### Mocha示例 {#mocha-example}
 
 ```js
 const TimelineReporter = require('wdio-timeline-reporter').default;
@@ -128,6 +128,6 @@ describe('Suite', function() {
 });
 ```
 
-## 致谢
+## 致谢 {#acknowledgement}
 
 非常感谢[wdio-json-reporter](https://github.com/fijijavis/wdio-json-reporter)的作者和维护者。查看他们的v5解决方案帮助加速了我的工作

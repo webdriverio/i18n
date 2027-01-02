@@ -6,17 +6,17 @@ description: "Verwenden Sie die Save- und Check-Methoden des Visual Service, um 
 
 Die folgenden Methoden werden dem globalen WebdriverIO [`browser`](/docs/api/browser)-Objekt hinzugefügt.
 
-## Save-Methoden
+## Save-Methoden {#save-methods}
 
 :::info TIPP
 Verwenden Sie die Save-Methoden nur, wenn Sie Bildschirme **nicht** vergleichen, sondern lediglich einen Element-Screenshot bzw. Screenshot erhalten möchten.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 Speichert ein Bild eines Elements.
 
-#### Verwendung
+#### Verwendung {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support}
 
 - Desktop-Browser
 - Mobile Browser
 - Mobile Hybrid-Apps
 - Mobile Native Apps
 
-#### Parameter
+#### Parameter {#parameters}
 
 -   **`element`:**
     -   **Erforderlich:** Ja
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Save-Optionen](./method-options#save-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output}
 
 Siehe die Seite [Testausgabe](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 Speichert ein Bild des Viewports.
 
-#### Verwendung
+#### Verwendung {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support-1}
 
 - Desktop-Browser
 - Mobile Browser
 - Mobile Hybrid-Apps
 - Mobile Native Apps
 
-#### Parameter
+#### Parameter {#parameters-1}
 -   **`tag`:**
     -   **Erforderlich:** Ja
     -   **Typ:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Save-Optionen](./method-options#save-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output-1}
 
 Siehe die Seite [Testausgabe](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### Verwendung
+#### Verwendung {#usage-2}
 
 Speichert ein Bild des vollständigen Bildschirms.
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support-2}
 
 - Desktop-Browser
 - Mobile Browser
 
-#### Parameter
+#### Parameter {#parameters-2}
 -   **`tag`:**
     -   **Erforderlich:** Ja
     -   **Typ:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Save-Optionen](./method-options#save-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output-2}
 
 Siehe die Seite [Testausgabe](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 Speichert ein Bild des vollständigen Bildschirms mit den Tabbable-Linien und -Punkten.
 
-#### Verwendung
+#### Verwendung {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support-3}
 
 - Desktop-Browser
 
-#### Parameter
+#### Parameter {#parameters-3}
 -   **`tag`:**
     -   **Erforderlich:** Ja
     -   **Typ:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Save-Optionen](./method-options#save-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output-3}
 
 Siehe die Seite [Testausgabe](./test-output#savescreenelementfullpagescreen).
 
-## Check-Methoden
+## Check-Methoden {#check-methods}
 
 :::info TIPP
 Wenn die `check`-Methoden zum ersten Mal verwendet werden, sehen Sie die folgende Warnung in den Logs. Das bedeutet, dass Sie die `save`- und `check`-Methoden nicht kombinieren müssen, wenn Sie Ihre Baseline erstellen möchten.
@@ -174,11 +174,11 @@ Wenn die `check`-Methoden zum ersten Mal verwendet werden, sehen Sie die folgend
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 Vergleicht ein Bild eines Elements mit einem Baseline-Bild.
 
-#### Verwendung
+#### Verwendung {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support-4}
 
 - Desktop-Browser
 - Mobile Browser
 - Mobile Hybrid-Apps
 - Mobile Native Apps
 
-#### Parameter
+#### Parameter {#parameters-4}
 -   **`element`:**
     -   **Erforderlich:** Ja
     -   **Typ:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Compare/Check-Optionen](./method-options#compare-check-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output-4}
 
 Siehe die Seite [Testausgabe](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 Vergleicht ein Bild des Viewports mit einem Baseline-Bild.
 
-#### Verwendung
+#### Verwendung {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support-5}
 
 - Desktop-Browser
 - Mobile Browser
 - Mobile Hybrid-Apps
 - Mobile Native Apps
 
-#### Parameter
+#### Parameter {#parameters-5}
 -   **`tag`:**
     -   **Erforderlich:** Ja
     -   **Typ:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Compare/Check-Optionen](./method-options#compare-check-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output-5}
 
 Siehe die Seite [Testausgabe](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 Vergleicht ein Bild des vollständigen Bildschirms mit einem Baseline-Bild.
 
-#### Verwendung
+#### Verwendung {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support-6}
 
 - Desktop-Browser
 - Mobile Browser
 
-#### Parameter
+#### Parameter {#parameters-6}
 -   **`tag`:**
     -   **Erforderlich:** Ja
     -   **Typ:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Compare/Check-Optionen](./method-options#compare-check-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output-6}
 
 Siehe die Seite [Testausgabe](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 Vergleicht ein Bild des vollständigen Bildschirms mit den Tabbable-Linien und -Punkten mit einem Baseline-Bild.
 
-#### Verwendung
+#### Verwendung {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### Unterstützung
+#### Unterstützung {#support-7}
 
 - Desktop-Browser
 
-#### Parameter
+#### Parameter {#parameters-7}
 -   **`tag`:**
     -   **Erforderlich:** Ja
     -   **Typ:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **Erforderlich:** Nein
     -   **Typ:** ein Objekt mit Optionen, siehe [Compare/Check-Optionen](./method-options#compare-check-options)
 
-#### Ausgabe:
+#### Ausgabe: {#output-7}
 
 Siehe die Seite [Testausgabe](./test-output#checkscreenelementfullpagescreen).

@@ -33,7 +33,7 @@ Chúng tôi __khuyến nghị__ và __không khuyến nghị__ các bộ chọn 
 | `$('aria/Submit')` | ✅ Tốt | Tốt. Giống với cách người dùng tương tác với trang. Khuyến nghị sử dụng các tệp dịch để các bài kiểm thử của bạn không bị hỏng khi bản dịch được cập nhật. Trên các phiên WebDriver BiDi, bộ chọn này sử dụng cây trợ năng của trình duyệt. Trên các phiên Classic, nó chuyển sang dùng XPath và có thể chậm hơn trên các trang lớn. |
 | `$('button=Submit')` | ✅ Luôn luôn | Tốt nhất. Giống với cách người dùng tương tác với trang và nhanh. Khuyến nghị sử dụng các tệp dịch để các bài kiểm thử của bạn không bị hỏng khi bản dịch được cập nhật. |
 
-## Chế độ nghiêm ngặt
+## Chế độ nghiêm ngặt {#strict-mode}
 
 Kể từ v10, lệnh [`$`](/docs/api/browser/$) là __nghiêm ngặt__: nó đại diện cho chính xác một phần tử. Nếu bộ chọn khớp với nhiều hơn một phần tử, lệnh sẽ ném ra `StrictSelectorError` thay vì âm thầm chọn kết quả khớp đầu tiên:
 
@@ -47,7 +47,7 @@ await $('button').click()
 
 Quy tắc này áp dụng cho mọi bước của một [chuỗi](#chain-selectors) và cho mọi loại bộ chọn mà `$` chấp nhận — bộ chọn chuỗi (bao gồm cả những bộ chọn xuyên qua shadow DOM), [hàm JS](#js-function), [bộ chọn di động](#mobile-selectors) và các tham chiếu [chiến lược tùy chỉnh](#custom-selector-strategies).
 
-### Những gì không bị ảnh hưởng
+### Những gì không bị ảnh hưởng {#what-is-not-affected}
 
 - `$$` vẫn trả về không hoặc nhiều phần tử, dưới dạng một [`ElementArray`](/docs/api/browser/$$). Hãy await danh sách (hoặc `.length` của nó) trước khi đọc số lượng hoặc sử dụng `for...of`. `for await` hoạt động trực tiếp trên danh sách.
 - Các lệnh trợ giúp chuyên dụng `custom$`, `shadow$` và `react$` không nghiêm ngặt — chúng vẫn trả về kết quả khớp đầu tiên, cũng như các lệnh `$$` tương ứng.
@@ -60,7 +60,7 @@ Quy tắc này áp dụng cho mọi bước của một [chuỗi](#chain-selecto
 
 :::
 
-## Bộ chọn truy vấn CSS
+## Bộ chọn truy vấn CSS {#css-query-selector}
 
 Nếu không được chỉ định khác, WebdriverIO sẽ truy vấn các phần tử bằng mẫu [bộ chọn CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors), ví dụ:
 
@@ -68,7 +68,7 @@ Nếu không được chỉ định khác, WebdriverIO sẽ truy vấn các ph�
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## Văn bản liên kết
+## Văn bản liên kết {#link-text}
 
 Để lấy một phần tử liên kết (anchor) có chứa một văn bản cụ thể, hãy truy vấn văn bản bắt đầu bằng dấu bằng (`=`).
 
@@ -84,7 +84,7 @@ Bạn có thể truy vấn phần tử này bằng cách gọi:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## Văn bản liên kết một phần
+## Văn bản liên kết một phần {#partial-link-text}
 
 Để tìm một phần tử liên kết có văn bản hiển thị khớp một phần với giá trị tìm kiếm của bạn,
 hãy truy vấn bằng cách sử dụng `*=` ở đầu chuỗi truy vấn (ví dụ `*=driver`).
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // doesn't work!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## Phần tử với văn bản nhất định
+## Phần tử với văn bản nhất định {#element-with-certain-text}
 
 Kỹ thuật tương tự cũng có thể áp dụng cho các phần tử. Ngoài ra, cũng có thể so khớp không phân biệt chữ hoa chữ thường bằng cách sử dụng `.=` hoặc `.*=` trong truy vấn.
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // doesn't work!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## Tên thẻ
+## Tên thẻ {#tag-name}
 
 Để truy vấn một phần tử với tên thẻ cụ thể, hãy sử dụng `<tag>` hoặc `<tag />`.
 
@@ -159,7 +159,7 @@ Bạn có thể truy vấn phần tử này bằng cách gọi:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## Thuộc tính Name
+## Thuộc tính Name {#name-attribute}
 
 Để truy vấn các phần tử với thuộc tính name cụ thể, hãy sử dụng bộ chọn CSS như `[name="some-name"]`. Trên một phiên di động, cách viết tắt đó được gửi với chiến lược định vị `name` của Appium:
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __Lưu ý:__ Chiến lược định vị `name` là một bộ định vị của Appium. Các phiên trên máy tính để bàn giữ `[name="some-name"]` với chiến lược CSS.
 
-## xPath
+## xPath {#xpath}
 
 Cũng có thể truy vấn các phần tử thông qua một [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath) cụ thể.
 
@@ -195,7 +195,7 @@ Bạn cũng có thể sử dụng xPath để duyệt lên và xuống cây DOM:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## Bộ chọn tên trợ năng
+## Bộ chọn tên trợ năng {#accessibility-name-selector}
 
 Truy vấn các phần tử theo tên trợ năng (accessible name) của chúng. Tên trợ năng là những gì được trình đọc màn hình thông báo khi phần tử đó nhận được tiêu điểm. Giá trị của tên trợ năng có thể là nội dung trực quan hoặc các văn bản thay thế ẩn.
 
@@ -207,7 +207,7 @@ Bạn có thể đọc thêm về bộ chọn này trong [bài đăng blog phát
 
 :::
 
-### Tìm theo `aria-label`
+### Tìm theo `aria-label` {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### Tìm theo `aria-labelledby`
+### Tìm theo `aria-labelledby` {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### Tìm theo nội dung
+### Tìm theo nội dung {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### Tìm theo tiêu đề
+### Tìm theo tiêu đề {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### Tìm theo thuộc tính `alt`
+### Tìm theo thuộc tính `alt` {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -257,7 +257,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L114-L115
 ```
 
-## Bộ chọn vai trò
+## Bộ chọn vai trò {#role-selector}
 
 Truy vấn các phần tử theo vai trò ARIA và tên trợ năng của chúng, theo cách mà trình đọc màn hình mô tả chúng: "nút *Add to cart*". Một vai trò cùng với tên vẫn tiếp tục khớp khi tên lớp, test id hoặc cấu trúc DOM thay đổi.
 
@@ -284,7 +284,7 @@ Trên một phiên [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/), Webd
 
 Trên một phiên WebDriver Classic, và khi trình duyệt không hỗ trợ bộ định vị vai trò, WebdriverIO tính toán vai trò và tên trợ năng trong trang bằng [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api), phần triển khai mà Testing Library sử dụng. Một trường văn bản không có nhãn được đặt tên theo `placeholder` của nó, giống như cách trình duyệt làm. Bộ chọn vai trò không khả dụng trong ngữ cảnh ứng dụng di động gốc. Hãy sử dụng [accessibility id](#accessibility-id) trong trường hợp đó.
 
-## ARIA - Thuộc tính Role
+## ARIA - Thuộc tính Role {#aria---role-attribute}
 
 Để truy vấn các phần tử dựa trên [vai trò ARIA](https://www.w3.org/TR/html-aria/#docconformance), bạn có thể chỉ định trực tiếp vai trò của phần tử như `[role=button]` làm tham số bộ chọn. Bộ chọn này ước lượng vai trò từ tên và thuộc tính của phần tử. Hãy ưu tiên [bộ chọn vai trò](#role-selector), vốn sử dụng vai trò do trình duyệt tính toán và cũng có thể khớp với tên trợ năng:
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## Thuộc tính ID
+## Thuộc tính ID {#id-attribute}
 
 Chiến lược định vị "id" không được hỗ trợ trong giao thức WebDriver, thay vào đó nên sử dụng chiến lược bộ chọn CSS hoặc xPath để tìm phần tử bằng ID.
 
@@ -314,7 +314,7 @@ const button = await $('//*[@id="someid"]')
 const button = await $('id=resource-id/iosname')
 ```
 
-## Hàm JS
+## Hàm JS {#js-function}
 
 Bạn cũng có thể sử dụng các hàm JavaScript để lấy phần tử bằng các API gốc của web. Tất nhiên, bạn chỉ có thể làm điều này bên trong ngữ cảnh web (ví dụ: `browser`, hoặc ngữ cảnh web trên di động).
 
@@ -330,7 +330,7 @@ Bạn có thể truy vấn phần tử anh em của `#elem` như sau:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## Bộ chọn sâu
+## Bộ chọn sâu {#deep-selectors}
 
 :::warning
 
@@ -352,13 +352,13 @@ Với bộ chọn này, bạn có thể truy vấn phần tử `<button />` đư
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L147-L149
 ```
 
-## Bộ chọn di động
+## Bộ chọn di động {#mobile-selectors}
 
 Đối với kiểm thử di động lai (hybrid), điều quan trọng là máy chủ tự động hóa phải ở đúng *ngữ cảnh* trước khi thực thi lệnh. Để tự động hóa cử chỉ, driver lý tưởng nên được đặt ở ngữ cảnh native. Nhưng để chọn phần tử từ DOM, driver sẽ cần được đặt ở ngữ cảnh webview của nền tảng. Chỉ *khi đó* các phương thức được đề cập ở trên mới có thể được sử dụng.
 
 Đối với kiểm thử di động native, không có việc chuyển đổi giữa các ngữ cảnh, vì bạn phải sử dụng các chiến lược di động và sử dụng trực tiếp công nghệ tự động hóa thiết bị bên dưới. Điều này đặc biệt hữu ích khi một bài kiểm thử cần kiểm soát chi tiết việc tìm phần tử.
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 Framework UI Automator của Android cung cấp nhiều cách để tìm phần tử. Bạn có thể sử dụng [UI Automator API](https://developer.android.com/tools/testing-support-library/index.html#uia-apis), đặc biệt là [lớp UiSelector](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector) để định vị phần tử. Trong Appium, bạn gửi mã Java dưới dạng chuỗi tới máy chủ, máy chủ sẽ thực thi nó trong môi trường của ứng dụng và trả về phần tử hoặc các phần tử.
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher và ViewMatcher (chỉ Espresso)
+### Android DataMatcher và ViewMatcher (chỉ Espresso) {#android-datamatcher-and-viewmatcher-espresso-only}
 
 Chiến lược DataMatcher của Android cung cấp cách tìm phần tử bằng [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (chỉ Espresso)
+### Android View Tag (chỉ Espresso) {#android-view-tag-espresso-only}
 
 Chiến lược view tag cung cấp cách thuận tiện để tìm phần tử theo [tag](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29) của chúng.
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 Khi tự động hóa một ứng dụng iOS, có thể sử dụng [framework UI Automation](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html) của Apple để tìm phần tử.
 
@@ -414,7 +414,7 @@ await button.click()
 
 Bạn cũng có thể sử dụng tìm kiếm predicate trong iOS UI Automation trên Appium để tinh chỉnh việc chọn phần tử hơn nữa. Xem [tại đây](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) để biết chi tiết.
 
-### Chuỗi predicate và class chain của iOS XCUITest
+### Chuỗi predicate và class chain của iOS XCUITest {#ios-xcuitest-predicate-strings-and-class-chains}
 
 Với iOS 10 trở lên (sử dụng driver `XCUITest`), bạn có thể sử dụng [chuỗi predicate](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules):
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### Chuỗi predicate và class chain của Android UiAutomator2
+### Chuỗi predicate và class chain của Android UiAutomator2 {#android-uiautomator2-predicate-strings-and-class-chains}
 
 Với `appium-uiautomator2-driver` 10.2.0 trở lên, bạn có thể sử dụng chiến lược định vị `-android predicate string`:
 
@@ -450,7 +450,7 @@ const button = await $(`-android class chain:${selector}`)
 await button.click()
 ```
 
-### Accessibility ID
+### Accessibility ID {#accessibility-id}
 
 Chiến lược định vị `accessibility id` được thiết kế để đọc một định danh duy nhất cho một phần tử UI. Điều này có lợi ích là không thay đổi trong quá trình bản địa hóa hoặc bất kỳ quá trình nào khác có thể thay đổi văn bản. Ngoài ra, nó có thể hỗ trợ tạo các bài kiểm thử đa nền tảng, nếu các phần tử có chức năng giống nhau có cùng accessibility id.
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### Class Name
+### Class Name {#class-name}
 
 Chiến lược `class name` là một `string` đại diện cho một phần tử UI trên view hiện tại.
 
@@ -481,7 +481,7 @@ await $('android.widget.DatePicker').click()
 await $('CYIPushButtonView').click()
 ```
 
-## Bộ chọn chuỗi
+## Bộ chọn chuỗi {#chain-selectors}
 
 Nếu bạn muốn truy vấn cụ thể hơn, bạn có thể nối chuỗi các bộ chọn cho đến khi tìm thấy đúng
 phần tử. Nếu bạn gọi `element` trước lệnh thực tế của mình, WebdriverIO sẽ bắt đầu truy vấn từ phần tử đó.
@@ -516,7 +516,7 @@ Với việc nối chuỗi bộ chọn, việc này dễ dàng hơn nhiều. Ch�
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### Bộ chọn hình ảnh Appium
+### Bộ chọn hình ảnh Appium {#appium-image-selector}
 
 Sử dụng chiến lược định vị `-image`, có thể gửi cho Appium một tệp hình ảnh đại diện cho phần tử bạn muốn truy cập.
 
@@ -538,7 +538,7 @@ bộ chọn hình ảnh được cung cấp có thể đã được lấy từ �
 Bạn có thể khắc phục điều này bằng cách cập nhật cài đặt Appium Server, xem [tài liệu Appium](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)
 để biết các cài đặt và [bình luận này](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579) để có giải thích chi tiết.
 
-## Bộ chọn React
+## Bộ chọn React {#react-selectors}
 
 WebdriverIO cung cấp cách chọn các component React dựa trên tên component. Để làm điều này, bạn có thể chọn một trong hai lệnh: `react$` và `react$$`.
 
@@ -548,7 +548,7 @@ Các lệnh này cho phép bạn chọn các component từ [React VirtualDOM](h
 
 Các lệnh hoạt động với React 16 đến 19, cho ứng dụng khởi động bằng `createRoot` hoặc bằng `ReactDOM.render`. Chúng đọc các component của lần render hiện tại, vì vậy chúng cũng tìm thấy các component được thêm vào do thay đổi state. Nếu React chưa render root nào của trang, chúng sẽ chờ tối đa 5 giây.
 
-#### Ví dụ cơ bản
+#### Ví dụ cơ bản {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 Bây giờ bạn đã có phần tử WebdriverIO được lưu trong biến `myCmp`, bạn có thể thực thi các lệnh phần tử trên nó.
 
-#### Lọc component
+#### Lọc component {#filtering-components}
 
 Bạn có thể lọc lựa chọn của mình theo props và/hoặc state của component. Để làm vậy, hãy truyền `props` và/hoặc `state` vào đối số thứ hai của lệnh.
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 Một bộ lọc khớp khi mỗi khóa của nó mà component cũng có đều khớp. Khóa mà component không có sẽ bị bỏ qua. Một đối tượng lồng nhau khớp theo cùng cách, và một mảng khớp khi nó có một giá trị chung với mảng của component. `null`, `false` và `0` khớp với cùng giá trị. Đối với function component có hook, state là state của hook đầu tiên (`useState` hoặc `useReducer`): nếu hook đầu tiên là một hook khác, ví dụ `useRef`, bộ lọc state sẽ không khớp. Với cả `props` và `state`, component phải khớp cả hai.
 
-#### Quy tắc bộ chọn
+#### Quy tắc bộ chọn {#selector-rules}
 
 - `*` khớp với một hoặc nhiều ký tự: `browser.react$$('My*')` tìm thấy `MyComponent` và `MyOtherComponent`.
 - Các tên được phân tách bằng dấu cách sẽ tìm component bên trong component khác: `browser.react$$('List Item')` tìm mỗi `Item` bên trong một `List`.
@@ -642,7 +642,7 @@ Các hạn chế đã biết:
 - Một component chỉ render văn bản sẽ tạo ra một text node. Với WebDriver Classic, text node không thể được gửi trả về, và lệnh thất bại với `javascript error: circular reference`.
 - Trong khi React đang hydrate một ranh giới `Suspense` của trang được render phía máy chủ, các component bên trong nó chưa tồn tại. Hãy chờ cho đến khi trang hydrate xong.
 
-#### Xử lý `React.Fragment`
+#### Xử lý `React.Fragment` {#dealing-with-reactfragment}
 
 Khi sử dụng lệnh `react$` để chọn các [fragment](https://reactjs.org/docs/fragments.html) của React, WebdriverIO sẽ trả về phần tử con đầu tiên của component đó làm nút của component. Nếu bạn sử dụng `react$$`, bạn sẽ nhận được một mảng chứa tất cả các nút HTML bên trong các fragment khớp với bộ chọn.
 
@@ -680,7 +680,7 @@ await browser.react$$('MyComponent') // returns the WebdriverIO Elements for the
 
 **Lưu ý:** Nếu bạn có nhiều instance của `MyComponent` và sử dụng `react$$` để chọn các fragment component này, bạn sẽ nhận được một mảng một chiều chứa tất cả các nút. Nói cách khác, nếu bạn có 3 instance `<MyComponent />`, bạn sẽ nhận được một mảng với sáu phần tử WebdriverIO.
 
-## Chiến lược bộ chọn tùy chỉnh
+## Chiến lược bộ chọn tùy chỉnh {#custom-selector-strategies}
 
 
 Nếu ứng dụng của bạn yêu cầu một cách cụ thể để lấy phần tử, bạn có thể tự định nghĩa một chiến lược bộ chọn tùy chỉnh để sử dụng với `custom$` và `custom$$`. Để làm vậy, hãy đăng ký chiến lược của bạn một lần ở đầu bài kiểm thử, ví dụ trong hook `before`:

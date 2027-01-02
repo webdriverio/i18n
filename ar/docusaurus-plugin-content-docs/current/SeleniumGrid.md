@@ -34,12 +34,12 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### المصادقة الأساسية مع Selenium Grid المحمي
+### المصادقة الأساسية مع Selenium Grid المحمي {#basic-authentication-with-protected-selenium-grid}
 
 يُوصى بشدة بتأمين Selenium Grid الخاص بك. إذا كان لديك Selenium Grid محمي يتطلب المصادقة، يمكنك تمرير ترويسات المصادقة عبر الخيارات.
 يرجى الرجوع إلى قسم [headers](https://webdriver.io/docs/configuration/#headers) في الوثائق لمزيد من المعلومات.
 
-### إعدادات المهلة الزمنية مع Selenium Grid الديناميكي
+### إعدادات المهلة الزمنية مع Selenium Grid الديناميكي {#timeout-configurations-with-dynamic-selenium-grid}
 
 عند استخدام Selenium Grid ديناميكي حيث يتم تشغيل حاويات المتصفح (pods) عند الطلب، قد يواجه إنشاء الجلسة بدءًا باردًا (cold start). في مثل هذه الحالات، يُنصح بزيادة المهلات الزمنية لإنشاء الجلسة. القيمة الافتراضية في الخيارات هي 120 ثانية، ولكن يمكنك زيادتها إذا كان الـ grid الخاص بك يستغرق وقتًا أطول لإنشاء جلسة جديدة.
 
@@ -47,15 +47,15 @@ export const config: WebdriverIO.Config = {
 connectionRetryTimeout: 180000,
 ```
 
-### الإعدادات المتقدمة
+### الإعدادات المتقدمة {#advanced-configurations}
 
 للإعدادات المتقدمة، يرجى الرجوع إلى [ملف الإعدادات](https://webdriver.io/docs/configurationfile) الخاص بـ Testrunner.
 
-### عمليات الملفات مع Selenium Grid
+### عمليات الملفات مع Selenium Grid {#file-operations-with-selenium-grid}
 
 عند تشغيل حالات الاختبار مع Selenium Grid بعيد، يعمل المتصفح على جهاز بعيد، وتحتاج إلى عناية خاصة بحالات الاختبار التي تتضمن رفع الملفات وتنزيلها.
 
-### تنزيل الملفات
+### تنزيل الملفات {#file-downloads}
 
 بالنسبة للمتصفحات المبنية على Chromium، يمكنك الرجوع إلى وثائق [تنزيل الملف](https://webdriver.io/docs/api/browser/downloadFile). إذا كانت سكربتات الاختبار الخاصة بك تحتاج إلى قراءة محتوى ملف تم تنزيله، فأنت بحاجة إلى تنزيله من عقدة Selenium البعيدة إلى جهاز مشغل الاختبار. فيما يلي مثال لمقتطف برمجي من نموذج ملف الإعدادات `wdio.conf.ts` لمتصفح Chrome:
 
@@ -75,7 +75,7 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### رفع الملفات مع Selenium Grid بعيد
+### رفع الملفات مع Selenium Grid بعيد {#file-upload-with-remote-selenium-grid}
 
 يقوم [`element.setFiles()`](/docs/api/element/setFiles) بتعيين حقل إدخال الملف عبر WebDriver BiDi. المسارات التي تمررها يفتحها المتصفح، لذا يجب أن تكون موجودة على الجهاز الذي يشغّل المتصفح. لا يقوم WebdriverIO بنقل ملف محلي إلى عقدة Selenium.
 
@@ -85,12 +85,12 @@ await $('#file-upload').setFiles('/path/on/the/node/file.png')
 
 مجموعة الاختبارات التي كانت تستخدم `browser.uploadFile()` لدفع البيانات إلى العقدة يجب أن تضع الملف في مكان يستطيع المتصفح قراءته منه، ثم تستدعي `setFiles`. لا تزال نقطة النهاية [`file`](/docs/api/selenium#file) الخاصة بـ Selenium متاحة باسم `browser.file()` لكل من Chromedriver وEdgedriver وSelenium Grid. وهي ليست أمرًا من أوامر WebDriver أو WebDriver BiDi.
 
-### عمليات أخرى على الملفات/الـ grid
+### عمليات أخرى على الملفات/الـ grid {#other-filegrid-operations}
 
 هناك بعض العمليات الأخرى التي يمكنك تنفيذها باستخدام Selenium Grid. يجب أن تعمل التعليمات الخاصة بـ Selenium Standalone بشكل جيد مع Selenium Grid أيضًا. يرجى الرجوع إلى وثائق [Selenium Standalone](https://webdriver.io/docs/api/selenium/) للاطلاع على الخيارات المتاحة.
 
 
-### الوثائق الرسمية لـ Selenium Grid
+### الوثائق الرسمية لـ Selenium Grid {#selenium-grid-official-documentation}
 
 لمزيد من المعلومات حول Selenium Grid، يمكنك الرجوع إلى [الوثائق](https://www.selenium.dev/documentation/grid/) الرسمية لـ Selenium Grid.
 

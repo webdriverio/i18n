@@ -6,7 +6,7 @@ description: "solid प्रीसेट के साथ SolidJS प्रो�
 
 [SolidJS](https://www.solidjs.com/) सरल और प्रदर्शनकारी रिएक्टिविटी के साथ यूज़र इंटरफ़ेस बनाने के लिए एक फ्रेमवर्क है। आप WebdriverIO और इसके [ब्राउज़र रनर](/docs/runner#browser-runner) का उपयोग करके SolidJS कंपोनेंट्स को सीधे एक वास्तविक ब्राउज़र में टेस्ट कर सकते हैं।
 
-## सेटअप
+## सेटअप {#setup}
 
 अपने SolidJS प्रोजेक्ट में WebdriverIO सेटअप करने के लिए, हमारे कंपोनेंट टेस्टिंग डॉक्स में दिए गए [निर्देशों](/docs/component-testing#set-up) का पालन करें। सुनिश्चित करें कि आप अपने रनर विकल्पों में प्रीसेट के रूप में `solid` चुनें, उदाहरण के लिए:
 
@@ -39,7 +39,7 @@ npm install --save-dev vite-plugin-solid
 npx wdio run ./wdio.conf.js
 ```
 
-## टेस्ट लिखना
+## टेस्ट लिखना {#writing-tests}
 
 मान लीजिए कि आपके पास निम्नलिखित SolidJS कंपोनेंट है:
 

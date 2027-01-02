@@ -12,7 +12,7 @@ description: "اكتب في حقل إدخال يُحدَّد موقعه من خ�
 
 سيبحث الأمر عن النص المقدَّم ويحاول العثور على تطابق بناءً على المنطق التقريبي (Fuzzy Logic) من [Fuse.js](https://fusejs.io/). هذا يعني أنه حتى لو قدّمت محددًا يحتوي على خطأ إملائي، أو لم يكن النص الذي تم العثور عليه مطابقًا بنسبة 100%، فسيظل يحاول إعادة عنصر لك. راجع [السجلات](#logs) أدناه.
 
-## الاستخدام
+## الاستخدام {#usage}
 
 ```js
 await brower.ocrSetValue({
@@ -21,9 +21,9 @@ await brower.ocrSetValue({
 });
 ```
 
-## المخرجات
+## المخرجات {#output}
 
-### السجلات
+### السجلات {#logs}
 
 ```log
 [0-0] 2024-05-26T04:17:51.355Z INFO webdriver: COMMAND ocrSetValue(<object>)
@@ -31,16 +31,16 @@ await brower.ocrSetValue({
 [0-0] 2024-05-26T04:17:52.356Z INFO @wdio/ocr-service:ocrGetElementPositionByText: We searched for the word "docs" and found one match "docs" with score "100%"
 ```
 
-## الخيارات
+## الخيارات {#options}
 
-### `text`
+### `text` {#text}
 
 <Option type="string" required="yes">
 
 النص الذي تريد البحث عنه للنقر عليه.
 
 </Option>
-#### مثال
+#### مثال {#example}
 
 ```js
 await browser.ocrSetValue({
@@ -49,14 +49,14 @@ await browser.ocrSetValue({
 });
 ```
 
-### `value`
+### `value` {#value}
 
 <Option type="string" required="yes">
 
 القيمة المراد إضافتها.
 
 </Option>
-#### مثال
+#### مثال {#example-1}
 
 ```js
 await browser.ocrSetValue({
@@ -65,14 +65,14 @@ await browser.ocrSetValue({
 });
 ```
 
-### `submitValue`
+### `submitValue` {#submitvalue}
 
 <Option type="boolean" default="false" required="no">
 
 ما إذا كانت القيمة تحتاج أيضًا إلى إرسالها في حقل الإدخال. هذا يعني أنه سيتم إرسال "ENTER" في نهاية السلسلة النصية.
 
 </Option>
-#### مثال
+#### مثال {#example-2}
 
 ```js
 await browser.ocrSetValue({
@@ -82,14 +82,14 @@ await browser.ocrSetValue({
 });
 ```
 
-### `clickDuration`
+### `clickDuration` {#clickduration}
 
 <Option type="number" default="500 milliseconds" required="no">
 
 هذه هي مدة النقرة. إذا أردت، يمكنك أيضًا إنشاء "نقرة طويلة" عن طريق زيادة الوقت.
 
 </Option>
-#### مثال
+#### مثال {#example-3}
 
 ```js
 await browser.ocrSetValue({
@@ -99,14 +99,14 @@ await browser.ocrSetValue({
 });
 ```
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 كلما زاد التباين، أصبحت الصورة أكثر قتامة والعكس صحيح. يمكن أن يساعد هذا في العثور على النص في الصورة. يقبل قيمًا بين `-1` و `1`.
 
 </Option>
-#### مثال
+#### مثال {#example-4}
 
 ```js
 await browser.ocrSetValue({
@@ -116,14 +116,14 @@ await browser.ocrSetValue({
 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 هذه هي منطقة البحث في الشاشة التي يحتاج OCR إلى البحث فيها عن النص. يمكن أن يكون هذا عنصرًا أو مستطيلًا يحتوي على `x` و `y` و `width` و `height`
 
 </Option>
-#### مثال
+#### مثال {#example-5}
 
 ```js
 await browser.ocrSetValue({
@@ -152,14 +152,14 @@ await browser.ocrSetValue({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 اللغة التي سيتعرف عليها Tesseract. يمكن العثور على مزيد من المعلومات [هنا](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) ويمكن العثور على اللغات المدعومة [هنا](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-#### مثال
+#### مثال {#example-6}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
@@ -171,7 +171,7 @@ await browser.ocrSetValue({
 });
 ```
 
-### `relativePosition`
+### `relativePosition` {#relativeposition}
 
 <Option type="object" required="no">
 
@@ -193,14 +193,14 @@ await browser.ocrSetValue({
 :::
 
 </Option>
-#### `relativePosition.above`
+#### `relativePosition.above` {#relativepositionabove}
 
 <Option type="number" required="no">
 
 انقر على بُعد x بكسل `above` (أعلى) العنصر المطابق.
 
 </Option>
-##### مثال
+##### مثال {#example-7}
 
 ```js
 await browser.ocrSetValue({
@@ -212,14 +212,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `relativePosition.right`
+#### `relativePosition.right` {#relativepositionright}
 
 <Option type="number" required="no">
 
 انقر على بُعد x بكسل `right` (يمين) العنصر المطابق.
 
 </Option>
-##### مثال
+##### مثال {#example-8}
 
 ```js
 await browser.ocrSetValue({
@@ -231,14 +231,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `relativePosition.below`
+#### `relativePosition.below` {#relativepositionbelow}
 
 <Option type="number" required="no">
 
 انقر على بُعد x بكسل `below` (أسفل) العنصر المطابق.
 
 </Option>
-##### مثال
+##### مثال {#example-9}
 
 ```js
 await browser.ocrSetValue({
@@ -250,14 +250,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `relativePosition.left`
+#### `relativePosition.left` {#relativepositionleft}
 
 <Option type="number" required="no">
 
 انقر على بُعد x بكسل `left` (يسار) العنصر المطابق.
 
 </Option>
-##### مثال
+##### مثال {#example-10}
 
 ```js
 await browser.ocrSetValue({
@@ -269,18 +269,18 @@ await browser.ocrSetValue({
 });
 ```
 
-### `fuzzyFindOptions`
+### `fuzzyFindOptions` {#fuzzyfindoptions}
 
 يمكنك تعديل المنطق التقريبي للعثور على النص باستخدام الخيارات التالية. قد يساعد هذا في العثور على تطابق أفضل
 
-#### `fuzzyFindOptions.distance`
+#### `fuzzyFindOptions.distance` {#fuzzyfindoptionsdistance}
 
 <Option type="number" default="100" required="no">
 
 يحدد مدى قرب التطابق من الموقع التقريبي (المحدد بواسطة location). أي تطابق تام للحرف يبعد عدد distance من الأحرف عن الموقع التقريبي سيُحتسب على أنه عدم تطابق كامل. تتطلب المسافة 0 أن يكون التطابق في الموقع المحدد بالضبط. أما المسافة 1000 فستتطلب أن يكون التطابق التام ضمن 800 حرف من الموقع ليتم العثور عليه باستخدام عتبة (threshold) قدرها 0.8.
 
 </Option>
-##### مثال
+##### مثال {#example-11}
 
 ```js
 await browser.ocrSetValue({
@@ -292,14 +292,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `fuzzyFindOptions.location`
+#### `fuzzyFindOptions.location` {#fuzzyfindoptionslocation}
 
 <Option type="number" default="0" required="no">
 
 يحدد تقريبًا المكان في النص الذي يُتوقع أن يوجد فيه النمط.
 
 </Option>
-##### مثال
+##### مثال {#example-12}
 
 ```js
 await browser.ocrSetValue({
@@ -311,14 +311,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `fuzzyFindOptions.threshold`
+#### `fuzzyFindOptions.threshold` {#fuzzyfindoptionsthreshold}
 
 <Option type="number" default="0.6" required="no">
 
 النقطة التي تتوقف عندها خوارزمية المطابقة. تتطلب العتبة 0 تطابقًا تامًا (لكل من الأحرف والموقع)، بينما ستطابق العتبة 1.0 أي شيء.
 
 </Option>
-##### مثال
+##### مثال {#example-13}
 
 ```js
 await browser.ocrSetValue({
@@ -330,14 +330,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `fuzzyFindOptions.isCaseSensitive`
+#### `fuzzyFindOptions.isCaseSensitive` {#fuzzyfindoptionsiscasesensitive}
 
 <Option type="boolean" default="false" required="no">
 
 ما إذا كان البحث يجب أن يكون حساسًا لحالة الأحرف.
 
 </Option>
-##### مثال
+##### مثال {#example-14}
 
 ```js
 await browser.ocrSetValue({
@@ -349,14 +349,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `fuzzyFindOptions.minMatchCharLength`
+#### `fuzzyFindOptions.minMatchCharLength` {#fuzzyfindoptionsminmatchcharlength}
 
 <Option type="number" default="2" required="no">
 
 سيتم إرجاع التطابقات التي يتجاوز طولها هذه القيمة فقط. (على سبيل المثال، إذا كنت تريد تجاهل التطابقات المكونة من حرف واحد في النتيجة، فاضبطها على 2)
 
 </Option>
-##### مثال
+##### مثال {#example-15}
 
 ```js
 await browser.ocrSetValue({
@@ -368,14 +368,14 @@ await browser.ocrSetValue({
 });
 ```
 
-#### `fuzzyFindOptions.findAllMatches`
+#### `fuzzyFindOptions.findAllMatches` {#fuzzyfindoptionsfindallmatches}
 
 <Option type="number" default="false" required="no">
 
 عندما تكون القيمة `true`، ستستمر دالة المطابقة حتى نهاية نمط البحث حتى لو تم العثور بالفعل على تطابق تام في السلسلة النصية.
 
 </Option>
-##### مثال
+##### مثال {#example-16}
 
 ```js
 await browser.ocrSetValue({

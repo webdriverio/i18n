@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## ब्राउज़िंग कॉन्टेक्स्ट प्राप्त करें
+## ब्राउज़िंग कॉन्टेक्स्ट प्राप्त करें {#get-a-browsing-context}
 
 | कॉल | क्या लौटाता है |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## WebDriver BiDi और Classic सेशन
+## WebDriver BiDi और Classic सेशन {#webdriver-bidi-and-classic-sessions}
 
 ब्राउज़िंग कॉन्टेक्स्ट के लिए WebDriver BiDi सेशन आवश्यक है, जो v10 से Chrome, Edge और Firefox के लिए डिफ़ॉल्ट है। WebDriver Classic सेशन में, जैसे Appium या Safari के साथ, केवल सेशन का वर्तमान कॉन्टेक्स्ट ही होता है। वहाँ:
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 जब एक ही कोड दोनों प्रकार के सेशन में चलता हो, तो `browser.isBidi` जाँचें।
 
-## प्रॉपर्टीज़
+## प्रॉपर्टीज़ {#properties}
 
 | नाम | टाइप | विवरण |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | क्या सेशन WebDriver BiDi का उपयोग करता है। |
 | `isMobile` | `Boolean` | क्या सेशन किसी मोबाइल डिवाइस को automate करता है। |
 
-## मेथड्स
+## मेथड्स {#methods}
 
-### ब्राउज़िंग कॉन्टेक्स्ट की कमांड
+### ब्राउज़िंग कॉन्टेक्स्ट की कमांड {#commands-of-a-browsing-context}
 
 ये कमांड उसी कॉन्टेक्स्ट पर काम करती हैं जिस पर इन्हें कॉल किया जाता है। हर एक का अपना रेफ़रेंस पेज है।
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | इस कॉन्टेक्स्ट में दिखाए गए डॉक्यूमेंट का title या URL पढ़ें। |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | इस कॉन्टेक्स्ट में खुले user prompt का उत्तर दें या उसे पढ़ें। |
 
-### कॉन्टेक्स्ट में चलने वाली ब्राउज़र कमांड
+### कॉन्टेक्स्ट में चलने वाली ब्राउज़र कमांड {#browser-commands-that-run-in-a-context}
 
 ये इसी नाम की [browser कमांड](/docs/api/browser) हैं, जो सेशन के पहले कॉन्टेक्स्ट के बजाय इस कॉन्टेक्स्ट पर लागू होती हैं। ये वही arguments लेती हैं।
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 टैब का mock response की प्रतीक्षा कर सकता है, उदाहरण के लिए `statusCode` फ़िल्टर के साथ। Chrome में, जब response उस फ़िल्टर से मेल नहीं खाता, तो सेशन-व्यापी mock उत्तर देता है। Firefox में, response की प्रतीक्षा करने वाला mock request निकल जाने के बाद body नहीं भेज सकता। वह जल्दी उत्तर देने वाले सेशन-व्यापी mock को रास्ता देता है, और WebdriverIO उस mock के लिए एक चेतावनी log करता है। देखें [Which mock answers a request](/docs/api/mock#which-mock-answers-a-request)।
 
-### केवल टॉप-लेवल
+### केवल टॉप-लेवल {#top-level-only}
 
 एक फ़्रेम अपने टैब की हिस्ट्री, viewport, network और emulation साझा करता है, इसलिए ये कमांड फ़्रेम पर `` `<command>` is only available on a top-level browsing context `` के साथ reject करती हैं। इन्हें टैब पर कॉल करें: `frame.parent` तब तक जब तक `parent` `undefined` न हो, या वह कॉन्टेक्स्ट जिस पर आपने `frame()` कॉल किया था।
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### ब्राउज़िंग कॉन्टेक्स्ट पर उपलब्ध नहीं
+### ब्राउज़िंग कॉन्टेक्स्ट पर उपलब्ध नहीं {#not-available-on-a-browsing-context}
 
 सेशन कमांड, जैसे `deleteSession`, `newWindow` या `browsingContexts`, केवल [browser ऑब्जेक्ट](/docs/api/browser) पर हैं। Custom कमांड भी: [`addCommand`](/docs/customcommands) और `overwriteCommand` कॉन्टेक्स्ट पर reject करते हैं, उन्हें `browser` पर register करें।
 
-### Events
+### Events {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` और `removeAllListeners` ब्राउज़र पर listeners register करते हैं, इसलिए events पूरे सेशन के होते हैं। उदाहरण के लिए, किसी भी टैब या फ़्रेम में prompt के लिए [`dialog`](/docs/api/dialog) event fire होता है।
 
-## ब्राउज़िंग कॉन्टेक्स्ट के Elements
+## ब्राउज़िंग कॉन्टेक्स्ट के Elements {#elements-of-a-browsing-context}
 
 जो element आप किसी कॉन्टेक्स्ट के माध्यम से प्राप्त करते हैं, वह उसी कॉन्टेक्स्ट का होता है। `click`, `setValue` या `getText` जैसी element कमांड उस कॉन्टेक्स्ट के डॉक्यूमेंट में चलती हैं, तब भी जब वह एक background टैब या फ़्रेम हो। ये drivers की तरह ही WebDriver spec का पालन करती हैं, इसलिए ये सामने वाले पेज के element के समान ही परिणाम और समान errors (जैसे `element click intercepted`) लौटाती हैं। `getComputedRole` और `getComputedLabel` सेशन के पहले कॉन्टेक्स्ट के अलावा किसी अन्य कॉन्टेक्स्ट के element के लिए reject करते हैं।
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // outputs: "BOTTOM"
 ```
 
-## समस्या निवारण
+## समस्या निवारण {#troubleshooting}
 
 | Error | कारण और समाधान |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // outputs: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Custom कमांड को `browser` पर register करें। |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | जिस पेज में फ़्रेम था, वह नेविगेट हो गया। नए पेज पर `frame()` से फ़्रेम को फिर से प्राप्त करें। |
 
-## संबंधित
+## संबंधित {#related}
 
 - [Browser ऑब्जेक्ट](/docs/api/browser)
 - [v10 पर माइग्रेट करें: `switchToFrame`](/docs/v10-migration#switchtoframe)

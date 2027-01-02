@@ -6,7 +6,7 @@ custom_edit_url: https://github.com/viktor-silakov/wdio-cucumber-viewport-logger
 
 
 > wdio-cucumber-viewport-logger-service est un package tiers, pour plus d'informations, veuillez consulter [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Service de journalisation de viewport Cucumber pour WebdriverIO
+## Service de journalisation de viewport Cucumber pour WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Ce service ajoute la possibilité de journaliser vos étapes Cucumber et d'autres informations de débogage directement dans la fenêtre de votre navigateur dans
 votre solution basée sur WebdriverIO. Il peut être particulièrement utile dans les cas d'utilisation d'appareils ou de machines virtuelles sans accès
@@ -14,7 +14,7 @@ votre solution basée sur WebdriverIO. Il peut être particulièrement utile dan
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Démarrage rapide
+### Démarrage rapide {#quick-start}
 
 Installez le package :
 
@@ -32,7 +32,7 @@ Ajoutez le service à votre section de configuration `services`, par exemple :
 ]
 ```
 
-### Options du service
+### Options du service {#service-options}
 
 | Option | Description | Type | Valeur par défaut |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - affiche un message personnalisé avec un style CSS personnalisé (non obligatoire), vous pouvez utiliser cela dans vos définitions d'étapes
 par exemple :
@@ -79,7 +79,7 @@ par exemple :
 
 > `removeViewportLogMessage()` - supprime la section des messages du viewport, peut être utile par exemple pour faire une assertion visuelle
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 Par défaut, tous les événements de souris (clic, survol, etc.) traversent la section de message, par exemple : au lieu de cliquer sur la section de message, votre clic "passe" à l'élément à côté du message (l'élément de votre application), si vous souhaitez modifier ce comportement, définissez l'option de style d'enveloppe 'pointerEvents' sur 'auto', eq :
 ```js

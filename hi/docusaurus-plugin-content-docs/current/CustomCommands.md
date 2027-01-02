@@ -6,9 +6,9 @@ description: "addCommand के साथ अपने स्वयं के �
 
 यदि आप `browser` इंस्टेंस को अपने स्वयं के कमांड्स के सेट के साथ विस्तारित करना चाहते हैं, तो ब्राउज़र मेथड `addCommand` आपके लिए है। आप अपना कमांड एसिंक्रोनस तरीके से लिख सकते हैं, ठीक वैसे ही जैसे आप अपने स्पेक्स में लिखते हैं।
 
-## पैरामीटर्स
+## पैरामीटर्स {#parameters}
 
-### कमांड का नाम
+### कमांड का नाम {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "addCommand के साथ अपने स्वयं के �
 
 </Option>
 
-### कस्टम फ़ंक्शन
+### कस्टम फ़ंक्शन {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "addCommand के साथ अपने स्वयं के �
 
 </Option>
 
-### विकल्प
+### विकल्प {#options}
 
 कॉन्फ़िगरेशन विकल्पों वाला ऑब्जेक्ट जो कस्टम कमांड के व्यवहार को संशोधित करता है
 
-#### लक्ष्य स्कोप
+#### लक्ष्य स्कोप {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "addCommand के साथ अपने स्वयं के �
 
 </Option>
 
-#### implicitWait अक्षम करें
+#### implicitWait अक्षम करें {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "addCommand के साथ अपने स्वयं के �
 
 </Option>
 
-## उदाहरण
+## उदाहरण {#examples}
 
 यह उदाहरण दिखाता है कि एक नया कमांड कैसे जोड़ा जाए जो वर्तमान URL और टाइटल को एक परिणाम के रूप में लौटाता है। स्कोप (`this`) एक [`WebdriverIO.Browser`](/docs/api/browser) ऑब्जेक्ट है।
 
@@ -131,7 +131,7 @@ await browser.user$('foo').user$('bar').click()
 
 हम [पेज ऑब्जेक्ट्स](pageobjects) में कस्टम लॉजिक परिभाषित करने की सलाह देते हैं, ताकि वे एक विशिष्ट पेज से बंधे रहें।
 
-### ब्राउज़िंग कॉन्टेक्स्ट्स
+### ब्राउज़िंग कॉन्टेक्स्ट्स {#browsing-contexts}
 
 WebDriver BiDi सेशन में, एक टैब, एक विंडो और एक फ़्रेम प्रत्येक एक `WebdriverIO.BrowsingContext` है। इन सभी में एक कमांड जोड़ने के लिए `attachToBrowsingContext` को `true` पर सेट करें। स्कोप (`this`) वह कॉन्टेक्स्ट है जिस पर कमांड को कॉल किया गया था, और `this.browser` वह ब्राउज़र है जिससे वह संबंधित है:
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 किसी ब्राउज़िंग कॉन्टेक्स्ट पर सीधे `addCommand` और `overwriteCommand` कॉल करने पर एरर थ्रो होती है। कमांड को ब्राउज़र पर रजिस्टर करें।
 
-### मल्टी-रिमोट
+### मल्टी-रिमोट {#multi-remote}
 
 `addCommand` मल्टी-रिमोट के लिए भी इसी तरह काम करता है, सिवाय इसके कि नया कमांड चाइल्ड इंस्टेंसेस तक प्रसारित होगा। `this` ऑब्जेक्ट का उपयोग करते समय आपको सावधान रहना होगा क्योंकि मल्टी-रिमोट `browser` और उसके चाइल्ड इंस्टेंसेस के `this` अलग-अलग होते हैं।
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## टाइप डेफ़िनिशन्स का विस्तार करें
+## टाइप डेफ़िनिशन्स का विस्तार करें {#extend-type-definitions}
 
 TypeScript के साथ, WebdriverIO इंटरफ़ेस का विस्तार करना आसान है। अपने कस्टम कमांड्स में इस तरह टाइप्स जोड़ें:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## थर्ड पार्टी लाइब्रेरीज़ को एकीकृत करें
+## थर्ड पार्टी लाइब्रेरीज़ को एकीकृत करें {#integrate-3rd-party-libraries}
 
 यदि आप बाहरी लाइब्रेरीज़ का उपयोग करते हैं (उदाहरण के लिए, डेटाबेस कॉल करने के लिए) जो प्रॉमिसेस को सपोर्ट करती हैं, तो उन्हें एकीकृत करने का एक अच्छा तरीका कुछ API मेथड्स को एक कस्टम कमांड में रैप करना है।
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **नोट:** आपके कस्टम कमांड का परिणाम उस प्रॉमिस का परिणाम है जो आप लौटाते हैं।
 
-## कमांड्स को ओवरराइट करना
+## कमांड्स को ओवरराइट करना {#overwriting-commands}
 
 आप `overwriteCommand` के साथ नेटिव कमांड्स को भी ओवरराइट कर सकते हैं।
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 समग्र दृष्टिकोण `addCommand` के समान है, अंतर केवल इतना है कि कमांड फ़ंक्शन में पहला आर्गुमेंट वह मूल फ़ंक्शन है जिसे आप ओवरराइट करने जा रहे हैं। कृपया नीचे कुछ उदाहरण देखें।
 
-### ब्राउज़र कमांड्स को ओवरराइट करना
+### ब्राउज़र कमांड्स को ओवरराइट करना {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### एलिमेंट कमांड्स को ओवरराइट करना
+### एलिमेंट कमांड्स को ओवरराइट करना {#overwriting-element-commands}
 
 एलिमेंट स्तर पर कमांड्स को ओवरराइट करना लगभग समान है। `attachToElement` को `true` पर सेट करें:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### ब्राउज़िंग कॉन्टेक्स्ट कमांड्स को ओवरराइट करना
+### ब्राउज़िंग कॉन्टेक्स्ट कमांड्स को ओवरराइट करना {#overwriting-browsing-context-commands}
 
 हर टैब, विंडो और फ़्रेम के किसी बिल्ट-इन या कस्टम कमांड को ओवरराइट करने के लिए `attachToBrowsingContext` को `true` पर सेट करें। मूल कमांड उस कॉन्टेक्स्ट से बंधा होता है जिस पर उसे कॉल किया गया था:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## और अधिक WebDriver कमांड्स जोड़ें
+## और अधिक WebDriver कमांड्स जोड़ें {#add-more-webdriver-commands}
 
 यदि आप WebDriver प्रोटोकॉल का उपयोग कर रहे हैं और ऐसे प्लेटफ़ॉर्म पर टेस्ट चलाते हैं जो ऐसे अतिरिक्त कमांड्स को सपोर्ट करता है जो [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) में किसी भी प्रोटोकॉल डेफ़िनिशन द्वारा परिभाषित नहीं हैं, तो आप उन्हें `addCommand` इंटरफ़ेस के माध्यम से मैन्युअल रूप से जोड़ सकते हैं। `webdriver` पैकेज एक कमांड रैपर प्रदान करता है जो इन नए एंडपॉइंट्स को अन्य कमांड्स की तरह ही रजिस्टर करने की अनुमति देता है, और समान पैरामीटर जाँच और एरर हैंडलिंग प्रदान करता है। इस नए एंडपॉइंट को रजिस्टर करने के लिए कमांड रैपर इम्पोर्ट करें और इसके साथ एक नया कमांड इस प्रकार रजिस्टर करें:
 

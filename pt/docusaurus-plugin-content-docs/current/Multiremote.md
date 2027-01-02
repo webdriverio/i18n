@@ -19,7 +19,7 @@ Ele tem o objetivo de ajudar a coordenar vários navegadores e/ou dispositivos m
 
 A maioria dos comandos multi-remote retorna um array de resultados. O primeiro resultado representa a capability definida primeiro no objeto de capabilities, o segundo resultado a segunda capability, e assim por diante. `mock()` retorna um `MultiRemoteMock` em vez de um array. Veja [O que mock() retorna](#what-mock-returns).
 
-## Usando o Modo Standalone
+## Usando o Modo Standalone {#using-standalone-mode}
 
 Aqui está um exemplo de como criar uma instância multi-remote no __modo standalone__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Usando o Testrunner do WDIO
+## Usando o Testrunner do WDIO {#using-wdio-testrunner}
 
 Para usar o multi-remote no testrunner do WDIO, basta definir o objeto `capabilities` no seu `wdio.conf.js` como um objeto com os nomes dos navegadores como chaves (em vez de uma lista de capabilities):
 
@@ -188,7 +188,7 @@ Neste exemplo, a instância `myFirefoxBrowser` começará a esperar por uma mens
 
 O MultiRemote torna fácil e conveniente controlar vários navegadores, seja para que eles façam a mesma coisa em paralelo ou coisas diferentes em conjunto.
 
-### O que `$` retorna
+### O que `$` retorna {#what--returns}
 
 Em um navegador multi-remote, `$`, `custom$` e `react$` retornam um `MultiRemoteElement`. Em um elemento multi-remote, `shadow$`, `nextElement`, `previousElement` e `parentElement` também retornam um. Seus comandos são executados em todas as instâncias, e `getInstance` fornece o elemento de um navegador.
 
@@ -200,7 +200,7 @@ await button.click()                                  // clica em todos os naveg
 await button.getInstance('myChromeBrowser').click()  // clica apenas no Chrome
 ```
 
-### O que `$$` retorna
+### O que `$$` retorna {#what--returns-1}
 
 Em um navegador multi-remote, `$$` retorna um `MultiRemoteElementArray`. Cada entrada é um `MultiRemoteElement` que se dirige a todas as instâncias ao mesmo tempo, e o próprio array carrega as mesmas informações de um `ElementArray` comum. `custom$$`, `react$$` e, em um elemento multi-remote, `shadow$$` retornam o mesmo tipo de lista.
 
@@ -272,7 +272,7 @@ Para fazer mock de apenas um navegador, chame `mock()` nessa instância:
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Acessando instâncias de navegador usando strings por meio do objeto browser
+## Acessando instâncias de navegador usando strings por meio do objeto browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 Além de acessar a instância do navegador por meio de suas variáveis globais (por exemplo, `myChromeBrowser`, `myFirefoxBrowser`), você também pode acessá-las por meio do objeto `browser`, por exemplo, `browser["myChromeBrowser"]` ou `browser["myFirefoxBrowser"]`. Você pode obter uma lista de todas as suas instâncias via `browser.instances`. Isso é especialmente útil ao escrever etapas de teste reutilizáveis que podem ser executadas em qualquer um dos navegadores, por exemplo:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Asserções
+## Asserções {#assertions}
 
 Os matchers `expect` oferecem suporte a navegadores, elementos e mocks multi-remote. Por padrão, todas as instâncias devem corresponder ao valor esperado:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Para ver todos os matchers suportados e a configuração necessária, consulte o [guia multi-remote do expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Acessando uma instância
+## Acessando uma instância {#accessing-one-instance}
 
 Os nomes das instâncias não são propriedades do navegador multi-remote nem de um elemento multi-remote. `browser.myChromeBrowser` e `elem.myChromeDriver` não são definidos. Solicite a sessão com `getInstance` ou restrinja o objeto multi-remote com `select`:
 
