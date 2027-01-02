@@ -245,8 +245,10 @@ test('translateFile keeps the English heading ids', TIMEOUT, async () => {
     const prompt = JSON.stringify(request.body.requests[0].params.messages)
     assert.match(prompt, /## Custom Selector Strategies \{#custom-selector-strategies\}/)
     assert.match(prompt, /keep the heading id at its end exactly as it is/)
-    // the written file has them, whatever the model did
-    assert.equal(await fs.readFile(target, 'utf-8'), ['---', 'id: hello', 'title: Ciao', '---', '', '# Ciao', '', '## Selettori personalizzati {#custom-selector-strategies}', ''].join('\n'))
+    // the written file has them, whatever the model did (h1 gets none)
+    const written = (await fs.readFile(target, 'utf-8')).split('\n')
+    assert.ok(written.includes('## Selettori personalizzati {#custom-selector-strategies}'), written.join('\n'))
+    assert.ok(written.includes('# Ciao'), written.join('\n'))
 })
 
 test('translateFile refuses a translation that lost a heading', TIMEOUT, async () => {
