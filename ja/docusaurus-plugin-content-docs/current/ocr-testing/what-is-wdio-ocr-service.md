@@ -14,7 +14,7 @@ description: "通常のセレクターでは対応できない場合に、OCR �
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### 仕組み
+### 仕組み {#how-does-it-work}
 
 このサービスは以下を行います。
 

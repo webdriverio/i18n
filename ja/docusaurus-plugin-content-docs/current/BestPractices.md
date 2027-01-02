@@ -8,7 +8,7 @@ description: "安定したセレクターの使用、要素クエリの削減、
 
 このガイドは、パフォーマンスが高く堅牢なテストを書くのに役立つベストプラクティスを共有することを目的としています。
 
-## 堅牢なセレクターを使用する
+## 堅牢なセレクターを使用する {#use-resilient-selectors}
 
 DOMの変更に強いセレクターを使用することで、例えば要素からクラスが削除された場合でも、失敗するテストが少なくなる、あるいはまったくなくなります。
 
@@ -30,7 +30,7 @@ await $('#submit-button')
 
 __注意:__ WebdriverIOがサポートするすべてのセレクターについては、[セレクター](./Selectors.md)ページを確認してください。
 
-## 要素クエリの数を制限する
+## 要素クエリの数を制限する {#limit-the-amount-of-element-queries}
 
 [`$`](https://webdriver.io/docs/api/browser/$)または[`$$`](https://webdriver.io/docs/api/browser/$$)コマンドを使用するたびに（チェーンする場合も含む）、WebdriverIOはDOM内の要素を探そうとします。これらのクエリはコストが高いため、できる限り制限するようにしてください。
 
@@ -56,7 +56,7 @@ await $('table tr td')
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### リストから1つを取り出すのではなく、単一の要素を特定することを優先する
+### リストから1つを取り出すのではなく、単一の要素を特定することを優先する {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 これが常に可能とは限りませんが、[:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child)のようなCSS疑似クラスを使用すると、親の子リスト内での要素のインデックスに基づいて要素をマッチさせることができます。
 
@@ -74,7 +74,7 @@ await $$('table tr')[15]
 await $('table tr:nth-child(15)')
 ```
 
-## 組み込みアサーションを使用する
+## 組み込みアサーションを使用する {#use-the-built-in-assertions}
 
 結果が一致するまで自動的に待機しない手動のアサーションは、不安定なテスト（flaky test）の原因となるため使用しないでください。
 
@@ -91,7 +91,7 @@ expect(await button.isDisplayed()).toBe(true)
 await expect(button).toBeDisplayed()
 ```
 
-## 遅延読み込みとPromiseチェーン
+## 遅延読み込みとPromiseチェーン {#lazy-loading-and-promise-chaining}
 
 WebdriverIOには、クリーンなコードを書くための工夫があります。要素を遅延読み込みできるため、Promiseをチェーンでき、`await`の数を減らすことができます。また、要素をElementではなくChainablePromiseElementとして渡すことができ、ページオブジェクトでの使用も容易になります。
 
@@ -115,7 +115,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## コマンドやアサーションを過剰に使用しない
+## コマンドやアサーションを過剰に使用しない {#dont-overuse-commands-and-assertions}
 
 expect.toBeDisplayedを使用すると、暗黙的に要素の存在も待機します。同じことを行うアサーションがすでにある場合、waitForXXXコマンドを使用する必要はありません。
 
@@ -156,15 +156,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## 動的なテスト
+## 動的なテスト {#dynamic-tests}
 
 秘密の認証情報などの動的なテストデータは、テストにハードコードするのではなく、環境変数を使用して環境内に保存してください。このトピックの詳細については、[テストのパラメータ化](parameterize-tests)ページを参照してください。
 
-## コードをLintする
+## コードをLintする {#lint-your-code}
 
 eslintを使用してコードをLintすることで、エラーを早期に発見できる可能性があります。私たちの[Lintルール](https://www.npmjs.com/package/eslint-plugin-wdio)を使用して、いくつかのベストプラクティスが常に適用されるようにしましょう。
 
-## pauseを使わない
+## pauseを使わない {#dont-pause}
 
 pauseコマンドを使いたくなるかもしれませんが、これは堅牢ではなく、長期的には不安定なテストを引き起こすだけなので、使用するのは良くない考えです。
 
@@ -180,7 +180,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## 非同期ループ
+## 非同期ループ {#async-loops}
 
 繰り返し実行したい非同期コードがある場合、すべてのループがこれに対応しているわけではないことを知っておくことが重要です。
 例えば、[MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)に記載されているように、ArrayのforEach関数は非同期コールバックに対応していません。
@@ -209,7 +209,7 @@ for (const character of characters) {
 }
 ```
 
-## シンプルに保つ
+## シンプルに保つ {#keep-it-simple}
 
 ユーザーがテキストや値などのデータをmapしているのを見かけることがあります。これは多くの場合不要であり、コードの臭い（code smell）であることが多いです。その理由については以下の例を確認してください。
 
@@ -285,7 +285,7 @@ class BetterExample {
 }
 ```
 
-## コードを並列実行する
+## コードを並列実行する {#executing-code-in-parallel}
 
 一部のコードの実行順序を気にしない場合は、[`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)を活用して実行を高速化できます。
 

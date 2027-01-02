@@ -12,7 +12,7 @@ Alle DevTools-Optionen auf einen Blick, über alle drei Adapter hinweg. Gemeinsa
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Modus- & Live-Modus-Optionen
+## Modus- & Live-Modus-Optionen {#mode--live-mode-options}
 
 | Option | Typ / Werte | Standard | Hinweise |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Alle DevTools-Optionen auf einen Blick, über alle drei Adapter hinweg. Gemeinsa
 | `warmReruns` | `boolean` | `true` | Führt die erneuten Testläufe des Dashboards in einer Browsersitzung aus, die für jede Spec-Datei offen gehalten wird. WebdriverIO, nur Live-Modus: Mocha und Jasmine mit einer Capability im lokalen Runner. Siehe [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning). |
 | `recordOrder` | `boolean` | `false` | Zeichnet die Reihenfolge auf, in der jede Seite ihre `fetch`/XHR-Antworten, Timer, Animation-Frames und Eingabeereignisse erhalten hat, und wo jeder Testbefehl darin lag (ein zusätzlicher Seitenaufruf pro Befehl); gespeichert mit einem aufbewahrten Test und in Trace-Dateien. Replay network spielt dann in dieser Reihenfolge ab. Der Python-Adapter erwartet die Option als `record_order`. [Recording the order of page events](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Maskierungsoptionen
+## Maskierungsoptionen {#masking-options}
 
 Gelten gleichermaßen im Live- und im Trace-Modus. Siehe [Password masking](/docs/devtools/dashboard#password-masking), um zu erfahren, was abgedeckt ist und was nicht.
 
@@ -34,7 +34,7 @@ Gelten gleichermaßen im Live- und im Trace-Modus. Siehe [Password masking](/doc
 | `maskSelectors` | `string[]` | `[]` | Maskiert zusätzlich Text, Wert und textführende Attribute jedes Elements, auf das diese CSS-Selektoren zutreffen, sowie alles darin, in der wiedergegebenen Seite. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Werte, die in allem, was Dashboard und Trace erhalten, durch `••••` ersetzt werden, zusätzlich zu den eingegebenen Passwörtern, die `maskInputs` schwärzt: Befehlszeilen, Konsole, Netzwerk, DOM, Quellen. `{ env: 'NAME' }` liest den Wert beim Start aus dieser Variablen; ein Wert mit weniger als 4 Zeichen wird mit einer Warnung ignoriert ([siehe Secret redaction](/docs/devtools/dashboard#secret-redaction)) |
 
-## Trace-Modus-Optionen
+## Trace-Modus-Optionen {#trace-mode-options}
 
 Gelten nur bei `mode: 'trace'`.
 
@@ -50,13 +50,13 @@ Gelten nur bei `mode: 'trace'`.
 | `emitArtifactsManifest` | `boolean` | `false` | Schreibt `devtools-artifacts-<sessionId>.json`. Wird automatisch aktiviert, wenn ein Allure-Reporter erkannt wird (bei Nightwatch Opt-in). Der Telemetry-Modus schreibt es immer; bei WebdriverIO erzwingt `otel` die Aktivierung. [Artifacts manifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | Erfasst `node:assert` (und, wo unterstützt, `expect`-Matcher des Frameworks) als Trace-Aktionen. [Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## Nur WebdriverIO
+## Nur WebdriverIO {#webdriverio-only}
 
 | Option | Typ / Werte | Standard | Hinweise |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Trace- und Telemetry-Modus; im Live-Modus mit einer Warnung ignoriert. Erzwingt die Aktivierung des Artefakt-Manifests. Überträgt die Manifeste des Laufs am Ende an OpenTelemetry, über die optionale Peer-Abhängigkeit `@wdio/opentelemetry`. `pushTimeoutMs` (Standard `30000`) begrenzt die Wartezeit. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Nur Selenium (JavaScript)
+## Nur Selenium (JavaScript) {#selenium-only-javascript}
 
 | Option | Typ / Werte | Standard | Hinweise |
 |---|---|---|---|
@@ -64,13 +64,13 @@ Gelten nur bei `mode: 'trace'`.
 | `headless` | `boolean` | `false` | Führt den Testbrowser headless aus (`--headless=old`). Das Dashboard-Fenster ist davon nicht betroffen. |
 | `rerunCommand` | `string` | automatisch | Befehlsvorlage für die erneute Ausführung eines einzelnen Tests; `{{testName}}` wird ersetzt. Wird, falls nicht angegeben, aus den argv des Runners abgeleitet. |
 
-## Nur Nightwatch
+## Nur Nightwatch {#nightwatch-only}
 
 | Option | Typ / Werte | Standard | Hinweise |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | Aktiviert die Erfassung über WebDriver BiDi (Konsole + JS-Exceptions + Netzwerk). Erfordert `webSocketUrl: true` in den Capabilities. Bei WebdriverIO und Selenium wird BiDi automatisch angebunden. Siehe [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in). |
 
-## Unterschiede zwischen den Adaptern
+## Unterschiede zwischen den Adaptern {#per-adapter-differences}
 
 Einige Trace-Funktionen sind auf bestimmten Adaptern eingeschränkt — das Gesamtbild zeigt die [Cross-Framework-Support-Matrix](/docs/devtools/cross-framework). Die wichtigsten:
 

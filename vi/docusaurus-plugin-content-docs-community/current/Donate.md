@@ -9,11 +9,11 @@ Vui lòng xem [trang OpenCollective](https://opencollective.com/webdriverio) c�
 
 Cảm ơn tất cả những ai đã hoặc sẽ quyên góp tiền cho nhóm và do đó đã hỗ trợ dự án cùng những người đã đóng góp cho nó. Điều đó thực sự có ý nghĩa rất lớn ❤️
 
-## Chính sách Chi tiêu
+## Chính sách Chi tiêu {#expense-policies}
 
 Chúng tôi muốn minh bạch trong cách chúng tôi chấp nhận các khoản chi cho nhóm. Mọi người đều có thể tham gia và gửi chi phí cho việc phát triển các tính năng nhất định. Chúng tôi cũng muốn đóng góp lại cho cộng đồng bằng cách cho phép chi trả các chi phí sự kiện. Các loại chi phí sau đây có thể đủ điều kiện để được hoàn trả từ nhóm:
 
-### Chi phí Sự kiện
+### Chi phí Sự kiện {#event-expenses}
 
 Nếu bạn tổ chức một sự kiện có diễn giả nói về việc sử dụng WebdriverIO và các tính năng của nó, bạn có thể chi tiêu đến __$100__. Yêu cầu hoàn trả cho chi phí sự kiện bao gồm:
 
@@ -22,7 +22,7 @@ Nếu bạn tổ chức một sự kiện có diễn giả nói về việc sử
 - Bạn phải sử dụng tiền cho các chi phí sự kiện đủ điều kiện như thức ăn, đồ uống, thuê phòng hoặc trang thiết bị.
 - Bạn phải gửi hóa đơn kèm theo yêu cầu hoàn trả.
 
-### Chi phí Phát triển
+### Chi phí Phát triển {#development-expenses}
 
 Nếu bạn đã thực hiện công việc phát triển trên bất kỳ kho lưu trữ nào trong tổ chức GitHub của WebdriverIO, bạn có thể được hoàn trả đến __$1000__ nếu đáp ứng các yêu cầu sau:
 
@@ -34,7 +34,7 @@ Nếu bạn đã thực hiện công việc phát triển trên bất kỳ kho l
 - Bạn phải yêu cầu một vấn đề [`Expensable 💸`](https://github.com/webdriverio/webdriverio/labels/Expensable%20%F0%9F%92%B8) bằng cách bình luận vào luồng vấn đề để đảm bảo rằng không ai khác đang làm việc trên cùng một vấn đề.
 - Bất kỳ ai đóng góp cho WebdriverIO đều đủ điều kiện để chi trả công việc của họ nếu các tính năng được triển khai hoặc sửa lỗi không phải là mục tiêu của một công việc thương mại.
 
-### Chi phí Du lịch
+### Chi phí Du lịch {#travel-expenses}
 
 Nếu bạn là thành viên của [Ủy ban Chỉ đạo Kỹ thuật](https://github.com/webdriverio/webdriverio/blob/main/AUTHORS.md#tsc-technical-steering-committee), bạn đủ điều kiện để chi trả vé máy bay và phòng khách sạn cho việc đi lại đến các hội nghị hoặc meetup như một phần của buổi nói chuyện về WebdriverIO, không được trả bởi chính sự kiện hoặc một công ty. Bạn có thể chi tiêu đến $500. Yêu cầu hoàn trả cho chi phí du lịch bao gồm:
 

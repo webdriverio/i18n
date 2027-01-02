@@ -14,7 +14,7 @@ Die folgenden benutzerdefinierten Befehle werden bereitgestellt und dem `browser
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Wie funktioniert es
+### Wie funktioniert es {#how-does-it-work}
 
 Dieser Service wird
 

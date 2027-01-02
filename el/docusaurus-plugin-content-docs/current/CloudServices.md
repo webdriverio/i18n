@@ -17,7 +17,7 @@ if (process.env.CI) {
 }
 ```
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 Μπορείτε να ρυθμίσετε τις δοκιμές σας ώστε να εκτελούνται απομακρυσμένα στο [Sauce Labs](https://saucelabs.com).
 
@@ -25,7 +25,7 @@ if (process.env.CI) {
 
 Μπορείτε επίσης να περάσετε οποιαδήποτε προαιρετική [επιλογή διαμόρφωσης δοκιμής](https://docs.saucelabs.com/dev/test-configuration-options/) ως κλειδί/τιμή στις δυνατότητες (capabilities) για οποιονδήποτε browser.
 
-### Sauce Connect
+### Sauce Connect {#sauce-connect}
 
 Αν θέλετε να εκτελέσετε δοκιμές σε έναν διακομιστή που δεν είναι προσβάσιμος από το Διαδίκτυο (όπως στο `localhost`), τότε πρέπει να χρησιμοποιήσετε το [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy).
 
@@ -33,7 +33,7 @@ if (process.env.CI) {
 
 Αν χρησιμοποιείτε το WDIO testrunner, κατεβάστε και διαμορφώστε το [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) στο `wdio.conf.js` σας. Βοηθά στην εκτέλεση του Sauce Connect και διαθέτει πρόσθετες λειτουργίες που ενσωματώνουν καλύτερα τις δοκιμές σας στην υπηρεσία Sauce.
 
-### Με Travis CI
+### Με Travis CI {#with-travis-ci}
 
 Ωστόσο, το Travis CI [υποστηρίζει](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect) την εκκίνηση του Sauce Connect πριν από κάθε δοκιμή, οπότε η τήρηση των οδηγιών τους γι' αυτό αποτελεί μια επιλογή.
 
@@ -54,13 +54,13 @@ name: 'integration',
 build: process.env.TRAVIS_BUILD_NUMBER
 ```
 
-### Χρονικά όρια
+### Χρονικά όρια {#timeouts}
 
 Εφόσον εκτελείτε τις δοκιμές σας απομακρυσμένα, ενδέχεται να χρειαστεί να αυξήσετε ορισμένα χρονικά όρια.
 
 Μπορείτε να αλλάξετε το [χρονικό όριο αδράνειας](https://docs.saucelabs.com/dev/test-configuration-options/#idletimeout) περνώντας το `idle-timeout` ως επιλογή διαμόρφωσης δοκιμής. Αυτό ελέγχει πόσο θα περιμένει το Sauce μεταξύ εντολών πριν κλείσει τη σύνδεση.
 
-## BrowserStack
+## BrowserStack {#browserstack}
 
 Το WebdriverIO διαθέτει επίσης ενσωματωμένη υποστήριξη για το [Browserstack](https://www.browserstack.com).
 
@@ -68,7 +68,7 @@ build: process.env.TRAVIS_BUILD_NUMBER
 
 Μπορείτε επίσης να περάσετε οποιεσδήποτε προαιρετικές [υποστηριζόμενες δυνατότητες](https://www.browserstack.com/automate/capabilities) ως κλειδί/τιμή στις δυνατότητες (capabilities) για οποιονδήποτε browser. Αν ορίσετε το `browserstack.debug` σε `true`, θα καταγράψει ένα screencast της συνεδρίας, το οποίο μπορεί να είναι χρήσιμο.
 
-### Τοπικές Δοκιμές
+### Τοπικές Δοκιμές {#local-testing}
 
 Αν θέλετε να εκτελέσετε δοκιμές σε έναν διακομιστή που δεν είναι προσβάσιμος από το Διαδίκτυο (όπως στο `localhost`), τότε πρέπει να χρησιμοποιήσετε το [Local Testing](https://www.browserstack.com/local-testing#command-line).
 
@@ -78,7 +78,7 @@ build: process.env.TRAVIS_BUILD_NUMBER
 
 Αν χρησιμοποιείτε το WDIO testrunner, κατεβάστε και διαμορφώστε το [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service) στο `wdio.conf.js` σας. Βοηθά στην εκτέλεση του BrowserStack και διαθέτει πρόσθετες λειτουργίες που ενσωματώνουν καλύτερα τις δοκιμές σας στην υπηρεσία BrowserStack.
 
-### Με Travis CI
+### Με Travis CI {#with-travis-ci-1}
 
 Αν θέλετε να προσθέσετε τοπικές δοκιμές στο Travis, πρέπει να τις εκκινήσετε μόνοι σας.
 
@@ -104,13 +104,13 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'browserstack.debug': 'true'
 ```
 
-## TestingBot
+## TestingBot {#testingbot}
 
 Η μόνη απαίτηση είναι να ορίσετε τα `user` και `key` στη διαμόρφωσή σας (είτε εξάγονται από το `wdio.conf.js` είτε περνιούνται στο `webdriverio.remote(...)`) στο όνομα χρήστη και το μυστικό κλειδί του [TestingBot](https://testingbot.com).
 
 Μπορείτε επίσης να περάσετε οποιεσδήποτε προαιρετικές [υποστηριζόμενες δυνατότητες](https://testingbot.com/support/other/test-options) ως κλειδί/τιμή στις δυνατότητες (capabilities) για οποιονδήποτε browser.
 
-### Τοπικές Δοκιμές
+### Τοπικές Δοκιμές {#local-testing-1}
 
 Αν θέλετε να εκτελέσετε δοκιμές σε έναν διακομιστή που δεν είναι προσβάσιμος από το Διαδίκτυο (όπως στο `localhost`), τότε πρέπει να χρησιμοποιήσετε το [Local Testing](https://testingbot.com/support/other/tunnel). Το TestingBot παρέχει ένα tunnel βασισμένο σε Java που σας επιτρέπει να δοκιμάζετε ιστότοπους που δεν είναι προσβάσιμοι από το Διαδίκτυο.
 
@@ -118,7 +118,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 Αν χρησιμοποιείτε το WDIO testrunner, κατεβάστε και διαμορφώστε το [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service) στο `wdio.conf.js` σας. Βοηθά στην εκτέλεση του TestingBot και διαθέτει πρόσθετες λειτουργίες που ενσωματώνουν καλύτερα τις δοκιμές σας στην υπηρεσία TestingBot.
 
-## TestMu AI (πρώην LambdaTest)
+## TestMu AI (πρώην LambdaTest) {#testmu-ai-formerly-lambdatest}
 
 Η ενσωμάτωση του [TestMu AI](https://www.testmuai.com/) είναι επίσης ενσωματωμένη.
 
@@ -126,7 +126,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 Μπορείτε επίσης να περάσετε οποιεσδήποτε προαιρετικές [υποστηριζόμενες δυνατότητες](https://www.testmuai.com/capabilities-generator/) ως κλειδί/τιμή στις δυνατότητες (capabilities) για οποιονδήποτε browser. Αν ορίσετε το `visual` σε `true`, θα καταγράψει ένα screencast της συνεδρίας, το οποίο μπορεί να είναι χρήσιμο.
 
-### Tunnel για τοπικές δοκιμές
+### Tunnel για τοπικές δοκιμές {#tunnel-for-local-testing}
 
 Αν θέλετε να εκτελέσετε δοκιμές σε έναν διακομιστή που δεν είναι προσβάσιμος από το Διαδίκτυο (όπως στο `localhost`), τότε πρέπει να χρησιμοποιήσετε το [Local Testing](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
@@ -136,7 +136,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 Αν χρησιμοποιείτε το WDIO testrunner, κατεβάστε και διαμορφώστε το [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service) στο `wdio.conf.js` σας. Βοηθά στην εκτέλεση του TestMu AI και διαθέτει πρόσθετες λειτουργίες που ενσωματώνουν καλύτερα τις δοκιμές σας στην υπηρεσία TestMu AI.
 
-### Με Travis CI
+### Με Travis CI {#with-travis-ci-2}
 
 Αν θέλετε να προσθέσετε τοπικές δοκιμές στο Travis, πρέπει να τις εκκινήσετε μόνοι σας.
 
@@ -162,7 +162,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'visual': 'true'
 ```
 
-## Perfecto
+## Perfecto {#perfecto}
 
 Όταν χρησιμοποιείτε το wdio με το [`Perfecto`](https://www.perfecto.io), πρέπει να δημιουργήσετε ένα security token για κάθε χρήστη και να το προσθέσετε στη δομή των capabilities (επιπλέον των άλλων capabilities), ως εξής:
 
@@ -183,7 +183,7 @@ export const config = {
   protocol: "https",
 ```
 
-## RobotActions
+## RobotActions {#robotactions}
 
 Το [RobotActions](https://robotactions.com) παρέχει πραγματικές συσκευές Android και iOS μαζί με κόμβους browser πίσω από ένα ενιαίο endpoint. Η πιστοποίηση γίνεται με ένα API token αντί για ζεύγος `user` και `key`. Στείλτε το token ως bearer header:
 

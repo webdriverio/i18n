@@ -6,14 +6,14 @@ description: "Erfahren Sie, was der DevTools-Trace-Modus bewusst nicht erfasst, 
 
 Was der [Trace-Modus](/docs/devtools/wdio/trace-mode) bewusst auslässt, sowie die bekannten Lücken der einzelnen Adapter.
 
-## Was der Trace-Modus auslässt
+## Was der Trace-Modus auslässt {#what-trace-mode-skips}
 
 - **DevTools-UI-Fenster** — für das Dashboard wird keine Chrome-Instanz geöffnet.
 - **Port-Bindung des Backends**: Die JavaScript-Adapter reservieren keinen localhost-Port. Der Python-Adapter startet das Backend trotzdem (oder verbindet sich damit), da das Backend sein Archiv erstellt, öffnet aber kein Fenster.
 - **`screencast.enabled`** — die kontinuierliche `.webm`-Aufnahme des Live-Modus wird im Trace-Modus ignoriert (es wird eine Warnung protokolliert). Stattdessen zeichnet der Trace-Modus **standardmäßig** einen dichten [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) in das Archiv auf (setzen Sie `filmstrip: false` für ein Bild pro Aktion), sowie testbezogene [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video)-Abschnitte, sofern aktiviert. Die **Tuning**-Felder des Screencasts (`quality`, `maxWidth`, `pollIntervalMs`, …) gelten weiterhin für den jeweils laufenden Recorder.
 - **`wdio-trace-<sessionId>.json`-Dump** — vollständig entfernt. Das veraltete monolithische JSON, das der WDIO-Live-Modus früher geschrieben hat, gibt es nicht mehr; der Live-Modus streamt jetzt an das Dashboard und schreibt nichts auf die Festplatte, und die `trace.zip` ist das einzige Trace-Artefakt.
 
-## Bekannte Einschränkungen
+## Bekannte Einschränkungen {#known-limitations}
 
 - **Nightwatch BDD `describe/it`** — `traceGranularity: 'test'` fällt auf einen **einzigen sitzungsweiten Abschnitt** zurück: Nightwatch führt die einzelnen `it`s intern aus, ohne einen testbezogenen Hook, den das Plugin sehen kann, daher wird der Abschnitt dem ersten Test zugeordnet. Die Erfassung der Metadaten (Zustand pro Testfall im Manifest) ist davon nicht betroffen, aber die Zuordnung von Trace/Screenshot/Video pro `it` sowie die retry-bewusste Aufbewahrung werden für diese Schnittstelle auf Sitzungsebene herabgestuft. Die **Exports-Object**- und **Cucumber**-Schnittstellen von Nightwatch stellen Hooks pro Szenario/Test bereit und erhalten eine echte testbezogene Aufteilung. (WebdriverIO mocha/cucumber und Selenium mocha sind nicht betroffen.)
 - **Retry-bewusste Aufbewahrung in Nightwatch** — nur `retain-on-failure` funktioniert; andere retry-bewusste Richtlinien werden herabgestuft, da Nightwatch einen Testfall bei `--retries` intern erneut ausführt, ohne die testbezogenen Hooks erneut auszulösen. Siehe [Aufbewahrung](/docs/devtools/wdio/trace-mode#retention--tracepolicy).

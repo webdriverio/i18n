@@ -8,7 +8,7 @@ description: "为 Chrome、Firefox 和 Edge 配置下载目录，等待下载完
 
 在这里，我们提供文件下载的最佳实践，并演示如何为 **Google Chrome**、**Mozilla Firefox** 和 **Microsoft Edge** 配置下载目录。
 
-## 下载路径
+## 下载路径 {#download-paths}
 
 在测试脚本中**硬编码**下载路径可能会导致维护问题和可移植性问题。请为下载目录使用**相对路径**，以确保在不同环境中的可移植性和兼容性。
 
@@ -22,7 +22,7 @@ const downloadPath = '/path/to/downloads';
 const downloadPath = path.join(__dirname, 'downloads');
 ```
 
-## 等待策略
+## 等待策略 {#wait-strategies}
 
 如果未实现适当的等待策略，可能会导致竞态条件或测试不可靠，尤其是在等待下载完成时。请实现**显式**等待策略来等待文件下载完成，以确保测试步骤之间的同步。
 
@@ -36,7 +36,7 @@ await browser.pause(5000);
 await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 ```
 
-## 配置下载目录
+## 配置下载目录 {#configuring-download-directories}
 
 要覆盖 **Google Chrome**、**Mozilla Firefox** 和 **Microsoft Edge** 的文件下载行为，请在 WebDriverIO 的 capabilities 中提供下载目录：
 
@@ -83,7 +83,7 @@ https://github.com/webdriverio/example-recipes/blob/84dda93011234d0b2a34ee0cfb3c
 
 有关示例实现，请参阅 [WebdriverIO 测试下载行为示例](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior)。
 
-## 配置 Chromium 浏览器下载
+## 配置 Chromium 浏览器下载 {#configuring-chromium-browser-downloads}
 
 要更改__基于 Chromium__ 的浏览器（例如 Chrome、Edge、Brave 等）的下载路径，可以使用 WebDriverIO 的 `getPuppeteer` 方法来访问 Chrome DevTools。
 
@@ -95,7 +95,7 @@ const cdpSession = await page.target().createCDPSession();
 await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadPath });
 ```
 
-## 处理多个文件下载
+## 处理多个文件下载 {#handling-multiple-file-downloads}
 
 在处理涉及多个文件下载的场景时，必须实施有效管理和验证每个下载的策略。请考虑以下方法：
 
@@ -103,7 +103,7 @@ __顺序下载处理：__ 逐个下载文件，并在开始下一个下载之前
 
 __并行下载处理：__ 利用异步编程技术同时启动多个文件下载，以优化测试执行时间。实现健壮的验证机制，在所有下载完成后对其进行验证。
 
-## 跨浏览器兼容性注意事项
+## 跨浏览器兼容性注意事项 {#cross-browser-compatibility-considerations}
 
 虽然 WebDriverIO 为浏览器自动化提供了统一的接口，但仍需考虑浏览器行为和功能方面的差异。请考虑在不同浏览器中测试您的文件下载功能，以确保兼容性和一致性。
 

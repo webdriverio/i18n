@@ -27,18 +27,18 @@ export const config = {
 
 # Opzioni Predefinite
 
-## Acquisizione degli screenshot
+## Acquisizione degli screenshot {#screenshot-capture}
 
 ---
 
-### `hideScrollBars`
+### `hideScrollBars` {#hidescrollbars}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 Nasconde le barre di scorrimento nell'applicazione. Se impostato su true, tutte le barre di scorrimento verranno disabilitate prima di acquisire uno screenshot. Il valore predefinito è `true` per prevenire problemi aggiuntivi.
 
 </Option>
-### `disableBlinkingCursor`
+### `disableBlinkingCursor` {#disableblinkingcursor}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -46,7 +46,7 @@ Abilita/Disabilita il "lampeggiamento" del cursore in tutti gli elementi `input`
 e ripristinato al termine
 
 </Option>
-### `disableCSSAnimation`
+### `disableCSSAnimation` {#disablecssanimation}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview)">
 
@@ -54,7 +54,7 @@ Abilita/Disabilita tutte le animazioni CSS nell'applicazione. Se impostato su `t
 e ripristinate al termine
 
 </Option>
-### `enableLayoutTesting`
+### `enableLayoutTesting` {#enablelayouttesting}
 
 <Option type="boolean" default="false" required="No" contexts="Web">
 
@@ -67,25 +67,25 @@ Utilizzando questo flag, ogni elemento che contiene testo (quindi non solo `p, h
 :::
 
 </Option>
-### `ignoreRegionPadding`
+### `ignoreRegionPadding` {#ignoreregionpadding}
 
 <Option type="number" default="1" required="No" contexts="Web, Hybrid App (Webview)">
 
 Padding in pixel del dispositivo aggiunto a ciascun lato delle regioni ignorate, rendendo ogni regione più larga e più alta di 2× questo valore. Questo aiuta a evitare differenze di 1 px ai bordi che possono comparire su display ad alto DPR o con il protocollo di screenshot BiDi. Imposta `0` per disabilitarlo.
 
 </Option>
-### `waitForFontsLoaded`
+### `waitForFontsLoaded` {#waitforfontsloaded}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 I font, inclusi quelli di terze parti, possono essere caricati in modo sincrono o asincrono. Il caricamento asincrono significa che i font potrebbero essere caricati dopo che WebdriverIO ha stabilito che una pagina è stata completamente caricata. Per prevenire problemi di rendering dei font, questo modulo, per impostazione predefinita, attenderà il caricamento di tutti i font prima di acquisire uno screenshot.
 
 </Option>
-## Screenshot a pagina intera
+## Screenshot a pagina intera {#full-page-screenshots}
 
 ---
 
-### `userBasedFullPageScreenshot`
+### `userBasedFullPageScreenshot` {#userbasedfullpagescreenshot}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview) **Introduced in visual-service@7.0.0">
 
@@ -95,7 +95,7 @@ Quando userBasedFullPageScreenshot è impostato su true, il processo di acquisiz
 Usa questa opzione se la tua pagina si basa su contenuti caricati durante lo scorrimento o se vuoi preservare il comportamento dei metodi di screenshot precedenti.
 
 </Option>
-### `fullPageScrollTimeout`
+### `fullPageScrollTimeout` {#fullpagescrolltimeout}
 
 <Option type="number" default="1500" required="No" contexts="Web">
 
@@ -108,18 +108,18 @@ Funziona solo quando l'opzione del servizio/metodo `userBasedFullPageScreenshot`
 :::
 
 </Option>
-## Mobile e dispositivi
+## Mobile e dispositivi {#mobile--device}
 
 ---
 
-### `isHybridApp`
+### `isHybridApp` {#ishybridapp}
 
 <Option type="boolean" default="false" required="No" contexts="Hybrid App (Webview)">
 
 Imposta questa opzione su `true` quando testi un'app ibrida (una shell nativa con una o più webview incorporate). Questo regola il modo in cui il modulo gestisce i ritagli della barra di stato e della barra degli indirizzi per le schermate basate su webview, ricorrendo a valori predefiniti sicuri quando i dati nativi sul rettangolo del dispositivo non sono disponibili.
 
 </Option>
-### `addIOSBezelCorners`
+### `addIOSBezelCorners` {#addiosbezelcorners}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -161,25 +161,25 @@ Questo può essere fatto solo quando il nome del dispositivo **PUÒ** essere det
 :::
 
 </Option>
-### `addressBarShadowPadding`
+### `addressBarShadowPadding` {#addressbarshadowpadding}
 
 <Option type="number" default="6" required="No" contexts="Web">
 
 Il padding che deve essere aggiunto alla barra degli indirizzi su iOS e Android per eseguire un ritaglio corretto del viewport.
 
 </Option>
-### `toolBarShadowPadding`
+### `toolBarShadowPadding` {#toolbarshadowpadding}
 
 <Option type="number" default={`6 for Android and \`15\` for iOS (\`6\` by default and \`9\` will be added automatically for the possible home bar on iPhones with a notch or iPads that have a home bar)`} required="No" contexts="Web">
 
 Il padding che deve essere aggiunto alla barra degli strumenti su iOS e Android per eseguire un ritaglio corretto del viewport.
 
 </Option>
-## Gestione di file e cartelle
+## Gestione di file e cartelle {#file--folder-management}
 
 ---
 
-### `baselineFolder`
+### `baselineFolder` {#baselinefolder}
 
 <Option type="string|()=> string" default=".path/to/testfile/__snapshots__/" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -199,7 +199,7 @@ La directory che conterrà tutte le immagini baseline utilizzate durante il conf
 ```
 
 </Option>
-### `screenshotPath`
+### `screenshotPath` {#screenshotpath}
 
 <Option type="string | () => string" default=".tmp/" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -220,7 +220,7 @@ restituisce una stringa:
 ```
 
 </Option>
-### `clearRuntimeFolder`
+### `clearRuntimeFolder` {#clearruntimefolder}
 
 <Option type="boolean" default="false" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -231,14 +231,14 @@ Funziona solo quando [`screenshotPath`](#screenshotpath) è impostato tramite le
 :::
 
 </Option>
-### `savePerInstance`
+### `savePerInstance` {#saveperinstance}
 
 <Option type="boolean" default="false" required="no" contexts="Web, Hybrid App (Webview), Native App">
 
 Salva le immagini per istanza in una cartella separata, così ad esempio tutti gli screenshot di Chrome verranno salvati in una cartella Chrome come `desktop_chrome`.
 
 </Option>
-### `formatImageName`
+### `formatImageName` {#formatimagename}
 
 <Option type="string" default={`{tag}-{browserName}-{width}x{height}-dpr-{dpr}`} required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -274,25 +274,25 @@ Non è possibile fornire percorsi/cartelle personalizzati in `formatImageName`. 
 :::
 
 </Option>
-## Comportamento di baseline e salvataggio
+## Comportamento di baseline e salvataggio {#baseline--save-behavior}
 
 ---
 
-### `autoSaveBaseline`
+### `autoSaveBaseline` {#autosavebaseline}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 Se durante il confronto non viene trovata alcuna immagine baseline, l'immagine viene copiata automaticamente nella cartella delle baseline.
 
 </Option>
-### `autoElementScroll`
+### `autoElementScroll` {#autoelementscroll}
 
 <Option type="boolean" default="true" required="No" contexts="Web, Hybrid App (Webview)">
 
 Questa opzione consente di disabilitare lo scorrimento automatico dell'elemento nella vista quando viene creato uno screenshot di un elemento.
 
 </Option>
-### `alwaysSaveActualImage`
+### `alwaysSaveActualImage` {#alwayssaveactualimage}
 
 <Option type="boolean" default="true" required="No" contexts="All">
 
@@ -304,11 +304,11 @@ Impostando questa opzione su `false`:
 Questo dovrebbe garantire prestazioni migliori, poiché nessun file viene scritto sul sistema, e dovrebbe evitare che ci sia molto rumore nella cartella `actual`.
 
 </Option>
-## Reportistica
+## Reportistica {#reporting}
 
 ---
 
-### `createJsonReportFiles` **(NUOVO)**
+### `createJsonReportFiles` **(NUOVO)** {#createjsonreportfiles-new}
 
 <Option type="boolean" default="false" required="No">
 
@@ -432,18 +432,18 @@ Devi utilizzare `@wdio/visual-testing` versione `5.2.0` o superiore
 :::
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
 La prossimità in pixel utilizzata per raggruppare i pixel di differenza nel report JSON generato da [`createJsonReportFiles`](#createjsonreportfiles). Valori più alti raggruppano più pixel in un numero minore di bounding box; valori più bassi producono box più precisi ma più numerosi.
 
 </Option>
-## Generale
+## Generale {#general}
 
 ---
 
-### `logLevel`
+### `logLevel` {#loglevel}
 
 <Option type="string" default="info" required="No" contexts="Web, Hybrid App (Webview), Native App">
 
@@ -452,7 +452,7 @@ Aggiunge log extra, le opzioni sono `debug | info | warn | silent`
 Gli errori vengono sempre registrati nella console.
 
 </Option>
-## Opzioni Tabbable
+## Opzioni Tabbable {#tabbable-options}
 
 :::info NOTA
 
@@ -462,49 +462,49 @@ Il modo in cui vengono selezionati gli elementi tabbable si basa sul modulo [tab
 
 :::
 
-### `tabbableOptions`
+### `tabbableOptions` {#tabbableoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Le opzioni che possono essere modificate per le linee e i punti se utilizzi i metodi `{save|check}Tabbable`. Le opzioni sono spiegate di seguito.
 
 </Option>
-#### `tabbableOptions.circle`
+#### `tabbableOptions.circle` {#tabbableoptionscircle}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Le opzioni per modificare il cerchio.
 
 </Option>
-##### `tabbableOptions.circle.backgroundColor`
+##### `tabbableOptions.circle.backgroundColor` {#tabbableoptionscirclebackgroundcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Il colore di sfondo del cerchio.
 
 </Option>
-##### `tabbableOptions.circle.borderColor`
+##### `tabbableOptions.circle.borderColor` {#tabbableoptionscirclebordercolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Il colore del bordo del cerchio.
 
 </Option>
-##### `tabbableOptions.circle.borderWidth`
+##### `tabbableOptions.circle.borderWidth` {#tabbableoptionscircleborderwidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Lo spessore del bordo del cerchio.
 
 </Option>
-##### `tabbableOptions.circle.fontColor`
+##### `tabbableOptions.circle.fontColor` {#tabbableoptionscirclefontcolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Il colore del font del testo nel cerchio. Verrà mostrato solo se [`showNumber`](./#tabbableoptionscircleshownumber) è impostato su `true`.
 
 </Option>
-##### `tabbableOptions.circle.fontFamily`
+##### `tabbableOptions.circle.fontFamily` {#tabbableoptionscirclefontfamily}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
@@ -513,51 +513,51 @@ La famiglia del font del testo nel cerchio. Verrà mostrato solo se [`showNumber
 Assicurati di impostare font supportati dai browser.
 
 </Option>
-##### `tabbableOptions.circle.fontSize`
+##### `tabbableOptions.circle.fontSize` {#tabbableoptionscirclefontsize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 La dimensione del font del testo nel cerchio. Verrà mostrato solo se [`showNumber`](./#tabbableoptionscircleshownumber) è impostato su `true`.
 
 </Option>
-##### `tabbableOptions.circle.size`
+##### `tabbableOptions.circle.size` {#tabbableoptionscirclesize}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 La dimensione del cerchio.
 
 </Option>
-##### `tabbableOptions.circle.showNumber`
+##### `tabbableOptions.circle.showNumber` {#tabbableoptionscircleshownumber}
 
 <Option type="showNumber" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Mostra il numero della sequenza di tab nel cerchio.
 
 </Option>
-#### `tabbableOptions.line`
+#### `tabbableOptions.line` {#tabbableoptionsline}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Le opzioni per modificare la linea.
 
 </Option>
-##### `tabbableOptions.line.color`
+##### `tabbableOptions.line.color` {#tabbableoptionslinecolor}
 
 <Option type="string" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Il colore della linea.
 
 </Option>
-##### `tabbableOptions.line.width`
+##### `tabbableOptions.line.width` {#tabbableoptionslinewidth}
 
 <Option type="number" default="See [here](https://github.com/webdriverio/visual-testing/blob/%40wdio/image-comparison-core%402.0.0/packages/image-comparison-core/src/helpers/options.ts#L27-L86) for all default values" required="No" contexts="Web">
 
 Lo spessore della linea.
 
 </Option>
-## Opzioni di confronto
+## Opzioni di confronto {#compare-options}
 
-### `compareOptions`
+### `compareOptions` {#compareoptions}
 
 <Option type="object" default="See [here](https://github.com/webdriverio/visual-testing/blob/6a988808c9adc58f58c5a66cd74296ae5c1ad6dc/packages/webdriver-image-comparison/src/helpers/options.ts#L46-L60) for all default values" required="No" contexts="Web, Hybrid App (Webview), Native App (See [Method Compare options](./method-options#compare-check-options) for more information)">
 

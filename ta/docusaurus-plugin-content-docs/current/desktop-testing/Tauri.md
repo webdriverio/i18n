@@ -14,7 +14,7 @@ Tauri பயன்பாடுகளைச் சோதிக்க WebdriverIO 
 - 🔗 deeplink + protocol handler சோதனை
 - 🪵 Rust + frontend பதிவுகளை WebdriverIO சோதனை அறிக்கையாளருக்கு அனுப்புதல்
 
-## தொடங்குதல்
+## தொடங்குதல் {#getting-started}
 
 புதிய WebdriverIO திட்டத்தைத் தொடங்க, இதை இயக்கவும்:
 
@@ -26,7 +26,7 @@ npm create wdio@latest ./
 
 வழிகாட்டி npm தொகுப்புகளைத் தானாகவே நிறுவுகிறது. மேலும் தேவையான Cargo சேர்க்கைகளை stdout இல் அச்சிடுகிறது; அவற்றை உங்கள் `src-tauri/Cargo.toml` இல் ஒட்டவும்.
 
-## கைமுறை அமைவு
+## கைமுறை அமைவு {#manual-setup}
 
 உங்களிடம் ஏற்கனவே WebdriverIO திட்டம் இருந்தால், சேவையை நிறுவவும்:
 

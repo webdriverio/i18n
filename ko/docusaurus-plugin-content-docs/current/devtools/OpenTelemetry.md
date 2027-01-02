@@ -8,7 +8,7 @@ description: "@wdio/opentelemetry를 사용해 DevTools 테스트 결과를 span
 
 이 패키지는 표준 OTLP/HTTP로 내보내므로 모든 OTLP 백엔드와 호환됩니다. 예제 스택은 Grafana와 Tempo를 사용합니다.
 
-## 설치
+## 설치 {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry`는 `@wdio/devtools-service`의 선택적 peer 의존성이며, 버전 범위는 `>=1.0.0 <2`입니다. `otel` 옵션을 사용하려면 `@wdio/devtools-service` 11.5.0 이상이 필요합니다. `@wdio/opentelemetry`가 없는 상태에서 `otel`을 설정하면 `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`가 로그에 출력되고 실행은 계속됩니다.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 `otel` 서비스 옵션을 설정합니다. 이 옵션은 `mode: 'trace'`와 `mode: 'telemetry'`에서 동작합니다.
 
@@ -48,11 +48,11 @@ export const config = {
 - 전송이 실패하거나 시간 초과되면 경고만 로그에 남습니다. 실행의 종료 코드는 변경되지 않습니다.
 - `mode: 'live'`에서는 이 옵션이 무시되며 `otel is ignored in live mode; use trace or telemetry` 경고가 출력됩니다.
 
-### Telemetry 모드
+### Telemetry 모드 {#telemetry-mode}
 
 `mode: 'telemetry'`는 아티팩트 매니페스트만 작성하고 zip은 작성하지 않습니다. 시도마다 루트 span이 생성되며, 액션 span과 `devtools.failed_action`은 없습니다. 결과만 필요할 때 사용하세요. 이 모드에서는 `traceZips`가 효과가 없으며, 서비스가 `telemetry mode writes no zips, so otel.traceZips has no effect` 경고를 출력합니다.
 
-## 컬렉터 구성
+## 컬렉터 구성 {#configure-the-collector}
 
 컬렉터는 `process.env`에서 읽는 표준 OpenTelemetry 변수로 설정합니다:
 
@@ -74,7 +74,7 @@ GitHub Actions와 GitLab CI에서는 파이프라인과 브랜치가 리소스 �
 
 CI 작업이 설정할 수 있는 것처럼, 실행을 시작하는 프로세스에 `TRACEPARENT` 변수가 있으면 각 시도가 CI span의 하위로 해당 trace에 합류하므로 전체 작업이 하나의 trace가 됩니다. 유효하지 않은 `TRACEPARENT`는 로그에 기록되고 무시됩니다.
 
-## Nightwatch와 Selenium
+## Nightwatch와 Selenium {#nightwatch-and-selenium}
 
 둘 다 `otel` 옵션이 없습니다. 실행 중에 매니페스트를 기록한 다음 CLI로 전송하세요.
 
@@ -103,7 +103,7 @@ glob은 이전 실행에서 `test-results/`에 남긴 매니페스트도 포함�
 
 읽을 수 없거나 유효하지 않은 매니페스트가 있으면 아무것도 내보내기 전에 전체 전송이 중단되고, CLI는 0이 아닌 코드로 종료됩니다.
 
-## 재생 링크
+## 재생 링크 {#replay-links}
 
 폴더 구조를 그대로 유지한 채 `test-results/`를 버킷에 업로드하세요. zip의 `devtools.artifact.url`은 기본 URL 뒤에 매니페스트 폴더 기준 zip의 상대 경로를 붙인 값입니다. 컨테이너 전체 SAS 토큰과 같은 기본 URL의 쿼리는 모든 링크에 유지됩니다. 최종 시도에만 `devtools.artifact.url`이 부여됩니다.
 
@@ -113,7 +113,7 @@ glob은 이전 실행에서 `test-results/`에 남긴 매니페스트도 포함�
 기본 URL의 쿼리는 모든 `devtools.artifact.url` 속성에 포함되어 내보내집니다. 컨테이너 범위의 토큰을 사용하고, 기본 URL이 될 수 없는 객체별 사전 서명 URL은 절대 사용하지 마세요. 전송 과정은 자체적으로 마스킹을 추가하지 않습니다. span 텍스트는 `maskInputs`와 `secrets`가 매니페스트와 zip에서 이미 처리한 부분만 마스킹됩니다. 다음 항목이 내보내집니다: 실패한 테스트 및 실패한 액션 메시지, 모든 액션의 제목과 선택자(`traceZips` / `--trace-zips` 사용 시), 실패한 요청 경로, 콘솔 텍스트(`--console-messages` 사용 시). 버킷에 접근할 수 있는 사람은 누구나 자격 증명 없이 zip을 다운로드할 수 있습니다. zip에는 실행 중 입력되고 표시된 내용이 담기며, `maskInputs`와 `secrets`는 처리 대상인 부분만 마스킹합니다([시크릿 마스킹](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## 로컬에서 사용해 보기
+## 로컬에서 사용해 보기 {#try-it-locally}
 
 devtools 저장소의 [o11y 예제](https://github.com/webdriverio/devtools/tree/main/examples/o11y)는 전체 스택을 실행합니다. 해당 폴더에서:
 
@@ -129,7 +129,7 @@ docker compose up -d
 
 "WebdriverIO DevTools - Test Results" 대시보드를 여세요. 패널 구성은 Results by status, Test executions, Failures, Flaky(프로세스 내 재시도만 해당), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo), Test results입니다. Replay 열은 `player_base` 변수의 주소에서 zip을 열며, 기본값은 `https://trace.webdriver.io`입니다. Flaky 패널은 제목과 설명에는 프로세스 내 재시도만 해당한다고 되어 있지만, 실제로는 `specFileRetries` 재실행을 포함해 재시도 후 통과한 모든 테스트를 집계합니다. 대시보드 시간 범위를 테스트가 실행된 시점으로 설정하세요. 기본값은 최근 6시간입니다.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: 패키지를 설치하세요. [설치](#install)를 참고하세요.
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: `pushTimeoutMs`를 늘리거나 컬렉터를 확인하세요. 전송을 다시 실행하면 전체 데이터가 다시 전송됩니다.
@@ -137,7 +137,7 @@ docker compose up -d
 - `wdio-otel: export failed: ...`: CLI가 span을 내보내지 못해 컬렉터가 배치를 수락하지 않았습니다. 컬렉터를 수정하고 전송을 다시 실행하세요.
 - `Could not open the trace URL: Only https URLs can be opened`: zip이 `http` 버킷에 있습니다. `https` 버킷을 사용하거나 zip을 로컬로 다운로드하세요.
 
-## 참조
+## 참조 {#reference}
 
 속성 표는 [패키지 README](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes)에 있습니다. 실행을 조회할 때 가장 유용한 키는 다음과 같습니다:
 

@@ -12,17 +12,17 @@ import TabItem from '@theme/TabItem';
 Цей сервіс призначений для використання з [WebdriverIO](http://webdriver.io/) і допомагає виконувати функціональні/інтеграційні тести 
 проти/з використанням контейнеризованих додатків. Він використовує популярний сервіс [Docker](https://www.docker.com/) (встановлюється окремо) для запуску контейнерів.
 
-## Навіщо його використовувати?
+## Навіщо його використовувати? {#why-use-it}
 В ідеалі ваші тести працюватимуть у різних CI/CD пайплайнах, де часто немає "справжніх" браузерів та інших ресурсів,
 від яких залежить ваш додаток. З появою Docker практично всі необхідні залежності додатків можуть бути контейнеризовані.
 З цим сервісом ви можете запустити контейнер вашого додатка або [docker-selenium](https://github.com/SeleniumHQ/docker-selenium) у вашому CI і в повній ізоляції
 (припускаючи, що CI може мати Docker, встановлений як залежність). Те саме може стосуватися локальної розробки, якщо ваш додаток потребує певного рівня
 ізоляції від вашої основної ОС.
 
-## Як це працює
+## Як це працює {#how-it-works}
 Сервіс запустить існуючий образ docker, і коли він буде готовий, ініціює тести WebdriverIO, які повинні запускатися проти вашого контейнеризованого додатка.
 
-## Встановлення
+## Встановлення {#installation}
 
 Виконайте:
 
@@ -32,7 +32,7 @@ npm install wdio-docker-service --save-dev
 
 Інструкції з встановлення WebdriverIO можна знайти [тут](https://webdriver.io/docs/gettingstarted).
 
-## Конфігурація
+## Конфігурація {#configuration}
 За замовчуванням Google Chrome, Firefox і PhantomJS доступні, коли встановлені на хост-системі.
 Щоб використовувати цей сервіс, вам потрібно додати `docker` до вашого масиву сервісів:
 
@@ -45,9 +45,9 @@ exports.config = {
 };
 ```
 
-## Опції
+## Опції {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 Різні опції, необхідні для запуску контейнера docker
 
 Тип: `Object`
@@ -71,14 +71,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 Тег назви контейнера Docker. Може бути локальним або з Docker HUB.
 
 Тип: `String`
 
 Обов'язково: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 Конфігурація, яка перевіряє готовність ваших контейнерів перед початком тестів. Зазвичай це буде URL на localhost.
 Якщо healthCheck не налаштований, Webdriver почне запускати тести відразу після запуску контейнера Docker, що
 може бути занадто рано, враховуючи, що запуск веб-сервісу всередині контейнера Docker займає певний час.
@@ -104,7 +104,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 Мапа опцій, що використовуються командою `docker run`. Для отримання додаткової інформації про команду `run` перейдіть за [посиланням](https://docs.docker.com/edge/engine/reference/commandline/run/).
 
 Будь-яка одиночна опція буде перетворена в `-[option]` (наприклад, `d: true` -> `-d`).
@@ -127,25 +127,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 Будь-які аргументи, які ви можете захотіти передати в контейнер. Відповідає `[ARG...]` в Docker run CLI.
 
 Тип: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 Будь-яка команда, яку ви хочете передати в контейнер. Відповідає `[COMMAND]` в Docker run CLI.
 
 Тип: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 Метод зворотного виклику, який викликається, коли додаток Docker готовий. Готовність визначається можливістю пінгувати URL `healthCheck`.
 
 Тип: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 Шлях, куди слід зберігати журнали з контейнера docker
 
 Тип: `String`
 
-## Тестові випадки / Рецепти
+## Тестові випадки / Рецепти {#testing-use-cases--recipes}
 Будь ласка, відвідайте нашу [Wiki](https://github.com/stsvilik/wdio-docker-service/wiki) для отримання додаткової інформації.

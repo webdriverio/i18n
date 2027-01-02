@@ -8,7 +8,7 @@ WebdriverIO är det perfekta verktyget för att automatisera en webbläsare. Web
 
 Läs in tillägget före den första navigeringen med capability-konfigurationen nedan. För att installera och ta bort ett tillägg mitt i en [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension)-session, använd [`installExtension`](/docs/api/browser/installExtension) och [`uninstallExtension`](/docs/api/browser/uninstallExtension).
 
-## Läsa in ett webbtillägg i webbläsaren
+## Läsa in ett webbtillägg i webbläsaren {#loading-a-web-extension-into-the-browser}
 
 Som ett första steg måste vi läsa in tillägget som ska testas i webbläsaren som en del av vår session. Detta fungerar olika för Chrome och Firefox.
 
@@ -18,7 +18,7 @@ Denna dokumentation utelämnar webbtillägg för Safari eftersom stödet för de
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Att läsa in ett webbtillägg i Chrome kan göras genom att ange en `base64`-kodad sträng av `crx`-filen eller genom att ange en sökväg till webbtilläggets mapp. Det enklaste är att göra det senare genom att definiera dina Chrome-capabilities enligt följande:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 För att skapa en Firefox-profil som innehåller tillägg kan du använda [Firefox Profile Service](/docs/firefox-profile-service) för att konfigurera din session därefter. Du kan dock stöta på problem där ditt lokalt utvecklade tillägg inte kan läsas in på grund av signeringsproblem. I så fall kan du också läsa in ett tillägg i `before`-hooken via kommandot [`installAddOn`](/docs/api/gecko#installaddon), t.ex.:
 
@@ -97,7 +97,7 @@ För att generera en `.xpi`-fil rekommenderas det att använda NPM-paketet [`web
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## Installera ett tillägg under sessionen
+## Installera ett tillägg under sessionen {#install-an-extension-during-the-session}
 
 Sedan v10 installerar [`browser.installExtension`](/docs/api/browser/installExtension) och [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) ett webbtillägg mitt i en WebDriver BiDi-session och returnerar dess id. Använd dem när tillägget inte får finnas vid start, eller när samma test installerar det, använder det och tar bort det.
 
@@ -140,7 +140,7 @@ Sessionen måste tala WebDriver BiDi. En klassisk session kastar `installExtensi
 
 `uninstallExtension` tar den id-sträng som `installExtension` returnerade.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome och Edge implementerar `webExtension.install` och håller det avstängt tills du startar webbläsaren med `--enable-unsafe-extension-debugging` och `--remote-debugging-pipe`. Chrome 136 och senare kräver också `--user-data-dir` när `--remote-debugging-pipe` är angivet. Utan dessa argument misslyckas kommandot med `unknown error - Method not available`.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Använd `ms:edgeOptions` för Edge. Firefox läser in tillägget i en vanlig BiDi-session och behöver inte dessa argument.
 
-## Tips & tricks
+## Tips & tricks {#tips--tricks}
 
 Följande avsnitt innehåller en uppsättning användbara tips och tricks som kan vara till hjälp när du testar ett webbtillägg.
 
-### Testa popup-modal i Chrome
+### Testa popup-modal i Chrome {#test-popup-modal-in-chrome}
 
 Om du definierar en `default_popup`-post för browser action i ditt [tilläggsmanifest](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) kan du testa den HTML-sidan direkt, eftersom det inte fungerar att klicka på tilläggsikonen i webbläsarens övre fält. Istället måste du öppna popupens HTML-fil direkt.
 

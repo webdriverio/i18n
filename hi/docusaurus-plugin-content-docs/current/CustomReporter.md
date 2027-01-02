@@ -58,7 +58,7 @@ export const config = {
 
 आप रिपोर्टर को NPM पर भी प्रकाशित कर सकते हैं ताकि हर कोई इसका उपयोग कर सके। पैकेज का नाम अन्य रिपोर्टर्स की तरह `wdio-<reportername>-reporter` रखें, और इसे `wdio` या `wdio-reporter` जैसे कीवर्ड्स के साथ टैग करें।
 
-## इवेंट हैंडलर
+## इवेंट हैंडलर {#event-handler}
 
 आप टेस्टिंग के दौरान ट्रिगर होने वाले कई इवेंट्स के लिए एक इवेंट हैंडलर रजिस्टर कर सकते हैं। निम्नलिखित सभी हैंडलर्स को वर्तमान स्थिति और प्रगति के बारे में उपयोगी जानकारी वाले payloads प्राप्त होंगे।
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## रिपोर्टर और पैरेलल टेस्ट
+## रिपोर्टर और पैरेलल टेस्ट {#reporters-and-parallel-tests}
 
 [एक spec फ़ाइल में पैरेलल टेस्ट](./ParallelTests.md) के साथ, एक spec फ़ाइल के टेस्ट एक-दूसरे पर ओवरलैप होते हैं: एक टेस्ट का `onTestStart` दूसरे के `onTestEnd` से पहले आ सकता है, और अलग-अलग टेस्ट्स के कमांड्स आपस में मिल जाते हैं। `WDIOReporter` आपके लिए इसे संभालता है। पैरेलल मोड में फ्रेमवर्क इवेंट्स दो अतिरिक्त फ़ील्ड्स रखते हैं:
 
@@ -187,7 +187,7 @@ export default class CountingReporter extends WDIOReporter {
 
 :::
 
-### Units
+### Units {#units}
 
 एक unit एक टेस्ट या scenario होता है, उसके सभी प्रयासों के साथ। पैरेलल मोड में, एक unit एक browsing context होता है, उसके पहले इवेंट से `context:end` तक। क्रमिक (sequential) रन में, एक unit एक टेस्ट होता है, या एक Cucumber scenario (स्टेप लेवल पर, scenario का suite)। दोनों मोड्स में, रिपोर्टर के प्रति-टेस्ट state के लिए unit ही उपयोग की जाने वाली key है।
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### Tree helpers
+### Tree helpers {#tree-helpers}
 
 रिपोर्टर हर stats ऑब्जेक्ट का suite रखता है। अपनी स्वयं की bookkeeping के बिना ट्री को पढ़ने के लिए इन मेथड्स का उपयोग करें:
 
@@ -254,11 +254,11 @@ export default class PerTestReporter extends WDIOReporter {
 - `this.pathOf(stats)`: stats के ऊपर के suites, सबसे बाहरी पहले, root suite के बिना।
 - `this.depthOf(stats)`: इन suites की संख्या।
 
-### लॉग और कमांड का स्वामी
+### लॉग और कमांड का स्वामी {#owner-of-a-log-and-a-command}
 
 बिना इवेंट वाले लॉग के लिए, `getContextTest()` हमेशा उसका स्वामी नहीं लौटाता। किसी हुक में, यह `undefined` या सबसे आख़िर में शुरू हुआ टेस्ट लौटा सकता है। कॉलर के आउटपुट के स्वामी stats पाने के लिए `this.getContextOwner()` को कॉल करें: उसके पैरेलल context का टेस्ट, अन्यथा उस context का खुला हुक (उसके टेस्ट से पहले, और `suite:retry` के बाद जब तक अगला प्रयास कोई स्टेप शुरू नहीं करता), अन्यथा `hookKind` वाला और बिना context वाला खुला `beforeAll` / `afterAll` हुक, अन्यथा क्रमिक Cucumber scenario में उसके पहले स्टेप से पहले उस scenario का खुला हुक (`hookKind` के साथ)। यदि पैरेलल रन में कोई context नहीं है और कोई पैरेलल टेस्ट नहीं चल रहा है, तो स्वामी सबसे आख़िर में खुले unit का अंतिम टेस्ट होता है, न कि सबसे आख़िर में शुरू हुआ टेस्ट। अन्य सभी मामलों में, यह `getContextTest()` के समान होता है। `getContextTest()` और `getContextId()` का व्यवहार नहीं बदलता।
 
-### Hooks
+### Hooks {#hooks}
 
 फ्रेमवर्क्स किसी हुक पर ये फ़ील्ड्स भेज सकते हैं। जो फ्रेमवर्क कोई `hookKind` नहीं भेजता, वह रिपोर्टर के पुराने स्वामित्व नियमों को रखता है, जो हुक के title का उपयोग करते हैं। यदि आप किसी फ्रेमवर्क के लिए adapter लिखते हैं, तो नए नियम पाने के लिए `hookKind` भेजें।
 
@@ -272,7 +272,7 @@ export default class PerTestReporter extends WDIOReporter {
 - `test.file`: टेस्ट की spec फ़ाइल का path (Cucumber के लिए feature फ़ाइल), जब फ्रेमवर्क इसे भेजता है (Mocha, Jasmine, Cucumber और Vitest भेजते हैं)। grouped spec फ़ाइलों के साथ, हर `describe()` के बाहर के प्रत्येक Mocha टेस्ट की अपनी spec फ़ाइल होती है। हर `describe()` के बाहर के Jasmine टेस्ट की कोई फ़ाइल नहीं होती।
 - `hookStats.state`: base रिपोर्टर `'failed'` सेट करता है जब हुक विफल हुआ, या `'skipped'` जब फ्रेमवर्क ने हुक को skip किया (Mocha `this.skip()`, Cucumber हुक परिणाम `SKIPPED`)। पास हुआ हुक `undefined` रखता है। कोई रिपोर्टर अपने स्वयं के stats पर `'passed'` सेट कर सकता है (`AllureReporter` ऐसा करता है)। हर रिपोर्टर का अपना `HookStats` होता है।
 
-### ब्राउज़र का नाम
+### ब्राउज़र का नाम {#browser-name}
 
 `runner.capabilities` सेशन की capabilities हैं (multi-remote रन में, instance नामों से उनकी capabilities का एक map)। जो ब्राउज़र चला उसे दिखाने के लिए, `getBrowserNames(runner.capabilities, runner.isMultiRemote)` (`@wdio/reporter` का एक export) का उपयोग करें। यह हर सेशन के लिए एक नाम लौटाता है, multi-remote instances के क्रम में: `getBrowserName(caps)` का परिणाम (ब्राउज़र, अन्यथा Appium app), अन्यथा Appium device का नाम। इनमें से किसी के बिना वाले सेशन की कोई entry नहीं होती। यदि आपके रिपोर्टर में ब्राउज़र नाम के लिए कोई विकल्प है, तो जब उपयोगकर्ता उसे सेट करे तो वह विकल्प दिखाएं, अन्यथा ये नाम। capabilities को किसी फ़ाइल नाम या पैकेज नाम में डालने के लिए, `sanitizeCaps(caps)` का उपयोग करें: यह एक capability string लौटाता है। हर सेशन की capabilities उसके multi-remote instance के नाम के साथ पाने के लिए, `getSessions(runner.capabilities, runner.isMultiRemote)` का उपयोग करें: यह `{ name?, capabilities }[]` लौटाता है (`name` केवल multi-remote रन में सेट होता है), `alwaysMatch` को unwrap करता है, और बिना capabilities वाले multi-remote instance को उसके नाम और खाली capabilities के साथ रखता है। किसी मोबाइल सेशन को उसके device और platform के साथ दिखाने के लिए, `getSessionNames(runner.capabilities, runner.isMultiRemote)` का उपयोग करें: यह नाम में ` on <device> (<platform> <version>)` जोड़ता है, उदाहरण के लिए `MyApp.app on iPhone 17 (iOS 18.2)`, और डेस्कटॉप ब्राउज़र को जैसा है वैसा छोड़ देता है।
 
@@ -284,7 +284,7 @@ unit API, `getBrowserNames`, `getSessionNames`, `getSessions`, `sanitizeCaps`, `
 
 :::
 
-## `isSynchronised` तक प्रतीक्षा करें
+## `isSynchronised` तक प्रतीक्षा करें {#wait-until-issynchronised}
 
 यदि आपके रिपोर्टर को डेटा रिपोर्ट करने के लिए async ऑपरेशन्स निष्पादित करने हैं (जैसे लॉग फ़ाइलों या अन्य assets का अपलोड), तो आप अपने कस्टम रिपोर्टर में `isSynchronised` मेथड को overwrite कर सकते हैं ताकि WebdriverIO runner तब तक प्रतीक्षा करे जब तक आप सब कुछ compute नहीं कर लेते। इसका एक उदाहरण [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts) में देखा जा सकता है:
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 इस तरह runner तब तक प्रतीक्षा करेगा जब तक सारी लॉग जानकारी अपलोड नहीं हो जाती।
 
-## रिपोर्टर को NPM पर प्रकाशित करें
+## रिपोर्टर को NPM पर प्रकाशित करें {#publish-reporter-on-npm}
 
 रिपोर्टर को WebdriverIO समुदाय द्वारा उपयोग करने और खोजने में आसान बनाने के लिए, कृपया इन सिफ़ारिशों का पालन करें:
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### प्रकाशित Service को WDIO CLI और Docs में जोड़ें
+### प्रकाशित Service को WDIO CLI और Docs में जोड़ें {#add-published-service-to-wdio-cli-and-docs}
 
 हम हर उस नए प्लगइन की वास्तव में सराहना करते हैं जो अन्य लोगों को बेहतर टेस्ट चलाने में मदद कर सके! यदि आपने ऐसा कोई प्लगइन बनाया है, तो कृपया इसे हमारे CLI और docs में जोड़ने पर विचार करें ताकि इसे खोजना आसान हो सके।
 

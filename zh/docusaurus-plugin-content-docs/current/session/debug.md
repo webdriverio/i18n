@@ -17,7 +17,7 @@ npx wdio session -s debug-0-0 resume
 
 在没有 `--debug=agent` 的情况下，`browser.debug()` 仍会在测试内部打开 [REPL](/docs/repl)。`--debug=agent` 则允许其他进程（包括编码代理）通过 `wdio session` 驱动已暂停的 worker。
 
-## 附加 REPL
+## 附加 REPL {#attach-a-repl}
 
 `wdio repl --session <name>` 会附加到一个已经打开的会话，并在你退出时让其保持运行：
 
@@ -28,11 +28,11 @@ npx wdio repl --session default
 
 每一行 REPL 输入都会以 `wdio session exec` 的方式运行。`.exit` 会打印 `Detached from "default" (still running)`。
 
-## Doctor
+## Doctor {#doctor}
 
 `npx wdio session doctor` 会在你打开会话之前检查 Node.js、浏览器、Appium、SDK 和云服务凭据。`doctor <target>` 只检查该目标所需的内容。当某项检查失败时，进程以退出码 1 退出。仍在启动中的会话会被保留。进程已不存在的会话会被移除。
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 | 消息 | 处理方法 |
 | --- | --- |
@@ -40,7 +40,7 @@ npx wdio repl --session default
 | 没有 `debug-0-0` 会话 | 运行尚未暂停，或者使用了不同的 worker id。`wdio session list` 会打印会话名称。 |
 | 从未发生暂停 | 命令必须是 `wdio run --debug=agent`。通过的测试不会暂停，除非它调用了 `browser.debug()`。 |
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [调试](/docs/debugging) — `browser.debug()`、断点和不稳定的测试
 - [REPL](/docs/repl) — 交互式 shell

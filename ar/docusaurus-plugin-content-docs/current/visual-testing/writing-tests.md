@@ -7,7 +7,7 @@ description: "اكتب اختبارات مرئية باستخدام Mocha أو J
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## دعم أطر عمل مشغلات الاختبار
+## دعم أطر عمل مشغلات الاختبار {#testrunner-framework-support}
 
 `@wdio/visual-service` لا يرتبط بإطار عمل مشغل اختبار معين، مما يعني أنه يمكنك استخدامه مع جميع أطر العمل التي يدعمها WebdriverIO مثل:
 

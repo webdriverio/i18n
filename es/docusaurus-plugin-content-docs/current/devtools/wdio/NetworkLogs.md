@@ -14,19 +14,19 @@ Supervisa e inspecciona toda la actividad de red durante tus pruebas. DevTools c
 
 Esto es muy valioso para depurar problemas de la API, identificar solicitudes lentas, validar payloads de datos y comprender el comportamiento de red de tu aplicación durante las pruebas.
 
-## Solicitudes aún en espera
+## Solicitudes aún en espera {#requests-still-waiting}
 
 Una solicitud se lista cuando el navegador la envía, y su fila se completa cuando llega la respuesta. Una solicitud que sigue en espera cuando termina la prueba, como una API lenta en la que la prueba agotó el tiempo de espera, permanece en la lista sin estado, tanto en el panel como en una traza reabierta, de modo que la traza muestra que se envió. Una solicitud que el navegador abandonó se lista como fallida con su error, algo que una solicitud aún en espera nunca tiene.
 
 En Nightwatch sin su opción `bidi`, el registro de rendimiento de Chrome lista una solicitud en cuanto una lectura del registro muestra que ha comenzado, y completa su fila en la lectura que muestra que ha terminado. Cuando solo el propio Resource Timing de la página llena la pestaña (ver más abajo), una solicitud aparece una vez que termina.
 
-## Con WebDriver BiDi
+## Con WebDriver BiDi {#with-webdriver-bidi}
 
 Las sesiones de Chrome y Firefox informan de cada solicitud a través de WebDriver BiDi, con los tiempos, el estado y los encabezados del driver. BiDi no informa de los cuerpos, por lo que una llamada `fetch` / `XMLHttpRequest` que hace la página también se registra mediante el parche del recolector inyectado, y su fila de BiDi lleva los cuerpos de la solicitud y la respuesta que leyó ese parche. La solicitud se sigue listando una sola vez, en todos los adaptadores. Una llamada redirigida es una sola solicitud para la página, pero una fila por salto: su cuerpo de solicitud está en la fila con la que se envió (y en la siguiente cuando la redirección lo reenvía: un 307 o 308, o un 301 o 302 para cualquier cosa que no sea un `POST`), y su cuerpo de respuesta en la fila de la página a la que llegó.
 
 La fila de una carga de página o del envío de un formulario también lleva el HTML con el que se respondió. Los eventos de BiDi nunca incluyen un cuerpo, así que cada adaptador registra un recolector de datos de WebDriver BiDi cuando se conecta (WebdriverIO de nuevo después de `reloadSession`) y lee la respuesta de cada página desde el navegador, hasta 10 MiB por página. Solo se leen las páginas HTML servidas como UTF-8; una redirección que siguió el navegador, un PDF abierto directamente, los scripts, las hojas de estilo y las imágenes se listan sin su contenido. Un navegador o cliente sin recolectores de datos (WebdriverIO anterior a la 10) lista las cargas de página como antes.
 
-## Sin WebDriver BiDi
+## Sin WebDriver BiDi {#without-webdriver-bidi}
 
 Safari y todas las sesiones que sirve Appium (Safari en iOS, Chrome en Android) no exponen WebDriver BiDi, por lo que allí la pestaña Network la llena la propia página, a través del mismo recolector inyectado que registra el DOM. Utiliza dos fuentes propias de la página:
 
@@ -39,7 +39,7 @@ Cuando BiDi está sirviendo la sesión, es decir, cuando ha entregado un evento 
 
 Una sesión de app nativa no tiene documento, por lo que ninguna de las dos fuentes aplica. En su lugar, su red puede leerse desde el plugin appium-interceptor cuando la sesión establece `appium:intercept: true` en un servidor Appium 3; consulta [Red de apps nativas](/docs/devtools/mobile#native-app-network).
 
-## Demo
+## Demo {#demo}
 
-### 🌐 Registros de red
+### 🌐 Registros de red {#-network-logs}
 ![Network Logs](/img/devtools/network-logs.gif)

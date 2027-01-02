@@ -6,7 +6,7 @@ description: "متن نمایش داده شده روی صفحه یا در یک �
 
 متن روی یک تصویر را دریافت کنید.
 
-### نحوه استفاده
+### نحوه استفاده {#usage}
 
 ```js
 const result = await browser.ocrGetText();
@@ -14,15 +14,15 @@ const result = await browser.ocrGetText();
 console.log("result = ", JSON.stringify(result, null, 2));
 ```
 
-## خروجی
+## خروجی {#output}
 
-### نتیجه
+### نتیجه {#result}
 
 ```logs
 result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube"
 ```
 
-### لاگ‌ها
+### لاگ‌ها {#logs}
 
 ```log
 [0-0] 2024-05-25T17:38:25.970Z INFO webdriver: COMMAND ocrGetText()
@@ -30,29 +30,29 @@ result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G a
 [0-0] 2024-05-25T17:38:26.738Z INFO webdriver: RESULT VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube
 ```
 
-## گزینه‌ها
+## گزینه‌ها {#options}
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 هرچه کنتراست بیشتر باشد، تصویر تیره‌تر می‌شود و برعکس. این می‌تواند به یافتن متن در تصویر کمک کند. مقادیر بین `-1` و `1` را می‌پذیرد.
 
 </Option>
-#### مثال
+#### مثال {#example}
 
 ```js
 await browser.ocrGetText({ contrast: 0.5 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 این ناحیه جستجو در صفحه است که OCR باید در آن به دنبال متن بگردد. این می‌تواند یک عنصر یا یک مستطیل شامل `x`، `y`، `width` و `height` باشد
 
 </Option>
-#### مثال
+#### مثال {#example-1}
 
 ```js
 await browser.ocrGetText({ haystack: $("elementSelector") });
@@ -71,14 +71,14 @@ await browser.ocrGetText({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 زبانی که Tesseract تشخیص خواهد داد. اطلاعات بیشتر را می‌توانید [اینجا](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) و زبان‌های پشتیبانی‌شده را [اینجا](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts) پیدا کنید.
 
 </Option>
-#### مثال
+#### مثال {#example-2}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";

@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## Warunkowe usługi workera
+## Warunkowe usługi workera {#conditional-worker-services}
 
 Usługa może zdecydować, czy jej kod workera jest potrzebny dla danego przebiegu testów lub dla konkretnego workera. Dostępne są dwa opcjonalne sprawdzenia:
 
@@ -144,7 +144,7 @@ Oba sprawdzenia mogą zwracać wartość logiczną lub promise wartości logiczn
 
 Jeśli którekolwiek ze sprawdzeń zgłosi wyjątek lub zostanie odrzucone, inicjalizacja usługi kończy się błędem identyfikującym usługę. Różni się to od błędów zgłaszanych przez hooki usług, opisanych poniżej.
 
-## Obsługa błędów usług
+## Obsługa błędów usług {#service-error-handling}
 
 Błąd zgłoszony podczas hooka usługi zostanie zalogowany, a runner będzie kontynuował działanie. Jeśli hook w Twojej usłudze jest kluczowy dla przygotowania lub zamknięcia test runnera, można użyć `SevereServiceError` udostępnianego przez pakiet `webdriverio`, aby zatrzymać runner.
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 W hookach `beforeTest` i `afterTest` błąd `SevereServiceError` powoduje niepowodzenie bieżącego testu zamiast runnera, który kontynuuje z kolejnym testem. Dotyczy to testów Mocha i Jasmine uruchamianych w Node.js; w przypadku [browser runnera](./Runner.md#browser-runner) błąd jest jedynie logowany.
 
-## Import usługi z modułu
+## Import usługi z modułu {#import-service-from-module}
 
 Jedyne, co trzeba teraz zrobić, aby użyć tej usługi, to przypisać ją do właściwości `services`.
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## Publikowanie usługi w NPM
+## Publikowanie usługi w NPM {#publish-service-on-npm}
 
 Aby usługi były łatwiejsze w użyciu i odnajdywaniu przez społeczność WebdriverIO, postępuj zgodnie z poniższymi zaleceniami:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### Dodawanie opublikowanej usługi do WDIO CLI i dokumentacji
+### Dodawanie opublikowanej usługi do WDIO CLI i dokumentacji {#add-published-service-to-wdio-cli-and-docs}
 
 Bardzo doceniamy każdą nową wtyczkę, która może pomóc innym uruchamiać lepsze testy! Jeśli stworzyłeś taką wtyczkę, rozważ dodanie jej do naszego CLI i dokumentacji, aby łatwiej było ją znaleźć.
 

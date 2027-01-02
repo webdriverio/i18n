@@ -6,7 +6,7 @@ description: Android और iOS एमुलेटर, सिम्युले�
 
 WebdriverIO [Appium](/docs/appium) के माध्यम से Android और iOS को ऑटोमेट करता है, जो WebDriver प्रोटोकॉल का उपयोग करता है। आपके टेस्ट ब्राउज़र टेस्ट की तरह ही `browser` ऑब्जेक्ट (जिसका उपनाम `driver` है), `$`/`$$` सेलेक्टर और `expect` मैचर का उपयोग करते हैं। Appium प्रत्येक सेशन को `appium:automationName` द्वारा चुने गए प्लेटफ़ॉर्म ड्राइवर पर रूट करता है। Android के लिए यह `UiAutomator2` है, और Espresso एक विकल्प के रूप में उपलब्ध है जो अतिरिक्त सेलेक्टर रणनीतियाँ उपलब्ध कराता है। iOS और iPadOS के लिए यह `XCUITest` है। इन ड्राइवरों के साथ आप नेटिव ऐप्स और मोबाइल वेब (Android पर Chrome या iOS पर Safari) का परीक्षण कर सकते हैं। आप हाइब्रिड ऐप्स का भी परीक्षण कर सकते हैं, जिसमें नेटिव कॉन्टेक्स्ट और एम्बेडेड वेबव्यू के बीच स्विच किया जाता है। सेशन Android एमुलेटर, iOS सिम्युलेटर, वास्तविक डिवाइस, या Sauce Labs, BrowserStack, TestingBot और TestMu AI जैसे डिवाइस क्लाउड पर चल सकते हैं। [`@wdio/appium-service`](/docs/appium-service) आपके लिए एक लोकल Appium सर्वर शुरू और बंद करता है। रॉ Appium API के ऊपर, WebdriverIO क्रॉस-प्लेटफ़ॉर्म [मोबाइल कमांड](/docs/api/mobile) जोड़ता है, जैसे `tap`, `swipe`, `longPress`, `scrollIntoView` और `switchContext`।
 
-## क्विक स्टार्ट
+## क्विक स्टार्ट {#quick-start}
 
 पूर्वापेक्षाएँ: Android के लिए Android SDK और एक एमुलेटर के साथ Android Studio; iOS के लिए macOS पर Xcode और एक सिम्युलेटर। `npx appium-installer` एनवायरनमेंट सेटअप में आपका मार्गदर्शन करता है, और `npm init wdio@latest .` एक मोबाइल प्रोजेक्ट तैयार करता है (Android या iOS चुनें)। मैन्युअल रूप से सेट अप करने के लिए:
 
@@ -94,7 +94,7 @@ npx wdio run ./wdio.conf.ts
 
 iOS मोबाइल वेब के लिए, `platformName: 'iOS'`, `browserName: 'Safari'` और `'appium:automationName': 'XCUITest'` का उपयोग करें।
 
-## अपना रास्ता चुनें
+## अपना रास्ता चुनें {#choose-your-path}
 
 - [Appium सेटअप](/docs/appium): Appium किन प्लेटफ़ॉर्म को कवर करता है (iOS, Android, Tizen, TV ऐप्स) और टूलचेन कैसे इंस्टॉल करें।
 - [Appium सर्विस](/docs/appium-service): सर्विस विकल्प (`args`, `command`, `logPath`), Appium Inspector खोलने के लिए `npx start-appium-inspector`, और धीमे XPath सेलेक्टर के लिए एक बीटा ऑप्टिमाइज़र।
@@ -108,14 +108,14 @@ iOS मोबाइल वेब के लिए, `platformName: 'iOS'`, `brows
 
 डेस्कटॉप ब्राउज़र में [`browser.emulate('device', ...)`](/docs/emulation) के साथ डिवाइस व्यूपोर्ट का अनुकरण करना मोबाइल टेस्टिंग नहीं है। डेस्कटॉप ब्राउज़र इंजन मोबाइल इंजन से भिन्न होते हैं, इसलिए इसके बजाय वास्तविक मोबाइल ब्राउज़र के साथ Appium का उपयोग करें।
 
-## समस्या निवारण
+## समस्या निवारण {#troubleshooting}
 
 - सेशन शुरू नहीं होता: सुनिश्चित करें कि आपके `appium:automationName` के लिए Appium ड्राइवर इंस्टॉल है और एमुलेटर या सिम्युलेटर चल रहा है। जब तक आपने Appium पोर्ट नहीं बदला है, `port: 4723` का उपयोग करें।
 - iOS वेबव्यू नहीं ढूँढ पाता: `appium:webviewConnectRetries`, `appium:webviewConnectTimeout` या `appium:includeSafariInWebviews` आज़माएँ ([हाइब्रिड ऐप्स](/docs/api/mobile#hybrid-apps) देखें)।
 - Android वेबव्यू दिखने में धीमा है: `getContexts`/`switchContext` पर `androidWebviewConnectionRetryTime` और `androidWebviewConnectTimeout` को ट्यून करें।
 - नेटिव सेलेक्टर से Flutter विजेट नहीं मिलते: यह अपेक्षित है। [Flutter गाइड](/docs/flutter-testing/introduction) में वर्णित Flutter ड्राइवर और फ़ाइंडर का उपयोग करें।
 
-## अगले कदम
+## अगले कदम {#next-steps}
 
 - [कॉन्फ़िगरेशन](/docs/configuration) और [Capabilities](/docs/capabilities) संदर्भ।
 - Android और iOS specs के बीच स्क्रीन साझा करने के लिए [पेज ऑब्जेक्ट पैटर्न](/docs/pageobjects)।

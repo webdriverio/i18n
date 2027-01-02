@@ -51,7 +51,7 @@ Si vous utilisez WebdriverIO `v4` ou une version antérieure, veuillez d'abord e
 
 Bien que nous aimerions disposer d'un processus entièrement automatisé, la réalité est différente. Chacun a une configuration différente. Chaque étape doit être considérée comme une orientation plutôt que comme une instruction pas à pas. Si vous rencontrez des problèmes lors de la migration, n'hésitez pas à [nous contacter](https://github.com/webdriverio/codemod/discussions/new).
 
-## Configuration
+## Configuration {#setup}
 
 Comme pour les autres migrations, nous pouvons utiliser le [codemod](https://github.com/webdriverio/codemod) de WebdriverIO. Pour installer le codemod, exécutez :
 
@@ -59,7 +59,7 @@ Comme pour les autres migrations, nous pouvons utiliser le [codemod](https://git
 npm install jscodeshift @wdio/codemod
 ```
 
-## Mettre à niveau les dépendances WebdriverIO
+## Mettre à niveau les dépendances WebdriverIO {#upgrade-webdriverio-dependencies}
 
 Étant donné que toutes les versions de WebdriverIO sont étroitement liées les unes aux autres, il est préférable de toujours effectuer la mise à niveau vers un tag spécifique, par exemple `6.12.0`. Si vous décidez de passer directement de la `v5` à la `v7`, vous pouvez omettre le tag et installer les dernières versions de tous les paquets. Pour ce faire, nous copions toutes les dépendances liées à WebdriverIO depuis notre `package.json` et les réinstallons via :
 
@@ -75,7 +75,7 @@ npm show webdriverio versions
 
 Essayez d'installer la dernière version 6 disponible pour tous les paquets principaux de WebdriverIO. Pour les paquets communautaires, cela peut varier d'un paquet à l'autre. Nous vous recommandons ici de consulter le changelog pour savoir quelle version est encore compatible avec la v6.
 
-## Transformer le fichier de configuration
+## Transformer le fichier de configuration {#transform-config-file}
 
 Une bonne première étape consiste à commencer par le fichier de configuration. Tous les changements incompatibles peuvent être résolus de manière entièrement automatique à l'aide du codemod :
 
@@ -89,7 +89,7 @@ Le codemod ne prend pas encore en charge les projets TypeScript. Voir [`@webdriv
 
 :::
 
-## Mettre à jour les fichiers de spec et les page objects
+## Mettre à jour les fichiers de spec et les page objects {#update-spec-files-and-page-objects}
 
 Afin de mettre à jour tous les changements de commandes, exécutez le codemod sur tous vos fichiers e2e contenant des commandes WebdriverIO, par exemple :
 
@@ -99,7 +99,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v6 ./e2e/*
 
 C'est tout ! Aucune autre modification n'est nécessaire 🎉
 
-## Conclusion
+## Conclusion {#conclusion}
 
 Nous espérons que ce tutoriel vous guide un peu dans le processus de migration vers WebdriverIO `v6`. Nous vous recommandons vivement de continuer la mise à niveau vers la dernière version, étant donné que la mise à jour vers la `v7` est triviale en raison de l'absence quasi totale de changements incompatibles. Veuillez consulter le guide de migration [pour passer à la v7](v7-migration).
 

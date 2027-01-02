@@ -8,7 +8,7 @@ description: किसी WebdriverIO v9 प्रोजेक्ट को v10 
 
 पिछले major versions के विपरीत, इनमें से ज़्यादातर बदलाव WebdriverIO [codemod](https://github.com/webdriverio/codemod) से लागू नहीं किए जा सकते, क्योंकि वे इस पर निर्भर करते हैं कि आपके tests का असल मतलब क्या है। नीचे दिए [legacy command signatures](#legacy-command-signatures) यांत्रिक बदलाव हैं। बाकी हर section बताता है कि अपने suite में प्रभावित जगहें कैसे ढूँढें।
 
-## Coding agent के साथ migrate करें
+## Coding agent के साथ migrate करें {#migrate-with-a-coding-agent}
 
 अपने agent को v10 migration skill दें और उससे कहें कि इस पेज के अनुसार suite को WebdriverIO v10 में migrate करे। Skill एक प्रक्रिया है: क्या खोजना है, कौन-सा codemod चलाना है, और कब रुकना है। हर break के लिए यह पेज सत्य का स्रोत है।
 
@@ -22,17 +22,17 @@ npx skills add webdriverio/webdriverio --skill wdio-v10-migration
 
 Strict selectors और capability की bare `specs` / `exclude` lists केवल तब दिखते हैं जब suite चलता है। Skill केवल source से इनका निर्णय नहीं कर सकती।
 
-## Node.js
+## Node.js {#nodejs}
 
 WebdriverIO v10 को Node.js 22.23.4, 24.22.1 या 26.12.1, या इन lines की कोई बाद की release चाहिए। ये eMudhra intermediate CA compromise के लिए [अपडेट किए गए CA store](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) वाली पहली releases हैं। Node.js 18 और 20 अब समर्थित नहीं हैं, और Node.js 23 और 25 समर्थित नहीं हैं। CI Node.js 22, 24 और 26 को cover करता है।
 
-## Component tests
+## Component tests {#component-tests}
 
 Browser runner अभी भी Chrome 90, Edge 90, Firefox 90 और Safari 14.1 या नए में चलता है। देखें [Browser support](/docs/component-testing#browser-support)।
 
 `browser.execute` को दिया गया code ES2021 पर ही रहता है, ताकि वह test किए जा रहे पुराने browsers में चल सके। यह न्यूनतम सीमा नहीं बदली।
 
-## Mocha
+## Mocha {#mocha}
 
 `@wdio/mocha-framework` और `@wdio/browser-runner` [Mocha 12](https://mochajs.org/blog/mocha-12-stable/) पर निर्भर हैं। Mocha 12 को Node.js `^20.19.0 || >=22.12.0` चाहिए, जो v10 की Node.js 22.23.4 की न्यूनतम सीमा से cover हो जाता है।
 
@@ -59,7 +59,7 @@ Mocha 12 के वे बदलाव जो `mochaOpts` के ज़रिए
 
 Mocha 12 ESM-first (`"type": "module"`) है। Programmatic `require('mocha')` Node 22 पर `require(esm)` के ज़रिए अभी भी काम करता है। WDIO Mocha CLI (`wdio run … --mochaOpts.*`) अपरिवर्तित है; Mocha का अपना CLI अब yargs के बजाय `util.parseArgs` का उपयोग करता है।
 
-## Cucumber
+## Cucumber {#cucumber}
 
 `@wdio/cucumber-framework` [`@cucumber/cucumber` 13](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300) पर निर्भर है।
 
@@ -76,23 +76,23 @@ Cucumber 13 अब `Cli` export नहीं करता। Programmatic runs `
 
 Cucumber 13 के अन्य breaks (ambiguous formatter paths, parallel workers, `BeforeAll` / `AfterAll`) [Cucumber की upgrade guide](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300) में बताए गए हैं।
 
-### `strict` और profiles
+### `strict` और profiles {#strict-and-profiles}
 
 `cucumberOpts.strict` का default `true` है, जैसे Cucumber में: एक pending step run को fail कर देता है, और reporters अभी भी step को pending दिखाते हैं। v9 का व्यवहार रखने के लिए `strict: false` सेट करें।
 
 Cucumber profile या configuration file के values उपयोग किए जाते हैं: `cucumberOpts.file` वाली फ़ाइल, या इसके बिना, working folder में Cucumber की default फ़ाइल (`cucumber.js`, `.cjs`, `.mjs`, `.json`, `.yaml` या `.yml`)। `cucumberOpts` का value profile पर भारी पड़ता है; पहले WebdriverIO के defaults (उदाहरण के लिए `retry: 0`) भी भारी पड़ते थे, इसलिए profile केवल कुछ options सेट कर पाता था। Profile की `require` और `import` lists भी load होती हैं, `cucumberOpts` वालों के साथ। Profile के `paths`, `requireModule` और `loader` उपयोग नहीं किए जाते, और worker एक warning log करता है: `specs` और `cucumberOpts.requireModule` का उपयोग करें (WebdriverIO का अपना TypeScript loader है)। Profile के `require` या `import` में कोई folder भी load नहीं होता, warning के साथ: `features/support/**/*.js` जैसा glob उपयोग करें। जिस Cucumber configuration file का आप उपयोग नहीं करते उसे हटा दें, या `cucumberOpts.file: false` सेट करें।
 
-### `BeforeAll` और `AfterAll` hooks
+### `BeforeAll` और `AfterAll` hooks {#beforeall-and-afterall-hooks}
 
 Cucumber का `BeforeAll` / `AfterAll` अब feature के hook के रूप में report होता है, pass या fail (पहले, fail हुआ hook किसी report में नहीं था)। इसके body के browser commands और console logs hook के होते हैं: पहले `AfterAll` वाले अंतिम scenario के अंतिम step पर होते थे। Allure हर एक को feature के fixture के रूप में दिखाता है (pass हुए को छिपाने के लिए `disableMochaHooks: true` सेट करें), और `@wdio/json-reporter` इसे feature के `hooks` में सूचीबद्ध करता है। WebdriverIO के अपने `beforeFeature` / `afterFeature` hooks report नहीं होते।
 
-### Feature uid
+### Feature uid {#feature-uid}
 
 Cucumber feature का uid `rootDir` से feature file का path है, फ़ाइल का नाम नहीं: `login.feature:1:1` के बजाय `features/admin/login.feature:1:1`। अलग-अलग folders में एक ही नाम वाली दो feature files अब एक uid साझा नहीं करतीं। Scenario के `parent` और `fullTitle` इस uid का उपयोग करते हैं। Path में `%`, `:` और `#` को `%25`, `%3A` और `%23` के रूप में encode किया जाता है, इसलिए `uid.split(':')[1]` अभी भी line है और `#` केवल part number शुरू करता है। Random order वाले grouped specs में, दोबारा शुरू होने वाले feature का suite uid `<uid>#2` होता है।
 
 `scenarioLevelReporter: true` के साथ, Allure `historyId` `fullTitle` से आता है, इसलिए इस बदलाव के साथ हर scenario का Allure history फिर से शुरू होता है। यह तब भी फिर से शुरू होता है जब `rootDir` या feature file का path बदलता है। अलग-अलग folders की config files के लिए एक ही history रखने के लिए, उनमें से हर एक में एक ही `rootDir` सेट करें।
 
-## Jasmine
+## Jasmine {#jasmine}
 
 `@wdio/jasmine-framework` [Jasmine 6](https://jasmine.github.io/upgrade-guides/6.0) पर निर्भर है। Jasmine 6 Node.js 20, 22, और 24 पर tested है। v10 की Node.js 22.23.4 की न्यूनतम सीमा पहले से उस range को cover करती है।
 
@@ -175,7 +175,7 @@ Types भी उन्हीं नियमों का पालन करत
 
 `expect.oneOf()` और `expect.multiRemote()` अब Jasmine specs में भी काम करते हैं। पहले, वे runtime पर Jasmine `expect` पर नहीं थे।
 
-## expect-webdriverio 8
+## expect-webdriverio 8 {#expect-webdriverio-8}
 
 `@wdio/globals`, `@wdio/runner` और `@wdio/browser-runner` को peer dependency के रूप में `expect-webdriverio` 8 चाहिए। v9 में, यह `expect-webdriverio` 5, 6 या 7 था। यदि आपकी `package.json` में `expect-webdriverio` सूचीबद्ध है, तो उसे `@wdio/*` packages वाले उसी बदलाव में version 8 पर अपडेट करें।
 
@@ -196,7 +196,7 @@ Multi-remote browser पर, एक assertion हर instance की जाँ�
 
 `autoAssertOnTestEnd: false` अब प्रभावी होता है। v9 इसे ignore करता था, इसलिए soft assertion failures हमेशा test को fail करती थीं। यदि आप इसे सेट करते हैं, तो अपने tests में `expect.assertSoftFailures()` call करें, या option हटा दें: वरना soft assertion failure अब test को fail नहीं करती।
 
-## Driver packages
+## Driver packages {#driver-packages}
 
 WebdriverIO v10 Firefox, Edge और Safari को `geckodriver` 8, `edgedriver` 8 और `safaridriver` 3 के साथ शुरू करता है। v9 में, यह `geckodriver` और `edgedriver` 6 या 7, और `safaridriver` 1 या 2 का उपयोग करता था। WebdriverIO इन्हें install करता है, इसलिए आप इन्हें खुद सूचीबद्ध नहीं करते। यदि आपकी `package.json` में इनमें से कोई सूचीबद्ध है, तो उसे `@wdio/*` packages वाले उसी बदलाव में अपडेट करें।
 
@@ -208,17 +208,17 @@ WebdriverIO v10 Firefox, Edge और Safari को `geckodriver` 8, `edgedriver`
 - `geckodriver` अब `GECKODRIVER_FILEPATH` नहीं पढ़ता। `GECKODRIVER_PATH` उपयोग करें।
 - `wdio:edgedriverOptions` और `wdio:safaridriverOptions` `spawnOpts` स्वीकार करते हैं, जैसे `wdio:chromedriverOptions` करता है।
 
-## Browser downloads
+## Browser downloads {#browser-downloads}
 
 v9 में, WebdriverIO Chrome, Chromium और Chromedriver zip files को खुद extract करता था। v10 में यह Linux और macOS पर system `unzip` command का उपयोग करता है (Windows पर `tar.exe` या PowerShell)। `node:24-slim` जैसी slim Docker images में यह नहीं होता: इसे install करें, देखें [Docker](/docs/docker#images-where-webdriverio-downloads-the-browser)।
 
 v9 में, Chrome, Chromium, Firefox और Chromedriver downloads `HTTPS_PROXY` और `HTTP_PROXY` का उपयोग करते थे। v10 में वे इनका उपयोग केवल तब करते हैं जब आपके प्रोजेक्ट में `proxy-agent` install हो, या जब Node.js `NODE_USE_ENV_PROXY=1` के साथ चलता हो। जब कोई proxy variable सेट हो लेकिन download उसे ignore करेगा, तब WebdriverIO एक warning log करता है। देखें [Proxy For Browser And Driver Downloads](/docs/proxy#proxy-for-browser-and-driver-downloads)।
 
-## `setGlobalDispatcher` के साथ Proxy
+## `setGlobalDispatcher` के साथ Proxy {#proxy-with-setglobaldispatcher}
 
 WebdriverIO v10 `undici` 8 का उपयोग करता है। v9 में, यह `undici` 6 का उपयोग करता था। यदि आपका config आपके अपने `undici` से `setGlobalDispatcher` call करता है, तो उस package को version 8 पर अपडेट करें। WebdriverIO उस dispatcher को नहीं देखता जिसे `undici` 6, या 7.27 से पुराना `undici` 7 सेट करता है: तब उसके requests बिना किसी error के उस proxy को छोड़ देते हैं।
 
-## Windows पर Chrome profile
+## Windows पर Chrome profile {#chrome-profile-on-windows}
 
 v9 में, Windows पर एक testrunner worker Chrome को `outputDir` (या temporary folder) में profile folder `wdio-chrome-<worker id>-<time>` देता था, जब आपकी capabilities कोई `--user-data-dir` सेट नहीं करती थीं। Run के बाद folder disk पर रह जाता था, और एक worker के दो sessions, उदाहरण के लिए multi-remote worker के instances, को एक ही folder मिल सकता था।
 
@@ -248,7 +248,7 @@ export const config = {
 
 Multi-remote config में, `capabilities` में हर instance के लिए एक entry होती है: हर `capabilities[name].capabilities` के लिए यही करें। W3C capabilities के साथ, `capabilities.alwaysMatch` उपयोग करें।
 
-## Multi-remote Global
+## Multi-remote Global {#multi-remote-global}
 
 Lowercase `multiremotebrowser` global हटा दिया गया, `@wdio/globals` से और `eslint-plugin-wdio` के globals से भी। `multiRemoteBrowser` उपयोग करें।
 
@@ -257,7 +257,7 @@ Lowercase `multiremotebrowser` global हटा दिया गया, `@wdio/g
 + import { multiRemoteBrowser } from '@wdio/globals'
 ```
 
-## Capabilities
+## Capabilities {#capabilities}
 
 Capabilities में `specs` और `exclude` अब पढ़े नहीं जाते। `wdio:specs` और `wdio:exclude` उपयोग करें।
 
@@ -275,11 +275,11 @@ Top-level config keys `specs` और `exclude` ही रहती हैं। 
 
 `tunnelIdentifier` और `parentTunnel` aliases Sauce Labs options types से हटा दिए गए। `tunnelName` और `tunnelOwner` उपयोग करें।
 
-## `--shard`
+## `--shard` {#--shard}
 
 `--shard` one-based है। v9 में, `--shard 0/4` कोई spec नहीं चलाता था और pass हो जाता था, और `--shard 0/1` सभी specs चलाता था। दोनों अब `the "shard.current" value has to be an integer between 1 and "shard.total"` के साथ fail होते हैं। 0-based index वाले CI matrix को 1 से 4 उपयोग करना होगा।
 
-## TypeScript
+## TypeScript {#typescript}
 
 `webdriverio` द्वारा export किए गए `Element`, `MultiRemoteBrowser` और `MultiRemoteElement` types हटा दिए गए। Global `WebdriverIO` namespace उपयोग करें।
 
@@ -388,7 +388,7 @@ TypeScript 6 `types` का default भी `[]` में बदल देता
 
 `pass` तब `true` होता है जब value expected value से match करती है, `.not` के साथ भी। इसलिए `.not` के साथ, assertion तब pass होती है जब `pass` `false` हो। Hook यह नहीं बताता कि test ने `.not` उपयोग किया या नहीं।
 
-## Command hooks
+## Command hooks {#command-hooks}
 
 एक element command `beforeCommand` और `afterCommand` hooks को command के arguments के साथ एक बार चलाता है। v9 में, यह उन्हें 2 या 3 बार चलाता था, और पहली call को `args` के रूप में `[]` मिलता था। किसी दूसरे command के अंदर चलने वाले command (उदाहरण के लिए `getText` में `getElementText`) की अभी भी अपनी जोड़ी होती है। Hooks `emit` event function के लिए नहीं चलते। Commands गिनने या उनका समय मापने वाला hook हर command को एक बार देखता है।
 
@@ -396,7 +396,7 @@ Element command के लिए, `beforeCommand` WebdriverIO के element क
 
 `overwriteCommand()` से बदला गया command, और किसी promise पर chained query (`$('a').$('b')`), अभी भी hooks को एक से अधिक बार चला सकते हैं।
 
-## Reporters
+## Reporters {#reporters}
 
 Browser `result` event reporters को `client:afterCommand` के रूप में forward किया जाता है। उस payload और `AfterCommandArgs` type में अब `name` property नहीं है। इसके बजाय `command` पढ़ें। Custom commands पहले से `command` भेजते थे।
 
@@ -407,25 +407,25 @@ Browser `result` event reporters को `client:afterCommand` के रूप �
   }
 ```
 
-### Cucumber के साथ Custom reporters
+### Cucumber के साथ Custom reporters {#custom-reporters-with-cucumber}
 
 Sequential run में, Cucumber अब हर step के बाद (या `scenarioLevelReporter` के साथ हर scenario के बाद) `test:end` भेजता है, इसलिए `onTestEnd` Mocha और Jasmine की तरह चलता है। `scenarioLevelReporter` के साथ Cucumber द्वारा दोबारा चलाया गया scenario attempt `onTestRetry` के साथ समाप्त होता है और उसे कोई `onTestEnd` नहीं मिलता। किसी test के लिए अपना काम `onTestEnd` में, और ऐसे attempt के लिए `onTestRetry` में पूरा करें। जो reporter यह काम `onTestEnd` के साथ-साथ `onTestPass` या `onTestFail` में भी करता है, क्योंकि Cucumber `onTestEnd` नहीं भेजता था, वह अब इसे 2 बार करता है।
 
 Cucumber द्वारा दोबारा चलाए गए attempt में fail होने वाला step अब `onTestFail` नहीं, बल्कि `onTestRetry` call करता है। WebdriverIO `onSuiteRetry` call करने से पहले उस attempt को `this.counts` से हटा देता है। देखें [Custom Reporter](/docs/customreporter)।
 
-### Allure
+### Allure {#allure}
 
 `@wdio/allure-reporter` पर `addEnvironment(name, value)` हटा दिया गया। इसका कोई प्रभाव नहीं था। Allure reporter options में [`reportedEnvironmentVars`](/docs/allure-reporter) से environment rows सेट करें।
 
-### JSON reporter
+### JSON reporter {#json-reporter}
 
 `state.failed` retry किए गए test का केवल अंतिम attempt गिनता है। v9 में, यह हर fail हुए attempt को गिनता था। Mocha `retries`, `scenarioLevelReporter` के साथ Cucumber `retry` और Vitest `retry` के साथ, पहले के attempts `suites[].tests` में `state: 'failed'` और `retried: true` के साथ रहते हैं: जब आपकी script tests गिनती है तो उन्हें छोड़ दें। Step level पर Cucumber `retry` के साथ, पहले के attempts फ़ाइल में नहीं होते। Vitest के साथ, retry किए गए attempt का hook, और वह hook जिसका error उसके test की failure है, `state.failed` में नहीं गिने जाते।
 
-### JUnit reporter
+### JUnit reporter {#junit-reporter}
 
 Multi-remote run में, test case का `classname` और `capabilities` property हर instance और उसके browser का नाम देते हैं, उदाहरण के लिए `chromeA-chrome_155_0_8059_85_mac+chromeB-chrome_155_0_8059_85_mac.a_test_case`। v9 में, यह भाग खाली था (`.a_test_case`)। इन values पर filters अपडेट करें। आपके CI tool में इन tests का test history एक बार फिर से शुरू होता है।
 
-### Cucumber JSON reporter
+### Cucumber JSON reporter {#cucumber-json-reporter}
 
 `wdio-cucumberjs-json-reporter` WebdriverIO repository में [`@wdio/cucumberjs-json-reporter`](/docs/cucumberjs-json-reporter) के रूप में आ गया है। Community package केवल v9 के लिए है: यह `@wdio/reporter` 9 और `@wdio/logger` 9 install करता है।
 
@@ -460,7 +460,7 @@ Options वही हैं। JSON files Cucumber JSON format का अधि�
 
 ये पहले missing या गलत थे: `*` steps, `But` steps का keyword, WebdriverIO `before` hook से attachments, `text/plain` के रूप में attach किया गया object (यह JSON text है, `[object Object]` नहीं), और `application/json` के रूप में attach की गई JSON string (यह जैसी है वैसी रहती है, दूसरी बार encode नहीं होती)। Step keywords feature file के `# language:` header का पालन करते हैं, फिर `cucumberOpts.language` (reporter का `language` option केवल तब जब `cucumberOpts.language` सेट न हो)। `cucumberOpts.scenarioLevelReporter: true` के साथ, reporter कोई फ़ाइल नहीं लिखता और एक warning log करता है: format को steps की ज़रूरत है।
 
-### Video reporter
+### Video reporter {#video-reporter}
 
 `wdio-video-reporter` WebdriverIO repository में [`@wdio/video-reporter`](/docs/video-reporter) के रूप में आ गया है। Community package केवल v9 के लिए है: यह `@wdio/reporter` 9 और `@wdio/logger` 9 install करता है।
 
@@ -488,7 +488,7 @@ winget install --id Gyan.FFmpeg -e                          # Windows
 - `videoFormat` `webm` (default) और `mp4` स्वीकार करता है। पहले, `videoFormat: 'default'` mp4 videos बनाता था; अब यह warning log करता है और webm videos बनाता है। `videoFormat: 'mp4'` उपयोग करें।
 - Allure reporter के साथ, बिना video वाले test को अब खाली video attachment नहीं मिलता।
 
-### HTML reporter
+### HTML reporter {#html-reporter}
 
 `wdio-html-nice-reporter` WebdriverIO repository में [`@wdio/html-reporter`](/docs/html-reporter) के रूप में आ गया है। पुराना package केवल v9 के लिए है।
 
@@ -517,7 +517,7 @@ Options वही हैं। ये भी बदलें:
 - `makeReport.js` script पूरी report न बनाने पर exit code 1 के साथ समाप्त होती है, इसलिए कोई CI step अब fail हो सकता है। पहले, यह हमेशा 0 के साथ समाप्त होती थी। यह अब अपने folder argument का उपयोग करती है, report title को तीसरे argument के रूप में लेती है, और `CI` सेट होने पर कोई browser नहीं खोलती।
 - JSON files में कोई credentials नहीं होते। `info` केवल वे fields रखता है जिनका report उपयोग करती है, और `info.capabilities` केवल browser, platform और device के नाम रखता है। Suites में कोई `hooksAndTests` नहीं होता, और `info.retry` spec file का attempt है। इन files को पढ़ने वाली scripts की जाँच करें।
 
-## `$` strict है
+## `$` strict है {#-is-strict}
 
 `$` अब __ठीक एक__ element को दर्शाता है। यदि selector एक से अधिक elements पर resolve होता है, तो command चुपचाप पहले match का उपयोग करने के बजाय एक `StrictSelectorError` throw करता है:
 
@@ -536,14 +536,14 @@ await $('button').click()
 
 यह नियम chain के हर step (`$('form').$('input')`) पर और `$` द्वारा स्वीकार किए जाने वाले हर selector type पर लागू होता है — string selectors (shadow DOM को pierce करने वाले सहित), JS functions, mobile selectors और custom strategy references।
 
-### क्या नहीं बदला
+### क्या नहीं बदला {#what-did-not-change}
 
 - `$$` अभी भी शून्य या कई elements लौटाता है।
 - समर्पित helper commands `custom$`, `shadow$` और `react$` strict नहीं हैं — वे अभी भी अपना पहला match लौटाते हैं, जैसे उनके `$$` समकक्ष।
 - जो selector किसी से match नहीं करता वह अभी भी lazily-resolved element लौटाता है, इसलिए `waitForExist` और [auto-waiting](/docs/autowait) पहले जैसा व्यवहार करते हैं।
 - Element reference देना, जैसे `$(await browser.getActiveElement())`, हमेशा एक ही node को संदर्भित करता है और कभी जाँचा नहीं जाता।
 
-### अपने suite का audit कैसे करें
+### अपने suite का audit कैसे करें {#how-to-audit-your-suite}
 
 इसके लिए कोई codemod नहीं है: केवल आप ही बता सकते हैं कि दूसरा match bug है या जानबूझकर है। दो व्यावहारिक तरीके:
 
@@ -562,7 +562,7 @@ await $('button[type="submit"]').click()
 await $$('button')[0].click()
 ```
 
-### Opt out करना
+### Opt out करना {#opting-out}
 
 एक single query के लिए:
 
@@ -587,7 +587,7 @@ export const config = {
 
 :::
 
-## Link text selectors
+## Link text selectors {#link-text-selectors}
 
 WebDriver BiDi session में, `=text` और `*=text` अब केवल links से match करते हैं, जैसे WebDriver Classic में। v9 में, BiDi session में, वे अन्य elements से भी match करते थे, उदाहरण के लिए उस text वाला `<button>`। ऐसा selector अब कोई element नहीं ढूँढता। किसी अन्य element के लिए, उसका tag बताएँ या उसका accessible name उपयोग करें:
 
@@ -601,7 +601,7 @@ WebDriver BiDi session में, `=text` और `*=text` अब केवल li
 
 `aria/Save` भी काम करता है। देखें [Selectors](/docs/selectors)।
 
-## `await` से पहले element lists
+## `await` से पहले element lists {#element-lists-before-await}
 
 v10 से, `$$()` एक [`ElementArray`](/docs/api/browser/$$) लौटाता है: एक वास्तविक array जिसे आप `await` कर सकते हैं। v9 में, जिस `$$()` को आपने await नहीं किया वह एक promise था।
 
@@ -641,7 +641,7 @@ List load होने तक, `length` एक promise है, और `[...list]
 + if (await $$('button').length > 0) {
 ```
 
-## Legacy command signatures
+## Legacy command signatures {#legacy-command-signatures}
 
 v9 अभी भी पुराने positional forms स्वीकार करता था और warning देता था। v10 केवल options object स्वीकार करता है।
 
@@ -656,7 +656,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v10 ./e2e/
 
 TypeScript files के लिए `--parser=tsx` उपयोग करें।
 
-### `addCommand` और `overwriteCommand`
+### `addCommand` और `overwriteCommand` {#addcommand-and-overwritecommand}
 
 ```diff
 - browser.addCommand('myFn', fn, true)
@@ -674,7 +674,7 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 
 `proto` और `instances` उसी options object में आते हैं। Browser से command attach करने के लिए तीसरा argument छोड़ दें।
 
-### `getCookies`
+### `getCookies` {#getcookies}
 
 String और string-array filters अस्वीकार किए जाते हैं। एक [cookie filter object](https://w3c.github.io/webdriver-bidi/#type-storage-CookieFilter) दें। एक call एक नाम को filter करती है; दूसरे नाम के लिए इसे फिर से call करें।
 
@@ -687,7 +687,7 @@ String और string-array filters अस्वीकार किए जात�
 
 बिना arguments के `getCookies()` अभी भी पेज को दिखने वाली हर cookie लौटाता है।
 
-### `getHTML`
+### `getHTML` {#gethtml}
 
 ```diff
 - await $('h1').getHTML(false)
@@ -696,7 +696,7 @@ String और string-array filters अस्वीकार किए जात�
 
 बिना arguments के `getHTML()` अभी भी element का अपना tag शामिल करता है।
 
-### `newWindow`
+### `newWindow` {#newwindow}
 
 `windowName` और `windowFeatures` हटा दिए गए। वे केवल WebDriver Classic पर लागू होते थे। Command अभी भी `type` स्वीकार करता है:
 
@@ -725,7 +725,7 @@ TypeScript में, result type `WebdriverIO.BrowsingContext | { handle, type 
 
 Browser पहले tab पर रहता है। उस पर वापस जाने वाली `switchWindow()` call हटा दें: BiDi session में `switchWindow` throw करता है। Browsing context model के लिए [`switchToFrame`](#switchtoframe) देखें।
 
-### `startActivity`
+### `startActivity` {#startactivity}
 
 केवल options object स्वीकार किया जाता है। `appWaitPackage`, `appWaitActivity`, और `optionalIntentArguments` हटा दिए गए। वे केवल हटाए गए Appium HTTP endpoint पर लागू होते थे। `mobile: startActivity` उन्हें स्वीकार नहीं करता, और उन्हें देने पर throw होता है।
 
@@ -744,7 +744,7 @@ Browser पहले tab पर रहता है। उस पर वाप�
 + })
 ```
 
-## हटाए गए commands
+## हटाए गए commands {#removed-commands}
 
 `browser.throttle` और deprecated `touchAction` commands हटा दिए गए हैं।
 
@@ -764,7 +764,7 @@ await browser.action('pointer', { parameters: { pointerType: 'touch' } })
     .perform()
 ```
 
-## Date, time, range और color inputs पर `setValue`
+## Date, time, range और color inputs पर `setValue` {#setvalue-on-date-time-range-and-color-inputs}
 
 `range`, `date`, `datetime-local`, `month`, `week`, `time` या `color` type के input पर, `setValue` अब value को सीधे सेट करता है और केवल `input` और `change` events fire करता है। v9 में, यह input को clear करता था और keys type करता था, इसलिए date का format browser के locale का पालन करता था।
 
@@ -777,7 +777,7 @@ Value को input के format में दें। जिस value को b
 
 Date के लिए `2026-10-04`, time के लिए `14:30`, color के लिए `#rrggbb` और range के लिए एक number उपयोग करें। जो app या test इन inputs पर key events का इंतज़ार करता है उसे कोई नहीं मिलता।
 
-## `uploadFile`
+## `uploadFile` {#uploadfile}
 
 `browser.uploadFile()` हटा दिया गया। यह एक local file को zip करता था और उसे Selenium `file` endpoint पर post करता था, जो WebDriver या WebDriver BiDi का हिस्सा नहीं है। File input को [`element.setFiles()`](/docs/api/element/setFiles) से सेट करें।
 
@@ -792,7 +792,7 @@ Date के लिए `2026-10-04`, time के लिए `14:30`, color के 
 
 Classic local session पर, `element.setValue('/local/path')` अभी भी ऐसा path type करता है जिसे local browser पहले से देख सकता है। जो Grid users इसे सीधे call करते हैं उनके लिए raw Selenium endpoint `browser.file()` बना रहता है।
 
-## `executeAsync`
+## `executeAsync` {#executeasync}
 
 `browser.executeAsync` और `element.executeAsync` हटा दिए गए। [`execute`](/docs/api/browser/execute) को एक `async` function दें। Function की return value, लौटाए गए promise सहित, command का result है। `script` timeout अभी भी लागू होता है, WebDriver BiDi session में भी: इससे लंबा चलने वाला script `script timeout` error के साथ fail होता है। [`bidiResponseTimeout`](/docs/configuration#bidiresponsetimeout) (default रूप से 180 seconds) से लंबे `script` timeout के लिए, दोनों बढ़ाएँ।
 
@@ -805,7 +805,7 @@ const result = await browser.execute(async (a, b) => {
 
 WebDriver `done` callback हटा दें। जो string script उस callback को अपने अंतिम argument के रूप में अपेक्षित करती थी उसे इसके बजाय एक promise लौटाना होगा। Runtime पर, `executeAsync` एक function नहीं है।
 
-## `switchToFrame`
+## `switchToFrame` {#switchtoframe}
 
 `browser.switchToFrame` अब public command नहीं है।
 
@@ -831,7 +831,7 @@ Classic session में, `switchFrame` को element के साथ, या
 + await browser.switchFrame(null)
 ```
 
-## `setTimeout`
+## `setTimeout` {#settimeout}
 
 JSON Wire Protocol key `page load` अस्वीकार की जाती है। `pageLoad` उपयोग करें।
 
@@ -842,7 +842,7 @@ JSON Wire Protocol key `page load` अस्वीकार की जाती 
 
 `implicit` और `script` अपरिवर्तित हैं।
 
-## Multi-remote instance access
+## Multi-remote instance access {#multi-remote-instance-access}
 
 Multi-remote browser अब हर session को अपनी property के रूप में store नहीं करता। Multi-remote element के लिए भी यही सही है। `getInstance` और `select` से आप एक session को संबोधित करते हैं।
 
@@ -891,7 +891,7 @@ Multi-remote browser पर `browser.$$()` एक `WebdriverIO.MultiRemoteElemen
 
 `WDIO_ENABLE_MULTI_REMOTE_SELECT` और `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY` हटा दिए गए हैं। `select()` हमेशा उपलब्ध है, और `$$()` हमेशा ऊपर वाला element array लौटाता है। दोनों variables delete करें।
 
-## Binary mock responses
+## Binary mock responses {#binary-mock-responses}
 
 `mock.respond()` और `mock.respondOnce()` `Uint8Array` और `ArrayBuffer` payloads स्वीकार करते हैं, जिसमें global `Buffer` के बिना component tests में polyfilled `Buffer` भी शामिल है।
 
@@ -903,7 +903,7 @@ Multi-remote browser पर `browser.$$()` एक `WebdriverIO.MultiRemoteElemen
 + const base64 = bytes === null ? undefined : Buffer.from(bytes).toString('base64')
 ```
 
-## Multi-remote network mocks
+## Multi-remote network mocks {#multi-remote-network-mocks}
 
 Multi-remote browser पर `browser.mock()` एक `WebdriverIO.MultiRemoteMock` लौटाता है, mocks का array नहीं। `respond`, `restore`, और अन्य mock methods हर instance पर चलते हैं। एक browser के लिए mock से captured requests पढ़ें। Global `WebdriverIO` namespace से `WebdriverIO.MultiRemoteMock` type उपयोग करें।
 
@@ -918,7 +918,7 @@ Multi-remote browser पर `browser.mock()` एक `WebdriverIO.MultiRemoteMock
 
 जब नाम `instances` में से एक नहीं होता तो `getInstance` `Multi-remote object has no instance named "<name>"` throw करता है। `browser.select('myFirefoxBrowser', 'myChromeBrowser')` से mock उन instances को उसी क्रम में सूचीबद्ध करता है, जो `browser.instances` से अलग हो सकता है। यह न मानें कि `mocks[0]` कोई विशेष browser है।
 
-## Backend को छोड़ने वाले Mock responses
+## Backend को छोड़ने वाले Mock responses {#mock-responses-that-skip-the-backend}
 
 `mock.respond(..., { fetchResponse: false })` backend को call नहीं करता। v9 में, जो mock `statusCode` या `responseHeaders` पर भी filter करता था वह उस filter को ignore करता था और फिर भी हर matching request का उत्तर देता था। v10 में, `respond()` और `respondOnce()` throw करते हैं, क्योंकि उन filters का निर्णय केवल backend response से हो सकता है।
 
@@ -931,11 +931,11 @@ Multi-remote browser पर `browser.mock()` एक `WebdriverIO.MultiRemoteMock
 
 Filter रखने के लिए, `fetchResponse` छोड़ दें ताकि mock response fetch करे, status या headers जाँचे, और फिर body replace करे।
 
-## Mocks और `reloadSession`
+## Mocks और `reloadSession` {#mocks-and-reloadsession}
 
 `browser.reloadSession()` पुराने session के mocks को restore करता है। वे requests का उत्तर देना बंद कर देते हैं, उनके `calls` clear हो जाते हैं, और उन पर `respond()`, `abort()` या `request()` `This can't be done on restored mock` throw करता है। v9 में, reload के बाद `calls` पढ़ने योग्य रहते थे। Reload से पहले `calls` पढ़ें, और उसके बाद mocks फिर से बनाएँ।
 
-## Element references
+## Element references {#element-references}
 
 Element ids W3C WebDriver key `element-6066-11e4-a52e-4f735466cecf` और `elementId` property का उपयोग करते हैं। JSON Wire Protocol field `ELEMENT` अब element contract का हिस्सा नहीं है।
 
@@ -964,7 +964,7 @@ WebDriver BiDi के साथ, `NodeList` (उदाहरण के लिए
   )
 ```
 
-## React selectors
+## React selectors {#react-selectors}
 
 `react$` और `react$$` अब React 16 से 19 के साथ काम करते हैं, `createRoot` या `ReactDOM.render` से शुरू होने वाले app के लिए। पहले, `browser.react$` और `browser.react$$` React 18 और बाद के साथ fail होते थे (`Could not find the root element of your application`), और हर version में result अंतिम update से पहले के render से आ सकता था, इसलिए state change से जोड़ा गया component नहीं मिलता था।
 
@@ -982,7 +982,7 @@ Commands अब [resq](https://github.com/baruchvlz/resq) library का उप�
 
 Internal script `webdriverio/scripts/resq` हटा दी गई।
 
-## Component testing
+## Component testing {#component-testing}
 
 `@wdio/browser-runner` `@vitest/spy` 5 (पहले 3) से `fn`, `spyOn` और mock types को re-export करता है। जिस mock को आपका code `new` के साथ call करता है उसे `function` या `class` implementation चाहिए। Arrow function `is not a constructor` throw करता है, और जब mock `new` के साथ call होता है तो `mockReturnValue` throw करता है।
 
@@ -993,11 +993,11 @@ Internal script `webdriverio/scripts/resq` हटा दी गई।
 
 अन्य spy बदलावों के लिए, [Vitest migration guide](https://vitest.dev/guide/migration) देखें।
 
-## Puppeteer
+## Puppeteer {#puppeteer}
 
 `webdriverio` `puppeteer-core` `>=24 <26` स्वीकार करता है, Puppeteer 25 सहित। `getPuppeteer()` और `@wdio/lighthouse-service` उस line के विरुद्ध tested हैं।
 
-## ESLint
+## ESLint {#eslint}
 
 `eslint-plugin-wdio` को ESLint 10 चाहिए। ESLint 9 2026-08-06 को [end of life](https://eslint.org/version-support/) पर पहुँच गया और अब समर्थित नहीं है। TypeScript के साथ, `typescript-eslint` 8.56.0 या बाद का उपयोग करें।
 
@@ -1033,25 +1033,25 @@ export default [
 
 जो matched JavaScript फ़ाइल TypeScript project में नहीं है, जैसे `wdio.conf.js`, वह "was not found by the project service" के साथ fail होती है। JavaScript files को भी lint करने के लिए, `"allowJs": true` सेट करें, उन्हें `tsconfig.json` में `include` में जोड़ें, और pattern को `**/*.{js,mjs,cjs,ts,mts,cts,tsx}` तक विस्तृत करें।
 
-## Custom frameworks
+## Custom frameworks {#custom-frameworks}
 
 Custom framework adapter पर `setupExpect` अब matchers का `Map` स्वीकार नहीं करता, और runner अब matchers object में `entries` method नहीं जोड़ता। `Object.entries(wdioMatchers)` से iterate करें।
 
-## Firefox profile
+## Firefox profile {#firefox-profile}
 
 `@wdio/firefox-profile-service` अब `legacy` को service option के रूप में नहीं मानता। वह flag केवल Firefox 55 और पुराने पर लागू होता था। इसे delete करें। बचा हुआ `legacy: true` profile में `legacy` नाम की preference के रूप में लिखा जाता है।
 
-## Shared store service
+## Shared store service {#shared-store-service}
 
 `@wdio/shared-store-service` के `get`, `getValue` और `getValueFromPool` stored `null` को `null` के रूप में लौटाते हैं। v9 में, वे `undefined` लौटाते थे। `get` और `getValue` अभी भी मौजूद न होने वाली key के लिए `undefined` लौटाते हैं। यदि आप `set(key, null)` से value clear करते हैं, तो `null` की भी जाँच करें।
 
-## WebDriver protocol
+## WebDriver protocol {#webdriver-protocol}
 
 हर session एक [W3C WebDriver](https://w3c.github.io/webdriver/) session है। WebdriverIO JSON Wire Protocol या Mobile JSON Wire Protocol नहीं बोलता। v9 ने वे commands हटा दिए। v10 उन protocols द्वारा उपयोग किया गया response envelope भी हटा देता है, इसलिए जो server अभी भी उसे लौटाता है वह session शुरू नहीं कर सकता।
 
 `browser.isW3C` हटा दिया गया, worker `sessionStarted` message पर पहले forward की गई value सहित। `attach` को `isW3C` देना ignore किया जाता है। BiDi command set client पर रहता है। Live BiDi connection अभी भी `webSocketUrl` पर निर्भर करता है।
 
-### BiDi पर `browser.back()` और `browser.forward()`
+### BiDi पर `browser.back()` और `browser.forward()` {#browserback-and-browserforward-on-bidi}
 
 Call sites `await browser.back()` और `await browser.forward()` ही रहती हैं। कोई भी command argument नहीं लेता या value नहीं लौटाता।
 
@@ -1059,7 +1059,7 @@ BiDi session पर ये commands top-level browsing context पर `delta` `-
 
 Missing history entry अभी भी reject होती है। BiDi पर message `browsingContext.traverseHistory` से आता है और इसमें classic WebDriver error text के बजाय `no such history entry` होता है। जो traversal कभी अपेक्षित readiness तक नहीं पहुँचता वह `History traversal timed out after <ms>ms waiting for browsingContext.domContentLoaded` या `browsingContext.load` के साथ reject होता है।
 
-### New session response
+### New session response {#new-session-response}
 
 Create Session को W3C body लौटाना होगा। WebdriverIO `value.sessionId` और `value.capabilities` पढ़ता है:
 
@@ -1092,7 +1092,7 @@ JSON Wire Protocol body अस्वीकार की जाती है। �
 
 आपके config में flat capability object अभी भी valid है। WebdriverIO request भेजने से पहले `{ browserName: 'chrome' }` को `alwaysMatch` में wrap करता है। W3C capability set के बाहर की keys के साथ मिली vendor-prefixed keys अभी भी अस्वीकार की जाती हैं। Vendor settings को `sauce:options`, `bstack:options`, `appium:options`, या किसी अन्य prefixed key में रखें।
 
-### Command responses
+### Command responses {#command-responses}
 
 Command result `{ "value": … }` है। `value` में कोई `error` न होने के साथ HTTP 200 सफलता है। Missing element HTTP 404 है जिसमें `value.error` `"no such element"` पर सेट है, जो अभी भी lazy element lookup की अनुमति देता है। Body पर numeric `status` ignore किया जाता है, `status: 0` और पुराने `status: 7` ("no such element") code सहित। इसके बजाय W3C error object भेजें।
 
@@ -1100,7 +1100,7 @@ Command result `{ "value": … }` है। `value` में कोई `error` 
 
 Exported error type `JSONWPCommandError` अब `SessionRequestError` है।
 
-### Servers
+### Servers {#servers}
 
 WebdriverIO जिन drivers के विरुद्ध चलता है वे client connection पर पहले से W3C बोलते हैं:
 
@@ -1117,7 +1117,7 @@ WebdriverIO जिन drivers के विरुद्ध चलता है �
 
 `page load` timeout key [`setTimeout`](#settimeout) के अंतर्गत बताई गई है। Element ids [Element references](#element-references) के अंतर्गत बताए गए हैं। Desktop पर, `[name="..."]` एक CSS selector है। `name` locator strategy mobile sessions के लिए बनी रहती है।
 
-## Appium
+## Appium {#appium}
 
 WebdriverIO 10 को **Appium 3** और current official drivers (UiAutomator2, XCUITest, Espresso, Windows, Mac2, इत्यादि) चाहिए। Appium 1.x और 2.x असमर्थित हैं। यदि आप server upgrade नहीं कर सकते तो WebdriverIO 9 पर रहें।
 
@@ -1130,19 +1130,19 @@ appium driver update installed
 
 जो cloud vendors अभी भी Appium 2 expose करते हैं उन्हें Appium 3 image चाहिए, या आपको WebdriverIO 9 पर रहना होगा।
 
-### Mobile commands अब HTTP पर fall back नहीं करते
+### Mobile commands अब HTTP पर fall back नहीं करते {#mobile-commands-no-longer-fall-back-to-http}
 
 v9 में, कई mobile helpers `browser.execute('mobile: …')` आज़माते थे और, unknown-method error पर, हटाए गए Appium HTTP endpoint पर fall back करते थे। v10 में वह fallback हटा दिया गया: वही error आपको Appium 3 पर upgrade करने के लिए कहता है। WebdriverIO mobile commands (`browser.lock()`, `browser.shake()`, …) या सीधे `browser.execute('mobile: …')` को प्राथमिकता दें।
 
-### हटाए गए protocol commands
+### हटाए गए protocol commands {#removed-protocol-commands}
 
 Appium 3 ने [कई deprecated base-driver endpoints हटा दिए](https://appium.io/docs/en/latest/guides/migrating-2-to-3/)। WebdriverIO अब उनमें से ज़्यादातर routes के लिए client methods expose नहीं करता (उदाहरण के लिए `appiumLock`, `touchPerform`, और Mobile JSON Wire Protocol map)। इसके बजाय W3C Actions, संबंधित mobile command, या driver `mobile:` execute method उपयोग करें।
 
-### Appium `--allow-insecure` scope
+### Appium `--allow-insecure` scope {#appium---allow-insecure-scope}
 
 Appium 3 को `--allow-insecure` features पर driver या `*` scope prefix चाहिए, उदाहरण के लिए `uiautomator2:adb_shell` या `*:adb_shell`।
 
-### बिना prefix वाली Appium capabilities अब Appium session नहीं चुनतीं
+### बिना prefix वाली Appium capabilities अब Appium session नहीं चुनतीं {#unprefixed-appium-capabilities-no-longer-select-an-appium-session}
 
 `appium:` prefix के बिना `automationName`, `deviceName`, और `appiumVersion` अब WebdriverIO को browser driver छोड़ने और Appium service attach करने के लिए नहीं कहते। Prefixed capability उपयोग करें, या इसे `appium:options` के अंतर्गत nest करें:
 
@@ -1157,11 +1157,11 @@ Appium 3 को `--allow-insecure` features पर driver या `*` scope prefi
 
 `wdio repl` अब वे prefixed keys emit करता है, `appium:app`, `appium:platformVersion`, और `appium:udid` सहित।
 
-### Mobile पर `getValue` element property पढ़ता है
+### Mobile पर `getValue` element property पढ़ता है {#getvalue-on-mobile-reads-the-element-property}
 
 `element.getValue()` Appium 3 सहित हर session पर Get Element Property call करता है। Mobile session पर यह पहले Get Element Attribute call करता था।
 
-### `stopRecordingScreen` signature `startRecordingScreen` के अनुरूप
+### `stopRecordingScreen` signature `startRecordingScreen` के अनुरूप {#stoprecordingscreen-signature-aligned-with-startrecordingscreen}
 
 `driver.stopRecordingScreen` अब पिछले 4 arguments के बजाय केवल एक `options` argument स्वीकार करता है, `driver.startRecordingScreen` के अनुरूप। अलग-अलग arguments को एक object के अंदर ले जाएँ:
 
@@ -1170,7 +1170,7 @@ Appium 3 को `--allow-insecure` features पर driver या `*` scope prefi
 + driver.stopRecordingScreen({ remotePath: 'webdriver.io', method: 'POST' })
 ```
 
-## Multi-remote naming
+## Multi-remote naming {#multi-remote-naming}
 
 `multiremote` या `Multiremote` वर्तनी वाले APIs अब camelCase / PascalCase में `multiRemote` / `MultiRemote` हैं। पुराने नामों के alias नहीं हैं।
 
@@ -1188,7 +1188,7 @@ Appium 3 को `--allow-insecure` features पर driver या `*` scope prefi
 
 `multiremote` और `Multiremote` (case-sensitive) खोजें और हर match को replace करें। Allure reports भी multi-remote tests को `isMultiremote` के बजाय `isMultiRemote` से label करती हैं।
 
-## Linux पर Virtual displays
+## Linux पर Virtual displays {#virtual-displays-on-linux}
 
 `@wdio/xvfb` को `@wdio/display-server` से बदल दिया गया है। हर worker को `xvfb-run` में wrap करने के बजाय, testrunner पूरे run के लिए एक display server शुरू करता है, किसी भी service के `onPrepare` hook से पहले। यह headless mode में Weston को प्राथमिकता देता है और Xvfb पर fall back करता है। विवरण के लिए [Headless & Display Servers](/docs/headless-and-display-servers) देखें।
 
@@ -1242,7 +1242,7 @@ Auto-install अब `yum` का समर्थन नहीं करता, �
   }
   ```
 
-## Emulation
+## Emulation {#emulation}
 
 `browser.emulate()` current top-level browsing context के लिए WebDriver BiDi emulation module चलाता है। v9 एक preload script inject करता था जो `navigator.geolocation.getCurrentPosition`, `navigator.userAgent`, `window.matchMedia` और `navigator.onLine` को patch करती थी। वे scripts हटा दी गईं। `browser.emulate('clock', …)` अभी भी current page में और बाद में खोले गए pages में fake timers install करता है।
 
@@ -1265,7 +1265,7 @@ BiDi scopes के लिए अब reload की आवश्यकता न�
 
 `wdio session emulate` वही scopes स्वीकार करता है। यह अब तुरंत लागू होने वाले override के लिए reload करने को नहीं कहता। `emulate network` presets और `emulate cpu` अपरिवर्तित हैं और केवल-Chromium रहते हैं। देखें [Emulation](/docs/emulation)।
 
-## अगले कदम
+## अगले कदम {#next-steps}
 
 - [Migration skill](#migrate-with-a-coding-agent) को प्रोजेक्ट में copy करें और किसी agent से इसे लागू करने को कहें।
 - नए v10 tests लिखने के लिए [WebdriverIO for Coding Agents](/docs/ai-agents)।

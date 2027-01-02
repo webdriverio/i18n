@@ -37,7 +37,7 @@ export const config = {
 
 Para também executar os testes *dentro* de um arquivo de spec ao mesmo tempo, cada um em sua própria janela de navegador, veja [Testes Paralelos em um Arquivo de Spec](./ParallelTests.md).
 
-## Herdar do Arquivo de Configuração Principal
+## Herdar do Arquivo de Configuração Principal {#inherit-from-main-config-file}
 
 Se você executa sua suíte de testes em múltiplos ambientes (por exemplo, dev e integração), pode ser útil usar vários arquivos de configuração para manter tudo gerenciável.
 
@@ -67,7 +67,7 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## Agrupando Specs de Teste em Suítes
+## Agrupando Specs de Teste em Suítes {#grouping-test-specs-in-suites}
 
 Você pode agrupar specs de teste em suítes e executar suítes específicas em vez de todas elas.
 
@@ -105,7 +105,7 @@ Ou executar várias suítes de uma vez:
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## Agrupando Specs de Teste para Execução Sequencial
+## Agrupando Specs de Teste para Execução Sequencial {#grouping-test-specs-to-run-sequentially}
 
 Como descrito acima, há benefícios em executar os testes simultaneamente. No entanto, há casos em que seria vantajoso agrupar testes para serem executados sequencialmente em uma única instância. Exemplos disso são principalmente situações em que há um grande custo de preparação, por exemplo, transpilar código ou provisionar instâncias na nuvem, mas também existem modelos de uso avançados que se beneficiam desse recurso.
 
@@ -156,7 +156,7 @@ Isso executará os arquivos que correspondem ao padrão acima na seguinte ordem:
   ]
 ```
 
-## Executar Testes Selecionados
+## Executar Testes Selecionados {#run-selected-tests}
 
 Em alguns casos, você pode querer executar apenas um único teste (ou um subconjunto de testes) das suas suítes.
 
@@ -188,7 +188,7 @@ Este recurso ajudará você a alcançar o mesmo objetivo.
 
 Quando a opção `--spec` é fornecida, ela sobrescreve quaisquer padrões definidos pelo `specs` da configuração ou pelo `wdio:specs` de uma capability.
 
-## Excluir Testes Selecionados
+## Excluir Testes Selecionados {#exclude-selected-tests}
 
 Quando necessário, se você precisar excluir arquivo(s) de spec específico(s) de uma execução, pode usar o parâmetro `--exclude` (Mocha, Jasmine) ou feature (Cucumber).
 
@@ -220,7 +220,7 @@ Para excluir todas as specs com a palavra “dialog” nos nomes dos arquivos, v
 wdio wdio.conf.js --exclude dialog
 ```
 
-### Excluir uma Suíte Inteira
+### Excluir uma Suíte Inteira {#exclude-an-entire-suite}
 
 Você também pode excluir uma suíte inteira pelo nome. Se o valor de exclusão corresponder a um nome de suíte definido na sua configuração e não parecer um caminho de arquivo, a suíte inteira será ignorada:
 
@@ -244,7 +244,7 @@ Se você especificar tanto `--suite X` quanto `--exclude X`, a exclusão tem pre
 
 Quando a opção `--exclude` é fornecida, ela substitui os padrões do `exclude` da configuração. O `wdio:exclude` de uma capability continua sendo aplicado.
 
-## Executar Suítes e Specs de Teste
+## Executar Suítes e Specs de Teste {#run-suites-and-test-specs}
 
 Execute uma suíte inteira junto com specs individuais.
 
@@ -252,7 +252,7 @@ Execute uma suíte inteira junto com specs individuais.
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## Executar Múltiplas Specs de Teste Específicas
+## Executar Múltiplas Specs de Teste Específicas {#run-multiple-specific-test-specs}
 
 Às vezes é necessário&mdash;no contexto de integração contínua e em outros&mdash;especificar múltiplos conjuntos de specs para executar. O utilitário de linha de comando `wdio` do WebdriverIO aceita nomes de arquivos enviados via pipe (de `find`, `grep` ou outros).
 
@@ -264,7 +264,7 @@ grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 
 _**Observação:** Isso_ não _sobrescreve a flag `--spec` para executar uma única spec._
 
-## Executando Testes Específicos com MochaOpts
+## Executando Testes Específicos com MochaOpts {#running-specific-tests-with-mochaopts}
 
 Você também pode filtrar quais `suite|describe` e/ou `it|test` específicos deseja executar passando um argumento específico do mocha: `--mochaOpts.grep` para a CLI do wdio.
 
@@ -275,7 +275,7 @@ wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 
 _**Observação:** O Mocha filtrará os testes depois que o test runner do WDIO criar as instâncias, então você poderá ver várias instâncias sendo criadas, mas não realmente executadas._
 
-## Excluindo Testes Específicos com MochaOpts
+## Excluindo Testes Específicos com MochaOpts {#exclude-specific-tests-with-mochaopts}
 
 Você também pode filtrar quais `suite|describe` e/ou `it|test` específicos deseja excluir passando um argumento específico do mocha: `--mochaOpts.invert` para a CLI do wdio. `--mochaOpts.invert` faz o oposto de `--mochaOpts.grep`
 
@@ -286,7 +286,7 @@ wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|rege
 
 _**Observação:** O Mocha filtrará os testes depois que o test runner do WDIO criar as instâncias, então você poderá ver várias instâncias sendo criadas, mas não realmente executadas._
 
-## Parar os testes após uma falha
+## Parar os testes após uma falha {#stop-testing-after-failure}
 
 Com a opção `bail`, você pode dizer ao WebdriverIO para parar os testes após qualquer teste falhar.
 
@@ -295,7 +295,7 @@ Isso é útil em grandes suítes de testes quando você já sabe que seu build v
 A opção `bail` espera um número, que especifica quantas falhas de teste podem ocorrer antes que o WebDriver interrompa toda a execução dos testes. O padrão é `0`, o que significa que ele sempre executa todas as specs de teste que conseguir encontrar.
 
 Consulte a [Página de Opções](configuration) para informações adicionais sobre a configuração de bail.
-## Hierarquia das opções de execução
+## Hierarquia das opções de execução {#run-options-hierarchy}
 
 Ao declarar quais specs executar, existe uma certa hierarquia que define qual padrão terá precedência. Atualmente, é assim que funciona, da maior prioridade para a menor:
 
@@ -304,7 +304,7 @@ Ao declarar quais specs executar, existe uma certa hierarquia que define qual pa
 
 Se apenas o parâmetro da configuração for fornecido, ele será usado para todas as capabilities. No entanto, se o padrão for definido no nível da capability, ele será usado no lugar do padrão da configuração. Por fim, qualquer padrão de spec definido na linha de comando sobrescreverá todos os outros padrões fornecidos.
 
-### Usando padrões de spec definidos na capability
+### Usando padrões de spec definidos na capability {#using-capability-defined-spec-patterns}
 
 Quando você define um padrão de spec no nível da capability, ele sobrescreve quaisquer padrões definidos no nível da configuração. Isso é útil quando é necessário separar testes com base em capabilities de dispositivos diferentes. Em casos como esse, é mais útil usar um padrão de spec genérico no nível da configuração e padrões mais específicos no nível da capability.
 

@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO Teamcity reporter, который позволяет отображать результаты тестов в реальном времени, делает информацию о тестах доступной на вкладке Tests на странице результатов сборки.
 
-## Установка
+## Установка {#installation}
 
 ```bash
 npm install wdio-teamcity-reporter --save-dev
@@ -19,7 +19,7 @@ npm install wdio-teamcity-reporter --save-dev
 
 Инструкции по установке WebdriverIO можно найти здесь: https://webdriver.io/docs/gettingstarted
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Добавьте репортер в ваш файл [wdio.conf.js](http://webdriver.io/guide/testrunner/configurationfile.html):
 
@@ -40,17 +40,17 @@ exports.config = {
 }
 ```
 
-### Опции
+### Опции {#options}
 
 - `captureStandardOutput (boolean)` — если `true`, все сообщения стандартного вывода (и стандартной ошибки), полученные между сообщениями `testStarted` и `testFinished`, будут считаться выводом теста. Значение по умолчанию — `false`, что предполагает использование служебных сообщений testStdOut и testStdErr для отчета о выводе теста. По умолчанию `false`.
 - `flowId (boolean)` — если `true`, ко всем сообщениям будет добавлено свойство `flowId`. Отслеживание потока необходимо, например, для различения отдельных процессов, работающих параллельно. По умолчанию `true`.
 - `message (string)` — возможность предоставить определенный формат для свойства name. Возможные ключи: `[browser]`, `[title]`. Пример, `[browser] / [title]`. По умолчанию `[title]`.
 
-## Ссылки
+## Ссылки {#links}
 
 - Ссылка на документацию Teamcity о сообщениях в отчетах: https://confluence.jetbrains.com/display/TCD65/Build+Script+Interaction+with+TeamCity
 - Тестовый запуск Teamcity: https://blog.jetbrains.com/teamcity/2019/08/getting-started-with-teamcity-testdrive/
 
-## Лицензия
+## Лицензия {#license}
 
 > The MIT License

@@ -5,7 +5,7 @@ title: Element 객체
 
 Element 객체는 원격 사용자 에이전트의 요소를 나타내는 객체입니다. 예를 들어 브라우저 내에서 세션을 실행할 때는 [DOM 노드](https://developer.mozilla.org/en-US/docs/Web/API/Element)를, 모바일에서는 [모바일 요소](https://developer.apple.com/documentation/swift/sequence/element)를 나타냅니다. 이 객체는 [`$`](/docs/api/element/$), [`custom$`](/docs/api/element/custom$), [`react$`](/docs/api/element/react$) 또는 [`shadow$`](/docs/api/element/shadow$)와 같은 다양한 요소 쿼리 명령을 사용하여 얻을 수 있습니다.
 
-## 속성
+## 속성 {#properties}
 
 element 객체는 다음과 같은 속성을 가집니다:
 
@@ -17,7 +17,7 @@ element 객체는 다음과 같은 속성을 가집니다:
 | `parent` | `Object` | 요소가 브라우저에서 가져온 경우(예: `const elem = browser.$('selector')`) [Browser 객체](/docs/api/browser)이거나, 요소 범위에서 가져온 경우(예: `elem.$('selector')`) [Element 객체](/docs/api/element)입니다. |
 | `options` | `Object` | 브라우저 객체가 생성된 방식에 따른 WebdriverIO [옵션](/docs/configuration)입니다. 자세한 내용은 [설정 유형](/docs/setuptypes)을 참조하세요. |
 
-## 메소드
+## 메소드 {#methods}
 element 객체는 [WebDriver](/docs/api/webdriver) 프로토콜과 같은 프로토콜 섹션의 모든 메소드와 element 섹션에 나열된 명령을 제공합니다. 사용 가능한 프로토콜 명령은 세션 유형에 따라 다릅니다. 자동화된 브라우저 세션을 실행하는 경우 Appium [명령](/docs/api/appium)은 사용할 수 없으며, 그 반대의 경우도 마찬가지입니다.
 
 추가적으로 다음과 같은 명령을 사용할 수 있습니다:
@@ -27,9 +27,9 @@ element 객체는 [WebDriver](/docs/api/webdriver) 프로토콜과 같은 프로
 | `addCommand` | - `commandName` (타입: `String`)<br />- `fn` (타입: `Function`) | 구성 목적으로 브라우저 객체에서 호출할 수 있는 사용자 정의 명령을 정의할 수 있습니다. [사용자 정의 명령](/docs/customcommands) 가이드에서 자세히 알아보세요. |
 | `overwriteCommand` | - `commandName` (타입: `String`)<br />- `fn` (타입: `Function`) | 모든 브라우저 명령을 사용자 정의 기능으로 덮어쓸 수 있습니다. 프레임워크 사용자에게 혼란을 줄 수 있으므로 주의해서 사용하세요. [사용자 정의 명령](/docs/customcommands#overwriting-native-commands) 가이드에서 자세히 알아보세요. |
 
-## 참고 사항
+## 참고 사항 {#remarks}
 
-### Element 체인
+### Element 체인 {#element-chain}
 
 WebdriverIO는 요소로 작업할 때 요소 쿼리를 단순화하고 복잡한 중첩 요소 조회를 구성하기 위한 특별한 구문을 제공합니다. element 객체를 사용하면 일반적인 쿼리 메소드를 사용하여 트리 분기 내에서 요소를 찾을 수 있으므로 다음과 같이 중첩된 요소를 가져올 수 있습니다:
 
@@ -84,6 +84,6 @@ console.log(divs.map((div) => div.selector)) // ❌ "Promise<string>[]" 반환
 console.log(await divs.map((div) => div.selector)) // ✅ "string[]" 반환
 ```
 
-### 사용자 정의 명령
+### 사용자 정의 명령 {#custom-commands}
 
 자주 사용되는 워크플로우를 추상화하기 위해 브라우저 범위에 사용자 정의 명령을 설정할 수 있습니다. 자세한 내용은 [사용자 정의 명령](/docs/customcommands#adding-custom-commands) 가이드를 확인하세요.

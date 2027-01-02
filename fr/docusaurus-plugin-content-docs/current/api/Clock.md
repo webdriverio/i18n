@@ -13,7 +13,7 @@ Vous pouvez modifier l'horloge système du navigateur en utilisant la commande [
 
 L'horloge démarre à l'époque unix (timestamp de 0). Cela signifie que lorsque vous instanciez un nouvel objet Date dans votre application, il aura une date du 1er janvier 1970 si vous ne passez pas d'autres options à la commande `emulate`.
 
-## Exemple
+## Exemple {#example}
 
 Lorsque vous appelez `browser.emulate('clock', { ... })`, cela remplacera immédiatement les fonctions globales pour la page actuelle ainsi que toutes les pages suivantes, par exemple :
 

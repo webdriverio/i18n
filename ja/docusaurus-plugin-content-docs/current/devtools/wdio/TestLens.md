@@ -14,7 +14,7 @@ TestLens は、DevTools UI とテストのソースファイル間のインテ�
 
 UI とコードをシームレスにつなぐことで、テスト失敗の調査時に手動でコードを探す手間がなくなり、デバッグをスピードアップできます。
 
-## デモ
+## デモ {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

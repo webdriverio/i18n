@@ -33,7 +33,7 @@ description: "CSS、テキスト、XPath、アクセシビリティ名、ARIAロ
 | `$('aria/Submit')` | ✅ 良い | 良い。ユーザーがページを操作する方法に似ています。翻訳が更新されてもテストが壊れないように、翻訳ファイルを使用することをお勧めします。WebDriver BiDiセッションでは、ブラウザのアクセシビリティツリーを使用します。Classicセッションでは XPath にフォールバックし、大きなページでは遅くなる可能性があります。 |
 | `$('button=Submit')` | ✅ 常に | 最良。ユーザーがページを操作する方法に似ており、高速です。翻訳が更新されてもテストが壊れないように、翻訳ファイルを使用することをお勧めします。 |
 
-## ストリクトモード
+## ストリクトモード {#strict-mode}
 
 v10以降、[`$`](/docs/api/browser/$)コマンドは__ストリクト__です：正確に1つの要素を表します。セレクターが複数の要素にマッチした場合、コマンドは最初にマッチしたものを黙って選ぶのではなく、`StrictSelectorError`をスローします：
 
@@ -47,7 +47,7 @@ await $('button').click()
 
 このルールは[チェーン](#chain-selectors)のすべてのステップと、`$`が受け付けるすべてのセレクタータイプ — 文字列セレクター（シャドウDOMを貫通するものを含む）、[JS関数](#js-function)、[モバイルセレクター](#mobile-selectors)、[カスタム戦略](#custom-selector-strategies)の参照 — に適用されます。
 
-### 影響を受けないもの
+### 影響を受けないもの {#what-is-not-affected}
 
 - `$$`は引き続き0個以上の要素を[`ElementArray`](/docs/api/browser/$$)として返します。件数を読み取ったり`for...of`を使用したりする前に、リスト（またはその`.length`）をawaitしてください。`for await`はリストに対して直接機能します。
 - 専用のヘルパーコマンド`custom$`、`shadow$`、`react$`はストリクトではありません — それらの`$$`版と同様に、引き続き最初にマッチしたものを返します。
@@ -60,7 +60,7 @@ await $('button').click()
 
 :::
 
-## CSSクエリセレクター
+## CSSクエリセレクター {#css-query-selector}
 
 特に指定がない場合、WebdriverIOは[CSSセレクター](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)パターンを使用して要素を検索します。例：
 
@@ -68,7 +68,7 @@ await $('button').click()
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## リンクテキスト
+## リンクテキスト {#link-text}
 
 特定のテキストを含むアンカー要素を取得するには、等号（`=`）で始まるテキストで検索します。
 
@@ -84,7 +84,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## 部分リンクテキスト
+## 部分リンクテキスト {#partial-link-text}
 
 表示テキストが検索値に部分的に一致するアンカー要素を見つけるには、
 クエリ文字列の前に`*=`を付けて検索します（例：`*=driver`）。
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // 動作しません!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## 特定のテキストを持つ要素
+## 特定のテキストを持つ要素 {#element-with-certain-text}
 
 同じ手法は要素にも適用できます。さらに、クエリ内で`.=`または`.*=`を使用して、大文字と小文字を区別しないマッチングを行うことも可能です。
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // 動作しません!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## タグ名
+## タグ名 {#tag-name}
 
 特定のタグ名を持つ要素を検索するには、`<tag>`または`<tag />`を使用します。
 
@@ -159,7 +159,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## Name属性
+## Name属性 {#name-attribute}
 
 特定のname属性を持つ要素を検索するには、`[name="some-name"]`のようなCSSセレクターを使用します。モバイルセッションでは、同じ省略形がAppiumの`name`ロケーター戦略で送信されます：
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __注意：__ `name`ロケーター戦略はAppiumのロケーターです。デスクトップセッションでは、`[name="some-name"]`はCSS戦略のままです。
 
-## xPath
+## xPath {#xpath}
 
 特定の[xPath](https://developer.mozilla.org/en-US/docs/Web/XPath)を使用して要素を検索することも可能です。
 
@@ -195,7 +195,7 @@ xPathを使用してDOMツリーを上下に辿ることもできます：
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## アクセシビリティ名セレクター
+## アクセシビリティ名セレクター {#accessibility-name-selector}
 
 アクセシブル名で要素を検索します。アクセシブル名とは、その要素がフォーカスを受けたときにスクリーンリーダーによって読み上げられるものです。アクセシブル名の値は、視覚的なコンテンツと非表示の代替テキストのどちらにもなり得ます。
 
@@ -207,7 +207,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::
 
-### `aria-label`で取得
+### `aria-label`で取得 {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### `aria-labelledby`で取得
+### `aria-labelledby`で取得 {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### コンテンツで取得
+### コンテンツで取得 {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### タイトルで取得
+### タイトルで取得 {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### `alt`プロパティで取得
+### `alt`プロパティで取得 {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -257,7 +257,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L114-L115
 ```
 
-## ロールセレクター
+## ロールセレクター {#role-selector}
 
 スクリーンリーダーが説明するのと同じ方法 —「*Add to cart*ボタン」— で、ARIAロールとアクセシブル名によって要素を検索します。ロールと名前の組み合わせは、クラス名、テストID、DOM構造が変わってもマッチし続けます。
 
@@ -284,7 +284,7 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 WebDriver Classicセッションの場合、およびブラウザがロールロケーターをサポートしていない場合、WebdriverIOはTesting Libraryが使用している実装である[`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api)を使って、ページ内でロールとアクセシブル名を計算します。ラベルのないテキストフィールドは、ブラウザと同様に`placeholder`によって名前が付けられます。ロールセレクターはネイティブモバイルアプリのコンテキストでは使用できません。そこでは[アクセシビリティID](#accessibility-id)を使用してください。
 
-## ARIA - Role属性
+## ARIA - Role属性 {#aria---role-attribute}
 
 [ARIAロール](https://www.w3.org/TR/html-aria/#docconformance)に基づいて要素を検索するには、セレクターのパラメーターとして`[role=button]`のように要素のロールを直接指定できます。このセレクターは、要素名と属性からロールを近似します。ブラウザが計算したロールを使用し、アクセシブル名もマッチできる[ロールセレクター](#role-selector)の使用を推奨します：
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## ID属性
+## ID属性 {#id-attribute}
 
 ロケーター戦略「id」はWebDriverプロトコルではサポートされていないため、IDを使って要素を見つけるには、代わりにCSSまたはxPathのセレクター戦略を使用してください。
 
@@ -314,7 +314,7 @@ const button = await $('//*[@id="someid"]')
 const button = await $('id=resource-id/iosname')
 ```
 
-## JS関数
+## JS関数 {#js-function}
 
 JavaScript関数を使用して、Webネイティブ APIで要素を取得することもできます。もちろん、これはWebコンテキスト（例：`browser`、またはモバイルのWebコンテキスト）内でのみ可能です。
 
@@ -330,7 +330,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## ディープセレクター
+## ディープセレクター {#deep-selectors}
 
 :::warning
 
@@ -352,13 +352,13 @@ WebDriver BiDiセッションでは、`$`と`$$`はすべてのオープンな�
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L147-L149
 ```
 
-## モバイルセレクター
+## モバイルセレクター {#mobile-selectors}
 
 ハイブリッドモバイルテストでは、コマンドを実行する前に自動化サーバーが正しい*コンテキスト*にあることが重要です。ジェスチャーを自動化するには、ドライバーは理想的にはネイティブコンテキストに設定されているべきです。しかし、DOMから要素を選択するには、ドライバーをプラットフォームのWebViewコンテキストに設定する必要があります。*そうして初めて*、上記のメソッドを使用できます。
 
 ネイティブモバイルテストでは、コンテキストの切り替えはありません。モバイル戦略を使用し、基盤となるデバイス自動化技術を直接使用する必要があるためです。これは、テストで要素の検索をきめ細かく制御する必要がある場合に特に便利です。
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 AndroidのUI Automatorフレームワークは、要素を見つけるためのさまざまな方法を提供しています。[UI Automator API](https://developer.android.com/tools/testing-support-library/index.html#uia-apis)、特に[UiSelectorクラス](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector)を使用して要素を特定できます。Appiumでは、Javaコードを文字列としてサーバーに送信し、サーバーがそれをアプリケーションの環境で実行して、要素を返します。
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcherとViewMatcher（Espressoのみ）
+### Android DataMatcherとViewMatcher（Espressoのみ） {#android-datamatcher-and-viewmatcher-espresso-only}
 
 AndroidのDataMatcher戦略は、[Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)によって要素を見つける方法を提供します
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag（Espressoのみ）
+### Android View Tag（Espressoのみ） {#android-view-tag-espresso-only}
 
 view tag戦略は、[タグ](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29)によって要素を見つける便利な方法を提供します。
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 iOSアプリケーションを自動化する場合、Appleの[UI Automationフレームワーク](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html)を使用して要素を見つけることができます。
 
@@ -414,7 +414,7 @@ await button.click()
 
 AppiumのiOS UI Automation内でプレディケート検索を使用して、要素の選択をさらに絞り込むこともできます。詳細は[こちら](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md)を参照してください。
 
-### iOS XCUITestのプレディケート文字列とクラスチェーン
+### iOS XCUITestのプレディケート文字列とクラスチェーン {#ios-xcuitest-predicate-strings-and-class-chains}
 
 iOS 10以降（`XCUITest`ドライバーを使用）では、[プレディケート文字列](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules)を使用できます：
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### Android UiAutomator2のプレディケート文字列とクラスチェーン
+### Android UiAutomator2のプレディケート文字列とクラスチェーン {#android-uiautomator2-predicate-strings-and-class-chains}
 
 `appium-uiautomator2-driver` 10.2.0以降では、`-android predicate string`ロケーター戦略を使用できます：
 
@@ -450,7 +450,7 @@ const button = await $(`-android class chain:${selector}`)
 await button.click()
 ```
 
-### アクセシビリティID
+### アクセシビリティID {#accessibility-id}
 
 `accessibility id`ロケーター戦略は、UI要素の一意の識別子を読み取るように設計されています。これには、ローカライズやテキストを変更する可能性のあるその他のプロセスの間に変化しないという利点があります。さらに、機能的に同じ要素が同じアクセシビリティIDを持っていれば、クロスプラットフォームのテストを作成する際の助けにもなります。
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### クラス名
+### クラス名 {#class-name}
 
 `class name`戦略は、現在のビュー上のUI要素を表す`string`です。
 
@@ -481,7 +481,7 @@ await $('android.widget.DatePicker').click()
 await $('CYIPushButtonView').click()
 ```
 
-## チェーンセレクター
+## チェーンセレクター {#chain-selectors}
 
 クエリをより具体的にしたい場合は、正しい要素が見つかるまでセレクターをチェーンできます。
 実際のコマンドの前に`element`を呼び出すと、WebdriverIOはその要素からクエリを開始します。
@@ -516,7 +516,7 @@ await $('CYIPushButtonView').click()
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### Appium画像セレクター
+### Appium画像セレクター {#appium-image-selector}
 
 `-image`ロケーター戦略を使用すると、アクセスしたい要素を表す画像ファイルをAppiumに送信できます。
 
@@ -538,7 +538,7 @@ iPhoneだけでなく、DPRが1より大きいRetinaディスプレイを搭載�
 これはAppiumサーバーの設定を更新することで修正できます。設定については[Appiumのドキュメント](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)を、
 詳細な説明については[このコメント](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579)を参照してください。
 
-## Reactセレクター
+## Reactセレクター {#react-selectors}
 
 WebdriverIOは、コンポーネント名に基づいてReactコンポーネントを選択する方法を提供しています。これを行うには、`react$`と`react$$`の2つのコマンドから選択できます。
 
@@ -548,7 +548,7 @@ WebdriverIOは、コンポーネント名に基づいてReactコンポーネン�
 
 これらのコマンドは、`createRoot`または`ReactDOM.render`で起動するアプリに対して、React 16から19で動作します。現在のレンダリングのコンポーネントを読み取るため、状態の変更によって追加されたコンポーネントも見つけます。Reactがまだページのルートをレンダリングしていない場合は、最大5秒間待機します。
 
-#### 基本的な例
+#### 基本的な例 {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 これで`myCmp`変数にWebdriverIO要素が格納されたので、それに対して要素コマンドを実行できます。
 
-#### コンポーネントのフィルタリング
+#### コンポーネントのフィルタリング {#filtering-components}
 
 コンポーネントのpropsやstateで選択をフィルタリングできます。そのためには、コマンドの第2引数に`props`や`state`を渡します。
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 フィルターは、コンポーネントも持っているフィルターの各キーがマッチする場合にマッチします。コンポーネントが持っていないキーは無視されます。ネストされたオブジェクトも同じ方法でマッチし、配列はコンポーネントの配列と共通する値を1つ持つ場合にマッチします。`null`、`false`、`0`は同じ値にマッチします。フックを使用する関数コンポーネントの場合、stateは最初のフック（`useState`または`useReducer`）のstateです：最初のフックが別のフック（例えば`useRef`）である場合、stateフィルターはマッチしません。`props`と`state`の両方を指定した場合、コンポーネントは両方にマッチする必要があります。
 
-#### セレクターのルール
+#### セレクターのルール {#selector-rules}
 
 - `*`は1文字以上にマッチします：`browser.react$$('My*')`は`MyComponent`と`MyOtherComponent`を見つけます。
 - スペースで区切られた名前は、別のコンポーネント内にあるコンポーネントを見つけます：`browser.react$$('List Item')`は`List`内の各`Item`を見つけます。
@@ -642,7 +642,7 @@ const myCmp = await browser.react$('MyComponent', {
 - テキストのみをレンダリングするコンポーネントはテキストノードを返します。WebDriver Classicでは、テキストノードを返すことができず、コマンドは`javascript error: circular reference`で失敗します。
 - Reactがサーバーレンダリングされたページの`Suspense`境界をハイドレートしている間、その中のコンポーネントはまだ存在しません。ページのハイドレーションが完了するまで待ってください。
 
-#### `React.Fragment`の扱い
+#### `React.Fragment`の扱い {#dealing-with-reactfragment}
 
 `react$`コマンドを使用してReactの[フラグメント](https://reactjs.org/docs/fragments.html)を選択する場合、WebdriverIOはそのコンポーネントの最初の子をコンポーネントのノードとして返します。`react$$`を使用すると、セレクターにマッチするフラグメント内のすべてのHTMLノードを含む配列を受け取ります。
 
@@ -680,7 +680,7 @@ await browser.react$$('MyComponent') // 配列[<div />, <div />]のWebdriverIO E
 
 **注意：** `MyComponent`のインスタンスが複数あり、`react$$`を使用してこれらのフラグメントコンポーネントを選択した場合、すべてのノードの1次元配列が返されます。つまり、`<MyComponent />`インスタンスが3つある場合、6つのWebdriverIO要素を含む配列が返されます。
 
-## カスタムセレクター戦略
+## カスタムセレクター戦略 {#custom-selector-strategies}
 
 
 アプリで要素を取得するための特定の方法が必要な場合は、`custom$`と`custom$$`で使用できるカスタムセレクター戦略を自分で定義できます。そのためには、テストの最初に一度、例えば`before`フック内で戦略を登録します：

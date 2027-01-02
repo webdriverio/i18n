@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/licanhua/wdio-ywinappdriver-service/edit/mai
 
 تساعدك هذه الخدمة على تشغيل خادم ywinappdriver بسلاسة عند تشغيل الاختبارات مع [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html). يقوم بتشغيل [ywinappdriver](https://github.com/licanhua/YWinAppDriver) في عملية فرعية.
 
-## التثبيت
+## التثبيت {#installation}
 
 ```bash
 npm install wdio-ywinappdriver-service --save-dev
@@ -17,7 +17,7 @@ npm install wdio-ywinappdriver-service --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا.](https://webdriver.io/docs/gettingstarted.html)
 
-## التكوين
+## التكوين {#configuration}
 
 لاستخدام الخدمة تحتاج إلى إضافة `ywinappdriver` إلى مصفوفة الخدمات الخاصة بك:
 
@@ -30,7 +30,7 @@ export.config = {
 };
 ```
 
-## الخيارات
+## الخيارات {#options}
 
 يمكن إضافة الخيارات التالية إلى ملف wdio.conf.js. لتحديد خيارات للخدمة تحتاج إلى إضافة الخدمة إلى قائمة `services` بالطريقة التالية:
 
@@ -48,7 +48,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 المسار الذي يجب تخزين جميع سجلات خادم ywinappdriver فيه.
 
@@ -68,7 +68,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 لاستخدام تثبيت winappdriver الخاص بك، على سبيل المثال، المثبتة بشكل عام، حدد الأمر الذي يجب بدء تشغيله.
 
@@ -88,7 +88,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 قائمة بالوسيطات التي يتم تمريرها مباشرة إلى `ywinappdriver`.
 

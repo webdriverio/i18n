@@ -6,9 +6,9 @@ description: "دستورات مرورگر و عنصر خودتان را با add
 
 اگر می‌خواهید نمونه `browser` را با مجموعه‌ای از دستورات خودتان گسترش دهید، متد مرورگر `addCommand` برای شما در دسترس است. می‌توانید دستور خود را به صورت ناهمگام بنویسید، درست مانند مشخصات تست (specs) خود.
 
-## پارامترها
+## پارامترها {#parameters}
 
-### نام دستور
+### نام دستور {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "دستورات مرورگر و عنصر خودتان را با add
 
 </Option>
 
-### تابع سفارشی
+### تابع سفارشی {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "دستورات مرورگر و عنصر خودتان را با add
 
 </Option>
 
-### گزینه‌ها
+### گزینه‌ها {#options}
 
 شیئی با گزینه‌های پیکربندی که رفتار دستور سفارشی را تغییر می‌دهد
 
-#### حوزه هدف
+#### حوزه هدف {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "دستورات مرورگر و عنصر خودتان را با add
 
 </Option>
 
-#### غیرفعال کردن implicitWait
+#### غیرفعال کردن implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "دستورات مرورگر و عنصر خودتان را با add
 
 </Option>
 
-## مثال‌ها
+## مثال‌ها {#examples}
 
 این مثال نشان می‌دهد چگونه یک دستور جدید اضافه کنید که URL و عنوان فعلی را به عنوان یک نتیجه برمی‌گرداند. حوزه (`this`) یک شیء [`WebdriverIO.Browser`](/docs/api/browser) است.
 
@@ -131,7 +131,7 @@ await browser.user$('foo').user$('bar').click()
 
 توصیه می‌کنیم منطق سفارشی را در [page objects](pageobjects) تعریف کنید تا به یک صفحه خاص متصل باشند.
 
-### زمینه‌های مرور
+### زمینه‌های مرور {#browsing-contexts}
 
 در یک نشست WebDriver BiDi، هر تب، پنجره و فریم یک `WebdriverIO.BrowsingContext` است. برای افزودن یک دستور به همه آن‌ها، `attachToBrowsingContext` را روی `true` تنظیم کنید. حوزه (`this`) زمینه‌ای است که دستور روی آن فراخوانی شده، و `this.browser` مرورگری است که به آن تعلق دارد:
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 فراخوانی `addCommand` و `overwriteCommand` روی خود یک زمینه مرور خطا ایجاد می‌کند. دستور را روی مرورگر ثبت کنید.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 `addCommand` برای multi-remote به روشی مشابه کار می‌کند، با این تفاوت که دستور جدید به نمونه‌های فرزند نیز منتقل می‌شود. هنگام استفاده از شیء `this` باید دقت کنید، زیرا `browser` در multi-remote و نمونه‌های فرزند آن `this` متفاوتی دارند.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## گسترش تعاریف نوع
+## گسترش تعاریف نوع {#extend-type-definitions}
 
 با TypeScript، گسترش رابط‌های WebdriverIO آسان است. انواع را به دستورات سفارشی خود به این شکل اضافه کنید:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## یکپارچه‌سازی کتابخانه‌های شخص ثالث
+## یکپارچه‌سازی کتابخانه‌های شخص ثالث {#integrate-3rd-party-libraries}
 
 اگر از کتابخانه‌های خارجی استفاده می‌کنید (مثلاً برای انجام فراخوانی‌های پایگاه داده) که از promiseها پشتیبانی می‌کنند، یک رویکرد خوب برای یکپارچه‌سازی آن‌ها، پوشاندن برخی متدهای API با یک دستور سفارشی است.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **نکته:** نتیجه دستور سفارشی شما، نتیجه promiseای است که برمی‌گردانید.
 
-## بازنویسی دستورات
+## بازنویسی دستورات {#overwriting-commands}
 
 همچنین می‌توانید دستورات بومی را با `overwriteCommand` بازنویسی کنید.
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 رویکرد کلی مشابه `addCommand` است، تنها تفاوت این است که اولین آرگومان در تابع دستور، تابع اصلی است که قصد بازنویسی آن را دارید. لطفاً چند مثال را در زیر ببینید.
 
-### بازنویسی دستورات مرورگر
+### بازنویسی دستورات مرورگر {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### بازنویسی دستورات عنصر
+### بازنویسی دستورات عنصر {#overwriting-element-commands}
 
 بازنویسی دستورات در سطح عنصر تقریباً یکسان است. `attachToElement` را روی `true` تنظیم کنید:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### بازنویسی دستورات زمینه مرور
+### بازنویسی دستورات زمینه مرور {#overwriting-browsing-context-commands}
 
 برای بازنویسی یک دستور داخلی یا سفارشی در هر تب، پنجره و فریم، `attachToBrowsingContext` را روی `true` تنظیم کنید. دستور اصلی به زمینه‌ای که روی آن فراخوانی شده متصل است:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## افزودن دستورات WebDriver بیشتر
+## افزودن دستورات WebDriver بیشتر {#add-more-webdriver-commands}
 
 اگر از پروتکل WebDriver استفاده می‌کنید و تست‌ها را روی پلتفرمی اجرا می‌کنید که از دستورات اضافی پشتیبانی می‌کند که توسط هیچ‌یک از تعاریف پروتکل در [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) تعریف نشده‌اند، می‌توانید آن‌ها را به صورت دستی از طریق رابط `addCommand` اضافه کنید. بسته `webdriver` یک پوشش‌دهنده دستور (command wrapper) ارائه می‌دهد که امکان ثبت این endpointهای جدید را به همان روش سایر دستورات فراهم می‌کند و همان بررسی‌های پارامتر و مدیریت خطا را ارائه می‌دهد. برای ثبت این endpoint جدید، پوشش‌دهنده دستور را import کرده و یک دستور جدید با آن به صورت زیر ثبت کنید:
 

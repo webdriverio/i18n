@@ -7,7 +7,7 @@ description: "Scrivi test visivi con Mocha, Jasmine o Cucumber che salvano scree
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Supporto dei Framework di Test Runner
+## Supporto dei Framework di Test Runner {#testrunner-framework-support}
 
 `@wdio/visual-service` è indipendente dal framework di test runner, il che significa che puoi utilizzarlo con tutti i framework supportati da WebdriverIO, come:
 

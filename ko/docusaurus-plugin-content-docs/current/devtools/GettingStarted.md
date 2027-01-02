@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools는 엔드투엔드 브라우저 테스트에 자동화를 실행, 디버깅, 검사할 수 있는 개발자 도구 UI를 제공합니다. DOM 재생, 명령별 스크린샷, 네트워크 및 콘솔 캡처, 세션 스크린캐스트 기능을 포함합니다. DevTools는 두 가지 모드로 실행됩니다. **라이브 모드**는 테스트가 실행되는 동안 브라우저 창에 인터랙티브 [대시보드](/docs/devtools/dashboard)를 열어 테스트를 실시간으로 지켜보고 다시 실행할 수 있게 해줍니다. **트레이스 모드**는 UI 없이 이식 가능한 오프라인 [트레이스 아티팩트](/docs/devtools/wdio/trace-mode)(`trace.zip`)를 생성하며, 이를 나중에 `show-trace` 플레이어에서 열어볼 수 있어 CI 환경에 이상적입니다. 이 페이지에서는 라이브 모드를 빠르게 시작하는 방법을 안내하며, 트레이스 모드는 옵션 하나만 바꾸면 사용할 수 있습니다.
 
-## 설치 및 첫 실행
+## 설치 및 첫 실행 {#install--first-run}
 
 사용할 어댑터를 선택하여 설치하고, 아래의 최소 설정을 추가하세요. 평소처럼 테스트를 실행하면 DevTools 대시보드가 새 브라우저 창에서 자동으로 열립니다.
 
@@ -150,7 +150,7 @@ pytest --devtools-trace tests/    # 대신 트레이스 아카이브 생성
 </TabItem>
 </Tabs>
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - **실패한 테스트 디버깅**: 로컬 머신과 CI 환경에서 [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests), [Nightwatch](/docs/devtools/debug-nightwatch-tests) 테스트를 디버깅하는 단계별 가이드입니다.
 - **[트레이스 모드](/docs/devtools/wdio/trace-mode)** — `mode: 'trace'`를 설정하면 UI 없이 CI용 이식 가능한 오프라인 트레이스 아티팩트를 생성합니다.

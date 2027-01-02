@@ -6,7 +6,7 @@ description: "Schreiben Sie WebdriverIO-Tests für Flutter-Apps, indem Sie in de
 
 Dieser Abschnitt behandelt die praktische Struktur zum Erstellen automatisierter Testszenarien und zeigt, wie Sie mit WebdriverIO direkt mit dem internen Komponentenbaum von Flutter interagieren.
 
-### Warum ist ein Kontextwechsel notwendig?
+### Warum ist ein Kontextwechsel notwendig? {#why-is-context-switching-necessary}
 
 Beim Starten einer Automatisierungssitzung mit Appium beginnt der Treiber die Ausführung mit der Abbildung des nativen Kontexts des Betriebssystems, bekannt als `NATIVE_APP`. Dieser Kontext kann nur die native Hülle sehen, die die Anwendung umgibt (z. B. die Statusleiste des Systems oder native Android/iOS-Dialoge).
 
@@ -16,13 +16,13 @@ Da Flutter seine Benutzeroberfläche in einem isolierten Canvas rendert, sind in
 Es wird empfohlen, in jeder Testdatei `await driver.switchContext('FLUTTER')` in einen `beforeEach`-Hook aufzunehmen. Dadurch wird sichergestellt, dass jeder Test im `FLUTTER`-Kontext beginnt. So werden instabile Tests oder übertragene Zustände vermieden, falls ein vorheriger Test zu `NATIVE_APP` gewechselt hat (z. B. um Berechtigungsdialoge des Betriebssystems zu behandeln) oder eine Sitzung den aktiven Kontext zurücksetzt.
 :::
 
-### Warum ist `appium-flutter-finder` notwendig?
+### Warum ist `appium-flutter-finder` notwendig? {#why-is-appium-flutter-finder-necessary}
 
 Herkömmliche WebdriverIO-Selektoren wie `$('~selector')` oder `$('#id')` sind darauf ausgelegt, Elemente mithilfe von Strategien zu finden, die für Web- oder native mobile Oberflächen gedacht sind (z. B. Resource-IDs oder XPath).
 
 Flutter verwaltet seine eigenen internen Elemente und verwendet eigene Suchmethoden (wie `byValueKey`, `byText`, `byType`). Die Bibliothek `appium-flutter-finder` wird benötigt, weil sie als Übersetzer fungiert: Sie stellt diese Flutter-spezifischen Lokalisierungsstrategien in einem serialisierten Format (Base64/JSON) bereit, das der `appium-flutter-driver` interpretieren und innerhalb der Dart Virtual Machine (VM) ausführen kann.
 
-### Praktische Testbeispiele
+### Praktische Testbeispiele {#practical-test-examples}
 
 Wir dokumentieren gängige Szenarien, in denen `appium-flutter-finder` zum Auffinden von Widgets verwendet wird, kombiniert mit direkten Erweiterungsbefehlen, die über `driver.execute('flutter:<command>')` ausgeführt werden.
 
@@ -36,7 +36,7 @@ Der `appium-flutter-driver` bietet spezielle Befehle für die Interaktion mit Fl
 Die vollständige Liste der verfügbaren Befehle, Parameter und Rückgabetypen finden Sie in der [Appium Flutter Driver Commands Documentation](https://github.com/appium/appium-flutter-driver#commands), im [Node.js Finder-Quellcode](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) und unter [appium-flutter-finder auf npm](https://www.npmjs.com/package/appium-flutter-finder).
 :::
 
-### Beispiel A — Einfache Interaktion (Zähler-Ablauf)
+### Beispiel A — Einfache Interaktion (Zähler-Ablauf) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### Beispiel B — Stabile Navigation (Timeouts vermeiden)
+### Beispiel B — Stabile Navigation (Timeouts vermeiden) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### Beispiel C — Kontextwechsel (Native Betriebssystem-Dialoge & Berechtigungen)
+### Beispiel C — Kontextwechsel (Native Betriebssystem-Dialoge & Berechtigungen) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## Build- und Ausführungsablauf
+## Build- und Ausführungsablauf {#build-and-execution-flow}
 
 Um sicherzustellen, dass Ihre aktuellen Dart-Code- und Key-Änderungen für die Tests sichtbar sind, befolgen Sie immer diese Schritte:
 

@@ -6,13 +6,13 @@ description: "سجّل تدفقات المستخدم باستخدام مسجّل
 
 تحتوي أدوات Chrome DevTools على لوحة _Recorder_ (المسجّل) التي تتيح للمستخدمين تسجيل الخطوات المؤتمتة وإعادة تشغيلها داخل Chrome. يمكن [تصدير هذه الخطوات إلى اختبارات WebdriverIO باستخدام إضافة](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en) مما يجعل كتابة الاختبارات سهلة للغاية.
 
-## ما هو مسجّل Chrome DevTools
+## ما هو مسجّل Chrome DevTools {#what-is-chrome-devtools-recorder}
 
 [مسجّل Chrome DevTools](https://developer.chrome.com/docs/devtools/recorder/) هو أداة تتيح لك تسجيل إجراءات الاختبار وإعادة تشغيلها مباشرةً في المتصفح، وكذلك تصديرها بصيغة JSON (أو تصديرها كاختبار e2e)، بالإضافة إلى قياس أداء الاختبار.
 
 الأداة بسيطة وسهلة الاستخدام، ولأنها مدمجة في المتصفح، فإننا نحظى بميزة عدم الحاجة إلى تبديل السياق أو التعامل مع أي أداة خارجية.
 
-## كيفية تسجيل اختبار باستخدام مسجّل Chrome DevTools
+## كيفية تسجيل اختبار باستخدام مسجّل Chrome DevTools {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 إذا كان لديك أحدث إصدار من Chrome، فسيكون المسجّل مثبتًا ومتاحًا لك بالفعل. ما عليك سوى فتح أي موقع ويب، ثم النقر بزر الفأرة الأيمن واختيار _"Inspect"_ (فحص). داخل DevTools يمكنك فتح المسجّل بالضغط على `CMD/Control` + `Shift` + `p` ثم إدخال _"Show Recorder"_.
 
@@ -31,7 +31,7 @@ description: "سجّل تدفقات المستخدم باستخدام مسجّل
 
 هذا كل شيء!
 
-## تصدير التسجيل
+## تصدير التسجيل {#export-recording}
 
 إذا قمت بتصدير التدفق كسكريبت اختبار WebdriverIO، فسيتم تنزيل سكريبت يمكنك نسخه ولصقه في مجموعة اختباراتك. على سبيل المثال، يبدو التسجيل أعلاه كما يلي:
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 تأكد من مراجعة بعض محددات المواقع (locators) واستبدالها بـ[أنواع محددات](/docs/selectors) أكثر موثوقية إذا لزم الأمر. يمكنك أيضًا تصدير التدفق كملف JSON واستخدام حزمة [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) لتحويله إلى سكريبت اختبار فعلي.
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 يمكنك استخدام هذا التدفق لإنشاء اختبارات لتطبيقاتك بسهولة. يحتوي مسجّل Chrome DevTools على العديد من الميزات الإضافية، على سبيل المثال:
 

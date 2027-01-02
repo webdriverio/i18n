@@ -8,7 +8,7 @@ description: "Przechwytuj artefakty śledzenia w trybie headless za pomocą tryb
 
 Tryb śledzenia **wyklucza się wzajemnie z trybem na żywo**. Wybierz jeden na sesję: osoby debugujące interaktywnie potrzebują trybu na żywo, a agenci porównujący przebiegi lub boty CI zbierające artefakty potrzebują trybu śledzenia.
 
-## Włączanie
+## Włączanie {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ Aby to wypróbować, uruchom przykład mocha w trybie śledzenia poleceniem `DEV
 
 Selenium i Nightwatch zawierają ten sam potok śledzenia. Składnię włączania specyficzną dla danego frameworka znajdziesz na stronach ich adapterów: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Zawartość artefaktu
+## Zawartość artefaktu {#whats-inside-the-artifact}
 
 | Plik | Zawartość |
 |---|---|
@@ -53,7 +53,7 @@ Selenium i Nightwatch zawierają ten sam potok śledzenia. Składnię włączani
 | `resources/<sha1>` | Treści odpowiedzi sieciowych oraz arkusze stylów i czcionki używane przez strony (zobacz [`traceResources`](#stylesheets-and-fonts-traceresources)), adresowane treścią |
 | `page-resources.ndjson` | Indeks przechowywanych arkuszy stylów i czcionek, jeden wiersz na URL. Pomijany, gdy nic nie zapisano |
 
-### Co liczy się jako „akcja”
+### Co liczy się jako „akcja” {#what-counts-as-an-action}
 
 Polecenia przechodzą przez listę dozwolonych, zanim utworzą wpisy w śladzie. Przykłady poleceń, które trafiają do śladu:
 
@@ -64,13 +64,13 @@ Polecenia przechodzą przez listę dozwolonych, zanim utworzą wpisy w śladzie.
 
 Rozwiązywanie lokatorów (`$`, `$$`, `findElement(s)`), odpytywanie `executeScript` w Selenium oraz `clearValue` wywoływane wewnętrznie przez `setValue` są celowo wykluczone. Nie odzwierciedlają intencji użytkownika i zaśmiecałyby oś czasu. Pojawiają się natomiast jawne oczekiwania (`waitFor*`, `waitUntil`, `waitForElement*` w Nightwatch, `driver.wait` w Selenium, `WebDriverWait` w Pythonie; zobacz [Oczekiwania](#waits)), odczyty elementów (`getText`, `isDisplayed`, …), odczyty strony takie jak `getTitle` oraz `execute`. Lista dozwolonych to `ACTION_MAP` w [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts).
 
-### Które akcje przechwytują stronę
+### Które akcje przechwytują stronę {#which-actions-capture-the-page}
 
 Wiersz akcji w trybie śledzenia zawiera przechwycenie strony: zrzut ekranu, drzewo dostępności i listę elementów, a w aplikacji natywnej także źródło strony. Każde przechwycenie kosztuje odczyty strony przez sterownik, więc każdy adapter wykonuje je tylko dla poleceń, które mogą zmienić stronę. Odczyty i oczekiwania (`getText`, `isDisplayed`, `waitForDisplayed`, …) oraz asercje nie wykonują przechwycenia. Ich wiersze nadal pojawiają się w śladzie i pokazują przechwycenie ostatniego polecenia, które je wykonało. Pierwsze śledzone polecenie każdego testu jest przechwytywane nawet wtedy, gdy jest odczytem, aby test rozpoczynający się od odczytu miał klatkę do pokazania. W interfejsie `describe`/`it` w Nightwatch dotyczy to pierwszego polecenia każdego modułu.
 
 Selenium, Nightwatch i Python przechwytują każde inne polecenie, w tym takie, które mogą nawigować, choć nie ma ich na liście dozwolonych (`executeScript`, `actions`, `submitForm` w Nightwatch). Wykonują też dodatkowe przechwycenie na końcu testu, gdy po ostatnim przechwyceniu następują odczyty. Dzięki temu odczyty po kliknięciu, które powoduje nawigację, pokazują stronę, do której prowadziło kliknięcie.
 
-### Oczekiwania
+### Oczekiwania {#waits}
 
 Oczekiwanie napisane w teście to jeden wiersz, nazwany według tego, na co czekało:
 
@@ -99,7 +99,7 @@ Co pokazuje każdy adapter:
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated` to `waitForElementLocated` (`Element.waitForExist`) na jego lokatorze, `until.elementIsVisible` to `waitForElementVisible` (`Element.waitForDisplayed`), a każdy inny warunek to `wait` (`Browser.waitForFunction`), opisany opisem warunku. | Polecenia wydane przez warunek. Odpytania `findElement(s)` oczekiwania na element są zagnieżdżone w dashboardzie na żywo, ale pomijane w śladzie, jak każde wyszukiwanie lokatora. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` i `until_not(...)`. `EC.presence_of_element_located` to `waitForElementLocated` (`Element.waitForExist`), `EC.visibility_of_element_located` to `waitForElementVisible` (`Element.waitForDisplayed`), a każdy inny warunek, w tym każde `until_not`, to `wait` (`Browser.waitForFunction`), opisany warunkiem (warunek z `expected_conditions` jego nazwą i argumentami). | Jak w JavaScript. |
 
-## Format wyjściowy — `traceFormat`
+## Format wyjściowy — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -113,7 +113,7 @@ Co pokazuje każdy adapter:
 
 Plik `zip` otwiera się w oficjalnym [odtwarzaczu `show-trace`](/docs/devtools/trace-player) lub w [hostowanym odtwarzaczu](/docs/devtools/trace-player#hosted-player) pod adresem trace.webdriver.io. Ślad `ndjson-directory` otwiera się w innych zgodnych przeglądarkach śladów. Aby otworzyć go w `show-trace`, najpierw go spakuj.
 
-## Granularność śledzenia — `traceGranularity`
+## Granularność śledzenia — `traceGranularity` {#trace-granularity--tracegranularity}
 
 Ile artefaktów śledzenia tworzy przebieg:
 
@@ -141,7 +141,7 @@ Na przykład `test-results/login_e2e-logs-in-chrome/trace.zip`, a pierwsza ponow
 
 Otwórz cały przebieg naraz poleceniem `npx show-trace test-results/`. Odtwarzacz wyświetla każdy test z jego wynikiem, najpierw nieudane (zobacz [Otwieranie całego przebiegu](/docs/devtools/trace-player#opening-a-whole-run)).
 
-## Retencja — `tracePolicy`
+## Retencja — `tracePolicy` {#retention--tracepolicy}
 
 Domyślnie zachowywany jest każdy ślad (`'on'`). Aby zachować tylko interesujące, co sprawdza się najlepiej z `traceGranularity: 'test'`:
 
@@ -168,7 +168,7 @@ Jeśli runner nie udostępnia informacji o poszczególnych próbach, każda poli
 
 > Retencja uwzględniająca ponowienia jest zweryfikowana end-to-end dla **WebdriverIO** (mocha / cucumber) i **Selenium** (mocha). W **Nightwatch** `retain-on-failure` działa, ale pozostałe polityki uwzględniające ponowienia degradują się do niej, ponieważ `--retries` w Nightwatch ponownie uruchamia przypadek testowy wewnętrznie, bez ponownego wywoływania hooków dla testu. Międzyprocesowe `specFileRetries` w WDIO również wykracza poza rejestr (prowadzony per worker). Szczegóły znajdziesz na [stronie adaptera Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Gęsta taśma filmowa — `filmstrip`
+## Gęsta taśma filmowa — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **Domyślnie** ślad rejestruje **gęsty, ciągły** screencast, dzięki czemu odtwarzacz przewija płynnie, zamiast przeskakiwać między klatkami. Gęste klatki znajdują się obok klatek poszczególnych akcji (które zawierają migawki DOM). Ustaw `filmstrip: false`, aby rejestrować tylko jedną klatkę na akcję. Powstaje wtedy mniejszy ślad bez ciągłego rejestratora:
 
@@ -191,7 +191,7 @@ Jeśli runner nie udostępnia informacji o poszczególnych próbach, każda poli
 
 `filmstrip` jest dostępne we wszystkich trzech adapterach (WebdriverIO / Selenium / Nightwatch).
 
-## Arkusze stylów i czcionki: `traceResources`
+## Arkusze stylów i czcionki: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 Domyślnie ślad przechowuje arkusze stylów i czcionki używane przez jego strony. Odtwarzacz odtwarza stronę z ich użyciem z archiwum, zamiast ładować je z testowanej witryny. Odtworzona strona renderuje się więc tak samo po zmianach w witrynie, a także dla osoby, która nie ma dostępu do witryny. Obrazy nadal są ładowane z witryny.
 
@@ -224,7 +224,7 @@ Czego to nie obejmuje:
 - Wiersz sieciowy jest usuwany tylko wtedy, gdy na pewno jest odczytem. Wiersz bez czasu rozpoczęcia nadanego przez przeglądarkę lub oznaczony przez przeglądarkę jako ładowanie arkusza stylów lub czcionki pozostaje. Odczyt może więc czasem pojawić się jako drugi wiersz.
 - Aplikacja natywna nie ma dokumentu, więc nic nie jest przechowywane.
 
-## Zrzut ekranu i wideo dla testu — `screenshot` / `video`
+## Zrzut ekranu i wideo dla testu — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 Przy `traceGranularity: 'test'` każdy test może dodatkowo utworzyć samodzielny zrzut ekranu i/lub wycinek wideo, na wzór znanej ergonomii zrzutów ekranu i wideo przy niepowodzeniu:
 
@@ -250,7 +250,7 @@ Obie opcje działają tylko w trybie śledzenia z `traceGranularity: 'test'` (za
 
 > `screencast.enabled` to osobne, ciągłe nagrywanie `.webm` w **trybie na żywo** i w trybie śledzenia jest ignorowane. W trybie śledzenia użyj `filmstrip` (gęste klatki w śladzie) lub `video` dla poszczególnych testów. Pola strojenia screencastu (`quality`, `maxWidth`, `pollIntervalMs`, …) nadal dotyczą rejestratora, który jest uruchomiony.
 
-## Manifest artefaktów — `emitArtifactsManifest`
+## Manifest artefaktów — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 Zapisuje plik `devtools-artifacts-<sessionId>.json` obok śladu. To ogólny indeks, z którego reportery i CI korzystają, aby wykryć utworzone artefakty (każdy ślad, zrzut ekranu i wideo oraz stan każdego testu):
 
@@ -273,7 +273,7 @@ Manifest ma format w wersji 2 (`manifestVersion: 2`).
 
 Opis poszczególnych pól: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Asercje — `captureAssertions`
+## Asercje — `captureAssertions` {#assertions--captureassertions}
 
 Asercje pojawiają się w śladzie jako pełnoprawne wiersze akcji. Opcja jest domyślnie włączona; ustaw `captureAssertions: false`, aby zrezygnować.
 
@@ -296,7 +296,7 @@ Wiersz asercji wskazuje element, którego dotyczy, więc jego zaznaczenie obryso
 
 `browser.getTitle()` w WebdriverIO to osobny wiersz `Page.getTitle`, a `expect(browser).toHaveTitle(...)` zostaje scalone z tym odczytem jako jeden wiersz `expect.toHaveTitle`.
 
-## Pomiar kosztu przechwytywania
+## Pomiar kosztu przechwytywania {#measuring-capture-cost}
 
 Przebieg w trybie śledzenia jest wolniejszy niż na żywo, ponieważ przy każdej przechwyconej akcji adapter odczytuje stronę przez sterownik: URL, tytuł, drzewo dostępności, listę elementów i zrzut ekranu. Aplikacja natywna nie ma żadnych odczytów strony. Jej przechwycenie to zrzut ekranu plus źródło strony, z którego budowane są lista elementów i drzewo dostępności. Źródło strony stanowi kosztowniejszą połowę: około połowy przechwycenia na Androidzie i większość na iOS. Ustaw `DEVTOOLS_CAPTURE_TIMING=1` w przebiegu w trybie śledzenia, aby zobaczyć, na co idzie ten czas:
 
@@ -322,7 +322,7 @@ Po zapisaniu śladu przebieg wypisuje na stderr tabelę z liczbą, sumą, median
 
 Zmienna służy tylko do pomiaru: nic nie jest przechwytywane inaczej, a gdy nie jest ustawiona, nic nie jest mierzone ani zapisywane. Działa tak samo w każdym adapterze.
 
-## Testy mobilne
+## Testy mobilne {#mobile-testing}
 
 Sesje Appium są przechwytywane w trybie na żywo i w trybie śledzenia. Rozróżnia je **nazwa przeglądarki** w capabilities, a nie urządzenie:
 
@@ -332,7 +332,7 @@ Sesje Appium są przechwytywane w trybie na żywo i w trybie śledzenia. Rozró�
 
 `context-options` śladu zapisuje platformę, model i wersję systemu, aby przeglądarka poprawnie opisywała klatki. Uruchom przykłady poleceniem `pnpm demo:wdio:mobile` (a także `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`). Pełne informacje znajdziesz w **[Testach mobilnych](/docs/devtools/mobile)**.
 
-## Przeglądanie artefaktu
+## Przeglądanie artefaktu {#viewing-the-artifact}
 
 Otwórz ślad w oficjalnym **[Odtwarzaczu śladów](/docs/devtools/trace-player)**, czyli interfejsie WebdriverIO DevTools w dedykowanym trybie odtwarzacza tylko do odczytu:
 
@@ -358,7 +358,7 @@ Aby otworzyć ślad bez instalowania czegokolwiek lub udostępnić do niego link
 - otwiera zip z adresu URL za pomocą `?trace=<url>`,
 - [link](/docs/devtools/trace-player#links) może wskazywać akcję i kartę do otwarcia.
 
-## Lokatory na karcie A11y
+## Lokatory na karcie A11y {#locators-in-the-a11y-tab}
 
 Plik bin `show-trace` dostarczany przez każdy adapter otwiera to samo archiwum w odtwarzaczu DevTools, który dodatkowo udostępnia **kartę A11y**. Zawiera ona drzewo dostępności przechwycone dla każdej akcji, a kliknięcie wiersza kopiuje lokator tego elementu.
 
@@ -371,7 +371,7 @@ Lokatory są zapisywane w dialekcie runnera, który nagrał ślad, więc można 
 
 Na potrzeby LLM i agentów odczytuj bezpośrednio `transcript.md`. To zwięzła reprezentacja akcji w Markdown z selektorami i wartościami.
 
-## Dowiedz się więcej
+## Dowiedz się więcej {#learn-more}
 
 - **[Odtwarzacz śladów](/docs/devtools/trace-player)**: pełny przewodnik po odtwarzaczu `show-trace`, funkcje i skróty klawiszowe.
 - **[Integracja z Allure](/docs/devtools/allure)**: jak artefakty śladów, zrzutów ekranu i wideo są dołączane do raportu Allure.

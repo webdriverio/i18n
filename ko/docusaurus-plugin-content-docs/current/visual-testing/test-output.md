@@ -9,7 +9,7 @@ title: 테스트 출력
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 이것은 [서비스 옵션](./service-options#enablelayouttesting)과 [메소드](./method-options) 레벨 모두에서 설정할 수 있습니다.
 
@@ -34,7 +34,7 @@ export const config = {
 
 [서비스 옵션](./service-options#enablelayouttesting)의 이미지 출력은 아래 [메소드](./method-options)와 동일합니다.
 
-### 이미지 출력
+### 이미지 출력 {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -93,9 +93,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### 콘솔 출력
+### 콘솔 출력 {#console-output}
 
 `save(Screen/Element/FullPageScreen)` 메소드는 실행 후 다음 정보를 제공합니다:
 
@@ -114,7 +114,7 @@ console.log(saveResults)
  */
 ```
 
-### 이미지 출력
+### 이미지 출력 {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -212,9 +212,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### 콘솔 출력
+### 콘솔 출력 {#console-output-1}
 
 기본적으로 `check(Screen/Element/FullPageScreen)` 메소드는 `1.23`과 같은 불일치 백분율만 제공하지만, 플러그인에 `returnAllCompareData: true` 옵션이 설정되어 있으면 메소드 실행 후 다음 정보가 제공됩니다:
 
@@ -241,7 +241,7 @@ console.log(checkResult)
  */
 ```
 
-### 이미지 출력
+### 이미지 출력 {#image-output-2}
 
 :::info
 아래 이미지는 체크 명령을 실행한 결과로 발생한 차이만 보여줍니다. 브라우저에서의 차이만 표시되지만, Android와 iOS의 출력도 동일합니다.
@@ -298,7 +298,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## 블록 아웃
+## 블록 아웃 {#block-outs}
 
 여기서는 상태+주소와 툴바가 차단된 Android NativeWebScreenshot 및 iOS의 블록 아웃에 대한 예제 출력을 확인할 수 있습니다.
 

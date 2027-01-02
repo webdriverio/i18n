@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 > تبادل البيانات بين العملية الرئيسية والعمال (المواصفات).
 
-## التثبيت
+## التثبيت {#installation}
 
 الطريقة الأسهل هي الاحتفاظ بـ `@wdio/shared-store-service` كتبعية تطوير في ملف `package.json` الخاص بك، عبر:
 
@@ -17,11 +17,11 @@ npm install @wdio/shared-store-service --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا.](https://webdriver.io/docs/gettingstarted)
 
-## الاستخدام
+## الاستخدام {#usage}
 
 احصل على/اضبط قيمة (كائن بسيط) من/إلى المخزن بواسطة المفتاح (سلسلة نصية). يمكن أن يكون المفتاح أي سلسلة نصية اعتباطية باستثناء `*` التي تم حجزها حيث تسمح لك بجلب المخزن بأكمله.
 
-### ضبط القيم
+### ضبط القيم {#set-values}
 
 لضبط القيم في المخزن، قم باستدعاء:
 
@@ -29,7 +29,7 @@ npm install @wdio/shared-store-service --save-dev
 await browser.sharedStore.set('key', 'foobar123')
 ```
 
-### الحصول على القيم
+### الحصول على القيم {#get-values}
 
 للحصول على القيم من المخزن، قم باستدعاء:
 
@@ -45,7 +45,7 @@ const store = await browser.sharedStore.get('*')
 console.log(value) // returns `{ key: "foobar" }`
 ```
 
-### الوصول إلى المخزن في WDIO Hooks
+### الوصول إلى المخزن في WDIO Hooks {#access-store-in-wdio-hooks}
 
 يمكنك أيضًا الوصول مباشرة إلى معالجات `setValue` و`getValue` غير المتزامنة.
 تأكد من استدعائها بشكل صحيح باستخدام الكلمة المفتاحية `await`.
@@ -70,7 +70,7 @@ export const config = {
 فكرة الخدمة هي التعامل مع مشكلات إعداد بيئة محددة جدًا.
 يرجى تجنب مشاركة بيانات تنفيذ الاختبار!
 
-### مجمعات الموارد
+### مجمعات الموارد {#resource-pools}
 
 إذا كانت سلاسل العمال تتنافس على الموارد التي يجب تخصيصها لكل عامل، يمكنك استخدام واجهة برمجة تطبيقات مجمع الموارد:
 
@@ -97,7 +97,7 @@ export const config = {
 
 هذا المثال يضمن أن كلا العاملين لا يستخدمان نفس `baseUrl`. يتم تعيين عنوان URL فريد لعامل واحد فقط حتى يتم تحريره بواسطته.
 
-## التكوين
+## التكوين {#configuration}
 
 أضف `shared-store` إلى قائمة الخدمات وسيكون الكائن `sharedStore` متاحًا لك في [نطاق `browser`](https://webdriver.io/docs/api/browser) في اختبارك.
 

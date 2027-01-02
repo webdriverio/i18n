@@ -14,20 +14,20 @@ custom_edit_url: https://github.com/morooLee/wdio-slack-reporter/edit/master/REA
 
 گزارشگر از [WebdriverIO](https://webdriver.io/) با استفاده از [Incoming webhook](https://api.slack.com/incoming-webhooks) و [Web API](https://api.slack.com/web) برای ارسال نتایج به [Slack](https://slack.com/).
 
-## 📢 اطلاعیه مهم
+## 📢 اطلاعیه مهم {#-important-notice}
 
-### مهاجرت به [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) به دلیل [منسوخ شدن files.upload](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay)
+### مهاجرت به [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) به دلیل [منسوخ شدن files.upload](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## تصویر اعلان اسلک
+## تصویر اعلان اسلک {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## سیاست پشتیبانی نسخه WebdriverIO
+## سیاست پشتیبانی نسخه WebdriverIO {#webdriverio-version-support-policy}
 
 > نسخه‌های WebdriverIO پشتیبانی شده در این پروژه از سیاست پشتیبانی WebdriverIO پیروی می‌کند.
 > سیاست پشتیبانی WebdriverIO را می‌توانید [اینجا](https://webdriver.io/versions) بررسی کنید.
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه این است که `@moroo/wdio-slack-reporter` را به عنوان devDependency در `package.json` خود نگه دارید.
 
@@ -55,7 +55,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 دستورالعمل‌های نحوه نصب `WebdriverIO` را می‌توانید [اینجا](https://webdriver.io/docs/gettingstarted.html) پیدا کنید.
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 برای استفاده از گزارشگر، باید اسلک را به آرایه گزارشگرهای خود در wdio.conf.js اضافه کنید
 
@@ -79,22 +79,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## گزینه‌های پیکربندی
+## گزینه‌های پیکربندی {#configuration-options}
 
 گزینه‌های پیکربندی زیر پشتیبانی می‌شوند.
 برای ارسال اعلان‌ها، باید `webhook` یا `web-api` را تنظیم کنید.
 اگر هر دو `web-api` و `webhook` تنظیم شده باشند، `web-api` استفاده می‌شود.
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`الزامی`)**
+#### **webhook (`الزامی`)** {#webhook-required}
 
 [**Incoming Webhook**](https://api.slack.com/incoming-webhooks) کانال اسلک که اعلان‌ها باید به آن ارسال شوند. اگر URL پیکربندی نشده باشد، اعلان‌ها ارسال نخواهند شد.
 
 - دامنه: `webhook`
 - نوع: `string`
 
-#### **username (`اختیاری`)**
+#### **username (`اختیاری`)** {#username-optional}
 
 مقدار نام کاربری در اعلان اسلک به عنوان کاربری که آن را ارسال کرده است، نمایش داده می‌شود.
 
@@ -102,7 +102,7 @@ export const config: WebdriverIO.Config = {
 - نوع: `string`
 - پیش‌فرض: `"WebdriverIO Reporter"`
 
-#### **icon_url (`اختیاری`)**
+#### **icon_url (`اختیاری`)** {#icon_url-optional}
 
 آدرس آیکونی که باید در اسلک نمایش داده شود
 
@@ -113,9 +113,9 @@ export const config: WebdriverIO.Config = {
 > [!TIP]
 > علاوه بر اینها، تمام گزینه‌های تعریف شده در مشخصات [Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook) نیز می‌توانند استفاده شوند.
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`الزامی`)**
+#### **token (`الزامی`)** {#token-required}
 
 [**Web API**](https://api.slack.com/web) کانال اسلک که اعلان‌ها باید به آن ارسال شوند. [توکن کاربر بات](https://api.slack.com/legacy/oauth#bots) مورد نیاز است. توکن‌های دسترسی بات همیشه با `xoxb` شروع می‌شوند.
 توکن بات به دامنه OAuth از [`chat:write`](https://api.slack.com/scopes/chat:write)، [`files:write`](https://api.slack.com/scopes/files:write) نیاز دارد.
@@ -124,7 +124,7 @@ export const config: WebdriverIO.Config = {
 - دامنه: `web-api`
 - نوع: `string`
 
-#### **channel (`الزامی`)**
+#### **channel (`الزامی`)** {#channel-required}
 
 کانال، گروه خصوصی یا کانال IM برای ارسال پیام. می‌تواند یک ID کدگذاری شده یا یک نام باشد. [برای جزئیات بیشتر به اینجا مراجعه کنید](https://api.slack.com/legacy/oauth-scopes).
 [_`"چگونه ID کانال را پیدا کنیم" - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -135,7 +135,7 @@ export const config: WebdriverIO.Config = {
 > [!TIP]
 > علاوه بر اینها، تمام گزینه‌های تعریف شده در مشخصات [Slack Web API](https://www.npmjs.com/package/@slack/web-api) نیز می‌توانند استفاده شوند.
 
-#### **uploadScreenshotOfFailedCase (`اختیاری`)**
+#### **uploadScreenshotOfFailedCase (`اختیاری`)** {#uploadscreenshotoffailedcase-optional}
 
 این گزینه را روی true تنظیم کنید تا یک اسکرین‌شات به موارد شکست خورده پیوست شود.
 
@@ -143,7 +143,7 @@ export const config: WebdriverIO.Config = {
 - نوع: `boolean`
 - پیش‌فرض: `true`
 
-#### **notifyDetailResultThread (`اختیاری`)**
+#### **notifyDetailResultThread (`اختیاری`)** {#notifydetailresultthread-optional}
 
 > این گزینه فقط زمانی کار می‌کند که گزینه notifyTestFinishMessage روی true تنظیم شده باشد.
 
@@ -153,7 +153,7 @@ export const config: WebdriverIO.Config = {
 - نوع: `boolean`
 - پیش‌فرض: `true`
 
-#### **filterForDetailResults (`اختیاری`)**
+#### **filterForDetailResults (`اختیاری`)** {#filterfordetailresults-optional}
 
 > این گزینه فقط زمانی کار می‌کند که گزینه notifyDetailResultThread روی true تنظیم شده باشد.
 
@@ -165,37 +165,37 @@ _(اگر فیلتری وجود نداشته باشد (آرایه خالی یا �
 - نوع: `array (passed | failed | pending | skipped)`
 - پیش‌فرض: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`اختیاری`)**
+#### **createScreenshotPayload (`اختیاری`)** {#createscreenshotpayload-optional}
 
 این گزینه محتوای ارسالی اسکرین‌شات برای شکست آزمون را سفارشی می‌کند.
 
 - دامنه: `web-api`
 - نوع: `function`
 
-#### **createResultDetailPayload (`اختیاری`)**
+#### **createResultDetailPayload (`اختیاری`)** {#createresultdetailpayload-optional}
 
 این گزینه محتوای اعلان جزئیات نتایج آزمون را سفارشی می‌کند.
 
 - دامنه: `web-api`
 - نوع: `function`
 
-### مشترک
+### مشترک {#common}
 
-#### **title (`اختیاری`)**
+#### **title (`اختیاری`)** {#title-optional}
 
 این گزینه را به عنوان عنوان آزمون تنظیم کنید.
 
 - دامنه: `webhook`, `web-api`
 - نوع: `string`
 
-#### **resultsUrl (`اختیاری`)**
+#### **resultsUrl (`اختیاری`)** {#resultsurl-optional}
 
 یک لینک به نتایج آزمون فراهم کنید. این یک لینک قابل کلیک در اعلان است.
 
 - دامنه: `webhook`, `web-api`
 - نوع: `string`
 
-#### **notifyTestStartMessage (`اختیاری`)**
+#### **notifyTestStartMessage (`اختیاری`)** {#notifyteststartmessage-optional}
 
 این گزینه را روی true تنظیم کنید تا اعلان‌های شروع آزمون ارسال شوند.
 
@@ -203,7 +203,7 @@ _(اگر فیلتری وجود نداشته باشد (آرایه خالی یا �
 - نوع: `boolean`
 - پیش‌فرض: `true`
 
-#### **notifyFailedCase (`اختیاری`)**
+#### **notifyFailedCase (`اختیاری`)** {#notifyfailedcase-optional}
 
 این گزینه را روی true تنظیم کنید تا موارد شکست خورده در نتایج آزمون گزارش شده به اسلک پیوست شوند.
 
@@ -211,7 +211,7 @@ _(اگر فیلتری وجود نداشته باشد (آرایه خالی یا �
 - نوع: `boolean`
 - پیش‌فرض: `true`
 
-#### **notifyTestFinishMessage (`اختیاری`)**
+#### **notifyTestFinishMessage (`اختیاری`)** {#notifytestfinishmessage-optional}
 
 این گزینه را روی true تنظیم کنید تا اعلان‌های پایان آزمون ارسال شوند.
 
@@ -219,7 +219,7 @@ _(اگر فیلتری وجود نداشته باشد (آرایه خالی یا �
 - نوع: `boolean`
 - پیش‌فرض: `true`
 
-#### **useScenarioBasedStateCounts (`اختیاری`) - فقط Cucumber**
+#### **useScenarioBasedStateCounts (`اختیاری`) - فقط Cucumber** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 این گزینه را روی true تنظیم کنید تا شمارش وضعیت از آزمون (مراحل) پایه به سناریو محور تغییر کند. (فقط Cucumber)
 
@@ -227,7 +227,7 @@ _(اگر فیلتری وجود نداشته باشد (آرایه خالی یا �
 - نوع: `boolean`
 - پیش‌فرض: `false`
 
-#### **emojiSymbols (`اختیاری`)**
+#### **emojiSymbols (`اختیاری`)** {#emojisymbols-optional}
 
 این گزینه مجموعه ایموجی تنظیم شده به صورت پیش‌فرض را تغییر می‌دهد.
 
@@ -242,33 +242,33 @@ _(اگر فیلتری وجود نداشته باشد (آرایه خالی یا �
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`اختیاری`)**
+#### **createStartPayload (`اختیاری`)** {#createstartpayload-optional}
 
 این گزینه محتوای اعلان در شروع آزمون را سفارشی می‌کند.
 
 - دامنه: `webhook`, `web-api`
 - نوع: `function`
 
-#### **createFailedTestPayload (`اختیاری`)**
+#### **createFailedTestPayload (`اختیاری`)** {#createfailedtestpayload-optional}
 
 این گزینه محتوای اعلان در شکست آزمون را سفارشی می‌کند.
 
 - دامنه: `webhook`, `web-api`
 - نوع: `function`
 
-#### **createResultPayload (`اختیاری`)**
+#### **createResultPayload (`اختیاری`)** {#createresultpayload-optional}
 
 این گزینه محتوای اعلان نتایج آزمون را سفارشی می‌کند.
 
 - دامنه: `webhook`, `web-api`
 - نوع: `function`
 
-## استفاده از Incoming Webhook
+## استفاده از Incoming Webhook {#use-the-incoming-webhook}
 
 اگر از webhook استفاده می‌کنید، نمی‌توانید از قابلیت‌های thread و upload استفاده کنید.  
 بنابراین، توابع مرتبط با `upload` و `thread` در دسترس نیستند.
 
-### مثال پیکربندی
+### مثال پیکربندی {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -330,12 +330,12 @@ export.config = {
 };
 ```
 
-## استفاده از Web API
+## استفاده از Web API {#use-the-web-api}
 
 برای استفاده از API، به دامنه‌هایی مانند موارد زیر نیاز دارید.  
 [`chat:write`](https://api.slack.com/scopes/chat:write)، [`files:write`](https://api.slack.com/scopes/files:write). [برای جزئیات بیشتر به اینجا مراجعه کنید](https://api.slack.com/legacy/oauth-scopes).  
 
-### مثال پیکربندی
+### مثال پیکربندی {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -421,9 +421,9 @@ export.config = {
 };
 ```
 
-## API های پشتیبانی شده
+## API های پشتیبانی شده {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **نوع**: `() => string | undefined`
 
@@ -446,7 +446,7 @@ describe('Get the resultsUrl value', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **نوع**: `(url: string) => void`
 
@@ -469,7 +469,7 @@ describe('Set the resultsUrl value', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **نوع**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -493,7 +493,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **نوع**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -522,7 +522,7 @@ describe('Post Function Test', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **نوع**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -559,7 +559,7 @@ describe('Upload Function Test', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **نوع**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -588,7 +588,7 @@ describe('Sand Function Test', function () {
 });
 ```
 
-## افزودن اسکرین‌شات
+## افزودن اسکرین‌شات {#add-screenshot}
 
 اگر می‌خواهید یک اسکرین‌شات را به عنوان یک رشته به اعلان آزمون شکست خورده اضافه کنید، تابع `uploadFailedTestScreenshot` را پس از گرفتن اسکرین‌شات اضافه کنید.
 
@@ -604,9 +604,9 @@ export.config = {
 }
 ```
 
-## مشکلات شناخته شده
+## مشکلات شناخته شده {#known-issues}
 
-### ناهمگام
+### ناهمگام {#unsynced}
 
 اگر خطای زیر رخ می‌دهد، `reporterSyncInterval`، `reporterSyncTimeout` را در `wdio.conf.js` تنظیم کنید.
 
@@ -625,7 +625,7 @@ export.config = {
 }
 ```
 
-### گزینه جاسمین - expectationResultHandler
+### گزینه جاسمین - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 افزودن تابع uploadFailedTestScreenshot در اینجا نیز کار نمی‌کند.  
 این به این دلیل است که تابع پس از هر آزمون کار می‌کند، بنابراین آزمون فعلی ناشناخته است.

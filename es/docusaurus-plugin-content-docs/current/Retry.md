@@ -6,7 +6,7 @@ description: "Reintenta pruebas inestables en Mocha, Jasmine o Cucumber, vuelve 
 
 Puedes volver a ejecutar con el testrunner de WebdriverIO ciertas pruebas que resultan ser inestables debido a cosas como una red poco fiable o condiciones de carrera. (Sin embargo, ¡no se recomienda simplemente aumentar la tasa de reejecución si las pruebas se vuelven inestables!)
 
-## Volver a ejecutar suites en Mocha
+## Volver a ejecutar suites en Mocha {#rerun-suites-in-mocha}
 
 Desde la versión 3 de Mocha, puedes volver a ejecutar suites de pruebas completas (todo lo que está dentro de un bloque `describe`). Si usas Mocha, deberías preferir este mecanismo de reintento en lugar de la implementación de WebdriverIO, que solo te permite volver a ejecutar ciertos bloques de prueba (todo lo que está dentro de un bloque `it`). Para usar el método `this.retries()`, el bloque de suite `describe` debe usar una función no enlazada `function(){}` en lugar de una función flecha `() => {}`, como se describe en la [documentación de Mocha](https://mochajs.org/#arrow-functions). Con Mocha también puedes establecer un número de reintentos para todos los specs usando `mochaOpts.retries` en tu `wdio.conf.js`.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Volver a ejecutar pruebas individuales en Jasmine o Mocha
+## Volver a ejecutar pruebas individuales en Jasmine o Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 Para volver a ejecutar un bloque de prueba determinado, simplemente puedes indicar el número de reejecuciones como último parámetro después de la función del bloque de prueba:
 
@@ -109,13 +109,13 @@ Este mecanismo de reintento solo permite reintentar hooks o bloques de prueba in
 
 Con Mocha, todos los intentos de una prueba o hook comparten su timeout: Mocha inicia el temporizador una sola vez y hace fallar la prueba cuando todos los intentos juntos tardan más que el timeout. Por lo tanto, este mecanismo reintenta una prueba o hook que falla (por ejemplo, una aserción o un comando fallido), pero no uno que alcanza su timeout, porque un intento posterior no podría terminar a tiempo. El error de timeout de una prueba o hook con reintentos de WebdriverIO indica el intento que agotó el tiempo, por ejemplo `(WDIO attempt 2/3)`. Para pruebas que pueden agotar el tiempo, usa los [reintentos de Mocha](https://mochajs.org/#retry-tests) (`this.retries()`): Mocha ejecuta cada intento de nuevo con un timeout completo.
 
-## Reejecución en Cucumber
+## Reejecución en Cucumber {#rerunning-in-cucumber}
 
-### Volver a ejecutar suites completas en Cucumber
+### Volver a ejecutar suites completas en Cucumber {#rerun-full-suites-in-cucumber}
 
 Para cucumber >=6 puedes proporcionar la opción de configuración [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) junto con un parámetro opcional `retryTagFilter` para que todos o algunos de tus escenarios fallidos obtengan reintentos adicionales hasta que tengan éxito.
 
-### Volver a ejecutar definiciones de pasos en Cucumber
+### Volver a ejecutar definiciones de pasos en Cucumber {#rerun-step-definitions-in-cucumber}
 
 Para definir una tasa de reejecución para ciertas definiciones de pasos, simplemente aplícales una opción de reintento, así:
 
@@ -133,7 +133,7 @@ export default function () {
 
 Las reejecuciones solo pueden definirse en tu archivo de definiciones de pasos, nunca en tu archivo feature.
 
-## Añadir reintentos por archivo spec
+## Añadir reintentos por archivo spec {#add-retries-on-a-per-specfile-basis}
 
 Anteriormente, solo estaban disponibles los reintentos a nivel de prueba y de suite, que son suficientes en la mayoría de los casos.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Ejecutar una prueba específica varias veces
+## Ejecutar una prueba específica varias veces {#run-a-specific-test-multiple-times}
 
 Esto ayuda a evitar que se introduzcan pruebas inestables en una base de código. Al añadir la opción de cli `--repeat`, se ejecutarán los specs o suites especificados N veces. Al usar este flag de cli, también se debe especificar el flag `--spec` o `--suite`.
 

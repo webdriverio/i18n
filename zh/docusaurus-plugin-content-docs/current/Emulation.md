@@ -23,7 +23,7 @@ description: "使用 emulate 命令模拟地理位置、媒体特性、用户代
 
 `emulate` 会返回一个用于清除该作用域的函数。[`browser.restore()`](/docs/api/browser/restore) 会清除所有活动的作用域，或清除你所列出的作用域。
 
-## 地理位置
+## 地理位置 {#geolocation}
 
 将浏览器地理位置更改为特定区域，例如：
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## 配色方案及其他媒体特性
+## 配色方案及其他媒体特性 {#color-scheme-and-other-media-features}
 
 更改 `prefers-color-scheme` 媒体特性：
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` 是另一个不同的命令。它设置的是强制颜色主题（`'light'` 或 `'dark'`），而不是 `forced-colors` 媒体特性。该媒体特性仍通过 `media` 以 `forcedColors: 'none' | 'active'` 的形式设置。
 
-## 用户代理
+## 用户代理 {#user-agent}
 
 通过以下方式更改浏览器的用户代理：
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 这是浏览器自身的用户代理覆盖，而不是修补 `navigator.userAgent` 属性。浏览器厂商正在逐步弃用用户代理。
 
-## 在线状态
+## 在线状态 {#online-state}
 
 让浏览上下文进入离线状态：
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` 会发送带有 `{ type: 'offline' }` 的 `emulation.setNetworkConditions`。Fetch、WebSocket 和 WebTransport 都会失败，[`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) 也会随之变化。传入 `true` 或恢复该作用域会清除此条件。吞吐量和延迟仍由 [`throttleNetwork`](/docs/api/browser/throttleNetwork) 控制。BiDi 网络条件仅支持离线。
 
-## 区域设置、时区和触摸
+## 区域设置、时区和触摸 {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` 是一个 BCP 47 标签。`timezone` 是 IANA 名称或诸如 `+02:00` 的偏移量。`touch` 即 `maxTouchPoints`，必须是 `>= 1` 的整数。恢复 `touch` 会清除该覆盖，它无法设置为 `0`。
 
-## 屏幕、方向和布局
+## 屏幕、方向和布局 {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` 只接受 `true`。规范中的取值为 `true | null`，因此不存在 `false`，恢复即可将其清除。`textLayout` 只接受 `'mobile'`。`scripting` 只能被禁用，规范无法强制启用脚本。`scrollbar` 为 `'classic'` 或 `'overlay'`。
 
-## 时钟
+## 时钟 {#clock}
 
 你可以使用 [`emulate`](/docs/emulation) 命令修改浏览器的系统时钟。它会覆盖与时间相关的原生全局函数，使其可以通过 `clock.tick()` 或返回的时钟对象进行同步控制。可控制的内容包括：
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 时钟从 Unix 纪元（时间戳为 0）开始。这意味着，如果你没有向 `emulate` 命令传入任何其他选项，那么在应用程序中实例化新的 Date 时，其时间将是 1970 年 1 月 1 日。
 
-##### 示例
+##### 示例 {#example}
 
 调用 `browser.emulate('clock', { ... })` 时，它会立即覆盖当前页面以及后续所有页面的全局函数，例如：
 
@@ -193,7 +193,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## 设备
+## 设备 {#device}
 
 `emulate` 命令还支持模拟特定的移动设备或桌面设备。由于桌面浏览器引擎与移动端引擎不同，这绝不应被用于移动端测试。只有当你的应用程序针对较小的视口尺寸提供特定行为时，才应使用此功能。
 

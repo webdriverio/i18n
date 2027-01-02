@@ -13,7 +13,7 @@ DevTools funziona automaticamente con Mocha, Jasmine e Cucumber senza richiedere
 
 La stessa interfaccia di debug, la riesecuzione dei test e le funzionalità di visualizzazione funzionano in modo coerente con tutti i framework.
 
-## Configurazione
+## Configurazione {#configuration}
 
 ```js
 // wdio.conf.js

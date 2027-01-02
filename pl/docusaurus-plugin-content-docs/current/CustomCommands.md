@@ -6,9 +6,9 @@ description: "Dodawaj własne polecenia przeglądarki i elementów za pomocą ad
 
 Jeśli chcesz rozszerzyć instancję `browser` o własny zestaw poleceń, do Twojej dyspozycji jest metoda przeglądarki `addCommand`. Możesz pisać swoje polecenie w sposób asynchroniczny, tak samo jak w swoich specyfikacjach.
 
-## Parametry
+## Parametry {#parameters}
 
-### Nazwa polecenia
+### Nazwa polecenia {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ Nazwa, która definiuje polecenie i zostanie dołączona do zakresu przeglądark
 
 </Option>
 
-### Funkcja niestandardowa
+### Funkcja niestandardowa {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ Funkcja, która jest wykonywana po wywołaniu polecenia. Zakres `this` to [`Webd
 
 </Option>
 
-### Opcje
+### Opcje {#options}
 
 Obiekt z opcjami konfiguracyjnymi modyfikującymi zachowanie niestandardowego polecenia
 
-#### Zakres docelowy
+#### Zakres docelowy {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ Flaga dołączająca polecenie do każdego kontekstu przeglądania: kart, okien 
 
 </Option>
 
-#### Wyłączenie implicitWait
+#### Wyłączenie implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ Flaga decydująca, czy niejawnie czekać na istnienie elementu przed wywołaniem
 
 </Option>
 
-## Przykłady
+## Przykłady {#examples}
 
 Ten przykład pokazuje, jak dodać nowe polecenie, które zwraca bieżący URL i tytuł jako jeden wynik. Zakresem (`this`) jest obiekt [`WebdriverIO.Browser`](/docs/api/browser).
 
@@ -131,7 +131,7 @@ Uważaj, aby nie przeciążyć zakresu `browser` zbyt dużą liczbą niestandard
 
 Zalecamy definiowanie niestandardowej logiki w [obiektach stron](pageobjects), dzięki czemu są one powiązane z konkretną stroną.
 
-### Konteksty przeglądania
+### Konteksty przeglądania {#browsing-contexts}
 
 W sesji WebDriver BiDi karta, okno i ramka są każde z osobna obiektem `WebdriverIO.BrowsingContext`. Ustaw `attachToBrowsingContext` na `true`, aby dodać polecenie do nich wszystkich. Zakresem (`this`) jest kontekst, na którym wywołano polecenie, a `this.browser` to przeglądarka, do której on należy:
 
@@ -152,7 +152,7 @@ Polecenie jest dostępne w kontekstach, które już istnieją, oraz w każdym ko
 
 Wywołanie `addCommand` i `overwriteCommand` na samym kontekście przeglądania rzuca wyjątek. Zarejestruj polecenie w przeglądarce.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 `addCommand` działa w podobny sposób dla multi-remote, z tą różnicą, że nowe polecenie zostanie przekazane do instancji podrzędnych. Musisz zachować ostrożność przy używaniu obiektu `this`, ponieważ `browser` w trybie multi-remote i jego instancje podrzędne mają różne `this`.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## Rozszerzanie definicji typów
+## Rozszerzanie definicji typów {#extend-type-definitions}
 
 W TypeScript rozszerzanie interfejsów WebdriverIO jest łatwe. Dodaj typy do swoich niestandardowych poleceń w następujący sposób:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## Integracja bibliotek zewnętrznych
+## Integracja bibliotek zewnętrznych {#integrate-3rd-party-libraries}
 
 Jeśli używasz zewnętrznych bibliotek (np. do wykonywania zapytań do bazy danych), które obsługują obietnice (promises), dobrym sposobem na ich integrację jest opakowanie wybranych metod API w niestandardowe polecenie.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **Uwaga:** Wynikiem Twojego niestandardowego polecenia jest wynik zwracanej przez Ciebie obietnicy.
 
-## Nadpisywanie poleceń
+## Nadpisywanie poleceń {#overwriting-commands}
 
 Możesz także nadpisywać natywne polecenia za pomocą `overwriteCommand`.
 
@@ -326,7 +326,7 @@ Nie jest to zalecane, ponieważ może prowadzić do nieprzewidywalnego zachowani
 
 Ogólne podejście jest podobne do `addCommand`, jedyna różnica polega na tym, że pierwszym argumentem funkcji polecenia jest oryginalna funkcja, którą zamierzasz nadpisać. Zobacz kilka przykładów poniżej.
 
-### Nadpisywanie poleceń przeglądarki
+### Nadpisywanie poleceń przeglądarki {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Nadpisywanie poleceń elementów
+### Nadpisywanie poleceń elementów {#overwriting-element-commands}
 
 Nadpisywanie poleceń na poziomie elementu wygląda prawie tak samo. Ustaw `attachToElement` na `true`:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Nadpisywanie poleceń kontekstów przeglądania
+### Nadpisywanie poleceń kontekstów przeglądania {#overwriting-browsing-context-commands}
 
 Ustaw `attachToBrowsingContext` na `true`, aby nadpisać wbudowane lub niestandardowe polecenie każdej karty, okna i ramki. Oryginalne polecenie jest powiązane z kontekstem, na którym zostało wywołane:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## Dodawanie kolejnych poleceń WebDriver
+## Dodawanie kolejnych poleceń WebDriver {#add-more-webdriver-commands}
 
 Jeśli używasz protokołu WebDriver i uruchamiasz testy na platformie obsługującej dodatkowe polecenia, które nie są zdefiniowane w żadnej z definicji protokołów w [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), możesz dodać je ręcznie za pomocą interfejsu `addCommand`. Pakiet `webdriver` oferuje wrapper poleceń, który pozwala rejestrować te nowe endpointy w taki sam sposób jak inne polecenia, zapewniając takie same sprawdzanie parametrów i obsługę błędów. Aby zarejestrować nowy endpoint, zaimportuj wrapper poleceń i zarejestruj za jego pomocą nowe polecenie w następujący sposób:
 

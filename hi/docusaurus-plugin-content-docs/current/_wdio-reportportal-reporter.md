@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > एक WebdriverIO रिपोर्टर प्लगइन जो परिणामों को रिपोर्ट पोर्टल([http://reportportal.io/](http://reportportal.io/)) पर रिपोर्ट करता है।
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 सबसे आसान तरीका है `wdio-reportportal-reporter` और `wdio-reportportal-service` को अपने `package.json` में devDependency के रूप में रखना।
 
@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 `WebdriverIO` को कैसे इंस्टॉल करें, इस पर निर्देश [यहां](https://webdriver.io/docs/gettingstarted.html) पाए जा सकते हैं।
 
-## कॉन्फिगरेशन
+## कॉन्फिगरेशन {#configuration}
 
 अपनी wdio.conf.js फ़ाइल में आउटपुट निर्देशिका को कॉन्फ़िगर करें:
 
@@ -91,7 +91,7 @@ Api मेथड्स का उपयोग इस प्रकार कि�
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### मेथड्स का विवरण
+### मेथड्स का विवरण {#methods-description}
 
 * `reporter.addAttribute({key, value})` – वर्तमान टेस्ट में एक एट्रिब्यूट जोड़ें।
   * `key` (*string*, वैकल्पिक) - एट्रिब्यूट की। यह गैर-रिक्त स्ट्रिंग होनी चाहिए।
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## रिपोर्ट पोर्टल UI लॉन्च पेज का लिंक प्राप्त करना
+## रिपोर्ट पोर्टल UI लॉन्च पेज का लिंक प्राप्त करना {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## मौजूदा लॉन्च में टेस्ट रिपोर्ट करना
+## मौजूदा लॉन्च में टेस्ट रिपोर्ट करना {#reporting-test-to-existing-launch}
 
 यदि आप टेस्ट को मौजूदा सक्रिय लॉन्च में रिपोर्ट करना चाहते हैं तो आप इसे पर्यावरण चर `REPORT_PORTAL_LAUNCH_ID` के माध्यम से रिपोर्टर को पास कर सकते हैं
 आप ऐसे लॉन्च को शुरू करने के साथ-साथ समाप्त करने के लिए भी जिम्मेदार हैं।
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## लाइसेंस
+## लाइसेंस {#license}
 
 यह प्रोजेक्ट MIT लाइसेंस के तहत लाइसेंस प्राप्त है - विवरण के लिए [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) फ़ाइल देखें

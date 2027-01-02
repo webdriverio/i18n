@@ -12,17 +12,17 @@ description: "कैपेबिलिटीज़ परिभाषित क�
 
 :::
 
-## कस्टम कैपेबिलिटीज़
+## कस्टम कैपेबिलिटीज़ {#custom-capabilities}
 
 हालांकि निश्चित रूप से परिभाषित कैपेबिलिटीज़ की संख्या बहुत कम है, कोई भी ऐसी कस्टम कैपेबिलिटीज़ प्रदान और स्वीकार कर सकता है जो ऑटोमेशन ड्राइवर या रिमोट इंटरफ़ेस के लिए विशिष्ट हों:
 
-### ब्राउज़र विशिष्ट कैपेबिलिटी एक्सटेंशन
+### ब्राउज़र विशिष्ट कैपेबिलिटी एक्सटेंशन {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: [Chromedriver](https://chromedriver.chromium.org/capabilities) एक्सटेंशन, केवल Chrome में टेस्टिंग के लिए लागू
 - `moz:firefoxOptions`: [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html) एक्सटेंशन, केवल Firefox में टेस्टिंग के लिए लागू
 - `ms:edgeOptions`: Chromium Edge की टेस्टिंग के लिए EdgeDriver का उपयोग करते समय एनवायरनमेंट निर्दिष्ट करने के लिए [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options)
 
-### क्लाउड वेंडर कैपेबिलिटी एक्सटेंशन
+### क्लाउड वेंडर कैपेबिलिटी एक्सटेंशन {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ description: "कैपेबिलिटीज़ परिभाषित क�
 - `LT:Options`: [TestMu AI (पहले LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - और भी बहुत कुछ...
 
-### ऑटोमेशन इंजन कैपेबिलिटी एक्सटेंशन
+### ऑटोमेशन इंजन कैपेबिलिटी एक्सटेंशन {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - और भी बहुत कुछ...
 
-### ब्राउज़र ड्राइवर विकल्पों को प्रबंधित करने के लिए WebdriverIO कैपेबिलिटीज़
+### ब्राउज़र ड्राइवर विकल्पों को प्रबंधित करने के लिए WebdriverIO कैपेबिलिटीज़ {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO आपके लिए ब्राउज़र ड्राइवर को इंस्टॉल करने और चलाने का प्रबंधन करता है। WebdriverIO एक कस्टम कैपेबिलिटी का उपयोग करता है जो आपको ड्राइवर में पैरामीटर पास करने की अनुमति देती है।
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Chromedriver को शुरू करते समय उसमें पास किए जाने वाले विशिष्ट विकल्प।
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Geckodriver को शुरू करते समय उसमें पास किए जाने वाले विशिष्ट विकल्प। उदाहरण के लिए, `profileRoot` वह फ़ोल्डर है जिसमें Geckodriver अस्थायी Firefox प्रोफ़ाइल बनाता है। GitHub Actions में Windows पर, WebdriverIO इसे `RUNNER_TEMP` पर सेट करता है; देखें [Windows रनर्स पर Firefox](githubactions#firefox-on-windows-runners)।
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Edgedriver को शुरू करते समय उसमें पास किए जाने वाले विशिष्ट विकल्प।
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Safari को शुरू करते समय उसमें पास किए जाने वाले विशिष्ट विकल्प।
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ Safari को शुरू करते समय उसमें पास क�
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ Safari को शुरू करते समय उसमें पास क�
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ Safari को शुरू करते समय उसमें पास क�
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ Appium (UiAutomator2 ड्राइवर) के माध्यम से And
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome और Edge 137 से 156 तक हर बड़े BiDi संदे�
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Chrome और Edge 137 से 156 तक हर बड़े BiDi संदे�
 
 </Option>
 
-#### Playwright के Chromium का उपयोग करें
+#### Playwright के Chromium का उपयोग करें {#use-playwrights-chromium}
 
 `playwright-core` इंस्टॉल होने और उसका ब्राउज़र डाउनलोड होने (`npx playwright-core install chromium`) के बाद, Chrome बाइनरी को उस Chromium की ओर इंगित करें जिसे Playwright ने इंस्टॉल किया है:
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 Windows पर, WebdriverIO इस बाइनरी का संस्करण नहीं पढ़ सकता, इसलिए यदि आपके पास इंस्टॉल किया हुआ Chrome है तो यह उसके लिए Chromedriver चुनता है, अन्यथा नवीनतम स्थिर संस्करण। मेल खाने वाला Chromedriver प्राप्त करने के लिए `browserVersion` को उस संस्करण पर सेट करें जो `npx playwright-core install --dry-run chromium` प्रिंट करता है, जैसे `browserVersion: '160.0.8195.19'`।
 
-#### सामान्य ड्राइवर विकल्प
+#### सामान्य ड्राइवर विकल्प {#common-driver-options}
 
 हालांकि सभी ड्राइवर कॉन्फ़िगरेशन के लिए अलग-अलग पैरामीटर प्रदान करते हैं, कुछ सामान्य पैरामीटर हैं जिन्हें WebdriverIO समझता है और आपके ड्राइवर या ब्राउज़र को सेट अप करने के लिए उपयोग करता है:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ Windows पर, WebdriverIO इस बाइनरी का संस्कर�
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ Windows पर, WebdriverIO इस बाइनरी का संस्कर�
 
 :::
 
-#### कस्टम ड्राइवर डाउनलोड होस्ट
+#### कस्टम ड्राइवर डाउनलोड होस्ट {#custom-driver-download-host}
 
 यदि सार्वजनिक ड्राइवर CDN आपके एनवायरनमेंट से पहुंच योग्य नहीं हैं, उदाहरण के लिए क्योंकि आप अपने टेस्ट किसी कॉर्पोरेट प्रॉक्सी के पीछे चलाते हैं या ड्राइवरों को किसी आंतरिक आर्टिफ़ैक्ट रजिस्ट्री में मिरर करते हैं, तो आप निम्नलिखित एनवायरनमेंट वेरिएबल्स का उपयोग करके डाउनलोड को किसी कस्टम होस्ट की ओर इंगित कर सकते हैं:
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### ब्राउज़र विशिष्ट ड्राइवर विकल्प
+#### ब्राउज़र विशिष्ट ड्राइवर विकल्प {#browser-specific-driver-options}
 
 ड्राइवर तक विकल्प पहुंचाने के लिए आप निम्नलिखित कस्टम कैपेबिलिटीज़ का उपयोग कर सकते हैं:
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-## विशिष्ट उपयोग के मामलों के लिए विशेष कैपेबिलिटीज़
+## विशिष्ट उपयोग के मामलों के लिए विशेष कैपेबिलिटीज़ {#special-capabilities-for-specific-use-cases}
 
 यह उदाहरणों की एक सूची है जो दिखाती है कि किसी निश्चित उपयोग के मामले को प्राप्त करने के लिए कौन-सी कैपेबिलिटीज़ लागू करने की आवश्यकता है।
 
-### ब्राउज़र को हेडलेस चलाएं
+### ब्राउज़र को हेडलेस चलाएं {#run-browser-headless}
 
 हेडलेस ब्राउज़र चलाने का अर्थ है बिना विंडो या UI के ब्राउज़र इंस्टेंस चलाना। इसका उपयोग ज़्यादातर CI/CD एनवायरनमेंट में किया जाता है जहां कोई डिस्प्ले उपयोग नहीं होता। ब्राउज़र को हेडलेस मोड में चलाने के लिए, निम्नलिखित कैपेबिलिटीज़ लागू करें:
 
@@ -409,7 +409,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-### विभिन्न ब्राउज़र चैनलों को ऑटोमेट करें
+### विभिन्न ब्राउज़र चैनलों को ऑटोमेट करें {#automate-different-browser-channels}
 
 यदि आप ऐसे ब्राउज़र संस्करण का परीक्षण करना चाहते हैं जो अभी तक स्थिर के रूप में जारी नहीं हुआ है, जैसे Chrome Canary, तो आप कैपेबिलिटीज़ सेट करके और उस ब्राउज़र की ओर इंगित करके ऐसा कर सकते हैं जिसे आप शुरू करना चाहते हैं, उदाहरण के लिए:
 
@@ -537,7 +537,7 @@ Safari पर टेस्टिंग करते समय, सुनिश�
 </TabItem>
 </Tabs>
 
-## कस्टम कैपेबिलिटीज़ का विस्तार करें
+## कस्टम कैपेबिलिटीज़ का विस्तार करें {#extend-custom-capabilities}
 
 यदि आप अपनी स्वयं की कैपेबिलिटीज़ का सेट परिभाषित करना चाहते हैं, उदाहरण के लिए उस विशिष्ट कैपेबिलिटी के टेस्ट में उपयोग किए जाने वाले मनमाने डेटा को संग्रहीत करने के लिए, तो आप ऐसा इस प्रकार सेट करके कर सकते हैं:
 

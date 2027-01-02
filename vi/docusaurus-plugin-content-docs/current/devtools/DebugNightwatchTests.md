@@ -6,7 +6,7 @@ description: "Gỡ lỗi các bài kiểm thử Nightwatch.js mà không cần t
 
 Một bài kiểm thử Nightwatch thất bại cho bạn biết lệnh hoặc assertion nào bị lỗi, nhưng không cho biết trang trông như thế nào, yêu cầu nào thất bại hay console của trình duyệt hiển thị gì vào thời điểm đó. [WebdriverIO DevTools](/docs/devtools) ghi lại tất cả những thông tin đó cho mọi lệnh Nightwatch, chỉ với một mục trong cấu hình Nightwatch và không cần thay đổi các tệp kiểm thử của bạn. Dùng **live mode** để theo dõi một bài kiểm thử thất bại, kiểm tra từng bước và chạy lại nó trên máy của bạn, và dùng **trace mode** để lưu giữ một tệp có thể phát lại về các lần thất bại trong CI. Công cụ hoạt động với giao diện `describe`/`it` và giao diện exports-object của Nightwatch cũng như Cucumber, trên trình duyệt máy tính và di động cũng như trong các ứng dụng Appium. Một ứng dụng native không có trang hay console trình duyệt, nên trong trường hợp đó DevTools sẽ ghi lại ảnh chụp màn hình và cây phần tử của từng bước; xem [Kiểm thử trên thiết bị di động](/docs/devtools/mobile).
 
-## Thiết lập DevTools
+## Thiết lập DevTools {#set-up-devtools}
 
 Cài đặt adapter:
 
@@ -52,7 +52,7 @@ describe('login', function () {
 })
 ```
 
-## Gỡ lỗi một bài kiểm thử thất bại trên máy của bạn
+## Gỡ lỗi một bài kiểm thử thất bại trên máy của bạn {#debug-a-failing-test-on-your-machine}
 
 Chạy bài kiểm thử bị thất bại:
 
@@ -77,7 +77,7 @@ Bảng điều khiển DevTools mở ra trong một cửa sổ trình duyệt m�
 
 Các kiểm tra `browser.assert` và `browser.verify`, bao gồm cả các kiểm tra `.not`, là những hàng riêng mang theo giá trị mong đợi và giá trị thực tế.
 
-## Gỡ lỗi một bài kiểm thử vượt qua ở máy cục bộ nhưng thất bại trong CI
+## Gỡ lỗi một bài kiểm thử vượt qua ở máy cục bộ nhưng thất bại trong CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI không có màn hình để mở bảng điều khiển, vì vậy hãy ghi lại một trace thay thế. Chỉ chuyển sang trace mode trong CI:
 
@@ -134,7 +134,7 @@ npx show-trace test-results/
 
 Theo mặc định, các trace che giấu các trường mật khẩu cùng các header `Authorization`, `Cookie` và `Set-Cookie`. Hãy thêm tùy chọn [`secrets`](/docs/devtools/dashboard#secret-redaction) cho các giá trị khác, chẳng hạn như API token, trước khi bạn chia sẻ một trace.
 
-## Gỡ lỗi một bài kiểm thử không ổn định (flaky)
+## Gỡ lỗi một bài kiểm thử không ổn định (flaky) {#debug-a-flaky-test}
 
 Một bài kiểm thử flaky thất bại ở lần chạy này và vượt qua ở lần chạy tiếp theo. Hãy so sánh hai lần chạy thay vì đọc hai bản log song song.
 
@@ -142,11 +142,11 @@ Trên máy của bạn, di chuột qua hàng của bài kiểm thử thất bạ
 
 Trong CI, tùy chọn `--retries` của Nightwatch chạy lại một bài kiểm thử trong cùng phiên chạy mà không thông báo cho adapter, nên không thể giữ lại một trace chỉ vì bài kiểm thử cần chạy lại: một bài kiểm thử thất bại rồi sau đó vượt qua được tính là đã vượt qua. Để bắt được một bài kiểm thử flaky trong CI, hãy giữ lại mọi trace ở những lần chạy mà bạn đang truy tìm nó: bỏ `tracePolicy` đi, để trace mode giữ lại mọi thứ, như trong cấu hình CI đầu tiên ở trên.
 
-## Chuyển một lỗi cho coding agent
+## Chuyển một lỗi cho coding agent {#hand-a-failure-to-a-coding-agent}
 
 Mỗi trace đều chứa `transcript.md`, một bản tóm tắt dạng Markdown về các lệnh của bài kiểm thử cùng với selector, giá trị và lỗi của chúng. Hãy trỏ agent của bạn đến trace của bài kiểm thử thất bại và yêu cầu nó đọc `transcript.md` trước, hoặc nhấn **Copy** trên tab **Transcript** của trình phát để dán transcript cùng các lỗi thất bại vào một cuộc trò chuyện.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 **Tab Network trống.** Thêm `'goog:loggingPrefs': { performance: 'ALL' }` vào `desiredCapabilities` như được trình bày trong phần thiết lập. Để nhận các thông báo console và yêu cầu mạng ngay khi chúng xảy ra, hãy truyền thêm `bidi: true` vào `nightwatchDevtools()` cùng với `webSocketUrl: true` trong capabilities.
 
@@ -154,7 +154,7 @@ Mỗi trace đều chứa `transcript.md`, một bản tóm tắt dạng Markdow
 
 **Phiên chạy không kết thúc sau khi các bài kiểm thử hoàn tất.** Trong live mode, phiên chạy chờ bạn đóng cửa sổ bảng điều khiển. Nhấn Ctrl+C để kết thúc phiên chạy mà vẫn giữ cửa sổ mở, hoặc dùng trace mode trong CI.
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - [Nightwatch DevTools](/docs/devtools/nightwatch): mọi tùy chọn, thiết lập Cucumber, screencast và thu thập dữ liệu qua BiDi.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): nội dung của một trace và cách hoạt động của độ chi tiết (granularity) và chính sách lưu giữ (retention).

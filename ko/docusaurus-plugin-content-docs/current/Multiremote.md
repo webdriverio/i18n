@@ -19,7 +19,7 @@ MultiRemote는 모든 테스트를 병렬로 실행하기 위한 것이 _아닙�
 
 대부분의 멀티 리모트 명령은 결과 배열을 반환합니다. 첫 번째 결과는 capability 객체에서 가장 먼저 정의된 capability를, 두 번째 결과는 두 번째 capability를 나타내는 식입니다. `mock()`은 배열 대신 `MultiRemoteMock`을 반환합니다. [mock()이 반환하는 것](#what-mock-returns)을 참고하세요.
 
-## 독립 실행형 모드 사용하기
+## 독립 실행형 모드 사용하기 {#using-standalone-mode}
 
 다음은 __독립 실행형 모드__에서 멀티 리모트 인스턴스를 만드는 예시입니다:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## WDIO 테스트러너 사용하기
+## WDIO 테스트러너 사용하기 {#using-wdio-testrunner}
 
 WDIO 테스트러너에서 멀티 리모트를 사용하려면, `wdio.conf.js`에서 `capabilities` 객체를 (capability 목록 대신) 브라우저 이름을 키로 하는 객체로 정의하면 됩니다:
 
@@ -188,7 +188,7 @@ assert.true(
 
 MultiRemote를 사용하면 여러 브라우저가 병렬로 같은 작업을 수행하든, 서로 협력하여 다른 작업을 수행하든 간편하고 편리하게 제어할 수 있습니다.
 
-### `$`가 반환하는 것
+### `$`가 반환하는 것 {#what--returns}
 
 멀티 리모트 브라우저에서 `$`, `custom$`, `react$`는 하나의 `MultiRemoteElement`를 반환합니다. 멀티 리모트 요소에서는 `shadow$`, `nextElement`, `previousElement`, `parentElement`도 하나의 `MultiRemoteElement`를 반환합니다. 이 요소의 명령은 모든 인스턴스에서 실행되며, `getInstance`를 사용하면 특정 브라우저의 요소를 얻을 수 있습니다.
 
@@ -200,7 +200,7 @@ await button.click()                                  // 모든 브라우저에�
 await button.getInstance('myChromeBrowser').click()  // Chrome에서만 클릭
 ```
 
-### `$$`가 반환하는 것
+### `$$`가 반환하는 것 {#what--returns-1}
 
 멀티 리모트 브라우저에서 `$$`는 `MultiRemoteElementArray`를 반환합니다. 각 항목은 모든 인스턴스를 한 번에 다루는 `MultiRemoteElement`이며, 배열 자체는 일반 `ElementArray`와 동일한 정보를 담고 있습니다. `custom$$`, `react$$`, 그리고 멀티 리모트 요소에서의 `shadow$$`도 같은 종류의 목록을 반환합니다.
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // 순서와 관계없이 Chrome mock
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## browser 객체를 통해 문자열로 브라우저 인스턴스에 접근하기
+## browser 객체를 통해 문자열로 브라우저 인스턴스에 접근하기 {#accessing-browser-instances-using-strings-via-the-browser-object}
 전역 변수(예: `myChromeBrowser`, `myFirefoxBrowser`)를 통해 브라우저 인스턴스에 접근하는 것 외에도, `browser` 객체를 통해 `browser["myChromeBrowser"]` 또는 `browser["myFirefoxBrowser"]`와 같이 접근할 수도 있습니다. `browser.instances`를 통해 모든 인스턴스 목록을 얻을 수 있습니다. 이는 어느 브라우저에서든 수행할 수 있는 재사용 가능한 테스트 단계를 작성할 때 특히 유용합니다. 예:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## 어설션
+## 어설션 {#assertions}
 
 `expect` 매처는 멀티 리모트 브라우저, 요소 및 mock을 지원합니다. 기본적으로 모든 인스턴스가 기대값과 일치해야 합니다:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 지원되는 모든 매처와 필요한 설정은 [expect-webdriverio 멀티 리모트 가이드](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md)를 참고하세요.
 
-## 단일 인스턴스에 접근하기
+## 단일 인스턴스에 접근하기 {#accessing-one-instance}
 
 인스턴스 이름은 멀티 리모트 브라우저나 멀티 리모트 요소의 속성이 아닙니다. `browser.myChromeBrowser`와 `elem.myChromeDriver`는 설정되지 않습니다. `getInstance`로 세션을 요청하거나, `select`로 멀티 리모트 객체의 범위를 좁히세요:
 

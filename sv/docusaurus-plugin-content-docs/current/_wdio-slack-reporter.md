@@ -16,20 +16,20 @@ import TabItem from '@theme/TabItem';
 
 Rapportör från [WebdriverIO](https://webdriver.io/) som använder [Incoming webhook](https://api.slack.com/incoming-webhooks) och [Web API](https://api.slack.com/web) för att skicka resultat till [Slack](https://slack.com/).
 
-## 📢 Viktigt meddelande
+## 📢 Viktigt meddelande {#-important-notice}
 
-### Migrering till [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) på grund av [files.upload-utfasning](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay)
+### Migrering till [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) på grund av [files.upload-utfasning](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## Slack notifikation skärmbild
+## Slack notifikation skärmbild {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## WebdriverIO versionsstödpolicy
+## WebdriverIO versionsstödpolicy {#webdriverio-version-support-policy}
 
 > De WebdriverIO-versioner som stöds i detta projekt följer WebdriverIOs stödpolicy.
 > WebdriverIOs stödpolicy kan kontrolleras [här](https://webdriver.io/versions).
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att behålla `@moroo/wdio-slack-reporter` som en devDependency i din `package.json`.
 
@@ -57,7 +57,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här](https://webdriver.io/docs/gettingstarted.html).
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 För att använda rapportören behöver du lägga till slack i din reporters array i wdio.conf.js
 
@@ -81,22 +81,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## Konfigurationsalternativ
+## Konfigurationsalternativ {#configuration-options}
 
 Följande konfigurationsalternativ stöds.
 För att notifikationer ska skickas måste du ställa in `webhook` eller `web-api`.
 Om både `web-api` och `webhook` är inställda används `web-api`.
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`Obligatorisk`)**
+#### **webhook (`Obligatorisk`)** {#webhook-required}
 
 [**Incoming Webhook**](https://api.slack.com/incoming-webhooks) för Slack-kanalen till vilken notifikationer ska skickas. Om URL:en inte är konfigurerad kommer inga notifikationer att skickas.
 
 - Omfattning: `webhook`
 - Typ: `string`
 
-#### **username (`Valfri`)**
+#### **username (`Valfri`)** {#username-optional}
 
 Värdet på username kommer att visas i slack-notifikationen som den användare som skickade den.
 
@@ -104,7 +104,7 @@ Värdet på username kommer att visas i slack-notifikationen som den användare 
 - Typ: `string`
 - Standard: `"WebdriverIO Reporter"`
 
-#### **icon_url (`Valfri`)**
+#### **icon_url (`Valfri`)** {#icon_url-optional}
 
 URL:en för ikonen som ska visas i slack
 
@@ -115,9 +115,9 @@ URL:en för ikonen som ska visas i slack
 > [!TIP]
 > Förutom dessa kan alla alternativ som definieras i [Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook)-specifikationen också användas.
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`Obligatorisk`)**
+#### **token (`Obligatorisk`)** {#token-required}
 
 [**Web API**](https://api.slack.com/web) för Slack-kanalen till vilken notifikationer ska skickas. [En bot-användartoken](https://api.slack.com/legacy/oauth#bots) krävs. Bot-åtkomsttokens börjar alltid med `xoxb`.
 Bot-token kräver OAuth-omfattning av [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write).
@@ -126,7 +126,7 @@ Bot-token kräver OAuth-omfattning av [`chat:write`](https://api.slack.com/scope
 - Omfattning: `web-api`
 - Typ: `string`
 
-#### **channel (`Obligatorisk`)**
+#### **channel (`Obligatorisk`)** {#channel-required}
 
 Kanal, privat grupp eller IM-kanal att skicka meddelande till. Kan vara ett kodat ID eller ett namn. [Se nedan](https://api.slack.com/legacy/oauth-scopes) för mer detaljer.
 [_`"Hur man hittar kanal-ID" - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -137,7 +137,7 @@ Kanal, privat grupp eller IM-kanal att skicka meddelande till. Kan vara ett koda
 > [!TIP]
 > Förutom dessa kan alla alternativ som definieras i [Slack Web API](https://www.npmjs.com/package/@slack/web-api)-specifikationen också användas.
 
-#### **uploadScreenshotOfFailedCase (`Valfri`)**
+#### **uploadScreenshotOfFailedCase (`Valfri`)** {#uploadscreenshotoffailedcase-optional}
 
 Ställ in detta alternativ till true för att bifoga en skärmbild till det misslyckade fallet.
 
@@ -145,7 +145,7 @@ Ställ in detta alternativ till true för att bifoga en skärmbild till det miss
 - Typ: `boolean`
 - Standard: `true`
 
-#### **notifyDetailResultThread (`Valfri`)**
+#### **notifyDetailResultThread (`Valfri`)** {#notifydetailresultthread-optional}
 
 > Detta alternativ fungerar endast när alternativet notifyTestFinishMessage är true.
 
@@ -155,7 +155,7 @@ Ställ in detta alternativ till true om du vill lägga till tråd med detaljer o
 - Typ: `boolean`
 - Standard: `true`
 
-#### **filterForDetailResults (`Valfri`)**
+#### **filterForDetailResults (`Valfri`)** {#filterfordetailresults-optional}
 
 > Detta alternativ fungerar endast när alternativet notifyDetailResultThread är true.
 
@@ -167,37 +167,37 @@ _(Om det inte finns några filter (arrayen är tom eller odefinierad) tillämpas
 - Typ: `array (passed | failed | pending | skipped)`
 - Standard: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`Valfri`)**
+#### **createScreenshotPayload (`Valfri`)** {#createscreenshotpayload-optional}
 
 Detta alternativ anpassar nyttolasten som laddas upp av skärmbilden för testmisslyckandet.
 
 - Omfattning: `web-api`
 - Typ: `function`
 
-#### **createResultDetailPayload (`Valfri`)**
+#### **createResultDetailPayload (`Valfri`)** {#createresultdetailpayload-optional}
 
 Detta alternativ anpassar nyttolasten som notifierar om de detaljerade resultaten av testet.
 
 - Omfattning: `web-api`
 - Typ: `function`
 
-### Gemensamt
+### Gemensamt {#common}
 
-#### **title (`Valfri`)**
+#### **title (`Valfri`)** {#title-optional}
 
 Ställ in detta alternativ till testtiteln.
 
 - Omfattning: `webhook`, `web-api`
 - Typ: `string`
 
-#### **resultsUrl (`Valfri`)**
+#### **resultsUrl (`Valfri`)** {#resultsurl-optional}
 
 Tillhandahåll en länk till testresultaten. Det är en klickbar länk i notifikationen.
 
 - Omfattning: `webhook`, `web-api`
 - Typ: `string`
 
-#### **notifyTestStartMessage (`Valfri`)**
+#### **notifyTestStartMessage (`Valfri`)** {#notifyteststartmessage-optional}
 
 Ställ in detta alternativ till true för att skicka notifikationer vid teststart.
 
@@ -205,7 +205,7 @@ Ställ in detta alternativ till true för att skicka notifikationer vid teststar
 - Typ: `boolean`
 - Standard: `true`
 
-#### **notifyFailedCase (`Valfri`)**
+#### **notifyFailedCase (`Valfri`)** {#notifyfailedcase-optional}
 
 Ställ in detta alternativ till true för att bifoga misslyckade fall i testresultaten som rapporteras till Slack.
 
@@ -213,7 +213,7 @@ Ställ in detta alternativ till true för att bifoga misslyckade fall i testresu
 - Typ: `boolean`
 - Standard: `true`
 
-#### **notifyTestFinishMessage (`Valfri`)**
+#### **notifyTestFinishMessage (`Valfri`)** {#notifytestfinishmessage-optional}
 
 Ställ in detta alternativ till true för att skicka notifikationer när testet är avslutat.
 
@@ -221,7 +221,7 @@ Ställ in detta alternativ till true för att skicka notifikationer när testet 
 - Typ: `boolean`
 - Standard: `true`
 
-#### **useScenarioBasedStateCounts (`Valfri`) - Endast Cucumber**
+#### **useScenarioBasedStateCounts (`Valfri`) - Endast Cucumber** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 Ställ in detta alternativ till true för att ändra tillståndsräkningen från test (steg) baserad till scenariobaserad. (Endast Cucumber)
 
@@ -229,7 +229,7 @@ Ställ in detta alternativ till true för att ändra tillståndsräkningen från
 - Typ: `boolean`
 - Standard: `false`
 
-#### **emojiSymbols (`Valfri`)**
+#### **emojiSymbols (`Valfri`)** {#emojisymbols-optional}
 
 Detta alternativ ändrar emoji-uppsättningen som är standard.
 
@@ -244,33 +244,33 @@ Detta alternativ ändrar emoji-uppsättningen som är standard.
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`Valfri`)**
+#### **createStartPayload (`Valfri`)** {#createstartpayload-optional}
 
 Detta alternativ anpassar nyttolasten som notifieras vid testets start.
 
 - Omfattning: `webhook`, `web-api`
 - Typ: `function`
 
-#### **createFailedTestPayload (`Valfri`)**
+#### **createFailedTestPayload (`Valfri`)** {#createfailedtestpayload-optional}
 
 Detta alternativ anpassar nyttolasten som notifieras vid testets misslyckande.
 
 - Omfattning: `webhook`, `web-api`
 - Typ: `function`
 
-#### **createResultPayload (`Valfri`)**
+#### **createResultPayload (`Valfri`)** {#createresultpayload-optional}
 
 Detta alternativ anpassar nyttolasten som notifierar om testets resultat.
 
 - Omfattning: `webhook`, `web-api`
 - Typ: `function`
 
-## Använd Incoming Webhook
+## Använd Incoming Webhook {#use-the-incoming-webhook}
 
 Om du använder webhook kan du inte ha trådar och uppladdningar.  
 Därför är funktioner relaterade till `upload` och `thread` inte tillgängliga.
 
-### Konfigurationsexempel
+### Konfigurationsexempel {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -332,12 +332,12 @@ export.config = {
 };
 ```
 
-## Använd Web API
+## Använd Web API {#use-the-web-api}
 
 För att använda API:et behöver du omfattningar som den nedan.  
 [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write). [Se nedan](https://api.slack.com/legacy/oauth-scopes) för mer detaljer.  
 
-### Konfigurationsexempel
+### Konfigurationsexempel {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -423,9 +423,9 @@ export.config = {
 };
 ```
 
-## Stödda API
+## Stödda API {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **typ**: `() => string | undefined`
 
@@ -448,7 +448,7 @@ describe('Hämta resultsUrl-värdet', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **typ**: `(url: string) => void`
 
@@ -471,7 +471,7 @@ describe('Ställ in resultsUrl-värdet', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **typ**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -495,7 +495,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **typ**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -524,7 +524,7 @@ describe('Post funktionstest', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **typ**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -561,7 +561,7 @@ describe('Upload-funktionstest', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **typ**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -590,7 +590,7 @@ describe('Send-funktionstest', function () {
 });
 ```
 
-## Lägg till skärmbild
+## Lägg till skärmbild {#add-screenshot}
 
 Om du vill lägga till en skärmbild som en tråd till notifikationen om misslyckat test, använd funktionen `uploadFailedTestScreenshot` efter att ha tagit skärmbilden.
 
@@ -606,9 +606,9 @@ export.config = {
 }
 ```
 
-## Kända problem
+## Kända problem {#known-issues}
 
-### Osynkroniserad
+### Osynkroniserad {#unsynced}
 
 Om följande fel uppstår, ställ in `reporterSyncInterval`, `reporterSyncTimeout` i `wdio.conf.js`.
 
@@ -627,7 +627,7 @@ export.config = {
 }
 ```
 
-### Jasmine-alternativ - expectationResultHandler
+### Jasmine-alternativ - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 Att lägga till funktionen uploadFailedTestScreenshot här fungerar inte heller.  
 Detta beror på att funktionen fungerar efter varje test, så det aktuella testet är okänt.

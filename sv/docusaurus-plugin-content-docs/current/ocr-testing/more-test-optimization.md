@@ -61,7 +61,7 @@ Execution of 1 workers started at 2024-05-26T04:52:53.405Z
 Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 ```
 
-## Beskära sökområdet på en skärm
+## Beskära sökområdet på en skärm {#cropping-the-search-area-of-a-screen}
 
 Du kan optimera exekveringstiden genom att ange ett beskuret område som OCR ska utföras på.
 
@@ -126,7 +126,7 @@ Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 Detta minskade den lokala exekveringstiden från **5,9** till **4,8 sekunder**. Det är en minskning med nästan **19 %**. Föreställ dig vad det kan göra för ett större skript med mer data.
 :::
 
-## Använda en lokal installation av Tesseract
+## Använda en lokal installation av Tesseract {#using-a-local-installation-of-tesseract}
 
 Du kan snabba upp din exekveringstid till och med till mindre än en minut om du har en lokal installation av Tesseract på din lokala maskin och/eller i din pipeline (mer information om hur du installerar Tesseract på ditt lokala system finns [här](https://tesseract-ocr.github.io/tessdoc/Installation.html)). Nedan ser du exekveringstiden för samma skript med en lokal installation av Tesseract.
 

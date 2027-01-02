@@ -7,7 +7,7 @@ description: "Jämför skärmdumpar av skärmar, element eller hela sidor mot ba
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Vad kan den göra?
+## Vad kan den göra? {#what-can-it-do}
 
 WebdriverIO tillhandahåller bildjämförelser av skärmar, element eller en hel sida för
 
@@ -64,7 +64,7 @@ Se [migreringsguiden för v11](https://github.com/webdriverio/visual-testing/blo
 
 :::
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att ha `@wdio/visual-service` som ett dev-beroende i din `package.json`, via:
 
@@ -78,7 +78,7 @@ Detta installerar v11, som kräver WebdriverIO v10. För ett WebdriverIO v9-proj
 npm install --save-dev @wdio/visual-service@10
 ```
 
-## Användning
+## Användning {#usage}
 
 `@wdio/visual-service` kan användas som en vanlig tjänst. Du kan konfigurera den i din konfigurationsfil med följande:
 
@@ -112,7 +112,7 @@ Fler tjänstalternativ finns [här](/docs/visual-testing/service-options).
 
 När den väl är konfigurerad i din WebdriverIO-konfiguration kan du börja lägga till visuella assertions i [dina tester](/docs/visual-testing/writing-tests).
 
-### Capabilities
+### Capabilities {#capabilities}
 För att använda modulen för visuell testning **behöver du inte lägga till några extra alternativ i dina capabilities**. I vissa fall kan du dock vilja lägga till ytterligare metadata till dina visuella tester, till exempel ett `logName`.
 
 Med `logName` kan du tilldela ett anpassat namn till varje capability, som sedan kan inkluderas i bildernas filnamn. Detta är särskilt användbart för att skilja mellan skärmdumpar tagna i olika webbläsare, enheter eller konfigurationer.
@@ -159,7 +159,7 @@ export const config = {
 };
 ```
 
-#### Hur det fungerar
+#### Hur det fungerar {#how-it-works}
 1. Konfigurera `logName`:
 
     - I `capabilities`-sektionen, tilldela ett unikt `logName` till varje webbläsare eller enhet. Till exempel identifierar `chrome-mac-15` tester som körs i Chrome på macOS version 15.
@@ -178,7 +178,7 @@ export const config = {
 
     -Om `logName` inte är angivet i capabilities kommer alternativet `formatImageName` att visa det som en tom sträng i filnamnen (`homepage--15-1920x1080.png`)
 
-### WebdriverIO multi-remote
+### WebdriverIO multi-remote {#webdriverio-multi-remote}
 
 Vi stöder även [multi-remote](https://webdriver.io/docs/multiremote/). För att detta ska fungera korrekt, se till att du lägger till `wdio-ics:options` i dina
 capabilities som du kan se nedan. Detta säkerställer att varje skärmdump får sitt eget unika namn.
@@ -217,7 +217,7 @@ export const config = {
 };
 ```
 
-### Köra programmatiskt
+### Köra programmatiskt {#running-programmatically}
 
 Här är ett minimalt exempel på hur du använder `@wdio/visual-service` via `remote`-alternativ:
 
@@ -250,7 +250,7 @@ await browser.checkFullPageScreen("examplePaged", {});
 await browser.deleteSession();
 ```
 
-### Tabba genom en webbplats
+### Tabba genom en webbplats {#tabbing-through-a-website}
 
 Du kan kontrollera om en webbplats är tillgänglig genom att använda tangentbordets <kbd>TAB</kbd>-tangent. Att testa denna del av tillgängligheten har alltid varit ett tidskrävande (manuellt) arbete och ganska svårt att göra genom automatisering.
 Med metoderna `saveTabbablePage` och `checkTabbablePage` kan du nu rita linjer och punkter på din webbplats för att verifiera tabbordningen.
@@ -265,7 +265,7 @@ Sättet som tabbningsbara element väljs på är baserat på modulen [tabbable](
 
 :::
 
-#### Hur fungerar det
+#### Hur fungerar det {#how-does-it-work}
 
 Båda metoderna skapar ett `canvas`-element på din webbplats och ritar linjer och punkter för att visa dig vart din TAB skulle gå om en slutanvändare använde den. Därefter skapas en helsidesskärmdump för att ge dig en god överblick över flödet.
 
@@ -278,17 +278,17 @@ Båda metoderna skapar ett `canvas`-element på din webbplats och ritar linjer o
 När du vill jämföra tabbflödet med en baslinje kan du använda metoden `checkTabbablePage`. Du behöver **INTE** använda de två metoderna tillsammans. Om det redan finns en baslinjebild skapad, vilket kan göras automatiskt genom att ange `autoSaveBaseline: true` när du instansierar tjänsten,
 kommer `checkTabbablePage` först att skapa den _faktiska_ bilden och sedan jämföra den med baslinjen.
 
-##### Alternativ
+##### Alternativ {#options}
 
 Båda metoderna använder samma alternativ som `saveFullPageScreen` eller `compareFullPageScreen`.
 
-#### Exempel
+#### Exempel {#example}
 
 Detta är ett exempel på hur tabbningen fungerar på vår [försökskaninwebbplats](https://guinea-pig.webdriver.io/image-compare.html):
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### Uppdatera misslyckade visuella ögonblicksbilder automatiskt
+### Uppdatera misslyckade visuella ögonblicksbilder automatiskt {#automatically-update-failed-visual-snapshots}
 
 Uppdatera baslinjebilderna via kommandoraden genom att lägga till argumentet `--update-visual-baseline`. Detta kommer att
 
@@ -313,11 +313,11 @@ När du kör loggar i info-/debug-läge kommer du att se följande loggar tillag
 [0-0] ..........
 ```
 
-## Typescript-stöd
+## Typescript-stöd {#typescript-support}
 
 Denna modul inkluderar TypeScript-stöd, vilket gör att du kan dra nytta av autokomplettering, typsäkerhet och förbättrad utvecklarupplevelse när du använder tjänsten för visuell testning.
 
-### Steg 1: Lägg till typdefinitioner
+### Steg 1: Lägg till typdefinitioner {#step-1-add-type-definitions}
 För att säkerställa att TypeScript känner igen modulens typer, lägg till följande post i types-fältet i din tsconfig.json:
 
 ```json
@@ -328,7 +328,7 @@ För att säkerställa att TypeScript känner igen modulens typer, lägg till f�
 }
 ```
 
-### Steg 2: Aktivera typsäkerhet för tjänstalternativ
+### Steg 2: Aktivera typsäkerhet för tjänstalternativ {#step-2-enable-type-safety-for-service-options}
 För att tvinga fram typkontroll av tjänstalternativen, uppdatera din WebdriverIO-konfiguration:
 
 ```ts
@@ -357,23 +357,23 @@ export const config = {
 };
 ```
 
-## Systemkrav
+## Systemkrav {#system-requirements}
 
-### Version 10 och senare (aktuell)
+### Version 10 och senare (aktuell) {#version-10-and-up-current}
 
 För version 10 och senare har denna modul inga ytterligare systemberoenden utöver de allmänna [projektkraven](/docs/gettingstarted#system-requirements). Den använder [Pixelmatch](https://github.com/mapbox/pixelmatch) för perceptuell bildjämförelse och [fast-png](https://github.com/image-js/fast-png) för bildkodning/-avkodning. Båda är ren JavaScript utan några native-beroenden.
 
 Version 11 kräver WebdriverIO v10 och Node.js 22.23.4+, 24.22.1+ eller 26.12.1+. Version 10 fungerar med WebdriverIO v9 (9.29.1 eller senare) och v10.
 
-### Version 5 till 9 (äldre)
+### Version 5 till 9 (äldre) {#version-5-to-9-legacy}
 
 Version 5 till och med 9 använde [Jimp](https://github.com/jimp-dev/jimp), ett bildbehandlingsbibliotek för Node skrivet helt i JavaScript, utan native-beroenden. Inga ytterligare systemberoenden krävdes.
 
-### Version 4 och lägre
+### Version 4 och lägre {#version-4-and-lower}
 
 För version 4 och lägre förlitar sig denna modul på [Canvas](https://github.com/Automattic/node-canvas), en canvas-implementation för Node.js. Canvas är beroende av [Cairo](https://cairographics.org/).
 
-#### Installationsdetaljer
+#### Installationsdetaljer {#installation-details}
 
 Som standard laddas binärfiler för macOS, Linux och Windows ned under ditt projekts `npm install`. Om du inte har ett operativsystem eller en processorarkitektur som stöds kommer modulen att kompileras på ditt system. Detta kräver flera beroenden, inklusive Cairo och Pango.
 

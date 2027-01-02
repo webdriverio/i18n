@@ -14,20 +14,20 @@ custom_edit_url: https://github.com/morooLee/wdio-slack-reporter/edit/master/REA
 
 Reporter von [WebdriverIO](https://webdriver.io/), der [Incoming webhook](https://api.slack.com/incoming-webhooks) und [Web API](https://api.slack.com/web) verwendet, um Ergebnisse an [Slack](https://slack.com/) zu senden.
 
-## 📢 Wichtiger Hinweis
+## 📢 Wichtiger Hinweis {#-important-notice}
 
-### Migration zu [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) aufgrund der [files.upload Einstellung](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay)
+### Migration zu [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) aufgrund der [files.upload Einstellung](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## Slack Benachrichtigungs-Screenshot
+## Slack Benachrichtigungs-Screenshot {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## WebdriverIO Versionssupport-Richtlinie
+## WebdriverIO Versionssupport-Richtlinie {#webdriverio-version-support-policy}
 
 > Die in diesem Projekt unterstützten WebdriverIO-Versionen folgen der Support-Richtlinie von WebdriverIO.
 > Die Support-Richtlinie von WebdriverIO kann [hier](https://webdriver.io/versions) überprüft werden.
 
-## Installation
+## Installation {#installation}
 
 Am einfachsten ist es, `@moroo/wdio-slack-reporter` als devDependency in Ihrer `package.json` zu halten.
 
@@ -55,7 +55,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 Anweisungen zur Installation von `WebdriverIO` finden Sie [hier](https://webdriver.io/docs/gettingstarted.html).
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Um den Reporter zu verwenden, müssen Sie Slack zu Ihrem reporters-Array in wdio.conf.js hinzufügen
 
@@ -79,22 +79,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## Konfigurationsoptionen
+## Konfigurationsoptionen {#configuration-options}
 
 Die folgenden Konfigurationsoptionen werden unterstützt.
 Damit Benachrichtigungen gesendet werden können, müssen Sie `webhook` oder `web-api` einrichten.
 Wenn sowohl `web-api` als auch `webhook` gesetzt sind, wird `web-api` verwendet.
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`Erforderlich`)**
+#### **webhook (`Erforderlich`)** {#webhook-required}
 
 [**Incoming Webhook**](https://api.slack.com/incoming-webhooks) des Slack-Kanals, an den Benachrichtigungen gesendet werden sollen. Wenn die URL nicht konfiguriert ist, werden keine Benachrichtigungen gesendet.
 
 - Bereich: `webhook`
 - Typ: `string`
 
-#### **username (`Optional`)**
+#### **username (`Optional`)** {#username-optional}
 
 Der Wert von username erscheint in der Slack-Benachrichtigung als Absender.
 
@@ -102,7 +102,7 @@ Der Wert von username erscheint in der Slack-Benachrichtigung als Absender.
 - Typ: `string`
 - Standard: `"WebdriverIO Reporter"`
 
-#### **icon_url (`Optional`)**
+#### **icon_url (`Optional`)** {#icon_url-optional}
 
 Die URL des Icons, das in Slack angezeigt werden soll
 
@@ -113,9 +113,9 @@ Die URL des Icons, das in Slack angezeigt werden soll
 > [!TIP]
 > Neben diesen können auch alle in der [Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook)-Spezifikation definierten Optionen verwendet werden.
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`Erforderlich`)**
+#### **token (`Erforderlich`)** {#token-required}
 
 [**Web API**](https://api.slack.com/web) des Slack-Kanals, an den Benachrichtigungen gesendet werden sollen. [Ein Bot-Benutzertoken](https://api.slack.com/legacy/oauth#bots) ist erforderlich. Bot-Zugriffstoken beginnen immer mit `xoxb`.
 Das Bot-Token erfordert den OAuth-Bereich [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write).
@@ -124,7 +124,7 @@ Das Bot-Token erfordert den OAuth-Bereich [`chat:write`](https://api.slack.com/s
 - Bereich: `web-api`
 - Typ: `string`
 
-#### **channel (`Erforderlich`)**
+#### **channel (`Erforderlich`)** {#channel-required}
 
 Kanal, private Gruppe oder IM-Kanal, an den die Nachricht gesendet werden soll. Kann eine kodierte ID oder ein Name sein. [Siehe unten](https://api.slack.com/legacy/oauth-scopes) für weitere Details.
 [_`"Wie man die Kanal-ID findet" - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -135,7 +135,7 @@ Kanal, private Gruppe oder IM-Kanal, an den die Nachricht gesendet werden soll. 
 > [!TIP]
 > Neben diesen können auch alle in der [Slack Web API](https://www.npmjs.com/package/@slack/web-api)-Spezifikation definierten Optionen verwendet werden.
 
-#### **uploadScreenshotOfFailedCase (`Optional`)**
+#### **uploadScreenshotOfFailedCase (`Optional`)** {#uploadscreenshotoffailedcase-optional}
 
 Setzen Sie diese Option auf true, um dem fehlgeschlagenen Fall einen Screenshot beizufügen.
 
@@ -143,7 +143,7 @@ Setzen Sie diese Option auf true, um dem fehlgeschlagenen Fall einen Screenshot 
 - Typ: `boolean`
 - Standard: `true`
 
-#### **notifyDetailResultThread (`Optional`)**
+#### **notifyDetailResultThread (`Optional`)** {#notifydetailresultthread-optional}
 
 > Diese Option funktioniert nur, wenn die Option notifyTestFinishMessage auf true gesetzt ist.
 
@@ -153,7 +153,7 @@ Setzen Sie diese Option auf true, wenn Sie der an Slack geposteten Benachrichtig
 - Typ: `boolean`
 - Standard: `true`
 
-#### **filterForDetailResults (`Optional`)**
+#### **filterForDetailResults (`Optional`)** {#filterfordetailresults-optional}
 
 > Diese Option funktioniert nur, wenn die Option notifyDetailResultThread auf true gesetzt ist.
 
@@ -165,37 +165,37 @@ _(Wenn es keine Filter gibt (Array ist leer oder undefiniert), werden alle Filte
 - Typ: `array (passed | failed | pending | skipped)`
 - Standard: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`Optional`)**
+#### **createScreenshotPayload (`Optional`)** {#createscreenshotpayload-optional}
 
 Diese Option passt die Nutzlast an, die beim Hochladen des Screenshots für den fehlgeschlagenen Test verwendet wird.
 
 - Bereich: `web-api`
 - Typ: `function`
 
-#### **createResultDetailPayload (`Optional`)**
+#### **createResultDetailPayload (`Optional`)** {#createresultdetailpayload-optional}
 
 Diese Option passt die Nutzlast an, die über die detaillierten Ergebnisse des Tests benachrichtigt.
 
 - Bereich: `web-api`
 - Typ: `function`
 
-### Gemeinsam
+### Gemeinsam {#common}
 
-#### **title (`Optional`)**
+#### **title (`Optional`)** {#title-optional}
 
 Stellen Sie diese Option auf den Testtitel ein.
 
 - Bereich: `webhook`, `web-api`
 - Typ: `string`
 
-#### **resultsUrl (`Optional`)**
+#### **resultsUrl (`Optional`)** {#resultsurl-optional}
 
 Stellen Sie einen Link zu den Testergebnissen bereit. Es ist ein anklickbarer Link in der Benachrichtigung.
 
 - Bereich: `webhook`, `web-api`
 - Typ: `string`
 
-#### **notifyTestStartMessage (`Optional`)**
+#### **notifyTestStartMessage (`Optional`)** {#notifyteststartmessage-optional}
 
 Setzen Sie diese Option auf true, um Benachrichtigungen über den Teststart zu senden.
 
@@ -203,7 +203,7 @@ Setzen Sie diese Option auf true, um Benachrichtigungen über den Teststart zu s
 - Typ: `boolean`
 - Standard: `true`
 
-#### **notifyFailedCase (`Optional`)**
+#### **notifyFailedCase (`Optional`)** {#notifyfailedcase-optional}
 
 Setzen Sie diese Option auf true, um fehlgeschlagene Fälle in den an Slack gemeldeten Testergebnissen anzuhängen.
 
@@ -211,7 +211,7 @@ Setzen Sie diese Option auf true, um fehlgeschlagene Fälle in den an Slack geme
 - Typ: `boolean`
 - Standard: `true`
 
-#### **notifyTestFinishMessage (`Optional`)**
+#### **notifyTestFinishMessage (`Optional`)** {#notifytestfinishmessage-optional}
 
 Setzen Sie diese Option auf true, um Benachrichtigungen über den Testabschluss zu senden.
 
@@ -219,7 +219,7 @@ Setzen Sie diese Option auf true, um Benachrichtigungen über den Testabschluss 
 - Typ: `boolean`
 - Standard: `true`
 
-#### **useScenarioBasedStateCounts (`Optional`) - Nur Cucumber**
+#### **useScenarioBasedStateCounts (`Optional`) - Nur Cucumber** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 Setzen Sie diese Option auf true, um die Statuszählung von testbasierten (Schritte) auf szenariobasierte zu ändern. (Nur Cucumber)
 
@@ -227,7 +227,7 @@ Setzen Sie diese Option auf true, um die Statuszählung von testbasierten (Schri
 - Typ: `boolean`
 - Standard: `false`
 
-#### **emojiSymbols (`Optional`)**
+#### **emojiSymbols (`Optional`)** {#emojisymbols-optional}
 
 Diese Option ändert das standardmäßig festgelegte Emoji.
 
@@ -242,33 +242,33 @@ Diese Option ändert das standardmäßig festgelegte Emoji.
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`Optional`)**
+#### **createStartPayload (`Optional`)** {#createstartpayload-optional}
 
 Diese Option passt die Nutzlast an, die zu Beginn des Tests benachrichtigt wird.
 
 - Bereich: `webhook`, `web-api`
 - Typ: `function`
 
-#### **createFailedTestPayload (`Optional`)**
+#### **createFailedTestPayload (`Optional`)** {#createfailedtestpayload-optional}
 
 Diese Option passt die Nutzlast an, die bei einem fehlgeschlagenen Test benachrichtigt wird.
 
 - Bereich: `webhook`, `web-api`
 - Typ: `function`
 
-#### **createResultPayload (`Optional`)**
+#### **createResultPayload (`Optional`)** {#createresultpayload-optional}
 
 Diese Option passt die Nutzlast an, die über die Ergebnisse des Tests benachrichtigt.
 
 - Bereich: `webhook`, `web-api`
 - Typ: `function`
 
-## Den Incoming Webhook verwenden
+## Den Incoming Webhook verwenden {#use-the-incoming-webhook}
 
 Wenn Sie einen Webhook verwenden, können Sie nicht threaden und hochladen.  
 Daher sind Funktionen im Zusammenhang mit `upload` und `thread` nicht verfügbar.
 
-### Konfigurationsbeispiel
+### Konfigurationsbeispiel {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -330,12 +330,12 @@ export.config = {
 };
 ```
 
-## Die Web API verwenden
+## Die Web API verwenden {#use-the-web-api}
 
 Um die API zu verwenden, benötigen Sie Bereiche wie die unten stehenden.  
 [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write). [Siehe unten](https://api.slack.com/legacy/oauth-scopes) für weitere Details.  
 
-### Konfigurationsbeispiel
+### Konfigurationsbeispiel {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -421,9 +421,9 @@ export.config = {
 };
 ```
 
-## Unterstützte API
+## Unterstützte API {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **type**: `() => string | undefined`
 
@@ -446,7 +446,7 @@ describe('Get the resultsUrl value', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **type**: `(url: string) => void`
 
@@ -469,7 +469,7 @@ describe('Set the resultsUrl value', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **type**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -493,7 +493,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **type**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -522,7 +522,7 @@ describe('Post Function Test', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **type**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -559,7 +559,7 @@ describe('Upload Function Test', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **type**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -588,7 +588,7 @@ describe('Sand Function Test', function () {
 });
 ```
 
-## Screenshot hinzufügen
+## Screenshot hinzufügen {#add-screenshot}
 
 Wenn Sie der Benachrichtigung über fehlgeschlagene Tests einen Screenshot als Thread hinzufügen möchten, fügen Sie die Funktion `uploadFailedTestScreenshot` nach der Aufnahme des Screenshots hinzu.
 
@@ -604,9 +604,9 @@ export.config = {
 }
 ```
 
-## Bekannte Probleme
+## Bekannte Probleme {#known-issues}
 
-### Nicht synchronisiert
+### Nicht synchronisiert {#unsynced}
 
 Wenn der folgende Fehler auftritt, setzen Sie `reporterSyncInterval`, `reporterSyncTimeout` in `wdio.conf.js`.
 
@@ -625,7 +625,7 @@ export.config = {
 }
 ```
 
-### Jasmine Option - expectationResultHandler
+### Jasmine Option - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 Das Hinzufügen der Funktion uploadFailedTestScreenshot hier funktioniert auch nicht.  
 Dies liegt daran, dass die Funktion nach jedem Test funktioniert, so dass der aktuelle Test unbekannt ist.

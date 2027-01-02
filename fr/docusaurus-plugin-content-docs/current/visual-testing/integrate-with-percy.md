@@ -4,17 +4,17 @@ title: Pour les applications Web
 description: "Intégrez les tests WebdriverIO pour les applications web avec BrowserStack Percy pour les tests visuels, de la création d'un projet à l'exécution des builds."
 ---
 
-## Intégrez vos tests WebdriverIO avec Percy
+## Intégrez vos tests WebdriverIO avec Percy {#integrate-your-webdriverio-tests-with-percy}
 
 Avant l'intégration, vous pouvez explorer le [tutoriel de build d'exemple de Percy pour WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Intégrez vos tests automatisés WebdriverIO avec BrowserStack Percy. Voici un aperçu des étapes d'intégration :
 
-### Étape 1 : Créer un projet Percy
+### Étape 1 : Créer un projet Percy {#step-1-create-a-percy-project}
 [Connectez-vous](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) à Percy. Dans Percy, créez un projet de type Web, puis nommez le projet. Une fois le projet créé, Percy génère un token. Notez-le. Vous devrez l'utiliser pour définir votre variable d'environnement à l'étape suivante.
 
 Pour plus de détails sur la création d'un projet, consultez [Créer un projet Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Étape 2 : Définir le token du projet comme variable d'environnement
+### Étape 2 : Définir le token du projet comme variable d'environnement {#step-2-set-the-project-token-as-an-environment-variable}
 
 Exécutez la commande suivante pour définir PERCY_TOKEN comme variable d'environnement :
 
@@ -24,7 +24,7 @@ $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Étape 3 : Installer les dépendances Percy
+### Étape 3 : Installer les dépendances Percy {#step-3-install-percy-dependencies}
 
 Installez les composants nécessaires pour mettre en place l'environnement d'intégration de votre suite de tests.
 
@@ -34,7 +34,7 @@ Pour installer les dépendances, exécutez la commande suivante :
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### Étape 4 : Mettre à jour votre script de test
+### Étape 4 : Mettre à jour votre script de test {#step-4-update-your-test-script}
 
 Importez la bibliothèque Percy pour utiliser la méthode et les attributs nécessaires à la prise de captures d'écran.
 L'exemple suivant utilise la fonction percySnapshot() en mode asynchrone :
@@ -78,7 +78,7 @@ Les arguments de la méthode snapshot sont :
 ```sh
 percySnapshot(name[, options])
 ```
-### Mode autonome
+### Mode autonome {#standalone-mode}
 
 ```sh
 percySnapshot(browser, name[, options])
@@ -90,7 +90,7 @@ percySnapshot(browser, name[, options])
 
 Pour en savoir plus, consultez [Percy snapshot](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Étape 5 : Exécuter Percy
+### Étape 5 : Exécuter Percy {#step-5-run-percy}
 Exécutez vos tests à l'aide de la commande `percy exec` comme indiqué ci-dessous :
 
 Si vous ne pouvez pas utiliser la commande `percy:exec` ou si vous préférez exécuter vos tests à l'aide des options d'exécution de votre IDE, vous pouvez utiliser les commandes `percy:exec:start` et `percy:exec:stop`. Pour en savoir plus, consultez [Exécuter Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
@@ -114,7 +114,7 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## Consultez les pages suivantes pour plus de détails :
+## Consultez les pages suivantes pour plus de détails : {#visit-the-following-pages-for-more-details}
 - [Intégrez vos tests WebdriverIO avec Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Page sur les variables d'environnement](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Intégrer avec le SDK BrowserStack](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) si vous utilisez BrowserStack Automate.

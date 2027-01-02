@@ -6,7 +6,7 @@ description: "Vite를 통해 istanbul로 코드를 계측하는 브라우저 러
 
 WebdriverIO의 브라우저 러너는 [`istanbul`](https://istanbul.js.org/)을 사용한 코드 커버리지 리포팅을 지원합니다. 테스트러너는 Vite를 사용하여 자동으로 코드를 계측(instrument)하고 코드 커버리지를 수집합니다.
 
-## 작동 방식
+## 작동 방식 {#how-it-works}
 
 `@wdio/browser-runner`는 Vite를 사용하여 애플리케이션을 제공합니다. 커버리지를 활성화하면, 브라우저가 소스 코드를 요청할 때 즉석에서 계측을 시도하는 플러그인이 Vite 서버에 추가됩니다.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## 설정
+## 설정 {#setup}
 
 코드 커버리지 리포팅을 활성화하려면 WebdriverIO 브라우저 러너 설정에서 활성화하세요. 예:
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## 코드 무시하기
+## 코드 무시하기 {#ignoring-code}
 
 코드베이스의 일부 섹션을 의도적으로 커버리지 추적에서 제외하고 싶을 수 있습니다. 이를 위해 다음 파싱 힌트를 사용할 수 있습니다:
 

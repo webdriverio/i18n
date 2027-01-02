@@ -9,7 +9,7 @@ L'objet browser est l'instance de session que vous utilisez pour contrôler le n
 
 La session est initialisée par le testrunner. Il en va de même pour la fin de la session, qui est également gérée par le processus du testrunner.
 
-## Propriétés
+## Propriétés {#properties}
 
 Un objet browser possède les propriétés suivantes :
 
@@ -34,7 +34,7 @@ Un objet browser possède les propriétés suivantes :
 | `mobileContext` | `string`  | Fournit le contexte **actuel** dans lequel se trouve le driver, par exemple `NATIVE_APP`, `WEBVIEW_<packageName>` pour Android ou `WEBVIEW_<pid>` pour iOS. Cela évite un appel WebDriver supplémentaire à `driver.getContext()`. En savoir plus dans [Indicateurs mobiles](#mobile-flags). |
 
 
-## Méthodes
+## Méthodes {#methods}
 
 En fonction du backend d'automatisation utilisé pour votre session, WebdriverIO identifie quelles [commandes de protocole](/docs/api/protocols) seront attachées à l'[objet browser](/docs/api/browser). Par exemple, si vous exécutez une session automatisée dans Chrome, vous aurez accès aux commandes spécifiques à Chromium comme [`elementHover`](/docs/api/chromium#elementhover), mais pas aux [commandes Appium](/docs/api/appium). Celles-ci sont attachées à chaque session pilotée par Appium, voir [Indicateur Appium](#appium-flag).
 
@@ -48,9 +48,9 @@ En plus de cela, les commandes suivantes sont disponibles :
 | `overwriteCommand` | - `commandName` (Type : `String`)<br />- `fn` (Type : `Function`)<br />- `attachToElement` (Type : `boolean`) | Permet de remplacer n'importe quelle commande du navigateur par une fonctionnalité personnalisée. À utiliser avec précaution, car cela peut dérouter les utilisateurs du framework. En savoir plus dans le guide des [commandes personnalisées](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Type : `String`)<br />- `fn` (Type : `Function`) | Permet de définir une stratégie de sélecteur personnalisée, en savoir plus dans le guide des [sélecteurs](/docs/selectors#custom-selector-strategies). |
 
-## Remarques
+## Remarques {#remarks}
 
-### Indicateurs mobiles
+### Indicateurs mobiles {#mobile-flags}
 
 Si vous devez modifier votre test selon que votre session s'exécute ou non sur un appareil mobile, vous pouvez consulter les indicateurs mobiles.
 
@@ -116,7 +116,7 @@ describe('my test', () => {
 })
 ```
 
-### Indicateur Appium
+### Indicateur Appium {#appium-flag}
 
 L'indicateur `isAppium` vaut `true` pour chaque session pilotée par Appium. Cela inclut toutes les sessions mobiles, ainsi que les sessions de drivers Appium qui n'automatisent pas un appareil mobile et pour lesquelles `isMobile` vaut `false`, par exemple les drivers Appium `safari`, `gecko` ou `chromium` :
 
@@ -145,13 +145,13 @@ if (driver.isAppium) {
 }
 ```
 
-### Événements
+### Événements {#events}
 L'objet browser est un EventEmitter et plusieurs événements sont émis pour répondre à vos cas d'utilisation.
 
 Voici une liste d'événements. Gardez à l'esprit qu'il ne s'agit pas encore de la liste complète des événements disponibles.
 N'hésitez pas à contribuer à la mise à jour du document en ajoutant ici des descriptions d'autres événements.
 
-#### `command`
+#### `command` {#command}
 
 Cet événement est émis chaque fois que WebdriverIO envoie une commande WebDriver Classic. Il contient les informations suivantes :
 
@@ -160,13 +160,13 @@ Cet événement est émis chaque fois que WebdriverIO envoie une commande WebDri
 - `endpoint` : le point de terminaison de la commande, par exemple `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body` : la charge utile de la commande, par exemple `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 Cet événement est émis chaque fois que WebdriverIO reçoit le résultat d'une commande WebDriver Classic. Il contient les mêmes informations que l'événement `command`, avec en plus l'information suivante :
 
 - `result` : le résultat de la commande
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 Cet événement est émis chaque fois que WebdriverIO envoie une commande WebDriver Bidi au driver du navigateur. Il contient des informations sur :
 
@@ -174,7 +174,7 @@ Cet événement est émis chaque fois que WebdriverIO envoie une commande WebDri
 - `params` : les paramètres associés à la commande (voir [API](/docs/api/webdriverBidi))
 - `id` : l'identifiant de la commande, le même que dans l'événement `bidiResult` de cette commande
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 En cas d'exécution réussie de la commande, la charge utile de l'événement sera :
 
@@ -190,7 +190,7 @@ En cas d'erreur de la commande, la charge utile de l'événement sera :
 - `message` : des détails sur l'erreur
 - `stacktrace` : une trace de la pile d'appels
 
-#### `request.start`
+#### `request.start` {#requeststart}
 Cet événement est déclenché avant qu'une requête WebDriver ne soit envoyée au driver. Il contient des informations sur la requête et sa charge utile.
 
 ```ts
@@ -199,7 +199,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 Cet événement est déclenché une fois que la requête envoyée au driver a reçu une réponse. L'objet de l'événement contient soit le corps de la réponse comme résultat, soit une erreur si la commande WebDriver a échoué.
 
 ```ts
@@ -208,7 +208,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 L'événement retry peut vous informer lorsque WebdriverIO tente de relancer l'exécution de la commande, par exemple en raison d'un problème réseau. Il contient des informations sur l'erreur ayant provoqué la nouvelle tentative et le nombre de tentatives déjà effectuées.
 
 ```ts
@@ -217,7 +217,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 Il s'agit d'un événement permettant de mesurer les opérations au niveau WebDriver. Chaque fois que WebdriverIO envoie une requête au backend WebDriver, cet événement est émis avec quelques informations utiles :
 
 - `durationMillisecond` : Durée de la requête en millisecondes.
@@ -237,6 +237,6 @@ Object {
 },
 ```
 
-### Commandes personnalisées
+### Commandes personnalisées {#custom-commands}
 
 Vous pouvez définir des commandes personnalisées sur la portée du navigateur afin d'abstraire des workflows couramment utilisés. Consultez notre guide sur les [commandes personnalisées](/docs/customcommands#adding-custom-commands) pour plus d'informations.

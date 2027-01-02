@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 एक फ़ेल होता Selenium टेस्ट आपको एक स्टैक ट्रेस देता है, जैसे `NoSuchElementException` या टाइम-आउट हुआ wait, लेकिन यह नहीं बताता कि उस समय पेज कैसा दिख रहा था, कौन-सी रिक्वेस्ट फ़ेल हुई या ब्राउज़र कंसोल ने क्या कहा। [WebdriverIO DevTools](/docs/devtools) Selenium टेस्ट की हर WebDriver कमांड के लिए यह सब रिकॉर्ड करता है, JavaScript (Mocha, Jest, Cucumber या एक साधारण स्क्रिप्ट) और Python (pytest या एक साधारण स्क्रिप्ट) दोनों में। फ़ेल होते टेस्ट को देखने, हर स्टेप की जाँच करने और उसे अपनी मशीन पर दोबारा चलाने के लिए **live mode** का उपयोग करें, और CI में हर फ़ेलियर की एक रीप्ले करने योग्य फ़ाइल रखने के लिए **trace mode** का उपयोग करें। आपको अपने टेस्ट दोबारा लिखने या WebdriverIO पर स्विच करने की ज़रूरत नहीं है।
 
-## pytest के साथ Python में फ़ेल होते Selenium टेस्ट को डीबग करें
+## pytest के साथ Python में फ़ेल होते Selenium टेस्ट को डीबग करें {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Python उपयोगकर्ता PyPI से `selenium-devtools-py` इंस्टॉल करते हैं, npm पैकेज `@wdio/selenium-devtools` नहीं। पूरी प्रक्रिया तीन कमांड की है, और आपकी टेस्ट फ़ाइलें जैसी हैं वैसी ही रहती हैं:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` टेस्ट चलते समय डैशबोर्ड खोलता है। CI में, हर फ़ेल हुए टेस्ट का रीप्ले करने योग्य ट्रेस रखने के लिए इसके बजाय `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` जोड़ें। हर स्टेप का विवरण देखने के लिए नीचे के टैब में **Python** चुनें।
 
-## DevTools सेट अप करें
+## DevTools सेट अप करें {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ def test_login(driver):
 </TabItem>
 </Tabs>
 
-## अपनी मशीन पर फ़ेल होते टेस्ट को डीबग करें
+## अपनी मशीन पर फ़ेल होते टेस्ट को डीबग करें {#debug-a-failing-test-on-your-machine}
 
 फ़ेल होने वाला टेस्ट चलाएँ:
 
@@ -142,7 +142,7 @@ DevTools डैशबोर्ड एक नई ब्राउज़र वि�
 
 Assertions, JavaScript में `node:assert` से और pytest में साधारण `assert` से, अपनी अलग पंक्तियों के रूप में दिखते हैं जिनमें अपेक्षित और वास्तविक मान होते हैं, इसलिए गलत मान सूची में उन कमांड के बगल में दिखता है जिन्होंने उसे पढ़ा।
 
-## ऐसे टेस्ट को डीबग करें जो लोकल पर पास होता है लेकिन CI में फ़ेल होता है
+## ऐसे टेस्ट को डीबग करें जो लोकल पर पास होता है लेकिन CI में फ़ेल होता है {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI में डैशबोर्ड खोलने के लिए कोई स्क्रीन नहीं होती, इसलिए इसके बजाय एक ट्रेस रिकॉर्ड करें, और केवल फ़ेल हुए टेस्ट रखें।
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 ट्रेस डिफ़ॉल्ट रूप से पासवर्ड फ़ील्ड और `Authorization`, `Cookie` और `Set-Cookie` हेडर को मास्क करते हैं। ट्रेस साझा करने से पहले API टोकन जैसे अन्य मानों के लिए [secrets](/docs/devtools/dashboard#secret-redaction) जोड़ें: JavaScript में `secrets` विकल्प, pytest में `--devtools-secret-env <NAME>`।
 
-## फ़्लेकी टेस्ट को डीबग करें
+## फ़्लेकी टेस्ट को डीबग करें {#debug-a-flaky-test}
 
 एक फ़्लेकी टेस्ट एक रन में फ़ेल होता है और अगले में पास हो जाता है। दो लॉग साथ-साथ पढ़ने के बजाय दोनों रन की तुलना करें।
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## फ़ेलियर को कोडिंग एजेंट को सौंपें
+## फ़ेलियर को कोडिंग एजेंट को सौंपें {#hand-a-failure-to-a-coding-agent}
 
 हर ट्रेस में `transcript.md` होता है, जो टेस्ट की कमांड का उनके selectors, मानों और एरर के साथ एक Markdown सारांश है। अपने एजेंट को फ़ेल हुए टेस्ट के ट्रेस की ओर इंगित करें और उससे पहले `transcript.md` पढ़ने को कहें, या ट्रांसक्रिप्ट और फ़ेल होने वाले एरर को किसी चैट में पेस्ट करने के लिए प्लेयर के **Transcript** टैब पर **Copy** पर क्लिक करें।
 
-## समस्या निवारण
+## समस्या निवारण {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript)। एडेप्टर को डैशबोर्ड विंडो खोलने के लिए Chrome नहीं मिला। रन जारी रहता है; प्रिंट किया गया URL किसी भी ब्राउज़र में खोलें।
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **एक टेस्ट के लिए दो पंक्तियाँ दिखाई देती हैं।** `DevTools.startTest()` और `DevTools.endTest()` केवल साधारण स्क्रिप्ट के लिए हैं। Mocha, Jest या Cucumber में एडेप्टर पहले से जानता है कि हर टेस्ट कहाँ शुरू और समाप्त होता है; इन कॉल को हटा दें।
 
-## अगले कदम
+## अगले कदम {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): JavaScript और Python के लिए हर विकल्प, और Jest, Cucumber और साधारण स्क्रिप्ट के सेटअप।
 - [Trace Mode](/docs/devtools/wdio/trace-mode): एक ट्रेस में क्या होता है और granularity व retention कैसे काम करते हैं।

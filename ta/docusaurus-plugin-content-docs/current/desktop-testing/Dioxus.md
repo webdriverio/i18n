@@ -14,7 +14,7 @@ Dioxus பயன்பாடுகளைச் சோதிக்க WebdriverIO
 - 🔗 deeplink + protocol handler சோதனை
 - 🪵 Rust + frontend logs ஐ WebdriverIO test reporter க்கு அனுப்புதல்
 
-## தொடங்குதல்
+## தொடங்குதல் {#getting-started}
 
 புதிய WebdriverIO திட்டத்தைத் தொடங்க, இயக்கவும்:
 
@@ -26,7 +26,7 @@ npm create wdio@latest ./
 
 வழிகாட்டி npm தொகுப்புகளைத் தானாக நிறுவி, உங்கள் `Cargo.toml` இல் ஒட்டுவதற்குத் தேவையான Cargo சேர்க்கைகளை stdout இல் அச்சிடும்.
 
-## கைமுறை அமைவு
+## கைமுறை அமைவு {#manual-setup}
 
 உங்களிடம் ஏற்கனவே WebdriverIO திட்டம் இருந்தால், சேவையை நிறுவவும்:
 

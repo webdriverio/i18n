@@ -8,11 +8,11 @@ Le lecteur `show-trace` ouvre toute trace produite en [Mode Trace](/docs/devtool
 
 Le même lecteur fonctionne aussi comme une page web sur [trace.webdriver.io](https://trace.webdriver.io), sans rien à installer ; voir [Lecteur hébergé](#hosted-player).
 
-## Démo
+## Démo {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` — le lecteur officiel
+## `show-trace` — le lecteur officiel {#show-trace--the-first-party-player}
 
 Ouvrez une trace dans l'interface DevTools :
 
@@ -34,7 +34,7 @@ Le bin `show-trace` est fourni avec chaque adaptateur (`@wdio/devtools-service`,
 
 > Accepte des fichiers `.zip`, ou des dossiers dans lesquels ils sont recherchés ; compressez d'abord une trace `ndjson-directory` en zip, ou ouvrez-la dans une autre visionneuse compatible. Les mêmes raccourcis fonctionnent dans le tableau de bord en direct (`←`/`→` parcourent la liste des commandes, `?` affiche l'aide).
 
-### Ouvrir une exécution complète
+### Ouvrir une exécution complète {#opening-a-whole-run}
 
 Avec [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity), chaque test écrit son propre `trace.zip`, une exécution est donc un dossier de ces fichiers. Donnez le dossier, ou plusieurs zips, à `show-trace`, et le lecteur liste toutes les traces à côté de la chronologie : une ligne par test avec son résultat, les échecs en premier, puis dans l'ordre d'exécution. Sélectionner une ligne lit cette trace sans rechargement (`↑`/`↓` passent d'une ligne à l'autre, `Enter` en ouvre une).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - Un zip n'enregistre aucun état de test, le résultat est donc déduit de la trace elle-même : **failed** lorsqu'une action ou une étape y a échoué, **passed** lorsqu'elle contient des actions et qu'aucune n'a échoué, **unknown** lorsqu'elle n'en contient aucune. Une assertion qui n'enregistre aucune ligne (l'API `expect` de Nightwatch, ou un `expect` qu'une spec importe depuis `@jest/globals` au lieu d'utiliser celui global de jest) peut faire échouer un test dont la trace apparaît pourtant comme réussie.
 - Un seul zip s'ouvre exactement comme avant, sans liste.
 
-### Ouvrir une trace enregistrée par quelqu'un d'autre
+### Ouvrir une trace enregistrée par quelqu'un d'autre {#opening-a-trace-someone-else-recorded}
 
 Une trace rejouée n'exécute aucun script. La page enregistrée par une trace est rendue dans un cadre isolé (sandbox), et ses scripts, gestionnaires d'événements en ligne, `srcdoc` et URL `javascript:` sont supprimés à chaque mise à jour, aussi bien dans `show-trace` que dans le tableau de bord en direct, de sorte qu'une trace provenant de quelqu'un d'autre peut être ouverte en toute sécurité. Ses feuilles de style et polices sont rejouées depuis la trace lorsque celle-ci les a stockées (`traceResources`, activé par défaut) ; ses images, ainsi que les feuilles de style que la trace n'a pas stockées, sont toujours chargées depuis le site testé.
 
 Ouvrir une trace reste ouvrir un enregistrement de cette exécution : elle contient tout ce que l'exécution a affiché ou saisi (voir [Limitations du Mode Trace](/docs/devtools/limitations)).
 
-### Fonctionnalités du lecteur de traces
+### Fonctionnalités du lecteur de traces {#trace-player-features}
 
 Au-delà du simple défilement image par image, le lecteur reconstruit l'exécution et en croise les informations :
 
@@ -67,7 +67,7 @@ Au-delà du simple défilement image par image, le lecteur reconstruit l'exécut
 - **Défilement dense de la pellicule** — avec [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) activé, la chronologie regroupe les images denses pour un défilement fluide au lieu de sauts d'une image par action.
 - **Feuilles de style et polices stockées** : la page rejouée s'affiche avec les feuilles de style et les polices utilisées lors de l'exécution, servies depuis l'archive plutôt que depuis le site testé, de sorte que le rendu reste identique après une modification du site, pour un site que la visionneuse ne peut pas atteindre, et depuis une page `https` rejouant un site `http`. Les images sont toujours chargées depuis le site. L'option d'adaptateur `traceResources` détermine ce qu'une trace stocke : `'styles'` (par défaut) stocke les feuilles de style et les polices, `'none'` ne stocke rien.
 
-## Lecteur hébergé
+## Lecteur hébergé {#hosted-player}
 
 [trace.webdriver.io](https://trace.webdriver.io) est le même lecteur sous forme de page web, pour ouvrir une trace sans rien installer. Sélectionnez un ou plusieurs fichiers `.zip` avec son bouton Open, ou déposez des zips ou un dossier en contenant sur la page ; plusieurs zips s'ouvrent comme une exécution, listés par test, comme dans `show-trace`. La boîte de dialogue de fichiers d'un navigateur permet de sélectionner des fichiers ou des dossiers, jamais les deux, alors déposez un dossier plutôt que de le sélectionner.
 
@@ -76,7 +76,7 @@ Au-delà du simple défilement image par image, le lecteur reconstruit l'exécut
 - **Les traces non fiables peuvent être ouvertes sans risque.** Une trace provenant de quelqu'un d'autre n'exécute aucun script : sa page rejouée est rendue sans aucun de ses scripts, dans le lecteur hébergé comme dans `show-trace` et le tableau de bord en direct.
 - **Les styles proviennent de l'archive.** Une page rejouée tire ses feuilles de style et polices de la trace et charge ses images depuis le site testé, comme dans `show-trace`. Depuis une page `https`, le navigateur bloque les images `http`, ainsi que toute feuille de style que la trace n'a pas stockée, de sorte qu'une trace d'un site `http` écrite avec `traceResources: 'none'` peut s'afficher sans style dans le lecteur hébergé et entièrement dans `show-trace`.
 
-### Ouvrir une trace depuis une URL
+### Ouvrir une trace depuis une URL {#opening-a-trace-from-a-url}
 
 Ajoutez `?trace=<url>` pour télécharger un zip et l'ouvrir, afin qu'un job de CI ou un rapport de bug puisse pointer directement vers une trace :
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 Le zip téléchargé est ensuite analysé dans l'onglet comme un fichier sélectionné et n'est envoyé nulle part.
 
-## Liens
+## Liens {#links}
 
 La partie de l'adresse située après `#` désigne une position dans la trace, aussi bien dans le lecteur hébergé que dans `show-trace` :
 
@@ -107,7 +107,7 @@ Le lecteur réécrit l'adresse au fur et à mesure que vous sélectionnez des ac
 
 Ouvrir une trace conserve l'onglet du bas que vous aviez ouvert en dernier au lieu de basculer vers **Log** ; le `tab=` d'un lien est prioritaire. Sélectionner une action affiche ensuite son détail dans **Log**.
 
-## Autres visionneuses de traces
+## Autres visionneuses de traces {#other-trace-viewers}
 
 Comme l'artefact utilise un format sur disque standard et portable de visionneuse de traces, le même `.zip` (ou répertoire) s'ouvre aussi dans des **visionneuses de traces autonomes** compatibles et — puisqu'elle partage ce format — dans la **visionneuse de traces intégrée d'un rapport Allure** (Allure ≥ 2.35). Elles affichent :
 - La chronologie des actions avec leurs durées

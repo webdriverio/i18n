@@ -8,7 +8,7 @@ description: "ثبت آرتیفکت‌های trace به‌صورت headless با
 
 حالت trace **با حالت live ناسازگار است**. برای هر نشست یکی را انتخاب کنید. انسان‌هایی که به‌صورت تعاملی دیباگ می‌کنند حالت live را می‌خواهند. عامل‌هایی که اجراها را مقایسه می‌کنند یا رباتهای CI که آرتیفکت جمع‌آوری می‌کنند، حالت trace را می‌خواهند.
 
-## فعال‌سازی
+## فعال‌سازی {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ traceای که یک [`tracePolicy`](#retention--tracepolicy) علیه نگهدا
 
 Selenium و Nightwatch همین خط لوله‌ی trace را ارائه می‌دهند. برای نحوه‌ی فعال‌سازی مختص هر فریم‌ورک، صفحه‌های آداپتور آن‌ها را ببینید: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## محتویات آرتیفکت
+## محتویات آرتیفکت {#whats-inside-the-artifact}
 
 | فایل | محتوا |
 |---|---|
@@ -53,7 +53,7 @@ Selenium و Nightwatch همین خط لوله‌ی trace را ارائه می‌
 | `resources/<sha1>` | بدنه‌ی پاسخ‌های شبکه و stylesheetها و فونت‌هایی که صفحات استفاده کرده‌اند (به [`traceResources`](#stylesheets-and-fonts-traceresources) مراجعه کنید)، با آدرس‌دهی مبتنی بر محتوا |
 | `page-resources.ndjson` | فهرست stylesheetها و فونت‌های ذخیره‌شده، هر URL در یک خط. اگر چیزی ذخیره نشده باشد حذف می‌شود |
 
-### چه چیزی «اکشن» محسوب می‌شود
+### چه چیزی «اکشن» محسوب می‌شود {#what-counts-as-an-action}
 
 دستورها پیش از تولید ورودی trace از یک فهرست مجاز (allow-list) عبور داده می‌شوند. نمونه‌هایی که در trace ثبت می‌شوند:
 
@@ -71,7 +71,7 @@ Selenium و Nightwatch همین خط لوله‌ی trace را ارائه می‌
 
 فهرست مجاز، `ACTION_MAP` در [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts) است.
 
-### کدام اکشن‌ها صفحه را ثبت می‌کنند
+### کدام اکشن‌ها صفحه را ثبت می‌کنند {#which-actions-capture-the-page}
 
 هر سطر اکشن در حالت trace یک ثبت از صفحه همراه دارد: یک اسکرین‌شات، درخت دسترس‌پذیری و فهرست عناصر، و در اپ بومی، کد منبع صفحه. هر ثبت به خواندن‌هایی از صفحه از طریق driver نیاز دارد. به همین دلیل هر آداپتور فقط برای دستورهایی که می‌توانند صفحه را تغییر دهند ثبت انجام می‌دهد.
 
@@ -79,7 +79,7 @@ Selenium و Nightwatch همین خط لوله‌ی trace را ارائه می‌
 
 Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثبت می‌کنند، از جمله دستورهایی که بدون حضور در فهرست مجاز می‌توانند ناوبری انجام دهند (`executeScript`، `actions`، و `submitForm` در Nightwatch). این آداپتورها وقتی پس از آخرین ثبتِ یک تست خواندن‌هایی انجام شده باشد، در پایان تست یک ثبت دیگر هم می‌گیرند. به این ترتیب خواندن‌هایی که بعد از یک کلیکِ ناوبری‌کننده انجام می‌شوند، صفحه‌ای را نشان می‌دهند که کلیک به آن منجر شده است.
 
-### انتظارها
+### انتظارها {#waits}
 
 انتظاری که تست نوشته است یک سطر واحد است و بر اساس چیزی که منتظرش بوده نام‌گذاری می‌شود:
 
@@ -102,7 +102,7 @@ Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثب�
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated` روی locatorش به `waitForElementLocated` (`Element.waitForExist`) تبدیل می‌شود، `until.elementIsVisible` به `waitForElementVisible` (`Element.waitForDisplayed`)، و هر شرط دیگر به `wait` (`Browser.waitForFunction`) با برچسبی از توضیح شرط. | دستورهایی که شرط اجرا کرده. pollهای `findElement(s)` یک انتظار عنصر در داشبورد زنده تودرتو نمایش داده می‌شوند، اما مانند هر جستجوی locator دیگری از trace کنار گذاشته می‌شوند. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` و `until_not(...)`. `EC.presence_of_element_located` به `waitForElementLocated` (`Element.waitForExist`) تبدیل می‌شود، `EC.visibility_of_element_located` به `waitForElementVisible` (`Element.waitForDisplayed`)، و هر شرط دیگر، از جمله همه‌ی `until_not`ها، به `wait` (`Browser.waitForFunction`) با برچسبی از شرط. شرط‌های `expected_conditions` با نام و آرگومان‌هایشان برچسب می‌خورند. | مانند JavaScript. |
 
-## فرمت خروجی — `traceFormat`
+## فرمت خروجی — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -116,7 +116,7 @@ Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثب�
 
 فایل `zip` در [پخش‌کننده‌ی رسمی `show-trace`](/docs/devtools/trace-player) یا [پخش‌کننده‌ی میزبانی‌شده](/docs/devtools/trace-player#hosted-player) در trace.webdriver.io باز می‌شود. trace با فرمت `ndjson-directory` در سایر نمایشگرهای سازگار trace باز می‌شود. برای باز کردن آن در `show-trace`، ابتدا آن را zip کنید.
 
-## گرانولاریتی trace — `traceGranularity`
+## گرانولاریتی trace — `traceGranularity` {#trace-granularity--tracegranularity}
 
 تعیین می‌کند یک اجرا چند آرتیفکت trace تولید کند:
 
@@ -137,7 +137,7 @@ Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثب�
 
 کل اجرا را یک‌جا با `npx show-trace test-results/` باز کنید. پخش‌کننده همه‌ی تست‌ها را همراه با نتیجه‌شان فهرست می‌کند و شکست‌ها را اول می‌آورد (به [باز کردن کل یک اجرا](/docs/devtools/trace-player#opening-a-whole-run) مراجعه کنید).
 
-## نگهداری — `tracePolicy`
+## نگهداری — `tracePolicy` {#retention--tracepolicy}
 
 به‌طور پیش‌فرض همه‌ی traceها نگه داشته می‌شوند (`'on'`). برای نگه داشتن فقط موارد مهم، که با `traceGranularity: 'test'` ایده‌آل است:
 
@@ -164,7 +164,7 @@ Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثب�
 
 > نگهداری آگاه از تلاش مجدد برای **WebdriverIO** (mocha / cucumber) و **Selenium** (mocha) به‌صورت سرتاسری تأیید شده است. در **Nightwatch**، `retain-on-failure` کار می‌کند، اما سایر سیاست‌های آگاه از تلاش مجدد به آن تنزل می‌یابند. دلیلش این است که `--retries` در Nightwatch یک testcase را به‌طور داخلی دوباره اجرا می‌کند و hookهای مربوط به هر تست را دوباره فعال نمی‌کند. `specFileRetries` بین‌پردازشی WDIO هم خارج از دفتر (که به‌ازای هر worker است) قرار می‌گیرد. برای جزئیات به [صفحه‌ی آداپتور Nightwatch](/docs/devtools/nightwatch#trace-mode) مراجعه کنید.
 
-## Filmstrip فشرده — `filmstrip`
+## Filmstrip فشرده — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **به‌طور پیش‌فرض** trace یک screencast **فشرده و پیوسته** ضبط می‌کند تا پخش‌کننده بازپخشی روان داشته باشد و فریم به فریم نپرد. فریم‌های فشرده در کنار فریم‌های به‌ازای هر اکشن (که اسنپ‌شات‌های DOM را در بر دارند) قرار می‌گیرند. برای ضبط فقط یک فریم به‌ازای هر اکشن، `filmstrip: false` را تنظیم کنید. نتیجه traceای کوچک‌تر و بدون ضبط‌کننده‌ی پیوسته است:
 
@@ -187,7 +187,7 @@ Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثب�
 
 `filmstrip` در هر سه آداپتور (WebdriverIO / Selenium / Nightwatch) در دسترس است.
 
-## Stylesheetها و فونت‌ها: `traceResources`
+## Stylesheetها و فونت‌ها: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 به‌طور پیش‌فرض، trace stylesheetها و فونت‌هایی را که صفحاتش استفاده کرده‌اند ذخیره می‌کند. پخش‌کننده صفحه را با همین منابعِ درون آرشیو بازپخش می‌کند و آن‌ها را از سایت تحت تست بارگذاری نمی‌کند. بنابراین صفحه‌ی بازپخش‌شده پس از تغییر سایت هم یکسان رندر می‌شود، و برای بیننده‌ای که به سایت دسترسی ندارد هم درست نمایش داده می‌شود. تصاویر همچنان از سایت بارگذاری می‌شوند.
 
@@ -220,7 +220,7 @@ Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثب�
 - یک سطر شبکه فقط وقتی حذف می‌شود که قطعاً یک خواندن باشد. سطری که زمان شروع ثبت‌شده توسط خود مرورگر را ندارد، یا سطری که مرورگر آن را بارگذاری stylesheet یا فونت علامت‌گذاری کرده، باقی می‌ماند. پس گاهی یک خواندن ممکن است به‌صورت سطر دوم ظاهر شود.
 - اپ بومی document ندارد، پس چیزی ذخیره نمی‌شود.
 
-## اسکرین‌شات و ویدیو به‌ازای هر تست — `screenshot` / `video`
+## اسکرین‌شات و ویدیو به‌ازای هر تست — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 در `traceGranularity: 'test'`، هر تست می‌تواند یک اسکرین‌شات مستقل و/یا یک برش ویدیوی مخصوص خود نیز تولید کند. این رفتار مشابه الگوی آشنای اسکرین‌شات/ویدیو هنگام شکست است:
 
@@ -246,7 +246,7 @@ Selenium، Nightwatch و Python همه‌ی دستورهای دیگر را ثب�
 
 > `screencast.enabled` ضبط پیوسته‌ی جداگانه‌ی `.webm` در **حالت live** است و در حالت trace نادیده گرفته می‌شود. در حالت trace از `filmstrip` (فریم‌های فشرده درون trace) یا `video` به‌ازای هر تست استفاده کنید. فیلدهای تنظیم screencast (`quality`، `maxWidth`، `pollIntervalMs`، …) همچنان برای هر ضبط‌کننده‌ای که اجرا شود اعمال می‌شوند.
 
-## Manifest آرتیفکت‌ها — `emitArtifactsManifest`
+## Manifest آرتیفکت‌ها — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 یک فایل `devtools-artifacts-<sessionId>.json` کنار trace می‌نویسد. این یک فهرست عمومی است که reporterها و CI برای کشف آرتیفکت‌های تولیدشده از آن استفاده می‌کنند: همه‌ی traceها، اسکرین‌شات‌ها و ویدیوها، به‌علاوه‌ی وضعیت هر تست.
 
@@ -269,7 +269,7 @@ manifest فرمت نسخه‌ی 2 دارد (`manifestVersion: 2`).
 
 مرجع در سطح فیلد: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Assertionها — `captureAssertions`
+## Assertionها — `captureAssertions` {#assertions--captureassertions}
 
 Assertionها در trace به‌صورت سطرهای اکشن درجه‌یک ظاهر می‌شوند. این قابلیت به‌طور پیش‌فرض روشن است؛ برای غیرفعال کردن، `captureAssertions: false` را تنظیم کنید.
 
@@ -287,7 +287,7 @@ Assertionهای موفق سبز و ناموفق‌ها قرمز همراه با 
 
 فقط خواندنی به حساب می‌آید که پیش‌تر در همان تست (یا سناریوی Cucumber) انجام شده باشد. مقداری که از خود صفحه خوانده شود و نه از یک عنصر، مانند عنوان یا URL، هیچ عنصری را نام نمی‌برد، حتی اگر متن عنصری با آن یکسان باشد. برای نمونه، `assert.notEqual(await browser.getTitle(), 'Secure Area')` چیزی را کادر نمی‌کشد. `browser.getTitle()` در WebdriverIO یک سطر `Page.getTitle` مستقل است و `expect(browser).toHaveTitle(...)` به‌صورت یک سطر `expect.toHaveTitle` در همان خواندن ادغام می‌شود.
 
-## اندازه‌گیری هزینه‌ی ثبت
+## اندازه‌گیری هزینه‌ی ثبت {#measuring-capture-cost}
 
 اجرای حالت trace از اجرای live کندتر است. دلیلش این است که آداپتور برای هر اکشن ثبت‌شده، صفحه را از طریق driver می‌خواند: url، عنوان، درخت دسترس‌پذیری، فهرست عناصر و یک اسکرین‌شات.
 
@@ -321,7 +321,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 این متغیر فقط اندازه‌گیری می‌کند و نحوه‌ی ثبت را تغییر نمی‌دهد. اگر تنظیم نشده باشد، هیچ چیزی زمان‌سنجی یا نوشته نمی‌شود. روی همه‌ی آداپتورها به یک شکل کار می‌کند.
 
-## تست موبایل
+## تست موبایل {#mobile-testing}
 
 نشست‌های Appium در حالت live و trace ثبت می‌شوند. عامل تفکیک، **نام مرورگر** در capabilities است، نه دستگاه:
 
@@ -331,7 +331,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 `context-options` در trace پلتفرم، مدل و نسخه‌ی سیستم‌عامل را ثبت می‌کند تا نمایشگر فریم‌ها را درست برچسب‌گذاری کند. مثال‌ها را با `pnpm demo:wdio:mobile` اجرا کنید (همچنین `:selenium:mobile`، `:nightwatch:mobile`، `:python:mobile`). برای مرجع کامل به **[تست موبایل](/docs/devtools/mobile)** مراجعه کنید.
 
-## مشاهده‌ی آرتیفکت
+## مشاهده‌ی آرتیفکت {#viewing-the-artifact}
 
 یک trace را در **[پخش‌کننده‌ی Trace](/docs/devtools/trace-player)** رسمی باز کنید. این پخش‌کننده همان رابط کاربری WebdriverIO DevTools در یک حالت پخش فقط‌خواندنی اختصاصی است:
 
@@ -357,7 +357,7 @@ npx show-trace test-results/              # همه‌ی zipهای زیر یک پ
 - با `?trace=<url>` یک zip را از یک URL باز می‌کند
 - امکان ساخت [لینکی](/docs/devtools/trace-player#links) را می‌دهد که اکشن و تب مورد نظر برای باز شدن را مشخص کند
 
-## Locatorها در تب A11y
+## Locatorها در تب A11y {#locators-in-the-a11y-tab}
 
 bin مربوط به `show-trace` که هر آداپتور ارائه می‌دهد، همان آرشیو را در پخش‌کننده‌ی DevTools باز می‌کند. این پخش‌کننده علاوه بر این یک **تب A11y** دارد: درخت دسترس‌پذیری ثبت‌شده به‌ازای هر اکشن، که کلیک روی هر سطر آن locator آن عنصر را کپی می‌کند.
 
@@ -371,7 +371,7 @@ bin مربوط به `show-trace` که هر آداپتور ارائه می‌ده
 
 برای مصرف توسط LLM یا عامل، `transcript.md` را مستقیماً بخوانید. این فایل یک رندر فشرده‌ی Markdown از اکشن‌ها همراه با selectorها و مقادیر است.
 
-## بیشتر بدانید
+## بیشتر بدانید {#learn-more}
 
 - **[پخش‌کننده‌ی Trace](/docs/devtools/trace-player)**: راهنمای کامل پخش‌کننده‌ی `show-trace`، امکانات و میانبرهای صفحه‌کلید.
 - **[یکپارچه‌سازی Allure](/docs/devtools/allure)**: نحوه‌ی پیوست شدن آرتیفکت‌های trace / اسکرین‌شات / ویدیو به گزارش Allure.

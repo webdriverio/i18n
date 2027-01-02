@@ -6,7 +6,7 @@ description: Skonfiguruj i uruchamiaj testy WebdriverIO dla natywnych, hybrydowy
 
 WebdriverIO automatyzuje Androida i iOS za pomocą [Appium](/docs/appium), który komunikuje się za pomocą protokołu WebDriver. Twoje testy używają tego samego obiektu `browser` (z aliasem `driver`), selektorów `$`/`$$` oraz matcherów `expect` co testy przeglądarkowe. Appium kieruje każdą sesję do sterownika platformy wybranego przez `appium:automationName`. Dla Androida jest to `UiAutomator2`, a alternatywą jest Espresso, które udostępnia dodatkowe strategie selektorów. Dla iOS i iPadOS jest to `XCUITest`. Za pomocą tych sterowników możesz testować aplikacje natywne oraz mobilne strony internetowe w Chrome na Androidzie lub Safari na iOS. Możesz także testować aplikacje hybrydowe, przełączając się między kontekstem natywnym a osadzonymi webview. Sesje mogą działać na emulatorach Androida, symulatorach iOS, prawdziwych urządzeniach lub w chmurach urządzeń, takich jak Sauce Labs, BrowserStack, TestingBot i TestMu AI. [`@wdio/appium-service`](/docs/appium-service) uruchamia i zatrzymuje za Ciebie lokalny serwer Appium. Oprócz surowego API Appium, WebdriverIO dodaje wieloplatformowe [komendy mobilne](/docs/api/mobile), takie jak `tap`, `swipe`, `longPress`, `scrollIntoView` i `switchContext`.
 
-## Szybki start
+## Szybki start {#quick-start}
 
 Wymagania wstępne: Android Studio z Android SDK i emulatorem dla Androida; Xcode i symulator na macOS dla iOS. `npx appium-installer` przeprowadzi Cię przez konfigurację środowiska, a `npm init wdio@latest .` utworzy szkielet projektu mobilnego (wybierz Android lub iOS). Aby skonfigurować ręcznie:
 
@@ -94,7 +94,7 @@ Inne cele wymagają jedynie zmiany capabilities:
 
 Dla mobilnych stron internetowych na iOS użyj `platformName: 'iOS'`, `browserName: 'Safari'` i `'appium:automationName': 'XCUITest'`.
 
-## Wybierz swoją ścieżkę
+## Wybierz swoją ścieżkę {#choose-your-path}
 
 - [Konfiguracja Appium](/docs/appium): jakie platformy obsługuje Appium (iOS, Android, Tizen, aplikacje TV) i jak zainstalować narzędzia.
 - [Usługa Appium](/docs/appium-service): opcje usługi (`args`, `command`, `logPath`), `npx start-appium-inspector` do otwierania Appium Inspector oraz optymalizator (beta) dla wolnych selektorów XPath.
@@ -108,14 +108,14 @@ Dla mobilnych stron internetowych na iOS użyj `platformName: 'iOS'`, `browserNa
 
 Emulowanie viewportu urządzenia w przeglądarce desktopowej za pomocą [`browser.emulate('device', ...)`](/docs/emulation) nie jest testowaniem mobilnym. Silniki przeglądarek desktopowych różnią się od mobilnych, dlatego zamiast tego używaj Appium z prawdziwą przeglądarką mobilną.
 
-## Rozwiązywanie problemów
+## Rozwiązywanie problemów {#troubleshooting}
 
 - Sesja się nie uruchamia: upewnij się, że sterownik Appium dla Twojego `appium:automationName` jest zainstalowany, a emulator lub symulator jest uruchomiony. Użyj `port: 4723`, chyba że zmieniłeś port Appium.
 - iOS nie może znaleźć webview: spróbuj `appium:webviewConnectRetries`, `appium:webviewConnectTimeout` lub `appium:includeSafariInWebviews` (zobacz [Aplikacje hybrydowe](/docs/api/mobile#hybrid-apps)).
 - Webview na Androidzie pojawia się powoli: dostosuj `androidWebviewConnectionRetryTime` i `androidWebviewConnectTimeout` w `getContexts`/`switchContext`.
 - Widżety Flutter nie są znajdowane za pomocą natywnych selektorów: to oczekiwane zachowanie. Użyj sterownika Flutter i finderów opisanych w [przewodniku Flutter](/docs/flutter-testing/introduction).
 
-## Kolejne kroki
+## Kolejne kroki {#next-steps}
 
 - Dokumentacja [Konfiguracji](/docs/configuration) i [Capabilities](/docs/capabilities).
 - [Wzorzec Page Object](/docs/pageobjects), aby współdzielić ekrany między specyfikacjami Androida i iOS.

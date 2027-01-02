@@ -6,11 +6,11 @@ description: "Migrieren Sie WebdriverIO-Tests Schritt für Schritt von synchrone
 
 Aufgrund von Änderungen in V8 hat das WebdriverIO-Team [angekündigt](https://webdriver.io/blog/2021/07/28/sync-api-deprecation), die synchrone Befehlsausführung bis April 2023 als veraltet zu markieren. Das Team hat hart daran gearbeitet, den Übergang so einfach wie möglich zu gestalten. In diesem Leitfaden erklären wir, wie Sie Ihre Testsuite schrittweise von synchron auf asynchron migrieren können. Als Beispielprojekt verwenden wir das [Cucumber Boilerplate](https://github.com/webdriverio/cucumber-boilerplate), aber der Ansatz ist auch bei allen anderen Projekten derselbe.
 
-## Promises in JavaScript
+## Promises in JavaScript {#promises-in-javascript}
 
 Der Grund, warum die synchrone Ausführung in WebdriverIO beliebt war, ist, dass sie die Komplexität im Umgang mit Promises beseitigt. Besonders wenn Sie aus anderen Sprachen kommen, in denen dieses Konzept so nicht existiert, kann es anfangs verwirrend sein. Promises sind jedoch ein sehr mächtiges Werkzeug für den Umgang mit asynchronem Code, und das heutige JavaScript macht den Umgang damit tatsächlich einfach. Wenn Sie noch nie mit Promises gearbeitet haben, empfehlen wir Ihnen, den [MDN-Referenzleitfaden](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) dazu anzusehen, da es den Rahmen sprengen würde, dies hier zu erklären.
 
-## Async-Übergang
+## Async-Übergang {#async-transition}
 
 Der WebdriverIO-Testrunner kann asynchrone und synchrone Ausführung innerhalb derselben Testsuite verarbeiten. Das bedeutet, dass Sie Ihre Tests und PageObjects in Ihrem eigenen Tempo Schritt für Schritt migrieren können. Zum Beispiel hat das Cucumber Boilerplate [eine große Anzahl von Step-Definitionen](https://github.com/webdriverio/cucumber-boilerplate/tree/main/src/support/action) definiert, die Sie in Ihr Projekt kopieren können. Wir können jeweils eine Step-Definition oder eine Datei nach der anderen migrieren.
 
@@ -38,7 +38,7 @@ export default async (selector: Selector) => {
 
 Das war's. Den vollständigen Commit mit allen Umschreibungsbeispielen finden Sie hier:
 
-#### Commits:
+#### Commits: {#commits}
 
 - _alle Step-Definitionen transformieren_ [[af6625f]](https://github.com/webdriverio/cucumber-boilerplate/pull/481/commits/af6625fcd01dc087479e84562f237ecf38b3537d)
 
@@ -46,11 +46,11 @@ Das war's. Den vollständigen Commit mit allen Umschreibungsbeispielen finden Si
 Dieser Übergang ist unabhängig davon, ob Sie TypeScript verwenden oder nicht. Wenn Sie TypeScript verwenden, stellen Sie lediglich sicher, dass Sie schließlich die Eigenschaft `types` in Ihrer `tsconfig.json` von `webdriverio/sync` auf `@wdio/globals/types` ändern. Stellen Sie außerdem sicher, dass Ihr Kompilierungsziel mindestens auf `ES2018` gesetzt ist.
 :::
 
-## Sonderfälle
+## Sonderfälle {#special-cases}
 
 Es gibt natürlich immer Sonderfälle, bei denen Sie etwas mehr Aufmerksamkeit walten lassen müssen.
 
-### ForEach-Schleifen
+### ForEach-Schleifen {#foreach-loops}
 
 Wenn Sie eine `forEach`-Schleife haben, z. B. um über Elemente zu iterieren, müssen Sie sicherstellen, dass der Iterator-Callback ordnungsgemäß asynchron behandelt wird, z. B.:
 
@@ -111,7 +111,7 @@ for await (const elem of $$('div')) {
 
 `for (const elem of $$('div'))` wirft einen Fehler, bis die Liste aufgelöst ist, da eine synchrone Schleife nicht auf die Abfrage warten kann. Warten Sie zuerst auf die Liste, wie im obigen Beispiel, oder verwenden Sie `for await`.
 
-### WebdriverIO-Assertions
+### WebdriverIO-Assertions {#webdriverio-assertions}
 
 Wenn Sie den WebdriverIO-Assertion-Helfer [`expect-webdriverio`](https://webdriver.io/docs/api/expect-webdriverio) verwenden, stellen Sie sicher, dass Sie vor jeden `expect`-Aufruf ein `await` setzen, z. B.:
 
@@ -125,7 +125,7 @@ muss transformiert werden zu:
 await expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 ```
 
-### Synchrone PageObject-Methoden und asynchrone Tests
+### Synchrone PageObject-Methoden und asynchrone Tests {#sync-pageobject-methods-and-async-tests}
 
 Wenn Sie PageObjects in Ihrer Testsuite synchron geschrieben haben, können Sie diese in asynchronen Tests nicht mehr verwenden. Wenn Sie eine PageObject-Methode sowohl in synchronen als auch in asynchronen Tests verwenden müssen, empfehlen wir, die Methode zu duplizieren und sie für beide Umgebungen anzubieten, z. B.:
 
@@ -160,6 +160,6 @@ browser.call(() => MyPageObject.someMethod())
 
 Der `call`-Befehl stellt sicher, dass die asynchrone `someMethod` aufgelöst wird, bevor mit dem nächsten Befehl fortgefahren wird.
 
-## Fazit
+## Fazit {#conclusion}
 
 Wie Sie im [resultierenden Rewrite-PR](https://github.com/webdriverio/cucumber-boilerplate/pull/481/files) sehen können, ist die Komplexität dieser Umschreibung recht gering. Denken Sie daran, dass Sie jeweils eine Step-Definition nach der anderen umschreiben können. WebdriverIO ist problemlos in der Lage, synchrone und asynchrone Ausführung in einem einzigen Framework zu verarbeiten.

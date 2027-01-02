@@ -8,7 +8,7 @@ description: "Activez les tests d'accessibilité TestMu AI (anciennement LambdaT
 
 Vous pouvez facilement intégrer des tests d'accessibilité dans vos suites de tests WebdriverIO à l'aide de [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
 
-## Avantages des tests d'accessibilité TestMu AI
+## Avantages des tests d'accessibilité TestMu AI {#advantages-of-testmu-ai-accessibility-testing}
 
 Les tests d'accessibilité TestMu AI vous aident à identifier et à corriger les problèmes d'accessibilité dans vos applications web. Voici les principaux avantages :
 
@@ -19,7 +19,7 @@ Les tests d'accessibilité TestMu AI vous aident à identifier et à corriger le
 * Prise en charge de plusieurs normes WCAG (WCAG 2.0, WCAG 2.1, WCAG 2.2).
 * Informations d'accessibilité en temps réel dans le tableau de bord TestMu AI.
 
-## Démarrer avec les tests d'accessibilité TestMu AI
+## Démarrer avec les tests d'accessibilité TestMu AI {#get-started-with-testmu-ai-accessibility-testing}
 
 Suivez ces étapes pour intégrer vos suites de tests WebdriverIO aux tests d'accessibilité de TestMu AI :
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## Options de configuration
+## Options de configuration {#configuration-options}
 
 L'objet `accessibilityOptions` prend en charge les paramètres suivants :
 
@@ -80,7 +80,7 @@ L'objet `accessibilityOptions` prend en charge les paramètres suivants :
 
 * **needsReview** : Inclure les problèmes nécessitant une vérification manuelle (par défaut : `true`)
 
-## Consulter les rapports d'accessibilité
+## Consulter les rapports d'accessibilité {#viewing-accessibility-reports}
 
 Une fois vos tests terminés, vous pouvez consulter des rapports d'accessibilité détaillés dans le [tableau de bord TestMu AI](https://automation.lambdatest.com/) :
 

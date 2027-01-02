@@ -6,7 +6,7 @@ description: "svelte 프리셋으로 Svelte 프로젝트에 WebdriverIO 브라�
 
 [Svelte](https://svelte.dev/)는 사용자 인터페이스를 구축하는 급진적인 새로운 접근 방식입니다. React와 Vue 같은 기존 프레임워크가 작업의 대부분을 브라우저에서 수행하는 반면, Svelte는 그 작업을 앱을 빌드할 때 일어나는 컴파일 단계로 옮깁니다. WebdriverIO와 WebdriverIO의 [브라우저 러너](/docs/runner#browser-runner)를 사용하면 실제 브라우저에서 Svelte 컴포넌트를 직접 테스트할 수 있습니다.
 
-## 설정
+## 설정 {#setup}
 
 Svelte 프로젝트에 WebdriverIO를 설정하려면 컴포넌트 테스트 문서의 [안내](/docs/component-testing#set-up)를 따르세요. 러너 옵션에서 프리셋으로 `svelte`를 선택해야 합니다. 예:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
 npx wdio run ./wdio.conf.js
 ```
 
-## 테스트 작성
+## 테스트 작성 {#writing-tests}
 
 다음과 같은 Svelte 컴포넌트가 있다고 가정해 봅시다:
 

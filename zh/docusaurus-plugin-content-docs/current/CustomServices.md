@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## 条件性工作进程服务
+## 条件性工作进程服务 {#conditional-worker-services}
 
 服务可以决定其工作进程代码对于某次测试运行或某个特定工作进程是否需要。有两个可选的检查：
 
@@ -144,7 +144,7 @@ export default class CustomWorkerService {
 
 如果任一检查抛出错误或被 reject，服务初始化将失败，并给出标识该服务的错误。这与下文所述的服务钩子抛出的错误不同。
 
-## 服务错误处理
+## 服务错误处理 {#service-error-handling}
 
 在服务钩子执行期间抛出的 Error 会被记录，同时运行器会继续运行。如果你的服务中的某个钩子对测试运行器的初始化或清理至关重要，可以使用 `webdriverio` 包导出的 `SevereServiceError` 来停止运行器。
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 在 `beforeTest` 和 `afterTest` 钩子中，`SevereServiceError` 会使当前测试失败，而不是使运行器失败，运行器会继续执行下一个测试。这适用于在 Node.js 中运行的 Mocha 和 Jasmine 测试；使用[浏览器运行器](./Runner.md#browser-runner)时，该错误仅会被记录。
 
-## 从模块导入服务
+## 从模块导入服务 {#import-service-from-module}
 
 现在要使用此服务，唯一需要做的就是将其赋值给 `services` 属性。
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## 在 NPM 上发布服务
+## 在 NPM 上发布服务 {#publish-service-on-npm}
 
 为了让 WebdriverIO 社区更容易使用和发现服务，请遵循以下建议：
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### 将已发布的服务添加到 WDIO CLI 和文档
+### 将已发布的服务添加到 WDIO CLI 和文档 {#add-published-service-to-wdio-cli-and-docs}
 
 我们非常感谢每一个能帮助他人更好地运行测试的新插件！如果你创建了这样的插件，请考虑将其添加到我们的 CLI 和文档中，以便更容易被找到。
 

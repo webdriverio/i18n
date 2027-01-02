@@ -12,11 +12,11 @@ title: Потрібна допомога?
 - [Kevin Lamping](https://www.codementor.io/@kevinlamping)
 - [Add your name to this list](https://github.com/webdriverio/webdriverio/edit/master/website/docs/Support.md)
 
-## Stack Overflow
+## Stack Overflow {#stack-overflow}
 
 Stack Overflow - це популярний форум для запитань рівня коду або якщо ви зіткнулися з певною помилкою. Прочитайте [існуючі запитання](https://stackoverflow.com/questions/tagged/webdriver-io) з тегом webdriver-io або [задайте своє власне](https://stackoverflow.com/questions/ask?tags=webdriver-io)!
 
-## Дискусійні форуми
+## Дискусійні форуми {#discussion-forums}
 
 Існує багато онлайн-форумів, які є чудовим місцем для обговорення функцій, проблем та помилок WebdriverIO, наприклад:
 
@@ -24,6 +24,6 @@ Stack Overflow - це популярний форум для запитань р
 - [Discord Community Server](https://discord.webdriver.io)
 - [#webdriverio Channel on SeleniumHQ Slack](https://join.slack.com/t/seleniumhq/shared_invite/zt-vv33sc0w-VKKQop3WDV_lfrLXGGHvDw)
 
-## Новини
+## Новини {#news}
 
 Щоб дізнатися про останні новини про WebdriverIO, [підписуйтеся на @webdriverio у 𝕏](https://x.com/webdriverio) та офіційний [блог WebdriverIO](/blog) на цьому веб-сайті.

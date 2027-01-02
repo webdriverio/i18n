@@ -12,7 +12,7 @@ description: "Αναζητήστε κάθε επιλογή του DevTools γι�
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Επιλογές λειτουργίας & λειτουργίας live
+## Επιλογές λειτουργίας & λειτουργίας live {#mode--live-mode-options}
 
 | Επιλογή | Τύπος / τιμές | Προεπιλογή | Σημειώσεις |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "Αναζητήστε κάθε επιλογή του DevTools γι�
 | `warmReruns` | `boolean` | `true` | Εκτελεί τις επανεκτελέσεις του πίνακα ελέγχου σε μια συνεδρία browser που παραμένει ανοιχτή για κάθε αρχείο spec. WebdriverIO, μόνο σε λειτουργία live: Mocha και Jasmine με ένα capability στον τοπικό runner. Δείτε [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning). |
 | `recordOrder` | `boolean` | `false` | Καταγράφει τη σειρά με την οποία κάθε σελίδα έλαβε τις απαντήσεις `fetch`/XHR, τους timers, τα animation frames και τα συμβάντα εισόδου, καθώς και τη θέση κάθε εντολής του test μέσα σε αυτή (μία επιπλέον κλήση στη σελίδα ανά εντολή), και τη διατηρεί μαζί με ένα διατηρημένο test και στα αρχεία trace. Η αναπαραγωγή δικτύου τότε αναπαράγει με αυτή τη σειρά. Ο προσαρμογέας Python τη δέχεται ως `record_order`. [Καταγραφή της σειράς των συμβάντων της σελίδας](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Επιλογές απόκρυψης
+## Επιλογές απόκρυψης {#masking-options}
 
 Ισχύουν εξίσου σε λειτουργία live και trace. Δείτε [Απόκρυψη κωδικών πρόσβασης](/docs/devtools/dashboard#password-masking) για το τι καλύπτεται και τι όχι.
 
@@ -34,7 +34,7 @@ description: "Αναζητήστε κάθε επιλογή του DevTools γι�
 | `maskSelectors` | `string[]` | `[]` | Αποκρύπτει επίσης το κείμενο, την τιμή και τα attributes που περιέχουν κείμενο κάθε στοιχείου που ταιριάζει με αυτούς τους CSS selectors, καθώς και οτιδήποτε περιέχεται σε αυτό, στην αναπαραγόμενη σελίδα. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Τιμές που αντικαθίστανται με `••••` σε οτιδήποτε λαμβάνουν ο πίνακας ελέγχου και το trace, επιπλέον των πληκτρολογημένων κωδικών που αποκρύπτει το `maskInputs`: γραμμές εντολών, κονσόλα, δίκτυο, DOM, πηγές. Το `{ env: 'NAME' }` διαβάζει την τιμή από αυτή τη μεταβλητή κατά την εκκίνηση· μια τιμή με λιγότερους από 4 χαρακτήρες αγνοείται με προειδοποίηση ([δείτε Απόκρυψη μυστικών](/docs/devtools/dashboard#secret-redaction)) |
 
-## Επιλογές λειτουργίας trace
+## Επιλογές λειτουργίας trace {#trace-mode-options}
 
 Ισχύουν μόνο όταν `mode: 'trace'`.
 
@@ -50,13 +50,13 @@ description: "Αναζητήστε κάθε επιλογή του DevTools γι�
 | `emitArtifactsManifest` | `boolean` | `false` | Γράφει το `devtools-artifacts-<sessionId>.json`. Ενεργοποιείται αυτόματα όταν ανιχνεύεται reporter του Allure (προαιρετικά στο Nightwatch). Η λειτουργία telemetry το γράφει πάντα· στο WebdriverIO, το `otel` το ενεργοποιεί υποχρεωτικά. [Manifest των artifacts](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | Καταγράφει το `node:assert` (και τους matchers `expect` του framework όπου υποστηρίζεται) ως ενέργειες του trace. [Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## Μόνο για WebdriverIO
+## Μόνο για WebdriverIO {#webdriverio-only}
 
 | Επιλογή | Τύπος / τιμές | Προεπιλογή | Σημειώσεις |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Λειτουργίες trace και telemetry· αγνοείται με προειδοποίηση σε λειτουργία live. Ενεργοποιεί υποχρεωτικά το manifest των artifacts. Στέλνει τα manifests της εκτέλεσης στο OpenTelemetry στο τέλος της εκτέλεσης, μέσω του προαιρετικού peer `@wdio/opentelemetry`. Το `pushTimeoutMs` (προεπιλογή `30000`) οριοθετεί την αναμονή. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Μόνο για Selenium (JavaScript)
+## Μόνο για Selenium (JavaScript) {#selenium-only-javascript}
 
 | Επιλογή | Τύπος / τιμές | Προεπιλογή | Σημειώσεις |
 |---|---|---|---|
@@ -64,13 +64,13 @@ description: "Αναζητήστε κάθε επιλογή του DevTools γι�
 | `headless` | `boolean` | `false` | Εκτελεί τον browser του test σε headless λειτουργία (`--headless=old`). Το παράθυρο του πίνακα ελέγχου δεν επηρεάζεται. |
 | `rerunCommand` | `string` | αυτόματα | Πρότυπο εντολής για επανεκτέλεση ανά test· το `{{testName}}` αντικαθίσταται. Προκύπτει από το argv του runner όταν παραλείπεται. |
 
-## Μόνο για Nightwatch
+## Μόνο για Nightwatch {#nightwatch-only}
 
 | Επιλογή | Τύπος / τιμές | Προεπιλογή | Σημειώσεις |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | Ενεργοποιεί προαιρετικά την καταγραφή μέσω WebDriver BiDi (κονσόλα + εξαιρέσεις JS + δίκτυο). Απαιτεί `webSocketUrl: true` στα capabilities. Σε WebdriverIO και Selenium, το BiDi συνδέεται αυτόματα. Δείτε [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in). |
 
-## Διαφορές ανά προσαρμογέα
+## Διαφορές ανά προσαρμογέα {#per-adapter-differences}
 
 Ορισμένες δυνατότητες του trace είναι περιορισμένες σε συγκεκριμένους προσαρμογείς — δείτε τον [πίνακα υποστήριξης μεταξύ frameworks](/docs/devtools/cross-framework) για την πλήρη εικόνα. Οι πιο σημαντικές:
 

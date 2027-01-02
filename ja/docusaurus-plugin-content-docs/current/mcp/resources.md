@@ -6,16 +6,16 @@ description: "WebdriverIO MCP サーバーの読み取り専用 wdio:// リソ�
 
 MCP リソースは、ライブセッションの状態への読み取り専用アクセスを提供します。ツールとは異なり、リソースは AI モデルが任意のタイミングで取得するものであり、アクションを実行しません。すべてのリソースは `wdio://` URI スキームを使用します。
 
-## リソースとツールの使い分け
+## リソースとツールの使い分け {#when-to-use-resources-vs-tools}
 
 - **リソース** — 操作に応じて変化する周辺的な状態：現在の要素、スクリーンショット、Cookie、アクセシビリティツリー。操作する前にこれらを読み取り、画面上に何があるかを把握します。
 - **ツール** — 状態を変更するアクション：クリック、ナビゲーション、値の設定。
 
 要素の検出には `get_screenshot` よりも `wdio://session/current/elements` を優先してください。すぐに使えるセレクターを返し、消費するトークンもはるかに少なくて済みます。
 
-## セッション履歴
+## セッション履歴 {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 メタデータとステップ数を含む、すべてのブラウザセッションおよびアプリセッションのインデックスです。
 
@@ -36,31 +36,31 @@ MCP リソースは、ライブセッションの状態への読み取り専用�
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 現在アクティブなセッションの JSON ステップログです。ツール名、パラメーター、タイムスタンプを含む、記録されたすべての自動化ステップが含まれます。
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 現在アクティブなセッションに対して生成された WebdriverIO JavaScript です。記録されたステップから自動生成されます。WebdriverIO のテストファイルに貼り付けると、セッションを再現できます。
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 ID で指定した特定のセッションのステップログです。URI テンプレート — `{sessionId}` を `wdio://sessions` から取得した ID に置き換えてください。
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 ID で指定した特定のセッションに対して生成された WebdriverIO JavaScript です。URI テンプレート — `{sessionId}` を `wdio://sessions` から取得した ID に置き換えてください。
 
-## ライブページの状態（現在のセッション）
+## ライブページの状態（現在のセッション） {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 現在のページ上の操作可能な要素です。すぐに使えるセレクター、要素のテキスト、および可視性の情報を返します。
 
@@ -70,7 +70,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 現在のページのアクセシビリティツリーです。デフォルトでは、role、name、selector、および状態属性を含むすべてのノードを返します。ブラウザ専用です。モバイルでは `wdio://session/current/elements` を使用してください。
 
@@ -94,7 +94,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 現在のページまたは画面の Base64 エンコードされた画像としてのスクリーンショットです。自動的にリサイズ（最大 2000px）および圧縮（最大 1 MB）されます。
 
@@ -102,7 +102,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 現在のブラウザセッションのすべての Cookie です。
 
@@ -121,7 +121,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 現在のセッションで開いているすべてのブラウザタブです。ブラウザ専用です。
 
@@ -140,7 +140,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 利用可能な自動化コンテキスト（NATIVE_APP、WEBVIEW）です。モバイル専用です。
 
@@ -150,7 +150,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 現在アクティブな自動化コンテキストです。モバイル専用です。
 
@@ -160,7 +160,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 指定したバンドル ID のアプリのライフサイクル状態です。モバイル専用です。URI テンプレート — `{bundleId}` を iOS のバンドル ID または Android のパッケージ名に置き換えてください。
 
@@ -175,7 +175,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 `set_geolocation` によって設定された、現在のデバイスの位置情報のオーバーライドです。
 
@@ -189,7 +189,7 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 現在のセッションのセッションログです。ブラウザのコンソールメッセージと JavaScript の例外（Chromium セッション）、logcat の出力（Android）、またはクラッシュログ/syslog（iOS）を返します。
 
@@ -205,13 +205,13 @@ ID で指定した特定のセッションに対して生成された WebdriverI
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 現在のセッションに対して WebDriver または Appium サーバーが返した生の capabilities です。デバッグに使用してください。クラウドプロバイダーや Appium によって適用されたデフォルト値を含め、ドライバーが実際に受け入れた値を表示します。
 
-## クラウドプロバイダー
+## クラウドプロバイダー {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 BrowserStack Local バイナリのプラットフォーム固有のダウンロード URL とデーモンのセットアップ手順です。`provider: "browserstack"` で `tunnel: true` または `tunnel: "external"` を使用する前にこれを読み取ってください。お使いの OS とアーキテクチャに対応した正確なコマンドが含まれています。
 
@@ -231,7 +231,7 @@ BrowserStack Local バイナリのプラットフォーム固有のダウンロ�
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 Sauce Connect Proxy のプラットフォーム固有のダウンロード URL とデーモンのセットアップ手順です。`provider: "saucelabs"` で `tunnel: "external"` を使用する前にこれを読み取ってください。`tunnel: true` の場合は、SDK が Sauce Connect を自動的に管理します。
 
@@ -251,7 +251,7 @@ Sauce Connect Proxy のプラットフォーム固有のダウンロード URL �
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 TestMu Tunnel のプラットフォーム固有のダウンロード URL とデーモンのセットアップ手順です。`provider: "testmu"` で `tunnel: "external"` を使用する場合にのみ必要です — `tunnel: true` の場合は、SDK が `@lambdatest/node-tunnel` を介してトンネルを自動的に管理します。
 
@@ -271,7 +271,7 @@ TestMu Tunnel のプラットフォーム固有のダウンロード URL とデ�
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 TestingBot Tunnel のダウンロード URL とデーモンのセットアップ手順です。このトンネルはクロスプラットフォームの Java JAR です（Java 11 以上が必要）。`provider: "testingbot"` で `tunnel: "external"` を使用する場合にのみ必要です — `tunnel: true` の場合は、SDK が `testingbot-tunnel-launcher` を介してトンネルを自動的に管理します。
 
@@ -292,16 +292,16 @@ TestingBot Tunnel のダウンロード URL とデーモンのセットアップ
 }
 ```
 
-## WebdriverIO ドキュメント
+## WebdriverIO ドキュメント {#webdriverio-documentation}
 
 ドキュメントリソースは、WebdriverIO の公式ドキュメントを提供します。コーパスは `https://webdriver.io/llms-full.txt` から取得され、ローカルにキャッシュされます。`WDIO_MCP_CACHE_DIR` でキャッシュの場所を変更できます。`query_docs` の抜粋だけでは不十分な場合に、これらのリソースを使用してください。
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 すべてのドキュメントページを、タイトル、ソースパス、スラッグのタブ区切りの行として一覧表示します。`query_docs` で検索する前にここで正確なタイトルを確認し、その後 `wdio://docs/page/{slug}` を通じてページを読み取ってください。ドキュメントサイトのパスを持たないページは省略されます。これらはサードパーティパッケージのページのセクションであり、スラッグを持たないためです。
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 URI テンプレート：`{slug}` を `wdio://docs/index` から取得したスラッグに置き換えてください。ページを Markdown として返し、40,000 文字を超える場合は注記付きで切り詰められます。スラッグとは、先頭の `/` を除いたページパスで、残りの各 `/` を `~` に置き換えたものです。たとえば、`/docs/appium.md` は `docs~appium.md` になります。不明なスラッグの場合は、プレーンテキストのメッセージが返されます。

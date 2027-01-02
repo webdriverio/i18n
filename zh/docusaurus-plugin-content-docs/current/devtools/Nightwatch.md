@@ -8,7 +8,7 @@ description: "无需修改测试即可将 DevTools 调试界面添加到 Nightwa
 
 要找出测试失败的原因（无论是在本地机器上失败还是仅在 CI 中失败），请参阅[调试 Nightwatch 测试](/docs/devtools/debug-nightwatch-tests)。本页是所有设置和选项的参考文档。
 
-## 安装
+## 安装 {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -16,9 +16,9 @@ npm install @wdio/nightwatch-devtools
 
 需要 Node.js 22.23.4+、24.22.1+ 或 26.15.1+，以及 Nightwatch 3 或更高版本。如需使用 Cucumber，必须在项目中安装 `@cucumber/cucumber`；适配器使用你项目中的副本，而不是自带打包一份。
 
-## 设置
+## 设置 {#setup}
 
-### 标准 Nightwatch（mocha 风格）
+### 标准 Nightwatch（mocha 风格） {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 在 live 模式下，测试结束后运行仍会保持打开，以便你查看结果。关闭 DevTools 窗口即可结束运行，或按 Ctrl+C 退出并保留窗口打开。
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 在导入主导出的同时导入 `cucumberHooksPath`，并将其传给 Cucumber 的 `require` 选项。这会注册 `Before` / `After` 场景钩子以及 `BeforeStep` / `AfterStep` 步骤钩子，其行为与 WebdriverIO 服务的 `beforeScenario` / `afterScenario` 一致。一个在退出前执行的 `After` 钩子会在浏览器会话仍然存活时写出每个场景的 trace。
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## 配置选项
+## 配置选项 {#configuration-options}
 
 | 选项 | 类型 | 默认值 | 描述 |
 |--------|------|---------|-------------|
@@ -116,7 +116,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-## 屏幕录制
+## 屏幕录制 {#screencast}
 
 录制浏览器会话的连续 `.webm` 视频。每个 WebDriver 会话都有各自的录制：运行中途的 `browser.end()`，或 Cucumber 中按场景退出浏览器，都会完成当前视频并为下一个会话开始新的录制。最后一段录制在 Nightwatch 的 `after()` 钩子中完成，每段录制都可以从 Screencast 标签页的下拉菜单中选择。
 
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 有关完整的屏幕录制功能参考（浏览器支持、三个适配器的输出路径），请参阅[屏幕录制页面](/docs/devtools/wdio/screencast)。
 
-## BiDi 捕获（可选启用）
+## BiDi 捕获（可选启用） {#bidi-capture-opt-in}
 
 启用 WebDriver BiDi 来捕获浏览器控制台消息、JS 异常和网络请求。与 selenium-devtools 使用的路径相同——两个适配器在 `@wdio/devtools-core` 中共享相同的连接逻辑。
 
@@ -168,13 +168,13 @@ desiredCapabilities: {
 
 **即使未设置 `bidi: true`，也请设置 `webSocketUrl: true`。** 设置后，适配器会在每个页面的文档开始时注册其页面收集器，从而使 DOM 时间回溯在导航之间保持准确。未设置时，适配器会回退为在每次导航后注入收集器，这可能会错过新页面最初的片刻。
 
-## 直接 WebDriver 读取与远程 Grid
+## 直接 WebDriver 读取与远程 Grid {#direct-webdriver-reads-and-remote-grids}
 
 插件进行的某些读取会直接通过 WebDriver HTTP 传输发送给驱动，而不经过 Nightwatch 的命令队列：页面收集器的探测和数据提取、按操作的快照探测和截图、屏幕录制的截图，以及在未使用 BiDi 的会话中 Chrome 的性能日志。在测试命令运行期间通过队列发出的命令会成为该命令的一部分，并导致其 `await` 在命令完成之前返回，因此这些读取从不加入队列，也绝不会截断测试命令。
 
 它们使用 Nightwatch 自身配置的连接：当设置了 `webdriver.ssl`，或未设置但端口为 443 时使用 https，并使用来自 `webdriver.username` 和 `webdriver.access_key` 的基本认证。因此，使用 https 或需要凭据的远程 Grid 无需为插件做额外配置。
 
-## Trace 模式
+## Trace 模式 {#trace-mode}
 
 无界面的捕获路径——不会打开 DevTools 界面窗口。会话结束时，适配器会将可移植的 `trace-<sessionId>.zip`（或目录）写入 `test-results/` 文件夹（位于解析出的测试 / 配置目录旁），其结构与 WebdriverIO 的 trace 产物相同。
 
@@ -185,7 +185,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### 粒度与 Cucumber
+### 粒度与 Cucumber {#granularity-and-cucumber}
 
 `traceGranularity` 决定一个产物涵盖的范围——`'session'`（默认）、`'spec'` 或 `'test'`。
 
@@ -218,11 +218,11 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # from the devtools monorepo
 
 如果不想安装任何东西就打开 trace，或想分享其链接，请使用位于 [trace.webdriver.io](https://trace.webdriver.io) 的[托管播放器](/docs/devtools/trace-player#hosted-player)：它在你的浏览器标签页中解析 zip，不会上传任何内容；可以通过 `?trace=<url>` 从 URL 打开 zip；并且[链接](/docs/devtools/trace-player#links)可以指定要打开的操作和标签页。
 
-### 按测试切片与 BDD `describe/it` 注意事项
+### 按测试切片与 BDD `describe/it` 注意事项 {#per-test-slicing--the-bdd-describeit-caveat}
 
 按测试的选项——`traceGranularity: 'test'`，以及与之搭配的 `tracePolicy`、`screenshot` 和 `video` 选项——需要一个按测试的钩子来切分每个测试的切片。**exports-object（mocha 风格）**接口和 **Cucumber**（按场景钩子）都提供了这样的钩子，因此能获得真正的按测试切片。**BDD `describe/it`** 接口是例外：Nightwatch 在内部运行每个 `it()`，并且每个模块只触发一次插件的按测试钩子，因此 `traceGranularity: 'test'` 会合并为以第一个测试为键的单个**会话范围**切片。产物清单仍会以正确的状态列出每个测试用例；只有按测试的切片/产物键控会合并。会话和 spec 粒度的 trace 不受影响。
 
-## 示例
+## 示例 {#examples}
 
 可运行的示例位于仓库顶层的 `examples/` 目录中。先构建一次工作区（`pnpm install && pnpm build`），然后在仓库根目录运行：
 
@@ -232,7 +232,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # from the devtools monorepo
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch)（`nightwatch.mobile.conf.cjs`） | Appium（Android 时钟应用；设置 `DEVTOOLS_MOBILE_PLATFORM=ios` 时为 iOS 设置应用） | `pnpm demo:nightwatch:mobile` |
 
-## 移动端（Appium）
+## 移动端（Appium） {#mobile-appium}
 
 Appium 会话在 live 和 trace 模式下都会被捕获。在 `selenium` 下声明 Appium，并设置 `use_appium: true`、`start_process: false` 和 `default_path_prefix: ''`。对于原生应用，请设置 `browserName: null`；否则 Nightwatch 会填入 Firefox，适配器会将该会话视为包含网页。请保持 `bidi` 关闭，因为 Appium 不提供 BiDi。当 `desiredCapabilities` 设置了 `'appium:intercept': true` 且 Appium 运行 appium-interceptor 插件时，会捕获原生应用的网络；参见[原生应用网络](/docs/devtools/mobile#native-app-network)。
 
@@ -263,7 +263,7 @@ module.exports = {
 
 原生会话会记录命令、截图以及来自平台 XML 树的元素数据，不包含 DOM：在 trace 模式下，每个操作的元素列表和无障碍树都基于应用的页面源码构建，页面源码与截图一同读取，在 iOS 上这占了捕获开销的大部分。混合应用的 webview 会像原生应用一样被捕获。可以通过 `pnpm demo:nightwatch:mobile` 试用，需在已构建的 devtools 仓库检出的根目录运行（设置步骤见[运行示例](/docs/devtools/mobile#running-an-example)）。完整的移动端参考请参阅[移动端测试页面](/docs/devtools/mobile)。
 
-## 功能
+## 功能 {#features}
 
 Nightwatch 适配器提供与 WebdriverIO 相同的 DevTools 界面体验。下列每项功能都会在基础的 `globals: nightwatchDevtools({ port: 3000 })` 设置下自动捕获——无需按功能配置（网络日志还需要 `'goog:loggingPrefs': { performance: 'ALL' }`，见[设置](#setup)）。链接指向每项功能的完整参考。
 
@@ -283,7 +283,7 @@ Nightwatch 适配器提供与 WebdriverIO 相同的 DevTools 界面体验。下�
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## 限制
+## 限制 {#limitations}
 
 Nightwatch 提供的框架钩子不如 WebdriverIO 丰富，因此与 WDIO DevTools 服务相比存在一些差异：
 

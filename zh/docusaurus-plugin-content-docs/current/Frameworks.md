@@ -15,7 +15,7 @@ WebdriverIO Runner 内置支持 [Mocha](http://mochajs.org/)、[Jasmine](http://
 将 WebdriverIO 与测试框架集成后，你可以在 spec 文件或步骤定义中通过全局 `browser` 变量访问 WebDriver 实例。
 请注意，WebdriverIO 还会负责实例化和结束 Selenium 会话，因此你无需自己处理。
 
-## 使用 Mocha
+## 使用 Mocha {#using-mocha}
 
 首先，从 NPM 安装适配器包：
 
@@ -57,7 +57,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Mocha 选项
+### Mocha 选项 {#mocha-options}
 
 以下选项可以在你的 `wdio.conf.js` 中使用，以配置 Mocha 环境。__注意：__ 并非所有 Mocha 选项都受支持。`parallel` 仍属于 Mocha 自身的 worker 池，在此处使用会报错——WDIO 测试运行器已经在 capabilities 和 worker 之间并行运行 spec。要同时运行一个 spec 文件中的测试，请使用 [`parallelMode`](#parallelmode)。Mocha 12 的 CLI 也从 yargs 迁移到了 Node 的 `util.parseArgs`；这只影响直接调用 `mocha`，不影响通过 `wdio` 传递的 `mochaOpts`。你可以将这些框架选项作为参数传递，例如：
 
@@ -77,7 +77,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 支持以下 Mocha 选项：
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -85,7 +85,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -93,7 +93,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -101,7 +101,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -109,7 +109,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -117,7 +117,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -125,7 +125,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -133,7 +133,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -141,7 +141,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -149,7 +149,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -157,7 +157,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -165,7 +165,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -173,7 +173,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -181,7 +181,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -189,7 +189,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -197,7 +197,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -205,7 +205,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -213,7 +213,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-## 使用 Jasmine
+## 使用 Jasmine {#using-jasmine}
 
 首先，从 NPM 安装适配器包：
 
@@ -223,7 +223,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 然后，你可以通过在配置中设置 `jasmineOpts` 属性来配置 Jasmine 环境。所有选项的列表可以在 [Jasmine 项目网站](https://jasmine.github.io/api/edge/Configuration.html)上找到。
 
-### Jasmine 选项
+### Jasmine 选项 {#jasmine-options}
 
 以下选项可以在你的 `wdio.conf.js` 中通过 `jasmineOpts` 属性使用，以配置 Jasmine 环境。有关这些配置选项的更多信息，请查看 [Jasmine 文档](https://jasmine.github.io/api/edge/Configuration)。你可以将这些框架选项作为参数传递，例如：
 
@@ -243,7 +243,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 支持以下 Jasmine 选项：
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -251,7 +251,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -259,7 +259,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -267,7 +267,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -275,7 +275,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -283,7 +283,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -291,7 +291,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -299,7 +299,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -307,7 +307,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -315,7 +315,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -323,7 +323,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -331,7 +331,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -339,7 +339,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -347,7 +347,7 @@ Jasmine 操作的默认超时间隔。
 
 </Option>
 
-### 断言
+### 断言 {#assertions}
 
 在 Jasmine 中，全局 `expect` 结合了 Jasmine 的 matcher 和 [WebdriverIO matcher](/docs/api/expect-webdriverio)：
 
@@ -378,7 +378,7 @@ await expect(some($$('li'))).toHaveAttribute('data-state', 'on')
 
 对于 TypeScript，请将 `jasmine` 添加到 `types` 中，参见 [TypeScript 设置](/docs/typescript)。
 
-## 使用 Cucumber
+## 使用 Cucumber {#using-cucumber}
 
 首先，从 NPM 安装适配器包：
 
@@ -392,7 +392,7 @@ Cucumber 的选项可以在配置文件中通过 `cucumberOpts` 提供。完整�
 
 要快速上手 Cucumber，请查看我们的 [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate) 项目，它附带了入门所需的所有步骤定义，你可以立即开始编写 feature 文件。
 
-### Cucumber 选项
+### Cucumber 选项 {#cucumber-options}
 
 以下选项可以在你的 `wdio.conf.js` 中通过 `cucumberOpts` 属性使用，以配置 Cucumber 环境：
 
@@ -411,7 +411,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -419,7 +419,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -444,7 +444,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -452,7 +452,7 @@ cucumberOpts: {
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -460,7 +460,7 @@ cucumberOpts: {
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -475,7 +475,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -490,7 +490,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -498,7 +498,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -507,7 +507,7 @@ cucumberOpts: {
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -515,7 +515,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -523,7 +523,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -531,7 +531,7 @@ cucumberOpts: {
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -539,7 +539,7 @@ feature 文件的默认语言
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -547,7 +547,7 @@ feature 文件的默认语言
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -556,7 +556,7 @@ WebdriverIO 主要只支持将输出写入文件的[格式化器](https://github
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -564,7 +564,7 @@ WebdriverIO 主要只支持将输出写入文件的[格式化器](https://github
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -573,7 +573,7 @@ WebdriverIO 主要只支持将输出写入文件的[格式化器](https://github
 </Option>
 ***请注意，这是 @wdio/cucumber-framework 特有的选项，cucumber-js 本身无法识别***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -582,7 +582,7 @@ WebdriverIO 主要只支持将输出写入文件的[格式化器](https://github
 </Option>
 ***请注意，这是 @wdio/cucumber-framework 特有的选项，cucumber-js 本身无法识别***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -591,7 +591,7 @@ WebdriverIO 主要只支持将输出写入文件的[格式化器](https://github
 </Option>
 ***请注意，这是 @wdio/cucumber-framework 特有的选项，cucumber-js 本身无法识别***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -600,7 +600,7 @@ WebdriverIO 主要只支持将输出写入文件的[格式化器](https://github
 </Option>
 Cucumber 按以下顺序合并值：Cucumber 的默认值，然后是 profile 或配置文件（未设置 [`file`](#file) 时，为工作目录中 Cucumber 的默认文件，例如 `cucumber.js`），最后是 `cucumberOpts`。因此 `cucumberOpts` 中的值优先于 profile，而 profile 中的值优先于 Cucumber 的默认值。两者的 `tags` 和 `retryTagFilter` 会用 `and` 连接，列表（例如 `require`、`import`、`name`）会合并在一起。profile 的 `require` 或 `import` 中的文件夹不会被加载（请使用 glob）。profile 或配置文件中的 `paths`、`requireModule` 和 `loader` 不会被使用：feature 文件来自 `specs`，模块来自 `cucumberOpts.requireModule`，并且 worker 会记录一条警告。profile 中的 `parallel` 和 `shard` 同样不会被使用（由 WebdriverIO 运行 worker），并且 profile 不会开启 `publish`：请在 `cucumberOpts` 中设置。
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -608,7 +608,7 @@ Cucumber 按以下顺序合并值：Cucumber 的默认值，然后是 profile �
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -616,7 +616,7 @@ Cucumber 按以下顺序合并值：Cucumber 的默认值，然后是 profile �
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -624,7 +624,7 @@ World 的参数，可通过 `this.parameters` 访问。
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ World 的参数，可通过 `this.parameters` 访问。
 </Option>
 ***请注意，这是 @wdio/cucumber-framework 特有的选项，cucumber-js 本身无法识别***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -642,7 +642,7 @@ World 的参数，可通过 `this.parameters` 访问。
 </Option>
 ***请注意，这是 @wdio/cucumber-framework 特有的选项，cucumber-js 本身无法识别***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -651,7 +651,7 @@ World 的参数，可通过 `this.parameters` 访问。
 </Option>
 ***请注意，这是 @wdio/cucumber-framework 特有的选项，cucumber-js 本身无法识别***<br/>
 
-### 在 Cucumber 中跳过测试
+### 在 Cucumber 中跳过测试 {#skipping-tests-in-cucumber}
 
 请注意，如果你使用 `cucumberOpts` 中常规的 cucumber 测试过滤功能来跳过测试，那么该测试会在 capabilities 中配置的所有浏览器和设备上被跳过。为了能够仅针对特定的 capabilities 组合跳过 scenario，并在不必要时不启动会话，webdriverio 为 cucumber 提供了以下特定的标签语法：
 
@@ -668,7 +668,7 @@ World 的参数，可通过 `this.parameters` 访问。
 - `@skip(browserName=["chrome","firefox"])`：被标记的项在 chrome 和 firefox 浏览器上都会被跳过。
 - `@skip(browserName=/i.*explorer/)`：浏览器与正则表达式匹配的 capabilities 将被跳过（例如 `iexplorer`、`internet explorer`、`internet-explorer` 等）。
 
-### 导入步骤定义辅助函数
+### 导入步骤定义辅助函数 {#import-step-definition-helper}
 
 要使用 `Given`、`When` 或 `Then` 等步骤定义辅助函数或钩子，你需要从 `@cucumber/cucumber` 导入它们，例如：
 
@@ -684,7 +684,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 这可以确保你在 WebdriverIO 框架中使用正确的辅助函数，并允许你在其他类型的测试中使用独立的 Cucumber 版本。
 
-### 发布报告
+### 发布报告 {#publishing-report}
 
 Cucumber 提供了将测试运行报告发布到 `https://reports.cucumber.io/` 的功能，可以通过在 `cucumberOpts` 中设置 `publish` 标志或配置 `CUCUMBER_PUBLISH_TOKEN` 环境变量来控制。然而，当你使用 `WebdriverIO` 执行测试时，这种方式存在一个限制：它会为每个 feature 文件单独更新报告，导致难以查看汇总报告。
 
@@ -719,7 +719,7 @@ export const config = {
 
 请注意，`./reports/` 是存储 `cucumber message` 报告的目录。
 
-## 使用 Vitest
+## 使用 Vitest {#using-vitest}
 
 `@wdio/vitest-framework` 通过 WDIO 测试运行器运行以 [Vitest](https://vitest.dev/) 语法编写的 spec。当你想使用 Vitest 的 API，尤其是 [fixture](pageobjects#page-objects-as-fixtures) 和 `test.concurrent` 时，可以使用它。否则，Mocha 是默认选择。[Vitest 框架](vitest-framework)指南介绍了选项、全局变量、钩子、mock、快照、重试和限制。
 
@@ -764,7 +764,7 @@ export const config: WebdriverIO.Config = {
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### 安装 Serenity/JS
+### 安装 Serenity/JS {#installing-serenityjs}
 
 要将 Serenity/JS 添加到[现有的 WebdriverIO 项目](https://webdriver.io/docs/gettingstarted)中，请从 NPM 安装以下 Serenity/JS 模块：
 
@@ -892,7 +892,7 @@ export const config = {
 - [Serenity/JS Mocha 配置选项](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [WebdriverIO 配置文件](configurationfile)
 
-### 生成 Serenity BDD 报告和活文档
+### 生成 Serenity BDD 报告和活文档 {#producing-serenity-bdd-reports-and-living-documentation}
 
 [Serenity BDD 报告和活文档](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports)由 [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli) 生成，
 这是一个由 [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io) 模块下载和管理的 Java 程序。
@@ -925,7 +925,7 @@ export const config = {
 - [`SerenityBDDReporter` API 文档](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io)中的配置示例，
 - [GitHub 上的 Serenity/JS 示例](https://github.com/serenity-js/serenity-js/tree/main/examples)。
 
-### 使用 Serenity/JS Screenplay Pattern API
+### 使用 Serenity/JS Screenplay Pattern API {#using-serenityjs-screenplay-pattern-apis}
 
 [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) 是一种创新的、以用户为中心的方法，用于编写高质量的自动化验收测试。它引导你有效地使用抽象层，
 帮助你的测试场景体现业务领域的术语，并在团队中培养良好的测试和软件工程习惯。

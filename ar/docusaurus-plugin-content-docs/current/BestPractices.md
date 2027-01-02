@@ -8,7 +8,7 @@ description: "اكتب اختبارات سريعة ومتينة باستخدام
 
 يهدف هذا الدليل إلى مشاركة أفضل ممارساتنا التي تساعدك على كتابة اختبارات عالية الأداء ومتينة.
 
-## استخدم محددات متينة
+## استخدم محددات متينة {#use-resilient-selectors}
 
 باستخدام محددات متينة في مواجهة التغييرات في DOM، سيكون لديك عدد أقل من الاختبارات الفاشلة أو حتى لن تفشل أي اختبارات عندما تتم على سبيل المثال إزالة class من عنصر ما.
 
@@ -30,7 +30,7 @@ await $('#submit-button')
 
 __ملاحظة:__ لمعرفة جميع المحددات الممكنة التي يدعمها WebdriverIO، راجع صفحة [المحددات](./Selectors.md) الخاصة بنا.
 
-## قلّل عدد استعلامات العناصر
+## قلّل عدد استعلامات العناصر {#limit-the-amount-of-element-queries}
 
 في كل مرة تستخدم فيها الأمر [`$`](https://webdriver.io/docs/api/browser/$) أو [`$$`](https://webdriver.io/docs/api/browser/$$) (ويشمل ذلك ربطها بشكل متسلسل)، يحاول WebdriverIO تحديد موقع العنصر في DOM. هذه الاستعلامات مكلفة، لذا يجب أن تحاول تقليلها قدر الإمكان.
 
@@ -56,7 +56,7 @@ await $('table tr td')
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### فضّل تحديد موقع عنصر واحد بدلاً من أخذ واحد من قائمة
+### فضّل تحديد موقع عنصر واحد بدلاً من أخذ واحد من قائمة {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 ليس من الممكن دائماً القيام بذلك، ولكن باستخدام CSS pseudo-classes مثل [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child) يمكنك مطابقة العناصر بناءً على فهارسها في قائمة العناصر الفرعية لعناصرها الأب.
 
@@ -74,7 +74,7 @@ await $$('table tr')[15]
 await $('table tr:nth-child(15)')
 ```
 
-## استخدم التأكيدات المدمجة
+## استخدم التأكيدات المدمجة {#use-the-built-in-assertions}
 
 لا تستخدم التأكيدات اليدوية التي لا تنتظر تلقائياً تطابق النتائج، لأن ذلك سيتسبب في اختبارات غير مستقرة.
 
@@ -91,7 +91,7 @@ expect(await button.isDisplayed()).toBe(true)
 await expect(button).toBeDisplayed()
 ```
 
-## التحميل الكسول وربط الـ promises
+## التحميل الكسول وربط الـ promises {#lazy-loading-and-promise-chaining}
 
 يمتلك WebdriverIO بعض الحيل عندما يتعلق الأمر بكتابة كود نظيف، إذ يمكنه تحميل العنصر بشكل كسول (lazy load)، مما يسمح لك بربط الـ promises بشكل متسلسل ويقلل من عدد `await`. كما يسمح لك هذا بتمرير العنصر كـ ChainablePromiseElement بدلاً من Element ويسهّل الاستخدام مع page objects.
 
@@ -115,7 +115,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## لا تُفرط في استخدام الأوامر والتأكيدات
+## لا تُفرط في استخدام الأوامر والتأكيدات {#dont-overuse-commands-and-assertions}
 
 عند استخدام expect.toBeDisplayed فإنك تنتظر ضمنياً أيضاً وجود العنصر. لا حاجة لاستخدام أوامر waitForXXX عندما يكون لديك بالفعل تأكيد يقوم بنفس الشيء.
 
@@ -156,15 +156,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## الاختبارات الديناميكية
+## الاختبارات الديناميكية {#dynamic-tests}
 
 استخدم متغيرات البيئة لتخزين بيانات الاختبار الديناميكية، مثل بيانات الاعتماد السرية، داخل بيئتك بدلاً من كتابتها بشكل ثابت في الاختبار. توجه إلى صفحة [تحديد معاملات الاختبارات](parameterize-tests) لمزيد من المعلومات حول هذا الموضوع.
 
-## افحص الكود الخاص بك
+## افحص الكود الخاص بك {#lint-your-code}
 
 باستخدام eslint لفحص الكود الخاص بك، يمكنك اكتشاف الأخطاء مبكراً، استخدم [قواعد الفحص](https://www.npmjs.com/package/eslint-plugin-wdio) الخاصة بنا للتأكد من تطبيق بعض أفضل الممارسات دائماً.
 
-## لا تستخدم التوقف المؤقت
+## لا تستخدم التوقف المؤقت {#dont-pause}
 
 قد يكون من المغري استخدام الأمر pause، لكن استخدامه فكرة سيئة لأنه ليس متيناً وسيتسبب فقط في اختبارات غير مستقرة على المدى الطويل.
 
@@ -180,7 +180,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## الحلقات غير المتزامنة
+## الحلقات غير المتزامنة {#async-loops}
 
 عندما يكون لديك كود غير متزامن تريد تكراره، من المهم أن تعرف أنه ليست كل الحلقات قادرة على ذلك.
 على سبيل المثال، دالة forEach الخاصة بالمصفوفات لا تسمح باستدعاءات راجعة (callbacks) غير متزامنة، كما يمكن قراءته على [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach).
@@ -209,7 +209,7 @@ for (const character of characters) {
 }
 ```
 
-## اجعل الأمر بسيطاً
+## اجعل الأمر بسيطاً {#keep-it-simple}
 
 نرى أحياناً مستخدمينا يقومون بتعيين (map) بيانات مثل النصوص أو القيم. غالباً ما لا يكون هذا ضرورياً وغالباً ما يكون مؤشراً على كود سيئ (code smell)، راجع الأمثلة أدناه لمعرفة سبب ذلك.
 
@@ -285,7 +285,7 @@ class BetterExample {
 }
 ```
 
-## تنفيذ الكود بشكل متوازٍ
+## تنفيذ الكود بشكل متوازٍ {#executing-code-in-parallel}
 
 إذا كنت لا تهتم بالترتيب الذي يتم به تشغيل بعض الكود، يمكنك استخدام [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) لتسريع التنفيذ.
 

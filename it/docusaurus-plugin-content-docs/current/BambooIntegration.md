@@ -45,7 +45,7 @@ I report saranno simili per tutti i framework e puoi usarne uno qualsiasi: Mocha
 
 A questo punto, supponiamo che tu abbia già scritto i test, che i risultati vengano generati nella cartella ```./testresults/``` e che il tuo Bamboo sia attivo e funzionante.
 
-## Integra i tuoi test in Bamboo
+## Integra i tuoi test in Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Apri il tuo progetto Bamboo
     > Crea un nuovo piano, collega il tuo repository (assicurati che punti sempre alla versione più recente del repository) e crea le tue fasi
@@ -72,15 +72,15 @@ A questo punto, supponiamo che tu abbia già scritto i test, che i risultati ven
 
 Una volta completata questa *scienza missilistica*, abilita il piano ed eseguilo. Il risultato finale sarà simile a questo:
 
-## Test riuscito
+## Test riuscito {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Test fallito
+## Test fallito {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Fallito e corretto
+## Fallito e corretto {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

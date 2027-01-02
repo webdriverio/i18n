@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # 使用方法
 
-## 构建可视化报告
+## 构建可视化报告 {#building-the-visual-report}
 
 在运行视觉测试并生成 `output.json` 文件后，您可以使用 CLI 或交互式提示来构建可视化报告。
 
-### CLI 用法
+### CLI 用法 {#cli-usage}
 
 您可以运行以下 CLI 命令来生成报告：
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### 必需选项：
+#### 必需选项： {#required-options}
 
 -   `--jsonOutput`：视觉测试服务生成的 `output.json` 文件的相对路径。该路径相对于您执行命令所在的目录。
 -   `--reportFolder`：存储生成报告的相对目录。该路径同样相对于您执行命令所在的目录。
 
-#### 可选选项：
+#### 可选选项： {#optional-options}
 
 -   `--logLevel`：设置为 `debug` 以获取详细日志，这在排查问题时特别有用。
 
-#### 示例
+#### 示例 {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### 查看报告
+#### 查看报告 {#viewing-the-report}
 
 :::warning
 **不通过本地服务器提供服务**而直接在浏览器中打开 `path/to/report/index.html` 是**无法**正常工作的。
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 现在，您可以在浏览器中打开提供的 URL 来查看报告。
 
-### 使用交互式提示
+### 使用交互式提示 {#using-interactive-prompts}
 
 或者，您可以运行以下命令并回答提示来生成报告：
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### 查看报告
+#### 查看报告 {#viewing-the-report-1}
 
 :::warning
 **不通过本地服务器提供服务**而直接在浏览器中打开 `path/to/report/index.html` 是**无法**正常工作的。

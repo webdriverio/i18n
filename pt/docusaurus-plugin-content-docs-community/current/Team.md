@@ -5,7 +5,7 @@ title: Equipe
 
 O desenvolvimento do WebdriverIO é liderado por uma equipe dedicada de desenvolvedores e SDETs de várias empresas, além de contribuições de pessoas ao redor do mundo.
 
-## Comitê Diretor Técnico
+## Comitê Diretor Técnico {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ O desenvolvimento do WebdriverIO é liderado por uma equipe dedicada de desenvol
     Arquiteto Sênior de Soluções <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## Colaboradores do Projeto
+## Colaboradores do Projeto {#project-collaborators}
 
 <Card
     name="Baruch Velez"

@@ -8,7 +8,7 @@ WebdriverIO to idealne narzędzie do automatyzacji przeglądarki. Rozszerzenia p
 
 Załaduj rozszerzenie przed pierwszą nawigacją, korzystając z poniższej konfiguracji capabilities. Aby zainstalować i usunąć rozszerzenie w trakcie sesji [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension), użyj [`installExtension`](/docs/api/browser/installExtension) oraz [`uninstallExtension`](/docs/api/browser/uninstallExtension).
 
-## Ładowanie rozszerzenia do przeglądarki
+## Ładowanie rozszerzenia do przeglądarki {#loading-a-web-extension-into-the-browser}
 
 W pierwszym kroku musimy załadować testowane rozszerzenie do przeglądarki w ramach naszej sesji. Działa to inaczej w Chrome i w Firefox.
 
@@ -18,7 +18,7 @@ Ta dokumentacja pomija rozszerzenia dla Safari, ponieważ ich wsparcie jest mocn
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Rozszerzenie można załadować w Chrome, przekazując zakodowany w `base64` ciąg pliku `crx` lub podając ścieżkę do folderu rozszerzenia. Najprościej jest zrobić to drugie, definiując capabilities Chrome w następujący sposób:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 Aby utworzyć profil Firefox zawierający rozszerzenia, możesz użyć [Firefox Profile Service](/docs/firefox-profile-service), aby odpowiednio skonfigurować sesję. Możesz jednak napotkać problemy, gdy lokalnie rozwijane rozszerzenie nie może zostać załadowane z powodu problemów z podpisem. W takim przypadku możesz również załadować rozszerzenie w hooku `before` za pomocą komendy [`installAddOn`](/docs/api/gecko#installaddon), np.:
 
@@ -97,7 +97,7 @@ Do wygenerowania pliku `.xpi` zaleca się użycie pakietu NPM [`web-ext`](https:
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## Instalacja rozszerzenia w trakcie sesji
+## Instalacja rozszerzenia w trakcie sesji {#install-an-extension-during-the-session}
 
 Od wersji v10 [`browser.installExtension`](/docs/api/browser/installExtension) i [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) instalują rozszerzenie przeglądarki w trakcie sesji WebDriver BiDi i zwracają jego id. Używaj ich, gdy rozszerzenie nie może być obecne przy uruchomieniu lub gdy ten sam test je instaluje, sprawdza i usuwa.
 
@@ -140,7 +140,7 @@ Sesja musi obsługiwać WebDriver BiDi. Sesja klasyczna zgłasza błąd `install
 
 `uninstallExtension` przyjmuje ciąg id zwrócony przez `installExtension`.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome i Edge implementują `webExtension.install`, ale pozostawiają tę funkcję wyłączoną, dopóki nie uruchomisz przeglądarki z `--enable-unsafe-extension-debugging` i `--remote-debugging-pipe`. Chrome 136 i nowsze wymagają również `--user-data-dir` zawsze, gdy ustawiony jest `--remote-debugging-pipe`. Bez tych argumentów komenda kończy się błędem `unknown error - Method not available`.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Dla Edge użyj `ms:edgeOptions`. Firefox ładuje rozszerzenie w zwykłej sesji BiDi i nie potrzebuje tych argumentów.
 
-## Porady i wskazówki
+## Porady i wskazówki {#tips--tricks}
 
 Poniższa sekcja zawiera zestaw przydatnych porad i wskazówek, które mogą pomóc podczas testowania rozszerzenia przeglądarki.
 
-### Testowanie okna popup w Chrome
+### Testowanie okna popup w Chrome {#test-popup-modal-in-chrome}
 
 Jeśli zdefiniujesz wpis akcji przeglądarki `default_popup` w [manifeście rozszerzenia](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action), możesz przetestować tę stronę HTML bezpośrednio, ponieważ kliknięcie ikony rozszerzenia na górnym pasku przeglądarki nie zadziała. Zamiast tego musisz bezpośrednio otworzyć plik HTML okna popup.
 

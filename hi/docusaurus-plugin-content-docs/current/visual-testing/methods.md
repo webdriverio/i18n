@@ -6,17 +6,17 @@ description: "स्क्रीनशॉट कैप्चर करने औ
 
 निम्नलिखित मेथड्स ग्लोबल WebdriverIO [`browser`](/docs/api/browser)-ऑब्जेक्ट में जोड़े जाते हैं।
 
-## Save मेथड्स
+## Save मेथड्स {#save-methods}
 
 :::info TIP
 Save मेथड्स का उपयोग केवल तभी करें जब आप स्क्रीन की तुलना **नहीं** करना चाहते, बल्कि केवल एक एलिमेंट-/स्क्रीनशॉट चाहते हैं।
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 किसी एलिमेंट की इमेज सेव करता है।
 
-#### उपयोग
+#### उपयोग {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support}
 
 - डेस्कटॉप ब्राउज़र
 - मोबाइल ब्राउज़र
 - मोबाइल हाइब्रिड ऐप्स
 - मोबाइल नेटिव ऐप्स
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters}
 
 -   **`element`:**
     -   **अनिवार्य:** हाँ
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Save Options](./method-options#save-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output}
 
 [Test Output](./test-output#savescreenelementfullpagescreen) पेज देखें।
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 किसी व्यूपोर्ट की इमेज सेव करता है।
 
-#### उपयोग
+#### उपयोग {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support-1}
 
 - डेस्कटॉप ब्राउज़र
 - मोबाइल ब्राउज़र
 - मोबाइल हाइब्रिड ऐप्स
 - मोबाइल नेटिव ऐप्स
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters-1}
 -   **`tag`:**
     -   **अनिवार्य:** हाँ
     -   **टाइप:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Save Options](./method-options#save-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output-1}
 
 [Test Output](./test-output#savescreenelementfullpagescreen) पेज देखें।
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### उपयोग
+#### उपयोग {#usage-2}
 
 पूरी स्क्रीन की इमेज सेव करता है।
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support-2}
 
 - डेस्कटॉप ब्राउज़र
 - मोबाइल ब्राउज़र
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters-2}
 -   **`tag`:**
     -   **अनिवार्य:** हाँ
     -   **टाइप:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Save Options](./method-options#save-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output-2}
 
 [Test Output](./test-output#savescreenelementfullpagescreen) पेज देखें।
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 टैब करने योग्य (tabbable) लाइनों और डॉट्स के साथ पूरी स्क्रीन की इमेज सेव करता है।
 
-#### उपयोग
+#### उपयोग {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support-3}
 
 - डेस्कटॉप ब्राउज़र
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters-3}
 -   **`tag`:**
     -   **अनिवार्य:** हाँ
     -   **टाइप:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Save Options](./method-options#save-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output-3}
 
 [Test Output](./test-output#savescreenelementfullpagescreen) पेज देखें।
 
-## Check मेथड्स
+## Check मेथड्स {#check-methods}
 
 :::info TIP
 जब `check`-मेथड्स का पहली बार उपयोग किया जाता है, तो आपको लॉग्स में नीचे दी गई चेतावनी दिखाई देगी। इसका मतलब है कि यदि आप अपनी बेसलाइन बनाना चाहते हैं तो आपको `save`- और `check`-मेथड्स को एक साथ उपयोग करने की आवश्यकता नहीं है।
@@ -174,11 +174,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 किसी एलिमेंट की इमेज की तुलना बेसलाइन इमेज से करता है।
 
-#### उपयोग
+#### उपयोग {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support-4}
 
 - डेस्कटॉप ब्राउज़र
 - मोबाइल ब्राउज़र
 - मोबाइल हाइब्रिड ऐप्स
 - मोबाइल नेटिव ऐप्स
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters-4}
 -   **`element`:**
     -   **अनिवार्य:** हाँ
     -   **टाइप:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Compare/Check Options](./method-options#compare-check-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output-4}
 
 [Test Output](./test-output#checkscreenelementfullpagescreen) पेज देखें।
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 किसी व्यूपोर्ट की इमेज की तुलना बेसलाइन इमेज से करता है।
 
-#### उपयोग
+#### उपयोग {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support-5}
 
 - डेस्कटॉप ब्राउज़र
 - मोबाइल ब्राउज़र
 - मोबाइल हाइब्रिड ऐप्स
 - मोबाइल नेटिव ऐप्स
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters-5}
 -   **`tag`:**
     -   **अनिवार्य:** हाँ
     -   **टाइप:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Compare/Check Options](./method-options#compare-check-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output-5}
 
 [Test Output](./test-output#checkscreenelementfullpagescreen) पेज देखें।
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 पूरी स्क्रीन की इमेज की तुलना बेसलाइन इमेज से करता है।
 
-#### उपयोग
+#### उपयोग {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support-6}
 
 - डेस्कटॉप ब्राउज़र
 - मोबाइल ब्राउज़र
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters-6}
 -   **`tag`:**
     -   **अनिवार्य:** हाँ
     -   **टाइप:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Compare/Check Options](./method-options#compare-check-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output-6}
 
 [Test Output](./test-output#checkscreenelementfullpagescreen) पेज देखें।
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 टैब करने योग्य (tabbable) लाइनों और डॉट्स के साथ पूरी स्क्रीन की इमेज की तुलना बेसलाइन इमेज से करता है।
 
-#### उपयोग
+#### उपयोग {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### सपोर्ट
+#### सपोर्ट {#support-7}
 
 - डेस्कटॉप ब्राउज़र
 
-#### पैरामीटर्स
+#### पैरामीटर्स {#parameters-7}
 -   **`tag`:**
     -   **अनिवार्य:** हाँ
     -   **टाइप:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **अनिवार्य:** नहीं
     -   **टाइप:** ऑप्शन्स का एक ऑब्जेक्ट, देखें [Compare/Check Options](./method-options#compare-check-options)
 
-#### आउटपुट:
+#### आउटपुट: {#output-7}
 
 [Test Output](./test-output#checkscreenelementfullpagescreen) पेज देखें।

@@ -14,7 +14,7 @@ description: "شغّل اختبارات Mocha أو سيناريوهات Cucumber
 يتطلب الوضع المتوازي القدرة التجريبية `'wdio:experimentalBiDiCommands'`، التي تغيّر طريقة تنفيذ أوامر العناصر في كل اختبار، وليس في الاختبارات المتوازية فقط. راجع [تغييرات سلوك أوامر عناصر BiDi](#behavior-changes-of-the-bidi-element-commands).
 :::
 
-## تفعيل الوضع المتوازي
+## تفعيل الوضع المتوازي {#enable-parallel-mode}
 
 تحتاج إلى:
 
@@ -26,7 +26,7 @@ description: "شغّل اختبارات Mocha أو سيناريوهات Cucumber
 
 إذا لم تكن الجلسة تستخدم BiDi، أو كانت القدرة مفقودة، يسجّل WebdriverIO تحذيرًا ويشغّل الاختبارات واحدًا تلو الآخر. بدون `parallelMode`، لا يتغير شيء.
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 يعمل كلا الاختبارين في الوقت نفسه، كلٌّ في نافذته الخاصة. تعمل `browser.url()` و`$()` و`expect()` على نافذة الاختبار الذي يستدعيها.
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -86,7 +86,7 @@ export const config: WebdriverIO.Config = {
 
 يعمل كل سيناريو في ملف feature في نافذته الخاصة. تعمل الملفات الشخصية (`cucumberOpts.profiles` و`cucumberOpts.file`)، وملفات spec مع أرقام الأسطر (`--spec ./features/login.feature:5`)، والخيارات `tags` و`name` و`order` و`strict` و`dryRun` و`failFast` و`retry` و`retryTagFilter` كما في التشغيل التسلسلي. يتم الإبلاغ عن الميزات والسيناريوهات والخطوات والخطافات (hooks) كما في التشغيل التسلسلي، وكذلك مع `ignoreUndefinedDefinitions` و`failAmbiguousDefinitions` و`tagsInTitle` و`scenarioLevelReporter`.
 
-## الخيارات
+## الخيارات {#options}
 
 | الخيار | القيم | الافتراضي | الوصف |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ export const config: WebdriverIO.Config = {
 
 يحدد `maxParallelContexts` عدد الخانات (slots). تشغّل كل خانة اختبارًا واحدًا في كل مرة، وتفتح نافذة اختبارها التالي أثناء تشغيل الاختبار الحالي، وتغلق النافذة السابقة في الخلفية. لذلك قد يكون ما يصل إلى 3 × `maxParallelContexts` نافذة، بالإضافة إلى النافذة الأولى للجلسة، مفتوحًا لفترة قصيرة: يمكن لكل خانة أن تحتفظ بنافذة نشطة، ونافذة مُجهّزة مسبقًا، ونافذة قيد الإغلاق. لا يغلق الوضع المتوازي إلا النوافذ التي فتحها.
 
-## الاختيار بين `contexts` و`userContexts`
+## الاختيار بين `contexts` و`userContexts` {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## ما يمتلكه كل اختبار
+## ما يمتلكه كل اختبار {#what-each-test-owns}
 
 داخل اختبار متوازٍ، تعمل هذه الأوامر على نافذة الاختبار نفسه:
 
@@ -129,7 +129,7 @@ await outside.$('h1').getText()
 - `mockClearAll()`، `mockRestoreAll()`: فقط المحاكيات التي أنشأها الاختبار، بما في ذلك في خطاف `before()` الخاص به وفي علامات التبويب التي فتحها. أما المحاكيات التي أُنشئت في خطاف `beforeSuite` في `wdio.conf.ts`، خارج نوافذ الاختبار، فتبقى
 - لقطات الشاشة: `saveScreenshot`، `takeElementScreenshot`
 
-## الأوامر التي ترمي استثناءً في الوضع المتوازي
+## الأوامر التي ترمي استثناءً في الوضع المتوازي {#commands-that-throw-in-parallel-mode}
 
 تعمل بعض الأوامر على المتصفح بأكمله أو الجلسة بأكملها، لذا لا يمكنها استهداف نافذة اختبار واحد. داخل اختبار متوازٍ، ترمي استثناءً بدلًا من التأثير على اختبار آخر:
 
@@ -148,9 +148,9 @@ await outside.$('h1').getText()
 
 كذلك ترمي جميع أوامر WebDriver Classic الأخرى استثناءً. المسموح بها فقط هي `status` و`getTimeouts` و`getWindowHandles`. إذا عاد أحد أوامر WebdriverIO إلى WebDriver Classic في الوضع المتوازي دون أن تستدعي أمر Classic، يُرجى [الإبلاغ عن ذلك](https://github.com/webdriverio/webdriverio/issues/new/choose).
 
-## الخطافات والمهلات
+## الخطافات والمهلات {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - تعمل `before()` و`after()` في ملف spec **مرة واحدة لكل اختبار**، وليس مرة واحدة لكل `describe`، لأن لكل اختبار نافذته الخاصة. يشغّل كل اختبار `before` و`beforeEach` والاختبار و`afterEach` و`after` في نافذته. ضع الإعداد الذي يجب أن يعمل مرة واحدة لكل ملف spec في خطافي `beforeSuite` / `afterSuite` في `wdio.conf.ts`. فهذه تعمل مرة واحدة، خارج أي نافذة اختبار.
 - لأن كل اختبار يشغّل خطافاته الخاصة، فإن الخطاف الفاشل لا يؤثر إلا على اختباره. يُبلَّغ عن فشل `before()` أو `after()` مرة واحدة لكل اختبار، وليس مرة واحدة لـ `describe`، لأن الوضع المتوازي يشغّله مرة لكل اختبار. لا يوقف فشل `beforeEach()` أو `afterEach()` الاختبارات الأخرى في `describe`. أما في التشغيل التسلسلي، فيتخطاها Mocha. مع `failHookAffectedTests` (الافتراضي)، يفشل الاختبار الذي يتخطاه `before()` أو `beforeEach()` الفاشل بالنص نفسه كما في التشغيل التسلسلي. قد يختلف عنوان الخطاف فقط: فـ `beforeEach()` الفاشل يذكر اختبار نافذته (`"before each" hook for "t2"`)، بينما يذكر التشغيل التسلسلي الاختبار الأول لجميعها.
@@ -160,7 +160,7 @@ await outside.$('h1').getText()
 - الخطأ الذي لا ينتظره أي اختبار (مثل مؤقت يرمي استثناءً) يُفشل الاختبار أو الخطاف الخاص بالنافذة التي جاء منها، وتستمر الاختبارات الأخرى. كما في التشغيل التسلسلي، لا يُفشل الرفض غير المعالج (unhandled rejection) أي اختبار، ومع `mochaOpts.allowUncaught` ينهي الخطأ العامل. الخطأ الذي يأتي بعد انتهاء اختباره، بينما لا تزال اختبارات أخرى تعمل، يُفشل التشغيل ويُسجَّل، لكن لا يعرضه أي اختبار (يعرضه التشغيل التسلسلي على الاختبار الذي يعمل في ذلك الوقت). بعد إغلاق النافذة الأخيرة، ينهي مثل هذا الخطأ العامل، كما في التشغيل التسلسلي. وينطبق الأمر نفسه على الخطأ الصادر من باعث أحداث (event emitter) أنشأه الكود خارج اختبار، وعلى Node.js 22 بالنسبة للخطأ الصادر من `queueMicrotask()`، لأن نافذة الاختبار غير معروفة هناك.
 - لا تُطبَّق `mochaOpts.dryRun` و`forbidPending` و`checkLeaks` في الوضع المتوازي بعد: تعمل الاختبارات، ولا يفشل الاختبار المعلّق، ولا يُبلَّغ عن التسرب العام (global leak).
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - تعمل `BeforeAll` / `AfterAll` وخطافا `beforeFeature` / `afterFeature` في `wdio.conf.ts` مرة واحدة لكل عامل، وليس مرة واحدة لكل ميزة. يُبلَّغ عن `BeforeAll` / `AfterAll` مرة واحدة، عند بدئه وعند انتهائه: `BeforeAll` كخطاف للميزة الأولى، و`AfterAll` كخطاف للميزة الأخيرة، كما في التشغيل التسلسلي. يتلقى `beforeFeature` / `afterFeature` الـ uri والميزة الخاصة بملف feature الأول فقط، وهذا مهم عندما يشغّل عامل واحد عدة ملفات feature، مثل ملفات spec المجمّعة. تعمل خارج نافذة أي سيناريو، لذا يجب ألا تستخدم أوامر تحتاج إلى نافذة.
 - تعمل `Before` / `After` و`BeforeStep` / `AfterStep` وخطافات السيناريو والخطوة في `wdio.conf.ts` لكل سيناريو، في نافذة ذلك السيناريو.
@@ -170,11 +170,11 @@ await outside.$('h1').getText()
 - لا تعمل منسّقات Cucumber (`format`، `formatOptions`، `publish`)، لذا لا تكتب أي ملف.
 - الخطأ الذي لا تنتظره أي خطوة (مثل مؤقت يرمي استثناءً، أو رفض غير معالج) يُفشل الخطوة أو الخطاف الخاص بالنافذة التي جاء منها، كما في التشغيل التسلسلي، وتستمر السيناريوهات الأخرى. الخطأ الذي يأتي بعد انتهاء سيناريوه، بينما لا تزال سيناريوهات أخرى تعمل، يُفشل التشغيل ويُسجَّل، لكن لا تعرضه أي خطوة (يعرضه التشغيل التسلسلي على الخطوة التي تعمل في ذلك الوقت). وينطبق الأمر نفسه على الخطأ الصادر من باعث أحداث أنشأه الكود خارج سيناريو، وعلى Node.js 22 بالنسبة للخطأ الصادر من `queueMicrotask()`، لأن نافذة السيناريو غير معروفة هناك. الخطأ في `BeforeAll` / `AfterAll` يُفشل ذلك الخطاف، كما في التشغيل التسلسلي.
 
-### كلا الإطارين
+### كلا الإطارين {#both-frameworks}
 
 تُغلق نافذة الاختبار بمجرد انتهاء الاختبار. لا تبدأ مؤقتات أو وعودًا (promises) تستمر في العمل بعد انتهاء الاختبار.
 
-## تغييرات سلوك أوامر عناصر BiDi
+## تغييرات سلوك أوامر عناصر BiDi {#behavior-changes-of-the-bidi-element-commands}
 
 تستبدل `'wdio:experimentalBiDiCommands': true` تنفيذ عدة أوامر عناصر في كل اختبار من الجلسة، سواء كان تسلسليًا أو متوازيًا:
 
@@ -186,7 +186,7 @@ await outside.$('h1').getText()
 
 شغّل مجموعة اختباراتك مرة واحدة مع القدرة وبدون `parallelMode` للعثور على الاختبارات التي تعتمد على سلوك Classic.
 
-## المُبلِّغات (Reporters)
+## المُبلِّغات (Reporters) {#reporters}
 
 المُبلِّغات التي توسّع [`@wdio/reporter`](./CustomReporter.md) تُبلّغ عن الاختبارات المتوازية تحت المجموعة الصحيحة، وتُرفق الأمر بالاختبار الذي أرسله سياق التصفح الخاص به.
 
@@ -202,39 +202,39 @@ await outside.$('h1').getText()
 
 يجب ألا يفترض المُبلِّغ المخصص أن الاختبار ينتهي قبل أن يبدأ الاختبار التالي. راجع [المُبلِّغات والاختبارات المتوازية](./CustomReporter.md#reporters-and-parallel-tests).
 
-## مزودو الخدمات السحابية
+## مزودو الخدمات السحابية {#cloud-vendors}
 
 يسجّل مزودو الخدمات السحابية فيديو واحدًا ومجموعة سجلات واحدة وحالة اختبار واحدة لكل جلسة متصفح. في الوضع المتوازي، تتشارك اختبارات كثيرة تلك الجلسة، لذا لا تستطيع لوحة تحكم المزود تقسيم الفيديو أو السجلات أو حالة النجاح/الفشل حسب الاختبار. يتطلب `userContexts` أيضًا أن تدعم شبكة (grid) المزود `browser.createUserContext` (و`browser.removeUserContext` مع Mocha). لم يُختبر الوضع المتوازي بعد على أي مزود خدمات سحابية.
 
 نوصي بإبقاء الوضع المتوازي معطّلًا عند التشغيل على مزود خدمات سحابية واستخدام [`maxInstances`](./OrganizingTestSuites.md) لتشغيل ملفات spec بالتوازي. لتعطيله، أزل `parallelMode` من خيارات الإطار. إذا أزلت `'wdio:experimentalBiDiCommands'` فقط، تعمل الاختبارات واحدًا تلو الآخر ويسجّل كل تشغيل تحذيرًا.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 أضف `'wdio:experimentalBiDiCommands': true` إلى القدرة. بدونها، تعمل الاختبارات واحدًا تلو الآخر. مع Cucumber، تكون الرسالة `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities`.
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 تستخدم الجلسة WebDriver Classic. أزل `'wdio:enforceWebDriverClassic': true` من القدرة، أو استخدم متصفحًا وبرنامج تشغيل يدعمان WebDriver BiDi. مع Cucumber، تكون الرسالة `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.`
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 لا يستطيع برنامج التشغيل إنشاء سياقات مستخدم. استخدم `parallelMode: 'contexts'` أو حدّث المتصفح وبرنامج التشغيل. مع Cucumber، تكون الرسالة `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).`
 
-### `... is not supported inside parallel mode tests because ...` أو `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` أو `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 استدعى الاختبار أمرًا من [الأوامر التي ترمي استثناءً في الوضع المتوازي](#commands-that-throw-in-parallel-mode). استخدم البديل من الجدول.
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 أزل `mochaOpts.bail` أو `mochaOpts.retries`، أو `this.retries(n)` / `.retries(n)` الخاص بالاختبار الذي يذكره الخطأ، أو شغّل ملف spec بدون `parallelMode`. لإعادة محاولة اختبار في الوضع المتوازي، استخدم [إعادات المحاولة في WebdriverIO](./Retry.md) (`it(title, fn, retries)`).
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 يحتوي ملف spec على خطافات `before()` أو `after()`. وهي تعمل لكل اختبار. انقل الإعداد الذي يجب أن يعمل مرة واحدة فقط إلى `beforeSuite` / `afterSuite` في `wdio.conf.ts`.
 
-## صفحات ذات صلة
+## صفحات ذات صلة {#related-pages}
 
 - [تنظيم مجموعات الاختبار](./OrganizingTestSuites.md): تشغيل ملفات spec بالتوازي باستخدام `maxInstances`
 - [التجزئة (Sharding)](./Sharding.md): تقسيم مجموعة الاختبارات على عدة أجهزة

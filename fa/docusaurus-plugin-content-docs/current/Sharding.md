@@ -6,7 +6,7 @@ description: "مجموعه تست‌های خود را با گزینه --shard �
 
 به‌طور پیش‌فرض، WebdriverIO تست‌ها را به‌صورت موازی اجرا می‌کند و تلاش می‌کند از هسته‌های CPU ماشین شما به بهینه‌ترین شکل استفاده کند. برای دستیابی به موازی‌سازی بیشتر، می‌توانید اجرای تست‌های WebdriverIO را با اجرای هم‌زمان تست‌ها روی چندین ماشین، مقیاس‌پذیرتر کنید. ما این حالت اجرا را «شاردینگ» (sharding) می‌نامیم.
 
-## شاردینگ تست‌ها بین چندین ماشین
+## شاردینگ تست‌ها بین چندین ماشین {#sharding-tests-between-multiple-machines}
 
 برای شارد کردن مجموعه تست، `--shard=x/y` را به خط فرمان ارسال کنید. برای مثال، برای تقسیم مجموعه به چهار شارد که هر کدام یک‌چهارم تست‌ها را اجرا می‌کند:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 اکنون، اگر این شاردها را به‌صورت موازی روی کامپیوترهای مختلف اجرا کنید، مجموعه تست شما چهار برابر سریع‌تر به پایان می‌رسد.
 
-## مثال GitHub Actions
+## مثال GitHub Actions {#github-actions-example}
 
 GitHub Actions از [شاردینگ تست‌ها بین چندین job](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) با استفاده از گزینه [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix) پشتیبانی می‌کند. گزینه matrix برای هر ترکیب ممکن از گزینه‌های ارائه‌شده، یک job جداگانه اجرا می‌کند.
 

@@ -8,7 +8,7 @@ description: "Mocha, Jasmine, Cucumber, Electron 및 모바일 설정을 사용�
 
 # v9 보일러플레이트 프로젝트
 
-## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate)
+## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate) {#webdriveriocucumber-boilerplate}
 
 Cucumber 테스트 스위트를 위한 공식 보일러플레이트입니다. 150개 이상의 미리 정의된 스텝 정의를 만들어 두었으므로, 프로젝트에서 바로 피처 파일 작성을 시작할 수 있습니다.
 
@@ -20,7 +20,7 @@ Cucumber 테스트 스위트를 위한 공식 보일러플레이트입니다. 15
     - WebdriverIO의 멀티리모트 기능 통합
     - 자체 데모 앱
 
-## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate)
+## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate) {#webdriveriojasmine-boilerplate}
 Babel 기능과 페이지 객체 패턴을 사용하여 Jasmine으로 WebdriverIO 테스트를 실행하는 보일러플레이트 프로젝트입니다.
 
 - 프레임워크
@@ -30,7 +30,7 @@ Babel 기능과 페이지 객체 패턴을 사용하여 Jasmine으로 WebdriverI
     - 페이지 객체 패턴
     - Sauce Labs 통합
 
-## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate)
+## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate) {#webdriverioelectron-boilerplate}
 최소한의 Electron 애플리케이션에서 WebdriverIO 테스트를 실행하는 보일러플레이트 프로젝트입니다.
 
 - 프레임워크
@@ -39,7 +39,7 @@ Babel 기능과 페이지 객체 패턴을 사용하여 Jasmine으로 WebdriverI
 - 기능
     - Electron API 모킹
 
-## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate)
+## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate) {#syamphaneendrawebdriverio9-boilerplate}
 
 이 보일러플레이트 프로젝트는 페이지 객체 모델 패턴을 따르며, Android 및 iOS 플랫폼을 위해 Cucumber, TypeScript, Appium을 사용한 WebdriverIO 9 모바일 테스트를 포함합니다. 포괄적인 로깅, 리포팅, 모바일 제스처, 앱에서 웹으로의 탐색, CI/CD 통합 기능을 제공합니다.
 
@@ -70,8 +70,8 @@ Babel 기능과 페이지 객체 패턴을 사용하여 Jasmine으로 WebdriverI
       - 손쉬운 플랫폼 전환
     - JavaScript / TypeScript용 디렉터리 구조 예시. 아래는 JS 버전이며, TS 버전도 동일한 구조를 가집니다.
 
-## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js)
-## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts)
+## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js) {#amiya-pattnaikwdio-testgen-from-gherkin-js}
+## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts) {#amiya-pattnaikwdio-testgen-from-gherkin-ts}
 Gherkin .feature 파일로부터 WebdriverIO 페이지 객체 클래스와 Mocha 테스트 스펙을 자동으로 생성하여 수작업을 줄이고, 일관성을 높이며, QA 자동화 속도를 향상시킵니다. 이 프로젝트는 webdriver.io와 호환되는 코드를 생성할 뿐만 아니라 webdriver.io의 모든 기능을 향상시킵니다. JavaScript 사용자용과 TypeScript 사용자용 두 가지 버전을 만들었으며, 두 프로젝트 모두 동일한 방식으로 작동합니다.
 
 ***작동 방식***
@@ -113,7 +113,7 @@ project-root/
 ---
 # v8 보일러플레이트 프로젝트
 
-## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD)
+## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD) {#amiya-pattnaikwebdriverio-with-cucumberbdd}
 
 - 프레임워크: WDIO-V8과 Cucumber (V8x).
 - 기능:
@@ -127,7 +127,7 @@ project-root/
     - 데모 앱 https://search.yahoo.com/ 및 http://the-internet.herokuapp.com 을 사용한 예시
     - BrowserStack, Sauce Labs, TestMu AI (이전 명칭 LambdaTest) 및 Appium 전용 `.config` 파일(모바일 디바이스에서 재생용). 로컬 머신에서 iOS 및 Android용 원클릭 Appium 설정은 [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX)를 참고하세요.
 
-## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD)
+## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD) {#amiya-pattnaikwebdriverio-with-mochabdd}
 
 - 프레임워크: WDIO-V8과 Mocha (V10x).
 - 기능:
@@ -140,7 +140,7 @@ project-root/
     -  모든 RDBMS(Oracle, MySql, TeraData, Vertica 등)에 대한 DB 연결, E2E 테스트를 위한 쿼리 실행 / 결과 세트 가져오기 등의 예시
     -  BrowserStack, Sauce Labs, TestMu AI (이전 명칭 LambdaTest) 및 Appium 전용 `.config` 파일(모바일 디바이스에서 재생용). 로컬 머신에서 iOS 및 Android용 원클릭 Appium 설정은 [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX)를 참고하세요.
 
-## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD)
+## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD) {#amiya-pattnaikwebdriverio-with-jasminebdd}
 
 - 프레임워크: WDIO-V8과 Jasmine (V4x).
 - 기능:
@@ -153,7 +153,7 @@ project-root/
     -  모든 RDBMS(Oracle, MySql, TeraData, Vertica 등)에 대한 DB 연결, E2E 테스트를 위한 쿼리 실행 / 결과 세트 가져오기 등의 예시
     -  BrowserStack, Sauce Labs, TestMu AI (이전 명칭 LambdaTest) 및 Appium 전용 `.config` 파일(모바일 디바이스에서 재생용). 로컬 머신에서 iOS 및 Android용 원클릭 Appium 설정은 [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX)를 참고하세요.
 
-## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate)
+## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate) {#syamphaneendrawebdriverio-web-mobile-boilerplate}
 
 이 보일러플레이트 프로젝트는 페이지 객체 패턴을 따르며, cucumber와 typescript를 사용한 WebdriverIO 8 테스트를 포함합니다.
 
@@ -190,7 +190,7 @@ project-root/
     - 로그 메커니즘
 
 
-## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git)
+## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git) {#klassijsklassi-js-cucumber-template}
 
 - 프레임워크
     - WebdriverIO (v8)
@@ -204,7 +204,7 @@ project-root/
     - 이메일 기능 통합
     - 테스트 리포트 저장 및 조회를 위한 s3 버킷 통합
 
-## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/)
+## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/) {#serenity-jsserenity-js-mocha-webdriverio-template}
 
 최신 WebdriverIO, Mocha, Serenity/JS를 사용하여 웹 애플리케이션의 인수 테스트를 시작할 수 있도록 돕는 [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) 템플릿 프로젝트입니다.
 
@@ -222,7 +222,7 @@ project-root/
     - TypeScript
     - ESLint
 
-## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/)
+## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/) {#serenity-jsserenity-js-cucumber-webdriverio-template}
 
 최신 WebdriverIO, Cucumber, Serenity/JS를 사용하여 웹 애플리케이션의 인수 테스트를 시작할 수 있도록 돕는 [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) 템플릿 프로젝트입니다.
 
@@ -240,7 +240,7 @@ project-root/
     - TypeScript
     - ESLint
 
-## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/)
+## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/) {#muralijcwdio-headspin-boilerplate}
 Cucumber 기능과 페이지 객체 패턴을 사용하여 Headspin Cloud(https://www.headspin.io/)에서 WebdriverIO 테스트를 실행하는 보일러플레이트 프로젝트입니다.
 - 프레임워크
     - WebdriverIO (v8)
@@ -255,7 +255,7 @@ Cucumber 기능과 페이지 객체 패턴을 사용하여 Headspin Cloud(https:
 # v7 보일러플레이트 프로젝트
 ---
 
-## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/)
+## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/) {#webdriverioappium-boilerplate}
 
 다음 대상에 대해 WebdriverIO로 Appium 테스트를 실행하는 보일러플레이트 프로젝트입니다:
 
@@ -282,7 +282,7 @@ Cucumber 기능과 페이지 객체 패턴을 사용하여 Headspin Cloud(https:
         - 스와이프
         - 브라우저
 
-## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler)
+## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler) {#serhatbolsuwebdriverio-mocha-uiautomation-boiler}
 Mocha, PageObject를 사용한 WebdriverIO v6 기반 ATDD 웹 테스트
 
 - 프레임워크
@@ -296,7 +296,7 @@ Mocha, PageObject를 사용한 WebdriverIO v6 기반 ATDD 웹 테스트
   - CircleCI 예시
   - ESLint
 
-## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha)
+## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha) {#warleygabrieldemo-webdriverio-mocha}
 
 Mocha로 E2E 테스트를 실행하는 보일러플레이트 프로젝트입니다.
 
@@ -315,7 +315,7 @@ Mocha로 E2E 테스트를 실행하는 보일러플레이트 프로젝트입니�
     -   Github Actions 예시
     -   Allure 리포트 (실패 시 스크린샷)
 
-## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master)
+## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master) {#17thsepwebdriverio_master}
 
 다음에 대해 **WebdriverIO v7** 테스트를 실행하는 보일러플레이트 프로젝트입니다:
 
@@ -332,7 +332,7 @@ Mocha로 E2E 테스트를 실행하는 보일러플레이트 프로젝트입니�
 - 응답 파라미터 검증
 - 모든 응답을 별도 파일에 저장
 
-## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git)
+## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git) {#arjun-ar91wdio7-appium-cucumber}
 
 페이지 객체 패턴과 함께 cucumber v7 및 wdio v7을 사용하여 네이티브 및 모바일 브라우저용 appium 테스트를 실행하는 보일러플레이트 프로젝트입니다.
 
@@ -349,7 +349,7 @@ Mocha로 E2E 테스트를 실행하는 보일러플레이트 프로젝트입니�
     - cucumber로 작성된 샘플 테스트 시나리오 포함
     - multiple cucumber html 리포트 통합
 
-## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate)
+## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate) {#praveendvdwebdriveriodockerboilerplate}
 
 최신 WebdriverIO와 Cucumber 프레임워크를 사용하여 웹 애플리케이션에서 webdriverio 테스트를 실행하는 방법을 보여주는 템플릿 프로젝트입니다. 이 프로젝트는 docker에서 WebdriverIO 테스트를 실행하는 방법을 이해하는 데 사용할 수 있는 기본 이미지 역할을 하도록 만들어졌습니다.
 
@@ -360,7 +360,7 @@ Mocha로 E2E 테스트를 실행하는 보일러플레이트 프로젝트입니�
 
 자세한 내용: [Medium 블로그](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
 
-## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate)
+## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate) {#praveendvdwebdriverio_electronappautomation_boilerplate}
 
 WebdriverIO를 사용하여 electronJS 테스트를 실행하는 방법을 보여주는 템플릿 프로젝트입니다. 이 프로젝트는 WebdriverIO electronJS 테스트를 실행하는 방법을 이해하는 데 사용할 수 있는 기본 이미지 역할을 하도록 만들어졌습니다.
 
@@ -371,13 +371,13 @@ WebdriverIO를 사용하여 electronJS 테스트를 실행하는 방법을 보�
 
 자세한 내용: [Medium 블로그](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
 
-## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate)
+## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate) {#praveendvdwebdriverio_winappdriver_boilerplate}
 
 winappdriver와 WebdriverIO를 사용하여 Windows 애플리케이션을 자동화하는 방법을 보여주는 템플릿 프로젝트입니다. 이 프로젝트는 winappdriver와 WebdriverIO 테스트를 실행하는 방법을 이해하는 데 사용할 수 있는 기본 이미지 역할을 하도록 만들어졌습니다.
 
 자세한 내용: [Medium 블로그](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
 
-## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate)
+## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate) {#praveendvdappium-chromedriver-multiremote-wdio-boilerplate}
 
 
 최신 WebdriverIO와 Jasmine 프레임워크로 webdriverio 멀티리모트 기능을 실행하는 방법을 보여주는 템플릿 프로젝트입니다. 이 프로젝트는 docker에서 WebdriverIO 테스트를 실행하는 방법을 이해하는 데 사용할 수 있는 기본 이미지 역할을 하도록 만들어졌습니다.
@@ -387,7 +387,7 @@ winappdriver와 WebdriverIO를 사용하여 Windows 애플리케이션을 자동
      - jasmine
      - appium
 
-## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium)
+## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium) {#webdriverio-roku-appium-boilerplate}
 
 페이지 객체 패턴과 함께 mocha를 사용하여 실제 Roku 디바이스에서 appium 테스트를 실행하는 템플릿 프로젝트입니다.
 
@@ -403,7 +403,7 @@ winappdriver와 WebdriverIO를 사용하여 Windows 애플리케이션을 자동
     - 실패 시 스크린샷
     - 샘플 Roku 채널을 사용한 예시 테스트
 
-## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc)
+## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc) {#krishnapolluwdio-cucumber-poc}
 
 E2E 멀티리모트 Cucumber 테스트와 데이터 기반 Mocha 테스트를 위한 PoC 프로젝트입니다.
 
@@ -422,7 +422,7 @@ E2E 멀티리모트 Cucumber 테스트와 데이터 기반 Mocha 테스트를 �
     - 테스트 실행 후 (실시간으로 생성된) 데이터를 파일에 기록할 수 있도록 테스트 데이터(JSON / XLSX)를 전역으로 처리
     - 테스트를 실행하고 allure 리포트를 업로드하는 Github 워크플로
 
-## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate)
+## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate) {#rondleysgwdio-multiremote-appium-chromedriver-boilerplate}
 
 최신 WebdriverIO에서 appium과 chromedriver 서비스를 사용하여 webdriverio 멀티리모트를 실행하는 방법을 보여주는 보일러플레이트 프로젝트입니다.
 

@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 ワークフローファイルの作成に関する詳細は、[Github Docs](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli) を参照してください。
 
-## Windows ランナー上の Firefox
+## Windows ランナー上の Firefox {#firefox-on-windows-runners}
 
 デフォルトでは、Geckodriver は各一時 Firefox プロファイルを `C:` システムディスク上の `%TEMP%` に作成します。GitHub ホストの Windows ランナーでは、同時に起動した複数の Firefox セッションが `C:` のディスクキューを埋めてしまいます。その結果、実行中の Firefox セッションが 5～20 秒間応答しなくなり、テストがタイムアウトします。
 

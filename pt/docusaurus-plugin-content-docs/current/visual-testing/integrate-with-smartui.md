@@ -6,7 +6,7 @@ description: "Adicione testes de regressão visual com IA aos testes do Webdrive
 
 O [SmartUI](https://www.testmuai.com/support/docs/smart-visual-testing/) da TestMu AI (anteriormente LambdaTest) oferece testes de regressão visual com IA para seus testes do WebdriverIO. Ele captura screenshots, compara-as com as baselines e destaca diferenças visuais com algoritmos de comparação inteligentes.
 
-## Configuração
+## Configuração {#setup}
 
 **Crie um projeto SmartUI**
 
@@ -51,7 +51,7 @@ exports.config = {
 }
 ```
 
-## Uso
+## Uso {#usage}
 
 Use `browser.execute('smartui.takeScreenshot')` para capturar screenshots:
 
@@ -83,7 +83,7 @@ npx wdio wdio.conf.js
 
 Veja os resultados no [SmartUI Dashboard](https://smartui.lambdatest.com/).
 
-## Opções avançadas
+## Opções avançadas {#advanced-options}
 
 **Ignorar elementos**
 
@@ -109,7 +109,7 @@ await browser.execute('smartui.takeScreenshot', {
 });
 ```
 
-## Recursos
+## Recursos {#resources}
 
 | Recurso                                                                                           | Descrição                                     |
 |---------------------------------------------------------------------------------------------------|-----------------------------------------------|

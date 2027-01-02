@@ -6,26 +6,26 @@ description: "Apoie o WebdriverIO financeiramente como empresa ou pessoa física
 
 O WebdriverIO, um projeto de código aberto sob a licença MIT, está disponível gratuitamente para uso. A sustentabilidade deste amplo ecossistema, juntamente com o desenvolvimento de recursos inovadores, é possível graças ao generoso apoio financeiro de nossos patrocinadores, que contribuem significativamente para a manutenção e o crescimento contínuo do projeto.
 
-## Como Patrocinar​
+## Como Patrocinar​ {#how-to-sponsor}
 Os patrocínios podem ser feitos via [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) ou [OpenCollective](https://opencollective.com/webdriverio). As faturas podem ser obtidas através do sistema de pagamento do GitHub. São aceitos tanto patrocínios mensais recorrentes quanto doações únicas. Patrocínios recorrentes têm direito à exibição de logotipo conforme especificado nos Níveis de Patrocínio.
 
 Se você tiver dúvidas sobre os níveis, a logística de pagamento ou dados de exposição dos patrocinadores, entre em contato pelo [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
 Você também pode visitar a [Swag Store](https://shop.webdriver.io/) do WebdriverIO, onde todos os lucros das compras serão revertidos para o desenvolvimento do projeto.
 
-## Patrocinando o WebdriverIO como Empresa​
+## Patrocinando o WebdriverIO como Empresa​ {#sponsoring-webdriverio-as-a-business}
 Patrocinar o WebdriverIO oferece grande exposição através do nosso site (mais de 60 mil visualizações de página por mês) e dos READMEs dos projetos no GitHub. Além disso, apoiar o OSS melhora a reputação da sua marca, o que é um ativo importante para qualquer empresa que interage com desenvolvedores.
 
 Se você usa o WebdriverIO para testar um produto que gera receita, faz sentido comercial patrocinar o desenvolvimento do WebdriverIO: isso garante que o projeto do qual seu produto depende permaneça saudável e ativamente mantido. A exposição e a imagem positiva da marca na comunidade WebdriverIO também facilitam atrair e recrutar desenvolvedores e engenheiros de QA com experiência em WebdriverIO.
 
 __Observação:__ Não aceitamos doações de sites de apostas, serviços de redação de trabalhos acadêmicos, grupos políticos, grupos de ódio, sites de entretenimento adulto ou qualquer outra organização que não acreditamos estar contribuindo para o bem do projeto. Não oferecemos publicidade; somos um projeto de código aberto em busca de apoio financeiro de nossos usuários.
 
-## Patrocinando o WebdriverIO como Pessoa Física​
+## Patrocinando o WebdriverIO como Pessoa Física​ {#sponsoring-webdriverio-as-an-individual}
 Se você é um usuário individual e tem aproveitado a produtividade de usar o WebdriverIO, considere fazer uma doação como sinal de apreço - como nos pagar um café de vez em quando. Muitos dos membros da nossa equipe aceitam patrocínios e doações via GitHub Sponsors.
 
 Você também pode tentar convencer seu empregador a patrocinar o WebdriverIO como empresa. Isso pode não ser fácil, mas patrocínios empresariais normalmente têm um impacto muito maior na sustentabilidade de projetos OSS do que doações individuais, então você nos ajudará muito mais se conseguir.
 
-## Benefícios por Nível​
+## Benefícios por Nível​ {#tier-benefits}
 
 - __<TierIcon tier="premium" /> Premium (USD $1000/mês ou mais):__
   - Limitado a dois patrocinadores globalmente
@@ -45,7 +45,7 @@ Você também pode tentar convencer seu empregador a patrocinar o WebdriverIO co
 - __<TierIcon tier="individual" /> Apoiador Individual (USD $5 / mês):__
   - Nome listado no arquivo [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) do repositório [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 
-## Patrocinadores Atuais
+## Patrocinadores Atuais {#current-sponsors}
 
 ### Premium <TierIcon tier="premium" /> {#premium}
 

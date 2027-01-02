@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 ![Screenshot of Delta reporter](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## 安装
+## 安装 {#installation}
 
 
 最简单的方式是将 `@delta-reporter/wdio-delta-reporter-service` 作为 devDependency 保存在你的 `package.json` 中。
@@ -37,7 +37,7 @@ import TabItem from '@theme/TabItem';
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## 配置
+## 配置 {#configuration}
 
 
 Delta reporter WebdriverIO 插件是 [WebdriverIO Service](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) 和 [Reporter](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter) 的混合，所以需要在配置文件中同时声明为 reporter 和 service。
@@ -66,7 +66,7 @@ exports.config = {
 ```
 
 
-## 添加截图和视频
+## 添加截图和视频 {#add-screenshots-and-videos}
 
 可以通过在 wdio 配置文件的 afterTest 钩子中使用 `sendFileToTest` 命令将截图附加到报告中。参数为 `type`、`file` 和 `description`：
 - `type`：可以是 `img` 或 `video`
@@ -155,7 +155,7 @@ exports.config = {
 }
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 对于每次测试运行，Delta 插件都会监听 DELTA_LAUNCH_ID。主要有两种情况：
 
@@ -193,7 +193,7 @@ exports.config = {
   }
 ```
 
-## 向 Delta Reporter 发送额外数据
+## 向 Delta Reporter 发送额外数据 {#sending-extra-data-to-delta-reporter}
 
 可以使用 SmartLinks 功能发送自定义数据以显示在 Delta Reporter 中。
 

@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 WebdriverIO स्वचालित रूप से पता लगा लेगा कि ये डिपेंडेंसीज़ इंस्टॉल हैं या नहीं और आपके कॉन्फिग और टेस्ट को आपके लिए कंपाइल कर देगा। सुनिश्चित करें कि आपके WDIO कॉन्फिग वाली डायरेक्टरी में ही एक `tsconfig.json` मौजूद हो।
 
-#### कस्टम TSConfig
+#### कस्टम TSConfig {#custom-tsconfig}
 
 यदि आपको `tsconfig.json` के लिए कोई अलग पाथ सेट करना है, तो कृपया TSCONFIG_PATH एनवायरनमेंट वेरिएबल को अपने इच्छित पाथ के साथ सेट करें, या wdio कॉन्फिग की [tsConfigPath सेटिंग](/docs/configurationfile) का उपयोग करें।
 
 वैकल्पिक रूप से, आप `tsx` के लिए [एनवायरनमेंट वेरिएबल](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) का उपयोग कर सकते हैं।
 
-#### कस्टम एक्सपोर्ट कंडीशंस
+#### कस्टम एक्सपोर्ट कंडीशंस {#custom-export-conditions}
 
 यदि कोई पैकेज अपने `package.json` के `exports` या `imports` में किसी कस्टम कंडीशन का उपयोग करता है, उदाहरण के लिए एक मोनोरेपो जो बिल्ट JavaScript के बजाय TypeScript सोर्स लोड करने के लिए `development` कंडीशन का उपयोग करता है, तो आपको WebdriverIO शुरू करते समय Node.js में उस कंडीशन को सक्षम करना होगा। आपके `tsconfig.json` में `compilerOptions.customConditions` सेट करना पर्याप्त नहीं है: यह केवल TypeScript के टाइप रिज़ॉल्यूशन को कॉन्फ़िगर करता है और रनटाइम पर [`tsx` इसे नहीं पढ़ता](https://github.com/privatenumber/tsx/issues/574)।
 
@@ -47,11 +47,11 @@ export const config: WebdriverIO.Config = {
 
 कंडीशंस पैकेज एक्सपोर्ट्स का चयन कैसे करती हैं, इसके लिए [यूज़र कंडीशंस को रिज़ॉल्व करने](https://nodejs.org/api/packages.html#resolving-user-conditions) पर Node.js डॉक्यूमेंटेशन देखें।
 
-#### टाइप चेकिंग
+#### टाइप चेकिंग {#type-checking}
 
 ध्यान दें कि `tsx` टाइप-चेकिंग का समर्थन नहीं करता - यदि आप अपने टाइप्स की जांच करना चाहते हैं तो आपको इसे `tsc` के साथ एक अलग चरण में करना होगा।
 
-## फ्रेमवर्क सेटअप
+## फ्रेमवर्क सेटअप {#framework-setup}
 
 आपके `tsconfig.json` में निम्नलिखित की आवश्यकता है:
 
@@ -66,7 +66,7 @@ export const config: WebdriverIO.Config = {
 कृपया `webdriverio` या `@wdio/sync` को स्पष्ट रूप से इम्पोर्ट करने से बचें।
 `tsconfig.json` में `types` में जोड़े जाने के बाद `WebdriverIO` और `WebDriver` टाइप्स कहीं से भी एक्सेस किए जा सकते हैं। यदि आप अतिरिक्त WebdriverIO सर्विसेज, प्लगइन्स या `devtools` ऑटोमेशन पैकेज का उपयोग करते हैं, तो कृपया उन्हें भी `types` सूची में जोड़ें क्योंकि कई अतिरिक्त टाइपिंग्स प्रदान करते हैं।
 
-## फ्रेमवर्क टाइप्स
+## फ्रेमवर्क टाइप्स {#framework-types}
 
 आप जिस फ्रेमवर्क का उपयोग करते हैं, उसके आधार पर आपको उस फ्रेमवर्क के टाइप्स को अपने `tsconfig.json` की types प्रॉपर्टी में जोड़ना होगा, साथ ही उसकी टाइप डेफिनिशन्स इंस्टॉल करनी होंगी। यह विशेष रूप से महत्वपूर्ण है यदि आप बिल्ट-इन असर्शन लाइब्रेरी [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio) के लिए टाइप सपोर्ट चाहते हैं।
 
@@ -129,7 +129,7 @@ export const config: WebdriverIO.Config = {
 </TabItem>
 </Tabs>
 
-## सर्विसेज
+## सर्विसेज {#services}
 
 यदि आप ऐसी सर्विसेज का उपयोग करते हैं जो ब्राउज़र स्कोप में कमांड्स जोड़ती हैं, तो आपको इन्हें भी अपने `tsconfig.json` में शामिल करना होगा। उदाहरण के लिए, यदि आप `@wdio/lighthouse-service` का उपयोग करते हैं, तो सुनिश्चित करें कि आप इसे भी `types` में जोड़ें, जैसे:
 
@@ -148,7 +148,7 @@ export const config: WebdriverIO.Config = {
 
 अपने TypeScript कॉन्फिग में सर्विसेज और रिपोर्टर्स जोड़ने से आपकी WebdriverIO कॉन्फिग फ़ाइल की टाइप सेफ्टी भी मजबूत होती है।
 
-## टाइप डेफिनिशन्स
+## टाइप डेफिनिशन्स {#type-definitions}
 
 WebdriverIO कमांड्स चलाते समय सभी प्रॉपर्टीज़ आमतौर पर टाइप्ड होती हैं ताकि आपको अतिरिक्त टाइप्स इम्पोर्ट करने की चिंता न करनी पड़े। हालांकि, ऐसे मामले होते हैं जहां आप वेरिएबल्स को पहले से परिभाषित करना चाहते हैं। यह सुनिश्चित करने के लिए कि ये टाइप सेफ हैं, आप [`@wdio/types`](https://www.npmjs.com/package/@wdio/types) पैकेज में परिभाषित सभी टाइप्स का उपयोग कर सकते हैं। उदाहरण के लिए, यदि आप `webdriverio` के लिए रिमोट ऑप्शन परिभाषित करना चाहते हैं, तो आप ऐसा कर सकते हैं:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## टिप्स और संकेत
+## टिप्स और संकेत {#tips-and-hints}
 
-### कंपाइल और लिंट
+### कंपाइल और लिंट {#compile--lint}
 
 पूरी तरह सुरक्षित रहने के लिए, आप सर्वोत्तम प्रथाओं का पालन करने पर विचार कर सकते हैं: अपने कोड को TypeScript कंपाइलर से कंपाइल करें (`tsc` या `npx tsc` चलाएं) और [pre-commit hook](https://github.com/typicode/husky) पर [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) चलाएं।

@@ -4,7 +4,7 @@ title: البدء
 description: "قم بتثبيت @wdio/ocr-service وتهيئته، وإعداد دعم TypeScript، وضبط خيارات التباين ومجلد الصور واللغة."
 ---
 
-## التثبيت
+## التثبيت {#installation}
 
 أسهل طريقة هي إضافة `@wdio/ocr-service` كاعتمادية في ملف `package.json` الخاص بك عبر الأمر التالي.
 
@@ -27,7 +27,7 @@ npm install @wdio/ocr-service --save-dev
 [Tesseract](https://github.com/tesseract-ocr/tesseract).
 :::
 
-## دعم Typescript
+## دعم Typescript {#typescript-support}
 
 تأكد من إضافة `@wdio/ocr-service` إلى ملف التهيئة `tsconfig.json` الخاص بك.
 
@@ -39,7 +39,7 @@ npm install @wdio/ocr-service --save-dev
 }
 ```
 
-## التهيئة
+## التهيئة {#configuration}
 
 لاستخدام الخدمة، تحتاج إلى إضافة `ocr` إلى مصفوفة الخدمات في `wdio.conf.ts`
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### خيارات التهيئة
+### خيارات التهيئة {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 كلما زاد التباين، أصبحت الصورة أغمق والعكس صحيح. يمكن أن يساعد ذلك في العثور على النص في الصورة. يقبل قيمًا بين `-1` و `1`.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ exports.config = {
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 اللغة التي سيتعرف عليها Tesseract. يمكن العثور على مزيد من المعلومات [هنا](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) ويمكن العثور على اللغات المدعومة [هنا](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-## السجلات
+## السجلات {#logs}
 
 ستضيف هذه الوحدة تلقائيًا سجلات إضافية إلى سجلات WebdriverIO. وهي تكتب في سجلات `INFO` و `WARN` باسم `@wdio/ocr-service`.
 يمكن العثور على أمثلة أدناه.

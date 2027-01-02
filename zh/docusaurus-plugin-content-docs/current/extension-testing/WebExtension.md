@@ -8,7 +8,7 @@ WebdriverIO 是自动化浏览器的理想工具。Web 扩展是浏览器的一�
 
 使用下面的 capability 配置在首次导航之前加载扩展。若要在 [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension) 会话中途安装和移除扩展，请使用 [`installExtension`](/docs/api/browser/installExtension) 和 [`uninstallExtension`](/docs/api/browser/uninstallExtension)。
 
-## 将 Web 扩展加载到浏览器中
+## 将 Web 扩展加载到浏览器中 {#loading-a-web-extension-into-the-browser}
 
 第一步，我们需要在会话中将待测扩展加载到浏览器中。Chrome 和 Firefox 的做法有所不同。
 
@@ -18,7 +18,7 @@ WebdriverIO 是自动化浏览器的理想工具。Web 扩展是浏览器的一�
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 在 Chrome 中加载 Web 扩展，可以提供 `crx` 文件的 `base64` 编码字符串，也可以提供 Web 扩展文件夹的路径。最简单的方法是采用后者，按如下方式定义 Chrome capabilities：
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 要创建包含扩展的 Firefox 配置文件，你可以使用 [Firefox Profile Service](/docs/firefox-profile-service) 来相应地设置会话。但是，你可能会遇到本地开发的扩展因签名问题而无法加载的情况。此时，你也可以在 `before` 钩子中通过 [`installAddOn`](/docs/api/gecko#installaddon) 命令加载扩展，例如：
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## 在会话期间安装扩展
+## 在会话期间安装扩展 {#install-an-extension-during-the-session}
 
 从 v10 开始，[`browser.installExtension`](/docs/api/browser/installExtension) 和 [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) 可以在 WebDriver BiDi 会话中途安装 Web 扩展并返回其 id。当扩展在启动时不能存在，或者同一个测试需要安装扩展、使用它并将其移除时，请使用这两个命令。
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 `uninstallExtension` 接受 `installExtension` 返回的 id 字符串。
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome 和 Edge 实现了 `webExtension.install`，但默认处于关闭状态，除非你使用 `--enable-unsafe-extension-debugging` 和 `--remote-debugging-pipe` 启动浏览器。Chrome 136 及更高版本在设置 `--remote-debugging-pipe` 时还需要 `--user-data-dir`。如果没有这些参数，命令会以 `unknown error - Method not available` 失败。
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 对于 Edge，请使用 `ms:edgeOptions`。Firefox 在普通 BiDi 会话中即可加载扩展，不需要这些参数。
 
-## 技巧与窍门
+## 技巧与窍门 {#tips--tricks}
 
 以下部分包含一组在测试 Web 扩展时可能有用的技巧与窍门。
 
-### 在 Chrome 中测试弹出窗口
+### 在 Chrome 中测试弹出窗口 {#test-popup-modal-in-chrome}
 
 如果你在[扩展清单](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action)中定义了 `default_popup` 浏览器操作条目，由于点击浏览器顶栏中的扩展图标无法奏效，你可以直接测试该 HTML 页面。也就是说，你需要直接打开弹出窗口的 html 文件。
 

@@ -6,7 +6,7 @@ description: "Faça mock de funções, módulos e requisições de rede em teste
 
 Ao escrever testes, é apenas uma questão de tempo até que você precise criar uma versão "falsa" de um serviço interno — ou externo. Isso é comumente chamado de mocking. O WebdriverIO fornece funções utilitárias para ajudá-lo. Você pode usar `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` para acessá-las. Veja mais informações sobre os utilitários de mocking disponíveis na [documentação da API](/docs/api/modules#wdiobrowser-runner).
 
-## Funções
+## Funções {#functions}
 
 Para validar se determinados handlers de função são chamados como parte dos seus testes de componentes, o módulo `@wdio/browser-runner` exporta primitivas de mocking que você pode usar para testar se essas funções foram chamadas. Você pode importar esses métodos via:
 
@@ -100,13 +100,13 @@ O WebdriverIO apenas reexporta aqui o [`@vitest/spy`](https://www.npmjs.com/pack
 
 Claro, você também pode instalar e importar qualquer outro framework de spy, por exemplo, [SinonJS](https://sinonjs.org/), desde que ele suporte o ambiente do navegador.
 
-## Módulos
+## Módulos {#modules}
 
 Faça mock de módulos locais ou observe bibliotecas de terceiros que são invocadas em algum outro código, permitindo testar argumentos, saída ou até mesmo redeclarar sua implementação.
 
 Existem duas maneiras de fazer mock de funções: criando uma função de mock para usar no código de teste ou escrevendo um mock manual para substituir uma dependência de módulo.
 
-### Mock de Importações de Arquivos
+### Mock de Importações de Arquivos {#mocking-file-imports}
 
 Vamos imaginar que nosso componente está importando um método utilitário de um arquivo para lidar com um clique.
 
@@ -155,7 +155,7 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### Mock de Dependências
+### Mock de Dependências {#mocking-dependencies}
 
 Suponha que temos uma classe que busca usuários da nossa API. A classe usa [`axios`](https://github.com/axios/axios) para chamar a API e então retorna o atributo data, que contém todos os usuários:
 
@@ -205,7 +205,7 @@ describe('User API', () => {
 })
 ```
 
-## Parciais
+## Parciais {#partials}
 
 Subconjuntos de um módulo podem ser mockados e o restante do módulo pode manter sua implementação real:
 
@@ -244,7 +244,7 @@ describe('partial mock', () => {
 })
 ```
 
-## Mocks Manuais
+## Mocks Manuais {#manual-mocks}
 
 Mocks manuais são definidos escrevendo um módulo em um subdiretório `__mocks__/` (veja também a opção `automockDir`). Se o módulo do qual você está fazendo mock for um módulo Node (por exemplo: `lodash`), o mock deve ser colocado no diretório `__mocks__` e será mockado automaticamente. Não há necessidade de chamar explicitamente `mock('module_name')`.
 
@@ -270,7 +270,7 @@ import { unmock } from '@wdio/browser-runner'
 unmock('lodash')
 ```
 
-## Hoisting
+## Hoisting {#hoisting}
 
 Para que o mocking funcione no navegador, o WebdriverIO reescreve os arquivos de teste e eleva (hoist) as chamadas de mock acima de todo o resto (veja também [este post de blog](https://www.coolcomputerclub.com/posts/jest-hoist-await/) sobre o problema de hoisting no Jest). Isso limita a forma como você pode passar variáveis para o resolver do mock, por exemplo:
 
@@ -304,7 +304,7 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## Requisições
+## Requisições {#requests}
 
 Se você está procurando fazer mock de requisições do navegador, por exemplo, chamadas de API, vá para a seção [Request Mock and Spies](/docs/mocksandspies).
 

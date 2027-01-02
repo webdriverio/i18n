@@ -25,7 +25,7 @@ export const config = {
 
 这使您能够轻松调试 JavaScript 错误、跟踪应用程序行为，并在测试执行期间查看 WebDriverIO 的内部操作。
 
-## 演示
+## 演示 {#demo}
 
-### >_ 控制台日志
+### >_ 控制台日志 {#_-console-logs}
 ![Console Logs](/img/devtools/console-logs.gif)

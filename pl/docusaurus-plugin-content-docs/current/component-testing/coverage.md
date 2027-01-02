@@ -6,7 +6,7 @@ description: "Zbieraj pokrycie kodu dla testów komponentów za pomocą browser 
 
 Browser runner WebdriverIO obsługuje raportowanie pokrycia kodu za pomocą [`istanbul`](https://istanbul.js.org/). Testrunner automatycznie zinstrumentuje Twój kod przy użyciu Vite i zbierze dla Ciebie dane o pokryciu kodu.
 
-## Jak to działa
+## Jak to działa {#how-it-works}
 
 `@wdio/browser-runner` używa Vite do serwowania Twojej aplikacji. Po włączeniu pokrycia dodaje on do serwera Vite wtyczkę, która próbuje instrumentować Twój kod źródłowy w locie, w momencie gdy przeglądarka o niego prosi.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## Konfiguracja
+## Konfiguracja {#setup}
 
 Aby włączyć raportowanie pokrycia kodu, włącz je w konfiguracji browser runnera WebdriverIO, np.:
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## Ignorowanie kodu
+## Ignorowanie kodu {#ignoring-code}
 
 Mogą istnieć fragmenty Twojego kodu, które celowo chcesz wykluczyć ze śledzenia pokrycia. W tym celu możesz użyć następujących wskazówek dla parsera:
 

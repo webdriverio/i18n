@@ -28,11 +28,11 @@ W przypadku frameworka Jasmine `expect` łączy matchery Jasmine i matchery Webd
 
 :::
 
-## Miękkie asercje
+## Miękkie asercje {#soft-assertions}
 
 WebdriverIO domyślnie zawiera miękkie asercje z `expect-webdriverio` (od wersji 5.2.0). Miękkie asercje pozwalają testom kontynuować wykonywanie nawet wtedy, gdy asercja się nie powiedzie. Wszystkie niepowodzenia są zbierane i raportowane na końcu testu.
 
-### Użycie
+### Użycie {#usage}
 
 ```js
 // Te asercje nie zgłoszą błędu natychmiast, jeśli się nie powiodą
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Migracja z Chai
+## Migracja z Chai {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) i [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) mogą współistnieć, a dzięki kilku drobnym zmianom można osiągnąć płynne przejście na expect-webdriverio. Jeśli zaktualizowałeś WebdriverIO do wersji v6, domyślnie będziesz mieć dostęp do wszystkich asercji z `expect-webdriverio` od razu. Oznacza to, że globalnie, wszędzie tam, gdzie używasz `expect`, wywołujesz asercję `expect-webdriverio`. Dzieje się tak, chyba że ustawisz [`injectGlobals`](/docs/configuration#injectglobals) na `false` lub jawnie nadpiszesz globalne `expect`, aby używało Chai. W takim przypadku nie będziesz mieć dostępu do żadnych asercji expect-webdriverio bez jawnego zaimportowania pakietu expect-webdriverio tam, gdzie go potrzebujesz.
 
 Ten przewodnik pokaże przykłady migracji z Chai, jeśli zostało ono nadpisane lokalnie, oraz migracji z Chai, jeśli zostało nadpisane globalnie.
 
-### Lokalnie
+### Lokalnie {#local}
 
 Załóżmy, że Chai zostało jawnie zaimportowane w pliku, np.:
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### Globalnie
+### Globalnie {#global}
 
 Załóżmy, że `expect` zostało globalnie nadpisane, aby używać Chai. Aby korzystać z asercji expect-webdriverio, musimy globalnie ustawić zmienną w hooku "before", np.:
 

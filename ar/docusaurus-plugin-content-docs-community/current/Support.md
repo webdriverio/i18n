@@ -12,11 +12,11 @@ title: هل تحتاج إلى مساعدة؟
 - [Kevin Lamping](https://www.codementor.io/@kevinlamping)
 - [أضف اسمك إلى هذه القائمة](https://github.com/webdriverio/webdriverio/edit/master/website/docs/Support.md)
 
-## ستاك أوفرفلو
+## ستاك أوفرفلو {#stack-overflow}
 
 ستاك أوفرفلو هو منتدى شهير لطرح أسئلة على مستوى الكود أو إذا كنت عالقًا مع خطأ معين. اقرأ [الأسئلة الموجودة](https://stackoverflow.com/questions/tagged/webdriver-io) المصنفة بـ webdriver-io أو [اطرح سؤالك الخاص](https://stackoverflow.com/questions/ask?tags=webdriver-io)!
 
-## منتديات المناقشة
+## منتديات المناقشة {#discussion-forums}
 
 هناك العديد من المنتديات عبر الإنترنت التي تعد مكانًا رائعًا للمناقشة حول ميزات WebdriverIO والمشكلات والأخطاء، على سبيل المثال:
 
@@ -24,6 +24,6 @@ title: هل تحتاج إلى مساعدة؟
 - [خادم مجتمع Discord](https://discord.webdriver.io)
 - [قناة #webdriverio على SeleniumHQ Slack](https://join.slack.com/t/seleniumhq/shared_invite/zt-vv33sc0w-VKKQop3WDV_lfrLXGGHvDw)
 
-## الأخبار
+## الأخبار {#news}
 
 للاطلاع على أحدث الأخبار حول WebdriverIO، [تابع @webdriverio على 𝕏](https://x.com/webdriverio) والمدونة الرسمية لـ [WebdriverIO](/blog) على هذا الموقع.

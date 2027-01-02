@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## Глобальные флаги
+## Глобальные флаги {#global-flags}
 
 | Флаг | Описание |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 Коды выхода: 0 — успех, 1 — действие или ваш код завершились ошибкой, 2 — ошибка использования, 3 — отсутствует зависимость или учётные данные, 4 — сессии с таким именем нет.
 
-## `open`
+## `open` {#open}
 
 Запускает сессию: браузер, android, ios, macos, windows, electron, tauri, dioxus или файл конфигурации wdio.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 См. также: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 Завершает сессию и останавливает её демон.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 См. также: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 Выводит список запущенных сессий.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 См. также: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 Показывает сведения о сессии.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 См. также: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 Закрывает и заново открывает сессию с той же целью и флагами.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 См. также: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 Завершается с кодом 0, если сессия запущена, и с кодом 4, если нет.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 См. также: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 Выполняет код WebdriverIO из stdin, -e или файла.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 См. также: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 Выводит список хелперов проекта из .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 См. также: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 Снимок дерева доступности с ref. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 См. также: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 Читает текст страницы в виде Markdown. Применимо к вебу.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 См. также: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 Ищет текст в свежем снимке. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 См. также: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 Сравнивает свежий снимок с предыдущим. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 См. также: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 Сохраняет PNG viewport, элемента или всей страницы. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 См. также: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 Сохраняет текущую страницу в PDF. Применимо к вебу.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 См. также: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 Сохраняет HTML страницы или XML приложения. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 См. также: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 Читает текст, html, значение, атрибут, заголовок, URL, количество или рамку. Применимо к вебу.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 См. также: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 Проверяет, является ли элемент видимым, активным или отмеченным. Применимо к вебу.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 См. также: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 Выводит логи консоли, ошибок страницы, сети и устройства с момента последнего вызова. Применимо к вебу и нативным мобильным приложениям.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 См. также: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 Открывает URL. Применимо к вебу.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 См. также: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 Переходит назад. Применимо к вебу.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 См. также: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 Переходит вперёд. Применимо к вебу.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 См. также: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 Перезагружает страницу. Применимо к вебу.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 См. также: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 Ожидает элемент, текст, URL, состояние загрузки, условие или несколько миллисекунд. Применимо к вебу.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 См. также: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 Кликает по элементу. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 См. также: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 Тапает по элементу (мобильные). Применимо к нативным мобильным приложениям.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 См. также: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 Заменяет значение поля ввода. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 См. также: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 Вводит текст в элемент или в элемент с фокусом. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 См. также: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 Нажимает клавиши, например Enter, Control+a. Применимо к вебу и нативным десктопным приложениям.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 См. также: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 Выбирает вариант в `<select>`. Применимо к вебу.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 См. также: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 Задаёт файл в поле загрузки файла. Применимо к вебу.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 См. также: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 Наводит указатель на элемент. Применимо к вебу и нативным десктопным приложениям.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 См. также: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 Устанавливает фокус на элемент. Применимо к вебу.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 См. также: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 Отмечает чекбокс или радиокнопку. Применимо к вебу.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 См. также: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 Снимает отметку с чекбокса. Применимо к вебу.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 См. также: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 Перетаскивает элемент на другой элемент. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 См. также: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 Прокручивает элемент в область видимости или прокручивает страницу. Применимо к вебу.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 См. также: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 Выполняет свайп по экрану (мобильные). Применимо к нативным мобильным приложениям.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 См. также: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 Выполняет долгое нажатие на элемент (мобильные). Применимо к нативным мобильным приложениям.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 См. также: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 Выводит список, открывает, переключает или закрывает вкладки. Применимо к вебу.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 См. также: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 Выводит список окон или переключает их. Применимо к вебу и нативным десктопным приложениям.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 См. также: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 Переключается в iframe, в родительский фрейм или на верхний уровень. Применимо к вебу.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 См. также: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 Выводит список контекстов native/webview или переключает их. Применимо к нативным мобильным приложениям.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 См. также: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 Принимает, отклоняет открытый диалог или сообщает о нём. Применимо к вебу и нативным мобильным приложениям.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 См. также: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 Запускает, завершает, устанавливает приложение или запрашивает его состояние. Применимо к нативным мобильным и десктопным приложениям.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 См. также: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 Открывает deep link. Применимо к нативным мобильным приложениям.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 См. также: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 Поворачивает устройство. Применимо к нативным мобильным приложениям.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 Скрывает экранную клавиатуру. Применимо к нативным мобильным приложениям.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 Отправляет приложение в фон. Применимо к нативным мобильным приложениям.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 См. также: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 Блокирует устройство. Применимо к нативным мобильным приложениям.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 См. также: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 Разблокирует устройство. Применимо к нативным мобильным приложениям.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 См. также: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 Задаёт геолокацию. Применимо к вебу и нативным мобильным приложениям.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 См. также: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 Эмулирует устройство, viewport, сеть, CPU, часы или область эмуляции BiDi. Применимо к вебу.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 См. также: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 Выводит список перехваченных сетевых запросов (BiDi). Применимо к вебу.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 См. также: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 Подменяет ответы для шаблона URL (BiDi). Применимо к вебу.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 См. также: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 Удаляет моки. Применимо к вебу.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 См. также: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 Получает, устанавливает или очищает cookies. Применимо к вебу.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 См. также: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 Получает, устанавливает или очищает localStorage (или sessionStorage). Применимо к вебу.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 См. также: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 Сохраняет или загружает cookies и хранилище. Применимо к вебу.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 См. также: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 Визуальные снимки через @wdio/visual-service. Применимо к вебу, нативным мобильным и нативным десктопным приложениям.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 См. также: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 Записывает каждый шаг со скриншотами и снимками.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 См. также: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 Записывает видео. Применимо к вебу и нативным мобильным приложениям.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 См. также: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 Выводит записанные шаги.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 См. также: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 Генерирует спецификацию из истории.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 См. также: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 Продолжает тест, приостановленный через wdio run --debug=agent.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 См. также: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 Проверяет ваше окружение.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 См. также: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 Выводит навык (skill) для агента.
 

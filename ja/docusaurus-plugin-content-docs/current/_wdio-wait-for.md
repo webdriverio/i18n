@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 > wdio-wait-forは[WebdriverIO](http://webdriver.io/)向けのNode.jsライブラリで、定義されたタスクが完了するまで特定の条件を待機するための機能を提供する一般的な条件セットを提供します。
 
-## Installation
+## Installation {#installation}
 プロジェクトで`wdio-wait-for`を使用するには、次のコマンドを実行します：
 
 ```shell
@@ -24,7 +24,7 @@ Yarnを使用している場合は、次のコマンドを実行します：
 yarn add --dev wdio-wait-for
 ```
 
-## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md)
+## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md) {#api}
 
 - [alertIsPresent](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_alertispresent.md)
 - [numberOfWindowsToBe​](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_numberofwindowstobe_.md)
@@ -49,10 +49,10 @@ yarn add --dev wdio-wait-for
 - [not](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_not.md)
 - [or](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_or.md)
 
-## Examples
+## Examples {#examples}
 
-### Import
-#### CommonJS
+### Import {#import}
+#### CommonJS {#commonjs}
 
 WebdriverIO v7以下と[CommonJS](https://en.wikipedia.org/wiki/CommonJS)を使用している場合は、`require`を使用してパッケージをインポートする必要があります：
 
@@ -70,7 +70,7 @@ const { alertIsPresent } = require('wdio-wait-for');
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-#### ESM
+#### ESM {#esm}
 
 TypeScriptまたはWebdriverIO v8以上では、`import`文を使用してすべてのヘルパーメソッドをインポートできます：
 
@@ -90,14 +90,14 @@ import { elementToBeEnabled } from 'wdio-wait-for';
 browser.waitUntil(elementToBeEnabled('input'), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the element to be enabled' })
 ```
 
-### Wait for alert
+### Wait for alert {#wait-for-alert}
 このコードスニペットは条件の使い方を示しています
 
 ```typescript
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-### Wait for Elements
+### Wait for Elements {#wait-for-elements}
 
 このコードスニペットは、特定の数の要素が存在するのを待つなどの条件の使い方を示しています：
 
@@ -105,11 +105,11 @@ browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after 
 browser.waitUntil(numberOfElementsToBe('.links', 2), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the 2 elements' })
 ```
 
-## License
+## License {#license}
 
 [MIT licensed](https://github.com/webdriverio/wdio-wait-for/blob/main/./LICENSE).
 
-## Author
+## Author {#author}
 
 Yevhen Laichenkov - `elaichenkov@gmail.com`<br />
 Christian Bromann - `mail@bromann.dev`

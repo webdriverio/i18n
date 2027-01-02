@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 `history` wyświetla kroki przed eksportem. `history clear` je usuwa.
 
-## Obiekty stron
+## Obiekty stron {#page-objects}
 
 `--page-objects` tworzy obiekt strony obok specyfikacji. Selektory są grupowane według ścieżki, na której zostały wykonane. Dosłowne `$('…')` w nagranym kroku staje się getterem. `$$`, ciągi znaków, które przypadkiem zawierają `$('…')`, oraz dynamiczne `$(selector)` pozostają bez zmian.
 
@@ -27,7 +27,7 @@ Komenda odmawia nadpisania obiektu strony, który już istnieje w katalogu wyjś
 
 `import` na początku kroku `exec` jest przenoszony na początek specyfikacji, poza funkcję testu.
 
-## Helpery
+## Helpery {#helpers}
 
 Dodaj plik w `.wdio/helpers/`, gdy krok jest zbyt długi dla `exec`. Każdy plik eksportuje domyślnie funkcję, która otrzymuje obiekt browser i rejestruje komendy za pomocą `addCommand`. Importy względne pozostają względne wobec tego pliku. Importy samych nazw pakietów są rozwiązywane z poziomu projektu.
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 Helpery są ładowane przy otwarciu sesji oraz ponownie za pomocą `npx wdio session helpers --reload`. Jeśli `.wdio/helpers` jeszcze nie istnieje, sesja obserwuje, czy się pojawi. W wyeksportowanym teście helpery stają się niestandardowymi komendami.
 
-## Następne kroki
+## Następne kroki {#next-steps}
 
 - [Uruchamianie kodu](/docs/session/exec) — kroki, które rejestruje `export`
 - [Komendy](/docs/session-commands) — flagi `export`, `history` i `helpers`

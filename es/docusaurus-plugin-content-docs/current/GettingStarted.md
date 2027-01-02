@@ -14,7 +14,7 @@ Esta es la documentación de WebdriverIO __v10__. ¿Sigues en v9? Usa la [docume
 Apúntalo a [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) o conecta el servidor MCP de la documentación en `https://webdriver.io/mcp`. Consulta [WebdriverIO para agentes de programación](/docs/ai-agents).
 :::
 
-## Iniciar una configuración de WebdriverIO
+## Iniciar una configuración de WebdriverIO {#initiate-a-webdriverio-setup}
 
 El [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) añade una configuración completa de WebdriverIO a un proyecto existente o nuevo. En el directorio raíz de un proyecto existente, ejecuta:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Responder al asistente con flags
+### Responder al asistente con flags {#answer-the-wizard-with-flags}
 
 Cada pregunta del asistente tiene un flag de línea de comandos. Un flag responde a su pregunta y el asistente solo pregunta el resto. Junto con `--yes`, el asistente usa los valores predeterminados para el resto y nunca pregunta nada, que es lo que necesita un agente de programación o un job de CI:
 
@@ -189,7 +189,7 @@ El asistente comprueba cada flag con respecto a tu configuración. Un valor desc
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## Instalar la CLI manualmente
+## Instalar la CLI manualmente {#install-cli-manually}
 
 También puedes añadir el paquete de la CLI a tu proyecto manualmente mediante:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Ejecutar pruebas
+## Ejecutar pruebas {#run-test}
 
 Puedes iniciar tu suite de pruebas usando el comando `run` y apuntando a la configuración de WebdriverIO que acabas de crear:
 
@@ -229,7 +229,7 @@ o definir suites en tu archivo de configuración y ejecutar solo los archivos de
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## Ejecutar en un script
+## Ejecutar en un script {#run-in-a-script}
 
 Si quieres usar WebdriverIO como motor de automatización en [Modo Standalone](/docs/setuptypes#standalone-mode) dentro de un script de Node.JS, también puedes instalar WebdriverIO directamente y usarlo como paquete, p. ej. para generar una captura de pantalla de un sitio web:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Nota:__ todos los comandos de WebdriverIO son asíncronos y deben gestionarse correctamente usando [`async/await`](https://javascript.info/async-await).
 
-## Grabar pruebas
+## Grabar pruebas {#record-tests}
 
 WebdriverIO proporciona herramientas para ayudarte a empezar grabando tus acciones de prueba en pantalla y generando scripts de prueba de WebdriverIO automáticamente. Consulta [Grabar pruebas con Chrome DevTools Recorder](/docs/record) para más información.
 
-## Requisitos del sistema
+## Requisitos del sistema {#system-requirements}
 
 Necesitarás tener [Node.js](http://nodejs.org) instalado.
 
@@ -252,7 +252,7 @@ Necesitarás tener [Node.js](http://nodejs.org) instalado.
 
 Si Node no está instalado actualmente en tu sistema, te sugerimos utilizar una herramienta como [NVM](https://github.com/creationix/nvm) o [Volta](https://volta.sh/) para ayudarte a gestionar varias versiones activas de Node.js. NVM es una opción popular, aunque Volta también es una buena alternativa.
 
-## Mira la introducción
+## Mira la introducción {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ Si Node no está instalado actualmente en tu sistema, te sugerimos utilizar una 
 
 Hay más vídeos en el [canal oficial de YouTube](https://youtube.com/@webdriverio).
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - Elige tu plataforma: [Navegadores web](/docs/platforms/web), [Apps móviles](/docs/platforms/mobile), [Apps de escritorio](/docs/platforms/desktop) o [Extensiones y editores](/docs/platforms/apps-and-extensions)
 - Aprende a [seleccionar elementos](/docs/selectors) y a escribir [aserciones](/docs/assertion)

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools आपके end-to-end ब्राउज़र टेस्ट को ऑटोमेशन चलाने, डीबग करने और जांचने के लिए एक developer-tools UI देता है — DOM रीप्ले, हर कमांड के स्क्रीनशॉट, नेटवर्क और कंसोल कैप्चर, और सेशन स्क्रीनकास्ट। यह दो मोड में चलता है। **Live mode** आपके टेस्ट चलने के दौरान एक ब्राउज़र विंडो में इंटरैक्टिव [dashboard](/docs/devtools/dashboard) खोलता है, ताकि आप उन्हें रियल टाइम में देख सकें और दोबारा चला सकें। **Trace mode** UI को छोड़ देता है और एक पोर्टेबल, ऑफ़लाइन [trace artifact](/docs/devtools/wdio/trace-mode) (`trace.zip`) लिखता है, जिसे आप बाद में `show-trace` प्लेयर में खोल सकते हैं — यह CI के लिए आदर्श है। यह पेज आपको तेज़ी से live mode में ले जाता है; trace mode बस एक विकल्प की दूरी पर है।
 
-## इंस्टॉल करें और पहली बार चलाएं
+## इंस्टॉल करें और पहली बार चलाएं {#install--first-run}
 
 अपना adapter चुनें, उसे इंस्टॉल करें, और नीचे दी गई न्यूनतम वायरिंग जोड़ें। अपने टेस्ट हमेशा की तरह चलाएं — DevTools dashboard अपने आप एक नई ब्राउज़र विंडो में खुल जाता है।
 
@@ -150,7 +150,7 @@ pytest --devtools-trace tests/    # इसके बजाय एक trace archi
 </TabItem>
 </Tabs>
 
-## अगले कदम
+## अगले कदम {#next-steps}
 
 - **फ़ेल हो रहे टेस्ट को डीबग करें**: आपकी मशीन पर और CI में, [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) और [Nightwatch](/docs/devtools/debug-nightwatch-tests) के लिए चरण-दर-चरण गाइड।
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** — UI को छोड़ने और CI के लिए एक पोर्टेबल, ऑफ़लाइन trace artifact बनाने के लिए `mode: 'trace'` सेट करें।

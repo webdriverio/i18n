@@ -37,7 +37,7 @@ export const config = {
 
 如果还希望同时运行一个 spec 文件 *内部* 的测试，并让每个测试在各自的浏览器窗口中运行，请参阅 [Spec 文件中的并行测试](./ParallelTests.md)。
 
-## 继承主配置文件
+## 继承主配置文件 {#inherit-from-main-config-file}
 
 如果你在多个环境（例如 dev 和 integration）中运行测试套件，使用多个配置文件可能有助于保持可管理性。
 
@@ -67,7 +67,7 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## 将测试 Spec 分组为套件
+## 将测试 Spec 分组为套件 {#grouping-test-specs-in-suites}
 
 你可以将测试 spec 分组为套件，并只运行特定的单个套件，而不是全部运行。
 
@@ -105,7 +105,7 @@ wdio wdio.conf.js --suite login
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## 将测试 Spec 分组以按顺序运行
+## 将测试 Spec 分组以按顺序运行 {#grouping-test-specs-to-run-sequentially}
 
 如上所述，并发运行测试有诸多好处。然而，在某些情况下，将测试分组并在单个实例中按顺序运行会更有利。这主要适用于设置成本较高的情况，例如转译代码或配置云实例，但也有一些高级使用模式可以从这一功能中受益。
 
@@ -156,7 +156,7 @@ wdio wdio.conf.js --suite login --suite otherFeature
   ]
 ```
 
-## 运行选定的测试
+## 运行选定的测试 {#run-selected-tests}
 
 在某些情况下，你可能只希望执行套件中的单个测试（或测试子集）。
 
@@ -188,7 +188,7 @@ wdio wdio.conf.js --spec dialog
 
 当提供 `--spec` 选项时，它将覆盖配置 `specs` 或 capability 的 `wdio:specs` 所定义的任何模式。
 
-## 排除选定的测试
+## 排除选定的测试 {#exclude-selected-tests}
 
 在需要时，如果你需要从运行中排除特定的 spec 文件，可以使用 `--exclude` 参数（Mocha、Jasmine）或 feature（Cucumber）。
 
@@ -220,7 +220,7 @@ wdio wdio.conf.js --suite login --exclude ./test/specs/e2e/login.js
 wdio wdio.conf.js --exclude dialog
 ```
 
-### 排除整个套件
+### 排除整个套件 {#exclude-an-entire-suite}
 
 你也可以按名称排除整个套件。如果排除值与配置中定义的套件名称匹配，并且看起来不像文件路径，则整个套件将被跳过：
 
@@ -244,7 +244,7 @@ wdio wdio.conf.js --suite login --exclude dialog --exclude signup
 
 当提供 `--exclude` 选项时，它会替换配置 `exclude` 中的模式。capability 的 `wdio:exclude` 仍然适用。
 
-## 运行套件和测试 Spec
+## 运行套件和测试 Spec {#run-suites-and-test-specs}
 
 运行整个套件以及单独的 spec。
 
@@ -252,7 +252,7 @@ wdio wdio.conf.js --suite login --exclude dialog --exclude signup
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## 运行多个特定的测试 Spec
+## 运行多个特定的测试 Spec {#run-multiple-specific-test-specs}
 
 有时——无论是在持续集成的场景中还是其他情况下——需要指定多组要运行的 spec。WebdriverIO 的 `wdio` 命令行工具接受通过管道传入的文件名（来自 `find`、`grep` 或其他工具）。
 
@@ -264,7 +264,7 @@ grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 
 _**注意：** 这_不会_覆盖用于运行单个 spec 的 `--spec` 标志。_
 
-## 使用 MochaOpts 运行特定测试
+## 使用 MochaOpts 运行特定测试 {#running-specific-tests-with-mochaopts}
 
 你还可以通过向 wdio CLI 传递 mocha 特定参数 `--mochaOpts.grep`，来过滤要运行的特定 `suite|describe` 和/或 `it|test`。
 
@@ -275,7 +275,7 @@ wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 
 _**注意：** Mocha 会在 WDIO 测试运行器创建实例之后过滤测试，因此你可能会看到生成了多个实例，但实际上并未执行。_
 
-## 使用 MochaOpts 排除特定测试
+## 使用 MochaOpts 排除特定测试 {#exclude-specific-tests-with-mochaopts}
 
 你还可以通过向 wdio CLI 传递 mocha 特定参数 `--mochaOpts.invert`，来过滤要排除的特定 `suite|describe` 和/或 `it|test`。`--mochaOpts.invert` 执行的操作与 `--mochaOpts.grep` 相反
 
@@ -286,7 +286,7 @@ wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|rege
 
 _**注意：** Mocha 会在 WDIO 测试运行器创建实例之后过滤测试，因此你可能会看到生成了多个实例，但实际上并未执行。_
 
-## 失败后停止测试
+## 失败后停止测试 {#stop-testing-after-failure}
 
 使用 `bail` 选项，你可以让 WebdriverIO 在任何测试失败后停止测试。
 
@@ -295,7 +295,7 @@ _**注意：** Mocha 会在 WDIO 测试运行器创建实例之后过滤测试�
 `bail` 选项需要一个数字，用于指定在 WebDriver 停止整个测试运行之前允许发生多少次测试失败。默认值为 `0`，表示始终运行它能找到的所有测试 spec。
 
 有关 bail 配置的更多信息，请参阅 [选项页面](configuration)。
-## 运行选项的优先级层次
+## 运行选项的优先级层次 {#run-options-hierarchy}
 
 在声明要运行哪些 spec 时，存在一定的层次结构来定义哪个模式优先。目前，其工作方式如下（优先级从高到低）：
 
@@ -304,7 +304,7 @@ _**注意：** Mocha 会在 WDIO 测试运行器创建实例之后过滤测试�
 
 如果只提供了配置参数，它将用于所有 capabilities。但是，如果在 capability 级别定义了模式，则将使用该模式而不是配置中的模式。最后，在命令行上定义的任何 spec 模式都将覆盖所有其他给定的模式。
 
-### 使用 capability 定义的 spec 模式
+### 使用 capability 定义的 spec 模式 {#using-capability-defined-spec-patterns}
 
 当你在 capability 级别定义 spec 模式时，它将覆盖在配置级别定义的任何模式。当需要根据不同的设备 capabilities 来区分测试时，这非常有用。在这种情况下，更好的做法是在配置级别使用通用的 spec 模式，而在 capability 级别使用更具体的模式。
 

@@ -16,7 +16,7 @@ npx wdio session close
 
 Session-இன் பெயர் `default`. ஒரே நேரத்தில் இரண்டு session-கள் தேவைப்படும்போது மட்டும் `-s <name>`-ஐக் கொடுங்கள். [targets](/docs/session/targets) பக்கம் ஒரு Expo guinea pig app-ஐ headed Chrome window-இலும் Electron window-இலும், இரண்டையும் desktop அளவில் இயக்குகிறது. அதே app-க்கான Android மற்றும் iOS கட்டளைகள் அந்தப் பக்கத்தில் உள்ளன.
 
-## நிறுவுதல்
+## நிறுவுதல் {#install}
 
 `wdio session` என்பது WebdriverIO CLI-இன் ஒரு பகுதியாகும். `npx wdio` unscoped [`wdio`](https://www.npmjs.com/package/wdio) package-ஐ நிறுவி அந்த CLI-ஐ இயக்குகிறது. `@wdio/session`-ஐ நீங்களே நிறுவ வேண்டியதில்லை.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` Node.js, browser, Appium, SDKs மற்றும் cloud credentials ஆகியவற்றைச் சரிபார்க்கிறது. `doctor <target>` அந்த target-க்குத் தேவையானவற்றை மட்டுமே சரிபார்க்கிறது. ஏதேனும் ஒரு சரிபார்ப்பு தோல்வியடைந்தால் process 1 உடன் வெளியேறுகிறது.
 
-## ஒரு பக்கத்தைத் திறந்து அதில் செயல்படுதல்
+## ஒரு பக்கத்தைத் திறந்து அதில் செயல்படுதல் {#open-a-page-and-act-on-it}
 
 Headless Chrome-ஐத் திறக்கவும் (window-ஐக் காட்ட `--headed`-ஐச் சேர்க்கவும்). `open` பக்கத்தின் interactive elements-ஐ அச்சிடுகிறது:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` மற்றும் `open safari` அதே URL-ஐ ஏற்கின்றன. Chrome, Firefox மற்றும் Edge நிறுவப்படாதபோது, முதல் பயன்பாட்டில் பதிவிறக்கம் செய்யப்படுகின்றன. Local Safari-க்கு macOS தேவை. Cloud அல்லது remote Safari எந்த host-இலிருந்தும் வேலை செய்யும்.
 
-### Android
+### Android {#android}
 
 Android மற்றும் iOS Appium 3 மூலம் இயங்குகின்றன. `doctor android` விடுபட்ட server அல்லது driver-ஐ நிறுவுதல் கட்டளையுடன் தெரிவிக்கிறது.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Native desktop: `open macos --bundle-id com.example.shop` மற்றும் `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` மற்றும் `open dioxus ./my-app` ஆகியவற்றுக்கு அவற்றின் driver `PATH`-இல் இருக்க வேண்டும். `DISPLAY` அல்லது `WAYLAND_DISPLAY` இல்லாத Linux-இல், Xvfb அல்லது weston-ஐ நிறுவுங்கள்.
 
-## கவனிப்பு மற்றும் refs
+## கவனிப்பு மற்றும் refs {#observation-and-refs}
 
 | கட்டளை | இதற்குப் பயன்படுத்துங்கள் |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Refs சமீபத்திய snapshot-இலிருந்து வருகின்றன. Navigation-க்குப் பிறகு, மீண்டும் snapshot எடுக்கவும். பழைய ref `REF_STALE` உடன் தோல்வியடையும். தெரியாத ref `REF_NOT_FOUND` உடன் தோல்வியடையும்.
 
-## `exec`
+## `exec` {#exec}
 
 `exec` WebdriverIO code-ஐ இயக்குகிறது. கட்டளைகளை எப்போதும் `await` செய்யுங்கள். `$` ஒரு element-ஐத் திருப்பித் தருகிறது, அது இல்லாதபோது பிழையை எறிகிறது. Sync mode இல்லை, `browser.element`-உம் இல்லை.
 
@@ -109,7 +109,7 @@ JS
 
 `expect-webdriverio` உடன் assertions-ஐ `exec`-இல் வையுங்கள். திரை எப்படித் தோன்றுகிறது என்பதே கேள்வியாக இருக்கும்போது `visual check <tag>`-ஐப் பயன்படுத்துங்கள் (`@wdio/visual-service` தேவை).
 
-## Export
+## Export {#export}
 
 `export` பதிவுசெய்யப்பட்ட படிகளிலிருந்து ஒரு spec-ஐ எழுதுகிறது. Refs நிலையான selectors-ஆல் மாற்றப்படுகின்றன.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` மற்றும் `open safari` அதே URL-ஐ ஏற்கின்றன. பிற targets, snapshots, `exec`, export மற்றும் இடைநிறுத்தப்பட்ட test run ஆகியவை இந்தப் பிரிவில் தனிப் பக்கங்களாக உள்ளன.
 
-## இந்தப் பிரிவு
+## இந்தப் பிரிவு {#this-section}
 
 | பக்கம் | இதற்குப் பயன்படுத்துங்கள் |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Debug a test](/docs/session/debug) | `wdio run --debug=agent` மற்றும் `wdio repl --session` |
 | [Commands](/docs/session-commands) | ஒவ்வொரு action மற்றும் flag |
 
-## சிக்கல் தீர்த்தல்
+## சிக்கல் தீர்த்தல் {#troubleshooting}
 
 | செய்தி | என்ன செய்ய வேண்டும் |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Exit codes: 0 வெற்றி, 1 action தோல்வியடைந்தது, 2 பயன்பாட்டுப் பிழை, 3 விடுபட்ட dependency அல்லது credentials, 4 அந்தப் பெயரில் session இல்லை.
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [Targets](/docs/session/targets) — ஒரு browser, ஒரு Android அல்லது iOS app, அல்லது ஒரு Electron window-ஐத் திறக்கவும்
 - [WebdriverIO for Coding Agents](/docs/ai-agents) — skill, docs மற்றும் project விதிகள்

@@ -6,7 +6,7 @@ description: "Compare as formas de usar o WebdriverIO, desde os bindings brutos 
 
 O WebdriverIO pode ser usado para diversos propósitos. Ele implementa a API do protocolo WebDriver e pode executar um navegador de forma automatizada. O framework foi projetado para funcionar em qualquer ambiente arbitrário e para qualquer tipo de tarefa. Ele é independente de quaisquer frameworks de terceiros e requer apenas o Node.js para ser executado.
 
-## Bindings do Protocolo
+## Bindings do Protocolo {#protocol-bindings}
 
 Para interações básicas com o protocolo WebDriver, o WebdriverIO usa seus próprios bindings do protocolo baseados no pacote NPM [`webdriver`](https://www.npmjs.com/package/webdriver):
 
@@ -22,7 +22,7 @@ Para mais informações sobre a interface do pacote `webdriver`, consulte [API d
 
 O [WebdriverIO DevTools](/docs/devtools) não é um protocolo de automação. Ele é a interface de depuração para acompanhar uma execução ao vivo e reproduzir traces posteriormente.
 
-## Modo Standalone
+## Modo Standalone {#standalone-mode}
 
 Para simplificar a interação com o protocolo WebDriver, o pacote `webdriverio` implementa uma variedade de comandos sobre o protocolo (por exemplo, o comando [`dragAndDrop`](api/element/dragAndDrop)) e conceitos centrais como [seletores inteligentes](selectors) ou [esperas automáticas](autowait). O exemplo acima pode ser simplificado assim:
 
@@ -36,7 +36,7 @@ Se nenhuma opção específica for definida, o WebdriverIO sempre tentará baixa
 
 Para mais informações sobre as interfaces do pacote `webdriverio`, consulte [API de Módulos](/docs/api/modules).
 
-## O Testrunner WDIO
+## O Testrunner WDIO {#the-wdio-testrunner}
 
 O principal propósito do WebdriverIO, no entanto, são os testes end-to-end em grande escala. Por isso, implementamos um test runner que ajuda você a construir uma suíte de testes confiável, fácil de ler e de manter.
 

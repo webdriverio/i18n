@@ -6,13 +6,13 @@ description: "دع WebdriverIO ينزّل مشغلات المتصفح ويدير
 
 لتشغيل الأتمتة المستندة إلى بروتوكول WebDriver، تحتاج إلى إعداد مشغلات المتصفح التي تترجم أوامر الأتمتة وتكون قادرة على تنفيذها في المتصفح.
 
-## الإعداد التلقائي
+## الإعداد التلقائي {#automated-setup}
 
 مع WebdriverIO `v8.14` والإصدارات الأحدث، لم تعد هناك حاجة لتنزيل وإعداد أي مشغلات متصفح يدويًا، إذ يتولى WebdriverIO ذلك. كل ما عليك فعله هو تحديد المتصفح الذي تريد اختباره وسيتولى WebdriverIO الباقي.
 
 على ARM64، راجع [Chromedriver على ARM64](arm64-chromedriver) لمعرفة كيفية إعداد المشغل على macOS وWindows وLinux، وما يجب فعله عندما يتعذر إعداده تلقائيًا.
 
-### تخصيص مستوى الأتمتة
+### تخصيص مستوى الأتمتة {#customizing-the-level-of-automation}
 
 لدى WebdriverIO ثلاثة مستويات من الأتمتة:
 
@@ -104,7 +104,7 @@ description: "دع WebdriverIO ينزّل مشغلات المتصفح ويدير
 - أي قيمة مختلفة عن القيمة الافتراضية لـ [protocol](configuration#protocol) و[hostname](configuration#hostname) و[path](configuration#path).
 - أي قيمة لكل من [user](configuration#user) و[key](configuration#key).
 
-## الإعداد اليدوي
+## الإعداد اليدوي {#manual-setup}
 
 يصف ما يلي كيف لا يزال بإمكانك إعداد كل مشغل على حدة. يمكنك العثور على قائمة بجميع المشغلات في ملف README الخاص بـ [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver).
 
@@ -114,7 +114,7 @@ description: "دع WebdriverIO ينزّل مشغلات المتصفح ويدير
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 لأتمتة Chrome، يمكنك تنزيل Chromedriver مباشرة من [موقع المشروع](http://chromedriver.chromium.org/downloads) أو من خلال حزمة NPM:
 
@@ -128,7 +128,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 لأتمتة Firefox، قم بتنزيل أحدث إصدار من `geckodriver` المناسب لبيئتك وفك ضغطه في مجلد مشروعك:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 يمكنك تنزيل مشغل Microsoft Edge من [موقع المشروع](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) أو كحزمة NPM عبر:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # يطبع: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 يأتي Safaridriver مثبتًا مسبقًا على نظام MacOS الخاص بك ويمكن تشغيله مباشرة عبر:
 

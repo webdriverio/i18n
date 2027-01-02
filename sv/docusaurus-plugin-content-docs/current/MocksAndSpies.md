@@ -12,7 +12,7 @@ Observera att kommandot `mock` kräver stöd för WebDriver Bidi. Det är vanlig
 
 :::
 
-## Skapa en mock
+## Skapa en mock {#creating-a-mock}
 
 Innan du kan modifiera några svar måste du först definiera en mock. Denna mock beskrivs av resursens url och kan filtreras efter [förfrågningsmetod](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) eller [headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Resursen matchas med ett [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), där `*` matchar vilken sekvens av tecken som helst. En url utan protokoll matchas endast mot förfrågans sökväg, så `*/users/list` matchar den sökvägen på vilket ursprung som helst:
 
@@ -51,11 +51,11 @@ I komponenttester, använd ett fast protokoll och värdnamn för att hålla runn
 
 :::
 
-## Specificera anpassade svar
+## Specificera anpassade svar {#specifying-custom-responses}
 
 När du har definierat en mock kan du definiera anpassade svar för den. Dessa anpassade svar kan vara antingen ett objekt för att svara med JSON, en lokal fil för att svara med en anpassad fixture, eller en webbresurs för att ersätta svaret med en resurs från internet.
 
-### Mocka API-förfrågningar
+### Mocka API-förfrågningar {#mocking-api-requests}
 
 För att mocka API-förfrågningar där du förväntar dig ett JSON-svar behöver du bara anropa `respond` på mock-objektet med ett godtyckligt objekt som du vill returnera, t.ex.:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### Mocka textresurser
+### Mocka textresurser {#mocking-text-resources}
 
 Om du vill modifiera textresurser som JavaScript, CSS-filer eller andra textbaserade resurser kan du helt enkelt skicka in en filsökväg så ersätter WebdriverIO den ursprungliga resursen med den, t.ex.:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### Omdirigera webbresurser
+### Omdirigera webbresurser {#redirect-web-resources}
 
 Du kan också helt enkelt ersätta en webbresurs med en annan webbresurs om ditt önskade svar redan finns på webben. Detta fungerar både med enskilda sidresurser och med en webbsida i sig, t.ex.:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // returnerar "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### Dynamiska svar
+### Dynamiska svar {#dynamic-responses}
 
 Om ditt mock-svar beror på den ursprungliga resursens svar kan du också modifiera resursen dynamiskt genom att skicka in en funktion som tar emot det ursprungliga svaret som parameter och sätter mocken baserat på returvärdet, t.ex.:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## Avbryta mockar
+## Avbryta mockar {#aborting-mocks}
 
 Istället för att returnera ett anpassat svar kan du också helt enkelt avbryta förfrågan med något av följande HTTP-fel:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## Spioner
+## Spioner {#spies}
 
 Varje mock är automatiskt en spion som räknar antalet förfrågningar som webbläsaren gjort till den resursen. Om du inte tillämpar ett anpassat svar eller en avbrottsorsak på mocken fortsätter den med det standardsvar du normalt skulle få. Detta gör att du kan kontrollera hur många gånger webbläsaren gjorde förfrågan, t.ex. till en viss API-endpoint.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 Om du behöver vänta tills en matchande förfrågan har fått svar, använd `mock.waitForResponse(options)`. Se API-referensen: [waitForResponse](/docs/api/mock/waitForResponse).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 I en [multi-remote](/docs/multiremote)-webbläsare returnerar `mock()` en `MultiRemoteMock` istället för en enskild `Mock`. Metoder som `respond()` och `restore()` körs på varje instans. `waitForResponse()` väntar tills varje instans har ett matchande svar. Fångade förfrågningar stannar på mocken för den webbläsaren:
 

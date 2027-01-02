@@ -18,7 +18,7 @@ WebdriverIO از یک کتابخانه ادعا (assertion) به سبک Jest ب�
 
 :::
 
-## تطبیق‌دهنده‌های سفارشی مرورگر
+## تطبیق‌دهنده‌های سفارشی مرورگر {#custom-browser-matchers}
 
 برای ثبت یک تطبیق‌دهنده سفارشی مرورگر، تابع `extend` را روی شیء `expect` یا مستقیماً در فایل spec خود یا به عنوان بخشی از مثلاً هوک `before` در فایل `wdio.conf.js` فراخوانی کنید:
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## تطبیق‌دهنده‌های سفارشی عنصر
+## تطبیق‌دهنده‌های سفارشی عنصر {#custom-element-matchers}
 
 مشابه تطبیق‌دهنده‌های سفارشی مرورگر، تطبیق‌دهنده‌های عنصر تفاوتی ندارند. در اینجا نمونه‌ای از نحوه ایجاد یک تطبیق‌دهنده سفارشی برای بررسی aria-label یک عنصر آمده است:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## پشتیبانی از TypeScript
+## پشتیبانی از TypeScript {#typescript-support}
 
 اگر از TypeScript استفاده می‌کنید، یک مرحله دیگر برای اطمینان از ایمنی نوع (type safety) تطبیق‌دهنده‌های سفارشی شما لازم است. با گسترش رابط `Matcher` با تطبیق‌دهنده‌های سفارشی خود، همه مشکلات مربوط به نوع‌ها برطرف می‌شوند:
 

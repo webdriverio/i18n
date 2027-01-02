@@ -9,11 +9,11 @@ title: 捐赠
 
 感谢所有将要或已经向集体捐款的人，因此支持了项目和所有为之做出贡献的人。这真的意味着很多❤️
 
-## 费用政策
+## 费用政策 {#expense-policies}
 
 我们希望在接受集体费用的方式上保持透明。每个人都应该有资格参与并为某些功能的开发提交费用。我们还希望通过允许报销活动费用来回馈社区。以下费用类型可能有资格从集体中获得报销：
 
-### 活动费用
+### 活动费用 {#event-expenses}
 
 如果您主办的活动中有演讲者讨论使用WebdriverIO及其功能，您可以报销最多__$100__。活动费用报销要求包括：
 
@@ -22,7 +22,7 @@ title: 捐赠
 - 您必须将资金用于合格的活动费用，如食品、饮料、房间或设备租赁
 - 您必须在报销请求中提交收据
 
-### 开发费用
+### 开发费用 {#development-expenses}
 
 如果您在GitHub WebdriverIO组织内的任何存储库上进行了开发工作，如果满足以下要求，您可以报销最多__$1000__：
 
@@ -34,7 +34,7 @@ title: 捐赠
 - 您必须通过在问题线程中评论来认领[`Expensable 💸`](https://github.com/webdriverio/webdriverio/labels/Expensable%20%F0%9F%92%B8)问题，以确保没有其他人正在处理同一问题
 - 任何为WebdriverIO做出贡献的人都有资格报销他们的工作，前提是实现的功能或错误修复不是商业工作的目标
 
-### 差旅费用
+### 差旅费用 {#travel-expenses}
 
 如果您是[技术指导委员会团队](https://github.com/webdriverio/webdriverio/blob/main/AUTHORS.md#tsc-technical-steering-committee)的成员，您有资格报销作为WebdriverIO演讲嘉宾参加会议或聚会的航班和酒店住宿费用，这些费用不由活动本身或公司支付。您可以报销最多$500。差旅费用报销要求包括：
 

@@ -9,14 +9,14 @@ custom_edit_url: https://github.com/tzurp/cleanup-total/edit/master/README.md
 
 Con il servizio `cleanup-total` per [webdriver.io](https://webdriver.io/), puoi facilmente garantire una corretta pulizia dopo ogni test. Il servizio fornisce un modo sistematico per contrassegnare le entità per l'eliminazione immediatamente dopo la creazione. Questo è particolarmente utile quando i test coinvolgono la creazione di strutture complesse, come un conto bancario con un piano di investimento e un deposito. Senza una corretta pulizia, il tentativo di eliminare il conto può risultare in errori, come un rifiuto dovuto al fatto che il conto non è vuoto. Tuttavia, con __cleanup-total__, le entità vengono eliminate nell'ordine corretto, assicurando che i test puliscano dopo se stessi e non interferiscano tra loro.
 
-## Installazione
+## Installazione {#installation}
 Il modo più semplice per installare questo modulo come (dev-)dipendenza è utilizzare il seguente comando:
 
 ```
 npm install wdio-cleanuptotal-service --save-dev
 ```
 
-## Utilizzo
+## Utilizzo {#usage}
 
 Aggiungi wdio-cleanuptotal-service al tuo `wdio.conf.ts`:
 
@@ -53,7 +53,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## Utilizzo nei test
+## Utilizzo nei test {#usage-in-test}
 
 Puoi importare il servizio __cleanuptotal__ ovunque sia necessario, sia nel tuo file di test che in qualsiasi altra classe.
 
@@ -88,10 +88,10 @@ it("should keep things tidy", () => {
 // Nota che il codice di pulizia effettivo verrà eseguito dopo il completamento del test
 ```
 
-## Supporto Typescript
+## Supporto Typescript {#typescript-support}
 
 Questo plugin supporta Typescript.
 
-## Supporto
+## Supporto {#support}
 
 Per supporto e suggerimenti, sentiti libero di contattarmi a [tzur.paldi@outlook.com](https://github.com/tzurp/cleanup-total/blob/master/mailto:tzur.paldi@outlook.com).

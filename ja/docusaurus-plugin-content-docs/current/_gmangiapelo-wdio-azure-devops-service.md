@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 * 最後のspec（テスト）ファイルが終了した後にテスト実行が閉じられます
 * マルチスイートサポート
 
-## インストール
+## インストール {#installation}
 
 以下のコマンドを使用して、このモジュールをローカルにインストールし、（開発）依存関係として使用できます：
 
@@ -33,13 +33,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 `WebdriverIO`のインストール方法については、[こちら](https://webdriver.io/docs/gettingstarted)をご覧ください。
 
-## 使用方法
+## 使用方法 {#usage}
 
 > _wdio-azure-devops-service_ は **NodeJS 8以上** をサポートしています
 
 > _wdio-azure-devops-service_ は **commonjs** と **esm** をサポートしています
 
-### 設定
+### 設定 {#configuration}
 
 `@gmangiapelo/wdio-azure-devops-service`はサービスなので、以下のように`wdio.conf.js`ファイルでセットアップできます：
 
@@ -69,7 +69,7 @@ exports.config = {
 };
 ```
 
-### テストケースのセットアップ
+### テストケースのセットアップ {#test-case-setup}
 
 WDIOテストには、AzureテストケースのIDを含める必要があります。テストケースIDがテストタイトルと区別されていることを確認してください：
 
@@ -96,16 +96,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Azure DevOps レポートの例
+### Azure DevOps レポートの例 {#azure-devops-report-example}
 
 これは、テスト実行中にAZ Test Plansにプッシュされた結果の例です
 ![AzureDevops Test Plans example](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## サービスオプション
+## サービスオプション {#service-options}
 
-### pat
+### pat {#pat}
 
 API権限が設定されたAzure DevOpsで生成された個人アクセストークン。
 
@@ -115,7 +115,7 @@ API権限が設定されたAzure DevOpsで生成された個人アクセスト�
 
 必須：`true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 Azure DevOpsインスタンスのベースURL。
 
@@ -125,7 +125,7 @@ Azure DevOpsインスタンスのベースURL。
 
 必須：`true`
 
-### projectId
+### projectId {#projectid}
 
 Azure DevOpsのプロジェクトID。
 
@@ -137,7 +137,7 @@ projectIdを見つけるには、`GET {organizationUrl}/_apis/projects?api-versi
 
 必須：`true`
 
-### planId
+### planId {#planid}
 
 Azure DevOpsテストプランセクションで取得できるテストプランID。
 
@@ -147,7 +147,7 @@ Azure DevOpsテストプランセクションで取得できるテストプラ�
 
 必須：`true`
 
-### suiteId
+### suiteId {#suiteid}
 
 Azure DevOpsテストプランセクションで取得できるsuiteId。ネストされたスイートの場合は、ルートsuiteIdを取得してください。サービスはすべての子スイートを反復処理します。
 
@@ -157,7 +157,7 @@ Azure DevOpsテストプランセクションで取得できるsuiteId。ネス�
 
 必須：`true`
 
-### runName
+### runName {#runname}
 
 テスト実行の説明的な名前。
 
@@ -167,7 +167,7 @@ Azure DevOpsテストプランセクションで取得できるsuiteId。ネス�
 
 必須：`true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 タグやテストケースのタイトルからtestCaseIdを一致させるためのカスタム正規表現。
 
@@ -177,5 +177,5 @@ Azure DevOpsテストプランセクションで取得できるsuiteId。ネス�
 
 必須：`false`
 
-## 作者
+## 作者 {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

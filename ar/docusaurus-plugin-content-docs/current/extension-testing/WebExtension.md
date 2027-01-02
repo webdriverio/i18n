@@ -8,7 +8,7 @@ description: "تحميل إضافة ويب في Chrome أو Firefox لجلسة W
 
 حمّل الإضافة قبل أول عملية تنقل باستخدام إعداد الإمكانيات (capabilities) الموضح أدناه. ولتثبيت إضافة وإزالتها في منتصف جلسة [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension)، استخدم [`installExtension`](/docs/api/browser/installExtension) و[`uninstallExtension`](/docs/api/browser/uninstallExtension).
 
-## تحميل إضافة ويب في المتصفح
+## تحميل إضافة ويب في المتصفح {#loading-a-web-extension-into-the-browser}
 
 كخطوة أولى، علينا تحميل الإضافة قيد الاختبار في المتصفح كجزء من جلستنا. ويختلف ذلك بين Chrome وFirefox.
 
@@ -18,7 +18,7 @@ description: "تحميل إضافة ويب في Chrome أو Firefox لجلسة W
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 يمكن تحميل إضافة ويب في Chrome إما بتوفير سلسلة نصية مُرمّزة بـ `base64` لملف `crx` أو بتوفير مسار إلى مجلد إضافة الويب. الطريقة الأسهل هي الثانية، وذلك بتعريف إمكانيات Chrome على النحو التالي:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 لإنشاء ملف تعريف (profile) لـ Firefox يتضمن إضافات، يمكنك استخدام [Firefox Profile Service](/docs/firefox-profile-service) لإعداد جلستك وفقًا لذلك. ومع ذلك، قد تواجه مشكلات حيث لا يمكن تحميل إضافتك المطوّرة محليًا بسبب مشكلات في التوقيع. في هذه الحالة، يمكنك أيضًا تحميل إضافة في خطاف `before` عبر أمر [`installAddOn`](/docs/api/gecko#installaddon)، على سبيل المثال:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## تثبيت إضافة أثناء الجلسة
+## تثبيت إضافة أثناء الجلسة {#install-an-extension-during-the-session}
 
 منذ الإصدار v10، يقوم [`browser.installExtension`](/docs/api/browser/installExtension) و[`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) بتثبيت إضافة ويب في منتصف جلسة WebDriver BiDi وإرجاع معرّفها. استخدمهما عندما يجب ألا تكون الإضافة موجودة عند التشغيل، أو عندما يقوم الاختبار نفسه بتثبيتها واختبارها ثم إزالتها.
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 يأخذ `uninstallExtension` سلسلة المعرّف النصية التي أرجعها `installExtension`.
 
-### Chromium
+### Chromium {#chromium}
 
 يطبّق Chrome وEdge الأمر `webExtension.install` لكنهما يبقيانه معطّلًا حتى تبدأ المتصفح باستخدام `--enable-unsafe-extension-debugging` و`--remote-debugging-pipe`. كما يتطلب Chrome 136 والإصدارات الأحدث `--user-data-dir` كلما تم تعيين `--remote-debugging-pipe`. وبدون هذه الوسائط يفشل الأمر بالخطأ `unknown error - Method not available`.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 استخدم `ms:edgeOptions` لـ Edge. أما Firefox فيحمّل الإضافة في جلسة BiDi عادية ولا يحتاج إلى هذه الوسائط.
 
-## نصائح وحيل
+## نصائح وحيل {#tips--tricks}
 
 يحتوي القسم التالي على مجموعة من النصائح والحيل المفيدة التي يمكن أن تساعد عند اختبار إضافة ويب.
 
-### اختبار النافذة المنبثقة في Chrome
+### اختبار النافذة المنبثقة في Chrome {#test-popup-modal-in-chrome}
 
 إذا قمت بتعريف مدخل إجراء المتصفح `default_popup` في [ملف بيان الإضافة](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action)، يمكنك اختبار صفحة HTML تلك مباشرةً، إذ إن النقر على أيقونة الإضافة في الشريط العلوي للمتصفح لن يعمل. بدلًا من ذلك، عليك فتح ملف HTML الخاص بالنافذة المنبثقة مباشرةً.
 

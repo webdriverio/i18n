@@ -33,12 +33,12 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### Базова автентифікація з захищеним Selenium Grid
+### Базова автентифікація з захищеним Selenium Grid {#basic-authentication-with-protected-selenium-grid}
 
 Наполегливо рекомендується захищати ваш Selenium Grid. Якщо у вас є захищений Selenium Grid, який вимагає автентифікації, ви можете передавати заголовки автентифікації через параметри. 
 Будь ласка, зверніться до розділу [headers](https://webdriver.io/docs/configuration/#headers) в документації для отримання додаткової інформації.
 
-### Налаштування таймаутів з динамічним Selenium Grid
+### Налаштування таймаутів з динамічним Selenium Grid {#timeout-configurations-with-dynamic-selenium-grid}
 
 При використанні динамічного Selenium Grid, де браузери створюються на вимогу, створення сесії може зіткнутися з холодним стартом. У таких випадках рекомендується збільшити таймаути створення сесії. Значення за замовчуванням у параметрах становить 120 секунд, але ви можете збільшити його, якщо вашій мережі потрібно більше часу для створення нової сесії. 
 
@@ -46,15 +46,15 @@ export const config: WebdriverIO.Config = {
 connectionRetryTimeout: 180000,
 ```
 
-### Розширені налаштування
+### Розширені налаштування {#advanced-configurations}
 
 Для розширених налаштувань, будь ласка, зверніться до [файлу конфігурації](https://webdriver.io/docs/configurationfile) Testrunner.
 
-### Файлові операції з Selenium Grid
+### Файлові операції з Selenium Grid {#file-operations-with-selenium-grid}
 
 При запуску тестових випадків з віддаленим Selenium Grid, браузер працює на віддаленій машині, і вам потрібно приділити особливу увагу тестовим випадкам, що включають завантаження та скачування файлів.
 
-### Скачування файлів
+### Скачування файлів {#file-downloads}
 
 Для браузерів на основі Chromium, ви можете звернутися до документації [Download file](https://webdriver.io/docs/api/browser/downloadFile). Якщо вашим тестовим скриптам потрібно прочитати вміст скачаного файлу, вам потрібно завантажити його з віддаленого вузла Selenium на машину тест-раннера. Ось приклад фрагменту коду з прикладу конфігурації `wdio.conf.ts` для браузера Chrome:
 
@@ -74,16 +74,16 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-### Завантаження файлів з віддаленим Selenium Grid
+### Завантаження файлів з віддаленим Selenium Grid {#file-upload-with-remote-selenium-grid}
 
 Щоб завантажити файл у веб-додаток у віддаленому браузері, вам спочатку потрібно завантажити файл на віддалений grid. Ви можете звернутися до документації [uploadFile](https://webdriver.io/docs/api/browser/uploadFile) для отримання деталей.
 
-### Інші операції з файлами/grid
+### Інші операції з файлами/grid {#other-filegrid-operations}
 
 Існує ще кілька операцій, які ви можете виконувати з Selenium Grid. Інструкції для Selenium Standalone повинні працювати нормально з Selenium Grid. Будь ласка, зверніться до документації [Selenium Standalone](https://webdriver.io/docs/api/selenium/) для доступних опцій.
 
 
-### Офіційна документація Selenium Grid
+### Офіційна документація Selenium Grid {#selenium-grid-official-documentation}
 
 Для отримання додаткової інформації про Selenium Grid, ви можете звернутися до офіційної [документації](https://www.selenium.dev/documentation/grid/) Selenium Grid. 
 

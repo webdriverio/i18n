@@ -6,7 +6,7 @@ description: "Vue.js-க்கான WebdriverIO browser runner-ஐ அமைத
 
 [Vue.js](https://vuejs.org/) என்பது வலை பயனர் இடைமுகங்களை உருவாக்குவதற்கான எளிதில் அணுகக்கூடிய, செயல்திறன் மிக்க மற்றும் பன்முகத்தன்மை கொண்ட ஒரு framework ஆகும். WebdriverIO மற்றும் அதன் [browser runner](/docs/runner#browser-runner) பயன்படுத்தி Vue.js components-ஐ நேரடியாக ஒரு உண்மையான உலாவியில் சோதிக்கலாம்.
 
-## அமைப்பு
+## அமைப்பு {#setup}
 
 உங்கள் Vue.js திட்டத்தில் WebdriverIO-ஐ அமைக்க, எங்கள் component testing ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் runner options-இல் preset ஆக `vue` என்பதைத் தேர்ந்தெடுக்க உறுதிசெய்யவும், எ.கா.:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## சோதனைகளை எழுதுதல்
+## சோதனைகளை எழுதுதல் {#writing-tests}
 
 உங்களிடம் பின்வரும் Vue.js component இருப்பதாகக் கொள்வோம்:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Vue.js-க்கான WebdriverIO component test suite-இன் முழுமையான உதாரணத்தை எங்கள் [example repository](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite)-இல் காணலாம்.
 
-## Vue3-இல் Async Components-ஐச் சோதித்தல்
+## Vue3-இல் Async Components-ஐச் சோதித்தல் {#testing-async-components-in-vue3}
 
 நீங்கள் Vue v3-ஐப் பயன்படுத்தி, பின்வருவது போன்ற [async components](https://vuejs.org/guide/built-ins/suspense.html#async-setup)-ஐச் சோதிக்கிறீர்கள் என்றால்:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Nuxt-இல் Vue Components-ஐச் சோதித்தல்
+## Nuxt-இல் Vue Components-ஐச் சோதித்தல் {#testing-vue-components-in-nuxt}
 
 நீங்கள் [Nuxt](https://nuxt.com/) என்ற web framework-ஐப் பயன்படுத்தினால், WebdriverIO தானாகவே [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) அம்சத்தை இயக்கி, உங்கள் Vue components மற்றும் Nuxt pages-ஐச் சோதிப்பதை எளிதாக்குகிறது. இருப்பினும், உங்கள் config-இல் நீங்கள் வரையறுக்கக்கூடிய மற்றும் Nuxt பயன்பாட்டின் context தேவைப்படும் எந்த [Nuxt modules](https://nuxt.com/modules)-உம் ஆதரிக்கப்பட முடியாது.
 
@@ -229,7 +229,7 @@ Nuxt பயன்பாடுகளில் e2e சோதனைகளை இய
 
 :::
 
-### Built-in composables-ஐ mock செய்தல்
+### Built-in composables-ஐ mock செய்தல் {#mocking-built-in-composables}
 
 உங்கள் component ஒரு native Nuxt composable-ஐப் பயன்படுத்தினால், எ.கா. [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO தானாகவே இந்த functions-ஐ mock செய்து, அவற்றின் நடத்தையை மாற்றவோ அல்லது அவற்றுக்கு எதிராக assert செய்யவோ உங்களை அனுமதிக்கிறது, எ.கா.:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### 3rd party composables-ஐக் கையாளுதல்
+### 3rd party composables-ஐக் கையாளுதல் {#handling-3rd-party-composables}
 
 உங்கள் Nuxt திட்டத்தை மேம்படுத்தக்கூடிய அனைத்து [3rd party modules](https://nuxt.com/modules)-உம் தானாக mock செய்யப்பட முடியாது. அந்தச் சூழ்நிலைகளில் அவற்றை நீங்கள் கைமுறையாக mock செய்ய வேண்டும், எ.கா. உங்கள் பயன்பாடு [Supabase](https://nuxt.com/modules/supabase) module plugin-ஐப் பயன்படுத்துகிறது எனக் கொள்வோம்:
 

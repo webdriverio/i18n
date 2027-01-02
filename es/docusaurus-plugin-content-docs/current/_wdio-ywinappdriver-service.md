@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/licanhua/wdio-ywinappdriver-service/edit/mai
 
 Este servicio le ayuda a ejecutar el servidor ywinappdriver sin problemas cuando ejecuta pruebas con el [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html). Inicia el [ywinappdriver](https://github.com/licanhua/YWinAppDriver) en un proceso hijo.
 
-## Instalación
+## Instalación {#installation}
 
 ```bash
 npm install wdio-ywinappdriver-service --save-dev
@@ -17,7 +17,7 @@ npm install wdio-ywinappdriver-service --save-dev
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí.](https://webdriver.io/docs/gettingstarted.html)
 
-## Configuración
+## Configuración {#configuration}
 
 Para utilizar el servicio necesita añadir `ywinappdriver` a su matriz de servicios:
 
@@ -30,7 +30,7 @@ export.config = {
 };
 ```
 
-## Opciones
+## Opciones {#options}
 
 Las siguientes opciones se pueden añadir al archivo wdio.conf.js. Para definir opciones para el servicio, debe agregar el servicio a la lista `services` de la siguiente manera:
 
@@ -48,7 +48,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 Ruta donde se deben almacenar todos los registros del servidor ywinappdriver.
 
@@ -68,7 +68,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 Para usar su propia instalación de winappdriver, por ejemplo, instalada globalmente, especifique el comando que debe iniciarse.
 
@@ -88,7 +88,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 Lista de argumentos pasados directamente a `ywinappdriver`.
 

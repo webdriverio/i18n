@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 `wdio.conf.ts`의 모든 옵션은 [구성 파일](/docs/configurationfile)을 참조하세요.
 
-## 명령어
+## 명령어 {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 각 명령어는 `--help`로 자체 옵션을 출력합니다(예: `npx wdio run --help`).
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 `config` 명령어는 구성 마법사를 실행하고, 답변에 따라 `wdio.conf.ts`(또는 `wdio.conf.js`)를 생성합니다.
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 `npx wdio config --help`는 마법사 플래그와 각 플래그가 허용하는 값을 나열합니다. 현재 설정에서 마법사가 묻지 않는 질문에 대한 플래그를 전달하거나, 마법사가 제공하지 않는 값을 전달하면 오류가 발생합니다. 예제는 [플래그로 마법사에 답하기](/docs/gettingstarted#answer-the-wizard-with-flags)를 참조하세요.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > 구성을 실행하는 기본 명령어입니다.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath`는 구성의 [`tsConfigPath`](/docs/configurationfile) 설정을 덮어씁니다. WebdriverIO가 `tsx`로 spec을 컴파일하는 방법은 [TypeScript](/docs/typescript)를 참조하세요.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 `install` 명령어는 기존 프로젝트에 리포터, 서비스, 프레임워크, 플러그인 또는 러너를 추가합니다. 패키지를 설치하고, `package.json`에 추가하며, 구성 파일을 업데이트합니다.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help`는 지원되는 모든 패키지와 해당 npm 이름을 출력합니다.
 
-#### 지원되는 서비스 목록
+#### 지원되는 서비스 목록 {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### 지원되는 리포터 목록
+#### 지원되는 리포터 목록 {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### 지원되는 프레임워크 목록
+#### 지원되는 프레임워크 목록 {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### 지원되는 플러그인 및 러너 목록
+#### 지원되는 플러그인 및 러너 목록 {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 `repl` 명령어는 WebDriver 세션을 시작하고 WebdriverIO 명령어를 실행할 수 있는 대화형 프롬프트를 엽니다. spec을 작성하지 않고 선택자와 명령어를 시험해 볼 때 사용하세요. 자세한 내용은 [REPL 인터페이스](/docs/repl)를 참조하세요.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 `session` 명령어는 셸에서 호출 한 번에 명령어 하나씩 브라우저, 모바일 앱 또는 데스크톱 앱을 조작합니다. 이 명령어는 코딩 에이전트를 위해 만들어졌습니다. 에이전트는 세션을 열고, 스냅샷을 찍고, 클릭하고 입력한 뒤, 수행한 작업을 테스트로 내보낼 수 있습니다. 워크플로는 [wdio session](/docs/session)을, 모든 액션은 [wdio session 명령어](/docs/session-commands)를 참조하세요.
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [구성 파일](/docs/configurationfile): `wdio.conf.ts`의 모든 옵션
 - [시작하기](/docs/gettingstarted): 마법사로 프로젝트 설정하기

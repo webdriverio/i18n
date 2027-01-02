@@ -13,7 +13,7 @@ description: "Δοκιμάστε επεκτάσεις VS Code από άκρο σ
 - 🌐 Ή εξυπηρέτηση του VSCode από έναν server ώστε να είναι προσβάσιμο από οποιονδήποτε browser για τη δοκιμή web extensions
 - 📔 Αρχικοποίηση page objects με locators που αντιστοιχούν στην έκδοση του VSCode σας
 
-## Ξεκινώντας
+## Ξεκινώντας {#getting-started}
 
 Για να ξεκινήσετε ένα νέο έργο WebdriverIO, εκτελέστε:
 
@@ -23,7 +23,7 @@ npm create wdio@latest ./
 
 Ένας οδηγός εγκατάστασης θα σας καθοδηγήσει στη διαδικασία. Βεβαιωθείτε ότι επιλέγετε _"VS Code Extension Testing"_ όταν σας ρωτήσει τι είδους δοκιμές θέλετε να κάνετε, και στη συνέχεια απλώς διατηρήστε τις προεπιλογές ή τροποποιήστε τις ανάλογα με τις προτιμήσεις σας.
 
-## Παράδειγμα Διαμόρφωσης
+## Παράδειγμα Διαμόρφωσης {#example-configuration}
 
 Για να χρησιμοποιήσετε το service πρέπει να προσθέσετε το `vscode` στη λίστα των services σας, προαιρετικά ακολουθούμενο από ένα αντικείμενο διαμόρφωσης. Αυτό θα κάνει το WebdriverIO να κατεβάσει τα δεδομένα binaries του VSCode και την κατάλληλη έκδοση του Chromedriver:
 
@@ -72,7 +72,7 @@ export const config = {
 
 _Σημείωση:_ κατά τη δοκιμή web extensions μπορείτε να επιλέξετε μόνο μεταξύ `stable` ή `insiders` ως `browserVersion`.
 
-### Ρύθμιση TypeScript
+### Ρύθμιση TypeScript {#typescript-setup}
 
 Στο `tsconfig.json` σας βεβαιωθείτε ότι έχετε προσθέσει το `wdio-vscode-service` στη λίστα των types σας:
 
@@ -92,7 +92,7 @@ _Σημείωση:_ κατά τη δοκιμή web extensions μπορείτε �
 }
 ```
 
-## Χρήση
+## Χρήση {#usage}
 
 Στη συνέχεια μπορείτε να χρησιμοποιήσετε τη μέθοδο `getWorkbench` για να αποκτήσετε πρόσβαση στα page objects για τους locators που αντιστοιχούν στην επιθυμητή έκδοση του VSCode:
 
@@ -108,7 +108,7 @@ describe('WDIO VSCode Service', () => {
 
 Από εκεί μπορείτε να αποκτήσετε πρόσβαση σε όλα τα page objects χρησιμοποιώντας τις κατάλληλες μεθόδους page object. Μάθετε περισσότερα για όλα τα διαθέσιμα page objects και τις μεθόδους τους στα [page object docs](https://webdriverio-community.github.io/wdio-vscode-service/).
 
-### Πρόσβαση στα VSCode APIs
+### Πρόσβαση στα VSCode APIs {#accessing-vscode-apis}
 
 Αν θέλετε να εκτελέσετε συγκεκριμένους αυτοματισμούς μέσω του [VSCode API](https://code.visualstudio.com/api/references/vscode-api) μπορείτε να το κάνετε εκτελώντας απομακρυσμένες εντολές μέσω της προσαρμοσμένης εντολής `executeWorkbench`. Αυτή η εντολή επιτρέπει την απομακρυσμένη εκτέλεση κώδικα από το test σας μέσα στο περιβάλλον του VSCode και παρέχει πρόσβαση στο VSCode API. Μπορείτε να περάσετε αυθαίρετες παραμέτρους στη συνάρτηση, οι οποίες στη συνέχεια θα μεταβιβαστούν σε αυτήν. Το αντικείμενο `vscode` θα περνιέται πάντα ως πρώτο όρισμα, ακολουθούμενο από τις παραμέτρους της εξωτερικής συνάρτησης. Σημειώστε ότι δεν μπορείτε να αποκτήσετε πρόσβαση σε μεταβλητές εκτός του scope της συνάρτησης, καθώς το callback εκτελείται απομακρυσμένα. Ακολουθεί ένα παράδειγμα:
 
@@ -124,7 +124,7 @@ console.log(await notifs[0].getMessage()) // εμφανίζει: "I am an API ca
 
 Για την πλήρη τεκμηρίωση των page objects, ανατρέξτε στα [docs](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). Μπορείτε να βρείτε διάφορα παραδείγματα χρήσης στη [σουίτα δοκιμών αυτού του έργου](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
-## Περισσότερες Πληροφορίες
+## Περισσότερες Πληροφορίες {#more-information}
 
 Μπορείτε να μάθετε περισσότερα για το πώς να διαμορφώσετε το [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) και πώς να δημιουργήσετε προσαρμοσμένα page objects στα [service docs](/docs/wdio-vscode-service). Μπορείτε επίσης να παρακολουθήσετε την παρακάτω ομιλία του [Christian Bromann](https://twitter.com/bromann) με θέμα [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU):
 

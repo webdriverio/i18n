@@ -8,13 +8,13 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 > wdio-cucumber-viewport-logger-service це пакет сторонніх розробників, для отримання додаткової інформації, будь ласка, перегляньте [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Сервіс логування вьюпорта для Cucumber у WebdriverIO
+## Сервіс логування вьюпорта для Cucumber у WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Цей сервіс додає можливість логування кроків Cucumber та іншої налагоджувальної інформації безпосередньо у вікно вашого браузера у вашому рішенні на основі WebdriverIO. Особливо корисним це може бути у випадках використання пристроїв або віртуальних машин без прямого *фізичного* доступу до них та можливості налаштувати інтерактивну сесію для глибокого налагодження ваших e2e тестів.
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Швидкий старт
+### Швидкий старт {#quick-start}
 
 Встановіть пакет:
 
@@ -32,7 +32,7 @@ npm install wdio-cucumber-viewport-logger-service --save-dev
 ]
 ```
 
-### Опції сервісу
+### Опції сервісу {#service-options}
 
 | Опція  | Опис | Тип |Значення за замовчуванням |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - виводить користувацьке повідомлення з власним CSS стилем (не обов'язково), ви можете використовувати це у ваших визначеннях кроків
 наприклад:
@@ -79,7 +79,7 @@ exports.config = {
 
 > `removeViewportLogMessage()` - видаляє секцію повідомлень з вьюпорта, може бути корисним, наприклад, для виконання візуальної перевірки
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 За замовчуванням, всі події миші (клік, наведення, тощо) проходять крізь секцію повідомлень, наприклад: замість натискання на секцію повідомлень, ваш клік "проходить" до елемента, що знаходиться за повідомленням (елемента вашого додатку). Якщо ви бажаєте змінити цю поведінку, встановіть стиль обгортки 'pointerEvents' на значення 'auto', наприклад:
 ```js

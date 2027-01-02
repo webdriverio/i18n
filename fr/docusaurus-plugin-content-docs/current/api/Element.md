@@ -5,7 +5,7 @@ title: L'Objet Element
 
 Un Objet Element est un objet représentant un élément sur l'agent utilisateur distant, par exemple un [Nœud DOM](https://developer.mozilla.org/en-US/docs/Web/API/Element) lors de l'exécution d'une session dans un navigateur ou [un élément mobile](https://developer.apple.com/documentation/swift/sequence/element) pour mobile. Il peut être obtenu en utilisant l'une des nombreuses commandes de requête d'élément, par exemple [`$`](/docs/api/element/$), [`custom$`](/docs/api/element/custom$), [`react$`](/docs/api/element/react$) ou [`shadow$`](/docs/api/element/shadow$).
 
-## Propriétés
+## Propriétés {#properties}
 
 Un objet élément possède les propriétés suivantes :
 
@@ -17,7 +17,7 @@ Un objet élément possède les propriétés suivantes :
 | `parent` | `Object` | Soit l'[Objet Browser](/docs/api/browser) lorsque l'élément a été récupéré à partir de celui-ci (par exemple `const elem = browser.$('selector')`) ou un [Objet Element](/docs/api/element) s'il a été récupéré à partir d'un élément parent (par exemple `elem.$('selector')`) |
 | `options` | `Object` | [Options](/docs/configuration) WebdriverIO selon la façon dont l'objet navigateur a été créé. Voir plus de [types de configuration](/docs/setuptypes). |
 
-## Méthodes
+## Méthodes {#methods}
 Un objet élément fournit toutes les méthodes de la section protocole, par exemple le protocole [WebDriver](/docs/api/webdriver) ainsi que les commandes listées dans la section élément. Les commandes de protocole disponibles dépendent du type de session. Si vous exécutez une session de navigateur automatisée, aucune des commandes Appium [commands](/docs/api/appium) ne sera disponible et vice versa.
 
 En plus de cela, les commandes suivantes sont disponibles :
@@ -27,9 +27,9 @@ En plus de cela, les commandes suivantes sont disponibles :
 | `addCommand` | - `commandName` (Type: `String`)<br />- `fn` (Type: `Function`) | Permet de définir des commandes personnalisées qui peuvent être appelées depuis l'objet navigateur à des fins de composition. En savoir plus dans le guide [Commande personnalisée](/docs/customcommands). |
 | `overwriteCommand` | - `commandName` (Type: `String`)<br />- `fn` (Type: `Function`) | Permet de remplacer n'importe quelle commande du navigateur par une fonctionnalité personnalisée. À utiliser avec précaution car cela peut confondre les utilisateurs du framework. En savoir plus dans le guide [Commande personnalisée](/docs/customcommands#overwriting-native-commands). |
 
-## Remarques
+## Remarques {#remarks}
 
-### Chaîne d'éléments
+### Chaîne d'éléments {#element-chain}
 
 Lorsque vous travaillez avec des éléments, WebdriverIO fournit une syntaxe spéciale pour simplifier leur interrogation et composer des recherches d'éléments imbriqués complexes. Comme les objets élément vous permettent de trouver des éléments dans leur branche d'arborescence à l'aide de méthodes de requête communes, les utilisateurs peuvent récupérer des éléments imbriqués comme suit :
 
@@ -84,6 +84,6 @@ console.log(divs.map((div) => div.selector)) // ❌ renvoie "Promise<string>[]"
 console.log(await divs.map((div) => div.selector)) // ✅ renvoie "string[]"
 ```
 
-### Commandes personnalisées
+### Commandes personnalisées {#custom-commands}
 
 Vous pouvez définir des commandes personnalisées dans la portée du navigateur pour abstraire les flux de travail couramment utilisés. Consultez notre guide sur les [Commandes personnalisées](/docs/customcommands#adding-custom-commands) pour plus d'informations.

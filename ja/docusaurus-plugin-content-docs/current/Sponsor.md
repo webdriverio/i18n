@@ -6,26 +6,26 @@ description: "GitHub Sponsors、Tidelift、またはOpenCollectiveを通じて�
 
 WebdriverIOはMITライセンスのもとで提供されているオープンソースプロジェクトであり、誰でも自由に利用できます。この広大なエコシステムの持続性と革新的な機能の開発は、スポンサーの皆様からの寛大な財政的支援によって支えられています。スポンサーの皆様は、プロジェクトの保守と継続的な成長に大きく貢献しています。
 
-## スポンサーになる方法​
+## スポンサーになる方法​ {#how-to-sponsor}
 スポンサーシップは[GitHub Sponsors](https://github.com/sponsors/webdriverio)、[Tidelift](enterprise)、または[OpenCollective](https://opencollective.com/webdriverio)を通じて行うことができます。請求書はGitHubの決済システムから取得できます。毎月の継続的なスポンサーシップと一回限りの寄付の両方を受け付けています。継続的なスポンサーシップには、スポンサーシップティアに記載されているロゴ掲載の特典があります。
 
 ティア、支払い手続き、またはスポンサーの露出データに関するご質問は、[sponsor@webdriver.io](mailto:sponsor@webdriver.io)までお問い合わせください。
 
 また、WebdriverIOの[Swag Store](https://shop.webdriver.io/)もぜひご覧ください。購入による収益はすべてプロジェクトの開発に還元されます。
 
-## 企業としてWebdriverIOをスポンサーする​
+## 企業としてWebdriverIOをスポンサーする​ {#sponsoring-webdriverio-as-a-business}
 WebdriverIOをスポンサーすることで、私たちのウェブサイト（月間60k+ページビュー）やGitHubプロジェクトのREADMEを通じて大きな露出を得ることができます。さらに、OSSを支援することはブランドの評判を高めます。これは開発者と関わるすべての企業にとって重要な資産です。
 
 収益を生み出す製品のテストにWebdriverIOを使用している場合、WebdriverIOの開発をスポンサーすることはビジネス的にも理にかなっています。製品が依存しているプロジェクトが健全で、積極的に保守され続けることを保証できるからです。また、WebdriverIOコミュニティでの露出と良好なブランドイメージにより、WebdriverIOの経験を持つ開発者やQAエンジニアを惹きつけ、採用することも容易になります。
 
 __注意:__ ギャンブルサイト、論文代筆サービス、政治団体、ヘイト団体、アダルトエンターテインメントサイト、その他プロジェクトの利益に貢献していないと判断される組織からの寄付はお受けしておりません。私たちは広告を提供しているのではなく、ユーザーからの財政的支援を求めているオープンソースプロジェクトです。
 
-## 個人としてWebdriverIOをスポンサーする​
+## 個人としてWebdriverIOをスポンサーする​ {#sponsoring-webdriverio-as-an-individual}
 個人ユーザーとしてWebdriverIOの生産性を気に入っていただけたなら、感謝の印として寄付をご検討ください。たまにコーヒーをおごるような感覚で構いません。チームメンバーの多くはGitHub Sponsorsを通じてスポンサーシップや寄付を受け付けています。
 
 また、雇用主に企業としてWebdriverIOをスポンサーするよう働きかけることもできます。簡単ではないかもしれませんが、企業スポンサーシップは通常、個人の寄付よりもOSSプロジェクトの持続性にはるかに大きな影響を与えるため、成功すれば私たちにとって大きな助けとなります。
 
-## ティアの特典​
+## ティアの特典​ {#tier-benefits}
 
 - __<TierIcon tier="premium" /> Premium（月額USD $1000以上）:__
   - 全世界で2社のスポンサーに限定
@@ -45,7 +45,7 @@ __注意:__ ギャンブルサイト、論文代筆サービス、政治団体�
 - __<TierIcon tier="individual" /> Individual Backer（月額USD $5）:__
   - [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio)リポジトリの[`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md)ファイルに名前が掲載されます。
 
-## 現在のスポンサー
+## 現在のスポンサー {#current-sponsors}
 
 ### Premium <TierIcon tier="premium" /> {#premium}
 

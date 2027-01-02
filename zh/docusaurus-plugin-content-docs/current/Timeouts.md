@@ -13,9 +13,9 @@ WebdriverIO 中的每个命令都是一个异步操作。请求会被发送到 S
     title="Timeouts"
 />
 
-## WebDriver 超时
+## WebDriver 超时 {#webdriver-timeouts}
 
-### 会话脚本超时
+### 会话脚本超时 {#session-script-timeout}
 
 会话有一个关联的会话脚本超时，它指定了等待异步脚本运行的时间。除非另有说明，否则为 30 秒。你可以这样设置此超时：
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### 会话页面加载超时
+### 会话页面加载超时 {#session-page-load-timeout}
 
 会话有一个关联的会话页面加载超时，它指定了等待页面加载完成的时间。除非另有说明，否则为 300,000 毫秒。
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad` 是 WebDriver [超时](https://www.w3.org/TR/webdriver/#set-timeouts)的名称。WebdriverIO v10 仅接受该键。
 
-### 会话隐式等待超时
+### 会话隐式等待超时 {#session-implicit-wait-timeout}
 
 会话有一个关联的会话隐式等待超时。它指定了在使用 [`findElement`](/docs/api/webdriver#findelement) 或 [`findElements`](/docs/api/webdriver#findelements) 命令（在使用或不使用 WDIO 测试运行器运行 WebdriverIO 时，分别对应 [`$`](/docs/api/browser/$) 或 [`$$`](/docs/api/browser/$$)）定位元素时，隐式元素定位策略的等待时间。除非另有说明，否则为 0 毫秒。
 
@@ -49,9 +49,9 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## WebdriverIO 相关超时
+## WebdriverIO 相关超时 {#webdriverio-related-timeouts}
 
-### `WaitFor*` 超时
+### `WaitFor*` 超时 {#waitfor-timeout}
 
 WebdriverIO 提供了多个命令来等待元素达到某种状态（例如启用、可见、存在）。这些命令接受一个选择器参数和一个超时数值，用于决定实例应等待该元素达到该状态的时长。`waitforTimeout` 选项允许你为所有 `waitFor*` 命令设置全局超时，这样你就不需要一遍又一遍地设置相同的超时。_（注意小写的 `f`！）_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### 被页面移除的元素
+### 被页面移除的元素 {#an-element-that-the-page-removed}
 
 当页面移除或重新渲染某个元素时，WebdriverIO 会通过其选择器重新查找该元素，并最多等待 `waitforTimeout`。如果元素存在，命令将在其上运行。如果不存在，命令将失败并报错：
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## 框架相关超时
+## 框架相关超时 {#framework-related-timeouts}
 
 你与 WebdriverIO 一起使用的测试框架必须处理超时，尤其是因为一切都是异步的。它可以确保在出现问题时测试过程不会卡住。
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### Mocha 超时与 WebdriverIO 钩子
+### Mocha 超时与 WebdriverIO 钩子 {#mocha-timeouts-and-the-webdriverio-hooks}
 
 Mocha 测试或钩子可以通过 `this.timeout(ms)` 更改自身的超时。请使用 `function` 而不是箭头函数，以便获取 `this`。WebdriverIO 会跟随此更改，包括 `this.timeout(0)`，它会关闭超时。使用 `mochaOpts.parallelMode` 时，只有 `mochaOpts.timeout` 生效：在测试或钩子中调用 `this.timeout()` 会抛出错误，而套件的超时或 `it(...).timeout()` 的超时会被忽略，并给出警告。请参阅[在单个 Spec 文件中并行测试](./ParallelTests.md#hooks-and-timeouts)。
 

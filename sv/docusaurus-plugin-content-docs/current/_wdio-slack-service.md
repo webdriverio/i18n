@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 > wdio-slack-service är ett paket från tredje part, för mer information se [GitHub](https://github.com/carmenmitru/wdio-slack-service) | [npm](https://www.npmjs.com/package/wdio-slack-service)
 Webdriverio bibliotek för att skicka testresultat som en slack-notifikation/meddelande till kanaler
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att behålla `wdio-slack-service` som en devDependency i din `package.json`.
 
@@ -30,7 +30,7 @@ npm install wdio-slack-service --save-dev
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här.](https://webdriver.io/docs/gettingstarted.html)
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Först importerar du tjänsten till wdio konfigurationsfil `wdio.conf.js`
 
@@ -55,7 +55,7 @@ export.config = {
         }]
 ]
 ```
-## Funktioner
+## Funktioner {#features}
 
 - Skicka notifikation oavsett testresultat
 - Skicka notifikation endast vid testmisslyckande
@@ -66,14 +66,14 @@ export.config = {
 - Cucumber scenario/steg rapportering
 - Information om webbläsare och version
 
-## Hur det fungerar
+## Hur det fungerar {#how-it-works}
 För `mocha`/`jasmine` skickas notifikationer på spec-nivå och för `cucumber` sker det på feature-nivå. Om du har 10 spec/feature-filer kommer du att få 10 notifikationer eftersom det utlöses i `after`-kroken
 
-## Alternativ
+## Alternativ {#options}
 
 För att skicka en notifikation måste du ha en slack webhook url. För att veta hur man skapar en slack webhook URL, se denna [sida](https://api.slack.com/messaging/webhooks)
 
-### webHookUrl
+### webHookUrl {#webhookurl}
 
 Denna url används för att identifiera/autentisera postmeddelandet och skickar det till en slack-kanal
 
@@ -81,7 +81,7 @@ Typ: `String` <br/>
 Valfritt: `NEJ` <br/>
 Standard: `NA`
 
-### notifyOnlyOnFailure
+### notifyOnlyOnFailure {#notifyonlyonfailure}
 
 Om du vill ta emot slack-notifikationer endast vid testmisslyckande, ställ då in detta alternativ till `true`. Annars skickas notifikation för alla testkörningar oavsett godkänt/misslyckat
 
@@ -89,7 +89,7 @@ Typ: `Boolean` <br/>
 Valfritt: `JA` <br/>
 Standard: `false`
 
-### messageTitle
+### messageTitle {#messagetitle}
 
 Titel på notifikationen
 
@@ -97,29 +97,29 @@ Typ: `String` <br/>
 Valfritt: `JA` <br/>
 Standard: `Webdriverio Slack Reporter`
 
-## Skärmbilder
+## Skärmbilder {#screenshots}
 
-### Cucumber Godkänd/Misslyckad
+### Cucumber Godkänd/Misslyckad {#cucumber-passfail}
 
 ![Cucumber Godkänd/Misslyckad](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumber.PNG)
 
-### Cucumber Omförsök
+### Cucumber Omförsök {#cucumber-retry}
 
 ![Cucumber Omförsök](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumberretry.PNG)
 
-### Alla Godkända
+### Alla Godkända {#all-pass}
 
 ![Alla Godkända](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/allpass.PNG)
 
-### Misslyckade Godkända
+### Misslyckade Godkända {#fail-pass}
 
 ![Misslyckade Godkända](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/failpass.PNG)
 
-### Omförsök Misslyckade
+### Omförsök Misslyckade {#retry-failed}
 
 ![Omförsök Misslyckade](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retryfail.PNG)
 
-### Omförsök Godkända
+### Omförsök Godkända {#retry-passed}
 
 ![Omförsök Godkända](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retrypassed.PNG)
 

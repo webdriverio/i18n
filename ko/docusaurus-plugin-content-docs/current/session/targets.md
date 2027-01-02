@@ -12,7 +12,7 @@ Chrome, Android, Electron 플레이어는 동일한 [WebdriverIO 데모 앱](htt
 
 <a id="postcard"></a>
 
-## 브라우저
+## 브라우저 {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome은 헤드리스로 열립니다. 창을 표시하려면 `--headed`를 추가하세요. Chrome, Firefox, Edge는 설치되어 있지 않으면 처음 사용할 때 다운로드됩니다. 로컬 Safari는 macOS가 필요합니다. 클라우드 또는 원격 Safari는 모든 호스트에서 작동합니다.
 
-### 헤드리스 모드의 User agent
+### 헤드리스 모드의 User agent {#user-agent-in-headless-mode}
 
 헤드리스 Chrome과 Edge는 user agent에서 자신을 `HeadlessChrome/<version>`으로 식별합니다. 같은 브라우저의 표시되는 창은 `Chrome/<version>`을 보냅니다. 많은 사이트가 헤드리스 토큰이 포함된 요청을 거부합니다: Akamai는 "Access Denied"로 응답하고 Cloudflare는 "Just a moment..."를 표시합니다. 이들은 페이지 스크립트가 실행되기 전에 요청을 보고 판단합니다. 그러면 에이전트는 같은 사이트를 여는 사람은 결코 보지 않는 차단 페이지를 보게 됩니다.
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android 및 iOS
+## Android 및 iOS {#android-and-ios}
 
 Android와 iOS는 Appium 3을 통해 실행됩니다. `doctor android`는 누락된 서버나 드라이버를 설치 명령과 함께 보고합니다.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. 설치된 Android 패키지는 `--
 
 <a id="native-boarding-pass"></a>
 
-### 네이티브 데모 앱
+### 네이티브 데모 앱 {#native-demo-app}
 
 에뮬레이터나 디바이스에서는 같은 기니피그 앱이 v2.2.0 apk입니다:
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### iOS 시뮬레이터
+### iOS 시뮬레이터 {#ios-simulator}
 
 같은 화면이 v2.2.0 시뮬레이터 빌드 [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip)에도 있습니다. 압축을 풀고 부팅된 시뮬레이터에 `wdiodemoapp.app`을 설치하세요(`xcrun simctl install booted`). 번들 id는 `org.wdiodemoapp`입니다. 이 바이너리는 iPhone Simulator 앱(arm64, iOS 15.1 이상)입니다. macOS와 Xcode가 필요합니다. 이 페이지에는 iOS 플레이어가 없습니다.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 나머지 여덟 조각에 대해 Android와 같은 트레이 순서로 `drag`를 반복하세요.
 
-## 데스크톱 앱
+## 데스크톱 앱 {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron, Tauri 및 Dioxus
+## Electron, Tauri 및 Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## 클라우드 디바이스
+## 클라우드 디바이스 {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 이름 없이 `--tunnel true`를 사용하면 터널에 생성된 이름(`wdio-session-<id>`)이 부여되므로 두 세션이 실수로 터널을 공유하지 않습니다. 같은 프로세스에서 같은 터널 이름을 지정한 세션들은 터널을 공유하며, 그중 마지막 세션이 닫힌 후 터널이 중지됩니다. 각 CLI 세션은 자체 데몬 프로세스에서 실행되고 자체 터널을 시작하므로, 동시에 실행되는 CLI 세션에는 서로 다른 터널 이름을 지정하세요. BrowserStack Local은 생성된 이름으로 `force` 없이 시작되므로, 동시에 실행되는 이름 없는 세션은 각각 자체 터널을 유지합니다. 이름이 지정된 BrowserStack 터널(`--tunnel <name>` 또는 `--tunnel-name <name>`)은 `force`로 시작되며, 이 경우 BrowserStack은 시작하기 전에 같은 키로 실행 중인 다른 Local 인스턴스를 종료합니다. 따라서 해당 인스턴스들이 오래된(stale) 것일 때만 이름이 지정된 터널을 사용하세요.
 
-## WebdriverIO 설정 파일
+## WebdriverIO 설정 파일 {#a-webdriverio-config}
 
 `open`은 대상 이름 대신 설정 파일과 capability 인덱스를 받을 수 있습니다:
 
@@ -255,7 +255,7 @@ npx wdio session open ./wdio.conf.ts 0
 
 `--hostname`, `--port`, `--path`, `--protocol`은 세션을 이미 실행 중인 WebDriver 엔드포인트로 지정합니다. 세션을 닫아도 해당 엔드포인트는 중지되지 않습니다.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 | 메시지 | 해결 방법 |
 | --- | --- |
@@ -272,7 +272,7 @@ npx wdio session open ./wdio.conf.ts 0
 | `App not found:` | 존재하는 apk 경로를 전달하거나, 이미 설치된 앱에는 `--package`와 `--activity`를 사용하세요. |
 | `Pass --package <id>.` | Android에서 `deeplink`는 `--package`가 필요합니다. |
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [스냅샷과 ref](/docs/session/snapshots) — `open` 후 화면 읽기
 - [명령어](/docs/session-commands) — 모든 `open` 플래그

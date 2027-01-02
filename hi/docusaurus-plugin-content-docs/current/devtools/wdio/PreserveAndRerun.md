@@ -10,11 +10,11 @@ description: "Preserve & Rerun से विफल रन का स्नैप
 
 यह हर adapter पर उपलब्ध है - **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** (JavaScript और Python), और **[Nightwatch.js](/docs/devtools/nightwatch)**। Rerun फ़िल्टर हर फ़्रेमवर्क में अलग होता है (WebdriverIO `--spec` के साथ grep, Selenium `--grep` / `--testNamePattern`, Nightwatch `DEVTOOLS_RERUN_LABEL`, pytest node ids); डैशबोर्ड एक जैसा ही रहता है।
 
-## डेमो
+## डेमो {#demo}
 
 ![Preserve & Rerun Demo](/img/devtools/preserve-rerun.gif)
 
-## यह कैसे काम करता है
+## यह कैसे काम करता है {#how-it-works}
 
 1. अपने टेस्ट सामान्य रूप से चलाएँ। जब कोई टेस्ट **failed** स्थिति में समाप्त हो, तो साइडबार में उसकी पंक्ति पर hover करें।
 2. सामान्य ▶ rerun बटन के बगल में एक bug-play आइकन (🐞▶) दिखाई देता है। यह केवल विफल test/suite पंक्तियों पर दिखता है, जहाँ भी सामान्य rerun पहले से समर्थित है (उदा. Cucumber scenarios के लिए scenario पंक्ति पर, Mocha/Jasmine टेस्ट के लिए test या suite पंक्ति पर)।
@@ -43,7 +43,7 @@ Compare आपके लिए इस जोड़ी को पढ़ता ह
 
 Replay के लिए WebDriver BiDi आवश्यक है, जो Chrome, Edge और Firefox प्रदान करते हैं। Chrome और Edge में page loads, scripts और images हमेशा सर्वर तक पहुँचते हैं: ChromeDriver ऐसे page load का जवाब नहीं दे सकता जो तब रोका गया हो जब कोई click या अन्य WebDriver कमांड उसकी प्रतीक्षा कर रही हो। यदि baseline ने ऐसा कुछ भी रिकॉर्ड नहीं किया जिसे यह ब्राउज़र serve कर सके (Chrome में server-rendered पेज, या Safari या Appium session), तो Preserve & Rerun इसके बजाय live rerun करता है और **Replay network** rerun नहीं करता, और डैशबोर्ड में एक सूचना इसका कारण बताती है। BiDi के बिना rerun ब्राउज़र एक चेतावनी लॉग करता है और अपने requests को सर्वर तक पहुँचने देता है।
 
-## मुख्य विशेषताएँ
+## मुख्य विशेषताएँ {#key-features}
 
 - **एक-क्लिक स्नैपशॉट + rerun** - विफल रन को सुरक्षित रखें और उसे उसके रिकॉर्ड किए गए नेटवर्क के साथ एक ही कार्रवाई में दोबारा चलाएँ, बिना कोड बदले या पूरे suite को पुनः आरंभ किए।
 - **कमांड-दर-कमांड संरेखण** - दोनों रन अगल-बगल रखे जाते हैं और कमांड के अनुसार संरेखित होते हैं, इसलिए अंतर तुरंत दिख जाते हैं।
@@ -57,13 +57,13 @@ Replay के लिए WebDriver BiDi आवश्यक है, जो Chrome,
 - **Flaky-test triage** - लॉग दोबारा पढ़े बिना देखें कि पास और फेल के बीच कौन-सी कमांड अलग रही।
 - **Replay या live rerun** - डेटा के कारण को timing या कोड के कारण से अलग करने के लिए, उसी baseline के विरुद्ध रिकॉर्ड किए गए या live API responses के साथ rerun करें।
 
-## सीमाएँ
+## सीमाएँ {#limitations}
 
 - **Replay** केवल उन्हीं कॉल्स को serve करता है जो पेज ने `fetch` या `XMLHttpRequest` से की थीं (और, Firefox में, वे page loads जिनका HTML रिकॉर्ड किया गया था)। Redirect स्वयं replay नहीं होता; वह जिस request की ओर ले जाता है, वह replay होता है।
 - **नेटवर्क क्रम और clock skew**: किसी request की स्थिति ब्राउज़र की घड़ी से निकाली जाती है और हर कमांड की स्थिति test runner की घड़ी से। किसी remote grid पर जिसकी घड़ियाँ अलग हों, कोई request किसी कमांड के गलत तरफ़ पड़ सकता है और ऐसा `order` अंतर दिखा सकता है जो वास्तव में हुआ ही नहीं।
 - **Cucumber**: प्रति-step rerun अक्षम है क्योंकि Cucumber का `--name` फ़िल्टर scenarios को लक्षित करता है, अलग-अलग Gherkin steps को नहीं। Scenario-स्तर पर Preserve & Rerun फिर भी काम करता है।
 
-## पेज events के क्रम को रिकॉर्ड करना
+## पेज events के क्रम को रिकॉर्ड करना {#recording-the-order-of-page-events}
 
 एक replayed rerun हर request का जवाब उसी body से देता है जो सुरक्षित रखे गए रन में थी। जो टेस्ट केवल तब विफल होता है जब वही responses अलग क्रम में आते हैं, यानी एक timing flake, वह तब भी यादृच्छिक रूप से पास या फेल होगा यदि replay उस क्रम को अनदेखा करे। `recordOrder: true` इसे रिकॉर्ड करता है, और फिर Replay network इसे दोहराता है।
 
@@ -75,19 +75,19 @@ Replay के लिए WebDriver BiDi आवश्यक है, जो Chrome,
 
 हर test कमांड को भी उस क्रम में रखा जाता है: उसके चलने से पहले, adapter पेज की स्थिति पढ़ता है, जिसकी लागत प्रति कमांड एक page call होती है। हर adapter इसे रिकॉर्ड करता है: WebdriverIO, Selenium (JavaScript) और Nightwatch `recordOrder: true` के साथ, और Python adapter `record_order` के साथ (देखें [Selenium](/docs/devtools/selenium))। यह क्रम उस टेस्ट के साथ रखा जाता है जिसे Preserve & Rerun सुरक्षित रखता है, और trace files इसे `trace.order` के रूप में रखती हैं। विकल्प बंद होने पर, जो डिफ़ॉल्ट है, कुछ भी रिकॉर्ड नहीं होता और कोई अतिरिक्त कॉल नहीं की जाती।
 
-### रिकॉर्ड किए गए क्रम में replay करना
+### रिकॉर्ड किए गए क्रम में replay करना {#replaying-in-the-recorded-order}
 
 जब सुरक्षित रखे गए रन ने अपना क्रम रिकॉर्ड किया हो, तो Replay network bodies के साथ-साथ उस क्रम को भी replay करता है। हर `fetch` या `XMLHttpRequest` जवाब, timer और animation frame को रोका जाता है, फिर एक-एक करके उसी क्रम में छोड़ा जाता है जिसमें सुरक्षित रखे गए रन के पेज ने उसे देखा था, उस test कमांड से पहले जो उस रन में उसके बाद आई थी। पेज की घड़ी केवल हर छोड़े गए event के रिकॉर्ड किए गए समय तक आगे बढ़ती है, और `Math.random` को seed किया जाता है। चीज़ों के होने के क्रम से होने वाली विफलता, जैसे एक जवाब का दूसरे से पहले या किसी click के बाद आना, तब हर replay पर विफल होती है।
 
 जिसका replay अनुसरण नहीं कर सकता (ऐसा request जो पेज कभी करता ही नहीं, ऐसा timer जो वह कभी सेट ही नहीं करता) उसे छोड़ दिया जाता है और लॉग किया जाता है, और परिणाम टेस्ट के अपने assertions तय करते हैं। केवल top frame को क्रमबद्ध किया जाता है, और रोका गया जो timer अपने नियत समय के 5 सेकंड बाद तक replay द्वारा नहीं छोड़ा गया, वह अपने आप चल जाता है, ताकि उसकी प्रतीक्षा कर रही कोई script अटक न सके।
 
-### Compare में क्रम चिह्न
+### Compare में क्रम चिह्न {#order-marks-in-compare}
 
 Compare का network सेक्शन किसी request को `order` के रूप में चिह्नित करता है जब उसका response एक रन में किसी कमांड से पहले और दूसरे में उसके बाद आया हो, और `answer order` के रूप में जब उसका जवाब एक रन में किसी दूसरे request से पहले और दूसरे में उसके बाद आया हो। दोनों रन में जवाब पाने वाला हर `fetch` या XHR उस रन के जवाबों में अपना स्थान दिखाता है ("answered 1st"), और जहाँ यह बदला वहाँ लाल रंग में। `recordOrder` के साथ, निष्कर्ष के नीचे की पंक्ति यह भी बताती है कि विफल रन के पेज ने अपने जवाबों, timers और input को किस क्रम में देखा, उदाहरण के लिए "Failed run's page saw: answer /settings › timer › answer /user › click", ताकि जिस replay ने वह क्रम बनाए रखा, और इसलिए हर पंक्ति पर उससे मेल खाता है, वह भी उसे बताए।
 
 रिकॉर्ड किए गए क्रम के बिना replay, हर रिकॉर्ड किए गए request का जवाब पेज के माँगते ही दे देता है, इसलिए जिन requests का उसने जवाब दिया उन पर न कोई चिह्न होता है न कोई rank; उसके live requests की तुलना फिर भी होती है।
 
-### क्या replay ने रिकॉर्डिंग का अनुसरण किया
+### क्या replay ने रिकॉर्डिंग का अनुसरण किया {#whether-a-replay-followed-the-recording}
 
 हर replay स्वयं को रिकॉर्डिंग के विरुद्ध जाँचता है, और **Latest run** के नीचे Compare का निष्कर्ष उसी परिणाम से शुरू होता है। चुनने के लिए कोई अलग मोड नहीं है।
 
@@ -97,7 +97,7 @@ Compare का network सेक्शन किसी request को `order` �
 
 जब रन ने अपना क्रम रिकॉर्ड किया हो, तो WebdriverIO, Selenium (JavaScript) और Nightwatch पेज की तुलना रिकॉर्डिंग से करते हैं। Python adapter पेज की तुलना के बिना events और calls की रिपोर्ट करता है।
 
-### वे requests जो रिकॉर्डिंग में नहीं हैं
+### वे requests जो रिकॉर्डिंग में नहीं हैं {#requests-the-recording-does-not-have}
 
 जो `fetch` या `XMLHttpRequest` रिकॉर्डिंग में नहीं है, वह replay के दौरान कभी सर्वर तक नहीं पहुँचता। पेज ऐसे request को, जिसका method और path सुरक्षित रखे गए रन ने कभी request नहीं किया था, निकलने से पहले ही अस्वीकार कर देता है, जैसे कोई network error करती, और किसी URL पर रिकॉर्डिंग द्वारा की गई कॉल्स से अधिक कॉल को intercept पर ही विफल कर दिया जाता है। जिस request का URL हर रन में बदलता है, जैसे cache-busting या session query, उसका मिलान फिर भी होता है: जब उसका सटीक URL नहीं मिलता, तो वह उसी method और path की अगली रिकॉर्ड की गई कॉल ले लेता है।
 

@@ -6,7 +6,7 @@ description: "Configura el browser runner de WebdriverIO para un proyecto SolidJ
 
 [SolidJS](https://www.solidjs.com/) es un framework para construir interfaces de usuario con una reactividad simple y de alto rendimiento. Puedes probar componentes de SolidJS directamente en un navegador real usando WebdriverIO y su [browser runner](/docs/runner#browser-runner).
 
-## Configuración
+## Configuración {#setup}
 
 Para configurar WebdriverIO dentro de tu proyecto SolidJS, sigue las [instrucciones](/docs/component-testing#set-up) de nuestra documentación de pruebas de componentes. Asegúrate de seleccionar `solid` como preset dentro de las opciones de tu runner, por ejemplo:
 
@@ -39,7 +39,7 @@ Luego puedes iniciar las pruebas ejecutando:
 npx wdio run ./wdio.conf.js
 ```
 
-## Escribir pruebas
+## Escribir pruebas {#writing-tests}
 
 Supongamos que tienes el siguiente componente de SolidJS:
 

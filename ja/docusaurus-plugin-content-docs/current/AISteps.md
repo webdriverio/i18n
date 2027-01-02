@@ -6,7 +6,7 @@ description: "@wdio/ai-service を使用して、browser.act() でテストス�
 
 `@wdio/ai-service` を使うと、テストのステップをスクリプトとして書く代わりに記述できます。`browser.act('Add a blue shirt to the cart')` はモデルにそのステップの実行を依頼し、実行された WebdriverIO コマンドを記録して、以降の実行ではキャッシュファイルからそれらを再生します。モデルが再び呼び出されるのは、ページが変更され、記録されたステップをモデルなしでは修復できなくなった場合のみです。マークアップが頻繁に変わるフローや、セレクターがわかる前にテストを動かしたい場合に使用してください。スクリプトの書き方がすでにわかっているものには、通常の WebdriverIO コマンドを使用してください。
 
-## サービスのセットアップ
+## サービスのセットアップ {#set-up-the-service}
 
 サービスと、使用するモデルプロバイダーの LangChain パッケージをインストールします：
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` は WebDriver BiDi セッションを開きます。このサービスは WebDriver Classic でも動作しますが、BiDi を使うと各ステップが何を行ったかを確認したり、ページの API レスポンスを読み取ったりできます。Ollama によるローカルモデルを含む、すべてのオプションとプロバイダーについては [AI Service](/docs/ai-service) ページを参照してください。
 
-## テストを書く
+## テストを書く {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## 一度記録し、モデルなしで再生する
+## 一度記録し、モデルなしで再生する {#record-once-replay-without-a-model}
 
 最初の実行では、すべての `act` 呼び出しのステップが、スペックファイルの隣にある `__act__/<spec file>.json` に記録されます：
 
@@ -88,7 +88,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 すべての `act` 呼び出しを再記録するには、`npx wdio run wdio.conf.ts -s` を実行します。
 
-## 修復をレビューする
+## 修復をレビューする {#review-heals}
 
 記録されたステップが失敗すると、サービスはまずその要素について記録した他のセレクターを試し、次にロールとアクセシブルネームを試します。それでも失敗した場合にのみ、モデルが失敗したステップから処理を続行します。再生または修復されたすべてのステップは、記録時と同じことを行う必要があります。つまり、同じリクエストを送信し、同じページに遷移し、ページの同じ部分を変更しなければなりません。似ているが誤ったボタンへの修復は拒否されます。
 
@@ -103,7 +103,7 @@ Healed:
 
 エビデンスフォルダーには、ステップが失敗したときのページのスクリーンショット、各修復ステップ後のスクリーンショット、そして WebDriver BiDi スクリーンキャストを記録するブラウザー（現時点では Firefox）では修復の動画が含まれます。修復をレビューしてから、更新されたキャッシュファイルをコミットしてください。
 
-## ステップを通常のコードに変換する
+## ステップを通常のコードに変換する {#turn-steps-into-plain-code}
 
 フローが安定したら、その `act` 呼び出しを記録されたコマンドに置き換えます：
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 | エラー | 対処法 |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | 要素はまだ存在しますが、別の動作をしています。これはマークアップの変更ではなく、リグレッションです。アプリを確認してください。 |
 | `act("…") failed: …` の後に `Evidence: <folder>` が続く | モデルが指示を完了できませんでした。フォルダーには、モデルが取得したすべてのスナップショット、コンソールとネットワークのイベント、実行されたステップが含まれています。 |
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [AI Service](/docs/ai-service)：すべてのオプション、キャッシュ形式、ステップの効果、ワークスペース
 - [セレクター](/docs/selectors#role-selector)：記録されたステップが使用する `role/` セレクター

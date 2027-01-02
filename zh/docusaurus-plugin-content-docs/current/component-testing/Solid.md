@@ -6,7 +6,7 @@ description: "为 SolidJS 项目设置使用 solid 预设的 WebdriverIO 浏览�
 
 [SolidJS](https://www.solidjs.com/) 是一个用于构建用户界面的框架，具有简单且高性能的响应式特性。你可以使用 WebdriverIO 及其[浏览器运行器](/docs/runner#browser-runner)直接在真实浏览器中测试 SolidJS 组件。
 
-## 设置
+## 设置 {#setup}
 
 要在 SolidJS 项目中设置 WebdriverIO，请按照我们组件测试文档中的[说明](/docs/component-testing#set-up)进行操作。请确保在运行器选项中选择 `solid` 作为预设，例如：
 
@@ -39,7 +39,7 @@ npm install --save-dev vite-plugin-solid
 npx wdio run ./wdio.conf.js
 ```
 
-## 编写测试
+## 编写测试 {#writing-tests}
 
 假设你有以下 SolidJS 组件：
 

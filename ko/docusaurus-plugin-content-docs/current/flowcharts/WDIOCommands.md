@@ -5,7 +5,7 @@ description: "@wdio/cli의 run, repl, install, config 명령어가 인수를 파
 ---
 이 플로우차트는 @wdio/cli의 run, repl, config, install 명령어에 대한 상위 수준의 개요를 제공합니다.
 
-## CLI 인수 파싱
+## CLI 인수 파싱 {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## `run` 명령어
+## `run` 명령어 {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## `repl`, `install`, `config` 명령어
+## `repl`, `install`, `config` 명령어 {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

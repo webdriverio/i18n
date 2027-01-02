@@ -10,6 +10,6 @@ Bienvenido a la documentación de la API de WebdriverIO. Estas páginas contiene
 Esta es la documentación de WebdriverIO __v10__. ¿Todavía usas la v9? Consulta la [documentación de la v9](https://v9.webdriver.io) o sigue la [guía de migración a la v10](/docs/v10-migration).
 :::
 
-## Contribuir
+## Contribuir {#contribute}
 
 Si crees que tienes un buen ejemplo para un comando, no dudes en abrir un PR y enviarlo. Simplemente haz clic en el enlace naranja en la parte inferior izquierda con la etiqueta _“Editar esta página”_. Asegúrate de entender la forma en que escribimos esta documentación consultando la sección de [Contribución](https://github.com/webdriverio/webdriverio/blob/main/CONTRIBUTING.md).

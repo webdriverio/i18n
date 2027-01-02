@@ -13,9 +13,9 @@ description: "قم بتكوين المهل الزمنية لجلسة WebDriver �
     title="Timeouts"
 />
 
-## المهل الزمنية لـ WebDriver
+## المهل الزمنية لـ WebDriver {#webdriver-timeouts}
 
-### مهلة البرنامج النصي للجلسة
+### مهلة البرنامج النصي للجلسة {#session-script-timeout}
 
 ترتبط بكل جلسة مهلة للبرامج النصية تحدد وقت الانتظار لتشغيل البرامج النصية غير المتزامنة. ما لم يُذكر خلاف ذلك، فهي 30 ثانية. يمكنك تعيين هذه المهلة على النحو التالي:
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### مهلة تحميل الصفحة للجلسة
+### مهلة تحميل الصفحة للجلسة {#session-page-load-timeout}
 
 ترتبط بكل جلسة مهلة لتحميل الصفحة تحدد وقت الانتظار حتى يكتمل تحميل الصفحة. ما لم يُذكر خلاف ذلك، فهي 300,000 مللي ثانية.
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad` هو اسم [المهلة](https://www.w3.org/TR/webdriver/#set-timeouts) في WebDriver. يقبل WebdriverIO v10 هذا المفتاح فقط.
 
-### مهلة الانتظار الضمني للجلسة
+### مهلة الانتظار الضمني للجلسة {#session-implicit-wait-timeout}
 
 ترتبط بكل جلسة مهلة للانتظار الضمني. تحدد هذه المهلة وقت الانتظار لاستراتيجية تحديد موقع العنصر الضمنية عند تحديد موقع العناصر باستخدام الأوامر [`findElement`](/docs/api/webdriver#findelement) أو [`findElements`](/docs/api/webdriver#findelements) (أو [`$`](/docs/api/browser/$) أو [`$$`](/docs/api/browser/$$) على التوالي، عند تشغيل WebdriverIO مع أداة تشغيل الاختبارات WDIO أو بدونها). ما لم يُذكر خلاف ذلك، فهي 0 مللي ثانية.
 
@@ -49,9 +49,9 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## المهل الزمنية المتعلقة بـ WebdriverIO
+## المهل الزمنية المتعلقة بـ WebdriverIO {#webdriverio-related-timeouts}
 
-### مهلة `WaitFor*`
+### مهلة `WaitFor*` {#waitfor-timeout}
 
 يوفر WebdriverIO أوامر متعددة للانتظار حتى تصل العناصر إلى حالة معينة (مثل: ممكّن، مرئي، موجود). تأخذ هذه الأوامر وسيطة محدد (selector) ورقمًا للمهلة، يحدد المدة التي يجب أن تنتظرها النسخة حتى يصل ذلك العنصر إلى الحالة المطلوبة. يتيح لك الخيار `waitforTimeout` تعيين المهلة العامة لجميع أوامر `waitFor*`، بحيث لا تحتاج إلى تعيين نفس المهلة مرارًا وتكرارًا. _(لاحظ حرف `f` الصغير!)_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### عنصر أزالته الصفحة
+### عنصر أزالته الصفحة {#an-element-that-the-page-removed}
 
 عندما تزيل الصفحة عنصرًا أو تعيد عرضه، يعثر عليه WebdriverIO مرة أخرى باستخدام المحدد الخاص به وينتظر حتى `waitforTimeout`. إذا كان موجودًا، يُنفَّذ الأمر عليه. وإذا لم يكن موجودًا، يفشل الأمر مع:
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## المهل الزمنية المتعلقة بإطار العمل
+## المهل الزمنية المتعلقة بإطار العمل {#framework-related-timeouts}
 
 يجب على إطار الاختبار الذي تستخدمه مع WebdriverIO التعامل مع المهل الزمنية، خاصةً أن كل شيء غير متزامن. فهو يضمن عدم تعطل عملية الاختبار إذا حدث خطأ ما.
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### المهل الزمنية في Mocha وخطافات WebdriverIO
+### المهل الزمنية في Mocha وخطافات WebdriverIO {#mocha-timeouts-and-the-webdriverio-hooks}
 
 يمكن لاختبار أو خطاف (hook) في Mocha تغيير مهلته الخاصة باستخدام `this.timeout(ms)`. استخدم `function` وليس دالة سهمية (arrow function) للحصول على `this`. يتبع WebdriverIO هذا التغيير، بما في ذلك `this.timeout(0)` الذي يعطّل المهلة. مع `mochaOpts.parallelMode`، يُطبَّق `mochaOpts.timeout` فقط: يؤدي استدعاء `this.timeout()` في اختبار أو خطاف إلى رمي خطأ، ويتم تجاهل مهلة المجموعة (suite) أو مهلة `it(...).timeout()` مع إظهار تحذير. راجع [الاختبارات المتوازية في ملف مواصفات](./ParallelTests.md#hooks-and-timeouts).
 

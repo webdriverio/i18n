@@ -6,13 +6,13 @@ description: "Uruchamiaj testy jednostkowe i testy komponentów w prawdziwych pr
 
 Dzięki [Browser Runner](/docs/runner#browser-runner) od WebdriverIO możesz uruchamiać testy w prawdziwej przeglądarce desktopowej lub mobilnej, używając WebdriverIO i protokołu WebDriver do automatyzacji i interakcji z tym, co jest renderowane na stronie. To podejście ma [wiele zalet](/docs/runner#browser-runner) w porównaniu z innymi frameworkami testowymi, które pozwalają na testowanie wyłącznie w oparciu o [JSDOM](https://www.npmjs.com/package/jsdom).
 
-## Obsługa przeglądarek
+## Obsługa przeglądarek {#browser-support}
 
 Browser runner wykonuje pakiet testowy (bundle) w przeglądarce. Ten pakiet działa w Chrome 90, Edge 90, Firefox 90 i Safari 14.1 oraz w nowszych wersjach tych przeglądarek.
 
 Testy end-to-end działają w Node.js. Kod przekazywany do [`browser.execute`](/docs/api/browser/execute) jest natomiast uruchamiany w automatyzowanej przeglądarce, która może być starsza niż powyższe wersje. Utrzymuj ten kod na poziomie ES2021.
 
-## Jak to działa?
+## Jak to działa? {#how-does-it-work}
 
 Browser Runner używa [Vite](https://vitejs.dev/) do renderowania strony testowej i inicjalizacji frameworka testowego, aby uruchamiać testy w przeglądarce. Obecnie obsługuje tylko Mocha, ale Jasmine i Cucumber są [w planach rozwoju](https://github.com/orgs/webdriverio/projects/1). Pozwala to testować dowolne komponenty, nawet w projektach, które nie używają Vite.
 
@@ -23,7 +23,7 @@ WebdriverIO ma wbudowaną obsługę następujących frameworków:
 - [__Nuxt__](https://nuxt.com/): testrunner WebdriverIO wykrywa aplikację Nuxt i automatycznie konfiguruje composables Twojego projektu oraz pomaga mockować backend Nuxt, więcej informacji znajdziesz w [dokumentacji Nuxt](/docs/component-testing/vue#testing-vue-components-in-nuxt)
 - [__TailwindCSS__](https://tailwindcss.com/): testrunner WebdriverIO wykrywa, czy używasz TailwindCSS, i poprawnie ładuje środowisko do strony testowej
 
-## Konfiguracja
+## Konfiguracja {#setup}
 
 Aby skonfigurować WebdriverIO do testów jednostkowych lub testów komponentów w przeglądarce, zainicjuj nowy projekt WebdriverIO za pomocą:
 
@@ -58,7 +58,7 @@ Jeśli nadal nie jesteś pewien, jak to wszystko działa, obejrzyj poniższy tut
     title="Getting Started with Component Testing in WebdriverIO"
 />
 
-## Środowisko testowe
+## Środowisko testowe {#test-harness}
 
 To całkowicie od Ciebie zależy, co chcesz uruchamiać w swoich testach i jak chcesz renderować komponenty. Zalecamy jednak korzystanie z [Testing Library](https://testing-library.com/) jako frameworka narzędziowego, ponieważ zapewnia wtyczki dla różnych frameworków komponentowych, takich jak React, Preact, Svelte i Vue. Jest bardzo przydatny do renderowania komponentów na stronie testowej i automatycznie usuwa te komponenty po każdym teście.
 
@@ -70,7 +70,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 __Uwaga:__ używanie metod renderowania z Testing Library pomaga usuwać utworzone komponenty pomiędzy testami. Jeśli nie używasz Testing Library, upewnij się, że dołączasz swoje komponenty testowe do kontenera, który jest czyszczony pomiędzy testami.
 
-## Skrypty konfiguracyjne
+## Skrypty konfiguracyjne {#setup-scripts}
 
 Możesz przygotować swoje testy, uruchamiając dowolne skrypty w Node.js lub w przeglądarce, np. wstrzykując style, mockując API przeglądarki lub łącząc się z usługą zewnętrzną. [Hooki](/docs/configuration#hooks) WebdriverIO mogą być używane do uruchamiania kodu w Node.js, natomiast [`mochaOpts.require`](/docs/frameworks#require) pozwala importować skrypty do przeglądarki przed załadowaniem testów, np.:
 
@@ -109,7 +109,7 @@ export const mochaGlobalTeardown = () => {
 
 Teraz w swoich testach możesz podawać niestandardowe wartości odpowiedzi dla wszystkich żądań przeglądarki. Więcej o globalnych fixture'ach przeczytasz w [dokumentacji Mocha](https://mochajs.org/#global-fixtures).
 
-## Obserwowanie plików testowych i plików aplikacji
+## Obserwowanie plików testowych i plików aplikacji {#watch-test-and-application-files}
 
 Istnieje wiele sposobów debugowania testów przeglądarkowych. Najprostszym jest uruchomienie testrunnera WebdriverIO z flagą `--watch`, np.:
 
@@ -119,7 +119,7 @@ $ npx wdio run ./wdio.conf.js --watch
 
 Spowoduje to początkowe uruchomienie wszystkich testów i zatrzymanie się po ich wykonaniu. Następnie możesz wprowadzać zmiany w poszczególnych plikach, które zostaną ponownie uruchomione indywidualnie. Jeśli ustawisz [`filesToWatch`](/docs/configuration#filestowatch) wskazujące na pliki Twojej aplikacji, wszystkie testy zostaną ponownie uruchomione po wprowadzeniu zmian w aplikacji.
 
-## Debugowanie
+## Debugowanie {#debugging}
 
 Chociaż nie jest (jeszcze) możliwe ustawianie breakpointów w IDE tak, aby były rozpoznawane przez zdalną przeglądarkę, możesz użyć komendy [`debug`](/docs/api/browser/debug), aby zatrzymać test w dowolnym momencie. Pozwala to otworzyć DevTools, a następnie debugować test, ustawiając breakpointy w [zakładce sources](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools).
 
@@ -133,7 +133,7 @@ You can now go into the browser or use the command line as REPL
 
 Naciśnij `Ctrl` lub `Command` + `c` albo wpisz `.exit`, aby kontynuować test.
 
-## Uruchamianie z użyciem Selenium Grid
+## Uruchamianie z użyciem Selenium Grid {#run-using-a-selenium-grid}
 
 Jeśli masz skonfigurowany [Selenium Grid](https://www.selenium.dev/documentation/grid/) i uruchamiasz przeglądarkę przez ten grid, musisz ustawić opcję `host` browser runnera, aby umożliwić przeglądarce dostęp do właściwego hosta, na którym serwowane są pliki testowe, np.:
 
@@ -148,6 +148,6 @@ export const config: WebdriverIO.Config = {
 
 Zapewni to, że przeglądarka poprawnie otworzy właściwą instancję serwera hostowaną na maszynie, na której działają testy WebdriverIO.
 
-## Przykłady
+## Przykłady {#examples}
 
 Różne przykłady testowania komponentów z użyciem popularnych frameworków komponentowych znajdziesz w naszym [repozytorium przykładów](https://github.com/webdriverio/component-testing-examples).

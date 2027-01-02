@@ -6,14 +6,14 @@ description: "DevTools のトレースモードが意図的にキャプチャし
 
 [トレースモード](/docs/devtools/wdio/trace-mode)が意図的にスキップする内容と、アダプター間で既知のギャップについて説明します。
 
-## トレースモードがスキップするもの
+## トレースモードがスキップするもの {#what-trace-mode-skips}
 
 - **DevTools UI ウィンドウ** — ダッシュボード用の Chrome インスタンスは開きません。
 - **バックエンドのポートバインド**: JavaScript アダプターは localhost のポートを確保しません。Python アダプターはバックエンドがアーカイブを構築するため、引き続きバックエンドを起動（またはアタッチ）しますが、ウィンドウは開きません。
 - **`screencast.enabled`** — ライブモードの連続 `.webm` 録画はトレースモードでは無視されます（警告がログに記録されます）。代わりにトレースモードでは、**デフォルトで**高密度の [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) をアーカイブに記録し（アクションごとに 1 フレームにするには `filmstrip: false` を設定）、有効化されている場合はテストごとの [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) スライスも記録します。screencast の**チューニング**フィールド（`quality`、`maxWidth`、`pollIntervalMs` など）は、実行されるいずれのレコーダーにも引き続き適用されます。
 - **`wdio-trace-<sessionId>.json` のダンプ** — 完全に削除されました。WDIO のライブモードがかつて書き出していたレガシーのモノリシック JSON は廃止されました。現在ライブモードはダッシュボードにストリーミングし、ディスクには何も書き込まず、`trace.zip` が唯一のトレース成果物となります。
 
-## 既知の制限事項
+## 既知の制限事項 {#known-limitations}
 
 - **Nightwatch BDD の `describe/it`** — `traceGranularity: 'test'` は**セッション単位の単一スライス**にまとめられます。Nightwatch は個々の `it` を内部で実行し、プラグインが参照できるテストごとのフックを提供しないため、スライスは最初のテストに紐付けられます。メタデータのキャプチャ（マニフェスト内のテストケースごとの状態）には影響しませんが、このインターフェースでは `it` ごとのトレース/スクリーンショット/ビデオの紐付けとリトライを考慮した保持がセッション単位に低下します。Nightwatch の **exports-object** および **Cucumber** インターフェースはシナリオごと/テストごとのフックを公開しているため、実際にテストごとのスライスが行われます。（WebdriverIO の mocha/cucumber および Selenium の mocha は影響を受けません。）
 - **Nightwatch のリトライを考慮した保持** — `retain-on-failure` のみが機能します。Nightwatch は `--retries` でテストケースを内部的に再実行し、テストごとのフックを再発火しないため、その他のリトライを考慮したポリシーは機能が低下します。[保持](/docs/devtools/wdio/trace-mode#retention--tracepolicy)を参照してください。

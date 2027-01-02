@@ -5,15 +5,15 @@ title: ocrClickOnText
 
 Клік на елемент на основі наданих текстів. Команда шукатиме наданий текст і спробує знайти відповідність на основі нечіткої логіки від [Fuse.js](https://fusejs.io/). Це означає, що якщо ви вказали селектор з опискою, або знайдений текст може не відповідати на 100%, він все одно спробує повернути вам елемент. Дивіться [логи](#logs) нижче.
 
-## Використання
+## Використання {#usage}
 
 ```js
 await browser.ocrClickOnText({ text: "Start3d" });
 ```
 
-## Вивід
+## Вивід {#output}
 
-### Логи
+### Логи {#logs}
 
 ```log
 # Still finding a match even though we searched for "Start3d" and the found text was "Started"
@@ -22,28 +22,28 @@ await browser.ocrClickOnText({ text: "Start3d" });
 [0-0] 2024-05-25T05:05:21.022Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "Start3d". The match "Started" with score "85.71%" will be used.
 ```
 
-### Зображення
+### Зображення {#image}
 
 Ви знайдете зображення у вашій (стандартній) [`imagesFolder`](./getting-started#imagesfolder) з мішенню, яка показує вам, де модуль клікнув.
 
 ![Process steps](/img/ocr/ocr-click-on-text-target.jpg)
 
-## Опції
+## Опції {#options}
 
-### `text`
+### `text` {#text}
 
 -   **Тип:** `string`
 -   **Обов'язково:** так
 
 Текст, який ви хочете знайти для кліку.
 
-#### Приклад
+#### Приклад {#example}
 
 ```js
 await browser.ocrClickOnText({ text: "WebdriverIO" });
 ```
 
-### `clickDuration`
+### `clickDuration` {#clickduration}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
@@ -51,7 +51,7 @@ await browser.ocrClickOnText({ text: "WebdriverIO" });
 
 Це тривалість кліку. Якщо хочете, ви також можете створити "довгий клік", збільшивши час.
 
-#### Приклад
+#### Приклад {#example-1}
 
 ```js
 await browser.ocrClickOnText({
@@ -60,7 +60,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `contrast`
+### `contrast` {#contrast}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
@@ -68,7 +68,7 @@ await browser.ocrClickOnText({
 
 Чим вищий контраст, тим темніше зображення і навпаки. Це може допомогти знайти текст на зображенні. Приймає значення від `-1` до `1`.
 
-#### Приклад
+#### Приклад {#example-2}
 
 ```js
 await browser.ocrClickOnText({
@@ -77,14 +77,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 -   **Тип:** `number`
 -   **Обов'язково:** `WebdriverIO.Element | ChainablePromiseElement | Rectangle`
 
 Це область пошуку на екрані, де OCR повинен шукати текст. Це може бути елемент або прямокутник, що містить `x`, `y`, `width` і `height`
 
-#### Приклад
+#### Приклад {#example-3}
 
 ```js
 await browser.ocrClickOnText({
@@ -110,7 +110,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 -   **Тип:** `string`
 -   **Обов'язково:** Ні
@@ -118,7 +118,7 @@ await browser.ocrClickOnText({
 
 Мова, яку Tesseract розпізнаватиме. Більше інформації можна знайти [тут](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), а підтримувані мови можна знайти [тут](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
-#### Приклад
+#### Приклад {#example-4}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
@@ -129,7 +129,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `relativePosition`
+### `relativePosition` {#relativeposition}
 
 -   **Тип:** `object`
 -   **Обов'язково:** ні
@@ -151,14 +151,14 @@ await browser.ocrClickOnText({
 
 :::
 
-#### `relativePosition.above`
+#### `relativePosition.above` {#relativepositionabove}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
 
 Клікнути x пікселів `вище` відповідного елемента.
 
-##### Приклад
+##### Приклад {#example-5}
 
 ```js
 await browser.ocrClickOnText({
@@ -169,14 +169,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.right`
+#### `relativePosition.right` {#relativepositionright}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
 
 Клікнути x пікселів `праворуч` від відповідного елемента.
 
-##### Приклад
+##### Приклад {#example-6}
 
 ```js
 await browser.ocrClickOnText({
@@ -187,14 +187,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.below`
+#### `relativePosition.below` {#relativepositionbelow}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
 
 Клікнути x пікселів `нижче` відповідного елемента.
 
-##### Приклад
+##### Приклад {#example-7}
 
 ```js
 await browser.ocrClickOnText({
@@ -205,14 +205,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.left`
+#### `relativePosition.left` {#relativepositionleft}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
 
 Клікнути x пікселів `ліворуч` від відповідного елемента.
 
-##### Приклад
+##### Приклад {#example-8}
 
 ```js
 await browser.ocrClickOnText({
@@ -223,11 +223,11 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `fuzzyFindOptions`
+### `fuzzyFindOptions` {#fuzzyfindoptions}
 
 Ви можете змінити нечітку логіку для пошуку тексту з наступними параметрами. Це може допомогти знайти кращу відповідність
 
-#### `fuzzyFindOptions.distance`
+#### `fuzzyFindOptions.distance` {#fuzzyfindoptionsdistance}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
@@ -235,7 +235,7 @@ await browser.ocrClickOnText({
 
 Визначає, наскільки близько відповідність повинна бути до нечіткого місця розташування (вказаного в location). Точна відповідність літер, яка знаходиться на відстані символів від нечіткого місця розташування, оцінюватиметься як повна невідповідність. Відстань 0 вимагає, щоб відповідність була на точному вказаному місці. Відстань 1000 вимагатиме, щоб ідеальна відповідність була в межах 800 символів від місця розташування, щоб її можна було знайти з порогом 0.8.
 
-##### Приклад
+##### Приклад {#example-9}
 
 ```js
 await browser.ocrClickOnText({
@@ -246,7 +246,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.location`
+#### `fuzzyFindOptions.location` {#fuzzyfindoptionslocation}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
@@ -254,7 +254,7 @@ await browser.ocrClickOnText({
 
 Визначає приблизно, де в тексті очікується знайти шаблон.
 
-##### Приклад
+##### Приклад {#example-10}
 
 ```js
 await browser.ocrClickOnText({
@@ -265,7 +265,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.threshold`
+#### `fuzzyFindOptions.threshold` {#fuzzyfindoptionsthreshold}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
@@ -273,7 +273,7 @@ await browser.ocrClickOnText({
 
 На якому етапі алгоритм відповідності здається. Поріг 0 вимагає ідеальної відповідності (як літер, так і місця розташування), поріг 1.0 відповідатиме будь-чому.
 
-##### Приклад
+##### Приклад {#example-11}
 
 ```js
 await browser.ocrClickOnText({
@@ -284,7 +284,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.isCaseSensitive`
+#### `fuzzyFindOptions.isCaseSensitive` {#fuzzyfindoptionsiscasesensitive}
 
 -   **Тип:** `boolean`
 -   **Обов'язково:** ні
@@ -292,7 +292,7 @@ await browser.ocrClickOnText({
 
 Чи повинен пошук бути чутливим до регістру.
 
-##### Приклад
+##### Приклад {#example-12}
 
 ```js
 await browser.ocrClickOnText({
@@ -303,7 +303,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.minMatchCharLength`
+#### `fuzzyFindOptions.minMatchCharLength` {#fuzzyfindoptionsminmatchcharlength}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
@@ -311,7 +311,7 @@ await browser.ocrClickOnText({
 
 Будуть повернуті лише відповідності, довжина яких перевищує це значення. (Наприклад, якщо ви хочете ігнорувати відповідності одного символу в результаті, встановіть значення 2)
 
-##### Приклад
+##### Приклад {#example-13}
 
 ```js
 await browser.ocrClickOnText({
@@ -322,7 +322,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.findAllMatches`
+#### `fuzzyFindOptions.findAllMatches` {#fuzzyfindoptionsfindallmatches}
 
 -   **Тип:** `number`
 -   **Обов'язково:** ні
@@ -330,7 +330,7 @@ await browser.ocrClickOnText({
 
 Коли `true`, функція пошуку продовжуватиме роботу до кінця шаблону пошуку, навіть якщо ідеальна відповідність вже знайдена в рядку.
 
-##### Приклад
+##### Приклад {#example-14}
 
 ```js
 await browser.ocrClickOnText({

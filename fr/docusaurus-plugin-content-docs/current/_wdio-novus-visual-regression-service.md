@@ -13,7 +13,7 @@ custom_edit_url: https://github.com/Jnegrier/wdio-novus-visual-regression-servic
 
 Basé sur le travail de Jan-André Zinser sur [wdio-visual-regression-service](https://github.com/zinserjan/wdio-visual-regression-service) et [wdio-screenshot](https://github.com/zinserjan/wdio-screenshot)
 
-## Installation
+## Installation {#installation}
 
 Vous pouvez installer wdio-novus-visual-regression-service via NPM comme d'habitude :
 
@@ -23,7 +23,7 @@ $ npm install wdio-novus-visual-regression-service --save-dev
 
 Les instructions sur l'installation de `WebdriverIO` peuvent être trouvées [ici.](https://webdriver.io/docs/gettingstarted)
 
-## Configuration
+## Configuration {#configuration}
 Configurez wdio-novus-visual-regression-service en ajoutant `novus-visual-regression` à la section service de votre configuration WebdriverIO et définissez votre stratégie de comparaison souhaitée dans les options de service.
 
 ```js
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### Options
+### Options {#options}
 Sous la clé `visualRegression` dans votre wdio.config.js, vous pouvez passer un objet de configuration avec la structure suivante :
 
 * **compare** `Object` <br />
@@ -83,10 +83,10 @@ attendre x millisecondes après un changement de viewport. Il peut falloir un ce
 * **orientations** `String[] {landscape, portrait}`  (par défaut : *[orientation-actuelle]* ) (**mobile uniquement**)<br />
     toutes les captures d'écran seront prises dans différentes orientations d'écran (par exemple pour les tests de design responsive)
 
-### Méthodes de comparaison
+### Méthodes de comparaison {#compare-methods}
 wdio-novus-visual-regression-service permet l'utilisation de différentes méthodes de comparaison de captures d'écran.
 
-#### VisualRegressionCompare.LocalCompare
+#### VisualRegressionCompare.LocalCompare {#visualregressioncomparelocalcompare}
 Comme son nom l'indique, *LocalCompare* capture des captures d'écran localement sur votre ordinateur et les compare aux exécutions précédentes.
 
 Vous pouvez passer les options suivantes à son constructeur en tant qu'objet :
@@ -108,7 +108,7 @@ passez une chaîne avec la valeur `nothing`, `colors` ou `antialiasing` pour aju
 
 Pour un exemple de génération de noms de fichiers de captures d'écran en fonction du nom du test actuel, consultez l'exemple de code de [Configuration](#configuration).
 
-#### VisualRegressionCompare.SaveScreenshot
+#### VisualRegressionCompare.SaveScreenshot {#visualregressioncomparesavescreenshot}
 Cette méthode est une variante simplifiée de `VisualRegressionCompare.LocalCompare` pour capturer uniquement des captures d'écran. C'est très utile lorsque vous voulez simplement créer des captures d'écran de référence et écraser les précédentes sans faire de comparaison.
 
 Vous pouvez passer les options suivantes à son constructeur en tant qu'objet :
@@ -116,7 +116,7 @@ Vous pouvez passer les options suivantes à son constructeur en tant qu'objet :
 * **screenshotName** `Function` <br />
 passez une fonction qui renvoie le nom de fichier pour la capture d'écran actuelle. La fonction reçoit un objet *context* comme premier paramètre avec toutes les informations pertinentes sur la commande.
 
-#### VisualRegressionCompare.Spectre
+#### VisualRegressionCompare.Spectre {#visualregressioncomparespectre}
 Cette méthode est utilisée pour télécharger des captures d'écran vers l'application web [Spectre](https://github.com/wearefriday/spectre).
 Spectre est une interface utilisateur pour les tests de régression visuelle. Il stocke les captures d'écran et les compare, ce qui est très utile pour l'Intégration Continue.
 
@@ -181,7 +181,7 @@ exports.config = {
 };
 ```
 
-## Utilisation
+## Utilisation {#usage}
 wdio-novus-visual-regression-service améliore une instance WebdriverIO avec les commandes suivantes :
 * `browser.checkViewport([{options}]);`
 * `browser.checkDocument([{options}]);`
@@ -219,6 +219,6 @@ Toutes ces commandes fournissent des options qui vous aideront à capturer des c
 * **viewportChangePause**  `Number` <br />
     Remplace la valeur globale *viewportChangePause* pour cette commande. Attendez x millisecondes après un changement de viewport.
 
-### Licence
+### Licence {#license}
 
 MIT

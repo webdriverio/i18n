@@ -28,11 +28,11 @@ await expect(selectOptions).toHaveChildren({ gte: 1 })
 
 :::
 
-## اعتبارسنجی‌های نرم (Soft Assertions)
+## اعتبارسنجی‌های نرم (Soft Assertions) {#soft-assertions}
 
 WebdriverIO به‌طور پیش‌فرض اعتبارسنجی‌های نرم را از `expect-webdriverio` (از نسخه‌ی 5.2.0) در اختیار دارد. اعتبارسنجی‌های نرم به تست‌های شما اجازه می‌دهند حتی در صورت شکست یک اعتبارسنجی، به اجرای خود ادامه دهند. همه‌ی شکست‌ها جمع‌آوری شده و در پایان تست گزارش می‌شوند.
 
-### نحوه‌ی استفاده
+### نحوه‌ی استفاده {#usage}
 
 ```js
 // این‌ها در صورت شکست، بلافاصله خطا پرتاب نمی‌کنند
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## مهاجرت از Chai
+## مهاجرت از Chai {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) و [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) می‌توانند در کنار هم وجود داشته باشند و با چند تغییر جزئی می‌توان به‌آسانی به expect-webdriverio منتقل شد. اگر به WebdriverIO v6 ارتقا داده‌اید، به‌طور پیش‌فرض از همان ابتدا به تمام اعتبارسنجی‌های `expect-webdriverio` دسترسی خواهید داشت. این یعنی در هر جایی که به‌صورت سراسری از `expect` استفاده کنید، یک اعتبارسنجی `expect-webdriverio` را فراخوانی می‌کنید. مگر آنکه [`injectGlobals`](/docs/configuration#injectglobals) را روی `false` تنظیم کرده باشید یا `expect` سراسری را به‌صراحت برای استفاده از Chai بازنویسی کرده باشید. در این صورت، بدون import صریح بسته‌ی expect-webdriverio در جایی که به آن نیاز دارید، به هیچ‌یک از اعتبارسنجی‌های expect-webdriverio دسترسی نخواهید داشت.
 
 این راهنما مثال‌هایی از نحوه‌ی مهاجرت از Chai را در حالتی که به‌صورت محلی بازنویسی شده و در حالتی که به‌صورت سراسری بازنویسی شده است، نشان می‌دهد.
 
-### محلی
+### محلی {#local}
 
 فرض کنید Chai به‌صراحت در یک فایل import شده است، برای مثال:
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### سراسری
+### سراسری {#global}
 
 فرض کنید `expect` به‌صورت سراسری برای استفاده از Chai بازنویسی شده است. برای استفاده از اعتبارسنجی‌های expect-webdriverio باید یک متغیر را به‌صورت سراسری در هوک "before" تنظیم کنیم، برای مثال:
 

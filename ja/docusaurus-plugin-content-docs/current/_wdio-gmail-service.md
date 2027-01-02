@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 [Gmail Tester](https://github.com/levz0r/gmail-tester) を使用して Google Mail からメールを取得するための WebdriverIO プラグインです。
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、package.json に `wdio-gmail-service` を `devDependency` として保持することです。
 
@@ -29,13 +29,13 @@ import TabItem from '@theme/TabItem';
 npm install wdio-gmail-service --save-dev
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
-### Gmail 認証
+### Gmail 認証 {#gmail-authentication}
 
 [Gmail Tester](https://github.com/levz0r/gmail-tester) の指示に従って、`credentials.json`（OAuth2 認証ファイル）と `token.json`（OAuth2 トークン）を作成する必要があります。
 
-### 設定
+### 設定 {#configuration}
 
 サービスリストに `gmail` を追加してサービスを追加します。例：
 
@@ -55,23 +55,23 @@ export const config = {
 };
 ```
 
-## サービスオプション
+## サービスオプション {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 認証情報 JSON ファイルへの絶対パス。
 
 型: `string`
 
 必須: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 トークン JSON ファイルへの絶対パス。
 
 型: `string`
 
 必須: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 Gmail 受信トレイのチェック間隔。
 
 型: `number`
@@ -80,7 +80,7 @@ Gmail 受信トレイのチェック間隔。
 
 必須: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 指定されたフィルターでメールを見つけるための最大待機時間。
 
 型: `number`
@@ -90,7 +90,7 @@ Gmail 受信トレイのチェック間隔。
 必須: `false`
 
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 WebdriverIO テストで、メールが受信されたかどうかを確認できるようになりました。
 
@@ -104,46 +104,46 @@ describe('Example', () => {
 })
 ```
 
-## `checkInbox` パラメータ
+## `checkInbox` パラメータ {#checkinbox-parameters}
 
 コマンドパラメータには、`from`、`to`、または `subject` のうち少なくとも1つが必要です：
 
-### `from`
+### `from` {#from}
 送信者のメールアドレスでフィルタリングします。
 
 型: `String`
 
-### `to`
+### `to` {#to}
 受信者のメールアドレスでフィルタリングします。
 
 型: `String`
 
-### `subject`
+### `subject` {#subject}
 メールの件名でフィルタリングします。
 
 型: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 デコードされたメール本文を取得するには true に設定します。
 
 型: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 Base64エンコードされたメール添付ファイルを取得するには true に設定します。
 
 型: `boolean`
 
-### `before`
+### `before` {#before}
 指定された日付より前に受信したメッセージをフィルタリングします。
 
 型: `Date`
 
-### `after`
+### `after` {#after}
 指定された日付より後に受信したメッセージをフィルタリングします。
 
 型: `Date`
 
-### `label`
+### `label` {#label}
 デフォルトのラベルは 'INBOX' ですが、'SPAM'、'TRASH' またはカスタムラベルに変更できます。組み込みラベルの完全なリストについては、https://developers.google.com/gmail/api/guides/labels?hl=en を参照してください。
 
 型: `String`

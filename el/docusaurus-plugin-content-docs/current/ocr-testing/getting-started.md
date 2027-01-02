@@ -4,7 +4,7 @@ title: Ξεκινώντας
 description: "Εγκαταστήστε και διαμορφώστε το @wdio/ocr-service, ρυθμίστε την υποστήριξη TypeScript και προσαρμόστε τις επιλογές αντίθεσης, φακέλου εικόνων και γλώσσας."
 ---
 
-## Εγκατάσταση
+## Εγκατάσταση {#installation}
 
 Ο ευκολότερος τρόπος είναι να διατηρήσετε το `@wdio/ocr-service` ως εξάρτηση στο `package.json` σας μέσω της παρακάτω εντολής.
 
@@ -27,7 +27,7 @@ npm install @wdio/ocr-service --save-dev
 [Tesseract](https://github.com/tesseract-ocr/tesseract).
 :::
 
-## Υποστήριξη Typescript
+## Υποστήριξη Typescript {#typescript-support}
 
 Βεβαιωθείτε ότι έχετε προσθέσει το `@wdio/ocr-service` στο αρχείο διαμόρφωσης `tsconfig.json`.
 
@@ -39,7 +39,7 @@ npm install @wdio/ocr-service --save-dev
 }
 ```
 
-## Διαμόρφωση
+## Διαμόρφωση {#configuration}
 
 Για να χρησιμοποιήσετε την υπηρεσία, πρέπει να προσθέσετε το `ocr` στον πίνακα services στο `wdio.conf.ts`
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### Επιλογές διαμόρφωσης
+### Επιλογές διαμόρφωσης {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 Όσο υψηλότερη είναι η αντίθεση, τόσο πιο σκοτεινή είναι η εικόνα και αντίστροφα. Αυτό μπορεί να βοηθήσει στον εντοπισμό κειμένου σε μια εικόνα. Δέχεται τιμές μεταξύ `-1` και `1`.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ exports.config = {
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Η γλώσσα που θα αναγνωρίσει το Tesseract. Περισσότερες πληροφορίες μπορείτε να βρείτε [εδώ](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) και τις υποστηριζόμενες γλώσσες μπορείτε να τις βρείτε [εδώ](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-## Αρχεία καταγραφής
+## Αρχεία καταγραφής {#logs}
 
 Αυτή η μονάδα θα προσθέσει αυτόματα επιπλέον καταγραφές στα αρχεία καταγραφής του WebdriverIO. Γράφει στα αρχεία καταγραφής `INFO` και `WARN` με το όνομα `@wdio/ocr-service`.
 Παραδείγματα μπορείτε να βρείτε παρακάτω.

@@ -18,16 +18,16 @@ description: "Спостерігайте за виконанням тестів 
 - **Прокручувана історія** - Переглядайте будь-який момент виконання тестів
 - **Режим спостереження** - У режимі `wdio run wdio.conf.ts --watch` кожен запуск після зміни spec-файлу звітує в ту саму панель: повторний запуск підключається до сесії браузера, яку залишив відкритою попередній запуск, і відображається як новий запуск
 
-## Демо
+## Демо {#demo}
 
-### ▶️ Тестовий раннер
+### ▶️ Тестовий раннер {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Повторний запуск тестів
+### 🛠️ Повторний запуск тестів {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Зупинка тестового раннера
+### 🛑 Зупинка тестового раннера {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ Дії, знімки та журнали команд
+### ⚡ Дії, знімки та журнали команд {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

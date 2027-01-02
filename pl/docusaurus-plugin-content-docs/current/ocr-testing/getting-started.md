@@ -4,7 +4,7 @@ title: Pierwsze kroki
 description: "Zainstaluj i skonfiguruj @wdio/ocr-service, skonfiguruj obsługę TypeScript oraz dostosuj opcje kontrastu, folderu obrazów i języka."
 ---
 
-## Instalacja
+## Instalacja {#installation}
 
 Najprostszym sposobem jest dodanie `@wdio/ocr-service` jako zależności w pliku `package.json`.
 
@@ -27,7 +27,7 @@ W przypadku pytań lub błędów związanych z instalacją Tesseract prosimy o k
 [Tesseract](https://github.com/tesseract-ocr/tesseract).
 :::
 
-## Obsługa TypeScript
+## Obsługa TypeScript {#typescript-support}
 
 Upewnij się, że dodałeś `@wdio/ocr-service` do pliku konfiguracyjnego `tsconfig.json`.
 
@@ -39,7 +39,7 @@ Upewnij się, że dodałeś `@wdio/ocr-service` do pliku konfiguracyjnego `tscon
 }
 ```
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Aby użyć tej usługi, musisz dodać `ocr` do tablicy services w `wdio.conf.ts`
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### Opcje konfiguracji
+### Opcje konfiguracji {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 Im wyższy kontrast, tym ciemniejszy obraz i odwrotnie. Może to pomóc w znalezieniu tekstu na obrazie. Przyjmuje wartości z zakresu od `-1` do `1`.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ Jeśli podasz własny `imagesFolder`, usługa automatycznie doda do niego podfol
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Język, który będzie rozpoznawany przez Tesseract. Więcej informacji można znaleźć [tutaj](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), a obsługiwane języki można znaleźć [tutaj](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-## Logi
+## Logi {#logs}
 
 Ten moduł automatycznie dodaje dodatkowe logi do logów WebdriverIO. Zapisuje je w logach `INFO` i `WARN` pod nazwą `@wdio/ocr-service`.
 Przykłady można znaleźć poniżej.

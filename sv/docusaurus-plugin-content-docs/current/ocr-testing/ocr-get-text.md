@@ -6,7 +6,7 @@ description: "Läs texten som visas på skärmen eller i ett specifikt område m
 
 Hämta texten i en bild.
 
-### Användning
+### Användning {#usage}
 
 ```js
 const result = await browser.ocrGetText();
@@ -14,15 +14,15 @@ const result = await browser.ocrGetText();
 console.log("result = ", JSON.stringify(result, null, 2));
 ```
 
-## Utdata
+## Utdata {#output}
 
-### Resultat
+### Resultat {#result}
 
 ```logs
 result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube"
 ```
 
-### Loggar
+### Loggar {#logs}
 
 ```log
 [0-0] 2024-05-25T17:38:25.970Z INFO webdriver: COMMAND ocrGetText()
@@ -30,29 +30,29 @@ result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G a
 [0-0] 2024-05-25T17:38:26.738Z INFO webdriver: RESULT VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube
 ```
 
-## Alternativ
+## Alternativ {#options}
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 Ju högre kontrast, desto mörkare blir bilden och vice versa. Detta kan hjälpa till att hitta text i en bild. Den accepterar värden mellan `-1` och `1`.
 
 </Option>
-#### Exempel
+#### Exempel {#example}
 
 ```js
 await browser.ocrGetText({ contrast: 0.5 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 Detta är sökområdet på skärmen där OCR ska leta efter text. Det kan vara ett element eller en rektangel som innehåller `x`, `y`, `width` och `height`
 
 </Option>
-#### Exempel
+#### Exempel {#example-1}
 
 ```js
 await browser.ocrGetText({ haystack: $("elementSelector") });
@@ -71,14 +71,14 @@ await browser.ocrGetText({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Språket som Tesseract ska känna igen. Mer information finns [här](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) och de språk som stöds finns [här](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-#### Exempel
+#### Exempel {#example-2}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";

@@ -16,7 +16,7 @@ npx wdio session close
 
 सेशन का नाम `default` है। `-s <name>` केवल तब पास करें जब आपको एक साथ दो सेशन की ज़रूरत हो। [targets](/docs/session/targets) पेज एक Expo guinea pig को headed Chrome विंडो में और एक Electron विंडो में, दोनों को डेस्कटॉप आकार में चलाता है। उसी ऐप के लिए Android और iOS कमांड्स उसी पेज पर हैं।
 
-## इंस्टॉल करें
+## इंस्टॉल करें {#install}
 
 `wdio session` WebdriverIO CLI का हिस्सा है। `npx wdio` unscoped [`wdio`](https://www.npmjs.com/package/wdio) पैकेज इंस्टॉल करता है और वह CLI चलाता है। आपको `@wdio/session` स्वयं इंस्टॉल नहीं करना होता।
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` Node.js, ब्राउज़र, Appium, SDKs और क्लाउड क्रेडेंशियल्स की जाँच करता है। `doctor <target>` केवल वही जाँचता है जिसकी उस target को ज़रूरत है। कोई जाँच विफल होने पर प्रोसेस 1 के साथ exit करता है।
 
-## एक पेज खोलें और उस पर कार्य करें
+## एक पेज खोलें और उस पर कार्य करें {#open-a-page-and-act-on-it}
 
 headless Chrome खोलें (विंडो दिखाने के लिए `--headed` जोड़ें)। `open` पेज के interactive elements प्रिंट करता है:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` और `open safari` वही URL लेते हैं। Chrome, Firefox और Edge इंस्टॉल न होने पर पहली बार उपयोग के समय डाउनलोड हो जाते हैं। लोकल Safari के लिए macOS आवश्यक है। क्लाउड या रिमोट Safari किसी भी होस्ट से काम करता है।
 
-### Android
+### Android {#android}
 
 Android और iOS, Appium 3 के माध्यम से चलते हैं। `doctor android` किसी गायब सर्वर या ड्राइवर की रिपोर्ट इंस्टॉल कमांड के साथ करता है।
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`। नेटिव डेस्कटॉप: `open macos --bundle-id com.example.shop` और `open windows --app Root`।
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` और `open dioxus ./my-app` के लिए उनका ड्राइवर `PATH` पर होना ज़रूरी है। `DISPLAY` या `WAYLAND_DISPLAY` के बिना Linux पर, Xvfb या weston इंस्टॉल करें।
 
-## अवलोकन और refs
+## अवलोकन और refs {#observation-and-refs}
 
 | कमांड | किसके लिए उपयोग करें |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Refs नवीनतम snapshot से आते हैं। नेविगेशन के बाद फिर से snapshot लें। पुराना ref `REF_STALE` के साथ विफल होता है। अज्ञात ref `REF_NOT_FOUND` के साथ विफल होता है।
 
-## `exec`
+## `exec` {#exec}
 
 `exec` WebdriverIO कोड चलाता है। कमांड्स को हमेशा `await` करें। `$` एक element लौटाता है और उसके न मिलने पर error throw करता है। कोई sync मोड नहीं है और कोई `browser.element` नहीं है।
 
@@ -109,7 +109,7 @@ JS
 
 `expect-webdriverio` के साथ assertions को `exec` में रखें। जब सवाल यह हो कि स्क्रीन कैसी दिखती है, तो `visual check <tag>` (`@wdio/visual-service` आवश्यक) का उपयोग करें।
 
-## एक्सपोर्ट
+## एक्सपोर्ट {#export}
 
 `export` रिकॉर्ड किए गए चरणों से एक spec लिखता है। Refs को स्थिर selectors से बदल दिया जाता है।
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` और `open safari` वही URL लेते हैं। अन्य targets, snapshots, `exec`, export और एक paused टेस्ट रन इस सेक्शन में अलग-अलग पेज हैं।
 
-## यह सेक्शन
+## यह सेक्शन {#this-section}
 
 | पेज | किसके लिए उपयोग करें |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [एक टेस्ट डीबग करें](/docs/session/debug) | `wdio run --debug=agent` और `wdio repl --session` |
 | [कमांड्स](/docs/session-commands) | हर action और flag |
 
-## समस्या निवारण
+## समस्या निवारण {#troubleshooting}
 
 | संदेश | क्या करें |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Exit codes: 0 सफलता, 1 action विफल हुआ, 2 उपयोग (usage), 3 कोई गायब dependency या क्रेडेंशियल्स, 4 उस नाम का कोई सेशन नहीं।
 
-## अगले चरण
+## अगले चरण {#next-steps}
 
 - [Targets](/docs/session/targets) — एक ब्राउज़र, Android या iOS ऐप, या Electron विंडो खोलें
 - [Coding Agents के लिए WebdriverIO](/docs/ai-agents) — skill, docs और प्रोजेक्ट नियम

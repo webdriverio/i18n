@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Цей сервіс допомагає запустити вашу програму при використанні [Nuxt](https://nuxt.com/) як інструменту збірки. Він автоматично запускає сервер Nuxt, використовуючи ваш `nuxt.conf.js` перед запуском тесту.
 
-## Встановлення
+## Встановлення {#installation}
 
 Якщо ви тільки починаєте роботу з WebdriverIO, ви можете використовувати майстер конфігурації для налаштування всього:
 
@@ -25,7 +25,7 @@ npm init wdio@latest .
 npm install wdio-nuxt-service --save-dev
 ```
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 Щоб увімкнути сервіс, просто додайте його до списку `services` у вашому файлі `wdio.conf.js`, наприклад:
 
@@ -53,7 +53,7 @@ export const config = {
 };
 ```
 
-## Використання
+## Використання {#usage}
 
 Якщо ваша конфігурація налаштована відповідним чином, сервіс встановить опцію [`baseUrl`](https://webdriver.io/docs/configuration#baseurl), щоб вказати на вашу програму. Ви можете перейти до неї за допомогою команди [`url`](https://webdriver.io/docs/api/browser/url), наприклад:
 
@@ -63,50 +63,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## Опції
+## Опції {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 Кореневий каталог проекту.
 
 Тип: `string`<br />
 За замовчуванням: `process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 Файл середовища, який буде завантажено перед запуском сервера.
 
 Тип: `string`<br />
 За замовчуванням: `.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 Ім'я хоста, на якому буде запущено сервер.
 
 Тип: `string`<br />
 За замовчуванням: `localhost`
 
-### `port`
+### `port` {#port}
 
 Порт, на якому буде запущено сервер.
 
 Тип: `number`<br />
 За замовчуванням: `process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 Встановіть значення true, якщо тестовий сервер повинен бути запущений по https (сертифікати потрібно налаштувати в конфігурації Nuxt).
 
 Тип: `boolean`<br />
 За замовчуванням: `false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 SSL-сертифікат, який буде використовуватися для запуску сервера по https.
 
 Тип: `string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 SSL-ключ, який буде використовуватися для запуску сервера по https.
 

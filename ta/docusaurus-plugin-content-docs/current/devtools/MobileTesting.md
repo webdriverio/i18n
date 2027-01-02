@@ -11,7 +11,7 @@ DevTools, Appium அமர்வுகளை நேரடி (live) பயன்
 
 ஒரு Appium சோதனை ஏன் தோல்வியடைந்தது என்பதைக் கண்டறிய, [Debug Appium Tests](/docs/devtools/debug-appium-tests)-ஐப் பின்பற்றவும். எது பதிவுசெய்யப்படுகிறது, எடுத்துக்காட்டுகளை எவ்வாறு இயக்குவது என்பதற்கான குறிப்புப் பக்கம் இது.
 
-## மூன்று வகையான அமர்வுகள்
+## மூன்று வகையான அமர்வுகள் {#three-kinds-of-session}
 
 | அமர்வு | ஆவணம் உள்ளதா | எது பதிவுசெய்யப்படுகிறது |
 |---|---|---|
@@ -21,13 +21,13 @@ DevTools, Appium அமர்வுகளை நேரடி (live) பயன்
 
 வேறுபடுத்தும் காரணி **capabilities-இல் உள்ள browser name** ஆகும், சாதனம் அல்ல: மொபைல் உலாவி ஒன்றைக் குறிப்பிடுகிறது, நேட்டிவ் ஆப் எதையும் குறிப்பிடுவதில்லை. சாதனமும் தேவையில்லை — Mac2, WinAppDriver அல்லது tvOS அமர்வுக்கு ஆவணம் இல்லை, அதுவும் அதே விதத்தில் கையாளப்படுகிறது.
 
-## ஹைப்ரிட் ஆப்களும் செயலில் உள்ள context-உம்
+## ஹைப்ரிட் ஆப்களும் செயலில் உள்ள context-உம் {#hybrid-apps-and-the-active-context}
 
 capabilities மட்டும் பதிலளிக்க முடியாத நிலை ஹைப்ரிட் ஆப் ஆகும், ஏனெனில் இயக்கத்தின்போது பதில் மாறுகிறது. Appium `NATIVE_APP` அல்லது ஒரு webview context-ஐ அறிவிக்கிறது, மேலும் **`NATIVE_APP` அல்லாத எதுவும் webview ஆகக் கருதப்படுகிறது** — `WEBVIEW_` முன்னொட்டு ஒரு மரபு மட்டுமே; இல்லாவிட்டால், தனது webview-க்கு வேறு பெயரிடும் driver-இன் DOM பதிவு தவிர்க்கப்பட்டுவிடும்.
 
 context-ஐப் பின்தொடர்வதற்குக் கூடுதல் round trip தேவையில்லை: context-switch command தனது இலக்கைத் தனது சொந்த arguments-இலேயே கொண்டுள்ளது, தோல்வியடைந்த switch புறக்கணிக்கப்படுகிறது.
 
-## அடாப்டர் ஆதரவு
+## அடாப்டர் ஆதரவு {#adapter-support}
 
 நான்கு அடாப்டர்களும் நேட்டிவ் அமர்வைக் கண்டறிந்து, அதில் பக்கப் பக்கப் பதிவைத் தவிர்க்கின்றன. அவை ஹைப்ரிட் ஆப்களில் மட்டுமே வேறுபடுகின்றன:
 
@@ -58,13 +58,13 @@ context-ஐப் பின்தொடர்வதற்குக் கூட�
 
 **சாதனத்திற்கு** அடாப்டர் ஆதரவு தேவையில்லை: archive-க்குள் செல்லும் வழியில் பகிரப்பட்ட trace exporter மூலமும், அடாப்டர் எதையும் அனுப்பாத நேரடி அமர்வுக்கு dashboard மூலமும், அமர்வின் capabilities-இலிருந்து அது பெறப்படுகிறது. எனவே ஒவ்வொரு அடாப்டருக்கும் device frame கிடைக்கிறது.
 
-## Dashboard-இல்
+## Dashboard-இல் {#in-the-dashboard}
 
 ஃபோன் பதிவு சாதன வடிவில் காட்டப்படுகிறது: முழு உயர device column, அதன் அருகில் action பட்டியல் மற்றும் dock — நேரடி பயன்முறை மற்றும் [trace player](/docs/devtools/trace-player) **இரண்டிலும்**. Trace-இன் `context-options` தளம், மாடல் மற்றும் OS பதிப்பைப் பதிவுசெய்கிறது; திறக்கும்போது அவை மீண்டும் வாசிக்கப்படுவதால், player ஊகிக்காமலேயே frames-க்கு லேபிள் இடுகிறது.
 
 நேட்டிவ் அமர்வில் A11y tab மற்றும் element தரவு DOM-இலிருந்து அல்லாமல் தளத்தின் XML tree-இலிருந்து (அதன் page source, trace mode-இல் ஒவ்வொரு அடாப்டராலும் ஒவ்வொரு செயலுக்கும் ஒருமுறை வாசிக்கப்படுகிறது) வருகின்றன, எனவே locators HTML மீதான CSS அல்லது XPath ஆக அல்லாமல் `android=new UiSelector()…` அல்லது `-ios predicate string:…` ஆகக் காட்டப்படுகின்றன. நேட்டிவ் பதிவில் அதிகச் செலவான பகுதி page source-ஐ வாசிப்பதே (iOS-இல் பெரும்பாலானது அதுதான்); `DEVTOOLS_CAPTURE_TIMING=1` அதை `pageSource` probe ஆக அறிவிக்கிறது ([Measuring capture cost](/docs/devtools/wdio/trace-mode#measuring-capture-cost) பார்க்கவும்).
 
-## நேட்டிவ் ஆப் network
+## நேட்டிவ் ஆப் network {#native-app-network}
 
 நேட்டிவ் ஆப்புக்கு ஆவணம் இல்லை, Appium BiDi network events-ஐ வழங்குவதில்லை, எனவே இயல்பாக நேட்டிவ் அமர்வின் Network tab காலியாக இருக்கும். அதற்குப் பதிலாக, ஒவ்வொரு அடாப்டரும் [appium-interceptor](https://github.com/AppiumTestDistribution/appium-interceptor-plugin) plugin-இலிருந்து ஆப்பின் traffic-ஐ வாசிக்க முடியும்; அது சாதனத்தைத் தனது சொந்த proxy வழியாகச் செலுத்துகிறது. Plugin-ஐ நிறுவி, அதனுடன் Appium-ஐத் தொடங்கவும்:
 
@@ -135,7 +135,7 @@ Appium 3 மட்டும்: appium-interceptor 1.0.x, `appium@^3.0.1`-ஐ pe
 
 இது நேட்டிவ் அமர்வுகளுக்கு மட்டுமே பொருந்தும்; மொபைல் உலாவி அமர்வு ஏற்கனவே தனது network-ஐப் பக்கத்தின் மூலம் பதிவுசெய்கிறது. Plugin Android-ஐ ஆதரிக்கிறது. HTTPS traffic-க்கு, plugin சாதனத்தில் நிறுவும் சான்றிதழை ஆப் நம்ப வேண்டும்; release build பொதுவாக அதைச் செய்வதில்லை (Android-இன் network security configuration-ஐப் பார்க்கவும்).
 
-## மொபைல் trace-இல் இல்லாதவை
+## மொபைல் trace-இல் இல்லாதவை {#what-a-mobile-trace-does-not-contain}
 
 ஒவ்வொரு செயலுக்குமான snapshots command hook-க்குள்ளிருந்து வழங்கப்படுகின்றன, மேலும் Appium ஒரு probe-ஐ அது கவனிக்கும் command-க்குப் பின்னால் வரிசைப்படுத்துகிறது. எனவே, probe செய்ய ஆவணம் உள்ள அமர்வில், அந்த snapshot தவிர்க்கப்படுகிறது.
 
@@ -143,7 +143,7 @@ Appium 3 மட்டும்: appium-interceptor 1.0.x, `appium@^3.0.1`-ஐ pe
 
 இந்த இல்லாமைகள் வடிவமைப்பின்படியே உள்ளன. அவை பதிவுத் தோல்வி அல்ல, மேலும் ஹைப்ரிட் trace-ஐ debug செய்வதற்கு முன் அறிந்துகொள்ள வேண்டிய முக்கிய விஷயம் இதுவே.
 
-## எடுத்துக்காட்டை இயக்குதல்
+## எடுத்துக்காட்டை இயக்குதல் {#running-an-example}
 
 Repo ஒவ்வொரு அடாப்டருக்கும் ஒரு மொபைல் எடுத்துக்காட்டைக் கொண்டுள்ளது, நான்கும் ஒரே
 flow-ஐ இயக்குகின்றன, எனவே இரண்டு dashboards-க்கு இடையிலான வேறுபாடு சோதனையில் அல்லாமல்
@@ -203,7 +203,7 @@ keypad இரண்டுக்கும் பொதுவானது.
 Safari — மேலும் `APPIUM_APP` ஒன்றை உண்மையான ஆப்பை நோக்கிச் சுட்டுகிறது. Repo-வில் உள்ள [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md)
 முழு அமைப்பு வழிகாட்டியாகும்.
 
-## iOS
+## iOS {#ios}
 
 ```sh
 DEVTOOLS_MOBILE_PLATFORM=ios pnpm demo:wdio:mobile
@@ -252,7 +252,7 @@ Appium 3-இல் `appium driver install --source=npm appium-xcuitest-driver@12
 ஏற்கனவே இயங்கிக்கொண்டிருந்த server, நீங்கள் அதை மறுதொடக்கம் செய்யும் வரை
 XCUITest-ஐக் கண்டுபிடிக்க முடியவில்லை என்று அறிவிக்கும்.
 
-## முன்தேவைகள்
+## முன்தேவைகள் {#prerequisites}
 
 உள்ளூர் Android emulator-க்கு எதிராக இயக்க, [Getting Started](/docs/devtools/getting-started)-க்கு அப்பால் தேவைப்படுபவை:
 
@@ -262,7 +262,7 @@ XCUITest-ஐக் கண்டுபிடிக்க முடியவில
 4. மொபைல் உலாவி அல்லது ஹைப்ரிட் ஆப்புக்கு **பொருந்தும் Chromedriver**. Webview, Chromedriver மூலம் இயக்கப்படுகிறது, மேலும் Appium-இன் autodownload-இல் system image-இல் உள்ள Chrome-உடன் பொருந்தும் build அடிக்கடி இருப்பதில்லை, எந்தத் திசையிலும். Webview-க்குள் நுழையும்போது அது `No Chromedriver found that can automate Chrome '<version>'` ஆக வெளிப்படுகிறது; இது பதிவுத் தோல்வி போலத் தோன்றினாலும் சூழல் இடைவெளியாகும். `--default-capabilities '{"appium:chromedriverExecutableDir": "<path>"}'` உடன் `--allow-insecure=uiautomator2:chromedriver_autodownload` சேர்த்து Appium-ஐத் தொடங்கவும். UiAutomator2 10.x மற்றும் அதற்குப் பிந்தையவை chromedriver binary-ஐ SHA-256 allowlist-க்கு எதிராகவும் சரிபார்க்கின்றன; அது உங்களுடையதை மறுத்தால், அதே flag-இல் `uiautomator2:chromedriver_allow_any_executable`-ஐச் சேர்க்கவும். **நேட்டிவ் ஆப் இயக்கத்துக்கு இவை எதுவும் தேவையில்லை.**
 5. WebdriverIO-க்கு **Classic WebDriver protocol** — UiAutomator2-க்கான Appium-இன் BiDi shim ஒவ்வொரு BiDi command-ஐயும் செயல்படுத்துவதில்லை, எனவே capability block-இல் `'wdio:enforceWebDriverClassic': true` அமைக்கவும்.
 
-### Appium 3 அல்லது Appium 4
+### Appium 3 அல்லது Appium 4 {#appium-3-or-appium-4}
 
 Appium 4-க்கு Node `^22.22.2 || ^24.15.0 || >=26` தேவை, மேலும் ஒவ்வொரு driver major பதிப்பும் ஒரு Appium major பதிப்பை ஆதரிக்கிறது. `appium driver install uiautomator2` புதிய driver-ஐத் தேர்ந்தெடுக்கிறது; Appium 3 server-இல் அது அந்த server ஏற்ற முடியாத ஒன்றாக இருக்கும், எனவே Appium 3-இல் major பதிப்பைக் குறிப்பிடவும்:
 

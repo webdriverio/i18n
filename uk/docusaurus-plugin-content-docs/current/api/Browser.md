@@ -10,7 +10,7 @@ __Розширює:__ [EventEmitter](https://nodejs.org/api/events.html#class-ev
 
 Сесія ініціалізується тестовим ранером. Те саме стосується завершення сесії. Це також виконується процесом тестового ранера.
 
-## Властивості
+## Властивості {#properties}
 
 Об'єкт browser має такі властивості:
 
@@ -35,7 +35,7 @@ __Розширює:__ [EventEmitter](https://nodejs.org/api/events.html#class-ev
 | `mobileContext` | `string`  | Надає **поточний** контекст, у якому перебуває драйвер, наприклад `NATIVE_APP`, `WEBVIEW_<packageName>` для Android або `WEBVIEW_<pid>` для iOS. Це заощаджує додатковий виклик WebDriver до `driver.getContext()`. Дивіться більше в розділі [Мобільні прапорці](#mobile-flags). |
 
 
-## Методи
+## Методи {#methods}
 
 Залежно від бекенду автоматизації, що використовується для вашої сесії, WebdriverIO визначає, які [команди протоколу](/docs/api/protocols) будуть приєднані до [об'єкта browser](/docs/api/browser). Наприклад, якщо ви запускаєте автоматизовану сесію в Chrome, ви матимете доступ до специфічних для Chromium команд, таких як [`elementHover`](/docs/api/chromium#elementhover), але не до [команд Appium](/docs/api/appium). Вони приєднуються до кожної сесії, якою керує Appium, дивіться [Прапорець Appium](#appium-flag).
 
@@ -49,9 +49,9 @@ __Розширює:__ [EventEmitter](https://nodejs.org/api/events.html#class-ev
 | `overwriteCommand` | - `commandName` (Тип: `String`)<br />- `fn` (Тип: `Function`)<br />- `attachToElement` (Тип: `boolean`) | Дозволяє перезаписати будь-яку команду браузера власною функціональністю. Використовуйте обережно, оскільки це може заплутати користувачів фреймворку. Дізнайтеся більше в посібнику [Власні команди](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Тип: `String`)<br />- `fn` (Тип: `Function`) | Дозволяє визначити власну стратегію селекторів, дізнайтеся більше в посібнику [Селектори](/docs/selectors#custom-selector-strategies). |
 
-## Примітки
+## Примітки {#remarks}
 
-### Мобільні прапорці
+### Мобільні прапорці {#mobile-flags}
 
 Якщо вам потрібно змінити тест залежно від того, чи виконується ваша сесія на мобільному пристрої, ви можете перевірити мобільні прапорці.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Прапорець Appium
+### Прапорець Appium {#appium-flag}
 
 Прапорець `isAppium` має значення `true` для кожної сесії, якою керує Appium. Це включає всі мобільні сесії, а також сесії драйверів Appium, які не автоматизують мобільний пристрій і для яких `isMobile` має значення `false`, наприклад, драйвери Appium `safari`, `gecko` або `chromium`:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### Події
+### Події {#events}
 Об'єкт browser є EventEmitter, і для ваших сценаріїв використання генерується кілька подій.
 
 Ось список подій. Майте на увазі, що це ще не повний список доступних подій.
 Не соромтеся долучатися до оновлення документації, додаючи сюди описи інших подій.
 
-#### `command`
+#### `command` {#command}
 
 Ця подія генерується щоразу, коли WebdriverIO надсилає команду WebDriver Classic. Вона містить таку інформацію:
 
@@ -161,13 +161,13 @@ if (driver.isAppium) {
 - `endpoint`: кінцева точка команди, наприклад `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: корисне навантаження команди, наприклад `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 Ця подія генерується щоразу, коли WebdriverIO отримує результат команди WebDriver Classic. Вона містить ту саму інформацію, що й подія `command`, а також додатково таку інформацію:
 
 - `result`: результат команди
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 Ця подія генерується щоразу, коли WebdriverIO надсилає команду WebDriver Bidi драйверу браузера. Вона містить інформацію про:
 
@@ -175,7 +175,7 @@ if (driver.isAppium) {
 - `params`: пов'язаний параметр команди (дивіться [API](/docs/api/webdriverBidi))
 - `id`: ідентифікатор команди, такий самий, як у події `bidiResult` для цієї команди
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 У разі успішного виконання команди корисне навантаження події буде таким:
 
@@ -191,7 +191,7 @@ if (driver.isAppium) {
 - `message`: деталі про помилку
 - `stacktrace`: трасування стеку
 
-#### `request.start`
+#### `request.start` {#requeststart}
 Ця подія запускається перед надсиланням запиту WebDriver до драйвера. Вона містить інформацію про запит та його корисне навантаження.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 Ця подія запускається, коли запит до драйвера отримав відповідь. Об'єкт події містить або тіло відповіді як результат, або помилку, якщо команда WebDriver не вдалася.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 Подія повторної спроби може повідомити вас, коли WebdriverIO намагається повторно виконати команду, наприклад, через проблему з мережею. Вона містить інформацію про помилку, яка спричинила повторну спробу, та кількість уже здійснених повторних спроб.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 Це подія для вимірювання операцій на рівні WebDriver. Щоразу, коли WebdriverIO надсилає запит до бекенду WebDriver, ця подія генерується з деякою корисною інформацією:
 
 - `durationMillisecond`: Тривалість запиту в мілісекундах.
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### Власні команди
+### Власні команди {#custom-commands}
 
 Ви можете встановлювати власні команди в області видимості browser, щоб абстрагувати часто використовувані робочі процеси. Ознайомтеся з нашим посібником про [Власні команди](/docs/customcommands#adding-custom-commands) для отримання додаткової інформації.

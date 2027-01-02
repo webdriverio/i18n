@@ -14,7 +14,7 @@ Sprawdzaj pełny kontekst każdej sesji przeglądarki otwieranej przez Twój tes
 
 Jest to nieocenione przy diagnozowaniu błędów specyficznych dla danego środowiska, weryfikowaniu, czy zastosowano właściwe capabilities, oraz zrozumieniu, jak zachowywały się testy wykorzystujące wiele sesji.
 
-## Demo
+## Demo {#demo}
 
-### 📋 Metadane
+### 📋 Metadane {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

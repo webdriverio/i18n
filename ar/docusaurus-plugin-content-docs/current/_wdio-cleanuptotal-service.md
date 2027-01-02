@@ -9,14 +9,14 @@ custom_edit_url: https://github.com/tzurp/cleanup-total/edit/master/README.md
 
 مع خدمة `cleanup-total` لـ [webdriver.io](https://webdriver.io/)، يمكنك بسهولة ضمان التنظيف المناسب بعد كل اختبار. توفر الخدمة طريقة منهجية لتحديد الكيانات للحذف مباشرة بعد إنشائها. هذا مفيد بشكل خاص عندما تتضمن الاختبارات إنشاء هياكل معقدة، مثل حساب مصرفي مع خطة استثمار وإيداع. بدون التنظيف المناسب، قد تؤدي محاولة حذف الحساب إلى أخطاء، مثل الرفض بسبب عدم فراغ الحساب. ومع ذلك، مع __cleanup-total__، يتم حذف الكيانات بالترتيب الصحيح، مما يضمن أن الاختبارات تنظف بعد نفسها ولا تتداخل مع بعضها البعض.
 
-## التثبيت
+## التثبيت {#installation}
 أسهل طريقة لتثبيت هذه الوحدة كتبعية (للتطوير) هي استخدام الأمر التالي:
 
 ```
 npm install wdio-cleanuptotal-service --save-dev
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 أضف wdio-cleanuptotal-service إلى ملف `wdio.conf.ts` الخاص بك:
 
@@ -53,7 +53,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## الاستخدام في الاختبار
+## الاستخدام في الاختبار {#usage-in-test}
 
 يمكنك استيراد خدمة __cleanuptotal__ أينما تحتاج إليها، سواء كان ذلك في ملف الاختبار الخاص بك أو أي فئة أخرى.
 
@@ -88,10 +88,10 @@ it("should keep things tidy", () => {
 // لاحظ أن كود التنظيف الفعلي سيتم تنفيذه بعد اكتمال الاختبار
 ```
 
-## دعم TypeScript
+## دعم TypeScript {#typescript-support}
 
 يتم دعم TypeScript لهذا البرنامج المساعد.
 
-## الدعم
+## الدعم {#support}
 
 للحصول على الدعم والاقتراحات، لا تتردد في الاتصال بي على [tzur.paldi@outlook.com](https://github.com/tzurp/cleanup-total/blob/master/mailto:tzur.paldi@outlook.com).

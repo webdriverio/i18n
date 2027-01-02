@@ -22,7 +22,7 @@ Bạn chỉ cần vài bước đơn giản để bắt đầu. Hãy xem video h
 
 Hoặc làm theo hướng dẫn trong phần sau đây.
 
-## Bắt đầu
+## Bắt đầu {#getting-started}
 
 Để khởi tạo một dự án WebdriverIO mới, hãy chạy:
 
@@ -34,7 +34,7 @@ Một trình hướng dẫn cài đặt sẽ dẫn dắt bạn qua quá trình n
 
 Trình hướng dẫn cấu hình sẽ cài đặt tất cả các gói cần thiết và tạo một tệp `wdio.conf.js` hoặc `wdio.conf.ts` với cấu hình cần thiết để kiểm thử ứng dụng của bạn. Nếu bạn đồng ý tự động tạo một số tệp kiểm thử, bạn có thể chạy bài kiểm thử đầu tiên của mình thông qua `npm run wdio`.
 
-## Thiết lập thủ công
+## Thiết lập thủ công {#manual-setup}
 
 Nếu bạn đã sử dụng WebdriverIO trong dự án của mình, bạn có thể bỏ qua trình hướng dẫn cài đặt và chỉ cần thêm các dependency sau:
 

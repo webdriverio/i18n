@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Lấy một browsing context
+## Lấy một browsing context {#get-a-browsing-context}
 
 | Lời gọi | Trả về |
 | --- | --- |
@@ -39,7 +39,7 @@ Hãy giữ đối tượng và gọi lệnh trên nó. Không có tab hoặc fra
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## Phiên WebDriver BiDi và Classic
+## Phiên WebDriver BiDi và Classic {#webdriver-bidi-and-classic-sessions}
 
 Browsing context cần một phiên WebDriver BiDi, là mặc định kể từ v10 cho Chrome, Edge và Firefox. Trong một phiên WebDriver Classic, ví dụ với Appium hoặc Safari, chỉ có context hiện tại của phiên. Ở đó:
 
@@ -48,7 +48,7 @@ Browsing context cần một phiên WebDriver BiDi, là mặc định kể từ 
 
 Hãy kiểm tra `browser.isBidi` khi cùng một đoạn mã chạy trong cả hai loại phiên.
 
-## Thuộc tính
+## Thuộc tính {#properties}
 
 | Tên | Kiểu | Chi tiết |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ Hãy kiểm tra `browser.isBidi` khi cùng một đoạn mã chạy trong cả h
 | `isBidi` | `Boolean` | Phiên có sử dụng WebDriver BiDi hay không. |
 | `isMobile` | `Boolean` | Phiên có tự động hóa thiết bị di động hay không. |
 
-## Phương thức
+## Phương thức {#methods}
 
-### Các lệnh của browsing context
+### Các lệnh của browsing context {#commands-of-a-browsing-context}
 
 Các lệnh này tác động lên context mà chúng được gọi. Mỗi lệnh có trang tham chiếu riêng.
 
@@ -81,7 +81,7 @@ Các lệnh này tác động lên context mà chúng được gọi. Mỗi lệ
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Đọc tiêu đề hoặc URL của tài liệu được hiển thị trong context này. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Trả lời hoặc đọc hộp thoại người dùng đang mở trong context này. |
 
-### Các lệnh browser chạy trong một context
+### Các lệnh browser chạy trong một context {#browser-commands-that-run-in-a-context}
 
 Đây là các [lệnh browser](/docs/api/browser) cùng tên, được áp dụng cho context này thay vì context đầu tiên của phiên. Chúng nhận cùng các đối số.
 
@@ -117,21 +117,21 @@ Khi một mock toàn phiên từ `browser.mock()` có cùng URL, mock của tab 
 
 Một mock của tab có thể chờ phản hồi, ví dụ với bộ lọc `statusCode`. Trong Chrome, mock toàn phiên sẽ trả lời khi phản hồi không khớp với bộ lọc đó. Trong Firefox, một mock chờ phản hồi không thể gửi body sau khi request đã được gửi đi. Nó nhường chỗ cho mock toàn phiên trả lời sớm, và WebdriverIO ghi một cảnh báo cho mock đó. Xem [Mock nào trả lời một request](/docs/api/mock#which-mock-answers-a-request).
 
-### Chỉ dành cho cấp cao nhất
+### Chỉ dành cho cấp cao nhất {#top-level-only}
 
 Một frame dùng chung lịch sử, viewport, mạng và giả lập với tab của nó, vì vậy các lệnh sau sẽ bị từ chối trên frame với lỗi `` `<command>` is only available on a top-level browsing context ``. Hãy gọi chúng trên tab: `frame.parent` cho đến khi `parent` là `undefined`, hoặc context mà bạn đã gọi `frame()` trên đó.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### Không khả dụng trên browsing context
+### Không khả dụng trên browsing context {#not-available-on-a-browsing-context}
 
 Các lệnh của phiên, như `deleteSession`, `newWindow` hoặc `browsingContexts`, chỉ có trên [đối tượng browser](/docs/api/browser). Các lệnh tùy chỉnh cũng vậy: [`addCommand`](/docs/customcommands) và `overwriteCommand` bị từ chối trên một context, hãy đăng ký chúng trên `browser`.
 
-### Sự kiện
+### Sự kiện {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` và `removeAllListeners` đăng ký listener trên browser, vì vậy các sự kiện là sự kiện của toàn bộ phiên. Ví dụ, sự kiện [`dialog`](/docs/api/dialog) được kích hoạt cho một hộp thoại trong bất kỳ tab hoặc frame nào.
 
-## Phần tử của browsing context
+## Phần tử của browsing context {#elements-of-a-browsing-context}
 
 Một phần tử bạn lấy thông qua một context thuộc về context đó. Các lệnh phần tử như `click`, `setValue` hoặc `getText` chạy trong tài liệu của context đó, kể cả khi nó là một tab chạy nền hoặc một frame. Chúng tuân theo đặc tả WebDriver giống như các driver, vì vậy chúng trả về cùng kết quả và cùng lỗi (ví dụ `element click intercepted`) như đối với một phần tử của trang ở phía trước. `getComputedRole` và `getComputedLabel` bị từ chối đối với phần tử của một context khác với context đầu tiên của phiên.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // kết quả: "BOTTOM"
 ```
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 | Lỗi | Nguyên nhân và cách khắc phục |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // kết quả: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Đăng ký các lệnh tùy chỉnh trên `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | Trang chứa frame đã điều hướng đi. Hãy lấy lại frame bằng `frame()` trên trang mới. |
 
-## Liên quan
+## Liên quan {#related}
 
 - [Đối tượng Browser](/docs/api/browser)
 - [Chuyển đổi sang v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

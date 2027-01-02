@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## Services worker conditionnels
+## Services worker conditionnels {#conditional-worker-services}
 
 Un service peut décider si son code worker est nécessaire pour une exécution de tests ou pour un worker particulier. Il existe deux vérifications facultatives :
 
@@ -144,7 +144,7 @@ Les deux vérifications peuvent retourner un booléen ou une promesse de boolée
 
 Si l'une des vérifications lève une exception ou est rejetée, l'initialisation du service échoue avec une erreur identifiant le service. Ce comportement diffère de celui des erreurs levées par les hooks de service, décrit ci-dessous.
 
-## Gestion des erreurs de service
+## Gestion des erreurs de service {#service-error-handling}
 
 Une erreur levée pendant un hook de service sera journalisée tandis que le runner continue. Si un hook de votre service est critique pour la mise en place ou le démontage du test runner, la `SevereServiceError` exposée par le package `webdriverio` peut être utilisée pour arrêter le runner.
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 Dans les hooks `beforeTest` et `afterTest`, une `SevereServiceError` fait échouer le test en cours plutôt que le runner, qui continue avec le test suivant. Cela s'applique aux tests Mocha et Jasmine exécutés dans Node.js ; avec le [browser runner](./Runner.md#browser-runner), l'erreur est uniquement journalisée.
 
-## Importer un service depuis un module
+## Importer un service depuis un module {#import-service-from-module}
 
 La seule chose à faire maintenant pour utiliser ce service est de l'assigner à la propriété `services`.
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## Publier un service sur NPM
+## Publier un service sur NPM {#publish-service-on-npm}
 
 Pour faciliter l'utilisation et la découverte des services par la communauté WebdriverIO, veuillez suivre ces recommandations :
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### Ajouter un service publié au CLI WDIO et à la documentation
+### Ajouter un service publié au CLI WDIO et à la documentation {#add-published-service-to-wdio-cli-and-docs}
 
 Nous apprécions vraiment chaque nouveau plugin qui pourrait aider d'autres personnes à exécuter de meilleurs tests ! Si vous avez créé un tel plugin, pensez à l'ajouter à notre CLI et à notre documentation pour qu'il soit plus facile à trouver.
 

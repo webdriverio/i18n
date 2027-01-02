@@ -23,7 +23,7 @@ description: "Емулюйте геолокацію, медіафункції, u
 
 `emulate` повертає функцію, яка очищує відповідну область. [`browser.restore()`](/docs/api/browser/restore) очищує всі активні області або ті, які ви перелічите.
 
-## Геолокація
+## Геолокація {#geolocation}
 
 Змініть геолокацію браузера на певну місцевість, наприклад:
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Колірна схема та інші медіафункції
+## Колірна схема та інші медіафункції {#color-scheme-and-other-media-features}
 
 Змініть медіафункцію `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` — це інша команда. Вона встановлює тему примусових кольорів (`'light'` або `'dark'`), а не медіафункцію `forced-colors`. Ця медіафункція залишається в `media` як `forcedColors: 'none' | 'active'`.
 
-## User Agent
+## User Agent {#user-agent}
 
 Змініть user agent браузера так:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Це перевизначення user agent самого браузера. Це не змінена властивість `navigator.userAgent`. Виробники браузерів поступово відмовляються від User Agent.
 
-## Стан підключення до мережі
+## Стан підключення до мережі {#online-state}
 
 Переведіть контекст перегляду в офлайн-режим:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` надсилає `emulation.setNetworkConditions` із `{ type: 'offline' }`. Fetch, WebSocket і WebTransport завершуються помилкою, а [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) відповідно змінюється. `true`, а також відновлення області, очищує цю умову. Пропускна здатність і затримка залишаються за [`throttleNetwork`](/docs/api/browser/throttleNetwork). Мережеві умови BiDi підтримують лише офлайн-режим.
 
-## Локаль, часовий пояс і сенсорне введення
+## Локаль, часовий пояс і сенсорне введення {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` — це тег BCP 47. `timezone` — це назва IANA або зміщення, наприклад `+02:00`. `touch` — це `maxTouchPoints`, і значення має бути цілим числом `>= 1`. Відновлення `touch` очищує перевизначення. Встановити `0` неможливо.
 
-## Екран, орієнтація та макет
+## Екран, орієнтація та макет {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` приймає лише `true`. Значення за специфікацією — `true | null`, тому `false` не існує. Відновлення очищує його. `textLayout` приймає лише `'mobile'`. `scripting` можна лише вимкнути. Специфікація не дозволяє примусово ввімкнути виконання скриптів. `scrollbar` має значення `'classic'` або `'overlay'`.
 
-## Годинник
+## Годинник {#clock}
 
 Ви можете змінювати системний годинник браузера за допомогою команди [`emulate`](/docs/emulation). Вона перевизначає нативні глобальні функції, пов'язані з часом, дозволяючи керувати ними синхронно через `clock.tick()` або отриманий об'єкт годинника. Це включає керування:
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 Годинник починається з епохи unix (мітка часу 0). Це означає, що коли ви створюєте новий Date у вашому застосунку, він матиме час 1 січня 1970 року, якщо ви не передасте жодних інших параметрів команді `emulate`.
 
-##### Приклад
+##### Приклад {#example}
 
 Під час виклику `browser.emulate('clock', { ... })` глобальні функції негайно перезаписуються для поточної сторінки, а також для всіх наступних сторінок, наприклад:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Пристрій
+## Пристрій {#device}
 
 Команда `emulate` також підтримує емуляцію певного мобільного або настільного пристрою. Її в жодному разі не слід використовувати для мобільного тестування, оскільки рушії настільних браузерів відрізняються від мобільних. Її слід використовувати лише тоді, коли ваш застосунок має специфічну поведінку для менших розмірів viewport.
 

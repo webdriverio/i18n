@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 `wdio.conf.ts`-இன் ஒவ்வொரு விருப்பத்திற்கும் [Configuration File](/docs/configurationfile)-ஐப் பார்க்கவும்.
 
-## கட்டளைகள்
+## கட்டளைகள் {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 ஒவ்வொரு கட்டளையும் `--help` மூலம் அதன் சொந்த விருப்பங்களைக் காட்டுகிறது, எ.கா. `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 `config` கட்டளை கட்டமைப்பு வழிகாட்டியை இயக்கி, உங்கள் பதில்களின் அடிப்படையில் ஒரு `wdio.conf.ts` (அல்லது `wdio.conf.js`) கோப்பை உருவாக்குகிறது.
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 `npx wdio config --help` வழிகாட்டி flags-ஐயும் அவை ஏற்கும் மதிப்புகளையும் பட்டியலிடுகிறது. உங்கள் அமைப்பிற்கு வழிகாட்டி கேட்காத கேள்விக்கான flag பிழையாகும், அது வழங்காத மதிப்பும் பிழையாகும். எடுத்துக்காட்டுகளுக்கு [Answer the wizard with flags](/docs/gettingstarted#answer-the-wizard-with-flags)-ஐப் பார்க்கவும்.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > இது உங்கள் கட்டமைப்பை இயக்குவதற்கான இயல்புநிலை கட்டளை.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` உங்கள் கட்டமைப்பின் [`tsConfigPath`](/docs/configurationfile) அமைப்பை மேலெழுதுகிறது. WebdriverIO உங்கள் specs-ஐ `tsx` மூலம் எவ்வாறு compile செய்கிறது என்பதற்கு [TypeScript](/docs/typescript)-ஐப் பார்க்கவும்.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 `install` கட்டளை ஏற்கனவே உள்ள திட்டத்தில் ஒரு reporter, service, framework, plugin அல்லது runner-ஐச் சேர்க்கிறது. அது தொகுப்பை நிறுவி, உங்கள் `package.json`-இல் சேர்த்து, உங்கள் கட்டமைப்புக் கோப்பைப் புதுப்பிக்கிறது.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` ஆதரிக்கப்படும் ஒவ்வொரு தொகுப்பையும் அதன் npm பெயருடன் காட்டுகிறது.
 
-#### ஆதரிக்கப்படும் services பட்டியல்
+#### ஆதரிக்கப்படும் services பட்டியல் {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### ஆதரிக்கப்படும் reporters பட்டியல்
+#### ஆதரிக்கப்படும் reporters பட்டியல் {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### ஆதரிக்கப்படும் frameworks பட்டியல்
+#### ஆதரிக்கப்படும் frameworks பட்டியல் {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### ஆதரிக்கப்படும் plugins மற்றும் runners பட்டியல்
+#### ஆதரிக்கப்படும் plugins மற்றும் runners பட்டியல் {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 `repl` கட்டளை ஒரு WebDriver session-ஐத் தொடங்கி, WebdriverIO கட்டளைகளை இயக்கக்கூடிய ஊடாடும் prompt-ஐத் திறக்கிறது. spec எழுதாமலேயே selectors மற்றும் கட்டளைகளை முயற்சிக்க இதைப் பயன்படுத்தவும். மேலும் அறிய [REPL interface](/docs/repl)-ஐப் பார்க்கவும்.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 `session` கட்டளை ஒரு உலாவி, mobile app அல்லது desktop app-ஐ shell-இலிருந்து, ஒவ்வொரு அழைப்புக்கும் ஒரு கட்டளையாக இயக்குகிறது. இது coding agents-க்காக உருவாக்கப்பட்டது: அவை ஒரு session-ஐத் திறந்து, snapshots எடுத்து, click செய்து type செய்து, தாங்கள் செய்ததை ஒரு டெஸ்டாக export செய்கின்றன. பணிப்பாய்வுக்கு [wdio session](/docs/session)-ஐயும், ஒவ்வொரு action-க்கும் [wdio session commands](/docs/session-commands)-ஐயும் பார்க்கவும்.
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [Configuration File](/docs/configurationfile): `wdio.conf.ts`-இன் ஒவ்வொரு விருப்பமும்
 - [Getting Started](/docs/gettingstarted): வழிகாட்டி மூலம் ஒரு திட்டத்தை அமைக்கவும்

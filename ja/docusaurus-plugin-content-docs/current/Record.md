@@ -6,13 +6,13 @@ description: "Chrome DevTools Recorder でユーザーフローを記録し、We
 
 Chrome DevTools には _Recorder_ パネルがあり、Chrome 内で自動化されたステップを記録して再生することができます。これらのステップは[拡張機能を使って WebdriverIO テストにエクスポート](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en)できるため、テストの作成が非常に簡単になります。
 
-## Chrome DevTools Recorder とは
+## Chrome DevTools Recorder とは {#what-is-chrome-devtools-recorder}
 
 [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) は、ブラウザ上で直接テストアクションを記録・再生し、それらを JSON としてエクスポート（または e2e テストとしてエクスポート）できるほか、テストのパフォーマンスを測定することもできるツールです。
 
 このツールは使い方がシンプルで、ブラウザに組み込まれているため、コンテキストを切り替えたりサードパーティ製ツールを扱ったりする必要がないという利便性があります。
 
-## Chrome DevTools Recorder でテストを記録する方法
+## Chrome DevTools Recorder でテストを記録する方法 {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 最新の Chrome をお使いであれば、Recorder はすでにインストールされており、すぐに利用できます。任意のウェブサイトを開いて右クリックし、_「検証」_ を選択してください。DevTools 内で `CMD/Control` + `Shift` + `p` を押し、_「Show Recorder」_ と入力すると Recorder を開くことができます。
 
@@ -31,7 +31,7 @@ _「Export as a WebdriverIO Test Script」_ オプションは、[WebdriverIO Ch
 
 以上です！
 
-## 記録のエクスポート
+## 記録のエクスポート {#export-recording}
 
 フローを WebdriverIO テストスクリプトとしてエクスポートすると、テストスイートにコピー＆ペーストできるスクリプトがダウンロードされます。例えば、上記の記録は次のようになります：
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 いくつかのロケーターを見直し、必要に応じてより堅牢な[セレクタータイプ](/docs/selectors)に置き換えてください。また、フローを JSON ファイルとしてエクスポートし、[`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) パッケージを使用して実際のテストスクリプトに変換することもできます。
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 このフローを使用すると、アプリケーションのテストを簡単に作成できます。Chrome DevTools Recorder には、次のようなさまざまな追加機能があります：
 

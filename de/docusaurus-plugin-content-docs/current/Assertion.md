@@ -28,11 +28,11 @@ Mit dem Jasmine-Framework kombiniert `expect` die Matcher von Jasmine mit den We
 
 :::
 
-## Soft Assertions
+## Soft Assertions {#soft-assertions}
 
 WebdriverIO enthält standardmäßig Soft Assertions aus `expect-webdriverio` (seit 5.2.0). Soft Assertions ermöglichen es Ihren Tests, die Ausführung fortzusetzen, auch wenn eine Assertion fehlschlägt. Alle Fehler werden gesammelt und am Ende des Tests gemeldet.
 
-### Verwendung
+### Verwendung {#usage}
 
 ```js
 // These won't throw immediately if they fail
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Migration von Chai
+## Migration von Chai {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) und [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) können nebeneinander existieren, und mit einigen kleinen Anpassungen lässt sich ein reibungsloser Übergang zu expect-webdriverio erreichen. Wenn Sie auf WebdriverIO v6 aktualisiert haben, haben Sie standardmäßig sofort Zugriff auf alle Assertions von `expect-webdriverio`. Das bedeutet, dass Sie überall, wo Sie global `expect` verwenden, eine `expect-webdriverio`-Assertion aufrufen. Es sei denn, Sie haben [`injectGlobals`](/docs/configuration#injectglobals) auf `false` gesetzt oder das globale `expect` explizit überschrieben, um Chai zu verwenden. In diesem Fall hätten Sie keinen Zugriff auf die expect-webdriverio-Assertions, ohne das expect-webdriverio-Paket dort, wo Sie es benötigen, explizit zu importieren.
 
 Diese Anleitung zeigt Beispiele, wie Sie von Chai migrieren, wenn es lokal überschrieben wurde, und wie Sie von Chai migrieren, wenn es global überschrieben wurde.
 
-### Lokal
+### Lokal {#local}
 
 Angenommen, Chai wurde explizit in einer Datei importiert, z. B.:
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### Global
+### Global {#global}
 
 Angenommen, `expect` wurde global überschrieben, um Chai zu verwenden. Um expect-webdriverio-Assertions zu verwenden, müssen wir im „before“-Hook global eine Variable setzen, z. B.:
 

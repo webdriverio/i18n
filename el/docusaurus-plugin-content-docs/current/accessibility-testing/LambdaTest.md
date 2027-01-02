@@ -8,7 +8,7 @@ description: "Ενεργοποιήστε τον έλεγχο προσβασιμ�
 
 Μπορείτε εύκολα να ενσωματώσετε ελέγχους προσβασιμότητας στις σουίτες δοκιμών WebdriverIO σας χρησιμοποιώντας το [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
 
-## Πλεονεκτήματα του Ελέγχου Προσβασιμότητας TestMu AI
+## Πλεονεκτήματα του Ελέγχου Προσβασιμότητας TestMu AI {#advantages-of-testmu-ai-accessibility-testing}
 
 Ο Έλεγχος Προσβασιμότητας TestMu AI σάς βοηθά να εντοπίσετε και να διορθώσετε ζητήματα προσβασιμότητας στις web εφαρμογές σας. Τα βασικά πλεονεκτήματα είναι τα εξής:
 
@@ -19,7 +19,7 @@ description: "Ενεργοποιήστε τον έλεγχο προσβασιμ�
 * Υποστήριξη για πολλαπλά πρότυπα WCAG (WCAG 2.0, WCAG 2.1, WCAG 2.2).
 * Πληροφορίες προσβασιμότητας σε πραγματικό χρόνο στο dashboard του TestMu AI.
 
-## Ξεκινήστε με τον Έλεγχο Προσβασιμότητας TestMu AI
+## Ξεκινήστε με τον Έλεγχο Προσβασιμότητας TestMu AI {#get-started-with-testmu-ai-accessibility-testing}
 
 Ακολουθήστε αυτά τα βήματα για να ενσωματώσετε τις σουίτες δοκιμών WebdriverIO σας με τον Έλεγχο Προσβασιμότητας του TestMu AI:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## Επιλογές Ρύθμισης
+## Επιλογές Ρύθμισης {#configuration-options}
 
 Το αντικείμενο `accessibilityOptions` υποστηρίζει τις ακόλουθες παραμέτρους:
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**: Συμπερίληψη ζητημάτων που χρειάζονται χειροκίνητο έλεγχο (προεπιλογή: `true`)
 
-## Προβολή Αναφορών Προσβασιμότητας
+## Προβολή Αναφορών Προσβασιμότητας {#viewing-accessibility-reports}
 
 Μετά την ολοκλήρωση των δοκιμών σας, μπορείτε να δείτε λεπτομερείς αναφορές προσβασιμότητας στο [TestMu AI Dashboard](https://automation.lambdatest.com/):
 

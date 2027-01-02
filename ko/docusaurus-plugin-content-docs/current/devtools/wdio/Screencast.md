@@ -8,11 +8,11 @@ description: "DevTools 스크린캐스트로 브라우저 세션을 .webm 동영
 
 세 가지 어댑터 **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)**, **[Nightwatch.js](/docs/devtools/nightwatch#screencast)** 모두에서 사용할 수 있습니다. 캡처 모드는 프레임워크마다 다릅니다(가능한 경우 CDP 푸시, 그렇지 않으면 폴링 - 아래 [브라우저 지원](#browser-support) 참조).
 
-## 데모
+## 데모 {#demo}
 
 ![Screencast Demo](/img/devtools/screencast.gif)
 
-## 설정
+## 설정 {#setup}
 
 스크린캐스트 인코딩에는 `PATH`에 **ffmpeg** 바이너리가 있어야 합니다. `fluent-ffmpeg` 래퍼는 어댑터와 함께 설치되므로 따로 추가할 것은 없습니다:
 
@@ -24,7 +24,7 @@ sudo apt install ffmpeg    # Ubuntu/Debian
 
 ffmpeg가 없어도 레코더는 계속 실행되지만, 인코딩 단계에서 경고를 기록하고 파일을 생성하지 않습니다.
 
-## 구성
+## 구성 {#configuration}
 
 ```ts
 services: [
@@ -43,7 +43,7 @@ services: [
 ]
 ```
 
-## 옵션
+## 옵션 {#options}
 
 | 옵션 | 타입 | 기본값 | 설명 |
 |---|---|---|---|
@@ -55,7 +55,7 @@ services: [
 | `pollIntervalMs` | `number` | `200` | Chrome 이외 브라우저(폴링 모드)의 스크린샷 간격(밀리초). 값이 낮을수록 동영상이 부드러워지지만 테스트 실행 중 WebDriver 왕복 요청이 늘어납니다 |
 | `maxBufferFrames` | `number` | `2000` | 메모리에 보관되는 프레임 수의 상한. 이를 초과하면 첫 프레임과 마지막 프레임은 유지한 채 버퍼를 제자리에서 솎아냅니다 |
 
-## 브라우저 지원
+## 브라우저 지원 {#browser-support}
 
 자동 모드 선택을 통해 모든 주요 브라우저에서 녹화가 동작합니다:
 
@@ -66,14 +66,14 @@ services: [
 
 모드 전환을 위해 구성을 변경할 필요가 없습니다. 서비스가 브라우저 기능을 자동으로 감지하고 어떤 모드가 활성화되었는지 로그로 남깁니다.
 
-## 동작
+## 동작 {#behaviour}
 
 - 녹화는 브라우저 세션이 열릴 때 시작되고 닫힐 때 중지됩니다.
 - 첫 URL 탐색 전에 캡처된 앞부분의 빈 프레임은 자동으로 잘려나가므로, 동영상은 첫 번째 의미 있는 페이지 동작부터 시작됩니다.
 - 실행 도중 `browser.reloadSession()`이 호출되면, 서비스는 현재 녹화를 마무리하고 새 세션을 위한 새 녹화를 시작합니다. 각 세션은 자체 `.webm` 파일을 생성합니다.
 - 녹화가 여러 개 있는 경우, DevTools UI에 녹화 간 전환을 위한 **Recording N** 드롭다운이 표시됩니다.
 
-### 출력 파일 저장 위치
+### 출력 파일 저장 위치 {#where-output-files-land}
 
 모든 어댑터는 `test-results/` 폴더에 파일을 기록하지만, 이 폴더가 위치하는 기본 디렉터리는 다릅니다. 어댑터들이 하나의 리졸버를 공유하지만 서로 다른 입력을 전달하기 때문입니다:
 
@@ -85,7 +85,7 @@ services: [
 
 Selenium/Nightwatch 경로에서는 심볼릭 링크된 워크스페이스가 의존성 폴더에 동영상을 쏟아내지 않도록 `node_modules/` 아래의 디렉터리를 건너뛰며, 쓰기 권한이 없는 디렉터리는 다음 후보로 넘어갑니다.
 
-## 출력 파일
+## 출력 파일 {#output-files}
 
 라이브 모드는 캡처된 데이터를 WebSocket을 통해 대시보드로 스트리밍하며 **디스크에 트레이스 파일을 기록하지 않습니다** — 휴대 가능한 아티팩트가 필요하다면 [트레이스 모드](/docs/devtools/wdio/trace-mode)(`trace.zip`)를 사용하세요. 라이브 모드가 기록하는 유일한 파일은 스크린캐스트 동영상이며, 이마저도 `screencast.enabled: true`일 때만 기록됩니다. 파일 이름은 어댑터마다 다릅니다(접두사에 프레임워크 이름이 포함됨):
 

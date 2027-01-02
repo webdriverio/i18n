@@ -6,7 +6,7 @@ description: "Налаштуйте браузерний раннер WebdriverIO
 
 [Preact](https://preactjs.com/) — це швидка альтернатива React розміром 3 кБ із тим самим сучасним API. Ви можете тестувати компоненти Preact безпосередньо в реальному браузері за допомогою WebdriverIO та його [браузерного раннера](/docs/runner#browser-runner).
 
-## Налаштування
+## Налаштування {#setup}
 
 Щоб налаштувати WebdriverIO у вашому проєкті Preact, дотримуйтесь [інструкцій](/docs/component-testing#set-up) у нашій документації з тестування компонентів. Обов'язково виберіть `preact` як пресет у параметрах раннера, наприклад:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## Написання тестів
+## Написання тестів {#writing-tests}
 
 Припустимо, у вас є такий компонент Preact:
 

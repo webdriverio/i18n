@@ -14,7 +14,7 @@ Questa è la documentazione per WebdriverIO __v10__. Usi ancora la v9? Consulta 
 Indirizzalo a [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) oppure collega il server MCP della documentazione all'indirizzo `https://webdriver.io/mcp`. Vedi [WebdriverIO per i Coding Agent](/docs/ai-agents).
 :::
 
-## Avviare una configurazione di WebdriverIO
+## Avviare una configurazione di WebdriverIO {#initiate-a-webdriverio-setup}
 
 Il [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) aggiunge una configurazione completa di WebdriverIO a un progetto esistente o nuovo. Nella directory principale di un progetto esistente, esegui:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Rispondere alla procedura guidata con i flag
+### Rispondere alla procedura guidata con i flag {#answer-the-wizard-with-flags}
 
 Ogni domanda della procedura guidata ha un flag da riga di comando. Un flag risponde alla relativa domanda e la procedura guidata chiede solo le restanti. Insieme a `--yes`, la procedura guidata usa i valori predefiniti per le restanti e non chiede mai nulla, che è ciò di cui ha bisogno un coding agent o un job di CI:
 
@@ -189,7 +189,7 @@ La procedura guidata verifica ogni flag rispetto alla tua configurazione. Un val
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## Installare la CLI manualmente
+## Installare la CLI manualmente {#install-cli-manually}
 
 Puoi anche aggiungere manualmente il pacchetto CLI al tuo progetto tramite:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Eseguire i test
+## Eseguire i test {#run-test}
 
 Puoi avviare la tua suite di test usando il comando `run` e indicando la configurazione di WebdriverIO che hai appena creato:
 
@@ -229,7 +229,7 @@ oppure definire delle suite nel tuo file di configurazione ed eseguire solo i fi
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## Eseguire in uno script
+## Eseguire in uno script {#run-in-a-script}
 
 Se desideri usare WebdriverIO come motore di automazione in [Modalità Standalone](/docs/setuptypes#standalone-mode) all'interno di uno script Node.JS, puoi anche installare direttamente WebdriverIO e usarlo come pacchetto, ad es. per generare uno screenshot di un sito web:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Nota:__ tutti i comandi di WebdriverIO sono asincroni e devono essere gestiti correttamente usando [`async/await`](https://javascript.info/async-await).
 
-## Registrare i test
+## Registrare i test {#record-tests}
 
 WebdriverIO fornisce strumenti che ti aiutano a iniziare registrando le tue azioni di test sullo schermo e generando automaticamente script di test WebdriverIO. Consulta [Registrare i test con Chrome DevTools Recorder](/docs/record) per maggiori informazioni.
 
-## Requisiti di sistema
+## Requisiti di sistema {#system-requirements}
 
 Devi avere [Node.js](http://nodejs.org) installato.
 
@@ -252,7 +252,7 @@ Devi avere [Node.js](http://nodejs.org) installato.
 
 Se Node non è attualmente installato sul tuo sistema, ti consigliamo di utilizzare uno strumento come [NVM](https://github.com/creationix/nvm) o [Volta](https://volta.sh/) per aiutarti a gestire più versioni attive di Node.js. NVM è una scelta popolare, mentre anche Volta è una buona alternativa.
 
-## Guarda l'introduzione
+## Guarda l'introduzione {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ Se Node non è attualmente installato sul tuo sistema, ti consigliamo di utilizz
 
 Altri video sono disponibili sul [canale YouTube ufficiale](https://youtube.com/@webdriverio).
 
-## Prossimi passi
+## Prossimi passi {#next-steps}
 
 - Scegli la tua piattaforma: [Browser Web](/docs/platforms/web), [App Mobile](/docs/platforms/mobile), [App Desktop](/docs/platforms/desktop) o [Estensioni ed Editor](/docs/platforms/apps-and-extensions)
 - Impara a [selezionare gli elementi](/docs/selectors) e a scrivere [asserzioni](/docs/assertion)

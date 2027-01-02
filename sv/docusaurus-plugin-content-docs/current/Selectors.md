@@ -47,7 +47,7 @@ Detta är samma beteende som [Playwright-locators](https://playwright.dev/docs/l
 
 Regeln gäller för varje steg i en [kedja](#chain-selectors) och för varje selektortyp som `$` accepterar – strängselektorer (inklusive sådana som tränger igenom shadow DOM), [JS-funktioner](#js-function), [mobilselektorer](#mobile-selectors) och referenser till [anpassade strategier](#custom-selector-strategies).
 
-### Vad som inte påverkas
+### Vad som inte påverkas {#what-is-not-affected}
 
 - `$$` returnerar fortfarande noll eller flera element, som en [`ElementArray`](/docs/api/browser/$$). Vänta in listan (eller dess `.length`) med await innan du läser antalet eller använder `for...of`. `for await` fungerar direkt på listan.
 - De särskilda hjälpkommandona `custom$`, `shadow$` och `react$` är inte strikta – de returnerar fortfarande sin första träff, liksom deras `$$`-motsvarigheter.
@@ -60,7 +60,7 @@ Se [migreringsguiden för v10](/docs/v10-migration) för hur du granskar din tes
 
 :::
 
-## CSS-sökselektor
+## CSS-sökselektor {#css-query-selector}
 
 Om inget annat anges söker WebdriverIO efter element med hjälp av [CSS-selektor](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)-mönstret, t.ex.:
 
@@ -68,7 +68,7 @@ Om inget annat anges söker WebdriverIO efter element med hjälp av [CSS-selekto
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## Länktext
+## Länktext {#link-text}
 
 För att hämta ett ankarelement med en specifik text, sök efter texten med ett likhetstecken (`=`) först.
 
@@ -84,7 +84,7 @@ Du kan söka efter detta element genom att anropa:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## Partiell länktext
+## Partiell länktext {#partial-link-text}
 
 För att hitta ett ankarelement vars synliga text delvis matchar ditt sökvärde,
 sök efter det med `*=` framför söksträngen (t.ex. `*=driver`).
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // fungerar inte!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## Element med viss text
+## Element med viss text {#element-with-certain-text}
 
 Samma teknik kan även tillämpas på element. Dessutom går det att göra en skiftlägesokänslig matchning med `.=` eller `.*=` i sökningen.
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // fungerar inte!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## Taggnamn
+## Taggnamn {#tag-name}
 
 För att söka efter ett element med ett specifikt taggnamn, använd `<tag>` eller `<tag />`.
 
@@ -159,7 +159,7 @@ Du kan söka efter detta element genom att anropa:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## Name-attribut
+## Name-attribut {#name-attribute}
 
 För att söka efter element med ett specifikt name-attribut, använd en CSS-selektor som `[name="some-name"]`. I en mobilsession skickas samma kortform med Appiums locator-strategi `name`:
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __Obs:__ Locator-strategin `name` är en Appium-locator. Desktopsessioner behåller `[name="some-name"]` på CSS-strategin.
 
-## xPath
+## xPath {#xpath}
 
 Det går också att söka efter element via en specifik [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath).
 
@@ -195,7 +195,7 @@ Du kan också använda xPath för att förflytta dig uppåt och nedåt i DOM-tr�
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## Selektor för tillgängligt namn
+## Selektor för tillgängligt namn {#accessibility-name-selector}
 
 Sök efter element utifrån deras tillgängliga namn. Det tillgängliga namnet är det som läses upp av en skärmläsare när elementet får fokus. Värdet på det tillgängliga namnet kan vara både visuellt innehåll eller dolda textalternativ.
 
@@ -207,7 +207,7 @@ Du kan läsa mer om denna selektor i vårt [blogginlägg om releasen](/blog/2022
 
 :::
 
-### Hämta via `aria-label`
+### Hämta via `aria-label` {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### Hämta via `aria-labelledby`
+### Hämta via `aria-labelledby` {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### Hämta via innehåll
+### Hämta via innehåll {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### Hämta via titel
+### Hämta via titel {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### Hämta via egenskapen `alt`
+### Hämta via egenskapen `alt` {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -284,7 +284,7 @@ I en [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/)-session skickar Web
 
 I en WebDriver Classic-session, och när en webbläsare inte stöder roll-locatorn, beräknar WebdriverIO roll och tillgängligt namn på sidan med [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api), den implementation som Testing Library använder. Ett textfält utan etikett får sitt namn från sin `placeholder`, precis som i webbläsare. Rollselektorn är inte tillgänglig i en nativ mobilappkontext. Använd ett [accessibility id](#accessibility-id) där.
 
-## ARIA – Role-attribut
+## ARIA – Role-attribut {#aria---role-attribute}
 
 För att söka efter element baserat på [ARIA-roller](https://www.w3.org/TR/html-aria/#docconformance) kan du direkt ange elementets roll, som `[role=button]`, som selektorparameter. Denna selektor approximerar rollen utifrån elementets namn och attribut. Föredra [rollselektorn](#role-selector), som använder den roll som webbläsaren beräknar och även kan matcha det tillgängliga namnet:
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## ID-attribut
+## ID-attribut {#id-attribute}
 
 Locator-strategin "id" stöds inte i WebDriver-protokollet. Man bör i stället använda CSS- eller xPath-selektorstrategier för att hitta element via ID.
 
@@ -330,7 +330,7 @@ Du kan söka efter syskonelementet till `#elem` så här:
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## Djupa selektorer
+## Djupa selektorer {#deep-selectors}
 
 :::warning
 
@@ -358,7 +358,7 @@ Vid hybrid mobiltestning är det viktigt att automationsservern befinner sig i r
 
 Vid nativ mobiltestning växlar man inte mellan kontexter, eftersom man måste använda mobilstrategier och använda den underliggande automationstekniken för enheten direkt. Detta är särskilt användbart när ett test behöver finkornig kontroll över hur element hittas.
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 Androids UI Automator-ramverk erbjuder ett antal sätt att hitta element. Du kan använda [UI Automator API](https://developer.android.com/tools/testing-support-library/index.html#uia-apis), i synnerhet [klassen UiSelector](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector), för att lokalisera element. I Appium skickar du Java-koden som en sträng till servern, som kör den i applikationens miljö och returnerar elementet eller elementen.
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher och ViewMatcher (endast Espresso)
+### Android DataMatcher och ViewMatcher (endast Espresso) {#android-datamatcher-and-viewmatcher-espresso-only}
 
 Androids DataMatcher-strategi erbjuder ett sätt att hitta element via [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (endast Espresso)
+### Android View Tag (endast Espresso) {#android-view-tag-espresso-only}
 
 View tag-strategin erbjuder ett smidigt sätt att hitta element via deras [tagg](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29).
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 Vid automatisering av en iOS-applikation kan Apples [UI Automation-ramverk](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html) användas för att hitta element.
 
@@ -414,7 +414,7 @@ await button.click()
 
 Du kan också använda predikatsökning inom iOS UI Automation i Appium för att förfina elementvalet ytterligare. Se [här](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) för detaljer.
 
-### iOS XCUITest predikatsträngar och klasskedjor
+### iOS XCUITest predikatsträngar och klasskedjor {#ios-xcuitest-predicate-strings-and-class-chains}
 
 Med iOS 10 och senare (med drivrutinen `XCUITest`) kan du använda [predikatsträngar](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules):
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### Android UiAutomator2 predikatsträngar och klasskedjor
+### Android UiAutomator2 predikatsträngar och klasskedjor {#android-uiautomator2-predicate-strings-and-class-chains}
 
 Med `appium-uiautomator2-driver` 10.2.0 och senare kan du använda locator-strategin `-android predicate string`:
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### Klassnamn
+### Klassnamn {#class-name}
 
 Strategin `class name` är en `string` som representerar ett UI-element i den aktuella vyn.
 
@@ -516,7 +516,7 @@ Med kedjade selektorer är det mycket enklare. Smalna helt enkelt av det önskad
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### Appium bildselektor
+### Appium bildselektor {#appium-image-selector}
 
 Med locator-strategin `-image` är det möjligt att skicka en bildfil till Appium som representerar ett element du vill komma åt.
 
@@ -538,7 +538,7 @@ den angivna bildselektorn kan ha tagits från den ursprungliga skärmdumpen.
 Du kan åtgärda detta genom att uppdatera inställningarna för Appium-servern, se [Appium-dokumentationen](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)
 för inställningarna och [denna kommentar](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579) för en detaljerad förklaring.
 
-## React-selektorer
+## React-selektorer {#react-selectors}
 
 WebdriverIO erbjuder ett sätt att välja React-komponenter baserat på komponentnamnet. För detta kan du välja mellan två kommandon: `react$` och `react$$`.
 
@@ -548,7 +548,7 @@ Dessa kommandon låter dig välja komponenter från [Reacts VirtualDOM](https://
 
 Kommandona fungerar med React 16 till 19, för en app som startar med `createRoot` eller med `ReactDOM.render`. De läser komponenterna i den aktuella renderingen, så de hittar även komponenter som lagts till genom en tillståndsändring. Om React ännu inte har renderat någon root på sidan väntar de i upp till 5 sekunder på den.
 
-#### Grundläggande exempel
+#### Grundläggande exempel {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 Nu när du har WebdriverIO-elementet lagrat i variabeln `myCmp` kan du köra elementkommandon mot det.
 
-#### Filtrera komponenter
+#### Filtrera komponenter {#filtering-components}
 
 Du kan filtrera ditt urval utifrån komponentens props och/eller state. För att göra det, skicka `props` och/eller `state` i kommandots andra argument.
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 Ett filter matchar när var och en av dess nycklar som komponenten också har matchar. En nyckel som komponenten inte har ignoreras. Ett nästlat objekt matchar på samma sätt, och en array matchar när den har ett värde gemensamt med komponentens array. `null`, `false` och `0` matchar samma värde. För en funktionskomponent med hooks är state detsamma som den första hookens state (`useState` eller `useReducer`): om den första hooken är en annan hook, till exempel `useRef`, matchar inte state-filtret. Med både `props` och `state` måste en komponent matcha båda.
 
-#### Selektorregler
+#### Selektorregler {#selector-rules}
 
 - `*` matchar ett eller flera tecken: `browser.react$$('My*')` hittar `MyComponent` och `MyOtherComponent`.
 - Namn separerade med mellanslag hittar en komponent inuti en annan: `browser.react$$('List Item')` hittar varje `Item` inuti en `List`.
@@ -642,7 +642,7 @@ Kända begränsningar:
 - En komponent som bara renderar text ger en textnod. Med WebDriver Classic kan en textnod inte skickas tillbaka, och kommandot misslyckas med `javascript error: circular reference`.
 - Medan React hydrerar en `Suspense`-gräns på en serverrenderad sida finns komponenterna inuti den ännu inte. Vänta tills sidan har hydrerats färdigt.
 
-#### Hantera `React.Fragment`
+#### Hantera `React.Fragment` {#dealing-with-reactfragment}
 
 När du använder kommandot `react$` för att välja React-[fragment](https://reactjs.org/docs/fragments.html) returnerar WebdriverIO komponentens första barn som komponentens nod. Om du använder `react$$` får du en array som innehåller alla HTML-noder inuti de fragment som matchar selektorn.
 

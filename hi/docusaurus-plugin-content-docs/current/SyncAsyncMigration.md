@@ -6,11 +6,11 @@ description: "WebdriverIO टेस्ट को सिंक्रोनस स
 
 V8 में बदलावों के कारण WebdriverIO टीम ने अप्रैल 2023 तक सिंक्रोनस कमांड एक्ज़ीक्यूशन को डेप्रिकेट करने की [घोषणा](https://webdriver.io/blog/2021/07/28/sync-api-deprecation) की थी। टीम इस बदलाव को यथासंभव आसान बनाने के लिए कड़ी मेहनत कर रही है। इस गाइड में हम बताते हैं कि आप अपने टेस्ट सूट को धीरे-धीरे सिंक से एसिंक में कैसे माइग्रेट कर सकते हैं। उदाहरण प्रोजेक्ट के रूप में हम [Cucumber Boilerplate](https://github.com/webdriverio/cucumber-boilerplate) का उपयोग करते हैं, लेकिन यही तरीका अन्य सभी प्रोजेक्ट्स पर भी लागू होता है।
 
-## JavaScript में Promises
+## JavaScript में Promises {#promises-in-javascript}
 
 WebdriverIO में सिंक्रोनस एक्ज़ीक्यूशन के लोकप्रिय होने का कारण यह है कि यह promises से निपटने की जटिलता को दूर करता है। खासकर यदि आप ऐसी अन्य भाषाओं से आते हैं जहाँ यह अवधारणा इस रूप में मौजूद नहीं है, तो शुरुआत में यह भ्रमित करने वाला हो सकता है। हालाँकि, Promises एसिंक्रोनस कोड से निपटने के लिए एक बहुत ही शक्तिशाली टूल हैं और आज का JavaScript वास्तव में इनसे निपटना आसान बनाता है। यदि आपने कभी Promises के साथ काम नहीं किया है, तो हम इसके लिए [MDN रेफरेंस गाइड](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) देखने की सलाह देते हैं, क्योंकि यहाँ इसे समझाना इस गाइड के दायरे से बाहर होगा।
 
-## एसिंक ट्रांज़िशन
+## एसिंक ट्रांज़िशन {#async-transition}
 
 WebdriverIO टेस्टरनर एक ही टेस्ट सूट के भीतर एसिंक और सिंक दोनों एक्ज़ीक्यूशन को संभाल सकता है। इसका मतलब है कि आप अपनी गति से अपने टेस्ट और PageObjects को चरण-दर-चरण धीरे-धीरे माइग्रेट कर सकते हैं। उदाहरण के लिए, Cucumber Boilerplate ने आपके प्रोजेक्ट में कॉपी करने के लिए [स्टेप डेफ़िनिशन का एक बड़ा सेट](https://github.com/webdriverio/cucumber-boilerplate/tree/main/src/support/action) परिभाषित किया है। हम एक बार में एक स्टेप डेफ़िनिशन या एक फ़ाइल माइग्रेट कर सकते हैं।
 
@@ -38,7 +38,7 @@ export default async (selector: Selector) => {
 
 बस इतना ही। आप सभी रीराइट उदाहरणों के साथ पूरा कमिट यहाँ देख सकते हैं:
 
-#### कमिट्स:
+#### कमिट्स: {#commits}
 
 - _सभी स्टेप डेफ़िनिशन को ट्रांसफ़ॉर्म करें_ [[af6625f]](https://github.com/webdriverio/cucumber-boilerplate/pull/481/commits/af6625fcd01dc087479e84562f237ecf38b3537d)
 
@@ -46,11 +46,11 @@ export default async (selector: Selector) => {
 यह ट्रांज़िशन इस बात से स्वतंत्र है कि आप TypeScript का उपयोग करते हैं या नहीं। यदि आप TypeScript का उपयोग करते हैं, तो बस यह सुनिश्चित करें कि आप अंततः अपनी `tsconfig.json` में `types` प्रॉपर्टी को `webdriverio/sync` से `@wdio/globals/types` में बदल दें। साथ ही यह भी सुनिश्चित करें कि आपका कंपाइल टारगेट कम से कम `ES2018` पर सेट हो।
 :::
 
-## विशेष मामले
+## विशेष मामले {#special-cases}
 
 बेशक हमेशा कुछ विशेष मामले होते हैं जहाँ आपको थोड़ा अधिक ध्यान देने की आवश्यकता होती है।
 
-### ForEach लूप्स
+### ForEach लूप्स {#foreach-loops}
 
 यदि आपके पास `forEach` लूप है, उदाहरण के लिए एलिमेंट्स पर इटरेट करने के लिए, तो आपको यह सुनिश्चित करना होगा कि इटरेटर कॉलबैक को एसिंक तरीके से ठीक से हैंडल किया जाए, उदाहरण के लिए:
 
@@ -111,7 +111,7 @@ for await (const elem of $$('div')) {
 
 `for (const elem of $$('div'))` तब तक एरर देता है जब तक सूची resolve नहीं हो जाती, क्योंकि एक सिंक्रोनस लूप क्वेरी की प्रतीक्षा नहीं कर सकता। ऊपर दिए गए उदाहरण की तरह पहले सूची को await करें, या `for await` का उपयोग करें।
 
-### WebdriverIO असर्शन
+### WebdriverIO असर्शन {#webdriverio-assertions}
 
 यदि आप WebdriverIO असर्शन हेल्पर [`expect-webdriverio`](https://webdriver.io/docs/api/expect-webdriverio) का उपयोग करते हैं, तो हर `expect` कॉल के आगे `await` लगाना सुनिश्चित करें, उदाहरण के लिए:
 
@@ -125,7 +125,7 @@ expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 await expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 ```
 
-### सिंक PageObject मेथड और एसिंक टेस्ट
+### सिंक PageObject मेथड और एसिंक टेस्ट {#sync-pageobject-methods-and-async-tests}
 
 यदि आप अपने टेस्ट सूट में PageObjects को सिंक्रोनस तरीके से लिखते आए हैं, तो आप अब उन्हें एसिंक्रोनस टेस्ट में उपयोग नहीं कर पाएँगे। यदि आपको किसी PageObject मेथड को सिंक और एसिंक दोनों टेस्ट में उपयोग करने की आवश्यकता है, तो हम मेथड को डुप्लिकेट करने और दोनों एनवायरनमेंट के लिए उन्हें उपलब्ध कराने की सलाह देते हैं, उदाहरण के लिए:
 
@@ -160,6 +160,6 @@ browser.call(() => MyPageObject.someMethod())
 
 `call` कमांड यह सुनिश्चित करेगी कि अगली कमांड पर जाने से पहले एसिंक्रोनस `someMethod` resolve हो जाए।
 
-## निष्कर्ष
+## निष्कर्ष {#conclusion}
 
 जैसा कि आप [परिणामी रीराइट PR](https://github.com/webdriverio/cucumber-boilerplate/pull/481/files) में देख सकते हैं, इस रीराइट की जटिलता काफ़ी आसान है। याद रखें कि आप एक बार में एक स्टेप-डेफ़िनिशन को रीराइट कर सकते हैं। WebdriverIO एक ही फ्रेमवर्क में सिंक और एसिंक एक्ज़ीक्यूशन को संभालने में पूरी तरह सक्षम है।

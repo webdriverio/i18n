@@ -6,7 +6,7 @@ description: "使用 svelte 预设为 Svelte 项目配置 WebdriverIO 浏览器�
 
 [Svelte](https://svelte.dev/) 是一种构建用户界面的全新方法。传统框架（如 React 和 Vue）将大部分工作放在浏览器中完成，而 Svelte 则将这些工作转移到构建应用时的编译步骤中。你可以使用 WebdriverIO 及其[浏览器运行器](/docs/runner#browser-runner)直接在真实浏览器中测试 Svelte 组件。
 
-## 设置
+## 设置 {#setup}
 
 要在你的 Svelte 项目中设置 WebdriverIO，请按照我们组件测试文档中的[说明](/docs/component-testing#set-up)进行操作。请确保在运行器选项中选择 `svelte` 作为预设，例如：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
 npx wdio run ./wdio.conf.js
 ```
 
-## 编写测试
+## 编写测试 {#writing-tests}
 
 假设你有以下 Svelte 组件：
 

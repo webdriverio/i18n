@@ -14,7 +14,7 @@ description: "जब सामान्य सेलेक्टर्स का
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### यह कैसे काम करता है
+### यह कैसे काम करता है {#how-does-it-work}
 
 यह सर्विस
 

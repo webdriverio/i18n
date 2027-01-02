@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 ![Screenshot of Delta reporter](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 
 எளிதான வழி `@delta-reporter/wdio-delta-reporter-service` ஐ உங்கள் `package.json` இல் devDependency ஆக வைத்திருப்பது.
@@ -37,7 +37,7 @@ import TabItem from '@theme/TabItem';
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 
 டெல்டா ரிப்போர்ட்டர் WebdriverIO செருகுநிரல் ஒரு [WebdriverIO சேவை](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) மற்றும் [ரிப்போர்ட்டர்](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter) இடையே கலவையாக உள்ளது, எனவே இது கட்டமைப்பு கோப்பில் ஒரு ரிப்போர்ட்டர் மற்றும் சேவையாக அறிவிக்கப்பட வேண்டும்.
@@ -66,7 +66,7 @@ exports.config = {
 ```
 
 
-## ஸ்கிரீன்ஷாட்கள் மற்றும் வீடியோக்களைச் சேர்க்கவும்
+## ஸ்கிரீன்ஷாட்கள் மற்றும் வீடியோக்களைச் சேர்க்கவும் {#add-screenshots-and-videos}
 
 ஸ்கிரீன்ஷாட்கள் wdio கட்டமைப்பு கோப்பில் afterTest ஹூக்கில் `sendFileToTest` கட்டளையைப் பயன்படுத்தி அறிக்கைக்கு இணைக்கப்படலாம். அளவுருக்கள் `type`, `file` மற்றும் `description`:
 - `type`: `img` அல்லது `video` ஆக இருக்கலாம்
@@ -155,7 +155,7 @@ exports.config = {
 }
 ```
 
-## பயன்பாடு
+## பயன்பாடு {#usage}
 
 ஒவ்வொரு சோதனை இயக்கத்திற்கும், டெல்டா செருகுநிரல் DELTA_LAUNCH_ID ஐக் கேட்டுக்கொண்டிருக்கிறது. இரண்டு முக்கிய சந்தர்ப்பங்கள் உள்ளன:
 
@@ -193,7 +193,7 @@ exports.config = {
   }
 ```
 
-## டெல்டா ரிப்போர்ட்டருக்கு கூடுதல் தரவு அனுப்புதல்
+## டெல்டா ரிப்போர்ட்டருக்கு கூடுதல் தரவு அனுப்புதல் {#sending-extra-data-to-delta-reporter}
 
 SmartLinks அம்சத்தைப் பயன்படுத்தி டெல்டா ரிப்போர்ட்டரில் காட்டப்படும் தனிப்பயன் தரவை அனுப்புவது சாத்தியமாகும்.
 

@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 
 _注意_: WebdriverIOバージョン`5.x`と`6.x`を実行しているCucumberフレームワークユーザーは、バージョン`1.6.x`を使用してください。最新のメジャーバージョン`7.x`を使用している場合は、このサービスの最新の`1.7.x`バージョンを使用してください。
 
-## 再実行 vs. リトライ
+## 再実行 vs. リトライ {#re-run-vs-retry}
 
 WebdriverIOに組み込まれているCucumberとMocha/Jasmineの`retry`ロジックは、CucumberとMocha/Jasmineの不安定なステップを処理するのに役立ちます。各フレームワークでのリトライには注意点があります：
 * Cucumber: テストの途中でいくつかのステップが再試行できない可能性を考慮していません。ステップを2回実行すると、残りのシナリオが壊れたり、テストコンテキストでは不可能かもしれません。
@@ -33,7 +33,7 @@ WebdriverIOに組み込まれているCucumberとMocha/Jasmineの`retry`ロジ�
 
 利用可能なオプションを評価する時間を取ることをお勧めします。最も実用的で行動可能なテスト結果を提供するには、ハイブリッドソリューションが最適かもしれません。
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、`package.json`の`devDependencies`に`wdio-rerun-service`を追加することです。
 
@@ -66,7 +66,7 @@ export.config = {
 
 `WebdriverIO`のインストール方法については[こちら](https://webdriver.io/docs/gettingstarted.html)をご覧ください。
 
-## 設定
+## 設定 {#configuration}
 
 以下のオプションを wdio.conf.js ファイルに追加することができます。サービスのオプションを定義するには、以下のようにサービスを`services`リストに追加する必要があります：
 
@@ -84,7 +84,7 @@ export.config = {
 };
 ```
 
-### rerunDataDir
+### rerunDataDir {#rerundatadir}
 実行中にすべての再実行JSONデータが保存されるディレクトリ。
 
 タイプ: `String`
@@ -105,7 +105,7 @@ export.config = {
 }
 ```
 
-### rerunScriptPath
+### rerunScriptPath {#rerunscriptpath}
 再実行Bashスクリプトを書き込むパス。
 
 タイプ: `String`
@@ -126,7 +126,7 @@ export.config = {
 }
 ```
 
-### ignoredTags
+### ignoredTags {#ignoredtags}
 (Cucumberのみ) 除外するCucumberタグのセット。シナリオにタグが含まれている場合、再実行サービスは分析をスキップします。
 
 タイプ: `Array`
@@ -147,7 +147,7 @@ export.config = {
 }
 ```
 
-### commandPrefix
+### commandPrefix {#commandprefix}
 生成される再実行コマンドに追加されるプレフィックス。
 
 タイプ: `String`

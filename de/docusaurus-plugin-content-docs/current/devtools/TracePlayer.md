@@ -8,11 +8,11 @@ Der `show-trace`-Player öffnet jeden im [Trace Mode](/docs/devtools/wdio/trace-
 
 Derselbe Player läuft auch als Webseite unter [trace.webdriver.io](https://trace.webdriver.io), ohne dass etwas installiert werden muss; siehe [Gehosteter Player](#hosted-player).
 
-## Demo
+## Demo {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` — der First-Party-Player
+## `show-trace` — der First-Party-Player {#show-trace--the-first-party-player}
 
 Einen Trace in der DevTools UI öffnen:
 
@@ -34,7 +34,7 @@ Das `show-trace`-Bin wird mit jedem Adapter ausgeliefert (`@wdio/devtools-servic
 
 > Akzeptiert `.zip`-Dateien oder Ordner, die danach durchsucht werden; packen Sie einen `ndjson-directory`-Trace zuerst als Zip oder öffnen Sie ihn in einem anderen kompatiblen Viewer. Dieselben Tastenkürzel funktionieren im Live-Dashboard (`←`/`→` durchlaufen die Befehlsliste, `?` zeigt die Hilfe).
 
-### Einen ganzen Lauf öffnen
+### Einen ganzen Lauf öffnen {#opening-a-whole-run}
 
 Mit [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity) schreibt jeder Test seine eigene `trace.zip`, sodass ein Lauf ein Ordner voller Zips ist. Übergeben Sie `show-trace` den Ordner oder mehrere Zips, und der Player listet jeden Trace neben der Timeline auf: eine Zeile pro Test mit ihrem Ergebnis, zuerst die Fehlschläge und dann in der Ausführungsreihenfolge. Das Auswählen einer Zeile spielt diesen Trace ohne Neuladen ab (`↑`/`↓` wechseln zwischen Zeilen, `Enter` öffnet eine).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - Eine Zip speichert keinen Teststatus, daher wird das Ergebnis aus dem Trace selbst gelesen: **failed**, wenn eine Aktion oder ein Schritt darin fehlgeschlagen ist, **passed**, wenn sie Aktionen enthält und keine fehlgeschlagen ist, **unknown**, wenn sie keine enthält. Eine Assertion, die keine Zeile aufzeichnet (Nightwatchs `expect`-API oder ein `expect`, das eine Spec aus `@jest/globals` importiert, statt das globale von Jest zu verwenden), kann einen Test fehlschlagen lassen, dessen Trace dennoch als bestanden gelesen wird.
 - Eine einzelne Zip öffnet sich genau wie zuvor, ohne Liste.
 
-### Einen von jemand anderem aufgezeichneten Trace öffnen
+### Einen von jemand anderem aufgezeichneten Trace öffnen {#opening-a-trace-someone-else-recorded}
 
 Ein wiedergegebener Trace führt kein Skript aus. Die von einem Trace aufgezeichnete Seite wird in einem Sandbox-Frame gerendert, und ihre Skripte, Inline-Event-Handler, `srcdoc`- und `javascript:`-URLs werden bei jeder Aktualisierung entfernt, in `show-trace` wie im Live-Dashboard, sodass ein Trace von jemand anderem sicher geöffnet werden kann. Ihre Stylesheets und Schriftarten werden aus dem Trace wiedergegeben, sofern er sie gespeichert hat (`traceResources`, standardmäßig aktiviert); ihre Bilder und Stylesheets, die ein Trace nicht gespeichert hat, werden weiterhin von der getesteten Seite geladen.
 
 Einen Trace zu öffnen bedeutet dennoch, eine Aufzeichnung dieses Laufs zu öffnen: Sie enthält alles, was der Lauf angezeigt oder eingegeben hat (siehe [Trace Mode Limitations](/docs/devtools/limitations)).
 
-### Funktionen des Trace Players
+### Funktionen des Trace Players {#trace-player-features}
 
 Über das statische Durchschalten von Frames hinaus rekonstruiert der Player den Lauf und verknüpft ihn:
 
@@ -67,7 +67,7 @@ Einen Trace zu öffnen bedeutet dennoch, eine Aufzeichnung dieses Laufs zu öffn
 - **Dichtes Filmstreifen-Scrubbing** — mit aktiviertem [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) packt die Timeline die dichten Frames für flüssiges Scrubbing statt Sprüngen von einem Frame pro Aktion.
 - **Gespeicherte Stylesheets und Schriftarten**: Die wiedergegebene Seite wird mit den Stylesheets und Schriftarten gerendert, die der Lauf verwendet hat, ausgeliefert aus dem Archiv statt von der getesteten Seite, sodass sie auch nach Änderungen an der Seite, für eine vom Viewer nicht erreichbare Seite und von einer `https`-Seite aus bei Wiedergabe einer `http`-Seite gleich aussieht. Bilder werden weiterhin von der Seite geladen. Die Adapter-Option `traceResources` bestimmt, was ein Trace speichert: `'styles'` (der Standard) speichert Stylesheets und Schriftarten, `'none'` speichert nichts.
 
-## Gehosteter Player
+## Gehosteter Player {#hosted-player}
 
 [trace.webdriver.io](https://trace.webdriver.io) ist derselbe Player als Webseite, um einen Trace ohne Installation zu öffnen. Wählen Sie über die Open-Schaltfläche eine oder mehrere `.zip`-Dateien aus oder ziehen Sie Zips oder einen Ordner davon auf die Seite; mehrere Zips öffnen sich als Lauf, nach Test aufgelistet, wie in `show-trace`. Der Dateidialog eines Browsers wählt entweder Dateien oder Ordner, nie beides, ziehen Sie einen Ordner daher per Drag-and-drop auf die Seite, statt ihn auszuwählen.
 
@@ -76,7 +76,7 @@ Einen Trace zu öffnen bedeutet dennoch, eine Aufzeichnung dieses Laufs zu öffn
 - **Nicht vertrauenswürdige Traces können sicher geöffnet werden.** Ein Trace von jemand anderem führt kein Skript aus: Seine wiedergegebene Seite wird ohne ihre Skripte gerendert, im gehosteten Player wie in `show-trace` und im Live-Dashboard.
 - **Styles stammen aus dem Archiv.** Eine wiedergegebene Seite bezieht ihre Stylesheets und Schriftarten aus dem Trace und lädt ihre Bilder von der getesteten Seite, wie in `show-trace`. Von einer `https`-Seite aus blockiert der Browser `http`-Bilder sowie jedes Stylesheet, das der Trace nicht gespeichert hat, sodass ein mit `traceResources: 'none'` geschriebener Trace einer `http`-Seite im gehosteten Player ohne Styles, in `show-trace` jedoch vollständig gerendert werden kann.
 
-### Einen Trace über eine URL öffnen
+### Einen Trace über eine URL öffnen {#opening-a-trace-from-a-url}
 
 Fügen Sie `?trace=<url>` hinzu, um eine Zip herunterzuladen und zu öffnen, sodass ein CI-Job oder ein Fehlerbericht direkt auf einen Trace verlinken kann:
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 Die heruntergeladene Zip wird dann wie eine ausgewählte Datei im Tab verarbeitet und nirgendwohin gesendet.
 
-## Links
+## Links {#links}
 
 Der Teil der Adresse nach `#` benennt eine Position im Trace, im gehosteten Player wie in `show-trace`:
 
@@ -107,7 +107,7 @@ Der Player schreibt die Adresse um, während Sie Aktionen und Tabs auswählen, o
 
 Beim Öffnen eines Trace bleibt der zuletzt geöffnete untere Tab erhalten, statt zu **Log** zu wechseln; das `tab=` eines Links hat Vorrang. Das Auswählen einer Aktion zeigt dann ihre Details in **Log**.
 
-## Andere Trace-Viewer
+## Andere Trace-Viewer {#other-trace-viewers}
 
 Da das Artefakt ein portables, standardisiertes Trace-Viewer-Dateiformat verwendet, öffnet sich dieselbe `.zip` (oder dasselbe Verzeichnis) auch in kompatiblen **eigenständigen Trace-Viewern** und – da sie dieses Format teilen – im **eingebetteten Trace-Viewer eines Allure-Reports** (Allure ≥ 2.35). Diese rendern:
 - Timeline der Aktionen mit Zeitangaben

@@ -14,7 +14,7 @@ description: "Δοκιμάστε εφαρμογές επιφάνειας εργ�
 - 🔗 δοκιμή deeplinks και protocol handlers
 - 🪵 προώθηση των logs του Rust και του frontend στον reporter δοκιμών του WebdriverIO
 
-## Ξεκινώντας
+## Ξεκινώντας {#getting-started}
 
 Για να ξεκινήσετε ένα νέο έργο WebdriverIO, εκτελέστε:
 
@@ -26,7 +26,7 @@ npm create wdio@latest ./
 
 Ο οδηγός εγκαθιστά αυτόματα τα πακέτα npm και εμφανίζει στο stdout τυχόν απαιτούμενες προσθήκες Cargo, ώστε να τις επικολλήσετε στο `src-tauri/Cargo.toml` σας.
 
-## Χειροκίνητη Εγκατάσταση
+## Χειροκίνητη Εγκατάσταση {#manual-setup}
 
 Αν έχετε ήδη ένα έργο WebdriverIO, εγκαταστήστε την υπηρεσία:
 

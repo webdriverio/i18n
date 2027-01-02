@@ -14,7 +14,7 @@ Ceci est la documentation de WebdriverIO __v10__. Vous utilisez encore la v9 ? C
 Pointez-le vers [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) ou connectez le serveur MCP de la documentation à `https://webdriver.io/mcp`. Consultez [WebdriverIO pour les agents de codage](/docs/ai-agents).
 :::
 
-## Initier une configuration WebdriverIO
+## Initier une configuration WebdriverIO {#initiate-a-webdriverio-setup}
 
 Le [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) ajoute une configuration WebdriverIO complète à un projet existant ou nouveau. Dans le répertoire racine d'un projet existant, exécutez :
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Répondre à l'assistant avec des options
+### Répondre à l'assistant avec des options {#answer-the-wizard-with-flags}
 
 Chaque question de l'assistant possède une option en ligne de commande. Une option répond à sa question et l'assistant ne pose que les autres. Combiné avec `--yes`, l'assistant utilise les valeurs par défaut pour le reste et ne pose jamais de question, ce dont un agent de codage ou une tâche CI a besoin :
 
@@ -189,7 +189,7 @@ L'assistant vérifie chaque option par rapport à votre configuration. Une valeu
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## Installer la CLI manuellement
+## Installer la CLI manuellement {#install-cli-manually}
 
 Vous pouvez également ajouter manuellement le paquet CLI à votre projet via :
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Exécuter les tests
+## Exécuter les tests {#run-test}
 
 Vous pouvez démarrer votre suite de tests en utilisant la commande `run` et en pointant vers la configuration WebdriverIO que vous venez de créer :
 
@@ -229,7 +229,7 @@ ou définir des suites dans votre fichier de configuration et n'exécuter que le
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## Exécuter dans un script
+## Exécuter dans un script {#run-in-a-script}
 
 Si vous souhaitez utiliser WebdriverIO comme moteur d'automatisation en [mode autonome](/docs/setuptypes#standalone-mode) dans un script Node.JS, vous pouvez également installer directement WebdriverIO et l'utiliser comme paquet, par exemple pour générer une capture d'écran d'un site web :
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Remarque :__ toutes les commandes WebdriverIO sont asynchrones et doivent être correctement gérées à l'aide de [`async/await`](https://javascript.info/async-await).
 
-## Enregistrer des tests
+## Enregistrer des tests {#record-tests}
 
 WebdriverIO fournit des outils pour vous aider à démarrer en enregistrant vos actions de test à l'écran et en générant automatiquement des scripts de test WebdriverIO. Consultez [Enregistrer des tests avec Chrome DevTools Recorder](/docs/record) pour plus d'informations.
 
-## Configuration requise
+## Configuration requise {#system-requirements}
 
 Vous devez avoir [Node.js](http://nodejs.org) installé.
 
@@ -252,7 +252,7 @@ Vous devez avoir [Node.js](http://nodejs.org) installé.
 
 Si Node n'est pas encore installé sur votre système, nous vous suggérons d'utiliser un outil tel que [NVM](https://github.com/creationix/nvm) ou [Volta](https://volta.sh/) pour vous aider à gérer plusieurs versions actives de Node.js. NVM est un choix populaire, tandis que Volta est également une bonne alternative.
 
-## Regarder l'introduction
+## Regarder l'introduction {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ Si Node n'est pas encore installé sur votre système, nous vous suggérons d'ut
 
 D'autres vidéos sont disponibles sur la [chaîne YouTube officielle](https://youtube.com/@webdriverio).
 
-## Prochaines étapes
+## Prochaines étapes {#next-steps}
 
 - Choisissez votre plateforme : [Navigateurs web](/docs/platforms/web), [Applications mobiles](/docs/platforms/mobile), [Applications de bureau](/docs/platforms/desktop) ou [Extensions et éditeurs](/docs/platforms/apps-and-extensions)
 - Apprenez à [sélectionner des éléments](/docs/selectors) et à écrire des [assertions](/docs/assertion)

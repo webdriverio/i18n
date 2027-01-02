@@ -12,17 +12,17 @@ description: "テストを実行するブラウザやモバイル環境を選択
 
 :::
 
-## カスタムケイパビリティ
+## カスタムケイパビリティ {#custom-capabilities}
 
 固定で定義されたケイパビリティの数は非常に少ないですが、誰でも自動化ドライバーやリモートインターフェースに固有のカスタムケイパビリティを提供し、受け入れることができます：
 
-### ブラウザ固有のケイパビリティ拡張
+### ブラウザ固有のケイパビリティ拡張 {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: [Chromedriver](https://chromedriver.chromium.org/capabilities)拡張。Chromeでのテストにのみ適用されます
 - `moz:firefoxOptions`: [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)拡張。Firefoxでのテストにのみ適用されます
 - `ms:edgeOptions`: Chromium EdgeのテストにEdgeDriverを使用する際に環境を指定するための[EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options)
 
-### クラウドベンダーのケイパビリティ拡張
+### クラウドベンダーのケイパビリティ拡張 {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ description: "テストを実行するブラウザやモバイル環境を選択
 - `LT:Options`: [TestMu AI（旧LambdaTest）](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - その他多数...
 
-### 自動化エンジンのケイパビリティ拡張
+### 自動化エンジンのケイパビリティ拡張 {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - その他多数...
 
-### ブラウザドライバーオプションを管理するためのWebdriverIOケイパビリティ
+### ブラウザドライバーオプションを管理するためのWebdriverIOケイパビリティ {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIOはブラウザドライバーのインストールと実行を自動的に管理します。WebdriverIOは、ドライバーにパラメータを渡すことができるカスタムケイパビリティを使用します。
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Chromedriverの起動時に渡される固有のオプションです。
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Geckodriverの起動時に渡される固有のオプションです。例えば、`profileRoot`はGeckodriverが一時的なFirefoxプロファイルを作成するフォルダです。GitHub ActionsのWindows上では、WebdriverIOはこれを`RUNNER_TEMP`に設定します。[Windowsランナー上のFirefox](githubactions#firefox-on-windows-runners)を参照してください。
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Edgedriverの起動時に渡される固有のオプションです。
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Safariの起動時に渡される固有のオプションです。
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ Safariの起動時に渡される固有のオプションです。
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ Safariの起動時に渡される固有のオプションです。
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ Safariの起動時に渡される固有のオプションです。
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ Appium（UiAutomator2ドライバー）経由のAndroid上のChromeについて�
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome および Edge 137～156 では、スクリーンショットなどの大
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Chrome および Edge 137～156 では、スクリーンショットなどの大
 
 </Option>
 
-#### PlaywrightのChromiumを使用する
+#### PlaywrightのChromiumを使用する {#use-playwrights-chromium}
 
 `playwright-core`がインストールされ、そのブラウザがダウンロードされている場合（`npx playwright-core install chromium`）、ChromeバイナリをPlaywrightがインストールしたChromiumに向けます：
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 Windowsでは、WebdriverIOはこのバイナリのバージョンを読み取ることができないため、インストール済みのChromeがあればそれに対応するChromedriverを、なければ最新の安定版を選択します。一致するChromedriverを取得するには、`browserVersion`を`npx playwright-core install --dry-run chromium`が出力するバージョン（例：`browserVersion: '160.0.8195.19'`）に設定してください。
 
-#### 共通ドライバーオプション
+#### 共通ドライバーオプション {#common-driver-options}
 
 すべてのドライバーはそれぞれ異なる設定パラメータを提供していますが、WebdriverIOが理解し、ドライバーやブラウザのセットアップに使用する共通のものがいくつかあります：
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ Windowsでは、WebdriverIOはこのバイナリのバージョンを読み取�
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ Windowsでは、WebdriverIOはこのバイナリのバージョンを読み取�
 
 :::
 
-#### カスタムドライバーダウンロードホスト
+#### カスタムドライバーダウンロードホスト {#custom-driver-download-host}
 
 企業のプロキシの背後でテストを実行している場合や、内部のアーティファクトレジストリにドライバーをミラーしている場合など、お使いの環境から公開ドライバーCDNにアクセスできない場合は、次の環境変数を使用してダウンロード先をカスタムホストに向けることができます：
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### ブラウザ固有のドライバーオプション
+#### ブラウザ固有のドライバーオプション {#browser-specific-driver-options}
 
 ドライバーにオプションを伝えるには、次のカスタムケイパビリティを使用できます：
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ ADBドライバーを実行するポートです。
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ EdgeDriverへの接続が許可されるリモートIPアドレスのカンマ�
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ EdgeDriverへの接続が許可されるリクエストオリジンのカンマ�
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ EdgeDriverへの接続が許可されるリクエストオリジンのカンマ�
 </TabItem>
 </Tabs>
 
-## 特定のユースケース向けの特殊なケイパビリティ
+## 特定のユースケース向けの特殊なケイパビリティ {#special-capabilities-for-specific-use-cases}
 
 以下は、特定のユースケースを実現するためにどのケイパビリティを適用する必要があるかを示す例の一覧です。
 
-### ブラウザをヘッドレスで実行する
+### ブラウザをヘッドレスで実行する {#run-browser-headless}
 
 ヘッドレスブラウザの実行とは、ウィンドウやUIなしでブラウザインスタンスを実行することを意味します。これは主に、ディスプレイが使用されないCI/CD環境で使用されます。ブラウザをヘッドレスモードで実行するには、次のケイパビリティを適用します：
 
@@ -409,7 +409,7 @@ Safariはヘッドレスモードでの実行を[サポートしていない](ht
 </TabItem>
 </Tabs>
 
-### 異なるブラウザチャネルを自動化する
+### 異なるブラウザチャネルを自動化する {#automate-different-browser-channels}
 
 Chrome Canaryなど、まだ安定版としてリリースされていないブラウザバージョンをテストしたい場合は、ケイパビリティを設定し、起動したいブラウザを指定することで実現できます。例：
 
@@ -537,7 +537,7 @@ Safariでテストする場合は、[Safari Technology Preview](https://develope
 </TabItem>
 </Tabs>
 
-## カスタムケイパビリティの拡張
+## カスタムケイパビリティの拡張 {#extend-custom-capabilities}
 
 例えば、特定のケイパビリティのテスト内で使用する任意のデータを保存するために、独自のケイパビリティセットを定義したい場合は、次のように設定できます：
 

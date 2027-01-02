@@ -6,7 +6,7 @@ description: "Vue.js용 WebdriverIO 브라우저 러너를 설정하고, Testing
 
 [Vue.js](https://vuejs.org/)는 웹 사용자 인터페이스를 구축하기 위한 접근하기 쉽고, 성능이 뛰어나며, 다재다능한 프레임워크입니다. WebdriverIO와 [브라우저 러너](/docs/runner#browser-runner)를 사용하면 실제 브라우저에서 Vue.js 컴포넌트를 직접 테스트할 수 있습니다.
 
-## 설정
+## 설정 {#setup}
 
 Vue.js 프로젝트에 WebdriverIO를 설정하려면 컴포넌트 테스트 문서의 [안내](/docs/component-testing#set-up)를 따르세요. 러너 옵션에서 프리셋으로 `vue`를 선택해야 합니다. 예:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## 테스트 작성
+## 테스트 작성 {#writing-tests}
 
 다음과 같은 Vue.js 컴포넌트가 있다고 가정해 보겠습니다:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Vue.js용 WebdriverIO 컴포넌트 테스트 스위트의 전체 예제는 [예제 저장소](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite)에서 확인할 수 있습니다.
 
-## Vue3에서 비동기 컴포넌트 테스트
+## Vue3에서 비동기 컴포넌트 테스트 {#testing-async-components-in-vue3}
 
 Vue v3를 사용하면서 다음과 같은 [비동기 컴포넌트](https://vuejs.org/guide/built-ins/suspense.html#async-setup)를 테스트하는 경우:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Nuxt에서 Vue 컴포넌트 테스트
+## Nuxt에서 Vue 컴포넌트 테스트 {#testing-vue-components-in-nuxt}
 
 웹 프레임워크 [Nuxt](https://nuxt.com/)를 사용하는 경우, WebdriverIO는 [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) 기능을 자동으로 활성화하여 Vue 컴포넌트와 Nuxt 페이지를 쉽게 테스트할 수 있게 해줍니다. 하지만 설정에 정의한 [Nuxt 모듈](https://nuxt.com/modules) 중 Nuxt 애플리케이션의 컨텍스트가 필요한 모듈은 지원되지 않습니다.
 
@@ -229,7 +229,7 @@ WebdriverIO는 Nuxt 애플리케이션에서 e2e 테스트를 실행하기 위�
 
 :::
 
-### 내장 컴포저블 모킹
+### 내장 컴포저블 모킹 {#mocking-built-in-composables}
 
 컴포넌트가 [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data)와 같은 Nuxt 네이티브 컴포저블을 사용하는 경우, WebdriverIO는 이러한 함수를 자동으로 모킹하여 동작을 수정하거나 이에 대해 어설션할 수 있도록 합니다. 예:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### 서드파티 컴포저블 처리
+### 서드파티 컴포저블 처리 {#handling-3rd-party-composables}
 
 Nuxt 프로젝트의 기능을 강화해 주는 모든 [서드파티 모듈](https://nuxt.com/modules)은 자동으로 모킹되지 않습니다. 이러한 경우에는 직접 모킹해야 합니다. 예를 들어 애플리케이션이 [Supabase](https://nuxt.com/modules/supabase) 모듈 플러그인을 사용한다고 가정해 보겠습니다:
 

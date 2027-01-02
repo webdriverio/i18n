@@ -12,7 +12,7 @@ description: "WebdriverIO, Selenium, Nightwatch 어댑터에서 라이브 모드
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## 모드 및 라이브 모드 옵션
+## 모드 및 라이브 모드 옵션 {#mode--live-mode-options}
 
 | 옵션 | 타입 / 값 | 기본값 | 비고 |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "WebdriverIO, Selenium, Nightwatch 어댑터에서 라이브 모드
 | `warmReruns` | `boolean` | `true` | 대시보드의 재실행을 각 스펙 파일마다 열린 상태로 유지되는 브라우저 세션에서 실행합니다. WebdriverIO, 라이브 모드 전용이며, 로컬 러너에서 단일 capability로 실행하는 Mocha 및 Jasmine에 해당합니다. [대화형 테스트 재실행](/docs/devtools/wdio/interactive-test-rerunning)을 참조하세요. |
 | `recordOrder` | `boolean` | `false` | 각 페이지가 `fetch`/XHR 응답, 타이머, 애니메이션 프레임, 입력 이벤트를 받은 순서와 각 테스트 명령이 그 안에서 어느 위치에 있었는지를 기록하며(명령마다 페이지 호출이 한 번 추가됨), 이 정보는 보존된 테스트 및 트레이스 파일에 함께 저장됩니다. 이후 네트워크 재생 시 해당 순서대로 재생됩니다. Python 어댑터에서는 `record_order`로 받습니다. [페이지 이벤트 순서 기록](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## 마스킹 옵션
+## 마스킹 옵션 {#masking-options}
 
 라이브 모드와 트레이스 모드 모두에 적용됩니다. 적용 범위와 예외는 [비밀번호 마스킹](/docs/devtools/dashboard#password-masking)을 참조하세요.
 
@@ -34,7 +34,7 @@ description: "WebdriverIO, Selenium, Nightwatch 어댑터에서 라이브 모드
 | `maskSelectors` | `string[]` | `[]` | 재생된 페이지에서 이 CSS 선택자와 일치하는 모든 요소 및 그 내부의 모든 항목에 대해 텍스트, 값, 텍스트를 담는 속성도 마스킹합니다. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | `maskInputs`가 가리는 입력된 비밀번호 외에, 대시보드와 트레이스가 받는 모든 데이터(명령 행, 콘솔, 네트워크, DOM, 소스)에서 `••••`로 대체되는 값입니다. `{ env: 'NAME' }`은 시작 시 해당 변수에서 값을 읽습니다. 4자 미만의 값은 경고와 함께 무시됩니다([시크릿 가림 처리](/docs/devtools/dashboard#secret-redaction) 참조) |
 
-## 트레이스 모드 옵션
+## 트레이스 모드 옵션 {#trace-mode-options}
 
 `mode: 'trace'`일 때만 적용됩니다.
 
@@ -50,13 +50,13 @@ description: "WebdriverIO, Selenium, Nightwatch 어댑터에서 라이브 모드
 | `emitArtifactsManifest` | `boolean` | `false` | `devtools-artifacts-<sessionId>.json`을 작성합니다. Allure 리포터가 감지되면 자동으로 활성화됩니다(Nightwatch에서는 옵트인). 텔레메트리 모드에서는 항상 작성되며, WebdriverIO에서는 `otel`이 이를 강제로 활성화합니다. [아티팩트 매니페스트](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | `node:assert`(지원되는 경우 프레임워크의 `expect` 매처 포함)를 트레이스 액션으로 캡처합니다. [어서션](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## WebdriverIO 전용
+## WebdriverIO 전용 {#webdriverio-only}
 
 | 옵션 | 타입 / 값 | 기본값 | 비고 |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | 트레이스 및 텔레메트리 모드용이며, 라이브 모드에서는 경고와 함께 무시됩니다. 아티팩트 매니페스트를 강제로 활성화합니다. 실행이 끝나면 선택적 피어 의존성인 `@wdio/opentelemetry`를 통해 실행의 매니페스트를 OpenTelemetry로 푸시합니다. `pushTimeoutMs`(기본값 `30000`)는 대기 시간의 상한을 지정합니다. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Selenium 전용 (JavaScript)
+## Selenium 전용 (JavaScript) {#selenium-only-javascript}
 
 | 옵션 | 타입 / 값 | 기본값 | 비고 |
 |---|---|---|---|
@@ -64,13 +64,13 @@ description: "WebdriverIO, Selenium, Nightwatch 어댑터에서 라이브 모드
 | `headless` | `boolean` | `false` | 테스트 브라우저를 헤드리스(`--headless=old`)로 실행합니다. 대시보드 창에는 영향을 주지 않습니다. |
 | `rerunCommand` | `string` | 자동 | 테스트별 재실행을 위한 명령 템플릿으로, `{{testName}}`이 치환됩니다. 생략하면 러너의 argv에서 도출됩니다. |
 
-## Nightwatch 전용
+## Nightwatch 전용 {#nightwatch-only}
 
 | 옵션 | 타입 / 값 | 기본값 | 비고 |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | WebDriver BiDi 캡처(콘솔 + JS 예외 + 네트워크)를 옵트인합니다. capabilities에 `webSocketUrl: true`가 필요합니다. WebdriverIO와 Selenium에서는 BiDi가 자동으로 연결됩니다. [Nightwatch → BiDi 캡처](/docs/devtools/nightwatch#bidi-capture-opt-in)를 참조하세요. |
 
-## 어댑터별 차이점
+## 어댑터별 차이점 {#per-adapter-differences}
 
 일부 트레이스 기능은 특정 어댑터에서 제한적으로 동작합니다. 전체 내용은 [크로스 프레임워크 지원 매트릭스](/docs/devtools/cross-framework)를 참조하세요. 주요 사항은 다음과 같습니다:
 

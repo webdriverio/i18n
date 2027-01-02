@@ -18,7 +18,7 @@ Với framework Jasmine, hãy gọi `expect.extend` trong một file spec hoặc
 
 :::
 
-## Matcher Tùy Chỉnh cho Browser
+## Matcher Tùy Chỉnh cho Browser {#custom-browser-matchers}
 
 Để đăng ký một matcher tùy chỉnh cho browser, hãy gọi `extend` trên đối tượng `expect` trực tiếp trong file spec của bạn hoặc như một phần của hook, ví dụ `before`, trong `wdio.conf.js`:
 
@@ -32,7 +32,7 @@ Như được minh họa trong ví dụ, hàm matcher nhận đối tượng đ�
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## Matcher Tùy Chỉnh cho Element
+## Matcher Tùy Chỉnh cho Element {#custom-element-matchers}
 
 Tương tự như matcher tùy chỉnh cho browser, matcher cho element không có gì khác biệt. Dưới đây là ví dụ về cách tạo một matcher tùy chỉnh để kiểm tra aria-label của một element:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## Hỗ Trợ TypeScript
+## Hỗ Trợ TypeScript {#typescript-support}
 
 Nếu bạn đang sử dụng TypeScript, cần thêm một bước nữa để đảm bảo an toàn kiểu cho các matcher tùy chỉnh của bạn. Bằng cách mở rộng interface `Matcher` với các matcher tùy chỉnh của bạn, mọi lỗi về kiểu sẽ biến mất:
 

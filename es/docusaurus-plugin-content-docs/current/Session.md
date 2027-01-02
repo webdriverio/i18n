@@ -16,7 +16,7 @@ npx wdio session close
 
 La sesión se llama `default`. Pasa `-s <name>` solo cuando necesites dos sesiones a la vez. La página de [targets](/docs/session/targets) controla una aplicación de prueba de Expo en una ventana de Chrome con interfaz gráfica y en una ventana de Electron, ambas con un tamaño de escritorio. Los comandos de Android e iOS para la misma aplicación están en esa página.
 
-## Instalación
+## Instalación {#install}
 
 `wdio session` forma parte de la CLI de WebdriverIO. `npx wdio` instala el paquete sin ámbito [`wdio`](https://www.npmjs.com/package/wdio) y ejecuta esa CLI. No necesitas instalar `@wdio/session` por tu cuenta.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` comprueba Node.js, el navegador, Appium, los SDK y las credenciales de la nube. `doctor <target>` comprueba solo lo que necesita ese target. El proceso termina con código 1 cuando falla una comprobación.
 
-## Abrir una página e interactuar con ella
+## Abrir una página e interactuar con ella {#open-a-page-and-act-on-it}
 
 Abre Chrome en modo headless (añade `--headed` para mostrar la ventana). `open` muestra los elementos interactivos de la página:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge` y `open safari` aceptan la misma URL. Chrome, Firefox y Edge se descargan en el primer uso cuando no están instalados. Safari local requiere macOS. Safari en la nube o remoto funciona desde cualquier host.
 
-### Android
+### Android {#android}
 
 Android e iOS se ejecutan mediante Appium 3. `doctor android` informa de un servidor o driver que falta junto con el comando de instalación.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Escritorio nativo: `open macos --bundle-id com.example.shop` y `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` y `open dioxus ./my-app` necesitan su driver en el `PATH`. En Linux sin `DISPLAY` ni `WAYLAND_DISPLAY`, instala Xvfb o weston.
 
-## Observación y refs
+## Observación y refs {#observation-and-refs}
 
 | Comando | Úsalo para |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Las refs provienen de la snapshot más reciente. Después de navegar, vuelve a hacer una snapshot. Una ref antigua falla con `REF_STALE`. Una ref desconocida falla con `REF_NOT_FOUND`.
 
-## `exec`
+## `exec` {#exec}
 
 `exec` ejecuta código de WebdriverIO. Usa siempre `await` con los comandos. `$` devuelve un elemento y lanza un error cuando no existe. No hay modo síncrono ni `browser.element`.
 
@@ -109,7 +109,7 @@ JS
 
 Coloca las aserciones en `exec` con `expect-webdriverio`. Usa `visual check <tag>` (requiere `@wdio/visual-service`) cuando la pregunta sea cómo se ve la pantalla.
 
-## Exportar
+## Exportar {#export}
 
 `export` escribe una spec a partir de los pasos grabados. Las refs se reemplazan por selectores estables.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge` y `open safari` aceptan la misma URL. Los demás targets, las snapshots, `exec`, la exportación y la ejecución de una prueba en pausa tienen páginas propias en esta sección.
 
-## Esta sección
+## Esta sección {#this-section}
 
 | Página | Úsala para |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Depurar una prueba](/docs/session/debug) | `wdio run --debug=agent` y `wdio repl --session` |
 | [Comandos](/docs/session-commands) | Todas las acciones y flags |
 
-## Solución de problemas
+## Solución de problemas {#troubleshooting}
 
 | Mensaje | Qué hacer |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Códigos de salida: 0 éxito, 1 la acción falló, 2 uso incorrecto, 3 falta una dependencia o credenciales, 4 no hay ninguna sesión con ese nombre.
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - [Targets](/docs/session/targets) — abre un navegador, una aplicación de Android o iOS, o una ventana de Electron
 - [WebdriverIO para agentes de programación](/docs/ai-agents) — skill, documentación y reglas del proyecto

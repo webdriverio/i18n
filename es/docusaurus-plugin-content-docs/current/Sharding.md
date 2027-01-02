@@ -6,7 +6,7 @@ description: "Divide tu conjunto de pruebas entre varias máquinas con la opció
 
 Por defecto, WebdriverIO ejecuta las pruebas en paralelo y se esfuerza por lograr una utilización óptima de los núcleos de CPU de tu máquina. Para lograr una paralelización aún mayor, puedes escalar aún más la ejecución de pruebas de WebdriverIO ejecutando pruebas en varias máquinas simultáneamente. Llamamos a este modo de operación "sharding" (fragmentación).
 
-## Fragmentación de pruebas entre varias máquinas
+## Fragmentación de pruebas entre varias máquinas {#sharding-tests-between-multiple-machines}
 
 Para fragmentar el conjunto de pruebas, pasa `--shard=x/y` a la línea de comandos. Por ejemplo, para dividir el conjunto en cuatro fragmentos, cada uno ejecutando una cuarta parte de las pruebas:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 Ahora, si ejecutas estos fragmentos en paralelo en diferentes computadoras, tu conjunto de pruebas se completará cuatro veces más rápido.
 
-## Ejemplo de GitHub Actions
+## Ejemplo de GitHub Actions {#github-actions-example}
 
 GitHub Actions admite la [fragmentación de pruebas entre varios jobs](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) mediante la opción [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix). La opción matrix ejecutará un job independiente para cada combinación posible de las opciones proporcionadas.
 

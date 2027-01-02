@@ -6,11 +6,11 @@ description: "Διαμορφώστε τον διακομιστή WebdriverIO MCP
 
 Αυτή η σελίδα τεκμηριώνει όλες τις επιλογές διαμόρφωσης για τον διακομιστή WebdriverIO MCP.
 
-## Διαμόρφωση διακομιστή MCP
+## Διαμόρφωση διακομιστή MCP {#mcp-server-configuration}
 
 Ο διακομιστής MCP διαμορφώνεται μέσω των αρχείων διαμόρφωσης ή εντολών.
 
-### Βασική διαμόρφωση
+### Βασική διαμόρφωση {#basic-configuration}
 
 Επεξεργαστείτε το αρχείο διαμόρφωσης MCP (π.χ. `./.mcp.json`) και προσθέστε τα εξής:
 
@@ -25,7 +25,7 @@ description: "Διαμορφώστε τον διακομιστή WebdriverIO MCP
 }
 ```
 
-## Μεταβλητές περιβάλλοντος
+## Μεταβλητές περιβάλλοντος {#environment-variables}
 
 Ο διακομιστής διαβάζει αυτές τις μεταβλητές από το περιβάλλον που τον εκκινεί.
 
@@ -41,59 +41,59 @@ description: "Διαμορφώστε τον διακομιστή WebdriverIO MCP
 
 Το `appiumConfig` στο `start_session` υπερισχύει των τιμών `APPIUM_*` για τη συγκεκριμένη συνεδρία.
 
-## Επιλογές συνεδρίας
+## Επιλογές συνεδρίας {#session-options}
 
 Όλες οι επιλογές συνεδρίας μεταβιβάζονται στο εργαλείο `start_session`. Υπάρχει ένα ενιαίο εργαλείο για συνεδρίες προγράμματος περιήγησης και κινητών· η παράμετρος `platform` καθορίζει τον τύπο της συνεδρίας.
 
-### Κοινές επιλογές
+### Κοινές επιλογές {#common-options}
 
-#### `platform`
+#### `platform` {#platform}
 
 <Option type={`"browser" | "electron" | "ios" | "android"`} required="Ναι">
 
 Η πλατφόρμα προς αυτοματοποίηση. Δείτε τις [Επιλογές συνεδρίας Electron](#electron-session-options) για το `"electron"`.
 
 </Option>
-#### `provider`
+#### `provider` {#provider}
 
 <Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="Όχι">
 
 Πού εκτελείται η συνεδρία. Χρησιμοποιήστε το όνομα ενός παρόχου cloud για απομακρυσμένες συσκευές· ο καθένας απαιτεί τις δικές του μεταβλητές περιβάλλοντος. Χρησιμοποιήστε `external` για οποιοδήποτε endpoint W3C WebDriver. Δείτε τους [Παρόχους cloud](./cloud-providers) για λεπτομέρειες.
 
 </Option>
-## Επιλογές συνεδρίας προγράμματος περιήγησης
+## Επιλογές συνεδρίας προγράμματος περιήγησης {#browser-session-options}
 
 Επιλογές για συνεδρίες `platform: "browser"`.
 
-### `browser`
+### `browser` {#browser}
 
 <Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Ναι (για την πλατφόρμα browser)">
 
 Πρόγραμμα περιήγησης προς εκκίνηση.
 
 </Option>
-### `browserVersion`
+### `browserVersion` {#browserversion}
 
 <Option type="string" default={`"latest"`} required="Όχι">
 
 Έκδοση του προγράμματος περιήγησης. Μόνο για παρόχους cloud (προεπιλογή: latest).
 
 </Option>
-### `os` / `osVersion`
+### `os` / `osVersion` {#os--osversion}
 
 <Option type="string" required="Όχι">
 
 Λειτουργικό σύστημα για συνεδρίες προγράμματος περιήγησης σε παρόχους cloud. Οι τιμές είναι εγγενείς του παρόχου και μεταβιβάζονται αμετάβλητες· δείτε τις [Τιμές λειτουργικού συστήματος](./cloud-providers#operating-system-values).
 
 </Option>
-### `headless`
+### `headless` {#headless}
 
 <Option type="boolean" default="true" required="Όχι">
 
 Εκτέλεση του προγράμματος περιήγησης σε λειτουργία headless (χωρίς ορατό παράθυρο). Ορίστε σε `false` για να βλέπετε το πρόγραμμα περιήγησης.
 
 </Option>
-### `windowWidth`
+### `windowWidth` {#windowwidth}
 
 <Option type="number" default="1280" required="Όχι">
 
@@ -102,7 +102,7 @@ description: "Διαμορφώστε τον διακομιστή WebdriverIO MCP
 Αρχικό πλάτος παραθύρου του προγράμματος περιήγησης σε pixel.
 
 </Option>
-### `windowHeight`
+### `windowHeight` {#windowheight}
 
 <Option type="number" default="800" required="Όχι">
 
@@ -111,32 +111,32 @@ description: "Διαμορφώστε τον διακομιστή WebdriverIO MCP
 Αρχικό ύψος παραθύρου του προγράμματος περιήγησης σε pixel.
 
 </Option>
-### `navigationUrl`
+### `navigationUrl` {#navigationurl}
 
 <Option type="string" required="Όχι">
 
 URL στο οποίο γίνεται πλοήγηση αμέσως μετά την εκκίνηση του προγράμματος περιήγησης. Πιο αποδοτικό από την κλήση του `start_session` και στη συνέχεια του `navigate` ξεχωριστά.
 
 </Option>
-### `attach`
+### `attach` {#attach}
 
 <Option type="boolean" default="false" required="Όχι">
 
 Σύνδεση σε υπάρχον στιγμιότυπο Chrome αντί για εκκίνηση νέου. Χρησιμοποιήστε το μετά το `launch_chrome` για σύνδεση μέσω CDP.
 
 </Option>
-### `attachConfig`
+### `attachConfig` {#attachconfig}
 
 <Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="Όχι">
 
 Διαμόρφωση σύνδεσης απομακρυσμένου εντοπισμού σφαλμάτων (remote debugging) του Chrome. Ισχύει μόνο όταν `attach: true`.
 
 </Option>
-## Επιλογές συνεδρίας κινητών
+## Επιλογές συνεδρίας κινητών {#mobile-session-options}
 
 Επιλογές για συνεδρίες `platform: "ios"` ή `platform: "android"`.
 
-### `deviceName`
+### `deviceName` {#devicename}
 
 <Option type="string" required="Ναι (για πλατφόρμες κινητών)">
 
@@ -148,21 +148,21 @@ URL στο οποίο γίνεται πλοήγηση αμέσως μετά τη
 -   Πραγματική συσκευή: Το όνομα της συσκευής όπως εμφανίζεται στο σύστημά σας
 
 </Option>
-### `platformVersion`
+### `platformVersion` {#platformversion}
 
 <Option type="string" required="Όχι">
 
 Έκδοση λειτουργικού συστήματος της συσκευής/του simulator/του emulator (π.χ. `"18.0"` για iOS, `"14"` για Android).
 
 </Option>
-### `automationName`
+### `automationName` {#automationname}
 
 <Option type={`"XCUITest" | "UiAutomator2"`} required="Όχι">
 
 Driver αυτοματοποίησης. Προεπιλογή είναι το `XCUITest` για iOS και το `UiAutomator2` για Android.
 
 </Option>
-### `udid`
+### `udid` {#udid}
 
 <Option type="string" required="Όχι (Απαιτείται για πραγματικές συσκευές iOS)">
 
@@ -173,7 +173,7 @@ Driver αυτοματοποίησης. Προεπιλογή είναι το `XCU
 -   **Android:** Εκτελέστε `adb devices` στο τερματικό
 
 </Option>
-### `appPath`
+### `appPath` {#apppath}
 
 <Option type="string" required="Όχι">
 
@@ -187,14 +187,14 @@ Driver αυτοματοποίησης. Προεπιλογή είναι το `XCU
 Πρέπει είτε να δοθεί το `appPath` είτε το `noReset: true` για σύνδεση σε εφαρμογή που ήδη εκτελείται.
 
 </Option>
-### `app`
+### `app` {#app}
 
 <Option type="string" required="Όχι">
 
 URL εφαρμογής παρόχου cloud (`bs://...` για BrowserStack, `storage:filename=` για Sauce Labs, `lt://...` για TestMu, app_url του TestingBot, `cloud:<name>` για Digital.ai) ή `customId`. Χρησιμοποιείται αντί για το `appPath` σε συνεδρίες κινητών στο cloud.
 
 </Option>
-### `appWaitActivity`
+### `appWaitActivity` {#appwaitactivity}
 
 <Option type="string" required="Όχι (μόνο Android)">
 
@@ -203,9 +203,9 @@ Activity που αναμένεται κατά την εκκίνηση της ε�
 **Παράδειγμα:** `"com.example.app.MainActivity"`
 
 </Option>
-### Επιλογές κατάστασης συνεδρίας
+### Επιλογές κατάστασης συνεδρίας {#session-state-options}
 
-#### `noReset`
+#### `noReset` {#noreset}
 
 <Option type="boolean" required="Όχι">
 
@@ -215,7 +215,7 @@ Activity που αναμένεται κατά την εκκίνηση της ε�
 -   Μπορεί να χρησιμοποιηθεί χωρίς `appPath` για σύνδεση σε εφαρμογή που ήδη εκτελείται
 
 </Option>
-#### `fullReset`
+#### `fullReset` {#fullreset}
 
 <Option type="boolean" required="Όχι">
 
@@ -226,18 +226,18 @@ Activity που αναμένεται κατά την εκκίνηση της ε�
 Ορίστε `fullReset: false` μαζί με `noReset: true` για πλήρη διατήρηση της κατάστασης της εφαρμογής.
 
 </Option>
-### Χρονικό όριο συνεδρίας
+### Χρονικό όριο συνεδρίας {#session-timeout}
 
-#### `newCommandTimeout`
+#### `newCommandTimeout` {#newcommandtimeout}
 
 <Option type="number" default="300" required="Όχι">
 
 Πόσο χρόνο (σε δευτερόλεπτα) θα περιμένει το Appium για νέα εντολή πριν τερματίσει τη συνεδρία. Αυξήστε το για μεγαλύτερες συνεδρίες εντοπισμού σφαλμάτων.
 
 </Option>
-### Αυτόματος χειρισμός
+### Αυτόματος χειρισμός {#automatic-handling}
 
-#### `autoGrantPermissions`
+#### `autoGrantPermissions` {#autograntpermissions}
 
 <Option type="boolean" default="true" required="Όχι">
 
@@ -248,21 +248,21 @@ Activity που αναμένεται κατά την εκκίνηση της ε�
 :::
 
 </Option>
-#### `autoAcceptAlerts`
+#### `autoAcceptAlerts` {#autoacceptalerts}
 
 <Option type="boolean" default="true" required="Όχι">
 
 Αυτόματη αποδοχή ειδοποιήσεων συστήματος (διαλόγων) κατά την αυτοματοποίηση ("Allow notifications?" κ.λπ.).
 
 </Option>
-#### `autoDismissAlerts`
+#### `autoDismissAlerts` {#autodismissalerts}
 
 <Option type="boolean" default="false" required="Όχι">
 
 Απόρριψη ειδοποιήσεων συστήματος αντί για αποδοχή τους. Υπερισχύει του `autoAcceptAlerts` όταν είναι `true`.
 
 </Option>
-### Σύνδεση με διακομιστή Appium
+### Σύνδεση με διακομιστή Appium {#appium-server-connection}
 
 Παρακάμψτε τη σύνδεση με τον διακομιστή Appium ανά συνεδρία χρησιμοποιώντας το `appiumConfig`:
 
@@ -275,36 +275,36 @@ start_session({
 })
 ```
 
-#### `appiumConfig`
+#### `appiumConfig` {#appiumconfig}
 
 <Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="Όχι">
 
 Σύνδεση με διακομιστή Appium. Από προεπιλογή χρησιμοποιούνται οι μεταβλητές περιβάλλοντος `APPIUM_*`, ή `{ host: "127.0.0.1", port: 4723, path: "/" }` όταν δεν είναι ορισμένες.
 
 </Option>
-## Επιλογές συνεδρίας Electron
+## Επιλογές συνεδρίας Electron {#electron-session-options}
 
 Επιλογές για συνεδρίες `platform: "electron"`. Το Electron εκτελείται μόνο τοπικά (`provider: "local"`) και ο διακομιστής διαχειρίζεται τον κύκλο ζωής του: οι συνεδρίες Electron δεν μπορούν να συνδεθούν (attach) και το `close_session` δεν μπορεί να τις αποσυνδέσει (detach).
 
 Κατευθύνετε τη συνεδρία στην εφαρμογή με το `electronRootDir` ή με `capabilities` που περιέχουν `wdio:electronServiceOptions` με `appBinaryPath` ή `appEntryPoint`.
 
-### `electronRootDir`
+### `electronRootDir` {#electronrootdir}
 
 <Option type="string" required="Υπό προϋποθέσεις">
 
 Ριζικός κατάλογος του έργου που χρησιμοποιείται για τον εντοπισμό της διαμόρφωσης Electron Builder ή Forge. Απαιτείται εκτός αν τα `capabilities` ορίζουν `wdio:electronServiceOptions` με `appBinaryPath` ή `appEntryPoint`.
 
 </Option>
-### `electronDeeplinkScheme`
+### `electronDeeplinkScheme` {#electrondeeplinkscheme}
 
 <Option type="string" required="Όχι">
 
 Σχήμα URI χωρίς την άνω και κάτω τελεία (για παράδειγμα `myapp`) που χρησιμοποιεί το `trigger_electron_deeplink`. Αποθηκεύεται με πεζά γράμματα.
 
 </Option>
-## Επιλογές παρόχου cloud
+## Επιλογές παρόχου cloud {#cloud-provider-options}
 
-### Διαπιστευτήρια
+### Διαπιστευτήρια {#credentials}
 
 Κάθε πάροχος cloud απαιτεί τις δικές του μεταβλητές περιβάλλοντος:
 
@@ -318,14 +318,14 @@ start_session({
 
 Ορίστε τις πριν εκκινήσετε τον διακομιστή MCP.
 
-### `region`
+### `region` {#region}
 
 <Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="Όχι">
 
 Περιοχή κέντρου δεδομένων του Sauce Labs. Αγνοείται για άλλους παρόχους.
 
 </Option>
-### `tunnel`
+### `tunnel` {#tunnel}
 
 <Option type={`boolean | "external"`} default="false" required="Όχι">
 
@@ -337,39 +337,39 @@ start_session({
 Πριν χρησιμοποιήσετε το `true`, διαβάστε τον πόρο local-binary του παρόχου (`wdio://browserstack/local-binary`, `wdio://saucelabs/local-binary`, `wdio://testmu/local-binary` ή `wdio://testingbot/local-binary`) για οδηγίες ρύθμισης ειδικά για το λειτουργικό σύστημα και την αρχιτεκτονική σας.
 
 </Option>
-### `tunnelName`
+### `tunnelName` {#tunnelname}
 
 <Option type="string" required="Όχι">
 
 Όνομα αναγνωριστικού του tunnel. Απαιτείται όταν `tunnel: "external"` ώστε να αντιστοιχεί στο tunnel που εκτελείται. Όταν `tunnel: true`, δημιουργείται αυτόματα ένα μοναδικό όνομα αν δεν δοθεί.
 
 </Option>
-### `reporting`
+### `reporting` {#reporting}
 
 <Option type={`{ project?: string; build?: string; session?: string }`} required="Όχι">
 
 Ετικέτες συνεδρίας παρόχου cloud που εμφανίζονται στον πίνακα ελέγχου του παρόχου. Λειτουργεί με τον ίδιο τρόπο στα BrowserStack, Sauce Labs, TestMu και TestingBot. Το Digital.ai χρησιμοποιεί την ετικέτα session, ή την ετικέτα project όταν δεν έχει οριστεί, ως όνομα δοκιμής· το `build` δεν αποστέλλεται.
 
 </Option>
-### `trace`
+### `trace` {#trace}
 
 <Option type="boolean" default="false" required="Όχι">
 
 Ενεργοποίηση καταγραφής trace. Όταν η συνεδρία κλείνει, ή όταν αντικαθίσταται από μεταγενέστερο `start_session`, ο διακομιστής γράφει ένα συμβατό με Playwright αρχείο zip στο `.trace/` στον κατάλογο εργασίας, με όνομα `<timestamp>-<id8>.zip`. Το `<timestamp>` είναι η ώρα σε μορφή ISO με τα `:` και `.` να έχουν αντικατασταθεί από `-`, και το `<id8>` είναι οι πρώτοι οκτώ χαρακτήρες του αναγνωριστικού συνεδρίας. Δείτε την [Προβολή traces](#viewing-traces).
 
 </Option>
-## Επιλογές ανίχνευσης στοιχείων
+## Επιλογές ανίχνευσης στοιχείων {#element-detection-options}
 
 Επιλογές για το εργαλείο `get_elements`.
 
-### `inViewportOnly`
+### `inViewportOnly` {#inviewportonly}
 
 <Option type="boolean" default="false" required="Όχι">
 
 Επιστροφή μόνο των στοιχείων που είναι ορατά στο τρέχον viewport. Ορίστε σε `true` για να μειώσετε τα αποτελέσματα σε μεγάλες σελίδες.
 
 </Option>
-### `includeContainers`
+### `includeContainers` {#includecontainers}
 
 <Option type="boolean" default="false" required="Όχι">
 
@@ -380,23 +380,23 @@ start_session({
 **Containers iOS:** `View`, `StackView`, `CollectionView`, `ScrollView`, `TableView`
 
 </Option>
-### `includeBounds`
+### `includeBounds` {#includebounds}
 
 <Option type="boolean" default="false" required="Όχι">
 
 Συμπερίληψη των συντεταγμένων του πλαισίου οριοθέτησης του στοιχείου (x, y, width, height) στην απόκριση.
 
 </Option>
-### Σελιδοποίηση
+### Σελιδοποίηση {#pagination}
 
-#### `limit`
+#### `limit` {#limit}
 
 <Option type="number" default="0 (απεριόριστο)" required="Όχι">
 
 Μέγιστος αριθμός στοιχείων προς επιστροφή.
 
 </Option>
-#### `offset`
+#### `offset` {#offset}
 
 <Option type="number" default="0" required="Όχι">
 
@@ -408,25 +408,25 @@ Get elements with limit 20 and offset 20
 ```
 
 </Option>
-## Επιλογές δέντρου προσβασιμότητας
+## Επιλογές δέντρου προσβασιμότητας {#accessibility-tree-options}
 
 Επιλογές για το εργαλείο `get_accessibility_tree`, το οποίο εμφανίζεται μόνο για συνεδρίες Electron. Τα προγράμματα περιήγησης χρησιμοποιούν το `snapshot`.
 
-### `limit`
+### `limit` {#limit-1}
 
 <Option type="number" default="0 (απεριόριστο)" required="Όχι">
 
 Μέγιστος αριθμός κόμβων προς επιστροφή.
 
 </Option>
-### `offset`
+### `offset` {#offset-1}
 
 <Option type="number" default="0" required="Όχι">
 
 Αριθμός κόμβων που παραλείπονται για σελιδοποίηση.
 
 </Option>
-### `roles`
+### `roles` {#roles}
 
 <Option type="string[]" default="Όλοι οι ρόλοι" required="Όχι">
 
@@ -440,7 +440,7 @@ Get accessibility tree filtered to button and link roles
 ```
 
 </Option>
-## Στιγμιότυπο οθόνης
+## Στιγμιότυπο οθόνης {#screenshot}
 
 Το εργαλείο `get_screenshot` δεν δέχεται παραμέτρους. Τα στιγμιότυπα οθόνης επεξεργάζονται αυτόματα:
 
@@ -450,7 +450,7 @@ Get accessibility tree filtered to button and link roles
 | Μέγιστο μέγεθος αρχείου | 1MB   | Οι εικόνες συμπιέζονται ώστε να παραμένουν κάτω από 1MB        |
 | Μορφή                | PNG/JPEG | PNG με μέγιστη συμπίεση· JPEG αν χρειάζεται λόγω μεγέθους      |
 
-## Προβολή traces
+## Προβολή traces {#viewing-traces}
 
 Το `wdio-show-trace` είναι ένα εκτελέσιμο (bin) του πακέτου `@wdio/mcp`. Εξυπηρετεί ένα αρχείο zip trace σε μια τοπική θύρα και το ανοίγει στο πρόγραμμα προβολής trace στο [player.vibium.dev](https://player.vibium.dev).
 
@@ -464,9 +464,9 @@ npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
 
 Χωρίς διαδρομή, ανοίγει το νεότερο `.zip` στο `./.trace` βάσει χρόνου τροποποίησης. Πατήστε Ctrl+C για να σταματήσετε τον διακομιστή.
 
-## Συμπεριφορά συνεδρίας
+## Συμπεριφορά συνεδρίας {#session-behavior}
 
-### Τύποι συνεδρίας
+### Τύποι συνεδρίας {#session-types}
 
 | Τύπος      | Περιγραφή                   | Αυτόματη αποσύνδεση                          |
 | ---------- | --------------------------- | -------------------------------------------- |
@@ -475,7 +475,7 @@ npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
 | `ios`      | Συνεδρία εφαρμογής iOS      | Ναι (αν `noReset: true` ή χωρίς `appPath`)   |
 | `android`  | Συνεδρία εφαρμογής Android  | Ναι (αν `noReset: true` ή χωρίς `appPath`)   |
 
-### Επώνυμες συνεδρίες
+### Επώνυμες συνεδρίες {#named-sessions}
 
 Ο διακομιστής μπορεί να εκτελεί πολλές συνεδρίες ταυτόχρονα. Κάθε συνεδρία έχει ένα αναγνωριστικό συνεδρίας και μπορεί επίσης να έχει όνομα.
 
@@ -492,7 +492,7 @@ start_session({ name: "admin", onExisting: "keep", platform: "browser", browser:
 snapshot({ session: "admin" })
 ```
 
-### Αποσύνδεση έναντι κλεισίματος
+### Αποσύνδεση έναντι κλεισίματος {#detach-vs-close}
 
 | Ενέργεια          | `detach: false` (Κλείσιμο)             | `detach: true` (Αποσύνδεση)                                          |
 | ----------------- | -------------------------------------- | -------------------------------------------------------------------- |
@@ -500,23 +500,23 @@ snapshot({ session: "admin" })
 | Εφαρμογή κινητού  | Τερματίζει την εφαρμογή                | Διατηρεί την εφαρμογή σε λειτουργία στην τρέχουσα κατάσταση          |
 | Περίπτωση χρήσης  | Καθαρή αρχή για την επόμενη συνεδρία   | Διατήρηση κατάστασης, χειροκίνητη επιθεώρηση                         |
 
-## Ζητήματα απόδοσης
+## Ζητήματα απόδοσης {#performance-considerations}
 
-### Αυτοματοποίηση προγράμματος περιήγησης
+### Αυτοματοποίηση προγράμματος περιήγησης {#browser-automation}
 
 -   Η **λειτουργία headless** είναι ταχύτερη αλλά δεν αποδίδει οπτικά στοιχεία
 -   Τα **μικρότερα μεγέθη παραθύρου** μειώνουν τον χρόνο λήψης στιγμιότυπων οθόνης
 -   Η **ανίχνευση στοιχείων** είναι βελτιστοποιημένη με μία μόνο εκτέλεση script
 -   Η **βελτιστοποίηση στιγμιότυπων οθόνης** διατηρεί τις εικόνες κάτω από 1MB για αποδοτική επεξεργασία
 
-### Αυτοματοποίηση κινητών
+### Αυτοματοποίηση κινητών {#mobile-automation}
 
 -   Η **ανάλυση του XML page source** χρησιμοποιεί μόνο 2 κλήσεις HTTP (έναντι 600+ για παραδοσιακά ερωτήματα στοιχείων)
 -   Οι **selectors Accessibility ID** είναι οι ταχύτεροι και πιο αξιόπιστοι
 -   Οι **selectors XPath** είναι οι πιο αργοί· χρησιμοποιήστε τους μόνο ως έσχατη λύση
 -   Η **σελιδοποίηση** (`limit` και `offset`) μειώνει τη χρήση tokens σε οθόνες με πολλά στοιχεία
 
-### Συμβουλές για τη χρήση tokens
+### Συμβουλές για τη χρήση tokens {#token-usage-tips}
 
 | Ρύθμιση                    | Επίδραση                                                      |
 | -------------------------- | ------------------------------------------------------------- |
@@ -525,11 +525,11 @@ snapshot({ session: "admin" })
 | `includeBounds: false`     | Παραλείπει δεδομένα x/y/width/height                          |
 | `limit` με σελιδοποίηση    | Επεξεργασία στοιχείων σε παρτίδες αντί για όλα μαζί           |
 
-## Ρύθμιση διακομιστή Appium
+## Ρύθμιση διακομιστή Appium {#appium-server-setup}
 
 Πριν χρησιμοποιήσετε την αυτοματοποίηση κινητών, βεβαιωθείτε ότι το Appium είναι σωστά διαμορφωμένο.
 
-### Βασική ρύθμιση
+### Βασική ρύθμιση {#basic-setup}
 
 ```sh
 # Install Appium globally
@@ -543,7 +543,7 @@ appium driver install uiautomator2  # Android
 appium
 ```
 
-### Προσαρμοσμένη διαμόρφωση διακομιστή
+### Προσαρμοσμένη διαμόρφωση διακομιστή {#custom-server-configuration}
 
 ```sh
 # Start with custom host and port
@@ -556,7 +556,7 @@ appium --log-level debug
 appium --base-path /wd/hub
 ```
 
-### Επαλήθευση εγκατάστασης
+### Επαλήθευση εγκατάστασης {#verify-installation}
 
 ```sh
 # Check installed drivers
@@ -569,28 +569,28 @@ appium --version
 curl http://localhost:4723/status
 ```
 
-## Αντιμετώπιση προβλημάτων διαμόρφωσης
+## Αντιμετώπιση προβλημάτων διαμόρφωσης {#troubleshooting-configuration}
 
-### Ο διακομιστής MCP δεν ξεκινά
+### Ο διακομιστής MCP δεν ξεκινά {#mcp-server-not-starting}
 
 1. Επαληθεύστε ότι το npm/npx είναι εγκατεστημένο: `npm --version`
 2. Δοκιμάστε να τον εκτελέσετε χειροκίνητα: `npx @wdio/mcp`
 3. Ελέγξτε τα αρχεία καταγραφής του harness σας για σφάλματα
 
-### Προβλήματα σύνδεσης με το Appium
+### Προβλήματα σύνδεσης με το Appium {#appium-connection-issues}
 
 1. Επαληθεύστε ότι το Appium εκτελείται: `curl http://localhost:4723/status`
 2. Ελέγξτε ότι το `appiumConfig` στο `start_session` αντιστοιχεί στις ρυθμίσεις του διακομιστή Appium
 3. Βεβαιωθείτε ότι το τείχος προστασίας επιτρέπει συνδέσεις στη θύρα του Appium
 
-### Η συνεδρία δεν ξεκινά
+### Η συνεδρία δεν ξεκινά {#session-wont-start}
 
 1. **Πρόγραμμα περιήγησης:** Βεβαιωθείτε ότι το πρόγραμμα περιήγησης-στόχος είναι εγκατεστημένο
 2. **iOS:** Επαληθεύστε ότι το Xcode και οι simulators είναι διαθέσιμοι
 3. **Android:** Ελέγξτε το `ANDROID_HOME` και ότι ο emulator εκτελείται
 4. Εξετάστε τα αρχεία καταγραφής του διακομιστή Appium για λεπτομερή μηνύματα σφάλματος
 
-### Λήξη χρονικού ορίου συνεδριών
+### Λήξη χρονικού ορίου συνεδριών {#session-timeouts}
 
 Αν οι συνεδρίες λήγουν κατά τον εντοπισμό σφαλμάτων:
 1. Αυξήστε το `newCommandTimeout` κατά την εκκίνηση της συνεδρίας

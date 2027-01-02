@@ -5,17 +5,17 @@ title: முறைகள்
 
 பின்வரும் முறைகள் உலகளாவிய WebdriverIO [`browser`](/docs/api/browser)-பொருளுக்கு சேர்க்கப்படுகின்றன.
 
-## சேமிப்பு முறைகள்
+## சேமிப்பு முறைகள் {#save-methods}
 
 :::info குறிப்பு
 திரைகளை ஒப்பிட **விரும்பாத** போது மட்டுமே சேமிப்பு முறைகளைப் பயன்படுத்தவும், ஆனால் ஒரு உறுப்பு/திரைப்பிடிப்பு மட்டுமே வைத்திருக்க விரும்பும்போது.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 ஒரு உறுப்பின் படத்தை சேமிக்கிறது.
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage}
 
 ```ts
 await browser.saveElement(
@@ -30,14 +30,14 @@ await browser.saveElement(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support}
 
 - டெஸ்க்டாப் உலாவிகள்
 - மொபைல் உலாவிகள்
 - மொபைல் ஹைப்ரிட் ஆப்ஸ்
 - மொபைல் நேட்டிவ் ஆப்ஸ்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters}
 
 -   **`element`:**
     -   **கட்டாயம்:** ஆம்
@@ -49,15 +49,15 @@ await browser.saveElement(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [சேமிப்பு விருப்பங்கள்](./method-options#save-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output}
 
 [சோதனை வெளியீடு](./test-output#savescreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 பார்வைக்கான இடத்தின் படத்தை சேமிக்கிறது.
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -70,14 +70,14 @@ await browser.saveScreen(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support-1}
 
 - டெஸ்க்டாப் உலாவிகள்
 - மொபைல் உலாவிகள்
 - மொபைல் ஹைப்ரிட் ஆப்ஸ்
 - மொபைல் நேட்டிவ் ஆப்ஸ்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters-1}
 -   **`tag`:**
     -   **கட்டாயம்:** ஆம்
     -   **வகை:** சரம்
@@ -85,13 +85,13 @@ await browser.saveScreen(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [சேமிப்பு விருப்பங்கள்](./method-options#save-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output-1}
 
 [சோதனை வெளியீடு](./test-output#savescreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage-2}
 
 முழு திரையின் படத்தை சேமிக்கிறது.
 
@@ -106,12 +106,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support-2}
 
 - டெஸ்க்டாப் உலாவிகள்
 - மொபைல் உலாவிகள்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters-2}
 -   **`tag`:**
     -   **கட்டாயம்:** ஆம்
     -   **வகை:** சரம்
@@ -119,15 +119,15 @@ await browser.saveFullPageScreen(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [சேமிப்பு விருப்பங்கள்](./method-options#save-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output-2}
 
 [சோதனை வெளியீடு](./test-output#savescreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 டேப் செய்யக்கூடிய கோடுகள் மற்றும் புள்ளிகளுடன் முழுமையான திரையின் படத்தை சேமிக்கிறது.
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -140,11 +140,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support-3}
 
 - டெஸ்க்டாப் உலாவிகள்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters-3}
 -   **`tag`:**
     -   **கட்டாயம்:** ஆம்
     -   **வகை:** சரம்
@@ -152,11 +152,11 @@ await browser.saveTabbablePage(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [சேமிப்பு விருப்பங்கள்](./method-options#save-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output-3}
 
 [சோதனை வெளியீடு](./test-output#savescreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.
 
-## சரிபார்க்கும் முறைகள்
+## சரிபார்க்கும் முறைகள் {#check-methods}
 
 :::info குறிப்பு
 `check`-முறைகள் முதல் முறையாகப் பயன்படுத்தப்படும்போது, கீழே உள்ள எச்சரிக்கையை பதிவுகளில் காண்பீர்கள். இதன் பொருள் உங்கள் அடிப்படை வரியை உருவாக்க விரும்பினால் `save`- மற்றும் `check`-முறைகளை இணைக்க வேண்டியதில்லை.
@@ -173,11 +173,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 ஒரு உறுப்பின் படத்தை அடிப்படை படத்துடன் ஒப்பிடுகிறது.
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -192,14 +192,14 @@ await browser.checkElement(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support-4}
 
 - டெஸ்க்டாப் உலாவிகள்
 - மொபைல் உலாவிகள்
 - மொபைல் ஹைப்ரிட் ஆப்ஸ்
 - மொபைல் நேட்டிவ் ஆப்ஸ்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters-4}
 -   **`element`:**
     -   **கட்டாயம்:** ஆம்
     -   **வகை:** WebdriverIO உறுப்பு
@@ -210,15 +210,15 @@ await browser.checkElement(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [ஒப்பிடு/சரிபார்க்கும் விருப்பங்கள்](./method-options#compare-check-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output-4}
 
 [சோதனை வெளியீடு](./test-output#checkscreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 பார்வைக்கான இடத்தின் படத்தை அடிப்படை படத்துடன் ஒப்பிடுகிறது.
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -231,14 +231,14 @@ await browser.checkScreen(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support-5}
 
 - டெஸ்க்டாப் உலாவிகள்
 - மொபைல் உலாவிகள்
 - மொபைல் ஹைப்ரிட் ஆப்ஸ்
 - மொபைல் நேட்டிவ் ஆப்ஸ்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters-5}
 -   **`tag`:**
     -   **கட்டாயம்:** ஆம்
     -   **வகை:** சரம்
@@ -246,15 +246,15 @@ await browser.checkScreen(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [ஒப்பிடு/சரிபார்க்கும் விருப்பங்கள்](./method-options#compare-check-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output-5}
 
 [சோதனை வெளியீடு](./test-output#checkscreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 முழு திரையின் படத்தை அடிப்படை படத்துடன் ஒப்பிடுகிறது.
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -267,12 +267,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support-6}
 
 - டெஸ்க்டாப் உலாவிகள்
 - மொபைல் உலாவிகள்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters-6}
 -   **`tag`:**
     -   **கட்டாயம்:** ஆம்
     -   **வகை:** சரம்
@@ -280,15 +280,15 @@ await browser.checkFullPageScreen(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [ஒப்பிடு/சரிபார்க்கும் விருப்பங்கள்](./method-options#compare-check-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output-6}
 
 [சோதனை வெளியீடு](./test-output#checkscreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 டேப் செய்யக்கூடிய கோடுகள் மற்றும் புள்ளிகளுடன் முழுமையான திரையின் படத்தை அடிப்படை படத்துடன் ஒப்பிடுகிறது.
 
-#### பயன்பாடு
+#### பயன்பாடு {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -301,11 +301,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### ஆதரவு
+#### ஆதரவு {#support-7}
 
 - டெஸ்க்டாப் உலாவிகள்
 
-#### அளவுருக்கள்
+#### அளவுருக்கள் {#parameters-7}
 -   **`tag`:**
     -   **கட்டாயம்:** ஆம்
     -   **வகை:** சரம்
@@ -313,6 +313,6 @@ await browser.checkTabbablePage(
     -   **கட்டாயம்:** இல்லை
     -   **வகை:** விருப்பங்களின் ஒரு பொருள், [ஒப்பிடு/சரிபார்க்கும் விருப்பங்கள்](./method-options#compare-check-options) பார்க்கவும்
 
-#### வெளியீடு:
+#### வெளியீடு: {#output-7}
 
 [சோதனை வெளியீடு](./test-output#checkscreenelementfullpagescreen) பக்கத்தைப் பார்க்கவும்.

@@ -11,14 +11,14 @@ import TabItem from '@theme/TabItem';
 
 यह सेवा [WebdriverIO](http://webdriver.io/) के साथ उपयोग के लिए है और यह कंटेनरीकृत अनुप्रयोगों के विरुद्ध/उपयोग करके फंक्शनल/इंटीग्रेशन परीक्षण चलाने में मदद करती है। यह लोकप्रिय [Docker](https://www.docker.com/) सेवा (अलग से स्थापित) का उपयोग कंटेनर चलाने के लिए करती है।
 
-## इसका उपयोग क्यों करें?
+## इसका उपयोग क्यों करें? {#why-use-it}
 आदर्श रूप से आपके परीक्षण CI/CD पाइपलाइन की किसी विविधता में चलेंगे जहां अक्सर कोई "वास्तविक" ब्राउज़र और अन्य संसाधन नहीं होते हैं जिन पर आपका एप्लिकेशन निर्भर करता है। Docker के आगमन के साथ व्यावहारिक रूप से सभी आवश्यक एप्लिकेशन निर्भरताओं को कंटेनरीकृत किया जा सकता है।
 इस सेवा के साथ आप अपने एप्लिकेशन कंटेनर या [docker-selenium](https://github.com/SeleniumHQ/docker-selenium) को अपने CI में और पूर्ण अलगाव में चला सकते हैं (मानते हुए कि CI में Docker को निर्भरता के रूप में स्थापित किया जा सकता है)। यदि आपके एप्लिकेशन को आपके मुख्य OS से अलगाव के स्तर की आवश्यकता है तो स्थानीय विकास के लिए भी यही लागू हो सकता है।
 
-## यह कैसे काम करता है
+## यह कैसे काम करता है {#how-it-works}
 सेवा एक मौजूदा docker इमेज चलाएगी और एक बार जब वह तैयार हो जाती है, तो WebdriverIO परीक्षण शुरू करेगी जिन्हें आपके कंटेनरीकृत एप्लिकेशन के खिलाफ चलाना चाहिए।
 
-## स्थापना
+## स्थापना {#installation}
 
 चलाएँ:
 
@@ -28,7 +28,7 @@ npm install wdio-docker-service --save-dev
 
 WebdriverIO को कैसे स्थापित करें इसके निर्देश [यहां](https://webdriver.io/docs/gettingstarted) पाए जा सकते हैं।
 
-## कॉन्फ़िगरेशन
+## कॉन्फ़िगरेशन {#configuration}
 डिफ़ॉल्ट रूप से, Google Chrome, Firefox और PhantomJS होस्ट सिस्टम पर स्थापित होने पर उपलब्ध हैं।
 सेवा का उपयोग करने के लिए आपको अपनी सेवा सरणी में `docker` जोड़ना होगा:
 
@@ -41,9 +41,9 @@ exports.config = {
 };
 ```
 
-## विकल्प
+## विकल्प {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 Docker कंटेनर चलाने के लिए आवश्यक विभिन्न विकल्प
 
 प्रकार: `Object`
@@ -67,14 +67,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 Docker कंटेनर नाम टैग। स्थानीय या Docker HUB से हो सकता है।
 
 प्रकार: `String`
 
 आवश्यक: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 कॉन्फ़िगरेशन जो परीक्षण शुरू करने से पहले आपके कंटेनरों की तत्परता की जांच करता है। सामान्यतः यह एक localhost URL होगा।
 यदि healthCheck कॉन्फ़िगर नहीं किया गया है, तो Webdriver Docker कंटेनर शुरू होने के तुरंत बाद परीक्षण चलाना शुरू कर देगा, जो
 शायद बहुत जल्दी हो सकता है क्योंकि Docker कंटेनर के अंदर वेब सेवा को शुरू होने में समय लगता है।
@@ -100,7 +100,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 `docker run` कमांड द्वारा उपयोग किए जाने वाले विकल्पों का मानचित्र। `run` कमांड पर अधिक विवरण के लिए [यहां](https://docs.docker.com/edge/engine/reference/commandline/run/) क्लिक करें।
 
 किसी भी एकल-अक्षर विकल्प को `-[option]` में परिवर्तित किया जाएगा (जैसे `d: true` -> `-d`)।
@@ -122,25 +122,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 कोई भी आर्ग्युमेंट जिसे आप कंटेनर में पास करना चाहते हैं। Docker run CLI में `[ARG...]` से मेल खाता है।
 
 प्रकार: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 कोई भी कमांड जिसे आप कंटेनर में पास करना चाहते हैं। Docker run CLI में `[COMMAND]` से मेल खाता है।
 
 प्रकार: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 एक कॉलबैक विधि जिसे तब कॉल किया जाता है जब Docker एप्लिकेशन तैयार होता है। तत्परता `healthCheck` URL को पिंग करने की क्षमता से निर्धारित होती है।
 
 प्रकार: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 वह पथ जहां docker कंटेनर से लॉग्स संग्रहीत किए जाने चाहिए
 
 प्रकार: `String`
 
-## परीक्षण उपयोग के मामले / रेसिपीज़
+## परीक्षण उपयोग के मामले / रेसिपीज़ {#testing-use-cases--recipes}
 अधिक विवरण के लिए कृपया हमारे [Wiki](https://github.com/stsvilik/wdio-docker-service/wiki) पर जाएं।

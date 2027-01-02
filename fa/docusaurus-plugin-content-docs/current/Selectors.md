@@ -33,7 +33,7 @@ description: "عناصر را با CSS، متن، XPath، نام دسترسی‌
 | `$('aria/Submit')` | ✅ خوب | خوب. شبیه نحوهٔ تعامل کاربر با صفحه است. توصیه می‌شود از فایل‌های ترجمه استفاده کنید تا تست‌هایتان با به‌روزرسانی ترجمه‌ها از کار نیفتند. در نشست‌های WebDriver BiDi این انتخابگر از درخت دسترسی‌پذیری مرورگر استفاده می‌کند. در نشست‌های Classic به XPath بازمی‌گردد و ممکن است در صفحات بزرگ کندتر باشد. |
 | `$('button=Submit')` | ✅ همیشه | بهترین. شبیه نحوهٔ تعامل کاربر با صفحه است و سریع است. توصیه می‌شود از فایل‌های ترجمه استفاده کنید تا تست‌هایتان با به‌روزرسانی ترجمه‌ها از کار نیفتند. |
 
-## حالت سخت‌گیرانه
+## حالت سخت‌گیرانه {#strict-mode}
 
 از نسخهٔ v10، دستور [`$`](/docs/api/browser/$) __سخت‌گیرانه__ است: دقیقاً یک عنصر را نمایش می‌دهد. اگر انتخابگر با بیش از یک عنصر مطابقت داشته باشد، دستور به‌جای انتخاب بی‌صدای اولین مورد منطبق، خطای `StrictSelectorError` پرتاب می‌کند:
 
@@ -47,7 +47,7 @@ await $('button').click()
 
 این قانون برای هر مرحله از یک [زنجیره](#chain-selectors) و برای هر نوع انتخابگری که `$` می‌پذیرد اعمال می‌شود — انتخابگرهای رشته‌ای (از جمله آن‌هایی که به shadow DOM نفوذ می‌کنند)، [توابع JS](#js-function)، [انتخابگرهای موبایل](#mobile-selectors) و ارجاع‌های [راهبرد سفارشی](#custom-selector-strategies).
 
-### چه چیزهایی تحت تأثیر قرار نمی‌گیرند
+### چه چیزهایی تحت تأثیر قرار نمی‌گیرند {#what-is-not-affected}
 
 - `$$` همچنان صفر یا چند عنصر را به‌صورت یک [`ElementArray`](/docs/api/browser/$$) برمی‌گرداند. پیش از خواندن تعداد یا استفاده از `for...of`، لیست (یا `.length` آن) را await کنید. `for await` مستقیماً روی لیست کار می‌کند.
 - دستورهای کمکی اختصاصی `custom$`، `shadow$` و `react$` سخت‌گیرانه نیستند — آن‌ها همچنان اولین مورد منطبق را برمی‌گردانند، همان‌طور که همتایان `$$` آن‌ها نیز چنین می‌کنند.
@@ -60,7 +60,7 @@ await $('button').click()
 
 :::
 
-## انتخابگر پرس‌وجوی CSS
+## انتخابگر پرس‌وجوی CSS {#css-query-selector}
 
 اگر خلاف آن مشخص نشده باشد، WebdriverIO عناصر را با استفاده از الگوی [انتخابگر CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) جستجو می‌کند، برای مثال:
 
@@ -68,7 +68,7 @@ await $('button').click()
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## متن پیوند
+## متن پیوند {#link-text}
 
 برای به‌دست آوردن یک عنصر anchor که متن خاصی در آن وجود دارد، متن را با یک علامت مساوی (`=`) در ابتدای آن جستجو کنید.
 
@@ -84,7 +84,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## متن جزئی پیوند
+## متن جزئی پیوند {#partial-link-text}
 
 برای یافتن یک عنصر anchor که متن قابل مشاهدهٔ آن تا حدی با مقدار جستجوی شما مطابقت دارد،
 آن را با قرار دادن `*=` در ابتدای رشتهٔ جستجو (مثلاً `*=driver`) جستجو کنید.
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // کار نمی‌کند!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## عنصر با متن مشخص
+## عنصر با متن مشخص {#element-with-certain-text}
 
 همین تکنیک را می‌توان برای عناصر نیز به کار برد. علاوه بر این، امکان تطبیق بدون حساسیت به حروف کوچک و بزرگ با استفاده از `.=` یا `.*=` در پرس‌وجو نیز وجود دارد.
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // کار نمی‌کند!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## نام تگ
+## نام تگ {#tag-name}
 
 برای جستجوی عنصری با نام تگ مشخص، از `<tag>` یا `<tag />` استفاده کنید.
 
@@ -159,7 +159,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## ویژگی Name
+## ویژگی Name {#name-attribute}
 
 برای جستجوی عناصری با ویژگی name مشخص، از یک انتخابگر CSS مانند `[name="some-name"]` استفاده کنید. در یک نشست موبایل، همین شکل کوتاه با راهبرد لوکیتور `name` در Appium ارسال می‌شود:
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __نکته:__ راهبرد لوکیتور `name` یک لوکیتور Appium است. نشست‌های دسکتاپ `[name="some-name"]` را روی راهبرد CSS نگه می‌دارند.
 
-## xPath
+## xPath {#xpath}
 
 همچنین امکان جستجوی عناصر از طریق یک [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath) مشخص وجود دارد.
 
@@ -195,7 +195,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## انتخابگر نام دسترسی‌پذیری
+## انتخابگر نام دسترسی‌پذیری {#accessibility-name-selector}
 
 عناصر را بر اساس نام دسترسی‌پذیر (accessible name) آن‌ها جستجو کنید. نام دسترسی‌پذیر همان چیزی است که صفحه‌خوان هنگام دریافت فوکوس توسط آن عنصر اعلام می‌کند. مقدار نام دسترسی‌پذیر می‌تواند هم محتوای بصری و هم جایگزین‌های متنی پنهان باشد.
 
@@ -207,7 +207,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::
 
-### دریافت با `aria-label`
+### دریافت با `aria-label` {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### دریافت با `aria-labelledby`
+### دریافت با `aria-labelledby` {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### دریافت با محتوا
+### دریافت با محتوا {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### دریافت با عنوان
+### دریافت با عنوان {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### دریافت با ویژگی `alt`
+### دریافت با ویژگی `alt` {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -257,7 +257,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L114-L115
 ```
 
-## انتخابگر نقش
+## انتخابگر نقش {#role-selector}
 
 عناصر را بر اساس نقش ARIA و نام دسترسی‌پذیر آن‌ها جستجو کنید، به همان شکلی که یک صفحه‌خوان آن‌ها را توصیف می‌کند: «دکمهٔ *Add to cart*». ترکیب نقش و نام حتی زمانی که نام کلاس‌ها، شناسه‌های تست یا ساختار DOM تغییر می‌کنند، همچنان تطبیق پیدا می‌کند.
 
@@ -284,7 +284,7 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 در یک نشست WebDriver Classic، و زمانی که مرورگر از لوکیتور نقش پشتیبانی نمی‌کند، WebdriverIO نقش و نام دسترسی‌پذیر را در صفحه با [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api) محاسبه می‌کند؛ همان پیاده‌سازی‌ای که Testing Library استفاده می‌کند. یک فیلد متنی بدون برچسب، همان‌طور که مرورگرها عمل می‌کنند، با `placeholder` خود نام‌گذاری می‌شود. انتخابگر نقش در زمینهٔ اپلیکیشن بومی موبایل در دسترس نیست. در آنجا از یک [accessibility id](#accessibility-id) استفاده کنید.
 
-## ARIA - ویژگی Role
+## ARIA - ویژگی Role {#aria---role-attribute}
 
 برای جستجوی عناصر بر اساس [نقش‌های ARIA](https://www.w3.org/TR/html-aria/#docconformance)، می‌توانید مستقیماً نقش عنصر را مانند `[role=button]` به‌عنوان پارامتر انتخابگر مشخص کنید. این انتخابگر نقش را از نام و ویژگی‌های عنصر تقریب می‌زند. [انتخابگر نقش](#role-selector) را ترجیح دهید، که از نقشی که مرورگر محاسبه می‌کند استفاده می‌کند و می‌تواند نام دسترسی‌پذیر را نیز تطبیق دهد:
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## ویژگی ID
+## ویژگی ID {#id-attribute}
 
 راهبرد لوکیتور «id» در پروتکل WebDriver پشتیبانی نمی‌شود و برای یافتن عناصر با استفاده از ID باید به‌جای آن از راهبردهای انتخابگر CSS یا xPath استفاده کرد.
 
@@ -314,7 +314,7 @@ const button = await $('//*[@id="someid"]')
 const button = await $('id=resource-id/iosname')
 ```
 
-## تابع JS
+## تابع JS {#js-function}
 
 همچنین می‌توانید از توابع جاوااسکریپت برای دریافت عناصر با استفاده از APIهای بومی وب استفاده کنید. البته این کار را فقط در یک زمینهٔ وب (مثلاً `browser`، یا زمینهٔ وب در موبایل) می‌توانید انجام دهید.
 
@@ -330,7 +330,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## انتخابگرهای عمیق
+## انتخابگرهای عمیق {#deep-selectors}
 
 :::warning
 
@@ -352,13 +352,13 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L147-L149
 ```
 
-## انتخابگرهای موبایل
+## انتخابگرهای موبایل {#mobile-selectors}
 
 برای تست موبایل هیبریدی، مهم است که سرور اتوماسیون پیش از اجرای دستورها در *زمینهٔ* (context) درست قرار داشته باشد. برای خودکارسازی ژست‌ها، درایور در حالت ایدئال باید روی زمینهٔ بومی (native) تنظیم شود. اما برای انتخاب عناصر از DOM، درایور باید روی زمینهٔ webview پلتفرم تنظیم شود. *تنها در این صورت* می‌توان از روش‌های ذکرشده در بالا استفاده کرد.
 
 برای تست موبایل بومی، جابه‌جایی بین زمینه‌ها وجود ندارد، زیرا باید از راهبردهای موبایل استفاده کنید و مستقیماً از فناوری اتوماسیون زیربنایی دستگاه بهره ببرید. این به‌ویژه زمانی مفید است که یک تست به کنترل دقیق‌تری بر یافتن عناصر نیاز دارد.
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 فریم‌ورک UI Automator اندروید روش‌های متعددی برای یافتن عناصر ارائه می‌دهد. می‌توانید از [API مربوط به UI Automator](https://developer.android.com/tools/testing-support-library/index.html#uia-apis)، به‌ویژه [کلاس UiSelector](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector) برای یافتن عناصر استفاده کنید. در Appium شما کد Java را به‌صورت یک رشته به سرور ارسال می‌کنید، که آن را در محیط اپلیکیشن اجرا کرده و عنصر یا عناصر را برمی‌گرداند.
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher و ViewMatcher (فقط Espresso)
+### Android DataMatcher و ViewMatcher (فقط Espresso) {#android-datamatcher-and-viewmatcher-espresso-only}
 
 راهبرد DataMatcher اندروید روشی برای یافتن عناصر با [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction) فراهم می‌کند
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (فقط Espresso)
+### Android View Tag (فقط Espresso) {#android-view-tag-espresso-only}
 
 راهبرد view tag روشی آسان برای یافتن عناصر بر اساس [tag](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29) آن‌ها فراهم می‌کند.
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 هنگام خودکارسازی یک اپلیکیشن iOS، می‌توان از [فریم‌ورک UI Automation](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html) اپل برای یافتن عناصر استفاده کرد.
 
@@ -414,7 +414,7 @@ await button.click()
 
 همچنین می‌توانید از جستجوی predicate در iOS UI Automation در Appium برای پالایش بیشتر انتخاب عناصر استفاده کنید. برای جزئیات [اینجا](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) را ببینید.
 
-### رشته‌های predicate و class chainها در iOS XCUITest
+### رشته‌های predicate و class chainها در iOS XCUITest {#ios-xcuitest-predicate-strings-and-class-chains}
 
 در iOS 10 و بالاتر (با استفاده از درایور `XCUITest`)، می‌توانید از [رشته‌های predicate](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules) استفاده کنید:
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### رشته‌های predicate و class chainها در Android UiAutomator2
+### رشته‌های predicate و class chainها در Android UiAutomator2 {#android-uiautomator2-predicate-strings-and-class-chains}
 
 با `appium-uiautomator2-driver` نسخهٔ 10.2.0 و بالاتر، می‌توانید از راهبرد لوکیتور `-android predicate string` استفاده کنید:
 
@@ -450,7 +450,7 @@ const button = await $(`-android class chain:${selector}`)
 await button.click()
 ```
 
-### Accessibility ID
+### Accessibility ID {#accessibility-id}
 
 راهبرد لوکیتور `accessibility id` برای خواندن یک شناسهٔ یکتا برای یک عنصر رابط کاربری طراحی شده است. مزیت آن این است که در طول بومی‌سازی یا هر فرایند دیگری که ممکن است متن را تغییر دهد، تغییر نمی‌کند. علاوه بر این، اگر عناصری که از نظر عملکردی یکسان هستند accessibility id یکسانی داشته باشند، می‌تواند در ایجاد تست‌های چندسکویی کمک کند.
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### نام کلاس
+### نام کلاس {#class-name}
 
 راهبرد `class name` یک `string` است که نمایانگر یک عنصر رابط کاربری در نمای فعلی است.
 
@@ -481,7 +481,7 @@ await $('android.widget.DatePicker').click()
 await $('CYIPushButtonView').click()
 ```
 
-## انتخابگرهای زنجیره‌ای
+## انتخابگرهای زنجیره‌ای {#chain-selectors}
 
 اگر می‌خواهید در پرس‌وجوی خود دقیق‌تر باشید، می‌توانید انتخابگرها را تا زمانی که عنصر درست را پیدا کنید
 به هم زنجیر کنید. اگر `element` را پیش از دستور اصلی خود فراخوانی کنید، WebdriverIO پرس‌وجو را از آن عنصر آغاز می‌کند.
@@ -516,7 +516,7 @@ await $('CYIPushButtonView').click()
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### انتخابگر تصویر Appium
+### انتخابگر تصویر Appium {#appium-image-selector}
 
 با استفاده از راهبرد لوکیتور `-image`، می‌توان یک فایل تصویری را که نمایانگر عنصری است که می‌خواهید به آن دسترسی داشته باشید، به Appium ارسال کرد.
 
@@ -538,7 +538,7 @@ await elem.click()
 می‌توانید این مشکل را با به‌روزرسانی تنظیمات سرور Appium برطرف کنید؛ برای تنظیمات، [مستندات Appium](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)
 و برای توضیح مفصل، [این نظر](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579) را ببینید.
 
-## انتخابگرهای React
+## انتخابگرهای React {#react-selectors}
 
 WebdriverIO روشی برای انتخاب کامپوننت‌های React بر اساس نام کامپوننت فراهم می‌کند. برای این کار، دو دستور در اختیار دارید: `react$` و `react$$`.
 
@@ -548,7 +548,7 @@ WebdriverIO روشی برای انتخاب کامپوننت‌های React بر 
 
 این دستورها با React نسخهٔ ۱۶ تا ۱۹، برای اپلیکیشنی که با `createRoot` یا با `ReactDOM.render` آغاز می‌شود، کار می‌کنند. آن‌ها کامپوننت‌های رندر فعلی را می‌خوانند، بنابراین کامپوننت‌هایی را که یک تغییر state اضافه کرده نیز پیدا می‌کنند. اگر React هنوز یک root از صفحه را رندر نکرده باشد، تا ۵ ثانیه برای آن صبر می‌کنند.
 
-#### مثال پایه
+#### مثال پایه {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 اکنون که عنصر WebdriverIO را در متغیر `myCmp` ذخیره کرده‌اید، می‌توانید دستورهای عنصر را روی آن اجرا کنید.
 
-#### فیلتر کردن کامپوننت‌ها
+#### فیلتر کردن کامپوننت‌ها {#filtering-components}
 
 می‌توانید انتخاب خود را بر اساس props و/یا state کامپوننت فیلتر کنید. برای این کار، `props` و/یا `state` را در آرگومان دوم دستور ارسال کنید.
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 یک فیلتر زمانی تطبیق پیدا می‌کند که هر یک از کلیدهای آن که کامپوننت نیز دارد، مطابقت داشته باشد. کلیدی که کامپوننت ندارد نادیده گرفته می‌شود. یک شیء تودرتو به همین شکل تطبیق پیدا می‌کند و یک آرایه زمانی تطبیق پیدا می‌کند که حداقل یک مقدار مشترک با آرایهٔ کامپوننت داشته باشد. `null`، `false` و `0` با همان مقدار تطبیق پیدا می‌کنند. برای یک کامپوننت تابعی دارای hook، state همان state اولین hook (`useState` یا `useReducer`) است: اگر اولین hook، hook دیگری مانند `useRef` باشد، فیلتر state تطبیق پیدا نمی‌کند. با وجود هر دوی `props` و `state`، کامپوننت باید با هر دو مطابقت داشته باشد.
 
-#### قواعد انتخابگر
+#### قواعد انتخابگر {#selector-rules}
 
 - `*` با یک یا چند کاراکتر مطابقت دارد: `browser.react$$('My*')` کامپوننت‌های `MyComponent` و `MyOtherComponent` را پیدا می‌کند.
 - نام‌هایی که با فاصله از هم جدا شده‌اند، کامپوننتی درون کامپوننت دیگر را پیدا می‌کنند: `browser.react$$('List Item')` هر `Item` درون یک `List` را پیدا می‌کند.
@@ -642,7 +642,7 @@ const myCmp = await browser.react$('MyComponent', {
 - کامپوننتی که فقط متن رندر می‌کند، یک گرهٔ متنی برمی‌گرداند. با WebDriver Classic، یک گرهٔ متنی قابل بازگرداندن نیست و دستور با خطای `javascript error: circular reference` شکست می‌خورد.
 - در حالی که React یک مرز `Suspense` از یک صفحهٔ رندرشده در سرور را hydrate می‌کند، کامپوننت‌های درون آن هنوز وجود ندارند. صبر کنید تا hydrate شدن صفحه تمام شود.
 
-#### کار با `React.Fragment`
+#### کار با `React.Fragment` {#dealing-with-reactfragment}
 
 هنگام استفاده از دستور `react$` برای انتخاب [fragmentهای](https://reactjs.org/docs/fragments.html) React، WebdriverIO اولین فرزند آن کامپوننت را به‌عنوان گرهٔ کامپوننت برمی‌گرداند. اگر از `react$$` استفاده کنید، آرایه‌ای شامل تمام گره‌های HTML درون fragmentهایی که با انتخابگر مطابقت دارند دریافت خواهید کرد.
 
@@ -680,7 +680,7 @@ await browser.react$$('MyComponent') // عناصر WebdriverIO مربوط به �
 
 **نکته:** اگر چند نمونه از `MyComponent` داشته باشید و از `react$$` برای انتخاب این کامپوننت‌های fragment استفاده کنید، یک آرایهٔ تک‌بعدی از تمام گره‌ها به شما برگردانده می‌شود. به عبارت دیگر، اگر ۳ نمونه از `<MyComponent />` داشته باشید، آرایه‌ای با شش عنصر WebdriverIO به شما برگردانده می‌شود.
 
-## راهبردهای انتخابگر سفارشی
+## راهبردهای انتخابگر سفارشی {#custom-selector-strategies}
 
 
 اگر اپلیکیشن شما به روش خاصی برای دریافت عناصر نیاز دارد، می‌توانید خودتان یک راهبرد انتخابگر سفارشی تعریف کنید که با `custom$` و `custom$$` قابل استفاده باشد. برای این کار، راهبرد خود را یک بار در ابتدای تست، مثلاً در یک hook از نوع `before`، ثبت کنید:

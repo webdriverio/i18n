@@ -14,7 +14,7 @@ Serwer WebdriverIO MCP natywnie obsługuje uruchamianie sesji automatyzacji prze
 
 Wszyscy pięciu dostawców korzysta z tego samego przepływu pracy: ustaw poświadczenia, opcjonalnie prześlij aplikację mobilną, a następnie wywołaj `start_session` z nazwą dostawcy. Różnice, takie jak obsługa tuneli i etykiety raportowania, opisano w sekcji Uwagi dotyczące poszczególnych dostawców. Dla dowolnego innego punktu końcowego W3C WebDriver zobacz [Dostawca zewnętrzny](#external-provider).
 
-## Wymagania wstępne
+## Wymagania wstępne {#prerequisites}
 
 Przed uruchomieniem serwera MCP ustaw swoje poświadczenia jako zmienne środowiskowe:
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [Ustawienia konta](https://testingbot.com/membership)              |
 | Digital.ai   | `DIGITALAI_CLOUD_URL` (host) | `DIGITALAI_ACCESS_KEY`    | Twoje konto Digital.ai Testing                                     |
 
-## Automatyzacja przeglądarek
+## Automatyzacja przeglądarek {#browser-automation}
 
 Uruchom sesję przeglądarkową u dowolnego dostawcy chmurowego, ustawiając `provider` w `start_session`:
 
@@ -95,7 +95,7 @@ start_session({
 
 Wszyscy dostawcy obsługują `browser`: `"chrome"`, `"firefox"`, `"edge"`, `"safari"`. Jeśli pominiesz `os` / `osVersion`, dostawca użyje rozsądnych wartości domyślnych (zazwyczaj najnowszego Linuksa dla sesji przeglądarkowych).
 
-### Wartości systemu operacyjnego
+### Wartości systemu operacyjnego {#operating-system-values}
 
 `os` i `osVersion` są przekazywane do dostawcy bez zmian, więc używaj nazw stosowanych w API i dokumentacji danego dostawcy. Wartości są natywne dla dostawcy i nie są normalizowane między dostawcami:
 
@@ -109,7 +109,7 @@ Wszyscy dostawcy obsługują `browser`: `"chrome"`, `"firefox"`, `"edge"`, `"saf
 
 BrowserStack wysyła `os` i `osVersion` jako osobne capabilities. Sauce Labs, TestMu, TestingBot i Digital.ai łączą je spacją w jedną nazwę platformy, więc `macOS` i `15` stają się `macOS 15`. Pusta wartość `osVersion` jest pomijana.
 
-### Regiony Sauce Labs
+### Regiony Sauce Labs {#sauce-labs-regions}
 
 Sauce Labs obsługuje wiele regionów centrów danych. Ustaw parametr `region` w `start_session`:
 
@@ -124,11 +124,11 @@ start_session({
 
 Obsługiwane wartości: `"us-west-1"`, `"eu-central-1"` (domyślna), `"apac-southeast-1"`.
 
-## Automatyzacja aplikacji mobilnych
+## Automatyzacja aplikacji mobilnych {#mobile-app-automation}
 
 Przepływ pracy dla urządzeń mobilnych składa się z trzech kroków, identycznych dla wszystkich dostawców:
 
-### Krok 1: Prześlij swoją aplikację
+### Krok 1: Prześlij swoją aplikację {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 W przypadku Sauce Labs dodaj `region` odpowiadający regionowi Twojego magazynu (domyślnie `"eu-central-1"`).
 
-### Krok 2: Wyświetl dostępne aplikacje
+### Krok 2: Wyświetl dostępne aplikacje {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ Opcjonalne parametry dla wszystkich dostawców:
 
 BrowserStack obsługuje również `organizationWide: true`, aby wyświetlić wszystkie przesłane pliki organizacji. Sauce Labs akceptuje `region`.
 
-### Krok 3: Uruchom sesję
+### Krok 3: Uruchom sesję {#step-3-start-the-session}
 
 Użyj referencji do aplikacji z `upload_app` lub `customId`:
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## Lokalny tunel
+## Lokalny tunel {#local-tunnel}
 
 BrowserStack, Sauce Labs, TestMu i TestingBot obsługują lokalny tunel, dzięki któremu sesje w chmurze mogą łączyć się z serwerami na Twojej maszynie (localhost, środowiska stagingowe, usługi wewnętrzne). Digital.ai nie obsługuje tuneli, a `tunnel` nie ma żadnego efektu przy `provider: "digitalai"` ani `provider: "external"`.
 
 Serwer MCP używa **ujednoliconego parametru `tunnel`**, który działa identycznie u wszystkich dostawców:
 
-### Tunel zarządzany automatycznie (zalecane)
+### Tunel zarządzany automatycznie (zalecane) {#auto-managed-tunnel-recommended}
 
 Serwer MCP automatycznie uruchamia i zatrzymuje tunel:
 
@@ -239,7 +239,7 @@ Przed pierwszą sesją z `tunnel: true` serwer MCP zajmuje się pobraniem i uruc
 
 Tunel zatrzymuje się automatycznie po zamknięciu sesji.
 
-### Tunel zewnętrzny
+### Tunel zewnętrzny {#external-tunnel}
 
 Jeśli tunel działa już w osobnym procesie:
 
@@ -255,7 +255,7 @@ start_session({
 
 `"external"` informuje serwer MCP, że tunel już działa; ustawia on odpowiednie flagi capabilities, ale nie uruchamia ani nie zatrzymuje żadnego procesu. Ustaw `tunnelName` tak, aby odpowiadał działającemu tunelowi.
 
-### Ręczna konfiguracja tunelu
+### Ręczna konfiguracja tunelu {#manual-tunnel-setup}
 
 Jeśli wolisz uruchamiać tunel ręcznie, odczytaj instrukcje konfiguracji z zasobu MCP dla swojego dostawcy i platformy. Na przykład:
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 Każdy zasób zwraca adres URL pobierania, polecenia specyficzne dla platformy oraz instrukcje uruchamiania demona.
 
-## Raportowanie
+## Raportowanie {#reporting}
 
 Oznaczaj sesje etykietami projektu, buildu i sesji na potrzeby panelu dostawcy. Działa to identycznie w BrowserStack, Sauce Labs, TestMu i TestingBot. Digital.ai używa etykiety sesji — lub etykiety projektu, gdy ta nie jest ustawiona — jako nazwy testu; `build` nie jest wysyłany.
 
@@ -290,28 +290,28 @@ Sesje pojawiają się w panelu dostawcy pod wskazanym projektem i buildem:
 - TestMu: [Panel automatyzacji](https://automation.lambdatest.com)
 - TestingBot: [Wyniki testów](https://testingbot.com/members)
 
-## Uwagi dotyczące poszczególnych dostawców
+## Uwagi dotyczące poszczególnych dostawców {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - Sesje przeglądarkowe: `os` akceptuje `"Windows"` lub `"OS X"`. Wersje Windows: `"10"`, `"11"`. Wersje macOS: `"Ventura"`, `"Sonoma"`, `"Sequoia"`.
 - API zarządzania aplikacjami: `organizationWide: true` w `list_apps` wyświetla wszystkie pliki przesłane przez zespół.
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **Regiony mają znaczenie.** Domyślnym regionem jest `eu-central-1`. Jeśli Twoje konto znajduje się w innym regionie, ustaw odpowiednio `region` w `start_session`, `list_apps` i `upload_app`.
 - Sesje mobilne obsługują `automationName` (`"XCUITest"` lub `"UiAutomator2"`); wartości domyślne są dobrane odpowiednio do platformy.
 - `SAUCE_REGION` zmienia jedynie region w poleceniu uruchomienia zwracanym przez `wdio://saucelabs/local-binary` (domyślnie `eu-central-1`). Nie ustawia regionu dla `start_session`; w tym celu przekaż `region`.
 - Tunel Sauce Connect jest zarządzany automatycznie za pomocą pakietu npm `saucelabs`. Dla `tunnel: true` nie jest potrzebny zewnętrzny plik binarny.
 
-### TestMu
+### TestMu {#testmu}
 
 - Nazwa dostawcy to `"testmu"` w `start_session`, `list_apps` i `upload_app`.
 - Sesje przeglądarkowe łączą się z `hub.lambdatest.com`; sesje mobilne łączą się z `mobile-hub.lambdatest.com`; jest to obsługiwane automatycznie.
 - Tunel jest zarządzany automatycznie za pomocą pakietu npm `@lambdatest/node-tunnel`.
 - Zarządzanie aplikacjami mobilnymi pobiera aplikacje Android i iOS za pomocą osobnych wywołań API, a następnie scala wyniki.
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - Nazwa dostawcy to `"testingbot"` w `start_session`, `list_apps` i `upload_app`.
 - Zarówno sesje przeglądarkowe, jak i mobilne łączą się z `hub.testingbot.com` na porcie 443 (obsługiwane automatycznie).
@@ -320,7 +320,7 @@ Sesje pojawiają się w panelu dostawcy pod wskazanym projektem i buildem:
 - Brak parametru regionu — hub TestingBot jest globalny.
 - Obsługiwany jest tryb mobilnej przeglądarki/emulatora: ustaw `platform: "android"` lub `"ios"` z nazwą `browser` (np. `"chrome"`) zamiast `app`.
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **Host.** `DIGITALAI_CLOUD_URL` to host Twojej chmury. Schemat, końcowe `/wd/hub` oraz końcowe ukośniki są usuwane, więc działają zarówno `https://cloud.example.com`, jak i `cloud.example.com`. Sesje łączą się z `https://<host>/wd/hub` na porcie 443.
 - **Poświadczenia.** Sesje wysyłają `DIGITALAI_ACCESS_KEY` jako capability klucza dostępu. `list_apps` i `upload_app` wysyłają go jako token Bearer.

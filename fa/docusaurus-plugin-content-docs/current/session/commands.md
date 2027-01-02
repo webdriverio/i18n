@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## فلگ‌های سراسری
+## فلگ‌های سراسری {#global-flags}
 
 | فلگ | توضیحات |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 کدهای خروج: 0 موفقیت، 1 شکست اکشن یا کد شما، 2 خطای نحوه‌ی استفاده، 3 نبودِ وابستگی یا اعتبارنامه، 4 نشستی با آن نام وجود ندارد.
 
-## `open`
+## `open` {#open}
 
 شروع یک نشست: browser، android، ios، macos، windows، electron، tauri، dioxus یا یک فایل پیکربندی wdio.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 همچنین ببینید: [`snapshot`](#snapshot)، [`close`](#close)، [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 پایان دادن به نشست و متوقف کردن daemon آن.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 همچنین ببینید: [`open`](#open)، [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 فهرست نشست‌های در حال اجرا.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 همچنین ببینید: [`info`](#info)، [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 نمایش جزئیات نشست.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 همچنین ببینید: [`list`](#list)، [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 بستن و باز کردن مجدد با همان هدف و فلگ‌ها.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 همچنین ببینید: [`open`](#open)، [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 اگر نشست در حال اجرا باشد با کد 0 خارج می‌شود، در غیر این صورت با کد 4.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 همچنین ببینید: [`list`](#list)، [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 اجرای کد WebdriverIO از stdin، -e یا یک فایل.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 همچنین ببینید: [`helpers`](#helpers)، [`history`](#history)، [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 فهرست helperهای پروژه از .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 همچنین ببینید: [`exec`](#exec)، [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 اسنپ‌شات دسترس‌پذیری همراه با refها. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 همچنین ببینید: [`find`](#find)، [`diff`](#diff)، [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 خواندن متن صفحه به‌صورت Markdown. قابل اعمال بر: وب.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 همچنین ببینید: [`find`](#find)، [`snapshot`](#snapshot)، [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 جستجوی متن در یک اسنپ‌شات تازه. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 همچنین ببینید: [`snapshot`](#snapshot)، [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 مقایسه‌ی یک اسنپ‌شات تازه با اسنپ‌شات قبلی. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 همچنین ببینید: [`snapshot`](#snapshot)، [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 ذخیره‌ی یک PNG از viewport، یک عنصر یا کل صفحه. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 همچنین ببینید: [`visual`](#visual)، [`pdf`](#pdf)، [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 ذخیره‌ی صفحه‌ی فعلی به‌صورت PDF. قابل اعمال بر: وب.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 همچنین ببینید: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 ذخیره‌ی HTML صفحه یا XML اپ. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 همچنین ببینید: [`snapshot`](#snapshot)، [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 خواندن text، html، value، یک attribute، عنوان، URL، تعداد یا یک کادر. قابل اعمال بر: وب.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 همچنین ببینید: [`is`](#is)، [`wait`](#wait)، [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 بررسی اینکه یک عنصر visible، enabled یا checked است. قابل اعمال بر: وب.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 همچنین ببینید: [`get`](#get)، [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 چاپ لاگ‌های console، خطاهای صفحه، شبکه و دستگاه از آخرین فراخوانی. قابل اعمال بر: وب، موبایل بومی.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 همچنین ببینید: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 باز کردن یک URL. قابل اعمال بر: وب.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 همچنین ببینید: [`back`](#back)، [`reload`](#reload)، [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 بازگشت به عقب. قابل اعمال بر: وب.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 همچنین ببینید: [`forward`](#forward)، [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 رفتن به جلو. قابل اعمال بر: وب.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 همچنین ببینید: [`back`](#back)، [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 بارگذاری مجدد صفحه. قابل اعمال بر: وب.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 همچنین ببینید: [`navigate`](#navigate)، [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 انتظار برای یک عنصر، متن، URL، وضعیت بارگذاری، یک شرط یا چند میلی‌ثانیه. قابل اعمال بر: وب.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 همچنین ببینید: [`find`](#find)، [`is`](#is)، [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 کلیک روی یک عنصر. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 همچنین ببینید: [`tap`](#tap)، [`fill`](#fill)، [`wait`](#wait)، [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 لمس یک عنصر (موبایل). قابل اعمال بر: موبایل بومی.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 همچنین ببینید: [`click`](#click)، [`long-press`](#long-press)، [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 جایگزینی مقدار یک input. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 همچنین ببینید: [`type`](#type)، [`press`](#press)، [`select`](#select)، [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 تایپ در یک عنصر یا عنصری که focus دارد. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 همچنین ببینید: [`fill`](#fill)، [`press`](#press)، [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 فشردن کلیدها، مثلاً Enter، Control+a. قابل اعمال بر: وب، دسکتاپ بومی.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 همچنین ببینید: [`type`](#type)، [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 انتخاب یک گزینه از یک `<select>`. قابل اعمال بر: وب.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 همچنین ببینید: [`fill`](#fill)، [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 تنظیم یک input فایل. قابل اعمال بر: وب.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 همچنین ببینید: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 بردن نشانگر روی یک عنصر. قابل اعمال بر: وب، دسکتاپ بومی.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 همچنین ببینید: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 دادن focus به یک عنصر. قابل اعمال بر: وب.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 همچنین ببینید: [`type`](#type)، [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 علامت زدن یک checkbox یا radio. قابل اعمال بر: وب.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 همچنین ببینید: [`uncheck`](#uncheck)، [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 برداشتن علامت یک checkbox. قابل اعمال بر: وب.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 همچنین ببینید: [`check`](#check)، [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 کشیدن یک عنصر روی عنصری دیگر. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 همچنین ببینید: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 اسکرول کردن یک عنصر به داخل دید یا اسکرول صفحه. قابل اعمال بر: وب.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 همچنین ببینید: [`swipe`](#swipe)، [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 کشیدن انگشت روی صفحه (موبایل). قابل اعمال بر: موبایل بومی.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 همچنین ببینید: [`scroll`](#scroll)، [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 فشردن طولانی یک عنصر (موبایل). قابل اعمال بر: موبایل بومی.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 همچنین ببینید: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 فهرست کردن، باز کردن، جابه‌جا شدن بین یا بستن تب‌ها. قابل اعمال بر: وب.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 همچنین ببینید: [`windows`](#windows)، [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 فهرست کردن یا جابه‌جا شدن بین پنجره‌ها. قابل اعمال بر: وب، دسکتاپ بومی.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 همچنین ببینید: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 ورود به یک iframe، رفتن به والد یا به بالاترین سطح. قابل اعمال بر: وب.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 همچنین ببینید: [`tabs`](#tabs)، [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 فهرست کردن یا جابه‌جا شدن بین contextهای native/webview. قابل اعمال بر: موبایل بومی.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 همچنین ببینید: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 پذیرفتن، رد کردن یا گزارش یک دیالوگ باز. قابل اعمال بر: وب، موبایل بومی.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 همچنین ببینید: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 اجرا، خاتمه، نصب یا پرس‌وجوی یک اپ. قابل اعمال بر: موبایل بومی، دسکتاپ بومی.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 همچنین ببینید: [`deeplink`](#deeplink)، [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 باز کردن یک deep link. قابل اعمال بر: موبایل بومی.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 همچنین ببینید: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 چرخاندن دستگاه. قابل اعمال بر: موبایل بومی.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 پنهان کردن صفحه‌کلید روی صفحه. قابل اعمال بر: موبایل بومی.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 فرستادن اپ به پس‌زمینه. قابل اعمال بر: موبایل بومی.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 همچنین ببینید: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 قفل کردن دستگاه. قابل اعمال بر: موبایل بومی.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 همچنین ببینید: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 باز کردن قفل دستگاه. قابل اعمال بر: موبایل بومی.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 همچنین ببینید: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 تنظیم موقعیت جغرافیایی. قابل اعمال بر: وب، موبایل بومی.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 همچنین ببینید: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 شبیه‌سازی یک دستگاه، viewport، شبکه، cpu، ساعت یا یک محدوده‌ی شبیه‌سازی BiDi. قابل اعمال بر: وب.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 همچنین ببینید: [`geolocation`](#geolocation)، [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 فهرست درخواست‌های شبکه‌ی ثبت‌شده (BiDi). قابل اعمال بر: وب.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 همچنین ببینید: [`mock`](#mock)، [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 mock کردن پاسخ‌ها برای یک الگوی URL (BiDi). قابل اعمال بر: وب.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 همچنین ببینید: [`unmock`](#unmock)، [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 حذف mockها. قابل اعمال بر: وب.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 همچنین ببینید: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 دریافت، تنظیم یا پاک کردن کوکی‌ها. قابل اعمال بر: وب.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 همچنین ببینید: [`storage`](#storage)، [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 دریافت، تنظیم یا پاک کردن localStorage (یا sessionStorage). قابل اعمال بر: وب.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 همچنین ببینید: [`cookies`](#cookies)، [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 ذخیره یا بارگذاری کوکی‌ها و فضای ذخیره‌سازی. قابل اعمال بر: وب.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 همچنین ببینید: [`cookies`](#cookies)، [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 اسنپ‌شات‌های بصری از طریق @wdio/visual-service. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 همچنین ببینید: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 ثبت هر مرحله همراه با اسکرین‌شات‌ها و اسنپ‌شات‌ها.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 همچنین ببینید: [`record`](#record)، [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 ضبط ویدیو. قابل اعمال بر: وب، موبایل بومی.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 همچنین ببینید: [`trace`](#trace)، [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 چاپ مراحل ثبت‌شده.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 همچنین ببینید: [`export`](#export)، [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 تولید یک spec از تاریخچه.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 همچنین ببینید: [`history`](#history)، [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 ادامه‌ی تستی که با wdio run --debug=agent متوقف شده است.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 همچنین ببینید: [`close`](#close)، [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 بررسی محیط شما.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 همچنین ببینید: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 چاپ skill مربوط به agent.
 

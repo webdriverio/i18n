@@ -7,7 +7,7 @@ description: "Пишите визуальные тесты с Mocha, Jasmine и�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Поддержка фреймворков для запуска тестов
+## Поддержка фреймворков для запуска тестов {#testrunner-framework-support}
 
 `@wdio/visual-service` не зависит от фреймворка для запуска тестов, что означает, что вы можете использовать его со всеми фреймворками, которые поддерживает WebdriverIO, такими как:
 

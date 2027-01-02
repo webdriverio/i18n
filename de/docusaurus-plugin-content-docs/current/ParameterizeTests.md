@@ -35,7 +35,7 @@ describe('page components', () => {
 })
 ```
 
-## Umgebungsvariablen übergeben
+## Umgebungsvariablen übergeben {#passing-environment-variables}
 
 Sie können Umgebungsvariablen verwenden, um Tests über die Kommandozeile zu konfigurieren.
 
@@ -133,7 +133,7 @@ npx wdio run wdio.conf.js
 </TabItem>
 </Tabs>
 
-## `.env`-Dateien
+## `.env`-Dateien {#env-files}
 
 Um Umgebungsvariablen einfacher zu verwalten, sollten Sie etwas wie `.env`-Dateien in Betracht ziehen. WebdriverIO lädt `.env`-Dateien automatisch in Ihre Umgebung. Anstatt die Umgebungsvariable als Teil des Befehlsaufrufs zu definieren, können Sie die folgende `.env` definieren:
 
@@ -150,7 +150,7 @@ Führen Sie die Tests wie gewohnt aus, Ihre Umgebungsvariablen sollten übernomm
 npx wdio run wdio.conf.js
 ```
 
-## Tests über eine CSV-Datei erstellen
+## Tests über eine CSV-Datei erstellen {#create-tests-via-a-csv-file}
 
 Der WebdriverIO-Testrunner läuft in Node.js. Das bedeutet, dass Sie Dateien direkt aus dem Dateisystem lesen und mit Ihrer bevorzugten CSV-Bibliothek parsen können.
 

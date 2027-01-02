@@ -8,16 +8,16 @@ custom_edit_url: https://github.com/shashidharus/wdio-zafira-listener-service/ed
 > wdio-zafira-listener-service est un package tiers, pour plus d'informations, veuillez consulter [GitHub](https://github.com/shashidharus/wdio-zafira-listener-service) | [npm](https://www.npmjs.com/package/wdio-zafira-listener-service)
 Un service personnalisé pour WDIO pour rapporter les tests au [Tableau de bord Zafira](http://demo.qaprosoft.com/zafira/)
 
-## Comment l'utiliser
-### Prérequis
+## Comment l'utiliser {#how-to-use}
+### Prérequis {#requirements}
 
 - Node.js 10.x +
 
-### Installation
+### Installation {#install}
 
 - npm install wdio-zafira-listener-service
 
-### Exemple de configuration wdio
+### Exemple de configuration wdio {#example-wdio-config}
 
 ```
 const ZfService = require('wdio-zafira-listener-service')

@@ -26,7 +26,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-vscode-service/ed
 
 بدءًا من إصدار VSCode v1.86، من الضروري استخدام `webdriverio` الإصدار v8.14 أو أحدث لتثبيت Chromedriver دون الحاجة إلى أي تكوين. إذا كنت بحاجة إلى اختبار إصدارات سابقة من VSCode، راجع قسم [تكوين Chromedriver](#chromedriver) أدناه.
 
-## التثبيت
+## التثبيت {#installation}
 
 لبدء مشروع WebdriverIO جديد، قم بتشغيل:
 
@@ -40,7 +40,7 @@ npm create wdio ./
 
 لمزيد من المعلومات حول كيفية تثبيت `WebdriverIO`، يرجى مراجعة [وثائق المشروع](https://webdriver.io/docs/gettingstarted).
 
-## مثال التكوين
+## مثال التكوين {#example-configuration}
 
 لاستخدام الخدمة، تحتاج إلى إضافة `vscode` إلى قائمة الخدمات الخاصة بك، متبوعًا بشكل اختياري بكائن تكوين. سيجعل هذا WebdriverIO يقوم بتنزيل ملفات VSCode الثنائية المحددة وإصدار Chromedriver المناسب:
 
@@ -88,7 +88,7 @@ export const config = {
 
 _ملاحظة:_ عند اختبار امتدادات الويب، يمكنك فقط الاختيار بين `stable` أو `insiders` كـ `browserVersion`.
 
-### إعداد TypeScript
+### إعداد TypeScript {#typescript-setup}
 
 في ملف `tsconfig.json` الخاص بك، تأكد من إضافة `wdio-vscode-service` إلى قائمة الأنواع:
 
@@ -109,7 +109,7 @@ _ملاحظة:_ عند اختبار امتدادات الويب، يمكنك ف�
 }
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 يمكنك بعد ذلك استخدام طريقة `getWorkbench` للوصول إلى كائنات الصفحة لمحددات المواقع التي تتطابق مع إصدار VSCode المطلوب:
 
@@ -123,7 +123,7 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-### الوصول إلى واجهات برمجة تطبيقات VSCode
+### الوصول إلى واجهات برمجة تطبيقات VSCode {#accessing-vscode-apis}
 
 إذا كنت ترغب في تنفيذ أتمتة معينة من خلال [واجهة برمجة تطبيقات VSCode](https://code.visualstudio.com/api/references/vscode-api)، يمكنك القيام بذلك عن طريق تشغيل أوامر عن بُعد عبر الأمر المخصص `executeWorkbench`. يتيح لك هذا الأمر تنفيذ التعليمات البرمجية عن بُعد من اختبارك داخل بيئة VSCode ويمكّنك من الوصول إلى واجهة برمجة تطبيقات VSCode. يمكنك تمرير معلمات اختيارية إلى الدالة والتي سيتم نشرها بعد ذلك في الدالة. سيتم دائمًا تمرير كائن `vscode` كوسيطة أولى يتبعها معلمات الدالة الخارجية. لاحظ أنه لا يمكنك الوصول إلى المتغيرات خارج نطاق الدالة لأن رد الاتصال يتم تنفيذه عن بُعد. إليك مثال:
 
@@ -139,38 +139,38 @@ console.log(await notifs[0].getMessage()) // outputs: "I am an API call!"
 
 للحصول على وثائق كاملة لكائن الصفحة، راجع [الوثائق](https://webdriverio-community.github.io/wdio-vscode-service/modules.html). يمكنك العثور على أمثلة استخدام مختلفة في [مجموعة اختبارات هذا المشروع](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs).
 
-## التكوين
+## التكوين {#configuration}
 
 من خلال تكوين الخدمة، يمكنك إدارة إصدار VSCode بالإضافة إلى إعدادات المستخدم لـ VSCode:
 
-### خيارات الخدمة
+### خيارات الخدمة {#service-options}
 
 خيارات الخدمة هي الخيارات اللازمة للخدمة لإعداد بيئة الاختبار.
 
-#### `cachePath`
+#### `cachePath` {#cachepath}
 
 حدد مسار التخزين المؤقت لتجنب إعادة تنزيل حزم VS Code. هذا مفيد لـ CI/CD لتجنب إعادة تنزيل VSCode لكل عملية اختبار.
 
 النوع: `string`<br />
 الافتراضي: `process.cwd()`
 
-### قدرات VSCode (`wdio:vscodeOptions`)
+### قدرات VSCode (`wdio:vscodeOptions`) {#vscode-capabilities-wdiovscodeoptions}
 
 لتشغيل الاختبارات من خلال VSCode، يجب عليك تحديد `vscode` كـ `browserName`. يمكنك تحديد إصدار VSCode عن طريق توفير قدرة `browserVersion`. يتم بعد ذلك تحديد خيارات VSCode المخصصة ضمن قدرة `wdio:vscodeOptions` المخصصة. الخيارات هي كما يلي:
 
-#### `binary`
+#### `binary` {#binary}
 
 مسار إلى تثبيت VSCode محلي. إذا لم يتم توفير الخيار، ستقوم الخدمة بتنزيل VSCode بناءً على `browserVersion` المعطى (أو `stable` إذا لم يتم تقديمه).
 
 النوع: `string`
 
-#### `extensionPath`
+#### `extensionPath` {#extensionpath}
 
 حدد الدليل إلى الامتداد الذي تريد اختباره.
 
 النوع: `string`
 
-#### `storagePath`
+#### `storagePath` {#storagepath}
 
 حدد موقعًا مخصصًا لـ VS Code لتخزين جميع بياناته. هذا هو الجذر للدلائل الداخلية لـ VS Code مثل (قائمة جزئية)
 * **user-data-dir**: الدليل الذي يتم فيه تخزين جميع إعدادات المستخدم (الإعدادات العالمية)، وسجلات الامتداد وما إلى ذلك.
@@ -180,26 +180,26 @@ console.log(await notifs[0].getMessage()) // outputs: "I am an API call!"
 
 النوع: `string`
 
-#### `userSettings`
+#### `userSettings` {#usersettings}
 
 تحديد إعدادات مستخدم مخصصة ليتم تطبيقها على VSCode.
 
 النوع: `Record<string, number | string | object | boolean>`<br />
 الافتراضي: `{}`
 
-#### `workspacePath`
+#### `workspacePath` {#workspacepath}
 
 يفتح VSCode لمساحة عمل محددة. إذا لم يتم توفيره، يبدأ VSCode بدون فتح مساحة عمل.
 
 النوع: `string`
 
-#### `filePath`
+#### `filePath` {#filepath}
 
 يفتح VSCode مع فتح ملف محدد.
 
 النوع: `string`
 
-#### `vscodeArgs`
+#### `vscodeArgs` {#vscodeargs}
 
 وسائط بدء تشغيل إضافية ككائن، على سبيل المثال:
 
@@ -216,14 +216,14 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 النوع: `Record<string, string | boolean>`<br />
 الافتراضي: انظر [`constants.ts#L5-L14`](https://github.com/webdriverio-community/wdio-vscode-service/blob/196a69be3ac2fb82d9c7e4f19a2a1c8ccbaec1e2/src/constants.ts#L5-L14)
 
-#### `verboseLogging`
+#### `verboseLogging` {#verboselogging}
 
 إذا تم تعيينه على true، تسجل الخدمة مخرجات VSCode من مضيف الامتداد وواجهة برمجة تطبيقات وحدة التحكم.
 
 النوع: `boolean`<br />
 الافتراضي: `false`
 
-#### `vscodeProxyOptions`
+#### `vscodeProxyOptions` {#vscodeproxyoptions}
 
 تحدد تكوينات وكيل واجهة برمجة تطبيقات VSCode كيفية اتصال WebdriverIO بـ VSCode workbench لمنحك الوصول إلى واجهة برمجة تطبيقات VSCode.
 
@@ -253,7 +253,7 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 }
 ```
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 بدءًا من إصدار VSCode v1.86، من الضروري استخدام `webdriverio` الإصدار v8.14 أو أحدث لتثبيت Chromedriver دون الحاجة إلى أي تكوين. [إعداد أتمتة المتصفح المبسط](https://webdriver.io/blog/2023/07/31/driver-management) يتعامل مع كل شيء نيابة عنك.
 
@@ -271,7 +271,7 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
             binary: path.join(cacheDir, 'chromedriver-108.0.5359.71')
 ```
 
-## إنشاء كائنات الصفحة الخاصة بك
+## إنشاء كائنات الصفحة الخاصة بك {#create-your-own-pageobjects}
 
 يمكنك إعادة استخدام المكونات المستخدمة في هذه الخدمة لكائنات صفحة المراجعة الخاصة بك. لذلك، قم أولاً بإنشاء ملف يحدد جميع المحددات الخاصة بك، مثل:
 
@@ -330,7 +330,7 @@ describe('my extension', () => {
 })
 ```
 
-## دعم TypeScript
+## دعم TypeScript {#typescript-support}
 
 إذا كنت تستخدم WebdriverIO مع TypeScript، تأكد من إضافة `wdio-vscode-service` إلى `types` في ملف `tsconfig.json` الخاص بك، مثل:
 
@@ -350,7 +350,7 @@ describe('my extension', () => {
 }
 ```
 
-## دعم الوكيل
+## دعم الوكيل {#proxy-support}
 
 أثناء تهيئة هذه الخدمة، يتم تنزيل توزيعة ChromeDriver و VSCode. يمكنك توجيه هذه الطلبات عبر وكيل عن طريق تعيين متغير البيئة `HTTPS_PROXY` أو `https_proxy`. على سبيل المثال:
 
@@ -358,7 +358,7 @@ describe('my extension', () => {
 HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 ```
 
-## المراجع
+## المراجع {#references}
 
 تستخدم امتدادات VS Code التالية `wdio-vscode-service`:
 
@@ -368,7 +368,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 - [Nx Console](https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console) (1.2 مليون تنزيل)
 - [inlang – i18n supercharged](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension) (3 آلاف تنزيل)
 
-## المساهمة
+## المساهمة {#contributing}
 
 قبل نشر طلب سحب، يرجى تنفيذ ما يلي:
 
@@ -378,7 +378,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 1. `npm run build`
 1. `npm run test` (أو `npm run ci`)
 
-## تعلم المزيد
+## تعلم المزيد {#learn-more}
 
 إذا كنت ترغب في معرفة المزيد حول اختبار امتدادات VSCode، تحقق من محادثة [Christian Bromann](https://twitter.com/bromann) في [OpenJS World 2022](https://www.youtube.com/watch?v=PhGNTioBUiU):
 

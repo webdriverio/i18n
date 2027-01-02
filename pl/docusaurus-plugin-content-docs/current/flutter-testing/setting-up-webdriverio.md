@@ -12,7 +12,7 @@ Plik `wdio.conf.ts` to główny plik konfiguracyjny każdego projektu WebdriverI
 Aby w pełni zrozumieć ograniczenia, obsługiwane polecenia i rozszerzenia protokołu, zapoznaj się z oficjalnym repozytorium narzędzia: [Appium Flutter Driver na GitHubie](https://github.com/appium/appium-flutter-driver).
 :::
 
-### Konfiguracja capabilities (Android i iOS)
+### Konfiguracja capabilities (Android i iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### Ważne uwagi dotyczące ścieżek plików (appium:app)
+### Ważne uwagi dotyczące ścieżek plików (appium:app) {#important-observations-on-file-paths-appium}
 
 Definiowanie ścieżki do binarnego pliku aplikacji (`.apk` dla Androida, `.app` lub `.ipa` dla iOS) we właściwości `appium:app` wymaga szczególnej uwagi w zależności od systemu operacyjnego i środowiska docelowego:
 

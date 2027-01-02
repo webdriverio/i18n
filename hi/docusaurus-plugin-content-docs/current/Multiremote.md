@@ -19,7 +19,7 @@ MultiRemote आपके सभी टेस्ट को समानांत�
 
 अधिकांश मल्टी-रिमोट कमांड परिणामों की एक array लौटाते हैं। पहला परिणाम capability ऑब्जेक्ट में सबसे पहले परिभाषित capability को दर्शाता है, दूसरा परिणाम दूसरी capability को, और इसी तरह आगे। `mock()` एक array के बजाय `MultiRemoteMock` लौटाता है। देखें [mock() क्या लौटाता है](#what-mock-returns)।
 
-## स्टैंडअलोन मोड का उपयोग करना
+## स्टैंडअलोन मोड का उपयोग करना {#using-standalone-mode}
 
 यहाँ __स्टैंडअलोन मोड__ में मल्टी-रिमोट इंस्टेंस बनाने का एक उदाहरण दिया गया है:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## WDIO टेस्टरनर का उपयोग करना
+## WDIO टेस्टरनर का उपयोग करना {#using-wdio-testrunner}
 
 WDIO टेस्टरनर में मल्टी-रिमोट का उपयोग करने के लिए, बस अपनी `wdio.conf.js` में `capabilities` ऑब्जेक्ट को ब्राउज़र नामों को कुंजियों के रूप में रखते हुए एक ऑब्जेक्ट के रूप में परिभाषित करें (capabilities की सूची के बजाय):
 
@@ -188,7 +188,7 @@ assert.true(
 
 MultiRemote कई ब्राउज़रों को नियंत्रित करना आसान और सुविधाजनक बनाता है, चाहे आप चाहते हों कि वे समानांतर में एक ही काम करें, या मिलकर अलग-अलग काम करें।
 
-### `$` क्या लौटाता है
+### `$` क्या लौटाता है {#what--returns}
 
 मल्टी-रिमोट ब्राउज़र पर, `$`, `custom$` और `react$` एक `MultiRemoteElement` लौटाते हैं। मल्टी-रिमोट एलिमेंट पर, `shadow$`, `nextElement`, `previousElement` और `parentElement` भी एक ही लौटाते हैं। इसके कमांड हर इंस्टेंस पर चलते हैं, और `getInstance` किसी एक ब्राउज़र का एलिमेंट देता है।
 
@@ -200,7 +200,7 @@ await button.click()                                  // हर ब्राउ�
 await button.getInstance('myChromeBrowser').click()  // केवल Chrome में क्लिक करता है
 ```
 
-### `$$` क्या लौटाता है
+### `$$` क्या लौटाता है {#what--returns-1}
 
 मल्टी-रिमोट ब्राउज़र पर, `$$` एक `MultiRemoteElementArray` लौटाता है। प्रत्येक प्रविष्टि एक `MultiRemoteElement` है जो एक साथ हर इंस्टेंस को संबोधित करती है, और array स्वयं वही जानकारी रखती है जो एक सामान्य `ElementArray` रखती है। `custom$$`, `react$$` और, मल्टी-रिमोट एलिमेंट पर, `shadow$$` भी इसी प्रकार की सूची लौटाते हैं।
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // Chrome mock, क्रम चाह�
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## browser ऑब्जेक्ट के माध्यम से स्ट्रिंग्स का उपयोग करके ब्राउज़र इंस्टेंस एक्सेस करना
+## browser ऑब्जेक्ट के माध्यम से स्ट्रिंग्स का उपयोग करके ब्राउज़र इंस्टेंस एक्सेस करना {#accessing-browser-instances-using-strings-via-the-browser-object}
 ब्राउज़र इंस्टेंस को उनके ग्लोबल वेरिएबल्स (जैसे `myChromeBrowser`, `myFirefoxBrowser`) के माध्यम से एक्सेस करने के अलावा, आप उन्हें `browser` ऑब्जेक्ट के माध्यम से भी एक्सेस कर सकते हैं, जैसे `browser["myChromeBrowser"]` या `browser["myFirefoxBrowser"]`। आप `browser.instances` के माध्यम से अपने सभी इंस्टेंस की सूची प्राप्त कर सकते हैं। यह विशेष रूप से तब उपयोगी है जब पुन: उपयोग योग्य टेस्ट स्टेप्स लिखे जा रहे हों जिन्हें किसी भी ब्राउज़र में निष्पादित किया जा सके, जैसे:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Assertions
+## Assertions {#assertions}
 
 `expect` matchers मल्टी-रिमोट ब्राउज़र, एलिमेंट्स और mocks का समर्थन करते हैं। डिफ़ॉल्ट रूप से, हर इंस्टेंस को अपेक्षित मान से मेल खाना चाहिए:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 सभी समर्थित matchers और आवश्यक कॉन्फ़िगरेशन के लिए, [expect-webdriverio मल्टी-रिमोट गाइड](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md) देखें।
 
-## किसी एक इंस्टेंस को एक्सेस करना
+## किसी एक इंस्टेंस को एक्सेस करना {#accessing-one-instance}
 
 इंस्टेंस नाम मल्टी-रिमोट ब्राउज़र या मल्टी-रिमोट एलिमेंट की properties नहीं हैं। `browser.myChromeBrowser` और `elem.myChromeDriver` सेट नहीं होते। `getInstance` के साथ सेशन माँगें, या `select` के साथ मल्टी-रिमोट ऑब्जेक्ट को सीमित करें:
 

@@ -6,14 +6,14 @@ description: "Xem lại những gì chế độ trace của DevTools cố ý kh�
 
 Những gì [Trace Mode](/docs/devtools/wdio/trace-mode) cố ý bỏ qua, cùng với các thiếu sót đã biết trên các adapter.
 
-## Những gì trace mode bỏ qua
+## Những gì trace mode bỏ qua {#what-trace-mode-skips}
 
 - **Cửa sổ giao diện DevTools** — không có phiên bản Chrome nào được mở cho dashboard.
 - **Bind cổng backend**: các adapter JavaScript không chiếm dụng cổng localhost nào. Adapter Python vẫn khởi động (hoặc kết nối tới) backend, vì backend là nơi xây dựng archive, nhưng không mở cửa sổ nào.
 - **`screencast.enabled`** — bản ghi `.webm` liên tục của chế độ live bị bỏ qua trong trace mode (một cảnh báo sẽ được ghi log). Thay vào đó, trace mode ghi một [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) dày đặc vào archive **theo mặc định** (đặt `filmstrip: false` để chỉ có một khung hình cho mỗi hành động), cùng với các đoạn [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) cho từng test khi được bật. Các trường **tinh chỉnh** screencast (`quality`, `maxWidth`, `pollIntervalMs`, …) vẫn áp dụng cho bất kỳ bộ ghi nào đang chạy.
 - **Bản dump `wdio-trace-<sessionId>.json`** — đã bị loại bỏ hoàn toàn. File JSON nguyên khối cũ mà chế độ live của WDIO từng ghi ra đã không còn; chế độ live giờ đây stream dữ liệu tới dashboard và không ghi gì ra đĩa, và `trace.zip` là artifact trace duy nhất.
 
-## Các hạn chế đã biết
+## Các hạn chế đã biết {#known-limitations}
 
 - **Nightwatch BDD `describe/it`** — `traceGranularity: 'test'` bị thu gọn thành **một slice duy nhất theo phạm vi session**: Nightwatch chạy từng `it` bên trong mà không có hook cho từng test để plugin có thể nhận biết, vì vậy slice được gắn với test đầu tiên. Việc thu thập metadata (trạng thái của từng testcase trong manifest) không bị ảnh hưởng, nhưng việc gắn trace/screenshot/video theo từng `it` và cơ chế lưu giữ có nhận biết retry sẽ bị hạ xuống phạm vi session đối với interface này. Các interface **exports-object** và **Cucumber** của Nightwatch cung cấp hook cho từng scenario/từng test và có slice thực sự theo từng test. (WebdriverIO mocha/cucumber và Selenium mocha không bị ảnh hưởng.)
 - **Lưu giữ có nhận biết retry trên Nightwatch** — chỉ `retain-on-failure` hoạt động; các chính sách có nhận biết retry khác bị suy giảm vì Nightwatch chạy lại một testcase bên trong khi dùng `--retries` mà không kích hoạt lại các hook cho từng test. Xem [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).

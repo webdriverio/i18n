@@ -8,7 +8,7 @@ description: "நிலையான selectors, குறைவான element que
 
 செயல்திறன் மிக்க மற்றும் உறுதியான சோதனைகளை எழுத உதவும் எங்கள் சிறந்த நடைமுறைகளைப் பகிர்வதே இந்த வழிகாட்டியின் நோக்கமாகும்.
 
-## உறுதியான selectors-ஐப் பயன்படுத்துங்கள்
+## உறுதியான selectors-ஐப் பயன்படுத்துங்கள் {#use-resilient-selectors}
 
 DOM-இல் ஏற்படும் மாற்றங்களுக்கு உறுதியாக இருக்கும் selectors-ஐப் பயன்படுத்துவதன் மூலம், எடுத்துக்காட்டாக ஒரு element-இலிருந்து ஒரு class அகற்றப்படும்போது, குறைவான அல்லது எந்தச் சோதனையும் தோல்வியடையாமல் இருக்கும்.
 
@@ -30,7 +30,7 @@ await $('#submit-button')
 
 __குறிப்பு:__ WebdriverIO ஆதரிக்கும் அனைத்து சாத்தியமான selectors-ஐயும் அறிய, எங்கள் [Selectors](./Selectors.md) பக்கத்தைப் பாருங்கள்.
 
-## Element queries-இன் எண்ணிக்கையைக் கட்டுப்படுத்துங்கள்
+## Element queries-இன் எண்ணிக்கையைக் கட்டுப்படுத்துங்கள் {#limit-the-amount-of-element-queries}
 
 ஒவ்வொரு முறையும் நீங்கள் [`$`](https://webdriver.io/docs/api/browser/$) அல்லது [`$$`](https://webdriver.io/docs/api/browser/$$) command-ஐப் பயன்படுத்தும்போது (அவற்றை chaining செய்வதும் இதில் அடங்கும்), WebdriverIO DOM-இல் element-ஐக் கண்டறிய முயற்சிக்கிறது. இந்த queries அதிக செலவுடையவை, எனவே முடிந்தவரை அவற்றைக் கட்டுப்படுத்த முயற்சிக்க வேண்டும்.
 
@@ -56,7 +56,7 @@ await $('table tr td')
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### ஒரு பட்டியலிலிருந்து ஒன்றை எடுப்பதற்குப் பதிலாக ஒற்றை element-ஐக் கண்டறிவதை விரும்புங்கள்
+### ஒரு பட்டியலிலிருந்து ஒன்றை எடுப்பதற்குப் பதிலாக ஒற்றை element-ஐக் கண்டறிவதை விரும்புங்கள் {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 இதைச் செய்வது எப்போதும் சாத்தியமில்லை, ஆனால் [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child) போன்ற CSS pseudo-classes-ஐப் பயன்படுத்தி, elements-இன் பெற்றோரின் child பட்டியலில் உள்ள அவற்றின் indexes அடிப்படையில் elements-ஐப் பொருத்தலாம்.
 
@@ -74,7 +74,7 @@ await $$('table tr')[15]
 await $('table tr:nth-child(15)')
 ```
 
-## உள்ளமைக்கப்பட்ட assertions-ஐப் பயன்படுத்துங்கள்
+## உள்ளமைக்கப்பட்ட assertions-ஐப் பயன்படுத்துங்கள் {#use-the-built-in-assertions}
 
 முடிவுகள் பொருந்தும் வரை தானாகக் காத்திருக்காத கைமுறை assertions-ஐப் பயன்படுத்த வேண்டாம், ஏனெனில் இது நிலையற்ற (flaky) சோதனைகளுக்கு வழிவகுக்கும்.
 
@@ -91,7 +91,7 @@ Assertion வெற்றியடையும் வரை அல்லது �
 await expect(button).toBeDisplayed()
 ```
 
-## Lazy loading மற்றும் promise chaining
+## Lazy loading மற்றும் promise chaining {#lazy-loading-and-promise-chaining}
 
 சுத்தமான code எழுதுவதில் WebdriverIO-விடம் சில உத்திகள் உள்ளன, ஏனெனில் அது element-ஐ lazy load செய்ய முடியும், இது உங்கள் promises-ஐ chain செய்ய அனுமதிக்கிறது மற்றும் `await`-இன் எண்ணிக்கையைக் குறைக்கிறது. இது element-ஐ ஒரு Element-க்குப் பதிலாக ChainablePromiseElement ஆக அனுப்பவும், page objects உடன் எளிதாகப் பயன்படுத்தவும் அனுமதிக்கிறது.
 
@@ -115,7 +115,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## Commands மற்றும் assertions-ஐ அளவுக்கு மீறிப் பயன்படுத்த வேண்டாம்
+## Commands மற்றும் assertions-ஐ அளவுக்கு மீறிப் பயன்படுத்த வேண்டாம் {#dont-overuse-commands-and-assertions}
 
 expect.toBeDisplayed-ஐப் பயன்படுத்தும்போது, element இருப்பதற்காகவும் நீங்கள் மறைமுகமாகக் காத்திருக்கிறீர்கள். அதே வேலையைச் செய்யும் ஒரு assertion ஏற்கனவே இருக்கும்போது waitForXXX commands-ஐப் பயன்படுத்த வேண்டிய அவசியமில்லை.
 
@@ -156,15 +156,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## Dynamic சோதனைகள்
+## Dynamic சோதனைகள் {#dynamic-tests}
 
 ரகசிய credentials போன்ற dynamic சோதனைத் தரவுகளைச் சோதனையில் hard code செய்வதற்குப் பதிலாக, உங்கள் environment-இல் சேமிக்க environment variables-ஐப் பயன்படுத்துங்கள். இந்தத் தலைப்பு பற்றி மேலும் தகவலுக்கு [Parameterize Tests](parameterize-tests) பக்கத்திற்குச் செல்லுங்கள்.
 
-## உங்கள் code-ஐ lint செய்யுங்கள்
+## உங்கள் code-ஐ lint செய்யுங்கள் {#lint-your-code}
 
 உங்கள் code-ஐ lint செய்ய eslint-ஐப் பயன்படுத்துவதன் மூலம் பிழைகளை முன்கூட்டியே கண்டறியலாம். சில சிறந்த நடைமுறைகள் எப்போதும் பின்பற்றப்படுவதை உறுதிசெய்ய எங்கள் [linting rules](https://www.npmjs.com/package/eslint-plugin-wdio)-ஐப் பயன்படுத்துங்கள்.
 
-## Pause செய்ய வேண்டாம்
+## Pause செய்ய வேண்டாம் {#dont-pause}
 
 pause command-ஐப் பயன்படுத்தத் தூண்டலாக இருக்கலாம், ஆனால் இதைப் பயன்படுத்துவது ஒரு மோசமான யோசனை, ஏனெனில் இது உறுதியானதல்ல மற்றும் நீண்ட காலத்தில் நிலையற்ற சோதனைகளையே ஏற்படுத்தும்.
 
@@ -180,7 +180,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## Async loops
+## Async loops {#async-loops}
 
 நீங்கள் மீண்டும் மீண்டும் இயக்க விரும்பும் asynchronous code இருக்கும்போது, எல்லா loops-ஆலும் இதைச் செய்ய முடியாது என்பதை அறிந்துகொள்வது முக்கியம்.
 எடுத்துக்காட்டாக, [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)-இல் படிக்கக்கூடியது போல, Array-இன் forEach function asynchronous callbacks-ஐ அனுமதிப்பதில்லை.
@@ -209,7 +209,7 @@ for (const character of characters) {
 }
 ```
 
-## எளிமையாக வைத்திருங்கள்
+## எளிமையாக வைத்திருங்கள் {#keep-it-simple}
 
 சில நேரங்களில் எங்கள் பயனர்கள் text அல்லது values போன்ற தரவுகளை map செய்வதைக் காண்கிறோம். இது பெரும்பாலும் தேவையில்லை மற்றும் பெரும்பாலும் ஒரு code smell ஆகும். இது ஏன் என்பதற்குக் கீழே உள்ள எடுத்துக்காட்டுகளைப் பாருங்கள்.
 
@@ -285,7 +285,7 @@ class BetterExample {
 }
 ```
 
-## Code-ஐ இணையாக இயக்குதல்
+## Code-ஐ இணையாக இயக்குதல் {#executing-code-in-parallel}
 
 சில code இயக்கப்படும் வரிசையைப் பற்றி உங்களுக்குக் கவலை இல்லையென்றால், இயக்கத்தை விரைவுபடுத்த [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)-ஐப் பயன்படுத்தலாம்.
 

@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 workflow கோப்புகளை உருவாக்குவது பற்றிய கூடுதல் தகவல்களுக்கு [Github Docs](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli)-ஐப் பார்க்கவும்.
 
-## Windows runners-இல் Firefox
+## Windows runners-இல் Firefox {#firefox-on-windows-runners}
 
 இயல்பாக, Geckodriver ஒவ்வொரு தற்காலிக Firefox profile-ஐயும் `C:` system disk-இல் உள்ள `%TEMP%`-இல் உருவாக்குகிறது. GitHub-hosted Windows runner-இல், ஒரே நேரத்தில் தொடங்கும் பல Firefox sessions `C:`-இன் disk queue-ஐ நிரப்புகின்றன. அதன் பிறகு இயங்கிக்கொண்டிருக்கும் Firefox sessions 5 முதல் 20 வினாடிகள் வரை பதிலளிப்பதை நிறுத்துகின்றன, மேலும் சோதனைகள் time out ஆகின்றன.
 

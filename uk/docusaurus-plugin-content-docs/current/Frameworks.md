@@ -17,7 +17,7 @@ WebdriverIO Runner має вбудовану підтримку [Mocha](http://m
 Зверніть увагу, що WebdriverIO також подбає про створення та завершення сесії Selenium, тож вам не потрібно робити це
 самостійно.
 
-## Використання Mocha
+## Використання Mocha {#using-mocha}
 
 Спочатку встановіть пакет-адаптер з NPM:
 
@@ -59,7 +59,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Опції Mocha
+### Опції Mocha {#mocha-options}
 
 Наведені нижче опції можна застосувати у вашому `wdio.conf.js` для налаштування середовища Mocha. __Примітка:__ підтримуються не всі опції Mocha. `parallel` і надалі належить власному пулу воркерів Mocha і тут спричинить помилку — WDIO testrunner уже розпаралелює специфікації між capabilities та воркерами. Щоб запускати тести одного spec-файлу одночасно, використовуйте [`parallelMode`](#parallelmode). CLI Mocha 12 також перейшов з yargs на `util.parseArgs` з Node; це впливає лише на прямий виклик `mocha`, а не на `mochaOpts`, що передаються через `wdio`. Ви можете передавати ці опції фреймворку як аргументи, наприклад:
 
@@ -79,7 +79,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 Підтримуються такі опції Mocha:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -215,7 +215,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-## Використання Jasmine
+## Використання Jasmine {#using-jasmine}
 
 Спочатку встановіть пакет-адаптер з NPM:
 
@@ -225,7 +225,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 Потім ви можете налаштувати середовище Jasmine, встановивши властивість `jasmineOpts` у вашій конфігурації. Список усіх опцій можна знайти на [вебсайті проєкту Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
 
-### Опції Jasmine
+### Опції Jasmine {#jasmine-options}
 
 Наведені нижче опції можна застосувати у вашому `wdio.conf.js` для налаштування середовища Jasmine за допомогою властивості `jasmineOpts`. Докладніше про ці опції конфігурації читайте в [документації Jasmine](https://jasmine.github.io/api/edge/Configuration). Ви можете передавати ці опції фреймворку як аргументи, наприклад:
 
@@ -245,7 +245,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 Підтримуються такі опції Jasmine:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -349,7 +349,7 @@ Seed, що використовується як основа рандоміза
 
 </Option>
 
-### Перевірки
+### Перевірки {#assertions}
 
 У Jasmine глобальний `expect` поєднує matchers Jasmine та [matchers WebdriverIO](/docs/api/expect-webdriverio):
 
@@ -380,7 +380,7 @@ await expect(some($$('li'))).toHaveAttribute('data-state', 'on')
 
 Для TypeScript додайте `jasmine` до `types`, див. [Налаштування TypeScript](/docs/typescript).
 
-## Використання Cucumber
+## Використання Cucumber {#using-cucumber}
 
 Спочатку встановіть пакет-адаптер з NPM:
 
@@ -394,7 +394,7 @@ npm install @wdio/cucumber-framework --save-dev
 
 Щоб швидко розпочати роботу з Cucumber, перегляньте наш проєкт [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate), який містить усі необхідні для початку визначення кроків, і ви одразу зможете писати feature-файли.
 
-### Опції Cucumber
+### Опції Cucumber {#cucumber-options}
 
 Наведені нижче опції можна застосувати у вашому `wdio.conf.js` для налаштування середовища Cucumber за допомогою властивості `cucumberOpts`:
 
@@ -413,7 +413,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ cucumberOpts: {
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ cucumberOpts: {
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ cucumberOpts: {
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ cucumberOpts: {
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ cucumberOpts: {
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ cucumberOpts: {
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ WebdriverIO переважно підтримує лише [форматери](
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ WebdriverIO переважно підтримує лише [форматери](
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ WebdriverIO переважно підтримує лише [форматери](
 </Option>
 ***Зверніть увагу, що це опція, специфічна для @wdio/cucumber-framework, і сам cucumber-js її не розпізнає***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ WebdriverIO переважно підтримує лише [форматери](
 </Option>
 ***Зверніть увагу, що це опція, специфічна для @wdio/cucumber-framework, і сам cucumber-js її не розпізнає***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ WebdriverIO переважно підтримує лише [форматери](
 </Option>
 ***Зверніть увагу, що це опція, специфічна для @wdio/cucumber-framework, і сам cucumber-js її не розпізнає***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ WebdriverIO переважно підтримує лише [форматери](
 </Option>
 Cucumber об'єднує значення в такому порядку: значення Cucumber за замовчуванням, потім профілі або конфігураційний файл (без [`file`](#file) — файл Cucumber за замовчуванням у робочій теці, наприклад `cucumber.js`), потім `cucumberOpts`. Отже, значення в `cucumberOpts` має пріоритет над профілем, а значення профілю — над значенням Cucumber за замовчуванням. `tags` та `retryTagFilter` з обох джерел об'єднуються через `and`, а списки (наприклад, `require`, `import`, `name`) додаються разом. Тека в `require` або `import` профілю не завантажується (використовуйте glob-шаблон). `paths`, `requireModule` та `loader` профілю або конфігураційного файлу не використовуються: feature-файли беруться з `specs`, модулі — з `cucumberOpts.requireModule`, а воркер записує в лог попередження. `parallel` та `shard` профілю також не використовуються (воркерами керує WebdriverIO), і профіль не вмикає `publish`: встановіть його в `cucumberOpts`.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ Cucumber об'єднує значення в такому порядку: зна
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ Cucumber об'єднує значення в такому порядку: зна
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ Cucumber об'єднує значення в такому порядку: зна
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ Cucumber об'єднує значення в такому порядку: зна
 </Option>
 ***Зверніть увагу, що це опція, специфічна для @wdio/cucumber-framework, і сам cucumber-js її не розпізнає***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ Cucumber об'єднує значення в такому порядку: зна
 </Option>
 ***Зверніть увагу, що це опція, специфічна для @wdio/cucumber-framework, і сам cucumber-js її не розпізнає***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -653,7 +653,7 @@ Cucumber об'єднує значення в такому порядку: зна
 </Option>
 ***Зверніть увагу, що це опція, специфічна для @wdio/cucumber-framework, і сам cucumber-js її не розпізнає***<br/>
 
-### Пропуск тестів у cucumber
+### Пропуск тестів у cucumber {#skipping-tests-in-cucumber}
 
 Зверніть увагу, що якщо ви хочете пропустити тест за допомогою звичайних можливостей фільтрації тестів cucumber, доступних у `cucumberOpts`, ви зробите це для всіх браузерів і пристроїв, налаштованих у capabilities. Щоб мати змогу пропускати сценарії лише для певних комбінацій capabilities, не запускаючи сесію без потреби, webdriverio надає такий спеціальний синтаксис тегів для cucumber:
 
@@ -670,7 +670,7 @@ Cucumber об'єднує значення в такому порядку: зна
 - `@skip(browserName=["chrome","firefox"])`: позначені елементи будуть пропущені як для браузера chrome, так і для firefox.
 - `@skip(browserName=/i.*explorer/)`: capabilities з браузерами, що відповідають регулярному виразу, будуть пропущені (наприклад, `iexplorer`, `internet explorer`, `internet-explorer`, ...).
 
-### Імпорт помічників визначення кроків
+### Імпорт помічників визначення кроків {#import-step-definition-helper}
 
 Щоб використовувати помічники визначення кроків, як-от `Given`, `When` або `Then`, чи хуки, вам слід імпортувати їх з `@cucumber/cucumber`, наприклад так:
 
@@ -686,7 +686,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 Це гарантує, що ви використовуєте правильні помічники в межах фреймворку WebdriverIO, і дає змогу використовувати незалежну версію Cucumber для інших типів тестування.
 
-### Публікація звіту
+### Публікація звіту {#publishing-report}
 
 Cucumber надає можливість публікувати звіти про ваші тестові запуски на `https://reports.cucumber.io/`, що можна контролювати або встановленням прапорця `publish` у `cucumberOpts`, або налаштуванням змінної середовища `CUCUMBER_PUBLISH_TOKEN`. Однак коли ви використовуєте `WebdriverIO` для виконання тестів, цей підхід має обмеження. Він оновлює звіти окремо для кожного feature-файлу, що ускладнює перегляд зведеного звіту.
 
@@ -721,7 +721,7 @@ export const config = {
 
 Зверніть увагу, що `./reports/` — це тека, де зберігатимуться звіти `cucumber message`.
 
-## Використання Vitest
+## Використання Vitest {#using-vitest}
 
 `@wdio/vitest-framework` запускає специфікації, написані із синтаксисом [Vitest](https://vitest.dev/), через WDIO testrunner. Використовуйте його, коли вам потрібен API Vitest, особливо [фікстури](pageobjects#page-objects-as-fixtures) та `test.concurrent`. В інших випадках вибором за замовчуванням є Mocha. Посібник [Фреймворк Vitest](vitest-framework) охоплює опції, глобальні змінні, хуки, мокування, знімки, повторні спроби та обмеження.
 
@@ -751,7 +751,7 @@ export const config: WebdriverIO.Config = {
 
 Запустіть його за допомогою `npx wdio run wdio.conf.ts`.
 
-## Використання Serenity/JS
+## Використання Serenity/JS {#using-serenityjs}
 
 [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) — це фреймворк з відкритим кодом, створений для того, щоб зробити приймальне та регресійне тестування складних програмних систем швидшим, більш спільним і легшим для масштабування.
 
@@ -766,7 +766,7 @@ export const config: WebdriverIO.Config = {
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### Встановлення Serenity/JS
+### Встановлення Serenity/JS {#installing-serenityjs}
 
 Щоб додати Serenity/JS до [наявного проєкту WebdriverIO](https://webdriver.io/docs/gettingstarted), встановіть такі модулі Serenity/JS з NPM:
 
@@ -782,7 +782,7 @@ npm install @serenity-js/{core,web,webdriverio,assertions,console-reporter,seren
 - [`@serenity-js/console-reporter`](https://serenity-js.org/api/console-reporter/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io)
 
-### Налаштування Serenity/JS
+### Налаштування Serenity/JS {#configuring-serenityjs}
 
 Щоб увімкнути інтеграцію з Serenity/JS, налаштуйте WebdriverIO так:
 
@@ -894,7 +894,7 @@ export const config = {
 - [Опції конфігурації Serenity/JS для Mocha](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [Конфігураційний файл WebdriverIO](configurationfile)
 
-### Створення звітів Serenity BDD та живої документації
+### Створення звітів Serenity BDD та живої документації {#producing-serenity-bdd-reports-and-living-documentation}
 
 [Звіти Serenity BDD та жива документація](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports) генеруються за допомогою [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli),
 програми на Java, яку завантажує та якою керує модуль [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
@@ -927,7 +927,7 @@ export const config = {
 - прикладами конфігурації в [документації API `SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io),
 - [прикладами Serenity/JS на GitHub](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### Використання API шаблону Screenplay від Serenity/JS
+### Використання API шаблону Screenplay від Serenity/JS {#using-serenityjs-screenplay-pattern-apis}
 
 [Шаблон Screenplay](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) — це інноваційний, орієнтований на користувача підхід до написання високоякісних автоматизованих приймальних тестів. Він спрямовує вас до ефективного використання рівнів абстракції,
 допомагає вашим тестовим сценаріям відображати бізнес-термінологію вашої предметної області та заохочує до гарних звичок тестування й програмної інженерії у вашій команді.

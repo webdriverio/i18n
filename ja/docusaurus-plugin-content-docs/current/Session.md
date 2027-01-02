@@ -16,7 +16,7 @@ npx wdio session close
 
 セッション名は `default` です。2 つのセッションを同時に必要とする場合にのみ `-s <name>` を渡してください。[ターゲット](/docs/session/targets)ページでは、1 つの Expo guinea pig を、ヘッド付きの Chrome ウィンドウと Electron ウィンドウの両方でデスクトップサイズにて操作します。同じアプリ向けの Android および iOS のコマンドもそのページにあります。
 
-## インストール
+## インストール {#install}
 
 `wdio session` は WebdriverIO CLI の一部です。`npx wdio` はスコープなしの [`wdio`](https://www.npmjs.com/package/wdio) パッケージをインストールし、その CLI を実行します。`@wdio/session` を自分でインストールする必要はありません。
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor` は、Node.js、ブラウザ、Appium、SDK、クラウドの認証情報をチェックします。`doctor <target>` は、そのターゲットに必要なものだけをチェックします。チェックが失敗した場合、プロセスは終了コード 1 で終了します。
 
-## ページを開いて操作する
+## ページを開いて操作する {#open-a-page-and-act-on-it}
 
 ヘッドレス Chrome を開きます（ウィンドウを表示するには `--headed` を追加します）。`open` はページのインタラクティブな要素を表示します：
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`、`open edge`、`open safari` も同じ URL を受け取ります。Chrome、Firefox、Edge はインストールされていない場合、初回使用時にダウンロードされます。ローカルの Safari には macOS が必要です。クラウドまたはリモートの Safari はどのホストからでも動作します。
 
-### Android
+### Android {#android}
 
 Android と iOS は Appium 3 を介して実行されます。`doctor android` は、サーバーやドライバーが不足している場合にインストールコマンドとともに報告します。
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS：`open ios --bundle-id com.example.shop`。ネイティブデスクトップ：`open macos --bundle-id com.example.shop` および `open windows --app Root`。
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app` と `open dioxus ./my-app` には、それぞれのドライバーが `PATH` 上に必要です。`DISPLAY` または `WAYLAND_DISPLAY` がない Linux では、Xvfb または weston をインストールしてください。
 
-## 観察と ref
+## 観察と ref {#observation-and-refs}
 
 | コマンド | 用途 |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 ref は最新のスナップショットから取得されます。ナビゲーション後は、再度スナップショットを取得してください。古い ref は `REF_STALE` で失敗します。不明な ref は `REF_NOT_FOUND` で失敗します。
 
-## `exec`
+## `exec` {#exec}
 
 `exec` は WebdriverIO のコードを実行します。コマンドには必ず `await` を付けてください。`$` は 1 つの要素を返し、要素が存在しない場合は例外をスローします。sync モードや `browser.element` はありません。
 
@@ -109,7 +109,7 @@ JS
 
 アサーションは `expect-webdriverio` を使って `exec` 内に記述してください。画面の見た目を確認したい場合は、`visual check <tag>`（`@wdio/visual-service` が必要）を使用してください。
 
-## エクスポート
+## エクスポート {#export}
 
 `export` は記録された手順からスペックを書き出します。ref は安定したセレクターに置き換えられます。
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`、`open edge`、`open safari` も同じ URL を受け取ります。その他のターゲット、スナップショット、`exec`、エクスポート、一時停止したテスト実行については、このセクションの個別のページで説明しています。
 
-## このセクション
+## このセクション {#this-section}
 
 | ページ | 用途 |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [テストをデバッグする](/docs/session/debug) | `wdio run --debug=agent` と `wdio repl --session` |
 | [コマンド](/docs/session-commands) | すべてのアクションとフラグ |
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 | メッセージ | 対処方法 |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 終了コード：0 は成功、1 はアクションの失敗、2 は使用方法の誤り、3 は依存関係または認証情報の不足、4 はその名前のセッションが存在しないことを示します。
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [ターゲット](/docs/session/targets) — ブラウザ、Android または iOS アプリ、Electron ウィンドウを開く
 - [コーディングエージェント向け WebdriverIO](/docs/ai-agents) — スキル、ドキュメント、プロジェクトルール

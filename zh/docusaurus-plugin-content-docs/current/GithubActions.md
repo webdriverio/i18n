@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 有关创建工作流文件的更多信息，请参阅 [Github 文档](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli)。
 
-## Windows 运行器上的 Firefox
+## Windows 运行器上的 Firefox {#firefox-on-windows-runners}
 
 默认情况下，Geckodriver 会在 `C:` 系统盘上的 `%TEMP%` 中创建每个临时 Firefox 配置文件。在 GitHub 托管的 Windows 运行器上，多个同时启动的 Firefox 会话会占满 `C:` 的磁盘队列。正在运行的 Firefox 会话随后会停止响应 5 到 20 秒，导致测试超时。
 

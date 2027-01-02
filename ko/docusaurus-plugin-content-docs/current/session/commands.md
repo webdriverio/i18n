@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## 전역 플래그
+## 전역 플래그 {#global-flags}
 
 | 플래그 | 설명 |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 종료 코드: 0 성공, 1 액션 또는 작성한 코드 실패, 2 사용법 오류, 3 의존성 또는 자격 증명 누락, 4 해당 이름의 세션 없음.
 
-## `open`
+## `open` {#open}
 
 세션을 시작합니다: browser, android, ios, macos, windows, electron, tauri, dioxus 또는 wdio 설정 파일.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 참고: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 세션을 종료하고 데몬을 중지합니다.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 참고: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 실행 중인 세션을 나열합니다.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 참고: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 세션 세부 정보를 표시합니다.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 참고: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 같은 타깃과 플래그로 닫았다가 다시 엽니다.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 참고: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 세션이 실행 중이면 0, 아니면 4로 종료합니다.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 참고: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 stdin, -e 또는 파일에서 WebdriverIO 코드를 실행합니다.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 참고: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 .wdio/helpers의 프로젝트 헬퍼를 나열합니다.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 참고: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 ref가 포함된 접근성 스냅샷. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 참고: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 페이지 텍스트를 Markdown으로 읽습니다. 적용 대상: 웹.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 참고: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 새 스냅샷에서 텍스트를 검색합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 참고: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 새 스냅샷을 이전 스냅샷과 비교합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 참고: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 뷰포트, 요소 또는 전체 페이지의 PNG를 저장합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 참고: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 현재 페이지를 PDF로 저장합니다. 적용 대상: 웹.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 참고: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 페이지 HTML 또는 앱 XML을 저장합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 참고: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 text, html, value, 속성, 제목, URL, 개수 또는 박스를 읽습니다. 적용 대상: 웹.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 참고: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 요소가 보이는지, 활성화되어 있는지, 체크되어 있는지 확인합니다. 적용 대상: 웹.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 참고: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 마지막 호출 이후의 콘솔, 페이지 오류, 네트워크, 디바이스 로그를 출력합니다. 적용 대상: 웹, 네이티브 모바일.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 참고: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 URL을 엽니다. 적용 대상: 웹.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 참고: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 뒤로 이동합니다. 적용 대상: 웹.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 참고: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 앞으로 이동합니다. 적용 대상: 웹.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 참고: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 페이지를 새로 고칩니다. 적용 대상: 웹.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 참고: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 요소, 텍스트, URL, 로드 상태, 조건 또는 몇 밀리초를 기다립니다. 적용 대상: 웹.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 참고: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 요소를 클릭합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 참고: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 요소를 탭합니다(모바일). 적용 대상: 네이티브 모바일.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 참고: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 입력 필드의 값을 교체합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 참고: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 요소 또는 포커스된 요소에 입력합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 참고: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 키를 누릅니다. 예: Enter, Control+a. 적용 대상: 웹, 네이티브 데스크톱.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 참고: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 `<select>`의 옵션을 선택합니다. 적용 대상: 웹.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 참고: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 파일 입력을 설정합니다. 적용 대상: 웹.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 참고: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 포인터를 요소 위로 이동합니다. 적용 대상: 웹, 네이티브 데스크톱.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 참고: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 요소에 포커스를 줍니다. 적용 대상: 웹.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 참고: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 체크박스 또는 라디오를 체크합니다. 적용 대상: 웹.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 참고: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 체크박스의 체크를 해제합니다. 적용 대상: 웹.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 참고: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 요소를 다른 요소 위로 드래그합니다. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 참고: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 요소가 보이도록 스크롤하거나 페이지를 스크롤합니다. 적용 대상: 웹.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 참고: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 화면을 스와이프합니다(모바일). 적용 대상: 네이티브 모바일.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 참고: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 요소를 길게 누릅니다(모바일). 적용 대상: 네이티브 모바일.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 참고: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 탭을 나열, 열기, 전환 또는 닫습니다. 적용 대상: 웹.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 참고: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 창을 나열하거나 전환합니다. 적용 대상: 웹, 네이티브 데스크톱.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 참고: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 iframe 안으로, 상위 프레임으로, 또는 최상위로 전환합니다. 적용 대상: 웹.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 참고: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 네이티브/웹뷰 컨텍스트를 나열하거나 전환합니다. 적용 대상: 네이티브 모바일.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 참고: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 열린 대화 상자를 수락, 닫기 또는 보고합니다. 적용 대상: 웹, 네이티브 모바일.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 참고: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 앱을 실행, 종료, 설치 또는 조회합니다. 적용 대상: 네이티브 모바일, 네이티브 데스크톱.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 참고: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 딥 링크를 엽니다. 적용 대상: 네이티브 모바일.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 참고: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 디바이스를 회전합니다. 적용 대상: 네이티브 모바일.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 화면 키보드를 숨깁니다. 적용 대상: 네이티브 모바일.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 앱을 백그라운드로 보냅니다. 적용 대상: 네이티브 모바일.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 참고: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 디바이스를 잠급니다. 적용 대상: 네이티브 모바일.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 참고: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 디바이스 잠금을 해제합니다. 적용 대상: 네이티브 모바일.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 참고: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 위치 정보를 설정합니다. 적용 대상: 웹, 네이티브 모바일.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 참고: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 디바이스, 뷰포트, 네트워크, CPU, 시계 또는 BiDi 에뮬레이션 범위를 에뮬레이션합니다. 적용 대상: 웹.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 참고: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 캡처된 네트워크 요청을 나열합니다(BiDi). 적용 대상: 웹.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 참고: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 URL 패턴에 대한 응답을 모킹합니다(BiDi). 적용 대상: 웹.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 참고: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 모크를 제거합니다. 적용 대상: 웹.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 참고: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 쿠키를 조회, 설정 또는 삭제합니다. 적용 대상: 웹.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 참고: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 localStorage(또는 sessionStorage)를 조회, 설정 또는 비웁니다. 적용 대상: 웹.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 참고: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 쿠키와 스토리지를 저장하거나 불러옵니다. 적용 대상: 웹.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 참고: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 @wdio/visual-service를 통한 시각적 스냅샷. 적용 대상: 웹, 네이티브 모바일, 네이티브 데스크톱.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 참고: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 스크린샷과 스냅샷으로 모든 단계를 기록합니다.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 참고: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 동영상을 녹화합니다. 적용 대상: 웹, 네이티브 모바일.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 참고: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 기록된 단계를 출력합니다.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 참고: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 히스토리로부터 스펙을 생성합니다.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 참고: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 wdio run --debug=agent로 일시 정지된 테스트를 계속 진행합니다.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 참고: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 환경을 점검합니다.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 참고: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 에이전트 스킬을 출력합니다.
 

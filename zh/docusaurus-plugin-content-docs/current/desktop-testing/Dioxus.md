@@ -14,7 +14,7 @@ description: "使用 WebdriverIO Dioxus 服务，通过设置向导或手动配�
 - 🔗 深度链接（deeplink）+ 协议处理程序测试
 - 🪵 将 Rust + 前端日志转发到 WebdriverIO 测试报告器中
 
-## 入门
+## 入门 {#getting-started}
 
 要初始化一个新的 WebdriverIO 项目，请运行：
 
@@ -26,7 +26,7 @@ npm create wdio@latest ./
 
 向导会自动安装 npm 包，并将所需的 Cargo 配置添加内容输出到 stdout，供你粘贴到 `Cargo.toml` 中。
 
-## 手动设置
+## 手动设置 {#manual-setup}
 
 如果你已经有一个 WebdriverIO 项目，请安装该服务：
 

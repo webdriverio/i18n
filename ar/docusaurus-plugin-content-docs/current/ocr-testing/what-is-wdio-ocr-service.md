@@ -14,7 +14,7 @@ description: "حدد موقع العناصر وتفاعل معها من خلال
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### كيف تعمل
+### كيف تعمل {#how-does-it-work}
 
 ستقوم هذه الخدمة بما يلي:
 

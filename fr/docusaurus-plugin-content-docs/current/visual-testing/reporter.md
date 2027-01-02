@@ -40,11 +40,11 @@ Cela garantira que les fichiers nécessaires sont disponibles pour générer des
 
 # Utilisation
 
-## Construire le rapport visuel
+## Construire le rapport visuel {#building-the-visual-report}
 
 Une fois que vous avez exécuté vos tests visuels et qu'ils ont généré le fichier `output.json`, vous pouvez construire le rapport visuel en utilisant soit la CLI, soit les invites interactives.
 
-### Utilisation de la CLI
+### Utilisation de la CLI {#cli-usage}
 
 Vous pouvez utiliser la commande CLI pour générer le rapport en exécutant :
 
@@ -52,16 +52,16 @@ Vous pouvez utiliser la commande CLI pour générer le rapport en exécutant :
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Options requises :
+#### Options requises : {#required-options}
 
 -   `--jsonOutput` : le chemin relatif vers le fichier `output.json` généré par le service de tests visuels. Ce chemin est relatif au répertoire à partir duquel vous exécutez la commande.
 -   `--reportFolder` : le répertoire relatif dans lequel le rapport généré sera stocké. Ce chemin est également relatif au répertoire à partir duquel vous exécutez la commande.
 
-#### Options facultatives :
+#### Options facultatives : {#optional-options}
 
 -   `--logLevel` : définissez-la sur `debug` pour obtenir une journalisation détaillée, particulièrement utile pour le dépannage.
 
-#### Exemple
+#### Exemple {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ Cela générera le rapport dans le dossier spécifié et fournira des informatio
 ✔ Successfully generated the report assets.
 ```
 
-#### Afficher le rapport
+#### Afficher le rapport {#viewing-the-report}
 
 :::warning
 Ouvrir `path/to/report/index.html` directement dans un navigateur **sans le servir depuis un serveur local** ne fonctionnera **PAS**.
@@ -100,7 +100,7 @@ Cela produira des journaux similaires à l'exemple ci-dessous. Notez que le num�
 
 Vous pouvez maintenant afficher le rapport en ouvrant l'URL fournie dans votre navigateur.
 
-### Utilisation des invites interactives
+### Utilisation des invites interactives {#using-interactive-prompts}
 
 Vous pouvez également exécuter la commande suivante et répondre aux invites pour générer le rapport :
 
@@ -114,7 +114,7 @@ Les invites vous guideront pour fournir les chemins et options requis. À la fin
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Afficher le rapport
+#### Afficher le rapport {#viewing-the-report-1}
 
 :::warning
 Ouvrir `path/to/report/index.html` directement dans un navigateur **sans le servir depuis un serveur local** ne fonctionnera **PAS**.

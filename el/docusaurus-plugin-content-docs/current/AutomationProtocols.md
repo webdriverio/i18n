@@ -6,13 +6,13 @@ description: "Κατανοήστε τα πρωτόκολλα αυτοματοπ�
 
 Με το WebdriverIO, μπορείτε να επιλέξετε ανάμεσα σε πολλές τεχνολογίες αυτοματοποίησης όταν εκτελείτε τα E2E τεστ σας τοπικά ή στο cloud. Από προεπιλογή, το WebdriverIO θα προσπαθήσει να ξεκινήσει μια τοπική συνεδρία αυτοματοποίησης χρησιμοποιώντας το πρωτόκολλο [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/).
 
-## Πρωτόκολλο WebDriver Bidi
+## Πρωτόκολλο WebDriver Bidi {#webdriver-bidi-protocol}
 
 Το [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) είναι ένα πρωτόκολλο αυτοματοποίησης browsers που χρησιμοποιεί αμφίδρομη επικοινωνία. Είναι ο διάδοχος του πρωτοκόλλου [WebDriver](https://w3c.github.io/webdriver/) και παρέχει πολύ περισσότερες δυνατότητες ενδοσκόπησης για διάφορα σενάρια χρήσης στα τεστ.
 
 Αυτό το πρωτόκολλο βρίσκεται αυτή τη στιγμή υπό ανάπτυξη και νέα primitives ενδέχεται να προστεθούν στο μέλλον. Όλοι οι κατασκευαστές browsers έχουν δεσμευτεί να υλοποιήσουν αυτό το web standard και πολλά [primitives](https://wpt.fyi/results/webdriver/tests/bidi?label=experimental&label=master&aligned) έχουν ήδη ενσωματωθεί στους browsers.
 
-## Πρωτόκολλο WebDriver
+## Πρωτόκολλο WebDriver {#webdriver-protocol}
 
 > Το [WebDriver](https://w3c.github.io/webdriver/) είναι μια διεπαφή απομακρυσμένου ελέγχου που επιτρέπει την ενδοσκόπηση και τον έλεγχο των user agents. Παρέχει ένα wire protocol ανεξάρτητο από πλατφόρμα και γλώσσα, ως τρόπο ώστε προγράμματα εκτός της διεργασίας να καθοδηγούν απομακρυσμένα τη συμπεριφορά των web browsers.
 

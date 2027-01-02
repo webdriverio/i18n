@@ -36,7 +36,7 @@ WebdriverIO MCP சர்வர் செயல்பாட்டின் அ�
 
 **அனைத்தும் தொடக்கத்திலேயே.** சில client-கள் கருவிப் பட்டியல் மாற்ற அறிவிப்புகளைப் புறக்கணிக்கின்றன. அவற்றுக்கு, சர்வர் சூழலில் `WDIO_MCP_TOOLS=all` என அமையுங்கள். அப்போது ஒவ்வொரு கருவியும் தொடக்கத்திலிருந்தே பட்டியலிடப்படும், மேலும் மேலே உள்ள தள மற்றும் குழு விதிகள் எதையும் மறைக்காது. இந்த முறையில் `enable_tools` பதிவு செய்யப்படுவதே இல்லை, எனவே சர்வர் 42-க்குப் பதிலாக 41 கருவிகளை வழங்குகிறது. செயலில் உள்ள அமர்வுக்குப் பொருந்தாத கருவிக்கான அழைப்புகள் இன்னும் பிழையையே தரும்.
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 ஒன்று அல்லது அதற்கு மேற்பட்ட குழுக்களின் கருவிகளைப் பட்டியலில் சேர்க்கிறது. இயக்கப்பட்ட குழுக்கள் சர்வர் process-இன் மீதமுள்ள காலம் முழுவதும் இயக்கத்திலேயே இருக்கும், மேலும் கருவிப் பட்டியல் மாற்றங்களை மதிக்கும் client-களில் கருவிகள் உடனடியாகத் தோன்றும். படிக்க மட்டும், அமர்வு தேவையில்லை.
 
@@ -51,9 +51,9 @@ WebdriverIO MCP சர்வர் செயல்பாட்டின் அ�
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## அமர்வு மேலாண்மை
+## அமர்வு மேலாண்மை {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 browser, Electron ஆப் அல்லது mobile ஆப் அமர்வைத் தொடங்குகிறது. இயல்பாக, இது முதலில் செயலில் உள்ள அமர்வை மூடுகிறது. `onExisting: "keep"` உடன், புதிய அமர்வு ஏற்கனவே நேரடியாக உள்ள அமர்வுகளுடன் சேர்ந்து இயங்கும், மேலும் `session` argument மூலம் அதன் `name`-ஐக் கொண்டு அதைக் குறிவைக்கலாம். browser-கள் இயல்பாக 1280×800 அளவில் headless ஆக இயங்கும்; உடனடியாக ஒரு பக்கத்தைத் திறக்க `navigationUrl`-ஐ அனுப்புங்கள்.
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 புதிய அமர்வை உருவாக்காமல், ID மூலம் ஏற்கனவே உள்ள தொலை WebDriver அல்லது Appium அமர்வுடன் இணைகிறது. நீங்கள் `onExisting: "keep"` அனுப்பாவிட்டால், இது செயலில் உள்ள அமர்வை மூடும். `sessionId` இல்லாமல் `name` மட்டும் கொடுக்கப்பட்டால், அந்தப் பெயரில் ஏற்கனவே நேரடியாக உள்ள அமர்வைத் தேடும். பெயர்கள் இந்த சர்வர் process-க்குள் மட்டுமே செல்லுபடியாகும். வெளிப்புறமாக நிர்வகிக்கப்படும் அமர்வு மூடப்படும்போது, இயல்பாக அது நிறுத்தப்படாமல் பிரிக்கப்படும். அமர்வு தேவையில்லை, மேலும் `enable_tools({ groups: ["attach"] })` வரை மறைக்கப்பட்டிருக்கும். Electron அமர்வுகளுடன் இணைய முடியாது.
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 தற்போதைய அமர்வை மூடுகிறது அல்லது அதிலிருந்து பிரிகிறது.
 
@@ -180,7 +180,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 `start_session({ attach: true })` இணைய முடியும் வகையில், remote debugging இயக்கப்பட்ட Chrome instance-ஐத் தயார் செய்கிறது. அமர்வு தேவையில்லை, மேலும் `enable_tools({ groups: ["attach"] })` வரை மறைக்கப்பட்டிருக்கும். இரண்டு முறைகள்:
 
@@ -195,9 +195,9 @@ attach_session({ name: "device" })
 
 இந்தக் கருவி வெற்றி பெற்ற பிறகு, `start_session({ platform: "browser", browser: "chrome", attach: true })`-ஐ அழையுங்கள்.
 
-## வழிசெலுத்தல் & Tabs
+## வழிசெலுத்தல் & Tabs {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 தற்போதைய tab-இல் ஒரு URL-ஐ ஏற்றி, page load நிகழ்வுக்காகக் காத்திருக்கிறது. பக்க நிலையை (DOM, JS runtime) மீட்டமைக்கிறது. **Browser மட்டும்.**
 
@@ -207,7 +207,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 எல்லா browser tab-களையும் handle, தலைப்பு, URL மற்றும் எது செயலில் உள்ளது என்பதுடன் பட்டியலிடுகிறது. இலக்கு handle-ஐக் கண்டறிய `switch_tab`-க்கு முன் பயன்படுத்துங்கள். **Browser மட்டும்.**
 
@@ -215,7 +215,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 window handle அல்லது 0-அடிப்படையிலான index மூலம் ஒரு browser tab-இல் கவனம் செலுத்துகிறது. அடுத்தடுத்த எல்லாக் கருவி அழைப்புகளும் புதிதாகச் செயலில் உள்ள tab-இல் செயல்படும். **Browser மட்டும்.**
 
@@ -228,7 +228,7 @@ window handle அல்லது 0-அடிப்படையிலான index
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 CSS/XPath selector மூலம் WebDriver frame context-ஐ ஒரு iframe-க்குள் மாற்றுகிறது, அல்லது selector தவிர்க்கப்பட்டால் மேல்நிலைக்குத் திரும்புகிறது. மாற்றங்கள் நீடிக்கும்; நீங்கள் திரும்ப மாறும் வரை அடுத்தடுத்த எல்லா `click_element`, `set_value`, `get_elements` அழைப்புகளும் மாற்றப்பட்ட frame-க்குள் செயல்படும். iframe-க்காக 5 வினாடிகள் வரை காத்திருக்கும். **Browser மட்டும்.**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## உறுப்பு ஊடாடல்
+## உறுப்பு ஊடாடல் {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 ஒரு உறுப்பைக் கிளிக் செய்கிறது. வலைப்பக்கங்களில், என்ன மாறியது என்பதை முடிவு பட்டியலிடுகிறது: refs உடன் புதிய உறுப்புகள், அல்லது புதிய பக்கம். ஆப்களில் அப்படிச் செய்யாது, எனவே புதிய திரையைக் காண snapshot எடுங்கள். தொடர்ச்சியான பல படிகள் ஒரே `perform_actions` அழைப்பில் இருக்க வேண்டும்.
 
@@ -259,7 +259,7 @@ switch_frame()
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 input அல்லது textarea-வின் உரையை மாற்றுகிறது. வலைப்பக்கங்களில், என்ன மாறியது என்பதை முடிவு பட்டியலிடுகிறது. ஆப்களில் அப்படிச் செய்யாது, எனவே புதிய திரையைக் காண snapshot எடுங்கள். பல புலங்களை நிரப்ப, அல்லது நிரப்பிவிட்டுக் கிளிக் செய்ய, ஒரே `perform_actions` அழைப்பைப் பயன்படுத்துங்கள்.
 
@@ -270,7 +270,7 @@ input அல்லது textarea-வின் உரையை மாற்ற�
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 `<select>`-இன் ஒரு option-ஐ அதன் உரை மூலம் தேர்ந்தெடுக்கிறது. பக்கத்தில் என்ன மாறியது என்பதை முடிவு பட்டியலிடுகிறது. **Browser மட்டும்.**
 
@@ -281,7 +281,7 @@ input அல்லது textarea-வின் உரையை மாற்ற�
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 கவனத்தில் உள்ள உறுப்பில் `Enter`, `Tab`, `Escape` அல்லது `Control+a` போன்ற ஒரு விசையை அல்லது விசைச் சேர்க்கையை அழுத்துகிறது. பக்கத்தில் என்ன மாறியது என்பதை முடிவு பட்டியலிடுகிறது. **Browser மட்டும்.**
 
@@ -292,7 +292,7 @@ input அல்லது textarea-வின் உரையை மாற்ற�
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 பக்கம் அல்லது ஆப் திரையில், படிவத்தை நிரப்பிவிட்டு அதைச் சமர்ப்பிப்பது போன்ற பல செயல்களை ஒரே அழைப்பில் இயக்குகிறது. வலைப்பக்கங்களில், ஒவ்வொரு படியும் என்ன மாற்றியது என்பதைத் தருகிறது. ஒவ்வொரு படிக்கும் ஒரு கருவி அழைப்பை அனுப்புவதற்குப் பதிலாக, ஒரு வரிசையின் எல்லாப் படிகளையும் ஒரே அழைப்பில் வையுங்கள்.
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 பக்கத்தைக் குறிப்பிட்ட pixels அளவுக்கு scroll செய்கிறது. **Browser மட்டும்.** mobile-க்கு `swipe` பயன்படுத்துங்கள்.
 
@@ -327,9 +327,9 @@ perform_actions({ actions: [
 | `direction` | `"up" \| "down"` | ✓        | —       | Scroll திசை |
 | `pixels`    | number           | —        | `500`   | Scroll செய்ய வேண்டிய pixels |
 
-## உறுப்பு பகுப்பாய்வு
+## உறுப்பு பகுப்பாய்வு {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 பக்கம் அல்லது ஆப் திரையை, `button "Save" [ref=e3]` போன்ற refs உடன் கூடிய accessibility tree ஆகத் தருகிறது. பக்கத்தைப் படிக்க இதுவே முதன்மையான வழி: snapshot எடுத்து, பின்னர் `e12` போன்ற ref-ஐ `click_element`, `set_value`, `select_option` அல்லது `perform_actions`-க்கு அனுப்புங்கள். சமீபத்திய முடிவிலிருந்து கிடைக்கும் refs, பக்கம் மாறும் வரை செல்லுபடியாகும்.
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 தற்போதைய பக்கத்தில் உள்ள ஊடாடக்கூடிய உறுப்புகளை, பயன்படுத்தத் தயாரான selectors உடன் தருகிறது. பொதுவான விழிப்புணர்வுக்கு `wdio://session/current/elements` resource-ஐ விரும்புங்கள்; வடிகட்டுதல் அல்லது pagination தேவைப்படும்போது இந்தக் கருவியைப் பயன்படுத்துங்கள்.
 
@@ -369,7 +369,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 roles, பெயர்கள் மற்றும் selectors உடன் accessibility tree-ஐத் தருகிறது. வடிகட்டுதல் மற்றும் pagination-ஐ ஆதரிக்கிறது. **Electron அமர்வுகளில் பட்டியலிடப்படும்:** [கருவிகளின் தெரிவுநிலை](#tool-visibility) பகுதியில் உள்ள தளக் கட்டுப்பாடு இதை `electron` அமர்வுகளில் மட்டுமே பட்டியலிடுகிறது. இது எந்த web context-இலும் செயல்படும், எனவே `WDIO_MCP_TOOLS=all` உடன் browser அமர்வுகளிலும் இயங்கும்; native iOS மற்றும் Android-ஐ நிராகரிக்கிறது.
 
@@ -379,19 +379,19 @@ roles, பெயர்கள் மற்றும் selectors உடன் acc
 | `offset`  | number   | —        | `0`     | தவிர்க்க வேண்டிய nodes (pagination)                                 |
 | `roles`   | string[] | —        | —       | ARIA roles மூலம் வடிகட்டுதல், எ.கா. `["button", "link", "heading"]` |
 
-## திரைப்பிடிப்புகள்
+## திரைப்பிடிப்புகள் {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 தற்போதைய பக்கம் அல்லது திரையின் screenshot-ஐ எடுக்கிறது. model context வரம்புகளுக்குள் இருக்கும்படி தானாக அளவு மாற்றப்பட்டு சுருக்கப்பட்ட (அதிகபட்சம் 1 MB, அதிகபட்சம் 2000px) base64-குறியாக்கப்பட்ட படத்தைத் தருகிறது.
 
 அளவுருக்கள் இல்லை. உறுப்புகளைக் கண்டறிய screenshot-களை விட `wdio://session/current/elements`-ஐ விரும்புங்கள்; அது வேகமானது, மிகக் குறைவான tokens-ஐப் பயன்படுத்துகிறது. காட்சிச் சரிபார்ப்பு அல்லது layout பிழைத்திருத்தத்திற்கு screenshot-களைப் பயன்படுத்துங்கள்.
 
-## Cookie மேலாண்மை
+## Cookie மேலாண்மை {#cookie-management}
 
 Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வரை மறைக்கப்பட்டிருக்கும்.
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 தற்போதைய அமர்வுக்கான எல்லா cookie-களையும், அல்லது பெயர் மூலம் ஒரு cookie-ஐத் தருகிறது. **Browser மட்டும்.**
 
@@ -401,7 +401,7 @@ Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வர�
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 ஒரு browser cookie-ஐ அமைக்கிறது. browser ஏற்கனவே இலக்கு domain-இல் இருக்க வேண்டும் — cookie-களை cross-domain ஆக அமைக்க முடியாது. login செயல்முறைகளைக் கடக்காமல் session tokens அல்லது feature flags-ஐ உட்செலுத்தப் பயன்படுத்துங்கள். **Browser மட்டும்.**
 
@@ -418,7 +418,7 @@ Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வர�
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 எல்லா cookie-களையும் அல்லது பெயர் மூலம் ஒரு குறிப்பிட்ட cookie-ஐ நீக்குகிறது. **Browser மட்டும்.**
 
@@ -426,9 +426,9 @@ Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வர�
 | --------- | ------ | -------- | -------------------------------------------------- |
 | `name`    | string | —        | நீக்க வேண்டிய Cookie பெயர். எல்லா cookie-களையும் நீக்க இதைத் தவிர்க்கவும். |
 
-## தொடு சைகைகள் (Mobile)
+## தொடு சைகைகள் (Mobile) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 பொருந்தும் உறுப்பில் `element.tap()`-ஐ அழைக்கிறது, அல்லது முழுமையான திரை ஆயத்தொலைவுகளில் தட்டுகிறது. iOS-இல் `click_element` புறக்கணிக்கப்படும்போது பயன்படுத்துங்கள்; iOS பதிலளிக்கும் native சைகை tap ஆகும். **Mobile மட்டும்.**
 
@@ -442,7 +442,7 @@ Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வர�
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 முழுத்திரை swipe சைகையைச் செய்கிறது. திசை என்பது உள்ளடக்கம் நகரும் திசை (எ.கா. `"up"` ஒரு பட்டியலை மேல்நோக்கி scroll செய்கிறது). தெரியும் எல்லைகளுக்கு அப்பால் scroll செய்யப் பயன்படுத்துங்கள். குறிப்பிட்ட உறுப்பை நகர்த்த `drag_and_drop` பயன்படுத்துங்கள். **Mobile மட்டும்.** browser-களுக்கு `scroll` பயன்படுத்துங்கள்.
 
@@ -454,7 +454,7 @@ Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வர�
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 ஒரு உறுப்பை மற்றொரு உறுப்புக்கோ ஆயத்தொலைவுகளுக்கோ இழுக்கிறது. **Mobile மட்டும்.**
 
@@ -466,9 +466,9 @@ Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வர�
 | `y`              | number | —        | —       | இலக்கு Y offset (targetSelector இல்லையெனில்) |
 | `duration`       | number | —        | —       | இழுக்கும் கால அளவு (ms, 100–5000)           |
 
-## Context மாற்றுதல் (Mobile)
+## Context மாற்றுதல் (Mobile) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 கிடைக்கும் automation contexts-ஐயும் தற்போது செயலில் உள்ளதையும் தருகிறது. `NATIVE_APP` மற்றும் `WEBVIEW_*` இலக்குகளைக் கண்டறிய `switch_context`-க்கு முன் பயன்படுத்துங்கள். **Mobile மட்டும்.**
 
@@ -476,7 +476,7 @@ Cookie கருவிகள் `enable_tools({ groups: ["cookies"] })` வர�
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 hybrid mobile ஆப்பில் native மற்றும் webview automation contexts-க்கு இடையே மாறுகிறது. உட்பொதிக்கப்பட்ட webview-க்குள் CSS/XPath selectors-ஐப் பயன்படுத்துவதற்கு முன் தேவை. **Mobile மட்டும்.**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## சாதனக் கட்டுப்பாடு (Mobile)
+## சாதனக் கட்டுப்பாடு (Mobile) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 சாதனத்தை portrait அல்லது landscape-க்குச் சுழற்றி, OS சுழற்சி முடியும் வரை காத்திருக்கிறது. நோக்குநிலையைச் சார்ந்த layouts-ஐச் சோதிக்கப் பயன்படுத்துங்கள். **Mobile மட்டும்.**
 
@@ -513,7 +513,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 software keyboard-ஐ மூடுகிறது. அடுத்து உங்களுக்குத் தேவையான உறுப்புகளை keyboard மறைக்கும்போது, உரை உள்ளீட்டுக்குப் பிறகு அழையுங்கள். ஏற்கனவே மறைக்கப்பட்டிருந்தால் எதுவும் செய்யாது. **Mobile மட்டும்.**
 
@@ -521,7 +521,7 @@ software keyboard-ஐ மூடுகிறது. அடுத்து உங�
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 அமர்வுக்கான சாதன GPS ஆயத்தொலைவுகளை மேலெழுதுகிறது. web-இல் `navigator.geolocation`-ஐயும் mobile-இல் location services-ஐயும் பாதிக்கிறது. இருப்பிட அனுமதிகள் முன்கூட்டியே ஆப்புக்கு வழங்கப்பட்டிருக்க வேண்டும். `enable_tools({ groups: ["device"] })` வரை மறைக்கப்பட்டிருக்கும்.
 
@@ -531,9 +531,9 @@ software keyboard-ஐ மூடுகிறது. அடுத்து உங�
 | `longitude` | number | ✓        | தீர்க்கரேகை (−180 முதல் 180) |
 | `altitude`  | number | —        | மீட்டர்களில் உயரம்      |
 
-## ஆப் வாழ்க்கைச் சுழற்சி (Mobile)
+## ஆப் வாழ்க்கைச் சுழற்சி (Mobile) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 mobile ஆப்பின் தற்போதைய வாழ்க்கைச் சுழற்சி நிலையைத் தருகிறது. **Mobile மட்டும்.**
 
@@ -543,9 +543,9 @@ mobile ஆப்பின் தற்போதைய வாழ்க்கை�
 
 இவற்றில் ஒன்றைத் தருகிறது: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`.
 
-## Browser பயன்பாடுகள்
+## Browser பயன்பாடுகள் {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 தற்போதைய browser அமர்வில் mobile அல்லது tablet சாதனத்தை emulate செய்கிறது (viewport, DPR, user-agent, touch events-ஐ அமைக்கிறது). BiDi-இயக்கப்பட்ட அமர்வு தேவை: `start_session({ capabilities: { webSocketUrl: true } })`. **Browser மட்டும்.** `enable_tools({ groups: ["device"] })` வரை மறைக்கப்பட்டிருக்கும்.
 
@@ -555,7 +555,7 @@ mobile ஆப்பின் தற்போதைய வாழ்க்கை�
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 browser-இல் JavaScript-ஐ அல்லது Appium வழியாக mobile கட்டளைகளை இயக்குகிறது.
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 WebDriver BiDi மூலம் ஒரு web extension-ஐ நிறுவி, அதன் extension பக்கங்களில் ஒன்றைத் திறக்கிறது; இதனால் மற்ற கருவிகள் அதன் UI-ஐ ஆய்வு செய்து இயக்க முடியும். **Browser மட்டும்.** BiDi-இயக்கப்பட்ட அமர்வு தேவை: `start_session({ capabilities: { webSocketUrl: true } })`. `enable_tools({ groups: ["extensions"] })` வரை மறைக்கப்பட்டிருக்கும்.
 
@@ -605,11 +605,11 @@ browser driver-ஆல் MCP சர்வரின் கோப்பு மு�
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Electron கருவிகள், `start_session({ platform: "electron" })` மூலம் தொடங்கப்பட்ட Electron அமர்வுகளில் மட்டுமே இயங்கும். அத்தகைய அமர்வு செயலில் இருக்கும்போது மட்டுமே அவை பட்டியலிடப்படும்.
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 Electron APIs அணுகலுடன், Electron main process-இல் JavaScript-ஐ இயக்குகிறது. இது சிறப்புரிமை கொண்ட குறியீடு இயக்கம், எனவே நம்பகமான scripts உடன் மட்டுமே பயன்படுத்துங்கள். **Electron மட்டும்.**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 இயங்கும் Electron ஆப் மூலம் ஒரு deeplink-ஐத் தூண்டுகிறது. அமர்வு `electronDeeplinkScheme` உடன் தொடங்கப்பட்டிருக்க வேண்டும், மேலும் URL-இன் scheme அதனுடன் பொருந்த வேண்டும். Windows மற்றும் Linux-இல் deeplinks-க்கு packaged binaries தேவை. **Electron மட்டும்.**
 
@@ -634,7 +634,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | `myapp://route/settings` போன்ற Deeplink URI. அமர்வின் scheme உடன் கூடிய செல்லுபடியான URL ஆக இருக்க வேண்டும் |
 
-## Mocking
+## Mocking {#mocking}
 
 Mocks அவற்றை உருவாக்கிய அமர்வுக்குள் மட்டுமே செல்லுபடியாகும். மூன்று mock கருவிகளும் `enable_tools({ groups: ["mocks"] })` வரை மறைக்கப்பட்டிருக்கும். ஒரு mock, `mockType` மூலம் தேர்ந்தெடுக்கப்பட்டபடி, browser அல்லது Electron API-ஐக் குறிவைக்கிறது. WebDriver அமர்வுகளில் `mockType` இயல்பாக `browser` ஆகும், Electron அமர்வுகளில் அது தேவை. Appium அமர்வுகள் mocks-ஐ ஆதரிப்பதில்லை.
 
@@ -646,7 +646,7 @@ Mocks அவற்றை உருவாக்கிய அமர்வுக்
 | `url`        | string                  | `browser` mocks           | இடைமறிக்க வேண்டிய URL glob, எ.கா. `**/api/todos`                                      |
 | `method`     | string                  | —                         | Browser mocks மட்டும்: `get` போன்ற request method வடிகட்டி                          |
 
-### `mock`
+### `mock` {#mock}
 
 அமர்வுக்குள் செல்லுபடியாகும் mock-ஐக் கட்டமைக்கிறது. Browser mocks `url`-உடன் பொருந்தும் network கோரிக்கைகளை இடைமறிக்கின்றன. அவற்றுக்கு `capabilities: { webSocketUrl: true }` உடன் தொடங்கப்பட்ட BiDi-இயக்கப்பட்ட அமர்வு தேவை. Electron mocks main process-இல் ஒரு Electron API செயல்பாட்டை மாற்றுகின்றன, மேலும் அவற்றுக்கு Electron அமர்வு தேவை.
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 `mock`-இன் அதே இலக்குப் புலங்களுடன், ஒரு mock-க்காகப் பதிவு செய்யப்பட்ட ஒவ்வொரு அழைப்பின் arguments-ஐயும் படிக்கிறது. `{ "calls": [...], "callCount": n }`-ஐ JSON ஆகத் தருகிறது. அந்த இலக்குக்கு இன்னும் mock இல்லையெனில் தோல்வியடையும். **படிக்க மட்டும்.**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 `mock`-இன் அதே இலக்குப் புலங்களுடன், ஏற்கனவே உள்ள mock-ஐ நிர்வகிக்கிறது. சுத்தம் செய்தல் எவ்வளவு தூரம் செல்லும் என்பதை `action` தீர்மானிக்கிறது:
 
@@ -699,9 +699,9 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## Cloud வழங்குநர்கள்
+## Cloud வழங்குநர்கள் {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 ஒரு cloud வழங்குநரில் (BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage அல்லது Digital.ai Applications) பதிவேற்றப்பட்ட ஆப்களைப் பட்டியலிடுகிறது. வழங்குநருக்குரிய credentials-ஐச் சூழலிலிருந்து படிக்கிறது. அமர்வு தேவையில்லை, மேலும் `enable_tools({ groups: ["cloud-apps"] })` வரை மறைக்கப்பட்டிருக்கும்.
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 உள்ளூர் `.apk` அல்லது `.ipa`-ஐ ஒரு cloud வழங்குநருக்கு (BrowserStack, Sauce Labs, TestMu, TestingBot அல்லது Digital.ai) பதிவேற்றுகிறது. `start_session`-இல் பயன்படுத்துவதற்கான ஆப் URL-ஐத் தருகிறது. அமர்வு தேவையில்லை, மேலும் `enable_tools({ groups: ["cloud-apps"] })` வரை மறைக்கப்பட்டிருக்கும்.
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## ஆவணங்கள்
+## ஆவணங்கள் {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 அதிகாரப்பூர்வ WebdriverIO ஆவணங்களைத் தேடி, மிகவும் பொருத்தமான பகுதிகளை, ஒவ்வொன்றையும் அதன் பக்கத் தலைப்பு, பிரிவுப் பாதை, `path` மற்றும் மதிப்பெண்ணுடன் தருகிறது. corpus முதல் பயன்பாட்டில் பெறப்பட்டு உள்ளூரில் cache செய்யப்படுகிறது. அமர்வு தேவையில்லை, படிக்க மட்டும், மேலும் எல்லாத் தளங்களிலும் பட்டியலிடப்படும். முடிவுகள் TOON வடிவத்தில் வரும்.
 

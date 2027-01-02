@@ -6,7 +6,7 @@ description: "프로젝트 설정 마법사부터 시작하여 Appium과 Mac2 �
 
 WebdriverIO는 [Appium](https://appium.io/)을 사용하여 임의의 MacOS 애플리케이션을 자동화할 수 있습니다. 시스템에 [XCode](https://developer.apple.com/xcode/)가 설치되어 있고, Appium과 [Mac2 Driver](https://appium.github.io/appium-mac2-driver/)가 의존성으로 설치되어 있으며, 올바른 capabilities가 설정되어 있기만 하면 됩니다.
 
-## 시작하기
+## 시작하기 {#getting-started}
 
 새 WebdriverIO 프로젝트를 시작하려면 다음을 실행하세요:
 
@@ -22,7 +22,7 @@ npm create wdio@latest ./
 
 이것으로 끝입니다 🎉
 
-## 예제
+## 예제 {#example}
 
 다음은 계산기 애플리케이션을 열고, 계산을 수행한 뒤 그 결과를 검증하는 간단한 테스트의 예시입니다:
 
@@ -40,6 +40,6 @@ describe('My Login application', () => {
 
 __참고:__ `'appium:bundleId': 'com.apple.calculator'`가 capability 옵션으로 정의되어 있기 때문에 세션 시작 시 계산기 앱이 자동으로 열렸습니다. 세션 중에는 언제든지 앱을 전환할 수 있습니다.
 
-## 추가 정보
+## 추가 정보 {#more-information}
 
 MacOS 테스트와 관련된 세부 사항에 대한 정보는 [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) 프로젝트를 확인해 보시기 바랍니다.

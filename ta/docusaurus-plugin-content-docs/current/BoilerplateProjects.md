@@ -8,7 +8,7 @@ description: "உங்கள் சொந்த டெஸ்ட் தொகு
 
 # v9 பாய்லர்பிளேட் திட்டங்கள்
 
-## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate)
+## [webdriverio/cucumber-boilerplate](https://github.com/webdriverio/cucumber-boilerplate) {#webdriveriocucumber-boilerplate}
 
 Cucumber டெஸ்ட் தொகுப்புகளுக்கான எங்களின் சொந்த பாய்லர்பிளேட். நாங்கள் உங்களுக்காக 150-க்கும் மேற்பட்ட முன்வரையறுக்கப்பட்ட step definitions-ஐ உருவாக்கியுள்ளோம், எனவே உங்கள் திட்டத்தில் உடனடியாக feature கோப்புகளை எழுதத் தொடங்கலாம்.
 
@@ -20,7 +20,7 @@ Cucumber டெஸ்ட் தொகுப்புகளுக்கான எ
     - WebdriverIO-வின் multi-remote செயல்பாட்டை ஒருங்கிணைக்கிறது
     - சொந்த டெமோ ஆப்
 
-## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate)
+## [webdriverio/jasmine-boilerplate](https://github.com/webdriverio/jasmine-boilerplate) {#webdriveriojasmine-boilerplate}
 Babel அம்சங்கள் மற்றும் page objects pattern-ஐப் பயன்படுத்தி Jasmine உடன் WebdriverIO டெஸ்ட்களை இயக்குவதற்கான பாய்லர்பிளேட் திட்டம்.
 
 - ஃப்ரேம்வொர்க்குகள்
@@ -30,7 +30,7 @@ Babel அம்சங்கள் மற்றும் page objects pattern-ஐ
     - Page Object Pattern
     - Sauce Labs ஒருங்கிணைப்பு
 
-## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate)
+## [webdriverio/electron-boilerplate](https://github.com/webdriverio/electron-boilerplate) {#webdriverioelectron-boilerplate}
 குறைந்தபட்ச Electron பயன்பாட்டில் WebdriverIO டெஸ்ட்களை இயக்குவதற்கான பாய்லர்பிளேட் திட்டம்.
 
 - ஃப்ரேம்வொர்க்குகள்
@@ -39,7 +39,7 @@ Babel அம்சங்கள் மற்றும் page objects pattern-ஐ
 - அம்சங்கள்
     - Electron API mocking
 
-## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate)
+## [syamphaneendra/webdriverio9-boilerplate](https://github.com/syamphaneendra/webdriverio9-boilerplate) {#syamphaneendrawebdriverio9-boilerplate}
 
 இந்த பாய்லர்பிளேட் திட்டத்தில் Page Object Model pattern-ஐப் பின்பற்றி, Android மற்றும் iOS தளங்களுக்கான Cucumber, TypeScript மற்றும் Appium உடன் கூடிய WebdriverIO 9 மொபைல் டெஸ்ட்கள் உள்ளன. விரிவான லாகிங், ரிப்போர்டிங், மொபைல் சைகைகள், ஆப்-இலிருந்து-வெப் நேவிகேஷன் மற்றும் CI/CD ஒருங்கிணைப்பு ஆகியவற்றைக் கொண்டுள்ளது.
 
@@ -70,8 +70,8 @@ Babel அம்சங்கள் மற்றும் page objects pattern-ஐ
       - எளிதான தள மாற்றம்
     - JavaScript / TypeScript-க்கான டைரக்டரி கட்டமைப்பின் எடுத்துக்காட்டு. கீழே உள்ளது JS பதிப்பிற்கானது, TS பதிப்பும் அதே கட்டமைப்பைக் கொண்டுள்ளது.
 
-## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js)
-## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts)
+## [amiya-pattnaik/wdio-testgen-from-gherkin-js](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-js) {#amiya-pattnaikwdio-testgen-from-gherkin-js}
+## [amiya-pattnaik/wdio-testgen-from-gherkin-ts](https://github.com/amiya-pattnaik/wdio-testgen-from-gherkin-ts) {#amiya-pattnaikwdio-testgen-from-gherkin-ts}
 Gherkin .feature கோப்புகளிலிருந்து WebdriverIO Page Object classes மற்றும் Mocha டெஸ்ட் specs-ஐத் தானாக உருவாக்குகிறது — கைமுறை முயற்சியைக் குறைக்கிறது, நிலைத்தன்மையை மேம்படுத்துகிறது மற்றும் QA ஆட்டோமேஷனை வேகப்படுத்துகிறது. இந்தத் திட்டம் webdriver.io உடன் இணக்கமான குறியீடுகளை உருவாக்குவது மட்டுமல்லாமல், webdriver.io-வின் அனைத்து செயல்பாடுகளையும் மேம்படுத்துகிறது. நாங்கள் இரண்டு வகைகளை உருவாக்கியுள்ளோம், ஒன்று JavaScript பயனர்களுக்கும் மற்றொன்று TypeScript பயனர்களுக்கும். ஆனால் இரண்டு திட்டங்களும் ஒரே முறையில் செயல்படுகின்றன.
 
 ***இது எவ்வாறு செயல்படுகிறது?***
@@ -113,7 +113,7 @@ project-root/
 ---
 # v8 பாய்லர்பிளேட் திட்டங்கள்
 
-## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD)
+## [amiya-pattnaik/webdriverIO-with-cucumberBDD](https://github.com/amiya-pattnaik/webdriverIO-with-cucumberBDD) {#amiya-pattnaikwebdriverio-with-cucumberbdd}
 
 - ஃப்ரேம்வொர்க்: Cucumber (V8x) உடன் WDIO-V8.
 - அம்சங்கள்:
@@ -127,7 +127,7 @@ project-root/
     - டெமோ ஆப் https://search.yahoo.com/ மற்றும் http://the-internet.herokuapp.com உடன் எடுத்துக்காட்டுகள்.
     - BrowserStack, Sauce Labs, TestMu AI (முன்பு LambdaTest) மற்றும் Appium-க்கான குறிப்பிட்ட `.config` கோப்பு (மொபைல் சாதனத்தில் இயக்குவதற்கு). iOS மற்றும் Android-க்கான உள்ளூர் கணினியில் ஒரே கிளிக்கில் Appium அமைப்பிற்கு [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX) ஐப் பார்க்கவும்.
 
-## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD)
+## [amiya-pattnaik/webdriverIO-with-mochaBDD](https://github.com/amiya-pattnaik/webdriverIO-with-mochaBDD) {#amiya-pattnaikwebdriverio-with-mochabdd}
 
 - ஃப்ரேம்வொர்க்: Mocha (V10x) உடன் WDIO-V8.
 - அம்சங்கள்:
@@ -140,7 +140,7 @@ project-root/
     -  எந்த RDBMS-க்கும் (Oracle, MySql, TeraData, Vertica போன்றவை) DB இணைப்பு, எந்த query இயக்கமும் / result set-ஐப் பெறுதல் போன்றவை E2E டெஸ்டிங்கிற்கான எடுத்துக்காட்டுகளுடன்
     -  BrowserStack, Sauce Labs, TestMu AI (முன்பு LambdaTest) மற்றும் Appium-க்கான குறிப்பிட்ட `.config` கோப்பு (மொபைல் சாதனத்தில் இயக்குவதற்கு). iOS மற்றும் Android-க்கான உள்ளூர் கணினியில் ஒரே கிளிக்கில் Appium அமைப்பிற்கு [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX) ஐப் பார்க்கவும்.
 
-## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD)
+## [amiya-pattnaik/webdriverIO-with-jasmineBDD](https://github.com/amiya-pattnaik/webdriverIO-with-jasmineBDD) {#amiya-pattnaikwebdriverio-with-jasminebdd}
 
 - ஃப்ரேம்வொர்க்: Jasmine (V4x) உடன் WDIO-V8.
 - அம்சங்கள்:
@@ -153,7 +153,7 @@ project-root/
     -  எந்த RDBMS-க்கும் (Oracle, MySql, TeraData, Vertica போன்றவை) DB இணைப்பு, எந்த query இயக்கமும் / result set-ஐப் பெறுதல் போன்றவை E2E டெஸ்டிங்கிற்கான எடுத்துக்காட்டுகளுடன்
     -  BrowserStack, Sauce Labs, TestMu AI (முன்பு LambdaTest) மற்றும் Appium-க்கான குறிப்பிட்ட `.config` கோப்பு (மொபைல் சாதனத்தில் இயக்குவதற்கு). iOS மற்றும் Android-க்கான உள்ளூர் கணினியில் ஒரே கிளிக்கில் Appium அமைப்பிற்கு [appium-setup-made-easy-OSX](https://github.com/amiya-pattnaik/appium-setup-made-easy-OSX) ஐப் பார்க்கவும்.
 
-## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate)
+## [syamphaneendra/webdriverio-web-mobile-boilerplate](https://github.com/syamphaneendra/webdriverio-web-mobile-boilerplate) {#syamphaneendrawebdriverio-web-mobile-boilerplate}
 
 இந்த பாய்லர்பிளேட் திட்டத்தில் page objects pattern-ஐப் பின்பற்றி, cucumber மற்றும் typescript உடன் கூடிய WebdriverIO 8 டெஸ்ட்கள் உள்ளன.
 
@@ -190,7 +190,7 @@ project-root/
     - Log பொறிமுறை
 
 
-## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git)
+## [klassijs/klassi-js (cucumber-template)](https://github.com/klassijs/klassi-example-test-suite.git) {#klassijsklassi-js-cucumber-template}
 
 - ஃப்ரேம்வொர்க்குகள்
     - WebdriverIO (v8)
@@ -204,7 +204,7 @@ project-root/
     - ஒருங்கிணைக்கப்பட்ட Email செயல்பாடு
     - டெஸ்ட் ரிப்போர்ட்களைச் சேமிப்பதற்கும் மீட்டெடுப்பதற்கும் ஒருங்கிணைக்கப்பட்ட s3 bucket
 
-## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/)
+## [serenity-js/serenity-js-mocha-webdriverio-template/](https://github.com/serenity-js/serenity-js-mocha-webdriverio-template/) {#serenity-jsserenity-js-mocha-webdriverio-template}
 
 சமீபத்திய WebdriverIO, Mocha மற்றும் Serenity/JS ஐப் பயன்படுத்தி உங்கள் வெப் பயன்பாடுகளின் acceptance டெஸ்டிங்கைத் தொடங்க உதவும் [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) டெம்ப்ளேட் திட்டம்.
 
@@ -222,7 +222,7 @@ project-root/
     - TypeScript
     - ESLint
 
-## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/)
+## [serenity-js/serenity-js-cucumber-webdriverio-template/](https://github.com/serenity-js/serenity-js-cucumber-webdriverio-template/) {#serenity-jsserenity-js-cucumber-webdriverio-template}
 
 சமீபத்திய WebdriverIO, Cucumber மற்றும் Serenity/JS ஐப் பயன்படுத்தி உங்கள் வெப் பயன்பாடுகளின் acceptance டெஸ்டிங்கைத் தொடங்க உதவும் [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) டெம்ப்ளேட் திட்டம்.
 
@@ -240,7 +240,7 @@ project-root/
     - TypeScript
     - ESLint
 
-## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/)
+## [Muralijc/wdio-headspin-boilerplate](https://github.com/Muralijc/Wdio-Headspin-boilerplate/) {#muralijcwdio-headspin-boilerplate}
 Cucumber features மற்றும் page objects pattern-ஐப் பயன்படுத்தி Headspin Cloud-இல் (https://www.headspin.io/) WebdriverIO டெஸ்ட்களை இயக்குவதற்கான பாய்லர்பிளேட் திட்டம்.
 - ஃப்ரேம்வொர்க்குகள்
     - WebdriverIO (v8)
@@ -255,7 +255,7 @@ Cucumber features மற்றும் page objects pattern-ஐப் பயன
 # v7 பாய்லர்பிளேட் திட்டங்கள்
 ---
 
-## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/)
+## [webdriverio/appium-boilerplate](https://github.com/webdriverio/appium-boilerplate/) {#webdriverioappium-boilerplate}
 
 பின்வருவனவற்றிற்காக WebdriverIO உடன் Appium டெஸ்ட்களை இயக்குவதற்கான பாய்லர்பிளேட் திட்டம்:
 
@@ -282,7 +282,7 @@ Cucumber features மற்றும் page objects pattern-ஐப் பயன
         - Swipe
         - Browsers
 
-## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler)
+## [serhatbolsu/webdriverio-mocha-uiautomation-boiler](https://github.com/serhatbolsu/webdriverio-mocha-uiautomation-boiler) {#serhatbolsuwebdriverio-mocha-uiautomation-boiler}
 PageObject உடன் Mocha, WebdriverIO v6 கொண்ட ATDD WEB டெஸ்ட்கள்
 
 - ஃப்ரேம்வொர்க்குகள்
@@ -296,7 +296,7 @@ PageObject உடன் Mocha, WebdriverIO v6 கொண்ட ATDD WEB டெஸ
   - CircleCI எடுத்துக்காட்டு
   - ESLint
 
-## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha)
+## [WarleyGabriel/demo-webdriverio-mocha](https://github.com/WarleyGabriel/demo-webdriverio-mocha) {#warleygabrieldemo-webdriverio-mocha}
 
 Mocha உடன் E2E டெஸ்ட்களை இயக்குவதற்கான பாய்லர்பிளேட் திட்டம்.
 
@@ -315,7 +315,7 @@ Mocha உடன் E2E டெஸ்ட்களை இயக்குவதற�
     -   Github Actions எடுத்துக்காட்டு
     -   Allure report (தோல்வியின் போது ஸ்கிரீன்ஷாட்கள்)
 
-## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master)
+## [17thSep/WebdriverIO_Master](https://github.com/17thSep/WebdriverIO_Master) {#17thsepwebdriverio_master}
 
 பின்வருவனவற்றிற்காக **WebdriverIO v7** டெஸ்ட்களை இயக்குவதற்கான பாய்லர்பிளேட் திட்டம்:
 
@@ -332,7 +332,7 @@ Mocha உடன் E2E டெஸ்ட்களை இயக்குவதற�
 - Response அளவுருக்களை assert செய்தல்
 - அனைத்து response-ஐயும் ஒரு தனி கோப்பில் சேமித்தல்
 
-## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git)
+## [Arjun-Ar91/Wdio7-appium-cucumber](https://github.com/Arjun-Ar91/Wdio7-appium-cucumber.git) {#arjun-ar91wdio7-appium-cucumber}
 
 page object pattern உடன் cucumber v7 மற்றும் wdio v7 ஐப் பயன்படுத்தி native மற்றும் மொபைல் பிரவுசருக்கான appium டெஸ்ட்களை இயக்குவதற்கான பாய்லர்பிளேட் திட்டம்.
 
@@ -349,7 +349,7 @@ page object pattern உடன் cucumber v7 மற்றும் wdio v7 ஐ�
     - cucumber-இல் மாதிரி டெஸ்ட் சினாரியோக்களைக் கொண்டுள்ளது
     - multiple cucumber html ரிப்போர்ட்களுடன் ஒருங்கிணைக்கப்பட்டது
 
-## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate)
+## [praveendvd/webdriverIODockerBoilerplate/](https://github.com/praveendvd/webdriverIODockerBoilerplate) {#praveendvdwebdriveriodockerboilerplate}
 
 சமீபத்திய WebdriverIO மற்றும் Cucumber framework-ஐப் பயன்படுத்தி வெப் பயன்பாடுகளிலிருந்து webdriverio டெஸ்ட்களை எவ்வாறு இயக்கலாம் என்பதைக் காட்ட உதவும் டெம்ப்ளேட் திட்டம் இது. docker-இல் WebdriverIO டெஸ்ட்களை எவ்வாறு இயக்குவது என்பதைப் புரிந்துகொள்ள நீங்கள் பயன்படுத்தக்கூடிய அடிப்படை image-ஆக செயல்படுவதே இந்தத் திட்டத்தின் நோக்கம்
 
@@ -360,7 +360,7 @@ page object pattern உடன் cucumber v7 மற்றும் wdio v7 ஐ�
 
 மேலும் படிக்க: [Medium Blog](https://praveendavidmathew.medium.com/running-webdriverio-in-wsl2-windows-91d3a0dc7746)
 
-## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate)
+## [praveendvd/WebdriverIO_electronAppAutomation_boilerplate/](https://github.com/praveendvd/WebdriverIO_electronAppAutomation_boilerplate) {#praveendvdwebdriverio_electronappautomation_boilerplate}
 
 WebdriverIO ஐப் பயன்படுத்தி electronJS டெஸ்ட்களை எவ்வாறு இயக்கலாம் என்பதைக் காட்ட உதவும் டெம்ப்ளேட் திட்டம் இது. WebdriverIO electronJS டெஸ்ட்களை எவ்வாறு இயக்குவது என்பதைப் புரிந்துகொள்ள நீங்கள் பயன்படுத்தக்கூடிய அடிப்படை image-ஆக செயல்படுவதே இந்தத் திட்டத்தின் நோக்கம்.
 
@@ -371,13 +371,13 @@ WebdriverIO ஐப் பயன்படுத்தி electronJS டெஸ்�
 
 மேலும் படிக்க: [Medium Blog](https://praveendavidmathew.medium.com/first-step-into-automation-of-electronjs-applications-ef89b7423ddd)
 
-## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate)
+## [praveendvd/webdriverIO_winappdriver_boilerplate/](https://github.com/praveendvd/webdriverIO_winappdriver_boilerplate) {#praveendvdwebdriverio_winappdriver_boilerplate}
 
 winappdriver மற்றும் WebdriverIO ஐப் பயன்படுத்தி windows பயன்பாட்டை எவ்வாறு தானியக்கமாக்கலாம் என்பதைக் காட்ட உதவும் டெம்ப்ளேட் திட்டம் இது. windappdriver மற்றும் WebdriverIO டெஸ்ட்களை எவ்வாறு இயக்குவது என்பதைப் புரிந்துகொள்ள நீங்கள் பயன்படுத்தக்கூடிய அடிப்படை image-ஆக செயல்படுவதே இந்தத் திட்டத்தின் நோக்கம்.
 
 மேலும் படிக்க: [Medium Blog](https://praveendavidmathew.medium.com/winappdriver-first-step-into-windows-app-test-automation-using-webdriverio-and-winappdriver-46320d89570b)
 
-## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate)
+## [praveendvd/appium-chromedriver-multiremote-wdio-boilerplate/](https://github.com/praveendvd/appium-chromedriver-multiremote-wdio-boilerplate) {#praveendvdappium-chromedriver-multiremote-wdio-boilerplate}
 
 
 சமீபத்திய WebdriverIO மற்றும் Jasmine framework உடன் webdriverio multi-remote திறனை எவ்வாறு இயக்கலாம் என்பதைக் காட்ட உதவும் டெம்ப்ளேட் திட்டம் இது. docker-இல் WebdriverIO டெஸ்ட்களை எவ்வாறு இயக்குவது என்பதைப் புரிந்துகொள்ள நீங்கள் பயன்படுத்தக்கூடிய அடிப்படை image-ஆக செயல்படுவதே இந்தத் திட்டத்தின் நோக்கம்
@@ -387,7 +387,7 @@ winappdriver மற்றும் WebdriverIO ஐப் பயன்படு�
      - jasmine
      - appium
 
-## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium)
+## [webdriverio-roku-appium-boilerplate](https://github.com/AntonKostenko/webdriverIO-roku-appium) {#webdriverio-roku-appium-boilerplate}
 
 page object pattern உடன் mocha ஐப் பயன்படுத்தி உண்மையான Roku சாதனங்களில் appium டெஸ்ட்களை இயக்குவதற்கான டெம்ப்ளேட் திட்டம்.
 
@@ -403,7 +403,7 @@ page object pattern உடன் mocha ஐப் பயன்படுத்த�
     - தோல்வியின் போது ஸ்கிரீன்ஷாட்
     - மாதிரி Roku channel-ஐப் பயன்படுத்தும் எடுத்துக்காட்டு டெஸ்ட்கள்
 
-## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc)
+## [krishnapollu/wdio-cucumber-poc](https://github.com/krishnapollu/wdio-cucumber-poc) {#krishnapolluwdio-cucumber-poc}
 
 E2E multi-remote Cucumber டெஸ்ட்கள் மற்றும் Data driven Mocha டெஸ்ட்களுக்கான PoC திட்டம்
 
@@ -422,7 +422,7 @@ E2E multi-remote Cucumber டெஸ்ட்கள் மற்றும் Data
     - டெஸ்ட் இயக்கத்திற்குப் பிறகு (உடனடியாக உருவாக்கப்பட்ட) தரவை ஒரு கோப்பில் எழுதுவதற்காக டெஸ்ட் தரவு ( JSON / XLSX ) உலகளாவிய ரீதியில் கையாளப்படுகிறது
     - டெஸ்டை இயக்கி allure ரிப்போர்டைப் பதிவேற்றுவதற்கான Github workflow
 
-## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate)
+## [Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate](https://github.com/Rondleysg/wdio-multiremote-appium-chromedriver-boilerplate) {#rondleysgwdio-multiremote-appium-chromedriver-boilerplate}
 
 சமீபத்திய WebdriverIO உடன் appium மற்றும் chromedriver சேவையைப் பயன்படுத்தி webdriverio multi-remote-ஐ எவ்வாறு இயக்குவது என்பதைக் காட்ட உதவும் பாய்லர்பிளேட் திட்டம் இது.
 

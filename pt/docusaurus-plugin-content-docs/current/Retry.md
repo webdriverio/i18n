@@ -6,7 +6,7 @@ description: "Repita testes instáveis no Mocha, Jasmine ou Cucumber, execute no
 
 Você pode executar novamente certos testes com o testrunner do WebdriverIO que se revelam instáveis devido a fatores como uma rede instável ou condições de corrida. (No entanto, não é recomendado simplesmente aumentar a taxa de repetição se os testes se tornarem instáveis!)
 
-## Executar novamente suítes no Mocha
+## Executar novamente suítes no Mocha {#rerun-suites-in-mocha}
 
 Desde a versão 3 do Mocha, você pode executar novamente suítes de teste inteiras (tudo dentro de um bloco `describe`). Se você usa o Mocha, deve preferir esse mecanismo de repetição em vez da implementação do WebdriverIO, que só permite executar novamente certos blocos de teste (tudo dentro de um bloco `it`). Para usar o método `this.retries()`, o bloco de suíte `describe` deve usar uma função não vinculada `function(){}` em vez de uma arrow function `() => {}`, conforme descrito na [documentação do Mocha](https://mochajs.org/#arrow-functions). Usando o Mocha, você também pode definir uma contagem de repetições para todas as specs usando `mochaOpts.retries` no seu `wdio.conf.js`.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Executar novamente testes individuais no Jasmine ou Mocha
+## Executar novamente testes individuais no Jasmine ou Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 Para executar novamente um determinado bloco de teste, basta informar o número de repetições como último parâmetro após a função do bloco de teste:
 
@@ -109,13 +109,13 @@ Esse mecanismo de repetição permite apenas repetir hooks ou blocos de teste in
 
 Com o Mocha, todas as tentativas de um teste ou hook compartilham o mesmo timeout: o Mocha inicia o cronômetro uma única vez e faz o teste falhar quando todas as tentativas juntas demoram mais do que o timeout. Portanto, esse mecanismo repete um teste ou hook que falha (por exemplo, uma asserção ou comando com falha), mas não um que atinge seu timeout, porque uma tentativa posterior não conseguiria terminar a tempo. O erro de timeout de um teste ou hook com repetições do WebdriverIO indica a tentativa que atingiu o timeout, por exemplo `(WDIO attempt 2/3)`. Para testes que podem atingir o timeout, use as [repetições do Mocha](https://mochajs.org/#retry-tests) (`this.retries()`): o Mocha executa cada tentativa novamente com um timeout completo.
 
-## Executando novamente no Cucumber
+## Executando novamente no Cucumber {#rerunning-in-cucumber}
 
-### Executar novamente suítes completas no Cucumber
+### Executar novamente suítes completas no Cucumber {#rerun-full-suites-in-cucumber}
 
 Para o cucumber >=6, você pode fornecer a opção de configuração [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) junto com um parâmetro opcional `retryTagFilter` para que todos ou alguns dos seus cenários com falha recebam repetições adicionais até serem bem-sucedidos.
 
-### Executar novamente Step Definitions no Cucumber
+### Executar novamente Step Definitions no Cucumber {#rerun-step-definitions-in-cucumber}
 
 Para definir uma taxa de repetição para determinadas step definitions, basta aplicar uma opção de repetição a ela, como:
 
@@ -133,7 +133,7 @@ export default function () {
 
 As repetições só podem ser definidas no seu arquivo de step definitions, nunca no seu arquivo de feature.
 
-## Adicionar repetições por arquivo de spec
+## Adicionar repetições por arquivo de spec {#add-retries-on-a-per-specfile-basis}
 
 Anteriormente, apenas repetições em nível de teste e de suíte estavam disponíveis, o que é suficiente na maioria dos casos.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Executar um teste específico várias vezes
+## Executar um teste específico várias vezes {#run-a-specific-test-multiple-times}
 
 Isso ajuda a evitar que testes instáveis sejam introduzidos em uma base de código. Ao adicionar a opção de cli `--repeat`, as specs ou suítes especificadas serão executadas N vezes. Ao usar essa flag de cli, a flag `--spec` ou `--suite` também deve ser especificada.
 

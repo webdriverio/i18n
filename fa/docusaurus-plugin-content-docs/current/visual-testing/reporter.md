@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # استفاده
 
-## ساخت گزارش بصری
+## ساخت گزارش بصری {#building-the-visual-report}
 
 پس از اجرای تست‌های بصری و تولید فایل `output.json`، می‌توانید گزارش بصری را با استفاده از CLI یا پرسش‌های تعاملی بسازید.
 
-### استفاده از CLI
+### استفاده از CLI {#cli-usage}
 
 می‌توانید با اجرای دستور CLI زیر گزارش را تولید کنید:
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### گزینه‌های الزامی:
+#### گزینه‌های الزامی: {#required-options}
 
 -   `--jsonOutput`: مسیر نسبی فایل `output.json` که توسط سرویس تست بصری تولید شده است. این مسیر نسبت به دایرکتوری‌ای است که دستور را از آن اجرا می‌کنید.
 -   `--reportFolder`: دایرکتوری نسبی که گزارش تولیدشده در آن ذخیره خواهد شد. این مسیر نیز نسبت به دایرکتوری‌ای است که دستور را از آن اجرا می‌کنید.
 
-#### گزینه‌های اختیاری:
+#### گزینه‌های اختیاری: {#optional-options}
 
 -   `--logLevel`: آن را روی `debug` تنظیم کنید تا لاگ‌های دقیق دریافت کنید؛ این گزینه به‌ویژه برای عیب‌یابی مفید است.
 
-#### مثال
+#### مثال {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### مشاهده گزارش
+#### مشاهده گزارش {#viewing-the-report}
 
 :::warning
 باز کردن مستقیم `path/to/report/index.html` در مرورگر **بدون ارائه آن از طریق یک سرور محلی** کار **نخواهد** کرد.
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 اکنون می‌توانید با باز کردن URL ارائه‌شده در مرورگر خود، گزارش را مشاهده کنید.
 
-### استفاده از پرسش‌های تعاملی
+### استفاده از پرسش‌های تعاملی {#using-interactive-prompts}
 
 به‌عنوان جایگزین، می‌توانید دستور زیر را اجرا کرده و به پرسش‌ها پاسخ دهید تا گزارش تولید شود:
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### مشاهده گزارش
+#### مشاهده گزارش {#viewing-the-report-1}
 
 :::warning
 باز کردن مستقیم `path/to/report/index.html` در مرورگر **بدون ارائه آن از طریق یک سرور محلی** کار **نخواهد** کرد.

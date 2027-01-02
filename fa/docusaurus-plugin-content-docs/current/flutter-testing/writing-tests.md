@@ -6,7 +6,7 @@ description: "تست‌های WebdriverIO را برای اپلیکیشن‌ها�
 
 این بخش ساختار عملی ایجاد سناریوهای تست خودکار و نحوه تعامل مستقیم با درخت کامپوننت‌های داخلی Flutter با استفاده از WebdriverIO را پوشش می‌دهد.
 
-### چرا جابه‌جایی کانتکست ضروری است؟
+### چرا جابه‌جایی کانتکست ضروری است؟ {#why-is-context-switching-necessary}
 
 هنگام آغاز یک جلسه اتوماسیون با Appium، درایور اجرا را با نگاشت کانتکست بومی سیستم‌عامل که با نام `NATIVE_APP` شناخته می‌شود آغاز می‌کند. این کانتکست تنها می‌تواند پوسته بومی دربرگیرنده اپلیکیشن را ببیند (مانند نوار وضعیت سیستم یا دیالوگ‌های بومی Android/iOS).
 
@@ -16,13 +16,13 @@ description: "تست‌های WebdriverIO را برای اپلیکیشن‌ها�
 توصیه می‌شود در هر فایل تست، `await driver.switchContext('FLUTTER')` را در یک هوک `beforeEach` قرار دهید. این کار تضمین می‌کند که هر تست اجرای خود را در کانتکست `FLUTTER` آغاز کند و از ناپایداری یا نشت وضعیت جلوگیری می‌کند، در صورتی که یک تست قبلی به `NATIVE_APP` جابه‌جا شده باشد (برای مثال، برای مدیریت دیالوگ‌های مجوز سیستم‌عامل) یا یک جلسه کانتکست فعال را بازنشانی کند.
 :::
 
-### چرا `appium-flutter-finder` ضروری است؟
+### چرا `appium-flutter-finder` ضروری است؟ {#why-is-appium-flutter-finder-necessary}
 
 انتخابگرهای سنتی WebdriverIO، مانند `$('~selector')` یا `$('#id')`، برای یافتن عناصر با استفاده از راهبردهایی طراحی شده‌اند که برای رابط‌های وب یا رابط‌های بومی موبایل در نظر گرفته شده‌اند (مانند resource IDها یا XPath).
 
 Flutter عناصر داخلی خود را مدیریت می‌کند و از روش‌های جستجوی اختصاصی (مانند `byValueKey`، `byText`، `byType`) استفاده می‌کند. کتابخانه `appium-flutter-finder` ضروری است زیرا نقش یک مترجم را ایفا می‌کند: این راهبردهای مکان‌یابی مختص Flutter را در قالبی سریال‌شده (Base64/JSON) ارائه می‌دهد که `appium-flutter-driver` می‌تواند آن را درون ماشین مجازی Dart (VM) تفسیر و اجرا کند.
 
-### نمونه‌های عملی تست
+### نمونه‌های عملی تست {#practical-test-examples}
 
 ما سناریوهای رایج را با استفاده از `appium-flutter-finder` برای یافتن ویجت‌ها، همراه با دستورات مستقیم افزونه که از طریق `driver.execute('flutter:<command>')` اجرا می‌شوند، مستند می‌کنیم.
 
@@ -36,7 +36,7 @@ Flutter عناصر داخلی خود را مدیریت می‌کند و از ر�
 برای فهرست کامل دستورات موجود، پارامترها و انواع مقادیر بازگشتی، به [مستندات دستورات Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands)، [کد منبع Finder برای Node.js](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) و [appium-flutter-finder در npm](https://www.npmjs.com/package/appium-flutter-finder) مراجعه کنید.
 :::
 
-### نمونه A — تعامل ساده (جریان شمارنده)
+### نمونه A — تعامل ساده (جریان شمارنده) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### نمونه B — ناوبری پایدار (جلوگیری از Timeout)
+### نمونه B — ناوبری پایدار (جلوگیری از Timeout) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### نمونه C — جابه‌جایی کانتکست‌ها (دیالوگ‌ها و مجوزهای بومی سیستم‌عامل)
+### نمونه C — جابه‌جایی کانتکست‌ها (دیالوگ‌ها و مجوزهای بومی سیستم‌عامل) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## جریان ساخت و اجرا
+## جریان ساخت و اجرا {#build-and-execution-flow}
 
 برای اطمینان از اینکه تغییرات اخیر کد Dart و Keyها برای تست‌ها قابل مشاهده هستند، همیشه این مراحل را دنبال کنید:
 

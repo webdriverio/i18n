@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > Плагін WebdriverIO для формування звітів у лаконічному стилі.
 
-## Встановлення
+## Встановлення {#installation}
 
 Найпростіший спосіб — зберегти `@wdio/concise-reporter` як devDependency у вашому `package.json`, за допомогою:
 
@@ -19,7 +19,7 @@ npm install @wdio/concise-reporter --save-dev
 
 Інструкції щодо встановлення `WebdriverIO` можна знайти [тут](https://webdriver.io/docs/gettingstarted).
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 Наступний код показує конфігурацію тестового запускача wdio за замовчуванням. Просто додайте `'concise'` як репортер до масиву.
 

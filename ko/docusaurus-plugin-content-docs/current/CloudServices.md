@@ -17,7 +17,7 @@ if (process.env.CI) {
 }
 ```
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 [Sauce Labs](https://saucelabs.com)에서 원격으로 실행되도록 테스트를 설정할 수 있습니다.
 
@@ -25,7 +25,7 @@ if (process.env.CI) {
 
 또한 모든 브라우저의 capabilities에 선택적인 [테스트 구성 옵션](https://docs.saucelabs.com/dev/test-configuration-options/)을 키/값 형태로 전달할 수 있습니다.
 
-### Sauce Connect
+### Sauce Connect {#sauce-connect}
 
 인터넷에서 접근할 수 없는 서버(예: `localhost`)를 대상으로 테스트를 실행하려면 [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy)를 사용해야 합니다.
 
@@ -33,7 +33,7 @@ if (process.env.CI) {
 
 WDIO 테스트러너를 사용하는 경우 [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service)를 다운로드하여 `wdio.conf.js`에서 구성하세요. 이 서비스는 Sauce Connect를 실행하는 데 도움을 주며, 테스트를 Sauce 서비스에 더 잘 통합할 수 있는 추가 기능을 제공합니다.
 
-### Travis CI 사용 시
+### Travis CI 사용 시 {#with-travis-ci}
 
 하지만 Travis CI는 각 테스트 전에 Sauce Connect를 시작하는 것을 [지원](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect)하므로, 해당 지침을 따르는 것도 하나의 방법입니다.
 
@@ -54,13 +54,13 @@ name: 'integration',
 build: process.env.TRAVIS_BUILD_NUMBER
 ```
 
-### 타임아웃
+### 타임아웃 {#timeouts}
 
 테스트를 원격으로 실행하기 때문에 일부 타임아웃을 늘려야 할 수도 있습니다.
 
 테스트 구성 옵션으로 `idle-timeout`을 전달하여 [유휴 타임아웃](https://docs.saucelabs.com/dev/test-configuration-options/#idletimeout)을 변경할 수 있습니다. 이 옵션은 Sauce가 연결을 닫기 전에 명령 사이에 얼마나 오래 기다릴지를 제어합니다.
 
-## BrowserStack
+## BrowserStack {#browserstack}
 
 WebdriverIO에는 [Browserstack](https://www.browserstack.com) 통합 기능도 내장되어 있습니다.
 
@@ -68,7 +68,7 @@ WebdriverIO에는 [Browserstack](https://www.browserstack.com) 통합 기능도 
 
 또한 모든 브라우저의 capabilities에 선택적인 [지원되는 capabilities](https://www.browserstack.com/automate/capabilities)를 키/값 형태로 전달할 수 있습니다. `browserstack.debug`를 `true`로 설정하면 세션의 스크린캐스트가 녹화되며, 이는 유용할 수 있습니다.
 
-### 로컬 테스트
+### 로컬 테스트 {#local-testing}
 
 인터넷에서 접근할 수 없는 서버(예: `localhost`)를 대상으로 테스트를 실행하려면 [로컬 테스트](https://www.browserstack.com/local-testing#command-line)를 사용해야 합니다.
 
@@ -78,7 +78,7 @@ WebdriverIO에는 [Browserstack](https://www.browserstack.com) 통합 기능도 
 
 WDIO 테스트러너를 사용하는 경우 [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service)를 다운로드하여 `wdio.conf.js`에서 구성하세요. 이 서비스는 BrowserStack을 실행하는 데 도움을 주며, 테스트를 BrowserStack 서비스에 더 잘 통합할 수 있는 추가 기능을 제공합니다.
 
-### Travis CI 사용 시
+### Travis CI 사용 시 {#with-travis-ci-1}
 
 Travis에서 로컬 테스트를 추가하려면 직접 시작해야 합니다.
 
@@ -104,13 +104,13 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'browserstack.debug': 'true'
 ```
 
-## TestingBot
+## TestingBot {#testingbot}
 
 유일한 요구 사항은 구성(`wdio.conf.js`에서 내보내거나 `webdriverio.remote(...)`에 전달하는 구성)에서 `user`와 `key`를 [TestingBot](https://testingbot.com) 사용자 이름과 시크릿 키로 설정하는 것입니다.
 
 또한 모든 브라우저의 capabilities에 선택적인 [지원되는 capabilities](https://testingbot.com/support/other/test-options)를 키/값 형태로 전달할 수 있습니다.
 
-### 로컬 테스트
+### 로컬 테스트 {#local-testing-1}
 
 인터넷에서 접근할 수 없는 서버(예: `localhost`)를 대상으로 테스트를 실행하려면 [로컬 테스트](https://testingbot.com/support/other/tunnel)를 사용해야 합니다. TestingBot은 인터넷에서 접근할 수 없는 웹사이트를 테스트할 수 있도록 Java 기반 터널을 제공합니다.
 
@@ -118,7 +118,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 WDIO 테스트러너를 사용하는 경우 [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service)를 다운로드하여 `wdio.conf.js`에서 구성하세요. 이 서비스는 TestingBot을 실행하는 데 도움을 주며, 테스트를 TestingBot 서비스에 더 잘 통합할 수 있는 추가 기능을 제공합니다.
 
-## TestMu AI (이전 LambdaTest)
+## TestMu AI (이전 LambdaTest) {#testmu-ai-formerly-lambdatest}
 
 [TestMu AI](https://www.testmuai.com/) 통합 기능도 내장되어 있습니다.
 
@@ -126,7 +126,7 @@ WDIO 테스트러너를 사용하는 경우 [`@wdio/testingbot-service`](https:/
 
 또한 모든 브라우저의 capabilities에 선택적인 [지원되는 capabilities](https://www.testmuai.com/capabilities-generator/)를 키/값 형태로 전달할 수 있습니다. `visual`을 `true`로 설정하면 세션의 스크린캐스트가 녹화되며, 이는 유용할 수 있습니다.
 
-### 로컬 테스트를 위한 터널
+### 로컬 테스트를 위한 터널 {#tunnel-for-local-testing}
 
 인터넷에서 접근할 수 없는 서버(예: `localhost`)를 대상으로 테스트를 실행하려면 [로컬 테스트](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/)를 사용해야 합니다.
 
@@ -136,7 +136,7 @@ WDIO 테스트러너를 사용하는 경우 [`@wdio/testingbot-service`](https:/
 
 WDIO 테스트러너를 사용하는 경우 [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service)를 다운로드하여 `wdio.conf.js`에서 구성하세요. 이 서비스는 TestMu AI를 실행하는 데 도움을 주며, 테스트를 TestMu AI 서비스에 더 잘 통합할 수 있는 추가 기능을 제공합니다.
 
-### Travis CI 사용 시
+### Travis CI 사용 시 {#with-travis-ci-2}
 
 Travis에서 로컬 테스트를 추가하려면 직접 시작해야 합니다.
 
@@ -162,7 +162,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'visual': 'true'
 ```
 
-## Perfecto
+## Perfecto {#perfecto}
 
 [`Perfecto`](https://www.perfecto.io)와 함께 wdio를 사용하는 경우, 각 사용자에 대한 보안 토큰을 생성하고 다음과 같이 capabilities 구조에 (다른 capabilities와 함께) 추가해야 합니다:
 
@@ -183,7 +183,7 @@ export const config = {
   protocol: "https",
 ```
 
-## RobotActions
+## RobotActions {#robotactions}
 
 [RobotActions](https://robotactions.com)는 단일 엔드포인트 뒤에서 브라우저 노드와 함께 실제 Android 및 iOS 기기를 제공합니다. `user`와 `key` 쌍 대신 API 토큰으로 인증합니다. 토큰을 bearer 헤더로 전송하세요:
 

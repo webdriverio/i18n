@@ -18,16 +18,16 @@ Sau khi lần chạy test đầu tiên hoàn tất, hãy nhấp vào bất kỳ 
 - **Lịch sử có thể cuộn** - Xem lại bất kỳ thời điểm nào trong quá trình thực thi test
 - **Chế độ watch** - Khi dùng `wdio run wdio.conf.ts --watch`, mọi lần chạy sau khi một spec file thay đổi đều báo cáo về cùng một dashboard: lần chạy lại sẽ gắn vào browser session mà lần chạy trước để mở và được hiển thị như một lần chạy mới
 
-## Demo
+## Demo {#demo}
 
-### ▶️ Test Runner
+### ▶️ Test Runner {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Test Rerunner
+### 🛠️ Test Rerunner {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Dừng Test Runner
+### 🛑 Dừng Test Runner {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ Hành động, Snapshot & Log lệnh
+### ⚡ Hành động, Snapshot & Log lệnh {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

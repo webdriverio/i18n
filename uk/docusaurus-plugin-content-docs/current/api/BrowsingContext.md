@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Отримання контексту перегляду
+## Отримання контексту перегляду {#get-a-browsing-context}
 
 | Виклик | Повертає |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## Сесії WebDriver BiDi та Classic
+## Сесії WebDriver BiDi та Classic {#webdriver-bidi-and-classic-sessions}
 
 Контекстам перегляду потрібна сесія WebDriver BiDi, яка з v10 використовується за замовчуванням для Chrome, Edge та Firefox. У сесії WebDriver Classic, наприклад з Appium або Safari, існує лише поточний контекст сесії. У такому разі:
 
@@ -48,7 +48,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 
 Перевіряйте `browser.isBidi`, коли той самий код виконується в обох типах сесій.
 
-## Властивості
+## Властивості {#properties}
 
 | Назва | Тип | Деталі |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | `isBidi` | `Boolean` | Чи використовує сесія WebDriver BiDi. |
 | `isMobile` | `Boolean` | Чи автоматизує сесія мобільний пристрій. |
 
-## Методи
+## Методи {#methods}
 
-### Команди контексту перегляду
+### Команди контексту перегляду {#commands-of-a-browsing-context}
 
 Ці команди діють на контекст, на якому їх викликано. Кожна має власну довідкову сторінку.
 
@@ -81,7 +81,7 @@ const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Прочитати заголовок або URL документа, показаного в цьому контексті. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Відповісти на діалогове вікно користувача, відкрите в цьому контексті, або прочитати його. |
 
-### Команди браузера, що виконуються в контексті
+### Команди браузера, що виконуються в контексті {#browser-commands-that-run-in-a-context}
 
 Це однойменні [команди браузера](/docs/api/browser), застосовані до цього контексту замість першого контексту сесії. Вони приймають ті самі аргументи.
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 Мок вкладки може очікувати на відповідь, наприклад, із фільтром `statusCode`. У Chrome мок рівня сесії відповідає, коли відповідь не відповідає цьому фільтру. У Firefox мок, що очікує на відповідь, не може надіслати тіло після того, як запит було відправлено. Він поступається моку рівня сесії, який відповідає раніше, і WebdriverIO записує в лог одне попередження для цього моку. Див. [Який мок відповідає на запит](/docs/api/mock#which-mock-answers-a-request).
 
-### Лише верхній рівень
+### Лише верхній рівень {#top-level-only}
 
 Фрейм спільно використовує історію, область перегляду, мережу та емуляцію своєї вкладки, тому ці команди на фреймі завершуються з помилкою `` `<command>` is only available on a top-level browsing context ``. Викликайте їх на вкладці: `frame.parent`, доки `parent` не стане `undefined`, або на контексті, на якому ви викликали `frame()`.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### Недоступно в контексті перегляду
+### Недоступно в контексті перегляду {#not-available-on-a-browsing-context}
 
 Команди сесії, як-от `deleteSession`, `newWindow` або `browsingContexts`, доступні лише в [об'єкті браузера](/docs/api/browser). Так само й користувацькі команди: [`addCommand`](/docs/customcommands) та `overwriteCommand` завершуються з помилкою в контексті, реєструйте їх у `browser`.
 
-### Події
+### Події {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` та `removeAllListeners` реєструють слухачів у браузері, тому події стосуються всієї сесії. Наприклад, подія [`dialog`](/docs/api/dialog) спрацьовує для діалогового вікна в будь-якій вкладці чи фреймі.
 
-## Елементи контексту перегляду
+## Елементи контексту перегляду {#elements-of-a-browsing-context}
 
 Елемент, який ви отримуєте через контекст, належить цьому контексту. Команди елементів, як-от `click`, `setValue` або `getText`, виконуються в документі цього контексту, навіть коли це фонова вкладка або фрейм. Вони дотримуються специфікації WebDriver так само, як драйвери, тому повертають ті самі результати й ті самі помилки (наприклад, `element click intercepted`), що й для елемента сторінки на передньому плані. `getComputedRole` та `getComputedLabel` завершуються з помилкою для елемента контексту, відмінного від першого контексту сесії.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // outputs: "BOTTOM"
 ```
 
-## Усунення несправностей
+## Усунення несправностей {#troubleshooting}
 
 | Помилка | Причина та виправлення |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // outputs: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Реєструйте користувацькі команди в `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | Сторінка, що містила фрейм, виконала перехід. Отримайте фрейм знову за допомогою `frame()` на новій сторінці. |
 
-## Пов'язані матеріали
+## Пов'язані матеріали {#related}
 
 - [Об'єкт Browser](/docs/api/browser)
 - [Міграція на v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

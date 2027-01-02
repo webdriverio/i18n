@@ -47,7 +47,7 @@ await $('button').click()
 
 Ο κανόνας ισχύει για κάθε βήμα μιας [αλυσίδας](#chain-selectors) και για κάθε τύπο επιλογέα που δέχεται το `$` — επιλογείς συμβολοσειράς (συμπεριλαμβανομένων αυτών που διαπερνούν το shadow DOM), [συναρτήσεις JS](#js-function), [επιλογείς κινητών](#mobile-selectors) και αναφορές σε [προσαρμοσμένες στρατηγικές](#custom-selector-strategies).
 
-### Τι δεν επηρεάζεται
+### Τι δεν επηρεάζεται {#what-is-not-affected}
 
 - Το `$$` συνεχίζει να επιστρέφει κανένα ή πολλά στοιχεία, ως ένα [`ElementArray`](/docs/api/browser/$$). Κάντε await τη λίστα (ή το `.length` της) πριν διαβάσετε το πλήθος ή χρησιμοποιήσετε `for...of`. Το `for await` λειτουργεί απευθείας στη λίστα.
 - Οι ειδικές βοηθητικές εντολές `custom$`, `shadow$` και `react$` δεν είναι αυστηρές — εξακολουθούν να επιστρέφουν το πρώτο τους ταίριασμα, όπως και οι αντίστοιχες `$$`.
@@ -60,7 +60,7 @@ await $('button').click()
 
 :::
 
-## Επιλογέας CSS Query
+## Επιλογέας CSS Query {#css-query-selector}
 
 Αν δεν ορίζεται διαφορετικά, το WebdriverIO θα αναζητά στοιχεία χρησιμοποιώντας το μοτίβο [επιλογέα CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors), π.χ.:
 
@@ -68,7 +68,7 @@ await $('button').click()
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## Κείμενο συνδέσμου
+## Κείμενο συνδέσμου {#link-text}
 
 Για να λάβετε ένα στοιχείο anchor με συγκεκριμένο κείμενο, αναζητήστε το κείμενο ξεκινώντας με ένα σύμβολο ίσον (`=`).
 
@@ -84,7 +84,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## Μερικό κείμενο συνδέσμου
+## Μερικό κείμενο συνδέσμου {#partial-link-text}
 
 Για να βρείτε ένα στοιχείο anchor του οποίου το ορατό κείμενο ταιριάζει εν μέρει με την τιμή αναζήτησής σας,
 αναζητήστε το χρησιμοποιώντας `*=` μπροστά από τη συμβολοσειρά αναζήτησης (π.χ. `*=driver`).
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // δεν λειτουργεί!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## Στοιχείο με συγκεκριμένο κείμενο
+## Στοιχείο με συγκεκριμένο κείμενο {#element-with-certain-text}
 
 Η ίδια τεχνική μπορεί να εφαρμοστεί και σε στοιχεία. Επιπλέον, είναι επίσης δυνατό να γίνει ταίριασμα χωρίς διάκριση πεζών-κεφαλαίων χρησιμοποιώντας `.=` ή `.*=` μέσα στο query.
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // δεν λειτουργεί!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## Όνομα ετικέτας
+## Όνομα ετικέτας {#tag-name}
 
 Για να αναζητήσετε ένα στοιχείο με συγκεκριμένο όνομα ετικέτας (tag), χρησιμοποιήστε `<tag>` ή `<tag />`.
 
@@ -159,7 +159,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## Χαρακτηριστικό name
+## Χαρακτηριστικό name {#name-attribute}
 
 Για την αναζήτηση στοιχείων με συγκεκριμένο χαρακτηριστικό name, χρησιμοποιήστε έναν επιλογέα CSS όπως `[name="some-name"]`. Σε μια συνεδρία κινητού, η ίδια συντομογραφία αποστέλλεται με τη στρατηγική εντοπισμού `name` του Appium:
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __Σημείωση:__ Η στρατηγική εντοπισμού `name` είναι locator του Appium. Οι συνεδρίες desktop διατηρούν το `[name="some-name"]` στη στρατηγική CSS.
 
-## xPath
+## xPath {#xpath}
 
 Είναι επίσης δυνατό να αναζητήσετε στοιχεία μέσω ενός συγκεκριμένου [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath).
 
@@ -195,7 +195,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## Επιλογέας προσβάσιμου ονόματος
+## Επιλογέας προσβάσιμου ονόματος {#accessibility-name-selector}
 
 Αναζητήστε στοιχεία με βάση το προσβάσιμο όνομά τους (accessible name). Το προσβάσιμο όνομα είναι αυτό που ανακοινώνεται από έναν αναγνώστη οθόνης όταν το στοιχείο λαμβάνει εστίαση. Η τιμή του προσβάσιμου ονόματος μπορεί να είναι τόσο οπτικό περιεχόμενο όσο και κρυφές εναλλακτικές κειμένου.
 
@@ -207,7 +207,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::
 
-### Ανάκτηση μέσω `aria-label`
+### Ανάκτηση μέσω `aria-label` {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### Ανάκτηση μέσω `aria-labelledby`
+### Ανάκτηση μέσω `aria-labelledby` {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### Ανάκτηση μέσω περιεχομένου
+### Ανάκτηση μέσω περιεχομένου {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### Ανάκτηση μέσω τίτλου
+### Ανάκτηση μέσω τίτλου {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### Ανάκτηση μέσω της ιδιότητας `alt`
+### Ανάκτηση μέσω της ιδιότητας `alt` {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -284,7 +284,7 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 Σε μια συνεδρία WebDriver Classic, καθώς και όταν ένας browser δεν υποστηρίζει τον locator ρόλου, το WebdriverIO υπολογίζει τον ρόλο και το προσβάσιμο όνομα μέσα στη σελίδα με το [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api), την υλοποίηση που χρησιμοποιεί η Testing Library. Ένα πεδίο κειμένου χωρίς ετικέτα παίρνει το όνομά του από το `placeholder`, όπως κάνουν οι browsers. Ο επιλογέας ρόλου δεν είναι διαθέσιμος σε πλαίσιο native εφαρμογής κινητού. Χρησιμοποιήστε εκεί ένα [accessibility id](#accessibility-id).
 
-## ARIA - Χαρακτηριστικό role
+## ARIA - Χαρακτηριστικό role {#aria---role-attribute}
 
 Για την αναζήτηση στοιχείων με βάση [ρόλους ARIA](https://www.w3.org/TR/html-aria/#docconformance), μπορείτε να καθορίσετε απευθείας τον ρόλο του στοιχείου, όπως `[role=button]`, ως παράμετρο επιλογέα. Αυτός ο επιλογέας προσεγγίζει τον ρόλο από το όνομα και τα χαρακτηριστικά του στοιχείου. Προτιμήστε τον [επιλογέα ρόλου](#role-selector), ο οποίος χρησιμοποιεί τον ρόλο που υπολογίζει ο browser και μπορεί επίσης να ταιριάξει το προσβάσιμο όνομα:
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## Χαρακτηριστικό ID
+## Χαρακτηριστικό ID {#id-attribute}
 
 Η στρατηγική εντοπισμού "id" δεν υποστηρίζεται στο πρωτόκολλο WebDriver· θα πρέπει να χρησιμοποιείτε αντί αυτής τις στρατηγικές επιλογέων CSS ή xPath για να βρίσκετε στοιχεία μέσω ID.
 
@@ -330,7 +330,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## Deep επιλογείς
+## Deep επιλογείς {#deep-selectors}
 
 :::warning
 
@@ -358,7 +358,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 Για native τεστ κινητών, δεν υπάρχει εναλλαγή μεταξύ πλαισίων, καθώς πρέπει να χρησιμοποιείτε στρατηγικές κινητών και να χρησιμοποιείτε απευθείας την υποκείμενη τεχνολογία αυτοματοποίησης της συσκευής. Αυτό είναι ιδιαίτερα χρήσιμο όταν ένα τεστ χρειάζεται λεπτομερή έλεγχο στην εύρεση στοιχείων.
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 Το framework UI Automator του Android παρέχει διάφορους τρόπους για την εύρεση στοιχείων. Μπορείτε να χρησιμοποιήσετε το [UI Automator API](https://developer.android.com/tools/testing-support-library/index.html#uia-apis), και συγκεκριμένα την [κλάση UiSelector](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector), για τον εντοπισμό στοιχείων. Στο Appium στέλνετε τον κώδικα Java, ως συμβολοσειρά, στον server, ο οποίος τον εκτελεί στο περιβάλλον της εφαρμογής και επιστρέφει το στοιχείο ή τα στοιχεία.
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher και ViewMatcher (μόνο Espresso)
+### Android DataMatcher και ViewMatcher (μόνο Espresso) {#android-datamatcher-and-viewmatcher-espresso-only}
 
 Η στρατηγική DataMatcher του Android παρέχει έναν τρόπο εύρεσης στοιχείων μέσω [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (μόνο Espresso)
+### Android View Tag (μόνο Espresso) {#android-view-tag-espresso-only}
 
 Η στρατηγική view tag παρέχει έναν βολικό τρόπο εύρεσης στοιχείων μέσω του [tag](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29) τους.
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 Κατά την αυτοματοποίηση μιας εφαρμογής iOS, μπορεί να χρησιμοποιηθεί το [UI Automation framework](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html) της Apple για την εύρεση στοιχείων.
 
@@ -414,7 +414,7 @@ await button.click()
 
 Μπορείτε επίσης να χρησιμοποιήσετε αναζήτηση με predicates μέσα στο iOS UI Automation στο Appium, για να εξειδικεύσετε ακόμη περισσότερο την επιλογή στοιχείων. Δείτε [εδώ](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) για λεπτομέρειες.
 
-### iOS XCUITest predicate strings και class chains
+### iOS XCUITest predicate strings και class chains {#ios-xcuitest-predicate-strings-and-class-chains}
 
 Με iOS 10 και νεότερες εκδόσεις (χρησιμοποιώντας τον driver `XCUITest`), μπορείτε να χρησιμοποιήσετε [predicate strings](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules):
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### Android UiAutomator2 predicate strings και class chains
+### Android UiAutomator2 predicate strings και class chains {#android-uiautomator2-predicate-strings-and-class-chains}
 
 Με το `appium-uiautomator2-driver` 10.2.0 και νεότερες εκδόσεις, μπορείτε να χρησιμοποιήσετε τη στρατηγική εντοπισμού `-android predicate string`:
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### Όνομα κλάσης
+### Όνομα κλάσης {#class-name}
 
 Η στρατηγική `class name` είναι ένα `string` που αντιπροσωπεύει ένα στοιχείο UI στο τρέχον view.
 
@@ -516,7 +516,7 @@ await $('CYIPushButtonView').click()
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### Επιλογέας εικόνας Appium
+### Επιλογέας εικόνας Appium {#appium-image-selector}
 
 Χρησιμοποιώντας τη στρατηγική εντοπισμού `-image`, είναι δυνατό να στείλετε στο Appium ένα αρχείο εικόνας που αντιπροσωπεύει ένα στοιχείο στο οποίο θέλετε να αποκτήσετε πρόσβαση.
 
@@ -538,7 +538,7 @@ await elem.click()
 Μπορείτε να το διορθώσετε ενημερώνοντας τις ρυθμίσεις του Appium Server· δείτε την [τεκμηρίωση του Appium](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)
 για τις ρυθμίσεις και [αυτό το σχόλιο](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579) για μια λεπτομερή εξήγηση.
 
-## Επιλογείς React
+## Επιλογείς React {#react-selectors}
 
 Το WebdriverIO παρέχει έναν τρόπο επιλογής React components με βάση το όνομα του component. Για να το κάνετε αυτό, έχετε στη διάθεσή σας δύο εντολές: `react$` και `react$$`.
 
@@ -548,7 +548,7 @@ await elem.click()
 
 Οι εντολές λειτουργούν με React 16 έως 19, για μια εφαρμογή που ξεκινά με `createRoot` ή με `ReactDOM.render`. Διαβάζουν τα components του τρέχοντος render, οπότε βρίσκουν επίσης components που προστέθηκαν από μια αλλαγή κατάστασης. Αν το React δεν έχει κάνει ακόμη render ένα root της σελίδας, περιμένουν έως και 5 δευτερόλεπτα γι' αυτό.
 
-#### Βασικό παράδειγμα
+#### Βασικό παράδειγμα {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 Τώρα που έχετε αποθηκεύσει το στοιχείο WebdriverIO στη μεταβλητή `myCmp`, μπορείτε να εκτελέσετε εντολές στοιχείων σε αυτό.
 
-#### Φιλτράρισμα components
+#### Φιλτράρισμα components {#filtering-components}
 
 Μπορείτε να φιλτράρετε την επιλογή σας με βάση τα props ή/και την κατάσταση (state) του component. Για να το κάνετε αυτό, περάστε `props` ή/και `state` στο δεύτερο όρισμα της εντολής.
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 Ένα φίλτρο ταιριάζει όταν ταιριάζει κάθε κλειδί του που έχει επίσης και το component. Ένα κλειδί που το component δεν έχει αγνοείται. Ένα εμφωλευμένο αντικείμενο ταιριάζει με τον ίδιο τρόπο, ενώ ένας πίνακας ταιριάζει όταν έχει μία κοινή τιμή με τον πίνακα του component. Τα `null`, `false` και `0` ταιριάζουν με την ίδια τιμή. Για ένα function component με hooks, η κατάσταση είναι η κατάσταση του πρώτου hook (`useState` ή `useReducer`): αν το πρώτο hook είναι κάποιο άλλο hook, για παράδειγμα `useRef`, το φίλτρο κατάστασης δεν ταιριάζει. Με `props` και `state` μαζί, ένα component πρέπει να ταιριάζει και με τα δύο.
 
-#### Κανόνες επιλογέα
+#### Κανόνες επιλογέα {#selector-rules}
 
 - Το `*` ταιριάζει με έναν ή περισσότερους χαρακτήρες: το `browser.react$$('My*')` βρίσκει τα `MyComponent` και `MyOtherComponent`.
 - Ονόματα που χωρίζονται με κενά βρίσκουν ένα component μέσα σε ένα άλλο: το `browser.react$$('List Item')` βρίσκει κάθε `Item` μέσα σε ένα `List`.
@@ -642,7 +642,7 @@ const myCmp = await browser.react$('MyComponent', {
 - Ένα component που κάνει render μόνο κείμενο δίνει έναν κόμβο κειμένου. Με το WebDriver Classic, ένας κόμβος κειμένου δεν μπορεί να επιστραφεί, και η εντολή αποτυγχάνει με `javascript error: circular reference`.
 - Όσο το React κάνει hydrate ένα όριο `Suspense` μιας σελίδας που έχει γίνει render στον server, τα components μέσα σε αυτό δεν υπάρχουν ακόμη. Περιμένετε μέχρι να ολοκληρωθεί το hydration της σελίδας.
 
-#### Χειρισμός του `React.Fragment`
+#### Χειρισμός του `React.Fragment` {#dealing-with-reactfragment}
 
 Όταν χρησιμοποιείτε την εντολή `react$` για να επιλέξετε React [fragments](https://reactjs.org/docs/fragments.html), το WebdriverIO θα επιστρέψει το πρώτο παιδί αυτού του component ως κόμβο του component. Αν χρησιμοποιήσετε την `react$$`, θα λάβετε έναν πίνακα που περιέχει όλους τους κόμβους HTML μέσα στα fragments που ταιριάζουν με τον επιλογέα.
 

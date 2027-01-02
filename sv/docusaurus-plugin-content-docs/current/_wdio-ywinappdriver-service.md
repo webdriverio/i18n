@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Denna tjänst hjälper dig att köra ywinappdriver-servern sömlöst när du kör tester med [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html). Den startar [ywinappdriver](https://github.com/licanhua/YWinAppDriver) i en underprocess.
 
-## Installation
+## Installation {#installation}
 
 ```bash
 npm install wdio-ywinappdriver-service --save-dev
@@ -19,7 +19,7 @@ npm install wdio-ywinappdriver-service --save-dev
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här.](https://webdriver.io/docs/gettingstarted.html)
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 För att använda tjänsten behöver du lägga till `ywinappdriver` i din service-array:
 
@@ -32,7 +32,7 @@ export.config = {
 };
 ```
 
-## Alternativ
+## Alternativ {#options}
 
 Följande alternativ kan läggas till i wdio.conf.js-filen. För att definiera alternativ för tjänsten behöver du lägga till tjänsten i `services`-listan på följande sätt:
 
@@ -50,7 +50,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 Sökväg där alla loggar från ywinappdriver-servern ska lagras.
 
@@ -70,7 +70,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 För att använda din egen installation av winappdriver, t.ex. globalt installerad, ange kommandot som ska startas.
 
@@ -90,7 +90,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 Lista med argument som skickas direkt till `ywinappdriver`.
 

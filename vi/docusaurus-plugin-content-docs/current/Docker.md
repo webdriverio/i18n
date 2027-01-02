@@ -64,7 +64,7 @@ docker run -it mytest
 
 Để biết thêm thông tin về cách cấu hình Docker image, hãy xem [tài liệu Docker](https://docs.docker.com/).
 
-## Các image mà WebdriverIO tự tải trình duyệt
+## Các image mà WebdriverIO tự tải trình duyệt {#images-where-webdriverio-downloads-the-browser}
 
 Khi image không có trình duyệt, WebdriverIO sẽ tự tải xuống Chrome, Chromium, Firefox và Chromedriver. Chrome, Chromium và Chromedriver được cung cấp dưới dạng tệp zip, và WebdriverIO giải nén chúng bằng lệnh `unzip` trên Linux và macOS (`tar.exe` hoặc PowerShell trên Windows). Các image rút gọn (slim), chẳng hạn như `node:24-slim`, và các image Alpine tối giản không có `unzip`, vì vậy hãy cài đặt nó trong `Dockerfile` của bạn:
 

@@ -36,7 +36,7 @@ Mọi công cụ khác đều được liệt kê trên tất cả nền tảng.
 
 **Tất cả ngay từ đầu.** Một số client bỏ qua thông báo thay đổi danh sách công cụ. Với các client đó, hãy đặt `WDIO_MCP_TOOLS=all` trong môi trường của máy chủ. Khi đó mọi công cụ được liệt kê ngay từ đầu, và các quy tắc về nền tảng và nhóm ở trên không còn ẩn bất kỳ công cụ nào. Ở chế độ này `enable_tools` hoàn toàn không được đăng ký, vì vậy máy chủ cung cấp 41 công cụ thay vì 42. Các lệnh gọi tới một công cụ không áp dụng cho phiên đang hoạt động vẫn trả về lỗi.
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 Thêm các công cụ của một hoặc nhiều nhóm vào danh sách. Các nhóm đã bật sẽ giữ trạng thái bật trong suốt thời gian còn lại của tiến trình máy chủ, và các công cụ xuất hiện ngay lập tức trong những client tôn trọng thay đổi danh sách công cụ. Chỉ đọc và không cần phiên.
 
@@ -51,9 +51,9 @@ Kết quả nêu tên các công cụ đã được thêm. Nếu không có côn
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## Quản lý phiên
+## Quản lý phiên {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 Khởi động một phiên trình duyệt, ứng dụng Electron hoặc ứng dụng di động. Theo mặc định, công cụ này đóng phiên đang hoạt động trước. Với `onExisting: "keep"`, phiên mới chạy song song với các phiên đang chạy, và bạn nhắm tới nó bằng `name` thông qua đối số `session`. Trình duyệt mặc định chạy headless ở kích thước 1280×800; truyền `navigationUrl` để mở một trang ngay lập tức.
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 Gắn vào một phiên WebDriver hoặc Appium từ xa hiện có theo ID, mà không tạo phiên mới. Công cụ này đóng phiên đang hoạt động trừ khi bạn truyền `onExisting: "keep"`. Nếu chỉ có `name` mà không có `sessionId`, nó sẽ tìm một phiên đang chạy dưới tên đó. Tên chỉ có phạm vi trong tiến trình máy chủ này. Theo mặc định, một phiên được quản lý bên ngoài sẽ được tách ra thay vì bị kết thúc khi đóng. Không cần phiên và bị ẩn cho đến khi `enable_tools({ groups: ["attach"] })`. Không thể gắn vào các phiên Electron.
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 Đóng hoặc tách khỏi phiên hiện tại.
 
@@ -180,7 +180,7 @@ Các phiên được khởi động với `noReset: true` mặc định sẽ t�
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 Chuẩn bị một phiên bản Chrome có bật remote debugging để `start_session({ attach: true })` có thể kết nối. Không cần phiên và bị ẩn cho đến khi `enable_tools({ groups: ["attach"] })`. Có hai chế độ:
 
@@ -195,9 +195,9 @@ Chuẩn bị một phiên bản Chrome có bật remote debugging để `start_s
 
 Sau khi công cụ này thành công, hãy gọi `start_session({ platform: "browser", browser: "chrome", attach: true })`.
 
-## Điều hướng & Tab
+## Điều hướng & Tab {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 Tải một URL trong tab hiện tại và chờ sự kiện tải trang. Đặt lại trạng thái trang (DOM, JS runtime). **Chỉ dành cho trình duyệt.**
 
@@ -207,7 +207,7 @@ Tải một URL trong tab hiện tại và chờ sự kiện tải trang. Đặt
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 Liệt kê tất cả các tab trình duyệt kèm handle, tiêu đề, URL và tab nào đang hoạt động. Dùng trước `switch_tab` để tìm handle đích. **Chỉ dành cho trình duyệt.**
 
@@ -215,7 +215,7 @@ Không có tham số.
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 Chuyển tiêu điểm tới một tab trình duyệt theo window handle hoặc chỉ số bắt đầu từ 0. Mọi lệnh gọi công cụ tiếp theo sẽ hoạt động trên tab mới được kích hoạt. **Chỉ dành cho trình duyệt.**
 
@@ -228,7 +228,7 @@ Cung cấp `handle` hoặc `index`. Lấy handle từ `get_tabs` hoặc `wdio://
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 Chuyển ngữ cảnh frame của WebDriver vào một iframe theo selector CSS/XPath, hoặc quay lại cấp cao nhất nếu bỏ qua selector. Thay đổi được giữ nguyên; mọi lệnh gọi `click_element`, `set_value`, `get_elements` tiếp theo đều hoạt động bên trong frame đã chuyển cho đến khi bạn chuyển lại. Chờ iframe tối đa 5 giây. **Chỉ dành cho trình duyệt.**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## Tương tác phần tử
+## Tương tác phần tử {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 Nhấp vào một phần tử. Trên trang web, kết quả liệt kê những gì đã thay đổi: các phần tử mới kèm ref, hoặc trang mới. Trong ứng dụng thì không, vì vậy hãy chụp snapshot để xem màn hình mới. Nhiều bước liên tiếp nên được gộp vào một lệnh gọi `perform_actions`.
 
@@ -259,7 +259,7 @@ Nhấp vào một phần tử. Trên trang web, kết quả liệt kê những g
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 Thay thế văn bản của một input hoặc textarea. Trên trang web, kết quả liệt kê những gì đã thay đổi. Trong ứng dụng thì không, vì vậy hãy chụp snapshot để xem màn hình mới. Để điền nhiều trường, hoặc điền rồi nhấp, hãy dùng một lệnh gọi `perform_actions`.
 
@@ -270,7 +270,7 @@ Thay thế văn bản của một input hoặc textarea. Trên trang web, kết 
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 Chọn một option của `<select>` theo văn bản của nó. Kết quả liệt kê những gì đã thay đổi trên trang. **Chỉ dành cho trình duyệt.**
 
@@ -281,7 +281,7 @@ Chọn một option của `<select>` theo văn bản của nó. Kết quả li�
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 Nhấn một phím hoặc tổ hợp phím trong phần tử đang được focus, chẳng hạn `Enter`, `Tab`, `Escape` hoặc `Control+a`. Kết quả liệt kê những gì đã thay đổi trên trang. **Chỉ dành cho trình duyệt.**
 
@@ -292,7 +292,7 @@ Nhấn một phím hoặc tổ hợp phím trong phần tử đang được focu
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 Chạy nhiều hành động trong một lệnh gọi, chẳng hạn điền một biểu mẫu rồi gửi nó, trên trang hoặc màn hình ứng dụng. Trên trang web, công cụ trả về những gì mỗi bước đã thay đổi. Hãy đặt mọi bước của một chuỗi vào một lệnh gọi thay vì gửi một lệnh gọi công cụ cho mỗi bước.
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 Cuộn trang theo một số pixel. **Chỉ dành cho trình duyệt.** Với thiết bị di động, hãy dùng `swipe`.
 
@@ -327,9 +327,9 @@ Cuộn trang theo một số pixel. **Chỉ dành cho trình duyệt.** Với th
 | `direction` | `"up" \| "down"` | ✓        | —        | Hướng cuộn        |
 | `pixels`    | number           | —        | `500`    | Số pixel cần cuộn |
 
-## Phân tích phần tử
+## Phân tích phần tử {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 Trả về trang hoặc màn hình ứng dụng dưới dạng một accessibility tree kèm ref, chẳng hạn `button "Save" [ref=e3]`. Đây là cách chính để đọc một trang: chụp snapshot, sau đó truyền một ref như `e12` cho `click_element`, `set_value`, `select_option` hoặc `perform_actions`. Các ref từ kết quả mới nhất vẫn hợp lệ cho đến khi trang thay đổi.
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 Trả về các phần tử có thể tương tác trên trang hiện tại kèm selector sẵn sàng sử dụng. Ưu tiên resource `wdio://session/current/elements` để nắm bắt tổng quan; dùng công cụ này khi bạn cần lọc hoặc phân trang.
 
@@ -369,7 +369,7 @@ Trả về các phần tử có thể tương tác trên trang hiện tại kèm
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 Trả về accessibility tree kèm role, tên và selector. Hỗ trợ lọc và phân trang. **Được liệt kê trên các phiên Electron:** cơ chế giới hạn theo nền tảng trong [Khả năng hiển thị của công cụ](#tool-visibility) chỉ liệt kê nó trên các phiên `electron`. Công cụ hoạt động trong bất kỳ ngữ cảnh web nào, vì vậy với `WDIO_MCP_TOOLS=all` nó cũng chạy trên các phiên trình duyệt; nó từ chối iOS và Android native.
 
@@ -379,19 +379,19 @@ Trả về accessibility tree kèm role, tên và selector. Hỗ trợ lọc và
 | `offset`  | number   | —        | `0`      | Số node bỏ qua (phân trang)                                |
 | `roles`   | string[] | —        | —        | Lọc theo ARIA role, ví dụ `["button", "link", "heading"]`  |
 
-## Ảnh chụp màn hình
+## Ảnh chụp màn hình {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 Chụp ảnh màn hình của trang hoặc màn hình hiện tại. Trả về một ảnh mã hóa base64, được tự động thay đổi kích thước và nén để nằm trong giới hạn ngữ cảnh của mô hình (tối đa 1 MB, tối đa 2000px).
 
 Không có tham số. Ưu tiên `wdio://session/current/elements` thay vì ảnh chụp màn hình để khám phá phần tử; cách này nhanh hơn và dùng ít token hơn nhiều. Dùng ảnh chụp màn hình để kiểm tra trực quan hoặc gỡ lỗi bố cục.
 
-## Quản lý cookie
+## Quản lý cookie {#cookie-management}
 
 Các công cụ cookie bị ẩn cho đến khi `enable_tools({ groups: ["cookies"] })`.
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 Trả về tất cả cookie của phiên hiện tại, hoặc một cookie theo tên. **Chỉ dành cho trình duyệt.**
 
@@ -401,7 +401,7 @@ Trả về tất cả cookie của phiên hiện tại, hoặc một cookie theo
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 Đặt một cookie trình duyệt. Trình duyệt phải đang ở domain đích — không thể đặt cookie khác domain. Dùng để chèn session token hoặc feature flag mà không cần đi qua luồng đăng nhập. **Chỉ dành cho trình duyệt.**
 
@@ -418,7 +418,7 @@ Trả về tất cả cookie của phiên hiện tại, hoặc một cookie theo
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 Xóa tất cả cookie hoặc một cookie cụ thể theo tên. **Chỉ dành cho trình duyệt.**
 
@@ -426,9 +426,9 @@ Xóa tất cả cookie hoặc một cookie cụ thể theo tên. **Chỉ dành c
 | --------- | ------ | -------- | ------------------------------------------------------ |
 | `name`    | string | —        | Tên cookie cần xóa. Bỏ qua để xóa tất cả cookie.       |
 
-## Cử chỉ chạm (Mobile)
+## Cử chỉ chạm (Mobile) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 Gọi `element.tap()` trên một phần tử khớp hoặc chạm tại tọa độ tuyệt đối trên màn hình. Dùng trên iOS khi `click_element` bị bỏ qua; tap là cử chỉ native mà iOS phản hồi. **Chỉ dành cho mobile.**
 
@@ -442,7 +442,7 @@ Cung cấp `selector` hoặc tọa độ `x`/`y`.
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 Thực hiện cử chỉ vuốt toàn màn hình. Hướng là hướng di chuyển của nội dung (ví dụ `"up"` cuộn danh sách lên trên). Dùng để cuộn vượt ra ngoài vùng hiển thị. Để di chuyển một phần tử cụ thể, hãy dùng `drag_and_drop`. **Chỉ dành cho mobile.** Với trình duyệt, hãy dùng `scroll`.
 
@@ -454,7 +454,7 @@ Thực hiện cử chỉ vuốt toàn màn hình. Hướng là hướng di chuy�
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 Kéo một phần tử tới một phần tử khác hoặc tới tọa độ. **Chỉ dành cho mobile.**
 
@@ -466,9 +466,9 @@ Kéo một phần tử tới một phần tử khác hoặc tới tọa độ. *
 | `y`              | number | —        | —        | Độ lệch Y đích (nếu không có targetSelector) |
 | `duration`       | number | —        | —        | Thời lượng kéo (ms, 100–5000)                |
 
-## Chuyển đổi ngữ cảnh (Mobile)
+## Chuyển đổi ngữ cảnh (Mobile) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 Trả về các ngữ cảnh tự động hóa khả dụng và ngữ cảnh đang hoạt động. Dùng trước `switch_context` để khám phá các đích `NATIVE_APP` và `WEBVIEW_*`. **Chỉ dành cho mobile.**
 
@@ -476,7 +476,7 @@ Không có tham số.
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 Chuyển đổi giữa ngữ cảnh tự động hóa native và webview trong một ứng dụng di động lai (hybrid). Bắt buộc trước khi dùng selector CSS/XPath bên trong một webview nhúng. **Chỉ dành cho mobile.**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## Điều khiển thiết bị (Mobile)
+## Điều khiển thiết bị (Mobile) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 Xoay thiết bị sang chế độ dọc hoặc ngang và chờ hệ điều hành hoàn tất việc xoay. Dùng để kiểm thử các bố cục phụ thuộc vào hướng màn hình. **Chỉ dành cho mobile.**
 
@@ -513,7 +513,7 @@ Xoay thiết bị sang chế độ dọc hoặc ngang và chờ hệ điều hà
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 Ẩn bàn phím ảo. Gọi sau khi nhập văn bản khi bàn phím che khuất các phần tử bạn cần dùng tiếp theo. Không làm gì nếu bàn phím đã ẩn. **Chỉ dành cho mobile.**
 
@@ -521,7 +521,7 @@ Không có tham số.
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 Ghi đè tọa độ GPS của thiết bị cho phiên. Ảnh hưởng tới `navigator.geolocation` trên web và dịch vụ định vị trên mobile. Quyền truy cập vị trí phải được cấp cho ứng dụng từ trước. Bị ẩn cho đến khi `enable_tools({ groups: ["device"] })`.
 
@@ -531,9 +531,9 @@ Ghi đè tọa độ GPS của thiết bị cho phiên. Ảnh hưởng tới `na
 | `longitude` | number | ✓        | Kinh độ (−180 đến 180)   |
 | `altitude`  | number | —        | Độ cao tính bằng mét     |
 
-## Vòng đời ứng dụng (Mobile)
+## Vòng đời ứng dụng (Mobile) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 Trả về trạng thái vòng đời hiện tại của một ứng dụng di động. **Chỉ dành cho mobile.**
 
@@ -543,9 +543,9 @@ Trả về trạng thái vòng đời hiện tại của một ứng dụng di �
 
 Trả về một trong các giá trị: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`.
 
-## Tiện ích trình duyệt
+## Tiện ích trình duyệt {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 Giả lập một thiết bị di động hoặc máy tính bảng trong phiên trình duyệt hiện tại (đặt viewport, DPR, user-agent, sự kiện chạm). Yêu cầu một phiên có bật BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. **Chỉ dành cho trình duyệt.** Bị ẩn cho đến khi `enable_tools({ groups: ["device"] })`.
 
@@ -555,7 +555,7 @@ Giả lập một thiết bị di động hoặc máy tính bảng trong phiên 
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 Thực thi JavaScript trong trình duyệt hoặc các lệnh mobile qua Appium.
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 Cài đặt một tiện ích web thông qua WebDriver BiDi và mở một trong các trang của tiện ích đó, để các công cụ khác có thể kiểm tra và điều khiển giao diện của nó. **Chỉ dành cho trình duyệt.** Yêu cầu một phiên có bật BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. Bị ẩn cho đến khi `enable_tools({ groups: ["extensions"] })`.
 
@@ -605,11 +605,11 @@ Dùng dạng `base64` cho các phiên đám mây hoặc từ xa, nơi browser dr
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Các công cụ Electron chỉ chạy trong các phiên Electron, được khởi động bằng `start_session({ platform: "electron" })`. Chúng chỉ được liệt kê khi có một phiên như vậy đang hoạt động.
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 Thực thi JavaScript trong main process của Electron, với quyền truy cập vào các Electron API. Đây là thực thi mã có đặc quyền, vì vậy chỉ dùng với các script đáng tin cậy. **Chỉ dành cho Electron.**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 Kích hoạt một deeplink thông qua ứng dụng Electron đang chạy. Phiên phải được khởi động với `electronDeeplinkScheme`, và scheme của URL phải khớp với nó. Cần các binary đã đóng gói để dùng deeplink trên Windows và Linux. **Chỉ dành cho Electron.**
 
@@ -634,7 +634,7 @@ Kích hoạt một deeplink thông qua ứng dụng Electron đang chạy. Phiê
 | --------- | ------ | -------- | -------------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | URI deeplink, chẳng hạn `myapp://route/settings`. Phải là một URL hợp lệ với scheme của phiên |
 
-## Mocking
+## Mocking {#mocking}
 
 Mock có phạm vi trong phiên đã tạo ra chúng. Ba công cụ mock bị ẩn cho đến khi `enable_tools({ groups: ["mocks"] })`. Một mock nhắm tới trình duyệt hoặc một Electron API, được chọn bằng `mockType`. `mockType` mặc định là `browser` trong các phiên WebDriver và bắt buộc trong các phiên Electron. Các phiên Appium không hỗ trợ mock.
 
@@ -646,7 +646,7 @@ Mock có phạm vi trong phiên đã tạo ra chúng. Ba công cụ mock bị �
 | `url`        | string                  | Mock `browser`            | URL glob cần chặn, chẳng hạn `**/api/todos`                                        |
 | `method`     | string                  | —                         | Chỉ mock trình duyệt: bộ lọc phương thức yêu cầu, chẳng hạn `get`                  |
 
-### `mock`
+### `mock` {#mock}
 
 Cấu hình một mock có phạm vi trong phiên. Mock trình duyệt chặn các yêu cầu mạng khớp với `url`. Chúng cần một phiên có bật BiDi, được khởi động với `capabilities: { webSocketUrl: true }`. Mock Electron thay thế một hàm Electron API trong main process và cần một phiên Electron.
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 Đọc các đối số của mọi lệnh gọi đã được ghi lại cho một mock, với các trường đích giống như `mock`. Trả về `{ "calls": [...], "callCount": n }` dưới dạng JSON. Công cụ sẽ thất bại nếu chưa có mock nào cho đích đó. **Chỉ đọc.**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 Quản lý một mock hiện có, với các trường đích giống như `mock`. `action` quyết định mức độ dọn dẹp:
 
@@ -699,9 +699,9 @@ Quản lý một mock hiện có, với các trường đích giống như `mock
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## Nhà cung cấp đám mây
+## Nhà cung cấp đám mây {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 Liệt kê các ứng dụng đã được tải lên một nhà cung cấp đám mây (BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage hoặc Digital.ai Applications). Đọc thông tin xác thực riêng của nhà cung cấp từ môi trường. Không cần phiên và bị ẩn cho đến khi `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 Tải một tệp `.apk` hoặc `.ipa` cục bộ lên một nhà cung cấp đám mây (BrowserStack, Sauce Labs, TestMu, TestingBot hoặc Digital.ai). Trả về URL ứng dụng để dùng trong `start_session`. Không cần phiên và bị ẩn cho đến khi `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## Tài liệu
+## Tài liệu {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 Tìm kiếm trong tài liệu chính thức của WebdriverIO và trả về các đoạn trích liên quan nhất, mỗi đoạn kèm tiêu đề trang, đường dẫn mục, `path` và điểm số. Kho tài liệu được tải về ở lần sử dụng đầu tiên và được lưu cache cục bộ. Không cần phiên, chỉ đọc, và được liệt kê trên mọi nền tảng. Kết quả được trả về ở định dạng TOON.
 

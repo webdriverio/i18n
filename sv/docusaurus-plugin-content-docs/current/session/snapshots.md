@@ -25,7 +25,7 @@ Textlayouten för en ögonblicksbild, och den struktur som `--json` skriver ut f
 
 :::
 
-## Vad du ska köra
+## Vad du ska köra {#what-to-run}
 
 | Kommando | Använd det för |
 | --- | --- |
@@ -37,7 +37,7 @@ Textlayouten för en ögonblicksbild, och den struktur som `--json` skriver ut f
 
 `snapshot` utan `--interactive` inkluderar mer av trädet. Föredra `--interactive` när du ska klicka eller skriva.
 
-## Vad en åtgärd ändrade
+## Vad en åtgärd ändrade {#what-an-action-changed}
 
 I en webbsession skriver `open` ut den interaktiva ögonblicksbilden av sidan som öppnades, och varje åtgärd som kan ändra sidan (`click`, `fill`, `type`, `press`, `select`, `check`, `navigate`, `frame`, …) rapporterar vad som ändrades:
 
@@ -51,7 +51,7 @@ När åtgärden öppnade en flik säger rapporten det (`Opened a new tab [1]: ht
 
 På samma sida får du de nya eller ändrade raderna med sina refs, inklusive text som inte är interaktiv, som statusen ovan. Efter en navigering får du den nya sidans interaktiva element, eller för en stor sida en sammanfattning på en rad som hänvisar till `find`. Du behöver alltså sällan en separat `snapshot` efter en åtgärd. Sätt `WDIO_SESSION_CHANGES=0` för att stänga av rapporten, och ange `open --no-snapshot` för att hoppa över ögonblicksbilden efter `open`.
 
-## Frames
+## Frames {#frames}
 
 I en WebDriver BiDi-session visar ögonblicksbilden innehållet i sidans iframes, inklusive cross-origin-iframes, under den iframe de ligger i:
 
@@ -63,7 +63,7 @@ I en WebDriver BiDi-session visar ögonblicksbilden innehållet i sidans iframes
 
 Åtgärder på dessa refs går in i framen, agerar och går tillbaka till sidan, och den utskrivna koden gör detsamma. Upp till fem iframes visas, var och en kapad vid 300 element; `frame e4` och `snapshot` visar hela en frame som kapades. Iframes mindre än 100 kvadratpixlar, som spårningspixlar, utelämnas.
 
-## Shadow DOM och klickbara element utan roll
+## Shadow DOM och klickbara element utan roll {#shadow-dom-and-clickable-elements-without-a-role}
 
 Med WebDriver BiDi täcker ögonblicksbilden även stängda shadow roots, och element som bara har en klicklyssnare (en ikon som kopplats upp med `addEventListener`) får en ref. Ett sådant element har inget tillgängligt namn, så ögonblicksbilden beskriver det i stället:
 
@@ -73,7 +73,7 @@ Med WebDriver BiDi täcker ögonblicksbilden även stängda shadow roots, och el
 
 På Android, iOS, macOS och Windows kommer ögonblicksbilden från Appiums page source. Två kontroller som delar ett accessibility id förblir separata refs när resten av deras selektorer skiljer sig åt. `snapshot --scope e3` begränsar trädet till den ref:en.
 
-## Upprepade kontroller
+## Upprepade kontroller {#repeated-controls}
 
 När flera kontroller delar roll och namn, till exempel knappen "Add to cart" på varje rad i en produkttabell, slutar ref-raden med `∈ "<text>"`, texten i den rad, det kort eller det listobjekt som innehåller den kontrollen och ingen annan med samma namn:
 
@@ -83,7 +83,7 @@ När flera kontroller delar roll och namn, till exempel knappen "Add to cart" p�
 
 Texten kapas vid 80 tecken. En kontroll vars objekt är ett landmärke på sidan (en "Sign in"-länk i både sidhuvudet och sidfoten) får ingen. Etiketten för en synlig formulärkontroll listas inte: kontrollen bär namnet.
 
-## Native taps
+## Native taps {#native-taps}
 
 Webbsessioner använder `click`. Mobila och native desktop-sessioner använder `tap` på samma ref:
 
@@ -93,7 +93,7 @@ npx wdio session snapshot --interactive
 npx wdio session tap e3
 ```
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 | Meddelande | Vad du ska göra |
 | --- | --- |
@@ -102,7 +102,7 @@ npx wdio session tap e3
 | `NO_MATCH` | `find` såg inte den texten. Ta en ögonblicksbild och läs de namn som faktiskt finns där. |
 | `NOT_EDITABLE` | Målet för `fill` är inte ett redigerbart fält och har inte ett enda redigerbart fält inuti sig (eller bakom `aria-controls`/`aria-owns`/label). Kör `snapshot --scope <target>` och fyll i fältets ref. |
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Kör kod](/docs/session/exec) — assertions och steg som är mer än ett kommando
 - [Kommandon](/docs/session-commands) — flaggor för `snapshot`, `find`, `diff`, `screenshot` och `source`

@@ -47,7 +47,7 @@ await $('button').click()
 
 تنطبق هذه القاعدة على كل خطوة من خطوات [السلسلة](#chain-selectors) وعلى كل أنواع المحددات التي يقبلها `$` — المحددات النصية (بما فيها تلك التي تخترق shadow DOM)، و[دوال JS](#js-function)، و[محددات الأجهزة المحمولة](#mobile-selectors)، ومراجع [الاستراتيجيات المخصصة](#custom-selector-strategies).
 
-### ما الذي لا يتأثر
+### ما الذي لا يتأثر {#what-is-not-affected}
 
 - يواصل `$$` إرجاع صفر أو عدة عناصر، على شكل [`ElementArray`](/docs/api/browser/$$). انتظر القائمة (أو خاصيتها `.length`) باستخدام await قبل قراءة العدد أو استخدام `for...of`. أما `for await` فتعمل على القائمة مباشرة.
 - أوامر المساعدة المخصصة `custom$` و`shadow$` و`react$` ليست صارمة — فهي لا تزال تُرجع أول تطابق، وكذلك نظيراتها `$$`.
@@ -60,7 +60,7 @@ await $('button').click()
 
 :::
 
-## محدد استعلام CSS
+## محدد استعلام CSS {#css-query-selector}
 
 ما لم يُشَر إلى خلاف ذلك، سيستعلم WebdriverIO عن العناصر باستخدام نمط [محدد CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)، مثلاً:
 
@@ -68,7 +68,7 @@ await $('button').click()
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## نص الرابط
+## نص الرابط {#link-text}
 
 للحصول على عنصر رابط (anchor) يحتوي على نص محدد، استعلم عن النص مسبوقاً بعلامة يساوي (`=`).
 
@@ -84,7 +84,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## نص الرابط الجزئي
+## نص الرابط الجزئي {#partial-link-text}
 
 للعثور على عنصر رابط يطابق نصه المرئي قيمة البحث جزئياً،
 استعلم عنه باستخدام `*=` أمام سلسلة الاستعلام (مثلاً `*=driver`).
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // لا يعمل!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## عنصر يحتوي على نص معين
+## عنصر يحتوي على نص معين {#element-with-certain-text}
 
 يمكن تطبيق الأسلوب نفسه على العناصر أيضاً. بالإضافة إلى ذلك، يمكن أيضاً إجراء مطابقة غير حساسة لحالة الأحرف باستخدام `.=` أو `.*=` ضمن الاستعلام.
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // لا يعمل!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## اسم الوسم
+## اسم الوسم {#tag-name}
 
 للاستعلام عن عنصر باسم وسم محدد، استخدم `<tag>` أو `<tag />`.
 
@@ -159,7 +159,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## سمة الاسم (Name)
+## سمة الاسم (Name) {#name-attribute}
 
 للاستعلام عن عناصر ذات سمة name محددة، استخدم محدد CSS مثل `[name="some-name"]`. في جلسات الأجهزة المحمولة، يُرسَل هذا الاختصار نفسه باستخدام استراتيجية المحدد `name` الخاصة بـ Appium:
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __ملاحظة:__ استراتيجية المحدد `name` هي محدد خاص بـ Appium. أما جلسات سطح المكتب فتُبقي `[name="some-name"]` على استراتيجية CSS.
 
-## xPath
+## xPath {#xpath}
 
 من الممكن أيضاً الاستعلام عن العناصر عبر [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath) محدد.
 
@@ -195,7 +195,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## محدد الاسم الوصولي (Accessibility Name)
+## محدد الاسم الوصولي (Accessibility Name) {#accessibility-name-selector}
 
 استعلم عن العناصر بواسطة اسمها الوصولي. الاسم الوصولي هو ما يعلنه قارئ الشاشة عندما يتلقى العنصر التركيز. يمكن أن تكون قيمة الاسم الوصولي محتوى مرئياً أو بدائل نصية مخفية.
 
@@ -207,7 +207,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::
 
-### الجلب بواسطة `aria-label`
+### الجلب بواسطة `aria-label` {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### الجلب بواسطة `aria-labelledby`
+### الجلب بواسطة `aria-labelledby` {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### الجلب بواسطة المحتوى
+### الجلب بواسطة المحتوى {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### الجلب بواسطة العنوان (title)
+### الجلب بواسطة العنوان (title) {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### الجلب بواسطة الخاصية `alt`
+### الجلب بواسطة الخاصية `alt` {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -284,7 +284,7 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 في جلسات WebDriver Classic، وعندما لا يدعم المتصفح محدد الدور، يحسب WebdriverIO الدور والاسم الوصولي داخل الصفحة باستخدام [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api)، وهو التطبيق الذي تستخدمه Testing Library. يُسمّى حقل النص الذي لا يملك تسمية (label) بقيمة `placeholder` الخاصة به، كما تفعل المتصفحات. محدد الدور غير متاح في سياق تطبيقات الأجهزة المحمولة الأصلية (native). استخدم [معرّف إمكانية الوصول](#accessibility-id) هناك.
 
-## ARIA - سمة الدور
+## ARIA - سمة الدور {#aria---role-attribute}
 
 للاستعلام عن العناصر بناءً على [أدوار ARIA](https://www.w3.org/TR/html-aria/#docconformance)، يمكنك تحديد دور العنصر مباشرةً مثل `[role=button]` كمعامل للمحدد. يقوم هذا المحدد بتقريب الدور من اسم العنصر وسماته. يُفضَّل استخدام [محدد الدور](#role-selector)، الذي يستخدم الدور الذي يحسبه المتصفح ويمكنه أيضاً مطابقة الاسم الوصولي:
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## سمة المعرّف (ID)
+## سمة المعرّف (ID) {#id-attribute}
 
 استراتيجية المحدد "id" غير مدعومة في بروتوكول WebDriver، وينبغي استخدام استراتيجيات محددات CSS أو xPath بدلاً منها للعثور على العناصر باستخدام المعرّف.
 
@@ -330,7 +330,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## المحددات العميقة
+## المحددات العميقة {#deep-selectors}
 
 :::warning
 
@@ -358,7 +358,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 في اختبار تطبيقات الأجهزة المحمولة الأصلية، لا يوجد تبديل بين السياقات، إذ يتعين عليك استخدام استراتيجيات الأجهزة المحمولة واستخدام تقنية أتمتة الجهاز الأساسية مباشرة. يكون هذا مفيداً بشكل خاص عندما يحتاج الاختبار إلى تحكم دقيق في العثور على العناصر.
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 يوفر إطار عمل UI Automator في Android عدداً من الطرق للعثور على العناصر. يمكنك استخدام [واجهة UI Automator البرمجية](https://developer.android.com/tools/testing-support-library/index.html#uia-apis)، وتحديداً [الصنف UiSelector](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector) لتحديد موقع العناصر. في Appium، ترسل شيفرة Java كسلسلة نصية إلى الخادم، الذي ينفذها في بيئة التطبيق، ويُرجع العنصر أو العناصر.
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher وViewMatcher (في Espresso فقط)
+### Android DataMatcher وViewMatcher (في Espresso فقط) {#android-datamatcher-and-viewmatcher-espresso-only}
 
 توفر استراتيجية DataMatcher في Android طريقة للعثور على العناصر بواسطة [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction)
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag (في Espresso فقط)
+### Android View Tag (في Espresso فقط) {#android-view-tag-espresso-only}
 
 توفر استراتيجية view tag طريقة ملائمة للعثور على العناصر بواسطة [الوسم (tag)](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29) الخاص بها.
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 عند أتمتة تطبيق iOS، يمكن استخدام [إطار عمل UI Automation](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html) من Apple للعثور على العناصر.
 
@@ -414,7 +414,7 @@ await button.click()
 
 يمكنك أيضاً استخدام البحث بالمسندات (predicate) ضمن iOS UI Automation في Appium لتحسين تحديد العناصر بشكل أكبر. راجع [هنا](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md) للتفاصيل.
 
-### سلاسل المسندات وسلاسل الأصناف في iOS XCUITest
+### سلاسل المسندات وسلاسل الأصناف في iOS XCUITest {#ios-xcuitest-predicate-strings-and-class-chains}
 
 مع iOS 10 وما بعده (باستخدام برنامج التشغيل `XCUITest`)، يمكنك استخدام [سلاسل المسندات (predicate strings)](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules):
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### سلاسل المسندات وسلاسل الأصناف في Android UiAutomator2
+### سلاسل المسندات وسلاسل الأصناف في Android UiAutomator2 {#android-uiautomator2-predicate-strings-and-class-chains}
 
 مع `appium-uiautomator2-driver` الإصدار 10.2.0 وما بعده، يمكنك استخدام استراتيجية المحدد `-android predicate string`:
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### اسم الصنف (Class Name)
+### اسم الصنف (Class Name) {#class-name}
 
 استراتيجية `class name` هي `string` تمثل عنصر واجهة مستخدم في العرض الحالي.
 
@@ -516,7 +516,7 @@ await $('CYIPushButtonView').click()
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### محدد الصور في Appium
+### محدد الصور في Appium {#appium-image-selector}
 
 باستخدام استراتيجية المحدد `-image`، من الممكن إرسال ملف صورة إلى Appium يمثل عنصراً تريد الوصول إليه.
 
@@ -538,7 +538,7 @@ await elem.click()
 يمكنك إصلاح ذلك بتحديث إعدادات خادم Appium، راجع [وثائق Appium](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)
 للإعدادات و[هذا التعليق](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579) للحصول على شرح مفصل.
 
-## محددات React
+## محددات React {#react-selectors}
 
 يوفر WebdriverIO طريقة لتحديد مكونات React بناءً على اسم المكون. للقيام بذلك، لديك خيار بين أمرين: `react$` و`react$$`.
 
@@ -548,7 +548,7 @@ await elem.click()
 
 تعمل الأوامر مع React من الإصدار 16 إلى 19، لتطبيق يبدأ باستخدام `createRoot` أو `ReactDOM.render`. وهي تقرأ مكونات التصيير (render) الحالي، لذا فهي تعثر أيضاً على المكونات التي أضافها تغيير في الحالة. إذا لم يكن React قد صيّر جذراً للصفحة بعد، فإنها تنتظر حتى 5 ثوانٍ لذلك.
 
-#### مثال أساسي
+#### مثال أساسي {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 الآن بعد أن خزّنت عنصر WebdriverIO في المتغير `myCmp`، يمكنك تنفيذ أوامر العناصر عليه.
 
-#### تصفية المكونات
+#### تصفية المكونات {#filtering-components}
 
 يمكنك تصفية اختيارك حسب الخصائص (props) و/أو الحالة (state) للمكون. للقيام بذلك، مرّر `props` و/أو `state` في الوسيط الثاني للأمر.
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 يتطابق المرشح عندما يتطابق كل مفتاح من مفاتيحه يملكه المكون أيضاً. ويُتجاهل المفتاح الذي لا يملكه المكون. يتطابق الكائن المتداخل بالطريقة نفسها، وتتطابق المصفوفة عندما تشترك في قيمة واحدة مع مصفوفة المكون. تتطابق `null` و`false` و`0` مع القيمة نفسها. بالنسبة لمكون دالّي يستخدم الخطافات (hooks)، فإن الحالة هي حالة الخطاف الأول (`useState` أو `useReducer`): إذا كان الخطاف الأول خطافاً آخر، مثل `useRef`، فإن مرشح الحالة لا يتطابق. عند استخدام كل من `props` و`state`، يجب أن يتطابق المكون مع كليهما.
 
-#### قواعد المحددات
+#### قواعد المحددات {#selector-rules}
 
 - يطابق `*` حرفاً واحداً أو أكثر: `browser.react$$('My*')` يعثر على `MyComponent` و`MyOtherComponent`.
 - الأسماء المفصولة بمسافات تعثر على مكون داخل مكون آخر: `browser.react$$('List Item')` يعثر على كل `Item` داخل `List`.
@@ -642,7 +642,7 @@ const myCmp = await browser.react$('MyComponent', {
 - المكون الذي يصيّر نصاً فقط يُنتج عقدة نصية. ومع WebDriver Classic، لا يمكن إرسال عقدة نصية، ويفشل الأمر بالخطأ `javascript error: circular reference`.
 - أثناء قيام React بترطيب (hydrate) حدود `Suspense` في صفحة مصيّرة على الخادم، لا تكون المكونات داخلها موجودة بعد. انتظر حتى تنتهي الصفحة من الترطيب.
 
-#### التعامل مع `React.Fragment`
+#### التعامل مع `React.Fragment` {#dealing-with-reactfragment}
 
 عند استخدام الأمر `react$` لتحديد [الأجزاء (fragments)](https://reactjs.org/docs/fragments.html) في React، سيُرجع WebdriverIO الابن الأول لذلك المكون كعقدة المكون. وإذا استخدمت `react$$`، فستتلقى مصفوفة تحتوي على جميع عقد HTML داخل الأجزاء التي تطابق المحدد.
 

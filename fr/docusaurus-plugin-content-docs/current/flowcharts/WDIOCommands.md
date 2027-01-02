@@ -5,7 +5,7 @@ description: "Suivez les organigrammes illustrant comment les commandes run, rep
 ---
 Cet organigramme fournit une vue d'ensemble des commandes run, repl, config et install de @wdio/cli.
 
-## Analyse des arguments CLI
+## Analyse des arguments CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## La commande `run`
+## La commande `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Les commandes `repl`, `install` et `config`
+## Les commandes `repl`, `install` et `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

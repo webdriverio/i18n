@@ -15,13 +15,13 @@ Selenium Grid v4 이상을 사용하는 경우 이 지원이 제공됩니다. �
 
 WebdriverIO에서 요청과 응답을 모킹하는 방법에 대한 자세한 내용은 [Mocks and Spies](/docs/mocksandspies) 가이드를 참조하세요.
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 [multi-remote](/docs/multiremote) 브라우저에서 [`browser.mock()`](/docs/api/browser/mock)은 이 객체 대신 `MultiRemoteMock`을 반환합니다. `instances`는 브라우저 이름 목록을 제공하며, `getInstance(name)`은 해당 브라우저의 `Mock`을 반환합니다. `respond()`, `restore()` 및 아래의 다른 메서드들은 모든 인스턴스에서 실행됩니다. `calls`는 각 인스턴스의 mock에 남아 있습니다: `mock.getInstance('myChromeBrowser').calls`.
 
 `name`이 `instances` 중 하나가 아닌 경우 `getInstance`는 `Multi-remote object has no instance named "<name>"` 오류를 발생시킵니다.
 
-## 속성
+## 속성 {#properties}
 
 mock 객체는 다음 속성을 포함합니다:
 
@@ -32,7 +32,7 @@ mock 객체는 다음 속성을 포함합니다:
 | `browser` | `Object` | mock 객체를 얻는 데 사용된 [Browser 객체](/docs/api/browser) |
 | `calls` | `Object[]` | 일치하는 브라우저 요청에 대한 정보로, `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders`, `body` 등의 속성을 포함합니다 |
 
-## 메서드
+## 메서드 {#methods}
 
 mock 객체는 `mock` 섹션에 나열된 다양한 명령을 제공하며, 이를 통해 사용자는 요청이나 응답의 동작을 수정할 수 있습니다.
 
@@ -46,13 +46,13 @@ mock 객체는 `mock` 섹션에 나열된 다양한 명령을 제공하며, 이�
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## 이벤트
+## 이벤트 {#events}
 
 mock 객체는 EventEmitter이며, 사용 사례에 활용할 수 있도록 몇 가지 이벤트를 발생시킵니다.
 
 다음은 이벤트 목록입니다.
 
-### `request`
+### `request` {#request}
 
 이 이벤트는 mock 패턴과 일치하는 네트워크 요청이 시작될 때 발생합니다. 요청은 이벤트 콜백에 전달됩니다.
 
@@ -66,7 +66,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 이 이벤트는 네트워크 응답이 [`respond`](/docs/api/mock/respond) 또는 [`respondOnce`](/docs/api/mock/respondOnce)로 덮어쓰일 때 발생합니다. 응답은 이벤트 콜백에 전달됩니다.
 
@@ -80,7 +80,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 이 이벤트는 네트워크 요청이 [`abort`](/docs/api/mock/abort) 또는 [`abortOnce`](/docs/api/mock/abortOnce)로 중단될 때 발생합니다. Fail은 이벤트 콜백에 전달됩니다.
 
@@ -92,7 +92,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 이 이벤트는 `continue` 또는 `overwrite` 이전에 새로운 일치 항목이 추가될 때 발생합니다. Match는 이벤트 콜백에 전달됩니다.
 
@@ -116,11 +116,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 이 이벤트는 네트워크 응답이 덮어쓰이지도 중단되지도 않았거나, 다른 mock에 의해 응답이 이미 전송된 경우 발생합니다. `requestId`는 이벤트 콜백에 전달됩니다.
 
-## 어떤 mock이 요청에 응답하는가
+## 어떤 mock이 요청에 응답하는가 {#which-mock-answers-a-request}
 
 여러 mock이 하나의 요청과 일치할 수 있습니다. 요청의 각 단계(요청이 전송되기 전, 그리고 응답이 시작될 때)에서 하나의 mock이 다음 순서에 따라 요청을 처리합니다:
 
@@ -142,7 +142,7 @@ mock이 응답을 기다리는 경우(예: `statusCode` 필터 사용) 응답이
 
 이 순서는 하나의 browser 객체에 속한 mock들에 적용됩니다. 하나의 세션에 대한 두 개의 `attach()` 클라이언트는 이 순서를 공유하지 않습니다: 한 클라이언트의 mock은 다른 클라이언트의 mock에게 양보하지 않습니다. 하지만 두 클라이언트가 동일한 세션을 사용하므로, 한 클라이언트에서 동일한 URL 정의로 `browser.mock()`을 호출하면 다른 클라이언트의 mock이 대체됩니다.
 
-## 예제
+## 예제 {#examples}
 
 대기 중인 요청 수 구하기:
 

@@ -10,7 +10,7 @@ description: "Узнайте о выводе и изображениях, соз
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Этот параметр можно задать как в [Опциях сервиса](./service-options#enablelayouttesting), так и на уровне [Метода](./method-options).
 
@@ -35,7 +35,7 @@ export const config = {
 
 Выходное изображение для [Опций сервиса](./service-options#enablelayouttesting) такое же, как и для [Метода](./method-options), см. ниже.
 
-### Выходные изображения
+### Выходные изображения {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Вывод в консоль
+### Вывод в консоль {#console-output}
 
 После выполнения методы `save(Screen/Element/FullPageScreen)` предоставят следующую информацию:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Выходные изображения
+### Выходные изображения {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Вывод в консоль
+### Вывод в консоль {#console-output-1}
 
 По умолчанию методы `check(Screen/Element/FullPageScreen)` возвращают только процент несоответствия, например `1.23`, но если у плагина задана опция `returnAllCompareData: true`, то после выполнения метода предоставляется следующая информация:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Выходные изображения
+### Выходные изображения {#image-output-2}
 
 :::info
 На изображениях ниже показаны только различия, полученные в результате выполнения команд check. Показаны только различия в браузере, но вывод для Android и iOS такой же.
@@ -299,7 +299,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## Блокировка областей (Block-Outs)
+## Блокировка областей (Block-Outs) {#block-outs}
 
 Здесь приведён пример вывода с блокировкой областей для Android NativeWebScreenshot и iOS, где заблокированы строка состояния с адресной строкой и панель инструментов.
 

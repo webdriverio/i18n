@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 Το WebdriverIO θα εντοπίσει αυτόματα αν αυτές οι εξαρτήσεις είναι εγκατεστημένες και θα μεταγλωττίσει τη διαμόρφωση και τα τεστ σας. Βεβαιωθείτε ότι έχετε ένα `tsconfig.json` στον ίδιο κατάλογο με τη διαμόρφωση WDIO σας.
 
-#### Προσαρμοσμένο TSConfig
+#### Προσαρμοσμένο TSConfig {#custom-tsconfig}
 
 Αν χρειάζεται να ορίσετε διαφορετική διαδρομή για το `tsconfig.json`, ορίστε τη μεταβλητή περιβάλλοντος TSCONFIG_PATH με την επιθυμητή διαδρομή ή χρησιμοποιήστε τη [ρύθμιση tsConfigPath](/docs/configurationfile) της διαμόρφωσης wdio.
 
 Εναλλακτικά, μπορείτε να χρησιμοποιήσετε τη [μεταβλητή περιβάλλοντος](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) για το `tsx`.
 
-#### Προσαρμοσμένες συνθήκες εξαγωγής
+#### Προσαρμοσμένες συνθήκες εξαγωγής {#custom-export-conditions}
 
 Αν ένα πακέτο χρησιμοποιεί μια προσαρμοσμένη συνθήκη στα `exports` ή `imports` του `package.json` του, για παράδειγμα ένα monorepo που χρησιμοποιεί τη συνθήκη `development` για να φορτώνει τον πηγαίο κώδικα TypeScript αντί για τη μεταγλωττισμένη JavaScript, πρέπει να ενεργοποιήσετε αυτή τη συνθήκη στο Node.js κατά την εκκίνηση του WebdriverIO. Ο ορισμός του `compilerOptions.customConditions` στο `tsconfig.json` σας δεν αρκεί: διαμορφώνει μόνο την επίλυση τύπων του TypeScript και [το `tsx` δεν το λαμβάνει υπόψη](https://github.com/privatenumber/tsx/issues/574) κατά την εκτέλεση.
 
@@ -47,11 +47,11 @@ export const config: WebdriverIO.Config = {
 
 Δείτε την τεκμηρίωση του Node.js σχετικά με την [επίλυση συνθηκών χρήστη](https://nodejs.org/api/packages.html#resolving-user-conditions) για το πώς οι συνθήκες επιλέγουν τις εξαγωγές πακέτων.
 
-#### Έλεγχος τύπων
+#### Έλεγχος τύπων {#type-checking}
 
 Σημειώστε ότι το `tsx` δεν υποστηρίζει έλεγχο τύπων - αν επιθυμείτε να ελέγξετε τους τύπους σας, θα πρέπει να το κάνετε σε ξεχωριστό βήμα με το `tsc`.
 
-## Ρύθμιση Framework
+## Ρύθμιση Framework {#framework-setup}
 
 Το `tsconfig.json` σας χρειάζεται τα εξής:
 
@@ -66,7 +66,7 @@ export const config: WebdriverIO.Config = {
 Αποφύγετε την ρητή εισαγωγή του `webdriverio` ή του `@wdio/sync`.
 Οι τύποι `WebdriverIO` και `WebDriver` είναι προσβάσιμοι από οπουδήποτε μόλις προστεθούν στα `types` του `tsconfig.json`. Αν χρησιμοποιείτε επιπλέον services, plugins του WebdriverIO ή το πακέτο αυτοματοποίησης `devtools`, προσθέστε τα επίσης στη λίστα `types`, καθώς πολλά παρέχουν πρόσθετους τύπους.
 
-## Τύποι Framework
+## Τύποι Framework {#framework-types}
 
 Ανάλογα με το framework που χρησιμοποιείτε, θα χρειαστεί να προσθέσετε τους τύπους για αυτό το framework στην ιδιότητα types του `tsconfig.json` σας, καθώς και να εγκαταστήσετε τους ορισμούς τύπων του. Αυτό είναι ιδιαίτερα σημαντικό αν θέλετε να έχετε υποστήριξη τύπων για την ενσωματωμένη βιβλιοθήκη assertion [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
 
@@ -129,7 +129,7 @@ export const config: WebdriverIO.Config = {
 </TabItem>
 </Tabs>
 
-## Services
+## Services {#services}
 
 Αν χρησιμοποιείτε services που προσθέτουν εντολές στο εύρος του browser, πρέπει επίσης να τα συμπεριλάβετε στο `tsconfig.json` σας. Για παράδειγμα, αν χρησιμοποιείτε το `@wdio/lighthouse-service`, βεβαιωθείτε ότι το προσθέτετε και αυτό στα `types`, π.χ.:
 
@@ -148,7 +148,7 @@ export const config: WebdriverIO.Config = {
 
 Η προσθήκη services και reporters στη διαμόρφωση TypeScript σας ενισχύει επίσης την ασφάλεια τύπων του αρχείου διαμόρφωσης WebdriverIO σας.
 
-## Ορισμοί τύπων
+## Ορισμοί τύπων {#type-definitions}
 
 Κατά την εκτέλεση εντολών WebdriverIO, όλες οι ιδιότητες συνήθως έχουν τύπους, ώστε να μη χρειάζεται να ασχοληθείτε με την εισαγωγή πρόσθετων τύπων. Ωστόσο, υπάρχουν περιπτώσεις όπου θέλετε να ορίσετε μεταβλητές εκ των προτέρων. Για να διασφαλίσετε ότι αυτές είναι ασφαλείς ως προς τους τύπους, μπορείτε να χρησιμοποιήσετε όλους τους τύπους που ορίζονται στο πακέτο [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). Για παράδειγμα, αν θέλετε να ορίσετε την απομακρυσμένη επιλογή για το `webdriverio`, μπορείτε να κάνετε:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## Συμβουλές και υποδείξεις
+## Συμβουλές και υποδείξεις {#tips-and-hints}
 
-### Μεταγλώττιση & Lint
+### Μεταγλώττιση & Lint {#compile--lint}
 
 Για να είστε εντελώς ασφαλείς, μπορείτε να εξετάσετε το ενδεχόμενο να ακολουθήσετε τις βέλτιστες πρακτικές: μεταγλωττίστε τον κώδικά σας με τον μεταγλωττιστή TypeScript (εκτελέστε `tsc` ή `npx tsc`) και έχετε το [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) να εκτελείται σε [pre-commit hook](https://github.com/typicode/husky).

@@ -12,7 +12,7 @@ Pamiętaj, że użycie komendy `mock` wymaga wsparcia dla WebDriver Bidi. Zazwyc
 
 :::
 
-## Tworzenie mocka
+## Tworzenie mocka {#creating-a-mock}
 
 Zanim zmodyfikujesz jakiekolwiek odpowiedzi, musisz najpierw zdefiniować mock. Mock jest opisany przez url zasobu i może być filtrowany według [metody żądania](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) lub [nagłówków](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Zasób jest dopasowywany za pomocą [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), gdzie `*` dopasowuje dowolny ciąg znaków. Url bez protokołu jest dopasowywany wyłącznie do ścieżki żądania, więc `*/users/list` dopasowuje tę ścieżkę w dowolnym originie:
 
@@ -51,11 +51,11 @@ W testach komponentów używaj stałego protokołu i nazwy hosta, aby ruch runne
 
 :::
 
-## Określanie niestandardowych odpowiedzi
+## Określanie niestandardowych odpowiedzi {#specifying-custom-responses}
 
 Po zdefiniowaniu mocka możesz określić dla niego niestandardowe odpowiedzi. Mogą to być obiekt, aby odpowiedzieć JSON-em, plik lokalny, aby odpowiedzieć niestandardowym fixture, lub zasób sieciowy, aby zastąpić odpowiedź zasobem z internetu.
 
-### Mockowanie żądań API
+### Mockowanie żądań API {#mocking-api-requests}
 
 Aby zamockować żądania API, w których oczekujesz odpowiedzi JSON, wystarczy wywołać `respond` na obiekcie mocka z dowolnym obiektem, który chcesz zwrócić, np.:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### Mockowanie zasobów tekstowych
+### Mockowanie zasobów tekstowych {#mocking-text-resources}
 
 Jeśli chcesz zmodyfikować zasoby tekstowe, takie jak pliki JavaScript, CSS lub inne zasoby tekstowe, możesz po prostu przekazać ścieżkę do pliku, a WebdriverIO zastąpi nim oryginalny zasób, np.:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### Przekierowywanie zasobów sieciowych
+### Przekierowywanie zasobów sieciowych {#redirect-web-resources}
 
 Możesz też po prostu zastąpić zasób sieciowy innym zasobem sieciowym, jeśli żądana odpowiedź jest już hostowana w sieci. Działa to zarówno z pojedynczymi zasobami strony, jak i z samą stroną internetową, np.:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // zwraca "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### Dynamiczne odpowiedzi
+### Dynamiczne odpowiedzi {#dynamic-responses}
 
 Jeśli odpowiedź mocka zależy od odpowiedzi oryginalnego zasobu, możesz również dynamicznie modyfikować zasób, przekazując funkcję, która otrzymuje oryginalną odpowiedź jako parametr i ustawia mock na podstawie zwróconej wartości, np.:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## Przerywanie mocków
+## Przerywanie mocków {#aborting-mocks}
 
 Zamiast zwracać niestandardową odpowiedź, możesz też po prostu przerwać żądanie jednym z następujących błędów HTTP:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## Szpiedzy
+## Szpiedzy {#spies}
 
 Każdy mock jest automatycznie szpiegiem, który zlicza liczbę żądań wysłanych przez przeglądarkę do danego zasobu. Jeśli nie zastosujesz do mocka niestandardowej odpowiedzi ani powodu przerwania, będzie on kontynuował z domyślną odpowiedzią, którą normalnie byś otrzymał. Pozwala to sprawdzić, ile razy przeglądarka wysłała żądanie, np. do określonego endpointu API.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 Jeśli musisz poczekać, aż pasujące żądanie otrzyma odpowiedź, użyj `mock.waitForResponse(options)`. Zobacz dokumentację API: [waitForResponse](/docs/api/mock/waitForResponse).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 W przeglądarce [multi-remote](/docs/multiremote) `mock()` zwraca `MultiRemoteMock` zamiast pojedynczego `Mock`. Metody takie jak `respond()` i `restore()` są wykonywane na każdej instancji. `waitForResponse()` czeka, aż każda instancja otrzyma pasującą odpowiedź. Przechwycone żądania pozostają w mocku danej przeglądarki:
 

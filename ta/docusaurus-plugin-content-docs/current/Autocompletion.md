@@ -4,7 +4,7 @@ title: தானியங்கு நிறைவு
 description: "IntelliJ, WebStorm மற்றும் Visual Studio Code இல் WebdriverIO கட்டளைகளுக்கான தானியங்கு நிறைவு மற்றும் இன்லைன் API ஆவணங்களைப் பெறுங்கள்."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 IDEA மற்றும் WebStorm இல் தானியங்கு நிறைவு எந்த அமைப்பும் இல்லாமல் நேரடியாகச் செயல்படுகிறது.
 
@@ -20,7 +20,7 @@ IDEA மற்றும் WebStorm இல் தானியங்கு நி
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Code இல் பொதுவாக வகை ஆதரவு தானாகவே ஒருங்கிணைக்கப்பட்டிருக்கும், எனவே எந்த நடவடிக்கையும் தேவையில்லை.
 

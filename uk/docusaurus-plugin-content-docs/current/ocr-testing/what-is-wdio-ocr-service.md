@@ -14,7 +14,7 @@ description: "Знаходьте елементи у вебзастосунка�
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Як це працює
+### Як це працює {#how-does-it-work}
 
 Цей сервіс:
 

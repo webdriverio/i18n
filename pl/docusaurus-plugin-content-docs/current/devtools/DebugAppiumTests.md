@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Nieudany test Appium zwraca błąd, taki jak `NoSuchElementError` albo przekroczony czas oczekiwania, ale nie pokazuje, co było na ekranie ani jakie elementy się na nim znajdowały w tym momencie. [WebdriverIO DevTools](/docs/devtools) nagrywa przebieg testu Appium krok po kroku: każde polecenie z jego argumentami i wynikiem, a po każdym poleceniu, które może zmienić ekran (dotknięcie, wpisywanie tekstu, przesunięcie), zrzut ekranu oraz – w aplikacji natywnej – drzewo elementów, jakie aplikacja miała w tym momencie. Nagranie odtwarzasz po zakończeniu przebiegu, dzięki czemu możesz zobaczyć, dlaczego test się nie powiódł, bez ponownego uruchamiania go. Działa to z WebdriverIO, Selenium (JavaScript), Nightwatch oraz Pythonem z klientem Appium, na Androidzie i iOS, dla aplikacji natywnych, hybrydowych i przeglądarek mobilnych. Działa na Twoim komputerze i w Twoim CI, a nagranie jest plikiem, który możesz zachować.
 
-## Co zawiera nagranie
+## Co zawiera nagranie {#what-a-recording-contains}
 
 | Sesja | Każdy krok zawiera |
 | --- | --- |
@@ -19,7 +19,7 @@ Nieudany test Appium zwraca błąd, taki jak `NoSuchElementError` albo przekrocz
 
 Aplikacja natywna nie ma DOM ani konsoli, a Appium nie udostępnia zdarzeń sieciowych. Aby wyświetlić żądania natywnej aplikacji na Androida, dodaj wtyczkę appium-interceptor zgodnie z opisem w sekcji [Sieć aplikacji natywnej](/docs/devtools/mobile#native-app-network). Na stronie [Testowanie mobilne](/docs/devtools/mobile) znajdziesz pełną listę tego, co przechwytuje każdy adapter.
 
-## Konfiguracja DevTools
+## Konfiguracja DevTools {#set-up-devtools}
 
 Poniższa konfiguracja nagrywa w **trybie śledzenia** (trace mode): zapisuje jeden odtwarzalny ślad na test i zachowuje tylko testy, które się nie powiodły (Nightwatch zapisuje jeden ślad na sesję i zachowuje wszystkie). To w trybie śledzenia kroki natywne otrzymują swoje drzewo elementów. Uruchom Appium tak jak zwykle; przykłady zakładają, że nasłuchuje on na `127.0.0.1:4723`.
 
@@ -169,7 +169,7 @@ Opcje śledzenia podaje się w wierszu poleceń w następnej sekcji. Adapter wym
 
 Dla iOS użyj `'appium:automationName': 'XCUITest'` oraz pliku `.app` lub bundle id swojej aplikacji. Konfiguracja urządzenia, wersje driverów oraz Appium 3 lub 4 zostały omówione w sekcji [Wymagania wstępne](/docs/devtools/mobile#prerequisites).
 
-## Odtwarzanie nieudanego testu Appium krok po kroku
+## Odtwarzanie nieudanego testu Appium krok po kroku {#replay-a-failed-appium-test-step-by-step}
 
 Uruchom test, który się nie powodzi:
 
@@ -258,7 +258,7 @@ Selektor, który kończy się błędem „element not found”, podczas gdy zrzu
 
 Aby otworzyć ślad bez instalowania czegokolwiek, upuść folder na [trace.webdriver.io](https://trace.webdriver.io); plik jest odczytywany w karcie przeglądarki i nigdzie nie jest przesyłany.
 
-## Odtwarzanie testu, który nie powodzi się tylko w CI
+## Odtwarzanie testu, który nie powodzi się tylko w CI {#replay-a-test-that-fails-only-in-ci}
 
 Ta sama konfiguracja działa w CI, gdzie nie można otworzyć żadnego okna. Prześlij foldery `test-results/` jako artefakt kompilacji i otwórz je jak powyżej; przy `retain-on-failure` udany przebieg nie pozostawia niczego do przesłania. W GitHub Actions:
 
@@ -276,7 +276,7 @@ Ta sama konfiguracja działa w CI, gdzie nie można otworzyć żadnego okna. Prz
 
 Zanim udostępnisz ślad, dodaj [sekrety](/docs/devtools/dashboard#secret-redaction) dla haseł, tokenów API i innych poufnych wartości.
 
-## Debugowanie niestabilnego testu Appium
+## Debugowanie niestabilnego testu Appium {#debug-a-flaky-appium-test}
 
 Niestabilny test nie powodzi się w jednym przebiegu, a w następnym przechodzi – często dlatego, że element nie pojawił się jeszcze na ekranie, animacja wciąż trwała albo klawiatura zasłoniła cel. Zachowaj nieudaną próbę obok udanej i porównaj ich kroki.
 
@@ -288,15 +288,15 @@ W WebdriverIO lub Selenium z Mocha ponawiaj nieudane testy raz i zmień polityk�
 
 Każda próba zapisuje własny folder, a ponowienie ma przyrostek `-retry1`. Otwórz oba i znajdź pierwszy krok, w którym zrzuty ekranu lub drzewo elementów się różnią. Adaptery Python i Nightwatch nie wiedzą, którą próbę nagrywają, więc w przebiegach, w których szukasz niestabilności, zachowuj każdy ślad: `--devtools-trace-policy on` w pytest. Powyższa konfiguracja Nightwatch już zachowuje każdy ślad.
 
-## Obserwowanie przebiegu na żywo
+## Obserwowanie przebiegu na żywo {#watch-a-run-live}
 
 Pomiń `mode: 'trace'` (lub opcje `--devtools-trace-*` w pytest, przekazując zamiast nich `--devtools`), aby otworzyć panel DevTools podczas wykonywania testu. Pokazuje on każde polecenie i jego zrzut ekranu na bieżąco. Drzewo elementów dla poszczególnych kroków jest nagrywane tylko w trybie śledzenia.
 
-## Przekazanie błędu agentowi programistycznemu
+## Przekazanie błędu agentowi programistycznemu {#hand-a-failure-to-a-coding-agent}
 
 Każdy ślad zawiera `transcript.md` – podsumowanie w formacie Markdown poleceń testu wraz z ich selektorami, wartościami i błędami. Wskaż agentowi ślad nieudanego testu i poproś go, aby najpierw przeczytał `transcript.md`, albo kliknij **Copy** w zakładce **Transcript** odtwarzacza. Pozostałą część tej konfiguracji opisuje strona [Agenci AI](/docs/ai-agents).
 
-## Następne kroki
+## Następne kroki {#next-steps}
 
 - [Testowanie mobilne](/docs/devtools/mobile): co przechwytuje każdy adapter na Androidzie i iOS, sieć aplikacji natywnej oraz gotowe do uruchomienia przykłady mobilne.
 - [Tryb śledzenia](/docs/devtools/wdio/trace-mode): wszystkie opcje śledzenia, w tym szczegółowość i zachowywanie śladów.

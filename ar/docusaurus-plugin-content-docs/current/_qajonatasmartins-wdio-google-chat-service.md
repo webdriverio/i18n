@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/qajonatasmartins/wdio-google-chat-service/ed
 
 مكتبة Webdriverio لإرسال نتائج الاختبار كإشعار/رسالة إلى مساحات دردشة جوجل.
 
-## التثبيت
+## التثبيت {#installation}
 
 `npm install wdio-google-chat-service --save-dev`
 
@@ -17,7 +17,7 @@ custom_edit_url: https://github.com/qajonatasmartins/wdio-google-chat-service/ed
 
 `yarn add wdio-google-chat-service`
 
-## الإعدادات
+## الإعدادات {#settings}
 
 أولاً، قم باستيراد الخدمة إلى ملف تكوين wdio `wdio.conf.js`
 
@@ -38,7 +38,7 @@ services: [[GoogleChatService, {
 ],
 ```
 
-## الحصول على webhook دردشة جوجل
+## الحصول على webhook دردشة جوجل {#getting-google-chat-webhook}
 
 ملاحظة: دردشة جوجل توفر webhook للحسابات التجارية فقط. إذا كنت تستخدم حسابًا شخصيًا فقد لا يكون لديك خيار webhook.
 
@@ -48,12 +48,12 @@ services: [[GoogleChatService, {
 4. أضف واحدًا أو انسخ رابط webhook المعروض.
 5. الصق رابط webhook في الخدمة داخل الخيار 'webhookUrl' كما في المثال أعلاه.
 
-## الميزات
+## الميزات {#features}
 
 - دعم لمشغل mocha
 - تفاصيل الأخطاء
 - إرسال إشعار فقط في حالة فشل الاختبار
 
-## النتائج
+## النتائج {#results}
 
 ![نجاح وفشل الاختبار](https://github.com/qajonatasmartins/wdio-google-chat-service/blob/main/./img/testPassAndFail.png)

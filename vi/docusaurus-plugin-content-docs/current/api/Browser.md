@@ -9,7 +9,7 @@ __Kế thừa:__ [EventEmitter](https://nodejs.org/api/events.html#class-eventem
 
 Session được khởi tạo bởi test runner. Việc kết thúc session cũng vậy, cũng được thực hiện bởi tiến trình test runner.
 
-## Thuộc tính
+## Thuộc tính {#properties}
 
 Một đối tượng browser có các thuộc tính sau:
 
@@ -34,7 +34,7 @@ Một đối tượng browser có các thuộc tính sau:
 | `mobileContext` | `string`  | Cung cấp context **hiện tại** mà driver đang ở, ví dụ `NATIVE_APP`, `WEBVIEW_<packageName>` cho Android hoặc `WEBVIEW_<pid>` cho iOS. Nó sẽ giúp tiết kiệm một lệnh WebDriver bổ sung tới `driver.getContext()`. Xem thêm tại [Cờ di động](#mobile-flags). |
 
 
-## Phương thức
+## Phương thức {#methods}
 
 Dựa trên backend tự động hóa được sử dụng cho session của bạn, WebdriverIO xác định những [Lệnh Protocol](/docs/api/protocols) nào sẽ được gắn vào [đối tượng browser](/docs/api/browser). Ví dụ, nếu bạn chạy một session tự động trong Chrome, bạn sẽ có quyền truy cập vào các lệnh dành riêng cho Chromium như [`elementHover`](/docs/api/chromium#elementhover) nhưng không có bất kỳ [lệnh Appium](/docs/api/appium) nào. Các lệnh này được gắn vào mọi session được điều khiển bởi Appium, xem [Cờ Appium](#appium-flag).
 
@@ -48,9 +48,9 @@ Ngoài ra, các lệnh sau cũng có sẵn:
 | `overwriteCommand` | - `commandName` (Kiểu: `String`)<br />- `fn` (Kiểu: `Function`)<br />- `attachToElement` (Kiểu: `boolean`) | Cho phép ghi đè bất kỳ lệnh browser nào bằng chức năng tùy chỉnh. Hãy sử dụng cẩn thận vì nó có thể gây nhầm lẫn cho người dùng framework. Đọc thêm trong hướng dẫn [Lệnh tùy chỉnh](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Kiểu: `String`)<br />- `fn` (Kiểu: `Function`) | Cho phép định nghĩa một chiến lược selector tùy chỉnh, đọc thêm trong hướng dẫn [Selectors](/docs/selectors#custom-selector-strategies). |
 
-## Ghi chú
+## Ghi chú {#remarks}
 
-### Cờ di động
+### Cờ di động {#mobile-flags}
 
 Nếu bạn cần điều chỉnh bài kiểm thử dựa trên việc session của bạn có chạy trên thiết bị di động hay không, bạn có thể truy cập các cờ di động để kiểm tra.
 
@@ -116,7 +116,7 @@ describe('my test', () => {
 })
 ```
 
-### Cờ Appium
+### Cờ Appium {#appium-flag}
 
 Cờ `isAppium` có giá trị `true` cho mọi session được điều khiển bởi Appium. Điều này bao gồm tất cả các session di động, cũng như các session của Appium driver không tự động hóa thiết bị di động và có `isMobile` là `false`, ví dụ như Appium driver `safari`, `gecko` hoặc `chromium`:
 
@@ -145,13 +145,13 @@ if (driver.isAppium) {
 }
 ```
 
-### Sự kiện
+### Sự kiện {#events}
 Đối tượng browser là một EventEmitter và một số sự kiện được phát ra cho các trường hợp sử dụng của bạn.
 
 Dưới đây là danh sách các sự kiện. Lưu ý rằng đây chưa phải là danh sách đầy đủ các sự kiện có sẵn.
 Hãy thoải mái đóng góp để cập nhật tài liệu bằng cách thêm mô tả về các sự kiện khác tại đây.
 
-#### `command`
+#### `command` {#command}
 
 Sự kiện này được phát ra bất cứ khi nào WebdriverIO gửi một lệnh WebDriver Classic. Nó chứa các thông tin sau:
 
@@ -160,13 +160,13 @@ Sự kiện này được phát ra bất cứ khi nào WebdriverIO gửi một l
 - `endpoint`: endpoint của lệnh, ví dụ `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: payload của lệnh, ví dụ `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 Sự kiện này được phát ra bất cứ khi nào WebdriverIO nhận được kết quả của một lệnh WebDriver Classic. Nó chứa các thông tin giống như sự kiện `command` cùng với thông tin bổ sung sau:
 
 - `result`: kết quả của lệnh
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 Sự kiện này được phát ra bất cứ khi nào WebdriverIO gửi một lệnh WebDriver Bidi tới browser driver. Nó chứa thông tin về:
 
@@ -174,7 +174,7 @@ Sự kiện này được phát ra bất cứ khi nào WebdriverIO gửi một l
 - `params`: tham số lệnh liên quan (xem [API](/docs/api/webdriverBidi))
 - `id`: id của lệnh, giống với id trong sự kiện `bidiResult` của lệnh này
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 Trong trường hợp lệnh được thực thi thành công, payload của sự kiện sẽ là:
 
@@ -190,7 +190,7 @@ Trong trường hợp lệnh gặp lỗi, payload của sự kiện sẽ là:
 - `message`: chi tiết về lỗi
 - `stacktrace`: một stack trace
 
-#### `request.start`
+#### `request.start` {#requeststart}
 Sự kiện này được kích hoạt trước khi một yêu cầu WebDriver được gửi tới driver. Nó chứa thông tin về yêu cầu và payload của nó.
 
 ```ts
@@ -199,7 +199,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 Sự kiện này được kích hoạt khi yêu cầu tới driver nhận được phản hồi. Đối tượng sự kiện chứa nội dung phản hồi dưới dạng kết quả hoặc một lỗi nếu lệnh WebDriver thất bại.
 
 ```ts
@@ -208,7 +208,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 Sự kiện retry có thể thông báo cho bạn khi WebdriverIO cố gắng thử lại việc chạy lệnh, ví dụ do sự cố mạng. Nó chứa thông tin về lỗi gây ra việc thử lại và số lần thử lại đã được thực hiện.
 
 ```ts
@@ -217,7 +217,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 Đây là một sự kiện để đo lường các thao tác ở cấp độ WebDriver. Bất cứ khi nào WebdriverIO gửi một yêu cầu tới backend WebDriver, sự kiện này sẽ được phát ra cùng với một số thông tin hữu ích:
 
 - `durationMillisecond`: Khoảng thời gian của yêu cầu tính bằng mili giây.
@@ -237,6 +237,6 @@ Object {
 },
 ```
 
-### Lệnh tùy chỉnh
+### Lệnh tùy chỉnh {#custom-commands}
 
 Bạn có thể thiết lập các lệnh tùy chỉnh trên phạm vi browser để trừu tượng hóa các quy trình làm việc thường được sử dụng. Hãy xem hướng dẫn của chúng tôi về [Lệnh tùy chỉnh](/docs/customcommands#adding-custom-commands) để biết thêm thông tin.

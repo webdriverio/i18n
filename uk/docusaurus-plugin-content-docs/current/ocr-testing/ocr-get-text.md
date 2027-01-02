@@ -6,7 +6,7 @@ description: "Зчитуйте текст, що відображається н�
 
 Отримати текст на зображенні.
 
-### Використання
+### Використання {#usage}
 
 ```js
 const result = await browser.ocrGetText();
@@ -14,15 +14,15 @@ const result = await browser.ocrGetText();
 console.log("result = ", JSON.stringify(result, null, 2));
 ```
 
-## Вихідні дані
+## Вихідні дані {#output}
 
-### Результат
+### Результат {#result}
 
 ```logs
 result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube"
 ```
 
-### Логи
+### Логи {#logs}
 
 ```log
 [0-0] 2024-05-25T17:38:25.970Z INFO webdriver: COMMAND ocrGetText()
@@ -30,29 +30,29 @@ result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G a
 [0-0] 2024-05-25T17:38:26.738Z INFO webdriver: RESULT VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube
 ```
 
-## Опції
+## Опції {#options}
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 Чим вищий контраст, тим темніше зображення, і навпаки. Це може допомогти знайти текст на зображенні. Приймає значення від `-1` до `1`.
 
 </Option>
-#### Приклад
+#### Приклад {#example}
 
 ```js
 await browser.ocrGetText({ contrast: 0.5 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 Це область пошуку на екрані, в якій OCR має шукати текст. Це може бути елемент або прямокутник, що містить `x`, `y`, `width` і `height`
 
 </Option>
-#### Приклад
+#### Приклад {#example-1}
 
 ```js
 await browser.ocrGetText({ haystack: $("elementSelector") });
@@ -71,14 +71,14 @@ await browser.ocrGetText({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Мова, яку розпізнаватиме Tesseract. Більше інформації можна знайти [тут](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), а підтримувані мови — [тут](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-#### Приклад
+#### Приклад {#example-2}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";

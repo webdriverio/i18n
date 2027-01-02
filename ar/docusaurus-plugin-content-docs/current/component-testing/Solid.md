@@ -6,7 +6,7 @@ description: "إعداد مشغّل المتصفح في WebdriverIO لمشروع
 
 [SolidJS](https://www.solidjs.com/) هو إطار عمل لبناء واجهات المستخدم بتفاعلية بسيطة وعالية الأداء. يمكنك اختبار مكونات SolidJS مباشرةً في متصفح حقيقي باستخدام WebdriverIO و[مشغّل المتصفح](/docs/runner#browser-runner) الخاص به.
 
-## الإعداد
+## الإعداد {#setup}
 
 لإعداد WebdriverIO داخل مشروع SolidJS الخاص بك، اتبع [التعليمات](/docs/component-testing#set-up) الموجودة في وثائق اختبار المكونات لدينا. تأكد من تحديد `solid` كإعداد مسبق (preset) ضمن خيارات المشغّل، على سبيل المثال:
 
@@ -39,7 +39,7 @@ npm install --save-dev vite-plugin-solid
 npx wdio run ./wdio.conf.js
 ```
 
-## كتابة الاختبارات
+## كتابة الاختبارات {#writing-tests}
 
 لنفترض أن لديك مكوّن SolidJS التالي:
 

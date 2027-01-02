@@ -14,7 +14,7 @@ description: "スナップショットテストとインラインスナップシ
 
 :::
 
-## スナップショットの使用
+## スナップショットの使用 {#use-snapshots}
 値のスナップショットを取得するには、[`expect()`](/docs/api/expect-webdriverio) APIの`toMatchSnapshot()`を使用できます：
 
 ```ts
@@ -44,7 +44,7 @@ npx wdio run wdio.conf.js -s
 
 __注意：__ 複数のブラウザで並列にテストを実行する場合、作成されて比較されるスナップショットは1つだけです。ケイパビリティごとに個別のスナップショットが必要な場合は、[issueを作成](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E)して、ユースケースをお知らせください。
 
-## インラインスナップショット
+## インラインスナップショット {#inline-snapshots}
 
 同様に、`toMatchInlineSnapshot()`を使用して、スナップショットをテストファイル内にインラインで保存することができます。
 
@@ -81,7 +81,7 @@ it('can take inline DOM snapshots', () => {
 
 これにより、異なるファイル間を移動することなく、期待される出力を直接確認することができます。
 
-## ビジュアルスナップショット
+## ビジュアルスナップショット {#visual-snapshots}
 
 要素のDOMスナップショットを取得することは、特にDOM構造が大きすぎる場合や動的な要素プロパティを含む場合には、最良の方法ではないかもしれません。このような場合は、要素のビジュアルスナップショットを利用することをお勧めします。
 

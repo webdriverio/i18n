@@ -11,7 +11,7 @@ DevTools 在实时模式和[追踪模式](/docs/devtools/wdio/trace-mode)下都�
 
 要查明 Appium 测试失败的原因，请参阅[调试 Appium 测试](/docs/devtools/debug-appium-tests)。本页是关于捕获内容以及如何运行示例的参考文档。
 
-## 三种会话
+## 三种会话 {#three-kinds-of-session}
 
 | 会话 | 是否有文档 | 捕获内容 |
 |---|---|---|
@@ -21,13 +21,13 @@ DevTools 在实时模式和[追踪模式](/docs/devtools/wdio/trace-mode)下都�
 
 判断依据是 **capabilities 中的浏览器名称**，而不是设备：移动浏览器会声明浏览器名称，原生应用则不会。也不一定需要设备：Mac2、WinAppDriver 或 tvOS 会话同样没有文档，并以相同方式处理。
 
-## 混合应用与当前上下文
+## 混合应用与当前上下文 {#hybrid-apps-and-the-active-context}
 
 混合应用是仅凭 capabilities 无法判断的情况，因为答案会在运行过程中变化。Appium 报告的上下文要么是 `NATIVE_APP`，要么是某个 webview 上下文，而**任何不是 `NATIVE_APP` 的上下文都被视为 webview**——`WEBVIEW_` 前缀只是一种约定，如果某个驱动以不同方式命名其 webview，否则就会跳过它的 DOM 捕获。
 
 跟踪上下文不会产生额外的往返请求：切换上下文的命令在其参数中携带了目标上下文，而失败的切换会被忽略。
 
-## 适配器支持
+## 适配器支持 {#adapter-support}
 
 四个适配器都能检测原生会话并在其上跳过页面侧捕获。它们仅在混合应用上有所不同：
 
@@ -58,7 +58,7 @@ DevTools 在实时模式和[追踪模式](/docs/devtools/wdio/trace-mode)下都�
 
 **设备本身**无需适配器支持：它由共享的追踪导出器在写入归档时根据会话的 capabilities 推导得出；对于适配器未发送设备信息的实时会话，则由仪表板推导。因此每个适配器都能获得设备外框。
 
-## 在仪表板中
+## 在仪表板中 {#in-the-dashboard}
 
 手机捕获会以设备外框呈现：一个全高的设备列，旁边是操作列表和停靠面板，在实时模式和[追踪播放器](/docs/devtools/trace-player)中**均是如此**。追踪中的 `context-options` 记录了平台、型号和操作系统版本，打开时会读回这些信息，使播放器无需猜测即可标注画面。
 
@@ -135,7 +135,7 @@ options.set_capability("appium:intercept", True)
 
 这仅适用于原生会话；移动浏览器会话已经通过页面捕获其网络。该插件支持 Android。对于 HTTPS 流量，应用必须信任插件安装在设备上的证书，而发布版本通常不会信任（参见 Android 的网络安全配置）。
 
-## 移动端追踪不包含的内容
+## 移动端追踪不包含的内容 {#what-a-mobile-trace-does-not-contain}
 
 每个操作的快照是在命令钩子内部发出的，而 Appium 会将探针排在它所观察的命令之后串行执行。因此，在会话存在可探测文档的情况下，该快照会被跳过。
 
@@ -143,7 +143,7 @@ options.set_capability("appium:intercept", True)
 
 这些缺失是设计使然。它们并非捕获失败，也是调试混合应用追踪之前最需要了解的事项。
 
-## 运行示例
+## 运行示例 {#running-an-example}
 
 仓库中为每个适配器提供了一个移动端示例，四个示例执行相同的流程，因此两个仪表板之间的差异反映的是适配器的差异，而不是测试的差异。
 
@@ -182,7 +182,7 @@ pnpm demo:python:mobile
 
 `DEVTOOLS_MODE=trace` 会将其中任意一个切换到追踪模式，`DEVTOOLS_MOBILE=web` 会驱动设备自带的浏览器而不是应用——Android 上是 Chrome，iOS 上是 Safari——而 `APPIUM_APP` 可以将其指向一个真实应用。仓库中的 [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md) 是完整的设置指南。
 
-## iOS
+## iOS {#ios}
 
 ```sh
 DEVTOOLS_MOBILE_PLATFORM=ios pnpm demo:wdio:mobile

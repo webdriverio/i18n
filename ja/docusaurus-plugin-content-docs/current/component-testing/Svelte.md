@@ -6,7 +6,7 @@ description: "svelteプリセットを使用してSvelteプロジェクト向け
 
 [Svelte](https://svelte.dev/)は、ユーザーインターフェースを構築するための根本的に新しいアプローチです。ReactやVueのような従来のフレームワークが処理の大部分をブラウザ内で行うのに対し、Svelteはその処理をアプリのビルド時に実行されるコンパイルステップに移します。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Svelteコンポーネントを実際のブラウザで直接テストできます。
 
-## セットアップ
+## セットアップ {#setup}
 
 SvelteプロジェクトにWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`svelte`を選択してください。例：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
 npx wdio run ./wdio.conf.js
 ```
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 次のようなSvelteコンポーネントがあるとします：
 

@@ -6,9 +6,9 @@ description: "addCommand で独自のブラウザコマンドや要素コマン�
 
 `browser` インスタンスを独自のコマンドセットで拡張したい場合は、ブラウザメソッド `addCommand` を利用できます。コマンドはスペックと同じように非同期で記述できます。
 
-## パラメータ
+## パラメータ {#parameters}
 
-### コマンド名
+### コマンド名 {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "addCommand で独自のブラウザコマンドや要素コマン�
 
 </Option>
 
-### カスタム関数
+### カスタム関数 {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "addCommand で独自のブラウザコマンドや要素コマン�
 
 </Option>
 
-### オプション
+### オプション {#options}
 
 カスタムコマンドの動作を変更する設定オプションを持つオブジェクト
 
-#### 対象スコープ
+#### 対象スコープ {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "addCommand で独自のブラウザコマンドや要素コマン�
 
 </Option>
 
-#### implicitWait の無効化
+#### implicitWait の無効化 {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "addCommand で独自のブラウザコマンドや要素コマン�
 
 </Option>
 
-## 例
+## 例 {#examples}
 
 この例では、現在の URL とタイトルを1つの結果として返す新しいコマンドを追加する方法を示します。スコープ（`this`）は [`WebdriverIO.Browser`](/docs/api/browser) オブジェクトです。
 
@@ -131,7 +131,7 @@ await browser.user$('foo').user$('bar').click()
 
 カスタムロジックは [ページオブジェクト](pageobjects) で定義し、特定のページに紐付けることをお勧めします。
 
-### ブラウジングコンテキスト
+### ブラウジングコンテキスト {#browsing-contexts}
 
 WebDriver BiDi セッションでは、タブ、ウィンドウ、フレームはそれぞれ `WebdriverIO.BrowsingContext` です。`attachToBrowsingContext` を `true` に設定すると、それらすべてにコマンドを追加できます。スコープ（`this`）はコマンドが呼び出されたコンテキストであり、`this.browser` はそのコンテキストが属するブラウザです：
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 ブラウジングコンテキスト自体に対して `addCommand` や `overwriteCommand` を呼び出すとエラーがスローされます。コマンドはブラウザに登録してください。
 
-### マルチリモート
+### マルチリモート {#multi-remote}
 
 `addCommand` はマルチリモートでも同様に機能しますが、新しいコマンドは子インスタンスにも伝播されます。マルチリモートの `browser` とその子インスタンスでは `this` が異なるため、`this` オブジェクトを使用する際には注意が必要です。
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## 型定義の拡張
+## 型定義の拡張 {#extend-type-definitions}
 
 TypeScript を使えば、WebdriverIO のインターフェースを簡単に拡張できます。次のようにしてカスタムコマンドに型を追加します：
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## サードパーティライブラリの統合
+## サードパーティライブラリの統合 {#integrate-3rd-party-libraries}
 
 Promise をサポートする外部ライブラリ（例：データベース呼び出しを行うもの）を使用する場合、特定の API メソッドをカスタムコマンドでラップするのが、それらを統合する良い方法です。
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **注意：** カスタムコマンドの結果は、返した Promise の結果になります。
 
-## コマンドの上書き
+## コマンドの上書き {#overwriting-commands}
 
 `overwriteCommand` を使って、ネイティブコマンドを上書きすることもできます。
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 全体的なアプローチは `addCommand` と似ていますが、唯一の違いは、コマンド関数の最初の引数が上書きしようとしている元の関数であることです。以下の例を参照してください。
 
-### ブラウザコマンドの上書き
+### ブラウザコマンドの上書き {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### 要素コマンドの上書き
+### 要素コマンドの上書き {#overwriting-element-commands}
 
 要素レベルでのコマンドの上書きもほぼ同じです。`attachToElement` を `true` に設定します：
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### ブラウジングコンテキストコマンドの上書き
+### ブラウジングコンテキストコマンドの上書き {#overwriting-browsing-context-commands}
 
 `attachToBrowsingContext` を `true` に設定すると、すべてのタブ、ウィンドウ、フレームの組み込みコマンドまたはカスタムコマンドを上書きできます。元のコマンドは、それが呼び出されたコンテキストにバインドされます：
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## WebDriver コマンドの追加
+## WebDriver コマンドの追加 {#add-more-webdriver-commands}
 
 WebDriver プロトコルを使用していて、[`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) のどのプロトコル定義にも定義されていない追加コマンドをサポートするプラットフォームでテストを実行する場合は、`addCommand` インターフェースを通じてそれらを手動で追加できます。`webdriver` パッケージは、これらの新しいエンドポイントを他のコマンドと同じ方法で登録できるコマンドラッパーを提供しており、同じパラメータチェックとエラー処理が提供されます。この新しいエンドポイントを登録するには、コマンドラッパーをインポートし、次のようにして新しいコマンドを登録します：
 

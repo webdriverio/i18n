@@ -8,7 +8,7 @@ WebdriverIO utilizza Appium per eseguire test su emulatori mobili, simulatori e 
 
 Per la configurazione generale di Appium e le opzioni delle capability, consulta la [documentazione del servizio Appium](https://webdriver.io/docs/appium-service/).
 
-## Installazione delle dipendenze
+## Installazione delle dipendenze {#installing-dependencies}
 
 Per testare le applicazioni Flutter, installa il servizio Appium e il pacchetto Flutter finder:
 
@@ -16,11 +16,11 @@ Per testare le applicazioni Flutter, installa il servizio Appium e il pacchetto 
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### Installazione dell'Appium Flutter Driver
+### Installazione dell'Appium Flutter Driver {#installing-the-appium-flutter-driver}
 
 Puoi installare l'Appium Flutter Driver (`appium-flutter-driver`) in uno dei due modi seguenti:
 
-#### Opzione 1: come dipendenza di sviluppo (consigliato per CI/CD)
+#### Opzione 1: come dipendenza di sviluppo (consigliato per CI/CD) {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 Aggiungere il driver direttamente alle tue `devDependencies` garantisce che tutti i membri del team e le pipeline CI/CD abbiano il driver installato automaticamente, senza richiedere passaggi di configurazione aggiuntivi:
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### Opzione 2: tramite Appium CLI (configurazione locale)
+#### Opzione 2: tramite Appium CLI (configurazione locale) {#option-2-via-appium-cli-local-setup}
 
 In alternativa, puoi installare il driver localmente nel tuo ambiente Appium utilizzando l'Appium CLI:
 
@@ -41,7 +41,7 @@ In alternativa, puoi installare il driver localmente nel tuo ambiente Appium uti
 npx appium driver install flutter
 ```
 
-### Panoramica dei pacchetti
+### Panoramica dei pacchetti {#package-overview}
 
 Questi pacchetti forniscono:
 - **`@wdio/appium-service` & `appium`**: avvia e gestisce il server Appium durante l'esecuzione dei test.

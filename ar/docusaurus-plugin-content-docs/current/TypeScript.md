@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 سيكتشف WebdriverIO تلقائيًا ما إذا كانت هذه التبعيات مثبتة وسيقوم بتصريف ملف الإعدادات والاختبارات نيابةً عنك. تأكد من وجود ملف `tsconfig.json` في نفس المجلد الذي يوجد فيه ملف إعدادات WDIO.
 
-#### ملف TSConfig مخصص
+#### ملف TSConfig مخصص {#custom-tsconfig}
 
 إذا كنت بحاجة إلى تعيين مسار مختلف لملف `tsconfig.json`، فيرجى تعيين متغير البيئة TSCONFIG_PATH بالمسار الذي تريده، أو استخدام [إعداد tsConfigPath](/docs/configurationfile) في ملف إعدادات wdio.
 
 بدلًا من ذلك، يمكنك استخدام [متغير البيئة](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) الخاص بـ `tsx`.
 
-#### شروط التصدير المخصصة
+#### شروط التصدير المخصصة {#custom-export-conditions}
 
 إذا كانت إحدى الحزم تستخدم شرطًا مخصصًا في `exports` أو `imports` ضمن ملف `package.json` الخاص بها، على سبيل المثال مستودع أحادي (monorepo) يستخدم شرط `development` لتحميل مصدر TypeScript بدلًا من JavaScript المُنشأ، فستحتاج إلى تفعيل هذا الشرط في Node.js عند تشغيل WebdriverIO. لا يكفي تعيين `compilerOptions.customConditions` في ملف `tsconfig.json`: فهو يقتصر على إعداد تحليل الأنواع في TypeScript، و[`tsx` لا يأخذه في الاعتبار](https://github.com/privatenumber/tsx/issues/574) وقت التشغيل.
 
@@ -47,11 +47,11 @@ export const config: WebdriverIO.Config = {
 
 راجع توثيق Node.js حول [تحليل شروط المستخدم](https://nodejs.org/api/packages.html#resolving-user-conditions) لمعرفة كيفية اختيار الشروط لصادرات الحزم.
 
-#### التحقق من الأنواع
+#### التحقق من الأنواع {#type-checking}
 
 لاحظ أن `tsx` لا يدعم التحقق من الأنواع - إذا كنت ترغب في التحقق من أنواعك، فستحتاج إلى القيام بذلك في خطوة منفصلة باستخدام `tsc`.
 
-## إعداد إطار العمل
+## إعداد إطار العمل {#framework-setup}
 
 يحتاج ملف `tsconfig.json` الخاص بك إلى ما يلي:
 
@@ -66,7 +66,7 @@ export const config: WebdriverIO.Config = {
 يرجى تجنب استيراد `webdriverio` أو `@wdio/sync` بشكل صريح.
 تكون أنواع `WebdriverIO` و`WebDriver` متاحة من أي مكان بمجرد إضافتها إلى `types` في ملف `tsconfig.json`. إذا كنت تستخدم خدمات أو إضافات WebdriverIO إضافية أو حزمة الأتمتة `devtools`، فيرجى إضافتها أيضًا إلى قائمة `types` لأن العديد منها يوفر تعريفات أنواع إضافية.
 
-## أنواع أطر العمل
+## أنواع أطر العمل {#framework-types}
 
 بحسب إطار العمل الذي تستخدمه، ستحتاج إلى إضافة أنواع ذلك الإطار إلى خاصية types في ملف `tsconfig.json`، بالإضافة إلى تثبيت تعريفات الأنواع الخاصة به. وهذا مهم بشكل خاص إذا كنت ترغب في الحصول على دعم الأنواع لمكتبة التأكيدات المدمجة [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
 
@@ -129,7 +129,7 @@ export const config: WebdriverIO.Config = {
 </TabItem>
 </Tabs>
 
-## الخدمات
+## الخدمات {#services}
 
 إذا كنت تستخدم خدمات تضيف أوامر إلى نطاق المتصفح، فستحتاج أيضًا إلى تضمينها في ملف `tsconfig.json`. على سبيل المثال، إذا كنت تستخدم `@wdio/lighthouse-service`، فتأكد من إضافتها إلى `types` أيضًا، مثل:
 
@@ -148,7 +148,7 @@ export const config: WebdriverIO.Config = {
 
 تؤدي إضافة الخدمات والمُبلِّغات (reporters) إلى إعدادات TypeScript أيضًا إلى تعزيز أمان الأنواع في ملف إعدادات WebdriverIO الخاص بك.
 
-## تعريفات الأنواع
+## تعريفات الأنواع {#type-definitions}
 
 عند تشغيل أوامر WebdriverIO، تكون جميع الخصائص عادةً محددة الأنواع بحيث لا تضطر إلى التعامل مع استيراد أنواع إضافية. ومع ذلك، هناك حالات تريد فيها تعريف المتغيرات مسبقًا. لضمان أن تكون هذه المتغيرات آمنة الأنواع، يمكنك استخدام جميع الأنواع المعرّفة في حزمة [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). على سبيل المثال، إذا كنت ترغب في تعريف خيار الاتصال البعيد لـ `webdriverio`، يمكنك القيام بما يلي:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## نصائح وإرشادات
+## نصائح وإرشادات {#tips-and-hints}
 
-### التصريف والفحص (Compile & Lint)
+### التصريف والفحص (Compile & Lint) {#compile--lint}
 
 لتكون في أمان تام، يمكنك التفكير في اتباع أفضل الممارسات: صرّف الشيفرة باستخدام مُصرِّف TypeScript (شغّل `tsc` أو `npx tsc`) واجعل [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) يعمل على [خطاف ما قبل الإيداع (pre-commit hook)](https://github.com/typicode/husky).

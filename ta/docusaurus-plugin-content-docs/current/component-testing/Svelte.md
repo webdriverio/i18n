@@ -6,7 +6,7 @@ description: "svelte preset உடன் ஒரு Svelte திட்டத்�
 
 [Svelte](https://svelte.dev/) என்பது பயனர் இடைமுகங்களை உருவாக்குவதற்கான ஒரு புரட்சிகரமான புதிய அணுகுமுறையாகும். React மற்றும் Vue போன்ற பாரம்பரிய frameworks தங்கள் பெரும்பாலான வேலையை browser-இல் செய்யும் அதே வேளையில், Svelte அந்த வேலையை நீங்கள் உங்கள் app-ஐ build செய்யும்போது நடைபெறும் compile படிநிலைக்கு மாற்றுகிறது. WebdriverIO மற்றும் அதன் [browser runner](/docs/runner#browser-runner) பயன்படுத்தி Svelte components-ஐ நேரடியாக ஒரு உண்மையான browser-இல் சோதிக்கலாம்.
 
-## அமைப்பு
+## அமைப்பு {#setup}
 
 உங்கள் Svelte திட்டத்தில் WebdriverIO-ஐ அமைக்க, எங்கள் component testing ஆவணங்களில் உள்ள [வழிமுறைகளைப்](/docs/component-testing#set-up) பின்பற்றவும். உங்கள் runner options-இல் `svelte`-ஐ preset ஆகத் தேர்ந்தெடுப்பதை உறுதிசெய்யவும், எ.கா.:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/svelte @sveltejs/vite-plugin-svelte
 npx wdio run ./wdio.conf.js
 ```
 
-## சோதனைகளை எழுதுதல்
+## சோதனைகளை எழுதுதல் {#writing-tests}
 
 உங்களிடம் பின்வரும் Svelte component இருப்பதாகக் கொள்வோம்:
 

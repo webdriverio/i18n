@@ -17,21 +17,21 @@ Obwohl Selenium und Webdriver für E2E und insbesondere UI-Tests verwendet werde
 
 Es gibt jedoch einen Haken: Sie können keine HTTP-Aufrufe abfangen, die beim Laden der Seite initiiert werden (wie in den meisten SPAs), da einige Einrichtungsarbeiten erforderlich sind, die erst nach dem Laden der Seite durchgeführt werden können (aufgrund von Einschränkungen in Selenium). **Das bedeutet, dass Sie nur Anfragen erfassen können, die innerhalb eines Tests initiiert wurden.** Wenn Sie damit einverstanden sind, könnte dieses Plugin für Sie geeignet sein, also lesen Sie weiter.
 
-## Voraussetzungen
+## Voraussetzungen {#prerequisites}
 
 * webdriver.io **v5.x** oder neuer.
 
 **Achtung! Wenn Sie noch webdriver.io v4 verwenden, verwenden Sie bitte den v2.x-Branch dieses Plugins!**
 
-## Installation
+## Installation {#installation}
 
 ```shell
 npm install wdio-intercept-service -D
 ```
 
-## Verwendung
+## Verwendung {#usage}
 
-### Verwendung mit WebDriver CLI
+### Verwendung mit WebDriver CLI {#usage-with-webdriver-cli}
 
 Es sollte so einfach sein, wie wdio-intercept-service zu Ihrer `wdio.conf.js` hinzuzufügen:
 
@@ -45,7 +45,7 @@ exports.config = {
 
 und alles ist eingerichtet.
 
-### Verwendung mit WebDriver Standalone
+### Verwendung mit WebDriver Standalone {#usage-with-webdriver-standalone}
 
 Bei der Verwendung von WebdriverIO Standalone müssen die Funktionen `before` und `beforeTest` / `beforeScenario` manuell aufgerufen werden.
 
@@ -84,7 +84,7 @@ describe('', async () => {
 
 Nach der Initialisierung werden einige zugehörige Funktionen zu Ihrer Browser-Befehlskette hinzugefügt (siehe [API](#api)).
 
-## Schnellstart
+## Schnellstart {#quickstart}
 
 Beispiel für die Verwendung:
 
@@ -112,34 +112,34 @@ assert.equal(request.method, 'GET');
 assert.equal(request.response.headers['content-length'], '42');
 ```
 
-## Unterstützte Browser
+## Unterstützte Browser {#supported-browsers}
 
 Es sollte mit etwas neueren Versionen aller Browser funktionieren. Bitte melden Sie ein Problem, wenn es mit Ihrem Browser nicht zu funktionieren scheint.
 
-## API
+## API {#api}
 
 Lesen Sie die TypeScript-Deklarationsdatei für die vollständige Syntax der benutzerdefinierten Befehle, die dem WebdriverIO-Browserobjekt hinzugefügt wurden. Im Allgemeinen kann jede Methode, die ein "options"-Objekt als Parameter verwendet, ohne diesen Parameter aufgerufen werden, um das Standardverhalten zu erhalten. Diese "optionalen Options"-Objekte werden mit `?: = {}` gekennzeichnet, und die Standardwerte sind für jede Methode beschrieben.
 
-### Optionsbeschreibungen
+### Optionsbeschreibungen {#option-descriptions}
 
 Diese Bibliothek bietet eine geringe Konfigurationsmöglichkeit bei der Ausgabe von Befehlen. Konfigurationsoptionen, die von mehreren Methoden verwendet werden, werden hier beschrieben (siehe jede Methodendefinition, um die spezifische Unterstützung zu bestimmen).
 
 * `orderBy` (`'START' | 'END'`): Diese Option steuert die Reihenfolge der vom Interceptor erfassten Anfragen, wenn sie an Ihren Test zurückgegeben werden. Um die Kompatibilität mit bestehenden Versionen dieser Bibliothek zu gewährleisten, ist die Standardsortierung `'END'`, was dem Zeitpunkt entspricht, zu dem die Anfrage abgeschlossen wurde. Wenn Sie die Option `orderBy` auf `'START'` setzen, werden die Anfragen nach dem Zeitpunkt geordnet, zu dem sie gestartet wurden.
 * `includePending` (`boolean`): Diese Option steuert, ob noch nicht abgeschlossene Anfragen zurückgegeben werden. Um die Kompatibilität mit bestehenden Versionen dieser Bibliothek zu gewährleisten, ist der Standardwert `false`, und es werden nur abgeschlossene Anfragen zurückgegeben.
 
-### browser.setupInterceptor()
+### browser.setupInterceptor() {#browsersetupinterceptor}
 
 Erfasst Ajax-Aufrufe im Browser. Sie müssen immer die Setup-Funktion aufrufen, um später Anfragen auswerten zu können.
 
-### browser.disableInterceptor()
+### browser.disableInterceptor() {#browserdisableinterceptor}
 
 Verhindert die weitere Erfassung von Ajax-Aufrufen im Browser. Alle erfassten Anfrageinformationen werden entfernt. Die meisten Benutzer müssen den Interceptor nicht deaktivieren, aber wenn ein Test besonders lang läuft oder die Kapazität des Sitzungsspeichers überschreitet, kann das Deaktivieren des Interceptors hilfreich sein.
 
-### `browser.excludeUrls(urlRegexes: (string | RegExp)[])`
+### `browser.excludeUrls(urlRegexes: (string | RegExp)[])` {#browserexcludeurlsurlregexes-string--regexp}
 
 Schließt Anfragen von bestimmten URLs von der Aufzeichnung aus. Es akzeptiert ein Array von Strings oder regulären Ausdrücken. Vor dem Schreiben in den Speicher wird die URL der Anfrage gegen jeden String oder regulären Ausdruck getestet. Wenn sie übereinstimmt, wird die Anfrage nicht in den Speicher geschrieben. Wie disableInterceptor kann dies hilfreich sein, wenn Probleme mit der Überschreitung der Kapazität des Sitzungsspeichers auftreten.
 
-### browser.expectRequest(method: string, url: string, statusCode: number)
+### browser.expectRequest(method: string, url: string, statusCode: number) {#browserexpectrequestmethod-string-url-string-statuscode-number}
 
 Erstellen Sie Erwartungen zu den Ajax-Anfragen, die während des Tests initiiert werden. Kann (und sollte) verkettet werden. Die Reihenfolge der Erwartungen sollte der Reihenfolge der durchgeführten Anfragen entsprechen.
 
@@ -147,15 +147,15 @@ Erstellen Sie Erwartungen zu den Ajax-Anfragen, die während des Tests initiiert
 * `url` (`String`|`RegExp`): exakte URL, die in der Anfrage aufgerufen wird, als String oder RegExp zum Abgleich
 * `statusCode` (`Number`): erwarteter Statuscode der Antwort
 
-### browser.getExpectations()
+### browser.getExpectations() {#browsergetexpectations}
 
 Hilfsmethode. Gibt alle Erwartungen zurück, die Sie bis zu diesem Zeitpunkt erstellt haben
 
-### browser.resetExpectations()
+### browser.resetExpectations() {#browserresetexpectations}
 
 Hilfsmethode. Setzt alle Erwartungen zurück, die Sie bis zu diesem Zeitpunkt erstellt haben
 
-### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})` {#browserassertrequests-orderby-start--end---}
 
 Rufen Sie diese Methode auf, wenn alle erwarteten Ajax-Anfragen abgeschlossen sind. Sie vergleicht die Erwartungen mit den tatsächlich gestellten Anfragen und überprüft Folgendes:
 
@@ -164,11 +164,11 @@ Rufen Sie diese Methode auf, wenn alle erwarteten Ajax-Anfragen abgeschlossen si
 - Die Methode, die URL und der Statuscode sollten für jede gestellte Anfrage übereinstimmen
 - Das Options-Objekt hat standardmäßig den Wert `{ orderBy: 'END' }`, d.h. wann die Anfragen abgeschlossen wurden, um konsistent mit dem Verhalten von v4.1.10 und früher zu sein. Wenn die Option `orderBy` auf `'START'` gesetzt ist, werden die Anfragen danach geordnet, wann sie von der Seite initiiert wurden.
 
-### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browserassertexpectedrequestsonly-inorder-boolean-orderby-start--end---}
 
 Ähnlich wie `browser.assertRequests`, überprüft aber nur die Anfragen, die Sie in Ihren `expectRequest`-Anweisungen angeben, ohne alle Netzwerkanfragen abbilden zu müssen, die möglicherweise um diese herum stattfinden. Wenn die Option `inOrder` `true` ist (Standard), wird erwartet, dass die Anfragen in derselben Reihenfolge gefunden werden, wie sie mit `expectRequest` eingerichtet wurden.
 
-### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequestindex-number--includepending-boolean-orderby-start--end---}
 
 Um anspruchsvollere Behauptungen über eine bestimmte Anfrage aufzustellen, können Sie Details für eine bestimmte Anfrage abrufen. Sie müssen den 0-basierten Index der Anfrage angeben, auf die Sie zugreifen möchten, in der Reihenfolge, in der die Anfragen abgeschlossen wurden (Standard) oder initiiert wurden (durch Übergabe der Option `orderBy: 'START'`).
 
@@ -199,19 +199,19 @@ Um anspruchsvollere Behauptungen über eine bestimmte Anfrage aufzustellen, kön
 
 **Für die `fetch`-API unterstützen wir nur String- und JSON-Daten!**
 
-### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequests-includepending-boolean-orderby-start--end---}
 
 Ruft alle erfassten Anfragen als Array ab und unterstützt dieselben optionalen Optionen wie `getRequest`.
 
 **Gibt** ein Array von `request`-Objekten zurück.
 
-### browser.hasPendingRequests()
+### browser.hasPendingRequests() {#browserhaspendingrequests}
 
 Eine Hilfsmethode, die prüft, ob noch HTTP-Anfragen ausstehen. Kann von Tests verwendet werden, um sicherzustellen, dass alle Anfragen innerhalb einer angemessenen Zeit abgeschlossen sind, oder um zu überprüfen, ob ein Aufruf von `getRequests()` oder `assertRequests()` alle gewünschten HTTP-Anfragen enthält.
 
 **Gibt** einen booleschen Wert zurück
 
-## TypeScript-Unterstützung
+## TypeScript-Unterstützung {#typescript-support}
 
 Dieses Plugin stellt seine eigenen TS-Typen bereit. Verweisen Sie einfach in Ihrer tsconfig auf die Typerweiterungen, wie [hier](https://webdriver.io/docs/typescript.html#framework-types) erwähnt:
 
@@ -222,7 +222,7 @@ Dieses Plugin stellt seine eigenen TS-Typen bereit. Verweisen Sie einfach in Ihr
 },
 ```
 
-## Ausführen der Tests
+## Ausführen der Tests {#running-the-tests}
 
 Aktuelle Versionen von Chrome und Firefox sind erforderlich, um die Tests lokal auszuführen. Möglicherweise müssen Sie die Abhängigkeiten `chromedriver` und `geckodriver` aktualisieren, damit sie mit der auf Ihrem System installierten Version übereinstimmen.
 
@@ -230,11 +230,11 @@ Aktuelle Versionen von Chrome und Firefox sind erforderlich, um die Tests lokal 
 npm test
 ```
 
-## Mitwirken
+## Mitwirken {#contributing}
 
 Ich freue mich über jeden Beitrag. Öffnen Sie einfach ein Issue oder reichen Sie direkt einen PR ein.  
 Bitte beachten Sie, dass diese Interceptor-Bibliothek für die Arbeit mit Legacy-Browsern wie Internet Explorer geschrieben wurde. Daher muss jeder Code, der in `lib/interceptor.js` verwendet wird, mindestens von der JavaScript-Laufzeitumgebung des Internet Explorer geparst werden können.
 
-## Lizenz
+## Lizenz {#license}
 
 MIT

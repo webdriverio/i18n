@@ -23,7 +23,7 @@ En webbläsare som inte implementerar ett kommando avvisar anropet med sitt eget
 
 `emulate` returnerar en funktion som rensar det omfånget. [`browser.restore()`](/docs/api/browser/restore) rensar alla aktiva omfång, eller de omfång du anger.
 
-## Geolokalisering
+## Geolokalisering {#geolocation}
 
 Ändra webbläsarens geolokalisering till ett specifikt område, t.ex.:
 
@@ -48,7 +48,7 @@ För att få sidan att misslyckas med att läsa en position:
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Färgschema och andra mediefunktioner
+## Färgschema och andra mediefunktioner {#color-scheme-and-other-media-features}
 
 Ändra mediefunktionen `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` är ett annat kommando. Det anger temat för tvingade färger (`'light'` eller `'dark'`), inte mediefunktionen `forced-colors`. Den mediefunktionen finns kvar under `media` som `forcedColors: 'none' | 'active'`.
 
-## Användaragent
+## Användaragent {#user-agent}
 
 Ändra webbläsarens användaragent via:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Detta är webbläsarens åsidosättning av användaragenten. Det är inte en patchad `navigator.userAgent`-egenskap. Webbläsarleverantörer fasar successivt ut användaragenten.
 
-## Onlinestatus
+## Onlinestatus {#online-state}
 
 Koppla bort webbläsarkontexten från nätverket:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` skickar `emulation.setNetworkConditions` med `{ type: 'offline' }`. Fetch, WebSocket och WebTransport misslyckas, och [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) följer efter. `true`, och att återställa omfånget, rensar villkoret. Genomströmning och latens hanteras fortfarande av [`throttleNetwork`](/docs/api/browser/throttleNetwork). BiDi-nätverksvillkor stöder endast offline.
 
-## Språkinställning, tidszon och pekskärm
+## Språkinställning, tidszon och pekskärm {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` är en BCP 47-tagg. `timezone` är ett IANA-namn eller en förskjutning som `+02:00`. `touch` är `maxTouchPoints` och måste vara ett heltal `>= 1`. Att återställa `touch` rensar åsidosättningen. Den kan inte sättas till `0`.
 
-## Skärm, orientering och layout
+## Skärm, orientering och layout {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` accepterar endast `true`. Specifikationens värde är `true | null`, så det finns inget `false`. Återställning rensar det. `textLayout` accepterar endast `'mobile'`. `scripting` kan endast inaktiveras. Specifikationen kan inte tvinga på skriptkörning. `scrollbar` är `'classic'` eller `'overlay'`.
 
-## Klocka
+## Klocka {#clock}
 
 Du kan ändra webbläsarens systemklocka med kommandot [`emulate`](/docs/emulation). Det åsidosätter inbyggda globala funktioner relaterade till tid, vilket gör att de kan styras synkront via `clock.tick()` eller det returnerade klockobjektet. Detta inkluderar styrning av:
 
@@ -132,7 +132,7 @@ Du kan ändra webbläsarens systemklocka med kommandot [`emulate`](/docs/emulati
 
 Klockan startar vid unix-epoken (tidsstämpel 0). Det innebär att när du skapar ett nytt Date-objekt i din applikation kommer det att ha tiden 1 januari 1970 om du inte skickar några andra alternativ till kommandot `emulate`.
 
-##### Exempel
+##### Exempel {#example}
 
 När du anropar `browser.emulate('clock', { ... })` skriver det omedelbart över de globala funktionerna för den aktuella sidan samt alla efterföljande sidor, t.ex.:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Enhet
+## Enhet {#device}
 
 Kommandot `emulate` stöder även emulering av en viss mobil- eller skrivbordsenhet. Detta bör under inga omständigheter användas för mobiltestning, eftersom webbläsarmotorer för skrivbord skiljer sig från mobila. Det bör endast användas om din applikation erbjuder ett specifikt beteende för mindre visningsområden.
 

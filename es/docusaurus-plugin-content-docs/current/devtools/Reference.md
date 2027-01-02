@@ -12,7 +12,7 @@ Pasa las opciones de la forma en que cada adaptador las recibe:
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Opciones de modo y del modo en vivo
+## Opciones de modo y del modo en vivo {#mode--live-mode-options}
 
 | Opción | Tipo / valores | Predeterminado | Notas |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Pasa las opciones de la forma en que cada adaptador las recibe:
 | `warmReruns` | `boolean` | `true` | Ejecuta las reejecuciones del panel en una sesión de navegador que se mantiene abierta para cada archivo de spec. WebdriverIO, solo en modo en vivo: Mocha y Jasmine con una sola capability en el runner local. Consulta [Reejecución interactiva de pruebas](/docs/devtools/wdio/interactive-test-rerunning). |
 | `recordOrder` | `boolean` | `false` | Registra el orden en que cada página recibió sus respuestas `fetch`/XHR, temporizadores, fotogramas de animación y eventos de entrada, y dónde cayó cada comando de prueba dentro de ese orden (una llamada adicional a la página por comando), guardado con una prueba preservada y en los archivos de traza. La reproducción de red reproduce entonces en ese orden. El adaptador de Python la recibe como `record_order`. [Registrar el orden de los eventos de la página](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Opciones de enmascaramiento
+## Opciones de enmascaramiento {#masking-options}
 
 Se aplican tanto en modo en vivo como en modo de traza. Consulta [Enmascaramiento de contraseñas](/docs/devtools/dashboard#password-masking) para saber qué está cubierto y qué no.
 
@@ -34,7 +34,7 @@ Se aplican tanto en modo en vivo como en modo de traza. Consulta [Enmascaramient
 | `maskSelectors` | `string[]` | `[]` | Enmascara también el texto, el valor y los atributos con texto de cada elemento que coincida con estos selectores CSS, y todo lo que contenga, en la página reproducida. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Valores reemplazados por `••••` en todo lo que reciben el panel y la traza, además de las contraseñas escritas que oculta `maskInputs`: filas de comandos, consola, red, DOM, fuentes. `{ env: 'NAME' }` lee el valor de esa variable al inicio; un valor de menos de 4 caracteres se ignora con una advertencia ([consulta Ocultación de secretos](/docs/devtools/dashboard#secret-redaction)) |
 
-## Opciones del modo de traza
+## Opciones del modo de traza {#trace-mode-options}
 
 Solo se aplican cuando `mode: 'trace'`.
 
@@ -50,13 +50,13 @@ Solo se aplican cuando `mode: 'trace'`.
 | `emitArtifactsManifest` | `boolean` | `false` | Escribe `devtools-artifacts-<sessionId>.json`. Se activa automáticamente cuando se detecta un reporter de Allure (opcional en Nightwatch). El modo de telemetría siempre lo escribe; en WebdriverIO, `otel` lo fuerza. [Manifiesto de artefactos](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | Captura `node:assert` (y los matchers `expect` del framework cuando se admiten) como acciones de la traza. [Aserciones](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## Exclusivas de WebdriverIO
+## Exclusivas de WebdriverIO {#webdriverio-only}
 
 | Opción | Tipo / valores | Predeterminado | Notas |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Modos de traza y telemetría; se ignora con una advertencia en modo en vivo. Fuerza el manifiesto de artefactos. Envía los manifiestos de la ejecución a OpenTelemetry al final de la ejecución, mediante la dependencia peer opcional `@wdio/opentelemetry`. `pushTimeoutMs` (predeterminado `30000`) limita la espera. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Exclusivas de Selenium (JavaScript)
+## Exclusivas de Selenium (JavaScript) {#selenium-only-javascript}
 
 | Opción | Tipo / valores | Predeterminado | Notas |
 |---|---|---|---|
@@ -64,13 +64,13 @@ Solo se aplican cuando `mode: 'trace'`.
 | `headless` | `boolean` | `false` | Ejecuta el navegador de pruebas en modo headless (`--headless=old`). La ventana del panel no se ve afectada. |
 | `rerunCommand` | `string` | auto | Plantilla de comando para la reejecución de una prueba; se sustituye `{{testName}}`. Si se omite, se deriva del argv del runner. |
 
-## Exclusivas de Nightwatch
+## Exclusivas de Nightwatch {#nightwatch-only}
 
 | Opción | Tipo / valores | Predeterminado | Notas |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | Activa la captura mediante WebDriver BiDi (consola + excepciones de JS + red). Requiere `webSocketUrl: true` en las capabilities. En WebdriverIO y Selenium, BiDi se conecta automáticamente. Consulta [Nightwatch → Captura BiDi](/docs/devtools/nightwatch#bidi-capture-opt-in). |
 
-## Diferencias entre adaptadores
+## Diferencias entre adaptadores {#per-adapter-differences}
 
 Algunas capacidades de traza se degradan en ciertos adaptadores; consulta la [matriz de compatibilidad entre frameworks](/docs/devtools/cross-framework) para ver el panorama completo. Las más destacadas:
 

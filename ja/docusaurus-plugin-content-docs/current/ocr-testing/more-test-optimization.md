@@ -60,7 +60,7 @@ Execution of 1 workers started at 2024-05-26T04:52:53.405Z
 Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 ```
 
-## 画面の検索領域をクロップする
+## 画面の検索領域をクロップする {#cropping-the-search-area-of-a-screen}
 
 OCRを実行する領域をクロップして指定することで、実行時間を最適化できます。
 
@@ -125,7 +125,7 @@ Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 これにより、ローカルでの実行時間が**5.9秒**から**4.8秒**に短縮されました。これは約**19%**の削減です。より多くのデータを含む大規模なスクリプトでは、どれほどの効果があるか想像してみてください。
 :::
 
-## Tesseractのローカルインストールを使用する
+## Tesseractのローカルインストールを使用する {#using-a-local-installation-of-tesseract}
 
 ローカルマシンやパイプラインにTesseractをローカルインストールしている場合、実行時間をさらに短縮できます（ローカルシステムへのTesseractのインストールについての詳細は[こちら](https://tesseract-ocr.github.io/tessdoc/Installation.html)をご覧ください）。以下は、Tesseractのローカルインストールを使用した場合の同じスクリプトの実行時間です。
 

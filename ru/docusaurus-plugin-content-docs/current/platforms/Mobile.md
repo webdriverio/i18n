@@ -6,7 +6,7 @@ description: Настройка и запуск тестов WebdriverIO для 
 
 WebdriverIO автоматизирует Android и iOS через [Appium](/docs/appium), который работает по протоколу WebDriver. Ваши тесты используют тот же объект `browser` (с псевдонимом `driver`), селекторы `$`/`$$` и матчеры `expect`, что и браузерные тесты. Appium направляет каждую сессию к платформенному драйверу, выбранному через `appium:automationName`. Для Android это `UiAutomator2`, а в качестве альтернативы можно использовать Espresso, который открывает дополнительные стратегии селекторов. Для iOS и iPadOS это `XCUITest`. С помощью этих драйверов можно тестировать нативные приложения и мобильный веб в Chrome на Android или Safari на iOS. Также можно тестировать гибридные приложения, переключаясь между нативным контекстом и встроенными webview. Сессии можно запускать на эмуляторах Android, симуляторах iOS, реальных устройствах или в облачных сервисах устройств, таких как Sauce Labs, BrowserStack, TestingBot и TestMu AI. Сервис [`@wdio/appium-service`](/docs/appium-service) запускает и останавливает локальный сервер Appium за вас. Поверх низкоуровневого API Appium WebdriverIO добавляет кроссплатформенные [мобильные команды](/docs/api/mobile), такие как `tap`, `swipe`, `longPress`, `scrollIntoView` и `switchContext`.
 
-## Быстрый старт
+## Быстрый старт {#quick-start}
 
 Предварительные требования: для Android — Android Studio с Android SDK и эмулятором; для iOS — Xcode и симулятор на macOS. `npx appium-installer` проведёт вас через настройку окружения, а `npm init wdio@latest .` создаст заготовку мобильного проекта (выберите Android или iOS). Для ручной настройки:
 
@@ -94,7 +94,7 @@ npx wdio run ./wdio.conf.ts
 
 Для мобильного веба на iOS используйте `platformName: 'iOS'`, `browserName: 'Safari'` и `'appium:automationName': 'XCUITest'`.
 
-## Выберите свой путь
+## Выберите свой путь {#choose-your-path}
 
 - [Настройка Appium](/docs/appium): какие платформы поддерживает Appium (iOS, Android, Tizen, TV-приложения) и как установить необходимые инструменты.
 - [Сервис Appium](/docs/appium-service): опции сервиса (`args`, `command`, `logPath`), `npx start-appium-inspector` для открытия Appium Inspector и бета-версия оптимизатора для медленных XPath-селекторов.
@@ -108,14 +108,14 @@ npx wdio run ./wdio.conf.ts
 
 Эмуляция области просмотра устройства в десктопном браузере с помощью [`browser.emulate('device', ...)`](/docs/emulation) не является мобильным тестированием. Движки десктопных браузеров отличаются от мобильных, поэтому вместо этого используйте Appium с реальным мобильным браузером.
 
-## Устранение неполадок
+## Устранение неполадок {#troubleshooting}
 
 - Сессия не запускается: убедитесь, что драйвер Appium для вашего `appium:automationName` установлен, а эмулятор или симулятор запущен. Используйте `port: 4723`, если вы не меняли порт Appium.
 - iOS не находит webview: попробуйте `appium:webviewConnectRetries`, `appium:webviewConnectTimeout` или `appium:includeSafariInWebviews` (см. [Гибридные приложения](/docs/api/mobile#hybrid-apps)).
 - Webview на Android появляется медленно: настройте `androidWebviewConnectionRetryTime` и `androidWebviewConnectTimeout` в `getContexts`/`switchContext`.
 - Виджеты Flutter не находятся нативными селекторами: это ожидаемо. Используйте драйвер Flutter и finders, описанные в [руководстве по Flutter](/docs/flutter-testing/introduction).
 
-## Дальнейшие шаги
+## Дальнейшие шаги {#next-steps}
 
 - Справочники по [конфигурации](/docs/configuration) и [capabilities](/docs/capabilities).
 - [Паттерн Page Object](/docs/pageobjects) для повторного использования экранов в спецификациях для Android и iOS.

@@ -17,7 +17,7 @@ if (process.env.CI) {
 }
 ```
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 يمكنك إعداد اختباراتك لتعمل عن بُعد في [Sauce Labs](https://saucelabs.com).
 
@@ -25,7 +25,7 @@ if (process.env.CI) {
 
 يمكنك أيضًا تمرير أي [خيار اختياري من خيارات إعداد الاختبار](https://docs.saucelabs.com/dev/test-configuration-options/) كمفتاح/قيمة في القدرات (capabilities) لأي متصفح.
 
-### Sauce Connect
+### Sauce Connect {#sauce-connect}
 
 إذا كنت تريد تشغيل الاختبارات على خادم لا يمكن الوصول إليه من الإنترنت (مثل `localhost`)، فأنت بحاجة إلى استخدام [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy).
 
@@ -33,7 +33,7 @@ if (process.env.CI) {
 
 إذا كنت تستخدم مشغل اختبارات WDIO، فقم بتنزيل وإعداد [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) في ملف `wdio.conf.js` الخاص بك. فهو يساعد على تشغيل Sauce Connect ويأتي بميزات إضافية تدمج اختباراتك بشكل أفضل في خدمة Sauce.
 
-### مع Travis CI
+### مع Travis CI {#with-travis-ci}
 
 ومع ذلك، فإن Travis CI [يدعم](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect) تشغيل Sauce Connect قبل كل اختبار، لذا فإن اتباع توجيهاتهم لذلك يُعد خيارًا متاحًا.
 
@@ -54,13 +54,13 @@ name: 'integration',
 build: process.env.TRAVIS_BUILD_NUMBER
 ```
 
-### المهل الزمنية
+### المهل الزمنية {#timeouts}
 
 نظرًا لأنك تقوم بتشغيل اختباراتك عن بُعد، فقد يكون من الضروري زيادة بعض المهل الزمنية.
 
 يمكنك تغيير [مهلة الخمول](https://docs.saucelabs.com/dev/test-configuration-options/#idletimeout) عن طريق تمرير `idle-timeout` كخيار لإعداد الاختبار. يتحكم هذا في المدة التي سينتظرها Sauce بين الأوامر قبل إغلاق الاتصال.
 
-## BrowserStack
+## BrowserStack {#browserstack}
 
 يحتوي WebdriverIO أيضًا على تكامل مدمج مع [Browserstack](https://www.browserstack.com).
 
@@ -68,7 +68,7 @@ build: process.env.TRAVIS_BUILD_NUMBER
 
 يمكنك أيضًا تمرير أي من [القدرات المدعومة](https://www.browserstack.com/automate/capabilities) الاختيارية كمفتاح/قيمة في القدرات لأي متصفح. إذا قمت بتعيين `browserstack.debug` إلى `true` فسيتم تسجيل فيديو للشاشة خلال الجلسة، وهو ما قد يكون مفيدًا.
 
-### الاختبار المحلي
+### الاختبار المحلي {#local-testing}
 
 إذا كنت تريد تشغيل الاختبارات على خادم لا يمكن الوصول إليه من الإنترنت (مثل `localhost`)، فأنت بحاجة إلى استخدام [الاختبار المحلي](https://www.browserstack.com/local-testing#command-line).
 
@@ -78,7 +78,7 @@ build: process.env.TRAVIS_BUILD_NUMBER
 
 إذا كنت تستخدم مشغل اختبارات WDIO، فقم بتنزيل وإعداد [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service) في ملف `wdio.conf.js` الخاص بك. فهو يساعد على تشغيل BrowserStack، ويأتي بميزات إضافية تدمج اختباراتك بشكل أفضل في خدمة BrowserStack.
 
-### مع Travis CI
+### مع Travis CI {#with-travis-ci-1}
 
 إذا كنت تريد إضافة الاختبار المحلي في Travis، فيجب عليك تشغيله بنفسك.
 
@@ -104,13 +104,13 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'browserstack.debug': 'true'
 ```
 
-## TestingBot
+## TestingBot {#testingbot}
 
 المتطلب الوحيد هو تعيين `user` و`key` في إعداداتك (سواء المُصدَّرة من `wdio.conf.js` أو الممررة إلى `webdriverio.remote(...)`) إلى اسم المستخدم والمفتاح السري الخاصين بك في [TestingBot](https://testingbot.com).
 
 يمكنك أيضًا تمرير أي من [القدرات المدعومة](https://testingbot.com/support/other/test-options) الاختيارية كمفتاح/قيمة في القدرات لأي متصفح.
 
-### الاختبار المحلي
+### الاختبار المحلي {#local-testing-1}
 
 إذا كنت تريد تشغيل الاختبارات على خادم لا يمكن الوصول إليه من الإنترنت (مثل `localhost`)، فأنت بحاجة إلى استخدام [الاختبار المحلي](https://testingbot.com/support/other/tunnel). يوفر TestingBot نفقًا (tunnel) مبنيًا على Java للسماح لك باختبار المواقع التي لا يمكن الوصول إليها من الإنترنت.
 
@@ -118,7 +118,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 إذا كنت تستخدم مشغل اختبارات WDIO، فقم بتنزيل وإعداد [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service) في ملف `wdio.conf.js` الخاص بك. فهو يساعد على تشغيل TestingBot، ويأتي بميزات إضافية تدمج اختباراتك بشكل أفضل في خدمة TestingBot.
 
-## TestMu AI (المعروفة سابقًا باسم LambdaTest)
+## TestMu AI (المعروفة سابقًا باسم LambdaTest) {#testmu-ai-formerly-lambdatest}
 
 التكامل مع [TestMu AI](https://www.testmuai.com/) مدمج أيضًا.
 
@@ -126,7 +126,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 يمكنك أيضًا تمرير أي من [القدرات المدعومة](https://www.testmuai.com/capabilities-generator/) الاختيارية كمفتاح/قيمة في القدرات لأي متصفح. إذا قمت بتعيين `visual` إلى `true` فسيتم تسجيل فيديو للشاشة خلال الجلسة، وهو ما قد يكون مفيدًا.
 
-### النفق للاختبار المحلي
+### النفق للاختبار المحلي {#tunnel-for-local-testing}
 
 إذا كنت تريد تشغيل الاختبارات على خادم لا يمكن الوصول إليه من الإنترنت (مثل `localhost`)، فأنت بحاجة إلى استخدام [الاختبار المحلي](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
@@ -136,7 +136,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 إذا كنت تستخدم مشغل اختبارات WDIO، فقم بتنزيل وإعداد [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service) في ملف `wdio.conf.js` الخاص بك. فهو يساعد على تشغيل TestMu AI، ويأتي بميزات إضافية تدمج اختباراتك بشكل أفضل في خدمة TestMu AI.
 
-### مع Travis CI
+### مع Travis CI {#with-travis-ci-2}
 
 إذا كنت تريد إضافة الاختبار المحلي في Travis، فيجب عليك تشغيله بنفسك.
 
@@ -162,7 +162,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'visual': 'true'
 ```
 
-## Perfecto
+## Perfecto {#perfecto}
 
 عند استخدام wdio مع [`Perfecto`](https://www.perfecto.io)، تحتاج إلى إنشاء رمز أمان (security token) لكل مستخدم وإضافته في بنية القدرات (بالإضافة إلى القدرات الأخرى)، كما يلي:
 
@@ -183,7 +183,7 @@ export const config = {
   protocol: "https",
 ```
 
-## RobotActions
+## RobotActions {#robotactions}
 
 يوفر [RobotActions](https://robotactions.com) أجهزة Android وiOS حقيقية إلى جانب عُقد المتصفحات خلف نقطة نهاية واحدة. وهو يقوم بالمصادقة باستخدام رمز API بدلاً من زوج `user` و`key`. أرسل الرمز كترويسة bearer:
 

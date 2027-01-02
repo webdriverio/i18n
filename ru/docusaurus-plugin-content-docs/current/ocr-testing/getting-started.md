@@ -4,7 +4,7 @@ title: Начало работы
 description: "Установка и настройка @wdio/ocr-service, настройка поддержки TypeScript и параметров контрастности, папки для изображений и языка."
 ---
 
-## Установка
+## Установка {#installation}
 
 Самый простой способ — добавить `@wdio/ocr-service` в качестве зависимости в ваш `package.json`.
 
@@ -27,7 +27,7 @@ npm install @wdio/ocr-service --save-dev
 [Tesseract](https://github.com/tesseract-ocr/tesseract).
 :::
 
-## Поддержка Typescript
+## Поддержка Typescript {#typescript-support}
 
 Убедитесь, что вы добавили `@wdio/ocr-service` в ваш конфигурационный файл `tsconfig.json`.
 
@@ -39,7 +39,7 @@ npm install @wdio/ocr-service --save-dev
 }
 ```
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Чтобы использовать сервис, необходимо добавить `ocr` в массив services в `wdio.conf.ts`
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### Параметры конфигурации
+### Параметры конфигурации {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 Чем выше контрастность, тем темнее изображение, и наоборот. Это может помочь найти текст на изображении. Принимает значения от `-1` до `1`.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ exports.config = {
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Язык, который будет распознавать Tesseract. Дополнительную информацию можно найти [здесь](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), а список поддерживаемых языков — [здесь](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-## Логи
+## Логи {#logs}
 
 Этот модуль автоматически добавляет дополнительные записи в логи WebdriverIO. Он пишет в логи уровней `INFO` и `WARN` с именем `@wdio/ocr-service`.
 Примеры приведены ниже.

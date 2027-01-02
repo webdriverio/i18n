@@ -6,7 +6,7 @@ description: "Dela upp din testsvit över flera maskiner med alternativet --shar
 
 Som standard kör WebdriverIO tester parallellt och strävar efter optimalt utnyttjande av CPU-kärnorna på din maskin. För att uppnå ännu större parallellisering kan du skala upp WebdriverIO:s testkörning ytterligare genom att köra tester på flera maskiner samtidigt. Vi kallar detta driftläge för "sharding".
 
-## Sharding av tester mellan flera maskiner
+## Sharding av tester mellan flera maskiner {#sharding-tests-between-multiple-machines}
 
 För att sharda testsviten, skicka `--shard=x/y` till kommandoraden. Till exempel, för att dela upp sviten i fyra shards, där var och en kör en fjärdedel av testerna:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 Om du nu kör dessa shards parallellt på olika datorer blir din testsvit klar fyra gånger snabbare.
 
-## GitHub Actions-exempel
+## GitHub Actions-exempel {#github-actions-example}
 
 GitHub Actions stöder [sharding av tester mellan flera jobb](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) med hjälp av alternativet [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix). Matrix-alternativet kör ett separat jobb för varje möjlig kombination av de angivna alternativen.
 

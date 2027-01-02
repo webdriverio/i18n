@@ -4,7 +4,7 @@ title: الإكمال التلقائي
 description: "احصل على الإكمال التلقائي وتوثيق واجهة برمجة التطبيقات المضمّن لأوامر WebdriverIO في IntelliJ وWebStorm وVisual Studio Code."
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 يعمل الإكمال التلقائي مباشرةً دون أي إعداد في IDEA وWebStorm.
 
@@ -20,7 +20,7 @@ description: "احصل على الإكمال التلقائي وتوثيق وا�
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 عادةً ما يكون دعم الأنواع مدمجًا تلقائيًا في Visual Studio Code ولا حاجة لاتخاذ أي إجراء.
 

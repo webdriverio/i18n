@@ -19,21 +19,21 @@ Embora o selenium e o webdriver sejam usados para testes e2e e especialmente tes
 
 Há um problema, no entanto: você não pode interceptar chamadas HTTP que são iniciadas no carregamento da página (como na maioria dos SPAs), pois requer algum trabalho de configuração que só pode ser feito após o carregamento da página (devido a limitações no selenium). **Isso significa que você só pode capturar requisições que foram iniciadas dentro de um teste.** Se você estiver bem com isso, este plugin pode ser para você, então continue lendo.
 
-## Pré-requisitos
+## Pré-requisitos {#prerequisites}
 
 * webdriver.io **v5.x** ou mais recente.
 
 **Atenção! Se você ainda estiver usando webdriver.io v4, use a branch v2.x deste plugin!**
 
-## Instalação
+## Instalação {#installation}
 
 ```shell
 npm install wdio-intercept-service -D
 ```
 
-## Uso
+## Uso {#usage}
 
-### Uso com WebDriver CLI
+### Uso com WebDriver CLI {#usage-with-webdriver-cli}
 
 Deve ser tão fácil quanto adicionar wdio-intercept-service ao seu `wdio.conf.js`:
 
@@ -47,7 +47,7 @@ exports.config = {
 
 e você está pronto.
 
-### Uso com WebDriver Standalone
+### Uso com WebDriver Standalone {#usage-with-webdriver-standalone}
 
 Ao usar o WebdriverIO Standalone, as funções `before` e `beforeTest` / `beforeScenario` precisam ser chamadas manualmente.
 
@@ -86,7 +86,7 @@ describe('', async () => {
 
 Uma vez inicializado, algumas funções relacionadas são adicionadas à sua cadeia de comandos do navegador (veja [API](#api)).
 
-## Início Rápido
+## Início Rápido {#quickstart}
 
 Exemplo de uso:
 
@@ -114,34 +114,34 @@ assert.equal(request.method, 'GET');
 assert.equal(request.response.headers['content-length'], '42');
 ```
 
-## Navegadores suportados
+## Navegadores suportados {#supported-browsers}
 
 Deve funcionar com versões mais recentes de todos os navegadores. Por favor, reporte um problema se não parecer funcionar com o seu.
 
-## API
+## API {#api}
 
 Consulte o arquivo de declaração TypeScript para obter a sintaxe completa dos comandos personalizados adicionados ao objeto de navegador WebdriverIO. Em geral, qualquer método que aceita um objeto "options" como parâmetro pode ser chamado sem esse parâmetro para obter o comportamento padrão. Esses objetos "options opcionais" são seguidos por `?: = {}` e os valores padrão inferidos são descritos para cada método.
 
-### Descrições das Opções
+### Descrições das Opções {#option-descriptions}
 
 Esta biblioteca oferece uma pequena quantidade de configuração ao emitir comandos. As opções de configuração que são usadas por vários métodos são descritas aqui (veja a definição de cada método para determinar o suporte específico).
 
 * `orderBy` (`'START' | 'END'`): Esta opção controla a ordenação das requisições capturadas pelo interceptor, quando retornadas para o seu teste. Para compatibilidade com versões existentes desta biblioteca, a ordenação padrão é `'END'`, que corresponde a quando a requisição foi concluída. Se você definir a opção `orderBy` como `'START'`, então as requisições serão ordenadas de acordo com o horário em que foram iniciadas.
 * `includePending` (`boolean`): Esta opção controla se requisições ainda não concluídas serão retornadas. Para compatibilidade com versões existentes desta biblioteca, o valor padrão é `false`, e apenas requisições concluídas serão retornadas.
 
-### browser.setupInterceptor()
+### browser.setupInterceptor() {#browsersetupinterceptor}
 
 Captura chamadas ajax no navegador. Você sempre precisa chamar a função de configuração para avaliar requisições posteriormente.
 
-### browser.disableInterceptor()
+### browser.disableInterceptor() {#browserdisableinterceptor}
 
 Impede a captura adicional de chamadas ajax no navegador. Todas as informações de requisição capturadas são removidas. A maioria dos usuários não precisará desativar o interceptor, mas se um teste for particularmente longo ou exceder a capacidade de armazenamento da sessão, desativar o interceptor pode ser útil.
 
-### `browser.excludeUrls(urlRegexes: (string | RegExp)[])`
+### `browser.excludeUrls(urlRegexes: (string | RegExp)[])` {#browserexcludeurlsurlregexes-string--regexp}
 
 Exclui requisições de determinadas urls de serem registradas. Ele recebe uma matriz de strings ou expressões regulares. Antes de escrever no armazenamento, testa a url da requisição contra cada string ou regex. Se corresponder, a requisição não é escrita no armazenamento. Como disableInterceptor, isso pode ser útil se estiver encontrando problemas com o armazenamento da sessão excedendo a capacidade.
 
-### browser.expectRequest(method: string, url: string, statusCode: number)
+### browser.expectRequest(method: string, url: string, statusCode: number) {#browserexpectrequestmethod-string-url-string-statuscode-number}
 
 Faça expectativas sobre as requisições ajax que serão iniciadas durante o teste. Pode (e deve) ser encadeado. A ordem das expectativas deve mapear para a ordem das requisições sendo feitas.
 
@@ -149,15 +149,15 @@ Faça expectativas sobre as requisições ajax que serão iniciadas durante o te
 * `url` (`String`|`RegExp`): URL exata que é chamada na requisição como uma string ou RegExp para correspondência
 * `statusCode` (`Number`): código de status esperado da resposta
 
-### browser.getExpectations()
+### browser.getExpectations() {#browsergetexpectations}
 
 Método auxiliar. Retorna todas as expectativas que você criou até aquele ponto
 
-### browser.resetExpectations()
+### browser.resetExpectations() {#browserresetexpectations}
 
 Método auxiliar. Redefine todas as expectativas que você criou até aquele ponto
 
-### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})` {#browserassertrequests-orderby-start--end---}
 
 Chame este método quando todas as requisições ajax esperadas estiverem concluídas. Ele compara as expectativas com as requisições reais feitas e afirma o seguinte:
 
@@ -166,11 +166,11 @@ Chame este método quando todas as requisições ajax esperadas estiverem conclu
 - O método, a URL e o statusCode devem corresponder para cada requisição feita
 - O objeto de opções tem como padrão `{ orderBy: 'END' }`, ou seja, quando as requisições foram concluídas, para ser consistente com o comportamento da v4.1.10 e anteriores. Quando a opção `orderBy` é definida como `'START'`, as requisições serão ordenadas por quando foram iniciadas pela página.
 
-### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browserassertexpectedrequestsonly-inorder-boolean-orderby-start--end---}
 
 Semelhante a `browser.assertRequests`, mas valida apenas as requisições que você especifica em suas diretivas `expectRequest`, sem ter que mapear todas as requisições de rede que podem acontecer por perto. Se a opção `inOrder` for `true` (padrão), as requisições são esperadas para serem encontradas na mesma ordem em que foram configuradas com `expectRequest`.
 
-### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequestindex-number--includepending-boolean-orderby-start--end---}
 
 Para fazer afirmações mais sofisticadas sobre uma requisição específica, você pode obter detalhes para uma requisição específica. Você deve fornecer o índice baseado em 0 da requisição que deseja acessar, na ordem em que as requisições foram concluídas (padrão), ou iniciadas (passando a opção `orderBy: 'START'`).
 
@@ -201,19 +201,19 @@ Para fazer afirmações mais sofisticadas sobre uma requisição específica, vo
 
 **Para a API `fetch`, nós só suportamos dados de string e JSON!**
 
-### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequests-includepending-boolean-orderby-start--end---}
 
 Obtenha todas as requisições capturadas como uma matriz, suportando as mesmas opções opcionais que `getRequest`.
 
 **Retorna** matriz de objetos `request`.
 
-### browser.hasPendingRequests()
+### browser.hasPendingRequests() {#browserhaspendingrequests}
 
 Um método utilitário que verifica se alguma requisição HTTP ainda está pendente. Pode ser usado por testes para garantir que todas as requisições tenham sido concluídas dentro de um tempo razoável, ou para verificar se uma chamada para `getRequests()` ou `assertRequests()` incluirá todas as requisições HTTP desejadas.
 
 **Retorna** boolean
 
-## Suporte a TypeScript
+## Suporte a TypeScript {#typescript-support}
 
 Este plugin fornece seus próprios tipos TS. Basta apontar seu tsconfig para as extensões de tipo, como mencionado [aqui](https://webdriver.io/docs/typescript.html#framework-types):
 
@@ -224,7 +224,7 @@ Este plugin fornece seus próprios tipos TS. Basta apontar seu tsconfig para as 
 },
 ```
 
-## Executando os testes
+## Executando os testes {#running-the-tests}
 
 Versões recentes do Chrome e Firefox são necessárias para executar os testes localmente. Você pode precisar atualizar as dependências `chromedriver` e `geckodriver` para corresponder à versão instalada em seu sistema.
 
@@ -232,11 +232,11 @@ Versões recentes do Chrome e Firefox são necessárias para executar os testes 
 npm test
 ```
 
-## Contribuindo
+## Contribuindo {#contributing}
 
 Estou feliz com qualquer contribuição. Basta abrir um problema ou enviar um PR diretamente.  
 Observe que esta biblioteca de interceptação é escrita para funcionar com navegadores legados, como o Internet Explorer. Como tal, qualquer código usado em `lib/interceptor.js` deve ser pelo menos analisável pelo tempo de execução JavaScript do Internet Explorer.
 
-## Licença
+## Licença {#license}
 
 MIT

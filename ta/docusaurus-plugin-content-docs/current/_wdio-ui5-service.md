@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 :speech_balloon: [#wdi5 slack சேனல்](https://openui5.slack.com/) என்பது `wdi5` பற்றிய நட்பு ஆர்வத்தால் இயக்கப்படும் உரையாடலுக்கான இடமாகும் ([பதிவு இணைப்பு](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/))  
 :mega: அறிவிப்புகளுக்கு [Discussions](https://github.com/ui5-community/wdi5/discussions), [@\_wdi5\_ twitter கணக்கு](https://twitter.com/_wdi5_) மற்றும் [@\_wdi5\_ FOSStodon கணக்கு](https://fosstodon.org/@_wdi5_) ஆகியவற்றைப் பார்க்கவும்  
 
-## இயக்குனர் குழு
+## இயக்குனர் குழு {#steering-committee}
 
 `wdi5` ஆனது கருவிக்கான மூலோபாயம் மற்றும் அடுத்த படிகளை முடிவு செய்யும் சிறந்த நபர்களால் நிர்வகிக்கப்படுகிறது (கடைசி பெயரின் அகர வரிசையில்):
 
@@ -31,7 +31,7 @@ import TabItem from '@theme/TabItem';
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### முன்னாள் குழு உறுப்பினர்கள்
+### முன்னாள் குழு உறுப்பினர்கள் {#former-committee-members}
 
 எங்கள் பயணத்தில் உடனிருந்ததற்கு நன்றி! 🏅
 
@@ -39,7 +39,7 @@ import TabItem from '@theme/TabItem';
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - ஜூலை 2022..அக்டோபர் 2022
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - அக்டோபர் 2022..அக்டோபர் 2023
 
-## நன்றி
+## நன்றி {#credits}
 
 உள்கட்டமைப்பை எங்களுக்கு வழங்கியதற்கு :raised_hands::
 
@@ -48,7 +48,7 @@ import TabItem from '@theme/TabItem';
 
 (<a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>க்கு திரும்ப அனுப்புதல்)
 
-## உரிமம்
+## உரிமம் {#license}
 
 இந்த வேலை Apache 2.0 மற்றும் Derived Beer-ware 🍺 உரிமம் ஆகிய இரண்டின் கீழ் உரிமம் பெற்றது. அதிகாரப்பூர்வ உரிமம் Apache 2.0 ஆக இருக்கும், ஆனால் இறுதியில் நீங்கள் இந்த வேலையைப் பயன்படுத்தினால் அவற்றில் ஒன்றைத் தேர்ந்தெடுக்கலாம்.
 

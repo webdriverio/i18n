@@ -8,7 +8,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 Um runner no WebdriverIO orquestra como e onde os testes são executados ao usar o testrunner. O WebdriverIO atualmente suporta dois tipos diferentes de runner: local runner e browser runner.
 
-## Local Runner
+## Local Runner {#local-runner}
 
 O [Local Runner](https://www.npmjs.com/package/@wdio/local-runner) inicia seu framework (por exemplo, Mocha, Jasmine ou Cucumber) dentro de um processo worker e executa todos os seus arquivos de teste dentro do seu ambiente Node.js. Cada arquivo de teste é executado em um processo worker separado por capability, permitindo máxima concorrência. Cada processo worker usa uma única instância de navegador e, portanto, executa sua própria sessão de navegador, permitindo máximo isolamento.
 
@@ -19,7 +19,7 @@ Como cada teste é executado em seu próprio processo isolado, não é possível
 
 Se nada mais for definido no `wdio.conf.js`, o Local Runner é o runner padrão no WebdriverIO.
 
-### Instalação
+### Instalação {#install}
 
 Para usar o Local Runner, você pode instalá-lo via:
 
@@ -27,7 +27,7 @@ Para usar o Local Runner, você pode instalá-lo via:
 npm install --save-dev @wdio/local-runner
 ```
 
-### Configuração
+### Configuração {#setup}
 
 O Local Runner é o runner padrão no WebdriverIO, então não há necessidade de defini-lo dentro do seu `wdio.conf.js`. Se você quiser defini-lo explicitamente, pode fazer o seguinte:
 
@@ -40,7 +40,7 @@ export const {
 }
 ```
 
-## Browser Runner
+## Browser Runner {#browser-runner}
 
 Ao contrário do [Local Runner](https://www.npmjs.com/package/@wdio/local-runner), o [Browser Runner](https://www.npmjs.com/package/@wdio/browser-runner) inicia e executa o framework dentro do navegador. Isso permite que você execute testes unitários ou testes de componentes em um navegador real, em vez de em um JSDOM, como muitos outros frameworks de teste. O bundle de testes é executado no Chrome 90, Edge 90, Firefox 90 e Safari 14.1 ou mais recentes. Veja [Suporte a navegadores](/docs/component-testing#browser-support).
 
@@ -68,7 +68,7 @@ Este runner usa o [Vite](https://vitejs.dev/) para compilar seu código de teste
 
 Cada arquivo de teste / grupo de arquivos de teste é executado em uma única página, o que significa que entre cada teste a página é recarregada para garantir o isolamento entre os testes.
 
-### Instalação
+### Instalação {#install-1}
 
 Para usar o Browser Runner, você pode instalá-lo via:
 
@@ -76,7 +76,7 @@ Para usar o Browser Runner, você pode instalá-lo via:
 npm install --save-dev @wdio/browser-runner
 ```
 
-### Configuração
+### Configuração {#setup-1}
 
 Para usar o Browser runner, você precisa definir uma propriedade `runner` dentro do seu arquivo `wdio.conf.js`, por exemplo:
 
@@ -89,11 +89,11 @@ export const {
 }
 ```
 
-### Opções do Runner
+### Opções do Runner {#runner-options}
 
 O Browser runner permite as seguintes configurações:
 
-#### `preset`
+#### `preset` {#preset}
 
 Se você testa componentes usando um dos frameworks mencionados acima, pode definir um preset que garante que tudo esteja configurado de imediato. Esta opção não pode ser usada em conjunto com `viteConfig`.
 
@@ -110,7 +110,7 @@ export const {
 }
 ```
 
-#### `viteConfig`
+#### `viteConfig` {#viteconfig}
 
 Defina sua própria [configuração do Vite](https://vitejs.dev/config/). Você pode passar um objeto personalizado ou importar um arquivo `vite.conf.ts` existente se usar o Vite.js para desenvolvimento. Observe que o WebdriverIO mantém configurações personalizadas do Vite para configurar o ambiente de testes.
 
@@ -136,46 +136,46 @@ export const {
 }
 ```
 
-#### `headless`
+#### `headless` {#headless}
 
 Se definido como `true`, o runner atualizará as capabilities para executar os testes em modo headless. Por padrão, isso é ativado em ambientes de CI onde uma variável de ambiente `CI` está definida como `'1'` ou `'true'`.
 
 __Tipo:__ `boolean`<br />
 __Padrão:__ `false`, definido como `true` se a variável de ambiente `CI` estiver definida
 
-#### `rootDir`
+#### `rootDir` {#rootdir}
 
 Diretório raiz do projeto.
 
 __Tipo:__ `string`<br />
 __Padrão:__ `process.cwd()`
 
-#### `coverage`
+#### `coverage` {#coverage}
 
 O WebdriverIO suporta relatórios de cobertura de testes através do [`istanbul`](https://istanbul.js.org/). Veja [Opções de Cobertura](#coverage-options) para mais detalhes.
 
 __Tipo:__ `object`<br />
 __Padrão:__ `undefined`
 
-### Opções de Cobertura
+### Opções de Cobertura {#coverage-options}
 
 As seguintes opções permitem configurar os relatórios de cobertura.
 
-#### `enabled`
+#### `enabled` {#enabled}
 
 Ativa a coleta de cobertura.
 
 __Tipo:__ `boolean`<br />
 __Padrão:__ `false`
 
-#### `include`
+#### `include` {#include}
 
 Lista de arquivos incluídos na cobertura como padrões glob.
 
 __Tipo:__ `string[]`<br />
 __Padrão:__ `[**]`
 
-#### `exclude`
+#### `exclude` {#exclude}
 
 Lista de arquivos excluídos da cobertura como padrões glob.
 
@@ -199,75 +199,75 @@ __Padrão:__
 ]
 ```
 
-#### `extension`
+#### `extension` {#extension}
 
 Lista de extensões de arquivo que o relatório deve incluir.
 
 __Tipo:__ `string | string[]`<br />
 __Padrão:__ `['.js', '.cjs', '.mjs', '.ts', '.mts', '.cts', '.tsx', '.jsx', '.vue', '.svelte']`
 
-#### `reportsDirectory`
+#### `reportsDirectory` {#reportsdirectory}
 
 Diretório onde o relatório de cobertura será gravado.
 
 __Tipo:__ `string`<br />
 __Padrão:__ `./coverage`
 
-#### `reporter`
+#### `reporter` {#reporter}
 
 Reporters de cobertura a serem usados. Veja a [documentação do istanbul](https://istanbul.js.org/docs/advanced/alternative-reporters/) para uma lista detalhada de todos os reporters.
 
 __Tipo:__ `string[]`<br />
 __Padrão:__ `['text', 'html', 'clover', 'json-summary']`
 
-#### `perFile`
+#### `perFile` {#perfile}
 
 Verifica os limites por arquivo. Veja `lines`, `functions`, `branches` e `statements` para os limites propriamente ditos.
 
 __Tipo:__ `boolean`<br />
 __Padrão:__ `false`
 
-#### `clean`
+#### `clean` {#clean}
 
 Limpa os resultados de cobertura antes de executar os testes. O diretório de relatórios só é limpo quando `enabled` é `true`, portanto, a saída existente nele é mantida intacta enquanto a cobertura estiver desativada.
 
 __Tipo:__ `boolean`<br />
 __Padrão:__ `true`
 
-#### `lines`
+#### `lines` {#lines}
 
 Limite para linhas.
 
 __Tipo:__ `number`<br />
 __Padrão:__ `undefined`
 
-#### `functions`
+#### `functions` {#functions}
 
 Limite para funções.
 
 __Tipo:__ `number`<br />
 __Padrão:__ `undefined`
 
-#### `branches`
+#### `branches` {#branches}
 
 Limite para ramificações (branches).
 
 __Tipo:__ `number`<br />
 __Padrão:__ `undefined`
 
-#### `statements`
+#### `statements` {#statements}
 
 Limite para instruções (statements).
 
 __Tipo:__ `number`<br />
 __Padrão:__ `undefined`
 
-### Limitações
+### Limitações {#limitations}
 
 Ao usar o browser runner do WebdriverIO, é importante observar que diálogos que bloqueiam a thread, como `alert` ou `confirm`, não podem ser usados nativamente. Isso ocorre porque eles bloqueiam a página web, o que significa que o WebdriverIO não consegue continuar se comunicando com a página, fazendo com que a execução trave.
 
 Nessas situações, o WebdriverIO fornece mocks padrão com valores de retorno padrão para essas APIs. Isso garante que, se o usuário acidentalmente usar web APIs de popup síncronas, a execução não trave. No entanto, ainda é recomendado que o usuário faça mock dessas web APIs para uma melhor experiência. Leia mais em [Mocking](/docs/component-testing/mocking).
 
-### Exemplos
+### Exemplos {#examples}
 
 Não deixe de conferir a documentação sobre [testes de componentes](https://webdriver.io/docs/component-testing) e dê uma olhada no [repositório de exemplos](https://github.com/webdriverio/component-testing-examples) para ver exemplos usando esses e vários outros frameworks.

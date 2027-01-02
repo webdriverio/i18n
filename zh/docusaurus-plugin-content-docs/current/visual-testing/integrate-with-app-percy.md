@@ -3,16 +3,16 @@ id: integrate-with-app-percy
 title: 移动应用程序
 ---
 
-## 将WebdriverIO测试与App Percy集成
+## 将WebdriverIO测试与App Percy集成 {#integrate-your-webdriverio-tests-with-app-percy}
 
 在集成之前，您可以探索[App Percy的WebdriverIO示例构建教程](https://www.browserstack.com/docs/app-percy/sample-build/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)。
 将您的测试套件与BrowserStack App Percy集成，以下是集成步骤概述：
 
-### 步骤1：在Percy仪表板上创建新的应用项目
+### 步骤1：在Percy仪表板上创建新的应用项目 {#step-1-create-new-app-project-on-percy-dashboard}
 
 [登录](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)Percy并[创建一个新的应用类型项目](https://www.browserstack.com/docs/app-percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)。创建项目后，您将看到一个`PERCY_TOKEN`环境变量。Percy将使用`PERCY_TOKEN`来知道将截图上传到哪个组织和项目。您将在接下来的步骤中需要这个`PERCY_TOKEN`。
 
-### 步骤2：将项目令牌设置为环境变量
+### 步骤2：将项目令牌设置为环境变量 {#step-2-set-the-project-token-as-an-environment-variable}
 
 运行给定命令将PERCY_TOKEN设置为环境变量：
 
@@ -22,7 +22,7 @@ $Env:PERCY_TOKEN="<your token here>"    // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### 步骤3：安装Percy包
+### 步骤3：安装Percy包 {#step-3-install-percy-packages}
 
 安装建立测试套件集成环境所需的组件。
 要安装依赖项，请运行以下命令：
@@ -31,7 +31,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli
 ```
 
-### 步骤4：安装依赖项
+### 步骤4：安装依赖项 {#step-4-install-dependencies}
 
 安装Percy Appium应用
 
@@ -39,7 +39,7 @@ npm install --save-dev @percy/cli
 npm install --save-dev @percy/appium-app
 ```
 
-### 步骤5：更新测试脚本
+### 步骤5：更新测试脚本 {#step-5-update-test-script}
 确保在代码中导入@percy/appium-app。
 
 以下是使用percyScreenshot函数的示例测试。在需要截图的地方使用此函数。
@@ -59,7 +59,7 @@ describe('Appium webdriverio test example', function() {
 ```sh
 percyScreenshot(driver, name[, options])
 ```
-### 步骤6：运行您的测试脚本
+### 步骤6：运行您的测试脚本 {#step-6-run-your-test-script}
 
 使用`percy app:exec`运行您的测试。
 
@@ -80,7 +80,7 @@ $ percy app:exec -- appium test command
 [percy] Done!
 ```
 
-## 访问以下页面了解更多详情：
+## 访问以下页面了解更多详情： {#visit-the-following-pages-for-more-details}
 - [将WebdriverIO测试与Percy集成](https://www.browserstack.com/docs/app-percy/integrate/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [环境变量页面](https://www.browserstack.com/docs/app-percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [使用BrowserStack SDK集成](https://www.browserstack.com/docs/app-percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)（如果您使用的是BrowserStack Automate）。

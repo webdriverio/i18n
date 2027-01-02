@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 一个失败的 Selenium 测试只会给你一段堆栈跟踪，例如 `NoSuchElementException` 或等待超时，却不会告诉你那一刻页面是什么样子、哪个请求失败了，或者浏览器控制台输出了什么。[WebdriverIO DevTools](/docs/devtools) 会为 Selenium 测试的每一条 WebDriver 命令记录下所有这些信息，支持 JavaScript（Mocha、Jest、Cucumber 或普通脚本）和 Python（pytest 或普通脚本）。使用**实时模式（live mode）**可以观察失败的测试、检查每一个步骤并在本地重新运行；使用**追踪模式（trace mode）**可以在 CI 中为每次失败保留一个可回放的文件。你无需重写测试，也无需切换到 WebdriverIO。
 
-## 使用 pytest 调试失败的 Python Selenium 测试
+## 使用 pytest 调试失败的 Python Selenium 测试 {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Python 用户应从 PyPI 安装 `selenium-devtools-py`，而不是 npm 包 `@wdio/selenium-devtools`。整个流程只需三条命令，测试文件保持不变：
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` 会在测试运行时打开仪表板。在 CI 中，请改为添加 `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure`，以便为每个失败的测试保留一份可回放的追踪。在下方的标签页中选择 **Python** 即可查看每个步骤的详细信息。
 
-## 设置 DevTools
+## 设置 DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ def test_login(driver):
 </TabItem>
 </Tabs>
 
-## 在本地调试失败的测试
+## 在本地调试失败的测试 {#debug-a-failing-test-on-your-machine}
 
 运行失败的测试：
 
@@ -142,7 +142,7 @@ DevTools 仪表板会在一个新的浏览器窗口中打开，并随着测试�
 
 断言（JavaScript 中来自 `node:assert`，pytest 下为普通的 `assert`）会作为独立的行显示，并带有期望值和实际值，因此错误的值会出现在列表中读取它的命令旁边。
 
-## 调试在本地通过但在 CI 中失败的测试
+## 调试在本地通过但在 CI 中失败的测试 {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI 中没有可以打开仪表板的屏幕，因此请改为记录追踪，并且只保留失败的测试。
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 追踪默认会遮盖密码字段以及 `Authorization`、`Cookie` 和 `Set-Cookie` 请求头。在分享追踪之前，请为其他值（例如 API 令牌）添加 [secrets](/docs/devtools/dashboard#secret-redaction)：在 JavaScript 中使用 `secrets` 选项，在 pytest 下使用 `--devtools-secret-env <NAME>`。
 
-## 调试不稳定的测试
+## 调试不稳定的测试 {#debug-a-flaky-test}
 
 不稳定（flaky）的测试会在一次运行中失败，而在下一次运行中通过。与其并排阅读两份日志，不如直接比较这两次运行。
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## 将失败交给编码智能体
+## 将失败交给编码智能体 {#hand-a-failure-to-a-coding-agent}
 
 每份追踪都包含 `transcript.md`，这是一份 Markdown 格式的摘要，记录了测试的命令及其选择器、值和错误。将你的智能体指向失败测试的追踪，并让它先阅读 `transcript.md`；或者在播放器的 **Transcript** 标签页中点击 **Copy**，将记录和失败的错误粘贴到聊天中。
 
-## 故障排查
+## 故障排查 {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`**（JavaScript）。适配器找不到用于打开仪表板窗口的 Chrome。运行会继续进行；请在任意浏览器中打开打印出的 URL。
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **一个测试出现了两行。** `DevTools.startTest()` 和 `DevTools.endTest()` 仅用于普通脚本。在 Mocha、Jest 或 Cucumber 下，适配器已经知道每个测试的开始和结束位置；请删除这些调用。
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium)：JavaScript 和 Python 的所有选项，以及 Jest、Cucumber 和普通脚本的设置方法。
 - [追踪模式](/docs/devtools/wdio/trace-mode)：追踪包含哪些内容，以及粒度和保留策略如何工作。

@@ -64,7 +64,7 @@ docker run -it mytest
 
 Подробнее о настройке Docker-образа читайте в [документации Docker](https://docs.docker.com/).
 
-## Образы, в которых WebdriverIO загружает браузер
+## Образы, в которых WebdriverIO загружает браузер {#images-where-webdriverio-downloads-the-browser}
 
 Если в образе нет браузера, WebdriverIO самостоятельно загружает Chrome, Chromium, Firefox и Chromedriver. Chrome, Chromium и Chromedriver поставляются в виде zip-файлов, и WebdriverIO распаковывает их с помощью команды `unzip` в Linux и macOS (`tar.exe` или PowerShell в Windows). В облегчённых образах, таких как `node:24-slim`, и в минимальных образах Alpine утилита `unzip` отсутствует, поэтому установите её в своём `Dockerfile`:
 

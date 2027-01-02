@@ -15,7 +15,7 @@ JavaScript では **Mocha**、**Jest**、**Cucumber**、またはプレーンな
 
 下のタブで言語を選択してください。選択はページ全体に反映されます。
 
-## インストール
+## インストール {#installation}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -48,7 +48,7 @@ selenium-devtools install-backend
 </TabItem>
 </Tabs>
 
-## セットアップ
+## セットアップ {#setup}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -57,7 +57,7 @@ selenium-devtools install-backend
 
 以下の各ブロックは、`DevTools.configure(...)` の呼び出しを含む**完全なコピー＆ペースト可能なサンプル**です。使用するランナーを選び、スニペットをプロジェクトに配置して実行してください。
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > 代替方法：ファイルごとのインポートを省略し、`mocha --require @wdio/selenium-devtools` を使って実行全体で一度だけプラグインを読み込むこともできます。デフォルト以外のオプションを使いたい場合は、どこかで一度 `DevTools.configure(...)` を呼び出す必要があります。
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ describe('login flow', () => {
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 Cucumber はファイルを分割する構成のため、3 つの小さなファイルを使います。プラグインを読み込むもの、World/フック用のもの、ステップ定義用のものです。
 
@@ -223,7 +223,7 @@ After(async function () {
 cucumber-js --config cucumber.json
 ```
 
-### プレーンな Node スクリプト（テストランナーなし）
+### プレーンな Node スクリプト（テストランナーなし） {#plain-node-script-no-test-runner}
 
 `node tests/google.test.js` を直接実行する場合、プラグインが自動でフックできるランナーはありません。デフォルトでは、スクリプト全体を表す単一の「Selenium Session」テストがダッシュボードに表示されます。スクリプトが終了すると、そのテストは passed として閉じられ（またはすでに持っていた状態を維持し）、そのスイートが確定されるため、ダッシュボードには実行が終了したと表示されます。ドライバーを終了して別のドライバーを作成するスクリプトでも、それは同じ 1 つのテストです。名前付きのテスト境界を得るには、処理の前後で `DevTools.startTest` / `endTest` を呼び出します。`startTest` で開始したテストは、スクリプト終了時ではなく、自分で呼び出した `endTest` によって閉じられます：
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 テストファイルには何も追加しません。プラグインは自動的に検出され、フラグでその実行に対して有効化されます：
 
@@ -300,7 +300,7 @@ devtools = true
 
 ライブモードでは、ダッシュボードは専用のブラウザーウィンドウで開き、何が起きたかを調査できるよう**実行後も開いたまま**になります。終了するにはウィンドウを閉じる（または `Ctrl-C`）してください。オプトインしていても、2 種類の実行はキャプチャされません。何も実行されない `--collect-only` と、テストが 1 つも収集されなかった実行です（そうしないと、パスの打ち間違いで空のダッシュボードにターミナルが止められてしまいます）。
 
-### プレーンな Python スクリプト（テストランナーなし）
+### プレーンな Python スクリプト（テストランナーなし） {#plain-python-script-no-test-runner}
 
 既存の Selenium コードの前後に 2 行を追加します：
 
@@ -322,13 +322,13 @@ devtools.disable()
 
 バックエンドを起動できない、または到達できない場合、`enable()` は警告をログに出力して `None` を返します。キャプチャはスキップされますがテストは実行されます。ダッシュボードがないことでスイートが失敗することはありません。
 
-### 並列実行（`pytest -n`）
+### 並列実行（`pytest -n`） {#parallel-runs-pytest--n}
 
 **pytest-xdist は追加設定なしで動作します。** 1 つの実行に報告するすべてのプロセスは run id について合意している必要があり、そうでないとバックエンドは各接続を新しい実行として扱い、前の実行がキャプチャした内容を消去してしまいます。xdist では合意が取れています。プラグインは**コントローラー**でも読み込まれ、そこでキャプチャを有効にすると、xdist がワーカーを生成する前に id が決定されます。ワーカーは子プロセスなので、それを継承します。
 
 実際に別々の実行として扱われるのは、2 つの独立した `pytest` の呼び出し、または環境変数なしで起動されたワーカーです。そのようなプロセスを 1 つの実行にまとめるには、自分で `DEVTOOLS_RUN_ID` を export してください。
 
-### 実行コントロール（Run、Rerun、Run-all）
+### 実行コントロール（Run、Rerun、Run-all） {#run-controls-run-rerun-run-all}
 
 3 つとも pytest でもプレーンなスクリプトでも動作します。再実行は実行中のプロセスへのメッセージではありません。バックエンドは、アダプターが起動時に公開したコマンドから新しいプロセスを生成します。対応できないコントロールは、理由とともに無効化されます。
 
@@ -339,7 +339,7 @@ devtools.disable()
 
 2 つの制限があります。接続した時点ですでに起動していたダッシュボードは、起動されたディレクトリを保持します。また `pytest -n` では、ダッシュボードの状態は最後に接続したワーカーのものになります。
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 失敗した行には、Rerun の横に 2 つ目のボタンがあります。これは試行のスナップショットを取り、テストを再実行し、**Compare** タブで 2 つの差分（コマンド、コンソール、ネットワーク）を並べて表示します。スナップショットは再実行の開始前に取られます。新しい実行が接続した後の保存は拒否されます（HTTP 409）。通常の Rerun はすべてのベースラインを破棄するため、通常の再実行後は Compare タブが消えます。
 
@@ -441,7 +441,7 @@ DevTools.configure({
 
 バックエンドは Node アプリケーションであるため、**すべてのモードで Node.js 22.23.4+、24.22.1+ または 26.15.1+ が利用可能である必要があります**（eMudhra 中間 CA の侵害に対する CA ストアの修正を含む最初のリリースであり、26 では CVE-2026-143945 に対する `JSON.parse` の修正を含む最初のリリースです。奇数系列の 23 と 25 は拒否されます）。ダッシュボードウィンドウが一切開かないトレースモードでも同様です。UI だけの問題ではありません。ページコレクターはバックエンドから配信され、イベントストリーム全体がその WebSocket を経由し、トレースモードではアーカイブを構築するのもバックエンドです。`enable()` は最初に Node の有無を確認し、後になって起動タイムアウトとして失敗するのではなく、何が不足しているかを示します。アダプターは、次の順序でバックエンドを探すか起動します：この実行を再実行として生成したバックエンド、次に `DEVTOOLS_PORT`（接続）、次に `DEVTOOLS_BACKEND_CMD`、次に `selenium-devtools install-backend` でインストールされたバックエンド、次に `npx @wdio/devtools-backend@<pinned version>`。バックエンドが常にアダプターの通信仕様を話すよう、固定バージョンはアダプターのリリースごとに決められています。バックエンドは、アダプターが各コマンドの後に実行するページスクリプト（コレクターの準備確認、その注入とドレイン、ナビゲーションタイミングの読み取り）も配信するため、スクリプトは JavaScript アダプターが実行するものと同じです。自分で起動したバックエンド、または `DEVTOOLS_PORT` や `DEVTOOLS_BACKEND_CMD` で接続するバックエンドは、アダプターの固定バージョン以上である必要があります。それより古い場合、実行は警告をログに出力し、DOM の再生とナビゲーションタイミングを無効にしたまま続行します。自分で管理したい場合は[バックエンドを単独で実行する](/docs/devtools/dashboard#running-the-backend-on-its-own)を参照するか、すでに実行中のバックエンドを `DEVTOOLS_PORT` で指定してください。その場合、ローカルの Node は不要です。
 
-### アサーション {#assertions}
+### アサーション {#assertions-1}
 
 成功・失敗した `assert` 文は **expected** と **actual** を持つ行として表示され、失敗は Errors タブに届きます。Python の `assert` は呼び出しではなく文であるため、Node アダプターの `node:assert` へのパッチとは異なり、ラップするものがありません。結果はランナーから取得します。
 
@@ -474,7 +474,7 @@ DevTools.configure({
 
 トレースモードでは、バックエンドのポートバインド、UI ウィンドウ、`screencast` オプションはすべてスキップされます。機能の完全なリファレンス（アーティファクトの内容、ビューアー、モバイルテスト、`zip` と `ndjson-directory` の使い分け）については、[Trace Mode ページ](/docs/devtools/wdio/trace-mode)を参照してください。
 
-### テストごとのアーティファクトと保持
+### テストごとのアーティファクトと保持 {#per-test-artifacts-and-retention}
 
 `traceGranularity: 'test'` では各テストが専用のアーティファクトフォルダーを持ち、`tracePolicy` がどれを保持するか（例：`retain-on-failure`）を決定します。このモードでは、テストごとの `screenshot`（PNG）と `video`（`.webm`）のキャプチャや、フレーム単位のスクラブのためにトレースに記録される密な `filmstrip` の有効化も可能です。`allure-js-commons` ランナーアダプターが有効な場合、テストごとのトレース / スクリーンショット / 動画は Allure レポートにインラインで添付されます（`emitArtifactsManifest` も自動で有効化されます）。それ以外の場合は `test-results/` に書き出され、マニフェストに記録されます。
 
@@ -597,7 +597,7 @@ pytest では、明示的な `devtools_trace` の値は、そのレベル以下�
 </TabItem>
 </Tabs>
 
-### トレースの表示
+### トレースの表示 {#viewing-the-trace}
 
 任意のトレース `.zip` を、ファーストパーティのプレイヤー（専用の **player** モードで動作する同じ DevTools UI）で開きます：
 
@@ -615,7 +615,7 @@ Selenium アダプターは各スクリーンショットと並行して、ペ�
 
 何もインストールせずにトレースを開くには、またはトレースへのリンクを共有するには、[trace.webdriver.io](https://trace.webdriver.io) の[ホスト型プレイヤー](/docs/devtools/trace-player#hosted-player)を使用してください。zip はブラウザーのタブ内で解析され、何もアップロードされません。`?trace=<url>` で URL から zip を開くことができ、[リンク](/docs/devtools/trace-player#links)では開く際のアクションとタブを指定できます。
 
-## 公開 API
+## 公開 API {#public-api}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -661,7 +661,7 @@ pytest では、プラグインが `--devtools` / `--devtools-trace`（または
 </TabItem>
 </Tabs>
 
-## サンプル
+## サンプル {#examples}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -691,7 +691,7 @@ Python のサンプルは [`examples/selenium-py/`](https://github.com/webdriver
 </TabItem>
 </Tabs>
 
-## 機能
+## 機能 {#features}
 
 Selenium アダプターは、両方の言語で WebdriverIO と同じ DevTools UI の体験を提供します。以下のすべての機能は、機能ごとの設定なしで自動的にキャプチャされます。JavaScript では基本の `DevTools.configure({})`、Python では `pytest --devtools` だけで十分です。コンソールとネットワークは Selenium の BiDi ハンドラー経由でストリーミングされ、JavaScript では注入されたコレクターへのフォールバックがあります。リンク先は各機能の完全なリファレンスです。
 
@@ -716,7 +716,7 @@ Python では、実行自体の出力も Console タブに届きます。Python 
 
 Python ではスクリーンキャストに設定は不要です。Chrome は CDP 経由でフレームをストリーミングし、他のブラウザーは各コマンドのスクリーンショットにフォールバックします。`.webm` のエンコードには `PATH` 上の `ffmpeg` が必要です。トレースモードでは、同じフレームが `.webm` の代わりにアーカイブの密なフィルムストリップになるため、何もエンコードされず `ffmpeg` は不要です。プッシュされるストリームがない場合、そのフィルムストリップは、キャプチャされたコマンドのスクリーンショットに加え、待機中のポーリングと最大 200 ms ごとの読み取りから構築されます（[トレースモード](#trace-mode)を参照）。
 
-## 仕組み
+## 仕組み {#how-it-works}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -750,13 +750,13 @@ BiDi が利用可能な場合（Chrome ≥114）、コンソールログ、JavaS
 </TabItem>
 </Tabs>
 
-## モバイル（Appium）
+## モバイル（Appium） {#mobile-appium}
 
 Appium のセッションは、両方の言語で、ライブモードとトレースモードの両方でキャプチャされます。モバイルブラウザーのセッションはデスクトップのものと同様にキャプチャされます。ネイティブアプリでは、コマンド、スクリーンショット、要素データはプラットフォームの XML ツリーから取得され、DOM はありません。トレースモードでは、各アクションの要素リストとアクセシビリティツリーは、スクリーンショットと並行して読み取られるアプリのページソースから構築されます。iOS では、これがキャプチャコストの大部分を占めます。Python アダプターはページソースをダッシュボードのバックエンドに送信し、バックエンドがトレースを書き出す際にそれらを構築します。このアダプターは起動時の capabilities から判断するため、ハイブリッドアプリの webview 部分は、ネイティブのままであるかのようにキャプチャされます（コンテキストの切り替えに追従するのは WebdriverIO サービスのみです）。
 
 JavaScript では `pnpm demo:selenium:mobile`、Python では `pnpm demo:python:mobile` を、ビルド済みの devtools リポジトリのチェックアウトのルートから実行して試してください（セットアップ手順は[サンプルの実行](/docs/devtools/mobile#running-an-example)を参照）。`DEVTOOLS_MOBILE_PLATFORM=ios` で iOS の spec を実行し、`DEVTOOLS_MOBILE=web` でデバイス自身のブラウザーを操作します。前提条件は [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md) にあります。モバイルの完全なリファレンスについては [Mobile Testing ページ](/docs/devtools/mobile)を参照してください。ネイティブアプリのネットワークは、セッションで `appium:intercept: true` を設定し、Appium が appium-interceptor プラグインを実行している場合にキャプチャされます。[ネイティブアプリのネットワーク](/docs/devtools/mobile#native-app-network)を参照してください。
 
-## 制限事項
+## 制限事項 {#limitations}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>

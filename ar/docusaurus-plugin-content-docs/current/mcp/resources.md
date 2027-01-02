@@ -6,16 +6,16 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 توفر موارد MCP وصولاً للقراءة فقط إلى حالة الجلسة المباشرة. وعلى عكس الأدوات، يسحب نموذج الذكاء الاصطناعي الموارد متى شاء؛ فهي لا تنفذ أي إجراءات. تستخدم جميع الموارد مخطط URI ‏`wdio://`.
 
-## متى تستخدم الموارد مقابل الأدوات
+## متى تستخدم الموارد مقابل الأدوات {#when-to-use-resources-vs-tools}
 
 - **الموارد** — الحالة المحيطة التي تتغير أثناء تفاعلك: العناصر الحالية، ولقطة الشاشة، وملفات تعريف الارتباط (cookies)، وشجرة إمكانية الوصول. اقرأها قبل تنفيذ أي إجراء لفهم ما يظهر على الشاشة.
 - **الأدوات** — الإجراءات التي تغير الحالة: النقر، والتنقل، وتعيين القيمة.
 
 فضّل استخدام `wdio://session/current/elements` بدلاً من `get_screenshot` لاكتشاف العناصر؛ فهو يعيد محددات (selectors) جاهزة للاستخدام ويستهلك عدداً أقل بكثير من الرموز (tokens).
 
-## سجل الجلسات
+## سجل الجلسات {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 فهرس بجميع جلسات المتصفح والتطبيقات مع البيانات الوصفية وعدد الخطوات.
 
@@ -36,31 +36,31 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 سجل خطوات بصيغة JSON للجلسة النشطة حالياً. يحتوي على جميع خطوات الأتمتة المسجلة مع أسماء الأدوات والمعاملات والطوابع الزمنية.
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 شيفرة WebdriverIO بلغة JavaScript مولّدة للجلسة النشطة حالياً. تُولَّد تلقائياً من الخطوات المسجلة. الصقها في ملف اختبار WebdriverIO لإعادة تشغيل الجلسة.
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 سجل الخطوات لجلسة محددة حسب المعرّف. قالب URI — استبدل `{sessionId}` بالمعرّف من `wdio://sessions`.
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 شيفرة WebdriverIO بلغة JavaScript مولّدة لجلسة محددة حسب المعرّف. قالب URI — استبدل `{sessionId}` بالمعرّف من `wdio://sessions`.
 
-## حالة الصفحة المباشرة (الجلسة الحالية)
+## حالة الصفحة المباشرة (الجلسة الحالية) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 العناصر القابلة للتفاعل في الصفحة الحالية. يعيد محددات جاهزة للاستخدام، ونص العناصر، ومعلومات الظهور.
 
@@ -70,7 +70,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 شجرة إمكانية الوصول للصفحة الحالية. تعيد جميع العقد افتراضياً مع سمات الدور والاسم والمحدد والحالة. للمتصفح فقط. على الأجهزة المحمولة، استخدم `wdio://session/current/elements`.
 
@@ -94,7 +94,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 لقطة شاشة للصفحة أو الشاشة الحالية كصورة مُرمّزة بصيغة base64. يتم تغيير حجمها تلقائياً (بحد أقصى 2000 بكسل) وضغطها (بحد أقصى 1 ميغابايت).
 
@@ -102,7 +102,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 جميع ملفات تعريف الارتباط لجلسة المتصفح الحالية.
 
@@ -121,7 +121,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 جميع علامات تبويب المتصفح المفتوحة في الجلسة الحالية. للمتصفح فقط.
 
@@ -140,7 +140,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 سياقات الأتمتة المتاحة (NATIVE_APP، WEBVIEW). للأجهزة المحمولة فقط.
 
@@ -150,7 +150,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 سياق الأتمتة النشط حالياً. للأجهزة المحمولة فقط.
 
@@ -160,7 +160,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 حالة دورة حياة التطبيق لمعرّف حزمة معين. للأجهزة المحمولة فقط. قالب URI — استبدل `{bundleId}` بمعرّف حزمة iOS أو اسم حزمة Android.
 
@@ -175,7 +175,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 تجاوز الموقع الجغرافي الحالي للجهاز الذي تم تعيينه بواسطة `set_geolocation`.
 
@@ -189,7 +189,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 سجلات الجلسة الحالية. يعيد رسائل وحدة تحكم المتصفح واستثناءات JavaScript (جلسات Chromium)، أو مخرجات logcat ‏(Android)، أو سجلات الأعطال/syslog ‏(iOS).
 
@@ -205,13 +205,13 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 الإمكانات (capabilities) الخام التي أعادها خادم WebDriver أو Appium للجلسة الحالية. استخدمها لتصحيح الأخطاء؛ فهي تعرض القيم الفعلية التي قبلها برنامج التشغيل، بما في ذلك القيم الافتراضية التي طبقها مزود الخدمة السحابية أو Appium.
 
-## مزودو الخدمات السحابية
+## مزودو الخدمات السحابية {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 رابط تنزيل خاص بالمنصة وتعليمات إعداد الخدمة الخلفية (daemon) للملف التنفيذي BrowserStack Local. اقرأه قبل استخدام `tunnel: true` أو `tunnel: "external"` مع `provider: "browserstack"`؛ فهو يحتوي على الأوامر الدقيقة لنظام التشغيل والمعمارية الخاصين بك.
 
@@ -231,7 +231,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 رابط تنزيل خاص بالمنصة وتعليمات إعداد الخدمة الخلفية لـ Sauce Connect Proxy. اقرأه قبل استخدام `tunnel: "external"` مع `provider: "saucelabs"`؛ أما مع `tunnel: true` فإن SDK يدير Sauce Connect تلقائياً.
 
@@ -251,7 +251,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 رابط تنزيل خاص بالمنصة وتعليمات إعداد الخدمة الخلفية لـ TestMu Tunnel. مطلوب فقط مع `tunnel: "external"` و`provider: "testmu"` — أما مع `tunnel: true` فإن SDK يدير النفق تلقائياً عبر `@lambdatest/node-tunnel`.
 
@@ -271,7 +271,7 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 رابط التنزيل وتعليمات إعداد الخدمة الخلفية لـ TestingBot Tunnel. النفق عبارة عن ملف Java JAR متعدد المنصات (يتطلب Java 11 أو أحدث). مطلوب فقط مع `tunnel: "external"` و`provider: "testingbot"` — أما مع `tunnel: true` فإن SDK يدير النفق تلقائياً عبر `testingbot-tunnel-launcher`.
 
@@ -292,16 +292,16 @@ description: "اقرأ حالة الجلسة المباشرة وسجل الجل�
 }
 ```
 
-## توثيق WebdriverIO
+## توثيق WebdriverIO {#webdriverio-documentation}
 
 تقدّم موارد التوثيق وثائق WebdriverIO الرسمية. يتم جلب المحتوى من `https://webdriver.io/llms-full.txt` وتخزينه مؤقتاً محلياً؛ ويمكن نقل ذاكرة التخزين المؤقت باستخدام `WDIO_MCP_CACHE_DIR`. استخدم هذه الموارد عندما لا يكون المقتطف من `query_docs` كافياً.
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 جميع صفحات التوثيق كأسطر مفصولة بعلامات جدولة (tab): العنوان، ومسار المصدر، والمعرّف النصي (slug). ابحث عن العنوان الدقيق هنا قبل البحث باستخدام `query_docs`، ثم اقرأ الصفحة عبر `wdio://docs/page/{slug}`. تُحذف الصفحات التي ليس لها مسار في موقع التوثيق، لأنها أقسام من صفحات حزم تابعة لجهات خارجية وليس لها معرّف نصي.
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 قالب URI: استبدل `{slug}` بمعرّف نصي من `wdio://docs/index`. يعيد الصفحة بصيغة markdown، مقتطعة عند 40,000 حرف مع ملاحظة. المعرّف النصي هو مسار الصفحة بدون `/` البادئة، مع استبدال كل `/` متبقية بـ `~`. على سبيل المثال، يصبح `/docs/appium.md` هو `docs~appium.md`. يعيد المعرّف النصي غير المعروف رسالة نصية عادية.

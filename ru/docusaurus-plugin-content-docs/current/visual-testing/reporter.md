@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # Использование
 
-## Сборка визуального отчёта
+## Сборка визуального отчёта {#building-the-visual-report}
 
 После того как вы запустили визуальные тесты и они создали файл `output.json`, вы можете собрать визуальный отчёт с помощью CLI или интерактивных подсказок.
 
-### Использование CLI
+### Использование CLI {#cli-usage}
 
 Вы можете сгенерировать отчёт с помощью команды CLI:
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Обязательные параметры:
+#### Обязательные параметры: {#required-options}
 
 -   `--jsonOutput`: относительный путь к файлу `output.json`, созданному сервисом Visual Testing. Путь указывается относительно директории, из которой выполняется команда.
 -   `--reportFolder`: относительный путь к директории, в которой будет сохранён сгенерированный отчёт. Этот путь также указывается относительно директории, из которой выполняется команда.
 
-#### Необязательные параметры:
+#### Необязательные параметры: {#optional-options}
 
 -   `--logLevel`: установите значение `debug`, чтобы получить подробное логирование, что особенно полезно при устранении неполадок.
 
-#### Пример
+#### Пример {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### Просмотр отчёта
+#### Просмотр отчёта {#viewing-the-report}
 
 :::warning
 Открытие `path/to/report/index.html` напрямую в браузере **без запуска локального сервера** **НЕ** будет работать.
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 Теперь вы можете просмотреть отчёт, открыв указанный URL в браузере.
 
-### Использование интерактивных подсказок
+### Использование интерактивных подсказок {#using-interactive-prompts}
 
 В качестве альтернативы вы можете выполнить следующую команду и ответить на вопросы, чтобы сгенерировать отчёт:
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Просмотр отчёта
+#### Просмотр отчёта {#viewing-the-report-1}
 
 :::warning
 Открытие `path/to/report/index.html` напрямую в браузере **без запуска локального сервера** **НЕ** будет работать.

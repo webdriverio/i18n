@@ -6,7 +6,7 @@ description: "प्रोजेक्ट सेटअप विज़ार्�
 
 WebdriverIO [Appium](https://appium.io/) का उपयोग करके किसी भी MacOS एप्लिकेशन को स्वचालित कर सकता है। आपको बस अपने सिस्टम पर [XCode](https://developer.apple.com/xcode/) इंस्टॉल होना चाहिए, Appium और [Mac2 Driver](https://appium.github.io/appium-mac2-driver/) डिपेंडेंसी के रूप में इंस्टॉल होने चाहिए और सही capabilities सेट होनी चाहिए।
 
-## शुरुआत करना
+## शुरुआत करना {#getting-started}
 
 एक नया WebdriverIO प्रोजेक्ट शुरू करने के लिए, चलाएँ:
 
@@ -22,7 +22,7 @@ npm create wdio@latest ./
 
 बस इतना ही 🎉
 
-## उदाहरण
+## उदाहरण {#example}
 
 एक सरल टेस्ट कुछ इस तरह दिख सकता है, जो Calculator एप्लिकेशन खोलता है, एक गणना करता है और उसके परिणाम की पुष्टि करता है:
 
@@ -40,6 +40,6 @@ describe('My Login application', () => {
 
 __नोट:__ सेशन की शुरुआत में calculator ऐप स्वचालित रूप से खुल गया था क्योंकि `'appium:bundleId': 'com.apple.calculator'` को capability विकल्प के रूप में परिभाषित किया गया था। आप सेशन के दौरान किसी भी समय ऐप्स बदल सकते हैं।
 
-## अधिक जानकारी
+## अधिक जानकारी {#more-information}
 
 MacOS पर टेस्टिंग से संबंधित विशिष्ट जानकारी के लिए हम [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) प्रोजेक्ट देखने की सलाह देते हैं।

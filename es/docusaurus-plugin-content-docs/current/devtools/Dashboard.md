@@ -8,14 +8,14 @@ El modo en vivo abre la interfaz de DevTools en una ventana de navegador externa
 
 Cuando ejecutas tus pruebas, la interfaz de DevTools se abre automáticamente en una ventana de navegador externa y las pruebas empiezan a ejecutarse de inmediato con visualización en tiempo real. Una vez finalizada la ejecución inicial, usa los botones de reproducción para volver a ejecutar pruebas o suites individuales, y el botón de detener para terminar las pruebas en ejecución en cualquier momento.
 
-## Qué muestra el panel
+## Qué muestra el panel {#what-the-dashboard-shows}
 
 - **Vista previa del navegador en vivo**: observa el navegador bajo prueba mientras se ejecutan los comandos.
 - **Progreso de las pruebas**: las suites y las pruebas se actualizan a medida que se ejecutan.
 - **Ejecución de comandos**: cada acción aparece en cuanto sucede. Una espera aparece en cuanto empieza, como una fila con los comandos que emite su condición anidados debajo; consulta [Esperas](/docs/devtools/wdio/trace-mode#waits). En WebdriverIO, una carga de página o un clic (`url`, `navigateTo`, `click`, `elementClick`) también aparece en cuanto empieza, de modo que una primera página lenta no deja la lista vacía. Una fila que todavía está en ejecución muestra "running" en lugar de su duración hasta que termina.
 - **Pestañas del área de trabajo**: Actions y Metadata, además de Source, Log, Console, Network y Errors (cada una con un contador), y Compare tras un [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
 
-## Funciones del modo en vivo
+## Funciones del modo en vivo {#live-mode-features}
 
 - **[Reejecución y visualización interactiva de pruebas](/docs/devtools/wdio/interactive-test-rerunning)**: vistas previas del navegador en tiempo real con reejecución de pruebas
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)**: captura una prueba que falla, vuelve a ejecutarla y compara ambas ejecuciones lado a lado
@@ -26,7 +26,7 @@ Cuando ejecutas tus pruebas, la interfaz de DevTools se abre automáticamente en
 - **[Compatibilidad con múltiples frameworks](/docs/devtools/wdio/multi-framework-support)**: funciona con Mocha, Jasmine y Cucumber
 - **[Screencast de la sesión](/docs/devtools/wdio/screencast)**: grabación automática de vídeo de las sesiones del navegador
 
-## Enmascaramiento de contraseñas
+## Enmascaramiento de contraseñas {#password-masking}
 
 La página que reproduce una ejecución nunca muestra lo que se escribió en un campo de contraseña, tanto en el modo en vivo como en el modo de traza, en los cuatro adaptadores. El recolector sustituye el valor de cada `<input type="password">` por `••••`, un marcador fijo que oculta su longitud, antes de que salga del navegador: en el ancla del DOM, en los registros de estado de los campos y en cada mutación del atributo `value`, pulsación a pulsación. Un campo que un interruptor de mostrar contraseña convirtió en un campo de texto sigue enmascarado. Un campo vacío sigue vacío, y todos los demás campos (texto, correo electrónico, búsqueda, áreas de texto, regiones editables) se registran tal como se escribieron.
 
@@ -43,7 +43,7 @@ El adaptador de Python acepta las mismas opciones mediante `enable(mask_inputs=.
 
 **No cubierto** por el enmascaramiento de la página: el texto que la propia página muestra, a menos que una entrada de `maskSelectors` lo cubra (bajo un selector, los atributos distintos de `value`, `aria-label`, `title`, `alt` y `placeholder`, como `data-*` o `href`, se reproducen tal cual); un campo que la página crea como `type="password"` y convierte en un campo de texto antes de que el recolector lo lea; una política cambiada mediante `configure()` de Selenium después de construir un driver, que se aplica a partir de la siguiente sesión; y las aplicaciones nativas, que no tienen DOM. Lo que la ocultación deja sin cubrir se enumera más abajo.
 
-## Ocultación de secretos
+## Ocultación de secretos {#secret-redaction}
 
 **Las contraseñas y credenciales se ocultan de forma predeterminada.** Antes de que una prueba escriba en un `<input type="password">` (WebdriverIO `setValue` / `addValue`, Selenium `sendKeys`, Nightwatch `setValue` / `setPassword` / `sendKeys` / `updateValue`, Python `send_keys`), el adaptador lee el tipo del campo y, si se trata de un campo de contraseña, añade el valor escrito al conjunto de ocultación de la ejecución, de modo que la fila que lo escribe ya muestra `••••`, un marcador fijo que oculta su longitud. A partir de entonces, el valor se sustituye en todo lo que el adaptador envía o escribe: cada fila, resultado y error (la lista Actions, los títulos de los pasos una vez reenviados, las secciones Log y Errors), `transcript.md` y los eventos de acción de la traza, las líneas de consola y la stdout capturada, las URL, cabeceras y cuerpos de red, el ancla del DOM y cada mutación, las capturas de elementos y de accesibilidad, el código fuente de la prueba, el árbol de suites y los metadatos de la ejecución. Independientemente de cualquier escritura, los valores de `Authorization`, `Proxy-Authorization`, `Cookie` y `Set-Cookie` se sustituyen en las `headers`, `requestHeaders` y `responseHeaders` de cada fila de red y, por tanto, en el HAR de la traza, conservando los nombres de las cabeceras; el valor de cada cookie en las `cookies` (`document.cookie`) de una fila de navegación se sustituye, conservando su nombre, y lo mismo ocurre con el `value` de cada objeto cookie que devuelve un comando (`getCookies`). Todo esto sigue a `maskInputs`: `maskInputs: false` lo desactiva junto con el enmascaramiento de la página.
 
@@ -79,11 +79,11 @@ El adaptador de Python acepta `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}]
 - **Claves de objetos** en los datos capturados (la clave de un cuerpo JSON) y nombres de archivo, que se conservan para que los datos mantengan su estructura.
 - **La terminal.** Lo que imprime el propio ejecutor de pruebas pertenece al ejecutor, no al adaptador.
 
-## Configurar la ventana del panel
+## Configurar la ventana del panel {#configuring-the-dashboard-window}
 
 Las opciones `port`, `hostname` y `devtoolsCapabilities` controlan el servidor de la interfaz de DevTools y la ventana en la que se abre. Consulta la [Referencia de configuración](/docs/devtools/reference) para obtener más detalles. En WebdriverIO, el lanzador inicia primero el servidor y abre la ventana junto con la primera prueba, de modo que las pruebas no esperan a que se inicie el navegador de la ventana; lo que envían antes de que la ventana se conecte se muestra en cuanto lo hace.
 
-## Ejecutar el backend por separado
+## Ejecutar el backend por separado {#running-the-backend-on-its-own}
 
 Los adaptadores inician el servidor del panel dentro del mismo proceso, por lo que normalmente nunca tendrás que tocarlo. También se distribuye como un binario independiente, que es lo que necesitas cuando el panel debe sobrevivir a una sola ejecución, o cuando las pruebas no son de JavaScript, como ocurre con el adaptador de Python (consulta la página de [Selenium](/docs/devtools/selenium)).
 

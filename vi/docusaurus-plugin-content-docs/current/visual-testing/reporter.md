@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # Cách sử dụng
 
-## Tạo báo cáo trực quan
+## Tạo báo cáo trực quan {#building-the-visual-report}
 
 Sau khi bạn đã chạy các bài kiểm thử Visual và chúng đã tạo ra tệp `output.json`, bạn có thể tạo báo cáo trực quan bằng CLI hoặc bằng các lời nhắc tương tác.
 
-### Sử dụng CLI
+### Sử dụng CLI {#cli-usage}
 
 Bạn có thể sử dụng lệnh CLI để tạo báo cáo bằng cách chạy:
 
@@ -52,16 +52,16 @@ Bạn có thể sử dụng lệnh CLI để tạo báo cáo bằng cách chạy
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Các tùy chọn bắt buộc:
+#### Các tùy chọn bắt buộc: {#required-options}
 
 -   `--jsonOutput`: Đường dẫn tương đối đến tệp `output.json` được tạo bởi dịch vụ Visual Testing. Đường dẫn này là tương đối so với thư mục mà bạn thực thi lệnh.
 -   `--reportFolder`: Thư mục tương đối nơi báo cáo được tạo sẽ được lưu trữ. Đường dẫn này cũng là tương đối so với thư mục mà bạn thực thi lệnh.
 
-#### Các tùy chọn không bắt buộc:
+#### Các tùy chọn không bắt buộc: {#optional-options}
 
 -   `--logLevel`: Đặt thành `debug` để nhận log chi tiết, đặc biệt hữu ích khi khắc phục sự cố.
 
-#### Ví dụ
+#### Ví dụ {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ Lệnh này sẽ tạo báo cáo trong thư mục được chỉ định và hi�
 ✔ Successfully generated the report assets.
 ```
 
-#### Xem báo cáo
+#### Xem báo cáo {#viewing-the-report}
 
 :::warning
 Mở trực tiếp `path/to/report/index.html` trong trình duyệt **mà không phục vụ nó từ một server cục bộ** sẽ **KHÔNG** hoạt động.
@@ -100,7 +100,7 @@ Lệnh này sẽ tạo ra log tương tự như ví dụ dưới đây. Lưu ý 
 
 Bây giờ bạn có thể xem báo cáo bằng cách mở URL được cung cấp trong trình duyệt của mình.
 
-### Sử dụng lời nhắc tương tác
+### Sử dụng lời nhắc tương tác {#using-interactive-prompts}
 
 Ngoài ra, bạn có thể chạy lệnh sau và trả lời các lời nhắc để tạo báo cáo:
 
@@ -114,7 +114,7 @@ Các lời nhắc sẽ hướng dẫn bạn cung cấp các đường dẫn và 
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Xem báo cáo
+#### Xem báo cáo {#viewing-the-report-1}
 
 :::warning
 Mở trực tiếp `path/to/report/index.html` trong trình duyệt **mà không phục vụ nó từ một server cục bộ** sẽ **KHÔNG** hoạt động.

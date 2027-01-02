@@ -45,7 +45,7 @@ module.exports = {
 
 到这一步，我们相信你已经编写好了测试，结果已生成在 ```./testresults/``` 文件夹中，并且你的 Bamboo 已经启动并运行。
 
-## 在 Bamboo 中集成你的测试
+## 在 Bamboo 中集成你的测试 {#integrate-your-tests-in-bamboo}
 
 1. 打开你的 Bamboo 项目
     > 创建一个新计划，关联你的代码仓库（确保它始终指向仓库的最新版本），并创建你的阶段（stage）
@@ -72,15 +72,15 @@ module.exports = {
 
 完成上述这些*高深的操作*后，请启用该计划并运行它。最终输出将如下所示：
 
-## 测试成功
+## 测试成功 {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## 测试失败
+## 测试失败 {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## 失败后修复
+## 失败后修复 {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

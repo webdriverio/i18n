@@ -23,7 +23,7 @@ description: "حاكِ الموقع الجغرافي وميزات الوسائط
 
 يُعيد `emulate` دالةً تمسح ذلك النطاق. يمسح [`browser.restore()`](/docs/api/browser/restore) كل نطاق نشط، أو النطاقات التي تحددها.
 
-## الموقع الجغرافي
+## الموقع الجغرافي {#geolocation}
 
 غيّر الموقع الجغرافي للمتصفح إلى منطقة محددة، على سبيل المثال:
 
@@ -48,7 +48,7 @@ console.log(await browser.getUrl()) // outputs: "https://www.google.com/maps/@52
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## نظام الألوان وميزات الوسائط الأخرى
+## نظام الألوان وميزات الوسائط الأخرى {#color-scheme-and-other-media-features}
 
 غيّر ميزة الوسائط `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` أمر مختلف. فهو يعيّن سمة الألوان المفروضة (`'light'` أو `'dark'`)، وليس ميزة الوسائط `forced-colors`. تبقى ميزة الوسائط تلك ضمن `media` بالشكل `forcedColors: 'none' | 'active'`.
 
-## وكيل المستخدم
+## وكيل المستخدم {#user-agent}
 
 غيّر وكيل المستخدم (user agent) للمتصفح عبر:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 هذا هو تجاوز وكيل المستخدم الخاص بالمتصفح، وليس خاصية `navigator.userAgent` معدّلة. يعمل مطورو المتصفحات تدريجيًا على إيقاف استخدام وكيل المستخدم.
 
-## حالة الاتصال
+## حالة الاتصال {#online-state}
 
 افصل سياق التصفح عن الشبكة:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 ترسل القيمة `false` الأمر `emulation.setNetworkConditions` مع `{ type: 'offline' }`. تفشل طلبات Fetch وWebSocket وWebTransport، ويتبعها [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine). القيمة `true`، وكذلك استعادة النطاق، تمسح هذا الشرط. تبقى سرعة النقل وزمن الاستجابة ضمن [`throttleNetwork`](/docs/api/browser/throttleNetwork). تدعم ظروف الشبكة في BiDi وضع عدم الاتصال فقط.
 
-## الإعدادات المحلية والمنطقة الزمنية واللمس
+## الإعدادات المحلية والمنطقة الزمنية واللمس {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` هو وسم BCP 47. `timezone` هو اسم IANA أو إزاحة مثل `+02:00`. `touch` هو `maxTouchPoints` ويجب أن يكون عددًا صحيحًا `>= 1`. استعادة `touch` تمسح التجاوز، ولا يمكنه تعيين `0`.
 
-## الشاشة والاتجاه والتخطيط
+## الشاشة والاتجاه والتخطيط {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 يقبل `viewportMeta` القيمة `true` فقط. قيمة المواصفة هي `true | null`، لذا لا توجد قيمة `false`. الاستعادة تمسحه. يقبل `textLayout` القيمة `'mobile'` فقط. يمكن تعطيل `scripting` فقط، إذ لا تستطيع المواصفة فرض تشغيل البرمجة النصية. قيمة `scrollbar` هي `'classic'` أو `'overlay'`.
 
-## الساعة
+## الساعة {#clock}
 
 يمكنك تعديل ساعة نظام المتصفح باستخدام الأمر [`emulate`](/docs/emulation). فهو يتجاوز الدوال العامة الأصلية المتعلقة بالوقت، مما يسمح بالتحكم فيها بشكل متزامن عبر `clock.tick()` أو كائن الساعة المُعاد. يشمل ذلك التحكم في:
 
@@ -132,7 +132,7 @@ await browser.emulate('scripting', false)
 
 تبدأ الساعة عند حقبة يونكس (الطابع الزمني 0). هذا يعني أنه عند إنشاء كائن Date جديد في تطبيقك، سيكون وقته 1 يناير 1970 إذا لم تمرر أي خيارات أخرى إلى الأمر `emulate`.
 
-##### مثال
+##### مثال {#example}
 
 عند استدعاء `browser.emulate('clock', { ... })` سيستبدل فورًا الدوال العامة للصفحة الحالية وكذلك لجميع الصفحات اللاحقة، على سبيل المثال:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## الجهاز
+## الجهاز {#device}
 
 يدعم الأمر `emulate` أيضًا محاكاة جهاز محمول أو مكتبي معيّن. لا ينبغي بأي حال من الأحوال استخدام هذا لاختبار الأجهزة المحمولة، لأن محركات متصفحات سطح المكتب تختلف عن محركات الأجهزة المحمولة. يجب استخدام هذا فقط إذا كان تطبيقك يقدم سلوكًا محددًا لأحجام منافذ العرض الأصغر.
 

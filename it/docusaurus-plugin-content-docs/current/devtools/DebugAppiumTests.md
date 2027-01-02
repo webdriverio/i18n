@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Un test Appium che fallisce ti restituisce un errore, come un `NoSuchElementError` o un'attesa scaduta, ma non ciò che mostrava lo schermo né quali elementi erano presenti in quel momento. [WebdriverIO DevTools](/docs/devtools) registra l'esecuzione di un test Appium passo dopo passo: ogni comando con i suoi argomenti e il suo risultato e, dopo ogni comando che può modificare lo schermo (un tap, la digitazione, uno swipe), uno screenshot e, in un'app nativa, l'albero degli elementi che l'app aveva in quel momento. Riproduci la registrazione dopo l'esecuzione, così puoi capire perché un test è fallito senza eseguirlo di nuovo. Funziona con WebdriverIO, Selenium (JavaScript), Nightwatch e Python con il client Appium, su Android e iOS, per app native, app ibride e browser mobili. Viene eseguito sulla tua macchina e nella tua CI, e la registrazione è un file che puoi conservare.
 
-## Cosa contiene una registrazione
+## Cosa contiene una registrazione {#what-a-recording-contains}
 
 | Sessione | Ogni passo contiene |
 | --- | --- |
@@ -19,7 +19,7 @@ Un test Appium che fallisce ti restituisce un errore, come un `NoSuchElementErro
 
 Un'app nativa non ha DOM né console, e Appium non fornisce eventi di rete. Per elencare le richieste di un'app nativa Android, aggiungi il plugin appium-interceptor come descritto in [Native app network](/docs/devtools/mobile#native-app-network). La pagina [Mobile Testing](/docs/devtools/mobile) contiene l'elenco completo di ciò che ogni adapter acquisisce.
 
-## Configurare DevTools
+## Configurare DevTools {#set-up-devtools}
 
 La configurazione seguente registra in **trace mode**: scrive una trace riproducibile per ogni test e conserva solo i test falliti (Nightwatch ne scrive una per sessione e le conserva tutte). La trace mode è quella in cui i passi nativi ottengono il loro albero degli elementi. Avvia Appium come fai di solito; gli esempi presuppongono che sia in ascolto su `127.0.0.1:4723`.
 
@@ -169,7 +169,7 @@ Le opzioni di trace vanno passate da riga di comando, come mostrato nella sezion
 
 Per iOS, usa `'appium:automationName': 'XCUITest'` e il file `.app` o il bundle id della tua app. La configurazione del dispositivo, le versioni dei driver e Appium 3 o 4 sono trattati in [Prerequisites](/docs/devtools/mobile#prerequisites).
 
-## Riprodurre passo dopo passo un test Appium fallito
+## Riprodurre passo dopo passo un test Appium fallito {#replay-a-failed-appium-test-step-by-step}
 
 Esegui il test che fallisce:
 
@@ -258,7 +258,7 @@ Un selettore che fallisce con "element not found" mentre lo screenshot mostra l'
 
 Per aprire una trace senza installare nulla, trascina la cartella su [trace.webdriver.io](https://trace.webdriver.io); il file viene letto nella scheda del tuo browser e non viene caricato da nessuna parte.
 
-## Riprodurre un test che fallisce solo in CI
+## Riprodurre un test che fallisce solo in CI {#replay-a-test-that-fails-only-in-ci}
 
 La stessa configurazione funziona in CI, dove non è possibile aprire alcuna finestra. Carica le cartelle `test-results/` come artifact della build e aprile come descritto sopra; con `retain-on-failure`, un'esecuzione riuscita non lascia nulla da caricare. Su GitHub Actions:
 
@@ -276,7 +276,7 @@ La stessa configurazione funziona in CI, dove non è possibile aprire alcuna fin
 
 Aggiungi dei [secrets](/docs/devtools/dashboard#secret-redaction) per password, token API e altri valori prima di condividere una trace.
 
-## Eseguire il debug di un test Appium instabile
+## Eseguire il debug di un test Appium instabile {#debug-a-flaky-appium-test}
 
 Un test instabile (flaky) fallisce in un'esecuzione e passa in quella successiva, spesso perché un elemento non era ancora sullo schermo, un'animazione era ancora in corso o la tastiera copriva l'obiettivo. Conserva il tentativo fallito accanto a uno riuscito e confronta i loro passi.
 
@@ -288,15 +288,15 @@ Con WebdriverIO o Selenium sotto Mocha, ripeti una volta i test falliti e cambia
 
 Ogni tentativo scrive la propria cartella, con il suffisso `-retry1` per il nuovo tentativo. Aprile entrambe e trova il primo passo in cui gli screenshot o l'albero degli elementi differiscono. Gli adapter per Python e Nightwatch non sanno quale tentativo stanno registrando, quindi conserva tutte le trace nelle esecuzioni in cui dai la caccia all'instabilità: `--devtools-trace-policy on` con pytest. La configurazione di Nightwatch mostrata sopra conserva già tutte le trace.
 
-## Osservare un'esecuzione in tempo reale
+## Osservare un'esecuzione in tempo reale {#watch-a-run-live}
 
 Ometti `mode: 'trace'` (oppure le opzioni `--devtools-trace-*` con pytest, passando invece `--devtools`) per aprire la dashboard di DevTools durante l'esecuzione del test. Mostra ogni comando e il relativo screenshot nel momento in cui avviene. L'albero degli elementi per ogni passo viene registrato solo in trace mode.
 
-## Affidare un fallimento a un coding agent
+## Affidare un fallimento a un coding agent {#hand-a-failure-to-a-coding-agent}
 
 Ogni trace contiene `transcript.md`, un riepilogo in Markdown dei comandi del test con i relativi selettori, valori ed errori. Indica al tuo agent la trace del test fallito e chiedigli di leggere prima `transcript.md`, oppure fai clic su **Copy** nella scheda **Transcript** del player. [AI Agents](/docs/ai-agents) descrive il resto di questa configurazione.
 
-## Passi successivi
+## Passi successivi {#next-steps}
 
 - [Mobile Testing](/docs/devtools/mobile): cosa acquisisce ogni adapter su Android e iOS, la rete delle app native e gli esempi mobile eseguibili.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): tutte le opzioni delle trace, inclusi granularità e conservazione.

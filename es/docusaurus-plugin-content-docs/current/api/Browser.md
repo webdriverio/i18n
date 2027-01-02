@@ -10,7 +10,7 @@ El objeto browser es la instancia de sesión que utilizas para controlar el nave
 
 La sesión es inicializada por el test runner. Lo mismo ocurre con la finalización de la sesión, que también se realiza mediante el proceso del test runner.
 
-## Propiedades
+## Propiedades {#properties}
 
 Un objeto browser tiene las siguientes propiedades:
 
@@ -35,7 +35,7 @@ Un objeto browser tiene las siguientes propiedades:
 | `mobileContext` | `string`  | Proporciona el contexto **actual** en el que se encuentra el driver, por ejemplo `NATIVE_APP`, `WEBVIEW_<packageName>` para Android o `WEBVIEW_<pid>` para iOS. Ahorra una llamada adicional de WebDriver a `driver.getContext()`. Consulta más en [Indicadores móviles](#mobile-flags). |
 
 
-## Métodos
+## Métodos {#methods}
 
 Según el backend de automatización utilizado para tu sesión, WebdriverIO identifica qué [comandos de protocolo](/docs/api/protocols) se adjuntarán al [objeto browser](/docs/api/browser). Por ejemplo, si ejecutas una sesión automatizada en Chrome, tendrás acceso a comandos específicos de Chromium como [`elementHover`](/docs/api/chromium#elementhover), pero no a ninguno de los [comandos de Appium](/docs/api/appium). Estos se adjuntan a toda sesión controlada por Appium; consulta [Indicador de Appium](#appium-flag).
 
@@ -49,9 +49,9 @@ Además de eso, están disponibles los siguientes comandos:
 | `overwriteCommand` | - `commandName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`)<br />- `attachToElement` (Tipo: `boolean`) | Permite sobrescribir cualquier comando del navegador con funcionalidad personalizada. Úsalo con cuidado, ya que puede confundir a los usuarios del framework. Lee más en la guía de [Comandos personalizados](/docs/customcommands#overwriting-native-commands). |
 | `addLocatorStrategy` | - `strategyName` (Tipo: `String`)<br />- `fn` (Tipo: `Function`) | Permite definir una estrategia de selector personalizada; lee más en la guía de [Selectores](/docs/selectors#custom-selector-strategies). |
 
-## Observaciones
+## Observaciones {#remarks}
 
-### Indicadores móviles
+### Indicadores móviles {#mobile-flags}
 
 Si necesitas modificar tu prueba en función de si tu sesión se ejecuta o no en un dispositivo móvil, puedes acceder a los indicadores móviles para comprobarlo.
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Indicador de Appium
+### Indicador de Appium {#appium-flag}
 
 El indicador `isAppium` es `true` para toda sesión controlada por Appium. Esto incluye todas las sesiones móviles, así como las sesiones de drivers de Appium que no automatizan un dispositivo móvil y para las cuales `isMobile` es `false`, p. ej., los drivers `safari`, `gecko` o `chromium` de Appium:
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### Eventos
+### Eventos {#events}
 El objeto browser es un EventEmitter y se emiten un par de eventos para tus casos de uso.
 
 Aquí tienes una lista de eventos. Ten en cuenta que todavía no es la lista completa de eventos disponibles.
 No dudes en contribuir a actualizar el documento añadiendo aquí descripciones de más eventos.
 
-#### `command`
+#### `command` {#command}
 
 Este evento se emite cada vez que WebdriverIO envía un comando de WebDriver Classic. Contiene la siguiente información:
 
@@ -161,13 +161,13 @@ Este evento se emite cada vez que WebdriverIO envía un comando de WebDriver Cla
 - `endpoint`: el endpoint del comando, p. ej., `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`: el payload del comando, p. ej., `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 Este evento se emite cada vez que WebdriverIO recibe el resultado de un comando de WebDriver Classic. Contiene la misma información que el evento `command`, con la adición de la siguiente información:
 
 - `result`: el resultado del comando
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 Este evento se emite cada vez que WebdriverIO envía un comando de WebDriver Bidi al driver del navegador. Contiene información sobre:
 
@@ -175,7 +175,7 @@ Este evento se emite cada vez que WebdriverIO envía un comando de WebDriver Bid
 - `params`: el parámetro asociado al comando (ver [API](/docs/api/webdriverBidi))
 - `id`: el id del comando, el mismo que en el evento `bidiResult` de este comando
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 En caso de una ejecución exitosa del comando, el payload del evento será:
 
@@ -191,7 +191,7 @@ En caso de un error en el comando, el payload del evento será:
 - `message`: detalles sobre el error
 - `stacktrace`: un stack trace
 
-#### `request.start`
+#### `request.start` {#requeststart}
 Este evento se dispara antes de que se envíe una solicitud de WebDriver al driver. Contiene información sobre la solicitud y su payload.
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 Este evento se dispara una vez que la solicitud al driver ha recibido una respuesta. El objeto del evento contiene el cuerpo de la respuesta como resultado o un error si el comando de WebDriver falló.
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 El evento retry puede notificarte cuando WebdriverIO intenta reintentar la ejecución del comando, p. ej., debido a un problema de red. Contiene información sobre el error que causó el reintento y la cantidad de reintentos ya realizados.
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 Este es un evento para medir operaciones a nivel de WebDriver. Cada vez que WebdriverIO envía una solicitud al backend de WebDriver, este evento se emitirá con información útil:
 
 - `durationMillisecond`: Duración de la solicitud en milisegundos.
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### Comandos personalizados
+### Comandos personalizados {#custom-commands}
 
 Puedes definir comandos personalizados en el ámbito del navegador para abstraer flujos de trabajo de uso común. Consulta nuestra guía sobre [Comandos personalizados](/docs/customcommands#adding-custom-commands) para obtener más información.

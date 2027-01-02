@@ -6,7 +6,7 @@ description: Chrome、Firefox、Microsoft Edge、SafariでWebdriverIOのエン�
 
 WebdriverIOは、標準的なブラウザドライバーを通じてデスクトップブラウザ（Chrome、Chromium、Firefox、Microsoft Edge、Safari）を自動化します。デフォルトでは、従来のWebDriverプロトコルの双方向の後継である[WebDriver BiDi](/docs/automationProtocols)セッションを開こうとします。BiDiは、ネットワークモックやWeb APIエミュレーションなどの機能を支えています。これを無効にするには、capabilitiesで`wdio:enforceWebDriverClassic: true`を設定します。ドライバーを自分でインストールする必要はありません。`browserName`を設定すると、WebdriverIOが対応するChromedriver、Geckodriver、またはEdgedriverをダウンロードして起動します。また、ローカルにインストールが見つからない場合は、Chrome、Chromium、またはFirefoxもインストールします。Microsoft Edgeは事前にインストールされている必要があり、SafaridriverはmacOSに同梱されています。同じテストランナーで、Browser Runnerを使用してブラウザ内でテストを実行することもできます。これにより、React、Vue、Svelte、SolidJS、Preact、Lit、Stencilのユニットテストやコンポーネントテストに対応します。
 
-## クイックスタート
+## クイックスタート {#quick-start}
 
 `npm init wdio@latest .`を使用して、対話形式でプロジェクトの雛形を作成します。`--yes`を渡すと、デフォルト（Mocha、Chrome、ページオブジェクト）が選択されます。手動でプロジェクトをセットアップするには、テストランナー、フレームワークアダプター、レポーター、およびTypeScript用の`tsx`をインストールします：
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 各capabilityはそれぞれ独自のワーカープロセスを持つため、この例ではスペックがChromeとFirefoxの両方で実行されます。その他の有効な`browserName`の値は`chromium`、`msedge`、`safari`です。ヘッドレスで実行するには、`'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`のようなブラウザ引数を追加します。FirefoxとEdgeについては[ブラウザをヘッドレスで実行する](/docs/capabilities#run-browser-headless)を参照してください。Safariにはヘッドレスモードがありません。
 
-## 目的に応じて選ぶ
+## 目的に応じて選ぶ {#choose-your-path}
 
 ブラウザ横断のエンドツーエンドテスト：
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Browser Runnerには`@wdio/browser-runner`が必要です。Reactプリセットには`@vitejs/plugin-react`も必要で、ガイドではレンダリングに`@testing-library/react`を推奨しています。プリセットは`vue`、`svelte`、`solid`、`react`、`preact`、`stencil`用に用意されています。それ以外の場合は、代わりに`viteConfig`を使用してください。
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 - CIでChromeが「user data directory is already in use」または「DevToolsActivePort file doesn't exist」で起動に失敗する：[ヘッドレスとディスプレイサーバー](/docs/headless-and-display-servers#troubleshooting)を参照してください。
 - ヘッド付きブラウザと並列ワーカーを使用している場合に、WindowsまたはLinuxのXvfb上でホバーや`moveTo()`のテストが断続的に失敗する：別のワーカーのブラウザウィンドウがOSのポインターの下で開いたり閉じたりすると、その下にあるページが実際のマウスイベントを受け取ります。`wdio run --headless`または[ブラウザをヘッドレスで実行する](/docs/capabilities#run-browser-headless)の引数を使って、ヘッドレスで実行してください。Linuxでは、[Weston](/docs/headless-and-display-servers#which-display-server-is-used)（`displayServer: 'wayland'`）を使用することでもこの問題を回避できます。
@@ -127,7 +127,7 @@ Browser Runnerには`@wdio/browser-runner`が必要です。Reactプリセット
 - プロキシ環境下でドライバーやブラウザをダウンロードできない：[カスタムドライバーダウンロードホスト](/docs/capabilities#custom-driver-download-host)と[プロキシ設定](/docs/proxy)を参照してください。
 - 不安定なテスト：[不安定なテストのリトライ](/docs/retry)と[デバッグ](/docs/debugging)を参照してください。
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - すべての`wdio.conf.ts`オプションについては[設定](/docs/configuration)リファレンスを参照してください。
 - [TypeScriptのセットアップ](/docs/typescript)と[フレームワーク](/docs/frameworks)（Mocha、Jasmine、Cucumber）。

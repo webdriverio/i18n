@@ -45,7 +45,7 @@ Raporty będą podobne dla wszystkich frameworków i możesz użyć dowolnego z 
 
 Zakładamy, że w tym momencie masz już napisane testy, wyniki są generowane w folderze ```./testresults/```, a Twoje Bamboo jest uruchomione i działa.
 
-## Integracja testów w Bamboo
+## Integracja testów w Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Otwórz swój projekt w Bamboo
     > Utwórz nowy plan, połącz swoje repozytorium (upewnij się, że zawsze wskazuje na najnowszą wersję repozytorium) i utwórz etapy (stages)
@@ -72,15 +72,15 @@ Zakładamy, że w tym momencie masz już napisane testy, wyniki są generowane w
 
 Gdy powyższa *wiedza tajemna* zostanie opanowana, włącz plan i uruchom go. Końcowy rezultat będzie wyglądał następująco:
 
-## Udany test
+## Udany test {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Nieudany test
+## Nieudany test {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Nieudany i naprawiony
+## Nieudany i naprawiony {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

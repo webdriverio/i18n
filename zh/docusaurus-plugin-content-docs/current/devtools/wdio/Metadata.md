@@ -14,7 +14,7 @@ description: "在 DevTools 的元数据标签页中检查每个浏览器会话�
 
 这对于诊断特定环境下的失败、验证是否应用了正确的能力配置，以及了解多会话测试的行为都非常有价值。
 
-## 演示
+## 演示 {#demo}
 
-### 📋 元数据
+### 📋 元数据 {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

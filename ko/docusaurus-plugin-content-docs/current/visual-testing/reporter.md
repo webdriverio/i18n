@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # 사용법
 
-## 비주얼 리포트 빌드하기
+## 비주얼 리포트 빌드하기 {#building-the-visual-report}
 
 비주얼 테스트를 실행하여 `output.json` 파일이 생성되면, CLI 또는 대화형 프롬프트를 사용하여 비주얼 리포트를 빌드할 수 있습니다.
 
-### CLI 사용법
+### CLI 사용법 {#cli-usage}
 
 다음 CLI 명령어를 실행하여 리포트를 생성할 수 있습니다:
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### 필수 옵션:
+#### 필수 옵션: {#required-options}
 
 -   `--jsonOutput`: Visual Testing 서비스가 생성한 `output.json` 파일의 상대 경로입니다. 이 경로는 명령어를 실행하는 디렉터리를 기준으로 합니다.
 -   `--reportFolder`: 생성된 리포트가 저장될 상대 디렉터리입니다. 이 경로 역시 명령어를 실행하는 디렉터리를 기준으로 합니다.
 
-#### 선택 옵션:
+#### 선택 옵션: {#optional-options}
 
 -   `--logLevel`: 상세한 로그를 출력하려면 `debug`로 설정하세요. 특히 문제 해결 시 유용합니다.
 
-#### 예시
+#### 예시 {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### 리포트 보기
+#### 리포트 보기 {#viewing-the-report}
 
 :::warning
 **로컬 서버에서 제공하지 않고** 브라우저에서 `path/to/report/index.html`을 직접 여는 방식은 **작동하지 않습니다**.
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 이제 브라우저에서 제공된 URL을 열어 리포트를 볼 수 있습니다.
 
-### 대화형 프롬프트 사용하기
+### 대화형 프롬프트 사용하기 {#using-interactive-prompts}
 
 또는 다음 명령어를 실행하고 프롬프트에 답하여 리포트를 생성할 수도 있습니다:
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### 리포트 보기
+#### 리포트 보기 {#viewing-the-report-1}
 
 :::warning
 **로컬 서버에서 제공하지 않고** 브라우저에서 `path/to/report/index.html`을 직접 여는 방식은 **작동하지 않습니다**.

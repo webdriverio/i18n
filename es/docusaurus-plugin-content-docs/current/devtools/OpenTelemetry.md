@@ -8,7 +8,7 @@ description: "Envía los resultados de las pruebas de DevTools a un backend de O
 
 El paquete exporta OTLP/HTTP estándar, por lo que funciona con cualquier backend OTLP. El stack de ejemplo usa Grafana con Tempo.
 
-## Instalación
+## Instalación {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` es un peer opcional de `@wdio/devtools-service`, con rango `>=1.0.0 <2`. La opción `otel` requiere `@wdio/devtools-service` 11.5.0 o posterior. Sin `@wdio/opentelemetry`, configurar `otel` registra `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` y la ejecución continúa.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Configura la opción de servicio `otel`. Funciona en `mode: 'trace'` y `mode: 'telemetry'`.
 
@@ -48,11 +48,11 @@ export const config = {
 - Un envío fallido o que excede el tiempo de espera solo registra una advertencia. El código de salida de la ejecución no cambia.
 - En `mode: 'live'` la opción se ignora con la advertencia `otel is ignored in live mode; use trace or telemetry`.
 
-### Modo telemetry
+### Modo telemetry {#telemetry-mode}
 
 `mode: 'telemetry'` escribe el manifiesto de artefactos y ningún zip. Obtienes un span raíz por intento, sin spans de acciones y sin `devtools.failed_action`. Úsalo cuando solo necesites los resultados. `traceZips` no tiene efecto allí, y el servicio advierte `telemetry mode writes no zips, so otel.traceZips has no effect`.
 
-## Configurar el collector
+## Configurar el collector {#configure-the-collector}
 
 El collector se configura con las variables estándar de OpenTelemetry, leídas desde `process.env`:
 
@@ -74,7 +74,7 @@ En GitHub Actions y GitLab CI, el pipeline y la rama se añaden automáticamente
 
 Si el proceso que inicia la ejecución tiene una variable `TRACEPARENT`, como puede configurar un job de CI, cada intento se une a esa traza como hijo del span de CI, de modo que todo el job es una sola traza. Un `TRACEPARENT` inválido se registra y se ignora.
 
-## Nightwatch y Selenium
+## Nightwatch y Selenium {#nightwatch-and-selenium}
 
 Ninguno tiene una opción `otel`. Graba un manifiesto durante la ejecución y luego envíalo con la CLI.
 
@@ -113,7 +113,7 @@ El envío lee los zips desde el disco, así que no espera a la subida. La reprod
 La query de la URL base se exporta en cada atributo `devtools.artifact.url`. Usa un token con alcance de contenedor, nunca una URL prefirmada por objeto, que no puede servir como base. El envío no añade ninguna redacción propia: el texto de los spans solo se redacta donde `maskInputs` y `secrets` ya lo cubrieron en el manifiesto y los zips. Se exportan: los mensajes de pruebas y acciones fallidas, el título y el selector de cada acción (con `traceZips` / `--trace-zips`), las rutas de las peticiones fallidas y el texto de consola (con `--console-messages`). Cualquiera que pueda acceder al bucket puede descargar sus zips sin credenciales. Los zips contienen lo que la ejecución escribió y mostró, y `maskInputs` y `secrets` solo redactan lo que cubren ([Redacción de secretos](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## Pruébalo localmente
+## Pruébalo localmente {#try-it-locally}
 
 El [ejemplo o11y](https://github.com/webdriverio/devtools/tree/main/examples/o11y) del repositorio de devtools ejecuta todo el stack. Desde su carpeta:
 
@@ -129,7 +129,7 @@ Usa `127.0.0.1`, no `localhost`. Los puertos son:
 
 Abre el dashboard "WebdriverIO DevTools - Test Results". Sus paneles son Results by status, Test executions, Failures, Flaky (solo reintentos dentro del proceso), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) y Test results. La columna Replay abre los zips en la variable `player_base`, que por defecto es `https://trace.webdriver.io`. El panel Flaky cuenta cada prueba que pasó tras un reintento, incluidas las re-ejecuciones de `specFileRetries`, aunque su título y descripción digan que solo dentro del proceso. Ajusta el rango de tiempo del dashboard al momento en que se ejecutaron las pruebas; por defecto son las últimas 6 horas.
 
-## Solución de problemas
+## Solución de problemas {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: instala el paquete. Consulta [Instalación](#install).
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: aumenta `pushTimeoutMs` o revisa el collector. Volver a ejecutar el envío manda de nuevo el conjunto completo.
@@ -137,7 +137,7 @@ Abre el dashboard "WebdriverIO DevTools - Test Results". Sus paneles son Results
 - `wdio-otel: export failed: ...`: la CLI no pudo exportar los spans, por lo que el collector no aceptó un lote. Corrige el collector y vuelve a ejecutar el envío.
 - `Could not open the trace URL: Only https URLs can be opened`: el zip está en un bucket `http`. Usa un bucket `https` o descarga el zip localmente.
 
-## Referencia
+## Referencia {#reference}
 
 La tabla de atributos está en el [README del paquete](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes). Estas claves son las más útiles cuando consultas ejecuciones:
 

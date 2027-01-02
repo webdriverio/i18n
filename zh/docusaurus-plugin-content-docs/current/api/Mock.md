@@ -17,13 +17,13 @@ Mock 对象是一个表示网络模拟的对象，包含与给定 `url` 和 `fil
 
 你可以在我们的 [Mocks and Spies](/docs/mocksandspies) 指南中阅读更多关于在 WebdriverIO 中模拟请求和响应的内容。
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 在 [multi-remote](/docs/multiremote) 浏览器上，[`browser.mock()`](/docs/api/browser/mock) 返回的是 `MultiRemoteMock`，而不是此对象。`instances` 列出浏览器名称，`getInstance(name)` 返回该浏览器对应的 `Mock`。`respond()`、`restore()` 以及下面的其他方法会在每个实例上运行。`calls` 保留在各个实例的 mock 上：`mock.getInstance('myChromeBrowser').calls`。
 
 当 `name` 不在 `instances` 中时，`getInstance` 会抛出 `Multi-remote object has no instance named "<name>"`。
 
-## 属性
+## 属性 {#properties}
 
 Mock 对象包含以下属性：
 
@@ -34,7 +34,7 @@ Mock 对象包含以下属性：
 | `browser` | `Object` | 用于获取 mock 对象的 [Browser 对象](/docs/api/browser)。 |
 | `calls` | `Object[]` | 匹配的浏览器请求的相关信息，包含诸如 `url`、`method`、`headers`、`initialPriority`、`referrerPolic`、`statusCode`、`responseHeaders` 和 `body` 等属性 |
 
-## 方法
+## 方法 {#methods}
 
 Mock 对象提供了多种命令（列在 `mock` 部分中），允许用户修改请求或响应的行为。
 
@@ -48,13 +48,13 @@ Mock 对象提供了多种命令（列在 `mock` 部分中），允许用户修�
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## 事件
+## 事件 {#events}
 
 Mock 对象是一个 EventEmitter，会触发若干事件供你在各种用例中使用。
 
 以下是事件列表。
 
-### `request`
+### `request` {#request}
 
 当发起与 mock 模式匹配的网络请求时，会触发此事件。请求会被传入事件回调中。
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 当网络响应被 [`respond`](/docs/api/mock/respond) 或 [`respondOnce`](/docs/api/mock/respondOnce) 覆盖时，会触发此事件。响应会被传入事件回调中。
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 当网络请求被 [`abort`](/docs/api/mock/abort) 或 [`abortOnce`](/docs/api/mock/abortOnce) 中止时，会触发此事件。失败信息会被传入事件回调中。
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 当添加新的匹配项时（在 `continue` 或 `overwrite` 之前），会触发此事件。匹配项会被传入事件回调中。
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 当网络响应既没有被覆盖也没有被中断，或者响应已由另一个 mock 发送时，会触发此事件。`requestId` 会被传入事件回调中。
 
-## 由哪个 mock 响应请求
+## 由哪个 mock 响应请求 {#which-mock-answers-a-request}
 
 多个 mock 可以匹配同一个请求。在请求的每个阶段（请求发送之前，以及响应开始时），都由一个 mock 对其进行处理，优先顺序如下：
 
@@ -144,7 +144,7 @@ interface MatchEvent {
 
 此顺序适用于同一个 browser 对象的 mock。同一会话的两个 `attach()` 客户端不共享该顺序：一个客户端的 mock 不会让位于另一个客户端的 mock。但是，在一个客户端上使用相同 URL 定义调用 `browser.mock()` 会替换另一个客户端的 mock，因为两个客户端使用的是同一个会话。
 
-## 示例
+## 示例 {#examples}
 
 获取待处理请求的数量：
 

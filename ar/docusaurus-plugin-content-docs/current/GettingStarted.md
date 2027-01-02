@@ -14,7 +14,7 @@ description: أنشئ مشروع WebdriverIO باستخدام npm init wdio@late
 وجّهه إلى [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) أو اربط خادم MCP الخاص بالوثائق على `https://webdriver.io/mcp`. راجع [WebdriverIO لوكلاء البرمجة](/docs/ai-agents).
 :::
 
-## بدء إعداد WebdriverIO
+## بدء إعداد WebdriverIO {#initiate-a-webdriverio-setup}
 
 تضيف [مجموعة أدوات WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) إعدادًا كاملًا لـ WebdriverIO إلى مشروع موجود أو جديد. في المجلد الجذر لمشروع موجود، شغّل:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### الإجابة على أسئلة المعالج باستخدام العلامات (flags)
+### الإجابة على أسئلة المعالج باستخدام العلامات (flags) {#answer-the-wizard-with-flags}
 
 لكل سؤال في المعالج علامة مقابلة في سطر الأوامر. تجيب العلامة على سؤالها، ولا يسأل المعالج إلا عن الباقي. وعند استخدامها مع `--yes`، يستخدم المعالج القيم الافتراضية للباقي ولا يطرح أي سؤال أبدًا، وهذا ما يحتاجه وكيل البرمجة أو مهمة CI:
 
@@ -189,7 +189,7 @@ npm init wdio@latest . -- --yes --no-npm-install
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## تثبيت CLI يدويًا
+## تثبيت CLI يدويًا {#install-cli-manually}
 
 يمكنك أيضًا إضافة حزمة CLI إلى مشروعك يدويًا عبر:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## تشغيل الاختبار
+## تشغيل الاختبار {#run-test}
 
 يمكنك بدء مجموعة اختباراتك باستخدام الأمر `run` والإشارة إلى ملف تكوين WebdriverIO الذي أنشأته للتو:
 
@@ -229,7 +229,7 @@ npx wdio run ./wdio.conf.js --spec example.e2e.js
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## التشغيل داخل سكربت
+## التشغيل داخل سكربت {#run-in-a-script}
 
 إذا كنت ترغب في استخدام WebdriverIO كمحرك أتمتة في [الوضع المستقل](/docs/setuptypes#standalone-mode) داخل سكربت Node.JS، يمكنك أيضًا تثبيت WebdriverIO مباشرة واستخدامه كحزمة، على سبيل المثال لإنشاء لقطة شاشة لموقع ويب:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __ملاحظة:__ جميع أوامر WebdriverIO غير متزامنة ويجب التعامل معها بشكل صحيح باستخدام [`async/await`](https://javascript.info/async-await).
 
-## تسجيل الاختبارات
+## تسجيل الاختبارات {#record-tests}
 
 يوفر WebdriverIO أدوات لمساعدتك على البدء من خلال تسجيل إجراءات الاختبار على الشاشة وإنشاء سكربتات اختبار WebdriverIO تلقائيًا. راجع [تسجيل الاختبارات باستخدام Chrome DevTools Recorder](/docs/record) لمزيد من المعلومات.
 
-## متطلبات النظام
+## متطلبات النظام {#system-requirements}
 
 ستحتاج إلى تثبيت [Node.js](http://nodejs.org).
 
@@ -252,7 +252,7 @@ __ملاحظة:__ جميع أوامر WebdriverIO غير متزامنة ويجب
 
 إذا لم يكن Node مثبتًا حاليًا على نظامك، فنقترح استخدام أداة مثل [NVM](https://github.com/creationix/nvm) أو [Volta](https://volta.sh/) للمساعدة في إدارة عدة إصدارات نشطة من Node.js. يُعد NVM خيارًا شائعًا، بينما يُعد Volta أيضًا بديلًا جيدًا.
 
-## شاهد المقدمة
+## شاهد المقدمة {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ __ملاحظة:__ جميع أوامر WebdriverIO غير متزامنة ويجب
 
 تتوفر المزيد من مقاطع الفيديو على [قناة YouTube الرسمية](https://youtube.com/@webdriverio).
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - اختر منصتك: [متصفحات الويب](/docs/platforms/web)، أو [تطبيقات الهاتف المحمول](/docs/platforms/mobile)، أو [تطبيقات سطح المكتب](/docs/platforms/desktop)، أو [الإضافات والمحررات](/docs/platforms/apps-and-extensions)
 - تعلّم كيفية [تحديد العناصر](/docs/selectors) وكتابة [التأكيدات](/docs/assertion)

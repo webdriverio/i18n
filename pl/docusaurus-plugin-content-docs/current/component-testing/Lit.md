@@ -6,7 +6,7 @@ description: "Skonfiguruj WebdriverIO browser runner dla komponentów webowych L
 
 Lit to prosta biblioteka do tworzenia szybkich, lekkich komponentów webowych. Testowanie komponentów webowych Lit za pomocą WebdriverIO jest bardzo łatwe dzięki [selektorom shadow DOM](/docs/selectors#deep-selectors) WebdriverIO, które pozwalają wyszukiwać elementy zagnieżdżone w shadow rootach za pomocą zaledwie jednego polecenia.
 
-## Konfiguracja
+## Konfiguracja {#setup}
 
 Aby skonfigurować WebdriverIO w swoim projekcie Lit, postępuj zgodnie z [instrukcjami](/docs/component-testing#set-up) w naszej dokumentacji dotyczącej testowania komponentów. W przypadku Lit nie potrzebujesz presetu, ponieważ komponenty webowe Lit nie muszą przechodzić przez kompilator – są to czyste rozszerzenia komponentów webowych.
 
@@ -16,7 +16,7 @@ Po skonfigurowaniu możesz uruchomić testy, wykonując:
 npx wdio run ./wdio.conf.js
 ```
 
-## Pisanie testów
+## Pisanie testów {#writing-tests}
 
 Załóżmy, że masz następujący komponent Lit:
 

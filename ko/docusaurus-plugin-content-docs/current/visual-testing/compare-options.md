@@ -10,7 +10,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 모든 비교 옵션은 서비스 인스턴스화 시점 또는 각각의 `checkElement`, `checkScreen`, `checkFullPageScreen`에서 사용할 수 있습니다. 메서드 옵션이 서비스 인스턴스화 시 설정된 옵션과 동일한 키를 가지는 경우, 메서드 비교 옵션이 서비스 비교 옵션 값을 덮어씁니다.
 :::
 
-## 시각적 민감도
+## 시각적 민감도 {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 
 **마지막 우선(Last-wins) 순서:** 둘 이상의 `ignore*` 플래그가 동시에 활성화된 경우, 다음 순서(나중 것이 우선)에 따라 하나의 프리셋만 실제로 적용됩니다: `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. 어떤 프리셋이 적용되었는지 명시하는 경고가 로그에 기록됩니다.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 **다음과 같은 경우에 사용하세요:** 색상 자체가 달라질 것으로 예상되지만(예: 테마 적용 가능한 UI, 환경별로 색이 바뀌는 이미지) 레이아웃이나 밝기 변화는 여전히 감지하고 싶을 때.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 **다음과 같은 경우에 사용하세요:** 투명도/불투명도 렌더링이 불안정하지만(예: 오버레이, 반투명 요소) 그 아래의 실제 픽셀 색상은 중요할 때.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 **이 옵션을 사용하여** 시각적 테스트 불안정성의 가장 흔한 원인을 해결할 수 있습니다: 실제로는 아무것도 변경되지 않았는데도 머신/브라우저 간에 텍스트와 도형의 가장자리가 약간 다른 안티앨리어싱으로 렌더링되는 문제.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 **다음과 같은 경우에 사용하세요:** 안티앨리어싱은 허용하지 않으면서 사소한 렌더링 노이즈(JPEG 스타일의 압축 아티팩트, 약간의 색상 반올림)에 대해 약간의 여유를 두고 싶을 때.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 **다음과 같은 경우에 사용하세요:** 아무것도 변경되지 않았다는 픽셀 단위의 완벽한 증명이 필요할 때. 예를 들어 수정 사항이 아무리 작은 회귀라도 발생시키지 않았는지 검증할 때.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 비교를 실행하기 전에 2개의 이미지를 동일한 크기로 조정합니다. `ignoreAntialiasing`과 `ignoreAlpha`를 활성화하는 것을 강력히 권장합니다
 
 </Option>
-## pixelmatch 직접 제어
+## pixelmatch 직접 제어 {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "시각적 민감도, pixelmatch, 모바일 블록아웃 및 리포
 `compareOptions.pixelmatch`는 v9(ResembleJS)에 대응하는 기능이 없습니다. `ignore*` 프리셋을 사용하는 대신 비교 엔진을 직접 제어하는 완전히 새로운 방법입니다.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 전체 옵션의 의미는 [pixelmatch 문서](https://github.com/mapbox/pixelmatch)를 참조하세요.
 
 </Option>
-## 모바일 블록아웃
+## 모바일 블록아웃 {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 비교 중에 상태 표시줄과 주소 표시줄을 자동으로 가립니다. 이를 통해 시간, Wi-Fi 또는 배터리 상태로 인한 실패를 방지합니다.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 툴바를 자동으로 가립니다.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 비교 중에 가로 모드의 iPad에서 사이드바를 자동으로 가립니다. 이를 통해 탭/비공개/북마크 네이티브 컴포넌트로 인한 실패를 방지합니다.
 
 </Option>
-## 결과 및 리포팅
+## 결과 및 리포팅 {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 true인 경우 반환되는 비율이 `0.12345678`과 같은 형식이 되며, 기본값은 `0.12`입니다
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ true인 경우 반환되는 비율이 `0.12345678`과 같은 형식이 되며, �
 불일치 비율뿐만 아니라 모든 비교 데이터를 반환합니다
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ true인 경우 반환되는 비율이 `0.12345678`과 같은 형식이 되며, �
 차이가 있는 이미지의 저장을 방지하는 `misMatchPercentage`의 허용 값
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

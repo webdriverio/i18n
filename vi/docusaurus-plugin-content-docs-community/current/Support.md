@@ -12,11 +12,11 @@ Nếu bạn đang tìm kiếm sự giúp đỡ ngay lập tức cho dự án c�
 - [Kevin Lamping](https://www.codementor.io/@kevinlamping)
 - [Thêm tên của bạn vào danh sách này](https://github.com/webdriverio/webdriverio/edit/master/website/docs/Support.md)
 
-## Stack Overflow
+## Stack Overflow {#stack-overflow}
 
 Stack Overflow là một diễn đàn phổ biến để đặt câu hỏi cấp độ code hoặc khi bạn gặp phải một lỗi cụ thể. Hãy đọc qua [các câu hỏi hiện có](https://stackoverflow.com/questions/tagged/webdriver-io) được gắn thẻ webdriver-io hoặc [đặt câu hỏi của riêng bạn](https://stackoverflow.com/questions/ask?tags=webdriver-io)!
 
-## Diễn đàn Thảo luận
+## Diễn đàn Thảo luận {#discussion-forums}
 
 Có nhiều diễn đàn trực tuyến là nơi tuyệt vời để thảo luận về các tính năng, vấn đề và lỗi của WebdriverIO, ví dụ:
 
@@ -24,6 +24,6 @@ Có nhiều diễn đàn trực tuyến là nơi tuyệt vời để thảo lu�
 - [Discord Community Server](https://discord.webdriver.io)
 - [#webdriverio Channel on SeleniumHQ Slack](https://join.slack.com/t/seleniumhq/shared_invite/zt-vv33sc0w-VKKQop3WDV_lfrLXGGHvDw)
 
-## Tin tức
+## Tin tức {#news}
 
 Để cập nhật tin tức mới nhất về WebdriverIO, [theo dõi @webdriverio trên 𝕏](https://x.com/webdriverio) và [blog chính thức của WebdriverIO](/blog) trên trang web này.

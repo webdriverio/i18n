@@ -16,13 +16,13 @@ pruebas automatizadas en la nube. Obtén más información en la sección [Proto
 
 Puedes leer más sobre cómo simular solicitudes y respuestas en WebdriverIO en nuestra guía [Mocks y Spies](/docs/mocksandspies).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 En un navegador [multi-remote](/docs/multiremote), [`browser.mock()`](/docs/api/browser/mock) devuelve un `MultiRemoteMock` en lugar de este objeto. `instances` enumera los nombres de los navegadores, y `getInstance(name)` devuelve el `Mock` para ese navegador. `respond()`, `restore()` y los demás métodos que se indican a continuación se ejecutan en cada instancia. `calls` permanece en el mock de cada instancia: `mock.getInstance('myChromeBrowser').calls`.
 
 `getInstance` lanza `Multi-remote object has no instance named "<name>"` cuando `name` no es uno de los valores de `instances`.
 
-## Propiedades
+## Propiedades {#properties}
 
 Un objeto mock contiene las siguientes propiedades:
 
@@ -33,7 +33,7 @@ Un objeto mock contiene las siguientes propiedades:
 | `browser` | `Object` | El [objeto Browser](/docs/api/browser) usado para obtener el objeto mock. |
 | `calls` | `Object[]` | Información sobre las solicitudes del navegador que coinciden, que contiene propiedades como `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` y `body` |
 
-## Métodos
+## Métodos {#methods}
 
 Los objetos mock proporcionan varios comandos, enumerados en la sección `mock`, que permiten a los usuarios modificar el comportamiento de la solicitud o de la respuesta.
 
@@ -47,13 +47,13 @@ Los objetos mock proporcionan varios comandos, enumerados en la sección `mock`,
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## Eventos
+## Eventos {#events}
 
 El objeto mock es un EventEmitter y emite un par de eventos para tus casos de uso.
 
 Aquí tienes una lista de eventos.
 
-### `request`
+### `request` {#request}
 
 Este evento se emite al lanzar una solicitud de red que coincide con los patrones del mock. La solicitud se pasa en el callback del evento.
 
@@ -67,7 +67,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 Este evento se emite cuando la respuesta de red se sobrescribe con [`respond`](/docs/api/mock/respond) o [`respondOnce`](/docs/api/mock/respondOnce). La respuesta se pasa en el callback del evento.
 
@@ -81,7 +81,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 Este evento se emite cuando la solicitud de red se aborta con [`abort`](/docs/api/mock/abort) o [`abortOnce`](/docs/api/mock/abortOnce). El fallo se pasa en el callback del evento.
 
@@ -93,7 +93,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 Este evento se emite cuando se añade una nueva coincidencia, antes de `continue` u `overwrite`. La coincidencia se pasa en el callback del evento.
 
@@ -117,11 +117,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 Este evento se emite cuando la respuesta de red no ha sido sobrescrita ni interrumpida, o si la respuesta ya fue enviada por otro mock. `requestId` se pasa en el callback del evento.
 
-## Qué mock responde a una solicitud
+## Qué mock responde a una solicitud {#which-mock-answers-a-request}
 
 Varios mocks pueden coincidir con una misma solicitud. En cada fase de la solicitud (antes de que se envíe la solicitud y cuando comienza la respuesta), un único mock actúa sobre ella, en este orden:
 
@@ -143,7 +143,7 @@ Si una función de filtro o un manejador del evento `request` de un mock coincid
 
 Este orden se aplica a los mocks de un objeto browser. Dos clientes `attach()` de una misma sesión no lo comparten: un mock de un cliente no cede el paso a un mock del otro cliente. Pero un `browser.mock()` con la misma definición de URL en un cliente reemplaza el mock del otro cliente, porque ambos clientes usan la misma sesión.
 
-## Ejemplos
+## Ejemplos {#examples}
 
 Obtener el número de solicitudes pendientes:
 

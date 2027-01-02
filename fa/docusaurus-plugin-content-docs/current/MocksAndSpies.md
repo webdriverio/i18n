@@ -12,7 +12,7 @@ WebdriverIO به‌صورت داخلی از تغییر پاسخ‌های شبک�
 
 :::
 
-## ایجاد یک ماک
+## ایجاد یک ماک {#creating-a-mock}
 
 قبل از اینکه بتوانید هر پاسخی را تغییر دهید، ابتدا باید یک ماک تعریف کنید. این ماک با url منبع توصیف می‌شود و می‌تواند بر اساس [متد درخواست](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) یا [هدرها](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers) فیلتر شود. منبع با استفاده از یک [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern) تطبیق داده می‌شود، که در آن `*` با هر دنباله‌ای از کاراکترها تطابق دارد. یک url بدون پروتکل فقط با مسیر درخواست تطبیق داده می‌شود، بنابراین `*/users/list` با آن مسیر در هر origin تطابق دارد:
 
@@ -51,11 +51,11 @@ WebdriverIO یک شیء `URLPattern` را تغییر نمی‌دهد. در یک 
 
 :::
 
-## تعیین پاسخ‌های سفارشی
+## تعیین پاسخ‌های سفارشی {#specifying-custom-responses}
 
 پس از تعریف یک ماک، می‌توانید پاسخ‌های سفارشی برای آن تعریف کنید. این پاسخ‌های سفارشی می‌توانند یک شیء برای پاسخ با JSON، یک فایل محلی برای پاسخ با یک fixture سفارشی، یا یک منبع وب برای جایگزینی پاسخ با منبعی از اینترنت باشند.
 
-### ماک کردن درخواست‌های API
+### ماک کردن درخواست‌های API {#mocking-api-requests}
 
 برای ماک کردن درخواست‌های API که انتظار پاسخ JSON از آن‌ها دارید، تنها کاری که باید انجام دهید فراخوانی `respond` روی شیء ماک با یک شیء دلخواه است که می‌خواهید برگردانده شود، مثلاً:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### ماک کردن منابع متنی
+### ماک کردن منابع متنی {#mocking-text-resources}
 
 اگر می‌خواهید منابع متنی مانند JavaScript، فایل‌های CSS یا سایر منابع مبتنی بر متن را تغییر دهید، می‌توانید به سادگی یک مسیر فایل ارسال کنید و WebdriverIO منبع اصلی را با آن جایگزین می‌کند، مثلاً:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### تغییر مسیر منابع وب
+### تغییر مسیر منابع وب {#redirect-web-resources}
 
 اگر پاسخ مورد نظر شما از قبل روی وب میزبانی شده است، می‌توانید به سادگی یک منبع وب را با منبع وب دیگری جایگزین کنید. این کار هم با منابع جداگانه صفحه و هم با خود یک صفحه وب کار می‌کند، مثلاً:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // returns "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### پاسخ‌های پویا
+### پاسخ‌های پویا {#dynamic-responses}
 
 اگر پاسخ ماک شما به پاسخ منبع اصلی بستگی دارد، می‌توانید منبع را نیز به‌صورت پویا تغییر دهید؛ برای این کار تابعی ارسال کنید که پاسخ اصلی را به‌عنوان پارامتر دریافت می‌کند و ماک را بر اساس مقدار بازگشتی تنظیم می‌کند، مثلاً:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## لغو ماک‌ها
+## لغو ماک‌ها {#aborting-mocks}
 
 به جای برگرداندن یک پاسخ سفارشی، می‌توانید به سادگی درخواست را با یکی از خطاهای HTTP زیر لغو کنید:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## جاسوس‌ها (Spies)
+## جاسوس‌ها (Spies) {#spies}
 
 هر ماک به‌طور خودکار یک جاسوس است که تعداد درخواست‌هایی را که مرورگر به آن منبع ارسال کرده می‌شمارد. اگر پاسخ سفارشی یا دلیل لغوی روی ماک اعمال نکنید، با پاسخ پیش‌فرضی که معمولاً دریافت می‌کردید ادامه می‌دهد. این به شما اجازه می‌دهد بررسی کنید که مرورگر چند بار درخواست را ارسال کرده است، مثلاً به یک endpoint خاص API.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 اگر نیاز دارید منتظر بمانید تا یک درخواست منطبق پاسخ داده شود، از `mock.waitForResponse(options)` استفاده کنید. مرجع API را ببینید: [waitForResponse](/docs/api/mock/waitForResponse).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 در یک مرورگر [multi-remote](/docs/multiremote)، `mock()` به جای یک `Mock`، یک `MultiRemoteMock` برمی‌گرداند. متدهایی مانند `respond()` و `restore()` روی همه نمونه‌ها اجرا می‌شوند. `waitForResponse()` منتظر می‌ماند تا همه نمونه‌ها یک پاسخ منطبق داشته باشند. درخواست‌های ثبت‌شده روی ماک مربوط به همان مرورگر باقی می‌مانند:
 

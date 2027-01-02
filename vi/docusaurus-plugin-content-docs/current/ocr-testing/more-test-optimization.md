@@ -60,7 +60,7 @@ Execution of 1 workers started at 2024-05-26T04:52:53.405Z
 Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 ```
 
-## Cắt khu vực tìm kiếm của màn hình
+## Cắt khu vực tìm kiếm của màn hình {#cropping-the-search-area-of-a-screen}
 
 Bạn có thể tối ưu hóa thời gian thực thi bằng cách cung cấp một khu vực đã được cắt để thực hiện OCR.
 
@@ -125,7 +125,7 @@ Spec Files:      1 passed, 1 total (100% completed) in 00:00:08
 Điều này đã giảm thời gian thực thi cục bộ từ **5.9** xuống **4.8 giây**. Đây là sự giảm gần **19%**. Hãy tưởng tượng nó có thể làm gì cho một script lớn hơn với nhiều dữ liệu hơn.
 :::
 
-## Sử dụng cài đặt cục bộ của Tesseract
+## Sử dụng cài đặt cục bộ của Tesseract {#using-a-local-installation-of-tesseract}
 
 Bạn có thể tăng tốc thời gian thực thi xuống thậm chí dưới một phút nếu bạn có cài đặt cục bộ của Tessarect trên máy cục bộ và/hoặc trong pipeline của bạn (thông tin thêm về việc cài đặt Tesseract trên hệ thống cục bộ của bạn có thể được tìm thấy [tại đây](https://tesseract-ocr.github.io/tessdoc/Installation.html)). Bạn có thể thấy thời gian thực thi của cùng một script sử dụng cài đặt cục bộ của Tesseract dưới đây.
 

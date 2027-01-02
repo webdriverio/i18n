@@ -8,14 +8,14 @@ Tryb live otwiera interfejs DevTools w zewnętrznym oknie przeglądarki i przesy
 
 Po uruchomieniu testów interfejs DevTools automatycznie otwiera się w zewnętrznym oknie przeglądarki, a testy natychmiast zaczynają się wykonywać z wizualizacją w czasie rzeczywistym. Po zakończeniu pierwszego przebiegu użyj przycisków odtwarzania, aby ponownie uruchomić pojedyncze testy lub zestawy, oraz przycisku zatrzymania, aby w dowolnym momencie przerwać trwające testy.
 
-## Co pokazuje panel
+## Co pokazuje panel {#what-the-dashboard-shows}
 
 - **Podgląd przeglądarki na żywo** — obserwuj testowaną przeglądarkę podczas wykonywania poleceń.
 - **Postęp testów** — zestawy i testy aktualizują się w trakcie działania.
 - **Wykonywanie poleceń** — każda akcja pojawia się na bieżąco, w momencie wykonania. Oczekiwanie (wait) pojawia się, gdy tylko się rozpocznie, jako jeden wiersz z zagnieżdżonymi pod nim poleceniami wydawanymi przez jego warunek; zobacz [Waits](/docs/devtools/wdio/trace-mode#waits). W WebdriverIO ładowanie strony lub kliknięcie (`url`, `navigateTo`, `click`, `elementClick`) również pojawia się, gdy tylko się rozpocznie, więc wolno ładująca się pierwsza strona nie pozostawia pustej listy. Wiersz, który wciąż trwa, zamiast czasu trwania wyświetla „running”, dopóki się nie zakończy.
 - **Zakładki obszaru roboczego** — Actions i Metadata, a także Source, Log, Console, Network i Errors (każda z licznikiem) oraz Compare po użyciu [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
 
-## Funkcje trybu live
+## Funkcje trybu live {#live-mode-features}
 
 - **[Interaktywne ponowne uruchamianie i wizualizacja testów](/docs/devtools/wdio/interactive-test-rerunning)** — podgląd przeglądarki w czasie rzeczywistym z możliwością ponownego uruchamiania testów
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — zapisz migawkę nieudanego testu, uruchom go ponownie i porównaj oba przebiegi obok siebie
@@ -26,7 +26,7 @@ Po uruchomieniu testów interfejs DevTools automatycznie otwiera się w zewnętr
 - **[Obsługa wielu frameworków](/docs/devtools/wdio/multi-framework-support)** — działa z Mocha, Jasmine i Cucumber
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — automatyczne nagrywanie wideo sesji przeglądarki
 
-## Maskowanie haseł
+## Maskowanie haseł {#password-masking}
 
 Strona odtwarzana z przebiegu nigdy nie pokazuje tego, co wpisano w pole hasła — zarówno w trybie live, jak i trace, we wszystkich czterech adapterach. Kolektor zastępuje wartość każdego `<input type="password">` ciągiem `••••`, stałym symbolem zastępczym ukrywającym jej długość, zanim opuści ona przeglądarkę: w kotwicy DOM, w zapisach stanu pól i w każdej mutacji atrybutu `value`, naciśnięcie po naciśnięciu klawisza. Pole, które przełącznik „pokaż hasło” zamienił w pole tekstowe, pozostaje zamaskowane. Puste pole pozostaje puste, a każde inne pole (tekstowe, e-mail, wyszukiwania, textarea, regiony edytowalne) jest zapisywane tak, jak je wpisano.
 
@@ -43,7 +43,7 @@ Adapter Pythona przyjmuje te same opcje jako `enable(mask_inputs=..., mask_selec
 
 **Nie obejmuje** maskowania strony: tekstu, który strona wyświetla sama z siebie, chyba że obejmuje go wpis w `maskSelectors` (pod selektorem atrybuty inne niż `value`, `aria-label`, `title`, `alt` i `placeholder`, takie jak `data-*` czy `href`, są odtwarzane w oryginalnej postaci); pola, które strona tworzy jako `type="password"` i zamienia w pole tekstowe, zanim kolektor je odczyta; polityki zmienionej przez `configure()` w Selenium po utworzeniu sterownika, która obowiązuje od następnej sesji; oraz aplikacji natywnych, które nie mają DOM. To, czego nie obejmuje redagowanie, wymieniono poniżej.
 
-## Redagowanie sekretów
+## Redagowanie sekretów {#secret-redaction}
 
 **Hasła i dane uwierzytelniające są domyślnie redagowane.** Zanim test wpisze coś do `<input type="password">` (WebdriverIO `setValue` / `addValue`, Selenium `sendKeys`, Nightwatch `setValue` / `setPassword` / `sendKeys` / `updateValue`, Python `send_keys`), adapter odczytuje typ pola i w przypadku pola hasła dodaje wpisywaną wartość do zestawu redagowanych wartości przebiegu, więc wiersz, w którym jest wpisywana, już zawiera `••••` — stały symbol zastępczy ukrywający jej długość. Od tego momentu wartość jest zastępowana we wszystkim, co adapter wysyła lub zapisuje: w każdym wierszu, wyniku i błędzie (lista Actions, tytuły kroków po ponownym wysłaniu, sekcje Log i Errors), w `transcript.md` i zdarzeniach akcji śladu, w liniach konsoli i przechwyconym stdout, w adresach URL, nagłówkach i treściach żądań sieciowych, w kotwicy DOM i każdej mutacji, w przechwyconych danych elementów i dostępności, w kodzie źródłowym testu, drzewie zestawów i metadanych przebiegu. Niezależnie od wpisywania wartości nagłówków `Authorization`, `Proxy-Authorization`, `Cookie` i `Set-Cookie` są zastępowane w polach `headers`, `requestHeaders` i `responseHeaders` każdego wiersza sieciowego, a tym samym w pliku HAR śladu, z zachowaniem nazw nagłówków; wartość każdego ciasteczka w polu `cookies` wiersza nawigacji (`document.cookie`) jest zastępowana z zachowaniem jego nazwy, podobnie jak `value` każdego obiektu ciasteczka zwracanego przez polecenie (`getCookies`). Wszystko to zależy od `maskInputs`: `maskInputs: false` wyłącza to razem z maskowaniem strony.
 
@@ -79,11 +79,11 @@ Adapter Pythona przyjmuje `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`, 
 - **Kluczy obiektów** w przechwyconych danych (klucz w treści JSON) i nazw plików, które są zachowywane, aby dane zachowały swoją strukturę.
 - **Terminala.** To, co wypisuje sam test runner, należy do runnera, a nie do adaptera.
 
-## Konfiguracja okna panelu
+## Konfiguracja okna panelu {#configuring-the-dashboard-window}
 
 Opcje `port`, `hostname` i `devtoolsCapabilities` sterują serwerem interfejsu DevTools i oknem, w którym się on otwiera. Szczegóły znajdziesz w [Configuration Reference](/docs/devtools/reference). W WebdriverIO launcher najpierw uruchamia serwer i otwiera okno równolegle z pierwszym testem, więc testy nie czekają na uruchomienie przeglądarki okna; to, co wyślą przed połączeniem okna, zostanie wyświetlone, gdy okno się połączy.
 
-## Samodzielne uruchamianie backendu
+## Samodzielne uruchamianie backendu {#running-the-backend-on-its-own}
 
 Adaptery uruchamiają serwer panelu w tym samym procesie, więc zwykle nie trzeba się nim zajmować. Jest on również dostępny jako samodzielny plik wykonywalny, co przydaje się, gdy panel ma działać dłużej niż pojedynczy przebieg — albo gdy testy nie są napisane w JavaScript, jak w przypadku adaptera Pythona (zobacz stronę [Selenium](/docs/devtools/selenium)).
 

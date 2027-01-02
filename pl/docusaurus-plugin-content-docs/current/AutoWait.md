@@ -10,7 +10,7 @@ Element jest uważany za interaktywny, gdy spełnione są warunki dla [isClickab
 Chociaż WebdriverIO automatycznie czeka, aż elementy staną się interaktywne, istnieją rzadkie przypadki, w których może być konieczne ręczne oczekiwanie. Na takie rzadkie przypadki oferujemy polecenia takie jak [`waitForDisplayed`](/docs/api/element/waitForDisplayed).
 
 
-## Niejawne limity czasu (niezalecane)
+## Niejawne limity czasu (niezalecane) {#implicit-timeouts-not-recommended}
 
 Choć nie zalecamy korzystania z tego rozwiązania, protokół WebDriver oferuje [niejawne limity czasu](https://w3c.github.io/webdriver/#timeouts), które pozwalają określić, jak długo sterownik ma czekać na pojawienie się elementu. Domyślnie ten limit czasu jest ustawiony na `0`, przez co sterownik natychmiast zwraca błąd `no such element`, jeśli element nie zostanie znaleziony na stronie. Zwiększenie tego limitu czasu za pomocą [`setTimeout`](/docs/api/browser/setTimeout) sprawi, że sterownik będzie czekał, co zwiększa szanse, że element ostatecznie się pojawi.
 

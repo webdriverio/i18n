@@ -7,7 +7,7 @@ title: 모범 사례
 
 이 가이드는 성능이 좋고 안정적인 테스트를 작성하는 데 도움이 되는 모범 사례를 공유하는 것을 목표로 합니다.
 
-## 안정적인 선택자 사용하기
+## 안정적인 선택자 사용하기 {#use-resilient-selectors}
 
 DOM 변경에 강한 선택자를 사용하면, 예를 들어 요소에서 클래스가 제거될 때 테스트가 실패하는 경우가 적거나 없을 것입니다.
 
@@ -29,7 +29,7 @@ await $('#submit-button')
 
 __참고:__ WebdriverIO가 지원하는 모든 선택자에 대해 알아보려면 [Selectors](./Selectors.md) 페이지를 확인하세요.
 
-## 요소 쿼리 수를 제한하기
+## 요소 쿼리 수를 제한하기 {#limit-the-amount-of-element-queries}
 
 [`$`](https://webdriver.io/docs/api/browser/$) 또는 [`$$`](https://webdriver.io/docs/api/browser/$$) 명령을 사용할 때마다(체이닝 포함), WebdriverIO는 DOM에서 요소를 찾으려고 시도합니다. 이러한 쿼리는 비용이 많이 들기 때문에 가능한 한 제한하는 것이 좋습니다.
 
@@ -55,7 +55,7 @@ await $('table tr td')
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### 목록에서 하나를 선택하기보다 단일 요소를 찾는 것이 좋습니다
+### 목록에서 하나를 선택하기보다 단일 요소를 찾는 것이 좋습니다 {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 항상 가능한 것은 아니지만 [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child)와 같은 CSS 의사 클래스를 사용하여 부모의 자식 목록에서 요소의 인덱스를 기반으로 요소를 일치시킬 수 있습니다.
 
@@ -73,7 +73,7 @@ await $$('table tr')[15]
 await $('table tr:nth-child(15)')
 ```
 
-## 내장 어설션 사용하기
+## 내장 어설션 사용하기 {#use-the-built-in-assertions}
 
 결과가 일치할 때까지 자동으로 기다리지 않는 수동 어설션은 불안정한 테스트를 유발하므로 사용하지 마세요.
 
@@ -90,7 +90,7 @@ expect(await button.isDisplayed()).toBe(true)
 await expect(button).toBeDisplayed()
 ```
 
-## 지연 로딩 및 프로미스 체이닝
+## 지연 로딩 및 프로미스 체이닝 {#lazy-loading-and-promise-chaining}
 
 WebdriverIO는 깔끔한 코드 작성에 있어 몇 가지 비법이 있습니다. 요소를 지연 로딩하여 프로미스를 체이닝하고 `await`의 수를 줄일 수 있습니다. 이를 통해 요소를 Element 대신 ChainablePromiseElement로 전달할 수 있으며 페이지 객체와 함께 더 쉽게 사용할 수 있습니다.
 
@@ -114,7 +114,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## 명령과 어설션을 과도하게 사용하지 마세요
+## 명령과 어설션을 과도하게 사용하지 마세요 {#dont-overuse-commands-and-assertions}
 
 expect.toBeDisplayed를 사용할 때 이미 암시적으로 요소가 존재할 때까지 기다립니다. 이미 동일한 일을 하는 어설션이 있을 때 waitForXXX 명령을 사용할 필요가 없습니다.
 
@@ -155,15 +155,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## 동적 테스트
+## 동적 테스트 {#dynamic-tests}
 
 환경 변수를 사용하여 비밀 자격 증명과 같은 동적 테스트 데이터를 테스트에 하드코딩하지 말고 환경에 저장하세요. 이 주제에 대한 자세한 정보는 [Parameterize Tests](parameterize-tests) 페이지를 참조하세요.
 
-## 코드 린팅하기
+## 코드 린팅하기 {#lint-your-code}
 
 eslint를 사용하여 코드를 린팅하면 오류를 조기에 발견할 수 있습니다. 일부 모범 사례가 항상 적용되도록 [linting rules](https://www.npmjs.com/package/eslint-plugin-wdio)를 사용하세요.
 
-## 일시 중지 사용하지 않기
+## 일시 중지 사용하지 않기 {#dont-pause}
 
 pause 명령을 사용하고 싶을 수 있지만, 이는 안정적이지 않으며 장기적으로 불안정한 테스트를 유발할 수 있으므로 좋지 않은 아이디어입니다.
 
@@ -179,7 +179,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## 비동기 루프
+## 비동기 루프 {#async-loops}
 
 반복하고 싶은 비동기 코드가 있을 때, 모든 루프가 이를 지원하지 않는다는 점을 아는 것이 중요합니다.
 예를 들어, [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)에서 볼 수 있듯이 Array의 forEach 함수는 비동기 콜백을 허용하지 않습니다.
@@ -208,7 +208,7 @@ for (const character of characters) {
 }
 ```
 
-## 간단하게 유지하기
+## 간단하게 유지하기 {#keep-it-simple}
 
 때로는 사용자들이 텍스트나 값과 같은 데이터를 매핑하는 것을 볼 수 있습니다. 이는 종종 필요하지 않으며 코드 스멜인 경우가 많습니다. 아래 예제를 통해 왜 그런지 확인해 보세요.
 
@@ -284,7 +284,7 @@ class BetterExample {
 }
 ```
 
-## 병렬로 코드 실행하기
+## 병렬로 코드 실행하기 {#executing-code-in-parallel}
 
 일부 코드가 실행되는 순서에 신경 쓰지 않는다면 [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)을 활용하여 실행 속도를 높일 수 있습니다.
 

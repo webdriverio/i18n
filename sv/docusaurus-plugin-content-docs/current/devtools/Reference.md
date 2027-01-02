@@ -12,7 +12,7 @@ Skicka alternativ på det sätt som varje adapter tar emot dem:
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Alternativ för läge och live-läge
+## Alternativ för läge och live-läge {#mode--live-mode-options}
 
 | Alternativ | Typ / värden | Standard | Anmärkningar |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Skicka alternativ på det sätt som varje adapter tar emot dem:
 | `warmReruns` | `boolean` | `true` | Kör instrumentpanelens omkörningar i en webbläsarsession som hålls öppen för varje spec-fil. WebdriverIO, endast live-läge: Mocha och Jasmine med en capability på den lokala runnern. Se [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning). |
 | `recordOrder` | `boolean` | `false` | Registrera i vilken ordning varje sida tog emot sina `fetch`/XHR-svar, timers, animationsbildrutor och indatahändelser, och var varje testkommando hamnade i den ordningen (ett extra sidanrop per kommando), sparat med ett bevarat test och i trace-filer. Uppspelning av nätverk spelar sedan upp i den ordningen. Python-adaptern tar emot det som `record_order`. [Registrera ordningen på sidhändelser](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Maskeringsalternativ
+## Maskeringsalternativ {#masking-options}
 
 Gäller i både live- och trace-läge. Se [Lösenordsmaskering](/docs/devtools/dashboard#password-masking) för vad som omfattas och inte.
 
@@ -34,7 +34,7 @@ Gäller i både live- och trace-läge. Se [Lösenordsmaskering](/docs/devtools/d
 | `maskSelectors` | `string[]` | `[]` | Maskera även text, värde och textbärande attribut för varje element som dessa CSS-selektorer matchar, samt allt inuti det, på den uppspelade sidan. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Värden som ersätts med `••••` i allt som instrumentpanelen och trace tar emot, utöver de inskrivna lösenord som `maskInputs` döljer: kommandorader, konsol, nätverk, DOM, källor. `{ env: 'NAME' }` läser värdet från den variabeln vid start; ett värde kortare än 4 tecken ignoreras med en varning ([se Döljning av hemligheter](/docs/devtools/dashboard#secret-redaction)) |
 
-## Alternativ för trace-läge
+## Alternativ för trace-läge {#trace-mode-options}
 
 Gäller endast när `mode: 'trace'`.
 
@@ -50,13 +50,13 @@ Gäller endast när `mode: 'trace'`.
 | `emitArtifactsManifest` | `boolean` | `false` | Skriv `devtools-artifacts-<sessionId>.json`. Aktiveras automatiskt när en Allure-reporter upptäcks (måste aktiveras manuellt på Nightwatch). Telemetry-läget skriver det alltid; på WebdriverIO tvingar `otel` på det. [Artefaktmanifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | Fånga `node:assert` (och ramverkets `expect`-matchare där det stöds) som trace-åtgärder. [Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## Endast WebdriverIO
+## Endast WebdriverIO {#webdriverio-only}
 
 | Alternativ | Typ / värden | Standard | Anmärkningar |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Trace- och telemetry-läge; ignoreras med en varning i live-läge. Tvingar på artefaktmanifestet. Pushar körningens manifest till OpenTelemetry i slutet av körningen, via det valfria peer-paketet `@wdio/opentelemetry`. `pushTimeoutMs` (standard `30000`) begränsar väntetiden. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Endast Selenium (JavaScript)
+## Endast Selenium (JavaScript) {#selenium-only-javascript}
 
 | Alternativ | Typ / värden | Standard | Anmärkningar |
 |---|---|---|---|
@@ -64,13 +64,13 @@ Gäller endast när `mode: 'trace'`.
 | `headless` | `boolean` | `false` | Kör testwebbläsaren headless (`--headless=old`). Instrumentpanelens fönster påverkas inte. |
 | `rerunCommand` | `string` | auto | Kommandomall för omkörning per test; `{{testName}}` ersätts. Härleds från runnerns argv när det utelämnas. |
 
-## Endast Nightwatch
+## Endast Nightwatch {#nightwatch-only}
 
 | Alternativ | Typ / värden | Standard | Anmärkningar |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | Aktivera WebDriver BiDi-insamling (konsol + JS-undantag + nätverk). Kräver `webSocketUrl: true` i capabilities. På WebdriverIO och Selenium kopplas BiDi in automatiskt. Se [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in). |
 
-## Skillnader mellan adaptrar
+## Skillnader mellan adaptrar {#per-adapter-differences}
 
 Vissa trace-funktioner är begränsade i vissa adaptrar — se [stödmatrisen för olika ramverk](/docs/devtools/cross-framework) för hela bilden. De viktigaste:
 

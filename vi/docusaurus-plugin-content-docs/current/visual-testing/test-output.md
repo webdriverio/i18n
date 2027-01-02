@@ -9,7 +9,7 @@ title: Đầu ra thử nghiệm
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Điều này có thể được thiết lập trên [Tùy chọn dịch vụ](./service-options#enablelayouttesting) cũng như ở [Cấp độ phương thức](./method-options).
 
@@ -34,7 +34,7 @@ export const config = {
 
 Hình ảnh đầu ra cho [Tùy chọn dịch vụ](./service-options#enablelayouttesting) bằng với [Phương thức](./method-options), xem bên dưới.
 
-### Hình ảnh đầu ra
+### Hình ảnh đầu ra {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -93,9 +93,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Đầu ra Console
+### Đầu ra Console {#console-output}
 
 Các phương thức `save(Screen/Element/FullPageScreen)` sẽ cung cấp thông tin sau khi phương thức đã được thực thi:
 
@@ -114,7 +114,7 @@ console.log(saveResults)
  */
 ```
 
-### Hình ảnh đầu ra
+### Hình ảnh đầu ra {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -212,9 +212,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Đầu ra Console
+### Đầu ra Console {#console-output-1}
 
 Mặc định, các phương thức `check(Screen/Element/FullPageScreen)` sẽ chỉ cung cấp phần trăm không khớp như `1.23`, nhưng khi plugin có tùy chọn `returnAllCompareData: true`, các thông tin sau sẽ được cung cấp sau khi phương thức đã được thực thi:
 
@@ -241,7 +241,7 @@ console.log(checkResult)
  */
 ```
 
-### Hình ảnh đầu ra
+### Hình ảnh đầu ra {#image-output-2}
 
 :::info
 Các hình ảnh dưới đây sẽ chỉ hiển thị sự khác biệt như một kết quả của việc chạy các lệnh kiểm tra. Chỉ có sự khác biệt trong trình duyệt được hiển thị, nhưng đầu ra cho Android và iOS là giống nhau.
@@ -298,7 +298,7 @@ Văn bản nút đã được thay đổi từ `Get Started` thành `Getting Sta
 
 </Tabs>
 
-## Block-Outs
+## Block-Outs {#block-outs}
 
 Ở đây bạn sẽ tìm thấy một ví dụ đầu ra cho block-outs trong Android NativeWebScreenshot và iOS nơi trạng thái+địa chỉ và thanh công cụ bị chặn.
 

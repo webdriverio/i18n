@@ -6,7 +6,7 @@ description: "Konfigurera WebdriverIO:s webbläsarlöpare för Lit-webbkomponent
 
 Lit är ett enkelt bibliotek för att bygga snabba, lättviktiga webbkomponenter. Att testa Lit-webbkomponenter med WebdriverIO är mycket enkelt tack vare WebdriverIO:s [shadow DOM-selektorer](/docs/selectors#deep-selectors). Med dem kan du söka efter element som är nästlade i shadow roots med ett enda kommando.
 
-## Setup
+## Setup {#setup}
 
 För att konfigurera WebdriverIO i ditt Lit-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. För Lit behöver du ingen preset eftersom Lit-webbkomponenter inte behöver köras genom en kompilator, de är rena förbättringar av webbkomponenter.
 
@@ -16,7 +16,7 @@ När allt är konfigurerat kan du starta testerna genom att köra:
 npx wdio run ./wdio.conf.js
 ```
 
-## Writing Tests
+## Writing Tests {#writing-tests}
 
 Anta att du har följande Lit-komponent:
 

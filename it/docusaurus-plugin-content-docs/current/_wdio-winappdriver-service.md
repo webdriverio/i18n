@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Questo servizio ti aiuta a eseguire il server WinAppDriver senza problemi quando esegui test con [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html). Avvia [WinAppDriver](https://github.com/Microsoft/WinAppDriver) in un processo figlio.
 
-## Installazione
+## Installazione {#installation}
 
 ```bash
 npm install wdio-winappdriver-service --save-dev
@@ -19,7 +19,7 @@ npm install wdio-winappdriver-service --save-dev
 
 Le istruzioni su come installare `WebdriverIO` possono essere trovate [qui.](https://webdriver.io/docs/gettingstarted.html)
 
-## Configurazione
+## Configurazione {#configuration}
 
 Per utilizzare il servizio è necessario aggiungere `winappdriver` al tuo array di servizi:
 
@@ -32,7 +32,7 @@ export.config = {
 };
 ```
 
-## Opzioni
+## Opzioni {#options}
 
 Le seguenti opzioni possono essere aggiunte al file wdio.conf.js. Per definire le opzioni per il servizio è necessario aggiungere il servizio all'elenco `services` nel seguente modo:
 
@@ -50,7 +50,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 Percorso in cui devono essere memorizzati tutti i log del server winappdriver.
 
@@ -70,7 +70,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 Per utilizzare la tua installazione di WinAppDriver, ad esempio installata globalmente, specifica il comando che dovrebbe essere avviato.
 
@@ -90,7 +90,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 Elenco di argomenti passati direttamente a `WinAppDriver`.
 

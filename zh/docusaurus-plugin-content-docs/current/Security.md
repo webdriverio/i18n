@@ -6,7 +6,7 @@ description: "遵循安全最佳实践，在日志和报告中屏蔽密码和密
 
 WebdriverIO 在提供解决方案时始终将安全性考虑在内。以下是一些更好地保护测试安全的方法。
 
-## 最佳实践
+## 最佳实践 {#best-practice}
 
 - 切勿硬编码敏感数据，这些数据一旦以明文形式泄露，可能会对您的组织造成损害。
 - 使用某种机制（例如保险库）安全地存储密钥和密码，并在启动端到端测试时获取它们。
@@ -18,13 +18,13 @@ WebdriverIO 在提供解决方案时始终将安全性考虑在内。以下是�
 
 :::
 
-## 屏蔽敏感数据
+## 屏蔽敏感数据 {#masking-sensitive-data}
 
 如果您在测试中使用了敏感数据，务必确保这些数据不会对所有人可见，例如在日志中。此外，使用云服务提供商时，通常会涉及私钥。这些信息必须在日志、报告器及其他接触点中被屏蔽。以下提供了一些屏蔽方案，让您在运行测试时不会暴露这些值。
 
-### WebDriverIO
+### WebDriverIO {#webdriverio}
 
-#### 屏蔽命令的文本值
+#### 屏蔽命令的文本值 {#mask-commands-text-value}
 
 `addValue` 和 `setValue` 命令支持一个布尔类型的 mask 值，用于在日志和报告器中进行屏蔽。此外，其他工具（例如性能工具和第三方工具）也将接收到屏蔽后的版本，从而增强安全性。
 
@@ -64,7 +64,7 @@ INFO webdriver: DATA { text: "**MASKED**" }
 
 :::
 
-#### 在 WDIO 日志中屏蔽
+#### 在 WDIO 日志中屏蔽 {#mask-in-wdio-logs}
 
 使用 `maskingPatterns` 配置，我们可以在 WDIO 日志中屏蔽敏感信息。但 Appium 日志不在其覆盖范围内。
 
@@ -116,7 +116,7 @@ export const config: WebdriverIO.Config = {
 对于通过命令行传递的密钥，屏蔽可能会失败，因为 wdio.conf.ts 文件在执行周期的较晚阶段才被解析。对于这些情况，强烈建议使用环境变量，这样也更加安全。
 :::
 
-#### 禁用 WDIO 日志记录器
+#### 禁用 WDIO 日志记录器 {#disable-wdio-loggers}
 
 另一种阻止记录敏感数据的方法是降低日志级别、将其设为静默或禁用日志记录器。
 可以通过以下方式实现：
@@ -139,9 +139,9 @@ export const withSilentLogger = async <T>(promise: () => Promise<T>): Promise<T>
 };
 ```
 
-### 第三方解决方案
+### 第三方解决方案 {#thirds-party-solutions}
 
-#### Appium
+#### Appium {#appium}
 Appium 提供了自己的屏蔽方案；请参阅 [Log filter](https://appium.io/docs/en/latest/guides/log-filters/)
  - 使用他们的方案可能比较棘手。如果可行，一种方法是在字符串中传入类似 `@mask@` 的标记，并将其用作正则表达式
  - 在某些 Appium 版本中，值还会以每个字符用逗号分隔的形式被记录，因此需要格外小心。
@@ -179,7 +179,7 @@ const appium = [
 ] satisfies ServiceEntry;
 ```
 
-#### BrowserStack
+#### BrowserStack {#browserstack}
 
 BrowserStack 也提供了一定程度的屏蔽功能来隐藏部分数据；请参阅 [hide sensitive data](https://www.browserstack.com/docs/automate/selenium/hide-sensitive-data)
  - 遗憾的是，该方案是"全有或全无"的，因此所提供命令的所有文本值都会被屏蔽。

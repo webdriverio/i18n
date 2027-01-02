@@ -6,13 +6,13 @@ description: "اجرای تست‌های واحد و کامپوننت در مر�
 
 با [Browser Runner](/docs/runner#browser-runner) در WebdriverIO می‌توانید تست‌ها را درون یک مرورگر واقعی دسکتاپ یا موبایل اجرا کنید و در عین حال از WebdriverIO و پروتکل WebDriver برای خودکارسازی و تعامل با آنچه روی صفحه رندر می‌شود استفاده کنید. این رویکرد در مقایسه با سایر فریم‌ورک‌های تست که فقط امکان تست روی [JSDOM](https://www.npmjs.com/package/jsdom) را فراهم می‌کنند، [مزایای زیادی](/docs/runner#browser-runner) دارد.
 
-## پشتیبانی مرورگر
+## پشتیبانی مرورگر {#browser-support}
 
 browser runner بسته‌ی تست (test bundle) را در مرورگر اجرا می‌کند. این بسته در Chrome 90، Edge 90، Firefox 90 و Safari 14.1 و نسخه‌های بعدی این مرورگرها اجرا می‌شود.
 
 تست‌های end-to-end در Node.js اجرا می‌شوند. اما کدی که به [`browser.execute`](/docs/api/browser/execute) داده می‌شود در مرورگر خودکارشده اجرا می‌شود که ممکن است قدیمی‌تر از نسخه‌های بالا باشد. این کد را در سطح ES2021 نگه دارید.
 
-## چگونه کار می‌کند؟
+## چگونه کار می‌کند؟ {#how-does-it-work}
 
 Browser Runner از [Vite](https://vitejs.dev/) برای رندر کردن یک صفحه‌ی تست و مقداردهی اولیه‌ی یک فریم‌ورک تست جهت اجرای تست‌های شما در مرورگر استفاده می‌کند. در حال حاضر فقط از Mocha پشتیبانی می‌کند، اما Jasmine و Cucumber [در نقشه‌ی راه](https://github.com/orgs/webdriverio/projects/1) قرار دارند. این امکان را فراهم می‌کند که هر نوع کامپوننتی را حتی برای پروژه‌هایی که از Vite استفاده نمی‌کنند تست کنید.
 
@@ -23,7 +23,7 @@ WebdriverIO به‌صورت داخلی از فریم‌ورک‌های زیر پ
 - [__Nuxt__](https://nuxt.com/): testrunner در WebdriverIO یک برنامه‌ی Nuxt را تشخیص می‌دهد و به‌طور خودکار composableهای پروژه‌ی شما را راه‌اندازی می‌کند و به mock کردن بک‌اند Nuxt کمک می‌کند. برای اطلاعات بیشتر [مستندات Nuxt](/docs/component-testing/vue#testing-vue-components-in-nuxt) را بخوانید
 - [__TailwindCSS__](https://tailwindcss.com/): testrunner در WebdriverIO تشخیص می‌دهد که آیا از TailwindCSS استفاده می‌کنید و محیط را به‌درستی در صفحه‌ی تست بارگذاری می‌کند
 
-## راه‌اندازی
+## راه‌اندازی {#setup}
 
 برای راه‌اندازی WebdriverIO جهت تست واحد یا تست کامپوننت در مرورگر، یک پروژه‌ی جدید WebdriverIO را از این طریق ایجاد کنید:
 
@@ -58,7 +58,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
     title="Getting Started with Component Testing in WebdriverIO"
 />
 
-## Test Harness
+## Test Harness {#test-harness}
 
 اینکه چه چیزی را در تست‌های خود اجرا کنید و کامپوننت‌ها را چگونه رندر کنید کاملاً به خودتان بستگی دارد. با این حال، توصیه می‌کنیم از [Testing Library](https://testing-library.com/) به‌عنوان فریم‌ورک کمکی استفاده کنید، زیرا افزونه‌هایی برای فریم‌ورک‌های کامپوننت مختلف مانند React، Preact، Svelte و Vue ارائه می‌دهد. این کتابخانه برای رندر کردن کامپوننت‌ها در صفحه‌ی تست بسیار مفید است و به‌طور خودکار این کامپوننت‌ها را پس از هر تست پاک‌سازی می‌کند.
 
@@ -70,7 +70,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 __نکته:__ استفاده از متدهای render در Testing Library به حذف کامپوننت‌های ایجادشده بین تست‌ها کمک می‌کند. اگر از Testing Library استفاده نمی‌کنید، مطمئن شوید که کامپوننت‌های تست خود را به یک container متصل می‌کنید که بین تست‌ها پاک‌سازی می‌شود.
 
-## اسکریپت‌های راه‌اندازی
+## اسکریپت‌های راه‌اندازی {#setup-scripts}
 
 می‌توانید تست‌های خود را با اجرای اسکریپت‌های دلخواه در Node.js یا در مرورگر آماده کنید، برای مثال تزریق استایل‌ها، mock کردن APIهای مرورگر یا اتصال به یک سرویس شخص ثالث. از [hookهای](/docs/configuration#hooks) WebdriverIO می‌توان برای اجرای کد در Node.js استفاده کرد، در حالی که [`mochaOpts.require`](/docs/frameworks#require) به شما امکان می‌دهد پیش از بارگذاری تست‌ها، اسکریپت‌هایی را در مرورگر import کنید، برای مثال:
 
@@ -109,7 +109,7 @@ export const mochaGlobalTeardown = () => {
 
 اکنون در تست‌های خود می‌توانید مقادیر پاسخ سفارشی برای همه‌ی درخواست‌های مرورگر ارائه دهید. درباره‌ی global fixtureها در [مستندات Mocha](https://mochajs.org/#global-fixtures) بیشتر بخوانید.
 
-## نظارت بر فایل‌های تست و برنامه
+## نظارت بر فایل‌های تست و برنامه {#watch-test-and-application-files}
 
 روش‌های متعددی برای اشکال‌زدایی تست‌های مرورگر وجود دارد. ساده‌ترین روش، اجرای testrunner در WebdriverIO با فلگ `--watch` است، برای مثال:
 
@@ -119,7 +119,7 @@ $ npx wdio run ./wdio.conf.js --watch
 
 این دستور ابتدا همه‌ی تست‌ها را اجرا می‌کند و پس از اجرای همه‌ی آن‌ها متوقف می‌شود. سپس می‌توانید فایل‌های جداگانه را تغییر دهید تا به‌صورت جداگانه دوباره اجرا شوند. اگر [`filesToWatch`](/docs/configuration#filestowatch) را طوری تنظیم کنید که به فایل‌های برنامه‌ی شما اشاره کند، با اعمال تغییرات در برنامه، همه‌ی تست‌ها دوباره اجرا می‌شوند.
 
-## اشکال‌زدایی
+## اشکال‌زدایی {#debugging}
 
 اگرچه (هنوز) امکان تنظیم breakpoint در IDE و شناسایی آن توسط مرورگر راه دور وجود ندارد، می‌توانید از دستور [`debug`](/docs/api/browser/debug) برای متوقف کردن تست در هر نقطه‌ای استفاده کنید. این کار به شما امکان می‌دهد DevTools را باز کنید و سپس با تنظیم breakpointها در [تب sources](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools) تست را اشکال‌زدایی کنید.
 
@@ -133,7 +133,7 @@ You can now go into the browser or use the command line as REPL
 
 برای ادامه‌ی تست، کلیدهای `Ctrl` یا `Command` + `c` را فشار دهید یا `.exit` را وارد کنید.
 
-## اجرا با استفاده از Selenium Grid
+## اجرا با استفاده از Selenium Grid {#run-using-a-selenium-grid}
 
 اگر یک [Selenium Grid](https://www.selenium.dev/documentation/grid/) راه‌اندازی کرده‌اید و مرورگر خود را از طریق آن grid اجرا می‌کنید، باید گزینه‌ی `host` مربوط به browser runner را تنظیم کنید تا مرورگر بتواند به host درستی که فایل‌های تست از آن ارائه می‌شوند دسترسی داشته باشد، برای مثال:
 
@@ -148,6 +148,6 @@ export const config: WebdriverIO.Config = {
 
 این کار تضمین می‌کند که مرورگر به‌درستی نمونه‌ی سرور صحیحی را باز کند که روی ماشینِ اجراکننده‌ی تست‌های WebdriverIO میزبانی می‌شود.
 
-## مثال‌ها
+## مثال‌ها {#examples}
 
 می‌توانید مثال‌های مختلفی برای تست کامپوننت‌ها با استفاده از فریم‌ورک‌های کامپوننت محبوب را در [مخزن مثال‌های](https://github.com/webdriverio/component-testing-examples) ما پیدا کنید.

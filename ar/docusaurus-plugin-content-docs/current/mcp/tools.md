@@ -36,7 +36,7 @@ description: "ابحث عن الأدوات التي يوفّرها خادم Webd
 
 **كل شيء منذ البداية.** تتجاهل بعض العملاء إشعارات تغيّر قائمة الأدوات. ولهذه العملاء، عيّن `WDIO_MCP_TOOLS=all` في بيئة الخادم. عندها تُدرَج كل الأدوات منذ البداية، ولا تعود قواعد المنصة والمجموعة المذكورة أعلاه تُخفي أي شيء. في هذا الوضع لا تُسجَّل `enable_tools` إطلاقًا، لذا يوفّر الخادم 41 أداة بدلًا من 42. ولا تزال استدعاءات أي أداة لا تنطبق على الجلسة النشطة تُرجع خطأ.
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 تضيف أدوات مجموعة واحدة أو أكثر إلى القائمة. تبقى المجموعات المُفعَّلة مُفعَّلة طوال عمر عملية الخادم، وتظهر الأدوات فورًا في العملاء التي تستجيب لتغييرات قائمة الأدوات. للقراءة فقط ولا ترتبط بجلسة.
 
@@ -51,9 +51,9 @@ description: "ابحث عن الأدوات التي يوفّرها خادم Webd
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## إدارة الجلسات
+## إدارة الجلسات {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 تبدأ جلسة متصفح أو تطبيق Electron أو تطبيق جوال. افتراضيًا تُغلق الجلسة النشطة أولًا. ومع `onExisting: "keep"` تعمل الجلسة الجديدة إلى جانب الجلسات الحيّة الموجودة، وتستهدفها باسمها `name` عبر الوسيط `session`. تعمل المتصفحات افتراضيًا دون واجهة (headless) بدقة 1280×800؛ مرّر `navigationUrl` لفتح صفحة فورًا.
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 ترتبط بجلسة WebDriver أو Appium بعيدة موجودة عبر معرّفها، دون إنشاء جلسة جديدة. تُغلق الجلسة النشطة ما لم تمرّر `onExisting: "keep"`. إذا أُعطيت `name` فقط دون `sessionId`، فإنها تبحث عن جلسة حيّة بالفعل تحت هذا الاسم. الأسماء محصورة في عملية الخادم هذه. وافتراضيًا، يُفصَل الارتباط بالجلسة المُدارة خارجيًا بدلًا من إنهائها عند إغلاقها. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["attach"] })`. لا يمكن الارتباط بجلسات Electron.
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 تُغلق الجلسة الحالية أو تفصل الارتباط بها.
 
@@ -180,7 +180,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 تُجهّز نسخة من Chrome مع تفعيل التصحيح عن بُعد كي تتمكن `start_session({ attach: true })` من الاتصال بها. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["attach"] })`. هناك وضعان:
 
@@ -195,9 +195,9 @@ attach_session({ name: "device" })
 
 بعد نجاح هذه الأداة، استدعِ `start_session({ platform: "browser", browser: "chrome", attach: true })`.
 
-## التنقل وعلامات التبويب
+## التنقل وعلامات التبويب {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 تُحمّل عنوان URL في علامة التبويب الحالية وتنتظر حدث تحميل الصفحة. تُعيد تعيين حالة الصفحة (DOM وبيئة تشغيل JS). **للمتصفح فقط.**
 
@@ -207,7 +207,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 تُدرج جميع علامات تبويب المتصفح مع المعرّف (handle) والعنوان وعنوان URL وأيها النشطة. استخدمها قبل `switch_tab` للعثور على المعرّف المستهدف. **للمتصفح فقط.**
 
@@ -215,7 +215,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 تنقل التركيز إلى علامة تبويب في المتصفح عبر معرّف النافذة أو فهرس يبدأ من 0. تعمل جميع استدعاءات الأدوات اللاحقة على علامة التبويب النشطة الجديدة. **للمتصفح فقط.**
 
@@ -228,7 +228,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 تُبدّل سياق إطار WebDriver إلى iframe عبر مُحدِّد CSS/XPath، أو تعود إلى المستوى الأعلى إذا حُذف المُحدِّد. تستمر التغييرات؛ إذ تعمل جميع استدعاءات `click_element` و`set_value` و`get_elements` اللاحقة داخل الإطار المُبدَّل إليه حتى تعود. تنتظر حتى 5 ثوانٍ لظهور الـ iframe. **للمتصفح فقط.**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## التفاعل مع العناصر
+## التفاعل مع العناصر {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 تنقر على عنصر. في صفحات الويب تُدرج النتيجة ما تغيّر: العناصر الجديدة مع مراجعها (refs)، أو الصفحة الجديدة. أما في التطبيقات فلا تفعل ذلك، لذا التقط لقطة (snapshot) لرؤية الشاشة الجديدة. الخطوات المتعددة المتتالية ينبغي وضعها في استدعاء واحد لـ `perform_actions`.
 
@@ -259,7 +259,7 @@ switch_frame()
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 تستبدل نص حقل إدخال أو textarea. في صفحات الويب تُدرج النتيجة ما تغيّر. أما في التطبيقات فلا تفعل ذلك، لذا التقط لقطة لرؤية الشاشة الجديدة. لملء عدة حقول، أو للملء ثم النقر، استخدم استدعاءً واحدًا لـ `perform_actions`.
 
@@ -270,7 +270,7 @@ switch_frame()
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 تختار خيارًا من `<select>` عبر نصه. تُدرج النتيجة ما تغيّر في الصفحة. **للمتصفح فقط.**
 
@@ -281,7 +281,7 @@ switch_frame()
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 تضغط مفتاحًا أو تركيبة مفاتيح في العنصر المُركَّز عليه، مثل `Enter` أو `Tab` أو `Escape` أو `Control+a`. تُدرج النتيجة ما تغيّر في الصفحة. **للمتصفح فقط.**
 
@@ -292,7 +292,7 @@ switch_frame()
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 تُشغّل عدة إجراءات في استدعاء واحد، مثل ملء نموذج ثم إرساله، على الصفحة أو شاشة التطبيق. في صفحات الويب تُرجع ما غيّرته كل خطوة. ضع كل خطوات التسلسل في استدعاء واحد بدلًا من إرسال استدعاء أداة لكل خطوة.
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 تُمرّر الصفحة بعدد من البكسلات. **للمتصفح فقط.** للجوال، استخدم `swipe`.
 
@@ -327,9 +327,9 @@ perform_actions({ actions: [
 | `direction` | `"up" \| "down"` | ✓        | —       | اتجاه التمرير |
 | `pixels`    | number           | —        | `500`   | عدد البكسلات المراد تمريرها |
 
-## تحليل العناصر
+## تحليل العناصر {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 تُرجع الصفحة أو شاشة التطبيق كشجرة إمكانية وصول مع مراجع، مثل `button "Save" [ref=e3]`. هذه هي الطريقة الأساسية لقراءة الصفحة: التقط لقطة، ثم مرّر مرجعًا مثل `e12` إلى `click_element` أو `set_value` أو `select_option` أو `perform_actions`. تبقى المراجع من أحدث نتيجة صالحة حتى تتغيّر الصفحة.
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 تُرجع العناصر القابلة للتفاعل في الصفحة الحالية مع مُحدِّدات جاهزة للاستخدام. يُفضَّل استخدام المورد `wdio://session/current/elements` للاطلاع العام؛ واستخدم هذه الأداة عندما تحتاج إلى التصفية أو التقسيم إلى صفحات.
 
@@ -369,7 +369,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 تُرجع شجرة إمكانية الوصول مع الأدوار والأسماء والمُحدِّدات. تدعم التصفية والتقسيم إلى صفحات. **تُدرَج في جلسات Electron:** يُدرجها تقييد المنصة في [ظهور الأدوات](#tool-visibility) في جلسات `electron` فقط. تعمل في أي سياق ويب، لذا مع `WDIO_MCP_TOOLS=all` تعمل أيضًا في جلسات المتصفح؛ وترفض iOS وAndroid الأصليين.
 
@@ -379,19 +379,19 @@ snapshot({ find: "Shipping address" })
 | `offset`  | number   | —        | `0`     | عدد العُقد المراد تخطيها (للتقسيم إلى صفحات)                                 |
 | `roles`   | string[] | —        | —       | التصفية حسب أدوار ARIA، مثل `["button", "link", "heading"]` |
 
-## لقطات الشاشة
+## لقطات الشاشة {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 تلتقط لقطة شاشة للصفحة أو الشاشة الحالية. تُرجع صورة مُرمَّزة بـ base64، يُعاد تحجيمها وضغطها تلقائيًا لتبقى ضمن حدود سياق النموذج (بحد أقصى 1 ميغابايت و2000 بكسل).
 
 بلا معاملات. يُفضَّل استخدام `wdio://session/current/elements` بدلًا من لقطات الشاشة لاكتشاف العناصر؛ فهو أسرع ويستهلك رموزًا (tokens) أقل بكثير. استخدم لقطات الشاشة للتحقق المرئي أو لتصحيح مشكلات التخطيط.
 
-## إدارة ملفات تعريف الارتباط
+## إدارة ملفات تعريف الارتباط {#cookie-management}
 
 تبقى أدوات ملفات تعريف الارتباط مخفية حتى `enable_tools({ groups: ["cookies"] })`.
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 تُرجع جميع ملفات تعريف الارتباط للجلسة الحالية، أو ملفًا واحدًا بالاسم. **للمتصفح فقط.**
 
@@ -401,7 +401,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 تُعيّن ملف تعريف ارتباط في المتصفح. يجب أن يكون المتصفح على النطاق المستهدف بالفعل — إذ لا يمكن تعيين ملفات تعريف الارتباط عبر النطاقات. استخدمها لحقن رموز الجلسة أو أعلام الميزات دون المرور بمسارات تسجيل الدخول. **للمتصفح فقط.**
 
@@ -418,7 +418,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 تحذف جميع ملفات تعريف الارتباط أو ملفًا محددًا بالاسم. **للمتصفح فقط.**
 
@@ -426,9 +426,9 @@ snapshot({ find: "Shipping address" })
 | --------- | ------ | -------- | -------------------------------------------------- |
 | `name`    | string | —        | اسم ملف تعريف الارتباط المراد حذفه. احذفه لحذف جميع ملفات تعريف الارتباط. |
 
-## إيماءات اللمس (الجوال)
+## إيماءات اللمس (الجوال) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 تستدعي `element.tap()` على عنصر مطابق أو تنقر عند إحداثيات مطلقة على الشاشة. استخدمها على iOS عندما يُتجاهَل `click_element`؛ فالنقر (tap) هو الإيماءة الأصلية التي يستجيب لها iOS. **للجوال فقط.**
 
@@ -442,7 +442,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 تُنفّذ إيماءة سحب على كامل الشاشة. الاتجاه هو اتجاه حركة المحتوى (مثلًا `"up"` يُمرّر القائمة إلى الأعلى). استخدمها للتمرير إلى ما بعد الحدود المرئية. لتحريك عنصر محدد، استخدم `drag_and_drop`. **للجوال فقط.** للمتصفحات، استخدم `scroll`.
 
@@ -454,7 +454,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 تسحب عنصرًا إلى عنصر آخر أو إلى إحداثيات. **للجوال فقط.**
 
@@ -466,9 +466,9 @@ snapshot({ find: "Shipping address" })
 | `y`              | number | —        | —       | إزاحة Y للهدف (في حال عدم وجود targetSelector) |
 | `duration`       | number | —        | —       | مدة السحب (بالمللي ثانية، 100–5000)           |
 
-## تبديل السياق (الجوال)
+## تبديل السياق (الجوال) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 تُرجع سياقات الأتمتة المتاحة والسياق النشط حاليًا. استخدمها قبل `switch_context` لاكتشاف الأهداف `NATIVE_APP` و`WEBVIEW_*`. **للجوال فقط.**
 
@@ -476,7 +476,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 تُبدّل بين سياقات الأتمتة الأصلية (native) وسياقات webview في تطبيق جوال هجين. مطلوبة قبل استخدام مُحدِّدات CSS/XPath داخل webview مُضمَّن. **للجوال فقط.**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## التحكم في الجهاز (الجوال)
+## التحكم في الجهاز (الجوال) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 تُدير الجهاز إلى الوضع العمودي أو الأفقي وتنتظر اكتمال الدوران من قِبل نظام التشغيل. استخدمها لاختبار التخطيطات المعتمدة على الاتجاه. **للجوال فقط.**
 
@@ -513,7 +513,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 تُخفي لوحة المفاتيح البرمجية. استدعِها بعد إدخال النص عندما تحجب لوحة المفاتيح العناصر التي تحتاجها لاحقًا. لا تفعل شيئًا إذا كانت مخفية بالفعل. **للجوال فقط.**
 
@@ -521,7 +521,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 تتجاوز إحداثيات GPS للجهاز طوال الجلسة. تؤثر في `navigator.geolocation` على الويب وفي خدمات الموقع على الجوال. يجب منح أذونات الموقع للتطبيق مسبقًا. تبقى مخفية حتى `enable_tools({ groups: ["device"] })`.
 
@@ -531,9 +531,9 @@ switch_context({ context: "NATIVE_APP" })
 | `longitude` | number | ✓        | خط الطول (من −180 إلى 180) |
 | `altitude`  | number | —        | الارتفاع بالأمتار      |
 
-## دورة حياة التطبيق (الجوال)
+## دورة حياة التطبيق (الجوال) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 تُرجع حالة دورة الحياة الحالية لتطبيق جوال. **للجوال فقط.**
 
@@ -543,9 +543,9 @@ switch_context({ context: "NATIVE_APP" })
 
 تُرجع إحدى القيم: `not installed` أو `not running` أو `background (suspended)` أو `background` أو `foreground`.
 
-## أدوات المتصفح المساعدة
+## أدوات المتصفح المساعدة {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 تحاكي جهاز جوال أو جهازًا لوحيًا في جلسة المتصفح الحالية (تُعيّن منطقة العرض وDPR ووكيل المستخدم وأحداث اللمس). تتطلب جلسة مُفعَّلًا فيها BiDi: ‏`start_session({ capabilities: { webSocketUrl: true } })`. **للمتصفح فقط.** تبقى مخفية حتى `enable_tools({ groups: ["device"] })`.
 
@@ -555,7 +555,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 تُنفّذ JavaScript في المتصفح أو أوامر الجوال عبر Appium.
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 تُثبّت إضافة ويب عبر WebDriver BiDi وتفتح إحدى صفحات الإضافة، كي تتمكن الأدوات الأخرى من فحص واجهتها والتحكم بها. **للمتصفح فقط.** تتطلب جلسة مُفعَّلًا فيها BiDi: ‏`start_session({ capabilities: { webSocketUrl: true } })`. تبقى مخفية حتى `enable_tools({ groups: ["extensions"] })`.
 
@@ -605,11 +605,11 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 تعمل أدوات Electron فقط في جلسات Electron التي تبدأ باستخدام `start_session({ platform: "electron" })`، ولا تُدرَج إلا أثناء نشاط مثل هذه الجلسة.
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 تُنفّذ JavaScript في العملية الرئيسية لـ Electron، مع إمكانية الوصول إلى واجهات Electron البرمجية. هذا تنفيذ شيفرة بصلاحيات مرتفعة، لذا استخدمها فقط مع سكربتات موثوقة. **لـ Electron فقط.**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 تُطلق رابطًا عميقًا عبر تطبيق Electron قيد التشغيل. يجب أن تكون الجلسة قد بدأت مع `electronDeeplinkScheme`، وأن يطابقه مخطط عنوان URL. تلزم الملفات الثنائية المُحزَّمة للروابط العميقة على Windows وLinux. **لـ Electron فقط.**
 
@@ -634,7 +634,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | URI الرابط العميق، مثل `myapp://route/settings`. يجب أن يكون عنوان URL صالحًا بمخطط الجلسة |
 
-## المحاكاة (Mocking)
+## المحاكاة (Mocking) {#mocking}
 
 تقتصر المحاكاة على الجلسة التي أنشأتها. تبقى أدوات المحاكاة الثلاث مخفية حتى `enable_tools({ groups: ["mocks"] })`. تستهدف المحاكاة إما المتصفح أو واجهة Electron برمجية، ويُحدَّد ذلك عبر `mockType`. القيمة الافتراضية لـ `mockType` هي `browser` في جلسات WebDriver، وهي مطلوبة في جلسات Electron. لا تدعم جلسات Appium المحاكاة.
 
@@ -646,7 +646,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | `url`        | string                  | لمحاكاة `browser`           | نمط glob لعنوان URL المراد اعتراضه، مثل `**/api/todos`                                      |
 | `method`     | string                  | —                         | لمحاكاة المتصفح فقط: مُرشِّح طريقة الطلب، مثل `get`                          |
 
-### `mock`
+### `mock` {#mock}
 
 تُهيّئ محاكاة مقتصرة على الجلسة. تعترض محاكاة المتصفح طلبات الشبكة التي تطابق `url`، وتحتاج إلى جلسة مُفعَّلًا فيها BiDi، تبدأ مع `capabilities: { webSocketUrl: true }`. أما محاكاة Electron فتستبدل دالة من واجهة Electron البرمجية في العملية الرئيسية وتحتاج إلى جلسة Electron.
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 تقرأ وسائط كل استدعاء مُسجَّل لمحاكاة ما، باستخدام حقول الاستهداف نفسها الخاصة بـ `mock`. تُرجع `{ "calls": [...], "callCount": n }` بصيغة JSON. تفشل إذا لم توجد محاكاة لذلك الهدف بعد. **للقراءة فقط.**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 تُدير محاكاة موجودة، باستخدام حقول الاستهداف نفسها الخاصة بـ `mock`. يُحدّد `action` مدى عمق التنظيف:
 
@@ -699,9 +699,9 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## المزوّدون السحابيون
+## المزوّدون السحابيون {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 تُدرج التطبيقات المرفوعة إلى مزوّد سحابي (BrowserStack App Automate أو Sauce Labs App Storage أو TestMu أو TestingBot Storage أو Digital.ai Applications). تقرأ بيانات الاعتماد الخاصة بكل مزوّد من البيئة. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 ترفع ملف `.apk` أو `.ipa` محليًا إلى مزوّد سحابي (BrowserStack أو Sauce Labs أو TestMu أو TestingBot أو Digital.ai). تُرجع عنوان URL للتطبيق لاستخدامه في `start_session`. لا ترتبط بجلسة وتبقى مخفية حتى `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## التوثيق
+## التوثيق {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 تبحث في توثيق WebdriverIO الرسمي وتُرجع المقتطفات الأكثر صلة، ولكل منها عنوان صفحتها ومسار أقسامها و`path` ودرجتها. يُجلَب محتوى التوثيق عند أول استخدام ويُخزَّن مؤقتًا محليًا. لا ترتبط بجلسة، وهي للقراءة فقط، وتُدرَج على كل المنصات. تُعاد النتائج بصيغة TOON.
 

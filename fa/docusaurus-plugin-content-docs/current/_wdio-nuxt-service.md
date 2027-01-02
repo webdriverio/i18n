@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-nuxt-service/edit
 
 این سرویس به شما کمک می‌کند تا برنامه خود را هنگام استفاده از [Nuxt](https://nuxt.com/) به عنوان ابزار ساخت راه‌اندازی کنید. قبل از شروع تست، سرور Nuxt را با استفاده از `nuxt.conf.js` شما به طور خودکار راه‌اندازی می‌کند.
 
-## نصب
+## نصب {#installation}
 
 اگر با WebdriverIO تازه شروع می‌کنید، می‌توانید از ویزارد پیکربندی استفاده کنید تا همه چیز را تنظیم کنید:
 
@@ -23,7 +23,7 @@ npm init wdio@latest .
 npm install wdio-nuxt-service --save-dev
 ```
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 برای فعال‌سازی سرویس، آن را به لیست `services` در فایل `wdio.conf.js` خود اضافه کنید، به عنوان مثال:
 
@@ -51,7 +51,7 @@ export const config = {
 };
 ```
 
-## استفاده
+## استفاده {#usage}
 
 اگر پیکربندی شما به درستی تنظیم شده باشد، سرویس گزینه [`baseUrl`](https://webdriver.io/docs/configuration#baseurl) را تنظیم می‌کند تا به برنامه شما اشاره کند. می‌توانید با استفاده از دستور [`url`](https://webdriver.io/docs/api/browser/url) به آن مراجعه کنید، مثلاً:
 
@@ -61,50 +61,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## گزینه‌ها
+## گزینه‌ها {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 دایرکتوری اصلی پروژه.
 
 نوع: `string`<br />
 پیش‌فرض: `process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 فایل محیطی که قبل از شروع سرور باید بارگذاری شود.
 
 نوع: `string`<br />
 پیش‌فرض: `.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 نام میزبان برای شروع سرور.
 
 نوع: `string`<br />
 پیش‌فرض: `localhost`
 
-### `port`
+### `port` {#port}
 
 پورت برای شروع سرور.
 
 نوع: `number`<br />
 پیش‌فرض: `process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 اگر می‌خواهید سرور تست روی https راه‌اندازی شود، این گزینه را روی true تنظیم کنید (گواهینامه‌ها باید در پیکربندی Nuxt تنظیم شوند).
 
 نوع: `boolean`<br />
 پیش‌فرض: `false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 گواهینامه SSL که باید برای راه‌اندازی سرور روی https استفاده شود.
 
 نوع: `string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 کلید SSL که باید برای راه‌اندازی سرور روی https استفاده شود.
 

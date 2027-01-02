@@ -45,7 +45,7 @@ module.exports = {
 
 この時点で、テストが作成済みであり、結果が```./testresults/```フォルダに生成され、Bambooが稼働していることを前提とします。
 
-## Bambooにテストを統合する
+## Bambooにテストを統合する {#integrate-your-tests-in-bamboo}
 
 1. Bambooプロジェクトを開きます
     > 新しいプランを作成し、リポジトリをリンクして（常にリポジトリの最新バージョンを指すようにしてください）、ステージを作成します
@@ -72,15 +72,15 @@ module.exports = {
 
 上記の*ロケットサイエンス*が完了したら、プランを有効にして実行してください。最終的な出力は次のようになります:
 
-## 成功したテスト
+## 成功したテスト {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## 失敗したテスト
+## 失敗したテスト {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## 失敗して修正されたテスト
+## 失敗して修正されたテスト {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

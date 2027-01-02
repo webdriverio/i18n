@@ -19,7 +19,7 @@ Es soll dabei helfen, mehrere Browser und/oder mobile Geräte für spezielle Int
 
 Die meisten Multi-Remote-Befehle geben ein Array von Ergebnissen zurück. Das erste Ergebnis steht für die Capability, die im Capability-Objekt zuerst definiert wurde, das zweite Ergebnis für die zweite Capability und so weiter. `mock()` gibt statt eines Arrays ein `MultiRemoteMock` zurück. Siehe [Was mock() zurückgibt](#what-mock-returns).
 
-## Verwendung im Standalone-Modus
+## Verwendung im Standalone-Modus {#using-standalone-mode}
 
 Hier ist ein Beispiel, wie Sie eine Multi-Remote-Instanz im __Standalone-Modus__ erstellen:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Verwendung des WDIO-Testrunners
+## Verwendung des WDIO-Testrunners {#using-wdio-testrunner}
 
 Um Multi-Remote im WDIO-Testrunner zu verwenden, definieren Sie einfach das `capabilities`-Objekt in Ihrer `wdio.conf.js` als Objekt mit den Browsernamen als Schlüsseln (anstelle einer Liste von Capabilities):
 
@@ -188,7 +188,7 @@ In diesem Beispiel beginnt die Instanz `myFirefoxBrowser` auf eine Nachricht zu 
 
 MultiRemote macht es einfach und bequem, mehrere Browser zu steuern, egal ob sie parallel dasselbe tun oder gemeinsam unterschiedliche Dinge erledigen sollen.
 
-### Was `$` zurückgibt
+### Was `$` zurückgibt {#what--returns}
 
 Auf einem Multi-Remote-Browser geben `$`, `custom$` und `react$` ein `MultiRemoteElement` zurück. Auf einem Multi-Remote-Element geben auch `shadow$`, `nextElement`, `previousElement` und `parentElement` ein solches zurück. Seine Befehle laufen auf jeder Instanz, und `getInstance` liefert das Element eines einzelnen Browsers.
 
@@ -200,7 +200,7 @@ await button.click()                                  // klickt in jedem Browser
 await button.getInstance('myChromeBrowser').click()  // klickt nur in Chrome
 ```
 
-### Was `$$` zurückgibt
+### Was `$$` zurückgibt {#what--returns-1}
 
 Auf einem Multi-Remote-Browser gibt `$$` ein `MultiRemoteElementArray` zurück. Jeder Eintrag ist ein `MultiRemoteElement`, das alle Instanzen gleichzeitig anspricht, und das Array selbst trägt dieselben Informationen wie ein reguläres `ElementArray`. `custom$$`, `react$$` und, auf einem Multi-Remote-Element, `shadow$$` geben dieselbe Art von Liste zurück.
 
@@ -272,7 +272,7 @@ Um nur einen Browser zu mocken, rufen Sie `mock()` auf dieser Instanz auf:
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Zugriff auf Browserinstanzen über Strings mithilfe des browser-Objekts
+## Zugriff auf Browserinstanzen über Strings mithilfe des browser-Objekts {#accessing-browser-instances-using-strings-via-the-browser-object}
 Zusätzlich zum Zugriff auf die Browserinstanz über ihre globalen Variablen (z. B. `myChromeBrowser`, `myFirefoxBrowser`) können Sie auch über das `browser`-Objekt auf sie zugreifen, z. B. `browser["myChromeBrowser"]` oder `browser["myFirefoxBrowser"]`. Eine Liste aller Ihrer Instanzen erhalten Sie über `browser.instances`. Dies ist besonders nützlich beim Schreiben wiederverwendbarer Testschritte, die in jedem der Browser ausgeführt werden können, z. B.:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Assertions
+## Assertions {#assertions}
 
 Die `expect`-Matcher unterstützen Multi-Remote-Browser, -Elemente und -Mocks. Standardmäßig muss jede Instanz dem erwarteten Wert entsprechen:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Alle unterstützten Matcher und die erforderliche Konfiguration finden Sie im [Multi-Remote-Leitfaden von expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Zugriff auf eine einzelne Instanz
+## Zugriff auf eine einzelne Instanz {#accessing-one-instance}
 
 Instanznamen sind keine Eigenschaften des Multi-Remote-Browsers oder eines Multi-Remote-Elements. `browser.myChromeBrowser` und `elem.myChromeDriver` sind nicht gesetzt. Fordern Sie die Sitzung mit `getInstance` an oder grenzen Sie das Multi-Remote-Objekt mit `select` ein:
 

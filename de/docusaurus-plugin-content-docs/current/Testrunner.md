@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Unter [Konfigurationsdatei](/docs/configurationfile) finden Sie alle Optionen der `wdio.conf.ts`.
 
-## Befehle
+## Befehle {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Jeder Befehl gibt mit `--help` seine eigenen Optionen aus, z. B. `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 Der Befehl `config` führt den Konfigurationsassistenten aus und erstellt anhand Ihrer Antworten eine `wdio.conf.ts` (oder `wdio.conf.js`).
 
@@ -94,7 +94,7 @@ Der Assistent installiert Pakete mit dem Paketmanager, mit dem er ausgeführt wi
 
 `npx wdio config --help` listet die Flags des Assistenten und die Werte auf, die sie akzeptieren. Ein Flag für eine Frage, die der Assistent für Ihr Setup nicht stellt, führt zu einem Fehler, ebenso ein Wert, den er nicht anbietet. Beispiele finden Sie unter [Den Assistenten mit Flags beantworten](/docs/gettingstarted#answer-the-wizard-with-flags).
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > Dies ist der Standardbefehl, um Ihre Konfiguration auszuführen.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` überschreibt die Einstellung [`tsConfigPath`](/docs/configurationfile) Ihrer Konfiguration. Unter [TypeScript](/docs/typescript) erfahren Sie, wie WebdriverIO Ihre Specs mit `tsx` kompiliert.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 Der Befehl `install` fügt einem bestehenden Projekt einen Reporter, Service, ein Framework, Plugin oder einen Runner hinzu. Er installiert das Paket, fügt es Ihrer `package.json` hinzu und aktualisiert Ihre Konfigurationsdatei.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` gibt jedes unterstützte Paket mit seinem npm-Namen aus.
 
-#### Liste der unterstützten Services
+#### Liste der unterstützten Services {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Liste der unterstützten Reporter
+#### Liste der unterstützten Reporter {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Liste der unterstützten Frameworks
+#### Liste der unterstützten Frameworks {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Liste der unterstützten Plugins und Runner
+#### Liste der unterstützten Plugins und Runner {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 Der Befehl `repl` startet eine WebDriver-Session und öffnet eine interaktive Eingabeaufforderung, in der Sie WebdriverIO-Befehle ausführen. Verwenden Sie ihn, um Selektoren und Befehle auszuprobieren, ohne eine Spec zu schreiben. Mehr dazu unter [REPL-Schnittstelle](/docs/repl).
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 Der Befehl `session` steuert einen Browser, eine mobile App oder eine Desktop-App aus der Shell, ein Befehl pro Aufruf. Er ist für Coding-Agents konzipiert: Sie öffnen eine Session, erstellen Snapshots, klicken und tippen und exportieren das, was sie getan haben, als Test. Den Workflow finden Sie unter [wdio session](/docs/session) und alle Aktionen unter [wdio session-Befehle](/docs/session-commands).
 
@@ -279,7 +279,7 @@ Der Befehl `session` steuert einen Browser, eine mobile App oder eine Desktop-Ap
 npx wdio session --help
 ```
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Konfigurationsdatei](/docs/configurationfile): alle Optionen der `wdio.conf.ts`
 - [Erste Schritte](/docs/gettingstarted): ein Projekt mit dem Assistenten einrichten

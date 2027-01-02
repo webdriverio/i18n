@@ -58,7 +58,7 @@ export const config = {
 
 レポーターを NPM に公開して、誰でも使えるようにすることもできます。パッケージ名は他のレポーターと同様に `wdio-<reportername>-reporter` とし、`wdio` や `wdio-reporter` などのキーワードでタグ付けしてください。
 
-## イベントハンドラー
+## イベントハンドラー {#event-handler}
 
 テスト中に発生するいくつかのイベントに対してイベントハンドラーを登録できます。以下のハンドラーはすべて、現在の状態や進捗に関する有用な情報を含むペイロードを受け取ります。
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## レポーターと並列テスト
+## レポーターと並列テスト {#reporters-and-parallel-tests}
 
 [スペックファイル内の並列テスト](./ParallelTests.md) では、1 つのスペックファイルのテストが重なり合います。あるテストの `onTestStart` が別のテストの `onTestEnd` より前に来ることがあり、異なるテストのコマンドが入り混じります。`WDIOReporter` はこれを自動的に処理します。並列モードでは、フレームワークのイベントに 2 つの追加フィールドが含まれます:
 
@@ -187,7 +187,7 @@ export default class CountingReporter extends WDIOReporter {
 
 :::
 
-### ユニット
+### ユニット {#units}
 
 ユニットとは、すべての試行を含む 1 つのテストまたはシナリオです。並列モードでは、ユニットは最初のイベントから `context:end` までの 1 つのブラウジングコンテキストです。逐次実行では、ユニットはテスト、または Cucumber のシナリオ（ステップレベルではシナリオのスイート）です。どちらのモードでも、レポーターのテストごとの状態にはユニットをキーとして使用します。
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### ツリーヘルパー
+### ツリーヘルパー {#tree-helpers}
 
 レポーターは各 stats オブジェクトのスイートを保持しています。独自に管理することなくツリーを読み取るには、次のメソッドを使用します:
 
@@ -254,11 +254,11 @@ export default class PerTestReporter extends WDIOReporter {
 - `this.pathOf(stats)`: stats の上位にあるスイート。最も外側から順に並び、ルートスイートは含みません。
 - `this.depthOf(stats)`: それらのスイートの数。
 
-### ログとコマンドの所有者
+### ログとコマンドの所有者 {#owner-of-a-log-and-a-command}
 
 イベントを伴わないログの場合、`getContextTest()` が常にその所有者を返すとは限りません。フック内では、`undefined` や最後に開始したテストを返すことがあります。`this.getContextOwner()` を呼び出すと、呼び出し元の出力を所有する stats を取得できます。それは、その並列コンテキストのテスト、なければそのコンテキストの開いているフック（テストの前、および `suite:retry` の後から次の試行がステップを開始するまで）、なければ `hookKind` を持ちコンテキストを持たない開いている `beforeAll` / `afterAll` フック、なければ逐次実行の Cucumber シナリオにおける最初のステップより前の、そのシナリオの開いているフック（`hookKind` を持つもの）です。並列実行でコンテキストがなく、並列テストも実行されていない場合、所有者は最後に開始したテストではなく、最後に開かれたユニットの最後のテストです。それ以外のすべての場合は、`getContextTest()` と同じです。`getContextTest()` と `getContextId()` の動作は変わりません。
 
-### フック
+### フック {#hooks}
 
 フレームワークはフックに次のフィールドを送信できます。`hookKind` を送信しないフレームワークでは、フックのタイトルを使用する従来のレポーターの所有者ルールが維持されます。フレームワーク用のアダプターを作成する場合は、新しいルールを適用するために `hookKind` を送信してください。
 
@@ -272,7 +272,7 @@ export default class PerTestReporter extends WDIOReporter {
 - `test.file`: テストのスペックファイルのパス（Cucumber ではフィーチャーファイル）。フレームワークが送信する場合に設定されます（Mocha、Jasmine、Cucumber、Vitest は送信します）。グループ化されたスペックファイルでは、どの `describe()` にも属さない Mocha の各テストはそれぞれ独自のスペックファイルを持ちます。どの `describe()` にも属さない Jasmine のテストはファイルを持ちません。
 - `hookStats.state`: ベースレポーターは、フックが失敗した場合は `'failed'`、フレームワークがフックをスキップした場合（Mocha の `this.skip()`、Cucumber のフック結果 `SKIPPED`）は `'skipped'` を設定します。成功したフックは `undefined` のままです。レポーターは独自の stats に `'passed'` を設定できます（`AllureReporter` はそうしています）。各レポーターは独自の `HookStats` を持ちます。
 
-### ブラウザ名
+### ブラウザ名 {#browser-name}
 
 `runner.capabilities` はセッションのケイパビリティです（マルチリモート実行では、インスタンス名からそのケイパビリティへのマップ）。実行したブラウザを表示するには、`getBrowserNames(runner.capabilities, runner.isMultiRemote)`（`@wdio/reporter` のエクスポート）を使用します。これはマルチリモートインスタンスの順序で、セッションごとに 1 つの名前を返します。その名前は `getBrowserName(caps)` の結果（ブラウザ、なければ Appium アプリ）、なければ Appium のデバイス名です。これらのいずれも持たないセッションにはエントリがありません。レポーターにブラウザ名のオプションがある場合は、ユーザーが設定したときはそのオプションを、そうでなければこれらの名前を表示してください。ケイパビリティをファイル名やパッケージ名に含めるには、`sanitizeCaps(caps)` を使用します。これは 1 つのケイパビリティ文字列を返します。各セッションのケイパビリティをマルチリモートインスタンスの名前と共に取得するには、`getSessions(runner.capabilities, runner.isMultiRemote)` を使用します。これは `{ name?, capabilities }[]` を返し（`name` はマルチリモート実行でのみ設定されます）、`alwaysMatch` を展開し、ケイパビリティを持たないマルチリモートインスタンスをその名前と空のケイパビリティで保持します。モバイルセッションをデバイスとプラットフォームと共に表示するには、`getSessionNames(runner.capabilities, runner.isMultiRemote)` を使用します。これは名前に ` on <device> (<platform> <version>)` を追加し（例: `MyApp.app on iPhone 17 (iOS 18.2)`）、デスクトップブラウザはそのままにします。
 
@@ -284,7 +284,7 @@ export default class PerTestReporter extends WDIOReporter {
 
 :::
 
-## `isSynchronised` まで待機する
+## `isSynchronised` まで待機する {#wait-until-issynchronised}
 
 レポーターがデータを報告するために非同期処理（例: ログファイルやその他のアセットのアップロード）を実行する必要がある場合、カスタムレポーターで `isSynchronised` メソッドをオーバーライドすることで、すべての処理が完了するまで WebdriverIO ランナーを待機させることができます。この例は [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts) で確認できます:
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 これにより、ランナーはすべてのログ情報がアップロードされるまで待機します。
 
-## NPM でレポーターを公開する
+## NPM でレポーターを公開する {#publish-reporter-on-npm}
 
 WebdriverIO コミュニティがレポーターをより簡単に利用・発見できるように、以下の推奨事項に従ってください:
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### 公開したサービスを WDIO CLI とドキュメントに追加する
+### 公開したサービスを WDIO CLI とドキュメントに追加する {#add-published-service-to-wdio-cli-and-docs}
 
 他の人がより良いテストを実行するのに役立つ新しいプラグインはすべて、本当にありがたく思っています！そのようなプラグインを作成した場合は、見つけやすくするために CLI とドキュメントへの追加をご検討ください。
 

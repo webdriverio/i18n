@@ -4,17 +4,17 @@ title: لتطبيقات الويب
 description: "ادمج اختبارات WebdriverIO لتطبيقات الويب مع BrowserStack Percy لإجراء الاختبار المرئي، بدءًا من إنشاء مشروع وحتى تشغيل عمليات البناء."
 ---
 
-## ادمج اختبارات WebdriverIO الخاصة بك مع Percy
+## ادمج اختبارات WebdriverIO الخاصة بك مع Percy {#integrate-your-webdriverio-tests-with-percy}
 
 قبل الدمج، يمكنك استكشاف [البرنامج التعليمي لنموذج البناء من Percy لـ WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 ادمج اختبارات WebdriverIO الآلية الخاصة بك مع BrowserStack Percy، وإليك نظرة عامة على خطوات الدمج:
 
-### الخطوة 1: أنشئ مشروع Percy
+### الخطوة 1: أنشئ مشروع Percy {#step-1-create-a-percy-project}
 [سجّل الدخول](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) إلى Percy. في Percy، أنشئ مشروعًا من النوع Web، ثم قم بتسمية المشروع. بعد إنشاء المشروع، يُنشئ Percy رمزًا مميزًا (token). دوّنه، إذ يجب عليك استخدامه لتعيين متغير البيئة في الخطوة التالية.
 
 لمزيد من التفاصيل حول إنشاء مشروع، راجع [إنشاء مشروع Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### الخطوة 2: عيّن رمز المشروع كمتغير بيئة
+### الخطوة 2: عيّن رمز المشروع كمتغير بيئة {#step-2-set-the-project-token-as-an-environment-variable}
 
 شغّل الأمر التالي لتعيين PERCY_TOKEN كمتغير بيئة:
 
@@ -24,7 +24,7 @@ $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### الخطوة 3: ثبّت اعتماديات Percy
+### الخطوة 3: ثبّت اعتماديات Percy {#step-3-install-percy-dependencies}
 
 ثبّت المكونات المطلوبة لإعداد بيئة الدمج لمجموعة الاختبارات الخاصة بك.
 
@@ -34,7 +34,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### الخطوة 4: حدّث سكربت الاختبار الخاص بك
+### الخطوة 4: حدّث سكربت الاختبار الخاص بك {#step-4-update-your-test-script}
 
 استورد مكتبة Percy لاستخدام الدالة والسمات المطلوبة لالتقاط لقطات الشاشة.
 يستخدم المثال التالي الدالة percySnapshot()‎ في الوضع غير المتزامن (async):
@@ -78,7 +78,7 @@ await browser.deleteSession();
 ```sh
 percySnapshot(name[, options])
 ```
-### الوضع المستقل
+### الوضع المستقل {#standalone-mode}
 
 ```sh
 percySnapshot(browser, name[, options])
@@ -90,7 +90,7 @@ percySnapshot(browser, name[, options])
 
 لمعرفة المزيد، راجع [لقطة Percy](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### الخطوة 5: شغّل Percy
+### الخطوة 5: شغّل Percy {#step-5-run-percy}
 شغّل اختباراتك باستخدام الأمر `percy exec` كما هو موضح أدناه:
 
 إذا لم تتمكن من استخدام الأمر `percy:exec` أو كنت تفضّل تشغيل اختباراتك باستخدام خيارات التشغيل في بيئة التطوير المتكاملة (IDE)، فيمكنك استخدام الأمرين `percy:exec:start` و`percy:exec:stop`. لمعرفة المزيد، تفضّل بزيارة [تشغيل Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
@@ -114,7 +114,7 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## تفضّل بزيارة الصفحات التالية لمزيد من التفاصيل:
+## تفضّل بزيارة الصفحات التالية لمزيد من التفاصيل: {#visit-the-following-pages-for-more-details}
 - [ادمج اختبارات WebdriverIO الخاصة بك مع Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [صفحة متغيرات البيئة](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [الدمج باستخدام BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) إذا كنت تستخدم BrowserStack Automate.

@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 このサービスは、[WebdriverIO](https://webdriver.io)でテストを実行する際に[WireMock](http://wiremock.org/)をシームレスに実行するのに役立ちます。よく知られている[Maven](https://mvnrepository.com/repos/central)リポジトリを使用してWireMock jarをダウンロードし、自動的にインストール、起動、停止します。ヘルプとサポートのために[Gitter](https://gitter.im/erwinheitzman/wdio-wiremock-service)のコミュニティに参加して最新情報を入手してください。
 
-## インストール
+## インストール {#installation}
 
 ```bash
 npm i -D wdio-wiremock-service
@@ -22,13 +22,13 @@ npm i -D wdio-wiremock-service
 
 `WebdriverIO`のインストール方法については[こちら](https://webdriver.io/docs/gettingstarted.html)をご覧ください。
 
-## 使用方法
+## 使用方法 {#usage}
 
 ルートディレクトリ（デフォルトは`./mock`）には、フィクスチャとモックに使用される`__files`と`mappings`という2つのサブディレクトリがあります。
 
 詳細については、[WireMockの公式ドキュメント](https://wiremock.org/docs/standalone/)をご確認ください。
 
-## 設定
+## 設定 {#configuration}
 
 wdioテストランナーでサービスを使用するには、サービス配列に追加する必要があります：
 
@@ -43,11 +43,11 @@ export.config = {
 
 webdriverioをスタンドアロンで使用する場合は、サービスを追加して`onPrepare`と`onComplete`フックを手動でトリガーする必要があります。例は[こちら](####webdriverio-standalone)にあります（この例では[Jest](https://jestjs.io/en/)を使用しています）：
 
-## オプション
+## オプション {#options}
 
 以下のオプションをサービスに追加できます。
 
-### port
+### port {#port}
 
 WireMockが実行されるポート。
 
@@ -66,7 +66,7 @@ export const config = {
 };
 ```
 
-### rootDir
+### rootDir {#rootdir}
 
 WireMockがファイルを検索するパス。
 
@@ -85,7 +85,7 @@ export const config = {
 };
 ```
 
-### version
+### version {#version}
 
 ダウンロードして使用するWireMockのバージョン。
 
@@ -104,7 +104,7 @@ export const config = {
 };
 ```
 
-### skipWiremockInstall
+### skipWiremockInstall {#skipwiremockinstall}
 
 WireMockのダウンロードをスキップするようサービスに指示します。
 
@@ -123,7 +123,7 @@ export const config = {
 };
 ```
 
-### binPath
+### binPath {#binpath}
 
 ローカルのWiremockバイナリへのカスタムパス（多くの場合、skipWiremockInstallと組み合わせて使用されます）。
 
@@ -142,7 +142,7 @@ export const config = {
 };
 ```
 
-### silent
+### silent {#silent}
 
 WireMockの出力（サービス自体からの追加ログを含む）のサイレントモード。
 
@@ -161,7 +161,7 @@ export const config = {
 };
 ```
 
-### mavenBaseUrl
+### mavenBaseUrl {#mavenbaseurl}
 
 Mavenのベースダウンロード URL。
 
@@ -180,7 +180,7 @@ export const config = {
 };
 ```
 
-### args
+### args {#args}
 
 WireMockの設定でサポートされているすべての引数を渡すことができるリスト。
 
@@ -206,11 +206,11 @@ export const config = {
 };
 ```
 
-### テストの作成
+### テストの作成 {#writing-tests}
 
 最初のテストを書くのは非常に簡単です：
 
-#### WDIOテストランナーを使用する
+#### WDIOテストランナーを使用する {#using-the-wdio-testrunner}
 
 ```js
 import fetch from 'node-fetch'; // 好きなHTTPクライアントを使用できます
@@ -224,7 +224,7 @@ describe('example', () => {
 });
 ```
 
-#### WebdriverIOスタンドアロンを使用する
+#### WebdriverIOスタンドアロンを使用する {#using-webdriverio-standalone}
 
 ```js
 import fetch from 'node-fetch'; // 好きなHTTPクライアントを使用できます

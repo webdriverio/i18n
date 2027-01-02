@@ -13,6 +13,9 @@ updates:
     # the @types/node major follows the Node major in .nvmrc
     - dependency-name: "@types/node"
       update-types: ["version-update:semver-major"]
+    # the heading ids must be the ones of Docusaurus, which uses github-slugger 1
+    - dependency-name: "github-slugger"
+      update-types: ["version-update:semver-major"]
   groups:
     patch-deps-updates-main:
       update-types:

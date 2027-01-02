@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 راجع [ملف الإعدادات](/docs/configurationfile) للاطلاع على جميع خيارات `wdio.conf.ts`.
 
-## الأوامر
+## الأوامر {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 يطبع كل أمر خياراته الخاصة عند استخدام `--help`، مثل `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 يشغّل الأمر `config` معالج الإعدادات وينشئ ملف `wdio.conf.ts` (أو `wdio.conf.js`) بناءً على إجاباتك.
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 يسرد الأمر `npx wdio config --help` علامات المعالج والقيم التي تقبلها. وتُعدّ العلامة الخاصة بسؤال لا يطرحه المعالج في إعدادك خطأً، وكذلك القيمة التي لا يعرضها. راجع [الإجابة عن المعالج باستخدام العلامات](/docs/gettingstarted#answer-the-wizard-with-flags) للاطلاع على أمثلة.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > هذا هو الأمر الافتراضي لتشغيل إعداداتك.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 يتجاوز الخيار `--tsConfigPath` إعداد [`tsConfigPath`](/docs/configurationfile) في إعداداتك. راجع [TypeScript](/docs/typescript) لمعرفة كيف يُصرّف WebdriverIO ملفات specs الخاصة بك باستخدام `tsx`.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 يضيف الأمر `install` مُبلِّغًا (reporter) أو خدمة (service) أو إطار عمل (framework) أو إضافة (plugin) أو مشغّلًا (runner) إلى مشروع قائم. فهو يثبّت الحزمة، ويضيفها إلى ملف `package.json`، ويحدّث ملف الإعدادات الخاص بك.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 يطبع الأمر `npx wdio install --help` كل حزمة مدعومة مع اسمها في npm.
 
-#### قائمة الخدمات المدعومة
+#### قائمة الخدمات المدعومة {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### قائمة المُبلِّغات المدعومة
+#### قائمة المُبلِّغات المدعومة {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### قائمة أطر العمل المدعومة
+#### قائمة أطر العمل المدعومة {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### قائمة الإضافات والمشغّلات المدعومة
+#### قائمة الإضافات والمشغّلات المدعومة {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 يبدأ الأمر `repl` جلسة WebDriver ويفتح موجّهًا تفاعليًا تشغّل فيه أوامر WebdriverIO. استخدمه لتجربة المحددات (selectors) والأوامر دون كتابة ملف spec. راجع [واجهة REPL](/docs/repl) لمزيد من المعلومات.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 يتحكم الأمر `session` في متصفح أو تطبيق جوال أو تطبيق سطح مكتب من الطرفية (shell)، بأمر واحد في كل استدعاء. وقد صُمّم للوكلاء البرمجيين (coding agents): إذ يفتحون جلسة، ويلتقطون لقطات (snapshots)، وينقرون ويكتبون، ثم يصدّرون ما قاموا به على هيئة اختبار. راجع [wdio session](/docs/session) للاطلاع على سير العمل، و[أوامر wdio session](/docs/session-commands) للاطلاع على جميع الإجراءات.
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - [ملف الإعدادات](/docs/configurationfile): جميع خيارات `wdio.conf.ts`
 - [البدء](/docs/gettingstarted): إعداد مشروع باستخدام المعالج

@@ -6,14 +6,14 @@ description: "DevTools trace 모드가 의도적으로 캡처하지 않는 항�
 
 [Trace 모드](/docs/devtools/wdio/trace-mode)가 의도적으로 건너뛰는 항목과 어댑터 전반의 알려진 한계를 정리합니다.
 
-## Trace 모드가 건너뛰는 항목
+## Trace 모드가 건너뛰는 항목 {#what-trace-mode-skips}
 
 - **DevTools UI 창** — 대시보드용 Chrome 인스턴스가 열리지 않습니다.
 - **백엔드 포트 바인딩**: JavaScript 어댑터는 localhost 포트를 예약하지 않습니다. Python 어댑터는 백엔드가 아카이브를 빌드하기 때문에 여전히 백엔드를 시작(또는 연결)하지만, 창은 열지 않습니다.
 - **`screencast.enabled`** — live 모드의 연속 `.webm` 녹화는 trace 모드에서 무시됩니다(경고가 기록됨). 대신 trace 모드는 **기본적으로** 조밀한 [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip)을 아카이브에 기록하며(액션당 한 프레임만 원하면 `filmstrip: false`로 설정), 활성화된 경우 테스트별 [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) 조각도 기록합니다. screencast **튜닝** 필드(`quality`, `maxWidth`, `pollIntervalMs`, …)는 실행되는 레코더에 그대로 적용됩니다.
 - **`wdio-trace-<sessionId>.json` 덤프** — 완전히 제거되었습니다. WDIO live 모드가 작성하던 기존의 단일 JSON은 더 이상 없습니다. live 모드는 이제 대시보드로 스트리밍하며 디스크에 아무것도 쓰지 않고, `trace.zip`이 유일한 trace 산출물입니다.
 
-## 알려진 제한 사항
+## 알려진 제한 사항 {#known-limitations}
 
 - **Nightwatch BDD `describe/it`** — `traceGranularity: 'test'`가 **세션 범위의 단일 조각**으로 축소됩니다. Nightwatch는 플러그인이 볼 수 있는 테스트별 훅 없이 개별 `it`을 내부적으로 실행하므로, 조각이 첫 번째 테스트에 매핑됩니다. 메타데이터 캡처(매니페스트의 테스트 케이스별 상태)는 영향을 받지 않지만, 이 인터페이스에서는 `it`별 trace/screenshot/video 매핑과 재시도 인식 보존이 세션 범위로 저하됩니다. Nightwatch의 **exports-object** 및 **Cucumber** 인터페이스는 시나리오/테스트별 훅을 노출하므로 실제 테스트별 분할이 적용됩니다. (WebdriverIO mocha/cucumber 및 Selenium mocha는 영향을 받지 않습니다.)
 - **Nightwatch 재시도 인식 보존** — `retain-on-failure`만 동작합니다. Nightwatch는 `--retries` 시 테스트별 훅을 다시 호출하지 않고 테스트 케이스를 내부적으로 재실행하기 때문에 다른 재시도 인식 정책은 저하됩니다. [보존](/docs/devtools/wdio/trace-mode#retention--tracepolicy)을 참조하세요.

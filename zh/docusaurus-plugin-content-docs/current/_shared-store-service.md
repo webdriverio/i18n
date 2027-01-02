@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 > 在主进程和工作进程（测试规格）之间交换数据。
 
-## 安装
+## 安装 {#installation}
 
 最简单的方法是将 `@wdio/shared-store-service` 作为开发依赖保留在你的 `package.json` 中，通过：
 
@@ -19,11 +19,11 @@ npm install @wdio/shared-store-service --save-dev
 
 关于如何安装 `WebdriverIO` 的说明可以在[这里](https://webdriver.io/docs/gettingstarted)找到。
 
-## 使用方法
+## 使用方法 {#usage}
 
 通过键（字符串）从存储中获取/设置值（普通对象）。键可以是任意字符串，除了保留的 `*`，它允许你获取整个存储。
 
-### 设置值
+### 设置值 {#set-values}
 
 要设置存储中的值，调用：
 
@@ -31,7 +31,7 @@ npm install @wdio/shared-store-service --save-dev
 await browser.sharedStore.set('key', 'foobar123')
 ```
 
-### 获取值
+### 获取值 {#get-values}
 
 要从存储中获取值，调用：
 
@@ -47,7 +47,7 @@ const store = await browser.sharedStore.get('*')
 console.log(value) // 返回 `{ key: "foobar" }`
 ```
 
-### 在 WDIO 钩子中访问存储
+### 在 WDIO 钩子中访问存储 {#access-store-in-wdio-hooks}
 
 你也可以直接访问 `setValue` 和 `getValue` 异步处理程序。
 确保正确地使用 `await` 关键字调用它们。
@@ -72,7 +72,7 @@ export const config = {
 该服务的想法是处理非常特定的环境设置问题。
 请避免共享测试执行数据！
 
-### 资源池
+### 资源池 {#resource-pools}
 
 如果工作进程正在竞争必须为每个工作进程分配的资源，你可以使用资源池 API：
 
@@ -99,7 +99,7 @@ export const config = {
 
 这个例子确保两个工作进程永远不会使用相同的 `baseUrl`。一个唯一的 url 只分配给一个工作进程，直到它被释放。
 
-## 配置
+## 配置 {#configuration}
 
 将 `shared-store` 添加到服务列表中，`sharedStore` 对象将在你的测试中的 [`browser` 作用域](https://webdriver.io/docs/api/browser)中可访问。
 

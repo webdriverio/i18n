@@ -5,7 +5,7 @@ description: "Theo dõi các lưu đồ mô tả cách các lệnh run, repl, in
 ---
 Lưu đồ này cung cấp cái nhìn tổng quan về các lệnh run, repl, config và install của @wdio/cli.
 
-## Phân tích đối số CLI
+## Phân tích đối số CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## Lệnh `run`
+## Lệnh `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Các lệnh `repl`, `install` và `config`
+## Các lệnh `repl`, `install` và `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

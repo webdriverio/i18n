@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
 WebdriverIO Teamcity reporter som gör det möjligt att visa testresultat i realtid, gör testinformation tillgänglig på fliken Tester på sidan för byggresultat.
 
 
-## Installation
+## Installation {#installation}
 
 ```bash
 npm install wdio-teamcity-reporter --save-dev
@@ -21,7 +21,7 @@ npm install wdio-teamcity-reporter --save-dev
 Instruktioner om hur man installerar WebdriverIO finns här: https://webdriver.io/docs/gettingstarted
 
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Lägg till reporter i din [wdio.conf.js](http://webdriver.io/guide/testrunner/configurationfile.html) fil:
 
@@ -42,19 +42,19 @@ exports.config = {
 }
 ```
 
-### Alternativ
+### Alternativ {#options}
 
 - `captureStandardOutput (boolean)` — om `true`, kommer alla standardutdata (och standardfelmeddelanden) som tas emot mellan `testStarted` och `testFinished` meddelanden att betraktas som testutdata. Standardvärdet är `false` och förutsätter användning av testStdOut och testStdErr tjänstmeddelanden för att rapportera testutdata. Standard `false`.
 - `flowId (boolean)` — om `true`, kommer `flowId` egenskap att läggas till på alla meddelanden. Flödesspårning är nödvändig till exempel för att skilja separata processer som körs parallellt. Standard `true`.
 - `message (string)` — möjlighet att tillhandahålla ett särskilt format för namnegenskapen. Möjliga nycklar: `[browser]`, `[title]`. Exempel, `[browser] / [title]`. Standard `[title]`.
 
 
-## Länkar
+## Länkar {#links}
 
 - Referens till Teamcity-dokumentationen om rapporteringsmeddelanden: https://confluence.jetbrains.com/display/TCD65/Build+Script+Interaction+with+TeamCity
 - Teamcity testdrive: https://blog.jetbrains.com/teamcity/2019/08/getting-started-with-teamcity-testdrive/
 
 
-## Licens
+## Licens {#license}
 
 > The MIT License

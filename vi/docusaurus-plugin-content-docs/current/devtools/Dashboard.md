@@ -8,14 +8,14 @@ Chế độ live mở giao diện DevTools trong một cửa sổ trình duyệt
 
 Khi bạn chạy test, giao diện DevTools tự động mở trong một cửa sổ trình duyệt bên ngoài và các test bắt đầu thực thi ngay lập tức với phần trực quan hóa theo thời gian thực. Sau khi lần chạy đầu tiên hoàn tất, hãy dùng các nút play để chạy lại từng test hoặc suite, và nút stop để dừng các test đang chạy bất cứ lúc nào.
 
-## Những gì bảng điều khiển hiển thị
+## Những gì bảng điều khiển hiển thị {#what-the-dashboard-shows}
 
 - **Xem trước trình duyệt trực tiếp** — theo dõi trình duyệt đang được test trong khi các lệnh thực thi.
 - **Tiến độ test** — các suite và test được cập nhật khi chúng chạy.
 - **Thực thi lệnh** — mỗi hành động được truyền vào ngay khi nó xảy ra. Một lệnh chờ xuất hiện ngay khi nó bắt đầu, dưới dạng một hàng với các lệnh mà điều kiện của nó phát ra được lồng bên dưới; xem [Waits](/docs/devtools/wdio/trace-mode#waits). Trong WebdriverIO, một lần tải trang hoặc click (`url`, `navigateTo`, `click`, `elementClick`) cũng xuất hiện ngay khi bắt đầu, nên một trang đầu tiên tải chậm sẽ không khiến danh sách trống. Một hàng vẫn đang chạy sẽ hiển thị "running" thay cho thời lượng cho đến khi kết thúc.
 - **Các tab Workbench** — Actions và Metadata, cùng với Source, Log, Console, Network và Errors (mỗi tab có huy hiệu hiển thị số lượng), và Compare sau khi thực hiện [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
 
-## Các tính năng của chế độ live
+## Các tính năng của chế độ live {#live-mode-features}
 
 - **[Interactive Test Rerunning & Visualization](/docs/devtools/wdio/interactive-test-rerunning)** — Xem trước trình duyệt theo thời gian thực kèm khả năng chạy lại test
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — Chụp snapshot một test bị lỗi, chạy lại nó và so sánh hai lần chạy cạnh nhau
@@ -26,7 +26,7 @@ Khi bạn chạy test, giao diện DevTools tự động mở trong một cửa 
 - **[Multi-Framework Support](/docs/devtools/wdio/multi-framework-support)** — Hoạt động với Mocha, Jasmine và Cucumber
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — Tự động quay video các browser session
 
-## Che mật khẩu
+## Che mật khẩu {#password-masking}
 
 Trang mà một lần chạy phát lại không bao giờ hiển thị những gì đã được nhập vào trường mật khẩu, ở cả chế độ live lẫn trace, trên cả bốn adapter. Collector thay thế giá trị của mọi `<input type="password">` bằng `••••`, một placeholder cố định che giấu độ dài của nó, trước khi giá trị rời khỏi trình duyệt: trong DOM anchor, các bản ghi trạng thái trường và mọi mutation của thuộc tính `value`, từng lần gõ phím một. Một trường được nút bật/tắt hiển thị mật khẩu chuyển thành text input vẫn được che. Một trường trống vẫn trống, và mọi trường khác (text, email, search, textarea, vùng có thể chỉnh sửa) được ghi lại đúng như đã nhập.
 
@@ -43,7 +43,7 @@ Adapter Python nhận các tùy chọn tương tự qua `enable(mask_inputs=...,
 
 **Không được bao gồm** bởi tính năng che trang: văn bản mà trang tự hiển thị, trừ khi một mục `maskSelectors` bao phủ nó (dưới một selector, các thuộc tính khác ngoài `value`, `aria-label`, `title`, `alt` và `placeholder`, chẳng hạn `data-*` hoặc `href`, được phát lại nguyên văn); một trường mà trang tạo ra dưới dạng `type="password"` và chuyển thành trường văn bản trước khi collector đọc nó; một chính sách bị thay đổi bởi `configure()` của Selenium sau khi driver đã được tạo, chính sách này sẽ áp dụng từ session tiếp theo; và ứng dụng native, vốn không có DOM. Những gì việc ẩn thông tin bỏ sót được liệt kê bên dưới.
 
-## Ẩn thông tin bí mật
+## Ẩn thông tin bí mật {#secret-redaction}
 
 **Mật khẩu và thông tin xác thực được ẩn theo mặc định.** Trước khi một test nhập vào `<input type="password">` (WebdriverIO `setValue` / `addValue`, Selenium `sendKeys`, Nightwatch `setValue` / `setPassword` / `sendKeys` / `updateValue`, Python `send_keys`), adapter đọc kiểu của trường và, nếu là trường mật khẩu, thêm giá trị đã nhập vào tập ẩn thông tin của lần chạy, nên hàng nhập nó đã mang sẵn `••••`, một placeholder cố định che giấu độ dài. Kể từ đó, giá trị này được thay thế trong mọi thứ adapter gửi đi hoặc ghi ra: mọi hàng, kết quả và lỗi (danh sách Actions, tiêu đề step khi được gửi lại, các phần Log và Errors), `transcript.md` và các sự kiện action của trace, các dòng console và stdout được ghi lại, URL, header và body của network, DOM anchor và mọi mutation, các bản ghi phần tử và accessibility, mã nguồn test, cây suite và metadata của lần chạy. Độc lập với việc nhập liệu, giá trị của `Authorization`, `Proxy-Authorization`, `Cookie` và `Set-Cookie` được thay thế trong `headers`, `requestHeaders` và `responseHeaders` của mọi hàng network và do đó trong HAR của trace, giữ nguyên tên header; giá trị của từng cookie trong `cookies` (`document.cookie`) của hàng điều hướng được thay thế, giữ nguyên tên, và `value` của mọi đối tượng cookie mà một lệnh trả về (`getCookies`) cũng vậy. Tất cả điều này tuân theo `maskInputs`: `maskInputs: false` tắt nó cùng với việc che trang.
 
@@ -79,11 +79,11 @@ Adapter Python nhận `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`, `--d
 - **Các khóa đối tượng** trong dữ liệu được ghi lại (khóa của một body JSON) và tên file, vốn được giữ nguyên để dữ liệu giữ nguyên cấu trúc.
 - **Terminal.** Những gì bản thân test runner in ra thuộc về runner, không phải adapter.
 
-## Cấu hình cửa sổ bảng điều khiển
+## Cấu hình cửa sổ bảng điều khiển {#configuring-the-dashboard-window}
 
 Các tùy chọn `port`, `hostname` và `devtoolsCapabilities` điều khiển server giao diện DevTools và cửa sổ mà nó mở ra. Xem [Configuration Reference](/docs/devtools/reference) để biết chi tiết. Trong WebdriverIO, launcher khởi động server trước và mở cửa sổ cùng lúc với test đầu tiên, nên các test không phải chờ trình duyệt của cửa sổ khởi động; những gì chúng gửi trước khi cửa sổ kết nối sẽ được hiển thị ngay khi cửa sổ kết nối.
 
-## Chạy backend độc lập
+## Chạy backend độc lập {#running-the-backend-on-its-own}
 
 Các adapter khởi động server bảng điều khiển trong cùng tiến trình, nên thông thường bạn không bao giờ phải động đến nó. Nó cũng được phát hành dưới dạng binary độc lập, đây là lựa chọn bạn cần khi bảng điều khiển cần tồn tại lâu hơn một lần chạy - hoặc khi các test không phải JavaScript, như với adapter Python (xem trang [Selenium](/docs/devtools/selenium)).
 

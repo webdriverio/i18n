@@ -8,7 +8,7 @@ Headless-Erfassungspfad – es öffnet sich kein DevTools-UI-Fenster. Am Ende de
 
 Der Trace-Modus **schließt den Live-Modus aus**. Wählen Sie einen pro Session: Menschen, die interaktiv debuggen, wollen Live; Agenten, die Läufe vergleichen, oder CI-Bots, die Artefakte sammeln, wollen Trace.
 
-## Aktivieren
+## Aktivieren {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ Zum Ausprobieren führen Sie das Mocha-Beispiel im Trace-Modus mit `DEVTOOLS_MOD
 
 Selenium und Nightwatch liefern dieselbe Trace-Pipeline – die frameworkspezifische Syntax zum Aktivieren finden Sie auf deren Adapter-Seiten: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Was das Artefakt enthält
+## Was das Artefakt enthält {#whats-inside-the-artifact}
 
 | Datei | Inhalt |
 |---|---|
@@ -53,7 +53,7 @@ Selenium und Nightwatch liefern dieselbe Trace-Pipeline – die frameworkspezifi
 | `resources/<sha1>` | Netzwerk-Antwortinhalte sowie die von den Seiten verwendeten Stylesheets und Schriftarten (siehe [`traceResources`](#stylesheets-and-fonts-traceresources)), inhaltsadressiert |
 | `page-resources.ndjson` | Index der gespeicherten Stylesheets und Schriftarten, eine Zeile pro URL; entfällt, wenn nichts gespeichert wurde |
 
-### Was als „Aktion“ zählt
+### Was als „Aktion“ zählt {#what-counts-as-an-action}
 
 Befehle werden durch eine Allow-List gefiltert, bevor sie Trace-Einträge erzeugen. Beispiele, die im Trace landen:
 
@@ -64,7 +64,7 @@ Befehle werden durch eine Allow-List gefiltert, bevor sie Trace-Einträge erzeug
 
 Die Locator-Auflösung (`$`, `$$`, `findElement(s)`), Seleniums `executeScript`-Polling und das `clearValue`, das `setValue` intern auslöst, sind bewusst ausgeschlossen: Sie stellen keine nutzerseitige Absicht dar und würden die Zeitleiste verrauschen. Explizite Waits (`waitFor*`, `waitUntil`, Nightwatch `waitForElement*`, Selenium `driver.wait`, Python `WebDriverWait`; siehe [Waits](#waits)), Element-Lesevorgänge (`getText`, `isDisplayed`, …), Seiten-Lesevorgänge wie `getTitle` sowie `execute` erscheinen dagegen. Die Allow-List ist `ACTION_MAP` in [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts).
 
-### Welche Aktionen die Seite erfassen
+### Welche Aktionen die Seite erfassen {#which-actions-capture-the-page}
 
 Eine Aktionszeile im Trace-Modus trägt eine Erfassung der Seite: einen Screenshot, den Accessibility-Baum und die Elementliste sowie bei einer nativen App den Seitenquelltext. Jede Erfassung kostet Seiten-Lesevorgänge über den Treiber, daher nimmt jeder Adapter eine nur für Befehle vor, die die Seite verändern können. Lesevorgänge und Waits (`getText`, `isDisplayed`, `waitForDisplayed`, …) sowie Assertions nehmen keine vor: Ihre Zeilen erscheinen trotzdem im Trace und zeigen die Erfassung des letzten Befehls, der eine vorgenommen hat. Der erste getracte Befehl jedes Tests wird auch dann erfasst, wenn er ein Lesevorgang ist, sodass ein Test, der mit einem Lesevorgang beginnt, einen Frame zum Anzeigen hat (bei Nightwatchs `describe`/`it`-Interface der erste Befehl jedes Moduls).
 
@@ -87,7 +87,7 @@ Was jeder Adapter anzeigt:
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated` ist `waitForElementLocated` (`Element.waitForExist`) auf seinem Locator, `until.elementIsVisible` ist `waitForElementVisible` (`Element.waitForDisplayed`), und jede andere Bedingung ist `wait` (`Browser.waitForFunction`), beschriftet mit der Beschreibung der Bedingung. | Die Befehle, die die Bedingung abgesetzt hat. Die `findElement(s)`-Polls eines Element-Waits sind im Live-Dashboard verschachtelt, werden aber wie jede Locator-Suche im Trace ausgelassen. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` und `until_not(...)`. `EC.presence_of_element_located` ist `waitForElementLocated` (`Element.waitForExist`), `EC.visibility_of_element_located` ist `waitForElementVisible` (`Element.waitForDisplayed`), und jede andere Bedingung, jedes `until_not` eingeschlossen, ist `wait` (`Browser.waitForFunction`), beschriftet mit der Bedingung (eine `expected_conditions`-Bedingung mit ihrem Namen und ihren Argumenten). | Wie bei JavaScript. |
 
-## Ausgabeformat — `traceFormat`
+## Ausgabeformat — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -192,7 +192,7 @@ Was nicht abgedeckt ist:
 - Eine Netzwerkzeile wird nur verworfen, wenn sie sicher ein Lesevorgang ist. Eine Zeile ohne die eigene Startzeit des Browsers oder eine, die der Browser als Laden eines Stylesheets oder einer Schriftart markiert hat, bleibt bestehen, sodass ein Lesevorgang gelegentlich als zweite Zeile erscheinen kann.
 - Eine native App hat kein Dokument, daher wird nichts gespeichert.
 
-## Screenshot & Video pro Test — `screenshot` / `video`
+## Screenshot & Video pro Test — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 Bei `traceGranularity: 'test'` kann jeder Test außerdem einen eigenständigen Screenshot und/oder einen Videoausschnitt pro Test erzeugen, analog zur vertrauten Ergonomie von Screenshot/Video bei Fehlschlag:
 
@@ -218,7 +218,7 @@ Beide sind an den Trace-Modus + `traceGranularity: 'test'` gebunden (den Pro-Tes
 
 > `screencast.enabled` ist die separate kontinuierliche `.webm`-Aufzeichnung des **Live-Modus** und wird im Trace-Modus ignoriert. Verwenden Sie im Trace-Modus `filmstrip` (dichte Frames im Trace) oder `video` pro Test; die Screencast-Tuning-Felder (`quality`, `maxWidth`, `pollIntervalMs`, …) gelten weiterhin für den jeweils laufenden Recorder.
 
-## Artefakt-Manifest — `emitArtifactsManifest`
+## Artefakt-Manifest — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 Schreibt eine `devtools-artifacts-<sessionId>.json` neben den Trace — einen generischen Index, den Reporter und CI nutzen, um die erzeugten Artefakte zu finden (jeden Trace / Screenshot / jedes Video sowie den Zustand jedes Tests):
 
@@ -234,7 +234,7 @@ Schreibt eine `devtools-artifacts-<sessionId>.json` neben den Trace — einen ge
 
 Das Manifest hat die Formatversion 2 (`manifestVersion: 2`). Artefaktpfade sind relativ zum Verzeichnis des Manifests, sodass das Verzeichnis verschoben werden kann; ein Pfad auf einem anderen Windows-Laufwerk bleibt absolut. Der Versuch, der über einen Test entschieden hat, trägt `final: true`. Eine `specFile` unterhalb des Arbeitsverzeichnisses des Laufs wird relativ dazu gespeichert, eine außerhalb bleibt so, wie der Adapter sie gemeldet hat, und kann daher weiterhin absolut sein. Ohne `TRACEPARENT` teilen sich alle Versuche eines Tests eine Trace-ID, die aus `DEVTOOLS_RUN_ID` und der UID des Tests abgeleitet wird. Referenz auf Feldebene: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Assertions — `captureAssertions`
+## Assertions — `captureAssertions` {#assertions--captureassertions}
 
 Assertions erscheinen als vollwertige Aktionszeilen im Trace (standardmäßig aktiviert; setzen Sie `captureAssertions: false` zum Deaktivieren):
 
@@ -246,7 +246,7 @@ Erfolgreiche Assertions werden grün dargestellt; fehlgeschlagene rot mit der Fe
 
 Eine Assertion-Zeile benennt das Element, auf das sie sich bezieht, sodass deren Auswahl dieses Element im Snapshot umrahmt. Ein `node:assert`-Aufruf (oder ein Python-`assert`) nimmt Werte statt Elemente entgegen, daher stammt sein Element daher, wo der geprüfte Wert gelesen wurde: `assert.equal(await heading.getText(), 'Secure Area')` benennt den Selektor von `heading`, ebenso ein Wert aus jedem anderen Element-Lesevorgang, `getHTML` und `getComputedRole` eingeschlossen. Nur ein früherer Lesevorgang im selben Test (oder Cucumber-Szenario) zählt, und ein Wert, der von der Seite selbst statt von einem Element gelesen wurde, etwa der Titel oder die URL, benennt kein Element, selbst wenn der Text eines Elements gleich lautet: `assert.notEqual(await browser.getTitle(), 'Secure Area')` umrahmt nichts. WebdriverIOs `browser.getTitle()` ist eine eigene `Page.getTitle`-Zeile, und `expect(browser).toHaveTitle(...)` wird in diesen Lesevorgang als eine `expect.toHaveTitle`-Zeile eingefaltet.
 
-## Erfassungskosten messen
+## Erfassungskosten messen {#measuring-capture-cost}
 
 Ein Lauf im Trace-Modus ist langsamer als ein Live-Lauf, weil der Adapter für jede erfasste Aktion die Seite über den Treiber liest: URL, Titel, Accessibility-Baum, Elementliste und einen Screenshot. Eine native App hat keine dieser Seiten-Lesevorgänge: Ihre Erfassung ist ein Screenshot plus der Seitenquelltext, aus dem Elementliste und Accessibility-Baum aufgebaut werden, und der Seitenquelltext ist die kostspielige Hälfte (etwa die Hälfte einer Android-Erfassung und der Großteil einer iOS-Erfassung). Setzen Sie `DEVTOOLS_CAPTURE_TIMING=1` bei einem Lauf im Trace-Modus, um zu sehen, wohin diese Zeit fließt:
 
@@ -262,7 +262,7 @@ Wenn der Trace geschrieben wird, gibt der Lauf auf stderr eine Tabelle mit Anzah
 
 Die Variable misst nur: Nichts wird anders erfasst, und ohne sie wird nichts gemessen oder geschrieben. Sie funktioniert in jedem Adapter gleich.
 
-## Mobile Tests
+## Mobile Tests {#mobile-testing}
 
 Appium-Sessions werden im Live- und im Trace-Modus erfasst. Das Unterscheidungsmerkmal ist der **Browsername** in den Capabilities, nicht das Gerät:
 
@@ -272,7 +272,7 @@ Appium-Sessions werden im Live- und im Trace-Modus erfasst. Das Unterscheidungsm
 
 Die `context-options` des Traces zeichnen Plattform, Modell und OS-Version auf, damit der Viewer die Frames korrekt beschriftet. Führen Sie die Beispiele mit `pnpm demo:wdio:mobile` aus (ebenso `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`). Die vollständige Referenz finden Sie unter **[Mobile Tests](/docs/devtools/mobile)**.
 
-## Das Artefakt ansehen
+## Das Artefakt ansehen {#viewing-the-artifact}
 
 Öffnen Sie einen Trace im hauseigenen **[Trace Player](/docs/devtools/trace-player)** — der WebdriverIO-DevTools-UI in einem dedizierten schreibgeschützten Player-Modus:
 
@@ -286,7 +286,7 @@ Der Player bietet Ihnen DOM-Zeitreise, den A11y-Tab und das Pick-Locator-Overlay
 
 Um einen Trace ohne Installation zu öffnen oder einen Link darauf zu teilen, verwenden Sie den [gehosteten Player](/docs/devtools/trace-player#hosted-player) unter [trace.webdriver.io](https://trace.webdriver.io): Er parst die Zip in Ihrem Browser-Tab und lädt nichts hoch, öffnet eine Zip von einer URL mit `?trace=<url>`, und ein [Link](/docs/devtools/trace-player#links) kann die Aktion und den Tab angeben, die geöffnet werden sollen.
 
-## Locators im A11y-Tab
+## Locators im A11y-Tab {#locators-in-the-a11y-tab}
 
 Das von jedem Adapter mitgelieferte `show-trace`-Binary öffnet dasselbe Archiv im DevTools-Player, der zusätzlich einen **A11y-Tab** bereitstellt: den pro Aktion erfassten Accessibility-Baum, in dem ein Klick auf eine Zeile den Locator dieses Elements kopiert.
 
@@ -294,7 +294,7 @@ Diese Locators sind im eigenen Dialekt des aufzeichnenden Runners geschrieben, s
 
 Für die Nutzung durch LLMs / Agenten lesen Sie `transcript.md` direkt — es ist eine kompakte Markdown-Darstellung der Aktionen mit Selektoren und Werten.
 
-## Mehr erfahren
+## Mehr erfahren {#learn-more}
 
 - **[Trace Player](/docs/devtools/trace-player)** — die vollständige Anleitung zum `show-trace`-Player, Funktionen und Tastenkürzel.
 - **[Allure-Integration](/docs/devtools/allure)** — wie Trace-, Screenshot- und Video-Artefakte an einen Allure-Report angehängt werden.

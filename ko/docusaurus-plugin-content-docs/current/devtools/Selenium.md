@@ -57,7 +57,7 @@ selenium-devtools install-backend
 
 아래의 각 블록은 `DevTools.configure(...)` 호출까지 포함한 **완전한 예제로, 그대로 복사해 붙여 넣어 사용할 수 있습니다**. 사용하는 러너에 해당하는 스니펫을 프로젝트에 넣고 실행하세요.
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > 대안: 파일마다 import하는 대신 `mocha --require @wdio/selenium-devtools`를 사용하면 전체 실행에서 플러그인을 한 번만 로드할 수 있습니다. 기본값이 아닌 옵션을 쓰려면 이 경우에도 어딘가에서 `DevTools.configure(...)`를 한 번 호출해야 합니다.
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ describe('login flow', () => {
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 Cucumber는 파일을 나누어 구성하므로 작은 파일 세 개가 필요합니다. 플러그인을 로드하는 파일, World/훅을 정의하는 파일, 스텝 정의 파일입니다.
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 테스트 파일에는 아무것도 추가할 필요가 없습니다. 플러그인은 자동으로 발견되며, 플래그를 지정하면 해당 실행에서 활성화됩니다:
 
@@ -339,7 +339,7 @@ devtools.disable()
 
 두 가지 제한이 있습니다. 연결 시점에 이미 실행 중이던 대시보드는 자신이 시작된 디렉터리를 계속 사용합니다. 또한 `pytest -n`에서는 마지막으로 연결한 워커의 상태가 대시보드에 반영됩니다.
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 실패한 행에는 Rerun 옆에 버튼이 하나 더 있습니다. 이 버튼은 현재 시도를 스냅샷으로 저장한 뒤 테스트를 재실행하며, **Compare** 탭에서 두 실행의 명령, 콘솔, 네트워크를 나란히 비교해 보여 줍니다. 스냅샷은 재실행이 시작되기 전에 생성되며, 새 실행이 이미 연결된 뒤에는 보존 요청이 거부됩니다(HTTP 409). 일반 Rerun은 모든 기준선을 삭제하므로, 일반 재실행 후에는 Compare 탭이 사라집니다.
 

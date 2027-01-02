@@ -17,7 +17,7 @@ eslintは実行前にさまざまなエラーを検出するための優れた�
 
 推奨される設定は、unresolvedランナーを使用して不足しているインポートのみをチェックすることですが、必要に応じて、npmやyarnランナーを使用してプロジェクト内のeslinterを実行するようにサービスを設定したり、.eslintrc設定も使用するようにシステムに指示するフラグを渡したりすることもできます。
 
-## インストール
+## インストール {#installation}
 
 wdio-eslinter-serviceをインストールします：
 
@@ -26,7 +26,7 @@ $ npm i wdio-eslinter-service --save-dev
 ```
 
 
-### クイックスタート - 不足または未解決のインポートのみをチェック
+### クイックスタート - 不足または未解決のインポートのみをチェック {#quick-start---check-for-missing-or-unresolved-imports-only}
 
 デフォルトでは、この最小限の設定である「unresolved」ランナーは、未解決のrequireインポートをチェックし、未解決のインポートが見つかった場合にエラーをスローします。そしてサービスは実行を停止します。必要に応じて、「npm」または「yarn」ランナーを使用してより多くのチェックを実行するために.eslintrc.jsをカスタマイズすることができます。詳細については[eslint](https://www.npmjs.com/package/eslint)を参照してください。
 
@@ -49,7 +49,7 @@ $ npx wdio
 ```
 
 
-#### オプション - module-aliasを使用している場合
+#### オプション - module-aliasを使用している場合 {#optional---if-using-module-alias}
 
 相対パスを置き換えるエイリアスを設定できる[module-alias](https://www.npmjs.com/package/module-alias)モジュールを使用している場合は、eslint-import-resolver-custom-aliasプラグインを使用してeslinter設定にそれを渡す必要があります。以下は例です：
 
@@ -88,14 +88,14 @@ $ npm i eslint-import-resolver-custom-alias
 $ npx wdio
 ```
 
-#### 実験的 - プロジェクト内の既存のeslintrc設定と一緒に使用する
+#### 実験的 - プロジェクト内の既存のeslintrc設定と一緒に使用する {#experimental---use-along-with-an-existing-eslintrc-configuration-in-your-project}
 
 eslinterサービスにプロジェクト内の既存のeslintrc設定も使用させるには、wdio.conf.jsの設定サービス配列で`includeProjectEslintrc`をtrueに設定します。
 
 競合するプラグインに問題が発生する可能性があります。プロジェクトのeslint設定も未解決のインポートを探している場合、これは機能しない可能性があり、.eslintrc.jsの調整が必要になる場合があります。これは現時点では推奨されていません。
 
 
-### 高度な代替手段 - npmおよびyarnランナーの使用
+### 高度な代替手段 - npmおよびyarnランナーの使用 {#advanced-alternatives---using-the-npm-and-yarn-runners}
 
 npmおよびyarnランナーは、プロジェクト内の既存のeslinter設定の実行に対する追加の制御を提供します。この設定では、package.jsonのrun-scriptsセクションで実行する追加のコマンドを定義できます：
 
@@ -171,7 +171,7 @@ module.exports = {
     ]
 ```
 
-## WebdriverIOでの使用
+## WebdriverIOでの使用 {#using-in-webdriverio}
 
 通常通りWebdriverIOのテストランナーを起動します。eslintがコードをチェックします。エラーが見つかった場合、実行は即座に停止します。
 

@@ -36,7 +36,7 @@ WebdriverIO MCP 서버는 기능별로 구성된 42개의 도구를 제공합니
 
 **처음부터 모두 표시.** 일부 클라이언트는 도구 목록 변경 알림을 무시합니다. 이러한 클라이언트의 경우 서버 환경에 `WDIO_MCP_TOOLS=all`을 설정하세요. 그러면 모든 도구가 처음부터 표시되며, 위의 플랫폼 및 그룹 규칙으로 인해 숨겨지는 도구가 없습니다. 이 모드에서는 `enable_tools`가 아예 등록되지 않으므로 서버는 42개가 아닌 41개의 도구를 제공합니다. 활성 세션에 적용되지 않는 도구를 호출하면 여전히 오류가 반환됩니다.
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 하나 이상의 그룹에 속한 도구를 목록에 추가합니다. 활성화된 그룹은 서버 프로세스가 종료될 때까지 활성 상태로 유지되며, 도구 목록 변경을 지원하는 클라이언트에서는 도구가 즉시 나타납니다. 읽기 전용이며 세션이 필요 없습니다.
 
@@ -51,9 +51,9 @@ WebdriverIO MCP 서버는 기능별로 구성된 42개의 도구를 제공합니
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## 세션 관리
+## 세션 관리 {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 브라우저, Electron 앱 또는 모바일 앱 세션을 시작합니다. 기본적으로 활성 세션을 먼저 닫습니다. `onExisting: "keep"`을 사용하면 새 세션이 이미 실행 중인 세션과 함께 실행되며, `session` 인수에 `name`을 지정하여 대상으로 삼을 수 있습니다. 브라우저는 기본적으로 1280×800 크기의 헤드리스 모드로 실행되며, 바로 페이지를 열려면 `navigationUrl`을 전달하세요.
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 새 세션을 생성하지 않고 ID로 기존 원격 WebDriver 또는 Appium 세션에 연결합니다. `onExisting: "keep"`을 전달하지 않으면 활성 세션을 닫습니다. `sessionId` 없이 `name`만 주어지면 해당 이름으로 이미 실행 중인 세션을 찾습니다. 이름은 이 서버 프로세스 범위로 한정됩니다. 외부에서 관리되는 세션은 기본적으로 닫힐 때 종료되지 않고 연결만 해제됩니다. 세션이 필요 없으며 `enable_tools({ groups: ["attach"] })`를 호출할 때까지 숨겨집니다. Electron 세션에는 연결할 수 없습니다.
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 현재 세션을 닫거나 연결을 해제합니다.
 
@@ -180,7 +180,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 `start_session({ attach: true })`가 연결할 수 있도록 원격 디버깅이 활성화된 Chrome 인스턴스를 준비합니다. 세션이 필요 없으며 `enable_tools({ groups: ["attach"] })`를 호출할 때까지 숨겨집니다. 두 가지 모드가 있습니다.
 
@@ -195,9 +195,9 @@ attach_session({ name: "device" })
 
 이 도구가 성공하면 `start_session({ platform: "browser", browser: "chrome", attach: true })`를 호출하세요.
 
-## 내비게이션 및 탭
+## 내비게이션 및 탭 {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 현재 탭에서 URL을 로드하고 페이지 load 이벤트를 기다립니다. 페이지 상태(DOM, JS 런타임)가 초기화됩니다. **브라우저 전용.**
 
@@ -207,7 +207,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 모든 브라우저 탭의 핸들, 제목, URL 및 활성 탭 여부를 나열합니다. `switch_tab` 전에 대상 핸들을 찾는 데 사용하세요. **브라우저 전용.**
 
@@ -215,7 +215,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 창 핸들 또는 0부터 시작하는 인덱스로 브라우저 탭에 포커스를 맞춥니다. 이후의 모든 도구 호출은 새로 활성화된 탭에서 동작합니다. **브라우저 전용.**
 
@@ -228,7 +228,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 CSS/XPath 선택자로 WebDriver 프레임 컨텍스트를 iframe으로 전환하거나, 선택자를 생략하면 최상위로 되돌립니다. 변경 사항은 유지되며, 다시 전환할 때까지 이후의 모든 `click_element`, `set_value`, `get_elements` 호출은 전환된 프레임 내에서 동작합니다. iframe을 최대 5초간 기다립니다. **브라우저 전용.**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## 요소 상호작용
+## 요소 상호작용 {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 요소를 클릭합니다. 웹 페이지에서는 결과에 변경된 내용(ref가 포함된 새 요소 또는 새 페이지)이 나열됩니다. 앱에서는 나열되지 않으므로 스냅샷을 찍어 새 화면을 확인하세요. 연속된 여러 단계는 하나의 `perform_actions` 호출로 묶어야 합니다.
 
@@ -259,7 +259,7 @@ switch_frame()
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 input 또는 textarea의 텍스트를 교체합니다. 웹 페이지에서는 결과에 변경된 내용이 나열됩니다. 앱에서는 나열되지 않으므로 스냅샷을 찍어 새 화면을 확인하세요. 여러 필드를 채우거나, 채운 후 클릭하려면 하나의 `perform_actions` 호출을 사용하세요.
 
@@ -270,7 +270,7 @@ input 또는 textarea의 텍스트를 교체합니다. 웹 페이지에서는 �
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 `<select>`의 옵션을 텍스트로 선택합니다. 결과에 페이지에서 변경된 내용이 나열됩니다. **브라우저 전용.**
 
@@ -281,7 +281,7 @@ input 또는 textarea의 텍스트를 교체합니다. 웹 페이지에서는 �
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 포커스된 요소에서 `Enter`, `Tab`, `Escape`, `Control+a`와 같은 키 또는 키 조합을 누릅니다. 결과에 페이지에서 변경된 내용이 나열됩니다. **브라우저 전용.**
 
@@ -292,7 +292,7 @@ input 또는 textarea의 텍스트를 교체합니다. 웹 페이지에서는 �
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 양식을 채운 후 제출하는 것과 같이 여러 동작을 페이지나 앱 화면에서 한 번의 호출로 실행합니다. 웹 페이지에서는 각 단계가 변경한 내용을 반환합니다. 단계마다 도구를 한 번씩 호출하지 말고, 시퀀스의 모든 단계를 하나의 호출에 넣으세요.
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 페이지를 지정한 픽셀만큼 스크롤합니다. **브라우저 전용.** 모바일에서는 `swipe`를 사용하세요.
 
@@ -327,9 +327,9 @@ perform_actions({ actions: [
 | `direction` | `"up" \| "down"` | ✓        | —       | 스크롤 방향      |
 | `pixels`    | number           | —        | `500`   | 스크롤할 픽셀 수 |
 
-## 요소 분석
+## 요소 분석 {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 페이지 또는 앱 화면을 `button "Save" [ref=e3]`와 같은 ref가 포함된 접근성 트리로 반환합니다. 페이지를 읽는 기본 방법입니다. 스냅샷을 찍은 다음 `e12`와 같은 ref를 `click_element`, `set_value`, `select_option` 또는 `perform_actions`에 전달하세요. 최신 결과의 ref는 페이지가 변경될 때까지 유효합니다.
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 현재 페이지에서 상호작용 가능한 요소를 바로 사용할 수 있는 선택자와 함께 반환합니다. 주변 상황 파악에는 `wdio://session/current/elements` 리소스를 우선 사용하고, 필터링이나 페이지네이션이 필요할 때 이 도구를 사용하세요.
 
@@ -369,7 +369,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 역할, 이름, 선택자가 포함된 접근성 트리를 반환합니다. 필터링과 페이지네이션을 지원합니다. **Electron 세션에서 표시:** [도구 표시 여부](#tool-visibility)의 플랫폼 제한에 따라 `electron` 세션에서만 표시됩니다. 모든 웹 컨텍스트에서 작동하므로 `WDIO_MCP_TOOLS=all`을 사용하면 브라우저 세션에서도 실행되며, 네이티브 iOS와 Android에서는 거부됩니다.
 
@@ -379,19 +379,19 @@ snapshot({ find: "Shipping address" })
 | `offset`  | number   | —        | `0`     | 건너뛸 노드 수(페이지네이션)                               |
 | `roles`   | string[] | —        | —       | ARIA 역할로 필터링, 예: `["button", "link", "heading"]`    |
 
-## 스크린샷
+## 스크린샷 {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 현재 페이지 또는 화면의 스크린샷을 찍습니다. 모델 컨텍스트 한도(최대 1 MB, 최대 2000px) 내에 들도록 자동으로 크기 조정 및 압축된 base64 인코딩 이미지를 반환합니다.
 
 매개변수 없음. 요소 탐색에는 스크린샷보다 `wdio://session/current/elements`를 우선 사용하세요. 더 빠르고 토큰을 훨씬 적게 사용합니다. 스크린샷은 시각적 검증이나 레이아웃 디버깅에 사용하세요.
 
-## 쿠키 관리
+## 쿠키 관리 {#cookie-management}
 
 쿠키 도구는 `enable_tools({ groups: ["cookies"] })`를 호출할 때까지 숨겨집니다.
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 현재 세션의 모든 쿠키 또는 이름으로 지정한 단일 쿠키를 반환합니다. **브라우저 전용.**
 
@@ -401,7 +401,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 브라우저 쿠키를 설정합니다. 브라우저가 이미 대상 도메인에 있어야 하며, 다른 도메인의 쿠키는 설정할 수 없습니다. 로그인 과정을 거치지 않고 세션 토큰이나 기능 플래그를 주입하는 데 사용하세요. **브라우저 전용.**
 
@@ -418,7 +418,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 모든 쿠키 또는 이름으로 지정한 특정 쿠키를 삭제합니다. **브라우저 전용.**
 
@@ -426,9 +426,9 @@ snapshot({ find: "Shipping address" })
 | --------- | ------ | -------- | -------------------------------------------------- |
 | `name`    | string | —        | 삭제할 쿠키 이름. 모든 쿠키를 삭제하려면 생략하세요. |
 
-## 터치 제스처(모바일)
+## 터치 제스처(모바일) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 일치하는 요소에서 `element.tap()`을 호출하거나 절대 화면 좌표를 탭합니다. iOS에서 `click_element`가 무시될 때 사용하세요. 탭은 iOS가 반응하는 네이티브 제스처입니다. **모바일 전용.**
 
@@ -442,7 +442,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 전체 화면 스와이프 제스처를 수행합니다. 방향은 콘텐츠가 이동하는 방향입니다(예: `"up"`은 목록을 위쪽으로 스크롤). 보이는 범위를 넘어 스크롤할 때 사용하세요. 특정 요소를 이동하려면 `drag_and_drop`을 사용하세요. **모바일 전용.** 브라우저에서는 `scroll`을 사용하세요.
 
@@ -454,7 +454,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 요소를 다른 요소나 좌표로 드래그합니다. **모바일 전용.**
 
@@ -466,9 +466,9 @@ snapshot({ find: "Shipping address" })
 | `y`              | number | —        | —       | 대상 Y 오프셋(targetSelector가 없는 경우) |
 | `duration`       | number | —        | —       | 드래그 지속 시간(ms, 100–5000)         |
 
-## 컨텍스트 전환(모바일)
+## 컨텍스트 전환(모바일) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 사용 가능한 자동화 컨텍스트와 현재 활성 컨텍스트를 반환합니다. `switch_context` 전에 `NATIVE_APP` 및 `WEBVIEW_*` 대상을 찾는 데 사용하세요. **모바일 전용.**
 
@@ -476,7 +476,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 하이브리드 모바일 앱에서 네이티브와 웹뷰 자동화 컨텍스트 간에 전환합니다. 임베디드 웹뷰 안에서 CSS/XPath 선택자를 사용하기 전에 필요합니다. **모바일 전용.**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## 기기 제어(모바일)
+## 기기 제어(모바일) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 기기를 세로 또는 가로 방향으로 회전하고 OS 회전이 완료될 때까지 기다립니다. 방향에 따라 달라지는 레이아웃을 테스트할 때 사용하세요. **모바일 전용.**
 
@@ -513,7 +513,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 소프트웨어 키보드를 닫습니다. 텍스트 입력 후 키보드가 다음에 필요한 요소를 가릴 때 호출하세요. 이미 숨겨져 있으면 아무 작업도 하지 않습니다. **모바일 전용.**
 
@@ -521,7 +521,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 세션의 기기 GPS 좌표를 재정의합니다. 웹에서는 `navigator.geolocation`에, 모바일에서는 위치 서비스에 영향을 줍니다. 앱에 위치 권한이 미리 부여되어 있어야 합니다. `enable_tools({ groups: ["device"] })`를 호출할 때까지 숨겨집니다.
 
@@ -531,9 +531,9 @@ switch_context({ context: "NATIVE_APP" })
 | `longitude` | number | ✓        | 경도(−180 ~ 180)        |
 | `altitude`  | number | —        | 고도(미터)              |
 
-## 앱 수명 주기(모바일)
+## 앱 수명 주기(모바일) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 모바일 앱의 현재 수명 주기 상태를 반환합니다. **모바일 전용.**
 
@@ -543,9 +543,9 @@ switch_context({ context: "NATIVE_APP" })
 
 다음 중 하나를 반환합니다: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`.
 
-## 브라우저 유틸리티
+## 브라우저 유틸리티 {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 현재 브라우저 세션에서 모바일 또는 태블릿 기기를 에뮬레이션합니다(뷰포트, DPR, user-agent, 터치 이벤트 설정). BiDi가 활성화된 세션이 필요합니다: `start_session({ capabilities: { webSocketUrl: true } })`. **브라우저 전용.** `enable_tools({ groups: ["device"] })`를 호출할 때까지 숨겨집니다.
 
@@ -555,7 +555,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 브라우저에서 JavaScript를 실행하거나 Appium을 통해 모바일 명령을 실행합니다.
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 WebDriver BiDi를 통해 웹 확장 프로그램을 설치하고 확장 프로그램 페이지 중 하나를 열어, 다른 도구가 해당 UI를 검사하고 조작할 수 있게 합니다. **브라우저 전용.** BiDi가 활성화된 세션이 필요합니다: `start_session({ capabilities: { webSocketUrl: true } })`. `enable_tools({ groups: ["extensions"] })`를 호출할 때까지 숨겨집니다.
 
@@ -605,11 +605,11 @@ WebDriver BiDi를 통해 웹 확장 프로그램을 설치하고 확장 프로�
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Electron 도구는 `start_session({ platform: "electron" })`으로 시작한 Electron 세션에서만 실행됩니다. 이러한 세션이 활성 상태일 때만 목록에 표시됩니다.
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 Electron API에 접근할 수 있는 Electron 메인 프로세스에서 JavaScript를 실행합니다. 권한이 있는 코드 실행이므로 신뢰할 수 있는 스크립트에만 사용하세요. **Electron 전용.**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 실행 중인 Electron 앱을 통해 딥링크를 트리거합니다. 세션이 `electronDeeplinkScheme`으로 시작되어 있어야 하며, URL의 스킴이 이와 일치해야 합니다. Windows와 Linux에서 딥링크를 사용하려면 패키지된 바이너리가 필요합니다. **Electron 전용.**
 
@@ -634,7 +634,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | `myapp://route/settings`와 같은 딥링크 URI. 세션의 스킴을 사용하는 유효한 URL이어야 합니다 |
 
-## 모킹
+## 모킹 {#mocking}
 
 모킹은 이를 생성한 세션 범위로 한정됩니다. 세 가지 모킹 도구는 `enable_tools({ groups: ["mocks"] })`를 호출할 때까지 숨겨집니다. 모킹은 `mockType`으로 선택하여 브라우저 또는 Electron API를 대상으로 합니다. `mockType`은 WebDriver 세션에서는 기본값이 `browser`이며, Electron 세션에서는 필수입니다. Appium 세션은 모킹을 지원하지 않습니다.
 
@@ -646,7 +646,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | `url`        | string                  | `browser` 모킹            | `**/api/todos`와 같이 가로챌 URL glob                                             |
 | `method`     | string                  | —                         | 브라우저 모킹 전용: `get`과 같은 요청 메서드 필터                                 |
 
-### `mock`
+### `mock` {#mock}
 
 세션 범위의 모킹을 구성합니다. 브라우저 모킹은 `url`과 일치하는 네트워크 요청을 가로챕니다. `capabilities: { webSocketUrl: true }`로 시작한 BiDi 활성화 세션이 필요합니다. Electron 모킹은 메인 프로세스의 Electron API 함수를 대체하며 Electron 세션이 필요합니다.
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 `mock`과 동일한 대상 필드를 사용하여 모킹에 기록된 모든 호출의 인수를 읽습니다. `{ "calls": [...], "callCount": n }`을 JSON으로 반환합니다. 해당 대상에 대한 모킹이 아직 없으면 실패합니다. **읽기 전용.**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 `mock`과 동일한 대상 필드를 사용하여 기존 모킹을 관리합니다. `action`에 따라 정리 범위가 결정됩니다.
 
@@ -699,9 +699,9 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## 클라우드 제공자
+## 클라우드 제공자 {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 클라우드 제공자(BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage 또는 Digital.ai Applications)에 업로드된 앱을 나열합니다. 환경에서 제공자별 자격 증명을 읽습니다. 세션이 필요 없으며 `enable_tools({ groups: ["cloud-apps"] })`를 호출할 때까지 숨겨집니다.
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 로컬 `.apk` 또는 `.ipa`를 클라우드 제공자(BrowserStack, Sauce Labs, TestMu, TestingBot 또는 Digital.ai)에 업로드합니다. `start_session`에서 사용할 앱 URL을 반환합니다. 세션이 필요 없으며 `enable_tools({ groups: ["cloud-apps"] })`를 호출할 때까지 숨겨집니다.
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## 문서
+## 문서 {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 공식 WebdriverIO 문서를 검색하여 가장 관련성 높은 발췌문을 페이지 제목, 섹션 경로, `path`, 점수와 함께 반환합니다. 코퍼스는 처음 사용할 때 가져와 로컬에 캐시됩니다. 세션이 필요 없고 읽기 전용이며 모든 플랫폼에서 표시됩니다. 결과는 TOON 형식으로 반환됩니다.
 

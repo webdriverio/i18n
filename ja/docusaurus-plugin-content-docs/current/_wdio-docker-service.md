@@ -11,14 +11,14 @@ import TabItem from '@theme/TabItem';
 
 このサービスは[WebdriverIO](http://webdriver.io/)と共に使用することを目的としており、コンテナ化されたアプリケーションに対する/を使用した機能/統合テストの実行を支援します。一般的な[Docker](https://www.docker.com/)サービス（別途インストール）を使用してコンテナを実行します。
 
-## なぜ使用するのか？
+## なぜ使用するのか？ {#why-use-it}
 理想的には、テストは何らかのCI/CDパイプラインで実行され、そこには「実際の」ブラウザやアプリケーションが依存する他のリソースがない場合が多いです。Dockerの出現により、事実上すべての必要なアプリケーション依存関係をコンテナ化できるようになりました。
 このサービスを使用すると、アプリケーションコンテナや[docker-selenium](https://github.com/SeleniumHQ/docker-selenium)をCIで完全に分離して実行できます（CIがDockerを依存関係としてインストールできることを前提としています）。アプリケーションがメインOSから一定レベルの分離を必要とする場合は、ローカル開発にも同じことが適用されます。
 
-## 動作の仕組み
+## 動作の仕組み {#how-it-works}
 サービスは既存のDockerイメージを実行し、準備ができるとコンテナ化されたアプリケーションに対して実行されるべきWebdriverIOテストを開始します。
 
-## インストール
+## インストール {#installation}
 
 実行：
 
@@ -28,7 +28,7 @@ npm install wdio-docker-service --save-dev
 
 WebdriverIOのインストール方法は[こちら](https://webdriver.io/docs/gettingstarted)で確認できます。
 
-## 設定
+## 設定 {#configuration}
 デフォルトでは、ホストシステムにインストールされている場合、Google Chrome、Firefox、PhantomJSが利用可能です。
 サービスを使用するには、サービス配列に`docker`を追加する必要があります：
 
@@ -41,9 +41,9 @@ exports.config = {
 };
 ```
 
-## オプション
+## オプション {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 Dockerコンテナを実行するために必要な様々なオプション
 
 型: `Object`
@@ -67,14 +67,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 Dockerコンテナの名前タグ。ローカルまたはDocker HUBからのものが可能です。
 
 型: `String`
 
 必須: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 テストを開始する前にコンテナの準備状況を確認する設定。通常、これはlocalhostのURLになります。
 healthCheckが設定されていない場合、WebdriverはDockerコンテナが起動した直後にテストの実行を開始しますが、
 Dockerコンテナ内でウェブサービスが起動するまでには時間がかかるため、早すぎる可能性があります。
@@ -100,7 +100,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 `docker run`コマンドで使用されるオプションのマップ。`run`コマンドの詳細については[こちら](https://docs.docker.com/edge/engine/reference/commandline/run/)をクリックしてください。
 
 単一文字のオプションは`-[option]`に変換されます（例：`d: true` -> `-d`）。
@@ -121,25 +121,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 コンテナに渡したい引数。Docker run CLIの`[ARG...]`に対応します。
 
 型: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 コンテナに渡したいコマンド。Docker run CLIの`[COMMAND]`に対応します。
 
 型: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 Dockerアプリケーションの準備ができたときに呼び出されるコールバックメソッド。準備状況は`healthCheck` URLへのpingが可能かどうかによって決定されます。
 
 型: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 Dockerコンテナからのログが保存されるパス
 
 型: `String`
 
-## テストユースケース/レシピ
+## テストユースケース/レシピ {#testing-use-cases--recipes}
 詳細については[Wiki](https://github.com/stsvilik/wdio-docker-service/wiki)をご覧ください。

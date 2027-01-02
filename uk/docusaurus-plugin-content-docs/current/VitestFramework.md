@@ -6,7 +6,7 @@ description: "Запускайте специфікації Vitest за допо
 
 Використовуйте фреймворк Vitest (`framework: 'vitest'`), якщо хочете застосовувати тестовий API Vitest у своїх специфікаціях WebdriverIO, особливо [фікстури](pageobjects#page-objects-as-fixtures) з `test.extend` і `test.concurrent`. Тести планує Vitest, тому тестраннер не запускає воркери WDIO. Mocha залишається стандартним вибором для більшості проєктів, див. [Фреймворки](frameworks).
 
-## Встановлення
+## Встановлення {#installation}
 
 ```bash npm2yarn
 npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vitest --save-dev
@@ -14,7 +14,7 @@ npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vites
 
 `vitest` є peer-залежністю, тому ваш проєкт і адаптер використовують одну копію. `expect-webdriverio` встановлюється разом з адаптером. `npm init wdio` пропонує Vitest для нових проєктів веб- та мобільного E2E-тестування, а `npx wdio install framework vitest` налаштовує його в наявному проєкті.
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 Наведена нижче конфігурація задає всі опції, про які йдеться в цьому посібнику.
 
@@ -65,7 +65,7 @@ export const config: WebdriverIO.Config = {
 npx wdio run wdio.conf.ts
 ```
 
-## Глобальні змінні та TypeScript
+## Глобальні змінні та TypeScript {#globals-and-typescript}
 
 Глобальні змінні Vitest увімкнені під час виконання. `browser`, `driver`, `$`, `$$` і `expect` також є глобальними, тому специфікації їх не імпортують. `waitforTimeout` і `waitforInterval` з конфігурації задають значення за замовчуванням для очікувань `expect`.
 
@@ -85,7 +85,7 @@ npx wdio run wdio.conf.ts
 }
 ```
 
-## Глобальна підготовка
+## Глобальна підготовка {#global-setup}
 
 `vitestOpts.globalSetup` виконується один раз за `wdio run` в основному процесі Vitest, а не один раз для кожної capability. Там немає сесії браузера, тому `browser` не визначено. Використовуйте це для підготовки API або даних.
 Передавайте значення специфікаціям за допомогою `project.provide(key, value)` у файлі підготовки та `inject(key)` з `vitest` у специфікації:
@@ -117,7 +117,7 @@ test('logs in with the provided user', async ({ expect }) => {
 
 Хуки WDIO `onPrepare` і `onComplete` є альтернативою, коли вам потрібна конфігурація WDIO або сервіси лаунчера. Вони виконуються один раз у лаунчері. Зміни конфігурації верхнього рівня, зроблені в `onPrepare`, не доходять до специфікацій, оскільки кожен воркер Vitest заново розбирає файл конфігурації. Зміни capabilities доходять.
 
-## Глобальні хуки та файли підготовки
+## Глобальні хуки та файли підготовки {#global-hooks-and-setup-files}
 
 Хуки WDIO у `wdio.conf.ts` виконуються у воркері Vitest: `beforeSession`, `before`, `beforeTest`, `afterTest`, `beforeCommand`, `afterCommand`, `after` і `afterSession`. `beforeSession`, `before`, `after` і `afterSession` виконуються один раз для кожного файлу специфікації, `beforeTest` і `afterTest` — один раз для кожного тесту. Хуки лаунчера `onPrepare` і `onComplete` виконуються один раз за запуск.
 
@@ -139,7 +139,7 @@ beforeEach(({ task }) => {
 
 `onTestFailed` реєструє обробник лише для поточного тесту, тому він працює коректно, коли тести виконуються паралельно. Деструктуруйте аргумент контексту хука (`({ task })`), а не використовуйте звичайний параметр: щойно специфікація використовує `test.extend`, Vitest відхиляє хуки, перший аргумент яких не є об'єктним шаблоном, з помилкою `FixtureParseError`.
 
-## Фікстури
+## Фікстури {#fixtures}
 
 Фікстури Vitest, визначені за допомогою `test.extend`, надають кожному тесту об'єкт сторінки, який він оголошує у своїй сигнатурі. Фікстура з областю файлу (`{ scope: 'file' }`) натомість виконується один раз для кожного файлу специфікації. Перший аргумент фікстури має бути деструктурований, навіть якщо вона не використовує інших фікстур:
 
@@ -157,7 +157,7 @@ export const test = base.extend<{ browserName: string }>({
 
 Об'єкти сторінок з областю тесту працюють так само. Фікстури також виконуються всередині тестів `test.concurrent`, тому їхні команди спрямовані на вікно відповідного тесту. Розділ [об'єкти сторінок як фікстури](pageobjects#page-objects-as-fixtures) містить повний приклад із входом і виходом.
 
-## Паралельні тести
+## Паралельні тести {#concurrent-tests}
 
 `describe.concurrent` і `test.concurrent` запускають тести одного файлу специфікації одночасно, кожен у власному вікні браузера. Вони потребують `vitestOpts.parallelMode` і сесії WebDriver BiDi (`webSocketUrl: true`) з capability `'wdio:experimentalBiDiCommands': true`. Див. [Паралельні тести у файлі специфікації](ParallelTests.md), щоб дізнатися, що змінюється в командах елементів.
 
@@ -189,7 +189,7 @@ test.concurrent needs vitestOpts.parallelMode ('contexts' | 'userContexts'): con
 test.concurrent with vitestOpts.parallelMode needs the 'wdio:experimentalBiDiCommands': true capability, so commands run in the window of their test
 ```
 
-## Табличні тести
+## Табличні тести {#table-tests}
 
 `test.for` передає кожен випадок як перший аргумент, а контекст тесту — як другий, тому там можна використовувати `expect` з контексту:
 
@@ -214,7 +214,7 @@ describe.each([
 
 `test.each` працює для окремих тестів так само, як `describe.each`.
 
-## Повторні спроби
+## Повторні спроби {#retries}
 
 `vitestOpts.retry` повторює кожен тест, що не пройшов. Тест може задати власну кількість другим аргументом, а `test.fails` проходить, коли тест викидає помилку:
 
@@ -234,7 +234,7 @@ test.fails('keeps the legacy banner hidden', async () => {
 
 Кожна спроба передається репортерам WDIO: невдалі спроби — як повторні, остання спроба — як результат. `specFileRetries` ігнорується, натомість використовуйте `vitestOpts.retry`.
 
-## Шардинг і фільтрація
+## Шардинг і фільтрація {#sharding-and-filtering}
 
 `wdio run --shard=1/2` обробляється лаунчером WDIO. Він розподіляє файли специфікацій між шардами, а шард без файлів специфікацій завершується, не запускаючи Vitest:
 
@@ -262,7 +262,7 @@ vitestOpts: {
 
 Використовуйте `sequence.shuffle` разом із `sequence.seed` у `vitestOpts`, щоб запускати тести у випадковому порядку, який можна відтворити, як показано в прикладі [конфігурації](#configuration).
 
-## Мокування
+## Мокування {#mocking}
 
 API мокування Vitest працює у воркері Vitest, тому він мокує ваш Node-код, наприклад допоміжний модуль, і відстежує команди браузера:
 
@@ -295,7 +295,7 @@ describe('mocking', () => {
 
 `vi.useFakeTimers()` підробляє лише таймери воркера Node, а не годинник браузера. Щоб керувати часом на сторінці, використовуйте `browser.emulate('clock')`.
 
-## Знімки
+## Знімки {#snapshots}
 
 Глобальний `expect` — це бібліотека тверджень WebdriverIO, яка не має матчерів знімків. Використовуйте `expect` з контексту тесту для `toMatchSnapshot` і `toMatchInlineSnapshot`. `expect` з контексту не має матчерів WebdriverIO, таких як `toBeDisplayed`, тому спочатку отримайте текст:
 
@@ -309,7 +309,7 @@ test('matches the todo list', async ({ expect }) => {
 })
 ```
 
-## Пропуск тестів
+## Пропуск тестів {#skipping-tests}
 
 Пропускайте тест під час виконання за допомогою `ctx.skip(condition, note)`, що зупиняє тест, коли умова істинна:
 
@@ -325,14 +325,14 @@ test('shows the cookie banner', async (context) => {
 
 `test.skipIf` приймає рішення під час збирання тестів, тому використовуйте його лише для значень, які існують до початку сесії, наприклад `process.env`. `test.skipIf(browser...)` завершується помилкою під час збирання з `ReferenceError: browser is not defined`, оскільки `browser` встановлюється в `beforeAll`.
 
-## Репортери
+## Репортери {#reporters}
 
 - Файлові репортери WDIO у `reporters`, такі як `junit`, `allure`, `json` і `html`, отримують результати.
 - Консольні репортери `spec`, `dot` і `concise` ігноруються, оскільки консольним виводом керує Vitest. Налаштуйте `vitestOpts.reporters`, щоб його змінити.
 - `vitestOpts.reporters` приймає власні репортери Vitest, такі як `'junit'` або `'json'`. Репортер `html` у Vitest потребує встановленого `@vitest/ui`.
 - `ctx.annotate` і теги тестів доходять лише до репортерів Vitest.
 
-## Програмний запуск
+## Програмний запуск {#running-programmatically}
 
 `Launcher.run()` повертає код виходу. Як і в інших фреймворках, він не встановлює `process.exitCode`, тому передайте код у `process.exit` самостійно:
 
@@ -344,7 +344,7 @@ const exitCode = await wdio.run()
 process.exit(exitCode)
 ```
 
-## Обмеження
+## Обмеження {#limitations}
 
 [README пакета](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-vitest-framework/README.md) перелічує всі обмеження. Найпоширеніші з них:
 

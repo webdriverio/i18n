@@ -6,11 +6,11 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 Ανάλογα με τον [τύπο εγκατάστασης](/docs/setuptypes) (π.χ. χρήση των ακατέργαστων protocol bindings, του WebdriverIO ως αυτόνομου πακέτου ή του WDIO testrunner), υπάρχει διαφορετικό σύνολο διαθέσιμων επιλογών για τον έλεγχο του περιβάλλοντος.
 
-## Επιλογές WebDriver
+## Επιλογές WebDriver {#webdriver-options}
 
 Οι ακόλουθες επιλογές ορίζονται όταν χρησιμοποιείτε το πακέτο πρωτοκόλλου [`webdriver`](https://www.npmjs.com/package/webdriver):
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 Αν εκτελείτε web ή native tests σε κινητές συσκευές, τα `capabilities` διαφέρουν από το πρωτόκολλο WebDriver. Δείτε την [Τεκμηρίωση του Appium](https://appium.io/docs/en/latest/guides/caps/) για περισσότερες λεπτομέρειες.
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ description: "Αναζητήστε κάθε επιλογή διαμόρφωση�
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Οι ακόλουθες επιλογές (συμπεριλαμβανομένων αυτών που αναφέρονται παραπάνω) μπορούν να χρησιμοποιηθούν με το WebdriverIO σε αυτόνομη λειτουργία:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __Σημείωση:__ Αυτό έχει αποτέλεσμα μόνο αν πα�
 </Option>
 *(μόνο για vm και/ή em/simulators, εκτός από τα `us-east-4` και `asia-south-2` που φιλοξενούν μόνο πραγματικές συσκευές)*
 
-## Επιλογές Testrunner
+## Επιλογές Testrunner {#testrunner-options}
 
 Οι ακόλουθες επιλογές (συμπεριλαμβανομένων αυτών που αναφέρονται παραπάνω) ορίζονται μόνο για την εκτέλεση του WebdriverIO με το WDIO testrunner:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ __Σημείωση:__ Αυτό έχει αποτέλεσμα μόνο αν πα�
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ __Σημείωση:__ Αυτό έχει αποτέλεσμα μόνο αν πα�
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ __Σημείωση:__ Αυτό έχει αποτέλεσμα μόνο αν πα�
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ __Σημείωση:__ Αυτό έχει αποτέλεσμα μόνο αν πα�
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ __Σημείωση:__ μπορεί να είναι ένας αριθμός τό�
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ __Σημείωση:__ μπορεί να είναι ένας αριθμός τό�
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ snapshots: [
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ snapshots: [
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ snapshots: [
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ reporters: [
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ reporters: [
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ reporters: [
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ reporters: [
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ reporters: [
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ reporters: [
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ reporters: [
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-## Hooks
+## Hooks {#hooks}
 
 Το WDIO testrunner σας επιτρέπει να ορίσετε hooks που ενεργοποιούνται σε συγκεκριμένες στιγμές του κύκλου ζωής των tests. Αυτό επιτρέπει προσαρμοσμένες ενέργειες (π.χ. λήψη στιγμιότυπου οθόνης αν ένα test αποτύχει).
 
@@ -775,7 +775,7 @@ export const config: WebdriverIO.Config = {
 
 **Σφάλματα που δεν αναφέρει κανένα test:** με Jasmine και Cucumber, ένα promise που απορρίπτεται όταν δεν εκτελείται κανένα test ή βήμα, πριν τερματιστεί ο worker (για παράδειγμα μια εντολή χωρίς `await` στο τελευταίο hook `afterEach` ή στο hook `after`), προκαλεί αποτυχία της εκτέλεσης, και ο worker το καταγράφει ως `Unhandled promise rejection that no test reports`. Ο worker συνεχίζει, οπότε οι reporters εξακολουθούν να γράφουν τις αναφορές τους. Αν ένα hook περιμένει αυτό το promise, ο worker τερματίζει 60 δευτερόλεπτα μετά την τελευταία του δραστηριότητα, επίσης με τις αναφορές του. Ένα σφάλμα που προκαλείται όταν δεν εκτελείται κανένα test ή βήμα (για παράδειγμα σε έναν timer) αφού έχουν ξεκινήσει τα tests τερματίζει αμέσως τον worker, με τις αναφορές του. Όταν ο worker τερματίζει με αυτόν τον τρόπο, τα hooks που δεν έχουν εκτελεστεί ακόμη (για παράδειγμα `after` ή `afterSession`) δεν εκτελούνται. Πριν ξεκινήσουν τα tests (στα hooks `beforeSession` και `before`, ή ενώ ξεκινά η συνεδρία), ένα σφάλμα που προκαλείται τερματίζει αμέσως τον worker χωρίς αναφορές, επειδή δεν έχει εκτελεστεί ακόμη κανένα test, ενώ ένα promise που απορρίπτεται ακολουθεί τους παραπάνω κανόνες. Ενώ εκτελούνται τα tests του Mocha, το Mocha χειρίζεται αυτά τα σφάλματα μόνο του: αγνοεί ένα unhandled rejection, και ένα σφάλμα που προκαλείται μετά το τέλος της εκτέλεσης τερματίζει τον worker. Ο browser runner (`runner: 'browser'`) δεν χρησιμοποιεί αυτούς τους κανόνες.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 Εκτελείται μία φορά πριν ξεκινήσουν όλοι οι workers.
 
@@ -784,7 +784,7 @@ export const config: WebdriverIO.Config = {
 - `config` (`object`): αντικείμενο διαμόρφωσης του WebdriverIO
 - `param` (`object[]`): λίστα με λεπτομέρειες των capabilities
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 Εκτελείται πριν δημιουργηθεί μια διεργασία worker και μπορεί να χρησιμοποιηθεί για την αρχικοποίηση συγκεκριμένου service για αυτόν τον worker, καθώς και για την ασύγχρονη τροποποίηση των περιβαλλόντων εκτέλεσης.
 
@@ -796,7 +796,7 @@ export const config: WebdriverIO.Config = {
 - `args` (`object`): αντικείμενο που θα συγχωνευθεί με την κύρια διαμόρφωση μόλις αρχικοποιηθεί ο worker
 - `execArgv` (`string[]`): λίστα με ορίσματα string που περνούν στη διεργασία worker
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 Εκτελείται αμέσως μετά τον τερματισμό μιας διεργασίας worker.
 
@@ -808,7 +808,7 @@ export const config: WebdriverIO.Config = {
 - `retries` (`number`): αριθμός επαναλήψεων σε επίπεδο spec που χρησιμοποιήθηκαν, όπως ορίζεται στο [_"Add retries on a per-specfile basis"_](./Retry.md#add-retries-on-a-per-specfile-basis)
 - `signal` (`string`): το σήμα που τερμάτισε τον worker, π.χ. `SIGSEGV`, ή `null` αν τερμάτισε από μόνος του
 
-### beforeSession
+### beforeSession {#beforesession}
 
 Εκτελείται ακριβώς πριν από την αρχικοποίηση της συνεδρίας webdriver και του test framework. Σας επιτρέπει να τροποποιήσετε διαμορφώσεις ανάλογα με το capability ή το spec.
 
@@ -818,7 +818,7 @@ export const config: WebdriverIO.Config = {
 - `caps` (`object`): περιέχει τα capabilities για τη συνεδρία που θα δημιουργηθεί στον worker
 - `specs` (`string[]`): specs που θα εκτελεστούν στη διεργασία worker
 
-### before
+### before {#before}
 
 Εκτελείται πριν ξεκινήσει η εκτέλεση των tests. Σε αυτό το σημείο έχετε πρόσβαση σε όλες τις καθολικές μεταβλητές, όπως το `browser`. Είναι το ιδανικό σημείο για να ορίσετε προσαρμοσμένες εντολές.
 
@@ -828,7 +828,7 @@ export const config: WebdriverIO.Config = {
 - `specs` (`string[]`): specs που θα εκτελεστούν στη διεργασία worker
 - `browser` (`object`): instance της δημιουργημένης συνεδρίας browser/συσκευής
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 Hook που εκτελείται πριν ξεκινήσει το suite (μόνο σε Mocha/Jasmine)
 
@@ -836,7 +836,7 @@ Hook που εκτελείται πριν ξεκινήσει το suite (μόν�
 
 - `suite` (`object`): λεπτομέρειες του suite
 
-### beforeHook
+### beforeHook {#beforehook}
 
 Hook που εκτελείται *πριν* ξεκινήσει ένα hook μέσα στο suite (π.χ. εκτελείται πριν από την κλήση του beforeEach στο Mocha)
 
@@ -845,7 +845,7 @@ Hook που εκτελείται *πριν* ξεκινήσει ένα hook μέ�
 - `test` (`object`): λεπτομέρειες του test
 - `context` (`object`): πλαίσιο του test (αντιπροσωπεύει το αντικείμενο World στο Cucumber)
 
-### afterHook
+### afterHook {#afterhook}
 
 Hook που εκτελείται *μετά* την ολοκλήρωση ενός hook μέσα στο suite (π.χ. εκτελείται μετά την κλήση του afterEach στο Mocha)
 
@@ -855,7 +855,7 @@ Hook που εκτελείται *μετά* την ολοκλήρωση ενός
 - `context` (`object`): πλαίσιο του test (αντιπροσωπεύει το αντικείμενο World στο Cucumber)
 - `result` (`object`): αποτέλεσμα του hook (περιέχει τις ιδιότητες `error`, `result`, `duration`, `passed`, `retries`)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 Συνάρτηση που εκτελείται πριν από ένα test (μόνο σε Mocha, Jasmine και Vitest).
 
@@ -866,7 +866,7 @@ Hook που εκτελείται *μετά* την ολοκλήρωση ενός
 
 Σε Mocha και Jasmine, η πρόκληση ενός [`SevereServiceError`](./CustomServices.md#service-error-handling) σε αυτό το hook προκαλεί αποτυχία του test: το σώμα του δεν εκτελείται, ενώ το `afterTest` εξακολουθεί να καλείται με το σφάλμα.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 Εκτελείται πριν εκτελεστεί μια εντολή του WebdriverIO. Για μια εντολή στοιχείου, εκτελείται πριν το WebdriverIO περιμένει το στοιχείο (δείτε [Auto-waiting](./AutoWait.md)).
 
@@ -875,7 +875,7 @@ Hook που εκτελείται *μετά* την ολοκλήρωση ενός
 - `commandName` (`string`): όνομα της εντολής
 - `args` (`*`): ορίσματα που θα λάμβανε η εντολή
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 Εκτελείται αφού εκτελεστεί μια εντολή του WebdriverIO. Για μια εντολή στοιχείου, εκτελείται μετά την αναμονή για το στοιχείο. Όταν το WebdriverIO επαναλαμβάνει μια εντολή στοιχείου (για παράδειγμα μετά από ένα stale element), το hook λαμβάνει το αποτέλεσμα ή το σφάλμα της τελευταίας προσπάθειας.
 
@@ -886,7 +886,7 @@ Hook που εκτελείται *μετά* την ολοκλήρωση ενός
 - `result` (`*`): αποτέλεσμα της εντολής
 - `error` (`Error`): αντικείμενο σφάλματος, αν υπάρχει
 
-### afterTest
+### afterTest {#aftertest}
 
 Συνάρτηση που εκτελείται αφού ολοκληρωθεί ένα test (σε Mocha, Jasmine και Vitest). Εκτελείται επίσης όταν ένα test υπερβεί το χρονικό όριο. Με το Mocha, το επόμενο test ξεκινά αφού ολοκληρωθεί αυτό το hook (το Mocha το περιμένει έως και ένα επιπλέον χρονικό όριο του test, δείτε [Timeouts](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)).
 
@@ -903,7 +903,7 @@ Hook που εκτελείται *μετά* την ολοκλήρωση ενός
 
 Σε Mocha και Jasmine, η πρόκληση ενός [`SevereServiceError`](./CustomServices.md#service-error-handling) σε αυτό το hook προκαλεί αποτυχία ενός test που έχει περάσει, π.χ. αν ο browser κατέγραψε σφάλματα κατά τη διάρκεια του test. Ένα test που έχει ήδη αποτύχει διατηρεί το δικό του σφάλμα, και ένα test που παραλείφθηκε παραμένει παραλειπόμενο. Όλα τα hooks `afterTest` καλούνται πριν το test σημειωθεί ως αποτυχημένο, οπότε εξακολουθούν να λαμβάνουν το `result.passed` ως `true`.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 Hook που εκτελείται αφού ολοκληρωθεί το suite (μόνο σε Mocha/Jasmine)
 
@@ -911,7 +911,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 
 - `suite` (`object`): λεπτομέρειες του suite
 
-### after
+### after {#after}
 
 Εκτελείται αφού ολοκληρωθούν όλα τα tests. Εξακολουθείτε να έχετε πρόσβαση σε όλες τις καθολικές μεταβλητές από το test.
 
@@ -921,7 +921,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `caps` (`object`): περιέχει τα capabilities για τη συνεδρία που θα δημιουργηθεί στον worker
 - `specs` (`string[]`): specs που θα εκτελεστούν στη διεργασία worker
 
-### afterSession
+### afterSession {#aftersession}
 
 Εκτελείται αμέσως μετά τον τερματισμό της συνεδρίας webdriver.
 
@@ -931,7 +931,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `caps` (`object`): περιέχει τα capabilities για τη συνεδρία που θα δημιουργηθεί στον worker
 - `specs` (`string[]`): specs που θα εκτελεστούν στη διεργασία worker
 
-### onComplete
+### onComplete {#oncomplete}
 
 Εκτελείται αφού τερματιστούν όλοι οι workers και η διεργασία πρόκειται να τερματίσει. Ένα σφάλμα που προκαλείται στο hook onComplete θα έχει ως αποτέλεσμα την αποτυχία της εκτέλεσης των tests.
 
@@ -942,7 +942,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `caps` (`object`): περιέχει τα capabilities για τη συνεδρία που θα δημιουργηθεί στον worker
 - `result` (`object`): αντικείμενο αποτελεσμάτων που περιέχει τα αποτελέσματα των tests
 
-### onReload
+### onReload {#onreload}
 
 Εκτελείται όταν συμβαίνει μια ανανέωση (refresh).
 
@@ -951,7 +951,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `oldSessionId` (`string`): session ID της παλιάς συνεδρίας
 - `newSessionId` (`string`): session ID της νέας συνεδρίας
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 Εκτελείται πριν από ένα Cucumber Feature.
 
@@ -960,7 +960,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `uri` (`string`): διαδρομή προς το αρχείο feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): αντικείμενο feature του Cucumber
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 Εκτελείται μετά από ένα Cucumber Feature.
 
@@ -969,7 +969,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `uri` (`string`): διαδρομή προς το αρχείο feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): αντικείμενο feature του Cucumber
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 Εκτελείται πριν από ένα Cucumber Scenario.
 
@@ -978,7 +978,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): αντικείμενο world που περιέχει πληροφορίες για το pickle και το βήμα του test
 - `context` (`object`): αντικείμενο World του Cucumber
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 Εκτελείται μετά από ένα Cucumber Scenario.
 
@@ -991,7 +991,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `result.duration` (`number`): διάρκεια του scenario σε milliseconds
 - `context` (`object`): αντικείμενο World του Cucumber
 
-### beforeStep
+### beforeStep {#beforestep}
 
 Εκτελείται πριν από ένα Cucumber Step.
 
@@ -1001,7 +1001,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): αντικείμενο scenario του Cucumber
 - `context` (`object`): αντικείμενο World του Cucumber
 
-### afterStep
+### afterStep {#afterstep}
 
 Εκτελείται μετά από ένα Cucumber Step.
 
@@ -1015,7 +1015,7 @@ Hook που εκτελείται αφού ολοκληρωθεί το suite (μ�
 - `result.duration` (`number`): διάρκεια του scenario σε milliseconds
 - `context` (`object`): αντικείμενο World του Cucumber
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 Hook που εκτελείται πριν πραγματοποιηθεί ένα assertion του WebdriverIO.
 
@@ -1026,7 +1026,7 @@ Hook που εκτελείται πριν πραγματοποιηθεί ένα 
 - `params.expectedValue`: τιμή που περνά στον matcher
 - `params.options`: επιλογές του assertion
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 Hook που εκτελείται αφού πραγματοποιηθεί ένα assertion του WebdriverIO.
 

@@ -10,7 +10,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 تمام گزینه‌های مقایسه را می‌توان هنگام نمونه‌سازی سرویس یا برای هر `checkElement`، `checkScreen` و `checkFullPageScreen` به‌صورت جداگانه استفاده کرد. اگر یک گزینه متد کلیدی مشابه با گزینه‌ای داشته باشد که هنگام نمونه‌سازی سرویس تنظیم شده است، گزینه مقایسه متد مقدار گزینه مقایسه سرویس را بازنویسی خواهد کرد.
 :::
 
-## حساسیت بصری
+## حساسیت بصری {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 
 **ترتیب «آخرین برنده است»:** هنگامی که بیش از یک پرچم `ignore*` به‌طور هم‌زمان فعال باشد، فقط یک پیش‌تنظیم واقعاً اعمال می‌شود، طبق این ترتیب (موارد بعدی برنده‌اند): `ignoreAlpha` ← `ignoreAntialiasing` ← `ignoreColors` ← `ignoreLess` ← `ignoreNothing`. یک هشدار ثبت می‌شود که نام پیش‌تنظیم برنده را اعلام می‌کند.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 **از این گزینه زمانی استفاده کنید که** انتظار می‌رود خودِ رنگ تغییر کند (مثلاً UI قابل تغییر تم، تصاویری که در هر محیط رنگشان تغییر می‌کند) اما همچنان می‌خواهید تغییرات چیدمان یا روشنایی را تشخیص دهید.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 **از این گزینه زمانی استفاده کنید که** رندر شفافیت/opacity ناپایدار است (مثلاً overlayها، عناصر نیمه‌شفاف) اما رنگ‌های واقعی پیکسل‌های زیرین اهمیت دارند.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 **از این گزینه برای** حل رایج‌ترین منبع ناپایداری تست‌های بصری استفاده کنید: لبه‌های متن و اشکال که بین ماشین‌ها/مرورگرها با anti-aliasing کمی متفاوت رندر می‌شوند، حتی وقتی در واقع چیزی تغییر نکرده است.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 **از این گزینه زمانی استفاده کنید که** می‌خواهید کمی فضای تنفس برای نویزهای جزئی رندر (آرتیفکت‌های فشرده‌سازی شبیه JPEG، گرد شدن جزئی رنگ‌ها) داشته باشید، بدون اینکه anti-aliasing را نادیده بگیرید.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 **از این گزینه زمانی استفاده کنید که** به اثبات دقیق در حد پیکسل نیاز دارید که هیچ چیزی تغییر نکرده است، مثلاً برای تأیید اینکه یک اصلاح هیچ رگرسیونی، هرچقدر هم کوچک، ایجاد نکرده است.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 دو تصویر را پیش از اجرای مقایسه به یک اندازه مقیاس‌بندی می‌کند. فعال کردن `ignoreAntialiasing` و `ignoreAlpha` به‌شدت توصیه می‌شود
 
 </Option>
-## کنترل مستقیم pixelmatch
+## کنترل مستقیم pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "نحوه مقایسه اسکرین‌شات‌ها را با گز�
 `compareOptions.pixelmatch` هیچ معادلی در v9 (ResembleJS) ندارد. این یک روش کاملاً جدید برای کنترل مستقیم موتور مقایسه است، به‌جای استفاده از یک پیش‌تنظیم `ignore*`.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 برای معنای کامل گزینه‌ها، [مستندات pixelmatch](https://github.com/mapbox/pixelmatch) را ببینید.
 
 </Option>
-## پوشاندن نواحی در موبایل
+## پوشاندن نواحی در موبایل {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 به‌طور خودکار نوار وضعیت و نوار آدرس را در حین مقایسه‌ها می‌پوشاند. این کار از شکست‌ها به دلیل وضعیت زمان، وای‌فای یا باتری جلوگیری می‌کند.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 به‌طور خودکار نوار ابزار را می‌پوشاند.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 به‌طور خودکار نوار کناری را برای iPadها در حالت افقی در حین مقایسه‌ها می‌پوشاند. این کار از شکست‌ها به دلیل کامپوننت بومی tab/private/bookmark جلوگیری می‌کند.
 
 </Option>
-## نتایج و گزارش‌دهی
+## نتایج و گزارش‌دهی {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 اگر true باشد، درصد بازگشتی به شکل `0.12345678` خواهد بود، مقدار پیش‌فرض `0.12` است
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ compareOptions: {
 این گزینه تمام داده‌های مقایسه را برمی‌گرداند، نه فقط درصد عدم تطابق را
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ compareOptions: {
 مقدار مجاز `misMatchPercentage` که از ذخیره تصاویر دارای تفاوت جلوگیری می‌کند
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

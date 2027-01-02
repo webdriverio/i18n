@@ -14,7 +14,7 @@ WebdriverIO MCP 서버는 클라우드 디바이스 팜에서 브라우저 및 �
 
 다섯 제공업체 모두 동일한 워크플로를 공유합니다: 자격 증명을 설정하고, 필요한 경우 모바일 앱을 업로드한 다음, 제공업체 이름과 함께 `start_session`을 호출합니다. 터널 지원 및 리포팅 레이블과 같은 차이점은 제공업체별 참고 사항에 나열되어 있습니다. 그 외 W3C WebDriver 엔드포인트의 경우 [외부 제공업체](#external-provider)를 참조하세요.
 
-## 사전 요구 사항
+## 사전 요구 사항 {#prerequisites}
 
 MCP 서버를 시작하기 전에 자격 증명을 환경 변수로 설정하세요:
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [계정 설정](https://testingbot.com/membership)                     |
 | Digital.ai   | `DIGITALAI_CLOUD_URL` (호스트) | `DIGITALAI_ACCESS_KEY`  | Digital.ai Testing 계정                                            |
 
-## 브라우저 자동화
+## 브라우저 자동화 {#browser-automation}
 
 `start_session`에서 `provider`를 설정하여 모든 클라우드 제공업체에서 브라우저 세션을 실행할 수 있습니다:
 
@@ -95,7 +95,7 @@ start_session({
 
 모든 제공업체는 `browser`로 `"chrome"`, `"firefox"`, `"edge"`, `"safari"`를 지원합니다. `os` / `osVersion`을 생략하면 제공업체가 적절한 기본값(일반적으로 브라우저 세션의 경우 최신 Linux)을 사용합니다.
 
-### 운영 체제 값
+### 운영 체제 값 {#operating-system-values}
 
 `os`와 `osVersion`은 변경 없이 그대로 제공업체에 전달되므로, 해당 제공업체의 API와 문서에서 사용하는 이름을 사용하세요. 이 값들은 제공업체 고유의 값이며 제공업체 간에 정규화되지 않습니다:
 
@@ -109,7 +109,7 @@ start_session({
 
 BrowserStack은 `os`와 `osVersion`을 별도의 capability로 전송합니다. Sauce Labs, TestMu, TestingBot 및 Digital.ai는 이 둘을 공백으로 연결하여 하나의 플랫폼 이름으로 만들므로, `macOS`와 `15`는 `macOS 15`가 됩니다. 빈 `osVersion`은 제외됩니다.
 
-### Sauce Labs 리전
+### Sauce Labs 리전 {#sauce-labs-regions}
 
 Sauce Labs는 여러 데이터 센터 리전을 지원합니다. `start_session`에서 `region` 매개변수를 설정하세요:
 
@@ -124,11 +124,11 @@ start_session({
 
 지원되는 값: `"us-west-1"`, `"eu-central-1"`(기본값), `"apac-southeast-1"`.
 
-## 모바일 앱 자동화
+## 모바일 앱 자동화 {#mobile-app-automation}
 
 모바일 워크플로는 세 단계로 구성되며, 모든 제공업체에서 동일합니다:
 
-### 1단계: 앱 업로드
+### 1단계: 앱 업로드 {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 Sauce Labs의 경우, 스토리지 리전에 맞게 `region`을 추가하세요(기본값 `"eu-central-1"`).
 
-### 2단계: 사용 가능한 앱 목록 조회
+### 2단계: 사용 가능한 앱 목록 조회 {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ list_apps({ provider: "digitalai" })
 
 BrowserStack은 조직의 모든 업로드를 나열하는 `organizationWide: true`도 지원합니다. Sauce Labs는 `region`을 허용합니다.
 
-### 3단계: 세션 시작
+### 3단계: 세션 시작 {#step-3-start-the-session}
 
 `upload_app`에서 받은 앱 참조 또는 `customId`를 사용하세요:
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## 로컬 터널
+## 로컬 터널 {#local-tunnel}
 
 BrowserStack, Sauce Labs, TestMu 및 TestingBot은 클라우드 세션이 로컬 머신의 서버(localhost, 스테이징 환경, 내부 서비스)에 접근할 수 있도록 로컬 터널을 지원합니다. Digital.ai는 터널을 지원하지 않으며, `provider: "digitalai"` 또는 `provider: "external"`에서는 `tunnel`이 아무런 효과가 없습니다.
 
 MCP 서버는 모든 제공업체에서 동일하게 작동하는 **통합 `tunnel` 매개변수**를 사용합니다:
 
-### 자동 관리 터널 (권장)
+### 자동 관리 터널 (권장) {#auto-managed-tunnel-recommended}
 
 MCP 서버가 터널을 자동으로 시작하고 중지합니다:
 
@@ -239,7 +239,7 @@ start_session({
 
 세션을 닫으면 터널이 자동으로 중지됩니다.
 
-### 외부 터널
+### 외부 터널 {#external-tunnel}
 
 이미 별도의 프로세스에서 터널을 실행 중인 경우:
 
@@ -255,7 +255,7 @@ start_session({
 
 `"external"`은 터널이 이미 실행 중임을 MCP 서버에 알립니다. 적절한 capability 플래그를 설정하지만 어떤 프로세스도 시작하거나 중지하지 않습니다. 실행 중인 터널과 일치하도록 `tunnelName`을 설정하세요.
 
-### 수동 터널 설정
+### 수동 터널 설정 {#manual-tunnel-setup}
 
 터널을 수동으로 실행하려면 제공업체 및 플랫폼에 해당하는 MCP 리소스에서 설정 지침을 읽으세요. 예시:
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 각 리소스는 다운로드 URL, 플랫폼별 명령어 및 데몬 실행 지침을 반환합니다.
 
-## 리포팅
+## 리포팅 {#reporting}
 
 제공업체 대시보드를 위해 세션에 프로젝트, 빌드 및 세션 레이블을 지정할 수 있습니다. 이는 BrowserStack, Sauce Labs, TestMu 및 TestingBot에서 동일하게 작동합니다. Digital.ai는 세션 레이블을, 설정되지 않은 경우 프로젝트 레이블을 테스트 이름으로 사용하며, `build`는 전송되지 않습니다.
 
@@ -290,28 +290,28 @@ start_session({
 - TestMu: [Automation 대시보드](https://automation.lambdatest.com)
 - TestingBot: [테스트 결과](https://testingbot.com/members)
 
-## 제공업체별 참고 사항
+## 제공업체별 참고 사항 {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - 브라우저 세션: `os`는 `"Windows"` 또는 `"OS X"`를 허용합니다. Windows 버전: `"10"`, `"11"`. macOS 버전: `"Ventura"`, `"Sonoma"`, `"Sequoia"`.
 - 앱 관리 API: `list_apps`에서 `organizationWide: true`를 사용하면 팀의 모든 업로드를 나열합니다.
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **리전이 중요합니다.** 기본 리전은 `eu-central-1`입니다. 계정이 다른 리전에 있다면 `start_session`, `list_apps`, `upload_app`에서 `region`을 일치하도록 설정하세요.
 - 모바일 세션은 `automationName`(`"XCUITest"` 또는 `"UiAutomator2"`)을 지원하며, 플랫폼별로 적절한 기본값이 적용됩니다.
 - `SAUCE_REGION`은 `wdio://saucelabs/local-binary`가 반환하는 시작 명령의 리전만 변경합니다(기본값 `eu-central-1`). `start_session`의 리전은 설정하지 않으므로, 이를 위해서는 `region`을 전달하세요.
 - Sauce Connect 터널은 `saucelabs` npm 패키지를 통해 자동으로 관리됩니다. `tunnel: true`에는 외부 바이너리가 필요하지 않습니다.
 
-### TestMu
+### TestMu {#testmu}
 
 - `start_session`, `list_apps`, `upload_app`에서 제공업체 이름은 `"testmu"`입니다.
 - 브라우저 세션은 `hub.lambdatest.com`에, 모바일 세션은 `mobile-hub.lambdatest.com`에 연결되며, 이는 자동으로 처리됩니다.
 - 터널은 `@lambdatest/node-tunnel` npm 패키지를 통해 자동으로 관리됩니다.
 - 모바일 앱 관리는 Android와 iOS 앱을 별도의 API 호출로 가져온 다음 결과를 병합합니다.
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - `start_session`, `list_apps`, `upload_app`에서 제공업체 이름은 `"testingbot"`입니다.
 - 브라우저 및 모바일 세션 모두 포트 443의 `hub.testingbot.com`에 연결됩니다(자동으로 처리됨).
@@ -320,7 +320,7 @@ start_session({
 - 리전 매개변수가 없습니다 — TestingBot의 허브는 글로벌입니다.
 - 모바일 브라우저/에뮬레이터 모드가 지원됩니다: `app` 대신 `browser` 이름(예: `"chrome"`)과 함께 `platform: "android"` 또는 `"ios"`를 설정하세요.
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **호스트.** `DIGITALAI_CLOUD_URL`은 클라우드 호스트입니다. 스킴, 끝의 `/wd/hub`, 끝의 슬래시는 제거되므로 `https://cloud.example.com`과 `cloud.example.com` 모두 사용할 수 있습니다. 세션은 포트 443의 `https://<host>/wd/hub`에 연결됩니다.
 - **자격 증명.** 세션은 `DIGITALAI_ACCESS_KEY`를 액세스 키 capability로 전송합니다. `list_apps`와 `upload_app`은 이를 Bearer 토큰으로 전송합니다.
@@ -352,7 +352,7 @@ start_session({
 })
 ```
 
-## 외부 제공업체
+## 외부 제공업체 {#external-provider}
 
 `provider: "external"`은 Selenium Grid나 독립 실행형 드라이버와 같은 모든 W3C WebDriver 엔드포인트에서 브라우저 세션을 실행합니다. 서버는 엔드포인트에 연결하고 `capabilities`를 전송합니다. 아무것도 시작, 중지하거나 터널링하지 않습니다.
 

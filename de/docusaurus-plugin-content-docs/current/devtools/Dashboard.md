@@ -8,14 +8,14 @@ Der Live-Modus öffnet die DevTools-UI in einem externen Browserfenster und übe
 
 Wenn Sie Ihre Tests ausführen, öffnet sich die DevTools-UI automatisch in einem externen Browserfenster, und die Tests werden sofort mit Echtzeit-Visualisierung ausgeführt. Nach Abschluss des ersten Laufs verwenden Sie die Play-Buttons, um einzelne Tests oder Suites erneut auszuführen, und den Stopp-Button, um laufende Tests jederzeit zu beenden.
 
-## Was das Dashboard anzeigt
+## Was das Dashboard anzeigt {#what-the-dashboard-shows}
 
 - **Live-Browservorschau** — beobachten Sie den getesteten Browser, während Befehle ausgeführt werden.
 - **Testfortschritt** — Suites und Tests werden während der Ausführung aktualisiert.
 - **Befehlsausführung** — jede Aktion wird in dem Moment übertragen, in dem sie stattfindet. Ein Wait erscheint, sobald er beginnt, als eine Zeile, unter der die Befehle verschachtelt sind, die seine Bedingung auslöst; siehe [Waits](/docs/devtools/wdio/trace-mode#waits). In WebdriverIO erscheint auch ein Seitenaufruf oder Klick (`url`, `navigateTo`, `click`, `elementClick`), sobald er beginnt, sodass eine langsame erste Seite die Liste nicht leer lässt. Eine Zeile, die noch läuft, zeigt anstelle ihrer Dauer „running“ an, bis sie endet.
 - **Workbench-Tabs** — Actions und Metadata sowie Source, Log, Console, Network und Errors (jeweils mit einem Zähler versehen) und Compare nach einem [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
 
-## Funktionen des Live-Modus
+## Funktionen des Live-Modus {#live-mode-features}
 
 - **[Interaktives erneutes Ausführen von Tests & Visualisierung](/docs/devtools/wdio/interactive-test-rerunning)** — Browservorschau in Echtzeit mit erneuter Testausführung
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — Erstellen Sie einen Snapshot eines fehlschlagenden Tests, führen Sie ihn erneut aus und vergleichen Sie beide Läufe nebeneinander
@@ -26,7 +26,7 @@ Wenn Sie Ihre Tests ausführen, öffnet sich die DevTools-UI automatisch in eine
 - **[Unterstützung mehrerer Frameworks](/docs/devtools/wdio/multi-framework-support)** — Funktioniert mit Mocha, Jasmine und Cucumber
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — Automatische Videoaufzeichnung von Browser-Sessions
 
-## Passwortmaskierung
+## Passwortmaskierung {#password-masking}
 
 Die Seite, die ein Lauf wiedergibt, zeigt niemals, was in ein Passwortfeld eingegeben wurde – im Live- wie im Trace-Modus und bei allen vier Adaptern. Der Collector ersetzt den Wert jedes `<input type="password">` durch `••••`, einen festen Platzhalter, der die Länge verbirgt, bevor er den Browser verlässt: im DOM-Anker, in den Feldzustandsdatensätzen und in jeder Mutation des `value`-Attributs, Tastendruck für Tastendruck. Ein Feld, das ein „Passwort anzeigen“-Schalter in ein Texteingabefeld verwandelt hat, bleibt maskiert. Ein leeres Feld bleibt leer, und jedes andere Feld (Text, E-Mail, Suche, Textareas, bearbeitbare Bereiche) wird so aufgezeichnet, wie es eingegeben wurde.
 
@@ -79,11 +79,11 @@ Der Python-Adapter akzeptiert `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}]
 - **Objektschlüssel** in erfassten Daten (der Schlüssel eines JSON-Bodys) und Dateinamen, die beibehalten werden, damit die Daten ihre Struktur behalten.
 - **Das Terminal.** Was der Test-Runner selbst ausgibt, gehört zum Runner, nicht zum Adapter.
 
-## Das Dashboard-Fenster konfigurieren
+## Das Dashboard-Fenster konfigurieren {#configuring-the-dashboard-window}
 
 Die Optionen `port`, `hostname` und `devtoolsCapabilities` steuern den DevTools-UI-Server und das Fenster, in dem er geöffnet wird. Details finden Sie in der [Konfigurationsreferenz](/docs/devtools/reference). In WebdriverIO startet der Launcher zuerst den Server und öffnet das Fenster parallel zum ersten Test, sodass die Tests nicht auf den Start des Browsers für das Fenster warten; was sie senden, bevor das Fenster sich verbindet, wird angezeigt, sobald es verbunden ist.
 
-## Das Backend eigenständig ausführen
+## Das Backend eigenständig ausführen {#running-the-backend-on-its-own}
 
 Die Adapter starten den Dashboard-Server im selben Prozess, sodass Sie ihn normalerweise nie anfassen müssen. Er wird außerdem als eigenständiges Binary ausgeliefert – das ist das, was Sie brauchen, wenn das Dashboard einen einzelnen Lauf überdauern soll, oder wenn die Tests nicht in JavaScript geschrieben sind, wie beim Python-Adapter (siehe die Seite [Selenium](/docs/devtools/selenium)).
 

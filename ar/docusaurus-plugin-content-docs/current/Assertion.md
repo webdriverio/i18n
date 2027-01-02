@@ -28,11 +28,11 @@ await expect(selectOptions).toHaveChildren({ gte: 1 })
 
 :::
 
-## التأكيدات المرنة
+## التأكيدات المرنة {#soft-assertions}
 
 يتضمن WebdriverIO التأكيدات المرنة افتراضيًا من `expect-webdriverio` (منذ الإصدار 5.2.0). تتيح التأكيدات المرنة لاختباراتك مواصلة التنفيذ حتى عند فشل أحد التأكيدات. يتم جمع جميع حالات الفشل والإبلاغ عنها في نهاية الاختبار.
 
-### الاستخدام
+### الاستخدام {#usage}
 
 ```js
 // These won't throw immediately if they fail
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## الانتقال من Chai
+## الانتقال من Chai {#migrating-from-chai}
 
 يمكن لـ [Chai](https://www.chaijs.com/) و[expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) أن يتعايشا معًا، ومع بعض التعديلات البسيطة يمكن تحقيق انتقال سلس إلى expect-webdriverio. إذا قمت بالترقية إلى WebdriverIO v6، فسيكون لديك افتراضيًا إمكانية الوصول إلى جميع التأكيدات من `expect-webdriverio` مباشرةً. هذا يعني أنه أينما استخدمت `expect` على المستوى العام، فإنك ستستدعي تأكيدًا من `expect-webdriverio`. وذلك ما لم تقم بتعيين [`injectGlobals`](/docs/configuration#injectglobals) إلى `false` أو قمت صراحةً بتجاوز `expect` العام لاستخدام Chai. في هذه الحالة، لن تتمكن من الوصول إلى أي من تأكيدات expect-webdriverio دون استيراد حزمة expect-webdriverio صراحةً حيث تحتاجها.
 
 سيعرض هذا الدليل أمثلة على كيفية الانتقال من Chai إذا تم تجاوزه محليًا، وكيفية الانتقال من Chai إذا تم تجاوزه عالميًا.
 
-### محليًا
+### محليًا {#local}
 
 لنفترض أنه تم استيراد Chai صراحةً في ملف، على سبيل المثال:
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### عالميًا
+### عالميًا {#global}
 
 لنفترض أنه تم تجاوز `expect` عالميًا لاستخدام Chai. لكي نستخدم تأكيدات expect-webdriverio، نحتاج إلى تعيين متغير عام في خطاف "before"، على سبيل المثال:
 

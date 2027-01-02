@@ -28,11 +28,11 @@ Jasmine フレームワークでは、`expect` は Jasmine の matcher と Webdr
 
 :::
 
-## ソフトアサーション
+## ソフトアサーション {#soft-assertions}
 
 WebdriverIO には、デフォルトで `expect-webdriverio` のソフトアサーションが含まれています（5.2.0 以降）。ソフトアサーションを使用すると、アサーションが失敗した場合でもテストの実行を継続できます。すべての失敗は収集され、テストの最後に報告されます。
 
-### 使用方法
+### 使用方法 {#usage}
 
 ```js
 // These won't throw immediately if they fail
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Chai からの移行
+## Chai からの移行 {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) と [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) は共存でき、いくつかの小さな調整を行うことで expect-webdriverio へスムーズに移行できます。WebdriverIO v6 にアップグレードしている場合、デフォルトで `expect-webdriverio` のすべてのアサーションをすぐに利用できます。つまり、グローバルに `expect` を使用する箇所ではどこでも `expect-webdriverio` のアサーションが呼び出されることになります。ただし、[`injectGlobals`](/docs/configuration#injectglobals) を `false` に設定している場合や、グローバルの `expect` を明示的に Chai を使用するようにオーバーライドしている場合は除きます。その場合、必要な箇所で expect-webdriverio パッケージを明示的にインポートしない限り、expect-webdriverio のアサーションにはアクセスできません。
 
 このガイドでは、Chai がローカルでオーバーライドされている場合と、グローバルでオーバーライドされている場合のそれぞれについて、Chai から移行する方法の例を示します。
 
-### ローカル
+### ローカル {#local}
 
 あるファイルで Chai が明示的にインポートされているとします。例：
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### グローバル
+### グローバル {#global}
 
 `expect` がグローバルに Chai を使用するようオーバーライドされているとします。expect-webdriverio のアサーションを使用するには、"before" フックでグローバルに変数を設定する必要があります。例：
 

@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 > wdio-wait-for to biblioteka Node.js dla [WebdriverIO](http://webdriver.io/), która dostarcza zestaw typowych warunków zapewniających funkcjonalności pozwalające czekać na określone warunki, aż zdefiniowane zadanie zostanie ukończone.
 
-## Instalacja
+## Instalacja {#installation}
 Aby używać `wdio-wait-for` w swoim projekcie, uruchom:
 
 ```shell
@@ -24,7 +24,7 @@ Jeśli używasz Yarn, uruchom:
 yarn add --dev wdio-wait-for
 ```
 
-## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md)
+## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md) {#api}
 
 - [alertIsPresent](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_alertispresent.md)
 - [numberOfWindowsToBe​](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_numberofwindowstobe_.md)
@@ -49,10 +49,10 @@ yarn add --dev wdio-wait-for
 - [not](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_not.md)
 - [or](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_or.md)
 
-## Przykłady
+## Przykłady {#examples}
 
-### Import
-#### CommonJS
+### Import {#import}
+#### CommonJS {#commonjs}
 
 Jeśli używasz WebdriverIO v7 i niższej z [CommonJS](https://en.wikipedia.org/wiki/CommonJS), musisz użyć `require` do zaimportowania pakietu, np.:
 
@@ -70,7 +70,7 @@ const { alertIsPresent } = require('wdio-wait-for');
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-#### ESM
+#### ESM {#esm}
 
 Z TypeScript lub WebdriverIO v8 i nowszymi możesz użyć instrukcji `import` do importowania wszystkich metod pomocniczych, np.:
 
@@ -90,14 +90,14 @@ import { elementToBeEnabled } from 'wdio-wait-for';
 browser.waitUntil(elementToBeEnabled('input'), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the element to be enabled' })
 ```
 
-### Czekaj na alert
+### Czekaj na alert {#wait-for-alert}
 Ten fragment kodu pokazuje, jak używać warunków
 
 ```typescript
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-### Czekaj na elementy
+### Czekaj na elementy {#wait-for-elements}
 
 Ten fragment kodu pokazuje, jak używać warunków do oczekiwania np. na określoną liczbę elementów:
 
@@ -105,11 +105,11 @@ Ten fragment kodu pokazuje, jak używać warunków do oczekiwania np. na określ
 browser.waitUntil(numberOfElementsToBe('.links', 2), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the 2 elements' })
 ```
 
-## Licencja
+## Licencja {#license}
 
 [MIT licensed](https://github.com/webdriverio/wdio-wait-for/blob/main/./LICENSE).
 
-## Autor
+## Autor {#author}
 
 Yevhen Laichenkov - `elaichenkov@gmail.com`<br />
 Christian Bromann - `mail@bromann.dev`

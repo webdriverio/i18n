@@ -14,7 +14,7 @@ Dies ist die Dokumentation für WebdriverIO __v10__. Verwenden Sie noch v9? Nutz
 Verweisen Sie ihn auf [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) oder verbinden Sie den Docs-MCP-Server unter `https://webdriver.io/mcp`. Siehe [WebdriverIO für Coding-Agenten](/docs/ai-agents).
 :::
 
-## Ein WebdriverIO-Setup initiieren
+## Ein WebdriverIO-Setup initiieren {#initiate-a-webdriverio-setup}
 
 Das [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) fügt einem bestehenden oder neuen Projekt ein vollständiges WebdriverIO-Setup hinzu. Führen Sie im Stammverzeichnis eines bestehenden Projekts Folgendes aus:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Den Assistenten mit Flags beantworten
+### Den Assistenten mit Flags beantworten {#answer-the-wizard-with-flags}
 
 Jede Frage im Assistenten hat ein Kommandozeilen-Flag. Ein Flag beantwortet die zugehörige Frage, und der Assistent stellt nur noch die übrigen. Zusammen mit `--yes` verwendet der Assistent für den Rest die Standardwerte und fragt nie nach – genau das, was ein Coding-Agent oder ein CI-Job benötigt:
 
@@ -189,7 +189,7 @@ Der Assistent prüft jedes Flag anhand Ihres Setups. Ein unbekannter Wert, ein F
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## CLI manuell installieren
+## CLI manuell installieren {#install-cli-manually}
 
 Sie können das CLI-Paket auch manuell zu Ihrem Projekt hinzufügen:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Test ausführen
+## Test ausführen {#run-test}
 
 Sie können Ihre Testsuite starten, indem Sie den Befehl `run` verwenden und auf die soeben erstellte WebdriverIO-Konfiguration verweisen:
 
@@ -229,7 +229,7 @@ oder Suites in Ihrer Konfigurationsdatei definieren und nur die in einer Suite d
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## In einem Skript ausführen
+## In einem Skript ausführen {#run-in-a-script}
 
 Wenn Sie WebdriverIO als Automatisierungs-Engine im [Standalone-Modus](/docs/setuptypes#standalone-mode) innerhalb eines Node.JS-Skripts verwenden möchten, können Sie WebdriverIO auch direkt installieren und als Paket nutzen, z. B. um einen Screenshot einer Website zu erstellen:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Hinweis:__ Alle WebdriverIO-Befehle sind asynchron und müssen mit [`async/await`](https://javascript.info/async-await) korrekt behandelt werden.
 
-## Tests aufzeichnen
+## Tests aufzeichnen {#record-tests}
 
 WebdriverIO bietet Werkzeuge, die Ihnen den Einstieg erleichtern, indem sie Ihre Testaktionen auf dem Bildschirm aufzeichnen und automatisch WebdriverIO-Testskripte generieren. Weitere Informationen finden Sie unter [Tests mit dem Chrome DevTools Recorder aufzeichnen](/docs/record).
 
-## Systemanforderungen
+## Systemanforderungen {#system-requirements}
 
 Sie benötigen eine Installation von [Node.js](http://nodejs.org).
 
@@ -252,7 +252,7 @@ Sie benötigen eine Installation von [Node.js](http://nodejs.org).
 
 Falls Node derzeit nicht auf Ihrem System installiert ist, empfehlen wir die Verwendung eines Tools wie [NVM](https://github.com/creationix/nvm) oder [Volta](https://volta.sh/), um mehrere aktive Node.js-Versionen zu verwalten. NVM ist eine beliebte Wahl, aber auch Volta ist eine gute Alternative.
 
-## Die Einführung ansehen
+## Die Einführung ansehen {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ Falls Node derzeit nicht auf Ihrem System installiert ist, empfehlen wir die Ver
 
 Weitere Videos finden Sie auf dem [offiziellen YouTube-Kanal](https://youtube.com/@webdriverio).
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - Wählen Sie Ihre Plattform: [Webbrowser](/docs/platforms/web), [Mobile Apps](/docs/platforms/mobile), [Desktop-Apps](/docs/platforms/desktop) oder [Erweiterungen & Editoren](/docs/platforms/apps-and-extensions)
 - Lernen Sie, wie Sie [Elemente auswählen](/docs/selectors) und [Assertions](/docs/assertion) schreiben

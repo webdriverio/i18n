@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Этот сервис помогает вам запускать сервер ywinappdriver без проблем при выполнении тестов с помощью [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html). Он запускает [ywinappdriver](https://github.com/licanhua/YWinAppDriver) в дочернем процессе.
 
-## Установка
+## Установка {#installation}
 
 ```bash
 npm install wdio-ywinappdriver-service --save-dev
@@ -19,7 +19,7 @@ npm install wdio-ywinappdriver-service --save-dev
 
 Инструкции по установке `WebdriverIO` можно найти [здесь.](https://webdriver.io/docs/gettingstarted.html)
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Чтобы использовать сервис, вам нужно добавить `ywinappdriver` в массив сервисов:
 
@@ -32,7 +32,7 @@ export.config = {
 };
 ```
 
-## Опции
+## Опции {#options}
 
 Следующие опции могут быть добавлены в файл wdio.conf.js. Чтобы определить опции для сервиса, вам нужно добавить сервис в список `services` следующим образом:
 
@@ -50,7 +50,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 Путь, где должны храниться все логи сервера ywinappdriver.
 
@@ -70,7 +70,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 Чтобы использовать собственную установку winappdriver, например, глобально установленную, укажите команду, которая должна быть запущена.
 
@@ -90,7 +90,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 Список аргументов, передаваемых непосредственно в `ywinappdriver`.
 

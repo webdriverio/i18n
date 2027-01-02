@@ -8,7 +8,7 @@ description: "Scrivi test veloci e resilienti con WebdriverIO utilizzando selett
 
 Questa guida ha lo scopo di condividere le nostre best practice che ti aiutano a scrivere test performanti e resilienti.
 
-## Usa selettori resilienti
+## Usa selettori resilienti {#use-resilient-selectors}
 
 Utilizzando selettori resilienti alle modifiche del DOM, avrai meno test o addirittura nessun test che fallisce quando, ad esempio, una classe viene rimossa da un elemento.
 
@@ -30,7 +30,7 @@ await $('#submit-button')
 
 __Nota:__ Per scoprire tutti i possibili selettori supportati da WebdriverIO, consulta la nostra pagina [Selettori](./Selectors.md).
 
-## Limita il numero di query sugli elementi
+## Limita il numero di query sugli elementi {#limit-the-amount-of-element-queries}
 
 Ogni volta che usi il comando [`$`](https://webdriver.io/docs/api/browser/$) o [`$$`](https://webdriver.io/docs/api/browser/$$) (incluso il loro concatenamento), WebdriverIO cerca di localizzare l'elemento nel DOM. Queste query sono costose, quindi dovresti cercare di limitarle il più possibile.
 
@@ -56,7 +56,7 @@ Nell'esempio utilizziamo i [Deep Selectors](https://webdriver.io/docs/selectors#
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### Preferisci localizzare un singolo elemento invece di prenderne uno da una lista
+### Preferisci localizzare un singolo elemento invece di prenderne uno da una lista {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 Non è sempre possibile farlo, ma utilizzando pseudo-classi CSS come [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child) puoi selezionare gli elementi in base ai loro indici nella lista dei figli del loro genitore.
 
@@ -74,7 +74,7 @@ Esegue query su una singola riga della tabella.
 await $('table tr:nth-child(15)')
 ```
 
-## Usa le asserzioni integrate
+## Usa le asserzioni integrate {#use-the-built-in-assertions}
 
 Non usare asserzioni manuali che non attendono automaticamente che i risultati corrispondano, poiché ciò causerà test instabili (flaky).
 
@@ -91,7 +91,7 @@ Ciò avviene ritentando automaticamente l'asserzione finché non viene superata 
 await expect(button).toBeDisplayed()
 ```
 
-## Lazy loading e concatenamento delle promise
+## Lazy loading e concatenamento delle promise {#lazy-loading-and-promise-chaining}
 
 WebdriverIO ha qualche asso nella manica quando si tratta di scrivere codice pulito, poiché può caricare l'elemento in modo lazy, il che ti permette di concatenare le promise e riduce il numero di `await`. Questo ti consente inoltre di passare l'elemento come ChainablePromiseElement invece che come Element, semplificandone l'uso con i page object.
 
@@ -115,7 +115,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## Non abusare di comandi e asserzioni
+## Non abusare di comandi e asserzioni {#dont-overuse-commands-and-assertions}
 
 Quando usi expect.toBeDisplayed attendi implicitamente anche che l'elemento esista. Non c'è bisogno di usare i comandi waitForXXX quando hai già un'asserzione che fa la stessa cosa.
 
@@ -156,15 +156,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## Test dinamici
+## Test dinamici {#dynamic-tests}
 
 Usa le variabili d'ambiente per memorizzare i dati di test dinamici, ad esempio credenziali segrete, all'interno del tuo ambiente invece di inserirli direttamente nel test. Visita la pagina [Parametrizzare i test](parameterize-tests) per maggiori informazioni su questo argomento.
 
-## Esegui il lint del tuo codice
+## Esegui il lint del tuo codice {#lint-your-code}
 
 Utilizzando eslint per il lint del codice puoi potenzialmente individuare gli errori in anticipo; usa le nostre [regole di linting](https://www.npmjs.com/package/eslint-plugin-wdio) per assicurarti che alcune delle best practice vengano sempre applicate.
 
-## Non usare pause
+## Non usare pause {#dont-pause}
 
 Può essere allettante usare il comando pause, ma è una cattiva idea poiché non è resiliente e a lungo andare causerà solo test instabili.
 
@@ -180,7 +180,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## Cicli asincroni
+## Cicli asincroni {#async-loops}
 
 Quando hai del codice asincrono che vuoi ripetere, è importante sapere che non tutti i cicli possono farlo.
 Ad esempio, la funzione forEach degli Array non consente callback asincrone, come si può leggere su [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach).
@@ -209,7 +209,7 @@ for (const character of characters) {
 }
 ```
 
-## Mantieni le cose semplici
+## Mantieni le cose semplici {#keep-it-simple}
 
 A volte vediamo i nostri utenti mappare dati come testi o valori. Spesso questo non è necessario ed è spesso un code smell; guarda gli esempi qui sotto per capire perché.
 
@@ -285,7 +285,7 @@ class BetterExample {
 }
 ```
 
-## Eseguire codice in parallelo
+## Eseguire codice in parallelo {#executing-code-in-parallel}
 
 Se non ti interessa l'ordine in cui viene eseguito del codice, puoi utilizzare [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) per velocizzarne l'esecuzione.
 

@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Jan-André Zinserの[wdio-visual-regression-service](https://github.com/zinserjan/wdio-visual-regression-service)と[wdio-screenshot](https://github.com/zinserjan/wdio-screenshot)の作業に基づいています。
 
-## インストール
+## インストール {#installation}
 
 通常通り、NPM経由でwdio-novus-visual-regression-serviceをインストールできます：
 
@@ -25,7 +25,7 @@ $ npm install wdio-novus-visual-regression-service --save-dev
 
 `WebdriverIO`のインストール方法については[こちら](https://webdriver.io/docs/gettingstarted)をご覧ください。
 
-## 設定
+## 設定 {#configuration}
 WebdriverIOの設定のサービスセクションに`novus-visual-regression`を追加し、サービスオプションで希望する比較戦略を定義することで、wdio-novus-visual-regression-serviceをセットアップします。
 
 ```js
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### オプション
+### オプション {#options}
 wdio.config.jsの`visualRegression`キーで、以下の構造を持つ設定オブジェクトを渡すことができます：
 
 * **compare** `Object` <br />
@@ -85,10 +85,10 @@ wdio.config.jsの`visualRegression`キーで、以下の構造を持つ設定オ
 * **orientations** `String[] {landscape, portrait}`  (デフォルト: *[current-orientation]*) (**モバイルのみ**)<br />
     すべてのスクリーンショットは、異なる画面の向きで撮影されます（例：レスポンシブデザインテスト用）
 
-### 比較メソッド
+### 比較メソッド {#compare-methods}
 wdio-novus-visual-regression-serviceでは、異なるスクリーンショット比較メソッドを使用できます。
 
-#### VisualRegressionCompare.LocalCompare
+#### VisualRegressionCompare.LocalCompare {#visualregressioncomparelocalcompare}
 名前が示すように、*LocalCompare*はコンピュータでローカルにスクリーンショットをキャプチャし、以前の実行と比較します。
 
 コンストラクタにオブジェクトとして以下のオプションを渡すことができます：
@@ -110,7 +110,7 @@ wdio-novus-visual-regression-serviceでは、異なるスクリーンショッ�
 
 現在のテスト名に基づいてスクリーンショットのファイル名を生成する例については、[設定](#configuration)のサンプルコードをご覧ください。
 
-#### VisualRegressionCompare.SaveScreenshot
+#### VisualRegressionCompare.SaveScreenshot {#visualregressioncomparesavescreenshot}
 このメソッドは`VisualRegressionCompare.LocalCompare`の簡易版で、スクリーンショットのみをキャプチャします。これは参照スクリーンショットを作成し、差分を取らずに前のものを上書きしたい場合に非常に便利です。
 
 コンストラクタにオブジェクトとして以下のオプションを渡すことができます：
@@ -118,7 +118,7 @@ wdio-novus-visual-regression-serviceでは、異なるスクリーンショッ�
 * **screenshotName** `Function` <br />
 現在のスクリーンショットのファイル名を返す関数を渡します。関数は最初のパラメータとしてコマンドに関する全ての関連情報を含む*context*オブジェクトを受け取ります。
 
-#### VisualRegressionCompare.Spectre
+#### VisualRegressionCompare.Spectre {#visualregressioncomparespectre}
 このメソッドは、Webアプリケーション[Spectre](https://github.com/wearefriday/spectre)にスクリーンショットをアップロードするために使用されます。
 Spectreはビジュアルリグレッションテスト用のUIです。スクリーンショットを保存して比較するため、継続的インテグレーションに非常に役立ちます。
 
@@ -183,7 +183,7 @@ exports.config = {
 };
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 wdio-novus-visual-regression-serviceは、WebdriverIOインスタンスに以下のコマンドを追加します：
 * `browser.checkViewport([{options}]);`
 * `browser.checkDocument([{options}]);`
@@ -220,6 +220,6 @@ wdio-novus-visual-regression-serviceは、WebdriverIOインスタンスに以下
 * **viewportChangePause**  `Number` <br />
     このコマンドのグローバルな*viewportChangePause*値を上書きします。ビューポート変更後にx ミリ秒待ちます。
 
-### ライセンス
+### ライセンス {#license}
 
 MIT

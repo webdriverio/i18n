@@ -13,11 +13,11 @@ Wie WebdriverIO eine Desktop-App automatisiert, hängt davon ab, wie die App geb
 | Tauri | Ja | Ja | Ja | `@wdio/tauri-service` (eingebettetes Plugin, `tauri-driver` oder CrabNebula) |
 | Dioxus | Ja | Ja | Ja | `@wdio/dioxus-service` (eingebetteter Treiber; externer Treiber nur unter Windows) |
 
-## Schnellstart
+## Schnellstart {#quick-start}
 
 `npm create wdio@latest ./` richtet all diese Varianten ein. Wähle „Desktop Testing - of Electron, Tauri, Dioxus, or macOS Applications“ und anschließend dein Framework. Jedes der folgenden Setups benötigt außerdem `@wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter tsx` sowie eine `tsconfig.json` mit `"types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]`.
 
-### Electron (macOS, Windows, Linux)
+### Electron (macOS, Windows, Linux) {#electron-macos-windows-linux}
 
 ```sh
 npm install --save-dev @wdio/electron-service
@@ -58,7 +58,7 @@ describe('Electron Testing', () => {
 
 Verwende `browser.electron.execute((electron, ...args) => { ... })`, um Code im Hauptprozess auszuführen, und `browser.electron.mock()`, um Electron-APIs zu mocken.
 
-### Native macOS-App (Appium Mac2)
+### Native macOS-App (Appium Mac2) {#native-macos-app-appium-mac2}
 
 ```sh
 npm install --save-dev @wdio/appium-service appium appium-mac2-driver
@@ -100,14 +100,14 @@ describe('MacOS Testing', () => {
 
 `appium:bundleId` legt fest, welche App beim Start der Session gestartet wird.
 
-### Tauri und Dioxus
+### Tauri und Dioxus {#tauri-and-dioxus}
 
 Beide erfordern eine Ergänzung auf der Rust-Seite deiner App, folge daher ihren jeweiligen Schnellstart-Anleitungen:
 
 - Tauri: Füge das Crate `tauri-plugin-wdio-webdriver` hinzu (den eingebetteten Provider) und verwende dann `services: [['tauri', { appBinaryPath: './src-tauri/target/release/my-tauri-app', driverProvider: 'embedded' }]]`. Siehe den [Tauri-Schnellstart](/docs/desktop-testing/tauri/quick-start).
 - Dioxus: Füge das Crate `wdio-dioxus-bridge` hinzu und erstelle einen Debug-Build (`cargo build`). Verwende dann `services: [['dioxus', { driverProvider: 'embedded' }]]` mit `browserName: 'dioxus'` und `'dioxus:options': { application: './target/debug/my-app' }`. Siehe den [Dioxus-Schnellstart](/docs/desktop-testing/dioxus/quick-start).
 
-## Wähle deinen Weg
+## Wähle deinen Weg {#choose-your-path}
 
 - [macOS](/docs/desktop-testing/macos): native macOS-Apps mit Appium und dem Mac2-Treiber.
 - [Windows](/docs/desktop-testing/windows): aktueller Stand der Automatisierung nativer Windows-Apps.
@@ -116,7 +116,7 @@ Beide erfordern eine Ergänzung auf der Rust-Seite deiner App, folge daher ihren
 - [Dioxus](/docs/desktop-testing/dioxus): [Plattformunterstützung](/docs/desktop-testing/dioxus/platform-support), [Konfiguration](/docs/desktop-testing/dioxus/configuration), [Bridge-Einrichtung](/docs/desktop-testing/dioxus/plugin-setup), [Browser-Modus](/docs/desktop-testing/dioxus/browser-mode) (reine Frontend-Tests in Chrome mit gemockten Befehlen), [Anwendungsbeispiele](/docs/desktop-testing/dioxus/usage-examples) und die [API-Referenz](/docs/desktop-testing/dioxus/api).
 - [Multi-remote](/docs/multiremote): Die Electron-, Tauri- und Dioxus-Services unterstützen Multi-remote-Sessions, z. B. zwei App-Instanzen in einem Test.
 
-## Linux
+## Linux {#linux}
 
 Unter Linux steuert WebdriverIO Electron-, Tauri- und Dioxus-Apps. Wissenswertes:
 
@@ -125,14 +125,14 @@ Unter Linux steuert WebdriverIO Electron-, Tauri- und Dioxus-Apps. Wissenswertes
 - Dioxus unterstützt unter Linux nur den `embedded`-Provider, und zum Bauen von Dioxus-Apps werden die WebKitGTK-Entwicklungsbibliotheken benötigt.
 - Electron unter Ubuntu 24.04+ und anderen Distributionen mit aktiviertem AppArmor: Setze die Service-Option `apparmorAutoInstall`, falls Electron nicht startet.
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 - Electron: [Häufige Probleme](/docs/desktop-testing/electron/common-issues), z. B. „DevToolsActivePort file doesn't exist“ in der CI.
 - Tauri: [Fehlerbehebung](/docs/desktop-testing/tauri/troubleshooting), einschließlich Versionskonflikten zwischen Edge WebDriver und WebView2.
 - Dioxus: [Fehlerbehebung](/docs/desktop-testing/dioxus/troubleshooting).
 - macOS: Siehe das Projekt [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) für treiberspezifische Einrichtung wie Xcode.
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Konfigurationsreferenz](/docs/configuration) für jede `wdio.conf.ts`-Option.
 - Optionen des [Appium Service](/docs/appium-service) für das Mac2-Setup.

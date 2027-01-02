@@ -13,9 +13,9 @@ WebdriverIO-வில் உள்ள ஒவ்வொரு கட்டளை�
     title="Timeouts"
 />
 
-## WebDriver நேர வரம்புகள்
+## WebDriver நேர வரம்புகள் {#webdriver-timeouts}
 
-### அமர்வு ஸ்கிரிப்ட் நேர வரம்பு
+### அமர்வு ஸ்கிரிப்ட் நேர வரம்பு {#session-script-timeout}
 
 ஒரு அமர்வுக்கு ஒரு தொடர்புடைய அமர்வு ஸ்கிரிப்ட் நேர வரம்பு உள்ளது, இது ஒத்திசைவற்ற ஸ்கிரிப்ட்கள் இயங்குவதற்குக் காத்திருக்க வேண்டிய நேரத்தைக் குறிப்பிடுகிறது. வேறுவிதமாகக் குறிப்பிடப்படாவிட்டால், இது 30 வினாடிகள் ஆகும். இந்த நேர வரம்பை நீங்கள் இவ்வாறு அமைக்கலாம்:
 
@@ -27,7 +27,7 @@ await browser.execute(async () => {
 })
 ```
 
-### அமர்வு பக்க ஏற்ற நேர வரம்பு
+### அமர்வு பக்க ஏற்ற நேர வரம்பு {#session-page-load-timeout}
 
 ஒரு அமர்வுக்கு ஒரு தொடர்புடைய அமர்வு பக்க ஏற்ற நேர வரம்பு உள்ளது, இது பக்கம் ஏற்றப்படுவது முடிவடையக் காத்திருக்க வேண்டிய நேரத்தைக் குறிப்பிடுகிறது. வேறுவிதமாகக் குறிப்பிடப்படாவிட்டால், இது 300,000 மில்லிவினாடிகள் ஆகும்.
 
@@ -39,7 +39,7 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 
 > `pageLoad` என்பது WebDriver [timeouts](https://www.w3.org/TR/webdriver/#set-timeouts) பெயராகும். WebdriverIO v10 அந்த key-ஐ மட்டுமே ஏற்றுக்கொள்கிறது.
 
-### அமர்வு மறைமுக காத்திருப்பு நேர வரம்பு
+### அமர்வு மறைமுக காத்திருப்பு நேர வரம்பு {#session-implicit-wait-timeout}
 
 ஒரு அமர்வுக்கு ஒரு தொடர்புடைய அமர்வு மறைமுக காத்திருப்பு (implicit wait) நேர வரம்பு உள்ளது. [`findElement`](/docs/api/webdriver#findelement) அல்லது [`findElements`](/docs/api/webdriver#findelements) கட்டளைகளைப் பயன்படுத்தி (WDIO testrunner உடன் அல்லது இல்லாமல் WebdriverIO-வை இயக்கும்போது முறையே [`$`](/docs/api/browser/$) அல்லது [`$$`](/docs/api/browser/$$)) elements-ஐக் கண்டறியும்போது, மறைமுக element இருப்பிட உத்திக்காகக் காத்திருக்க வேண்டிய நேரத்தை இது குறிப்பிடுகிறது. வேறுவிதமாகக் குறிப்பிடப்படாவிட்டால், இது 0 மில்லிவினாடிகள் ஆகும்.
 
@@ -49,9 +49,9 @@ await browser.setTimeout({ 'pageLoad': 10000 })
 await browser.setTimeout({ 'implicit': 5000 })
 ```
 
-## WebdriverIO தொடர்பான நேர வரம்புகள்
+## WebdriverIO தொடர்பான நேர வரம்புகள் {#webdriverio-related-timeouts}
 
-### `WaitFor*` நேர வரம்பு
+### `WaitFor*` நேர வரம்பு {#waitfor-timeout}
 
 Elements ஒரு குறிப்பிட்ட நிலையை (எ.கா. enabled, visible, existing) அடையும் வரை காத்திருக்க WebdriverIO பல கட்டளைகளை வழங்குகிறது. இந்தக் கட்டளைகள் ஒரு selector argument மற்றும் ஒரு timeout எண்ணை எடுத்துக்கொள்கின்றன, இது அந்த element அந்த நிலையை அடையும் வரை instance எவ்வளவு நேரம் காத்திருக்க வேண்டும் என்பதைத் தீர்மானிக்கிறது. `waitforTimeout` விருப்பம் அனைத்து `waitFor*` கட்டளைகளுக்கும் உலகளாவிய நேர வரம்பை அமைக்க உங்களை அனுமதிக்கிறது, எனவே அதே நேர வரம்பை மீண்டும் மீண்டும் அமைக்க வேண்டியதில்லை. _(சிறிய எழுத்து `f`-ஐக் கவனியுங்கள்!)_
 
@@ -74,7 +74,7 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-### பக்கம் அகற்றிய ஒரு element
+### பக்கம் அகற்றிய ஒரு element {#an-element-that-the-page-removed}
 
 பக்கம் ஒரு element-ஐ அகற்றும்போது அல்லது மீண்டும் render செய்யும்போது, WebdriverIO அதன் selector மூலம் அதை மீண்டும் கண்டறிந்து `waitforTimeout` வரை காத்திருக்கிறது. அது இருந்தால், கட்டளை அதன் மீது இயங்கும். இல்லையென்றால், கட்டளை பின்வருவனவற்றுடன் தோல்வியடையும்:
 
@@ -98,7 +98,7 @@ describe('a removed element', () => {
 })
 ```
 
-## Framework தொடர்பான நேர வரம்புகள்
+## Framework தொடர்பான நேர வரம்புகள் {#framework-related-timeouts}
 
 WebdriverIO உடன் நீங்கள் பயன்படுத்தும் சோதனை framework நேர வரம்புகளைக் கையாள வேண்டும், குறிப்பாக எல்லாமே ஒத்திசைவற்றதாக இருப்பதால். ஏதேனும் தவறு நடந்தால் சோதனை செயல்முறை சிக்கிக்கொள்ளாமல் இருப்பதை இது உறுதிசெய்கிறது.
 
@@ -179,7 +179,7 @@ export const config = {
 </TabItem>
 </Tabs>
 
-### Mocha நேர வரம்புகள் மற்றும் WebdriverIO hooks
+### Mocha நேர வரம்புகள் மற்றும் WebdriverIO hooks {#mocha-timeouts-and-the-webdriverio-hooks}
 
 ஒரு Mocha சோதனை அல்லது hook `this.timeout(ms)` மூலம் தனது சொந்த நேர வரம்பை மாற்றலாம். `this`-ஐப் பெற, arrow function அல்ல, ஒரு `function`-ஐப் பயன்படுத்தவும். WebdriverIO இந்த மாற்றத்தைப் பின்பற்றுகிறது, நேர வரம்பை முடக்கும் `this.timeout(0)`-ஐயும் கூட. `mochaOpts.parallelMode` உடன், `mochaOpts.timeout` மட்டுமே பொருந்தும்: ஒரு சோதனை அல்லது hook-இல் உள்ள `this.timeout()` பிழையை எறிகிறது, மேலும் ஒரு suite-இன் அல்லது `it(...).timeout()`-இன் நேர வரம்பு ஒரு எச்சரிக்கையுடன் புறக்கணிக்கப்படுகிறது. [ஒரு Spec கோப்பில் இணையான சோதனைகள்](./ParallelTests.md#hooks-and-timeouts) என்பதைப் பார்க்கவும்.
 

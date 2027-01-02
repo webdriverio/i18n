@@ -6,7 +6,7 @@ description: "WDIO テストランナーで Vitest のスペックを実行し�
 
 WebdriverIO のスペックで Vitest のテスト API、特に `test.extend` による[フィクスチャ](pageobjects#page-objects-as-fixtures)や `test.concurrent` を使いたい場合は、Vitest フレームワーク（`framework: 'vitest'`）を使用してください。テストのスケジューリングは Vitest が行うため、テストランナーは WDIO ワーカーを起動しません。ほとんどのプロジェクトでは引き続き Mocha がデフォルトの選択肢です。[フレームワーク](frameworks)を参照してください。
 
-## インストール
+## インストール {#installation}
 
 ```bash npm2yarn
 npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vitest --save-dev
@@ -14,7 +14,7 @@ npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vites
 
 `vitest` はピア依存関係であるため、プロジェクトとアダプターは同じコピーを共有します。`expect-webdriverio` はアダプターと一緒にインストールされます。`npm init wdio` では新しい Web およびモバイル E2E プロジェクト向けに Vitest を選択でき、`npx wdio install framework vitest` を使うと既存のプロジェクトにセットアップできます。
 
-## 設定
+## 設定 {#configuration}
 
 以下の設定は、このガイドで言及するすべてのオプションを設定しています。
 
@@ -65,7 +65,7 @@ export const config: WebdriverIO.Config = {
 npx wdio run wdio.conf.ts
 ```
 
-## グローバルと TypeScript
+## グローバルと TypeScript {#globals-and-typescript}
 
 Vitest のグローバルは実行時に有効化されます。`browser`、`driver`、`$`、`$$`、`expect` もグローバルであるため、スペックでインポートする必要はありません。設定の `waitforTimeout` と `waitforInterval` は、`expect` の待機のデフォルト値を設定します。
 
@@ -85,7 +85,7 @@ TypeScript では、グローバルと `vitestOpts` に型が付くように、`
 }
 ```
 
-## グローバルセットアップ
+## グローバルセットアップ {#global-setup}
 
 `vitestOpts.globalSetup` は、ケイパビリティごとではなく `wdio run` ごとに 1 回、Vitest のメインプロセスで実行されます。そこにはブラウザセッションが存在しないため、`browser` は undefined です。API やデータのセットアップに使用してください。
 スペックに値を渡すには、セットアップファイルで `project.provide(key, value)` を使い、スペックで `vitest` の `inject(key)` を使います。
@@ -117,7 +117,7 @@ test('logs in with the provided user', async ({ expect }) => {
 
 WDIO の設定やランチャーサービスが必要な場合は、代わりに WDIO の `onPrepare` フックと `onComplete` フックを使用できます。これらはランチャーで 1 回実行されます。各 Vitest ワーカーは設定ファイルを再度解析するため、`onPrepare` でトップレベルの設定に加えた変更はスペックには反映されません。ケイパビリティへの変更は反映されます。
 
-## グローバルフックとセットアップファイル
+## グローバルフックとセットアップファイル {#global-hooks-and-setup-files}
 
 `wdio.conf.ts` の WDIO フックのうち、`beforeSession`、`before`、`beforeTest`、`afterTest`、`beforeCommand`、`afterCommand`、`after`、`afterSession` は Vitest ワーカーで実行されます。`beforeSession`、`before`、`after`、`afterSession` はスペックファイルごとに 1 回、`beforeTest` と `afterTest` はテストごとに 1 回実行されます。ランチャーフックの `onPrepare` と `onComplete` は実行ごとに 1 回実行されます。
 
@@ -139,7 +139,7 @@ beforeEach(({ task }) => {
 
 `onTestFailed` は現在のテストに対してのみハンドラーを登録するため、テストが並行実行されても正しく動作します。フックのコンテキスト引数は単純なパラメーターではなく、分割代入（`({ task })`）で受け取ってください。スペックで `test.extend` を使用すると、Vitest は最初の引数がオブジェクトパターンでないフックを `FixtureParseError` で拒否します。
 
-## フィクスチャ
+## フィクスチャ {#fixtures}
 
 `test.extend` で定義する Vitest のフィクスチャを使うと、各テストはシグネチャで宣言したページオブジェクトを受け取れます。ファイルスコープのフィクスチャ（`{ scope: 'file' }`）は、代わりにスペックファイルごとに 1 回実行されます。フィクスチャの最初の引数は、他のフィクスチャを使用しない場合でも分割代入する必要があります。
 
@@ -157,7 +157,7 @@ export const test = base.extend<{ browserName: string }>({
 
 テストスコープのページオブジェクトも同じように動作します。フィクスチャは `test.concurrent` テスト内でも実行されるため、そのコマンドはそのテストのウィンドウを対象とします。ログインとログアウトを含む完全な例は、[フィクスチャとしてのページオブジェクト](pageobjects#page-objects-as-fixtures)セクションにあります。
 
-## 並行テスト
+## 並行テスト {#concurrent-tests}
 
 `describe.concurrent` と `test.concurrent` は、1 つのスペックファイル内のテストを同時に実行し、各テストを個別のブラウザウィンドウで実行します。これには `vitestOpts.parallelMode` と、`'wdio:experimentalBiDiCommands': true` ケイパビリティを伴う WebDriver BiDi セッション（`webSocketUrl: true`）が必要です。要素コマンドで何が変わるかについては、[スペックファイル内の並列テスト](ParallelTests.md)を参照してください。
 
@@ -189,7 +189,7 @@ test.concurrent needs vitestOpts.parallelMode ('contexts' | 'userContexts'): con
 test.concurrent with vitestOpts.parallelMode needs the 'wdio:experimentalBiDiCommands': true capability, so commands run in the window of their test
 ```
 
-## テーブルテスト
+## テーブルテスト {#table-tests}
 
 `test.for` は各ケースを第 1 引数として、テストコンテキストを第 2 引数として渡すため、そこでコンテキストの `expect` を使用できます。
 
@@ -214,7 +214,7 @@ describe.each([
 
 `test.each` は、単一のテストに対して `describe.each` と同じように動作します。
 
-## リトライ
+## リトライ {#retries}
 
 `vitestOpts.retry` は、失敗したすべてのテストをリトライします。テストは第 2 引数で独自の回数を設定でき、`test.fails` はテストが例外をスローしたときに成功となります。
 
@@ -234,7 +234,7 @@ test.fails('keeps the legacy banner hidden', async () => {
 
 すべての試行は WDIO レポーターに報告されます。失敗した試行はリトライとして、最後の試行は結果として報告されます。`specFileRetries` は無視されるため、代わりに `vitestOpts.retry` を使用してください。
 
-## シャーディングとフィルタリング
+## シャーディングとフィルタリング {#sharding-and-filtering}
 
 `wdio run --shard=1/2` は WDIO ランチャーによって処理されます。ランチャーはスペックファイルをシャード間で分割し、スペックファイルを持たないシャードは Vitest を起動せずに終了します。
 
@@ -262,7 +262,7 @@ vitestOpts: {
 
 再現可能なランダム順序でテストを実行するには、[設定](#configuration)の例に示すように、`vitestOpts` で `sequence.shuffle` と `sequence.seed` を使用してください。
 
-## モック
+## モック {#mocking}
 
 Vitest のモック API は Vitest ワーカー内で動作するため、ヘルパーモジュールなどの Node コードをモックしたり、ブラウザコマンドをスパイしたりできます。
 
@@ -295,7 +295,7 @@ describe('mocking', () => {
 
 `vi.useFakeTimers()` は Node ワーカーのタイマーのみを偽装し、ブラウザの時計は偽装しません。ページ内の時間を制御するには、`browser.emulate('clock')` を使用してください。
 
-## スナップショット
+## スナップショット {#snapshots}
 
 グローバルの `expect` は WebdriverIO のアサーションライブラリであり、スナップショットマッチャーを持っていません。`toMatchSnapshot` と `toMatchInlineSnapshot` には、テストコンテキストの `expect` を使用してください。コンテキストの `expect` には `toBeDisplayed` などの WebdriverIO マッチャーがないため、先にテキストを抽出してください。
 
@@ -309,7 +309,7 @@ test('matches the todo list', async ({ expect }) => {
 })
 ```
 
-## テストのスキップ
+## テストのスキップ {#skipping-tests}
 
 実行時にテストをスキップするには `ctx.skip(condition, note)` を使用します。条件が true の場合にテストを停止します。
 
@@ -325,14 +325,14 @@ test('shows the cookie banner', async (context) => {
 
 `test.skipIf` は収集時に判定を行うため、`process.env` のようにセッション開始前に存在する値に対してのみ使用してください。`browser` は `beforeAll` で設定されるため、`test.skipIf(browser...)` は収集時に `ReferenceError: browser is not defined` で失敗します。
 
-## レポーター
+## レポーター {#reporters}
 
 - `reporters` に指定した `junit`、`allure`、`json`、`html` などの WDIO ファイルレポーターは結果を受け取ります。
 - コンソール出力は Vitest が管理するため、コンソールレポーターの `spec`、`dot`、`concise` は無視されます。出力を変更するには `vitestOpts.reporters` を設定してください。
 - `vitestOpts.reporters` は、`'junit'` や `'json'` などの Vitest 独自のレポーターを受け付けます。Vitest の `html` レポーターには `@vitest/ui` のインストールが必要です。
 - `ctx.annotate` とテストタグは Vitest レポーターにのみ届きます。
 
-## プログラムによる実行
+## プログラムによる実行 {#running-programmatically}
 
 `Launcher.run()` は終了コードを解決します。他のフレームワークと同様に `process.exitCode` は設定しないため、自分でコードを `process.exit` に渡してください。
 
@@ -344,7 +344,7 @@ const exitCode = await wdio.run()
 process.exit(exitCode)
 ```
 
-## 制限事項
+## 制限事項 {#limitations}
 
 すべての制限事項は[パッケージの README](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-vitest-framework/README.md) に記載されています。主なものは次のとおりです。
 

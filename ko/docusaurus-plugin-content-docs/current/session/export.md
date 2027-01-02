@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 `history`는 내보내기 전에 단계를 출력합니다. `history clear`는 단계를 삭제합니다.
 
-## 페이지 객체
+## 페이지 객체 {#page-objects}
 
 `--page-objects`는 spec 옆에 페이지 객체를 작성합니다. 선택자는 실행된 경로별로 그룹화됩니다. 기록된 단계에 있는 리터럴 `$('…')`는 getter가 됩니다. `$$`, 우연히 `$('…')`를 포함하는 문자열, 그리고 동적 `$(selector)`는 그대로 유지됩니다.
 
@@ -27,7 +27,7 @@ npx wdio session export --page-objects --out test/specs/cart.e2e.ts
 
 `exec` 단계 맨 위에 있는 `import`는 테스트 함수 외부인 spec의 맨 위로 끌어올려집니다.
 
-## 헬퍼
+## 헬퍼 {#helpers}
 
 단계가 `exec`에 넣기에 너무 길 경우 `.wdio/helpers/` 아래에 파일을 추가하세요. 각 파일은 browser를 받아 `addCommand`로 명령을 등록하는 함수를 default export합니다. 상대 import는 해당 파일을 기준으로 유지됩니다. 패키지 이름만 사용한 import는 프로젝트에서 확인됩니다.
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 헬퍼는 세션이 열릴 때 로드되며, `npx wdio session helpers --reload`로 다시 로드할 수 있습니다. `.wdio/helpers`가 아직 존재하지 않으면 세션이 해당 디렉터리를 감시합니다. 헬퍼는 내보낸 테스트에서 사용자 정의 명령이 됩니다.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [코드 실행](/docs/session/exec) — `export`가 기록하는 단계
 - [명령](/docs/session-commands) — `export`, `history` 및 `helpers` 플래그

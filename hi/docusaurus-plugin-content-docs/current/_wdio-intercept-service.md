@@ -19,21 +19,21 @@ import TabItem from '@theme/TabItem';
 
 हालांकि एक बात ध्यान देने योग्य है: आप उन HTTP कॉल्स को इंटरसेप्ट नहीं कर सकते जो पेज लोड होने पर शुरू होते हैं (जैसे अधिकांश SPA में), क्योंकि इसके लिए कुछ सेटअप कार्य करना आवश्यक है जो केवल पेज लोड होने के बाद ही किया जा सकता है (selenium में सीमाओं के कारण)। **इसका मतलब है कि आप केवल उन अनुरोधों को कैप्चर कर सकते हैं जो परीक्षण के अंदर शुरू किए गए थे।** अगर आप इससे ठीक हैं, तो यह प्लगइन आपके लिए हो सकता है, इसलिए पढ़ते रहें।
 
-## आवश्यकताएँ
+## आवश्यकताएँ {#prerequisites}
 
 * webdriver.io **v5.x** या उससे नया।
 
 **ध्यान दें! अगर आप अभी भी webdriver.io v4 का उपयोग कर रहे हैं, तो कृपया इस प्लगइन की v2.x शाखा का उपयोग करें!**
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 ```shell
 npm install wdio-intercept-service -D
 ```
 
-## उपयोग
+## उपयोग {#usage}
 
-### WebDriver CLI के साथ उपयोग
+### WebDriver CLI के साथ उपयोग {#usage-with-webdriver-cli}
 
 यह आपके `wdio.conf.js` में wdio-intercept-service को जोड़ने के रूप में आसान होना चाहिए:
 
@@ -47,7 +47,7 @@ exports.config = {
 
 और आप सेट हो गए हैं।
 
-### WebDriver Standalone के साथ उपयोग
+### WebDriver Standalone के साथ उपयोग {#usage-with-webdriver-standalone}
 
 WebdriverIO Standalone का उपयोग करते समय, `before` और `beforeTest` / `beforeScenario` फंक्शन को मैन्युअल रूप से कॉल करने की आवश्यकता होती है।
 
@@ -86,7 +86,7 @@ describe('', async () => {
 
 एक बार इनीशियलाइज़ होने के बाद, कुछ संबंधित फंक्शन आपकी ब्राउज़र कमांड चेन में जोड़े जाते हैं (देखें [API](#api))।
 
-## क्विकस्टार्ट
+## क्विकस्टार्ट {#quickstart}
 
 उपयोग का उदाहरण:
 
@@ -114,36 +114,36 @@ assert.equal(request.method, 'GET');
 assert.equal(request.response.headers['content-length'], '42');
 ```
 
-## समर्थित ब्राउज़र
+## समर्थित ब्राउज़र {#supported-browsers}
 
 यह सभी ब्राउज़रों के कुछ नए संस्करणों के साथ काम करना चाहिए। यदि यह आपके साथ काम नहीं करता है तो कृपया एक मुद्दा रिपोर्ट करें।
 
-## API
+## API {#api}
 
 पूर्ण सिंटैक्स के लिए TypeScript डिक्लेरेशन फाइल देखें जो WebdriverIO ब्राउज़र ऑब्जेक्ट में जोड़े गए कस्टम कमांड्स के लिए है। सामान्य तौर पर, कोई भी विधि जो पैरामीटर के रूप में "options" ऑब्जेक्ट लेती है, उसे डिफ़ॉल्ट व्यवहार प्राप्त करने के लिए उस पैरामीटर के बिना कॉल किया जा सकता है। इन "वैकल्पिक विकल्प" ऑब्जेक्ट्स के बाद `?: = {}` होता है और प्रत्येक विधि के लिए अनुमानित डिफ़ॉल्ट मान का वर्णन किया गया है।
 
-### विकल्प विवरण
+### विकल्प विवरण {#option-descriptions}
 
 यह लाइब्रेरी कमांड जारी करते समय थोड़ी सी कॉन्फ़िगरेशन प्रदान करती है। कई विधियों द्वारा उपयोग किए जाने वाले कॉन्फ़िगरेशन विकल्पों का यहां वर्णन किया गया है (प्रत्येक विधि परिभाषा देखें ताकि विशिष्ट समर्थन निर्धारित किया जा सके)।
 
 * `orderBy` (`'START' | 'END'`): यह विकल्प इंटरसेप्टर द्वारा कैप्चर किए गए अनुरोधों के क्रम को नियंत्रित करता है, जब आपके परीक्षण को वापस किया जाता है। इस लाइब्रेरी के मौजूदा संस्करणों के साथ बैकवर्ड कंपैटिबिलिटी के लिए, डिफ़ॉल्ट क्रम `'END'` है, जो उस समय से मेल खाता है जब अनुरोध पूरा किया गया था। यदि आप `orderBy` विकल्प को `'START'` पर सेट करते हैं, तो अनुरोधों को उस समय के अनुसार क्रमबद्ध किया जाएगा जब वे शुरू किए गए थे।
 * `includePending` (`boolean`): यह विकल्प नियंत्रित करता है कि क्या अभी तक पूरा नहीं हुए अनुरोधों को वापस किया जाएगा। इस लाइब्रेरी के मौजूदा संस्करणों के साथ बैकवर्ड कंपैटिबिलिटी के लिए, डिफ़ॉल्ट मान `false` है, और केवल पूर्ण अनुरोधों को वापस किया जाएगा।
 
-### browser.setupInterceptor()
+### browser.setupInterceptor() {#browsersetupinterceptor}
 
 ब्राउज़र में ajax कॉल्स को कैप्चर करता है। बाद में अनुरोधों का आकलन करने के लिए आपको हमेशा सेटअप फंक्शन को कॉल करना होगा।
 
-### browser.disableInterceptor()
+### browser.disableInterceptor() {#browserdisableinterceptor}
 
 ब्राउज़र में ajax कॉल्स के आगे कैप्चर को रोकता है। सभी कैप्चर किए गए अनुरोध की जानकारी हटा दी जाती है। अधिकांश उपयोगकर्ताओं को इंटरसेप्टर को अक्षम करने की आवश्यकता नहीं होगी, लेकिन यदि कोई परीक्षण विशेष रूप से लंबे समय तक चलता है या सत्र स्टोरेज क्षमता से अधिक हो जाता है, तो इंटरसेप्टर को अक्षम करना सहायक हो सकता है।
 
-### `browser.excludeUrls(urlRegexes: (string | RegExp)[])`
+### `browser.excludeUrls(urlRegexes: (string | RegExp)[])` {#browserexcludeurlsurlregexes-string--regexp}
 
 कुछ URL से अनुरोधों को रिकॉर्ड किए जाने से बाहर रखता है। यह स्ट्रिंग्स या रेगुलर एक्सप्रेशन्स की एक सरणी लेता है। स्टोरेज में लिखने से पहले,
 अनुरोध के URL को प्रत्येक स्ट्रिंग या रेगेक्स के खिलाफ जांचता है। यदि ऐसा होता है, तो अनुरोध को स्टोरेज में नहीं लिखा जाता है। disableInterceptor की तरह, यह 
 सत्र स्टोरेज क्षमता से अधिक होने की समस्याओं के साथ चलने पर सहायक हो सकता है।
 
-### browser.expectRequest(method: string, url: string, statusCode: number)
+### browser.expectRequest(method: string, url: string, statusCode: number) {#browserexpectrequestmethod-string-url-string-statuscode-number}
 
 परीक्षण के दौरान शुरू होने वाले ajax अनुरोधों के बारे में अपेक्षाएँ बनाएँ। चेन (और करना चाहिए) किया जा सकता है। अपेक्षाओं का क्रम किए जा रहे अनुरोधों के क्रम से मेल खाना चाहिए।
 
@@ -151,15 +151,15 @@ assert.equal(request.response.headers['content-length'], '42');
 * `url` (`String`|`RegExp`): सटीक URL जो अनुरोध में स्ट्रिंग के रूप में या RegExp के रूप में मिलान करने के लिए कॉल किया जाता है
 * `statusCode` (`Number`): प्रतिक्रिया का अपेक्षित स्टेटस कोड
 
-### browser.getExpectations()
+### browser.getExpectations() {#browsergetexpectations}
 
 हेल्पर मेथड। उस बिंदु तक आपके द्वारा की गई सभी अपेक्षाओं को वापस करता है
 
-### browser.resetExpectations()
+### browser.resetExpectations() {#browserresetexpectations}
 
 हेल्पर मेथड। उस बिंदु तक आपके द्वारा की गई सभी अपेक्षाओं को रीसेट करता है
 
-### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertRequests({ orderBy?: 'START' | 'END' }?: = {})` {#browserassertrequests-orderby-start--end---}
 
 जब सभी अपेक्षित ajax अनुरोध समाप्त हो जाते हैं तो इस विधि को कॉल करें। यह अपेक्षाओं की तुलना वास्तविक किए गए अनुरोधों से करता है और निम्नलिखित का दावा करता है:
 
@@ -168,11 +168,11 @@ assert.equal(request.response.headers['content-length'], '42');
 - विधि, URL और स्टेटस कोड प्रत्येक अनुरोध के लिए मेल खाना चाहिए
 - विकल्प ऑब्जेक्ट डिफॉल्ट रूप से `{ orderBy: 'END' }` होता है, अर्थात जब अनुरोध पूरे हो गए थे, v4.1.10 और पहले के व्यवहार के साथ संगत होने के लिए। जब `orderBy` विकल्प `'START'` पर सेट किया जाता है, तो अनुरोधों को उस समय के अनुसार क्रमबद्ध किया जाएगा जब वे पृष्ठ द्वारा शुरू किए गए थे।
 
-### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.assertExpectedRequestsOnly({ inOrder?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browserassertexpectedrequestsonly-inorder-boolean-orderby-start--end---}
 
 `browser.assertRequests` के समान, लेकिन केवल उन अनुरोधों को मान्य करता है जिन्हें आप अपने `expectRequest` निर्देशों में निर्दिष्ट करते हैं, उसके आसपास हो सकने वाले सभी नेटवर्क अनुरोधों को मैप करने की आवश्यकता के बिना। यदि `inOrder` विकल्प `true` (डिफॉल्ट) है, तो अनुरोधों को उसी क्रम में पाया जाने की उम्मीद की जाती है जैसे वे `expectRequest` के साथ सेटअप किए गए थे।
 
-### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequest(index: number, { includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequestindex-number--includepending-boolean-orderby-start--end---}
 
 किसी विशिष्ट अनुरोध के बारे में अधिक परिष्कृत दावे करने के लिए आप किसी विशिष्ट अनुरोध के लिए विवरण प्राप्त कर सकते हैं। आपको उस अनुरोध का 0-आधारित इंडेक्स प्रदान करना होगा जिसे आप एक्सेस करना चाहते हैं, उस क्रम में जिसमें अनुरोध पूरे किए गए थे (डिफॉल्ट), या शुरू किए गए थे (विकल्प `orderBy: 'START'` पास करके)।
 
@@ -203,19 +203,19 @@ assert.equal(request.response.headers['content-length'], '42');
 
 **`fetch` API के लिए, हम केवल स्ट्रिंग और JSON डेटा का समर्थन करते हैं!**
 
-### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})`
+### `browser.getRequests({ includePending?: boolean, orderBy?: 'START' | 'END' }?: = {})` {#browsergetrequests-includepending-boolean-orderby-start--end---}
 
 सभी कैप्चर किए गए अनुरोधों को एक सरणी के रूप में प्राप्त करें, `getRequest` के समान वैकल्पिक विकल्पों का समर्थन करता है।
 
 **रिटर्न** `request` ऑब्जेक्ट्स की सरणी।
 
-### browser.hasPendingRequests()
+### browser.hasPendingRequests() {#browserhaspendingrequests}
 
 एक उपयोगिता विधि जो जांचती है कि क्या कोई HTTP अनुरोध अभी भी लंबित हैं। परीक्षणों द्वारा यह सुनिश्चित करने के लिए उपयोग किया जा सकता है कि सभी अनुरोध उचित समय के भीतर पूरे हो गए हैं, या यह सत्यापित करने के लिए कि `getRequests()` या `assertRequests()` के लिए कॉल में सभी वांछित HTTP अनुरोध शामिल होंगे।
 
 **रिटर्न** बूलियन
 
-## TypeScript समर्थन
+## TypeScript समर्थन {#typescript-support}
 
 यह प्लगइन अपने TS टाइप्स प्रदान करता है। बस अपने tsconfig को टाइप एक्सटेंशन की ओर इंगित करें जैसा कि [यहां](https://webdriver.io/docs/typescript.html#framework-types) उल्लेख किया गया है:
 
@@ -226,7 +226,7 @@ assert.equal(request.response.headers['content-length'], '42');
 },
 ```
 
-## परीक्षण चलाना
+## परीक्षण चलाना {#running-the-tests}
 
 परीक्षणों को स्थानीय रूप से चलाने के लिए Chrome और Firefox के हालिया संस्करण की आवश्यकता है। आपको अपने सिस्टम पर इंस्टॉल किए गए संस्करण से मेल खाने के लिए `chromedriver` और `geckodriver` निर्भरताओं को अपडेट करने की आवश्यकता हो सकती है।
 
@@ -234,11 +234,11 @@ assert.equal(request.response.headers['content-length'], '42');
 npm test
 ```
 
-## योगदान
+## योगदान {#contributing}
 
 मैं हर योगदान के लिए खुश हूं। बस एक मुद्दा खोलें या सीधे एक PR फाइल करें।  
 कृपया ध्यान दें कि यह इंटरसेप्टर लाइब्रेरी इंटरनेट एक्सप्लोरर जैसे लीगेसी ब्राउज़र के साथ काम करने के लिए लिखी गई है। इस प्रकार, `lib/interceptor.js` में उपयोग किया गया कोई भी कोड कम से कम इंटरनेट एक्सप्लोरर के जावास्क्रिप्ट रनटाइम द्वारा पार्स किया जा सकता होना चाहिए।
 
-## लाइसेंस
+## लाइसेंस {#license}
 
 MIT

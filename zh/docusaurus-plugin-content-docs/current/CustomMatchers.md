@@ -18,7 +18,7 @@ WebdriverIO 使用 Jest 风格的 [`expect`](https://webdriver.io/docs/api/expec
 
 :::
 
-## 自定义浏览器匹配器
+## 自定义浏览器匹配器 {#custom-browser-matchers}
 
 要注册自定义浏览器匹配器，请直接在 spec 文件中，或者作为 `wdio.conf.js` 中例如 `before` 钩子的一部分，在 `expect` 对象上调用 `extend`：
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## 自定义元素匹配器
+## 自定义元素匹配器 {#custom-element-matchers}
 
 与自定义浏览器匹配器类似，元素匹配器并无不同。以下是一个创建自定义匹配器来断言元素 aria-label 的示例：
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## TypeScript 支持
+## TypeScript 支持 {#typescript-support}
 
 如果你使用的是 TypeScript，则还需要额外一步来确保自定义匹配器的类型安全。通过使用自定义匹配器扩展 `Matcher` 接口，所有类型问题都会消失：
 

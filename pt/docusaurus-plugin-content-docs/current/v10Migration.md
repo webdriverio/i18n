@@ -8,7 +8,7 @@ Este guia reúne as mudanças incompatíveis do WebdriverIO `v10` e o que você 
 
 Ao contrário das versões principais anteriores, a maioria dessas mudanças não pode ser aplicada pelo [codemod](https://github.com/webdriverio/codemod) do WebdriverIO, porque elas dependem do que seus testes realmente significam. As [assinaturas de comandos legadas](#legacy-command-signatures) abaixo são substituições mecânicas. Cada uma das outras seções descreve como encontrar os pontos afetados na sua suíte.
 
-## Migrar com um agente de programação
+## Migrar com um agente de programação {#migrate-with-a-coding-agent}
 
 Dê ao seu agente a skill de migração para a v10 e peça que ele migre a suíte para o WebdriverIO v10, seguindo esta página. A skill é o procedimento: o que procurar, qual codemod executar e quando parar. Esta página é a fonte da verdade para cada mudança incompatível.
 
@@ -22,17 +22,17 @@ npx skills add webdriverio/webdriverio --skill wdio-v10-migration
 
 Seletores estritos e listas `specs` / `exclude` sem prefixo nas capabilities só aparecem quando a suíte é executada. A skill não consegue decidir esses casos apenas a partir do código-fonte.
 
-## Node.js
+## Node.js {#nodejs}
 
 O WebdriverIO v10 requer Node.js 22.23.4, 24.22.1 ou 26.12.1, ou uma versão posterior dessas linhas. Essas são as primeiras versões com o [armazenamento de CAs atualizado](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) para o comprometimento da CA intermediária eMudhra. O Node.js 18 e 20 não são mais suportados, e o Node.js 23 e 25 não são suportados. A CI cobre Node.js 22, 24 e 26.
 
-## Testes de componentes
+## Testes de componentes {#component-tests}
 
 O browser runner continua rodando no Chrome 90, Edge 90, Firefox 90 e Safari 14.1 ou mais recentes. Veja [Suporte a navegadores](/docs/component-testing#browser-support).
 
 O código passado para `browser.execute` permanece em ES2021, para que possa rodar em navegadores mais antigos sob teste. Esse mínimo não mudou.
 
-## Mocha
+## Mocha {#mocha}
 
 `@wdio/mocha-framework` e `@wdio/browser-runner` dependem do [Mocha 12](https://mochajs.org/blog/mocha-12-stable/). O Mocha 12 precisa de Node.js `^20.19.0 || >=22.12.0`, o que é coberto pelo mínimo da v10 de Node.js 22.23.4.
 
@@ -59,7 +59,7 @@ Mudanças do Mocha 12 que podem vazar por meio de `mochaOpts`:
 
 O Mocha 12 é ESM-first (`"type": "module"`). O `require('mocha')` programático continua funcionando no Node 22 via `require(esm)`. A CLI do Mocha no WDIO (`wdio run … --mochaOpts.*`) não mudou; a própria CLI do Mocha agora usa `util.parseArgs` em vez de yargs.
 
-## Cucumber
+## Cucumber {#cucumber}
 
 `@wdio/cucumber-framework` depende do [`@cucumber/cucumber` 13](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300).
 
@@ -76,23 +76,23 @@ O Cucumber 13 não exporta mais `Cli`. Execuções programáticas passam por `ru
 
 Outras mudanças incompatíveis do Cucumber 13 (caminhos ambíguos de formatadores, workers paralelos, `BeforeAll` / `AfterAll`) estão descritas no [guia de atualização do Cucumber](https://github.com/cucumber/cucumber-js/blob/main/UPGRADING.md#1300).
 
-### `strict` e perfis
+### `strict` e perfis {#strict-and-profiles}
 
 `cucumberOpts.strict` tem como padrão `true`, como no Cucumber: um passo pendente faz a execução falhar, e os reporters ainda mostram o passo como pendente. Defina `strict: false` para manter o comportamento da v9.
 
 Os valores em um perfil ou arquivo de configuração do Cucumber são usados: o arquivo em `cucumberOpts.file` ou, sem ele, o arquivo padrão do Cucumber na pasta de trabalho (`cucumber.js`, `.cjs`, `.mjs`, `.json`, `.yaml` ou `.yml`). Um valor em `cucumberOpts` prevalece sobre o perfil; antes, os padrões do WebdriverIO (por exemplo `retry: 0`) também prevaleciam, então um perfil só podia definir algumas opções. As listas `require` e `import` do perfil também são carregadas, junto com as de `cucumberOpts`. Os valores `paths`, `requireModule` e `loader` do perfil não são usados, e o worker registra um aviso: use `specs` e `cucumberOpts.requireModule` (o WebdriverIO tem seu próprio loader de TypeScript). Uma pasta no `require` ou `import` do perfil também não é carregada, com um aviso: use um glob como `features/support/**/*.js`. Remova um arquivo de configuração do Cucumber que você não usa, ou defina `cucumberOpts.file: false`.
 
-### Hooks `BeforeAll` e `AfterAll`
+### Hooks `BeforeAll` e `AfterAll` {#beforeall-and-afterall-hooks}
 
 Um `BeforeAll` / `AfterAll` do Cucumber agora é reportado como um hook da feature, com sucesso ou falha (antes, um com falha não aparecia em nenhum relatório). Os comandos do navegador e os logs de console do seu corpo pertencem ao hook: os de um `AfterAll` ficavam antes no último passo do último cenário. O Allure mostra cada um como um fixture da feature (defina `disableMochaHooks: true` para ocultar os que passaram), e o `@wdio/json-reporter` o lista nos `hooks` da feature. Os próprios hooks `beforeFeature` / `afterFeature` do WebdriverIO não são reportados.
 
-### uid da feature
+### uid da feature {#feature-uid}
 
 O uid de uma feature do Cucumber é o caminho do arquivo da feature a partir de `rootDir`, não o nome do arquivo: `features/admin/login.feature:1:1` em vez de `login.feature:1:1`. Dois arquivos de feature com o mesmo nome em pastas diferentes não compartilham mais um uid. O `parent` e o `fullTitle` de um cenário usam esse uid. `%`, `:` e `#` no caminho são codificados como `%25`, `%3A` e `%23`, então `uid.split(':')[1]` continua sendo a linha e um `#` apenas inicia um número de parte. Em specs agrupadas com ordem aleatória, uma feature que começa novamente tem o uid de suíte `<uid>#2`.
 
 Com `scenarioLevelReporter: true`, o `historyId` do Allure vem de `fullTitle`, então o histórico do Allure de cada cenário recomeça com essa mudança. Ele também recomeça quando o `rootDir` ou o caminho do arquivo da feature muda. Para manter um único histórico para arquivos de configuração em pastas diferentes, defina o mesmo `rootDir` em cada um deles.
 
-## Jasmine
+## Jasmine {#jasmine}
 
 `@wdio/jasmine-framework` depende do [Jasmine 6](https://jasmine.github.io/upgrade-guides/6.0). O Jasmine 6 é testado no Node.js 20, 22 e 24. O mínimo da v10 de Node.js 22.23.4 já cobre essa faixa.
 
@@ -175,7 +175,7 @@ Os tipos seguem as mesmas regras. `@wdio/jasmine-framework` agora tipa o `expect
 
 `expect.oneOf()` e `expect.multiRemote()` agora também funcionam em specs do Jasmine. Antes, eles não estavam no `expect` do Jasmine em tempo de execução.
 
-## expect-webdriverio 8
+## expect-webdriverio 8 {#expect-webdriverio-8}
 
 `@wdio/globals`, `@wdio/runner` e `@wdio/browser-runner` requerem `expect-webdriverio` 8 como peer dependency. Na v9, era `expect-webdriverio` 5, 6 ou 7. Se o seu `package.json` lista `expect-webdriverio`, atualize-o para a versão 8 na mesma mudança que os pacotes `@wdio/*`.
 
@@ -196,7 +196,7 @@ Em um navegador multi-remote, uma asserção verifica todas as instâncias, e `e
 
 `autoAssertOnTestEnd: false` agora tem efeito. A v9 o ignorava, então falhas de soft assertion sempre faziam o teste falhar. Se você o define, chame `expect.assertSoftFailures()` nos seus testes, ou remova a opção: caso contrário, uma falha de soft assertion não faz mais o teste falhar.
 
-## Pacotes de drivers
+## Pacotes de drivers {#driver-packages}
 
 O WebdriverIO v10 inicia o Firefox, o Edge e o Safari com `geckodriver` 8, `edgedriver` 8 e `safaridriver` 3. Na v9, ele usava `geckodriver` e `edgedriver` 6 ou 7, e `safaridriver` 1 ou 2. O WebdriverIO os instala, então você não precisa listá-los. Se o seu `package.json` lista algum deles, atualize-o na mesma mudança que os pacotes `@wdio/*`.
 
@@ -208,17 +208,17 @@ As [notas de atualização dos drivers](https://github.com/webdriverio/driver#up
 - O `geckodriver` não lê mais `GECKODRIVER_FILEPATH`. Use `GECKODRIVER_PATH`.
 - `wdio:edgedriverOptions` e `wdio:safaridriverOptions` aceitam `spawnOpts`, assim como `wdio:chromedriverOptions`.
 
-## Downloads de navegadores
+## Downloads de navegadores {#browser-downloads}
 
 Na v9, o WebdriverIO extraía ele mesmo os arquivos zip do Chrome, Chromium e Chromedriver. Na v10 ele usa o comando de sistema `unzip` no Linux e no macOS (`tar.exe` ou PowerShell no Windows). Imagens Docker enxutas, como `node:24-slim`, não o possuem: instale-o, veja [Docker](/docs/docker#images-where-webdriverio-downloads-the-browser).
 
 Na v9, os downloads do Chrome, Chromium, Firefox e Chromedriver usavam `HTTPS_PROXY` e `HTTP_PROXY`. Na v10 eles os usam apenas quando `proxy-agent` está instalado no seu projeto, ou quando o Node.js é executado com `NODE_USE_ENV_PROXY=1`. O WebdriverIO registra um aviso quando uma variável de proxy está definida, mas o download a ignoraria. Veja [Proxy para downloads de navegadores e drivers](/docs/proxy#proxy-for-browser-and-driver-downloads).
 
-## Proxy com `setGlobalDispatcher`
+## Proxy com `setGlobalDispatcher` {#proxy-with-setglobaldispatcher}
 
 O WebdriverIO v10 usa `undici` 8. Na v9, usava `undici` 6. Se a sua configuração chama `setGlobalDispatcher` do seu próprio `undici`, atualize esse pacote para a versão 8. O WebdriverIO não enxerga um dispatcher definido pelo `undici` 6, ou pelo `undici` 7 anterior ao 7.27: suas requisições então ignoram esse proxy, sem erro.
 
-## Perfil do Chrome no Windows
+## Perfil do Chrome no Windows {#chrome-profile-on-windows}
 
 Na v9, um worker do testrunner no Windows dava ao Chrome a pasta de perfil `wdio-chrome-<worker id>-<time>` em `outputDir` (ou na pasta temporária) quando suas capabilities não definiam `--user-data-dir`. A pasta permanecia no disco após a execução, e duas sessões de um mesmo worker, por exemplo as instâncias de um worker multi-remote, podiam receber a mesma pasta.
 
@@ -248,7 +248,7 @@ Essas pastas permanecem no disco após a execução: exclua-as quando não preci
 
 Em uma configuração multi-remote, `capabilities` tem uma entrada para cada instância: faça o mesmo para cada `capabilities[name].capabilities`. Com capabilities W3C, use `capabilities.alwaysMatch`.
 
-## Global multi-remote
+## Global multi-remote {#multi-remote-global}
 
 O global em minúsculas `multiremotebrowser` foi removido, do `@wdio/globals` e também dos globais do `eslint-plugin-wdio`. Use `multiRemoteBrowser`.
 
@@ -257,7 +257,7 @@ O global em minúsculas `multiremotebrowser` foi removido, do `@wdio/globals` e 
 + import { multiRemoteBrowser } from '@wdio/globals'
 ```
 
-## Capabilities
+## Capabilities {#capabilities}
 
 `specs` e `exclude` nas capabilities não são mais lidos. Use `wdio:specs` e `wdio:exclude`.
 
@@ -275,11 +275,11 @@ As chaves de configuração de nível superior continuam sendo `specs` e `exclud
 
 Os aliases `tunnelIdentifier` e `parentTunnel` foram removidos dos tipos de opções do Sauce Labs. Use `tunnelName` e `tunnelOwner`.
 
-## `--shard`
+## `--shard` {#--shard}
 
 `--shard` começa em 1. Na v9, `--shard 0/4` não executava nenhuma spec e passava, e `--shard 0/1` executava todas as specs. Ambos agora falham com `the "shard.current" value has to be an integer between 1 and "shard.total"`. Uma matriz de CI com índice baseado em 0 deve usar de 1 a 4.
 
-## TypeScript
+## TypeScript {#typescript}
 
 Os tipos `Element`, `MultiRemoteBrowser` e `MultiRemoteElement` exportados por `webdriverio` foram removidos. Use o namespace global `WebdriverIO`.
 
@@ -388,7 +388,7 @@ No hook `afterAssertion`, o tipo de `params.result` agora é `{ pass, message }`
 
 `pass` é `true` quando o valor corresponde ao valor esperado, também com `.not`. Assim, com `.not`, a asserção passa quando `pass` é `false`. O hook não informa se o teste usou `.not`.
 
-## Hooks de comando
+## Hooks de comando {#command-hooks}
 
 Um comando de elemento executa os hooks `beforeCommand` e `afterCommand` uma vez, com os argumentos do comando. Na v9, ele os executava 2 ou 3 vezes, e a primeira chamada recebia `[]` como `args`. Um comando executado dentro de outro (por exemplo `getElementText` em `getText`) ainda tem seu próprio par. Os hooks não são executados para a função de evento `emit`. Um hook que conta comandos ou mede seu tempo vê cada comando uma vez.
 
@@ -396,7 +396,7 @@ Para um comando de elemento, `beforeCommand` é executado antes de o WebdriverIO
 
 Um comando alterado com `overwriteCommand()`, e uma consulta encadeada sobre uma promise (`$('a').$('b')`), ainda podem executar os hooks mais de uma vez.
 
-## Reporters
+## Reporters {#reporters}
 
 O evento `result` do navegador é encaminhado aos reporters como `client:afterCommand`. Esse payload e o tipo `AfterCommandArgs` não têm mais a propriedade `name`. Leia `command` em vez disso. Comandos personalizados já enviavam `command`.
 
@@ -407,25 +407,25 @@ O evento `result` do navegador é encaminhado aos reporters como `client:afterCo
   }
 ```
 
-### Reporters personalizados com Cucumber
+### Reporters personalizados com Cucumber {#custom-reporters-with-cucumber}
 
 Em uma execução sequencial, o Cucumber agora envia `test:end` após cada passo (ou cada cenário com `scenarioLevelReporter`), então `onTestEnd` é executado como no Mocha e no Jasmine. Uma tentativa de cenário que o Cucumber executa novamente com `scenarioLevelReporter` termina com `onTestRetry` e não recebe `onTestEnd`. Finalize seu trabalho para um teste em `onTestEnd` e, para essa tentativa, em `onTestRetry`. Um reporter que faz esse trabalho em `onTestPass` ou `onTestFail` além de em `onTestEnd`, porque o Cucumber não enviava `onTestEnd`, agora o faz 2 vezes.
 
 O passo que falha em uma tentativa que o Cucumber executa novamente agora chama `onTestRetry`, não `onTestFail`. O WebdriverIO remove essa tentativa de `this.counts` antes de chamar `onSuiteRetry`. Veja [Reporter personalizado](/docs/customreporter).
 
-### Allure
+### Allure {#allure}
 
 `addEnvironment(name, value)` no `@wdio/allure-reporter` foi removido. Ele não tinha efeito. Defina as linhas de ambiente com [`reportedEnvironmentVars`](/docs/allure-reporter) nas opções do reporter Allure.
 
-### Reporter JSON
+### Reporter JSON {#json-reporter}
 
 `state.failed` conta apenas a última tentativa de um teste com nova tentativa. Na v9, contava cada tentativa com falha. Com `retries` do Mocha, `retry` do Cucumber com `scenarioLevelReporter` e `retry` do Vitest, as tentativas anteriores permanecem em `suites[].tests` com `state: 'failed'` e `retried: true`: ignore-as quando seu script contar testes. Com `retry` do Cucumber no nível de passo, as tentativas anteriores não estão no arquivo. Com o Vitest, um hook de uma tentativa repetida, e um hook cujo erro é a falha do seu teste, não contam em `state.failed`.
 
-### Reporter JUnit
+### Reporter JUnit {#junit-reporter}
 
 Em uma execução multi-remote, o `classname` de um caso de teste e a propriedade `capabilities` nomeiam cada instância e seu navegador, por exemplo `chromeA-chrome_155_0_8059_85_mac+chromeB-chrome_155_0_8059_85_mac.a_test_case`. Na v9, essa parte era vazia (`.a_test_case`). Atualize os filtros sobre esses valores. O histórico desses testes na sua ferramenta de CI recomeça uma vez.
 
-### Reporter Cucumber JSON
+### Reporter Cucumber JSON {#cucumber-json-reporter}
 
 `wdio-cucumberjs-json-reporter` foi movido para o repositório do WebdriverIO como [`@wdio/cucumberjs-json-reporter`](/docs/cucumberjs-json-reporter). O pacote da comunidade é apenas para a v9: ele instala `@wdio/reporter` 9 e `@wdio/logger` 9.
 
@@ -460,7 +460,7 @@ As opções são as mesmas. Os arquivos JSON seguem o formato Cucumber JSON mais
 
 Estes estavam ausentes ou errados antes: passos `*`, a palavra-chave dos passos `But`, anexos do hook `before` do WebdriverIO, um objeto anexado como `text/plain` (é texto JSON, não `[object Object]`) e uma string JSON anexada como `application/json` (ela permanece como está, não é codificada uma segunda vez). As palavras-chave dos passos seguem o cabeçalho `# language:` do arquivo da feature, depois `cucumberOpts.language` (a opção `language` do reporter apenas quando `cucumberOpts.language` não está definida). Com `cucumberOpts.scenarioLevelReporter: true`, o reporter não grava nenhum arquivo e registra um aviso: o formato precisa dos passos.
 
-### Reporter de vídeo
+### Reporter de vídeo {#video-reporter}
 
 `wdio-video-reporter` foi movido para o repositório do WebdriverIO como [`@wdio/video-reporter`](/docs/video-reporter). O pacote da comunidade é apenas para a v9: ele instala `@wdio/reporter` 9 e `@wdio/logger` 9.
 
@@ -488,7 +488,7 @@ winget install --id Gyan.FFmpeg -e                          # Windows
 - `videoFormat` aceita `webm` (o padrão) e `mp4`. Antes, `videoFormat: 'default'` gerava vídeos mp4; agora registra um aviso e gera vídeos webm. Use `videoFormat: 'mp4'`.
 - Com o reporter Allure, um teste sem vídeo não recebe mais um anexo de vídeo vazio.
 
-### Reporter HTML
+### Reporter HTML {#html-reporter}
 
 `wdio-html-nice-reporter` foi movido para o repositório do WebdriverIO como [`@wdio/html-reporter`](/docs/html-reporter). O pacote antigo é apenas para a v9.
 
@@ -517,7 +517,7 @@ As opções são as mesmas. Altere também estes pontos:
 - O script `makeReport.js` termina com código de saída 1 quando não gera um relatório completo, então um passo de CI agora pode falhar. Antes, ele sempre terminava com 0. Agora ele usa seu argumento de pasta, recebe o título do relatório como terceiro argumento e não abre nenhum navegador quando `CI` está definida.
 - Os arquivos JSON não têm credenciais. `info` mantém apenas os campos que o relatório usa, e `info.capabilities` mantém apenas os nomes do navegador, plataforma e dispositivo. As suítes não têm `hooksAndTests`, e `info.retry` é a tentativa do arquivo de spec. Verifique os scripts que leem esses arquivos.
 
-## `$` é estrito
+## `$` é estrito {#-is-strict}
 
 `$` agora representa __exatamente um__ elemento. Se o seletor resolver para mais de um elemento, o comando lança um `StrictSelectorError` em vez de usar silenciosamente a primeira correspondência:
 
@@ -536,14 +536,14 @@ Isso corresponde aos [locators do Playwright](https://playwright.dev/docs/locato
 
 A regra se aplica a cada etapa de uma cadeia (`$('form').$('input')`) e a todo tipo de seletor que `$` aceita — seletores de string (incluindo os que atravessam o shadow DOM), funções JS, seletores mobile e referências a estratégias personalizadas.
 
-### O que não mudou
+### O que não mudou {#what-did-not-change}
 
 - `$$` ainda retorna zero ou muitos elementos.
 - Os comandos auxiliares dedicados `custom$`, `shadow$` e `react$` não são estritos — eles ainda retornam sua primeira correspondência, assim como seus equivalentes `$$`.
 - Um seletor que não corresponde a nada ainda retorna um elemento resolvido de forma lazy, então `waitForExist` e a [espera automática](/docs/autowait) se comportam como antes.
 - Passar uma referência de elemento, por exemplo `$(await browser.getActiveElement())`, sempre se refere a um único nó e nunca é verificado.
 
-### Como auditar sua suíte
+### Como auditar sua suíte {#how-to-audit-your-suite}
 
 Não há codemod para isso: só você pode dizer se uma segunda correspondência é um bug ou intencional. Duas abordagens práticas:
 
@@ -562,7 +562,7 @@ await $('button[type="submit"]').click()
 await $$('button')[0].click()
 ```
 
-### Desativando
+### Desativando {#opting-out}
 
 Para uma única consulta:
 
@@ -587,7 +587,7 @@ Internamente, um `$` estrito emite uma requisição `findElements` em vez de `fi
 
 :::
 
-## Seletores de texto de link
+## Seletores de texto de link {#link-text-selectors}
 
 Em uma sessão WebDriver BiDi, `=text` e `*=text` agora correspondem apenas a links, como no WebDriver Classic. Na v9, em uma sessão BiDi, eles também correspondiam a outros elementos, por exemplo um `<button>` com esse texto. Esse seletor agora não encontra nenhum elemento. Para outro elemento, nomeie sua tag ou use seu nome acessível:
 
@@ -601,7 +601,7 @@ Em uma sessão WebDriver BiDi, `=text` e `*=text` agora correspondem apenas a li
 
 `aria/Save` também funciona. Veja [Seletores](/docs/selectors).
 
-## Listas de elementos antes do `await`
+## Listas de elementos antes do `await` {#element-lists-before-await}
 
 Desde a v10, `$$()` retorna um [`ElementArray`](/docs/api/browser/$$): um array real que você pode aguardar com `await`. Na v9, um `$$()` que você não aguardava era uma promise.
 
@@ -641,7 +641,7 @@ Código que aguarda um valor apenas quando ele é uma `Promise`, ou que lê `len
 + if (await $$('button').length > 0) {
 ```
 
-## Assinaturas de comandos legadas
+## Assinaturas de comandos legadas {#legacy-command-signatures}
 
 A v9 ainda aceitava formas posicionais mais antigas e emitia avisos. A v10 aceita apenas o objeto de opções.
 
@@ -656,7 +656,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v10 ./e2e/
 
 Use `--parser=tsx` para arquivos TypeScript.
 
-### `addCommand` e `overwriteCommand`
+### `addCommand` e `overwriteCommand` {#addcommand-and-overwritecommand}
 
 ```diff
 - browser.addCommand('myFn', fn, true)
@@ -674,7 +674,7 @@ Passing a boolean as the third argument to `addCommand` was removed in Webdriver
 
 `proto` e `instances` pertencem a esse mesmo objeto de opções. Omita o terceiro argumento para anexar um comando ao navegador.
 
-### `getCookies`
+### `getCookies` {#getcookies}
 
 Filtros de string e de array de strings são rejeitados. Passe um [objeto de filtro de cookie](https://w3c.github.io/webdriver-bidi/#type-storage-CookieFilter). Uma chamada filtra um nome; chame novamente para outro nome.
 
@@ -687,7 +687,7 @@ Filtros de string e de array de strings são rejeitados. Passe um [objeto de fil
 
 `getCookies()` sem argumentos ainda retorna todos os cookies visíveis para a página.
 
-### `getHTML`
+### `getHTML` {#gethtml}
 
 ```diff
 - await $('h1').getHTML(false)
@@ -696,7 +696,7 @@ Filtros de string e de array de strings são rejeitados. Passe um [objeto de fil
 
 `getHTML()` sem argumentos ainda inclui a própria tag do elemento.
 
-### `newWindow`
+### `newWindow` {#newwindow}
 
 `windowName` e `windowFeatures` foram removidos. Eles só se aplicavam ao WebDriver Classic. O comando ainda aceita `type`:
 
@@ -725,7 +725,7 @@ Em TypeScript, o tipo do resultado é `WebdriverIO.BrowsingContext | { handle, t
 
 O navegador permanece na primeira aba. Remova uma chamada `switchWindow()` que voltava para ela: `switchWindow` lança um erro em uma sessão BiDi. Veja [`switchToFrame`](#switchtoframe) para o modelo de browsing context.
 
-### `startActivity`
+### `startActivity` {#startactivity}
 
 Apenas o objeto de opções é aceito. `appWaitPackage`, `appWaitActivity` e `optionalIntentArguments` foram removidos. Eles só se aplicavam ao endpoint HTTP do Appium que foi removido. `mobile: startActivity` não os aceita, e passá-los lança um erro.
 
@@ -744,7 +744,7 @@ Apenas o objeto de opções é aceito. `appWaitPackage`, `appWaitActivity` e `op
 + })
 ```
 
-## Comandos removidos
+## Comandos removidos {#removed-commands}
 
 `browser.throttle` e os comandos obsoletos `touchAction` foram removidos.
 
@@ -764,7 +764,7 @@ await browser.action('pointer', { parameters: { pointerType: 'touch' } })
     .perform()
 ```
 
-## `setValue` em inputs de data, hora, intervalo e cor
+## `setValue` em inputs de data, hora, intervalo e cor {#setvalue-on-date-time-range-and-color-inputs}
 
 Em um input do tipo `range`, `date`, `datetime-local`, `month`, `week`, `time` ou `color`, `setValue` agora define o valor diretamente e dispara apenas os eventos `input` e `change`. Na v9, ele limpava o input e digitava as teclas, então o formato de uma data seguia a localidade do navegador.
 
@@ -777,7 +777,7 @@ Passe o valor no formato do input. Um valor que o navegador não consegue interp
 
 Use `2026-10-04` para uma data, `14:30` para uma hora, `#rrggbb` para uma cor e um número para um intervalo. Uma aplicação ou teste que espera eventos de teclado nesses inputs não recebe nenhum.
 
-## `uploadFile`
+## `uploadFile` {#uploadfile}
 
 `browser.uploadFile()` foi removido. Ele compactava um arquivo local e o enviava para o endpoint `file` do Selenium, que não faz parte do WebDriver nem do WebDriver BiDi. Defina um input de arquivo com [`element.setFiles()`](/docs/api/element/setFiles).
 
@@ -792,7 +792,7 @@ Use `2026-10-04` para uma data, `14:30` para uma hora, `#rrggbb` para uma cor e 
 
 Em uma sessão clássica local, `element.setValue('/local/path')` ainda digita um caminho que o navegador local já consegue ver. O endpoint bruto do Selenium permanece como `browser.file()` para usuários do Grid que o chamam diretamente.
 
-## `executeAsync`
+## `executeAsync` {#executeasync}
 
 `browser.executeAsync` e `element.executeAsync` foram removidos. Passe uma função `async` para [`execute`](/docs/api/browser/execute). O valor de retorno da função, incluindo uma promise retornada, é o resultado do comando. O timeout `script` ainda se aplica, também em uma sessão WebDriver BiDi: um script que executa por mais tempo falha com um erro `script timeout`. Para um timeout `script` maior que [`bidiResponseTimeout`](/docs/configuration#bidiresponsetimeout) (180 segundos por padrão), aumente ambos.
 
@@ -805,7 +805,7 @@ const result = await browser.execute(async (a, b) => {
 
 Remova o callback `done` do WebDriver. Um script em string que esperava esse callback como último argumento precisa retornar uma promise em vez disso. Em tempo de execução, `executeAsync` não é uma função.
 
-## `switchToFrame`
+## `switchToFrame` {#switchtoframe}
 
 `browser.switchToFrame` não é mais um comando público.
 
@@ -831,7 +831,7 @@ Em uma sessão Classic, continue chamando `switchFrame` com um elemento, ou `nul
 + await browser.switchFrame(null)
 ```
 
-## `setTimeout`
+## `setTimeout` {#settimeout}
 
 A chave `page load` do JSON Wire Protocol é rejeitada. Use `pageLoad`.
 
@@ -842,7 +842,7 @@ A chave `page load` do JSON Wire Protocol é rejeitada. Use `pageLoad`.
 
 `implicit` e `script` não mudaram.
 
-## Acesso a instâncias multi-remote
+## Acesso a instâncias multi-remote {#multi-remote-instance-access}
 
 Um navegador multi-remote não armazena mais cada sessão como uma propriedade própria. O mesmo vale para um elemento multi-remote. `getInstance` e `select` são a forma de endereçar uma sessão.
 
@@ -891,7 +891,7 @@ Seus métodos `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `every` e
 
 `WDIO_ENABLE_MULTI_REMOTE_SELECT` e `WDIO_ENABLE_MULTI_REMOTE_ELEMENT_ARRAY` foram removidas. `select()` está sempre disponível, e `$$()` sempre retorna o array de elementos descrito acima. Exclua ambas as variáveis.
 
-## Respostas binárias de mocks
+## Respostas binárias de mocks {#binary-mock-responses}
 
 `mock.respond()` e `mock.respondOnce()` aceitam payloads `Uint8Array` e `ArrayBuffer`, incluindo um `Buffer` via polyfill em testes de componentes sem um `Buffer` global.
 
@@ -903,7 +903,7 @@ Seus métodos `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `every` e
 + const base64 = bytes === null ? undefined : Buffer.from(bytes).toString('base64')
 ```
 
-## Mocks de rede multi-remote
+## Mocks de rede multi-remote {#multi-remote-network-mocks}
 
 `browser.mock()` em um navegador multi-remote retorna um `WebdriverIO.MultiRemoteMock`, não um array de mocks. `respond`, `restore` e os outros métodos de mock são executados em todas as instâncias. Leia as requisições capturadas a partir do mock de um navegador. Use o tipo `WebdriverIO.MultiRemoteMock` do namespace global `WebdriverIO`.
 
@@ -918,7 +918,7 @@ Seus métodos `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `every` e
 
 `getInstance` lança `Multi-remote object has no instance named "<name>"` quando o nome não está entre as `instances`. Um mock de `browser.select('myFirefoxBrowser', 'myChromeBrowser')` lista essas instâncias nessa ordem, que pode ser diferente de `browser.instances`. Não presuma que `mocks[0]` seja um navegador específico.
 
-## Respostas de mock que ignoram o backend
+## Respostas de mock que ignoram o backend {#mock-responses-that-skip-the-backend}
 
 `mock.respond(..., { fetchResponse: false })` não chama o backend. Na v9, um mock que também filtrava por `statusCode` ou `responseHeaders` ignorava esse filtro e ainda respondia a todas as requisições correspondentes. Na v10, `respond()` e `respondOnce()` lançam um erro, porque esses filtros só podem ser decididos a partir da resposta do backend.
 
@@ -931,11 +931,11 @@ Seus métodos `map`, `filter`, `forEach`, `find`, `findIndex`, `some`, `every` e
 
 Para manter o filtro, omita `fetchResponse` para que o mock busque a resposta, verifique o status ou os cabeçalhos e depois substitua o corpo.
 
-## Mocks e `reloadSession`
+## Mocks e `reloadSession` {#mocks-and-reloadsession}
 
 `browser.reloadSession()` restaura os mocks da sessão antiga. Eles param de responder às requisições, seus `calls` são limpos, e `respond()`, `abort()` ou `request()` sobre eles lança `This can't be done on restored mock`. Na v9, `calls` permanecia legível após o recarregamento. Leia `calls` antes do recarregamento e crie os mocks novamente depois dele.
 
-## Referências de elementos
+## Referências de elementos {#element-references}
 
 Os ids de elementos usam a chave do W3C WebDriver `element-6066-11e4-a52e-4f735466cecf` e a propriedade `elementId`. O campo `ELEMENT` do JSON Wire Protocol não faz mais parte do contrato de elementos.
 
@@ -964,7 +964,7 @@ Com WebDriver BiDi, um script que retorna um `NodeList` (por exemplo de `querySe
   )
 ```
 
-## Seletores React
+## Seletores React {#react-selectors}
 
 `react$` e `react$$` agora funcionam com React 16 a 19, para uma aplicação que inicia com `createRoot` ou com `ReactDOM.render`. Antes, `browser.react$` e `browser.react$$` falhavam com React 18 e posteriores (`Could not find the root element of your application`), e em todas as versões um resultado podia vir da renderização anterior à última atualização, então um componente adicionado por uma mudança de estado não era encontrado.
 
@@ -982,7 +982,7 @@ Os comandos não usam mais a biblioteca [resq](https://github.com/baruchvlz/resq
 
 O script interno `webdriverio/scripts/resq` foi removido.
 
-## Testes de componentes
+## Testes de componentes {#component-testing}
 
 `@wdio/browser-runner` reexporta `fn`, `spyOn` e os tipos de mock de `@vitest/spy` 5 (antes 3). Um mock que seu código chama com `new` precisa de uma implementação `function` ou `class`. Uma arrow function lança `is not a constructor`, e `mockReturnValue` lança um erro quando o mock é chamado com `new`.
 
@@ -993,11 +993,11 @@ O script interno `webdriverio/scripts/resq` foi removido.
 
 Para outras mudanças em spies, veja o [guia de migração do Vitest](https://vitest.dev/guide/migration).
 
-## Puppeteer
+## Puppeteer {#puppeteer}
 
 `webdriverio` aceita `puppeteer-core` `>=24 <26`, incluindo o Puppeteer 25. `getPuppeteer()` e `@wdio/lighthouse-service` são testados com essa linha.
 
-## ESLint
+## ESLint {#eslint}
 
 `eslint-plugin-wdio` requer ESLint 10. O ESLint 9 chegou ao [fim da vida útil](https://eslint.org/version-support/) em 2026-08-06 e não é mais suportado. Com TypeScript, use `typescript-eslint` 8.56.0 ou posterior.
 
@@ -1033,25 +1033,25 @@ export default [
 
 Um arquivo JavaScript abrangido que não está no projeto TypeScript, como `wdio.conf.js`, falha com "was not found by the project service". Para também fazer lint de arquivos JavaScript, defina `"allowJs": true`, adicione-os a `include` no `tsconfig.json` e amplie o padrão para `**/*.{js,mjs,cjs,ts,mts,cts,tsx}`.
 
-## Frameworks personalizados
+## Frameworks personalizados {#custom-frameworks}
 
 `setupExpect` em um adaptador de framework personalizado não aceita mais um `Map` de matchers, e o runner não adiciona mais um método `entries` ao objeto de matchers. Itere com `Object.entries(wdioMatchers)`.
 
-## Perfil do Firefox
+## Perfil do Firefox {#firefox-profile}
 
 `@wdio/firefox-profile-service` não trata mais `legacy` como uma opção do serviço. Essa flag só se aplicava ao Firefox 55 e anteriores. Exclua-a. Um `legacy: true` remanescente é gravado no perfil como uma preferência chamada `legacy`.
 
-## Serviço shared store
+## Serviço shared store {#shared-store-service}
 
 `get`, `getValue` e `getValueFromPool` do `@wdio/shared-store-service` retornam um `null` armazenado como `null`. Na v9, retornavam `undefined`. `get` e `getValue` ainda retornam `undefined` para uma chave que não existe. Se você limpa um valor com `set(key, null)`, verifique também `null`.
 
-## Protocolo WebDriver
+## Protocolo WebDriver {#webdriver-protocol}
 
 Toda sessão é uma sessão [W3C WebDriver](https://w3c.github.io/webdriver/). O WebdriverIO não fala o JSON Wire Protocol nem o Mobile JSON Wire Protocol. A v9 removeu esses comandos. A v10 também descarta o envelope de resposta que esses protocolos usavam, então um servidor que ainda o retorna não consegue iniciar uma sessão.
 
 `browser.isW3C` foi removido, incluindo o valor antes encaminhado na mensagem `sessionStarted` do worker. Passar `isW3C` para `attach` é ignorado. O conjunto de comandos BiDi permanece no cliente. Uma conexão BiDi ativa ainda depende de `webSocketUrl`.
 
-### `browser.back()` e `browser.forward()` no BiDi
+### `browser.back()` e `browser.forward()` no BiDi {#browserback-and-browserforward-on-bidi}
 
 As chamadas continuam sendo `await browser.back()` e `await browser.forward()`. Nenhum dos comandos recebe argumento ou retorna um valor.
 
@@ -1059,7 +1059,7 @@ Em uma sessão BiDi, esses comandos chamam `browsingContext.traverseHistory` com
 
 Uma entrada de histórico ausente ainda resulta em rejeição. No BiDi, a mensagem vem de `browsingContext.traverseHistory` e contém `no such history entry`, em vez do texto de erro clássico do WebDriver. Uma navegação pelo histórico que nunca alcança a prontidão esperada é rejeitada com `History traversal timed out after <ms>ms waiting for browsingContext.domContentLoaded` ou `browsingContext.load`.
 
-### Resposta de nova sessão
+### Resposta de nova sessão {#new-session-response}
 
 Create Session deve retornar o corpo W3C. O WebdriverIO lê `value.sessionId` e `value.capabilities`:
 
@@ -1092,7 +1092,7 @@ A criação da sessão então lança `WebDriver new session response is missing 
 
 Um objeto de capabilities plano na sua configuração ainda é válido. O WebdriverIO envolve `{ browserName: 'chrome' }` em `alwaysMatch` antes de enviar a requisição. Chaves com prefixo de fornecedor misturadas com chaves fora do conjunto de capabilities W3C ainda são rejeitadas. Coloque as configurações do fornecedor em `sauce:options`, `bstack:options`, `appium:options` ou outra chave com prefixo.
 
-### Respostas de comandos
+### Respostas de comandos {#command-responses}
 
 Um resultado de comando é `{ "value": … }`. HTTP 200 sem `error` em `value` é sucesso. Um elemento ausente é HTTP 404 com `value.error` definido como `"no such element"`, o que ainda permite uma busca lazy de elementos. Um `status` numérico no corpo é ignorado, incluindo `status: 0` e o antigo código `status: 7` ("no such element"). Envie o objeto de erro W3C em vez disso.
 
@@ -1100,7 +1100,7 @@ A maioria dos erros W3C bem formados, como `session not created`, `timeout`, `sc
 
 O tipo de erro exportado `JSONWPCommandError` agora é `SessionRequestError`.
 
-### Servidores
+### Servidores {#servers}
 
 Os drivers com os quais o WebdriverIO trabalha já falam W3C na conexão do cliente:
 
@@ -1117,7 +1117,7 @@ Estes servidores ainda falam o JSON Wire Protocol e não são suportados: Seleni
 
 A chave de timeout `page load` é abordada em [`setTimeout`](#settimeout). Os ids de elementos são abordados em [Referências de elementos](#element-references). No desktop, `[name="..."]` é um seletor CSS. A estratégia de localização `name` permanece para sessões mobile.
 
-## Appium
+## Appium {#appium}
 
 O WebdriverIO 10 requer o **Appium 3** e os drivers oficiais atuais (UiAutomator2, XCUITest, Espresso, Windows, Mac2 e assim por diante). O Appium 1.x e 2.x não são suportados. Permaneça no WebdriverIO 9 se não puder atualizar o servidor.
 
@@ -1130,19 +1130,19 @@ appium driver update installed
 
 Fornecedores de nuvem que ainda expõem o Appium 2 precisam de uma imagem com Appium 3, ou você precisa permanecer no WebdriverIO 9.
 
-### Comandos mobile não recorrem mais ao HTTP
+### Comandos mobile não recorrem mais ao HTTP {#mobile-commands-no-longer-fall-back-to-http}
 
 Na v9, muitos auxiliares mobile tentavam `browser.execute('mobile: …')` e, em caso de erro de método desconhecido, recorriam a um endpoint HTTP do Appium que foi removido. Na v10 esse fallback não existe mais: o mesmo erro indica que você deve atualizar para o Appium 3. Prefira os comandos mobile do WebdriverIO (`browser.lock()`, `browser.shake()`, …) ou `browser.execute('mobile: …')` diretamente.
 
-### Comandos de protocolo removidos
+### Comandos de protocolo removidos {#removed-protocol-commands}
 
 O Appium 3 [removeu muitos endpoints obsoletos do driver base](https://appium.io/docs/en/latest/guides/migrating-2-to-3/). O WebdriverIO não expõe mais métodos de cliente para a maioria dessas rotas (por exemplo `appiumLock`, `touchPerform` e o mapa do Mobile JSON Wire Protocol). Use W3C Actions, o comando mobile correspondente ou um método `mobile:` execute do driver em vez disso.
 
-### Escopo do `--allow-insecure` do Appium
+### Escopo do `--allow-insecure` do Appium {#appium---allow-insecure-scope}
 
 O Appium 3 requer um prefixo de escopo de driver ou `*` nas funcionalidades de `--allow-insecure`, por exemplo `uiautomator2:adb_shell` ou `*:adb_shell`.
 
-### Capabilities do Appium sem prefixo não selecionam mais uma sessão Appium
+### Capabilities do Appium sem prefixo não selecionam mais uma sessão Appium {#unprefixed-appium-capabilities-no-longer-select-an-appium-session}
 
 `automationName`, `deviceName` e `appiumVersion` sem o prefixo `appium:` não dizem mais ao WebdriverIO para ignorar o driver do navegador e anexar o serviço Appium. Use a capability com prefixo, ou aninhe-a em `appium:options`:
 
@@ -1157,11 +1157,11 @@ O Appium 3 requer um prefixo de escopo de driver ou `*` nas funcionalidades de `
 
 `wdio repl` agora emite essas chaves com prefixo, incluindo `appium:app`, `appium:platformVersion` e `appium:udid`.
 
-### `getValue` no mobile lê a propriedade do elemento
+### `getValue` no mobile lê a propriedade do elemento {#getvalue-on-mobile-reads-the-element-property}
 
 `element.getValue()` chama Get Element Property em todas as sessões, incluindo Appium 3. Em uma sessão mobile, antes ele chamava Get Element Attribute.
 
-### Assinatura de `stopRecordingScreen` alinhada com `startRecordingScreen`
+### Assinatura de `stopRecordingScreen` alinhada com `startRecordingScreen` {#stoprecordingscreen-signature-aligned-with-startrecordingscreen}
 
 `driver.stopRecordingScreen` agora aceita apenas um único argumento `options`, em vez dos 4 argumentos anteriores, alinhando-se com `driver.startRecordingScreen`. Mova os argumentos individuais para dentro de um objeto:
 
@@ -1170,7 +1170,7 @@ O Appium 3 requer um prefixo de escopo de driver ou `*` nas funcionalidades de `
 + driver.stopRecordingScreen({ remotePath: 'webdriver.io', method: 'POST' })
 ```
 
-## Nomenclatura multi-remote
+## Nomenclatura multi-remote {#multi-remote-naming}
 
 APIs escritas como `multiremote` ou `Multiremote` agora usam camelCase / PascalCase como `multiRemote` / `MultiRemote`. Os nomes antigos não têm alias.
 
@@ -1188,7 +1188,7 @@ APIs escritas como `multiremote` ou `Multiremote` agora usam camelCase / PascalC
 
 Pesquise por `multiremote` e `Multiremote` (diferenciando maiúsculas de minúsculas) e substitua cada ocorrência. Os relatórios do Allure também rotulam testes multi-remote com `isMultiRemote` em vez de `isMultiremote`.
 
-## Displays virtuais no Linux
+## Displays virtuais no Linux {#virtual-displays-on-linux}
 
 `@wdio/xvfb` é substituído por `@wdio/display-server`. Em vez de envolver cada worker em `xvfb-run`, o testrunner inicia um único servidor de display para toda a execução, antes do hook `onPrepare` de qualquer serviço. Ele prefere o Weston em modo headless e recorre ao Xvfb como alternativa. Veja [Headless e servidores de display](/docs/headless-and-display-servers) para detalhes.
 
@@ -1242,7 +1242,7 @@ Outras mudanças que você pode notar:
   }
   ```
 
-## Emulação
+## Emulação {#emulation}
 
 `browser.emulate()` controla o módulo de emulação do WebDriver BiDi para o browsing context de nível superior atual. A v9 injetava um preload script que modificava `navigator.geolocation.getCurrentPosition`, `navigator.userAgent`, `window.matchMedia` e `navigator.onLine`. Esses scripts não existem mais. `browser.emulate('clock', …)` ainda instala timers falsos na página atual e nas páginas abertas depois.
 
@@ -1265,7 +1265,7 @@ Os novos escopos são `media`, `locale`, `timezone`, `touch`, `orientation`, `sc
 
 `wdio session emulate` aceita os mesmos escopos. Ele não pede mais para você recarregar para uma substituição que se aplica imediatamente. Os presets de `emulate network` e `emulate cpu` não mudaram e continuam exclusivos do Chromium. Veja [Emulação](/docs/emulation).
 
-## Próximos passos
+## Próximos passos {#next-steps}
 
 - Copie a [skill de migração](#migrate-with-a-coding-agent) para o projeto e peça a um agente que a aplique.
 - [WebdriverIO para agentes de programação](/docs/ai-agents) para escrever novos testes da v10.

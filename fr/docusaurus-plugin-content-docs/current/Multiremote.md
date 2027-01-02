@@ -19,7 +19,7 @@ Il est destiné à aider à coordonner plusieurs navigateurs et/ou appareils mob
 
 La plupart des commandes multi-remote renvoient un tableau de résultats. Le premier résultat représente la capability définie en premier dans l'objet de capabilities, le deuxième résultat la deuxième capability, et ainsi de suite. `mock()` renvoie un `MultiRemoteMock` au lieu d'un tableau. Voir [Ce que renvoie mock()](#what-mock-returns).
 
-## Utilisation du mode autonome
+## Utilisation du mode autonome {#using-standalone-mode}
 
 Voici un exemple de création d'une instance multi-remote en __mode autonome__ :
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Utilisation du testrunner WDIO
+## Utilisation du testrunner WDIO {#using-wdio-testrunner}
 
 Pour utiliser le multi-remote dans le testrunner WDIO, définissez simplement l'objet `capabilities` dans votre `wdio.conf.js` comme un objet avec les noms des navigateurs comme clés (au lieu d'une liste de capabilities) :
 
@@ -188,7 +188,7 @@ Dans cet exemple, l'instance `myFirefoxBrowser` commencera à attendre un messag
 
 MultiRemote rend le contrôle de plusieurs navigateurs simple et pratique, que vous souhaitiez qu'ils fassent la même chose en parallèle ou des choses différentes de manière coordonnée.
 
-### Ce que renvoie `$`
+### Ce que renvoie `$` {#what--returns}
 
 Sur un navigateur multi-remote, `$`, `custom$` et `react$` renvoient un `MultiRemoteElement`. Sur un élément multi-remote, `shadow$`, `nextElement`, `previousElement` et `parentElement` en renvoient également un. Ses commandes s'exécutent sur chaque instance, et `getInstance` fournit l'élément d'un seul navigateur.
 
@@ -200,7 +200,7 @@ await button.click()                                  // clique dans chaque navi
 await button.getInstance('myChromeBrowser').click()  // clique uniquement dans Chrome
 ```
 
-### Ce que renvoie `$$`
+### Ce que renvoie `$$` {#what--returns-1}
 
 Sur un navigateur multi-remote, `$$` renvoie un `MultiRemoteElementArray`. Chaque entrée est un `MultiRemoteElement` qui cible toutes les instances à la fois, et le tableau lui-même contient les mêmes informations qu'un `ElementArray` classique. `custom$$`, `react$$` et, sur un élément multi-remote, `shadow$$` renvoient le même type de liste.
 
@@ -272,7 +272,7 @@ Pour mocker un seul navigateur, appelez `mock()` sur cette instance :
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Accéder aux instances de navigateur à l'aide de chaînes via l'objet browser
+## Accéder aux instances de navigateur à l'aide de chaînes via l'objet browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 En plus d'accéder à l'instance de navigateur via leurs variables globales (par exemple `myChromeBrowser`, `myFirefoxBrowser`), vous pouvez également y accéder via l'objet `browser`, par exemple `browser["myChromeBrowser"]` ou `browser["myFirefoxBrowser"]`. Vous pouvez obtenir la liste de toutes vos instances via `browser.instances`. C'est particulièrement utile lors de l'écriture d'étapes de test réutilisables pouvant être exécutées dans l'un ou l'autre des navigateurs, par exemple :
 
 wdio.conf.js :
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Assertions
+## Assertions {#assertions}
 
 Les matchers `expect` prennent en charge les navigateurs, éléments et mocks multi-remote. Par défaut, chaque instance doit correspondre à la valeur attendue :
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Pour connaître tous les matchers pris en charge et la configuration requise, consultez le [guide multi-remote d'expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Accéder à une seule instance
+## Accéder à une seule instance {#accessing-one-instance}
 
 Les noms d'instance ne sont pas des propriétés du navigateur multi-remote ni d'un élément multi-remote. `browser.myChromeBrowser` et `elem.myChromeDriver` ne sont pas définis. Demandez la session avec `getInstance`, ou restreignez l'objet multi-remote avec `select` :
 

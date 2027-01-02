@@ -6,7 +6,7 @@ description: "Raccogli la copertura del codice per i test dei componenti con il 
 
 Il browser runner di WebdriverIO supporta la reportistica della copertura del codice utilizzando [`istanbul`](https://istanbul.js.org/). Il testrunner strumenterà automaticamente il tuo codice utilizzando Vite e acquisirà la copertura del codice per te.
 
-## Come Funziona
+## Come Funziona {#how-it-works}
 
 Il `@wdio/browser-runner` utilizza Vite per servire la tua applicazione. Quando abiliti la copertura, aggiunge un plugin al server Vite che tenta di strumentare il tuo codice sorgente al volo, man mano che viene richiesto dal browser.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## Configurazione
+## Configurazione {#setup}
 
 Per abilitare la reportistica della copertura del codice, abilitala tramite la configurazione del browser runner di WebdriverIO, ad esempio:
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## Ignorare il Codice
+## Ignorare il Codice {#ignoring-code}
 
 Potrebbero esserci alcune sezioni della tua codebase che desideri escludere intenzionalmente dal tracciamento della copertura; per farlo puoi utilizzare i seguenti suggerimenti di parsing:
 

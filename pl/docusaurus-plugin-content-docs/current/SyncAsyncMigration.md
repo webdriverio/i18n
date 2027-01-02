@@ -6,11 +6,11 @@ description: "Migruj testy WebdriverIO z synchronicznego do asynchronicznego wyk
 
 Z powodu zmian w V8 zespół WebdriverIO [ogłosił](https://webdriver.io/blog/2021/07/28/sync-api-deprecation) wycofanie synchronicznego wykonywania poleceń do kwietnia 2023 roku. Zespół ciężko pracował, aby przejście było jak najłatwiejsze. W tym przewodniku wyjaśniamy, jak stopniowo migrować zestaw testów z trybu synchronicznego do asynchronicznego. Jako przykładowy projekt używamy [Cucumber Boilerplate](https://github.com/webdriverio/cucumber-boilerplate), ale podejście jest takie samo we wszystkich innych projektach.
 
-## Obietnice (Promises) w JavaScript
+## Obietnice (Promises) w JavaScript {#promises-in-javascript}
 
 Synchroniczne wykonywanie było popularne w WebdriverIO, ponieważ eliminuje złożoność związaną z obsługą obietnic. Szczególnie jeśli pochodzisz z innych języków, w których ta koncepcja nie istnieje w takiej formie, na początku może to być mylące. Jednak obietnice (Promises) są bardzo potężnym narzędziem do obsługi kodu asynchronicznego, a współczesny JavaScript sprawia, że praca z nimi jest naprawdę łatwa. Jeśli nigdy nie pracowałeś z obietnicami, zalecamy zapoznanie się z [przewodnikiem MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), ponieważ ich wyjaśnienie wykraczałoby poza zakres tego dokumentu.
 
-## Przejście na tryb asynchroniczny
+## Przejście na tryb asynchroniczny {#async-transition}
 
 Testrunner WebdriverIO potrafi obsługiwać wykonywanie asynchroniczne i synchroniczne w ramach tego samego zestawu testów. Oznacza to, że możesz stopniowo migrować swoje testy i obiekty stron (PageObjects) krok po kroku we własnym tempie. Na przykład Cucumber Boilerplate definiuje [duży zestaw definicji kroków](https://github.com/webdriverio/cucumber-boilerplate/tree/main/src/support/action), które możesz skopiować do swojego projektu. Możemy migrować jedną definicję kroku lub jeden plik naraz.
 
@@ -38,7 +38,7 @@ export default async (selector: Selector) => {
 
 To wszystko. Pełny commit ze wszystkimi przykładami przepisania możesz zobaczyć tutaj:
 
-#### Commity:
+#### Commity: {#commits}
 
 - _przekształcenie wszystkich definicji kroków_ [[af6625f]](https://github.com/webdriverio/cucumber-boilerplate/pull/481/commits/af6625fcd01dc087479e84562f237ecf38b3537d)
 
@@ -46,11 +46,11 @@ To wszystko. Pełny commit ze wszystkimi przykładami przepisania możesz zobacz
 To przejście jest niezależne od tego, czy używasz TypeScript, czy nie. Jeśli używasz TypeScript, upewnij się tylko, że ostatecznie zmienisz właściwość `types` w pliku `tsconfig.json` z `webdriverio/sync` na `@wdio/globals/types`. Upewnij się również, że docelowa wersja kompilacji jest ustawiona co najmniej na `ES2018`.
 :::
 
-## Przypadki szczególne
+## Przypadki szczególne {#special-cases}
 
 Oczywiście zawsze istnieją przypadki szczególne, na które trzeba zwrócić nieco większą uwagę.
 
-### Pętle ForEach
+### Pętle ForEach {#foreach-loops}
 
 Jeśli masz pętlę `forEach`, np. do iterowania po elementach, musisz upewnić się, że callback iteratora jest prawidłowo obsługiwany w sposób asynchroniczny, np.:
 
@@ -111,7 +111,7 @@ for await (const elem of $$('div')) {
 
 `for (const elem of $$('div'))` zgłasza błąd, dopóki lista nie zostanie rozwiązana, ponieważ pętla synchroniczna nie może czekać na zapytanie. Najpierw poczekaj na listę (`await`), jak w powyższym przykładzie, lub użyj `for await`.
 
-### Asercje WebdriverIO
+### Asercje WebdriverIO {#webdriverio-assertions}
 
 Jeśli używasz pomocnika asercji WebdriverIO [`expect-webdriverio`](https://webdriver.io/docs/api/expect-webdriverio), upewnij się, że przed każdym wywołaniem `expect` umieszczasz `await`, np.:
 
@@ -125,7 +125,7 @@ należy przekształcić na:
 await expect($('input')).toHaveAttribute('class', expect.stringContaining('form'))
 ```
 
-### Synchroniczne metody PageObject i testy asynchroniczne
+### Synchroniczne metody PageObject i testy asynchroniczne {#sync-pageobject-methods-and-async-tests}
 
 Jeśli pisałeś obiekty stron (PageObjects) w swoim zestawie testów w sposób synchroniczny, nie będziesz już mógł ich używać w testach asynchronicznych. Jeśli musisz używać metody PageObject zarówno w testach synchronicznych, jak i asynchronicznych, zalecamy zduplikowanie metody i udostępnienie jej dla obu środowisk, np.:
 
@@ -160,6 +160,6 @@ browser.call(() => MyPageObject.someMethod())
 
 Polecenie `call` zapewni, że asynchroniczna metoda `someMethod` zostanie rozwiązana przed przejściem do następnego polecenia.
 
-## Podsumowanie
+## Podsumowanie {#conclusion}
 
 Jak widać w [wynikowym PR z przepisanym kodem](https://github.com/webdriverio/cucumber-boilerplate/pull/481/files), złożoność tego przepisania jest dość niewielka. Pamiętaj, że możesz przepisywać jedną definicję kroku naraz. WebdriverIO doskonale radzi sobie z obsługą wykonywania synchronicznego i asynchronicznego w ramach jednego frameworka.

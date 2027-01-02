@@ -14,7 +14,7 @@ Non sono necessari pacchetti aggiuntivi per creare page object. Le classi modern
 
 L'obiettivo dell'uso dei page object è astrarre qualsiasi informazione sulla pagina dai test veri e propri. Idealmente, dovresti memorizzare in un page object tutti i selettori o le istruzioni specifiche che sono univoche per una determinata pagina, in modo da poter continuare a eseguire i tuoi test anche dopo aver completamente riprogettato la pagina.
 
-## Creare un Page Object
+## Creare un Page Object {#making-a-page-object}
 
 Prima di tutto, abbiamo bisogno di un page object principale che chiamiamo `Page.js`. Conterrà selettori o metodi generali da cui erediteranno tutti i page object.
 
@@ -37,7 +37,7 @@ Certo, il browser può mantenere informazioni di sessione e quindi può mostrare
 
 Iniziamo a testare la prima pagina. A scopo dimostrativo, usiamo come cavia il sito [The Internet](http://the-internet.herokuapp.com) di [Elemental Selenium](http://elementalselenium.com). Proviamo a costruire un esempio di page object per la [pagina di login](http://the-internet.herokuapp.com/login).
 
-## Definire i selettori con `Get`
+## Definire i selettori con `Get` {#get--ing-your-selectors}
 
 Il primo passo è scrivere tutti i selettori importanti necessari nel nostro oggetto `login.page` come funzioni getter:
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Definire i selettori in funzioni getter può sembrare un po' strano, ma è davvero utile. Queste funzioni vengono valutate _quando accedi alla proprietà_, non quando generi l'oggetto. In questo modo richiedi sempre l'elemento prima di eseguire un'azione su di esso.
 
-## Concatenare i comandi
+## Concatenare i comandi {#chaining-commands}
 
 WebdriverIO ricorda internamente l'ultimo risultato di un comando. Se concateni un comando su un elemento con un comando di azione, trova l'elemento dal comando precedente e utilizza il risultato per eseguire l'azione. In questo modo puoi rimuovere il selettore (primo parametro) e il comando diventa semplice come:
 
@@ -89,7 +89,7 @@ oppure
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Usare i Page Object nei tuoi test
+## Usare i Page Object nei tuoi test {#using-page-objects-in-your-tests}
 
 Dopo aver definito gli elementi e i metodi necessari per la pagina, puoi iniziare a scrivere il test. Tutto ciò che devi fare per usare il page object è importarlo con `import` (o `require`). Tutto qui!
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Dal punto di vista strutturale, ha senso separare i file spec e i page object in directory diverse. Inoltre puoi dare a ogni page object il suffisso `.page.js`. Questo rende più chiaro che stai importando un page object.
 
-## Page Object come fixture
+## Page Object come fixture {#page-objects-as-fixtures}
 
 Con il [framework Vitest](vitest-framework) puoi passare i page object ai tuoi test come [fixture di Vitest](https://vitest.dev/guide/test-context.html#test-extend) invece di importare un'istanza condivisa. Ogni test riceve così un page object nuovo, dichiara nella propria firma di quali pagine ha bisogno e può contare sulle operazioni di setup e teardown (aprire la pagina, effettuare il login, effettuare il logout) che la fixture esegue attorno a esso. Mocha, Jasmine e Cucumber non hanno fixture, quindi in quei casi continua a usare istanze esportate.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Andare oltre
+## Andare oltre {#going-further}
 
 Questo è il principio di base su come scrivere page object con WebdriverIO. Ma puoi costruire strutture di page object molto più complesse di questa! Ad esempio, potresti avere page object specifici per le finestre modali, oppure suddividere un page object enorme in classi diverse (ognuna delle quali rappresenta una parte diversa dell'intera pagina web) che ereditano dal page object principale. Il pattern offre davvero molte opportunità per separare le informazioni sulla pagina dai tuoi test, il che è importante per mantenere la tua suite di test strutturata e chiara quando il progetto e il numero di test crescono.
 

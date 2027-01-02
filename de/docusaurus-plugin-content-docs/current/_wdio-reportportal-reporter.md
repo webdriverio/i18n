@@ -12,7 +12,7 @@ custom_edit_url: https://github.com/borisosipov/wdio-reportportal-reporter/edit/
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > Ein WebdriverIO Reporter-Plugin, um Ergebnisse an Report Portal zu melden ([http://reportportal.io/](http://reportportal.io/)).
 
-## Installation
+## Installation {#installation}
 
 Der einfachste Weg ist, `wdio-reportportal-reporter` und `wdio-reportportal-service` als devDependency in Ihrer `package.json` zu halten.
 
@@ -27,7 +27,7 @@ Der einfachste Weg ist, `wdio-reportportal-reporter` und `wdio-reportportal-serv
 
 Anweisungen zur Installation von `WebdriverIO` finden Sie [hier](https://webdriver.io/docs/gettingstarted.html).
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Konfigurieren Sie das Ausgabeverzeichnis in Ihrer wdio.conf.js-Datei:
 
@@ -89,7 +89,7 @@ Auf API-Methoden kann zugegriffen werden mit:
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Methodenbeschreibung
+### Methodenbeschreibung {#methods-description}
 
 * `reporter.addAttribute({key, value})` – ein Attribut zum aktuellen Test hinzufügen.
   * `key` (*string*, optional) - Attributschlüssel. Es muss eine nicht leere Zeichenfolge sein.
@@ -190,7 +190,7 @@ exports.config = {
 }
 ```
 
-## Link zur Report Portal UI-Startseite erhalten
+## Link zur Report Portal UI-Startseite erhalten {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -217,7 +217,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Testen eines bestehenden Starts
+## Testen eines bestehenden Starts {#reporting-test-to-existing-launch}
 
 Wenn Sie einen Test zu einem bestehenden aktiven Start melden möchten, können Sie ihn über die Umgebungsvariable `REPORT_PORTAL_LAUNCH_ID` an den Reporter übergeben.
 Sie sind auch dafür verantwortlich, solche Starts zu beenden und zu starten.
@@ -227,6 +227,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## Lizenz
+## Lizenz {#license}
 
 Dieses Projekt ist unter der MIT-Lizenz lizenziert - weitere Details finden Sie in der [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE)-Datei

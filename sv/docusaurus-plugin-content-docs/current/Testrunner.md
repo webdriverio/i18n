@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Se [Konfigurationsfil](/docs/configurationfile) för alla alternativ i `wdio.conf.ts`.
 
-## Kommandon
+## Kommandon {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Varje kommando skriver ut sina egna alternativ med `--help`, t.ex. `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 Kommandot `config` kör konfigurationsguiden och skapar en `wdio.conf.ts` (eller `wdio.conf.js`) baserat på dina svar.
 
@@ -94,7 +94,7 @@ Guiden installerar paket med den pakethanterare som kör den: `pnpm wdio config`
 
 `npx wdio config --help` listar guidens flaggor och de värden de accepterar. En flagga för en fråga som guiden inte ställer för din uppsättning ger ett fel, liksom ett värde som den inte erbjuder. Se [Besvara guiden med flaggor](/docs/gettingstarted#answer-the-wizard-with-flags) för exempel.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > Detta är standardkommandot för att köra din konfiguration.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` åsidosätter inställningen [`tsConfigPath`](/docs/configurationfile) i din konfiguration. Se [TypeScript](/docs/typescript) för hur WebdriverIO kompilerar dina specifikationer med `tsx`.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 Kommandot `install` lägger till en reporter, tjänst, ett ramverk, ett plugin eller en runner i ett befintligt projekt. Det installerar paketet, lägger till det i din `package.json` och uppdaterar din konfigurationsfil.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` skriver ut alla paket som stöds med deras npm-namn.
 
-#### Lista över tjänster som stöds
+#### Lista över tjänster som stöds {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Lista över reporters som stöds
+#### Lista över reporters som stöds {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Lista över ramverk som stöds
+#### Lista över ramverk som stöds {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Lista över plugins och runners som stöds
+#### Lista över plugins och runners som stöds {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 Kommandot `repl` startar en WebDriver-session och öppnar en interaktiv prompt där du kör WebdriverIO-kommandon. Använd det för att prova selektorer och kommandon utan att skriva en specifikation. Se [REPL-gränssnitt](/docs/repl) för mer information.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 Kommandot `session` styr en webbläsare, mobilapp eller skrivbordsapp från skalet, ett kommando per anrop. Det är byggt för kodagenter: de öppnar en session, tar snapshots, klickar och skriver, och exporterar det de gjort som ett test. Se [wdio session](/docs/session) för arbetsflödet och [wdio session-kommandon](/docs/session-commands) för alla åtgärder.
 
@@ -279,7 +279,7 @@ Kommandot `session` styr en webbläsare, mobilapp eller skrivbordsapp från skal
 npx wdio session --help
 ```
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Konfigurationsfil](/docs/configurationfile): alla alternativ i `wdio.conf.ts`
 - [Kom igång](/docs/gettingstarted): sätt upp ett projekt med guiden

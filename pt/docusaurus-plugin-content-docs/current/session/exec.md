@@ -17,7 +17,7 @@ Sempre use `await` nos comandos. `$` retorna um elemento e lança um erro quando
 
 Os nomes que você declara continuam disponíveis no próximo `exec`. Um `import` de nível superior é carregado a partir do diretório do projeto.
 
-## Argumentos
+## Argumentos {#arguments}
 
 `--args` passa um array JSON que o código lê como `args`. O código gravado e exportado tem os valores escritos diretamente, de modo que cada etapa é executada sem eles:
 
@@ -27,7 +27,7 @@ npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(arg
 
 Código que declara ou atribui `args` é rejeitado enquanto args são passados. Cada uso de `args` é inserido diretamente como um valor novo, portanto uma comparação de identidade e uma mutação por meio de um método, como `args.push(1)`, não são preservadas no código gravado e exportado.
 
-## Asserções
+## Asserções {#assertions}
 
 Coloque asserções em `exec` com `expect-webdriverio`. Instale-o no seu projeto. Sem ele, `expect(...)` falha com uma dica de instalação.
 
@@ -43,11 +43,11 @@ npx wdio session visual check cart
 
 `visual accept cart` copia a imagem atual mais recente dessa tag sobre a linha de base. Ele não copia imagens mais antigas que compartilham o prefixo da tag.
 
-## Quando usar um atalho em vez disso
+## Quando usar um atalho em vez disso {#when-to-use-a-shortcut-instead}
 
 `click`, `fill`, `type`, `press` e `tap` são mais curtos que `exec` para uma única interação, e imprimem a linha WebdriverIO que executaram. Prefira-os com uma ref do [snapshot](/docs/session/snapshots) mais recente. Use `exec` para esperas, asserções e qualquer coisa que precise de mais de um comando.
 
-## Próximos passos
+## Próximos passos {#next-steps}
 
 - [Exportar um teste](/docs/session/export) — salve as etapas, incluindo `exec`
 - [Comandos](/docs/session-commands) — flags de `exec` e `visual`

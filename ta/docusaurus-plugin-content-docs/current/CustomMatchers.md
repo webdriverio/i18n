@@ -18,7 +18,7 @@ Jasmine framework உடன், சோதனைகள் இயங்குவ�
 
 :::
 
-## தனிப்பயன் Browser மேட்சர்கள்
+## தனிப்பயன் Browser மேட்சர்கள் {#custom-browser-matchers}
 
 ஒரு தனிப்பயன் browser மேட்சரைப் பதிவுசெய்ய, உங்கள் spec கோப்பில் நேரடியாகவோ அல்லது உதாரணமாக உங்கள் `wdio.conf.js` இல் உள்ள `before` hook இன் ஒரு பகுதியாகவோ `expect` ஆப்ஜெக்ட்டில் `extend` ஐ அழைக்கவும்:
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## தனிப்பயன் Element மேட்சர்கள்
+## தனிப்பயன் Element மேட்சர்கள் {#custom-element-matchers}
 
 தனிப்பயன் browser மேட்சர்களைப் போலவே, element மேட்சர்களும் வேறுபடுவதில்லை. ஒரு element இன் aria-label ஐ உறுதிப்படுத்த தனிப்பயன் மேட்சரை எவ்வாறு உருவாக்குவது என்பதற்கான ஒரு எடுத்துக்காட்டு இங்கே:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## TypeScript ஆதரவு
+## TypeScript ஆதரவு {#typescript-support}
 
 நீங்கள் TypeScript ஐப் பயன்படுத்துகிறீர்கள் என்றால், உங்கள் தனிப்பயன் மேட்சர்களின் வகைப் பாதுகாப்பை (type safety) உறுதிசெய்ய இன்னும் ஒரு படி தேவைப்படுகிறது. `Matcher` இன்டர்ஃபேஸை உங்கள் தனிப்பயன் மேட்சர்களைக் கொண்டு விரிவாக்குவதன் மூலம், அனைத்து வகைச் சிக்கல்களும் மறைந்துவிடும்:
 

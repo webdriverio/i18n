@@ -14,7 +14,7 @@ Esamina il contesto completo di ogni sessione del browser aperta dal tuo test. L
 
 Questo è prezioso per diagnosticare i fallimenti specifici dell'ambiente, verificare che siano state applicate le capability corrette e comprendere come si sono comportati i test con più sessioni.
 
-## Demo
+## Demo {#demo}
 
-### 📋 Metadati
+### 📋 Metadati {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

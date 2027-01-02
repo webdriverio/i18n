@@ -6,7 +6,7 @@ description: "Litウェブコンポーネント向けにWebdriverIOブラウザ�
 
 Litは、高速で軽量なウェブコンポーネントを構築するためのシンプルなライブラリです。WebdriverIOの[シャドウDOMセレクター](/docs/selectors#deep-selectors)のおかげで、Litウェブコンポーネントのテストは非常に簡単です。たった1つのコマンドで、シャドウルート内にネストされた要素をクエリできます。
 
-## セットアップ
+## セットアップ {#setup}
 
 LitプロジェクトでWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。Litウェブコンポーネントはコンパイラを通す必要がない純粋なウェブコンポーネントの拡張であるため、Litではプリセットは必要ありません。
 
@@ -16,7 +16,7 @@ LitプロジェクトでWebdriverIOをセットアップするには、コンポ
 npx wdio run ./wdio.conf.js
 ```
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 次のようなLitコンポーネントがあるとします：
 

@@ -6,11 +6,11 @@ description: "Poznaj wszystkie opcje konfiguracyjne dla WebDriver, samodzielnego
 
 W zależności od [typu konfiguracji](/docs/setuptypes) (np. korzystanie z surowych powiązań protokołu, WebdriverIO jako samodzielnego pakietu lub testrunnera WDIO) dostępny jest inny zestaw opcji do sterowania środowiskiem.
 
-## Opcje WebDriver
+## Opcje WebDriver {#webdriver-options}
 
 Poniższe opcje są definiowane podczas korzystania z pakietu protokołu [`webdriver`](https://www.npmjs.com/package/webdriver):
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ Protokół używany do komunikacji z serwerem sterownika.
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ Host Twojego serwera sterownika.
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ Port, na którym działa Twój serwer sterownika.
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ Port, na którym działa Twój serwer sterownika.
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ Parametry zapytania przekazywane do serwera sterownika.
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ Nazwa użytkownika Twojej usługi chmurowej (działa tylko dla kont [Sauce Labs]
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ Klucz dostępu lub klucz tajny Twojej usługi chmurowej (działa tylko dla kont 
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ Przydatnym narzędziem jest również [Automated Test Configurator](https://docs
 
 Jeśli uruchamiasz testy webowe lub natywne na urządzeniach mobilnych, `capabilities` różnią się od protokołu WebDriver. Więcej szczegółów znajdziesz w [dokumentacji Appium](https://appium.io/docs/en/latest/guides/caps/).
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ Poziom szczegółowości logowania.
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ W trybie samodzielnym jedynym logiem generowanym przez WebdriverIO będzie log `
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ Limit czasu dla każdego żądania WebDriver do sterownika lub gridu.
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ Maksymalna liczba ponownych prób żądania do serwera WebDriver. Ponawiane są 
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ Limit czasu (w ms) na otrzymanie odpowiedzi z przeglądarki na polecenie WebDriv
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ Ta opcja dotyczy sesji w Node.js. W przeglądarce, na przykład z [browser runne
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ Pozwala na użycie niestandardowego [agenta](https://www.npmjs.com/package/got#a
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ Funkcja przechwytująca [opcje żądania HTTP](https://github.com/sindresorhus/g
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ Funkcja przechwytująca obiekty odpowiedzi HTTP po nadejściu odpowiedzi WebDriv
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ Określa, czy certyfikat SSL musi być ważny.
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ Nie robi nic, jeśli odpowiedź nie zawierała odpowiednich kluczy przy włączo
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ Nie robi nic, jeśli odpowiedź nie zawierała odpowiednich kluczy przy włączo
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ Dla bezpieczniejszego logowania wyrażenia regularne ustawione w `maskingPattern
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 Poniższe opcje (w tym te wymienione powyżej) mogą być używane z WebdriverIO w trybie samodzielnym:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ Skróć wywołania polecenia `url`, ustawiając bazowy URL.
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ Aby zwiększyć limit czasu dla _testu_, zapoznaj się z dokumentacją framework
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ Domyślny interwał, w jakim wszystkie polecenia `waitFor*` sprawdzają, czy ocz
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ Szczegóły znajdziesz w przewodniku [Selektory](/docs/selectors#strict-mode).
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ Maksymalny rozmiar treści odpowiedzi (w bajtach), która może zostać zwrócon
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __Uwaga:__ Ma to wpływ tylko wtedy, gdy podasz opcje `user` i `key` powiązane 
 </Option>
 *(tylko dla maszyn wirtualnych i/lub emulatorów/symulatorów, z wyjątkiem `us-east-4` i `asia-south-2`, które udostępniają wyłącznie prawdziwe urządzenia)*
 
-## Opcje testrunnera
+## Opcje testrunnera {#testrunner-options}
 
 Poniższe opcje (w tym te wymienione powyżej) są zdefiniowane wyłącznie dla uruchamiania WebdriverIO z testrunnerem WDIO:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ Definiuje specyfikacje (specs) do wykonania testów. Możesz określić wzorzec 
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ Wyklucza specyfikacje z wykonywania testów. Wszystkie ścieżki są traktowane 
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ Obiekt opisujący różne zestawy testów (suites), które możesz następnie ws
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ Możesz zastosować te same capabilities specyficzne dla dostawcy i przeglądark
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ Możesz również zastosować `maxInstances` w obiektach capabilities, używają
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ Maksymalna łączna liczba równolegle działających workerów na jedną capabi
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ Uwaga: WebdriverIO nie obsługuje wstrzykiwania zmiennych globalnych specyficzny
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ Jeśli chcesz, aby przebieg testów zatrzymał się po określonej liczbie niepo
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ Możesz ją również przekazać w wierszu poleceń: `npx wdio run wdio.conf.ts 
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ Liczba ponownych prób uruchomienia całego pliku spec, gdy zakończy się on ni
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ Opóźnienie w sekundach między kolejnymi próbami ponownego uruchomienia pliku
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ Określa, czy ponawiane pliki spec mają być ponawiane natychmiast, czy przesun
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ Domyślnie ustawione jest `false`, więc logi są wypisywane w czasie rzeczywist
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ Określa, czy WebdriverIO automatycznie sprawdza wszystkie asercje miękkie (sof
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ Usługi (services) przejmują konkretne zadanie, którym nie chcesz się zajmowa
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ Określa framework testowy używany przez testrunner WDIO.
 
 </Option>
 
-### mochaOpts, jasmineOpts i cucumberOpts
+### mochaOpts, jasmineOpts i cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ Opcje specyficzne dla danego frameworka. Sprawdź w dokumentacji adaptera framew
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ Lista funkcji (features) Cucumbera z numerami wierszy (przy [użyciu frameworka 
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ Określa, w jakim interwale reportery powinny sprawdzać, czy są zsynchronizowa
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ Określa maksymalny czas, jaki reportery mają na zakończenie przesyłania wszy
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ Argumenty Node do przekazania podczas uruchamiania procesów potomnych.
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ Włącza profilowanie CPU dla procesu workera. Profil zostanie wygenerowany auto
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ Włącza profilowanie sterty (Heap) dla procesu workera. Zrzut zostanie wygenero
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ Katalog, w którym zostaną zapisane profile CPU (`.cpuprofile`) i profile stert
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ Lista wzorców tekstowych obsługujących glob, które informują testrunner, ab
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ Aby celowo zaktualizować snapshoty, uruchom `wdio run wdio.conf.ts --updateSnap
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ Zobacz dokumentację `tsx`: https://tsx.is/dev-api/node-cli#custom-tsconfig-json
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ Uruchamia wirtualny ekran na czas przebiegu w systemie Linux, gdy nie jest ustaw
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ Który serwer wyświetlania uruchomić. `auto` próbuje Weston i przełącza si�
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ Instaluje brakujący serwer wyświetlania za pomocą systemowego menedżera paki
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ Sposób działania wbudowanej instalacji: `root` instaluje tylko przy uruchomien
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ Polecenie uruchamiane zamiast wbudowanej instalacji, w niezmienionej postaci i b
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ Szerokość ekranu wirtualnego wyświetlacza w pikselach.
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ Wysokość ekranu wirtualnego wyświetlacza w pikselach.
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ Głębia kolorów wirtualnego wyświetlacza. Tylko Xvfb.
 
 </Option>
 
-## Hooki
+## Hooki {#hooks}
 
 Testrunner WDIO pozwala ustawić hooki wywoływane w określonych momentach cyklu życia testu. Umożliwia to wykonywanie niestandardowych akcji (np. zrobienie zrzutu ekranu, jeśli test się nie powiedzie).
 
@@ -775,7 +775,7 @@ Każdy hook otrzymuje jako parametr określone informacje o cyklu życia (np. in
 
 **Błędy, których nie raportuje żaden test:** w Jasmine i Cucumber promise, który zostaje odrzucony, gdy nie jest uruchomiony żaden test ani krok, przed zakończeniem workera (na przykład polecenie bez `await` w ostatnim hooku `afterEach` lub w hooku `after`), powoduje niepowodzenie przebiegu, a worker zapisuje go w logu jako `Unhandled promise rejection that no test reports`. Worker kontynuuje działanie, więc reportery nadal zapisują swoje raporty. Jeśli hook czeka na ten promise, worker kończy działanie 60 sekund po swojej ostatniej aktywności, również ze swoimi raportami. Błąd rzucony, gdy nie jest uruchomiony żaden test ani krok (na przykład w timerze), po rozpoczęciu testów natychmiast kończy workera, wraz z jego raportami. Gdy worker kończy działanie w ten sposób, hooki, które jeszcze się nie wykonały (na przykład `after` lub `afterSession`), nie są uruchamiane. Przed rozpoczęciem testów (w hookach `beforeSession` i `before` lub podczas uruchamiania sesji) rzucony błąd natychmiast kończy workera bez raportów, ponieważ żaden test jeszcze się nie wykonał, a odrzucony promise podlega powyższym zasadom. Podczas działania testów Mocha sama obsługuje te błędy: ignoruje nieobsłużone odrzucenie, a błąd rzucony po zakończeniu przebiegu kończy workera. Browser runner (`runner: 'browser'`) nie stosuje tych zasad.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 Wykonywany raz przed uruchomieniem wszystkich workerów.
 
@@ -784,7 +784,7 @@ Parametry:
 - `config` (`object`): obiekt konfiguracji WebdriverIO
 - `param` (`object[]`): lista szczegółów capabilities
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 Wykonywany przed utworzeniem procesu workera; może służyć do zainicjowania określonej usługi dla tego workera, a także do asynchronicznej modyfikacji środowiska uruchomieniowego.
 
@@ -796,7 +796,7 @@ Parametry:
 - `args` (`object`): obiekt, który zostanie scalony z główną konfiguracją po zainicjowaniu workera
 - `execArgv` (`string[]`): lista argumentów tekstowych przekazanych do procesu workera
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 Wykonywany zaraz po zakończeniu procesu workera.
 
@@ -808,7 +808,7 @@ Parametry:
 - `retries` (`number`): liczba użytych ponownych prób na poziomie spec, zgodnie z definicją w [_"Dodawanie ponownych prób dla poszczególnych plików spec"_](./Retry.md#add-retries-on-a-per-specfile-basis)
 - `signal` (`string`): sygnał, który zakończył workera, np. `SIGSEGV`, lub `null`, jeśli zakończył się samodzielnie
 
-### beforeSession
+### beforeSession {#beforesession}
 
 Wykonywany tuż przed zainicjowaniem sesji webdriver i frameworka testowego. Pozwala modyfikować konfigurację w zależności od capability lub spec.
 
@@ -818,7 +818,7 @@ Parametry:
 - `caps` (`object`): zawiera capabilities dla sesji, która zostanie utworzona w workerze
 - `specs` (`string[]`): specyfikacje do uruchomienia w procesie workera
 
-### before
+### before {#before}
 
 Wykonywany przed rozpoczęciem wykonywania testów. W tym momencie masz dostęp do wszystkich zmiennych globalnych, takich jak `browser`. To idealne miejsce do definiowania niestandardowych poleceń.
 
@@ -828,7 +828,7 @@ Parametry:
 - `specs` (`string[]`): specyfikacje do uruchomienia w procesie workera
 - `browser` (`object`): instancja utworzonej sesji przeglądarki/urządzenia
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 Hook wykonywany przed rozpoczęciem zestawu testów (tylko w Mocha/Jasmine)
 
@@ -836,7 +836,7 @@ Parametry:
 
 - `suite` (`object`): szczegóły zestawu testów
 
-### beforeHook
+### beforeHook {#beforehook}
 
 Hook wykonywany *przed* rozpoczęciem hooka w obrębie zestawu testów (np. uruchamiany przed wywołaniem beforeEach w Mocha)
 
@@ -845,7 +845,7 @@ Parametry:
 - `test` (`object`): szczegóły testu
 - `context` (`object`): kontekst testu (reprezentuje obiekt World w Cucumber)
 
-### afterHook
+### afterHook {#afterhook}
 
 Hook wykonywany *po* zakończeniu hooka w obrębie zestawu testów (np. uruchamiany po wywołaniu afterEach w Mocha)
 
@@ -855,7 +855,7 @@ Parametry:
 - `context` (`object`): kontekst testu (reprezentuje obiekt World w Cucumber)
 - `result` (`object`): wynik hooka (zawiera właściwości `error`, `result`, `duration`, `passed`, `retries`)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 Funkcja wykonywana przed testem (tylko w Mocha, Jasmine i Vitest).
 
@@ -866,7 +866,7 @@ Parametry:
 
 W Mocha i Jasmine rzucenie [`SevereServiceError`](./CustomServices.md#service-error-handling) w tym hooku powoduje niepowodzenie testu: jego treść nie jest wykonywana, natomiast `afterTest` jest nadal wywoływany z tym błędem.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 Uruchamiany przed wykonaniem polecenia WebdriverIO. W przypadku polecenia elementu jest uruchamiany, zanim WebdriverIO zacznie czekać na element (zobacz [Automatyczne oczekiwanie](./AutoWait.md)).
 
@@ -875,7 +875,7 @@ Parametry:
 - `commandName` (`string`): nazwa polecenia
 - `args` (`*`): argumenty, które otrzymałoby polecenie
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 Uruchamiany po wykonaniu polecenia WebdriverIO. W przypadku polecenia elementu jest uruchamiany po zakończeniu oczekiwania na element. Gdy WebdriverIO ponawia polecenie elementu (na przykład po napotkaniu nieaktualnego elementu), hook otrzymuje wynik lub błąd ostatniej próby.
 
@@ -886,7 +886,7 @@ Parametry:
 - `result` (`*`): wynik polecenia
 - `error` (`Error`): obiekt błędu, jeśli wystąpił
 
-### afterTest
+### afterTest {#aftertest}
 
 Funkcja wykonywana po zakończeniu testu (w Mocha, Jasmine i Vitest). Jest również uruchamiana po przekroczeniu limitu czasu testu. W Mocha następny test rozpoczyna się po zakończeniu tego hooka (Mocha czeka na niego maksymalnie przez jeszcze jeden limit czasu testu, zobacz [Limity czasu](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)).
 
@@ -903,7 +903,7 @@ Parametry:
 
 W Mocha i Jasmine rzucenie [`SevereServiceError`](./CustomServices.md#service-error-handling) w tym hooku powoduje niepowodzenie testu, który przeszedł, np. jeśli przeglądarka zalogowała błędy podczas testu. Test, który już się nie powiódł, zachowuje swój własny błąd, a pominięty test pozostaje pominięty. Wszystkie hooki `afterTest` są wywoływane, zanim test zostanie oznaczony jako nieudany, więc nadal otrzymują `result.passed` równe `true`.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 Hook wykonywany po zakończeniu zestawu testów (tylko w Mocha/Jasmine)
 
@@ -911,7 +911,7 @@ Parametry:
 
 - `suite` (`object`): szczegóły zestawu testów
 
-### after
+### after {#after}
 
 Wykonywany po zakończeniu wszystkich testów. Nadal masz dostęp do wszystkich zmiennych globalnych z testu.
 
@@ -921,7 +921,7 @@ Parametry:
 - `caps` (`object`): zawiera capabilities dla sesji, która zostanie utworzona w workerze
 - `specs` (`string[]`): specyfikacje do uruchomienia w procesie workera
 
-### afterSession
+### afterSession {#aftersession}
 
 Wykonywany zaraz po zakończeniu sesji webdriver.
 
@@ -931,7 +931,7 @@ Parametry:
 - `caps` (`object`): zawiera capabilities dla sesji, która zostanie utworzona w workerze
 - `specs` (`string[]`): specyfikacje do uruchomienia w procesie workera
 
-### onComplete
+### onComplete {#oncomplete}
 
 Wykonywany po zamknięciu wszystkich workerów, gdy proces ma się zakończyć. Błąd rzucony w hooku onComplete spowoduje niepowodzenie przebiegu testów.
 
@@ -942,7 +942,7 @@ Parametry:
 - `caps` (`object`): zawiera capabilities dla sesji, która zostanie utworzona w workerze
 - `result` (`object`): obiekt wyników zawierający wyniki testów
 
-### onReload
+### onReload {#onreload}
 
 Wykonywany, gdy następuje odświeżenie.
 
@@ -951,7 +951,7 @@ Parametry:
 - `oldSessionId` (`string`): identyfikator sesji starej sesji
 - `newSessionId` (`string`): identyfikator sesji nowej sesji
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 Uruchamiany przed Feature w Cucumber.
 
@@ -960,7 +960,7 @@ Parametry:
 - `uri` (`string`): ścieżka do pliku feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): obiekt feature Cucumbera
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 Uruchamiany po Feature w Cucumber.
 
@@ -969,7 +969,7 @@ Parametry:
 - `uri` (`string`): ścieżka do pliku feature
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): obiekt feature Cucumbera
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 Uruchamiany przed scenariuszem (Scenario) w Cucumber.
 
@@ -978,7 +978,7 @@ Parametry:
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): obiekt world zawierający informacje o pickle i kroku testu
 - `context` (`object`): obiekt World Cucumbera
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 Uruchamiany po scenariuszu (Scenario) w Cucumber.
 
@@ -991,7 +991,7 @@ Parametry:
 - `result.duration` (`number`): czas trwania scenariusza w milisekundach
 - `context` (`object`): obiekt World Cucumbera
 
-### beforeStep
+### beforeStep {#beforestep}
 
 Uruchamiany przed krokiem (Step) w Cucumber.
 
@@ -1001,7 +1001,7 @@ Parametry:
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): obiekt scenariusza Cucumbera
 - `context` (`object`): obiekt World Cucumbera
 
-### afterStep
+### afterStep {#afterstep}
 
 Uruchamiany po kroku (Step) w Cucumber.
 
@@ -1015,7 +1015,7 @@ Parametry:
 - `result.duration` (`number`): czas trwania scenariusza w milisekundach
 - `context` (`object`): obiekt World Cucumbera
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 Hook wykonywany przed wykonaniem asercji WebdriverIO.
 
@@ -1026,7 +1026,7 @@ Parametry:
 - `params.expectedValue`: wartość przekazana do matchera
 - `params.options`: opcje asercji
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 Hook wykonywany po wykonaniu asercji WebdriverIO.
 

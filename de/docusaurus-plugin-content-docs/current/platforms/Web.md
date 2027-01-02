@@ -6,7 +6,7 @@ description: Richten Sie WebdriverIO End-to-End-, Komponenten-, visuelle und Bar
 
 WebdriverIO automatisiert Desktop-Browser (Chrome, Chromium, Firefox, Microsoft Edge und Safari) über Standard-Browsertreiber. Standardmäßig versucht es, eine [WebDriver BiDi](/docs/automationProtocols)-Session zu öffnen, den bidirektionalen Nachfolger des klassischen WebDriver-Protokolls. BiDi ermöglicht Funktionen wie Network Mocking und die Emulation von Web-APIs. Setzen Sie `wdio:enforceWebDriverClassic: true` in Ihren Capabilities, um dies zu deaktivieren. Sie müssen Treiber nicht selbst installieren: Legen Sie einen `browserName` fest, und WebdriverIO lädt den passenden Chromedriver, Geckodriver oder Edgedriver herunter und startet ihn. Es installiert außerdem Chrome, Chromium oder Firefox, wenn keine lokale Installation gefunden wird. Microsoft Edge muss bereits installiert sein, und Safaridriver wird mit macOS ausgeliefert. Derselbe Testrunner kann mit dem Browser Runner auch Tests innerhalb des Browsers ausführen. Dies umfasst Unit- und Komponententests für React, Vue, Svelte, SolidJS, Preact, Lit und Stencil.
 
-## Schnellstart
+## Schnellstart {#quick-start}
 
 Erstellen Sie ein Projekt interaktiv mit `npm init wdio@latest .`. Mit `--yes` werden die Standardeinstellungen gewählt: Mocha, Chrome und Page Objects. Um ein Projekt manuell einzurichten, installieren Sie den Testrunner, einen Framework-Adapter, einen Reporter und `tsx` für TypeScript:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 Jede Capability erhält eigene Worker-Prozesse, sodass die Spec sowohl in Chrome als auch in Firefox ausgeführt wird. Weitere gültige `browserName`-Werte sind `chromium`, `msedge` und `safari`. Um headless auszuführen, fügen Sie Browser-Argumente wie `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }` hinzu. Siehe [Run Browser Headless](/docs/capabilities#run-browser-headless) für Firefox und Edge; Safari hat keinen Headless-Modus.
 
-## Wählen Sie Ihren Weg
+## Wählen Sie Ihren Weg {#choose-your-path}
 
 End-to-End-Tests über Browser hinweg:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Der Browser Runner benötigt `@wdio/browser-runner`. Das React-Preset benötigt außerdem `@vitejs/plugin-react`, und die Leitfäden empfehlen `@testing-library/react` zum Rendern. Presets gibt es für `vue`, `svelte`, `solid`, `react`, `preact` und `stencil`. Für alles andere verwenden Sie stattdessen `viteConfig`.
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 - Chrome startet in der CI nicht mit „user data directory is already in use“ oder „DevToolsActivePort file doesn't exist“: siehe [Headless & Display Servers](/docs/headless-and-display-servers#troubleshooting).
 - Hover- oder `moveTo()`-Tests schlagen sporadisch fehl, wenn ein sichtbarer Browser und parallele Worker unter Windows oder unter Xvfb auf Linux verwendet werden: Wenn sich das Browserfenster eines anderen Workers unter dem Mauszeiger des Betriebssystems öffnet oder schließt, erhält die darunterliegende Seite echte Mausereignisse. Führen Sie die Tests headless aus, mit `wdio run --headless` oder den Argumenten aus [Run Browser Headless](/docs/capabilities#run-browser-headless). Unter Linux vermeidet auch [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`) dieses Problem.
@@ -127,7 +127,7 @@ Der Browser Runner benötigt `@wdio/browser-runner`. Das React-Preset benötigt 
 - Treiber oder Browser können hinter einem Proxy nicht heruntergeladen werden: siehe [Custom Driver Download Host](/docs/capabilities#custom-driver-download-host) und [Proxy Setup](/docs/proxy).
 - Instabile Tests: siehe [Retry Flaky Tests](/docs/retry) und [Debugging](/docs/debugging).
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Configuration](/docs/configuration)-Referenz für jede `wdio.conf.ts`-Option.
 - [TypeScript Setup](/docs/typescript) und [Frameworks](/docs/frameworks) (Mocha, Jasmine, Cucumber).

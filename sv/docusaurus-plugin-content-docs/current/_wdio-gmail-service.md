@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 En WebdriverIO-plugin för att hämta e-postmeddelanden från Google Mail med hjälp av [Gmail Tester](https://github.com/levz0r/gmail-tester).
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att behålla `wdio-gmail-service` som en `devDependency` i din package.json.
 
@@ -29,13 +29,13 @@ Du kan enkelt göra det genom att:
 npm install wdio-gmail-service --save-dev
 ```
 
-## Användning
+## Användning {#usage}
 
-### Gmail-autentisering
+### Gmail-autentisering {#gmail-authentication}
 
 Du behöver följa instruktionerna på [Gmail Tester](https://github.com/levz0r/gmail-tester) för att skapa `credentials.json` (OAuth2-autentiseringsfilen) och `token.json` (OAuth2-token).
 
-### Konfiguration
+### Konfiguration {#configuration}
 
 Lägg till tjänsten genom att lägga till `gmail` i tjänstlistan, t.ex.:
 
@@ -55,23 +55,23 @@ export const config = {
 };
 ```
 
-## Tjänstalternativ
+## Tjänstalternativ {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 Absolut sökväg till en credentials JSON-fil.
 
 Typ: `string`
 
 Krävs: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 Absolut sökväg till en token JSON-fil.
 
 Typ: `string`
 
 Krävs: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 Intervallet mellan kontroller av Gmail-inkorgen.
 
 Typ: `number`
@@ -80,7 +80,7 @@ Standard: `10`
 
 Krävs: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 Den maximala tiden att vänta på att hitta e-postmeddelandet för de angivna filtren.
 
 Typ: `number`
@@ -90,7 +90,7 @@ Standard: `60`
 Krävs: `false`
 
 
-## Skriva tester
+## Skriva tester {#writing-tests}
 
 I ditt WebdriverIO-test kan du nu kontrollera om ett e-postmeddelande har tagits emot.
 
@@ -104,46 +104,46 @@ describe('Example', () => {
 })
 ```
 
-## `checkInbox`-parametrar
+## `checkInbox`-parametrar {#checkinbox-parameters}
 
 Kommandoparametrarna kräver minst en av `from`, `to`, eller `subject`:
 
-### `from`
+### `from` {#from}
 Filtrera på e-postadressen till mottagaren.
 
 Typ: `String`
 
-### `to`
+### `to` {#to}
 Filtrera på e-postadressen till avsändaren.
 
 Typ: `String`
 
-### `subject`
+### `subject` {#subject}
 Filtrera på ämnet för e-postmeddelandet.
 
 Typ: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 Ange till true för att hämta avkodade e-postinnehåll.
 
 Typ: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 Ange till true för att hämta base64-kodade e-postbilagor.
 
 Typ: `boolean`
 
-### `before`
+### `before` {#before}
 Filtrera meddelanden mottagna före det angivna datumet.
 
 Typ: `Date`
 
-### `after`
+### `after` {#after}
 Filtrera meddelanden mottagna efter det angivna datumet.
 
 Typ: `Date`
 
-### `label`
+### `label` {#label}
 Standardetiketten är 'INBOX', men kan ändras till 'SPAM', 'TRASH' eller en anpassad etikett. För en fullständig lista över inbyggda etiketter, se https://developers.google.com/gmail/api/guides/labels?hl=en
 
 Typ: `String`

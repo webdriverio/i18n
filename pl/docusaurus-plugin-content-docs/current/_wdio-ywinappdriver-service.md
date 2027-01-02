@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Ta usługa pomaga w bezproblemowym uruchomieniu serwera ywinappdriver podczas wykonywania testów z [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html). Uruchamia [ywinappdriver](https://github.com/licanhua/YWinAppDriver) w procesie potomnym.
 
-## Instalacja
+## Instalacja {#installation}
 
 ```bash
 npm install wdio-ywinappdriver-service --save-dev
@@ -19,7 +19,7 @@ npm install wdio-ywinappdriver-service --save-dev
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj.](https://webdriver.io/docs/gettingstarted.html)
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Aby korzystać z usługi, należy dodać `ywinappdriver` do tablicy usług:
 
@@ -32,7 +32,7 @@ export.config = {
 };
 ```
 
-## Opcje
+## Opcje {#options}
 
 Następujące opcje można dodać do pliku wdio.conf.js. Aby zdefiniować opcje dla usługi, należy dodać usługę do listy `services` w następujący sposób:
 
@@ -50,7 +50,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 Ścieżka, w której powinny być przechowywane wszystkie logi z serwera ywinappdriver.
 
@@ -70,7 +70,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 Aby użyć własnej instalacji winappdriver, np. zainstalowanej globalnie, określ polecenie, które powinno zostać uruchomione.
 
@@ -90,7 +90,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 Lista argumentów przekazywanych bezpośrednio do `ywinappdriver`.
 

@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ![Dot Reporter](/img/dot.png "Dot Reporter")
 
-## 安装
+## 安装 {#installation}
 
 最简单的方法是通过以下方式将`@wdio/dot-reporter`作为devDependency保存在你的`package.json`中：
 
@@ -21,7 +21,7 @@ npm install @wdio/dot-reporter --save-dev
 
 关于如何安装`WebdriverIO`的说明可以在[这里](/docs/gettingstarted)找到。
 
-## 配置
+## 配置 {#configuration}
 
 以下代码显示了默认的wdio测试运行器配置。只需将`'dot'`作为报告器添加到数组中。
 

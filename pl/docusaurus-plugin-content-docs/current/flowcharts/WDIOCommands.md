@@ -5,7 +5,7 @@ description: "Zapoznaj się z diagramami przepływu pokazującymi, jak polecenia
 ---
 Ten diagram przepływu przedstawia ogólny przegląd poleceń run, repl, config i install z @wdio/cli.
 
-## Parsowanie argumentów CLI
+## Parsowanie argumentów CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## Polecenie `run`
+## Polecenie `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Polecenia `repl`, `install` i `config`
+## Polecenia `repl`, `install` i `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

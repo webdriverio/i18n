@@ -10,18 +10,18 @@ C'est le moyen le plus rapide de diagnostiquer un test instable (flaky) : la com
 
 Disponible sur tous les adaptateurs - **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** (JavaScript et Python) et **[Nightwatch.js](/docs/devtools/nightwatch)**. Le filtre de relance diffère selon le framework (WebdriverIO `--spec` plus un grep, Selenium `--grep` / `--testNamePattern`, Nightwatch `DEVTOOLS_RERUN_LABEL`, identifiants de nœuds pytest) ; le tableau de bord est identique.
 
-## Démo
+## Démo {#demo}
 
 ![Preserve & Rerun Demo](/img/devtools/preserve-rerun.gif)
 
-## Fonctionnement
+## Fonctionnement {#how-it-works}
 
 1. Exécutez vos tests normalement. Lorsqu'un test se termine à l'état **failed**, survolez sa ligne dans la barre latérale.
 2. Une icône bug-play (🐞▶) apparaît à côté du bouton de relance ▶ habituel. Elle ne s'affiche que sur les lignes de test/suite en échec, là où une relance simple est déjà prise en charge (par ex. les scénarios Cucumber sur la ligne du scénario, les tests Mocha/Jasmine sur la ligne du test ou de la suite).
 3. Cliquez dessus. DevTools capture un instantané de l'exécution en échec, puis relance uniquement ce test avec les réponses réseau enregistrées lors de l'exécution en échec (voir [Rejouer le réseau enregistré, ou relancer en direct](#replay-the-recorded-network-or-rerun-live)).
 4. L'onglet **Compare** s'ouvre avec les deux exécutions alignées par commande. Le point de divergence et l'erreur d'assertion (**Expected vs Received**) sont signalés.
 
-## Rejouer le réseau enregistré, ou relancer en direct
+## Rejouer le réseau enregistré, ou relancer en direct {#replay-the-recorded-network-or-rerun-live}
 
 Preserve & Rerun relance l'échec tel qu'il s'est produit : avec les réponses réseau enregistrées lors de l'exécution en échec. Une fois que vous avez choisi **Rerun live** dans Compare, Preserve & Rerun sur ce test relance également en direct, jusqu'à ce que vous choisissiez de nouveau **Replay network**. L'onglet **Compare** relance ensuite le test par rapport à cette même référence, aussi souvent que vous le souhaitez, de deux manières :
 
@@ -43,7 +43,7 @@ Dans une relance rejouée, la section réseau de Compare marque chaque requête 
 
 Le rejeu nécessite WebDriver BiDi, que fournissent Chrome, Edge et Firefox. Dans Chrome et Edge, les chargements de page, les scripts et les images atteignent toujours le serveur : ChromeDriver ne peut pas répondre à un chargement de page retenu pendant qu'un clic ou une autre commande WebDriver l'attend. Si la référence n'a rien enregistré que ce navigateur puisse servir (une page rendue côté serveur dans Chrome, ou une session Safari ou Appium), Preserve & Rerun relance en direct à la place et **Replay network** ne relance pas, et un avis dans le tableau de bord en indique la raison. Un navigateur de relance sans BiDi journalise un avertissement et laisse ses requêtes atteindre le serveur.
 
-## Fonctionnalités clés
+## Fonctionnalités clés {#key-features}
 
 - **Instantané + relance en un clic** - Préservez l'exécution en échec et ré-exécutez-la avec son réseau enregistré en une seule action, sans modification de code ni redémarrage de toute la suite.
 - **Alignement commande par commande** - Les deux exécutions sont disposées côte à côte et alignées par commande, de sorte que les différences ressortent instantanément.
@@ -57,13 +57,13 @@ Le rejeu nécessite WebDriver BiDi, que fournissent Chrome, Edge et Firefox. Dan
 - **Tri des tests instables** - Voyez quelle commande a différé entre une réussite et un échec sans relire les logs.
 - **Rejouer ou relancer en direct** - Relancez par rapport à la même référence avec des réponses d'API enregistrées ou en direct, pour distinguer une cause liée aux données d'une cause liée au timing ou au code.
 
-## Limitations
+## Limitations {#limitations}
 
 - **Replay** ne sert que les appels effectués par la page avec `fetch` ou `XMLHttpRequest` (et, dans Firefox, les chargements de page dont le HTML a été enregistré). Une redirection n'est pas elle-même rejouée ; la requête vers laquelle elle mène l'est.
 - **Ordre réseau et décalage d'horloge** : la position d'une requête est déterminée à partir de l'horloge du navigateur et celle de chaque commande à partir de celle du test runner. Sur une grille distante dont les horloges diffèrent, une requête peut se retrouver du mauvais côté d'une commande et afficher une différence `order` qui n'a pas eu lieu.
 - **Cucumber** : la relance par étape est désactivée car le filtre `--name` de Cucumber cible les scénarios, et non les étapes Gherkin individuelles. Preserve & Rerun au niveau du scénario fonctionne toujours.
 
-## Enregistrer l'ordre des événements de la page
+## Enregistrer l'ordre des événements de la page {#recording-the-order-of-page-events}
 
 Une relance rejouée répond à chaque requête avec le corps qu'elle avait dans l'exécution préservée. Un test qui n'échoue que lorsque les mêmes réponses arrivent dans un ordre différent, une instabilité liée au timing, réussirait ou échouerait toujours aléatoirement si le rejeu ignorait cet ordre. `recordOrder: true` l'enregistre, et Replay network le reproduit ensuite.
 
@@ -75,19 +75,19 @@ Avec l'option activée, chaque page numérote les événements qui lui parvienne
 
 Chaque commande de test est également placée dans cet ordre : avant son exécution, l'adaptateur lit la position de la page, ce qui coûte un appel à la page par commande. Chaque adaptateur l'enregistre : WebdriverIO, Selenium (JavaScript) et Nightwatch avec `recordOrder: true`, et l'adaptateur Python avec `record_order` (voir [Selenium](/docs/devtools/selenium)). L'ordre est conservé avec le test que Preserve & Rerun préserve, et les fichiers de trace le contiennent sous `trace.order`. Avec l'option désactivée, ce qui est le comportement par défaut, rien n'est enregistré et aucun appel supplémentaire n'est effectué.
 
-### Rejouer dans l'ordre enregistré
+### Rejouer dans l'ordre enregistré {#replaying-in-the-recorded-order}
 
 Lorsque l'exécution préservée a enregistré son ordre, Replay network rejoue cet ordre ainsi que les corps. Chaque réponse `fetch` ou `XMLHttpRequest`, timer et frame d'animation est retenu, puis libéré un par un dans l'ordre où la page de l'exécution préservée l'a vu, avant la commande de test qui le suivait dans cette exécution. L'horloge de la page n'avance qu'à l'heure enregistrée de chaque événement libéré, et `Math.random` reçoit une graine. Un échec causé par l'ordre dans lequel les choses se sont produites, par exemple une réponse arrivant avant une autre ou après un clic, échoue alors à chaque rejeu.
 
 Ce que le rejeu ne peut pas suivre (une requête que la page n'effectue jamais, un timer qu'elle ne définit jamais) est ignoré et journalisé, et ce sont les propres assertions du test qui déterminent le résultat. Seule la frame principale est ordonnée, et un timer retenu que le rejeu n'a pas libéré 5 secondes après son échéance s'exécute de lui-même, de sorte qu'un script qui l'attend ne peut pas rester bloqué.
 
-### Marques d'ordre dans Compare
+### Marques d'ordre dans Compare {#order-marks-in-compare}
 
 La section réseau de Compare marque une requête `order` lorsque sa réponse est arrivée avant une commande dans une exécution et après celle-ci dans l'autre, et `answer order` lorsqu'elle a reçu sa réponse avant une autre requête dans une exécution et après celle-ci dans l'autre. Chaque `fetch` ou XHR ayant reçu une réponse dans les deux exécutions affiche sa place parmi les réponses de cette exécution (« answered 1st »), en rouge là où elle a changé. Avec `recordOrder`, la ligne sous le verdict indique aussi l'ordre dans lequel la page de l'exécution en échec a vu ses réponses, timers et saisies, par exemple « Failed run's page saw: answer /settings › timer › answer /user › click », de sorte qu'un rejeu ayant conservé cet ordre, et qui correspond donc sur chaque ligne, le mentionne tout de même.
 
 Un rejeu sans ordre enregistré répond à chaque requête enregistrée dès que la page la demande, de sorte que les requêtes auxquelles il a répondu ne portent ni marque ni rang ; ses requêtes en direct restent comparées.
 
-### Vérifier si un rejeu a suivi l'enregistrement
+### Vérifier si un rejeu a suivi l'enregistrement {#whether-a-replay-followed-the-recording}
 
 Chaque rejeu se vérifie par rapport à l'enregistrement, et l'interprétation de Compare sous **Latest run** commence par le résultat. Il n'y a pas de mode distinct à choisir.
 
@@ -97,7 +97,7 @@ Chaque rejeu se vérifie par rapport à l'enregistrement, et l'interprétation d
 
 WebdriverIO, Selenium (JavaScript) et Nightwatch comparent la page avec l'enregistrement lorsque l'exécution a enregistré son ordre. L'adaptateur Python rapporte les événements et les appels, sans la comparaison de page.
 
-### Requêtes absentes de l'enregistrement
+### Requêtes absentes de l'enregistrement {#requests-the-recording-does-not-have}
 
 Un `fetch` ou `XMLHttpRequest` absent de l'enregistrement n'atteint jamais le serveur pendant un rejeu. La page refuse, avant son envoi, une requête dont l'exécution préservée n'a jamais demandé la méthode et le chemin, comme le ferait une erreur réseau, et un appel au-delà de ceux que l'enregistrement a effectués vers une URL est mis en échec lors de l'interception. Une requête dont l'URL change à chaque exécution, comme un paramètre de requête anti-cache ou de session, correspond tout de même : lorsque son URL exacte ne correspond pas, elle prend le prochain appel enregistré ayant la même méthode et le même chemin.
 

@@ -45,7 +45,7 @@ module.exports = {
 
 अब तक, हम मानते हैं कि आपने टेस्ट लिख लिए हैं और परिणाम ```./testresults/``` फ़ोल्डर में जनरेट हो रहे हैं, और आपका Bamboo चालू है।
 
-## Bamboo में अपने टेस्ट इंटीग्रेट करें
+## Bamboo में अपने टेस्ट इंटीग्रेट करें {#integrate-your-tests-in-bamboo}
 
 1. अपना Bamboo प्रोजेक्ट खोलें
     > एक नया प्लान बनाएं, अपनी रिपॉज़िटरी लिंक करें (सुनिश्चित करें कि यह हमेशा आपकी रिपॉज़िटरी के नवीनतम संस्करण की ओर इशारा करे) और अपने स्टेज बनाएं
@@ -72,15 +72,15 @@ module.exports = {
 
 एक बार उपरोक्त *रॉकेट साइंस* पूरा हो जाने के बाद, कृपया प्लान को सक्षम करें और इसे चलाएं। आपका अंतिम आउटपुट इस प्रकार होगा:
 
-## सफल टेस्ट
+## सफल टेस्ट {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## फेल टेस्ट
+## फेल टेस्ट {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## फेल और फिक्स
+## फेल और फिक्स {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

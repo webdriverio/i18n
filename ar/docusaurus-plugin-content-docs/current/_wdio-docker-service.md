@@ -9,13 +9,13 @@ custom_edit_url: https://github.com/stsvilik/wdio-docker-service/edit/master/REA
 
 هذه الخدمة مخصصة للاستخدام مع [WebdriverIO](http://webdriver.io/) وتساعد في تشغيل اختبارات وظيفية/تكاملية ضد/باستخدام تطبيقات حاويات. وهي تستخدم خدمة [Docker](https://www.docker.com/) الشهيرة (مثبتة بشكل منفصل) لتشغيل الحاويات.
 
-## لماذا تستخدمها؟
+## لماذا تستخدمها؟ {#why-use-it}
 مثالياً، يجب أن تعمل اختباراتك في نوع من خط أنابيب CI/CD حيث غالباً لا توجد متصفحات "حقيقية" وموارد أخرى يعتمد عليها تطبيقك. مع ظهور Docker، يمكن وضع جميع تبعيات التطبيق الضرورية في حاويات. مع هذه الخدمة يمكنك تشغيل حاوية التطبيق أو [docker-selenium](https://github.com/SeleniumHQ/docker-selenium) في نظام CI الخاص بك وفي عزلة تامة (بافتراض أن CI يمكن أن يكون لديه Docker مثبت كتبعية). نفس الشيء قد ينطبق على التطوير المحلي إذا كان تطبيقك يحتاج إلى مستوى من العزلة عن نظام التشغيل الرئيسي الخاص بك.
 
-## كيف تعمل
+## كيف تعمل {#how-it-works}
 ستقوم الخدمة بتشغيل صورة Docker موجودة، وبمجرد أن تكون جاهزة، ستبدأ اختبارات WebdriverIO التي يجب أن تعمل ضد تطبيقك الموجود في الحاوية.
 
-## التثبيت
+## التثبيت {#installation}
 
 قم بتشغيل:
 
@@ -25,7 +25,7 @@ npm install wdio-docker-service --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت WebdriverIO [هنا](https://webdriver.io/docs/gettingstarted).
 
-## التكوين
+## التكوين {#configuration}
 بشكل افتراضي، تتوفر Google Chrome وFirefox وPhantomJS عند تثبيتها على نظام المضيف. 
 لاستخدام الخدمة، تحتاج إلى إضافة `docker` إلى مصفوفة الخدمات الخاصة بك:
 
@@ -38,9 +38,9 @@ exports.config = {
 };
 ```
 
-## الخيارات
+## الخيارات {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 خيارات مختلفة مطلوبة لتشغيل حاوية docker
 
 النوع: `Object`
@@ -64,14 +64,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 علامة اسم حاوية Docker. يمكن أن تكون محلية أو من Docker HUB.
 
 النوع: `String`
 
 مطلوب: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 التكوين الذي يتحقق من جاهزية الحاويات الخاصة بك قبل بدء الاختبارات. عادة ما يكون هذا عبارة عن عنوان URL للمضيف المحلي.
 إذا لم يتم تكوين healthCheck، فسيبدأ Webdriver في تشغيل الاختبارات مباشرة بعد بدء حاوية Docker، وهو ما قد يكون مبكرًا جدًا بالنظر إلى أنه يستغرق وقتًا لبدء خدمة الويب داخل حاوية Docker.
 
@@ -96,7 +96,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 خريطة الخيارات المستخدمة بواسطة أمر `docker run`. لمزيد من التفاصيل حول أمر `run`، انقر [هنا](https://docs.docker.com/edge/engine/reference/commandline/run/).
 
 سيتم تحويل أي خيار من حرف واحد إلى `-[option]` (مثل `d: true` -> `-d`). 
@@ -117,25 +117,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 أي وسيطات قد ترغب في تمريرها إلى الحاوية. تتوافق مع `[ARG...]` في واجهة سطر أوامر Docker run.
 
 النوع: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 أي أمر قد ترغب في تمريره إلى الحاوية. يتوافق مع `[COMMAND]` في واجهة سطر أوامر Docker run.
 
 النوع: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 طريقة رد الاتصال التي يتم استدعاؤها عندما يكون تطبيق Docker جاهزًا. يتم تحديد الجاهزية من خلال القدرة على اختبار عنوان URL للـ `healthCheck`.
 
 النوع: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 المسار إلى المكان الذي يجب تخزين سجلات حاوية docker فيه
 
 النوع: `String`
 
-## حالات استخدام الاختبار / الوصفات
+## حالات استخدام الاختبار / الوصفات {#testing-use-cases--recipes}
 يرجى زيارة [Wiki](https://github.com/stsvilik/wdio-docker-service/wiki) الخاص بنا لمزيد من التفاصيل.

@@ -37,7 +37,7 @@ export const config = {
 
 För att även köra testerna *inuti* en spec-fil samtidigt, var och ett i sitt eget webbläsarfönster, se [Parallella tester i en spec-fil](./ParallelTests.md).
 
-## Ärv från huvudkonfigurationsfilen
+## Ärv från huvudkonfigurationsfilen {#inherit-from-main-config-file}
 
 Om du kör din testsvit i flera miljöer (t.ex. dev och integration) kan det hjälpa att använda flera konfigurationsfiler för att hålla det hanterbart.
 
@@ -67,7 +67,7 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## Gruppera test-specs i sviter
+## Gruppera test-specs i sviter {#grouping-test-specs-in-suites}
 
 Du kan gruppera test-specs i sviter och köra enskilda specifika sviter istället för alla.
 
@@ -105,7 +105,7 @@ Eller kör flera sviter samtidigt:
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## Gruppera test-specs för att köras sekventiellt
+## Gruppera test-specs för att köras sekventiellt {#grouping-test-specs-to-run-sequentially}
 
 Som beskrivits ovan finns det fördelar med att köra testerna samtidigt. Det finns dock fall där det skulle vara fördelaktigt att gruppera tester så att de körs sekventiellt i en enda instans. Exempel på detta är främst när det finns en stor uppsättningskostnad, t.ex. transpilering av kod eller provisionering av molninstanser, men det finns också avancerade användningsmodeller som drar nytta av denna möjlighet.
 
@@ -156,7 +156,7 @@ Detta kör filerna som matchar mönstret ovan i följande ordning:
   ]
 ```
 
-## Kör utvalda tester
+## Kör utvalda tester {#run-selected-tests}
 
 I vissa fall kanske du bara vill köra ett enda test (eller en delmängd av tester) i dina sviter.
 
@@ -188,7 +188,7 @@ Den här funktionen hjälper dig att uppnå samma mål.
 
 När alternativet `--spec` anges skriver det över alla mönster som definierats av konfigurationens `specs` eller en capabilitys `wdio:specs`.
 
-## Exkludera utvalda tester
+## Exkludera utvalda tester {#exclude-selected-tests}
 
 Om du behöver exkludera specifika spec-filer från en körning kan du använda parametern `--exclude` (Mocha, Jasmine) eller feature (Cucumber).
 
@@ -220,7 +220,7 @@ För att exkludera alla specs med ordet ”dialog” i spec-filnamnen kan du anv
 wdio wdio.conf.js --exclude dialog
 ```
 
-### Exkludera en hel svit
+### Exkludera en hel svit {#exclude-an-entire-suite}
 
 Du kan också exkludera en hel svit efter namn. Om exkluderingsvärdet matchar ett svitnamn som definierats i din konfiguration och inte ser ut som en filsökväg kommer hela sviten att hoppas över:
 
@@ -244,7 +244,7 @@ Om du anger både `--suite X` och `--exclude X` har exkluderingen företräde oc
 
 När alternativet `--exclude` anges ersätter det mönstren i konfigurationens `exclude`. En capabilitys `wdio:exclude` gäller fortfarande.
 
-## Kör sviter och test-specs
+## Kör sviter och test-specs {#run-suites-and-test-specs}
 
 Kör en hel svit tillsammans med enskilda specs.
 
@@ -252,7 +252,7 @@ Kör en hel svit tillsammans med enskilda specs.
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## Kör flera specifika test-specs
+## Kör flera specifika test-specs {#run-multiple-specific-test-specs}
 
 Ibland är det nödvändigt&mdash;i samband med kontinuerlig integration och i andra sammanhang&mdash;att ange flera uppsättningar specs som ska köras. WebdriverIO:s kommandoradsverktyg `wdio` accepterar filnamn som skickas via pipe (från `find`, `grep` eller andra).
 
@@ -264,7 +264,7 @@ grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 
 _**Obs:** Detta kommer_ inte _att skriva över flaggan `--spec` för att köra en enskild spec._
 
-## Köra specifika tester med MochaOpts
+## Köra specifika tester med MochaOpts {#running-specific-tests-with-mochaopts}
 
 Du kan också filtrera vilken specifik `suite|describe` och/eller `it|test` du vill köra genom att skicka ett Mocha-specifikt argument: `--mochaOpts.grep` till wdio CLI.
 
@@ -275,7 +275,7 @@ wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 
 _**Obs:** Mocha filtrerar testerna efter att WDIO-testköraren har skapat instanserna, så du kan se att flera instanser startas utan att faktiskt köras._
 
-## Exkludera specifika tester med MochaOpts
+## Exkludera specifika tester med MochaOpts {#exclude-specific-tests-with-mochaopts}
 
 Du kan också filtrera vilken specifik `suite|describe` och/eller `it|test` du vill exkludera genom att skicka ett Mocha-specifikt argument: `--mochaOpts.invert` till wdio CLI. `--mochaOpts.invert` gör motsatsen till `--mochaOpts.grep`
 
@@ -286,7 +286,7 @@ wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|rege
 
 _**Obs:** Mocha filtrerar testerna efter att WDIO-testköraren har skapat instanserna, så du kan se att flera instanser startas utan att faktiskt köras._
 
-## Avbryt testningen efter ett fel
+## Avbryt testningen efter ett fel {#stop-testing-after-failure}
 
 Med alternativet `bail` kan du be WebdriverIO att sluta testa efter att något test har misslyckats.
 
@@ -295,7 +295,7 @@ Detta är användbart med stora testsviter när du redan vet att ditt bygge komm
 Alternativet `bail` förväntar sig ett tal som anger hur många testfel som kan inträffa innan WebDriver stoppar hela testkörningen. Standardvärdet är `0`, vilket innebär att alla test-specs som kan hittas alltid körs.
 
 Se [Alternativsidan](configuration) för ytterligare information om bail-konfigurationen.
-## Hierarki för körningsalternativ
+## Hierarki för körningsalternativ {#run-options-hierarchy}
 
 När du anger vilka specs som ska köras finns det en viss hierarki som avgör vilket mönster som har företräde. För närvarande fungerar det så här, från högsta till lägsta prioritet:
 
@@ -304,7 +304,7 @@ När du anger vilka specs som ska köras finns det en viss hierarki som avgör v
 
 Om endast konfigurationsparametern anges kommer den att användas för alla capabilities. Om mönstret däremot definieras på capability-nivå kommer det att användas istället för konfigurationens mönster. Slutligen kommer alla spec-mönster som definieras på kommandoraden att skriva över alla andra angivna mönster.
 
-### Använda spec-mönster definierade i capabilities
+### Använda spec-mönster definierade i capabilities {#using-capability-defined-spec-patterns}
 
 När du definierar ett spec-mönster på capability-nivå skriver det över alla mönster som definierats på konfigurationsnivå. Detta är användbart när tester behöver separeras baserat på skiljande enhetscapabilities. I sådana fall är det mer användbart att använda ett generiskt spec-mönster på konfigurationsnivå och mer specifika mönster på capability-nivå.
 

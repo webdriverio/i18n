@@ -23,7 +23,7 @@ Ein Browser, der einen Befehl nicht implementiert, lehnt den Aufruf mit seinem e
 
 `emulate` gibt eine Funktion zurück, die diesen Scope zurücksetzt. [`browser.restore()`](/docs/api/browser/restore) setzt alle aktiven Scopes zurück oder die Scopes, die Sie angeben.
 
-## Geolokalisierung
+## Geolokalisierung {#geolocation}
 
 Ändern Sie die Geolokalisierung des Browsers auf einen bestimmten Bereich, z. B.:
 
@@ -48,7 +48,7 @@ Damit die Seite beim Auslesen einer Position fehlschlägt:
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Farbschema und andere Media Features
+## Farbschema und andere Media Features {#color-scheme-and-other-media-features}
 
 Ändern Sie das Media Feature `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` ist ein anderer Befehl. Er setzt das Forced-Colors-Theme (`'light'` oder `'dark'`), nicht das Media Feature `forced-colors`. Dieses Media Feature bleibt bei `media` als `forcedColors: 'none' | 'active'`.
 
-## User Agent
+## User Agent {#user-agent}
 
 Ändern Sie den User Agent des Browsers über:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Dies ist die User-Agent-Überschreibung des Browsers. Es handelt sich nicht um eine gepatchte `navigator.userAgent`-Eigenschaft. Browser-Hersteller stellen den User Agent zunehmend als veraltet ein.
 
-## Online-Status
+## Online-Status {#online-state}
 
 Versetzen Sie den Browsing-Kontext in den Offline-Modus:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` sendet `emulation.setNetworkConditions` mit `{ type: 'offline' }`. Fetch, WebSocket und WebTransport schlagen fehl, und [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) folgt entsprechend. `true` sowie das Zurücksetzen des Scopes heben die Bedingung auf. Durchsatz und Latenz verbleiben bei [`throttleNetwork`](/docs/api/browser/throttleNetwork). BiDi-Netzwerkbedingungen unterstützen nur den Offline-Modus.
 
-## Locale, Zeitzone und Touch
+## Locale, Zeitzone und Touch {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` ist ein BCP-47-Tag. `timezone` ist ein IANA-Name oder ein Offset wie `+02:00`. `touch` entspricht `maxTouchPoints` und muss eine Ganzzahl `>= 1` sein. Das Zurücksetzen von `touch` hebt die Überschreibung auf. Der Wert `0` kann nicht gesetzt werden.
 
-## Bildschirm, Ausrichtung und Layout
+## Bildschirm, Ausrichtung und Layout {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` akzeptiert nur `true`. Der Spezifikationswert ist `true | null`, daher gibt es kein `false`. Das Zurücksetzen hebt es auf. `textLayout` akzeptiert nur `'mobile'`. `scripting` kann nur deaktiviert werden. Die Spezifikation kann Scripting nicht erzwingen. `scrollbar` ist `'classic'` oder `'overlay'`.
 
-## Uhr
+## Uhr {#clock}
 
 Sie können die Systemuhr des Browsers mit dem Befehl [`emulate`](/docs/emulation) ändern. Er überschreibt native globale zeitbezogene Funktionen, sodass diese synchron über `clock.tick()` oder das zurückgegebene Clock-Objekt gesteuert werden können. Dies umfasst die Steuerung von:
 
@@ -132,7 +132,7 @@ Sie können die Systemuhr des Browsers mit dem Befehl [`emulate`](/docs/emulatio
 
 Die Uhr startet bei der Unix-Epoche (Zeitstempel 0). Das bedeutet, dass ein neues Date-Objekt in Ihrer Anwendung das Datum 1. Januar 1970 hat, wenn Sie dem `emulate`-Befehl keine weiteren Optionen übergeben.
 
-##### Beispiel
+##### Beispiel {#example}
 
 Beim Aufruf von `browser.emulate('clock', { ... })` werden die globalen Funktionen sofort für die aktuelle Seite sowie für alle folgenden Seiten überschrieben, z. B.:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Gerät
+## Gerät {#device}
 
 Der `emulate`-Befehl unterstützt auch die Emulation eines bestimmten mobilen oder Desktop-Geräts. Dies sollte keinesfalls für mobiles Testen verwendet werden, da sich Desktop-Browser-Engines von mobilen unterscheiden. Dies sollte nur verwendet werden, wenn Ihre Anwendung ein spezifisches Verhalten für kleinere Viewport-Größen bietet.
 

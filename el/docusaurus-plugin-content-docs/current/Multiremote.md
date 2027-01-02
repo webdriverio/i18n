@@ -19,7 +19,7 @@ description: "Ελέγξτε πολλαπλές συνεδρίες προγρά�
 
 Οι περισσότερες εντολές multi-remote επιστρέφουν έναν πίνακα αποτελεσμάτων. Το πρώτο αποτέλεσμα αντιστοιχεί στο capability που ορίστηκε πρώτο στο αντικείμενο capabilities, το δεύτερο αποτέλεσμα στο δεύτερο capability, και ούτω καθεξής. Η `mock()` επιστρέφει ένα `MultiRemoteMock` αντί για πίνακα. Δείτε [Τι επιστρέφει η mock()](#what-mock-returns).
 
-## Χρήση σε Αυτόνομη Λειτουργία
+## Χρήση σε Αυτόνομη Λειτουργία {#using-standalone-mode}
 
 Ακολουθεί ένα παράδειγμα για το πώς να δημιουργήσετε ένα instance multi-remote σε __αυτόνομη λειτουργία__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Χρήση του WDIO Testrunner
+## Χρήση του WDIO Testrunner {#using-wdio-testrunner}
 
 Για να χρησιμοποιήσετε το multi-remote στο WDIO testrunner, απλώς ορίστε το αντικείμενο `capabilities` στο `wdio.conf.js` σας ως αντικείμενο με τα ονόματα των προγραμμάτων περιήγησης ως κλειδιά (αντί για λίστα capabilities):
 
@@ -188,7 +188,7 @@ assert.true(
 
 Το MultiRemote κάνει εύκολο και βολικό τον έλεγχο πολλαπλών προγραμμάτων περιήγησης, είτε θέλετε να κάνουν το ίδιο πράγμα παράλληλα, είτε διαφορετικά πράγματα συντονισμένα.
 
-### Τι επιστρέφει η `$`
+### Τι επιστρέφει η `$` {#what--returns}
 
 Σε ένα multi-remote πρόγραμμα περιήγησης, οι `$`, `custom$` και `react$` επιστρέφουν ένα `MultiRemoteElement`. Σε ένα multi-remote στοιχείο, οι `shadow$`, `nextElement`, `previousElement` και `parentElement` επιστρέφουν επίσης ένα. Οι εντολές του εκτελούνται σε κάθε instance, και η `getInstance` δίνει το στοιχείο ενός προγράμματος περιήγησης.
 
@@ -200,7 +200,7 @@ await button.click()                                  // κάνει κλικ σ�
 await button.getInstance('myChromeBrowser').click()  // κάνει κλικ μόνο στο Chrome
 ```
 
-### Τι επιστρέφει η `$$`
+### Τι επιστρέφει η `$$` {#what--returns-1}
 
 Σε ένα multi-remote πρόγραμμα περιήγησης, η `$$` επιστρέφει ένα `MultiRemoteElementArray`. Κάθε καταχώρηση είναι ένα `MultiRemoteElement` που απευθύνεται σε όλα τα instances ταυτόχρονα, και ο ίδιος ο πίνακας φέρει τις ίδιες πληροφορίες με ένα κανονικό `ElementArray`. Οι `custom$$`, `react$$` και, σε ένα multi-remote στοιχείο, η `shadow$$` επιστρέφουν το ίδιο είδος λίστας.
 
@@ -272,7 +272,7 @@ selected.getInstance('myChromeBrowser') // το mock του Chrome, ανεξάρ
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Πρόσβαση σε instances προγραμμάτων περιήγησης με συμβολοσειρές μέσω του αντικειμένου browser
+## Πρόσβαση σε instances προγραμμάτων περιήγησης με συμβολοσειρές μέσω του αντικειμένου browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 Εκτός από την πρόσβαση στο instance του προγράμματος περιήγησης μέσω των καθολικών μεταβλητών τους (π.χ. `myChromeBrowser`, `myFirefoxBrowser`), μπορείτε επίσης να τα προσπελάσετε μέσω του αντικειμένου `browser`, π.χ. `browser["myChromeBrowser"]` ή `browser["myFirefoxBrowser"]`. Μπορείτε να λάβετε μια λίστα με όλα τα instances σας μέσω του `browser.instances`. Αυτό είναι ιδιαίτερα χρήσιμο όταν γράφετε επαναχρησιμοποιήσιμα βήματα τεστ που μπορούν να εκτελεστούν σε οποιοδήποτε πρόγραμμα περιήγησης, π.χ.:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Έλεγχοι (Assertions)
+## Έλεγχοι (Assertions) {#assertions}
 
 Οι matchers `expect` υποστηρίζουν multi-remote προγράμματα περιήγησης, στοιχεία και mocks. Από προεπιλογή, κάθε instance πρέπει να ταιριάζει με την αναμενόμενη τιμή:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Για όλους τους υποστηριζόμενους matchers και την απαιτούμενη διαμόρφωση, δείτε τον [οδηγό multi-remote του expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Πρόσβαση σε ένα instance
+## Πρόσβαση σε ένα instance {#accessing-one-instance}
 
 Τα ονόματα των instances δεν είναι ιδιότητες του multi-remote προγράμματος περιήγησης ή ενός multi-remote στοιχείου. Τα `browser.myChromeBrowser` και `elem.myChromeDriver` δεν ορίζονται. Ζητήστε τη συνεδρία με τη `getInstance`, ή περιορίστε το multi-remote αντικείμενο με τη `select`:
 

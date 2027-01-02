@@ -228,3 +228,39 @@ test('translateFile reports a translated file', TIMEOUT, async () => {
     assert.equal(await translateFile(source, target, 'it'), true)
     assert.equal(await fs.readFile(target, 'utf-8'), answer)
 })
+
+// translated headings keep the English anchors (#97)
+test('translateFile keeps the English heading ids', TIMEOUT, async () => {
+    const source = path.join(tmpDir, 'headings.md')
+    const target = path.join(tmpDir, 'out', 'headings.md')
+    await fs.writeFile(source, ['---', 'id: hello', 'title: Hello', '---', '', '# Hello', '', '## Custom Selector Strategies', ''].join('\n'))
+    await fs.writeFile(process.env.I18N_CACHE_FILE!, '{}')
+    calls.length = 0
+    resultType = 'succeeded'
+    answer = ['---', 'id: hello', 'title: Ciao', '---', '', '# Ciao', '', '## Selettori personalizzati', ''].join('\n')
+
+    assert.equal(await translateFile(source, target, 'it'), true)
+    // the model gets the ids to keep
+    const request = calls.find((c) => c.path === '/v1/messages/batches')!
+    const prompt = JSON.stringify(request.body.requests[0].params.messages)
+    assert.match(prompt, /## Custom Selector Strategies \{#custom-selector-strategies\}/)
+    assert.match(prompt, /keep the heading id at its end exactly as it is/)
+    // the written file has them, whatever the model did (h1 gets none)
+    const written = (await fs.readFile(target, 'utf-8')).split('\n')
+    assert.ok(written.includes('## Selettori personalizzati {#custom-selector-strategies}'), written.join('\n'))
+    assert.ok(written.includes('# Ciao'), written.join('\n'))
+})
+
+test('translateFile refuses a translation that lost a heading', TIMEOUT, async () => {
+    const source = path.join(tmpDir, 'lost.md')
+    const target = path.join(tmpDir, 'out', 'lost.md')
+    await fs.writeFile(source, ['---', 'id: hello', 'title: Hello', '---', '', '## One', '', '## Two', ''].join('\n'))
+    await fs.writeFile(process.env.I18N_CACHE_FILE!, '{}')
+    resultType = 'succeeded'
+    answer = ['---', 'id: hello', 'title: Ciao', '---', '', '## Uno e due', ''].join('\n')
+
+    assert.equal(await translateFile(source, target, 'it'), false)
+    await assert.rejects(fs.access(target))
+    // not in the cache: the next run tries the file again
+    assert.deepEqual(JSON.parse(await fs.readFile(process.env.I18N_CACHE_FILE!, 'utf-8')), {})
+})

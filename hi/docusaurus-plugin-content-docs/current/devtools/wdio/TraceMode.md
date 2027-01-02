@@ -8,7 +8,7 @@ description: "DevTools ट्रेस मोड से headless ट्रेस
 
 ट्रेस मोड **live मोड के साथ mutually exclusive** है, यानी हर सेशन के लिए इनमें से एक चुनें। इंटरैक्टिव रूप से डिबग करने वाले लोगों के लिए live मोड सही है। रन की तुलना (diff) करने वाले एजेंट या आर्टिफ़ैक्ट इकट्ठा करने वाले CI बॉट के लिए trace मोड सही है।
 
-## सक्षम करें
+## सक्षम करें {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Selenium और Nightwatch भी यही ट्रेस पाइपलाइन देते हैं। फ़्रेमवर्क-विशिष्ट enable सिंटैक्स के लिए उनके एडैप्टर पेज देखें: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode)।
 
-## आर्टिफ़ैक्ट के अंदर क्या है
+## आर्टिफ़ैक्ट के अंदर क्या है {#whats-inside-the-artifact}
 
 | फ़ाइल | सामग्री |
 |---|---|
@@ -53,7 +53,7 @@ Selenium और Nightwatch भी यही ट्रेस पाइपला�
 | `resources/<sha1>` | नेटवर्क response bodies, और पेजों द्वारा उपयोग की गई stylesheets और fonts (देखें [`traceResources`](#stylesheets-and-fonts-traceresources)), content-addressed |
 | `page-resources.ndjson` | स्टोर की गई stylesheets और fonts का index, प्रति URL एक पंक्ति। कुछ भी स्टोर न होने पर यह फ़ाइल नहीं बनती |
 
-### "action" किसे माना जाता है
+### "action" किसे माना जाता है {#what-counts-as-an-action}
 
 ट्रेस एंट्री बनने से पहले commands एक allow-list से छाने जाते हैं। ट्रेस में आने वाले उदाहरण:
 
@@ -71,7 +71,7 @@ Selenium और Nightwatch भी यही ट्रेस पाइपला�
 
 यह allow-list [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts) में `ACTION_MAP` है।
 
-### कौन-से actions पेज कैप्चर करते हैं
+### कौन-से actions पेज कैप्चर करते हैं {#which-actions-capture-the-page}
 
 ट्रेस-मोड की हर action row में पेज का एक capture होता है: स्क्रीनशॉट, accessibility tree और element सूची, और native app पर page source भी। हर capture के लिए driver से पेज पढ़ना पड़ता है, जिसमें समय लगता है। इसलिए हर एडैप्टर capture सिर्फ़ उन्हीं commands के लिए लेता है जो पेज बदल सकते हैं।
 
@@ -79,7 +79,7 @@ Reads और waits (`getText`, `isDisplayed`, `waitForDisplayed`, …) तथा
 
 Selenium, Nightwatch और Python बाकी हर command को कैप्चर करते हैं। इसमें वे commands भी शामिल हैं जो allow-list में न होते हुए भी navigate कर सकते हैं (`executeScript`, `actions`, Nightwatch `submitForm`)। अगर किसी टेस्ट के आख़िरी capture के बाद reads आते हैं, तो ये टेस्ट के अंत में एक और capture लेते हैं। इससे navigate करने वाले click के बाद के reads में वही पेज दिखता है जिस पर click ले गया था।
 
-### Waits
+### Waits {#waits}
 
 टेस्ट में लिखा गया हर wait एक row होता है, जिसका नाम उस चीज़ पर रखा जाता है जिसका इंतज़ार किया गया:
 
@@ -102,7 +102,7 @@ Wait की condition द्वारा चलाए गए commands उसक�
 | Selenium (JavaScript) | `driver.wait(...)`। `until.elementLocated` उसके locator पर `waitForElementLocated` (`Element.waitForExist`) है, `until.elementIsVisible` `waitForElementVisible` (`Element.waitForDisplayed`) है, और कोई भी अन्य condition `wait` (`Browser.waitForFunction`) है, जिसका label condition का description होता है। | Condition द्वारा चलाए गए commands। Element wait के `findElement(s)` polls live डैशबोर्ड में nest होते हैं, लेकिन हर locator lookup की तरह ट्रेस से बाहर रहते हैं। |
 | Selenium (Python) | `WebDriverWait(...).until(...)` और `until_not(...)`। `EC.presence_of_element_located` `waitForElementLocated` (`Element.waitForExist`) है, `EC.visibility_of_element_located` `waitForElementVisible` (`Element.waitForDisplayed`) है, और कोई भी अन्य condition, हर `until_not` सहित, `wait` (`Browser.waitForFunction`) है। इसका label condition होता है (`expected_conditions` condition के लिए उसका नाम और arguments)। | JavaScript जैसा ही। |
 
-## आउटपुट फ़ॉर्मैट — `traceFormat`
+## आउटपुट फ़ॉर्मैट — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -116,7 +116,7 @@ Wait की condition द्वारा चलाए गए commands उसक�
 
 `zip` फ़र्स्ट-पार्टी [`show-trace` player](/docs/devtools/trace-player) में या trace.webdriver.io पर [hosted player](/docs/devtools/trace-player#hosted-player) में खुलता है। `ndjson-directory` ट्रेस अन्य compatible trace viewers में खुलता है। इसे `show-trace` में खोलने के लिए पहले zip कर लें।
 
-## ट्रेस granularity — `traceGranularity`
+## ट्रेस granularity — `traceGranularity` {#trace-granularity--tracegranularity}
 
 एक रन कितने ट्रेस आर्टिफ़ैक्ट बनाता है:
 
@@ -144,7 +144,7 @@ Wait की condition द्वारा चलाए गए commands उसक�
 
 पूरे रन को एक साथ `npx show-trace test-results/` से खोलें। player हर टेस्ट को उसके परिणाम के साथ सूचीबद्ध करता है, failures पहले (देखें [पूरा रन खोलना](/docs/devtools/trace-player#opening-a-whole-run))।
 
-## Retention — `tracePolicy`
+## Retention — `tracePolicy` {#retention--tracepolicy}
 
 डिफ़ॉल्ट रूप से हर ट्रेस रखा जाता है (`'on'`)। सिर्फ़ काम के ट्रेस रखने के लिए policy सेट करें। यह `traceGranularity: 'test'` के साथ आदर्श है:
 
@@ -171,7 +171,7 @@ Retry-aware policies एक प्रति-प्रयास **outcome ledger*
 
 > Retry-aware retention **WebdriverIO** (mocha / cucumber) और **Selenium** (mocha) के लिए end-to-end सत्यापित है। **Nightwatch** में `retain-on-failure` काम करता है, लेकिन बाकी retry-aware policies उसी में बदल जाती हैं। वजह यह है कि Nightwatch का `--retries` किसी testcase को आंतरिक रूप से फिर चलाता है और प्रति-टेस्ट hooks दोबारा नहीं चलाता। WDIO का cross-process `specFileRetries` भी (प्रति-worker) ledger के दायरे से बाहर है। विवरण के लिए [Nightwatch एडैप्टर पेज](/docs/devtools/nightwatch#trace-mode) देखें।
 
-## Dense filmstrip — `filmstrip`
+## Dense filmstrip — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **डिफ़ॉल्ट रूप से** ट्रेस एक **dense, निरंतर** screencast रिकॉर्ड करता है, ताकि player में scrub करते समय playback एक frame से दूसरे पर कूदने की बजाय smooth चले। Dense frames प्रति-action frames (जिनमें DOM snapshots होते हैं) के साथ रहते हैं। हर action के लिए सिर्फ़ एक frame रिकॉर्ड करने के लिए `filmstrip: false` सेट करें। इससे ट्रेस छोटा होता है और कोई निरंतर recorder नहीं चलता:
 
@@ -194,7 +194,7 @@ Retry-aware policies एक प्रति-प्रयास **outcome ledger*
 
 `filmstrip` तीनों एडैप्टरों (WebdriverIO / Selenium / Nightwatch) पर उपलब्ध है।
 
-## Stylesheets और fonts: `traceResources`
+## Stylesheets और fonts: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 डिफ़ॉल्ट रूप से ट्रेस अपने पेजों द्वारा उपयोग की गई stylesheets और fonts को स्टोर करता है। Player पेज को replay करते समय इन्हें टेस्ट की जा रही साइट से लोड करने की बजाय archive से लेता है। इसलिए साइट बदलने के बाद भी, और उस viewer के लिए भी जो साइट तक नहीं पहुँच सकता, replay किया गया पेज वैसा ही render होता है। Images अब भी साइट से लोड होती हैं।
 
@@ -227,7 +227,7 @@ Python एडैप्टर भी इन्हें स्टोर करत
 - कोई network row तभी हटाई जाती है जब वह निश्चित रूप से read हो। Browser के अपने start time के बिना वाली row, या जिसे browser ने stylesheet या font load के रूप में चिह्नित किया हो, बनी रहती है। इसलिए कभी-कभी कोई read दूसरी row के रूप में दिख सकता है।
 - Native app में कोई document नहीं होता, इसलिए कुछ भी स्टोर नहीं होता।
 
-## प्रति-टेस्ट screenshot और video — `screenshot` / `video`
+## प्रति-टेस्ट screenshot और video — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 `traceGranularity: 'test'` पर हर टेस्ट एक standalone screenshot और/या एक प्रति-टेस्ट video slice भी बना सकता है। यह failure पर screenshot/video लेने के जाने-पहचाने तरीके जैसा ही है:
 
@@ -253,7 +253,7 @@ Python एडैप्टर भी इन्हें स्टोर करत
 
 > `screencast.enabled` अलग है: यह **live-मोड** की निरंतर `.webm` रिकॉर्डिंग है और trace मोड में अनदेखा किया जाता है। Trace मोड में `filmstrip` (ट्रेस में dense frames) या प्रति-टेस्ट `video` का उपयोग करें। Screencast tuning फ़ील्ड (`quality`, `maxWidth`, `pollIntervalMs`, …) अब भी उसी recorder पर लागू होते हैं जो चल रहा हो।
 
-## Artifacts manifest — `emitArtifactsManifest`
+## Artifacts manifest — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 यह ट्रेस के बगल में एक `devtools-artifacts-<sessionId>.json` लिखता है। यह एक सामान्य index है जिसे reporters और CI बनाए गए आर्टिफ़ैक्ट खोजने के लिए पढ़ते हैं: हर ट्रेस / screenshot / video, और हर टेस्ट की स्थिति।
 
@@ -277,7 +277,7 @@ Manifest के फ़ॉर्मैट से जुड़ी बातें:
 
 फ़ील्ड-स्तर का reference: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts)।
 
-## Assertions — `captureAssertions`
+## Assertions — `captureAssertions` {#assertions--captureassertions}
 
 Assertions ट्रेस में पूर्ण action rows के रूप में दिखती हैं। यह डिफ़ॉल्ट रूप से चालू है; बंद करने के लिए `captureAssertions: false` सेट करें।
 
@@ -298,7 +298,7 @@ Assertion row उस element का नाम बताती है जिस�
 
 WebdriverIO का `browser.getTitle()` अपनी अलग `Page.getTitle` row है, और `expect(browser).toHaveTitle(...)` उस read में एक `expect.toHaveTitle` row के रूप में समा जाता है।
 
-## Capture की लागत मापना
+## Capture की लागत मापना {#measuring-capture-cost}
 
 Trace-मोड रन live रन से धीमा होता है, क्योंकि हर कैप्चर किए गए action के लिए एडैप्टर driver के ज़रिए पेज पढ़ता है: url, title, accessibility tree, element सूची और एक screenshot। Native app में इनमें से कोई page read नहीं होता। उसका capture एक screenshot और page source होता है, और element सूची तथा accessibility tree page source से ही बनते हैं। Page source सबसे महँगा हिस्सा है: Android capture का लगभग आधा, और iOS capture का ज़्यादातर हिस्सा। यह समय कहाँ जाता है, यह देखने के लिए trace-मोड रन पर `DEVTOOLS_CAPTURE_TIMING=1` सेट करें:
 
@@ -326,7 +326,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 यह variable सिर्फ़ मापता है: कुछ भी अलग तरीके से कैप्चर नहीं होता। इसे सेट न करने पर कुछ भी मापा या लिखा नहीं जाता। यह हर एडैप्टर पर एक जैसा काम करता है।
 
-## मोबाइल टेस्टिंग
+## मोबाइल टेस्टिंग {#mobile-testing}
 
 Appium sessions live और trace दोनों मोड में कैप्चर होते हैं। इनके बीच अंतर device से नहीं, बल्कि capabilities में मौजूद **browser name** से तय होता है:
 
@@ -336,7 +336,7 @@ Appium sessions live और trace दोनों मोड में कैप�
 
 ट्रेस का `context-options` platform, model और OS version रिकॉर्ड करता है, ताकि viewer frames को सही label दे। उदाहरण `pnpm demo:wdio:mobile` से चलाएँ (साथ ही `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`)। पूरे reference के लिए **[Mobile Testing](/docs/devtools/mobile)** देखें।
 
-## आर्टिफ़ैक्ट देखना
+## आर्टिफ़ैक्ट देखना {#viewing-the-artifact}
 
 ट्रेस को फ़र्स्ट-पार्टी **[Trace Player](/docs/devtools/trace-player)** में खोलें। यह एक समर्पित read-only player मोड में WebdriverIO DevTools UI है:
 
@@ -358,7 +358,7 @@ Player आपको ये सुविधाएँ देता है:
 
 बिना कुछ install किए ट्रेस खोलने, या उसका link साझा करने के लिए [trace.webdriver.io](https://trace.webdriver.io) पर [hosted player](/docs/devtools/trace-player#hosted-player) का उपयोग करें। यह zip को आपके browser टैब में ही parse करता है और कुछ भी upload नहीं करता। यह `?trace=<url>` से किसी URL का zip खोलता है, और एक [link](/docs/devtools/trace-player#links) यह बता सकता है कि कौन-सा action और टैब खुलना चाहिए।
 
-## A11y टैब में locators
+## A11y टैब में locators {#locators-in-the-a11y-tab}
 
 हर एडैप्टर के साथ आने वाला `show-trace` bin उसी archive को DevTools player में खोलता है। Player में एक अतिरिक्त **A11y टैब** होता है: हर action पर कैप्चर किया गया accessibility tree, जहाँ किसी row पर क्लिक करने से उस element का locator कॉपी हो जाता है।
 
@@ -372,7 +372,7 @@ Player आपको ये सुविधाएँ देता है:
 
 LLM / एजेंट के उपयोग के लिए `transcript.md` सीधे पढ़ें। यह actions का selectors और values के साथ एक संक्षिप्त Markdown रूप है।
 
-## और जानें
+## और जानें {#learn-more}
 
 - **[Trace Player](/docs/devtools/trace-player)**: पूरा `show-trace` player walkthrough, सुविधाएँ और keyboard shortcuts।
 - **[Allure Integration](/docs/devtools/allure)**: trace / screenshot / video आर्टिफ़ैक्ट Allure report से कैसे जुड़ते हैं।

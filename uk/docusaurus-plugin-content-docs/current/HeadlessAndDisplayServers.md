@@ -6,7 +6,7 @@ description: Запуск браузерів у headed-режимі та дес�
 
 У Linux, коли дисплей недоступний, testrunner запускає віртуальний сервер дисплея на час виконання: [Weston](https://gitlab.freedesktop.org/wayland/weston) у headless-режимі або, як запасний варіант, [Xvfb](https://xorg.freedesktop.org/archive/current/doc/man/man1/Xvfb.1.xhtml) (X Virtual Framebuffer). На цій сторінці описано, коли це відбувається, як це налаштувати та як воно поводиться в CI і Docker. У більшості конфігурацій достатньо встановити Weston або Xvfb у ваш образ або вказати `displayServerAutoInstall: true` у конфігурації.
 
-## Коли використовувати віртуальний дисплей, а коли нативний headless-режим
+## Коли використовувати віртуальний дисплей, а коли нативний headless-режим {#when-to-use-a-virtual-display-vs-native-headless}
 
 Віртуальний дисплей надає браузерам і застосункам екран там, де його немає, наприклад на CI-раннерах і в контейнерах. Залишайте його, якщо:
 
@@ -16,7 +16,7 @@ description: Запуск браузерів у headed-режимі та дес�
 
 Для браузерних тестів, яким не потрібне видиме вікно, нативний headless-режим, наприклад `--headless=new` у Chrome, має менші накладні витрати. Використовуйте разом із ним `displayServerEnabled: false`, інакше testrunner все одно запустить сервер дисплея. Так само робіть, коли всі ваші браузери працюють у хмарному сервісі або на віддаленому гріді, адже локально дисплей нічому не потрібен.
 
-## Як це працює
+## Як це працює {#how-it-works}
 
 Testrunner запускає один сервер дисплея перед хуком `onPrepare` будь-якого сервісу та встановлює його змінні середовища в `process.env`:
 
@@ -39,13 +39,13 @@ Testrunner запускає сервер дисплея лише тоді, ко�
 
 Якщо дисплей уже існує, testrunner використовує його та нічого не запускає. Якщо встановлено лише `WAYLAND_DISPLAY`, наприклад Weston, який запускає ваш CI, testrunner однаково встановлює `XDG_SESSION_TYPE`, `GDK_BACKEND` і `ELECTRON_OZONE_PLATFORM_HINT` у значення `wayland` на час запуску. Це гарантує, що браузери використовуватимуть правильний дисплей, перевизначаючи успадковані значення, як-от `XDG_SESSION_TYPE=tty` після входу через SSH, які спрямували б їх до X11, де сервера немає. Так відбувається навіть із `displayServerEnabled: false`, оскільки цей параметр керує лише тим, чи запускається сервер дисплея.
 
-### Який сервер дисплея використовується
+### Який сервер дисплея використовується {#which-display-server-is-used}
 
 Зі значенням за замовчуванням `displayServer: 'auto'` testrunner спершу пробує Weston, а потім Xvfb. Встановлені сервери перевіряються до будь-якого встановлення, тож наявний Xvfb буде використано замість встановлення Weston. Якщо Weston не вдається запустити, testrunner переходить на Xvfb. Якщо не запускається жоден сервер дисплея, testrunner записує попередження в лог, і запуск продовжується без нього. З `displayServer: 'wayland'` або `displayServer: 'xvfb'` testrunner пробує лише відповідний сервер.
 
 Підтримується Weston 10 і новіші. Ubuntu 22.04 і Debian 11 постачаються з Weston 9, а Enterprise Linux 9 з увімкненим EPEL отримує Weston 8, тому там встановіть `displayServer: 'xvfb'`. Weston запускається без Xwayland, тож не надає `DISPLAY`. Якщо вашим тестам або інструментам потрібен X11, наприклад `xdotool`, `xclip` чи Java-застосунок, встановіть `displayServer: 'xvfb'`.
 
-### Фокус вікна
+### Фокус вікна {#window-focus}
 
 Усі воркери використовують один і той самий дисплей. У WebdriverIO v9 кожен воркер обгортався в `xvfb-run` і отримував власний дисплей, тому його браузер завжди мав фокус. Тепер браузери на основі Chromium, як-от Chrome і Edge, можуть не мати фокуса: під Weston жодне вікно не отримує фокус, а під Xvfb фокус має лише останнє відкрите вікно. Введення через WebDriver і далі доходить до сторінки, але `document.hasFocus()` повертає `false`, події `focus` не спрацьовують, а стилі `:focus` не застосовуються. Якщо ваші тести залежать від фокуса, увімкніть емуляцію фокуса — експериментальну команду Chrome DevTools Protocol (CDP), яка зберігається між завантаженнями сторінок:
 
@@ -62,7 +62,7 @@ export const config: WebdriverIO.Config = {
 
 Firefox це не стосується, оскільки під WebDriver він вважає свої сторінки сфокусованими.
 
-### Самостійні скрипти
+### Самостійні скрипти {#standalone-scripts}
 
 Testrunner сам запускає сервер дисплея. Самостійний скрипт, який викликає `remote()`, може запустити його за допомогою `startDisplayDaemonFromConfig` з `@wdio/display-server`. Функція приймає ті самі параметри `displayServer*`, встановлює змінні дисплея в `process.env`, щоб браузер їх успадкував, і відновлює їх під час `stop()`:
 
@@ -84,9 +84,9 @@ try {
 
 Також можна запустити скрипт під `xvfb-run`, як у розділі [Використання наявного дисплея](#using-an-existing-display).
 
-## Налаштування браузерів
+## Налаштування браузерів {#browser-setup}
 
-### Браузери, які запускає WebdriverIO
+### Браузери, які запускає WebdriverIO {#browsers-webdriverio-launches}
 
 Ці браузери не потребують налаштування:
 
@@ -95,7 +95,7 @@ try {
 - Застосунки Electron: Electron 38 і новіші дотримуються `XDG_SESSION_TYPE`, а Electron з 28 по 37 — `ELECTRON_OZONE_PLATFORM_HINT`, яке також встановлює сервер дисплея. Electron 27 і старіші покладаються на прапорець `--ozone-platform=wayland`, який WebdriverIO додає під час запуску застосунку через Chromedriver.
 - Firefox і GTK-застосунки, як-от застосунки Tauri, обирають Wayland на основі `WAYLAND_DISPLAY` і `GDK_BACKEND`. Firefox до версії 120 не тестувався.
 
-### Браузери, які WebdriverIO не запускає
+### Браузери, які WebdriverIO не запускає {#browsers-webdriverio-doesnt-launch}
 
 Браузери на гріді або в хмарному сервісі не потребують налаштування, оскільки працюють на дисплеї віддаленого хоста.
 
@@ -108,7 +108,7 @@ try {
   - використовуйте Xvfb, якому більше нічого не потрібно, або
   - використовуйте Weston, а потім експортуйте `XDG_SESSION_TYPE=wayland` (Chrome і Edge 140 і новіші, Electron 38 і новіші) або `ELECTRON_OZONE_PLATFORM_HINT=wayland` (Electron з 28 по 37) і додайте `--ozone-platform=wayland` до аргументів старіших Chrome і Edge.
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 Усі параметри наведено в [довіднику з конфігурації](/docs/configuration#displayserverenabled). Наприклад:
 
@@ -136,13 +136,13 @@ export const config: WebdriverIO.Config = {
 
 Параметри v9 `autoXvfb` і `xvfb*` застаріли й будуть видалені у v11. Їхні заміни наведено в [посібнику з міграції на v10](/docs/v10-migration#virtual-displays-on-linux).
 
-## CI і Docker
+## CI і Docker {#ci-and-docker}
 
 Попередньо встановіть сервер дисплея у ваш образ або встановіть `displayServerAutoInstall: true`, щоб він встановлювався на початку запуску.
 
-### Попереднє встановлення сервера дисплея
+### Попереднє встановлення сервера дисплея {#preinstalling-a-display-server}
 
-#### Weston
+#### Weston {#weston}
 
 В Ubuntu 24.04 або Debian 12 і новіших:
 
@@ -154,7 +154,7 @@ RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y west
 
 Щоб обгорнути testrunner у власний Weston, як у розділі [Використання наявного дисплея](#using-an-existing-display), також встановіть `xwayland-run`. Він доступний як пакет для Debian 13, Ubuntu 24.04, Fedora і openSUSE Tumbleweed. Без нього вам доведеться запускати Weston у фоні з власними `XDG_RUNTIME_DIR` і `WAYLAND_DISPLAY` та чекати на його сокет перед запуском WebdriverIO. Як альтернатива, використовуйте Xvfb.
 
-#### Xvfb
+#### Xvfb {#xvfb}
 
 В Ubuntu або Debian:
 
@@ -166,7 +166,7 @@ Ubuntu 22.04 і Debian 11 постачаються із занадто стар�
 
 Для інших дистрибутивів використовуйте назви пакетів із розділу [Підтримка автоматичного встановлення](#automatic-installation-support).
 
-### Використання наявного дисплея
+### Використання наявного дисплея {#using-an-existing-display}
 
 Якщо ваш CI вже надає дисплей, testrunner використовує його та нічого не запускає.
 
@@ -182,7 +182,7 @@ wlheadless-run -c weston --renderer=pixman --idle-time=0 -- npx wdio run wdio.co
 xvfb-run -a npx wdio run wdio.conf.ts
 ```
 
-## Підтримка автоматичного встановлення
+## Підтримка автоматичного встановлення {#automatic-installation-support}
 
 `displayServerAutoInstall` працює з наведеними нижче менеджерами пакетів. Встановлення відбувається в неінтерактивному режимі з тайм-аутом 240 секунд. З будь-яким іншим менеджером пакетів встановіть сервер дисплея самостійно.
 
@@ -198,7 +198,7 @@ xvfb-run -a npx wdio run wdio.conf.ts
 - В Arch Linux встановлення виконує `pacman -Syu`, тобто повне оновлення системи, оскільки Arch не підтримує часткові оновлення. На застарілому образі це може перевищити ліміт у 240 секунд, тому там встановлюйте сервер дисплея заздалегідь.
 - Enterprise Linux 10 не має Xvfb і постачає Weston лише в EPEL, який потребує CRB. У CentOS Stream, AlmaLinux і Rocky Linux встановлення вмикає обидва й залишає їх увімкненими. У RHEL і Oracle Linux налаштуйте їх самостійно, як у розділі [Попереднє встановлення сервера дисплея](#preinstalling-a-display-server).
 
-## Логи
+## Логи {#logs}
 
 Сервер дисплея працює в процесі лаунчера, тому його повідомлення потрапляють у лог лаунчера: `wdio.log` у вашому `outputDir` або в термінал, якщо `outputDir` не задано. Лог показує, який сервер дисплея запустився і які змінні він встановив. Для детальнішої інформації підвищте рівень логування:
 
@@ -210,17 +210,17 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## Усунення несправностей
+## Усунення несправностей {#troubleshooting}
 
-### Chrome завершується з помилкою `DevToolsActivePort file doesn't exist`
+### Chrome завершується з помилкою `DevToolsActivePort file doesn't exist` {#chrome-fails-with-devtoolsactiveport-file-doesnt-exist}
 
 Повне повідомлення: `Chrome failed to start: exited abnormally. (DevToolsActivePort file doesn't exist)`. Поширена причина — Chrome у headed-режимі без дисплея, на якому можна відкрити вікно. Перевірте в [лозі лаунчера](#logs), який сервер дисплея запустився. Якщо жоден, див. [У лозі лаунчера з'являється `No display server could be started`](#the-launcher-log-shows-no-display-server-could-be-started). Якщо вашим тестам не потрібне видиме вікно, використовуйте натомість нативний headless-режим, як у розділі [Коли використовувати віртуальний дисплей, а коли нативний headless-режим](#when-to-use-a-virtual-display-vs-native-headless).
 
-### Chrome завершується з помилкою `user data directory is already in use`
+### Chrome завершується з помилкою `user data directory is already in use` {#chrome-fails-with-user-data-directory-is-already-in-use}
 
 Повне повідомлення починається з `session not created: probably user data directory is already in use`. Воно часто вводить в оману: зазвичай це означає, що браузер аварійно завершився й перезапустився з каталогом профілю попереднього екземпляра. Стабільний дисплей часто це вирішує. Якщо ні, передавайте унікальний `--user-data-dir` для кожної сесії. Без `--user-data-dir` ChromeDriver використовує новий тимчасовий профіль для кожної сесії. WebdriverIO ніколи не змінює й не видаляє встановлений вами `--user-data-dir`, тож задайте його, щоб зберегти профіль.
 
-### У лозі лаунчера з'являється `No display server could be started`
+### У лозі лаунчера з'являється `No display server could be started` {#the-launcher-log-shows-no-display-server-could-be-started}
 
 Повне повідомлення: `No display server could be started; continuing without a virtual display`. Жоден сервер дисплея не встановлено або жоден не запустився. Причину вказують попередні повідомлення:
 
@@ -231,23 +231,23 @@ export const config: WebdriverIO.Config = {
 
 Встановіть Weston або Xvfb у ваш образ або встановіть `displayServerAutoInstall: true`.
 
-### Xvfb завершується з помилкою `Failed to find a socket to listen on`
+### Xvfb завершується з помилкою `Failed to find a socket to listen on` {#xvfb-exits-with-failed-to-find-a-socket-to-listen-on}
 
 Xvfb створює свій сокет у `/tmp/.X11-unix`. Якщо цей каталог існує, він має бути доступним для запису користувачу, від імені якого запускаються тести, як це забезпечує режим `1777`.
 
-### Chrome або Electron завершується під Weston з помилкою `Missing X server or $DISPLAY`
+### Chrome або Electron завершується під Weston з помилкою `Missing X server or $DISPLAY` {#chrome-or-electron-fails-under-weston-with-missing-x-server-or-display}
 
 Браузер спробував використати X11 замість Wayland. Якщо його запустив не WebdriverIO, див. [Браузери, які WebdriverIO не запускає](#browsers-webdriverio-doesnt-launch). В іншому разі видаліть `--ozone-platform=x11` з його аргументів.
 
-### Тести, що залежать від фокуса, не проходять у Chrome або Edge
+### Тести, що залежать від фокуса, не проходять у Chrome або Edge {#focus-dependent-tests-fail-in-chrome-or-edge}
 
 `document.hasFocus()` повертає `false`, оскільки сторінки на спільному дисплеї можуть не мати фокуса. Увімкніть емуляцію фокуса, як у розділі [Фокус вікна](#window-focus).
 
-### Інструмент або застосунок X11 завершується під Weston з помилкою `cannot open display` або `Can't open display`
+### Інструмент або застосунок X11 завершується під Weston з помилкою `cannot open display` або `Can't open display` {#an-x11-tool-or-app-fails-under-weston-with-cannot-open-display-or-cant-open-display}
 
 Weston не надає `DISPLAY`. Встановіть `displayServer: 'xvfb'`, щоб testrunner натомість запускав Xvfb. Якщо ви запустили Weston самостійно, обгорніть запуск у `xvfb-run`, оскільки testrunner використовує наявний дисплей, а не запускає новий.
 
-## Наступні кроки
+## Наступні кроки {#next-steps}
 
 - Довідник із [конфігурації](/docs/configuration#displayserverenabled) для кожного параметра `displayServer*`.
 - [Посібник з міграції на v10](/docs/v10-migration#virtual-displays-on-linux) із замінами для параметрів v9 `autoXvfb` і `xvfb*`.

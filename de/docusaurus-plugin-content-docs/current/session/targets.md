@@ -12,7 +12,7 @@ Der gemeinsame Ablauf ist: App öffnen, als `alice@webdriver.io` / `supersecret`
 
 <a id="postcard"></a>
 
-## Browser
+## Browser {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome startet headless. Füge `--headed` hinzu, um das Fenster anzuzeigen. Chrome, Firefox und Edge werden bei der ersten Verwendung heruntergeladen, wenn sie nicht installiert sind. Lokales Safari erfordert macOS. Safari in der Cloud oder remote funktioniert von jedem Host aus.
 
-### User Agent im Headless-Modus
+### User Agent im Headless-Modus {#user-agent-in-headless-mode}
 
 Headless Chrome und Edge identifizieren sich im User Agent als `HeadlessChrome/<version>`. Ein sichtbares Fenster desselben Browsers sendet `Chrome/<version>`. Viele Websites lehnen Anfragen mit dem Headless-Token ab: Akamai antwortet mit „Access Denied“ und Cloudflare zeigt „Just a moment...“. Sie entscheiden anhand der Anfrage, bevor irgendein Seitenskript ausgeführt wird. Ein Agent sähe dann eine Sperrseite, die eine Person, die dieselbe Website öffnet, nie zu Gesicht bekommt.
 
@@ -79,7 +79,7 @@ Wiederhole `drag` für `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` und `l3`.
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android und iOS
+## Android und iOS {#android-and-ios}
 
 Android und iOS laufen über Appium 3. `doctor android` meldet einen fehlenden Server oder Treiber zusammen mit dem Installationsbefehl.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. Ein installiertes Android-Paket ve
 
 <a id="native-boarding-pass"></a>
 
-### Native Demo-App
+### Native Demo-App {#native-demo-app}
 
 Auf einem Emulator oder Gerät ist dasselbe Versuchskaninchen die v2.2.0-APK:
 
@@ -132,7 +132,7 @@ Wiederhole `drag` für `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` und `l3`.
 
 <SessionTarget id="android" />
 
-### iOS-Simulator
+### iOS-Simulator {#ios-simulator}
 
 Dieselben Bildschirme gibt es im v2.2.0-Simulator-Build, [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). Entpacke ihn und installiere `wdiodemoapp.app` auf einem gebooteten Simulator (`xcrun simctl install booted`). Die Bundle-ID ist `org.wdiodemoapp`. Diese Binärdatei ist eine iPhone-Simulator-App (arm64, iOS 15.1 oder neuer). Sie benötigt macOS und Xcode. Auf dieser Seite gibt es keinen iOS-Player.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 Wiederhole `drag` für die anderen acht Teile, in derselben Ablage-Reihenfolge wie bei Android.
 
-## Desktop-Apps
+## Desktop-Apps {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron, Tauri und Dioxus
+## Electron, Tauri und Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ Wiederhole `drag` für `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` und `l3`.
 
 <SessionTarget id="electron" />
 
-## Cloud-Geräte
+## Cloud-Geräte {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 `--tunnel true` ohne Namen gibt dem Tunnel einen generierten Namen (`wdio-session-<id>`), damit sich zwei Sessions nicht versehentlich einen Tunnel teilen. Sessions im selben Prozess, die denselben Tunnel benennen, teilen ihn sich, und er wird beendet, nachdem die letzte von ihnen geschlossen wurde. Jede CLI-Session läuft in ihrem eigenen Daemon-Prozess und startet ihren eigenen Tunnel, gib gleichzeitig laufenden CLI-Sessions daher unterschiedliche Tunnelnamen. BrowserStack Local startet unter einem generierten Namen ohne `force`, sodass gleichzeitig laufende unbenannte Sessions jeweils ihren eigenen Tunnel behalten. Ein benannter BrowserStack-Tunnel (`--tunnel <name>` oder `--tunnel-name <name>`) startet mit `force`, wodurch BrowserStack die anderen laufenden Local-Instanzen mit demselben Key beendet, bevor er startet; verwende einen benannten Tunnel nur, wenn diese veraltet sind.
 
-## Eine WebdriverIO-Konfiguration
+## Eine WebdriverIO-Konfiguration {#a-webdriverio-config}
 
 `open` kann statt eines Zielnamens eine Konfigurationsdatei und einen Capability-Index entgegennehmen:
 
@@ -255,7 +255,7 @@ Eine TypeScript-Konfiguration wird mit `tsx` geladen, wenn dein Projekt es enth�
 
 `--hostname`, `--port`, `--path` und `--protocol` richten die Session auf einen bereits laufenden WebDriver-Endpunkt aus. Das Schließen der Session beendet diesen Endpunkt nicht.
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 | Meldung | Was zu tun ist |
 | --- | --- |
@@ -272,7 +272,7 @@ Eine TypeScript-Konfiguration wird mit `tsx` geladen, wenn dein Projekt es enth�
 | `App not found:` | Übergib einen existierenden APK-Pfad oder verwende `--package` und `--activity` für eine bereits installierte App. |
 | `Pass --package <id>.` | `deeplink` benötigt unter Android `--package`. |
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Snapshots und Refs](/docs/session/snapshots) — den Bildschirm nach `open` auslesen
 - [Befehle](/docs/session-commands) — alle `open`-Flags

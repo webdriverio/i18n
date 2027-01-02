@@ -9,7 +9,7 @@ title: 测试输出
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 这可以在[服务选项](./service-options#enablelayouttesting)以及[方法](./method-options)级别上设置。
 
@@ -34,7 +34,7 @@ export const config = {
 
 [服务选项](./service-options#enablelayouttesting)的图像输出与[方法](./method-options)相同，见下文。
 
-### 图像输出
+### 图像输出 {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -93,9 +93,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### 控制台输出
+### 控制台输出 {#console-output}
 
 `save(Screen/Element/FullPageScreen)`方法在执行后将提供以下信息：
 
@@ -114,7 +114,7 @@ console.log(saveResults)
  */
 ```
 
-### 图像输出
+### 图像输出 {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -212,9 +212,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### 控制台输出
+### 控制台输出 {#console-output-1}
 
 默认情况下，`check(Screen/Element/FullPageScreen)`方法只会提供一个不匹配百分比，如`1.23`，但当插件有选项`returnAllCompareData: true`时，方法执行后会提供以下信息：
 
@@ -241,7 +241,7 @@ console.log(checkResult)
  */
 ```
 
-### 图像输出
+### 图像输出 {#image-output-2}
 
 :::info
 下面的图像只会显示运行check命令后的差异结果。只展示了浏览器中的差异，但Android和iOS的输出是相同的。
@@ -298,7 +298,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## 遮挡区域
+## 遮挡区域 {#block-outs}
 
 这里你可以看到Android NativeWebScreenshot和iOS中遮挡区域的示例输出，其中状态栏+地址栏和工具栏被遮挡。
 

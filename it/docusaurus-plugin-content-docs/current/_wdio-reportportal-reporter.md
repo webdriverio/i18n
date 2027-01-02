@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > Un plugin reporter di WebdriverIO per riportare i risultati a Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## Installazione
+## Installazione {#installation}
 
 Il modo più semplice è mantenere `wdio-reportportal-reporter` e `wdio-reportportal-service` come devDependency nel tuo `package.json`.
 
@@ -29,7 +29,7 @@ Il modo più semplice è mantenere `wdio-reportportal-reporter` e `wdio-reportpo
 
 Le istruzioni su come installare `WebdriverIO` possono essere trovate [qui](https://webdriver.io/docs/gettingstarted.html).
 
-## Configurazione
+## Configurazione {#configuration}
 
 Configura la directory di output nel tuo file wdio.conf.js:
 
@@ -91,7 +91,7 @@ I metodi API possono essere accessibili usando:
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Descrizione dei metodi
+### Descrizione dei metodi {#methods-description}
 
 * `reporter.addAttribute({key, value})` – aggiunge un attributo al test corrente.
   * `key` (*string*, opzionale) -  chiave dell'attributo. Deve essere una stringa non vuota.
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Ottenere il link alla pagina di lancio di Report Portal UI
+## Ottenere il link alla pagina di lancio di Report Portal UI {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Reporting test a un lancio esistente
+## Reporting test a un lancio esistente {#reporting-test-to-existing-launch}
 
 Se desideri riportare il test a un lancio attivo esistente, puoi passarlo al reporter tramite la variabile d'ambiente `REPORT_PORTAL_LAUNCH_ID`
 Sei responsabile sia della conclusione del lancio che dell'avvio di tale lancio.
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## Licenza
+## Licenza {#license}
 
 Questo progetto è concesso in licenza secondo la Licenza MIT - vedi il file [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) per i dettagli

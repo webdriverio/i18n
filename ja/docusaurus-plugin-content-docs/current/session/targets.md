@@ -12,7 +12,7 @@ Chrome、Android、Electron のプレーヤーは、同じ [WebdriverIO デモ�
 
 <a id="postcard"></a>
 
-## ブラウザ
+## ブラウザ {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome はヘッドレスで開きます。ウィンドウを表示するには `--headed` を追加します。Chrome、Firefox、Edge がインストールされていない場合は、初回使用時にダウンロードされます。ローカルの Safari には macOS が必要です。クラウドまたはリモートの Safari は、どのホストからでも使用できます。
 
-### ヘッドレスモードでのユーザーエージェント
+### ヘッドレスモードでのユーザーエージェント {#user-agent-in-headless-mode}
 
 ヘッドレスの Chrome と Edge は、ユーザーエージェントで自身を `HeadlessChrome/<version>` と名乗ります。同じブラウザの表示ウィンドウは `Chrome/<version>` を送信します。多くのサイトはヘッドレスのトークンを含むリクエストを拒否します。Akamai は「Access Denied」を返し、Cloudflare は「Just a moment...」を表示します。これらはページのスクリプトが実行される前に、リクエストから判定します。その結果、エージェントは、同じサイトを人が開いた場合には決して表示されないブロックページを見ることになります。
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android と iOS
+## Android と iOS {#android-and-ios}
 
 Android と iOS は Appium 3 を通じて実行されます。`doctor android` は、サーバーやドライバーが不足している場合、インストールコマンドとともに報告します。
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`。インストール済みの Andro
 
 <a id="native-boarding-pass"></a>
 
-### ネイティブデモアプリ
+### ネイティブデモアプリ {#native-demo-app}
 
 エミュレーターまたはデバイスでは、同じモルモットアプリが v2.2.0 の apk です。
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### iOS シミュレーター
+### iOS シミュレーター {#ios-simulator}
 
 同じ画面が v2.2.0 のシミュレータービルド [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip) にあります。解凍して、起動済みのシミュレーターに `wdiodemoapp.app` をインストールしてください(`xcrun simctl install booted`)。バンドル ID は `org.wdiodemoapp` です。このバイナリは iPhone シミュレーター用アプリ(arm64、iOS 15.1 以降)です。macOS と Xcode が必要です。このページには iOS のプレーヤーはありません。
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 残りの 8 ピースについて、Android と同じトレイの順序で `drag` を繰り返します。
 
-## デスクトップアプリ
+## デスクトップアプリ {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron、Tauri、Dioxus
+## Electron、Tauri、Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## クラウドデバイス
+## クラウドデバイス {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 名前なしの `--tunnel true` は、トンネルに生成された名前(`wdio-session-<id>`)を付けるため、2 つのセッションが誤ってトンネルを共有することはありません。同じプロセス内で同じトンネル名を指定したセッションはそのトンネルを共有し、最後のセッションが閉じた後にトンネルが停止します。各 CLI セッションはそれぞれ独自のデーモンプロセスで実行され、独自のトンネルを開始するため、同時に実行する CLI セッションには異なるトンネル名を付けてください。BrowserStack Local は、生成された名前では `force` なしで開始されるため、同時に実行される名前なしのセッションはそれぞれ独自のトンネルを保持します。名前付きの BrowserStack トンネル(`--tunnel <name>` または `--tunnel-name <name>`)は `force` 付きで開始され、BrowserStack は開始前に同じキーで実行中の他の Local インスタンスを終了させます。名前付きトンネルは、それらが不要になっている場合にのみ使用してください。
 
-## WebdriverIO の設定ファイル
+## WebdriverIO の設定ファイル {#a-webdriverio-config}
 
 `open` には、ターゲット名の代わりに設定ファイルとケイパビリティのインデックスを渡すことができます。
 
@@ -255,7 +255,7 @@ TypeScript の設定ファイルは、プロジェクトに `tsx` がある場�
 
 `--hostname`、`--port`、`--path`、`--protocol` は、すでに実行中の WebDriver エンドポイントをセッションの接続先に指定します。セッションを閉じても、そのエンドポイントは停止しません。
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 | メッセージ | 対処方法 |
 | --- | --- |
@@ -272,7 +272,7 @@ TypeScript の設定ファイルは、プロジェクトに `tsx` がある場�
 | `App not found:` | 存在する apk のパスを渡すか、すでにインストール済みのアプリには `--package` と `--activity` を使用してください。 |
 | `Pass --package <id>.` | Android では `deeplink` に `--package` が必要です。 |
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [スナップショットと参照](/docs/session/snapshots) — `open` の後に画面を読み取る
 - [コマンド](/docs/session-commands) — `open` のすべてのフラグ

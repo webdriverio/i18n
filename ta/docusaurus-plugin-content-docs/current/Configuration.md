@@ -6,11 +6,11 @@ description: "WebDriver, standalone WebdriverIO மற்றும் WDIO testr
 
 [அமைப்பு வகையைப்](/docs/setuptypes) பொறுத்து (எ.கா. raw protocol bindings, standalone தொகுப்பாக WebdriverIO அல்லது WDIO testrunner-ஐப் பயன்படுத்துதல்) சூழலைக் கட்டுப்படுத்த வெவ்வேறு விருப்பங்கள் கிடைக்கின்றன.
 
-## WebDriver விருப்பங்கள்
+## WebDriver விருப்பங்கள் {#webdriver-options}
 
 [`webdriver`](https://www.npmjs.com/package/webdriver) protocol தொகுப்பைப் பயன்படுத்தும்போது பின்வரும் விருப்பங்கள் வரையறுக்கப்படுகின்றன:
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ driver சேவையகத்துடன் தொடர்புகொள்
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ driver சேவையகத்துடன் தொடர்புகொள்
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ driver சேவையகத்துடன் தொடர்புகொள்
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ driver சேவையக endpoint-க்கான பாதை.
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ driver சேவையகத்திற்கு அனுப்பப்பட
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ driver சேவையகத்திற்கு அனுப்பப்பட
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ driver சேவையகத்திற்கு அனுப்பப்பட
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ WebDriver அடிப்படையிலான capabilities-உடன், rem
 
 நீங்கள் மொபைல் சாதனங்களில் web அல்லது native சோதனைகளை இயக்கினால், `capabilities` WebDriver protocol-இலிருந்து வேறுபடும். மேலும் விவரங்களுக்கு [Appium Docs](https://appium.io/docs/en/latest/guides/caps/)-ஐப் பார்க்கவும்.
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ logging விரிவின் நிலை.
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ standalone முறையில் இயங்கும்போது, Webdri
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ driver அல்லது grid-க்கான எந்த WebDriver கோர�
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ WebDriver சேவையகத்திற்கான கோரிக்கை
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ WebDriver சேவையகத்திற்கான கோரிக்கை
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ WebDriver சேவையகத்திற்கான கோரிக்கை
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ WebDriver சேவையகத்திற்கான கோரிக்கை
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ WebDriver கோரிக்கை அனுப்பப்படுவதற்
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ WebDriver பதில் வந்த பிறகு HTTP response objects-ஐ
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ SSL சான்றிதழ் செல்லுபடியானதாக �
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ flag இயக்கப்பட்டிருக்கும்போது �
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ cache கோப்பகத்தின் root-க்கான பாதை. se
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ cache கோப்பகத்தின் root-க்கான பாதை. se
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 பின்வரும் விருப்பங்களை (மேலே பட்டியலிடப்பட்டவை உட்பட) standalone-இல் WebdriverIO உடன் பயன்படுத்தலாம்:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __குறிப்பு:__ உங்கள் Sauce Labs கணக்கு�
 </Option>
 *(vm மற்றும் அல்லது em/simulators-க்கு மட்டும்; உண்மையான சாதனங்களை மட்டுமே host செய்யும் `us-east-4` மற்றும் `asia-south-2` தவிர)*
 
-## Testrunner விருப்பங்கள்
+## Testrunner விருப்பங்கள் {#testrunner-options}
 
 பின்வரும் விருப்பங்கள் (மேலே பட்டியலிடப்பட்டவை உட்பட) WDIO testrunner உடன் WebdriverIO-ஐ இயக்குவதற்கு மட்டுமே வரையறுக்கப்பட்டுள்ளன:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ __குறிப்பு:__ உங்கள் Sauce Labs கணக்கு�
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ __குறிப்பு:__ உங்கள் Sauce Labs கணக்கு�
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ __குறிப்பு:__ உங்கள் Sauce Labs கணக்கு�
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ __குறிப்பு:__ உங்கள் Sauce Labs கணக்கு�
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ __குறிப்பு:__ Sauce Labs-இன் இயந்திரங்�
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ __குறிப்பு:__ Sauce Labs-இன் இயந்திரங்�
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ spec கோப்பு மறுமுயற்சிகளுக்கு இ�
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ spec கோப்பு மறுமுயற்சிகளுக்கு இ�
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ log வெளியீட்டுக் காட்சியைத் தே�
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ log வெளியீட்டுக் காட்சியைத் தே�
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ log வெளியீட்டுக் காட்சியைத் தே�
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ WDIO testrunner பயன்படுத்த வேண்டிய சோத�
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ WDIO testrunner பயன்படுத்த வேண்டிய சோத�
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ WDIO testrunner பயன்படுத்த வேண்டிய சோத�
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ reporters தங்கள் logs-ஐ asynchronous-ஆக அறிவித்�
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ testrunner பிழையை throw செய்வதற்கு முன்,
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ child processes-ஐத் தொடங்கும்போது குறி�
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ worker process-க்கு CPU profiling-ஐ இயக்கவும். worke
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ worker process-க்கு Heap profiling-ஐ இயக்கவும். work
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ CPU profiles (`.cpuprofile`) மற்றும் Heap profiles (`.heapprofile`
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ CPU profiles (`.cpuprofile`) மற்றும் Heap profiles (`.heapprofile`
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ snapshots-ஐ வேண்டுமென்றே புதுப்பிக�
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ TypeScript கோப்புகளை compile செய்ய WDIO `tsx`-ஐப
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ Linux-இல் `DISPLAY` அல்லது `WAYLAND_DISPLAY` எதுவு�
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ Linux-இல் `DISPLAY` அல்லது `WAYLAND_DISPLAY` எதுவு�
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ Linux-இல் `DISPLAY` அல்லது `WAYLAND_DISPLAY` எதுவு�
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ Linux-இல் `DISPLAY` அல்லது `WAYLAND_DISPLAY` எதுவு�
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ Linux-இல் `DISPLAY` அல்லது `WAYLAND_DISPLAY` எதுவு�
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ virtual display-இன் திரை அகலம் (pixels-இல்).
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ virtual display-இன் திரை உயரம் (pixels-இல்).
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ virtual display-இன் வண்ண ஆழம். Xvfb மட்டும்.
 
 </Option>
 
-## ஹூக்குகள்
+## ஹூக்குகள் {#hooks}
 
 சோதனை வாழ்க்கைச் சுழற்சியின் குறிப்பிட்ட நேரங்களில் தூண்டப்படும் ஹூக்குகளை அமைக்க WDIO testrunner உங்களை அனுமதிக்கிறது. இது தனிப்பயன் செயல்களை அனுமதிக்கிறது (எ.கா. ஒரு சோதனை தோல்வியடைந்தால் screenshot எடுத்தல்).
 
@@ -775,7 +775,7 @@ virtual display-இன் வண்ண ஆழம். Xvfb மட்டும்.
 
 **எந்தச் சோதனையும் அறிவிக்காத பிழைகள்:** Jasmine மற்றும் Cucumber உடன், எந்தச் சோதனையும் அல்லது step-உம் இயங்காதபோது, worker முடிவதற்கு முன் reject ஆகும் ஒரு promise (எடுத்துக்காட்டாக கடைசி `afterEach` ஹூக்கில் அல்லது `after` ஹூக்கில் `await` இல்லாத கட்டளை) இயக்கத்தைத் தோல்வியடையச் செய்யும், மேலும் worker அதை `Unhandled promise rejection that no test reports` என log செய்யும். worker தொடர்ந்து இயங்கும், எனவே reporters இன்னும் தங்கள் அறிக்கைகளை எழுதும். ஒரு ஹூக் அந்த promise-க்காகக் காத்திருந்தால், worker அதன் கடைசி செயல்பாட்டிலிருந்து 60 வினாடிகளுக்குப் பிறகு, அதன் அறிக்கைகளுடன் முடிவடையும். சோதனைகள் தொடங்கிய பிறகு, எந்தச் சோதனையும் அல்லது step-உம் இயங்காதபோது (எடுத்துக்காட்டாக ஒரு timer-இல்) throw செய்யப்படும் பிழை, worker-ஐ உடனடியாக, அதன் அறிக்கைகளுடன் முடிக்கும். worker இவ்வாறு முடிவடையும்போது, இன்னும் இயங்காத ஹூக்குகள் (எடுத்துக்காட்டாக `after` அல்லது `afterSession`) இயங்காது. சோதனைகள் தொடங்குவதற்கு முன் (`beforeSession` மற்றும் `before` ஹூக்குகளில், அல்லது session தொடங்கும்போது), throw செய்யப்படும் பிழை அறிக்கைகள் இல்லாமல் worker-ஐ உடனடியாக முடிக்கும், ஏனெனில் இன்னும் எந்தச் சோதனையும் இயங்கவில்லை; reject ஆகும் promise மேலே உள்ள விதிகளைப் பின்பற்றும். Mocha சோதனைகள் இயங்கும்போது, Mocha இந்தப் பிழைகளைத் தானே கையாளுகிறது: அது unhandled rejection-ஐப் புறக்கணிக்கிறது, மேலும் இயக்கத்திற்குப் பிறகு throw செய்யப்படும் பிழை worker-ஐ முடிக்கும். browser runner (`runner: 'browser'`) இந்த விதிகளைப் பயன்படுத்தாது.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 அனைத்து workers-உம் தொடங்கப்படுவதற்கு முன் ஒருமுறை இயக்கப்படும்.
 
@@ -784,7 +784,7 @@ virtual display-இன் வண்ண ஆழம். Xvfb மட்டும்.
 - `config` (`object`): WebdriverIO கட்டமைப்பு object
 - `param` (`object[]`): capabilities விவரங்களின் பட்டியல்
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 ஒரு worker process உருவாக்கப்படுவதற்கு முன் இயக்கப்படும்; அந்த worker-க்கான குறிப்பிட்ட service-ஐத் தொடங்கவும், runtime சூழல்களை async முறையில் மாற்றவும் இதைப் பயன்படுத்தலாம்.
 
@@ -796,7 +796,7 @@ virtual display-இன் வண்ண ஆழம். Xvfb மட்டும்.
 - `args` (`object`): worker தொடங்கப்பட்டதும் முதன்மை கட்டமைப்புடன் இணைக்கப்படும் object
 - `execArgv` (`string[]`): worker process-க்கு அனுப்பப்படும் string arguments-இன் பட்டியல்
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 ஒரு worker process வெளியேறிய உடனே இயக்கப்படும்.
 
@@ -808,7 +808,7 @@ virtual display-இன் வண்ண ஆழம். Xvfb மட்டும்.
 - `retries` (`number`): [_"Add retries on a per-specfile basis"_](./Retry.md#add-retries-on-a-per-specfile-basis)-இல் வரையறுக்கப்பட்டபடி பயன்படுத்தப்பட்ட spec நிலை மறுமுயற்சிகளின் எண்ணிக்கை
 - `signal` (`string`): worker-ஐ நிறுத்திய signal, எ.கா. `SIGSEGV`, அல்லது அது தானாக வெளியேறியிருந்தால் `null`
 
-### beforeSession
+### beforeSession {#beforesession}
 
 webdriver session மற்றும் சோதனை framework-ஐத் தொடங்குவதற்குச் சற்று முன் இயக்கப்படும். capability அல்லது spec-ஐப் பொறுத்து கட்டமைப்புகளை மாற்ற இது உங்களை அனுமதிக்கிறது.
 
@@ -818,7 +818,7 @@ webdriver session மற்றும் சோதனை framework-ஐத் த�
 - `caps` (`object`): worker-இல் உருவாக்கப்படும் session-க்கான capabilities-ஐக் கொண்டுள்ளது
 - `specs` (`string[]`): worker process-இல் இயக்கப்பட வேண்டிய specs
 
-### before
+### before {#before}
 
 சோதனை இயக்கம் தொடங்குவதற்கு முன் இயக்கப்படும். இந்த நிலையில் `browser` போன்ற அனைத்து global மாறிகளையும் அணுகலாம். தனிப்பயன் கட்டளைகளை வரையறுக்க இது சிறந்த இடம்.
 
@@ -828,7 +828,7 @@ webdriver session மற்றும் சோதனை framework-ஐத் த�
 - `specs` (`string[]`): worker process-இல் இயக்கப்பட வேண்டிய specs
 - `browser` (`object`): உருவாக்கப்பட்ட browser/device session-இன் instance
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 suite தொடங்குவதற்கு முன் இயக்கப்படும் ஹூக் (Mocha/Jasmine-இல் மட்டும்)
 
@@ -836,7 +836,7 @@ suite தொடங்குவதற்கு முன் இயக்கப்
 
 - `suite` (`object`): suite விவரங்கள்
 
-### beforeHook
+### beforeHook {#beforehook}
 
 suite-க்குள் ஒரு ஹூக் தொடங்குவதற்கு *முன்* இயக்கப்படும் ஹூக் (எ.கா. Mocha-வில் beforeEach-ஐ அழைப்பதற்கு முன் இயங்கும்)
 
@@ -845,7 +845,7 @@ suite-க்குள் ஒரு ஹூக் தொடங்குவதற�
 - `test` (`object`): சோதனை விவரங்கள்
 - `context` (`object`): சோதனை context (Cucumber-இல் World object-ஐக் குறிக்கிறது)
 
-### afterHook
+### afterHook {#afterhook}
 
 suite-க்குள் ஒரு ஹூக் முடிந்த *பிறகு* இயக்கப்படும் ஹூக் (எ.கா. Mocha-வில் afterEach-ஐ அழைத்த பிறகு இயங்கும்)
 
@@ -855,7 +855,7 @@ suite-க்குள் ஒரு ஹூக் முடிந்த *பிற
 - `context` (`object`): சோதனை context (Cucumber-இல் World object-ஐக் குறிக்கிறது)
 - `result` (`object`): ஹூக் முடிவு (`error`, `result`, `duration`, `passed`, `retries` பண்புகளைக் கொண்டுள்ளது)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 ஒரு சோதனைக்கு முன் இயக்கப்பட வேண்டிய function (Mocha, Jasmine மற்றும் Vitest-இல் மட்டும்).
 
@@ -866,7 +866,7 @@ suite-க்குள் ஒரு ஹூக் முடிந்த *பிற
 
 Mocha மற்றும் Jasmine-இல், இந்த ஹூக்கில் [`SevereServiceError`](./CustomServices.md#service-error-handling)-ஐ throw செய்வது சோதனையைத் தோல்வியடையச் செய்யும்: அதன் body இயக்கப்படாது, அதே நேரத்தில் `afterTest` இன்னும் அந்தப் பிழையுடன் அழைக்கப்படும்.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 ஒரு WebdriverIO கட்டளை இயக்கப்படுவதற்கு முன் இயங்கும். ஒரு element கட்டளைக்கு, WebdriverIO element-க்காகக் காத்திருப்பதற்கு முன் இது இயங்கும் ([Auto-waiting](./AutoWait.md)-ஐப் பார்க்கவும்).
 
@@ -875,7 +875,7 @@ Mocha மற்றும் Jasmine-இல், இந்த ஹூக்கி�
 - `commandName` (`string`): கட்டளைப் பெயர்
 - `args` (`*`): கட்டளை பெறும் arguments
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 ஒரு WebdriverIO கட்டளை இயக்கப்பட்ட பிறகு இயங்கும். ஒரு element கட்டளைக்கு, element-க்கான காத்திருப்புக்குப் பிறகு இது இயங்கும். WebdriverIO ஒரு element கட்டளையை மறுமுயற்சி செய்யும்போது (எடுத்துக்காட்டாக stale element-க்குப் பிறகு), ஹூக் கடைசி முயற்சியின் முடிவையோ பிழையையோ பெறும்.
 
@@ -886,7 +886,7 @@ Mocha மற்றும் Jasmine-இல், இந்த ஹூக்கி�
 - `result` (`*`): கட்டளையின் முடிவு
 - `error` (`Error`): பிழை இருந்தால் பிழை object
 
-### afterTest
+### afterTest {#aftertest}
 
 ஒரு சோதனை (Mocha, Jasmine மற்றும் Vitest-இல்) முடிந்த பிறகு இயக்கப்பட வேண்டிய function. ஒரு சோதனை time out ஆன பிறகும் இது இயங்கும். Mocha உடன், இந்த ஹூக் முடிந்த பிறகு அடுத்த சோதனை தொடங்கும் (Mocha சோதனையின் இன்னொரு timeout வரை இதற்காகக் காத்திருக்கும், [Timeouts](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)-ஐப் பார்க்கவும்).
 
@@ -903,7 +903,7 @@ Mocha மற்றும் Jasmine-இல், இந்த ஹூக்கி�
 
 Mocha மற்றும் Jasmine-இல், இந்த ஹூக்கில் [`SevereServiceError`](./CustomServices.md#service-error-handling)-ஐ throw செய்வது வெற்றிபெற்ற ஒரு சோதனையைத் தோல்வியடையச் செய்யும், எ.கா. சோதனையின் போது உலாவி பிழைகளை log செய்திருந்தால். ஏற்கனவே தோல்வியடைந்த சோதனை தனது சொந்தப் பிழையை வைத்திருக்கும், தவிர்க்கப்பட்ட சோதனை தவிர்க்கப்பட்டதாகவே இருக்கும். சோதனை தோல்வியடையச் செய்யப்படுவதற்கு முன் அனைத்து `afterTest` ஹூக்குகளும் அழைக்கப்படுவதால், அவை இன்னும் `result.passed`-ஐ `true` ஆகப் பெறும்.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 suite முடிந்த பிறகு இயக்கப்படும் ஹூக் (Mocha/Jasmine-இல் மட்டும்)
 
@@ -911,7 +911,7 @@ suite முடிந்த பிறகு இயக்கப்படும்
 
 - `suite` (`object`): suite விவரங்கள்
 
-### after
+### after {#after}
 
 அனைத்து சோதனைகளும் முடிந்த பிறகு இயக்கப்படும். சோதனையிலிருந்து அனைத்து global மாறிகளையும் இன்னும் அணுகலாம்.
 
@@ -921,7 +921,7 @@ suite முடிந்த பிறகு இயக்கப்படும்
 - `caps` (`object`): worker-இல் உருவாக்கப்படும் session-க்கான capabilities-ஐக் கொண்டுள்ளது
 - `specs` (`string[]`): worker process-இல் இயக்கப்பட வேண்டிய specs
 
-### afterSession
+### afterSession {#aftersession}
 
 webdriver session-ஐ முடித்த உடனே இயக்கப்படும்.
 
@@ -931,7 +931,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `caps` (`object`): worker-இல் உருவாக்கப்படும் session-க்கான capabilities-ஐக் கொண்டுள்ளது
 - `specs` (`string[]`): worker process-இல் இயக்கப்பட வேண்டிய specs
 
-### onComplete
+### onComplete {#oncomplete}
 
 அனைத்து workers-உம் மூடப்பட்டு process வெளியேறவிருக்கும்போது இயக்கப்படும். onComplete ஹூக்கில் throw செய்யப்படும் பிழை சோதனை இயக்கத்தைத் தோல்வியடையச் செய்யும்.
 
@@ -942,7 +942,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `caps` (`object`): worker-இல் உருவாக்கப்படும் session-க்கான capabilities-ஐக் கொண்டுள்ளது
 - `result` (`object`): சோதனை முடிவுகளைக் கொண்ட results object
 
-### onReload
+### onReload {#onreload}
 
 ஒரு refresh நிகழும்போது இயக்கப்படும்.
 
@@ -951,7 +951,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `oldSessionId` (`string`): பழைய session-இன் session ID
 - `newSessionId` (`string`): புதிய session-இன் session ID
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 ஒரு Cucumber Feature-க்கு முன் இயங்கும்.
 
@@ -960,7 +960,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `uri` (`string`): feature கோப்புக்கான பாதை
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber feature object
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 ஒரு Cucumber Feature-க்குப் பிறகு இயங்கும்.
 
@@ -969,7 +969,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `uri` (`string`): feature கோப்புக்கான பாதை
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber feature object
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 ஒரு Cucumber Scenario-க்கு முன் இயங்கும்.
 
@@ -978,7 +978,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): pickle மற்றும் test step பற்றிய தகவல்களைக் கொண்ட world object
 - `context` (`object`): Cucumber World object
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 ஒரு Cucumber Scenario-க்குப் பிறகு இயங்கும்.
 
@@ -991,7 +991,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `result.duration` (`number`): scenario-இன் கால அளவு (மில்லிவினாடிகளில்)
 - `context` (`object`): Cucumber World object
 
-### beforeStep
+### beforeStep {#beforestep}
 
 ஒரு Cucumber Step-க்கு முன் இயங்கும்.
 
@@ -1001,7 +1001,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): Cucumber scenario object
 - `context` (`object`): Cucumber World object
 
-### afterStep
+### afterStep {#afterstep}
 
 ஒரு Cucumber Step-க்குப் பிறகு இயங்கும்.
 
@@ -1015,7 +1015,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `result.duration` (`number`): scenario-இன் கால அளவு (மில்லிவினாடிகளில்)
 - `context` (`object`): Cucumber World object
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 ஒரு WebdriverIO assertion நிகழ்வதற்கு முன் இயக்கப்படும் ஹூக்.
 
@@ -1026,7 +1026,7 @@ webdriver session-ஐ முடித்த உடனே இயக்கப்�
 - `params.expectedValue`: matcher-க்கு அனுப்பப்படும் மதிப்பு
 - `params.options`: assertion விருப்பங்கள்
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 ஒரு WebdriverIO assertion நிகழ்ந்த பிறகு இயக்கப்படும் ஹூக்.
 

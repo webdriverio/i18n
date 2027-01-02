@@ -6,13 +6,13 @@ description: "Enregistrez des parcours utilisateur avec le Chrome DevTools Recor
 
 Chrome DevTools dispose d'un panneau _Recorder_ qui permet aux utilisateurs d'enregistrer et de rejouer des étapes automatisées dans Chrome. Ces étapes peuvent être [exportées en tests WebdriverIO grâce à une extension](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en), ce qui rend l'écriture de tests très facile.
 
-## Qu'est-ce que le Chrome DevTools Recorder
+## Qu'est-ce que le Chrome DevTools Recorder {#what-is-chrome-devtools-recorder}
 
 Le [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) est un outil qui vous permet d'enregistrer et de rejouer des actions de test directement dans le navigateur, de les exporter au format JSON (ou de les exporter en test e2e), ainsi que de mesurer les performances des tests.
 
 L'outil est simple, et comme il est intégré au navigateur, nous avons l'avantage de ne pas changer de contexte ni de devoir utiliser un outil tiers.
 
-## Comment enregistrer un test avec le Chrome DevTools Recorder
+## Comment enregistrer un test avec le Chrome DevTools Recorder {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 Si vous disposez de la dernière version de Chrome, le Recorder est déjà installé et disponible. Ouvrez simplement n'importe quel site web, faites un clic droit et sélectionnez _« Inspecter »_. Dans les DevTools, vous pouvez ouvrir le Recorder en appuyant sur `CMD/Control` + `Shift` + `p` et en saisissant _« Show Recorder »_.
 
@@ -31,7 +31,7 @@ L'option _« Export as a WebdriverIO Test Script »_ n'est disponible que si vou
 
 C'est tout !
 
-## Exporter l'enregistrement
+## Exporter l'enregistrement {#export-recording}
 
 Si vous avez exporté le parcours en tant que script de test WebdriverIO, un script devrait être téléchargé, que vous pourrez copier-coller dans votre suite de tests. Par exemple, l'enregistrement ci-dessus ressemble à ceci :
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 Assurez-vous de revoir certains des localisateurs et de les remplacer, si nécessaire, par des [types de sélecteurs](/docs/selectors) plus robustes. Vous pouvez également exporter le parcours sous forme de fichier JSON et utiliser le package [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) pour le transformer en un véritable script de test.
 
-## Prochaines étapes
+## Prochaines étapes {#next-steps}
 
 Vous pouvez utiliser ce processus pour créer facilement des tests pour vos applications. Le Chrome DevTools Recorder offre diverses fonctionnalités supplémentaires, par exemple :
 

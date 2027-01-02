@@ -8,7 +8,7 @@ description: "在你的 WebdriverIO 测试套件中启用 TestMu AI（原 Lambda
 
 你可以使用 [TestMu AI 无障碍测试](https://www.testmuai.com/support/docs/accessibility-automation-settings/)轻松地将无障碍测试集成到你的 WebdriverIO 测试套件中。
 
-## TestMu AI 无障碍测试的优势
+## TestMu AI 无障碍测试的优势 {#advantages-of-testmu-ai-accessibility-testing}
 
 TestMu AI 无障碍测试可帮助你识别并修复 Web 应用程序中的无障碍问题。其主要优势如下：
 
@@ -19,7 +19,7 @@ TestMu AI 无障碍测试可帮助你识别并修复 Web 应用程序中的无�
 * 支持多种 WCAG 标准（WCAG 2.0、WCAG 2.1、WCAG 2.2）。
 * 在 TestMu AI 仪表板中提供实时无障碍洞察。
 
-## 开始使用 TestMu AI 无障碍测试
+## 开始使用 TestMu AI 无障碍测试 {#get-started-with-testmu-ai-accessibility-testing}
 
 按照以下步骤将你的 WebdriverIO 测试套件与 TestMu AI 的无障碍测试集成：
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## 配置选项
+## 配置选项 {#configuration-options}
 
 `accessibilityOptions` 对象支持以下参数：
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**：包含需要人工审查的问题（默认：`true`）
 
-## 查看无障碍报告
+## 查看无障碍报告 {#viewing-accessibility-reports}
 
 测试完成后，你可以在 [TestMu AI 仪表板](https://automation.lambdatest.com/)中查看详细的无障碍报告：
 

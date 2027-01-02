@@ -13,7 +13,7 @@ Puedes modificar el reloj del sistema del navegador usando el comando [`emulate`
 
 El reloj comienza en la época unix (marca de tiempo 0). Esto significa que cuando instancias un nuevo Date en tu aplicación, tendrá una hora del 1 de enero de 1970 si no pasas otras opciones al comando `emulate`.
 
-## Ejemplo
+## Ejemplo {#example}
 
 Al llamar a `browser.emulate('clock', { ... })` sobrescribirá inmediatamente las funciones globales para la página actual y todas las páginas siguientes, por ejemplo:
 

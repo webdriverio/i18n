@@ -6,9 +6,9 @@ description: "Ajoutez vos propres commandes de navigateur et d'élément avec ad
 
 Si vous souhaitez étendre l'instance `browser` avec votre propre ensemble de commandes, la méthode de navigateur `addCommand` est là pour vous. Vous pouvez écrire votre commande de manière asynchrone, tout comme dans vos specs.
 
-## Paramètres
+## Paramètres {#parameters}
 
-### Nom de la commande
+### Nom de la commande {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ Un nom qui définit la commande et qui sera attaché à la portée du navigateur
 
 </Option>
 
-### Fonction personnalisée
+### Fonction personnalisée {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ Une fonction qui est exécutée lorsque la commande est appelée. La portée `th
 
 </Option>
 
-### Options
+### Options {#options}
 
 Objet contenant des options de configuration modifiant le comportement de la commande personnalisée
 
-#### Portée cible
+#### Portée cible {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ Indicateur permettant d'attacher la commande à chaque contexte de navigation : 
 
 </Option>
 
-#### Désactiver implicitWait
+#### Désactiver implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ Indicateur permettant de décider s'il faut attendre implicitement que l'éléme
 
 </Option>
 
-## Exemples
+## Exemples {#examples}
 
 Cet exemple montre comment ajouter une nouvelle commande qui renvoie l'URL et le titre actuels en un seul résultat. La portée (`this`) est un objet [`WebdriverIO.Browser`](/docs/api/browser).
 
@@ -131,7 +131,7 @@ Veillez à ne pas surcharger la portée `browser` avec trop de commandes personn
 
 Nous recommandons de définir la logique personnalisée dans des [page objects](pageobjects), afin qu'elle soit liée à une page spécifique.
 
-### Contextes de navigation
+### Contextes de navigation {#browsing-contexts}
 
 Dans une session WebDriver BiDi, un onglet, une fenêtre et une frame sont chacun un `WebdriverIO.BrowsingContext`. Définissez `attachToBrowsingContext` sur `true` pour ajouter une commande à tous ces éléments. La portée (`this`) est le contexte sur lequel la commande a été appelée, et `this.browser` est le navigateur auquel il appartient :
 
@@ -152,7 +152,7 @@ La commande est disponible sur les contextes qui existent déjà et sur chaque c
 
 `addCommand` et `overwriteCommand` appelés sur un contexte de navigation lui-même lèvent une erreur. Enregistrez la commande sur le navigateur.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 `addCommand` fonctionne de manière similaire pour le multi-remote, sauf que la nouvelle commande se propagera aux instances enfants. Vous devez faire attention lors de l'utilisation de l'objet `this`, car le `browser` multi-remote et ses instances enfants ont des `this` différents.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## Étendre les définitions de types
+## Étendre les définitions de types {#extend-type-definitions}
 
 Avec TypeScript, il est facile d'étendre les interfaces de WebdriverIO. Ajoutez des types à vos commandes personnalisées comme ceci :
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## Intégrer des bibliothèques tierces
+## Intégrer des bibliothèques tierces {#integrate-3rd-party-libraries}
 
 Si vous utilisez des bibliothèques externes (par ex., pour effectuer des appels à une base de données) qui prennent en charge les promesses, une bonne approche pour les intégrer consiste à envelopper certaines méthodes de l'API dans une commande personnalisée.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **Remarque :** Le résultat de votre commande personnalisée est le résultat de la promesse que vous renvoyez.
 
-## Écraser des commandes
+## Écraser des commandes {#overwriting-commands}
 
 Vous pouvez également écraser les commandes natives avec `overwriteCommand`.
 
@@ -326,7 +326,7 @@ Il n'est pas recommandé de le faire, car cela peut entraîner un comportement i
 
 L'approche globale est similaire à `addCommand`, la seule différence étant que le premier argument de la fonction de commande est la fonction originale que vous êtes sur le point d'écraser. Veuillez consulter quelques exemples ci-dessous.
 
-### Écraser des commandes du navigateur
+### Écraser des commandes du navigateur {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Écraser des commandes d'élément
+### Écraser des commandes d'élément {#overwriting-element-commands}
 
 Écraser des commandes au niveau de l'élément est presque identique. Définissez `attachToElement` sur `true` :
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Écraser des commandes de contexte de navigation
+### Écraser des commandes de contexte de navigation {#overwriting-browsing-context-commands}
 
 Définissez `attachToBrowsingContext` sur `true` pour écraser une commande intégrée ou personnalisée de chaque onglet, fenêtre et frame. La commande originale est liée au contexte sur lequel elle a été appelée :
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## Ajouter d'autres commandes WebDriver
+## Ajouter d'autres commandes WebDriver {#add-more-webdriver-commands}
 
 Si vous utilisez le protocole WebDriver et exécutez des tests sur une plateforme qui prend en charge des commandes supplémentaires non définies par l'une des définitions de protocole dans [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), vous pouvez les ajouter manuellement via l'interface `addCommand`. Le package `webdriver` propose un wrapper de commande qui permet d'enregistrer ces nouveaux endpoints de la même manière que les autres commandes, en fournissant les mêmes vérifications de paramètres et la même gestion des erreurs. Pour enregistrer ce nouvel endpoint, importez le wrapper de commande et enregistrez une nouvelle commande avec celui-ci comme suit :
 

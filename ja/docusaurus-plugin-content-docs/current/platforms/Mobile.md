@@ -6,7 +6,7 @@ description: Android および iOS のエミュレーター、シミュレータ
 
 WebdriverIO は、WebDriver プロトコルを話す [Appium](/docs/appium) を通じて Android と iOS を自動化します。テストでは、ブラウザテストと同じ `browser` オブジェクト（`driver` というエイリアスでも利用可能）、`$`/`$$` セレクター、`expect` マッチャーを使用します。Appium は各セッションを、`appium:automationName` で選択されたプラットフォームドライバーにルーティングします。Android の場合は `UiAutomator2` で、追加のセレクター戦略を利用できる Espresso を代替として使うこともできます。iOS と iPadOS の場合は `XCUITest` です。これらのドライバーを使えば、ネイティブアプリや、Android の Chrome または iOS の Safari でのモバイル Web をテストできます。また、ネイティブコンテキストと埋め込み webview を切り替えながら、ハイブリッドアプリをテストすることもできます。セッションは、Android エミュレーター、iOS シミュレーター、実機、または Sauce Labs、BrowserStack、TestingBot、TestMu AI などのデバイスクラウド上で実行できます。[`@wdio/appium-service`](/docs/appium-service) は、ローカルの Appium サーバーを自動的に起動・停止します。WebdriverIO は、素の Appium API に加えて、`tap`、`swipe`、`longPress`、`scrollIntoView`、`switchContext` などのクロスプラットフォームな [モバイルコマンド](/docs/api/mobile) を提供します。
 
-## クイックスタート
+## クイックスタート {#quick-start}
 
 前提条件：Android の場合は Android SDK とエミュレーターを含む Android Studio、iOS の場合は macOS 上の Xcode とシミュレーターが必要です。`npx appium-installer` は環境セットアップをガイドし、`npm init wdio@latest .` はモバイルプロジェクトの雛形を作成します（Android または iOS を選択してください）。手動でセットアップする場合：
 
@@ -94,7 +94,7 @@ npx wdio run ./wdio.conf.ts
 
 iOS のモバイル Web の場合は、`platformName: 'iOS'`、`browserName: 'Safari'`、`'appium:automationName': 'XCUITest'` を使用してください。
 
-## 進む道を選ぶ
+## 進む道を選ぶ {#choose-your-path}
 
 - [Appium のセットアップ](/docs/appium)：Appium がカバーするプラットフォーム（iOS、Android、Tizen、TV アプリ）と、ツールチェーンのインストール方法。
 - [Appium サービス](/docs/appium-service)：サービスオプション（`args`、`command`、`logPath`）、Appium Inspector を開く `npx start-appium-inspector`、および低速な XPath セレクター向けのベータ版オプティマイザー。
@@ -108,14 +108,14 @@ iOS のモバイル Web の場合は、`platformName: 'iOS'`、`browserName: 'Sa
 
 [`browser.emulate('device', ...)`](/docs/emulation) を使ってデスクトップブラウザーでデバイスのビューポートをエミュレートすることは、モバイルテストではありません。デスクトップのブラウザーエンジンはモバイルのものとは異なるため、代わりに実際のモバイルブラウザーで Appium を使用してください。
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 - セッションが開始しない：`appium:automationName` に対応する Appium ドライバーがインストールされていること、およびエミュレーターまたはシミュレーターが起動していることを確認してください。Appium のポートを変更していない限り、`port: 4723` を使用してください。
 - iOS で webview が見つからない：`appium:webviewConnectRetries`、`appium:webviewConnectTimeout`、または `appium:includeSafariInWebviews` を試してください（[ハイブリッドアプリ](/docs/api/mobile#hybrid-apps) を参照）。
 - Android で webview が表示されるまでに時間がかかる：`getContexts`/`switchContext` の `androidWebviewConnectionRetryTime` と `androidWebviewConnectTimeout` を調整してください。
 - ネイティブセレクターで Flutter ウィジェットが見つからない：これは想定どおりの動作です。[Flutter ガイド](/docs/flutter-testing/introduction) で説明されている Flutter ドライバーとファインダーを使用してください。
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [設定](/docs/configuration) と [Capabilities](/docs/capabilities) のリファレンス。
 - Android と iOS のスペック間で画面を共有するための [ページオブジェクトパターン](/docs/pageobjects)。

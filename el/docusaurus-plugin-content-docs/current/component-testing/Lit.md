@@ -6,7 +6,7 @@ description: "Ρυθμίστε τον browser runner του WebdriverIO για w
 
 Το Lit είναι μια απλή βιβλιοθήκη για τη δημιουργία γρήγορων, ελαφριών web components. Ο έλεγχος των web components του Lit με το WebdriverIO είναι πολύ εύκολος χάρη στους [επιλογείς shadow DOM](/docs/selectors#deep-selectors) του WebdriverIO, με τους οποίους μπορείτε να εντοπίσετε ένθετα στοιχεία μέσα σε shadow roots με μία μόνο εντολή.
 
-## Ρύθμιση
+## Ρύθμιση {#setup}
 
 Για να ρυθμίσετε το WebdriverIO στο έργο σας με Lit, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για τον έλεγχο components. Για το Lit δεν χρειάζεστε preset, καθώς τα web components του Lit δεν χρειάζεται να περάσουν από compiler, αφού αποτελούν καθαρές επεκτάσεις web components.
 
@@ -16,7 +16,7 @@ description: "Ρυθμίστε τον browser runner του WebdriverIO για w
 npx wdio run ./wdio.conf.js
 ```
 
-## Συγγραφή Τεστ
+## Συγγραφή Τεστ {#writing-tests}
 
 Έστω ότι έχετε το ακόλουθο component του Lit:
 

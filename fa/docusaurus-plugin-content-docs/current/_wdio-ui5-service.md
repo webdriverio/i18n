@@ -17,7 +17,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 :speech_balloon: [کانال اسلک #wdi5](https://openui5.slack.com/) مکانی برای گفتگوهای دوستانه و کنجکاوانه درباره `wdi5` است ([لینک ثبت‌نام](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/))  
 :mega: [Discussions](https://github.com/ui5-community/wdi5/discussions)، [حساب توییتر @\_wdi5\_](https://twitter.com/_wdi5_) و [حساب FOSStodon @\_wdi5\_](https://fosstodon.org/@_wdi5_) را برای اطلاعیه‌ها دنبال کنید  
 
-## کمیته راهبری
+## کمیته راهبری {#steering-committee}
 
 `wdi5` توسط گروهی از افراد برجسته اداره می‌شود که در مورد استراتژی و مراحل بعدی برای این ابزار تصمیم می‌گیرند (به ترتیب الفبای نام خانوادگی):
 
@@ -29,7 +29,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### اعضای پیشین کمیته
+### اعضای پیشین کمیته {#former-committee-members}
 
 از شما برای همراهی در مسیر ما سپاسگزاریم! 🏅
 
@@ -37,7 +37,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - July 2022..October 2022
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - October 2022..October 2023
 
-## قدردانی
+## قدردانی {#credits}
 
 :raised_hands: برای فراهم کردن زیرساخت‌ها از این شرکت‌ها سپاسگزاریم:
 
@@ -46,7 +46,7 @@ custom_edit_url: https://github.com/js-soft/wdi5/edit/main/README.md
 
 (ارتباط با <a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>)
 
-## مجوز
+## مجوز {#license}
 
 این پروژه تحت دو مجوز Apache 2.0 و مجوز مشتق شده Beer-ware 🍺 منتشر شده است. مجوز رسمی Apache 2.0 خواهد بود، اما در نهایت می‌توانید یکی از آنها را در صورت استفاده از این کار انتخاب کنید.
 

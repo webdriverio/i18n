@@ -6,7 +6,7 @@ description: "Flutterコンテキストに切り替え、flutter_driver拡張機
 
 このセクションでは、自動テストシナリオを作成するための実践的な構成と、WebdriverIOを使用してFlutterの内部コンポーネントツリーを直接操作する方法について説明します。
 
-### コンテキストの切り替えが必要な理由
+### コンテキストの切り替えが必要な理由 {#why-is-context-switching-necessary}
 
 Appiumで自動化セッションを開始すると、ドライバーはオペレーティングシステムのネイティブコンテキスト（`NATIVE_APP`と呼ばれます）をマッピングすることから実行を開始します。このコンテキストからは、アプリケーションを包むネイティブシェル（システムのステータスバーやAndroid/iOSのネイティブダイアログなど）しか見ることができません。
 
@@ -16,13 +16,13 @@ FlutterはユーザーインターフェースをisolatedなCanvas内でレン�
 すべてのテストファイルで、`beforeEach`フック内に`await driver.switchContext('FLUTTER')`を含めることを推奨します。これにより、すべてのテストが`FLUTTER`コンテキストで実行を開始することが保証され、前のテストが`NATIVE_APP`に切り替えた場合（例：OSの権限ダイアログを処理するため）や、セッションがアクティブなコンテキストをリセットした場合でも、不安定なテストや状態の漏洩を防ぐことができます。
 :::
 
-### `appium-flutter-finder`が必要な理由
+### `appium-flutter-finder`が必要な理由 {#why-is-appium-flutter-finder-necessary}
 
 `$('~selector')`や`$('#id')`のような従来のWebdriverIOセレクターは、Webやモバイルのネイティブインターフェース向けの戦略（リソースIDやXPathなど）を使用して要素を検索するように設計されています。
 
 Flutterは独自の内部要素を管理し、独自の検索メソッド（`byValueKey`、`byText`、`byType`など）を使用します。`appium-flutter-finder`ライブラリが必要なのは、それが翻訳者として機能するためです。このライブラリは、Flutter固有のロケーター戦略を、`appium-flutter-driver`がDart仮想マシン（VM）内で解釈・実行できるシリアライズされた形式（Base64/JSON）に変換して提供します。
 
-### 実践的なテスト例
+### 実践的なテスト例 {#practical-test-examples}
 
 ここでは、`appium-flutter-finder`を使用してウィジェットを検索し、`driver.execute('flutter:<command>')`で実行する拡張コマンドと組み合わせた一般的なシナリオを紹介します。
 
@@ -36,7 +36,7 @@ Flutterは独自の内部要素を管理し、独自の検索メソッド（`byV
 利用可能なコマンド、パラメーター、戻り値の型の完全なリストについては、[Appium Flutter Driver Commands Documentation](https://github.com/appium/appium-flutter-driver#commands)、[Node.js Finderのソースコード](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs)、および[npmのappium-flutter-finder](https://www.npmjs.com/package/appium-flutter-finder)を参照してください。
 :::
 
-### 例A — シンプルな操作（カウンターフロー）
+### 例A — シンプルな操作（カウンターフロー） {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### 例B — 安定したナビゲーション（タイムアウトの回避）
+### 例B — 安定したナビゲーション（タイムアウトの回避） {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### 例C — コンテキストの切り替え（OSネイティブダイアログと権限）
+### 例C — コンテキストの切り替え（OSネイティブダイアログと権限） {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## ビルドと実行の流れ
+## ビルドと実行の流れ {#build-and-execution-flow}
 
 最新のDartコードとKeyの変更がテストに反映されるよう、常に以下の手順に従ってください：
 

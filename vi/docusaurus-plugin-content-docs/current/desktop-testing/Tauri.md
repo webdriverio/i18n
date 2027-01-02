@@ -14,7 +14,7 @@ Những lợi ích của việc sử dụng WebdriverIO để kiểm thử ứng
 - 🔗 kiểm thử deeplink + protocol handler
 - 🪵 chuyển tiếp log của Rust + frontend vào test reporter của WebdriverIO
 
-## Bắt đầu
+## Bắt đầu {#getting-started}
 
 Để khởi tạo một dự án WebdriverIO mới, hãy chạy:
 
@@ -26,7 +26,7 @@ Khi trình hướng dẫn hỏi bạn muốn thực hiện loại kiểm thử n
 
 Trình hướng dẫn sẽ tự động cài đặt các gói npm và in ra stdout những phần bổ sung Cargo cần thiết để bạn dán vào tệp `src-tauri/Cargo.toml`.
 
-## Thiết lập thủ công
+## Thiết lập thủ công {#manual-setup}
 
 Nếu bạn đã có sẵn một dự án WebdriverIO, hãy cài đặt service:
 

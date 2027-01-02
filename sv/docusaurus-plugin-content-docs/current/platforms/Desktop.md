@@ -13,11 +13,11 @@ Hur WebdriverIO automatiserar en skrivbordsapp beror på hur appen är byggd. In
 | Tauri | Ja | Ja | Ja | `@wdio/tauri-service` (inbäddat plugin, `tauri-driver` eller CrabNebula) |
 | Dioxus | Ja | Ja | Ja | `@wdio/dioxus-service` (inbäddad drivrutin; extern drivrutin endast på Windows) |
 
-## Snabbstart
+## Snabbstart {#quick-start}
 
 `npm create wdio@latest ./` skapar grundstrukturen för alla dessa. Välj "Desktop Testing - of Electron, Tauri, Dioxus, or macOS Applications" och sedan ditt ramverk. Varje konfiguration nedan behöver även `@wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter tsx` och en `tsconfig.json` med `"types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]`.
 
-### Electron (macOS, Windows, Linux)
+### Electron (macOS, Windows, Linux) {#electron-macos-windows-linux}
 
 ```sh
 npm install --save-dev @wdio/electron-service
@@ -58,7 +58,7 @@ describe('Electron Testing', () => {
 
 Använd `browser.electron.execute((electron, ...args) => { ... })` för att köra kod i huvudprocessen och `browser.electron.mock()` för att mocka Electron-API:er.
 
-### Inbyggd macOS-app (Appium Mac2)
+### Inbyggd macOS-app (Appium Mac2) {#native-macos-app-appium-mac2}
 
 ```sh
 npm install --save-dev @wdio/appium-service appium appium-mac2-driver
@@ -100,14 +100,14 @@ describe('MacOS Testing', () => {
 
 `appium:bundleId` väljer vilken app som startas när sessionen inleds.
 
-### Tauri och Dioxus
+### Tauri och Dioxus {#tauri-and-dioxus}
 
 Båda kräver ett tillägg på Rust-sidan i din app, så följ deras respektive snabbstarter:
 
 - Tauri: lägg till craten `tauri-plugin-wdio-webdriver` (den inbäddade providern) och använd sedan `services: [['tauri', { appBinaryPath: './src-tauri/target/release/my-tauri-app', driverProvider: 'embedded' }]]`. Se [Tauri Quick Start](/docs/desktop-testing/tauri/quick-start).
 - Dioxus: lägg till craten `wdio-dioxus-bridge` och skapa ett debug-bygge (`cargo build`). Använd sedan `services: [['dioxus', { driverProvider: 'embedded' }]]` med `browserName: 'dioxus'` och `'dioxus:options': { application: './target/debug/my-app' }`. Se [Dioxus Quick Start](/docs/desktop-testing/dioxus/quick-start).
 
-## Välj din väg
+## Välj din väg {#choose-your-path}
 
 - [macOS](/docs/desktop-testing/macos): inbyggda macOS-appar med Appium och Mac2-drivrutinen.
 - [Windows](/docs/desktop-testing/windows): nuvarande läge för automatisering av inbyggda Windows-appar.
@@ -116,7 +116,7 @@ Båda kräver ett tillägg på Rust-sidan i din app, så följ deras respektive 
 - [Dioxus](/docs/desktop-testing/dioxus): [plattformsstöd](/docs/desktop-testing/dioxus/platform-support), [konfiguration](/docs/desktop-testing/dioxus/configuration), [bridge-installation](/docs/desktop-testing/dioxus/plugin-setup), [webbläsarläge](/docs/desktop-testing/dioxus/browser-mode) (tester av enbart frontend i Chrome med mockade kommandon), [användningsexempel](/docs/desktop-testing/dioxus/usage-examples) och [API-referensen](/docs/desktop-testing/dioxus/api).
 - [Multi-remote](/docs/multiremote): tjänsterna för Electron, Tauri och Dioxus stöder multi-remote-sessioner, t.ex. två appinstanser i ett test.
 
-## Linux
+## Linux {#linux}
 
 På Linux styr WebdriverIO Electron-, Tauri- och Dioxus-appar. Bra att veta:
 
@@ -125,14 +125,14 @@ På Linux styr WebdriverIO Electron-, Tauri- och Dioxus-appar. Bra att veta:
 - Dioxus stöder endast providern `embedded` på Linux, och för att bygga Dioxus-appar krävs utvecklingsbiblioteken för WebKitGTK.
 - Electron på Ubuntu 24.04+ och andra distributioner med AppArmor aktiverat: ange tjänstealternativet `apparmorAutoInstall` om Electron inte startar.
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 - Electron: [Vanliga problem](/docs/desktop-testing/electron/common-issues), t.ex. "DevToolsActivePort file doesn't exist" i CI.
 - Tauri: [Felsökning](/docs/desktop-testing/tauri/troubleshooting), inklusive versionskonflikter mellan Edge WebDriver och WebView2.
 - Dioxus: [Felsökning](/docs/desktop-testing/dioxus/troubleshooting).
 - macOS: se projektet [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) för drivrutinsspecifik installation, till exempel Xcode.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Konfiguration](/docs/configuration): referens för alla alternativ i `wdio.conf.ts`.
 - [Appium Service](/docs/appium-service): alternativ för Mac2-konfigurationen.

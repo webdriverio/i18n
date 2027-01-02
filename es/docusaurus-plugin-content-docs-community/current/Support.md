@@ -12,11 +12,11 @@ Si buscas ayuda inmediata con tu propio proyecto, comunícate con un experto con
 - [Kevin Lamping](https://www.codementor.io/@kevinlamping)
 - [Agrega tu nombre a esta lista](https://github.com/webdriverio/webdriverio/edit/master/website/docs/Support.md)
 
-## Stack Overflow
+## Stack Overflow {#stack-overflow}
 
 Stack Overflow es un foro popular para hacer preguntas a nivel de código o si estás atascado con un error específico. ¡Lee las [preguntas existentes](https://stackoverflow.com/questions/tagged/webdriver-io) etiquetadas con webdriver-io o [haz tu propia pregunta](https://stackoverflow.com/questions/ask?tags=webdriver-io)!
 
-## Foros de Discusión
+## Foros de Discusión {#discussion-forums}
 
 Hay muchos foros en línea que son excelentes lugares para discutir sobre las características, problemas y errores de WebdriverIO, por ejemplo:
 
@@ -24,6 +24,6 @@ Hay muchos foros en línea que son excelentes lugares para discutir sobre las ca
 - [Servidor de la Comunidad en Discord](https://discord.webdriver.io)
 - [Canal #webdriverio en SeleniumHQ Slack](https://join.slack.com/t/seleniumhq/shared_invite/zt-vv33sc0w-VKKQop3WDV_lfrLXGGHvDw)
 
-## Noticias
+## Noticias {#news}
 
 Para las últimas noticias sobre WebdriverIO, [sigue a @webdriverio en 𝕏](https://x.com/webdriverio) y el [blog oficial de WebdriverIO](/blog) en este sitio web.

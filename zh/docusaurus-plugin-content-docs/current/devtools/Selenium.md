@@ -15,7 +15,7 @@ JavaScript 支持 **Mocha**、**Jest**、**Cucumber** 或纯脚本——插件�
 
 在下方标签页中选择你的语言；该选择会在整个页面中保持一致。
 
-## 安装
+## 安装 {#installation}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -48,7 +48,7 @@ pip 无法替你完成这一步：wheel 没有安装钩子，而后端是一个 
 </TabItem>
 </Tabs>
 
-## 设置
+## 设置 {#setup}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -57,7 +57,7 @@ pip 无法替你完成这一步：wheel 没有安装钩子，而后端是一个 
 
 下面每个代码块都是一个**完整、可直接复制粘贴的示例**，包含 `DevTools.configure(...)` 调用。选择你使用的运行器，将代码片段放入项目中并运行即可。
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > 另一种方式：跳过每个文件中的导入，使用 `mocha --require @wdio/selenium-devtools` 在整个运行中加载一次插件。如果需要非默认选项，仍需在某处调用一次 `DevTools.configure(...)`。
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ describe('login flow', () => {
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 Cucumber 的分离式布局意味着需要三个小文件——一个用于加载插件，一个用于 World/钩子，一个用于步骤定义。
 
@@ -223,7 +223,7 @@ After(async function () {
 cucumber-js --config cucumber.json
 ```
 
-### 纯 Node 脚本（无测试运行器）
+### 纯 Node 脚本（无测试运行器） {#plain-node-script-no-test-runner}
 
 如果你直接运行 `node tests/google.test.js`，就没有可供插件自动挂钩的运行器。默认情况下，仪表板中会显示一个代表整个脚本的 "Selenium Session" 测试：脚本结束时，它会被标记为通过（或保持其已有的状态），其测试套件也会被收尾，因此仪表板会将该运行显示为已完成。即使脚本退出驱动程序后又构建了另一个，它仍然是同一个测试。要获得具名的测试边界，请在你的操作前后调用 `DevTools.startTest` / `endTest`；通过 `startTest` 打开的测试由你自己的 `endTest` 关闭，而不是在脚本结束时关闭：
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 测试文件中无需添加任何内容——插件会被自动发现，通过一个标志为本次运行启用它：
 
@@ -300,7 +300,7 @@ devtools = true
 
 在实时模式下，仪表板会在一个专用浏览器窗口中打开，并且**在运行结束后保持打开**，以便你检查发生了什么；关闭它（或按 `Ctrl-C`）即可结束。即使你选择了启用，有两类运行仍不会被捕获：`--collect-only`（不执行任何内容），以及没有收集到任何测试的运行——否则一个输错的路径会让你的终端停留在一个空的仪表板上。
 
-### 纯 Python 脚本（无测试运行器）
+### 纯 Python 脚本（无测试运行器） {#plain-python-script-no-test-runner}
 
 在现有 Selenium 代码前后加两行：
 
@@ -322,13 +322,13 @@ devtools.disable()
 
 如果后端无法启动或无法访问，`enable()` 会记录一条警告并返回 `None`。捕获会被跳过，你的测试仍会运行——缺少仪表板永远不会导致测试套件失败。
 
-### 并行运行（`pytest -n`）
+### 并行运行（`pytest -n`） {#parallel-runs-pytest--n}
 
 **pytest-xdist 无需额外配置即可工作。** 向同一次运行报告的所有进程必须对运行 ID 达成一致，否则后端会把每次连接视为新的运行，并清除上一次捕获的内容。使用 xdist 时它们能够达成一致：插件也会在**控制器**中加载，在那里启用捕获会在 xdist 生成任何 worker 之前解析出 ID——worker 是子进程，因此会继承它。
 
 真正会被视为独立运行的情况：两次独立的 `pytest` 调用，或在没有该环境的情况下启动的 worker。自行导出 `DEVTOOLS_RUN_ID` 可将这些进程合并为一次运行。
 
-### 运行控制（Run、Rerun、Run-all）
+### 运行控制（Run、Rerun、Run-all） {#run-controls-run-rerun-run-all}
 
 这三个控制在 pytest 下和纯脚本中都可用。重新运行并不是发送给正在运行的进程的消息：后端会根据适配器在启动时发布的命令生成一个全新的进程，无法服务的控制会保持禁用并显示原因。
 
@@ -339,14 +339,14 @@ devtools.disable()
 
 两个限制：在你连接时已在运行的仪表板会保留其启动时的目录；在 `pytest -n` 下，仪表板的状态属于最后连接的那个 worker。
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 失败的行在 Rerun 旁边还有第二个按钮。它会为本次尝试创建快照、重新运行测试，并由 **Compare** 标签页对比两次运行：并排显示命令、控制台和网络。快照在重新运行开始前创建；在新运行已连接后再进行保留会被拒绝（HTTP 409）。普通的 Rerun 会丢弃所有基线，因此在普通重新运行后 Compare 标签页会消失。
 
 </TabItem>
 </Tabs>
 
-## 配置选项
+## 配置选项 {#configuration-options}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -388,7 +388,7 @@ DevTools.configure({
 
 > **对于 CI**，请同时设置 `headless: true`（隐藏测试浏览器）和 `openUi: false`（不尝试打开仪表板窗口——CI 环境没有显示器）。后端会继续在配置的端口上运行，因此如有需要，你之后仍可打开 UI。
 
-### 断言
+### 断言 {#assertions}
 
 通过和失败的断言都会作为行出现在 Actions 列表和追踪中，失败会进入 Errors 标签页：
 
@@ -441,7 +441,7 @@ DevTools.configure({
 
 后端是一个 Node 应用程序，因此**在所有模式下都必须有 Node.js 22.23.4+、24.22.1+ 或 26.15.1+**（这些是首批包含针对 eMudhra 中间 CA 泄露事件的 CA 存储修复的版本，在 26 上也是首个包含 CVE-2026-143945 `JSON.parse` 修复的版本；奇数版本线 23 和 25 会被拒绝）——即使在从不打开仪表板窗口的追踪模式下也是如此。它不仅仅用于 UI：页面收集器由后端提供，整个事件流通过其 WebSocket 传输，在追踪模式下它还负责构建归档。`enable()` 会预先检查 Node，并指出缺少什么，而不是稍后以启动超时的形式失败。适配器会按以下顺序为你查找或启动后端：以重新运行方式生成本次运行的后端，然后是 `DEVTOOLS_PORT`（连接），然后是 `DEVTOOLS_BACKEND_CMD`，然后是通过 `selenium-devtools install-backend` 安装的后端，最后是 `npx @wdio/devtools-backend@<pinned version>`。锁定的版本随每个适配器版本固定，因此后端始终使用与适配器一致的通信协议。后端还提供适配器在每个命令之后运行的页面脚本（收集器的就绪探测、注入和排空，以及导航计时读取），因此这些脚本与 JavaScript 适配器运行的脚本相同。你自行启动的后端，或通过 `DEVTOOLS_PORT` 或 `DEVTOOLS_BACKEND_CMD` 连接的后端，必须至少与适配器锁定的版本一样新：如果版本较旧，运行会记录一条警告并在关闭 DOM 回放和导航计时的情况下继续。如果你更愿意自己管理后端，请参阅[单独运行后端](/docs/devtools/dashboard#running-the-backend-on-its-own)，或将 `DEVTOOLS_PORT` 指向你已经在运行的后端，这种情况下本地不需要 Node。
 
-### 断言
+### 断言 {#assertions-1}
 
 通过和失败的 `assert` 语句都会作为携带 **expected** 和 **actual** 的行出现，失败会进入 Errors 标签页。Python 的 `assert` 是语句而非调用，因此与 Node 适配器修补 `node:assert` 不同，这里没有可以包装的东西——结果来自运行器。
 
@@ -454,7 +454,7 @@ DevTools.configure({
 </TabItem>
 </Tabs>
 
-## 追踪模式
+## 追踪模式 {#trace-mode}
 
 无头捕获路径，**两种语言均支持**——不会打开 DevTools UI 窗口，运行会将可移植的追踪归档写入 `test-results/` 文件夹，其结构与 WebdriverIO 追踪产物相同。两者的区别仅在于你可以对产物进行多少调整，以及由谁来构建它。
 
@@ -474,7 +474,7 @@ DevTools.configure({
 
 在追踪模式下，后端端口绑定、UI 窗口和 `screencast` 选项都会被跳过。有关完整的功能参考（产物内容、查看器、移动端测试、何时选择 `zip` 或 `ndjson-directory`），请参阅 [Trace Mode 页面](/docs/devtools/wdio/trace-mode)。
 
-### 按测试的产物与保留
+### 按测试的产物与保留 {#per-test-artifacts-and-retention}
 
 在 `traceGranularity: 'test'` 下，每个测试都有自己的产物文件夹，由 `tracePolicy` 决定保留哪些（例如 `retain-on-failure`）。在该模式下，你还可以按测试捕获 `screenshot`（PNG）和 `video`（`.webm`），并启用写入追踪的密集 `filmstrip`，以便逐帧拖动查看。当 `allure-js-commons` 运行器适配器处于活动状态时，按测试的追踪 / 截图 / 视频会内联附加到 Allure 报告中（并且 `emitArtifactsManifest` 会自动启用）；否则它们会被写入 `test-results/` 并记录在清单中。
 
@@ -523,7 +523,7 @@ devtools.enable(trace=True)           # 写入 trace.zip，而不是打开仪表
 
 **导出在运行结束时请求，而不是在进程退出时**——pytest 在 `sessionfinish` 时请求，脚本的 `disable()` 会在关闭传输之前导出，因此无论是否涉及窗口，CI 都能拿到产物。
 
-### 生成多少归档，保留哪些
+### 生成多少归档，保留哪些 {#how-many-archives-and-which-ones-to-keep}
 
 由两个设置决定，且它们在追踪模式之外都没有意义。
 
@@ -597,7 +597,7 @@ devtools.enable(trace_granularity='test', trace_policy='retain-on-failure')
 </TabItem>
 </Tabs>
 
-### 查看追踪
+### 查看追踪 {#viewing-the-trace}
 
 在官方播放器中打开任意追踪 `.zip`——即以专用 **player** 模式运行的同一个 DevTools UI：
 
@@ -615,7 +615,7 @@ pnpm show-trace path/to/trace.zip     # 在 devtools monorepo 中
 
 要在不安装任何东西的情况下打开追踪，或分享追踪链接，请使用位于 [trace.webdriver.io](https://trace.webdriver.io) 的[托管播放器](/docs/devtools/trace-player#hosted-player)：它在你的浏览器标签页中解析 zip，不会上传任何内容，可通过 `?trace=<url>` 从 URL 打开 zip，并且[链接](/docs/devtools/trace-player#links)可以指定打开时定位到的操作和标签页。
 
-## 公共 API
+## 公共 API {#public-api}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -661,7 +661,7 @@ devtools.enable(trace_policy='retain-on-failure')      # ... 仅保留失败的�
 </TabItem>
 </Tabs>
 
-## 示例
+## 示例 {#examples}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -691,7 +691,7 @@ Python 示例位于 [`examples/selenium-py/`](https://github.com/webdriverio/dev
 </TabItem>
 </Tabs>
 
-## 功能
+## 功能 {#features}
 
 Selenium 适配器在两种语言中都提供与 WebdriverIO 相同的 DevTools UI 体验。下面的每项功能都会自动捕获，无需针对单项功能进行配置——在 JavaScript 中只需基本的 `DevTools.configure({})`，在 Python 中只需 `pytest --devtools`。控制台和网络通过 Selenium 的 BiDi 处理程序进行流式传输，在 JavaScript 中还有注入式收集器作为回退。链接指向各功能的完整参考。
 
@@ -716,7 +716,7 @@ DevTools.configure({ screencast: { enabled: true, quality: 70, maxWidth: 1280, m
 
 在 Python 中，屏幕录制无需配置：Chrome 通过 CDP 推送帧，其他浏览器回退为使用每个命令的截图，编码 `.webm` 需要 `PATH` 中有 `ffmpeg`。在追踪模式下，相同的帧会成为归档的密集胶片条而非 `.webm`，因此无需编码，也不需要 `ffmpeg`；在没有推送流的情况下，该胶片条由被捕获命令的截图以及等待轮询和最多每 200 ms 一次的读取构建（参见[追踪模式](#trace-mode)）。
 
-## 工作原理
+## 工作原理 {#how-it-works}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -750,13 +750,13 @@ Python 中没有可修补的原型，因此 Python 适配器包装了所有命�
 </TabItem>
 </Tabs>
 
-## 移动端（Appium）
+## 移动端（Appium） {#mobile-appium}
 
 Appium 会话在实时模式和追踪模式下都会被捕获，两种语言均支持。移动浏览器会话的捕获方式与桌面会话相同；原生应用则从平台的 XML 树获取命令、截图和元素数据，没有 DOM：在追踪模式下，每个操作的元素列表和无障碍树都根据应用的页面源代码构建，页面源代码在其截图旁读取，在 iOS 上这占据了捕获开销的大部分。Python 适配器会将页面源代码发送到仪表板后端，由后端在写入追踪时构建它们。该适配器根据启动时的能力做出判断，因此混合应用的 webview 部分会被当作仍是原生应用来捕获（只有 WebdriverIO 服务会跟随上下文切换）。
 
 可以通过 `pnpm demo:selenium:mobile`（JavaScript）或 `pnpm demo:python:mobile`（Python）进行尝试，需从已构建的 devtools 仓库检出的根目录运行（设置步骤见[运行示例](/docs/devtools/mobile#running-an-example)）。`DEVTOOLS_MOBILE_PLATFORM=ios` 运行 iOS spec，`DEVTOOLS_MOBILE=web` 驱动设备自带的浏览器。前提条件见 [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md)；完整的移动端参考请参阅[移动端测试页面](/docs/devtools/mobile)。当会话设置了 `appium:intercept: true` 且 Appium 运行 appium-interceptor 插件时，原生应用的网络会被捕获；参见[原生应用网络](/docs/devtools/mobile#native-app-network)。
 
-## 限制
+## 限制 {#limitations}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>

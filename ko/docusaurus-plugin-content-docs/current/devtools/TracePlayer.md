@@ -8,11 +8,11 @@ description: "트레이스 모드 아티팩트를 show-trace 플레이어 또는
 
 동일한 플레이어는 [trace.webdriver.io](https://trace.webdriver.io)에서 웹 페이지로도 실행되며, 아무것도 설치할 필요가 없습니다. [호스팅 플레이어](#hosted-player)를 참고하세요.
 
-## 데모
+## 데모 {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` — 공식 플레이어
+## `show-trace` — 공식 플레이어 {#show-trace--the-first-party-player}
 
 DevTools UI에서 트레이스를 엽니다:
 
@@ -34,7 +34,7 @@ npx show-trace test-results/              # a folder of per-test zips opens as a
 
 > `.zip` 파일 또는 `.zip` 파일을 검색할 폴더를 받습니다. `ndjson-directory` 트레이스는 먼저 zip으로 압축하거나 다른 호환 뷰어에서 여세요. 동일한 단축키는 라이브 대시보드에서도 작동합니다(`←`/`→`로 명령 목록 탐색, `?`로 도움말 표시).
 
-### 전체 실행 열기
+### 전체 실행 열기 {#opening-a-whole-run}
 
 [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity)를 사용하면 모든 테스트가 각자의 `trace.zip`을 작성하므로, 하나의 실행은 이들의 폴더가 됩니다. `show-trace`에 폴더나 여러 zip을 전달하면 플레이어는 타임라인 옆에 모든 트레이스를 나열합니다. 테스트당 하나의 행이 결과와 함께 표시되며, 실패한 테스트가 먼저, 그 다음에는 실행 순서대로 표시됩니다. 행을 선택하면 다시 로드하지 않고 해당 트레이스를 재생합니다(`↑`/`↓`로 행 간 이동, `Enter`로 열기).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - zip에는 테스트 상태가 기록되지 않으므로 결과는 트레이스 자체에서 판단합니다. 액션이나 단계가 실패했으면 **failed**, 액션이 있고 실패한 것이 없으면 **passed**, 액션이 없으면 **unknown**입니다. 행을 기록하지 않는 단언(Nightwatch의 `expect` API, 또는 jest의 전역 `expect` 대신 스펙이 `@jest/globals`에서 import한 `expect`)은 트레이스상으로는 통과로 보이는 테스트를 실패시킬 수 있습니다.
 - zip 하나는 목록 없이 이전과 똑같이 열립니다.
 
-### 다른 사람이 녹화한 트레이스 열기
+### 다른 사람이 녹화한 트레이스 열기 {#opening-a-trace-someone-else-recorded}
 
 재생된 트레이스는 어떤 스크립트도 실행하지 않습니다. 트레이스가 녹화한 페이지는 샌드박스 프레임에서 렌더링되며, 해당 페이지의 스크립트, 인라인 이벤트 핸들러, `srcdoc` 및 `javascript:` URL은 `show-trace`와 라이브 대시보드 모두에서 매 업데이트마다 제거됩니다. 따라서 다른 사람의 트레이스도 안전하게 열 수 있습니다. 스타일시트와 폰트는 트레이스에 저장된 경우(`traceResources`, 기본적으로 활성화) 트레이스에서 재생되며, 이미지와 트레이스에 저장되지 않은 스타일시트는 여전히 테스트 대상 사이트에서 로드됩니다.
 
 트레이스를 여는 것은 여전히 해당 실행의 녹화본을 여는 것입니다. 트레이스에는 실행 중에 표시되거나 입력된 모든 내용이 담겨 있습니다([트레이스 모드 제한 사항](/docs/devtools/limitations) 참고).
 
-### 트레이스 플레이어 기능
+### 트레이스 플레이어 기능 {#trace-player-features}
 
 정적인 프레임 단계 이동을 넘어, 플레이어는 실행을 재구성하고 상호 참조합니다:
 
@@ -67,7 +67,7 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - **고밀도 필름스트립 스크러빙** — [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip)을 활성화하면 타임라인이 액션당 한 프레임씩 건너뛰는 대신 고밀도 프레임을 담아 부드러운 스크러빙을 제공합니다.
 - **저장된 스타일시트와 폰트**: 재생된 페이지는 테스트 대상 사이트가 아닌 아카이브에서 제공되는, 실행 당시 사용된 스타일시트와 폰트로 렌더링됩니다. 따라서 사이트가 변경된 후에도, 뷰어가 접근할 수 없는 사이트에 대해서도, 그리고 `https` 페이지에서 `http` 사이트를 재생할 때도 동일하게 렌더링됩니다. 이미지는 여전히 사이트에서 로드됩니다. `traceResources` 어댑터 옵션은 트레이스가 저장할 내용을 결정합니다: `'styles'`(기본값)는 스타일시트와 폰트를 저장하고, `'none'`은 아무것도 저장하지 않습니다.
 
-## 호스팅 플레이어
+## 호스팅 플레이어 {#hosted-player}
 
 [trace.webdriver.io](https://trace.webdriver.io)는 동일한 플레이어를 웹 페이지로 제공하여, 아무것도 설치하지 않고 트레이스를 열 수 있습니다. Open 버튼으로 하나 또는 여러 `.zip` 파일을 선택하거나, zip 파일 또는 zip이 담긴 폴더를 페이지에 드롭하세요. 여러 zip은 `show-trace`에서와 마찬가지로 테스트별로 나열된 하나의 실행으로 열립니다. 브라우저의 파일 대화상자는 파일 또는 폴더 중 하나만 선택할 수 있고 둘 다는 선택할 수 없으므로, 폴더는 선택하는 대신 드롭하세요.
 
@@ -76,7 +76,7 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - **신뢰할 수 없는 트레이스도 안전하게 열 수 있습니다.** 다른 사람의 트레이스는 어떤 스크립트도 실행하지 않습니다. 재생된 페이지는 `show-trace` 및 라이브 대시보드와 마찬가지로 호스팅 플레이어에서도 스크립트 없이 렌더링됩니다.
 - **스타일은 아카이브에서 가져옵니다.** `show-trace`에서와 마찬가지로 재생된 페이지는 스타일시트와 폰트를 트레이스에서 가져오고 이미지는 테스트 대상 사이트에서 로드합니다. `https` 페이지에서는 브라우저가 `http` 이미지와 트레이스에 저장되지 않은 스타일시트를 차단하므로, `traceResources: 'none'`으로 작성된 `http` 사이트의 트레이스는 호스팅 플레이어에서는 스타일 없이 렌더링되고 `show-trace`에서는 완전히 렌더링될 수 있습니다.
 
-### URL에서 트레이스 열기
+### URL에서 트레이스 열기 {#opening-a-trace-from-a-url}
 
 `?trace=<url>`을 추가하면 zip을 다운로드하여 열므로, CI 작업이나 버그 리포트에서 트레이스로 바로 링크할 수 있습니다:
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 다운로드된 zip은 선택한 파일과 마찬가지로 탭에서 파싱되며 어디로도 전송되지 않습니다.
 
-## 링크
+## 링크 {#links}
 
 주소에서 `#` 뒤의 부분은 호스팅 플레이어와 `show-trace` 모두에서 트레이스 내 위치를 나타냅니다:
 
@@ -107,7 +107,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 트레이스를 열면 **Log**로 전환하는 대신 마지막으로 열었던 하단 탭이 유지됩니다. 링크의 `tab=`이 우선합니다. 이후 액션을 선택하면 **Log**에 해당 세부 정보가 표시됩니다.
 
-## 다른 트레이스 뷰어
+## 다른 트레이스 뷰어 {#other-trace-viewers}
 
 아티팩트는 이식 가능한 표준 트레이스 뷰어 디스크 형식을 사용하므로, 동일한 `.zip`(또는 디렉터리)을 호환되는 **독립형 트레이스 뷰어**에서도 열 수 있으며, 같은 형식을 공유하는 **Allure 리포트의 내장 트레이스 뷰어**(Allure ≥ 2.35)에서도 열 수 있습니다. 이들은 다음을 렌더링합니다:
 - 타이밍이 포함된 액션 타임라인

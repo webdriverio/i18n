@@ -14,17 +14,17 @@ import TabItem from '@theme/TabItem';
 
 ![image](https://raw.githubusercontent.com/udarrr/wdio-robonut-service/HEAD/READMELOGO.png)
 
-### Description
+### Description {#description}
 
 wdio-robonut-service என்பது குறுக்கு தளம் (windows, darwin, linux) சேவையாகும், இது [nutjs](https://nutjs.dev/) உதவியுடன் கணினி சுட்டி, விசைப்பலகை, கிளிப்போர்டு, திரை மற்றும் காணக்கூடிய திரையில் படங்களை தேடும் அணுகலை வழங்குகிறது. இந்த சேவை மூலம் கணினி அசைவு, கிளிக், நகலெடுப்பு, ஒட்டுதல், தட்டச்சு போன்ற செயல்களை செய்ய முடியும். படத் தொகுப்புகள் உள்ளதை சரிபார்க்கவும், அவற்றின் ஆயத்தொலைவுகளைப் பெறவும், இழுத்து விடவும் முடியும்.
 
-### Instalation
+### Instalation {#instalation}
 
 ```nodejs
 npm install wdio-robonut-service
 ```
 
-##### Config
+##### Config {#config}
 
 ```typescript
 interface RobotConfig {
@@ -46,7 +46,7 @@ interface RobotConfig {
 }
 ```
 
-##### Like wdio service in wdio.conf.ts
+##### Like wdio service in wdio.conf.ts {#like-wdio-service-in-wdioconfts}
 
 ```typescript
 import RobotService from 'wdio-robonut-service';
@@ -60,7 +60,7 @@ services: [[RobotService, robotConfig]],
 }
 ```
 
-##### For wdio standalone/remote
+##### For wdio standalone/remote {#for-wdio-standaloneremote}
 
 execute it wherever once after browser initialisation
 
@@ -72,7 +72,7 @@ const robotConfig: RobotConfig = {};
 new RobotCommands(browser, robotConfig).addCommands()
 ```
 
-##### Standalone
+##### Standalone {#standalone}
 
 ```typescript
 const robotConfig: RobotConfig = {};
@@ -80,15 +80,15 @@ const robotConfig: RobotConfig = {};
 new RobotDirect(robotConfig).instance()
 ```
 
-### Usage
+### Usage {#usage}
 
-##### Main point access
+##### Main point access {#main-point-access}
 
 ```typescript
 browser.robot
 ```
 
-##### Examples
+##### Examples {#examples}
 
 ```typescript
 async function dragAndDropImage(imageDrag: ImageElement,imageDrop: ImageElement, timeout: number = 10000) {
@@ -129,7 +129,7 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
 }
 ```
 
-### API
+### API {#api}
 
 ```typescript
     interface Browser {
@@ -157,13 +157,13 @@ options: WaitUntilOptions = { interval: 2500, timeout: 10000 }) {
     }
 ```
 
-### Features
+### Features {#features}
 
 - [x] Robot interfaces
 - [x] Image robot
 - [ ] Dom element robot (by locators)
 
-### Constraints
+### Constraints {#constraints}
 
 - Working with visible display (not headless)
 - Working in one thread/instance;

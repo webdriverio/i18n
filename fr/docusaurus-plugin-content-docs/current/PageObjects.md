@@ -14,7 +14,7 @@ Aucun paquet supplémentaire n'est nécessaire pour créer des page objects. Il 
 
 L'objectif de l'utilisation des page objects est d'abstraire toute information relative à la page des tests eux-mêmes. Idéalement, vous devriez stocker tous les sélecteurs ou instructions spécifiques propres à une page donnée dans un page object, afin de pouvoir toujours exécuter votre test après avoir complètement repensé votre page.
 
-## Créer un Page Object
+## Créer un Page Object {#making-a-page-object}
 
 Tout d'abord, nous avons besoin d'un page object principal que nous appelons `Page.js`. Il contiendra les sélecteurs ou méthodes généraux dont tous les page objects hériteront.
 
@@ -37,7 +37,7 @@ Certes, le navigateur peut transporter des informations de session et peut donc 
 
 Commençons à tester la première page. À des fins de démonstration, nous utilisons le site [The Internet](http://the-internet.herokuapp.com) d'[Elemental Selenium](http://elementalselenium.com) comme cobaye. Essayons de construire un exemple de page object pour la [page de connexion](http://the-internet.herokuapp.com/login).
 
-## Obtenir vos sélecteurs avec `Get`
+## Obtenir vos sélecteurs avec `Get` {#get--ing-your-selectors}
 
 La première étape consiste à écrire tous les sélecteurs importants nécessaires dans notre objet `login.page` sous forme de fonctions getter :
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Définir des sélecteurs dans des fonctions getter peut sembler un peu étrange, mais c'est vraiment utile. Ces fonctions sont évaluées _lorsque vous accédez à la propriété_, et non lorsque vous générez l'objet. Ainsi, vous demandez toujours l'élément avant d'effectuer une action sur celui-ci.
 
-## Enchaîner les commandes
+## Enchaîner les commandes {#chaining-commands}
 
 WebdriverIO mémorise en interne le dernier résultat d'une commande. Si vous enchaînez une commande d'élément avec une commande d'action, il trouve l'élément de la commande précédente et utilise le résultat pour exécuter l'action. Vous pouvez ainsi supprimer le sélecteur (premier paramètre) et la commande devient aussi simple que :
 
@@ -89,7 +89,7 @@ ou
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Utiliser les Page Objects dans vos tests
+## Utiliser les Page Objects dans vos tests {#using-page-objects-in-your-tests}
 
 Après avoir défini les éléments et méthodes nécessaires pour la page, vous pouvez commencer à écrire le test correspondant. Tout ce que vous avez à faire pour utiliser le page object est de l'importer avec `import` (ou `require`). C'est tout !
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Du point de vue structurel, il est judicieux de séparer les fichiers de spécification et les page objects dans des répertoires différents. De plus, vous pouvez donner à chaque page object la terminaison : `.page.js`. Cela rend plus clair le fait que vous importez un page object.
 
-## Les Page Objects comme fixtures
+## Les Page Objects comme fixtures {#page-objects-as-fixtures}
 
 Avec le [framework Vitest](vitest-framework), vous pouvez transmettre les page objects à vos tests sous forme de [fixtures Vitest](https://vitest.dev/guide/test-context.html#test-extend) au lieu d'importer une instance partagée. Chaque test reçoit alors un page object neuf, déclare dans sa signature les pages dont il a besoin, et peut s'appuyer sur la mise en place et le nettoyage (ouvrir la page, se connecter, se déconnecter) que la fixture exécute autour de lui. Mocha, Jasmine et Cucumber n'ont pas de fixtures, continuez donc à utiliser des instances exportées avec ces frameworks.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Aller plus loin
+## Aller plus loin {#going-further}
 
 Voici le principe de base pour écrire des page objects avec WebdriverIO. Mais vous pouvez construire des structures de page objects bien plus complexes que celle-ci ! Par exemple, vous pourriez avoir des page objects spécifiques pour les fenêtres modales, ou diviser un énorme page object en différentes classes (chacune représentant une partie différente de la page web globale) qui héritent du page object principal. Ce modèle offre vraiment de nombreuses possibilités pour séparer les informations de page de vos tests, ce qui est important pour garder votre suite de tests structurée et claire à mesure que le projet et le nombre de tests augmentent.
 

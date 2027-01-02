@@ -7,7 +7,7 @@ description: "Skriv visuella tester med Mocha, Jasmine eller Cucumber som sparar
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Stöd för testrunner-ramverk
+## Stöd för testrunner-ramverk {#testrunner-framework-support}
 
 `@wdio/visual-service` är oberoende av testrunner-ramverk, vilket innebär att du kan använda den med alla ramverk som WebdriverIO stöder, till exempel:
 

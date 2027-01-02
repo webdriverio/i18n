@@ -28,11 +28,11 @@ Con il framework Jasmine, `expect` combina i matcher di Jasmine e i matcher di W
 
 :::
 
-## Soft Assertion
+## Soft Assertion {#soft-assertions}
 
 WebdriverIO include di default le soft assertion di `expect-webdriverio` (dalla versione 5.2.0). Le soft assertion permettono ai tuoi test di continuare l'esecuzione anche quando un'asserzione fallisce. Tutti i fallimenti vengono raccolti e riportati alla fine del test.
 
-### Utilizzo
+### Utilizzo {#usage}
 
 ```js
 // Queste non generano subito un errore se falliscono
@@ -43,13 +43,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Migrazione da Chai
+## Migrazione da Chai {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/) ed [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme) possono coesistere e, con alcune piccole modifiche, è possibile ottenere una transizione graduale verso expect-webdriverio. Se hai aggiornato a WebdriverIO v6, avrai accesso di default a tutte le asserzioni di `expect-webdriverio` senza configurazioni aggiuntive. Ciò significa che, a livello globale, ovunque utilizzi `expect` invocherai un'asserzione di `expect-webdriverio`. Questo vale a meno che tu non abbia impostato [`injectGlobals`](/docs/configuration#injectglobals) su `false` o non abbia esplicitamente sovrascritto l'`expect` globale per usare Chai. In tal caso non avresti accesso a nessuna delle asserzioni di expect-webdriverio senza importare esplicitamente il pacchetto expect-webdriverio dove ti serve.
 
 Questa guida mostrerà esempi di come migrare da Chai nel caso in cui sia stato sovrascritto localmente e nel caso in cui sia stato sovrascritto globalmente.
 
-### Locale
+### Locale {#local}
 
 Supponiamo che Chai sia stato importato esplicitamente in un file, ad esempio:
 
@@ -98,7 +98,7 @@ describe('Other element', () => {
 })
 ```
 
-### Globale
+### Globale {#global}
 
 Supponiamo che `expect` sia stato sovrascritto globalmente per usare Chai. Per poter usare le asserzioni di expect-webdriverio dobbiamo impostare globalmente una variabile nell'hook "before", ad esempio:
 

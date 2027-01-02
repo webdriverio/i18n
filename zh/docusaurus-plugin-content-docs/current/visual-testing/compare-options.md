@@ -10,7 +10,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 所有比较选项既可以在服务实例化时使用，也可以用于每一个单独的 `checkElement`、`checkScreen` 和 `checkFullPageScreen`。如果方法选项与服务实例化时设置的选项具有相同的键，则方法的比较选项将覆盖服务的比较选项值。
 :::
 
-## 视觉敏感度
+## 视觉敏感度 {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 
 **后者优先的顺序：** 当同时启用多个 `ignore*` 标志时，实际只会应用一个预设，遵循以下顺序（后者优先）：`ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`。系统会记录一条警告，说明最终生效的是哪个预设。
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 **适用场景：** 颜色本身预计会变化（例如可换主题的 UI、在不同环境中会重新着色的图像），但你仍然希望捕获布局或亮度的变化。
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 **适用场景：** 透明度/不透明度的渲染不稳定（例如遮罩层、半透明元素），但其下方的实际像素颜色很重要。
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 **用它来** 解决视觉测试不稳定最常见的原因：即使实际上没有任何变化，文本和形状边缘在不同机器/浏览器之间也会以略有不同的抗锯齿方式渲染。
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 **适用场景：** 你希望为轻微的渲染噪声（JPEG 式压缩伪影、轻微的颜色舍入）留出一点余地，但不容忍抗锯齿。
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 **适用场景：** 你需要像素级精确地证明没有任何变化，例如验证某个修复没有引入任何回归，无论多么微小。
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 在执行比较之前将两张图像缩放到相同尺寸。强烈建议启用 `ignoreAntialiasing` 和 `ignoreAlpha`
 
 </Option>
-## 直接控制 pixelmatch
+## 直接控制 pixelmatch {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "通过视觉敏感度、pixelmatch、移动端遮挡和报告选�
 `compareOptions.pixelmatch` 在 v9（ResembleJS）中没有对应项。它是一种全新的方式，可直接控制比较引擎，而不是使用 `ignore*` 预设。
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 完整的选项语义请参阅 [pixelmatch 文档](https://github.com/mapbox/pixelmatch)。
 
 </Option>
-## 移动端遮挡
+## 移动端遮挡 {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 在比较期间自动遮挡状态栏和地址栏。这可以防止因时间、wifi 或电池状态而导致的失败。
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 自动遮挡工具栏。
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ compareOptions: {
 在比较期间，自动遮挡处于横屏模式的 iPad 的侧边栏。这可以防止因标签页/私密浏览/书签等原生组件而导致的失败。
 
 </Option>
-## 结果与报告
+## 结果与报告 {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ compareOptions: {
 如果为 true，返回的百分比将类似于 `0.12345678`，默认为 `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ compareOptions: {
 这将返回所有比较数据，而不仅仅是不匹配百分比
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ compareOptions: {
 `misMatchPercentage` 的允许值，在此值以内不会保存带有差异的图像
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

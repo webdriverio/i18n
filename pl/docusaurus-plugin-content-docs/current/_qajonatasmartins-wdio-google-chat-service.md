@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Biblioteka Webdriverio do wysyłania wyników testów jako powiadomień/wiadomości do przestrzeni Google Chat.
 
-## Instalacja
+## Instalacja {#installation}
 
 `npm install wdio-google-chat-service --save-dev`
 
@@ -19,7 +19,7 @@ lub
 
 `yarn add wdio-google-chat-service`
 
-## Ustawienia
+## Ustawienia {#settings}
 
 Najpierw zaimportuj usługę do pliku konfiguracyjnego wdio `wdio.conf.js`
 
@@ -40,7 +40,7 @@ services: [[GoogleChatService, {
 ],
 ```
 
-## Uzyskiwanie webhooka Google Chat
+## Uzyskiwanie webhooka Google Chat {#getting-google-chat-webhook}
 
 Uwaga: Google Chat oferuje webhook tylko dla kont firmowych. Jeśli korzystasz z konta osobistego, opcja webhooka może być niedostępna.
 
@@ -50,12 +50,12 @@ Uwaga: Google Chat oferuje webhook tylko dla kont firmowych. Jeśli korzystasz z
 4. Dodaj jeden lub skopiuj przedstawiony URL webhooka.
 5. Wklej URL webhooka w usłudze w opcji 'webhookUrl', jak w powyższym przykładzie.
 
-## Funkcje
+## Funkcje {#features}
 
 - Wsparcie dla uruchamiania mocha
 - Szczegóły błędów
 - Wysyłanie powiadomień tylko w przypadku niepowodzenia testu
 
-## Wyniki
+## Wyniki {#results}
 
 ![Test zdany i nieudany](https://github.com/qajonatasmartins/wdio-google-chat-service/blob/main/./img/testPassAndFail.png)

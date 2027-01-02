@@ -8,7 +8,7 @@ Chemin de capture headless : aucune fenêtre d'interface DevTools ne s'ouvre. À
 
 Le mode trace est **mutuellement exclusif avec le mode live**. Choisissez-en un par session : les humains qui déboguent de manière interactive veulent le mode live ; les agents qui comparent des exécutions ou les bots de CI qui collectent des artefacts veulent le mode trace.
 
-## Activation
+## Activation {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ Pour l'essayer, exécutez l'exemple mocha en mode trace avec `DEVTOOLS_MODE=trac
 
 Selenium et Nightwatch embarquent le même pipeline de trace. Consultez les pages de leurs adaptateurs pour la syntaxe d'activation propre à chaque framework : [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Contenu de l'artefact
+## Contenu de l'artefact {#whats-inside-the-artifact}
 
 | Fichier | Contenu |
 |---|---|
@@ -53,7 +53,7 @@ Selenium et Nightwatch embarquent le même pipeline de trace. Consultez les page
 | `resources/<sha1>` | Corps des réponses réseau, ainsi que les feuilles de style et polices utilisées par les pages (voir [`traceResources`](#stylesheets-and-fonts-traceresources)), adressés par contenu |
 | `page-resources.ndjson` | Index des feuilles de style et polices stockées, une ligne par URL ; omis si rien n'a été stocké |
 
-### Ce qui compte comme une « action »
+### Ce qui compte comme une « action » {#what-counts-as-an-action}
 
 Les commandes passent par une liste d'autorisation avant de produire des entrées de trace. Exemples de commandes qui apparaissent dans la trace :
 
@@ -71,7 +71,7 @@ Certaines commandes sont délibérément exclues : la résolution des localisate
 
 La liste d'autorisation est `ACTION_MAP` dans [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts).
 
-### Quelles actions capturent la page
+### Quelles actions capturent la page {#which-actions-capture-the-page}
 
 En mode trace, une ligne d'action contient une capture de la page : une capture d'écran, l'arbre d'accessibilité et la liste des éléments, ainsi que la source de la page pour une application native. Chaque capture coûte des lectures de page via le driver. C'est pourquoi chaque adaptateur n'en effectue une que pour les commandes susceptibles de modifier la page.
 
@@ -79,7 +79,7 @@ Les lectures, les attentes (`getText`, `isDisplayed`, `waitForDisplayed`, …) e
 
 Selenium, Nightwatch et Python capturent toutes les autres commandes, y compris celles qui peuvent naviguer sans figurer dans la liste d'autorisation (`executeScript`, `actions`, `submitForm` de Nightwatch). Ils effectuent aussi une capture supplémentaire à la fin d'un test lorsque des lectures suivent sa dernière capture. Ainsi, les lectures qui suivent un clic provoquant une navigation affichent la page à laquelle le clic a mené.
 
-### Attentes
+### Attentes {#waits}
 
 Une attente écrite par le test correspond à une seule ligne, nommée d'après ce qu'elle attendait :
 
@@ -102,7 +102,7 @@ Ce que chaque adaptateur affiche :
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated` devient `waitForElementLocated` (`Element.waitForExist`) sur son localisateur, `until.elementIsVisible` devient `waitForElementVisible` (`Element.waitForDisplayed`), et toute autre condition devient `wait` (`Browser.waitForFunction`), libellée avec la description de la condition. | Les commandes émises par la condition. Les interrogations `findElement(s)` d'une attente d'élément sont imbriquées dans le tableau de bord live mais exclues de la trace, comme toute recherche de localisateur. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` et `until_not(...)`. `EC.presence_of_element_located` devient `waitForElementLocated` (`Element.waitForExist`), `EC.visibility_of_element_located` devient `waitForElementVisible` (`Element.waitForDisplayed`), et toute autre condition, y compris chaque `until_not`, devient `wait` (`Browser.waitForFunction`), libellée avec la condition (une condition `expected_conditions` par son nom et ses arguments). | Comme pour JavaScript. |
 
-## Format de sortie — `traceFormat`
+## Format de sortie — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -116,7 +116,7 @@ Ce que chaque adaptateur affiche :
 
 Le `zip` s'ouvre dans le [lecteur `show-trace`](/docs/devtools/trace-player) officiel ou dans le [lecteur hébergé](/docs/devtools/trace-player#hosted-player) sur trace.webdriver.io. Une trace `ndjson-directory` s'ouvre dans d'autres visionneuses de traces compatibles ; pour l'ouvrir dans `show-trace`, compressez-la d'abord en zip.
 
-## Granularité de la trace — `traceGranularity`
+## Granularité de la trace — `traceGranularity` {#trace-granularity--tracegranularity}
 
 Nombre d'artefacts de trace produits par une exécution :
 
@@ -144,7 +144,7 @@ Par exemple : `test-results/login_e2e-logs-in-chrome/trace.zip`, et pour une pre
 
 Ouvrez toute l'exécution d'un coup avec `npx show-trace test-results/` : le lecteur liste chaque test avec son résultat, les échecs en premier (voir [Ouvrir une exécution complète](/docs/devtools/trace-player#opening-a-whole-run)).
 
-## Rétention — `tracePolicy`
+## Rétention — `tracePolicy` {#retention--tracepolicy}
 
 Par défaut, chaque trace est conservée (`'on'`). Pour ne garder que les traces intéressantes, idéalement avec `traceGranularity: 'test'` :
 
@@ -171,7 +171,7 @@ Lorsqu'un runner n'expose pas d'informations de nouvelle tentative par tentative
 
 > La rétention tenant compte des nouvelles tentatives est vérifiée de bout en bout pour **WebdriverIO** (mocha / cucumber) et **Selenium** (mocha). Pour **Nightwatch**, `retain-on-failure` fonctionne. Les autres politiques tenant compte des nouvelles tentatives s'y rabattent, car le `--retries` de Nightwatch relance un cas de test en interne sans redéclencher les hooks par test. Le `specFileRetries` inter-processus de WDIO échappe également au registre (par worker). Consultez la [page de l'adaptateur Nightwatch](/docs/devtools/nightwatch#trace-mode) pour les détails.
 
-## Pellicule dense — `filmstrip`
+## Pellicule dense — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **Par défaut**, la trace enregistre un screencast **dense et continu**, afin que le lecteur offre une lecture fluide plutôt que de sauter d'image en image. Les images denses côtoient les images par action, qui portent les instantanés du DOM. Définissez `filmstrip: false` pour n'enregistrer qu'une image par action : la trace est plus petite et aucun enregistreur continu ne tourne.
 
@@ -197,7 +197,7 @@ Lorsqu'un runner n'expose pas d'informations de nouvelle tentative par tentative
 
 `filmstrip` est disponible sur les trois adaptateurs (WebdriverIO / Selenium / Nightwatch).
 
-## Feuilles de style et polices : `traceResources`
+## Feuilles de style et polices : `traceResources` {#stylesheets-and-fonts-traceresources}
 
 Par défaut, une trace stocke les feuilles de style et les polices utilisées par ses pages. Le lecteur rejoue la page avec ces ressources depuis l'archive, plutôt que de les charger depuis le site testé. Une page rejouée s'affiche donc à l'identique même après une modification du site, et même pour une personne qui ne peut pas accéder au site. Les images sont toujours chargées depuis le site.
 
@@ -230,7 +230,7 @@ Ce que cela ne couvre pas :
 - Une ligne réseau n'est supprimée que s'il s'agit à coup sûr d'une lecture. Une ligne sans l'heure de début propre au navigateur, ou que le navigateur a marquée comme chargement de feuille de style ou de police, est conservée. Une lecture peut donc parfois apparaître comme une seconde ligne.
 - Une application native n'a pas de document : rien n'est stocké.
 
-## Capture d'écran et vidéo par test — `screenshot` / `video`
+## Capture d'écran et vidéo par test — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 Avec `traceGranularity: 'test'`, chaque test peut aussi produire une capture d'écran autonome et/ou un extrait vidéo par test, selon l'ergonomie familière des captures d'écran et vidéos en cas d'échec :
 
@@ -256,7 +256,7 @@ Ces deux options ne fonctionnent qu'en mode trace avec `traceGranularity: 'test'
 
 > `screencast.enabled` correspond à l'enregistrement `.webm` continu distinct du **mode live**, et est ignoré en mode trace. En mode trace, utilisez `filmstrip` (images denses dans la trace) ou `video` par test. Les champs de réglage du screencast (`quality`, `maxWidth`, `pollIntervalMs`, …) s'appliquent toujours à l'enregistreur utilisé.
 
-## Manifeste des artefacts — `emitArtifactsManifest`
+## Manifeste des artefacts — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 Cette option écrit un `devtools-artifacts-<sessionId>.json` à côté de la trace. Il s'agit d'un index générique que les reporters et la CI consomment pour découvrir les artefacts produits : chaque trace, capture d'écran et vidéo, ainsi que l'état de chaque test.
 
@@ -279,7 +279,7 @@ Le manifeste est au format version 2 (`manifestVersion: 2`).
 
 Référence des champs : [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Assertions — `captureAssertions`
+## Assertions — `captureAssertions` {#assertions--captureassertions}
 
 Les assertions apparaissent comme des lignes d'action à part entière dans la trace. Cette option est activée par défaut ; définissez `captureAssertions: false` pour la désactiver.
 
@@ -297,7 +297,7 @@ Une ligne d'assertion nomme l'élément qu'elle concerne : la sélectionner enca
 
 Seule une lecture effectuée plus tôt dans le même test (ou scénario Cucumber) compte. Une valeur lue depuis la page elle-même plutôt que depuis un élément, comme le titre ou l'URL, ne nomme aucun élément, même si le texte d'un élément est identique. Ainsi, `assert.notEqual(await browser.getTitle(), 'Secure Area')` n'encadre rien. Le `browser.getTitle()` de WebdriverIO est une ligne `Page.getTitle` à part entière, et `expect(browser).toHaveTitle(...)` est fusionné dans cette lecture sous forme d'une seule ligne `expect.toHaveTitle`.
 
-## Mesurer le coût de capture
+## Mesurer le coût de capture {#measuring-capture-cost}
 
 Une exécution en mode trace est plus lente qu'une exécution live. Pour chaque action capturée, l'adaptateur lit en effet la page via le driver : URL, titre, arbre d'accessibilité, liste des éléments et capture d'écran.
 
@@ -331,7 +331,7 @@ Détails par adaptateur :
 
 La variable ne fait que mesurer : rien n'est capturé différemment, et si elle n'est pas définie, rien n'est mesuré ni écrit. Elle fonctionne de la même manière sur tous les adaptateurs.
 
-## Tests mobiles
+## Tests mobiles {#mobile-testing}
 
 Les sessions Appium sont capturées en mode live et en mode trace. Le critère de distinction est le **nom du navigateur** dans les capabilities, pas l'appareil :
 
@@ -341,7 +341,7 @@ Les sessions Appium sont capturées en mode live et en mode trace. Le critère d
 
 Le `context-options` de la trace enregistre la plateforme, le modèle et la version de l'OS, afin que la visionneuse étiquette correctement les images. Lancez les exemples avec `pnpm demo:wdio:mobile` (ainsi que `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`). Consultez **[Tests mobiles](/docs/devtools/mobile)** pour la référence complète.
 
-## Visualiser l'artefact
+## Visualiser l'artefact {#viewing-the-artifact}
 
 Ouvrez une trace dans le **[Trace Player](/docs/devtools/trace-player)** officiel, l'interface WebdriverIO DevTools dans un mode lecteur dédié en lecture seule :
 
@@ -367,7 +367,7 @@ Pour ouvrir une trace sans rien installer, ou pour partager un lien vers une tra
 - il ouvre un zip depuis une URL avec `?trace=<url>` ;
 - un [lien](/docs/devtools/trace-player#links) peut indiquer l'action et l'onglet à ouvrir.
 
-## Localisateurs dans l'onglet A11y
+## Localisateurs dans l'onglet A11y {#locators-in-the-a11y-tab}
 
 Le binaire `show-trace` fourni par chaque adaptateur ouvre la même archive dans le lecteur DevTools. Celui-ci expose en plus un **onglet A11y** : l'arbre d'accessibilité capturé pour chaque action, où cliquer sur une ligne copie le localisateur de l'élément correspondant.
 
@@ -381,7 +381,7 @@ Tous les autres localisateurs sont du CSS portable.
 
 Pour une consommation par un LLM ou un agent, lisez directement `transcript.md` : c'est un rendu Markdown compact des actions, avec les sélecteurs et les valeurs.
 
-## En savoir plus
+## En savoir plus {#learn-more}
 
 - **[Trace Player](/docs/devtools/trace-player)** : la présentation complète du lecteur `show-trace`, ses fonctionnalités et ses raccourcis clavier.
 - **[Intégration Allure](/docs/devtools/allure)** : comment les artefacts de trace, de capture d'écran et de vidéo sont joints à un rapport Allure.

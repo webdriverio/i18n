@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 有关 `wdio.conf.ts` 的所有选项，请参阅[配置文件](/docs/configurationfile)。
 
-## 命令
+## 命令 {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 每个命令都可以通过 `--help` 打印其自身的选项，例如 `npx wdio run --help`。
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 `config` 命令运行配置向导，并根据你的回答创建 `wdio.conf.ts`（或 `wdio.conf.js`）。
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 `npx wdio config --help` 会列出向导的标志及其可接受的值。如果某个标志对应的问题在你的设置中向导不会询问，则会报错；如果传入向导未提供的值，同样会报错。示例请参阅[使用标志回答向导问题](/docs/gettingstarted#answer-the-wizard-with-flags)。
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > 这是运行配置的默认命令。
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` 会覆盖配置中的 [`tsConfigPath`](/docs/configurationfile) 设置。关于 WebdriverIO 如何使用 `tsx` 编译你的 spec，请参阅 [TypeScript](/docs/typescript)。
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 `install` 命令可向现有项目添加报告器、服务、框架、插件或运行器。它会安装包，将其添加到你的 `package.json`，并更新你的配置文件。
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` 会打印所有受支持的包及其 npm 名称。
 
-#### 支持的服务列表
+#### 支持的服务列表 {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### 支持的报告器列表
+#### 支持的报告器列表 {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### 支持的框架列表
+#### 支持的框架列表 {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### 支持的插件和运行器列表
+#### 支持的插件和运行器列表 {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 `repl` 命令会启动一个 WebDriver 会话，并打开一个交互式提示符，你可以在其中运行 WebdriverIO 命令。使用它可以在不编写 spec 的情况下试验选择器和命令。更多信息请参阅 [REPL 接口](/docs/repl)。
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 `session` 命令可从 shell 驱动浏览器、移动应用或桌面应用，每次调用执行一条命令。它是为编码代理而构建的：代理可以打开会话、获取快照、点击和输入，并将所做的操作导出为测试。工作流程请参阅 [wdio session](/docs/session)，所有操作请参阅 [wdio session 命令](/docs/session-commands)。
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [配置文件](/docs/configurationfile)：`wdio.conf.ts` 的所有选项
 - [入门指南](/docs/gettingstarted)：使用向导设置项目

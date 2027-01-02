@@ -6,13 +6,13 @@ description: "اجازه دهید WebdriverIO درایورهای مرورگر ر
 
 برای اجرای اتوماسیون مبتنی بر پروتکل WebDriver، باید درایورهای مرورگر را راه‌اندازی کرده باشید که دستورات اتوماسیون را ترجمه کرده و قادر به اجرای آن‌ها در مرورگر باشند.
 
-## راه‌اندازی خودکار
+## راه‌اندازی خودکار {#automated-setup}
 
 با WebdriverIO نسخه `v8.14` و بالاتر، دیگر نیازی به دانلود و راه‌اندازی دستی هیچ درایور مرورگری نیست، زیرا این کار توسط WebdriverIO انجام می‌شود. تنها کاری که باید انجام دهید این است که مرورگری را که می‌خواهید تست کنید مشخص کنید و WebdriverIO بقیه کارها را انجام خواهد داد.
 
 در ARM64، برای اطلاع از نحوه راه‌اندازی درایور در macOS، Windows و Linux و اینکه وقتی امکان راه‌اندازی خودکار وجود ندارد چه باید کرد، به [Chromedriver در ARM64](arm64-chromedriver) مراجعه کنید.
 
-### سفارشی‌سازی سطح اتوماسیون
+### سفارشی‌سازی سطح اتوماسیون {#customizing-the-level-of-automation}
 
 WebdriverIO سه سطح اتوماسیون دارد:
 
@@ -104,7 +104,7 @@ Firefox برای مرورگر از طرح نسخه‌گذاری متفاوتی (
 - هر مقداری متفاوت از مقدار پیش‌فرض برای [protocol](configuration#protocol)، [hostname](configuration#hostname)، [path](configuration#path).
 - هر مقداری برای هر دو [user](configuration#user) و [key](configuration#key).
 
-## راه‌اندازی دستی
+## راه‌اندازی دستی {#manual-setup}
 
 در ادامه توضیح داده می‌شود که چگونه همچنان می‌توانید هر درایور را به‌صورت جداگانه راه‌اندازی کنید. می‌توانید فهرستی از همه درایورها را در README پروژه [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver) پیدا کنید.
 
@@ -114,7 +114,7 @@ Firefox برای مرورگر از طرح نسخه‌گذاری متفاوتی (
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 برای خودکارسازی Chrome می‌توانید Chromedriver را مستقیماً از [وب‌سایت پروژه](http://chromedriver.chromium.org/downloads) یا از طریق پکیج NPM دانلود کنید:
 
@@ -128,7 +128,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 برای خودکارسازی Firefox، آخرین نسخه `geckodriver` را برای محیط خود دانلود کرده و آن را در دایرکتوری پروژه خود از حالت فشرده خارج کنید:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 می‌توانید درایور Microsoft Edge را از [وب‌سایت پروژه](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) یا به‌صورت پکیج NPM از طریق دستور زیر دانلود کنید:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # prints: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver به‌صورت پیش‌نصب روی MacOS شما وجود دارد و می‌توان آن را مستقیماً از طریق دستور زیر اجرا کرد:
 

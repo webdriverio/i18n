@@ -8,7 +8,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 En runner i WebdriverIO styr hur och var tester körs när testrunnern används. WebdriverIO stöder för närvarande två olika typer av runners: lokal runner och webbläsarrunner.
 
-## Local Runner
+## Local Runner {#local-runner}
 
 [Local Runner](https://www.npmjs.com/package/@wdio/local-runner) startar ditt ramverk (t.ex. Mocha, Jasmine eller Cucumber) i en arbetsprocess och kör alla dina testfiler i din Node.js-miljö. Varje testfil körs i en separat arbetsprocess per capability, vilket möjliggör maximal samtidighet. Varje arbetsprocess använder en enda webbläsarinstans och kör därför sin egen webbläsarsession, vilket ger maximal isolering.
 
@@ -19,7 +19,7 @@ Eftersom varje test körs i sin egen isolerade process är det inte möjligt att
 
 Om inget annat är definierat i `wdio.conf.js` är Local Runner standardrunnern i WebdriverIO.
 
-### Installation
+### Installation {#install}
 
 För att använda Local Runner kan du installera den via:
 
@@ -27,7 +27,7 @@ För att använda Local Runner kan du installera den via:
 npm install --save-dev @wdio/local-runner
 ```
 
-### Konfiguration
+### Konfiguration {#setup}
 
 Local Runner är standardrunnern i WebdriverIO, så det finns inget behov av att definiera den i din `wdio.conf.js`. Om du vill ange den explicit kan du definiera den så här:
 
@@ -40,7 +40,7 @@ export const {
 }
 ```
 
-## Browser Runner
+## Browser Runner {#browser-runner}
 
 Till skillnad från [Local Runner](https://www.npmjs.com/package/@wdio/local-runner) startar och kör [Browser Runner](https://www.npmjs.com/package/@wdio/browser-runner) ramverket i webbläsaren. Detta gör att du kan köra enhetstester eller komponenttester i en riktig webbläsare i stället för i en JSDOM som många andra testramverk gör. Testpaketet körs i Chrome 90, Edge 90, Firefox 90 och Safari 14.1 eller nyare. Se [Webbläsarstöd](/docs/component-testing#browser-support).
 
@@ -68,7 +68,7 @@ Denna runner använder [Vite](https://vitejs.dev/) för att kompilera din testko
 
 Varje testfil / testfilsgrupp körs på en enda sida, vilket innebär att sidan laddas om mellan varje test för att garantera isolering mellan testerna.
 
-### Installation
+### Installation {#install-1}
 
 För att använda Browser Runner kan du installera den via:
 
@@ -76,7 +76,7 @@ För att använda Browser Runner kan du installera den via:
 npm install --save-dev @wdio/browser-runner
 ```
 
-### Konfiguration
+### Konfiguration {#setup-1}
 
 För att använda Browser Runner måste du definiera en `runner`-egenskap i din `wdio.conf.js`-fil, t.ex.:
 
@@ -89,11 +89,11 @@ export const {
 }
 ```
 
-### Runner-alternativ
+### Runner-alternativ {#runner-options}
 
 Browser Runner tillåter följande konfigurationer:
 
-#### `preset`
+#### `preset` {#preset}
 
 Om du testar komponenter med något av de ramverk som nämns ovan kan du definiera en preset som säkerställer att allt är konfigurerat direkt. Detta alternativ kan inte användas tillsammans med `viteConfig`.
 
@@ -110,7 +110,7 @@ export const {
 }
 ```
 
-#### `viteConfig`
+#### `viteConfig` {#viteconfig}
 
 Definiera din egen [Vite-konfiguration](https://vitejs.dev/config/). Du kan antingen skicka in ett eget objekt eller importera en befintlig `vite.conf.ts`-fil om du använder Vite.js för utveckling. Observera att WebdriverIO behåller anpassade Vite-konfigurationer för att sätta upp testmiljön.
 
@@ -136,46 +136,46 @@ export const {
 }
 ```
 
-#### `headless`
+#### `headless` {#headless}
 
 Om satt till `true` uppdaterar runnern capabilities för att köra tester headless. Som standard är detta aktiverat i CI-miljöer där en `CI`-miljövariabel är satt till `'1'` eller `'true'`.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`, sätts till `true` om miljövariabeln `CI` är satt
 
-#### `rootDir`
+#### `rootDir` {#rootdir}
 
 Projektets rotkatalog.
 
 __Typ:__ `string`<br />
 __Standard:__ `process.cwd()`
 
-#### `coverage`
+#### `coverage` {#coverage}
 
 WebdriverIO stöder rapportering av testtäckning via [`istanbul`](https://istanbul.js.org/). Se [Täckningsalternativ](#coverage-options) för mer information.
 
 __Typ:__ `object`<br />
 __Standard:__ `undefined`
 
-### Täckningsalternativ
+### Täckningsalternativ {#coverage-options}
 
 Följande alternativ gör det möjligt att konfigurera täckningsrapportering.
 
-#### `enabled`
+#### `enabled` {#enabled}
 
 Aktiverar insamling av täckning.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`
 
-#### `include`
+#### `include` {#include}
 
 Lista över filer som inkluderas i täckningen, som glob-mönster.
 
 __Typ:__ `string[]`<br />
 __Standard:__ `[**]`
 
-#### `exclude`
+#### `exclude` {#exclude}
 
 Lista över filer som exkluderas från täckningen, som glob-mönster.
 
@@ -199,75 +199,75 @@ __Standard:__
 ]
 ```
 
-#### `extension`
+#### `extension` {#extension}
 
 Lista över filändelser som rapporten ska inkludera.
 
 __Typ:__ `string | string[]`<br />
 __Standard:__ `['.js', '.cjs', '.mjs', '.ts', '.mts', '.cts', '.tsx', '.jsx', '.vue', '.svelte']`
 
-#### `reportsDirectory`
+#### `reportsDirectory` {#reportsdirectory}
 
 Katalog som täckningsrapporten ska skrivas till.
 
 __Typ:__ `string`<br />
 __Standard:__ `./coverage`
 
-#### `reporter`
+#### `reporter` {#reporter}
 
 Täckningsrapportörer som ska användas. Se [istanbul-dokumentationen](https://istanbul.js.org/docs/advanced/alternative-reporters/) för en detaljerad lista över alla rapportörer.
 
 __Typ:__ `string[]`<br />
 __Standard:__ `['text', 'html', 'clover', 'json-summary']`
 
-#### `perFile`
+#### `perFile` {#perfile}
 
 Kontrollera tröskelvärden per fil. Se `lines`, `functions`, `branches` och `statements` för de faktiska tröskelvärdena.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `false`
 
-#### `clean`
+#### `clean` {#clean}
 
 Rensa täckningsresultat innan tester körs. Rapportkatalogen rensas endast när `enabled` är `true`, så befintligt innehåll i den lämnas orört medan täckning är inaktiverad.
 
 __Typ:__ `boolean`<br />
 __Standard:__ `true`
 
-#### `lines`
+#### `lines` {#lines}
 
 Tröskelvärde för rader.
 
 __Typ:__ `number`<br />
 __Standard:__ `undefined`
 
-#### `functions`
+#### `functions` {#functions}
 
 Tröskelvärde för funktioner.
 
 __Typ:__ `number`<br />
 __Standard:__ `undefined`
 
-#### `branches`
+#### `branches` {#branches}
 
 Tröskelvärde för grenar.
 
 __Typ:__ `number`<br />
 __Standard:__ `undefined`
 
-#### `statements`
+#### `statements` {#statements}
 
 Tröskelvärde för satser.
 
 __Typ:__ `number`<br />
 __Standard:__ `undefined`
 
-### Begränsningar
+### Begränsningar {#limitations}
 
 När du använder WebdriverIOs webbläsarrunner är det viktigt att notera att trådblockerande dialogrutor som `alert` eller `confirm` inte kan användas nativt. Detta beror på att de blockerar webbsidan, vilket innebär att WebdriverIO inte kan fortsätta kommunicera med sidan, vilket får körningen att hänga sig.
 
 I sådana situationer tillhandahåller WebdriverIO standardmockar med förinställda returvärden för dessa API:er. Detta säkerställer att körningen inte hänger sig om användaren av misstag använder synkrona popup-webb-API:er. Det rekommenderas dock fortfarande att användaren mockar dessa webb-API:er för en bättre upplevelse. Läs mer i [Mocking](/docs/component-testing/mocking).
 
-### Exempel
+### Exempel {#examples}
 
 Se till att läsa dokumentationen om [komponenttestning](https://webdriver.io/docs/component-testing) och ta en titt i [exempelrepositoriet](https://github.com/webdriverio/component-testing-examples) för exempel som använder dessa och diverse andra ramverk.

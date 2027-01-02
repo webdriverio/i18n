@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## ग्लोबल फ़्लैग
+## ग्लोबल फ़्लैग {#global-flags}
 
 | फ़्लैग | विवरण |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 एग्ज़िट कोड: 0 सफलता, 1 एक्शन या आपका कोड विफल हुआ, 2 उपयोग में त्रुटि, 3 डिपेंडेंसी या क्रेडेंशियल्स मौजूद नहीं हैं, 4 उस नाम का कोई सेशन नहीं है।
 
-## `open`
+## `open` {#open}
 
 एक सेशन शुरू करें: browser, android, ios, macos, windows, electron, tauri, dioxus या कोई wdio कॉन्फ़िग फ़ाइल।
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 यह भी देखें: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor)।
 
-## `close`
+## `close` {#close}
 
 सेशन समाप्त करें और उसका डेमन बंद करें।
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 यह भी देखें: [`open`](#open), [`list`](#list)।
 
-## `list`
+## `list` {#list}
 
 चल रहे सेशन की सूची दिखाएँ।
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 यह भी देखें: [`info`](#info), [`status`](#status)।
 
-## `info`
+## `info` {#info}
 
 सेशन का विवरण दिखाएँ।
 
@@ -196,7 +196,7 @@ npx wdio session info
 
 यह भी देखें: [`list`](#list), [`get`](#get)।
 
-## `restart`
+## `restart` {#restart}
 
 उसी टार्गेट और फ़्लैग के साथ सेशन बंद करके दोबारा खोलें।
 
@@ -215,7 +215,7 @@ npx wdio session restart
 
 यह भी देखें: [`open`](#open), [`close`](#close)।
 
-## `status`
+## `status` {#status}
 
 सेशन चल रहा हो तो एग्ज़िट कोड 0 देता है, नहीं तो 4।
 
@@ -232,7 +232,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 यह भी देखें: [`list`](#list), [`open`](#open)।
 
-## `exec`
+## `exec` {#exec}
 
 stdin, -e या किसी फ़ाइल से WebdriverIO कोड चलाएँ।
 
@@ -284,7 +284,7 @@ npx wdio session exec ./scripts/login.ts
 
 यह भी देखें: [`helpers`](#helpers), [`history`](#history), [`export`](#export)।
 
-## `helpers`
+## `helpers` {#helpers}
 
 .wdio/helpers में मौजूद प्रोजेक्ट हेल्पर्स की सूची दिखाएँ।
 
@@ -312,7 +312,7 @@ npx wdio session helpers --reload
 
 यह भी देखें: [`exec`](#exec), [`export`](#export)।
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 refs के साथ accessibility स्नैपशॉट। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -379,7 +379,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 यह भी देखें: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot)।
 
-## `read`
+## `read` {#read}
 
 पेज का टेक्स्ट Markdown के रूप में पढ़ें। वेब पर लागू।
 
@@ -409,7 +409,7 @@ npx wdio session read --scope e12
 
 यह भी देखें: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get)।
 
-## `find`
+## `find` {#find}
 
 नए स्नैपशॉट में टेक्स्ट खोजें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -450,7 +450,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 यह भी देखें: [`snapshot`](#snapshot), [`wait`](#wait)।
 
-## `diff`
+## `diff` {#diff}
 
 नए स्नैपशॉट की पिछले स्नैपशॉट से तुलना करें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -480,7 +480,7 @@ npx wdio session diff --baseline before.yml
 
 यह भी देखें: [`snapshot`](#snapshot), [`find`](#find)।
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 viewport, किसी एलिमेंट या पूरे पेज की PNG सेव करें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -518,7 +518,7 @@ npx wdio session screenshot --full
 
 यह भी देखें: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot)।
 
-## `pdf`
+## `pdf` {#pdf}
 
 वर्तमान पेज को PDF के रूप में सेव करें। वेब पर लागू।
 
@@ -549,7 +549,7 @@ npx wdio session pdf report.pdf
 
 यह भी देखें: [`screenshot`](#screenshot)।
 
-## `source`
+## `source` {#source}
 
 पेज का HTML या ऐप का XML सेव करें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -574,7 +574,7 @@ npx wdio session source --path page.html
 
 यह भी देखें: [`snapshot`](#snapshot), [`get`](#get)।
 
-## `get`
+## `get` {#get}
 
 text, html, value, कोई attribute, title, URL, count या box पढ़ें। वेब पर लागू।
 
@@ -613,7 +613,7 @@ npx wdio session get count "aria/Remove"
 
 यह भी देखें: [`is`](#is), [`wait`](#wait), [`exec`](#exec)।
 
-## `is`
+## `is` {#is}
 
 जाँचें कि कोई एलिमेंट visible, enabled या checked है या नहीं। वेब पर लागू।
 
@@ -642,7 +642,7 @@ npx wdio session is enabled "aria/Place order"
 
 यह भी देखें: [`get`](#get), [`wait`](#wait)।
 
-## `logs`
+## `logs` {#logs}
 
 पिछली कॉल के बाद के console, पेज त्रुटि, नेटवर्क और डिवाइस लॉग प्रिंट करें। वेब और नेटिव मोबाइल पर लागू।
 
@@ -674,7 +674,7 @@ npx wdio session logs --since 30s --peek
 
 यह भी देखें: [`requests`](#requests)।
 
-## `navigate`
+## `navigate` {#navigate}
 
 कोई URL खोलें। वेब पर लागू।
 
@@ -702,7 +702,7 @@ npx wdio session navigate example.com
 
 यह भी देखें: [`back`](#back), [`reload`](#reload), [`wait`](#wait)।
 
-## `back`
+## `back` {#back}
 
 पीछे जाएँ। वेब पर लागू।
 
@@ -719,7 +719,7 @@ npx wdio session back
 
 यह भी देखें: [`forward`](#forward), [`navigate`](#navigate)।
 
-## `forward`
+## `forward` {#forward}
 
 आगे जाएँ। वेब पर लागू।
 
@@ -736,7 +736,7 @@ npx wdio session forward
 
 यह भी देखें: [`back`](#back), [`navigate`](#navigate)।
 
-## `reload`
+## `reload` {#reload}
 
 पेज रीलोड करें। वेब पर लागू।
 
@@ -753,7 +753,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 यह भी देखें: [`navigate`](#navigate), [`wait`](#wait)।
 
-## `wait`
+## `wait` {#wait}
 
 किसी एलिमेंट, टेक्स्ट, URL, लोड स्टेट, शर्त या कुछ मिलीसेकंड का इंतज़ार करें। वेब पर लागू।
 
@@ -806,7 +806,7 @@ npx wdio session wait 500
 
 यह भी देखें: [`find`](#find), [`is`](#is), [`get`](#get)।
 
-## `click`
+## `click` {#click}
 
 किसी एलिमेंट पर click करें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -851,7 +851,7 @@ npx wdio session click 320,480
 
 यह भी देखें: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot)।
 
-## `tap`
+## `tap` {#tap}
 
 किसी एलिमेंट पर tap करें (मोबाइल)। नेटिव मोबाइल पर लागू।
 
@@ -874,7 +874,7 @@ npx wdio session tap e2
 
 यह भी देखें: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe)।
 
-## `fill`
+## `fill` {#fill}
 
 किसी input की वैल्यू बदलें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -903,7 +903,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 यह भी देखें: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check)।
 
-## `type`
+## `type` {#type}
 
 किसी एलिमेंट में या फ़ोकस वाले एलिमेंट में टाइप करें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -931,7 +931,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 यह भी देखें: [`fill`](#fill), [`press`](#press), [`focus`](#focus)।
 
-## `press`
+## `press` {#press}
 
 कीज़ दबाएँ, जैसे Enter, Control+a। वेब और नेटिव डेस्कटॉप पर लागू।
 
@@ -971,7 +971,7 @@ npx wdio session press Shift+Tab
 
 यह भी देखें: [`type`](#type), [`fill`](#fill)।
 
-## `select`
+## `select` {#select}
 
 किसी `<select>` का विकल्प चुनें। वेब पर लागू।
 
@@ -1004,7 +1004,7 @@ npx wdio session select e6 de --by value
 
 यह भी देखें: [`fill`](#fill), [`check`](#check)।
 
-## `upload`
+## `upload` {#upload}
 
 किसी फ़ाइल input में फ़ाइल सेट करें। वेब पर लागू।
 
@@ -1030,7 +1030,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 यह भी देखें: [`fill`](#fill)।
 
-## `hover`
+## `hover` {#hover}
 
 पॉइंटर को किसी एलिमेंट के ऊपर ले जाएँ। वेब और नेटिव डेस्कटॉप पर लागू।
 
@@ -1053,7 +1053,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 यह भी देखें: [`click`](#click)।
 
-## `focus`
+## `focus` {#focus}
 
 किसी एलिमेंट पर फ़ोकस करें। वेब पर लागू।
 
@@ -1076,7 +1076,7 @@ npx wdio session focus e5
 
 यह भी देखें: [`type`](#type), [`press`](#press)।
 
-## `check`
+## `check` {#check}
 
 किसी checkbox या radio को check करें। वेब पर लागू।
 
@@ -1101,7 +1101,7 @@ npx wdio session check e7
 
 यह भी देखें: [`uncheck`](#uncheck), [`is`](#is)।
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 किसी checkbox को uncheck करें। वेब पर लागू।
 
@@ -1126,7 +1126,7 @@ npx wdio session uncheck e7
 
 यह भी देखें: [`check`](#check), [`is`](#is)।
 
-## `drag`
+## `drag` {#drag}
 
 किसी एलिमेंट को खींचकर दूसरे एलिमेंट पर छोड़ें। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -1150,7 +1150,7 @@ npx wdio session drag e3 e9
 
 यह भी देखें: [`scroll`](#scroll)।
 
-## `scroll`
+## `scroll` {#scroll}
 
 किसी एलिमेंट को स्क्रॉल करके दिखाएँ, या पेज को स्क्रॉल करें। वेब पर लागू।
 
@@ -1187,7 +1187,7 @@ npx wdio session scroll down --px 1200
 
 यह भी देखें: [`swipe`](#swipe), [`snapshot`](#snapshot)।
 
-## `swipe`
+## `swipe` {#swipe}
 
 स्क्रीन पर swipe करें (मोबाइल)। नेटिव मोबाइल पर लागू।
 
@@ -1216,7 +1216,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 यह भी देखें: [`scroll`](#scroll), [`tap`](#tap)।
 
-## `long-press`
+## `long-press` {#long-press}
 
 किसी एलिमेंट को देर तक दबाएँ (मोबाइल)। नेटिव मोबाइल पर लागू।
 
@@ -1245,7 +1245,7 @@ npx wdio session long-press e4 --duration 1500
 
 यह भी देखें: [`tap`](#tap)।
 
-## `tabs`
+## `tabs` {#tabs}
 
 टैब की सूची देखें, टैब खोलें, स्विच करें या बंद करें। वेब पर लागू।
 
@@ -1280,7 +1280,7 @@ npx wdio session tabs close 1
 
 यह भी देखें: [`windows`](#windows), [`frame`](#frame)।
 
-## `windows`
+## `windows` {#windows}
 
 विंडो की सूची देखें या विंडो स्विच करें। वेब और नेटिव डेस्कटॉप पर लागू।
 
@@ -1307,7 +1307,7 @@ npx wdio session windows switch 1
 
 यह भी देखें: [`tabs`](#tabs)।
 
-## `frame`
+## `frame` {#frame}
 
 किसी iframe में, parent में या top पर स्विच करें। वेब पर लागू।
 
@@ -1335,7 +1335,7 @@ npx wdio session frame top
 
 यह भी देखें: [`tabs`](#tabs), [`snapshot`](#snapshot)।
 
-## `contexts`
+## `contexts` {#contexts}
 
 native/webview contexts की सूची देखें या स्विच करें। नेटिव मोबाइल पर लागू।
 
@@ -1362,7 +1362,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 यह भी देखें: [`snapshot`](#snapshot)।
 
-## `dialog`
+## `dialog` {#dialog}
 
 खुले dialog को स्वीकार करें, खारिज करें या उसकी जानकारी दें। वेब और नेटिव मोबाइल पर लागू।
 
@@ -1399,7 +1399,7 @@ npx wdio session dialog accept --text "Ada"
 
 यह भी देखें: [`click`](#click)।
 
-## `app`
+## `app` {#app}
 
 कोई ऐप लॉन्च, बंद या इंस्टॉल करें, या उसकी स्थिति जानें। नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -1426,7 +1426,7 @@ npx wdio session app state com.example.shop
 
 यह भी देखें: [`deeplink`](#deeplink), [`background`](#background)।
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 कोई deep link खोलें। नेटिव मोबाइल पर लागू।
 
@@ -1455,7 +1455,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 यह भी देखें: [`app`](#app)।
 
-## `rotate`
+## `rotate` {#rotate}
 
 डिवाइस को घुमाएँ। नेटिव मोबाइल पर लागू।
 
@@ -1476,7 +1476,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 ऑन-स्क्रीन कीबोर्ड छिपाएँ। नेटिव मोबाइल पर लागू।
 
@@ -1497,7 +1497,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 ऐप को बैकग्राउंड में भेजें। नेटिव मोबाइल पर लागू।
 
@@ -1520,7 +1520,7 @@ npx wdio session background 3
 
 यह भी देखें: [`app`](#app)।
 
-## `lock`
+## `lock` {#lock}
 
 डिवाइस लॉक करें। नेटिव मोबाइल पर लागू।
 
@@ -1537,7 +1537,7 @@ npx wdio session lock
 
 यह भी देखें: [`unlock`](#unlock)।
 
-## `unlock`
+## `unlock` {#unlock}
 
 डिवाइस अनलॉक करें। नेटिव मोबाइल पर लागू।
 
@@ -1554,7 +1554,7 @@ npx wdio session unlock
 
 यह भी देखें: [`lock`](#lock)।
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 geolocation सेट करें। वेब और नेटिव मोबाइल पर लागू।
 
@@ -1584,7 +1584,7 @@ npx wdio session geolocation 52.52 13.405
 
 यह भी देखें: [`emulate`](#emulate)।
 
-## `emulate`
+## `emulate` {#emulate}
 
 किसी डिवाइस, viewport, नेटवर्क, cpu, clock या BiDi emulation scope को emulate करें। वेब पर लागू।
 
@@ -1635,7 +1635,7 @@ npx wdio session emulate reset
 
 यह भी देखें: [`geolocation`](#geolocation), [`screenshot`](#screenshot)।
 
-## `requests`
+## `requests` {#requests}
 
 कैप्चर की गई नेटवर्क रिक्वेस्ट की सूची दिखाएँ (BiDi)। वेब पर लागू।
 
@@ -1664,7 +1664,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 यह भी देखें: [`mock`](#mock), [`logs`](#logs)।
 
-## `mock`
+## `mock` {#mock}
 
 किसी URL पैटर्न के लिए responses को mock करें (BiDi)। वेब पर लागू।
 
@@ -1706,7 +1706,7 @@ npx wdio session mock "**/*.png" --abort
 
 यह भी देखें: [`unmock`](#unmock), [`requests`](#requests)।
 
-## `unmock`
+## `unmock` {#unmock}
 
 mocks हटाएँ। वेब पर लागू।
 
@@ -1738,7 +1738,7 @@ npx wdio session unmock --all
 
 यह भी देखें: [`mock`](#mock)।
 
-## `cookies`
+## `cookies` {#cookies}
 
 cookies पढ़ें, सेट करें या हटाएँ। वेब पर लागू।
 
@@ -1785,7 +1785,7 @@ npx wdio session cookies clear
 
 यह भी देखें: [`storage`](#storage), [`state`](#state)।
 
-## `storage`
+## `storage` {#storage}
 
 localStorage (या sessionStorage) पढ़ें, सेट करें या खाली करें। वेब पर लागू।
 
@@ -1824,7 +1824,7 @@ npx wdio session storage clear --session-storage
 
 यह भी देखें: [`cookies`](#cookies), [`state`](#state)।
 
-## `state`
+## `state` {#state}
 
 cookies और storage सेव या लोड करें। वेब पर लागू।
 
@@ -1853,7 +1853,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 यह भी देखें: [`cookies`](#cookies), [`storage`](#storage)।
 
-## `visual`
+## `visual` {#visual}
 
 @wdio/visual-service के ज़रिए विज़ुअल स्नैपशॉट। वेब, नेटिव मोबाइल और नेटिव डेस्कटॉप पर लागू।
 
@@ -1902,7 +1902,7 @@ npx wdio session visual accept cart
 
 यह भी देखें: [`screenshot`](#screenshot)।
 
-## `trace`
+## `trace` {#trace}
 
 हर स्टेप को स्क्रीनशॉट और स्नैपशॉट के साथ रिकॉर्ड करें।
 
@@ -1937,7 +1937,7 @@ npx wdio session trace stop
 
 यह भी देखें: [`record`](#record), [`history`](#history)।
 
-## `record`
+## `record` {#record}
 
 वीडियो रिकॉर्ड करें। वेब और नेटिव मोबाइल पर लागू।
 
@@ -1970,7 +1970,7 @@ npx wdio session record stop --path checkout.mp4
 
 यह भी देखें: [`trace`](#trace), [`screenshot`](#screenshot)।
 
-## `history`
+## `history` {#history}
 
 रिकॉर्ड किए गए स्टेप प्रिंट करें।
 
@@ -1998,7 +1998,7 @@ npx wdio session history --clear
 
 यह भी देखें: [`export`](#export), [`exec`](#exec)।
 
-## `export`
+## `export` {#export}
 
 हिस्ट्री से एक spec बनाएँ।
 
@@ -2029,7 +2029,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 यह भी देखें: [`history`](#history), [`helpers`](#helpers)।
 
-## `resume`
+## `resume` {#resume}
 
 wdio run --debug=agent से रुके हुए टेस्ट को आगे बढ़ाएँ।
 
@@ -2048,7 +2048,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 यह भी देखें: [`close`](#close), [`list`](#list)।
 
-## `doctor`
+## `doctor` {#doctor}
 
 अपने एनवायरनमेंट की जाँच करें।
 
@@ -2076,7 +2076,7 @@ npx wdio session doctor android
 
 यह भी देखें: [`open`](#open)।
 
-## `skill`
+## `skill` {#skill}
 
 agent skill प्रिंट करें।
 

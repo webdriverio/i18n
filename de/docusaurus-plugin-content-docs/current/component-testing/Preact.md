@@ -6,7 +6,7 @@ description: "Richten Sie den WebdriverIO Browser-Runner für ein Preact-Projekt
 
 [Preact](https://preactjs.com/) ist eine schnelle 3kB-Alternative zu React mit derselben modernen API. Sie können Preact-Komponenten direkt in einem echten Browser mit WebdriverIO und seinem [Browser-Runner](/docs/runner#browser-runner) testen.
 
-## Einrichtung
+## Einrichtung {#setup}
 
 Um WebdriverIO in Ihrem Preact-Projekt einzurichten, folgen Sie den [Anweisungen](/docs/component-testing#set-up) in unserer Dokumentation zum Testen von Komponenten. Stellen Sie sicher, dass Sie `preact` als Preset in Ihren Runner-Optionen auswählen, z. B.:
 
@@ -39,7 +39,7 @@ Anschließend können Sie die Tests starten, indem Sie Folgendes ausführen:
 npx wdio run ./wdio.conf.js
 ```
 
-## Tests schreiben
+## Tests schreiben {#writing-tests}
 
 Angenommen, Sie haben die folgende Preact-Komponente:
 

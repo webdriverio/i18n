@@ -28,7 +28,7 @@ import TabItem from '@theme/TabItem';
 
 VSCode v1.86 முதல், எந்த கட்டமைப்பும் இல்லாமல் Chromedriver ஐ நிறுவ `webdriverio` v8.14 அல்லது அதற்கு பிந்தைய பதிப்பு தேவைப்படுகிறது. VSCode இன் முந்தைய பதிப்புகளை சோதிக்க வேண்டுமானால், கீழே உள்ள [Chromedriver கட்டமைப்பு](#chromedriver) பிரிவைப் பார்க்கவும்.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 ஒரு புதிய WebdriverIO திட்டத்தைத் தொடங்க, இயக்கவும்:
 
@@ -42,7 +42,7 @@ npm create wdio ./
 
 `WebdriverIO` எவ்வாறு நிறுவுவது பற்றிய கூடுதல் தகவலுக்கு, [திட்ட ஆவணங்களை](https://webdriver.io/docs/gettingstarted) சரிபார்க்கவும்.
 
-## உதாரண கட்டமைப்பு
+## உதாரண கட்டமைப்பு {#example-configuration}
 
 சேவையைப் பயன்படுத்த, உங்கள் சேவைகளின் பட்டியலில் `vscode` ஐ சேர்க்க வேண்டும், விருப்பமாக ஒரு கட்டமைப்பு பொருளைத் தொடர்ந்து. இது WebdriverIO கொடுக்கப்பட்ட VSCode பைனரிகளையும் பொருத்தமான Chromedriver பதிப்பையும் பதிவிறக்க செய்கிறது:
 
@@ -90,7 +90,7 @@ export const config = {
 
 _குறிப்பு:_ வலை நீட்டிப்புகளை சோதிக்கும் போது, நீங்கள் `browserVersion` ஆக `stable` அல்லது `insiders` இடையே மட்டுமே தேர்வு செய்ய முடியும்.
 
-### TypeScript அமைப்பு
+### TypeScript அமைப்பு {#typescript-setup}
 
 உங்கள் `tsconfig.json` இல், உங்கள் வகைகளின் பட்டியலில் `wdio-vscode-service` சேர்க்க உறுதிப்படுத்தவும்:
 
@@ -111,7 +111,7 @@ _குறிப்பு:_ வலை நீட்டிப்புகளை �
 }
 ```
 
-## பயன்பாடு
+## பயன்பாடு {#usage}
 
 பின்னர் நீங்கள் `getWorkbench` முறையைப் பயன்படுத்தி, உங்கள் விரும்பிய VSCode பதிப்புடன் பொருந்தும் இருப்பிட காட்டிகளுக்கான பக்க பொருட்களை அணுகலாம்:
 
@@ -125,7 +125,7 @@ describe('WDIO VSCode Service', () => {
 })
 ```
 
-### VSCode API களை அணுகுதல்
+### VSCode API களை அணுகுதல் {#accessing-vscode-apis}
 
 குறிப்பிட்ட தானியக்கத்தை [VSCode API](https://code.visualstudio.com/api/references/vscode-api) மூலம் செயல்படுத்த விரும்பினால், தனிப்பயன் `executeWorkbench` கட்டளை மூலம் தொலைதூர கட்டளைகளை இயக்கலாம். இந்த கட்டளை உங்கள் சோதனையில் இருந்து VSCode சூழலில் தொலைதூரமாக குறியீட்டை செயல்படுத்த அனுமதிக்கிறது மற்றும் VSCode API ஐ அணுக உங்களை அனுமதிக்கிறது. நீங்கள் தன்னிச்சையான அளவுருக்களை செயல்பாட்டில் அனுப்பலாம், அவை செயல்பாட்டில் பரப்பப்படும். `vscode` பொருள் எப்போதும் வெளிப்புற செயல்பாட்டு அளவுருக்களைத் தொடர்ந்து முதல் அளவுருவாக அனுப்பப்படும். callback தொலைதூரமாக செயல்படுத்தப்படுவதால் செயல்பாட்டு நோக்கத்திற்கு வெளியே உள்ள மாறிகளை நீங்கள் அணுக முடியாது என்பதை கவனிக்கவும். இங்கு ஒரு உதாரணம்:
 
@@ -141,38 +141,38 @@ console.log(await notifs[0].getMessage()) // outputs: "I am an API call!"
 
 முழு பக்க பொருள் ஆவணங்களுக்கு, [ஆவணங்களை](https://webdriverio-community.github.io/wdio-vscode-service/modules.html) சரிபார்க்கவும். பல்வேறு பயன்பாட்டு உதாரணங்களை இந்த [திட்டத்தின் சோதனை தொகுப்பு](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs) இல் காணலாம்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 சேவை கட்டமைப்பு மூலம், நீங்கள் VSCode பதிப்பு மற்றும் VSCode க்கான பயனர் அமைப்புகளை நிர்வகிக்கலாம்:
 
-### சேவை விருப்பங்கள்
+### சேவை விருப்பங்கள் {#service-options}
 
 சேவை விருப்பங்கள் என்பவை சோதனை சூழலை அமைக்க சேவைக்குத் தேவையான விருப்பங்கள்.
 
-#### `cachePath`
+#### `cachePath` {#cachepath}
 
 VS Code தொகுப்புகளை மீண்டும் பதிவிறக்குவதைத் தவிர்க்க ஒரு தற்காலிக கோப்பகப் பாதையை வரையறுக்கவும். ஒவ்வொரு சோதனை ஓட்டத்திற்கும் VSCode ஐ மீண்டும் பதிவிறக்குவதைத் தவிர்க்க CI/CD க்கு இது பயனுள்ளதாக இருக்கும்.
 
 வகை: `string`<br />
 இயல்பு: `process.cwd()`
 
-### VSCode திறன்கள் (`wdio:vscodeOptions`)
+### VSCode திறன்கள் (`wdio:vscodeOptions`) {#vscode-capabilities-wdiovscodeoptions}
 
 VSCode மூலம் சோதனைகளை இயக்க, `browserName` ஆக `vscode` ஐ வரையறுக்க வேண்டும். `browserVersion` திறனை வழங்குவதன் மூலம் VSCode பதிப்பைக் குறிப்பிடலாம். தனிப்பயன் VSCode விருப்பங்கள் பின்னர் தனிப்பயன் `wdio:vscodeOptions` திறனுக்குள் வரையறுக்கப்படுகின்றன. விருப்பங்கள் பின்வருமாறு:
 
-#### `binary`
+#### `binary` {#binary}
 
 உள்ளூரில் நிறுவப்பட்ட VSCode நிறுவலுக்கான பாதை. விருப்பம் வழங்கப்படவில்லை என்றால், சேவை கொடுக்கப்பட்ட `browserVersion` (அல்லது கொடுக்கப்படவில்லை என்றால் `stable`) அடிப்படையில் VSCode ஐப் பதிவிறக்கும்.
 
 வகை: `string`
 
-#### `extensionPath`
+#### `extensionPath` {#extensionpath}
 
 நீங்கள் சோதிக்க விரும்பும் நீட்டிப்பிற்கான அடைவை வரையறுக்கவும்.
 
 வகை: `string`
 
-#### `storagePath`
+#### `storagePath` {#storagepath}
 
 VS Code அதன் அனைத்து தரவையும் சேமிக்க ஒரு தனிப்பயன் இடத்தை வரையறுக்கவும். இது VSCode இன் உள் அடைவுகளுக்கான வேர் ஆகும் (பகுதி பட்டியல்)
 * **user-data-dir**: அனைத்து பயனர் அமைப்புகள் (உலகளாவிய அமைப்புகள்), நீட்டிப்பு பதிவுகள் போன்றவை சேமிக்கப்படும் அடைவு.
@@ -182,26 +182,26 @@ VS Code அதன் அனைத்து தரவையும் சேமி
 
 வகை: `string`
 
-#### `userSettings`
+#### `userSettings` {#usersettings}
 
 VSCode க்கு பயன்படுத்தப்படும் தனிப்பயன் பயனர் அமைப்புகளை வரையறுக்கவும்.
 
 வகை: `Record<string, number | string | object | boolean>`<br />
 இயல்பு: `{}`
 
-#### `workspacePath`
+#### `workspacePath` {#workspacepath}
 
 குறிப்பிட்ட பணியிடத்திற்கான VSCode ஐத் திறக்கிறது. வழங்கப்படவில்லை என்றால், VSCode ஒரு பணியிடம் திறக்காமல் தொடங்குகிறது.
 
 வகை: `string`
 
-#### `filePath`
+#### `filePath` {#filepath}
 
 குறிப்பிட்ட கோப்பு திறக்கப்பட்ட VSCode ஐத் திறக்கிறது.
 
 வகை: `string`
 
-#### `vscodeArgs`
+#### `vscodeArgs` {#vscodeargs}
 
 ஒரு பொருளாக கூடுதல் தொடக்க அளவுருக்கள், எ.கா.
 
@@ -218,14 +218,14 @@ vscodeArgs: { fooBar: true, 'bar-foo': '/foobar' }
 வகை: `Record<string, string | boolean>`<br />
 இயல்பு: [`constants.ts#L5-L14`](https://github.com/webdriverio-community/wdio-vscode-service/blob/196a69be3ac2fb82d9c7e4f19a2a1c8ccbaec1e2/src/constants.ts#L5-L14) பார்க்கவும்
 
-#### `verboseLogging`
+#### `verboseLogging` {#verboselogging}
 
 சரியென அமைக்கப்பட்டால், சேவை நீட்டிப்பு ஹோஸ்ட் மற்றும் கன்சோல் API இல் இருந்து VSCode வெளியீட்டைப் பதிவு செய்கிறது.
 
 வகை: `boolean`<br />
 இயல்பு: `false`
 
-#### `vscodeProxyOptions`
+#### `vscodeProxyOptions` {#vscodeproxyoptions}
 
 VSCode API ப்ராக்ஸி கட்டமைப்புகள் VSCode API ஐ அணுக WebdriverIO எவ்வாறு VSCode workbench உடன் இணைகிறது என்பதை வரையறுக்கிறது.
 
@@ -255,7 +255,7 @@ VSCode API ப்ராக்ஸி கட்டமைப்புகள் VSCo
 }
 ```
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 VSCode v1.86 முதல், எந்த கட்டமைப்பும் இல்லாமல் Chromedriver ஐ நிறுவ `webdriverio` v8.14 அல்லது அதற்கு பிந்தைய பதிப்பு தேவைப்படுகிறது. [எளிமைப்படுத்தப்பட்ட உலாவி தானியக்க அமைப்பு](https://webdriver.io/blog/2023/07/31/driver-management) எல்லாவற்றையும் உங்களுக்காக கையாளுகிறது.
 
@@ -273,7 +273,7 @@ VS Code இன் முந்தைய பதிப்புகளை சோத
             binary: path.join(cacheDir, 'chromedriver-108.0.5359.71')
 ```
 
-## உங்கள் சொந்த PageObjects உருவாக்கவும்
+## உங்கள் சொந்த PageObjects உருவாக்கவும் {#create-your-own-pageobjects}
 
 இந்த சேவையில் பயன்படுத்தப்படும் கூறுகளை உங்கள் சொந்த சீராய்வு பக்க பொருட்களுக்குப் பயன்படுத்தலாம். அதற்காக முதலில் உங்கள் அனைத்து தேர்வுகளையும் வரையறுக்கும் ஒரு கோப்பை உருவாக்கவும், எ.கா.:
 
@@ -332,7 +332,7 @@ describe('my extension', () => {
 })
 ```
 
-## TypeScript ஆதரவு
+## TypeScript ஆதரவு {#typescript-support}
 
 நீங்கள் WebdriverIO ஐ TypeScript உடன் பயன்படுத்தினால், உங்கள் `tsconfig.json` இல் உள்ள `types` இல் `wdio-vscode-service` சேர்க்க உறுதிப்படுத்தவும், எ.கா.:
 
@@ -352,7 +352,7 @@ describe('my extension', () => {
 }
 ```
 
-## ப்ராக்ஸி ஆதரவு
+## ப்ராக்ஸி ஆதரவு {#proxy-support}
 
 இந்த சேவையின் துவக்கத்தின் போது, ஒரு ChromeDriver மற்றும் VSCode விநியோகம் பதிவிறக்கப்படுகிறது. சுற்றுச்சூழல் மாறி `HTTPS_PROXY` அல்லது `https_proxy` ஐ அமைப்பதன் மூலம் இந்த கோரிக்கைகளை ஒரு ப்ராக்ஸி வழியாக அனுப்பலாம். எ.கா.:
 
@@ -360,7 +360,7 @@ describe('my extension', () => {
 HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 ```
 
-## குறிப்புகள்
+## குறிப்புகள் {#references}
 
 பின்வரும் VS Code நீட்டிப்புகள் `wdio-vscode-service` ஐப் பயன்படுத்துகின்றன:
 
@@ -370,7 +370,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 - [Nx Console](https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console) (1.2m பதிவிறக்கங்கள்)
 - [inlang – i18n supercharged](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension) (3k பதிவிறக்கங்கள்)
 
-## பங்களிப்பு
+## பங்களிப்பு {#contributing}
 
 ஒரு இழு கோரிக்கையை அனுப்புவதற்கு முன்பு, பின்வருவனவற்றை இயக்கவும்:
 
@@ -380,7 +380,7 @@ HTTPS_PROXY=http://127.0.0.1:1080 npm run wdio
 1. `npm run build`
 1. `npm run test` (அல்லது `npm run ci`)
 
-## மேலும் அறிக
+## மேலும் அறிக {#learn-more}
 
 VSCode நீட்டிப்புகளை சோதிப்பது பற்றி மேலும் அறிய விரும்பினால், [OpenJS World 2022](https://www.youtube.com/watch?v=PhGNTioBUiU) இல் [Christian Bromann's](https://twitter.com/bromann) உரையைப் பார்க்கவும்:
 

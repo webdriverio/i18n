@@ -6,26 +6,26 @@ description: "Hỗ trợ tài chính cho WebdriverIO với tư cách doanh nghi�
 
 WebdriverIO, một dự án mã nguồn mở theo giấy phép MIT, được cung cấp miễn phí để sử dụng. Sự bền vững của hệ sinh thái rộng lớn này, cùng với việc phát triển các tính năng đổi mới, có được là nhờ sự hỗ trợ tài chính hào phóng từ các nhà tài trợ của chúng tôi, những người đóng góp đáng kể vào việc duy trì và phát triển liên tục của dự án.
 
-## Cách tài trợ​
+## Cách tài trợ​ {#how-to-sponsor}
 Việc tài trợ có thể được thực hiện qua [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) hoặc [OpenCollective](https://opencollective.com/webdriverio). Hóa đơn có thể được lấy thông qua hệ thống thanh toán của GitHub. Chúng tôi chấp nhận cả tài trợ định kỳ hàng tháng và quyên góp một lần. Các khoản tài trợ định kỳ được hưởng quyền đặt logo như quy định trong các Cấp độ Tài trợ.
 
 Nếu bạn có câu hỏi về các cấp độ, thủ tục thanh toán hoặc dữ liệu về mức độ hiển thị của nhà tài trợ, vui lòng liên hệ [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
 Bạn cũng có thể ghé thăm [Cửa hàng Swag](https://shop.webdriver.io/) của WebdriverIO, nơi toàn bộ lợi nhuận từ các đơn hàng sẽ được dùng lại cho việc phát triển dự án.
 
-## Tài trợ WebdriverIO với tư cách Doanh nghiệp​
+## Tài trợ WebdriverIO với tư cách Doanh nghiệp​ {#sponsoring-webdriverio-as-a-business}
 Tài trợ cho WebdriverIO mang lại cho bạn khả năng hiển thị lớn thông qua trang web của chúng tôi (hơn 60 nghìn lượt xem trang mỗi tháng) và các tệp README của dự án trên GitHub. Ngoài ra, việc hỗ trợ OSS giúp nâng cao uy tín thương hiệu của bạn, đây là một tài sản quan trọng đối với bất kỳ công ty nào có tương tác với các nhà phát triển.
 
 Nếu bạn đang sử dụng WebdriverIO để kiểm thử một sản phẩm tạo ra doanh thu, việc tài trợ cho sự phát triển của WebdriverIO là một quyết định kinh doanh hợp lý: nó đảm bảo rằng dự án mà sản phẩm của bạn phụ thuộc vào luôn ổn định và được bảo trì tích cực. Khả năng hiển thị và hình ảnh thương hiệu tích cực trong cộng đồng WebdriverIO cũng giúp bạn dễ dàng thu hút và tuyển dụng các nhà phát triển và kỹ sư QA có kinh nghiệm với WebdriverIO.
 
 __Lưu ý:__ Chúng tôi không chấp nhận các khoản quyên góp từ các trang web cờ bạc, dịch vụ viết bài thuê, các nhóm chính trị, các nhóm thù địch, các trang web giải trí người lớn, hoặc bất kỳ tổ chức nào khác mà chúng tôi không tin là đang đóng góp vì lợi ích của dự án. Chúng tôi không cung cấp dịch vụ quảng cáo, chúng tôi là một dự án mã nguồn mở đang tìm kiếm sự hỗ trợ tài chính từ người dùng của mình.
 
-## Tài trợ WebdriverIO với tư cách Cá nhân​
+## Tài trợ WebdriverIO với tư cách Cá nhân​ {#sponsoring-webdriverio-as-an-individual}
 Nếu bạn là người dùng cá nhân và hài lòng với năng suất mà WebdriverIO mang lại, hãy cân nhắc quyên góp như một lời cảm ơn - giống như thỉnh thoảng mời chúng tôi một ly cà phê. Nhiều thành viên trong nhóm của chúng tôi nhận tài trợ và quyên góp qua GitHub Sponsors.
 
 Bạn cũng có thể thử thuyết phục công ty của mình tài trợ cho WebdriverIO với tư cách doanh nghiệp. Điều này có thể không dễ dàng, nhưng tài trợ từ doanh nghiệp thường có tác động lớn hơn nhiều đến sự bền vững của các dự án OSS so với quyên góp cá nhân, vì vậy bạn sẽ giúp chúng tôi nhiều hơn nếu thành công.
 
-## Quyền lợi theo Cấp độ​
+## Quyền lợi theo Cấp độ​ {#tier-benefits}
 
 - __<TierIcon tier="premium" /> Premium (USD $1000/tháng hoặc cao hơn):__
   - Giới hạn hai nhà tài trợ trên toàn cầu
@@ -45,7 +45,7 @@ Bạn cũng có thể thử thuyết phục công ty của mình tài trợ cho 
 - __<TierIcon tier="individual" /> Individual Backer (USD $5 / tháng):__
   - Tên được liệt kê trong tệp [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) của kho lưu trữ [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 
-## Các Nhà tài trợ Hiện tại
+## Các Nhà tài trợ Hiện tại {#current-sponsors}
 
 ### Premium <TierIcon tier="premium" /> {#premium}
 

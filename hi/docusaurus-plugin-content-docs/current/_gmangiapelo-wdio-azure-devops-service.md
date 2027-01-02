@@ -23,7 +23,7 @@ import TabItem from '@theme/TabItem';
 * मल्टी सूट का समर्थन
 
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 इस मॉड्यूल को स्थानीय रूप से निम्न कमांड के साथ इंस्टॉल करें ताकि इसे (dev-)डिपेंडेंसी के रूप में उपयोग किया जा सके:
 
@@ -34,13 +34,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 `WebdriverIO` को कैसे इंस्टॉल करें, इस पर निर्देश [यहां मिल सकते हैं।](https://webdriver.io/docs/gettingstarted)
 
-## उपयोग
+## उपयोग {#usage}
 
 > _wdio-azure-devops-service_ **NodeJS 8 या उच्चतर** का समर्थन करता है
 
 > _wdio-azure-devops-service_ **commonjs** और **esm** का समर्थन करता है
 
-### कॉन्फिगरेशन
+### कॉन्फिगरेशन {#configuration}
 
 चूंकि `@gmangiapelo/wdio-azure-devops-service` एक सेवा है, आप इसे अपनी `wdio.conf.js` फाइल में निम्न प्रकार से सेट कर सकते हैं
 
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### टेस्ट केस सेटअप
+### टेस्ट केस सेटअप {#test-case-setup}
 
 आपके WDIO टेस्ट में आपके Azure टेस्ट केस की ID शामिल होनी चाहिए। सुनिश्चित करें कि आपके टेस्ट केस IDs आपके टेस्ट शीर्षकों से अलग हैं:
 
@@ -97,16 +97,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### Azure DevOps रिपोर्ट उदाहरण
+### Azure DevOps रिपोर्ट उदाहरण {#azure-devops-report-example}
 
 यह एक टेस्ट रन के दौरान AZ टेस्ट प्लान्स पर पुश किए गए परिणामों का एक उदाहरण है
 ![AzureDevops Test Plans example](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## सर्विस विकल्प
+## सर्विस विकल्प {#service-options}
 
-### pat
+### pat {#pat}
 
 Azure DevOps में API अनुमति सेट के साथ उत्पन्न पर्सनल एक्सेस टोकन।
 
@@ -116,7 +116,7 @@ Azure DevOps में API अनुमति सेट के साथ उत�
 
 आवश्यक: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 आपके Azure DevOps इंस्टेंस का बेस URL।
 
@@ -126,7 +126,7 @@ Azure DevOps में API अनुमति सेट के साथ उत�
 
 आवश्यक: `true`
 
-### projectId
+### projectId {#projectid}
 
 Azure DevOps में प्रोजेक्ट की ID।
 
@@ -138,7 +138,7 @@ projectId खोजने के लिए `GET {organizationUrl}/_apis/projects
 
 आवश्यक: `true`
 
-### planId
+### planId {#planid}
 
 टेस्ट planId जिसे आप Azure DevOps टेस्ट प्लान सेक्शन में प्राप्त कर सकते हैं।
 
@@ -148,7 +148,7 @@ projectId खोजने के लिए `GET {organizationUrl}/_apis/projects
 
 आवश्यक: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 suiteId जिसे आप Azure DevOps टेस्ट प्लान सेक्शन में प्राप्त कर सकते हैं, नेस्टेड सूट्स के मामले में, रूट suiteId प्राप्त करें, सर्विस सभी चाइल्ड सूट्स पर पुनरावृत्ति करती है।
 
@@ -158,7 +158,7 @@ suiteId जिसे आप Azure DevOps टेस्ट प्लान से�
 
 आवश्यक: `true`
 
-### runName
+### runName {#runname}
 
 टेस्ट रन के लिए एक विवरणात्मक नाम।
 
@@ -168,7 +168,7 @@ suiteId जिसे आप Azure DevOps टेस्ट प्लान से�
 
 आवश्यक: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 टैग या टाइटल टेस्ट केस से testCaseId मैच करने के लिए कस्टम रेगुलर एक्सप्रेशन।
 
@@ -178,5 +178,5 @@ suiteId जिसे आप Azure DevOps टेस्ट प्लान से�
 
 आवश्यक: `false`
 
-## लेखक
+## लेखक {#author}
 Gianluca Mangiapelo - [github](https://github.com/gianlucamangiapelo)

@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 இந்த சேவை [WebdriverIO](https://webdriver.io) உடன் சோதனைகளை இயக்கும்போது [WireMock](http://wiremock.org/) ஐ எளிமையாக இயக்க உதவுகிறது. இது நன்கு அறியப்பட்ட [Maven](https://mvnrepository.com/repos/central) களஞ்சியத்தைப் பயன்படுத்தி WireMock jar ஐ உங்களுக்காகப் பதிவிறக்குகிறது, இது பின்னர் தானாகவே நிறுவப்பட்டு, தொடங்கப்பட்டு மற்றும் நிறுத்தப்படுகிறது. உதவி மற்றும் ஆதரவுக்காக [Gitter](https://gitter.im/erwinheitzman/wdio-wiremock-service) இல் சமூகத்தில் சேர்வதன் மூலம் புதுப்பிப்புகளைப் பெறுங்கள்.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 ```bash
 npm i -D wdio-wiremock-service
@@ -22,13 +22,13 @@ npm i -D wdio-wiremock-service
 
 `WebdriverIO` ஐ எவ்வாறு நிறுவுவது என்பதற்கான அறிவுறுத்தல்கள் [இங்கே](https://webdriver.io/docs/gettingstarted.html) காணலாம்.
 
-## பயன்பாடு
+## பயன்பாடு {#usage}
 
 ரூட் டைரக்டரியில் (இயல்புநிலை `./mock`), நீங்கள் இரண்டு துணை டைரக்டரிகளைக் காணலாம், `__files` மற்றும் `mappings`, இவை உங்கள் fixtures மற்றும் mocks க்குப் பயன்படுகின்றன.
 
 மேலும் தகவலுக்கு, [WireMock இன் அதிகாரப்பூர்வ ஆவணத்தைப்](https://wiremock.org/docs/standalone/) பார்க்கவும்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 wdio டெஸ்ட்ரன்னருடன் சேவையைப் பயன்படுத்த, உங்கள் சேவை அரேயில் அதைச் சேர்க்க வேண்டும்:
 
@@ -43,11 +43,11 @@ export.config = {
 
 webdriverio standalone ஐப் பயன்படுத்தும்போது, சேவையைச் சேர்க்க வேண்டும் மற்றும் `onPrepare` மற்றும் `onComplete` hooks ஐ கைமுறையாக தூண்ட வேண்டும். ஒரு எடுத்துக்காட்டு [இங்கே](####webdriverio-standalone) காணலாம் (எடுத்துக்காட்டு [Jest](https://jestjs.io/en/) ஐப் பயன்படுத்துகிறது):
 
-## விருப்பங்கள்
+## விருப்பங்கள் {#options}
 
 பின்வரும் விருப்பங்களை சேவைக்குச் சேர்க்கலாம்.
 
-### port
+### port {#port}
 
 WireMock இயங்க வேண்டிய போர்ட்.
 
@@ -66,7 +66,7 @@ export const config = {
 };
 ```
 
-### rootDir
+### rootDir {#rootdir}
 
 WireMock கோப்புகளைத் தேடும் பாதை.
 
@@ -85,7 +85,7 @@ export const config = {
 };
 ```
 
-### version
+### version {#version}
 
 பதிவிறக்கப்பட்டு பயன்படுத்தப்படும் WireMock பதிப்பு.
 
@@ -104,7 +104,7 @@ export const config = {
 };
 ```
 
-### skipWiremockInstall
+### skipWiremockInstall {#skipwiremockinstall}
 
 WireMock ஐ பதிவிறக்குவதைத் தவிர்க்க சேவைக்குச் சொல்லுங்கள்.
 
@@ -123,7 +123,7 @@ export const config = {
 };
 ```
 
-### binPath
+### binPath {#binpath}
 
 உள்ளூர் Wiremock binary க்கான தனிப்பயன் பாதை (பெரும்பாலும் skipWiremockInstall உடன் சேர்த்துப் பயன்படுத்தப்படுகிறது).
 
@@ -142,7 +142,7 @@ export const config = {
 };
 ```
 
-### silent
+### silent {#silent}
 
 WireMock இன் வெளியீட்டிற்கான அமைதி முறை (சேவையிலிருந்து கூடுதல் பதிவு உட்பட).
 
@@ -161,7 +161,7 @@ export const config = {
 };
 ```
 
-### mavenBaseUrl
+### mavenBaseUrl {#mavenbaseurl}
 
 Maven க்கான அடிப்படை பதிவிறக்க url.
 
@@ -180,7 +180,7 @@ export const config = {
 };
 ```
 
-### args
+### args {#args}
 
 WireMock ஐ கட்டமைப்பதற்கான அனைத்து ஆதரிக்கப்படும் அர்குமெண்ட்களையும் நீங்கள் அனுப்பக்கூடிய பட்டியல்
 
@@ -206,11 +206,11 @@ export const config = {
 };
 ```
 
-### சோதனைகளை எழுதுதல்
+### சோதனைகளை எழுதுதல் {#writing-tests}
 
 உங்கள் முதல் சோதனையை எழுதுவது மிகவும் நேரடியானது:
 
-#### WDIO டெஸ்ட்ரன்னரைப் பயன்படுத்துதல்
+#### WDIO டெஸ்ட்ரன்னரைப் பயன்படுத்துதல் {#using-the-wdio-testrunner}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like
@@ -224,7 +224,7 @@ describe('example', () => {
 });
 ```
 
-#### WebdriverIO Standalone ஐப் பயன்படுத்துதல்
+#### WebdriverIO Standalone ஐப் பயன்படுத்துதல் {#using-webdriverio-standalone}
 
 ```js
 import fetch from 'node-fetch'; // you can use any HTTP client you like

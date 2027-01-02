@@ -16,7 +16,7 @@ npx wdio session close
 
 세션 이름은 `default`입니다. 두 개의 세션이 동시에 필요한 경우에만 `-s <name>`을 전달하세요. [타깃](/docs/session/targets) 페이지에서는 하나의 Expo 기니피그 앱을 헤드 모드 Chrome 창과 Electron 창에서 모두 데스크톱 크기로 조작합니다. 같은 앱에 대한 Android 및 iOS 명령도 해당 페이지에 있습니다.
 
-## 설치
+## 설치 {#install}
 
 `wdio session`은 WebdriverIO CLI의 일부입니다. `npx wdio`는 스코프가 없는 [`wdio`](https://www.npmjs.com/package/wdio) 패키지를 설치하고 해당 CLI를 실행합니다. `@wdio/session`을 직접 설치할 필요는 없습니다.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 `npx wdio session doctor`는 Node.js, 브라우저, Appium, SDK 및 클라우드 자격 증명을 확인합니다. `doctor <target>`은 해당 타깃에 필요한 항목만 확인합니다. 확인에 실패하면 프로세스는 1로 종료됩니다.
 
-## 페이지를 열고 조작하기
+## 페이지를 열고 조작하기 {#open-a-page-and-act-on-it}
 
 헤드리스 Chrome을 엽니다(창을 표시하려면 `--headed`를 추가하세요). `open`은 페이지의 상호작용 가능한 요소를 출력합니다:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 `open firefox`, `open edge`, `open safari`도 동일한 URL을 받습니다. Chrome, Firefox, Edge는 설치되어 있지 않으면 처음 사용할 때 다운로드됩니다. 로컬 Safari는 macOS가 필요합니다. 클라우드 또는 원격 Safari는 어떤 호스트에서도 동작합니다.
 
-### Android
+### Android {#android}
 
 Android와 iOS는 Appium 3을 통해 실행됩니다. `doctor android`는 서버나 드라이버가 없을 경우 설치 명령과 함께 알려줍니다.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. 네이티브 데스크톱: `open macos --bundle-id com.example.shop` 및 `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 `open tauri ./my-app`과 `open dioxus ./my-app`은 해당 드라이버가 `PATH`에 있어야 합니다. `DISPLAY` 또는 `WAYLAND_DISPLAY`가 없는 Linux에서는 Xvfb 또는 weston을 설치하세요.
 
-## 관찰과 ref
+## 관찰과 ref {#observation-and-refs}
 
 | 명령 | 용도 |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 ref는 최신 스냅샷에서 가져옵니다. 페이지 이동 후에는 다시 스냅샷을 찍으세요. 오래된 ref는 `REF_STALE`로 실패합니다. 알 수 없는 ref는 `REF_NOT_FOUND`로 실패합니다.
 
-## `exec`
+## `exec` {#exec}
 
 `exec`는 WebdriverIO 코드를 실행합니다. 명령에는 항상 `await`를 사용하세요. `$`는 하나의 요소를 반환하며, 요소가 없으면 예외를 발생시킵니다. 동기 모드와 `browser.element`는 없습니다.
 
@@ -109,7 +109,7 @@ JS
 
 어설션은 `expect-webdriverio`를 사용하여 `exec`에 작성하세요. 화면이 어떻게 보이는지가 관심사라면 `visual check <tag>`(`@wdio/visual-service` 필요)를 사용하세요.
 
-## 내보내기
+## 내보내기 {#export}
 
 `export`는 기록된 단계로부터 스펙을 작성합니다. ref는 안정적인 셀렉터로 대체됩니다.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 `open firefox`, `open edge`, `open safari`도 동일한 URL을 받습니다. 기타 타깃, 스냅샷, `exec`, 내보내기, 일시 정지된 테스트 실행은 이 섹션의 별도 페이지에서 다룹니다.
 
-## 이 섹션
+## 이 섹션 {#this-section}
 
 | 페이지 | 용도 |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [테스트 디버그](/docs/session/debug) | `wdio run --debug=agent` 및 `wdio repl --session` |
 | [명령](/docs/session-commands) | 모든 액션과 플래그 |
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 | 메시지 | 조치 방법 |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 종료 코드: 0 성공, 1 액션 실패, 2 사용법 오류, 3 의존성 또는 자격 증명 누락, 4 해당 이름의 세션 없음.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - [타깃](/docs/session/targets) — 브라우저, Android 또는 iOS 앱, Electron 창 열기
 - [코딩 에이전트를 위한 WebdriverIO](/docs/ai-agents) — 스킬, 문서 및 프로젝트 규칙

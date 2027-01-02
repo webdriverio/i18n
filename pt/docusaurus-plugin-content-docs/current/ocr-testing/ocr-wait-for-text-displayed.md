@@ -6,7 +6,7 @@ description: "Aguarde até que um texto específico seja exibido na tela com ocr
 
 Aguarda até que um texto específico seja exibido na tela.
 
-## Uso
+## Uso {#usage}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -14,9 +14,9 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-## Saída
+## Saída {#output}
 
-### Logs
+### Logs {#logs}
 
 ```log
 [0-0] 2024-05-26T04:32:52.005Z INFO webdriver: COMMAND ocrWaitForTextDisplayed(<object>)
@@ -25,29 +25,29 @@ await browser.ocrWaitForTextDisplayed({
 [0-0] 2024-05-26T04:32:52.735Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "specFileRetries". The match "specFileRetries" with score "100%" will be used.
 ```
 
-## Opções
+## Opções {#options}
 
-### `text`
+### `text` {#text}
 
 <Option type="string" required="yes">
 
 O texto que você deseja procurar para clicar.
 
 </Option>
-#### Exemplo
+#### Exemplo {#example}
 
 ```js
 await browser.ocrWaitForTextDisplayed({ text: "specFileRetries" });
 ```
 
-### `timeout`
+### `timeout` {#timeout}
 
 <Option type="number" default="18000 (18 seconds)" required="no">
 
 Tempo em milissegundos. Esteja ciente de que o processo de OCR pode levar algum tempo, então não defina um valor muito baixo.
 
 </Option>
-#### Exemplo
+#### Exemplo {#example-1}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -56,14 +56,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `timeoutMsg`
+### `timeoutMsg` {#timeoutmsg}
 
 <Option type="string" default={`Could not find the text "{selector}" within the requested time.`} required="no">
 
 Substitui a mensagem de erro padrão.
 
 </Option>
-#### Exemplo
+#### Exemplo {#example-2}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -72,14 +72,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 Quanto maior o contraste, mais escura a imagem e vice-versa. Isso pode ajudar a encontrar texto em uma imagem. Aceita valores entre `-1` e `1`.
 
 </Option>
-#### Exemplo
+#### Exemplo {#example-3}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -88,14 +88,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 Esta é a área de busca na tela onde o OCR precisa procurar o texto. Pode ser um elemento ou um retângulo contendo `x`, `y`, `width` e `height`
 
 </Option>
-#### Exemplo
+#### Exemplo {#example-4}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -121,14 +121,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 O idioma que o Tesseract irá reconhecer. Mais informações podem ser encontradas [aqui](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) e os idiomas suportados podem ser encontrados [aqui](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-#### Exemplo
+#### Exemplo {#example-5}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
@@ -139,18 +139,18 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-### `fuzzyFindOptions`
+### `fuzzyFindOptions` {#fuzzyfindoptions}
 
 Você pode alterar a lógica fuzzy para encontrar texto com as seguintes opções. Isso pode ajudar a encontrar uma correspondência melhor
 
-#### `fuzzyFindOptions.distance`
+#### `fuzzyFindOptions.distance` {#fuzzyfindoptionsdistance}
 
 <Option type="number" default="100" required="no">
 
 Determina o quão próxima a correspondência deve estar da localização fuzzy (especificada por location). Uma correspondência exata de letras que esteja a distance caracteres de distância da localização fuzzy seria pontuada como uma não correspondência completa. Uma distância de 0 exige que a correspondência esteja exatamente na localização especificada. Uma distância de 1000 exigiria que uma correspondência perfeita estivesse dentro de 800 caracteres da localização para ser encontrada usando um threshold de 0.8.
 
 </Option>
-##### Exemplo
+##### Exemplo {#example-6}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -161,14 +161,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.location`
+#### `fuzzyFindOptions.location` {#fuzzyfindoptionslocation}
 
 <Option type="number" default="0" required="no">
 
 Determina aproximadamente em que parte do texto se espera encontrar o padrão.
 
 </Option>
-##### Exemplo
+##### Exemplo {#example-7}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -179,14 +179,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.threshold`
+#### `fuzzyFindOptions.threshold` {#fuzzyfindoptionsthreshold}
 
 <Option type="number" default="0.6" required="no">
 
 Em que ponto o algoritmo de correspondência desiste. Um threshold de 0 exige uma correspondência perfeita (tanto de letras quanto de localização), um threshold de 1.0 corresponderia a qualquer coisa.
 
 </Option>
-##### Exemplo
+##### Exemplo {#example-8}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -197,14 +197,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.isCaseSensitive`
+#### `fuzzyFindOptions.isCaseSensitive` {#fuzzyfindoptionsiscasesensitive}
 
 <Option type="boolean" default="false" required="no">
 
 Se a busca deve diferenciar maiúsculas de minúsculas.
 
 </Option>
-##### Exemplo
+##### Exemplo {#example-9}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -215,14 +215,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.minMatchCharLength`
+#### `fuzzyFindOptions.minMatchCharLength` {#fuzzyfindoptionsminmatchcharlength}
 
 <Option type="number" default="2" required="no">
 
 Apenas as correspondências cujo comprimento exceda este valor serão retornadas. (Por exemplo, se você quiser ignorar correspondências de um único caractere no resultado, defina como 2)
 
 </Option>
-##### Exemplo
+##### Exemplo {#example-10}
 
 ```js
 await browser.ocrWaitForTextDisplayed({
@@ -233,14 +233,14 @@ await browser.ocrWaitForTextDisplayed({
 });
 ```
 
-#### `fuzzyFindOptions.findAllMatches`
+#### `fuzzyFindOptions.findAllMatches` {#fuzzyfindoptionsfindallmatches}
 
 <Option type="number" default="false" required="no">
 
 Quando `true`, a função de correspondência continuará até o final de um padrão de busca, mesmo que uma correspondência perfeita já tenha sido localizada na string.
 
 </Option>
-##### Exemplo
+##### Exemplo {#example-11}
 
 ```js
 await browser.ocrWaitForTextDisplayed({

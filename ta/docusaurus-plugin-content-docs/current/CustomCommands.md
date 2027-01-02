@@ -6,9 +6,9 @@ description: "addCommand மூலம் உங்கள் சொந்த brow
 
 `browser` instance-ஐ உங்கள் சொந்த கட்டளைகளின் தொகுப்பைக் கொண்டு நீட்டிக்க விரும்பினால், அதற்கு browser முறையான `addCommand` உள்ளது. உங்கள் specs-இல் எழுதுவது போலவே, உங்கள் கட்டளையையும் asynchronous முறையில் எழுதலாம்.
 
-## அளவுருக்கள்
+## அளவுருக்கள் {#parameters}
 
-### கட்டளையின் பெயர்
+### கட்டளையின் பெயர் {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "addCommand மூலம் உங்கள் சொந்த brow
 
 </Option>
 
-### தனிப்பயன் செயல்பாடு
+### தனிப்பயன் செயல்பாடு {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "addCommand மூலம் உங்கள் சொந்த brow
 
 </Option>
 
-### விருப்பங்கள்
+### விருப்பங்கள் {#options}
 
 தனிப்பயன் கட்டளையின் நடத்தையை மாற்றும் கட்டமைப்பு விருப்பங்களைக் கொண்ட object
 
-#### இலக்கு Scope
+#### இலக்கு Scope {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "addCommand மூலம் உங்கள் சொந்த brow
 
 </Option>
 
-#### implicitWait-ஐ முடக்குதல்
+#### implicitWait-ஐ முடக்குதல் {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "addCommand மூலம் உங்கள் சொந்த brow
 
 </Option>
 
-## எடுத்துக்காட்டுகள்
+## எடுத்துக்காட்டுகள் {#examples}
 
 தற்போதைய URL மற்றும் தலைப்பை ஒரே முடிவாகத் திருப்பித் தரும் புதிய கட்டளையை எவ்வாறு சேர்ப்பது என்பதை இந்த எடுத்துக்காட்டு காட்டுகிறது. இங்கு scope (`this`) என்பது ஒரு [`WebdriverIO.Browser`](/docs/api/browser) object ஆகும்.
 
@@ -131,7 +131,7 @@ await browser.user$('foo').user$('bar').click()
 
 தனிப்பயன் logic-ஐ [page objects](pageobjects)-இல் வரையறுக்குமாறு பரிந்துரைக்கிறோம், அப்போது அவை ஒரு குறிப்பிட்ட பக்கத்துடன் பிணைக்கப்படும்.
 
-### Browsing contexts
+### Browsing contexts {#browsing-contexts}
 
 WebDriver BiDi session-இல், ஒரு tab, ஒரு window மற்றும் ஒரு frame ஒவ்வொன்றும் ஒரு `WebdriverIO.BrowsingContext` ஆகும். அவை அனைத்திலும் ஒரு கட்டளையைச் சேர்க்க `attachToBrowsingContext`-ஐ `true` என அமைக்கவும். scope (`this`) என்பது கட்டளை அழைக்கப்பட்ட context ஆகும், மேலும் `this.browser` என்பது அது சார்ந்த browser ஆகும்:
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 ஒரு browsing context-இன் மீதே `addCommand` மற்றும் `overwriteCommand`-ஐ அழைத்தால் பிழை எறியப்படும். கட்டளையை browser-இல் பதிவுசெய்யவும்.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 `addCommand` multi-remote-க்கும் இதே போன்று செயல்படுகிறது, ஆனால் புதிய கட்டளை child instances-க்கும் பரவும். multi-remote `browser` மற்றும் அதன் child instances வெவ்வேறு `this`-ஐக் கொண்டிருப்பதால், `this` object-ஐப் பயன்படுத்தும்போது கவனமாக இருக்க வேண்டும்.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## வகை வரையறைகளை நீட்டித்தல்
+## வகை வரையறைகளை நீட்டித்தல் {#extend-type-definitions}
 
 TypeScript மூலம், WebdriverIO interfaces-ஐ நீட்டிப்பது எளிது. உங்கள் தனிப்பயன் கட்டளைகளுக்கு இவ்வாறு வகைகளைச் சேர்க்கவும்:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## மூன்றாம் தரப்பு நூலகங்களை ஒருங்கிணைத்தல்
+## மூன்றாம் தரப்பு நூலகங்களை ஒருங்கிணைத்தல் {#integrate-3rd-party-libraries}
 
 promises-ஐ ஆதரிக்கும் வெளிப்புற நூலகங்களைப் (எ.கா., database அழைப்புகளைச் செய்ய) பயன்படுத்தினால், அவற்றை ஒருங்கிணைக்க ஒரு நல்ல அணுகுமுறை, குறிப்பிட்ட API முறைகளை ஒரு தனிப்பயன் கட்டளையால் wrap செய்வதாகும்.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **குறிப்பு:** உங்கள் தனிப்பயன் கட்டளையின் முடிவு, நீங்கள் திருப்பித் தரும் promise-இன் முடிவே ஆகும்.
 
-## கட்டளைகளை மேலெழுதுதல்
+## கட்டளைகளை மேலெழுதுதல் {#overwriting-commands}
 
 `overwriteCommand` மூலம் native கட்டளைகளையும் மேலெழுதலாம்.
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 ஒட்டுமொத்த அணுகுமுறை `addCommand`-ஐப் போன்றதே, ஒரே வேறுபாடு என்னவென்றால், கட்டளைச் செயல்பாட்டின் முதல் argument நீங்கள் மேலெழுதப் போகும் அசல் செயல்பாடு ஆகும். கீழே சில எடுத்துக்காட்டுகளைப் பார்க்கவும்.
 
-### Browser கட்டளைகளை மேலெழுதுதல்
+### Browser கட்டளைகளை மேலெழுதுதல் {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Element கட்டளைகளை மேலெழுதுதல்
+### Element கட்டளைகளை மேலெழுதுதல் {#overwriting-element-commands}
 
 element நிலையில் கட்டளைகளை மேலெழுதுவதும் கிட்டத்தட்ட இதே போன்றதுதான். `attachToElement`-ஐ `true` என அமைக்கவும்:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Browsing Context கட்டளைகளை மேலெழுதுதல்
+### Browsing Context கட்டளைகளை மேலெழுதுதல் {#overwriting-browsing-context-commands}
 
 ஒவ்வொரு tab, window மற்றும் frame-இன் உள்ளமைக்கப்பட்ட அல்லது தனிப்பயன் கட்டளையை மேலெழுத `attachToBrowsingContext`-ஐ `true` என அமைக்கவும். அசல் கட்டளை, அது அழைக்கப்பட்ட context-உடன் பிணைக்கப்பட்டிருக்கும்:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## மேலும் WebDriver கட்டளைகளைச் சேர்த்தல்
+## மேலும் WebDriver கட்டளைகளைச் சேர்த்தல் {#add-more-webdriver-commands}
 
 நீங்கள் WebDriver protocol-ஐப் பயன்படுத்தி, [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols)-இல் உள்ள எந்த protocol வரையறைகளிலும் வரையறுக்கப்படாத கூடுதல் கட்டளைகளை ஆதரிக்கும் ஒரு தளத்தில் சோதனைகளை இயக்கினால், அவற்றை `addCommand` interface மூலம் கைமுறையாகச் சேர்க்கலாம். `webdriver` package ஒரு command wrapper-ஐ வழங்குகிறது, இது இந்தப் புதிய endpoints-ஐ மற்ற கட்டளைகளைப் போலவே பதிவுசெய்ய அனுமதிக்கிறது, அதே அளவுருச் சரிபார்ப்புகளையும் பிழை கையாளுதலையும் வழங்குகிறது. இந்தப் புதிய endpoint-ஐப் பதிவுசெய்ய, command wrapper-ஐ import செய்து, அதைக் கொண்டு பின்வருமாறு ஒரு புதிய கட்டளையைப் பதிவுசெய்யவும்:
 

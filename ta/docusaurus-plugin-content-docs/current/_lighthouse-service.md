@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 **குறிப்பு:** இந்த சேவை தற்போது Google Chrome அல்லது Chromium இல் இயங்கும் சோதனைகளை மட்டுமே ஆதரிக்கிறது! பெரும்பாலான கிளவுட் விற்பனையாளர்கள் Chrome DevTools Protocol-க்கான அணுகலை வெளிப்படுத்தாததால், இந்த சேவை பொதுவாக உள்ளூரில் அல்லது [Selenium Grid](https://www.selenium.dev/documentation/grid/) v4 அல்லது அதற்கு மேற்பட்ட பதிப்பு மூலம் சோதனைகளை இயக்கும்போது மட்டுமே செயல்படுகிறது.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 மிக எளிதான வழி `@wdio/lighthouse-service` ஐ உங்கள் `package.json` இல் dev சார்பாக வைத்திருப்பது:
 
@@ -21,7 +21,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 `WebdriverIO` ஐ எவ்வாறு நிறுவுவது என்பது பற்றிய வழிமுறைகளை [இங்கே](https://webdriver.io/docs/gettingstarted) காணலாம்.
 
-## உள்ளமைவு
+## உள்ளமைவு {#configuration}
 
 சேவையைப் பயன்படுத்த, நீங்கள் உங்கள் `wdio.conf.js` இல் உங்கள் சேவைப் பட்டியலில் சேவையைச் சேர்க்க வேண்டும், அதாவது:
 
@@ -34,11 +34,11 @@ export const config = {
 };
 ```
 
-## பயன்பாடு
+## பயன்பாடு {#usage}
 
 `@wdio/lighthouse-service` மூலம் Google Lighthouse அணுகல் மற்றும் செயல்திறன் சோதனைகளை WebdriverIO மூலம் இயக்க முடியும்.
 
-### செயல்திறன் சோதனை
+### செயல்திறன் சோதனை {#performance-testing}
 
 Lighthouse சேவை ஒவ்வொரு பக்கம் ஏற்றப்படும்போது அல்லது கிளிக் மூலம் ஏற்படும் பக்க மாற்றத்திலிருந்து செயல்திறன் தரவைப் பிடிக்க அனுமதிக்கிறது. இதை இயக்க `browser.enablePerformanceAudits(<options>)` ஐ அழைக்கவும். தேவையான அனைத்து செயல்திறன் தரவையும் பிடித்த பிறகு, திரட்டல் அமைப்புகளை மீட்டமைக்க அதை முடக்கவும், எ.கா.:
 
@@ -79,7 +79,7 @@ describe('JSON.org page', () => {
 
 பின்வரும் கட்டளைகள் மற்றும் அவற்றின் முடிவுகள் கிடைக்கின்றன:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 பொதுவாகப் பயன்படுத்தப்படும் செயல்திறன் அளவீடுகளைப் பெறுகிறது, எ.கா.:
 
@@ -104,7 +104,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 பக்கம் ஏற்றுதல் பற்றிய சில பயனுள்ள கண்டறிதல்களைப் பெறுகிறது.
 
@@ -131,7 +131,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 அனைத்து முக்கிய தொகுப்பு பணிகள் மற்றும் அவற்றின் மொத்த காலத்தின் பிரிப்புடன் ஒரு பட்டியலைத் திருப்பியளிக்கிறது.
 
@@ -147,7 +147,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 [Lighthouse செயல்திறன் மதிப்பெண்ணை](https://developers.google.com/web/tools/lighthouse/scoring) திருப்பியளிக்கிறது, இது பின்வரும் அளவீடுகளின் எடையிடப்பட்ட சராசரி: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` அல்லது `cumulativeLayoutShift`.
 
@@ -158,7 +158,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 `url` கட்டளையை அழைப்பதால் அல்லது இணைப்பைக் கிளிக் செய்வதால் அல்லது பக்கம் ஏற்றத்தை ஏற்படுத்தும் எதையும் அழைப்பதால் ஏற்படும் அனைத்து பக்க ஏற்றங்களுக்கும் தானியங்கி செயல்திறன் தணிக்கைகளை இயக்குகிறது. சில திரட்டல் விருப்பங்களைத் தீர்மானிக்க நீங்கள் கட்டமைப்பு பொருளை அனுப்பலாம். இயல்புநிலை திரட்டல் சுயவிவரம் `Good 3G` நெட்வொர்க் 4x CPU திரட்டுதலுடன்.
 
@@ -173,7 +173,7 @@ await browser.enablePerformanceAudits({
 
 பின்வரும் நெட்வொர்க் திரட்டல் சுயவிவரங்கள் கிடைக்கின்றன: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` மற்றும் `online` (திரட்டல் இல்லை).
 
-### PWA சோதனை
+### PWA சோதனை {#pwa-testing}
 
 `checkPWA` கட்டளையுடன், உங்கள் வலை பயன்பாடு முற்போக்கான வலை பயன்பாடுகளைப் பொறுத்தவரை சமீபத்திய வலை தரநிலைகளுக்கு இணங்குகிறதா என்பதை நீங்கள் சரிபார்க்கலாம். இது சரிபார்க்கிறது:
 
@@ -193,7 +193,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### `startTracing(categories, samplingFrequency)` கட்டளை
+### `startTracing(categories, samplingFrequency)` கட்டளை {#starttracingcategories-samplingfrequency-command}
 
 உலாவியைத் தடமறியத் தொடங்குகிறது. நீங்கள் விருப்பமாக தனிப்பயன் தடமறிதல் வகைகளை ([இந்த பட்டியலுக்கு](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56) இயல்புநிலை) மற்றும் மாதிரி அதிர்வெண்ணை (இயல்புநிலை `10000`) அனுப்பலாம்.
 
@@ -201,7 +201,7 @@ expect(result.passed).toBe(true)
 await browser.startTracing()
 ```
 
-### `endTracing` கட்டளை
+### `endTracing` கட்டளை {#endtracing-command}
 
 உலாவியைத் தடமறிவதை நிறுத்துகிறது.
 
@@ -209,7 +209,7 @@ await browser.startTracing()
 await browser.endTracing()
 ```
 
-### `getTraceLogs` கட்டளை
+### `getTraceLogs` கட்டளை {#gettracelogs-command}
 
 தடமறிதல் காலத்திற்குள் பிடிக்கப்பட்ட தடப்பதிவுகளைத் திருப்பியளிக்கிறது. Chrome DevTools இடைமுகம் மூலம் டிரேஸை ஆய்வு செய்ய கோப்பு முறைமையில் டிரேஸ் பதிவுகளை சேமிக்க இந்த கட்டளையைப் பயன்படுத்தலாம்.
 
@@ -223,7 +223,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### `getPageWeight` கட்டளை
+### `getPageWeight` கட்டளை {#getpageweight-command}
 
 கடைசி பக்கம் ஏற்றப்பட்டதின் பக்க எடை தகவலை திருப்பி அளிக்கிறது.
 

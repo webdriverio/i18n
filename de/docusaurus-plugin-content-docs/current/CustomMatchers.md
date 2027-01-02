@@ -18,7 +18,7 @@ Rufen Sie beim Jasmine-Framework `expect.extend` in einer Spec-Datei oder im `be
 
 :::
 
-## Benutzerdefinierte Browser-Matcher
+## Benutzerdefinierte Browser-Matcher {#custom-browser-matchers}
 
 Um einen benutzerdefinierten Browser-Matcher zu registrieren, rufen Sie `extend` auf dem `expect`-Objekt entweder direkt in Ihrer Spec-Datei oder z. B. als Teil des `before`-Hooks in Ihrer `wdio.conf.js` auf:
 
@@ -32,7 +32,7 @@ Wie im Beispiel gezeigt, nimmt die Matcher-Funktion das erwartete Objekt, z. B. 
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## Benutzerdefinierte Element-Matcher
+## Benutzerdefinierte Element-Matcher {#custom-element-matchers}
 
 Ähnlich wie bei benutzerdefinierten Browser-Matchern unterscheiden sich Element-Matcher nicht. Hier ist ein Beispiel, wie man einen benutzerdefinierten Matcher erstellt, um das aria-label eines Elements zu prüfen:
 
@@ -46,7 +46,7 @@ Dadurch können Sie die Assertion wie folgt aufrufen:
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## TypeScript-Unterstützung
+## TypeScript-Unterstützung {#typescript-support}
 
 Wenn Sie TypeScript verwenden, ist ein weiterer Schritt erforderlich, um die Typsicherheit Ihrer benutzerdefinierten Matcher zu gewährleisten. Indem Sie das `Matcher`-Interface um Ihre benutzerdefinierten Matcher erweitern, verschwinden alle Typprobleme:
 

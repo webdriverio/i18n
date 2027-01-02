@@ -12,7 +12,7 @@ description: "Επιλέξτε επιλογείς για τον εντοπισμ
 
 :::
 
-## Επιλογείς Web
+## Επιλογείς Web {#web-selectors}
 
 Για την αυτοματοποίηση προγράμματος περιήγησης, ο διακομιστής MCP υποστηρίζει όλους τους τυπικούς επιλογείς του WebdriverIO. Οι πιο συχνά χρησιμοποιούμενοι περιλαμβάνουν:
 
@@ -26,11 +26,11 @@ description: "Επιλέξτε επιλογείς για τον εντοπισμ
 
 Για αναλυτικά παραδείγματα και βέλτιστες πρακτικές, δείτε την τεκμηρίωση [Επιλογείς](/docs/selectors).
 
-## Επιλογείς Κινητών
+## Επιλογείς Κινητών {#mobile-selectors}
 
 Οι επιλογείς κινητών λειτουργούν τόσο σε πλατφόρμες iOS όσο και Android μέσω του Appium.
 
-### Accessibility ID (Συνιστάται)
+### Accessibility ID (Συνιστάται) {#accessibility-id-recommended}
 
 Τα Accessibility IDs είναι ο **πιο αξιόπιστος επιλογέας για πολλαπλές πλατφόρμες**. Λειτουργούν τόσο σε iOS όσο και σε Android και παραμένουν σταθερά μεταξύ ενημερώσεων της εφαρμογής.
 
@@ -52,9 +52,9 @@ description: "Επιλέξτε επιλογείς για τον εντοπισμ
 - Βελτιωμένη προσβασιμότητα της εφαρμογής σας
 :::
 
-### Επιλογείς Android
+### Επιλογείς Android {#android-selectors}
 
-#### UiAutomator
+#### UiAutomator {#uiautomator}
 
 Οι επιλογείς UiAutomator είναι ισχυροί και γρήγοροι για το Android.
 
@@ -81,7 +81,7 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### Resource ID
+#### Resource ID {#resource-id}
 
 Τα Resource IDs παρέχουν σταθερή αναγνώριση στοιχείων στο Android.
 
@@ -93,7 +93,7 @@ id=com.example.app:id/login_button
 id=login_button
 ```
 
-#### XPath (Android)
+#### XPath (Android) {#xpath-android}
 
 Το XPath λειτουργεί στο Android, αλλά είναι πιο αργό από το UiAutomator.
 
@@ -111,9 +111,9 @@ id=login_button
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
-### Επιλογείς iOS
+### Επιλογείς iOS {#ios-selectors}
 
-#### Predicate String
+#### Predicate String {#predicate-string}
 
 Τα iOS Predicate Strings είναι γρήγορα και ισχυρά για την αυτοματοποίηση στο iOS.
 
@@ -157,7 +157,7 @@ id=login_button
 | `AND`        | Λογικό AND                    |
 | `OR`         | Λογικό OR                     |
 
-#### Class Chain
+#### Class Chain {#class-chain}
 
 Τα iOS Class Chains παρέχουν ιεραρχικό εντοπισμό στοιχείων με καλή απόδοση.
 
@@ -181,7 +181,7 @@ id=login_button
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
-#### XPath (iOS)
+#### XPath (iOS) {#xpath-ios}
 
 Το XPath λειτουργεί στο iOS, αλλά είναι πιο αργό από τα predicate strings.
 
@@ -199,18 +199,18 @@ id=login_button
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## Στρατηγική Επιλογέων για Πολλαπλές Πλατφόρμες
+## Στρατηγική Επιλογέων για Πολλαπλές Πλατφόρμες {#cross-platform-selector-strategy}
 
 Όταν γράφετε δοκιμές που πρέπει να λειτουργούν τόσο σε iOS όσο και σε Android, χρησιμοποιήστε την εξής σειρά προτεραιότητας:
 
-### 1. Accessibility ID (Βέλτιστο)
+### 1. Accessibility ID (Βέλτιστο) {#1-accessibility-id-best}
 
 ```text
 # Works on both platforms
 ~loginButton
 ```
 
-### 2. Επιλογείς Ειδικοί για Πλατφόρμα με Λογική Συνθηκών
+### 2. Επιλογείς Ειδικοί για Πλατφόρμα με Λογική Συνθηκών {#2-platform-specific-with-conditional-logic}
 
 Όταν τα accessibility IDs δεν είναι διαθέσιμα, χρησιμοποιήστε επιλογείς ειδικούς για κάθε πλατφόρμα:
 
@@ -224,7 +224,7 @@ android=new UiSelector().text("Login")
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (Έσχατη Λύση)
+### 3. XPath (Έσχατη Λύση) {#3-xpath-last-resort}
 
 Το XPath λειτουργεί και στις δύο πλατφόρμες, αλλά με διαφορετικούς τύπους στοιχείων:
 
@@ -238,9 +238,9 @@ android=new UiSelector().text("Login")
 //XCUIElementTypeButton[@label='Login']
 ```
 
-## Αναφορά Τύπων Στοιχείων
+## Αναφορά Τύπων Στοιχείων {#element-types-reference}
 
-### Τύποι Στοιχείων Android
+### Τύποι Στοιχείων Android {#android-element-types}
 
 | Τύπος                         | Περιγραφή              |
 | ----------------------------- | ---------------------- |
@@ -257,7 +257,7 @@ android=new UiSelector().text("Login")
 | `android.widget.RecyclerView` | Recycler view          |
 | `android.widget.ScrollView`   | Κοντέινερ κύλισης      |
 
-### Τύποι Στοιχείων iOS
+### Τύποι Στοιχείων iOS {#ios-element-types}
 
 | Τύπος                            | Περιγραφή                |
 | -------------------------------- | ------------------------ |
@@ -274,9 +274,9 @@ android=new UiSelector().text("Login")
 | `XCUIElementTypeCollectionView`  | Προβολή συλλογής         |
 | `XCUIElementTypeScrollView`      | Προβολή κύλισης          |
 
-## Βέλτιστες Πρακτικές
+## Βέλτιστες Πρακτικές {#best-practices}
 
-### Να κάνετε
+### Να κάνετε {#do}
 
 - **Χρησιμοποιείτε accessibility IDs** για σταθερούς επιλογείς που λειτουργούν σε πολλαπλές πλατφόρμες
 - **Προσθέτετε χαρακτηριστικά data-testid** στα στοιχεία web για δοκιμές
@@ -284,14 +284,14 @@ android=new UiSelector().text("Login")
 - **Προτιμάτε τα predicate strings** αντί για XPath στο iOS
 - **Διατηρείτε τους επιλογείς απλούς** και συγκεκριμένους
 
-### Να μην κάνετε
+### Να μην κάνετε {#dont}
 
 - **Αποφεύγετε μακριές εκφράσεις XPath** - είναι αργές και εύθραυστες
 - **Μην βασίζεστε σε δείκτες θέσης** για δυναμικές λίστες
 - **Αποφεύγετε επιλογείς βασισμένους σε κείμενο** για εφαρμογές με τοπικοποίηση
 - **Μην χρησιμοποιείτε απόλυτο XPath** (που ξεκινά από τη ρίζα)
 
-### Παραδείγματα Καλών και Κακών Επιλογέων
+### Παραδείγματα Καλών και Κακών Επιλογέων {#examples-of-good-vs-bad-selectors}
 
 ```text
 # Good - Stable accessibility ID
@@ -313,23 +313,23 @@ android=new UiSelector().resourceId("com.app:id/submit")
 android=new UiSelector().text("Submit")
 ```
 
-## Αποσφαλμάτωση Επιλογέων
+## Αποσφαλμάτωση Επιλογέων {#debugging-selectors}
 
-### Web (Chrome DevTools)
+### Web (Chrome DevTools) {#web-chrome-devtools}
 
 1. Ανοίξτε τα Chrome DevTools (F12)
 2. Χρησιμοποιήστε τον πίνακα Elements για να επιθεωρήσετε στοιχεία
 3. Κάντε δεξί κλικ σε ένα στοιχείο → Copy → Copy selector
 4. Δοκιμάστε επιλογείς στην Console: `document.querySelector('your-selector')`
 
-### Κινητά (Appium Inspector)
+### Κινητά (Appium Inspector) {#mobile-appium-inspector}
 
 1. Εκκινήστε το Appium Inspector
 2. Συνδεθείτε στη συνεδρία που εκτελείται
 3. Κάντε κλικ σε στοιχεία για να δείτε όλα τα διαθέσιμα χαρακτηριστικά
 4. Χρησιμοποιήστε τη λειτουργία "Search for element" για να δοκιμάσετε επιλογείς
 
-### Χρήση του `get_elements`
+### Χρήση του `get_elements` {#using-get_elements}
 
 Σε συνεδρίες iOS, Android και Electron, το εργαλείο `get_elements` επιστρέφει πολλαπλές στρατηγικές επιλογέων για κάθε στοιχείο:
 
@@ -339,7 +339,7 @@ Ask: "Get all visible elements on the screen"
 
 Αυτό επιστρέφει στοιχεία με προ-δημιουργημένους επιλογείς που μπορείτε να χρησιμοποιήσετε απευθείας.
 
-#### Προχωρημένες Επιλογές
+#### Προχωρημένες Επιλογές {#advanced-options}
 
 Για περισσότερο έλεγχο στην ανακάλυψη στοιχείων:
 
@@ -356,7 +356,7 @@ Get visible elements with includeContainers enabled
 
 Η απόκριση είναι σελιδοποιημένη: ένα αντικείμενο με τα πεδία `total`, `showing`, `hasMore` και `elements`, κωδικοποιημένο σε TOON αντί για JSON.
 
-### Χρήση του `snapshot` (Πρόγραμμα Περιήγησης)
+### Χρήση του `snapshot` (Πρόγραμμα Περιήγησης) {#using-snapshot-browser}
 
 Στα προγράμματα περιήγησης, το `get_elements` δεν εμφανίζεται στη λίστα, οπότε χρησιμοποιήστε το `snapshot`. Επιστρέφει τη σελίδα ως δέντρο προσβασιμότητας με refs, όπως `button "Save" [ref=e3]`. Περάστε ένα ref στο `click_element`, `set_value` ή `select_option`, ή πολλά refs στο `perform_actions`.
 
@@ -371,7 +371,7 @@ Take a snapshot with find "Save"
 Take a snapshot with full enabled
 ```
 
-### Χρήση του `get_accessibility_tree` (Συνεδρίες Electron)
+### Χρήση του `get_accessibility_tree` (Συνεδρίες Electron) {#using-get_accessibility_tree-electron-sessions}
 
 Το `get_accessibility_tree` εμφανίζεται μόνο για συνεδρίες Electron. Φιλτράρει κατά ρόλο ARIA και υποστηρίζει σελιδοποίηση:
 

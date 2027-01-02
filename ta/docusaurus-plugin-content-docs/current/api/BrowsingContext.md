@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## ஒரு browsing context-ஐப் பெறுதல்
+## ஒரு browsing context-ஐப் பெறுதல் {#get-a-browsing-context}
 
 | அழைப்பு | திருப்பி அளிப்பது |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## WebDriver BiDi மற்றும் Classic sessions
+## WebDriver BiDi மற்றும் Classic sessions {#webdriver-bidi-and-classic-sessions}
 
 Browsing context-களுக்கு WebDriver BiDi session தேவை; v10 முதல் Chrome, Edge மற்றும் Firefox-க்கு இதுவே இயல்புநிலை. WebDriver Classic session-இல், எ.கா. Appium அல்லது Safari உடன், session-இன் தற்போதைய context மட்டுமே உள்ளது. அங்கு:
 
@@ -48,7 +48,7 @@ Browsing context-களுக்கு WebDriver BiDi session தேவை; v10 
 
 ஒரே code இரண்டு வகை session-களிலும் இயங்கும்போது `browser.isBidi`-ஐச் சரிபாருங்கள்.
 
-## Properties
+## Properties {#properties}
 
 | பெயர் | வகை | விவரங்கள் |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ Browsing context-களுக்கு WebDriver BiDi session தேவை; v10 
 | `isBidi` | `Boolean` | session WebDriver BiDi-ஐப் பயன்படுத்துகிறதா என்பது. |
 | `isMobile` | `Boolean` | session ஒரு mobile சாதனத்தை automate செய்கிறதா என்பது. |
 
-## Methods
+## Methods {#methods}
 
-### ஒரு browsing context-இன் கட்டளைகள்
+### ஒரு browsing context-இன் கட்டளைகள் {#commands-of-a-browsing-context}
 
 இந்தக் கட்டளைகள் அவை அழைக்கப்படும் context-இல் செயல்படுகின்றன. ஒவ்வொன்றுக்கும் தனி reference பக்கம் உள்ளது.
 
@@ -81,7 +81,7 @@ Browsing context-களுக்கு WebDriver BiDi session தேவை; v10 
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | இந்த context-இல் காட்டப்படும் document-இன் title அல்லது URL-ஐப் படியுங்கள். |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | இந்த context-இல் திறந்திருக்கும் user prompt-க்குப் பதிலளியுங்கள் அல்லது அதைப் படியுங்கள். |
 
-### ஒரு context-இல் இயங்கும் browser கட்டளைகள்
+### ஒரு context-இல் இயங்கும் browser கட்டளைகள் {#browser-commands-that-run-in-a-context}
 
 இவை அதே பெயருடைய [browser கட்டளைகள்](/docs/api/browser), session-இன் முதல் context-க்குப் பதிலாக இந்த context-க்குப் பயன்படுத்தப்படுகின்றன. அவை அதே arguments-ஐ ஏற்கின்றன.
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 ஒரு tab-இன் mock response-க்காகக் காத்திருக்கலாம், எடுத்துக்காட்டாக `statusCode` filter உடன். Chrome-இல், response அந்த filter-உடன் பொருந்தாதபோது session முழுவதற்குமான mock பதிலளிக்கிறது. Firefox-இல், response-க்காகக் காத்திருக்கும் mock, request புறப்பட்ட பிறகு body-ஐ அனுப்ப முடியாது. அது முன்கூட்டியே பதிலளிக்கும் session முழுவதற்குமான mock-க்கு வழிவிடுகிறது, மேலும் WebdriverIO அந்த mock-க்கு ஒரு எச்சரிக்கையைப் பதிவு செய்கிறது. [ஒரு request-க்கு எந்த mock பதிலளிக்கிறது](/docs/api/mock#which-mock-answers-a-request) என்பதைப் பாருங்கள்.
 
-### Top-level மட்டும்
+### Top-level மட்டும் {#top-level-only}
 
 ஒரு frame தனது tab-இன் history, viewport, network மற்றும் emulation-ஐப் பகிர்ந்துகொள்கிறது, எனவே இந்தக் கட்டளைகள் ஒரு frame-இல் `` `<command>` is only available on a top-level browsing context `` என்ற பிழையுடன் reject செய்கின்றன. அவற்றை tab-இல் அழையுங்கள்: `parent` `undefined` ஆகும் வரை `frame.parent`, அல்லது நீங்கள் `frame()`-ஐ அழைத்த context.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### ஒரு browsing context-இல் கிடைக்காதவை
+### ஒரு browsing context-இல் கிடைக்காதவை {#not-available-on-a-browsing-context}
 
 `deleteSession`, `newWindow` அல்லது `browsingContexts` போன்ற session கட்டளைகள் [browser ஆப்ஜெக்டில்](/docs/api/browser) மட்டுமே உள்ளன. Custom கட்டளைகளும் அப்படியே: [`addCommand`](/docs/customcommands) மற்றும் `overwriteCommand` ஒரு context-இல் reject செய்கின்றன, அவற்றை `browser`-இல் பதிவு செய்யுங்கள்.
 
-### Events
+### Events {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` மற்றும் `removeAllListeners` browser-இல் listeners-ஐப் பதிவு செய்கின்றன, எனவே events முழு session-உடையவை. எடுத்துக்காட்டாக, எந்த tab அல்லது frame-இல் உள்ள prompt-க்கும் ஒரு [`dialog`](/docs/api/dialog) event நிகழ்கிறது.
 
-## ஒரு browsing context-இன் Elements
+## ஒரு browsing context-இன் Elements {#elements-of-a-browsing-context}
 
 ஒரு context மூலம் நீங்கள் பெறும் element அந்த context-க்கு உரியது. `click`, `setValue` அல்லது `getText` போன்ற element கட்டளைகள் அந்த context-இன் document-இல் இயங்குகின்றன, அது background tab அல்லது frame ஆக இருந்தாலும் கூட. அவை drivers செய்வதைப் போலவே WebDriver spec-ஐப் பின்பற்றுகின்றன, எனவே முன்னால் உள்ள பக்கத்தின் element-க்குக் கிடைக்கும் அதே முடிவுகளையும் அதே பிழைகளையும் (எ.கா. `element click intercepted`) திருப்பி அளிக்கின்றன. session-இன் முதல் context அல்லாத வேறொரு context-இன் element-க்கு `getComputedRole` மற்றும் `getComputedLabel` reject செய்கின்றன.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // வெளியீடு: "BOTTOM"
 ```
 
-## சிக்கல் தீர்வு
+## சிக்கல் தீர்வு {#troubleshooting}
 
 | பிழை | காரணம் மற்றும் தீர்வு |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // வெளியீடு: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | custom கட்டளைகளை `browser`-இல் பதிவு செய்யுங்கள். |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | frame-ஐக் கொண்டிருந்த பக்கம் navigate செய்யப்பட்டது. புதிய பக்கத்தில் `frame()` மூலம் frame-ஐ மீண்டும் பெறுங்கள். |
 
-## தொடர்புடையவை
+## தொடர்புடையவை {#related}
 
 - [Browser ஆப்ஜெக்ட்](/docs/api/browser)
 - [v10-க்கு மாறுதல்: `switchToFrame`](/docs/v10-migration#switchtoframe)

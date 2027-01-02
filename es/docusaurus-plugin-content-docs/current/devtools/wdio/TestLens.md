@@ -14,7 +14,7 @@ TestLens ofrece una navegación de código inteligente entre la interfaz de DevT
 
 Esta conexión fluida entre la interfaz y el código acelera la depuración, ya que elimina la búsqueda manual de código al investigar fallos en las pruebas.
 
-## Demo
+## Demo {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

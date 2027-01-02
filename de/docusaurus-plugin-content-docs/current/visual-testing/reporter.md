@@ -40,11 +40,11 @@ Dadurch wird sichergestellt, dass die notwendigen Dateien verfügbar sind, um Be
 
 # Verwendung
 
-## Erstellen des visuellen Berichts
+## Erstellen des visuellen Berichts {#building-the-visual-report}
 
 Sobald Sie Ihre visuellen Tests ausgeführt haben und diese die `output.json`-Datei generiert haben, können Sie den visuellen Bericht entweder über die CLI oder über interaktive Eingabeaufforderungen erstellen.
 
-### CLI-Verwendung
+### CLI-Verwendung {#cli-usage}
 
 Sie können den CLI-Befehl verwenden, um den Bericht zu generieren, indem Sie Folgendes ausführen:
 
@@ -52,16 +52,16 @@ Sie können den CLI-Befehl verwenden, um den Bericht zu generieren, indem Sie Fo
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Erforderliche Optionen:
+#### Erforderliche Optionen: {#required-options}
 
 -   `--jsonOutput`: Der relative Pfad zur `output.json`-Datei, die vom Visual Testing Service generiert wurde. Dieser Pfad ist relativ zu dem Verzeichnis, aus dem Sie den Befehl ausführen.
 -   `--reportFolder`: Das relative Verzeichnis, in dem der generierte Bericht gespeichert wird. Dieser Pfad ist ebenfalls relativ zu dem Verzeichnis, aus dem Sie den Befehl ausführen.
 
-#### Optionale Optionen:
+#### Optionale Optionen: {#optional-options}
 
 -   `--logLevel`: Setzen Sie diesen Wert auf `debug`, um detaillierte Protokolle zu erhalten, was besonders bei der Fehlerbehebung nützlich ist.
 
-#### Beispiel
+#### Beispiel {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ Dadurch wird der Bericht im angegebenen Ordner generiert und eine Rückmeldung i
 ✔ Successfully generated the report assets.
 ```
 
-#### Anzeigen des Berichts
+#### Anzeigen des Berichts {#viewing-the-report}
 
 :::warning
 Das direkte Öffnen von `path/to/report/index.html` in einem Browser, **ohne es über einen lokalen Server bereitzustellen**, wird **NICHT** funktionieren.
@@ -100,7 +100,7 @@ Dies erzeugt Protokolle ähnlich dem folgenden Beispiel. Beachten Sie, dass die 
 
 Sie können den Bericht nun anzeigen, indem Sie die angegebene URL in Ihrem Browser öffnen.
 
-### Verwendung interaktiver Eingabeaufforderungen
+### Verwendung interaktiver Eingabeaufforderungen {#using-interactive-prompts}
 
 Alternativ können Sie den folgenden Befehl ausführen und die Eingabeaufforderungen beantworten, um den Bericht zu generieren:
 
@@ -114,7 +114,7 @@ Die Eingabeaufforderungen führen Sie durch die Angabe der erforderlichen Pfade 
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Anzeigen des Berichts
+#### Anzeigen des Berichts {#viewing-the-report-1}
 
 :::warning
 Das direkte Öffnen von `path/to/report/index.html` in einem Browser, **ohne es über einen lokalen Server bereitzustellen**, wird **NICHT** funktionieren.

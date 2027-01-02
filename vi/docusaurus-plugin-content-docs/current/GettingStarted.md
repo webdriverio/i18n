@@ -14,7 +14,7 @@ Thiết lập WebdriverIO trong một dự án hiện có hoặc dự án mới 
 Hãy trỏ nó tới [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) hoặc kết nối với máy chủ MCP của tài liệu tại `https://webdriver.io/mcp`. Xem [WebdriverIO cho Coding Agent](/docs/ai-agents).
 :::
 
-## Khởi tạo thiết lập WebdriverIO
+## Khởi tạo thiết lập WebdriverIO {#initiate-a-webdriverio-setup}
 
 [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) bổ sung một thiết lập WebdriverIO hoàn chỉnh vào dự án hiện có hoặc dự án mới. Trong thư mục gốc của một dự án hiện có, hãy chạy:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Trả lời trình hướng dẫn bằng cờ
+### Trả lời trình hướng dẫn bằng cờ {#answer-the-wizard-with-flags}
 
 Mỗi câu hỏi trong trình hướng dẫn đều có một cờ dòng lệnh tương ứng. Một cờ sẽ trả lời câu hỏi của nó và trình hướng dẫn chỉ hỏi những câu còn lại. Khi kết hợp với `--yes`, trình hướng dẫn sẽ dùng giá trị mặc định cho các câu còn lại và không bao giờ hỏi, đây chính là điều mà một coding agent hoặc một CI job cần:
 
@@ -189,7 +189,7 @@ Trình hướng dẫn kiểm tra từng cờ dựa trên thiết lập của b�
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## Cài đặt CLI thủ công
+## Cài đặt CLI thủ công {#install-cli-manually}
 
 Bạn cũng có thể thêm gói CLI vào dự án của mình theo cách thủ công bằng:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Chạy kiểm thử
+## Chạy kiểm thử {#run-test}
 
 Bạn có thể khởi chạy bộ kiểm thử của mình bằng lệnh `run` và trỏ tới tệp cấu hình WebdriverIO mà bạn vừa tạo:
 
@@ -229,7 +229,7 @@ hoặc định nghĩa các suite trong tệp cấu hình và chỉ chạy các t
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## Chạy trong một script
+## Chạy trong một script {#run-in-a-script}
 
 Nếu bạn muốn sử dụng WebdriverIO như một công cụ tự động hóa ở [Chế độ Standalone](/docs/setuptypes#standalone-mode) trong một script Node.JS, bạn cũng có thể cài đặt trực tiếp WebdriverIO và sử dụng nó như một gói, ví dụ để chụp ảnh màn hình một trang web:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Lưu ý:__ tất cả các lệnh WebdriverIO đều là bất đồng bộ và cần được xử lý đúng cách bằng [`async/await`](https://javascript.info/async-await).
 
-## Ghi lại kiểm thử
+## Ghi lại kiểm thử {#record-tests}
 
 WebdriverIO cung cấp các công cụ giúp bạn bắt đầu bằng cách ghi lại các thao tác kiểm thử trên màn hình và tự động tạo các script kiểm thử WebdriverIO. Xem [Ghi lại kiểm thử với Chrome DevTools Recorder](/docs/record) để biết thêm thông tin.
 
-## Yêu cầu hệ thống
+## Yêu cầu hệ thống {#system-requirements}
 
 Bạn cần cài đặt [Node.js](http://nodejs.org).
 
@@ -252,7 +252,7 @@ Bạn cần cài đặt [Node.js](http://nodejs.org).
 
 Nếu Node hiện chưa được cài đặt trên hệ thống của bạn, chúng tôi khuyên bạn nên sử dụng một công cụ như [NVM](https://github.com/creationix/nvm) hoặc [Volta](https://volta.sh/) để hỗ trợ quản lý nhiều phiên bản Node.js đang hoạt động. NVM là một lựa chọn phổ biến, trong khi Volta cũng là một lựa chọn thay thế tốt.
 
-## Xem phần giới thiệu
+## Xem phần giới thiệu {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ Nếu Node hiện chưa được cài đặt trên hệ thống của bạn, ch�
 
 Thêm nhiều video khác trên [kênh YouTube chính thức](https://youtube.com/@webdriverio).
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - Chọn nền tảng của bạn: [Trình duyệt web](/docs/platforms/web), [Ứng dụng di động](/docs/platforms/mobile), [Ứng dụng máy tính để bàn](/docs/platforms/desktop) hoặc [Tiện ích mở rộng & Trình soạn thảo](/docs/platforms/apps-and-extensions)
 - Tìm hiểu cách [chọn phần tử](/docs/selectors) và viết [assertion](/docs/assertion)

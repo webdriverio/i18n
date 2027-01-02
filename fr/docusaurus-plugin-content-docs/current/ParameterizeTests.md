@@ -35,7 +35,7 @@ describe('page components', () => {
 })
 ```
 
-## Transmettre des variables d'environnement
+## Transmettre des variables d'environnement {#passing-environment-variables}
 
 Vous pouvez utiliser des variables d'environnement pour configurer les tests depuis la ligne de commande.
 
@@ -133,7 +133,7 @@ npx wdio run wdio.conf.js
 </TabItem>
 </Tabs>
 
-## Fichiers `.env`
+## Fichiers `.env` {#env-files}
 
 Pour faciliter la gestion des variables d'environnement, envisagez d'utiliser quelque chose comme les fichiers `.env`. WebdriverIO charge automatiquement les fichiers `.env` dans votre environnement. Au lieu de définir la variable d'environnement dans l'appel de la commande, vous pouvez définir le fichier `.env` suivant :
 
@@ -150,7 +150,7 @@ Exécutez les tests comme d'habitude, vos variables d'environnement devraient ê
 npx wdio run wdio.conf.js
 ```
 
-## Créer des tests à partir d'un fichier CSV
+## Créer des tests à partir d'un fichier CSV {#create-tests-via-a-csv-file}
 
 Le test-runner de WebdriverIO s'exécute dans Node.js, ce qui signifie que vous pouvez lire directement des fichiers depuis le système de fichiers et les analyser avec votre bibliothèque CSV préférée.
 

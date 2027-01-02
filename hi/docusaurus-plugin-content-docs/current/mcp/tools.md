@@ -36,7 +36,7 @@ WebdriverIO MCP सर्वर कार्य के अनुसार व्
 
 **सब कुछ शुरुआत में।** कुछ क्लाइंट टूल सूची परिवर्तन सूचनाओं को अनदेखा करते हैं। उनके लिए, सर्वर एनवायरनमेंट में `WDIO_MCP_TOOLS=all` सेट करें। तब हर टूल शुरुआत से सूचीबद्ध होता है, और ऊपर दिए गए प्लेटफ़ॉर्म और ग्रुप नियम अब कुछ भी नहीं छिपाते। इस मोड में `enable_tools` बिल्कुल भी रजिस्टर नहीं होता, इसलिए सर्वर 42 के बजाय 41 टूल्स उपलब्ध कराता है। किसी ऐसे टूल को कॉल करने पर जो सक्रिय सेशन पर लागू नहीं होता, फिर भी त्रुटि लौटती है।
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 एक या अधिक ग्रुप्स के टूल्स को सूची में जोड़ता है। सक्षम किए गए ग्रुप्स सर्वर प्रोसेस के शेष समय तक सक्षम रहते हैं, और जो क्लाइंट टूल सूची परिवर्तनों का पालन करते हैं, उनमें टूल्स तुरंत दिखाई देते हैं। केवल-पढ़ने योग्य और सेशन-रहित।
 
@@ -51,9 +51,9 @@ WebdriverIO MCP सर्वर कार्य के अनुसार व्
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## सेशन प्रबंधन
+## सेशन प्रबंधन {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 ब्राउज़र, Electron ऐप या मोबाइल ऐप सेशन शुरू करता है। डिफ़ॉल्ट रूप से यह पहले सक्रिय सेशन को बंद करता है। `onExisting: "keep"` के साथ नया सेशन पहले से लाइव सेशनों के साथ-साथ चलता है, और आप `session` आर्गुमेंट के माध्यम से `name` द्वारा उसे लक्षित करते हैं। ब्राउज़र डिफ़ॉल्ट रूप से 1280×800 पर headless चलते हैं; तुरंत कोई पेज खोलने के लिए `navigationUrl` पास करें।
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 नया सेशन बनाए बिना, ID द्वारा किसी मौजूदा रिमोट WebDriver या Appium सेशन से जुड़ता है। जब तक आप `onExisting: "keep"` पास नहीं करते, यह सक्रिय सेशन को बंद कर देता है। केवल `name` दिए जाने पर, `sessionId` के बिना, यह उस नाम के तहत पहले से लाइव सेशन को खोजता है। नाम इस सर्वर प्रोसेस तक सीमित होते हैं। बाहरी रूप से प्रबंधित सेशन बंद होने पर डिफ़ॉल्ट रूप से समाप्त होने के बजाय अलग (detach) हो जाता है। सेशन-रहित और `enable_tools({ groups: ["attach"] })` तक छिपा रहता है। Electron सेशनों से नहीं जुड़ा जा सकता।
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 वर्तमान सेशन को बंद करता है या उससे अलग हो जाता है।
 
@@ -180,7 +180,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 रिमोट डिबगिंग सक्षम के साथ एक Chrome इंस्टेंस तैयार करता है ताकि `start_session({ attach: true })` कनेक्ट हो सके। सेशन-रहित और `enable_tools({ groups: ["attach"] })` तक छिपा रहता है। दो मोड:
 
@@ -195,9 +195,9 @@ attach_session({ name: "device" })
 
 इस टूल के सफल होने के बाद, `start_session({ platform: "browser", browser: "chrome", attach: true })` कॉल करें।
 
-## नेविगेशन और टैब्स
+## नेविगेशन और टैब्स {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 वर्तमान टैब में एक URL लोड करता है और पेज लोड इवेंट की प्रतीक्षा करता है। पेज स्थिति (DOM, JS रनटाइम) रीसेट करता है। **केवल ब्राउज़र।**
 
@@ -207,7 +207,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 सभी ब्राउज़र टैब्स को हैंडल, शीर्षक, URL और कौन-सा सक्रिय है, के साथ सूचीबद्ध करता है। लक्ष्य हैंडल खोजने के लिए `switch_tab` से पहले उपयोग करें। **केवल ब्राउज़र।**
 
@@ -215,7 +215,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 विंडो हैंडल या 0-आधारित इंडेक्स द्वारा किसी ब्राउज़र टैब पर फ़ोकस करता है। आगामी सभी टूल कॉल नए सक्रिय टैब पर काम करती हैं। **केवल ब्राउज़र।**
 
@@ -228,7 +228,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 CSS/XPath सेलेक्टर द्वारा WebDriver फ़्रेम संदर्भ को किसी iframe में स्विच करता है, या सेलेक्टर छोड़े जाने पर टॉप-लेवल पर वापस ले जाता है। परिवर्तन बने रहते हैं; आगामी सभी `click_element`, `set_value`, `get_elements` कॉल तब तक स्विच किए गए फ़्रेम के भीतर काम करती हैं जब तक आप वापस स्विच नहीं करते। iframe के लिए 5s तक प्रतीक्षा करता है। **केवल ब्राउज़र।**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## एलिमेंट इंटरैक्शन
+## एलिमेंट इंटरैक्शन {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 किसी एलिमेंट पर क्लिक करता है। वेब पेजों पर परिणाम बताता है कि क्या बदला: refs के साथ नए एलिमेंट्स, या नया पेज। ऐप्स में ऐसा नहीं होता, इसलिए नई स्क्रीन देखने के लिए स्नैपशॉट लें। लगातार कई चरण एक ही `perform_actions` कॉल में होने चाहिए।
 
@@ -259,7 +259,7 @@ switch_frame()
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 किसी input या textarea का टेक्स्ट बदलता है। वेब पेजों पर परिणाम बताता है कि क्या बदला। ऐप्स में ऐसा नहीं होता, इसलिए नई स्क्रीन देखने के लिए स्नैपशॉट लें। कई फ़ील्ड भरने के लिए, या भरने के बाद क्लिक करने के लिए, एक ही `perform_actions` कॉल का उपयोग करें।
 
@@ -270,7 +270,7 @@ switch_frame()
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 किसी `<select>` के विकल्प को उसके टेक्स्ट द्वारा चुनता है। परिणाम बताता है कि पेज पर क्या बदला। **केवल ब्राउज़र।**
 
@@ -281,7 +281,7 @@ switch_frame()
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 फ़ोकस किए गए एलिमेंट में कोई कुंजी या संयोजन दबाता है, जैसे `Enter`, `Tab`, `Escape` या `Control+a`। परिणाम बताता है कि पेज पर क्या बदला। **केवल ब्राउज़र।**
 
@@ -292,7 +292,7 @@ switch_frame()
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 पेज या ऐप स्क्रीन पर एक ही कॉल में कई क्रियाएँ चलाता है, जैसे कोई फ़ॉर्म भरना और फिर उसे सबमिट करना। वेब पेजों पर यह लौटाता है कि प्रत्येक चरण ने क्या बदला। प्रति चरण एक टूल कॉल भेजने के बजाय किसी अनुक्रम के हर चरण को एक ही कॉल में रखें।
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 पेज को कुछ पिक्सेल तक स्क्रॉल करता है। **केवल ब्राउज़र।** मोबाइल के लिए `swipe` का उपयोग करें।
 
@@ -327,9 +327,9 @@ perform_actions({ actions: [
 | `direction` | `"up" \| "down"` | ✓        | —       | स्क्रॉल दिशा |
 | `pixels`    | number           | —        | `500`   | स्क्रॉल करने वाले पिक्सेल |
 
-## एलिमेंट विश्लेषण
+## एलिमेंट विश्लेषण {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 पेज या ऐप स्क्रीन को refs के साथ एक accessibility tree के रूप में लौटाता है, जैसे `button "Save" [ref=e3]`। यह किसी पेज को पढ़ने का प्राथमिक तरीका है: एक स्नैपशॉट लें, फिर `e12` जैसा ref `click_element`, `set_value`, `select_option` या `perform_actions` को पास करें। नवीनतम परिणाम के refs तब तक मान्य रहते हैं जब तक पेज नहीं बदलता।
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 वर्तमान पेज पर उपयोग के लिए तैयार सेलेक्टर्स के साथ इंटरैक्ट करने योग्य एलिमेंट्स लौटाता है। सामान्य जानकारी के लिए `wdio://session/current/elements` रिसोर्स को प्राथमिकता दें; जब आपको फ़िल्टरिंग या पेजिनेशन की आवश्यकता हो तो इस टूल का उपयोग करें।
 
@@ -369,7 +369,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 roles, नामों और सेलेक्टर्स के साथ accessibility tree लौटाता है। फ़िल्टरिंग और पेजिनेशन का समर्थन करता है। **Electron सेशनों पर सूचीबद्ध:** [टूल दृश्यता](#tool-visibility) में प्लेटफ़ॉर्म प्रतिबंध इसे केवल `electron` सेशनों पर सूचीबद्ध करता है। यह किसी भी वेब संदर्भ में काम करता है, इसलिए `WDIO_MCP_TOOLS=all` के साथ यह ब्राउज़र सेशनों पर भी चलता है; यह नेटिव iOS और Android को अस्वीकार करता है।
 
@@ -379,19 +379,19 @@ roles, नामों और सेलेक्टर्स के साथ ac
 | `offset`  | number   | —        | `0`     | छोड़े जाने वाले नोड्स (पेजिनेशन)                                 |
 | `roles`   | string[] | —        | —       | ARIA roles द्वारा फ़िल्टर करें, जैसे `["button", "link", "heading"]` |
 
-## स्क्रीनशॉट
+## स्क्रीनशॉट {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 वर्तमान पेज या स्क्रीन का स्क्रीनशॉट लेता है। एक base64-एन्कोडेड इमेज लौटाता है, जो मॉडल संदर्भ सीमाओं के भीतर रहने के लिए स्वचालित रूप से रीसाइज़ और कंप्रेस की जाती है (अधिकतम 1 MB, अधिकतम 2000px)।
 
 कोई पैरामीटर नहीं। एलिमेंट खोजने के लिए स्क्रीनशॉट के बजाय `wdio://session/current/elements` को प्राथमिकता दें; यह तेज़ है और बहुत कम टोकन का उपयोग करता है। दृश्य सत्यापन या लेआउट डिबग करने के लिए स्क्रीनशॉट का उपयोग करें।
 
-## कुकी प्रबंधन
+## कुकी प्रबंधन {#cookie-management}
 
 कुकी टूल्स `enable_tools({ groups: ["cookies"] })` तक छिपे रहते हैं।
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 वर्तमान सेशन की सभी कुकीज़, या नाम द्वारा एक कुकी लौटाता है। **केवल ब्राउज़र।**
 
@@ -401,7 +401,7 @@ roles, नामों और सेलेक्टर्स के साथ ac
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 एक ब्राउज़र कुकी सेट करता है। ब्राउज़र को पहले से ही लक्ष्य डोमेन पर होना चाहिए — कुकीज़ क्रॉस-डोमेन सेट नहीं की जा सकतीं। लॉगिन प्रक्रिया से गुज़रे बिना सेशन टोकन या फ़ीचर फ़्लैग डालने के लिए उपयोग करें। **केवल ब्राउज़र।**
 
@@ -418,7 +418,7 @@ roles, नामों और सेलेक्टर्स के साथ ac
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 सभी कुकीज़ या नाम द्वारा कोई विशिष्ट कुकी हटाता है। **केवल ब्राउज़र।**
 
@@ -426,9 +426,9 @@ roles, नामों और सेलेक्टर्स के साथ ac
 | --------- | ------ | -------- | -------------------------------------------------- |
 | `name`    | string | —        | हटाने वाली कुकी का नाम। सभी कुकीज़ हटाने के लिए छोड़ दें। |
 
-## टच जेस्चर (मोबाइल)
+## टच जेस्चर (मोबाइल) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 किसी मेल खाने वाले एलिमेंट पर `element.tap()` कॉल करता है या निरपेक्ष स्क्रीन निर्देशांकों पर टैप करता है। iOS पर तब उपयोग करें जब `click_element` को अनदेखा किया जाए; टैप वह नेटिव जेस्चर है जिस पर iOS प्रतिक्रिया करता है। **केवल मोबाइल।**
 
@@ -442,7 +442,7 @@ roles, नामों और सेलेक्टर्स के साथ ac
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 एक फ़ुल-स्क्रीन स्वाइप जेस्चर करता है। दिशा कंटेंट के चलने की दिशा है (जैसे `"up"` किसी सूची को ऊपर की ओर स्क्रॉल करता है)। दृश्य सीमाओं से आगे स्क्रॉल करने के लिए उपयोग करें। किसी विशिष्ट एलिमेंट को खिसकाने के लिए `drag_and_drop` का उपयोग करें। **केवल मोबाइल।** ब्राउज़रों के लिए `scroll` का उपयोग करें।
 
@@ -454,7 +454,7 @@ roles, नामों और सेलेक्टर्स के साथ ac
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 किसी एलिमेंट को दूसरे एलिमेंट या निर्देशांकों तक खींचता है। **केवल मोबाइल।**
 
@@ -466,9 +466,9 @@ roles, नामों और सेलेक्टर्स के साथ ac
 | `y`              | number | —        | —       | लक्ष्य Y ऑफ़सेट (यदि कोई targetSelector नहीं) |
 | `duration`       | number | —        | —       | ड्रैग अवधि (ms, 100–5000)           |
 
-## संदर्भ स्विचिंग (मोबाइल)
+## संदर्भ स्विचिंग (मोबाइल) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 उपलब्ध ऑटोमेशन संदर्भ और वर्तमान में सक्रिय संदर्भ लौटाता है। `NATIVE_APP` और `WEBVIEW_*` लक्ष्यों को खोजने के लिए `switch_context` से पहले उपयोग करें। **केवल मोबाइल।**
 
@@ -476,7 +476,7 @@ roles, नामों और सेलेक्टर्स के साथ ac
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 किसी हाइब्रिड मोबाइल ऐप में नेटिव और webview ऑटोमेशन संदर्भों के बीच स्विच करता है। किसी एम्बेडेड webview के अंदर CSS/XPath सेलेक्टर्स का उपयोग करने से पहले आवश्यक। **केवल मोबाइल।**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## डिवाइस नियंत्रण (मोबाइल)
+## डिवाइस नियंत्रण (मोबाइल) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 डिवाइस को पोर्ट्रेट या लैंडस्केप में घुमाता है और OS रोटेशन पूरा होने की प्रतीक्षा करता है। ओरिएंटेशन-निर्भर लेआउट का परीक्षण करने के लिए उपयोग करें। **केवल मोबाइल।**
 
@@ -513,7 +513,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 सॉफ़्टवेयर कीबोर्ड को हटाता है। टेक्स्ट दर्ज करने के बाद तब कॉल करें जब कीबोर्ड उन एलिमेंट्स को ढक रहा हो जिनकी आपको आगे आवश्यकता है। यदि पहले से छिपा है तो कुछ नहीं करता। **केवल मोबाइल।**
 
@@ -521,7 +521,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 सेशन के लिए डिवाइस GPS निर्देशांकों को ओवरराइड करता है। वेब पर `navigator.geolocation` और मोबाइल पर लोकेशन सेवाओं को प्रभावित करता है। ऐप को पहले से लोकेशन अनुमतियाँ दी गई होनी चाहिए। `enable_tools({ groups: ["device"] })` तक छिपा रहता है।
 
@@ -531,9 +531,9 @@ switch_context({ context: "NATIVE_APP" })
 | `longitude` | number | ✓        | देशांतर (−180 से 180) |
 | `altitude`  | number | —        | मीटर में ऊँचाई      |
 
-## ऐप लाइफसाइकल (मोबाइल)
+## ऐप लाइफसाइकल (मोबाइल) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 किसी मोबाइल ऐप की वर्तमान लाइफसाइकल स्थिति लौटाता है। **केवल मोबाइल।**
 
@@ -543,9 +543,9 @@ switch_context({ context: "NATIVE_APP" })
 
 इनमें से एक लौटाता है: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`।
 
-## ब्राउज़र यूटिलिटीज़
+## ब्राउज़र यूटिलिटीज़ {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 वर्तमान ब्राउज़र सेशन में किसी मोबाइल या टैबलेट डिवाइस का अनुकरण करता है (viewport, DPR, user-agent, touch events सेट करता है)। BiDi-सक्षम सेशन की आवश्यकता होती है: `start_session({ capabilities: { webSocketUrl: true } })`। **केवल ब्राउज़र।** `enable_tools({ groups: ["device"] })` तक छिपा रहता है।
 
@@ -555,7 +555,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 ब्राउज़र में JavaScript या Appium के माध्यम से मोबाइल कमांड्स निष्पादित करता है।
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 WebDriver BiDi के माध्यम से एक वेब एक्सटेंशन इंस्टॉल करता है और उसके एक्सटेंशन पेजों में से एक खोलता है, ताकि अन्य टूल्स उसके UI का निरीक्षण और संचालन कर सकें। **केवल ब्राउज़र।** BiDi-सक्षम सेशन की आवश्यकता होती है: `start_session({ capabilities: { webSocketUrl: true } })`। `enable_tools({ groups: ["extensions"] })` तक छिपा रहता है।
 
@@ -605,11 +605,11 @@ WebDriver BiDi के माध्यम से एक वेब एक्सट
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Electron टूल्स केवल Electron सेशनों में चलते हैं, जो `start_session({ platform: "electron" })` से शुरू किए जाते हैं। वे केवल तभी सूचीबद्ध होते हैं जब ऐसा सेशन सक्रिय हो।
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 Electron APIs तक पहुँच के साथ Electron main process में JavaScript निष्पादित करता है। यह विशेषाधिकार प्राप्त कोड निष्पादन है, इसलिए इसका उपयोग केवल विश्वसनीय स्क्रिप्ट्स के साथ करें। **केवल Electron।**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 चल रहे Electron ऐप के माध्यम से एक डीपलिंक ट्रिगर करता है। सेशन `electronDeeplinkScheme` के साथ शुरू किया गया होना चाहिए, और URL की स्कीम उससे मेल खानी चाहिए। Windows और Linux पर डीपलिंक के लिए पैकेज्ड बाइनरी आवश्यक हैं। **केवल Electron।**
 
@@ -634,7 +634,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | डीपलिंक URI, जैसे `myapp://route/settings`। सेशन की स्कीम वाला एक मान्य URL होना चाहिए |
 
-## मॉकिंग
+## मॉकिंग {#mocking}
 
 मॉक्स उन्हें बनाने वाले सेशन तक सीमित होते हैं। तीनों मॉक टूल्स `enable_tools({ groups: ["mocks"] })` तक छिपे रहते हैं। एक मॉक या तो ब्राउज़र को या किसी Electron API को लक्षित करता है, जिसे `mockType` से चुना जाता है। WebDriver सेशनों में `mockType` का डिफ़ॉल्ट `browser` है और Electron सेशनों में यह आवश्यक है। Appium सेशन मॉक्स का समर्थन नहीं करते।
 
@@ -646,7 +646,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | `url`        | string                  | `browser` मॉक्स           | इंटरसेप्ट करने वाला URL glob, जैसे `**/api/todos`                                      |
 | `method`     | string                  | —                         | केवल ब्राउज़र मॉक्स: अनुरोध मेथड फ़िल्टर, जैसे `get`                          |
 
-### `mock`
+### `mock` {#mock}
 
 एक सेशन-सीमित मॉक कॉन्फ़िगर करता है। ब्राउज़र मॉक्स `url` से मेल खाने वाले नेटवर्क अनुरोधों को इंटरसेप्ट करते हैं। उन्हें `capabilities: { webSocketUrl: true }` के साथ शुरू किए गए BiDi-सक्षम सेशन की आवश्यकता होती है। Electron मॉक्स main process में किसी Electron API फ़ंक्शन को बदल देते हैं और उन्हें Electron सेशन की आवश्यकता होती है।
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 किसी मॉक की हर रिकॉर्ड की गई कॉल के आर्गुमेंट्स पढ़ता है, `mock` जैसे ही लक्ष्य फ़ील्ड्स के साथ। JSON के रूप में `{ "calls": [...], "callCount": n }` लौटाता है। यदि उस लक्ष्य के लिए अभी तक कोई मॉक मौजूद नहीं है तो यह विफल होता है। **केवल-पढ़ने योग्य।**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 `mock` जैसे ही लक्ष्य फ़ील्ड्स के साथ एक मौजूदा मॉक का प्रबंधन करता है। `action` तय करता है कि सफ़ाई कितनी दूर तक जाती है:
 
@@ -699,9 +699,9 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## क्लाउड प्रोवाइडर
+## क्लाउड प्रोवाइडर {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 किसी क्लाउड प्रोवाइडर (BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage या Digital.ai Applications) पर अपलोड किए गए ऐप्स सूचीबद्ध करता है। एनवायरनमेंट से प्रोवाइडर-विशिष्ट क्रेडेंशियल पढ़ता है। सेशन-रहित और `enable_tools({ groups: ["cloud-apps"] })` तक छिपा रहता है।
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 किसी लोकल `.apk` या `.ipa` को क्लाउड प्रोवाइडर (BrowserStack, Sauce Labs, TestMu, TestingBot या Digital.ai) पर अपलोड करता है। `start_session` में उपयोग के लिए ऐप URL लौटाता है। सेशन-रहित और `enable_tools({ groups: ["cloud-apps"] })` तक छिपा रहता है।
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## डॉक्यूमेंटेशन
+## डॉक्यूमेंटेशन {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 आधिकारिक WebdriverIO डॉक्यूमेंटेशन खोजता है और सबसे प्रासंगिक अंश लौटाता है, प्रत्येक अपने पेज शीर्षक, सेक्शन ट्रेल, `path` और स्कोर के साथ। कॉर्पस पहली बार उपयोग पर प्राप्त किया जाता है और लोकल रूप से कैश किया जाता है। सेशन-रहित, केवल-पढ़ने योग्य, और हर प्लेटफ़ॉर्म पर सूचीबद्ध। परिणाम TOON फ़ॉर्मेट में आते हैं।
 

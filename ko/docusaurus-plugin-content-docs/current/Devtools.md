@@ -6,7 +6,7 @@ description: "WebdriverIO, Nightwatch.js, Selenium WebDriver와 함께 작동하
 
 DevTools는 엔드투엔드 테스트가 실패하는 이유를 찾는 데 도움을 줍니다. 테스트가 실행되는 동안 각 단계의 스크린샷, 페이지, 네트워크 요청 및 콘솔 출력을 실시간 대시보드에 보여주며, CI에서 발생한 실패를 위해 동일한 내용을 재생 가능한 트레이스 파일로 보관합니다. **WebdriverIO**, **Nightwatch.js**, **Selenium WebDriver**(모든 러너) 및 **Python Selenium**과 함께 브라우저와 Appium 앱에서 작동합니다.
 
-## 제공 기능
+## 제공 기능 {#what-it-provides}
 
 - **테스트 선택적 재실행** - 테스트 케이스나 스위트를 클릭하여 즉시 다시 실행할 수 있습니다 ([자세히](/docs/devtools/wdio/interactive-test-rerunning))
 - **보존 및 재실행(비교)** - 실패한 테스트의 스냅샷을 저장하고 다시 실행한 후, 두 실행 결과를 명령 단위로 정렬하여 나란히 비교할 수 있습니다 ([자세히](/docs/devtools/wdio/preserve-and-rerun))
@@ -18,14 +18,14 @@ DevTools는 엔드투엔드 테스트가 실패하는 이유를 찾는 데 도�
 - **모바일** - 라이브 모드와 트레이스 모드에서 Appium 세션(모바일 브라우저, 네이티브 및 하이브리드 앱)을 지원합니다 ([자세히](/docs/devtools/mobile))
 - **트레이스 모드** - 오프라인 재생이나 에이전트 기반 활용을 위한 이식 가능한 `trace.zip` 아티팩트를 생성하는 헤드리스 캡처 방식입니다 ([자세히](/docs/devtools/wdio/trace-mode))
 
-## 작동 방식
+## 작동 방식 {#how-it-works}
 
 1. 평소처럼 테스트를 시작합니다
 2. DevTools가 자동으로 `http://localhost:3000`에서 브라우저 창을 엽니다
 3. UI에 테스트 계층 구조, 브라우저 미리보기, 명령 타임라인 및 로그가 실시간으로 표시됩니다
 4. 테스트가 완료된 후 아무 테스트나 클릭하여 다시 실행할 수 있습니다. 재실행은 새로운 테스트 프로세스에서 실행되며 같은 대시보드 창으로 스트리밍됩니다
 
-## 프레임워크 선택
+## 프레임워크 선택 {#choose-your-framework}
 
 - **[WebdriverIO](/docs/devtools/wdio)**: `@wdio/devtools-service`는 Mocha, Jasmine 또는 Cucumber로 실행되는 WebdriverIO 테스트를 브라우저와 Appium 앱에서 디버깅합니다.
 - **[Nightwatch](/docs/devtools/nightwatch)**: `@wdio/nightwatch-devtools`는 테스트를 변경하지 않고도 Nightwatch.js 테스트를 브라우저와 Appium 앱에서 디버깅합니다.
@@ -34,6 +34,6 @@ DevTools는 엔드투엔드 테스트가 실패하는 이유를 찾는 데 도�
 
 트레이스 파일을 열려면 `show-trace`를 실행하세요. 이 명령은 각 어댑터와 대시보드의 서버인 `@wdio/devtools-backend`에 함께 포함되어 있습니다 ([Trace Player](/docs/devtools/trace-player)).
 
-## 실패한 테스트 디버깅
+## 실패한 테스트 디버깅 {#debug-a-failing-test}
 
 로컬 머신에서, 불안정한(flaky) 테스트로, 또는 CI에서만 테스트가 실패하는 이유를 찾기 위한 단계별 가이드: [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) (JavaScript 및 Python), [Nightwatch](/docs/devtools/debug-nightwatch-tests).

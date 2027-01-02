@@ -8,7 +8,7 @@ WebdriverIO использует Appium для запуска тестов на 
 
 Общие сведения о настройке Appium и параметрах capabilities см. в [документации Appium Service](https://webdriver.io/docs/appium-service/).
 
-## Установка зависимостей
+## Установка зависимостей {#installing-dependencies}
 
 Для тестирования Flutter-приложений установите сервис Appium и пакет Flutter finder:
 
@@ -16,11 +16,11 @@ WebdriverIO использует Appium для запуска тестов на 
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### Установка Appium Flutter Driver
+### Установка Appium Flutter Driver {#installing-the-appium-flutter-driver}
 
 Установить Appium Flutter Driver (`appium-flutter-driver`) можно одним из двух способов:
 
-#### Вариант 1: как dev-зависимость (рекомендуется для CI/CD)
+#### Вариант 1: как dev-зависимость (рекомендуется для CI/CD) {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 Добавление драйвера непосредственно в `devDependencies` гарантирует, что у всех участников команды и в CI/CD-конвейерах драйвер будет установлен автоматически, без дополнительных шагов настройки:
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### Вариант 2: через Appium CLI (локальная установка)
+#### Вариант 2: через Appium CLI (локальная установка) {#option-2-via-appium-cli-local-setup}
 
 В качестве альтернативы можно установить драйвер локально в ваше окружение Appium с помощью Appium CLI:
 
@@ -41,7 +41,7 @@ npm install --save-dev appium-flutter-driver
 npx appium driver install flutter
 ```
 
-### Обзор пакетов
+### Обзор пакетов {#package-overview}
 
 Эти пакеты обеспечивают следующее:
 - **`@wdio/appium-service` и `appium`**: запускают сервер Appium и управляют им во время выполнения тестов.

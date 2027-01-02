@@ -10,7 +10,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 அனைத்து ஒப்பீட்டு விருப்பங்களையும் சேவை உருவாக்கத்தின்போதோ அல்லது ஒவ்வொரு தனிப்பட்ட `checkElement`,`checkScreen` மற்றும் `checkFullPageScreen`-க்கோ பயன்படுத்தலாம். சேவை உருவாக்கத்தின்போது அமைக்கப்பட்ட ஒரு விருப்பத்தின் அதே key-ஐ ஒரு method விருப்பம் கொண்டிருந்தால், method ஒப்பீட்டு விருப்பம் சேவை ஒப்பீட்டு விருப்பத்தின் மதிப்பை மேலெழுதும்.
 :::
 
-## காட்சி உணர்திறன்
+## காட்சி உணர்திறன் {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 
 **கடைசியானது வெல்லும் வரிசை:** ஒன்றுக்கு மேற்பட்ட `ignore*` கொடிகள் ஒரே நேரத்தில் இயக்கப்பட்டிருக்கும்போது, ஒரே ஒரு preset மட்டுமே உண்மையில் பயன்படுத்தப்படுகிறது, இந்த வரிசையைப் பின்பற்றி (பிந்தையது வெல்லும்): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. எந்த preset வென்றது என்பதைக் குறிப்பிட்டு ஒரு எச்சரிக்கை பதிவு செய்யப்படுகிறது.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 **இதைப் பயன்படுத்தவும்** நிறமே மாறுபடும் என எதிர்பார்க்கப்படும்போது (எ.கா. theme மாற்றக்கூடிய UI, சூழலுக்கு ஏற்ப நிறம் மாறும் படங்கள்), ஆனால் layout அல்லது ஒளிர்வு மாற்றங்களை இன்னும் கண்டறிய விரும்பும்போது.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 **இதைப் பயன்படுத்தவும்** வெளிப்படைத்தன்மை/ஒளிபுகாமை rendering நிலையற்றதாக இருக்கும்போது (எ.கா. overlays, பகுதி-வெளிப்படையான கூறுகள்), ஆனால் அடியிலுள்ள உண்மையான pixel நிறங்கள் முக்கியமானவையாக இருக்கும்போது.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 **இதைப் பயன்படுத்தவும்** காட்சி-சோதனை நிலையற்றதன்மையின் மிகப் பொதுவான மூலத்தைத் தீர்க்க: உண்மையில் எதுவும் மாறாவிட்டாலும், இயந்திரங்கள்/உலாவிகளுக்கு இடையே சற்று வேறுபட்ட anti-aliasing உடன் render ஆகும் உரை மற்றும் வடிவ ஓரங்கள்.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 **இதைப் பயன்படுத்தவும்** anti-aliasing-ஐ மன்னிக்காமல், சிறிய rendering இரைச்சலுக்கு (JPEG-பாணி சுருக்க artifacts, சிறிய நிற முழுமையாக்கல்) சிறிது இடம் கொடுக்க விரும்பும்போது.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 **இதைப் பயன்படுத்தவும்** எதுவுமே மாறவில்லை என்பதற்கு pixel-துல்லியமான சான்று தேவைப்படும்போது, எ.கா. ஒரு திருத்தம் எவ்வளவு சிறியதாக இருந்தாலும் எந்த regression-ஐயும் அறிமுகப்படுத்தவில்லை என்பதைச் சரிபார்க்க.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 ஒப்பீட்டைச் செயல்படுத்துவதற்கு முன் 2 படங்களை ஒரே அளவுக்கு மாற்றுகிறது. `ignoreAntialiasing` மற்றும் `ignoreAlpha`-ஐ இயக்குவது மிகவும் பரிந்துரைக்கப்படுகிறது
 
 </Option>
-## நேரடி pixelmatch கட்டுப்பாடு
+## நேரடி pixelmatch கட்டுப்பாடு {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ description: "விஷுவல் சேவைக்கான காட்ச�
 `compareOptions.pixelmatch`-க்கு v9-இல் (ResembleJS) இணையானது இல்லை. இது ஒரு `ignore*` preset-ஐப் பயன்படுத்துவதற்குப் பதிலாக, ஒப்பீட்டு இயந்திரத்தை நேரடியாகக் கட்டுப்படுத்தும் முற்றிலும் புதிய வழியாகும்.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 முழுமையான விருப்பப் பொருள்விளக்கத்திற்கு [pixelmatch ஆவணத்தைப்](https://github.com/mapbox/pixelmatch) பார்க்கவும்.
 
 </Option>
-## மொபைல் block-outs
+## மொபைல் block-outs {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ compareOptions: {
 ஒப்பீடுகளின்போது status bar மற்றும் address bar-ஐத் தானாகவே மறைக்கிறது. இது நேரம், wifi அல்லது பேட்டரி நிலை காரணமான தோல்விகளைத் தடுக்கிறது.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ compareOptions: {
 Toolbar-ஐத் தானாகவே மறைக்கிறது.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ Toolbar-ஐத் தானாகவே மறைக்கிறது.
 ஒப்பீடுகளின்போது landscape mode-இல் உள்ள iPads-க்கான sidebar-ஐத் தானாகவே மறைக்கிறது. இது tab/private/bookmark native component காரணமான தோல்விகளைத் தடுக்கிறது.
 
 </Option>
-## முடிவுகள் & அறிக்கையிடல்
+## முடிவுகள் & அறிக்கையிடல் {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ Toolbar-ஐத் தானாகவே மறைக்கிறது.
 true எனில், திருப்பி அனுப்பப்படும் சதவீதம் `0.12345678` போல இருக்கும், இயல்புநிலை `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ true எனில், திருப்பி அனுப்பப்படு
 இது பொருந்தாமை சதவீதத்தை மட்டுமல்லாமல், அனைத்து ஒப்பீட்டுத் தரவையும் திருப்பி அனுப்பும்
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ true எனில், திருப்பி அனுப்பப்படு
 வேறுபாடுகள் உள்ள படங்களைச் சேமிப்பதைத் தடுக்கும் `misMatchPercentage`-இன் அனுமதிக்கப்பட்ட மதிப்பு
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

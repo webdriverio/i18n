@@ -17,13 +17,13 @@ description: मॉक ऑब्जेक्ट नेटवर्क मॉक 
 
 आप WebdriverIO में अनुरोधों और प्रतिक्रियाओं को मॉक करने के बारे में हमारी [Mocks and Spies](/docs/mocksandspies) गाइड में और पढ़ सकते हैं।
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 [मल्टी-रिमोट](/docs/multiremote) ब्राउज़र पर, [`browser.mock()`](/docs/api/browser/mock) इस ऑब्जेक्ट के बजाय एक `MultiRemoteMock` लौटाता है। `instances` ब्राउज़र के नामों की सूची देता है, और `getInstance(name)` उस ब्राउज़र के लिए `Mock` लौटाता है। `respond()`, `restore()`, और नीचे दी गई अन्य मेथड्स हर इंस्टेंस पर चलती हैं। `calls` प्रत्येक इंस्टेंस के मॉक पर ही रहता है: `mock.getInstance('myChromeBrowser').calls`।
 
 जब `name`, `instances` में से कोई नहीं होता, तो `getInstance` यह त्रुटि देता है: `Multi-remote object has no instance named "<name>"`।
 
-## गुण (Properties)
+## गुण (Properties) {#properties}
 
 एक मॉक ऑब्जेक्ट में निम्नलिखित गुण होते हैं:
 
@@ -34,7 +34,7 @@ description: मॉक ऑब्जेक्ट नेटवर्क मॉक 
 | `browser` | `Object` | मॉक ऑब्जेक्ट प्राप्त करने के लिए उपयोग किया गया [Browser Object](/docs/api/browser)। |
 | `calls` | `Object[]` | मेल खाने वाले ब्राउज़र अनुरोधों के बारे में जानकारी, जिसमें `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` और `body` जैसे गुण शामिल हैं |
 
-## मेथड्स
+## मेथड्स {#methods}
 
 मॉक ऑब्जेक्ट विभिन्न कमांड प्रदान करते हैं, जो `mock` अनुभाग में सूचीबद्ध हैं, जो उपयोगकर्ताओं को अनुरोध या प्रतिक्रिया के व्यवहार को संशोधित करने की अनुमति देते हैं।
 
@@ -48,13 +48,13 @@ description: मॉक ऑब्जेक्ट नेटवर्क मॉक 
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## इवेंट्स
+## इवेंट्स {#events}
 
 मॉक ऑब्जेक्ट एक EventEmitter है और आपके उपयोग के मामलों के लिए कुछ इवेंट्स एमिट किए जाते हैं।
 
 यहाँ इवेंट्स की सूची दी गई है।
 
-### `request`
+### `request` {#request}
 
 यह इवेंट तब एमिट होता है जब कोई ऐसा नेटवर्क अनुरोध शुरू किया जाता है जो मॉक पैटर्न से मेल खाता है। अनुरोध इवेंट कॉलबैक में पास किया जाता है।
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 यह इवेंट तब एमिट होता है जब नेटवर्क प्रतिक्रिया को [`respond`](/docs/api/mock/respond) या [`respondOnce`](/docs/api/mock/respondOnce) के साथ ओवरराइट किया जाता है। प्रतिक्रिया इवेंट कॉलबैक में पास की जाती है।
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 यह इवेंट तब एमिट होता है जब नेटवर्क अनुरोध को [`abort`](/docs/api/mock/abort) या [`abortOnce`](/docs/api/mock/abortOnce) के साथ रद्द किया जाता है। Fail इवेंट कॉलबैक में पास किया जाता है।
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 यह इवेंट तब एमिट होता है जब कोई नया मैच जोड़ा जाता है, `continue` या `overwrite` से पहले। Match इवेंट कॉलबैक में पास किया जाता है।
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 यह इवेंट तब एमिट होता है जब नेटवर्क प्रतिक्रिया को न तो ओवरराइट किया गया है और न ही बाधित किया गया है, या यदि प्रतिक्रिया पहले ही किसी अन्य मॉक द्वारा भेजी जा चुकी है। `requestId` इवेंट कॉलबैक में पास किया जाता है।
 
-## कौन सा मॉक अनुरोध का उत्तर देता है
+## कौन सा मॉक अनुरोध का उत्तर देता है {#which-mock-answers-a-request}
 
 कई मॉक एक ही अनुरोध से मेल खा सकते हैं। अनुरोध के प्रत्येक चरण में (अनुरोध भेजे जाने से पहले, और जब प्रतिक्रिया शुरू होती है), एक मॉक उस पर कार्य करता है, इस क्रम में:
 
@@ -144,7 +144,7 @@ interface MatchEvent {
 
 यह क्रम एक ब्राउज़र ऑब्जेक्ट के मॉक्स पर लागू होता है। एक सेशन के दो `attach()` क्लाइंट इसे साझा नहीं करते: एक क्लाइंट का मॉक दूसरे क्लाइंट के मॉक को रास्ता नहीं देता। लेकिन एक क्लाइंट पर समान URL परिभाषा वाला `browser.mock()` दूसरे क्लाइंट के मॉक को बदल देता है, क्योंकि दोनों क्लाइंट एक ही सेशन का उपयोग करते हैं।
 
-## उदाहरण
+## उदाहरण {#examples}
 
 लंबित अनुरोधों की संख्या प्राप्त करना:
 

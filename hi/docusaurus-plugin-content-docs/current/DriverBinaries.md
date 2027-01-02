@@ -6,13 +6,13 @@ description: "WebdriverIO को ब्राउज़र ड्राइवर 
 
 WebDriver प्रोटोकॉल पर आधारित ऑटोमेशन चलाने के लिए आपके पास ब्राउज़र ड्राइवर सेट अप होने चाहिए जो ऑटोमेशन कमांड का अनुवाद करते हैं और उन्हें ब्राउज़र में निष्पादित करने में सक्षम होते हैं।
 
-## स्वचालित सेटअप
+## स्वचालित सेटअप {#automated-setup}
 
 WebdriverIO `v8.14` और उससे ऊपर के संस्करणों के साथ अब किसी भी ब्राउज़र ड्राइवर को मैन्युअल रूप से डाउनलोड और सेटअप करने की आवश्यकता नहीं है क्योंकि यह WebdriverIO द्वारा संभाला जाता है। आपको बस वह ब्राउज़र निर्दिष्ट करना है जिसका आप परीक्षण करना चाहते हैं और बाकी काम WebdriverIO कर देगा।
 
 ARM64 पर, macOS, Windows और Linux पर ड्राइवर सेटअप कैसे काम करता है, और जब इसे स्वचालित रूप से सेट अप नहीं किया जा सकता तो क्या करना है, इसके लिए [ARM64 पर Chromedriver](arm64-chromedriver) देखें।
 
-### ऑटोमेशन के स्तर को कस्टमाइज़ करना
+### ऑटोमेशन के स्तर को कस्टमाइज़ करना {#customizing-the-level-of-automation}
 
 WebdriverIO में ऑटोमेशन के तीन स्तर हैं:
 
@@ -104,7 +104,7 @@ Firefox ब्राउज़र के लिए (जैसे `stable_151.0.1`
 - [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path) के लिए डिफ़ॉल्ट से भिन्न कोई भी मान।
 - [user](configuration#user) और [key](configuration#key) दोनों के लिए कोई भी मान।
 
-## मैन्युअल सेटअप
+## मैन्युअल सेटअप {#manual-setup}
 
 निम्नलिखित में बताया गया है कि आप अभी भी प्रत्येक ड्राइवर को अलग-अलग कैसे सेट अप कर सकते हैं। आप सभी ड्राइवरों की सूची [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver) README में पा सकते हैं।
 
@@ -114,7 +114,7 @@ Firefox ब्राउज़र के लिए (जैसे `stable_151.0.1`
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Chrome को स्वचालित करने के लिए आप Chromedriver को सीधे [प्रोजेक्ट वेबसाइट](http://chromedriver.chromium.org/downloads) से या NPM पैकेज के माध्यम से डाउनलोड कर सकते हैं:
 
@@ -128,7 +128,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Firefox को स्वचालित करने के लिए अपने एनवायरनमेंट के लिए `geckodriver` का नवीनतम संस्करण डाउनलोड करें और इसे अपनी प्रोजेक्ट डायरेक्टरी में अनपैक करें:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 आप Microsoft Edge के लिए ड्राइवर को [प्रोजेक्ट वेबसाइट](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) से या NPM पैकेज के रूप में इस प्रकार डाउनलोड कर सकते हैं:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # प्रिंट करता है: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver आपके MacOS पर पहले से इंस्टॉल आता है और इसे सीधे इस प्रकार शुरू किया जा सकता है:
 

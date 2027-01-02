@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 워크플로 파일 생성에 대한 자세한 내용은 [Github Docs](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli)에서 확인하세요.
 
-## Windows 러너에서의 Firefox
+## Windows 러너에서의 Firefox {#firefox-on-windows-runners}
 
 기본적으로 Geckodriver는 각 임시 Firefox 프로필을 `C:` 시스템 디스크의 `%TEMP%`에 생성합니다. GitHub 호스팅 Windows 러너에서는 동시에 시작되는 여러 Firefox 세션이 `C:`의 디스크 큐를 가득 채웁니다. 그러면 실행 중인 Firefox 세션이 5~20초 동안 응답하지 않게 되고, 테스트가 시간 초과됩니다.
 

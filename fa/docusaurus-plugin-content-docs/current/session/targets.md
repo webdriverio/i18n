@@ -12,7 +12,7 @@ description: با wdio session یک مرورگر، اپلیکیشن موبایل
 
 <a id="postcard"></a>
 
-## مرورگرها
+## مرورگرها {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome به‌صورت headless باز می‌شود. برای نمایش پنجره `--headed` را اضافه کنید. Chrome، Firefox و Edge در صورت نصب نبودن، در اولین استفاده دانلود می‌شوند. Safari محلی به macOS نیاز دارد. Safari ابری یا راه دور از هر میزبانی کار می‌کند.
 
-### User agent در حالت headless
+### User agent در حالت headless {#user-agent-in-headless-mode}
 
 Chrome و Edge در حالت headless خود را در user agent با `HeadlessChrome/<version>` معرفی می‌کنند. یک پنجرهٔ قابل مشاهده از همان مرورگر `Chrome/<version>` را ارسال می‌کند. بسیاری از سایت‌ها درخواست‌هایی را که توکن headless دارند رد می‌کنند: Akamai پاسخ "Access Denied" می‌دهد و Cloudflare عبارت "Just a moment..." را نشان می‌دهد. آن‌ها پیش از اجرای هر اسکریپت صفحه، بر اساس درخواست تصمیم می‌گیرند. در این صورت یک عامل (agent) صفحهٔ مسدودسازی‌ای را می‌بیند که فردی که همان سایت را باز می‌کند هرگز با آن مواجه نمی‌شود.
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android و iOS
+## Android و iOS {#android-and-ios}
 
 Android و iOS از طریق Appium 3 اجرا می‌شوند. `doctor android` نبود سرور یا درایور را همراه با فرمان نصب گزارش می‌دهد.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. یک بستهٔ Android نصب‌�
 
 <a id="native-boarding-pass"></a>
 
-### اپلیکیشن دموی بومی
+### اپلیکیشن دموی بومی {#native-demo-app}
 
 روی یک شبیه‌ساز یا دستگاه، همان اپلیکیشن آزمایشی، apk نسخهٔ v2.2.0 است:
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### شبیه‌ساز iOS
+### شبیه‌ساز iOS {#ios-simulator}
 
 همین صفحه‌ها در بیلد شبیه‌ساز نسخهٔ v2.2.0، یعنی [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip)، وجود دارند. آن را از حالت فشرده خارج کنید و `wdiodemoapp.app` را روی یک شبیه‌ساز راه‌اندازی‌شده نصب کنید (`xcrun simctl install booted`). شناسهٔ bundle برابر `org.wdiodemoapp` است. آن فایل باینری یک اپلیکیشن iPhone Simulator است (arm64، iOS 15.1 یا جدیدتر). به macOS و Xcode نیاز دارد. در این صفحه هیچ پخش‌کننده‌ای برای iOS وجود ندارد.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 `drag` را برای هشت تکهٔ دیگر، به همان ترتیب سینی در Android، تکرار کنید.
 
-## اپلیکیشن‌های دسکتاپ
+## اپلیکیشن‌های دسکتاپ {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron، Tauri و Dioxus
+## Electron، Tauri و Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## دستگاه‌های ابری
+## دستگاه‌های ابری {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 `--tunnel true` بدون نام، یک نام تولیدشده (`wdio-session-<id>`) به تونل می‌دهد، بنابراین دو نشست به‌طور تصادفی تونل مشترک نخواهند داشت. نشست‌هایی در همان فرایند که تونل یکسانی را نام می‌برند آن را به اشتراک می‌گذارند و تونل پس از بسته شدن آخرین آن‌ها متوقف می‌شود. هر نشست CLI در فرایند daemon مخصوص خود اجرا می‌شود و تونل خود را آغاز می‌کند، بنابراین به نشست‌های CLI همزمان نام‌های تونل متفاوتی بدهید. BrowserStack Local با یک نام تولیدشده بدون `force` آغاز می‌شود، بنابراین نشست‌های همزمان بدون نام هرکدام تونل خود را حفظ می‌کنند. یک تونل BrowserStack نام‌دار (`--tunnel <name>` یا `--tunnel-name <name>`) با `force` آغاز می‌شود که باعث می‌شود BrowserStack پیش از آغاز، سایر نمونه‌های Local در حال اجرا با همان کلید را متوقف کند؛ فقط زمانی از تونل نام‌دار استفاده کنید که آن نمونه‌ها کهنه و بلااستفاده هستند.
 
-## یک پیکربندی WebdriverIO
+## یک پیکربندی WebdriverIO {#a-webdriverio-config}
 
 `open` می‌تواند به‌جای نام هدف، یک فایل پیکربندی و یک اندیس capability دریافت کند:
 
@@ -255,7 +255,7 @@ npx wdio session open ./wdio.conf.ts 0
 
 `--hostname`، `--port`، `--path` و `--protocol` نشست را به یک endpoint از WebDriver که از قبل در حال اجراست هدایت می‌کنند. بستن نشست آن endpoint را متوقف نمی‌کند.
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 | پیام | چه باید کرد |
 | --- | --- |
@@ -272,7 +272,7 @@ npx wdio session open ./wdio.conf.ts 0
 | `App not found:` | مسیر apkای را ارسال کنید که وجود دارد، یا برای اپلیکیشنی که از قبل نصب شده از `--package` و `--activity` استفاده کنید. |
 | `Pass --package <id>.` | `deeplink` در Android به `--package` نیاز دارد. |
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - [اسنپ‌شات‌ها و ارجاع‌ها](/docs/session/snapshots) — خواندن صفحه پس از `open`
 - [فرمان‌ها](/docs/session-commands) — همهٔ فلگ‌های `open`

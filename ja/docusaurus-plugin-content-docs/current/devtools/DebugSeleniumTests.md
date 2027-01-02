@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Selenium テストが失敗すると、`NoSuchElementException` や待機のタイムアウトといったスタックトレースは得られますが、その時点でページがどのように表示されていたか、どのリクエストが失敗したか、ブラウザのコンソールに何が出力されていたかはわかりません。[WebdriverIO DevTools](/docs/devtools) は、Selenium テストのすべての WebDriver コマンドについてこれらの情報をすべて記録します。対応しているのは JavaScript（Mocha、Jest、Cucumber、またはプレーンなスクリプト）と Python（pytest またはプレーンなスクリプト）です。**ライブモード**を使うと、失敗したテストを観察し、各ステップを検査して、ローカルマシンで再実行できます。**トレースモード**を使うと、CI でのすべての失敗について再生可能なファイルを保存できます。テストを書き直したり、WebdriverIO に移行したりする必要はありません。
 
-## Python と pytest で失敗した Selenium テストをデバッグする
+## Python と pytest で失敗した Selenium テストをデバッグする {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Python ユーザーは、npm パッケージ `@wdio/selenium-devtools` ではなく、PyPI から `selenium-devtools-py` をインストールします。一連の流れは 3 つのコマンドだけで完結し、テストファイルはそのままで構いません：
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` を指定すると、テストの実行中にダッシュボードが開きます。CI では代わりに `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` を追加すると、失敗した各テストの再生可能なトレースを保存できます。各ステップの詳細については、以下のタブで **Python** を選択してください。
 
-## DevTools をセットアップする
+## DevTools をセットアップする {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ def test_login(driver):
 </TabItem>
 </Tabs>
 
-## ローカルマシンで失敗したテストをデバッグする
+## ローカルマシンで失敗したテストをデバッグする {#debug-a-failing-test-on-your-machine}
 
 失敗するテストを実行します：
 
@@ -142,7 +142,7 @@ DevTools ダッシュボードが新しいブラウザウィンドウで開き�
 
 アサーション（JavaScript では `node:assert`、pytest ではプレーンな `assert`）は、期待値と実際の値を持つ独立した行として表示されます。そのため、誤った値は、それを読み取ったコマンドと並んでリストに表示されます。
 
-## ローカルでは成功するが CI では失敗するテストをデバッグする
+## ローカルでは成功するが CI では失敗するテストをデバッグする {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI にはダッシュボードを開く画面がないため、代わりにトレースを記録し、失敗したテストのものだけを保存します。
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 トレースでは、パスワードフィールドと `Authorization`、`Cookie`、`Set-Cookie` ヘッダーがデフォルトでマスクされます。API トークンなどその他の値については、トレースを共有する前に[シークレット](/docs/devtools/dashboard#secret-redaction)を追加してください。JavaScript では `secrets` オプション、pytest では `--devtools-secret-env <NAME>` を使用します。
 
-## 不安定なテストをデバッグする
+## 不安定なテストをデバッグする {#debug-a-flaky-test}
 
 不安定な（flaky な）テストとは、ある実行では失敗し、次の実行では成功するテストです。2 つのログを並べて読むのではなく、2 つの実行を比較しましょう。
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## 失敗をコーディングエージェントに引き渡す
+## 失敗をコーディングエージェントに引き渡す {#hand-a-failure-to-a-coding-agent}
 
 すべてのトレースには `transcript.md` が含まれています。これは、テストのコマンドをそのセレクター、値、エラーとともにまとめた Markdown 形式のサマリーです。エージェントに失敗したテストのトレースを指定し、まず `transcript.md` を読むよう指示してください。または、プレーヤーの **Transcript** タブで **Copy** をクリックすると、トランスクリプトと失敗したエラーをチャットに貼り付けられます。
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`**（JavaScript）。アダプターがダッシュボードウィンドウを開くための Chrome を見つけられませんでした。実行は継続されるので、表示された URL を任意のブラウザで開いてください。
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **1 つのテストに対して 2 つの行が表示される。** `DevTools.startTest()` と `DevTools.endTest()` はプレーンなスクリプト専用です。Mocha、Jest、Cucumber では、アダプターが各テストの開始と終了をすでに把握しているため、これらの呼び出しを削除してください。
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium)：JavaScript と Python のすべてのオプション、および Jest、Cucumber、プレーンなスクリプトのセットアップ。
 - [トレースモード](/docs/devtools/wdio/trace-mode)：トレースに含まれる内容と、粒度と保存の仕組み。

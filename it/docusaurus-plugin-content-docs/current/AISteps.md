@@ -6,7 +6,7 @@ description: Scrivi gli step dei test come intenzioni con browser.act() e leggi 
 
 `@wdio/ai-service` permette a un test di descrivere uno step invece di programmarlo: `browser.act('Add a blue shirt to the cart')` chiede al tuo modello di eseguirlo, registra i comandi WebdriverIO che ha eseguito e li riproduce da un file di cache a ogni esecuzione successiva. Il modello viene chiamato di nuovo solo quando la pagina è cambiata e uno step registrato non può più essere riparato senza di esso. Usalo per flussi il cui markup cambia spesso, o per far funzionare un test prima di conoscere i selettori. Usa i normali comandi WebdriverIO per tutto ciò che sai già come programmare.
 
-## Configurare il servizio
+## Configurare il servizio {#set-up-the-service}
 
 Installa il servizio e il pacchetto LangChain del tuo provider di modelli:
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` apre una sessione WebDriver BiDi. Il servizio funziona anche con WebDriver Classic, ma BiDi gli permette di verificare cosa ha fatto ogni step e di leggere le risposte API della pagina. Consulta la pagina [AI Service](/docs/ai-service) per tutte le opzioni e i provider, inclusi i modelli locali tramite Ollama.
 
-## Scrivere un test
+## Scrivere un test {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## Registra una volta, riproduci senza modello
+## Registra una volta, riproduci senza modello {#record-once-replay-without-a-model}
 
 La prima esecuzione registra gli step di ogni chiamata `act` in `__act__/<spec file>.json` accanto alla spec:
 
@@ -88,7 +88,7 @@ Esegui il commit della directory `__act__`. Le esecuzioni successive riproducono
 
 Esegui `npx wdio run wdio.conf.ts -s` per registrare di nuovo ogni chiamata `act`.
 
-## Revisionare le riparazioni
+## Revisionare le riparazioni {#review-heals}
 
 Quando uno step registrato fallisce, il servizio prova prima gli altri selettori che ha registrato per l'elemento e poi il suo ruolo e il suo nome accessibile. Solo se questo non funziona il modello riprende dallo step che fallisce. Ogni step riprodotto o riparato deve fare ciò che faceva al momento della registrazione: inviare le stesse richieste, navigare alla stessa pagina e modificare le stesse parti della pagina. Una riparazione su un pulsante simile ma sbagliato viene rifiutata.
 
@@ -103,7 +103,7 @@ Healed:
 
 La cartella delle evidenze contiene uno screenshot della pagina al momento del fallimento dello step, uno dopo ogni step di riparazione e un video della riparazione nei browser che registrano uno screencast WebDriver BiDi (attualmente Firefox). Revisiona la riparazione, quindi esegui il commit del file di cache aggiornato.
 
-## Trasformare gli step in codice normale
+## Trasformare gli step in codice normale {#turn-steps-into-plain-code}
 
 Una volta che un flusso è stabile, sostituisci le sue chiamate `act` con i comandi registrati:
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## Risoluzione dei problemi
+## Risoluzione dei problemi {#troubleshooting}
 
 | Errore | Soluzione |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | L'elemento è ancora presente ma fa qualcos'altro: si tratta di una regressione, non di una modifica al markup. Controlla l'applicazione. |
 | `act("…") failed: …` seguito da `Evidence: <folder>` | Il modello non è riuscito a completare l'istruzione. La cartella contiene ogni snapshot acquisito, gli eventi della console e di rete e gli step eseguiti. |
 
-## Prossimi passi
+## Prossimi passi {#next-steps}
 
 - [AI Service](/docs/ai-service): tutte le opzioni, il formato della cache, gli effetti degli step e il workspace
 - [Selettori](/docs/selectors#role-selector): il selettore `role/` usato dagli step registrati

@@ -6,7 +6,7 @@ description: "Écrivez des tests WebdriverIO pour les applications Flutter en ba
 
 Cette section présente la structure pratique pour créer des scénarios de tests automatisés, et explique comment interagir directement avec l'arbre de composants interne de Flutter à l'aide de WebdriverIO.
 
-### Pourquoi le changement de contexte est-il nécessaire ?
+### Pourquoi le changement de contexte est-il nécessaire ? {#why-is-context-switching-necessary}
 
 Lors du démarrage d'une session d'automatisation avec Appium, le driver commence l'exécution en cartographiant le contexte natif du système d'exploitation, appelé `NATIVE_APP`. Ce contexte ne peut voir que l'enveloppe native qui entoure l'application (comme la barre d'état du système ou les boîtes de dialogue natives Android/iOS).
 
@@ -16,13 +16,13 @@ Comme Flutter effectue le rendu de son interface utilisateur dans un Canvas isol
 Il est recommandé d'inclure `await driver.switchContext('FLUTTER')` dans un hook `beforeEach` dans chaque fichier de test. Cela garantit que chaque test commence son exécution dans le contexte `FLUTTER`, évitant ainsi l'instabilité ou les fuites d'état si un test précédent a basculé vers `NATIVE_APP` (par exemple, pour gérer les boîtes de dialogue d'autorisation du système d'exploitation) ou si une session réinitialise le contexte actif.
 :::
 
-### Pourquoi `appium-flutter-finder` est-il nécessaire ?
+### Pourquoi `appium-flutter-finder` est-il nécessaire ? {#why-is-appium-flutter-finder-necessary}
 
 Les sélecteurs WebdriverIO traditionnels, comme `$('~selector')` ou `$('#id')`, sont conçus pour localiser des éléments à l'aide de stratégies destinées aux interfaces Web ou mobiles natives (comme les resource IDs ou XPath).
 
 Flutter gère ses propres éléments internes et utilise des méthodes de recherche propriétaires (comme `byValueKey`, `byText`, `byType`). La bibliothèque `appium-flutter-finder` est nécessaire car elle agit comme un traducteur : elle expose ces stratégies de localisation spécifiques à Flutter dans un format sérialisé (Base64/JSON) que `appium-flutter-driver` peut interpréter et exécuter à l'intérieur de la machine virtuelle (VM) Dart.
 
-### Exemples de tests pratiques
+### Exemples de tests pratiques {#practical-test-examples}
 
 Nous documentons des scénarios courants utilisant `appium-flutter-finder` pour localiser des widgets, combiné à des commandes d'extension directes exécutées via `driver.execute('flutter:<command>')`.
 
@@ -36,7 +36,7 @@ Nous documentons des scénarios courants utilisant `appium-flutter-finder` pour 
 Pour la liste complète des commandes disponibles, des paramètres et des types de retour, consultez la [documentation des commandes d'Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands), le [code source du Finder Node.js](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) et [appium-flutter-finder sur npm](https://www.npmjs.com/package/appium-flutter-finder).
 :::
 
-### Exemple A — Interaction simple (flux du compteur)
+### Exemple A — Interaction simple (flux du compteur) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### Exemple B — Navigation stable (éviter les timeouts)
+### Exemple B — Navigation stable (éviter les timeouts) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### Exemple C — Changement de contexte (boîtes de dialogue natives du système et autorisations)
+### Exemple C — Changement de contexte (boîtes de dialogue natives du système et autorisations) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## Flux de build et d'exécution
+## Flux de build et d'exécution {#build-and-execution-flow}
 
 Pour vous assurer que vos modifications récentes du code Dart et des Keys sont visibles par les tests, suivez toujours ces étapes :
 

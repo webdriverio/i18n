@@ -8,7 +8,7 @@ description: "Добавьте автоматическое сканирован
 
 Вы можете легко интегрировать тесты доступности в свои наборы тестов WebdriverIO с помощью [функции автоматизированных тестов BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-## Преимущества автоматизированных тестов в BrowserStack Accessibility Testing
+## Преимущества автоматизированных тестов в BrowserStack Accessibility Testing {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 Чтобы использовать автоматизированные тесты в BrowserStack Accessibility Testing, ваши тесты должны выполняться в BrowserStack Automate.
 
@@ -19,7 +19,7 @@ description: "Добавьте автоматическое сканирован
 * Не требуется никакого дополнительного обслуживания для тестирования доступности.
 * Возможность отслеживать исторические тенденции и получать аналитику по тестовым сценариям.
 
-## Начало работы с BrowserStack Accessibility Testing
+## Начало работы с BrowserStack Accessibility Testing {#get-started-with-browserstack-accessibility-testing}
 
 Выполните следующие шаги, чтобы интегрировать ваши наборы тестов WebdriverIO с BrowserStack Accessibility Testing:
 

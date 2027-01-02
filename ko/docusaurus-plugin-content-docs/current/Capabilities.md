@@ -12,17 +12,17 @@ capability 객체의 형식은 [WebDriver 명세](https://w3c.github.io/webdrive
 
 :::
 
-## 커스텀 Capabilities
+## 커스텀 Capabilities {#custom-capabilities}
 
 고정적으로 정의된 capabilities의 수는 매우 적지만, 누구나 자동화 드라이버나 원격 인터페이스에 특화된 커스텀 capabilities를 제공하고 수용할 수 있습니다:
 
-### 브라우저별 Capability 확장
+### 브라우저별 Capability 확장 {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: [Chromedriver](https://chromedriver.chromium.org/capabilities) 확장, Chrome에서 테스트할 때만 적용 가능
 - `moz:firefoxOptions`: [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html) 확장, Firefox에서 테스트할 때만 적용 가능
 - `ms:edgeOptions`: Chromium Edge 테스트를 위해 EdgeDriver를 사용할 때 환경을 지정하기 위한 [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options)
 
-### 클라우드 벤더 Capability 확장
+### 클라우드 벤더 Capability 확장 {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ capability 객체의 형식은 [WebDriver 명세](https://w3c.github.io/webdrive
 - `LT:Options`: [TestMu AI (이전 LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - 그 외 다수...
 
-### 자동화 엔진 Capability 확장
+### 자동화 엔진 Capability 확장 {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - 그 외 다수...
 
-### 브라우저 드라이버 옵션을 관리하기 위한 WebdriverIO Capabilities
+### 브라우저 드라이버 옵션을 관리하기 위한 WebdriverIO Capabilities {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO는 브라우저 드라이버의 설치와 실행을 대신 관리해 줍니다. WebdriverIO는 드라이버에 매개변수를 전달할 수 있는 커스텀 capability를 사용합니다.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Chromedriver를 시작할 때 전달되는 특정 옵션입니다.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Geckodriver를 시작할 때 전달되는 특정 옵션입니다. 예를 들어 `profileRoot`는 Geckodriver가 임시 Firefox 프로필을 생성하는 폴더입니다. GitHub Actions의 Windows 환경에서는 WebdriverIO가 이 값을 `RUNNER_TEMP`로 설정합니다. [Windows 러너에서의 Firefox](githubactions#firefox-on-windows-runners)를 참조하세요.
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Edgedriver를 시작할 때 전달되는 특정 옵션입니다.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Safari를 시작할 때 전달되는 특정 옵션입니다.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ Safari를 시작할 때 전달되는 특정 옵션입니다.
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ Safari를 시작할 때 전달되는 특정 옵션입니다.
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ Safari를 시작할 때 전달되는 특정 옵션입니다.
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ Appium(UiAutomator2 드라이버)을 통한 Android의 Chrome의 경우, Webdriv
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome 및 Edge 137~156 버전은 스크린샷과 같은 대용량 BiDi 메시�
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Chrome 및 Edge 137~156 버전은 스크린샷과 같은 대용량 BiDi 메시�
 
 </Option>
 
-#### Playwright의 Chromium 사용하기
+#### Playwright의 Chromium 사용하기 {#use-playwrights-chromium}
 
 `playwright-core`가 설치되어 있고 해당 브라우저가 다운로드되어 있다면(`npx playwright-core install chromium`), Chrome 바이너리가 Playwright가 설치한 Chromium을 가리키도록 설정하세요:
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 Windows에서는 WebdriverIO가 이 바이너리의 버전을 읽을 수 없으므로, 설치된 Chrome이 있으면 그에 맞는 Chromedriver를, 없으면 최신 안정 버전을 선택합니다. 일치하는 Chromedriver를 사용하려면 `browserVersion`을 `npx playwright-core install --dry-run chromium`이 출력하는 버전으로 설정하세요(예: `browserVersion: '160.0.8195.19'`).
 
-#### 공통 드라이버 옵션
+#### 공통 드라이버 옵션 {#common-driver-options}
 
 모든 드라이버는 서로 다른 구성 매개변수를 제공하지만, WebdriverIO가 이해하고 드라이버나 브라우저를 설정하는 데 사용하는 몇 가지 공통 매개변수가 있습니다:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ Windows에서는 WebdriverIO가 이 바이너리의 버전을 읽을 수 없으�
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ Windows에서는 WebdriverIO가 이 바이너리의 버전을 읽을 수 없으�
 
 :::
 
-#### 커스텀 드라이버 다운로드 호스트
+#### 커스텀 드라이버 다운로드 호스트 {#custom-driver-download-host}
 
 사내 프록시 뒤에서 테스트를 실행하거나 내부 아티팩트 레지스트리에 드라이버를 미러링하는 등의 이유로 환경에서 공개 드라이버 CDN에 접근할 수 없는 경우, 다음 환경 변수를 사용하여 다운로드를 커스텀 호스트로 지정할 수 있습니다:
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### 브라우저별 드라이버 옵션
+#### 브라우저별 드라이버 옵션 {#browser-specific-driver-options}
 
 드라이버에 옵션을 전달하려면 다음 커스텀 capabilities를 사용할 수 있습니다:
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ ADB 드라이버가 실행될 포트입니다.
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ ADB 드라이버가 실행될 포트입니다.
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ stderr 대신 파일에 서버 로그를 기록하며, 로그 레벨을 `INFO`�
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ EdgeDriver에 연결할 수 있는 원격 IP 주소의 쉼표로 구분된 허�
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ EdgeDriver에 연결할 수 있는 요청 출처의 쉼표로 구분된 허용 �
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ EdgeDriver에 연결할 수 있는 요청 출처의 쉼표로 구분된 허용 �
 </TabItem>
 </Tabs>
 
-## 특정 사용 사례를 위한 특수 Capabilities
+## 특정 사용 사례를 위한 특수 Capabilities {#special-capabilities-for-specific-use-cases}
 
 다음은 특정 사용 사례를 달성하기 위해 어떤 capabilities를 적용해야 하는지 보여주는 예시 목록입니다.
 
-### 헤드리스 브라우저 실행
+### 헤드리스 브라우저 실행 {#run-browser-headless}
 
 헤드리스 브라우저를 실행한다는 것은 창이나 UI 없이 브라우저 인스턴스를 실행하는 것을 의미합니다. 이는 주로 디스플레이가 사용되지 않는 CI/CD 환경에서 사용됩니다. 브라우저를 헤드리스 모드로 실행하려면 다음 capabilities를 적용하세요:
 
@@ -409,7 +409,7 @@ Safari는 헤드리스 모드 실행을 [지원하지 않는 것으로](https://
 </TabItem>
 </Tabs>
 
-### 다양한 브라우저 채널 자동화
+### 다양한 브라우저 채널 자동화 {#automate-different-browser-channels}
 
 Chrome Canary처럼 아직 안정 버전으로 출시되지 않은 브라우저 버전을 테스트하려면, capabilities를 설정하고 시작하려는 브라우저를 지정하면 됩니다. 예:
 
@@ -537,7 +537,7 @@ Safari에서 테스트할 때는 [Safari Technology Preview](https://developer.a
 </TabItem>
 </Tabs>
 
-## 커스텀 Capabilities 확장
+## 커스텀 Capabilities 확장 {#extend-custom-capabilities}
 
 특정 capability에 대해 테스트 내에서 사용할 임의의 데이터를 저장하는 등의 목적으로 자체 capabilities 세트를 정의하려면, 예를 들어 다음과 같이 설정할 수 있습니다:
 

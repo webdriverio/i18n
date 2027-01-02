@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 ![Zrzut ekranu Delta reporter](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## Instalacja
+## Instalacja {#installation}
 
 
 Najłatwiejszym sposobem jest utrzymanie `@delta-reporter/wdio-delta-reporter-service` jako devDependency w pliku `package.json`.
@@ -37,7 +37,7 @@ Możesz to zrobić po prostu przez:
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 
 Wtyczka Delta reporter dla WebdriverIO składa się z połączenia [WebdriverIO Service](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) i [Reporter](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter), więc musi być zadeklarowana zarówno jako reporter, jak i usługa w pliku konfiguracyjnym.
@@ -66,7 +66,7 @@ exports.config = {
 ```
 
 
-## Dodawanie zrzutów ekranu i filmów
+## Dodawanie zrzutów ekranu i filmów {#add-screenshots-and-videos}
 
 Zrzuty ekranu mogą być załączone do raportu za pomocą polecenia `sendFileToTest` w hooku afterTest w pliku konfiguracyjnym wdio. Parametry to `type`, `file` i `description`:
 - `type`: Może być `img` lub `video`
@@ -155,7 +155,7 @@ exports.config = {
 }
 ```
 
-## Użycie
+## Użycie {#usage}
 
 Dla każdego uruchomienia testu, wtyczka Delta nasłuchuje na DELTA_LAUNCH_ID. Istnieją dwa główne przypadki:
 
@@ -193,7 +193,7 @@ Poniżej znajduje się przykład kodu dla pliku konfiguracyjnego dla zadania Jen
   }
 ```
 
-## Wysyłanie dodatkowych danych do Delta Reporter
+## Wysyłanie dodatkowych danych do Delta Reporter {#sending-extra-data-to-delta-reporter}
 
 Możliwe jest wysyłanie niestandardowych danych do wyświetlenia w Delta Reporter za pomocą funkcji SmartLinks.
 

@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 ![Screenshot of Delta reporter](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## Installation
+## Installation {#installation}
 
 
 Det enklaste sättet är att behålla `@delta-reporter/wdio-delta-reporter-service` som en devDependency i din `package.json`.
@@ -37,7 +37,7 @@ Du kan enkelt göra det genom:
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## Configuration
+## Configuration {#configuration}
 
 
 Delta reporter WebdriverIO-plugin består av en blandning mellan en [WebdriverIO Service](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) och [Reporter](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter), så den måste deklareras som både reporter och service i konfigurationsfilen.
@@ -66,7 +66,7 @@ exports.config = {
 ```
 
 
-## Add screenshots and videos
+## Add screenshots and videos {#add-screenshots-and-videos}
 
 Skärmbilder kan bifogas till rapporten genom att använda kommandot `sendFileToTest` i afterTest-hook i wdio-konfigurationsfilen. Parametrarna är `type`, `file` och `description`:
 - `type`: Kan vara `img` eller `video`
@@ -155,7 +155,7 @@ exports.config = {
 }
 ```
 
-## Usage
+## Usage {#usage}
 
 För varje testkörning lyssnar Delta-pluginet efter DELTA_LAUNCH_ID. Det finns två huvudsakliga fall:
 
@@ -193,7 +193,7 @@ Nedan är ett exempel på kod för konfigurationsfil för Jenkins-jobb:
   }
 ```
 
-## Sending extra data to Delta Reporter
+## Sending extra data to Delta Reporter {#sending-extra-data-to-delta-reporter}
 
 Det är möjligt att skicka anpassade data som visas i Delta Reporter med hjälp av SmartLinks-funktionen.
 

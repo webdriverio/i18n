@@ -6,7 +6,7 @@ description: "Lo que distingue a WebdriverIO de otras herramientas de automatiza
 
 WebdriverIO es un framework de automatización de pruebas de código abierto para Node.js. Con un único test runner y una única API puedes automatizar navegadores web, aplicaciones móviles nativas e híbridas, aplicaciones de escritorio y extensiones de editores, y además añadir pruebas visuales, de accesibilidad y de componentes. Está gestionado por su comunidad bajo el paraguas de la [OpenJS Foundation](https://openjsf.org/).
 
-## Un framework para cada plataforma
+## Un framework para cada plataforma {#one-framework-for-every-platform}
 
 La mayoría de los equipos entregan más que un sitio web. WebdriverIO te permite probarlo todo con los mismos selectores, aserciones, reporters y configuración de CI:
 
@@ -21,13 +21,13 @@ La mayoría de los equipos entregan más que un sitio web. WebdriverIO te permit
 
 La misma prueba puede incluso controlar varias de ellas a la vez, p. ej., una aplicación móvil y un panel web en un mismo escenario, con [multi-remote](/docs/multiremote).
 
-## Basado en estándares web
+## Basado en estándares web {#built-on-web-standards}
 
 WebdriverIO automatiza los navegadores mediante [WebDriver](https://w3c.github.io/webdriver/) y [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/), los estándares del W3C que todos los fabricantes de navegadores implementan y [prueban](https://wpt.fyi/results/webdriver/tests). Tus pruebas se ejecutan contra las mismas versiones de navegador que tienen tus usuarios, y las interacciones como clics y pulsaciones de teclas las despacha el propio navegador en lugar de emularse con JavaScript. WebDriver BiDi añade simulación de red, eventos de consola y de logs y mucho más en todos los navegadores, no solo en Chromium.
 
 Cuando necesitas capacidades específicas de un navegador, WebdriverIO te da acceso al Chrome DevTools Protocol a través de [Puppeteer](/docs/api/browser/getPuppeteer). Lee más en [Protocolos de automatización](/docs/automationProtocols).
 
-## Impulsado por la comunidad y con gobernanza abierta
+## Impulsado por la comunidad y con gobernanza abierta {#community-driven-and-openly-governed}
 
 WebdriverIO no es un producto de un proveedor de herramientas de pruebas. El proyecto:
 
@@ -37,7 +37,7 @@ WebdriverIO no es un producto de un proveedor de herramientas de pruebas. El pro
 - devuelve el patrocinio a las personas que lo construyen a través de un [programa de estipendios para colaboradores](/blog/2024/02/15/new-contributor-stipend-program)
 - ofrece soporte comunitario gratuito en [Discord](https://discord.webdriver.io) y [GitHub Discussions](https://github.com/webdriverio/webdriverio/discussions)
 
-## Preparado para agentes de programación
+## Preparado para agentes de programación {#ready-for-coding-agents}
 
 La documentación, las herramientas y los artefactos de prueba están diseñados para que los agentes de programación puedan trabajar con WebdriverIO de forma autónoma:
 
@@ -47,7 +47,7 @@ La documentación, las herramientas y los artefactos de prueba están diseñados
 
 Consulta [WebdriverIO para agentes de programación](/docs/ai-agents) para la configuración.
 
-## Todo incluido y fácil de extender
+## Todo incluido y fácil de extender {#batteries-included-easy-to-extend}
 
 - Un [test runner](/docs/testrunner) con soporte para Mocha, Jasmine y Cucumber, ejecución en paralelo, [sharding](/docs/sharding), [reintentos](/docs/retry) y un [modo watch](/docs/watcher)
 - [Espera automática](/docs/autowait) para cada interacción y una [biblioteca de aserciones](/docs/assertion) integrada
@@ -55,11 +55,11 @@ Consulta [WebdriverIO para agentes de programación](/docs/ai-agents) para la co
 - Un [panel de depuración y visor de trazas](/docs/devtools)
 - [Más de 70 servicios y reporters](/docs/ecosystem) para nubes, frameworks y CI, además de APIs sencillas para escribir tus propios [comandos](/docs/customcommands), [servicios](/docs/customservices) y [reporters](/docs/customreporter)
 
-## Cuándo elegir otra opción
+## Cuándo elegir otra opción {#when-to-choose-something-else}
 
 WebdriverIO es una buena opción cuando pruebas más de una plataforma, quieres ejecutar contra navegadores y dispositivos reales o valoras una herramienta independiente y propiedad de la comunidad. Si solo pruebas una única aplicación web en un único navegador y no necesitas dispositivos móviles, de escritorio ni en la nube, una herramienta solo para navegadores puede resultar más ligera para empezar. Si no estás seguro, [crea un proyecto](/docs/gettingstarted) con `npm init wdio@latest` y pruébalo: la configuración lleva aproximadamente un minuto.
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - [Primeros pasos](/docs/gettingstarted) - crea un proyecto y ejecuta tu primera prueba
 - [Tipos de configuración](/docs/setuptypes) - test runner o modo independiente

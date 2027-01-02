@@ -14,7 +14,7 @@ description: "DevTools 메타데이터 탭에서 각 브라우저 세션의 capa
 
 이는 환경별 실패를 진단하고, 올바른 capabilities가 적용되었는지 확인하며, 다중 세션 테스트가 어떻게 동작했는지 이해하는 데 매우 유용합니다.
 
-## 데모
+## 데모 {#demo}
 
-### 📋 메타데이터
+### 📋 메타데이터 {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

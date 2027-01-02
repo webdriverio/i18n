@@ -14,7 +14,7 @@ description: "اجرای جلسات مرورگر و موبایل WebdriverIO MCP
 
 هر پنج ارائه‌دهنده گردش کار یکسانی دارند: اعتبارنامه‌ها را تنظیم کنید، در صورت تمایل یک اپلیکیشن موبایل آپلود کنید، سپس `start_session` را با نام ارائه‌دهنده فراخوانی کنید. تفاوت‌ها، مانند پشتیبانی از تونل و برچسب‌های گزارش‌دهی، در بخش نکات مختص هر ارائه‌دهنده فهرست شده‌اند. برای هر endpoint دیگر W3C WebDriver، به [ارائه‌دهنده خارجی](#external-provider) مراجعه کنید.
 
-## پیش‌نیازها
+## پیش‌نیازها {#prerequisites}
 
 پیش از راه‌اندازی سرور MCP، اعتبارنامه‌های خود را به‌عنوان متغیرهای محیطی تنظیم کنید:
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [تنظیمات حساب](https://testingbot.com/membership)              |
 | Digital.ai   | `DIGITALAI_CLOUD_URL` (میزبان) | `DIGITALAI_ACCESS_KEY`    | حساب Digital.ai Testing شما                                    |
 
-## اتوماسیون مرورگر
+## اتوماسیون مرورگر {#browser-automation}
 
 با تنظیم `provider` در `start_session`، یک جلسه مرورگر را روی هر ارائه‌دهنده ابری اجرا کنید:
 
@@ -95,7 +95,7 @@ start_session({
 
 همه ارائه‌دهندگان از مقادیر `"chrome"`، `"firefox"`، `"edge"` و `"safari"` برای `browser` پشتیبانی می‌کنند. اگر `os` / `osVersion` را حذف کنید، ارائه‌دهنده از مقادیر پیش‌فرض معقول استفاده می‌کند (معمولاً آخرین نسخه Linux برای جلسات مرورگر).
 
-### مقادیر سیستم‌عامل
+### مقادیر سیستم‌عامل {#operating-system-values}
 
 `os` و `osVersion` بدون تغییر به ارائه‌دهنده ارسال می‌شوند، بنابراین از نام‌هایی استفاده کنید که API و مستندات آن ارائه‌دهنده به کار می‌برند. این مقادیر بومیِ هر ارائه‌دهنده هستند و بین ارائه‌دهندگان یکسان‌سازی نمی‌شوند:
 
@@ -109,7 +109,7 @@ start_session({
 
 BrowserStack مقادیر `os` و `osVersion` را به‌عنوان capabilityهای جداگانه ارسال می‌کند. Sauce Labs، TestMu، TestingBot و Digital.ai آن‌ها را با یک فاصله به یک نام پلتفرم واحد تبدیل می‌کنند، بنابراین `macOS` و `15` به `macOS 15` تبدیل می‌شوند. مقدار خالی `osVersion` نادیده گرفته می‌شود.
 
-### مناطق Sauce Labs
+### مناطق Sauce Labs {#sauce-labs-regions}
 
 Sauce Labs از چندین منطقه دیتاسنتر پشتیبانی می‌کند. پارامتر `region` را در `start_session` تنظیم کنید:
 
@@ -124,11 +124,11 @@ start_session({
 
 مقادیر پشتیبانی‌شده: `"us-west-1"`، `"eu-central-1"` (پیش‌فرض)، `"apac-southeast-1"`.
 
-## اتوماسیون اپلیکیشن موبایل
+## اتوماسیون اپلیکیشن موبایل {#mobile-app-automation}
 
 گردش کار موبایل سه مرحله دارد که برای همه ارائه‌دهندگان یکسان است:
 
-### مرحله ۱: اپلیکیشن خود را آپلود کنید
+### مرحله ۱: اپلیکیشن خود را آپلود کنید {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 برای Sauce Labs، پارامتر `region` را مطابق با منطقه ذخیره‌سازی خود اضافه کنید (پیش‌فرض `"eu-central-1"`).
 
-### مرحله ۲: فهرست اپلیکیشن‌های موجود
+### مرحله ۲: فهرست اپلیکیشن‌های موجود {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ list_apps({ provider: "digitalai" })
 
 BrowserStack همچنین از `organizationWide: true` برای فهرست کردن همه آپلودهای سازمان پشتیبانی می‌کند. Sauce Labs پارامتر `region` را می‌پذیرد.
 
-### مرحله ۳: جلسه را شروع کنید
+### مرحله ۳: جلسه را شروع کنید {#step-3-start-the-session}
 
 از مرجع اپلیکیشن برگردانده‌شده توسط `upload_app` یا یک `customId` استفاده کنید:
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## تونل محلی
+## تونل محلی {#local-tunnel}
 
 BrowserStack، Sauce Labs، TestMu و TestingBot از تونل محلی پشتیبانی می‌کنند تا جلسات ابری بتوانند به سرورهای روی دستگاه شما (localhost، محیط‌های staging، سرویس‌های داخلی) دسترسی داشته باشند. Digital.ai از تونل پشتیبانی نمی‌کند و `tunnel` با `provider: "digitalai"` یا `provider: "external"` هیچ تأثیری ندارد.
 
 سرور MCP از یک **پارامتر یکپارچه `tunnel`** استفاده می‌کند که در همه ارائه‌دهندگان به‌طور یکسان عمل می‌کند:
 
-### تونل با مدیریت خودکار (توصیه‌شده)
+### تونل با مدیریت خودکار (توصیه‌شده) {#auto-managed-tunnel-recommended}
 
 سرور MCP تونل را به‌طور خودکار راه‌اندازی و متوقف می‌کند:
 
@@ -239,7 +239,7 @@ start_session({
 
 تونل هنگام بستن جلسه به‌طور خودکار متوقف می‌شود.
 
-### تونل خارجی
+### تونل خارجی {#external-tunnel}
 
 اگر از قبل تونل را در یک فرایند جداگانه اجرا کرده‌اید:
 
@@ -255,7 +255,7 @@ start_session({
 
 مقدار `"external"` به سرور MCP اعلام می‌کند که یک تونل از قبل در حال اجراست؛ این مقدار پرچم‌های capability مناسب را تنظیم می‌کند اما هیچ فرایندی را راه‌اندازی یا متوقف نمی‌کند. `tunnelName` را مطابق با تونل در حال اجرا تنظیم کنید.
 
-### راه‌اندازی دستی تونل
+### راه‌اندازی دستی تونل {#manual-tunnel-setup}
 
 اگر ترجیح می‌دهید تونل را به‌صورت دستی اجرا کنید، دستورالعمل‌های راه‌اندازی را از منبع MCP مربوط به ارائه‌دهنده و پلتفرم خود بخوانید. برای مثال:
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 هر منبع، URL دانلود، دستورات مختص پلتفرم و دستورالعمل‌های daemon را برمی‌گرداند.
 
-## گزارش‌دهی
+## گزارش‌دهی {#reporting}
 
 جلسات را با برچسب‌های پروژه، build و جلسه برای داشبورد ارائه‌دهنده برچسب‌گذاری کنید. این قابلیت در BrowserStack، Sauce Labs، TestMu و TestingBot به‌طور یکسان کار می‌کند. Digital.ai از برچسب جلسه، یا در صورت عدم تنظیم آن، از برچسب پروژه به‌عنوان نام تست استفاده می‌کند؛ `build` ارسال نمی‌شود.
 
@@ -290,28 +290,28 @@ start_session({
 - TestMu: [داشبورد Automation](https://automation.lambdatest.com)
 - TestingBot: [نتایج تست](https://testingbot.com/members)
 
-## نکات مختص هر ارائه‌دهنده
+## نکات مختص هر ارائه‌دهنده {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - جلسات مرورگر: `os` مقادیر `"Windows"` یا `"OS X"` را می‌پذیرد. نسخه‌های Windows: `"10"`، `"11"`. نسخه‌های macOS: `"Ventura"`، `"Sonoma"`، `"Sequoia"`.
 - API مدیریت اپلیکیشن: `organizationWide: true` در `list_apps` همه آپلودهای تیم را فهرست می‌کند.
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **منطقه اهمیت دارد.** منطقه پیش‌فرض `eu-central-1` است. اگر حساب شما در منطقه دیگری است، `region` را در `start_session`، `list_apps` و `upload_app` مطابق با آن تنظیم کنید.
 - جلسات موبایل از `automationName` (`"XCUITest"` یا `"UiAutomator2"`) پشتیبانی می‌کنند؛ مقادیر پیش‌فرض برای هر پلتفرم معقول هستند.
 - `SAUCE_REGION` تنها منطقه را در دستور راه‌اندازی برگردانده‌شده توسط `wdio://saucelabs/local-binary` تغییر می‌دهد (پیش‌فرض `eu-central-1`). این متغیر منطقه را برای `start_session` تنظیم نمی‌کند؛ برای آن، `region` را ارسال کنید.
 - تونل Sauce Connect از طریق بسته npm `saucelabs` به‌طور خودکار مدیریت می‌شود. برای `tunnel: true` به هیچ فایل اجرایی خارجی نیاز نیست.
 
-### TestMu
+### TestMu {#testmu}
 
 - نام ارائه‌دهنده در `start_session`، `list_apps` و `upload_app` برابر `"testmu"` است.
 - جلسات مرورگر به `hub.lambdatest.com` و جلسات موبایل به `mobile-hub.lambdatest.com` متصل می‌شوند؛ این کار به‌طور خودکار انجام می‌شود.
 - تونل از طریق بسته npm `@lambdatest/node-tunnel` به‌طور خودکار مدیریت می‌شود.
 - مدیریت اپلیکیشن موبایل، اپلیکیشن‌های Android و iOS را از طریق فراخوانی‌های جداگانه API دریافت کرده و سپس نتایج را ادغام می‌کند.
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - نام ارائه‌دهنده در `start_session`، `list_apps` و `upload_app` برابر `"testingbot"` است.
 - جلسات مرورگر و موبایل هر دو به `hub.testingbot.com` روی پورت 443 متصل می‌شوند (به‌طور خودکار انجام می‌شود).
@@ -320,7 +320,7 @@ start_session({
 - پارامتر منطقه وجود ندارد — hub مربوط به TestingBot جهانی است.
 - حالت مرورگر موبایل/امولاتور پشتیبانی می‌شود: به‌جای `app`، `platform: "android"` یا `"ios"` را همراه با یک نام `browser` (مثلاً `"chrome"`) تنظیم کنید.
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **میزبان.** `DIGITALAI_CLOUD_URL` میزبان ابری شماست. scheme، پسوند `/wd/hub` و اسلش‌های انتهایی حذف می‌شوند، بنابراین هم `https://cloud.example.com` و هم `cloud.example.com` کار می‌کنند. جلسات به `https://<host>/wd/hub` روی پورت 443 متصل می‌شوند.
 - **اعتبارنامه‌ها.** جلسات، `DIGITALAI_ACCESS_KEY` را به‌عنوان capability کلید دسترسی ارسال می‌کنند. `list_apps` و `upload_app` آن را به‌عنوان توکن Bearer ارسال می‌کنند.
@@ -352,7 +352,7 @@ start_session({
 })
 ```
 
-## ارائه‌دهنده خارجی
+## ارائه‌دهنده خارجی {#external-provider}
 
 `provider: "external"` یک جلسه مرورگر را روی هر endpoint مربوط به W3C WebDriver، مانند Selenium Grid یا یک درایور مستقل، اجرا می‌کند. سرور به endpoint متصل می‌شود و `capabilities` شما را ارسال می‌کند. این حالت هیچ چیزی را راه‌اندازی، متوقف یا تونل نمی‌کند.
 

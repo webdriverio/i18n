@@ -8,7 +8,7 @@ description: "Προσθέστε το περιβάλλον αποσφαλμάτ�
 
 Για να βρείτε γιατί αποτυγχάνει μια δοκιμή, είτε στον υπολογιστή σας είτε μόνο στο CI, ακολουθήστε τον οδηγό [Αποσφαλμάτωση δοκιμών Nightwatch](/docs/devtools/debug-nightwatch-tests). Αυτή η σελίδα είναι η αναφορά για κάθε ρύθμιση και επιλογή.
 
-## Εγκατάσταση
+## Εγκατάσταση {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -18,7 +18,7 @@ npm install @wdio/nightwatch-devtools
 
 ## Ρύθμιση {#setup}
 
-### Τυπικό Nightwatch (σε στυλ mocha)
+### Τυπικό Nightwatch (σε στυλ mocha) {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 Στη λειτουργία live η εκτέλεση παραμένει ανοιχτή αφού ολοκληρωθούν οι δοκιμές σας, ώστε να εξετάσετε τα αποτελέσματα. Κλείστε το παράθυρο DevTools για να την τερματίσετε. Εναλλακτικά, πατήστε Ctrl+C για έξοδο, αφήνοντας το παράθυρο ανοιχτό.
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 Εισαγάγετε το `cucumberHooksPath` μαζί με την κύρια εξαγωγή και περάστε το στην επιλογή `require` του Cucumber. Έτσι καταχωρούνται τα hooks σεναρίων `Before` / `After` και τα hooks βημάτων `BeforeStep` / `AfterStep`, που αντικατοπτρίζουν τη συμπεριφορά `beforeScenario` / `afterScenario` του WebdriverIO service. Ένα hook `After` που εκτελείται πριν από τον τερματισμό αποθηκεύει το trace κάθε σεναρίου όσο η συνεδρία του browser είναι ακόμη ενεργή.
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## Επιλογές ρύθμισης
+## Επιλογές ρύθμισης {#configuration-options}
 
 | Επιλογή | Τύπος | Προεπιλογή | Περιγραφή |
 |--------|------|---------|-------------|
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 Για την πλήρη αναφορά της λειτουργίας screencast (υποστήριξη browsers, διαδρομές εξόδου και στους τρεις προσαρμογείς), δείτε τη [σελίδα Screencast](/docs/devtools/wdio/screencast).
 
-## Καταγραφή BiDi (προαιρετική)
+## Καταγραφή BiDi (προαιρετική) {#bidi-capture-opt-in}
 
 Ενεργοποιήστε την καταγραφή WebDriver BiDi για μηνύματα κονσόλας του browser, εξαιρέσεις JS και αιτήματα δικτύου. Είναι ισοδύναμη με τη διαδρομή που χρησιμοποιεί το selenium-devtools, αφού και οι δύο προσαρμογείς μοιράζονται την ίδια λογική σύνδεσης στο `@wdio/devtools-core`.
 
@@ -177,7 +177,7 @@ desiredCapabilities: {
 
 **Ορίστε `webSocketUrl: true` ακόμη και χωρίς `bidi: true`.** Με αυτό, ο προσαρμογέας καταχωρεί τον collector της σελίδας στην αρχή του εγγράφου σε κάθε σελίδα, ώστε το DOM time-travel να παραμένει ακριβές σε όλες τις πλοηγήσεις. Χωρίς αυτό, ο προσαρμογέας εγχέει τον collector μετά από κάθε πλοήγηση, κάτι που μπορεί να χάσει τις πρώτες στιγμές μιας νέας σελίδας.
 
-## Άμεσες αναγνώσεις WebDriver και απομακρυσμένα grids
+## Άμεσες αναγνώσεις WebDriver και απομακρυσμένα grids {#direct-webdriver-reads-and-remote-grids}
 
 Ορισμένες αναγνώσεις του plugin πηγαίνουν απευθείας στον driver μέσω του HTTP transport του WebDriver, αντί για την ουρά εντολών του Nightwatch:
 
@@ -190,7 +190,7 @@ desiredCapabilities: {
 
 Χρησιμοποιούν τη σύνδεση με την οποία είναι ρυθμισμένο το ίδιο το Nightwatch. Χρησιμοποιείται https όταν έχει οριστεί το `webdriver.ssl`, ή όταν δεν έχει οριστεί και η θύρα είναι 443. Η βασική αυθεντικοποίηση προέρχεται από τα `webdriver.username` και `webdriver.access_key`. Επομένως, ένα απομακρυσμένο grid σε https ή με διαπιστευτήρια δεν χρειάζεται επιπλέον ρύθμιση για το plugin.
 
-## Λειτουργία trace
+## Λειτουργία trace {#trace-mode}
 
 Διαδρομή καταγραφής χωρίς γραφικό περιβάλλον: δεν ανοίγει παράθυρο DevTools. Στο τέλος της συνεδρίας ο προσαρμογέας γράφει ένα φορητό `trace-<sessionId>.zip` (ή κατάλογο) σε φάκελο `test-results/`, δίπλα στον κατάλογο της δοκιμής ή των ρυθμίσεων. Το artifact έχει το ίδιο σχήμα με το artifact trace του WebdriverIO.
 
@@ -201,7 +201,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### Κοκκομετρία και Cucumber
+### Κοκκομετρία και Cucumber {#granularity-and-cucumber}
 
 Το `traceGranularity` καθορίζει τι καλύπτει ένα artifact: `'session'` (προεπιλογή), `'spec'` ή `'test'`.
 
@@ -250,7 +250,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # από το monorepo το�
 
 Το manifest των artifacts εξακολουθεί να αναφέρει κάθε testcase με τη σωστή κατάστασή του. Μόνο η αντιστοίχιση τμημάτων/artifacts ανά δοκιμή συμπτύσσεται. Τα traces σε επίπεδο συνεδρίας και spec δεν επηρεάζονται.
 
-## Παραδείγματα
+## Παραδείγματα {#examples}
 
 Λειτουργικά παραδείγματα βρίσκονται στον κατάλογο `examples/` στο ανώτερο επίπεδο του αποθετηρίου. Κάντε build το workspace μία φορά (`pnpm install && pnpm build`) και έπειτα εκτελέστε από τη ρίζα του αποθετηρίου:
 
@@ -260,7 +260,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # από το monorepo το�
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) (`nightwatch.mobile.conf.cjs`) | Appium (εφαρμογή Clock σε Android· Settings σε iOS με `DEVTOOLS_MOBILE_PLATFORM=ios`) | `pnpm demo:nightwatch:mobile` |
 
-## Κινητά (Appium)
+## Κινητά (Appium) {#mobile-appium}
 
 Οι συνεδρίες Appium καταγράφονται στις λειτουργίες live και trace. Για τη ρύθμιση:
 
@@ -297,7 +297,7 @@ module.exports = {
 
 Οι native συνεδρίες καταγράφουν εντολές, στιγμιότυπα οθόνης και δεδομένα στοιχείων από το δέντρο XML της πλατφόρμας, χωρίς DOM. Στη λειτουργία trace, η λίστα στοιχείων και το δέντρο προσβασιμότητας κάθε ενέργειας δημιουργούνται από τον πηγαίο κώδικα σελίδας της εφαρμογής. Αυτός διαβάζεται μαζί με το στιγμιότυπο οθόνης και στο iOS αποτελεί το μεγαλύτερο μέρος του κόστους καταγραφής. Το webview μιας υβριδικής εφαρμογής καταγράφεται σαν να ήταν ακόμη native. Δοκιμάστε το με `pnpm demo:nightwatch:mobile`, εκτελώντας το από τη ρίζα ενός checkout του αποθετηρίου devtools στο οποίο έχει γίνει build (βήματα ρύθμισης στο [Εκτέλεση παραδείγματος](/docs/devtools/mobile#running-an-example)). Δείτε τη [σελίδα Δοκιμών σε κινητά](/docs/devtools/mobile) για την πλήρη αναφορά για κινητά.
 
-## Δυνατότητες
+## Δυνατότητες {#features}
 
 Ο προσαρμογέας Nightwatch παρέχει την ίδια εμπειρία περιβάλλοντος DevTools με το WebdriverIO. Κάθε δυνατότητα παρακάτω καταγράφεται αυτόματα με τη βασική ρύθμιση `globals: nightwatchDevtools({ port: 3000 })`, χωρίς ρύθμιση ανά δυνατότητα. Η μόνη εξαίρεση είναι τα logs δικτύου, που χρειάζονται επιπλέον `'goog:loggingPrefs': { performance: 'ALL' }`, όπως φαίνεται στη [Ρύθμιση](#setup). Οι σύνδεσμοι οδηγούν στην πλήρη αναφορά κάθε δυνατότητας.
 
@@ -317,7 +317,7 @@ module.exports = {
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## Περιορισμοί
+## Περιορισμοί {#limitations}
 
 Το Nightwatch δεν παρέχει το ίδιο βάθος hooks framework με το WebdriverIO, οπότε υπάρχουν ορισμένες διαφορές σε σχέση με το WDIO DevTools service:
 

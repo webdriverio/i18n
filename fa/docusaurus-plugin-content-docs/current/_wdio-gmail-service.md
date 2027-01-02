@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-gmail-service/edi
 
 یک پلاگین WebdriverIO برای دریافت ایمیل‌ها از جیمیل با استفاده از [Gmail Tester](https://github.com/levz0r/gmail-tester).
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه این است که `wdio-gmail-service` را به‌عنوان یک `devDependency` در فایل package.json خود نگه دارید.
 
@@ -27,13 +27,13 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-gmail-service/edi
 npm install wdio-gmail-service --save-dev
 ```
 
-## استفاده
+## استفاده {#usage}
 
-### احراز هویت جیمیل
+### احراز هویت جیمیل {#gmail-authentication}
 
 شما باید دستورالعمل‌های [Gmail Tester](https://github.com/levz0r/gmail-tester) را برای ایجاد `credentials.json` (فایل احراز هویت OAuth2) و `token.json` (توکن OAuth2) دنبال کنید.
 
-### پیکربندی
+### پیکربندی {#configuration}
 
 سرویس را با اضافه کردن `gmail` به لیست سرویس‌ها اضافه کنید، به عنوان مثال:
 
@@ -53,23 +53,23 @@ export const config = {
 };
 ```
 
-## گزینه‌های سرویس
+## گزینه‌های سرویس {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 مسیر مطلق به فایل JSON اعتبارنامه.
 
 نوع: `string`
 
 الزامی: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 مسیر مطلق به فایل JSON توکن.
 
 نوع: `string`
 
 الزامی: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 فاصله زمانی بین بررسی‌های صندوق ورودی جیمیل.
 
 نوع: `number`
@@ -78,7 +78,7 @@ export const config = {
 
 الزامی: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 حداکثر زمان انتظار برای یافتن ایمیل برای فیلترهای داده شده.
 
 نوع: `number`
@@ -88,7 +88,7 @@ export const config = {
 الزامی: `false`
 
 
-## نوشتن تست‌ها
+## نوشتن تست‌ها {#writing-tests}
 
 در تست WebdriverIO خود، اکنون می‌توانید بررسی کنید که آیا ایمیلی دریافت شده است یا خیر.
 
@@ -102,46 +102,46 @@ describe('Example', () => {
 })
 ```
 
-## پارامترهای `checkInbox`
+## پارامترهای `checkInbox` {#checkinbox-parameters}
 
 پارامترهای دستور حداقل به یکی از `from`، `to` یا `subject` نیاز دارند:
 
-### `from`
+### `from` {#from}
 فیلتر کردن بر اساس آدرس ایمیل فرستنده.
 
 نوع: `String`
 
-### `to`
+### `to` {#to}
 فیلتر کردن بر اساس آدرس ایمیل گیرنده.
 
 نوع: `String`
 
-### `subject`
+### `subject` {#subject}
 فیلتر کردن بر اساس موضوع ایمیل.
 
 نوع: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 برای دریافت متن رمزگشایی شده ایمیل‌ها روی true تنظیم کنید.
 
 نوع: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 برای دریافت پیوست‌های ایمیل با کدگذاری base64 روی true تنظیم کنید.
 
 نوع: `boolean`
 
-### `before`
+### `before` {#before}
 فیلتر پیام‌های دریافت شده قبل از تاریخ مشخص شده.
 
 نوع: `Date`
 
-### `after`
+### `after` {#after}
 فیلتر پیام‌های دریافت شده بعد از تاریخ مشخص شده.
 
 نوع: `Date`
 
-### `label`
+### `label` {#label}
 برچسب پیش‌فرض 'INBOX' است، اما می‌تواند به 'SPAM'، 'TRASH' یا یک برچسب سفارشی تغییر کند. برای فهرست کامل برچسب‌های داخلی، به https://developers.google.com/gmail/api/guides/labels?hl=en مراجعه کنید
 
 نوع: `String`

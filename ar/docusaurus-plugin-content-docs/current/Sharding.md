@@ -6,7 +6,7 @@ description: "قسّم مجموعة اختباراتك على عدة أجهزة 
 
 بشكل افتراضي، يقوم WebdriverIO بتشغيل الاختبارات بالتوازي ويسعى إلى الاستخدام الأمثل لأنوية المعالج على جهازك. ولتحقيق قدر أكبر من التوازي، يمكنك توسيع نطاق تنفيذ اختبارات WebdriverIO بشكل أكبر عن طريق تشغيل الاختبارات على عدة أجهزة في وقت واحد. نطلق على هذا النمط من التشغيل اسم "التجزئة" (sharding).
 
-## تجزئة الاختبارات بين عدة أجهزة
+## تجزئة الاختبارات بين عدة أجهزة {#sharding-tests-between-multiple-machines}
 
 لتجزئة مجموعة الاختبارات، مرّر `--shard=x/y` إلى سطر الأوامر. على سبيل المثال، لتقسيم المجموعة إلى أربعة أجزاء، يشغّل كل منها ربع الاختبارات:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 الآن، إذا قمت بتشغيل هذه الأجزاء بالتوازي على أجهزة كمبيوتر مختلفة، فستكتمل مجموعة اختباراتك أسرع بأربع مرات.
 
-## مثال على GitHub Actions
+## مثال على GitHub Actions {#github-actions-example}
 
 يدعم GitHub Actions [تجزئة الاختبارات بين عدة مهام](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) باستخدام الخيار [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix). سيقوم خيار المصفوفة بتشغيل مهمة منفصلة لكل تركيبة ممكنة من الخيارات المقدمة.
 

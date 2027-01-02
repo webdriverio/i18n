@@ -8,7 +8,7 @@ WebdriverIO wykorzystuje Appium do uruchamiania testów na emulatorach mobilnych
 
 Ogólne informacje o konfiguracji Appium i opcjach capabilities znajdziesz w [dokumentacji usługi Appium](https://webdriver.io/docs/appium-service/).
 
-## Instalowanie zależności
+## Instalowanie zależności {#installing-dependencies}
 
 Aby testować aplikacje Flutter, zainstaluj usługę Appium oraz pakiet Flutter finder:
 
@@ -16,11 +16,11 @@ Aby testować aplikacje Flutter, zainstaluj usługę Appium oraz pakiet Flutter 
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### Instalowanie Appium Flutter Driver
+### Instalowanie Appium Flutter Driver {#installing-the-appium-flutter-driver}
 
 Appium Flutter Driver (`appium-flutter-driver`) możesz zainstalować na jeden z dwóch sposobów:
 
-#### Opcja 1: Jako zależność deweloperska (zalecane dla CI/CD)
+#### Opcja 1: Jako zależność deweloperska (zalecane dla CI/CD) {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 Dodanie sterownika bezpośrednio do `devDependencies` gwarantuje, że wszyscy członkowie zespołu oraz potoki CI/CD będą mieli sterownik zainstalowany automatycznie, bez konieczności wykonywania dodatkowych kroków konfiguracyjnych:
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### Opcja 2: Przez Appium CLI (konfiguracja lokalna)
+#### Opcja 2: Przez Appium CLI (konfiguracja lokalna) {#option-2-via-appium-cli-local-setup}
 
 Alternatywnie możesz zainstalować sterownik lokalnie w swoim środowisku Appium za pomocą Appium CLI:
 
@@ -41,7 +41,7 @@ Alternatywnie możesz zainstalować sterownik lokalnie w swoim środowisku Appiu
 npx appium driver install flutter
 ```
 
-### Przegląd pakietów
+### Przegląd pakietów {#package-overview}
 
 Te pakiety zapewniają:
 - **`@wdio/appium-service` i `appium`**: Uruchamiają serwer Appium i zarządzają nim podczas wykonywania testów.

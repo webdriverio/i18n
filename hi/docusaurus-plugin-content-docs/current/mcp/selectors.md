@@ -12,7 +12,7 @@ WebdriverIO MCP सर्वर वेब पेजों और मोबाइ
 
 :::
 
-## वेब सेलेक्टर्स
+## वेब सेलेक्टर्स {#web-selectors}
 
 ब्राउज़र ऑटोमेशन के लिए, MCP सर्वर सभी मानक WebdriverIO सेलेक्टर्स का समर्थन करता है। सबसे अधिक उपयोग किए जाने वाले सेलेक्टर्स में शामिल हैं:
 
@@ -26,11 +26,11 @@ WebdriverIO MCP सर्वर वेब पेजों और मोबाइ
 
 विस्तृत उदाहरणों और सर्वोत्तम प्रथाओं के लिए, [Selectors](/docs/selectors) दस्तावेज़ीकरण देखें।
 
-## मोबाइल सेलेक्टर्स
+## मोबाइल सेलेक्टर्स {#mobile-selectors}
 
 मोबाइल सेलेक्टर्स Appium के माध्यम से iOS और Android दोनों प्लेटफ़ॉर्म पर काम करते हैं।
 
-### Accessibility ID (अनुशंसित)
+### Accessibility ID (अनुशंसित) {#accessibility-id-recommended}
 
 Accessibility IDs **सबसे विश्वसनीय क्रॉस-प्लेटफ़ॉर्म सेलेक्टर** हैं। ये iOS और Android दोनों पर काम करते हैं और ऐप अपडेट के दौरान स्थिर रहते हैं।
 
@@ -52,9 +52,9 @@ Accessibility IDs **सबसे विश्वसनीय क्रॉस-प
 - आपके ऐप की बेहतर एक्सेसिबिलिटी
 :::
 
-### Android सेलेक्टर्स
+### Android सेलेक्टर्स {#android-selectors}
 
-#### UiAutomator
+#### UiAutomator {#uiautomator}
 
 UiAutomator सेलेक्टर्स Android के लिए शक्तिशाली और तेज़ हैं।
 
@@ -81,7 +81,7 @@ android=new UiSelector().className("android.widget.Button").text("Login")
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
-#### Resource ID
+#### Resource ID {#resource-id}
 
 Resource IDs Android पर स्थिर एलिमेंट पहचान प्रदान करते हैं।
 
@@ -93,7 +93,7 @@ id=com.example.app:id/login_button
 id=login_button
 ```
 
-#### XPath (Android)
+#### XPath (Android) {#xpath-android}
 
 XPath Android पर काम करता है लेकिन UiAutomator से धीमा है।
 
@@ -111,9 +111,9 @@ XPath Android पर काम करता है लेकिन UiAutomator �
 //android.widget.LinearLayout/android.widget.Button[1]
 ```
 
-### iOS सेलेक्टर्स
+### iOS सेलेक्टर्स {#ios-selectors}
 
-#### Predicate String
+#### Predicate String {#predicate-string}
 
 iOS Predicate Strings iOS ऑटोमेशन के लिए तेज़ और शक्तिशाली हैं।
 
@@ -157,7 +157,7 @@ iOS Predicate Strings iOS ऑटोमेशन के लिए तेज़ �
 | `AND`        | लॉजिकल AND             |
 | `OR`         | लॉजिकल OR              |
 
-#### Class Chain
+#### Class Chain {#class-chain}
 
 iOS Class Chains अच्छे प्रदर्शन के साथ पदानुक्रमित एलिमेंट लोकेशन प्रदान करते हैं।
 
@@ -181,7 +181,7 @@ iOS Class Chains अच्छे प्रदर्शन के साथ प�
 -ios class chain:**/XCUIElementTypeButton[-1]
 ```
 
-#### XPath (iOS)
+#### XPath (iOS) {#xpath-ios}
 
 XPath iOS पर काम करता है लेकिन predicate strings से धीमा है।
 
@@ -199,18 +199,18 @@ XPath iOS पर काम करता है लेकिन predicate strings
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
-## क्रॉस-प्लेटफ़ॉर्म सेलेक्टर रणनीति
+## क्रॉस-प्लेटफ़ॉर्म सेलेक्टर रणनीति {#cross-platform-selector-strategy}
 
 जब ऐसे टेस्ट लिख रहे हों जिन्हें iOS और Android दोनों पर काम करना हो, तो इस प्राथमिकता क्रम का उपयोग करें:
 
-### 1. Accessibility ID (सर्वोत्तम)
+### 1. Accessibility ID (सर्वोत्तम) {#1-accessibility-id-best}
 
 ```text
 # दोनों प्लेटफ़ॉर्म पर काम करता है
 ~loginButton
 ```
 
-### 2. कंडीशनल लॉजिक के साथ प्लेटफ़ॉर्म-विशिष्ट
+### 2. कंडीशनल लॉजिक के साथ प्लेटफ़ॉर्म-विशिष्ट {#2-platform-specific-with-conditional-logic}
 
 जब accessibility IDs उपलब्ध न हों, तो प्लेटफ़ॉर्म-विशिष्ट सेलेक्टर्स का उपयोग करें:
 
@@ -224,7 +224,7 @@ android=new UiSelector().text("Login")
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (अंतिम विकल्प)
+### 3. XPath (अंतिम विकल्प) {#3-xpath-last-resort}
 
 XPath दोनों प्लेटफ़ॉर्म पर काम करता है लेकिन अलग-अलग एलिमेंट प्रकारों के साथ:
 
@@ -238,9 +238,9 @@ XPath दोनों प्लेटफ़ॉर्म पर काम कर�
 //XCUIElementTypeButton[@label='Login']
 ```
 
-## एलिमेंट प्रकार संदर्भ
+## एलिमेंट प्रकार संदर्भ {#element-types-reference}
 
-### Android एलिमेंट प्रकार
+### Android एलिमेंट प्रकार {#android-element-types}
 
 | प्रकार                         | विवरण              |
 | ----------------------------- | ------------------ |
@@ -257,7 +257,7 @@ XPath दोनों प्लेटफ़ॉर्म पर काम कर�
 | `android.widget.RecyclerView` | रीसाइक्लर व्यू       |
 | `android.widget.ScrollView`   | स्क्रॉल कंटेनर      |
 
-### iOS एलिमेंट प्रकार
+### iOS एलिमेंट प्रकार {#ios-element-types}
 
 | प्रकार                            | विवरण             |
 | -------------------------------- | ----------------- |
@@ -274,9 +274,9 @@ XPath दोनों प्लेटफ़ॉर्म पर काम कर�
 | `XCUIElementTypeCollectionView`  | कलेक्शन व्यू       |
 | `XCUIElementTypeScrollView`      | स्क्रॉल व्यू        |
 
-## सर्वोत्तम प्रथाएँ
+## सर्वोत्तम प्रथाएँ {#best-practices}
 
-### करें
+### करें {#do}
 
 - स्थिर, क्रॉस-प्लेटफ़ॉर्म सेलेक्टर्स के लिए **accessibility IDs का उपयोग करें**
 - टेस्टिंग के लिए वेब एलिमेंट्स में **data-testid एट्रिब्यूट्स जोड़ें**
@@ -284,14 +284,14 @@ XPath दोनों प्लेटफ़ॉर्म पर काम कर�
 - iOS पर XPath की तुलना में **predicate strings को प्राथमिकता दें**
 - **सेलेक्टर्स को सरल** और विशिष्ट रखें
 
-### न करें
+### न करें {#dont}
 
 - **लंबे XPath एक्सप्रेशन्स से बचें** - ये धीमे और नाज़ुक होते हैं
 - डायनामिक लिस्ट्स के लिए **इंडेक्स पर निर्भर न रहें**
 - स्थानीयकृत (localized) ऐप्स के लिए **टेक्स्ट-आधारित सेलेक्टर्स से बचें**
 - **एब्सोल्यूट XPath का उपयोग न करें** (रूट से शुरू होने वाला)
 
-### अच्छे बनाम खराब सेलेक्टर्स के उदाहरण
+### अच्छे बनाम खराब सेलेक्टर्स के उदाहरण {#examples-of-good-vs-bad-selectors}
 
 ```text
 # अच्छा - स्थिर accessibility ID
@@ -313,23 +313,23 @@ android=new UiSelector().resourceId("com.app:id/submit")
 android=new UiSelector().text("Submit")
 ```
 
-## सेलेक्टर्स की डिबगिंग
+## सेलेक्टर्स की डिबगिंग {#debugging-selectors}
 
-### वेब (Chrome DevTools)
+### वेब (Chrome DevTools) {#web-chrome-devtools}
 
 1. Chrome DevTools खोलें (F12)
 2. एलिमेंट्स का निरीक्षण करने के लिए Elements पैनल का उपयोग करें
 3. किसी एलिमेंट पर राइट-क्लिक करें → Copy → Copy selector
 4. Console में सेलेक्टर्स का परीक्षण करें: `document.querySelector('your-selector')`
 
-### मोबाइल (Appium Inspector)
+### मोबाइल (Appium Inspector) {#mobile-appium-inspector}
 
 1. Appium Inspector शुरू करें
 2. अपने चल रहे सेशन से कनेक्ट करें
 3. सभी उपलब्ध एट्रिब्यूट्स देखने के लिए एलिमेंट्स पर क्लिक करें
 4. सेलेक्टर्स का परीक्षण करने के लिए "Search for element" फ़ीचर का उपयोग करें
 
-### `get_elements` का उपयोग
+### `get_elements` का उपयोग {#using-get_elements}
 
 iOS, Android और Electron सेशन्स पर, `get_elements` टूल प्रत्येक एलिमेंट के लिए कई सेलेक्टर रणनीतियाँ लौटाता है:
 
@@ -339,7 +339,7 @@ Ask: "Get all visible elements on the screen"
 
 यह पहले से जनरेट किए गए सेलेक्टर्स के साथ एलिमेंट्स लौटाता है जिनका आप सीधे उपयोग कर सकते हैं।
 
-#### उन्नत विकल्प
+#### उन्नत विकल्प {#advanced-options}
 
 एलिमेंट खोज पर अधिक नियंत्रण के लिए:
 
@@ -356,7 +356,7 @@ Get visible elements with includeContainers enabled
 
 रिस्पॉन्स पेजिनेटेड होता है: `total`, `showing`, `hasMore`, और `elements` फ़ील्ड्स वाला एक ऑब्जेक्ट, जो JSON के बजाय TOON के रूप में एन्कोड किया गया होता है।
 
-### `snapshot` का उपयोग (ब्राउज़र)
+### `snapshot` का उपयोग (ब्राउज़र) {#using-snapshot-browser}
 
 ब्राउज़र्स में, `get_elements` सूचीबद्ध नहीं होता, इसलिए `snapshot` का उपयोग करें। यह पेज को refs के साथ एक एक्सेसिबिलिटी ट्री के रूप में लौटाता है, जैसे `button "Save" [ref=e3]`। किसी ref को `click_element`, `set_value`, या `select_option` में पास करें, या कई refs को `perform_actions` में पास करें।
 
@@ -371,7 +371,7 @@ Take a snapshot with find "Save"
 Take a snapshot with full enabled
 ```
 
-### `get_accessibility_tree` का उपयोग (Electron सेशन्स)
+### `get_accessibility_tree` का उपयोग (Electron सेशन्स) {#using-get_accessibility_tree-electron-sessions}
 
 `get_accessibility_tree` केवल Electron सेशन्स के लिए सूचीबद्ध होता है। यह ARIA रोल के अनुसार फ़िल्टर करता है और पेजिनेट करता है:
 

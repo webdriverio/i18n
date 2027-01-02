@@ -4,17 +4,17 @@ title: För webbapplikationer
 description: "Integrera WebdriverIO-tester för webbapplikationer med BrowserStack Percy för visuell testning, från att skapa ett projekt till att köra byggen."
 ---
 
-## Integrera dina WebdriverIO-tester med Percy
+## Integrera dina WebdriverIO-tester med Percy {#integrate-your-webdriverio-tests-with-percy}
 
 Innan integrationen kan du utforska [Percys exempelbyggeshandledning för WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Integrera dina automatiserade WebdriverIO-tester med BrowserStack Percy. Här är en översikt över integrationsstegen:
 
-### Steg 1: Skapa ett Percy-projekt
+### Steg 1: Skapa ett Percy-projekt {#step-1-create-a-percy-project}
 [Logga in](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) på Percy. Skapa ett projekt av typen Web i Percy och namnge sedan projektet. När projektet har skapats genererar Percy en token. Anteckna den. Du behöver använda den för att ställa in din miljövariabel i nästa steg.
 
 För mer information om hur du skapar ett projekt, se [Skapa ett Percy-projekt](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Steg 2: Ställ in projekttoken som en miljövariabel
+### Steg 2: Ställ in projekttoken som en miljövariabel {#step-2-set-the-project-token-as-an-environment-variable}
 
 Kör följande kommando för att ställa in PERCY_TOKEN som en miljövariabel:
 
@@ -24,7 +24,7 @@ $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Steg 3: Installera Percy-beroenden
+### Steg 3: Installera Percy-beroenden {#step-3-install-percy-dependencies}
 
 Installera de komponenter som krävs för att upprätta integrationsmiljön för din testsvit.
 
@@ -34,7 +34,7 @@ För att installera beroendena, kör följande kommando:
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### Steg 4: Uppdatera ditt testskript
+### Steg 4: Uppdatera ditt testskript {#step-4-update-your-test-script}
 
 Importera Percy-biblioteket för att använda den metod och de attribut som krävs för att ta skärmdumpar.
 Följande exempel använder funktionen percySnapshot() i asynkront läge:
@@ -78,7 +78,7 @@ Argumenten för snapshot-metoden är:
 ```sh
 percySnapshot(name[, options])
 ```
-### Fristående läge
+### Fristående läge {#standalone-mode}
 
 ```sh
 percySnapshot(browser, name[, options])
@@ -90,7 +90,7 @@ percySnapshot(browser, name[, options])
 
 För mer information, se [Percy snapshot](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Steg 5: Kör Percy
+### Steg 5: Kör Percy {#step-5-run-percy}
 Kör dina tester med kommandot `percy exec` enligt nedan:
 
 Om du inte kan använda kommandot `percy:exec` eller föredrar att köra dina tester via IDE:ns körningsalternativ kan du använda kommandona `percy:exec:start` och `percy:exec:stop`. För mer information, besök [Kör Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
@@ -114,7 +114,7 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## Besök följande sidor för mer information:
+## Besök följande sidor för mer information: {#visit-the-following-pages-for-more-details}
 - [Integrera dina WebdriverIO-tester med Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Sida om miljövariabler](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Integrera med BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) om du använder BrowserStack Automate.

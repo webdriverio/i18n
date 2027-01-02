@@ -10,7 +10,7 @@ WebdriverIO는 WebDriver 및 Appium 프로토콜을 기본적으로 지원하는
 
 ---
 
-### 아키텍처적 과제: Flutter가 다른 이유
+### 아키텍처적 과제: Flutter가 다른 이유 {#the-architectural-challenge-why-flutter-is-different}
 
 표준 네이티브 모바일 앱(Android의 Kotlin/Java 또는 iOS의 Swift/Objective-C)을 자동화할 때, Appium 드라이버(Android용 `UiAutomator2`, iOS용 `XCUITest`)는 운영 체제의 네이티브 접근성 트리를 조회하여 애플리케이션을 검사하고 상호 작용하는 접근 지점 역할을 합니다. 이러한 드라이버는 OS 수준의 UI 컴포넌트(버튼, 입력 필드, 레이블)를 읽고 ID, Accessibility ID, XPath와 같은 표준 로케이터 전략을 사용하여 이를 검사 도구와 테스트 스크립트에 노출합니다.
 
@@ -18,12 +18,12 @@ Flutter는 다르게 동작합니다:
 
 Flutter는 운영 체제의 네이티브 UI 컴포넌트를 사용하지 않습니다. 대신 내부에 호스팅된 그래픽 엔진을 통해 렌더링되는 캔버스 위에 UI를 직접 그립니다. 프레임워크가 자체 위젯을 픽셀 단위로 그리는 것입니다.
 
-#### 기존 자동화에 미치는 영향
+#### 기존 자동화에 미치는 영향 {#impact-on-traditional-automation}
 표준 네이티브 드라이버와 인스펙터에게 Flutter 앱은 종종 하나의 그래픽 표면으로 보입니다. 내부 위젯(버튼이나 텍스트 필드 등)은 기본적으로 OS 접근성 트리에 존재하지 않습니다. 그 결과, 표준 네이티브 로케이터 전략으로는 Flutter 내부 위젯과 직접 상호 작용할 수 없습니다.
 
 ---
 
-### WebdriverIO와 Appium이 Flutter를 처리하는 방법
+### WebdriverIO와 Appium이 Flutter를 처리하는 방법 {#how-webdriverio-and-appium-handle-flutter}
 
 WebdriverIO와 Appium은 Flutter의 내부 위젯 트리와 상호 작용하는 데 필요한 도구를 제공하지만, 프로젝트에 적합한 드라이버와 로케이터 확장을 설치하고 구성해야 합니다.
 

@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 WebdriverIO automatycznie wykryje, czy te zależności są zainstalowane, i skompiluje za Ciebie konfigurację oraz testy. Upewnij się, że plik `tsconfig.json` znajduje się w tym samym katalogu co konfiguracja WDIO.
 
-#### Niestandardowy TSConfig
+#### Niestandardowy TSConfig {#custom-tsconfig}
 
 Jeśli potrzebujesz ustawić inną ścieżkę dla `tsconfig.json`, ustaw zmienną środowiskową TSCONFIG_PATH na wybraną ścieżkę lub użyj [ustawienia tsConfigPath](/docs/configurationfile) w konfiguracji wdio.
 
 Alternatywnie możesz użyć [zmiennej środowiskowej](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) dla `tsx`.
 
-#### Niestandardowe warunki eksportu
+#### Niestandardowe warunki eksportu {#custom-export-conditions}
 
 Jeśli pakiet używa niestandardowego warunku w polach `exports` lub `imports` swojego `package.json`, na przykład monorepo, które używa warunku `development` do ładowania źródeł TypeScript zamiast zbudowanego JavaScriptu, musisz włączyć ten warunek w Node.js podczas uruchamiania WebdriverIO. Ustawienie `compilerOptions.customConditions` w `tsconfig.json` nie wystarczy: konfiguruje ono jedynie rozwiązywanie typów przez TypeScript, a [`tsx` go nie uwzględnia](https://github.com/privatenumber/tsx/issues/574) w czasie wykonywania.
 
@@ -47,11 +47,11 @@ Pamiętaj, że `runnerEnv` wpływa tylko na procesy robocze. Nie ma wpływu na p
 
 Zobacz dokumentację Node.js dotyczącą [rozwiązywania warunków użytkownika](https://nodejs.org/api/packages.html#resolving-user-conditions), aby dowiedzieć się, jak warunki wybierają eksporty pakietu.
 
-#### Sprawdzanie typów
+#### Sprawdzanie typów {#type-checking}
 
 Pamiętaj, że `tsx` nie obsługuje sprawdzania typów - jeśli chcesz sprawdzać typy, musisz to zrobić w osobnym kroku za pomocą `tsc`.
 
-## Konfiguracja frameworka
+## Konfiguracja frameworka {#framework-setup}
 
 Twój `tsconfig.json` potrzebuje następujących ustawień:
 
@@ -66,7 +66,7 @@ Twój `tsconfig.json` potrzebuje następujących ustawień:
 Unikaj jawnego importowania `webdriverio` lub `@wdio/sync`.
 Typy `WebdriverIO` i `WebDriver` są dostępne z dowolnego miejsca po dodaniu ich do `types` w `tsconfig.json`. Jeśli używasz dodatkowych usług WebdriverIO, wtyczek lub pakietu automatyzacji `devtools`, dodaj je również do listy `types`, ponieważ wiele z nich udostępnia dodatkowe typy.
 
-## Typy frameworków
+## Typy frameworków {#framework-types}
 
 W zależności od używanego frameworka musisz dodać typy tego frameworka do właściwości types w `tsconfig.json`, a także zainstalować jego definicje typów. Jest to szczególnie ważne, jeśli chcesz mieć obsługę typów dla wbudowanej biblioteki asercji [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio).
 
@@ -129,7 +129,7 @@ Na przykład, jeśli zdecydujesz się użyć frameworka Mocha, musisz zainstalow
 </TabItem>
 </Tabs>
 
-## Usługi
+## Usługi {#services}
 
 Jeśli używasz usług, które dodają komendy do zakresu przeglądarki, musisz je również uwzględnić w `tsconfig.json`. Na przykład, jeśli używasz `@wdio/lighthouse-service`, upewnij się, że dodałeś ją również do `types`, np.:
 
@@ -148,7 +148,7 @@ Jeśli używasz usług, które dodają komendy do zakresu przeglądarki, musisz 
 
 Dodanie usług i reporterów do konfiguracji TypeScript wzmacnia również bezpieczeństwo typów pliku konfiguracyjnego WebdriverIO.
 
-## Definicje typów
+## Definicje typów {#type-definitions}
 
 Podczas uruchamiania komend WebdriverIO wszystkie właściwości są zazwyczaj otypowane, więc nie musisz importować dodatkowych typów. Istnieją jednak przypadki, w których chcesz zdefiniować zmienne z wyprzedzeniem. Aby zapewnić ich bezpieczeństwo typów, możesz użyć wszystkich typów zdefiniowanych w pakiecie [`@wdio/types`](https://www.npmjs.com/package/@wdio/types). Na przykład, jeśli chcesz zdefiniować opcje zdalne dla `webdriverio`, możesz zrobić:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## Wskazówki i porady
+## Wskazówki i porady {#tips-and-hints}
 
-### Kompilacja i linting
+### Kompilacja i linting {#compile--lint}
 
 Aby mieć całkowitą pewność, możesz rozważyć stosowanie najlepszych praktyk: kompiluj swój kod kompilatorem TypeScript (uruchom `tsc` lub `npx tsc`) i uruchamiaj [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) w [hooku pre-commit](https://github.com/typicode/husky).

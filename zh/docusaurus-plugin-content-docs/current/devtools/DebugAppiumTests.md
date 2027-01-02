@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 一个失败的 Appium 测试会给出一个错误，例如 `NoSuchElementError` 或等待超时，但不会告诉你那一刻屏幕上显示的是什么，或者屏幕上有哪些元素。[WebdriverIO DevTools](/docs/devtools) 会逐步录制 Appium 测试运行过程：记录每条命令及其参数和结果，并在每条可能改变屏幕的命令（点击、输入、滑动）之后保存一张截图；在原生应用中，还会保存应用在该时刻的元素树。你可以在运行结束后回放录制内容，从而无需重新运行测试就能看出它失败的原因。它适用于 WebdriverIO、Selenium（JavaScript）、Nightwatch 以及使用 Appium 客户端的 Python，支持 Android 和 iOS，适用于原生应用、混合应用和移动浏览器。它可以在你的机器上和 CI 中运行，录制内容是一个你可以保留的文件。
 
-## 录制内容包含什么
+## 录制内容包含什么 {#what-a-recording-contains}
 
 | 会话 | 每个步骤包含 |
 | --- | --- |
@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 
 原生应用没有 DOM 或控制台，Appium 也不提供网络事件。要列出原生 Android 应用的请求，请按照[原生应用网络](/docs/devtools/mobile#native-app-network)中的说明添加 appium-interceptor 插件。[移动端测试](/docs/devtools/mobile)页面列出了每个适配器所捕获内容的完整列表。
 
-## 设置 DevTools
+## 设置 DevTools {#set-up-devtools}
 
 下面的设置以 **trace 模式**进行录制：它为每个测试写入一个可回放的 trace，并且只保留失败的测试（Nightwatch 为每个会话写入一个 trace，并全部保留）。原生步骤的元素树只在 trace 模式下获取。像往常一样启动 Appium；示例假定它监听在 `127.0.0.1:4723`。
 
@@ -169,7 +169,7 @@ trace 选项在下一节中通过命令行传入。该适配器需要 Python 3.1
 
 对于 iOS，请使用 `'appium:automationName': 'XCUITest'` 以及你应用的 `.app` 或 bundle id。设备设置、驱动版本以及 Appium 3 或 4 的内容请参见[前提条件](/docs/devtools/mobile#prerequisites)。
 
-## 逐步回放失败的 Appium 测试
+## 逐步回放失败的 Appium 测试 {#replay-a-failed-appium-test-step-by-step}
 
 运行失败的测试：
 
@@ -258,7 +258,7 @@ npx -p @wdio/devtools-backend show-trace tests/test-results/
 
 如果不想安装任何东西就打开 trace，可以将文件夹拖放到 [trace.webdriver.io](https://trace.webdriver.io) 上；文件会在你的浏览器标签页中读取，不会上传到任何地方。
 
-## 回放仅在 CI 中失败的测试
+## 回放仅在 CI 中失败的测试 {#replay-a-test-that-fails-only-in-ci}
 
 同样的配置也适用于无法打开窗口的 CI 环境。将 `test-results/` 文件夹作为构建产物上传，然后按上述方式打开；使用 `retain-on-failure` 时，成功的运行不会留下任何需要上传的内容。在 GitHub Actions 中：
 
@@ -276,7 +276,7 @@ npx -p @wdio/devtools-backend show-trace tests/test-results/
 
 在分享 trace 之前，请为密码、API 令牌和其他敏感值添加[密钥](/docs/devtools/dashboard#secret-redaction)。
 
-## 调试不稳定的 Appium 测试
+## 调试不稳定的 Appium 测试 {#debug-a-flaky-appium-test}
 
 不稳定的测试在一次运行中失败，在下一次运行中又通过，原因通常是元素尚未出现在屏幕上、动画仍在进行，或者键盘遮挡了目标元素。将失败的尝试与通过的尝试一起保留，并比较它们的步骤。
 
@@ -288,15 +288,15 @@ npx -p @wdio/devtools-backend show-trace tests/test-results/
 
 每次尝试都会写入各自的文件夹，重试的文件夹带有 `-retry1` 后缀。打开两者，找出截图或元素树出现差异的第一个步骤。Python 和 Nightwatch 适配器无法知道它们录制的是第几次尝试，因此在排查不稳定问题的运行中请保留所有 trace：在 pytest 下使用 `--devtools-trace-policy on`。上面的 Nightwatch 配置已经会保留所有 trace。
 
-## 实时观看运行过程
+## 实时观看运行过程 {#watch-a-run-live}
 
 省略 `mode: 'trace'`（在 pytest 下则省略 `--devtools-trace-*` 选项，改为传入 `--devtools`），即可在测试运行时打开 DevTools 仪表板。它会实时显示每条命令及其截图。每个步骤的元素树仅在 trace 模式下录制。
 
-## 将失败交给编程智能体
+## 将失败交给编程智能体 {#hand-a-failure-to-a-coding-agent}
 
 每个 trace 都包含 `transcript.md`，这是一份 Markdown 格式的测试命令摘要，包含选择器、值和错误。让你的智能体查看失败测试的 trace，并要求它先阅读 `transcript.md`，或者在播放器的 **Transcript** 标签页中点击 **Copy**。其余设置请参见 [AI 智能体](/docs/ai-agents)。
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [移动端测试](/docs/devtools/mobile)：每个适配器在 Android 和 iOS 上捕获的内容、原生应用网络，以及可运行的移动端示例。
 - [Trace 模式](/docs/devtools/wdio/trace-mode)：所有 trace 选项，包括粒度和保留策略。

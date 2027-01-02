@@ -34,7 +34,7 @@ describe('page components', () => {
 })
 ```
 
-## 传递环境变量
+## 传递环境变量 {#passing-environment-variables}
 
 您可以使用环境变量从命令行配置测试。
 
@@ -132,7 +132,7 @@ npx wdio run wdio.conf.js
 </TabItem>
 </Tabs>
 
-## `.env` 文件
+## `.env` 文件 {#env-files}
 
 为了更容易管理环境变量，可以考虑使用 `.env` 文件。WebdriverIO 自动将 `.env` 文件加载到您的环境中。您可以定义以下 `.env` 文件，而不是将环境变量作为命令调用的一部分定义：
 
@@ -149,7 +149,7 @@ PASSWORD=secret
 npx wdio run wdio.conf.js
 ```
 
-## 通过 CSV 文件创建测试
+## 通过 CSV 文件创建测试 {#create-tests-via-a-csv-file}
 
 WebdriverIO 测试运行器在 Node.js 中运行，这意味着您可以直接从文件系统读取文件，并使用您喜欢的 CSV 库解析它们。
 

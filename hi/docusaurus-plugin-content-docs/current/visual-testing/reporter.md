@@ -40,11 +40,11 @@ npm install @wdio/visual-reporter --save-dev
 
 # उपयोग
 
-## विज़ुअल रिपोर्ट बनाना
+## विज़ुअल रिपोर्ट बनाना {#building-the-visual-report}
 
 एक बार जब आप अपने विज़ुअल टेस्ट चला लेते हैं और वे `output.json` फ़ाइल जनरेट कर देते हैं, तो आप CLI या इंटरैक्टिव प्रॉम्प्ट्स का उपयोग करके विज़ुअल रिपोर्ट बना सकते हैं।
 
-### CLI उपयोग
+### CLI उपयोग {#cli-usage}
 
 आप निम्नलिखित चलाकर रिपोर्ट जनरेट करने के लिए CLI कमांड का उपयोग कर सकते हैं:
 
@@ -52,16 +52,16 @@ npm install @wdio/visual-reporter --save-dev
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### आवश्यक विकल्प:
+#### आवश्यक विकल्प: {#required-options}
 
 -   `--jsonOutput`: विज़ुअल टेस्टिंग सर्विस द्वारा जनरेट की गई `output.json` फ़ाइल का रिलेटिव पाथ। यह पाथ उस डायरेक्टरी के सापेक्ष है जिससे आप कमांड चलाते हैं।
 -   `--reportFolder`: वह रिलेटिव डायरेक्टरी जहाँ जनरेट की गई रिपोर्ट संग्रहीत की जाएगी। यह पाथ भी उस डायरेक्टरी के सापेक्ष है जिससे आप कमांड चलाते हैं।
 
-#### वैकल्पिक विकल्प:
+#### वैकल्पिक विकल्प: {#optional-options}
 
 -   `--logLevel`: विस्तृत लॉगिंग प्राप्त करने के लिए `debug` पर सेट करें, जो विशेष रूप से समस्या निवारण के लिए उपयोगी है।
 
-#### उदाहरण
+#### उदाहरण {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/
 ✔ Successfully generated the report assets.
 ```
 
-#### रिपोर्ट देखना
+#### रिपोर्ट देखना {#viewing-the-report}
 
 :::warning
 `path/to/report/index.html` को **लोकल सर्वर से सर्व किए बिना** सीधे ब्राउज़र में खोलना काम **नहीं** करेगा।
@@ -100,7 +100,7 @@ npx sirv-cli /path/to/report --single
 
 अब आप दिए गए URL को अपने ब्राउज़र में खोलकर रिपोर्ट देख सकते हैं।
 
-### इंटरैक्टिव प्रॉम्प्ट्स का उपयोग
+### इंटरैक्टिव प्रॉम्प्ट्स का उपयोग {#using-interactive-prompts}
 
 वैकल्पिक रूप से, आप निम्नलिखित कमांड चला सकते हैं और रिपोर्ट जनरेट करने के लिए प्रॉम्प्ट्स का उत्तर दे सकते हैं:
 
@@ -114,7 +114,7 @@ npx @wdio/visual-reporter
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### रिपोर्ट देखना
+#### रिपोर्ट देखना {#viewing-the-report-1}
 
 :::warning
 `path/to/report/index.html` को **लोकल सर्वर से सर्व किए बिना** सीधे ब्राउज़र में खोलना काम **नहीं** करेगा।

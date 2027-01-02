@@ -14,7 +14,7 @@ WebdriverIO MCP サーバーは、クラウドデバイスファーム上でブ�
 
 5 つのプロバイダーはすべて同じワークフローを共有しています：認証情報を設定し、必要に応じてモバイルアプリをアップロードし、プロバイダー名を指定して `start_session` を呼び出します。トンネルのサポートやレポートのラベルなどの違いは、「プロバイダー固有の注意事項」に記載しています。その他の W3C WebDriver エンドポイントについては、[外部プロバイダー](#external-provider)を参照してください。
 
-## 前提条件
+## 前提条件 {#prerequisites}
 
 MCP サーバーを起動する前に、認証情報を環境変数として設定してください：
 
@@ -48,7 +48,7 @@ export DIGITALAI_ACCESS_KEY="your_access_key"
 | TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       | [アカウント設定](https://testingbot.com/membership)                |
 | Digital.ai   | `DIGITALAI_CLOUD_URL`（ホスト） | `DIGITALAI_ACCESS_KEY`    | ご利用の Digital.ai Testing アカウント                             |
 
-## ブラウザ自動化
+## ブラウザ自動化 {#browser-automation}
 
 `start_session` で `provider` を設定することで、任意のクラウドプロバイダー上でブラウザセッションを実行できます：
 
@@ -95,7 +95,7 @@ start_session({
 
 すべてのプロバイダーで `browser` として `"chrome"`、`"firefox"`、`"edge"`、`"safari"` がサポートされています。`os` / `osVersion` を省略した場合、プロバイダーは適切なデフォルト値（ブラウザセッションでは通常、最新の Linux）を使用します。
 
-### オペレーティングシステムの値
+### オペレーティングシステムの値 {#operating-system-values}
 
 `os` と `osVersion` はそのままプロバイダーに渡されるため、各プロバイダーの API やドキュメントで使用されている名前を使用してください。値はプロバイダー固有のものであり、プロバイダー間で正規化されていません：
 
@@ -109,7 +109,7 @@ start_session({
 
 BrowserStack は `os` と `osVersion` を別々の capability として送信します。Sauce Labs、TestMu、TestingBot、Digital.ai はこれらをスペースで結合して 1 つのプラットフォーム名にするため、`macOS` と `15` は `macOS 15` になります。空の `osVersion` は除外されます。
 
-### Sauce Labs のリージョン
+### Sauce Labs のリージョン {#sauce-labs-regions}
 
 Sauce Labs は複数のデータセンターリージョンをサポートしています。`start_session` で `region` パラメータを設定してください：
 
@@ -124,11 +124,11 @@ start_session({
 
 サポートされる値：`"us-west-1"`、`"eu-central-1"`（デフォルト）、`"apac-southeast-1"`。
 
-## モバイルアプリの自動化
+## モバイルアプリの自動化 {#mobile-app-automation}
 
 モバイルのワークフローは 3 つのステップで構成され、すべてのプロバイダーで共通です：
 
-### ステップ 1：アプリをアップロードする
+### ステップ 1：アプリをアップロードする {#step-1-upload-your-app}
 
 ```js
 upload_app({ provider: "browserstack", path: "/absolute/path/to/app.apk" })
@@ -153,7 +153,7 @@ upload_app({ provider: "saucelabs", path: "/path/to/app.ipa", customId: "MyApp-v
 
 Sauce Labs の場合は、ストレージのリージョンに合わせて `region` を追加してください（デフォルトは `"eu-central-1"`）。
 
-### ステップ 2：利用可能なアプリを一覧表示する
+### ステップ 2：利用可能なアプリを一覧表示する {#step-2-list-available-apps}
 
 ```js
 list_apps({ provider: "browserstack" })
@@ -169,7 +169,7 @@ list_apps({ provider: "digitalai" })
 
 BrowserStack では、組織全体のアップロードを一覧表示する `organizationWide: true` もサポートしています。Sauce Labs では `region` を指定できます。
 
-### ステップ 3：セッションを開始する
+### ステップ 3：セッションを開始する {#step-3-start-the-session}
 
 `upload_app` から取得したアプリ参照、または `customId` を使用します：
 
@@ -211,13 +211,13 @@ start_session({
 })
 ```
 
-## ローカルトンネル
+## ローカルトンネル {#local-tunnel}
 
 BrowserStack、Sauce Labs、TestMu、TestingBot はローカルトンネルをサポートしており、クラウドセッションからローカルマシン上のサーバー（localhost、ステージング環境、社内サービス）にアクセスできます。Digital.ai はトンネルをサポートしておらず、`provider: "digitalai"` または `provider: "external"` では `tunnel` は効果がありません。
 
 MCP サーバーは、プロバイダー間で同じように動作する**統一された `tunnel` パラメータ**を使用します：
 
-### 自動管理トンネル（推奨）
+### 自動管理トンネル（推奨） {#auto-managed-tunnel-recommended}
 
 MCP サーバーがトンネルを自動的に起動・停止します：
 
@@ -239,7 +239,7 @@ start_session({
 
 セッションを閉じると、トンネルは自動的に停止します。
 
-### 外部トンネル
+### 外部トンネル {#external-tunnel}
 
 別のプロセスですでにトンネルを実行している場合：
 
@@ -255,7 +255,7 @@ start_session({
 
 `"external"` は、トンネルがすでに実行中であることを MCP サーバーに伝えます。適切な capability フラグは設定されますが、プロセスの起動や停止は行いません。実行中のトンネルに合わせて `tunnelName` を設定してください。
 
-### 手動でのトンネルのセットアップ
+### 手動でのトンネルのセットアップ {#manual-tunnel-setup}
 
 トンネルを手動で実行したい場合は、ご利用のプロバイダーとプラットフォームに対応する MCP リソースからセットアップ手順を参照してください。例：
 
@@ -267,7 +267,7 @@ wdio://testingbot/local-binary
 
 各リソースは、ダウンロード URL、プラットフォーム固有のコマンド、およびデーモンの手順を返します。
 
-## レポート
+## レポート {#reporting}
 
 プロバイダーのダッシュボード用に、セッションにプロジェクト、ビルド、セッションのラベルを付けることができます。これは BrowserStack、Sauce Labs、TestMu、TestingBot で同じように動作します。Digital.ai ではセッションラベル（未設定の場合はプロジェクトラベル）がテスト名として使用され、`build` は送信されません。
 
@@ -290,28 +290,28 @@ start_session({
 - TestMu：[Automation ダッシュボード](https://automation.lambdatest.com)
 - TestingBot：[テスト結果](https://testingbot.com/members)
 
-## プロバイダー固有の注意事項
+## プロバイダー固有の注意事項 {#provider-specific-notes}
 
-### BrowserStack
+### BrowserStack {#browserstack}
 
 - ブラウザセッション：`os` には `"Windows"` または `"OS X"` を指定できます。Windows のバージョン：`"10"`、`"11"`。macOS のバージョン：`"Ventura"`、`"Sonoma"`、`"Sequoia"`。
 - アプリ管理 API：`list_apps` で `organizationWide: true` を指定すると、チーム全体のアップロードが一覧表示されます。
 
-### Sauce Labs
+### Sauce Labs {#sauce-labs}
 
 - **リージョンが重要です。** デフォルトのリージョンは `eu-central-1` です。アカウントが別のリージョンにある場合は、`start_session`、`list_apps`、`upload_app` で `region` をそれに合わせて設定してください。
 - モバイルセッションは `automationName`（`"XCUITest"` または `"UiAutomator2"`）をサポートしています。デフォルト値はプラットフォームごとに適切に設定されます。
 - `SAUCE_REGION` は、`wdio://saucelabs/local-binary` が返す起動コマンド内のリージョンのみを変更します（デフォルトは `eu-central-1`）。`start_session` のリージョンは設定されないため、その場合は `region` を渡してください。
 - Sauce Connect トンネルは `saucelabs` npm パッケージによって自動管理されます。`tunnel: true` のために外部バイナリは不要です。
 
-### TestMu
+### TestMu {#testmu}
 
 - `start_session`、`list_apps`、`upload_app` でのプロバイダー名は `"testmu"` です。
 - ブラウザセッションは `hub.lambdatest.com` に、モバイルセッションは `mobile-hub.lambdatest.com` に接続します。これは自動的に処理されます。
 - トンネルは `@lambdatest/node-tunnel` npm パッケージによって自動管理されます。
 - モバイルアプリの管理では、Android と iOS のアプリを別々の API 呼び出しで取得し、その結果をマージします。
 
-### TestingBot
+### TestingBot {#testingbot}
 
 - `start_session`、`list_apps`、`upload_app` でのプロバイダー名は `"testingbot"` です。
 - ブラウザセッションとモバイルセッションはどちらも、ポート 443 で `hub.testingbot.com` に接続します（自動的に処理されます）。
@@ -320,7 +320,7 @@ start_session({
 - リージョンパラメータはありません。TestingBot のハブはグローバルです。
 - モバイルブラウザ/エミュレーターモードがサポートされています：`app` の代わりに、`platform: "android"` または `"ios"` と `browser` 名（例：`"chrome"`）を設定してください。
 
-### Digital.ai
+### Digital.ai {#digitalai}
 
 - **ホスト。** `DIGITALAI_CLOUD_URL` はご利用のクラウドホストです。スキーム、末尾の `/wd/hub`、末尾のスラッシュは取り除かれるため、`https://cloud.example.com` と `cloud.example.com` のどちらでも動作します。セッションはポート 443 で `https://<host>/wd/hub` に接続します。
 - **認証情報。** セッションでは `DIGITALAI_ACCESS_KEY` をアクセスキーの capability として送信します。`list_apps` と `upload_app` では Bearer トークンとして送信します。

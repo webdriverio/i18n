@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 有些项目仅包含前端资源，不需要运行在静态服务器之外的环境。此服务帮助您在测试期间运行静态文件服务器。
 
-## 安装
+## 安装 {#installation}
 
 最简单的方法是通过以下方式将 `@wdio/static-server-service` 添加为 `package.json` 中的 `devDependency`：
 
@@ -19,7 +19,7 @@ npm install @wdio/static-server-service --save-dev
 
 有关如何安装 `WebdriverIO` 的说明可以在[这里](https://webdriver.io/docs/gettingstarted)找到。
 
-## 配置
+## 配置 {#configuration}
 
 要使用静态服务器服务，请将 `static-server` 添加到您的服务数组中：
 
@@ -32,9 +32,9 @@ export const config = {
 };
 ```
 
-## 选项
+## 选项 {#options}
 
-### `folders` (必需)
+### `folders` (必需) {#folders-required}
 
 文件夹路径和挂载点的数组。
 
@@ -59,7 +59,7 @@ export const config = {
  };
 ```
 
-### `port`
+### `port` {#port}
 
 服务器绑定的端口。
 
@@ -67,7 +67,7 @@ export const config = {
 
 默认值：`4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 中间件对象数组。在配置中加载并实例化这些对象，然后传递给静态服务器使用。
 

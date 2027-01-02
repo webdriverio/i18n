@@ -17,7 +17,7 @@ WebDriver 인스턴스에 접근할 수 있습니다.
 또한 WebdriverIO가 Selenium 세션의 생성과 종료를 처리하므로 직접 할 필요가
 없습니다.
 
-## Mocha 사용하기
+## Mocha 사용하기 {#using-mocha}
 
 먼저 NPM에서 어댑터 패키지를 설치합니다:
 
@@ -59,7 +59,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Mocha 옵션
+### Mocha 옵션 {#mocha-options}
 
 다음 옵션을 `wdio.conf.js`에 적용하여 Mocha 환경을 구성할 수 있습니다. __참고:__ 모든 Mocha 옵션이 지원되는 것은 아닙니다. `parallel`은 여전히 Mocha 자체의 워커 풀에 속하므로 여기서는 에러가 발생합니다 — WDIO 테스트러너는 이미 capability와 워커 단위로 스펙을 병렬 실행합니다. 하나의 스펙 파일 내 테스트를 동시에 실행하려면 [`parallelMode`](#parallelmode)를 사용하세요. 또한 Mocha 12의 CLI는 yargs에서 Node의 `util.parseArgs`로 전환되었습니다. 이는 `mocha`를 직접 호출하는 경우에만 영향을 미치며, `wdio`를 통해 전달되는 `mochaOpts`에는 영향을 주지 않습니다. 이러한 프레임워크 옵션은 다음과 같이 인수로 전달할 수 있습니다:
 
@@ -79,7 +79,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 지원되는 Mocha 옵션은 다음과 같습니다:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -215,7 +215,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-## Jasmine 사용하기
+## Jasmine 사용하기 {#using-jasmine}
 
 먼저 NPM에서 어댑터 패키지를 설치합니다:
 
@@ -225,7 +225,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 그런 다음 설정에 `jasmineOpts` 속성을 지정하여 Jasmine 환경을 구성할 수 있습니다. 전체 옵션 목록은 [Jasmine 프로젝트 웹사이트](https://jasmine.github.io/api/edge/Configuration.html)에서 확인할 수 있습니다.
 
-### Jasmine 옵션
+### Jasmine 옵션 {#jasmine-options}
 
 다음 옵션을 `wdio.conf.js`의 `jasmineOpts` 속성에 적용하여 Jasmine 환경을 구성할 수 있습니다. 이러한 설정 옵션에 대한 자세한 내용은 [Jasmine 문서](https://jasmine.github.io/api/edge/Configuration)를 확인하세요. 이러한 프레임워크 옵션은 다음과 같이 인수로 전달할 수 있습니다:
 
@@ -245,7 +245,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 지원되는 Jasmine 옵션은 다음과 같습니다:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ Jasmine 작업에 대한 기본 타임아웃 간격입니다.
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ Jasmine 스펙보다 먼저 포함할, spec_dir 기준 상대 파일 경로(및 
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ true이면 일치하는 테스트를 반전하여 `grep`에 사용된 표현식�
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ true이면 일치하는 테스트를 반전하여 `grep`에 사용된 표현식�
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ true이면 일치하는 테스트를 반전하여 `grep`에 사용된 표현식�
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -349,7 +349,7 @@ true이면 일치하는 테스트를 반전하여 `grep`에 사용된 표현식�
 
 </Option>
 
-### 어설션
+### 어설션 {#assertions}
 
 Jasmine에서 전역 `expect`는 Jasmine의 매처와 [WebdriverIO 매처](/docs/api/expect-webdriverio)를 결합합니다:
 
@@ -380,7 +380,7 @@ Jasmine에서는 `expect`의 Jest 관련 기능을 사용할 수 없습니다: `
 
 TypeScript의 경우 `types`에 `jasmine`을 추가하세요. [TypeScript 설정](/docs/typescript)을 참조하세요.
 
-## Cucumber 사용하기
+## Cucumber 사용하기 {#using-cucumber}
 
 먼저 NPM에서 어댑터 패키지를 설치합니다:
 
@@ -394,7 +394,7 @@ Cucumber 옵션은 설정 파일에서 `cucumberOpts`로 지정할 수 있습니
 
 Cucumber를 빠르게 시작하려면, 시작에 필요한 모든 스텝 정의가 포함되어 있어 바로 feature 파일을 작성할 수 있는 [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate) 프로젝트를 살펴보세요.
 
-### Cucumber 옵션
+### Cucumber 옵션 {#cucumber-options}
 
 다음 옵션을 `wdio.conf.js`의 `cucumberOpts` 속성에 적용하여 Cucumber 환경을 구성할 수 있습니다:
 
@@ -413,7 +413,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ cucumberOpts: {
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ cucumberOpts: {
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ cucumberOpts: {
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ cucumberOpts: {
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ feature 파일의 기본 언어입니다.
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ feature 파일의 기본 언어입니다.
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ WebdriverIO는 주로 파일에 출력을 기록하는 [포매터](https://githu
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ WebdriverIO는 주로 파일에 출력을 기록하는 [포매터](https://githu
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ feature 또는 시나리오 이름에 cucumber 태그를 추가합니다.
 </Option>
 ***이 옵션은 @wdio/cucumber-framework 전용 옵션이며 cucumber-js 자체에서는 인식되지 않습니다***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ feature 또는 시나리오 이름에 cucumber 태그를 추가합니다.
 </Option>
 ***이 옵션은 @wdio/cucumber-framework 전용 옵션이며 cucumber-js 자체에서는 인식되지 않습니다***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ feature 또는 시나리오 이름에 cucumber 태그를 추가합니다.
 </Option>
 ***이 옵션은 @wdio/cucumber-framework 전용 옵션이며 cucumber-js 자체에서는 인식되지 않습니다***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ feature 또는 시나리오 이름에 cucumber 태그를 추가합니다.
 </Option>
 Cucumber는 다음 순서로 값을 병합합니다: Cucumber의 기본값, 그다음 프로필 또는 설정 파일([`file`](#file)이 없으면 작업 폴더에 있는 Cucumber의 기본 파일, 예: `cucumber.js`), 그다음 `cucumberOpts`. 따라서 `cucumberOpts`의 값이 프로필보다 우선하고, 프로필의 값이 Cucumber의 기본값보다 우선합니다. 양쪽의 `tags`와 `retryTagFilter`는 `and`로 결합되며, 목록(예: `require`, `import`, `name`)은 합쳐집니다. 프로필의 `require` 또는 `import`에 있는 폴더는 로드되지 않습니다(glob을 사용하세요). 프로필이나 설정 파일의 `paths`, `requireModule`, `loader`는 사용되지 않습니다: feature 파일은 `specs`에서, 모듈은 `cucumberOpts.requireModule`에서 가져오며, 워커는 경고를 로그에 남깁니다. 프로필의 `parallel`과 `shard`도 사용되지 않으며(워커는 WebdriverIO가 실행합니다), 프로필로는 `publish`를 활성화할 수 없습니다: `cucumberOpts`에서 설정하세요.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ Cucumber는 다음 순서로 값을 병합합니다: Cucumber의 기본값, 그�
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ Cucumber는 다음 순서로 값을 병합합니다: Cucumber의 기본값, 그�
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ World에 전달할 파라미터로, `this.parameters`로 사용할 수 있습니
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ World에 전달할 파라미터로, `this.parameters`로 사용할 수 있습니
 </Option>
 ***이 옵션은 @wdio/cucumber-framework 전용 옵션이며 cucumber-js 자체에서는 인식되지 않습니다***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ feature 파일의 시나리오를 각각 자체 WebDriver BiDi 브라우징 컨�
 </Option>
 ***이 옵션은 @wdio/cucumber-framework 전용 옵션이며 cucumber-js 자체에서는 인식되지 않습니다***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -653,7 +653,7 @@ feature 파일의 시나리오를 각각 자체 WebDriver BiDi 브라우징 컨�
 </Option>
 ***이 옵션은 @wdio/cucumber-framework 전용 옵션이며 cucumber-js 자체에서는 인식되지 않습니다***<br/>
 
-### Cucumber에서 테스트 건너뛰기
+### Cucumber에서 테스트 건너뛰기 {#skipping-tests-in-cucumber}
 
 `cucumberOpts`에서 사용할 수 있는 일반적인 cucumber 테스트 필터링 기능으로 테스트를 건너뛰면, capabilities에 구성된 모든 브라우저와 디바이스에 대해 건너뛰게 됩니다. 불필요한 경우 세션을 시작하지 않고 특정 capabilities 조합에 대해서만 시나리오를 건너뛸 수 있도록, webdriverio는 cucumber를 위한 다음과 같은 전용 태그 구문을 제공합니다:
 
@@ -670,7 +670,7 @@ feature 파일의 시나리오를 각각 자체 WebDriver BiDi 브라우징 컨�
 - `@skip(browserName=["chrome","firefox"])`: chrome과 firefox 브라우저 모두에서 태그가 지정된 항목을 건너뜁니다.
 - `@skip(browserName=/i.*explorer/)`: 정규식과 일치하는 브라우저의 capabilities를 건너뜁니다(예: `iexplorer`, `internet explorer`, `internet-explorer`, ...).
 
-### 스텝 정의 헬퍼 가져오기
+### 스텝 정의 헬퍼 가져오기 {#import-step-definition-helper}
 
 `Given`, `When`, `Then`과 같은 스텝 정의 헬퍼나 훅을 사용하려면 다음과 같이 `@cucumber/cucumber`에서 import해야 합니다:
 
@@ -686,7 +686,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 이렇게 하면 WebdriverIO 프레임워크 내에서 올바른 헬퍼를 사용할 수 있으며, 다른 유형의 테스트에는 독립적인 Cucumber 버전을 사용할 수 있습니다.
 
-### 리포트 게시하기
+### 리포트 게시하기 {#publishing-report}
 
 Cucumber는 테스트 실행 리포트를 `https://reports.cucumber.io/`에 게시하는 기능을 제공하며, 이는 `cucumberOpts`에서 `publish` 플래그를 설정하거나 `CUCUMBER_PUBLISH_TOKEN` 환경 변수를 구성하여 제어할 수 있습니다. 하지만 테스트 실행에 `WebdriverIO`를 사용하는 경우 이 방식에는 한계가 있습니다. 각 feature 파일마다 리포트를 개별적으로 업데이트하므로 통합 리포트를 보기 어렵습니다.
 
@@ -721,7 +721,7 @@ export const config = {
 
 `./reports/`는 `cucumber message` 리포트가 저장될 디렉터리라는 점에 유의하세요.
 
-## Vitest 사용하기
+## Vitest 사용하기 {#using-vitest}
 
 `@wdio/vitest-framework`는 [Vitest](https://vitest.dev/) 구문으로 작성된 스펙을 WDIO 테스트러너를 통해 실행합니다. Vitest의 API, 특히 [fixtures](pageobjects#page-objects-as-fixtures)와 `test.concurrent`를 사용하려는 경우에 사용하세요. 그 외의 경우에는 Mocha가 기본 선택입니다. [Vitest 프레임워크](vitest-framework) 가이드에서 옵션, 전역 변수, 훅, 모킹, 스냅샷, 재시도 및 제한 사항을 다룹니다.
 
@@ -766,7 +766,7 @@ WebdriverIO 테스트 스위트를 위해 Serenity/JS는 다음을 제공합니�
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### Serenity/JS 설치하기
+### Serenity/JS 설치하기 {#installing-serenityjs}
 
 [기존 WebdriverIO 프로젝트](https://webdriver.io/docs/gettingstarted)에 Serenity/JS를 추가하려면 NPM에서 다음 Serenity/JS 모듈을 설치하세요:
 
@@ -894,7 +894,7 @@ export const config = {
 - [Serenity/JS Mocha 설정 옵션](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [WebdriverIO 설정 파일](configurationfile)
 
-### Serenity BDD 리포트 및 살아있는 문서 생성하기
+### Serenity BDD 리포트 및 살아있는 문서 생성하기 {#producing-serenity-bdd-reports-and-living-documentation}
 
 [Serenity BDD 리포트 및 살아있는 문서](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports)는 [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io) 모듈이 다운로드하고 관리하는 Java 프로그램인
 [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli)에 의해 생성됩니다.
@@ -927,7 +927,7 @@ Serenity BDD 리포트를 생성하려면 테스트 스위트가 다음을 수�
 - [`SerenityBDDReporter` API 문서](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io)의 구성 예시
 - [GitHub의 Serenity/JS 예제](https://github.com/serenity-js/serenity-js/tree/main/examples)
 
-### Serenity/JS Screenplay Pattern API 사용하기
+### Serenity/JS Screenplay Pattern API 사용하기 {#using-serenityjs-screenplay-pattern-apis}
 
 [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io)은 고품질 자동화 인수 테스트를 작성하기 위한 혁신적인 사용자 중심 접근 방식입니다. 추상화 계층을 효과적으로 사용하도록 이끌고,
 테스트 시나리오가 도메인의 비즈니스 용어를 담아내도록 도우며, 팀 내에서 좋은 테스트 및 소프트웨어 엔지니어링 습관을 장려합니다.

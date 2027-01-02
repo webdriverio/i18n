@@ -37,7 +37,7 @@ export const config = {
 
 하나의 스펙 파일 *내부*의 테스트들도 각각 자체 브라우저 창에서 동시에 실행하려면 [스펙 파일 내 병렬 테스트](./ParallelTests.md)를 참조하세요.
 
-## 메인 설정 파일 상속하기
+## 메인 설정 파일 상속하기 {#inherit-from-main-config-file}
 
 여러 환경(예: dev 및 integration)에서 테스트 스위트를 실행하는 경우, 여러 설정 파일을 사용하면 관리가 수월해질 수 있습니다.
 
@@ -67,7 +67,7 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## 테스트 스펙을 스위트로 그룹화하기
+## 테스트 스펙을 스위트로 그룹화하기 {#grouping-test-specs-in-suites}
 
 테스트 스펙을 스위트로 그룹화하여 전체가 아닌 특정 스위트만 실행할 수 있습니다.
 
@@ -105,7 +105,7 @@ wdio wdio.conf.js --suite login
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## 순차 실행을 위한 테스트 스펙 그룹화
+## 순차 실행을 위한 테스트 스펙 그룹화 {#grouping-test-specs-to-run-sequentially}
 
 위에서 설명한 것처럼 테스트를 동시에 실행하면 이점이 있습니다. 하지만 테스트를 그룹화하여 단일 인스턴스에서 순차적으로 실행하는 것이 유리한 경우도 있습니다. 주로 코드 트랜스파일이나 클라우드 인스턴스 프로비저닝처럼 설정 비용이 큰 경우가 그 예이며, 이 기능의 이점을 누리는 고급 사용 모델도 있습니다.
 
@@ -156,7 +156,7 @@ wdio wdio.conf.js --suite login --suite otherFeature
   ]
 ```
 
-## 선택한 테스트 실행하기
+## 선택한 테스트 실행하기 {#run-selected-tests}
 
 경우에 따라 스위트 중 단일 테스트(또는 테스트의 일부)만 실행하고 싶을 수 있습니다.
 
@@ -188,7 +188,7 @@ wdio wdio.conf.js --spec dialog
 
 `--spec` 옵션이 제공되면 설정의 `specs` 또는 capability의 `wdio:specs`에 정의된 모든 패턴을 덮어씁니다.
 
-## 선택한 테스트 제외하기
+## 선택한 테스트 제외하기 {#exclude-selected-tests}
 
 필요한 경우 특정 스펙 파일을 실행에서 제외하려면 `--exclude` 파라미터(Mocha, Jasmine) 또는 feature(Cucumber)를 사용할 수 있습니다.
 
@@ -220,7 +220,7 @@ wdio wdio.conf.js --suite login --exclude ./test/specs/e2e/login.js
 wdio wdio.conf.js --exclude dialog
 ```
 
-### 전체 스위트 제외하기
+### 전체 스위트 제외하기 {#exclude-an-entire-suite}
 
 이름으로 전체 스위트를 제외할 수도 있습니다. 제외 값이 설정에 정의된 스위트 이름과 일치하고 파일 경로처럼 보이지 않는 경우, 해당 스위트 전체를 건너뜁니다:
 
@@ -244,7 +244,7 @@ wdio wdio.conf.js --suite login --exclude dialog --exclude signup
 
 `--exclude` 옵션이 제공되면 설정의 `exclude` 패턴을 대체합니다. capability의 `wdio:exclude`는 여전히 적용됩니다.
 
-## 스위트와 테스트 스펙 함께 실행하기
+## 스위트와 테스트 스펙 함께 실행하기 {#run-suites-and-test-specs}
 
 개별 스펙과 함께 전체 스위트를 실행합니다.
 
@@ -252,7 +252,7 @@ wdio wdio.conf.js --suite login --exclude dialog --exclude signup
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## 여러 특정 테스트 스펙 실행하기
+## 여러 특정 테스트 스펙 실행하기 {#run-multiple-specific-test-specs}
 
 지속적 통합(CI) 환경 등에서는 실행할 여러 스펙 세트를 지정해야 할 때가 있습니다. WebdriverIO의 `wdio` 커맨드 라인 유틸리티는 (`find`, `grep` 등에서) 파이프로 전달된 파일 이름을 받아들입니다.
 
@@ -264,7 +264,7 @@ grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 
 _**참고:** 이 방법은 단일 스펙 실행을 위한 `--spec` 플래그를_ 덮어쓰지 않습니다_._
 
-## MochaOpts로 특정 테스트 실행하기
+## MochaOpts로 특정 테스트 실행하기 {#running-specific-tests-with-mochaopts}
 
 wdio CLI에 Mocha 전용 인자인 `--mochaOpts.grep`을 전달하여 실행할 특정 `suite|describe` 및/또는 `it|test`를 필터링할 수도 있습니다.
 
@@ -275,7 +275,7 @@ wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 
 _**참고:** Mocha는 WDIO 테스트 러너가 인스턴스를 생성한 후에 테스트를 필터링하므로, 여러 인스턴스가 생성되지만 실제로는 실행되지 않는 것을 볼 수 있습니다._
 
-## MochaOpts로 특정 테스트 제외하기
+## MochaOpts로 특정 테스트 제외하기 {#exclude-specific-tests-with-mochaopts}
 
 wdio CLI에 Mocha 전용 인자인 `--mochaOpts.invert`를 전달하여 제외할 특정 `suite|describe` 및/또는 `it|test`를 필터링할 수도 있습니다. `--mochaOpts.invert`는 `--mochaOpts.grep`과 반대로 동작합니다.
 
@@ -286,7 +286,7 @@ wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|rege
 
 _**참고:** Mocha는 WDIO 테스트 러너가 인스턴스를 생성한 후에 테스트를 필터링하므로, 여러 인스턴스가 생성되지만 실제로는 실행되지 않는 것을 볼 수 있습니다._
 
-## 실패 후 테스트 중단하기
+## 실패 후 테스트 중단하기 {#stop-testing-after-failure}
 
 `bail` 옵션을 사용하면 테스트가 실패했을 때 WebdriverIO가 테스트를 중단하도록 할 수 있습니다.
 
@@ -295,7 +295,7 @@ _**참고:** Mocha는 WDIO 테스트 러너가 인스턴스를 생성한 후에 
 `bail` 옵션은 숫자를 받으며, 이 숫자는 WebDriver가 전체 테스트 실행을 중단하기 전까지 허용되는 테스트 실패 횟수를 지정합니다. 기본값은 `0`으로, 찾을 수 있는 모든 테스트 스펙을 항상 실행한다는 의미입니다.
 
 bail 설정에 대한 추가 정보는 [옵션 페이지](configuration)를 참조하세요.
-## 실행 옵션 우선순위
+## 실행 옵션 우선순위 {#run-options-hierarchy}
 
 실행할 스펙을 선언할 때는 어떤 패턴이 우선하는지를 정의하는 특정 우선순위가 있습니다. 현재 우선순위가 높은 것부터 낮은 순으로 다음과 같이 동작합니다:
 
@@ -304,7 +304,7 @@ bail 설정에 대한 추가 정보는 [옵션 페이지](configuration)를 참�
 
 설정 파라미터만 주어진 경우 모든 capability에 사용됩니다. 그러나 capability 수준에서 패턴을 정의하면 설정 패턴 대신 해당 패턴이 사용됩니다. 마지막으로, 커맨드 라인에서 정의한 스펙 패턴은 주어진 다른 모든 패턴을 덮어씁니다.
 
-### capability에 정의된 스펙 패턴 사용하기
+### capability에 정의된 스펙 패턴 사용하기 {#using-capability-defined-spec-patterns}
 
 capability 수준에서 스펙 패턴을 정의하면 설정 수준에서 정의된 모든 패턴을 덮어씁니다. 이는 서로 다른 디바이스 capability에 따라 테스트를 분리해야 할 때 유용합니다. 이러한 경우에는 설정 수준에서 일반적인 스펙 패턴을, capability 수준에서 더 구체적인 패턴을 사용하는 것이 더 유용합니다.
 

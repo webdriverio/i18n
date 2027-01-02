@@ -14,7 +14,7 @@ No se requieren paquetes adicionales para crear page objects. Resulta que las cl
 
 El objetivo de usar page objects es abstraer cualquier información de la página fuera de las pruebas reales. Idealmente, deberías almacenar todos los selectores o instrucciones específicas que son únicos para una página determinada en un page object, de modo que aún puedas ejecutar tu prueba después de haber rediseñado completamente tu página.
 
-## Creando un Page Object
+## Creando un Page Object {#making-a-page-object}
 
 En primer lugar, necesitamos un page object principal al que llamaremos `Page.js`. Contendrá selectores o métodos generales de los que heredarán todos los page objects.
 
@@ -37,7 +37,7 @@ Claro, el navegador puede llevar información de sesión y, por lo tanto, puede 
 
 Comencemos a probar la primera página. Para fines de demostración, usamos el sitio web [The Internet](http://the-internet.herokuapp.com) de [Elemental Selenium](http://elementalselenium.com) como conejillo de indias. Intentemos construir un ejemplo de page object para la [página de inicio de sesión](http://the-internet.herokuapp.com/login).
 
-## Obteniendo tus selectores con `Get`
+## Obteniendo tus selectores con `Get` {#get--ing-your-selectors}
 
 El primer paso es escribir todos los selectores importantes que se requieren en nuestro objeto `login.page` como funciones getter:
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Definir selectores en funciones getter puede parecer un poco extraño, pero es realmente útil. Estas funciones se evalúan _cuando accedes a la propiedad_, no cuando generas el objeto. Con eso, siempre solicitas el elemento antes de realizar una acción sobre él.
 
-## Encadenando comandos
+## Encadenando comandos {#chaining-commands}
 
 WebdriverIO recuerda internamente el último resultado de un comando. Si encadenas un comando de elemento con un comando de acción, encuentra el elemento del comando anterior y usa el resultado para ejecutar la acción. Con eso puedes eliminar el selector (primer parámetro) y el comando se ve tan simple como:
 
@@ -89,7 +89,7 @@ o
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Usando Page Objects en tus pruebas
+## Usando Page Objects en tus pruebas {#using-page-objects-in-your-tests}
 
 Después de haber definido los elementos y métodos necesarios para la página, puedes comenzar a escribir la prueba para ella. Todo lo que necesitas hacer para usar el page object es hacer `import` (o `require`) de él. ¡Eso es todo!
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Desde el punto de vista estructural, tiene sentido separar los archivos de especificación y los page objects en diferentes directorios. Además, puedes dar a cada page object la terminación: `.page.js`. Esto deja más claro que estás importando un page object.
 
-## Page Objects como fixtures
+## Page Objects como fixtures {#page-objects-as-fixtures}
 
 Con el [framework Vitest](vitest-framework) puedes entregar page objects a tus pruebas como [fixtures de Vitest](https://vitest.dev/guide/test-context.html#test-extend) en lugar de importar una instancia compartida. Así, cada prueba obtiene un page object nuevo, declara en su firma qué páginas necesita y puede confiar en la configuración y limpieza (abrir la página, iniciar sesión, cerrar sesión) que el fixture ejecuta a su alrededor. Mocha, Jasmine y Cucumber no tienen fixtures, así que sigue usando instancias exportadas en ellos.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Yendo más allá
+## Yendo más allá {#going-further}
 
 Este es el principio básico de cómo escribir page objects con WebdriverIO. ¡Pero puedes construir estructuras de page objects mucho más complejas que esta! Por ejemplo, podrías tener page objects específicos para modales, o dividir un page object enorme en diferentes clases (cada una representando una parte diferente de la página web general) que hereden del page object principal. El patrón realmente ofrece muchas oportunidades para separar la información de la página de tus pruebas, lo cual es importante para mantener tu suite de pruebas estructurada y clara en momentos en que el proyecto y el número de pruebas crecen.
 

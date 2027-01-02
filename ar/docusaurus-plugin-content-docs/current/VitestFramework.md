@@ -6,7 +6,7 @@ description: "شغّل مواصفات Vitest باستخدام مشغّل اخت�
 
 استخدم إطار عمل Vitest (`framework: 'vitest'`) عندما تريد استخدام واجهة الاختبار الخاصة بـ Vitest في مواصفات WebdriverIO، وخاصةً [الـ fixtures](pageobjects#page-objects-as-fixtures) مع `test.extend` و `test.concurrent`. يتولى Vitest جدولة الاختبارات، لذا لا يبدأ مشغّل الاختبارات أي عمّال WDIO. يبقى Mocha الخيار الافتراضي لمعظم المشاريع، راجع [أطر العمل](frameworks).
 
-## التثبيت
+## التثبيت {#installation}
 
 ```bash npm2yarn
 npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vitest --save-dev
@@ -14,7 +14,7 @@ npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vites
 
 `vitest` هو تبعية نظيرة (peer dependency)، لذا يتشارك مشروعك والمحوّل نسخة واحدة منه. يُثبَّت `expect-webdriverio` مع المحوّل. يعرض `npm init wdio` خيار Vitest لمشاريع E2E الجديدة للويب والأجهزة المحمولة، ويقوم `npx wdio install framework vitest` بإعداده في مشروع قائم.
 
-## الإعداد
+## الإعداد {#configuration}
 
 يضبط الإعداد أدناه كل خيار يشير إليه هذا الدليل.
 
@@ -65,7 +65,7 @@ export const config: WebdriverIO.Config = {
 npx wdio run wdio.conf.ts
 ```
 
-## المتغيرات العامة و TypeScript
+## المتغيرات العامة و TypeScript {#globals-and-typescript}
 
 تُفعَّل المتغيرات العامة لـ Vitest وقت التشغيل. كما أن `browser` و `driver` و `$` و `$$` و `expect` متغيرات عامة أيضًا، لذا لا تستوردها المواصفات. يضبط `waitforTimeout` و `waitforInterval` من الإعداد القيم الافتراضية لعمليات الانتظار في `expect`.
 
@@ -85,7 +85,7 @@ npx wdio run wdio.conf.ts
 }
 ```
 
-## الإعداد العام
+## الإعداد العام {#global-setup}
 
 يعمل `vitestOpts.globalSetup` مرة واحدة لكل `wdio run` في العملية الرئيسية لـ Vitest، وليس مرة لكل قدرة. لا توجد جلسة متصفح هناك، لذا يكون `browser` غير معرَّف. استخدمه لإعداد واجهات API أو البيانات.
 مرّر القيم إلى المواصفات باستخدام `project.provide(key, value)` في ملف الإعداد و `inject(key)` من `vitest` في المواصفة:
@@ -117,7 +117,7 @@ test('logs in with the provided user', async ({ expect }) => {
 
 تُعد الـ hooks `onPrepare` و `onComplete` في WDIO البديل عندما تحتاج إلى إعداد WDIO أو خدمات المُشغِّل (launcher). تعمل مرة واحدة في المُشغِّل. لا تصل التغييرات التي تُجرى على إعداد المستوى الأعلى في `onPrepare` إلى المواصفات، لأن كل عامل Vitest يحلّل ملف الإعداد من جديد. أما التغييرات على القدرات فتصل إليها.
 
-## الـ Hooks العامة وملفات الإعداد
+## الـ Hooks العامة وملفات الإعداد {#global-hooks-and-setup-files}
 
 تعمل الـ hooks الخاصة بـ WDIO في `wdio.conf.ts` داخل عامل Vitest: `beforeSession` و `before` و `beforeTest` و `afterTest` و `beforeCommand` و `afterCommand` و `after` و `afterSession`. تعمل `beforeSession` و `before` و `after` و `afterSession` مرة واحدة لكل ملف مواصفات، و `beforeTest` و `afterTest` مرة واحدة لكل اختبار. تعمل hooks المُشغِّل `onPrepare` و `onComplete` مرة واحدة لكل تشغيل.
 
@@ -139,7 +139,7 @@ beforeEach(({ task }) => {
 
 يسجّل `onTestFailed` المعالج للاختبار الحالي فقط، لذا يبقى صحيحًا عند تشغيل الاختبارات بشكل متزامن. فكّك وسيط السياق الخاص بالـ hook (`({ task })`) بدلًا من استخدام معامل عادي: فبمجرد أن تستخدم مواصفةٌ `test.extend`، يرفض Vitest الـ hooks التي لا يكون وسيطها الأول نمط كائن، ويُطلق الخطأ `FixtureParseError`.
 
-## الـ Fixtures
+## الـ Fixtures {#fixtures}
 
 تمنح fixtures الخاصة بـ Vitest، المعرَّفة باستخدام `test.extend`، كل اختبار كائن صفحة يعلنه في توقيعه. أما الـ fixture ذو نطاق الملف (`{ scope: 'file' }`) فيعمل مرة واحدة لكل ملف مواصفات بدلًا من ذلك. يجب تفكيك الوسيط الأول للـ fixture، حتى عندما لا يستخدم أي fixture آخر:
 
@@ -157,7 +157,7 @@ export const test = base.extend<{ browserName: string }>({
 
 تعمل كائنات الصفحات ذات نطاق الاختبار بالطريقة نفسها. كما تعمل الـ fixtures داخل اختبارات `test.concurrent`، لذا تستهدف أوامرها نافذة ذلك الاختبار. يحتوي قسم [كائنات الصفحات كـ fixtures](pageobjects#page-objects-as-fixtures) على مثال كامل مع تسجيل الدخول والخروج.
 
-## الاختبارات المتزامنة
+## الاختبارات المتزامنة {#concurrent-tests}
 
 يشغّل `describe.concurrent` و `test.concurrent` اختبارات ملف مواصفات واحد في الوقت نفسه، كل منها في نافذة متصفح خاصة به. يحتاجان إلى `vitestOpts.parallelMode` وجلسة WebDriver BiDi (`webSocketUrl: true`) مع القدرة `'wdio:experimentalBiDiCommands': true`. راجع [الاختبارات المتوازية في ملف مواصفات](ParallelTests.md) لمعرفة ما يتغير في أوامر العناصر.
 
@@ -189,7 +189,7 @@ test.concurrent needs vitestOpts.parallelMode ('contexts' | 'userContexts'): con
 test.concurrent with vitestOpts.parallelMode needs the 'wdio:experimentalBiDiCommands': true capability, so commands run in the window of their test
 ```
 
-## الاختبارات الجدولية
+## الاختبارات الجدولية {#table-tests}
 
 يمرّر `test.for` كل حالة كوسيط أول وسياق الاختبار كوسيط ثانٍ، لذا يمكنك استخدام `expect` الخاص بالسياق هناك:
 
@@ -214,7 +214,7 @@ describe.each([
 
 يعمل `test.each` بالطريقة نفسها التي يعمل بها `describe.each` ولكن للاختبارات المفردة.
 
-## إعادة المحاولات
+## إعادة المحاولات {#retries}
 
 يعيد `vitestOpts.retry` محاولة كل اختبار فاشل. يمكن للاختبار تحديد عدد المحاولات الخاص به كوسيط ثانٍ، ويَنجح `test.fails` عندما يُطلق الاختبار خطأً:
 
@@ -234,7 +234,7 @@ test.fails('keeps the legacy banner hidden', async () => {
 
 يُبلَّغ عن كل محاولة إلى مُبلِّغات WDIO: المحاولات الفاشلة كإعادة محاولات، والمحاولة الأخيرة كنتيجة. يتم تجاهل `specFileRetries`، استخدم `vitestOpts.retry` بدلًا منه.
 
-## التقسيم والتصفية
+## التقسيم والتصفية {#sharding-and-filtering}
 
 يتولى مُشغِّل WDIO معالجة `wdio run --shard=1/2`. فهو يقسّم ملفات المواصفات بين الأجزاء، والجزء الذي لا يحتوي على ملفات مواصفات ينتهي دون تشغيل Vitest:
 
@@ -262,7 +262,7 @@ vitestOpts: {
 
 استخدم `sequence.shuffle` مع `sequence.seed` في `vitestOpts` لتشغيل الاختبارات بترتيب عشوائي يمكنك إعادة إنتاجه، كما هو موضح في مثال [الإعداد](#configuration).
 
-## المحاكاة (Mocking)
+## المحاكاة (Mocking) {#mocking}
 
 تعمل واجهة المحاكاة الخاصة بـ Vitest في عامل Vitest، لذا فهي تحاكي كود Node الخاص بك، مثل وحدة مساعدة، وتتجسس على أوامر المتصفح:
 
@@ -295,7 +295,7 @@ describe('mocking', () => {
 
 يزيّف `vi.useFakeTimers()` مؤقتات عامل Node فقط، وليس ساعة المتصفح. للتحكم في الوقت داخل الصفحة، استخدم `browser.emulate('clock')`.
 
-## اللقطات (Snapshots)
+## اللقطات (Snapshots) {#snapshots}
 
 المتغير العام `expect` هو مكتبة التأكيدات الخاصة بـ WebdriverIO، والتي لا تحتوي على مُطابِقات اللقطات. استخدم `expect` من سياق الاختبار لـ `toMatchSnapshot` و `toMatchInlineSnapshot`. لا يحتوي `expect` الخاص بالسياق على مُطابِقات WebdriverIO مثل `toBeDisplayed`، لذا استخرج النص أولًا:
 
@@ -309,7 +309,7 @@ test('matches the todo list', async ({ expect }) => {
 })
 ```
 
-## تخطي الاختبارات
+## تخطي الاختبارات {#skipping-tests}
 
 تخطَّ اختبارًا وقت التشغيل باستخدام `ctx.skip(condition, note)`، الذي يوقف الاختبار عندما يكون الشرط صحيحًا:
 
@@ -325,14 +325,14 @@ test('shows the cookie banner', async (context) => {
 
 يتخذ `test.skipIf` قراره وقت التجميع، لذا استخدمه فقط للقيم الموجودة قبل بدء الجلسة، مثل `process.env`. يفشل `test.skipIf(browser...)` وقت التجميع بالخطأ `ReferenceError: browser is not defined`، لأن `browser` يُضبط في `beforeAll`.
 
-## المُبلِّغات (Reporters)
+## المُبلِّغات (Reporters) {#reporters}
 
 - تستقبل مُبلِّغات الملفات الخاصة بـ WDIO في `reporters`، مثل `junit` و `allure` و `json` و `html`، النتائج.
 - يتم تجاهل مُبلِّغات وحدة التحكم `spec` و `dot` و `concise`، لأن Vitest يتولى مخرجات وحدة التحكم. اضبط `vitestOpts.reporters` لتغييرها.
 - يقبل `vitestOpts.reporters` مُبلِّغات Vitest الخاصة، مثل `'junit'` أو `'json'`. يحتاج مُبلِّغ `html` الخاص بـ Vitest إلى تثبيت `@vitest/ui`.
 - لا يصل `ctx.annotate` ووسوم الاختبارات إلا إلى مُبلِّغات Vitest.
 
-## التشغيل البرمجي
+## التشغيل البرمجي {#running-programmatically}
 
 يُرجع `Launcher.run()` رمز الخروج. ومثل أطر العمل الأخرى، لا يضبط `process.exitCode`، لذا مرّر الرمز إلى `process.exit` بنفسك:
 
@@ -344,7 +344,7 @@ const exitCode = await wdio.run()
 process.exit(exitCode)
 ```
 
-## القيود
+## القيود {#limitations}
 
 يسرد [ملف README الخاص بالحزمة](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-vitest-framework/README.md) جميع القيود. أكثرها شيوعًا:
 

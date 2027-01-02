@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 **Observera:** denna tjänst stöder för närvarande endast tester som körs på Google Chrome eller Chromium! Med tanke på att de flesta molnleverantörer inte exponerar tillgång till Chrome DevTools Protocol fungerar denna tjänst vanligtvis endast när du kör tester lokalt eller genom en [Selenium Grid](https://www.selenium.dev/documentation/grid/) v4 eller högre.
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att behålla `@wdio/lighthouse-service` som ett dev-beroende i din `package.json`, via:
 
@@ -21,7 +21,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 Instruktioner om hur du installerar `WebdriverIO` finns [här](https://webdriver.io/docs/gettingstarted).
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 För att använda tjänsten behöver du bara lägga till tjänsten i din tjänstlista i din `wdio.conf.js`, som:
 
@@ -34,11 +34,11 @@ export const config = {
 };
 ```
 
-## Användning
+## Användning {#usage}
 
 `@wdio/lighthouse-service` låter dig köra Google Lighthouse tillgänglighets- och prestandatester genom WebdriverIO.
 
-### Prestandatestning
+### Prestandatestning {#performance-testing}
 
 Lighthouse-tjänsten låter dig fånga prestandadata från varje sidladdning eller sidövergång som orsakades av ett klick. För att aktivera det anropa `browser.enablePerformanceAudits(<options>)`. När du är klar med att fånga all nödvändig prestandadata, inaktivera det för att återställa begränsningsinställningarna, t.ex.:
 
@@ -79,7 +79,7 @@ describe('JSON.org page', () => {
 
 Följande kommandon med sina resultat är tillgängliga:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 Hämtar de vanligaste prestandamåtten, t.ex.:
 
@@ -104,7 +104,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 Få användbar diagnostik om sidladdningen.
 
@@ -131,7 +131,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 Returnerar en lista med en uppdelning av alla huvudtrådsuppgifter och deras totala varaktighet.
 
@@ -147,7 +147,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 Returnerar [Lighthouse Performance Score](https://developers.google.com/web/tools/lighthouse/scoring) som är ett vägt medelvärde av följande mätvärden: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` eller `cumulativeLayoutShift`.
 
@@ -158,7 +158,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 Aktiverar automatiska prestandarevisioner för alla sidladdningar som orsakas av att anropa kommandot `url` eller klicka på en länk eller något som orsakar en sidladdning. Du kan skicka in ett konfigurationsobjekt för att bestämma vissa begränsningsalternativ. Standardbegränsningsprofilen är `Good 3G`-nätverk med en 4x CPU-begränsning.
 
@@ -173,7 +173,7 @@ await browser.enablePerformanceAudits({
 
 Följande nätverksbegränsningsprofiler är tillgängliga: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` och `online` (ingen begränsning).
 
-### PWA-testning
+### PWA-testning {#pwa-testing}
 
 Med kommandot `checkPWA` kan du validera om din webbapp följer de senaste webbstandarderna när det gäller progressiva webbappar. Den kontrollerar:
 
@@ -193,7 +193,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### `startTracing(categories, samplingFrequency)` Kommando
+### `startTracing(categories, samplingFrequency)` Kommando {#starttracingcategories-samplingfrequency-command}
 
 Börja spåra webbläsaren. Du kan eventuellt skicka in anpassade spårningskategorier (standard till [den här listan](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) och samplingsfrekvensen (standard till `10000`).
 
@@ -201,7 +201,7 @@ Börja spåra webbläsaren. Du kan eventuellt skicka in anpassade spårningskate
 await browser.startTracing()
 ```
 
-### `endTracing` Kommando
+### `endTracing` Kommando {#endtracing-command}
 
 Stoppa spårning av webbläsaren.
 
@@ -209,7 +209,7 @@ Stoppa spårning av webbläsaren.
 await browser.endTracing()
 ```
 
-### `getTraceLogs` Kommando
+### `getTraceLogs` Kommando {#gettracelogs-command}
 
 Returnerar spårningsloggarna som fångades under spårningsperioden. Du kan använda detta kommando för att lagra spårningsloggarna på filsystemet för att analysera spårningen via Chrome DevTools-gränssnittet.
 
@@ -223,7 +223,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### `getPageWeight` Kommando
+### `getPageWeight` Kommando {#getpageweight-command}
 
 Returnerar information om sidvikt från senaste sidladdningen.
 

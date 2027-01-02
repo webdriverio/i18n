@@ -10,7 +10,7 @@ WebdriverIO tillhandahåller ett Node.js-baserat testramverk med inbyggt stöd f
 
 ---
 
-### Den arkitektoniska utmaningen: Varför Flutter är annorlunda
+### Den arkitektoniska utmaningen: Varför Flutter är annorlunda {#the-architectural-challenge-why-flutter-is-different}
 
 Vid automatisering av vanliga native-mobilappar (Kotlin/Java på Android eller Swift/Objective-C på iOS) fungerar Appium-drivrutiner (`UiAutomator2` för Android, `XCUITest` för iOS) som åtkomstpunkt för att inspektera och interagera med applikationen genom att fråga operativsystemets inbyggda tillgänglighetsträd. Dessa drivrutiner läser UI-komponenter på OS-nivå (knappar, inmatningsfält, etiketter) och exponerar dem för inspektionsverktyg och testskript med hjälp av standardiserade lokaliseringsstrategier som ID, Accessibility ID eller XPath.
 
@@ -18,12 +18,12 @@ Flutter fungerar annorlunda:
 
 Flutter använder inte operativsystemets inbyggda UI-komponenter. I stället renderar det sitt gränssnitt direkt på en canvas som ritas upp via en internt hanterad grafikmotor. Ramverket ritar sina egna widgets pixel för pixel.
 
-#### Påverkan på traditionell automatisering
+#### Påverkan på traditionell automatisering {#impact-on-traditional-automation}
 För vanliga native-drivrutiner och inspektörer framstår en Flutter-app ofta som en enda grafisk yta. Interna widgets (som knappar eller textfält) finns som standard inte i operativsystemets tillgänglighetsträd. Därför kan standardiserade native-lokaliseringsstrategier inte interagera direkt med interna Flutter-widgets.
 
 ---
 
-### Hur WebdriverIO och Appium hanterar Flutter
+### Hur WebdriverIO och Appium hanterar Flutter {#how-webdriverio-and-appium-handle-flutter}
 
 WebdriverIO och Appium tillhandahåller de verktyg som krävs för att interagera med Flutters interna widgetträd, men du behöver installera och konfigurera lämplig drivrutin och lämpliga lokaliseringstillägg för ditt projekt.
 

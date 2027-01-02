@@ -6,7 +6,7 @@ description: "在 Mocha、Jasmine 或 Cucumber 中重试不稳定的测试，重
 
 你可以使用 WebdriverIO 测试运行器重新运行某些由于网络不稳定或竞态条件等原因而变得不稳定的测试。（但是，如果测试变得不稳定，不建议简单地增加重试次数！）
 
-## 在 Mocha 中重新运行测试套件
+## 在 Mocha 中重新运行测试套件 {#rerun-suites-in-mocha}
 
 从 Mocha 第 3 版开始，你可以重新运行整个测试套件（`describe` 块内的所有内容）。如果你使用 Mocha，应该优先使用这种重试机制，而不是 WebdriverIO 的实现，后者只允许你重新运行某些测试块（`it` 块内的所有内容）。为了使用 `this.retries()` 方法，套件块 `describe` 必须使用未绑定的函数 `function(){}` 而不是箭头函数 `() => {}`，如 [Mocha 文档](https://mochajs.org/#arrow-functions)中所述。使用 Mocha 时，你还可以在 `wdio.conf.js` 中通过 `mochaOpts.retries` 为所有 spec 设置重试次数。
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## 在 Jasmine 或 Mocha 中重新运行单个测试
+## 在 Jasmine 或 Mocha 中重新运行单个测试 {#rerun-single-tests-in-jasmine-or-mocha}
 
 要重新运行某个测试块，只需在测试块函数之后将重试次数作为最后一个参数传入：
 
@@ -109,13 +109,13 @@ describe('my flaky app', () => {
 
 在 Mocha 中，一个测试或钩子的所有尝试共享同一个超时：Mocha 只启动一次计时器，当所有尝试的总耗时超过超时时间时，测试就会失败。因此，此机制会重试失败的测试或钩子（例如断言或命令失败），但不会重试达到超时的测试或钩子，因为后续的尝试也无法及时完成。使用 WebdriverIO 重试的测试或钩子的超时错误会指明超时的那次尝试，例如 `(WDIO attempt 2/3)`。对于可能超时的测试，请使用 [Mocha 的重试](https://mochajs.org/#retry-tests)（`this.retries()`）：Mocha 会以完整的超时时间重新运行每次尝试。
 
-## 在 Cucumber 中重新运行
+## 在 Cucumber 中重新运行 {#rerunning-in-cucumber}
 
-### 在 Cucumber 中重新运行完整套件
+### 在 Cucumber 中重新运行完整套件 {#rerun-full-suites-in-cucumber}
 
 对于 cucumber >=6，你可以提供 [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) 配置选项以及可选参数 `retryTagFilter`，使全部或部分失败的场景获得额外的重试，直到成功为止。
 
-### 在 Cucumber 中重新运行步骤定义
+### 在 Cucumber 中重新运行步骤定义 {#rerun-step-definitions-in-cucumber}
 
 要为某些步骤定义设置重试次数，只需为其应用重试选项，例如：
 
@@ -133,7 +133,7 @@ export default function () {
 
 重试只能在步骤定义文件中定义，不能在 feature 文件中定义。
 
-## 按 spec 文件添加重试
+## 按 spec 文件添加重试 {#add-retries-on-a-per-specfile-basis}
 
 以前只有测试级别和套件级别的重试可用，这在大多数情况下都没问题。
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## 多次运行特定测试
+## 多次运行特定测试 {#run-a-specific-test-multiple-times}
 
 这有助于防止将不稳定的测试引入代码库。通过添加 `--repeat` cli 选项，它会将指定的 spec 或套件运行 N 次。使用此 cli 标志时，还必须指定 `--spec` 或 `--suite` 标志。
 

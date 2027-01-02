@@ -17,7 +17,7 @@ nos seus arquivos de spec ou definições de steps.
 Observe que o WebdriverIO também cuida de instanciar e encerrar a sessão do Selenium, então você não precisa fazer isso
 por conta própria.
 
-## Usando o Mocha
+## Usando o Mocha {#using-mocha}
 
 Primeiro, instale o pacote adaptador do NPM:
 
@@ -59,7 +59,7 @@ it('should test something', (done) => {
 })
 ```
 
-### Opções do Mocha
+### Opções do Mocha {#mocha-options}
 
 As seguintes opções podem ser aplicadas no seu `wdio.conf.js` para configurar seu ambiente Mocha. __Observação:__ nem todas as opções do Mocha são suportadas. `parallel` ainda pertence ao pool de workers próprio do Mocha e gerará um erro aqui — o testrunner WDIO já paraleliza as specs entre capabilities e workers. Para executar os testes de um arquivo de spec ao mesmo tempo, use [`parallelMode`](#parallelmode). A CLI do Mocha 12 também deixou de usar o yargs e passou a usar o `util.parseArgs` do Node; isso afeta apenas uma invocação direta do `mocha`, não as `mochaOpts` passadas através do `wdio`. Você pode passar essas opções do framework como argumentos, por exemplo:
 
@@ -79,7 +79,7 @@ Isso repassará as seguintes opções do Mocha:
 
 As seguintes opções do Mocha são suportadas:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ A opção `require` é útil quando você deseja adicionar ou estender alguma fu
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ Propaga erros não capturados.
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ Interrompe após a primeira falha de teste.
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ Verifica vazamentos de variáveis globais.
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ Atrasa a execução da suíte raiz.
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ Reporta como falha cada teste ignorado por um hook `before` ou `beforeEach` que 
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ Filtro de testes por string fornecida.
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ Testes marcados com `only` fazem a suíte falhar.
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ Testes pendentes fazem a suíte falhar.
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ Stacktrace completo em caso de falha.
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ Variáveis esperadas no escopo global.
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ Filtro de testes por expressão regular fornecida. O Mocha 12 aceita flags moder
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ Inverte as correspondências do filtro de testes.
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ Número de testes executados ao mesmo tempo quando [`parallelMode`](#parallelmod
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ Executa os testes de um arquivo de spec ao mesmo tempo, cada um em seu próprio 
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ Número de vezes para tentar novamente testes que falharam.
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -215,7 +215,7 @@ Valor limite de timeout (em ms).
 
 </Option>
 
-## Usando o Jasmine
+## Usando o Jasmine {#using-jasmine}
 
 Primeiro, instale o pacote adaptador do NPM:
 
@@ -225,7 +225,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 Em seguida, você pode configurar seu ambiente Jasmine definindo uma propriedade `jasmineOpts` na sua configuração. Uma lista de todas as opções pode ser encontrada no [site do projeto Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
 
-### Opções do Jasmine
+### Opções do Jasmine {#jasmine-options}
 
 As seguintes opções podem ser aplicadas no seu `wdio.conf.js` para configurar seu ambiente Jasmine usando a propriedade `jasmineOpts`. Para mais informações sobre essas opções de configuração, confira a [documentação do Jasmine](https://jasmine.github.io/api/edge/Configuration). Você pode passar essas opções do framework como argumentos, por exemplo:
 
@@ -245,7 +245,7 @@ Isso repassará as seguintes opções do Jasmine:
 
 As seguintes opções do Jasmine são suportadas:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ Intervalo de timeout padrão para operações do Jasmine.
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ Array de caminhos de arquivos (e globs) relativos ao spec_dir a serem incluídos
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ A opção `requires` é útil quando você deseja adicionar ou estender alguma f
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ Define se a ordem de execução das specs deve ser aleatória. O padrão do pró
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ Seed a ser usada como base da aleatorização. Null faz com que a seed seja dete
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ Define se a spec deve falhar caso não execute nenhuma expectativa. Por padrão,
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ Interrompe uma spec na sua primeira expectativa com falha. Um matcher síncrono 
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ Função usada para filtrar specs.
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ Executa apenas testes que correspondem a esta string ou regexp. (Aplicável apen
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ Se true, inverte os testes correspondentes e executa apenas os testes que não c
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ Interrompe o arquivo de spec na sua primeira spec (`it`) com falha: as outras sp
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ Remove as linhas de pacotes do `node_modules` dos stack traces das falhas.
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -349,7 +349,7 @@ Chamada com `(passed, assertion)` para cada expectativa, por exemplo para tirar 
 
 </Option>
 
-### Asserções
+### Asserções {#assertions}
 
 Com o Jasmine, o `expect` global combina os matchers do Jasmine e os [matchers do WebdriverIO](/docs/api/expect-webdriverio):
 
@@ -380,7 +380,7 @@ As partes do Jest do `expect` não estão disponíveis com o Jasmine: matchers e
 
 Para TypeScript, adicione `jasmine` a `types`, veja [Configuração do TypeScript](/docs/typescript).
 
-## Usando o Cucumber
+## Usando o Cucumber {#using-cucumber}
 
 Primeiro, instale o pacote adaptador do NPM:
 
@@ -394,7 +394,7 @@ As opções para o Cucumber podem ser fornecidas no arquivo de configuração co
 
 Para começar rapidamente com o Cucumber, dê uma olhada no nosso projeto [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate), que vem com todas as definições de steps de que você precisa para começar, e você estará escrevendo arquivos de feature imediatamente.
 
-### Opções do Cucumber
+### Opções do Cucumber {#cucumber-options}
 
 As seguintes opções podem ser aplicadas no seu `wdio.conf.js` para configurar seu ambiente Cucumber usando a propriedade `cucumberOpts`:
 
@@ -413,7 +413,7 @@ Este comando define a opção `tags` em `cucumberOpts` como `@smoke`, garantindo
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ Mostra o backtrace completo dos erros.
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ Aborta a execução na primeira falha.
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ Executa apenas os cenários cujo nome corresponde à expressão (repetível).
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ Faz a execução falhar em um step pendente. O padrão é `true`, como no Cucumb
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ Consulte a [documentação do Cucumber](https://docs.cucumber.io/cucumber/api/#t
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ Timeout em milissegundos para as definições de steps.
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ Especifica o número de vezes para tentar novamente casos de teste que falharam.
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ Tenta novamente apenas os cenários com tags que correspondem à expressão de t
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ Idioma padrão para seus arquivos de feature
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ Executa os cenários na ordem dos arquivos de feature (`'defined'`) ou em ordem 
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ O WebdriverIO suporta principalmente apenas os [Formatters](https://github.com/c
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ Opções a serem fornecidas aos formatters
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ Adiciona as tags do cucumber ao nome da feature ou do cenário
 </Option>
 ***Observe que esta é uma opção específica do @wdio/cucumber-framework e não é reconhecida pelo próprio cucumber-js***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ Reporta um step indefinido como pendente, com ` (undefined step)` no final do se
 </Option>
 ***Observe que esta é uma opção específica do @wdio/cucumber-framework e não é reconhecida pelo próprio cucumber-js***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ Reporta um step ambíguo (um step que corresponde a mais de uma definição de s
 </Option>
 ***Observe que esta é uma opção específica do @wdio/cucumber-framework e não é reconhecida pelo próprio cucumber-js***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ Os perfis do arquivo de configuração do Cucumber a serem usados.
 </Option>
 O Cucumber mescla os valores nesta ordem: os padrões do Cucumber, depois os perfis ou o arquivo de configuração (sem [`file`](#file), o arquivo padrão do Cucumber na pasta de trabalho, por exemplo `cucumber.js`), e depois `cucumberOpts`. Assim, um valor em `cucumberOpts` prevalece sobre o perfil, e um valor do perfil prevalece sobre o padrão do Cucumber. `tags` e `retryTagFilter` de ambos são unidos com `and`, e listas (por exemplo `require`, `import`, `name`) são somadas. Uma pasta no `require` ou `import` de um perfil não é carregada (use um glob). Os `paths`, `requireModule` e `loader` de um perfil ou arquivo de configuração não são usados: os arquivos de feature vêm de `specs`, os módulos de `cucumberOpts.requireModule`, e o worker registra um aviso. `parallel` e `shard` de um perfil também não são usados (o WebdriverIO executa os workers), e um perfil não ativa `publish`: defina-o em `cucumberOpts`.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ Caminho do arquivo de configuração do Cucumber a ser carregado (absoluto, ou a
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ Não executa nenhum step nem hook: o Cucumber apenas associa cada step às suas 
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ Parâmetros para o seu World, como `this.parameters`.
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ Reporta cada cenário como um único teste. Seus steps e hooks não são reporta
 </Option>
 ***Observe que esta é uma opção específica do @wdio/cucumber-framework e não é reconhecida pelo próprio cucumber-js***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ Executa os cenários de um arquivo de feature ao mesmo tempo, cada um em seu pr�
 </Option>
 ***Observe que esta é uma opção específica do @wdio/cucumber-framework e não é reconhecida pelo próprio cucumber-js***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -653,7 +653,7 @@ Número de cenários executados ao mesmo tempo quando [`parallelMode`](#parallel
 </Option>
 ***Observe que esta é uma opção específica do @wdio/cucumber-framework e não é reconhecida pelo próprio cucumber-js***<br/>
 
-### Ignorando testes no cucumber
+### Ignorando testes no cucumber {#skipping-tests-in-cucumber}
 
 Observe que, se você quiser ignorar um teste usando os recursos regulares de filtragem de testes do cucumber disponíveis em `cucumberOpts`, isso será feito para todos os browsers e dispositivos configurados nas capabilities. Para poder ignorar cenários apenas para combinações específicas de capabilities, sem que uma sessão seja iniciada se não for necessário, o webdriverio fornece a seguinte sintaxe de tag específica para o cucumber:
 
@@ -670,7 +670,7 @@ Aqui estão alguns exemplos dessa sintaxe:
 - `@skip(browserName=["chrome","firefox"])`: os itens marcados serão ignorados tanto para browsers chrome quanto firefox.
 - `@skip(browserName=/i.*explorer/)`: capabilities com browsers que correspondem à regexp serão ignoradas (como `iexplorer`, `internet explorer`, `internet-explorer`, ...).
 
-### Importar Helpers de Definição de Steps
+### Importar Helpers de Definição de Steps {#import-step-definition-helper}
 
 Para usar helpers de definição de steps como `Given`, `When` ou `Then`, ou hooks, você deve importá-los de `@cucumber/cucumber`, por exemplo assim:
 
@@ -686,7 +686,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 Isso garante que você use os helpers corretos dentro do framework WebdriverIO e permite usar uma versão independente do Cucumber para outros tipos de testes.
 
-### Publicando Relatórios
+### Publicando Relatórios {#publishing-report}
 
 O Cucumber oferece um recurso para publicar os relatórios das suas execuções de testes em `https://reports.cucumber.io/`, que pode ser controlado definindo a flag `publish` em `cucumberOpts` ou configurando a variável de ambiente `CUCUMBER_PUBLISH_TOKEN`. No entanto, quando você usa o `WebdriverIO` para a execução dos testes, há uma limitação nessa abordagem. Ele atualiza os relatórios separadamente para cada arquivo de feature, dificultando a visualização de um relatório consolidado.
 
@@ -721,7 +721,7 @@ export const config = {
 
 Observe que `./reports/` é o diretório onde os relatórios `cucumber message` serão armazenados.
 
-## Usando o Vitest
+## Usando o Vitest {#using-vitest}
 
 O `@wdio/vitest-framework` executa specs escritas na sintaxe do [Vitest](https://vitest.dev/) através do testrunner WDIO. Use-o quando quiser a API do Vitest, especialmente [fixtures](pageobjects#page-objects-as-fixtures) e `test.concurrent`. Caso contrário, o Mocha é a escolha padrão. O guia do [framework Vitest](vitest-framework) aborda as opções, globals, hooks, mocking, snapshots, retries e limitações.
 
@@ -766,7 +766,7 @@ Para suítes de testes do WebdriverIO, o Serenity/JS oferece:
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### Instalando o Serenity/JS
+### Instalando o Serenity/JS {#installing-serenityjs}
 
 Para adicionar o Serenity/JS a um [projeto WebdriverIO existente](https://webdriver.io/docs/gettingstarted), instale os seguintes módulos do Serenity/JS do NPM:
 
@@ -894,7 +894,7 @@ Saiba mais sobre:
 - [Opções de configuração do Mocha no Serenity/JS](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [Arquivo de configuração do WebdriverIO](configurationfile)
 
-### Produzindo relatórios do Serenity BDD e documentação viva
+### Produzindo relatórios do Serenity BDD e documentação viva {#producing-serenity-bdd-reports-and-living-documentation}
 
 Os [relatórios do Serenity BDD e a documentação viva](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports) são gerados pelo [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli),
 um programa Java baixado e gerenciado pelo módulo [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
@@ -927,7 +927,7 @@ Para saber mais sobre o `SerenityBDDReporter`, consulte:
 - exemplos de configuração na [documentação da API do `SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io),
 - [exemplos do Serenity/JS no GitHub](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### Usando as APIs do Screenplay Pattern do Serenity/JS
+### Usando as APIs do Screenplay Pattern do Serenity/JS {#using-serenityjs-screenplay-pattern-apis}
 
 O [Screenplay Pattern](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) é uma abordagem inovadora e centrada no usuário para escrever testes de aceitação automatizados de alta qualidade. Ele orienta você para um uso eficaz de camadas de abstração,
 ajuda seus cenários de teste a capturar o vocabulário de negócio do seu domínio e incentiva bons hábitos de teste e de engenharia de software na sua equipe.

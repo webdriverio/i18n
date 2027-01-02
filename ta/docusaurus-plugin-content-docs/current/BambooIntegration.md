@@ -45,7 +45,7 @@ module.exports = {
 
 இந்த நேரத்தில், நீங்கள் சோதனைகளை எழுதியுள்ளீர்கள், முடிவுகள் ```./testresults/``` folder-இல் உருவாக்கப்படுகின்றன, மேலும் உங்கள் Bamboo இயங்கிக் கொண்டிருக்கிறது என்று நாங்கள் நம்புகிறோம்.
 
-## உங்கள் சோதனைகளை Bamboo-இல் ஒருங்கிணைக்கவும்
+## உங்கள் சோதனைகளை Bamboo-இல் ஒருங்கிணைக்கவும் {#integrate-your-tests-in-bamboo}
 
 1. உங்கள் Bamboo project-ஐத் திறக்கவும்
     > ஒரு புதிய plan-ஐ உருவாக்கி, உங்கள் repository-ஐ இணைக்கவும் (அது எப்போதும் உங்கள் repository-இன் புதிய பதிப்பைச் சுட்டுவதை உறுதிசெய்யவும்) மற்றும் உங்கள் stages-ஐ உருவாக்கவும்
@@ -72,15 +72,15 @@ module.exports = {
 
 மேலே உள்ள *rocket science* முடிந்ததும், தயவுசெய்து plan-ஐ இயக்கத்தில் வைத்து அதை run செய்யவும். உங்கள் இறுதி வெளியீடு இப்படி இருக்கும்:
 
-## வெற்றிகரமான சோதனை
+## வெற்றிகரமான சோதனை {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## தோல்வியடைந்த சோதனை
+## தோல்வியடைந்த சோதனை {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## தோல்வியடைந்து சரிசெய்யப்பட்டது
+## தோல்வியடைந்து சரிசெய்யப்பட்டது {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

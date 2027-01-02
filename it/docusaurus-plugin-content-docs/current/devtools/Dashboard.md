@@ -8,14 +8,14 @@ La modalità live apre la UI di DevTools in una finestra del browser esterna e t
 
 Quando esegui i test, la UI di DevTools si apre automaticamente in una finestra del browser esterna e i test iniziano subito con una visualizzazione in tempo reale. Al termine dell'esecuzione iniziale, usa i pulsanti play per rieseguire singoli test o suite e il pulsante stop per interrompere i test in esecuzione in qualsiasi momento.
 
-## Cosa mostra la dashboard
+## Cosa mostra la dashboard {#what-the-dashboard-shows}
 
 - **Anteprima live del browser** — osserva il browser sotto test mentre i comandi vengono eseguiti.
 - **Avanzamento dei test** — suite e test si aggiornano mentre vengono eseguiti.
 - **Esecuzione dei comandi** — ogni azione compare nel momento in cui avviene. Un'attesa appare non appena inizia, come una riga con i comandi emessi dalla sua condizione annidati al suo interno; vedi [Waits](/docs/devtools/wdio/trace-mode#waits). In WebdriverIO anche il caricamento di una pagina o un clic (`url`, `navigateTo`, `click`, `elementClick`) appare non appena inizia, così una prima pagina lenta non lascia l'elenco vuoto. Una riga ancora in esecuzione mostra "running" al posto della durata finché non termina.
 - **Schede del workbench** — Actions e Metadata, più Source, Log, Console, Network ed Errors (ognuna con un badge che indica il conteggio) e Compare dopo un [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
 
-## Funzionalità della modalità live
+## Funzionalità della modalità live {#live-mode-features}
 
 - **[Interactive Test Rerunning & Visualization](/docs/devtools/wdio/interactive-test-rerunning)** — Anteprime del browser in tempo reale con riesecuzione dei test
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — Cattura uno snapshot di un test fallito, rieseguilo e confronta le due esecuzioni affiancate
@@ -26,7 +26,7 @@ Quando esegui i test, la UI di DevTools si apre automaticamente in una finestra 
 - **[Multi-Framework Support](/docs/devtools/wdio/multi-framework-support)** — Funziona con Mocha, Jasmine e Cucumber
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — Registrazione video automatica delle sessioni del browser
 
-## Mascheramento delle password
+## Mascheramento delle password {#password-masking}
 
 La pagina riprodotta da un'esecuzione non mostra mai ciò che è stato digitato in un campo password, sia in modalità live sia in modalità trace, su tutti e quattro gli adapter. Il collector sostituisce il valore di ogni `<input type="password">` con `••••`, un segnaposto fisso che ne nasconde la lunghezza, prima che lasci il browser: nell'ancora DOM, nei record dello stato dei campi e in ogni mutazione dell'attributo `value`, tasto dopo tasto. Un campo trasformato in input di testo da un toggle "mostra password" resta mascherato. Un campo vuoto resta vuoto e ogni altro campo (testo, email, ricerca, textarea, regioni modificabili) viene registrato così come digitato.
 
@@ -43,7 +43,7 @@ L'adapter Python accetta le stesse opzioni come `enable(mask_inputs=..., mask_se
 
 **Non coperto** dal mascheramento della pagina: il testo che la pagina mostra da sé, a meno che non sia coperto da una voce di `maskSelectors` (sotto un selettore, gli attributi diversi da `value`, `aria-label`, `title`, `alt` e `placeholder`, come `data-*` o `href`, vengono riprodotti così come scritti); un campo che la pagina crea come `type="password"` e trasforma in campo di testo prima che il collector lo legga; una policy modificata tramite `configure()` di Selenium dopo la creazione di un driver, che si applica dalla sessione successiva; e le app native, che non hanno un DOM. Ciò che l'oscuramento non copre è elencato più sotto.
 
-## Oscuramento dei segreti
+## Oscuramento dei segreti {#secret-redaction}
 
 **Password e credenziali sono oscurate di default.** Prima che un test digiti in un `<input type="password">` (WebdriverIO `setValue` / `addValue`, Selenium `sendKeys`, Nightwatch `setValue` / `setPassword` / `sendKeys` / `updateValue`, Python `send_keys`), l'adapter legge il tipo del campo e, se si tratta di un campo password, aggiunge il valore digitato all'insieme di oscuramento dell'esecuzione, così la riga che lo digita riporta già `••••`, un segnaposto fisso che ne nasconde la lunghezza. Da quel momento il valore viene sostituito in tutto ciò che l'adapter invia o scrive: ogni riga, risultato ed errore (l'elenco Actions, i titoli degli step una volta reinviati, le sezioni Log ed Errors), `transcript.md` e gli eventi di azione della trace, le righe di console e lo stdout catturato, URL, header e body di rete, l'ancora DOM e ogni mutazione, le catture degli elementi e dell'accessibilità, il sorgente del test, l'albero delle suite e i metadati dell'esecuzione. Indipendentemente da qualsiasi digitazione, i valori di `Authorization`, `Proxy-Authorization`, `Cookie` e `Set-Cookie` vengono sostituiti in `headers`, `requestHeaders` e `responseHeaders` di ogni riga di rete, e quindi nell'HAR della trace, mantenendo i nomi degli header; il valore di ogni cookie nei `cookies` di una riga di navigazione (`document.cookie`) viene sostituito mantenendone il nome, così come il `value` di ogni oggetto cookie restituito da un comando (`getCookies`). Tutto questo segue `maskInputs`: `maskInputs: false` lo disattiva insieme al mascheramento della pagina.
 
@@ -79,11 +79,11 @@ L'adapter Python accetta `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`, `
 - **Chiavi degli oggetti** nei dati catturati (la chiave di un body JSON) e nomi di file, che vengono mantenuti affinché i dati conservino la loro struttura.
 - **Il terminale.** Ciò che stampa il test runner stesso appartiene al runner, non all'adapter.
 
-## Configurare la finestra della dashboard
+## Configurare la finestra della dashboard {#configuring-the-dashboard-window}
 
 Le opzioni `port`, `hostname` e `devtoolsCapabilities` controllano il server della UI di DevTools e la finestra in cui si apre. Consulta il [Configuration Reference](/docs/devtools/reference) per i dettagli. In WebdriverIO il launcher avvia prima il server e apre la finestra insieme al primo test, così i test non attendono l'avvio del browser della finestra; ciò che inviano prima che la finestra si connetta viene mostrato non appena si connette.
 
-## Eseguire il backend in modo autonomo
+## Eseguire il backend in modo autonomo {#running-the-backend-on-its-own}
 
 Gli adapter avviano il server della dashboard in-process, quindi normalmente non è necessario intervenire. È disponibile anche come binario autonomo, utile quando la dashboard deve sopravvivere a una singola esecuzione - o quando i test non sono in JavaScript, come con l'adapter Python (vedi la pagina [Selenium](/docs/devtools/selenium)).
 

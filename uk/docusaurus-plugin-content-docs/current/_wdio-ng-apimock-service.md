@@ -10,10 +10,10 @@ import TabItem from '@theme/TabItem';
 > wdio-ng-apimock-service - це сторонній пакет, для отримання додаткової інформації відвідайте [GitHub](https://github.com/ng-apimock/webdriverio-plugin) | [npm](https://www.npmjs.com/package/wdio-ng-apimock-service)
 webdriver плагін для @ng-apimock/core
 
-## Початок роботи
+## Початок роботи {#getting-started}
 [Початок роботи з wdio-ng-apimock-service][gettingStarted].
 
-## Журнал змін
+## Журнал змін {#changelog}
 [Дізнайтеся про останні покращення][changelog].
 
  

@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 **ملاحظة:** هذه الخدمة تدعم حاليًا فقط الاختبارات التي تعمل على Google Chrome أو Chromium! نظرًا لأن معظم مزودي الخدمات السحابية لا يوفرون وصولًا إلى بروتوكول Chrome DevTools، فإن هذه الخدمة عادة ما تعمل فقط عند تشغيل الاختبارات محليًا أو من خلال [Selenium Grid](https://www.selenium.dev/documentation/grid/) الإصدار 4 أو أعلى.
 
-## التثبيت
+## التثبيت {#installation}
 
 الطريقة الأسهل هي الاحتفاظ بـ `@wdio/lighthouse-service` كتبعية تطوير في ملف `package.json` الخاص بك، عبر:
 
@@ -19,7 +19,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا](https://webdriver.io/docs/gettingstarted).
 
-## التكوين
+## التكوين {#configuration}
 
 لاستخدام الخدمة، تحتاج فقط إلى إضافة الخدمة إلى قائمة الخدمات في ملف `wdio.conf.js` الخاص بك، مثل:
 
@@ -32,11 +32,11 @@ export const config = {
 };
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 تسمح لك خدمة `@wdio/lighthouse-service` بتشغيل اختبارات إمكانية الوصول والأداء من Google Lighthouse من خلال WebdriverIO.
 
-### اختبار الأداء
+### اختبار الأداء {#performance-testing}
 
 تسمح لك خدمة Lighthouse بالتقاط بيانات الأداء من كل تحميل للصفحة أو انتقال صفحة ناتج عن نقرة. لتمكينها، قم باستدعاء `browser.enablePerformanceAudits(<options>)`. بعد الانتهاء من التقاط جميع بيانات الأداء اللازمة، قم بتعطيلها لإلغاء إعدادات التقييد، على سبيل المثال:
 
@@ -77,7 +77,7 @@ describe('JSON.org page', () => {
 
 الأوامر التالية مع نتائجها متاحة:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 يحصل على مقاييس الأداء الأكثر استخدامًا، على سبيل المثال:
 
@@ -102,7 +102,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 الحصول على بعض التشخيصات المفيدة حول تحميل الصفحة.
 
@@ -129,7 +129,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 يعيد قائمة مع تفصيل لجميع مهام الخيط الرئيسي ومدتها الإجمالية.
 
@@ -145,7 +145,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 يُرجع [درجة أداء Lighthouse](https://developers.google.com/web/tools/lighthouse/scoring) وهي متوسط مرجح للمقاييس التالية: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` أو `cumulativeLayoutShift`.
 
@@ -156,7 +156,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 يمكّن تدقيقات الأداء التلقائية لجميع تحميلات الصفحة التي تسببها مكالمة أمر `url` أو النقر على رابط أو أي شيء يسبب تحميل الصفحة. يمكنك تمرير كائن تكوين لتحديد بعض خيارات التقييد. ملف تعريف التقييد الافتراضي هو شبكة `Good 3G` مع تقييد وحدة المعالجة المركزية 4x.
 
@@ -171,7 +171,7 @@ await browser.enablePerformanceAudits({
 
 تتوفر ملفات تعريف تقييد الشبكة التالية: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` و `online` (بدون تقييد).
 
-### اختبار PWA
+### اختبار PWA {#pwa-testing}
 
 باستخدام أمر `checkPWA`، يمكنك التحقق مما إذا كان تطبيق الويب الخاص بك متوافقًا مع أحدث معايير الويب عندما يتعلق الأمر بتطبيقات الويب التقدمية. يتحقق من:
 
@@ -191,7 +191,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### أمر `startTracing(categories, samplingFrequency)`
+### أمر `startTracing(categories, samplingFrequency)` {#starttracingcategories-samplingfrequency-command}
 
 ابدأ تتبع المتصفح. يمكنك اختياريًا تمرير فئات تتبع مخصصة (الافتراضي إلى [هذه القائمة](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) وتردد أخذ العينات (الافتراضي إلى `10000`).
 
@@ -199,7 +199,7 @@ expect(result.passed).toBe(true)
 await browser.startTracing()
 ```
 
-### أمر `endTracing`
+### أمر `endTracing` {#endtracing-command}
 
 توقف عن تتبع المتصفح.
 
@@ -207,7 +207,7 @@ await browser.startTracing()
 await browser.endTracing()
 ```
 
-### أمر `getTraceLogs`
+### أمر `getTraceLogs` {#gettracelogs-command}
 
 يُرجع سجلات التتبع التي تم التقاطها خلال فترة التتبع. يمكنك استخدام هذا الأمر لتخزين سجلات التتبع على نظام الملفات لتحليل التتبع عبر واجهة Chrome DevTools.
 
@@ -221,7 +221,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### أمر `getPageWeight`
+### أمر `getPageWeight` {#getpageweight-command}
 
 يُرجع معلومات وزن الصفحة من آخر تحميل للصفحة.
 

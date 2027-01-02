@@ -8,11 +8,11 @@ description: "Öppna artefakter från trace-läget i show-trace-spelaren eller i
 
 Samma spelare finns också som webbsida på [trace.webdriver.io](https://trace.webdriver.io), utan att något behöver installeras; se [Webbaserad spelare](#hosted-player).
 
-## Demo
+## Demo {#demo}
 
 ![Trace Player Demo](/img/devtools/trace-player.gif)
 
-## `show-trace` – förstapartsspelaren
+## `show-trace` – förstapartsspelaren {#show-trace--the-first-party-player}
 
 Öppna en trace i DevTools-gränssnittet:
 
@@ -34,7 +34,7 @@ npx show-trace test-results/              # a folder of per-test zips opens as a
 
 > Accepterar `.zip`-filer, eller mappar som genomsöks efter sådana; zippa en `ndjson-directory`-trace först, eller öppna den i en annan kompatibel visare. Samma kortkommandon fungerar i den live-dashboarden (`←`/`→` går igenom kommandolistan, `?` visar hjälp).
 
-### Öppna en hel körning
+### Öppna en hel körning {#opening-a-whole-run}
 
 Med [`traceGranularity: 'test'`](/docs/devtools/wdio/trace-mode#trace-granularity--tracegranularity) skriver varje test sin egen `trace.zip`, så en körning är en mapp med sådana. Ge `show-trace` mappen, eller flera zip-filer, så listar spelaren varje trace bredvid tidslinjen: en rad per test med dess utfall, misslyckade först och därefter i den ordning de kördes. Att välja en rad spelar upp den tracen utan att ladda om (`↑`/`↓` flyttar mellan rader, `Enter` öppnar en).
 
@@ -48,13 +48,13 @@ npx show-trace a/trace.zip b/trace.zip           # several zips
 - En zip-fil registrerar inget teststatus, så utfallet läses från själva tracen: **failed** när en åtgärd eller ett steg i den misslyckades, **passed** när den innehåller åtgärder och ingen misslyckades, **unknown** när den inte innehåller några. En assertion som inte registrerar någon rad (Nightwatchs `expect`-API, eller en `expect` som en spec importerar från `@jest/globals` i stället för att använda jests globala) kan få ett test att misslyckas vars trace ändå visas som godkänd.
 - En enskild zip-fil öppnas precis som tidigare, utan lista.
 
-### Öppna en trace som någon annan har spelat in
+### Öppna en trace som någon annan har spelat in {#opening-a-trace-someone-else-recorded}
 
 En uppspelad trace kör inga skript. Sidan som en trace spelade in renderas i en sandlådad ram, och dess skript, inline-händelsehanterare, `srcdoc`- och `javascript:`-URL:er tas bort vid varje uppdatering, i `show-trace` såväl som i live-dashboarden, så en trace från någon annan kan öppnas säkert. Dess stilmallar och typsnitt spelas upp från tracen när den har sparat dem (`traceResources`, på som standard); dess bilder, och stilmallar som en trace inte har sparat, laddas fortfarande från webbplatsen som testas.
 
 Att öppna en trace innebär ändå att öppna en inspelning av den körningen: den innehåller allt som körningen visade eller skrev (se [Begränsningar för Trace Mode](/docs/devtools/limitations)).
 
-### Funktioner i trace-spelaren
+### Funktioner i trace-spelaren {#trace-player-features}
 
 Utöver att stega mellan statiska bildrutor rekonstruerar och korsrefererar spelaren körningen:
 
@@ -67,7 +67,7 @@ Utöver att stega mellan statiska bildrutor rekonstruerar och korsrefererar spel
 - **Tät filmremsskrubbning** – med [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) aktiverat packar tidslinjen de täta bildrutorna för mjuk skrubbning i stället för hopp med en bildruta per åtgärd.
 - **Sparade stilmallar och typsnitt**: den uppspelade sidan renderas med de stilmallar och typsnitt som körningen använde, hämtade från arkivet i stället för från webbplatsen som testas, så den renderas likadant efter att webbplatsen har ändrats, för en webbplats som visaren inte kan nå, och från en `https`-sida som spelar upp en `http`-webbplats. Bilder laddas fortfarande från webbplatsen. Adapteralternativet `traceResources` avgör vad en trace sparar: `'styles'` (standard) sparar stilmallar och typsnitt, `'none'` sparar ingenting.
 
-## Webbaserad spelare
+## Webbaserad spelare {#hosted-player}
 
 [trace.webdriver.io](https://trace.webdriver.io) är samma spelare som en webbsida, för att öppna en trace utan att installera något. Välj en eller flera `.zip`-filer med dess Open-knapp, eller släpp zip-filer eller en mapp med sådana på sidan; flera zip-filer öppnas som en körning, listade per test, precis som i `show-trace`. En webbläsares fildialog väljer filer eller mappar, aldrig båda, så släpp en mapp i stället för att välja den.
 
@@ -76,7 +76,7 @@ Utöver att stega mellan statiska bildrutor rekonstruerar och korsrefererar spel
 - **Opålitliga traces är säkra att öppna.** En trace från någon annan kör inga skript: dess uppspelade sida renderas utan något av dess skript, i den webbaserade spelaren precis som i `show-trace` och live-dashboarden.
 - **Stilar kommer från arkivet.** En uppspelad sida hämtar sina stilmallar och typsnitt från tracen och laddar sina bilder från webbplatsen som testas, precis som i `show-trace`. Från en `https`-sida blockerar webbläsaren `http`-bilder, och alla stilmallar som tracen inte har sparat, så en trace av en `http`-webbplats skriven med `traceResources: 'none'` kan renderas utan stil i den webbaserade spelaren men fullständigt i `show-trace`.
 
-### Öppna en trace från en URL
+### Öppna en trace från en URL {#opening-a-trace-from-a-url}
 
 Lägg till `?trace=<url>` för att ladda ner en zip-fil och öppna den, så att ett CI-jobb eller en felrapport kan länka direkt till en trace:
 
@@ -92,7 +92,7 @@ https://trace.webdriver.io/?trace=https%3A%2F%2Fci.example.com%2Fartifacts%2Ftra
 
 Den nedladdade zip-filen tolkas sedan i fliken precis som en vald fil och skickas ingenstans.
 
-## Länkar
+## Länkar {#links}
 
 Delen av adressen efter `#` anger en position i tracen, i den webbaserade spelaren och i `show-trace` likaså:
 
@@ -107,7 +107,7 @@ Spelaren skriver om adressen när du väljer åtgärder och flikar, utan att lä
 
 När en trace öppnas behålls den nedre flik du senast hade öppen i stället för att växla till **Log**; en länks `tab=` har företräde. Att välja en åtgärd visar sedan dess detaljer i **Log**.
 
-## Andra trace-visare
+## Andra trace-visare {#other-trace-viewers}
 
 Eftersom artefakten använder ett portabelt, standardiserat diskformat för trace-visare öppnas samma `.zip` (eller katalog) även i kompatibla **fristående trace-visare**, och – eftersom formatet är detsamma – i en **Allure-rapports inbäddade trace-visare** (Allure ≥ 2.35). De renderar:
 - Tidslinje över åtgärder med tidsåtgång

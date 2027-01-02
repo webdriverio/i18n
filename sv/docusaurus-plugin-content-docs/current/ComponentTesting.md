@@ -6,13 +6,13 @@ description: "Kör enhets- och komponenttester i riktiga webbläsare med Webdriv
 
 Med WebdriverIO:s [Browser Runner](/docs/runner#browser-runner) kan du köra tester i en riktig webbläsare på dator eller mobil, samtidigt som du använder WebdriverIO och WebDriver-protokollet för att automatisera och interagera med det som renderas på sidan. Detta tillvägagångssätt har [många fördelar](/docs/runner#browser-runner) jämfört med andra testramverk som endast tillåter testning mot [JSDOM](https://www.npmjs.com/package/jsdom).
 
-## Webbläsarstöd
+## Webbläsarstöd {#browser-support}
 
 Browser runner kör testpaketet i webbläsaren. Det paketet körs i Chrome 90, Edge 90, Firefox 90 och Safari 14.1, samt i senare versioner av dessa webbläsare.
 
 End-to-end-tester körs i Node.js. Kod som skickas till [`browser.execute`](/docs/api/browser/execute) körs däremot i den automatiserade webbläsaren, som kan vara äldre än versionerna ovan. Håll den koden på ES2021-nivå.
 
-## Hur fungerar det?
+## Hur fungerar det? {#how-does-it-work}
 
 Browser Runner använder [Vite](https://vitejs.dev/) för att rendera en testsida och initiera ett testramverk för att köra dina tester i webbläsaren. För närvarande stöds endast Mocha, men Jasmine och Cucumber finns [på färdplanen](https://github.com/orgs/webdriverio/projects/1). Detta gör det möjligt att testa alla typer av komponenter, även för projekt som inte använder Vite.
 
@@ -23,7 +23,7 @@ WebdriverIO har inbyggt stöd för följande ramverk:
 - [__Nuxt__](https://nuxt.com/): WebdriverIO:s testrunner upptäcker en Nuxt-applikation och konfigurerar automatiskt ditt projekts composables samt hjälper till att mocka Nuxt-backend, läs mer i [Nuxt-dokumentationen](/docs/component-testing/vue#testing-vue-components-in-nuxt)
 - [__TailwindCSS__](https://tailwindcss.com/): WebdriverIO:s testrunner upptäcker om du använder TailwindCSS och laddar miljön korrekt i testsidan
 
-## Installation
+## Installation {#setup}
 
 För att konfigurera WebdriverIO för enhets- eller komponenttestning i webbläsaren, starta ett nytt WebdriverIO-projekt via:
 
@@ -58,7 +58,7 @@ Om du fortfarande är osäker på hur allt fungerar, titta på följande handled
     title="Getting Started with Component Testing in WebdriverIO"
 />
 
-## Testmiljö
+## Testmiljö {#test-harness}
 
 Det är helt upp till dig vad du vill köra i dina tester och hur du vill rendera komponenterna. Vi rekommenderar dock att du använder [Testing Library](https://testing-library.com/) som hjälpramverk, eftersom det tillhandahåller plugins för olika komponentramverk, såsom React, Preact, Svelte och Vue. Det är mycket användbart för att rendera komponenter i testsidan och det rensar automatiskt bort dessa komponenter efter varje test.
 
@@ -70,7 +70,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 __Obs:__ att använda render-metoder från Testing Library hjälper till att ta bort skapade komponenter mellan testerna. Om du inte använder Testing Library, se till att koppla dina testkomponenter till en container som rensas mellan testerna.
 
-## Installationsskript
+## Installationsskript {#setup-scripts}
 
 Du kan förbereda dina tester genom att köra godtyckliga skript i Node.js eller i webbläsaren, t.ex. injicera stilar, mocka webbläsar-API:er eller ansluta till en tredjepartstjänst. WebdriverIO:s [hooks](/docs/configuration#hooks) kan användas för att köra kod i Node.js, medan [`mochaOpts.require`](/docs/frameworks#require) låter dig importera skript till webbläsaren innan testerna laddas, t.ex.:
 
@@ -109,7 +109,7 @@ export const mochaGlobalTeardown = () => {
 
 Nu kan du i dina tester tillhandahålla anpassade svarsvärden för alla webbläsarförfrågningar. Läs mer om globala fixtures i [Mocha-dokumentationen](https://mochajs.org/#global-fixtures).
 
-## Bevaka test- och applikationsfiler
+## Bevaka test- och applikationsfiler {#watch-test-and-application-files}
 
 Det finns flera sätt att felsöka dina webbläsartester. Det enklaste är att starta WebdriverIO:s testrunner med flaggan `--watch`, t.ex.:
 
@@ -119,7 +119,7 @@ $ npx wdio run ./wdio.conf.js --watch
 
 Detta kör först igenom alla tester och stannar när alla har körts. Du kan sedan göra ändringar i enskilda filer, som då körs om individuellt. Om du anger en [`filesToWatch`](/docs/configuration#filestowatch) som pekar på dina applikationsfiler kommer alla tester att köras om när ändringar görs i din app.
 
-## Felsökning
+## Felsökning {#debugging}
 
 Även om det (ännu) inte är möjligt att sätta brytpunkter i din IDE och få dem att kännas igen av den fjärrstyrda webbläsaren, kan du använda kommandot [`debug`](/docs/api/browser/debug) för att stoppa testet när som helst. Detta gör att du kan öppna DevTools och sedan felsöka testet genom att sätta brytpunkter i [sources-fliken](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools).
 
@@ -133,7 +133,7 @@ You can now go into the browser or use the command line as REPL
 
 Tryck på `Ctrl` eller `Command` + `c` eller skriv `.exit` för att fortsätta med testet.
 
-## Köra med ett Selenium Grid
+## Köra med ett Selenium Grid {#run-using-a-selenium-grid}
 
 Om du har ett [Selenium Grid](https://www.selenium.dev/documentation/grid/) konfigurerat och kör din webbläsare via det gridet, måste du ange browser runner-alternativet `host` så att webbläsaren kan nå rätt värd där testfilerna serveras, t.ex.:
 
@@ -148,6 +148,6 @@ export const config: WebdriverIO.Config = {
 
 Detta säkerställer att webbläsaren korrekt öppnar rätt serverinstans som körs på den instans som kör WebdriverIO-testerna.
 
-## Exempel
+## Exempel {#examples}
 
 Du hittar olika exempel på testning av komponenter med populära komponentramverk i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples).

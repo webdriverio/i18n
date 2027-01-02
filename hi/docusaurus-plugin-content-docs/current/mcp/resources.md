@@ -6,16 +6,16 @@ description: "WebdriverIO MCP सर्वर के केवल-पढ़न�
 
 MCP रिसोर्सेज़ लाइव सेशन स्टेट तक केवल-पढ़ने (read-only) की पहुँच प्रदान करते हैं। टूल्स के विपरीत, रिसोर्सेज़ को AI मॉडल अपनी इच्छानुसार प्राप्त करता है; वे कोई एक्शन निष्पादित नहीं करते। सभी रिसोर्सेज़ `wdio://` URI स्कीम का उपयोग करते हैं।
 
-## रिसोर्सेज़ बनाम टूल्स का उपयोग कब करें
+## रिसोर्सेज़ बनाम टूल्स का उपयोग कब करें {#when-to-use-resources-vs-tools}
 
 - **रिसोर्सेज़** — परिवेशीय स्टेट जो आपके इंटरैक्ट करने के साथ बदलती है: वर्तमान एलिमेंट्स, स्क्रीनशॉट, कुकीज़, एक्सेसिबिलिटी ट्री। स्क्रीन पर क्या है यह समझने के लिए कोई एक्शन लेने से पहले इन्हें पढ़ें।
 - **टूल्स** — ऐसे एक्शन जो स्टेट को बदलते हैं: क्लिक करना, नेविगेट करना, वैल्यू सेट करना।
 
 एलिमेंट खोजने के लिए `get_screenshot` के बजाय `wdio://session/current/elements` को प्राथमिकता दें; यह उपयोग के लिए तैयार सेलेक्टर्स लौटाता है और इसमें कहीं कम टोकन खर्च होते हैं।
 
-## सेशन हिस्ट्री
+## सेशन हिस्ट्री {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 मेटाडेटा और स्टेप काउंट के साथ सभी ब्राउज़र और ऐप सेशन्स की सूची।
 
@@ -36,31 +36,31 @@ MCP रिसोर्सेज़ लाइव सेशन स्टेट त
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 वर्तमान में सक्रिय सेशन का JSON स्टेप लॉग। इसमें टूल नामों, पैरामीटर्स और टाइमस्टैम्प्स के साथ सभी रिकॉर्ड किए गए ऑटोमेशन स्टेप्स होते हैं।
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 वर्तमान में सक्रिय सेशन के लिए जनरेट किया गया WebdriverIO JavaScript। रिकॉर्ड किए गए स्टेप्स से स्वचालित रूप से जनरेट होता है। सेशन को दोबारा चलाने के लिए इसे किसी WebdriverIO टेस्ट फ़ाइल में पेस्ट करें।
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 ID द्वारा किसी विशिष्ट सेशन का स्टेप लॉग। URI टेम्पलेट — `{sessionId}` को `wdio://sessions` से प्राप्त ID से बदलें।
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 ID द्वारा किसी विशिष्ट सेशन के लिए जनरेट किया गया WebdriverIO JavaScript। URI टेम्पलेट — `{sessionId}` को `wdio://sessions` से प्राप्त ID से बदलें।
 
-## लाइव पेज स्टेट (वर्तमान सेशन)
+## लाइव पेज स्टेट (वर्तमान सेशन) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 वर्तमान पेज पर इंटरैक्ट करने योग्य एलिमेंट्स। उपयोग के लिए तैयार सेलेक्टर्स, एलिमेंट टेक्स्ट और विज़िबिलिटी की जानकारी लौटाता है।
 
@@ -70,7 +70,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 वर्तमान पेज का एक्सेसिबिलिटी ट्री। डिफ़ॉल्ट रूप से role, name, selector और state एट्रिब्यूट्स के साथ सभी नोड्स लौटाता है। केवल-ब्राउज़र। मोबाइल पर, `wdio://session/current/elements` का उपयोग करें।
 
@@ -94,7 +94,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 वर्तमान पेज या स्क्रीन का base64-एन्कोडेड इमेज के रूप में स्क्रीनशॉट। स्वचालित रूप से रीसाइज़ (अधिकतम 2000px) और कंप्रेस (अधिकतम 1 MB) किया जाता है।
 
@@ -102,7 +102,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 वर्तमान ब्राउज़र सेशन की सभी कुकीज़।
 
@@ -121,7 +121,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 वर्तमान सेशन में सभी खुले ब्राउज़र टैब्स। केवल-ब्राउज़र।
 
@@ -140,7 +140,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 उपलब्ध ऑटोमेशन कॉन्टेक्स्ट्स (NATIVE_APP, WEBVIEW)। केवल-मोबाइल।
 
@@ -150,7 +150,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 वर्तमान में सक्रिय ऑटोमेशन कॉन्टेक्स्ट। केवल-मोबाइल।
 
@@ -160,7 +160,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 दिए गए bundle ID के लिए ऐप लाइफ़साइकल स्टेट। केवल-मोबाइल। URI टेम्पलेट — `{bundleId}` को iOS bundle ID या Android package name से बदलें।
 
@@ -175,7 +175,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 `set_geolocation` द्वारा सेट किया गया वर्तमान डिवाइस जियोलोकेशन ओवरराइड।
 
@@ -189,7 +189,7 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 वर्तमान सेशन के सेशन लॉग्स। ब्राउज़र कंसोल संदेश और JavaScript एक्सेप्शन्स (Chromium सेशन्स), logcat आउटपुट (Android), या crash/syslog (iOS) लौटाता है।
 
@@ -205,13 +205,13 @@ ID द्वारा किसी विशिष्ट सेशन के ल
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 वर्तमान सेशन के लिए WebDriver या Appium सर्वर द्वारा लौटाई गई रॉ capabilities। डीबगिंग के लिए उपयोग करें; यह ड्राइवर द्वारा स्वीकार किए गए वास्तविक मान दिखाता है, जिनमें क्लाउड प्रोवाइडर या Appium द्वारा लागू किए गए डिफ़ॉल्ट भी शामिल हैं।
 
-## क्लाउड प्रोवाइडर्स
+## क्लाउड प्रोवाइडर्स {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 BrowserStack Local बाइनरी के लिए प्लेटफ़ॉर्म-विशिष्ट डाउनलोड URL और डेमन सेटअप निर्देश। `provider: "browserstack"` के साथ `tunnel: true` या `tunnel: "external"` का उपयोग करने से पहले इसे पढ़ें; इसमें आपके OS और आर्किटेक्चर के लिए सटीक कमांड्स होते हैं।
 
@@ -231,7 +231,7 @@ BrowserStack Local बाइनरी के लिए प्लेटफ़ॉ�
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 Sauce Connect Proxy के लिए प्लेटफ़ॉर्म-विशिष्ट डाउनलोड URL और डेमन सेटअप निर्देश। `provider: "saucelabs"` के साथ `tunnel: "external"` का उपयोग करने से पहले इसे पढ़ें; `tunnel: true` के लिए SDK स्वचालित रूप से Sauce Connect को प्रबंधित करता है।
 
@@ -251,7 +251,7 @@ Sauce Connect Proxy के लिए प्लेटफ़ॉर्म-विश
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 TestMu Tunnel के लिए प्लेटफ़ॉर्म-विशिष्ट डाउनलोड URL और डेमन सेटअप निर्देश। केवल `provider: "testmu"` के साथ `tunnel: "external"` के लिए आवश्यक है — `tunnel: true` के लिए SDK `@lambdatest/node-tunnel` के माध्यम से टनल को स्वचालित रूप से प्रबंधित करता है।
 
@@ -271,7 +271,7 @@ TestMu Tunnel के लिए प्लेटफ़ॉर्म-विशिष
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 TestingBot Tunnel के लिए डाउनलोड URL और डेमन सेटअप निर्देश। यह टनल एक क्रॉस-प्लेटफ़ॉर्म Java JAR है (Java 11+ आवश्यक)। केवल `provider: "testingbot"` के साथ `tunnel: "external"` के लिए आवश्यक है — `tunnel: true` के लिए SDK `testingbot-tunnel-launcher` के माध्यम से टनल को स्वचालित रूप से प्रबंधित करता है।
 
@@ -292,16 +292,16 @@ TestingBot Tunnel के लिए डाउनलोड URL और डेमन
 }
 ```
 
-## WebdriverIO डॉक्यूमेंटेशन
+## WebdriverIO डॉक्यूमेंटेशन {#webdriverio-documentation}
 
 डॉक्स रिसोर्सेज़ आधिकारिक WebdriverIO डॉक्यूमेंटेशन प्रदान करते हैं। यह संग्रह `https://webdriver.io/llms-full.txt` से प्राप्त किया जाता है और स्थानीय रूप से कैश किया जाता है; `WDIO_MCP_CACHE_DIR` कैश का स्थान बदलता है। जब `query_docs` से मिला अंश पर्याप्त न हो, तब इन रिसोर्सेज़ का उपयोग करें।
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 हर डॉक्स पेज टैब-सेपरेटेड पंक्तियों के रूप में: शीर्षक, सोर्स पाथ और slug। `query_docs` से खोजने से पहले यहाँ सटीक शीर्षक खोजें, फिर `wdio://docs/page/{slug}` के माध्यम से पेज पढ़ें। जिन पेजों का कोई docs-site पाथ नहीं है, उन्हें छोड़ दिया जाता है, क्योंकि वे थर्ड-पार्टी पैकेज पेजों के सेक्शन हैं और उनका कोई slug नहीं होता।
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 URI टेम्पलेट: `{slug}` को `wdio://docs/index` से प्राप्त slug से बदलें। पेज को markdown के रूप में लौटाता है, जो एक नोट के साथ 40,000 वर्णों पर काट दिया जाता है। slug पेज का पाथ होता है जिसमें शुरुआती `/` हटा दिया जाता है और शेष प्रत्येक `/` को `~` से बदल दिया जाता है। उदाहरण के लिए, `/docs/appium.md` बन जाता है `docs~appium.md`। अज्ञात slug होने पर एक प्लेन-टेक्स्ट संदेश लौटाया जाता है।

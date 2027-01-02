@@ -8,7 +8,7 @@ description: "WebdriverIO テストスイートで TestMu AI（旧 LambdaTest）
 
 [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/) を使用すると、WebdriverIO テストスイートにアクセシビリティテストを簡単に統合できます。
 
-## TestMu AI アクセシビリティテストの利点
+## TestMu AI アクセシビリティテストの利点 {#advantages-of-testmu-ai-accessibility-testing}
 
 TestMu AI アクセシビリティテストは、Web アプリケーションのアクセシビリティの問題を特定して修正するのに役立ちます。主な利点は次のとおりです。
 
@@ -19,7 +19,7 @@ TestMu AI アクセシビリティテストは、Web アプリケーションの
 * 複数の WCAG 標準（WCAG 2.0、WCAG 2.1、WCAG 2.2）をサポートしています。
 * TestMu AI ダッシュボードでリアルタイムにアクセシビリティのインサイトを確認できます。
 
-## TestMu AI アクセシビリティテストを始める
+## TestMu AI アクセシビリティテストを始める {#get-started-with-testmu-ai-accessibility-testing}
 
 以下の手順に従って、WebdriverIO テストスイートを TestMu AI のアクセシビリティテストと統合します。
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## 設定オプション
+## 設定オプション {#configuration-options}
 
 `accessibilityOptions` オブジェクトは次のパラメーターをサポートしています。
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**: 手動レビューが必要な問題を含めます（デフォルト: `true`）
 
-## アクセシビリティレポートの確認
+## アクセシビリティレポートの確認 {#viewing-accessibility-reports}
 
 テストの完了後、[TestMu AI Dashboard](https://automation.lambdatest.com/) で詳細なアクセシビリティレポートを確認できます。
 

@@ -8,7 +8,7 @@ description: "Bật kiểm thử khả năng truy cập của TestMu AI (trướ
 
 Bạn có thể dễ dàng tích hợp các bài kiểm thử khả năng truy cập vào bộ kiểm thử WebdriverIO của mình bằng [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/).
 
-## Ưu điểm của TestMu AI Accessibility Testing
+## Ưu điểm của TestMu AI Accessibility Testing {#advantages-of-testmu-ai-accessibility-testing}
 
 TestMu AI Accessibility Testing giúp bạn xác định và khắc phục các vấn đề về khả năng truy cập trong ứng dụng web của mình. Sau đây là những ưu điểm chính:
 
@@ -19,7 +19,7 @@ TestMu AI Accessibility Testing giúp bạn xác định và khắc phục các 
 * Hỗ trợ nhiều tiêu chuẩn WCAG (WCAG 2.0, WCAG 2.1, WCAG 2.2).
 * Thông tin chi tiết về khả năng truy cập theo thời gian thực trên bảng điều khiển TestMu AI.
 
-## Bắt đầu với TestMu AI Accessibility Testing
+## Bắt đầu với TestMu AI Accessibility Testing {#get-started-with-testmu-ai-accessibility-testing}
 
 Thực hiện các bước sau để tích hợp bộ kiểm thử WebdriverIO của bạn với tính năng Accessibility Testing của TestMu AI:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## Tùy chọn cấu hình
+## Tùy chọn cấu hình {#configuration-options}
 
 Đối tượng `accessibilityOptions` hỗ trợ các tham số sau:
 
@@ -80,7 +80,7 @@ npx wdio run wdio.conf.js
 
 * **needsReview**: Bao gồm các vấn đề cần được xem xét thủ công (mặc định: `true`)
 
-## Xem báo cáo khả năng truy cập
+## Xem báo cáo khả năng truy cập {#viewing-accessibility-reports}
 
 Sau khi các bài kiểm thử hoàn tất, bạn có thể xem báo cáo chi tiết về khả năng truy cập trên [Bảng điều khiển TestMu AI](https://automation.lambdatest.com/):
 

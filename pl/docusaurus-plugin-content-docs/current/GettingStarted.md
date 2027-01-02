@@ -14,7 +14,7 @@ To jest dokumentacja WebdriverIO __v10__. Nadal używasz v9? Skorzystaj z [dokum
 Wskaż mu [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) lub podłącz serwer MCP dokumentacji pod adresem `https://webdriver.io/mcp`. Zobacz [WebdriverIO dla agentów kodujących](/docs/ai-agents).
 :::
 
-## Inicjalizacja konfiguracji WebdriverIO
+## Inicjalizacja konfiguracji WebdriverIO {#initiate-a-webdriverio-setup}
 
 [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) dodaje kompletną konfigurację WebdriverIO do istniejącego lub nowego projektu. W katalogu głównym istniejącego projektu uruchom:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Odpowiadanie na pytania kreatora za pomocą flag
+### Odpowiadanie na pytania kreatora za pomocą flag {#answer-the-wizard-with-flags}
 
 Każde pytanie w kreatorze ma odpowiadającą mu flagę wiersza poleceń. Flaga odpowiada na swoje pytanie, a kreator zadaje tylko pozostałe. W połączeniu z `--yes` kreator używa wartości domyślnych dla pozostałych pytań i nigdy nie wyświetla monitów, czego potrzebuje agent kodujący lub zadanie CI:
 
@@ -189,7 +189,7 @@ Kreator sprawdza każdą flagę pod kątem Twojej konfiguracji. Nieznana wartoś
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## Ręczna instalacja CLI
+## Ręczna instalacja CLI {#install-cli-manually}
 
 Możesz także ręcznie dodać pakiet CLI do swojego projektu za pomocą:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Uruchamianie testów
+## Uruchamianie testów {#run-test}
 
 Możesz uruchomić swój zestaw testów za pomocą polecenia `run`, wskazując właśnie utworzony plik konfiguracyjny WebdriverIO:
 
@@ -229,7 +229,7 @@ lub zdefiniować zestawy (suites) w pliku konfiguracyjnym i uruchomić tylko pli
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## Uruchamianie w skrypcie
+## Uruchamianie w skrypcie {#run-in-a-script}
 
 Jeśli chcesz używać WebdriverIO jako silnika automatyzacji w [trybie samodzielnym (Standalone Mode)](/docs/setuptypes#standalone-mode) w skrypcie Node.JS, możesz również bezpośrednio zainstalować WebdriverIO i używać go jako pakietu, np. do wygenerowania zrzutu ekranu strony internetowej:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Uwaga:__ wszystkie polecenia WebdriverIO są asynchroniczne i muszą być prawidłowo obsługiwane za pomocą [`async/await`](https://javascript.info/async-await).
 
-## Nagrywanie testów
+## Nagrywanie testów {#record-tests}
 
 WebdriverIO udostępnia narzędzia, które pomagają rozpocząć pracę poprzez nagrywanie akcji testowych na ekranie i automatyczne generowanie skryptów testowych WebdriverIO. Więcej informacji znajdziesz w sekcji [Nagrywanie testów za pomocą Chrome DevTools Recorder](/docs/record).
 
-## Wymagania systemowe
+## Wymagania systemowe {#system-requirements}
 
 Musisz mieć zainstalowany [Node.js](http://nodejs.org).
 
@@ -252,7 +252,7 @@ Musisz mieć zainstalowany [Node.js](http://nodejs.org).
 
 Jeśli Node nie jest obecnie zainstalowany w Twoim systemie, sugerujemy skorzystanie z narzędzia takiego jak [NVM](https://github.com/creationix/nvm) lub [Volta](https://volta.sh/), które pomaga zarządzać wieloma aktywnymi wersjami Node.js. NVM jest popularnym wyborem, a Volta również jest dobrą alternatywą.
 
-## Obejrzyj wprowadzenie
+## Obejrzyj wprowadzenie {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ Jeśli Node nie jest obecnie zainstalowany w Twoim systemie, sugerujemy skorzyst
 
 Więcej filmów znajdziesz na [oficjalnym kanale YouTube](https://youtube.com/@webdriverio).
 
-## Kolejne kroki
+## Kolejne kroki {#next-steps}
 
 - Wybierz swoją platformę: [Przeglądarki internetowe](/docs/platforms/web), [Aplikacje mobilne](/docs/platforms/mobile), [Aplikacje desktopowe](/docs/platforms/desktop) lub [Rozszerzenia i edytory](/docs/platforms/apps-and-extensions)
 - Dowiedz się, jak [wybierać elementy](/docs/selectors) i pisać [asercje](/docs/assertion)

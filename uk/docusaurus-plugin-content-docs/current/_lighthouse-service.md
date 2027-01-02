@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 **Примітка:** цей сервіс наразі підтримує лише тести, що виконуються на Google Chrome або Chromium! Зважаючи на те, що більшість хмарних постачальників не надають доступ до Chrome DevTools Protocol, цей сервіс зазвичай працює лише при локальному запуску тестів або через [Selenium Grid](https://www.selenium.dev/documentation/grid/) версії 4 або вище.
 
-## Встановлення
+## Встановлення {#installation}
 
 Найпростіший спосіб — тримати `@wdio/lighthouse-service` як dev-залежність у вашому `package.json`, через:
 
@@ -21,7 +21,7 @@ npm install @wdio/lighthouse-service --save-dev
 
 Інструкції щодо встановлення `WebdriverIO` можна знайти [тут](https://webdriver.io/docs/gettingstarted).
 
-## Конфігурація
+## Конфігурація {#configuration}
 
 Щоб використовувати сервіс, вам просто потрібно додати сервіс до списку сервісів у вашому `wdio.conf.js`, наприклад:
 
@@ -34,11 +34,11 @@ export const config = {
 };
 ```
 
-## Використання
+## Використання {#usage}
 
 `@wdio/lighthouse-service` дозволяє запускати тести доступності та продуктивності Google Lighthouse через WebdriverIO.
 
-### Тестування продуктивності
+### Тестування продуктивності {#performance-testing}
 
 Сервіс Lighthouse дозволяє збирати дані про продуктивність кожного завантаження сторінки або переходу на сторінку, викликаного кліком. Щоб увімкнути його, викличте `browser.enablePerformanceAudits(<options>)`. Після завершення збору всіх необхідних даних про продуктивність вимкніть його, щоб повернути налаштування обмеження, наприклад:
 
@@ -79,7 +79,7 @@ describe('JSON.org page', () => {
 
 Доступні наступні команди з їхніми результатами:
 
-#### `getMetrics`
+#### `getMetrics` {#getmetrics}
 
 Отримує найчастіше використовувані показники продуктивності, наприклад:
 
@@ -104,7 +104,7 @@ console.log(await browser.getMetrics())
  */
 ```
 
-#### `getDiagnostics`
+#### `getDiagnostics` {#getdiagnostics}
 
 Отримує корисну діагностику про завантаження сторінки.
 
@@ -131,7 +131,7 @@ console.log(await browser.getDiagnostics())
  */
 ```
 
-#### getMainThreadWorkBreakdown
+#### getMainThreadWorkBreakdown {#getmainthreadworkbreakdown}
 
 Повертає список з розбивкою всіх завдань головного потоку та їх загальною тривалістю.
 
@@ -147,7 +147,7 @@ console.log(await browser.getMainThreadWorkBreakdown())
  */
 ```
 
-#### getPerformanceScore
+#### getPerformanceScore {#getperformancescore}
 
 Повертає [оцінку продуктивності Lighthouse](https://developers.google.com/web/tools/lighthouse/scoring), яка є зваженим середнім наступних метрик: `firstContentfulPaint`, `speedIndex`, `largestContentfulPaint`, `cumulativeLayoutShift`, `totalBlockingTime`, `interactive`, `maxPotentialFID` або `cumulativeLayoutShift`.
 
@@ -158,7 +158,7 @@ console.log(await browser.getPerformanceScore())
  */
 ```
 
-#### enablePerformanceAudits
+#### enablePerformanceAudits {#enableperformanceaudits}
 
 Вмикає автоматичні перевірки продуктивності для всіх завантажень сторінок, спричинених викликом команди `url` або кліком на посилання, або будь-чим, що викликає завантаження сторінки. Ви можете передати об'єкт конфігурації для визначення деяких параметрів обмеження. Профіль обмеження за замовчуванням - мережа `Good 3G` з 4x обмеженням CPU.
 
@@ -173,7 +173,7 @@ await browser.enablePerformanceAudits({
 
 Доступні такі профілі обмеження мережі: `offline`, `GPRS`, `Regular 2G`, `Good 2G`, `Regular 3G`, `Good 3G`, `Regular 4G`, `DSL`, `Wifi` та `online` (без обмеження).
 
-### Тестування PWA
+### Тестування PWA {#pwa-testing}
 
 За допомогою команди `checkPWA` ви можете перевірити, чи відповідає ваш веб-додаток останнім веб-стандартам прогресивних веб-додатків. Вона перевіряє:
 
@@ -193,7 +193,7 @@ const result = await browser.checkPWA()
 expect(result.passed).toBe(true)
 ```
 
-### Команда `startTracing(categories, samplingFrequency)`
+### Команда `startTracing(categories, samplingFrequency)` {#starttracingcategories-samplingfrequency-command}
 
 Починає трасування браузера. Ви можете додатково передати власні категорії трасування (за замовчуванням [цей список](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-lighthouse-service/src/constants.ts#L12-L56)) та частоту вибірки (за замовчуванням `10000`).
 
@@ -201,7 +201,7 @@ expect(result.passed).toBe(true)
 await browser.startTracing()
 ```
 
-### Команда `endTracing`
+### Команда `endTracing` {#endtracing-command}
 
 Зупиняє трасування браузера.
 
@@ -209,7 +209,7 @@ await browser.startTracing()
 await browser.endTracing()
 ```
 
-### Команда `getTraceLogs`
+### Команда `getTraceLogs` {#gettracelogs-command}
 
 Повертає журнали трасування, які були захоплені протягом періоду трасування. Ви можете використовувати цю команду для збереження журналів трасування у файловій системі для аналізу трасування через інтерфейс Chrome DevTools.
 
@@ -223,7 +223,7 @@ await browser.endTracing()
 await fs.writeFile('/path/to/tracelog.json', JSON.stringify(browser.getTraceLogs()))
 ```
 
-### Команда `getPageWeight`
+### Команда `getPageWeight` {#getpageweight-command}
 
 Повертає інформацію про вагу сторінки останнього завантаження сторінки.
 

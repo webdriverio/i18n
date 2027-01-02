@@ -12,7 +12,7 @@ Filen `wdio.conf.ts` är den centrala konfigurationsfilen i alla WebdriverIO-pro
 För att fullt ut förstå begränsningarna, de kommandon som stöds och protokolltilläggen, se verktygets officiella repository: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### Konfiguration av capabilities (Android & iOS)
+### Konfiguration av capabilities (Android & iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### Viktiga observationer om filsökvägar (appium:app)
+### Viktiga observationer om filsökvägar (appium:app) {#important-observations-on-file-paths-appium}
 
 Att definiera sökvägen till applikationens binärfil (`.apk` för Android, `.app` eller `.ipa` för iOS) i egenskapen `appium:app` kräver noggrann uppmärksamhet beroende på operativsystem och målmiljö:
 

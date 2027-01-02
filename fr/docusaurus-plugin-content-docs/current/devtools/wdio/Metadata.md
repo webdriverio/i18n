@@ -14,7 +14,7 @@ Inspectez le contexte complet de chaque session de navigateur ouverte par votre 
 
 C'est un outil précieux pour diagnostiquer les échecs propres à un environnement, vérifier que les bonnes capacités ont été appliquées et comprendre le comportement des tests multi-sessions.
 
-## Démo
+## Démo {#demo}
 
-### 📋 Métadonnées
+### 📋 Métadonnées {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

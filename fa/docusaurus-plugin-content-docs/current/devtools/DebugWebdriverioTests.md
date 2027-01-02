@@ -6,7 +6,7 @@ description: "با بازپخش صفحه، اسکرین‌شات، درخواس�
 
 یک تست WebdriverIO که شکست می‌خورد به شما می‌گوید کدام دستور یا assertion خراب شده است، اما نمی‌گوید صفحه در آن لحظه چه شکلی داشت، کدام درخواست شکست خورد یا کنسول مرورگر چه چیزی نشان داد. [WebdriverIO DevTools](/docs/devtools) همهٔ این موارد را برای هر دستور ثبت می‌کند. از **حالت زنده (live mode)** برای تماشای یک تست در حال شکست، بررسی هر مرحله و اجرای دوبارهٔ آن روی سیستم خود استفاده کنید، و از **حالت trace (trace mode)** برای نگه‌داشتن یک فایل قابل بازپخش از هر شکست در CI. این ابزار با Mocha، Jasmine و Cucumber، در مرورگرهای دسکتاپ و موبایل و در اپلیکیشن‌های Appium کار می‌کند. یک اپلیکیشن native صفحه یا کنسول مرورگر ندارد، بنابراین در آنجا DevTools به‌جای آن اسکرین‌شات و درخت عناصر هر مرحله را ثبت می‌کند؛ به [تست موبایل](/docs/devtools/mobile) مراجعه کنید.
 
-## راه‌اندازی DevTools
+## راه‌اندازی DevTools {#set-up-devtools}
 
 سرویس را نصب کنید:
 
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
 
 این سرویس به Node.js نسخهٔ 22.23.4+، 24.22.1+ یا 26.15.1+ و یک نشست مرورگر با WebDriver BiDi (Chrome 114+، Firefox 130+) نیاز دارد که WebdriverIO آن را به‌طور خودکار فعال می‌کند. همهٔ گزینه‌ها در صفحهٔ [WebdriverIO DevTools](/docs/devtools/wdio) آمده‌اند.
 
-## اشکال‌زدایی یک تست شکست‌خورده روی سیستم خودتان
+## اشکال‌زدایی یک تست شکست‌خورده روی سیستم خودتان {#debug-a-failing-test-on-your-machine}
 
 spec شکست‌خورده را اجرا کنید:
 
@@ -50,7 +50,7 @@ npx wdio run wdio.conf.ts --spec test/specs/login.e2e.ts
 
 برای توقف در نقطه‌ای از تست و امتحان دستی دستورات، از [`browser.debug()`](/docs/debugging#the-debug-command) استفاده کنید.
 
-## اشکال‌زدایی تستی که به‌صورت محلی موفق است اما در CI شکست می‌خورد
+## اشکال‌زدایی تستی که به‌صورت محلی موفق است اما در CI شکست می‌خورد {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI صفحه‌نمایشی برای باز کردن داشبورد ندارد، بنابراین به‌جای آن یک trace ثبت کنید. فقط در CI به حالت trace بروید و فقط تست‌هایی را که شکست خورده‌اند نگه دارید:
 
@@ -99,7 +99,7 @@ npx show-trace test-results/
 
 traceها به‌طور پیش‌فرض فیلدهای رمز عبور و هدرهای `Authorization`، `Cookie` و `Set-Cookie` را پنهان می‌کنند. پیش از اشتراک‌گذاری یک trace، گزینهٔ [`secrets`](/docs/devtools/dashboard#secret-redaction) را برای مقادیر دیگر، مانند توکن‌های API، اضافه کنید.
 
-## اشکال‌زدایی یک تست ناپایدار (flaky)
+## اشکال‌زدایی یک تست ناپایدار (flaky) {#debug-a-flaky-test}
 
 یک تست ناپایدار در یک اجرا شکست می‌خورد و در اجرای بعدی موفق می‌شود. به‌جای خواندن دو لاگ در کنار هم، دو اجرا را با هم مقایسه کنید.
 
@@ -124,17 +124,17 @@ export const config: WebdriverIO.Config = {
 
 هر تلاش پوشهٔ مخصوص خود را می‌نویسد، برای مثال `test-results/login_e2e-logs-in-chrome/trace.zip` برای تلاش اول و `test-results/login_e2e-logs-in-chrome-retry1/trace.zip` برای تلاش مجدد، بنابراین می‌توانید تلاش شکست‌خورده را کنار تلاشی که موفق شد باز کنید. تلاش‌های مجددی که با `specFileRetries` تنظیم می‌شوند در یک worker جدید اجرا می‌شوند و به‌عنوان تلاش مجدد ردیابی نمی‌شوند؛ از تلاش‌های مجدد خود فریم‌ورک (`mochaOpts.retries` یا `cucumberOpts.retry`) استفاده کنید. سایر policyها در بخش [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy) فهرست شده‌اند.
 
-## سپردن یک شکست به یک agent کدنویسی
+## سپردن یک شکست به یک agent کدنویسی {#hand-a-failure-to-a-coding-agent}
 
 هر trace شامل `transcript.md` است، یک خلاصهٔ Markdown از دستورات تست همراه با selectorها، مقادیر و خطاهای آن‌ها. agent خود را به پوشهٔ تست شکست‌خورده هدایت کنید و از آن بخواهید ابتدا `transcript.md` را بخواند، یا روی **Copy** در زبانهٔ **Transcript** پخش‌کننده کلیک کنید تا transcript و خطاهای شکست را در یک چت جای‌گذاری کنید. `traceFormat: 'ndjson-directory'` را تنظیم کنید تا trace به‌صورت فایل‌های ساده نوشته شود که agent بتواند بدون خارج کردن از حالت فشرده بخواند. [AI Agents](/docs/ai-agents) بقیهٔ این راه‌اندازی را پوشش می‌دهد.
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 **`test-results/` پس از اجرایی که شکست خورد خالی است.** بررسی کنید که job با `CI` تنظیم‌شده اجرا شود تا پیکربندی بالا حالت trace را انتخاب کند، و در خروجی به دنبال خط `DevTools trace saved to` بگردید. با `tracePolicy: 'retain-on-failure'`، تستی که شکست خورد و سپس در تلاش مجدد موفق شد، موفق محسوب می‌شود و نگه داشته نمی‌شود؛ برای نگه‌داشتن آن از `'retain-on-failure-and-retries'` استفاده کنید.
 
 **زبانهٔ Network برای یک اپلیکیشن native خالی است.** یک اپلیکیشن native صفحه‌ای ندارد که درخواست‌ها از آن خوانده شوند، و Appium از WebDriver BiDi پشتیبانی نمی‌کند. ترافیک اپلیکیشن را با پلاگین appium-interceptor ثبت کنید که روی Android با Appium 3 کار می‌کند، همان‌طور که در [Native app network](/docs/devtools/mobile#native-app-network) توضیح داده شده است. برای نشست‌های Appium، همچنین `'wdio:enforceWebDriverClassic': true` را در بلوک capability تنظیم کنید.
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - [Trace Mode](/docs/devtools/wdio/trace-mode): همهٔ گزینه‌های trace، از جمله granularity، retention، اسکرین‌شات‌ها و ویدیو.
 - [Trace Player](/docs/devtools/trace-player): زبانه‌ها، میان‌برهای صفحه‌کلید و لینک‌های قابل اشتراک‌گذاری پخش‌کننده.

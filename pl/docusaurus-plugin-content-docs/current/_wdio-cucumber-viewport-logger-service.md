@@ -8,13 +8,13 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 > wdio-cucumber-viewport-logger-service jest pakietem zewnętrznym, więcej informacji znajdziesz na [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Cucumber Viewport Logger Service dla WebdriverIO
+## Cucumber Viewport Logger Service dla WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Ten serwis dodaje możliwość rejestrowania kroków Cucumber i innych informacji debugowania bezpośrednio w oknie przeglądarki w rozwiązaniu opartym na WebdriverIO. Szczególnie przydatne może to być w przypadkach korzystania z urządzeń lub maszyn wirtualnych bez bezpośredniego *fizycznego* dostępu do nich i możliwości skonfigurowania sesji interaktywnej do głębokiego debugowania testów e2e.
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Szybki start
+### Szybki start {#quick-start}
 
 Zainstaluj pakiet:
 
@@ -32,7 +32,7 @@ Dodaj usługę do sekcji konfiguracji `services`, np.:
 ]
 ```
 
-### Opcje serwisu
+### Opcje serwisu {#service-options}
 
 | Opcja  | Opis | Typ |Domyślna wartość |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - wyświetla niestandardową wiadomość z niestandardowym stylem CSS (nieobowiązkowe), możesz użyć tego w swoich definicjach kroków
 np.:
@@ -79,7 +79,7 @@ np.:
 
 > `removeViewportLogMessage()` - usuwa sekcję wiadomości w viewporcie, może być przydatne na przykład do wykonania asercji wizualnej
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 Domyślnie wszystkie zdarzenia myszy (klikanie, najechanie kursorem itp.) przechodzą przez sekcję wiadomości, na przykład: zamiast klikać w sekcję wiadomości, Twoje kliknięcie "przechodzi" do elementu obok wiadomości (element Twojej aplikacji), jeśli chcesz zmienić to zachowanie, ustaw opcję stylu wrappera 'pointerEvents' na 'auto', np.:
 ```js

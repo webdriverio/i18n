@@ -13,7 +13,7 @@ Du kan modifiera webbläsarens systemklocka med kommandot [`emulate`](/docs/emul
 
 Klockan startar vid unix-epoken (tidsstämpel 0). Detta innebär att när du skapar ett nytt Date-objekt i din applikation kommer det att ha tiden 1 januari 1970 om du inte skickar några andra alternativ till kommandot `emulate`.
 
-## Exempel
+## Exempel {#example}
 
 När du anropar `browser.emulate('clock', { ... })` kommer det omedelbart att skriva över de globala funktionerna för den aktuella sidan samt alla följande sidor, t.ex.:
 

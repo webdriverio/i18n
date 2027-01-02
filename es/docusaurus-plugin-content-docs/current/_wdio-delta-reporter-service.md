@@ -16,7 +16,7 @@ custom_edit_url: https://github.com/delta-reporter/delta-reporter-wdio/edit/mast
 ![Captura de pantalla de Delta reporter](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## Instalación
+## Instalación {#installation}
 
 
 La forma más fácil es mantener `@delta-reporter/wdio-delta-reporter-service` como una devDependency en tu `package.json`.
@@ -35,7 +35,7 @@ Puedes hacerlo simplemente con:
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## Configuración
+## Configuración {#configuration}
 
 
 El plugin WebdriverIO de Delta reporter consiste en una mezcla entre un [Servicio de WebdriverIO](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) y un [Reportador](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter), por lo que debe ser declarado como reportador y como servicio en el archivo de configuración.
@@ -64,7 +64,7 @@ exports.config = {
 ```
 
 
-## Añadir capturas de pantalla y videos
+## Añadir capturas de pantalla y videos {#add-screenshots-and-videos}
 
 Las capturas de pantalla se pueden adjuntar al informe utilizando el comando `sendFileToTest` en el hook afterTest del archivo de configuración wdio. Los parámetros son `type`, `file` y `description`:
 - `type`: Puede ser `img` o `video`
@@ -153,7 +153,7 @@ exports.config = {
 }
 ```
 
-## Uso
+## Uso {#usage}
 
 Para cada ejecución de prueba, el plugin Delta está escuchando DELTA_LAUNCH_ID. Hay dos casos principales:
 
@@ -191,7 +191,7 @@ A continuación se muestra un ejemplo de código para archivo de configuración 
   }
 ```
 
-## Enviando datos extra a Delta Reporter
+## Enviando datos extra a Delta Reporter {#sending-extra-data-to-delta-reporter}
 
 Es posible enviar datos personalizados para mostrarlos en Delta Reporter utilizando la función SmartLinks.
 

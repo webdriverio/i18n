@@ -8,7 +8,7 @@ WebdriverIO ابزاری ایده‌آل برای خودکارسازی مرور�
 
 افزونه را پیش از اولین پیمایش (navigation) با تنظیمات capability زیر بارگذاری کنید. برای نصب و حذف یک افزونه در میانه یک نشست [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension)، از [`installExtension`](/docs/api/browser/installExtension) و [`uninstallExtension`](/docs/api/browser/uninstallExtension) استفاده کنید.
 
-## بارگذاری یک افزونه وب در مرورگر
+## بارگذاری یک افزونه وب در مرورگر {#loading-a-web-extension-into-the-browser}
 
 به عنوان اولین گام، باید افزونه مورد تست را به عنوان بخشی از نشست خود در مرورگر بارگذاری کنیم. این کار برای Chrome و Firefox به شکل متفاوتی انجام می‌شود.
 
@@ -18,7 +18,7 @@ WebdriverIO ابزاری ایده‌آل برای خودکارسازی مرور�
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 بارگذاری یک افزونه وب در Chrome را می‌توان با ارائه یک رشته کدگذاری‌شده با `base64` از فایل `crx` یا با ارائه مسیر پوشه افزونه وب انجام داد. ساده‌ترین روش، همان روش دوم است که با تعریف capabilityهای Chrome به شکل زیر انجام می‌شود:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 برای ایجاد یک پروفایل Firefox که شامل افزونه‌ها باشد، می‌توانید از [Firefox Profile Service](/docs/firefox-profile-service) برای راه‌اندازی نشست خود استفاده کنید. با این حال ممکن است با مشکلاتی مواجه شوید که در آن افزونه‌ای که به صورت محلی توسعه داده‌اید به دلیل مشکلات امضا (signing) بارگذاری نشود. در این حالت می‌توانید افزونه را در هوک `before` از طریق دستور [`installAddOn`](/docs/api/gecko#installaddon) نیز بارگذاری کنید، مثلاً:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## نصب یک افزونه در طول نشست
+## نصب یک افزونه در طول نشست {#install-an-extension-during-the-session}
 
 از نسخه v10، [`browser.installExtension`](/docs/api/browser/installExtension) و [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) یک افزونه وب را در میانه یک نشست WebDriver BiDi نصب می‌کنند و شناسه (id) آن را برمی‌گردانند. از آن‌ها زمانی استفاده کنید که افزونه نباید هنگام راه‌اندازی وجود داشته باشد، یا زمانی که یک تست واحد آن را نصب می‌کند، به کار می‌گیرد و حذف می‌کند.
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 `uninstallExtension` رشته شناسه‌ای را که `installExtension` برگردانده است دریافت می‌کند.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome و Edge دستور `webExtension.install` را پیاده‌سازی کرده‌اند، اما تا زمانی که مرورگر را با `--enable-unsafe-extension-debugging` و `--remote-debugging-pipe` اجرا نکنید، آن را غیرفعال نگه می‌دارند. Chrome 136 و نسخه‌های جدیدتر همچنین هر زمان که `--remote-debugging-pipe` تنظیم شده باشد، به `--user-data-dir` نیاز دارند. بدون این آرگومان‌ها، دستور با خطای `unknown error - Method not available` ناموفق می‌شود.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 برای Edge از `ms:edgeOptions` استفاده کنید. Firefox افزونه را در یک نشست BiDi معمولی بارگذاری می‌کند و به این آرگومان‌ها نیازی ندارد.
 
-## نکات و ترفندها
+## نکات و ترفندها {#tips--tricks}
 
 بخش زیر شامل مجموعه‌ای از نکات و ترفندهای مفید است که می‌تواند هنگام تست یک افزونه وب کمک‌کننده باشد.
 
-### تست پنجره Popup در Chrome
+### تست پنجره Popup در Chrome {#test-popup-modal-in-chrome}
 
 اگر یک ورودی browser action با نام `default_popup` در [manifest افزونه](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) خود تعریف کرده باشید، می‌توانید آن صفحه HTML را مستقیماً تست کنید، زیرا کلیک روی آیکون افزونه در نوار بالای مرورگر کار نخواهد کرد. در عوض، باید فایل html مربوط به popup را مستقیماً باز کنید.
 

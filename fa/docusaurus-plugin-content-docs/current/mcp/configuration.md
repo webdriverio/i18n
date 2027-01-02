@@ -6,11 +6,11 @@ description: "پیکربندی سرور MCP در WebdriverIO، شامل گزین
 
 این صفحه تمام گزینه‌های پیکربندی سرور MCP در WebdriverIO را مستند می‌کند.
 
-## پیکربندی سرور MCP
+## پیکربندی سرور MCP {#mcp-server-configuration}
 
 سرور MCP از طریق فایل‌های پیکربندی یا دستورات پیکربندی می‌شود.
 
-### پیکربندی پایه
+### پیکربندی پایه {#basic-configuration}
 
 فایل پیکربندی MCP خود (مثلاً `./.mcp.json`) را ویرایش کرده و موارد زیر را اضافه کنید:
 
@@ -25,7 +25,7 @@ description: "پیکربندی سرور MCP در WebdriverIO، شامل گزین
 }
 ```
 
-## متغیرهای محیطی
+## متغیرهای محیطی {#environment-variables}
 
 سرور این متغیرها را از محیطی که آن را اجرا می‌کند می‌خواند.
 
@@ -41,59 +41,59 @@ description: "پیکربندی سرور MCP در WebdriverIO، شامل گزین
 
 `appiumConfig` در `start_session` مقادیر `APPIUM_*` را برای آن نشست بازنویسی می‌کند.
 
-## گزینه‌های نشست
+## گزینه‌های نشست {#session-options}
 
 تمام گزینه‌های نشست به ابزار `start_session` ارسال می‌شوند. یک ابزار واحد برای نشست‌های مرورگر و موبایل وجود دارد؛ پارامتر `platform` نوع نشست را تعیین می‌کند.
 
-### گزینه‌های مشترک
+### گزینه‌های مشترک {#common-options}
 
-#### `platform`
+#### `platform` {#platform}
 
 <Option type={`"browser" | "electron" | "ios" | "android"`} required="Yes">
 
 پلتفرمی که باید خودکارسازی شود. برای `"electron"` به [گزینه‌های نشست Electron](#electron-session-options) مراجعه کنید.
 
 </Option>
-#### `provider`
+#### `provider` {#provider}
 
 <Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="No">
 
 محلی که نشست در آن اجرا می‌شود. برای دستگاه‌های راه‌دور از نام یک ارائه‌دهنده ابری استفاده کنید؛ هر کدام به متغیرهای محیطی مخصوص خود نیاز دارند. برای هر endpoint از نوع W3C WebDriver از `external` استفاده کنید. برای جزئیات به [ارائه‌دهندگان ابری](./cloud-providers) مراجعه کنید.
 
 </Option>
-## گزینه‌های نشست مرورگر
+## گزینه‌های نشست مرورگر {#browser-session-options}
 
 گزینه‌های مربوط به نشست‌های `platform: "browser"`.
 
-### `browser`
+### `browser` {#browser}
 
 <Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Yes (for browser platform)">
 
 مرورگری که باید اجرا شود.
 
 </Option>
-### `browserVersion`
+### `browserVersion` {#browserversion}
 
 <Option type="string" default={`"latest"`} required="No">
 
 نسخه مرورگر. فقط برای ارائه‌دهندگان ابری (پیش‌فرض: latest).
 
 </Option>
-### `os` / `osVersion`
+### `os` / `osVersion` {#os--osversion}
 
 <Option type="string" required="No">
 
 سیستم‌عامل برای نشست‌های مرورگر ارائه‌دهندگان ابری. مقادیر مختص هر ارائه‌دهنده هستند و بدون تغییر ارسال می‌شوند؛ به [مقادیر سیستم‌عامل](./cloud-providers#operating-system-values) مراجعه کنید.
 
 </Option>
-### `headless`
+### `headless` {#headless}
 
 <Option type="boolean" default="true" required="No">
 
 اجرای مرورگر در حالت headless (بدون پنجره قابل مشاهده). برای دیدن مرورگر آن را روی `false` تنظیم کنید.
 
 </Option>
-### `windowWidth`
+### `windowWidth` {#windowwidth}
 
 <Option type="number" default="1280" required="No">
 
@@ -102,7 +102,7 @@ description: "پیکربندی سرور MCP در WebdriverIO، شامل گزین
 عرض اولیه پنجره مرورگر بر حسب پیکسل.
 
 </Option>
-### `windowHeight`
+### `windowHeight` {#windowheight}
 
 <Option type="number" default="800" required="No">
 
@@ -111,32 +111,32 @@ description: "پیکربندی سرور MCP در WebdriverIO، شامل گزین
 ارتفاع اولیه پنجره مرورگر بر حسب پیکسل.
 
 </Option>
-### `navigationUrl`
+### `navigationUrl` {#navigationurl}
 
 <Option type="string" required="No">
 
 URL‌ای که بلافاصله پس از راه‌اندازی مرورگر باز می‌شود. کارآمدتر از فراخوانی جداگانه `start_session` و سپس `navigate` است.
 
 </Option>
-### `attach`
+### `attach` {#attach}
 
 <Option type="boolean" default="false" required="No">
 
 اتصال به یک نمونه موجود Chrome به‌جای راه‌اندازی نمونه جدید. پس از `launch_chrome` برای اتصال از طریق CDP استفاده کنید.
 
 </Option>
-### `attachConfig`
+### `attachConfig` {#attachconfig}
 
 <Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="No">
 
 پیکربندی اتصال اشکال‌زدایی راه‌دور Chrome. فقط زمانی اعمال می‌شود که `attach: true` باشد.
 
 </Option>
-## گزینه‌های نشست موبایل
+## گزینه‌های نشست موبایل {#mobile-session-options}
 
 گزینه‌های مربوط به نشست‌های `platform: "ios"` یا `platform: "android"`.
 
-### `deviceName`
+### `deviceName` {#devicename}
 
 <Option type="string" required="Yes (for mobile platforms)">
 
@@ -148,21 +148,21 @@ URL‌ای که بلافاصله پس از راه‌اندازی مرورگر ب
 -   دستگاه واقعی: نام دستگاه همان‌طور که در سیستم شما نمایش داده می‌شود
 
 </Option>
-### `platformVersion`
+### `platformVersion` {#platformversion}
 
 <Option type="string" required="No">
 
 نسخه سیستم‌عامل دستگاه/شبیه‌ساز/امولاتور (مثلاً `"18.0"` برای iOS، `"14"` برای Android).
 
 </Option>
-### `automationName`
+### `automationName` {#automationname}
 
 <Option type={`"XCUITest" | "UiAutomator2"`} required="No">
 
 درایور خودکارسازی. به‌طور پیش‌فرض برای iOS مقدار `XCUITest` و برای Android مقدار `UiAutomator2` است.
 
 </Option>
-### `udid`
+### `udid` {#udid}
 
 <Option type="string" required="No (Required for real iOS devices)">
 
@@ -173,7 +173,7 @@ URL‌ای که بلافاصله پس از راه‌اندازی مرورگر ب
 -   **Android:** دستور `adb devices` را در ترمینال اجرا کنید
 
 </Option>
-### `appPath`
+### `appPath` {#apppath}
 
 <Option type="string" required="No">
 
@@ -187,14 +187,14 @@ URL‌ای که بلافاصله پس از راه‌اندازی مرورگر ب
 یا باید `appPath` ارائه شود، یا `noReset: true` برای اتصال به برنامه‌ای که از قبل در حال اجراست.
 
 </Option>
-### `app`
+### `app` {#app}
 
 <Option type="string" required="No">
 
 URL برنامه در ارائه‌دهنده ابری (`bs://...` برای BrowserStack، `storage:filename=` برای Sauce Labs، `lt://...` برای TestMu، app_url در TestingBot، `cloud:<name>` برای Digital.ai) یا `customId`. در نشست‌های موبایل ابری به‌جای `appPath` استفاده می‌شود.
 
 </Option>
-### `appWaitActivity`
+### `appWaitActivity` {#appwaitactivity}
 
 <Option type="string" required="No (Android only)">
 
@@ -203,9 +203,9 @@ Activity‌ای که هنگام اجرای برنامه منتظر آن می‌�
 **مثال:** `"com.example.app.MainActivity"`
 
 </Option>
-### گزینه‌های وضعیت نشست
+### گزینه‌های وضعیت نشست {#session-state-options}
 
-#### `noReset`
+#### `noReset` {#noreset}
 
 <Option type="boolean" required="No">
 
@@ -215,7 +215,7 @@ Activity‌ای که هنگام اجرای برنامه منتظر آن می‌�
 -   می‌توان بدون `appPath` برای اتصال به برنامه‌ای که از قبل در حال اجراست استفاده کرد
 
 </Option>
-#### `fullReset`
+#### `fullReset` {#fullreset}
 
 <Option type="boolean" required="No">
 
@@ -226,18 +226,18 @@ Activity‌ای که هنگام اجرای برنامه منتظر آن می‌�
 برای حفظ کامل وضعیت برنامه، `fullReset: false` را همراه با `noReset: true` تنظیم کنید.
 
 </Option>
-### مهلت زمانی نشست
+### مهلت زمانی نشست {#session-timeout}
 
-#### `newCommandTimeout`
+#### `newCommandTimeout` {#newcommandtimeout}
 
 <Option type="number" default="300" required="No">
 
 مدت زمانی (بر حسب ثانیه) که Appium پیش از پایان دادن به نشست منتظر دستور جدید می‌ماند. برای نشست‌های اشکال‌زدایی طولانی‌تر آن را افزایش دهید.
 
 </Option>
-### مدیریت خودکار
+### مدیریت خودکار {#automatic-handling}
 
-#### `autoGrantPermissions`
+#### `autoGrantPermissions` {#autograntpermissions}
 
 <Option type="boolean" default="true" required="No">
 
@@ -248,21 +248,21 @@ Activity‌ای که هنگام اجرای برنامه منتظر آن می‌�
 :::
 
 </Option>
-#### `autoAcceptAlerts`
+#### `autoAcceptAlerts` {#autoacceptalerts}
 
 <Option type="boolean" default="true" required="No">
 
 پذیرش خودکار هشدارهای سیستمی (دیالوگ‌ها) در حین خودکارسازی ("Allow notifications?" و غیره).
 
 </Option>
-#### `autoDismissAlerts`
+#### `autoDismissAlerts` {#autodismissalerts}
 
 <Option type="boolean" default="false" required="No">
 
 رد کردن هشدارهای سیستمی به‌جای پذیرش آن‌ها. زمانی که `true` باشد، بر `autoAcceptAlerts` اولویت دارد.
 
 </Option>
-### اتصال به سرور Appium
+### اتصال به سرور Appium {#appium-server-connection}
 
 اتصال به سرور Appium را می‌توانید برای هر نشست با استفاده از `appiumConfig` بازنویسی کنید:
 
@@ -275,36 +275,36 @@ start_session({
 })
 ```
 
-#### `appiumConfig`
+#### `appiumConfig` {#appiumconfig}
 
 <Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="No">
 
 اتصال به سرور Appium. به‌طور پیش‌فرض از متغیرهای محیطی `APPIUM_*` استفاده می‌کند، یا در صورت تنظیم نبودن آن‌ها، از `{ host: "127.0.0.1", port: 4723, path: "/" }`.
 
 </Option>
-## گزینه‌های نشست Electron
+## گزینه‌های نشست Electron {#electron-session-options}
 
 گزینه‌های مربوط به نشست‌های `platform: "electron"`. Electron فقط به‌صورت محلی اجرا می‌شود (`provider: "local"`) و سرور چرخه حیات آن را مدیریت می‌کند: نشست‌های Electron قابل اتصال (attach) نیستند و `close_session` نمی‌تواند آن‌ها را جدا (detach) کند.
 
 نشست را با `electronRootDir`، یا با `capabilities` حاوی `wdio:electronServiceOptions` به همراه `appBinaryPath` یا `appEntryPoint` به برنامه ارجاع دهید.
 
-### `electronRootDir`
+### `electronRootDir` {#electronrootdir}
 
 <Option type="string" required="Conditional">
 
 ریشه پروژه که برای یافتن پیکربندی Electron Builder یا Forge استفاده می‌شود. الزامی است مگر اینکه `capabilities` مقدار `wdio:electronServiceOptions` را همراه با `appBinaryPath` یا `appEntryPoint` تنظیم کند.
 
 </Option>
-### `electronDeeplinkScheme`
+### `electronDeeplinkScheme` {#electrondeeplinkscheme}
 
 <Option type="string" required="No">
 
 scheme مربوط به URI بدون دونقطه (برای مثال `myapp`) که `trigger_electron_deeplink` از آن استفاده می‌کند. با حروف کوچک ذخیره می‌شود.
 
 </Option>
-## گزینه‌های ارائه‌دهنده ابری
+## گزینه‌های ارائه‌دهنده ابری {#cloud-provider-options}
 
-### اعتبارنامه‌ها
+### اعتبارنامه‌ها {#credentials}
 
 هر ارائه‌دهنده ابری به متغیرهای محیطی مخصوص خود نیاز دارد:
 
@@ -318,14 +318,14 @@ scheme مربوط به URI بدون دونقطه (برای مثال `myapp`) ک�
 
 این متغیرها را پیش از راه‌اندازی سرور MCP تنظیم کنید.
 
-### `region`
+### `region` {#region}
 
 <Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="No">
 
 منطقه مرکز داده Sauce Labs. برای سایر ارائه‌دهندگان نادیده گرفته می‌شود.
 
 </Option>
-### `tunnel`
+### `tunnel` {#tunnel}
 
 <Option type={`boolean | "external"`} default="false" required="No">
 
@@ -337,39 +337,39 @@ scheme مربوط به URI بدون دونقطه (برای مثال `myapp`) ک�
 پیش از استفاده از `true`، منبع local-binary ارائه‌دهنده (`wdio://browserstack/local-binary`، `wdio://saucelabs/local-binary`، `wdio://testmu/local-binary` یا `wdio://testingbot/local-binary`) را برای دستورالعمل‌های راه‌اندازی مخصوص سیستم‌عامل و معماری خود مطالعه کنید.
 
 </Option>
-### `tunnelName`
+### `tunnelName` {#tunnelname}
 
 <Option type="string" required="No">
 
 نام شناسه تونل. زمانی که `tunnel: "external"` باشد برای تطبیق با تونل در حال اجرا الزامی است. زمانی که `tunnel: true` باشد و نامی ارائه نشود، یک نام یکتا به‌طور خودکار تولید می‌شود.
 
 </Option>
-### `reporting`
+### `reporting` {#reporting}
 
 <Option type={`{ project?: string; build?: string; session?: string }`} required="No">
 
 برچسب‌های نشست ارائه‌دهنده ابری که در داشبورد ارائه‌دهنده قابل مشاهده هستند. در BrowserStack، Sauce Labs، TestMu و TestingBot به‌طور یکسان کار می‌کند. Digital.ai از برچسب نشست، یا در صورت تنظیم نبودن آن از برچسب پروژه، به‌عنوان نام تست استفاده می‌کند؛ `build` ارسال نمی‌شود.
 
 </Option>
-### `trace`
+### `trace` {#trace}
 
 <Option type="boolean" default="false" required="No">
 
 فعال‌سازی ضبط trace. هنگامی که نشست بسته شود، یا یک `start_session` بعدی جایگزین آن شود، سرور یک فایل zip سازگار با Playwright را در `.trace/` در پوشه کاری با نام `<timestamp>-<id8>.zip` می‌نویسد. `<timestamp>` زمان ISO است که در آن `:` و `.` با `-` جایگزین شده‌اند، و `<id8>` هشت کاراکتر نخست شناسه نشست است. به [مشاهده Traceها](#viewing-traces) مراجعه کنید.
 
 </Option>
-## گزینه‌های شناسایی عناصر
+## گزینه‌های شناسایی عناصر {#element-detection-options}
 
 گزینه‌های مربوط به ابزار `get_elements`.
 
-### `inViewportOnly`
+### `inViewportOnly` {#inviewportonly}
 
 <Option type="boolean" default="false" required="No">
 
 فقط عناصری را برگرداند که در viewport فعلی قابل مشاهده هستند. برای کاهش نتایج در صفحات طولانی آن را روی `true` تنظیم کنید.
 
 </Option>
-### `includeContainers`
+### `includeContainers` {#includecontainers}
 
 <Option type="boolean" default="false" required="No">
 
@@ -380,23 +380,23 @@ scheme مربوط به URI بدون دونقطه (برای مثال `myapp`) ک�
 **containerهای iOS:** `View`، `StackView`، `CollectionView`، `ScrollView`، `TableView`
 
 </Option>
-### `includeBounds`
+### `includeBounds` {#includebounds}
 
 <Option type="boolean" default="false" required="No">
 
 گنجاندن مختصات کادر محیطی عنصر (x، y، width، height) در پاسخ.
 
 </Option>
-### صفحه‌بندی
+### صفحه‌بندی {#pagination}
 
-#### `limit`
+#### `limit` {#limit}
 
 <Option type="number" default="0 (unlimited)" required="No">
 
 حداکثر تعداد عناصری که برگردانده می‌شوند.
 
 </Option>
-#### `offset`
+#### `offset` {#offset}
 
 <Option type="number" default="0" required="No">
 
@@ -408,25 +408,25 @@ Get elements with limit 20 and offset 20
 ```
 
 </Option>
-## گزینه‌های درخت دسترسی‌پذیری
+## گزینه‌های درخت دسترسی‌پذیری {#accessibility-tree-options}
 
 گزینه‌های مربوط به ابزار `get_accessibility_tree` که فقط برای نشست‌های Electron فهرست می‌شود. مرورگرها از `snapshot` استفاده می‌کنند.
 
-### `limit`
+### `limit` {#limit-1}
 
 <Option type="number" default="0 (unlimited)" required="No">
 
 حداکثر تعداد گره‌هایی که برگردانده می‌شوند.
 
 </Option>
-### `offset`
+### `offset` {#offset-1}
 
 <Option type="number" default="0" required="No">
 
 تعداد گره‌هایی که برای صفحه‌بندی رد می‌شوند.
 
 </Option>
-### `roles`
+### `roles` {#roles}
 
 <Option type="string[]" default="All roles" required="No">
 
@@ -440,7 +440,7 @@ Get accessibility tree filtered to button and link roles
 ```
 
 </Option>
-## اسکرین‌شات
+## اسکرین‌شات {#screenshot}
 
 ابزار `get_screenshot` هیچ پارامتری نمی‌گیرد. اسکرین‌شات‌ها به‌طور خودکار پردازش می‌شوند:
 
@@ -450,7 +450,7 @@ Get accessibility tree filtered to button and link roles
 | حداکثر حجم فایل | 1MB      | تصاویر فشرده می‌شوند تا زیر 1MB بمانند           |
 | فرمت        | PNG/JPEG | PNG با حداکثر فشرده‌سازی؛ در صورت نیاز برای کاهش حجم، JPEG |
 
-## مشاهده Traceها
+## مشاهده Traceها {#viewing-traces}
 
 `wdio-show-trace` یک فایل اجرایی (bin) از بسته `@wdio/mcp` است. این ابزار یک فایل zip مربوط به trace را روی یک پورت محلی ارائه می‌دهد و آن را در trace viewer در [player.vibium.dev](https://player.vibium.dev) باز می‌کند.
 
@@ -464,9 +464,9 @@ npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
 
 بدون مسیر، جدیدترین فایل `.zip` در `./.trace` را بر اساس زمان تغییر باز می‌کند. برای متوقف کردن سرور Ctrl+C را فشار دهید.
 
-## رفتار نشست
+## رفتار نشست {#session-behavior}
 
-### انواع نشست
+### انواع نشست {#session-types}
 
 | نوع       | توضیحات          | جداسازی خودکار                              |
 | ---------- | -------------------- | ---------------------------------------- |
@@ -475,7 +475,7 @@ npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
 | `ios`      | نشست برنامه iOS      | بله (اگر `noReset: true` باشد یا `appPath` وجود نداشته باشد) |
 | `android`  | نشست برنامه Android  | بله (اگر `noReset: true` باشد یا `appPath` وجود نداشته باشد) |
 
-### نشست‌های نام‌دار
+### نشست‌های نام‌دار {#named-sessions}
 
 سرور می‌تواند چندین نشست را به‌طور هم‌زمان اجرا کند. هر نشست یک شناسه نشست دارد و می‌تواند یک نام نیز داشته باشد.
 
@@ -492,7 +492,7 @@ start_session({ name: "admin", onExisting: "keep", platform: "browser", browser:
 snapshot({ session: "admin" })
 ```
 
-### جداسازی در برابر بستن
+### جداسازی در برابر بستن {#detach-vs-close}
 
 | عملیات     | `detach: false` (بستن)      | `detach: true` (جداسازی)                      |
 | ---------- | ---------------------------- | -------------------------------------------- |
@@ -500,23 +500,23 @@ snapshot({ session: "admin" })
 | برنامه موبایل | برنامه را خاتمه می‌دهد               | برنامه را در وضعیت فعلی در حال اجرا نگه می‌دارد           |
 | کاربرد   | شروعی تمیز برای نشست بعدی | حفظ وضعیت، بررسی دستی            |
 
-## ملاحظات کارایی
+## ملاحظات کارایی {#performance-considerations}
 
-### خودکارسازی مرورگر
+### خودکارسازی مرورگر {#browser-automation}
 
 -   **حالت headless** سریع‌تر است اما عناصر بصری را رندر نمی‌کند
 -   **اندازه‌های کوچک‌تر پنجره** زمان گرفتن اسکرین‌شات را کاهش می‌دهند
 -   **شناسایی عناصر** با یک‌بار اجرای اسکریپت بهینه شده است
 -   **بهینه‌سازی اسکرین‌شات** تصاویر را برای پردازش کارآمد زیر 1MB نگه می‌دارد
 
-### خودکارسازی موبایل
+### خودکارسازی موبایل {#mobile-automation}
 
 -   **تجزیه page source به‌صورت XML** فقط از ۲ فراخوانی HTTP استفاده می‌کند (در مقابل بیش از ۶۰۰ فراخوانی در کوئری‌های سنتی عناصر)
 -   **سلکتورهای Accessibility ID** سریع‌ترین و قابل‌اعتمادترین هستند
 -   **سلکتورهای XPath** کندترین هستند؛ فقط به‌عنوان آخرین راه‌حل استفاده کنید
 -   **صفحه‌بندی** (`limit` و `offset`) مصرف توکن را برای صفحه‌هایی با عناصر زیاد کاهش می‌دهد
 
-### نکات مصرف توکن
+### نکات مصرف توکن {#token-usage-tips}
 
 | تنظیم                    | تأثیر                                              |
 | -------------------------- | --------------------------------------------------- |
@@ -525,11 +525,11 @@ snapshot({ session: "admin" })
 | `includeBounds: false`     | داده‌های x/y/width/height را حذف می‌کند                         |
 | `limit` همراه با صفحه‌بندی    | عناصر را به‌جای یک‌جا، به‌صورت دسته‌ای پردازش می‌کند  |
 
-## راه‌اندازی سرور Appium
+## راه‌اندازی سرور Appium {#appium-server-setup}
 
 پیش از استفاده از خودکارسازی موبایل، اطمینان حاصل کنید که Appium به‌درستی پیکربندی شده است.
 
-### راه‌اندازی پایه
+### راه‌اندازی پایه {#basic-setup}
 
 ```sh
 # نصب سراسری Appium
@@ -543,7 +543,7 @@ appium driver install uiautomator2  # Android
 appium
 ```
 
-### پیکربندی سفارشی سرور
+### پیکربندی سفارشی سرور {#custom-server-configuration}
 
 ```sh
 # راه‌اندازی با میزبان و پورت سفارشی
@@ -556,7 +556,7 @@ appium --log-level debug
 appium --base-path /wd/hub
 ```
 
-### بررسی نصب
+### بررسی نصب {#verify-installation}
 
 ```sh
 # بررسی درایورهای نصب‌شده
@@ -569,28 +569,28 @@ appium --version
 curl http://localhost:4723/status
 ```
 
-## عیب‌یابی پیکربندی
+## عیب‌یابی پیکربندی {#troubleshooting-configuration}
 
-### سرور MCP راه‌اندازی نمی‌شود
+### سرور MCP راه‌اندازی نمی‌شود {#mcp-server-not-starting}
 
 1. بررسی کنید npm/npx نصب شده باشد: `npm --version`
 2. اجرای دستی را امتحان کنید: `npx @wdio/mcp`
 3. لاگ‌های harness خود را برای یافتن خطاها بررسی کنید
 
-### مشکلات اتصال به Appium
+### مشکلات اتصال به Appium {#appium-connection-issues}
 
 1. بررسی کنید Appium در حال اجرا باشد: `curl http://localhost:4723/status`
 2. بررسی کنید `appiumConfig` در `start_session` با تنظیمات سرور Appium مطابقت داشته باشد
 3. اطمینان حاصل کنید فایروال اجازه اتصال روی پورت Appium را می‌دهد
 
-### نشست آغاز نمی‌شود
+### نشست آغاز نمی‌شود {#session-wont-start}
 
 1. **مرورگر:** اطمینان حاصل کنید مرورگر هدف نصب شده باشد
 2. **iOS:** بررسی کنید Xcode و شبیه‌سازها در دسترس باشند
 3. **Android:** `ANDROID_HOME` را بررسی کنید و مطمئن شوید امولاتور در حال اجراست
 4. لاگ‌های سرور Appium را برای پیام‌های خطای دقیق بررسی کنید
 
-### پایان مهلت زمانی نشست‌ها
+### پایان مهلت زمانی نشست‌ها {#session-timeouts}
 
 اگر نشست‌ها در حین اشکال‌زدایی با پایان مهلت زمانی مواجه می‌شوند:
 1. هنگام آغاز نشست، `newCommandTimeout` را افزایش دهید

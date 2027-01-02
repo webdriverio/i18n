@@ -12,7 +12,7 @@ Truyền tùy chọn theo cách mà mỗi adapter tiếp nhận:
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## Tùy chọn chế độ & chế độ live
+## Tùy chọn chế độ & chế độ live {#mode--live-mode-options}
 
 | Tùy chọn | Kiểu / giá trị | Mặc định | Ghi chú |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Truyền tùy chọn theo cách mà mỗi adapter tiếp nhận:
 | `warmReruns` | `boolean` | `true` | Chạy lại các test từ bảng điều khiển trong một phiên trình duyệt được giữ mở cho mỗi file spec. WebdriverIO, chỉ dành cho chế độ live: Mocha và Jasmine với một capability trên local runner. Xem [Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning). |
 | `recordOrder` | `boolean` | `false` | Ghi lại thứ tự mà mỗi trang nhận được các phản hồi `fetch`/XHR, timer, animation frame và sự kiện đầu vào, cùng vị trí của từng lệnh test trong thứ tự đó (thêm một lần gọi trang cho mỗi lệnh), được lưu cùng test được bảo toàn và trong các file trace. Khi đó, việc phát lại network sẽ phát lại theo đúng thứ tự này. Adapter Python nhận tùy chọn này dưới dạng `record_order`. [Recording the order of page events](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## Tùy chọn che giấu dữ liệu
+## Tùy chọn che giấu dữ liệu {#masking-options}
 
 Áp dụng cho cả chế độ live lẫn chế độ trace. Xem [Password masking](/docs/devtools/dashboard#password-masking) để biết những gì được và không được bao phủ.
 
@@ -34,7 +34,7 @@ Truyền tùy chọn theo cách mà mỗi adapter tiếp nhận:
 | `maskSelectors` | `string[]` | `[]` | Che thêm văn bản, giá trị và các thuộc tính chứa văn bản của mọi phần tử khớp với các CSS selector này, cùng mọi thứ bên trong nó, trong trang được phát lại. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Các giá trị được thay bằng `••••` trong mọi thứ mà bảng điều khiển và trace nhận được, bổ sung cho các mật khẩu đã nhập mà `maskInputs` ẩn đi: các dòng lệnh, console, network, DOM, sources. `{ env: 'NAME' }` đọc giá trị từ biến đó khi khởi động; giá trị ngắn hơn 4 ký tự sẽ bị bỏ qua kèm cảnh báo ([xem Secret redaction](/docs/devtools/dashboard#secret-redaction)) |
 
-## Tùy chọn chế độ trace
+## Tùy chọn chế độ trace {#trace-mode-options}
 
 Chỉ áp dụng khi `mode: 'trace'`.
 
@@ -50,13 +50,13 @@ Chỉ áp dụng khi `mode: 'trace'`.
 | `emitArtifactsManifest` | `boolean` | `false` | Ghi file `devtools-artifacts-<sessionId>.json`. Tự động bật khi phát hiện reporter Allure (trên Nightwatch phải tự bật). Chế độ telemetry luôn ghi file này; trên WebdriverIO, `otel` buộc bật tùy chọn này. [Artifacts manifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | Ghi nhận `node:assert` (và các matcher `expect` của framework khi được hỗ trợ) dưới dạng các hành động trong trace. [Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## Chỉ dành cho WebdriverIO
+## Chỉ dành cho WebdriverIO {#webdriverio-only}
 
 | Tùy chọn | Kiểu / giá trị | Mặc định | Ghi chú |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Dành cho chế độ trace và telemetry; bị bỏ qua kèm cảnh báo ở chế độ live. Buộc bật manifest artifact. Đẩy các manifest của lần chạy lên OpenTelemetry khi kết thúc lần chạy, thông qua peer tùy chọn `@wdio/opentelemetry`. `pushTimeoutMs` (mặc định `30000`) giới hạn thời gian chờ. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Chỉ dành cho Selenium (JavaScript)
+## Chỉ dành cho Selenium (JavaScript) {#selenium-only-javascript}
 
 | Tùy chọn | Kiểu / giá trị | Mặc định | Ghi chú |
 |---|---|---|---|
@@ -64,13 +64,13 @@ Chỉ áp dụng khi `mode: 'trace'`.
 | `headless` | `boolean` | `false` | Chạy trình duyệt test ở chế độ headless (`--headless=old`). Cửa sổ bảng điều khiển không bị ảnh hưởng. |
 | `rerunCommand` | `string` | tự động | Mẫu lệnh để chạy lại từng test; `{{testName}}` sẽ được thay thế. Được suy ra từ argv của runner khi bị bỏ trống. |
 
-## Chỉ dành cho Nightwatch
+## Chỉ dành cho Nightwatch {#nightwatch-only}
 
 | Tùy chọn | Kiểu / giá trị | Mặc định | Ghi chú |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | Bật tính năng ghi nhận qua WebDriver BiDi (console + ngoại lệ JS + network). Yêu cầu `webSocketUrl: true` trong capabilities. Trên WebdriverIO và Selenium, BiDi được tự động gắn vào. Xem [Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in). |
 
-## Khác biệt giữa các adapter
+## Khác biệt giữa các adapter {#per-adapter-differences}
 
 Một số khả năng trace bị suy giảm trên một số adapter — xem [ma trận hỗ trợ đa framework](/docs/devtools/cross-framework) để có bức tranh đầy đủ. Những điểm đáng chú ý:
 

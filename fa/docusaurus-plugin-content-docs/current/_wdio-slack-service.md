@@ -8,7 +8,7 @@ custom_edit_url: https://github.com/carmenmitru/wdio-slack-service/edit/master/R
 > wdio-slack-service is a 3rd party package, for more information please see [GitHub](https://github.com/carmenmitru/wdio-slack-service) | [npm](https://www.npmjs.com/package/wdio-slack-service)
 Webdriverio library to send test results as a slack notification/message to channels
 
-## نصب
+## نصب {#installation}
 
 آسان‌ترین راه این است که `wdio-slack-service` را به عنوان یک devDependency در `package.json` خود نگه دارید.
 
@@ -28,7 +28,7 @@ npm install wdio-slack-service --save-dev
 
 دستورالعمل‌های نصب `WebdriverIO` را می‌توانید [اینجا](https://webdriver.io/docs/gettingstarted.html) پیدا کنید.
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 ابتدا، سرویس را در فایل پیکربندی wdio وارد کنید `wdio.conf.js`
 
@@ -53,7 +53,7 @@ export.config = {
         }]
 ]
 ```
-## ویژگی‌ها
+## ویژگی‌ها {#features}
 
 - ارسال اعلان بدون توجه به نتایج آزمون
 - ارسال اعلان فقط در صورت شکست آزمون
@@ -64,14 +64,14 @@ export.config = {
 - گزارش سناریو/مرحله Cucumber
 - اطلاعات مرورگر و نسخه
 
-## نحوه کارکرد
+## نحوه کارکرد {#how-it-works}
 برای `mocha`/`jasmine`، اعلان در سطح spec ارسال می‌شود و برای `cucumber`، در سطح feature خواهد بود. اگر ۱۰ فایل spec/feature داشته باشید، ۱۰ اعلان دریافت خواهید کرد زیرا در قلاب `after` فعال می‌شود
 
-## گزینه‌ها
+## گزینه‌ها {#options}
 
 برای ارسال اعلان، باید آدرس webhook اسلک داشته باشید. برای اطلاع از نحوه ایجاد آدرس webhook اسلک، [این صفحه](https://api.slack.com/messaging/webhooks) را ببینید
 
-### webHookUrl
+### webHookUrl {#webhookurl}
 
 این آدرس برای شناسایی/احراز هویت پیام ارسالی استفاده می‌شود و آن را به یک کانال اسلک ارسال می‌کند
 
@@ -79,7 +79,7 @@ export.config = {
 اختیاری: `NO` <br/>
 پیش‌فرض: `NA`
 
-### notifyOnlyOnFailure
+### notifyOnlyOnFailure {#notifyonlyonfailure}
 
 اگر می‌خواهید اعلان‌های اسلک را فقط در صورت شکست آزمون دریافت کنید، این گزینه را روی `true` تنظیم کنید. در غیر این صورت، برای تمام اجراهای آزمون صرف نظر از قبولی/شکست، اعلان ارسال می‌کند
 
@@ -87,7 +87,7 @@ export.config = {
 اختیاری: `YES` <br/>
 پیش‌فرض: `false`
 
-### messageTitle
+### messageTitle {#messagetitle}
 
 عنوان اعلان
 
@@ -95,29 +95,29 @@ export.config = {
 اختیاری: `YES` <br/>
 پیش‌فرض: `Webdriverio Slack Reporter`
 
-## تصاویر
+## تصاویر {#screenshots}
 
-### قبولی/شکست Cucumber
+### قبولی/شکست Cucumber {#cucumber-passfail}
 
 ![Cucumber Pass/fail](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumber.PNG)
 
-### تلاش مجدد Cucumber
+### تلاش مجدد Cucumber {#cucumber-retry}
 
 ![Cucumber Retry](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumberretry.PNG)
 
-### همه قبول
+### همه قبول {#all-pass}
 
 ![All Pass](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/allpass.PNG)
 
-### قبولی شکست
+### قبولی شکست {#fail-pass}
 
 ![Fail Pass](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/failpass.PNG)
 
-### شکست در تلاش مجدد
+### شکست در تلاش مجدد {#retry-failed}
 
 ![Retry Failed](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retryfail.PNG)
 
-### قبولی در تلاش مجدد
+### قبولی در تلاش مجدد {#retry-passed}
 
 ![Retry Passed](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retrypassed.PNG)
 

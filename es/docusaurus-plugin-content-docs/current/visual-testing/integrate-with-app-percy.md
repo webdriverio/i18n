@@ -4,16 +4,16 @@ title: Para aplicaciones móviles
 description: "Integra las pruebas de aplicaciones móviles de WebdriverIO con BrowserStack App Percy para pruebas visuales, comenzando por configurar tu PERCY_TOKEN."
 ---
 
-## Integra tus pruebas de WebdriverIO con App Percy
+## Integra tus pruebas de WebdriverIO con App Percy {#integrate-your-webdriverio-tests-with-app-percy}
 
 Antes de la integración, puedes explorar el [tutorial de compilación de ejemplo de App Percy para WebdriverIO](https://www.browserstack.com/docs/app-percy/sample-build/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Integra tu suite de pruebas con BrowserStack App Percy; aquí tienes una descripción general de los pasos de integración:
 
-### Paso 1: Crea un nuevo proyecto de aplicación en el panel de Percy
+### Paso 1: Crea un nuevo proyecto de aplicación en el panel de Percy {#step-1-create-new-app-project-on-percy-dashboard}
 
 [Inicia sesión](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) en Percy y [crea un nuevo proyecto de tipo aplicación](https://www.browserstack.com/docs/app-percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation). Después de crear el proyecto, se te mostrará una variable de entorno `PERCY_TOKEN`. Percy usará el `PERCY_TOKEN` para saber a qué organización y proyecto subir las capturas de pantalla. Necesitarás este `PERCY_TOKEN` en los siguientes pasos.
 
-### Paso 2: Configura el token del proyecto como variable de entorno
+### Paso 2: Configura el token del proyecto como variable de entorno {#step-2-set-the-project-token-as-an-environment-variable}
 
 Ejecuta el comando indicado para configurar PERCY_TOKEN como variable de entorno:
 
@@ -23,7 +23,7 @@ $Env:PERCY_TOKEN="<your token here>"    // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Paso 3: Instala los paquetes de Percy
+### Paso 3: Instala los paquetes de Percy {#step-3-install-percy-packages}
 
 Instala los componentes necesarios para establecer el entorno de integración para tu suite de pruebas.
 Para instalar las dependencias, ejecuta el siguiente comando:
@@ -32,7 +32,7 @@ Para instalar las dependencias, ejecuta el siguiente comando:
 npm install --save-dev @percy/cli
 ```
 
-### Paso 4: Instala las dependencias
+### Paso 4: Instala las dependencias {#step-4-install-dependencies}
 
 Instala Percy Appium app
 
@@ -40,7 +40,7 @@ Instala Percy Appium app
 npm install --save-dev @percy/appium-app
 ```
 
-### Paso 5: Actualiza el script de prueba
+### Paso 5: Actualiza el script de prueba {#step-5-update-test-script}
 Asegúrate de importar @percy/appium-app en tu código.
 
 A continuación se muestra una prueba de ejemplo que usa la función percyScreenshot. Usa esta función siempre que necesites tomar una captura de pantalla.
@@ -60,7 +60,7 @@ Los argumentos del método de captura de pantalla son:
 ```sh
 percyScreenshot(driver, name[, options])
 ```
-### Paso 6: Ejecuta tu script de prueba
+### Paso 6: Ejecuta tu script de prueba {#step-6-run-your-test-script}
 
 Ejecuta tus pruebas usando `percy app:exec`.
 
@@ -81,7 +81,7 @@ Este comando inicia Percy, crea una nueva compilación de Percy, toma instantán
 [percy] Done!
 ```
 
-## Visita las siguientes páginas para obtener más detalles:
+## Visita las siguientes páginas para obtener más detalles: {#visit-the-following-pages-for-more-details}
 - [Integra tus pruebas de WebdriverIO con Percy](https://www.browserstack.com/docs/app-percy/integrate/webdriverio-javascript/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Página de variables de entorno](https://www.browserstack.com/docs/app-percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Integra usando el SDK de BrowserStack](https://www.browserstack.com/docs/app-percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) si estás usando BrowserStack Automate.

@@ -19,7 +19,7 @@ Det är avsett att hjälpa till att samordna flera webbläsare och/eller mobila 
 
 De flesta multi-remote-kommandon returnerar en array med resultat. Det första resultatet motsvarar den capability som definierats först i capability-objektet, det andra resultatet den andra capabilityn, och så vidare. `mock()` returnerar en `MultiRemoteMock` i stället för en array. Se [Vad mock() returnerar](#what-mock-returns).
 
-## Använda fristående läge
+## Använda fristående läge {#using-standalone-mode}
 
 Här är ett exempel på hur man skapar en multi-remote-instans i __fristående läge__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Använda WDIO-testrunnern
+## Använda WDIO-testrunnern {#using-wdio-testrunner}
 
 För att använda multi-remote i WDIO-testrunnern definierar du bara `capabilities`-objektet i din `wdio.conf.js` som ett objekt med webbläsarnamnen som nycklar (i stället för en lista med capabilities):
 
@@ -188,7 +188,7 @@ I det här exemplet börjar instansen `myFirefoxBrowser` vänta på ett meddelan
 
 MultiRemote gör det enkelt och bekvämt att styra flera webbläsare, oavsett om du vill att de gör samma sak parallellt eller olika saker i samspel.
 
-### Vad `$` returnerar
+### Vad `$` returnerar {#what--returns}
 
 På en multi-remote-webbläsare returnerar `$`, `custom$` och `react$` ett `MultiRemoteElement`. På ett multi-remote-element returnerar även `shadow$`, `nextElement`, `previousElement` och `parentElement` ett sådant. Dess kommandon körs på varje instans, och `getInstance` ger elementet för en webbläsare.
 
@@ -200,7 +200,7 @@ await button.click()                                  // klickar i varje webblä
 await button.getInstance('myChromeBrowser').click()  // klickar endast i Chrome
 ```
 
-### Vad `$$` returnerar
+### Vad `$$` returnerar {#what--returns-1}
 
 På en multi-remote-webbläsare returnerar `$$` en `MultiRemoteElementArray`. Varje post är ett `MultiRemoteElement` som adresserar alla instanser samtidigt, och själva arrayen innehåller samma information som en vanlig `ElementArray`. `custom$$`, `react$$` och, på ett multi-remote-element, `shadow$$` returnerar samma typ av lista.
 
@@ -272,7 +272,7 @@ För att mocka endast en webbläsare anropar du `mock()` på den instansen:
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Komma åt webbläsarinstanser med strängar via browser-objektet
+## Komma åt webbläsarinstanser med strängar via browser-objektet {#accessing-browser-instances-using-strings-via-the-browser-object}
 Förutom att komma åt webbläsarinstansen via deras globala variabler (t.ex. `myChromeBrowser`, `myFirefoxBrowser`) kan du också komma åt dem via `browser`-objektet, t.ex. `browser["myChromeBrowser"]` eller `browser["myFirefoxBrowser"]`. Du kan få en lista över alla dina instanser via `browser.instances`. Detta är särskilt användbart när du skriver återanvändbara teststeg som kan utföras i vilken webbläsare som helst, t.ex.:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Assertions
+## Assertions {#assertions}
 
 `expect`-matcharna stöder multi-remote-webbläsare, element och mockar. Som standard måste varje instans matcha det förväntade värdet:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 För alla matchers som stöds och den konfiguration som krävs, se [expect-webdriverio-guiden för multi-remote](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Komma åt en instans
+## Komma åt en instans {#accessing-one-instance}
 
 Instansnamn är inte egenskaper på multi-remote-webbläsaren eller på ett multi-remote-element. `browser.myChromeBrowser` och `elem.myChromeDriver` är inte satta. Be om sessionen med `getInstance`, eller begränsa multi-remote-objektet med `select`:
 

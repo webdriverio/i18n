@@ -36,7 +36,7 @@ Wszystkie pozostałe narzędzia są widoczne na każdej platformie. `get_element
 
 **Wszystko od razu.** Niektórzy klienci ignorują powiadomienia o zmianie listy narzędzi. W takim przypadku ustaw `WDIO_MCP_TOOLS=all` w środowisku serwera. Wtedy wszystkie narzędzia są widoczne od początku, a powyższe reguły platform i grup niczego już nie ukrywają. W tym trybie `enable_tools` w ogóle nie jest rejestrowane, więc serwer udostępnia 41 narzędzi zamiast 42. Wywołania narzędzia, które nie dotyczy aktywnej sesji, nadal zwracają błąd.
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 Dodaje do listy narzędzia z jednej lub kilku grup. Włączone grupy pozostają włączone do końca działania procesu serwera, a narzędzia pojawiają się natychmiast w klientach obsługujących zmiany listy narzędzi. Tylko do odczytu i bezsesyjne.
 
@@ -51,9 +51,9 @@ Wynik wymienia dodane narzędzia. Jeśli żadne z narzędzi w żądanych grupach
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## Zarządzanie sesjami
+## Zarządzanie sesjami {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 Uruchamia sesję przeglądarki, aplikacji Electron lub aplikacji mobilnej. Domyślnie najpierw zamyka aktywną sesję. Z `onExisting: "keep"` nowa sesja działa obok już aktywnych sesji, a do wskazania jej służy `name` przekazywane w argumencie `session`. Przeglądarki domyślnie działają w trybie headless w rozdzielczości 1280×800; przekaż `navigationUrl`, aby od razu otworzyć stronę.
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 Dołącza do istniejącej zdalnej sesji WebDriver lub Appium po jej ID, bez tworzenia nowej sesji. Zamyka aktywną sesję, chyba że przekażesz `onExisting: "keep"`. Gdy podano tylko `name`, bez `sessionId`, wyszukuje sesję, która jest już aktywna pod tą nazwą. Nazwy obowiązują w obrębie tego procesu serwera. Sesja zarządzana zewnętrznie jest przy zamykaniu domyślnie odłączana, a nie kończona. Bezsesyjne i ukryte do czasu wywołania `enable_tools({ groups: ["attach"] })`. Do sesji Electron nie można dołączyć.
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 Zamyka bieżącą sesję lub się od niej odłącza.
 
@@ -180,7 +180,7 @@ Sesje uruchomione z `noReset: true` domyślnie odłączają się automatycznie.
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 Przygotowuje instancję Chrome z włączonym zdalnym debugowaniem, aby `start_session({ attach: true })` mogło się z nią połączyć. Bezsesyjne i ukryte do czasu wywołania `enable_tools({ groups: ["attach"] })`. Dwa tryby:
 
@@ -195,9 +195,9 @@ Przygotowuje instancję Chrome z włączonym zdalnym debugowaniem, aby `start_se
 
 Po pomyślnym wykonaniu tego narzędzia wywołaj `start_session({ platform: "browser", browser: "chrome", attach: true })`.
 
-## Nawigacja i karty
+## Nawigacja i karty {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 Wczytuje URL w bieżącej karcie i czeka na zdarzenie załadowania strony. Resetuje stan strony (DOM, środowisko uruchomieniowe JS). **Tylko przeglądarka.**
 
@@ -207,7 +207,7 @@ Wczytuje URL w bieżącej karcie i czeka na zdarzenie załadowania strony. Reset
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 Wyświetla wszystkie karty przeglądarki wraz z uchwytem, tytułem, URL-em oraz informacją, która jest aktywna. Użyj przed `switch_tab`, aby znaleźć uchwyt docelowej karty. **Tylko przeglądarka.**
 
@@ -215,7 +215,7 @@ Brak parametrów.
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 Ustawia fokus na karcie przeglądarki według uchwytu okna lub indeksu liczonego od 0. Wszystkie kolejne wywołania narzędzi działają na nowo aktywnej karcie. **Tylko przeglądarka.**
 
@@ -228,7 +228,7 @@ Podaj `handle` albo `index`. Uchwyty uzyskasz z `get_tabs` lub `wdio://session/c
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 Przełącza kontekst ramki WebDriver do iframe'a według selektora CSS/XPath lub z powrotem do poziomu głównego, jeśli selektor zostanie pominięty. Zmiany są trwałe; wszystkie kolejne wywołania `click_element`, `set_value`, `get_elements` działają w przełączonej ramce, dopóki nie przełączysz się z powrotem. Czeka do 5 s na iframe. **Tylko przeglądarka.**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## Interakcja z elementami
+## Interakcja z elementami {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 Klika element. Na stronach internetowych wynik pokazuje, co się zmieniło: nowe elementy z refami lub nową stronę. W aplikacjach tak nie jest, więc wykonaj migawkę, aby zobaczyć nowy ekran. Kilka kroków z rzędu należy umieścić w jednym wywołaniu `perform_actions`.
 
@@ -259,7 +259,7 @@ Klika element. Na stronach internetowych wynik pokazuje, co się zmieniło: nowe
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 Zastępuje tekst w polu input lub textarea. Na stronach internetowych wynik pokazuje, co się zmieniło. W aplikacjach tak nie jest, więc wykonaj migawkę, aby zobaczyć nowy ekran. Aby wypełnić kilka pól albo wypełnić pole i następnie kliknąć, użyj jednego wywołania `perform_actions`.
 
@@ -270,7 +270,7 @@ Zastępuje tekst w polu input lub textarea. Na stronach internetowych wynik poka
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 Wybiera opcję elementu `<select>` według jej tekstu. Wynik pokazuje, co zmieniło się na stronie. **Tylko przeglądarka.**
 
@@ -281,7 +281,7 @@ Wybiera opcję elementu `<select>` według jej tekstu. Wynik pokazuje, co zmieni
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 Naciska klawisz lub kombinację klawiszy w elemencie z fokusem, np. `Enter`, `Tab`, `Escape` lub `Control+a`. Wynik pokazuje, co zmieniło się na stronie. **Tylko przeglądarka.**
 
@@ -292,7 +292,7 @@ Naciska klawisz lub kombinację klawiszy w elemencie z fokusem, np. `Enter`, `Ta
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 Wykonuje kilka akcji w jednym wywołaniu, np. wypełnienie formularza, a następnie jego wysłanie, na stronie lub ekranie aplikacji. Na stronach internetowych zwraca, co zmienił każdy krok. Umieszczaj wszystkie kroki sekwencji w jednym wywołaniu zamiast wysyłać osobne wywołanie narzędzia dla każdego kroku.
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 Przewija stronę o określoną liczbę pikseli. **Tylko przeglądarka.** Na urządzeniach mobilnych użyj `swipe`.
 
@@ -327,9 +327,9 @@ Przewija stronę o określoną liczbę pikseli. **Tylko przeglądarka.** Na urz�
 | `direction` | `"up" \| "down"` | ✓        | —         | Kierunek przewijania     |
 | `pixels`    | number           | —        | `500`     | Liczba pikseli do przewinięcia |
 
-## Analiza elementów
+## Analiza elementów {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 Zwraca stronę lub ekran aplikacji jako drzewo dostępności z refami, np. `button "Save" [ref=e3]`. To podstawowy sposób odczytywania strony: wykonaj migawkę, a następnie przekaż ref, np. `e12`, do `click_element`, `set_value`, `select_option` lub `perform_actions`. Refy z najnowszego wyniku pozostają ważne, dopóki strona się nie zmieni.
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 Zwraca elementy interaktywne na bieżącej stronie wraz z gotowymi do użycia selektorami. Do bieżącej orientacji lepiej używać zasobu `wdio://session/current/elements`; tego narzędzia używaj, gdy potrzebujesz filtrowania lub paginacji.
 
@@ -369,7 +369,7 @@ Zwraca elementy interaktywne na bieżącej stronie wraz z gotowymi do użycia se
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 Zwraca drzewo dostępności z rolami, nazwami i selektorami. Obsługuje filtrowanie i paginację. **Widoczne w sesjach Electron:** reguły platform opisane w sekcji [Widoczność narzędzi](#tool-visibility) pokazują je tylko w sesjach `electron`. Działa w każdym kontekście webowym, więc z `WDIO_MCP_TOOLS=all` działa też w sesjach przeglądarkowych; odrzuca natywne iOS i Androida.
 
@@ -379,19 +379,19 @@ Zwraca drzewo dostępności z rolami, nazwami i selektorami. Obsługuje filtrowa
 | `offset`  | number   | —        | `0`       | Liczba węzłów do pominięcia (paginacja)                    |
 | `roles`   | string[] | —        | —         | Filtrowanie według ról ARIA, np. `["button", "link", "heading"]` |
 
-## Zrzuty ekranu
+## Zrzuty ekranu {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 Wykonuje zrzut bieżącej strony lub ekranu. Zwraca obraz zakodowany w base64, automatycznie przeskalowany i skompresowany tak, aby mieścił się w limitach kontekstu modelu (maks. 1 MB, maks. 2000 px).
 
 Brak parametrów. Do wyszukiwania elementów lepiej używać `wdio://session/current/elements` niż zrzutów ekranu; jest to szybsze i zużywa znacznie mniej tokenów. Zrzutów ekranu używaj do weryfikacji wizualnej lub debugowania układu.
 
-## Zarządzanie ciasteczkami
+## Zarządzanie ciasteczkami {#cookie-management}
 
 Narzędzia do ciasteczek są ukryte do czasu wywołania `enable_tools({ groups: ["cookies"] })`.
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 Zwraca wszystkie ciasteczka bieżącej sesji lub pojedyncze ciasteczko według nazwy. **Tylko przeglądarka.**
 
@@ -401,7 +401,7 @@ Zwraca wszystkie ciasteczka bieżącej sesji lub pojedyncze ciasteczko według n
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 Ustawia ciasteczko przeglądarki. Przeglądarka musi już znajdować się w docelowej domenie — ciasteczek nie można ustawiać między domenami. Używaj do wstrzykiwania tokenów sesji lub flag funkcji bez przechodzenia przez proces logowania. **Tylko przeglądarka.**
 
@@ -418,7 +418,7 @@ Ustawia ciasteczko przeglądarki. Przeglądarka musi już znajdować się w doce
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 Usuwa wszystkie ciasteczka lub konkretne ciasteczko według nazwy. **Tylko przeglądarka.**
 
@@ -426,9 +426,9 @@ Usuwa wszystkie ciasteczka lub konkretne ciasteczko według nazwy. **Tylko przeg
 | --------- | ------ | -------- | ------------------------------------------------------------- |
 | `name`    | string | —        | Nazwa ciasteczka do usunięcia. Pomiń, aby usunąć wszystkie ciasteczka. |
 
-## Gesty dotykowe (mobile)
+## Gesty dotykowe (mobile) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 Wywołuje `element.tap()` na dopasowanym elemencie lub stuka w bezwzględne współrzędne ekranu. Używaj na iOS, gdy `click_element` jest ignorowane; stuknięcie to natywny gest, na który reaguje iOS. **Tylko mobile.**
 
@@ -442,7 +442,7 @@ Podaj `selector` albo współrzędne `x`/`y`.
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 Wykonuje gest przesunięcia na całym ekranie. Kierunek to kierunek ruchu treści (np. `"up"` przewija listę w górę). Używaj do przewijania poza widoczny obszar. Aby przesunąć konkretny element, użyj `drag_and_drop`. **Tylko mobile.** W przeglądarkach użyj `scroll`.
 
@@ -454,7 +454,7 @@ Wykonuje gest przesunięcia na całym ekranie. Kierunek to kierunek ruchu treśc
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 Przeciąga element na inny element lub we wskazane współrzędne. **Tylko mobile.**
 
@@ -466,9 +466,9 @@ Przeciąga element na inny element lub we wskazane współrzędne. **Tylko mobil
 | `y`              | number | —        | —         | Docelowe przesunięcie Y (jeśli brak targetSelector) |
 | `duration`       | number | —        | —         | Czas trwania przeciągania (ms, 100–5000)      |
 
-## Przełączanie kontekstu (mobile)
+## Przełączanie kontekstu (mobile) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 Zwraca dostępne konteksty automatyzacji oraz aktualnie aktywny kontekst. Użyj przed `switch_context`, aby odkryć cele `NATIVE_APP` i `WEBVIEW_*`. **Tylko mobile.**
 
@@ -476,7 +476,7 @@ Brak parametrów.
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 Przełącza między natywnym a webview'owym kontekstem automatyzacji w hybrydowej aplikacji mobilnej. Wymagane przed użyciem selektorów CSS/XPath wewnątrz osadzonego webview. **Tylko mobile.**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## Sterowanie urządzeniem (mobile)
+## Sterowanie urządzeniem (mobile) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 Obraca urządzenie do orientacji pionowej lub poziomej i czeka na zakończenie obrotu przez system. Używaj do testowania układów zależnych od orientacji. **Tylko mobile.**
 
@@ -513,7 +513,7 @@ Obraca urządzenie do orientacji pionowej lub poziomej i czeka na zakończenie o
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 Chowa klawiaturę programową. Wywołaj po wpisaniu tekstu, gdy klawiatura zasłania elementy, których potrzebujesz w następnej kolejności. Nic nie robi, jeśli klawiatura jest już schowana. **Tylko mobile.**
 
@@ -521,7 +521,7 @@ Brak parametrów.
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 Nadpisuje współrzędne GPS urządzenia dla sesji. Wpływa na `navigator.geolocation` w sieci i usługi lokalizacji na urządzeniach mobilnych. Aplikacja musi mieć wcześniej przyznane uprawnienia do lokalizacji. Ukryte do czasu wywołania `enable_tools({ groups: ["device"] })`.
 
@@ -531,9 +531,9 @@ Nadpisuje współrzędne GPS urządzenia dla sesji. Wpływa na `navigator.geoloc
 | `longitude` | number | ✓        | Długość geograficzna (od −180 do 180)   |
 | `altitude`  | number | —        | Wysokość w metrach                  |
 
-## Cykl życia aplikacji (mobile)
+## Cykl życia aplikacji (mobile) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 Zwraca bieżący stan cyklu życia aplikacji mobilnej. **Tylko mobile.**
 
@@ -543,9 +543,9 @@ Zwraca bieżący stan cyklu życia aplikacji mobilnej. **Tylko mobile.**
 
 Zwraca jedną z wartości: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`.
 
-## Narzędzia przeglądarkowe
+## Narzędzia przeglądarkowe {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 Emuluje urządzenie mobilne lub tablet w bieżącej sesji przeglądarki (ustawia obszar widoku, DPR, user-agent, zdarzenia dotykowe). Wymaga sesji z włączonym BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. **Tylko przeglądarka.** Ukryte do czasu wywołania `enable_tools({ groups: ["device"] })`.
 
@@ -555,7 +555,7 @@ Emuluje urządzenie mobilne lub tablet w bieżącej sesji przeglądarki (ustawia
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 Wykonuje JavaScript w przeglądarce lub polecenia mobilne przez Appium.
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 Instaluje rozszerzenie przeglądarki przez WebDriver BiDi i otwiera jedną z jego stron, aby pozostałe narzędzia mogły badać i obsługiwać jego interfejs. **Tylko przeglądarka.** Wymaga sesji z włączonym BiDi: `start_session({ capabilities: { webSocketUrl: true } })`. Ukryte do czasu wywołania `enable_tools({ groups: ["extensions"] })`.
 
@@ -605,11 +605,11 @@ Używaj formy `base64` w sesjach chmurowych lub zdalnych, w których sterownik p
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Narzędzia Electron działają tylko w sesjach Electron, uruchamianych przez `start_session({ platform: "electron" })`. Są widoczne tylko wtedy, gdy taka sesja jest aktywna.
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 Wykonuje JavaScript w głównym procesie Electrona, z dostępem do API Electrona. Jest to uprzywilejowane wykonywanie kodu, więc używaj go tylko z zaufanymi skryptami. **Tylko Electron.**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 Wywołuje deeplink przez działającą aplikację Electron. Sesja musi zostać uruchomiona z `electronDeeplinkScheme`, a schemat URL-a musi do niego pasować. W systemach Windows i Linux deeplinki wymagają spakowanych plików binarnych. **Tylko Electron.**
 
@@ -634,7 +634,7 @@ Wywołuje deeplink przez działającą aplikację Electron. Sesja musi zostać u
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | URI deeplinku, np. `myapp://route/settings`. Musi być poprawnym URL-em ze schematem sesji |
 
-## Mockowanie
+## Mockowanie {#mocking}
 
 Mocki są powiązane z sesją, która je utworzyła. Trzy narzędzia do mockowania są ukryte do czasu wywołania `enable_tools({ groups: ["mocks"] })`. Mock dotyczy przeglądarki albo API Electrona, co wybiera się za pomocą `mockType`. `mockType` domyślnie przyjmuje wartość `browser` w sesjach WebDriver i jest wymagany w sesjach Electron. Sesje Appium nie obsługują mocków.
 
@@ -646,7 +646,7 @@ Mocki są powiązane z sesją, która je utworzyła. Trzy narzędzia do mockowan
 | `url`        | string                  | mocki `browser`           | Wzorzec glob URL-a do przechwycenia, np. `**/api/todos`                           |
 | `method`     | string                  | —                         | Tylko mocki przeglądarkowe: filtr metody żądania, np. `get`                       |
 
-### `mock`
+### `mock` {#mock}
 
 Konfiguruje mock powiązany z sesją. Mocki przeglądarkowe przechwytują żądania sieciowe pasujące do `url`. Wymagają sesji z włączonym BiDi, uruchomionej z `capabilities: { webSocketUrl: true }`. Mocki Electron zastępują funkcję API Electrona w procesie głównym i wymagają sesji Electron.
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 Odczytuje argumenty każdego zarejestrowanego wywołania mocka, z tymi samymi polami docelowymi co `mock`. Zwraca `{ "calls": [...], "callCount": n }` jako JSON. Kończy się błędem, jeśli dla danego celu nie istnieje jeszcze żaden mock. **Tylko do odczytu.**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 Zarządza istniejącym mockiem, z tymi samymi polami docelowymi co `mock`. `action` decyduje o zakresie czyszczenia:
 
@@ -699,9 +699,9 @@ Zarządza istniejącym mockiem, z tymi samymi polami docelowymi co `mock`. `acti
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## Dostawcy chmurowi
+## Dostawcy chmurowi {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 Wyświetla aplikacje przesłane do dostawcy chmurowego (BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage lub Digital.ai Applications). Odczytuje dane uwierzytelniające danego dostawcy ze środowiska. Bezsesyjne i ukryte do czasu wywołania `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 Przesyła lokalny plik `.apk` lub `.ipa` do dostawcy chmurowego (BrowserStack, Sauce Labs, TestMu, TestingBot lub Digital.ai). Zwraca URL aplikacji do użycia w `start_session`. Bezsesyjne i ukryte do czasu wywołania `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## Dokumentacja
+## Dokumentacja {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 Przeszukuje oficjalną dokumentację WebdriverIO i zwraca najtrafniejsze fragmenty, każdy z tytułem strony, ścieżką sekcji, `path` i wynikiem. Korpus jest pobierany przy pierwszym użyciu i przechowywany lokalnie w pamięci podręcznej. Bezsesyjne, tylko do odczytu i widoczne na każdej platformie. Wyniki są zwracane w formacie TOON.
 

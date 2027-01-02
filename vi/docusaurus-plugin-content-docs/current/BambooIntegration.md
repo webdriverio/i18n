@@ -45,7 +45,7 @@ Các báo cáo sẽ tương tự nhau cho tất cả các framework và bạn c�
 
 Đến thời điểm này, chúng tôi tin rằng bạn đã viết xong các bài kiểm thử, kết quả được tạo ra trong thư mục ```./testresults/```, và Bamboo của bạn đã hoạt động.
 
-## Tích hợp các bài kiểm thử của bạn vào Bamboo
+## Tích hợp các bài kiểm thử của bạn vào Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Mở dự án Bamboo của bạn
     > Tạo một plan mới, liên kết repository của bạn (đảm bảo rằng nó luôn trỏ đến phiên bản mới nhất của repository) và tạo các stage của bạn
@@ -72,15 +72,15 @@ Các báo cáo sẽ tương tự nhau cho tất cả các framework và bạn c�
 
 Khi đã hoàn thành *công nghệ tên lửa* ở trên, hãy kích hoạt plan và chạy nó. Kết quả cuối cùng của bạn sẽ như sau:
 
-## Kiểm thử thành công
+## Kiểm thử thành công {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Kiểm thử thất bại
+## Kiểm thử thất bại {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Thất bại và đã sửa
+## Thất bại và đã sửa {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

@@ -10,7 +10,7 @@ description: "Entenda a saída e as imagens produzidas pelos métodos save e che
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Isso pode ser definido nas [Opções do Serviço](./service-options#enablelayouttesting), bem como no nível do [Método](./method-options).
 
@@ -35,7 +35,7 @@ export const config = {
 
 A saída de imagem para as [Opções do Serviço](./service-options#enablelayouttesting) é igual à do [Método](./method-options), veja abaixo.
 
-### Saída de Imagem
+### Saída de Imagem {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Saída do Console
+### Saída do Console {#console-output}
 
 Os métodos `save(Screen/Element/FullPageScreen)` fornecerão as seguintes informações após a execução do método:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Saída de Imagem
+### Saída de Imagem {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Saída do Console
+### Saída do Console {#console-output-1}
 
 Por padrão, os métodos `check(Screen/Element/FullPageScreen)` fornecerão apenas uma porcentagem de divergência, como `1.23`, mas quando o plugin tiver a opção `returnAllCompareData: true`, as seguintes informações serão fornecidas após a execução do método:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Saída de Imagem
+### Saída de Imagem {#image-output-2}
 
 :::info
 As imagens abaixo mostrarão apenas as diferenças resultantes da execução dos comandos check. Apenas a diferença em um navegador é mostrada, mas a saída para Android e iOS é a mesma.
@@ -299,7 +299,7 @@ O texto do botão foi alterado de `Get Started` para `Getting Started!` e foi de
 
 </Tabs>
 
-## Block-Outs
+## Block-Outs {#block-outs}
 
 Aqui você encontrará um exemplo de saída para block-outs no Android NativeWebScreenshot e no iOS, onde a barra de status + endereço e a barra de ferramentas estão bloqueadas.
 

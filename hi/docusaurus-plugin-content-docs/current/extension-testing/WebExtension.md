@@ -8,7 +8,7 @@ WebdriverIO ब्राउज़र को ऑटोमेट करने क�
 
 नीचे दिए गए capability सेटअप के साथ पहले नेविगेशन से पहले एक्सटेंशन लोड करें। [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension) सेशन के बीच में किसी एक्सटेंशन को इंस्टॉल करने और हटाने के लिए, [`installExtension`](/docs/api/browser/installExtension) और [`uninstallExtension`](/docs/api/browser/uninstallExtension) का उपयोग करें।
 
-## ब्राउज़र में वेब एक्सटेंशन लोड करना
+## ब्राउज़र में वेब एक्सटेंशन लोड करना {#loading-a-web-extension-into-the-browser}
 
 पहले चरण के रूप में हमें टेस्ट किए जाने वाले एक्सटेंशन को अपने सेशन के हिस्से के रूप में ब्राउज़र में लोड करना होगा। यह Chrome और Firefox के लिए अलग-अलग तरीके से काम करता है।
 
@@ -18,7 +18,7 @@ WebdriverIO ब्राउज़र को ऑटोमेट करने क�
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Chrome में वेब एक्सटेंशन लोड करना `crx` फ़ाइल की `base64` एन्कोडेड स्ट्रिंग प्रदान करके या वेब एक्सटेंशन फ़ोल्डर का पाथ प्रदान करके किया जा सकता है। सबसे आसान तरीका बाद वाला है, जिसके लिए अपनी Chrome capabilities को इस प्रकार परिभाषित करें:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 एक्सटेंशन शामिल करने वाली Firefox प्रोफ़ाइल बनाने के लिए आप अपने सेशन को तदनुसार सेट करने हेतु [Firefox Profile Service](/docs/firefox-profile-service) का उपयोग कर सकते हैं। हालाँकि, आपको ऐसी समस्याओं का सामना करना पड़ सकता है जहाँ आपका स्थानीय रूप से विकसित एक्सटेंशन साइनिंग समस्याओं के कारण लोड नहीं हो पाता। इस स्थिति में आप [`installAddOn`](/docs/api/gecko#installaddon) कमांड के माध्यम से `before` हुक में भी एक्सटेंशन लोड कर सकते हैं, जैसे:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## सेशन के दौरान एक्सटेंशन इंस्टॉल करें
+## सेशन के दौरान एक्सटेंशन इंस्टॉल करें {#install-an-extension-during-the-session}
 
 v10 से, [`browser.installExtension`](/docs/api/browser/installExtension) और [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) WebDriver BiDi सेशन के बीच में वेब एक्सटेंशन इंस्टॉल करते हैं और उसकी id लौटाते हैं। इनका उपयोग तब करें जब एक्सटेंशन लॉन्च के समय मौजूद नहीं होना चाहिए, या जब एक ही टेस्ट उसे इंस्टॉल करता है, उसका परीक्षण करता है, और उसे हटाता है।
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 `uninstallExtension` वह id स्ट्रिंग लेता है जो `installExtension` ने लौटाई थी।
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome और Edge `webExtension.install` को लागू करते हैं, लेकिन इसे तब तक बंद रखते हैं जब तक आप ब्राउज़र को `--enable-unsafe-extension-debugging` और `--remote-debugging-pipe` के साथ शुरू नहीं करते। Chrome 136 और नए संस्करणों में जब भी `--remote-debugging-pipe` सेट हो, तो `--user-data-dir` भी आवश्यक है। इन arguments के बिना कमांड `unknown error - Method not available` के साथ विफल हो जाता है।
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Edge के लिए `ms:edgeOptions` का उपयोग करें। Firefox सामान्य BiDi सेशन में एक्सटेंशन लोड करता है और उसे इन arguments की आवश्यकता नहीं होती।
 
-## टिप्स और ट्रिक्स
+## टिप्स और ट्रिक्स {#tips--tricks}
 
 निम्नलिखित अनुभाग में उपयोगी टिप्स और ट्रिक्स का एक सेट है जो वेब एक्सटेंशन का परीक्षण करते समय सहायक हो सकता है।
 
-### Chrome में Popup Modal का परीक्षण करें
+### Chrome में Popup Modal का परीक्षण करें {#test-popup-modal-in-chrome}
 
 यदि आप अपने [extension manifest](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) में `default_popup` browser action एंट्री परिभाषित करते हैं, तो आप उस HTML पेज का सीधे परीक्षण कर सकते हैं, क्योंकि ब्राउज़र के टॉप बार में एक्सटेंशन आइकन पर क्लिक करना काम नहीं करेगा। इसके बजाय, आपको popup html फ़ाइल को सीधे खोलना होगा।
 

@@ -13,7 +13,7 @@ DevTools tự động hoạt động với Mocha, Jasmine và Cucumber mà khôn
 
 Giao diện gỡ lỗi, tính năng chạy lại test và trực quan hóa đều hoạt động nhất quán trên tất cả các framework.
 
-## Cấu hình
+## Cấu hình {#configuration}
 
 ```js
 // wdio.conf.js

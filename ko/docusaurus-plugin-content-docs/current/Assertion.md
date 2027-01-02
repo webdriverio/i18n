@@ -21,11 +21,11 @@ await expect(selectOptions).toHaveChildren({ gte: 1 })
 
 전체 목록은 [expect API 문서](/docs/api/expect-webdriverio)를 참조하세요.
 
-## 소프트 단언(Soft Assertions)
+## 소프트 단언(Soft Assertions) {#soft-assertions}
 
 WebdriverIO는 expect-webdriver(5.2.0)에서 기본적으로 소프트 단언을 포함합니다. 소프트 단언을 사용하면 단언이 실패하더라도 테스트 실행이 계속될 수 있습니다. 모든 실패는 수집되어 테스트 끝에 보고됩니다.
 
-### 사용법
+### 사용법 {#usage}
 
 ```js
 // 이들은 실패해도 즉시 오류를 발생시키지 않습니다
@@ -36,13 +36,13 @@ await expect.soft(await $('#price').getText()).toMatch(/€\d+/);
 await expect(await $('.add-to-cart').isClickable()).toBe(true);
 ```
 
-## Chai에서 마이그레이션
+## Chai에서 마이그레이션 {#migrating-from-chai}
 
 [Chai](https://www.chaijs.com/)와 [expect-webdriverio](https://github.com/webdriverio/expect-webdriverio#readme)는 공존할 수 있으며, 몇 가지 사소한 조정으로 expect-webdriverio로의 원활한 전환이 가능합니다. WebdriverIO v6로 업그레이드했다면 기본적으로 `expect-webdriverio`의 모든 단언에 즉시 접근할 수 있습니다. 이는 전역적으로 `expect`를 사용하는 모든 곳에서 `expect-webdriverio` 단언을 호출한다는 의미입니다. 단, [`injectGlobals`](/docs/configuration#injectglobals)를 `false`로 설정하거나 Chai를 사용하기 위해 전역 `expect`를 명시적으로 재정의한 경우는 예외입니다. 이런 경우에는 필요한 곳에 expect-webdriverio 패키지를 명시적으로 가져오지 않으면 expect-webdriverio 단언에 접근할 수 없습니다.
 
 이 가이드는 Chai가 로컬에서 재정의된 경우와 전역적으로 재정의된 경우 모두에서 Chai에서 마이그레이션하는 방법의 예를 보여줍니다.
 
-### 로컬
+### 로컬 {#local}
 
 Chai가 파일에 명시적으로 가져와진 경우를 가정해 보겠습니다:
 
@@ -91,7 +91,7 @@ describe('Other element', () => {
 })
 ```
 
-### 전역
+### 전역 {#global}
 
 `expect`가 전역적으로 Chai를 사용하도록 재정의된 경우를 가정해 보겠습니다. expect-webdriverio 단언을 사용하려면 "before" 훅에서 전역 변수를 설정해야 합니다:
 

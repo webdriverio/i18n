@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Consulta [File di configurazione](/docs/configurationfile) per tutte le opzioni di `wdio.conf.ts`.
 
-## Comandi
+## Comandi {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Ogni comando mostra le proprie opzioni con `--help`, ad es. `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 Il comando `config` esegue la procedura guidata di configurazione e crea un file `wdio.conf.ts` (o `wdio.conf.js`) in base alle tue risposte.
 
@@ -94,7 +94,7 @@ La procedura guidata installa i pacchetti con il package manager che la esegue: 
 
 `npx wdio config --help` elenca i flag della procedura guidata e i valori che accettano. Un flag per una domanda che la procedura guidata non pone per la tua configurazione genera un errore, così come un valore che non offre. Consulta [Rispondere alla procedura guidata con i flag](/docs/gettingstarted#answer-the-wizard-with-flags) per alcuni esempi.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > Questo è il comando predefinito per eseguire la tua configurazione.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` sovrascrive l'impostazione [`tsConfigPath`](/docs/configurationfile) della tua configurazione. Consulta [TypeScript](/docs/typescript) per sapere come WebdriverIO compila i tuoi spec con `tsx`.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 Il comando `install` aggiunge un reporter, un servizio, un framework, un plugin o un runner a un progetto esistente. Installa il pacchetto, lo aggiunge al tuo `package.json` e aggiorna il tuo file di configurazione.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` mostra ogni pacchetto supportato con il relativo nome npm.
 
-#### Elenco dei servizi supportati
+#### Elenco dei servizi supportati {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Elenco dei reporter supportati
+#### Elenco dei reporter supportati {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Elenco dei framework supportati
+#### Elenco dei framework supportati {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Elenco dei plugin e runner supportati
+#### Elenco dei plugin e runner supportati {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 Il comando `repl` avvia una sessione WebDriver e apre un prompt interattivo in cui eseguire i comandi WebdriverIO. Usalo per provare selettori e comandi senza scrivere uno spec. Consulta [Interfaccia REPL](/docs/repl) per maggiori informazioni.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 Il comando `session` controlla un browser, un'app mobile o un'app desktop dalla shell, un comando per ogni chiamata. È pensato per gli agenti di coding: aprono una sessione, acquisiscono snapshot, cliccano e digitano, ed esportano ciò che hanno fatto come test. Consulta [wdio session](/docs/session) per il flusso di lavoro e [comandi di wdio session](/docs/session-commands) per ogni azione.
 
@@ -279,7 +279,7 @@ Il comando `session` controlla un browser, un'app mobile o un'app desktop dalla 
 npx wdio session --help
 ```
 
-## Prossimi passi
+## Prossimi passi {#next-steps}
 
 - [File di configurazione](/docs/configurationfile): tutte le opzioni di `wdio.conf.ts`
 - [Primi passi](/docs/gettingstarted): configura un progetto con la procedura guidata

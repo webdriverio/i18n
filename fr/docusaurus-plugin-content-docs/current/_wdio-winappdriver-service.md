@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/licanhua/wdio-winappdriver-service/edit/main
 
 Ce service vous aide à exécuter le serveur WinAppDriver de manière transparente lors de l'exécution de tests avec le [testrunner WDIO](https://webdriver.io/guide/testrunner/gettingstarted.html). Il démarre [WinAppDriver](https://github.com/Microsoft/WinAppDriver) dans un processus enfant.
 
-## Installation
+## Installation {#installation}
 
 ```bash
 npm install wdio-winappdriver-service --save-dev
@@ -17,7 +17,7 @@ npm install wdio-winappdriver-service --save-dev
 
 Les instructions sur la façon d'installer `WebdriverIO` peuvent être trouvées [ici.](https://webdriver.io/docs/gettingstarted.html)
 
-## Configuration
+## Configuration {#configuration}
 
 Pour utiliser ce service, vous devez ajouter `winappdriver` à votre tableau de services :
 
@@ -30,7 +30,7 @@ export.config = {
 };
 ```
 
-## Options
+## Options {#options}
 
 Les options suivantes peuvent être ajoutées au fichier wdio.conf.js. Pour définir des options pour le service, vous devez ajouter le service à la liste `services` de la manière suivante :
 
@@ -48,7 +48,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 Chemin où tous les journaux du serveur winappdriver doivent être stockés.
 
@@ -68,7 +68,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 Pour utiliser votre propre installation de WinAppDriver, par exemple installée globalement, spécifiez la commande qui doit être démarrée.
 
@@ -88,7 +88,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 Liste d'arguments passés directement à `WinAppDriver`.
 

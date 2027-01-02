@@ -8,14 +8,14 @@ Live-läget öppnar DevTools-gränssnittet i ett externt webbläsarfönster och 
 
 När du kör dina tester öppnas DevTools-gränssnittet automatiskt i ett externt webbläsarfönster och testerna börjar köras direkt med visualisering i realtid. När den första körningen är klar kan du använda uppspelningsknapparna för att köra om enskilda tester eller sviter, och stoppknappen för att avbryta pågående tester när som helst.
 
-## Vad instrumentpanelen visar
+## Vad instrumentpanelen visar {#what-the-dashboard-shows}
 
 - **Live-förhandsvisning av webbläsaren** — se webbläsaren som testas medan kommandon körs.
 - **Testförlopp** — sviter och tester uppdateras medan de körs.
 - **Kommandokörning** — varje åtgärd strömmas in när den sker. En väntan visas så snart den startar, som en rad med de kommandon som dess villkor utfärdar inkapslade under den; se [Waits](/docs/devtools/wdio/trace-mode#waits). I WebdriverIO visas även en sidladdning eller ett klick (`url`, `navigateTo`, `click`, `elementClick`) så snart det startar, så att en långsam första sida inte lämnar listan tom. En rad som fortfarande körs visar "running" i stället för sin varaktighet tills den avslutas.
 - **Arbetsbänksflikar** — Actions och Metadata, plus Source, Log, Console, Network och Errors (var och en märkt med ett antal), samt Compare efter en [Preserve & Rerun](/docs/devtools/wdio/preserve-and-rerun).
 
-## Funktioner i live-läget
+## Funktioner i live-läget {#live-mode-features}
 
 - **[Interactive Test Rerunning & Visualization](/docs/devtools/wdio/interactive-test-rerunning)** — Förhandsvisningar av webbläsaren i realtid med möjlighet att köra om tester
 - **[Preserve & Rerun (Compare)](/docs/devtools/wdio/preserve-and-rerun)** — Ta en ögonblicksbild av ett misslyckat test, kör om det och jämför de två körningarna sida vid sida
@@ -26,7 +26,7 @@ När du kör dina tester öppnas DevTools-gränssnittet automatiskt i ett extern
 - **[Multi-Framework Support](/docs/devtools/wdio/multi-framework-support)** — Fungerar med Mocha, Jasmine och Cucumber
 - **[Session Screencast](/docs/devtools/wdio/screencast)** — Automatisk videoinspelning av webbläsarsessioner
 
-## Maskering av lösenord
+## Maskering av lösenord {#password-masking}
 
 Sidan som en körning spelar upp visar aldrig vad som skrevs i ett lösenordsfält, varken i live- eller trace-läge, på alla fyra adaptrarna. Insamlaren ersätter värdet i varje `<input type="password">` med `••••`, en fast platshållare som döljer dess längd, innan det lämnar webbläsaren: i DOM-ankaret, i fälttillståndsposterna och i varje mutation av `value`-attributet, tangenttryckning för tangenttryckning. Ett fält som en visa-lösenord-knapp har gjort om till ett textfält förblir maskerat. Ett tomt fält förblir tomt, och alla andra fält (text, e-post, sök, textareor, redigerbara områden) registreras som de skrevs.
 
@@ -43,7 +43,7 @@ Python-adaptern tar samma alternativ som `enable(mask_inputs=..., mask_selectors
 
 **Täcks inte** av sidmaskeringen: text som sidan själv visar, om den inte täcks av en post i `maskSelectors` (under en selektor spelas andra attribut än `value`, `aria-label`, `title`, `alt` och `placeholder`, till exempel `data-*` eller `href`, upp som de skrevs); ett fält som sidan skapar som `type="password"` och gör om till ett textfält innan insamlaren läser det; en policy som ändrats via Seleniums `configure()` efter att en drivrutin byggts, vilken gäller från nästa session; samt native-appar, som saknar DOM. Vad borttagningen lämnar kvar listas nedan.
 
-## Borttagning av hemligheter
+## Borttagning av hemligheter {#secret-redaction}
 
 **Lösenord och autentiseringsuppgifter tas bort som standard.** Innan ett test skriver i ett `<input type="password">` (WebdriverIO `setValue` / `addValue`, Selenium `sendKeys`, Nightwatch `setValue` / `setPassword` / `sendKeys` / `updateValue`, Python `send_keys`) läser adaptern fältets typ och lägger, för ett lösenordsfält, till det inskrivna värdet i körningens borttagningsmängd, så att raden som skriver det redan bär `••••`, en fast platshållare som döljer dess längd. Därefter ersätts värdet i allt som adaptern skickar eller skriver: varje rad, resultat och fel (Actions-listan, stegtitlar när de skickats om, avsnitten Log och Errors), `transcript.md` och tracens action-händelser, konsolrader och fångad stdout, nätverks-URL:er, huvuden och kroppar, DOM-ankaret och varje mutation, element- och tillgänglighetsfångsterna, testkällan, svitträdet och körningens metadata. Oberoende av all inskrivning ersätts värdena för `Authorization`, `Proxy-Authorization`, `Cookie` och `Set-Cookie` i varje nätverksrads `headers`, `requestHeaders` och `responseHeaders` och därmed i tracens HAR, medan huvudnamnen behålls; varje cookies värde i en navigeringsrads `cookies` (`document.cookie`) ersätts, medan namnet behålls, och detsamma gäller `value` för varje cookie-objekt som ett kommando returnerar (`getCookies`). Allt detta följer `maskInputs`: `maskInputs: false` stänger av det tillsammans med sidmaskeringen.
 
@@ -79,11 +79,11 @@ Python-adaptern tar `enable(secrets=["...", {"env": "LOGIN_PASSWORD"}])`, `--dev
 - **Objektnycklar** i fångad data (en nyckel i en JSON-kropp) och filnamn, som behålls så att datan behåller sin struktur.
 - **Terminalen.** Det som testköraren själv skriver ut tillhör testköraren, inte adaptern.
 
-## Konfigurera instrumentpanelens fönster
+## Konfigurera instrumentpanelens fönster {#configuring-the-dashboard-window}
 
 Alternativen `port`, `hostname` och `devtoolsCapabilities` styr DevTools-gränssnittets server och fönstret den öppnas i. Se [Configuration Reference](/docs/devtools/reference) för detaljer. I WebdriverIO startar launchern servern först och öppnar fönstret parallellt med det första testet, så att testerna inte behöver vänta på att fönstrets webbläsare startar; det som de skickar innan fönstret ansluter visas när det väl ansluter.
 
-## Köra backend fristående
+## Köra backend fristående {#running-the-backend-on-its-own}
 
 Adaptrarna startar instrumentpanelens server i samma process, så normalt behöver du aldrig röra den. Den levereras också som en fristående binär, vilket är vad du vill ha när instrumentpanelen ska leva längre än en enskild körning - eller när testerna inte är skrivna i JavaScript, som med Python-adaptern (se sidan [Selenium](/docs/devtools/selenium)).
 

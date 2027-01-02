@@ -4,7 +4,7 @@ title: 编写测试
 ---
 
 
-## 测试运行框架支持
+## 测试运行框架支持 {#testrunner-framework-support}
 
 `@wdio/visual-service` 与测试运行框架无关，这意味着您可以将其与 WebdriverIO 支持的所有框架一起使用，如：
 

@@ -19,7 +19,7 @@ Está destinado a ayudar a coordinar múltiples navegadores y/o dispositivos mó
 
 La mayoría de los comandos multi-remote devuelven un array de resultados. El primer resultado representa la capability definida en primer lugar en el objeto de capabilities, el segundo resultado la segunda capability, y así sucesivamente. `mock()` devuelve un `MultiRemoteMock` en lugar de un array. Consulta [Qué devuelve mock()](#what-mock-returns).
 
-## Uso del modo standalone
+## Uso del modo standalone {#using-standalone-mode}
 
 Aquí tienes un ejemplo de cómo crear una instancia multi-remote en __modo standalone__:
 
@@ -56,7 +56,7 @@ import { multiRemote } from 'webdriverio'
 })()
 ```
 
-## Uso del testrunner de WDIO
+## Uso del testrunner de WDIO {#using-wdio-testrunner}
 
 Para usar multi-remote en el testrunner de WDIO, solo define el objeto `capabilities` en tu `wdio.conf.js` como un objeto con los nombres de los navegadores como claves (en lugar de una lista de capabilities):
 
@@ -188,7 +188,7 @@ En este ejemplo, la instancia `myFirefoxBrowser` comenzará a esperar un mensaje
 
 MultiRemote hace que sea fácil y cómodo controlar múltiples navegadores, ya sea que quieras que hagan lo mismo en paralelo o cosas diferentes de forma coordinada.
 
-### Qué devuelve `$`
+### Qué devuelve `$` {#what--returns}
 
 En un navegador multi-remote, `$`, `custom$` y `react$` devuelven un `MultiRemoteElement`. En un elemento multi-remote, `shadow$`, `nextElement`, `previousElement` y `parentElement` también devuelven uno. Sus comandos se ejecutan en todas las instancias, y `getInstance` proporciona el elemento de un navegador.
 
@@ -200,7 +200,7 @@ await button.click()                                  // hace clic en todos los 
 await button.getInstance('myChromeBrowser').click()  // hace clic solo en Chrome
 ```
 
-### Qué devuelve `$$`
+### Qué devuelve `$$` {#what--returns-1}
 
 En un navegador multi-remote, `$$` devuelve un `MultiRemoteElementArray`. Cada entrada es un `MultiRemoteElement` que se dirige a todas las instancias a la vez, y el propio array contiene la misma información que un `ElementArray` normal. `custom$$`, `react$$` y, en un elemento multi-remote, `shadow$$` devuelven el mismo tipo de lista.
 
@@ -272,7 +272,7 @@ Para hacer mock en un solo navegador, llama a `mock()` en esa instancia:
 const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/users/list')
 ```
 
-## Acceder a las instancias de navegador mediante strings a través del objeto browser
+## Acceder a las instancias de navegador mediante strings a través del objeto browser {#accessing-browser-instances-using-strings-via-the-browser-object}
 Además de acceder a la instancia del navegador mediante sus variables globales (p. ej., `myChromeBrowser`, `myFirefoxBrowser`), también puedes acceder a ellas a través del objeto `browser`, p. ej., `browser["myChromeBrowser"]` o `browser["myFirefoxBrowser"]`. Puedes obtener una lista de todas tus instancias mediante `browser.instances`. Esto es especialmente útil al escribir pasos de prueba reutilizables que se pueden realizar en cualquiera de los navegadores, p. ej.:
 
 wdio.conf.js:
@@ -304,7 +304,7 @@ When(/^User (.) types a message into the chat/, async (userId) => {
 })
 ```
 
-## Aserciones
+## Aserciones {#assertions}
 
 Los matchers de `expect` admiten navegadores, elementos y mocks multi-remote. De forma predeterminada, todas las instancias deben coincidir con el valor esperado:
 
@@ -328,7 +328,7 @@ await expect(multiRemoteBrowser).toHaveTitle(expect.multiRemote({
 
 Para ver todos los matchers compatibles y la configuración necesaria, consulta la [guía multi-remote de expect-webdriverio](https://github.com/webdriverio/expect-webdriverio/blob/main/docs/MultiRemote.md).
 
-## Acceder a una instancia
+## Acceder a una instancia {#accessing-one-instance}
 
 Los nombres de las instancias no son propiedades del navegador multi-remote ni de un elemento multi-remote. `browser.myChromeBrowser` y `elem.myChromeDriver` no están definidos. Solicita la sesión con `getInstance`, o restringe el objeto multi-remote con `select`:
 

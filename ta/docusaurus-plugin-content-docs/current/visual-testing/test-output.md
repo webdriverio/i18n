@@ -9,7 +9,7 @@ title: சோதனை வெளியீடு
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 This can be set on the [Service Options](./service-options#enablelayouttesting) as well as on the [Method](./method-options) level.
 
@@ -34,7 +34,7 @@ export const config = {
 
 The image output for the [Service Options](./service-options#enablelayouttesting) is equal to the [Method](./method-options), see below.
 
-### Image Output
+### Image Output {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -93,9 +93,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Console Output
+### Console Output {#console-output}
 
 The `save(Screen/Element/FullPageScreen)` methods will provide the following information after the method has been executed:
 
@@ -114,7 +114,7 @@ console.log(saveResults)
  */
 ```
 
-### Image Output
+### Image Output {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -212,9 +212,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Console Output
+### Console Output {#console-output-1}
 
 By default, the `check(Screen/Element/FullPageScreen)` methods will only provide a mismatch percentage like `1.23`, but when the plugin has the option `returnAllCompareData: true` the following information is provided after the method has been executed:
 
@@ -241,7 +241,7 @@ console.log(checkResult)
  */
 ```
 
-### Image Output
+### Image Output {#image-output-2}
 
 :::info
 The images below will only show differences as a result of running the check commands. Only the diff in a browser is shown, but the output for Android and iOS is the same.
@@ -298,7 +298,7 @@ The button text has been changed from `Get Started` to `Getting Started!` and de
 
 </Tabs>
 
-## Block-Outs
+## Block-Outs {#block-outs}
 
 Here you will find an example output for block-outs in Android NativeWebScreenshot and iOS where the status+address and toolbar are blocked out.
 

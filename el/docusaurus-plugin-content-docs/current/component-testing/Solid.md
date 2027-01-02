@@ -6,7 +6,7 @@ description: "Ρυθμίστε τον browser runner του WebdriverIO για �
 
 Το [SolidJS](https://www.solidjs.com/) είναι ένα framework για τη δημιουργία διεπαφών χρήστη με απλή και αποδοτική αντιδραστικότητα (reactivity). Μπορείτε να δοκιμάσετε components του SolidJS απευθείας σε έναν πραγματικό browser χρησιμοποιώντας το WebdriverIO και τον [browser runner](/docs/runner#browser-runner) του.
 
-## Ρύθμιση
+## Ρύθμιση {#setup}
 
 Για να ρυθμίσετε το WebdriverIO στο έργο σας SolidJS, ακολουθήστε τις [οδηγίες](/docs/component-testing#set-up) στην τεκμηρίωση για τις δοκιμές components. Βεβαιωθείτε ότι έχετε επιλέξει το `solid` ως preset στις επιλογές του runner σας, π.χ.:
 
@@ -39,7 +39,7 @@ npm install --save-dev vite-plugin-solid
 npx wdio run ./wdio.conf.js
 ```
 
-## Συγγραφή Δοκιμών
+## Συγγραφή Δοκιμών {#writing-tests}
 
 Δεδομένου ότι έχετε το ακόλουθο component του SolidJS:
 

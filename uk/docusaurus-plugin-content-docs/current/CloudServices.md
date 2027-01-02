@@ -17,7 +17,7 @@ if (process.env.CI) {
 }
 ```
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 Ви можете налаштувати свої тести для віддаленого запуску в [Sauce Labs](https://saucelabs.com).
 
@@ -25,7 +25,7 @@ if (process.env.CI) {
 
 Ви також можете передати будь-який необов'язковий [параметр конфігурації тесту](https://docs.saucelabs.com/dev/test-configuration-options/) як пару ключ/значення в capabilities для будь-якого браузера.
 
-### Sauce Connect
+### Sauce Connect {#sauce-connect}
 
 Якщо ви хочете запускати тести на сервері, який недоступний з Інтернету (наприклад, на `localhost`), вам потрібно використовувати [Sauce Connect](https://docs.saucelabs.com/secure-connections/#sauce-connect-proxy).
 
@@ -33,7 +33,7 @@ if (process.env.CI) {
 
 Якщо ви використовуєте WDIO testrunner, завантажте та налаштуйте [`@wdio/sauce-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-sauce-service) у вашому `wdio.conf.js`. Він допомагає запустити Sauce Connect і має додаткові функції, які краще інтегрують ваші тести в сервіс Sauce.
 
-### З Travis CI
+### З Travis CI {#with-travis-ci}
 
 Однак Travis CI [має підтримку](http://docs.travis-ci.com/user/sauce-connect/#Setting-up-Sauce-Connect) запуску Sauce Connect перед кожним тестом, тому дотримання їхніх інструкцій для цього є одним із варіантів.
 
@@ -54,13 +54,13 @@ name: 'integration',
 build: process.env.TRAVIS_BUILD_NUMBER
 ```
 
-### Тайм-аути
+### Тайм-аути {#timeouts}
 
 Оскільки ви запускаєте свої тести віддалено, може знадобитися збільшити деякі тайм-аути.
 
 Ви можете змінити [тайм-аут простою](https://docs.saucelabs.com/dev/test-configuration-options/#idletimeout), передавши `idle-timeout` як параметр конфігурації тесту. Він визначає, скільки часу Sauce чекатиме між командами перед закриттям з'єднання.
 
-## BrowserStack
+## BrowserStack {#browserstack}
 
 WebdriverIO також має вбудовану інтеграцію з [Browserstack](https://www.browserstack.com).
 
@@ -68,7 +68,7 @@ WebdriverIO також має вбудовану інтеграцію з [Browse
 
 Ви також можете передати будь-які необов'язкові [підтримувані capabilities](https://www.browserstack.com/automate/capabilities) як пару ключ/значення в capabilities для будь-якого браузера. Якщо ви встановите `browserstack.debug` у `true`, буде записано відео сесії, що може бути корисним.
 
-### Локальне тестування
+### Локальне тестування {#local-testing}
 
 Якщо ви хочете запускати тести на сервері, який недоступний з Інтернету (наприклад, на `localhost`), вам потрібно використовувати [Local Testing](https://www.browserstack.com/local-testing#command-line).
 
@@ -78,7 +78,7 @@ WebdriverIO також має вбудовану інтеграцію з [Browse
 
 Якщо ви використовуєте WDIO testrunner, завантажте та налаштуйте [`@wdio/browserstack-service`](https://github.com/browserstack/wdio-browserstack-service) у вашому `wdio.conf.js`. Він допомагає запустити BrowserStack і має додаткові функції, які краще інтегрують ваші тести в сервіс BrowserStack.
 
-### З Travis CI
+### З Travis CI {#with-travis-ci-1}
 
 Якщо ви хочете додати локальне тестування в Travis, вам доведеться запускати його самостійно.
 
@@ -104,13 +104,13 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'browserstack.debug': 'true'
 ```
 
-## TestingBot
+## TestingBot {#testingbot}
 
 Єдина вимога — встановити `user` і `key` у вашій конфігурації (експортованій з `wdio.conf.js` або переданій у `webdriverio.remote(...)`) на ваше ім'я користувача та секретний ключ [TestingBot](https://testingbot.com).
 
 Ви також можете передати будь-які необов'язкові [підтримувані capabilities](https://testingbot.com/support/other/test-options) як пару ключ/значення в capabilities для будь-якого браузера.
 
-### Локальне тестування
+### Локальне тестування {#local-testing-1}
 
 Якщо ви хочете запускати тести на сервері, який недоступний з Інтернету (наприклад, на `localhost`), вам потрібно використовувати [Local Testing](https://testingbot.com/support/other/tunnel). TestingBot надає тунель на основі Java, який дозволяє тестувати вебсайти, недоступні з Інтернету.
 
@@ -118,7 +118,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 Якщо ви використовуєте WDIO testrunner, завантажте та налаштуйте [`@wdio/testingbot-service`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-testingbot-service) у вашому `wdio.conf.js`. Він допомагає запустити TestingBot і має додаткові функції, які краще інтегрують ваші тести в сервіс TestingBot.
 
-## TestMu AI (раніше LambdaTest)
+## TestMu AI (раніше LambdaTest) {#testmu-ai-formerly-lambdatest}
 
 Інтеграція з [TestMu AI](https://www.testmuai.com/) також вбудована.
 
@@ -126,7 +126,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 Ви також можете передати будь-які необов'язкові [підтримувані capabilities](https://www.testmuai.com/capabilities-generator/) як пару ключ/значення в capabilities для будь-якого браузера. Якщо ви встановите `visual` у `true`, буде записано відео сесії, що може бути корисним.
 
-### Тунель для локального тестування
+### Тунель для локального тестування {#tunnel-for-local-testing}
 
 Якщо ви хочете запускати тести на сервері, який недоступний з Інтернету (наприклад, на `localhost`), вам потрібно використовувати [Local Testing](https://www.testmuai.com/support/docs/testing-locally-hosted-pages/).
 
@@ -136,7 +136,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 
 Якщо ви використовуєте WDIO testrunner, завантажте та налаштуйте [`wdio-lambdatest-service`](https://github.com/LambdaTest/wdio-lambdatest-service) у вашому `wdio.conf.js`. Він допомагає запустити TestMu AI і має додаткові функції, які краще інтегрують ваші тести в сервіс TestMu AI.
 
-### З Travis CI
+### З Travis CI {#with-travis-ci-2}
 
 Якщо ви хочете додати локальне тестування в Travis, вам доведеться запускати його самостійно.
 
@@ -162,7 +162,7 @@ build: `myApp #${process.env.TRAVIS_BUILD_NUMBER}.${process.env.TRAVIS_JOB_NUMBE
 'visual': 'true'
 ```
 
-## Perfecto
+## Perfecto {#perfecto}
 
 При використанні wdio з [`Perfecto`](https://www.perfecto.io) вам потрібно створити токен безпеки для кожного користувача та додати його до структури capabilities (на додаток до інших capabilities) таким чином:
 
@@ -183,7 +183,7 @@ export const config = {
   protocol: "https",
 ```
 
-## RobotActions
+## RobotActions {#robotactions}
 
 [RobotActions](https://robotactions.com) надає реальні пристрої Android та iOS разом із браузерними вузлами за єдиною кінцевою точкою. Автентифікація здійснюється за допомогою API-токена, а не пари `user` і `key`. Надсилайте токен як bearer-заголовок:
 

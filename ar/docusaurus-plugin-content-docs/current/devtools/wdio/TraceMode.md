@@ -8,7 +8,7 @@ description: "التقط عناصر التتبع دون واجهة باستخد�
 
 وضع التتبع **لا يجتمع مع الوضع الحي**. اختر أحدهما لكل جلسة: البشر الذين يصحّحون الأخطاء تفاعلياً يريدون الوضع الحي، أما الوكلاء الذين يقارنون بين التشغيلات أو روبوتات CI التي تجمع العناصر فيريدون التتبع.
 
-## التفعيل
+## التفعيل {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 يوفّر Selenium وNightwatch مسار التتبع نفسه، راجع صفحات محوّليهما لمعرفة صيغة التفعيل الخاصة بكل إطار: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## محتويات العنصر الناتج
+## محتويات العنصر الناتج {#whats-inside-the-artifact}
 
 | الملف | المحتوى |
 |---|---|
@@ -53,7 +53,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 | `resources/<sha1>` | أجسام استجابات الشبكة، وأوراق الأنماط والخطوط التي استخدمتها الصفحات (انظر [`traceResources`](#stylesheets-and-fonts-traceresources))، معنونة بالمحتوى |
 | `page-resources.ndjson` | فهرس لأوراق الأنماط والخطوط المخزّنة، سطر واحد لكل URL؛ يُحذف عند عدم تخزين أي شيء |
 
-### ما الذي يُعدّ "إجراءً"
+### ما الذي يُعدّ "إجراءً" {#what-counts-as-an-action}
 
 تُرشَّح الأوامر عبر قائمة سماح قبل أن تنتج إدخالات في التتبع. أمثلة على ما يظهر في التتبع:
 
@@ -64,13 +64,13 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 يُستبعد عمداً تحديد المواقع (`$`، `$$`، `findElement(s)`)، واستطلاع `executeScript` في Selenium، و`clearValue` الذي يطلقه `setValue` داخلياً: فهي لا تمثّل نية موجّهة للمستخدم وستملأ الخط الزمني بالضجيج. أما الانتظارات الصريحة (`waitFor*`، `waitUntil`، و`waitForElement*` في Nightwatch، و`driver.wait` في Selenium، و`WebDriverWait` في Python؛ انظر [الانتظارات](#waits))، وقراءات العناصر (`getText`، `isDisplayed`، …)، وقراءات الصفحة مثل `getTitle`، و`execute` فتظهر. قائمة السماح هي `ACTION_MAP` في [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts).
 
-### الإجراءات التي تلتقط الصفحة
+### الإجراءات التي تلتقط الصفحة {#which-actions-capture-the-page}
 
 يحمل صف الإجراء في وضع التتبع التقاطاً للصفحة: لقطة شاشة، وشجرة إمكانية الوصول وقائمة العناصر، إضافة إلى مصدر الصفحة في التطبيقات الأصلية. كل التقاط يكلّف قراءات للصفحة عبر المشغّل (driver)، لذا لا يأخذ أي محوّل التقاطاً إلا للأوامر القادرة على تغيير الصفحة. القراءات والانتظارات (`getText`، `isDisplayed`، `waitForDisplayed`، …) والتأكيدات لا تأخذ أي التقاط: تظل صفوفها تظهر في التتبع وتعرض التقاط آخر أمر أخذ واحداً. يُلتقط أول أمر متتبَّع في كل اختبار حتى لو كان قراءة، كي يكون للاختبار الذي يبدأ بقراءة إطارٌ يعرضه (وفي واجهة `describe`/`it` الخاصة بـ Nightwatch، أول أمر في كل وحدة).
 
 يلتقط Selenium وNightwatch وPython كل أمر آخر، بما في ذلك الأوامر القادرة على التنقل دون أن تكون في قائمة السماح (`executeScript`، `actions`، و`submitForm` في Nightwatch)، ويأخذون التقاطاً إضافياً في نهاية الاختبار عندما تلي القراءاتُ آخرَ التقاط، بحيث تعرض القراءات التالية لنقرة تنقّلت الصفحةَ التي أدّت إليها النقرة.
 
-### الانتظارات
+### الانتظارات {#waits}
 
 الانتظار الذي كتبه الاختبار يمثّله صف واحد، مسمّى بما انتظره: `Element.waitForExist` مع محدِّده للانتظار على محدِّد موقع عنصر، و`Element.waitForDisplayed` للانتظار على ظهور عنصر، و`Browser.waitForFunction` للانتظار على أي شرط آخر. يظهر الصف فور بدء الانتظار ويُحدَّث عند انتهائه، فتعرض اللوحة الحية الانتظار الطويل على أنه قيد التشغيل بدلاً من إدراجه بعد انتهائه فقط. الانتظار الذي تنتهي مهلته هو صف فاشل يحمل المهلة، في قائمة Actions وتبويب Errors والتتبع.
 
@@ -87,7 +87,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 | Selenium (JavaScript) | `driver.wait(...)`. يكون `until.elementLocated` هو `waitForElementLocated` (`Element.waitForExist`) على محدِّد موقعه، و`until.elementIsVisible` هو `waitForElementVisible` (`Element.waitForDisplayed`)، وأي شرط آخر هو `wait` (`Browser.waitForFunction`)، موسوماً بوصف الشرط. | الأوامر التي أصدرها الشرط. تتداخل استطلاعات `findElement(s)` لانتظار العنصر في اللوحة الحية لكنها تُستبعد من التتبع، مثل كل عمليات البحث عن المواقع. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` و`until_not(...)`. يكون `EC.presence_of_element_located` هو `waitForElementLocated` (`Element.waitForExist`)، و`EC.visibility_of_element_located` هو `waitForElementVisible` (`Element.waitForDisplayed`)، وأي شرط آخر، بما في ذلك كل `until_not`، هو `wait` (`Browser.waitForFunction`)، موسوماً بالشرط (شرط `expected_conditions` باسمه ووسائطه). | كما في JavaScript. |
 
-## تنسيق المخرجات — `traceFormat`
+## تنسيق المخرجات — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -101,7 +101,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 يُفتح ملف `zip` في [مشغّل `show-trace`](/docs/devtools/trace-player) الرسمي أو [المشغّل المستضاف](/docs/devtools/trace-player#hosted-player) على trace.webdriver.io؛ أما تتبع `ndjson-directory` فيُفتح في عارضات تتبع متوافقة أخرى، أو اضغطه أولاً لفتحه في `show-trace`.
 
-## درجة تفصيل التتبع — `traceGranularity`
+## درجة تفصيل التتبع — `traceGranularity` {#trace-granularity--tracegranularity}
 
 عدد عناصر التتبع التي ينتجها التشغيل:
 
@@ -122,7 +122,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 افتح التشغيل كله دفعة واحدة باستخدام `npx show-trace test-results/`: يسرد المشغّل كل اختبار مع نتيجته، والإخفاقات أولاً (انظر [فتح تشغيل كامل](/docs/devtools/trace-player#opening-a-whole-run)).
 
-## الاحتفاظ — `tracePolicy`
+## الاحتفاظ — `tracePolicy` {#retention--tracepolicy}
 
 افتراضياً يُحتفظ بكل تتبع (`'on'`). للاحتفاظ بالمهمّ فقط — وهو مثالي مع `traceGranularity: 'test'`:
 
@@ -147,7 +147,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 > جرى التحقق من الاحتفاظ المدرك للإعادة من البداية إلى النهاية في **WebdriverIO** (mocha / cucumber) و**Selenium** (mocha). في **Nightwatch** تعمل `retain-on-failure`، لكن السياسات الأخرى المدركة للإعادة تتراجع إليها لأن `--retries` في Nightwatch يعيد تشغيل حالة الاختبار داخلياً دون إعادة إطلاق الخطافات الخاصة بكل اختبار. كما أن `specFileRetries` العابرة للعمليات في WDIO تقع خارج السجل (الخاص بكل عامل). راجع [صفحة محوّل Nightwatch](/docs/devtools/nightwatch#trace-mode) للتفاصيل.
 
-## الشريط الفيلمي الكثيف — `filmstrip`
+## الشريط الفيلمي الكثيف — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **افتراضياً** يسجّل التتبع بث شاشة **كثيفاً ومتواصلاً** كي يعرض المشغّل تشغيلاً سلساً عند التمرير بدلاً من القفز من إطار إلى إطار. تقع الإطارات الكثيفة إلى جانب إطارات الإجراءات (التي تحمل لقطات DOM). اضبط `filmstrip: false` لتسجيل إطار واحد فقط لكل إجراء — تتبع أصغر دون مسجّل متواصل:
 
@@ -166,7 +166,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 يتوفر `filmstrip` في المحوّلات الثلاثة (WebdriverIO / Selenium / Nightwatch).
 
-## أوراق الأنماط والخطوط: `traceResources`
+## أوراق الأنماط والخطوط: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 افتراضياً يخزّن التتبع أوراق الأنماط والخطوط التي استخدمتها صفحاته، ويعيد المشغّل تشغيل الصفحة بها من الأرشيف بدلاً من تحميلها من الموقع قيد الاختبار. لذلك تُعرض الصفحة المعاد تشغيلها بالشكل نفسه بعد تغيّر الموقع، وللمشاهد الذي لا يستطيع الوصول إلى الموقع. أما الصور فتظل تُحمَّل من الموقع.
 
@@ -192,7 +192,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 - لا يُحذف صف الشبكة إلا عندما يكون قراءة بالتأكيد. الصف الذي لا يحمل وقت البدء الخاص بالمتصفح، أو الذي وسمه المتصفح كتحميل ورقة أنماط أو خط، يبقى، لذا قد تظهر القراءة أحياناً كصف ثانٍ.
 - التطبيق الأصلي لا يملك مستنداً، فلا يُخزَّن شيء.
 
-## لقطة الشاشة والفيديو لكل اختبار — `screenshot` / `video`
+## لقطة الشاشة والفيديو لكل اختبار — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 في `traceGranularity: 'test'` يستطيع كل اختبار أيضاً إنتاج لقطة شاشة مستقلة و/أو شريحة فيديو لكل اختبار، على غرار الأسلوب المألوف للقطة الشاشة/الفيديو عند الفشل:
 
@@ -218,7 +218,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 > `screencast.enabled` هو تسجيل `.webm` المتواصل المنفصل الخاص **بالوضع الحي**، ويُتجاهل في وضع التتبع. في وضع التتبع استخدم `filmstrip` (إطارات كثيفة داخل التتبع) أو `video` لكل اختبار؛ وتظل حقول ضبط بث الشاشة (`quality`، `maxWidth`، `pollIntervalMs`، …) مطبقة على أي مسجّل يعمل.
 
-## بيان العناصر — `emitArtifactsManifest`
+## بيان العناصر — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 يكتب ملف `devtools-artifacts-<sessionId>.json` بجوار التتبع — فهرس عام تستهلكه أدوات التقارير وCI لاكتشاف العناصر المنتَجة (كل تتبع / لقطة شاشة / فيديو، إضافة إلى حالة كل اختبار):
 
@@ -234,7 +234,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 البيان بإصدار التنسيق 2 (`manifestVersion: 2`). مسارات العناصر نسبية لمجلد البيان، فيمكن نقل المجلد؛ والمسار على محرك أقراص Windows آخر يبقى مطلقاً. المحاولة التي حسمت الاختبار تحمل `final: true`. يُخزَّن `specFile` الواقع تحت مجلد العمل للتشغيل نسبياً إليه، ويبقى الواقع خارجه كما أبلغ عنه المحوّل، فقد يظل مطلقاً. ودون `TRACEPARENT`، تتشارك كل محاولات الاختبار الواحد معرّف تتبع مشتقاً من `DEVTOOLS_RUN_ID` وuid الاختبار. المرجع على مستوى الحقول: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## التأكيدات — `captureAssertions`
+## التأكيدات — `captureAssertions` {#assertions--captureassertions}
 
 تظهر التأكيدات كصفوف إجراءات أساسية في التتبع (مفعّلة افتراضياً؛ اضبط `captureAssertions: false` لإلغائها):
 
@@ -246,7 +246,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 يسمّي صف التأكيد العنصرَ الذي يخصّه، فيؤدي تحديده إلى تأطير ذلك العنصر في اللقطة. استدعاء `node:assert` (أو `assert` في Python) يأخذ قيماً لا عناصر، لذا يأتي عنصره من حيث قُرئت القيمة المؤكَّدة: `assert.equal(await heading.getText(), 'Secure Area')` يسمّي محدِّد `heading`، وكذلك القيمة المقروءة من أي قراءة عنصر أخرى، بما فيها `getHTML` و`getComputedRole`. ولا يُحتسب إلا القراءة التي جرت سابقاً في الاختبار نفسه (أو سيناريو Cucumber نفسه)، والقيمة المقروءة من الصفحة نفسها لا من عنصر، مثل العنوان أو URL، لا تسمّي أي عنصر، حتى لو تطابق نص عنصر ما معها: `assert.notEqual(await browser.getTitle(), 'Secure Area')` لا يؤطّر شيئاً. و`browser.getTitle()` في WebdriverIO صف `Page.getTitle` مستقل، و`expect(browser).toHaveTitle(...)` يُدمج في تلك القراءة كصف `expect.toHaveTitle` واحد.
 
-## قياس تكلفة الالتقاط
+## قياس تكلفة الالتقاط {#measuring-capture-cost}
 
 تشغيل وضع التتبع أبطأ من الوضع الحي لأن المحوّل يقرأ الصفحة عبر المشغّل لكل إجراء ملتقَط: url والعنوان وشجرة إمكانية الوصول وقائمة العناصر ولقطة شاشة. التطبيق الأصلي لا يملك أياً من قراءات الصفحة: التقاطه لقطة شاشة إضافة إلى مصدر الصفحة، الذي تُبنى منه قائمة العناصر وشجرة إمكانية الوصول، ومصدر الصفحة هو النصف المكلف (نحو نصف التقاط Android، ومعظم التقاط iOS). اضبط `DEVTOOLS_CAPTURE_TIMING=1` في تشغيل وضع التتبع لترى أين يذهب ذلك الوقت:
 
@@ -262,7 +262,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 المتغير يقيس فقط: لا يُلتقط أي شيء بشكل مختلف، وعند عدم ضبطه لا يُوقَّت أو يُكتب أي شيء. ويعمل بالطريقة نفسها في كل محوّل.
 
-## اختبار الأجهزة المحمولة
+## اختبار الأجهزة المحمولة {#mobile-testing}
 
 تُلتقط جلسات Appium في الوضع الحي ووضع التتبع. العامل المميِّز هو **اسم المتصفح** في الإمكانات (capabilities)، لا الجهاز:
 
@@ -272,7 +272,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 يسجّل `context-options` في التتبع المنصة والطراز وإصدار نظام التشغيل كي يوسم العارض الإطارات بشكل صحيح. شغّل الأمثلة بـ `pnpm demo:wdio:mobile` (وكذلك `:selenium:mobile`، `:nightwatch:mobile`، `:python:mobile`). راجع **[اختبار الأجهزة المحمولة](/docs/devtools/mobile)** للمرجع الكامل.
 
-## عرض العنصر الناتج
+## عرض العنصر الناتج {#viewing-the-artifact}
 
 افتح التتبع في **[مشغّل التتبع](/docs/devtools/trace-player)** الرسمي — واجهة WebdriverIO DevTools في وضع مشغّل مخصص للقراءة فقط:
 
@@ -286,7 +286,7 @@ npx show-trace test-results/              # كل ملفات zip تحت مجلد�
 
 لفتح تتبع دون تثبيت أي شيء، أو لمشاركة رابط إليه، استخدم [المشغّل المستضاف](/docs/devtools/trace-player#hosted-player) على [trace.webdriver.io](https://trace.webdriver.io): يحلّل ملف zip في تبويب متصفحك ولا يرفع شيئاً، ويفتح ملف zip من URL بواسطة `?trace=<url>`، ويمكن أن [يحدد الرابط](/docs/devtools/trace-player#links) الإجراء والتبويب اللذين يُفتح عليهما.
 
-## محدِّدات المواقع في تبويب A11y
+## محدِّدات المواقع في تبويب A11y {#locators-in-the-a11y-tab}
 
 أمر `show-trace` الذي يوفّره كل محوّل يفتح الأرشيف نفسه في مشغّل DevTools، الذي يعرض إضافةً **تبويب A11y**: شجرة إمكانية الوصول الملتقَطة لكل إجراء، حيث يؤدي النقر على صف إلى نسخ محدِّد موقع ذلك العنصر.
 
@@ -294,7 +294,7 @@ npx show-trace test-results/              # كل ملفات zip تحت مجلد�
 
 للاستهلاك من قبل نماذج اللغة / الوكلاء، اقرأ `transcript.md` مباشرة — فهو عرض Markdown موجز للإجراءات مع المحدِّدات والقيم.
 
-## اعرف المزيد
+## اعرف المزيد {#learn-more}
 
 - **[مشغّل التتبع](/docs/devtools/trace-player)** — الجولة الكاملة في مشغّل `show-trace` وميزاته واختصارات لوحة المفاتيح.
 - **[تكامل Allure](/docs/devtools/allure)** — كيف تُرفق عناصر التتبع / لقطة الشاشة / الفيديو بتقرير Allure.

@@ -6,9 +6,9 @@ description: "addCommand로 자체 브라우저 및 요소 명령어를 추가�
 
 `browser` 인스턴스를 자체 명령어 세트로 확장하고 싶다면 브라우저 메서드 `addCommand`를 사용하면 됩니다. 스펙에서와 마찬가지로 명령어를 비동기 방식으로 작성할 수 있습니다.
 
-## 매개변수
+## 매개변수 {#parameters}
 
-### 명령어 이름
+### 명령어 이름 {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "addCommand로 자체 브라우저 및 요소 명령어를 추가�
 
 </Option>
 
-### 사용자 정의 함수
+### 사용자 정의 함수 {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "addCommand로 자체 브라우저 및 요소 명령어를 추가�
 
 </Option>
 
-### 옵션
+### 옵션 {#options}
 
 사용자 정의 명령어의 동작을 변경하는 구성 옵션 객체
 
-#### 대상 스코프
+#### 대상 스코프 {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "addCommand로 자체 브라우저 및 요소 명령어를 추가�
 
 </Option>
 
-#### implicitWait 비활성화
+#### implicitWait 비활성화 {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "addCommand로 자체 브라우저 및 요소 명령어를 추가�
 
 </Option>
 
-## 예제
+## 예제 {#examples}
 
 다음 예제는 현재 URL과 제목을 하나의 결과로 반환하는 새 명령어를 추가하는 방법을 보여줍니다. 스코프(`this`)는 [`WebdriverIO.Browser`](/docs/api/browser) 객체입니다.
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 브라우징 컨텍스트 자체에서 `addCommand`와 `overwriteCommand`를 호출하면 오류가 발생합니다. 명령어는 브라우저에 등록하세요.
 
-### 멀티리모트
+### 멀티리모트 {#multi-remote}
 
 `addCommand`는 멀티리모트에서도 비슷한 방식으로 작동하지만, 새 명령어가 하위 인스턴스로 전파된다는 점이 다릅니다. 멀티리모트 `browser`와 그 하위 인스턴스는 서로 다른 `this`를 가지므로 `this` 객체를 사용할 때 주의해야 합니다.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## 타입 정의 확장
+## 타입 정의 확장 {#extend-type-definitions}
 
 TypeScript를 사용하면 WebdriverIO 인터페이스를 쉽게 확장할 수 있습니다. 다음과 같이 사용자 정의 명령어에 타입을 추가하세요:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## 서드파티 라이브러리 통합
+## 서드파티 라이브러리 통합 {#integrate-3rd-party-libraries}
 
 프로미스를 지원하는 외부 라이브러리(예: 데이터베이스 호출용)를 사용하는 경우, 특정 API 메서드를 사용자 정의 명령어로 감싸는 것이 이를 통합하는 좋은 방법입니다.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **참고:** 사용자 정의 명령어의 결과는 반환한 프로미스의 결과입니다.
 
-## 명령어 덮어쓰기
+## 명령어 덮어쓰기 {#overwriting-commands}
 
 `overwriteCommand`를 사용하여 기본 명령어를 덮어쓸 수도 있습니다.
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 전반적인 접근 방식은 `addCommand`와 비슷하며, 유일한 차이점은 명령어 함수의 첫 번째 인수가 덮어쓰려는 원래 함수라는 것입니다. 아래 예제를 참조하세요.
 
-### 브라우저 명령어 덮어쓰기
+### 브라우저 명령어 덮어쓰기 {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### 요소 명령어 덮어쓰기
+### 요소 명령어 덮어쓰기 {#overwriting-element-commands}
 
 요소 수준에서 명령어를 덮어쓰는 것도 거의 동일합니다. `attachToElement`를 `true`로 설정하세요:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### 브라우징 컨텍스트 명령어 덮어쓰기
+### 브라우징 컨텍스트 명령어 덮어쓰기 {#overwriting-browsing-context-commands}
 
 `attachToBrowsingContext`를 `true`로 설정하면 모든 탭, 창, 프레임의 내장 명령어 또는 사용자 정의 명령어를 덮어쓸 수 있습니다. 원래 명령어는 호출된 컨텍스트에 바인딩됩니다:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## WebDriver 명령어 추가
+## WebDriver 명령어 추가 {#add-more-webdriver-commands}
 
 WebDriver 프로토콜을 사용하고 [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols)의 어떤 프로토콜 정의에도 정의되지 않은 추가 명령어를 지원하는 플랫폼에서 테스트를 실행하는 경우, `addCommand` 인터페이스를 통해 해당 명령어를 수동으로 추가할 수 있습니다. `webdriver` 패키지는 이러한 새 엔드포인트를 다른 명령어와 같은 방식으로 등록할 수 있는 명령어 래퍼를 제공하며, 동일한 매개변수 검사와 오류 처리를 제공합니다. 이 새 엔드포인트를 등록하려면 명령어 래퍼를 가져와서 다음과 같이 새 명령어를 등록하세요:
 

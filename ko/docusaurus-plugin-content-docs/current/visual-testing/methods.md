@@ -5,17 +5,17 @@ title: 메서드
 
 다음 메서드들은 글로벌 WebdriverIO [`browser`](/docs/api/browser)-객체에 추가됩니다.
 
-## 저장 메서드
+## 저장 메서드 {#save-methods}
 
 :::info 팁
 화면을 비교하지 않고 요소/스크린샷만 저장하고 싶을 때만 저장 메서드를 사용하세요.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 요소의 이미지를 저장합니다.
 
-#### 사용법
+#### 사용법 {#usage}
 
 ```ts
 await browser.saveElement(
@@ -30,14 +30,14 @@ await browser.saveElement(
 );
 ```
 
-#### 지원
+#### 지원 {#support}
 
 - 데스크톱 브라우저
 - 모바일 브라우저
 - 모바일 하이브리드 앱
 - 모바일 네이티브 앱
 
-#### 매개변수
+#### 매개변수 {#parameters}
 
 -   **`element`:**
     -   **필수:** 예
@@ -49,15 +49,15 @@ await browser.saveElement(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [저장 옵션](./method-options#save-options) 참조
 
-#### 출력:
+#### 출력: {#output}
 
 [테스트 출력](./test-output#savescreenelementfullpagescreen) 페이지를 참조하세요.
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 뷰포트의 이미지를 저장합니다.
 
-#### 사용법
+#### 사용법 {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -70,14 +70,14 @@ await browser.saveScreen(
 );
 ```
 
-#### 지원
+#### 지원 {#support-1}
 
 - 데스크톱 브라우저
 - 모바일 브라우저
 - 모바일 하이브리드 앱
 - 모바일 네이티브 앱
 
-#### 매개변수
+#### 매개변수 {#parameters-1}
 -   **`tag`:**
     -   **필수:** 예
     -   **타입:** string
@@ -85,13 +85,13 @@ await browser.saveScreen(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [저장 옵션](./method-options#save-options) 참조
 
-#### 출력:
+#### 출력: {#output-1}
 
 [테스트 출력](./test-output#savescreenelementfullpagescreen) 페이지를 참조하세요.
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### 사용법
+#### 사용법 {#usage-2}
 
 전체 화면의 이미지를 저장합니다.
 
@@ -106,12 +106,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### 지원
+#### 지원 {#support-2}
 
 - 데스크톱 브라우저
 - 모바일 브라우저
 
-#### 매개변수
+#### 매개변수 {#parameters-2}
 -   **`tag`:**
     -   **필수:** 예
     -   **타입:** string
@@ -119,15 +119,15 @@ await browser.saveFullPageScreen(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [저장 옵션](./method-options#save-options) 참조
 
-#### 출력:
+#### 출력: {#output-2}
 
 [테스트 출력](./test-output#savescreenelementfullpagescreen) 페이지를 참조하세요.
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 탭 가능한 선과 점이 표시된 전체 화면의 이미지를 저장합니다.
 
-#### 사용법
+#### 사용법 {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -140,11 +140,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### 지원
+#### 지원 {#support-3}
 
 - 데스크톱 브라우저
 
-#### 매개변수
+#### 매개변수 {#parameters-3}
 -   **`tag`:**
     -   **필수:** 예
     -   **타입:** string
@@ -152,11 +152,11 @@ await browser.saveTabbablePage(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [저장 옵션](./method-options#save-options) 참조
 
-#### 출력:
+#### 출력: {#output-3}
 
 [테스트 출력](./test-output#savescreenelementfullpagescreen) 페이지를 참조하세요.
 
-## 확인 메서드
+## 확인 메서드 {#check-methods}
 
 :::info 팁
 `check`-메서드를 처음 사용할 때 아래와 같은 경고가 로그에 표시됩니다. 기준 이미지를 생성하려는 경우 `save`- 및 `check`-메서드를 함께 사용할 필요가 없다는 의미입니다.
@@ -173,11 +173,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 요소의 이미지를 기준 이미지와 비교합니다.
 
-#### 사용법
+#### 사용법 {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -192,14 +192,14 @@ await browser.checkElement(
 );
 ```
 
-#### 지원
+#### 지원 {#support-4}
 
 - 데스크톱 브라우저
 - 모바일 브라우저
 - 모바일 하이브리드 앱
 - 모바일 네이티브 앱
 
-#### 매개변수
+#### 매개변수 {#parameters-4}
 -   **`element`:**
     -   **필수:** 예
     -   **타입:** WebdriverIO Element
@@ -210,15 +210,15 @@ await browser.checkElement(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [비교/확인 옵션](./method-options#compare-check-options) 참조
 
-#### 출력:
+#### 출력: {#output-4}
 
 [테스트 출력](./test-output#checkscreenelementfullpagescreen) 페이지를 참조하세요.
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 뷰포트의 이미지를 기준 이미지와 비교합니다.
 
-#### 사용법
+#### 사용법 {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -231,14 +231,14 @@ await browser.checkScreen(
 );
 ```
 
-#### 지원
+#### 지원 {#support-5}
 
 - 데스크톱 브라우저
 - 모바일 브라우저
 - 모바일 하이브리드 앱
 - 모바일 네이티브 앱
 
-#### 매개변수
+#### 매개변수 {#parameters-5}
 -   **`tag`:**
     -   **필수:** 예
     -   **타입:** string
@@ -246,15 +246,15 @@ await browser.checkScreen(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [비교/확인 옵션](./method-options#compare-check-options) 참조
 
-#### 출력:
+#### 출력: {#output-5}
 
 [테스트 출력](./test-output#checkscreenelementfullpagescreen) 페이지를 참조하세요.
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 전체 화면의 이미지를 기준 이미지와 비교합니다.
 
-#### 사용법
+#### 사용법 {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -267,12 +267,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### 지원
+#### 지원 {#support-6}
 
 - 데스크톱 브라우저
 - 모바일 브라우저
 
-#### 매개변수
+#### 매개변수 {#parameters-6}
 -   **`tag`:**
     -   **필수:** 예
     -   **타입:** string
@@ -280,15 +280,15 @@ await browser.checkFullPageScreen(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [비교/확인 옵션](./method-options#compare-check-options) 참조
 
-#### 출력:
+#### 출력: {#output-6}
 
 [테스트 출력](./test-output#checkscreenelementfullpagescreen) 페이지를 참조하세요.
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 탭 가능한 선과 점이 표시된 전체 화면 이미지를 기준 이미지와 비교합니다.
 
-#### 사용법
+#### 사용법 {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -301,11 +301,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### 지원
+#### 지원 {#support-7}
 
 - 데스크톱 브라우저
 
-#### 매개변수
+#### 매개변수 {#parameters-7}
 -   **`tag`:**
     -   **필수:** 예
     -   **타입:** string
@@ -313,6 +313,6 @@ await browser.checkTabbablePage(
     -   **필수:** 아니오
     -   **타입:** 옵션 객체, [비교/확인 옵션](./method-options#compare-check-options) 참조
 
-#### 출력:
+#### 출력: {#output-7}
 
 [테스트 출력](./test-output#checkscreenelementfullpagescreen) 페이지를 참조하세요.

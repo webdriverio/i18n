@@ -9,11 +9,11 @@ Veuillez consulter notre [page OpenCollective](https://opencollective.com/webdri
 
 Merci à tous ceux qui feront ou ont fait un don d'argent au collectif et qui ont donc soutenu le projet et tous ceux qui y ont contribué. Cela signifie vraiment beaucoup ❤️
 
-## Politiques de dépenses
+## Politiques de dépenses {#expense-policies}
 
 Nous voulons être transparents dans la façon dont nous acceptons les dépenses pour le collectif. Tout le monde devrait être éligible pour participer et envoyer des notes de frais pour le développement de certaines fonctionnalités. Nous voulons aussi redonner à la communauté en permettant de facturer des dépenses liées aux événements. Les types de dépenses suivants peuvent être éligibles à un remboursement par le collectif:
 
-### Dépenses liées aux événements
+### Dépenses liées aux événements {#event-expenses}
 
 Si vous organisez un événement avec un orateur qui parle de l'utilisation de WebdriverIO et de ses fonctionnalités, vous pouvez dépenser jusqu'à __100$__. Les exigences de remboursement pour les dépenses d'événements comprennent:
 
@@ -22,7 +22,7 @@ Si vous organisez un événement avec un orateur qui parle de l'utilisation de W
 - Vous devez utiliser les fonds pour des dépenses d'événement qualifiées telles que la nourriture, les boissons, la location de salle ou d'équipement.
 - Vous devez soumettre des reçus avec votre demande de remboursement.
 
-### Dépenses de développement
+### Dépenses de développement {#development-expenses}
 
 Si vous avez effectué des travaux de développement sur l'un des dépôts de l'organisation GitHub WebdriverIO, vous pouvez être remboursé jusqu'à __1000$__ si les conditions suivantes sont remplies:
 
@@ -34,7 +34,7 @@ Si vous avez effectué des travaux de développement sur l'un des dépôts de l'
 - Vous devez revendiquer un problème [`Expensable 💸`](https://github.com/webdriverio/webdriverio/labels/Expensable%20%F0%9F%92%B8) en commentant le fil de discussion pour vous assurer que personne d'autre ne travaille sur le même problème.
 - Toute personne contribuant à WebdriverIO est éligible pour facturer son travail si les fonctionnalités implémentées ou les corrections de bugs ne sont pas des objectifs d'un travail commercial.
 
-### Frais de déplacement
+### Frais de déplacement {#travel-expenses}
 
 Si vous êtes membre de l'[équipe du Comité Technique de Direction](https://github.com/webdriverio/webdriverio/blob/main/AUTHORS.md#tsc-technical-steering-committee), vous êtes éligible pour facturer les vols et l'hébergement à l'hôtel pour vous rendre à des conférences ou des meetups dans le cadre d'une présentation sur WebdriverIO, non payée par l'événement lui-même ou par une entreprise. Vous pouvez dépenser jusqu'à 500$. Les exigences de remboursement pour les frais de déplacement comprennent:
 

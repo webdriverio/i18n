@@ -6,11 +6,11 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 根据[设置类型](/docs/setuptypes)（例如使用原始协议绑定、将 WebdriverIO 作为独立包使用或使用 WDIO 测试运行器）的不同，可用于控制环境的选项集也不同。
 
-## WebDriver 选项
+## WebDriver 选项 {#webdriver-options}
 
 使用 [`webdriver`](https://www.npmjs.com/package/webdriver) 协议包时，定义了以下选项：
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 如果你在移动设备上运行 Web 或原生测试，`capabilities` 与 WebDriver 协议有所不同。更多详情请参阅 [Appium 文档](https://appium.io/docs/en/latest/guides/caps/)。
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ description: "查阅 WebDriver、独立模式 WebdriverIO 和 WDIO 测试运行�
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ WebDriver Bidi 命令从浏览器接收响应的超时时间（毫秒）。如�
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ WebDriver Bidi 命令从浏览器接收响应的超时时间（毫秒）。如�
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ WebDriver Bidi 命令从浏览器接收响应的超时时间（毫秒）。如�
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 以下选项（包括上面列出的选项）可以在独立模式下与 WebdriverIO 一起使用：
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __注意：__ 仅当你提供了与 Sauce Labs 账户关联的 `user` 和 `key` 
 </Option>
 *（仅适用于虚拟机和/或模拟器，`us-east-4` 和 `asia-south-2` 除外，它们仅托管真实设备）*
 
-## 测试运行器选项
+## 测试运行器选项 {#testrunner-options}
 
 以下选项（包括上面列出的选项）仅在使用 WDIO 测试运行器运行 WebdriverIO 时定义：
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ __注意：__ 仅当你提供了与 Sauce Labs 账户关联的 `user` 和 `key` 
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ __注意：__ 仅当你提供了与 Sauce Labs 账户关联的 `user` 和 `key` 
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ __注意：__ 仅当你提供了与 Sauce Labs 账户关联的 `user` 和 `key` 
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ __注意：__ 仅当你提供了与 Sauce Labs 账户关联的 `user` 和 `key` 
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ __注意：__ 当测试在某些外部供应商（例如 Sauce Labs 的机器）
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ __注意：__ 当测试在某些外部供应商（例如 Sauce Labs 的机器）
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ spec 文件重试之间的延迟（秒）
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ spec 文件重试之间的延迟（秒）
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ spec 文件重试之间的延迟（秒）
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ spec 文件重试之间的延迟（秒）
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ spec 文件重试之间的延迟（秒）
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ snapshots: [
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ snapshots: [
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ snapshots: [
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ reporters: [
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ reporters: [
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ reporters: [
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ reporters: [
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ reporters: [
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ reporters: [
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ reporters: [
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ WDIO 使用 `tsx` 编译 TypeScript 文件。你的 TSConfig 会从当前工作�
 
 </Option>
 
-## 钩子
+## 钩子 {#hooks}
 
 WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的钩子。这允许执行自定义操作（例如在测试失败时截图）。
 
@@ -775,7 +775,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 
 **没有测试报告的错误：** 在 Jasmine 和 Cucumber 中，如果在没有测试或步骤运行时、工作进程结束之前有 promise 被拒绝（例如在最后一个 `afterEach` 钩子或 `after` 钩子中有未 `await` 的命令），运行将会失败，工作进程会将其记录为 `Unhandled promise rejection that no test reports`。工作进程会继续运行，因此报告器仍会写入其报告。如果某个钩子等待该 promise，工作进程会在其最后一次活动的 60 秒后结束，同样会生成报告。在测试开始后、没有测试或步骤运行时抛出的错误（例如在定时器中）会立即结束工作进程，并生成报告。当工作进程以这种方式结束时，尚未运行的钩子（例如 `after` 或 `afterSession`）将不会运行。在测试开始之前（在 `beforeSession` 和 `before` 钩子中，或在会话启动期间），抛出的错误会立即结束工作进程且不生成报告，因为尚未运行任何测试；而被拒绝的 promise 则遵循上述规则。在 Mocha 测试运行期间，Mocha 会自行处理这些错误：它会忽略未处理的拒绝，而在运行之后抛出的错误会结束工作进程。浏览器运行器（`runner: 'browser'`）不使用这些规则。
 
-### onPrepare
+### onPrepare {#onprepare}
 
 在所有工作进程启动之前执行一次。
 
@@ -784,7 +784,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `config` (`object`)：WebdriverIO 配置对象
 - `param` (`object[]`)：能力详情列表
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 在工作进程生成之前执行，可用于为该工作进程初始化特定服务，以及以异步方式修改运行时环境。
 
@@ -796,7 +796,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `args` (`object`)：工作进程初始化后将与主配置合并的对象
 - `execArgv` (`string[]`)：传递给工作进程的字符串参数列表
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 在工作进程退出后立即执行。
 
@@ -808,7 +808,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `retries` (`number`)：按照[_"按 spec 文件添加重试"_](./Retry.md#add-retries-on-a-per-specfile-basis)中定义所使用的 spec 级重试次数
 - `signal` (`string`)：终止工作进程的信号，例如 `SIGSEGV`；如果工作进程自行退出，则为 `null`
 
-### beforeSession
+### beforeSession {#beforesession}
 
 在初始化 webdriver 会话和测试框架之前执行。它允许你根据能力或 spec 来操作配置。
 
@@ -818,7 +818,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `caps` (`object`)：包含将在工作进程中生成的会话的能力
 - `specs` (`string[]`)：将在工作进程中运行的 spec
 
-### before
+### before {#before}
 
 在测试执行开始之前执行。此时你可以访问所有全局变量，例如 `browser`。这是定义自定义命令的理想位置。
 
@@ -828,7 +828,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `specs` (`string[]`)：将在工作进程中运行的 spec
 - `browser` (`object`)：已创建的浏览器/设备会话实例
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 在测试套件开始之前执行的钩子（仅适用于 Mocha/Jasmine）
 
@@ -836,7 +836,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 
 - `suite` (`object`)：套件详情
 
-### beforeHook
+### beforeHook {#beforehook}
 
 在套件中的某个钩子开始*之前*执行的钩子（例如在 Mocha 中调用 beforeEach 之前运行）
 
@@ -845,7 +845,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `test` (`object`)：测试详情
 - `context` (`object`)：测试上下文（在 Cucumber 中表示 World 对象）
 
-### afterHook
+### afterHook {#afterhook}
 
 在套件中的某个钩子结束*之后*执行的钩子（例如在 Mocha 中调用 afterEach 之后运行）
 
@@ -855,7 +855,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `context` (`object`)：测试上下文（在 Cucumber 中表示 World 对象）
 - `result` (`object`)：钩子结果（包含 `error`、`result`、`duration`、`passed`、`retries` 属性）
 
-### beforeTest
+### beforeTest {#beforetest}
 
 在测试之前执行的函数（仅适用于 Mocha、Jasmine 和 Vitest）。
 
@@ -866,7 +866,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 
 在 Mocha 和 Jasmine 中，在此钩子中抛出 [`SevereServiceError`](./CustomServices.md#service-error-handling) 会使测试失败：测试主体不会运行，但 `afterTest` 仍会带着该错误被调用。
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 在 WebdriverIO 命令执行之前运行。对于元素命令，它在 WebdriverIO 等待元素之前运行（参见[自动等待](./AutoWait.md)）。
 
@@ -875,7 +875,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `commandName` (`string`)：命令名称
 - `args` (`*`)：命令将接收的参数
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 在 WebdriverIO 命令执行之后运行。对于元素命令，它在等待元素之后运行。当 WebdriverIO 重试元素命令时（例如遇到过期元素后），该钩子会获得最后一次尝试的结果或错误。
 
@@ -886,7 +886,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `result` (`*`)：命令的结果
 - `error` (`Error`)：错误对象（如果有）
 
-### afterTest
+### afterTest {#aftertest}
 
 在测试（在 Mocha、Jasmine 和 Vitest 中）结束之后执行的函数。它也会在测试超时之后运行。在 Mocha 中，下一个测试会在此钩子结束后开始（Mocha 最多会再等待一个测试超时时长，参见[超时](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)）。
 
@@ -903,7 +903,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 
 在 Mocha 和 Jasmine 中，在此钩子中抛出 [`SevereServiceError`](./CustomServices.md#service-error-handling) 会使已通过的测试失败，例如当浏览器在测试期间记录了错误时。已经失败的测试会保留其自身的错误，被跳过的测试仍保持跳过状态。所有 `afterTest` 钩子都会在测试被标记为失败之前调用，因此它们收到的 `result.passed` 仍为 `true`。
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 在测试套件结束之后执行的钩子（仅适用于 Mocha/Jasmine）
 
@@ -911,7 +911,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 
 - `suite` (`object`)：套件详情
 
-### after
+### after {#after}
 
 在所有测试完成后执行。你仍然可以访问测试中的所有全局变量。
 
@@ -921,7 +921,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `caps` (`object`)：包含将在工作进程中生成的会话的能力
 - `specs` (`string[]`)：将在工作进程中运行的 spec
 
-### afterSession
+### afterSession {#aftersession}
 
 在终止 webdriver 会话之后立即执行。
 
@@ -931,7 +931,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `caps` (`object`)：包含将在工作进程中生成的会话的能力
 - `specs` (`string[]`)：将在工作进程中运行的 spec
 
-### onComplete
+### onComplete {#oncomplete}
 
 在所有工作进程关闭且进程即将退出之后执行。在 onComplete 钩子中抛出的错误将导致测试运行失败。
 
@@ -942,7 +942,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `caps` (`object`)：包含将在工作进程中生成的会话的能力
 - `result` (`object`)：包含测试结果的结果对象
 
-### onReload
+### onReload {#onreload}
 
 在发生刷新时执行。
 
@@ -951,7 +951,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `oldSessionId` (`string`)：旧会话的会话 ID
 - `newSessionId` (`string`)：新会话的会话 ID
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 在 Cucumber Feature 之前运行。
 
@@ -960,7 +960,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `uri` (`string`)：feature 文件的路径
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17))：Cucumber feature 对象
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 在 Cucumber Feature 之后运行。
 
@@ -969,7 +969,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `uri` (`string`)：feature 文件的路径
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17))：Cucumber feature 对象
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 在 Cucumber Scenario 之前运行。
 
@@ -978,7 +978,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15))：包含 pickle 和测试步骤信息的 world 对象
 - `context` (`object`)：Cucumber World 对象
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 在 Cucumber Scenario 之后运行。
 
@@ -991,7 +991,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `result.duration` (`number`)：场景持续时间（毫秒）
 - `context` (`object`)：Cucumber World 对象
 
-### beforeStep
+### beforeStep {#beforestep}
 
 在 Cucumber Step 之前运行。
 
@@ -1001,7 +1001,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175))：Cucumber 场景对象
 - `context` (`object`)：Cucumber World 对象
 
-### afterStep
+### afterStep {#afterstep}
 
 在 Cucumber Step 之后运行。
 
@@ -1015,7 +1015,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `result.duration` (`number`)：场景持续时间（毫秒）
 - `context` (`object`)：Cucumber World 对象
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 在 WebdriverIO 断言发生之前执行的钩子。
 
@@ -1026,7 +1026,7 @@ WDIO 测试运行器允许你设置在测试生命周期的特定时间触发的
 - `params.expectedValue`：传入匹配器的值
 - `params.options`：断言选项
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 在 WebdriverIO 断言发生之后执行的钩子。
 

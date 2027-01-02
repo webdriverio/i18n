@@ -5,7 +5,7 @@ title: एलिमेंट ऑब्जेक्ट
 
 एलिमेंट ऑब्जेक्ट एक ऐसा ऑब्जेक्ट है जो रिमोट यूजर एजेंट पर एक एलिमेंट का प्रतिनिधित्व करता है, जैसे कि ब्राउज़र के अंदर एक सेशन चलाते समय [DOM Node](https://developer.mozilla.org/en-US/docs/Web/API/Element) या मोबाइल के लिए [a mobile element](https://developer.apple.com/documentation/swift/sequence/element)। इसे विभिन्न एलिमेंट क्वेरी कमांड्स का उपयोग करके प्राप्त किया जा सकता है, जैसे [`$`](/docs/api/element/$), [`custom$`](/docs/api/element/custom$), [`react$`](/docs/api/element/react$) या [`shadow$`](/docs/api/element/shadow$)।
 
-## प्रॉपर्टीज
+## प्रॉपर्टीज {#properties}
 
 एक एलिमेंट ऑब्जेक्ट में निम्नलिखित प्रॉपर्टीज होती हैं:
 
@@ -17,7 +17,7 @@ title: एलिमेंट ऑब्जेक्ट
 | `parent` | `Object` | या तो [Browser Object](/docs/api/browser) जब एलिमेंट को उससे फेच किया गया हो (जैसे `const elem = browser.$('selector')`) या [Element Object](/docs/api/element) अगर इसे एलिमेंट स्कोप से फेच किया गया हो (जैसे `elem.$('selector')`) |
 | `options` | `Object` | WebdriverIO [options](/docs/configuration) जो इस पर निर्भर करता है कि ब्राउज़र ऑब्जेक्ट कैसे बनाया गया था। अधिक जानकारी के लिए [setup types](/docs/setuptypes) देखें। |
 
-## मेथड्स
+## मेथड्स {#methods}
 एक एलिमेंट ऑब्जेक्ट प्रोटोकॉल सेक्शन के सभी मेथड्स प्रदान करता है, जैसे [WebDriver](/docs/api/webdriver) प्रोटोकॉल और एलिमेंट सेक्शन में सूचीबद्ध कमांड्स। उपलब्ध प्रोटोकॉल कमांड्स सेशन के प्रकार पर निर्भर करते हैं। यदि आप एक ऑटोमेटेड ब्राउज़र सेशन चलाते हैं, तो Appium के किसी भी [commands](/docs/api/appium) उपलब्ध नहीं होंगे और इसके विपरीत।
 
 इसके अलावा निम्नलिखित कमांड्स उपलब्ध हैं:
@@ -27,9 +27,9 @@ title: एलिमेंट ऑब्जेक्ट
 | `addCommand` | - `commandName` (प्रकार: `String`)<br />- `fn` (प्रकार: `Function`) | कस्टम कमांड्स को परिभाषित करने की अनुमति देता है जिन्हें कंपोजिशन उद्देश्यों के लिए ब्राउज़र ऑब्जेक्ट से कॉल किया जा सकता है। [Custom Command](/docs/customcommands) गाइड में अधिक पढ़ें। |
 | `overwriteCommand` | - `commandName` (प्रकार: `String`)<br />- `fn` (प्रकार: `Function`) | किसी भी ब्राउज़र कमांड को कस्टम फंक्शनलिटी के साथ ओवरराइट करने की अनुमति देता है। सावधानी से उपयोग करें क्योंकि यह फ्रेमवर्क उपयोगकर्ताओं को भ्रमित कर सकता है। [Custom Command](/docs/customcommands#overwriting-native-commands) गाइड में अधिक पढ़ें। |
 
-## टिप्पणियाँ
+## टिप्पणियाँ {#remarks}
 
-### एलिमेंट चेन
+### एलिमेंट चेन {#element-chain}
 
 एलिमेंट्स के साथ काम करते समय WebdriverIO उन्हें क्वेरी करने और जटिल नेस्टेड एलिमेंट लुकअप्स को कंपोज़ करने के लिए विशेष सिंटैक्स प्रदान करता है। चूंकि एलिमेंट ऑब्जेक्ट आपको सामान्य क्वेरी मेथड्स का उपयोग करके उनके ट्री ब्रांच के भीतर एलिमेंट्स को खोजने की अनुमति देता है, उपयोगकर्ता नेस्टेड एलिमेंट्स को इस प्रकार फेच कर सकते हैं:
 
@@ -84,6 +84,6 @@ console.log(divs.map((div) => div.selector)) // ❌ returns "Promise<string>[]"
 console.log(await divs.map((div) => div.selector)) // ✅ returns "string[]"
 ```
 
-### कस्टम कमांड्स
+### कस्टम कमांड्स {#custom-commands}
 
 आप ब्राउज़र स्कोप पर कस्टम कमांड्स सेट कर सकते हैं ताकि उन वर्कफ़्लोज़ को एब्स्ट्रैक्ट किया जा सके जो आमतौर पर उपयोग किए जाते हैं। अधिक जानकारी के लिए हमारे [Custom Commands](/docs/customcommands#adding-custom-commands) गाइड को देखें।

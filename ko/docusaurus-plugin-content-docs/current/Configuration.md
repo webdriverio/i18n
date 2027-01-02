@@ -6,11 +6,11 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 [설정 유형](/docs/setuptypes)(예: 원시 프로토콜 바인딩 사용, 독립 실행형 패키지로서의 WebdriverIO 또는 WDIO 테스트러너)에 따라 환경을 제어하는 데 사용할 수 있는 옵션 세트가 다릅니다.
 
-## WebDriver 옵션
+## WebDriver 옵션 {#webdriver-options}
 
 [`webdriver`](https://www.npmjs.com/package/webdriver) 프로토콜 패키지를 사용할 때 다음 옵션이 정의됩니다:
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ description: "WebDriver, 독립 실행형 WebdriverIO 및 WDIO 테스트러너�
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ WebDriver 기반 capabilities 외에도 원격 브라우저나 디바이스를 �
 
 모바일 디바이스에서 웹 또는 네이티브 테스트를 실행하는 경우 `capabilities`는 WebDriver 프로토콜과 다릅니다. 자세한 내용은 [Appium 문서](https://appium.io/docs/en/latest/guides/caps/)를 참조하세요.
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ WebDriver 기반 capabilities 외에도 원격 브라우저나 디바이스를 �
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ WebDriver 기반 capabilities 외에도 원격 브라우저나 디바이스를 �
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ WebDriver 기반 capabilities 외에도 원격 브라우저나 디바이스를 �
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ WebDriver 서버에 대한 요청 재시도의 최대 횟수입니다. 네트워
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ WebDriver Bidi 명령이 브라우저로부터 응답을 받기까지의 타임�
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ WebDriver Bidi 명령이 브라우저로부터 응답을 받기까지의 타임�
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ WebDriver Bidi 명령이 브라우저로부터 응답을 받기까지의 타임�
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ WebDriver 요청이 이루어지기 전에 [HTTP 요청 옵션](https://github.c
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ WebDriver 응답이 도착한 후 HTTP 응답 객체를 가로채는 함수입�
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ SSL 인증서가 유효해야 하는지 여부입니다.
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ SSL 인증서가 유효해야 하는지 여부입니다.
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ SSL 인증서가 유효해야 하는지 여부입니다.
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ SSL 인증서가 유효해야 하는지 여부입니다.
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 다음 옵션(위에 나열된 옵션 포함)은 독립 실행형 WebdriverIO에서 사용할 수 있습니다:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ _테스트_의 타임아웃을 늘리려면 프레임워크 문서를 참조하�
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ _테스트_의 타임아웃을 늘리려면 프레임워크 문서를 참조하�
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ _테스트_의 타임아웃을 늘리려면 프레임워크 문서를 참조하�
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ _테스트_의 타임아웃을 늘리려면 프레임워크 문서를 참조하�
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __참고:__ 이 옵션은 Sauce Labs 계정에 연결된 `user` 및 `key` 옵션
 </Option>
 *(vm 및/또는 em/시뮬레이터에만 해당되며, 실제 디바이스만 호스팅하는 `us-east-4`와 `asia-south-2`는 제외)*
 
-## 테스트러너 옵션
+## 테스트러너 옵션 {#testrunner-options}
 
 다음 옵션(위에 나열된 옵션 포함)은 WDIO 테스트러너로 WebdriverIO를 실행할 때만 정의됩니다:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ __참고:__ 이 옵션은 Sauce Labs 계정에 연결된 `user` 및 `key` 옵션
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ __참고:__ 이 옵션은 Sauce Labs 계정에 연결된 `user` 및 `key` 옵션
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ __참고:__ 이 옵션은 Sauce Labs 계정에 연결된 `user` 및 `key` 옵션
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ __참고:__ 이 옵션은 Sauce Labs 계정에 연결된 `user` 및 `key` 옵션
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ __참고:__ Sauce Labs의 머신과 같은 외부 벤더에서 테스트를 수�
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ capability당 병렬로 실행되는 전체 워커의 최대 수입니다.
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ WebdriverIO가 각 테스트가 끝날 때 모든 소프트 어설션을 자동�
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ WebdriverIO가 각 테스트가 끝날 때 모든 소프트 어설션을 자동�
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ WDIO 테스트러너가 사용할 테스트 프레임워크를 정의합니다.
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ WDIO 테스트러너가 사용할 테스트 프레임워크를 정의합니다.
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ WDIO 테스트러너가 사용할 테스트 프레임워크를 정의합니다.
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ reporters: [
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ reporters: [
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ reporters: [
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ reporters: [
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ reporters: [
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ CPU 프로파일(`.cpuprofile`)과 힙 프로파일(`.heapprofile`)이 저장될
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ CPU 프로파일(`.cpuprofile`)과 힙 프로파일(`.heapprofile`)이 저장될
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ WDIO는 `tsx`를 사용하여 TypeScript 파일을 컴파일합니다. TSConfig�
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ Linux에서 `DISPLAY`와 `WAYLAND_DISPLAY`가 모두 설정되지 않은 경우 
 
 </Option>
 
-## 훅
+## 훅 {#hooks}
 
 WDIO 테스트러너에서는 테스트 라이프사이클의 특정 시점에 트리거되는 훅을 설정할 수 있습니다. 이를 통해 사용자 정의 작업(예: 테스트가 실패하면 스크린샷 찍기)을 수행할 수 있습니다.
 
@@ -775,7 +775,7 @@ WDIO 테스트러너에서는 테스트 라이프사이클의 특정 시점에 �
 
 **어떤 테스트도 보고하지 않는 오류:** Jasmine과 Cucumber에서, 워커가 종료되기 전 어떤 테스트나 스텝도 실행되지 않을 때 거부되는 프로미스(예: 마지막 `afterEach` 훅이나 `after` 훅에서 `await` 없이 사용된 명령)는 실행을 실패시키며, 워커는 이를 `Unhandled promise rejection that no test reports`로 로깅합니다. 워커는 계속 진행되므로 리포터는 여전히 보고서를 작성합니다. 훅이 해당 프로미스를 기다리는 경우, 워커는 마지막 활동 후 60초 뒤에 종료되며 이때도 보고서가 작성됩니다. 테스트가 시작된 후 어떤 테스트나 스텝도 실행되지 않을 때(예: 타이머에서) 발생한 오류는 즉시 워커를 종료하며, 보고서는 작성됩니다. 워커가 이런 방식으로 종료되면 아직 실행되지 않은 훅(예: `after` 또는 `afterSession`)은 실행되지 않습니다. 테스트가 시작되기 전(`beforeSession` 및 `before` 훅에서, 또는 세션이 시작되는 동안)에는 아직 테스트가 실행되지 않았으므로 발생한 오류가 보고서 없이 즉시 워커를 종료하며, 거부되는 프로미스는 위의 규칙을 따릅니다. Mocha 테스트가 실행되는 동안에는 Mocha가 이러한 오류를 자체적으로 처리합니다. 처리되지 않은 거부는 무시하고, 실행 후 발생한 오류는 워커를 종료합니다. 브라우저 러너(`runner: 'browser'`)는 이러한 규칙을 사용하지 않습니다.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 모든 워커가 시작되기 전에 한 번 실행됩니다.
 
@@ -784,7 +784,7 @@ WDIO 테스트러너에서는 테스트 라이프사이클의 특정 시점에 �
 - `config` (`object`): WebdriverIO 구성 객체
 - `param` (`object[]`): capabilities 세부 정보 목록
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 워커 프로세스가 생성되기 전에 실행되며, 해당 워커에 대한 특정 서비스를 초기화하거나 비동기 방식으로 런타임 환경을 수정하는 데 사용할 수 있습니다.
 
@@ -796,7 +796,7 @@ WDIO 테스트러너에서는 테스트 라이프사이클의 특정 시점에 �
 - `args` (`object`): 워커가 초기화되면 메인 구성과 병합될 객체
 - `execArgv` (`string[]`): 워커 프로세스에 전달되는 문자열 인수 목록
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 워커 프로세스가 종료된 직후에 실행됩니다.
 
@@ -808,7 +808,7 @@ WDIO 테스트러너에서는 테스트 라이프사이클의 특정 시점에 �
 - `retries` (`number`): [_"스펙 파일 단위로 재시도 추가"_](./Retry.md#add-retries-on-a-per-specfile-basis)에 정의된 대로 사용된 스펙 수준 재시도 횟수
 - `signal` (`string`): 워커를 종료시킨 시그널(예: `SIGSEGV`), 또는 스스로 종료된 경우 `null`
 
-### beforeSession
+### beforeSession {#beforesession}
 
 webdriver 세션과 테스트 프레임워크를 초기화하기 직전에 실행됩니다. capability나 스펙에 따라 구성을 조작할 수 있습니다.
 
@@ -818,7 +818,7 @@ webdriver 세션과 테스트 프레임워크를 초기화하기 직전에 실�
 - `caps` (`object`): 워커에서 생성될 세션의 capabilities를 포함
 - `specs` (`string[]`): 워커 프로세스에서 실행될 스펙
 
-### before
+### before {#before}
 
 테스트 실행이 시작되기 전에 실행됩니다. 이 시점에서 `browser`와 같은 모든 전역 변수에 접근할 수 있습니다. 사용자 정의 명령을 정의하기에 완벽한 장소입니다.
 
@@ -828,7 +828,7 @@ webdriver 세션과 테스트 프레임워크를 초기화하기 직전에 실�
 - `specs` (`string[]`): 워커 프로세스에서 실행될 스펙
 - `browser` (`object`): 생성된 브라우저/디바이스 세션의 인스턴스
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 스위트가 시작되기 전에 실행되는 훅입니다(Mocha/Jasmine 전용).
 
@@ -836,7 +836,7 @@ webdriver 세션과 테스트 프레임워크를 초기화하기 직전에 실�
 
 - `suite` (`object`): 스위트 세부 정보
 
-### beforeHook
+### beforeHook {#beforehook}
 
 스위트 내의 훅이 시작되기 *전에* 실행되는 훅입니다(예: Mocha에서 beforeEach를 호출하기 전에 실행).
 
@@ -845,7 +845,7 @@ webdriver 세션과 테스트 프레임워크를 초기화하기 직전에 실�
 - `test` (`object`): 테스트 세부 정보
 - `context` (`object`): 테스트 컨텍스트 (Cucumber에서는 World 객체를 나타냄)
 
-### afterHook
+### afterHook {#afterhook}
 
 스위트 내의 훅이 끝난 *후에* 실행되는 훅입니다(예: Mocha에서 afterEach를 호출한 후에 실행).
 
@@ -855,7 +855,7 @@ webdriver 세션과 테스트 프레임워크를 초기화하기 직전에 실�
 - `context` (`object`): 테스트 컨텍스트 (Cucumber에서는 World 객체를 나타냄)
 - `result` (`object`): 훅 결과 (`error`, `result`, `duration`, `passed`, `retries` 속성 포함)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 테스트 전에 실행되는 함수입니다(Mocha, Jasmine 및 Vitest 전용).
 
@@ -866,7 +866,7 @@ webdriver 세션과 테스트 프레임워크를 초기화하기 직전에 실�
 
 Mocha와 Jasmine에서 이 훅에서 [`SevereServiceError`](./CustomServices.md#service-error-handling)를 발생시키면 테스트가 실패합니다. 테스트 본문은 실행되지 않지만 `afterTest`는 여전히 해당 오류와 함께 호출됩니다.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 WebdriverIO 명령이 실행되기 전에 실행됩니다. 요소 명령의 경우 WebdriverIO가 요소를 기다리기 전에 실행됩니다([자동 대기](./AutoWait.md) 참조).
 
@@ -875,7 +875,7 @@ WebdriverIO 명령이 실행되기 전에 실행됩니다. 요소 명령의 경�
 - `commandName` (`string`): 명령 이름
 - `args` (`*`): 명령이 받을 인수
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 WebdriverIO 명령이 실행된 후에 실행됩니다. 요소 명령의 경우 요소 대기 후에 실행됩니다. WebdriverIO가 요소 명령을 재시도하는 경우(예: stale 요소 이후), 훅은 마지막 시도의 결과 또는 오류를 받습니다.
 
@@ -886,7 +886,7 @@ WebdriverIO 명령이 실행된 후에 실행됩니다. 요소 명령의 경우 
 - `result` (`*`): 명령의 결과
 - `error` (`Error`): 오류가 있는 경우 오류 객체
 
-### afterTest
+### afterTest {#aftertest}
 
 테스트(Mocha, Jasmine 및 Vitest)가 끝난 후에 실행되는 함수입니다. 테스트가 타임아웃된 후에도 실행됩니다. Mocha에서는 이 훅이 끝난 후 다음 테스트가 시작됩니다(Mocha는 테스트의 타임아웃만큼 추가로 이 훅을 기다립니다. [타임아웃](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks) 참조).
 
@@ -903,7 +903,7 @@ WebdriverIO 명령이 실행된 후에 실행됩니다. 요소 명령의 경우 
 
 Mocha와 Jasmine에서 이 훅에서 [`SevereServiceError`](./CustomServices.md#service-error-handling)를 발생시키면 통과한 테스트가 실패합니다(예: 테스트 중 브라우저가 오류를 로깅한 경우). 이미 실패한 테스트는 자체 오류를 유지하며, 건너뛴 테스트는 건너뛴 상태로 유지됩니다. 모든 `afterTest` 훅은 테스트가 실패 처리되기 전에 호출되므로 여전히 `result.passed`를 `true`로 받습니다.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 스위트가 끝난 후에 실행되는 훅입니다(Mocha/Jasmine 전용).
 
@@ -911,7 +911,7 @@ Mocha와 Jasmine에서 이 훅에서 [`SevereServiceError`](./CustomServices.md#
 
 - `suite` (`object`): 스위트 세부 정보
 
-### after
+### after {#after}
 
 모든 테스트가 완료된 후에 실행됩니다. 여전히 테스트의 모든 전역 변수에 접근할 수 있습니다.
 
@@ -921,7 +921,7 @@ Mocha와 Jasmine에서 이 훅에서 [`SevereServiceError`](./CustomServices.md#
 - `caps` (`object`): 워커에서 생성될 세션의 capabilities를 포함
 - `specs` (`string[]`): 워커 프로세스에서 실행될 스펙
 
-### afterSession
+### afterSession {#aftersession}
 
 webdriver 세션을 종료한 직후에 실행됩니다.
 
@@ -931,7 +931,7 @@ webdriver 세션을 종료한 직후에 실행됩니다.
 - `caps` (`object`): 워커에서 생성될 세션의 capabilities를 포함
 - `specs` (`string[]`): 워커 프로세스에서 실행될 스펙
 
-### onComplete
+### onComplete {#oncomplete}
 
 모든 워커가 종료되고 프로세스가 종료되기 직전에 실행됩니다. onComplete 훅에서 발생한 오류는 테스트 실행 실패로 이어집니다.
 
@@ -942,7 +942,7 @@ webdriver 세션을 종료한 직후에 실행됩니다.
 - `caps` (`object`): 워커에서 생성될 세션의 capabilities를 포함
 - `result` (`object`): 테스트 결과를 포함하는 결과 객체
 
-### onReload
+### onReload {#onreload}
 
 새로고침이 발생할 때 실행됩니다.
 
@@ -951,7 +951,7 @@ webdriver 세션을 종료한 직후에 실행됩니다.
 - `oldSessionId` (`string`): 이전 세션의 세션 ID
 - `newSessionId` (`string`): 새 세션의 세션 ID
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 Cucumber 피처 전에 실행됩니다.
 
@@ -960,7 +960,7 @@ Cucumber 피처 전에 실행됩니다.
 - `uri` (`string`): 피처 파일 경로
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber 피처 객체
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 Cucumber 피처 후에 실행됩니다.
 
@@ -969,7 +969,7 @@ Cucumber 피처 후에 실행됩니다.
 - `uri` (`string`): 피처 파일 경로
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): Cucumber 피처 객체
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 Cucumber 시나리오 전에 실행됩니다.
 
@@ -978,7 +978,7 @@ Cucumber 시나리오 전에 실행됩니다.
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): pickle 및 테스트 스텝에 대한 정보를 포함하는 world 객체
 - `context` (`object`): Cucumber World 객체
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 Cucumber 시나리오 후에 실행됩니다.
 
@@ -991,7 +991,7 @@ Cucumber 시나리오 후에 실행됩니다.
 - `result.duration` (`number`): 시나리오 소요 시간(밀리초)
 - `context` (`object`): Cucumber World 객체
 
-### beforeStep
+### beforeStep {#beforestep}
 
 Cucumber 스텝 전에 실행됩니다.
 
@@ -1001,7 +1001,7 @@ Cucumber 스텝 전에 실행됩니다.
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): Cucumber 시나리오 객체
 - `context` (`object`): Cucumber World 객체
 
-### afterStep
+### afterStep {#afterstep}
 
 Cucumber 스텝 후에 실행됩니다.
 
@@ -1015,7 +1015,7 @@ Cucumber 스텝 후에 실행됩니다.
 - `result.duration` (`number`): 시나리오 소요 시간(밀리초)
 - `context` (`object`): Cucumber World 객체
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 WebdriverIO 어설션이 발생하기 전에 실행되는 훅입니다.
 
@@ -1026,7 +1026,7 @@ WebdriverIO 어설션이 발생하기 전에 실행되는 훅입니다.
 - `params.expectedValue`: 매처에 전달된 값
 - `params.options`: 어설션 옵션
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 WebdriverIO 어설션이 발생한 후에 실행되는 훅입니다.
 

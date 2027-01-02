@@ -6,7 +6,7 @@ description: "Thiết lập browser runner của WebdriverIO cho Vue.js, viết 
 
 [Vue.js](https://vuejs.org/) là một framework dễ tiếp cận, hiệu suất cao và linh hoạt để xây dựng giao diện người dùng web. Bạn có thể kiểm thử các component Vue.js trực tiếp trong một trình duyệt thực bằng WebdriverIO và [browser runner](/docs/runner#browser-runner) của nó.
 
-## Thiết lập
+## Thiết lập {#setup}
 
 Để thiết lập WebdriverIO trong dự án Vue.js của bạn, hãy làm theo [hướng dẫn](/docs/component-testing#set-up) trong tài liệu kiểm thử component của chúng tôi. Hãy đảm bảo chọn `vue` làm preset trong các tùy chọn runner của bạn, ví dụ:
 
@@ -39,7 +39,7 @@ Sau đó, bạn có thể bắt đầu chạy kiểm thử bằng lệnh:
 npx wdio run ./wdio.conf.js
 ```
 
-## Viết kiểm thử
+## Viết kiểm thử {#writing-tests}
 
 Giả sử bạn có component Vue.js sau:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Bạn có thể tìm thấy ví dụ đầy đủ về bộ kiểm thử component WebdriverIO cho Vue.js trong [kho ví dụ](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite) của chúng tôi.
 
-## Kiểm thử component bất đồng bộ trong Vue3
+## Kiểm thử component bất đồng bộ trong Vue3 {#testing-async-components-in-vue3}
 
 Nếu bạn đang sử dụng Vue v3 và kiểm thử các [component bất đồng bộ](https://vuejs.org/guide/built-ins/suspense.html#async-setup) như sau:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Kiểm thử component Vue trong Nuxt
+## Kiểm thử component Vue trong Nuxt {#testing-vue-components-in-nuxt}
 
 Nếu bạn đang sử dụng web framework [Nuxt](https://nuxt.com/), WebdriverIO sẽ tự động bật tính năng [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) và giúp việc kiểm thử các component Vue và các trang Nuxt trở nên dễ dàng. Tuy nhiên, bất kỳ [module Nuxt](https://nuxt.com/modules) nào mà bạn có thể định nghĩa trong cấu hình và yêu cầu ngữ cảnh của ứng dụng Nuxt đều không thể được hỗ trợ.
 
@@ -229,7 +229,7 @@ WebdriverIO cũng cung cấp một service để chạy kiểm thử e2e trên c
 
 :::
 
-### Mock các composable tích hợp sẵn
+### Mock các composable tích hợp sẵn {#mocking-built-in-composables}
 
 Trong trường hợp component của bạn sử dụng một composable gốc của Nuxt, ví dụ [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), WebdriverIO sẽ tự động mock các hàm này và cho phép bạn thay đổi hành vi của chúng hoặc assert với chúng, ví dụ:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### Xử lý composable của bên thứ ba
+### Xử lý composable của bên thứ ba {#handling-3rd-party-composables}
 
 Tất cả các [module bên thứ ba](https://nuxt.com/modules) có thể tăng cường sức mạnh cho dự án Nuxt của bạn đều không thể được mock tự động. Trong những trường hợp đó, bạn cần mock chúng thủ công, ví dụ: giả sử ứng dụng của bạn sử dụng plugin module [Supabase](https://nuxt.com/modules/supabase):
 

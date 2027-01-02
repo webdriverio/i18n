@@ -6,7 +6,7 @@ description: "اجراکنندهٔ مرورگر WebdriverIO را برای یک �
 
 [Preact](https://preactjs.com/) یک جایگزین سریع ۳ کیلوبایتی برای React با همان API مدرن است. شما می‌توانید کامپوننت‌های Preact را مستقیماً در یک مرورگر واقعی با استفاده از WebdriverIO و [اجراکنندهٔ مرورگر](/docs/runner#browser-runner) آن تست کنید.
 
-## راه‌اندازی
+## راه‌اندازی {#setup}
 
 برای راه‌اندازی WebdriverIO در پروژهٔ Preact خود، [دستورالعمل‌ها](/docs/component-testing#set-up) را در مستندات تست کامپوننت ما دنبال کنید. مطمئن شوید که `preact` را به‌عنوان پیش‌تنظیم (preset) در گزینه‌های اجراکنندهٔ خود انتخاب کرده‌اید، به‌عنوان مثال:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## نوشتن تست‌ها
+## نوشتن تست‌ها {#writing-tests}
 
 فرض کنید کامپوننت Preact زیر را دارید:
 

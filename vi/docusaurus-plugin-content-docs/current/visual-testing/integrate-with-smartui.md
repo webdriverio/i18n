@@ -5,7 +5,7 @@ title: SmartUI
 
 TestMu AI (Trước đây là LambdaTest) [SmartUI](https://www.testmuai.com/support/docs/smart-visual-testing/) cung cấp kiểm thử hồi quy trực quan được hỗ trợ bởi AI cho các bài kiểm thử WebdriverIO của bạn. Nó chụp ảnh màn hình, so sánh chúng với các đường cơ sở và làm nổi bật sự khác biệt trực quan bằng thuật toán so sánh thông minh.
 
-## Thiết lập
+## Thiết lập {#setup}
 
 **Tạo một dự án SmartUI**
 
@@ -50,7 +50,7 @@ exports.config = {
 }
 ```
 
-## Cách sử dụng
+## Cách sử dụng {#usage}
 
 Sử dụng `browser.execute('smartui.takeScreenshot')` để chụp ảnh màn hình:
 
@@ -82,7 +82,7 @@ npx wdio wdio.conf.js
 
 Xem kết quả trong [SmartUI Dashboard](https://smartui.lambdatest.com/).
 
-## Tùy chọn nâng cao
+## Tùy chọn nâng cao {#advanced-options}
 
 **Bỏ qua các phần tử**
 
@@ -108,7 +108,7 @@ await browser.execute('smartui.takeScreenshot', {
 });
 ```
 
-## Tài nguyên
+## Tài nguyên {#resources}
 
 | Tài nguyên                                                                                       | Mô tả                                    |
 |--------------------------------------------------------------------------------------------------|------------------------------------------|

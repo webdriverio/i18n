@@ -10,7 +10,7 @@ Ett element anses vara interagerbart när villkoren för [isClickable](https://w
 Även om WebdriverIO automatiskt väntar på att element ska bli interagerbara finns det sällsynta fall där du kan behöva vänta manuellt. För dessa sällsynta fall erbjuder vi kommandon som [`waitForDisplayed`](/docs/api/element/waitForDisplayed).
 
 
-## Implicita timeouts (rekommenderas inte)
+## Implicita timeouts (rekommenderas inte) {#implicit-timeouts-not-recommended}
 
 Vi rekommenderar inte att du använder detta, men WebDriver-protokollet erbjuder [implicita timeouts](https://w3c.github.io/webdriver/#timeouts) som gör det möjligt att ange hur länge drivrutinen ska vänta på att ett element ska dyka upp. Som standard är denna timeout satt till `0`, vilket gör att drivrutinen omedelbart returnerar ett `no such element`-fel om ett element inte kunde hittas på sidan. Att öka denna timeout med [`setTimeout`](/docs/api/browser/setTimeout) skulle få drivrutinen att vänta och öka chanserna att elementet till slut dyker upp.
 

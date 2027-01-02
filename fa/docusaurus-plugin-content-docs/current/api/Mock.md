@@ -17,13 +17,13 @@ description: شیء mock نمایانگر یک mock شبکه است و اطلا�
 
 می‌توانید درباره mock کردن درخواست‌ها و پاسخ‌ها در WebdriverIO در راهنمای [Mockها و Spyها](/docs/mocksandspies) بیشتر بخوانید.
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 در یک مرورگر [multi-remote](/docs/multiremote)، دستور [`browser.mock()`](/docs/api/browser/mock) به‌جای این شیء، یک `MultiRemoteMock` برمی‌گرداند. `instances` نام مرورگرها را فهرست می‌کند و `getInstance(name)` شیء `Mock` مربوط به آن مرورگر را برمی‌گرداند. `respond()`، `restore()` و سایر متدهای زیر روی همه نمونه‌ها اجرا می‌شوند. `calls` روی mock هر نمونه باقی می‌ماند: `mock.getInstance('myChromeBrowser').calls`.
 
 اگر `name` یکی از `instances` نباشد، `getInstance` خطای `Multi-remote object has no instance named "<name>"` را پرتاب می‌کند.
 
-## ویژگی‌ها
+## ویژگی‌ها {#properties}
 
 یک شیء mock دارای ویژگی‌های زیر است:
 
@@ -34,7 +34,7 @@ description: شیء mock نمایانگر یک mock شبکه است و اطلا�
 | `browser` | `Object` | [شیء Browser](/docs/api/browser) که برای دریافت شیء mock استفاده شده است. |
 | `calls` | `Object[]` | اطلاعات درباره درخواست‌های منطبق مرورگر، شامل ویژگی‌هایی مانند `url`، `method`، `headers`، `initialPriority`، `referrerPolic`، `statusCode`، `responseHeaders` و `body` |
 
-## متدها
+## متدها {#methods}
 
 اشیاء mock دستورات مختلفی را ارائه می‌دهند که در بخش `mock` فهرست شده‌اند و به کاربران امکان می‌دهند رفتار درخواست یا پاسخ را تغییر دهند.
 
@@ -48,13 +48,13 @@ description: شیء mock نمایانگر یک mock شبکه است و اطلا�
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## رویدادها
+## رویدادها {#events}
 
 شیء mock یک EventEmitter است و چند رویداد برای موارد استفاده شما منتشر می‌شود.
 
 در اینجا فهرستی از رویدادها آمده است.
 
-### `request`
+### `request` {#request}
 
 این رویداد هنگام آغاز یک درخواست شبکه که با الگوهای mock منطبق است منتشر می‌شود. درخواست در callback رویداد ارسال می‌شود.
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 این رویداد زمانی منتشر می‌شود که پاسخ شبکه با [`respond`](/docs/api/mock/respond) یا [`respondOnce`](/docs/api/mock/respondOnce) بازنویسی شود. پاسخ در callback رویداد ارسال می‌شود.
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 این رویداد زمانی منتشر می‌شود که درخواست شبکه با [`abort`](/docs/api/mock/abort) یا [`abortOnce`](/docs/api/mock/abortOnce) لغو شود. Fail در callback رویداد ارسال می‌شود.
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 این رویداد زمانی منتشر می‌شود که یک تطابق جدید اضافه شود، پیش از `continue` یا `overwrite`. Match در callback رویداد ارسال می‌شود.
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 این رویداد زمانی منتشر می‌شود که پاسخ شبکه نه بازنویسی شده و نه قطع شده باشد، یا اگر پاسخ قبلاً توسط mock دیگری ارسال شده باشد. `requestId` در callback رویداد ارسال می‌شود.
 
-## کدام mock به یک درخواست پاسخ می‌دهد
+## کدام mock به یک درخواست پاسخ می‌دهد {#which-mock-answers-a-request}
 
 چند mock می‌توانند با یک درخواست منطبق باشند. در هر مرحله از درخواست (پیش از ارسال درخواست، و هنگام شروع پاسخ)، یک mock به ترتیب زیر روی آن عمل می‌کند:
 
@@ -144,7 +144,7 @@ mockی که پیش از ارسال درخواست کنار می‌کشد، اج�
 
 این ترتیب برای mockهای یک شیء browser اعمال می‌شود. دو کلاینت `attach()` از یک session آن را به اشتراک نمی‌گذارند: mockِ یک کلاینت به mockِ کلاینت دیگر واگذار نمی‌کند. اما یک `browser.mock()` با همان تعریف URL روی یک کلاینت، mockِ کلاینت دیگر را جایگزین می‌کند، زیرا هر دو کلاینت از یک session استفاده می‌کنند.
 
-## مثال‌ها
+## مثال‌ها {#examples}
 
 به‌دست آوردن تعداد درخواست‌های در انتظار:
 

@@ -7,7 +7,7 @@ description: "Mocha、Jasmine、Cucumberを使用して、スクリーンショ�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## テストランナーフレームワークのサポート
+## テストランナーフレームワークのサポート {#testrunner-framework-support}
 
 `@wdio/visual-service`はテストランナーフレームワークに依存しないため、WebdriverIOがサポートする以下のようなすべてのフレームワークで使用できます：
 

@@ -40,11 +40,11 @@ Zapewni to dostępność plików niezbędnych do generowania raportów z Twoich 
 
 # Użycie
 
-## Budowanie raportu wizualnego
+## Budowanie raportu wizualnego {#building-the-visual-report}
 
 Po uruchomieniu testów wizualnych i wygenerowaniu przez nie pliku `output.json` możesz zbudować raport wizualny za pomocą CLI lub interaktywnych pytań.
 
-### Użycie CLI
+### Użycie CLI {#cli-usage}
 
 Możesz wygenerować raport za pomocą polecenia CLI, uruchamiając:
 
@@ -52,16 +52,16 @@ Możesz wygenerować raport za pomocą polecenia CLI, uruchamiając:
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Opcje wymagane:
+#### Opcje wymagane: {#required-options}
 
 -   `--jsonOutput`: Ścieżka względna do pliku `output.json` wygenerowanego przez usługę Visual Testing. Ścieżka ta jest względna wobec katalogu, z którego wykonujesz polecenie.
 -   `--reportFolder`: Względny katalog, w którym zostanie zapisany wygenerowany raport. Ta ścieżka również jest względna wobec katalogu, z którego wykonujesz polecenie.
 
-#### Opcje dodatkowe:
+#### Opcje dodatkowe: {#optional-options}
 
 -   `--logLevel`: Ustaw na `debug`, aby uzyskać szczegółowe logi, szczególnie przydatne przy rozwiązywaniu problemów.
 
-#### Przykład
+#### Przykład {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ Spowoduje to wygenerowanie raportu we wskazanym folderze i wyświetlenie informa
 ✔ Successfully generated the report assets.
 ```
 
-#### Wyświetlanie raportu
+#### Wyświetlanie raportu {#viewing-the-report}
 
 :::warning
 Otwarcie pliku `path/to/report/index.html` bezpośrednio w przeglądarce **bez udostępnienia go z lokalnego serwera** **NIE** zadziała.
@@ -100,7 +100,7 @@ Spowoduje to wyświetlenie logów podobnych do poniższego przykładu. Pamiętaj
 
 Możesz teraz wyświetlić raport, otwierając podany adres URL w przeglądarce.
 
-### Korzystanie z interaktywnych pytań
+### Korzystanie z interaktywnych pytań {#using-interactive-prompts}
 
 Alternatywnie możesz uruchomić poniższe polecenie i odpowiedzieć na pytania, aby wygenerować raport:
 
@@ -114,7 +114,7 @@ Pytania przeprowadzą Cię przez podanie wymaganych ścieżek i opcji. Na koniec
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Wyświetlanie raportu
+#### Wyświetlanie raportu {#viewing-the-report-1}
 
 :::warning
 Otwarcie pliku `path/to/report/index.html` bezpośrednio w przeglądarce **bez udostępnienia go z lokalnego serwera** **NIE** zadziała.

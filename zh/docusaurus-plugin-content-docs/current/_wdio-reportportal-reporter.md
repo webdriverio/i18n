@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > 一个 WebdriverIO 报告插件，用于向 Report Portal([http://reportportal.io/](http://reportportal.io/)) 报告结果。
 
-## Installation
+## Installation {#installation}
 
 最简单的方法是将 `wdio-reportportal-reporter` 和 `wdio-reportportal-service` 作为 devDependency 保存在您的 `package.json` 中。
 
@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 有关如何安装 `WebdriverIO` 的说明可以在[这里](https://webdriver.io/docs/gettingstarted.html)找到。
 
-## Configuration
+## Configuration {#configuration}
 
 在 wdio.conf.js 文件中配置输出目录：
 
@@ -91,7 +91,7 @@ exports.config = {
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Methods description
+### Methods description {#methods-description}
 
 * `reporter.addAttribute({key, value})` – 向当前测试添加属性。
   * `key` (*string*, optional) - 属性键。必须是非空字符串。
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Getting link to Report Portal UI launch page
+## Getting link to Report Portal UI launch page {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Reporting test to existing launch
+## Reporting test to existing launch {#reporting-test-to-existing-launch}
 
 如果您想将测试报告到现有活动的启动中，您可以通过环境变量 `REPORT_PORTAL_LAUNCH_ID` 将其传递给报告器
 您负责完成启动以及启动此类启动。
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## License
+## License {#license}
 
 本项目根据 MIT 许可证授权 - 详情请参阅 [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) 文件

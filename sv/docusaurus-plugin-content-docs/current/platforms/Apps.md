@@ -6,7 +6,7 @@ description: Läs in ett webbläsartillägg eller ett VS Code-tillägg i en Webd
 
 WebdriverIO testar webbläsartillägg och editortillägg genom att läsa in dem i den riktiga värdapplikationen. Webbläsartillägg (web extensions) körs i Chrome eller Firefox. Du läser in dem via webbläsarens capabilities: `--load-extension` eller en base64-kodad `.crx` via `goog:chromeOptions` i Chrome, eller `browser.installAddOn()` för en `.xpi` i Firefox. I en WebDriver BiDi-session kan du också installera och ta bort ett tillägg mitt i sessionen med `browser.installExtension()` och `browser.uninstallExtension()`. Safari har ingen BiDi-session, så det kommandot täcker inte Safari. Därefter testar du content scripts och popup-sidor med de vanliga WebDriver-kommandona. VS Code-tillägg testas med communityns [`wdio-vscode-service`](/docs/wdio-vscode-service). Den laddar ner VS Code (stable, insiders eller en specifik version) och matchande Chromedriver, och startar sedan VS Code med ditt tillägg och anpassade användarinställningar. Page objects för workbench finns tillgängliga via `browser.getWorkbench()`, och `browser.executeWorkbench()` kör kod mot VS Code API:t. Samma tjänst kan också servera VS Code i en webbläsare för att testa webbtillägg. Obsidian-plugins har också en communitytjänst.
 
-## Snabbstart
+## Snabbstart {#quick-start}
 
 Installera först testrunnern och TypeScript-stöd:
 
@@ -22,7 +22,7 @@ npm install --save-dev @wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/
 }
 ```
 
-### Chrome-tillägg
+### Chrome-tillägg {#chrome-extension}
 
 Bygg ditt tillägg till en mapp (här `./dist`) och läs in det med Chrome-argumentet `--load-extension`:
 
@@ -64,7 +64,7 @@ describe('My Web Extension', () => {
 
 Att klicka på tilläggets ikon i verktygsfältet fungerar inte. För att testa en `default_popup`, hitta tilläggets id på `chrome://extensions/` och öppna `chrome-extension://<id>/<popup>.html` med `browser.url()`. [Guiden för webbtillägg](/docs/extension-testing/web-extensions#test-popup-modal-in-chrome) har ett färdigt anpassat kommando, `openExtensionPopup`, för detta.
 
-### VS Code-tillägg
+### VS Code-tillägg {#vs-code-extension}
 
 ```sh
 npm install --save-dev wdio-vscode-service
@@ -115,7 +115,7 @@ describe('VS Code Extension Testing', () => {
 
 För att testa tillägget som ett VS Code-webbtillägg, sätt `browserName: 'chrome'` och behåll `wdio:vscodeOptions`. I det läget kan `browserVersion` endast vara `stable` eller `insiders`. `npm create wdio@latest ./` med "VS Code Extension Testing" genererar denna uppsättning åt dig.
 
-## Välj din väg
+## Välj din väg {#choose-your-path}
 
 - [Testning av webbtillägg](/docs/extension-testing/web-extensions): läs in tillägg i Chrome (mapp eller `.crx`) och Firefox (`.xpi` via [`installAddOn`](/docs/api/gecko#installaddon)), eller installera och ta bort ett mitt i sessionen med [`installExtension`](/docs/api/browser/installExtension). Safari-webbtillägg täcks inte.
 - [Firefox Profile Service](/docs/firefox-profile-service): bygg en Firefox-profil som innehåller tillägg.
@@ -126,14 +126,14 @@ För att testa tillägget som ett VS Code-webbtillägg, sätt `browserName: 'chr
 
 Tester av webbtillägg körs i en vanlig Chrome- eller Firefox-session, så allt på [Webbläsare](/docs/platforms/web) gäller, inklusive selektorer, nätverksmockning och visuell testning.
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 - Firefox vägrar ett lokalt byggt tillägg på grund av signering: installera det i `before`-hooken med `browser.installAddOn(extension.toString('base64'), true)` istället för via en profil. Bygg `.xpi`-filen med `npx web-ext build`.
 - Använder Edge, Brave eller Opera istället för Chrome: samma argument fungerar vanligtvis med den webbläsarens options-capability, t.ex. `ms:edgeOptions`.
 - VS Code- och Chromedriver-binärer laddas ner till en cachekatalog. För att styra var de lagras, t.ex. för att cacha dem i CI, sätt `services: [['vscode', { cachePath: __dirname }]]`.
 - TypeScript hittar inte `getWorkbench` eller `executeWorkbench`: lägg till `wdio-vscode-service` i `compilerOptions.types`.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Konfiguration](/docs/configuration): referens för varje alternativ i `wdio.conf.ts`.
 - [Electron](/docs/desktop-testing/electron) för att testa kompletta skrivbordsappar byggda på Chromium.

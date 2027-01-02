@@ -5,7 +5,7 @@ description: "تتبّع المخططات الانسيابية التي توضح
 ---
 يقدّم هذا المخطط الانسيابي نظرة عامة عالية المستوى على أوامر run وrepl وconfig وinstall في @wdio/cli.
 
-## تحليل وسائط سطر الأوامر
+## تحليل وسائط سطر الأوامر {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## الأمر `run`
+## الأمر `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## الأوامر `repl` و`install` و`config`
+## الأوامر `repl` و`install` و`config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

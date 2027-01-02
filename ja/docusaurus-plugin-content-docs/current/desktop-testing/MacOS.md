@@ -6,7 +6,7 @@ description: "プロジェクトセットアップウィザードから始めて
 
 WebdriverIOは、[Appium](https://appium.io/)を使用して任意のMacOSアプリケーションを自動化できます。必要なのは、システムに[XCode](https://developer.apple.com/xcode/)がインストールされていること、Appiumと[Mac2 Driver](https://appium.github.io/appium-mac2-driver/)が依存関係としてインストールされていること、そして正しいcapabilitiesが設定されていることだけです。
 
-## はじめに
+## はじめに {#getting-started}
 
 新しいWebdriverIOプロジェクトを開始するには、次を実行します：
 
@@ -22,7 +22,7 @@ npm create wdio@latest ./
 
 以上です 🎉
 
-## 例
+## 例 {#example}
 
 以下は、電卓アプリケーションを開き、計算を行い、その結果を検証するシンプルなテストの例です：
 
@@ -40,6 +40,6 @@ describe('My Login application', () => {
 
 __注意：__ 電卓アプリは、capabilityオプションとして`'appium:bundleId': 'com.apple.calculator'`が定義されていたため、セッションの開始時に自動的に開かれました。セッション中はいつでもアプリを切り替えることができます。
 
-## 詳細情報
+## 詳細情報 {#more-information}
 
 MacOSでのテストに関する詳細については、[Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/)プロジェクトを確認することをお勧めします。

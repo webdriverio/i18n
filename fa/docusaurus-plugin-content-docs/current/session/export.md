@@ -15,7 +15,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 `history` مراحل را پیش از خروجی گرفتن چاپ می‌کند. `history clear` آن‌ها را پاک می‌کند.
 
-## Page objectها
+## Page objectها {#page-objects}
 
 `--page-objects` یک page object در کنار spec می‌نویسد. Selectorها بر اساس مسیری که روی آن اجرا شده‌اند گروه‌بندی می‌شوند. یک `$('…')` لفظی در یک مرحلهٔ ضبط‌شده به یک getter تبدیل می‌شود. `$$`، رشته‌هایی که به‌طور اتفاقی شامل `$('…')` هستند، و یک `$(selector)` پویا همان‌طور که هستند باقی می‌مانند.
 
@@ -27,7 +27,7 @@ npx wdio session export --page-objects --out test/specs/cart.e2e.ts
 
 یک `import` در ابتدای یک مرحلهٔ `exec` به بالای spec، بیرون از تابع تست، منتقل می‌شود.
 
-## Helperها
+## Helperها {#helpers}
 
 وقتی یک مرحله برای `exec` بیش از حد طولانی است، فایلی در `.wdio/helpers/` اضافه کنید. هر فایل به‌صورت default یک تابع export می‌کند که browser را دریافت می‌کند و با `addCommand` دستورات را ثبت می‌کند. importهای نسبی نسبت به همان فایل باقی می‌مانند. importهای مستقیم پکیج‌ها از پروژه resolve می‌شوند.
 
@@ -43,7 +43,7 @@ export default function login (browser) {
 
 Helperها هنگام باز شدن نشست و همچنین با `npx wdio session helpers --reload` بارگذاری می‌شوند. اگر `.wdio/helpers` هنوز وجود نداشته باشد، نشست منتظر ایجاد آن می‌ماند و آن را زیر نظر می‌گیرد. Helperها در تست خروجی به دستورات سفارشی تبدیل می‌شوند.
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - [اجرای کد](/docs/session/exec) — مراحلی که `export` ضبط می‌کند
 - [دستورات](/docs/session-commands) — فلگ‌های `export`، `history` و `helpers`

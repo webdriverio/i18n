@@ -8,7 +8,7 @@ description: "أضف فحوصات آلية لإمكانية الوصول إلى 
 
 يمكنك بسهولة دمج اختبارات إمكانية الوصول في مجموعات اختبارات WebdriverIO الخاصة بك باستخدام [ميزة الاختبارات الآلية في اختبار إمكانية الوصول من BrowserStack](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-## مزايا الاختبارات الآلية في اختبار إمكانية الوصول من BrowserStack
+## مزايا الاختبارات الآلية في اختبار إمكانية الوصول من BrowserStack {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 لاستخدام الاختبارات الآلية في اختبار إمكانية الوصول من BrowserStack، يجب أن تعمل اختباراتك على BrowserStack Automate.
 
@@ -19,7 +19,7 @@ description: "أضف فحوصات آلية لإمكانية الوصول إلى 
 * لا تتطلب أي صيانة إضافية لاختبار إمكانية الوصول.
 * تتيح لك فهم الاتجاهات التاريخية واكتساب رؤى حول حالات الاختبار.
 
-## البدء مع اختبار إمكانية الوصول من BrowserStack
+## البدء مع اختبار إمكانية الوصول من BrowserStack {#get-started-with-browserstack-accessibility-testing}
 
 اتبع هذه الخطوات لدمج مجموعات اختبارات WebdriverIO الخاصة بك مع اختبار إمكانية الوصول من BrowserStack:
 

@@ -14,7 +14,7 @@ description: "在 Flutter 应用中启用 flutter_driver 扩展并生成测试�
 对于较新的应用，Flutter 推荐的测试方式是使用 `integration_test` 包。然而，Appium Flutter Driver 集成的是旧版的 `flutter_driver` 扩展，这就是本指南使用 `enableFlutterDriverExtension()` 的原因。
 :::
 
-### 配置 `pubspec.yaml`
+### 配置 `pubspec.yaml` {#configuring-pubspecyaml}
 
 在 Flutter 项目的 `pubspec.yaml` 文件中，将 `flutter_driver` 添加到 `dev_dependencies` 下：
 
@@ -32,7 +32,7 @@ dev_dependencies:
 flutter pub get
 ```
 
-### 在 `main.dart` 中启用扩展
+### 在 `main.dart` 中启用扩展 {#enabling-the-extension-in-maindart}
 
 要启动响应 WebdriverIO 命令的插桩服务器，请在 `runApp` 之前调用 `enableFlutterDriverExtension()`：
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### 官方参考文档
+### 官方参考文档 {#official-reference-documentation}
 
 要进一步了解组件暴露机制以及 `enableFlutterDriverExtension()`，请参阅官方的 [Flutter API 参考](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html)和 Flutter 的[集成测试指南](https://docs.flutter.dev/testing/integration-tests)。

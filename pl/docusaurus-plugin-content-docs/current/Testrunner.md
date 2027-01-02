@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 Zobacz [Plik konfiguracyjny](/docs/configurationfile), aby poznać wszystkie opcje `wdio.conf.ts`.
 
-## Polecenia
+## Polecenia {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 Każde polecenie wyświetla własne opcje po dodaniu `--help`, np. `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 Polecenie `config` uruchamia kreator konfiguracji i tworzy plik `wdio.conf.ts` (lub `wdio.conf.js`) na podstawie Twoich odpowiedzi.
 
@@ -94,7 +94,7 @@ Kreator instaluje pakiety za pomocą menedżera pakietów, który go uruchamia: 
 
 `npx wdio config --help` wyświetla listę flag kreatora i akceptowanych przez nie wartości. Flaga dla pytania, którego kreator nie zadaje w Twojej konfiguracji, powoduje błąd, podobnie jak wartość, której kreator nie oferuje. Przykłady znajdziesz w sekcji [Odpowiadanie na pytania kreatora za pomocą flag](/docs/gettingstarted#answer-the-wizard-with-flags).
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > To jest domyślne polecenie do uruchamiania Twojej konfiguracji.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` nadpisuje ustawienie [`tsConfigPath`](/docs/configurationfile) w Twojej konfiguracji. Zobacz [TypeScript](/docs/typescript), aby dowiedzieć się, jak WebdriverIO kompiluje Twoje specyfikacje za pomocą `tsx`.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 Polecenie `install` dodaje reporter, usługę, framework, plugin lub runner do istniejącego projektu. Instaluje pakiet, dodaje go do Twojego `package.json` i aktualizuje plik konfiguracyjny.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` wyświetla każdy obsługiwany pakiet wraz z jego nazwą w npm.
 
-#### Lista obsługiwanych usług
+#### Lista obsługiwanych usług {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### Lista obsługiwanych reporterów
+#### Lista obsługiwanych reporterów {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### Lista obsługiwanych frameworków
+#### Lista obsługiwanych frameworków {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### Lista obsługiwanych pluginów i runnerów
+#### Lista obsługiwanych pluginów i runnerów {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 Polecenie `repl` uruchamia sesję WebDriver i otwiera interaktywny wiersz poleceń, w którym możesz wykonywać polecenia WebdriverIO. Używaj go do wypróbowywania selektorów i poleceń bez pisania specyfikacji. Więcej informacji znajdziesz w sekcji [Interfejs REPL](/docs/repl).
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 Polecenie `session` steruje przeglądarką, aplikacją mobilną lub aplikacją desktopową z poziomu powłoki, jedno polecenie na wywołanie. Zostało stworzone z myślą o agentach programistycznych: otwierają one sesję, wykonują snapshoty, klikają i wpisują tekst, a następnie eksportują swoje działania jako test. Zobacz [wdio session](/docs/session), aby poznać przebieg pracy, oraz [polecenia wdio session](/docs/session-commands), aby poznać wszystkie akcje.
 
@@ -279,7 +279,7 @@ Polecenie `session` steruje przeglądarką, aplikacją mobilną lub aplikacją d
 npx wdio session --help
 ```
 
-## Następne kroki
+## Następne kroki {#next-steps}
 
 - [Plik konfiguracyjny](/docs/configurationfile): wszystkie opcje `wdio.conf.ts`
 - [Pierwsze kroki](/docs/gettingstarted): skonfiguruj projekt za pomocą kreatora

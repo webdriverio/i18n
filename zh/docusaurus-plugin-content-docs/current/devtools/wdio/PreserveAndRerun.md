@@ -10,18 +10,18 @@ description: "使用保留并重跑功能，一键为失败的运行创建快照
 
 该功能适用于所有适配器——**WebdriverIO**、**[Selenium WebDriver](/docs/devtools/selenium)**（JavaScript 和 Python）以及 **[Nightwatch.js](/docs/devtools/nightwatch)**。各框架的重跑过滤方式有所不同（WebdriverIO 使用 `--spec` 加 grep，Selenium 使用 `--grep` / `--testNamePattern`，Nightwatch 使用 `DEVTOOLS_RERUN_LABEL`，pytest 使用节点 id）；仪表板则完全相同。
 
-## 演示
+## 演示 {#demo}
 
 ![Preserve & Rerun Demo](/img/devtools/preserve-rerun.gif)
 
-## 工作原理
+## 工作原理 {#how-it-works}
 
 1. 照常运行测试。当某个测试以**失败**状态结束时，将鼠标悬停在侧边栏中该测试所在的行上。
 2. 在常规的 ▶ 重跑按钮旁边会出现一个虫子加播放图标（🐞▶）。它只会出现在失败的测试/套件行上，且仅限于已支持普通重跑的位置（例如 Cucumber 场景在场景行上，Mocha/Jasmine 测试在测试行或套件行上）。
 3. 点击它。DevTools 会捕获失败运行的快照，然后仅重新启动该测试，并使用失败运行所记录的网络响应（参见[回放记录的网络，或实时重跑](#replay-the-recorded-network-or-rerun-live)）。
 4. **Compare** 标签页随即打开，两次运行按命令对齐。分歧点和断言错误（**Expected vs Received**）会被突出标示。
 
-## 回放记录的网络，或实时重跑
+## 回放记录的网络，或实时重跑 {#replay-the-recorded-network-or-rerun-live}
 
 保留并重跑会按失败发生时的情况重跑：使用失败运行所记录的网络响应。一旦你在 Compare 中选择了 **Rerun live**，之后对该测试执行的保留并重跑也会实时重跑，直到你再次选择 **Replay network**。随后，**Compare** 标签页可以基于同一个基线重跑该测试，次数不限，方式有两种：
 
@@ -43,7 +43,7 @@ Compare 会替你解读这组结果：当最近一次回放重跑和最近一次
 
 回放需要 WebDriver BiDi，Chrome、Edge 和 Firefox 均提供该功能。在 Chrome 和 Edge 中，页面加载、脚本和图片始终会到达服务器：当点击或其他 WebDriver 命令正在等待页面加载时，ChromeDriver 无法响应被挂起的页面加载。如果基线没有记录任何该浏览器可以提供的内容（例如 Chrome 中的服务端渲染页面，或 Safari、Appium 会话），保留并重跑将改为实时重跑，**Replay network** 也不会执行重跑，仪表板中会显示一条说明原因的通知。不支持 BiDi 的重跑浏览器会记录一条警告，并让其请求到达服务器。
 
-## 主要功能
+## 主要功能 {#key-features}
 
 - **一键快照 + 重跑**——在一次操作中保留失败的运行，并使用其记录的网络重新执行，无需修改代码，也无需重启整个测试套件。
 - **逐命令对齐**——两次运行并排布局并按命令对齐，差异一目了然。
@@ -57,13 +57,13 @@ Compare 会替你解读这组结果：当最近一次回放重跑和最近一次
 - **不稳定测试排查**——无需重新阅读日志，即可看到通过与失败之间哪个命令有所不同。
 - **回放或实时重跑**——基于同一基线，使用记录的或实时的 API 响应重跑，以区分数据原因与时序或代码原因。
 
-## 限制
+## 限制 {#limitations}
 
 - **回放**仅提供页面通过 `fetch` 或 `XMLHttpRequest` 发起的调用（在 Firefox 中还包括已记录 HTML 的页面加载）。重定向本身不会被回放；但它所导向的请求会被回放。
 - **网络顺序与时钟偏差**：请求的位置依据浏览器的时钟计算，而每个命令的位置依据测试运行器的时钟计算。在时钟不一致的远程网格上，请求可能会被放到某个命令错误的一侧，从而显示一个实际上并未发生的 `order` 差异。
 - **Cucumber**：按步骤重跑功能已禁用，因为 Cucumber 的 `--name` 过滤器针对的是场景，而不是单个 Gherkin 步骤。场景级别的保留并重跑仍然可用。
 
-## 记录页面事件的顺序
+## 记录页面事件的顺序 {#recording-the-order-of-page-events}
 
 回放重跑会用每个请求在保留运行中的响应体来响应它。如果一个测试只在相同响应以不同顺序到达时才失败（即时序不稳定），而回放忽略了该顺序，那么它仍会随机地通过或失败。`recordOrder: true` 会记录该顺序，随后 Replay network 会重现它。
 
@@ -75,19 +75,19 @@ Compare 会替你解读这组结果：当最近一次回放重跑和最近一次
 
 每个测试命令也会被放入该顺序中：在命令运行之前，适配器会读取页面的位置，这意味着每个命令会额外产生一次页面调用。所有适配器都支持记录：WebdriverIO、Selenium（JavaScript）和 Nightwatch 使用 `recordOrder: true`，Python 适配器使用 `record_order`（参见 [Selenium](/docs/devtools/selenium)）。该顺序会随保留并重跑所保留的测试一起保存，trace 文件中以 `trace.order` 的形式携带它。该选项默认关闭，关闭时不会记录任何内容，也不会产生额外调用。
 
-### 按记录的顺序回放
+### 按记录的顺序回放 {#replaying-in-the-recorded-order}
 
 当保留的运行记录了顺序时，Replay network 会同时回放该顺序和响应体。每个 `fetch` 或 `XMLHttpRequest` 响应、定时器和动画帧都会被挂起，然后按照保留运行中页面观察到的顺序逐个释放，且在该运行中紧随其后的测试命令之前释放。页面的时钟只会推进到每个被释放事件的记录时间，并且 `Math.random` 会被设置种子。这样，由事件发生顺序导致的失败（例如某个响应先于另一个响应到达，或在点击之后到达）在每次回放中都会失败。
 
 回放无法跟随的内容（页面从未发出的请求、从未设置的定时器）会被跳过并记录日志，结果由测试自身的断言决定。只有顶层 frame 会被排序；对于回放未释放的挂起定时器，如果在到期 5 秒后仍未释放，它会自行运行，因此等待它的脚本不会挂起。
 
-### Compare 中的顺序标记
+### Compare 中的顺序标记 {#order-marks-in-compare}
 
 当某个请求的响应在一次运行中于某个命令之前到达、在另一次运行中于该命令之后到达时，Compare 的网络部分会将其标记为 `order`；当它在一次运行中先于另一个请求得到响应、在另一次运行中晚于该请求时，会将其标记为 `answer order`。在两次运行中都得到响应的每个 `fetch` 或 XHR 都会显示它在该次运行所有响应中的位次（"answered 1st"），位次发生变化时以红色显示。启用 `recordOrder` 时，结论下方的一行还会说明失败运行的页面观察到其响应、定时器和输入的顺序，例如"Failed run's page saw: answer /settings › timer › answer /user › click"，因此，即使回放保持了该顺序、从而每一行都一致，也仍会显示该顺序。
 
 没有记录顺序的回放会在页面请求时立即响应每个已记录的请求，因此它所响应的请求既不带标记也没有位次；其实时请求仍会参与对比。
 
-### 回放是否遵循了记录
+### 回放是否遵循了记录 {#whether-a-replay-followed-the-recording}
 
 每次回放都会对照记录进行自检，Compare 在 **Latest run** 下的解读会以检查结果开头。无需选择单独的模式。
 
@@ -97,7 +97,7 @@ Compare 会替你解读这组结果：当最近一次回放重跑和最近一次
 
 当运行记录了顺序时，WebdriverIO、Selenium（JavaScript）和 Nightwatch 会将页面与记录进行比较。Python 适配器会报告事件和调用，但不进行页面比较。
 
-### 记录中不存在的请求
+### 记录中不存在的请求 {#requests-the-recording-does-not-have}
 
 在回放期间，记录中不存在的 `fetch` 或 `XMLHttpRequest` 永远不会到达服务器。对于方法和路径在保留运行中从未请求过的请求，页面会在其发出之前就拒绝它，就像发生了网络错误一样；而对某个 URL 的调用次数超出记录中的次数时，多出的调用会在拦截处被判定为失败。对于 URL 每次运行都会变化的请求（例如带有缓存清除或会话查询参数的请求），仍然可以匹配：当其确切 URL 未命中时，它会取用同一方法和路径的下一个已记录调用。
 

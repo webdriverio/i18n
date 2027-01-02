@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 यह सेवा आपके एप्लिकेशन को लॉन्च करने में मदद करती है जब आप [Nuxt](https://nuxt.com/) का उपयोग बिल्ड टूल के रूप में करते हैं। यह परीक्षण शुरू करने से पहले आपके `nuxt.conf.js` का उपयोग करके स्वचालित रूप से Nuxt सर्वर शुरू करता है।
 
-## इंस्टालेशन
+## इंस्टालेशन {#installation}
 
 यदि आप WebdriverIO के साथ शुरुआत कर रहे हैं तो आप सब कुछ सेट करने के लिए कॉन्फ़िगरेशन विज़ार्ड का उपयोग कर सकते हैं:
 
@@ -25,7 +25,7 @@ npm init wdio@latest .
 npm install wdio-nuxt-service --save-dev
 ```
 
-## कॉन्फ़िगरेशन
+## कॉन्फ़िगरेशन {#configuration}
 
 सेवा को सक्षम करने के लिए, बस इसे अपने `wdio.conf.js` फ़ाइल में अपनी `services` सूची में जोड़ें, उदाहरण के लिए:
 
@@ -53,7 +53,7 @@ export const config = {
 };
 ```
 
-## उपयोग
+## उपयोग {#usage}
 
 यदि आपका कॉन्फ़िग तदनुसार सेट किया गया है, तो सेवा [`baseUrl`](https://webdriver.io/docs/configuration#baseurl) विकल्प को आपके एप्लिकेशन की ओर इंगित करने के लिए सेट करेगी। आप [`url`](https://webdriver.io/docs/api/browser/url) कमांड के माध्यम से इस पर नेविगेट कर सकते हैं, उदाहरण के लिए:
 
@@ -63,50 +63,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## विकल्प
+## विकल्प {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 प्रोजेक्ट की रूट डायरेक्टरी।
 
 प्रकार: `string`<br />
 डिफ़ॉल्ट: `process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 सर्वर शुरू होने से पहले लोड किया जाने वाला एन्वायरनमेंट फ़ाइल।
 
 प्रकार: `string`<br />
 डिफ़ॉल्ट: `.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 सर्वर शुरू करने के लिए होस्टनेम।
 
 प्रकार: `string`<br />
 डिफ़ॉल्ट: `localhost`
 
-### `port`
+### `port` {#port}
 
 सर्वर शुरू करने के लिए पोर्ट।
 
 प्रकार: `number`<br />
 डिफ़ॉल्ट: `process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 यदि टेस्ट सर्वर https पर शुरू किया जाना चाहिए तो true पर सेट करें (सर्टिफिकेट्स को Nuxt कॉन्फ़िग में कॉन्फ़िगर किया जाना चाहिए)।
 
 प्रकार: `boolean`<br />
 डिफ़ॉल्ट: `false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 https पर सर्वर शुरू करने के लिए उपयोग किया जाने वाला SSL सर्टिफिकेट।
 
 प्रकार: `string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 https पर सर्वर शुरू करने के लिए उपयोग की जाने वाली SSL कुंजी।
 

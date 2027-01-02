@@ -13,7 +13,7 @@ WebdriverIO 允许您在 VS Code 桌面 IDE 中或以 Web 扩展的形式，对�
 - 🌐 或者从服务器提供 VSCode，以便任何浏览器都可以访问它来测试 Web 扩展
 - 📔 使用与您的 VSCode 版本匹配的定位器引导页面对象
 
-## 入门
+## 入门 {#getting-started}
 
 要初始化一个新的 WebdriverIO 项目，请运行：
 
@@ -23,7 +23,7 @@ npm create wdio@latest ./
 
 安装向导将引导您完成整个过程。当它询问您想要进行哪种类型的测试时，请确保选择 _"VS Code Extension Testing"_，之后只需保留默认值或根据您的偏好进行修改即可。
 
-## 配置示例
+## 配置示例 {#example-configuration}
 
 要使用该服务，您需要将 `vscode` 添加到服务列表中，并可选择在其后附加一个配置对象。这将使 WebdriverIO 下载指定的 VSCode 二进制文件和相应的 Chromedriver 版本：
 
@@ -72,7 +72,7 @@ export const config = {
 
 _注意：_ 测试 Web 扩展时，`browserVersion` 只能在 `stable` 或 `insiders` 之间选择。
 
-### TypeScript 设置
+### TypeScript 设置 {#typescript-setup}
 
 在您的 `tsconfig.json` 中，请确保将 `wdio-vscode-service` 添加到类型列表中：
 
@@ -92,7 +92,7 @@ _注意：_ 测试 Web 扩展时，`browserVersion` 只能在 `stable` 或 `insi
 }
 ```
 
-## 使用方法
+## 使用方法 {#usage}
 
 然后，您可以使用 `getWorkbench` 方法来访问与您所需 VSCode 版本的定位器相匹配的页面对象：
 
@@ -108,7 +108,7 @@ describe('WDIO VSCode Service', () => {
 
 从这里开始，您可以通过相应的页面对象方法访问所有页面对象。在[页面对象文档](https://webdriverio-community.github.io/wdio-vscode-service/)中了解有关所有可用页面对象及其方法的更多信息。
 
-### 访问 VSCode API
+### 访问 VSCode API {#accessing-vscode-apis}
 
 如果您想通过 [VSCode API](https://code.visualstudio.com/api/references/vscode-api) 执行某些自动化操作，可以通过自定义的 `executeWorkbench` 命令运行远程命令来实现。该命令允许您从测试中在 VSCode 环境内远程执行代码，并能够访问 VSCode API。您可以向该函数传递任意参数，这些参数随后会被传递到函数中。`vscode` 对象将始终作为第一个参数传入，其后是外部函数的参数。请注意，由于回调是远程执行的，您无法访问函数作用域之外的变量。以下是一个示例：
 
@@ -124,7 +124,7 @@ console.log(await notifs[0].getMessage()) // 输出："I am an API call!"
 
 有关完整的页面对象文档，请查看[文档](https://webdriverio-community.github.io/wdio-vscode-service/modules.html)。您可以在该[项目的测试套件](https://github.com/webdriverio-community/wdio-vscode-service/blob/main/test/specs)中找到各种使用示例。
 
-## 更多信息
+## 更多信息 {#more-information}
 
 您可以在[服务文档](/docs/wdio-vscode-service)中了解有关如何配置 [`wdio-vscode-service`](https://www.npmjs.com/package/wdio-vscode-service) 以及如何创建自定义页面对象的更多信息。您还可以观看 [Christian Bromann](https://twitter.com/bromann) 关于 [_Testing Complex VSCode Extensions With the Power of Web Standards_](https://www.youtube.com/watch?v=PhGNTioBUiU) 的演讲：
 

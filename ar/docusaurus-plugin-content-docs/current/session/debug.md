@@ -17,7 +17,7 @@ npx wdio session -s debug-0-0 resume
 
 لا يزال `browser.debug()` بدون `--debug=agent` يفتح [REPL](/docs/repl) داخل الاختبار. أما `--debug=agent` فهو المسار الذي يتيح لعملية أخرى، بما في ذلك وكيل برمجة (coding agent)، التحكم في العامل الموقوف مؤقتًا باستخدام `wdio session`.
 
-## إرفاق REPL
+## إرفاق REPL {#attach-a-repl}
 
 يتصل الأمر `wdio repl --session <name>` بجلسة مفتوحة بالفعل ويتركها قيد التشغيل عند الخروج:
 
@@ -28,11 +28,11 @@ npx wdio repl --session default
 
 يُنفَّذ كل سطر في REPL بوصفه `wdio session exec`. ويطبع `.exit` الرسالة `Detached from "default" (still running)`.
 
-## Doctor
+## Doctor {#doctor}
 
 يفحص الأمر `npx wdio session doctor` كلًّا من Node.js والمتصفح وAppium وحزم SDK وبيانات اعتماد الخدمات السحابية قبل فتح الجلسة. ويفحص `doctor <target>` فقط ما يحتاجه ذلك الهدف. تنتهي العملية برمز الخروج 1 عند فشل أي فحص. تُترك الجلسة التي لا تزال قيد البدء في مكانها، بينما تُزال الجلسة التي انتهت عمليتها.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 | الرسالة | ما يجب فعله |
 | --- | --- |
@@ -40,7 +40,7 @@ npx wdio repl --session default
 | لا توجد جلسة `debug-0-0` | لم يتوقف التشغيل مؤقتًا بعد، أو استخدم معرّف عامل مختلفًا. يطبع الأمر `wdio session list` الأسماء. |
 | لا يحدث الإيقاف المؤقت أبدًا | يجب أن يكون الأمر `wdio run --debug=agent`. لا يتوقف الاختبار الناجح مؤقتًا إلا إذا استدعى `browser.debug()`. |
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - [تصحيح الأخطاء](/docs/debugging) — `browser.debug()` ونقاط التوقف والاختبارات غير المستقرة
 - [REPL](/docs/repl) — الصدفة التفاعلية

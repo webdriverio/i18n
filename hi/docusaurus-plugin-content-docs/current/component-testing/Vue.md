@@ -6,7 +6,7 @@ description: "Vue.js के लिए WebdriverIO ब्राउज़र र�
 
 [Vue.js](https://vuejs.org/) वेब यूजर इंटरफेस बनाने के लिए एक सुलभ, उच्च-प्रदर्शन वाला और बहुमुखी फ्रेमवर्क है। आप WebdriverIO और इसके [ब्राउज़र रनर](/docs/runner#browser-runner) का उपयोग करके Vue.js कंपोनेंट्स का परीक्षण सीधे एक वास्तविक ब्राउज़र में कर सकते हैं।
 
-## सेटअप
+## सेटअप {#setup}
 
 अपने Vue.js प्रोजेक्ट में WebdriverIO सेटअप करने के लिए, हमारे कंपोनेंट टेस्टिंग डॉक्स में दिए गए [निर्देशों](/docs/component-testing#set-up) का पालन करें। अपने रनर विकल्पों में प्रीसेट के रूप में `vue` का चयन करना सुनिश्चित करें, उदाहरण के लिए:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## टेस्ट लिखना
+## टेस्ट लिखना {#writing-tests}
 
 मान लीजिए आपके पास निम्नलिखित Vue.js कंपोनेंट है:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 आप Vue.js के लिए WebdriverIO कंपोनेंट टेस्ट सूट का पूरा उदाहरण हमारी [उदाहरण रिपॉजिटरी](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite) में पा सकते हैं।
 
-## Vue3 में Async कंपोनेंट्स का परीक्षण
+## Vue3 में Async कंपोनेंट्स का परीक्षण {#testing-async-components-in-vue3}
 
 यदि आप Vue v3 का उपयोग कर रहे हैं और निम्नलिखित जैसे [async कंपोनेंट्स](https://vuejs.org/guide/built-ins/suspense.html#async-setup) का परीक्षण कर रहे हैं:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Nuxt में Vue कंपोनेंट्स का परीक्षण
+## Nuxt में Vue कंपोनेंट्स का परीक्षण {#testing-vue-components-in-nuxt}
 
 यदि आप वेब फ्रेमवर्क [Nuxt](https://nuxt.com/) का उपयोग कर रहे हैं, तो WebdriverIO स्वचालित रूप से [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) फ़ीचर को सक्षम कर देगा और आपके Vue कंपोनेंट्स तथा Nuxt पेजों का परीक्षण आसान बना देगा। हालाँकि, ऐसे किसी भी [Nuxt मॉड्यूल](https://nuxt.com/modules) का समर्थन नहीं किया जा सकता जिसे आप अपने कॉन्फ़िग में परिभाषित करते हैं और जिसे Nuxt एप्लिकेशन के संदर्भ (context) की आवश्यकता होती है।
 
@@ -229,7 +229,7 @@ WebdriverIO, Nuxt एप्लिकेशन पर e2e टेस्ट चल�
 
 :::
 
-### बिल्ट-इन composables को मॉक करना
+### बिल्ट-इन composables को मॉक करना {#mocking-built-in-composables}
 
 यदि आपका कंपोनेंट किसी नेटिव Nuxt composable का उपयोग करता है, जैसे [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), तो WebdriverIO इन फ़ंक्शंस को स्वचालित रूप से मॉक कर देगा और आपको उनके व्यवहार को संशोधित करने या उनके विरुद्ध असर्ट करने की अनुमति देगा, उदाहरण के लिए:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### थर्ड पार्टी composables को संभालना
+### थर्ड पार्टी composables को संभालना {#handling-3rd-party-composables}
 
 सभी [थर्ड पार्टी मॉड्यूल](https://nuxt.com/modules) जो आपके Nuxt प्रोजेक्ट को और सशक्त बना सकते हैं, स्वचालित रूप से मॉक नहीं हो सकते। ऐसे मामलों में आपको उन्हें मैन्युअल रूप से मॉक करना होगा, उदाहरण के लिए, मान लीजिए आपका एप्लिकेशन [Supabase](https://nuxt.com/modules/supabase) मॉड्यूल प्लगइन का उपयोग करता है:
 

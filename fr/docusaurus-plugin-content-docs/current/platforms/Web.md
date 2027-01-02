@@ -6,7 +6,7 @@ description: Configurez et exécutez des tests WebdriverIO de bout en bout, de c
 
 WebdriverIO automatise les navigateurs de bureau (Chrome, Chromium, Firefox, Microsoft Edge et Safari) via des pilotes de navigateur standard. Par défaut, il tente d'ouvrir une session [WebDriver BiDi](/docs/automationProtocols), le successeur bidirectionnel du protocole WebDriver classique. BiDi permet des fonctionnalités telles que la simulation réseau et l'émulation des API Web. Définissez `wdio:enforceWebDriverClassic: true` dans vos capabilities pour le désactiver. Vous n'avez pas besoin d'installer les pilotes vous-même : définissez un `browserName` et WebdriverIO télécharge et démarre le Chromedriver, Geckodriver ou Edgedriver correspondant. Il installe également Chrome, Chromium ou Firefox lorsqu'aucune installation locale n'est trouvée. Microsoft Edge doit déjà être installé, et Safaridriver est fourni avec macOS. Le même testrunner peut également exécuter des tests à l'intérieur du navigateur avec le Browser Runner. Cela couvre les tests unitaires et de composants pour React, Vue, Svelte, SolidJS, Preact, Lit et Stencil.
 
-## Démarrage rapide
+## Démarrage rapide {#quick-start}
 
 Créez un projet de manière interactive avec `npm init wdio@latest .`. Passer `--yes` sélectionne les valeurs par défaut : Mocha, Chrome et les page objects. Pour configurer un projet manuellement, installez le testrunner, un adaptateur de framework, un reporter et `tsx` pour TypeScript :
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 Chaque capability dispose de ses propres processus workers, donc cela exécute la spec à la fois dans Chrome et Firefox. Les autres valeurs valides de `browserName` sont `chromium`, `msedge` et `safari`. Pour une exécution headless, ajoutez des arguments de navigateur tels que `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. Consultez [Exécuter le navigateur en mode headless](/docs/capabilities#run-browser-headless) pour Firefox et Edge ; Safari n'a pas de mode headless.
 
-## Choisissez votre parcours
+## Choisissez votre parcours {#choose-your-path}
 
 Tests de bout en bout sur plusieurs navigateurs :
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Le Browser Runner nécessite `@wdio/browser-runner`. Le preset React nécessite également `@vitejs/plugin-react`, et les guides recommandent `@testing-library/react` pour le rendu. Des presets existent pour `vue`, `svelte`, `solid`, `react`, `preact` et `stencil`. Pour tout le reste, utilisez plutôt `viteConfig`.
 
-## Dépannage
+## Dépannage {#troubleshooting}
 
 - Chrome ne démarre pas en CI avec « user data directory is already in use » ou « DevToolsActivePort file doesn't exist » : consultez [Headless et serveurs d'affichage](/docs/headless-and-display-servers#troubleshooting).
 - Les tests de survol ou de `moveTo()` échouent de manière intermittente avec un navigateur visible et des workers parallèles, sous Windows ou sous Xvfb sous Linux : lorsque la fenêtre du navigateur d'un autre worker s'ouvre ou se ferme sous le pointeur du système, la page située en dessous reçoit de véritables événements de souris. Exécutez en mode headless, avec `wdio run --headless` ou les arguments décrits dans [Exécuter le navigateur en mode headless](/docs/capabilities#run-browser-headless). Sous Linux, [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`) permet également d'éviter ce problème.
@@ -127,7 +127,7 @@ Le Browser Runner nécessite `@wdio/browser-runner`. Le preset React nécessite 
 - Les pilotes ou les navigateurs ne peuvent pas être téléchargés derrière un proxy : consultez [Hôte de téléchargement de pilote personnalisé](/docs/capabilities#custom-driver-download-host) et [Configuration du proxy](/docs/proxy).
 - Tests instables : consultez [Relancer les tests instables](/docs/retry) et [Débogage](/docs/debugging).
 
-## Étapes suivantes
+## Étapes suivantes {#next-steps}
 
 - Référence de [Configuration](/docs/configuration) pour chaque option de `wdio.conf.ts`.
 - [Configuration TypeScript](/docs/typescript) et [Frameworks](/docs/frameworks) (Mocha, Jasmine, Cucumber).

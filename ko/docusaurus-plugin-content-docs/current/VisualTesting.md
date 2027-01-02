@@ -7,7 +7,7 @@ description: "@wdio/visual-service를 사용하여 화면, 요소 또는 전체 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## 무엇을 할 수 있나요?
+## 무엇을 할 수 있나요? {#what-can-it-do}
 
 WebdriverIO는 다음 환경에서 화면, 요소 또는 전체 페이지에 대한 이미지 비교 기능을 제공합니다.
 
@@ -64,7 +64,7 @@ v11의 일부 수정 사항으로 인해 기준 이미지가 한 번 변경될 �
 
 :::
 
-## 설치
+## 설치 {#installation}
 
 가장 쉬운 방법은 다음 명령어로 `@wdio/visual-service`를 `package.json`의 dev-dependency로 추가하는 것입니다.
 
@@ -78,7 +78,7 @@ npm install --save-dev @wdio/visual-service
 npm install --save-dev @wdio/visual-service@10
 ```
 
-## 사용법
+## 사용법 {#usage}
 
 `@wdio/visual-service`는 일반 서비스처럼 사용할 수 있습니다. 설정 파일에서 다음과 같이 설정할 수 있습니다.
 
@@ -112,7 +112,7 @@ export const config = {
 
 WebdriverIO 설정에 추가한 후에는 [테스트](/docs/visual-testing/writing-tests)에 시각적 어설션을 추가할 수 있습니다.
 
-### Capabilities
+### Capabilities {#capabilities}
 Visual Testing 모듈을 사용하기 위해 **capabilities에 추가 옵션을 넣을 필요는 없습니다**. 하지만 경우에 따라 `logName`과 같은 추가 메타데이터를 시각적 테스트에 추가하고 싶을 수 있습니다.
 
 `logName`을 사용하면 각 capability에 사용자 지정 이름을 할당할 수 있으며, 이 이름을 이미지 파일 이름에 포함할 수 있습니다. 이는 서로 다른 브라우저, 기기 또는 구성에서 촬영된 스크린샷을 구분할 때 특히 유용합니다.
@@ -159,7 +159,7 @@ export const config = {
 };
 ```
 
-#### 작동 방식
+#### 작동 방식 {#how-it-works}
 1. `logName` 설정:
 
     - `capabilities` 섹션에서 각 브라우저 또는 기기에 고유한 `logName`을 할당합니다. 예를 들어, `chrome-mac-15`는 macOS 버전 15의 Chrome에서 실행되는 테스트를 나타냅니다.
@@ -178,7 +178,7 @@ export const config = {
 
     -capabilities에 `logName`이 설정되지 않은 경우, `formatImageName` 옵션은 파일 이름에 이를 빈 문자열로 표시합니다(`homepage--15-1920x1080.png`)
 
-### WebdriverIO multi-remote
+### WebdriverIO multi-remote {#webdriverio-multi-remote}
 
 [multi-remote](https://webdriver.io/docs/multiremote/)도 지원합니다. 이것이 제대로 작동하려면 아래와 같이 capabilities에 `wdio-ics:options`를
 추가해야 합니다. 이렇게 하면 각 스크린샷이 고유한 이름을 갖게 됩니다.
@@ -217,7 +217,7 @@ export const config = {
 };
 ```
 
-### 프로그래밍 방식으로 실행하기
+### 프로그래밍 방식으로 실행하기 {#running-programmatically}
 
 다음은 `remote` 옵션을 통해 `@wdio/visual-service`를 사용하는 최소한의 예제입니다.
 
@@ -250,7 +250,7 @@ await browser.checkFullPageScreen("examplePaged", {});
 await browser.deleteSession();
 ```
 
-### 웹사이트 탭 이동
+### 웹사이트 탭 이동 {#tabbing-through-a-website}
 
 키보드 <kbd>TAB</kbd> 키를 사용하여 웹사이트의 접근성을 확인할 수 있습니다. 접근성의 이 부분을 테스트하는 것은 항상 시간이 많이 걸리는 (수동) 작업이었고 자동화하기도 상당히 어려웠습니다.
 `saveTabbablePage`와 `checkTabbablePage` 메서드를 사용하면 이제 웹사이트에 선과 점을 그려 탭 순서를 검증할 수 있습니다.
@@ -265,7 +265,7 @@ await browser.deleteSession();
 
 :::
 
-#### 작동 방식
+#### 작동 방식 {#how-does-it-work}
 
 두 메서드 모두 웹사이트에 `canvas` 요소를 생성하고, 최종 사용자가 TAB을 사용할 경우 어디로 이동하는지 보여주는 선과 점을 그립니다. 그런 다음 흐름을 한눈에 파악할 수 있도록 전체 페이지 스크린샷을 생성합니다.
 
@@ -278,17 +278,17 @@ await browser.deleteSession();
 탭 이동 흐름을 기준 이미지와 비교하려면 `checkTabbablePage` 메서드를 사용할 수 있습니다. 두 메서드를 함께 사용할 **필요는 없습니다**. 기준 이미지가 이미 생성되어 있다면(서비스를 인스턴스화할 때 `autoSaveBaseline: true`를 제공하면 자동으로 생성될 수 있습니다),
 `checkTabbablePage`는 먼저 _실제(actual)_ 이미지를 생성한 다음 기준 이미지와 비교합니다.
 
-##### 옵션
+##### 옵션 {#options}
 
 두 메서드 모두 `saveFullPageScreen` 또는 `compareFullPageScreen`과 동일한 옵션을 사용합니다.
 
-#### 예제
+#### 예제 {#example}
 
 다음은 [guinea pig 웹사이트](https://guinea-pig.webdriver.io/image-compare.html)에서 탭 이동이 작동하는 예시입니다.
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### 실패한 시각적 스냅샷 자동 업데이트
+### 실패한 시각적 스냅샷 자동 업데이트 {#automatically-update-failed-visual-snapshots}
 
 명령줄에 `--update-visual-baseline` 인수를 추가하여 기준 이미지를 업데이트할 수 있습니다. 이렇게 하면
 
@@ -313,11 +313,11 @@ info/debug 모드로 로그를 실행하면 다음과 같은 로그가 추가되
 [0-0] ..........
 ```
 
-## Typescript 지원
+## Typescript 지원 {#typescript-support}
 
 이 모듈은 TypeScript를 지원하므로, Visual Testing 서비스를 사용할 때 자동 완성, 타입 안전성 및 향상된 개발자 경험의 이점을 누릴 수 있습니다.
 
-### 1단계: 타입 정의 추가
+### 1단계: 타입 정의 추가 {#step-1-add-type-definitions}
 TypeScript가 모듈 타입을 인식하도록 하려면 tsconfig.json의 types 필드에 다음 항목을 추가하세요.
 
 ```json
@@ -328,7 +328,7 @@ TypeScript가 모듈 타입을 인식하도록 하려면 tsconfig.json의 types 
 }
 ```
 
-### 2단계: 서비스 옵션에 대한 타입 안전성 활성화
+### 2단계: 서비스 옵션에 대한 타입 안전성 활성화 {#step-2-enable-type-safety-for-service-options}
 서비스 옵션에 타입 검사를 적용하려면 WebdriverIO 설정을 업데이트하세요.
 
 ```ts
@@ -357,23 +357,23 @@ export const config = {
 };
 ```
 
-## 시스템 요구 사항
+## 시스템 요구 사항 {#system-requirements}
 
-### 버전 10 이상 (현재)
+### 버전 10 이상 (현재) {#version-10-and-up-current}
 
 버전 10 이상에서는 일반적인 [프로젝트 요구 사항](/docs/gettingstarted#system-requirements) 외에 추가적인 시스템 의존성이 없습니다. 지각 기반 이미지 비교에는 [Pixelmatch](https://github.com/mapbox/pixelmatch)를, 이미지 인코딩/디코딩에는 [fast-png](https://github.com/image-js/fast-png)를 사용합니다. 둘 다 네이티브 의존성이 전혀 없는 순수 JavaScript입니다.
 
 버전 11은 WebdriverIO v10과 Node.js 22.23.4+, 24.22.1+ 또는 26.12.1+가 필요합니다. 버전 10은 WebdriverIO v9(9.29.1 이상) 및 v10에서 작동합니다.
 
-### 버전 5 ~ 9 (레거시)
+### 버전 5 ~ 9 (레거시) {#version-5-to-9-legacy}
 
 버전 5부터 9까지는 네이티브 의존성이 전혀 없이 완전히 JavaScript로 작성된 Node용 이미지 처리 라이브러리인 [Jimp](https://github.com/jimp-dev/jimp)를 사용했습니다. 추가적인 시스템 의존성은 필요하지 않았습니다.
 
-### 버전 4 이하
+### 버전 4 이하 {#version-4-and-lower}
 
 버전 4 이하에서는 이 모듈이 Node.js용 canvas 구현체인 [Canvas](https://github.com/Automattic/node-canvas)에 의존합니다. Canvas는 [Cairo](https://cairographics.org/)에 의존합니다.
 
-#### 설치 세부 정보
+#### 설치 세부 정보 {#installation-details}
 
 기본적으로 macOS, Linux, Windows용 바이너리는 프로젝트의 `npm install` 중에 다운로드됩니다. 지원되지 않는 OS나 프로세서 아키텍처를 사용하는 경우 모듈이 시스템에서 컴파일됩니다. 이를 위해서는 Cairo와 Pango를 포함한 여러 의존성이 필요합니다.
 

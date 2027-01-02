@@ -12,7 +12,7 @@ description: "قم بمحاكاة طلبات الشبكة والاستجابات
 
 :::
 
-## إنشاء محاكاة
+## إنشاء محاكاة {#creating-a-mock}
 
 قبل أن تتمكن من تعديل أي استجابات، يجب عليك تحديد محاكاة أولاً. يتم وصف هذه المحاكاة بواسطة عنوان URL للمورد ويمكن تصفيتها حسب [طريقة الطلب](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) أو [الترويسات](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). تتم مطابقة المورد باستخدام [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern)، حيث يطابق `*` أي تسلسل من الأحرف. تتم مطابقة عنوان URL بدون بروتوكول مع مسار الطلب فقط، لذا فإن `*/users/list` يطابق ذلك المسار على أي أصل:
 
@@ -51,11 +51,11 @@ const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' 
 
 :::
 
-## تحديد استجابات مخصصة
+## تحديد استجابات مخصصة {#specifying-custom-responses}
 
 بمجرد تحديد المحاكاة، يمكنك تحديد استجابات مخصصة لها. يمكن أن تكون هذه الاستجابات المخصصة إما كائنًا للرد بـ JSON، أو ملفًا محليًا للرد ببيانات تجريبية مخصصة (fixture)، أو مورد ويب لاستبدال الاستجابة بمورد من الإنترنت.
 
-### محاكاة طلبات API
+### محاكاة طلبات API {#mocking-api-requests}
 
 لمحاكاة طلبات API حيث تتوقع استجابة JSON، كل ما عليك فعله هو استدعاء `respond` على كائن المحاكاة مع كائن عشوائي تريد إرجاعه، على سبيل المثال:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### محاكاة الموارد النصية
+### محاكاة الموارد النصية {#mocking-text-resources}
 
 إذا كنت ترغب في تعديل الموارد النصية مثل ملفات JavaScript أو CSS أو غيرها من الموارد النصية، يمكنك ببساطة تمرير مسار ملف وسيستبدل WebdriverIO المورد الأصلي به، على سبيل المثال:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### إعادة توجيه موارد الويب
+### إعادة توجيه موارد الويب {#redirect-web-resources}
 
 يمكنك أيضًا ببساطة استبدال مورد ويب بمورد ويب آخر إذا كانت الاستجابة المطلوبة مستضافة بالفعل على الويب. يعمل هذا مع موارد الصفحة الفردية وكذلك مع صفحة الويب نفسها، على سبيل المثال:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // يُرجع "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### الاستجابات الديناميكية
+### الاستجابات الديناميكية {#dynamic-responses}
 
 إذا كانت استجابة المحاكاة تعتمد على استجابة المورد الأصلي، يمكنك أيضًا تعديل المورد ديناميكيًا عن طريق تمرير دالة تتلقى الاستجابة الأصلية كمعلمة وتعيّن المحاكاة بناءً على القيمة المُرجعة، على سبيل المثال:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## إلغاء المحاكاة
+## إلغاء المحاكاة {#aborting-mocks}
 
 بدلاً من إرجاع استجابة مخصصة، يمكنك أيضًا ببساطة إلغاء الطلب بأحد أخطاء HTTP التالية:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## الجواسيس
+## الجواسيس {#spies}
 
 كل محاكاة هي تلقائيًا جاسوس يحسب عدد الطلبات التي أجراها المتصفح إلى ذلك المورد. إذا لم تطبق استجابة مخصصة أو سبب إلغاء على المحاكاة، فإنها تستمر بالاستجابة الافتراضية التي ستتلقاها عادةً. يتيح لك هذا التحقق من عدد المرات التي أجرى فيها المتصفح الطلب، على سبيل المثال إلى نقطة نهاية API معينة.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 إذا كنت بحاجة إلى الانتظار حتى يتم الرد على طلب مطابق، استخدم `mock.waitForResponse(options)`. راجع مرجع API: [waitForResponse](/docs/api/mock/waitForResponse).
 
-## التحكم المتعدد عن بُعد (Multi-remote)
+## التحكم المتعدد عن بُعد (Multi-remote) {#multi-remote}
 
 في متصفح [multi-remote](/docs/multiremote)، يُرجع `mock()` كائن `MultiRemoteMock` بدلاً من `Mock` واحد. تعمل الدوال مثل `respond()` و`restore()` على كل نسخة. ينتظر `waitForResponse()` حتى تحصل كل نسخة على استجابة مطابقة. تبقى الطلبات الملتقطة على المحاكاة الخاصة بذلك المتصفح:
 

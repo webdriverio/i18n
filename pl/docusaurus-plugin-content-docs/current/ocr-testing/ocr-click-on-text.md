@@ -6,15 +6,15 @@ description: "Kliknij element na podstawie jego widocznego tekstu za pomocą ocr
 
 Kliknij element na podstawie podanych tekstów. Polecenie wyszuka podany tekst i spróbuje znaleźć dopasowanie w oparciu o logikę rozmytą (Fuzzy Logic) z [Fuse.js](https://fusejs.io/). Oznacza to, że nawet jeśli podasz selektor z literówką lub znaleziony tekst nie będzie w 100% zgodny, polecenie i tak spróbuje zwrócić element. Zobacz [logi](#logs) poniżej.
 
-## Użycie
+## Użycie {#usage}
 
 ```js
 await browser.ocrClickOnText({ text: "Start3d" });
 ```
 
-## Wynik
+## Wynik {#output}
 
-### Logi
+### Logi {#logs}
 
 ```log
 # Nadal znajduje dopasowanie, mimo że szukaliśmy "Start3d", a znaleziony tekst to "Started"
@@ -23,35 +23,35 @@ await browser.ocrClickOnText({ text: "Start3d" });
 [0-0] 2024-05-25T05:05:21.022Z INFO @wdio/ocr-service:ocrGetElementPositionByText: Multiple matches were found based on the word "Start3d". The match "Started" with score "85.71%" will be used.
 ```
 
-### Obraz
+### Obraz {#image}
 
 W swoim (domyślnym) [`imagesFolder`](./getting-started#imagesfolder) znajdziesz obraz ze znacznikiem pokazującym, gdzie moduł kliknął.
 
 ![Process steps](/img/ocr/ocr-click-on-text-target.jpg)
 
-## Opcje
+## Opcje {#options}
 
-### `text`
+### `text` {#text}
 
 <Option type="string" required="yes">
 
 Tekst, który chcesz wyszukać, aby go kliknąć.
 
 </Option>
-#### Przykład
+#### Przykład {#example}
 
 ```js
 await browser.ocrClickOnText({ text: "WebdriverIO" });
 ```
 
-### `clickDuration`
+### `clickDuration` {#clickduration}
 
 <Option type="number" default="500 milliseconds" required="no">
 
 Czas trwania kliknięcia. Jeśli chcesz, możesz również utworzyć „długie kliknięcie”, zwiększając ten czas.
 
 </Option>
-#### Przykład
+#### Przykład {#example-1}
 
 ```js
 await browser.ocrClickOnText({
@@ -60,14 +60,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `contrast`
+### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="no">
 
 Im wyższy kontrast, tym ciemniejszy obraz i odwrotnie. Może to pomóc w znalezieniu tekstu na obrazie. Akceptuje wartości od `-1` do `1`.
 
 </Option>
-#### Przykład
+#### Przykład {#example-2}
 
 ```js
 await browser.ocrClickOnText({
@@ -76,14 +76,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `haystack`
+### `haystack` {#haystack}
 
 <Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
 Jest to obszar wyszukiwania na ekranie, w którym OCR ma szukać tekstu. Może to być element lub prostokąt zawierający `x`, `y`, `width` i `height`
 
 </Option>
-#### Przykład
+#### Przykład {#example-3}
 
 ```js
 await browser.ocrClickOnText({
@@ -109,14 +109,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `language`
+### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Język, który będzie rozpoznawany przez Tesseract. Więcej informacji można znaleźć [tutaj](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions), a obsługiwane języki [tutaj](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-#### Przykład
+#### Przykład {#example-4}
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
@@ -127,7 +127,7 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `relativePosition`
+### `relativePosition` {#relativeposition}
 
 <Option type="object" required="no">
 
@@ -149,14 +149,14 @@ Następujące kombinacje są **NIEDOZWOLONE**
 :::
 
 </Option>
-#### `relativePosition.above`
+#### `relativePosition.above` {#relativepositionabove}
 
 <Option type="number" required="no">
 
 Kliknij x pikseli powyżej (`above`) dopasowanego elementu.
 
 </Option>
-##### Przykład
+##### Przykład {#example-5}
 
 ```js
 await browser.ocrClickOnText({
@@ -167,14 +167,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.right`
+#### `relativePosition.right` {#relativepositionright}
 
 <Option type="number" required="no">
 
 Kliknij x pikseli na prawo (`right`) od dopasowanego elementu.
 
 </Option>
-##### Przykład
+##### Przykład {#example-6}
 
 ```js
 await browser.ocrClickOnText({
@@ -185,14 +185,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.below`
+#### `relativePosition.below` {#relativepositionbelow}
 
 <Option type="number" required="no">
 
 Kliknij x pikseli poniżej (`below`) dopasowanego elementu.
 
 </Option>
-##### Przykład
+##### Przykład {#example-7}
 
 ```js
 await browser.ocrClickOnText({
@@ -203,14 +203,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `relativePosition.left`
+#### `relativePosition.left` {#relativepositionleft}
 
 <Option type="number" required="no">
 
 Kliknij x pikseli na lewo (`left`) od dopasowanego elementu.
 
 </Option>
-##### Przykład
+##### Przykład {#example-8}
 
 ```js
 await browser.ocrClickOnText({
@@ -221,18 +221,18 @@ await browser.ocrClickOnText({
 });
 ```
 
-### `fuzzyFindOptions`
+### `fuzzyFindOptions` {#fuzzyfindoptions}
 
 Za pomocą poniższych opcji możesz zmienić logikę rozmytą używaną do wyszukiwania tekstu. Może to pomóc w znalezieniu lepszego dopasowania
 
-#### `fuzzyFindOptions.distance`
+#### `fuzzyFindOptions.distance` {#fuzzyfindoptionsdistance}
 
 <Option type="number" default="100" required="no">
 
 Określa, jak blisko lokalizacji rozmytej (określonej przez location) musi znajdować się dopasowanie. Dokładne dopasowanie litery, które znajduje się o distance znaków od lokalizacji rozmytej, zostanie ocenione jako całkowity brak dopasowania. Wartość distance równa 0 wymaga, aby dopasowanie znajdowało się dokładnie w określonej lokalizacji. Wartość distance równa 1000 wymagałaby, aby idealne dopasowanie znajdowało się w odległości do 800 znaków od lokalizacji, aby zostało znalezione przy progu (threshold) 0.8.
 
 </Option>
-##### Przykład
+##### Przykład {#example-9}
 
 ```js
 await browser.ocrClickOnText({
@@ -243,14 +243,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.location`
+#### `fuzzyFindOptions.location` {#fuzzyfindoptionslocation}
 
 <Option type="number" default="0" required="no">
 
 Określa, w którym mniej więcej miejscu tekstu oczekuje się znalezienia wzorca.
 
 </Option>
-##### Przykład
+##### Przykład {#example-10}
 
 ```js
 await browser.ocrClickOnText({
@@ -261,14 +261,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.threshold`
+#### `fuzzyFindOptions.threshold` {#fuzzyfindoptionsthreshold}
 
 <Option type="number" default="0.6" required="no">
 
 W którym momencie algorytm dopasowujący się poddaje. Próg równy 0 wymaga idealnego dopasowania (zarówno liter, jak i lokalizacji), a próg równy 1.0 dopasuje wszystko.
 
 </Option>
-##### Przykład
+##### Przykład {#example-11}
 
 ```js
 await browser.ocrClickOnText({
@@ -279,14 +279,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.isCaseSensitive`
+#### `fuzzyFindOptions.isCaseSensitive` {#fuzzyfindoptionsiscasesensitive}
 
 <Option type="boolean" default="false" required="no">
 
 Określa, czy wyszukiwanie ma uwzględniać wielkość liter.
 
 </Option>
-##### Przykład
+##### Przykład {#example-12}
 
 ```js
 await browser.ocrClickOnText({
@@ -297,14 +297,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.minMatchCharLength`
+#### `fuzzyFindOptions.minMatchCharLength` {#fuzzyfindoptionsminmatchcharlength}
 
 <Option type="number" default="2" required="no">
 
 Zwrócone zostaną tylko te dopasowania, których długość przekracza tę wartość. (Na przykład, jeśli chcesz zignorować w wyniku dopasowania jednoznakowe, ustaw tę wartość na 2)
 
 </Option>
-##### Przykład
+##### Przykład {#example-13}
 
 ```js
 await browser.ocrClickOnText({
@@ -315,14 +315,14 @@ await browser.ocrClickOnText({
 });
 ```
 
-#### `fuzzyFindOptions.findAllMatches`
+#### `fuzzyFindOptions.findAllMatches` {#fuzzyfindoptionsfindallmatches}
 
 <Option type="number" default="false" required="no">
 
 Gdy ustawione na `true`, funkcja dopasowująca będzie kontynuować do końca wzorca wyszukiwania, nawet jeśli idealne dopasowanie zostało już znalezione w ciągu znaków.
 
 </Option>
-##### Przykład
+##### Przykład {#example-14}
 
 ```js
 await browser.ocrClickOnText({

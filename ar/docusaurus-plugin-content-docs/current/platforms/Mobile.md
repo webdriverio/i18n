@@ -6,7 +6,7 @@ description: إعداد وتشغيل اختبارات WebdriverIO للتطبيق
 
 يقوم WebdriverIO بأتمتة Android وiOS من خلال [Appium](/docs/appium)، الذي يتحدث بروتوكول WebDriver. تستخدم اختباراتك نفس كائن `browser` (المعروف أيضًا باسم `driver`)، ومحددات `$`/`$$` ومطابقات `expect` المستخدمة في اختبارات المتصفح. يوجّه Appium كل جلسة إلى مشغّل منصة يتم اختياره عبر `appium:automationName`. بالنسبة لـ Android يكون ذلك `UiAutomator2`، مع Espresso كبديل يتيح استراتيجيات محددات إضافية. أما بالنسبة لـ iOS وiPadOS فهو `XCUITest`. باستخدام هذه المشغّلات يمكنك اختبار التطبيقات الأصلية وتطبيقات الويب على الهاتف المحمول في Chrome على Android أو Safari على iOS. يمكنك أيضًا اختبار التطبيقات الهجينة، مع التبديل بين السياق الأصلي وعروض الويب (webviews) المضمّنة. يمكن تشغيل الجلسات على محاكيات Android ومحاكيات iOS والأجهزة الحقيقية أو سحابات الأجهزة مثل Sauce Labs وBrowserStack وTestingBot وTestMu AI. تقوم خدمة [`@wdio/appium-service`](/docs/appium-service) بتشغيل خادم Appium محلي وإيقافه نيابةً عنك. وفوق واجهة برمجة Appium الأساسية، يضيف WebdriverIO [أوامر الهاتف المحمول](/docs/api/mobile) متعددة المنصات مثل `tap` و`swipe` و`longPress` و`scrollIntoView` و`switchContext`.
 
-## البدء السريع
+## البدء السريع {#quick-start}
 
 المتطلبات المسبقة: Android Studio مع Android SDK ومحاكي لـ Android؛ وXcode ومحاكي على macOS لـ iOS. يرشدك الأمر `npx appium-installer` خلال إعداد البيئة، ويقوم الأمر `npm init wdio@latest .` بإنشاء هيكل مشروع للهاتف المحمول (اختر Android أو iOS). للإعداد يدويًا:
 
@@ -94,7 +94,7 @@ npx wdio run ./wdio.conf.ts
 
 بالنسبة لتطبيقات الويب على iOS، استخدم `platformName: 'iOS'` و`browserName: 'Safari'` و`'appium:automationName': 'XCUITest'`.
 
-## اختر مسارك
+## اختر مسارك {#choose-your-path}
 
 - [إعداد Appium](/docs/appium): المنصات التي يغطيها Appium (iOS وAndroid وTizen وتطبيقات التلفاز) وكيفية تثبيت سلسلة الأدوات.
 - [خدمة Appium](/docs/appium-service): خيارات الخدمة (`args` و`command` و`logPath`)، والأمر `npx start-appium-inspector` لفتح Appium Inspector، ومُحسِّن تجريبي لمحددات XPath البطيئة.
@@ -108,14 +108,14 @@ npx wdio run ./wdio.conf.ts
 
 إن محاكاة منفذ عرض جهاز في متصفح سطح المكتب باستخدام [`browser.emulate('device', ...)`](/docs/emulation) ليست اختبارًا للهاتف المحمول. تختلف محركات متصفحات سطح المكتب عن محركات الهاتف المحمول، لذا استخدم Appium مع متصفح هاتف محمول حقيقي بدلًا من ذلك.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 - الجلسة لا تبدأ: تأكد من تثبيت مشغّل Appium الخاص بـ `appium:automationName` لديك وأن المحاكي قيد التشغيل. استخدم `port: 4723` ما لم تكن قد غيّرت منفذ Appium.
 - لا يستطيع iOS العثور على عرض ويب: جرّب `appium:webviewConnectRetries` أو `appium:webviewConnectTimeout` أو `appium:includeSafariInWebviews` (راجع [التطبيقات الهجينة](/docs/api/mobile#hybrid-apps)).
 - عرض الويب على Android بطيء في الظهور: اضبط `androidWebviewConnectionRetryTime` و`androidWebviewConnectTimeout` على `getContexts`/`switchContext`.
 - لا يتم العثور على عناصر واجهة Flutter باستخدام المحددات الأصلية: هذا متوقع. استخدم مشغّل Flutter والباحثات (finders) الموضحة في [دليل Flutter](/docs/flutter-testing/introduction).
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - مراجع [التكوين](/docs/configuration) و[الإمكانيات](/docs/capabilities).
 - [نمط كائن الصفحة](/docs/pageobjects) لمشاركة الشاشات بين مواصفات Android وiOS.

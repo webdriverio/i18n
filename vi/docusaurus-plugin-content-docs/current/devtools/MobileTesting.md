@@ -11,7 +11,7 @@ DevTools ghi lại các phiên Appium ở cả chế độ live và [Trace Mode]
 
 Để tìm hiểu vì sao một bài kiểm thử Appium thất bại, hãy làm theo [Gỡ lỗi bài kiểm thử Appium](/docs/devtools/debug-appium-tests). Trang này là tài liệu tham khảo về những gì được ghi lại và cách chạy các ví dụ.
 
-## Ba loại phiên
+## Ba loại phiên {#three-kinds-of-session}
 
 | Phiên | Có tài liệu | Những gì được ghi lại |
 |---|---|---|
@@ -21,13 +21,13 @@ DevTools ghi lại các phiên Appium ở cả chế độ live và [Trace Mode]
 
 Yếu tố phân biệt là **tên trình duyệt trong capabilities**, không phải thiết bị: trình duyệt di động khai báo tên trình duyệt, ứng dụng native thì không. Cũng không bắt buộc phải có thiết bị — một phiên Mac2, WinAppDriver hoặc tvOS không có tài liệu và được xử lý theo cùng cách.
 
-## Ứng dụng hybrid và context đang hoạt động
+## Ứng dụng hybrid và context đang hoạt động {#hybrid-apps-and-the-active-context}
 
 Ứng dụng hybrid là trường hợp mà chỉ riêng capabilities không thể trả lời, vì câu trả lời thay đổi trong quá trình chạy. Appium báo cáo hoặc `NATIVE_APP` hoặc một context webview, và **bất cứ thứ gì không phải `NATIVE_APP` đều được coi là webview** — tiền tố `WEBVIEW_` chỉ là một quy ước, và nếu không làm vậy thì một driver đặt tên webview theo cách khác sẽ bị bỏ qua việc ghi lại DOM.
 
 Việc theo dõi context không tốn thêm lượt gọi khứ hồi nào: lệnh chuyển context mang đích đến ngay trong các đối số của nó, và một lần chuyển thất bại sẽ bị bỏ qua.
 
-## Hỗ trợ của các adapter
+## Hỗ trợ của các adapter {#adapter-support}
 
 Cả bốn adapter đều phát hiện phiên native và bỏ qua việc ghi lại phía trang trên phiên đó. Chúng chỉ khác nhau ở ứng dụng hybrid:
 
@@ -58,13 +58,13 @@ Cả bốn adapter đều phát hiện phiên native và bỏ qua việc ghi l�
 
 **Bản thân thiết bị** không cần adapter hỗ trợ: thông tin thiết bị được suy ra từ capabilities của phiên bởi trace exporter dùng chung khi đưa vào archive, và bởi dashboard đối với phiên live mà adapter không gửi thông tin này. Vì vậy mọi adapter đều có khung thiết bị.
 
-## Trong dashboard
+## Trong dashboard {#in-the-dashboard}
 
 Một bản ghi trên điện thoại được đóng khung như thiết bị: một cột thiết bị chiếm toàn bộ chiều cao với danh sách hành động và dock bên cạnh, ở **cả** chế độ live lẫn [trace player](/docs/devtools/trace-player). `context-options` của trace ghi lại nền tảng, model và phiên bản OS, được đọc lại khi mở để player gắn nhãn khung mà không cần đoán.
 
 Trên phiên native, tab A11y và dữ liệu phần tử đến từ cây XML của nền tảng (page source của nó, được mọi adapter đọc một lần cho mỗi hành động trong trace mode) thay vì DOM, nên các locator có dạng `android=new UiSelector()…` hoặc `-ios predicate string:…` thay vì CSS hay XPath trên HTML. Việc đọc page source là phần tốn kém của một bản ghi native (chiếm phần lớn trên iOS); `DEVTOOLS_CAPTURE_TIMING=1` báo cáo nó dưới dạng probe `pageSource` (xem [Đo chi phí ghi lại](/docs/devtools/wdio/trace-mode#measuring-capture-cost)).
 
-## Network của ứng dụng native
+## Network của ứng dụng native {#native-app-network}
 
 Ứng dụng native không có tài liệu và Appium không cung cấp sự kiện network BiDi, nên mặc định tab Network của phiên native sẽ trống. Thay vào đó, mọi adapter đều có thể đọc lưu lượng của ứng dụng từ plugin [appium-interceptor](https://github.com/AppiumTestDistribution/appium-interceptor-plugin), plugin này định tuyến thiết bị qua một proxy riêng. Cài đặt plugin và khởi động Appium cùng với nó:
 
@@ -135,7 +135,7 @@ Chỉ Appium 3: appium-interceptor 1.0.x khai báo peer là `appium@^3.0.1`, nê
 
 Điều này chỉ áp dụng cho phiên native; phiên trình duyệt di động đã ghi lại network của nó thông qua trang. Plugin hỗ trợ Android. Đối với lưu lượng HTTPS, ứng dụng phải tin cậy chứng chỉ mà plugin cài đặt trên thiết bị, điều mà bản build release thường không làm (xem cấu hình bảo mật mạng của Android).
 
-## Những gì trace di động không chứa
+## Những gì trace di động không chứa {#what-a-mobile-trace-does-not-contain}
 
 Các snapshot theo từng hành động được phát ra từ bên trong command hook, và Appium tuần tự hóa một probe phía sau lệnh mà nó đang quan sát. Do đó, ở những nơi phiên có tài liệu để probe, snapshot đó sẽ bị bỏ qua.
 
@@ -143,7 +143,7 @@ Trên thực tế: **các hành động trong webview của ứng dụng hybrid 
 
 Những thiếu sót này là có chủ đích. Chúng không phải lỗi ghi lại, và đây là điều quan trọng nhất cần biết trước khi gỡ lỗi một trace hybrid.
 
-## Chạy một ví dụ
+## Chạy một ví dụ {#running-an-example}
 
 Repo có một ví dụ di động cho mỗi adapter, và cả bốn đều chạy cùng một
 luồng, nên sự khác biệt giữa hai dashboard là sự khác biệt ở adapter
@@ -203,7 +203,7 @@ bàn phím số có ở cả hai.
 iOS — và `APPIUM_APP` trỏ ví dụ tới một ứng dụng thật. [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md)
 trong repo là hướng dẫn thiết lập đầy đủ.
 
-## iOS
+## iOS {#ios}
 
 ```sh
 DEVTOOLS_MOBILE_PLATFORM=ios pnpm demo:wdio:mobile
@@ -253,7 +253,7 @@ vì 13.x yêu cầu Appium 4 (xem [Appium 3 hay Appium 4](#appium-3-or-appium-4)
 đã chạy sẵn khi bạn cài driver sẽ báo rằng không tìm thấy
 XCUITest cho đến khi bạn khởi động lại nó.
 
-## Điều kiện tiên quyết
+## Điều kiện tiên quyết {#prerequisites}
 
 Chạy trên một Android emulator cục bộ cần, ngoài [Bắt đầu](/docs/devtools/getting-started):
 
@@ -263,7 +263,7 @@ Chạy trên một Android emulator cục bộ cần, ngoài [Bắt đầu](/doc
 4. **Một Chromedriver tương thích**, cho trình duyệt di động hoặc ứng dụng hybrid. Webview được điều khiển bởi Chromedriver, và tính năng tự động tải của Appium thường không có bản build khớp với Chrome trên system image, theo cả hai chiều. Lỗi xuất hiện dưới dạng `No Chromedriver found that can automate Chrome '<version>'` khi vào webview, trông giống lỗi ghi lại nhưng thực ra là thiếu sót về môi trường. Khởi động Appium với `--default-capabilities '{"appium:chromedriverExecutableDir": "<path>"}'` cùng với `--allow-insecure=uiautomator2:chromedriver_autodownload`. UiAutomator2 10.x trở lên còn kiểm tra file chromedriver với một allowlist SHA-256; hãy thêm `uiautomator2:chromedriver_allow_any_executable` vào cùng cờ đó khi nó từ chối file của bạn. **Một lần chạy ứng dụng native không cần những thứ này.**
 5. **Giao thức WebDriver Classic** cho WebdriverIO — lớp shim BiDi của Appium cho UiAutomator2 không triển khai mọi lệnh BiDi, nên hãy đặt `'wdio:enforceWebDriverClassic': true` trong khối capability.
 
-### Appium 3 hay Appium 4
+### Appium 3 hay Appium 4 {#appium-3-or-appium-4}
 
 Appium 4 cần Node `^22.22.2 || ^24.15.0 || >=26`, và mỗi phiên bản major của driver hỗ trợ một phiên bản major của Appium. `appium driver install uiautomator2` chọn driver mới nhất, mà trên server Appium 3 thì đó là driver server không thể nạp, nên trên Appium 3 hãy chỉ định phiên bản major:
 

@@ -13,11 +13,11 @@ Cách WebdriverIO tự động hóa một ứng dụng desktop phụ thuộc và
 | Tauri | Có | Có | Có | `@wdio/tauri-service` (plugin nhúng, `tauri-driver` hoặc CrabNebula) |
 | Dioxus | Có | Có | Có | `@wdio/dioxus-service` (driver nhúng; driver bên ngoài chỉ trên Windows) |
 
-## Bắt đầu nhanh
+## Bắt đầu nhanh {#quick-start}
 
 `npm create wdio@latest ./` tạo khung cho tất cả các loại này. Chọn "Desktop Testing - of Electron, Tauri, Dioxus, or macOS Applications" rồi chọn framework của bạn. Mọi cấu hình dưới đây cũng cần `@wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/spec-reporter tsx` và một tệp `tsconfig.json` với `"types": ["node", "@wdio/globals/types", "@wdio/mocha-framework"]`.
 
-### Electron (macOS, Windows, Linux)
+### Electron (macOS, Windows, Linux) {#electron-macos-windows-linux}
 
 ```sh
 npm install --save-dev @wdio/electron-service
@@ -58,7 +58,7 @@ describe('Electron Testing', () => {
 
 Sử dụng `browser.electron.execute((electron, ...args) => { ... })` để chạy mã trong main process, và `browser.electron.mock()` để mock các API của Electron.
 
-### Ứng dụng macOS native (Appium Mac2)
+### Ứng dụng macOS native (Appium Mac2) {#native-macos-app-appium-mac2}
 
 ```sh
 npm install --save-dev @wdio/appium-service appium appium-mac2-driver
@@ -100,14 +100,14 @@ describe('MacOS Testing', () => {
 
 `appium:bundleId` chọn ứng dụng sẽ được khởi chạy khi bắt đầu session.
 
-### Tauri và Dioxus
+### Tauri và Dioxus {#tauri-and-dioxus}
 
 Cả hai đều cần bổ sung phía Rust vào ứng dụng của bạn, vì vậy hãy làm theo hướng dẫn bắt đầu nhanh của chúng:
 
 - Tauri: thêm crate `tauri-plugin-wdio-webdriver` (provider nhúng), sau đó sử dụng `services: [['tauri', { appBinaryPath: './src-tauri/target/release/my-tauri-app', driverProvider: 'embedded' }]]`. Xem [Tauri Quick Start](/docs/desktop-testing/tauri/quick-start).
 - Dioxus: thêm crate `wdio-dioxus-bridge` và tạo một bản build debug (`cargo build`). Sau đó sử dụng `services: [['dioxus', { driverProvider: 'embedded' }]]` với `browserName: 'dioxus'` và `'dioxus:options': { application: './target/debug/my-app' }`. Xem [Dioxus Quick Start](/docs/desktop-testing/dioxus/quick-start).
 
-## Chọn hướng đi của bạn
+## Chọn hướng đi của bạn {#choose-your-path}
 
 - [macOS](/docs/desktop-testing/macos): ứng dụng macOS native với Appium và driver Mac2.
 - [Windows](/docs/desktop-testing/windows): tình trạng hiện tại của việc tự động hóa ứng dụng Windows native.
@@ -116,7 +116,7 @@ Cả hai đều cần bổ sung phía Rust vào ứng dụng của bạn, vì v�
 - [Dioxus](/docs/desktop-testing/dioxus): [hỗ trợ nền tảng](/docs/desktop-testing/dioxus/platform-support), [cấu hình](/docs/desktop-testing/dioxus/configuration), [cài đặt bridge](/docs/desktop-testing/dioxus/plugin-setup), [chế độ trình duyệt](/docs/desktop-testing/dioxus/browser-mode) (kiểm thử chỉ phần frontend trong Chrome với các lệnh được mock), [ví dụ sử dụng](/docs/desktop-testing/dioxus/usage-examples) và [tham chiếu API](/docs/desktop-testing/dioxus/api).
 - [Multi-remote](/docs/multiremote): các service Electron, Tauri và Dioxus hỗ trợ session multi-remote, ví dụ hai instance ứng dụng trong một bài kiểm thử.
 
-## Linux
+## Linux {#linux}
 
 Trên Linux, WebdriverIO điều khiển các ứng dụng Electron, Tauri và Dioxus. Những điều cần biết:
 
@@ -125,14 +125,14 @@ Trên Linux, WebdriverIO điều khiển các ứng dụng Electron, Tauri và D
 - Dioxus chỉ hỗ trợ provider `embedded` trên Linux, và việc build ứng dụng Dioxus yêu cầu các thư viện phát triển WebKitGTK.
 - Electron trên Ubuntu 24.04+ và các bản phân phối khác có bật AppArmor: đặt tùy chọn service `apparmorAutoInstall` nếu Electron không khởi động được.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
 - Electron: [Các vấn đề thường gặp](/docs/desktop-testing/electron/common-issues), ví dụ "DevToolsActivePort file doesn't exist" trong CI.
 - Tauri: [Khắc phục sự cố](/docs/desktop-testing/tauri/troubleshooting), bao gồm việc không khớp phiên bản giữa Edge WebDriver và WebView2.
 - Dioxus: [Khắc phục sự cố](/docs/desktop-testing/dioxus/troubleshooting).
 - macOS: xem dự án [Appium Mac2 Driver](https://appium.github.io/appium-mac2-driver/) để biết cách cài đặt dành riêng cho driver, chẳng hạn như Xcode.
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - Tham chiếu [Cấu hình](/docs/configuration) cho mọi tùy chọn của `wdio.conf.ts`.
 - Các tùy chọn của [Appium Service](/docs/appium-service) cho cấu hình Mac2.

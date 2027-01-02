@@ -10,7 +10,7 @@ WebdriverIO proporciona un framework de pruebas basado en Node.js con soporte na
 
 ---
 
-### El desafío arquitectónico: por qué Flutter es diferente
+### El desafío arquitectónico: por qué Flutter es diferente {#the-architectural-challenge-why-flutter-is-different}
 
 Al automatizar aplicaciones móviles nativas estándar (Kotlin/Java en Android o Swift/Objective-C en iOS), los drivers de Appium (`UiAutomator2` para Android, `XCUITest` para iOS) actúan como punto de acceso para inspeccionar e interactuar con la aplicación consultando el árbol de accesibilidad nativo del sistema operativo. Estos drivers leen los componentes de UI a nivel del sistema operativo (botones, campos de entrada, etiquetas) y los exponen a las herramientas de inspección y a los scripts de prueba mediante estrategias de localización estándar como ID, Accessibility ID o XPath.
 
@@ -18,12 +18,12 @@ Flutter funciona de manera diferente:
 
 Flutter no utiliza los componentes de UI nativos del sistema operativo. En su lugar, renderiza su UI directamente sobre un canvas mediante un motor gráfico alojado internamente. El framework dibuja sus propios widgets píxel a píxel.
 
-#### Impacto en la automatización tradicional
+#### Impacto en la automatización tradicional {#impact-on-traditional-automation}
 Para los drivers e inspectores nativos estándar, una aplicación Flutter a menudo aparece como una única superficie gráfica. Los widgets internos (como botones o campos de texto) no existen por defecto en el árbol de accesibilidad del sistema operativo. Como resultado, las estrategias de localización nativas estándar no pueden interactuar directamente con los widgets internos de Flutter.
 
 ---
 
-### Cómo WebdriverIO y Appium manejan Flutter
+### Cómo WebdriverIO y Appium manejan Flutter {#how-webdriverio-and-appium-handle-flutter}
 
 WebdriverIO y Appium proporcionan las herramientas necesarias para interactuar con el árbol de widgets interno de Flutter, pero necesitas instalar y configurar el driver y las extensiones de localización adecuadas para tu proyecto.
 

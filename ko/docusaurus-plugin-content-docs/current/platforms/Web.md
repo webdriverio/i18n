@@ -6,7 +6,7 @@ description: Chrome, Firefox, Microsoft Edge 및 Safari에서 WebdriverIO 엔드
 
 WebdriverIO는 표준 브라우저 드라이버를 통해 데스크톱 브라우저(Chrome, Chromium, Firefox, Microsoft Edge 및 Safari)를 자동화합니다. 기본적으로 클래식 WebDriver 프로토콜의 양방향 후속 프로토콜인 [WebDriver BiDi](/docs/automationProtocols) 세션을 열려고 시도합니다. BiDi는 네트워크 모킹 및 Web API 에뮬레이션과 같은 기능을 지원합니다. 이를 사용하지 않으려면 capabilities에서 `wdio:enforceWebDriverClassic: true`를 설정하세요. 드라이버를 직접 설치할 필요는 없습니다. `browserName`을 설정하면 WebdriverIO가 일치하는 Chromedriver, Geckodriver 또는 Edgedriver를 다운로드하고 시작합니다. 또한 로컬 설치가 발견되지 않으면 Chrome, Chromium 또는 Firefox를 설치합니다. Microsoft Edge는 이미 설치되어 있어야 하며, Safaridriver는 macOS에 기본 포함되어 있습니다. 동일한 테스트러너는 Browser Runner를 사용하여 브라우저 내부에서 테스트를 실행할 수도 있습니다. 이는 React, Vue, Svelte, SolidJS, Preact, Lit 및 Stencil에 대한 단위 테스트와 컴포넌트 테스트를 포함합니다.
 
-## 빠른 시작
+## 빠른 시작 {#quick-start}
 
 `npm init wdio@latest .`를 사용하여 대화형으로 프로젝트를 스캐폴딩하세요. `--yes`를 전달하면 기본값인 Mocha, Chrome 및 페이지 객체가 선택됩니다. 프로젝트를 수동으로 설정하려면 테스트러너, 프레임워크 어댑터, 리포터 및 TypeScript용 `tsx`를 설치하세요:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 각 capability는 자체 워커 프로세스를 가지므로, 이 명령은 Chrome과 Firefox 모두에서 스펙을 실행합니다. 그 외 유효한 `browserName` 값은 `chromium`, `msedge` 및 `safari`입니다. 헤드리스로 실행하려면 `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`와 같은 브라우저 인수를 추가하세요. Firefox 및 Edge의 경우 [브라우저 헤드리스 실행](/docs/capabilities#run-browser-headless)을 참조하세요. Safari에는 헤드리스 모드가 없습니다.
 
-## 경로 선택
+## 경로 선택 {#choose-your-path}
 
 브라우저 간 엔드투엔드 테스트:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Browser Runner에는 `@wdio/browser-runner`가 필요합니다. React 프리셋에는 `@vitejs/plugin-react`도 필요하며, 가이드에서는 렌더링을 위해 `@testing-library/react`를 권장합니다. 프리셋은 `vue`, `svelte`, `solid`, `react`, `preact` 및 `stencil`에 대해 제공됩니다. 그 외의 경우에는 대신 `viteConfig`를 사용하세요.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 - CI에서 Chrome이 "user data directory is already in use" 또는 "DevToolsActivePort file doesn't exist" 오류와 함께 시작되지 않는 경우: [헤드리스 및 디스플레이 서버](/docs/headless-and-display-servers#troubleshooting)를 참조하세요.
 - Windows 또는 Linux의 Xvfb 환경에서 헤드 모드 브라우저와 병렬 워커를 사용할 때 호버 또는 `moveTo()` 테스트가 간헐적으로 실패하는 경우: 다른 워커의 브라우저 창이 OS 포인터 아래에서 열리거나 닫히면, 그 아래에 있는 페이지가 실제 마우스 이벤트를 받게 됩니다. `wdio run --headless` 또는 [브라우저 헤드리스 실행](/docs/capabilities#run-browser-headless)의 인수를 사용하여 헤드리스로 실행하세요. Linux에서는 [Weston](/docs/headless-and-display-servers#which-display-server-is-used)(`displayServer: 'wayland'`)을 사용해도 이 문제를 피할 수 있습니다.
@@ -127,7 +127,7 @@ Browser Runner에는 `@wdio/browser-runner`가 필요합니다. React 프리셋�
 - 프록시 환경에서 드라이버나 브라우저를 다운로드할 수 없는 경우: [사용자 지정 드라이버 다운로드 호스트](/docs/capabilities#custom-driver-download-host) 및 [프록시 설정](/docs/proxy)을 참조하세요.
 - 불안정한 테스트: [불안정한 테스트 재시도](/docs/retry) 및 [디버깅](/docs/debugging)을 참조하세요.
 
-## 다음 단계
+## 다음 단계 {#next-steps}
 
 - 모든 `wdio.conf.ts` 옵션에 대한 [구성](/docs/configuration) 레퍼런스.
 - [TypeScript 설정](/docs/typescript) 및 [프레임워크](/docs/frameworks)(Mocha, Jasmine, Cucumber).

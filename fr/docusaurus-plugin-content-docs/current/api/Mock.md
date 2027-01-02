@@ -17,13 +17,13 @@ de tests automatisés dans le cloud. Pour en savoir plus, consultez la section [
 
 Vous pouvez en savoir plus sur le mocking des requêtes et des réponses dans WebdriverIO dans notre guide [Mocks et Spies](/docs/mocksandspies).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Sur un navigateur [multi-remote](/docs/multiremote), [`browser.mock()`](/docs/api/browser/mock) renvoie un `MultiRemoteMock` au lieu de cet objet. `instances` liste les noms des navigateurs, et `getInstance(name)` renvoie le `Mock` de ce navigateur. `respond()`, `restore()` et les autres méthodes ci-dessous s'exécutent sur chaque instance. `calls` reste sur le mock de chaque instance : `mock.getInstance('myChromeBrowser').calls`.
 
 `getInstance` lève l'erreur `Multi-remote object has no instance named "<name>"` lorsque `name` ne fait pas partie de `instances`.
 
-## Propriétés
+## Propriétés {#properties}
 
 Un objet mock contient les propriétés suivantes :
 
@@ -34,7 +34,7 @@ Un objet mock contient les propriétés suivantes :
 | `browser` | `Object` | L'[objet Browser](/docs/api/browser) utilisé pour obtenir l'objet mock. |
 | `calls` | `Object[]` | Informations sur les requêtes du navigateur correspondantes, contenant des propriétés telles que `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` et `body` |
 
-## Méthodes
+## Méthodes {#methods}
 
 Les objets mock fournissent diverses commandes, listées dans la section `mock`, qui permettent aux utilisateurs de modifier le comportement de la requête ou de la réponse.
 
@@ -48,13 +48,13 @@ Les objets mock fournissent diverses commandes, listées dans la section `mock`,
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## Événements
+## Événements {#events}
 
 L'objet mock est un EventEmitter et plusieurs événements sont émis pour vos cas d'utilisation.
 
 Voici une liste des événements.
 
-### `request`
+### `request` {#request}
 
 Cet événement est émis lors du lancement d'une requête réseau qui correspond aux motifs du mock. La requête est transmise dans le callback de l'événement.
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 Cet événement est émis lorsque la réponse réseau est remplacée avec [`respond`](/docs/api/mock/respond) ou [`respondOnce`](/docs/api/mock/respondOnce). La réponse est transmise dans le callback de l'événement.
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 Cet événement est émis lorsque la requête réseau est interrompue avec [`abort`](/docs/api/mock/abort) ou [`abortOnce`](/docs/api/mock/abortOnce). L'échec est transmis dans le callback de l'événement.
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 Cet événement est émis lorsqu'une nouvelle correspondance est ajoutée, avant `continue` ou `overwrite`. La correspondance est transmise dans le callback de l'événement.
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 Cet événement est émis lorsque la réponse réseau n'a été ni remplacée ni interrompue, ou si la réponse a déjà été envoyée par un autre mock. `requestId` est transmis dans le callback de l'événement.
 
-## Quel mock répond à une requête
+## Quel mock répond à une requête {#which-mock-answers-a-request}
 
 Plusieurs mocks peuvent correspondre à une même requête. Dans chaque phase de la requête (avant l'envoi de la requête, et lorsque la réponse commence), un seul mock agit sur elle, dans cet ordre :
 
@@ -144,7 +144,7 @@ Si une fonction de filtre ou un gestionnaire d'événement `request` d'un mock c
 
 Cet ordre s'applique aux mocks d'un même objet browser. Deux clients `attach()` d'une même session ne le partagent pas : un mock d'un client ne cède pas la place à un mock de l'autre client. Mais un `browser.mock()` avec la même définition d'URL sur un client remplace le mock de l'autre client, car les deux clients utilisent la même session.
 
-## Exemples
+## Exemples {#examples}
 
 Obtenir le nombre de requêtes en attente :
 

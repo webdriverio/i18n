@@ -14,7 +14,7 @@ Zum Erstellen von Page Objects sind keine zusätzlichen Pakete erforderlich. Es 
 
 Das Ziel bei der Verwendung von Page Objects ist es, sämtliche Seiteninformationen von den eigentlichen Tests zu abstrahieren. Idealerweise sollten Sie alle Selektoren oder spezifischen Anweisungen, die für eine bestimmte Seite einzigartig sind, in einem Page Object speichern, sodass Sie Ihren Test auch dann noch ausführen können, wenn Sie Ihre Seite komplett neu gestaltet haben.
 
-## Ein Page Object erstellen
+## Ein Page Object erstellen {#making-a-page-object}
 
 Zunächst benötigen wir ein Haupt-Page-Object, das wir `Page.js` nennen. Es enthält allgemeine Selektoren oder Methoden, von denen alle Page Objects erben.
 
@@ -37,7 +37,7 @@ Sicher, der Browser kann Sitzungsinformationen enthalten und daher je nach Sitzu
 
 Beginnen wir mit dem Testen der ersten Seite. Zu Demonstrationszwecken verwenden wir die Website [The Internet](http://the-internet.herokuapp.com) von [Elemental Selenium](http://elementalselenium.com) als Versuchskaninchen. Versuchen wir, ein Page-Object-Beispiel für die [Login-Seite](http://the-internet.herokuapp.com/login) zu erstellen.
 
-## Ihre Selektoren mit `Get` abrufen
+## Ihre Selektoren mit `Get` abrufen {#get--ing-your-selectors}
 
 Der erste Schritt besteht darin, alle wichtigen Selektoren, die in unserem `login.page`-Objekt benötigt werden, als Getter-Funktionen zu schreiben:
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Selektoren in Getter-Funktionen zu definieren, mag etwas seltsam aussehen, ist aber wirklich nützlich. Diese Funktionen werden ausgewertet, _wenn Sie auf die Eigenschaft zugreifen_, nicht wenn Sie das Objekt erzeugen. Dadurch fordern Sie das Element immer an, bevor Sie eine Aktion darauf ausführen.
 
-## Befehle verketten
+## Befehle verketten {#chaining-commands}
 
 WebdriverIO merkt sich intern das letzte Ergebnis eines Befehls. Wenn Sie einen Element-Befehl mit einem Aktions-Befehl verketten, findet es das Element aus dem vorherigen Befehl und verwendet das Ergebnis, um die Aktion auszuführen. Damit können Sie den Selektor (ersten Parameter) weglassen, und der Befehl sieht so einfach aus wie:
 
@@ -89,7 +89,7 @@ oder
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Page Objects in Ihren Tests verwenden
+## Page Objects in Ihren Tests verwenden {#using-page-objects-in-your-tests}
 
 Nachdem Sie die notwendigen Elemente und Methoden für die Seite definiert haben, können Sie mit dem Schreiben des Tests beginnen. Um das Page Object zu verwenden, müssen Sie es lediglich `import`ieren (oder mit `require` einbinden). Das war's!
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Aus struktureller Sicht ist es sinnvoll, Spec-Dateien und Page Objects in verschiedene Verzeichnisse aufzuteilen. Zusätzlich können Sie jedem Page Object die Endung `.page.js` geben. Dadurch wird deutlicher, dass Sie ein Page Object importieren.
 
-## Page Objects als Fixtures
+## Page Objects als Fixtures {#page-objects-as-fixtures}
 
 Mit dem [Vitest-Framework](vitest-framework) können Sie Page Objects als [Vitest-Fixtures](https://vitest.dev/guide/test-context.html#test-extend) an Ihre Tests übergeben, anstatt eine gemeinsame Instanz zu importieren. Jeder Test erhält dann ein frisches Page Object, deklariert in seiner Signatur, welche Seiten er benötigt, und kann sich auf Setup und Teardown (Seite öffnen, einloggen, ausloggen) verlassen, die das Fixture um ihn herum ausführt. Mocha, Jasmine und Cucumber haben keine Fixtures, verwenden Sie dort also weiterhin exportierte Instanzen.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Weiterführendes
+## Weiterführendes {#going-further}
 
 Dies ist das Grundprinzip, wie man Page Objects mit WebdriverIO schreibt. Aber Sie können weitaus komplexere Page-Object-Strukturen aufbauen! Zum Beispiel könnten Sie spezifische Page Objects für Modals haben oder ein riesiges Page Object in verschiedene Klassen aufteilen (die jeweils einen anderen Teil der gesamten Webseite repräsentieren), die vom Haupt-Page-Object erben. Das Pattern bietet wirklich viele Möglichkeiten, Seiteninformationen von Ihren Tests zu trennen, was wichtig ist, um Ihre Testsuite strukturiert und übersichtlich zu halten, wenn das Projekt und die Anzahl der Tests wachsen.
 

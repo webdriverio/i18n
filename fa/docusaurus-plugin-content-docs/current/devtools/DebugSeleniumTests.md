@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 یک تست Selenium ناموفق به شما یک stack trace می‌دهد، مثلاً یک `NoSuchElementException` یا یک wait که به timeout خورده است، اما نشان نمی‌دهد صفحه در آن لحظه چه شکلی داشت، کدام درخواست شکست خورد یا کنسول مرورگر چه چیزی گزارش کرد. [WebdriverIO DevTools](/docs/devtools) همه‌ی این موارد را برای هر دستور WebDriver در یک تست Selenium ضبط می‌کند؛ هم در JavaScript (Mocha، Jest، Cucumber یا یک اسکریپت ساده) و هم در Python (pytest یا یک اسکریپت ساده). از **live mode** برای تماشای یک تست ناموفق، بررسی هر مرحله و اجرای دوباره‌ی آن روی سیستم خودتان استفاده کنید، و از **trace mode** برای نگه‌داشتن یک فایل قابل بازپخش از هر شکست در CI. لازم نیست تست‌هایتان را بازنویسی کنید یا به WebdriverIO مهاجرت کنید.
 
-## دیباگ یک تست Selenium ناموفق در Python با pytest
+## دیباگ یک تست Selenium ناموفق در Python با pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 کاربران Python پکیج `selenium-devtools-py` را از PyPI نصب می‌کنند، نه پکیج npm با نام `@wdio/selenium-devtools`. کل فرایند سه دستور است و فایل‌های تست شما بدون تغییر باقی می‌مانند:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` داشبورد را در حین اجرای تست‌ها باز می‌کند. در CI، به جای آن `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` را اضافه کنید تا یک trace قابل بازپخش از هر تست ناموفق نگه داشته شود. برای جزئیات هر مرحله، در تب‌های زیر **Python** را انتخاب کنید.
 
-## راه‌اندازی DevTools
+## راه‌اندازی DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ adapter به Python 3.10+، `selenium>=4.44` و Node.js نسخه‌ی 22.23.4+،
 </TabItem>
 </Tabs>
 
-## دیباگ یک تست ناموفق روی سیستم خودتان
+## دیباگ یک تست ناموفق روی سیستم خودتان {#debug-a-failing-test-on-your-machine}
 
 تستی را که شکست می‌خورد اجرا کنید:
 
@@ -142,7 +142,7 @@ pytest --devtools tests/test_login.py
 
 Assertionها، چه از `node:assert` در JavaScript و چه `assert` ساده در pytest، ردیف‌های مستقلی هستند که مقدار مورد انتظار و مقدار واقعی را نشان می‌دهند، بنابراین یک مقدار اشتباه در فهرست، کنار دستوراتی که آن را خوانده‌اند، دیده می‌شود.
 
-## دیباگ تستی که به صورت محلی موفق است اما در CI شکست می‌خورد
+## دیباگ تستی که به صورت محلی موفق است اما در CI شکست می‌خورد {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI صفحه‌نمایشی برای باز کردن داشبورد ندارد، پس به جای آن یک trace ضبط کنید و فقط تست‌های ناموفق را نگه دارید.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 traceها به طور پیش‌فرض فیلدهای رمز عبور و headerهای `Authorization`، `Cookie` و `Set-Cookie` را پنهان می‌کنند. پیش از اشتراک‌گذاری یک trace، برای مقادیر دیگر مانند توکن‌های API، [secrets](/docs/devtools/dashboard#secret-redaction) اضافه کنید: گزینه‌ی `secrets` در JavaScript و `--devtools-secret-env <NAME>` در pytest.
 
-## دیباگ یک تست flaky
+## دیباگ یک تست flaky {#debug-a-flaky-test}
 
 تست flaky در یک اجرا شکست می‌خورد و در اجرای بعدی موفق می‌شود. به جای خواندن دو لاگ در کنار هم، دو اجرا را با هم مقایسه کنید.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## سپردن یک شکست به coding agent
+## سپردن یک شکست به coding agent {#hand-a-failure-to-a-coding-agent}
 
 هر trace شامل `transcript.md` است، یک خلاصه‌ی Markdown از دستورات تست همراه با selectorها، مقادیر و خطاهای آن‌ها. agent خود را به trace تست ناموفق ارجاع دهید و از آن بخواهید ابتدا `transcript.md` را بخواند، یا روی **Copy** در تب **Transcript** در player کلیک کنید تا transcript و خطاهای شکست را در یک چت paste کنید.
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). adapter نتوانست Chrome را برای باز کردن پنجره‌ی داشبورد پیدا کند. اجرا ادامه پیدا می‌کند؛ URL چاپ‌شده را در هر مرورگری باز کنید.
 
@@ -281,7 +281,7 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 
 **برای یک تست دو ردیف نمایش داده می‌شود.** `DevTools.startTest()` و `DevTools.endTest()` فقط برای اسکریپت‌های ساده هستند. در Mocha، Jest یا Cucumber، adapter خودش می‌داند هر تست کجا شروع و کجا تمام می‌شود؛ این فراخوانی‌ها را حذف کنید.
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): همه‌ی گزینه‌ها برای JavaScript و Python، و راه‌اندازی برای Jest، Cucumber و اسکریپت ساده.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): یک trace شامل چه چیزهایی است و granularity و retention چگونه کار می‌کنند.

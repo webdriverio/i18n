@@ -4,17 +4,17 @@ title: Για Web Εφαρμογές
 description: "Ενσωματώστε τα τεστ WebdriverIO για web εφαρμογές με το BrowserStack Percy για οπτικό έλεγχο, από τη δημιουργία ενός project έως την εκτέλεση builds."
 ---
 
-## Ενσωματώστε τα τεστ WebdriverIO με το Percy
+## Ενσωματώστε τα τεστ WebdriverIO με το Percy {#integrate-your-webdriverio-tests-with-percy}
 
 Πριν από την ενσωμάτωση, μπορείτε να εξερευνήσετε το [εκπαιδευτικό οδηγό δείγματος build του Percy για το WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 Ενσωματώστε τα αυτοματοποιημένα τεστ WebdriverIO με το BrowserStack Percy. Ακολουθεί μια επισκόπηση των βημάτων ενσωμάτωσης:
 
-### Βήμα 1: Δημιουργήστε ένα Percy project
+### Βήμα 1: Δημιουργήστε ένα Percy project {#step-1-create-a-percy-project}
 [Συνδεθείτε](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) στο Percy. Στο Percy, δημιουργήστε ένα project τύπου Web και, στη συνέχεια, δώστε του όνομα. Αφού δημιουργηθεί το project, το Percy παράγει ένα token. Σημειώστε το. Θα πρέπει να το χρησιμοποιήσετε για να ορίσετε τη μεταβλητή περιβάλλοντος στο επόμενο βήμα.
 
 Για λεπτομέρειες σχετικά με τη δημιουργία ενός project, δείτε [Δημιουργία Percy project](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Βήμα 2: Ορίστε το token του project ως μεταβλητή περιβάλλοντος
+### Βήμα 2: Ορίστε το token του project ως μεταβλητή περιβάλλοντος {#step-2-set-the-project-token-as-an-environment-variable}
 
 Εκτελέστε την παρακάτω εντολή για να ορίσετε το PERCY_TOKEN ως μεταβλητή περιβάλλοντος:
 
@@ -24,7 +24,7 @@ $Env:PERCY_TOKEN="<your token here>"   // Windows PowerShell
 set PERCY_TOKEN="<your token here>"    // Windows CMD
 ```
 
-### Βήμα 3: Εγκαταστήστε τις εξαρτήσεις του Percy
+### Βήμα 3: Εγκαταστήστε τις εξαρτήσεις του Percy {#step-3-install-percy-dependencies}
 
 Εγκαταστήστε τα στοιχεία που απαιτούνται για τη δημιουργία του περιβάλλοντος ενσωμάτωσης για τη σουίτα τεστ σας.
 
@@ -34,7 +34,7 @@ set PERCY_TOKEN="<your token here>"    // Windows CMD
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### Βήμα 4: Ενημερώστε το script των τεστ σας
+### Βήμα 4: Ενημερώστε το script των τεστ σας {#step-4-update-your-test-script}
 
 Κάντε import τη βιβλιοθήκη Percy για να χρησιμοποιήσετε τη μέθοδο και τα χαρακτηριστικά που απαιτούνται για τη λήψη στιγμιότυπων οθόνης.
 Το ακόλουθο παράδειγμα χρησιμοποιεί τη συνάρτηση percySnapshot() σε ασύγχρονη (async) λειτουργία:
@@ -78,7 +78,7 @@ await browser.deleteSession();
 ```sh
 percySnapshot(name[, options])
 ```
-### Standalone λειτουργία
+### Standalone λειτουργία {#standalone-mode}
 
 ```sh
 percySnapshot(browser, name[, options])
@@ -90,7 +90,7 @@ percySnapshot(browser, name[, options])
 
 Για να μάθετε περισσότερα, δείτε [Percy snapshot](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Βήμα 5: Εκτελέστε το Percy
+### Βήμα 5: Εκτελέστε το Percy {#step-5-run-percy}
 Εκτελέστε τα τεστ σας χρησιμοποιώντας την εντολή `percy exec` όπως φαίνεται παρακάτω:
 
 Αν δεν μπορείτε να χρησιμοποιήσετε την εντολή `percy:exec` ή προτιμάτε να εκτελείτε τα τεστ σας μέσω των επιλογών εκτέλεσης του IDE, μπορείτε να χρησιμοποιήσετε τις εντολές `percy:exec:start` και `percy:exec:stop`. Για να μάθετε περισσότερα, επισκεφθείτε το [Run Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
@@ -114,7 +114,7 @@ percy exec -- wdio wdio.conf.js
 
 ```
 
-## Επισκεφθείτε τις ακόλουθες σελίδες για περισσότερες λεπτομέρειες:
+## Επισκεφθείτε τις ακόλουθες σελίδες για περισσότερες λεπτομέρειες: {#visit-the-following-pages-for-more-details}
 - [Ενσωματώστε τα τεστ WebdriverIO με το Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Σελίδα μεταβλητών περιβάλλοντος](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Ενσωμάτωση μέσω του BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) αν χρησιμοποιείτε το BrowserStack Automate.

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Una prueba de Selenium que falla te da un stack trace, como una `NoSuchElementException` o una espera que agotó el tiempo, pero no cómo se veía la página, qué solicitud falló ni qué decía la consola del navegador en ese momento. [WebdriverIO DevTools](/docs/devtools) registra todo eso para cada comando WebDriver de una prueba de Selenium, en JavaScript (Mocha, Jest, Cucumber o un script simple) y Python (pytest o un script simple). Usa el **modo en vivo** para observar una prueba que falla, inspeccionar cada paso y volver a ejecutarla en tu máquina, y el **modo de traza** para conservar un archivo reproducible de cada fallo en CI. No necesitas reescribir tus pruebas ni cambiar a WebdriverIO.
 
-## Depurar una prueba de Selenium que falla en Python con pytest
+## Depurar una prueba de Selenium que falla en Python con pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Los usuarios de Python instalan `selenium-devtools-py` desde PyPI, no el paquete npm `@wdio/selenium-devtools`. Todo el ciclo son tres comandos, y tus archivos de prueba quedan tal como están:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` abre el panel mientras se ejecutan las pruebas. En CI, añade en su lugar `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` para conservar una traza reproducible de cada prueba fallida. Elige **Python** en las pestañas de abajo para ver los detalles de cada paso.
 
-## Configurar DevTools
+## Configurar DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ El adaptador necesita Python 3.10+, `selenium>=4.44` y Node.js 22.23.4+, 24.22.1
 </TabItem>
 </Tabs>
 
-## Depurar una prueba que falla en tu máquina
+## Depurar una prueba que falla en tu máquina {#debug-a-failing-test-on-your-machine}
 
 Ejecuta la prueba que falla:
 
@@ -142,7 +142,7 @@ El panel de DevTools se abre en una nueva ventana del navegador y se va completa
 
 Las aserciones, de `node:assert` en JavaScript y de `assert` simple con pytest, son filas propias que incluyen los valores esperado y real, así que un valor incorrecto aparece en la lista junto a los comandos que lo leyeron.
 
-## Depurar una prueba que pasa en local pero falla en CI
+## Depurar una prueba que pasa en local pero falla en CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 En CI no hay pantalla donde abrir un panel, así que graba una traza en su lugar y conserva solo las pruebas que fallaron.
 
@@ -222,7 +222,7 @@ El [reproductor de trazas](/docs/devtools/trace-player) enumera cada prueba con 
 
 Las trazas ocultan por defecto los campos de contraseña y las cabeceras `Authorization`, `Cookie` y `Set-Cookie`. Añade [secretos](/docs/devtools/dashboard#secret-redaction) para otros valores, como tokens de API, antes de compartir una traza: la opción `secrets` en JavaScript, `--devtools-secret-env <NAME>` con pytest.
 
-## Depurar una prueba inestable
+## Depurar una prueba inestable {#debug-a-flaky-test}
 
 Una prueba inestable falla en una ejecución y pasa en la siguiente. Compara las dos ejecuciones en lugar de leer dos registros uno al lado del otro.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## Entregar un fallo a un agente de programación
+## Entregar un fallo a un agente de programación {#hand-a-failure-to-a-coding-agent}
 
 Cada traza contiene `transcript.md`, un resumen en Markdown de los comandos de la prueba con sus selectores, valores y errores. Dirige a tu agente a la traza de la prueba fallida y pídele que lea primero `transcript.md`, o haz clic en **Copy** en la pestaña **Transcript** del reproductor para pegar la transcripción y los errores del fallo en un chat.
 
-## Solución de problemas
+## Solución de problemas {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). El adaptador no pudo encontrar Chrome para abrir la ventana del panel. La ejecución continúa; abre la URL mostrada en cualquier navegador.
 
@@ -281,7 +281,7 @@ Cada traza contiene `transcript.md`, un resumen en Markdown de los comandos de l
 
 **Aparecen dos filas para una prueba.** `DevTools.startTest()` y `DevTools.endTest()` son solo para scripts simples. Con Mocha, Jest o Cucumber, el adaptador ya sabe dónde empieza y termina cada prueba; elimina esas llamadas.
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): todas las opciones para JavaScript y Python, y las configuraciones para Jest, Cucumber y scripts simples.
 - [Modo de traza](/docs/devtools/wdio/trace-mode): qué contiene una traza y cómo funcionan la granularidad y la retención.

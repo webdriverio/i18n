@@ -13,7 +13,7 @@ slug: /session-commands
 npx wdio session <action> [arguments] [flags]
 ```
 
-## Глобальні прапорці
+## Глобальні прапорці {#global-flags}
 
 | Прапорець | Опис |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 Коди виходу: 0 — успіх, 1 — дія або ваш код завершилися з помилкою, 2 — помилка використання, 3 — відсутня залежність або облікові дані, 4 — немає сесії з такою назвою.
 
-## `open`
+## `open` {#open}
 
 Запустити сесію: browser, android, ios, macos, windows, electron, tauri, dioxus або конфігураційний файл wdio.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 Див. також: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 Завершити сесію та зупинити її демон.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 Див. також: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 Перелічити запущені сесії.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 Див. також: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 Показати деталі сесії.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 Див. також: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 Закрити й знову відкрити з тією самою ціллю та прапорцями.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 Див. також: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 Вихід з кодом 0, якщо сесія запущена, і 4, якщо ні.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 Див. також: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 Виконати код WebdriverIO зі stdin, -e або файлу.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 Див. також: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 Перелічити хелпери проєкту з .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 Див. також: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 Знімок доступності з refs. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 Див. також: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 Прочитати текст сторінки у форматі Markdown. Застосовується до вебу.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 Див. також: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 Шукати текст у свіжому знімку. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 Див. також: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 Порівняти свіжий знімок із попереднім. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 Див. також: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 Зберегти PNG viewport, елемента або всієї сторінки. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 Див. також: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 Зберегти поточну сторінку як PDF. Застосовується до вебу.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 Див. також: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 Зберегти HTML сторінки або XML застосунку. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 Див. також: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 Прочитати text, html, value, атрибут, заголовок, URL, кількість або рамку. Застосовується до вебу.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 Див. також: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 Перевірити, чи елемент видимий, увімкнений або позначений. Застосовується до вебу.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 Див. також: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 Вивести журнали консолі, помилок сторінки, мережі та пристрою з часу останнього виклику. Застосовується до вебу та нативних мобільних застосунків.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 Див. також: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 Відкрити URL. Застосовується до вебу.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 Див. також: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 Повернутися назад. Застосовується до вебу.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 Див. також: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 Перейти вперед. Застосовується до вебу.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 Див. також: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 Перезавантажити сторінку. Застосовується до вебу.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 Див. також: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 Чекати на елемент, текст, URL, стан завантаження, умову або кілька мілісекунд. Застосовується до вебу.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 Див. також: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 Клікнути по елементу. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 Див. також: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 Торкнутися елемента (мобільні). Застосовується до нативних мобільних застосунків.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 Див. також: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 Замінити значення поля введення. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 Див. також: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 Ввести текст в елемент або в елемент у фокусі. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 Див. також: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 Натиснути клавіші, напр. Enter, Control+a. Застосовується до вебу та нативних десктопних застосунків.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 Див. також: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 Вибрати опцію в `<select>`. Застосовується до вебу.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 Див. також: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 Задати файл у полі введення файлу. Застосовується до вебу.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 Див. також: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 Навести вказівник на елемент. Застосовується до вебу та нативних десктопних застосунків.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 Див. також: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 Встановити фокус на елемент. Застосовується до вебу.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 Див. також: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 Позначити чекбокс або радіокнопку. Застосовується до вебу.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 Див. також: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 Зняти позначку з чекбокса. Застосовується до вебу.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 Див. також: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 Перетягнути елемент на інший. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 Див. також: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 Прокрутити елемент у поле зору або прокрутити сторінку. Застосовується до вебу.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 Див. також: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 Провести по екрану (мобільні). Застосовується до нативних мобільних застосунків.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 Див. також: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 Довге натискання на елемент (мобільні). Застосовується до нативних мобільних застосунків.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 Див. також: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 Перелічити, відкрити, перемкнути або закрити вкладки. Застосовується до вебу.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 Див. також: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 Перелічити або перемкнути вікна. Застосовується до вебу та нативних десктопних застосунків.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 Див. також: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 Перейти в iframe, до батьківського фрейму або на верхній рівень. Застосовується до вебу.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 Див. також: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 Перелічити або перемкнути нативні/webview контексти. Застосовується до нативних мобільних застосунків.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 Див. також: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 Прийняти, відхилити або повідомити про відкритий діалог. Застосовується до вебу та нативних мобільних застосунків.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 Див. також: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 Запустити, завершити, встановити застосунок або запитати його стан. Застосовується до нативних мобільних і нативних десктопних застосунків.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 Див. також: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 Відкрити deep link. Застосовується до нативних мобільних застосунків.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 Див. також: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 Повернути пристрій. Застосовується до нативних мобільних застосунків.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 Сховати екранну клавіатуру. Застосовується до нативних мобільних застосунків.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 Перевести застосунок у фоновий режим. Застосовується до нативних мобільних застосунків.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 Див. також: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 Заблокувати пристрій. Застосовується до нативних мобільних застосунків.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 Див. також: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 Розблокувати пристрій. Застосовується до нативних мобільних застосунків.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 Див. також: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 Встановити геолокацію. Застосовується до вебу та нативних мобільних застосунків.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 Див. також: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 Емулювати пристрій, viewport, мережу, cpu, годинник або область емуляції BiDi. Застосовується до вебу.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 Див. також: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 Перелічити перехоплені мережеві запити (BiDi). Застосовується до вебу.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 Див. також: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 Підмінити відповіді для шаблону URL (BiDi). Застосовується до вебу.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 Див. також: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 Видалити моки. Застосовується до вебу.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 Див. також: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 Отримати, встановити або очистити cookies. Застосовується до вебу.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 Див. також: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 Отримати, встановити або очистити localStorage (або sessionStorage). Застосовується до вебу.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 Див. також: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 Зберегти або завантажити cookies і сховище. Застосовується до вебу.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 Див. також: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 Візуальні знімки через @wdio/visual-service. Застосовується до вебу, нативних мобільних і нативних десктопних застосунків.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 Див. також: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 Записувати кожен крок зі скриншотами та знімками.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 Див. також: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 Записати відео. Застосовується до вебу та нативних мобільних застосунків.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 Див. також: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 Вивести записані кроки.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 Див. також: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 Згенерувати спеку з історії.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 Див. також: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 Продовжити тест, призупинений через wdio run --debug=agent.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 Див. також: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 Перевірити ваше середовище.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 Див. також: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 Вивести skill для агента.
 

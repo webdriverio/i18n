@@ -6,26 +6,26 @@ description: "Soutenez financièrement WebdriverIO en tant qu'entreprise ou part
 
 WebdriverIO, un projet open source sous licence MIT, est librement accessible. La pérennité de ce vaste écosystème, ainsi que le développement de fonctionnalités innovantes, sont rendus possibles grâce au généreux soutien financier de nos sponsors, qui contribuent de manière significative à la maintenance et à la croissance continue du projet.
 
-## Comment devenir sponsor​
+## Comment devenir sponsor​ {#how-to-sponsor}
 Le parrainage peut se faire via [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) ou [OpenCollective](https://opencollective.com/webdriverio). Les factures peuvent être obtenues via le système de paiement de GitHub. Les parrainages mensuels récurrents ainsi que les dons ponctuels sont acceptés. Les parrainages récurrents donnent droit à l'affichage du logo, comme indiqué dans les niveaux de parrainage.
 
 Si vous avez des questions concernant les niveaux, la logistique des paiements ou les données de visibilité des sponsors, veuillez nous contacter à [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
 Vous pouvez également vous rendre sur la [boutique de goodies](https://shop.webdriver.io/) de WebdriverIO, où l'intégralité des recettes des achats est reversée au développement du projet.
 
-## Sponsoriser WebdriverIO en tant qu'entreprise​
+## Sponsoriser WebdriverIO en tant qu'entreprise​ {#sponsoring-webdriverio-as-a-business}
 Sponsoriser WebdriverIO vous offre une excellente visibilité grâce à notre site web (plus de 60 000 pages vues par mois) et aux README des projets GitHub. De plus, soutenir l'open source améliore la réputation de votre marque, ce qui constitue un atout important pour toute entreprise en contact avec des développeurs.
 
 Si vous utilisez WebdriverIO pour tester un produit générateur de revenus, il est logique d'un point de vue commercial de sponsoriser le développement de WebdriverIO : cela garantit que le projet dont dépend votre produit reste sain et activement maintenu. La visibilité et l'image de marque positive au sein de la communauté WebdriverIO facilitent également l'attraction et le recrutement de développeurs et d'ingénieurs QA ayant de l'expérience avec WebdriverIO.
 
 __Remarque :__ Nous n'acceptons pas les dons provenant de sites de jeux d'argent, de services de rédaction de travaux, de groupes politiques, de groupes haineux, de sites de divertissement pour adultes, ou de toute autre organisation dont nous estimons qu'elle ne contribue pas au bien du projet. Nous ne proposons pas de publicité : nous sommes un projet open source à la recherche d'un soutien financier de la part de nos utilisateurs.
 
-## Sponsoriser WebdriverIO en tant que particulier​
+## Sponsoriser WebdriverIO en tant que particulier​ {#sponsoring-webdriverio-as-an-individual}
 Si vous êtes un utilisateur individuel et avez apprécié la productivité qu'offre WebdriverIO, envisagez de faire un don en signe de reconnaissance - comme nous offrir un café de temps en temps. De nombreux membres de notre équipe acceptent les parrainages et les dons via GitHub Sponsors.
 
 Vous pouvez également essayer de convaincre votre employeur de sponsoriser WebdriverIO en tant qu'entreprise. Ce n'est peut-être pas facile, mais les parrainages d'entreprises ont généralement un impact bien plus important sur la pérennité des projets open source que les dons individuels ; vous nous aiderez donc bien davantage si vous y parvenez.
 
-## Avantages des niveaux​
+## Avantages des niveaux​ {#tier-benefits}
 
 - __<TierIcon tier="premium" /> Premium (1000 USD/mois ou plus) :__
   - Limité à deux sponsors au niveau mondial
@@ -45,7 +45,7 @@ Vous pouvez également essayer de convaincre votre employeur de sponsoriser Webd
 - __<TierIcon tier="individual" /> Contributeur individuel (5 USD / mois) :__
   - Nom listé dans le fichier [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) du dépôt [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 
-## Sponsors actuels
+## Sponsors actuels {#current-sponsors}
 
 ### Premium <TierIcon tier="premium" /> {#premium}
 

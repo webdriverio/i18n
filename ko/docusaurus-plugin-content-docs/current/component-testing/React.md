@@ -6,7 +6,7 @@ description: "react 프리셋으로 React 프로젝트에 WebdriverIO 브라우�
 
 [React](https://reactjs.org/)를 사용하면 인터랙티브한 UI를 손쉽게 만들 수 있습니다. 애플리케이션의 각 상태에 맞는 간단한 뷰를 설계하면, React는 데이터가 변경될 때 필요한 컴포넌트만 효율적으로 업데이트하고 렌더링합니다. WebdriverIO와 [브라우저 러너](/docs/runner#browser-runner)를 사용하면 실제 브라우저에서 React 컴포넌트를 직접 테스트할 수 있습니다.
 
-## 설정
+## 설정 {#setup}
 
 React 프로젝트에 WebdriverIO를 설정하려면 컴포넌트 테스트 문서의 [안내](/docs/component-testing#set-up)를 따르세요. 러너 옵션에서 프리셋으로 `react`를 선택해야 합니다. 예:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/react @vitejs/plugin-react
 npx wdio run ./wdio.conf.js
 ```
 
-## 테스트 작성
+## 테스트 작성 {#writing-tests}
 
 다음과 같은 React 컴포넌트가 있다고 가정해 보겠습니다:
 

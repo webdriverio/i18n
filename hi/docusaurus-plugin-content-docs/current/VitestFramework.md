@@ -6,7 +6,7 @@ description: "WDIO testrunner के साथ Vitest specs चलाएँ: fra
 
 जब आप अपने WebdriverIO specs में Vitest का test API चाहते हैं, खासकर `test.extend` और `test.concurrent` के साथ [fixtures](pageobjects#page-objects-as-fixtures), तब Vitest फ्रेमवर्क (`framework: 'vitest'`) का उपयोग करें। Vitest टेस्ट्स को शेड्यूल करता है, इसलिए testrunner कोई WDIO workers शुरू नहीं करता। अधिकांश प्रोजेक्ट्स के लिए Mocha ही डिफ़ॉल्ट विकल्प बना रहता है, [Frameworks](frameworks) देखें।
 
-## इंस्टॉलेशन
+## इंस्टॉलेशन {#installation}
 
 ```bash npm2yarn
 npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vitest --save-dev
@@ -14,7 +14,7 @@ npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vites
 
 `vitest` एक peer dependency है, इसलिए आपका प्रोजेक्ट और adapter एक ही कॉपी साझा करते हैं। `expect-webdriverio` adapter के साथ इंस्टॉल होता है। `npm init wdio` नए web और mobile E2E प्रोजेक्ट्स के लिए Vitest का विकल्प देता है, और `npx wdio install framework vitest` इसे किसी मौजूदा प्रोजेक्ट में सेट अप करता है।
 
-## कॉन्फ़िगरेशन
+## कॉन्फ़िगरेशन {#configuration}
 
 नीचे दिया गया config वे सभी विकल्प सेट करता है जिनका यह गाइड उल्लेख करती है।
 
@@ -65,7 +65,7 @@ export const config: WebdriverIO.Config = {
 npx wdio run wdio.conf.ts
 ```
 
-## Globals और TypeScript
+## Globals और TypeScript {#globals-and-typescript}
 
 Vitest globals रनटाइम पर सक्षम होते हैं। `browser`, `driver`, `$`, `$$` और `expect` भी globals हैं, इसलिए specs उन्हें import नहीं करते। config के `waitforTimeout` और `waitforInterval`, `expect` के waits के डिफ़ॉल्ट सेट करते हैं।
 
@@ -85,7 +85,7 @@ TypeScript के लिए, `@wdio/globals/types` और `@wdio/vitest-framewor
 }
 ```
 
-## Global setup
+## Global setup {#global-setup}
 
 `vitestOpts.globalSetup` Vitest main process में प्रति `wdio run` एक बार चलता है, प्रति capability एक बार नहीं। वहाँ कोई browser session मौजूद नहीं होता, इसलिए `browser` undefined होता है। इसका उपयोग API या डेटा setup के लिए करें।
 setup फ़ाइल में `project.provide(key, value)` और spec में `vitest` से `inject(key)` के द्वारा specs को मान सौंपें:
@@ -117,7 +117,7 @@ test('logs in with the provided user', async ({ expect }) => {
 
 जब आपको WDIO config या launcher services की आवश्यकता हो, तब WDIO के `onPrepare` और `onComplete` hooks विकल्प हैं। ये launcher में एक बार चलते हैं। `onPrepare` में टॉप-लेवल config में किए गए बदलाव specs तक नहीं पहुँचते, क्योंकि हर Vitest worker config फ़ाइल को फिर से parse करता है। capabilities में किए गए बदलाव उन तक पहुँचते हैं।
 
-## Global hooks और setup फ़ाइलें
+## Global hooks और setup फ़ाइलें {#global-hooks-and-setup-files}
 
 `wdio.conf.ts` में मौजूद WDIO hooks Vitest worker में चलते हैं: `beforeSession`, `before`, `beforeTest`, `afterTest`, `beforeCommand`, `afterCommand`, `after` और `afterSession`। `beforeSession`, `before`, `after` और `afterSession` प्रति spec फ़ाइल एक बार चलते हैं, `beforeTest` और `afterTest` प्रति टेस्ट एक बार। launcher hooks `onPrepare` और `onComplete` प्रति run एक बार चलते हैं।
 
@@ -139,7 +139,7 @@ beforeEach(({ task }) => {
 
 `onTestFailed` handler को केवल वर्तमान टेस्ट के लिए रजिस्टर करता है, इसलिए टेस्ट्स के concurrent रूप से चलने पर भी यह सही रहता है। hook के context argument को destructure करें (`({ task })`), साधारण parameter नहीं: जैसे ही कोई spec `test.extend` का उपयोग करता है, Vitest उन hooks को `FixtureParseError` के साथ अस्वीकार कर देता है जिनका पहला argument object pattern नहीं है।
 
-## Fixtures
+## Fixtures {#fixtures}
 
 `test.extend` से परिभाषित Vitest fixtures, हर टेस्ट को वह page object देते हैं जिसे वह अपने signature में घोषित करता है। file-scoped fixture (`{ scope: 'file' }`) इसके बजाय प्रति spec फ़ाइल एक बार चलता है। fixture का पहला argument destructure किया जाना चाहिए, भले ही वह किसी अन्य fixture का उपयोग न करे:
 
@@ -157,7 +157,7 @@ export const test = base.extend<{ browserName: string }>({
 
 Test-scoped page objects भी इसी तरह काम करते हैं। Fixtures `test.concurrent` टेस्ट्स के अंदर भी चलते हैं, इसलिए उनके commands उस टेस्ट की window को लक्षित करते हैं। [page objects as fixtures](pageobjects#page-objects-as-fixtures) सेक्शन में login और logout के साथ एक पूरा उदाहरण है।
 
-## Concurrent टेस्ट्स
+## Concurrent टेस्ट्स {#concurrent-tests}
 
 `describe.concurrent` और `test.concurrent` एक spec फ़ाइल के टेस्ट्स को एक ही समय पर चलाते हैं, हर एक को उसकी अपनी browser window में। इनके लिए `vitestOpts.parallelMode` और `'wdio:experimentalBiDiCommands': true` capability के साथ एक WebDriver BiDi session (`webSocketUrl: true`) आवश्यक है। element commands में क्या बदलता है, इसके लिए [Parallel Tests in a Spec File](ParallelTests.md) देखें।
 
@@ -189,7 +189,7 @@ capability के बिना, यह इसके साथ विफल ह�
 test.concurrent with vitestOpts.parallelMode needs the 'wdio:experimentalBiDiCommands': true capability, so commands run in the window of their test
 ```
 
-## Table टेस्ट्स
+## Table टेस्ट्स {#table-tests}
 
 `test.for` हर case को पहले argument के रूप में और test context को दूसरे के रूप में पास करता है, इसलिए आप वहाँ context `expect` का उपयोग कर सकते हैं:
 
@@ -214,7 +214,7 @@ describe.each([
 
 `test.each` एकल टेस्ट्स के लिए `describe.each` की तरह ही काम करता है।
 
-## Retries
+## Retries {#retries}
 
 `vitestOpts.retry` हर विफल टेस्ट को फिर से चलाता है। कोई टेस्ट दूसरे argument के रूप में अपनी संख्या सेट कर सकता है, और `test.fails` तब पास होता है जब टेस्ट throw करता है:
 
@@ -234,7 +234,7 @@ test.fails('keeps the legacy banner hidden', async () => {
 
 हर प्रयास WDIO reporters को रिपोर्ट किया जाता है: विफल प्रयास retries के रूप में, और अंतिम प्रयास परिणाम के रूप में। `specFileRetries` को अनदेखा किया जाता है, इसके बजाय `vitestOpts.retry` का उपयोग करें।
 
-## Sharding और filtering
+## Sharding और filtering {#sharding-and-filtering}
 
 `wdio run --shard=1/2` को WDIO launcher संभालता है। यह spec फ़ाइलों को shards के बीच बाँटता है, और बिना spec फ़ाइलों वाला shard Vitest शुरू किए बिना exit कर जाता है:
 
@@ -262,7 +262,7 @@ vitestOpts: {
 
 टेस्ट्स को ऐसे random क्रम में चलाने के लिए जिसे आप दोबारा उत्पन्न कर सकें, `vitestOpts` में `sequence.seed` के साथ `sequence.shuffle` का उपयोग करें, जैसा कि [configuration](#configuration) उदाहरण में दिखाया गया है।
 
-## Mocking
+## Mocking {#mocking}
 
 Vitest का mocking API Vitest worker में काम करता है, इसलिए यह आपके Node कोड, जैसे कोई helper module, को mock करता है और browser commands पर spy करता है:
 
@@ -295,7 +295,7 @@ describe('mocking', () => {
 
 `vi.useFakeTimers()` केवल Node worker के timers को fake करता है, browser clock को नहीं। पेज में समय नियंत्रित करने के लिए, `browser.emulate('clock')` का उपयोग करें।
 
-## Snapshots
+## Snapshots {#snapshots}
 
 global `expect` WebdriverIO assertion library है, जिसमें कोई snapshot matchers नहीं होते। `toMatchSnapshot` और `toMatchInlineSnapshot` के लिए test context से मिलने वाले `expect` का उपयोग करें। context `expect` में `toBeDisplayed` जैसे WebdriverIO matchers नहीं होते, इसलिए पहले text निकालें:
 
@@ -309,7 +309,7 @@ test('matches the todo list', async ({ expect }) => {
 })
 ```
 
-## टेस्ट्स को skip करना
+## टेस्ट्स को skip करना {#skipping-tests}
 
 रनटाइम पर `ctx.skip(condition, note)` के साथ किसी टेस्ट को skip करें, जो condition true होने पर टेस्ट को रोक देता है:
 
@@ -325,14 +325,14 @@ test('shows the cookie banner', async (context) => {
 
 `test.skipIf` collection के समय निर्णय लेता है, इसलिए इसका उपयोग केवल उन मानों के लिए करें जो session शुरू होने से पहले मौजूद होते हैं, जैसे `process.env`। `test.skipIf(browser...)` collection के समय `ReferenceError: browser is not defined` के साथ विफल होता है, क्योंकि `browser` को `beforeAll` में सेट किया जाता है।
 
-## Reporters
+## Reporters {#reporters}
 
 - `reporters` में मौजूद WDIO फ़ाइल reporters, जैसे `junit`, `allure`, `json` और `html`, परिणाम प्राप्त करते हैं।
 - console reporters `spec`, `dot` और `concise` को अनदेखा किया जाता है, क्योंकि console आउटपुट Vitest के नियंत्रण में होता है। इसे बदलने के लिए `vitestOpts.reporters` सेट करें।
 - `vitestOpts.reporters` Vitest के अपने reporters स्वीकार करता है, जैसे `'junit'` या `'json'`। Vitest के `html` reporter के लिए `@vitest/ui` इंस्टॉल होना आवश्यक है।
 - `ctx.annotate` और test tags केवल Vitest reporters तक पहुँचते हैं।
 
-## प्रोग्रामेटिक रूप से चलाना
+## प्रोग्रामेटिक रूप से चलाना {#running-programmatically}
 
 `Launcher.run()` exit code के साथ resolve होता है। अन्य फ्रेमवर्क्स की तरह, यह `process.exitCode` सेट नहीं करता, इसलिए code को स्वयं `process.exit` में पास करें:
 
@@ -344,7 +344,7 @@ const exitCode = await wdio.run()
 process.exit(exitCode)
 ```
 
-## सीमाएँ
+## सीमाएँ {#limitations}
 
 [package README](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-vitest-framework/README.md) में हर सीमा सूचीबद्ध है। सबसे सामान्य सीमाएँ:
 

@@ -40,11 +40,11 @@ Detta säkerställer att de nödvändiga filerna finns tillgängliga för att ge
 
 # Användning
 
-## Bygga den visuella rapporten
+## Bygga den visuella rapporten {#building-the-visual-report}
 
 När du har kört dina visuella tester och de har genererat filen `output.json` kan du bygga den visuella rapporten antingen med CLI:t eller med interaktiva frågor.
 
-### Användning via CLI
+### Användning via CLI {#cli-usage}
 
 Du kan använda CLI-kommandot för att generera rapporten genom att köra:
 
@@ -52,16 +52,16 @@ Du kan använda CLI-kommandot för att generera rapporten genom att köra:
 npx wdio-visual-reporter --jsonOutput=<path-to-output.json> --reportFolder=<path-to-store-report> --logLevel=debug
 ```
 
-#### Obligatoriska alternativ:
+#### Obligatoriska alternativ: {#required-options}
 
 -   `--jsonOutput`: Den relativa sökvägen till filen `output.json` som genererats av Visual Testing-tjänsten. Sökvägen är relativ till den katalog från vilken du kör kommandot.
 -   `--reportFolder`: Den relativa katalog där den genererade rapporten ska lagras. Även denna sökväg är relativ till den katalog från vilken du kör kommandot.
 
-#### Valfria alternativ:
+#### Valfria alternativ: {#optional-options}
 
 -   `--logLevel`: Sätt till `debug` för att få detaljerad loggning, särskilt användbart vid felsökning.
 
-#### Exempel
+#### Exempel {#example}
 
 ```bash
 npx wdio-visual-reporter --jsonOutput=/path/to/output.json --reportFolder=/path/to/report --logLevel=debug
@@ -75,7 +75,7 @@ Detta genererar rapporten i den angivna mappen och ger återkoppling i konsolen.
 ✔ Successfully generated the report assets.
 ```
 
-#### Visa rapporten
+#### Visa rapporten {#viewing-the-report}
 
 :::warning
 Att öppna `path/to/report/index.html` direkt i en webbläsare **utan att servera den från en lokal server** kommer **INTE** att fungera.
@@ -100,7 +100,7 @@ Detta ger loggar liknande exemplet nedan. Observera att portnumret kan variera:
 
 Du kan nu visa rapporten genom att öppna den angivna URL:en i din webbläsare.
 
-### Använda interaktiva frågor
+### Använda interaktiva frågor {#using-interactive-prompts}
 
 Alternativt kan du köra följande kommando och besvara frågorna för att generera rapporten:
 
@@ -114,7 +114,7 @@ Frågorna guidar dig genom att ange de nödvändiga sökvägarna och alternative
 
 ![Visual Reporter](/img/visual/visual-reporter.gif)
 
-#### Visa rapporten
+#### Visa rapporten {#viewing-the-report-1}
 
 :::warning
 Att öppna `path/to/report/index.html` direkt i en webbläsare **utan att servera den från en lokal server** kommer **INTE** att fungera.

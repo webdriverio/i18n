@@ -16,20 +16,20 @@ import TabItem from '@theme/TabItem';
 
 [WebdriverIO](https://webdriver.io/) இலிருந்து [Incoming webhook](https://api.slack.com/incoming-webhooks) மற்றும் [Web API](https://api.slack.com/web) பயன்படுத்தி [Slack](https://slack.com/) க்கு முடிவுகளை அனுப்புவதற்கான ரிப்போர்ட்டர்.
 
-## 📢 முக்கிய அறிவிப்பு
+## 📢 முக்கிய அறிவிப்பு {#-important-notice}
 
-### [files.upload deprecation](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) காரணமாக [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) க்கு இடம்பெயர்தல்
+### [files.upload deprecation](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) காரணமாக [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) க்கு இடம்பெயர்தல் {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## ஸ்லாக் அறிவிப்பு ஸ்கிரீன்ஷாட்
+## ஸ்லாக் அறிவிப்பு ஸ்கிரீன்ஷாட் {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## WebdriverIO பதிப்பு ஆதரவு கொள்கை
+## WebdriverIO பதிப்பு ஆதரவு கொள்கை {#webdriverio-version-support-policy}
 
 > இந்த திட்டத்தில் ஆதரிக்கப்படும் WebdriverIO பதிப்புகள் WebdriverIO இன் ஆதரவு கொள்கையைப் பின்பற்றுகின்றன.
 > WebdriverIO இன் ஆதரவு கொள்கையை [இங்கே](https://webdriver.io/versions) சரிபார்க்கலாம்.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 எளிதான வழி `@moroo/wdio-slack-reporter` ஐ உங்கள் `package.json` இல் devDependency ஆக வைத்திருப்பது.
 
@@ -57,7 +57,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 `WebdriverIO` ஐ எவ்வாறு நிறுவுவது என்பதற்கான வழிமுறைகளை [இங்கே](https://webdriver.io/docs/gettingstarted.html) காணலாம்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 ரிப்போர்ட்டரைப் பயன்படுத்த wdio.conf.js இல் உங்கள் ரிப்போர்ட்டர்கள் அரேயில் slack ஐச் சேர்க்க வேண்டும்
 
@@ -81,22 +81,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## கட்டமைப்பு விருப்பங்கள்
+## கட்டமைப்பு விருப்பங்கள் {#configuration-options}
 
 பின்வரும் கட்டமைப்பு விருப்பங்கள் ஆதரிக்கப்படுகின்றன.
 அறிவிப்புகள் அனுப்பப்பட, நீங்கள் `webhook` அல்லது `web-api` ஐ அமைக்க வேண்டும்.
 `web-api` மற்றும் `webhook` இரண்டும் அமைக்கப்பட்டிருந்தால், `web-api` பயன்படுத்தப்படுகிறது.
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`Required`)**
+#### **webhook (`Required`)** {#webhook-required}
 
 அறிவிப்புகள் அனுப்பப்பட வேண்டிய ஸ்லாக் சேனலின் [**Incoming Webhook**](https://api.slack.com/incoming-webhooks). URL கட்டமைக்கப்படவில்லை என்றால், அறிவிப்புகள் அனுப்பப்படாது.
 
 - Scope: `webhook`
 - Type: `string`
 
-#### **username (`Optional`)**
+#### **username (`Optional`)** {#username-optional}
 
 username இன் மதிப்பு ஸ்லாக் அறிவிப்பில் அதை அனுப்பிய பயனராகத் தோன்றும்.
 
@@ -104,7 +104,7 @@ username இன் மதிப்பு ஸ்லாக் அறிவிப�
 - Type: `string`
 - Default: `"WebdriverIO Reporter"`
 
-#### **icon_url (`Optional`)**
+#### **icon_url (`Optional`)** {#icon_url-optional}
 
 ஸ்லாக்கில் காட்டப்படும் ஐகானின் url
 
@@ -115,9 +115,9 @@ username இன் மதிப்பு ஸ்லாக் அறிவிப�
 > [!TIP]
 > இவற்றைத் தவிர, [Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook) விவரக்குறிப்பில் வரையறுக்கப்பட்ட அனைத்து விருப்பங்களையும் பயன்படுத்தலாம்.
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`Required`)**
+#### **token (`Required`)** {#token-required}
 
 அறிவிப்புகள் அனுப்பப்பட வேண்டிய ஸ்லாக் சேனலின் [**Web API**](https://api.slack.com/web). [A bot user token](https://api.slack.com/legacy/oauth#bots) தேவை. பாட் அணுகல் டோக்கன்கள் எப்போதும் `xoxb` உடன் தொடங்குகின்றன.
 பாட் டோக்கனுக்கு [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write) ஆகிய OAuth எல்லை தேவை.
@@ -126,7 +126,7 @@ username இன் மதிப்பு ஸ்லாக் அறிவிப�
 - Scope: `web-api`
 - Type: `string`
 
-#### **channel (`Required`)**
+#### **channel (`Required`)** {#channel-required}
 
 செய்தி அனுப்புவதற்கான சேனல், தனியார் குழு அல்லது IM சேனல். குறியாக்கப்பட்ட ID அல்லது பெயராக இருக்கலாம். [கீழே பார்க்கவும்](https://api.slack.com/legacy/oauth-scopes) மேலும் விவரங்களுக்கு.
 [_`"How to find channel ID" - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -137,7 +137,7 @@ username இன் மதிப்பு ஸ்லாக் அறிவிப�
 > [!TIP]
 > இவற்றைத் தவிர, [Slack Web API](https://www.npmjs.com/package/@slack/web-api) விவரக்குறிப்பில் வரையறுக்கப்பட்ட அனைத்து விருப்பங்களையும் பயன்படுத்தலாம்.
 
-#### **uploadScreenshotOfFailedCase (`Optional`)**
+#### **uploadScreenshotOfFailedCase (`Optional`)** {#uploadscreenshotoffailedcase-optional}
 
 தோல்வியுற்ற வழக்கில் ஸ்கிரீன்ஷாட்டை இணைக்க இந்த விருப்பத்தை true என அமைக்கவும்.
 
@@ -145,7 +145,7 @@ username இன் மதிப்பு ஸ்லாக் அறிவிப�
 - Type: `boolean`
 - Default: `true`
 
-#### **notifyDetailResultThread (`Optional`)**
+#### **notifyDetailResultThread (`Optional`)** {#notifydetailresultthread-optional}
 
 > இந்த விருப்பம் notifyTestFinishMessage விருப்பம் true என்றால் மட்டுமே செயல்படும்.
 
@@ -155,7 +155,7 @@ username இன் மதிப்பு ஸ்லாக் அறிவிப�
 - Type: `boolean`
 - Default: `true`
 
-#### **filterForDetailResults (`Optional`)**
+#### **filterForDetailResults (`Optional`)** {#filterfordetailresults-optional}
 
 > இந்த விருப்பம் notifyDetailResultThread விருப்பம் true என்றால் மட்டுமே செயல்படும்.
 
@@ -167,37 +167,37 @@ _(வடிகட்டிகள் இல்லையென்றால் (arr
 - Type: `array (passed | failed | pending | skipped)`
 - Default: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`Optional`)**
+#### **createScreenshotPayload (`Optional`)** {#createscreenshotpayload-optional}
 
 இந்த விருப்பம் சோதனையின் தோல்விக்கான ஸ்கிரீன்ஷாட்டின் பேலோடை தனிப்பயனாக்குகிறது.
 
 - Scope: `web-api`
 - Type: `function`
 
-#### **createResultDetailPayload (`Optional`)**
+#### **createResultDetailPayload (`Optional`)** {#createresultdetailpayload-optional}
 
 இந்த விருப்பம் சோதனையின் விரிவான முடிவுகளின் அறிவிப்பு பேலோடை தனிப்பயனாக்குகிறது.
 
 - Scope: `web-api`
 - Type: `function`
 
-### Common
+### Common {#common}
 
-#### **title (`Optional`)**
+#### **title (`Optional`)** {#title-optional}
 
 இந்த விருப்பத்தை சோதனை தலைப்பாக அமைக்கவும்.
 
 - Scope: `webhook`, `web-api`
 - Type: `string`
 
-#### **resultsUrl (`Optional`)**
+#### **resultsUrl (`Optional`)** {#resultsurl-optional}
 
 சோதனை முடிவுகளுக்கான இணைப்பை வழங்கவும். இது அறிவிப்பில் கிளிக் செய்யக்கூடிய இணைப்பாகும்.
 
 - Scope: `webhook`, `web-api`
 - Type: `string`
 
-#### **notifyTestStartMessage (`Optional`)**
+#### **notifyTestStartMessage (`Optional`)** {#notifyteststartmessage-optional}
 
 சோதனை தொடக்க அறிவிப்புகளை அனுப்ப இந்த விருப்பத்தை true என அமைக்கவும்.
 
@@ -205,7 +205,7 @@ _(வடிகட்டிகள் இல்லையென்றால் (arr
 - Type: `boolean`
 - Default: `true`
 
-#### **notifyFailedCase (`Optional`)**
+#### **notifyFailedCase (`Optional`)** {#notifyfailedcase-optional}
 
 ஸ்லாக்கில் அறிவிக்கப்படும் சோதனை முடிவுகளில் தோல்வியுற்ற வழக்குகளை இணைக்க இந்த விருப்பத்தை true என அமைக்கவும்.
 
@@ -213,7 +213,7 @@ _(வடிகட்டிகள் இல்லையென்றால் (arr
 - Type: `boolean`
 - Default: `true`
 
-#### **notifyTestFinishMessage (`Optional`)**
+#### **notifyTestFinishMessage (`Optional`)** {#notifytestfinishmessage-optional}
 
 சோதனை முடிந்த அறிவிப்புகளை அனுப்ப இந்த விருப்பத்தை true என அமைக்கவும்.
 
@@ -221,7 +221,7 @@ _(வடிகட்டிகள் இல்லையென்றால் (arr
 - Type: `boolean`
 - Default: `true`
 
-#### **useScenarioBasedStateCounts (`Optional`) - Only Cucumber**
+#### **useScenarioBasedStateCounts (`Optional`) - Only Cucumber** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 இந்த விருப்பத்தை true என அமைத்து நிலை எண்ணிக்கையை சோதனை (படிகள்) அடிப்படையிலிருந்து சூழல் அடிப்படையிலான நிலைக்கு மாற்றவும். (Only Cucumber)
 
@@ -229,7 +229,7 @@ _(வடிகட்டிகள் இல்லையென்றால் (arr
 - Type: `boolean`
 - Default: `false`
 
-#### **emojiSymbols (`Optional`)**
+#### **emojiSymbols (`Optional`)** {#emojisymbols-optional}
 
 இந்த விருப்பம் இயல்பாக அமைக்கப்பட்ட emoji set ஐ மாற்றுகிறது.
 
@@ -244,33 +244,33 @@ _(வடிகட்டிகள் இல்லையென்றால் (arr
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`Optional`)**
+#### **createStartPayload (`Optional`)** {#createstartpayload-optional}
 
 இந்த விருப்பம் சோதனை தொடக்கத்தில் அறிவிக்கப்படும் பேலோடை தனிப்பயனாக்குகிறது.
 
 - Scope: `webhook`, `web-api`
 - Type: `function`
 
-#### **createFailedTestPayload (`Optional`)**
+#### **createFailedTestPayload (`Optional`)** {#createfailedtestpayload-optional}
 
 இந்த விருப்பம் சோதனை தோல்வியில் அறிவிக்கப்படும் பேலோடை தனிப்பயனாக்குகிறது.
 
 - Scope: `webhook`, `web-api`
 - Type: `function`
 
-#### **createResultPayload (`Optional`)**
+#### **createResultPayload (`Optional`)** {#createresultpayload-optional}
 
 இந்த விருப்பம் சோதனை முடிவுகளின் அறிவிப்பு பேலோடை தனிப்பயனாக்குகிறது.
 
 - Scope: `webhook`, `web-api`
 - Type: `function`
 
-## Incoming Webhook பயன்படுத்துதல்
+## Incoming Webhook பயன்படுத்துதல் {#use-the-incoming-webhook}
 
 நீங்கள் webhook ஐப் பயன்படுத்தினால், த்ரெட் மற்றும் பதிவேற்ற முடியாது.
 எனவே, `upload` மற்றும் `thread` தொடர்பான செயல்பாடுகள் கிடைக்காது.
 
-### கட்டமைப்பு எடுத்துக்காட்டு
+### கட்டமைப்பு எடுத்துக்காட்டு {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -332,12 +332,12 @@ export.config = {
 };
 ```
 
-## Web API பயன்படுத்துதல்
+## Web API பயன்படுத்துதல் {#use-the-web-api}
 
 API ஐப் பயன்படுத்த, கீழே உள்ளதைப் போன்ற scopes தேவைப்படுகிறது.  
 [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write). [கீழே பார்க்கவும்](https://api.slack.com/legacy/oauth-scopes) மேலும் விவரங்களுக்கு. 
 
-### கட்டமைப்பு எடுத்துக்காட்டு
+### கட்டமைப்பு எடுத்துக்காட்டு {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -423,9 +423,9 @@ export.config = {
 };
 ```
 
-## ஆதரிக்கப்படும் API
+## ஆதரிக்கப்படும் API {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **type**: `() => string | undefined`
 
@@ -448,7 +448,7 @@ describe('Get the resultsUrl value', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **type**: `(url: string) => void`
 
@@ -471,7 +471,7 @@ describe('Set the resultsUrl value', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **type**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -495,7 +495,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **type**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -524,7 +524,7 @@ describe('Post Function Test', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **type**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -561,7 +561,7 @@ describe('Upload Function Test', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **type**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -590,7 +590,7 @@ describe('Sand Function Test', function () {
 });
 ```
 
-## ஸ்கிரீன்ஷாட் சேர்த்தல்
+## ஸ்கிரீன்ஷாட் சேர்த்தல் {#add-screenshot}
 
 தோல்வியுற்ற சோதனை அறிவிப்புக்கு த்ரெட் ஆக ஸ்கிரீன்ஷாட்டைச் சேர்க்க விரும்பினால், ஸ்கிரீன்ஷாட்டை எடுத்தப் பிறகு `uploadFailedTestScreenshot` செயல்பாட்டைச் சேர்க்கவும்.
 
@@ -606,9 +606,9 @@ export.config = {
 }
 ```
 
-## அறியப்பட்ட சிக்கல்கள்
+## அறியப்பட்ட சிக்கல்கள் {#known-issues}
 
-### Unsynced
+### Unsynced {#unsynced}
 
 பின்வரும் பிழை ஏற்பட்டால், `wdio.conf.js` இல் `reporterSyncInterval`, `reporterSyncTimeout` ஐ அமைக்கவும்.
 
@@ -627,7 +627,7 @@ export.config = {
 }
 ```
 
-### Jasmine Option - expectationResultHandler
+### Jasmine Option - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 இங்கே uploadFailedTestScreenshot செயல்பாட்டைச் சேர்ப்பது வேலை செய்யாது.
 இது ஏனெனில் செயல்பாடு ஒவ்வொரு சோதனைக்குப் பிறகும் செயல்படுகிறது, எனவே தற்போதைய சோதனை தெரியாது.

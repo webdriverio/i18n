@@ -14,7 +14,7 @@ description: "Находите элементы по их видимому те�
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Как это работает
+### Как это работает {#how-does-it-work}
 
 Этот сервис:
 

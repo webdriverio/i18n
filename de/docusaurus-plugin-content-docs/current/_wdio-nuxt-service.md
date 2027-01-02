@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio-community/wdio-nuxt-service/edit
 
 Dieser Dienst hilft Ihnen beim Starten Ihrer Anwendung, wenn Sie [Nuxt](https://nuxt.com/) als Build-Tool verwenden. Er startet automatisch den Nuxt-Server mit Ihrer `nuxt.conf.js`, bevor der Test gestartet wird.
 
-## Installation
+## Installation {#installation}
 
 Wenn Sie mit WebdriverIO beginnen, können Sie den Konfigurationsassistenten verwenden, um alles einzurichten:
 
@@ -23,7 +23,7 @@ Es erkennt Ihr Projekt als Nuxt-Projekt und installiert alleg diff notwendigen P
 npm install wdio-nuxt-service --save-dev
 ```
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Um den Dienst zu aktivieren, fügen Sie ihn einfach zu Ihrer `services`-Liste in Ihrer `wdio.conf.js`-Datei hinzu, z.B.:
 
@@ -51,7 +51,7 @@ export const config = {
 };
 ```
 
-## Verwendung
+## Verwendung {#usage}
 
 Wenn Ihre Konfiguration entsprechend eingerichtet ist, setzt der Dienst die [`baseUrl`](https://webdriver.io/docs/configuration#baseurl)-Option so, dass sie auf Ihre Anwendung zeigt. Sie können mit dem [`url`](https://webdriver.io/docs/api/browser/url)-Befehl dorthin navigieren, z.B.:
 
@@ -61,50 +61,50 @@ await expect(browser).toHaveTitle('Welcome to Nuxt!')
 await expect($('aria/Welcome to Nuxt!')).toBePresent()
 ```
 
-## Optionen
+## Optionen {#options}
 
-### `rootDir`
+### `rootDir` {#rootdir}
 
 Stammverzeichnis des Projekts.
 
 Typ: `string`<br />
 Standard: `process.cwd()`
 
-### `dotenv`
+### `dotenv` {#dotenv}
 
 Umgebungsdatei, die vor dem Serverstart geladen werden soll.
 
 Typ: `string`<br />
 Standard: `.env`
 
-### `hostname`
+### `hostname` {#hostname}
 
 Hostname, auf dem der Server gestartet werden soll.
 
 Typ: `string`<br />
 Standard: `localhost`
 
-### `port`
+### `port` {#port}
 
 Port, auf dem der Server gestartet werden soll.
 
 Typ: `number`<br />
 Standard: `process.env.NUXT_PORT || config.devServer.port`
 
-### `https`
+### `https` {#https}
 
 Auf true setzen, wenn der Testserver mit HTTPS gestartet werden soll (Zertifikate müssen in der Nuxt-Konfiguration konfiguriert sein).
 
 Typ: `boolean`<br />
 Standard: `false`
 
-### `sslCert`
+### `sslCert` {#sslcert}
 
 SSL-Zertifikat, das für den Start des Servers mit HTTPS verwendet werden soll.
 
 Typ: `string`
 
-### `sslKey`
+### `sslKey` {#sslkey}
 
 SSL-Schlüssel, der für den Start des Servers mit HTTPS verwendet werden soll.
 

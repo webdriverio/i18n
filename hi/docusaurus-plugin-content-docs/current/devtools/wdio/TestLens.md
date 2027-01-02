@@ -14,7 +14,7 @@ TestLens, DevTools UI और आपकी टेस्ट सोर्स फ़
 
 UI और कोड के बीच यह सहज कनेक्शन टेस्ट विफलताओं की जाँच करते समय मैन्युअल कोड खोज को समाप्त करके डीबगिंग को तेज़ बनाता है।
 
-## डेमो
+## डेमो {#demo}
 
-### 🔍︎ TestLens
+### 🔍︎ TestLens {#︎-testlens}
 ![TestLens Demo](/img/devtools/testlens.gif)

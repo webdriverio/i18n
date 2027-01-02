@@ -10,7 +10,7 @@ Tùy chọn so sánh là các tùy chọn ảnh hưởng đến cách thực hi�
 Tất cả các tùy chọn so sánh đều có thể được sử dụng khi khởi tạo service hoặc cho từng lệnh `checkElement`, `checkScreen` và `checkFullPageScreen` riêng lẻ. Nếu một tùy chọn của phương thức có cùng khóa với một tùy chọn đã được thiết lập khi khởi tạo service, thì tùy chọn so sánh của phương thức sẽ ghi đè giá trị tùy chọn so sánh của service.
 :::
 
-## Độ nhạy hình ảnh
+## Độ nhạy hình ảnh {#visual-sensitivity}
 
 ---
 
@@ -27,7 +27,7 @@ Các preset `ignore*` đã thay đổi hành vi một lần, dưới dạng brea
 
 **Thứ tự "cái sau thắng":** khi có nhiều hơn một cờ `ignore*` được bật cùng lúc, chỉ một preset thực sự được áp dụng, theo thứ tự sau (cái sau thắng): `ignoreAlpha` → `ignoreAntialiasing` → `ignoreColors` → `ignoreLess` → `ignoreNothing`. Một cảnh báo sẽ được ghi log, nêu tên preset đã thắng.
 
-### `ignoreColors`
+### `ignoreColors` {#ignorecolors}
 
 <Option type="boolean" default="false" required="no">
 
@@ -39,7 +39,7 @@ Chỉ so sánh độ sáng, bỏ qua khác biệt về sắc độ/màu sắc. P
 **Sử dụng khi** bản thân màu sắc được dự kiến sẽ thay đổi (ví dụ: UI có thể đổi theme, hình ảnh đổi màu theo từng môi trường) nhưng bạn vẫn muốn phát hiện các thay đổi về bố cục hoặc độ sáng.
 
 </Option>
-### `ignoreAlpha`
+### `ignoreAlpha` {#ignorealpha}
 
 <Option type="boolean" default="false" required="no">
 
@@ -51,7 +51,7 @@ So sánh hình ảnh và bỏ qua khác biệt ở kênh alpha. Preset: threshol
 **Sử dụng khi** việc hiển thị độ trong suốt/độ mờ không ổn định (ví dụ: lớp phủ, phần tử bán trong suốt) nhưng màu pixel thực tế bên dưới vẫn quan trọng.
 
 </Option>
-### `ignoreAntialiasing`
+### `ignoreAntialiasing` {#ignoreantialiasing}
 
 <Option type="boolean" default="true" required="no">
 
@@ -63,7 +63,7 @@ Bỏ qua các pixel anti-aliasing trong quá trình so sánh (threshold nới l�
 **Sử dụng để** giải quyết nguyên nhân phổ biến nhất gây ra sự thiếu ổn định trong kiểm thử hình ảnh: các cạnh của văn bản và hình dạng được hiển thị với anti-aliasing hơi khác nhau giữa các máy/trình duyệt dù thực tế không có gì thay đổi.
 
 </Option>
-### `ignoreLess`
+### `ignoreLess` {#ignoreless}
 
 <Option type="boolean" default="false" required="no">
 
@@ -75,7 +75,7 @@ So sánh hình ảnh với dung sai RGB nới lỏng (~16/255 mỗi kênh trong 
 **Sử dụng khi** bạn muốn có một chút khoảng dung sai cho nhiễu hiển thị nhỏ (artifact nén kiểu JPEG, làm tròn màu nhẹ) mà không bỏ qua anti-aliasing.
 
 </Option>
-### `ignoreNothing`
+### `ignoreNothing` {#ignorenothing}
 
 <Option type="boolean" default="false" required="no">
 
@@ -87,7 +87,7 @@ Sử dụng dung sai bằng không: mọi khác biệt pixel đều được tí
 **Sử dụng khi** bạn cần bằng chứng hoàn hảo đến từng pixel rằng không có gì thay đổi, ví dụ: xác minh một bản sửa lỗi không gây ra bất kỳ hồi quy nào, dù nhỏ đến đâu.
 
 </Option>
-### `scaleImagesToSameSize`
+### `scaleImagesToSameSize` {#scaleimagestosamesize}
 
 <Option type="boolean" default="false" required="no">
 
@@ -96,7 +96,7 @@ Sử dụng dung sai bằng không: mọi khác biệt pixel đều được tí
 Thu phóng 2 hình ảnh về cùng kích thước trước khi thực hiện so sánh. Rất khuyến khích bật `ignoreAntialiasing` và `ignoreAlpha`
 
 </Option>
-## Điều khiển pixelmatch trực tiếp
+## Điều khiển pixelmatch trực tiếp {#direct-pixelmatch-control}
 
 ---
 
@@ -104,7 +104,7 @@ Thu phóng 2 hình ảnh về cùng kích thước trước khi thực hiện so
 `compareOptions.pixelmatch` không có tương đương trong v9 (ResembleJS). Đây là một cách hoàn toàn mới để điều khiển trực tiếp công cụ so sánh, thay vì sử dụng preset `ignore*`.
 :::
 
-### `compareOptions.pixelmatch`
+### `compareOptions.pixelmatch` {#compareoptionspixelmatch}
 
 <Option type="object" default="undefined" required="no">
 
@@ -177,11 +177,11 @@ compareOptions: {
 Xem [tài liệu pixelmatch](https://github.com/mapbox/pixelmatch) để biết đầy đủ ngữ nghĩa của các tùy chọn.
 
 </Option>
-## Che vùng trên thiết bị di động
+## Che vùng trên thiết bị di động {#mobile-block-outs}
 
 ---
 
-### `blockOutStatusBar`
+### `blockOutStatusBar` {#blockoutstatusbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -190,7 +190,7 @@ Xem [tài liệu pixelmatch](https://github.com/mapbox/pixelmatch) để biết 
 Tự động che thanh trạng thái và thanh địa chỉ trong quá trình so sánh. Điều này ngăn lỗi do thời gian, wifi hoặc trạng thái pin.
 
 </Option>
-### `blockOutToolBar`
+### `blockOutToolBar` {#blockouttoolbar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -199,7 +199,7 @@ Tự động che thanh trạng thái và thanh địa chỉ trong quá trình so
 Tự động che thanh công cụ.
 
 </Option>
-### `blockOutSideBar`
+### `blockOutSideBar` {#blockoutsidebar}
 
 <Option type="boolean" default="true" required="no">
 
@@ -208,11 +208,11 @@ Tự động che thanh công cụ.
 Tự động che thanh bên trên iPad ở chế độ ngang trong quá trình so sánh. Điều này ngăn lỗi do thành phần native tab/private/bookmark.
 
 </Option>
-## Kết quả & báo cáo
+## Kết quả & báo cáo {#results--reporting}
 
 ---
 
-### `rawMisMatchPercentage`
+### `rawMisMatchPercentage` {#rawmismatchpercentage}
 
 <Option type="boolean" default="false" required="no">
 
@@ -221,7 +221,7 @@ Tự động che thanh bên trên iPad ở chế độ ngang trong quá trình s
 Nếu là true, tỷ lệ phần trăm trả về sẽ có dạng `0.12345678`, mặc định là `0.12`
 
 </Option>
-### `returnAllCompareData`
+### `returnAllCompareData` {#returnallcomparedata}
 
 <Option type="boolean" default="false" required="no">
 
@@ -230,7 +230,7 @@ Nếu là true, tỷ lệ phần trăm trả về sẽ có dạng `0.12345678`, 
 Tùy chọn này sẽ trả về toàn bộ dữ liệu so sánh, không chỉ tỷ lệ phần trăm không khớp
 
 </Option>
-### `saveAboveTolerance`
+### `saveAboveTolerance` {#saveabovetolerance}
 
 <Option type="number" default="0" required="no">
 
@@ -239,7 +239,7 @@ Tùy chọn này sẽ trả về toàn bộ dữ liệu so sánh, không chỉ t
 Giá trị cho phép của `misMatchPercentage` để ngăn việc lưu các hình ảnh có khác biệt
 
 </Option>
-### `diffPixelBoundingBoxProximity`
+### `diffPixelBoundingBoxProximity` {#diffpixelboundingboxproximity}
 
 <Option type="number" default="5" required="no">
 

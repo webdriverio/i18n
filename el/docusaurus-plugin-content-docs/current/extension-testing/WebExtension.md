@@ -8,7 +8,7 @@ description: "Φορτώστε μια επέκταση web στον Chrome ή τ
 
 Φορτώστε την επέκταση πριν από την πρώτη πλοήγηση με τη ρύθμιση capabilities που ακολουθεί. Για να εγκαταστήσετε και να αφαιρέσετε μια επέκταση στη μέση μιας συνεδρίας [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension), χρησιμοποιήστε τα [`installExtension`](/docs/api/browser/installExtension) και [`uninstallExtension`](/docs/api/browser/uninstallExtension).
 
-## Φόρτωση μιας Επέκτασης Web στο Πρόγραμμα Περιήγησης
+## Φόρτωση μιας Επέκτασης Web στο Πρόγραμμα Περιήγησης {#loading-a-web-extension-into-the-browser}
 
 Ως πρώτο βήμα πρέπει να φορτώσουμε την υπό δοκιμή επέκταση στο πρόγραμμα περιήγησης ως μέρος της συνεδρίας μας. Αυτό λειτουργεί διαφορετικά για τον Chrome και τον Firefox.
 
@@ -18,7 +18,7 @@ description: "Φορτώστε μια επέκταση web στον Chrome ή τ
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Η φόρτωση μιας επέκτασης web στον Chrome μπορεί να γίνει είτε παρέχοντας μια κωδικοποιημένη σε `base64` συμβολοσειρά του αρχείου `crx` είτε παρέχοντας μια διαδρομή προς τον φάκελο της επέκτασης. Το ευκολότερο είναι το δεύτερο, ορίζοντας τα capabilities του Chrome ως εξής:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 Για να δημιουργήσετε ένα προφίλ Firefox που περιλαμβάνει επεκτάσεις, μπορείτε να χρησιμοποιήσετε το [Firefox Profile Service](/docs/firefox-profile-service) για να ρυθμίσετε ανάλογα τη συνεδρία σας. Ωστόσο, ενδέχεται να αντιμετωπίσετε προβλήματα όπου η τοπικά αναπτυγμένη επέκτασή σας δεν μπορεί να φορτωθεί λόγω ζητημάτων υπογραφής. Σε αυτή την περίπτωση μπορείτε επίσης να φορτώσετε μια επέκταση στο hook `before` μέσω της εντολής [`installAddOn`](/docs/api/gecko#installaddon), π.χ.:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## Εγκατάσταση μιας επέκτασης κατά τη διάρκεια της συνεδρίας
+## Εγκατάσταση μιας επέκτασης κατά τη διάρκεια της συνεδρίας {#install-an-extension-during-the-session}
 
 Από την v10, τα [`browser.installExtension`](/docs/api/browser/installExtension) και [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) εγκαθιστούν μια επέκταση web στη μέση μιας συνεδρίας WebDriver BiDi και επιστρέφουν το id της. Χρησιμοποιήστε τα όταν η επέκταση δεν πρέπει να υπάρχει κατά την εκκίνηση ή όταν το ίδιο test την εγκαθιστά, τη δοκιμάζει και την αφαιρεί.
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 Το `uninstallExtension` δέχεται το string id που επέστρεψε το `installExtension`.
 
-### Chromium
+### Chromium {#chromium}
 
 Ο Chrome και ο Edge υλοποιούν το `webExtension.install`, αλλά το διατηρούν απενεργοποιημένο μέχρι να εκκινήσετε το πρόγραμμα περιήγησης με `--enable-unsafe-extension-debugging` και `--remote-debugging-pipe`. Ο Chrome 136 και νεότερες εκδόσεις απαιτούν επίσης `--user-data-dir` όποτε έχει οριστεί το `--remote-debugging-pipe`. Χωρίς αυτά τα ορίσματα η εντολή αποτυγχάνει με `unknown error - Method not available`.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Χρησιμοποιήστε `ms:edgeOptions` για τον Edge. Ο Firefox φορτώνει την επέκταση σε μια κανονική συνεδρία BiDi και δεν χρειάζεται αυτά τα ορίσματα.
 
-## Συμβουλές & Κόλπα
+## Συμβουλές & Κόλπα {#tips--tricks}
 
 Η ακόλουθη ενότητα περιέχει ένα σύνολο χρήσιμων συμβουλών και κόλπων που μπορούν να φανούν χρήσιμα κατά τη δοκιμή μιας επέκτασης web.
 
-### Δοκιμή Αναδυόμενου Παραθύρου στον Chrome
+### Δοκιμή Αναδυόμενου Παραθύρου στον Chrome {#test-popup-modal-in-chrome}
 
 Αν ορίσετε μια καταχώρηση browser action `default_popup` στο [manifest της επέκτασής σας](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action), μπορείτε να δοκιμάσετε απευθείας αυτή τη σελίδα HTML, καθώς το κλικ στο εικονίδιο της επέκτασης στην επάνω γραμμή του προγράμματος περιήγησης δεν θα λειτουργήσει. Αντίθετα, πρέπει να ανοίξετε απευθείας το αρχείο html του αναδυόμενου παραθύρου.
 

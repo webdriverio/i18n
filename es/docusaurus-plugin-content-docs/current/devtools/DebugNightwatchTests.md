@@ -6,7 +6,7 @@ description: "Depura pruebas de Nightwatch.js sin modificarlas, reproduciendo la
 
 Una prueba de Nightwatch que falla te dice qué comando o aserción se rompió, pero no cómo se veía la página, qué solicitud falló ni qué decía la consola del navegador en ese momento. [WebdriverIO DevTools](/docs/devtools) registra todo eso para cada comando de Nightwatch, con una sola entrada en tu configuración de Nightwatch y sin cambios en tus archivos de prueba. Usa el **modo en vivo** para observar una prueba que falla, inspeccionar cada paso y volver a ejecutarla en tu máquina, y el **modo de traza** para conservar un archivo reproducible de los fallos en CI. Funciona con las interfaces `describe`/`it` y de objeto de exportaciones de Nightwatch y con Cucumber, en navegadores de escritorio y móviles y en aplicaciones de Appium. Una aplicación nativa no tiene página ni consola de navegador, así que en ese caso DevTools registra la captura de pantalla y el árbol de elementos de cada paso; consulta [Pruebas móviles](/docs/devtools/mobile).
 
-## Configurar DevTools
+## Configurar DevTools {#set-up-devtools}
 
 Instala el adaptador:
 
@@ -52,7 +52,7 @@ describe('login', function () {
 })
 ```
 
-## Depurar una prueba que falla en tu máquina
+## Depurar una prueba que falla en tu máquina {#debug-a-failing-test-on-your-machine}
 
 Ejecuta la prueba que falla:
 
@@ -77,7 +77,7 @@ El panel de DevTools se abre en una nueva ventana del navegador y se va completa
 
 Las comprobaciones `browser.assert` y `browser.verify`, incluidas las `.not`, son filas propias que incluyen los valores esperados y reales.
 
-## Depurar una prueba que pasa localmente pero falla en CI
+## Depurar una prueba que pasa localmente pero falla en CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI no tiene una pantalla en la que abrir un panel, así que graba una traza en su lugar. Cambia al modo de traza solo en CI:
 
@@ -134,7 +134,7 @@ El [reproductor de trazas](/docs/devtools/trace-player) lista cada traza con su 
 
 Las trazas ocultan de forma predeterminada los campos de contraseña y los encabezados `Authorization`, `Cookie` y `Set-Cookie`. Agrega la opción [`secrets`](/docs/devtools/dashboard#secret-redaction) para otros valores, como tokens de API, antes de compartir una traza.
 
-## Depurar una prueba inestable
+## Depurar una prueba inestable {#debug-a-flaky-test}
 
 Una prueba inestable falla en una ejecución y pasa en la siguiente. Compara las dos ejecuciones en lugar de leer dos registros uno al lado del otro.
 
@@ -142,11 +142,11 @@ En tu máquina, pasa el cursor sobre la fila de la prueba fallida y haz clic en 
 
 En CI, `--retries` de Nightwatch vuelve a ejecutar una prueba dentro de la misma ejecución sin avisar al adaptador, por lo que no se puede conservar una traza solo porque una prueba necesitó un reintento: una prueba que falló y luego pasó cuenta como aprobada. Para detectar una inestabilidad en CI, conserva todas las trazas en las ejecuciones en las que la buscas: omite `tracePolicy`, para que el modo de traza lo conserve todo, como en la primera configuración de CI anterior.
 
-## Entregar un fallo a un agente de programación
+## Entregar un fallo a un agente de programación {#hand-a-failure-to-a-coding-agent}
 
 Cada traza contiene `transcript.md`, un resumen en Markdown de los comandos de la prueba con sus selectores, valores y errores. Indica a tu agente la traza de la prueba fallida y pídele que lea primero `transcript.md`, o haz clic en **Copy** en la pestaña **Transcript** del reproductor para pegar la transcripción y los errores del fallo en un chat.
 
-## Solución de problemas
+## Solución de problemas {#troubleshooting}
 
 **La pestaña Network está vacía.** Agrega `'goog:loggingPrefs': { performance: 'ALL' }` a `desiredCapabilities` como se muestra en la configuración. Para ver los mensajes de consola y las solicitudes de red en tiempo real, pasa también `bidi: true` a `nightwatchDevtools()` con `webSocketUrl: true` en las capacidades.
 
@@ -154,7 +154,7 @@ Cada traza contiene `transcript.md`, un resumen en Markdown de los comandos de l
 
 **La ejecución no termina después de que finalizan las pruebas.** En el modo en vivo, la ejecución espera a que cierres la ventana del panel. Pulsa Ctrl+C para finalizarla y dejar la ventana abierta, o usa el modo de traza en CI.
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - [Nightwatch DevTools](/docs/devtools/nightwatch): todas las opciones, configuración de Cucumber, grabaciones de pantalla y captura con BiDi.
 - [Modo de traza](/docs/devtools/wdio/trace-mode): qué contiene una traza y cómo funcionan la granularidad y la retención.

@@ -8,7 +8,7 @@ Dieses Tutorial richtet sich an Personen, die Protractor verwenden und ihr Frame
 
 Auch wenn wir uns einen vollständig automatisierten Prozess wünschen würden, sieht die Realität anders aus. Jeder hat ein anderes Setup und verwendet Protractor auf unterschiedliche Weise. Jeder Schritt sollte eher als Orientierung und weniger als Schritt-für-Schritt-Anleitung verstanden werden. Wenn Sie Probleme bei der Migration haben, zögern Sie nicht, [uns zu kontaktieren](https://github.com/webdriverio/codemod/discussions/new).
 
-## Setup
+## Setup {#setup}
 
 Die APIs von Protractor und WebdriverIO sind tatsächlich sehr ähnlich, und zwar so sehr, dass die Mehrheit der Befehle automatisiert durch einen [Codemod](https://github.com/webdriverio/codemod) umgeschrieben werden kann.
 
@@ -18,11 +18,11 @@ Um den Codemod zu installieren, führen Sie Folgendes aus:
 npm install jscodeshift @wdio/codemod
 ```
 
-## Strategie
+## Strategie {#strategy}
 
 Es gibt viele Migrationsstrategien. Abhängig von der Größe Ihres Teams, der Anzahl der Testdateien und der Dringlichkeit der Migration können Sie versuchen, alle Tests auf einmal oder Datei für Datei umzuwandeln. Da Protractor bis zur Angular-Version 15 (Ende 2022) weiterhin gepflegt wird, haben Sie noch genügend Zeit. Sie können Protractor- und WebdriverIO-Tests gleichzeitig laufen lassen und damit beginnen, neue Tests in WebdriverIO zu schreiben. Je nach Zeitbudget können Sie dann zuerst die wichtigen Testfälle migrieren und sich nach und nach zu den Tests vorarbeiten, die Sie möglicherweise sogar löschen können.
 
-## Zuerst die Konfigurationsdatei
+## Zuerst die Konfigurationsdatei {#first-the-config-file}
 
 Nachdem wir den Codemod installiert haben, können wir mit der Umwandlung der ersten Datei beginnen. Werfen Sie zunächst einen Blick auf die [Konfigurationsoptionen von WebdriverIO](configuration). Konfigurationsdateien können sehr komplex werden, und es kann sinnvoll sein, nur die wesentlichen Teile zu übertragen und zu sehen, wie der Rest hinzugefügt werden kann, sobald die entsprechenden Tests, die bestimmte Optionen benötigen, migriert werden.
 
@@ -38,7 +38,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/protractor ./conf.ts
 
 :::
 
-## WebdriverIO-Abhängigkeiten installieren
+## WebdriverIO-Abhängigkeiten installieren {#install-webdriverio-dependencies}
 
 Der nächste Schritt besteht darin, ein minimales WebdriverIO-Setup zu konfigurieren, das wir während der Migration von einem Framework zum anderen schrittweise ausbauen. Zuerst installieren wir die WebdriverIO-CLI über:
 
@@ -64,13 +64,13 @@ Auch wenn Sie Protractor zuvor möglicherweise mit Jasmine verwendet haben, biet
 
 Nach dem kurzen Fragebogen installiert der Assistent alle notwendigen Pakete und speichert sie in Ihrer `package.json`.
 
-## Konfigurationsdatei migrieren
+## Konfigurationsdatei migrieren {#migrate-configuration-file}
 
 Nachdem wir eine umgewandelte `conf.ts` und eine neue `wdio.conf.ts` haben, ist es nun an der Zeit, die Konfiguration von der einen in die andere zu übertragen. Achten Sie darauf, nur Code zu übertragen, der für die Ausführung aller Tests unbedingt erforderlich ist. In unserem Fall übertragen wir die Hook-Funktion und das Framework-Timeout.
 
 Wir arbeiten nun nur noch mit unserer `wdio.conf.ts`-Datei weiter und benötigen daher keine Änderungen mehr an der ursprünglichen Protractor-Konfiguration. Wir können diese rückgängig machen, sodass beide Frameworks nebeneinander laufen können und wir eine Datei nach der anderen übertragen können.
 
-## Testdatei migrieren
+## Testdatei migrieren {#migrate-test-file}
 
 Wir sind nun bereit, die erste Testdatei zu übertragen. Um einfach zu beginnen, starten wir mit einer Datei, die nicht viele Abhängigkeiten zu Drittanbieterpaketen oder anderen Dateien wie PageObjects hat. In unserem Beispiel ist die erste zu migrierende Datei `first-test.spec.ts`. Erstellen Sie zuerst das Verzeichnis, in dem die neue WebdriverIO-Konfiguration ihre Dateien erwartet, und verschieben Sie die Datei dorthin:
 
@@ -93,7 +93,7 @@ npx wdio run wdio.conf.ts
 
 Herzlichen Glückwunsch 🥳 Sie haben gerade die erste Datei migriert!
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 Ab diesem Punkt wandeln Sie Test für Test und Page Object für Page Object um. Es besteht die Möglichkeit, dass der Codemod bei bestimmten Dateien mit einem Fehler wie diesem fehlschlägt:
 
@@ -110,6 +110,6 @@ The command "submit" is not supported in WebdriverIO. We advise to use the click
 
 Für einige Protractor-Befehle gibt es in WebdriverIO schlicht keinen Ersatz. In diesem Fall gibt Ihnen der Codemod Hinweise, wie Sie den Code umgestalten können. Wenn Sie zu häufig auf solche Fehlermeldungen stoßen, können Sie gerne [ein Issue erstellen](https://github.com/webdriverio/codemod/issues/new) und das Hinzufügen einer bestimmten Umwandlung anfragen. Auch wenn der Codemod bereits den Großteil der Protractor-API umwandelt, gibt es noch viel Raum für Verbesserungen.
 
-## Fazit
+## Fazit {#conclusion}
 
 Wir hoffen, dass dieses Tutorial Sie ein wenig durch den Migrationsprozess zu WebdriverIO führt. Die Community verbessert den Codemod kontinuierlich weiter und testet ihn mit verschiedenen Teams in verschiedenen Organisationen. Zögern Sie nicht, [ein Issue zu erstellen](https://github.com/webdriverio/codemod/issues/new), wenn Sie Feedback haben, oder [eine Diskussion zu starten](https://github.com/webdriverio/codemod/discussions/new), wenn Sie während des Migrationsprozesses auf Schwierigkeiten stoßen.

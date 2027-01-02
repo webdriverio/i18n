@@ -6,7 +6,7 @@ description: "Descubre por qué falla una prueba de WebdriverIO, en tu máquina 
 
 Una prueba de WebdriverIO que falla te dice qué comando o aserción se rompió, pero no cómo se veía la página, qué solicitud falló o qué decía la consola del navegador en ese momento. [WebdriverIO DevTools](/docs/devtools) registra todo eso para cada comando. Usa el **modo en vivo** para observar una prueba que falla, inspeccionar cada paso y volver a ejecutarla en tu máquina, y el **modo de traza** para conservar un archivo reproducible de cada fallo en CI. Funciona con Mocha, Jasmine y Cucumber, en navegadores de escritorio y móviles, y en aplicaciones de Appium. Una aplicación nativa no tiene página ni consola del navegador, así que en ese caso DevTools registra la captura de pantalla y el árbol de elementos de cada paso; consulta [Pruebas móviles](/docs/devtools/mobile).
 
-## Configurar DevTools
+## Configurar DevTools {#set-up-devtools}
 
 Instala el servicio:
 
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
 
 El servicio necesita Node.js 22.23.4+, 24.22.1+ o 26.15.1+ y una sesión de navegador con WebDriver BiDi (Chrome 114+, Firefox 130+), que WebdriverIO habilita automáticamente. Todas las opciones están en la página de [WebdriverIO DevTools](/docs/devtools/wdio).
 
-## Depurar una prueba que falla en tu máquina
+## Depurar una prueba que falla en tu máquina {#debug-a-failing-test-on-your-machine}
 
 Ejecuta la especificación que falla:
 
@@ -50,7 +50,7 @@ El panel de DevTools se abre en una nueva ventana del navegador y se va completa
 
 Para detenerte en un punto de la prueba y probar comandos manualmente, usa [`browser.debug()`](/docs/debugging#the-debug-command).
 
-## Depurar una prueba que pasa localmente pero falla en CI
+## Depurar una prueba que pasa localmente pero falla en CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI no tiene una pantalla en la que abrir un panel, así que registra una traza en su lugar. Cambia al modo de traza solo en CI y conserva únicamente las pruebas que fallaron:
 
@@ -99,7 +99,7 @@ El [reproductor de trazas](/docs/devtools/trace-player) lista cada prueba con su
 
 Las trazas ocultan por defecto los campos de contraseña y los encabezados `Authorization`, `Cookie` y `Set-Cookie`. Agrega la opción [`secrets`](/docs/devtools/dashboard#secret-redaction) para otros valores, como tokens de API, antes de compartir una traza.
 
-## Depurar una prueba inestable
+## Depurar una prueba inestable {#debug-a-flaky-test}
 
 Una prueba inestable falla en una ejecución y pasa en la siguiente. Compara las dos ejecuciones en lugar de leer dos registros uno al lado del otro.
 
@@ -124,17 +124,17 @@ export const config: WebdriverIO.Config = {
 
 Cada intento escribe su propia carpeta, por ejemplo `test-results/login_e2e-logs-in-chrome/trace.zip` para el primer intento y `test-results/login_e2e-logs-in-chrome-retry1/trace.zip` para el reintento, de modo que puedes abrir el intento fallido junto al que pasó. Los reintentos configurados con `specFileRetries` se ejecutan en un nuevo worker y no se registran como reintentos; usa los reintentos propios del framework (`mochaOpts.retries` o `cucumberOpts.retry`). Las demás políticas se enumeran en [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
 
-## Entregar un fallo a un agente de programación
+## Entregar un fallo a un agente de programación {#hand-a-failure-to-a-coding-agent}
 
 Cada traza contiene `transcript.md`, un resumen en Markdown de los comandos de la prueba con sus selectores, valores y errores. Dirige a tu agente a la carpeta de la prueba fallida y pídele que lea primero `transcript.md`, o haz clic en **Copy** en la pestaña **Transcript** del reproductor para pegar la transcripción y los errores del fallo en un chat. Establece `traceFormat: 'ndjson-directory'` para escribir la traza como archivos planos que el agente puede leer sin descomprimir. [Agentes de IA](/docs/ai-agents) cubre el resto de esa configuración.
 
-## Solución de problemas
+## Solución de problemas {#troubleshooting}
 
 **`test-results/` está vacío después de una ejecución que falló.** Comprueba que el job se ejecuta con `CI` definido, para que la configuración anterior elija el modo de traza, y busca la línea `DevTools trace saved to` en la salida. Con `tracePolicy: 'retain-on-failure'`, una prueba que falló y luego pasó en un reintento cuenta como aprobada y no se conserva; usa `'retain-on-failure-and-retries'` para conservarla.
 
 **La pestaña Network está vacía para una aplicación nativa.** Una aplicación nativa no tiene una página de la que leer las solicitudes, y Appium no ofrece WebDriver BiDi. Captura el tráfico de la aplicación con el plugin appium-interceptor, que funciona en Android con Appium 3, como se describe en [Native app network](/docs/devtools/mobile#native-app-network). Para sesiones de Appium, establece también `'wdio:enforceWebDriverClassic': true` en el bloque de capabilities.
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - [Modo de traza](/docs/devtools/wdio/trace-mode): todas las opciones de traza, incluidas la granularidad, la retención, las capturas de pantalla y el video.
 - [Reproductor de trazas](/docs/devtools/trace-player): las pestañas del reproductor, los atajos de teclado y los enlaces para compartir.

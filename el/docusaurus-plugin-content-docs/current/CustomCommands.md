@@ -6,9 +6,9 @@ description: "Προσθέστε τις δικές σας εντολές browser
 
 Αν θέλετε να επεκτείνετε το instance του `browser` με το δικό σας σύνολο εντολών, μπορείτε να χρησιμοποιήσετε τη μέθοδο `addCommand` του browser. Μπορείτε να γράψετε την εντολή σας ασύγχρονα, όπως ακριβώς και στα specs σας.
 
-## Παράμετροι
+## Παράμετροι {#parameters}
 
-### Όνομα Εντολής
+### Όνομα Εντολής {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "Προσθέστε τις δικές σας εντολές browser
 
 </Option>
 
-### Προσαρμοσμένη Συνάρτηση
+### Προσαρμοσμένη Συνάρτηση {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "Προσθέστε τις δικές σας εντολές browser
 
 </Option>
 
-### Επιλογές
+### Επιλογές {#options}
 
 Αντικείμενο με επιλογές διαμόρφωσης που τροποποιούν τη συμπεριφορά της προσαρμοσμένης εντολής
 
-#### Scope Στόχου
+#### Scope Στόχου {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "Προσθέστε τις δικές σας εντολές browser
 
 </Option>
 
-#### Απενεργοποίηση του implicitWait
+#### Απενεργοποίηση του implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "Προσθέστε τις δικές σας εντολές browser
 
 </Option>
 
-## Παραδείγματα
+## Παραδείγματα {#examples}
 
 Αυτό το παράδειγμα δείχνει πώς να προσθέσετε μια νέα εντολή που επιστρέφει το τρέχον URL και τον τίτλο ως ένα αποτέλεσμα. Το scope (`this`) είναι ένα αντικείμενο [`WebdriverIO.Browser`](/docs/api/browser).
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 Τα `addCommand` και `overwriteCommand` πάνω στο ίδιο το browsing context προκαλούν σφάλμα. Καταχωρίστε την εντολή στον browser.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 Το `addCommand` λειτουργεί με παρόμοιο τρόπο για το multi-remote, με τη διαφορά ότι η νέα εντολή θα διαδοθεί και στα θυγατρικά instances. Πρέπει να είστε προσεκτικοί όταν χρησιμοποιείτε το αντικείμενο `this`, καθώς ο multi-remote `browser` και τα θυγατρικά του instances έχουν διαφορετικό `this`.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## Επέκταση Ορισμών Τύπων
+## Επέκταση Ορισμών Τύπων {#extend-type-definitions}
 
 Με το TypeScript, είναι εύκολο να επεκτείνετε τα interfaces του WebdriverIO. Προσθέστε τύπους στις προσαρμοσμένες εντολές σας ως εξής:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## Ενσωμάτωση Βιβλιοθηκών Τρίτων
+## Ενσωμάτωση Βιβλιοθηκών Τρίτων {#integrate-3rd-party-libraries}
 
 Αν χρησιμοποιείτε εξωτερικές βιβλιοθήκες (π.χ. για κλήσεις σε βάση δεδομένων) που υποστηρίζουν promises, ένας καλός τρόπος για να τις ενσωματώσετε είναι να περιτυλίξετε ορισμένες μεθόδους του API τους με μια προσαρμοσμένη εντολή.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **Σημείωση:** Το αποτέλεσμα της προσαρμοσμένης εντολής σας είναι το αποτέλεσμα του promise που επιστρέφετε.
 
-## Αντικατάσταση Εντολών
+## Αντικατάσταση Εντολών {#overwriting-commands}
 
 Μπορείτε επίσης να αντικαταστήσετε εγγενείς εντολές με το `overwriteCommand`.
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 Η γενική προσέγγιση είναι παρόμοια με το `addCommand`, με τη μόνη διαφορά ότι το πρώτο όρισμα στη συνάρτηση της εντολής είναι η αρχική συνάρτηση που πρόκειται να αντικαταστήσετε. Δείτε μερικά παραδείγματα παρακάτω.
 
-### Αντικατάσταση Εντολών Browser
+### Αντικατάσταση Εντολών Browser {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Αντικατάσταση Εντολών Element
+### Αντικατάσταση Εντολών Element {#overwriting-element-commands}
 
 Η αντικατάσταση εντολών σε επίπεδο element είναι σχεδόν ίδια. Ορίστε το `attachToElement` σε `true`:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Αντικατάσταση Εντολών Browsing Context
+### Αντικατάσταση Εντολών Browsing Context {#overwriting-browsing-context-commands}
 
 Ορίστε το `attachToBrowsingContext` σε `true` για να αντικαταστήσετε μια ενσωματωμένη ή προσαρμοσμένη εντολή κάθε καρτέλας, παραθύρου και frame. Η αρχική εντολή είναι δεσμευμένη στο context στο οποίο κλήθηκε:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## Προσθήκη Περισσότερων Εντολών WebDriver
+## Προσθήκη Περισσότερων Εντολών WebDriver {#add-more-webdriver-commands}
 
 Αν χρησιμοποιείτε το πρωτόκολλο WebDriver και εκτελείτε δοκιμές σε μια πλατφόρμα που υποστηρίζει επιπλέον εντολές που δεν ορίζονται από κανέναν από τους ορισμούς πρωτοκόλλων στο [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), μπορείτε να τις προσθέσετε χειροκίνητα μέσω του interface `addCommand`. Το πακέτο `webdriver` προσφέρει ένα command wrapper που επιτρέπει την καταχώριση αυτών των νέων endpoints με τον ίδιο τρόπο όπως και οι άλλες εντολές, παρέχοντας τους ίδιους ελέγχους παραμέτρων και τον ίδιο χειρισμό σφαλμάτων. Για να καταχωρίσετε αυτό το νέο endpoint, κάντε import το command wrapper και καταχωρίστε μια νέα εντολή με αυτό ως εξής:
 

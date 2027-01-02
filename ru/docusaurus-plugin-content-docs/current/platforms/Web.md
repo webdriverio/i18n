@@ -6,7 +6,7 @@ description: Настройка и запуск сквозных, компоне
 
 WebdriverIO автоматизирует настольные браузеры (Chrome, Chromium, Firefox, Microsoft Edge и Safari) с помощью стандартных драйверов браузеров. По умолчанию он пытается открыть сессию [WebDriver BiDi](/docs/automationProtocols) — двунаправленного преемника классического протокола WebDriver. BiDi обеспечивает такие возможности, как мокирование сети и эмуляция Web API. Чтобы отказаться от него, установите `wdio:enforceWebDriverClassic: true` в ваших capabilities. Вам не нужно устанавливать драйверы самостоятельно: укажите `browserName`, и WebdriverIO загрузит и запустит соответствующий Chromedriver, Geckodriver или Edgedriver. Он также установит Chrome, Chromium или Firefox, если локальная установка не найдена. Microsoft Edge должен быть установлен заранее, а Safaridriver поставляется вместе с macOS. Тот же testrunner может также запускать тесты внутри браузера с помощью Browser Runner. Это охватывает модульные и компонентные тесты для React, Vue, Svelte, SolidJS, Preact, Lit и Stencil.
 
-## Быстрый старт
+## Быстрый старт {#quick-start}
 
 Создайте проект в интерактивном режиме с помощью `npm init wdio@latest .`. Флаг `--yes` выбирает значения по умолчанию: Mocha, Chrome и page objects. Чтобы настроить проект вручную, установите testrunner, адаптер фреймворка, репортер и `tsx` для TypeScript:
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 Каждая capability получает собственные рабочие процессы, поэтому спецификация запускается и в Chrome, и в Firefox. Другие допустимые значения `browserName` — `chromium`, `msedge` и `safari`. Для запуска в headless-режиме добавьте аргументы браузера, например `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`. Для Firefox и Edge см. [Запуск браузера в headless-режиме](/docs/capabilities#run-browser-headless); у Safari нет headless-режима.
 
-## Выберите свой путь
+## Выберите свой путь {#choose-your-path}
 
 Сквозное тестирование в разных браузерах:
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Для Browser Runner требуется `@wdio/browser-runner`. Пресету React также нужен `@vitejs/plugin-react`, а для рендеринга руководства рекомендуют `@testing-library/react`. Пресеты существуют для `vue`, `svelte`, `solid`, `react`, `preact` и `stencil`. Для всего остального используйте `viteConfig`.
 
-## Устранение неполадок
+## Устранение неполадок {#troubleshooting}
 
 - Chrome не запускается в CI с ошибкой "user data directory is already in use" или "DevToolsActivePort file doesn't exist": см. [Headless-режим и серверы отображения](/docs/headless-and-display-servers#troubleshooting).
 - Тесты с наведением или `moveTo()` периодически падают при запуске браузера с интерфейсом и параллельных воркерах в Windows или под Xvfb в Linux: когда окно браузера другого воркера открывается или закрывается под указателем ОС, страница под ним получает реальные события мыши. Запускайте в headless-режиме с помощью `wdio run --headless` или аргументов из раздела [Запуск браузера в headless-режиме](/docs/capabilities#run-browser-headless). В Linux этого также позволяет избежать [Weston](/docs/headless-and-display-servers#which-display-server-is-used) (`displayServer: 'wayland'`).
@@ -127,7 +127,7 @@ export const config: WebdriverIO.Config = {
 - Драйверы или браузеры не загружаются из-за прокси: см. [Пользовательский хост для загрузки драйверов](/docs/capabilities#custom-driver-download-host) и [Настройка прокси](/docs/proxy).
 - Нестабильные тесты: см. [Повтор нестабильных тестов](/docs/retry) и [Отладка](/docs/debugging).
 
-## Следующие шаги
+## Следующие шаги {#next-steps}
 
 - Справочник по [конфигурации](/docs/configuration) для каждого параметра `wdio.conf.ts`.
 - [Настройка TypeScript](/docs/typescript) и [Фреймворки](/docs/frameworks) (Mocha, Jasmine, Cucumber).

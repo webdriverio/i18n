@@ -12,17 +12,17 @@ description: "Визначайте можливості (capabilities), щоб �
 
 :::
 
-## Користувацькі можливості
+## Користувацькі можливості {#custom-capabilities}
 
 Хоча кількість фіксовано визначених можливостей дуже мала, кожен може надавати та приймати користувацькі можливості, специфічні для драйвера автоматизації або віддаленого інтерфейсу:
 
-### Розширення можливостей для конкретних браузерів
+### Розширення можливостей для конкретних браузерів {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: розширення [Chromedriver](https://chromedriver.chromium.org/capabilities), застосовні лише для тестування в Chrome
 - `moz:firefoxOptions`: розширення [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html), застосовні лише для тестування у Firefox
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) для визначення середовища під час використання EdgeDriver для тестування Chromium Edge
 
-### Розширення можливостей хмарних постачальників
+### Розширення можливостей хмарних постачальників {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ description: "Визначайте можливості (capabilities), щоб �
 - `LT:Options`: [TestMu AI (раніше LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - та багато інших...
 
-### Розширення можливостей рушіїв автоматизації
+### Розширення можливостей рушіїв автоматизації {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - та багато інших...
 
-### Можливості WebdriverIO для керування параметрами драйвера браузера
+### Можливості WebdriverIO для керування параметрами драйвера браузера {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO самостійно встановлює та запускає драйвер браузера. WebdriverIO використовує користувацьку можливість, яка дозволяє передавати параметри драйверу.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Специфічні параметри, що передаються в Chromedriver під час його запуску.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Специфічні параметри, що передаються в Geckodriver під час його запуску. Наприклад, `profileRoot` — це тека, в якій Geckodriver створює тимчасовий профіль Firefox. У Windows у GitHub Actions WebdriverIO встановлює його в `RUNNER_TEMP`; див. [Firefox на Windows-раннерах](githubactions#firefox-on-windows-runners).
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Специфічні параметри, що передаються в Edgedriver під час його запуску.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Специфічні параметри, що передаються в Safari під час його запуску.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ WebdriverIO самостійно встановлює та запускає др
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ WebdriverIO самостійно встановлює та запускає др
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ WebdriverIO самостійно встановлює та запускає др
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ WebdriverIO самостійно встановлює та запускає др
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome та Edge версій від 137 до 156 сповільнюються �
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Chrome та Edge версій від 137 до 156 сповільнюються �
 
 </Option>
 
-#### Використання Chromium від Playwright
+#### Використання Chromium від Playwright {#use-playwrights-chromium}
 
 Якщо встановлено `playwright-core` і завантажено його браузер (`npx playwright-core install chromium`), вкажіть як бінарний файл Chrome той Chromium, який встановив Playwright:
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 У Windows WebdriverIO не може прочитати версію цього бінарного файлу, тому обирає Chromedriver для встановленого у вас Chrome, якщо він є, інакше — останню стабільну версію. Встановіть `browserVersion` на версію, яку виводить `npx playwright-core install --dry-run chromium`, наприклад `browserVersion: '160.0.8195.19'`, щоб отримати відповідний Chromedriver.
 
-#### Загальні параметри драйверів
+#### Загальні параметри драйверів {#common-driver-options}
 
 Хоча всі драйвери пропонують різні параметри конфігурації, є деякі загальні, які WebdriverIO розуміє та використовує для налаштування вашого драйвера або браузера:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ export const config: WebdriverIO.Config = {
 
 :::
 
-#### Користувацький хост для завантаження драйверів
+#### Користувацький хост для завантаження драйверів {#custom-driver-download-host}
 
 Якщо публічні CDN драйверів недоступні з вашого середовища, наприклад тому, що ви запускаєте тести за корпоративним проксі або дзеркалите драйвери у внутрішньому реєстрі артефактів, ви можете спрямувати завантаження на користувацький хост за допомогою таких змінних середовища:
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### Параметри драйверів для конкретних браузерів
+#### Параметри драйверів для конкретних браузерів {#browser-specific-driver-options}
 
 Щоб передати параметри драйверу, ви можете використовувати такі користувацькі можливості:
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-## Спеціальні можливості для конкретних випадків використання
+## Спеціальні можливості для конкретних випадків використання {#special-capabilities-for-specific-use-cases}
 
 Це список прикладів, які показують, які можливості потрібно застосувати для досягнення певного сценарію використання.
 
-### Запуск браузера в headless-режимі
+### Запуск браузера в headless-режимі {#run-browser-headless}
 
 Запуск браузера в headless-режимі означає запуск екземпляра браузера без вікна чи інтерфейсу. Здебільшого це використовується в середовищах CI/CD, де немає дисплея. Щоб запустити браузер у headless-режимі, застосуйте такі можливості:
 
@@ -409,7 +409,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-### Автоматизація різних каналів браузера
+### Автоматизація різних каналів браузера {#automate-different-browser-channels}
 
 Якщо ви хочете протестувати версію браузера, яка ще не випущена як стабільна, наприклад Chrome Canary, ви можете зробити це, налаштувавши можливості та вказавши браузер, який потрібно запустити, наприклад:
 
@@ -537,7 +537,7 @@ WebdriverIO автоматично завантажить потрібну ве�
 </TabItem>
 </Tabs>
 
-## Розширення користувацьких можливостей
+## Розширення користувацьких можливостей {#extend-custom-capabilities}
 
 Якщо ви хочете визначити власний набір можливостей, щоб, наприклад, зберігати довільні дані для використання в тестах для цієї конкретної можливості, ви можете зробити це, наприклад, так:
 

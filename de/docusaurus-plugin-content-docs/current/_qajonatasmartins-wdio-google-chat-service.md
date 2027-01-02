@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/qajonatasmartins/wdio-google-chat-service/ed
 
 Webdriverio-Bibliothek zum Senden von Testergebnissen als Benachrichtigung/Nachricht an Google Chat Spaces.
 
-## Installation
+## Installation {#installation}
 
 `npm install wdio-google-chat-service --save-dev`
 
@@ -17,7 +17,7 @@ oder
 
 `yarn add wdio-google-chat-service`
 
-## Einstellungen
+## Einstellungen {#settings}
 
 Importieren Sie zunächst den Service in die wdio-Konfigurationsdatei `wdio.conf.js`
 
@@ -38,7 +38,7 @@ services: [[GoogleChatService, {
 ],
 ```
 
-## Google Chat Webhook erhalten
+## Google Chat Webhook erhalten {#getting-google-chat-webhook}
 
 Hinweis: Google Chat bietet den Webhook nur für Geschäftskonten an. Wenn Sie ein persönliches Konto verwenden, sollten Sie keine Webhook-Option haben.
 
@@ -48,12 +48,12 @@ Hinweis: Google Chat bietet den Webhook nur für Geschäftskonten an. Wenn Sie e
 4. Fügen Sie einen hinzu oder kopieren Sie die angezeigte Webhook-URL.
 5. Fügen Sie die URL des Webhooks in den Service innerhalb der Option 'webhookUrl' ein, wie im obigen Beispiel gezeigt.
 
-## Funktionen
+## Funktionen {#features}
 
 - Unterstützung für Mocha Runner
 - Fehlerdetails
 - Senden von Benachrichtigungen nur bei Testfehlern
 
-## Ergebnisse
+## Ergebnisse {#results}
 
 ![Test pass and fail](https://github.com/qajonatasmartins/wdio-google-chat-service/blob/main/./img/testPassAndFail.png)

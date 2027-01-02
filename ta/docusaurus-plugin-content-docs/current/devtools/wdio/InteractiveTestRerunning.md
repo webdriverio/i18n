@@ -18,16 +18,16 @@ description: "நேரடி உலாவி முன்னோட்டங்�
 - **உருட்டக்கூடிய வரலாறு** - சோதனை இயக்கத்தின் எந்தப் புள்ளியையும் மதிப்பாய்வு செய்யுங்கள்
 - **Watch mode** - `wdio run wdio.conf.ts --watch` இன் கீழ், ஒரு spec கோப்பு மாறிய பிறகு ஒவ்வொரு இயக்கமும் அதே dashboard-க்கு அறிக்கையிடுகிறது: மறுஇயக்கம் கடைசி இயக்கம் திறந்து விட்ட உலாவி session-உடன் இணைந்து, ஒரு புதிய இயக்கமாகக் காட்டப்படுகிறது
 
-## டெமோ
+## டெமோ {#demo}
 
-### ▶️ Test Runner
+### ▶️ Test Runner {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Test Rerunner
+### 🛠️ Test Rerunner {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Test Runner-ஐ நிறுத்துதல்
+### 🛑 Test Runner-ஐ நிறுத்துதல் {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ செயல்கள், Snapshot & கட்டளை பதிவுகள்
+### ⚡ செயல்கள், Snapshot & கட்டளை பதிவுகள் {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

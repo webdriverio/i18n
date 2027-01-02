@@ -8,7 +8,7 @@ WebdriverIO sử dụng Appium để chạy kiểm thử trên các trình giả
 
 Để biết thiết lập Appium chung và các tùy chọn capability, hãy xem [Tài liệu Appium Service](https://webdriver.io/docs/appium-service/).
 
-## Cài đặt các phụ thuộc
+## Cài đặt các phụ thuộc {#installing-dependencies}
 
 Để kiểm thử ứng dụng Flutter, hãy cài đặt dịch vụ Appium và gói Flutter finder:
 
@@ -16,11 +16,11 @@ WebdriverIO sử dụng Appium để chạy kiểm thử trên các trình giả
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### Cài đặt Appium Flutter Driver
+### Cài đặt Appium Flutter Driver {#installing-the-appium-flutter-driver}
 
 Bạn có thể cài đặt Appium Flutter Driver (`appium-flutter-driver`) theo một trong hai cách:
 
-#### Cách 1: Dưới dạng Dev Dependency (Khuyến nghị cho CI/CD)
+#### Cách 1: Dưới dạng Dev Dependency (Khuyến nghị cho CI/CD) {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 Việc thêm driver trực tiếp vào `devDependencies` đảm bảo rằng tất cả thành viên trong nhóm và các pipeline CI/CD đều được cài đặt driver tự động mà không cần thêm bước thiết lập nào:
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### Cách 2: Thông qua Appium CLI (Thiết lập cục bộ)
+#### Cách 2: Thông qua Appium CLI (Thiết lập cục bộ) {#option-2-via-appium-cli-local-setup}
 
 Ngoài ra, bạn có thể cài đặt driver cục bộ vào môi trường Appium của mình bằng Appium CLI:
 
@@ -41,7 +41,7 @@ Ngoài ra, bạn có thể cài đặt driver cục bộ vào môi trường App
 npx appium driver install flutter
 ```
 
-### Tổng quan về các gói
+### Tổng quan về các gói {#package-overview}
 
 Các gói này cung cấp:
 - **`@wdio/appium-service` & `appium`**: Khởi động và quản lý máy chủ Appium trong quá trình chạy kiểm thử.

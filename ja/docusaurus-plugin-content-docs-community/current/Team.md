@@ -5,7 +5,7 @@ title: チーム
 
 WebdriverIOの開発は、さまざまな企業の開発者やSDETからなる専任チームと、世界中の人々からの貢献によって主導されています。
 
-## 技術運営委員会
+## 技術運営委員会 {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ WebdriverIOの開発は、さまざまな企業の開発者やSDETからなる�
     <a href="https://saucelabs.com/">@saucelabs</a>のシニアソリューションアーキテクト。
 </Card>
 
-## プロジェクト協力者
+## プロジェクト協力者 {#project-collaborators}
 
 <Card
     name="Baruch Velez"

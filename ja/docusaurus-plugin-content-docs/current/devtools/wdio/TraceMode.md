@@ -8,7 +8,7 @@ description: "DevToolsのトレースモードでヘッドレスのトレース�
 
 トレースモードは**ライブモードと併用できません**。セッションごとにどちらかを選んでください。対話的にデバッグする人にはライブモードが向いています。実行結果を比較するエージェントや、アーティファクトを収集するCIボットにはトレースモードが向いています。
 
-## 有効化
+## 有効化 {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 SeleniumとNightwatchにも同じトレースパイプラインが含まれています。フレームワーク固有の有効化方法は、各アダプターのページを参照してください:[Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode)。
 
-## アーティファクトの内容
+## アーティファクトの内容 {#whats-inside-the-artifact}
 
 | ファイル | 内容 |
 |---|---|
@@ -53,7 +53,7 @@ SeleniumとNightwatchにも同じトレースパイプラインが含まれて�
 | `resources/<sha1>` | ネットワークのレスポンスボディと、ページが使用したスタイルシートやフォントです([`traceResources`](#stylesheets-and-fonts-traceresources)を参照)。コンテンツアドレス方式で保存されます |
 | `page-resources.ndjson` | 保存したスタイルシートとフォントのインデックスです。URLごとに1行です。何も保存されなかった場合は省略されます |
 
-### 「アクション」として扱われるもの
+### 「アクション」として扱われるもの {#what-counts-as-an-action}
 
 コマンドは、トレースエントリを生成する前に許可リストで絞り込まれます。トレースに記録される例は次のとおりです。
 
@@ -79,7 +79,7 @@ SeleniumとNightwatchにも同じトレースパイプラインが含まれて�
 
 許可リストは [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts) の `ACTION_MAP` です。
 
-### ページをキャプチャするアクション
+### ページをキャプチャするアクション {#which-actions-capture-the-page}
 
 トレースモードのアクション行には、ページのキャプチャが含まれます。キャプチャの内容は、スクリーンショット、アクセシビリティツリー、要素リストです。ネイティブアプリの場合はページソースも含まれます。キャプチャのたびにドライバー経由でページを読み取るコストがかかるため、どのアダプターもページを変更し得るコマンドでのみキャプチャします。
 
@@ -87,7 +87,7 @@ SeleniumとNightwatchにも同じトレースパイプラインが含まれて�
 
 Selenium、Nightwatch、Pythonはそれ以外のすべてのコマンドをキャプチャします。これには、許可リストにないもののナビゲーションを起こし得るコマンド(`executeScript`、`actions`、Nightwatchの `submitForm`)も含まれます。さらに、最後のキャプチャの後に読み取りが続いた場合は、テスト終了時にもう一度キャプチャします。そのため、ナビゲーションを起こすクリックの後の読み取りには、クリックによって遷移した先のページが表示されます。
 
-### 待機
+### 待機 {#waits}
 
 テストに記述された待機は1行になり、待機の対象に応じた名前が付きます。
 
@@ -110,7 +110,7 @@ Selenium、Nightwatch、Pythonはそれ以外のすべてのコマンドをキ�
 | Selenium(JavaScript) | `driver.wait(...)`。`until.elementLocated` はそのロケーターに対する `waitForElementLocated`(`Element.waitForExist`)、`until.elementIsVisible` は `waitForElementVisible`(`Element.waitForDisplayed`)になります。その他の条件は `wait`(`Browser.waitForFunction`)になり、条件の説明がラベルとして付きます。 | 条件が発行したコマンド。要素待機の `findElement(s)` のポーリングは、ライブダッシュボードではネストされますが、他のロケーター検索と同様にトレースからは除外されます。 |
 | Selenium(Python) | `WebDriverWait(...).until(...)` と `until_not(...)`。`EC.presence_of_element_located` は `waitForElementLocated`(`Element.waitForExist`)、`EC.visibility_of_element_located` は `waitForElementVisible`(`Element.waitForDisplayed`)になります。その他の条件は、すべての `until_not` を含めて `wait`(`Browser.waitForFunction`)になり、条件がラベルとして付きます(`expected_conditions` の条件は、その名前と引数で表示されます)。 | JavaScriptと同様。 |
 
-## 出力フォーマット — `traceFormat`
+## 出力フォーマット — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -124,7 +124,7 @@ Selenium、Nightwatch、Pythonはそれ以外のすべてのコマンドをキ�
 
 `zip` は、公式の [`show-trace` プレイヤー](/docs/devtools/trace-player)、またはtrace.webdriver.ioの[ホスト型プレイヤー](/docs/devtools/trace-player#hosted-player)で開けます。`ndjson-directory` 形式のトレースは、他の互換トレースビューアーで開けます。`show-trace` で開きたい場合は、先にzip化してください。
 
-## トレースの粒度 — `traceGranularity`
+## トレースの粒度 — `traceGranularity` {#trace-granularity--tracegranularity}
 
 1回の実行で生成するトレースアーティファクトの数を指定します。
 
@@ -152,7 +152,7 @@ Selenium、Nightwatch、Pythonはそれ以外のすべてのコマンドをキ�
 
 `npx show-trace test-results/` を実行すると、実行全体をまとめて開けます。プレイヤーはすべてのテストを結果とともに一覧表示し、失敗したテストを先頭に並べます([実行全体を開く](/docs/devtools/trace-player#opening-a-whole-run)を参照)。
 
-## 保持 — `tracePolicy`
+## 保持 — `tracePolicy` {#retention--tracepolicy}
 
 デフォルトでは、すべてのトレースが保持されます(`'on'`)。必要なものだけを保持するには、次のように設定します。`traceGranularity: 'test'` と組み合わせるのが理想的です。
 
@@ -179,7 +179,7 @@ Selenium、Nightwatch、Pythonはそれ以外のすべてのコマンドをキ�
 
 > リトライを考慮した保持は、**WebdriverIO**(mocha / cucumber)と **Selenium**(mocha)でエンドツーエンドに検証済みです。**Nightwatch** では `retain-on-failure` は動作しますが、それ以外のリトライを考慮するポリシーは `retain-on-failure` として動作します。Nightwatchの `--retries` は、テストごとのフックを再発火せずに内部でテストケースを再実行するためです。WDIOのプロセスをまたぐ `specFileRetries` も、(ワーカー単位の)台帳の対象外です。詳細は [Nightwatchアダプターのページ](/docs/devtools/nightwatch#trace-mode)を参照してください。
 
-## 高密度フィルムストリップ — `filmstrip`
+## 高密度フィルムストリップ — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **デフォルトでは**、トレースは**高密度で連続的な**スクリーンキャストを記録します。そのため、プレイヤーはフレーム単位で飛ぶのではなく、滑らかにシーク再生できます。高密度フレームは、アクションごとのフレーム(DOMスナップショットを持つもの)と並んで保存されます。`filmstrip: false` を設定すると、アクションごとに1フレームのみを記録します。連続レコーダーを使わないため、トレースのサイズが小さくなります。
 
@@ -202,7 +202,7 @@ Selenium、Nightwatch、Pythonはそれ以外のすべてのコマンドをキ�
 
 `filmstrip` は3つのアダプターすべて(WebdriverIO / Selenium / Nightwatch)で利用できます。
 
-## スタイルシートとフォント:`traceResources`
+## スタイルシートとフォント:`traceResources` {#stylesheets-and-fonts-traceresources}
 
 デフォルトでは、トレースはページが使用したスタイルシートとフォントを保存します。プレイヤーはテスト対象のサイトから読み込むのではなく、アーカイブ内のそれらを使ってページを再生します。そのため、サイトが変更された後でも、サイトにアクセスできない閲覧者でも、再生されたページは同じように描画されます。画像は引き続きサイトから読み込まれます。
 
@@ -235,7 +235,7 @@ Pythonアダプターでもこれらを保存します。無効にするには�
 - ネットワーク行が除外されるのは、確実に読み取りと判断できる場合のみです。ブラウザー自身の開始時刻を持たない行や、ブラウザーがスタイルシートまたはフォントの読み込みとしてマークした行は残ります。そのため、読み取りがまれに2つ目の行として表示されることがあります。
 - ネイティブアプリにはドキュメントがないため、何も保存されません。
 
-## テストごとのスクリーンショットと動画 — `screenshot` / `video`
+## テストごとのスクリーンショットと動画 — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 `traceGranularity: 'test'` では、各テストで単独のスクリーンショットやテストごとの動画クリップも生成できます。おなじみの「失敗時にスクリーンショット/動画を保存する」使い勝手を踏襲しています。
 
@@ -261,7 +261,7 @@ Pythonアダプターでもこれらを保存します。無効にするには�
 
 > `screencast.enabled` は、これとは別の**ライブモード**用の連続 `.webm` 記録であり、トレースモードでは無視されます。トレースモードでは `filmstrip`(トレースに高密度フレームを記録)またはテストごとの `video` を使ってください。スクリーンキャストの調整フィールド(`quality`、`maxWidth`、`pollIntervalMs`、…)は、どちらのレコーダーが動作する場合にも適用されます。
 
-## アーティファクトマニフェスト — `emitArtifactsManifest`
+## アーティファクトマニフェスト — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 トレースの隣に `devtools-artifacts-<sessionId>.json` を書き出します。これは汎用のインデックスです。レポーターやCIはこれを読み取って、生成されたアーティファクト(すべてのトレース、スクリーンショット、動画と、各テストの状態)を把握できます。
 
@@ -284,7 +284,7 @@ Pythonアダプターでもこれらを保存します。無効にするには�
 
 フィールド単位のリファレンスは [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts) を参照してください。
 
-## アサーション — `captureAssertions`
+## アサーション — `captureAssertions` {#assertions--captureassertions}
 
 アサーションは、トレース内で独立したアクション行として表示されます(デフォルトで有効。無効にするには `captureAssertions: false` を設定します)。
 
@@ -303,7 +303,7 @@ Pythonアダプターでもこれらを保存します。無効にするには�
 
 対象になるのは、同じテスト(またはCucumberシナリオ)内で先に行われた読み取りだけです。タイトルやURLのように、要素ではなくページ自体から読み取った値は、どの要素も示しません。ある要素のテキストが同じ値だったとしても同様です。たとえば `assert.notEqual(await browser.getTitle(), 'Secure Area')` では何も枠で囲まれません。WebdriverIOの `browser.getTitle()` はそれ自体が `Page.getTitle` 行になり、`expect(browser).toHaveTitle(...)` はその読み取りにまとめられて1つの `expect.toHaveTitle` 行になります。
 
-## キャプチャコストの計測
+## キャプチャコストの計測 {#measuring-capture-cost}
 
 トレースモードの実行はライブモードより遅くなります。キャプチャするアクションごとに、アダプターがドライバー経由でページを読み取るためです。読み取る内容は、URL、タイトル、アクセシビリティツリー、要素リスト、スクリーンショットです。
 
@@ -341,7 +341,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 この変数は計測のみを行います。キャプチャの内容は何も変わりません。設定しない場合は、何も計測・書き出しされません。どのアダプターでも同じように動作します。
 
-## モバイルテスト
+## モバイルテスト {#mobile-testing}
 
 Appiumセッションは、ライブモードとトレースモードの両方でキャプチャされます。判別に使うのはデバイスではなく、ケイパビリティ内の**ブラウザー名**です。
 
@@ -351,7 +351,7 @@ Appiumセッションは、ライブモードとトレースモードの両方�
 
 トレースの `context-options` にはプラットフォーム、機種、OSバージョンが記録され、ビューアーはそれを使ってフレームに正しいラベルを付けます。サンプルは `pnpm demo:wdio:mobile` で実行できます(`:selenium:mobile`、`:nightwatch:mobile`、`:python:mobile` もあります)。詳しいリファレンスは **[モバイルテスト](/docs/devtools/mobile)** を参照してください。
 
-## アーティファクトの閲覧
+## アーティファクトの閲覧 {#viewing-the-artifact}
 
 トレースは、公式の **[トレースプレイヤー](/docs/devtools/trace-player)** で開けます。これは、WebdriverIO DevTools UIを読み取り専用の専用プレイヤーモードで動かすものです。
 
@@ -377,7 +377,7 @@ npx show-trace test-results/              # フォルダー配下のすべての
 - `?trace=<url>` でURLからzipを開けます。
 - [リンク](/docs/devtools/trace-player#links)で、開いたときに表示するアクションとタブを指定できます。
 
-## A11yタブのロケーター
+## A11yタブのロケーター {#locators-in-the-a11y-tab}
 
 各アダプターに含まれる `show-trace` binは、同じアーカイブをDevToolsプレイヤーで開きます。プレイヤーには**A11yタブ**もあります。これはアクションごとにキャプチャされたアクセシビリティツリーで、行をクリックするとその要素のロケーターがコピーされます。
 
@@ -389,7 +389,7 @@ npx show-trace test-results/              # フォルダー配下のすべての
 
 LLMやエージェントで利用する場合は、`transcript.md` を直接読んでください。アクションをセレクターや値とともに簡潔にMarkdown化したものです。
 
-## さらに詳しく
+## さらに詳しく {#learn-more}
 
 - **[トレースプレイヤー](/docs/devtools/trace-player)** — `show-trace` プレイヤーの詳しい使い方、機能、キーボードショートカット。
 - **[Allure連携](/docs/devtools/allure)** — トレース、スクリーンショット、動画のアーティファクトをAllureレポートに添付する方法。

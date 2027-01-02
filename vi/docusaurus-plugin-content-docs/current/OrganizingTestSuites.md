@@ -37,7 +37,7 @@ export const config = {
 
 Để chạy đồng thời cả các bài test *bên trong* một file spec, mỗi bài trong một cửa sổ trình duyệt riêng, hãy xem [Parallel Tests in a Spec File](./ParallelTests.md).
 
-## Kế thừa từ file cấu hình chính
+## Kế thừa từ file cấu hình chính {#inherit-from-main-config-file}
 
 Nếu bạn chạy test suite trong nhiều môi trường (ví dụ: dev và integration), việc sử dụng nhiều file cấu hình có thể giúp mọi thứ dễ quản lý hơn.
 
@@ -67,7 +67,7 @@ export const config = deepmerge(wdioConf.config, {
 config.reporters.push('allure')
 ```
 
-## Nhóm các test spec thành suite
+## Nhóm các test spec thành suite {#grouping-test-specs-in-suites}
 
 Bạn có thể nhóm các test spec thành suite và chỉ chạy một suite cụ thể thay vì chạy tất cả.
 
@@ -105,7 +105,7 @@ Hoặc chạy nhiều suite cùng lúc:
 wdio wdio.conf.js --suite login --suite otherFeature
 ```
 
-## Nhóm các test spec để chạy tuần tự
+## Nhóm các test spec để chạy tuần tự {#grouping-test-specs-to-run-sequentially}
 
 Như đã mô tả ở trên, việc chạy test đồng thời mang lại nhiều lợi ích. Tuy nhiên, có những trường hợp việc nhóm các bài test lại để chạy tuần tự trong một instance duy nhất sẽ có lợi hơn. Ví dụ chủ yếu là những trường hợp có chi phí thiết lập lớn, chẳng hạn như transpile code hoặc cấp phát các cloud instance, nhưng cũng có những mô hình sử dụng nâng cao được hưởng lợi từ khả năng này.
 
@@ -156,7 +156,7 @@ Cấu hình này sẽ chạy các file khớp với pattern ở trên theo thứ
   ]
 ```
 
-## Chạy các bài test được chọn
+## Chạy các bài test được chọn {#run-selected-tests}
 
 Trong một số trường hợp, bạn có thể chỉ muốn thực thi một bài test duy nhất (hoặc một tập con các bài test) trong các suite của mình.
 
@@ -188,7 +188,7 @@ Tính năng này sẽ giúp bạn đạt được cùng mục tiêu đó.
 
 Khi tùy chọn `--spec` được cung cấp, nó sẽ ghi đè mọi pattern được định nghĩa bởi `specs` trong cấu hình hoặc `wdio:specs` của một capability.
 
-## Loại trừ các bài test được chọn
+## Loại trừ các bài test được chọn {#exclude-selected-tests}
 
 Khi cần loại trừ (các) file spec cụ thể khỏi một lần chạy, bạn có thể sử dụng tham số `--exclude` (Mocha, Jasmine) hoặc feature (Cucumber).
 
@@ -220,7 +220,7 @@ Bất kỳ giá trị nào khác, chẳng hạn như `dialog` hoặc `login.js`,
 wdio wdio.conf.js --exclude dialog
 ```
 
-### Loại trừ toàn bộ một suite
+### Loại trừ toàn bộ một suite {#exclude-an-entire-suite}
 
 Bạn cũng có thể loại trừ toàn bộ một suite theo tên. Nếu giá trị loại trừ khớp với tên một suite được định nghĩa trong cấu hình của bạn và không giống một đường dẫn file, toàn bộ suite đó sẽ bị bỏ qua:
 
@@ -244,7 +244,7 @@ Nếu bạn chỉ định cả `--suite X` và `--exclude X`, việc loại tr�
 
 Khi tùy chọn `--exclude` được cung cấp, nó sẽ thay thế các pattern của `exclude` trong cấu hình. `wdio:exclude` của một capability vẫn được áp dụng.
 
-## Chạy suite và test spec
+## Chạy suite và test spec {#run-suites-and-test-specs}
 
 Chạy toàn bộ một suite cùng với các spec riêng lẻ.
 
@@ -252,7 +252,7 @@ Chạy toàn bộ một suite cùng với các spec riêng lẻ.
 wdio wdio.conf.js --suite login --spec ./test/specs/signup.js
 ```
 
-## Chạy nhiều test spec cụ thể
+## Chạy nhiều test spec cụ thể {#run-multiple-specific-test-specs}
 
 Đôi khi cần thiết—trong bối cảnh tích hợp liên tục (continuous integration) và các trường hợp khác—phải chỉ định nhiều tập spec để chạy. Tiện ích dòng lệnh `wdio` của WebdriverIO chấp nhận tên file được pipe vào (từ `find`, `grep` hoặc các công cụ khác).
 
@@ -264,7 +264,7 @@ grep -r -l --include "*.js" "myText" | wdio wdio.conf.js
 
 _**Lưu ý:** Điều này sẽ_ không _ghi đè cờ `--spec` dùng để chạy một spec đơn lẻ._
 
-## Chạy các bài test cụ thể với MochaOpts
+## Chạy các bài test cụ thể với MochaOpts {#running-specific-tests-with-mochaopts}
 
 Bạn cũng có thể lọc `suite|describe` và/hoặc `it|test` cụ thể mà bạn muốn chạy bằng cách truyền một tham số dành riêng cho mocha: `--mochaOpts.grep` vào wdio CLI.
 
@@ -275,7 +275,7 @@ wdio wdio.conf.js --mochaOpts.grep "Text with spaces"
 
 _**Lưu ý:** Mocha sẽ lọc các bài test sau khi WDIO test runner tạo các instance, vì vậy bạn có thể thấy một số instance được tạo ra nhưng thực tế không được thực thi._
 
-## Loại trừ các bài test cụ thể với MochaOpts
+## Loại trừ các bài test cụ thể với MochaOpts {#exclude-specific-tests-with-mochaopts}
 
 Bạn cũng có thể lọc `suite|describe` và/hoặc `it|test` cụ thể mà bạn muốn loại trừ bằng cách truyền một tham số dành riêng cho mocha: `--mochaOpts.invert` vào wdio CLI. `--mochaOpts.invert` thực hiện ngược lại với `--mochaOpts.grep`
 
@@ -286,7 +286,7 @@ wdio wdio.conf.js --spec ./test/specs/e2e/login.js --mochaOpts.grep "string|rege
 
 _**Lưu ý:** Mocha sẽ lọc các bài test sau khi WDIO test runner tạo các instance, vì vậy bạn có thể thấy một số instance được tạo ra nhưng thực tế không được thực thi._
 
-## Dừng kiểm thử sau khi có lỗi
+## Dừng kiểm thử sau khi có lỗi {#stop-testing-after-failure}
 
 Với tùy chọn `bail`, bạn có thể yêu cầu WebdriverIO dừng kiểm thử sau khi bất kỳ bài test nào thất bại.
 
@@ -295,7 +295,7 @@ Với tùy chọn `bail`, bạn có thể yêu cầu WebdriverIO dừng kiểm t
 Tùy chọn `bail` nhận một số, chỉ định số lượng bài test thất bại có thể xảy ra trước khi WebDriver dừng toàn bộ lần chạy kiểm thử. Giá trị mặc định là `0`, nghĩa là luôn chạy tất cả các test spec mà nó tìm thấy.
 
 Vui lòng xem [Trang Options](configuration) để biết thêm thông tin về cấu hình bail.
-## Thứ tự ưu tiên của các tùy chọn chạy
+## Thứ tự ưu tiên của các tùy chọn chạy {#run-options-hierarchy}
 
 Khi khai báo các spec cần chạy, có một thứ tự ưu tiên nhất định xác định pattern nào sẽ được ưu tiên. Hiện tại, thứ tự hoạt động như sau, từ ưu tiên cao nhất đến thấp nhất:
 
@@ -304,7 +304,7 @@ Khi khai báo các spec cần chạy, có một thứ tự ưu tiên nhất đ�
 
 Nếu chỉ có tham số cấu hình được cung cấp, nó sẽ được dùng cho tất cả các capability. Tuy nhiên, nếu định nghĩa pattern ở cấp capability, pattern đó sẽ được dùng thay cho pattern trong cấu hình. Cuối cùng, bất kỳ spec pattern nào được định nghĩa trên dòng lệnh sẽ ghi đè tất cả các pattern khác.
 
-### Sử dụng spec pattern được định nghĩa trong capability
+### Sử dụng spec pattern được định nghĩa trong capability {#using-capability-defined-spec-patterns}
 
 Khi bạn định nghĩa một spec pattern ở cấp capability, nó sẽ ghi đè mọi pattern được định nghĩa ở cấp cấu hình. Điều này hữu ích khi cần tách các bài test dựa trên sự khác biệt về capability của thiết bị. Trong những trường hợp như vậy, sẽ hữu ích hơn khi sử dụng một spec pattern chung ở cấp cấu hình, và các pattern cụ thể hơn ở cấp capability.
 

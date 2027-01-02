@@ -8,7 +8,7 @@ description: "DevTools 트레이스 모드로 헤드리스 트레이스 아티�
 
 트레이스 모드는 **라이브 모드와 상호 배타적**입니다. 세션마다 하나를 선택하세요. 대화형으로 디버깅하는 사람에게는 라이브 모드가, 실행 결과를 비교하는 에이전트나 아티팩트를 수집하는 CI 봇에게는 트레이스 모드가 적합합니다.
 
-## 활성화
+## 활성화 {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ DevTools trace saved to /path/to/project/test-results/trace-<sessionId>.zip
 
 Selenium과 Nightwatch도 동일한 트레이스 파이프라인을 제공합니다. 프레임워크별 활성화 구문은 각 어댑터 페이지를 참조하세요: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## 아티팩트 구성
+## 아티팩트 구성 {#whats-inside-the-artifact}
 
 | 파일 | 내용 |
 |---|---|
@@ -53,7 +53,7 @@ Selenium과 Nightwatch도 동일한 트레이스 파이프라인을 제공합니
 | `resources/<sha1>` | 네트워크 응답 본문과 페이지가 사용한 스타일시트 및 폰트([`traceResources`](#stylesheets-and-fonts-traceresources) 참조)로, 콘텐츠 주소 지정 방식입니다 |
 | `page-resources.ndjson` | 저장된 스타일시트와 폰트의 인덱스로, URL당 한 줄입니다. 저장된 것이 없으면 생략됩니다 |
 
-### "액션"으로 간주되는 것
+### "액션"으로 간주되는 것 {#what-counts-as-an-action}
 
 명령은 트레이스 항목을 생성하기 전에 허용 목록(allow-list)을 통해 필터링됩니다. 트레이스에 기록되는 예시는 다음과 같습니다:
 
@@ -64,13 +64,13 @@ Selenium과 Nightwatch도 동일한 트레이스 파이프라인을 제공합니
 
 로케이터 해석(`$`, `$$`, `findElement(s)`), Selenium의 `executeScript` 폴링, 그리고 `setValue`가 내부적으로 실행하는 `clearValue`는 의도적으로 제외됩니다. 이들은 사용자 대상 의도를 나타내지 않으며 타임라인에 노이즈를 더할 뿐입니다. 명시적 대기(`waitFor*`, `waitUntil`, Nightwatch `waitForElement*`, Selenium `driver.wait`, Python `WebDriverWait`; [대기](#waits) 참조), 요소 읽기(`getText`, `isDisplayed`, …), `getTitle` 같은 페이지 읽기, 그리고 `execute`는 표시됩니다. 허용 목록은 [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts)의 `ACTION_MAP`입니다.
 
-### 페이지를 캡처하는 액션
+### 페이지를 캡처하는 액션 {#which-actions-capture-the-page}
 
 트레이스 모드의 액션 행에는 페이지 캡처가 포함됩니다. 스크린샷, 접근성 트리와 요소 목록, 그리고 네이티브 앱의 경우 페이지 소스입니다. 각 캡처는 드라이버를 통한 페이지 읽기 비용이 들기 때문에, 모든 어댑터는 페이지를 변경할 수 있는 명령에 대해서만 캡처를 수행합니다. 읽기와 대기(`getText`, `isDisplayed`, `waitForDisplayed`, …) 및 어설션은 캡처하지 않습니다. 이들의 행은 여전히 트레이스에 표시되며, 마지막으로 캡처를 수행한 명령의 캡처를 보여줍니다. 각 테스트의 첫 번째 트레이스 명령은 읽기라도 캡처되므로, 읽기로 시작하는 테스트에도 표시할 프레임이 있습니다(Nightwatch의 `describe`/`it` 인터페이스에서는 각 모듈의 첫 번째 명령).
 
 Selenium, Nightwatch, Python은 허용 목록에 없지만 탐색을 일으킬 수 있는 명령(`executeScript`, `actions`, Nightwatch `submitForm`)을 포함해 그 외 모든 명령을 캡처하며, 마지막 캡처 이후에 읽기가 이어지면 테스트 종료 시 한 번 더 캡처합니다. 따라서 탐색을 일으키는 클릭 뒤의 읽기는 클릭으로 이동한 페이지를 보여줍니다.
 
-### 대기
+### 대기 {#waits}
 
 테스트에서 작성한 대기는 대기 대상에 따라 이름이 붙은 하나의 행으로 표시됩니다. 요소 로케이터에 대한 대기는 해당 셀렉터의 `Element.waitForExist`, 요소 가시성에 대한 대기는 `Element.waitForDisplayed`, 그 밖의 조건에 대한 대기는 `Browser.waitForFunction`입니다. 행은 대기가 시작되자마자 나타나고 종료될 때 업데이트되므로, 라이브 대시보드는 긴 대기를 끝난 후에야 나열하는 대신 실행 중으로 표시합니다. 시간 초과된 대기는 Actions 목록, Errors 탭, 트레이스에서 타임아웃 정보를 담은 실패 행으로 표시됩니다.
 
@@ -87,7 +87,7 @@ Selenium, Nightwatch, Python은 허용 목록에 없지만 탐색을 일으킬 �
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated`는 해당 로케이터에 대한 `waitForElementLocated`(`Element.waitForExist`), `until.elementIsVisible`은 `waitForElementVisible`(`Element.waitForDisplayed`), 그 밖의 조건은 `wait`(`Browser.waitForFunction`)이며 조건의 설명으로 레이블이 지정됩니다. | 조건이 실행한 명령. 요소 대기의 `findElement(s)` 폴링은 라이브 대시보드에서는 중첩되지만, 다른 모든 로케이터 조회와 마찬가지로 트레이스에서는 제외됩니다. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` 및 `until_not(...)`. `EC.presence_of_element_located`는 `waitForElementLocated`(`Element.waitForExist`), `EC.visibility_of_element_located`는 `waitForElementVisible`(`Element.waitForDisplayed`), 그 밖의 모든 조건(모든 `until_not` 포함)은 `wait`(`Browser.waitForFunction`)이며 조건으로 레이블이 지정됩니다(`expected_conditions` 조건은 이름과 인수로 표시). | JavaScript와 동일. |
 
-## 출력 포맷 — `traceFormat`
+## 출력 포맷 — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -101,7 +101,7 @@ Selenium, Nightwatch, Python은 허용 목록에 없지만 탐색을 일으킬 �
 
 `zip`은 자체 제공 [`show-trace` 플레이어](/docs/devtools/trace-player) 또는 trace.webdriver.io의 [호스팅 플레이어](/docs/devtools/trace-player#hosted-player)에서 열 수 있습니다. `ndjson-directory` 트레이스는 다른 호환 트레이스 뷰어에서 열거나, 먼저 zip으로 압축하여 `show-trace`에서 열 수 있습니다.
 
-## 트레이스 단위 — `traceGranularity`
+## 트레이스 단위 — `traceGranularity` {#trace-granularity--tracegranularity}
 
 실행 한 번에 생성되는 트레이스 아티팩트의 수:
 
@@ -122,7 +122,7 @@ Selenium, Nightwatch, Python은 허용 목록에 없지만 탐색을 일으킬 �
 
 `npx show-trace test-results/`로 전체 실행을 한 번에 열 수 있습니다. 플레이어는 모든 테스트를 결과와 함께 나열하며, 실패한 테스트를 먼저 보여줍니다([전체 실행 열기](/docs/devtools/trace-player#opening-a-whole-run) 참조).
 
-## 보존 — `tracePolicy`
+## 보존 — `tracePolicy` {#retention--tracepolicy}
 
 기본적으로 모든 트레이스가 보존됩니다(`'on'`). 관심 있는 트레이스만 보존하려면 다음과 같이 설정하세요. `traceGranularity: 'test'`와 함께 사용하기에 이상적입니다:
 
@@ -147,7 +147,7 @@ Selenium, Nightwatch, Python은 허용 목록에 없지만 탐색을 일으킬 �
 
 > 재시도 인식 보존은 **WebdriverIO**(mocha / cucumber)와 **Selenium**(mocha)에서 엔드투엔드로 검증되었습니다. **Nightwatch**에서는 `retain-on-failure`가 동작하지만, Nightwatch의 `--retries`가 테스트별 훅을 다시 실행하지 않고 내부적으로 테스트 케이스를 재실행하기 때문에 다른 재시도 인식 정책은 이것으로 격하됩니다. WDIO의 프로세스 간 `specFileRetries` 역시 (워커별) 원장의 범위를 벗어납니다. 자세한 내용은 [Nightwatch 어댑터 페이지](/docs/devtools/nightwatch#trace-mode)를 참조하세요.
 
-## 고밀도 필름스트립 — `filmstrip`
+## 고밀도 필름스트립 — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **기본적으로** 트레이스는 **고밀도의 연속적인** 스크린캐스트를 기록하므로, 플레이어는 프레임 단위로 건너뛰는 대신 부드러운 재생으로 탐색할 수 있습니다. 고밀도 프레임은 (DOM 스냅샷을 담은) 액션별 프레임과 함께 저장됩니다. 액션당 하나의 프레임만 기록하려면 `filmstrip: false`로 설정하세요. 연속 레코더가 없는 더 작은 트레이스가 생성됩니다:
 
@@ -166,7 +166,7 @@ Selenium, Nightwatch, Python은 허용 목록에 없지만 탐색을 일으킬 �
 
 `filmstrip`은 세 가지 어댑터(WebdriverIO / Selenium / Nightwatch) 모두에서 사용할 수 있습니다.
 
-## 스타일시트 및 폰트: `traceResources`
+## 스타일시트 및 폰트: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 기본적으로 트레이스는 페이지가 사용한 스타일시트와 폰트를 저장하며, 플레이어는 테스트 대상 사이트에서 로드하는 대신 아카이브에 있는 리소스로 페이지를 재생합니다. 따라서 재생된 페이지는 사이트가 변경된 후에도, 그리고 사이트에 접근할 수 없는 사용자에게도 동일하게 렌더링됩니다. 이미지는 여전히 사이트에서 로드됩니다.
 
@@ -192,7 +192,7 @@ Python 어댑터도 이를 저장합니다. 끄려면 `--devtools-trace-resource
 - 네트워크 행은 확실히 읽기인 경우에만 제외됩니다. 브라우저 자체의 시작 시간이 없는 행이나, 브라우저가 스타일시트 또는 폰트 로드로 표시한 행은 유지되므로, 가끔 읽기가 두 번째 행으로 나타날 수 있습니다.
 - 네이티브 앱에는 문서가 없으므로 아무것도 저장되지 않습니다.
 
-## 테스트별 스크린샷 및 비디오 — `screenshot` / `video`
+## 테스트별 스크린샷 및 비디오 — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 `traceGranularity: 'test'`에서는 각 테스트가 독립 스크린샷 및/또는 테스트별 비디오 슬라이스도 생성할 수 있으며, 익숙한 실패 시 스크린샷/비디오 방식을 그대로 따릅니다:
 
@@ -218,7 +218,7 @@ Python 어댑터도 이를 저장합니다. 끄려면 `--devtools-trace-resource
 
 > `screencast.enabled`는 별도의 **라이브 모드** 연속 `.webm` 녹화이며 트레이스 모드에서는 무시됩니다. 트레이스 모드에서는 `filmstrip`(트레이스에 고밀도 프레임 저장) 또는 테스트별 `video`를 사용하세요. 스크린캐스트 조정 필드(`quality`, `maxWidth`, `pollIntervalMs`, …)는 실행되는 레코더에 여전히 적용됩니다.
 
-## 아티팩트 매니페스트 — `emitArtifactsManifest`
+## 아티팩트 매니페스트 — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 트레이스 옆에 `devtools-artifacts-<sessionId>.json`을 기록합니다. 이는 리포터와 CI가 생성된 아티팩트(모든 트레이스 / 스크린샷 / 비디오와 각 테스트의 상태)를 찾는 데 사용하는 범용 인덱스입니다:
 
@@ -234,7 +234,7 @@ Python 어댑터도 이를 저장합니다. 끄려면 `--devtools-trace-resource
 
 매니페스트는 포맷 버전 2(`manifestVersion: 2`)입니다. 아티팩트 경로는 매니페스트 디렉터리 기준의 상대 경로이므로 디렉터리를 옮길 수 있습니다. 다른 Windows 드라이브의 경로는 절대 경로로 유지됩니다. 테스트의 결과를 결정한 시도에는 `final: true`가 붙습니다. 실행의 작업 디렉터리 아래에 있는 `specFile`은 이를 기준으로 한 상대 경로로 저장되며, 그 밖에 있는 것은 어댑터가 보고한 그대로 유지되므로 절대 경로일 수 있습니다. `TRACEPARENT`가 없으면 한 테스트의 모든 시도는 `DEVTOOLS_RUN_ID`와 테스트의 uid에서 파생된 트레이스 ID를 공유합니다. 필드 수준 레퍼런스: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## 어설션 — `captureAssertions`
+## 어설션 — `captureAssertions` {#assertions--captureassertions}
 
 어설션은 트레이스에서 일급(first-class) 액션 행으로 표시됩니다(기본적으로 켜져 있으며, 끄려면 `captureAssertions: false`로 설정):
 
@@ -246,7 +246,7 @@ Python 어댑터도 이를 저장합니다. 끄려면 `--devtools-trace-resource
 
 어설션 행은 대상 요소를 지정하므로, 선택하면 스냅샷에서 해당 요소에 상자가 표시됩니다. `node:assert` 호출(또는 Python `assert`)은 요소가 아닌 값을 받으므로, 요소는 어설션 대상 값을 읽은 위치에서 가져옵니다. `assert.equal(await heading.getText(), 'Secure Area')`는 `heading`의 셀렉터를 지정하며, `getHTML`과 `getComputedRole`을 포함해 다른 요소 읽기에서 얻은 값도 마찬가지입니다. 같은 테스트(또는 Cucumber 시나리오)에서 앞서 수행된 읽기만 해당되며, 제목이나 URL처럼 요소가 아닌 페이지 자체에서 읽은 값은 어떤 요소의 텍스트가 같더라도 요소를 지정하지 않습니다. `assert.notEqual(await browser.getTitle(), 'Secure Area')`는 아무것도 표시하지 않습니다. WebdriverIO의 `browser.getTitle()`은 자체 `Page.getTitle` 행이며, `expect(browser).toHaveTitle(...)`은 그 읽기에 하나의 `expect.toHaveTitle` 행으로 합쳐집니다.
 
-## 캡처 비용 측정
+## 캡처 비용 측정 {#measuring-capture-cost}
 
 트레이스 모드 실행은 라이브 모드보다 느립니다. 캡처되는 모든 액션마다 어댑터가 드라이버를 통해 url, 제목, 접근성 트리, 요소 목록, 스크린샷 등 페이지를 읽기 때문입니다. 네이티브 앱에는 이러한 페이지 읽기가 없습니다. 캡처는 스크린샷과 페이지 소스로 구성되고, 요소 목록과 접근성 트리는 페이지 소스로부터 만들어지며, 비용이 큰 쪽은 페이지 소스입니다(Android 캡처의 약 절반, iOS 캡처의 대부분). 그 시간이 어디에 쓰이는지 확인하려면 트레이스 모드 실행에 `DEVTOOLS_CAPTURE_TIMING=1`을 설정하세요:
 
@@ -262,7 +262,7 @@ DEVTOOLS_CAPTURE_TIMING=1 npx wdio run wdio.conf.ts
 
 이 변수는 측정만 합니다. 캡처 방식은 달라지지 않으며, 설정하지 않으면 아무것도 측정하거나 기록하지 않습니다. 모든 어댑터에서 동일하게 동작합니다.
 
-## 모바일 테스트
+## 모바일 테스트 {#mobile-testing}
 
 Appium 세션은 라이브 및 트레이스 모드에서 캡처됩니다. 구분 기준은 기기가 아니라 capabilities의 **브라우저 이름**입니다:
 
@@ -272,7 +272,7 @@ Appium 세션은 라이브 및 트레이스 모드에서 캡처됩니다. 구분
 
 트레이스의 `context-options`는 플랫폼, 모델, OS 버전을 기록하므로 뷰어가 프레임에 올바른 레이블을 지정합니다. 예제는 `pnpm demo:wdio:mobile`(또한 `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`)로 실행하세요. 전체 레퍼런스는 **[모바일 테스트](/docs/devtools/mobile)**를 참조하세요.
 
-## 아티팩트 보기
+## 아티팩트 보기 {#viewing-the-artifact}
 
 트레이스는 자체 제공 **[트레이스 플레이어](/docs/devtools/trace-player)**에서 여세요. 이는 전용 읽기 전용 플레이어 모드로 동작하는 WebdriverIO DevTools UI입니다:
 
@@ -286,7 +286,7 @@ npx show-trace test-results/              # 폴더 아래의 모든 zip을 테�
 
 아무것도 설치하지 않고 트레이스를 열거나 링크를 공유하려면 [trace.webdriver.io](https://trace.webdriver.io)의 [호스팅 플레이어](/docs/devtools/trace-player#hosted-player)를 사용하세요. 브라우저 탭에서 zip을 파싱하며 아무것도 업로드하지 않고, `?trace=<url>`로 URL의 zip을 열 수 있으며, [링크](/docs/devtools/trace-player#links)로 열 액션과 탭을 지정할 수 있습니다.
 
-## A11y 탭의 로케이터
+## A11y 탭의 로케이터 {#locators-in-the-a11y-tab}
 
 각 어댑터가 제공하는 `show-trace` bin은 동일한 아카이브를 DevTools 플레이어에서 열며, 플레이어는 추가로 **A11y 탭**을 제공합니다. 이는 액션별로 캡처된 접근성 트리로, 행을 클릭하면 해당 요소의 로케이터가 복사됩니다.
 
@@ -294,7 +294,7 @@ npx show-trace test-results/              # 폴더 아래의 모든 zip을 테�
 
 LLM / 에이전트가 소비하는 경우에는 `transcript.md`를 직접 읽으세요. 셀렉터와 값을 포함한 액션을 간결하게 렌더링한 Markdown입니다.
 
-## 더 알아보기
+## 더 알아보기 {#learn-more}
 
 - **[트레이스 플레이어](/docs/devtools/trace-player)** — `show-trace` 플레이어 전체 안내, 기능, 키보드 단축키.
 - **[Allure 통합](/docs/devtools/allure)** — 트레이스 / 스크린샷 / 비디오 아티팩트가 Allure 리포트에 첨부되는 방식.

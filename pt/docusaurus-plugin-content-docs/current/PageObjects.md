@@ -14,7 +14,7 @@ Não são necessários pacotes adicionais para criar page objects. Acontece que 
 
 O objetivo de usar page objects é abstrair qualquer informação da página dos testes propriamente ditos. Idealmente, você deve armazenar todos os seletores ou instruções específicas que são exclusivas de uma determinada página em um page object, para que você ainda possa executar seu teste depois de ter redesenhado completamente sua página.
 
-## Criando Um Page Object
+## Criando Um Page Object {#making-a-page-object}
 
 Primeiro, precisamos de um page object principal que chamamos de `Page.js`. Ele conterá seletores ou métodos gerais dos quais todos os page objects herdarão.
 
@@ -37,7 +37,7 @@ Claro, o navegador pode carregar informações de sessão e, portanto, pode exib
 
 Vamos começar a testar a primeira página. Para fins de demonstração, usamos o site [The Internet](http://the-internet.herokuapp.com) da [Elemental Selenium](http://elementalselenium.com) como cobaia. Vamos tentar construir um exemplo de page object para a [página de login](http://the-internet.herokuapp.com/login).
 
-## Usando `Get` Para Seus Seletores
+## Usando `Get` Para Seus Seletores {#get--ing-your-selectors}
 
 O primeiro passo é escrever todos os seletores importantes que são necessários em nosso objeto `login.page` como funções getter:
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 Definir seletores em funções getter pode parecer um pouco estranho, mas é realmente útil. Essas funções são avaliadas _quando você acessa a propriedade_, não quando você gera o objeto. Com isso, você sempre solicita o elemento antes de realizar uma ação nele.
 
-## Encadeando Comandos
+## Encadeando Comandos {#chaining-commands}
 
 O WebdriverIO lembra internamente o último resultado de um comando. Se você encadear um comando de elemento com um comando de ação, ele encontra o elemento do comando anterior e usa o resultado para executar a ação. Com isso, você pode remover o seletor (primeiro parâmetro) e o comando fica tão simples quanto:
 
@@ -89,7 +89,7 @@ ou
 await $('#username').setValue('Max Mustermann')
 ```
 
-## Usando Page Objects Em Seus Testes
+## Usando Page Objects Em Seus Testes {#using-page-objects-in-your-tests}
 
 Depois de definir os elementos e métodos necessários para a página, você pode começar a escrever o teste para ela. Tudo o que você precisa fazer para usar o page object é fazer `import` (ou `require`) dele. É isso!
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 Do ponto de vista estrutural, faz sentido separar arquivos de spec e page objects em diretórios diferentes. Além disso, você pode dar a cada page object a terminação: `.page.js`. Isso deixa mais claro que você está importando um page object.
 
-## Page Objects Como Fixtures
+## Page Objects Como Fixtures {#page-objects-as-fixtures}
 
 Com o [framework Vitest](vitest-framework), você pode entregar page objects aos seus testes como [fixtures do Vitest](https://vitest.dev/guide/test-context.html#test-extend) em vez de importar uma instância compartilhada. Cada teste então recebe um page object novo, declara em sua assinatura quais páginas precisa e pode contar com setup e teardown (abrir a página, fazer login, fazer logout) que a fixture executa ao seu redor. Mocha, Jasmine e Cucumber não têm fixtures, então continue usando instâncias exportadas nesses casos.
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## Indo Além
+## Indo Além {#going-further}
 
 Este é o princípio básico de como escrever page objects com o WebdriverIO. Mas você pode construir estruturas de page objects muito mais complexas do que esta! Por exemplo, você pode ter page objects específicos para modais, ou dividir um page object enorme em diferentes classes (cada uma representando uma parte diferente da página web como um todo) que herdam do page object principal. O padrão realmente oferece muitas oportunidades para separar as informações da página dos seus testes, o que é importante para manter sua suíte de testes estruturada e clara em tempos em que o projeto e o número de testes crescem.
 

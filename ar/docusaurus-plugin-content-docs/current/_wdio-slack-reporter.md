@@ -14,20 +14,20 @@ custom_edit_url: https://github.com/morooLee/wdio-slack-reporter/edit/master/REA
 
 مراسل من [WebdriverIO](https://webdriver.io/) باستخدام [Incoming webhook](https://api.slack.com/incoming-webhooks) و [Web API](https://api.slack.com/web) لإرسال النتائج إلى [Slack](https://slack.com/).
 
-## 📢 إشعار هام
+## 📢 إشعار هام {#-important-notice}
 
-### الترحيل إلى [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) بسبب [files.upload deprecation](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay)
+### الترحيل إلى [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) بسبب [files.upload deprecation](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## لقطة شاشة إشعار Slack
+## لقطة شاشة إشعار Slack {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## سياسة دعم إصدار WebdriverIO
+## سياسة دعم إصدار WebdriverIO {#webdriverio-version-support-policy}
 
 > إصدارات WebdriverIO المدعومة في هذا المشروع تتبع سياسة دعم WebdriverIO.
 > يمكن التحقق من سياسة دعم WebdriverIO [هنا](https://webdriver.io/versions).
 
-## التثبيت
+## التثبيت {#installation}
 
 الطريقة الأسهل هي الاحتفاظ بـ `@moroo/wdio-slack-reporter` كتبعية تطوير في ملف `package.json` الخاص بك.
 
@@ -55,7 +55,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 يمكن العثور على تعليمات كيفية تثبيت `WebdriverIO` [هنا](https://webdriver.io/docs/gettingstarted.html).
 
-## التكوين
+## التكوين {#configuration}
 
 لاستخدام المراسل، تحتاج إلى إضافة slack إلى مصفوفة المراسلين في wdio.conf.js
 
@@ -79,22 +79,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## خيارات التكوين
+## خيارات التكوين {#configuration-options}
 
 يتم دعم خيارات التكوين التالية.
 لإرسال الإشعارات، يجب عليك تعيين `webhook` أو `web-api`.
 إذا تم تعيين كل من `web-api` و `webhook`، يتم استخدام `web-api`.
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`مطلوب`)**
+#### **webhook (`مطلوب`)** {#webhook-required}
 
 [**Incoming Webhook**](https://api.slack.com/incoming-webhooks) لقناة slack التي يجب إرسال الإشعارات إليها. إذا لم يتم تكوين عنوان URL، لن يتم إرسال الإشعارات.
 
 - النطاق: `webhook`
 - النوع: `string`
 
-#### **username (`اختياري`)**
+#### **username (`اختياري`)** {#username-optional}
 
 ستظهر قيمة اسم المستخدم في إشعار slack كمستخدم أرسله.
 
@@ -102,7 +102,7 @@ export const config: WebdriverIO.Config = {
 - النوع: `string`
 - الافتراضي: `"WebdriverIO Reporter"`
 
-#### **icon_url (`اختياري`)**
+#### **icon_url (`اختياري`)** {#icon_url-optional}
 
 عنوان URL للأيقونة المراد عرضها في slack
 
@@ -113,9 +113,9 @@ export const config: WebdriverIO.Config = {
 > [!TIP]
 > بجانب هذه، يمكن أيضًا استخدام جميع الخيارات المحددة في مواصفات [Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook).
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`مطلوب`)**
+#### **token (`مطلوب`)** {#token-required}
 
 [**Web API**](https://api.slack.com/web) لقناة slack التي يجب إرسال الإشعارات إليها. [رمز مستخدم بوت](https://api.slack.com/legacy/oauth#bots) مطلوب. رموز وصول البوت تبدأ دائمًا بـ `xoxb`.
 يتطلب رمز البوت نطاق OAuth [`chat:write`](https://api.slack.com/scopes/chat:write)، [`files:write`](https://api.slack.com/scopes/files:write).
@@ -124,7 +124,7 @@ export const config: WebdriverIO.Config = {
 - النطاق: `web-api`
 - النوع: `string`
 
-#### **channel (`مطلوب`)**
+#### **channel (`مطلوب`)** {#channel-required}
 
 القناة، المجموعة الخاصة، أو قناة IM لإرسال الرسالة إليها. يمكن أن تكون معرف مشفر، أو اسم. [انظر أدناه](https://api.slack.com/legacy/oauth-scopes) لمزيد من التفاصيل.
 [_`"كيفية العثور على معرف القناة" - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -135,7 +135,7 @@ export const config: WebdriverIO.Config = {
 > [!TIP]
 > بجانب هذه، يمكن أيضًا استخدام جميع الخيارات المحددة في مواصفات [Slack Web API](https://www.npmjs.com/package/@slack/web-api).
 
-#### **uploadScreenshotOfFailedCase (`اختياري`)**
+#### **uploadScreenshotOfFailedCase (`اختياري`)** {#uploadscreenshotoffailedcase-optional}
 
 قم بتعيين هذا الخيار إلى true لإرفاق لقطة شاشة بالحالة الفاشلة.
 
@@ -143,7 +143,7 @@ export const config: WebdriverIO.Config = {
 - النوع: `boolean`
 - الافتراضي: `true`
 
-#### **notifyDetailResultThread (`اختياري`)**
+#### **notifyDetailResultThread (`اختياري`)** {#notifydetailresultthread-optional}
 
 > يعمل هذا الخيار فقط عندما يكون خيار notifyTestFinishMessage صحيحًا.
 
@@ -153,7 +153,7 @@ export const config: WebdriverIO.Config = {
 - النوع: `boolean`
 - الافتراضي: `true`
 
-#### **filterForDetailResults (`اختياري`)**
+#### **filterForDetailResults (`اختياري`)** {#filterfordetailresults-optional}
 
 > يعمل هذا الخيار فقط عندما يكون خيار notifyDetailResultThread صحيحًا.
 
@@ -165,37 +165,37 @@ _(إذا لم تكن هناك مرشحات (المصفوفة فارغة أو غ�
 - النوع: `array (passed | failed | pending | skipped)`
 - الافتراضي: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`اختياري`)**
+#### **createScreenshotPayload (`اختياري`)** {#createscreenshotpayload-optional}
 
 يخصص هذا الخيار الحمولة التي يتم تحميلها من لقطة الشاشة لفشل الاختبار.
 
 - النطاق: `web-api`
 - النوع: `function`
 
-#### **createResultDetailPayload (`اختياري`)**
+#### **createResultDetailPayload (`اختياري`)** {#createresultdetailpayload-optional}
 
 يخصص هذا الخيار الحمولة التي يتم إشعارها من النتائج المفصلة للاختبار.
 
 - النطاق: `web-api`
 - النوع: `function`
 
-### المشترك
+### المشترك {#common}
 
-#### **title (`اختياري`)**
+#### **title (`اختياري`)** {#title-optional}
 
 قم بتعيين هذا الخيار إلى عنوان الاختبار.
 
 - النطاق: `webhook`، `web-api`
 - النوع: `string`
 
-#### **resultsUrl (`اختياري`)**
+#### **resultsUrl (`اختياري`)** {#resultsurl-optional}
 
 قدم رابطًا لنتائج الاختبار. إنه رابط قابل للنقر في الإشعار.
 
 - النطاق: `webhook`، `web-api`
 - النوع: `string`
 
-#### **notifyTestStartMessage (`اختياري`)**
+#### **notifyTestStartMessage (`اختياري`)** {#notifyteststartmessage-optional}
 
 قم بتعيين هذا الخيار إلى true لإرسال إشعارات ببدء الاختبار.
 
@@ -203,7 +203,7 @@ _(إذا لم تكن هناك مرشحات (المصفوفة فارغة أو غ�
 - النوع: `boolean`
 - الافتراضي: `true`
 
-#### **notifyFailedCase (`اختياري`)**
+#### **notifyFailedCase (`اختياري`)** {#notifyfailedcase-optional}
 
 قم بتعيين هذا الخيار إلى true لإرفاق الحالات الفاشلة في نتائج الاختبار المبلغ عنها إلى Slack.
 
@@ -211,7 +211,7 @@ _(إذا لم تكن هناك مرشحات (المصفوفة فارغة أو غ�
 - النوع: `boolean`
 - الافتراضي: `true`
 
-#### **notifyTestFinishMessage (`اختياري`)**
+#### **notifyTestFinishMessage (`اختياري`)** {#notifytestfinishmessage-optional}
 
 قم بتعيين هذا الخيار إلى true لإرسال إشعارات بانتهاء الاختبار.
 
@@ -219,7 +219,7 @@ _(إذا لم تكن هناك مرشحات (المصفوفة فارغة أو غ�
 - النوع: `boolean`
 - الافتراضي: `true`
 
-#### **useScenarioBasedStateCounts (`اختياري`) - فقط Cucumber**
+#### **useScenarioBasedStateCounts (`اختياري`) - فقط Cucumber** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 قم بتعيين هذا الخيار إلى true لتغيير عدد الحالة من اختبار (خطوات) قائم على سيناريو. (فقط Cucumber)
 
@@ -227,7 +227,7 @@ _(إذا لم تكن هناك مرشحات (المصفوفة فارغة أو غ�
 - النوع: `boolean`
 - الافتراضي: `false`
 
-#### **emojiSymbols (`اختياري`)**
+#### **emojiSymbols (`اختياري`)** {#emojisymbols-optional}
 
 يغير هذا الخيار مجموعة الرموز التعبيرية الافتراضية.
 
@@ -242,33 +242,33 @@ _(إذا لم تكن هناك مرشحات (المصفوفة فارغة أو غ�
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`اختياري`)**
+#### **createStartPayload (`اختياري`)** {#createstartpayload-optional}
 
 يخصص هذا الخيار الحمولة التي يتم إشعارها عند بدء الاختبار.
 
 - النطاق: `webhook`، `web-api`
 - النوع: `function`
 
-#### **createFailedTestPayload (`اختياري`)**
+#### **createFailedTestPayload (`اختياري`)** {#createfailedtestpayload-optional}
 
 يخصص هذا الخيار الحمولة التي يتم إشعارها عند فشل الاختبار.
 
 - النطاق: `webhook`، `web-api`
 - النوع: `function`
 
-#### **createResultPayload (`اختياري`)**
+#### **createResultPayload (`اختياري`)** {#createresultpayload-optional}
 
 يخصص هذا الخيار الحمولة التي يتم إشعارها بنتائج الاختبار.
 
 - النطاق: `webhook`، `web-api`
 - النوع: `function`
 
-## استخدام Incoming Webhook
+## استخدام Incoming Webhook {#use-the-incoming-webhook}
 
 إذا كنت تستخدم webhook، لا يمكن التسلسل والتحميل.  
 لذلك، الوظائف المتعلقة بـ `upload` و `thread` غير متاحة.
 
-### مثال التكوين
+### مثال التكوين {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -330,12 +330,12 @@ export.config = {
 };
 ```
 
-## استخدام Web API
+## استخدام Web API {#use-the-web-api}
 
 لاستخدام واجهة برمجة التطبيقات، تحتاج إلى نطاقات مثل تلك الموضحة أدناه.  
 [`chat:write`](https://api.slack.com/scopes/chat:write)، [`files:write`](https://api.slack.com/scopes/files:write). [انظر أدناه](https://api.slack.com/legacy/oauth-scopes) لمزيد من التفاصيل.  
 
-### مثال التكوين
+### مثال التكوين {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -421,9 +421,9 @@ export.config = {
 };
 ```
 
-## واجهة برمجة التطبيقات المدعومة
+## واجهة برمجة التطبيقات المدعومة {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **النوع**: `() => string | undefined`
 
@@ -446,7 +446,7 @@ describe('Get the resultsUrl value', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **النوع**: `(url: string) => void`
 
@@ -469,7 +469,7 @@ describe('Set the resultsUrl value', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **النوع**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -493,7 +493,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **النوع**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -522,7 +522,7 @@ describe('Post Function Test', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **النوع**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -559,7 +559,7 @@ describe('Upload Function Test', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **النوع**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -588,7 +588,7 @@ describe('Sand Function Test', function () {
 });
 ```
 
-## إضافة لقطة الشاشة
+## إضافة لقطة الشاشة {#add-screenshot}
 
 إذا كنت ترغب في إضافة لقطة شاشة كسلسلة إلى إشعار الاختبار الفاشل، أضف وظيفة `uploadFailedTestScreenshot` بعد التقاط لقطة الشاشة.
 
@@ -604,9 +604,9 @@ export.config = {
 }
 ```
 
-## المشكلات المعروفة
+## المشكلات المعروفة {#known-issues}
 
-### غير متزامن
+### غير متزامن {#unsynced}
 
 إذا حدث الخطأ التالي، قم بتعيين `reporterSyncInterval`، `reporterSyncTimeout` في `wdio.conf.js`.
 
@@ -625,7 +625,7 @@ export.config = {
 }
 ```
 
-### خيار Jasmine - expectationResultHandler
+### خيار Jasmine - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 إضافة وظيفة uploadFailedTestScreenshot هنا لا تعمل أيضًا.  
 هذا لأن الوظيفة تعمل بعد كل اختبار، لذا فإن الاختبار الحالي غير معروف.

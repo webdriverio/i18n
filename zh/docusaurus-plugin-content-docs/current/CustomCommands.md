@@ -6,9 +6,9 @@ description: "使用 addCommand 添加您自己的浏览器命令和元素命令
 
 如果您想使用自己的一组命令来扩展 `browser` 实例，可以使用浏览器方法 `addCommand`。您可以像编写测试规范一样，以异步方式编写命令。
 
-## 参数
+## 参数 {#parameters}
 
-### 命令名称
+### 命令名称 {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ description: "使用 addCommand 添加您自己的浏览器命令和元素命令
 
 </Option>
 
-### 自定义函数
+### 自定义函数 {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ description: "使用 addCommand 添加您自己的浏览器命令和元素命令
 
 </Option>
 
-### 选项
+### 选项 {#options}
 
 用于修改自定义命令行为的配置选项对象
 
-#### 目标作用域
+#### 目标作用域 {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ description: "使用 addCommand 添加您自己的浏览器命令和元素命令
 
 </Option>
 
-#### 禁用 implicitWait
+#### 禁用 implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ description: "使用 addCommand 添加您自己的浏览器命令和元素命令
 
 </Option>
 
-## 示例
+## 示例 {#examples}
 
 此示例展示了如何添加一个新命令，该命令将当前 URL 和标题作为一个结果返回。作用域（`this`）是一个 [`WebdriverIO.Browser`](/docs/api/browser) 对象。
 
@@ -131,7 +131,7 @@ await browser.user$('foo').user$('bar').click()
 
 我们建议在[页面对象](pageobjects)中定义自定义逻辑，使其绑定到特定页面。
 
-### 浏览上下文
+### 浏览上下文 {#browsing-contexts}
 
 在 WebDriver BiDi 会话中，标签页、窗口和框架都是一个 `WebdriverIO.BrowsingContext`。将 `attachToBrowsingContext` 设置为 `true` 即可将命令添加到所有这些上下文中。作用域（`this`）是调用该命令的上下文，而 `this.browser` 是其所属的浏览器：
 
@@ -152,7 +152,7 @@ console.log(await frame.heading())
 
 在浏览上下文本身上调用 `addCommand` 和 `overwriteCommand` 会抛出错误。请在浏览器上注册命令。
 
-### 多远程（Multi-remote）
+### 多远程（Multi-remote） {#multi-remote}
 
 `addCommand` 在多远程模式下的工作方式类似，只是新命令会向下传播到子实例。使用 `this` 对象时需要注意，因为多远程 `browser` 及其子实例具有不同的 `this`。
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## 扩展类型定义
+## 扩展类型定义 {#extend-type-definitions}
 
 使用 TypeScript，可以轻松扩展 WebdriverIO 接口。按如下方式为您的自定义命令添加类型：
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## 集成第三方库
+## 集成第三方库 {#integrate-3rd-party-libraries}
 
 如果您使用支持 Promise 的外部库（例如用于数据库调用），一种很好的集成方法是用自定义命令封装某些 API 方法。
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **注意：** 自定义命令的结果就是您返回的 Promise 的结果。
 
-## 覆盖命令
+## 覆盖命令 {#overwriting-commands}
 
 您还可以使用 `overwriteCommand` 覆盖原生命令。
 
@@ -326,7 +326,7 @@ it('execute external library in a sync way', async () => {
 
 总体方法与 `addCommand` 类似，唯一的区别是命令函数中的第一个参数是您要覆盖的原始函数。请参阅下面的一些示例。
 
-### 覆盖浏览器命令
+### 覆盖浏览器命令 {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### 覆盖元素命令
+### 覆盖元素命令 {#overwriting-element-commands}
 
 在元素级别覆盖命令几乎相同。将 `attachToElement` 设置为 `true`：
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### 覆盖浏览上下文命令
+### 覆盖浏览上下文命令 {#overwriting-browsing-context-commands}
 
 将 `attachToBrowsingContext` 设置为 `true`，即可覆盖每个标签页、窗口和框架的内置命令或自定义命令。原始命令绑定到调用它的上下文：
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## 添加更多 WebDriver 命令
+## 添加更多 WebDriver 命令 {#add-more-webdriver-commands}
 
 如果您正在使用 WebDriver 协议，并在支持额外命令（这些命令未在 [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) 中的任何协议定义中定义）的平台上运行测试，则可以通过 `addCommand` 接口手动添加它们。`webdriver` 包提供了一个命令包装器，允许以与其他命令相同的方式注册这些新端点，并提供相同的参数检查和错误处理。要注册此新端点，请导入命令包装器并使用它注册新命令，如下所示：
 

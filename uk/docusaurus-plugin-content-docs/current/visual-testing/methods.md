@@ -5,17 +5,17 @@ title: Методи
 
 Наступні методи додаються до глобального об'єкту WebdriverIO [`browser`](/docs/api/browser).
 
-## Методи збереження
+## Методи збереження {#save-methods}
 
 :::info ПОРАДА
 Використовуйте методи збереження тільки тоді, коли **не** хочете порівнювати екрани, а просто хочете мати знімок елемента/екрана.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 Зберігає зображення елемента.
 
-#### Використання
+#### Використання {#usage}
 
 ```ts
 await browser.saveElement(
@@ -30,14 +30,14 @@ await browser.saveElement(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support}
 
 - Десктопні браузери
 - Мобільні браузери
 - Мобільні гібридні додатки
 - Мобільні нативні додатки
 
-#### Параметри
+#### Параметри {#parameters}
 
 -   **`element`:**
     -   **Обов'язково:** Так
@@ -49,15 +49,15 @@ await browser.saveElement(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції збереження](./method-options#save-options)
 
-#### Вивід:
+#### Вивід: {#output}
 
 Див. сторінку [Результати тестів](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 Зберігає зображення області перегляду.
 
-#### Використання
+#### Використання {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -70,14 +70,14 @@ await browser.saveScreen(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support-1}
 
 - Десктопні браузери
 - Мобільні браузери
 - Мобільні гібридні додатки
 - Мобільні нативні додатки
 
-#### Параметри
+#### Параметри {#parameters-1}
 -   **`tag`:**
     -   **Обов'язково:** Так
     -   **Тип:** string
@@ -85,13 +85,13 @@ await browser.saveScreen(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції збереження](./method-options#save-options)
 
-#### Вивід:
+#### Вивід: {#output-1}
 
 Див. сторінку [Результати тестів](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### Використання
+#### Використання {#usage-2}
 
 Зберігає зображення повного екрану.
 
@@ -106,12 +106,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support-2}
 
 - Десктопні браузери
 - Мобільні браузери
 
-#### Параметри
+#### Параметри {#parameters-2}
 -   **`tag`:**
     -   **Обов'язково:** Так
     -   **Тип:** string
@@ -119,15 +119,15 @@ await browser.saveFullPageScreen(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції збереження](./method-options#save-options)
 
-#### Вивід:
+#### Вивід: {#output-2}
 
 Див. сторінку [Результати тестів](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 Зберігає зображення повного екрану з лініями та точками для табуляції.
 
-#### Використання
+#### Використання {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -140,11 +140,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support-3}
 
 - Десктопні браузери
 
-#### Параметри
+#### Параметри {#parameters-3}
 -   **`tag`:**
     -   **Обов'язково:** Так
     -   **Тип:** string
@@ -152,11 +152,11 @@ await browser.saveTabbablePage(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції збереження](./method-options#save-options)
 
-#### Вивід:
+#### Вивід: {#output-3}
 
 Див. сторінку [Результати тестів](./test-output#savescreenelementfullpagescreen).
 
-## Методи перевірки
+## Методи перевірки {#check-methods}
 
 :::info ПОРАДА
 Коли методи `check` використовуються вперше, ви побачите наступне попередження в логах. Це означає, що вам не потрібно комбінувати методи `save` та `check`, якщо ви хочете створити базовий зразок.
@@ -173,11 +173,11 @@ await browser.saveTabbablePage(
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 Порівнює зображення елемента з базовим зображенням.
 
-#### Використання
+#### Використання {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -192,14 +192,14 @@ await browser.checkElement(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support-4}
 
 - Десктопні браузери
 - Мобільні браузери
 - Мобільні гібридні додатки
 - Мобільні нативні додатки
 
-#### Параметри
+#### Параметри {#parameters-4}
 -   **`element`:**
     -   **Обов'язково:** Так
     -   **Тип:** WebdriverIO Element
@@ -210,15 +210,15 @@ await browser.checkElement(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції порівняння/перевірки](./method-options#compare-check-options)
 
-#### Вивід:
+#### Вивід: {#output-4}
 
 Див. сторінку [Результати тестів](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 Порівнює зображення області перегляду з базовим зображенням.
 
-#### Використання
+#### Використання {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -231,14 +231,14 @@ await browser.checkScreen(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support-5}
 
 - Десктопні браузери
 - Мобільні браузери
 - Мобільні гібридні додатки
 - Мобільні нативні додатки
 
-#### Параметри
+#### Параметри {#parameters-5}
 -   **`tag`:**
     -   **Обов'язково:** Так
     -   **Тип:** string
@@ -246,15 +246,15 @@ await browser.checkScreen(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції порівняння/перевірки](./method-options#compare-check-options)
 
-#### Вивід:
+#### Вивід: {#output-5}
 
 Див. сторінку [Результати тестів](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 Порівнює зображення повного екрану з базовим зображенням.
 
-#### Використання
+#### Використання {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -267,12 +267,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support-6}
 
 - Десктопні браузери
 - Мобільні браузери
 
-#### Параметри
+#### Параметри {#parameters-6}
 -   **`tag`:**
     -   **Обов'язково:** Так
     -   **Тип:** string
@@ -280,15 +280,15 @@ await browser.checkFullPageScreen(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції порівняння/перевірки](./method-options#compare-check-options)
 
-#### Вивід:
+#### Вивід: {#output-6}
 
 Див. сторінку [Результати тестів](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 Порівнює зображення повного екрану з лініями та точками для табуляції з базовим зображенням.
 
-#### Використання
+#### Використання {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -301,11 +301,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### Підтримка
+#### Підтримка {#support-7}
 
 - Десктопні браузери
 
-#### Параметри
+#### Параметри {#parameters-7}
 -   **`tag`:**
     -   **Обов'язково:** Так
     -   **Тип:** string
@@ -313,6 +313,6 @@ await browser.checkTabbablePage(
     -   **Обов'язково:** Ні
     -   **Тип:** об'єкт опцій, див. [Опції порівняння/перевірки](./method-options#compare-check-options)
 
-#### Вивід:
+#### Вивід: {#output-7}
 
 Див. сторінку [Результати тестів](./test-output#checkscreenelementfullpagescreen).

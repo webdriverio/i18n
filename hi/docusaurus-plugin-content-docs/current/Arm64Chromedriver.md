@@ -6,19 +6,19 @@ description: WebdriverIO ARM64 macOS, Windows और Linux पर Chromedriver �
 
 WebdriverIO ARM64 पर Chromedriver को स्वचालित रूप से सेट अप करता है। **macOS** (Apple silicon) पर, Chrome for Testing हर संस्करण के लिए एक नेटिव `mac-arm64` Chromedriver प्रकाशित करता है, इसलिए कुछ भी सेट अप करने की आवश्यकता नहीं है। **Windows 11 on Arm** पर भी यह बिना किसी कॉन्फ़िगरेशन के काम करता है: Chrome for Testing कोई `win-arm64` Chromedriver प्रकाशित नहीं करता, लेकिन इसका `win64` (x64) Chromedriver Windows के पारदर्शी [x64 इम्यूलेशन](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation) के अंतर्गत चलता है और इंस्टॉल किए गए ARM64 Chrome तथा उस x64 Chrome for Testing ब्राउज़र, जिसे WebdriverIO अन्यथा डाउनलोड करता है, दोनों को चलाता है। **Linux ARM64** पर, `153.0.8001.0` से पुराने Chrome संस्करणों पर अधिक ध्यान देने की आवश्यकता है, जिसका विवरण नीचे दिया गया है।
 
-## Linux ARM64
+## Linux ARM64 {#linux-arm64}
 
 Chrome for Testing Chrome **`153.0.8001.0`** से आगे `linux-arm64` Chromedriver बनाता है, और WebdriverIO इसका सीधे उपयोग करता है। किसी पुराने Chrome या Chromium के लिए, जैसे कि `goog:chromeOptions.binary` के रूप में सेट किया गया कोई ब्राउज़र, यह किसी [Electron रिलीज़](https://github.com/electron/electron/releases) में बंडल किया गया वह Chromedriver डाउनलोड करता है जो आवश्यक Chromium मेजर संस्करण से मेल खाता हो। यह डाउनलोड GitHub से होता है, भले ही `CHROMEDRIVER_CDNURL` सेट हो, क्योंकि Chrome for Testing के पास `153.0.8001.0` से नीचे कोई `linux-arm64` Chromedriver नहीं है जिसे कोई मिरर उपलब्ध करा सके; ऑफ़लाइन होने पर, अपने डिस्ट्रीब्यूशन के Chromium और ड्राइवर का उपयोग करें जैसा कि [नीचे](#no-electron-release-ships-a-matching-chromedriver) दिखाया गया है।
 
 Chrome for Testing के पास `153.0.8001.0` से पहले कोई `linux-arm64` ब्राउज़र बिल्ड भी नहीं है, इसलिए `browserVersion` को उससे नीचे केवल तभी पिन करें जब साथ में `goog:chromeOptions.binary` किसी ARM64 ब्राउज़र की ओर इंगित कर रहा हो।
 
-## Electron ऐप्स
+## Electron ऐप्स {#electron-apps}
 
 `wdio:electronVersion` हर ARM64 प्लेटफ़ॉर्म पर, किसी दिए गए Electron रिलीज़ के साथ बंडल किया गया Chromedriver डाउनलोड करता है। किसी Electron ऐप के लिए, Electron सर्विस इसे ऐप के Electron संस्करण से सेट करती है। विवरण के लिए [Capabilities](capabilities#wdioelectronversion) देखें।
 
-## समस्या निवारण
+## समस्या निवारण {#troubleshooting}
 
-### कोई भी Electron रिलीज़ मेल खाता Chromedriver प्रदान नहीं करता
+### कोई भी Electron रिलीज़ मेल खाता Chromedriver प्रदान नहीं करता {#no-electron-release-ships-a-matching-chromedriver}
 
 कुछ Chromium मेजर संस्करण, जैसे 145, कभी किसी Electron रिलीज़ में शामिल नहीं हुए। तब WebdriverIO बेमेल ड्राइवर इंस्टॉल करने के बजाय विफल हो जाता है:
 
@@ -45,7 +45,7 @@ Chrome for Testing has no linux-arm64 Chromedriver before v153.0.8001.0, and no 
   ```
 - **अपना स्वयं का Chromedriver लाएँ** `wdio:chromedriverOptions.binary` के साथ, जो डाउनलोड को पूरी तरह से अक्षम कर देता है।
 
-## संबंधित
+## संबंधित {#related}
 
 - [Driver Binaries](driverbinaries): WebdriverIO ब्राउज़र ड्राइवरों को कैसे डाउनलोड और कैश करता है, जिसमें Chrome for Testing के विफल होने पर फ़ॉलबैक भी शामिल है।
 - [Capabilities](capabilities#wdioelectronversion): `wdio:electronVersion` विकल्प।

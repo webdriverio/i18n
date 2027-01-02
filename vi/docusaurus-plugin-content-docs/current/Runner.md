@@ -8,7 +8,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 Runner trong WebdriverIO điều phối cách thức và vị trí chạy các bài kiểm thử khi sử dụng testrunner. WebdriverIO hiện hỗ trợ hai loại runner khác nhau: local runner và browser runner.
 
-## Local Runner
+## Local Runner {#local-runner}
 
 [Local Runner](https://www.npmjs.com/package/@wdio/local-runner) khởi tạo framework của bạn (ví dụ: Mocha, Jasmine hoặc Cucumber) bên trong một worker process và chạy tất cả các tệp kiểm thử trong môi trường Node.js của bạn. Mỗi tệp kiểm thử được chạy trong một worker process riêng biệt cho mỗi capability, cho phép đạt mức đồng thời tối đa. Mỗi worker process sử dụng một phiên bản trình duyệt duy nhất và do đó chạy phiên trình duyệt riêng, cho phép đạt mức cô lập tối đa.
 
@@ -19,7 +19,7 @@ Vì mỗi bài kiểm thử được chạy trong process cô lập riêng, nên
 
 Nếu không có gì khác được định nghĩa trong `wdio.conf.js`, Local Runner là runner mặc định trong WebdriverIO.
 
-### Cài đặt
+### Cài đặt {#install}
 
 Để sử dụng Local Runner, bạn có thể cài đặt nó thông qua:
 
@@ -27,7 +27,7 @@ Nếu không có gì khác được định nghĩa trong `wdio.conf.js`, Local R
 npm install --save-dev @wdio/local-runner
 ```
 
-### Thiết lập
+### Thiết lập {#setup}
 
 Local Runner là runner mặc định trong WebdriverIO nên không cần định nghĩa nó trong `wdio.conf.js` của bạn. Nếu bạn muốn thiết lập nó một cách rõ ràng, bạn có thể định nghĩa như sau:
 
@@ -40,7 +40,7 @@ export const {
 }
 ```
 
-## Browser Runner
+## Browser Runner {#browser-runner}
 
 Trái ngược với [Local Runner](https://www.npmjs.com/package/@wdio/local-runner), [Browser Runner](https://www.npmjs.com/package/@wdio/browser-runner) khởi tạo và thực thi framework bên trong trình duyệt. Điều này cho phép bạn chạy unit test hoặc component test trong một trình duyệt thực thay vì trong JSDOM như nhiều framework kiểm thử khác. Gói kiểm thử chạy trên Chrome 90, Edge 90, Firefox 90 và Safari 14.1 hoặc mới hơn. Xem [Hỗ trợ trình duyệt](/docs/component-testing#browser-support).
 
@@ -68,7 +68,7 @@ Runner này sử dụng [Vite](https://vitejs.dev/) để biên dịch mã kiể
 
 Mỗi tệp kiểm thử / nhóm tệp kiểm thử chạy trong một trang duy nhất, nghĩa là giữa mỗi bài kiểm thử, trang sẽ được tải lại để đảm bảo sự cô lập giữa các bài kiểm thử.
 
-### Cài đặt
+### Cài đặt {#install-1}
 
 Để sử dụng Browser Runner, bạn có thể cài đặt nó thông qua:
 
@@ -76,7 +76,7 @@ Mỗi tệp kiểm thử / nhóm tệp kiểm thử chạy trong một trang duy
 npm install --save-dev @wdio/browser-runner
 ```
 
-### Thiết lập
+### Thiết lập {#setup-1}
 
 Để sử dụng Browser runner, bạn phải định nghĩa thuộc tính `runner` trong tệp `wdio.conf.js` của bạn, ví dụ:
 
@@ -89,11 +89,11 @@ export const {
 }
 ```
 
-### Tùy chọn Runner
+### Tùy chọn Runner {#runner-options}
 
 Browser runner cho phép các cấu hình sau:
 
-#### `preset`
+#### `preset` {#preset}
 
 Nếu bạn kiểm thử các component sử dụng một trong các framework đã đề cập ở trên, bạn có thể định nghĩa một preset để đảm bảo mọi thứ được cấu hình sẵn. Tùy chọn này không thể được sử dụng cùng với `viteConfig`.
 
@@ -110,7 +110,7 @@ export const {
 }
 ```
 
-#### `viteConfig`
+#### `viteConfig` {#viteconfig}
 
 Định nghĩa [cấu hình Vite](https://vitejs.dev/config/) của riêng bạn. Bạn có thể truyền vào một đối tượng tùy chỉnh hoặc import một tệp `vite.conf.ts` hiện có nếu bạn sử dụng Vite.js cho quá trình phát triển. Lưu ý rằng WebdriverIO giữ các cấu hình Vite tùy chỉnh để thiết lập test harness.
 
@@ -136,46 +136,46 @@ export const {
 }
 ```
 
-#### `headless`
+#### `headless` {#headless}
 
 Nếu được đặt thành `true`, runner sẽ cập nhật các capability để chạy kiểm thử ở chế độ headless. Theo mặc định, tùy chọn này được bật trong môi trường CI nơi biến môi trường `CI` được đặt thành `'1'` hoặc `'true'`.
 
 __Kiểu:__ `boolean`<br />
 __Mặc định:__ `false`, được đặt thành `true` nếu biến môi trường `CI` được thiết lập
 
-#### `rootDir`
+#### `rootDir` {#rootdir}
 
 Thư mục gốc của dự án.
 
 __Kiểu:__ `string`<br />
 __Mặc định:__ `process.cwd()`
 
-#### `coverage`
+#### `coverage` {#coverage}
 
 WebdriverIO hỗ trợ báo cáo độ bao phủ kiểm thử (test coverage) thông qua [`istanbul`](https://istanbul.js.org/). Xem [Tùy chọn Coverage](#coverage-options) để biết thêm chi tiết.
 
 __Kiểu:__ `object`<br />
 __Mặc định:__ `undefined`
 
-### Tùy chọn Coverage
+### Tùy chọn Coverage {#coverage-options}
 
 Các tùy chọn sau cho phép cấu hình báo cáo coverage.
 
-#### `enabled`
+#### `enabled` {#enabled}
 
 Bật thu thập coverage.
 
 __Kiểu:__ `boolean`<br />
 __Mặc định:__ `false`
 
-#### `include`
+#### `include` {#include}
 
 Danh sách các tệp được bao gồm trong coverage dưới dạng glob pattern.
 
 __Kiểu:__ `string[]`<br />
 __Mặc định:__ `[**]`
 
-#### `exclude`
+#### `exclude` {#exclude}
 
 Danh sách các tệp bị loại trừ khỏi coverage dưới dạng glob pattern.
 
@@ -199,75 +199,75 @@ __Mặc định:__
 ]
 ```
 
-#### `extension`
+#### `extension` {#extension}
 
 Danh sách các phần mở rộng tệp mà báo cáo nên bao gồm.
 
 __Kiểu:__ `string | string[]`<br />
 __Mặc định:__ `['.js', '.cjs', '.mjs', '.ts', '.mts', '.cts', '.tsx', '.jsx', '.vue', '.svelte']`
 
-#### `reportsDirectory`
+#### `reportsDirectory` {#reportsdirectory}
 
 Thư mục để ghi báo cáo coverage.
 
 __Kiểu:__ `string`<br />
 __Mặc định:__ `./coverage`
 
-#### `reporter`
+#### `reporter` {#reporter}
 
 Các reporter coverage được sử dụng. Xem [tài liệu istanbul](https://istanbul.js.org/docs/advanced/alternative-reporters/) để có danh sách chi tiết tất cả các reporter.
 
 __Kiểu:__ `string[]`<br />
 __Mặc định:__ `['text', 'html', 'clover', 'json-summary']`
 
-#### `perFile`
+#### `perFile` {#perfile}
 
 Kiểm tra ngưỡng cho từng tệp. Xem `lines`, `functions`, `branches` và `statements` để biết các ngưỡng thực tế.
 
 __Kiểu:__ `boolean`<br />
 __Mặc định:__ `false`
 
-#### `clean`
+#### `clean` {#clean}
 
 Xóa kết quả coverage trước khi chạy kiểm thử. Thư mục báo cáo chỉ được xóa khi `enabled` là `true`, vì vậy đầu ra hiện có trong đó sẽ được giữ nguyên khi coverage bị tắt.
 
 __Kiểu:__ `boolean`<br />
 __Mặc định:__ `true`
 
-#### `lines`
+#### `lines` {#lines}
 
 Ngưỡng cho các dòng (lines).
 
 __Kiểu:__ `number`<br />
 __Mặc định:__ `undefined`
 
-#### `functions`
+#### `functions` {#functions}
 
 Ngưỡng cho các hàm (functions).
 
 __Kiểu:__ `number`<br />
 __Mặc định:__ `undefined`
 
-#### `branches`
+#### `branches` {#branches}
 
 Ngưỡng cho các nhánh (branches).
 
 __Kiểu:__ `number`<br />
 __Mặc định:__ `undefined`
 
-#### `statements`
+#### `statements` {#statements}
 
 Ngưỡng cho các câu lệnh (statements).
 
 __Kiểu:__ `number`<br />
 __Mặc định:__ `undefined`
 
-### Hạn chế
+### Hạn chế {#limitations}
 
 Khi sử dụng WebdriverIO browser runner, điều quan trọng cần lưu ý là các hộp thoại chặn luồng như `alert` hoặc `confirm` không thể được sử dụng một cách tự nhiên. Điều này là do chúng chặn trang web, nghĩa là WebdriverIO không thể tiếp tục giao tiếp với trang, khiến quá trình thực thi bị treo.
 
 Trong những tình huống như vậy, WebdriverIO cung cấp các mock mặc định với giá trị trả về mặc định cho các API này. Điều này đảm bảo rằng nếu người dùng vô tình sử dụng các web API popup đồng bộ, quá trình thực thi sẽ không bị treo. Tuy nhiên, người dùng vẫn được khuyến nghị nên mock các web API này để có trải nghiệm tốt hơn. Đọc thêm trong [Mocking](/docs/component-testing/mocking).
 
-### Ví dụ
+### Ví dụ {#examples}
 
 Hãy đảm bảo xem tài liệu về [component testing](https://webdriver.io/docs/component-testing) và tham khảo [kho lưu trữ ví dụ](https://github.com/webdriverio/component-testing-examples) để xem các ví dụ sử dụng những framework này và nhiều framework khác.

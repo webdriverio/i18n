@@ -8,7 +8,7 @@ description: "@wdio/opentelemetry-ஐப் பயன்படுத்தி, D
 
 இந்த package நிலையான OTLP/HTTP-ஐ export செய்கிறது, எனவே இது எந்த OTLP backend உடனும் வேலை செய்யும். எடுத்துக்காட்டு stack, Tempo உடன் Grafana-வைப் பயன்படுத்துகிறது.
 
-## நிறுவுதல்
+## நிறுவுதல் {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` என்பது `@wdio/devtools-service`-இன் ஒரு விருப்பத்தேர்வு peer ஆகும், range `>=1.0.0 <2`. `otel` option-க்கு `@wdio/devtools-service` 11.5.0 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை. `@wdio/opentelemetry` இல்லாமல் `otel`-ஐ அமைத்தால், `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry` என்று log செய்யப்படும், run தொடர்ந்து நடக்கும்.
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 `otel` service option-ஐ அமைக்கவும். இது `mode: 'trace'` மற்றும் `mode: 'telemetry'` இரண்டிலும் வேலை செய்யும்.
 
@@ -48,11 +48,11 @@ export const config = {
 - தோல்வியடைந்த அல்லது நேரம் கடந்த push ஒரு எச்சரிக்கையை மட்டுமே log செய்யும். Run-இன் exit code மாறாது.
 - `mode: 'live'`-இல் இந்த option `otel is ignored in live mode; use trace or telemetry` என்ற எச்சரிக்கையுடன் புறக்கணிக்கப்படும்.
 
-### Telemetry mode
+### Telemetry mode {#telemetry-mode}
 
 `mode: 'telemetry'` artifacts manifest-ஐ மட்டும் எழுதும், zips எதையும் எழுதாது. ஒவ்வொரு முயற்சிக்கும் ஒரு root span கிடைக்கும், action spans மற்றும் `devtools.failed_action` இருக்காது. முடிவுகள் மட்டுமே உங்களுக்குத் தேவைப்படும்போது இதைப் பயன்படுத்தவும். அங்கு `traceZips`-க்கு எந்த விளைவும் இல்லை, மேலும் service `telemetry mode writes no zips, so otel.traceZips has no effect` என்று எச்சரிக்கும்.
 
-## Collector-ஐ உள்ளமைத்தல்
+## Collector-ஐ உள்ளமைத்தல் {#configure-the-collector}
 
 Collector, `process.env`-இலிருந்து படிக்கப்படும் நிலையான OpenTelemetry மாறிகளால் அமைக்கப்படுகிறது:
 
@@ -74,7 +74,7 @@ GitHub Actions மற்றும் GitLab CI-இல், pipeline மற்ற�
 
 Run-ஐத் தொடங்கும் process-இல் ஒரு CI job அமைக்கக்கூடியது போல `TRACEPARENT` மாறி இருந்தால், ஒவ்வொரு முயற்சியும் CI span-இன் child ஆக அந்த trace-இல் இணையும், இதனால் முழு job-உம் ஒரே trace ஆக இருக்கும். தவறான `TRACEPARENT` log செய்யப்பட்டுப் புறக்கணிக்கப்படும்.
 
-## Nightwatch மற்றும் Selenium
+## Nightwatch மற்றும் Selenium {#nightwatch-and-selenium}
 
 இரண்டிலும் `otel` option இல்லை. Run-இன் போது ஒரு manifest-ஐப் பதிவுசெய்து, பின்னர் அதை CLI மூலம் push செய்யவும்.
 
@@ -103,7 +103,7 @@ npx --package=@wdio/opentelemetry wdio-otel push test-results/devtools-artifacts
 
 படிக்க முடியாத அல்லது தவறான manifest, எதுவும் export செய்யப்படுவதற்கு முன்பே முழு push-ஐயும் நிறுத்திவிடும், மேலும் CLI non-zero உடன் வெளியேறும்.
 
-## Replay இணைப்புகள்
+## Replay இணைப்புகள் {#replay-links}
 
 `test-results/`-ஐ அதன் folder அமைப்பு மாறாமல் bucket-இல் பதிவேற்றவும். ஒரு zip-இன் `devtools.artifact.url` என்பது, manifest-இன் folder-ஐப் பொறுத்த zip-இன் path சேர்க்கப்பட்ட base URL ஆகும். Container முழுவதற்குமான SAS token போன்ற base-இல் உள்ள query, ஒவ்வொரு இணைப்பிலும் இருக்கும். இறுதி முயற்சிக்கு மட்டுமே `devtools.artifact.url` கிடைக்கும்.
 
@@ -113,7 +113,7 @@ Push, zips-ஐ disk-இலிருந்து படிப்பதால், 
 Base URL-இன் query ஒவ்வொரு `devtools.artifact.url` attribute-இலும் export செய்யப்படும். Container அளவிலான token-ஐப் பயன்படுத்தவும், ஒருபோதும் ஒரு object-க்கான pre-signed URL-ஐப் பயன்படுத்த வேண்டாம், அது base ஆக இருக்க முடியாது. Push தானாக எந்த redaction-ஐயும் சேர்க்காது: manifest மற்றும் zips-இல் `maskInputs` மற்றும் `secrets` ஏற்கனவே உள்ளடக்கிய இடங்களில் மட்டுமே span உரை மறைக்கப்படும். இவை export செய்யப்படும்: தோல்வியடைந்த சோதனை மற்றும் தோல்வியடைந்த action செய்திகள், ஒவ்வொரு action-இன் தலைப்பு மற்றும் selector (`traceZips` / `--trace-zips` உடன்), தோல்வியடைந்த request paths, மற்றும் console உரை (`--console-messages` உடன்). Bucket-ஐ அணுகக்கூடிய எவரும் credentials இல்லாமல் அதன் zips-ஐப் பதிவிறக்கலாம். Run தட்டச்சு செய்தவற்றையும் காட்டியவற்றையும் zips கொண்டிருக்கும், மேலும் `maskInputs` மற்றும் `secrets` அவை உள்ளடக்குவதை மட்டுமே மறைக்கும் ([Secret redaction](/docs/devtools/dashboard#secret-redaction)).
 :::
 
-## உள்ளூரில் முயற்சிக்கவும்
+## உள்ளூரில் முயற்சிக்கவும் {#try-it-locally}
 
 Devtools repo-வில் உள்ள [o11y example](https://github.com/webdriverio/devtools/tree/main/examples/o11y) முழு stack-ஐயும் இயக்குகிறது. அதன் folder-இலிருந்து:
 
@@ -129,7 +129,7 @@ docker compose up -d
 
 "WebdriverIO DevTools - Test Results" dashboard-ஐத் திறக்கவும். அதன் panels: Results by status, Test executions, Failures, Flaky (in-process retries மட்டும்), Executions by status, p95 test duration, Top failing actions, Failing test traces (Tempo) மற்றும் Test results. Replay column, `player_base` மாறியில் zips-ஐத் திறக்கும், இதன் default `https://trace.webdriver.io`. Flaky panel-இன் தலைப்பும் விளக்கமும் in-process மட்டும் என்று கூறினாலும், அது `specFileRetries` reruns உட்பட, retry-க்குப் பிறகு தேர்ச்சி பெற்ற ஒவ்வொரு சோதனையையும் கணக்கிடுகிறது. சோதனைகள் இயங்கிய நேரத்திற்கு dashboard நேர வரம்பை அமைக்கவும்; அதன் default கடந்த 6 மணிநேரம்.
 
-## சிக்கல் தீர்வு
+## சிக்கல் தீர்வு {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`: package-ஐ நிறுவவும். [நிறுவுதல்](#install) பார்க்கவும்.
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`: `pushTimeoutMs`-ஐ அதிகரிக்கவும், அல்லது collector-ஐச் சரிபார்க்கவும். Push-ஐ மீண்டும் இயக்குவது முழுத் தொகுப்பையும் மீண்டும் அனுப்பும்.
@@ -137,7 +137,7 @@ docker compose up -d
 - `wdio-otel: export failed: ...`: CLI-ஆல் spans-ஐ export செய்ய முடியவில்லை, எனவே collector ஒரு batch-ஐ ஏற்கவில்லை. Collector-ஐச் சரிசெய்து, push-ஐ மீண்டும் இயக்கவும்.
 - `Could not open the trace URL: Only https URLs can be opened`: zip ஒரு `http` bucket-இல் உள்ளது. `https` bucket-ஐப் பயன்படுத்தவும், அல்லது zip-ஐ உள்ளூரில் பதிவிறக்கவும்.
 
-## குறிப்பு
+## குறிப்பு {#reference}
 
 Attribute அட்டவணை [package README](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes)-இல் உள்ளது. Runs-ஐ query செய்யும்போது இந்த keys மிகவும் பயனுள்ளவை:
 

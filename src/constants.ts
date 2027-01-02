@@ -24,6 +24,7 @@ export const TRANSLATION_INSTRUCTIONS = {
         'Write the "title" and "description" values in double quotes, and put a backslash before any double quote inside them: a translated value can contain ": " or start with "@", which is not valid YAML without quotes.',
         'If the "description" field in the frontmatter is empty or missing, either draft a concise translated description of the document or omit the "description" key entirely. Never leave "description" empty or set to null.',
         'In the body: keep all Markdown formatting intact, don\'t add any headings if they don\'t exist in the original content',
+        'Keep every heading, at the same level and in the same order, and keep the heading id at its end exactly as it is, for example "## Custom Selectors {#custom-selectors}" becomes "## Benutzerdefinierte Selektoren {#custom-selectors}": links to the page use these ids.',
         'Also ignore any links, code blocks (except comments), and other syntax within tick characters (`).',
         'Do not translate code inside code blocks, variable names, or technical terms that should remain in English.',
         'Do not translate HTML tags or attributes.',

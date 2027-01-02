@@ -6,7 +6,7 @@ description: "Ta reda på varför ett WebdriverIO-test misslyckas, på din egen 
 
 Ett misslyckat WebdriverIO-test talar om vilket kommando eller vilken assertion som gick sönder, men inte hur sidan såg ut, vilket anrop som misslyckades eller vad webbläsarkonsolen visade i det ögonblicket. [WebdriverIO DevTools](/docs/devtools) registrerar allt detta för varje kommando. Använd **live-läge** för att följa ett misslyckat test, granska varje steg och köra om det på din dator, och **trace-läge** för att spara en uppspelningsbar fil av varje fel i CI. Det fungerar med Mocha, Jasmine och Cucumber, i webbläsare på dator och mobil samt i Appium-appar. En native-app har ingen sida eller webbläsarkonsol, så där registrerar DevTools i stället varje stegs skärmbild och elementträd; se [Mobile Testing](/docs/devtools/mobile).
 
-## Konfigurera DevTools
+## Konfigurera DevTools {#set-up-devtools}
 
 Installera tjänsten:
 
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
 
 Tjänsten kräver Node.js 22.23.4+, 24.22.1+ eller 26.15.1+ och en webbläsarsession med WebDriver BiDi (Chrome 114+, Firefox 130+), vilket WebdriverIO aktiverar automatiskt. Alla alternativ finns på sidan [WebdriverIO DevTools](/docs/devtools/wdio).
 
-## Felsök ett misslyckat test på din dator
+## Felsök ett misslyckat test på din dator {#debug-a-failing-test-on-your-machine}
 
 Kör specen som misslyckas:
 
@@ -50,7 +50,7 @@ DevTools-dashboarden öppnas i ett nytt webbläsarfönster och fylls i medan tes
 
 För att i stället stanna vid en viss punkt i testet och prova kommandon för hand, använd [`browser.debug()`](/docs/debugging#the-debug-command).
 
-## Felsök ett test som går igenom lokalt men misslyckas i CI
+## Felsök ett test som går igenom lokalt men misslyckas i CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI har ingen skärm att öppna en dashboard på, så spela in en trace i stället. Växla till trace-läge endast i CI och behåll bara de tester som misslyckades:
 
@@ -99,7 +99,7 @@ npx show-trace test-results/
 
 Traces maskerar som standard lösenordsfält samt headrarna `Authorization`, `Cookie` och `Set-Cookie`. Lägg till alternativet [`secrets`](/docs/devtools/dashboard#secret-redaction) för andra värden, till exempel API-tokens, innan du delar en trace.
 
-## Felsök ett instabilt test
+## Felsök ett instabilt test {#debug-a-flaky-test}
 
 Ett instabilt (flaky) test misslyckas vid en körning och går igenom vid nästa. Jämför de två körningarna i stället för att läsa två loggar sida vid sida.
 
@@ -124,17 +124,17 @@ export const config: WebdriverIO.Config = {
 
 Varje försök skriver sin egen mapp, till exempel `test-results/login_e2e-logs-in-chrome/trace.zip` för det första försöket och `test-results/login_e2e-logs-in-chrome-retry1/trace.zip` för omkörningen, så att du kan öppna det misslyckade försöket bredvid det som gick igenom. Omkörningar som anges med `specFileRetries` körs i en ny worker och spåras inte som omkörningar; använd ramverkets egna omkörningar (`mochaOpts.retries` eller `cucumberOpts.retry`). De övriga policyerna listas under [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
 
-## Lämna över ett fel till en kodningsagent
+## Lämna över ett fel till en kodningsagent {#hand-a-failure-to-a-coding-agent}
 
 Varje trace innehåller `transcript.md`, en Markdown-sammanfattning av testets kommandon med deras selektorer, värden och fel. Peka din agent mot det misslyckade testets mapp och be den läsa `transcript.md` först, eller klicka på **Copy** på spelarens flik **Transcript** för att klistra in transkriptet och de felande felmeddelandena i en chatt. Ange `traceFormat: 'ndjson-directory'` för att skriva trace som vanliga filer som agenten kan läsa utan att packa upp. [AI Agents](/docs/ai-agents) beskriver resten av den konfigurationen.
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 **`test-results/` är tom efter en körning som misslyckades.** Kontrollera att jobbet körs med `CI` satt, så att konfigurationen ovan väljer trace-läge, och leta efter raden `DevTools trace saved to` i utdata. Med `tracePolicy: 'retain-on-failure'` räknas ett test som misslyckades och sedan gick igenom vid en omkörning som godkänt och sparas inte; använd `'retain-on-failure-and-retries'` för att behålla det.
 
 **Fliken Network är tom för en native-app.** En native-app har ingen sida att läsa anrop från, och Appium tillhandahåller inte WebDriver BiDi. Fånga appens trafik med pluginet appium-interceptor, som fungerar på Android med Appium 3, enligt beskrivningen i [Native app network](/docs/devtools/mobile#native-app-network). För Appium-sessioner ska du även ange `'wdio:enforceWebDriverClassic': true` i capability-blocket.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Trace Mode](/docs/devtools/wdio/trace-mode): alla trace-alternativ, inklusive granularitet, lagring, skärmbilder och video.
 - [Trace Player](/docs/devtools/trace-player): spelarens flikar, kortkommandon och delbara länkar.

@@ -14,7 +14,7 @@ description: "일반 선택자로 충분하지 않을 때 OCR 서비스를 사�
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### 작동 방식
+### 작동 방식 {#how-does-it-work}
 
 이 서비스는 다음과 같이 동작합니다.
 

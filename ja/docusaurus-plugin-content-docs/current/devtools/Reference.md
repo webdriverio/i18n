@@ -12,7 +12,7 @@ description: "WebdriverIO、Selenium、Nightwatch の各アダプターにおけ
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## モードおよびライブモードのオプション
+## モードおよびライブモードのオプション {#mode--live-mode-options}
 
 | オプション | 型 / 値 | デフォルト | 備考 |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "WebdriverIO、Selenium、Nightwatch の各アダプターにおけ
 | `warmReruns` | `boolean` | `true` | ダッシュボードからの再実行を、スペックファイルごとに開いたままにしておくブラウザセッションで実行します。WebdriverIO、ライブモードのみ: ローカルランナーで単一の capability を使用する Mocha および Jasmine が対象です。[Interactive Test Rerunning](/docs/devtools/wdio/interactive-test-rerunning) を参照してください。 |
 | `recordOrder` | `boolean` | `false` | 各ページが `fetch`/XHR の応答、タイマー、アニメーションフレーム、入力イベントを受け取った順序と、各テストコマンドがその中のどこに位置したか(コマンドごとにページ呼び出しが 1 回追加されます)を記録し、保存されたテストおよびトレースファイルに保持します。ネットワークのリプレイはその順序で再生されます。Python アダプターでは `record_order` として指定します。[Recording the order of page events](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## マスキングのオプション
+## マスキングのオプション {#masking-options}
 
 ライブモードとトレースモードの両方に適用されます。対象となる範囲とならない範囲については [Password masking](/docs/devtools/dashboard#password-masking) を参照してください。
 
@@ -34,7 +34,7 @@ description: "WebdriverIO、Selenium、Nightwatch の各アダプターにおけ
 | `maskSelectors` | `string[]` | `[]` | リプレイされるページ内で、これらの CSS セレクターに一致するすべての要素のテキスト、値、テキストを含む属性、およびその要素内のすべてもマスクします。 |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | `maskInputs` が秘匿化する入力済みパスワードに加えて、ダッシュボードとトレースが受け取るすべての内容(コマンド行、コンソール、ネットワーク、DOM、ソース)で `••••` に置き換えられる値。`{ env: 'NAME' }` は開始時にその変数から値を読み取ります。4 文字未満の値は警告とともに無視されます([Secret redaction](/docs/devtools/dashboard#secret-redaction) を参照) |
 
-## トレースモードのオプション
+## トレースモードのオプション {#trace-mode-options}
 
 `mode: 'trace'` の場合にのみ適用されます。
 
@@ -50,13 +50,13 @@ description: "WebdriverIO、Selenium、Nightwatch の各アダプターにおけ
 | `emitArtifactsManifest` | `boolean` | `false` | `devtools-artifacts-<sessionId>.json` を書き出します。Allure レポーターが検出されると自動的に有効になります(Nightwatch ではオプトイン)。テレメトリーモードでは常に書き出されます。WebdriverIO では `otel` により強制的に有効になります。[Artifacts manifest](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | `node:assert`(およびサポートされている場合はフレームワークの `expect` マッチャー)をトレースアクションとしてキャプチャします。[Assertions](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## WebdriverIO 専用
+## WebdriverIO 専用 {#webdriverio-only}
 
 | オプション | 型 / 値 | デフォルト | 備考 |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | トレースモードとテレメトリーモード。ライブモードでは警告とともに無視されます。アーティファクトマニフェストを強制的に有効にします。オプションのピア依存関係 `@wdio/opentelemetry` を介して、実行終了時に実行のマニフェストを OpenTelemetry にプッシュします。`pushTimeoutMs`(デフォルト `30000`)は待機時間の上限を設定します。[OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## Selenium 専用(JavaScript)
+## Selenium 専用(JavaScript) {#selenium-only-javascript}
 
 | オプション | 型 / 値 | デフォルト | 備考 |
 |---|---|---|---|
@@ -64,13 +64,13 @@ description: "WebdriverIO、Selenium、Nightwatch の各アダプターにおけ
 | `headless` | `boolean` | `false` | テストブラウザをヘッドレス(`--headless=old`)で実行します。ダッシュボードウィンドウには影響しません。 |
 | `rerunCommand` | `string` | 自動 | テストごとの再実行に使うコマンドテンプレート。`{{testName}}` が置換されます。省略した場合はランナーの argv から導出されます。 |
 
-## Nightwatch 専用
+## Nightwatch 専用 {#nightwatch-only}
 
 | オプション | 型 / 値 | デフォルト | 備考 |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | WebDriver BiDi によるキャプチャ(コンソール + JS 例外 + ネットワーク)をオプトインで有効にします。capabilities で `webSocketUrl: true` が必要です。WebdriverIO と Selenium では BiDi は自動的にアタッチされます。[Nightwatch → BiDi capture](/docs/devtools/nightwatch#bidi-capture-opt-in) を参照してください。 |
 
-## アダプターごとの違い
+## アダプターごとの違い {#per-adapter-differences}
 
 一部のトレース機能は特定のアダプターで制限されます — 全体像については [cross-framework support matrix](/docs/devtools/cross-framework) を参照してください。主なものは次のとおりです:
 

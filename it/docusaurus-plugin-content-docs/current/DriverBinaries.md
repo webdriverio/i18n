@@ -6,13 +6,13 @@ description: "Lascia che WebdriverIO scarichi e gestisca automaticamente i drive
 
 Per eseguire l'automazione basata sul protocollo WebDriver è necessario avere configurati i driver del browser che traducono i comandi di automazione e sono in grado di eseguirli nel browser.
 
-## Configurazione automatizzata
+## Configurazione automatizzata {#automated-setup}
 
 Con WebdriverIO `v8.14` e versioni successive non è più necessario scaricare e configurare manualmente alcun driver del browser, poiché questo viene gestito da WebdriverIO. Tutto ciò che devi fare è specificare il browser che vuoi testare e WebdriverIO farà il resto.
 
 Su ARM64, consulta [Chromedriver su ARM64](arm64-chromedriver) per capire come funziona la configurazione del driver su macOS, Windows e Linux, e cosa fare quando non può essere configurato automaticamente.
 
-### Personalizzare il livello di automazione
+### Personalizzare il livello di automazione {#customizing-the-level-of-automation}
 
 WebdriverIO ha tre livelli di automazione:
 
@@ -104,7 +104,7 @@ Per impostazione predefinita, WebdriverIO avvierà e arresterà automaticamente 
 - Qualsiasi valore diverso da quello predefinito per [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path).
 - Qualsiasi valore sia per [user](configuration#user) che per [key](configuration#key).
 
-## Configurazione manuale
+## Configurazione manuale {#manual-setup}
 
 Di seguito viene descritto come è ancora possibile configurare ciascun driver singolarmente. Puoi trovare un elenco con tutti i driver nel README di [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver).
 
@@ -114,7 +114,7 @@ Se stai cercando di configurare piattaforme mobili e altre piattaforme UI, dai u
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Per automatizzare Chrome puoi scaricare Chromedriver direttamente dal [sito web del progetto](http://chromedriver.chromium.org/downloads) o tramite il pacchetto NPM:
 
@@ -128,7 +128,7 @@ Puoi quindi avviarlo tramite:
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Per automatizzare Firefox scarica l'ultima versione di `geckodriver` per il tuo ambiente ed estraila nella directory del tuo progetto:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Puoi scaricare il driver per Microsoft Edge dal [sito web del progetto](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) o come pacchetto NPM tramite:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # stampa: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver è preinstallato sul tuo MacOS e può essere avviato direttamente tramite:
 

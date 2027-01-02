@@ -4,7 +4,7 @@ title: Erste Schritte
 description: "Installieren und konfigurieren Sie @wdio/ocr-service, richten Sie die TypeScript-Unterstützung ein und passen Sie die Optionen für Kontrast, Bildordner und Sprache an."
 ---
 
-## Installation
+## Installation {#installation}
 
 Der einfachste Weg ist, `@wdio/ocr-service` als Abhängigkeit in Ihrer `package.json` zu führen.
 
@@ -27,7 +27,7 @@ Bei Fragen/Fehlern zur Installation von Tesseract wenden Sie sich bitte an das
 [Tesseract](https://github.com/tesseract-ocr/tesseract)-Projekt.
 :::
 
-## TypeScript-Unterstützung
+## TypeScript-Unterstützung {#typescript-support}
 
 Stellen Sie sicher, dass Sie `@wdio/ocr-service` zu Ihrer `tsconfig.json`-Konfigurationsdatei hinzufügen.
 
@@ -39,7 +39,7 @@ Stellen Sie sicher, dass Sie `@wdio/ocr-service` zu Ihrer `tsconfig.json`-Konfig
 }
 ```
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Um den Service zu verwenden, müssen Sie `ocr` zu Ihrem Services-Array in `wdio.conf.ts` hinzufügen
 
@@ -61,16 +61,16 @@ exports.config = {
 };
 ```
 
-### Konfigurationsoptionen
+### Konfigurationsoptionen {#configuration-options}
 
-#### `contrast`
+#### `contrast` {#contrast}
 
 <Option type="number" default="0.25" required="No">
 
 Je höher der Kontrast, desto dunkler das Bild und umgekehrt. Dies kann helfen, Text in einem Bild zu finden. Es werden Werte zwischen `-1` und `1` akzeptiert.
 
 </Option>
-#### `imagesFolder`
+#### `imagesFolder` {#imagesfolder}
 
 <Option type="string" default={`{project-root}/.tmp/ocr`} required="No">
 
@@ -81,14 +81,14 @@ Wenn Sie einen benutzerdefinierten `imagesFolder` angeben, fügt der Service aut
 :::
 
 </Option>
-#### `language`
+#### `language` {#language}
 
 <Option type="string" default="eng" required="No">
 
 Die Sprache, die Tesseract erkennen soll. Weitere Informationen finden Sie [hier](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) und die unterstützten Sprachen finden Sie [hier](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
 </Option>
-## Logs
+## Logs {#logs}
 
 Dieses Modul fügt den WebdriverIO-Logs automatisch zusätzliche Logs hinzu. Es schreibt in die `INFO`- und `WARN`-Logs mit dem Namen `@wdio/ocr-service`.
 Beispiele finden Sie unten.

@@ -10,18 +10,18 @@ Das ist der schnellste Weg, einen flaky Test zu diagnostizieren: Der Befehl, der
 
 Verfügbar für jeden Adapter – **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** (JavaScript und Python) und **[Nightwatch.js](/docs/devtools/nightwatch)**. Der Rerun-Filter unterscheidet sich je nach Framework (WebdriverIO `--spec` plus ein Grep, Selenium `--grep` / `--testNamePattern`, Nightwatch `DEVTOOLS_RERUN_LABEL`, pytest-Node-IDs); das Dashboard ist identisch.
 
-## Demo
+## Demo {#demo}
 
 ![Preserve & Rerun Demo](/img/devtools/preserve-rerun.gif)
 
-## Funktionsweise
+## Funktionsweise {#how-it-works}
 
 1. Führen Sie Ihre Tests wie gewohnt aus. Wenn ein Test im Status **failed** endet, bewegen Sie den Mauszeiger über seine Zeile in der Seitenleiste.
 2. Neben dem regulären ▶-Rerun-Button erscheint ein Bug-Play-Symbol (🐞▶). Es wird nur bei fehlgeschlagenen Test-/Suite-Zeilen angezeigt, und zwar überall dort, wo ein einfacher Rerun bereits unterstützt wird (z. B. Cucumber-Szenarien in der Szenario-Zeile, Mocha-/Jasmine-Tests in der Test- oder Suite-Zeile).
 3. Klicken Sie darauf. DevTools erfasst einen Snapshot des fehlgeschlagenen Laufs und startet dann genau diesen Test mit den Netzwerkantworten neu, die der fehlgeschlagene Lauf aufgezeichnet hat (siehe [Aufgezeichnetes Netzwerk wiedergeben oder live erneut ausführen](#replay-the-recorded-network-or-rerun-live)).
 4. Der Tab **Compare** öffnet sich mit den beiden Läufen, nach Befehlen ausgerichtet. Der Punkt der Abweichung und der Assertion-Fehler (**Expected vs Received**) werden hervorgehoben.
 
-## Aufgezeichnetes Netzwerk wiedergeben oder live erneut ausführen
+## Aufgezeichnetes Netzwerk wiedergeben oder live erneut ausführen {#replay-the-recorded-network-or-rerun-live}
 
 Preserve & Rerun führt den Fehler so erneut aus, wie er aufgetreten ist: mit den Netzwerkantworten, die der fehlgeschlagene Lauf aufgezeichnet hat. Sobald Sie in Compare **Rerun live** gewählt haben, führt Preserve & Rerun diesen Test ebenfalls live aus, bis Sie wieder **Replay network** wählen. Der Tab **Compare** führt den Test dann gegen dieselbe Baseline so oft erneut aus, wie Sie möchten – auf zwei Arten:
 
@@ -43,7 +43,7 @@ Bei einem wiedergegebenen Rerun markiert der Netzwerkbereich von Compare jeden R
 
 Replay benötigt WebDriver BiDi, das Chrome, Edge und Firefox bereitstellen. In Chrome und Edge erreichen Seitenladevorgänge, Skripte und Bilder immer den Server: ChromeDriver kann keinen Seitenladevorgang beantworten, der angehalten wird, während ein Klick oder ein anderer WebDriver-Befehl darauf wartet. Wenn die Baseline nichts aufgezeichnet hat, was dieser Browser bedienen kann (eine serverseitig gerenderte Seite in Chrome oder eine Safari- bzw. Appium-Session), führt Preserve & Rerun stattdessen live erneut aus, **Replay network** führt keinen Rerun durch, und ein Hinweis im Dashboard erklärt den Grund. Ein Rerun-Browser ohne BiDi protokolliert eine Warnung und lässt seine Requests den Server erreichen.
 
-## Hauptfunktionen
+## Hauptfunktionen {#key-features}
 
 - **Snapshot + Rerun mit einem Klick** – Bewahren Sie den fehlgeschlagenen Lauf auf und führen Sie ihn mit seinem aufgezeichneten Netzwerk in einer einzigen Aktion erneut aus, ohne Codeänderungen oder Neustart der gesamten Suite.
 - **Befehl-für-Befehl-Ausrichtung** – Beide Läufe werden nebeneinander dargestellt und nach Befehlen ausgerichtet, sodass Unterschiede sofort auffallen.
@@ -57,13 +57,13 @@ Replay benötigt WebDriver BiDi, das Chrome, Edge und Firefox bereitstellen. In 
 - **Triage flaky Tests** – Sehen Sie, welcher Befehl sich zwischen einem erfolgreichen und einem fehlgeschlagenen Lauf unterschieden hat, ohne Logs erneut zu lesen.
 - **Wiedergeben oder live erneut ausführen** – Führen Sie erneut gegen dieselbe Baseline mit aufgezeichneten oder Live-API-Antworten aus, um eine Datenursache von einer Timing- oder Code-Ursache zu unterscheiden.
 
-## Einschränkungen
+## Einschränkungen {#limitations}
 
 - **Replay** bedient nur Aufrufe, die die Seite mit `fetch` oder `XMLHttpRequest` gemacht hat (und in Firefox Seitenladevorgänge, deren HTML aufgezeichnet wurde). Ein Redirect selbst wird nicht wiedergegeben; der Request, zu dem er führt, schon.
 - **Netzwerkreihenfolge und Uhrenabweichung**: Die Position eines Requests wird anhand der Uhr des Browsers ermittelt, die jedes Befehls anhand der Uhr des Test-Runners. Auf einem Remote-Grid mit abweichenden Uhren kann ein Request auf der falschen Seite eines Befehls landen und einen `order`-Unterschied anzeigen, der nicht stattgefunden hat.
 - **Cucumber**: Rerun pro Step ist deaktiviert, weil Cucumbers `--name`-Filter auf Szenarien abzielt, nicht auf einzelne Gherkin-Steps. Preserve & Rerun auf Szenario-Ebene funktioniert weiterhin.
 
-## Die Reihenfolge von Seitenereignissen aufzeichnen
+## Die Reihenfolge von Seitenereignissen aufzeichnen {#recording-the-order-of-page-events}
 
 Ein wiedergegebener Rerun beantwortet jeden Request mit dem Body, den er im aufbewahrten Lauf hatte. Ein Test, der nur fehlschlägt, wenn dieselben Antworten in anderer Reihenfolge eintreffen – ein Timing-Flake –, würde weiterhin zufällig bestehen oder fehlschlagen, wenn die Wiedergabe diese Reihenfolge ignorieren würde. `recordOrder: true` zeichnet sie auf, und Replay network wiederholt sie dann.
 
@@ -75,19 +75,19 @@ Mit aktivierter Option nummeriert jede Seite die Ereignisse, die sie von außen 
 
 Auch jeder Testbefehl wird in diese Reihenfolge eingeordnet: Bevor er ausgeführt wird, liest der Adapter die Position der Seite aus, was einen Seitenaufruf pro Befehl kostet. Jeder Adapter zeichnet sie auf: WebdriverIO, Selenium (JavaScript) und Nightwatch mit `recordOrder: true` und der Python-Adapter mit `record_order` (siehe [Selenium](/docs/devtools/selenium)). Die Reihenfolge wird mit dem Test gespeichert, den Preserve & Rerun aufbewahrt, und Trace-Dateien enthalten sie als `trace.order`. Mit deaktivierter Option, dem Standard, wird nichts aufgezeichnet und es werden keine zusätzlichen Aufrufe gemacht.
 
-### Wiedergabe in der aufgezeichneten Reihenfolge
+### Wiedergabe in der aufgezeichneten Reihenfolge {#replaying-in-the-recorded-order}
 
 Wenn der aufbewahrte Lauf seine Reihenfolge aufgezeichnet hat, gibt Replay network diese Reihenfolge ebenso wieder wie die Bodies. Jede `fetch`- oder `XMLHttpRequest`-Antwort, jeder Timer und jeder Animation Frame wird zurückgehalten und dann einzeln in der Reihenfolge freigegeben, in der die Seite des aufbewahrten Laufs ihn wahrgenommen hat – vor dem Testbefehl, der in diesem Lauf danach kam. Die Uhr der Seite bewegt sich nur auf die aufgezeichnete Zeit jedes freigegebenen Ereignisses, und `Math.random` wird geseedet. Ein Fehler, der durch die Reihenfolge der Abläufe verursacht wurde, etwa eine Antwort, die vor einer anderen oder nach einem Klick eintrifft, schlägt dann bei jeder Wiedergabe fehl.
 
 Was die Wiedergabe nicht nachvollziehen kann (ein Request, den die Seite nie macht, ein Timer, den sie nie setzt), wird übersprungen und protokolliert, und die eigenen Assertions des Tests entscheiden über das Ergebnis. Nur der Top-Frame wird geordnet, und ein zurückgehaltener Timer, den die Wiedergabe 5 Sekunden nach seiner Fälligkeit nicht freigegeben hat, läuft von selbst, sodass ein darauf wartendes Skript nicht hängen bleiben kann.
 
-### Reihenfolge-Markierungen in Compare
+### Reihenfolge-Markierungen in Compare {#order-marks-in-compare}
 
 Der Netzwerkbereich von Compare markiert einen Request mit `order`, wenn seine Antwort in einem Lauf vor einem Befehl und im anderen danach eintraf, und mit `answer order`, wenn er in einem Lauf vor einem anderen Request und im anderen danach beantwortet wurde. Jeder `fetch` oder XHR, der in beiden Läufen beantwortet wurde, zeigt seine Position unter den Antworten dieses Laufs („answered 1st"), rot markiert, wo sie sich verschoben hat. Mit `recordOrder` gibt die Zeile unter dem Urteil außerdem an, in welcher Reihenfolge die Seite des fehlgeschlagenen Laufs ihre Antworten, Timer und Eingaben wahrgenommen hat, zum Beispiel „Failed run's page saw: answer /settings › timer › answer /user › click", sodass eine Wiedergabe, die diese Reihenfolge beibehalten hat und daher in jeder Zeile übereinstimmt, sie trotzdem benennt.
 
 Eine Wiedergabe ohne aufgezeichnete Reihenfolge beantwortet jeden aufgezeichneten Request, sobald die Seite ihn anfragt, sodass die von ihr beantworteten Requests weder eine Markierung noch einen Rang tragen; ihre Live-Requests werden weiterhin verglichen.
 
-### Ob eine Wiedergabe der Aufzeichnung gefolgt ist
+### Ob eine Wiedergabe der Aufzeichnung gefolgt ist {#whether-a-replay-followed-the-recording}
 
 Jede Wiedergabe prüft sich selbst gegen die Aufzeichnung, und die Auswertung von Compare unter **Latest run** beginnt mit dem Ergebnis. Es gibt keinen separaten Modus zur Auswahl.
 
@@ -97,7 +97,7 @@ Jede Wiedergabe prüft sich selbst gegen die Aufzeichnung, und die Auswertung vo
 
 WebdriverIO, Selenium (JavaScript) und Nightwatch vergleichen die Seite mit der Aufzeichnung, wenn der Lauf seine Reihenfolge aufgezeichnet hat. Der Python-Adapter meldet die Ereignisse und Aufrufe, ohne den Seitenvergleich.
 
-### Requests, die die Aufzeichnung nicht enthält
+### Requests, die die Aufzeichnung nicht enthält {#requests-the-recording-does-not-have}
 
 Ein `fetch` oder `XMLHttpRequest`, den die Aufzeichnung nicht enthält, erreicht während einer Wiedergabe nie den Server. Die Seite lehnt einen Request, dessen Methode und Pfad der aufbewahrte Lauf nie angefragt hat, ab, bevor er sie verlässt – so wie es ein Netzwerkfehler tun würde –, und ein Aufruf, der über die von der Aufzeichnung an eine URL gemachten Aufrufe hinausgeht, wird beim Abfangen fehlgeschlagen. Ein Request, dessen URL sich bei jedem Lauf ändert, etwa durch einen Cache-Busting- oder Session-Query-Parameter, wird trotzdem zugeordnet: Wenn seine exakte URL nicht passt, erhält er den nächsten aufgezeichneten Aufruf mit derselben Methode und demselben Pfad.
 

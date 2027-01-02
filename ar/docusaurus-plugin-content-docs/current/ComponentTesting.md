@@ -6,13 +6,13 @@ description: "شغّل اختبارات الوحدات والمكونات في �
 
 باستخدام [مشغّل المتصفح](/docs/runner#browser-runner) في WebdriverIO، يمكنك تشغيل الاختبارات داخل متصفح فعلي لسطح المكتب أو للأجهزة المحمولة، مع استخدام WebdriverIO وبروتوكول WebDriver لأتمتة ما يُعرض على الصفحة والتفاعل معه. يتميز هذا النهج بـ [العديد من المزايا](/docs/runner#browser-runner) مقارنةً بأطر الاختبار الأخرى التي لا تسمح إلا بالاختبار على [JSDOM](https://www.npmjs.com/package/jsdom).
 
-## دعم المتصفحات
+## دعم المتصفحات {#browser-support}
 
 ينفّذ مشغّل المتصفح حزمة الاختبار داخل المتصفح. تعمل هذه الحزمة على Chrome 90 وEdge 90 وFirefox 90 وSafari 14.1، وعلى الإصدارات اللاحقة من هذه المتصفحات.
 
 تعمل الاختبارات الشاملة (end-to-end) في Node.js. أما الكود المُمرَّر إلى [`browser.execute`](/docs/api/browser/execute) فيعمل بدلاً من ذلك في المتصفح المؤتمت، والذي قد يكون أقدم من الإصدارات المذكورة أعلاه. لذا احرص على أن يلتزم هذا الكود بمعيار ES2021.
 
-## كيف يعمل؟
+## كيف يعمل؟ {#how-does-it-work}
 
 يستخدم مشغّل المتصفح [Vite](https://vitejs.dev/) لعرض صفحة اختبار وتهيئة إطار اختبار لتشغيل اختباراتك في المتصفح. يدعم حاليًا Mocha فقط، لكن Jasmine وCucumber [ضمن خارطة الطريق](https://github.com/orgs/webdriverio/projects/1). يتيح ذلك اختبار أي نوع من المكونات حتى في المشاريع التي لا تستخدم Vite.
 
@@ -23,7 +23,7 @@ description: "شغّل اختبارات الوحدات والمكونات في �
 - [__Nuxt__](https://nuxt.com/): يكتشف مشغّل اختبارات WebdriverIO تطبيقات Nuxt ويُعدّ الـ composables الخاصة بمشروعك تلقائيًا ويساعد في محاكاة الواجهة الخلفية لـ Nuxt، اقرأ المزيد في [توثيق Nuxt](/docs/component-testing/vue#testing-vue-components-in-nuxt)
 - [__TailwindCSS__](https://tailwindcss.com/): يكتشف مشغّل اختبارات WebdriverIO ما إذا كنت تستخدم TailwindCSS ويحمّل البيئة بشكل صحيح في صفحة الاختبار
 
-## الإعداد
+## الإعداد {#setup}
 
 لإعداد WebdriverIO لاختبار الوحدات أو المكونات في المتصفح، ابدأ مشروع WebdriverIO جديدًا عبر:
 
@@ -58,7 +58,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
     title="Getting Started with Component Testing in WebdriverIO"
 />
 
-## أداة الاختبار (Test Harness)
+## أداة الاختبار (Test Harness) {#test-harness}
 
 الأمر متروك لك تمامًا فيما تريد تشغيله في اختباراتك وكيف تريد عرض المكونات. ومع ذلك، نوصي باستخدام [Testing Library](https://testing-library.com/) كإطار أدوات مساعدة، إذ يوفر إضافات لأطر مكونات متعددة مثل React وPreact وSvelte وVue. وهو مفيد جدًا لعرض المكونات في صفحة الاختبار، كما يُنظّف هذه المكونات تلقائيًا بعد كل اختبار.
 
@@ -70,7 +70,7 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 __ملاحظة:__ يساعد استخدام دوال العرض (render) من Testing Library على إزالة المكونات المُنشأة بين الاختبارات. إذا لم تستخدم Testing Library، فتأكد من إرفاق مكونات الاختبار الخاصة بك بحاوية يتم تنظيفها بين الاختبارات.
 
-## سكربتات الإعداد
+## سكربتات الإعداد {#setup-scripts}
 
 يمكنك إعداد اختباراتك بتشغيل سكربتات عشوائية في Node.js أو في المتصفح، مثل حقن الأنماط أو محاكاة واجهات المتصفح البرمجية أو الاتصال بخدمة خارجية. يمكن استخدام [الخطافات (hooks)](/docs/configuration#hooks) في WebdriverIO لتشغيل كود في Node.js، بينما يتيح لك [`mochaOpts.require`](/docs/frameworks#require) استيراد سكربتات إلى المتصفح قبل تحميل الاختبارات، على سبيل المثال:
 
@@ -109,7 +109,7 @@ export const mochaGlobalTeardown = () => {
 
 الآن يمكنك في اختباراتك توفير قيم استجابة مخصصة لجميع طلبات المتصفح. اقرأ المزيد عن التجهيزات العامة (global fixtures) في [توثيق Mocha](https://mochajs.org/#global-fixtures).
 
-## مراقبة ملفات الاختبار والتطبيق
+## مراقبة ملفات الاختبار والتطبيق {#watch-test-and-application-files}
 
 هناك طرق متعددة لتصحيح أخطاء اختبارات المتصفح. أسهلها هو تشغيل مشغّل اختبارات WebdriverIO مع العلامة `--watch`، على سبيل المثال:
 
@@ -119,7 +119,7 @@ $ npx wdio run ./wdio.conf.js --watch
 
 سيؤدي هذا إلى تشغيل جميع الاختبارات في البداية ثم التوقف بمجرد انتهائها. يمكنك بعد ذلك إجراء تغييرات على ملفات فردية، وسيُعاد تشغيلها بشكل فردي. إذا عيّنت [`filesToWatch`](/docs/configuration#filestowatch) ليشير إلى ملفات تطبيقك، فسيُعاد تشغيل جميع الاختبارات عند إجراء تغييرات على تطبيقك.
 
-## تصحيح الأخطاء
+## تصحيح الأخطاء {#debugging}
 
 على الرغم من أنه ليس من الممكن (حتى الآن) تعيين نقاط توقف في بيئة التطوير (IDE) الخاصة بك بحيث يتعرّف عليها المتصفح البعيد، يمكنك استخدام الأمر [`debug`](/docs/api/browser/debug) لإيقاف الاختبار عند أي نقطة. يتيح لك ذلك فتح DevTools ثم تصحيح الاختبار بتعيين نقاط توقف في [علامة تبويب المصادر (sources)](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools).
 
@@ -133,7 +133,7 @@ You can now go into the browser or use the command line as REPL
 
 اضغط `Ctrl` أو `Command` + `c` أو أدخل `.exit` لمتابعة الاختبار.
 
-## التشغيل باستخدام Selenium Grid
+## التشغيل باستخدام Selenium Grid {#run-using-a-selenium-grid}
 
 إذا كان لديك [Selenium Grid](https://www.selenium.dev/documentation/grid/) مُعدًّا وتشغّل متصفحك عبر هذه الشبكة، فعليك تعيين خيار مشغّل المتصفح `host` للسماح للمتصفح بالوصول إلى المضيف الصحيح الذي تُقدَّم منه ملفات الاختبار، على سبيل المثال:
 
@@ -148,6 +148,6 @@ export const config: WebdriverIO.Config = {
 
 سيضمن ذلك أن يفتح المتصفح بشكل صحيح نسخة الخادم الصحيحة المستضافة على الجهاز الذي يشغّل اختبارات WebdriverIO.
 
-## أمثلة
+## أمثلة {#examples}
 
 يمكنك العثور على أمثلة متنوعة لاختبار المكونات باستخدام أطر المكونات الشائعة في [مستودع الأمثلة](https://github.com/webdriverio/component-testing-examples) الخاص بنا.

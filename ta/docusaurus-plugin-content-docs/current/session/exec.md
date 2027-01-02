@@ -17,7 +17,7 @@ Commands-ஐ எப்போதும் `await` செய்யுங்கள�
 
 நீங்கள் declare செய்யும் பெயர்கள் அடுத்த `exec`-இலும் கிடைக்கும். Top-level `import` ஒன்று project directory-இலிருந்து load செய்யப்படும்.
 
-## Arguments
+## Arguments {#arguments}
 
 `--args` ஒரு JSON array-ஐ அனுப்புகிறது, அதை code `args` ஆகப் படிக்கிறது. பதிவுசெய்யப்பட்ட மற்றும் export செய்யப்பட்ட code-இல் மதிப்புகள் நேரடியாக எழுதப்பட்டிருக்கும், எனவே ஒவ்வொரு படியும் அவை இல்லாமலே இயங்கும்:
 
@@ -27,7 +27,7 @@ npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(arg
 
 Args அனுப்பப்படும்போது `args`-ஐ declare செய்யும் அல்லது assign செய்யும் code நிராகரிக்கப்படும். `args`-இன் ஒவ்வொரு பயன்பாடும் ஒரு புதிய மதிப்பாக inline செய்யப்படுகிறது, எனவே identity comparison மற்றும் `args.push(1)` போன்ற method மூலம் செய்யப்படும் mutation ஆகியவை பதிவுசெய்யப்பட்ட மற்றும் export செய்யப்பட்ட code-இல் பாதுகாக்கப்படாது.
 
-## Assertions
+## Assertions {#assertions}
 
 `expect-webdriverio` உடன் assertions-ஐ `exec`-இல் வையுங்கள். அதை உங்கள் project-இல் install செய்யுங்கள். அது இல்லாவிட்டால், `expect(...)` ஒரு install குறிப்புடன் தோல்வியடையும்.
 
@@ -43,11 +43,11 @@ npx wdio session visual check cart
 
 `visual accept cart` அந்த tag-க்கான சமீபத்திய actual image-ஐ baseline மீது நகலெடுக்கிறது. அதே tag prefix-ஐப் பகிரும் பழைய images-ஐ அது நகலெடுக்காது.
 
-## எப்போது shortcut-ஐப் பயன்படுத்த வேண்டும்
+## எப்போது shortcut-ஐப் பயன்படுத்த வேண்டும் {#when-to-use-a-shortcut-instead}
 
 ஒரு interaction-க்கு `click`, `fill`, `type`, `press` மற்றும் `tap` ஆகியவை `exec`-ஐ விடச் சுருக்கமானவை, மேலும் அவை இயக்கிய WebdriverIO வரியை அச்சிடுகின்றன. சமீபத்திய [snapshot](/docs/session/snapshots)-இலிருந்து ஒரு ref உடன் அவற்றையே முன்னுரிமையாகப் பயன்படுத்துங்கள். Waits, assertions மற்றும் ஒன்றுக்கு மேற்பட்ட command தேவைப்படும் எதற்கும் `exec`-ஐப் பயன்படுத்துங்கள்.
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [ஒரு test-ஐ export செய்தல்](/docs/session/export) — `exec` உட்பட படிகளைச் சேமியுங்கள்
 - [Commands](/docs/session-commands) — `exec` மற்றும் `visual` flags

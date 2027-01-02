@@ -8,11 +8,11 @@ Spelar in webbläsarsessioner som `.webm`-videor. Videorna visas i DevTools-grä
 
 Tillgängligt i alla tre adaptrarna - **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** och **[Nightwatch.js](/docs/devtools/nightwatch#screencast)**. Inspelningsläget skiljer sig åt mellan ramverken (CDP push där det är möjligt, annars polling - se [Webbläsarstöd](#browser-support) nedan).
 
-## Demo
+## Demo {#demo}
 
 ![Screencast Demo](/img/devtools/screencast.gif)
 
-## Installation
+## Installation {#setup}
 
 Screencast-kodning kräver binärfilen **ffmpeg** i `PATH`. Wrappern `fluent-ffmpeg` installeras tillsammans med adaptern, så det finns inget mer att lägga till:
 
@@ -24,7 +24,7 @@ sudo apt install ffmpeg    # Ubuntu/Debian
 
 Utan ffmpeg körs inspelaren ändå, men kodningssteget loggar en varning och ingen fil skrivs.
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 ```ts
 services: [
@@ -43,7 +43,7 @@ services: [
 ]
 ```
 
-## Alternativ
+## Alternativ {#options}
 
 | Alternativ | Typ | Standard | Beskrivning |
 |---|---|---|---|
@@ -55,7 +55,7 @@ services: [
 | `pollIntervalMs` | `number` | `200` | Intervall för skärmdumpar i millisekunder för webbläsare som inte är Chrome (polling-läge). Lägre = jämnare video men fler WebDriver-anrop under testkörningen |
 | `maxBufferFrames` | `number` | `2000` | Tak för antalet bildrutor som hålls i minnet. När taket överskrids glesas bufferten ut på plats, med den första och sista bildrutan bevarade |
 
-## Webbläsarstöd
+## Webbläsarstöd {#browser-support}
 
 Inspelning fungerar i alla större webbläsare med automatiskt val av läge:
 
@@ -66,14 +66,14 @@ Inspelning fungerar i alla större webbläsare med automatiskt val av läge:
 
 Ingen konfigurationsändring behövs för att byta läge - tjänsten identifierar webbläsarens kapabiliteter automatiskt och loggar vilket läge som är aktivt.
 
-## Beteende
+## Beteende {#behaviour}
 
 - Inspelningen startar när webbläsarsessionen öppnas och stoppas när den stängs.
 - Inledande tomma bildrutor (som fångats före den första URL-navigeringen) trimmas automatiskt bort så att videorna börjar vid den första meningsfulla sidåtgärden.
 - Om `browser.reloadSession()` anropas mitt under körningen slutför tjänsten den aktuella inspelningen och startar en ny för den nya sessionen. Varje session ger sin egen `.webm`-fil.
 - När det finns flera inspelningar visar DevTools-gränssnittet en rullgardinsmeny **Recording N** för att växla mellan dem.
 
-### Var utdatafilerna hamnar
+### Var utdatafilerna hamnar {#where-output-files-land}
 
 Varje adapter skriver till en `test-results/`-mapp; baskatalogen den ligger i skiljer sig åt, eftersom adaptrarna delar en och samma resolver men matar den med olika indata:
 
@@ -85,7 +85,7 @@ Varje adapter skriver till en `test-results/`-mapp; baskatalogen den ligger i sk
 
 Kataloger under `node_modules/` hoppas över för Selenium/Nightwatch så att symlänkade arbetsytor inte lägger videor i en beroendemapp, och en katalog som inte är skrivbar gör att nästa kandidat används i stället.
 
-## Utdatafiler
+## Utdatafiler {#output-files}
 
 Live-läget strömmar insamlad data till instrumentpanelen via WebSocket och skriver **ingen trace-fil till disk** — för en portabel artefakt, använd [trace-läge](/docs/devtools/wdio/trace-mode) (`trace.zip`). Den enda fil som live-läget skriver är screencast-videon, och endast när `screencast.enabled: true`. Filnamnen är adapterspecifika (ramverkets namn ingår i prefixet):
 

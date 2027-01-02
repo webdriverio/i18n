@@ -12,7 +12,7 @@ description: Ανοίξτε έναν browser, μια εφαρμογή κινητ
 
 <a id="postcard"></a>
 
-## Browsers
+## Browsers {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Το Chrome ανοίγει σε headless λειτουργία. Προσθέστε `--headed` για να εμφανιστεί το παράθυρο. Τα Chrome, Firefox και Edge κατεβαίνουν κατά την πρώτη χρήση αν δεν είναι εγκατεστημένα. Το τοπικό Safari απαιτεί macOS. Το Safari στο cloud ή απομακρυσμένα λειτουργεί από οποιονδήποτε host.
 
-### User agent σε headless λειτουργία
+### User agent σε headless λειτουργία {#user-agent-in-headless-mode}
 
 Τα headless Chrome και Edge αυτοπροσδιορίζονται ως `HeadlessChrome/<version>` στο user agent. Ένα ορατό παράθυρο του ίδιου browser στέλνει `Chrome/<version>`. Πολλοί ιστότοποι απορρίπτουν αιτήματα με το headless token: το Akamai απαντά "Access Denied" και το Cloudflare εμφανίζει "Just a moment...". Αποφασίζουν με βάση το αίτημα, πριν εκτελεστεί οποιοδήποτε script της σελίδας. Ένας agent θα έβλεπε τότε μια σελίδα αποκλεισμού που ένας άνθρωπος που ανοίγει τον ίδιο ιστότοπο δεν βλέπει ποτέ.
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android και iOS
+## Android και iOS {#android-and-ios}
 
 Τα Android και iOS εκτελούνται μέσω Appium 3. Το `doctor android` αναφέρει έναν server ή driver που λείπει μαζί με την εντολή εγκατάστασης.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. Ένα εγκατεστημένο 
 
 <a id="native-boarding-pass"></a>
 
-### Native εφαρμογή επίδειξης
+### Native εφαρμογή επίδειξης {#native-demo-app}
 
 Σε emulator ή συσκευή, το ίδιο guinea pig είναι το apk v2.2.0:
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### iOS simulator
+### iOS simulator {#ios-simulator}
 
 Οι ίδιες οθόνες υπάρχουν στο build simulator v2.2.0, [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). Αποσυμπιέστε το και εγκαταστήστε το `wdiodemoapp.app` σε έναν simulator που έχει εκκινηθεί (`xcrun simctl install booted`). Το bundle id είναι `org.wdiodemoapp`. Αυτό το binary είναι εφαρμογή iPhone Simulator (arm64, iOS 15.1 ή νεότερο). Χρειάζεται macOS και Xcode. Δεν υπάρχει player για iOS σε αυτή τη σελίδα.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 Επαναλάβετε το `drag` για τα άλλα οκτώ κομμάτια, με την ίδια σειρά δίσκου όπως στο Android.
 
-## Εφαρμογές desktop
+## Εφαρμογές desktop {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron, Tauri και Dioxus
+## Electron, Tauri και Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## Συσκευές cloud
+## Συσκευές cloud {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 Το `--tunnel true` χωρίς όνομα δίνει στο tunnel ένα παραγόμενο όνομα (`wdio-session-<id>`), ώστε δύο συνεδρίες να μη μοιράζονται κατά λάθος ένα tunnel. Οι συνεδρίες στην ίδια διεργασία που ονομάζουν το ίδιο tunnel το μοιράζονται, και αυτό σταματά όταν κλείσει η τελευταία από αυτές. Κάθε συνεδρία CLI εκτελείται στη δική της διεργασία daemon και ξεκινά το δικό της tunnel, οπότε δώστε διαφορετικά ονόματα tunnel σε ταυτόχρονες συνεδρίες CLI. Το BrowserStack Local ξεκινά χωρίς `force` με παραγόμενο όνομα, οπότε ταυτόχρονες ανώνυμες συνεδρίες διατηρούν η καθεμία το δικό της tunnel. Ένα ονομασμένο tunnel BrowserStack (`--tunnel <name>` ή `--tunnel-name <name>`) ξεκινά με `force`, κάτι που κάνει το BrowserStack να τερματίσει τις άλλες εκτελούμενες παρουσίες Local με το ίδιο key πριν ξεκινήσει· χρησιμοποιήστε ονομασμένο tunnel μόνο όταν αυτές είναι παρωχημένες.
 
-## Ένα config του WebdriverIO
+## Ένα config του WebdriverIO {#a-webdriverio-config}
 
 Το `open` μπορεί να δεχτεί ένα αρχείο config και έναν δείκτη capability αντί για όνομα στόχου:
 
@@ -255,7 +255,7 @@ npx wdio session open ./wdio.conf.ts 0
 
 Τα `--hostname`, `--port`, `--path` και `--protocol` κατευθύνουν τη συνεδρία σε ένα WebDriver endpoint που εκτελείται ήδη. Το κλείσιμο της συνεδρίας δεν σταματά αυτό το endpoint.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 | Μήνυμα | Τι να κάνετε |
 | --- | --- |
@@ -272,7 +272,7 @@ npx wdio session open ./wdio.conf.ts 0
 | `App not found:` | Περάστε μια διαδρομή apk που υπάρχει ή χρησιμοποιήστε `--package` και `--activity` για μια εφαρμογή που είναι ήδη εγκατεστημένη. |
 | `Pass --package <id>.` | Το `deeplink` χρειάζεται `--package` στο Android. |
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - [Snapshots και refs](/docs/session/snapshots) — διαβάστε την οθόνη μετά το `open`
 - [Εντολές](/docs/session-commands) — κάθε flag του `open`

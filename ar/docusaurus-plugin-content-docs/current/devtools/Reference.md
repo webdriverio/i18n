@@ -12,7 +12,7 @@ description: "اطّلع على جميع خيارات DevTools للوضع الم
 - **Selenium** — `DevTools.configure({ … })`
 - **Nightwatch** — `globals: nightwatchDevtools({ … })`
 
-## خيارات الوضع والوضع المباشر
+## خيارات الوضع والوضع المباشر {#mode--live-mode-options}
 
 | الخيار | النوع / القيم | القيمة الافتراضية | ملاحظات |
 |---|---|---|---|
@@ -24,7 +24,7 @@ description: "اطّلع على جميع خيارات DevTools للوضع الم
 | `warmReruns` | `boolean` | `true` | تشغيل إعادات التشغيل الخاصة بلوحة التحكم في جلسة متصفح تبقى مفتوحة لكل ملف مواصفات. في WebdriverIO والوضع المباشر فقط: مع Mocha وJasmine بإمكانية واحدة على المشغّل المحلي. راجع [إعادة تشغيل الاختبارات تفاعليًا](/docs/devtools/wdio/interactive-test-rerunning). |
 | `recordOrder` | `boolean` | `false` | تسجيل الترتيب الذي تلقّت به كل صفحة استجابات `fetch`/XHR والمؤقتات وإطارات الرسوم المتحركة وأحداث الإدخال، وموضع كل أمر اختبار ضمنه (استدعاء إضافي واحد للصفحة لكل أمر)، ويُحفظ مع الاختبار المحفوظ وفي ملفات التتبع. عندها يعيد Replay network التشغيل بذلك الترتيب. يقبله محوّل Python باسم `record_order`. [تسجيل ترتيب أحداث الصفحة](/docs/devtools/wdio/preserve-and-rerun#recording-the-order-of-page-events) |
 
-## خيارات الإخفاء
+## خيارات الإخفاء {#masking-options}
 
 تنطبق في الوضع المباشر ووضع التتبع على حد سواء. راجع [إخفاء كلمات المرور](/docs/devtools/dashboard#password-masking) لمعرفة ما يشمله الإخفاء وما لا يشمله.
 
@@ -34,7 +34,7 @@ description: "اطّلع على جميع خيارات DevTools للوضع الم
 | `maskSelectors` | `string[]` | `[]` | إخفاء النص والقيمة والسمات الحاملة للنص أيضًا لكل عنصر تطابقه محددات CSS هذه، وكل ما بداخله، في الصفحة المُعاد تشغيلها. |
 | `secrets` | `Array<string \| { env: string }>` | `[]` | قيم تُستبدل بـ `••••` في كل ما تتلقاه لوحة التحكم والتتبع، إضافةً إلى كلمات المرور المكتوبة التي يحجبها `maskInputs`: صفوف الأوامر ووحدة التحكم والشبكة وDOM والمصادر. يقرأ `{ env: 'NAME' }` القيمة من ذلك المتغير عند البدء؛ ويتم تجاهل القيمة التي يقل طولها عن 4 أحرف مع إظهار تحذير ([راجع حجب الأسرار](/docs/devtools/dashboard#secret-redaction)) |
 
-## خيارات وضع التتبع
+## خيارات وضع التتبع {#trace-mode-options}
 
 تنطبق فقط عند `mode: 'trace'`.
 
@@ -50,13 +50,13 @@ description: "اطّلع على جميع خيارات DevTools للوضع الم
 | `emitArtifactsManifest` | `boolean` | `false` | كتابة `devtools-artifacts-<sessionId>.json`. يُفعَّل تلقائيًا عند اكتشاف مُبلِّغ Allure (اختياري على Nightwatch). يكتبه وضع القياس عن بُعد دائمًا؛ وعلى WebdriverIO، يفرض `otel` تفعيله. [بيان الملفات الناتجة](/docs/devtools/wdio/trace-mode#artifacts-manifest--emitartifactsmanifest) |
 | `captureAssertions` | `boolean` | `true` | التقاط `node:assert` (ومطابقات `expect` الخاصة بإطار العمل حيثما كانت مدعومة) كإجراءات في التتبع. [التأكيدات](/docs/devtools/wdio/trace-mode#assertions--captureassertions) |
 
-## خاص بـ WebdriverIO
+## خاص بـ WebdriverIO {#webdriverio-only}
 
 | الخيار | النوع / القيم | القيمة الافتراضية | ملاحظات |
 |---|---|---|---|
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | لوضعَي التتبع والقياس عن بُعد؛ ويتم تجاهله مع تحذير في الوضع المباشر. يفرض تفعيل بيان الملفات الناتجة. يدفع بيانات التشغيل إلى OpenTelemetry في نهاية التشغيل، عبر الحزمة النظيرة الاختيارية `@wdio/opentelemetry`. يحدّ `pushTimeoutMs` (الافتراضي `30000`) من مدة الانتظار. [OpenTelemetry](/docs/devtools/opentelemetry) |
 
-## خاص بـ Selenium (JavaScript)
+## خاص بـ Selenium (JavaScript) {#selenium-only-javascript}
 
 | الخيار | النوع / القيم | القيمة الافتراضية | ملاحظات |
 |---|---|---|---|
@@ -64,13 +64,13 @@ description: "اطّلع على جميع خيارات DevTools للوضع الم
 | `headless` | `boolean` | `false` | تشغيل متصفح الاختبار دون واجهة (`--headless=old`). لا تتأثر نافذة لوحة التحكم. |
 | `rerunCommand` | `string` | تلقائي | قالب الأمر لإعادة تشغيل اختبار بعينه؛ يتم استبدال `{{testName}}`. يُشتق من argv الخاص بالمشغّل عند حذفه. |
 
-## خاص بـ Nightwatch
+## خاص بـ Nightwatch {#nightwatch-only}
 
 | الخيار | النوع / القيم | القيمة الافتراضية | ملاحظات |
 |---|---|---|---|
 | `bidi` | `boolean` | `false` | تفعيل الالتقاط عبر WebDriver BiDi اختياريًا (وحدة التحكم + استثناءات JS + الشبكة). يتطلب `webSocketUrl: true` في الإمكانات. على WebdriverIO وSelenium، يُرفق BiDi تلقائيًا. راجع [Nightwatch ← التقاط BiDi](/docs/devtools/nightwatch#bidi-capture-opt-in). |
 
-## الاختلافات بين المحوّلات
+## الاختلافات بين المحوّلات {#per-adapter-differences}
 
 تتراجع بعض إمكانات التتبع على محوّلات معيّنة — راجع [مصفوفة الدعم عبر أطر العمل](/docs/devtools/cross-framework) للاطلاع على الصورة الكاملة. أبرزها:
 

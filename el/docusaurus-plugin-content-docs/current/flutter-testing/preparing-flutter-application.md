@@ -14,7 +14,7 @@ description: "Ενεργοποιήστε την επέκταση flutter_driver 
 Η προτεινόμενη προσέγγιση δοκιμών του Flutter για νεότερες εφαρμογές είναι το πακέτο `integration_test`. Ωστόσο, ο Appium Flutter Driver ενσωματώνεται με τη legacy επέκταση `flutter_driver`, γι' αυτό ο παρών οδηγός χρησιμοποιεί το `enableFlutterDriverExtension()`.
 :::
 
-### Ρύθμιση του `pubspec.yaml`
+### Ρύθμιση του `pubspec.yaml` {#configuring-pubspecyaml}
 
 Προσθέστε το `flutter_driver` κάτω από τα `dev_dependencies` στο αρχείο `pubspec.yaml` του project Flutter σας:
 
@@ -32,7 +32,7 @@ dev_dependencies:
 flutter pub get
 ```
 
-### Ενεργοποίηση της Επέκτασης στο `main.dart`
+### Ενεργοποίηση της Επέκτασης στο `main.dart` {#enabling-the-extension-in-maindart}
 
 Για να ξεκινήσει ο instrumentation server που ανταποκρίνεται στις εντολές του WebdriverIO, καλέστε το `enableFlutterDriverExtension()` πριν από το `runApp`:
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### Επίσημη Τεκμηρίωση Αναφοράς
+### Επίσημη Τεκμηρίωση Αναφοράς {#official-reference-documentation}
 
 Για να μάθετε περισσότερα σχετικά με τους μηχανισμούς έκθεσης των components και το `enableFlutterDriverExtension()`, ανατρέξτε στο επίσημο [Flutter API Reference](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) και στον [Οδηγό Integration Testing](https://docs.flutter.dev/testing/integration-tests) του Flutter.

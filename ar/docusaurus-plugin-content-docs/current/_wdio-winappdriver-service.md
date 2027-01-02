@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/licanhua/wdio-winappdriver-service/edit/main
 
 تساعدك هذه الخدمة على تشغيل خادم WinAppDriver بسلاسة عند تشغيل الاختبارات مع [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html). إنها تبدأ [WinAppDriver](https://github.com/Microsoft/WinAppDriver) في عملية فرعية.
 
-## التثبيت
+## التثبيت {#installation}
 
 ```bash
 npm install wdio-winappdriver-service --save-dev
@@ -17,7 +17,7 @@ npm install wdio-winappdriver-service --save-dev
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا.](https://webdriver.io/docs/gettingstarted.html)
 
-## التكوين
+## التكوين {#configuration}
 
 لاستخدام الخدمة تحتاج إلى إضافة `winappdriver` إلى مصفوفة الخدمات الخاصة بك:
 
@@ -30,7 +30,7 @@ export.config = {
 };
 ```
 
-## الخيارات
+## الخيارات {#options}
 
 يمكن إضافة الخيارات التالية إلى ملف wdio.conf.js. لتحديد خيارات للخدمة تحتاج إلى إضافة الخدمة إلى قائمة `services` بالطريقة التالية:
 
@@ -48,7 +48,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 المسار الذي يجب تخزين جميع سجلات خادم winappdriver فيه.
 
@@ -68,7 +68,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 لاستخدام التثبيت الخاص بك من WinAppDriver، على سبيل المثال المثبت عالميًا، حدد الأمر الذي يجب بدؤه.
 
@@ -88,7 +88,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 قائمة الوسيطات المرسلة مباشرة إلى `WinAppDriver`.
 

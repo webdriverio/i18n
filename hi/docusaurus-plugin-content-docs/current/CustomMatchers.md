@@ -18,7 +18,7 @@ Jasmine फ्रेमवर्क के साथ, टेस्ट चलन�
 
 :::
 
-## कस्टम ब्राउज़र मैचर्स
+## कस्टम ब्राउज़र मैचर्स {#custom-browser-matchers}
 
 कस्टम ब्राउज़र मैचर रजिस्टर करने के लिए, `expect` ऑब्जेक्ट पर `extend` को या तो सीधे अपनी स्पेक फ़ाइल में या अपने `wdio.conf.js` में उदाहरण के लिए `before` हुक के हिस्से के रूप में कॉल करें:
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## कस्टम एलिमेंट मैचर्स
+## कस्टम एलिमेंट मैचर्स {#custom-element-matchers}
 
 कस्टम ब्राउज़र मैचर्स की तरह ही, एलिमेंट मैचर्स में कोई अंतर नहीं है। किसी एलिमेंट के aria-label को असर्ट करने के लिए कस्टम मैचर बनाने का एक उदाहरण यहां दिया गया है:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## TypeScript सपोर्ट
+## TypeScript सपोर्ट {#typescript-support}
 
 यदि आप TypeScript का उपयोग कर रहे हैं, तो अपने कस्टम मैचर्स की टाइप सुरक्षा सुनिश्चित करने के लिए एक और चरण आवश्यक है। अपने कस्टम मैचर्स के साथ `Matcher` इंटरफ़ेस का विस्तार करके, सभी टाइप समस्याएं दूर हो जाती हैं:
 

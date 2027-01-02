@@ -79,7 +79,7 @@ Spowoduje to przekazanie następujących opcji Mocha:
 
 Obsługiwane są następujące opcje Mocha:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ Opcja `require` jest przydatna, gdy chcesz dodać lub rozszerzyć jakąś podsta
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ Propaguj nieprzechwycone błędy.
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ Przerwij po pierwszym nieudanym teście.
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ Sprawdzaj wycieki zmiennych globalnych.
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ Opóźnij wykonanie głównego zestawu testów (root suite).
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ Raportuj każdy test pominięty przez nieudany hook `before` lub `beforeEach` ja
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ Filtruj testy według podanego ciągu znaków.
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ Testy oznaczone jako `only` powodują niepowodzenie zestawu.
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ Oczekujące (pending) testy powodują niepowodzenie zestawu.
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ Pełny stacktrace w przypadku niepowodzenia.
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ Zmienne oczekiwane w zakresie globalnym.
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ Filtruj testy według podanego wyrażenia regularnego. Mocha 12 akceptuje w tym 
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ Odwróć dopasowania filtra testów.
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ Liczba testów uruchamianych jednocześnie, gdy ustawiona jest opcja [`parallelM
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ Uruchamiaj testy pliku spec jednocześnie, każdy we własnym kontekście przegl
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ Liczba ponownych prób dla nieudanych testów.
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -245,7 +245,7 @@ Spowoduje to przekazanie następujących opcji Jasmine:
 
 Obsługiwane są następujące opcje Jasmine:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ Domyślny limit czasu dla operacji Jasmine.
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ Tablica ścieżek plików (i globów) względnych do spec_dir, dołączanych prz
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ Opcja `requires` jest przydatna, gdy chcesz dodać lub rozszerzyć jakąś podst
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ Czy losować kolejność wykonywania specyfikacji. Domyślną wartością w samy
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ Ziarno (seed) używane jako podstawa losowania. Wartość null powoduje, że zia
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ Czy oznaczać specyfikację jako nieudaną, jeśli nie wykonała żadnych oczeki
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ Zatrzymaj specyfikację przy pierwszym nieudanym oczekiwaniu. Nieudany synchroni
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ Funkcja używana do filtrowania specyfikacji.
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ Uruchamiaj tylko testy pasujące do tego ciągu znaków lub wyrażenia regularne
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ Jeśli true, odwraca dopasowanie testów i uruchamia tylko testy, które nie pas
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ Zatrzymaj plik spec przy pierwszej nieudanej specyfikacji (`it`): pozostałe spe
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ Usuń linie pakietów z `node_modules` ze stack trace'ów niepowodzeń.
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -413,7 +413,7 @@ To polecenie ustawia opcję `tags` w `cucumberOpts` na `@smoke`, dzięki czemu w
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ Pokazuj pełny backtrace dla błędów.
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ Przerwij uruchomienie przy pierwszym niepowodzeniu.
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ Wykonuj tylko scenariusze o nazwie pasującej do wyrażenia (można powtarzać).
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ Oznacz uruchomienie jako nieudane przy oczekującym (pending) kroku. Domyślnie 
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ Więcej szczegółów znajdziesz w [dokumentacji Cucumber](https://docs.cucumber
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ Limit czasu w milisekundach dla definicji kroków.
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ Określ, ile razy ponawiać nieudane przypadki testowe.
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ Ponawiaj tylko scenariusze z tagami pasującymi do wyrażenia tagów. Wymaga [`r
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ Domyślny język plików feature
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ Uruchamiaj scenariusze w kolejności z plików feature (`'defined'`) lub w kolej
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ WebdriverIO obsługuje przede wszystkim tylko [Formattery](https://github.com/cu
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ Opcje przekazywane do formatterów
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ Dodaj tagi cucumber do nazwy feature'a lub scenariusza
 </Option>
 ***Pamiętaj, że jest to opcja specyficzna dla @wdio/cucumber-framework i nie jest rozpoznawana przez samo cucumber-js***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ Raportuj niezdefiniowany krok jako oczekujący (pending), z ` (undefined step)` 
 </Option>
 ***Pamiętaj, że jest to opcja specyficzna dla @wdio/cucumber-framework i nie jest rozpoznawana przez samo cucumber-js***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ Raportuj niejednoznaczny krok (krok pasujący do więcej niż jednej definicji k
 </Option>
 ***Pamiętaj, że jest to opcja specyficzna dla @wdio/cucumber-framework i nie jest rozpoznawana przez samo cucumber-js***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ Profile z pliku konfiguracyjnego Cucumber, których należy użyć.
 </Option>
 Cucumber łączy wartości w następującej kolejności: wartości domyślne Cucumber, następnie profile lub plik konfiguracyjny (bez [`file`](#file) — domyślny plik Cucumber w folderze roboczym, na przykład `cucumber.js`), a następnie `cucumberOpts`. Wartość w `cucumberOpts` ma więc pierwszeństwo przed profilem, a wartość z profilu ma pierwszeństwo przed wartością domyślną Cucumber. `tags` i `retryTagFilter` z obu źródeł są łączone za pomocą `and`, a listy (na przykład `require`, `import`, `name`) są sumowane. Folder w `require` lub `import` profilu nie jest wczytywany (użyj globu). Opcje `paths`, `requireModule` i `loader` z profilu lub pliku konfiguracyjnego nie są używane: pliki feature pochodzą ze `specs`, moduły z `cucumberOpts.requireModule`, a worker loguje ostrzeżenie. Opcje `parallel` i `shard` z profilu również nie są używane (to WebdriverIO uruchamia workery), a profil nie włącza `publish`: ustaw tę opcję w `cucumberOpts`.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ Cucumber łączy wartości w następującej kolejności: wartości domyślne Cuc
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ Nie uruchamiaj żadnego kroku ani hooka: Cucumber jedynie dopasowuje każdy krok
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ Parametry dla Twojego World, dostępne jako `this.parameters`.
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ Raportuj każdy scenariusz jako jeden test. Jego kroki i hooki nie są raportowa
 </Option>
 ***Pamiętaj, że jest to opcja specyficzna dla @wdio/cucumber-framework i nie jest rozpoznawana przez samo cucumber-js***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ Uruchamiaj scenariusze pliku feature jednocześnie, każdy we własnym kontekśc
 </Option>
 ***Pamiętaj, że jest to opcja specyficzna dla @wdio/cucumber-framework i nie jest rozpoznawana przez samo cucumber-js***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 

@@ -12,17 +12,17 @@ description: "உங்கள் சோதனைகள் இயங்க வே
 
 :::
 
-## தனிப்பயன் Capabilities
+## தனிப்பயன் Capabilities {#custom-capabilities}
 
 நிலையாக வரையறுக்கப்பட்ட capabilities-இன் எண்ணிக்கை மிகக் குறைவாக இருந்தாலும், ஆட்டோமேஷன் டிரைவர் அல்லது ரிமோட் இடைமுகத்திற்குக் குறிப்பிட்ட தனிப்பயன் capabilities-ஐ யார் வேண்டுமானாலும் வழங்கலாம் மற்றும் ஏற்கலாம்:
 
-### பிரவுசர் சார்ந்த Capability நீட்டிப்புகள்
+### பிரவுசர் சார்ந்த Capability நீட்டிப்புகள் {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: [Chromedriver](https://chromedriver.chromium.org/capabilities) நீட்டிப்புகள், Chrome-இல் சோதிக்கும்போது மட்டுமே பொருந்தும்
 - `moz:firefoxOptions`: [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html) நீட்டிப்புகள், Firefox-இல் சோதிக்கும்போது மட்டுமே பொருந்தும்
 - `ms:edgeOptions`: Chromium Edge-ஐ சோதிக்க EdgeDriver-ஐப் பயன்படுத்தும்போது சூழலைக் குறிப்பிடுவதற்கான [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options)
 
-### கிளவுட் வழங்குநர் Capability நீட்டிப்புகள்
+### கிளவுட் வழங்குநர் Capability நீட்டிப்புகள் {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ description: "உங்கள் சோதனைகள் இயங்க வே
 - `LT:Options`: [TestMu AI (முன்னர் LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - மேலும் பல...
 
-### ஆட்டோமேஷன் இன்ஜின் Capability நீட்டிப்புகள்
+### ஆட்டோமேஷன் இன்ஜின் Capability நீட்டிப்புகள் {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - மேலும் பல...
 
-### பிரவுசர் டிரைவர் விருப்பங்களை நிர்வகிக்க WebdriverIO Capabilities
+### பிரவுசர் டிரைவர் விருப்பங்களை நிர்வகிக்க WebdriverIO Capabilities {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 WebdriverIO உங்களுக்காக பிரவுசர் டிரைவரை நிறுவுதல் மற்றும் இயக்குதலை நிர்வகிக்கிறது. டிரைவருக்கு அளவுருக்களை அனுப்ப உங்களை அனுமதிக்கும் ஒரு தனிப்பயன் capability-ஐ WebdriverIO பயன்படுத்துகிறது.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 Chromedriver-ஐத் தொடங்கும்போது அதற்கு அனுப்பப்படும் குறிப்பிட்ட விருப்பங்கள்.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 Geckodriver-ஐத் தொடங்கும்போது அதற்கு அனுப்பப்படும் குறிப்பிட்ட விருப்பங்கள். உதாரணமாக, `profileRoot` என்பது Geckodriver தற்காலிக Firefox சுயவிவரத்தை உருவாக்கும் கோப்புறையாகும். GitHub Actions-இல் Windows-இல், WebdriverIO இதை `RUNNER_TEMP` என அமைக்கிறது; [Windows runners-இல் Firefox](githubactions#firefox-on-windows-runners) என்பதைப் பார்க்கவும்.
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 Edgedriver-ஐத் தொடங்கும்போது அதற்கு அனுப்பப்படும் குறிப்பிட்ட விருப்பங்கள்.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 Safari-ஐத் தொடங்கும்போது அதற்கு அனுப்பப்படும் குறிப்பிட்ட விருப்பங்கள்.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ Safari-ஐத் தொடங்கும்போது அதற்கு அ�
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ Safari-ஐத் தொடங்கும்போது அதற்கு அ�
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ Safari-ஐத் தொடங்கும்போது அதற்கு அ�
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ Appium (UiAutomator2 driver) மூலம் Android-இல் Chrome-க்க�
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ Chrome மற்றும் Edge 137 முதல் 156 வரையிலா�
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ Chrome மற்றும் Edge 137 முதல் 156 வரையிலா�
 
 </Option>
 
-#### Playwright-இன் Chromium-ஐப் பயன்படுத்துதல்
+#### Playwright-இன் Chromium-ஐப் பயன்படுத்துதல் {#use-playwrights-chromium}
 
 `playwright-core` நிறுவப்பட்டு அதன் பிரவுசர் பதிவிறக்கப்பட்ட நிலையில் (`npx playwright-core install chromium`), Chrome binary-ஐ Playwright நிறுவிய Chromium-ஐ நோக்கிச் சுட்டவும்:
 
@@ -147,11 +147,11 @@ WebdriverIO பிரவுசர் டிரைவரை உள்ளூரி
 
 Windows-இல், WebdriverIO-வால் இந்த binary-இன் பதிப்பைப் படிக்க முடியாது, எனவே நிறுவப்பட்ட Chrome இருந்தால் அதற்கான Chromedriver-ஐத் தேர்ந்தெடுக்கிறது, இல்லையெனில் சமீபத்திய stable ஒன்றைத் தேர்ந்தெடுக்கிறது. பொருந்தும் Chromedriver-ஐப் பெற, `npx playwright-core install --dry-run chromium` அச்சிடும் பதிப்பிற்கு `browserVersion`-ஐ அமைக்கவும், எ.கா. `browserVersion: '160.0.8195.19'`.
 
-#### பொதுவான டிரைவர் விருப்பங்கள்
+#### பொதுவான டிரைவர் விருப்பங்கள் {#common-driver-options}
 
 எல்லா டிரைவர்களும் கட்டமைப்பிற்காக வெவ்வேறு அளவுருக்களை வழங்கினாலும், உங்கள் டிரைவர் அல்லது பிரவுசரை அமைக்க WebdriverIO புரிந்துகொண்டு பயன்படுத்தும் சில பொதுவானவை உள்ளன:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ cache கோப்பகத்தின் root-க்கான பாதை. �
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ cache கோப்பகத்தின் root-க்கான பாதை. �
 
 :::
 
-#### தனிப்பயன் டிரைவர் பதிவிறக்க Host
+#### தனிப்பயன் டிரைவர் பதிவிறக்க Host {#custom-driver-download-host}
 
 பொது டிரைவர் CDN-கள் உங்கள் சூழலிலிருந்து அணுக முடியாதவையாக இருந்தால், எ.கா. நீங்கள் ஒரு நிறுவன proxy-க்குப் பின்னால் சோதனைகளை இயக்குவதால் அல்லது டிரைவர்களை ஒரு உள் artifact registry-இல் mirror செய்வதால், பின்வரும் சூழல் மாறிகளைப் பயன்படுத்தி பதிவிறக்கத்தை ஒரு தனிப்பயன் host-க்குச் சுட்டலாம்:
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### பிரவுசர் சார்ந்த டிரைவர் விருப்பங்கள்
+#### பிரவுசர் சார்ந்த டிரைவர் விருப்பங்கள் {#browser-specific-driver-options}
 
 டிரைவருக்கு விருப்பங்களை அனுப்ப, நீங்கள் பின்வரும் தனிப்பயன் capabilities-ஐப் பயன்படுத்தலாம்:
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ ADB டிரைவர் இயங்க வேண்டிய port.
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ EdgeDriver-உடன் இணைக்க அனுமதிக்கப்ப�
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ EdgeDriver-உடன் இணைக்க அனுமதிக்கப்ப�
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ EdgeDriver-உடன் இணைக்க அனுமதிக்கப்ப�
 </TabItem>
 </Tabs>
 
-## குறிப்பிட்ட பயன்பாட்டு நிகழ்வுகளுக்கான சிறப்பு Capabilities
+## குறிப்பிட்ட பயன்பாட்டு நிகழ்வுகளுக்கான சிறப்பு Capabilities {#special-capabilities-for-specific-use-cases}
 
 ஒரு குறிப்பிட்ட பயன்பாட்டு நிகழ்வை அடைய எந்த capabilities பயன்படுத்தப்பட வேண்டும் என்பதைக் காட்டும் உதாரணங்களின் பட்டியல் இது.
 
-### பிரவுசரை Headless ஆக இயக்குதல்
+### பிரவுசரை Headless ஆக இயக்குதல் {#run-browser-headless}
 
 headless பிரவுசரை இயக்குவது என்பது சாளரம் அல்லது UI இல்லாமல் ஒரு பிரவுசர் நிகழ்வை இயக்குவதாகும். காட்சித் திரை பயன்படுத்தப்படாத CI/CD சூழல்களில் இது பெரும்பாலும் பயன்படுத்தப்படுகிறது. ஒரு பிரவுசரை headless பயன்முறையில் இயக்க, பின்வரும் capabilities-ஐப் பயன்படுத்தவும்:
 
@@ -409,7 +409,7 @@ Safari headless பயன்முறையில் இயங்குவதை
 </TabItem>
 </Tabs>
 
-### வெவ்வேறு பிரவுசர் சேனல்களை ஆட்டோமேட் செய்தல்
+### வெவ்வேறு பிரவுசர் சேனல்களை ஆட்டோமேட் செய்தல் {#automate-different-browser-channels}
 
 இன்னும் stable ஆக வெளியிடப்படாத ஒரு பிரவுசர் பதிப்பை, எ.கா. Chrome Canary, சோதிக்க விரும்பினால், capabilities-ஐ அமைத்து நீங்கள் தொடங்க விரும்பும் பிரவுசரைச் சுட்டுவதன் மூலம் அதைச் செய்யலாம், எ.கா.:
 
@@ -537,7 +537,7 @@ Safari-இல் சோதிக்கும்போது, [Safari Technology 
 </TabItem>
 </Tabs>
 
-## தனிப்பயன் Capabilities-ஐ நீட்டித்தல்
+## தனிப்பயன் Capabilities-ஐ நீட்டித்தல் {#extend-custom-capabilities}
 
 உங்கள் சொந்த capabilities தொகுப்பை வரையறுக்க விரும்பினால், எ.கா. அந்தக் குறிப்பிட்ட capability-க்கான சோதனைகளுக்குள் பயன்படுத்த வேண்டிய தன்னிச்சையான தரவைச் சேமிக்க, நீங்கள் இவ்வாறு அமைப்பதன் மூலம் அதைச் செய்யலாம்:
 

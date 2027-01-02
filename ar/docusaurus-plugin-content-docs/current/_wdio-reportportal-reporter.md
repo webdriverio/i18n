@@ -12,7 +12,7 @@ custom_edit_url: https://github.com/borisosipov/wdio-reportportal-reporter/edit/
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > وحدة إضافية لمراسل WebdriverIO لإرسال النتائج إلى Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## التثبيت
+## التثبيت {#installation}
 
 الطريقة الأسهل هي إبقاء `wdio-reportportal-reporter` و `wdio-reportportal-service` كتبعيات تطوير في ملف `package.json` الخاص بك.
 
@@ -27,7 +27,7 @@ custom_edit_url: https://github.com/borisosipov/wdio-reportportal-reporter/edit/
 
 يمكن العثور على تعليمات حول كيفية تثبيت `WebdriverIO` [هنا](https://webdriver.io/docs/gettingstarted.html).
 
-## التكوين
+## التكوين {#configuration}
 
 قم بتكوين دليل الإخراج في ملف wdio.conf.js الخاص بك:
 
@@ -89,7 +89,7 @@ exports.config = {
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### وصف الطرق
+### وصف الطرق {#methods-description}
 
 * `reporter.addAttribute({key, value})` – إضافة سمة إلى الاختبار الحالي.
   * `key` (*string*, اختياري) - مفتاح السمة. يجب أن تكون سلسلة غير فارغة.
@@ -190,7 +190,7 @@ exports.config = {
 }
 ```
 
-## الحصول على رابط إلى صفحة إطلاق واجهة مستخدم Report Portal
+## الحصول على رابط إلى صفحة إطلاق واجهة مستخدم Report Portal {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -217,7 +217,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## الإبلاغ عن الاختبار إلى إطلاق موجود
+## الإبلاغ عن الاختبار إلى إطلاق موجود {#reporting-test-to-existing-launch}
 
 إذا كنت ترغب في الإبلاغ عن اختبار لإطلاق نشط موجود، يمكنك تمريره إلى المراسل من خلال متغير البيئة `REPORT_PORTAL_LAUNCH_ID`
 أنت مسؤول عن إنهاء الإطلاق وكذلك بدء هذا الإطلاق.
@@ -227,6 +227,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## الترخيص
+## الترخيص {#license}
 
 هذا المشروع مرخص بموجب ترخيص MIT - راجع ملف [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) للحصول على التفاصيل

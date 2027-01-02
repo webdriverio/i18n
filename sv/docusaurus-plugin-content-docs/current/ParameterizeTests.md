@@ -35,7 +35,7 @@ describe('page components', () => {
 })
 ```
 
-## Skicka miljövariabler
+## Skicka miljövariabler {#passing-environment-variables}
 
 Du kan använda miljövariabler för att konfigurera tester från kommandoraden.
 
@@ -133,7 +133,7 @@ npx wdio run wdio.conf.js
 </TabItem>
 </Tabs>
 
-## `.env`-filer
+## `.env`-filer {#env-files}
 
 För att göra miljövariabler enklare att hantera kan du överväga något som `.env`-filer. WebdriverIO läser automatiskt in `.env`-filer i din miljö. Istället för att definiera miljövariabeln som en del av kommandoanropet kan du definiera följande `.env`:
 
@@ -150,7 +150,7 @@ Kör testerna som vanligt, dina miljövariabler bör plockas upp.
 npx wdio run wdio.conf.js
 ```
 
-## Skapa tester via en CSV-fil
+## Skapa tester via en CSV-fil {#create-tests-via-a-csv-file}
 
 WebdriverIO:s testkörare körs i Node.js, vilket innebär att du direkt kan läsa filer från filsystemet och tolka dem med ditt föredragna CSV-bibliotek.
 

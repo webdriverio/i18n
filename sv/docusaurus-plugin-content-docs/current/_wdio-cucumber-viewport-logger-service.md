@@ -8,7 +8,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 > wdio-cucumber-viewport-logger-service är ett paket från tredje part, för mer information se [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Cucumber Viewport Logger Service för WebdriverIO
+## Cucumber Viewport Logger Service för WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Denna tjänst lägger till möjligheten att logga dina Cucumber-steg och annan felsökningsinformation direkt till ditt webbläsarfönster i
 din WebdriverIO-baserade lösning. Det kan vara särskilt användbart i fall där enheter eller virtuella maskiner används utan direkt 
@@ -16,7 +16,7 @@ din WebdriverIO-baserade lösning. Det kan vara särskilt användbart i fall dä
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Snabbstart
+### Snabbstart {#quick-start}
 
 Installera paketet:
 
@@ -34,7 +34,7 @@ Lägg till tjänsten i din `services`-konfigurationssektion, t.ex.:
 ]
 ```
 
-### Tjänstalternativ
+### Tjänstalternativ {#service-options}
 
 | Alternativ | Beskrivning | Typ | Standardvärde |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - visa anpassat meddelande med anpassad CSS-stil (inte obligatoriskt), du kan använda detta i dina stegdefinitioner
 t.ex.:
@@ -81,7 +81,7 @@ t.ex.:
 
 > `removeViewportLogMessage()` - ta bort viewportens meddelandesektion, kan vara användbart till exempel för att göra en visuell kontroll
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 Som standard går alla mushändelser (klickning, hovring, etc.) genom meddelandesektionen, till exempel: istället för att klicka på meddelandesektionen "passerar" ditt klick till elementet intill meddelandet (ditt applikationselement), om du vill ändra detta beteende, ställ in wrapper-stilens 'pointerEvents'-alternativ till 'auto', t.ex:
 ```js

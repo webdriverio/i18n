@@ -16,13 +16,13 @@ automatiserade tester i molnet. Läs mer i avsnittet [Automation Protocols](/doc
 
 Du kan läsa mer om att mocka förfrågningar och svar i WebdriverIO i vår guide [Mocks and Spies](/docs/mocksandspies).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 I en [multi-remote](/docs/multiremote)-webbläsare returnerar [`browser.mock()`](/docs/api/browser/mock) en `MultiRemoteMock` i stället för detta objekt. `instances` listar webbläsarnamnen, och `getInstance(name)` returnerar `Mock` för den webbläsaren. `respond()`, `restore()` och de övriga metoderna nedan körs på varje instans. `calls` finns kvar på varje instans mock: `mock.getInstance('myChromeBrowser').calls`.
 
 `getInstance` kastar `Multi-remote object has no instance named "<name>"` när `name` inte är en av `instances`.
 
-## Egenskaper
+## Egenskaper {#properties}
 
 Ett mock-objekt innehåller följande egenskaper:
 
@@ -33,7 +33,7 @@ Ett mock-objekt innehåller följande egenskaper:
 | `browser` | `Object` | [Browser-objektet](/docs/api/browser) som användes för att hämta mock-objektet. |
 | `calls` | `Object[]` | Information om matchande webbläsarförfrågningar, med egenskaper som `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` och `body` |
 
-## Metoder
+## Metoder {#methods}
 
 Mock-objekt tillhandahåller olika kommandon, listade i avsnittet `mock`, som låter användare ändra beteendet hos förfrågan eller svaret.
 
@@ -47,13 +47,13 @@ Mock-objekt tillhandahåller olika kommandon, listade i avsnittet `mock`, som l�
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## Händelser
+## Händelser {#events}
 
 Mock-objektet är en EventEmitter och ett par händelser sänds ut för dina användningsfall.
 
 Här är en lista över händelser.
 
-### `request`
+### `request` {#request}
 
 Denna händelse sänds ut när en nätverksförfrågan startas som matchar mock-mönstren. Förfrågan skickas med i händelsens callback.
 
@@ -67,7 +67,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 Denna händelse sänds ut när nätverkssvaret skrivs över med [`respond`](/docs/api/mock/respond) eller [`respondOnce`](/docs/api/mock/respondOnce). Svaret skickas med i händelsens callback.
 
@@ -81,7 +81,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 Denna händelse sänds ut när en nätverksförfrågan avbryts med [`abort`](/docs/api/mock/abort) eller [`abortOnce`](/docs/api/mock/abortOnce). Fail skickas med i händelsens callback.
 
@@ -93,7 +93,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 Denna händelse sänds ut när en ny matchning läggs till, före `continue` eller `overwrite`. Matchningen skickas med i händelsens callback.
 
@@ -117,11 +117,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 Denna händelse sänds ut när nätverkssvaret varken har skrivits över eller avbrutits, eller om svaret redan skickats av en annan mock. `requestId` skickas med i händelsens callback.
 
-## Vilken mock som besvarar en förfrågan
+## Vilken mock som besvarar en förfrågan {#which-mock-answers-a-request}
 
 Flera mockar kan matcha en och samma förfrågan. I varje fas av förfrågan (innan förfrågan skickas, och när svaret börjar) agerar en mock på den, i denna ordning:
 
@@ -143,7 +143,7 @@ Om en filterfunktion eller en `request`-händelsehanterare för en matchande moc
 
 Denna ordning gäller för mockarna i ett browser-objekt. Två `attach()`-klienter i samma session delar den inte: en mock i en klient viker inte undan för en mock i den andra klienten. Men en `browser.mock()` med samma URL-definition i en klient ersätter den andra klientens mock, eftersom båda klienterna använder samma session.
 
-## Exempel
+## Exempel {#examples}
 
 Hämta antalet väntande förfrågningar:
 

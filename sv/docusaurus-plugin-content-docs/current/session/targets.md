@@ -12,7 +12,7 @@ Den gemensamma vägen är: öppna appen, logga in som `alice@webdriver.io` / `su
 
 <a id="postcard"></a>
 
-## Webbläsare
+## Webbläsare {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome öppnas headless. Lägg till `--headed` för att visa fönstret. Chrome, Firefox och Edge laddas ner vid första användningen om de inte är installerade. Lokal Safari kräver macOS. Safari i molnet eller på distans fungerar från vilken värd som helst.
 
-### User agent i headless-läge
+### User agent i headless-läge {#user-agent-in-headless-mode}
 
 Headless Chrome och Edge identifierar sig som `HeadlessChrome/<version>` i user agent-strängen. Ett synligt fönster i samma webbläsare skickar `Chrome/<version>`. Många webbplatser avvisar förfrågningar med headless-token: Akamai svarar "Access Denied" och Cloudflare visar "Just a moment...". De avgör detta utifrån förfrågan, innan något sidskript körs. En agent skulle då se en blockeringssida som en person som öppnar samma webbplats aldrig får.
 
@@ -79,7 +79,7 @@ Upprepa `drag` för `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` och `l3`.
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android och iOS
+## Android och iOS {#android-and-ios}
 
 Android och iOS körs via Appium 3. `doctor android` rapporterar en saknad server eller drivrutin tillsammans med installationskommandot.
 
@@ -94,7 +94,7 @@ iOS: `open ios --bundle-id com.example.shop`. Ett installerat Android-paket anv�
 
 <a id="native-boarding-pass"></a>
 
-### Inbyggd demoapp
+### Inbyggd demoapp {#native-demo-app}
 
 På en emulator eller en enhet är samma testapp v2.2.0-apk:n:
 
@@ -132,7 +132,7 @@ Upprepa `drag` för `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` och `l3`.
 
 <SessionTarget id="android" />
 
-### iOS-simulator
+### iOS-simulator {#ios-simulator}
 
 Samma skärmar finns i simulatorversionen v2.2.0, [ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip). Packa upp den och installera `wdiodemoapp.app` på en startad simulator (`xcrun simctl install booted`). Bundle-id är `org.wdiodemoapp`. Den binären är en iPhone Simulator-app (arm64, iOS 15.1 eller senare). Den kräver macOS och Xcode. Det finns ingen iOS-spelare på den här sidan.
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 Upprepa `drag` för de övriga åtta bitarna, i samma brickordning som på Android.
 
-## Skrivbordsappar
+## Skrivbordsappar {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron, Tauri och Dioxus
+## Electron, Tauri och Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ Upprepa `drag` för `r3`, `r1`, `c1`, `c3`, `r2`, `c2`, `l1` och `l3`.
 
 <SessionTarget id="electron" />
 
-## Molnenheter
+## Molnenheter {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 `--tunnel true` utan namn ger tunneln ett genererat namn (`wdio-session-<id>`), så att två sessioner inte delar tunnel av misstag. Sessioner i samma process som anger samma tunnelnamn delar på den, och den stoppas när den sista av dem stängs. Varje CLI-session körs i en egen daemonprocess och startar en egen tunnel, så ge samtidiga CLI-sessioner olika tunnelnamn. BrowserStack Local startar utan `force` under ett genererat namn, så samtidiga namnlösa sessioner behåller var sin tunnel. En namngiven BrowserStack-tunnel (`--tunnel <name>` eller `--tunnel-name <name>`) startar med `force`, vilket får BrowserStack att avsluta andra körande Local-instanser med samma nyckel innan den startar; använd en namngiven tunnel bara när de är inaktuella.
 
-## En WebdriverIO-konfiguration
+## En WebdriverIO-konfiguration {#a-webdriverio-config}
 
 `open` kan ta en konfigurationsfil och ett capability-index i stället för ett målnamn:
 
@@ -255,7 +255,7 @@ En TypeScript-konfiguration läses in med `tsx` när ditt projekt har det. `tsx`
 
 `--hostname`, `--port`, `--path` och `--protocol` pekar sessionen mot en WebDriver-slutpunkt som redan körs. Att stänga sessionen stoppar inte den slutpunkten.
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 | Meddelande | Vad du gör |
 | --- | --- |
@@ -272,7 +272,7 @@ En TypeScript-konfiguration läses in med `tsx` när ditt projekt har det. `tsx`
 | `App not found:` | Ange en apk-sökväg som finns, eller använd `--package` och `--activity` för en app som redan är installerad. |
 | `Pass --package <id>.` | `deeplink` kräver `--package` på Android. |
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Ögonblicksbilder och referenser](/docs/session/snapshots) — läs av skärmen efter `open`
 - [Kommandon](/docs/session-commands) — alla flaggor för `open`

@@ -14,7 +14,7 @@ Tính năng này tách biệt với [`maxInstances`](./OrganizingTestSuites.md),
 Chế độ song song yêu cầu capability thử nghiệm `'wdio:experimentalBiDiCommands'`, vốn thay đổi cách triển khai các lệnh phần tử trong mọi test, không chỉ các test song song. Xem [Thay đổi hành vi của các lệnh phần tử BiDi](#behavior-changes-of-the-bidi-element-commands).
 :::
 
-## Bật chế độ song song
+## Bật chế độ song song {#enable-parallel-mode}
 
 Bạn cần:
 
@@ -26,7 +26,7 @@ Chrome và Edge từ 137 đến 156 chậm dần sau mỗi thông điệp BiDi l
 
 Nếu phiên không dùng BiDi, hoặc thiếu capability, WebdriverIO ghi một cảnh báo và chạy các test lần lượt. Không có `parallelMode` thì không có gì thay đổi.
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 Cả hai test chạy đồng thời, mỗi test trong cửa sổ riêng. `browser.url()`, `$()` và `expect()` tác động lên cửa sổ của test gọi chúng.
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -86,7 +86,7 @@ export const config: WebdriverIO.Config = {
 
 Mỗi scenario của một tệp feature chạy trong cửa sổ riêng. Profile (`cucumberOpts.profiles`, `cucumberOpts.file`), spec có số dòng (`--spec ./features/login.feature:5`) và các tùy chọn `tags`, `name`, `order`, `strict`, `dryRun`, `failFast`, `retry` và `retryTagFilter` hoạt động như khi chạy tuần tự. Feature, scenario, step và hook được báo cáo như khi chạy tuần tự, kể cả với `ignoreUndefinedDefinitions`, `failAmbiguousDefinitions`, `tagsInTitle` và `scenarioLevelReporter`.
 
-## Tùy chọn
+## Tùy chọn {#options}
 
 | Tùy chọn | Giá trị | Mặc định | Mô tả |
 | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Mỗi scenario của một tệp feature chạy trong cửa sổ riêng. Profile
 
 `maxParallelContexts` đặt số slot. Mỗi slot chạy một test tại một thời điểm, mở cửa sổ cho test tiếp theo trong khi test hiện tại đang chạy, và đóng cửa sổ trước đó ở chế độ nền. Vì vậy, trong thời gian ngắn có thể có tới 3 × `maxParallelContexts` cửa sổ đang mở, cộng với cửa sổ đầu tiên của phiên: mỗi slot có thể giữ một cửa sổ đang hoạt động, một cửa sổ mở trước và một cửa sổ đang đóng. Chế độ song song chỉ đóng những cửa sổ mà nó đã mở.
 
-## Chọn giữa `contexts` và `userContexts`
+## Chọn giữa `contexts` và `userContexts` {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## Những gì mỗi test sở hữu
+## Những gì mỗi test sở hữu {#what-each-test-owns}
 
 Bên trong một test song song, các lệnh sau tác động lên cửa sổ riêng của test:
 
@@ -129,7 +129,7 @@ Bên trong một test song song, các lệnh sau tác động lên cửa sổ ri
 - `mockClearAll()`, `mockRestoreAll()`: chỉ các mock mà test đã tạo, kể cả trong hook `before()` của nó và trên các tab nó đã mở. Các mock được tạo trong hook `beforeSuite` ở `wdio.conf.ts`, bên ngoài cửa sổ test, vẫn được giữ lại
 - ảnh chụp màn hình: `saveScreenshot`, `takeElementScreenshot`
 
-## Các lệnh ném lỗi trong chế độ song song
+## Các lệnh ném lỗi trong chế độ song song {#commands-that-throw-in-parallel-mode}
 
 Một số lệnh tác động lên toàn bộ trình duyệt hoặc toàn bộ phiên, nên chúng không thể nhắm vào cửa sổ của một test đơn lẻ. Bên trong một test song song, chúng ném lỗi thay vì ảnh hưởng đến test khác:
 
@@ -148,9 +148,9 @@ WebdriverIO tự động đóng (dismiss) các prompt trừ khi có thứ gì đ
 
 Mọi lệnh WebDriver Classic khác cũng ném lỗi. Chỉ `status`, `getTimeouts` và `getWindowHandles` được cho phép. Nếu một lệnh WebdriverIO quay về WebDriver Classic trong chế độ song song mà bạn không gọi lệnh Classic nào, vui lòng [báo cáo](https://github.com/webdriverio/webdriverio/issues/new/choose).
 
-## Hook và timeout
+## Hook và timeout {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - `before()` và `after()` trong một tệp spec chạy **một lần cho mỗi test**, không phải một lần cho mỗi `describe`, vì mỗi test có cửa sổ riêng. Mỗi test chạy `before`, `beforeEach`, test, `afterEach` và `after` trong cửa sổ của nó. Hãy đặt phần thiết lập chỉ cần chạy một lần cho mỗi tệp spec vào các hook `beforeSuite` / `afterSuite` trong `wdio.conf.ts`. Chúng chạy một lần, bên ngoài mọi cửa sổ test.
 - Vì mỗi test chạy hook riêng của mình, một hook thất bại chỉ ảnh hưởng đến test của nó. Một `before()` hoặc `after()` thất bại được báo cáo một lần cho mỗi test, không phải một lần cho `describe`, vì chế độ song song chạy nó một lần cho mỗi test. Một `beforeEach()` hoặc `afterEach()` thất bại không dừng các test khác của `describe`. Khi chạy tuần tự, Mocha bỏ qua chúng. Với `failHookAffectedTests` (mặc định), test bị bỏ qua do `before()` hoặc `beforeEach()` thất bại sẽ thất bại với cùng nội dung như khi chạy tuần tự. Chỉ tiêu đề hook có thể khác: một `beforeEach()` thất bại ghi tên test của cửa sổ riêng của nó (`"before each" hook for "t2"`), trong khi chạy tuần tự ghi tên test đầu tiên cho tất cả.
@@ -160,7 +160,7 @@ Mọi lệnh WebDriver Classic khác cũng ném lỗi. Chỉ `status`, `getTimeo
 - Một lỗi không được test nào await (ví dụ một timer ném lỗi) làm thất bại test hoặc hook của cửa sổ mà nó phát sinh, và các test khác tiếp tục chạy. Như khi chạy tuần tự, một unhandled rejection không làm thất bại test, và với `mochaOpts.allowUncaught` lỗi sẽ kết thúc worker. Một lỗi xảy ra sau khi test của nó đã kết thúc, trong khi các test khác vẫn đang chạy, sẽ làm thất bại lần chạy và được ghi log, nhưng không test nào hiển thị nó (khi chạy tuần tự, nó hiển thị trên test đang chạy vào lúc đó). Sau khi cửa sổ cuối cùng đã đóng, lỗi như vậy sẽ kết thúc worker, như khi chạy tuần tự. Điều tương tự cũng đúng với lỗi từ một event emitter mà mã của bạn tạo bên ngoài test, và trên Node.js 22 với lỗi từ `queueMicrotask()`, vì ở đó không xác định được cửa sổ của test.
 - `mochaOpts.dryRun`, `forbidPending` và `checkLeaks` hiện chưa áp dụng trong chế độ song song: các test vẫn chạy, test pending không thất bại, và global leak không được báo cáo.
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - `BeforeAll` / `AfterAll` và các hook `beforeFeature` / `afterFeature` trong `wdio.conf.ts` chạy một lần cho mỗi worker, không phải một lần cho mỗi feature. Một `BeforeAll` / `AfterAll` được báo cáo một lần, khi nó bắt đầu và khi nó kết thúc: `BeforeAll` là hook của feature đầu tiên, `AfterAll` là hook của feature cuối cùng, như khi chạy tuần tự. `beforeFeature` / `afterFeature` chỉ nhận uri và feature của tệp feature đầu tiên, điều này quan trọng khi một worker chạy nhiều tệp feature, ví dụ các spec được nhóm lại. Chúng chạy bên ngoài cửa sổ của mọi scenario, nên không được dùng các lệnh cần cửa sổ.
 - `Before` / `After`, `BeforeStep` / `AfterStep` và các hook scenario và step trong `wdio.conf.ts` chạy cho mọi scenario, trong cửa sổ của scenario đó.
@@ -170,11 +170,11 @@ Mọi lệnh WebDriver Classic khác cũng ném lỗi. Chỉ `status`, `getTimeo
 - Các formatter của Cucumber (`format`, `formatOptions`, `publish`) không chạy, nên chúng không ghi tệp nào.
 - Một lỗi không được step nào await (ví dụ một timer ném lỗi, hoặc một unhandled rejection) làm thất bại step hoặc hook của cửa sổ mà nó phát sinh, như khi chạy tuần tự, và các scenario khác tiếp tục chạy. Một lỗi xảy ra sau khi scenario của nó đã kết thúc, trong khi các scenario khác vẫn đang chạy, sẽ làm thất bại lần chạy và được ghi log, nhưng không step nào hiển thị nó (khi chạy tuần tự, nó hiển thị trên step đang chạy vào lúc đó). Điều tương tự cũng đúng với lỗi từ một event emitter mà mã của bạn tạo bên ngoài scenario, và trên Node.js 22 với lỗi từ `queueMicrotask()`, vì ở đó không xác định được cửa sổ của scenario. Một lỗi trong `BeforeAll` / `AfterAll` làm thất bại hook đó, như khi chạy tuần tự.
 
-### Cả hai framework
+### Cả hai framework {#both-frameworks}
 
 Cửa sổ của một test đóng ngay khi test kết thúc. Đừng khởi tạo timer hoặc promise tiếp tục chạy sau khi test kết thúc.
 
-## Thay đổi hành vi của các lệnh phần tử BiDi
+## Thay đổi hành vi của các lệnh phần tử BiDi {#behavior-changes-of-the-bidi-element-commands}
 
 `'wdio:experimentalBiDiCommands': true` thay đổi cách triển khai của một số lệnh phần tử trong mọi test của phiên, dù tuần tự hay song song:
 
@@ -186,7 +186,7 @@ Cửa sổ của một test đóng ngay khi test kết thúc. Đừng khởi t�
 
 Hãy chạy bộ test của bạn một lần với capability này và không có `parallelMode` để tìm các test phụ thuộc vào hành vi Classic.
 
-## Reporter
+## Reporter {#reporters}
 
 Các reporter kế thừa [`@wdio/reporter`](./CustomReporter.md) báo cáo test song song dưới đúng suite, và gắn một lệnh vào test mà browsing context của nó đã gửi lệnh đó.
 
@@ -202,39 +202,39 @@ Các reporter kế thừa [`@wdio/reporter`](./CustomReporter.md) báo cáo test
 
 Một reporter tùy chỉnh không được giả định rằng một test kết thúc trước khi test tiếp theo bắt đầu. Xem [Reporters and parallel tests](./CustomReporter.md#reporters-and-parallel-tests).
 
-## Nhà cung cấp cloud
+## Nhà cung cấp cloud {#cloud-vendors}
 
 Các nhà cung cấp cloud ghi một video, một bộ log và một trạng thái test cho mỗi phiên trình duyệt. Trong chế độ song song, nhiều test dùng chung phiên đó, nên dashboard của nhà cung cấp không thể tách video, log hoặc trạng thái pass/fail theo test. `userContexts` cũng cần grid của nhà cung cấp hỗ trợ `browser.createUserContext` (và `browser.removeUserContext` với Mocha). Chế độ song song hiện chưa được kiểm thử trên bất kỳ nhà cung cấp cloud nào.
 
 Chúng tôi khuyên bạn tắt chế độ song song khi chạy trên nhà cung cấp cloud và dùng [`maxInstances`](./OrganizingTestSuites.md) để chạy song song các tệp spec. Để tắt, hãy xóa `parallelMode` khỏi tùy chọn framework. Nếu bạn chỉ xóa `'wdio:experimentalBiDiCommands'`, các test sẽ chạy lần lượt và mỗi lần chạy đều ghi một cảnh báo.
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 Thêm `'wdio:experimentalBiDiCommands': true` vào capability. Nếu không có nó, các test sẽ chạy lần lượt. Với Cucumber, thông báo là `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities`.
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 Phiên đang dùng WebDriver Classic. Hãy xóa `'wdio:enforceWebDriverClassic': true` khỏi capability, hoặc dùng trình duyệt và driver có hỗ trợ WebDriver BiDi. Với Cucumber, thông báo là `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.`
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 Driver không thể tạo user context. Hãy dùng `parallelMode: 'contexts'` hoặc cập nhật trình duyệt và driver. Với Cucumber, thông báo là `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).`
 
-### `... is not supported inside parallel mode tests because ...` hoặc `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` hoặc `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 Test đã gọi một lệnh trong [Các lệnh ném lỗi trong chế độ song song](#commands-that-throw-in-parallel-mode). Hãy dùng phương án thay thế trong bảng.
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 Xóa `mochaOpts.bail` hoặc `mochaOpts.retries`, hoặc `this.retries(n)` / `.retries(n)` của test mà lỗi nêu tên, hoặc chạy tệp spec không có `parallelMode`. Để thử lại một test trong chế độ song song, hãy dùng [retry của WebdriverIO](./Retry.md) (`it(title, fn, retries)`).
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 Tệp spec có hook `before()` hoặc `after()`. Chúng chạy cho mọi test. Hãy chuyển phần thiết lập chỉ cần chạy một lần sang `beforeSuite` / `afterSuite` trong `wdio.conf.ts`.
 
-## Trang liên quan
+## Trang liên quan {#related-pages}
 
 - [Tổ chức bộ test](./OrganizingTestSuites.md): chạy song song các tệp spec với `maxInstances`
 - [Sharding](./Sharding.md): chia bộ test cho nhiều máy

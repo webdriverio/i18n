@@ -6,13 +6,13 @@ description: "تعرّف على بروتوكولَي الأتمتة WebDriver Bi
 
 مع WebdriverIO، يمكنك الاختيار بين تقنيات أتمتة متعددة عند تشغيل اختبارات E2E محليًا أو في السحابة. افتراضيًا، سيحاول WebdriverIO بدء جلسة أتمتة محلية باستخدام بروتوكول [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/).
 
-## بروتوكول WebDriver Bidi
+## بروتوكول WebDriver Bidi {#webdriver-bidi-protocol}
 
 [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) هو بروتوكول أتمتة لأتمتة المتصفحات باستخدام الاتصال ثنائي الاتجاه. وهو خليفة بروتوكول [WebDriver](https://w3c.github.io/webdriver/)، ويتيح قدرات فحص أكثر بكثير لحالات استخدام اختبارية متنوعة.
 
 هذا البروتوكول قيد التطوير حاليًا، وقد تُضاف إليه عناصر أولية (primitives) جديدة في المستقبل. وقد التزمت جميع الجهات المطوّرة للمتصفحات بتنفيذ هذا المعيار الويب، وقد تم بالفعل تضمين الكثير من [العناصر الأولية](https://wpt.fyi/results/webdriver/tests/bidi?label=experimental&label=master&aligned) في المتصفحات.
 
-## بروتوكول WebDriver
+## بروتوكول WebDriver {#webdriver-protocol}
 
 > [WebDriver](https://w3c.github.io/webdriver/) هو واجهة تحكم عن بُعد تتيح فحص وكلاء المستخدم (user agents) والتحكم بهم. وهو يوفر بروتوكول اتصال (wire protocol) محايدًا من حيث المنصة واللغة، كوسيلة تمكّن البرامج العاملة خارج العملية من توجيه سلوك متصفحات الويب عن بُعد.
 

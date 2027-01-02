@@ -5,7 +5,7 @@ title: فريق العمل
 
 يتم قيادة تطوير WebdriverIO بواسطة فريق متخصص من المطورين ومهندسي اختبار البرمجيات (SDETs) من مختلف الشركات بالإضافة إلى مساهمات من أشخاص حول العالم.
 
-## لجنة التوجيه التقني
+## لجنة التوجيه التقني {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ title: فريق العمل
     كبير مهندسي الحلول <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## المتعاونون في المشروع
+## المتعاونون في المشروع {#project-collaborators}
 
 <Card
     name="Baruch Velez"

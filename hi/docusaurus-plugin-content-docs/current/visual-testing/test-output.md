@@ -10,7 +10,7 @@ description: "विज़ुअल सर्विस के save और check 
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 इसे [सर्विस ऑप्शंस](./service-options#enablelayouttesting) के साथ-साथ [मेथड](./method-options) स्तर पर भी सेट किया जा सकता है।
 
@@ -35,7 +35,7 @@ export const config = {
 
 [सर्विस ऑप्शंस](./service-options#enablelayouttesting) के लिए इमेज आउटपुट [मेथड](./method-options) के समान है, नीचे देखें।
 
-### इमेज आउटपुट
+### इमेज आउटपुट {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### कंसोल आउटपुट
+### कंसोल आउटपुट {#console-output}
 
 `save(Screen/Element/FullPageScreen)` मेथड्स, मेथड के निष्पादित होने के बाद निम्नलिखित जानकारी प्रदान करेंगे:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### इमेज आउटपुट
+### इमेज आउटपुट {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### कंसोल आउटपुट
+### कंसोल आउटपुट {#console-output-1}
 
 डिफ़ॉल्ट रूप से, `check(Screen/Element/FullPageScreen)` मेथड्स केवल `1.23` जैसा मिसमैच प्रतिशत प्रदान करेंगे, लेकिन जब प्लगइन में `returnAllCompareData: true` ऑप्शन होता है, तो मेथड के निष्पादित होने के बाद निम्नलिखित जानकारी प्रदान की जाती है:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### इमेज आउटपुट
+### इमेज आउटपुट {#image-output-2}
 
 :::info
 नीचे दी गई इमेजेज़ केवल check कमांड्स चलाने के परिणामस्वरूप अंतर दिखाएंगी। केवल ब्राउज़र में डिफ़ दिखाया गया है, लेकिन Android और iOS के लिए आउटपुट समान है।
@@ -299,7 +299,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## ब्लॉक-आउट्स
+## ब्लॉक-आउट्स {#block-outs}
 
 यहाँ आपको Android NativeWebScreenshot और iOS में ब्लॉक-आउट्स के लिए एक उदाहरण आउटपुट मिलेगा, जहाँ स्टेटस+एड्रेस बार और टूलबार को ब्लॉक आउट किया गया है।
 

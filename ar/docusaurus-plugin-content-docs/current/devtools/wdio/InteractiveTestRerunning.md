@@ -18,16 +18,16 @@ description: "شاهد الاختبارات أثناء تشغيلها مع مع�
 - **سجل قابل للتمرير** - راجع أي نقطة في تنفيذ الاختبار
 - **وضع المراقبة (Watch mode)** - عند استخدام `wdio run wdio.conf.ts --watch`، فإن كل تشغيل يحدث بعد تغيّر ملف spec يُرسل تقاريره إلى لوحة التحكم نفسها: حيث ترتبط إعادة التشغيل بجلسة المتصفح التي تركها التشغيل الأخير مفتوحة، وتظهر كتشغيل جديد
 
-## عرض توضيحي
+## عرض توضيحي {#demo}
 
-### ▶️ مشغّل الاختبارات
+### ▶️ مشغّل الاختبارات {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ معيد تشغيل الاختبارات
+### 🛠️ معيد تشغيل الاختبارات {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 إيقاف مشغّل الاختبارات
+### 🛑 إيقاف مشغّل الاختبارات {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ الإجراءات واللقطات وسجلات الأوامر
+### ⚡ الإجراءات واللقطات وسجلات الأوامر {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

@@ -6,14 +6,14 @@ description: "Se vad DevTools spårningsläge avsiktligt inte fångar och de kä
 
 Vad [spårningsläget](/docs/devtools/wdio/trace-mode) avsiktligt hoppar över, samt de kända luckorna i de olika adaptrarna.
 
-## Vad spårningsläget hoppar över
+## Vad spårningsläget hoppar över {#what-trace-mode-skips}
 
 - **DevTools UI-fönster** — ingen Chrome-instans öppnas för dashboarden.
 - **Portbindning för backend**: JavaScript-adaptrarna reserverar ingen localhost-port. Python-adaptern startar fortfarande backend (eller ansluter till den), eftersom backend bygger arkivet, men öppnar inget fönster.
 - **`screencast.enabled`** — den kontinuerliga `.webm`-inspelningen från live-läget ignoreras i spårningsläget (en varning loggas). Spårningsläget spelar i stället in en tät [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) i arkivet **som standard** (ange `filmstrip: false` för en bildruta per åtgärd), samt [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video)-segment per test när det är aktiverat. Screencastens **inställningsfält** (`quality`, `maxWidth`, `pollIntervalMs`, …) gäller fortfarande för den inspelare som körs.
 - **`wdio-trace-<sessionId>.json`-dump** — helt borttagen. Den äldre monolitiska JSON-filen som WDIO:s live-läge tidigare skrev finns inte längre; live-läget strömmar nu till dashboarden och skriver ingenting till disk, och `trace.zip` är den enda spårningsartefakten.
 
-## Kända begränsningar
+## Kända begränsningar {#known-limitations}
 
 - **Nightwatch BDD `describe/it`** — `traceGranularity: 'test'` slås ihop till ett **enda sessionsomfattande segment**: Nightwatch kör de enskilda `it` internt utan någon hook per test som pluginet kan se, så segmentet kopplas till det första testet. Insamlingen av metadata (tillstånd per testfall i manifestet) påverkas inte, men koppling av spår/skärmbild/video per `it` och återförsöksmedveten lagring försämras till sessionsnivå för detta gränssnitt. Nightwatchs gränssnitt **exports-object** och **Cucumber** exponerar hooks per scenario/per test och får verklig uppdelning per test. (WebdriverIO mocha/cucumber och Selenium mocha påverkas inte.)
 - **Återförsöksmedveten lagring i Nightwatch** — endast `retain-on-failure` fungerar; andra återförsöksmedvetna policyer försämras eftersom Nightwatch kör om ett testfall internt vid `--retries` utan att utlösa hooks per test igen. Se [Lagring](/docs/devtools/wdio/trace-mode#retention--tracepolicy).

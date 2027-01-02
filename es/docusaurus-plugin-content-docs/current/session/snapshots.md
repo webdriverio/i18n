@@ -25,7 +25,7 @@ El formato de texto de un snapshot, y la estructura que `--json` imprime para é
 
 :::
 
-## Qué ejecutar
+## Qué ejecutar {#what-to-run}
 
 | Comando | Úsalo para |
 | --- | --- |
@@ -37,7 +37,7 @@ El formato de texto de un snapshot, y la estructura que `--json` imprime para é
 
 `snapshot` sin `--interactive` incluye más partes del árbol. Prefiere `--interactive` cuando vayas a hacer clic o escribir.
 
-## Qué cambió una acción
+## Qué cambió una acción {#what-an-action-changed}
 
 En una sesión web, `open` imprime el snapshot interactivo de la página que abrió, y cada acción que puede cambiar la página (`click`, `fill`, `type`, `press`, `select`, `check`, `navigate`, `frame`, …) informa de lo que cambió:
 
@@ -51,7 +51,7 @@ Cuando la acción abrió una pestaña, el informe lo indica (`Opened a new tab [
 
 En la misma página obtienes las líneas nuevas o modificadas con sus refs, incluido el texto que no es interactivo, como el status de arriba. Después de una navegación obtienes los elementos interactivos de la nueva página o, para una página grande, un resumen de una línea que remite a `find`. Así que rara vez necesitas un `snapshot` aparte después de una acción. Establece `WDIO_SESSION_CHANGES=0` para desactivar el informe, y pasa `open --no-snapshot` para omitir el snapshot después de `open`.
 
-## Frames
+## Frames {#frames}
 
 En una sesión WebDriver BiDi, el snapshot muestra el contenido de los iframes de la página, incluidos los de origen cruzado, bajo el iframe en el que se encuentran:
 
@@ -63,7 +63,7 @@ En una sesión WebDriver BiDi, el snapshot muestra el contenido de los iframes d
 
 Las acciones sobre estas refs entran en el frame, actúan y vuelven a la página, y el código impreso hace lo mismo. Se muestran hasta cinco iframes, cada uno cortado en 300 elementos; `frame e4` y `snapshot` muestran todo el contenido de un frame que se cortó. Los iframes de menos de 100 píxeles cuadrados, como los píxeles de seguimiento, se omiten.
 
-## Shadow DOM y elementos clicables sin rol
+## Shadow DOM y elementos clicables sin rol {#shadow-dom-and-clickable-elements-without-a-role}
 
 Con WebDriver BiDi, el snapshot también cubre los shadow roots cerrados, y los elementos que solo tienen un listener de clic (un icono conectado con `addEventListener`) reciben una ref. Un elemento así no tiene nombre accesible, por lo que el snapshot lo describe en su lugar:
 
@@ -73,7 +73,7 @@ Con WebDriver BiDi, el snapshot también cubre los shadow roots cerrados, y los 
 
 En Android, iOS, macOS y Windows, el snapshot proviene del page source de Appium. Dos controles que comparten un accessibility id siguen siendo refs separadas cuando el resto de sus selectores difiere. `snapshot --scope e3` limita el árbol a esa ref.
 
-## Controles repetidos
+## Controles repetidos {#repeated-controls}
 
 Cuando varios controles comparten rol y nombre, como el botón "Add to cart" de cada fila en una tabla de productos, la línea de la ref termina con `∈ "<text>"`, el texto de la fila, tarjeta o elemento de lista que contiene ese control y ningún otro con el mismo nombre:
 
@@ -83,7 +83,7 @@ Cuando varios controles comparten rol y nombre, como el botón "Add to cart" de 
 
 El texto se corta en 80 caracteres. Un control cuyo elemento contenedor es un landmark de la página (un enlace "Sign in" tanto en el encabezado como en el pie de página) no recibe ninguno. La etiqueta de un control de formulario visible no se incluye: el control lleva el nombre.
 
-## Toques nativos
+## Toques nativos {#native-taps}
 
 Las sesiones web usan `click`. Las sesiones móviles y de escritorio nativas usan `tap` sobre la misma ref:
 
@@ -93,7 +93,7 @@ npx wdio session snapshot --interactive
 npx wdio session tap e3
 ```
 
-## Solución de problemas
+## Solución de problemas {#troubleshooting}
 
 | Mensaje | Qué hacer |
 | --- | --- |
@@ -102,7 +102,7 @@ npx wdio session tap e3
 | `NO_MATCH` | `find` no encontró ese texto. Toma un snapshot y lee los nombres que realmente están ahí. |
 | `NOT_EDITABLE` | El destino de `fill` no es un campo editable y no tiene un único campo editable dentro (ni detrás de `aria-controls`/`aria-owns`/label). Ejecuta `snapshot --scope <target>` y rellena la ref del campo. |
 
-## Próximos pasos
+## Próximos pasos {#next-steps}
 
 - [Ejecutar código](/docs/session/exec) — aserciones y pasos que son más de un comando
 - [Comandos](/docs/session-commands) — flags de `snapshot`, `find`, `diff`, `screenshot` y `source`

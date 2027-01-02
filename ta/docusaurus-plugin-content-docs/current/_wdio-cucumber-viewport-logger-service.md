@@ -8,13 +8,13 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 > wdio-cucumber-viewport-logger-service is a 3rd party package, for more information please see [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Cucumber Viewport Logger Service for WebdriverIO
+## Cucumber Viewport Logger Service for WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 இந்த சேவை உங்கள் கியூகம்பர் படிகளையும் மற்ற பிழைத்திருத்த தகவல்களையும் உங்கள் WebdriverIO அடிப்படையிலான தீர்வில் நேரடியாக உங்கள் உலாவி சாளரத்தில் பதிவு செய்ய வாய்ப்பை சேர்க்கிறது. குறிப்பாக, சாதனங்கள் அல்லது மெய்நிகர் இயந்திரங்களை நேரடி *உடல்* அணுகல் இல்லாமல் மற்றும் உங்கள் e2e சோதனைகளை ஆழமாக பிழைத்திருத்த ஊடாடும் அமர்வை அமைக்க முடியாத சூழ்நிலைகளில் இது பயனுள்ளதாக இருக்கும்.
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### விரைவான தொடக்கம்
+### விரைவான தொடக்கம் {#quick-start}
 
 பேக்கேஜை நிறுவவும்:
 
@@ -32,7 +32,7 @@ npm install wdio-cucumber-viewport-logger-service --save-dev
 ]
 ```
 
-### சேவை விருப்பங்கள்
+### சேவை விருப்பங்கள் {#service-options}
 
 | விருப்பம்  | விளக்கம் | வகை | இயல்புநிலை மதிப்பு |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - தனிப்பயன் CSS பாணியுடன் (கட்டாயமற்றது) தனிப்பயன் செய்தியை காட்டுகிறது, இதை உங்கள் படி வரையறைகளில் பயன்படுத்தலாம்
 எ.கா:
@@ -79,7 +79,7 @@ exports.config = {
 
 > `removeViewportLogMessage()` - வியூபோர்ட் செய்திகள் பிரிவை அகற்றுகிறது, உதாரணமாக காட்சி சரிபார்ப்புக்கு பயனுள்ளதாக இருக்கலாம்
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 இயல்பாக, அனைத்து சுட்டி நிகழ்வுகளும் (கிளிக் செய்தல், ஹோவரிங், போன்றவை) செய்தி பிரிவின் வழியாக செல்கின்றன, உதாரணமாக: செய்தி பிரிவில் கிளிக் செய்வதற்கு பதிலாக உங்கள் கிளிக் செய்தி அருகில் உள்ள உறுப்புக்கு (உங்கள் பயன்பாட்டு உறுப்பு) "செல்கிறது", இந்த நடத்தையை மாற்ற விரும்பினால் ரேப்பர் பாணி 'pointerEvents' விருப்பத்தை 'auto' என அமைக்கவும், எ.கா:
 ```js

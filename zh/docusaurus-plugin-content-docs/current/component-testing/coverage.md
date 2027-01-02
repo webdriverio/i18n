@@ -6,7 +6,7 @@ description: "使用浏览器运行器为组件测试收集代码覆盖率，该
 
 WebdriverIO 的浏览器运行器支持使用 [`istanbul`](https://istanbul.js.org/) 生成代码覆盖率报告。测试运行器会自动使用 Vite 对您的代码进行插桩，并为您采集代码覆盖率。
 
-## 工作原理
+## 工作原理 {#how-it-works}
 
 `@wdio/browser-runner` 使用 Vite 来提供您的应用程序。启用覆盖率后，它会向 Vite 服务器添加一个插件，在浏览器请求源代码时对其进行即时插桩。
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## 设置
+## 设置 {#setup}
 
 要启用代码覆盖率报告，请通过 WebdriverIO 浏览器运行器配置启用它，例如：
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## 忽略代码
+## 忽略代码 {#ignoring-code}
 
 您的代码库中可能有某些部分需要有意地从覆盖率跟踪中排除，为此您可以使用以下解析提示：
 

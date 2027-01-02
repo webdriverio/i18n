@@ -16,7 +16,7 @@ Ce service suit les tests Mocha ou Jasmine défaillants et les scénarios Cucumb
 
 _REMARQUE_ : Les utilisateurs du framework Cucumber exécutant les versions WebdriverIO `5.x` et `6.x` doivent utiliser la version `1.6.x`. Si vous utilisez la dernière version majeure `7.x`, utilisez la dernière version `1.7.x` de ce service.
 
-## Re-run vs. Retry
+## Re-run vs. Retry {#re-run-vs-retry}
 
 La logique de `retry` intégrée à WebdriverIO pour Cucumber et Mocha/Jasmine est utile pour gérer les étapes instables dans Cucumber et Mocha/Jasmine. Les tentatives dans chaque framework présentent des mises en garde :
 * Cucumber : Il ne tient pas compte du fait que certaines étapes peuvent ne pas être en mesure d'être réessayées au milieu d'un test. Exécuter une étape deux fois peut casser le reste du scénario ou ne pas être possible dans le contexte du test.
@@ -31,7 +31,7 @@ Les principales distinctions du `re-run` :
 
 Il est recommandé de prendre le temps d'évaluer les options disponibles. Une solution hybride peut être la meilleure solution pour fournir les meilleurs résultats de test réels et exploitables.
 
-## Installation
+## Installation {#installation}
 
 La façon la plus simple est d'ajouter `wdio-rerun-service` aux `devDependencies` dans votre `package.json`.
 
@@ -64,7 +64,7 @@ export.config = {
 
 Les instructions sur la façon d'installer `WebdriverIO` peuvent être trouvées [ici.](https://webdriver.io/docs/gettingstarted.html)
 
-## Configuration
+## Configuration {#configuration}
 
 Les options suivantes peuvent être ajoutées au fichier wdio.conf.js. Pour définir les options du service, vous devez ajouter le service à la liste `services` de la manière suivante :
 
@@ -82,7 +82,7 @@ export.config = {
 };
 ```
 
-### rerunDataDir
+### rerunDataDir {#rerundatadir}
 Répertoire où toutes les données JSON de relance seront conservées pendant l'exécution.
 
 Type : `String`
@@ -103,7 +103,7 @@ export.config = {
 }
 ```
 
-### rerunScriptPath
+### rerunScriptPath {#rerunscriptpath}
 Chemin pour écrire le script Bash de relance.
 
 Type : `String`
@@ -124,7 +124,7 @@ export.config = {
 }
 ```
 
-### ignoredTags
+### ignoredTags {#ignoredtags}
 (Cucumber uniquement) Ensemble de tags Cucumber à exclure. Si le scénario contient un tag, le service de relance ignorera l'analyse.
 
 Type : `Array`
@@ -145,7 +145,7 @@ export.config = {
 }
 ```
 
-### commandPrefix
+### commandPrefix {#commandprefix}
 Préfixe qui sera ajouté à la commande de relance générée.
 
 Type : `String`

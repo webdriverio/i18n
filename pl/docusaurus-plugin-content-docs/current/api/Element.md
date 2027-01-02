@@ -5,7 +5,7 @@ title: Obiekt Element
 
 Obiekt Element to obiekt reprezentujący element na zdalnym agencie użytkownika, np. [węzeł DOM](https://developer.mozilla.org/en-US/docs/Web/API/Element) podczas uruchamiania sesji w przeglądarce lub [element mobilny](https://developer.apple.com/documentation/swift/sequence/element) dla urządzeń mobilnych. Można go otrzymać za pomocą jednego z wielu poleceń zapytania o element, np. [`$`](/docs/api/element/$), [`custom$`](/docs/api/element/custom$), [`react$`](/docs/api/element/react$) lub [`shadow$`](/docs/api/element/shadow$).
 
-## Właściwości
+## Właściwości {#properties}
 
 Obiekt elementu ma następujące właściwości:
 
@@ -17,7 +17,7 @@ Obiekt elementu ma następujące właściwości:
 | `parent` | `Object` | Albo [Obiekt Przeglądarki](/docs/api/browser), gdy element został pobrany z niej (np. `const elem = browser.$('selector')`) lub [Obiekt Element](/docs/api/element), jeśli został pobrany z zakresu elementu (np. `elem.$('selector')`) |
 | `options` | `Object` | [Opcje](/docs/configuration) WebdriverIO zależne od sposobu utworzenia obiektu przeglądarki. Zobacz więcej [typów konfiguracji](/docs/setuptypes). |
 
-## Metody
+## Metody {#methods}
 Obiekt elementu udostępnia wszystkie metody z sekcji protokołu, np. protokół [WebDriver](/docs/api/webdriver), a także polecenia wymienione w sekcji elementu. Dostępne polecenia protokołu zależą od typu sesji. Jeśli uruchamiasz zautomatyzowaną sesję przeglądarki, żadne z poleceń Appium [commands](/docs/api/appium) nie będą dostępne i odwrotnie.
 
 Dodatkowo dostępne są następujące polecenia:
@@ -27,9 +27,9 @@ Dodatkowo dostępne są następujące polecenia:
 | `addCommand` | - `commandName` (Typ: `String`)<br />- `fn` (Typ: `Function`) | Pozwala na definiowanie niestandardowych poleceń, które mogą być wywoływane z obiektu przeglądarki w celach kompozycyjnych. Przeczytaj więcej w przewodniku [Własne Polecenia](/docs/customcommands). |
 | `overwriteCommand` | - `commandName` (Typ: `String`)<br />- `fn` (Typ: `Function`) | Pozwala na nadpisanie dowolnego polecenia przeglądarki niestandardową funkcjonalnością. Używaj ostrożnie, ponieważ może to dezorientować użytkowników frameworka. Przeczytaj więcej w przewodniku [Własne Polecenia](/docs/customcommands#overwriting-native-commands). |
 
-## Uwagi
+## Uwagi {#remarks}
 
-### Łańcuch Elementów
+### Łańcuch Elementów {#element-chain}
 
 Podczas pracy z elementami WebdriverIO zapewnia specjalną składnię, która upraszcza zapytania o nie i tworzy złożone, zagnieżdżone wyszukiwania elementów. Ponieważ obiekty elementów pozwalają znaleźć elementy w ich gałęzi drzewa za pomocą typowych metod zapytań, użytkownicy mogą pobierać zagnieżdżone elementy w następujący sposób:
 
@@ -84,6 +84,6 @@ console.log(divs.map((div) => div.selector)) // ❌ zwraca "Promise<string>[]"
 console.log(await divs.map((div) => div.selector)) // ✅ zwraca "string[]"
 ```
 
-### Własne Polecenia
+### Własne Polecenia {#custom-commands}
 
 Możesz ustawić niestandardowe polecenia w zakresie przeglądarki, aby uprościć często używane przepływy pracy. Sprawdź nasz przewodnik na temat [Własnych Poleceń](/docs/customcommands#adding-custom-commands), aby uzyskać więcej informacji.

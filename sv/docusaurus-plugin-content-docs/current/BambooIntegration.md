@@ -45,7 +45,7 @@ Rapporterna blir likartade för alla ramverk och du kan använda vilket som hels
 
 Vid det här laget utgår vi från att du har skrivit dina tester, att resultaten genereras i mappen ```./testresults/``` och att din Bamboo är igång.
 
-## Integrera dina tester i Bamboo
+## Integrera dina tester i Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Öppna ditt Bamboo-projekt
     > Skapa en ny plan, länka ditt repository (se till att den alltid pekar på den senaste versionen av ditt repository) och skapa dina stages
@@ -72,15 +72,15 @@ Vid det här laget utgår vi från att du har skrivit dina tester, att resultate
 
 När ovanstående *raketforskning* är klar aktiverar du planen och kör den. Ditt slutresultat kommer att se ut så här:
 
-## Lyckat test
+## Lyckat test {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Misslyckat test
+## Misslyckat test {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Misslyckat och åtgärdat
+## Misslyckat och åtgärdat {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

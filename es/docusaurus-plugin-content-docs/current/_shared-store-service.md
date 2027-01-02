@@ -7,7 +7,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 > Intercambio de datos entre el proceso principal y los trabajadores (specs).
 
-## Instalación
+## Instalación {#installation}
 
 La forma más sencilla es mantener `@wdio/shared-store-service` como una dependencia de desarrollo en tu `package.json`, mediante:
 
@@ -17,11 +17,11 @@ npm install @wdio/shared-store-service --save-dev
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí.](https://webdriver.io/docs/gettingstarted)
 
-## Uso
+## Uso {#usage}
 
 Obtén/establece un valor (un objeto plano) desde/hacia el almacenamiento mediante una clave (string). La clave puede ser cualquier cadena arbitraria excepto `*` que está reservada ya que permite obtener todo el almacenamiento.
 
-### Establecer Valores
+### Establecer Valores {#set-values}
 
 Para establecer valores en el almacenamiento, llama a:
 
@@ -29,7 +29,7 @@ Para establecer valores en el almacenamiento, llama a:
 await browser.sharedStore.set('key', 'foobar123')
 ```
 
-### Obtener Valores
+### Obtener Valores {#get-values}
 
 Para obtener valores del almacenamiento, llama a:
 
@@ -45,7 +45,7 @@ const store = await browser.sharedStore.get('*')
 console.log(value) // devuelve `{ key: "foobar" }`
 ```
 
-### Acceder al Almacenamiento en los Hooks de WDIO
+### Acceder al Almacenamiento en los Hooks de WDIO {#access-store-in-wdio-hooks}
 
 También puedes acceder directamente a los manejadores asincrónicos `setValue` y `getValue`.
 Asegúrate de llamarlos correctamente con la palabra clave `await`.
@@ -70,7 +70,7 @@ export const config = {
 La idea del servicio es manejar problemas muy específicos de configuración del entorno.
 ¡Por favor, evita compartir datos de ejecución de pruebas!
 
-### Grupos de Recursos
+### Grupos de Recursos {#resource-pools}
 
 Si los hilos de trabajo compiten por recursos que deben asignarse a cada trabajador, puedes usar la API de Grupo de Recursos:
 
@@ -97,7 +97,7 @@ export const config = {
 
 Este ejemplo asegura que ambos trabajadores nunca usen la misma `baseUrl`. Una URL única solo se asigna a un trabajador hasta que éste la libera.
 
-## Configuración
+## Configuración {#configuration}
 
 Agrega `shared-store` a la lista de servicios y el objeto `sharedStore` será accesible para ti en el [ámbito del `browser`](https://webdriver.io/docs/api/browser) en tu prueba.
 

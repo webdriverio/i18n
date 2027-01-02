@@ -6,7 +6,7 @@ description: Завантажте розширення браузера або �
 
 WebdriverIO тестує розширення браузерів і розширення редакторів, завантажуючи їх у реальну хост-програму. Браузерні (веб) розширення працюють у Chrome або Firefox. Ви завантажуєте їх через можливості (capabilities) браузера: `--load-extension` або base64 `.crx` через `goog:chromeOptions` у Chrome, або `browser.installAddOn()` для `.xpi` у Firefox. У сесії WebDriver BiDi ви також можете встановити та видалити розширення посеред сесії за допомогою `browser.installExtension()` та `browser.uninstallExtension()`. Safari не має сесії BiDi, тому ця команда не охоплює Safari. Після цього ви тестуєте контент-скрипти та сторінки спливаючих вікон за допомогою звичайних команд WebDriver. Розширення VS Code тестуються за допомогою спільнотного [`wdio-vscode-service`](/docs/wdio-vscode-service). Він завантажує VS Code (stable, insiders або конкретну версію) і відповідний Chromedriver, а потім запускає VS Code з вашим розширенням і користувацькими налаштуваннями. Об'єкти сторінок (page objects) для робочої області доступні через `browser.getWorkbench()`, а `browser.executeWorkbench()` виконує код через VS Code API. Цей самий сервіс також може запускати VS Code у браузері для тестування веб-розширень. Для плагінів Obsidian також існує спільнотний сервіс.
 
-## Швидкий старт
+## Швидкий старт {#quick-start}
 
 Спочатку встановіть testrunner і підтримку TypeScript:
 
@@ -22,7 +22,7 @@ npm install --save-dev @wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/
 }
 ```
 
-### Розширення Chrome
+### Розширення Chrome {#chrome-extension}
 
 Зберіть своє розширення в папку (тут `./dist`) і завантажте його за допомогою аргументу Chrome `--load-extension`:
 
@@ -64,7 +64,7 @@ describe('My Web Extension', () => {
 
 Натискання на іконку розширення на панелі інструментів не працює. Щоб протестувати `default_popup`, знайдіть id розширення на `chrome://extensions/` і відкрийте `chrome-extension://<id>/<popup>.html` за допомогою `browser.url()`. У [посібнику з веб-розширень](/docs/extension-testing/web-extensions#test-popup-modal-in-chrome) є готова користувацька команда `openExtensionPopup` для цього.
 
-### Розширення VS Code
+### Розширення VS Code {#vs-code-extension}
 
 ```sh
 npm install --save-dev wdio-vscode-service
@@ -115,7 +115,7 @@ describe('VS Code Extension Testing', () => {
 
 Щоб протестувати розширення як веб-розширення VS Code, встановіть `browserName: 'chrome'` і залиште `wdio:vscodeOptions`. У цьому режимі `browserVersion` може бути лише `stable` або `insiders`. Команда `npm create wdio@latest ./` з вибором "VS Code Extension Testing" згенерує це налаштування за вас.
 
-## Оберіть свій шлях
+## Оберіть свій шлях {#choose-your-path}
 
 - [Тестування веб-розширень](/docs/extension-testing/web-extensions): завантаження розширень у Chrome (папка або `.crx`) і Firefox (`.xpi` через [`installAddOn`](/docs/api/gecko#installaddon)), або встановлення та видалення розширення посеред сесії за допомогою [`installExtension`](/docs/api/browser/installExtension). Веб-розширення Safari не охоплюються.
 - [Firefox Profile Service](/docs/firefox-profile-service): створення профілю Firefox, що містить розширення.
@@ -126,14 +126,14 @@ describe('VS Code Extension Testing', () => {
 
 Тести веб-розширень виконуються у звичайній сесії Chrome або Firefox, тому все, що описано на сторінці [Веб-браузери](/docs/platforms/web), також застосовується, зокрема селектори, мокування мережі та візуальне тестування.
 
-## Усунення несправностей
+## Усунення несправностей {#troubleshooting}
 
 - Firefox відмовляється приймати локально зібране розширення через підпис: встановіть його в хуку `before` за допомогою `browser.installAddOn(extension.toString('base64'), true)` замість використання профілю. Зберіть `.xpi` за допомогою `npx web-ext build`.
 - Використання Edge, Brave або Opera замість Chrome: ті самі аргументи зазвичай працюють із відповідною можливістю опцій цього браузера, напр. `ms:edgeOptions`.
 - Бінарні файли VS Code і Chromedriver завантажуються в каталог кешу. Щоб керувати місцем їх зберігання, напр. для кешування в CI, встановіть `services: [['vscode', { cachePath: __dirname }]]`.
 - TypeScript не може знайти `getWorkbench` або `executeWorkbench`: додайте `wdio-vscode-service` до `compilerOptions.types`.
 
-## Наступні кроки
+## Наступні кроки {#next-steps}
 
 - Довідник [Конфігурація](/docs/configuration) для кожної опції `wdio.conf.ts`.
 - [Electron](/docs/desktop-testing/electron) для тестування повноцінних десктопних застосунків на основі Chromium.

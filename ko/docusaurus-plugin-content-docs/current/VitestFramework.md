@@ -6,7 +6,7 @@ description: "WDIO testrunner로 Vitest 스펙을 실행합니다: framework 'vi
 
 WebdriverIO 스펙에서 Vitest의 테스트 API, 특히 `test.extend`를 사용한 [fixture](pageobjects#page-objects-as-fixtures)와 `test.concurrent`를 사용하려면 Vitest 프레임워크(`framework: 'vitest'`)를 사용하세요. 테스트 스케줄링은 Vitest가 담당하므로 testrunner는 WDIO 워커를 시작하지 않습니다. 대부분의 프로젝트에서는 여전히 Mocha가 기본 선택입니다. [프레임워크](frameworks)를 참조하세요.
 
-## 설치
+## 설치 {#installation}
 
 ```bash npm2yarn
 npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vitest --save-dev
@@ -14,7 +14,7 @@ npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vites
 
 `vitest`는 peer dependency이므로 프로젝트와 어댑터가 하나의 사본을 공유합니다. `expect-webdriverio`는 어댑터와 함께 설치됩니다. `npm init wdio`는 새로운 웹 및 모바일 E2E 프로젝트에 Vitest를 선택지로 제공하며, `npx wdio install framework vitest`는 기존 프로젝트에 Vitest를 설정합니다.
 
-## 구성
+## 구성 {#configuration}
 
 아래 구성은 이 가이드에서 언급하는 모든 옵션을 설정합니다.
 
@@ -65,7 +65,7 @@ export const config: WebdriverIO.Config = {
 npx wdio run wdio.conf.ts
 ```
 
-## 전역 변수와 TypeScript
+## 전역 변수와 TypeScript {#globals-and-typescript}
 
 Vitest 전역 변수는 런타임에 활성화됩니다. `browser`, `driver`, `$`, `$$` 및 `expect`도 전역 변수이므로 스펙에서 import하지 않아도 됩니다. 구성의 `waitforTimeout`과 `waitforInterval`은 `expect` 대기의 기본값을 설정합니다.
 
@@ -85,7 +85,7 @@ TypeScript의 경우, 전역 변수와 `vitestOpts`에 타입이 지정되도록
 }
 ```
 
-## 전역 설정
+## 전역 설정 {#global-setup}
 
 `vitestOpts.globalSetup`은 capability마다가 아니라 `wdio run`당 한 번, Vitest 메인 프로세스에서 실행됩니다. 그곳에는 브라우저 세션이 존재하지 않으므로 `browser`는 undefined입니다. API 또는 데이터 설정에 사용하세요.
 설정 파일에서 `project.provide(key, value)`를 사용하고 스펙에서 `vitest`의 `inject(key)`를 사용하여 스펙에 값을 전달하세요:
@@ -117,7 +117,7 @@ test('logs in with the provided user', async ({ expect }) => {
 
 WDIO 구성이나 런처 서비스가 필요한 경우에는 WDIO `onPrepare` 및 `onComplete` 훅을 대안으로 사용할 수 있습니다. 이 훅들은 런처에서 한 번 실행됩니다. 각 Vitest 워커가 구성 파일을 다시 파싱하기 때문에 `onPrepare`에서 최상위 구성에 적용한 변경 사항은 스펙에 전달되지 않습니다. capability에 대한 변경 사항은 전달됩니다.
 
-## 전역 훅과 설정 파일
+## 전역 훅과 설정 파일 {#global-hooks-and-setup-files}
 
 `wdio.conf.ts`의 WDIO 훅은 Vitest 워커에서 실행됩니다: `beforeSession`, `before`, `beforeTest`, `afterTest`, `beforeCommand`, `afterCommand`, `after` 및 `afterSession`. `beforeSession`, `before`, `after` 및 `afterSession`은 스펙 파일당 한 번, `beforeTest`와 `afterTest`는 테스트당 한 번 실행됩니다. 런처 훅인 `onPrepare`와 `onComplete`는 실행당 한 번 실행됩니다.
 
@@ -139,7 +139,7 @@ beforeEach(({ task }) => {
 
 `onTestFailed`는 현재 테스트에 대해서만 핸들러를 등록하므로, 테스트가 동시에 실행될 때도 올바르게 동작합니다. 훅의 컨텍스트 인수는 일반 매개변수가 아니라 구조 분해(`({ task })`)하여 사용하세요: 스펙에서 `test.extend`를 사용하면, Vitest는 첫 번째 인수가 객체 패턴이 아닌 훅을 `FixtureParseError`로 거부합니다.
 
-## Fixture
+## Fixture {#fixtures}
 
 `test.extend`로 정의된 Vitest fixture는 각 테스트에 해당 테스트가 시그니처에 선언한 page object를 제공합니다. 파일 범위 fixture(`{ scope: 'file' }`)는 대신 스펙 파일당 한 번 실행됩니다. fixture의 첫 번째 인수는 다른 fixture를 사용하지 않더라도 반드시 구조 분해해야 합니다:
 
@@ -157,7 +157,7 @@ export const test = base.extend<{ browserName: string }>({
 
 테스트 범위 page object도 같은 방식으로 작동합니다. fixture는 `test.concurrent` 테스트 내부에서도 실행되므로, fixture의 명령은 해당 테스트의 창을 대상으로 합니다. [fixture로서의 page object](pageobjects#page-objects-as-fixtures) 섹션에 로그인과 로그아웃을 포함한 전체 예제가 있습니다.
 
-## 동시 실행 테스트
+## 동시 실행 테스트 {#concurrent-tests}
 
 `describe.concurrent`와 `test.concurrent`는 하나의 스펙 파일의 테스트를 동시에 실행하며, 각 테스트는 자체 브라우저 창에서 실행됩니다. 이를 위해서는 `vitestOpts.parallelMode`와 `'wdio:experimentalBiDiCommands': true` capability를 갖춘 WebDriver BiDi 세션(`webSocketUrl: true`)이 필요합니다. 요소 명령에서 달라지는 점은 [스펙 파일 내 병렬 테스트](ParallelTests.md)를 참조하세요.
 
@@ -189,7 +189,7 @@ capability가 없으면 다음 오류와 함께 실패합니다:
 test.concurrent with vitestOpts.parallelMode needs the 'wdio:experimentalBiDiCommands': true capability, so commands run in the window of their test
 ```
 
-## 테이블 테스트
+## 테이블 테스트 {#table-tests}
 
 `test.for`는 각 케이스를 첫 번째 인수로, 테스트 컨텍스트를 두 번째 인수로 전달하므로 그곳에서 컨텍스트 `expect`를 사용할 수 있습니다:
 
@@ -214,7 +214,7 @@ describe.each([
 
 `test.each`는 단일 테스트에 대해 `describe.each`와 같은 방식으로 작동합니다.
 
-## 재시도
+## 재시도 {#retries}
 
 `vitestOpts.retry`는 실패한 모든 테스트를 재시도합니다. 테스트는 두 번째 인수로 자체 재시도 횟수를 설정할 수 있으며, `test.fails`는 테스트가 예외를 던질 때 통과합니다:
 
@@ -234,7 +234,7 @@ test.fails('keeps the legacy banner hidden', async () => {
 
 모든 시도는 WDIO 리포터에 보고됩니다: 실패한 시도는 재시도로, 마지막 시도는 결과로 보고됩니다. `specFileRetries`는 무시되므로 대신 `vitestOpts.retry`를 사용하세요.
 
-## 샤딩과 필터링
+## 샤딩과 필터링 {#sharding-and-filtering}
 
 `wdio run --shard=1/2`는 WDIO 런처가 처리합니다. 런처는 스펙 파일을 샤드 간에 분할하며, 스펙 파일이 없는 샤드는 Vitest를 시작하지 않고 종료됩니다:
 
@@ -262,7 +262,7 @@ vitestOpts: {
 
 [구성](#configuration) 예제에 나온 것처럼, `vitestOpts`에서 `sequence.shuffle`을 `sequence.seed`와 함께 사용하면 재현 가능한 무작위 순서로 테스트를 실행할 수 있습니다.
 
-## 모킹
+## 모킹 {#mocking}
 
 Vitest의 모킹 API는 Vitest 워커에서 작동하므로, 헬퍼 모듈과 같은 Node 코드를 모킹하고 브라우저 명령을 스파이할 수 있습니다:
 
@@ -295,7 +295,7 @@ describe('mocking', () => {
 
 `vi.useFakeTimers()`는 브라우저 시계가 아닌 Node 워커의 타이머만 가짜로 만듭니다. 페이지에서 시간을 제어하려면 `browser.emulate('clock')`을 사용하세요.
 
-## Snapshot
+## Snapshot {#snapshots}
 
 전역 `expect`는 WebdriverIO assertion 라이브러리이며, snapshot matcher가 없습니다. `toMatchSnapshot`과 `toMatchInlineSnapshot`에는 테스트 컨텍스트의 `expect`를 사용하세요. 컨텍스트 `expect`에는 `toBeDisplayed`와 같은 WebdriverIO matcher가 없으므로 먼저 텍스트를 추출하세요:
 
@@ -309,7 +309,7 @@ test('matches the todo list', async ({ expect }) => {
 })
 ```
 
-## 테스트 건너뛰기
+## 테스트 건너뛰기 {#skipping-tests}
 
 런타임에 테스트를 건너뛰려면 `ctx.skip(condition, note)`를 사용하세요. 조건이 true이면 테스트가 중지됩니다:
 
@@ -325,14 +325,14 @@ test('shows the cookie banner', async (context) => {
 
 `test.skipIf`는 수집 시점에 결정하므로, `process.env`와 같이 세션이 시작되기 전에 존재하는 값에만 사용하세요. `browser`는 `beforeAll`에서 설정되기 때문에 `test.skipIf(browser...)`는 수집 시점에 `ReferenceError: browser is not defined`로 실패합니다.
 
-## 리포터
+## 리포터 {#reporters}
 
 - `reporters`의 `junit`, `allure`, `json`, `html`과 같은 WDIO 파일 리포터는 결과를 받습니다.
 - 콘솔 출력은 Vitest가 담당하므로 콘솔 리포터인 `spec`, `dot` 및 `concise`는 무시됩니다. 콘솔 출력을 변경하려면 `vitestOpts.reporters`를 설정하세요.
 - `vitestOpts.reporters`는 `'junit'` 또는 `'json'`과 같은 Vitest 자체 리포터를 받습니다. Vitest의 `html` 리포터를 사용하려면 `@vitest/ui`가 설치되어 있어야 합니다.
 - `ctx.annotate`와 테스트 태그는 Vitest 리포터에만 전달됩니다.
 
-## 프로그래밍 방식으로 실행하기
+## 프로그래밍 방식으로 실행하기 {#running-programmatically}
 
 `Launcher.run()`은 종료 코드를 반환합니다. 다른 프레임워크와 마찬가지로 `process.exitCode`를 설정하지 않으므로, 직접 코드를 `process.exit`에 전달하세요:
 
@@ -344,7 +344,7 @@ const exitCode = await wdio.run()
 process.exit(exitCode)
 ```
 
-## 제한 사항
+## 제한 사항 {#limitations}
 
 [패키지 README](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-vitest-framework/README.md)에 모든 제한 사항이 나열되어 있습니다. 가장 일반적인 제한 사항은 다음과 같습니다:
 

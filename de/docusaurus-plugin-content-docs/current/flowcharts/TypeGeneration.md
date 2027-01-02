@@ -24,7 +24,7 @@ graph TD
     BIDI --> WD
 ```
 
-## Was bearbeitet werden muss
+## Was bearbeitet werden muss {#what-to-edit}
 
 | Du möchtest ändern | Bearbeite dies | Dann ausführen |
 |--------------------|-----------|----------|

@@ -6,7 +6,7 @@ description: "Kör Vitest-specar med WDIO-testrunnern: konfigurera framework 'vi
 
 Använd Vitest-ramverket (`framework: 'vitest'`) när du vill ha Vitests test-API i dina WebdriverIO-specar, särskilt [fixtures](pageobjects#page-objects-as-fixtures) med `test.extend` och `test.concurrent`. Vitest schemalägger testerna, så testrunnern startar inga WDIO-workers. Mocha förblir standardvalet för de flesta projekt, se [Ramverk](frameworks).
 
-## Installation
+## Installation {#installation}
 
 ```bash npm2yarn
 npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vitest --save-dev
@@ -14,7 +14,7 @@ npm install @wdio/vitest-framework @wdio/local-runner @wdio/junit-reporter vites
 
 `vitest` är ett peer dependency, så ditt projekt och adaptern delar en och samma kopia. `expect-webdriverio` installeras tillsammans med adaptern. `npm init wdio` erbjuder Vitest för nya E2E-projekt för webb och mobil, och `npx wdio install framework vitest` konfigurerar det i ett befintligt projekt.
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Konfigurationen nedan sätter alla alternativ som den här guiden hänvisar till.
 
@@ -65,7 +65,7 @@ Kör det som vilket annat WDIO-projekt som helst:
 npx wdio run wdio.conf.ts
 ```
 
-## Globaler och TypeScript
+## Globaler och TypeScript {#globals-and-typescript}
 
 Vitests globaler är aktiverade vid körning. `browser`, `driver`, `$`, `$$` och `expect` är också globaler, så specar importerar dem inte. `waitforTimeout` och `waitforInterval` från konfigurationen sätter standardvärdena för `expect`s väntetider.
 
@@ -85,7 +85,7 @@ För TypeScript, lägg till `@wdio/globals/types` och `@wdio/vitest-framework` i
 }
 ```
 
-## Global setup
+## Global setup {#global-setup}
 
 `vitestOpts.globalSetup` körs en gång per `wdio run` i Vitests huvudprocess, inte en gång per capability. Ingen webbläsarsession finns där, så `browser` är undefined. Använd det för API- eller datasetup.
 Skicka värden till specarna med `project.provide(key, value)` i setup-filen och `inject(key)` från `vitest` i specen:
@@ -117,7 +117,7 @@ test('logs in with the provided user', async ({ expect }) => {
 
 WDIO-hookarna `onPrepare` och `onComplete` är alternativet när du behöver WDIO-konfigurationen eller launcher-tjänsterna. De körs en gång i launchern. Ändringar av toppnivåkonfigurationen som görs i `onPrepare` når inte specarna, eftersom varje Vitest-worker tolkar konfigurationsfilen på nytt. Ändringar av capabilities når dem däremot.
 
-## Globala hookar och setup-filer
+## Globala hookar och setup-filer {#global-hooks-and-setup-files}
 
 WDIO-hookarna i `wdio.conf.ts` körs i Vitest-workern: `beforeSession`, `before`, `beforeTest`, `afterTest`, `beforeCommand`, `afterCommand`, `after` och `afterSession`. `beforeSession`, `before`, `after` och `afterSession` körs en gång per specfil, `beforeTest` och `afterTest` en gång per test. Launcher-hookarna `onPrepare` och `onComplete` körs en gång per körning.
 
@@ -139,7 +139,7 @@ beforeEach(({ task }) => {
 
 `onTestFailed` registrerar hanteraren endast för det aktuella testet, så den förblir korrekt när tester körs samtidigt. Destrukturera hookens kontextargument (`({ task })`), inte en vanlig parameter: så snart en spec använder `test.extend` avvisar Vitest hookar vars första argument inte är ett objektmönster med `FixtureParseError`.
 
-## Fixtures
+## Fixtures {#fixtures}
 
 Vitest-fixtures, definierade med `test.extend`, ger varje test ett page object som det deklarerar i sin signatur. En filomfattande fixture (`{ scope: 'file' }`) körs i stället en gång per specfil. Det första argumentet till en fixture måste destruktureras, även när den inte använder någon annan fixture:
 
@@ -157,7 +157,7 @@ export const test = base.extend<{ browserName: string }>({
 
 Testomfattande page objects fungerar på samma sätt. Fixtures körs också inuti `test.concurrent`-tester, så deras kommandon riktar sig mot det testets fönster. Avsnittet [page objects som fixtures](pageobjects#page-objects-as-fixtures) har ett komplett exempel med inloggning och utloggning.
 
-## Samtidiga tester
+## Samtidiga tester {#concurrent-tests}
 
 `describe.concurrent` och `test.concurrent` kör tester i en specfil samtidigt, vart och ett i sitt eget webbläsarfönster. De behöver `vitestOpts.parallelMode` och en WebDriver BiDi-session (`webSocketUrl: true`) med capabilityn `'wdio:experimentalBiDiCommands': true`. Se [Parallella tester i en specfil](ParallelTests.md) för vad som ändras i elementkommandona.
 
@@ -189,7 +189,7 @@ Utan capabilityn misslyckas den med:
 test.concurrent with vitestOpts.parallelMode needs the 'wdio:experimentalBiDiCommands': true capability, so commands run in the window of their test
 ```
 
-## Tabelltester
+## Tabelltester {#table-tests}
 
 `test.for` skickar varje fall som första argument och testkontexten som andra, så du kan använda kontextens `expect` där:
 
@@ -214,7 +214,7 @@ describe.each([
 
 `test.each` fungerar på samma sätt som `describe.each` för enskilda tester.
 
-## Omförsök
+## Omförsök {#retries}
 
 `vitestOpts.retry` gör omförsök för varje misslyckat test. Ett test kan ange sitt eget antal som andra argument, och `test.fails` godkänns när testet kastar ett fel:
 
@@ -234,7 +234,7 @@ test.fails('keeps the legacy banner hidden', async () => {
 
 Varje försök rapporteras till WDIO-reportrarna: misslyckade försök som omförsök, det sista försöket som resultatet. `specFileRetries` ignoreras, använd `vitestOpts.retry` i stället.
 
-## Sharding och filtrering
+## Sharding och filtrering {#sharding-and-filtering}
 
 `wdio run --shard=1/2` hanteras av WDIO-launchern. Den delar upp specfilerna mellan shards, och en shard utan specfiler avslutas utan att starta Vitest:
 
@@ -262,7 +262,7 @@ vitestOpts: {
 
 Använd `sequence.shuffle` med `sequence.seed` i `vitestOpts` för att köra tester i en slumpmässig ordning som du kan återskapa, som visas i [konfigurationsexemplet](#configuration).
 
-## Mockning
+## Mockning {#mocking}
 
 Vitests mock-API fungerar i Vitest-workern, så det mockar din Node-kod, till exempel en hjälpmodul, och spionerar på webbläsarkommandon:
 
@@ -295,7 +295,7 @@ describe('mocking', () => {
 
 `vi.useFakeTimers()` fejkar endast timers i Node-workern, inte webbläsarens klocka. För att styra tiden på sidan, använd `browser.emulate('clock')`.
 
-## Snapshots
+## Snapshots {#snapshots}
 
 Den globala `expect` är WebdriverIO:s assertionsbibliotek, som saknar snapshot-matchers. Använd `expect` från testkontexten för `toMatchSnapshot` och `toMatchInlineSnapshot`. Kontextens `expect` har inga WebdriverIO-matchers som `toBeDisplayed`, så extrahera texten först:
 
@@ -309,7 +309,7 @@ test('matches the todo list', async ({ expect }) => {
 })
 ```
 
-## Hoppa över tester
+## Hoppa över tester {#skipping-tests}
 
 Hoppa över ett test vid körning med `ctx.skip(condition, note)`, som stoppar testet när villkoret är sant:
 
@@ -325,14 +325,14 @@ test('shows the cookie banner', async (context) => {
 
 `test.skipIf` avgör vid insamlingen, så använd det bara för värden som finns innan sessionen startar, till exempel `process.env`. En `test.skipIf(browser...)` misslyckas vid insamlingen med `ReferenceError: browser is not defined`, eftersom `browser` sätts i `beforeAll`.
 
-## Reportrar
+## Reportrar {#reporters}
 
 - WDIO:s filreportrar i `reporters`, som `junit`, `allure`, `json` och `html`, tar emot resultaten.
 - Konsolreportrarna `spec`, `dot` och `concise` ignoreras, eftersom Vitest äger konsolutdatan. Sätt `vitestOpts.reporters` för att ändra den.
 - `vitestOpts.reporters` accepterar Vitests egna reportrar, som `'junit'` eller `'json'`. Vitests `html`-reporter kräver att `@vitest/ui` är installerat.
 - `ctx.annotate` och testtaggar når endast Vitest-reportrar.
 
-## Köra programmatiskt
+## Köra programmatiskt {#running-programmatically}
 
 `Launcher.run()` resolvar till avslutningskoden. Precis som i de andra ramverken sätter den inte `process.exitCode`, så skicka koden till `process.exit` själv:
 
@@ -344,7 +344,7 @@ const exitCode = await wdio.run()
 process.exit(exitCode)
 ```
 
-## Begränsningar
+## Begränsningar {#limitations}
 
 [Paketets README](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-vitest-framework/README.md) listar alla begränsningar. De vanligaste:
 

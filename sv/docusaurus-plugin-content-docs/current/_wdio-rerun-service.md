@@ -18,7 +18,7 @@ Denna tjänst spårar misslyckade Mocha- eller Jasmine-tester och Cucumber-scena
 
 _OBS_: Cucumber Framework-användare som kör WebdriverIO-versionerna `5.x` och `6.x` bör använda version `1.6.x`. Om du använder den senaste huvudversionen av `7.x`, använd den senaste `1.7.x` versionen av denna tjänst.
 
-## Re-run vs. Retry
+## Re-run vs. Retry {#re-run-vs-retry}
 
 `retry`-logiken som är inbyggd i WebdriverIO för Cucumber och Mocha/Jasmine är användbar för att hantera instabila steg i Cucumber och Mocha/Jasmine. Att försöka igen i varje ramverk har vissa nackdelar: 
 * Cucumber: Det tar inte hänsyn till att vissa steg kanske inte kan köras igen mitt i ett test. Att köra ett steg två gånger kan störa resten av scenariot eller det kanske inte är möjligt i testkontexten. 
@@ -33,7 +33,7 @@ De huvudsakliga skillnaderna med `re-run`:
 
 Det rekommenderas att ta lite tid för att utvärdera de tillgängliga alternativen. En hybridlösning kan vara den bästa lösningen för att ge de bästa och mest användbara testresultaten.
 
-## Installation
+## Installation {#installation}
 
 Det enklaste sättet är att lägga till `wdio-rerun-service` i `devDependencies` i din `package.json`.
 
@@ -66,7 +66,7 @@ export.config = {
 
 Instruktioner om hur man installerar `WebdriverIO` finns [här.](https://webdriver.io/docs/gettingstarted.html)
 
-## Konfiguration
+## Konfiguration {#configuration}
 
 Följande alternativ kan läggas till i wdio.conf.js-filen. För att definiera alternativ för tjänsten behöver du lägga till tjänsten i listan `services` på följande sätt:
 
@@ -84,7 +84,7 @@ export.config = {
 };
 ```
 
-### rerunDataDir
+### rerunDataDir {#rerundatadir}
 Katalog där all re-run JSON-data kommer att förvaras under körning.
 
 Typ: `String`
@@ -105,7 +105,7 @@ export.config = {
 }
 ```
 
-### rerunScriptPath
+### rerunScriptPath {#rerunscriptpath}
 Sökväg för att skriva re-run Bash-skript.
 
 Typ: `String`
@@ -126,7 +126,7 @@ export.config = {
 }
 ```
 
-### ignoredTags
+### ignoredTags {#ignoredtags}
 (Endast Cucumber) Set med Cucumber-taggar att exkludera. Om ett scenario innehåller en tagg kommer re-run-tjänsten att hoppa över analysen.
 
 Typ: `Array`
@@ -147,7 +147,7 @@ export.config = {
 }
 ```
 
-### commandPrefix
+### commandPrefix {#commandprefix}
 Prefix som kommer att läggas till det re-run-kommando som genereras.
 
 Typ: `String`

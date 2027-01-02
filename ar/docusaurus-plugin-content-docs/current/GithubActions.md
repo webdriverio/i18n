@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 اطلع على [وثائق Github](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli) لمزيد من المعلومات حول إنشاء ملفات سير العمل.
 
-## Firefox على مشغّلات Windows
+## Firefox على مشغّلات Windows {#firefox-on-windows-runners}
 
 بشكل افتراضي، ينشئ Geckodriver كل ملف تعريف مؤقت لـ Firefox في `%TEMP%`، على قرص النظام `C:`. على مشغّل Windows مستضاف من GitHub، تملأ عدة جلسات Firefox تبدأ في الوقت نفسه طابور القرص `C:`. عندها تتوقف جلسات Firefox الجارية عن الاستجابة لمدة تتراوح بين 5 و20 ثانية، وتنتهي مهلة الاختبارات.
 

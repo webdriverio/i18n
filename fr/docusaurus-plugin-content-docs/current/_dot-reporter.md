@@ -9,7 +9,7 @@ custom_edit_url: https://github.com/webdriverio/webdriverio/edit/main/packages/w
 
 ![Dot Reporter](/img/dot.png "Dot Reporter")
 
-## Installation
+## Installation {#installation}
 
 La façon la plus simple est de maintenir `@wdio/dot-reporter` comme devDependency dans votre `package.json`, via:
 
@@ -19,7 +19,7 @@ npm install @wdio/dot-reporter --save-dev
 
 Les instructions sur comment installer `WebdriverIO` peuvent être trouvées [ici](/docs/gettingstarted).
 
-## Configuration
+## Configuration {#configuration}
 
 Le code suivant montre la configuration par défaut du test runner wdio. Ajoutez simplement `'dot'` comme rapporteur
 dans le tableau.

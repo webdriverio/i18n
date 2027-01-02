@@ -12,7 +12,7 @@ Der `appium-flutter-driver` funktioniert anders als herkömmliche native Treiber
 Um die Einschränkungen, unterstützten Befehle und Protokollerweiterungen vollständig zu verstehen, lesen Sie das offizielle Repository des Tools: [Appium Flutter Driver auf GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### Konfiguration der Capabilities (Android & iOS)
+### Konfiguration der Capabilities (Android & iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### Wichtige Hinweise zu Dateipfaden (appium:app)
+### Wichtige Hinweise zu Dateipfaden (appium:app) {#important-observations-on-file-paths-appium}
 
 Die Angabe des Pfads zur Binäranwendung (`.apk` für Android, `.app` oder `.ipa` für iOS) in der Eigenschaft `appium:app` erfordert je nach Betriebssystem und Zielumgebung besondere Aufmerksamkeit:
 

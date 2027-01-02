@@ -6,7 +6,7 @@ description: "WebdriverIO DevTools 서비스를 설치하고 구성하여 DOM �
 
 WebdriverIO 테스트 디버깅을 위한 WebdriverIO 서비스입니다. 라이브 대시보드와 재생 가능한 트레이스 파일을 제공하며, 각 단계의 스크린샷과 함께 브라우저에서는 DOM, 네트워크 요청, 콘솔을, 네이티브 Appium 앱에서는 요소 트리를 담고 있습니다. 또한 각 세션의 스크린캐스트를 녹화하고 대시보드에서 단일 테스트를 다시 실행할 수 있습니다.
 
-## 설치
+## 설치 {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 Node.js 22.23.4+, 24.22.1+ 또는 26.15.1+가 필요하며, WebdriverIO v9도 필요합니다.
 
-## 사용법
+## 사용법 {#usage}
 
-### 테스트 러너
+### 테스트 러너 {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### 독립 실행형
+### 독립 실행형 {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 WebDriver BiDi를 지원하는 브라우저 세션(Chrome 114+, Firefox 130+)이 필요하며, WebdriverIO가 이를 자동으로 활성화합니다. Appium 세션은 이를 필요로 하는 페이지 캡처를 건너뜁니다. Appium capability 블록에 `'wdio:enforceWebDriverClassic': true`를 설정하세요([모바일 테스트](/docs/devtools/mobile) 참조).
 
-## 서비스 옵션
+## 서비스 옵션 {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | `maskInputs`가 가리는 입력된 비밀번호에 더해, 대시보드와 트레이스가 받는 모든 것(명령 행, 콘솔, 네트워크, DOM, 소스)에서 `••••`로 대체되는 값입니다. `{ env: 'NAME' }`은 시작 시 해당 변수에서 값을 읽습니다. 4자 미만의 값은 경고와 함께 무시됩니다([시크릿 가리기 참조](/docs/devtools/dashboard#secret-redaction)) |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | trace 및 telemetry 모드용이며, live 모드에서는 경고와 함께 무시됩니다. 실행이 끝날 때 선택적 피어 `@wdio/opentelemetry`를 통해 이번 실행의 매니페스트를 OpenTelemetry로 푸시합니다. `pushTimeoutMs`는 실행이 푸시를 기다리는 시간입니다(기본값 `30000`). [OpenTelemetry](/docs/devtools/opentelemetry)를 참조하세요. |
 
-## 테스트 트리
+## 테스트 트리 {#test-tree}
 
 사이드바는 실행되는 동안 각 스펙의 스위트와 테스트(각 Cucumber 피처의 시나리오와 스텝)를 나열하며, WebdriverIO 9와 10에서 동일하게 동작합니다.
 
 - **재시도.** 재시도된 테스트는 하나의 행으로 표시됩니다. 다음 시도가 실패한 시도를 그 자리에서 대체하며, 행에는 재시도 횟수와 함께 최종 시도의 결과가 표시됩니다. `cucumberOpts.retry`로 재시도된 Cucumber 시나리오의 경우 횟수는 시나리오에 표시됩니다. 실패한 시도도 여전히 기록되므로 재시도를 인식하는 `tracePolicy` 값이 이를 확인할 수 있습니다.
 - **실패한 Cucumber 훅.** 훅은 어떤 스텝도 실패시키지 않으므로, 실패한 `BeforeAll` 또는 `AfterAll`은 해당 피처의 실패한 행으로 표시되고(`AfterAll`은 시나리오 아래에), 실패한 `Before` 또는 `After`는 해당 시나리오의 실패한 행으로 표시되며 훅의 오류를 담고 있습니다. 실패한 각 훅은 별도의 행이 되며, 같은 피처나 시나리오에서 같은 종류의 훅들 사이의 위치(통과 여부와 무관)로 제목이 붙습니다. 첫 번째가 통과했더라도 두 번째 `After` 훅은 `After #2`입니다. 재시도된 시나리오가 다시 실행되면 이전 시도의 실패한 훅은 해당 시도의 나머지 부분과 함께 트리에서 제거됩니다. Mocha와 Jasmine 훅은 프레임워크 자체의 리포팅에 맡깁니다.
 
-## 런타임 스냅샷
+## 런타임 스냅샷 {#runtime-snapshot}
 
 이 서비스는 현재 페이지의 AI가 읽을 수 있는 접근성 트리(`text`)와 짧은 참조(`e1`, `e2`, …)를 선택자에 매핑하는 `elements` 맵을 반환하는 `browser.getSnapshot()` 명령을 추가합니다:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 트레이스 모드의 오버헤드 없이 라이브 페이지를 직접 읽습니다. 로케이터는 항상 이식 가능한 CSS / XPath를 사용하므로, 텍스트 로케이터는 트레이스 플레이어의 A11y 탭에 표시되는 WebdriverIO 방식의 로케이터와 다를 수 있습니다.
 
-## 시작하기
+## 시작하기 {#getting-started}
 
 1. WebdriverIO 테스트를 실행합니다
 2. DevTools UI가 외부 브라우저 창에서 자동으로 열립니다
@@ -96,7 +96,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 6. 언제든지 중지 버튼을 클릭하여 실행 중인 테스트를 종료합니다
 7. 워크벤치 탭에서 액션, 메타데이터, 콘솔 로그, 소스 코드를 살펴봅니다
 
-## 기능
+## 기능 {#features}
 
 WebDriverIO DevTools 기능을 자세히 살펴보세요:
 
@@ -110,19 +110,19 @@ WebDriverIO DevTools 기능을 자세히 살펴보세요:
 - **[세션 스크린캐스트](/docs/devtools/wdio/screencast)** - 브라우저 세션의 자동 비디오 녹화
 - **[트레이스 모드](/docs/devtools/wdio/trace-mode)** - 이식 가능한 `trace.zip` 아티팩트를 생성하는 헤드리스 캡처 방식(UI 창 없음). `zip` 및 `ndjson-directory` 출력 형식, 세션/스펙/테스트별 세분성, 재시도를 인식하는 보존 정책, 선택적인 조밀한 `filmstrip`을 지원하며, 모두 자체 `show-trace` 플레이어에서 볼 수 있습니다. `DEVTOOLS_CAPTURE_TIMING=1`은 캡처 시간이 어디에 소요되는지 보고합니다. [캡처 비용 측정](/docs/devtools/wdio/trace-mode#measuring-capture-cost)을 참조하세요
 
-## 트레이스 플레이어
+## 트레이스 플레이어 {#trace-player}
 
 `mode: 'trace'`로 기록된 트레이스는 자체 `show-trace` 플레이어(`npx show-trace path/to/trace.zip`)에서 열립니다 — DOM 타임 트래블, A11y 탭과 로케이터 선택 요소 오버레이, Copy-for-LLM이 포함된 Transcript 탭, Errors / Console / Network / Source 탭, 탐색 가능한 타임라인(조밀한 필름스트립, Cucumber Scenario → Step 중첩)을 제공합니다.
 
 전체 안내와 기타 호환 뷰어는 **[트레이스 플레이어](/docs/devtools/trace-player)** 페이지를 참조하세요.
 
-## Allure 리포팅
+## Allure 리포팅 {#allure-reporting}
 
 구성에 `@wdio/allure-reporter`가 있으면 트레이스 모드 아티팩트(트레이스 zip과 `traceGranularity: 'test'`에서의 테스트별 스크린샷 및 비디오)가 Allure 리포트에 자동으로 첨부되며, `emitArtifactsManifest`가 자동으로 활성화됩니다.
 
 첨부 세부 사항과 리포터 스텝 숨김 옵션은 **[Allure 통합](/docs/devtools/allure)**을 참조하세요.
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 `otel`을 설정하면 실행이 끝날 때 각 테스트 시도를 스팬으로 OpenTelemetry 백엔드에 푸시합니다. `@wdio/opentelemetry`(선택적 피어)가 설치되어 있어야 하며, trace 및 telemetry 모드에서 작동합니다.
 

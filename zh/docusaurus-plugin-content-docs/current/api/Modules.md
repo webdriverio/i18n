@@ -5,26 +5,26 @@ title: 模块
 
 WebdriverIO 向 NPM 及其他注册表发布了多个模块，你可以使用它们来构建自己的自动化框架。有关 WebdriverIO 设置类型的更多文档，请参见[此处](/docs/setuptypes)。
 
-## `webdriver` 和 `devtools`
+## `webdriver` 和 `devtools` {#webdriver-and-devtools}
 
 协议包（[`webdriver`](https://www.npmjs.com/package/webdriver) 和 [`devtools`](https://www.npmjs.com/package/devtools)）暴露了一个类，该类附带以下静态函数，可用于启动会话：
 
-#### `newSession(options, modifier, userPrototype, customCommandWrapper)`
+#### `newSession(options, modifier, userPrototype, customCommandWrapper)` {#newsessionoptions-modifier-userprototype-customcommandwrapper}
 
 使用特定的 capabilities 启动一个新会话。根据会话响应，将提供来自不同协议的命令。
 
-##### 参数
+##### 参数 {#paramaters}
 
 - `options`：[WebDriver 选项](/docs/configuration#webdriver-options)
 - `modifier`：允许在返回客户端实例之前对其进行修改的函数
 - `userPrototype`：允许扩展实例原型的属性对象
 - `customCommandWrapper`：允许在函数调用外围包装功能的函数
 
-##### 返回值
+##### 返回值 {#returns}
 
 - [Browser](/docs/api/browser) 对象
 
-##### 示例
+##### 示例 {#example}
 
 ```js
 const client = await WebDriver.newSession({
@@ -32,61 +32,61 @@ const client = await WebDriver.newSession({
 })
 ```
 
-#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)`
+#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)` {#attachtosessionattachinstance-modifier-userprototype-customcommandwrapper}
 
 附加到正在运行的 WebDriver 或 DevTools 会话。
 
-##### 参数
+##### 参数 {#paramaters-1}
 
 - `attachInstance`：要附加会话的实例，或者至少是一个带有 `sessionId` 属性的对象（例如 `{ sessionId: 'xxx' }`）
 - `modifier`：允许在返回客户端实例之前对其进行修改的函数
 - `userPrototype`：允许扩展实例原型的属性对象
 - `customCommandWrapper`：允许在函数调用外围包装功能的函数
 
-##### 返回值
+##### 返回值 {#returns-1}
 
 - [Browser](/docs/api/browser) 对象
 
-##### 示例
+##### 示例 {#example-1}
 
 ```js
 const client = await WebDriver.newSession({...})
 const clonedClient = await WebDriver.attachToSession(client)
 ```
 
-#### `reloadSession(instance)`
+#### `reloadSession(instance)` {#reloadsessioninstance}
 
 根据提供的实例重新加载会话。
 
-##### 参数
+##### 参数 {#paramaters-2}
 
 - `instance`：要重新加载的包实例
 
-##### 示例
+##### 示例 {#example-2}
 
 ```js
 const client = await WebDriver.newSession({...})
 await WebDriver.reloadSession(client)
 ```
 
-## `webdriverio`
+## `webdriverio` {#webdriverio}
 
 与协议包（`webdriver` 和 `devtools`）类似，你也可以使用 WebdriverIO 包的 API 来管理会话。这些 API 可以通过 `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` 导入，并包含以下功能：
 
-#### `remote(options, modifier)`
+#### `remote(options, modifier)` {#remoteoptions-modifier}
 
 启动一个 WebdriverIO 会话。该实例包含协议包中的所有命令，同时还提供额外的高阶函数，请参阅 [API 文档](/docs/api)。
 
-##### 参数
+##### 参数 {#paramaters-3}
 
 - `options`：[WebdriverIO 选项](/docs/configuration#webdriverio)
 - `modifier`：允许在返回客户端实例之前对其进行修改的函数
 
-##### 返回值
+##### 返回值 {#returns-2}
 
 - [Browser](/docs/api/browser) 对象
 
-##### 示例
+##### 示例 {#example-3}
 
 ```js
 import { remote } from 'webdriverio'
@@ -96,19 +96,19 @@ const browser = await remote({
 })
 ```
 
-#### `attach(attachOptions)`
+#### `attach(attachOptions)` {#attachattachoptions}
 
 附加到正在运行的 WebdriverIO 会话。
 
-##### 参数
+##### 参数 {#paramaters-4}
 
 - `attachOptions`：要附加会话的实例，或者至少是一个带有 `sessionId` 属性的对象（例如 `{ sessionId: 'xxx' }`）
 
-##### 返回值
+##### 返回值 {#returns-3}
 
 - [Browser](/docs/api/browser) 对象
 
-##### 示例
+##### 示例 {#example-4}
 
 ```js
 import { remote, attach } from 'webdriverio'
@@ -117,19 +117,19 @@ const browser = await remote({...})
 const newBrowser = await attach(browser)
 ```
 
-#### `multiRemote(multiRemoteOptions)`
+#### `multiRemote(multiRemoteOptions)` {#multiremotemultiremoteoptions}
 
 初始化一个 multi-remote 实例，使你可以在单个实例中控制多个会话。具体用例请查看我们的 [multi-remote 示例](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote)。
 
-##### 参数
+##### 参数 {#paramaters-5}
 
 - `multiRemoteOptions`：一个对象，其键表示浏览器名称，值为对应的 [WebdriverIO 选项](/docs/configuration#webdriverio)。
 
-##### 返回值
+##### 返回值 {#returns-4}
 
 - [Browser](/docs/api/browser) 对象
 
-##### 示例
+##### 示例 {#example-5}
 
 ```js
 import { multiRemote } from 'webdriverio'
@@ -149,20 +149,20 @@ console.log(await matrix.getTitle())
 // 返回 ['Google', 'JSON']
 ```
 
-#### `attachMultiRemote(attachOptions, { automationProtocol })`
+#### `attachMultiRemote(attachOptions, { automationProtocol })` {#attachmultiremoteattachoptions--automationprotocol-}
 
 将一个 multi-remote 实例附加到已在运行的会话上，例如用于复用先前 `multiRemote` 调用所创建的会话。如果某个实例附加失败，该函数会以该错误 reject，且会话保持打开状态：它们归调用方所有。已成功附加的实例会关闭其 WebDriver Bidi 连接。
 
-##### 参数
+##### 参数 {#paramaters-6}
 
 - `attachOptions`：一个对象，其键表示浏览器名称，值为对应会话的 [`attach`](#attachattachoptions) 选项（至少包含 `sessionId`）
 - `automationProtocol`（可选）：multi-remote 实例的自动化协议，与 `multiRemote` 相同
 
-##### 返回值
+##### 返回值 {#returns-5}
 
 - 包含已附加实例的 [Browser](/docs/api/browser) 对象，实例顺序与 `attachOptions` 一致
 
-##### 示例
+##### 示例 {#example-6}
 
 ```js
 import { multiRemote, attachMultiRemote } from 'webdriverio'
@@ -179,11 +179,11 @@ const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
 const sameMatrix = await attachMultiRemote(attachOptions)
 ```
 
-#### `Key`
+#### `Key` {#key}
 
 一个包含特殊字符常量的对象，用于配合 [`browser.keys`](/docs/api/browser/keys) 命令使用。这些常量表示可以发送到浏览器的特殊按键，例如 `Enter`、`Tab`、`Escape`、方向键、功能键等。
 
-##### 示例
+##### 示例 {#example-7}
 
 ```js
 import { Key } from 'webdriverio'
@@ -198,7 +198,7 @@ await browser.keys([Key.Ctrl, 'a'])
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
-##### 可用按键
+##### 可用按键 {#available-keys}
 
 以下特殊按键可通过 `Key` 对象使用：
 
@@ -275,7 +275,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 :::
 
-## `@wdio/cli`
+## `@wdio/cli` {#wdiocli}
 
 除了调用 `wdio` 命令之外，你还可以将测试运行器作为模块引入，并在任意环境中运行它。为此，你需要像下面这样将 `@wdio/cli` 包作为模块引入：
 
@@ -304,16 +304,16 @@ const Launcher = require('@wdio/cli').default
 
 之后，创建一个 launcher 实例并运行测试。
 
-#### `Launcher(configPath, opts)`
+#### `Launcher(configPath, opts)` {#launcherconfigpath-opts}
 
 `Launcher` 类的构造函数需要配置文件的 URL，以及一个 `opts` 对象，其中的设置会覆盖配置文件中的设置。
 
-##### 参数
+##### 参数 {#paramaters-7}
 
 - `configPath`：要运行的 `wdio.conf.js` 的路径
 - `opts`：用于覆盖配置文件中值的参数（[`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)）
 
-##### 示例
+##### 示例 {#example-8}
 
 ```js
 const wdio = new Launcher(
@@ -331,7 +331,7 @@ wdio.run().then((exitCode) => {
 
 `run` 命令返回一个 [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)。无论测试运行成功还是失败，它都会被 resolve；如果 launcher 无法启动运行测试，它会被 reject。
 
-## `@wdio/browser-runner`
+## `@wdio/browser-runner` {#wdiobrowser-runner}
 
 使用 WebdriverIO 的 [browser runner](/docs/runner#browser-runner) 运行单元测试或组件测试时，你可以为测试导入模拟工具，例如：
 
@@ -341,24 +341,24 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 以下命名导出可供使用：
 
-#### `fn`
+#### `fn` {#fn}
 
 模拟函数，更多信息请参阅官方 [Vitest 文档](https://vitest.dev/api/mock.html#mock-functions)。
 
-#### `spyOn`
+#### `spyOn` {#spyon}
 
 间谍（spy）函数，更多信息请参阅官方 [Vitest 文档](https://vitest.dev/api/mock.html#mock-functions)。
 
-#### `mock`
+#### `mock` {#mock}
 
 用于模拟文件或依赖模块的方法。
 
-##### 参数
+##### 参数 {#paramaters-8}
 
 - `moduleName`：要模拟的文件的相对路径或模块名称。
 - `factory`：返回模拟值的函数（可选）
 
-##### 示例
+##### 示例 {#example-9}
 
 ```js
 mock('../src/constants.ts', () => ({
@@ -374,15 +374,15 @@ mock('lodash', (origModuleFactory) => {
 })
 ```
 
-#### `unmock`
+#### `unmock` {#unmock}
 
 取消对在手动模拟（`__mocks__`）目录中定义的依赖的模拟。
 
-##### 参数
+##### 参数 {#paramaters-9}
 
 - `moduleName`：要取消模拟的模块名称。
 
-##### 示例
+##### 示例 {#example-10}
 
 ```js
 unmock('lodash')

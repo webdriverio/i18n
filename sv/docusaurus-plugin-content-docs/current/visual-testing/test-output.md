@@ -10,7 +10,7 @@ description: "Förstå utdata och bilder som produceras av save- och check-metod
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Detta kan ställas in i [Service Options](./service-options#enablelayouttesting) samt på [Method](./method-options)-nivå.
 
@@ -35,7 +35,7 @@ export const config = {
 
 Bildutdata för [Service Options](./service-options#enablelayouttesting) är densamma som för [Method](./method-options), se nedan.
 
-### Bildutdata
+### Bildutdata {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Konsolutdata
+### Konsolutdata {#console-output}
 
 Metoderna `save(Screen/Element/FullPageScreen)` ger följande information efter att metoden har körts:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Bildutdata
+### Bildutdata {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Konsolutdata
+### Konsolutdata {#console-output-1}
 
 Som standard ger metoderna `check(Screen/Element/FullPageScreen)` endast en avvikelseprocent som `1.23`, men när pluginet har alternativet `returnAllCompareData: true` ges följande information efter att metoden har körts:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Bildutdata
+### Bildutdata {#image-output-2}
 
 :::info
 Bilderna nedan visar endast skillnader som resultat av att check-kommandona körts. Endast diffen i en webbläsare visas, men utdata för Android och iOS är densamma.
@@ -299,7 +299,7 @@ Knappens text har ändrats från `Get Started` till `Getting Started!` och uppt�
 
 </Tabs>
 
-## Block-outs
+## Block-outs {#block-outs}
 
 Här hittar du ett exempel på utdata för block-outs i Android NativeWebScreenshot och iOS, där status- och adressfältet samt verktygsfältet är maskerade.
 

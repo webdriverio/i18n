@@ -17,7 +17,7 @@ npx wdio session -s debug-0-0 resume
 
 `--debug=agent` を指定しない場合でも、`browser.debug()` はテスト内で [REPL](/docs/repl) を開きます。`--debug=agent` は、コーディングエージェントを含む別のプロセスが `wdio session` を使って一時停止中のワーカーを操作できるようにするための方法です。
 
-## REPL をアタッチする
+## REPL をアタッチする {#attach-a-repl}
 
 `wdio repl --session <name>` は既に開いているセッションにアタッチし、終了時にもセッションを実行したままにします：
 
@@ -28,11 +28,11 @@ npx wdio repl --session default
 
 REPL の各行は `wdio session exec` として実行されます。`.exit` を実行すると `Detached from "default" (still running)` と出力されます。
 
-## Doctor
+## Doctor {#doctor}
 
 `npx wdio session doctor` は、セッションを開く前に Node.js、ブラウザ、Appium、SDK、およびクラウドの認証情報をチェックします。`doctor <target>` は、そのターゲットに必要な項目のみをチェックします。いずれかのチェックが失敗した場合、プロセスは終了コード 1 で終了します。起動中のセッションはそのまま残されます。プロセスが存在しなくなったセッションは削除されます。
 
-## トラブルシューティング
+## トラブルシューティング {#troubleshooting}
 
 | メッセージ | 対処方法 |
 | --- | --- |
@@ -40,7 +40,7 @@ REPL の各行は `wdio session exec` として実行されます。`.exit` を�
 | `debug-0-0` セッションが存在しない | 実行がまだ一時停止していないか、別のワーカー ID が使用されています。`wdio session list` で名前を確認できます。 |
 | 一時停止が発生しない | コマンドは `wdio run --debug=agent` である必要があります。成功したテストは、`browser.debug()` を呼び出さない限り一時停止しません。 |
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [デバッグ](/docs/debugging) — `browser.debug()`、ブレークポイント、不安定なテスト
 - [REPL](/docs/repl) — インタラクティブシェル

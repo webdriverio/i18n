@@ -23,7 +23,7 @@ Przeglądarka, która nie implementuje danego polecenia, odrzuca wywołanie z w�
 
 `emulate` zwraca funkcję, która czyści dany zakres. [`browser.restore()`](/docs/api/browser/restore) czyści wszystkie aktywne zakresy lub te, które wymienisz.
 
-## Geolokalizacja
+## Geolokalizacja {#geolocation}
 
 Zmień geolokalizację przeglądarki na konkretny obszar, np.:
 
@@ -48,7 +48,7 @@ Aby strona nie mogła odczytać pozycji:
 await browser.emulate('geolocation', { error: 'positionUnavailable' })
 ```
 
-## Schemat kolorów i inne funkcje mediów
+## Schemat kolorów i inne funkcje mediów {#color-scheme-and-other-media-features}
 
 Zmień funkcję mediów `prefers-color-scheme`:
 
@@ -75,7 +75,7 @@ await browser.emulate('media', { prefersReducedMotion: 'reduce', hover: 'none' }
 
 `forcedColors` to inne polecenie. Ustawia motyw wymuszonych kolorów (`'light'` lub `'dark'`), a nie funkcję mediów `forced-colors`. Ta funkcja mediów pozostaje w `media` jako `forcedColors: 'none' | 'active'`.
 
-## User Agent
+## User Agent {#user-agent}
 
 Zmień user agenta przeglądarki za pomocą:
 
@@ -85,7 +85,7 @@ await browser.emulate('userAgent', 'Chrome/1.2.3.4 Safari/537.36')
 
 Jest to nadpisanie user agenta przez przeglądarkę. Nie jest to podmieniona właściwość `navigator.userAgent`. Producenci przeglądarek stopniowo wycofują User Agent.
 
-## Stan online
+## Stan online {#online-state}
 
 Przełącz kontekst przeglądania w tryb offline:
 
@@ -95,7 +95,7 @@ await browser.emulate('onLine', false)
 
 `false` wysyła `emulation.setNetworkConditions` z `{ type: 'offline' }`. Fetch, WebSocket i WebTransport kończą się niepowodzeniem, a [`navigator.onLine`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine) odpowiednio się zmienia. `true`, a także przywrócenie zakresu, czyści ten warunek. Przepustowość i opóźnienie pozostają w gestii [`throttleNetwork`](/docs/api/browser/throttleNetwork). Warunki sieciowe BiDi obsługują tylko tryb offline.
 
-## Ustawienia regionalne, strefa czasowa i dotyk
+## Ustawienia regionalne, strefa czasowa i dotyk {#locale-timezone-and-touch}
 
 ```ts
 await browser.emulate('locale', 'fr-FR')
@@ -105,7 +105,7 @@ await browser.emulate('touch', 1)
 
 `locale` to tag BCP 47. `timezone` to nazwa IANA lub przesunięcie, takie jak `+02:00`. `touch` to `maxTouchPoints` i musi być liczbą całkowitą `>= 1`. Przywrócenie `touch` czyści nadpisanie. Nie można ustawić wartości `0`.
 
-## Ekran, orientacja i układ
+## Ekran, orientacja i układ {#screen-orientation-and-layout}
 
 ```ts
 await browser.emulate('screen', { width: 390, height: 844 })
@@ -120,7 +120,7 @@ await browser.emulate('scripting', false)
 
 `viewportMeta` akceptuje tylko `true`. Wartość w specyfikacji to `true | null`, więc nie ma `false`. Przywrócenie ją czyści. `textLayout` akceptuje tylko `'mobile'`. `scripting` można jedynie wyłączyć. Specyfikacja nie pozwala wymusić włączenia skryptów. `scrollbar` to `'classic'` lub `'overlay'`.
 
-## Zegar
+## Zegar {#clock}
 
 Możesz modyfikować zegar systemowy przeglądarki za pomocą polecenia [`emulate`](/docs/emulation). Nadpisuje ono natywne funkcje globalne związane z czasem, umożliwiając ich synchroniczne kontrolowanie za pomocą `clock.tick()` lub zwróconego obiektu zegara. Obejmuje to kontrolowanie:
 
@@ -132,7 +132,7 @@ Możesz modyfikować zegar systemowy przeglądarki za pomocą polecenia [`emulat
 
 Zegar startuje od epoki uniksowej (znacznik czasu 0). Oznacza to, że gdy utworzysz nowy obiekt Date w swojej aplikacji, będzie on wskazywał 1 stycznia 1970 roku, jeśli nie przekażesz żadnych innych opcji do polecenia `emulate`.
 
-##### Przykład
+##### Przykład {#example}
 
 Wywołanie `browser.emulate('clock', { ... })` natychmiast nadpisze funkcje globalne dla bieżącej strony, a także wszystkich kolejnych stron, np.:
 
@@ -194,7 +194,7 @@ interface FakeTimerInstallOpts {
 }
 ```
 
-## Urządzenie
+## Urządzenie {#device}
 
 Polecenie `emulate` obsługuje również emulację określonego urządzenia mobilnego lub stacjonarnego. W żadnym wypadku nie należy tego używać do testów mobilnych, ponieważ silniki przeglądarek desktopowych różnią się od mobilnych. Należy z tego korzystać tylko wtedy, gdy Twoja aplikacja oferuje określone zachowanie dla mniejszych rozmiarów viewportu.
 

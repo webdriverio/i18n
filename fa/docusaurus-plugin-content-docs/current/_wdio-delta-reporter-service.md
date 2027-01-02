@@ -16,7 +16,7 @@ custom_edit_url: https://github.com/delta-reporter/delta-reporter-wdio/edit/mast
 ![Screenshot of Delta reporter](https://raw.githubusercontent.com/delta-reporter/delta-reporter-wdio/master/src/docs/delta-reporter.png)
 
 
-## نصب
+## نصب {#installation}
 
 
 آسان‌ترین راه این است که `@delta-reporter/wdio-delta-reporter-service` را به عنوان یک devDependency در `package.json` خود نگه دارید.
@@ -35,7 +35,7 @@ custom_edit_url: https://github.com/delta-reporter/delta-reporter-wdio/edit/mast
 npm i @delta-reporter/wdio-delta-reporter-service
 ```
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 
 افزونه WebdriverIO دلتا ریپورتر ترکیبی از یک [سرویس WebdriverIO](https://github.com/webdriverio/webdriverio/tree/master/packages/webdriverio) و [گزارش‌دهنده](https://github.com/webdriverio/webdriverio/tree/master/packages/wdio-reporter) است، بنابراین باید به عنوان یک گزارش‌دهنده و یک سرویس در فایل پیکربندی اعلام شود.
@@ -64,7 +64,7 @@ exports.config = {
 ```
 
 
-## افزودن تصاویر و ویدیوها
+## افزودن تصاویر و ویدیوها {#add-screenshots-and-videos}
 
 تصاویر را می‌توان با استفاده از دستور `sendFileToTest` در رویداد afterTest در فایل پیکربندی wdio به گزارش پیوست کرد. پارامترها عبارتند از `type`، `file` و `description`:
 - `type`: می‌تواند `img` یا `video` باشد
@@ -153,7 +153,7 @@ exports.config = {
 }
 ```
 
-## استفاده
+## استفاده {#usage}
 
 برای هر اجرای تست، افزونه دلتا به DELTA_LAUNCH_ID گوش می‌دهد. دو حالت اصلی وجود دارد:
 
@@ -191,7 +191,7 @@ exports.config = {
   }
 ```
 
-## ارسال داده‌های اضافی به دلتا ریپورتر
+## ارسال داده‌های اضافی به دلتا ریپورتر {#sending-extra-data-to-delta-reporter}
 
 امکان ارسال داده‌های سفارشی برای نمایش در دلتا ریپورتر با استفاده از ویژگی SmartLinks وجود دارد.
 

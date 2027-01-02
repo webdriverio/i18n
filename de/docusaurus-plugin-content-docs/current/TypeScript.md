@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 WebdriverIO erkennt automatisch, ob diese Abhängigkeiten installiert sind, und kompiliert Ihre Konfiguration und Tests für Sie. Stellen Sie sicher, dass sich eine `tsconfig.json` im selben Verzeichnis wie Ihre WDIO-Konfiguration befindet.
 
-#### Benutzerdefinierte TSConfig
+#### Benutzerdefinierte TSConfig {#custom-tsconfig}
 
 Wenn Sie einen anderen Pfad für die `tsconfig.json` festlegen müssen, setzen Sie bitte die Umgebungsvariable TSCONFIG_PATH auf Ihren gewünschten Pfad oder verwenden Sie die [tsConfigPath-Einstellung](/docs/configurationfile) der wdio-Konfiguration.
 
 Alternativ können Sie die [Umgebungsvariable](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path) für `tsx` verwenden.
 
-#### Benutzerdefinierte Export-Bedingungen
+#### Benutzerdefinierte Export-Bedingungen {#custom-export-conditions}
 
 Wenn ein Paket eine benutzerdefinierte Bedingung in den `exports` oder `imports` seiner `package.json` verwendet, zum Beispiel ein Monorepo, das eine `development`-Bedingung nutzt, um TypeScript-Quellcode anstelle von gebautem JavaScript zu laden, müssen Sie diese Bedingung in Node.js aktivieren, wenn Sie WebdriverIO starten. Es reicht nicht aus, `compilerOptions.customConditions` in Ihrer `tsconfig.json` zu setzen: Dies konfiguriert nur die Typauflösung von TypeScript, und [`tsx` berücksichtigt es nicht](https://github.com/privatenumber/tsx/issues/574) zur Laufzeit.
 
@@ -47,11 +47,11 @@ Beachten Sie, dass `runnerEnv` nur Worker-Prozesse betrifft. Es hat keine Auswir
 
 In der Node.js-Dokumentation zum [Auflösen von Benutzerbedingungen](https://nodejs.org/api/packages.html#resolving-user-conditions) erfahren Sie, wie Bedingungen Paket-Exports auswählen.
 
-#### Typprüfung
+#### Typprüfung {#type-checking}
 
 Beachten Sie, dass `tsx` keine Typprüfung unterstützt – wenn Sie Ihre Typen prüfen möchten, müssen Sie dies in einem separaten Schritt mit `tsc` tun.
 
-## Framework-Einrichtung
+## Framework-Einrichtung {#framework-setup}
 
 Ihre `tsconfig.json` benötigt Folgendes:
 
@@ -66,7 +66,7 @@ Ihre `tsconfig.json` benötigt Folgendes:
 Bitte vermeiden Sie es, `webdriverio` oder `@wdio/sync` explizit zu importieren.
 Die Typen `WebdriverIO` und `WebDriver` sind von überall aus zugänglich, sobald sie zu `types` in der `tsconfig.json` hinzugefügt wurden. Wenn Sie zusätzliche WebdriverIO-Services, Plugins oder das Automatisierungspaket `devtools` verwenden, fügen Sie diese bitte ebenfalls zur `types`-Liste hinzu, da viele zusätzliche Typisierungen bereitstellen.
 
-## Framework-Typen
+## Framework-Typen {#framework-types}
 
 Abhängig vom verwendeten Framework müssen Sie die Typen für dieses Framework zur `types`-Eigenschaft Ihrer `tsconfig.json` hinzufügen sowie dessen Typdefinitionen installieren. Dies ist besonders wichtig, wenn Sie Typunterstützung für die integrierte Assertion-Bibliothek [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio) haben möchten.
 
@@ -129,7 +129,7 @@ Wenn Sie sich beispielsweise für das Mocha-Framework entscheiden, müssen Sie `
 </TabItem>
 </Tabs>
 
-## Services
+## Services {#services}
 
 Wenn Sie Services verwenden, die Befehle zum Browser-Scope hinzufügen, müssen Sie diese ebenfalls in Ihre `tsconfig.json` aufnehmen. Wenn Sie beispielsweise den `@wdio/lighthouse-service` verwenden, stellen Sie sicher, dass Sie ihn ebenfalls zu den `types` hinzufügen, z. B.:
 
@@ -148,7 +148,7 @@ Wenn Sie Services verwenden, die Befehle zum Browser-Scope hinzufügen, müssen 
 
 Das Hinzufügen von Services und Reportern zu Ihrer TypeScript-Konfiguration stärkt auch die Typsicherheit Ihrer WebdriverIO-Konfigurationsdatei.
 
-## Typdefinitionen
+## Typdefinitionen {#type-definitions}
 
 Beim Ausführen von WebdriverIO-Befehlen sind normalerweise alle Eigenschaften typisiert, sodass Sie sich nicht um den Import zusätzlicher Typen kümmern müssen. Es gibt jedoch Fälle, in denen Sie Variablen im Voraus definieren möchten. Um sicherzustellen, dass diese typsicher sind, können Sie alle im Paket [`@wdio/types`](https://www.npmjs.com/package/@wdio/types) definierten Typen verwenden. Wenn Sie beispielsweise die Remote-Option für `webdriverio` definieren möchten, können Sie Folgendes tun:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## Tipps und Hinweise
+## Tipps und Hinweise {#tips-and-hints}
 
-### Kompilieren & Linten
+### Kompilieren & Linten {#compile--lint}
 
 Um ganz sicher zu gehen, können Sie die Best Practices befolgen: Kompilieren Sie Ihren Code mit dem TypeScript-Compiler (führen Sie `tsc` oder `npx tsc` aus) und lassen Sie [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) in einem [Pre-Commit-Hook](https://github.com/typicode/husky) laufen.

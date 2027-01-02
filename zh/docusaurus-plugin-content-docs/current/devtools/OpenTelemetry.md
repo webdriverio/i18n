@@ -8,7 +8,7 @@ description: "使用 @wdio/opentelemetry 将 DevTools 测试结果以 span 形�
 
 该包导出标准的 OTLP/HTTP，因此适用于任何 OTLP 后端。示例技术栈使用 Grafana 和 Tempo。
 
-## 安装
+## 安装 {#install}
 
 ```sh
 npm i -D @wdio/opentelemetry
@@ -16,7 +16,7 @@ npm i -D @wdio/opentelemetry
 
 `@wdio/opentelemetry` 是 `@wdio/devtools-service` 的可选 peer 依赖，版本范围为 `>=1.0.0 <2`。`otel` 选项需要 `@wdio/devtools-service` 11.5.0 或更高版本。如果未安装 `@wdio/opentelemetry`，设置 `otel` 时会输出日志 `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`，运行会继续进行。
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 设置 `otel` 服务选项。它适用于 `mode: 'trace'` 和 `mode: 'telemetry'`。
 
@@ -48,11 +48,11 @@ export const config = {
 - 推送失败或超时只会记录一条警告，不会改变运行的退出码。
 - 在 `mode: 'live'` 下，该选项会被忽略，并发出警告 `otel is ignored in live mode; use trace or telemetry`。
 
-### Telemetry 模式
+### Telemetry 模式 {#telemetry-mode}
 
 `mode: 'telemetry'` 只写入 artifacts manifest，不生成 zip。每次尝试会得到一个根 span，没有操作 span，也没有 `devtools.failed_action`。当你只需要测试结果时使用此模式。在该模式下 `traceZips` 不起作用，服务会发出警告 `telemetry mode writes no zips, so otel.traceZips has no effect`。
 
-## 配置 collector
+## 配置 collector {#configure-the-collector}
 
 collector 通过标准的 OpenTelemetry 变量进行配置，从 `process.env` 中读取：
 
@@ -74,7 +74,7 @@ npx wdio run wdio.conf.ts
 
 如果启动运行的进程带有 `TRACEPARENT` 变量（CI 作业可以设置该变量），则每次尝试都会作为 CI span 的子 span 加入该 trace，从而使整个作业成为一个 trace。无效的 `TRACEPARENT` 会被记录并忽略。
 
-## Nightwatch 和 Selenium
+## Nightwatch 和 Selenium {#nightwatch-and-selenium}
 
 两者都没有 `otel` 选项。需要在运行期间记录 manifest，然后使用 CLI 推送。
 
@@ -103,7 +103,7 @@ npx --package=@wdio/opentelemetry wdio-otel push test-results/devtools-artifacts
 
 任何无法读取或无效的 manifest 都会在导出之前中止整个推送，并且 CLI 会以非零状态退出。
 
-## 回放链接
+## 回放链接 {#replay-links}
 
 将 `test-results/` 上传到存储桶，并保持其目录结构不变。zip 的 `devtools.artifact.url` 由基础 URL 加上该 zip 相对于 manifest 所在目录的路径组成。基础 URL 上的查询参数（例如容器级别的 SAS token）会保留在每个链接上。只有最终尝试会获得 `devtools.artifact.url`。
 
@@ -113,7 +113,7 @@ npx --package=@wdio/opentelemetry wdio-otel push test-results/devtools-artifacts
 基础 URL 的查询参数会导出到每个 `devtools.artifact.url` 属性中。请使用容器范围的 token，切勿使用针对单个对象的预签名 URL，因为它无法作为基础 URL。推送本身不会进行任何脱敏：span 文本仅在 `maskInputs` 和 `secrets` 已在 manifest 和 zip 中覆盖的地方才会被脱敏。以下内容会被导出：失败测试和失败操作的消息、每个操作的标题和选择器（使用 `traceZips` / `--trace-zips` 时）、失败请求的路径，以及控制台文本（使用 `--console-messages` 时）。任何能够访问存储桶的人都可以无需凭据下载其中的 zip。zip 中包含运行期间输入和显示的内容，而 `maskInputs` 和 `secrets` 只会脱敏其覆盖的内容（[密钥脱敏](/docs/devtools/dashboard#secret-redaction)）。
 :::
 
-## 在本地试用
+## 在本地试用 {#try-it-locally}
 
 devtools 仓库中的 [o11y 示例](https://github.com/webdriverio/devtools/tree/main/examples/o11y)可以运行整套技术栈。在其目录下执行：
 
@@ -129,7 +129,7 @@ docker compose up -d
 
 打开 "WebdriverIO DevTools - Test Results" 仪表板。其面板包括 Results by status、Test executions、Failures、Flaky（仅限进程内重试）、Executions by status、p95 test duration、Top failing actions、Failing test traces (Tempo) 和 Test results。Replay 列会在 `player_base` 变量指定的地址打开 zip，默认为 `https://trace.webdriver.io`。尽管 Flaky 面板的标题和描述称仅统计进程内重试，它实际上会统计所有在重试后通过的测试，包括 `specFileRetries` 重新运行的测试。请将仪表板的时间范围设置为测试运行的时间；默认为最近 6 小时。
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 - `otel is set but @wdio/opentelemetry is not installed: npm i -D @wdio/opentelemetry`：安装该包。参见[安装](#install)。
 - `OpenTelemetry push timed out after <ms> ms; it may be partial or incomplete`：增大 `pushTimeoutMs`，或检查 collector。重新执行推送会再次发送全部数据。
@@ -137,7 +137,7 @@ docker compose up -d
 - `wdio-otel: export failed: ...`：CLI 无法导出 span，即 collector 未接受某个批次。修复 collector 后重新执行推送。
 - `Could not open the trace URL: Only https URLs can be opened`：zip 位于 `http` 存储桶上。请使用 `https` 存储桶，或将 zip 下载到本地。
 
-## 参考
+## 参考 {#reference}
 
 属性表位于[包的 README](https://github.com/webdriverio/devtools/tree/main/packages/otel#stable-attributes) 中。查询运行时，以下键最为有用：
 

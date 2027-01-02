@@ -6,7 +6,7 @@ description: "Dowiedz się, dlaczego test WebdriverIO kończy się niepowodzenie
 
 Nieudany test WebdriverIO mówi Ci, które polecenie lub asercja zawiodły, ale nie pokazuje, jak wyglądała strona, które żądanie się nie powiodło ani co w tym momencie wypisała konsola przeglądarki. [WebdriverIO DevTools](/docs/devtools) rejestruje to wszystko dla każdego polecenia. Użyj **trybu na żywo** (live mode), aby obserwować nieudany test, sprawdzać każdy krok i uruchamiać go ponownie na swoim komputerze, oraz **trybu śledzenia** (trace mode), aby zachować w CI plik do odtworzenia dla każdego niepowodzenia. Działa z Mocha, Jasmine i Cucumber, w przeglądarkach desktopowych i mobilnych oraz w aplikacjach Appium. Aplikacja natywna nie ma strony ani konsoli przeglądarki, więc w takim przypadku DevTools rejestruje zamiast tego zrzut ekranu i drzewo elementów dla każdego kroku; zobacz [Testowanie mobilne](/docs/devtools/mobile).
 
-## Konfiguracja DevTools
+## Konfiguracja DevTools {#set-up-devtools}
 
 Zainstaluj usługę:
 
@@ -25,7 +25,7 @@ export const config: WebdriverIO.Config = {
 
 Usługa wymaga Node.js 22.23.4+, 24.22.1+ lub 26.15.1+ oraz sesji przeglądarki z WebDriver BiDi (Chrome 114+, Firefox 130+), którą WebdriverIO włącza automatycznie. Wszystkie opcje znajdziesz na stronie [WebdriverIO DevTools](/docs/devtools/wdio).
 
-## Debugowanie nieudanego testu na Twoim komputerze
+## Debugowanie nieudanego testu na Twoim komputerze {#debug-a-failing-test-on-your-machine}
 
 Uruchom specyfikację, która kończy się niepowodzeniem:
 
@@ -50,7 +50,7 @@ Panel DevTools otwiera się w nowym oknie przeglądarki i zapełnia się w trakc
 
 Aby zamiast tego zatrzymać się w określonym miejscu testu i wypróbowywać polecenia ręcznie, użyj [`browser.debug()`](/docs/debugging#the-debug-command).
 
-## Debugowanie testu, który przechodzi lokalnie, ale nie w CI
+## Debugowanie testu, który przechodzi lokalnie, ale nie w CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 W CI nie ma ekranu, na którym można by otworzyć panel, więc zamiast tego nagraj ślad (trace). Przełącz się na tryb śledzenia tylko w CI i zachowuj wyłącznie testy, które się nie powiodły:
 
@@ -99,7 +99,7 @@ npx show-trace test-results/
 
 Ślady domyślnie maskują pola haseł oraz nagłówki `Authorization`, `Cookie` i `Set-Cookie`. Zanim udostępnisz ślad, dodaj opcję [`secrets`](/docs/devtools/dashboard#secret-redaction) dla innych wartości, takich jak tokeny API.
 
-## Debugowanie niestabilnego testu
+## Debugowanie niestabilnego testu {#debug-a-flaky-test}
 
 Niestabilny (flaky) test kończy się niepowodzeniem w jednym przebiegu, a w następnym przechodzi. Porównaj oba przebiegi, zamiast czytać dwa logi obok siebie.
 
@@ -124,17 +124,17 @@ export const config: WebdriverIO.Config = {
 
 Każda próba zapisuje własny folder, na przykład `test-results/login_e2e-logs-in-chrome/trace.zip` dla pierwszej próby i `test-results/login_e2e-logs-in-chrome-retry1/trace.zip` dla ponowienia, dzięki czemu możesz otworzyć nieudaną próbę obok tej, która się powiodła. Ponowienia ustawione za pomocą `specFileRetries` działają w nowym workerze i nie są śledzone jako ponowienia; używaj mechanizmu ponowień samego frameworka (`mochaOpts.retries` lub `cucumberOpts.retry`). Pozostałe polityki są opisane w sekcji [Retention](/docs/devtools/wdio/trace-mode#retention--tracepolicy).
 
-## Przekazanie niepowodzenia agentowi programistycznemu
+## Przekazanie niepowodzenia agentowi programistycznemu {#hand-a-failure-to-a-coding-agent}
 
 Każdy ślad zawiera plik `transcript.md` — podsumowanie w formacie Markdown poleceń testu wraz z ich selektorami, wartościami i błędami. Wskaż swojemu agentowi folder nieudanego testu i poproś, aby najpierw przeczytał `transcript.md`, albo kliknij **Copy** w zakładce **Transcript** odtwarzacza, aby wkleić transkrypt i błędy do czatu. Ustaw `traceFormat: 'ndjson-directory'`, aby zapisać ślad jako zwykłe pliki, które agent może odczytać bez rozpakowywania. Resztę tej konfiguracji opisuje strona [AI Agents](/docs/ai-agents).
 
-## Rozwiązywanie problemów
+## Rozwiązywanie problemów {#troubleshooting}
 
 **`test-results/` jest pusty po przebiegu zakończonym niepowodzeniem.** Sprawdź, czy zadanie działa z ustawioną zmienną `CI`, tak aby powyższa konfiguracja wybrała tryb śledzenia, i poszukaj w wyjściu linii `DevTools trace saved to`. Przy `tracePolicy: 'retain-on-failure'` test, który się nie powiódł, a następnie przeszedł przy ponowieniu, liczy się jako zaliczony i nie jest zachowywany; użyj `'retain-on-failure-and-retries'`, aby go zachować.
 
 **Zakładka Network jest pusta dla aplikacji natywnej.** Aplikacja natywna nie ma strony, z której można by odczytać żądania, a Appium nie udostępnia WebDriver BiDi. Przechwyć ruch aplikacji za pomocą wtyczki appium-interceptor, która działa na Androidzie z Appium 3, zgodnie z opisem w sekcji [Native app network](/docs/devtools/mobile#native-app-network). W przypadku sesji Appium ustaw także `'wdio:enforceWebDriverClassic': true` w bloku capabilities.
 
-## Kolejne kroki
+## Kolejne kroki {#next-steps}
 
 - [Trace Mode](/docs/devtools/wdio/trace-mode): wszystkie opcje śledzenia, w tym szczegółowość, przechowywanie, zrzuty ekranu i wideo.
 - [Trace Player](/docs/devtools/trace-player): zakładki odtwarzacza, skróty klawiszowe i linki do udostępniania.

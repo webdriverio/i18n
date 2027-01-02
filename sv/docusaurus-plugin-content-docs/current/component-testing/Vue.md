@@ -6,7 +6,7 @@ description: "Konfigurera WebdriverIO:s webbläsarkörare för Vue.js, skriv kom
 
 [Vue.js](https://vuejs.org/) är ett lättillgängligt, prestandastarkt och mångsidigt ramverk för att bygga användargränssnitt för webben. Du kan testa Vue.js-komponenter direkt i en riktig webbläsare med WebdriverIO och dess [webbläsarkörare](/docs/runner#browser-runner).
 
-## Konfiguration
+## Konfiguration {#setup}
 
 För att konfigurera WebdriverIO i ditt Vue.js-projekt, följ [instruktionerna](/docs/component-testing#set-up) i vår dokumentation om komponenttestning. Se till att välja `vue` som förinställning i dina körarinställningar, t.ex.:
 
@@ -39,7 +39,7 @@ Du kan sedan starta testerna genom att köra:
 npx wdio run ./wdio.conf.js
 ```
 
-## Skriva tester
+## Skriva tester {#writing-tests}
 
 Anta att du har följande Vue.js-komponent:
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Du hittar ett fullständigt exempel på en WebdriverIO-komponenttestsvit för Vue.js i vårt [exempelrepository](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite).
 
-## Testa asynkrona komponenter i Vue3
+## Testa asynkrona komponenter i Vue3 {#testing-async-components-in-vue3}
 
 Om du använder Vue v3 och testar [asynkrona komponenter](https://vuejs.org/guide/built-ins/suspense.html#async-setup) som följande:
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## Testa Vue-komponenter i Nuxt
+## Testa Vue-komponenter i Nuxt {#testing-vue-components-in-nuxt}
 
 Om du använder webbramverket [Nuxt](https://nuxt.com/) kommer WebdriverIO automatiskt att aktivera funktionen [auto-import](https://nuxt.com/docs/guide/concepts/auto-imports) och gör det enkelt att testa dina Vue-komponenter och Nuxt-sidor. Däremot kan [Nuxt-moduler](https://nuxt.com/modules) som du eventuellt definierar i din konfiguration och som kräver kontext till Nuxt-applikationen inte stödjas.
 
@@ -229,7 +229,7 @@ WebdriverIO tillhandahåller också en tjänst för att köra e2e-tester på Nux
 
 :::
 
-### Mocka inbyggda composables
+### Mocka inbyggda composables {#mocking-built-in-composables}
 
 Om din komponent använder en inbyggd Nuxt-composable, t.ex. [`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data), kommer WebdriverIO automatiskt att mocka dessa funktioner och låter dig ändra deras beteende eller göra påståenden mot dem, t.ex.:
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### Hantera composables från tredje part
+### Hantera composables från tredje part {#handling-3rd-party-composables}
 
 Alla [tredjepartsmoduler](https://nuxt.com/modules) som kan förbättra ditt Nuxt-projekt kan inte mockas automatiskt. I dessa fall behöver du mocka dem manuellt, t.ex. om din applikation använder modulpluginet [Supabase](https://nuxt.com/modules/supabase):
 

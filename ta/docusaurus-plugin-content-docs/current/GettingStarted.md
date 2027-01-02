@@ -14,7 +14,7 @@ description: npm init wdio@latest மூலம் ஒரு WebdriverIO தி�
 அதை [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt)-க்குச் சுட்டிக்காட்டுங்கள் அல்லது `https://webdriver.io/mcp`-இல் உள்ள docs MCP server-ஐ இணைக்கவும். [Coding Agents-க்கான WebdriverIO](/docs/ai-agents)-ஐப் பார்க்கவும்.
 :::
 
-## WebdriverIO அமைப்பைத் தொடங்குதல்
+## WebdriverIO அமைப்பைத் தொடங்குதல் {#initiate-a-webdriverio-setup}
 
 [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) ஏற்கனவே உள்ள அல்லது புதிய திட்டத்தில் முழுமையான WebdriverIO அமைப்பைச் சேர்க்கிறது. ஏற்கனவே உள்ள திட்டத்தின் root directory-இல், இதை இயக்குங்கள்:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Flags மூலம் வழிகாட்டிக்குப் பதிலளித்தல்
+### Flags மூலம் வழிகாட்டிக்குப் பதிலளித்தல் {#answer-the-wizard-with-flags}
 
 வழிகாட்டியின் ஒவ்வொரு கேள்விக்கும் ஒரு command line flag உள்ளது. ஒரு flag அதன் கேள்விக்குப் பதிலளிக்கிறது, வழிகாட்டி மீதமுள்ளவற்றை மட்டுமே கேட்கிறது. `--yes` உடன் சேர்த்துப் பயன்படுத்தும்போது, வழிகாட்டி மீதமுள்ளவற்றுக்கு இயல்புநிலைகளைப் பயன்படுத்தி எதையும் கேட்காது; இதுவே ஒரு coding agent அல்லது CI job-க்குத் தேவையானது:
 
@@ -189,7 +189,7 @@ Yarn, pnpm மற்றும் bun-இல், `--` பிரிப்பான
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## CLI-ஐ கைமுறையாக நிறுவுதல்
+## CLI-ஐ கைமுறையாக நிறுவுதல் {#install-cli-manually}
 
 நீங்கள் CLI package-ஐ உங்கள் திட்டத்தில் கைமுறையாகவும் இவ்வாறு சேர்க்கலாம்:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## சோதனையை இயக்குதல்
+## சோதனையை இயக்குதல் {#run-test}
 
 `run` கட்டளையைப் பயன்படுத்தி, நீங்கள் இப்போது உருவாக்கிய WebdriverIO config-ஐச் சுட்டிக்காட்டுவதன் மூலம் உங்கள் test suite-ஐத் தொடங்கலாம்:
 
@@ -229,7 +229,7 @@ npx wdio run ./wdio.conf.js --spec example.e2e.js
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## ஒரு script-இல் இயக்குதல்
+## ஒரு script-இல் இயக்குதல் {#run-in-a-script}
 
 Node.JS script-இல் [Standalone Mode](/docs/setuptypes#standalone-mode)-இல் WebdriverIO-ஐ ஒரு automation engine ஆகப் பயன்படுத்த விரும்பினால், WebdriverIO-ஐ நேரடியாக நிறுவி ஒரு package ஆகவும் பயன்படுத்தலாம், எ.கா. ஒரு இணையதளத்தின் screenshot-ஐ உருவாக்க:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __குறிப்பு:__ அனைத்து WebdriverIO கட்டளைகளும் asynchronous ஆனவை, அவை [`async/await`](https://javascript.info/async-await)-ஐப் பயன்படுத்தி சரியாகக் கையாளப்பட வேண்டும்.
 
-## சோதனைகளைப் பதிவு செய்தல்
+## சோதனைகளைப் பதிவு செய்தல் {#record-tests}
 
 திரையில் உங்கள் சோதனை செயல்களைப் பதிவுசெய்து, WebdriverIO test scripts-ஐ தானாக உருவாக்குவதன் மூலம் நீங்கள் தொடங்க உதவும் கருவிகளை WebdriverIO வழங்குகிறது. மேலும் தகவலுக்கு [Chrome DevTools Recorder மூலம் சோதனைகளைப் பதிவு செய்தல்](/docs/record)-ஐப் பார்க்கவும்.
 
-## கணினி தேவைகள்
+## கணினி தேவைகள் {#system-requirements}
 
 உங்களுக்கு [Node.js](http://nodejs.org) நிறுவப்பட்டிருக்க வேண்டும்.
 
@@ -252,7 +252,7 @@ __குறிப்பு:__ அனைத்து WebdriverIO கட்டள�
 
 உங்கள் கணினியில் தற்போது Node நிறுவப்படவில்லை என்றால், பல செயலில் உள்ள Node.js பதிப்புகளை நிர்வகிக்க உதவ [NVM](https://github.com/creationix/nvm) அல்லது [Volta](https://volta.sh/) போன்ற கருவியைப் பயன்படுத்த பரிந்துரைக்கிறோம். NVM ஒரு பிரபலமான தேர்வு, Volta-வும் ஒரு நல்ல மாற்று.
 
-## அறிமுகத்தைப் பாருங்கள்
+## அறிமுகத்தைப் பாருங்கள் {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ __குறிப்பு:__ அனைத்து WebdriverIO கட்டள�
 
 மேலும் வீடியோக்கள் [அதிகாரப்பூர்வ YouTube சேனலில்](https://youtube.com/@webdriverio) உள்ளன.
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - உங்கள் தளத்தைத் தேர்ந்தெடுங்கள்: [Web Browsers](/docs/platforms/web), [Mobile Apps](/docs/platforms/mobile), [Desktop Apps](/docs/platforms/desktop) அல்லது [Extensions & Editors](/docs/platforms/apps-and-extensions)
 - [elements-ஐத் தேர்ந்தெடுப்பது](/docs/selectors) மற்றும் [assertions](/docs/assertion) எழுதுவது எப்படி என்று அறியுங்கள்

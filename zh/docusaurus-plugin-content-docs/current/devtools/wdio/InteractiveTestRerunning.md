@@ -18,16 +18,16 @@ description: "通过实时浏览器预览和每条命令的截图观察测试运
 - **可滚动的历史记录** - 回顾测试执行中的任意时间点
 - **监听模式** - 在 `wdio run wdio.conf.ts --watch` 下，spec 文件更改后的每次运行都会报告到同一个仪表板：重新运行会连接到上一次运行保持打开的浏览器会话，并显示为一次新的运行
 
-## 演示
+## 演示 {#demo}
 
-### ▶️ 测试运行器
+### ▶️ 测试运行器 {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ 测试重新运行器
+### 🛠️ 测试重新运行器 {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 停止测试运行器
+### 🛑 停止测试运行器 {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ 操作、快照与命令日志
+### ⚡ 操作、快照与命令日志 {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

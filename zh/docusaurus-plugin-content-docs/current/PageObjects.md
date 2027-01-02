@@ -14,7 +14,7 @@ WebdriverIO 第 5 版在设计时就考虑到了对页面对象模式（Page Obj
 
 使用页面对象的目的是将所有页面信息从实际测试中抽象出来。理想情况下，你应该将某个页面特有的所有选择器或特定指令都存储在页面对象中，这样即使你完全重新设计了页面，仍然可以运行测试。
 
-## 创建页面对象
+## 创建页面对象 {#making-a-page-object}
 
 首先，我们需要一个名为 `Page.js` 的主页面对象。它将包含所有页面对象都会继承的通用选择器或方法。
 
@@ -37,7 +37,7 @@ export default class Page {
 
 让我们开始测试第一个页面。出于演示目的，我们使用 [Elemental Selenium](http://elementalselenium.com) 提供的 [The Internet](http://the-internet.herokuapp.com) 网站作为试验对象。让我们尝试为[登录页面](http://the-internet.herokuapp.com/login)构建一个页面对象示例。
 
-## 使用 `Get` 获取选择器
+## 使用 `Get` 获取选择器 {#get--ing-your-selectors}
 
 第一步是将 `login.page` 对象中所需的所有重要选择器编写为 getter 函数：
 
@@ -68,7 +68,7 @@ export default new LoginPage()
 
 在 getter 函数中定义选择器可能看起来有点奇怪，但它确实非常有用。这些函数是在_你访问属性时_才被求值的，而不是在生成对象时。这样，你总是会在对元素执行操作之前请求该元素。
 
-## 链式命令
+## 链式命令 {#chaining-commands}
 
 WebdriverIO 会在内部记住命令的最后一个结果。如果你将元素命令与操作命令链接起来，它会从上一个命令中查找元素，并使用该结果执行操作。这样你就可以省略选择器（第一个参数），命令看起来就像这样简单：
 
@@ -89,7 +89,7 @@ await elem.setValue('Max Mustermann')
 await $('#username').setValue('Max Mustermann')
 ```
 
-## 在测试中使用页面对象
+## 在测试中使用页面对象 {#using-page-objects-in-your-tests}
 
 为页面定义好必要的元素和方法之后，就可以开始为其编写测试了。要使用页面对象，你只需 `import`（或 `require`）它即可。就这么简单！
 
@@ -124,7 +124,7 @@ describe('login form', () => {
 
 从结构上看，将 spec 文件和页面对象分别放在不同的目录中是合理的。此外，你可以为每个页面对象使用 `.page.js` 后缀。这样可以更清楚地表明你导入的是页面对象。
 
-## 将页面对象作为 Fixtures
+## 将页面对象作为 Fixtures {#page-objects-as-fixtures}
 
 使用 [Vitest 框架](vitest-framework)时，你可以将页面对象作为 [Vitest fixtures](https://vitest.dev/guide/test-context.html#test-extend) 传递给测试，而不是导入一个共享实例。这样每个测试都会获得一个全新的页面对象，在其签名中声明所需的页面，并且可以依赖 fixture 在其前后执行的设置和清理操作（打开页面、登录、登出）。Mocha、Jasmine 和 Cucumber 没有 fixtures，因此在这些框架中请继续使用导出的实例。
 
@@ -245,7 +245,7 @@ describe('secure area', () => {
 })
 ```
 
-## 更进一步
+## 更进一步 {#going-further}
 
 这就是使用 WebdriverIO 编写页面对象的基本原理。但你可以构建比这复杂得多的页面对象结构！例如，你可以为模态框创建特定的页面对象，或者将一个庞大的页面对象拆分为多个类（每个类代表整个网页的不同部分），并让它们继承自主页面对象。这种模式确实提供了很多将页面信息与测试分离的机会，这对于在项目和测试数量不断增长时保持测试套件结构清晰非常重要。
 

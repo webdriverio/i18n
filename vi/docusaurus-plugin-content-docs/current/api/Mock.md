@@ -17,13 +17,13 @@ kiểm thử tự động trên đám mây. Tìm hiểu thêm trong phần [Auto
 
 Bạn có thể đọc thêm về việc mock các yêu cầu và phản hồi trong WebdriverIO trong hướng dẫn [Mocks and Spies](/docs/mocksandspies) của chúng tôi.
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Trên một trình duyệt [multi-remote](/docs/multiremote), [`browser.mock()`](/docs/api/browser/mock) trả về một `MultiRemoteMock` thay vì đối tượng này. `instances` liệt kê tên các trình duyệt, và `getInstance(name)` trả về `Mock` cho trình duyệt đó. `respond()`, `restore()` và các phương thức khác bên dưới chạy trên mọi instance. `calls` nằm trên mock của từng instance: `mock.getInstance('myChromeBrowser').calls`.
 
 `getInstance` ném ra lỗi `Multi-remote object has no instance named "<name>"` khi `name` không thuộc `instances`.
 
-## Thuộc tính
+## Thuộc tính {#properties}
 
 Một đối tượng mock chứa các thuộc tính sau:
 
@@ -34,7 +34,7 @@ Một đối tượng mock chứa các thuộc tính sau:
 | `browser` | `Object` | [Đối tượng Browser](/docs/api/browser) được sử dụng để lấy đối tượng mock. |
 | `calls` | `Object[]` | Thông tin về các yêu cầu trình duyệt khớp, chứa các thuộc tính như `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` và `body` |
 
-## Phương thức
+## Phương thức {#methods}
 
 Các đối tượng mock cung cấp nhiều lệnh khác nhau, được liệt kê trong phần `mock`, cho phép người dùng sửa đổi hành vi của yêu cầu hoặc phản hồi.
 
@@ -48,13 +48,13 @@ Các đối tượng mock cung cấp nhiều lệnh khác nhau, được liệt 
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## Sự kiện
+## Sự kiện {#events}
 
 Đối tượng mock là một EventEmitter và một số sự kiện được phát ra để phục vụ các trường hợp sử dụng của bạn.
 
 Dưới đây là danh sách các sự kiện.
 
-### `request`
+### `request` {#request}
 
 Sự kiện này được phát ra khi khởi chạy một yêu cầu mạng khớp với các mẫu mock. Request được truyền vào callback của sự kiện.
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 Sự kiện này được phát ra khi phản hồi mạng bị ghi đè bằng [`respond`](/docs/api/mock/respond) hoặc [`respondOnce`](/docs/api/mock/respondOnce). Response được truyền vào callback của sự kiện.
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 Sự kiện này được phát ra khi yêu cầu mạng bị hủy bằng [`abort`](/docs/api/mock/abort) hoặc [`abortOnce`](/docs/api/mock/abortOnce). Fail được truyền vào callback của sự kiện.
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 Sự kiện này được phát ra khi có một match mới được thêm vào, trước `continue` hoặc `overwrite`. Match được truyền vào callback của sự kiện.
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 Sự kiện này được phát ra khi phản hồi mạng không bị ghi đè cũng không bị gián đoạn, hoặc nếu phản hồi đã được gửi bởi một mock khác. `requestId` được truyền vào callback của sự kiện.
 
-## Mock nào trả lời một yêu cầu
+## Mock nào trả lời một yêu cầu {#which-mock-answers-a-request}
 
 Nhiều mock có thể khớp với một yêu cầu. Trong mỗi giai đoạn của yêu cầu (trước khi yêu cầu được gửi, và khi phản hồi bắt đầu), một mock sẽ xử lý yêu cầu đó, theo thứ tự sau:
 
@@ -144,7 +144,7 @@ Nếu một hàm lọc hoặc một trình xử lý sự kiện `request` của 
 
 Thứ tự này áp dụng cho các mock của một đối tượng browser. Hai client `attach()` của cùng một phiên không chia sẻ thứ tự này: một mock của client này không nhường quyền cho một mock của client kia. Nhưng một `browser.mock()` với cùng định nghĩa URL trên một client sẽ thay thế mock của client kia, vì cả hai client sử dụng cùng một phiên.
 
-## Ví dụ
+## Ví dụ {#examples}
 
 Lấy số lượng yêu cầu đang chờ xử lý:
 

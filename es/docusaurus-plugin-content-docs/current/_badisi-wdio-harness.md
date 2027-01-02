@@ -32,7 +32,7 @@ custom_edit_url: https://github.com/Badisi/wdio-harness/edit/main/README.md
 
 <hr/>
 
-#### Arneses de prueba de componentes
+#### Arneses de prueba de componentes {#component-test-harnesses}
 
 > Un arnés de componente es una clase que permite a una prueba interactuar con un componente a través de una API compatible. La API de cada arnés interactúa con un componente de la misma manera que lo haría un usuario. Al usar la API del arnés, una prueba se aísla contra actualizaciones de los elementos internos de un componente, como cambiar su estructura DOM. La idea de los arneses de componentes proviene del patrón [PageObject](https://martinfowler.com/bliki/PageObject.html) comúnmente utilizado para pruebas de integración.
 
@@ -40,7 +40,7 @@ custom_edit_url: https://github.com/Badisi/wdio-harness/edit/main/README.md
 
 <hr/>
 
-## Instalación
+## Instalación {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -51,7 +51,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## Uso
+## Uso {#usage}
 
 __Métodos__
 
@@ -91,20 +91,20 @@ describe('Angular Material Harness', () => {
 Más ejemplos [aquí][examples].
 
 
-## Desarrollo
+## Desarrollo {#development}
 
 Consulte la [documentación para desarrolladores][developer].
 
 
-## Contribución
+## Contribución {#contributing}
 
-#### > ¿Quieres ayudar?
+#### > ¿Quieres ayudar? {#-want-to-help-}
 
 ¿Quieres reportar un error, contribuir con código o mejorar la documentación? ¡Excelente!
 
 Pero por favor, lee primero las directrices para [contribuir][contributing], y aprende sobre el proceso de envío, las reglas de codificación y más.
 
-#### > Código de Conducta
+#### > Código de Conducta {#-code-of-conduct}
 
 Por favor, lee y sigue el [Código de Conducta][codeofconduct] y ayúdame a mantener este proyecto abierto e inclusivo.
 

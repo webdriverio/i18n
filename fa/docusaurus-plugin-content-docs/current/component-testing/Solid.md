@@ -6,7 +6,7 @@ description: "اجراکنندهٔ مرورگر WebdriverIO را برای یک �
 
 [SolidJS](https://www.solidjs.com/) فریم‌ورکی برای ساخت رابط‌های کاربری با واکنش‌پذیری ساده و کارآمد است. شما می‌توانید کامپوننت‌های SolidJS را مستقیماً در یک مرورگر واقعی با استفاده از WebdriverIO و [اجراکنندهٔ مرورگر](/docs/runner#browser-runner) آن تست کنید.
 
-## راه‌اندازی
+## راه‌اندازی {#setup}
 
 برای راه‌اندازی WebdriverIO در پروژهٔ SolidJS خود، [دستورالعمل‌های](/docs/component-testing#set-up) موجود در مستندات تست کامپوننت ما را دنبال کنید. مطمئن شوید که `solid` را به‌عنوان پیش‌تنظیم (preset) در گزینه‌های اجراکنندهٔ خود انتخاب کرده‌اید، برای مثال:
 
@@ -39,7 +39,7 @@ npm install --save-dev vite-plugin-solid
 npx wdio run ./wdio.conf.js
 ```
 
-## نوشتن تست‌ها
+## نوشتن تست‌ها {#writing-tests}
 
 فرض کنید کامپوننت SolidJS زیر را دارید:
 

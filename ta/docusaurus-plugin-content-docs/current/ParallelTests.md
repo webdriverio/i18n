@@ -14,7 +14,7 @@ v10 முதல், WebdriverIO ஒரு spec கோப்பின் சோ�
 Parallel mode-க்கு சோதனை நிலையில் உள்ள `'wdio:experimentalBiDiCommands'` capability தேவை. இது parallel சோதனைகளில் மட்டுமல்லாமல், எல்லா சோதனைகளிலும் element கட்டளைகள் செயல்படுத்தப்படும் முறையை மாற்றுகிறது. [BiDi element கட்டளைகளின் நடத்தை மாற்றங்கள்](#behavior-changes-of-the-bidi-element-commands) பகுதியைப் பார்க்கவும்.
 :::
 
-## Parallel mode-ஐ இயக்குதல்
+## Parallel mode-ஐ இயக்குதல் {#enable-parallel-mode}
 
 உங்களுக்குத் தேவையானவை:
 
@@ -26,7 +26,7 @@ Chrome மற்றும் Edge 137 முதல் 156 வரையிலா�
 
 Session BiDi-ஐப் பயன்படுத்தவில்லை என்றாலோ, capability இல்லை என்றாலோ, WebdriverIO ஒரு எச்சரிக்கையைப் பதிவுசெய்து, சோதனைகளை ஒன்றன்பின் ஒன்றாக இயக்கும். `parallelMode` இல்லாமல் எதுவும் மாறாது.
 
-### Mocha
+### Mocha {#mocha}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -66,7 +66,7 @@ describe('webdriver.io', () => {
 
 இரண்டு சோதனைகளும் ஒரே நேரத்தில், ஒவ்வொன்றும் அதன் சொந்த சாளரத்தில் இயங்குகின்றன. `browser.url()`, `$()` மற்றும் `expect()` ஆகியவை தங்களை அழைக்கும் சோதனையின் சாளரத்தில் செயல்படுகின்றன.
 
-### Cucumber
+### Cucumber {#cucumber}
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -92,7 +92,7 @@ export const config: WebdriverIO.Config = {
 
 Features, scenarios, steps மற்றும் hooks ஆகியவை வரிசைமுறை இயக்கத்தில் உள்ளது போலவே அறிக்கையிடப்படுகின்றன. `ignoreUndefinedDefinitions`, `failAmbiguousDefinitions`, `tagsInTitle` மற்றும் `scenarioLevelReporter` பயன்படுத்தும்போதும் இது பொருந்தும்.
 
-## விருப்பங்கள்
+## விருப்பங்கள் {#options}
 
 | விருப்பம் | மதிப்புகள் | இயல்புநிலை | விளக்கம் |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ Features, scenarios, steps மற்றும் hooks ஆகியவை வர
 
 எனவே, குறுகிய நேரத்திற்கு 3 × `maxParallelContexts` சாளரங்கள் வரை, session-இன் முதல் சாளரத்துடன் சேர்த்து, திறந்திருக்கலாம். ஏனெனில் ஒவ்வொரு slot-உம் ஒரு இயங்கும் சாளரம், முன்கூட்டியே திறக்கப்பட்ட ஒரு சாளரம் மற்றும் மூடப்படும் ஒரு சாளரத்தை வைத்திருக்க முடியும். Parallel mode தான் திறந்த சாளரங்களை மட்டுமே மூடும்.
 
-## `contexts` மற்றும் `userContexts` இடையே தேர்வு செய்தல்
+## `contexts` மற்றும் `userContexts` இடையே தேர்வு செய்தல் {#choose-between-contexts-and-usercontexts}
 
 | | `'contexts'` | `'userContexts'` |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ const outside = (await browser.browsingContexts()).find((c) => c.contextId === c
 await outside.$('h1').getText()
 ```
 
-## ஒவ்வொரு சோதனைக்கும் சொந்தமானவை
+## ஒவ்வொரு சோதனைக்கும் சொந்தமானவை {#what-each-test-owns}
 
 ஒரு parallel சோதனைக்குள், இந்தக் கட்டளைகள் அந்தச் சோதனையின் சொந்த சாளரத்தில் செயல்படுகின்றன:
 
@@ -165,9 +165,9 @@ v10-இல், parallel mode-இல் மட்டுமல்லாமல் �
 
 மற்ற எல்லா WebDriver Classic கட்டளைகளும் பிழை எழுப்புகின்றன. `status`, `getTimeouts` மற்றும் `getWindowHandles` மட்டுமே அனுமதிக்கப்படுகின்றன. நீங்கள் Classic கட்டளையை அழைக்காமலேயே, parallel mode-இல் ஒரு WebdriverIO கட்டளை WebDriver Classic-க்குத் திரும்பினால், தயவுசெய்து [அதைப் புகாரளியுங்கள்](https://github.com/webdriverio/webdriverio/issues/new/choose).
 
-## Hooks மற்றும் timeouts
+## Hooks மற்றும் timeouts {#hooks-and-timeouts}
 
-### Mocha
+### Mocha {#mocha-1}
 
 - ஒரு spec கோப்பில் உள்ள `before()` மற்றும் `after()` ஒவ்வொரு `describe`-க்கும் ஒருமுறை அல்ல, **ஒவ்வொரு சோதனைக்கும் ஒருமுறை** இயங்குகின்றன. ஏனெனில் ஒவ்வொரு சோதனைக்கும் அதன் சொந்த சாளரம் உள்ளது.
   - ஒவ்வொரு சோதனையும் `before`, `beforeEach`, சோதனை, `afterEach` மற்றும் `after` ஆகியவற்றைத் தனது சாளரத்தில் இயக்குகிறது.
@@ -189,7 +189,7 @@ v10-இல், parallel mode-இல் மட்டுமல்லாமல் �
   - உங்கள் code ஒரு சோதனைக்கு வெளியே உருவாக்கிய event emitter-இலிருந்து வரும் பிழைக்கும் இதுவே பொருந்தும். Node.js 22-இல் `queueMicrotask()`-இலிருந்து வரும் பிழைக்கும் பொருந்தும், ஏனெனில் அங்கு சோதனையின் சாளரம் தெரியாது.
 - `mochaOpts.dryRun`, `forbidPending` மற்றும் `checkLeaks` இன்னும் parallel mode-இல் பொருந்தவில்லை: சோதனைகள் இயங்குகின்றன, நிலுவையில் உள்ள சோதனை தோல்வியடையாது, global leak அறிக்கையிடப்படாது.
 
-### Cucumber
+### Cucumber {#cucumber-1}
 
 - `BeforeAll` / `AfterAll` மற்றும் `wdio.conf.ts`-இல் உள்ள `beforeFeature` / `afterFeature` hooks, ஒவ்வொரு feature-க்கும் ஒருமுறை அல்லாமல் ஒவ்வொரு worker-க்கும் ஒருமுறை இயங்குகின்றன.
   - ஒரு `BeforeAll` / `AfterAll` தொடங்கும்போதும் முடியும்போதும் ஒருமுறை அறிக்கையிடப்படுகிறது: வரிசைமுறை இயக்கத்தில் உள்ளது போலவே, `BeforeAll` முதல் feature-இன் hook ஆகவும், `AfterAll` கடைசி feature-இன் hook ஆகவும் அறிக்கையிடப்படுகின்றன.
@@ -205,7 +205,7 @@ v10-இல், parallel mode-இல் மட்டுமல்லாமல் �
   - உங்கள் code ஒரு scenario-வுக்கு வெளியே உருவாக்கிய event emitter-இலிருந்து வரும் பிழைக்கும் இதுவே பொருந்தும். Node.js 22-இல் `queueMicrotask()`-இலிருந்து வரும் பிழைக்கும் பொருந்தும், ஏனெனில் அங்கு scenario-வின் சாளரம் தெரியாது.
   - `BeforeAll` / `AfterAll`-இல் உள்ள பிழை, வரிசைமுறை இயக்கத்தில் உள்ளது போலவே, அந்த hook-ஐத் தோல்வியடையச் செய்கிறது.
 
-### இரண்டு frameworks-க்கும்
+### இரண்டு frameworks-க்கும் {#both-frameworks}
 
 ஒரு சோதனை முடிந்தவுடனேயே அதன் சாளரம் மூடப்படுகிறது. சோதனை முடிந்த பிறகும் தொடர்ந்து இயங்கும் timers அல்லது promises-ஐத் தொடங்காதீர்கள்.
 
@@ -227,7 +227,7 @@ v10-இல், parallel mode-இல் மட்டுமல்லாமல் �
 
 Classic நடத்தையைச் சார்ந்திருக்கும் சோதனைகளைக் கண்டறிய, உங்கள் suite-ஐ capability உடன் மற்றும் `parallelMode` இல்லாமல் ஒருமுறை இயக்குங்கள்.
 
-## Reporters
+## Reporters {#reporters}
 
 [`@wdio/reporter`](./CustomReporter.md)-ஐ நீட்டிக்கும் reporters, parallel சோதனைகளைச் சரியான suite-இன் கீழ் அறிக்கையிடுகின்றன. ஒரு கட்டளையை, அதை அனுப்பிய browsing context-இன் சோதனையுடன் இணைக்கின்றன.
 
@@ -252,31 +252,31 @@ Classic நடத்தையைச் சார்ந்திருக்க�
 
 ஒரு custom reporter, அடுத்த சோதனை தொடங்கும் முன் ஒரு சோதனை முடிவடையும் என்று கருதக் கூடாது. [Reporters மற்றும் parallel சோதனைகள்](./CustomReporter.md#reporters-and-parallel-tests) பகுதியைப் பார்க்கவும்.
 
-## Cloud vendors
+## Cloud vendors {#cloud-vendors}
 
 Cloud vendors ஒவ்வொரு browser session-க்கும் ஒரு video, ஒரு தொகுப்பு logs மற்றும் ஒரு சோதனை நிலையைப் பதிவுசெய்கின்றனர். Parallel mode-இல், பல சோதனைகள் அந்த session-ஐப் பகிர்கின்றன. எனவே vendor dashboard-ஆல் video, logs அல்லது தேர்ச்சி/தோல்வி நிலையைச் சோதனை வாரியாகப் பிரிக்க முடியாது. `userContexts`-க்கு vendor-இன் grid `browser.createUserContext`-ஐ (Mocha உடன் `browser.removeUserContext`-ஐயும்) ஆதரிக்க வேண்டும். Parallel mode இன்னும் எந்த cloud vendor-இலும் சோதிக்கப்படவில்லை.
 
 Cloud vendor-இல் இயக்கும்போது parallel mode-ஐ அணைத்து வைக்கவும், spec கோப்புகளை இணையாக இயக்க [`maxInstances`](./OrganizingTestSuites.md)-ஐப் பயன்படுத்தவும் பரிந்துரைக்கிறோம். அதை அணைக்க, framework விருப்பங்களிலிருந்து `parallelMode`-ஐ நீக்குங்கள். நீங்கள் `'wdio:experimentalBiDiCommands'`-ஐ மட்டும் நீக்கினால், சோதனைகள் ஒன்றன்பின் ஒன்றாக இயங்கும், ஒவ்வொரு இயக்கமும் ஒரு எச்சரிக்கையைப் பதிவுசெய்யும்.
 
-## சிக்கல் தீர்த்தல்
+## சிக்கல் தீர்த்தல் {#troubleshooting}
 
-### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities`
+### `parallelMode: "contexts" requires 'wdio:experimentalBiDiCommands': true to be set in capabilities` {#parallelmode-contexts-requires-wdioexperimentalbidicommands-true-to-be-set-in-capabilities}
 
 Capability-இல் `'wdio:experimentalBiDiCommands': true`-ஐச் சேர்க்கவும். அது இல்லாமல், சோதனைகள் ஒன்றன்பின் ஒன்றாக இயங்கும். Cucumber உடன், செய்தி `Parallel mode (cucumberOpts.parallelMode: "contexts") requires "wdio:experimentalBiDiCommands" to be set in capabilities` என்று இருக்கும்.
 
-### `... is set but the browser session does not support WebDriver Bidi`
+### `... is set but the browser session does not support WebDriver Bidi` {#-is-set-but-the-browser-session-does-not-support-webdriver-bidi}
 
 Session WebDriver Classic-ஐப் பயன்படுத்துகிறது. Capability-இலிருந்து `'wdio:enforceWebDriverClassic': true`-ஐ நீக்குங்கள், அல்லது WebDriver BiDi ஆதரவு உள்ள browser மற்றும் driver-ஐப் பயன்படுத்துங்கள். Cucumber உடன், செய்தி `Parallel mode (cucumberOpts.parallelMode: "contexts") requires a WebDriver Bidi session. Falling back to sequential execution.` என்று இருக்கும்.
 
-### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support`
+### `parallelMode: "userContexts" requires browser.createUserContext and browser.removeUserContext, which this driver does not support` {#parallelmode-usercontexts-requires-browsercreateusercontext-and-browserremoveusercontext-which-this-driver-does-not-support}
 
 Driver-ஆல் user contexts-ஐ உருவாக்க முடியாது. `parallelMode: 'contexts'`-ஐப் பயன்படுத்துங்கள் அல்லது browser மற்றும் driver-ஐப் புதுப்பியுங்கள். Cucumber உடன், செய்தி `cucumberOpts.parallelMode "userContexts" requires browser.createUserContext, which this driver does not provide. Use a driver with BiDi user context support or set parallelMode to "contexts" (shares cookies and storage between scenarios).` என்று இருக்கும்.
 
-### `... is not supported inside parallel mode tests because ...` அல்லது `... is not supported in parallel mode`
+### `... is not supported inside parallel mode tests because ...` அல்லது `... is not supported in parallel mode` {#-is-not-supported-inside-parallel-mode-tests-because--or--is-not-supported-in-parallel-mode}
 
 சோதனை [Parallel mode-இல் பிழை எழுப்பும் கட்டளைகள்](#commands-that-throw-in-parallel-mode) பட்டியலிலிருந்து ஒரு கட்டளையை அழைத்தது. அட்டவணையில் உள்ள மாற்றைப் பயன்படுத்துங்கள்.
 
-### `bail is not supported in parallel mode` / `retries is not supported in parallel mode`
+### `bail is not supported in parallel mode` / `retries is not supported in parallel mode` {#bail-is-not-supported-in-parallel-mode--retries-is-not-supported-in-parallel-mode}
 
 பின்வருவனவற்றில் ஒன்றைச் செய்யுங்கள்:
 
@@ -286,11 +286,11 @@ Driver-ஆல் user contexts-ஐ உருவாக்க முடியா�
 
 Parallel mode-இல் ஒரு சோதனையை மீண்டும் முயற்சிக்க, [WebdriverIO retries](./Retry.md) (`it(title, fn, retries)`)-ஐப் பயன்படுத்துங்கள்.
 
-### `Suite-level hooks (before()/after()) run once per test in parallel mode`
+### `Suite-level hooks (before()/after()) run once per test in parallel mode` {#suite-level-hooks-beforeafter-run-once-per-test-in-parallel-mode}
 
 Spec கோப்பில் `before()` அல்லது `after()` hooks உள்ளன. அவை ஒவ்வொரு சோதனைக்கும் இயங்குகின்றன. ஒருமுறை மட்டும் இயங்க வேண்டிய அமைப்பை `wdio.conf.ts`-இல் உள்ள `beforeSuite` / `afterSuite`-க்கு நகர்த்துங்கள்.
 
-## தொடர்புடைய பக்கங்கள்
+## தொடர்புடைய பக்கங்கள் {#related-pages}
 
 - [Test Suites-ஐ ஒழுங்கமைத்தல்](./OrganizingTestSuites.md): `maxInstances` மூலம் spec கோப்புகளை இணையாக இயக்குதல்
 - [Sharding](./Sharding.md): suite-ஐ இயந்திரங்களுக்கு இடையே பிரித்தல்

@@ -18,7 +18,7 @@ custom_edit_url: https://github.com/tzurp/performance-total/edit/master/README.m
 
 مع هذه الإضافة لـ [webdriver.io](https://webdriver.io/) يمكنك بسهولة إضافة تحليل الأداء إلى أي تدفق في اختباراتك، سواء كان واجهة مستخدم بحتة، أو واجهة برمجة تطبيقات، أو مزيجًا من الاثنين. توفر هذه الإضافة طريقة بسيطة وفعالة لقياس أوقات استجابة الإجراءات المختلفة وتحديد الاختناقات المحتملة في تطبيقك. باستخدام هذه المعلومات، يمكنك اتخاذ قرارات مدروسة حول التحسينات لتعزيز الأداء العام لتطبيقك.
 
-## التثبيت
+## التثبيت {#installation}
 
 أسهل طريقة لتثبيت هذه الوحدة كتبعية تطوير هي استخدام الأمر التالي:
 
@@ -26,7 +26,7 @@ custom_edit_url: https://github.com/tzurp/performance-total/edit/master/README.m
 npm install wdio-performancetotal-service --save-dev
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 أضف wdio-performancetotal-service إلى ملف `wdio.conf.js` الخاص بك:
 
@@ -58,9 +58,9 @@ exports.config = {
 };
 ```
 
-### الخيارات
+### الخيارات {#options}
 
-#### __disableAppendToExistingFile__
+#### __disableAppendToExistingFile__ {#disableappendtoexistingfile}
 
 عند تعيينها إلى `true`، ستبدأ عمليات الاختبار الجديدة من جديد وستقوم بالكتابة فوق أي بيانات أداء موجودة.
 عند تعيينها إلى `false` (الافتراضي)، سيتم إضافة بيانات الأداء إلى البيانات الموجودة.
@@ -69,7 +69,7 @@ exports.config = {
 >
 > هذا الإجراء سيحذف جميع بيانات الأداء الخاصة بك نهائيًا. تأكد من أن لديك نسخة احتياطية قبل المتابعة.
 
-#### __performanceResultsFileName__
+#### __performanceResultsFileName__ {#performanceresultsfilename}
 
 يمكنك تجاوز اسم ملف النتائج الافتراضي (`performance-results`).
 عادة ما يتم استبدال ملف النتائج القديم بملف جديد. إذا كنت ترغب في الاحتفاظ بالملفات القديمة، يوصى بإضافة طابع زمني إلى اسم الملف. على سبيل المثال:
@@ -80,15 +80,15 @@ performanceResultsFileName: `performance-results_${new Date().getTime()}`
 ...
 ```
 
-#### __dropResultsFromFailedTest__
+#### __dropResultsFromFailedTest__ {#dropresultsfromfailedtest}
 
 الافتراضي هو `false`. عندما يتم تعيين القيمة إلى `true`، سيتم استبعاد تحليل الأداء من الاختبارات الفاشلة.
 
-#### __recentDays__
+#### __recentDays__ {#recentdays}
 
 الافتراضي هو `0` (بلا حدود). لتعيين عدد الأيام التي يجب مراعاتها لتحليل الأداء، قم بتعيين عدد الأيام. يتم دعم الأيام الجزئية أيضًا (على سبيل المثال `recentDays: 0.5`)
 
-#### __performanceResultsDirectory__
+#### __performanceResultsDirectory__ {#performanceresultsdirectory}
 
 يمكنك تجاوز المسار الافتراضي لدليل النتائج في الدليل الجذر للمشروع.
 على سبيل المثال:
@@ -99,12 +99,12 @@ performanceResultsDirectory: "results-dir/performance-total-results"
 ...
 ```
 
-#### __analyzeByBrowser__
+#### __analyzeByBrowser__ {#analyzebybrowser}
 
 الافتراضي هو `false`. إذا كان `true`، سيتم تحليل بيانات الأداء أيضًا حسب نوع المتصفح.
 
 
-### الاستخدام في الاختبار
+### الاستخدام في الاختبار {#usage-in-test}
 
 ما عليك سوى استيراد __performancetotal__ حيثما تحتاج إليه، سواء في ملف الاختبار الخاص بك أو أي فئة أخرى. يوفر هذا الكائن طرقًا لقياس بيانات الأداء في اختباراتك، بما في ذلك sampleStart و sampleEnd لبدء وإنهاء قياسات الأداء.
 إليك مثال على كيفية استخدام كائن performancetotal لقياس أداء بدء التشغيل لموقعين:
@@ -146,18 +146,18 @@ const sampleTime = performancetotal.getSampleTime(sampleName);
 
 ```
 
-## الحصول على النتائج
+## الحصول على النتائج {#getting-the-results}
 
 عند اكتمال جميع الاختبارات، يتم إنشاء دليل نتائج جديد في المجلد الجذر للمشروع (اسم الدليل الافتراضي هو performance-results). داخل هذا الدليل، يتم إنشاء ملفين: performance-results.json و performance-results.csv. تحتوي هذه الملفات على بيانات محللة لكل عينة، بما في ذلك متوسط الوقت، والخطأ المعياري للمتوسط (SEM)، وعدد العينات، والقيمة الدنيا، والقيمة القصوى، وأقدم وقت، وأحدث وقت. يمكنك استخدام هذه البيانات لتحديد أي تراجع أو تحسن في الأداء بمرور الوقت.
 
-### تحليل بيانات الأداء بشكل جماعي
+### تحليل بيانات الأداء بشكل جماعي {#analyzing-performance-data-in-bulk}
 
 لتحليل بيانات الأداء الموجودة بشكل جماعي دون إنشاء اختبارات جديدة، يوصى باستخدام [أداة __performancetotal-cli__](https://www.npmjs.com/package/performancetotal-cli).
 
-## دعم TypeScript
+## دعم TypeScript {#typescript-support}
 
 TypeScript مدعوم لهذه الإضافة.
 
-## الدعم
+## الدعم {#support}
 
 للحصول على الدعم والاقتراحات، لا تتردد في الاتصال بي على [tzur.paldi@outlook.com](https://github.com/tzurp/performance-total/blob/master/mailto:tzur.paldi@outlook.com).

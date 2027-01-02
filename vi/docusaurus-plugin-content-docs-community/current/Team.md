@@ -5,7 +5,7 @@ title: Đội Ngũ
 
 Phát triển WebdriverIO được dẫn dắt bởi một đội ngũ tận tâm gồm các nhà phát triển và SDET (Kỹ sư Kiểm thử Phát triển Phần mềm) từ nhiều công ty khác nhau cũng như sự đóng góp từ mọi người trên khắp thế giới.
 
-## Ủy Ban Chỉ Đạo Kỹ Thuật
+## Ủy Ban Chỉ Đạo Kỹ Thuật {#technical-steering-committee}
 
 <Card
     name="Adam Bjerstedt"
@@ -66,7 +66,7 @@ Phát triển WebdriverIO được dẫn dắt bởi một đội ngũ tận tâ
     Kiến trúc sư Giải pháp Cấp cao <a href="https://saucelabs.com/">@saucelabs</a>.
 </Card>
 
-## Cộng Tác Viên Dự Án
+## Cộng Tác Viên Dự Án {#project-collaborators}
 
 <Card
     name="Baruch Velez"

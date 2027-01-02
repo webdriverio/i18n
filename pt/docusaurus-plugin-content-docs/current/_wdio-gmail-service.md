@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Um plugin WebdriverIO para buscar e-mails do Google Mail usando [Gmail Tester](https://github.com/levz0r/gmail-tester).
 
-## Instalação
+## Instalação {#installation}
 
 A maneira mais fácil é manter o `wdio-gmail-service` como uma `devDependency` no seu package.json.
 
@@ -29,13 +29,13 @@ Você pode simplesmente fazer isso através de:
 npm install wdio-gmail-service --save-dev
 ```
 
-## Uso
+## Uso {#usage}
 
-### Autenticação Gmail
+### Autenticação Gmail {#gmail-authentication}
 
 Você precisa seguir as instruções em [Gmail Tester](https://github.com/levz0r/gmail-tester) para criar o `credentials.json` (o arquivo de autenticação OAuth2) e `token.json` (o token OAuth2).
 
-### Configuração
+### Configuração {#configuration}
 
 Adicione o serviço incluindo `gmail` na lista de serviços, por exemplo:
 
@@ -55,23 +55,23 @@ export const config = {
 };
 ```
 
-## Opções de Serviço
+## Opções de Serviço {#service-options}
 
-### credentialsJsonPath
+### credentialsJsonPath {#credentials}
 Caminho absoluto para um arquivo JSON de credenciais.
 
 Tipo: `string`
 
 Obrigatório: `true`
 
-### tokenJsonPath
+### tokenJsonPath {#token}
 Caminho absoluto para um arquivo JSON de token.
 
 Tipo: `string`
 
 Obrigatório: `true`
 
-### intervalSec
+### intervalSec {#intervalsec}
 O intervalo entre verificações da caixa de entrada do Gmail.
 
 Tipo: `number`
@@ -80,7 +80,7 @@ Padrão: `10`
 
 Obrigatório: `false`
 
-### timeoutSec
+### timeoutSec {#timeoutsec}
 O tempo máximo de espera para encontrar o e-mail para os filtros fornecidos.
 
 Tipo: `number`
@@ -90,7 +90,7 @@ Padrão: `60`
 Obrigatório: `false`
 
 
-## Escrevendo testes
+## Escrevendo testes {#writing-tests}
 
 Em seu teste WebdriverIO, você agora pode verificar se um e-mail foi recebido.
 
@@ -104,46 +104,46 @@ describe('Example', () => {
 })
 ```
 
-## Parâmetros `checkInbox`
+## Parâmetros `checkInbox` {#checkinbox-parameters}
 
 Os parâmetros do comando requerem pelo menos um dos seguintes: `from`, `to` ou `subject`:
 
-### `from`
+### `from` {#from}
 Filtro pelo endereço de e-mail do remetente.
 
 Tipo: `String`
 
-### `to`
+### `to` {#to}
 Filtro pelo endereço de e-mail do destinatário.
 
 Tipo: `String`
 
-### `subject`
+### `subject` {#subject}
 Filtro pelo assunto do e-mail.
 
 Tipo: `String`
 
-### `includeBody`
+### `includeBody` {#includebody}
 Defina como true para buscar corpos de e-mail decodificados.
 
 Tipo: `boolean`
 
-### `includeAttachments`
+### `includeAttachments` {#includeattachments}
 Defina como true para buscar anexos de e-mail codificados em base64.
 
 Tipo: `boolean`
 
-### `before`
+### `before` {#before}
 Filtrar mensagens recebidas antes da data especificada.
 
 Tipo: `Date`
 
-### `after`
+### `after` {#after}
 Filtrar mensagens recebidas após a data especificada.
 
 Tipo: `Date`
 
-### `label`
+### `label` {#label}
 O rótulo padrão é 'INBOX', mas pode ser alterado para 'SPAM', 'TRASH' ou um rótulo personalizado. Para uma lista completa de rótulos incorporados, consulte https://developers.google.com/gmail/api/guides/labels?hl=en
 
 Tipo: `String`

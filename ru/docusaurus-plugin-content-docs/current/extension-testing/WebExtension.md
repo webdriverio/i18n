@@ -8,7 +8,7 @@ WebdriverIO — идеальный инструмент для автомати�
 
 Загрузите расширение до первой навигации с помощью настройки capabilities, описанной ниже. Чтобы установить и удалить расширение в ходе сессии [WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension), используйте [`installExtension`](/docs/api/browser/installExtension) и [`uninstallExtension`](/docs/api/browser/uninstallExtension).
 
-## Загрузка веб-расширения в браузер
+## Загрузка веб-расширения в браузер {#loading-a-web-extension-into-the-browser}
 
 В качестве первого шага нам нужно загрузить тестируемое расширение в браузер в рамках нашей сессии. Для Chrome и Firefox это делается по-разному.
 
@@ -18,7 +18,7 @@ WebdriverIO — идеальный инструмент для автомати�
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 Загрузить веб-расширение в Chrome можно, передав строку `crx`-файла в кодировке `base64` или указав путь к папке веб-расширения. Проще всего сделать последнее, определив capabilities Chrome следующим образом:
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 Чтобы создать профиль Firefox, включающий расширения, вы можете использовать [Firefox Profile Service](/docs/firefox-profile-service) для соответствующей настройки сессии. Однако вы можете столкнуться с тем, что локально разработанное расширение не удаётся загрузить из-за проблем с подписью. В этом случае вы также можете загрузить расширение в хуке `before` с помощью команды [`installAddOn`](/docs/api/gecko#installaddon), например:
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## Установка расширения во время сессии
+## Установка расширения во время сессии {#install-an-extension-during-the-session}
 
 Начиная с v10, [`browser.installExtension`](/docs/api/browser/installExtension) и [`browser.uninstallExtension`](/docs/api/browser/uninstallExtension) устанавливают веб-расширение в ходе сессии WebDriver BiDi и возвращают его id. Используйте их, когда расширение не должно присутствовать при запуске или когда один и тот же тест устанавливает его, проверяет и удаляет.
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 `uninstallExtension` принимает строку id, которую вернул `installExtension`.
 
-### Chromium
+### Chromium {#chromium}
 
 Chrome и Edge реализуют `webExtension.install`, но оставляют его отключённым, пока вы не запустите браузер с `--enable-unsafe-extension-debugging` и `--remote-debugging-pipe`. Chrome 136 и новее также требуют `--user-data-dir`, если задан `--remote-debugging-pipe`. Без этих аргументов команда завершается ошибкой `unknown error - Method not available`.
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Для Edge используйте `ms:edgeOptions`. Firefox загружает расширение в обычной сессии BiDi и не требует этих аргументов.
 
-## Советы и рекомендации
+## Советы и рекомендации {#tips--tricks}
 
 В следующем разделе собраны полезные советы и рекомендации, которые могут пригодиться при тестировании веб-расширения.
 
-### Тестирование всплывающего окна в Chrome
+### Тестирование всплывающего окна в Chrome {#test-popup-modal-in-chrome}
 
 Если вы определили запись `default_popup` для browser action в [манифесте расширения](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action), вы можете тестировать эту HTML-страницу напрямую, поскольку клик по иконке расширения на верхней панели браузера не сработает. Вместо этого необходимо открыть HTML-файл всплывающего окна напрямую.
 

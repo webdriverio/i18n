@@ -6,7 +6,7 @@ description: "टेस्ट को तेज़ी से चलाने क�
 
 डिफ़ॉल्ट रूप से, WebdriverIO टेस्ट को समानांतर (parallel) में चलाता है और आपकी मशीन पर CPU कोर का अधिकतम उपयोग करने का प्रयास करता है। और भी अधिक समानांतरता प्राप्त करने के लिए, आप एक साथ कई मशीनों पर टेस्ट चलाकर WebdriverIO टेस्ट निष्पादन को और अधिक स्केल कर सकते हैं। हम संचालन के इस मोड को "शार्डिंग" कहते हैं।
 
-## कई मशीनों के बीच टेस्ट की शार्डिंग
+## कई मशीनों के बीच टेस्ट की शार्डिंग {#sharding-tests-between-multiple-machines}
 
 टेस्ट सूट को शार्ड करने के लिए, कमांड लाइन में `--shard=x/y` पास करें। उदाहरण के लिए, सूट को चार शार्ड में विभाजित करने के लिए, जिनमें से प्रत्येक एक चौथाई टेस्ट चलाता है:
 
@@ -19,7 +19,7 @@ npx wdio run wdio.conf.js --shard=4/4
 
 अब, यदि आप इन शार्ड को अलग-अलग कंप्यूटरों पर समानांतर में चलाते हैं, तो आपका टेस्ट सूट चार गुना तेज़ी से पूरा होता है।
 
-## GitHub Actions उदाहरण
+## GitHub Actions उदाहरण {#github-actions-example}
 
 GitHub Actions [`jobs.<job_id>.strategy.matrix`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategymatrix) विकल्प का उपयोग करके [कई जॉब्स के बीच टेस्ट की शार्डिंग](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) का समर्थन करता है। मैट्रिक्स विकल्प दिए गए विकल्पों के हर संभावित संयोजन के लिए एक अलग जॉब चलाएगा।
 

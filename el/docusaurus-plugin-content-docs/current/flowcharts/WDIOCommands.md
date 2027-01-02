@@ -5,7 +5,7 @@ description: "Ακολουθήστε διαγράμματα ροής που δε
 ---
 Αυτό το διάγραμμα ροής παρέχει μια επισκόπηση υψηλού επιπέδου των εντολών run, repl, config και install του @wdio/cli.
 
-## Ανάλυση ορισμάτων CLI
+## Ανάλυση ορισμάτων CLI {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## Η εντολή `run`
+## Η εντολή `run` {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## Οι εντολές `repl`, `install` και `config`
+## Οι εντολές `repl`, `install` και `config` {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

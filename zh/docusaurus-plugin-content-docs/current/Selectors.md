@@ -33,7 +33,7 @@ description: "使用 CSS、文本、XPath、可访问性名称、ARIA 角色及�
 | `$('aria/Submit')` | ✅ 良好 | 良好。与用户和页面的交互方式相似。建议使用翻译文件，以便在翻译更新时测试不会失败。在 WebDriver BiDi 会话中，它使用浏览器的可访问性树。在 Classic 会话中，它会回退到 XPath，在大型页面上可能较慢。 |
 | `$('button=Submit')` | ✅ 始终 | 最佳。与用户和页面的交互方式相似，而且速度快。建议使用翻译文件，以便在翻译更新时测试不会失败。 |
 
-## 严格模式
+## 严格模式 {#strict-mode}
 
 从 v10 开始，[`$`](/docs/api/browser/$) 命令是__严格__的：它只代表恰好一个元素。如果选择器匹配到多个元素，该命令会抛出 `StrictSelectorError`，而不是静默地选择第一个匹配项：
 
@@ -47,7 +47,7 @@ await $('button').click()
 
 该规则适用于[链式调用](#chain-selectors)的每一步，以及 `$` 接受的每一种选择器类型——字符串选择器（包括穿透 shadow DOM 的选择器）、[JS 函数](#js-function)、[移动端选择器](#mobile-selectors)以及[自定义策略](#custom-selector-strategies)引用。
 
-### 不受影响的情况
+### 不受影响的情况 {#what-is-not-affected}
 
 - `$$` 仍然返回零个或多个元素，类型为 [`ElementArray`](/docs/api/browser/$$)。在读取数量或使用 `for...of` 之前，请先 await 该列表（或其 `.length`）。`for await` 可以直接作用于该列表。
 - 专用辅助命令 `custom$`、`shadow$` 和 `react$` 不是严格的——它们仍然返回第一个匹配项，对应的 `$$` 命令也是如此。
@@ -60,7 +60,7 @@ await $('button').click()
 
 :::
 
-## CSS 查询选择器
+## CSS 查询选择器 {#css-query-selector}
 
 如果没有另行指定，WebdriverIO 将使用 [CSS 选择器](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)模式查询元素，例如：
 
@@ -68,7 +68,7 @@ await $('button').click()
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L7-L8
 ```
 
-## 链接文本
+## 链接文本 {#link-text}
 
 要获取包含特定文本的锚元素，请以等号（`=`）开头查询该文本。
 
@@ -84,7 +84,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L16-L18
 ```
 
-## 部分链接文本
+## 部分链接文本 {#partial-link-text}
 
 要查找可见文本部分匹配搜索值的锚元素，
 请在查询字符串前使用 `*=`（例如 `*=driver`）。
@@ -103,7 +103,7 @@ const elem = await $('header h1*=Welcome') // doesn't work!!!
 const elem = await $('header').$('*=driver')
 ```
 
-## 包含特定文本的元素
+## 包含特定文本的元素 {#element-with-certain-text}
 
 同样的技巧也可以应用于元素。此外，还可以在查询中使用 `.=` 或 `.*=` 进行不区分大小写的匹配。
 
@@ -145,7 +145,7 @@ const elem = await $('header h1*=Welcome') // doesn't work!!!
 const elem = await $('header').$('h1*=Welcome')
 ```
 
-## 标签名
+## 标签名 {#tag-name}
 
 要查询具有特定标签名的元素，请使用 `<tag>` 或 `<tag />`。
 
@@ -159,7 +159,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L61-L62
 ```
 
-## Name 属性
+## Name 属性 {#name-attribute}
 
 要查询具有特定 name 属性的元素，请使用 CSS 选择器，例如 `[name="some-name"]`。在移动端会话中，同样的简写会通过 Appium 的 `name` 定位策略发送：
 
@@ -173,7 +173,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 __注意：__ `name` 定位策略是 Appium 的定位器。桌面会话中 `[name="some-name"]` 仍使用 CSS 策略。
 
-## xPath
+## xPath {#xpath}
 
 也可以通过特定的 [xPath](https://developer.mozilla.org/en-US/docs/Web/XPath) 查询元素。
 
@@ -195,7 +195,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L78-L79
 ```
 
-## 可访问性名称选择器
+## 可访问性名称选择器 {#accessibility-name-selector}
 
 通过元素的可访问名称查询元素。可访问名称是元素获得焦点时屏幕阅读器所朗读的内容。可访问名称的值既可以是可见内容，也可以是隐藏的替代文本。
 
@@ -207,7 +207,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::
 
-### 通过 `aria-label` 获取
+### 通过 `aria-label` 获取 {#fetch-by-aria-label}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L1
@@ -217,7 +217,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L86-L87
 ```
 
-### 通过 `aria-labelledby` 获取
+### 通过 `aria-labelledby` 获取 {#fetch-by-aria-labelledby}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L2-L3
@@ -227,7 +227,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L93-L94
 ```
 
-### 通过内容获取
+### 通过内容获取 {#fetch-by-content}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L4
@@ -237,7 +237,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L100-L101
 ```
 
-### 通过标题获取
+### 通过标题获取 {#fetch-by-title}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L5
@@ -247,7 +247,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L107-L108
 ```
 
-### 通过 `alt` 属性获取
+### 通过 `alt` 属性获取 {#fetch-by-alt-property}
 
 ```html reference
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/aria.html#L6
@@ -257,7 +257,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L114-L115
 ```
 
-## 角色选择器
+## 角色选择器 {#role-selector}
 
 通过元素的 ARIA 角色和可访问名称查询元素，就像屏幕阅读器描述它们的方式一样："*Add to cart* 按钮"。当类名、测试 id 或 DOM 结构发生变化时，角色加名称的组合仍能保持匹配。
 
@@ -284,7 +284,7 @@ await dialog.$('role/button[name="Pay now"]').click()
 
 在 WebDriver Classic 会话中，以及当浏览器不支持角色定位器时，WebdriverIO 会使用 [`dom-accessibility-api`](https://github.com/eps1lon/dom-accessibility-api)（Testing Library 所使用的实现）在页面中计算角色和可访问名称。与浏览器的做法一致，没有标签的文本字段以其 `placeholder` 命名。角色选择器在原生移动应用上下文中不可用，请在该场景下使用 [accessibility id](#accessibility-id)。
 
-## ARIA - Role 属性
+## ARIA - Role 属性 {#aria---role-attribute}
 
 要基于 [ARIA 角色](https://www.w3.org/TR/html-aria/#docconformance)查询元素，你可以直接将元素的角色（如 `[role=button]`）指定为选择器参数。此选择器根据元素名称和属性来近似推断角色。建议优先使用[角色选择器](#role-selector)，它使用浏览器计算出的角色，并且还能匹配可访问名称：
 
@@ -296,7 +296,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L131-L132
 ```
 
-## ID 属性
+## ID 属性 {#id-attribute}
 
 WebDriver 协议不支持 "id" 定位策略，应改用 CSS 或 xPath 选择器策略通过 ID 查找元素。
 
@@ -314,7 +314,7 @@ const button = await $('//*[@id="someid"]')
 const button = await $('id=resource-id/iosname')
 ```
 
-## JS 函数
+## JS 函数 {#js-function}
 
 你还可以使用 JavaScript 函数通过 Web 原生 API 获取元素。当然，这只能在 Web 上下文中进行（例如 `browser`，或移动端中的 Web 上下文）。
 
@@ -330,7 +330,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L139-L143
 ```
 
-## 深度选择器
+## 深度选择器 {#deep-selectors}
 
 :::warning
 
@@ -352,13 +352,13 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7efbd9ae292201d/selectors/example.js#L147-L149
 ```
 
-## 移动端选择器
+## 移动端选择器 {#mobile-selectors}
 
 对于混合移动端测试，在执行命令之前，自动化服务器必须处于正确的*上下文*中。对于自动化手势操作，驱动程序最好设置为原生上下文。但要从 DOM 中选择元素，驱动程序需要设置为平台的 webview 上下文。只有*这时*才能使用上述方法。
 
 对于原生移动端测试，无需在上下文之间切换，因为你必须使用移动端策略并直接使用底层设备自动化技术。当测试需要对查找元素进行细粒度控制时，这尤其有用。
 
-### Android UiAutomator
+### Android UiAutomator {#android-uiautomator}
 
 Android 的 UI Automator 框架提供了多种查找元素的方法。你可以使用 [UI Automator API](https://developer.android.com/tools/testing-support-library/index.html#uia-apis)，特别是 [UiSelector 类](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector)来定位元素。在 Appium 中，你将 Java 代码以字符串形式发送到服务器，服务器在应用环境中执行它，并返回一个或多个元素。
 
@@ -368,7 +368,7 @@ const button = await $(`android=${selector}`)
 await button.click()
 ```
 
-### Android DataMatcher 和 ViewMatcher（仅限 Espresso）
+### Android DataMatcher 和 ViewMatcher（仅限 Espresso） {#android-datamatcher-and-viewmatcher-espresso-only}
 
 Android 的 DataMatcher 策略提供了一种通过 [Data Matcher](https://developer.android.com/reference/android/support/test/espresso/DataInteraction) 查找元素的方法
 
@@ -391,7 +391,7 @@ const menuItem = await $({
 await menuItem.click()
 ```
 
-### Android View Tag（仅限 Espresso）
+### Android View Tag（仅限 Espresso） {#android-view-tag-espresso-only}
 
 view tag 策略提供了一种通过 [tag](https://developer.android.com/reference/android/support/test/espresso/matcher/ViewMatchers.html#withTagValue%28org.hamcrest.Matcher%3Cjava.lang.Object%3E%29) 查找元素的便捷方法。
 
@@ -400,7 +400,7 @@ const elem = await $('-android viewtag:tag_identifier')
 await elem.click()
 ```
 
-### iOS UIAutomation
+### iOS UIAutomation {#ios-uiautomation}
 
 在自动化 iOS 应用时，可以使用 Apple 的 [UI Automation 框架](https://developer.apple.com/library/prerelease/tvos/documentation/DeveloperTools/Conceptual/InstrumentsUserGuide/UIAutomation.html)查找元素。
 
@@ -414,7 +414,7 @@ await button.click()
 
 你还可以在 Appium 的 iOS UI Automation 中使用谓词搜索来进一步细化元素选择。详情请参见[此处](https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/ios/ios-predicate.md)。
 
-### iOS XCUITest 谓词字符串和类链
+### iOS XCUITest 谓词字符串和类链 {#ios-xcuitest-predicate-strings-and-class-chains}
 
 在 iOS 10 及更高版本中（使用 `XCUITest` 驱动程序），你可以使用[谓词字符串](https://github.com/facebook/WebDriverAgent/wiki/Predicate-Queries-Construction-Rules)：
 
@@ -432,7 +432,7 @@ const button = await $(`-ios class chain:${selector}`)
 await button.click()
 ```
 
-### Android UiAutomator2 谓词字符串和类链
+### Android UiAutomator2 谓词字符串和类链 {#android-uiautomator2-predicate-strings-and-class-chains}
 
 使用 `appium-uiautomator2-driver` 10.2.0 及更高版本时，你可以使用 `-android predicate string` 定位策略：
 
@@ -450,7 +450,7 @@ const button = await $(`-android class chain:${selector}`)
 await button.click()
 ```
 
-### Accessibility ID
+### Accessibility ID {#accessibility-id}
 
 `accessibility id` 定位策略旨在读取 UI 元素的唯一标识符。其优点是在本地化或任何其他可能改变文本的过程中不会发生变化。此外，如果功能相同的元素具有相同的 accessibility id，它还有助于创建跨平台测试。
 
@@ -464,7 +464,7 @@ const elem = await $('~my_accessibility_identifier')
 await elem.click()
 ```
 
-### Class Name
+### Class Name {#class-name}
 
 `class name` 策略是一个表示当前视图上 UI 元素的 `string`。
 
@@ -481,7 +481,7 @@ await $('android.widget.DatePicker').click()
 await $('CYIPushButtonView').click()
 ```
 
-## 链式选择器
+## 链式选择器 {#chain-selectors}
 
 如果你想让查询更加具体，可以将选择器串联起来，直到找到正确的
 元素。如果你在实际命令之前调用 `element`，WebdriverIO 将从该元素开始查询。
@@ -516,7 +516,7 @@ await $('CYIPushButtonView').click()
 await $('.row .entry:nth-child(2)').$('button*=Add').click()
 ```
 
-### Appium 图像选择器
+### Appium 图像选择器 {#appium-image-selector}
 
 使用 `-image` 定位策略，可以向 Appium 发送一个代表你想要访问的元素的图像文件。
 
@@ -538,7 +538,7 @@ iPhone 上，也会发生在配备 Retina 显示屏的 Mac 上，因为其 DPR �
 你可以通过更新 Appium 服务器设置来解决此问题，相关设置请参阅 [Appium 文档](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings)，
 详细解释请参阅[此评论](https://github.com/webdriverio/webdriverio/issues/6097#issuecomment-726675579)。
 
-## React 选择器
+## React 选择器 {#react-selectors}
 
 WebdriverIO 提供了一种基于组件名称选择 React 组件的方法。为此，你可以选择两个命令：`react$` 和 `react$$`。
 
@@ -548,7 +548,7 @@ WebdriverIO 提供了一种基于组件名称选择 React 组件的方法。为�
 
 这些命令适用于 React 16 到 19，支持使用 `createRoot` 或 `ReactDOM.render` 启动的应用。它们读取当前渲染的组件，因此也能找到因状态变化而新增的组件。如果 React 尚未渲染页面的根节点，它们最多会等待 5 秒。
 
-#### 基本示例
+#### 基本示例 {#basic-example}
 
 ```jsx
 // index.jsx
@@ -580,7 +580,7 @@ const myCmp = await browser.react$('MyComponent')
 
 现在 WebdriverIO 元素已存储在 `myCmp` 变量中，你可以对其执行元素命令。
 
-#### 过滤组件
+#### 过滤组件 {#filtering-components}
 
 你可以按组件的 props 和/或 state 过滤选择结果。为此，请在命令的第二个参数中传入 `props` 和/或 `state`。
 
@@ -627,7 +627,7 @@ const myCmp = await browser.react$('MyComponent', {
 
 当过滤器中组件也具有的每个键都匹配时，过滤器即匹配。组件不具有的键会被忽略。嵌套对象以同样的方式匹配，而数组只要与组件的数组有一个共同值即为匹配。`null`、`false` 和 `0` 匹配相同的值。对于使用 hooks 的函数组件，state 是第一个 hook（`useState` 或 `useReducer`）的状态：如果第一个 hook 是其他 hook，例如 `useRef`，则 state 过滤器不会匹配。同时指定 `props` 和 `state` 时，组件必须同时匹配两者。
 
-#### 选择器规则
+#### 选择器规则 {#selector-rules}
 
 - `*` 匹配一个或多个字符：`browser.react$$('My*')` 会找到 `MyComponent` 和 `MyOtherComponent`。
 - 以空格分隔的名称用于查找位于另一个组件内部的组件：`browser.react$$('List Item')` 会找到 `List` 内的每个 `Item`。
@@ -642,7 +642,7 @@ const myCmp = await browser.react$('MyComponent', {
 - 仅渲染文本的组件会生成文本节点。在 WebDriver Classic 中，文本节点无法被返回，命令会失败并报错 `javascript error: circular reference`。
 - 当 React 正在对服务端渲染页面的 `Suspense` 边界进行 hydrate 时，其内部的组件尚不存在。请等待页面完成 hydrate。
 
-#### 处理 `React.Fragment`
+#### 处理 `React.Fragment` {#dealing-with-reactfragment}
 
 使用 `react$` 命令选择 React [fragments](https://reactjs.org/docs/fragments.html) 时，WebdriverIO 会返回该组件的第一个子元素作为组件的节点。如果使用 `react$$`，你将获得一个包含 fragments 内所有与选择器匹配的 HTML 节点的数组。
 
@@ -680,7 +680,7 @@ await browser.react$$('MyComponent') // returns the WebdriverIO Elements for the
 
 **注意：** 如果你有多个 `MyComponent` 实例，并使用 `react$$` 选择这些 fragment 组件，你将得到一个包含所有节点的一维数组。换句话说，如果你有 3 个 `<MyComponent />` 实例，你将得到一个包含六个 WebdriverIO 元素的数组。
 
-## 自定义选择器策略
+## 自定义选择器策略 {#custom-selector-strategies}
 
 
 如果你的应用需要以特定方式获取元素，你可以自行定义一个自定义选择器策略，并通过 `custom$` 和 `custom$$` 使用它。为此，请在测试开始时注册一次你的策略，例如在 `before` hook 中：

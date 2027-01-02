@@ -99,7 +99,7 @@ export default class CustomWorkerService implements Services.ServiceInstance {
 }
 ```
 
-## Villkorliga worker-tjänster
+## Villkorliga worker-tjänster {#conditional-worker-services}
 
 En tjänst kan avgöra om dess worker-kod behövs för en testkörning eller för en viss worker. Det finns två valfria kontroller:
 
@@ -144,7 +144,7 @@ Båda kontrollerna kan returnera ett booleskt värde eller ett promise av ett bo
 
 Om någon av kontrollerna kastar ett fel eller avvisas misslyckas initieringen av tjänsten med ett fel som identifierar tjänsten. Detta skiljer sig från fel som kastas av tjänste-hooks, vilka beskrivs nedan.
 
-## Felhantering i tjänster
+## Felhantering i tjänster {#service-error-handling}
 
 Ett fel som kastas under en tjänste-hook loggas medan runnern fortsätter. Om en hook i din tjänst är kritisk för uppsättningen eller nedmonteringen av testrunnern kan `SevereServiceError`, som exponeras från paketet `webdriverio`, användas för att stoppa runnern.
 
@@ -164,7 +164,7 @@ export default class CustomServiceLauncher {
 
 I hookarna `beforeTest` och `afterTest` får en `SevereServiceError` det aktuella testet att misslyckas snarare än runnern, som fortsätter med nästa test. Detta gäller Mocha- och Jasmine-tester som körs i Node.js; med [browser runner](./Runner.md#browser-runner) loggas felet endast.
 
-## Importera tjänst från modul
+## Importera tjänst från modul {#import-service-from-module}
 
 Det enda som nu återstår för att använda denna tjänst är att tilldela den till egenskapen `services`.
 
@@ -193,7 +193,7 @@ export const config = {
 }
 ```
 
-## Publicera tjänst på NPM
+## Publicera tjänst på NPM {#publish-service-on-npm}
 
 För att göra tjänster enklare att använda och upptäcka för WebdriverIO-communityn, följ dessa rekommendationer:
 
@@ -213,7 +213,7 @@ export const config = {
 }
 ```
 
-### Lägg till publicerad tjänst i WDIO CLI och dokumentationen
+### Lägg till publicerad tjänst i WDIO CLI och dokumentationen {#add-published-service-to-wdio-cli-and-docs}
 
 Vi uppskattar verkligen varje nytt plugin som kan hjälpa andra att köra bättre tester! Om du har skapat ett sådant plugin, överväg gärna att lägga till det i vår CLI och dokumentation så att det blir lättare att hitta.
 

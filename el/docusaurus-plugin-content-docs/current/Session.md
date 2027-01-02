@@ -16,7 +16,7 @@ npx wdio session close
 
 Το session ονομάζεται `default`. Περάστε `-s <name>` μόνο όταν χρειάζεστε δύο sessions ταυτόχρονα. Η σελίδα [targets](/docs/session/targets) χειρίζεται ένα Expo guinea pig σε ένα headed παράθυρο Chrome και σε ένα παράθυρο Electron, και τα δύο σε μέγεθος desktop. Οι εντολές Android και iOS για την ίδια εφαρμογή βρίσκονται στην ίδια σελίδα.
 
-## Εγκατάσταση
+## Εγκατάσταση {#install}
 
 Το `wdio session` αποτελεί μέρος του WebdriverIO CLI. Το `npx wdio` εγκαθιστά το unscoped πακέτο [`wdio`](https://www.npmjs.com/package/wdio) και εκτελεί αυτό το CLI. Δεν χρειάζεται να εγκαταστήσετε εσείς το `@wdio/session`.
 
@@ -41,7 +41,7 @@ npx wdio session skill --install .
 
 Το `npx wdio session doctor` ελέγχει το Node.js, τον browser, το Appium, τα SDKs και τα cloud credentials. Το `doctor <target>` ελέγχει μόνο ό,τι χρειάζεται το συγκεκριμένο target. Η διεργασία τερματίζει με κωδικό 1 όταν αποτύχει κάποιος έλεγχος.
 
-## Ανοίξτε μια σελίδα και αλληλεπιδράστε με αυτή
+## Ανοίξτε μια σελίδα και αλληλεπιδράστε με αυτή {#open-a-page-and-act-on-it}
 
 Ανοίξτε headless Chrome (προσθέστε `--headed` για να εμφανιστεί το παράθυρο). Το `open` εμφανίζει τα interactive στοιχεία της σελίδας:
 
@@ -58,7 +58,7 @@ npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 
 Τα `open firefox`, `open edge` και `open safari` δέχονται το ίδιο URL. Οι Chrome, Firefox και Edge κατεβαίνουν κατά την πρώτη χρήση αν δεν είναι εγκατεστημένοι. Το τοπικό Safari απαιτεί macOS. Το Safari στο cloud ή απομακρυσμένα λειτουργεί από οποιονδήποτε host.
 
-### Android
+### Android {#android}
 
 Τα Android και iOS εκτελούνται μέσω Appium 3. Το `doctor android` αναφέρει έναν server ή driver που λείπει, μαζί με την εντολή εγκατάστασης.
 
@@ -71,7 +71,7 @@ npx wdio session tap e3
 
 iOS: `open ios --bundle-id com.example.shop`. Native desktop: `open macos --bundle-id com.example.shop` και `open windows --app Root`.
 
-### Electron
+### Electron {#electron}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -81,7 +81,7 @@ npx wdio session click e2
 
 Τα `open tauri ./my-app` και `open dioxus ./my-app` χρειάζονται τον driver τους στο `PATH`. Σε Linux χωρίς `DISPLAY` ή `WAYLAND_DISPLAY`, εγκαταστήστε Xvfb ή weston.
 
-## Παρατήρηση και refs
+## Παρατήρηση και refs {#observation-and-refs}
 
 | Εντολή | Χρησιμοποιήστε τη για |
 | --- | --- |
@@ -96,7 +96,7 @@ npx wdio session click e2
 
 Τα refs προέρχονται από το πιο πρόσφατο snapshot. Μετά από πλοήγηση, πάρτε ξανά snapshot. Ένα παλιό ref αποτυγχάνει με `REF_STALE`. Ένα άγνωστο ref αποτυγχάνει με `REF_NOT_FOUND`.
 
-## `exec`
+## `exec` {#exec}
 
 Το `exec` εκτελεί κώδικα WebdriverIO. Χρησιμοποιείτε πάντα `await` στις εντολές. Το `$` επιστρέφει ένα στοιχείο και προκαλεί σφάλμα όταν λείπει. Δεν υπάρχει sync mode ούτε `browser.element`.
 
@@ -109,7 +109,7 @@ JS
 
 Βάλτε assertions στο `exec` με το `expect-webdriverio`. Χρησιμοποιήστε το `visual check <tag>` (απαιτεί το `@wdio/visual-service`) όταν το ερώτημα αφορά την εμφάνιση της οθόνης.
 
-## Εξαγωγή
+## Εξαγωγή {#export}
 
 Το `export` γράφει ένα spec από τα καταγεγραμμένα βήματα. Τα refs αντικαθίστανται με σταθερούς selectors.
 
@@ -121,7 +121,7 @@ npx wdio session close
 
 Τα `open firefox`, `open edge` και `open safari` δέχονται το ίδιο URL. Τα υπόλοιπα targets, τα snapshots, το `exec`, η εξαγωγή και μια παυμένη εκτέλεση test καλύπτονται σε ξεχωριστές σελίδες αυτής της ενότητας.
 
-## Αυτή η ενότητα
+## Αυτή η ενότητα {#this-section}
 
 | Σελίδα | Χρησιμοποιήστε τη για |
 | --- | --- |
@@ -132,7 +132,7 @@ npx wdio session close
 | [Debug ενός test](/docs/session/debug) | `wdio run --debug=agent` και `wdio repl --session` |
 | [Εντολές](/docs/session-commands) | Κάθε ενέργεια και flag |
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 | Μήνυμα | Τι να κάνετε |
 | --- | --- |
@@ -146,7 +146,7 @@ npx wdio session close
 
 Κωδικοί εξόδου: 0 επιτυχία, 1 η ενέργεια απέτυχε, 2 λανθασμένη χρήση, 3 λείπει κάποιο dependency ή credentials, 4 δεν υπάρχει session με αυτό το όνομα.
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - [Targets](/docs/session/targets) — ανοίξτε έναν browser, μια εφαρμογή Android ή iOS, ή ένα παράθυρο Electron
 - [WebdriverIO για Coding Agents](/docs/ai-agents) — skill, τεκμηρίωση και κανόνες project

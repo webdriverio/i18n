@@ -8,7 +8,7 @@ description: "Προσθέστε αυτοματοποιημένους ελέγχ
 
 Μπορείτε εύκολα να ενσωματώσετε τεστ προσβασιμότητας στις σουίτες τεστ WebdriverIO χρησιμοποιώντας τη [λειτουργία Automated tests του BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-## Πλεονεκτήματα των Automated Tests στο BrowserStack Accessibility Testing
+## Πλεονεκτήματα των Automated Tests στο BrowserStack Accessibility Testing {#advantages-of-automated-tests-in-browserstack-accessibility-testing}
 
 Για να χρησιμοποιήσετε τα Automated tests στο BrowserStack Accessibility Testing, τα τεστ σας πρέπει να εκτελούνται στο BrowserStack Automate.
 
@@ -19,7 +19,7 @@ description: "Προσθέστε αυτοματοποιημένους ελέγχ
 * Δεν απαιτείται καμία επιπλέον συντήρηση για τον έλεγχο προσβασιμότητας.
 * Κατανοήστε τις ιστορικές τάσεις και αποκτήστε πληροφορίες για κάθε test case.
 
-## Ξεκινώντας με το BrowserStack Accessibility Testing
+## Ξεκινώντας με το BrowserStack Accessibility Testing {#get-started-with-browserstack-accessibility-testing}
 
 Ακολουθήστε αυτά τα βήματα για να ενσωματώσετε τις σουίτες τεστ WebdriverIO με το Accessibility Testing του BrowserStack:
 

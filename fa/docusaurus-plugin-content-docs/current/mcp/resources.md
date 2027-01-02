@@ -6,16 +6,16 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 منابع MCP دسترسی فقط‌خواندنی به وضعیت زنده نشست را فراهم می‌کنند. برخلاف ابزارها، منابع هر زمان که مدل هوش مصنوعی بخواهد توسط آن دریافت می‌شوند؛ آن‌ها هیچ عملی را اجرا نمی‌کنند. همه منابع از طرح URI `wdio://` استفاده می‌کنند.
 
-## چه زمانی از منابع و چه زمانی از ابزارها استفاده کنیم
+## چه زمانی از منابع و چه زمانی از ابزارها استفاده کنیم {#when-to-use-resources-vs-tools}
 
 - **منابع** — وضعیت محیطی که با تعامل شما تغییر می‌کند: عناصر فعلی، اسکرین‌شات، کوکی‌ها، درخت دسترسی‌پذیری. پیش از انجام هر عملی آن‌ها را بخوانید تا بفهمید چه چیزی روی صفحه است.
 - **ابزارها** — اعمالی که وضعیت را تغییر می‌دهند: کلیک، پیمایش، تنظیم مقدار.
 
 برای یافتن عناصر، `wdio://session/current/elements` را به `get_screenshot` ترجیح دهید؛ این منبع انتخابگرهای آماده استفاده را برمی‌گرداند و توکن‌های بسیار کمتری مصرف می‌کند.
 
-## تاریخچه نشست‌ها
+## تاریخچه نشست‌ها {#session-history}
 
-### `wdio://sessions`
+### `wdio://sessions` {#wdiosessions}
 
 فهرست همه نشست‌های مرورگر و اپلیکیشن به همراه فراداده و تعداد گام‌ها.
 
@@ -36,31 +36,31 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/steps`
+### `wdio://session/current/steps` {#wdiosessioncurrentsteps}
 
 گزارش گام‌ها در قالب JSON برای نشست فعال فعلی. شامل همه گام‌های خودکارسازی ثبت‌شده به همراه نام ابزارها، پارامترها و برچسب‌های زمانی است.
 
 ---
 
-### `wdio://session/current/code`
+### `wdio://session/current/code` {#wdiosessioncurrentcode}
 
 کد جاوااسکریپت WebdriverIO تولیدشده برای نشست فعال فعلی. به‌طور خودکار از گام‌های ثبت‌شده تولید می‌شود. آن را در یک فایل تست WebdriverIO قرار دهید تا نشست دوباره اجرا شود.
 
 ---
 
-### `wdio://session/{sessionId}/steps`
+### `wdio://session/{sessionId}/steps` {#wdiosessionsessionidsteps}
 
 گزارش گام‌ها برای یک نشست مشخص بر اساس شناسه. قالب URI — `{sessionId}` را با شناسه‌ای از `wdio://sessions` جایگزین کنید.
 
 ---
 
-### `wdio://session/{sessionId}/code`
+### `wdio://session/{sessionId}/code` {#wdiosessionsessionidcode}
 
 کد جاوااسکریپت WebdriverIO تولیدشده برای یک نشست مشخص بر اساس شناسه. قالب URI — `{sessionId}` را با شناسه‌ای از `wdio://sessions` جایگزین کنید.
 
-## وضعیت زنده صفحه (نشست فعلی)
+## وضعیت زنده صفحه (نشست فعلی) {#live-page-state-current-session}
 
-### `wdio://session/current/elements`
+### `wdio://session/current/elements` {#wdiosessioncurrentelements}
 
 عناصر قابل تعامل در صفحه فعلی. انتخابگرهای آماده استفاده، متن عناصر و اطلاعات نمایان‌بودن را برمی‌گرداند.
 
@@ -70,7 +70,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/accessibility`
+### `wdio://session/current/accessibility` {#wdiosessioncurrentaccessibility}
 
 درخت دسترسی‌پذیری برای صفحه فعلی. به‌طور پیش‌فرض همه گره‌ها را به همراه ویژگی‌های نقش، نام، انتخابگر و وضعیت برمی‌گرداند. فقط برای مرورگر. در موبایل از `wdio://session/current/elements` استفاده کنید.
 
@@ -94,7 +94,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/screenshot`
+### `wdio://session/current/screenshot` {#wdiosessioncurrentscreenshot}
 
 اسکرین‌شات صفحه یا نمایشگر فعلی به صورت تصویر کدگذاری‌شده با base64. به‌طور خودکار تغییر اندازه (حداکثر 2000px) و فشرده‌سازی (حداکثر 1 MB) می‌شود.
 
@@ -102,7 +102,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/cookies`
+### `wdio://session/current/cookies` {#wdiosessioncurrentcookies}
 
 همه کوکی‌های نشست مرورگر فعلی.
 
@@ -121,7 +121,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/tabs`
+### `wdio://session/current/tabs` {#wdiosessioncurrenttabs}
 
 همه زبانه‌های باز مرورگر در نشست فعلی. فقط برای مرورگر.
 
@@ -140,7 +140,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/contexts`
+### `wdio://session/current/contexts` {#wdiosessioncurrentcontexts}
 
 زمینه‌های خودکارسازی موجود (NATIVE_APP، WEBVIEW). فقط برای موبایل.
 
@@ -150,7 +150,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/context`
+### `wdio://session/current/context` {#wdiosessioncurrentcontext}
 
 زمینه خودکارسازی فعال فعلی. فقط برای موبایل.
 
@@ -160,7 +160,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/app-state/{bundleId}`
+### `wdio://session/current/app-state/{bundleId}` {#wdiosessioncurrentapp-statebundleid}
 
 وضعیت چرخه حیات اپلیکیشن برای یک bundle ID مشخص. فقط برای موبایل. قالب URI — `{bundleId}` را با یک bundle ID در iOS یا نام بسته در Android جایگزین کنید.
 
@@ -175,7 +175,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/geolocation`
+### `wdio://session/current/geolocation` {#wdiosessioncurrentgeolocation}
 
 موقعیت جغرافیایی جایگزین فعلی دستگاه که توسط `set_geolocation` تنظیم شده است.
 
@@ -189,7 +189,7 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/logs`
+### `wdio://session/current/logs` {#wdiosessioncurrentlogs}
 
 لاگ‌های نشست فعلی. پیام‌های کنسول مرورگر و استثناهای جاوااسکریپت (نشست‌های Chromium)، خروجی logcat (Android) یا crash/syslog (iOS) را برمی‌گرداند.
 
@@ -205,13 +205,13 @@ description: "وضعیت زنده نشست، تاریخچه نشست‌ها و �
 
 ---
 
-### `wdio://session/current/capabilities`
+### `wdio://session/current/capabilities` {#wdiosessioncurrentcapabilities}
 
 قابلیت‌های (capabilities) خامی که سرور WebDriver یا Appium برای نشست فعلی برگردانده است. برای اشکال‌زدایی از آن استفاده کنید؛ مقادیر واقعی پذیرفته‌شده توسط درایور، از جمله مقادیر پیش‌فرض اعمال‌شده توسط ارائه‌دهنده ابری یا Appium را نشان می‌دهد.
 
-## ارائه‌دهندگان ابری
+## ارائه‌دهندگان ابری {#cloud-providers}
 
-### `wdio://browserstack/local-binary`
+### `wdio://browserstack/local-binary` {#wdiobrowserstacklocal-binary}
 
 URL دانلود مخصوص هر پلتفرم و دستورالعمل‌های راه‌اندازی daemon برای فایل اجرایی BrowserStack Local. پیش از استفاده از `tunnel: true` یا `tunnel: "external"` همراه با `provider: "browserstack"` این را بخوانید؛ این منبع شامل دستورات دقیق برای سیستم‌عامل و معماری شماست.
 
@@ -231,7 +231,7 @@ URL دانلود مخصوص هر پلتفرم و دستورالعمل‌های �
 
 ---
 
-### `wdio://saucelabs/local-binary`
+### `wdio://saucelabs/local-binary` {#wdiosaucelabslocal-binary}
 
 URL دانلود مخصوص هر پلتفرم و دستورالعمل‌های راه‌اندازی daemon برای Sauce Connect Proxy. پیش از استفاده از `tunnel: "external"` همراه با `provider: "saucelabs"` این را بخوانید؛ برای `tunnel: true`، SDK به‌طور خودکار Sauce Connect را مدیریت می‌کند.
 
@@ -251,7 +251,7 @@ URL دانلود مخصوص هر پلتفرم و دستورالعمل‌های �
 
 ---
 
-### `wdio://testmu/local-binary`
+### `wdio://testmu/local-binary` {#wdiotestmulocal-binary}
 
 URL دانلود مخصوص هر پلتفرم و دستورالعمل‌های راه‌اندازی daemon برای TestMu Tunnel. فقط برای `tunnel: "external"` همراه با `provider: "testmu"` لازم است — برای `tunnel: true`، SDK به‌طور خودکار تونل را از طریق `@lambdatest/node-tunnel` مدیریت می‌کند.
 
@@ -271,7 +271,7 @@ URL دانلود مخصوص هر پلتفرم و دستورالعمل‌های �
 
 ---
 
-### `wdio://testingbot/local-binary`
+### `wdio://testingbot/local-binary` {#wdiotestingbotlocal-binary}
 
 URL دانلود و دستورالعمل‌های راه‌اندازی daemon برای TestingBot Tunnel. این تونل یک فایل JAR جاوای چندسکویی است (به Java 11+ نیاز دارد). فقط برای `tunnel: "external"` همراه با `provider: "testingbot"` لازم است — برای `tunnel: true`، SDK به‌طور خودکار تونل را از طریق `testingbot-tunnel-launcher` مدیریت می‌کند.
 
@@ -292,16 +292,16 @@ URL دانلود و دستورالعمل‌های راه‌اندازی daemon �
 }
 ```
 
-## مستندات WebdriverIO
+## مستندات WebdriverIO {#webdriverio-documentation}
 
 منابع مستندات، مستندات رسمی WebdriverIO را ارائه می‌دهند. این مجموعه از `https://webdriver.io/llms-full.txt` دریافت شده و به‌صورت محلی کش می‌شود؛ `WDIO_MCP_CACHE_DIR` محل کش را تغییر می‌دهد. زمانی که گزیده‌ای از `query_docs` کافی نیست، از این منابع استفاده کنید.
 
-### `wdio://docs/index`
+### `wdio://docs/index` {#wdiodocsindex}
 
 همه صفحات مستندات به صورت خطوط جداشده با tab: عنوان، مسیر منبع و slug. پیش از جستجو با `query_docs` عنوان دقیق را اینجا پیدا کنید، سپس صفحه را از طریق `wdio://docs/page/{slug}` بخوانید. صفحاتی که مسیری در سایت مستندات ندارند حذف می‌شوند، زیرا بخش‌هایی از صفحات بسته‌های شخص ثالث هستند و slug ندارند.
 
 ---
 
-### `wdio://docs/page/{slug}`
+### `wdio://docs/page/{slug}` {#wdiodocspageslug}
 
 قالب URI: `{slug}` را با یک slug از `wdio://docs/index` جایگزین کنید. صفحه را به صورت markdown برمی‌گرداند که در 40,000 کاراکتر همراه با یک یادداشت کوتاه می‌شود. slug همان مسیر صفحه بدون `/` ابتدایی است که هر `/` باقی‌مانده در آن با `~` جایگزین شده است. برای مثال، `/docs/appium.md` به `docs~appium.md` تبدیل می‌شود. یک slug ناشناخته، پیامی به صورت متن ساده برمی‌گرداند.

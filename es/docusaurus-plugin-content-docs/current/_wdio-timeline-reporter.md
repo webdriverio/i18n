@@ -12,11 +12,11 @@ custom_edit_url: https://github.com/QualityOps/wdio-timeline-reporter/edit/maste
 
 ![example.png](https://github.com/QualityOps/wdio-timeline-reporter/blob/master/./images/example.png)
 
-## ¿Por qué?
+## ¿Por qué? {#why}
 
 Porque pasamos mucho tiempo depurando pruebas fallidas, alternando entre la salida de la terminal y la visualización de capturas de pantalla de errores, etc. Este reporter agrega toda la información típica que necesitarás en un solo informe. Ejecuta pruebas y obtén una agradable línea de tiempo de eventos que puedes revisar para verificar que todo se ve bien.
 
-#### Las características incluyen:
+#### Las características incluyen: {#features-include}
 
 - Funciona muy bien con frameworks Mocha y Jasmine. También funciona con Cucumber, pero cada paso se reportará como una prueba
 - Resumen claro de los resultados de las pruebas
@@ -31,7 +31,7 @@ Puedes encontrar un ejemplo de informe html [aquí](http://htmlpreview.github.io
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí](http://webdriver.io/guide/getstarted/install.html).
 
-## Instalación
+## Instalación {#installation}
 
 **PARA LA VERSIÓN COMPATIBLE CON WEBDRIVERIO V4 VER [AQUÍ](https://github.com/QualityOps/wdio-timeline-reporter/tree/v4)**
 
@@ -49,7 +49,7 @@ Se añadirá una dependencia a tu `package.json`
 }
 ```
 
-### Uso
+### Uso {#usage}
 
 Añade `timeline` al array de reporters en tu archivo de configuración wdio.
 
@@ -70,7 +70,7 @@ exports.config = {
 };
 ```
 
-### Opciones del Reporter
+### Opciones del Reporter {#reporter-options}
 
 Si deseas cambiar la configuración predeterminada del reporter, añade un objeto literal reporterOptions al array timeline bajo reporters como se muestra a continuación.
 
@@ -87,11 +87,11 @@ Si deseas cambiar la configuración predeterminada del reporter, añade un objet
 | 7.    | valor para disminuir el número total de píxeles. Solo relevante si la opción `resize` es true. Valor predeterminado `1`. Valores válidos `1 - 5`                                                                 |
 | 8.    | con qué frecuencia tomar capturas de pantalla. Los valores admitidos son `on:error`, `before:click`, `none`. El valor predeterminado es `none`. `before:click` es una gran opción para crear una línea de tiempo de capturas de pantalla de la aplicación bajo prueba. |
 
-### Añadir información adicional al contexto de la prueba
+### Añadir información adicional al contexto de la prueba {#add-additional-information-to-test-context}
 
 Es posible añadir información adicional a una prueba usando el método estático `addContext`. Esto puede ser útil para añadir información importante que podría ayudar a depurar pruebas fallidas, por ejemplo, un usuario creado durante la ejecución de la prueba con un nombre de usuario dinámico
 
-#### Uso básico
+#### Uso básico {#basic-usage}
 
 El método estático `TimelineReporter.addContext` acepta un parámetro de cadena o un objeto literal con dos propiedades `title` y `value`, por ejemplo:
 
@@ -101,7 +101,7 @@ El método estático `TimelineReporter.addContext` acepta un parámetro de caden
 
 value también puede ser un enlace
 
-##### Ejemplo con Mocha
+##### Ejemplo con Mocha {#mocha-example}
 
 ```js
 const TimelineReporter = require('wdio-timeline-reporter').default;
@@ -126,6 +126,6 @@ describe('Suite', function() {
 });
 ```
 
-## Agradecimiento
+## Agradecimiento {#acknowledgement}
 
 Me gustaría dar un reconocimiento a los autores y mantenedores de [wdio-json-reporter](https://github.com/fijijavis/wdio-json-reporter). Revisar su solución para v5 ayudó a acelerar mi trabajo

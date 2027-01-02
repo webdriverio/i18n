@@ -14,7 +14,7 @@ description: "Εντοπίστε και αλληλεπιδράστε με στο
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Πώς λειτουργεί
+### Πώς λειτουργεί {#how-does-it-work}
 
 Αυτή η υπηρεσία θα
 

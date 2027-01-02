@@ -6,7 +6,7 @@ description: Escreva passos de teste como intenção com browser.act() e leia da
 
 O `@wdio/ai-service` permite que um teste descreva um passo em vez de programá-lo: `browser.act('Add a blue shirt to the cart')` pede ao seu modelo que o execute, registra os comandos WebdriverIO que ele executou e os reproduz a partir de um arquivo de cache em todas as execuções seguintes. O modelo só é chamado novamente quando a página mudou e um passo registrado não pode mais ser reparado sem ele. Use-o para fluxos cuja marcação muda com frequência, ou para colocar um teste em funcionamento antes de conhecer os seletores. Use comandos WebdriverIO comuns para tudo o que você já sabe programar.
 
-## Configurar o serviço
+## Configurar o serviço {#set-up-the-service}
 
 Instale o serviço e o pacote LangChain do seu provedor de modelo:
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` abre uma sessão WebDriver BiDi. O serviço também funciona com WebDriver Classic, mas o BiDi permite verificar o que cada passo fez e ler as respostas de API da página. Consulte a página [AI Service](/docs/ai-service) para ver todas as opções e provedores, incluindo modelos locais via Ollama.
 
-## Escrever um teste
+## Escrever um teste {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## Gravar uma vez, reproduzir sem um modelo
+## Gravar uma vez, reproduzir sem um modelo {#record-once-replay-without-a-model}
 
 A primeira execução grava os passos de cada chamada `act` em `__act__/<spec file>.json` ao lado da spec:
 
@@ -88,7 +88,7 @@ Faça commit do diretório `__act__`. As execuções seguintes reproduzem os com
 
 Execute `npx wdio run wdio.conf.ts -s` para gravar novamente todas as chamadas `act`.
 
-## Revisar correções
+## Revisar correções {#review-heals}
 
 Quando um passo gravado falha, o serviço primeiro tenta os outros seletores que gravou para o elemento e depois seu papel (role) e nome acessível. Somente se isso falhar o modelo continua a partir do passo com falha. Todo passo reproduzido ou corrigido precisa fazer o mesmo que fazia quando foi gravado: enviar as mesmas requisições, navegar para a mesma página e alterar as mesmas partes da página. Uma correção que aponta para um botão parecido, mas errado, é rejeitada.
 
@@ -103,7 +103,7 @@ Healed:
 
 A pasta de evidências contém uma captura de tela da página quando o passo falhou, uma após cada passo de correção e um vídeo da correção em navegadores que gravam um screencast WebDriver BiDi (atualmente o Firefox). Revise a correção e, em seguida, faça commit do arquivo de cache atualizado.
 
-## Transformar passos em código comum
+## Transformar passos em código comum {#turn-steps-into-plain-code}
 
 Quando um fluxo estiver estável, substitua suas chamadas `act` pelos comandos gravados:
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## Solução de problemas
+## Solução de problemas {#troubleshooting}
 
 | Erro | Solução |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | O elemento ainda existe, mas faz outra coisa: uma regressão, não uma mudança de marcação. Verifique a aplicação. |
 | `act("…") failed: …` seguido de `Evidence: <folder>` | O modelo não conseguiu concluir a instrução. A pasta contém todos os snapshots que ele capturou, os eventos de console e de rede e os passos que foram executados. |
 
-## Próximos passos
+## Próximos passos {#next-steps}
 
 - [AI Service](/docs/ai-service): todas as opções, o formato do cache, os efeitos dos passos e o workspace
 - [Seletores](/docs/selectors#role-selector): o seletor `role/` usado pelos passos gravados

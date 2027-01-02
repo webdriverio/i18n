@@ -22,7 +22,7 @@ WebdriverIO는 Electron 앱과의 상호작용을 단순화하고 테스트를 �
 
 또는 다음 섹션의 가이드를 따라 하세요.
 
-## 시작하기
+## 시작하기 {#getting-started}
 
 새 WebdriverIO 프로젝트를 시작하려면 다음을 실행하세요:
 
@@ -34,7 +34,7 @@ npm create wdio@latest ./
 
 구성 마법사는 필요한 모든 패키지를 설치하고 애플리케이션 테스트에 필요한 구성이 포함된 `wdio.conf.js` 또는 `wdio.conf.ts`를 생성합니다. 테스트 파일 자동 생성에 동의했다면 `npm run wdio`를 통해 첫 번째 테스트를 실행할 수 있습니다.
 
-## 수동 설정
+## 수동 설정 {#manual-setup}
 
 프로젝트에서 이미 WebdriverIO를 사용하고 있다면 설치 마법사를 건너뛰고 다음 의존성만 추가하면 됩니다:
 

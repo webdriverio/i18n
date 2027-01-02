@@ -6,7 +6,7 @@ description: Laden Sie eine Browser-Erweiterung oder eine VS Code-Erweiterung in
 
 WebdriverIO testet Browser-Erweiterungen und Editor-Erweiterungen, indem es sie in die echte Host-Anwendung lädt. Browser-(Web-)Erweiterungen laufen in Chrome oder Firefox. Sie laden sie über Browser-Capabilities: `--load-extension` oder eine base64-kodierte `.crx` über `goog:chromeOptions` in Chrome, oder `browser.installAddOn()` für eine `.xpi` in Firefox. In einer WebDriver-BiDi-Session können Sie eine Erweiterung außerdem mitten in der Session mit `browser.installExtension()` und `browser.uninstallExtension()` installieren und entfernen. Safari hat keine BiDi-Session, daher deckt dieser Befehl Safari nicht ab. Anschließend testen Sie Content-Scripts und Popup-Seiten mit den normalen WebDriver-Befehlen. VS Code-Erweiterungen werden mit dem Community-Service [`wdio-vscode-service`](/docs/wdio-vscode-service) getestet. Er lädt VS Code (stable, insiders oder eine bestimmte Version) und den passenden Chromedriver herunter und startet dann VS Code mit Ihrer Erweiterung und benutzerdefinierten Benutzereinstellungen. Page Objects für die Workbench stehen über `browser.getWorkbench()` zur Verfügung, und `browser.executeWorkbench()` führt Code gegen die VS Code API aus. Derselbe Service kann VS Code auch in einem Browser bereitstellen, um Web-Erweiterungen zu testen. Für Obsidian-Plugins gibt es ebenfalls einen Community-Service.
 
-## Schnellstart
+## Schnellstart {#quick-start}
 
 Installieren Sie zuerst den Testrunner und die TypeScript-Unterstützung:
 
@@ -22,7 +22,7 @@ npm install --save-dev @wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/
 }
 ```
 
-### Chrome-Erweiterung
+### Chrome-Erweiterung {#chrome-extension}
 
 Bauen Sie Ihre Erweiterung in einen Ordner (hier `./dist`) und laden Sie sie mit dem Chrome-Argument `--load-extension`:
 
@@ -64,7 +64,7 @@ describe('My Web Extension', () => {
 
 Das Klicken auf das Erweiterungssymbol in der Symbolleiste funktioniert nicht. Um ein `default_popup` zu testen, ermitteln Sie die Erweiterungs-ID unter `chrome://extensions/` und öffnen Sie `chrome-extension://<id>/<popup>.html` mit `browser.url()`. Der [Web Extension Guide](/docs/extension-testing/web-extensions#test-popup-modal-in-chrome) enthält dafür einen fertigen Custom Command `openExtensionPopup`.
 
-### VS Code-Erweiterung
+### VS Code-Erweiterung {#vs-code-extension}
 
 ```sh
 npm install --save-dev wdio-vscode-service
@@ -115,7 +115,7 @@ describe('VS Code Extension Testing', () => {
 
 Um die Erweiterung als VS Code-Web-Erweiterung zu testen, setzen Sie `browserName: 'chrome'` und behalten Sie `wdio:vscodeOptions` bei. In diesem Modus kann `browserVersion` nur `stable` oder `insiders` sein. `npm create wdio@latest ./` mit „VS Code Extension Testing“ generiert dieses Setup für Sie.
 
-## Wählen Sie Ihren Weg
+## Wählen Sie Ihren Weg {#choose-your-path}
 
 - [Web Extension Testing](/docs/extension-testing/web-extensions): Erweiterungen in Chrome (Ordner oder `.crx`) und Firefox (`.xpi` über [`installAddOn`](/docs/api/gecko#installaddon)) laden oder mitten in der Session mit [`installExtension`](/docs/api/browser/installExtension) installieren und entfernen. Safari-Web-Erweiterungen werden nicht abgedeckt.
 - [Firefox Profile Service](/docs/firefox-profile-service): ein Firefox-Profil erstellen, das Erweiterungen enthält.
@@ -126,14 +126,14 @@ Um die Erweiterung als VS Code-Web-Erweiterung zu testen, setzen Sie `browserNam
 
 Tests von Web-Erweiterungen laufen in einer regulären Chrome- oder Firefox-Session, daher gilt alles unter [Web Browsers](/docs/platforms/web), einschließlich Selektoren, Network Mocking und Visual Testing.
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 - Firefox lehnt eine lokal gebaute Erweiterung wegen fehlender Signierung ab: Installieren Sie sie im `before`-Hook mit `browser.installAddOn(extension.toString('base64'), true)` statt über ein Profil. Bauen Sie die `.xpi` mit `npx web-ext build`.
 - Verwendung von Edge, Brave oder Opera statt Chrome: Dieselben Argumente funktionieren in der Regel mit der Options-Capability des jeweiligen Browsers, z. B. `ms:edgeOptions`.
 - Die Binärdateien von VS Code und Chromedriver werden in ein Cache-Verzeichnis heruntergeladen. Um festzulegen, wo sie gespeichert werden, z. B. um sie im CI zu cachen, setzen Sie `services: [['vscode', { cachePath: __dirname }]]`.
 - TypeScript findet `getWorkbench` oder `executeWorkbench` nicht: Fügen Sie `wdio-vscode-service` zu `compilerOptions.types` hinzu.
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - [Konfiguration](/docs/configuration): Referenz für jede `wdio.conf.ts`-Option.
 - [Electron](/docs/desktop-testing/electron) zum Testen vollständiger, auf Chromium basierender Desktop-Apps.

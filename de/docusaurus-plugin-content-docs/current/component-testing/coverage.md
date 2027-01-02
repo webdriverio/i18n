@@ -6,7 +6,7 @@ description: "Erfassen Sie die Code-Abdeckung für Komponententests mit dem Brow
 
 Der Browser-Runner von WebdriverIO unterstützt die Berichterstattung über die Code-Abdeckung mit [`istanbul`](https://istanbul.js.org/). Der Testrunner instrumentiert Ihren Code automatisch mit Vite und erfasst die Code-Abdeckung für Sie.
 
-## Wie es funktioniert
+## Wie es funktioniert {#how-it-works}
 
 Der `@wdio/browser-runner` verwendet Vite, um Ihre Anwendung bereitzustellen. Wenn Sie die Abdeckung aktivieren, fügt er dem Vite-Server ein Plugin hinzu, das versucht, Ihren Quellcode on the fly zu instrumentieren, sobald er vom Browser angefordert wird.
 
@@ -36,7 +36,7 @@ it('will not have coverage', async () => {
 ```
 :::
 
-## Einrichtung
+## Einrichtung {#setup}
 
 Um die Berichterstattung über die Code-Abdeckung zu aktivieren, aktivieren Sie sie über die Konfiguration des WebdriverIO-Browser-Runners, z. B.:
 
@@ -69,7 +69,7 @@ coverage: {
 ```
 :::
 
-## Code ignorieren
+## Code ignorieren {#ignoring-code}
 
 Es kann Abschnitte Ihrer Codebasis geben, die Sie bewusst von der Abdeckungsverfolgung ausschließen möchten. Dazu können Sie die folgenden Parsing-Hinweise verwenden:
 

@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## Einen Browsing Context erhalten
+## Einen Browsing Context erhalten {#get-a-browsing-context}
 
 | Aufruf | Rückgabe |
 | --- | --- |
@@ -39,7 +39,7 @@ Behalte das Objekt und rufe Befehle darauf auf. Es gibt keinen „aktuellen“ T
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## WebDriver-BiDi- und Classic-Sessions
+## WebDriver-BiDi- und Classic-Sessions {#webdriver-bidi-and-classic-sessions}
 
 Browsing Contexts benötigen eine WebDriver-BiDi-Session, die seit v10 für Chrome, Edge und Firefox der Standard ist. In einer WebDriver-Classic-Session, z. B. mit Appium oder Safari, gibt es nur den aktuellen Kontext der Session. Dort gilt:
 
@@ -48,7 +48,7 @@ Browsing Contexts benötigen eine WebDriver-BiDi-Session, die seit v10 für Chro
 
 Prüfe `browser.isBidi`, wenn derselbe Code in beiden Arten von Sessions läuft.
 
-## Eigenschaften
+## Eigenschaften {#properties}
 
 | Name | Typ | Details |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ Prüfe `browser.isBidi`, wenn derselbe Code in beiden Arten von Sessions läuft.
 | `isBidi` | `Boolean` | Ob die Session WebDriver BiDi verwendet. |
 | `isMobile` | `Boolean` | Ob die Session ein mobiles Gerät automatisiert. |
 
-## Methoden
+## Methoden {#methods}
 
-### Befehle eines Browsing Contexts
+### Befehle eines Browsing Contexts {#commands-of-a-browsing-context}
 
 Diese Befehle wirken auf den Kontext, auf dem sie aufgerufen werden. Jeder hat eine eigene Referenzseite.
 
@@ -81,7 +81,7 @@ Diese Befehle wirken auf den Kontext, auf dem sie aufgerufen werden. Jeder hat e
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | Den Titel oder die URL des in diesem Kontext angezeigten Dokuments auslesen. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | Den in diesem Kontext geöffneten Benutzerdialog beantworten oder auslesen. |
 
-### Browser-Befehle, die in einem Kontext laufen
+### Browser-Befehle, die in einem Kontext laufen {#browser-commands-that-run-in-a-context}
 
 Dies sind die gleichnamigen [Browser-Befehle](/docs/api/browser), angewendet auf diesen Kontext statt auf den ersten Kontext der Session. Sie nehmen dieselben Argumente entgegen.
 
@@ -117,21 +117,21 @@ Wenn ein sessionweiter Mock aus `browser.mock()` dieselbe URL hat, antwortet der
 
 Ein Mock eines Tabs kann auf die Antwort warten, zum Beispiel mit einem `statusCode`-Filter. In Chrome antwortet der sessionweite Mock, wenn die Antwort nicht zu diesem Filter passt. In Firefox kann ein Mock, der auf die Antwort wartet, keinen Body mehr senden, nachdem der Request abgeschickt wurde. Er überlässt einem sessionweiten Mock, der früh antwortet, den Vortritt, und WebdriverIO protokolliert für diesen Mock eine Warnung. Siehe [Which mock answers a request](/docs/api/mock#which-mock-answers-a-request).
 
-### Nur Top-Level
+### Nur Top-Level {#top-level-only}
 
 Ein Frame teilt sich Verlauf, Viewport, Netzwerk und Emulation mit seinem Tab, daher werden diese Befehle auf einem Frame mit `` `<command>` is only available on a top-level browsing context `` abgelehnt. Rufe sie auf dem Tab auf: `frame.parent`, bis `parent` `undefined` ist, oder der Kontext, auf dem du `frame()` aufgerufen hast.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### Nicht auf einem Browsing Context verfügbar
+### Nicht auf einem Browsing Context verfügbar {#not-available-on-a-browsing-context}
 
 Session-Befehle wie `deleteSession`, `newWindow` oder `browsingContexts` gibt es nur auf dem [Browser-Objekt](/docs/api/browser). Dasselbe gilt für Custom Commands: [`addCommand`](/docs/customcommands) und `overwriteCommand` werden auf einem Kontext abgelehnt – registriere sie auf `browser`.
 
-### Events
+### Events {#events}
 
 `on`, `once`, `off`, `emit`, `removeListener` und `removeAllListeners` registrieren Listener auf dem Browser, die Events sind also die der gesamten Session. Zum Beispiel wird ein [`dialog`](/docs/api/dialog)-Event für einen Dialog in jedem beliebigen Tab oder Frame ausgelöst.
 
-## Elemente eines Browsing Contexts
+## Elemente eines Browsing Contexts {#elements-of-a-browsing-context}
 
 Ein Element, das du über einen Kontext erhältst, gehört zu diesem Kontext. Element-Befehle wie `click`, `setValue` oder `getText` laufen im Dokument dieses Kontexts, auch wenn er ein Hintergrund-Tab oder ein Frame ist. Sie folgen wie die Treiber der WebDriver-Spezifikation und geben daher dieselben Ergebnisse und dieselben Fehler (z. B. `element click intercepted`) zurück wie bei einem Element der Seite im Vordergrund. `getComputedRole` und `getComputedLabel` werden für ein Element eines anderen Kontexts als des ersten Kontexts der Session abgelehnt.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // gibt aus: "BOTTOM"
 ```
 
-## Fehlerbehebung
+## Fehlerbehebung {#troubleshooting}
 
 | Fehler | Ursache und Lösung |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // gibt aus: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | Registriere Custom Commands auf `browser`. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | Die Seite, die den Frame enthielt, hat navigiert. Hole den Frame erneut mit `frame()` auf der neuen Seite. |
 
-## Verwandte Themen
+## Verwandte Themen {#related}
 
 - [Das Browser-Objekt](/docs/api/browser)
 - [Migration auf v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

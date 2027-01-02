@@ -14,7 +14,7 @@ WebdriverIO را با یک دستور در یک پروژه موجود یا جد�
 آن را به [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) ارجاع دهید یا سرور MCP مستندات را در `https://webdriver.io/mcp` متصل کنید. [WebdriverIO برای عامل‌های کدنویسی](/docs/ai-agents) را ببینید.
 :::
 
-## راه‌اندازی WebdriverIO
+## راه‌اندازی WebdriverIO {#initiate-a-webdriverio-setup}
 
 [جعبه‌ابزار شروع WebdriverIO](https://www.npmjs.com/package/create-wdio) یک راه‌اندازی کامل WebdriverIO را به یک پروژه موجود یا جدید اضافه می‌کند. در دایرکتوری ریشه یک پروژه موجود، اجرا کنید:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### پاسخ به ویزارد با فلگ‌ها
+### پاسخ به ویزارد با فلگ‌ها {#answer-the-wizard-with-flags}
 
 هر سؤال در ویزارد یک فلگ خط فرمان دارد. هر فلگ به سؤال مربوط به خود پاسخ می‌دهد و ویزارد فقط بقیه سؤالات را می‌پرسد. همراه با `--yes`، ویزارد برای بقیه از مقادیر پیش‌فرض استفاده می‌کند و هرگز سؤالی نمی‌پرسد؛ این دقیقاً همان چیزی است که یک عامل کدنویسی یا یک job در CI به آن نیاز دارد:
 
@@ -189,7 +189,7 @@ npm init wdio@latest . -- --yes --no-npm-install
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## نصب دستی CLI
+## نصب دستی CLI {#install-cli-manually}
 
 همچنین می‌توانید بسته CLI را به‌صورت دستی به پروژه خود اضافه کنید:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## اجرای تست
+## اجرای تست {#run-test}
 
 می‌توانید مجموعه تست خود را با استفاده از دستور `run` و اشاره به فایل پیکربندی WebdriverIO که به تازگی ایجاد کرده‌اید، شروع کنید:
 
@@ -229,7 +229,7 @@ npx wdio run ./wdio.conf.js --spec example.e2e.js
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## اجرا در یک اسکریپت
+## اجرا در یک اسکریپت {#run-in-a-script}
 
 اگر می‌خواهید از WebdriverIO به عنوان یک موتور اتوماسیون در [حالت مستقل (Standalone Mode)](/docs/setuptypes#standalone-mode) درون یک اسکریپت Node.JS استفاده کنید، می‌توانید WebdriverIO را مستقیماً نصب کرده و به عنوان یک بسته از آن استفاده کنید، برای مثال برای گرفتن اسکرین‌شات از یک وب‌سایت:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __توجه:__ همه دستورات WebdriverIO ناهمزمان (asynchronous) هستند و باید با استفاده از [`async/await`](https://javascript.info/async-await) به درستی مدیریت شوند.
 
-## ضبط تست‌ها
+## ضبط تست‌ها {#record-tests}
 
 WebdriverIO ابزارهایی ارائه می‌دهد که با ضبط اقدامات تست شما روی صفحه و تولید خودکار اسکریپت‌های تست WebdriverIO، به شما در شروع کار کمک می‌کنند. برای اطلاعات بیشتر [ضبط تست‌ها با Chrome DevTools Recorder](/docs/record) را ببینید.
 
-## پیش‌نیازهای سیستم
+## پیش‌نیازهای سیستم {#system-requirements}
 
 باید [Node.js](http://nodejs.org) را نصب داشته باشید.
 
@@ -252,7 +252,7 @@ WebdriverIO ابزارهایی ارائه می‌دهد که با ضبط اقد�
 
 اگر Node در حال حاضر روی سیستم شما نصب نیست، پیشنهاد می‌کنیم از ابزاری مانند [NVM](https://github.com/creationix/nvm) یا [Volta](https://volta.sh/) برای کمک به مدیریت چندین نسخه فعال Node.js استفاده کنید. NVM یک انتخاب محبوب است، در حالی که Volta نیز جایگزین خوبی است.
 
-## تماشای معرفی
+## تماشای معرفی {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ WebdriverIO ابزارهایی ارائه می‌دهد که با ضبط اقد�
 
 ویدیوهای بیشتر در [کانال رسمی YouTube](https://youtube.com/@webdriverio) موجود است.
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - پلتفرم خود را انتخاب کنید: [مرورگرهای وب](/docs/platforms/web)، [اپلیکیشن‌های موبایل](/docs/platforms/mobile)، [اپلیکیشن‌های دسکتاپ](/docs/platforms/desktop) یا [افزونه‌ها و ویرایشگرها](/docs/platforms/apps-and-extensions)
 - یاد بگیرید چگونه [عناصر را انتخاب کنید](/docs/selectors) و [assertionها](/docs/assertion) را بنویسید

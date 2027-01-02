@@ -8,7 +8,7 @@ WebdriverIO は Appium を使用して、モバイルエミュレーター、シ
 
 Appium の一般的なセットアップと capability オプションについては、[Appium Service ドキュメント](https://webdriver.io/docs/appium-service/)を参照してください。
 
-## 依存関係のインストール
+## 依存関係のインストール {#installing-dependencies}
 
 Flutter アプリケーションをテストするには、Appium サービスと Flutter finder パッケージをインストールします：
 
@@ -16,11 +16,11 @@ Flutter アプリケーションをテストするには、Appium サービス�
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### Appium Flutter Driver のインストール
+### Appium Flutter Driver のインストール {#installing-the-appium-flutter-driver}
 
 Appium Flutter Driver（`appium-flutter-driver`）は、次の 2 つの方法のいずれかでインストールできます：
 
-#### オプション 1：開発依存関係として追加（CI/CD に推奨）
+#### オプション 1：開発依存関係として追加（CI/CD に推奨） {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 ドライバーを `devDependencies` に直接追加することで、追加のセットアップ手順を必要とせずに、すべてのチームメンバーと CI/CD パイプラインにドライバーが自動的にインストールされます：
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### オプション 2：Appium CLI 経由（ローカルセットアップ）
+#### オプション 2：Appium CLI 経由（ローカルセットアップ） {#option-2-via-appium-cli-local-setup}
 
 または、Appium CLI を使用して、ローカルの Appium 環境にドライバーをインストールすることもできます：
 
@@ -41,7 +41,7 @@ npm install --save-dev appium-flutter-driver
 npx appium driver install flutter
 ```
 
-### パッケージの概要
+### パッケージの概要 {#package-overview}
 
 これらのパッケージは以下の機能を提供します：
 - **`@wdio/appium-service` & `appium`**：テスト実行中に Appium サーバーを起動・管理します。

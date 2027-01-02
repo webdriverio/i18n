@@ -14,7 +14,7 @@ Estas capacidades de instantáneas están disponibles tanto para ejecutar prueba
 
 :::
 
-## Usar instantáneas
+## Usar instantáneas {#use-snapshots}
 Para tomar una instantánea de un valor, puedes usar `toMatchSnapshot()` de la API [`expect()`](/docs/api/expect-webdriverio):
 
 ```ts
@@ -44,7 +44,7 @@ npx wdio run wdio.conf.js -s
 
 __Nota:__ si ejecutas pruebas con varios navegadores en paralelo, solo se crea una instantánea y se compara con ella. Si deseas tener una instantánea separada por capability, por favor [abre un issue](https://github.com/webdriverio/webdriverio/issues/new?assignees=&labels=Idea+%F0%9F%92%A1%2CNeeds+Triaging+%E2%8F%B3&projects=&template=feature-request.yml&title=%5B%F0%9F%92%A1+Feature%5D%3A+%3Ctitle%3E) y cuéntanos tu caso de uso.
 
-## Instantáneas en línea
+## Instantáneas en línea {#inline-snapshots}
 
 De manera similar, puedes usar `toMatchInlineSnapshot()` para almacenar la instantánea en línea dentro del archivo de prueba.
 
@@ -81,7 +81,7 @@ it('can take inline DOM snapshots', () => {
 
 Esto te permite ver el resultado esperado directamente sin tener que saltar entre diferentes archivos.
 
-## Instantáneas visuales
+## Instantáneas visuales {#visual-snapshots}
 
 Tomar una instantánea DOM de un elemento podría no ser la mejor idea, especialmente si la estructura DOM es demasiado grande y contiene propiedades de elementos dinámicas. En estos casos, se recomienda recurrir a instantáneas visuales de los elementos.
 

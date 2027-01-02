@@ -18,16 +18,16 @@ Nach Abschluss Ihres ersten Testlaufs klicken Sie auf einen beliebigen Testfall 
 - **Scrollbarer Verlauf** - Überprüfen Sie jeden beliebigen Zeitpunkt der Testausführung
 - **Watch-Modus** - Unter `wdio run wdio.conf.ts --watch` meldet jeder Lauf nach einer Änderung an einer Spec-Datei an dasselbe Dashboard: Die erneute Ausführung verbindet sich mit der Browser-Session, die der letzte Lauf offen gelassen hat, und wird als neuer Lauf angezeigt
 
-## Demo
+## Demo {#demo}
 
-### ▶️ Test-Runner
+### ▶️ Test-Runner {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Test-Rerunner
+### 🛠️ Test-Rerunner {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Test-Runner stoppen
+### 🛑 Test-Runner stoppen {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ Aktionen, Snapshot & Befehls-Logs
+### ⚡ Aktionen, Snapshot & Befehls-Logs {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

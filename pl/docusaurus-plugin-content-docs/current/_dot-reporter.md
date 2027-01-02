@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ![Dot Reporter](/img/dot.png "Dot Reporter")
 
-## Instalacja
+## Instalacja {#installation}
 
 Najłatwiejszym sposobem jest utrzymanie `@wdio/dot-reporter` jako devDependency w pliku `package.json`, poprzez:
 
@@ -21,7 +21,7 @@ npm install @wdio/dot-reporter --save-dev
 
 Instrukcje dotyczące instalacji `WebdriverIO` można znaleźć [tutaj](/docs/gettingstarted).
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 Poniższy kod pokazuje domyślną konfigurację test runnera wdio. Wystarczy dodać `'dot'` jako reporter
 do tablicy.

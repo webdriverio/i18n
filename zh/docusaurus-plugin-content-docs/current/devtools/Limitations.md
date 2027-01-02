@@ -6,14 +6,14 @@ description: "了解 DevTools 追踪模式有意不捕获的内容，以及 Webd
 
 [追踪模式](/docs/devtools/wdio/trace-mode)有意跳过的内容，以及各适配器中的已知不足。
 
-## 追踪模式跳过的内容
+## 追踪模式跳过的内容 {#what-trace-mode-skips}
 
 - **DevTools UI 窗口** — 不会为仪表板打开任何 Chrome 实例。
 - **后端端口绑定**：JavaScript 适配器不会占用任何 localhost 端口。Python 适配器仍会启动（或连接到）后端，因为归档文件由后端构建，但不会打开任何窗口。
 - **`screencast.enabled`** — 实时模式下的连续 `.webm` 录制在追踪模式中会被忽略（并记录一条警告）。追踪模式改为**默认**将密集的 [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) 录入归档（设置 `filmstrip: false` 则每个操作仅录一帧），启用时还会录制按测试划分的 [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) 片段。屏幕录制的**调优**字段（`quality`、`maxWidth`、`pollIntervalMs` 等）仍适用于实际运行的录制器。
 - **`wdio-trace-<sessionId>.json` 转储** — 已完全移除。WDIO 实时模式过去写入的旧版单体 JSON 已不复存在；实时模式现在将数据流式传输到仪表板，不向磁盘写入任何内容，`trace.zip` 是唯一的追踪产物。
 
-## 已知限制
+## 已知限制 {#known-limitations}
 
 - **Nightwatch BDD `describe/it`** — `traceGranularity: 'test'` 会退化为**单个会话级片段**：Nightwatch 在内部运行各个 `it`，没有插件可见的按测试钩子，因此该片段以第一个测试为键。元数据捕获（清单中每个测试用例的状态）不受影响，但对于该接口，按 `it` 划分的追踪/截图/视频键控以及感知重试的保留策略会降级为会话范围。Nightwatch 的 **exports-object** 和 **Cucumber** 接口提供按场景/按测试的钩子，可获得真正的按测试切片。（WebdriverIO mocha/cucumber 和 Selenium mocha 不受影响。）
 - **Nightwatch 感知重试的保留策略** — 仅 `retain-on-failure` 有效；其他感知重试的策略会降级，因为 Nightwatch 在使用 `--retries` 时会在内部重新运行测试用例，而不会重新触发按测试的钩子。参见[保留策略](/docs/devtools/wdio/trace-mode#retention--tracepolicy)。

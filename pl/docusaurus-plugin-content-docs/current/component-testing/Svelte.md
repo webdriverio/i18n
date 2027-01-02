@@ -6,7 +6,7 @@ description: "Skonfiguruj browser runner WebdriverIO dla projektu Svelte z prese
 
 [Svelte](https://svelte.dev/) to radykalnie nowe podejście do budowania interfejsów użytkownika. Podczas gdy tradycyjne frameworki, takie jak React i Vue, wykonują większość swojej pracy w przeglądarce, Svelte przenosi tę pracę do etapu kompilacji, który odbywa się podczas budowania aplikacji. Możesz testować komponenty Svelte bezpośrednio w prawdziwej przeglądarce, korzystając z WebdriverIO i jego [browser runnera](/docs/runner#browser-runner).
 
-## Konfiguracja
+## Konfiguracja {#setup}
 
 Aby skonfigurować WebdriverIO w swoim projekcie Svelte, postępuj zgodnie z [instrukcjami](/docs/component-testing#set-up) w naszej dokumentacji dotyczącej testowania komponentów. Upewnij się, że wybrałeś `svelte` jako preset w opcjach runnera, np.:
 
@@ -39,7 +39,7 @@ Następnie możesz uruchomić testy, wykonując:
 npx wdio run ./wdio.conf.js
 ```
 
-## Pisanie testów
+## Pisanie testów {#writing-tests}
 
 Załóżmy, że masz następujący komponent Svelte:
 

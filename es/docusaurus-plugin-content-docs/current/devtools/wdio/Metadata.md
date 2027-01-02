@@ -14,7 +14,7 @@ Inspecciona el contexto completo de cada sesión del navegador que abre tu prueb
 
 Esto es muy valioso para diagnosticar fallos específicos del entorno, verificar que se aplicaron las capacidades correctas y comprender cómo se comportaron las pruebas con múltiples sesiones.
 
-## Demo
+## Demo {#demo}
 
-### 📋 Metadatos
+### 📋 Metadatos {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

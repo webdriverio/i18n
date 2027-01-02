@@ -10,7 +10,7 @@ description: "レイアウトテストやブロックアウトを含む、ビジ
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 これは [Service Options](./service-options#enablelayouttesting) だけでなく、[Method](./method-options) レベルでも設定できます。
 
@@ -35,7 +35,7 @@ export const config = {
 
 [Service Options](./service-options#enablelayouttesting) の画像出力は [Method](./method-options) と同じです。以下を参照してください。
 
-### 画像出力
+### 画像出力 {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### コンソール出力
+### コンソール出力 {#console-output}
 
 `save(Screen/Element/FullPageScreen)` メソッドは、メソッドの実行後に以下の情報を提供します：
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### 画像出力
+### 画像出力 {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### コンソール出力
+### コンソール出力 {#console-output-1}
 
 デフォルトでは、`check(Screen/Element/FullPageScreen)` メソッドは `1.23` のような不一致率のみを提供しますが、プラグインにオプション `returnAllCompareData: true` が設定されている場合、メソッドの実行後に以下の情報が提供されます：
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### 画像出力
+### 画像出力 {#image-output-2}
 
 :::info
 以下の画像は、check コマンドを実行した結果としての差分のみを示しています。ブラウザでの差分のみを表示していますが、Android と iOS の出力も同じです。
@@ -299,7 +299,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## ブロックアウト
+## ブロックアウト {#block-outs}
 
 ここでは、Android NativeWebScreenshot と iOS において、ステータスバー＋アドレスバーとツールバーがブロックアウトされたブロックアウトの出力例を示します。
 

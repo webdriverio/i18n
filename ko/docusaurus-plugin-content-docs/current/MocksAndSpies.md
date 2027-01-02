@@ -12,7 +12,7 @@ WebdriverIO는 네트워크 응답을 수정하는 기능을 기본으로 지원
 
 :::
 
-## 모의 객체 생성하기
+## 모의 객체 생성하기 {#creating-a-mock}
 
 응답을 수정하려면 먼저 모의 객체(mock)를 정의해야 합니다. 이 모의 객체는 리소스 url로 기술되며, [요청 메서드](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)나 [헤더](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)로 필터링할 수 있습니다. 리소스는 [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern)을 사용하여 매칭되며, `*`는 임의의 문자열과 일치합니다. 프로토콜이 없는 url은 요청의 경로에 대해서만 매칭되므로, `*/users/list`는 모든 출처(origin)에서 해당 경로와 일치합니다:
 
@@ -51,11 +51,11 @@ WebdriverIO는 `URLPattern` 객체를 변경하지 않습니다. 객체에서는
 
 :::
 
-## 사용자 정의 응답 지정하기
+## 사용자 정의 응답 지정하기 {#specifying-custom-responses}
 
 모의 객체를 정의한 후에는 해당 모의 객체에 대한 사용자 정의 응답을 정의할 수 있습니다. 이러한 사용자 정의 응답은 JSON으로 응답하기 위한 객체, 사용자 정의 픽스처로 응답하기 위한 로컬 파일, 또는 인터넷의 리소스로 응답을 대체하기 위한 웹 리소스일 수 있습니다.
 
-### API 요청 모킹하기
+### API 요청 모킹하기 {#mocking-api-requests}
 
 JSON 응답을 기대하는 API 요청을 모킹하려면, 반환하려는 임의의 객체와 함께 모의 객체에서 `respond`를 호출하기만 하면 됩니다. 예:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### 텍스트 리소스 모킹하기
+### 텍스트 리소스 모킹하기 {#mocking-text-resources}
 
 JavaScript, CSS 파일 또는 기타 텍스트 기반 리소스와 같은 텍스트 리소스를 수정하려면 파일 경로를 전달하기만 하면 WebdriverIO가 원래 리소스를 해당 파일로 대체합니다. 예:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### 웹 리소스 리디렉션하기
+### 웹 리소스 리디렉션하기 {#redirect-web-resources}
 
 원하는 응답이 이미 웹에 호스팅되어 있다면, 웹 리소스를 다른 웹 리소스로 대체할 수도 있습니다. 이는 개별 페이지 리소스뿐만 아니라 웹페이지 자체에도 작동합니다. 예:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"를 반환
 ```
 
-### 동적 응답
+### 동적 응답 {#dynamic-responses}
 
 모의 응답이 원래 리소스 응답에 의존하는 경우, 원래 응답을 매개변수로 받고 반환값을 기반으로 모의 응답을 설정하는 함수를 전달하여 리소스를 동적으로 수정할 수도 있습니다. 예:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## 모의 요청 중단하기
+## 모의 요청 중단하기 {#aborting-mocks}
 
 사용자 정의 응답을 반환하는 대신, 다음 HTTP 오류 중 하나로 요청을 중단할 수도 있습니다:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## 스파이
+## 스파이 {#spies}
 
 모든 모의 객체는 자동으로 브라우저가 해당 리소스에 보낸 요청 수를 세는 스파이가 됩니다. 모의 객체에 사용자 정의 응답이나 중단 사유를 적용하지 않으면 일반적으로 받게 되는 기본 응답으로 계속 진행됩니다. 이를 통해 브라우저가 특정 API 엔드포인트 등에 요청을 몇 번 보냈는지 확인할 수 있습니다.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 일치하는 요청이 응답할 때까지 기다려야 하는 경우 `mock.waitForResponse(options)`를 사용하세요. API 레퍼런스: [waitForResponse](/docs/api/mock/waitForResponse)를 참조하세요.
 
-## 멀티리모트
+## 멀티리모트 {#multi-remote}
 
 [멀티리모트](/docs/multiremote) 브라우저에서 `mock()`은 단일 `Mock` 대신 `MultiRemoteMock`을 반환합니다. `respond()`와 `restore()` 같은 메서드는 모든 인스턴스에서 실행됩니다. `waitForResponse()`는 모든 인스턴스가 일치하는 응답을 받을 때까지 기다립니다. 캡처된 요청은 해당 브라우저의 모의 객체에 남아 있습니다:
 

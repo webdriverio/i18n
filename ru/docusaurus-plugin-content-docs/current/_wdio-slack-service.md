@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 > wdio-slack-service это сторонний пакет, для получения дополнительной информации, пожалуйста, смотрите [GitHub](https://github.com/carmenmitru/wdio-slack-service) | [npm](https://www.npmjs.com/package/wdio-slack-service)
 Библиотека Webdriverio для отправки результатов тестов в виде уведомлений/сообщений Slack в каналы
 
-## Установка
+## Установка {#installation}
 
 Самый простой способ - сохранить `wdio-slack-service` как devDependency в вашем файле `package.json`.
 
@@ -30,7 +30,7 @@ npm install wdio-slack-service --save-dev
 
 Инструкции по установке `WebdriverIO` можно найти [здесь.](https://webdriver.io/docs/gettingstarted.html)
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Сначала импортируйте сервис в конфигурационный файл wdio `wdio.conf.js`
 
@@ -55,7 +55,7 @@ export.config = {
         }]
 ]
 ```
-## Возможности
+## Возможности {#features}
 
 - Отправка уведомлений независимо от результатов тестов
 - Отправка уведомлений только при неудаче теста
@@ -66,14 +66,14 @@ export.config = {
 - Отчеты о сценариях/шагах Cucumber
 - Информация о браузере и версии
 
-## Как это работает
+## Как это работает {#how-it-works}
 Для `mocha`/`jasmine` уведомление будет отправлено на уровне спецификации, а для `cucumber` - на уровне функционала. Допустим, если у вас есть 10 файлов спецификаций/функционала, вы получите 10 уведомлений, так как они срабатывают в хуке `after`
 
-## Параметры
+## Параметры {#options}
 
 Для отправки уведомления у вас должен быть webhook URL Slack. Чтобы узнать, как создать webhook URL Slack, посмотрите эту [страницу](https://api.slack.com/messaging/webhooks)
 
-### webHookUrl
+### webHookUrl {#webhookurl}
 
 Этот URL используется для идентификации/аутентификации отправляемого сообщения и отправки его в канал Slack
 
@@ -81,7 +81,7 @@ export.config = {
 Опционально: `НЕТ` <br/>
 По умолчанию: `НЕ УКАЗАНО`
 
-### notifyOnlyOnFailure
+### notifyOnlyOnFailure {#notifyonlyonfailure}
 
 Если вы хотите получать уведомления Slack только при неудаче теста, установите для этого параметра значение `true`. В противном случае, он отправляет уведомления для всех тестовых выполнений независимо от успеха/неудачи
 
@@ -89,7 +89,7 @@ export.config = {
 Опционально: `ДА` <br/>
 По умолчанию: `false`
 
-### messageTitle
+### messageTitle {#messagetitle}
 
 Заголовок уведомления
 
@@ -97,29 +97,29 @@ export.config = {
 Опционально: `ДА` <br/>
 По умолчанию: `Webdriverio Slack Reporter`
 
-## Скриншоты
+## Скриншоты {#screenshots}
 
-### Cucumber Успех/Неудача
+### Cucumber Успех/Неудача {#cucumber-passfail}
 
 ![Cucumber Pass/fail](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumber.PNG)
 
-### Cucumber Повторная попытка
+### Cucumber Повторная попытка {#cucumber-retry}
 
 ![Cucumber Retry](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/Cucumberretry.PNG)
 
-### Все успешно
+### Все успешно {#all-pass}
 
 ![All Pass](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/allpass.PNG)
 
-### Неудача Успех
+### Неудача Успех {#fail-pass}
 
 ![Fail Pass](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/failpass.PNG)
 
-### Повторная попытка не удалась
+### Повторная попытка не удалась {#retry-failed}
 
 ![Retry Failed](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retryfail.PNG)
 
-### Повторная попытка успешна
+### Повторная попытка успешна {#retry-passed}
 
 ![Retry Passed](https://github.com/carmenmitru/wdio-slack-service/blob/master//assets/retrypassed.PNG)
 

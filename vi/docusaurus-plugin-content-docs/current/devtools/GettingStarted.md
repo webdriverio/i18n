@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools mang đến cho các bài kiểm thử trình duyệt end-to-end của bạn một giao diện công cụ dành cho nhà phát triển để chạy, gỡ lỗi và kiểm tra quá trình tự động hóa — phát lại DOM, ảnh chụp màn hình cho từng lệnh, ghi lại mạng và console, cùng với screencast của phiên. Công cụ này hoạt động ở hai chế độ. **Chế độ live** mở một [dashboard](/docs/devtools/dashboard) tương tác trong cửa sổ trình duyệt khi các bài kiểm thử của bạn đang chạy, giúp bạn theo dõi và chạy lại chúng theo thời gian thực. **Chế độ trace** bỏ qua giao diện người dùng và ghi ra một [tệp trace](/docs/devtools/wdio/trace-mode) (`trace.zip`) di động, có thể dùng ngoại tuyến, mà bạn có thể mở sau trong trình phát `show-trace` — lý tưởng cho CI. Trang này giúp bạn nhanh chóng bắt đầu với chế độ live; còn chế độ trace chỉ cách một tùy chọn.
 
-## Cài đặt & chạy lần đầu
+## Cài đặt & chạy lần đầu {#install--first-run}
 
 Chọn adapter của bạn, cài đặt nó và thêm phần cấu hình tối thiểu bên dưới. Chạy các bài kiểm thử như bình thường — dashboard DevTools sẽ tự động mở trong một cửa sổ trình duyệt mới.
 
@@ -150,7 +150,7 @@ Xem các tab Python trên [trang Selenium](/docs/devtools/selenium) để biết
 </TabItem>
 </Tabs>
 
-## Các bước tiếp theo
+## Các bước tiếp theo {#next-steps}
 
 - **Gỡ lỗi một bài kiểm thử thất bại**: hướng dẫn từng bước cho [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) và [Nightwatch](/docs/devtools/debug-nightwatch-tests), trên máy của bạn và trong CI.
 - **[Chế độ Trace](/docs/devtools/wdio/trace-mode)** — đặt `mode: 'trace'` để bỏ qua giao diện người dùng và tạo ra một tệp trace di động, có thể dùng ngoại tuyến cho CI.

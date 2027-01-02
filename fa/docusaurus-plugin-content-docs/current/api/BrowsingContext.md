@@ -24,7 +24,7 @@ describe('browsing contexts', () => {
 })
 ```
 
-## دریافت یک browsing context
+## دریافت یک browsing context {#get-a-browsing-context}
 
 | فراخوانی | مقدار بازگشتی |
 | --- | --- |
@@ -39,7 +39,7 @@ describe('browsing contexts', () => {
 const [titleA, titleB] = await Promise.all([pageA.getTitle(), pageB.getTitle()])
 ```
 
-## نشست‌های WebDriver BiDi و Classic
+## نشست‌های WebDriver BiDi و Classic {#webdriver-bidi-and-classic-sessions}
 
 browsing contextها به یک نشست WebDriver BiDi نیاز دارند که از نسخه‌ی v10 برای Chrome، Edge و Firefox پیش‌فرض است. در یک نشست WebDriver Classic، برای مثال با Appium یا Safari، فقط context جاری نشست وجود دارد. در آنجا:
 
@@ -48,7 +48,7 @@ browsing contextها به یک نشست WebDriver BiDi نیاز دارند که 
 
 وقتی یک کد یکسان در هر دو نوع نشست اجرا می‌شود، `browser.isBidi` را بررسی کنید.
 
-## ویژگی‌ها
+## ویژگی‌ها {#properties}
 
 | نام | نوع | جزئیات |
 | ---- | ---- | ------- |
@@ -64,9 +64,9 @@ browsing contextها به یک نشست WebDriver BiDi نیاز دارند که 
 | `isBidi` | `Boolean` | اینکه آیا نشست از WebDriver BiDi استفاده می‌کند. |
 | `isMobile` | `Boolean` | اینکه آیا نشست یک دستگاه موبایل را خودکارسازی می‌کند. |
 
-## متدها
+## متدها {#methods}
 
-### دستورات یک browsing context
+### دستورات یک browsing context {#commands-of-a-browsing-context}
 
 این دستورات روی contextی که روی آن فراخوانی می‌شوند عمل می‌کنند. هر کدام صفحه‌ی مرجع مخصوص به خود را دارد.
 
@@ -81,7 +81,7 @@ browsing contextها به یک نشست WebDriver BiDi نیاز دارند که 
 | [`getTitle`](/docs/api/browsingContext/getTitle) / [`getUrl`](/docs/api/browsingContext/getUrl) | عنوان یا URL سندی را که در این context نمایش داده می‌شود می‌خواند. |
 | [`acceptAlert`](/docs/api/browsingContext/acceptAlert) / [`dismissAlert`](/docs/api/browsingContext/dismissAlert) / [`getAlertText`](/docs/api/browsingContext/getAlertText) | به اعلان کاربری باز در این context پاسخ می‌دهد یا آن را می‌خواند. |
 
-### دستورات browser که در یک context اجرا می‌شوند
+### دستورات browser که در یک context اجرا می‌شوند {#browser-commands-that-run-in-a-context}
 
 این‌ها [دستورات browser](/docs/api/browser) هم‌نام هستند که به جای اولین context نشست، روی این context اعمال می‌شوند. آن‌ها همان آرگومان‌ها را می‌پذیرند.
 
@@ -117,21 +117,21 @@ it('mocks the requests of one tab only', async () => {
 
 mock یک تب می‌تواند منتظر پاسخ بماند، برای مثال با یک فیلتر `statusCode`. در Chrome، وقتی پاسخ با آن فیلتر مطابقت نداشته باشد، mock سطح نشست پاسخ می‌دهد. در Firefox، mockی که منتظر پاسخ می‌ماند نمی‌تواند پس از ارسال درخواست، بدنه‌ای بفرستد. این mock جای خود را به mock سطح نشستی می‌دهد که زودتر پاسخ می‌دهد، و WebdriverIO یک هشدار برای آن mock ثبت می‌کند. به [کدام mock به یک درخواست پاسخ می‌دهد](/docs/api/mock#which-mock-answers-a-request) مراجعه کنید.
 
-### فقط سطح بالا
+### فقط سطح بالا {#top-level-only}
 
 یک فریم تاریخچه، viewport، شبکه و شبیه‌سازی تب خود را به اشتراک می‌گذارد، بنابراین این دستورات روی یک فریم با خطای `` `<command>` is only available on a top-level browsing context `` رد می‌شوند. آن‌ها را روی تب فراخوانی کنید: `frame.parent` را تا زمانی که `parent` برابر `undefined` شود دنبال کنید، یا از contextی که `frame()` را روی آن فراخوانی کردید استفاده کنید.
 
 `back`, `forward`, `activate`, `closeWindow`, `setViewport`, `addInitScript`, `mock`, `mockClearAll`, `mockRestoreAll`, `emulate`, `restore`
 
-### در دسترس نبودن روی browsing context
+### در دسترس نبودن روی browsing context {#not-available-on-a-browsing-context}
 
 دستورات نشست، مانند `deleteSession`، `newWindow` یا `browsingContexts`، فقط روی [شیء browser](/docs/api/browser) وجود دارند. دستورات سفارشی نیز همین‌طور: [`addCommand`](/docs/customcommands) و `overwriteCommand` روی یک context رد می‌شوند؛ آن‌ها را روی `browser` ثبت کنید.
 
-### رویدادها
+### رویدادها {#events}
 
 `on`، `once`، `off`، `emit`، `removeListener` و `removeAllListeners` شنونده‌ها را روی browser ثبت می‌کنند، بنابراین رویدادها متعلق به کل نشست هستند. برای مثال، یک رویداد [`dialog`](/docs/api/dialog) برای یک اعلان در هر تب یا فریمی رخ می‌دهد.
 
-## عناصر یک browsing context
+## عناصر یک browsing context {#elements-of-a-browsing-context}
 
 عنصری که از طریق یک context دریافت می‌کنید متعلق به همان context است. دستورات عنصر مانند `click`، `setValue` یا `getText` در سند آن context اجرا می‌شوند، حتی وقتی یک تب پس‌زمینه یا یک فریم باشد. آن‌ها مانند درایورها از مشخصات WebDriver پیروی می‌کنند، بنابراین همان نتایج و همان خطاها (مثلاً `element click intercepted`) را مانند عنصری از صفحه‌ی جلویی برمی‌گردانند. `getComputedRole` و `getComputedLabel` برای عنصری از contextی غیر از اولین context نشست رد می‌شوند.
 
@@ -142,7 +142,7 @@ const body = await bottom.$('body')
 console.log(await body.getText()) // خروجی: "BOTTOM"
 ```
 
-## عیب‌یابی
+## عیب‌یابی {#troubleshooting}
 
 | خطا | علت و راه‌حل |
 | --- | --- |
@@ -153,7 +153,7 @@ console.log(await body.getText()) // خروجی: "BOTTOM"
 | `` `addCommand` is only available on the browser, not on a browsing context `` | دستورات سفارشی را روی `browser` ثبت کنید. |
 | `no such frame: the frame "…" was discarded because the page it belongs to navigated away` | صفحه‌ای که فریم را در بر داشت پیمایش شده است. فریم را دوباره با `frame()` روی صفحه‌ی جدید دریافت کنید. |
 
-## مطالب مرتبط
+## مطالب مرتبط {#related}
 
 - [شیء Browser](/docs/api/browser)
 - [مهاجرت به v10: `switchToFrame`](/docs/v10-migration#switchtoframe)

@@ -6,11 +6,11 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 تختلف مجموعة الخيارات المتاحة للتحكم في البيئة بحسب [نوع الإعداد](/docs/setuptypes) (مثل استخدام روابط البروتوكول الخام، أو WebdriverIO كحزمة مستقلة، أو مشغّل اختبارات WDIO).
 
-## خيارات WebDriver
+## خيارات WebDriver {#webdriver-options}
 
 الخيارات التالية مُعرَّفة عند استخدام حزمة البروتوكول [`webdriver`](https://www.npmjs.com/package/webdriver):
 
-### protocol
+### protocol {#protocol}
 
 <Option type="String" default="http">
 
@@ -18,7 +18,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### hostname
+### hostname {#hostname}
 
 <Option type="String" default="0.0.0.0">
 
@@ -26,7 +26,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### port
+### port {#port}
 
 <Option type="Number" default="undefined">
 
@@ -34,7 +34,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### path
+### path {#path}
 
 <Option type="String" default="/">
 
@@ -42,7 +42,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### queryParams
+### queryParams {#queryparams}
 
 <Option type="Object" default="undefined">
 
@@ -50,7 +50,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### user
+### user {#user}
 
 <Option type="String" default="undefined">
 
@@ -58,7 +58,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### key
+### key {#key}
 
 <Option type="String" default="undefined">
 
@@ -66,7 +66,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities}
 
 <Option type="Object" default="null">
 
@@ -96,7 +96,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 إذا كنت تشغّل اختبارات ويب أو اختبارات أصلية (native) على أجهزة محمولة، فإن `capabilities` تختلف عن بروتوكول WebDriver. راجع [وثائق Appium](https://appium.io/docs/en/latest/guides/caps/) لمزيد من التفاصيل.
 
-### logLevel
+### logLevel {#loglevel}
 
 <Option type="String" default="info" values="trace | debug | info | warn | error | silent">
 
@@ -104,7 +104,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### outputDir
+### outputDir {#outputdir}
 
 <Option type="String" default="null">
 
@@ -114,7 +114,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### connectionRetryTimeout
+### connectionRetryTimeout {#connectionretrytimeout}
 
 <Option type="Number" default="120000">
 
@@ -122,7 +122,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### connectionRetryCount
+### connectionRetryCount {#connectionretrycount}
 
 <Option type="Number" default="3">
 
@@ -130,7 +130,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### bidiResponseTimeout
+### bidiResponseTimeout {#bidiresponsetimeout}
 
 <Option type="Number" default="180000">
 
@@ -140,7 +140,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### bidiConnectTimeout
+### bidiConnectTimeout {#bidiconnecttimeout}
 
 <Option type="Number" default="10000">
 
@@ -150,7 +150,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### agent
+### agent {#agent}
 
 <Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
@@ -161,7 +161,7 @@ description: "اطّلع على جميع خيارات الإعدادات الخ�
 
 </Option>
 
-### headers
+### headers {#headers}
 
 <Option type="Object" default={`{}`}>
 
@@ -189,7 +189,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformRequest
+### transformRequest {#transformrequest}
 
 <Option type="(RequestOptions) => RequestOptions" default="none">
 
@@ -197,7 +197,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### transformResponse
+### transformResponse {#transformresponse}
 
 <Option type="(Response, RequestOptions) => Response" default="none">
 
@@ -205,7 +205,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### strictSSL
+### strictSSL {#strictssl}
 
 <Option type="Boolean" default="true">
 
@@ -213,7 +213,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### enableDirectConnect
+### enableDirectConnect {#enabledirectconnect}
 
 <Option type="Boolean" default="true">
 
@@ -222,7 +222,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### cacheDir
+### cacheDir {#cachedir}
 
 <Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -230,7 +230,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### maskingPatterns
+### maskingPatterns {#maskingpatterns}
 
 <Option type="String" default="undefined">
 
@@ -247,11 +247,11 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## WebdriverIO
+## WebdriverIO {#webdriverio}
 
 يمكن استخدام الخيارات التالية (بما في ذلك الخيارات المذكورة أعلاه) مع WebdriverIO في الوضع المستقل:
 
-### automationProtocol
+### automationProtocol {#automationprotocol}
 
 <Option type="String" default="webdriver">
 
@@ -309,7 +309,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### baseUrl
+### baseUrl {#baseurl}
 
 <Option type="String" default="null">
 
@@ -319,7 +319,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforTimeout
+### waitforTimeout {#waitfortimeout}
 
 <Option type="Number" default="5000">
 
@@ -329,7 +329,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### waitforInterval
+### waitforInterval {#waitforinterval}
 
 <Option type="Number" default="100">
 
@@ -337,7 +337,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### strictSelectors
+### strictSelectors {#strictselectors}
 
 <Option type="Boolean" default="true">
 
@@ -349,7 +349,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### maxSpyCollectedBodySize
+### maxSpyCollectedBodySize {#maxspycollectedbodysize}
 
 <Option type="Number" default="10485760 (10MB)">
 
@@ -357,7 +357,7 @@ export default class YourAutomationLibrary {
 
 </Option>
 
-### region
+### region {#region}
 
 <Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
@@ -369,11 +369,11 @@ __ملاحظة:__ لهذا الخيار تأثير فقط إذا قدّمت خي
 </Option>
 *(فقط للأجهزة الافتراضية و/أو المحاكيات، باستثناء `us-east-4` و`asia-south-2` اللتين تستضيفان أجهزة حقيقية فقط)*
 
-## خيارات مشغّل الاختبارات
+## خيارات مشغّل الاختبارات {#testrunner-options}
 
 الخيارات التالية (بما في ذلك الخيارات المذكورة أعلاه) مُعرَّفة فقط لتشغيل WebdriverIO باستخدام مشغّل اختبارات WDIO:
 
-### specs
+### specs {#specs}
 
 <Option type="(String | String[])[]" default="[]">
 
@@ -381,7 +381,7 @@ __ملاحظة:__ لهذا الخيار تأثير فقط إذا قدّمت خي
 
 </Option>
 
-### exclude
+### exclude {#exclude}
 
 <Option type="String[]" default="[]">
 
@@ -389,7 +389,7 @@ __ملاحظة:__ لهذا الخيار تأثير فقط إذا قدّمت خي
 
 </Option>
 
-### suites
+### suites {#suites}
 
 <Option type="Object" default={`{}`}>
 
@@ -397,7 +397,7 @@ __ملاحظة:__ لهذا الخيار تأثير فقط إذا قدّمت خي
 
 </Option>
 
-### capabilities
+### capabilities {#capabilities-1}
 
 <Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
@@ -407,7 +407,7 @@ __ملاحظة:__ لهذا الخيار تأثير فقط إذا قدّمت خي
 
 </Option>
 
-### maxInstances
+### maxInstances {#maxinstances}
 
 <Option type="Number" default="100">
 
@@ -419,7 +419,7 @@ __ملاحظة:__ قد يصل هذا العدد إلى `100` عند إجراء �
 
 </Option>
 
-### maxInstancesPerCapability
+### maxInstancesPerCapability {#maxinstancespercapability}
 
 <Option type="Number" default="100">
 
@@ -427,7 +427,7 @@ __ملاحظة:__ قد يصل هذا العدد إلى `100` عند إجراء �
 
 </Option>
 
-### injectGlobals
+### injectGlobals {#injectglobals}
 
 <Option type="Boolean" default="true">
 
@@ -442,7 +442,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### bail
+### bail {#bail}
 
 <Option type="Number" default="0 (don't bail; run all tests)">
 
@@ -451,7 +451,7 @@ import { browser, $, $$, expect } from '@wdio/globals'
 
 </Option>
 
-### globalTimeout
+### globalTimeout {#globaltimeout}
 
 <Option type="Number" default="0 (no limit)">
 
@@ -475,7 +475,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetries
+### specFileRetries {#specfileretries}
 
 <Option type="Number" default="0">
 
@@ -483,7 +483,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDelay
+### specFileRetriesDelay {#specfileretriesdelay}
 
 <Option type="Number" default="0">
 
@@ -491,7 +491,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### specFileRetriesDeferred
+### specFileRetriesDeferred {#specfileretriesdeferred}
 
 <Option type="Boolean" default="true">
 
@@ -499,7 +499,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### groupLogsByTestSpec
+### groupLogsByTestSpec {#grouplogsbytestspec}
 
 <Option type="Boolean" default="false">
 
@@ -513,7 +513,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### autoAssertOnTestEnd
+### autoAssertOnTestEnd {#autoassertontestend}
 
 <Option type="Boolean" default="true">
 
@@ -521,7 +521,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### services
+### services {#services}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -529,7 +529,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### snapshots
+### snapshots {#snapshots}
 
 <Option type="(String | [String, Object] | Object)[]" default="[]">
 
@@ -556,7 +556,7 @@ snapshots: [
 
 </Option>
 
-### framework
+### framework {#framework}
 
 <Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
@@ -564,7 +564,7 @@ snapshots: [
 
 </Option>
 
-### mochaOpts, jasmineOpts and cucumberOpts
+### mochaOpts, jasmineOpts and cucumberOpts {#mochaopts-jasmineopts-and-cucumberopts}
 
 <Option type="Object" default={`{ timeout: 10000 }`}>
 
@@ -572,7 +572,7 @@ snapshots: [
 
 </Option>
 
-### cucumberFeaturesWithLineNumbers
+### cucumberFeaturesWithLineNumbers {#cucumberfeatureswithlinenumbers}
 
 <Option type="String[]" default="[]">
 
@@ -580,7 +580,7 @@ snapshots: [
 
 </Option>
 
-### reporters
+### reporters {#reporters}
 
 <Option type="String[]|Object[]" default="[]">
 
@@ -601,7 +601,7 @@ reporters: [
 ]
 ```
 
-### reporterSyncInterval
+### reporterSyncInterval {#reportersyncinterval}
 
 <Option type="Number" default="100 (ms)">
 
@@ -609,7 +609,7 @@ reporters: [
 
 </Option>
 
-### reporterSyncTimeout
+### reporterSyncTimeout {#reportersynctimeout}
 
 <Option type="Number" default="5000 (ms)">
 
@@ -617,7 +617,7 @@ reporters: [
 
 </Option>
 
-### execArgv
+### execArgv {#execargv}
 
 <Option type="String[]" default="null">
 
@@ -625,7 +625,7 @@ reporters: [
 
 </Option>
 
-### cpuProf
+### cpuProf {#cpuprof}
 
 <Option type="Boolean" default="false">
 
@@ -633,7 +633,7 @@ reporters: [
 
 </Option>
 
-### heapProf
+### heapProf {#heapprof}
 
 <Option type="Boolean" default="false">
 
@@ -641,7 +641,7 @@ reporters: [
 
 </Option>
 
-### profileOutputDir
+### profileOutputDir {#profileoutputdir}
 
 <Option type="String" default="./profiles">
 
@@ -649,7 +649,7 @@ reporters: [
 
 </Option>
 
-### filesToWatch
+### filesToWatch {#filestowatch}
 
 <Option type="String[]" default="[]">
 
@@ -657,7 +657,7 @@ reporters: [
 
 </Option>
 
-### updateSnapshots
+### updateSnapshots {#updatesnapshots}
 
 <Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
@@ -677,7 +677,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### resolveSnapshotPath
+### resolveSnapshotPath {#resolvesnapshotpath}
 
 <Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
 
@@ -691,7 +691,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### tsConfigPath
+### tsConfigPath {#tsconfigpath}
 
 <Option type="String" default="null">
 
@@ -701,7 +701,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerEnabled
+### displayServerEnabled {#displayserverenabled}
 
 <Option type="Boolean" default="true">
 
@@ -709,7 +709,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServer
+### displayServer {#displayserver}
 
 <Option type="String" default="auto" values="auto | wayland | xvfb">
 
@@ -717,7 +717,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerAutoInstall
+### displayServerAutoInstall {#displayserverautoinstall}
 
 <Option type="Boolean" default="false">
 
@@ -725,7 +725,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerAutoInstallMode
+### displayServerAutoInstallMode {#displayserverautoinstallmode}
 
 <Option type="String" default="sudo" values="root | sudo">
 
@@ -733,7 +733,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerAutoInstallCommand
+### displayServerAutoInstallCommand {#displayserverautoinstallcommand}
 
 <Option type="String | String[]">
 
@@ -741,7 +741,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerWidth
+### displayServerWidth {#displayserverwidth}
 
 <Option type="Number" default="1920">
 
@@ -749,7 +749,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerHeight
+### displayServerHeight {#displayserverheight}
 
 <Option type="Number" default="1080">
 
@@ -757,7 +757,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-### displayServerDepth
+### displayServerDepth {#displayserverdepth}
 
 <Option type="Number" default="24">
 
@@ -765,7 +765,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-## الخطافات (Hooks)
+## الخطافات (Hooks) {#hooks}
 
 يتيح لك مشغّل اختبارات WDIO تعيين خطافات (hooks) ليتم تفعيلها في أوقات محددة من دورة حياة الاختبار. يتيح ذلك تنفيذ إجراءات مخصصة (مثل التقاط لقطة شاشة إذا فشل اختبار ما).
 
@@ -775,7 +775,7 @@ export const config: WebdriverIO.Config = {
 
 **الأخطاء التي لا يُبلغ عنها أي اختبار:** مع Jasmine وCucumber، فإن الوعد (promise) الذي يُرفَض عندما لا يكون هناك اختبار أو خطوة قيد التشغيل، قبل انتهاء العامل (على سبيل المثال أمر بدون `await` في آخر خطاف `afterEach`، أو في خطاف `after`)، يؤدي إلى فشل التشغيل، ويسجّله العامل على أنه `Unhandled promise rejection that no test reports`. يستمر العامل في العمل، لذا تظل المُبلِّغات تكتب تقاريرها. إذا انتظر خطافٌ هذا الوعد، ينتهي العامل بعد 60 ثانية من آخر نشاط له، مع تقاريره أيضًا. أما الخطأ الذي يُطلَق عندما لا يكون هناك اختبار أو خطوة قيد التشغيل (على سبيل المثال في مؤقت) بعد بدء الاختبارات، فينهي العامل فورًا مع تقاريره. عندما ينتهي العامل بهذه الطريقة، لا تعمل الخطافات التي لم تُنفَّذ بعد (مثل `after` أو `afterSession`). قبل بدء الاختبارات (في خطافي `beforeSession` و`before`، أو أثناء بدء الجلسة)، ينهي الخطأ المُطلَق العامل فورًا بدون تقارير، لأنه لم يتم تشغيل أي اختبار بعد، أما الوعد الذي يُرفَض فيتبع القواعد المذكورة أعلاه. أثناء تشغيل اختبارات Mocha، يتعامل Mocha مع هذه الأخطاء بنفسه: فهو يتجاهل الرفض غير المعالَج، والخطأ المُطلَق بعد انتهاء التشغيل ينهي العامل. لا يستخدم مشغّل المتصفح (`runner: 'browser'`) هذه القواعد.
 
-### onPrepare
+### onPrepare {#onprepare}
 
 يتم تنفيذه مرة واحدة قبل تشغيل جميع العمّال.
 
@@ -784,7 +784,7 @@ export const config: WebdriverIO.Config = {
 - `config` (`object`): كائن إعدادات WebdriverIO
 - `param` (`object[]`): قائمة بتفاصيل الإمكانيات
 
-### onWorkerStart
+### onWorkerStart {#onworkerstart}
 
 يتم تنفيذه قبل إنشاء عملية عامل، ويمكن استخدامه لتهيئة خدمة معينة لذلك العامل، وكذلك لتعديل بيئات وقت التشغيل بطريقة غير متزامنة.
 
@@ -796,7 +796,7 @@ export const config: WebdriverIO.Config = {
 - `args` (`object`): كائن سيتم دمجه مع الإعدادات الرئيسية بمجرد تهيئة العامل
 - `execArgv` (`string[]`): قائمة بوسائط السلاسل النصية المُمرَّرة إلى عملية العامل
 
-### onWorkerEnd
+### onWorkerEnd {#onworkerend}
 
 يتم تنفيذه مباشرةً بعد خروج عملية العامل.
 
@@ -808,7 +808,7 @@ export const config: WebdriverIO.Config = {
 - `retries` (`number`): عدد إعادات المحاولة على مستوى ملف المواصفات المستخدمة كما هو محدد في [_"إضافة إعادات المحاولة على أساس كل ملف مواصفات"_](./Retry.md#add-retries-on-a-per-specfile-basis)
 - `signal` (`string`): الإشارة التي أنهت العامل، مثل `SIGSEGV`، أو `null` إذا خرج من تلقاء نفسه
 
-### beforeSession
+### beforeSession {#beforesession}
 
 يتم تنفيذه مباشرةً قبل تهيئة جلسة webdriver وإطار عمل الاختبار. يتيح لك تعديل الإعدادات بحسب الإمكانية أو ملف المواصفات.
 
@@ -818,7 +818,7 @@ export const config: WebdriverIO.Config = {
 - `caps` (`object`): يحتوي على الإمكانيات الخاصة بالجلسة التي سيتم إنشاؤها في العامل
 - `specs` (`string[]`): ملفات المواصفات التي سيتم تشغيلها في عملية العامل
 
-### before
+### before {#before}
 
 يتم تنفيذه قبل بدء تنفيذ الاختبارات. في هذه المرحلة يمكنك الوصول إلى جميع المتغيرات العامة مثل `browser`. إنه المكان المثالي لتعريف الأوامر المخصصة.
 
@@ -828,7 +828,7 @@ export const config: WebdriverIO.Config = {
 - `specs` (`string[]`): ملفات المواصفات التي سيتم تشغيلها في عملية العامل
 - `browser` (`object`): نسخة من جلسة المتصفح/الجهاز التي تم إنشاؤها
 
-### beforeSuite
+### beforeSuite {#beforesuite}
 
 خطاف يتم تنفيذه قبل بدء مجموعة الاختبار (في Mocha/Jasmine فقط)
 
@@ -836,7 +836,7 @@ export const config: WebdriverIO.Config = {
 
 - `suite` (`object`): تفاصيل مجموعة الاختبار
 
-### beforeHook
+### beforeHook {#beforehook}
 
 خطاف يتم تنفيذه *قبل* بدء خطاف داخل مجموعة الاختبار (مثلًا يعمل قبل استدعاء beforeEach في Mocha)
 
@@ -845,7 +845,7 @@ export const config: WebdriverIO.Config = {
 - `test` (`object`): تفاصيل الاختبار
 - `context` (`object`): سياق الاختبار (يمثّل كائن World في Cucumber)
 
-### afterHook
+### afterHook {#afterhook}
 
 خطاف يتم تنفيذه *بعد* انتهاء خطاف داخل مجموعة الاختبار (مثلًا يعمل بعد استدعاء afterEach في Mocha)
 
@@ -855,7 +855,7 @@ export const config: WebdriverIO.Config = {
 - `context` (`object`): سياق الاختبار (يمثّل كائن World في Cucumber)
 - `result` (`object`): نتيجة الخطاف (تحتوي على الخصائص `error` و`result` و`duration` و`passed` و`retries`)
 
-### beforeTest
+### beforeTest {#beforetest}
 
 دالة يتم تنفيذها قبل الاختبار (في Mocha وJasmine وVitest فقط).
 
@@ -866,7 +866,7 @@ export const config: WebdriverIO.Config = {
 
 في Mocha وJasmine، يؤدي إطلاق [`SevereServiceError`](./CustomServices.md#service-error-handling) في هذا الخطاف إلى فشل الاختبار: لا يتم تشغيل جسم الاختبار، بينما يظل `afterTest` يُستدعى مع الخطأ.
 
-### beforeCommand
+### beforeCommand {#beforecommand}
 
 يعمل قبل تنفيذ أمر WebdriverIO. بالنسبة لأوامر العناصر، يعمل قبل أن ينتظر WebdriverIO العنصر (راجع [الانتظار التلقائي](./AutoWait.md)).
 
@@ -875,7 +875,7 @@ export const config: WebdriverIO.Config = {
 - `commandName` (`string`): اسم الأمر
 - `args` (`*`): الوسائط التي سيتلقاها الأمر
 
-### afterCommand
+### afterCommand {#aftercommand}
 
 يعمل بعد تنفيذ أمر WebdriverIO. بالنسبة لأوامر العناصر، يعمل بعد انتظار العنصر. عندما يعيد WebdriverIO محاولة أمر عنصر (مثلًا بعد عنصر قديم (stale))، يتلقى الخطاف النتيجة أو الخطأ الخاص بالمحاولة الأخيرة.
 
@@ -886,7 +886,7 @@ export const config: WebdriverIO.Config = {
 - `result` (`*`): نتيجة الأمر
 - `error` (`Error`): كائن الخطأ إن وُجد
 
-### afterTest
+### afterTest {#aftertest}
 
 دالة يتم تنفيذها بعد انتهاء الاختبار (في Mocha وJasmine وVitest). تعمل أيضًا بعد انتهاء مهلة الاختبار. مع Mocha، يبدأ الاختبار التالي بعد انتهاء هذا الخطاف (ينتظره Mocha حتى مهلة إضافية واحدة للاختبار، راجع [المهلات الزمنية](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)).
 
@@ -903,7 +903,7 @@ export const config: WebdriverIO.Config = {
 
 في Mocha وJasmine، يؤدي إطلاق [`SevereServiceError`](./CustomServices.md#service-error-handling) في هذا الخطاف إلى فشل اختبار كان قد نجح، مثلًا إذا سجّل المتصفح أخطاءً أثناء الاختبار. الاختبار الذي فشل بالفعل يحتفظ بخطئه الخاص، والاختبار الذي تم تخطيه يبقى متخطّى. يتم استدعاء جميع خطافات `afterTest` قبل إفشال الاختبار، لذا فإنها لا تزال تتلقى `result.passed` بالقيمة `true`.
 
-### afterSuite
+### afterSuite {#aftersuite}
 
 خطاف يتم تنفيذه بعد انتهاء مجموعة الاختبار (في Mocha/Jasmine فقط)
 
@@ -911,7 +911,7 @@ export const config: WebdriverIO.Config = {
 
 - `suite` (`object`): تفاصيل مجموعة الاختبار
 
-### after
+### after {#after}
 
 يتم تنفيذه بعد انتهاء جميع الاختبارات. لا يزال بإمكانك الوصول إلى جميع المتغيرات العامة من الاختبار.
 
@@ -921,7 +921,7 @@ export const config: WebdriverIO.Config = {
 - `caps` (`object`): يحتوي على الإمكانيات الخاصة بالجلسة التي سيتم إنشاؤها في العامل
 - `specs` (`string[]`): ملفات المواصفات التي سيتم تشغيلها في عملية العامل
 
-### afterSession
+### afterSession {#aftersession}
 
 يتم تنفيذه مباشرةً بعد إنهاء جلسة webdriver.
 
@@ -931,7 +931,7 @@ export const config: WebdriverIO.Config = {
 - `caps` (`object`): يحتوي على الإمكانيات الخاصة بالجلسة التي سيتم إنشاؤها في العامل
 - `specs` (`string[]`): ملفات المواصفات التي سيتم تشغيلها في عملية العامل
 
-### onComplete
+### onComplete {#oncomplete}
 
 يتم تنفيذه بعد إيقاف جميع العمّال وقبل خروج العملية مباشرةً. سيؤدي الخطأ المُطلَق في خطاف onComplete إلى فشل تشغيل الاختبارات.
 
@@ -942,7 +942,7 @@ export const config: WebdriverIO.Config = {
 - `caps` (`object`): يحتوي على الإمكانيات الخاصة بالجلسة التي سيتم إنشاؤها في العامل
 - `result` (`object`): كائن النتائج الذي يحتوي على نتائج الاختبارات
 
-### onReload
+### onReload {#onreload}
 
 يتم تنفيذه عند حدوث تحديث (refresh).
 
@@ -951,7 +951,7 @@ export const config: WebdriverIO.Config = {
 - `oldSessionId` (`string`): معرّف الجلسة القديمة
 - `newSessionId` (`string`): معرّف الجلسة الجديدة
 
-### beforeFeature
+### beforeFeature {#beforefeature}
 
 يعمل قبل ميزة (Feature) في Cucumber.
 
@@ -960,7 +960,7 @@ export const config: WebdriverIO.Config = {
 - `uri` (`string`): المسار إلى ملف الميزة
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): كائن الميزة في Cucumber
 
-### afterFeature
+### afterFeature {#afterfeature}
 
 يعمل بعد ميزة (Feature) في Cucumber.
 
@@ -969,7 +969,7 @@ export const config: WebdriverIO.Config = {
 - `uri` (`string`): المسار إلى ملف الميزة
 - `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): كائن الميزة في Cucumber
 
-### beforeScenario
+### beforeScenario {#beforescenario}
 
 يعمل قبل سيناريو (Scenario) في Cucumber.
 
@@ -978,7 +978,7 @@ export const config: WebdriverIO.Config = {
 - `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): كائن world الذي يحتوي على معلومات حول pickle وخطوة الاختبار
 - `context` (`object`): كائن World في Cucumber
 
-### afterScenario
+### afterScenario {#afterscenario}
 
 يعمل بعد سيناريو (Scenario) في Cucumber.
 
@@ -991,7 +991,7 @@ export const config: WebdriverIO.Config = {
 - `result.duration` (`number`): مدة السيناريو بالمللي ثانية
 - `context` (`object`): كائن World في Cucumber
 
-### beforeStep
+### beforeStep {#beforestep}
 
 يعمل قبل خطوة (Step) في Cucumber.
 
@@ -1001,7 +1001,7 @@ export const config: WebdriverIO.Config = {
 - `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): كائن السيناريو في Cucumber
 - `context` (`object`): كائن World في Cucumber
 
-### afterStep
+### afterStep {#afterstep}
 
 يعمل بعد خطوة (Step) في Cucumber.
 
@@ -1015,7 +1015,7 @@ export const config: WebdriverIO.Config = {
 - `result.duration` (`number`): مدة السيناريو بالمللي ثانية
 - `context` (`object`): كائن World في Cucumber
 
-### beforeAssertion
+### beforeAssertion {#beforeassertion}
 
 خطاف يتم تنفيذه قبل حدوث تأكيد (assertion) في WebdriverIO.
 
@@ -1026,7 +1026,7 @@ export const config: WebdriverIO.Config = {
 - `params.expectedValue`: القيمة المُمرَّرة إلى المُطابِق
 - `params.options`: خيارات التأكيد
 
-### afterAssertion
+### afterAssertion {#afterassertion}
 
 خطاف يتم تنفيذه بعد حدوث تأكيد (assertion) في WebdriverIO.
 

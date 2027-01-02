@@ -6,7 +6,7 @@ description: "Γράψτε tests WebdriverIO για εφαρμογές Flutter, 
 
 Αυτή η ενότητα καλύπτει την πρακτική δομή για τη δημιουργία αυτοματοποιημένων σεναρίων δοκιμών και τον τρόπο άμεσης αλληλεπίδρασης με το εσωτερικό δέντρο στοιχείων του Flutter χρησιμοποιώντας το WebdriverIO.
 
-### Γιατί είναι Απαραίτητη η Εναλλαγή Context;
+### Γιατί είναι Απαραίτητη η Εναλλαγή Context; {#why-is-context-switching-necessary}
 
 Κατά την έναρξη μιας συνεδρίας αυτοματοποίησης με το Appium, ο driver ξεκινά την εκτέλεση αντιστοιχίζοντας το native context του λειτουργικού συστήματος, γνωστό ως `NATIVE_APP`. Αυτό το context μπορεί να δει μόνο το native κέλυφος που περιβάλλει την εφαρμογή (όπως τη γραμμή κατάστασης του συστήματος ή τους native διαλόγους Android/iOS).
 
@@ -16,13 +16,13 @@ description: "Γράψτε tests WebdriverIO για εφαρμογές Flutter, 
 Συνιστάται ως βέλτιστη πρακτική να συμπεριλαμβάνετε το `await driver.switchContext('FLUTTER')` σε ένα hook `beforeEach` σε κάθε αρχείο test. Αυτό διασφαλίζει ότι κάθε test ξεκινά την εκτέλεση στο context `FLUTTER`, αποφεύγοντας την αστάθεια (flakiness) ή τη διαρροή κατάστασης, εάν ένα προηγούμενο test άλλαξε σε `NATIVE_APP` (π.χ. για τον χειρισμό διαλόγων αδειών του λειτουργικού συστήματος) ή εάν μια συνεδρία επαναφέρει το ενεργό context.
 :::
 
-### Γιατί είναι Απαραίτητο το `appium-flutter-finder`;
+### Γιατί είναι Απαραίτητο το `appium-flutter-finder`; {#why-is-appium-flutter-finder-necessary}
 
 Οι παραδοσιακοί selectors του WebdriverIO, όπως `$('~selector')` ή `$('#id')`, είναι σχεδιασμένοι για τον εντοπισμό στοιχείων με στρατηγικές που προορίζονται για Web ή native διεπαφές κινητών (όπως resource IDs ή XPath).
 
 Το Flutter διαχειρίζεται τα δικά του εσωτερικά στοιχεία και χρησιμοποιεί ιδιόκτητες μεθόδους αναζήτησης (όπως `byValueKey`, `byText`, `byType`). Η βιβλιοθήκη `appium-flutter-finder` απαιτείται επειδή λειτουργεί ως μεταφραστής: εκθέτει αυτές τις στρατηγικές εντοπισμού που είναι ειδικές για το Flutter σε μια σειριοποιημένη μορφή (Base64/JSON) την οποία ο `appium-flutter-driver` μπορεί να ερμηνεύσει και να εκτελέσει μέσα στην Εικονική Μηχανή (VM) της Dart.
 
-### Πρακτικά Παραδείγματα Tests
+### Πρακτικά Παραδείγματα Tests {#practical-test-examples}
 
 Τεκμηριώνουμε συνηθισμένα σενάρια χρησιμοποιώντας το `appium-flutter-finder` για τον εντοπισμό widgets, σε συνδυασμό με άμεσες εντολές επέκτασης που εκτελούνται μέσω του `driver.execute('flutter:<command>')`.
 
@@ -36,7 +36,7 @@ description: "Γράψτε tests WebdriverIO για εφαρμογές Flutter, 
 Για την πλήρη λίστα των διαθέσιμων εντολών, παραμέτρων και τύπων επιστροφής, ανατρέξτε στην [Τεκμηρίωση Εντολών του Appium Flutter Driver](https://github.com/appium/appium-flutter-driver#commands), στον [πηγαίο κώδικα του Node.js Finder](https://github.com/appium/appium-flutter-driver/tree/main/finder/nodejs) και στο [appium-flutter-finder στο npm](https://www.npmjs.com/package/appium-flutter-finder).
 :::
 
-### Παράδειγμα A — Απλή αλληλεπίδραση (Ροή Μετρητή)
+### Παράδειγμα A — Απλή αλληλεπίδραση (Ροή Μετρητή) {#example-a--simple-interaction-counter-flow}
 
 ```typescript
 // counter.spec.ts
@@ -63,7 +63,7 @@ describe('Flutter Counter Flow', () => {
 });
 ```
 
-### Παράδειγμα B — Σταθερή Πλοήγηση (Αποφυγή Timeouts)
+### Παράδειγμα B — Σταθερή Πλοήγηση (Αποφυγή Timeouts) {#example-b--stable-navigation-avoiding-timeouts}
 
 ```typescript
 // redirects.spec.ts
@@ -95,7 +95,7 @@ describe('Flutter Redirects Flow', () => {
 });
 ```
 
-### Παράδειγμα C — Εναλλαγή Contexts (Native Διάλογοι & Άδειες Λειτουργικού Συστήματος)
+### Παράδειγμα C — Εναλλαγή Contexts (Native Διάλογοι & Άδειες Λειτουργικού Συστήματος) {#example-c--switching-contexts-native-os-dialogs--permissions}
 
 ```typescript
 // native_dialog_context.spec.ts
@@ -130,7 +130,7 @@ describe('Flutter & Native Context Switching Flow', () => {
 });
 ```
 
-## Ροή Build και Εκτέλεσης
+## Ροή Build και Εκτέλεσης {#build-and-execution-flow}
 
 Για να διασφαλίσετε ότι οι πρόσφατες αλλαγές στον κώδικα Dart και στα Keys είναι ορατές στα tests, ακολουθείτε πάντα αυτά τα βήματα:
 

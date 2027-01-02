@@ -45,7 +45,7 @@ module.exports = {
 
 بحلول هذا الوقت، نفترض أنك قد كتبت الاختبارات وأن النتائج تُولَّد في مجلد ```./testresults/```، وأن Bamboo لديك قيد التشغيل.
 
-## دمج اختباراتك في Bamboo
+## دمج اختباراتك في Bamboo {#integrate-your-tests-in-bamboo}
 
 1. افتح مشروعك في Bamboo
     > أنشئ خطة جديدة، واربط مستودعك (تأكد من أنه يشير دائماً إلى أحدث إصدار من مستودعك) وأنشئ مراحلك
@@ -72,15 +72,15 @@ module.exports = {
 
 بمجرد الانتهاء من *العلم المعقد* أعلاه، يرجى تفعيل الخطة وتشغيلها. ستكون النتيجة النهائية كالتالي:
 
-## اختبار ناجح
+## اختبار ناجح {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## اختبار فاشل
+## اختبار فاشل {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## فاشل ثم مُصلح
+## فاشل ثم مُصلح {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

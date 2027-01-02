@@ -21,7 +21,7 @@ https://github.com/webdriverio/jasmine-boilerplate/blob/master/.github/workflows
 
 Tìm hiểu thêm thông tin về cách tạo tệp workflow trong [Tài liệu Github](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow?tool=cli).
 
-## Firefox trên Windows runner
+## Firefox trên Windows runner {#firefox-on-windows-runners}
 
 Theo mặc định, Geckodriver tạo mỗi profile Firefox tạm thời trong `%TEMP%`, trên ổ đĩa hệ thống `C:`. Trên một Windows runner do GitHub lưu trữ, nhiều phiên Firefox khởi động cùng lúc sẽ làm đầy hàng đợi đĩa của `C:`. Khi đó, các phiên Firefox đang chạy sẽ ngừng phản hồi trong khoảng 5 đến 20 giây và các bài kiểm thử bị hết thời gian chờ (time out).
 

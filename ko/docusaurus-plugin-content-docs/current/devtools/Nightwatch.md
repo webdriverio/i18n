@@ -8,7 +8,7 @@ description: "테스트를 변경하지 않고 Nightwatch 테스트 스위트에
 
 로컬 머신에서든 CI에서만이든 테스트가 실패하는 이유를 찾으려면 [Nightwatch 테스트 디버깅](/docs/devtools/debug-nightwatch-tests)을 참고하세요. 이 페이지는 모든 설정과 옵션에 대한 레퍼런스입니다.
 
-## 설치
+## 설치 {#installation}
 
 ```bash
 npm install @wdio/nightwatch-devtools
@@ -16,9 +16,9 @@ npm install @wdio/nightwatch-devtools
 
 Node.js 22.23.4+, 24.22.1+ 또는 26.15.1+와 Nightwatch 3 이상이 필요합니다. Cucumber를 사용하는 경우 프로젝트에 `@cucumber/cucumber`가 설치되어 있어야 합니다. 어댑터는 자체적으로 번들링하지 않고 프로젝트에 설치된 버전을 사용합니다.
 
-## 설정
+## 설정 {#setup}
 
-### 표준 Nightwatch (mocha 스타일)
+### 표준 Nightwatch (mocha 스타일) {#standard-nightwatch-mocha-style}
 
 ```js
 // nightwatch.conf.cjs
@@ -50,7 +50,7 @@ nightwatch
 
 라이브 모드에서는 테스트가 끝난 후에도 실행이 열린 상태로 유지되어 결과를 검토할 수 있습니다. DevTools 창을 닫으면 종료되며, Ctrl+C를 누르면 창을 열어 둔 채로 종료할 수 있습니다.
 
-### Cucumber / BDD
+### Cucumber / BDD {#cucumber--bdd}
 
 메인 export와 함께 `cucumberHooksPath`를 import하여 Cucumber `require` 옵션에 전달하세요. 이렇게 하면 WebdriverIO 서비스의 `beforeScenario` / `afterScenario` 동작을 반영하는 `Before` / `After` 시나리오 훅과 `BeforeStep` / `AfterStep` 스텝 훅이 등록됩니다. 브라우저 종료 전에 실행되는 `After` 훅이 브라우저 세션이 아직 살아 있는 동안 각 시나리오의 트레이스를 플러시합니다.
 
@@ -82,7 +82,7 @@ module.exports = {
 }
 ```
 
-## 구성 옵션
+## 구성 옵션 {#configuration-options}
 
 | 옵션 | 타입 | 기본값 | 설명 |
 |--------|------|---------|-------------|
@@ -116,7 +116,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-## 스크린캐스트
+## 스크린캐스트 {#screencast}
 
 브라우저 세션의 연속적인 `.webm` 비디오를 녹화합니다. 각 WebDriver 세션은 자체 녹화를 가집니다. 실행 중간의 `browser.end()` 또는 Cucumber의 시나리오별 브라우저 종료는 현재 비디오를 마무리하고 다음 세션을 위한 새 녹화를 시작합니다. 마지막 녹화는 Nightwatch의 `after()` 훅에서 마무리되며, 모든 녹화는 Screencast 탭의 드롭다운에서 선택할 수 있습니다.
 
@@ -143,7 +143,7 @@ globals: nightwatchDevtools({
 
 전체 스크린캐스트 기능 레퍼런스(브라우저 지원, 세 어댑터 전반의 출력 경로)는 [스크린캐스트 페이지](/docs/devtools/wdio/screencast)를 참고하세요.
 
-## BiDi 캡처 (옵트인)
+## BiDi 캡처 (옵트인) {#bidi-capture-opt-in}
 
 브라우저 콘솔 메시지, JS 예외, 네트워크 요청에 대한 WebDriver BiDi 캡처를 활성화합니다. selenium-devtools가 사용하는 경로와 동일하며, 두 어댑터 모두 `@wdio/devtools-core`의 동일한 연결 로직을 공유합니다.
 
@@ -168,13 +168,13 @@ BiDi가 연결되면 요청이 대시보드에 두 번 표시되지 않도록 �
 
 **`bidi: true` 없이도 `webSocketUrl: true`를 설정하세요.** 이를 설정하면 어댑터가 모든 페이지의 문서 시작 시점에 페이지 컬렉터를 등록하므로, 탐색 전반에 걸쳐 DOM 타임 트래블이 정확하게 유지됩니다. 설정하지 않으면 어댑터는 각 탐색 후 컬렉터를 주입하는 방식으로 대체되며, 새 페이지의 처음 순간을 놓칠 수 있습니다.
 
-## 직접 WebDriver 읽기와 원격 그리드
+## 직접 WebDriver 읽기와 원격 그리드 {#direct-webdriver-reads-and-remote-grids}
 
 플러그인이 수행하는 일부 읽기는 Nightwatch의 명령 큐를 거치지 않고 WebDriver HTTP 전송을 통해 드라이버로 직접 전달됩니다: 페이지 컬렉터의 프로브와 드레인, 액션별 스냅샷 프로브와 스크린샷, 스크린캐스트의 스크린샷, 그리고 BiDi가 없는 세션에서는 Chrome의 performance log. 테스트 명령이 실행되는 동안 큐를 통해 발행된 명령은 해당 명령의 일부가 되어 명령이 완료되기 전에 `await`가 반환되게 만들 수 있으므로, 이러한 읽기는 절대 큐에 합류하지 않으며 테스트 명령을 중단시키지 않습니다.
 
 이들은 Nightwatch 자체에 구성된 연결을 사용합니다: `webdriver.ssl`이 설정되어 있거나, 설정되지 않았고 포트가 443인 경우 https를 사용하며, `webdriver.username`과 `webdriver.access_key`로 기본 인증을 사용합니다. 따라서 https 또는 자격 증명 뒤에 있는 원격 그리드도 플러그인을 위한 추가 구성이 필요하지 않습니다.
 
-## 트레이스 모드
+## 트레이스 모드 {#trace-mode}
 
 헤드리스 캡처 경로 — DevTools UI 창이 열리지 않습니다. 세션 종료 시 어댑터는 이식 가능한 `trace-<sessionId>.zip`(또는 디렉터리)을 `test-results/` 폴더(확인된 테스트 / 설정 디렉터리 옆)에 작성하며, WebdriverIO 트레이스 아티팩트와 동일한 형태를 가집니다.
 
@@ -185,7 +185,7 @@ globals: nightwatchDevtools({
 })
 ```
 
-### 세분성과 Cucumber
+### 세분성과 Cucumber {#granularity-and-cucumber}
 
 `traceGranularity`는 하나의 아티팩트가 다루는 범위를 선택합니다 — `'session'`(기본값), `'spec'`, 또는 `'test'`.
 
@@ -218,11 +218,11 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # devtools 모노레포에�
 
 아무것도 설치하지 않고 트레이스를 열거나 트레이스 링크를 공유하려면 [trace.webdriver.io](https://trace.webdriver.io)의 [호스팅 플레이어](/docs/devtools/trace-player#hosted-player)를 사용하세요: 브라우저 탭에서 zip을 파싱하며 아무것도 업로드하지 않고, `?trace=<url>`로 URL에서 zip을 열 수 있으며, [링크](/docs/devtools/trace-player#links)로 열릴 액션과 탭을 지정할 수 있습니다.
 
-### 테스트별 슬라이싱 & BDD `describe/it` 주의 사항
+### 테스트별 슬라이싱 & BDD `describe/it` 주의 사항 {#per-test-slicing--the-bdd-describeit-caveat}
 
 테스트별 옵션 — `traceGranularity: 'test'`, 그리고 이와 함께 사용하는 `tracePolicy`, `screenshot`, `video` 옵션 — 은 각 테스트의 슬라이스를 자르기 위한 테스트별 훅이 필요합니다. **exports-object (mocha 스타일)** 인터페이스와 **Cucumber**(시나리오별 훅)는 이를 제공하므로 실제 테스트별 슬라이싱이 가능합니다. **BDD `describe/it`** 인터페이스는 예외입니다: Nightwatch는 각 `it()`을 내부적으로 실행하며 플러그인의 테스트별 훅을 모듈당 한 번만 호출하므로, `traceGranularity: 'test'`는 첫 번째 테스트를 기준으로 하는 단일 **세션 범위** 슬라이스로 축소됩니다. 아티팩트 매니페스트는 여전히 모든 테스트 케이스를 올바른 상태와 함께 나열하며, 테스트별 슬라이스/아티팩트 키만 축소됩니다. 세션 및 스펙 단위 트레이스는 영향을 받지 않습니다.
 
-## 예제
+## 예제 {#examples}
 
 동작하는 예제는 저장소의 최상위 `examples/` 디렉터리에 있습니다. 워크스페이스를 한 번 빌드한 후(`pnpm install && pnpm build`), 저장소 루트에서 실행하세요:
 
@@ -232,7 +232,7 @@ pnpm show-trace test-results/trace-<sessionId>.zip  # devtools 모노레포에�
 | [`examples/nightwatch/cucumber/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch/cucumber) | Nightwatch + Cucumber | `pnpm --filter @wdio/nightwatch-devtools example:cucumber` |
 | [`examples/nightwatch/`](https://github.com/webdriverio/devtools/tree/main/examples/nightwatch) (`nightwatch.mobile.conf.cjs`) | Appium (Android 시계 앱; `DEVTOOLS_MOBILE_PLATFORM=ios`로 iOS 설정 앱) | `pnpm demo:nightwatch:mobile` |
 
-## 모바일 (Appium)
+## 모바일 (Appium) {#mobile-appium}
 
 Appium 세션은 라이브 모드와 트레이스 모드에서 캡처됩니다. `selenium` 아래에 `use_appium: true`, `start_process: false`, `default_path_prefix: ''`로 Appium을 선언하세요. 네이티브 앱의 경우 `browserName: null`을 설정하세요. 그렇지 않으면 Nightwatch가 Firefox를 채워 넣고 어댑터가 세션을 웹 페이지가 있는 것으로 취급합니다. Appium은 BiDi를 제공하지 않으므로 `bidi`는 꺼 두세요. 네이티브 앱의 네트워크는 `desiredCapabilities`에 `'appium:intercept': true`를 설정하고 Appium이 appium-interceptor 플러그인을 실행할 때 캡처됩니다. [네이티브 앱 네트워크](/docs/devtools/mobile#native-app-network)를 참고하세요.
 
@@ -263,7 +263,7 @@ module.exports = {
 
 네이티브 세션은 DOM 없이 플랫폼의 XML 트리에서 명령, 스크린샷, 요소 데이터를 기록합니다: 트레이스 모드에서 각 액션의 요소 목록과 접근성 트리는 스크린샷과 함께 읽은 앱의 페이지 소스로부터 구성되며, iOS에서는 이것이 캡처 비용의 대부분을 차지합니다. 하이브리드 앱의 웹뷰는 여전히 네이티브인 것처럼 캡처됩니다. devtools 저장소의 빌드된 체크아웃 루트에서 `pnpm demo:nightwatch:mobile`로 시도해 보세요([예제 실행](/docs/devtools/mobile#running-an-example)의 설정 단계 참고). 전체 모바일 레퍼런스는 [모바일 테스트 페이지](/docs/devtools/mobile)를 참고하세요.
 
-## 기능
+## 기능 {#features}
 
 Nightwatch 어댑터는 WebdriverIO와 동일한 DevTools UI 경험을 제공합니다. 아래의 모든 기능은 기본 `globals: nightwatchDevtools({ port: 3000 })` 설정만으로 자동 캡처되며, 기능별 구성이 필요 없습니다(네트워크 로그는 추가로 [설정](#setup)에 표시된 `'goog:loggingPrefs': { performance: 'ALL' }`이 필요함). 링크는 각 기능의 전체 레퍼런스로 연결됩니다.
 
@@ -283,7 +283,7 @@ Nightwatch 어댑터는 WebdriverIO와 동일한 DevTools UI 경험을 제공합
 globals: nightwatchDevtools({ port: 3000, screencast: { enabled: true, pollIntervalMs: 200 } })
 ```
 
-## 제한 사항
+## 제한 사항 {#limitations}
 
 Nightwatch는 WebdriverIO만큼 깊은 프레임워크 훅을 제공하지 않으므로 WDIO DevTools 서비스와 몇 가지 차이점이 있습니다:
 

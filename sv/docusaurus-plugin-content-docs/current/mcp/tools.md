@@ -36,7 +36,7 @@ Alla övriga verktyg listas på alla plattformar. `get_elements` listas inte i w
 
 **Allt från början.** Vissa klienter ignorerar aviseringar om ändringar i verktygslistan. För dem, sätt `WDIO_MCP_TOOLS=all` i serverns miljö. Alla verktyg listas då från början, och plattforms- och gruppreglerna ovan döljer inte längre något. I detta läge registreras `enable_tools` inte alls, så servern exponerar 41 verktyg i stället för 42. Anrop till ett verktyg som inte gäller för den aktiva sessionen returnerar fortfarande ett fel.
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 Lägger till verktygen från en eller flera grupper i listan. De aktiverade grupperna förblir aktiverade under resten av serverprocessen, och verktygen visas direkt i klienter som respekterar ändringar i verktygslistan. Skrivskyddat och sessionslöst.
 
@@ -51,9 +51,9 @@ Resultatet namnger de verktyg som lades till. Om inget av verktygen i de begärd
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## Sessionshantering
+## Sessionshantering {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 Startar en session för en webbläsare, en Electron-app eller en mobilapp. Som standard stängs den aktiva sessionen först. Med `onExisting: "keep"` körs den nya sessionen parallellt med de sessioner som redan är aktiva, och du riktar dig till den via `name` med argumentet `session`. Webbläsare körs headless i 1280×800 som standard; ange `navigationUrl` för att öppna en sida direkt.
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 Ansluter till en befintlig fjärrsession för WebDriver eller Appium via ID, utan att skapa en ny session. Den stänger den aktiva sessionen om du inte anger `onExisting: "keep"`. Om endast `name` anges, utan `sessionId`, letar den upp en session som redan är aktiv under det namnet. Namn gäller inom denna serverprocess. En externt hanterad session kopplas som standard från i stället för att avslutas när den stängs. Sessionslöst och dolt tills `enable_tools({ groups: ["attach"] })`. Electron-sessioner kan inte anslutas.
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 Stänger eller kopplar från den aktuella sessionen.
 
@@ -180,7 +180,7 @@ Sessioner som startats med `noReset: true` kopplas som standard från automatisk
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 Förbereder en Chrome-instans med fjärrfelsökning aktiverad så att `start_session({ attach: true })` kan ansluta. Sessionslöst och dolt tills `enable_tools({ groups: ["attach"] })`. Två lägen:
 
@@ -195,9 +195,9 @@ Förbereder en Chrome-instans med fjärrfelsökning aktiverad så att `start_ses
 
 När detta verktyg lyckats, anropa `start_session({ platform: "browser", browser: "chrome", attach: true })`.
 
-## Navigering och flikar
+## Navigering och flikar {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 Läser in en URL i den aktuella fliken och väntar på sidans load-händelse. Återställer sidans tillstånd (DOM, JS-körmiljö). **Endast webbläsare.**
 
@@ -207,7 +207,7 @@ Läser in en URL i den aktuella fliken och väntar på sidans load-händelse. Å
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 Listar alla webbläsarflikar med handle, titel, URL och vilken som är aktiv. Använd före `switch_tab` för att hitta mål-handle. **Endast webbläsare.**
 
@@ -215,7 +215,7 @@ Inga parametrar.
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 Fokuserar en webbläsarflik via fönster-handle eller 0-baserat index. Alla efterföljande verktygsanrop verkar på den nyligen aktiva fliken. **Endast webbläsare.**
 
@@ -228,7 +228,7 @@ Ange antingen `handle` eller `index`. Hämta handles från `get_tabs` eller `wdi
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 Växlar WebDriver-ramkontexten in i en iframe via CSS/XPath-selektor, eller tillbaka till toppnivån om selektorn utelämnas. Ändringarna kvarstår; alla efterföljande anrop till `click_element`, `set_value` och `get_elements` verkar inom den växlade ramen tills du växlar tillbaka. Väntar upp till 5 s på iframen. **Endast webbläsare.**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## Elementinteraktion
+## Elementinteraktion {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 Klickar på ett element. På webbsidor listar resultatet vad som ändrades: nya element med refs, eller den nya sidan. I appar gör det inte det, så ta en ögonblicksbild för att se den nya skärmen. Flera steg i följd hör hemma i ett enda `perform_actions`-anrop.
 
@@ -259,7 +259,7 @@ Klickar på ett element. På webbsidor listar resultatet vad som ändrades: nya 
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 Ersätter texten i ett input- eller textarea-element. På webbsidor listar resultatet vad som ändrades. I appar gör det inte det, så ta en ögonblicksbild för att se den nya skärmen. För att fylla i flera fält, eller fylla i och sedan klicka, använd ett enda `perform_actions`-anrop.
 
@@ -270,7 +270,7 @@ Ersätter texten i ett input- eller textarea-element. På webbsidor listar resul
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 Väljer ett alternativ i en `<select>` utifrån dess text. Resultatet listar vad som ändrades på sidan. **Endast webbläsare.**
 
@@ -281,7 +281,7 @@ Väljer ett alternativ i en `<select>` utifrån dess text. Resultatet listar vad
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 Trycker på en tangent eller kombination i det fokuserade elementet, till exempel `Enter`, `Tab`, `Escape` eller `Control+a`. Resultatet listar vad som ändrades på sidan. **Endast webbläsare.**
 
@@ -292,7 +292,7 @@ Trycker på en tangent eller kombination i det fokuserade elementet, till exempe
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 Kör flera åtgärder i ett anrop, till exempel att fylla i ett formulär och sedan skicka det, på sidan eller appskärmen. På webbsidor returneras vad varje steg ändrade. Lägg alla steg i en sekvens i ett enda anrop i stället för att skicka ett verktygsanrop per steg.
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 Scrollar sidan ett antal pixlar. **Endast webbläsare.** För mobil, använd `swipe`.
 
@@ -327,9 +327,9 @@ Scrollar sidan ett antal pixlar. **Endast webbläsare.** För mobil, använd `sw
 | `direction` | `"up" \| "down"` | ✓            | —        | Scrollriktning        |
 | `pixels`    | number           | —            | `500`    | Pixlar att scrolla    |
 
-## Elementanalys
+## Elementanalys {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 Returnerar sidan eller appskärmen som ett tillgänglighetsträd med refs, till exempel `button "Save" [ref=e3]`. Detta är det primära sättet att läsa en sida: ta en ögonblicksbild och skicka sedan en ref som `e12` till `click_element`, `set_value`, `select_option` eller `perform_actions`. Refs från det senaste resultatet förblir giltiga tills sidan ändras.
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 Returnerar interagerbara element på den aktuella sidan med färdiga selektorer. Föredra resursen `wdio://session/current/elements` för löpande överblick; använd detta verktyg när du behöver filtrering eller paginering.
 
@@ -369,7 +369,7 @@ Returnerar interagerbara element på den aktuella sidan med färdiga selektorer.
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 Returnerar tillgänglighetsträdet med roller, namn och selektorer. Stöder filtrering och paginering. **Listas i Electron-sessioner:** plattformsbegränsningen i [Verktygssynlighet](#tool-visibility) listar det endast i `electron`-sessioner. Det fungerar i alla webbkontexter, så med `WDIO_MCP_TOOLS=all` körs det även i webbläsarsessioner; det avvisar native iOS och Android.
 
@@ -379,19 +379,19 @@ Returnerar tillgänglighetsträdet med roller, namn och selektorer. Stöder filt
 | `offset`  | number   | —            | `0`      | Noder att hoppa över (paginering)                                |
 | `roles`   | string[] | —            | —        | Filtrera efter ARIA-roller, t.ex. `["button", "link", "heading"]` |
 
-## Skärmdumpar
+## Skärmdumpar {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 Tar en skärmdump av den aktuella sidan eller skärmen. Returnerar en base64-kodad bild som automatiskt skalas om och komprimeras för att hålla sig inom modellens kontextgränser (max 1 MB, max 2000 px).
 
 Inga parametrar. Föredra `wdio://session/current/elements` framför skärmdumpar för att hitta element; det är snabbare och använder betydligt färre tokens. Använd skärmdumpar för visuell verifiering eller felsökning av layout.
 
-## Cookiehantering
+## Cookiehantering {#cookie-management}
 
 Cookieverktygen är dolda tills `enable_tools({ groups: ["cookies"] })`.
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 Returnerar alla cookies för den aktuella sessionen, eller en enskild cookie efter namn. **Endast webbläsare.**
 
@@ -401,7 +401,7 @@ Returnerar alla cookies för den aktuella sessionen, eller en enskild cookie eft
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 Sätter en webbläsarcookie. Webbläsaren måste redan befinna sig på måldomänen — cookies kan inte sättas mellan domäner. Använd för att injicera sessionstokens eller funktionsflaggor utan att gå igenom inloggningsflöden. **Endast webbläsare.**
 
@@ -418,7 +418,7 @@ Sätter en webbläsarcookie. Webbläsaren måste redan befinna sig på måldomä
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 Tar bort alla cookies eller en specifik cookie efter namn. **Endast webbläsare.**
 
@@ -426,9 +426,9 @@ Tar bort alla cookies eller en specifik cookie efter namn. **Endast webbläsare.
 | --------- | ------ | ------------ | ------------------------------------------------------------ |
 | `name`    | string | —            | Namn på cookien som ska tas bort. Utelämna för att ta bort alla cookies. |
 
-## Pekgester (mobil)
+## Pekgester (mobil) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 Anropar `element.tap()` på ett matchat element eller trycker på absoluta skärmkoordinater. Använd på iOS när `click_element` ignoreras; tryck är den native-gest som iOS reagerar på. **Endast mobil.**
 
@@ -442,7 +442,7 @@ Ange antingen `selector` eller `x`/`y`-koordinater.
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 Utför en svepgest över hela skärmen. Riktningen är innehållets rörelseriktning (t.ex. scrollar `"up"` en lista uppåt). Använd för att scrolla bortom synliga gränser. För att flytta ett specifikt element, använd `drag_and_drop`. **Endast mobil.** För webbläsare, använd `scroll`.
 
@@ -454,7 +454,7 @@ Utför en svepgest över hela skärmen. Riktningen är innehållets rörelserikt
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 Drar ett element till ett annat element eller till koordinater. **Endast mobil.**
 
@@ -466,9 +466,9 @@ Drar ett element till ett annat element eller till koordinater. **Endast mobil.*
 | `y`              | number | —            | —        | Mål-Y-förskjutning (om ingen targetSelector)  |
 | `duration`       | number | —            | —        | Dragningens varaktighet (ms, 100–5000)        |
 
-## Kontextväxling (mobil)
+## Kontextväxling (mobil) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 Returnerar tillgängliga automationskontexter och den för närvarande aktiva. Använd före `switch_context` för att hitta `NATIVE_APP`- och `WEBVIEW_*`-mål. **Endast mobil.**
 
@@ -476,7 +476,7 @@ Inga parametrar.
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 Växlar mellan native- och webview-automationskontexter i en hybridmobilapp. Krävs innan CSS/XPath-selektorer används inuti en inbäddad webview. **Endast mobil.**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## Enhetsstyrning (mobil)
+## Enhetsstyrning (mobil) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 Roterar enheten till stående eller liggande läge och väntar på att operativsystemets rotation ska slutföras. Använd för att testa orienteringsberoende layouter. **Endast mobil.**
 
@@ -513,7 +513,7 @@ Roterar enheten till stående eller liggande läge och väntar på att operativs
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 Stänger det virtuella tangentbordet. Anropa efter textinmatning när tangentbordet döljer element du behöver härnäst. Gör ingenting om det redan är dolt. **Endast mobil.**
 
@@ -521,7 +521,7 @@ Inga parametrar.
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 Åsidosätter enhetens GPS-koordinater för sessionen. Påverkar `navigator.geolocation` på webben och platstjänster på mobil. Platsbehörigheter måste ha beviljats appen i förväg. Dolt tills `enable_tools({ groups: ["device"] })`.
 
@@ -531,9 +531,9 @@ Inga parametrar.
 | `longitude` | number | ✓            | Longitud (−180 till 180)   |
 | `altitude`  | number | —            | Höjd i meter               |
 
-## Appens livscykel (mobil)
+## Appens livscykel (mobil) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 Returnerar det aktuella livscykeltillståndet för en mobilapp. **Endast mobil.**
 
@@ -543,9 +543,9 @@ Returnerar det aktuella livscykeltillståndet för en mobilapp. **Endast mobil.*
 
 Returnerar ett av: `not installed`, `not running`, `background (suspended)`, `background`, `foreground`.
 
-## Webbläsarverktyg
+## Webbläsarverktyg {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 Emulerar en mobil- eller surfplatteenhet i den aktuella webbläsarsessionen (sätter viewport, DPR, user-agent, pekhändelser). Kräver en BiDi-aktiverad session: `start_session({ capabilities: { webSocketUrl: true } })`. **Endast webbläsare.** Dolt tills `enable_tools({ groups: ["device"] })`.
 
@@ -555,7 +555,7 @@ Emulerar en mobil- eller surfplatteenhet i den aktuella webbläsarsessionen (sä
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 Kör JavaScript i webbläsaren eller mobilkommandon via Appium.
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 Installerar ett webbtillägg via WebDriver BiDi och öppnar en av dess tilläggssidor, så att de andra verktygen kan inspektera och styra dess gränssnitt. **Endast webbläsare.** Kräver en BiDi-aktiverad session: `start_session({ capabilities: { webSocketUrl: true } })`. Dolt tills `enable_tools({ groups: ["extensions"] })`.
 
@@ -605,11 +605,11 @@ Använd `base64`-formen för moln- eller fjärrsessioner där webbläsardrivruti
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Electron-verktyg körs endast i Electron-sessioner, som startas med `start_session({ platform: "electron" })`. De listas endast medan en sådan session är aktiv.
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 Kör JavaScript i Electrons huvudprocess, med åtkomst till Electron-API:erna. Detta är privilegierad kodkörning, så använd det endast med betrodda skript. **Endast Electron.**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 Utlöser en djuplänk via den körande Electron-appen. Sessionen måste ha startats med `electronDeeplinkScheme`, och URL:ens schema måste matcha det. Paketerade binärer krävs för djuplänkar på Windows och Linux. **Endast Electron.**
 
@@ -634,7 +634,7 @@ Utlöser en djuplänk via den körande Electron-appen. Sessionen måste ha start
 | --------- | ------ | ------------ | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓            | Djuplänks-URI, till exempel `myapp://route/settings`. Måste vara en giltig URL med sessionens schema |
 
-## Mockning
+## Mockning {#mocking}
 
 Mockar är knutna till den session som skapade dem. De tre mockverktygen är dolda tills `enable_tools({ groups: ["mocks"] })`. En mock riktar sig antingen mot webbläsaren eller mot ett Electron-API, vilket väljs med `mockType`. `mockType` är som standard `browser` i WebDriver-sessioner och krävs i Electron-sessioner. Appium-sessioner stöder inte mockar.
 
@@ -646,7 +646,7 @@ Mockar är knutna till den session som skapade dem. De tre mockverktygen är dol
 | `url`        | string                  | `browser`-mockar          | URL-glob att fånga upp, till exempel `**/api/todos`                               |
 | `method`     | string                  | —                         | Endast webbläsarmockar: filter för förfrågningsmetod, till exempel `get`          |
 
-### `mock`
+### `mock` {#mock}
 
 Konfigurerar en sessionsbunden mock. Webbläsarmockar fångar upp de nätverksförfrågningar som matchar `url`. De kräver en BiDi-aktiverad session, startad med `capabilities: { webSocketUrl: true }`. Electron-mockar ersätter en Electron-API-funktion i huvudprocessen och kräver en Electron-session.
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 Läser argumenten för varje registrerat anrop till en mock, med samma målfält som `mock`. Returnerar `{ "calls": [...], "callCount": n }` som JSON. Det misslyckas om ingen mock ännu finns för det målet. **Skrivskyddat.**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 Hanterar en befintlig mock, med samma målfält som `mock`. `action` avgör hur långt rensningen går:
 
@@ -699,9 +699,9 @@ Hanterar en befintlig mock, med samma målfält som `mock`. `action` avgör hur 
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## Molnleverantörer
+## Molnleverantörer {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 Listar appar som laddats upp till en molnleverantör (BrowserStack App Automate, Sauce Labs App Storage, TestMu, TestingBot Storage eller Digital.ai Applications). Läser leverantörsspecifika inloggningsuppgifter från miljön. Sessionslöst och dolt tills `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 Laddar upp en lokal `.apk` eller `.ipa` till en molnleverantör (BrowserStack, Sauce Labs, TestMu, TestingBot eller Digital.ai). Returnerar app-URL:en för användning i `start_session`. Sessionslöst och dolt tills `enable_tools({ groups: ["cloud-apps"] })`.
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## Dokumentation
+## Dokumentation {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 Söker i den officiella WebdriverIO-dokumentationen och returnerar de mest relevanta utdragen, vart och ett med sidtitel, avsnittsspår, `path` och poäng. Korpusen hämtas vid första användningen och cachas lokalt. Sessionslöst, skrivskyddat och listas på alla plattformar. Resultaten returneras i TOON-format.
 

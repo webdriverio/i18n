@@ -6,13 +6,13 @@ description: "Αφήστε το WebdriverIO να κατεβάζει και να 
 
 Για να εκτελέσετε αυτοματοποίηση βασισμένη στο πρωτόκολλο WebDriver, χρειάζεται να έχετε ρυθμίσει drivers για τους browsers, οι οποίοι μεταφράζουν τις εντολές αυτοματοποίησης και μπορούν να τις εκτελέσουν στον browser.
 
-## Αυτοματοποιημένη ρύθμιση
+## Αυτοματοποιημένη ρύθμιση {#automated-setup}
 
 Με το WebdriverIO `v8.14` και νεότερες εκδόσεις, δεν υπάρχει πλέον ανάγκη να κατεβάσετε και να ρυθμίσετε χειροκίνητα κανέναν driver browser, καθώς αυτό το αναλαμβάνει το WebdriverIO. Το μόνο που χρειάζεται να κάνετε είναι να ορίσετε τον browser που θέλετε να δοκιμάσετε και το WebdriverIO θα κάνει τα υπόλοιπα.
 
 Σε ARM64, δείτε το [Chromedriver σε ARM64](arm64-chromedriver) για το πώς λειτουργεί η ρύθμιση του driver σε macOS, Windows και Linux, καθώς και τι να κάνετε όταν δεν μπορεί να ρυθμιστεί αυτόματα.
 
-### Προσαρμογή του επιπέδου αυτοματοποίησης
+### Προσαρμογή του επιπέδου αυτοματοποίησης {#customizing-the-level-of-automation}
 
 Το WebdriverIO διαθέτει τρία επίπεδα αυτοματοποίησης:
 
@@ -104,7 +104,7 @@ description: "Αφήστε το WebdriverIO να κατεβάζει και να 
 - Οποιαδήποτε τιμή διαφορετική από την προεπιλεγμένη για τα [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path).
 - Οποιαδήποτε τιμή και για τα δύο [user](configuration#user) και [key](configuration#key).
 
-## Χειροκίνητη ρύθμιση
+## Χειροκίνητη ρύθμιση {#manual-setup}
 
 Στη συνέχεια περιγράφεται πώς μπορείτε να ρυθμίσετε ακόμα κάθε driver ξεχωριστά. Μπορείτε να βρείτε μια λίστα με όλους τους drivers στο README του [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver).
 
@@ -114,7 +114,7 @@ description: "Αφήστε το WebdriverIO να κατεβάζει και να 
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Για να αυτοματοποιήσετε τον Chrome, μπορείτε να κατεβάσετε το Chromedriver απευθείας από τον [ιστότοπο του έργου](http://chromedriver.chromium.org/downloads) ή μέσω του πακέτου NPM:
 
@@ -128,7 +128,7 @@ npm install -g chromedriver
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Για να αυτοματοποιήσετε τον Firefox, κατεβάστε την τελευταία έκδοση του `geckodriver` για το περιβάλλον σας και αποσυμπιέστε τη στον κατάλογο του έργου σας:
 
@@ -210,7 +210,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Μπορείτε να κατεβάσετε τον driver για τον Microsoft Edge από τον [ιστότοπο του έργου](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) ή ως πακέτο NPM μέσω:
 
@@ -219,7 +219,7 @@ npm install -g edgedriver
 edgedriver --version # εμφανίζει: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Το Safaridriver είναι προεγκατεστημένο στο MacOS σας και μπορεί να εκκινηθεί απευθείας μέσω:
 

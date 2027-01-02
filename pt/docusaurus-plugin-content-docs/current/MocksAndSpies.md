@@ -12,7 +12,7 @@ Observe que usar o comando `mock` requer suporte ao WebDriver Bidi. Esse geralme
 
 :::
 
-## Criando um mock
+## Criando um mock {#creating-a-mock}
 
 Antes de poder modificar quaisquer respostas, você precisa primeiro definir um mock. Esse mock é descrito pela url do recurso e pode ser filtrado pelo [método da requisição](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) ou por [headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). O recurso é comparado usando um [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), onde `*` corresponde a qualquer sequência de caracteres. Uma url sem protocolo é comparada apenas com o caminho da requisição, então `*/users/list` corresponde a esse caminho em qualquer origem:
 
@@ -51,11 +51,11 @@ Em testes de componentes, use um protocolo e hostname fixos para manter o tráfe
 
 :::
 
-## Especificando respostas personalizadas
+## Especificando respostas personalizadas {#specifying-custom-responses}
 
 Depois de definir um mock, você pode definir respostas personalizadas para ele. Essas respostas personalizadas podem ser um objeto para responder com um JSON, um arquivo local para responder com uma fixture personalizada ou um recurso web para substituir a resposta por um recurso da internet.
 
-### Simulando Requisições de API
+### Simulando Requisições de API {#mocking-api-requests}
 
 Para simular requisições de API nas quais você espera uma resposta JSON, tudo o que você precisa fazer é chamar `respond` no objeto mock com um objeto arbitrário que você deseja retornar, por exemplo:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### Simulando recursos de texto
+### Simulando recursos de texto {#mocking-text-resources}
 
 Se você quiser modificar recursos de texto como JavaScript, arquivos CSS ou outros recursos baseados em texto, basta passar um caminho de arquivo e o WebdriverIO substituirá o recurso original por ele, por exemplo:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### Redirecionar recursos web
+### Redirecionar recursos web {#redirect-web-resources}
 
 Você também pode simplesmente substituir um recurso web por outro recurso web se a resposta desejada já estiver hospedada na web. Isso funciona tanto com recursos individuais da página quanto com a própria página web, por exemplo:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // retorna "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### Respostas dinâmicas
+### Respostas dinâmicas {#dynamic-responses}
 
 Se a resposta do seu mock depender da resposta do recurso original, você também pode modificar o recurso dinamicamente passando uma função que recebe a resposta original como parâmetro e define o mock com base no valor de retorno, por exemplo:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## Abortando mocks
+## Abortando mocks {#aborting-mocks}
 
 Em vez de retornar uma resposta personalizada, você também pode simplesmente abortar a requisição com um dos seguintes erros HTTP:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## Spies
+## Spies {#spies}
 
 Todo mock é automaticamente um spy que conta a quantidade de requisições que o navegador fez para aquele recurso. Se você não aplicar uma resposta personalizada ou um motivo de abortamento ao mock, ele continua com a resposta padrão que você normalmente receberia. Isso permite verificar quantas vezes o navegador fez a requisição, por exemplo, para um determinado endpoint de API.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 Se você precisar esperar até que uma requisição correspondente tenha respondido, use `mock.waitForResponse(options)`. Veja a referência da API: [waitForResponse](/docs/api/mock/waitForResponse).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Em um navegador [multi-remote](/docs/multiremote), `mock()` retorna um `MultiRemoteMock` em vez de um único `Mock`. Métodos como `respond()` e `restore()` são executados em todas as instâncias. `waitForResponse()` espera até que todas as instâncias tenham uma resposta correspondente. As requisições capturadas ficam no mock daquele navegador:
 

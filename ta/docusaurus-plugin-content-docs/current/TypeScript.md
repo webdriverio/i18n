@@ -14,13 +14,13 @@ $ npm install tsx --save-dev
 
 இந்த dependencies நிறுவப்பட்டுள்ளனவா என்பதை WebdriverIO தானாகவே கண்டறிந்து, உங்கள் config மற்றும் சோதனைகளை உங்களுக்காக compile செய்யும். உங்கள் WDIO config உள்ள அதே directory-இல் ஒரு `tsconfig.json` இருப்பதை உறுதிசெய்யவும்.
 
-#### Custom TSConfig
+#### Custom TSConfig {#custom-tsconfig}
 
 `tsconfig.json`-க்கு வேறு path-ஐ அமைக்க வேண்டுமெனில், நீங்கள் விரும்பும் path-உடன் TSCONFIG_PATH environment variable-ஐ அமைக்கவும், அல்லது wdio config-இன் [tsConfigPath setting](/docs/configurationfile)-ஐப் பயன்படுத்தவும்.
 
 மாற்றாக, `tsx`-க்கான [environment variable](https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path)-ஐயும் பயன்படுத்தலாம்.
 
-#### Custom Export Conditions
+#### Custom Export Conditions {#custom-export-conditions}
 
 ஒரு package அதன் `package.json` `exports` அல்லது `imports`-இல் custom condition-ஐப் பயன்படுத்தினால், உதாரணமாக build செய்யப்பட்ட JavaScript-க்குப் பதிலாக TypeScript source-ஐ load செய்ய `development` condition-ஐப் பயன்படுத்தும் ஒரு monorepo, WebdriverIO-வைத் தொடங்கும்போது Node.js-இல் அந்த condition-ஐ நீங்கள் இயக்க வேண்டும். உங்கள் `tsconfig.json`-இல் `compilerOptions.customConditions`-ஐ அமைப்பது மட்டும் போதாது: அது TypeScript-இன் type resolution-ஐ மட்டுமே கட்டமைக்கிறது, மேலும் runtime-இல் [`tsx` அதை எடுத்துக்கொள்வதில்லை](https://github.com/privatenumber/tsx/issues/574).
 
@@ -47,11 +47,11 @@ export const config: WebdriverIO.Config = {
 
 Conditions எவ்வாறு package exports-ஐத் தேர்ந்தெடுக்கின்றன என்பதற்கு, [resolving user conditions](https://nodejs.org/api/packages.html#resolving-user-conditions) குறித்த Node.js ஆவணத்தைப் பார்க்கவும்.
 
-#### Type Checking
+#### Type Checking {#type-checking}
 
 `tsx` type-checking-ஐ ஆதரிக்காது என்பதைக் கவனிக்கவும் - உங்கள் types-ஐச் சரிபார்க்க விரும்பினால், அதை `tsc` மூலம் தனியான ஒரு படியில் செய்ய வேண்டும்.
 
-## Framework அமைப்பு
+## Framework அமைப்பு {#framework-setup}
 
 உங்கள் `tsconfig.json`-க்கு பின்வருவன தேவை:
 
@@ -66,7 +66,7 @@ Conditions எவ்வாறு package exports-ஐத் தேர்ந்த
 `webdriverio` அல்லது `@wdio/sync`-ஐ வெளிப்படையாக import செய்வதைத் தவிர்க்கவும்.
 `tsconfig.json`-இல் `types`-இல் சேர்க்கப்பட்டவுடன் `WebdriverIO` மற்றும் `WebDriver` types எங்கிருந்தும் அணுகக்கூடியவை. நீங்கள் கூடுதல் WebdriverIO services, plugins அல்லது `devtools` automation package-ஐப் பயன்படுத்தினால், அவற்றில் பல கூடுதல் typings-ஐ வழங்குவதால், அவற்றையும் `types` பட்டியலில் சேர்க்கவும்.
 
-## Framework Types
+## Framework Types {#framework-types}
 
 நீங்கள் பயன்படுத்தும் framework-ஐப் பொறுத்து, அந்த framework-க்கான types-ஐ உங்கள் `tsconfig.json` types property-இல் சேர்க்க வேண்டும், மேலும் அதன் type definitions-ஐயும் நிறுவ வேண்டும். உள்ளமைக்கப்பட்ட assertion library-ஆன [`expect-webdriverio`](https://www.npmjs.com/package/expect-webdriverio)-க்கு type ஆதரவு வேண்டுமெனில் இது குறிப்பாக முக்கியமானது.
 
@@ -129,7 +129,7 @@ Conditions எவ்வாறு package exports-ஐத் தேர்ந்த
 </TabItem>
 </Tabs>
 
-## Services
+## Services {#services}
 
 Browser scope-இல் commands-ஐச் சேர்க்கும் services-ஐ நீங்கள் பயன்படுத்தினால், அவற்றையும் உங்கள் `tsconfig.json`-இல் சேர்க்க வேண்டும். உதாரணமாக, நீங்கள் `@wdio/lighthouse-service`-ஐப் பயன்படுத்தினால், அதையும் `types`-இல் சேர்ப்பதை உறுதிசெய்யவும், எ.கா.:
 
@@ -148,7 +148,7 @@ Browser scope-இல் commands-ஐச் சேர்க்கும் servic
 
 உங்கள் TypeScript config-இல் services மற்றும் reporters-ஐச் சேர்ப்பது, உங்கள் WebdriverIO config கோப்பின் type safety-ஐயும் வலுப்படுத்துகிறது.
 
-## Type Definitions
+## Type Definitions {#type-definitions}
 
 WebdriverIO commands-ஐ இயக்கும்போது, அனைத்து properties-உம் பொதுவாக typed ஆக இருப்பதால், கூடுதல் types-ஐ import செய்வதைப் பற்றி நீங்கள் கவலைப்பட வேண்டியதில்லை. இருப்பினும், variables-ஐ முன்கூட்டியே வரையறுக்க விரும்பும் சூழல்கள் உள்ளன. இவை type safe ஆக இருப்பதை உறுதிசெய்ய, [`@wdio/types`](https://www.npmjs.com/package/@wdio/types) package-இல் வரையறுக்கப்பட்ட அனைத்து types-ஐயும் பயன்படுத்தலாம். உதாரணமாக, `webdriverio`-க்கான remote option-ஐ வரையறுக்க விரும்பினால், இவ்வாறு செய்யலாம்:
 
@@ -171,8 +171,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-## குறிப்புகள் மற்றும் உதவிக்குறிப்புகள்
+## குறிப்புகள் மற்றும் உதவிக்குறிப்புகள் {#tips-and-hints}
 
-### Compile & Lint
+### Compile & Lint {#compile--lint}
 
 முழுமையாகப் பாதுகாப்பாக இருக்க, சிறந்த நடைமுறைகளைப் பின்பற்றுவதைக் கருத்தில் கொள்ளலாம்: உங்கள் code-ஐ TypeScript compiler மூலம் compile செய்யவும் (`tsc` அல்லது `npx tsc`-ஐ இயக்கவும்) மற்றும் [pre-commit hook](https://github.com/typicode/husky)-இல் [eslint](https://www.npmjs.com/package/@typescript-eslint/eslint-plugin) இயங்கும்படி செய்யவும்.

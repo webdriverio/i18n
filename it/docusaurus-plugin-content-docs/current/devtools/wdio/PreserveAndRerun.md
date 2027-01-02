@@ -10,18 +10,18 @@ Quando un test fallisce, il ciclo di debug abituale è: rieseguirlo, poi confron
 
 Disponibile su ogni adapter: **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** (JavaScript e Python) e **[Nightwatch.js](/docs/devtools/nightwatch)**. Il filtro di riesecuzione varia in base al framework (WebdriverIO `--spec` più un grep, Selenium `--grep` / `--testNamePattern`, Nightwatch `DEVTOOLS_RERUN_LABEL`, node id di pytest); la dashboard è identica.
 
-## Demo
+## Demo {#demo}
 
 ![Preserve & Rerun Demo](/img/devtools/preserve-rerun.gif)
 
-## Come funziona
+## Come funziona {#how-it-works}
 
 1. Esegui i test come di consueto. Quando un test termina in stato **failed**, passa il mouse sulla sua riga nella barra laterale.
 2. Accanto al normale pulsante di riesecuzione ▶ compare un'icona bug-play (🐞▶). Viene mostrata solo sulle righe di test/suite fallite, ovunque sia già supportata una normale riesecuzione (ad es. scenari Cucumber sulla riga dello scenario, test Mocha/Jasmine sulla riga del test o della suite).
 3. Cliccala. DevTools acquisisce uno snapshot dell'esecuzione fallita, poi rilancia solo quel test con le risposte di rete registrate dall'esecuzione fallita (vedi [Riprodurre la rete registrata o rieseguire live](#replay-the-recorded-network-or-rerun-live)).
 4. Si apre la scheda **Compare** con le due esecuzioni allineate per comando. Vengono messi in evidenza il punto di divergenza e l'errore di asserzione (**Expected vs Received**).
 
-## Riprodurre la rete registrata o rieseguire live
+## Riprodurre la rete registrata o rieseguire live {#replay-the-recorded-network-or-rerun-live}
 
 Preserve & Rerun riesegue il fallimento così come è avvenuto: con le risposte di rete registrate dall'esecuzione fallita. Una volta scelto **Rerun live** in Compare, anche Preserve & Rerun su quel test riesegue live, finché non scegli di nuovo **Replay network**. La scheda **Compare** riesegue poi il test rispetto alla stessa baseline, tutte le volte che vuoi, in due modi:
 
@@ -43,7 +43,7 @@ In una riesecuzione in replay, la sezione di rete di Compare contrassegna come *
 
 Il replay richiede WebDriver BiDi, fornito da Chrome, Edge e Firefox. In Chrome ed Edge, caricamenti di pagina, script e immagini raggiungono sempre il server: ChromeDriver non può rispondere a un caricamento di pagina trattenuto mentre un clic o un altro comando WebDriver lo attende. Se la baseline non ha registrato nulla che questo browser possa servire (una pagina renderizzata lato server in Chrome, oppure una sessione Safari o Appium), Preserve & Rerun riesegue invece live e **Replay network** non riesegue, e un avviso nella dashboard ne spiega il motivo. Un browser di riesecuzione senza BiDi registra un avviso e lascia che le sue richieste raggiungano il server.
 
-## Funzionalità principali
+## Funzionalità principali {#key-features}
 
 - **Snapshot + riesecuzione con un clic** - Conserva l'esecuzione fallita e rieseguila con la sua rete registrata in un'unica azione, senza modifiche al codice né riavvio dell'intera suite.
 - **Allineamento comando per comando** - Entrambe le esecuzioni sono disposte affiancate e allineate per comando, così le differenze risaltano immediatamente.
@@ -57,13 +57,13 @@ Il replay richiede WebDriver BiDi, fornito da Chrome, Edge e Firefox. In Chrome 
 - **Triage dei test flaky** - Scopri quale comando è cambiato tra un superamento e un fallimento senza rileggere i log.
 - **Replay o riesecuzione live** - Riesegui rispetto alla stessa baseline con risposte API registrate o live, per distinguere una causa legata ai dati da una legata alle tempistiche o al codice.
 
-## Limitazioni
+## Limitazioni {#limitations}
 
 - **Replay** serve solo le chiamate che la pagina ha effettuato con `fetch` o `XMLHttpRequest` (e, in Firefox, i caricamenti di pagina il cui HTML è stato registrato). Un redirect non viene riprodotto di per sé; lo è la richiesta a cui porta.
 - **Ordine di rete e sfasamento degli orologi**: la posizione di una richiesta viene calcolata in base all'orologio del browser e quella di ciascun comando in base a quello del test runner. Su una griglia remota con orologi diversi, una richiesta può finire dal lato sbagliato di un comando e mostrare una differenza `order` che non si è verificata.
 - **Cucumber**: la riesecuzione per singolo step è disabilitata perché il filtro `--name` di Cucumber seleziona gli scenari, non i singoli step Gherkin. Preserve & Rerun a livello di scenario funziona comunque.
 
-## Registrare l'ordine degli eventi della pagina
+## Registrare l'ordine degli eventi della pagina {#recording-the-order-of-page-events}
 
 Una riesecuzione in replay risponde a ogni richiesta con il corpo che aveva nell'esecuzione conservata. Un test che fallisce solo quando le stesse risposte arrivano in un ordine diverso, ovvero un flake di tempistica, continuerebbe a passare o fallire in modo casuale se il replay ignorasse quell'ordine. `recordOrder: true` lo registra, e Replay network lo ripete.
 
@@ -75,19 +75,19 @@ Con l'opzione attiva, ogni pagina numera gli eventi che la raggiungono dall'este
 
 Anche ogni comando del test viene collocato in quell'ordine: prima che venga eseguito, l'adapter legge la posizione della pagina, il che costa una chiamata alla pagina per comando. Ogni adapter lo registra: WebdriverIO, Selenium (JavaScript) e Nightwatch con `recordOrder: true`, e l'adapter Python con `record_order` (vedi [Selenium](/docs/devtools/selenium)). L'ordine viene conservato insieme al test che Preserve & Rerun conserva, e i file di trace lo includono come `trace.order`. Con l'opzione disattivata, l'impostazione predefinita, non viene registrato nulla e non vengono effettuate chiamate aggiuntive.
 
-### Replay nell'ordine registrato
+### Replay nell'ordine registrato {#replaying-in-the-recorded-order}
 
 Quando l'esecuzione conservata ha registrato il proprio ordine, Replay network riproduce quell'ordine oltre ai corpi. Ogni risposta di `fetch` o `XMLHttpRequest`, timer e animation frame viene trattenuto, poi rilasciato uno alla volta nell'ordine in cui lo ha visto la pagina dell'esecuzione conservata, prima del comando del test che in quell'esecuzione veniva dopo. L'orologio della pagina avanza solo fino all'orario registrato di ciascun evento rilasciato, e `Math.random` riceve un seed. Un fallimento causato dall'ordine in cui sono avvenute le cose, come una risposta arrivata prima di un'altra o dopo un clic, fallisce quindi a ogni replay.
 
 Ciò che il replay non può seguire (una richiesta che la pagina non effettua mai, un timer che non imposta mai) viene saltato e registrato nei log, e sono le asserzioni del test a decidere il risultato. Viene ordinato solo il frame principale, e un timer trattenuto che il replay non ha rilasciato 5 secondi dopo la sua scadenza viene eseguito autonomamente, così uno script che lo attende non può bloccarsi.
 
-### Contrassegni di ordine in Compare
+### Contrassegni di ordine in Compare {#order-marks-in-compare}
 
 La sezione di rete di Compare contrassegna una richiesta come `order` quando la sua risposta è arrivata prima di un comando in un'esecuzione e dopo di esso nell'altra, e come `answer order` quando ha ricevuto risposta prima di un'altra richiesta in un'esecuzione e dopo di essa nell'altra. Ogni `fetch` o XHR che ha ricevuto risposta in entrambe le esecuzioni mostra la sua posizione tra le risposte di quell'esecuzione ("answered 1st"), in rosso dove si è spostata. Con `recordOrder`, la riga sotto il verdetto indica anche l'ordine in cui la pagina dell'esecuzione fallita ha visto le sue risposte, i timer e gli input, ad esempio "Failed run's page saw: answer /settings › timer › answer /user › click", così un replay che ha mantenuto quell'ordine, e quindi corrisponde su ogni riga, lo indica comunque.
 
 Un replay senza un ordine registrato risponde a ogni richiesta registrata non appena la pagina la richiede, quindi le richieste a cui ha risposto non hanno né contrassegno né posizione; le sue richieste live vengono comunque confrontate.
 
-### Se un replay ha seguito la registrazione
+### Se un replay ha seguito la registrazione {#whether-a-replay-followed-the-recording}
 
 Ogni replay si verifica rispetto alla registrazione, e l'interpretazione di Compare sotto **Latest run** inizia con il risultato. Non c'è una modalità separata da scegliere.
 
@@ -97,7 +97,7 @@ Ogni replay si verifica rispetto alla registrazione, e l'interpretazione di Comp
 
 WebdriverIO, Selenium (JavaScript) e Nightwatch confrontano la pagina con la registrazione quando l'esecuzione ha registrato il proprio ordine. L'adapter Python riporta gli eventi e le chiamate, senza il confronto della pagina.
 
-### Richieste non presenti nella registrazione
+### Richieste non presenti nella registrazione {#requests-the-recording-does-not-have}
 
 Una `fetch` o `XMLHttpRequest` non presente nella registrazione non raggiunge mai il server durante un replay. La pagina rifiuta, prima che parta, una richiesta il cui metodo e percorso l'esecuzione conservata non ha mai richiesto, come farebbe un errore di rete, e una chiamata oltre quelle che la registrazione ha effettuato verso un URL viene fatta fallire all'intercettazione. Una richiesta il cui URL cambia a ogni esecuzione, come una query di cache-busting o di sessione, viene comunque abbinata: quando il suo URL esatto non trova corrispondenza, prende la successiva chiamata registrata con lo stesso metodo e percorso.
 

@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > Um plugin de relator do WebdriverIO para reportar resultados ao Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## Instalação
+## Instalação {#installation}
 
 A maneira mais fácil é manter `wdio-reportportal-reporter` e `wdio-reportportal-service` como devDependency no seu `package.json`.
 
@@ -29,7 +29,7 @@ A maneira mais fácil é manter `wdio-reportportal-reporter` e `wdio-reportporta
 
 Instruções sobre como instalar o `WebdriverIO` podem ser encontradas [aqui](https://webdriver.io/docs/gettingstarted.html).
 
-## Configuração
+## Configuração {#configuration}
 
 Configure o diretório de saída em seu arquivo wdio.conf.js:
 
@@ -91,7 +91,7 @@ Os métodos da API podem ser acessados usando:
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### Descrição dos métodos
+### Descrição dos métodos {#methods-description}
 
 * `reporter.addAttribute({key, value})` – adicionar um atributo ao teste atual.
   * `key` (*string*, opcional) - chave do atributo. Deve ser uma string não vazia.
@@ -192,7 +192,7 @@ exports.config = {
 }
 ```
 
-## Obtendo link para a página de lançamento na interface do Report Portal
+## Obtendo link para a página de lançamento na interface do Report Portal {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -219,7 +219,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## Relatando teste para um lançamento existente
+## Relatando teste para um lançamento existente {#reporting-test-to-existing-launch}
 
 Se você quiser relatar um teste para um lançamento ativo existente, pode passá-lo para o relator pela variável de ambiente `REPORT_PORTAL_LAUNCH_ID`
 Você é responsável por finalizar o lançamento, bem como iniciar tal lançamento.
@@ -229,6 +229,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## Licença
+## Licença {#license}
 
 Este projeto é licenciado sob a Licença MIT - veja o arquivo [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) para detalhes

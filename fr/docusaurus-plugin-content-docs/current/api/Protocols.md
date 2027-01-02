@@ -20,19 +20,19 @@ $('#lst-ib').getText()
 
 La section suivante explique chaque protocole individuellement.
 
-## Protocole WebDriver
+## Protocole WebDriver {#webdriver-protocol}
 
 Le protocole [WebDriver](https://w3c.github.io/webdriver/#elements) est un standard web pour l'automatisation des navigateurs. Contrairement à certains autres outils E2E, il garantit que l'automatisation peut être effectuée sur les navigateurs réellement utilisés par vos utilisateurs, par exemple Firefox, Safari et Chrome ainsi que les navigateurs basés sur Chromium comme Edge, et pas seulement sur des moteurs de navigateur, comme WebKit, qui sont très différents.
 
 L'avantage d'utiliser le protocole WebDriver par rapport aux protocoles de débogage comme [Chrome DevTools](https://w3c.github.io/webdriver/#elements) est que vous disposez d'un ensemble spécifique de commandes permettant d'interagir avec le navigateur de la même manière sur tous les navigateurs, ce qui réduit le risque d'instabilité (flakiness). De plus, ce protocole offre des capacités de scalabilité massive grâce à l'utilisation de fournisseurs cloud tels que [Sauce Labs](https://saucelabs.com/), [BrowserStack](https://www.browserstack.com/) et [d'autres](https://github.com/christian-bromann/awesome-selenium#cloud-services).
 
-## Protocole WebDriver Bidi
+## Protocole WebDriver Bidi {#webdriver-bidi-protocol}
 
 Le protocole [WebDriver Bidi](https://w3c.github.io/webdriver-bidi/) est la deuxième génération du protocole et est actuellement en cours de développement par la plupart des fournisseurs de navigateurs. Par rapport à son prédécesseur, le protocole prend en charge une communication bidirectionnelle (d'où « Bidi ») entre le framework et l'appareil distant. Il introduit en outre des primitives supplémentaires pour une meilleure introspection du navigateur afin de mieux automatiser les applications web modernes dans le navigateur.
 
 Étant donné que ce protocole est actuellement en cours de développement, d'autres fonctionnalités seront ajoutées au fil du temps et prises en charge par les navigateurs. Si vous utilisez les commandes pratiques de WebdriverIO, rien ne changera pour vous. WebdriverIO utilisera ces nouvelles capacités du protocole dès qu'elles seront disponibles et prises en charge par le navigateur.
 
-## Appium
+## Appium {#appium}
 
 Le projet [Appium](https://appium.io/) fournit des capacités pour automatiser les appareils mobiles, de bureau et toutes sortes d'autres appareils IoT. Alors que WebDriver se concentre sur le navigateur et le web, la vision d'Appium est d'utiliser la même approche, mais pour n'importe quel appareil. En plus des commandes définies par WebDriver, il dispose de commandes spéciales souvent spécifiques à l'appareil distant en cours d'automatisation. Pour les scénarios de test mobile, c'est idéal lorsque vous souhaitez écrire et exécuter les mêmes tests pour les applications Android et iOS.
 
@@ -43,18 +43,18 @@ Selon la [documentation](https://appium.github.io/appium.io/docs/en/about-appium
 - Un framework d'automatisation mobile ne devrait pas réinventer la roue en matière d'API d'automatisation.
 - Un framework d'automatisation mobile devrait être open source, dans l'esprit et dans la pratique, ainsi que dans le nom !
 
-## Chromium
+## Chromium {#chromium}
 
 Le protocole Chromium offre un sur-ensemble de commandes en plus du protocole WebDriver, qui n'est pris en charge que lors de l'exécution de sessions automatisées via [Chromedriver](https://chromedriver.chromium.org/chromedriver-canary) ou [Edgedriver](https://developer.microsoft.com/fr-fr/microsoft-edge/tools/webdriver).
 
-## Firefox
+## Firefox {#firefox}
 
 Le protocole Firefox offre un sur-ensemble de commandes en plus du protocole WebDriver, qui n'est pris en charge que lors de l'exécution de sessions automatisées via [Geckodriver](https://github.com/mozilla/geckodriver).
 
-## Sauce Labs
+## Sauce Labs {#sauce-labs}
 
 Le protocole [Sauce Labs](https://saucelabs.com/) offre un sur-ensemble de commandes en plus du protocole WebDriver, qui n'est pris en charge que lors de l'exécution de sessions automatisées utilisant le cloud Sauce Labs.
 
-## Selenium Standalone
+## Selenium Standalone {#selenium-standalone}
 
 Le protocole [Selenium Standalone](https://www.selenium.dev/documentation/grid/advanced_features/endpoints/) offre un sur-ensemble de commandes en plus du protocole WebDriver, qui n'est pris en charge que lors de l'exécution de sessions automatisées utilisant Selenium Grid.

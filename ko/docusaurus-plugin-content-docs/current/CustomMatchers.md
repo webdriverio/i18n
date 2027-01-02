@@ -18,7 +18,7 @@ Jasmine 프레임워크에서는 테스트가 실행되기 전에 스펙 파일�
 
 :::
 
-## 커스텀 브라우저 매처
+## 커스텀 브라우저 매처 {#custom-browser-matchers}
 
 커스텀 브라우저 매처를 등록하려면 스펙 파일에서 직접 또는 `wdio.conf.js`의 `before` 훅 등에서 `expect` 객체의 `extend`를 호출하세요:
 
@@ -32,7 +32,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## 커스텀 요소 매처
+## 커스텀 요소 매처 {#custom-element-matchers}
 
 요소 매처는 커스텀 브라우저 매처와 다르지 않습니다. 다음은 요소의 aria-label을 검증하는 커스텀 매처를 만드는 예제입니다:
 
@@ -46,7 +46,7 @@ https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## TypeScript 지원
+## TypeScript 지원 {#typescript-support}
 
 TypeScript를 사용하는 경우, 커스텀 매처의 타입 안전성을 보장하기 위해 한 단계가 더 필요합니다. 커스텀 매처로 `Matcher` 인터페이스를 확장하면 모든 타입 문제가 사라집니다:
 

@@ -6,7 +6,7 @@ description: "Ripeti i test instabili in Mocha, Jasmine o Cucumber, riesegui int
 
 Puoi rieseguire con il testrunner di WebdriverIO determinati test che risultano instabili a causa di fattori come una rete inaffidabile o race condition. (Tuttavia, non è consigliabile aumentare semplicemente il numero di riesecuzioni se i test diventano instabili!)
 
-## Rieseguire suite in Mocha
+## Rieseguire suite in Mocha {#rerun-suites-in-mocha}
 
 Dalla versione 3 di Mocha, puoi rieseguire intere suite di test (tutto ciò che si trova all'interno di un blocco `describe`). Se usi Mocha dovresti preferire questo meccanismo di ripetizione invece dell'implementazione di WebdriverIO, che consente solo di rieseguire determinati blocchi di test (tutto ciò che si trova all'interno di un blocco `it`). Per utilizzare il metodo `this.retries()`, il blocco della suite `describe` deve usare una funzione non vincolata `function(){}` invece di una arrow function `() => {}`, come descritto nella [documentazione di Mocha](https://mochajs.org/#arrow-functions). Con Mocha puoi anche impostare un numero di ripetizioni per tutte le spec usando `mochaOpts.retries` nel tuo `wdio.conf.js`.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## Rieseguire singoli test in Jasmine o Mocha
+## Rieseguire singoli test in Jasmine o Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 Per rieseguire un determinato blocco di test puoi semplicemente indicare il numero di riesecuzioni come ultimo parametro dopo la funzione del blocco di test:
 
@@ -109,13 +109,13 @@ Questo meccanismo di ripetizione consente solo di ripetere singoli hook o blocch
 
 Con Mocha, tutti i tentativi di un test o di un hook condividono il suo timeout: Mocha avvia il timer una sola volta e fa fallire il test quando tutti i tentativi insieme impiegano più tempo del timeout. Questo meccanismo ripete quindi un test o un hook che fallisce (ad esempio per un'asserzione o un comando non riusciti), ma non uno che raggiunge il timeout, perché un tentativo successivo non potrebbe terminare in tempo. L'errore di timeout di un test o di un hook con le ripetizioni di WebdriverIO indica il tentativo andato in timeout, ad esempio `(WDIO attempt 2/3)`. Per i test che possono andare in timeout, usa le [ripetizioni di Mocha](https://mochajs.org/#retry-tests) (`this.retries()`): Mocha esegue ogni tentativo nuovamente con un timeout completo.
 
-## Riesecuzione in Cucumber
+## Riesecuzione in Cucumber {#rerunning-in-cucumber}
 
-### Rieseguire suite complete in Cucumber
+### Rieseguire suite complete in Cucumber {#rerun-full-suites-in-cucumber}
 
 Per cucumber >=6 puoi fornire l'opzione di configurazione [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) insieme a un parametro opzionale `retryTagFilter` per far sì che tutti o alcuni dei tuoi scenari falliti ottengano ripetizioni aggiuntive fino al successo.
 
-### Rieseguire le Step Definition in Cucumber
+### Rieseguire le Step Definition in Cucumber {#rerun-step-definitions-in-cucumber}
 
 Per definire un numero di riesecuzioni per determinate step definition, applica semplicemente un'opzione di ripetizione, ad esempio:
 
@@ -133,7 +133,7 @@ export default function () {
 
 Le riesecuzioni possono essere definite solo nel file delle step definition, mai nel file delle feature.
 
-## Aggiungere ripetizioni per singolo file di spec
+## Aggiungere ripetizioni per singolo file di spec {#add-retries-on-a-per-specfile-basis}
 
 In precedenza erano disponibili solo ripetizioni a livello di test e di suite, che vanno bene nella maggior parte dei casi.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## Eseguire un test specifico più volte
+## Eseguire un test specifico più volte {#run-a-specific-test-multiple-times}
 
 Questo serve a evitare che test instabili vengano introdotti in una codebase. Aggiungendo l'opzione cli `--repeat`, le spec o le suite specificate verranno eseguite N volte. Quando si usa questo flag cli, è necessario specificare anche il flag `--spec` o `--suite`.
 

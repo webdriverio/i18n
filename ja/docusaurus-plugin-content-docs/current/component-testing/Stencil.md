@@ -6,7 +6,7 @@ description: "Stencil コンポーネント向けに WebdriverIO のブラウザ
 
 [Stencil](https://stenciljs.com/) は、再利用可能でスケーラブルなコンポーネントライブラリを構築するためのライブラリです。WebdriverIO とその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Stencil コンポーネントを実際のブラウザで直接テストできます。
 
-## セットアップ
+## セットアップ {#setup}
 
 Stencil プロジェクト内で WebdriverIO をセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして `stencil` を選択してください。例:
 
@@ -33,7 +33,7 @@ React や Vue などのフレームワークと組み合わせて Stencil を使
 npx wdio run ./wdio.conf.ts
 ```
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 次のような Stencil コンポーネントがあるとします:
 
@@ -64,7 +64,7 @@ export class MyName {
 }
 ```
 
-### `render`
+### `render` {#render}
 
 テストでは、`@wdio/browser-runner/stencil` の `render` メソッドを使用して、コンポーネントをテストページにアタッチします。コンポーネントを操作する際は、実際のユーザー操作により近い動作をする WebdriverIO のコマンドを使用することをお勧めします。例:
 
@@ -87,103 +87,103 @@ describe('Stencil Component Testing', () => {
 })
 ```
 
-#### レンダーオプション
+#### レンダーオプション {#render-options}
 
 `render` メソッドには次のオプションがあります:
 
-##### `components`
+##### `components` {#components}
 
 テスト対象のコンポーネントの配列です。コンポーネントクラスをスペックファイルにインポートし、その参照を `component` 配列に追加することで、テスト全体で使用できるようになります。
 
 __型:__ `CustomElementConstructor[]`<br />
 __デフォルト:__ `[]`
 
-##### `flushQueue`
+##### `flushQueue` {#flushqueue}
 
 `false` の場合、初期テストセットアップ時にレンダーキューをフラッシュしません。
 
 __型:__ `boolean`<br />
 __デフォルト:__ `true`
 
-##### `template`
+##### `template` {#template}
 
 テストの生成に使用される初期 JSX です。HTML 属性ではなくプロパティを使用してコンポーネントを初期化したい場合は `template` を使用します。指定したテンプレート (JSX) を `document.body` にレンダリングします。
 
 __型:__ `JSX.Template`
 
-##### `html`
+##### `html` {#html}
 
 テストの生成に使用される初期 HTML です。連携して動作するコンポーネントの集合を構築したり、HTML 属性を割り当てたりする場合に便利です。
 
 __型:__ `string`
 
-##### `language`
+##### `language` {#language}
 
 `<html>` にモックの `lang` 属性を設定します。
 
 __型:__ `string`
 
-##### `autoApplyChanges`
+##### `autoApplyChanges` {#autoapplychanges}
 
 デフォルトでは、コンポーネントのプロパティや属性を変更した場合、更新をテストするには `env.waitForChanges()` を呼び出す必要があります。オプションとして、`autoApplyChanges` を使用するとバックグラウンドで継続的にキューをフラッシュします。
 
 __型:__ `boolean`<br />
 __デフォルト:__ `false`
 
-##### `attachStyles`
+##### `attachStyles` {#attachstyles}
 
 デフォルトでは、スタイルは DOM にアタッチされず、シリアライズされた HTML にも反映されません。このオプションを `true` に設定すると、コンポーネントのスタイルがシリアライズ可能な出力に含まれるようになります。
 
 __型:__ `boolean`<br />
 __デフォルト:__ `false`
 
-#### レンダー環境
+#### レンダー環境 {#render-environment}
 
 `render` メソッドは、コンポーネントの環境を管理するためのユーティリティヘルパーを提供する環境オブジェクトを返します。
 
-##### `flushAll`
+##### `flushAll` {#flushall}
 
 プロパティや属性の更新など、コンポーネントに変更を加えた後、テストページはその変更を自動的には適用しません。更新を待機して適用するには、`await flushAll()` を呼び出してください。
 
 __型:__ `() => void`
 
-##### `unmount`
+##### `unmount` {#unmount}
 
 コンテナ要素を DOM から削除します。
 
 __型:__ `() => void`
 
-##### `styles`
+##### `styles` {#styles}
 
 コンポーネントによって定義されたすべてのスタイルです。
 
 __型:__ `Record<string, string>`
 
-##### `container`
+##### `container` {#container}
 
 テンプレートがレンダリングされるコンテナ要素です。
 
 __型:__ `HTMLElement`
 
-##### `$container`
+##### `$container` {#container-1}
 
 WebdriverIO 要素としてのコンテナ要素です。
 
 __型:__ `WebdriverIO.Element`
 
-##### `root`
+##### `root` {#root}
 
 テンプレートのルートコンポーネントです。
 
 __型:__ `HTMLElement`
 
-##### `$root`
+##### `$root` {#root-1}
 
 WebdriverIO 要素としてのルートコンポーネントです。
 
 __型:__ `WebdriverIO.Element`
 
-### `waitForChanges`
+### `waitForChanges` {#waitforchanges}
 
 コンポーネントの準備が整うまで待機するためのヘルパーメソッドです。
 
@@ -201,11 +201,11 @@ await waitForChanges()
 expect(page.root.querySelector('div')).toBeDefined()
 ```
 
-## 要素の更新
+## 要素の更新 {#element-updates}
 
 Stencil コンポーネントでプロパティやステートを定義している場合、それらの変更をいつコンポーネントに適用して再レンダリングするかを管理する必要があります。
 
 
-## 例
+## 例 {#examples}
 
 Stencil 向けの WebdriverIO コンポーネントテストスイートの完全な例は、[サンプルリポジトリ](https://github.com/webdriverio/component-testing-examples/tree/main/stencil-component-starter)で確認できます。

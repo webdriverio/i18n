@@ -6,7 +6,7 @@ description: "Mock các hàm, module và network request trong component test c�
 
 Khi viết test, sớm muộn gì bạn cũng sẽ cần tạo một phiên bản "giả" của một service nội bộ — hoặc bên ngoài. Việc này thường được gọi là mocking. WebdriverIO cung cấp các hàm tiện ích để hỗ trợ bạn. Bạn có thể `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` để sử dụng chúng. Xem thêm thông tin về các tiện ích mocking hiện có trong [tài liệu API](/docs/api/modules#wdiobrowser-runner).
 
-## Hàm
+## Hàm {#functions}
 
 Để xác thực xem một số function handler nhất định có được gọi trong component test của bạn hay không, module `@wdio/browser-runner` export các primitive mocking mà bạn có thể dùng để kiểm tra xem các hàm này đã được gọi hay chưa. Bạn có thể import các phương thức này qua:
 
@@ -100,13 +100,13 @@ describe('Lit Component testing', () => {
 
 Tất nhiên, bạn cũng có thể cài đặt và import bất kỳ framework spy nào khác, ví dụ [SinonJS](https://sinonjs.org/), miễn là nó hỗ trợ môi trường trình duyệt.
 
-## Module
+## Module {#modules}
 
 Mock các module cục bộ hoặc theo dõi các thư viện bên thứ ba được gọi trong một đoạn code khác, cho phép bạn kiểm tra các đối số, kết quả đầu ra hoặc thậm chí khai báo lại phần triển khai của chúng.
 
 Có hai cách để mock các hàm: hoặc tạo một mock function để sử dụng trong code test, hoặc viết một manual mock để ghi đè một dependency của module.
 
-### Mock các file import
+### Mock các file import {#mocking-file-imports}
 
 Hãy tưởng tượng component của chúng ta đang import một phương thức tiện ích từ một file để xử lý sự kiện click.
 
@@ -155,7 +155,7 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### Mock các dependency
+### Mock các dependency {#mocking-dependencies}
 
 Giả sử chúng ta có một class lấy danh sách người dùng từ API. Class này sử dụng [`axios`](https://github.com/axios/axios) để gọi API, sau đó trả về thuộc tính data chứa tất cả người dùng:
 
@@ -205,7 +205,7 @@ describe('User API', () => {
 })
 ```
 
-## Mock một phần
+## Mock một phần {#partials}
 
 Có thể mock một phần của module trong khi phần còn lại của module vẫn giữ nguyên triển khai thực tế:
 
@@ -244,7 +244,7 @@ describe('partial mock', () => {
 })
 ```
 
-## Manual Mock
+## Manual Mock {#manual-mocks}
 
 Manual mock được định nghĩa bằng cách viết một module trong thư mục con `__mocks__/` (xem thêm tùy chọn `automockDir`). Nếu module bạn đang mock là một Node module (ví dụ: `lodash`), mock nên được đặt trong thư mục `__mocks__` và sẽ được mock tự động. Không cần phải gọi `mock('module_name')` một cách tường minh.
 
@@ -270,7 +270,7 @@ import { unmock } from '@wdio/browser-runner'
 unmock('lodash')
 ```
 
-## Hoisting
+## Hoisting {#hoisting}
 
 Để mocking hoạt động được trong trình duyệt, WebdriverIO viết lại các file test và hoist các lời gọi mock lên trên tất cả mọi thứ khác (xem thêm [bài blog này](https://www.coolcomputerclub.com/posts/jest-hoist-await/) về vấn đề hoisting trong Jest). Điều này giới hạn cách bạn có thể truyền biến vào mock resolver, ví dụ:
 
@@ -304,7 +304,7 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## Request
+## Request {#requests}
 
 Nếu bạn đang tìm cách mock các request của trình duyệt, ví dụ như các lời gọi API, hãy xem phần [Request Mock và Spy](/docs/mocksandspies).
 

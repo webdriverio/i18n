@@ -8,7 +8,7 @@ WebdriverIOはブラウザを自動化するための理想的なツールです
 
 最初のナビゲーションの前に、以下のcapability設定で拡張機能を読み込んでください。[WebDriver BiDi](https://w3c.github.io/webdriver-bidi/#module-webExtension)セッションの途中で拡張機能をインストールおよび削除するには、[`installExtension`](/docs/api/browser/installExtension)と[`uninstallExtension`](/docs/api/browser/uninstallExtension)を使用します。
 
-## ブラウザへのWeb拡張機能の読み込み
+## ブラウザへのWeb拡張機能の読み込み {#loading-a-web-extension-into-the-browser}
 
 最初のステップとして、テスト対象の拡張機能をセッションの一部としてブラウザに読み込む必要があります。これはChromeとFirefoxで方法が異なります。
 
@@ -18,7 +18,7 @@ WebdriverIOはブラウザを自動化するための理想的なツールです
 
 :::
 
-### Chrome
+### Chrome {#chrome}
 
 ChromeでのWeb拡張機能の読み込みは、`crx`ファイルを`base64`エンコードした文字列を指定するか、Web拡張機能のフォルダへのパスを指定することで行えます。最も簡単なのは後者で、Chromeのcapabilitiesを次のように定義するだけです：
 
@@ -68,7 +68,7 @@ export const config = {
 }
 ```
 
-### Firefox
+### Firefox {#firefox}
 
 拡張機能を含むFirefoxプロファイルを作成するには、[Firefox Profile Service](/docs/firefox-profile-service)を使用してセッションを適切にセットアップできます。ただし、ローカルで開発した拡張機能が署名の問題により読み込めないという問題が発生する場合があります。その場合は、`before`フックで[`installAddOn`](/docs/api/gecko#installaddon)コマンドを使用して拡張機能を読み込むこともできます。例：
 
@@ -97,7 +97,7 @@ export const config = {
 npx web-ext build -s dist/ -a . -n web-extension-firefox.xpi
 ```
 
-## セッション中に拡張機能をインストールする
+## セッション中に拡張機能をインストールする {#install-an-extension-during-the-session}
 
 v10以降、[`browser.installExtension`](/docs/api/browser/installExtension)と[`browser.uninstallExtension`](/docs/api/browser/uninstallExtension)は、WebDriver BiDiセッションの途中でWeb拡張機能をインストールし、そのIDを返します。起動時に拡張機能が存在していてはいけない場合や、同じテスト内で拡張機能をインストールし、動作を確認し、削除する場合に使用してください。
 
@@ -140,7 +140,7 @@ describe('web extension', () => {
 
 `uninstallExtension`は、`installExtension`が返したID文字列を受け取ります。
 
-### Chromium
+### Chromium {#chromium}
 
 ChromeとEdgeは`webExtension.install`を実装していますが、`--enable-unsafe-extension-debugging`と`--remote-debugging-pipe`を指定してブラウザを起動するまでは無効になっています。Chrome 136以降では、`--remote-debugging-pipe`を設定する場合は常に`--user-data-dir`も必要です。これらの引数がない場合、コマンドは`unknown error - Method not available`で失敗します。
 
@@ -170,11 +170,11 @@ export const config: WebdriverIO.Config = {
 
 Edgeの場合は`ms:edgeOptions`を使用してください。Firefoxは通常のBiDiセッションで拡張機能を読み込むため、これらの引数は不要です。
 
-## ヒントとコツ
+## ヒントとコツ {#tips--tricks}
 
 以下のセクションには、Web拡張機能をテストする際に役立つヒントとコツがまとめられています。
 
-### Chromeでのポップアップモーダルのテスト
+### Chromeでのポップアップモーダルのテスト {#test-popup-modal-in-chrome}
 
 [拡張機能のマニフェスト](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action)で`default_popup`ブラウザアクションエントリを定義している場合、ブラウザのトップバーにある拡張機能アイコンをクリックしても機能しないため、そのHTMLページを直接テストできます。代わりに、ポップアップのhtmlファイルを直接開く必要があります。
 

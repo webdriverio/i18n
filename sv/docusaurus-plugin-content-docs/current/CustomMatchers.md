@@ -18,7 +18,7 @@ Med Jasmine-ramverket anropar du `expect.extend` i en spec-fil eller i `before`-
 
 :::
 
-## Anpassade webbläsar-matchers
+## Anpassade webbläsar-matchers {#custom-browser-matchers}
 
 För att registrera en anpassad webbläsar-matcher anropar du `extend` på `expect`-objektet, antingen direkt i din spec-fil eller som en del av t.ex. `before`-hooken i din `wdio.conf.js`:
 
@@ -32,7 +32,7 @@ Som visas i exemplet tar matcher-funktionen det förväntade objektet, t.ex. web
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L50-L52
 ```
 
-## Anpassade element-matchers
+## Anpassade element-matchers {#custom-element-matchers}
 
 Element-matchers skiljer sig inte från anpassade webbläsar-matchers. Här är ett exempel på hur du skapar en anpassad matcher för att verifiera ett elements aria-label:
 
@@ -46,7 +46,7 @@ Detta gör att du kan anropa assertionen på följande sätt:
 https://github.com/webdriverio/example-recipes/blob/e719632df8f241f923c8d9301aab6bccee5cb109/customMatchers/example.ts#L54-L57
 ```
 
-## TypeScript-stöd
+## TypeScript-stöd {#typescript-support}
 
 Om du använder TypeScript krävs ytterligare ett steg för att säkerställa typsäkerheten för dina anpassade matchers. Genom att utöka `Matcher`-gränssnittet med dina anpassade matchers försvinner alla typproblem:
 

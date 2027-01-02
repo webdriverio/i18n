@@ -6,7 +6,7 @@ description: 在 Chrome、Firefox、Microsoft Edge 和 Safari 中设置并运行
 
 WebdriverIO 通过标准浏览器驱动程序自动化桌面浏览器（Chrome、Chromium、Firefox、Microsoft Edge 和 Safari）。默认情况下，它会尝试打开一个 [WebDriver BiDi](/docs/automationProtocols) 会话，这是经典 WebDriver 协议的双向继任者。BiDi 为网络模拟和 Web API 仿真等功能提供支持。在你的 capabilities 中设置 `wdio:enforceWebDriverClassic: true` 即可选择退出。你无需自行安装驱动程序：只需设置 `browserName`，WebdriverIO 就会下载并启动相应的 Chromedriver、Geckodriver 或 Edgedriver。如果未找到本地安装，它还会安装 Chrome、Chromium 或 Firefox。Microsoft Edge 必须事先安装，而 Safaridriver 随 macOS 一起提供。同一个测试运行器还可以通过 Browser Runner 在浏览器内部运行测试，涵盖 React、Vue、Svelte、SolidJS、Preact、Lit 和 Stencil 的单元测试和组件测试。
 
-## 快速开始
+## 快速开始 {#quick-start}
 
 使用 `npm init wdio@latest .` 以交互方式搭建项目。传入 `--yes` 将选择默认设置：Mocha、Chrome 和页面对象。要手动设置项目，请安装测试运行器、框架适配器、报告器以及用于 TypeScript 的 `tsx`：
 
@@ -67,7 +67,7 @@ npx wdio run ./wdio.conf.ts
 
 每个 capability 都有自己的工作进程，因此这会在 Chrome 和 Firefox 中同时运行该测试。其他有效的 `browserName` 值包括 `chromium`、`msedge` 和 `safari`。要以无头模式运行，请添加浏览器参数，例如 `'goog:chromeOptions': { args: ['headless', 'disable-gpu'] }`。有关 Firefox 和 Edge，请参阅[以无头模式运行浏览器](/docs/capabilities#run-browser-headless)；Safari 没有无头模式。
 
-## 选择你的路径
+## 选择你的路径 {#choose-your-path}
 
 跨浏览器的端到端测试：
 
@@ -119,7 +119,7 @@ export const config: WebdriverIO.Config = {
 
 Browser Runner 需要 `@wdio/browser-runner`。React 预设还需要 `@vitejs/plugin-react`，并且指南推荐使用 `@testing-library/react` 进行渲染。可用的预设有 `vue`、`svelte`、`solid`、`react`、`preact` 和 `stencil`。对于其他情况，请改用 `viteConfig`。
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 - Chrome 在 CI 中启动失败，并提示 "user data directory is already in use" 或 "DevToolsActivePort file doesn't exist"：请参阅[无头模式与显示服务器](/docs/headless-and-display-servers#troubleshooting)。
 - 在 Windows 上或 Linux 的 Xvfb 下，使用有头浏览器和并行工作进程时，悬停或 `moveTo()` 测试间歇性失败：当另一个工作进程的浏览器窗口在操作系统指针下方打开或关闭时，其下方的页面会收到真实的鼠标事件。请以无头模式运行，使用 `wdio run --headless` 或[以无头模式运行浏览器](/docs/capabilities#run-browser-headless)中的参数。在 Linux 上，[Weston](/docs/headless-and-display-servers#which-display-server-is-used)（`displayServer: 'wayland'`）也可以避免此问题。
@@ -127,7 +127,7 @@ Browser Runner 需要 `@wdio/browser-runner`。React 预设还需要 `@vitejs/pl
 - 在代理后无法下载驱动程序或浏览器：请参阅[自定义驱动程序下载主机](/docs/capabilities#custom-driver-download-host)和[代理设置](/docs/proxy)。
 - 不稳定的测试：请参阅[重试不稳定的测试](/docs/retry)和[调试](/docs/debugging)。
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [配置](/docs/configuration)参考，涵盖每个 `wdio.conf.ts` 选项。
 - [TypeScript 设置](/docs/typescript)和[框架](/docs/frameworks)（Mocha、Jasmine、Cucumber）。

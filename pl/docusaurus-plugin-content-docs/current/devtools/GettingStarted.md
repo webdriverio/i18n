@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools zapewnia Twoim end-to-endowym testom przeglądarkowym interfejs narzędzi deweloperskich do uruchamiania, debugowania i analizowania automatyzacji — odtwarzanie DOM, zrzuty ekranu dla każdej komendy, przechwytywanie ruchu sieciowego i konsoli oraz nagrania ekranu sesji. Działa w dwóch trybach. **Tryb na żywo** otwiera interaktywny [dashboard](/docs/devtools/dashboard) w oknie przeglądarki podczas wykonywania testów, dzięki czemu możesz je obserwować i ponownie uruchamiać w czasie rzeczywistym. **Tryb śledzenia** pomija interfejs i zapisuje przenośny, działający offline [artefakt śledzenia](/docs/devtools/wdio/trace-mode) (`trace.zip`), który możesz później otworzyć w odtwarzaczu `show-trace` — idealne rozwiązanie dla CI. Ta strona szybko wprowadzi Cię w tryb na żywo; tryb śledzenia to kwestia jednej opcji.
 
-## Instalacja i pierwsze uruchomienie
+## Instalacja i pierwsze uruchomienie {#install--first-run}
 
 Wybierz swój adapter, zainstaluj go i dodaj poniższą minimalną konfigurację. Uruchom testy jak zwykle — dashboard DevTools otworzy się automatycznie w nowym oknie przeglądarki.
 
@@ -150,7 +150,7 @@ Zwykłe skrypty, opcje ini i zmienne środowiskowe opisano w zakładkach Python 
 </TabItem>
 </Tabs>
 
-## Następne kroki
+## Następne kroki {#next-steps}
 
 - **Debugowanie nieudanego testu**: przewodniki krok po kroku dla [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) i [Nightwatch](/docs/devtools/debug-nightwatch-tests), na Twojej maszynie i w CI.
 - **[Tryb śledzenia](/docs/devtools/wdio/trace-mode)** — ustaw `mode: 'trace'`, aby pominąć interfejs i wygenerować przenośny, działający offline artefakt śledzenia dla CI.

@@ -17,7 +17,7 @@ npx wdio session -s debug-0-0 resume
 
 Το `browser.debug()` χωρίς το `--debug=agent` εξακολουθεί να ανοίγει το [REPL](/docs/repl) μέσα στο test. Το `--debug=agent` είναι ο τρόπος που επιτρέπει σε μια άλλη διεργασία, συμπεριλαμβανομένου ενός coding agent, να χειρίζεται τον worker που βρίσκεται σε παύση μέσω του `wdio session`.
 
-## Σύνδεση ενός REPL
+## Σύνδεση ενός REPL {#attach-a-repl}
 
 Το `wdio repl --session <name>` συνδέεται σε ένα session που είναι ήδη ανοιχτό και το αφήνει να εκτελείται όταν βγείτε:
 
@@ -28,11 +28,11 @@ npx wdio repl --session default
 
 Κάθε γραμμή του REPL εκτελείται ως `wdio session exec`. Το `.exit` εμφανίζει το μήνυμα `Detached from "default" (still running)`.
 
-## Doctor
+## Doctor {#doctor}
 
 Το `npx wdio session doctor` ελέγχει το Node.js, τον browser, το Appium, τα SDKs και τα διαπιστευτήρια cloud πριν ανοίξετε ένα session. Το `doctor <target>` ελέγχει μόνο όσα χρειάζεται το συγκεκριμένο target. Η διεργασία τερματίζει με κωδικό 1 όταν αποτύχει κάποιος έλεγχος. Ένα session που βρίσκεται ακόμη σε διαδικασία εκκίνησης παραμένει ως έχει. Ένα session του οποίου η διεργασία δεν υπάρχει πλέον αφαιρείται.
 
-## Αντιμετώπιση προβλημάτων
+## Αντιμετώπιση προβλημάτων {#troubleshooting}
 
 | Μήνυμα | Τι να κάνετε |
 | --- | --- |
@@ -40,7 +40,7 @@ npx wdio repl --session default
 | Δεν υπάρχει session `debug-0-0` | Η εκτέλεση δεν έχει τεθεί ακόμη σε παύση ή χρησιμοποίησε διαφορετικό worker id. Το `wdio session list` εμφανίζει τα ονόματα. |
 | Η παύση δεν συμβαίνει ποτέ | Η εντολή πρέπει να είναι `wdio run --debug=agent`. Ένα test που περνάει δεν τίθεται σε παύση εκτός αν καλεί το `browser.debug()`. |
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 - [Debugging](/docs/debugging) — `browser.debug()`, breakpoints και ασταθή (flaky) tests
 - [REPL](/docs/repl) — το διαδραστικό shell

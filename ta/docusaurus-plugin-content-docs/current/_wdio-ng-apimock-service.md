@@ -10,10 +10,10 @@ import TabItem from '@theme/TabItem';
 > wdio-ng-apimock-service என்பது மூன்றாம் தரப்பு தொகுப்பாகும், மேலும் தகவலுக்கு [GitHub](https://github.com/ng-apimock/webdriverio-plugin) | [npm](https://www.npmjs.com/package/wdio-ng-apimock-service) பார்க்கவும்
 @ng-apimock/core க்கான webdriver செருகுநிரல்
 
-## தொடங்குதல்
+## தொடங்குதல் {#getting-started}
 [wdio-ng-apimock-service உடன் தொடங்கவும்][gettingStarted].
 
-## மாற்றப்பதிவு
+## மாற்றப்பதிவு {#changelog}
 [சமீபத்திய மேம்பாடுகளைப் பற்றி அறிக][changelog].
 
  

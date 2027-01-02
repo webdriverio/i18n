@@ -8,7 +8,7 @@ description: "قم بتهيئة مجلدات التنزيل لمتصفحات Chr
 
 نقدم هنا أفضل الممارسات لتنزيل الملفات ونوضح كيفية تهيئة مجلدات التنزيل لمتصفحات **Google Chrome** و**Mozilla Firefox** و**Microsoft Edge**.
 
-## مسارات التنزيل
+## مسارات التنزيل {#download-paths}
 
 قد يؤدي **التثبيت الثابت** لمسارات التنزيل في سكربتات الاختبار إلى مشكلات في الصيانة وفي قابلية النقل. استخدم **المسارات النسبية** لمجلدات التنزيل لضمان قابلية النقل والتوافق عبر البيئات المختلفة.
 
@@ -22,7 +22,7 @@ const downloadPath = '/path/to/downloads';
 const downloadPath = path.join(__dirname, 'downloads');
 ```
 
-## استراتيجيات الانتظار
+## استراتيجيات الانتظار {#wait-strategies}
 
 قد يؤدي عدم تطبيق استراتيجيات انتظار مناسبة إلى حالات تسابق (race conditions) أو اختبارات غير موثوقة، خاصةً فيما يتعلق باكتمال التنزيل. طبّق استراتيجيات انتظار **صريحة** لانتظار اكتمال تنزيل الملفات، مما يضمن التزامن بين خطوات الاختبار.
 
@@ -36,7 +36,7 @@ await browser.pause(5000);
 await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 ```
 
-## تهيئة مجلدات التنزيل
+## تهيئة مجلدات التنزيل {#configuring-download-directories}
 
 لتجاوز سلوك تنزيل الملفات الافتراضي في **Google Chrome** و**Mozilla Firefox** و**Microsoft Edge**، حدد مجلد التنزيل في إمكانيات (capabilities) WebDriverIO:
 
@@ -83,7 +83,7 @@ https://github.com/webdriverio/example-recipes/blob/84dda93011234d0b2a34ee0cfb3c
 
 للاطلاع على مثال تطبيقي، راجع [وصفة WebdriverIO لاختبار سلوك التنزيل](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior).
 
-## تهيئة التنزيلات في متصفحات Chromium
+## تهيئة التنزيلات في متصفحات Chromium {#configuring-chromium-browser-downloads}
 
 لتغيير مسار التنزيل في المتصفحات __المبنية على Chromium__ (مثل Chrome وEdge وBrave وغيرها)، استخدم الدالة `getPuppeteer` في WebDriverIO للوصول إلى Chrome DevTools.
 
@@ -95,7 +95,7 @@ const cdpSession = await page.target().createCDPSession();
 await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadPath });
 ```
 
-## التعامل مع تنزيل ملفات متعددة
+## التعامل مع تنزيل ملفات متعددة {#handling-multiple-file-downloads}
 
 عند التعامل مع سيناريوهات تتضمن تنزيل ملفات متعددة، من الضروري تطبيق استراتيجيات لإدارة كل عملية تنزيل والتحقق منها بفعالية. ضع في اعتبارك الأساليب التالية:
 
@@ -103,7 +103,7 @@ __التعامل التسلسلي مع التنزيلات:__ نزّل الملف
 
 __التعامل المتوازي مع التنزيلات:__ استخدم تقنيات البرمجة غير المتزامنة لبدء تنزيل ملفات متعددة في وقت واحد، مما يحسّن وقت تنفيذ الاختبارات. طبّق آليات تحقق قوية للتحقق من جميع التنزيلات عند اكتمالها.
 
-## اعتبارات التوافق عبر المتصفحات
+## اعتبارات التوافق عبر المتصفحات {#cross-browser-compatibility-considerations}
 
 على الرغم من أن WebDriverIO يوفر واجهة موحدة لأتمتة المتصفحات، من الضروري مراعاة الاختلافات في سلوك المتصفحات وإمكانياتها. احرص على اختبار وظيفة تنزيل الملفات عبر متصفحات مختلفة لضمان التوافق والاتساق.
 

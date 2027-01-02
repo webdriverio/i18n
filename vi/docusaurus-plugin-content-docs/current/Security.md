@@ -6,7 +6,7 @@ description: "Bảo vệ dữ liệu kiểm thử nhạy cảm bằng cách tuâ
 
 WebdriverIO luôn chú trọng đến khía cạnh bảo mật khi cung cấp các giải pháp. Dưới đây là một số cách để bảo mật tốt hơn cho bài kiểm thử của bạn.
 
-## Phương pháp tốt nhất
+## Phương pháp tốt nhất {#best-practice}
 
 - Không bao giờ hardcode dữ liệu nhạy cảm có thể gây hại cho tổ chức của bạn nếu bị lộ dưới dạng văn bản thuần.
 - Sử dụng một cơ chế (chẳng hạn như vault) để lưu trữ an toàn các khóa và mật khẩu, và truy xuất chúng khi bắt đầu các bài kiểm thử end-to-end.
@@ -18,13 +18,13 @@ Ngay cả đối với dữ liệu kiểm thử, điều quan trọng là phải
 
 :::
 
-## Che giấu dữ liệu nhạy cảm
+## Che giấu dữ liệu nhạy cảm {#masking-sensitive-data}
 
 Nếu bạn đang sử dụng dữ liệu nhạy cảm trong quá trình kiểm thử, điều quan trọng là phải đảm bảo rằng chúng không hiển thị với mọi người, chẳng hạn như trong nhật ký. Ngoài ra, khi sử dụng nhà cung cấp đám mây, các khóa riêng tư thường có liên quan. Thông tin này phải được che giấu khỏi nhật ký, reporter và các điểm tiếp xúc khác. Phần sau cung cấp một số giải pháp che giấu để chạy kiểm thử mà không làm lộ các giá trị đó.
 
-### WebDriverIO
+### WebDriverIO {#webdriverio}
 
-#### Che giấu giá trị văn bản của lệnh
+#### Che giấu giá trị văn bản của lệnh {#mask-commands-text-value}
 
 Các lệnh `addValue` và `setValue` hỗ trợ giá trị boolean mask để che giấu trong nhật ký cũng như reporter. Hơn nữa, các công cụ khác, chẳng hạn như công cụ đo hiệu năng và công cụ của bên thứ ba, cũng sẽ nhận được phiên bản đã che giấu, giúp tăng cường bảo mật.
 
@@ -64,7 +64,7 @@ Phiên bản tối thiểu yêu cầu:
 
 :::
 
-#### Che giấu trong nhật ký WDIO
+#### Che giấu trong nhật ký WDIO {#mask-in-wdio-logs}
 
 Sử dụng cấu hình `maskingPatterns`, chúng ta có thể che giấu thông tin nhạy cảm khỏi nhật ký WDIO. Tuy nhiên, nhật ký Appium không được bao gồm.
 
@@ -116,7 +116,7 @@ Phiên bản tối thiểu yêu cầu:
 Đối với các bí mật được truyền qua dòng lệnh, việc che giấu có thể thất bại vì tệp wdio.conf.ts được phân tích sau trong chu trình thực thi. Việc sử dụng biến môi trường cho những trường hợp này được khuyến nghị mạnh mẽ và an toàn hơn nhiều.
 :::
 
-#### Vô hiệu hóa WDIO Logger
+#### Vô hiệu hóa WDIO Logger {#disable-wdio-loggers}
 
 Một cách khác để ngăn việc ghi nhật ký dữ liệu nhạy cảm là hạ thấp hoặc tắt mức nhật ký, hoặc vô hiệu hóa logger.
 Có thể thực hiện như sau:
@@ -139,9 +139,9 @@ export const withSilentLogger = async <T>(promise: () => Promise<T>): Promise<T>
 };
 ```
 
-### Giải pháp của bên thứ ba
+### Giải pháp của bên thứ ba {#thirds-party-solutions}
 
-#### Appium
+#### Appium {#appium}
 Appium cung cấp giải pháp che giấu riêng; xem [Log filter](https://appium.io/docs/en/latest/guides/log-filters/)
  - Việc sử dụng giải pháp của họ có thể khá phức tạp. Một cách, nếu có thể, là truyền một token vào chuỗi của bạn như `@mask@` và sử dụng nó làm biểu thức chính quy
  - Trong một số phiên bản Appium, các giá trị cũng được ghi nhật ký với mỗi ký tự được phân tách bằng dấu phẩy, vì vậy chúng ta cần cẩn thận.
@@ -179,7 +179,7 @@ const appium = [
 ] satisfies ServiceEntry;
 ```
 
-#### BrowserStack
+#### BrowserStack {#browserstack}
 
 BrowserStack cũng cung cấp một mức độ che giấu nhất định để ẩn một số dữ liệu; xem [hide sensitive data](https://www.browserstack.com/docs/automate/selenium/hide-sensitive-data)
  - Đáng tiếc là giải pháp này theo kiểu được ăn cả ngã về không, vì vậy tất cả giá trị văn bản của các lệnh được cung cấp sẽ bị che giấu.

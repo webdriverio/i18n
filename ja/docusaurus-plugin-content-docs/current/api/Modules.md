@@ -6,26 +6,26 @@ description: WebdriverIOがNPMなどのレジストリに公開している、�
 
 WebdriverIOは、独自の自動化フレームワークを構築するために使用できるさまざまなモジュールをNPMやその他のレジストリに公開しています。WebdriverIOのセットアップタイプに関する詳細なドキュメントは[こちら](/docs/setuptypes)をご覧ください。
 
-## `webdriver` と `devtools`
+## `webdriver` と `devtools` {#webdriver-and-devtools}
 
 プロトコルパッケージ（[`webdriver`](https://www.npmjs.com/package/webdriver) と [`devtools`](https://www.npmjs.com/package/devtools)）は、セッションを開始するための以下の静的関数が付属したクラスを公開しています：
 
-#### `newSession(options, modifier, userPrototype, customCommandWrapper)`
+#### `newSession(options, modifier, userPrototype, customCommandWrapper)` {#newsessionoptions-modifier-userprototype-customcommandwrapper}
 
 特定のケイパビリティで新しいセッションを開始します。セッションのレスポンスに基づいて、異なるプロトコルのコマンドが提供されます。
 
-##### パラメータ
+##### パラメータ {#paramaters}
 
 - `options`: [WebDriverオプション](/docs/configuration#webdriver-options)
 - `modifier`: クライアントインスタンスが返される前に変更できるようにする関数
 - `userPrototype`: インスタンスのプロトタイプを拡張できるようにするプロパティオブジェクト
 - `customCommandWrapper`: 関数呼び出しの周りに機能をラップできるようにする関数
 
-##### 戻り値
+##### 戻り値 {#returns}
 
 - [Browser](/docs/api/browser) オブジェクト
 
-##### 例
+##### 例 {#example}
 
 ```js
 const client = await WebDriver.newSession({
@@ -33,61 +33,61 @@ const client = await WebDriver.newSession({
 })
 ```
 
-#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)`
+#### `attachToSession(attachInstance, modifier, userPrototype, customCommandWrapper)` {#attachtosessionattachinstance-modifier-userprototype-customcommandwrapper}
 
 実行中のWebDriverまたはDevToolsセッションにアタッチします。
 
-##### パラメータ
+##### パラメータ {#paramaters-1}
 
 - `attachInstance`: セッションをアタッチするインスタンス、または少なくとも `sessionId` プロパティを持つオブジェクト（例：`{ sessionId: 'xxx' }`）
 - `modifier`: クライアントインスタンスが返される前に変更できるようにする関数
 - `userPrototype`: インスタンスのプロトタイプを拡張できるようにするプロパティオブジェクト
 - `customCommandWrapper`: 関数呼び出しの周りに機能をラップできるようにする関数
 
-##### 戻り値
+##### 戻り値 {#returns-1}
 
 - [Browser](/docs/api/browser) オブジェクト
 
-##### 例
+##### 例 {#example-1}
 
 ```js
 const client = await WebDriver.newSession({...})
 const clonedClient = await WebDriver.attachToSession(client)
 ```
 
-#### `reloadSession(instance)`
+#### `reloadSession(instance)` {#reloadsessioninstance}
 
 指定されたインスタンスのセッションをリロードします。
 
-##### パラメータ
+##### パラメータ {#paramaters-2}
 
 - `instance`: リロードするパッケージインスタンス
 
-##### 例
+##### 例 {#example-2}
 
 ```js
 const client = await WebDriver.newSession({...})
 await WebDriver.reloadSession(client)
 ```
 
-## `webdriverio`
+## `webdriverio` {#webdriverio}
 
 プロトコルパッケージ（`webdriver` と `devtools`）と同様に、WebdriverIOパッケージのAPIを使用してセッションを管理することもできます。APIは `import { remote, attach, multiRemote, attachMultiRemote } from 'webdriverio` を使用してインポートでき、以下の機能が含まれています：
 
-#### `remote(options, modifier)`
+#### `remote(options, modifier)` {#remoteoptions-modifier}
 
 WebdriverIOセッションを開始します。このインスタンスにはプロトコルパッケージと同じすべてのコマンドに加え、追加の高階関数が含まれています。[APIドキュメント](/docs/api)を参照してください。
 
-##### パラメータ
+##### パラメータ {#paramaters-3}
 
 - `options`: [WebdriverIOオプション](/docs/configuration#webdriverio)
 - `modifier`: クライアントインスタンスが返される前に変更できるようにする関数
 
-##### 戻り値
+##### 戻り値 {#returns-2}
 
 - [Browser](/docs/api/browser) オブジェクト
 
-##### 例
+##### 例 {#example-3}
 
 ```js
 import { remote } from 'webdriverio'
@@ -97,19 +97,19 @@ const browser = await remote({
 })
 ```
 
-#### `attach(attachOptions)`
+#### `attach(attachOptions)` {#attachattachoptions}
 
 実行中のWebdriverIOセッションにアタッチします。
 
-##### パラメータ
+##### パラメータ {#paramaters-4}
 
 - `attachOptions`: セッションをアタッチするインスタンス、または少なくとも `sessionId` プロパティを持つオブジェクト（例：`{ sessionId: 'xxx' }`）
 
-##### 戻り値
+##### 戻り値 {#returns-3}
 
 - [Browser](/docs/api/browser) オブジェクト
 
-##### 例
+##### 例 {#example-4}
 
 ```js
 import { remote, attach } from 'webdriverio'
@@ -118,19 +118,19 @@ const browser = await remote({...})
 const newBrowser = await attach(browser)
 ```
 
-#### `multiRemote(multiRemoteOptions)`
+#### `multiRemote(multiRemoteOptions)` {#multiremotemultiremoteoptions}
 
 単一のインスタンス内で複数のセッションを制御できるマルチリモートインスタンスを開始します。具体的なユースケースについては、[マルチリモートの例](https://github.com/webdriverio/webdriverio/tree/main/examples/multiremote)をご確認ください。
 
-##### パラメータ
+##### パラメータ {#paramaters-5}
 
 - `multiRemoteOptions`: ブラウザ名を表すキーと、その[WebdriverIOオプション](/docs/configuration#webdriverio)を持つオブジェクト。
 
-##### 戻り値
+##### 戻り値 {#returns-4}
 
 - [Browser](/docs/api/browser) オブジェクト
 
-##### 例
+##### 例 {#example-5}
 
 ```js
 import { multiRemote } from 'webdriverio'
@@ -150,20 +150,20 @@ console.log(await matrix.getTitle())
 // ['Google', 'JSON'] を返します
 ```
 
-#### `attachMultiRemote(attachOptions, { automationProtocol })`
+#### `attachMultiRemote(attachOptions, { automationProtocol })` {#attachmultiremoteattachoptions--automationprotocol-}
 
 すでに実行中のセッションにマルチリモートインスタンスをアタッチします。例えば、以前の `multiRemote` 呼び出しのセッションを再利用する場合に使用します。いずれかのインスタンスのアタッチに失敗した場合、関数はそのエラーでリジェクトされ、セッションは開いたままになります。これらのセッションは呼び出し元に属します。アタッチに成功したインスタンスは、WebDriver Bidi接続を閉じます。
 
-##### パラメータ
+##### パラメータ {#paramaters-6}
 
 - `attachOptions`: ブラウザ名を表すキーと、そのセッションの[`attach`](#attachattachoptions)オプション（少なくとも `sessionId`）を持つオブジェクト
 - `automationProtocol`（オプション）: `multiRemote` と同様の、マルチリモートインスタンスの自動化プロトコル
 
-##### 戻り値
+##### 戻り値 {#returns-5}
 
 - アタッチされたインスタンスを `attachOptions` の順序で含む [Browser](/docs/api/browser) オブジェクト
 
-##### 例
+##### 例 {#example-6}
 
 ```js
 import { multiRemote, attachMultiRemote } from 'webdriverio'
@@ -180,11 +180,11 @@ const attachOptions = Object.fromEntries(matrix.instances.map((name) => {
 const sameMatrix = await attachMultiRemote(attachOptions)
 ```
 
-#### `Key`
+#### `Key` {#key}
 
 [`browser.keys`](/docs/api/browser/keys) コマンドで使用するための特殊文字定数を含むオブジェクトです。これらの定数は、`Enter`、`Tab`、`Escape`、矢印キー、ファンクションキーなど、ブラウザに送信できる特殊キーを表します。
 
-##### 例
+##### 例 {#example-7}
 
 ```js
 import { Key } from 'webdriverio'
@@ -199,7 +199,7 @@ await browser.keys([Key.Ctrl, 'a'])
 await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 ```
 
-##### 利用可能なキー
+##### 利用可能なキー {#available-keys}
 
 `Key` オブジェクトでは以下の特殊キーが利用可能です：
 
@@ -276,7 +276,7 @@ await browser.keys([Key.ArrowDown, Key.ArrowDown, Key.Enter])
 
 :::
 
-## `@wdio/cli`
+## `@wdio/cli` {#wdiocli}
 
 `wdio` コマンドを呼び出す代わりに、テストランナーをモジュールとして組み込み、任意の環境で実行することもできます。そのためには、次のように `@wdio/cli` パッケージをモジュールとして読み込む必要があります：
 
@@ -305,16 +305,16 @@ const Launcher = require('@wdio/cli').default
 
 その後、ランチャーのインスタンスを作成し、テストを実行します。
 
-#### `Launcher(configPath, opts)`
+#### `Launcher(configPath, opts)` {#launcherconfigpath-opts}
 
 `Launcher` クラスのコンストラクタは、設定ファイルへのURLと、設定ファイルの値を上書きする設定を含む `opts` オブジェクトを受け取ります。
 
-##### パラメータ
+##### パラメータ {#paramaters-7}
 
 - `configPath`: 実行する `wdio.conf.js` へのパス
 - `opts`: 設定ファイルの値を上書きするための引数（[`<RunCommandArguments>`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-cli/src/types.ts#L51-L77)）
 
-##### 例
+##### 例 {#example-8}
 
 ```js
 const wdio = new Launcher(
@@ -332,7 +332,7 @@ wdio.run().then((exitCode) => {
 
 `run` コマンドは[Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)を返します。テストが正常に実行された場合または失敗した場合は解決（resolve）され、ランチャーがテストの実行を開始できなかった場合は拒否（reject）されます。
 
-## `@wdio/browser-runner`
+## `@wdio/browser-runner` {#wdiobrowser-runner}
 
 WebdriverIOの[ブラウザランナー](/docs/runner#browser-runner)を使用してユニットテストやコンポーネントテストを実行する場合、テスト用のモックユーティリティをインポートできます。例：
 
@@ -342,24 +342,24 @@ import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'
 
 以下の名前付きエクスポートが利用可能です：
 
-#### `fn`
+#### `fn` {#fn}
 
 モック関数です。詳しくは公式の[Vitestドキュメント](https://vitest.dev/api/mock.html#mock-functions)をご覧ください。
 
-#### `spyOn`
+#### `spyOn` {#spyon}
 
 スパイ関数です。詳しくは公式の[Vitestドキュメント](https://vitest.dev/api/mock.html#mock-functions)をご覧ください。
 
-#### `mock`
+#### `mock` {#mock}
 
 ファイルまたは依存モジュールをモックするメソッドです。
 
-##### パラメータ
+##### パラメータ {#paramaters-8}
 
 - `moduleName`: モックするファイルへの相対パス、またはモジュール名。
 - `factory`: モックされた値を返す関数（オプション）
 
-##### 例
+##### 例 {#example-9}
 
 ```js
 mock('../src/constants.ts', () => ({
@@ -375,15 +375,15 @@ mock('lodash', (origModuleFactory) => {
 })
 ```
 
-#### `unmock`
+#### `unmock` {#unmock}
 
 手動モック（`__mocks__`）ディレクトリ内で定義されている依存関係のモックを解除します。
 
-##### パラメータ
+##### パラメータ {#paramaters-9}
 
 - `moduleName`: モックを解除するモジュールの名前。
 
-##### 例
+##### 例 {#example-10}
 
 ```js
 unmock('lodash')

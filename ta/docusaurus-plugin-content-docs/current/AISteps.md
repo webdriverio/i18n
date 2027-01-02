@@ -6,7 +6,7 @@ description: "@wdio/ai-service மூலம் browser.act() கொண்டு 
 
 `@wdio/ai-service` ஒரு சோதனை ஒரு படியை script செய்வதற்குப் பதிலாக விவரிக்க அனுமதிக்கிறது. `browser.act('Add a blue shirt to the cart')` அந்தப் படியைச் செய்யுமாறு உங்கள் மாடலைக் கேட்கிறது, அது இயக்கிய WebdriverIO கட்டளைகளைப் பதிவுசெய்கிறது, மேலும் பின்வரும் ஒவ்வொரு இயக்கத்திலும் அவற்றை ஒரு cache கோப்பிலிருந்து மீண்டும் இயக்குகிறது. பக்கம் மாறி, பதிவுசெய்யப்பட்ட ஒரு படியை மாடல் இல்லாமல் சரிசெய்ய முடியாதபோது மட்டுமே மாடல் மீண்டும் அழைக்கப்படுகிறது. markup அடிக்கடி மாறும் flow-களுக்கு அல்லது selector-கள் தெரிவதற்கு முன்பே ஒரு சோதனையை இயங்க வைக்க இதைப் பயன்படுத்துங்கள். எப்படி script செய்வது என்று ஏற்கனவே தெரிந்த அனைத்திற்கும் சாதாரண WebdriverIO கட்டளைகளைப் பயன்படுத்துங்கள்.
 
-## service-ஐ அமைக்கவும்
+## service-ஐ அமைக்கவும் {#set-up-the-service}
 
 service-ஐயும் உங்கள் மாடல் வழங்குநரின் LangChain package-ஐயும் நிறுவவும்:
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` ஒரு WebDriver BiDi session-ஐத் திறக்கிறது. இந்த service WebDriver Classic-இலும் வேலை செய்யும், ஆனால் BiDi ஒவ்வொரு படியும் என்ன செய்தது என்பதைச் சரிபார்க்கவும், பக்கத்தின் API பதில்களைப் படிக்கவும் அதை அனுமதிக்கிறது. Ollama மூலம் local மாடல்கள் உட்பட ஒவ்வொரு option மற்றும் வழங்குநருக்கும் [AI Service](/docs/ai-service) பக்கத்தைப் பார்க்கவும்.
 
-## ஒரு சோதனையை எழுதுங்கள்
+## ஒரு சோதனையை எழுதுங்கள் {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## ஒருமுறை பதிவுசெய்து, மாடல் இல்லாமல் மீண்டும் இயக்குங்கள்
+## ஒருமுறை பதிவுசெய்து, மாடல் இல்லாமல் மீண்டும் இயக்குங்கள் {#record-once-replay-without-a-model}
 
 முதல் இயக்கம் ஒவ்வொரு `act` அழைப்பின் படிகளையும் spec-க்கு அருகில் உள்ள `__act__/<spec file>.json`-இல் பதிவுசெய்கிறது:
 
@@ -88,7 +88,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 ஒவ்வொரு `act` அழைப்பையும் மீண்டும் பதிவுசெய்ய `npx wdio run wdio.conf.ts -s`-ஐ இயக்கவும்.
 
-## heal-களை மதிப்பாய்வு செய்யுங்கள்
+## heal-களை மதிப்பாய்வு செய்யுங்கள் {#review-heals}
 
 பதிவுசெய்யப்பட்ட ஒரு படி தோல்வியடையும்போது, service முதலில் அந்த element-க்காகப் பதிவுசெய்த மற்ற selector-களை முயற்சிக்கிறது, பின்னர் அதன் role மற்றும் accessible name-ஐ முயற்சிக்கிறது. அதுவும் தோல்வியடைந்தால் மட்டுமே மாடல் தோல்வியடைந்த படியிலிருந்து தொடர்கிறது. மீண்டும் இயக்கப்படும் அல்லது heal செய்யப்படும் ஒவ்வொரு படியும் பதிவுசெய்யப்பட்டபோது செய்ததையே செய்ய வேண்டும்: அதே request-களை அனுப்ப வேண்டும், அதே பக்கத்திற்குச் செல்ல வேண்டும், பக்கத்தின் அதே பகுதிகளை மாற்ற வேண்டும். ஒத்த ஆனால் தவறான button-க்கு நிகழும் heal நிராகரிக்கப்படும்.
 
@@ -103,7 +103,7 @@ Healed:
 
 evidence கோப்புறையில் படி தோல்வியடைந்தபோது பக்கத்தின் screenshot, ஒவ்வொரு healing படிக்குப் பிறகும் ஒரு screenshot, மேலும் WebDriver BiDi screencast-ஐப் பதிவுசெய்யும் browser-களில் (தற்போது Firefox) heal-இன் video ஆகியவை உள்ளன. heal-ஐ மதிப்பாய்வு செய்து, பின்னர் புதுப்பிக்கப்பட்ட cache கோப்பை commit செய்யுங்கள்.
 
-## படிகளைச் சாதாரண code-ஆக மாற்றுங்கள்
+## படிகளைச் சாதாரண code-ஆக மாற்றுங்கள் {#turn-steps-into-plain-code}
 
 ஒரு flow நிலையானதும், அதன் `act` அழைப்புகளைப் பதிவுசெய்யப்பட்ட கட்டளைகளால் மாற்றுங்கள்:
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## சிக்கல் தீர்வு
+## சிக்கல் தீர்வு {#troubleshooting}
 
 | பிழை | தீர்வு |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | element இன்னும் உள்ளது, ஆனால் வேறொன்றைச் செய்கிறது: இது markup மாற்றம் அல்ல, ஒரு regression. app-ஐச் சரிபார்க்கவும். |
 | `act("…") failed: …` தொடர்ந்து `Evidence: <folder>` | மாடலால் அறிவுறுத்தலை முடிக்க முடியவில்லை. அந்தக் கோப்புறையில் அது எடுத்த ஒவ்வொரு snapshot-உம், console மற்றும் network நிகழ்வுகளும், இயங்கிய படிகளும் உள்ளன. |
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - [AI Service](/docs/ai-service): ஒவ்வொரு option-உம், cache வடிவம், படி விளைவுகள் மற்றும் workspace
 - [Selectors](/docs/selectors#role-selector): பதிவுசெய்யப்பட்ட படிகள் பயன்படுத்தும் `role/` selector

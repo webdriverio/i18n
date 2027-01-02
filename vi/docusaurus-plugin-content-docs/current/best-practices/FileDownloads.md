@@ -8,7 +8,7 @@ Khi tự động hóa việc tải xuống tệp trong kiểm thử web, điều
 
 Tại đây, chúng tôi cung cấp các phương pháp tốt nhất cho việc tải xuống tệp và minh họa cách cấu hình thư mục tải xuống cho **Google Chrome**, **Mozilla Firefox** và **Microsoft Edge**.
 
-## Đường dẫn tải xuống
+## Đường dẫn tải xuống {#download-paths}
 
 Việc **mã hóa cứng** (hardcoding) đường dẫn tải xuống trong các kịch bản kiểm thử có thể dẫn đến các vấn đề về bảo trì và tính di động. Hãy sử dụng **đường dẫn tương đối** cho các thư mục tải xuống để đảm bảo tính di động và khả năng tương thích trên các môi trường khác nhau.
 
@@ -22,7 +22,7 @@ const downloadPath = '/path/to/downloads';
 const downloadPath = path.join(__dirname, 'downloads');
 ```
 
-## Chiến lược chờ
+## Chiến lược chờ {#wait-strategies}
 
 Việc không triển khai các chiến lược chờ phù hợp có thể dẫn đến tình trạng tranh chấp (race condition) hoặc các bài kiểm thử không đáng tin cậy, đặc biệt là đối với việc hoàn tất tải xuống. Hãy triển khai các chiến lược chờ **tường minh** để chờ quá trình tải xuống tệp hoàn tất, đảm bảo sự đồng bộ giữa các bước kiểm thử.
 
@@ -36,7 +36,7 @@ await browser.pause(5000);
 await waitUntil(async ()=> await fs.existsSync(downloadPath), 5000);
 ```
 
-## Cấu hình thư mục tải xuống
+## Cấu hình thư mục tải xuống {#configuring-download-directories}
 
 Để ghi đè hành vi tải xuống tệp cho **Google Chrome**, **Mozilla Firefox** và **Microsoft Edge**, hãy cung cấp thư mục tải xuống trong capabilities của WebDriverIO:
 
@@ -83,7 +83,7 @@ https://github.com/webdriverio/example-recipes/blob/84dda93011234d0b2a34ee0cfb3c
 
 Để xem ví dụ triển khai, hãy tham khảo [WebdriverIO Test Download Behavior Recipe](https://github.com/webdriverio/example-recipes/tree/main/testDownloadBehavior).
 
-## Cấu hình tải xuống cho trình duyệt Chromium
+## Cấu hình tải xuống cho trình duyệt Chromium {#configuring-chromium-browser-downloads}
 
 Để thay đổi đường dẫn tải xuống cho các trình duyệt __dựa trên Chromium__ (chẳng hạn như Chrome, Edge, Brave, v.v.), hãy sử dụng phương thức `getPuppeteer` của WebDriverIO để truy cập Chrome DevTools.
 
@@ -95,7 +95,7 @@ const cdpSession = await page.target().createCDPSession();
 await cdpSession.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadPath });
 ```
 
-## Xử lý tải xuống nhiều tệp
+## Xử lý tải xuống nhiều tệp {#handling-multiple-file-downloads}
 
 Khi xử lý các tình huống liên quan đến việc tải xuống nhiều tệp, điều quan trọng là phải triển khai các chiến lược để quản lý và xác thực từng lượt tải xuống một cách hiệu quả. Hãy cân nhắc các cách tiếp cận sau:
 
@@ -103,7 +103,7 @@ __Xử lý tải xuống tuần tự:__ Tải xuống từng tệp một và xá
 
 __Xử lý tải xuống song song:__ Sử dụng các kỹ thuật lập trình bất đồng bộ để bắt đầu tải xuống nhiều tệp cùng lúc, tối ưu hóa thời gian thực thi kiểm thử. Triển khai các cơ chế xác thực mạnh mẽ để xác minh tất cả các lượt tải xuống khi hoàn tất.
 
-## Các lưu ý về khả năng tương thích đa trình duyệt
+## Các lưu ý về khả năng tương thích đa trình duyệt {#cross-browser-compatibility-considerations}
 
 Mặc dù WebDriverIO cung cấp một giao diện thống nhất cho việc tự động hóa trình duyệt, điều quan trọng là phải tính đến sự khác biệt về hành vi và khả năng của các trình duyệt. Hãy cân nhắc kiểm thử chức năng tải xuống tệp của bạn trên các trình duyệt khác nhau để đảm bảo khả năng tương thích và tính nhất quán.
 

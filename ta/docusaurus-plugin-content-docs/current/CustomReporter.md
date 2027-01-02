@@ -58,7 +58,7 @@ export const config = {
 
 அனைவரும் பயன்படுத்தும்படி ரிப்போர்ட்டரை NPM-இலும் வெளியிடலாம். மற்ற ரிப்போர்ட்டர்களைப் போலவே package-க்கு `wdio-<reportername>-reporter` என்று பெயரிட்டு, `wdio` அல்லது `wdio-reporter` போன்ற keywords-உடன் tag செய்யுங்கள்.
 
-## Event Handler
+## Event Handler {#event-handler}
 
 சோதனையின் போது தூண்டப்படும் பல நிகழ்வுகளுக்கு event handler-ஐப் பதிவு செய்யலாம். பின்வரும் அனைத்து handler-களும் தற்போதைய நிலை மற்றும் முன்னேற்றம் பற்றிய பயனுள்ள தகவல்களுடன் payload-களைப் பெறும்.
 
@@ -130,7 +130,7 @@ const launcher = new Launcher('/path/to/config.file.js', {
 })
 ```
 
-## Reporters மற்றும் இணை சோதனைகள்
+## Reporters மற்றும் இணை சோதனைகள் {#reporters-and-parallel-tests}
 
 [ஒரு spec கோப்பில் இணை சோதனைகள்](./ParallelTests.md) இருக்கும் போது, ஒரு spec கோப்பின் சோதனைகள் ஒன்றோடொன்று மேற்பொருந்துகின்றன: ஒரு சோதனையின் `onTestStart` மற்றொரு சோதனையின் `onTestEnd`-க்கு முன் வரலாம், மேலும் வெவ்வேறு சோதனைகளின் commands கலந்து வரும். `WDIOReporter` இதை உங்களுக்காகக் கையாளுகிறது. இணை முறையில் framework நிகழ்வுகள் இரண்டு கூடுதல் fields-ஐக் கொண்டுள்ளன:
 
@@ -187,7 +187,7 @@ export default class CountingReporter extends WDIOReporter {
 
 :::
 
-### Units
+### Units {#units}
 
 ஒரு unit என்பது அதன் அனைத்து முயற்சிகளுடன் கூடிய ஒரு சோதனை அல்லது scenario ஆகும். இணை முறையில், ஒரு unit என்பது ஒரு browsing context, அதன் முதல் நிகழ்விலிருந்து `context:end` வரை. வரிசைமுறை ஓட்டத்தில், ஒரு unit என்பது ஒரு சோதனை, அல்லது ஒரு Cucumber scenario (step நிலையில், scenario-வின் suite). இரண்டு முறைகளிலும், ரிப்போர்ட்டரின் ஒவ்வொரு சோதனைக்குமான state-க்குப் பயன்படுத்த வேண்டிய key இந்த unit ஆகும்.
 
@@ -246,7 +246,7 @@ export default class PerTestReporter extends WDIOReporter {
 }
 ```
 
-### Tree helpers
+### Tree helpers {#tree-helpers}
 
 ரிப்போர்ட்டர் ஒவ்வொரு stats object-இன் suite-ஐயும் வைத்திருக்கிறது. உங்கள் சொந்தக் கணக்கு வைப்பு இல்லாமல் tree-ஐப் படிக்க இந்த methods-ஐப் பயன்படுத்துங்கள்:
 
@@ -254,11 +254,11 @@ export default class PerTestReporter extends WDIOReporter {
 - `this.pathOf(stats)`: Stats-க்கு மேலே உள்ள suites, வெளிப்புறமானது முதலில், root suite இல்லாமல்.
 - `this.depthOf(stats)`: இந்த suites-இன் எண்ணிக்கை.
 
-### Log மற்றும் command-இன் உரிமையாளர்
+### Log மற்றும் command-இன் உரிமையாளர் {#owner-of-a-log-and-a-command}
 
 நிகழ்வு இல்லாத log-க்கு, `getContextTest()` எப்போதும் அதன் உரிமையாளரைத் தருவதில்லை. ஒரு hook-இல், அது `undefined` அல்லது கடைசியாகத் தொடங்கிய சோதனையைத் தரலாம். அழைப்பவரின் output-ஐச் சொந்தமாகக் கொண்ட stats-ஐப் பெற `this.getContextOwner()`-ஐ அழையுங்கள்: அதன் இணை context-இன் சோதனை, இல்லையெனில் அந்த context-இன் திறந்த hook (அதன் சோதனைக்கு முன், மேலும் `suite:retry`-க்குப் பிறகு அடுத்த முயற்சி ஒரு step-ஐத் தொடங்கும் வரை), இல்லையெனில் `hookKind` உள்ள மற்றும் context இல்லாத திறந்த `beforeAll` / `afterAll` hook, இல்லையெனில் வரிசைமுறை Cucumber scenario-வில் அதன் முதல் step-க்கு முன் அந்த scenario-வின் திறந்த hook (`hookKind`-உடன்). இணை ஓட்டத்தில் context இல்லாமலும் எந்த இணை சோதனையும் இயங்காமலும் இருந்தால், உரிமையாளர் என்பது கடைசியாகத் தொடங்கிய சோதனை அல்ல, கடைசியாகத் திறந்த unit-இன் கடைசிச் சோதனை ஆகும். மற்ற எல்லா நிலைகளிலும், இது `getContextTest()` போன்றதே. `getContextTest()` மற்றும் `getContextId()`-இன் நடத்தை மாறாது.
 
-### Hooks
+### Hooks {#hooks}
 
 Frameworks ஒரு hook-இல் இந்த fields-ஐ அனுப்பலாம். `hookKind`-ஐ அனுப்பாத framework, hook-இன் தலைப்பைப் பயன்படுத்தும் ரிப்போர்ட்டரின் பழைய உரிமையாளர் விதிகளையே வைத்திருக்கிறது. நீங்கள் ஒரு framework-க்கு adapter எழுதினால், புதிய விதிகளைப் பெற `hookKind`-ஐ அனுப்புங்கள்.
 
@@ -272,7 +272,7 @@ Frameworks ஒரு hook-இல் இந்த fields-ஐ அனுப்ப�
 - `test.file`: Framework அனுப்பும் போது (Mocha, Jasmine, Cucumber மற்றும் Vitest அனுப்புகின்றன), சோதனையின் spec கோப்பின் path (Cucumber-க்கு feature கோப்பு). Grouped spec கோப்புகளில், எந்த `describe()`-க்கும் வெளியே உள்ள ஒவ்வொரு Mocha சோதனைக்கும் அதன் சொந்த spec கோப்பு உள்ளது. எந்த `describe()`-க்கும் வெளியே உள்ள Jasmine சோதனைக்கு கோப்பு இல்லை.
 - `hookStats.state`: Hook தோல்வியடைந்தால் base reporter `'failed'` என அமைக்கிறது, அல்லது framework hook-ஐத் தவிர்த்தால் (Mocha `this.skip()`, Cucumber hook result `SKIPPED`) `'skipped'` என அமைக்கிறது. வெற்றிபெற்ற hook `undefined`-ஆகவே இருக்கும். ஒரு ரிப்போர்ட்டர் தனது சொந்த stats-இல் `'passed'` என அமைக்கலாம் (`AllureReporter` அப்படிச் செய்கிறது). ஒவ்வொரு ரிப்போர்ட்டருக்கும் அதன் சொந்த `HookStats` உள்ளது.
 
-### Browser பெயர்
+### Browser பெயர் {#browser-name}
 
 `runner.capabilities` என்பவை session-இன் capabilities (multi-remote ஓட்டத்தில், instance பெயர்களிலிருந்து அவற்றின் capabilities-க்கான map). இயங்கிய browser-ஐக் காட்ட, `getBrowserNames(runner.capabilities, runner.isMultiRemote)`-ஐப் பயன்படுத்துங்கள் (`@wdio/reporter`-இன் ஒரு export). இது multi-remote instances-இன் வரிசையில், ஒவ்வொரு session-க்கும் ஒரு பெயரைத் தருகிறது: `getBrowserName(caps)`-இன் முடிவு (browser, இல்லையெனில் Appium app), இல்லையெனில் Appium device பெயர். இவற்றில் எதுவும் இல்லாத session-க்கு entry இல்லை. உங்கள் ரிப்போர்ட்டரில் browser பெயருக்கான option இருந்தால், பயனர் அதை அமைக்கும் போது அந்த option-ஐக் காட்டுங்கள், இல்லையெனில் இந்தப் பெயர்களைக் காட்டுங்கள். Capabilities-ஐ ஒரு கோப்புப் பெயரிலோ package பெயரிலோ வைக்க, `sanitizeCaps(caps)`-ஐப் பயன்படுத்துங்கள்: இது ஒரு capability string-ஐத் தருகிறது. ஒவ்வொரு session-இன் capabilities-ஐயும் அதன் multi-remote instance பெயருடன் பெற, `getSessions(runner.capabilities, runner.isMultiRemote)`-ஐப் பயன்படுத்துங்கள்: இது `{ name?, capabilities }[]`-ஐத் தருகிறது (`name` multi-remote ஓட்டத்தில் மட்டுமே அமைக்கப்படுகிறது), `alwaysMatch`-ஐ unwrap செய்கிறது, மேலும் capabilities இல்லாத multi-remote instance-ஐ அதன் பெயருடனும் வெற்று capabilities-உடனும் வைத்திருக்கிறது. ஒரு mobile session-ஐ அதன் device மற்றும் platform-உடன் காட்ட, `getSessionNames(runner.capabilities, runner.isMultiRemote)`-ஐப் பயன்படுத்துங்கள்: இது பெயருடன் ` on <device> (<platform> <version>)`-ஐச் சேர்க்கிறது, உதாரணமாக `MyApp.app on iPhone 17 (iOS 18.2)`, மேலும் desktop browser-ஐ அப்படியே விட்டுவிடுகிறது.
 
@@ -284,7 +284,7 @@ Unit API, `getBrowserNames`, `getSessionNames`, `getSessions`, `sanitizeCaps`, `
 
 :::
 
-## `isSynchronised` ஆகும் வரை காத்திருத்தல்
+## `isSynchronised` ஆகும் வரை காத்திருத்தல் {#wait-until-issynchronised}
 
 தரவை அறிக்கையிட உங்கள் ரிப்போர்ட்டர் async செயல்பாடுகளை இயக்க வேண்டியிருந்தால் (எ.கா. log கோப்புகள் அல்லது பிற assets-ஐ upload செய்தல்), நீங்கள் அனைத்தையும் கணக்கிட்டு முடிக்கும் வரை WebdriverIO runner காத்திருக்கும்படி, உங்கள் தனிப்பயன் ரிப்போர்ட்டரில் `isSynchronised` method-ஐ overwrite செய்யலாம். இதற்கான ஒரு உதாரணத்தை [`@wdio/sumologic-reporter`](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-sumologic-reporter/src/index.ts)-இல் காணலாம்:
 
@@ -327,7 +327,7 @@ export default class SumoLogicReporter extends WDIOReporter {
 
 இவ்வாறு, அனைத்து log தகவல்களும் upload செய்யப்படும் வரை runner காத்திருக்கும்.
 
-## ரிப்போர்ட்டரை NPM-இல் வெளியிடுதல்
+## ரிப்போர்ட்டரை NPM-இல் வெளியிடுதல் {#publish-reporter-on-npm}
 
 WebdriverIO சமூகம் ரிப்போர்ட்டரை எளிதாகப் பயன்படுத்தவும் கண்டறியவும், தயவுசெய்து இந்தப் பரிந்துரைகளைப் பின்பற்றுங்கள்:
 
@@ -347,7 +347,7 @@ export const config = {
 }
 ```
 
-### வெளியிடப்பட்ட Service-ஐ WDIO CLI மற்றும் Docs-இல் சேர்த்தல்
+### வெளியிடப்பட்ட Service-ஐ WDIO CLI மற்றும் Docs-இல் சேர்த்தல் {#add-published-service-to-wdio-cli-and-docs}
 
 மற்றவர்கள் சிறந்த சோதனைகளை இயக்க உதவக்கூடிய ஒவ்வொரு புதிய plugin-ஐயும் நாங்கள் மிகவும் பாராட்டுகிறோம்! அத்தகைய plugin-ஐ நீங்கள் உருவாக்கியிருந்தால், அதை எளிதாகக் கண்டறியும்படி எங்கள் CLI மற்றும் docs-இல் சேர்ப்பதைப் பரிசீலியுங்கள்.
 

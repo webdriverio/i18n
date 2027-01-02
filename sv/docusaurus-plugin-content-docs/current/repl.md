@@ -28,7 +28,7 @@ REPL kan också köras med capabilities från WebdriverIO:s konfigurationsfil. W
 
 Om konfigurationsfilen använder ett capabilities-objekt räcker det att ange sökvägen till konfigurationsfilen. Om det istället är en multi-remote capability anger du vilken capability som ska användas från listan eller multi-remote med hjälp av det positionella argumentet. Obs: för listor använder vi nollbaserat index.
 
-### Exempel
+### Exempel {#example}
 
 WebdriverIO med capability-array:
 
@@ -137,7 +137,7 @@ wdio repl ios -v 11.3 -d 'iPhone 7' -u 123432abc
 
 Du kan använda alla alternativ (se `wdio repl --help`) som är tillgängliga för din REPL-session.
 
-### Anslut till en `wdio session`
+### Anslut till en `wdio session` {#attach-to-a-wdio-session}
 
 `wdio repl --session <name>` (alias `-s`) startar ingen webbläsare. Det ansluter REPL till en session som [`wdio session`](/docs/session) redan har öppnat, och när du kopplar från fortsätter sessionen att köras. Hur du pausar en testkörning beskrivs i [Felsök ett test med en session](/docs/session/debug):
 

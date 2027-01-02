@@ -8,7 +8,7 @@ description: "قم بتثبيت خدمة Appium وحزمة Flutter finder وتك
 
 للاطلاع على إعداد Appium العام وخيارات الإمكانيات (capabilities)، راجع [توثيق خدمة Appium](https://webdriver.io/docs/appium-service/).
 
-## تثبيت التبعيات
+## تثبيت التبعيات {#installing-dependencies}
 
 لاختبار تطبيقات Flutter، قم بتثبيت خدمة Appium وحزمة Flutter finder:
 
@@ -16,11 +16,11 @@ description: "قم بتثبيت خدمة Appium وحزمة Flutter finder وتك
 npm install --save-dev @wdio/appium-service appium appium-flutter-finder
 ```
 
-### تثبيت Appium Flutter Driver
+### تثبيت Appium Flutter Driver {#installing-the-appium-flutter-driver}
 
 يمكنك تثبيت Appium Flutter Driver (`appium-flutter-driver`) بإحدى طريقتين:
 
-#### الخيار 1: كتبعية تطوير (موصى به لـ CI/CD)
+#### الخيار 1: كتبعية تطوير (موصى به لـ CI/CD) {#option-1-as-a-dev-dependency-recommended-for-cicd}
 
 تضمن إضافة برنامج التشغيل مباشرةً إلى `devDependencies` أن يكون برنامج التشغيل مثبتًا تلقائيًا لدى جميع أعضاء الفريق وفي مسارات CI/CD دون الحاجة إلى خطوات إعداد إضافية:
 
@@ -33,7 +33,7 @@ npm install --save-dev appium-flutter-driver
 > npm install --save-dev @wdio/appium-service appium appium-flutter-finder appium-flutter-driver
 > ```
 
-#### الخيار 2: عبر Appium CLI (إعداد محلي)
+#### الخيار 2: عبر Appium CLI (إعداد محلي) {#option-2-via-appium-cli-local-setup}
 
 بدلاً من ذلك، يمكنك تثبيت برنامج التشغيل محليًا في بيئة Appium الخاصة بك باستخدام Appium CLI:
 
@@ -41,7 +41,7 @@ npm install --save-dev appium-flutter-driver
 npx appium driver install flutter
 ```
 
-### نظرة عامة على الحزم
+### نظرة عامة على الحزم {#package-overview}
 
 توفر هذه الحزم ما يلي:
 - **`@wdio/appium-service` و`appium`**: تشغيل خادم Appium وإدارته أثناء تنفيذ الاختبارات.

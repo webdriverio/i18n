@@ -12,7 +12,7 @@ custom_edit_url: https://github.com/borisosipov/wdio-reportportal-reporter/edit/
 ![npm](https://img.shields.io/npm/dm/wdio-reportportal-reporter)
 > یک افزونه گزارش‌دهنده WebdriverIO برای ارسال نتایج به Report Portal([http://reportportal.io/](http://reportportal.io/)).
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه این است که `wdio-reportportal-reporter` و `wdio-reportportal-service` را به عنوان devDependency در `package.json` خود نگه دارید.
 
@@ -27,7 +27,7 @@ custom_edit_url: https://github.com/borisosipov/wdio-reportportal-reporter/edit/
 
 دستورالعمل‌های نصب `WebdriverIO` را می‌توانید [اینجا](https://webdriver.io/docs/gettingstarted.html) پیدا کنید.
 
-## پیکربندی
+## پیکربندی {#configuration}
 
 دایرکتوری خروجی را در فایل wdio.conf.js خود پیکربندی کنید:
 
@@ -89,7 +89,7 @@ exports.config = {
 const reporter = require('wdio-reportportal-reporter')
 ```
 
-### توضیحات متدها
+### توضیحات متدها {#methods-description}
 
 * `reporter.addAttribute({key, value})` – اضافه کردن یک ویژگی به تست فعلی.
   * `key` (*string*, اختیاری) - کلید ویژگی. باید یک رشته غیر خالی باشد.
@@ -190,7 +190,7 @@ exports.config = {
 }
 ```
 
-## دریافت لینک به صفحه اجرا در رابط کاربری Report Portal
+## دریافت لینک به صفحه اجرا در رابط کاربری Report Portal {#getting-link-to-report-portal-ui-launch-page}
 
 ```js
 const RpService = require("wdio-reportportal-service");
@@ -217,7 +217,7 @@ const RpService = require("wdio-reportportal-service");
 ...
 ```
 
-## گزارش تست به اجرای موجود
+## گزارش تست به اجرای موجود {#reporting-test-to-existing-launch}
 
 اگر می‌خواهید تست را به یک اجرای فعال موجود گزارش دهید، می‌توانید آن را از طریق متغیر محیطی `REPORT_PORTAL_LAUNCH_ID` به گزارش‌دهنده منتقل کنید.
 شما مسئول اتمام اجرا و همچنین شروع چنین اجرایی هستید.
@@ -227,6 +227,6 @@ export REPORT_PORTAL_LAUNCH_ID=SomeLaunchId
 npm run wdio
 ```
 
-## مجوز
+## مجوز {#license}
 
 این پروژه تحت مجوز MIT است - برای جزئیات فایل [LICENSE.md](https://github.com/BorisOsipov/wdio-reportportal-reporter/blob/master/LICENSE) را ببینید

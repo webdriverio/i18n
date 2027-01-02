@@ -6,7 +6,7 @@ title: Viết Kiểm Thử
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Hỗ Trợ Framework Testrunner
+## Hỗ Trợ Framework Testrunner {#testrunner-framework-support}
 
 `@wdio/visual-service` không phụ thuộc vào framework thử nghiệm cụ thể, điều này có nghĩa là bạn có thể sử dụng nó với tất cả các framework mà WebdriverIO hỗ trợ như:
 

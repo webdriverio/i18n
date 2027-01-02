@@ -6,13 +6,13 @@ description: "Καταγράψτε ροές χρηστών με το Chrome DevT
 
 Το Chrome DevTools διαθέτει ένα πάνελ _Recorder_ που επιτρέπει στους χρήστες να καταγράφουν και να αναπαράγουν αυτοματοποιημένα βήματα μέσα στο Chrome. Αυτά τα βήματα μπορούν να [εξαχθούν σε τεστ WebdriverIO με μια επέκταση](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en), κάνοντας τη συγγραφή τεστ πολύ εύκολη.
 
-## Τι είναι το Chrome DevTools Recorder
+## Τι είναι το Chrome DevTools Recorder {#what-is-chrome-devtools-recorder}
 
 Το [Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) είναι ένα εργαλείο που σας επιτρέπει να καταγράφετε και να αναπαράγετε ενέργειες τεστ απευθείας στον browser, καθώς και να τις εξάγετε ως JSON (ή να τις εξάγετε σε τεστ e2e), αλλά και να μετράτε την απόδοση των τεστ.
 
 Το εργαλείο είναι απλό και, επειδή είναι ενσωματωμένο στον browser, έχουμε την ευκολία να μην αλλάζουμε περιβάλλον ούτε να ασχολούμαστε με κάποιο εργαλείο τρίτου κατασκευαστή.
 
-## Πώς να καταγράψετε ένα τεστ με το Chrome DevTools Recorder
+## Πώς να καταγράψετε ένα τεστ με το Chrome DevTools Recorder {#how-to-record-a-test-with-chrome-devtools-recorder}
 
 Αν έχετε την πιο πρόσφατη έκδοση του Chrome, το Recorder θα είναι ήδη εγκατεστημένο και διαθέσιμο. Απλώς ανοίξτε οποιονδήποτε ιστότοπο, κάντε δεξί κλικ και επιλέξτε _"Inspect"_. Μέσα στο DevTools μπορείτε να ανοίξετε το Recorder πατώντας `CMD/Control` + `Shift` + `p` και πληκτρολογώντας _"Show Recorder"_.
 
@@ -31,7 +31,7 @@ description: "Καταγράψτε ροές χρηστών με το Chrome DevT
 
 Αυτό ήταν!
 
-## Εξαγωγή καταγραφής
+## Εξαγωγή καταγραφής {#export-recording}
 
 Αν εξαγάγατε τη ροή ως σενάριο τεστ WebdriverIO, θα πρέπει να γίνει λήψη ενός σεναρίου που μπορείτε να αντιγράψετε και να επικολλήσετε στη σουίτα τεστ σας. Για παράδειγμα, η παραπάνω καταγραφή μοιάζει ως εξής:
 
@@ -53,7 +53,7 @@ describe("My WebdriverIO Test", function () {
 
 Φροντίστε να επανεξετάσετε ορισμένους από τους locators και να τους αντικαταστήσετε με πιο ανθεκτικούς [τύπους selectors](/docs/selectors), αν χρειάζεται. Μπορείτε επίσης να εξαγάγετε τη ροή ως αρχείο JSON και να χρησιμοποιήσετε το πακέτο [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) για να τη μετατρέψετε σε πραγματικό σενάριο τεστ.
 
-## Επόμενα βήματα
+## Επόμενα βήματα {#next-steps}
 
 Μπορείτε να χρησιμοποιήσετε αυτή τη ροή για να δημιουργείτε εύκολα τεστ για τις εφαρμογές σας. Το Chrome DevTools Recorder διαθέτει διάφορες επιπλέον δυνατότητες, π.χ.:
 

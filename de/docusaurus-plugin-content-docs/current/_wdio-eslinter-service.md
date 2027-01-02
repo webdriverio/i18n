@@ -15,7 +15,7 @@ Es ist oft besser, schneller zu scheitern, damit wir Probleme früher und nicht 
 
 Die empfohlene Konfiguration ist, den "unresolved"-Runner zu verwenden, um nur fehlende Importe zu überprüfen. Falls gewünscht, können Sie den Service aber auch so konfigurieren, dass er den eslinter in Ihrem Projekt mit dem npm- oder yarn-Runner ausführt oder indem Sie ein Flag übergeben, das dem System mitteilt, auch Ihre .eslintrc-Konfiguration zu verwenden.
 
-## Installation
+## Installation {#installation}
 
 Installieren Sie den wdio-eslinter-service:
 
@@ -24,7 +24,7 @@ $ npm i wdio-eslinter-service --save-dev
 ```
 
 
-### Schnellstart - Nur auf fehlende oder nicht aufgelöste Importe prüfen
+### Schnellstart - Nur auf fehlende oder nicht aufgelöste Importe prüfen {#quick-start---check-for-missing-or-unresolved-imports-only}
 
 Standardmäßig überprüft diese minimale Konfiguration, der "unresolved"-Runner, nicht aufgelöste require-Importe und löst einen Fehler aus, wenn nicht aufgelöste Importe gefunden werden. Der Service stoppt dann die Ausführung. Sie können .eslintrc.js anpassen, um mit den "npm"- oder "yarn"-Runnern mehr Prüfungen durchzuführen, falls gewünscht. Weitere Details finden Sie unter [eslint](https://www.npmjs.com/package/eslint).
 
@@ -47,7 +47,7 @@ $ npx wdio
 ```
 
 
-#### Optional - falls Sie module-alias verwenden
+#### Optional - falls Sie module-alias verwenden {#optional---if-using-module-alias}
 
 Wenn Sie das Modul [module-alias](https://www.npmjs.com/package/module-alias) verwenden, das Ihnen die Konfiguration von Aliasen zum Ersetzen relativer Pfade ermöglicht, müssen Sie dies mit dem eslint-import-resolver-custom-alias-Plugin in die eslinter-Konfiguration einfügen. Hier ist ein Beispiel:
 
@@ -86,14 +86,14 @@ Führen Sie die Tests aus und überprüfen Sie, ob das System falsche Importe fi
 $ npx wdio
 ```
 
-#### Experimentell - Verwendung zusammen mit einer vorhandenen eslintrc-Konfiguration in Ihrem Projekt
+#### Experimentell - Verwendung zusammen mit einer vorhandenen eslintrc-Konfiguration in Ihrem Projekt {#experimental---use-along-with-an-existing-eslintrc-configuration-in-your-project}
 
 Um den eslinter-Service auch mit einer vorhandenen eslintrc-Konfiguration in Ihrem Projekt zu verwenden, setzen Sie `includeProjectEslintrc` in der wdio.conf.js-Konfiguration im Services-Array auf true.
 
 Ich habe Probleme mit widersprüchlichen Plugins erlebt. Wenn Ihr Projekt-eslint-Setup auch nach nicht aufgelösten Importen sucht, funktioniert dies möglicherweise nicht und erfordert Anpassungen an Ihrer .eslintrc.js. Dies wird derzeit nicht empfohlen.
 
 
-### Erweiterte Alternativen - Verwendung der npm- und yarn-Runner
+### Erweiterte Alternativen - Verwendung der npm- und yarn-Runner {#advanced-alternatives---using-the-npm-and-yarn-runners}
 
 Die npm- und yarn-Runner helfen Ihnen, zusätzliche Kontrolle über die Ausführung eines vorhandenen eslinter-Setups in Ihrem Projekt zu erhalten. Mit dieser Konfiguration können Sie zusätzliche Befehle definieren, die im Abschnitt run-scripts Ihrer package.json ausgeführt werden sollen:
 
@@ -169,7 +169,7 @@ Wenn Sie bereits ein Linter-Skript haben, das Sie wiederverwenden möchten (anst
     ]
 ```
 
-## Verwendung in WebdriverIO
+## Verwendung in WebdriverIO {#using-in-webdriverio}
 
 Starten Sie den Test-Runner von WebdriverIO wie gewohnt. eslint überprüft den Code. Wenn Fehler gefunden werden, wird die Ausführung sofort beendet.
 

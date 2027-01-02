@@ -4,7 +4,7 @@ title: オートコンプリート
 description: "IntelliJ、WebStorm、Visual Studio CodeでWebdriverIOコマンドのオートコンプリートとインラインAPIドキュメントを利用できます。"
 ---
 
-## IntelliJ
+## IntelliJ {#intellij}
 
 IDEAとWebStormでは、オートコンプリートは追加の設定なしですぐに機能します。
 
@@ -20,7 +20,7 @@ IntelliJ Platformでは、標準のショートカット<kbd>⇧ + ⌥ + SPACE</
 
 ![Autocompletion](/img/autocompletion/2.png)
 
-## Visual Studio Code (VSCode)
+## Visual Studio Code (VSCode) {#visual-studio-code-vscode}
 
 Visual Studio Codeには通常、型サポートが自動的に統合されているため、特に操作は必要ありません。
 

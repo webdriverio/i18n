@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 一部のプロジェクトはフロントエンドアセットのみで、静的サーバー以上のものでは実行されません。このサービスはテスト中に静的ファイルサーバーを実行するのに役立ちます。
 
-## インストール
+## インストール {#installation}
 
 最も簡単な方法は、以下のようにして`package.json`に`@wdio/static-server-service`を`devDependency`として追加することです：
 
@@ -19,7 +19,7 @@ npm install @wdio/static-server-service --save-dev
 
 `WebdriverIO`のインストール方法については[こちら](https://webdriver.io/docs/gettingstarted)をご覧ください。
 
-## 設定
+## 設定 {#configuration}
 
 静的サーバーサービスを使用するには、サービス配列に`static-server`を追加します：
 
@@ -32,9 +32,9 @@ export const config = {
 };
 ```
 
-## オプション
+## オプション {#options}
 
-### `folders` (必須)
+### `folders` (必須) {#folders-required}
 
 フォルダパスとマウントポイントの配列。
 
@@ -59,7 +59,7 @@ export const config = {
  };
 ```
 
-### `port`
+### `port` {#port}
 
 サーバーをバインドするポート。
 
@@ -67,7 +67,7 @@ export const config = {
 
 デフォルト: `4567`
 
-### `middleware`
+### `middleware` {#middleware}
 
 ミドルウェアオブジェクトの配列。設定でこれらをロードしてインスタンス化し、静的サーバーが使用するために渡します。
 

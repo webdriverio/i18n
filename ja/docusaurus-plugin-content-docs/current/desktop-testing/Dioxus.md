@@ -14,7 +14,7 @@ Dioxus アプリケーションのテストに WebdriverIO を使用する利点
 - 🔗 ディープリンク + プロトコルハンドラーのテスト
 - 🪵 Rust + フロントエンドのログを WebdriverIO テストレポーターへ転送
 
-## はじめに
+## はじめに {#getting-started}
 
 新しい WebdriverIO プロジェクトを開始するには、次を実行します：
 
@@ -26,7 +26,7 @@ npm create wdio@latest ./
 
 ウィザードは npm パッケージを自動的にインストールし、`Cargo.toml` に貼り付けるために必要な Cargo の追加内容を標準出力に表示します。
 
-## 手動セットアップ
+## 手動セットアップ {#manual-setup}
 
 既存の WebdriverIO プロジェクトがある場合は、サービスをインストールします：
 

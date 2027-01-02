@@ -45,7 +45,7 @@ module.exports = {
 
 تا این مرحله، فرض بر این است که تست‌های خود را نوشته‌اید و نتایج در پوشه ```./testresults/``` تولید می‌شوند و Bamboo شما نیز راه‌اندازی شده و در حال اجراست.
 
-## تست‌های خود را در Bamboo یکپارچه کنید
+## تست‌های خود را در Bamboo یکپارچه کنید {#integrate-your-tests-in-bamboo}
 
 1. پروژه Bamboo خود را باز کنید
     > یک plan جدید ایجاد کنید، مخزن خود را متصل کنید (مطمئن شوید که همیشه به جدیدترین نسخه مخزن شما اشاره می‌کند) و stageهای خود را ایجاد کنید
@@ -72,15 +72,15 @@ module.exports = {
 
 پس از انجام این *کار پیچیده* بالا، لطفاً plan را فعال کرده و اجرا کنید. خروجی نهایی شما به این شکل خواهد بود:
 
-## تست موفق
+## تست موفق {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## تست ناموفق
+## تست ناموفق {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## ناموفق و اصلاح‌شده
+## ناموفق و اصلاح‌شده {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

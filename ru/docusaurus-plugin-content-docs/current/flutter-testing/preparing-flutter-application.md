@@ -14,7 +14,7 @@ description: "Включите расширение flutter_driver во Flutter-
 Для новых приложений Flutter рекомендует использовать для тестирования пакет `integration_test`. Однако Appium Flutter Driver интегрируется с устаревшим расширением `flutter_driver`, поэтому в этом руководстве используется `enableFlutterDriverExtension()`.
 :::
 
-### Настройка `pubspec.yaml`
+### Настройка `pubspec.yaml` {#configuring-pubspecyaml}
 
 Добавьте `flutter_driver` в раздел `dev_dependencies` файла `pubspec.yaml` вашего Flutter-проекта:
 
@@ -32,7 +32,7 @@ dev_dependencies:
 flutter pub get
 ```
 
-### Включение расширения в `main.dart`
+### Включение расширения в `main.dart` {#enabling-the-extension-in-maindart}
 
 Чтобы запустить сервер инструментирования, отвечающий на команды WebdriverIO, вызовите `enableFlutterDriverExtension()` перед `runApp`:
 
@@ -76,6 +76,6 @@ void main() {
 ```
 :::
 
-### Официальная справочная документация
+### Официальная справочная документация {#official-reference-documentation}
 
 Чтобы узнать больше о механизмах предоставления доступа к компонентам и о `enableFlutterDriverExtension()`, обратитесь к официальному [справочнику Flutter API](https://api.flutter.dev/flutter/flutter_driver_extension/enableFlutterDriverExtension.html) и [руководству по интеграционному тестированию](https://docs.flutter.dev/testing/integration-tests) Flutter.

@@ -14,7 +14,7 @@ Kiểm tra toàn bộ ngữ cảnh của mọi phiên trình duyệt mà bài ki
 
 Điều này cực kỳ hữu ích để chẩn đoán các lỗi phụ thuộc vào môi trường, xác minh rằng các capabilities đúng đã được áp dụng, và hiểu được cách các bài kiểm thử nhiều phiên đã hoạt động.
 
-## Demo
+## Demo {#demo}
 
-### 📋 Siêu dữ liệu
+### 📋 Siêu dữ liệu {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

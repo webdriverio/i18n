@@ -10,7 +10,7 @@ description: "خروجی و تصاویر تولید شده توسط متدهای
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 این گزینه را می‌توان هم در [گزینه‌های سرویس](./service-options#enablelayouttesting) و هم در سطح [متد](./method-options) تنظیم کرد.
 
@@ -35,7 +35,7 @@ export const config = {
 
 خروجی تصویر برای [گزینه‌های سرویس](./service-options#enablelayouttesting) با خروجی [متد](./method-options) یکسان است، به موارد زیر مراجعه کنید.
 
-### خروجی تصویر
+### خروجی تصویر {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### خروجی کنسول
+### خروجی کنسول {#console-output}
 
 متدهای `save(Screen/Element/FullPageScreen)` پس از اجرا، اطلاعات زیر را ارائه می‌دهند:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### خروجی تصویر
+### خروجی تصویر {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### خروجی کنسول
+### خروجی کنسول {#console-output-1}
 
 به طور پیش‌فرض، متدهای `check(Screen/Element/FullPageScreen)` فقط یک درصد عدم تطابق مانند `1.23` ارائه می‌دهند، اما هنگامی که افزونه دارای گزینه `returnAllCompareData: true` باشد، اطلاعات زیر پس از اجرای متد ارائه می‌شود:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### خروجی تصویر
+### خروجی تصویر {#image-output-2}
 
 :::info
 تصاویر زیر فقط تفاوت‌های حاصل از اجرای دستورات check را نشان می‌دهند. فقط تفاوت در یک مرورگر نشان داده شده است، اما خروجی برای Android و iOS یکسان است.
@@ -299,7 +299,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## پوشاندن نواحی (Block-Outs)
+## پوشاندن نواحی (Block-Outs) {#block-outs}
 
 در اینجا نمونه‌ای از خروجی پوشاندن نواحی در Android NativeWebScreenshot و iOS را خواهید یافت که در آن نوار وضعیت + نوار آدرس و نوار ابزار پوشانده شده‌اند.
 

@@ -18,7 +18,7 @@ Für WebdriverIO v6 verwende Version 1.x.x.
 
 Mit diesem Plugin für [webdriver.io](https://webdriver.io/) können Sie ganz einfach Leistungsanalysen zu jedem Ablauf in Ihren Tests hinzufügen, sei es eine reine UI, API oder eine Kombination aus beidem. Dieses Plugin bietet eine einfache und effiziente Möglichkeit, die Antwortzeiten verschiedener Verfahren zu messen und potenzielle Engpässe in Ihrer Anwendung zu identifizieren. Mit diesen Informationen können Sie fundierte Entscheidungen über Optimierungen und Verbesserungen treffen, um die Gesamtleistung Ihrer Anwendung zu verbessern.
 
-## Installation
+## Installation {#installation}
 
 Der einfachste Weg, dieses Modul als Entwicklungsabhängigkeit zu installieren, ist die Verwendung des folgenden Befehls:
 
@@ -26,7 +26,7 @@ Der einfachste Weg, dieses Modul als Entwicklungsabhängigkeit zu installieren, 
 npm install wdio-performancetotal-service --save-dev
 ```
 
-## Verwendung
+## Verwendung {#usage}
 
 Fügen Sie wdio-performancetotal-service zu Ihrer `wdio.conf.js` hinzu:
 
@@ -58,9 +58,9 @@ exports.config = {
 };
 ```
 
-### Optionen
+### Optionen {#options}
 
-#### __disableAppendToExistingFile__
+#### __disableAppendToExistingFile__ {#disableappendtoexistingfile}
 
 Wenn auf `true` gesetzt, beginnen neue Testläufe frisch und überschreiben alle vorhandenen Leistungsdaten.
 Wenn auf `false` gesetzt (Standard), werden Leistungsdaten zu den vorhandenen Daten hinzugefügt.
@@ -69,7 +69,7 @@ Wenn auf `false` gesetzt (Standard), werden Leistungsdaten zu den vorhandenen Da
 >
 > Diese Aktion löscht alle Ihre Leistungsdaten dauerhaft. Stellen Sie sicher, dass Sie ein Backup haben, bevor Sie fortfahren.
 
-#### __performanceResultsFileName__
+#### __performanceResultsFileName__ {#performanceresultsfilename}
 
 Sie können den Standard-Ergebnisdateinamen (`performance-results`) überschreiben.
 Eine neu erstellte Ergebnisdatei überschreibt normalerweise die alte Datei. Wenn Sie alte Dateien behalten möchten, wird empfohlen, einen Zeitstempel zum Dateinamen hinzuzufügen. Zum Beispiel:
@@ -80,15 +80,15 @@ performanceResultsFileName: `performance-results_${new Date().getTime()}`
 ...
 ```
 
-#### __dropResultsFromFailedTest__
+#### __dropResultsFromFailedTest__ {#dropresultsfromfailedtest}
 
 Standardwert ist `false`. Wenn der Wert auf `true` gesetzt ist, wird die Leistungsanalyse aus fehlgeschlagenen Tests ausgeschlossen.
 
-#### __recentDays__
+#### __recentDays__ {#recentdays}
 
 Standardwert ist `0` (keine Begrenzung). Um die Anzahl der Tage für die Leistungsanalyse festzulegen, geben Sie die Anzahl der Tage an. Auch Teiletage werden unterstützt (z.B. `recentDays: 0.5`)
 
-#### __performanceResultsDirectory__
+#### __performanceResultsDirectory__ {#performanceresultsdirectory}
 
 Sie können den Standardpfad für das Ergebnisverzeichnis im Projektstammverzeichnis überschreiben.
 Zum Beispiel:
@@ -99,12 +99,12 @@ performanceResultsDirectory: "results-dir/performance-total-results"
 ...
 ```
 
-#### __analyzeByBrowser__
+#### __analyzeByBrowser__ {#analyzebybrowser}
 
 Standardwert ist `false`. Wenn `true`, werden die Leistungsdaten auch nach Browsertyp analysiert.
 
 
-### Verwendung im Test
+### Verwendung im Test {#usage-in-test}
 
 Importieren Sie einfach __performancetotal__ dort, wo Sie es benötigen, sei es in Ihrer Testdatei oder einer anderen Klasse. Dieses Objekt bietet Methoden zum Messen von Leistungsdaten in Ihren Tests, einschließlich sampleStart und sampleEnd für das Starten und Beenden von Leistungsmessungen.
 Hier ist ein Beispiel, wie Sie das performancetotal-Objekt verwenden könnten, um die Startleistung von zwei Websites zu messen:
@@ -146,18 +146,18 @@ const sampleTime = performancetotal.getSampleTime(sampleName);
 
 ```
 
-## Abrufen der Ergebnisse
+## Abrufen der Ergebnisse {#getting-the-results}
 
 Wenn alle Tests abgeschlossen sind, wird ein neues Ergebnisverzeichnis im Stammordner Ihres Projekts erstellt (der Standardverzeichnisname ist performance-results). In diesem Verzeichnis werden zwei Dateien erstellt: performance-results.json und performance-results.csv. Diese Dateien enthalten analysierte Daten für jede Stichprobe, einschließlich der durchschnittlichen Zeit, des Standardfehlers des Mittelwerts (SEM), der Anzahl der Stichproben, des Minimalwerts, des Maximalwerts, der frühesten Zeit und der spätesten Zeit. Sie können diese Daten verwenden, um Leistungsrückgänge oder -verbesserungen im Laufe der Zeit zu identifizieren.
 
-### Analyse von Leistungsdaten in großen Mengen
+### Analyse von Leistungsdaten in großen Mengen {#analyzing-performance-data-in-bulk}
 
 Um bestehende Leistungsdaten in großen Mengen zu analysieren, ohne neue Tests zu generieren, wird die Verwendung des [__performancetotal-cli__ Tools](https://www.npmjs.com/package/performancetotal-cli) empfohlen.
 
-## Typescript-Unterstützung
+## Typescript-Unterstützung {#typescript-support}
 
 Typescript wird für dieses Plugin unterstützt.
 
-## Support
+## Support {#support}
 
 Für Support und Vorschläge können Sie mich gerne unter [tzur.paldi@outlook.com](https://github.com/tzurp/performance-total/blob/master/mailto:tzur.paldi@outlook.com) kontaktieren.

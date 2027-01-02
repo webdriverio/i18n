@@ -14,7 +14,7 @@ Untersuchen Sie den vollständigen Kontext jeder Browser-Sitzung, die Ihr Test �
 
 Dies ist von unschätzbarem Wert, um umgebungsspezifische Fehler zu diagnostizieren, zu überprüfen, ob die richtigen Capabilities angewendet wurden, und zu verstehen, wie sich Tests mit mehreren Sitzungen verhalten haben.
 
-## Demo
+## Demo {#demo}
 
-### 📋 Metadaten
+### 📋 Metadaten {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

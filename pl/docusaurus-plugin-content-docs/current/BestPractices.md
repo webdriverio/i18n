@@ -8,7 +8,7 @@ description: "Pisz szybkie i odporne testy z WebdriverIO, używając stabilnych 
 
 Ten przewodnik ma na celu przedstawienie naszych najlepszych praktyk, które pomogą Ci pisać wydajne i odporne testy.
 
-## Używaj odpornych selektorów
+## Używaj odpornych selektorów {#use-resilient-selectors}
 
 Używając selektorów odpornych na zmiany w DOM, będziesz mieć mniej lub nawet wcale testów kończących się niepowodzeniem, gdy na przykład klasa zostanie usunięta z elementu.
 
@@ -30,7 +30,7 @@ await $('#submit-button')
 
 __Uwaga:__ Aby poznać wszystkie możliwe selektory obsługiwane przez WebdriverIO, sprawdź naszą stronę [Selektory](./Selectors.md).
 
-## Ograniczaj liczbę zapytań o elementy
+## Ograniczaj liczbę zapytań o elementy {#limit-the-amount-of-element-queries}
 
 Za każdym razem, gdy używasz polecenia [`$`](https://webdriver.io/docs/api/browser/$) lub [`$$`](https://webdriver.io/docs/api/browser/$$) (dotyczy to również ich łączenia w łańcuchy), WebdriverIO próbuje zlokalizować element w DOM. Te zapytania są kosztowne, więc powinieneś starać się je jak najbardziej ograniczać.
 
@@ -56,7 +56,7 @@ W przykładzie używamy [Deep Selectors](https://webdriver.io/docs/selectors#dee
 await $('custom-datepicker').$('#calendar').$('aria/Select')
 ```
 
-### Preferuj lokalizowanie pojedynczego elementu zamiast wybierania go z listy
+### Preferuj lokalizowanie pojedynczego elementu zamiast wybierania go z listy {#prefer-locating-a-single-element-instead-of-taking-one-from-a-list}
 
 Nie zawsze jest to możliwe, ale używając pseudoklas CSS, takich jak [:nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child), możesz dopasowywać elementy na podstawie ich indeksów na liście dzieci ich rodziców.
 
@@ -74,7 +74,7 @@ Wysyła zapytanie o pojedynczy wiersz tabeli.
 await $('table tr:nth-child(15)')
 ```
 
-## Używaj wbudowanych asercji
+## Używaj wbudowanych asercji {#use-the-built-in-assertions}
 
 Nie używaj ręcznych asercji, które nie czekają automatycznie na dopasowanie wyników, ponieważ prowadzi to do niestabilnych testów.
 
@@ -91,7 +91,7 @@ Osiąga to poprzez automatyczne ponawianie asercji, dopóki nie zakończy się o
 await expect(button).toBeDisplayed()
 ```
 
-## Leniwe ładowanie i łączenie obietnic w łańcuchy
+## Leniwe ładowanie i łączenie obietnic w łańcuchy {#lazy-loading-and-promise-chaining}
 
 WebdriverIO ma kilka sztuczek w zanadrzu, jeśli chodzi o pisanie czystego kodu, ponieważ potrafi leniwie ładować element, co pozwala łączyć obietnice w łańcuchy i ogranicza liczbę `await`. Pozwala to również przekazywać element jako ChainablePromiseElement zamiast Element i ułatwia korzystanie z obiektów stron (page objects).
 
@@ -115,7 +115,7 @@ await button.click()
 await $('div').$('button').click()
 ```
 
-## Nie nadużywaj poleceń i asercji
+## Nie nadużywaj poleceń i asercji {#dont-overuse-commands-and-assertions}
 
 Używając expect.toBeDisplayed, niejawnie czekasz również na istnienie elementu. Nie ma potrzeby używania poleceń waitForXXX, gdy masz już asercję, która robi to samo.
 
@@ -156,15 +156,15 @@ await button.click()
 await expect(button).toHaveText('Submit')
 ```
 
-## Testy dynamiczne
+## Testy dynamiczne {#dynamic-tests}
 
 Używaj zmiennych środowiskowych do przechowywania dynamicznych danych testowych, np. tajnych danych uwierzytelniających, w swoim środowisku, zamiast zapisywać je na sztywno w teście. Więcej informacji na ten temat znajdziesz na stronie [Parametryzacja testów](parameterize-tests).
 
-## Lintuj swój kod
+## Lintuj swój kod {#lint-your-code}
 
 Używając eslint do lintowania kodu, możesz potencjalnie wcześnie wychwycić błędy. Skorzystaj z naszych [reguł lintowania](https://www.npmjs.com/package/eslint-plugin-wdio), aby upewnić się, że niektóre z najlepszych praktyk są zawsze stosowane.
 
-## Nie używaj pauz
+## Nie używaj pauz {#dont-pause}
 
 Używanie polecenia pause może być kuszące, ale to zły pomysł, ponieważ nie jest odporne i na dłuższą metę spowoduje jedynie niestabilne testy.
 
@@ -180,7 +180,7 @@ await submitFormButton.waitForEnabled()
 await submitFormButton.click()
 ```
 
-## Pętle asynchroniczne
+## Pętle asynchroniczne {#async-loops}
 
 Gdy masz kod asynchroniczny, który chcesz powtarzać, ważne jest, aby wiedzieć, że nie wszystkie pętle to umożliwiają.
 Na przykład funkcja forEach tablicy nie obsługuje asynchronicznych wywołań zwrotnych, o czym można przeczytać na [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach).
@@ -209,7 +209,7 @@ for (const character of characters) {
 }
 ```
 
-## Zachowaj prostotę
+## Zachowaj prostotę {#keep-it-simple}
 
 Czasami widzimy, jak nasi użytkownicy mapują dane, takie jak teksty lub wartości. Często nie jest to potrzebne i bywa sygnałem złego kodu (code smell). Sprawdź poniższe przykłady, aby zobaczyć, dlaczego tak jest.
 
@@ -285,7 +285,7 @@ class BetterExample {
 }
 ```
 
-## Równoległe wykonywanie kodu
+## Równoległe wykonywanie kodu {#executing-code-in-parallel}
 
 Jeśli nie zależy Ci na kolejności wykonywania części kodu, możesz wykorzystać [`Promise.all`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all), aby przyspieszyć wykonanie.
 

@@ -45,7 +45,7 @@ module.exports = {
 
 Σε αυτό το σημείο, υποθέτουμε ότι έχετε γράψει τα τεστ σας, τα αποτελέσματα δημιουργούνται στον φάκελο ```./testresults/``` και το Bamboo σας είναι σε λειτουργία.
 
-## Ενσωματώστε τα τεστ σας στο Bamboo
+## Ενσωματώστε τα τεστ σας στο Bamboo {#integrate-your-tests-in-bamboo}
 
 1. Ανοίξτε το έργο σας στο Bamboo
     > Δημιουργήστε ένα νέο plan, συνδέστε το repository σας (βεβαιωθείτε ότι δείχνει πάντα στην πιο πρόσφατη έκδοση του repository σας) και δημιουργήστε τα stages σας
@@ -72,15 +72,15 @@ module.exports = {
 
 Μόλις ολοκληρωθεί η παραπάνω *επιστήμη πυραύλων*, ενεργοποιήστε το plan και εκτελέστε το. Το τελικό αποτέλεσμα θα είναι κάπως έτσι:
 
-## Επιτυχημένο Τεστ
+## Επιτυχημένο Τεστ {#successful-test}
 
 ![Successful Test](/img/bamboo/successfulltest.png "Successful Test")
 
-## Αποτυχημένο Τεστ
+## Αποτυχημένο Τεστ {#failed-test}
 
 ![Failed Test](/img/bamboo/failedtest.png "Failed Test")
 
-## Αποτυχημένο και Διορθωμένο
+## Αποτυχημένο και Διορθωμένο {#failed-and-fixed}
 
 ![Failed and Fixed](/img/bamboo/failedandfixed.png "Failed and Fixed")
 

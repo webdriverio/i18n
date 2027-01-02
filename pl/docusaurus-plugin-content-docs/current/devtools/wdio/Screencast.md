@@ -8,11 +8,11 @@ Nagrywa sesje przeglądarki jako filmy `.webm`. Filmy są wyświetlane w interfe
 
 Dostępne we wszystkich trzech adapterach - **WebdriverIO**, **[Selenium WebDriver](/docs/devtools/selenium)** i **[Nightwatch.js](/docs/devtools/nightwatch#screencast)**. Tryb przechwytywania różni się w zależności od frameworka (CDP push tam, gdzie to możliwe, w przeciwnym razie odpytywanie - zobacz [Obsługa przeglądarek](#browser-support) poniżej).
 
-## Demo
+## Demo {#demo}
 
 ![Screencast Demo](/img/devtools/screencast.gif)
 
-## Konfiguracja wstępna
+## Konfiguracja wstępna {#setup}
 
 Kodowanie nagrania wymaga pliku binarnego **ffmpeg** dostępnego w `PATH`. Wrapper `fluent-ffmpeg` instaluje się razem z adapterem, więc nie trzeba dodawać niczego więcej:
 
@@ -24,7 +24,7 @@ sudo apt install ffmpeg    # Ubuntu/Debian
 
 Bez ffmpeg rejestrator nadal działa, ale krok kodowania zapisuje w logach ostrzeżenie i nie tworzy żadnego pliku.
 
-## Konfiguracja
+## Konfiguracja {#configuration}
 
 ```ts
 services: [
@@ -43,7 +43,7 @@ services: [
 ]
 ```
 
-## Opcje
+## Opcje {#options}
 
 | Opcja | Typ | Domyślnie | Opis |
 |---|---|---|---|
@@ -55,7 +55,7 @@ services: [
 | `pollIntervalMs` | `number` | `200` | Odstęp między zrzutami ekranu w milisekundach dla przeglądarek innych niż Chrome (tryb odpytywania). Niższa wartość = płynniejszy film, ale więcej wywołań WebDriver podczas wykonywania testów |
 | `maxBufferFrames` | `number` | `2000` | Limit klatek przechowywanych w pamięci. Po jego przekroczeniu bufor jest przerzedzany w miejscu, z zachowaniem pierwszej i ostatniej klatki |
 
-## Obsługa przeglądarek
+## Obsługa przeglądarek {#browser-support}
 
 Nagrywanie działa we wszystkich głównych przeglądarkach dzięki automatycznemu wyborowi trybu:
 
@@ -66,14 +66,14 @@ Nagrywanie działa we wszystkich głównych przeglądarkach dzięki automatyczne
 
 Przełączanie trybów nie wymaga zmiany konfiguracji - usługa automatycznie wykrywa możliwości przeglądarki i zapisuje w logach, który tryb jest aktywny.
 
-## Działanie
+## Działanie {#behaviour}
 
 - Nagrywanie rozpoczyna się po otwarciu sesji przeglądarki i kończy po jej zamknięciu.
 - Początkowe puste klatki (przechwycone przed pierwszą nawigacją do URL) są automatycznie przycinane, dzięki czemu filmy zaczynają się od pierwszej istotnej akcji na stronie.
 - Jeśli w trakcie działania zostanie wywołane `browser.reloadSession()`, usługa finalizuje bieżące nagranie i rozpoczyna nowe dla nowej sesji. Każda sesja tworzy własny plik `.webm`.
 - Gdy istnieje wiele nagrań, interfejs DevTools wyświetla listę rozwijaną **Recording N**, która pozwala przełączać się między nimi.
 
-### Gdzie trafiają pliki wyjściowe
+### Gdzie trafiają pliki wyjściowe {#where-output-files-land}
 
 Każdy adapter zapisuje pliki w folderze `test-results/`; katalog bazowy, w którym się on znajduje, jest różny, ponieważ adaptery korzystają z jednego wspólnego mechanizmu rozwiązywania ścieżek, ale przekazują mu różne dane wejściowe:
 
@@ -85,7 +85,7 @@ Każdy adapter zapisuje pliki w folderze `test-results/`; katalog bazowy, w któ
 
 Katalogi w `node_modules/` są pomijane w przypadku Selenium/Nightwatch, aby dowiązane symbolicznie workspace'y nie zapisywały filmów w folderze zależności, a katalog bez uprawnień do zapisu jest pomijany na rzecz kolejnego kandydata.
 
-## Pliki wyjściowe
+## Pliki wyjściowe {#output-files}
 
 Tryb na żywo przesyła przechwycone dane do panelu przez WebSocket i **nie zapisuje na dysku żadnego pliku trace** — aby uzyskać przenośny artefakt, użyj [trybu trace](/docs/devtools/wdio/trace-mode) (`trace.zip`). Jedynym plikiem zapisywanym w trybie na żywo jest film z nagrania ekranu i tylko wtedy, gdy `screencast.enabled: true`. Nazwy plików zależą od adaptera (nazwa frameworka pojawia się w prefiksie):
 

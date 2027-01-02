@@ -14,9 +14,9 @@ Aby uprościć ten proces, WebdriverIO wprowadza **niestandardowe i rozszerzone 
     title="WebdriverIO Tutorials - Enhanced Mobile Commands"
 />
 
-## Dlaczego niestandardowe polecenia mobilne?
+## Dlaczego niestandardowe polecenia mobilne? {#why-custom-mobile-commands}
 
-### 1. **Upraszczanie złożonych API**
+### 1. **Upraszczanie złożonych API** {#1-simplifying-complex-apis}
 Niektóre polecenia Appium, takie jak gesty czy interakcje z elementami, wymagają rozwlekłej i skomplikowanej składni. Na przykład wykonanie akcji długiego naciśnięcia za pomocą natywnego API Appium wymaga ręcznego zbudowania łańcucha `action`:
 
 ```ts
@@ -39,7 +39,7 @@ await $('~Contacts').longPress();
 
 To drastycznie redukuje ilość powtarzalnego kodu, dzięki czemu skrypty są czystsze i łatwiejsze do zrozumienia.
 
-### 2. **Abstrakcja międzyplatformowa**
+### 2. **Abstrakcja międzyplatformowa** {#2-cross-platform-abstraction}
 Aplikacje mobilne często wymagają obsługi specyficznej dla platformy. Na przykład przewijanie w aplikacjach natywnych znacząco różni się między [Androidem](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/#mobile-scrollgesture) a [iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/#mobile-scroll). WebdriverIO niweluje tę lukę, udostępniając ujednolicone polecenia, takie jak `scrollIntoView()`, które działają bezproblemowo na różnych platformach, niezależnie od implementacji bazowej.
 
 ```ts
@@ -48,15 +48,15 @@ await $('~element').scrollIntoView();
 
 Ta abstrakcja zapewnia przenośność testów i eliminuje potrzebę ciągłego rozgałęziania lub stosowania logiki warunkowej w celu uwzględnienia różnic między systemami operacyjnymi.
 
-### 3. **Zwiększona produktywność**
+### 3. **Zwiększona produktywność** {#3-increased-productivity}
 Zmniejszając potrzebę rozumienia i implementowania niskopoziomowych poleceń Appium, polecenia mobilne WebdriverIO pozwalają skupić się na testowaniu funkcjonalności aplikacji zamiast zmagać się z niuansami specyficznymi dla platform. Jest to szczególnie korzystne dla zespołów z ograniczonym doświadczeniem w automatyzacji mobilnej lub dla tych, które chcą przyspieszyć swój cykl rozwoju.
 
-### 4. **Spójność i łatwość utrzymania**
+### 4. **Spójność i łatwość utrzymania** {#4-consistency-and-maintainability}
 Niestandardowe polecenia wprowadzają jednolitość do skryptów testowych. Zamiast różnych implementacji podobnych akcji, zespół może polegać na ustandaryzowanych poleceniach wielokrotnego użytku. Nie tylko ułatwia to utrzymanie kodu, ale także obniża próg wejścia dla nowych członków zespołu.
 
-## Dlaczego rozszerzać niektóre polecenia mobilne?
+## Dlaczego rozszerzać niektóre polecenia mobilne? {#why-enhance-certain-mobile-commands}
 
-### 1. Zwiększenie elastyczności
+### 1. Zwiększenie elastyczności {#1-adding-flexibility}
 Niektóre polecenia mobilne zostały rozszerzone, aby zapewnić dodatkowe opcje i parametry, które nie są dostępne w domyślnych API Appium. Na przykład WebdriverIO dodaje logikę ponawiania, limity czasu oraz możliwość filtrowania widoków webview według określonych kryteriów, co daje większą kontrolę nad złożonymi scenariuszami.
 
 ```ts
@@ -70,7 +70,7 @@ await driver.getContexts({
 
 Te opcje pomagają dostosować skrypty automatyzacji do dynamicznego zachowania aplikacji bez dodatkowego powtarzalnego kodu.
 
-### 2. Poprawa użyteczności
+### 2. Poprawa użyteczności {#2-improving-usability}
 Rozszerzone polecenia ukrywają złożoność i powtarzalne wzorce występujące w natywnych API. Pozwalają wykonać więcej akcji przy mniejszej liczbie linii kodu, skracając czas nauki dla nowych użytkowników oraz sprawiając, że skrypty są łatwiejsze do czytania i utrzymania.
 
 ```ts
@@ -82,7 +82,7 @@ await driver.switchContext({
 
 W porównaniu z domyślnymi metodami Appium, rozszerzone polecenia eliminują potrzebę wykonywania dodatkowych kroków, takich jak ręczne pobieranie dostępnych kontekstów i ich filtrowanie.
 
-### 3. Standaryzacja zachowania
+### 3. Standaryzacja zachowania {#3-standardizing-behavior}
 WebdriverIO zapewnia, że rozszerzone polecenia zachowują się spójnie na różnych platformach, takich jak Android i iOS. Ta abstrakcja międzyplatformowa minimalizuje potrzebę stosowania logiki warunkowej zależnej od systemu operacyjnego, co prowadzi do łatwiejszych w utrzymaniu skryptów testowych.
 
 ```ts
@@ -92,7 +92,7 @@ await $('~element').scrollIntoView();
 
 Ta standaryzacja upraszcza bazy kodu, szczególnie w przypadku zespołów automatyzujących testy na wielu platformach.
 
-### 4. Zwiększenie niezawodności
+### 4. Zwiększenie niezawodności {#4-increasing-reliability}
 Dzięki wbudowanym mechanizmom ponawiania, inteligentnym wartościom domyślnym i szczegółowym komunikatom o błędach, rozszerzone polecenia zmniejszają prawdopodobieństwo niestabilnych testów. Te usprawnienia sprawiają, że testy są odporne na problemy takie jak opóźnienia w inicjalizacji webview lub przejściowe stany aplikacji.
 
 ```ts
@@ -106,7 +106,7 @@ await driver.switchContext({
 
 Dzięki temu wykonywanie testów jest bardziej przewidywalne i mniej podatne na awarie spowodowane czynnikami środowiskowymi.
 
-### 5. Rozszerzenie możliwości debugowania
+### 5. Rozszerzenie możliwości debugowania {#5-enhancing-debugging-capabilities}
 Rozszerzone polecenia często zwracają bogatsze metadane, ułatwiając debugowanie złożonych scenariuszy, zwłaszcza w aplikacjach hybrydowych. Na przykład polecenia takie jak getContext i getContexts mogą zwracać szczegółowe informacje o widokach webview, w tym tytuł, url i status widoczności.
 
 ```ts
@@ -120,34 +120,34 @@ Te metadane pomagają szybciej identyfikować i rozwiązywać problemy, poprawia
 
 Rozszerzając polecenia mobilne, WebdriverIO nie tylko ułatwia automatyzację, ale także realizuje swoją misję dostarczania programistom narzędzi, które są potężne, niezawodne i intuicyjne w użyciu.
 
-## Aplikacje hybrydowe
+## Aplikacje hybrydowe {#hybrid-apps}
 
 Aplikacje hybrydowe łączą treści internetowe z natywną funkcjonalnością i wymagają specjalnej obsługi podczas automatyzacji. Aplikacje te wykorzystują widoki webview do renderowania treści internetowych w aplikacji natywnej. WebdriverIO udostępnia rozszerzone metody do efektywnej pracy z aplikacjami hybrydowymi.
 
-### Czym są widoki webview
+### Czym są widoki webview {#understanding-webviews}
 Webview to komponent podobny do przeglądarki, osadzony w aplikacji natywnej:
 
 - **Android:** Widoki webview bazują na Chrome/System Webview i mogą zawierać wiele stron (podobnie jak karty przeglądarki). Te widoki webview wymagają ChromeDrivera do automatyzacji interakcji. Appium może automatycznie określić wymaganą wersję ChromeDrivera na podstawie wersji System WebView lub Chrome zainstalowanej na urządzeniu i pobrać ją automatycznie, jeśli nie jest jeszcze dostępna. Takie podejście zapewnia bezproblemową kompatybilność i minimalizuje ręczną konfigurację. Zapoznaj się z [dokumentacją Appium UIAutomator2](https://appium.github.io/appium-uiautomator2-driver/latest/guides/hybrid/#automatic-discovery), aby dowiedzieć się, jak Appium automatycznie pobiera właściwą wersję ChromeDrivera.
 - **iOS:** Widoki webview są obsługiwane przez Safari (WebKit) i identyfikowane za pomocą ogólnych identyfikatorów, takich jak `WEBVIEW_{id}`.
 
-### Wyzwania związane z aplikacjami hybrydowymi
+### Wyzwania związane z aplikacjami hybrydowymi {#challenges-with-hybrid-apps}
 1. Identyfikacja właściwego widoku webview spośród wielu opcji.
 2. Pobieranie dodatkowych metadanych, takich jak tytuł, URL lub nazwa pakietu, w celu uzyskania lepszego kontekstu.
 3. Obsługa różnic specyficznych dla platform Android i iOS.
 4. Niezawodne przełączanie na właściwy kontekst w aplikacji hybrydowej.
 
-### Kluczowe polecenia dla aplikacji hybrydowych
+### Kluczowe polecenia dla aplikacji hybrydowych {#key-commands-for-hybrid-apps}
 
-#### 1. `getContext`
+#### 1. `getContext` {#1-getcontext}
 Pobiera bieżący kontekst sesji. Domyślnie zachowuje się jak metoda getContext z Appium, ale może dostarczać szczegółowe informacje o kontekście, gdy włączona jest opcja `returnDetailedContext`. Więcej informacji znajdziesz w [`getContext`](/docs/api/mobile/getContext)
 
-#### 2. `getContexts`
+#### 2. `getContexts` {#2-getcontexts}
 Zwraca szczegółową listę dostępnych kontekstów, stanowiąc ulepszenie metody contexts z Appium. Ułatwia to identyfikację właściwego widoku webview do interakcji bez wywoływania dodatkowych poleceń w celu ustalenia tytułu, url lub aktywnego `bundleId|packageName`. Więcej informacji znajdziesz w [`getContexts`](/docs/api/mobile/getContexts)
 
-#### 3. `switchContext`
+#### 3. `switchContext` {#3-switchcontext}
 Przełącza na określony widok webview na podstawie nazwy, tytułu lub url. Zapewnia dodatkową elastyczność, na przykład możliwość użycia wyrażeń regularnych do dopasowania. Więcej informacji znajdziesz w [`switchContext`](/docs/api/mobile/switchContext)
 
-### Kluczowe funkcje dla aplikacji hybrydowych
+### Kluczowe funkcje dla aplikacji hybrydowych {#key-features-for-hybrid-apps}
 1. Szczegółowe metadane: Pobieranie kompleksowych szczegółów do debugowania i niezawodnego przełączania kontekstów.
 2. Spójność międzyplatformowa: Ujednolicone zachowanie dla Androida i iOS, z bezproblemową obsługą osobliwości specyficznych dla platform.
 3. Niestandardowa logika ponawiania (Android): Dostosowywanie interwałów ponawiania i limitów czasu wykrywania webview.

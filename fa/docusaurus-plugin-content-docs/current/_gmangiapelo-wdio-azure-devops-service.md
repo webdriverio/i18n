@@ -21,7 +21,7 @@ custom_edit_url: https://github.com/gianlucamangiapelo/wdio-azure-devops-service
 * پشتیبانی از چندین مجموعه
 
 
-## نصب
+## نصب {#installation}
 
 این ماژول را با دستور زیر به صورت محلی نصب کنید تا به عنوان یک وابستگی (توسعه) استفاده شود:
 
@@ -32,13 +32,13 @@ npm install --save-dev @gmangiapelo/wdio-azure-devops-service
 
 دستورالعمل‌های نصب `WebdriverIO` را می‌توانید [اینجا](https://webdriver.io/docs/gettingstarted) پیدا کنید.
 
-## استفاده
+## استفاده {#usage}
 
 > _wdio-azure-devops-service_ از **NodeJS 8 یا بالاتر** پشتیبانی می‌کند
 
 > _wdio-azure-devops-service_ از **commonjs** و **esm** پشتیبانی می‌کند
 
-### پیکربندی
+### پیکربندی {#configuration}
 
 از آنجا که `@gmangiapelo/wdio-azure-devops-service` یک سرویس است، می‌توانید آن را در فایل `wdio.conf.js` خود به صورت زیر تنظیم کنید
 
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### تنظیم موارد آزمون
+### تنظیم موارد آزمون {#test-case-setup}
 
 آزمون‌های WDIO شما باید شامل شناسه مورد آزمون Azure شما باشند. اطمینان حاصل کنید که شناسه‌های موارد آزمون شما با عناوین آزمون متمایز هستند:
 
@@ -95,16 +95,16 @@ Scenario Can authenticate a valid user,
 Scenario Can authenticate a valid user
 ```
 
-### مثال گزارش Azure DevOps
+### مثال گزارش Azure DevOps {#azure-devops-report-example}
 
 این مثالی از نتایج منتشر شده در AZ Test Plans، در طول اجرای آزمون است
 ![مثال برنامه‌های آزمایش AzureDevops](https://github.com/gianlucamangiapelo/wdio-azure-devops-service/blob/main/./img/AZ-DevOps-example.png)
 
 <br />
 
-## گزینه‌های سرویس
+## گزینه‌های سرویس {#service-options}
 
-### pat
+### pat {#pat}
 
 توکن دسترسی شخصی ایجاد شده در Azure DevOps با مجوز API تنظیم شده.
 
@@ -114,7 +114,7 @@ Scenario Can authenticate a valid user
 
 الزامی: `true`
 
-### organizationUrl
+### organizationUrl {#organizationurl}
 
 آدرس پایه نمونه Azure DevOps شما.
 
@@ -124,7 +124,7 @@ Scenario Can authenticate a valid user
 
 الزامی: `true`
 
-### projectId
+### projectId {#projectid}
 
 شناسه پروژه در Azure DevOps.
 
@@ -136,7 +136,7 @@ Scenario Can authenticate a valid user
 
 الزامی: `true`
 
-### planId
+### planId {#planid}
 
 شناسه برنامه آزمون که می‌توانید در بخش برنامه آزمون Azure DevOps بازیابی کنید.
 
@@ -146,7 +146,7 @@ Scenario Can authenticate a valid user
 
 الزامی: `true`
 
-### suiteId
+### suiteId {#suiteid}
 
 شناسه مجموعه که می‌توانید در بخش برنامه آزمون Azure DevOps بازیابی کنید، در صورت مجموعه‌های تو در تو، suiteId ریشه را دریافت کنید، سرویس تمام زیرمجموعه‌های فرزند را تکرار می‌کند.
 
@@ -156,7 +156,7 @@ Scenario Can authenticate a valid user
 
 الزامی: `true`
 
-### runName
+### runName {#runname}
 
 نام توصیفی برای اجرای آزمون.
 
@@ -166,7 +166,7 @@ Scenario Can authenticate a valid user
 
 الزامی: `true`
 
-### caseIdRegex
+### caseIdRegex {#caseidregex}
 
 عبارت منظم سفارشی برای تطبیق testCaseId از برچسب یا عنوان مورد آزمون.
 
@@ -176,5 +176,5 @@ Scenario Can authenticate a valid user
 
 الزامی: `false`
 
-## نویسنده
+## نویسنده {#author}
 جیانلوکا مانجیاپلو - [github](https://github.com/gianlucamangiapelo)

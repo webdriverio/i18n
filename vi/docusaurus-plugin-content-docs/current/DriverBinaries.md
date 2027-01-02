@@ -5,11 +5,11 @@ title: Trình Điều Khiển Trình Duyệt
 
 Để chạy tự động hóa dựa trên giao thức WebDriver, bạn cần cài đặt các trình điều khiển trình duyệt có khả năng dịch và thực thi các lệnh tự động hóa trong trình duyệt.
 
-## Cài đặt tự động
+## Cài đặt tự động {#automated-setup}
 
 Với WebdriverIO `v8.14` trở lên, bạn không cần phải tải xuống và cài đặt thủ công bất kỳ trình điều khiển trình duyệt nào nữa vì WebdriverIO sẽ xử lý việc này. Tất cả những gì bạn phải làm là chỉ định trình duyệt bạn muốn kiểm thử và WebdriverIO sẽ làm phần còn lại.
 
-### Tùy chỉnh mức độ tự động hóa
+### Tùy chỉnh mức độ tự động hóa {#customizing-the-level-of-automation}
 
 WebdriverIO có ba cấp độ tự động hóa:
 
@@ -75,7 +75,7 @@ Theo mặc định, WebdriverIO sẽ tự động khởi động và dừng trì
 - Bất kỳ giá trị nào khác với mặc định cho [protocol](configuration#protocol), [hostname](configuration#hostname), [path](configuration#path).
 - Bất kỳ giá trị nào cho cả [user](configuration#user) và [key](configuration#key).
 
-## Cài đặt thủ công
+## Cài đặt thủ công {#manual-setup}
 
 Phần sau đây mô tả cách bạn vẫn có thể thiết lập từng trình điều khiển riêng lẻ. Bạn có thể tìm thấy danh sách các trình điều khiển trong README của [`awesome-selenium`](https://github.com/christian-bromann/awesome-selenium#driver).
 
@@ -85,7 +85,7 @@ Nếu bạn đang muốn thiết lập nền tảng di động và các nền t�
 
 :::
 
-### Chromedriver
+### Chromedriver {#chromedriver}
 
 Để tự động hóa Chrome, bạn có thể tải xuống Chromedriver trực tiếp trên [trang web dự án](http://chromedriver.chromium.org/downloads) hoặc thông qua gói NPM:
 
@@ -99,7 +99,7 @@ Sau đó, bạn có thể khởi động nó qua:
 chromedriver --port=4444 --verbose
 ```
 
-### Geckodriver
+### Geckodriver {#geckodriver}
 
 Để tự động hóa Firefox, hãy tải xuống phiên bản mới nhất của `geckodriver` cho môi trường của bạn và giải nén nó trong thư mục dự án của bạn:
 
@@ -181,7 +181,7 @@ cd $unzipped_file
 /path/to/binary/geckodriver --port 4444
 ```
 
-### Edgedriver
+### Edgedriver {#edgedriver}
 
 Bạn có thể tải xuống trình điều khiển cho Microsoft Edge trên [trang web dự án](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) hoặc dưới dạng gói NPM thông qua:
 
@@ -190,7 +190,7 @@ npm install -g edgedriver
 edgedriver --version # prints: Microsoft Edge WebDriver 115.0.1901.203 (a5a2b1779bcfe71f081bc9104cca968d420a89ac)
 ```
 
-### Safaridriver
+### Safaridriver {#safaridriver}
 
 Safaridriver được cài đặt sẵn trên MacOS của bạn và có thể được khởi động trực tiếp qua:
 

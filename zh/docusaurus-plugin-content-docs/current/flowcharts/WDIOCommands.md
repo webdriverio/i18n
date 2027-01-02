@@ -5,7 +5,7 @@ description: "通过流程图了解 @wdio/cli 的 run、repl、install 和 confi
 ---
 此流程图概述了 @wdio/cli 的 run、repl、config 和 install 命令。
 
-## 解析 CLI 参数
+## 解析 CLI 参数 {#parse-cli-args}
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     LAUNCHRUNNER[Launch test runner]
 ```
 
-## `run` 命令
+## `run` 命令 {#the-run-command}
 
 ```mermaid
 graph TD
@@ -53,7 +53,7 @@ graph TD
     EXIT(Shutdown runner, end test process.)
 ```
 
-## `repl`、`install` 和 `config` 命令
+## `repl`、`install` 和 `config` 命令 {#the-repl-install-and-config-commands}
 
 ```mermaid
 graph TD

@@ -6,7 +6,7 @@ description: "Εγκαταστήστε και διαμορφώστε την υπ
 
 Μια υπηρεσία WebdriverIO για την αποσφαλμάτωση δοκιμών WebdriverIO: ένας ζωντανός πίνακας ελέγχου (dashboard) και αρχεία trace με δυνατότητα αναπαραγωγής, με το στιγμιότυπο οθόνης κάθε βήματος, καθώς και το DOM, τα αιτήματα δικτύου και την κονσόλα στους browsers, ή το δέντρο στοιχείων σε native εφαρμογές Appium. Επίσης καταγράφει ένα screencast κάθε συνεδρίας και επανεκτελεί μεμονωμένη δοκιμή από τον πίνακα ελέγχου.
 
-## Εγκατάσταση
+## Εγκατάσταση {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 Απαιτεί Node.js 22.23.4+, 24.22.1+ ή 26.15.1+, καθώς και WebdriverIO v9.
 
-## Χρήση
+## Χρήση {#usage}
 
-### Test Runner
+### Test Runner {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### Standalone
+### Standalone {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 Απαιτεί συνεδρία browser με WebDriver BiDi (Chrome 114+, Firefox 130+), το οποίο το WebdriverIO ενεργοποιεί αυτόματα. Οι συνεδρίες Appium παραλείπουν την καταγραφή σελίδας που το χρειάζεται· ορίστε `'wdio:enforceWebDriverClassic': true` σε ένα μπλοκ capability του Appium (δείτε [Mobile Testing](/docs/devtools/mobile)).
 
-## Επιλογές υπηρεσίας
+## Επιλογές υπηρεσίας {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Τιμές που αντικαθίστανται με `••••` σε οτιδήποτε λαμβάνουν ο πίνακας ελέγχου και το trace, επιπλέον των πληκτρολογημένων κωδικών που αποκρύπτει το `maskInputs`: γραμμές εντολών, κονσόλα, δίκτυο, DOM, πηγαίος κώδικας. Το `{ env: 'NAME' }` διαβάζει την τιμή από τη μεταβλητή αυτή κατά την εκκίνηση· τιμή με λιγότερους από 4 χαρακτήρες αγνοείται με προειδοποίηση ([δείτε Secret redaction](/docs/devtools/dashboard#secret-redaction)) |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Trace και telemetry modes· αγνοείται με προειδοποίηση σε live mode. Αποστέλλει τα manifests αυτής της εκτέλεσης στο OpenTelemetry στο τέλος της εκτέλεσης, μέσω του προαιρετικού peer `@wdio/opentelemetry`. Το `pushTimeoutMs` είναι ο χρόνος που η εκτέλεση περιμένει για την αποστολή (προεπιλογή `30000`). Δείτε [OpenTelemetry](/docs/devtools/opentelemetry). |
 
-## Δέντρο δοκιμών
+## Δέντρο δοκιμών {#test-tree}
 
 Η πλευρική στήλη εμφανίζει τις suites και τις δοκιμές κάθε spec (τα σενάρια και τα βήματα κάθε Cucumber feature) καθώς εκτελούνται, με τον ίδιο τρόπο στο WebdriverIO 9 και 10.
 
 - **Επαναλήψεις (Retries).** Μια δοκιμή που επαναλαμβάνεται είναι μία γραμμή. Η επόμενη προσπάθειά της αντικαθιστά την αποτυχημένη στην ίδια θέση, και η γραμμή δείχνει το αποτέλεσμα της τελικής προσπάθειας μαζί με τον αριθμό επαναλήψεων· για ένα σενάριο Cucumber που επαναλαμβάνεται με `cucumberOpts.retry`, ο αριθμός εμφανίζεται στο σενάριο. Η αποτυχημένη προσπάθεια εξακολουθεί να καταγράφεται, ώστε οι τιμές `tracePolicy` που λαμβάνουν υπόψη τις επαναλήψεις να τη βλέπουν.
 - **Αποτυχημένα Cucumber hooks.** Ένα hook δεν προκαλεί αποτυχία σε κανένα βήμα, οπότε ένα αποτυχημένο `BeforeAll` ή `AfterAll` εμφανίζεται ως αποτυχημένη γραμμή του feature του (ένα `AfterAll` κάτω από τα σενάρια), και ένα αποτυχημένο `Before` ή `After` ως αποτυχημένη γραμμή του σεναρίου του, φέροντας το σφάλμα του hook. Κάθε αποτυχημένο hook είναι ξεχωριστή γραμμή, με τίτλο τη θέση του ανάμεσα στα hooks του ίδιου είδους στο ίδιο feature ή σενάριο, είτε αυτά πέρασαν είτε απέτυχαν: το δεύτερο hook `After` είναι `After #2` ακόμη κι αν το πρώτο πέρασε. Όταν ένα σενάριο επαναλαμβάνεται, τα αποτυχημένα hooks της προηγούμενης προσπάθειας φεύγουν από το δέντρο μαζί με την υπόλοιπη προσπάθεια. Τα hooks των Mocha και Jasmine αφήνονται στην αναφορά του ίδιου του framework.
 
-## Στιγμιότυπο χρόνου εκτέλεσης
+## Στιγμιότυπο χρόνου εκτέλεσης {#runtime-snapshot}
 
 Η υπηρεσία προσθέτει μια εντολή `browser.getSnapshot()` που επιστρέφει ένα αναγνώσιμο από AI δέντρο προσβασιμότητας της τρέχουσας σελίδας (`text`) καθώς και έναν χάρτη `elements` από σύντομες αναφορές (`e1`, `e2`, …) σε selectors:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 Διαβάζει απευθείας τη ζωντανή σελίδα, χωρίς την επιβάρυνση του trace mode. Οι locators του χρησιμοποιούν πάντα φορητά CSS / XPath, οπότε ένας locator κειμένου μπορεί να διαφέρει από αυτόν της διαλέκτου WebdriverIO που εμφανίζει η καρτέλα A11y του trace player.
 
-## Ξεκινώντας
+## Ξεκινώντας {#getting-started}
 
 1. Εκτελέστε τις δοκιμές WebdriverIO σας
 2. Το DevTools UI ανοίγει αυτόματα σε ένα εξωτερικό παράθυρο browser
@@ -96,7 +96,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 6. Κάντε κλικ στο κουμπί διακοπής οποιαδήποτε στιγμή για να τερματίσετε τις δοκιμές που εκτελούνται
 7. Εξερευνήστε ενέργειες, μεταδεδομένα, αρχεία καταγραφής κονσόλας και πηγαίο κώδικα στις καρτέλες του workbench
 
-## Χαρακτηριστικά
+## Χαρακτηριστικά {#features}
 
 Εξερευνήστε αναλυτικά τα χαρακτηριστικά του WebDriverIO DevTools:
 
@@ -110,19 +110,19 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 - **[Session Screencast](/docs/devtools/wdio/screencast)** - Αυτόματη βιντεοσκόπηση των συνεδριών browser
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** - Headless διαδρομή καταγραφής που παράγει ένα φορητό artifact `trace.zip` (χωρίς παράθυρο UI)· υποστηρίζει τις μορφές εξόδου `zip` και `ndjson-directory`, λεπτομέρεια ανά συνεδρία/spec/δοκιμή, πολιτικές διατήρησης που λαμβάνουν υπόψη τις επαναλήψεις και προαιρετικό πυκνό `filmstrip`, όλα προβάσιμα στον επίσημο player `show-trace`. Το `DEVTOOLS_CAPTURE_TIMING=1` αναφέρει πού καταναλώνεται ο χρόνος καταγραφής· δείτε [Measuring capture cost](/docs/devtools/wdio/trace-mode#measuring-capture-cost)
 
-## Trace Player
+## Trace Player {#trace-player}
 
 Ένα trace που καταγράφηκε με `mode: 'trace'` ανοίγει στον επίσημο player `show-trace` (`npx show-trace path/to/trace.zip`) — χρονοταξίδι στο DOM, η καρτέλα A11y και η επικάλυψη στοιχείων pick-locator, η καρτέλα Transcript με Copy-for-LLM, οι καρτέλες Errors / Console / Network / Source, και ένα χρονολόγιο με δυνατότητα κύλισης (πυκνό filmstrip, ένθεση Cucumber Scenario → Step).
 
 Δείτε τη σελίδα **[Trace Player](/docs/devtools/trace-player)** για πλήρη περιήγηση και άλλους συμβατούς viewers.
 
-## Αναφορές Allure
+## Αναφορές Allure {#allure-reporting}
 
 Με το `@wdio/allure-reporter` στη διαμόρφωση, τα artifacts του trace mode (το trace zip, καθώς και το στιγμιότυπο οθόνης και το βίντεο ανά δοκιμή με `traceGranularity: 'test'`) επισυνάπτονται αυτόματα στην αναφορά Allure, και το `emitArtifactsManifest` ενεργοποιείται αυτόματα.
 
 Δείτε το **[Allure Integration](/docs/devtools/allure)** για τις λεπτομέρειες των συνημμένων και τις επιλογές απόκρυψης βημάτων του reporter.
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 Ορίστε το `otel` για να αποστέλλεται κάθε προσπάθεια δοκιμής σε ένα backend OpenTelemetry ως span όταν ολοκληρώνεται η εκτέλεση. Απαιτεί την εγκατάσταση του `@wdio/opentelemetry` (ένα προαιρετικό peer) και λειτουργεί σε trace και telemetry modes.
 

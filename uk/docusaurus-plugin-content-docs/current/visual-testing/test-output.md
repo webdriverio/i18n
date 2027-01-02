@@ -9,7 +9,7 @@ title: Тест виведення
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Це можна встановити як в [Опціях Сервісу](./service-options#enablelayouttesting), так і на [рівні Методу](./method-options).
 
@@ -34,7 +34,7 @@ export const config = {
 
 Виведення зображення для [Опцій Сервісу](./service-options#enablelayouttesting) дорівнює [Методу](./method-options), див. нижче.
 
-### Виведення зображення
+### Виведення зображення {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -93,9 +93,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Вивід в консоль
+### Вивід в консоль {#console-output}
 
 Методи `save(Screen/Element/FullPageScreen)` надають наступну інформацію після виконання методу:
 
@@ -114,7 +114,7 @@ console.log(saveResults)
  */
 ```
 
-### Виведення зображення
+### Виведення зображення {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -212,9 +212,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Вивід в консоль
+### Вивід в консоль {#console-output-1}
 
 За замовчуванням методи `check(Screen/Element/FullPageScreen)` надають лише відсоток невідповідності, наприклад `1.23`, але коли плагін має опцію `returnAllCompareData: true`, після виконання методу надається наступна інформація:
 
@@ -241,7 +241,7 @@ console.log(checkResult)
  */
 ```
 
-### Виведення зображення
+### Виведення зображення {#image-output-2}
 
 :::info
 Зображення нижче показують лише відмінності в результаті виконання команд перевірки. Показано лише різницю в браузері, але виведення для Android та iOS однакове.
@@ -298,7 +298,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## Блокування
+## Блокування {#block-outs}
 
 Тут ви знайдете приклад виведення для блокувань в Android NativeWebScreenshot та iOS, де статус+адреса та панель інструментів заблоковані.
 

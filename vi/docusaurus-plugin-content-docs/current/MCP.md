@@ -4,11 +4,11 @@ title: MCP (Model Context Protocol)
 description: "Cho phép các trợ lý AI tự động hóa trình duyệt và ứng dụng di động thông qua máy chủ WebdriverIO MCP, bao gồm cài đặt, cách sử dụng với Claude và các công cụ có sẵn."
 ---
 
-## Nó có thể làm gì?
+## Nó có thể làm gì? {#what-can-it-do}
 
 WebdriverIO MCP là một **máy chủ Model Context Protocol (MCP)** cho phép các trợ lý AI tự động hóa và tương tác với trình duyệt web và ứng dụng di động.
 
-### Tại sao chọn WebdriverIO MCP?
+### Tại sao chọn WebdriverIO MCP? {#why-webdriverio-mcp}
 
 -   **Ưu tiên di động**: Không giống các máy chủ MCP chỉ dành cho trình duyệt, WebdriverIO MCP hỗ trợ tự động hóa ứng dụng native iOS và Android thông qua Appium
 -   **Selector đa nền tảng**: Cơ chế phát hiện phần tử thông minh tự động tạo ra nhiều chiến lược định vị (accessibility ID, XPath, UiAutomator, iOS predicates)
@@ -44,7 +44,7 @@ Tự động hóa di động yêu cầu một máy chủ Appium đang chạy v�
 
 :::
 
-## Cài đặt
+## Cài đặt {#installation}
 
 Cách dễ nhất để sử dụng `@wdio/mcp` là thông qua npx mà không cần cài đặt cục bộ:
 
@@ -58,7 +58,7 @@ Hoặc cài đặt toàn cục:
 npm install -g @wdio/mcp
 ```
 
-## Sử dụng với Claude
+## Sử dụng với Claude {#usage-with-claude}
 
 Để sử dụng WebdriverIO MCP với Claude, hãy chỉnh sửa tệp cấu hình:
 
@@ -75,7 +75,7 @@ npm install -g @wdio/mcp
 
 Sau khi thêm cấu hình, hãy khởi động lại harness của bạn. Các công cụ WebdriverIO MCP sẽ sẵn sàng cho các tác vụ tự động hóa trình duyệt và di động.
 
-### Sử dụng với Claude Code
+### Sử dụng với Claude Code {#usage-with-claude-code}
 
 Claude Code tự động phát hiện các máy chủ MCP. Bạn có thể cấu hình nó trong `.claude/settings.json` hoặc `.mcp.json` của dự án.
 
@@ -85,9 +85,9 @@ claude mcp add --transport stdio wdio-mcp -- npx -y @wdio/mcp
 ```
 Xác minh bằng cách chạy lệnh `/mcp` bên trong claude code.
 
-## Ví dụ bắt đầu nhanh
+## Ví dụ bắt đầu nhanh {#quick-start-examples}
 
-### Tự động hóa trình duyệt
+### Tự động hóa trình duyệt {#browser-automation}
 
 Yêu cầu Claude tự động hóa các tác vụ trình duyệt:
 
@@ -98,7 +98,7 @@ Yêu cầu Claude tự động hóa các tác vụ trình duyệt:
 "Find all visible links on the page"
 ```
 
-### Tự động hóa ứng dụng di động
+### Tự động hóa ứng dụng di động {#mobile-app-automation}
 
 Yêu cầu Claude tự động hóa ứng dụng di động:
 
@@ -109,9 +109,9 @@ Yêu cầu Claude tự động hóa ứng dụng di động:
 "Take a screenshot of the current screen"
 ```
 
-## Khả năng
+## Khả năng {#capabilities}
 
-### Tự động hóa trình duyệt
+### Tự động hóa trình duyệt {#browser-automation-1}
 
 | Tính năng | Mô tả |
 |---------|-------------|
@@ -125,7 +125,7 @@ Yêu cầu Claude tự động hóa ứng dụng di động:
 | **Giả lập thiết bị** | Giả lập viewport di động/máy tính bảng trong trình duyệt (yêu cầu BiDi) |
 | **Thực thi script** | Thực thi JavaScript tùy chỉnh trong ngữ cảnh trình duyệt |
 
-### Tự động hóa Electron
+### Tự động hóa Electron {#electron-automation}
 
 | Tính năng | Mô tả |
 |---------|-------------|
@@ -135,7 +135,7 @@ Yêu cầu Claude tự động hóa ứng dụng di động:
 | **Deeplink** | Kích hoạt deeplink thông qua ứng dụng đang chạy |
 | **Mocking** | Mock các hàm API Electron (yêu cầu `enable_tools` cho nhóm `mocks`) |
 
-### Tự động hóa ứng dụng di động (iOS/Android)
+### Tự động hóa ứng dụng di động (iOS/Android) {#mobile-app-automation-iosandroid}
 
 | Tính năng | Mô tả |
 |---------|-------------|
@@ -148,7 +148,7 @@ Yêu cầu Claude tự động hóa ứng dụng di động:
 | **Quyền** | Tự động xử lý quyền và cảnh báo |
 | **Thực thi script** | Thực thi các lệnh Appium mobile (pressKey, deepLink, shell, v.v.) |
 
-### Nhà cung cấp đám mây
+### Nhà cung cấp đám mây {#cloud-providers}
 
 | Tính năng | Mô tả |
 |---------|-------------|
@@ -158,16 +158,16 @@ Yêu cầu Claude tự động hóa ứng dụng di động:
 | **Local Tunnel** | Tự động quản lý các tệp nhị phân tunnel riêng của từng nhà cung cấp để truy cập localhost |
 | **Báo cáo** | Gắn nhãn phiên với các nhãn project/build/session (hoạt động giống hệt nhau trên tất cả nhà cung cấp) |
 
-## Điều kiện tiên quyết
+## Điều kiện tiên quyết {#prerequisites}
 
-### Tự động hóa trình duyệt
+### Tự động hóa trình duyệt {#browser-automation-2}
 
 -   **Chrome, Firefox, Edge hoặc Safari** phải được cài đặt
 -   WebdriverIO xử lý việc quản lý driver tự động
 
-### Tự động hóa di động
+### Tự động hóa di động {#mobile-automation}
 
-#### iOS
+#### iOS {#ios}
 
 1. **Cài đặt Xcode** từ Mac App Store
 2. **Cài đặt Xcode Command Line Tools**:
@@ -189,7 +189,7 @@ Yêu cầu Claude tự động hóa ứng dụng di động:
 6. **Đối với Simulator**: Mở Xcode → Window → Devices and Simulators để tạo/quản lý simulator
 7. **Đối với thiết bị thật**: Bạn sẽ cần UDID của thiết bị (mã định danh duy nhất gồm 40 ký tự)
 
-#### Android
+#### Android {#android}
 
 1. **Cài đặt Android Studio** và thiết lập Android SDK
 2. **Đặt biến môi trường**:
@@ -213,9 +213,9 @@ Yêu cầu Claude tự động hóa ứng dụng di động:
 6. **Tạo emulator** thông qua Android Studio → Virtual Device Manager
 7. **Khởi động emulator** trước khi chạy test
 
-## Kiến trúc
+## Kiến trúc {#architecture}
 
-### Cách hoạt động
+### Cách hoạt động {#how-it-works}
 
 WebdriverIO MCP đóng vai trò cầu nối giữa các trợ lý AI và tự động hóa trình duyệt/di động:
 
@@ -235,22 +235,22 @@ WebdriverIO MCP đóng vai trò cầu nối giữa các trợ lý AI và tự đ
             └───────────────┘             └───────────────┘             └───────────────┘
 ```
 
-### Quản lý phiên
+### Quản lý phiên {#session-management}
 
 -   **Đa phiên có tên**: đặt `name` cho một phiên trong `start_session` hoặc `attach_session`, và nó sẽ chạy song song với các phiên khác khi được khởi động với `onExisting: "keep"`. Nếu không có `keep`, phiên mới sẽ thay thế phiên đang hoạt động
 -   **Chỉ định mục tiêu**: mọi công cụ ngoại trừ các công cụ không cần phiên (`start_session`, `attach_session`, `launch_chrome`, `list_apps`, `upload_app`, `query_docs`, `enable_tools`) đều nhận tham số `session` với tên hoặc ID của phiên. Nếu không có tham số này, công cụ sẽ sử dụng phiên mặc định. Kết quả được thêm tiền tố `[session: name (id8)]` khi một mục tiêu được truyền vào hoặc khi có nhiều hơn một phiên đang hoạt động
 -   **Trạng thái phiên** được duy trì toàn cục qua các lần gọi công cụ
 -   **Tự động tách**: Các phiên có trạng thái được bảo toàn (`noReset: true`) sẽ tự động tách khi đóng
 
-### Phát hiện phần tử
+### Phát hiện phần tử {#element-detection}
 
-#### Trình duyệt (Web)
+#### Trình duyệt (Web) {#browser-web}
 
 -   Sử dụng một script trình duyệt được tối ưu hóa để tìm tất cả các phần tử hiển thị và có thể tương tác
 -   Trả về các phần tử kèm CSS selector, ID, class và thông tin ARIA
 -   Hỗ trợ lọc theo viewport và phân trang
 
-#### Di động (Ứng dụng Native)
+#### Di động (Ứng dụng Native) {#mobile-native-apps}
 
 -   Sử dụng phân tích cú pháp XML page source hiệu quả (2 lệnh gọi HTTP so với hơn 600 đối với truy vấn truyền thống)
 -   Phân loại phần tử theo nền tảng cho Android và iOS
@@ -261,11 +261,11 @@ WebdriverIO MCP đóng vai trò cầu nối giữa các trợ lý AI và tự đ
     -   XPath (đầy đủ và rút gọn)
     -   UiAutomator (Android) / Predicates (iOS)
 
-## Cú pháp Selector
+## Cú pháp Selector {#selector-syntax}
 
 Máy chủ MCP hỗ trợ nhiều chiến lược selector. Xem [Selectors](./mcp/selectors) để biết tài liệu chi tiết.
 
-### Web (CSS/XPath)
+### Web (CSS/XPath) {#web-cssxpath}
 
 ```
 # CSS Selectors
@@ -282,7 +282,7 @@ button=Exact Button Text
 a*=Partial Link Text
 ```
 
-### Di động (Đa nền tảng)
+### Di động (Đa nền tảng) {#mobile-cross-platform}
 
 ```
 # Accessibility ID (recommended - works on iOS & Android)
@@ -302,11 +302,11 @@ android=new UiSelector().text("Login")
 //XCUIElementTypeButton[@label="Login"]
 ```
 
-## Các công cụ có sẵn
+## Các công cụ có sẵn {#available-tools}
 
 Máy chủ MCP cung cấp 42 công cụ cho tự động hóa trình duyệt, Electron và di động. Xem [Công cụ](./mcp/tools) để có tài liệu tham khảo đầy đủ, bao gồm những công cụ nào bị ẩn cho đến khi một nhóm được bật bằng `enable_tools` (xem [Hiển thị công cụ](./mcp/tools#tool-visibility)).
 
-### Quy trình làm việc được khuyến nghị
+### Quy trình làm việc được khuyến nghị {#recommended-workflow}
 
 1. Tạo một `snapshot` để đọc trang. Các ref của nó, chẳng hạn như `e12`, là những gì các công cụ khác chấp nhận làm selector.
 2. Thao tác trên các ref đó bằng `click_element`, `set_value` hoặc `select_option`.
@@ -359,7 +359,7 @@ Các ref từ kết quả mới nhất vẫn hợp lệ cho đến khi trang tha
 | `upload_app` | cloud | Tải lên một tệp `.apk`/`.ipa` lên nhà cung cấp đám mây (nhóm `cloud-apps`) |
 | `enable_tools` | all | Hiển thị các công cụ ẩn của một hoặc nhiều nhóm |
 
-## Tài nguyên MCP
+## Tài nguyên MCP {#mcp-resources}
 
 Ngoài các công cụ, máy chủ còn cung cấp trạng thái phiên trực tiếp dưới dạng tài nguyên MCP. Xem [Tài nguyên](./mcp/resources) để có tài liệu tham khảo đầy đủ.
 
@@ -386,17 +386,17 @@ Ngoài các công cụ, máy chủ còn cung cấp trạng thái phiên trực t
 | `wdio://testmu/local-binary` | Hướng dẫn thiết lập TestMu Tunnel |
 | `wdio://testingbot/local-binary` | Hướng dẫn thiết lập TestingBot Tunnel |
 
-## Xử lý tự động
+## Xử lý tự động {#automatic-handling}
 
-### Quyền
+### Quyền {#permissions}
 
 Theo mặc định, máy chủ MCP tự động cấp quyền cho ứng dụng (`autoGrantPermissions: true`), loại bỏ nhu cầu xử lý thủ công các hộp thoại cấp quyền trong quá trình tự động hóa.
 
-### Cảnh báo hệ thống
+### Cảnh báo hệ thống {#system-alerts}
 
 Các cảnh báo hệ thống (như "Allow notifications?") được tự động chấp nhận theo mặc định (`autoAcceptAlerts: true`). Bạn có thể cấu hình để từ chối thay vào đó với `autoDismissAlerts: true`.
 
-## Transport
+## Transport {#transport}
 
 Theo mặc định, máy chủ chạy qua **stdio** (được khởi chạy như một tiến trình con bởi AI client). Đối với các client không hỗ trợ MCP dựa trên tiến trình con (llama.cpp, chế độ bảo mật của Codex), hãy sử dụng **HTTP transport**:
 
@@ -406,7 +406,7 @@ npx @wdio/mcp --http --port 3000
 
 Xem [Transport](./mcp/transport) để biết đầy đủ các tùy chọn bao gồm `--allowedHosts` và `--allowedOrigins`.
 
-## Tối ưu hóa hiệu suất
+## Tối ưu hóa hiệu suất {#performance-optimization}
 
 Máy chủ MCP được tối ưu hóa để giao tiếp hiệu quả với trợ lý AI:
 
@@ -416,7 +416,7 @@ Máy chủ MCP được tối ưu hóa để giao tiếp hiệu quả với tr�
 -   **Lọc theo Viewport**: Chỉ trả về các phần tử hiển thị theo mặc định
 -   **Phân trang**: Danh sách phần tử lớn có thể được phân trang để giảm kích thước phản hồi
 
-## Xử lý lỗi
+## Xử lý lỗi {#error-handling}
 
 Tất cả các công cụ đều được thiết kế với khả năng xử lý lỗi mạnh mẽ:
 
@@ -424,59 +424,59 @@ Tất cả các công cụ đều được thiết kế với khả năng xử l
 -   Thông báo lỗi mang tính mô tả giúp chẩn đoán sự cố
 -   Trạng thái phiên được bảo toàn ngay cả khi các thao tác riêng lẻ thất bại
 
-## Trường hợp sử dụng
+## Trường hợp sử dụng {#use-cases}
 
-### Đảm bảo chất lượng
+### Đảm bảo chất lượng {#quality-assurance}
 
 -   Thực thi test case được hỗ trợ bởi AI
 -   Kiểm thử hồi quy trực quan bằng ảnh chụp màn hình
 -   Kiểm tra accessibility thông qua phân tích cây accessibility
 
-### Web Scraping & Trích xuất dữ liệu
+### Web Scraping & Trích xuất dữ liệu {#web-scraping--data-extraction}
 
 -   Điều hướng các luồng nhiều trang phức tạp
 -   Trích xuất dữ liệu có cấu trúc từ nội dung động
 -   Xử lý xác thực và quản lý phiên
 
-### Kiểm thử ứng dụng di động
+### Kiểm thử ứng dụng di động {#mobile-app-testing}
 
 -   Tự động hóa kiểm thử đa nền tảng (iOS + Android)
 -   Xác thực luồng onboarding
 -   Kiểm thử deep linking và điều hướng
 
-### Kiểm thử tích hợp
+### Kiểm thử tích hợp {#integration-testing}
 
 -   Kiểm thử quy trình end-to-end
 -   Xác minh tích hợp API + UI
 -   Kiểm tra tính nhất quán đa nền tảng
 
-## Khắc phục sự cố
+## Khắc phục sự cố {#troubleshooting}
 
-### Trình duyệt không khởi động
+### Trình duyệt không khởi động {#browser-wont-start}
 
 -   Đảm bảo trình duyệt mục tiêu đã được cài đặt
 -   Kiểm tra xem không có tiến trình nào khác đang sử dụng cổng debug mặc định (9222)
 -   Thử chế độ headless nếu gặp sự cố hiển thị
 
-### Kết nối Appium thất bại
+### Kết nối Appium thất bại {#appium-connection-failed}
 
 -   Xác minh máy chủ Appium đang chạy (`appium`)
 -   Kiểm tra host và port của Appium trong `appiumConfig`
 -   Đảm bảo driver phù hợp đã được cài đặt (`appium driver list`)
 
-### Sự cố iOS Simulator
+### Sự cố iOS Simulator {#ios-simulator-issues}
 
 -   Đảm bảo Xcode đã được cài đặt và cập nhật
 -   Kiểm tra xem simulator có sẵn không (`xcrun simctl list devices`)
 -   Đối với thiết bị thật, xác minh UDID là chính xác
 
-### Sự cố Android Emulator
+### Sự cố Android Emulator {#android-emulator-issues}
 
 -   Đảm bảo Android SDK được cấu hình đúng
 -   Xác minh emulator đang chạy (`adb devices`)
 -   Kiểm tra xem biến môi trường `ANDROID_HOME` đã được đặt chưa
 
-## Tài nguyên
+## Tài nguyên {#resources}
 
 -   [Tài liệu tham khảo công cụ](./mcp/tools) - Danh sách đầy đủ các công cụ có sẵn
 -   [Tài liệu tham khảo tài nguyên](./mcp/resources) - Tài nguyên MCP cho trạng thái phiên trực tiếp

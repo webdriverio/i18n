@@ -8,7 +8,7 @@ description: "Aktivieren Sie TestMu AI (ehemals LambdaTest) Barrierefreiheitstes
 
 Sie können Barrierefreiheitstests ganz einfach mit [TestMu AI Accessibility Testing](https://www.testmuai.com/support/docs/accessibility-automation-settings/) in Ihre WebdriverIO-Testsuites integrieren.
 
-## Vorteile von TestMu AI Barrierefreiheitstests
+## Vorteile von TestMu AI Barrierefreiheitstests {#advantages-of-testmu-ai-accessibility-testing}
 
 TestMu AI Accessibility Testing hilft Ihnen, Barrierefreiheitsprobleme in Ihren Webanwendungen zu erkennen und zu beheben. Die wichtigsten Vorteile sind:
 
@@ -19,7 +19,7 @@ TestMu AI Accessibility Testing hilft Ihnen, Barrierefreiheitsprobleme in Ihren 
 * Unterstützung mehrerer WCAG-Standards (WCAG 2.0, WCAG 2.1, WCAG 2.2).
 * Echtzeit-Einblicke in die Barrierefreiheit im TestMu AI Dashboard.
 
-## Erste Schritte mit TestMu AI Barrierefreiheitstests
+## Erste Schritte mit TestMu AI Barrierefreiheitstests {#get-started-with-testmu-ai-accessibility-testing}
 
 Befolgen Sie diese Schritte, um Ihre WebdriverIO-Testsuites mit den Barrierefreiheitstests von TestMu AI zu integrieren:
 
@@ -66,7 +66,7 @@ exports.config = {
 npx wdio run wdio.conf.js
 ```
 
-## Konfigurationsoptionen
+## Konfigurationsoptionen {#configuration-options}
 
 Das Objekt `accessibilityOptions` unterstützt die folgenden Parameter:
 
@@ -80,7 +80,7 @@ Das Objekt `accessibilityOptions` unterstützt die folgenden Parameter:
 
 * **needsReview**: Probleme einbeziehen, die eine manuelle Überprüfung erfordern (Standard: `true`)
 
-## Barrierefreiheitsberichte anzeigen
+## Barrierefreiheitsberichte anzeigen {#viewing-accessibility-reports}
 
 Nach Abschluss Ihrer Tests können Sie detaillierte Barrierefreiheitsberichte im [TestMu AI Dashboard](https://automation.lambdatest.com/) einsehen:
 

@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools உங்கள் end-to-end உலாவி சோதனைகளுக்கு, ஆட்டோமேஷனை இயக்க, பிழைத்திருத்தம் செய்ய மற்றும் ஆய்வு செய்ய ஒரு developer-tools UI-ஐ வழங்குகிறது — DOM replay, ஒவ்வொரு கட்டளைக்குமான ஸ்கிரீன்ஷாட்கள், நெட்வொர்க் மற்றும் கன்சோல் பதிவு, மற்றும் session screencasts. இது இரண்டு முறைகளில் இயங்குகிறது. **Live mode** உங்கள் சோதனைகள் இயங்கும்போது ஒரு உலாவி சாளரத்தில் ஊடாடும் [dashboard](/docs/devtools/dashboard)-ஐத் திறக்கிறது, இதனால் நீங்கள் அவற்றை நிகழ்நேரத்தில் பார்க்கவும் மீண்டும் இயக்கவும் முடியும். **Trace mode** UI-ஐத் தவிர்த்து, பின்னர் `show-trace` player-இல் திறக்கக்கூடிய, எங்கும் எடுத்துச் செல்லக்கூடிய, ஆஃப்லைன் [trace artifact](/docs/devtools/wdio/trace-mode) (`trace.zip`)-ஐ எழுதுகிறது — CI-க்கு மிகவும் ஏற்றது. இந்தப் பக்கம் உங்களை விரைவாக live mode-க்குக் கொண்டு செல்கிறது; trace mode ஒரே ஒரு option தொலைவில் உள்ளது.
 
-## நிறுவுதல் & முதல் இயக்கம்
+## நிறுவுதல் & முதல் இயக்கம் {#install--first-run}
 
 உங்கள் adapter-ஐத் தேர்ந்தெடுத்து, அதை நிறுவி, கீழே உள்ள குறைந்தபட்ச அமைப்பைச் சேர்க்கவும். வழக்கம்போல் உங்கள் சோதனைகளை இயக்குங்கள் — DevTools dashboard ஒரு புதிய உலாவி சாளரத்தில் தானாகவே திறக்கும்.
 
@@ -150,7 +150,7 @@ pytest --devtools-trace tests/    # அதற்குப் பதிலாக 
 </TabItem>
 </Tabs>
 
-## அடுத்த படிகள்
+## அடுத்த படிகள் {#next-steps}
 
 - **தோல்வியடையும் சோதனையைப் பிழைத்திருத்தம் செய்யுங்கள்**: உங்கள் கணினியிலும் CI-யிலும் [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) மற்றும் [Nightwatch](/docs/devtools/debug-nightwatch-tests)-க்கான படிப்படியான வழிகாட்டிகள்.
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** — UI-ஐத் தவிர்த்து CI-க்காக எங்கும் எடுத்துச் செல்லக்கூடிய, ஆஃப்லைன் trace artifact-ஐ உருவாக்க `mode: 'trace'` என அமைக்கவும்.

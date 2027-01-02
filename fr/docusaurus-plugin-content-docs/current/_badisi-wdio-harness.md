@@ -32,7 +32,7 @@ custom_edit_url: https://github.com/Badisi/wdio-harness/edit/main/README.md
 
 <hr/>
 
-#### Harnais de test de composants
+#### Harnais de test de composants {#component-test-harnesses}
 
 > Un harnais de composant est une classe qui permet à un test d'interagir avec un composant via une API supportée. L'API de chaque harnais interagit avec un composant de la même manière qu'un utilisateur le ferait. En utilisant l'API du harnais, un test se protège contre les mises à jour des éléments internes d'un composant, comme la modification de sa structure DOM. L'idée des harnais de composants provient du modèle [PageObject](https://martinfowler.com/bliki/PageObject.html) couramment utilisé pour les tests d'intégration.
 
@@ -40,7 +40,7 @@ custom_edit_url: https://github.com/Badisi/wdio-harness/edit/main/README.md
 
 <hr/>
 
-## Installation
+## Installation {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -51,7 +51,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## Utilisation
+## Utilisation {#usage}
 
 __Méthodes__
 
@@ -91,20 +91,20 @@ describe('Angular Material Harness', () => {
 Plus d'exemples [ici][examples].
 
 
-## Développement
+## Développement {#development}
 
 Consultez la [documentation pour les développeurs][developer].
 
 
-## Contribution
+## Contribution {#contributing}
 
-#### > Vous voulez aider ?
+#### > Vous voulez aider ? {#-want-to-help-}
 
 Vous souhaitez signaler un bug, contribuer au code ou améliorer la documentation ? Excellent !
 
 Mais veuillez d'abord lire les directives pour [contribuer][contributing], et apprendre le processus de soumission, les règles de codage et plus encore.
 
-#### > Code de conduite
+#### > Code de conduite {#-code-of-conduct}
 
 Veuillez lire et suivre le [Code de conduite][codeofconduct] et aidez-moi à maintenir ce projet ouvert et inclusif.
 

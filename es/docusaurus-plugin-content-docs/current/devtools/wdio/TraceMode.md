@@ -8,7 +8,7 @@ Ruta de captura sin interfaz: no se abre ninguna ventana de la interfaz de DevTo
 
 El modo de traza es **mutuamente excluyente con el modo en vivo**. Elige uno por sesión: las personas que depuran de forma interactiva quieren el modo en vivo; los agentes que comparan ejecuciones o los bots de CI que recopilan artefactos quieren el modo de traza.
 
-## Habilitar
+## Habilitar {#enable}
 
 ```ts
 // wdio.conf.ts
@@ -37,7 +37,7 @@ Para probarlo, ejecuta el ejemplo de mocha en modo de traza con `DEVTOOLS_MODE=t
 
 Selenium y Nightwatch incluyen el mismo pipeline de trazas. Consulta las páginas de sus adaptadores para la sintaxis de habilitación específica de cada framework: [Selenium](/docs/devtools/selenium#trace-mode) · [Nightwatch](/docs/devtools/nightwatch#trace-mode).
 
-## Qué contiene el artefacto
+## Qué contiene el artefacto {#whats-inside-the-artifact}
 
 | Archivo | Contenido |
 |---|---|
@@ -53,7 +53,7 @@ Selenium y Nightwatch incluyen el mismo pipeline de trazas. Consulta las página
 | `resources/<sha1>` | Cuerpos de respuestas de red, y las hojas de estilo y fuentes que usaron las páginas (consulta [`traceResources`](#stylesheets-and-fonts-traceresources)), direccionados por contenido |
 | `page-resources.ndjson` | Índice de las hojas de estilo y fuentes almacenadas, una línea por URL; se omite cuando no se almacenó nada |
 
-### Qué cuenta como una "acción"
+### Qué cuenta como una "acción" {#what-counts-as-an-action}
 
 Los comandos se filtran a través de una lista de permitidos antes de producir entradas de traza. Algunos ejemplos que terminan en la traza:
 
@@ -68,7 +68,7 @@ Sí aparecen las esperas explícitas (`waitFor*`, `waitUntil`, `waitForElement*`
 
 La lista de permitidos es `ACTION_MAP` en [`packages/shared/src/trace-actions.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/trace-actions.ts).
 
-### Qué acciones capturan la página
+### Qué acciones capturan la página {#which-actions-capture-the-page}
 
 Una fila de acción en modo de traza lleva una captura de la página: una captura de pantalla, el árbol de accesibilidad y la lista de elementos, además del código fuente de la página en una app nativa. Cada captura cuesta lecturas de la página a través del driver, así que cada adaptador solo captura en los comandos que pueden cambiar la página.
 
@@ -78,7 +78,7 @@ El primer comando trazado de cada prueba se captura aunque sea una lectura, para
 
 Selenium, Nightwatch y Python capturan todos los demás comandos, incluidos los que pueden navegar sin estar en la lista de permitidos (`executeScript`, `actions`, `submitForm` de Nightwatch). Además, toman una captura más al final de una prueba cuando hay lecturas después de su última captura. Así, las lecturas posteriores a un clic que navega muestran la página a la que llevó el clic.
 
-### Esperas
+### Esperas {#waits}
 
 Una espera que escribió la prueba es una sola fila, con el nombre de lo que esperaba:
 
@@ -111,7 +111,7 @@ Lo que muestra cada adaptador:
 | Selenium (JavaScript) | `driver.wait(...)`. `until.elementLocated` es `waitForElementLocated` (`Element.waitForExist`) sobre su localizador, `until.elementIsVisible` es `waitForElementVisible` (`Element.waitForDisplayed`), y cualquier otra condición es `wait` (`Browser.waitForFunction`), etiquetada con la descripción de la condición. | Los comandos que emitió la condición. Los sondeos `findElement(s)` de una espera de elemento se anidan en el panel en vivo, pero quedan fuera de la traza, como cualquier búsqueda de localizador. |
 | Selenium (Python) | `WebDriverWait(...).until(...)` y `until_not(...)`. `EC.presence_of_element_located` es `waitForElementLocated` (`Element.waitForExist`), `EC.visibility_of_element_located` es `waitForElementVisible` (`Element.waitForDisplayed`), y cualquier otra condición, incluido todo `until_not`, es `wait` (`Browser.waitForFunction`), etiquetada con la condición (una condición de `expected_conditions` por su nombre y argumentos). | Igual que en JavaScript. |
 
-## Formato de salida — `traceFormat`
+## Formato de salida — `traceFormat` {#output-format--traceformat}
 
 ```ts
 {
@@ -125,7 +125,7 @@ Lo que muestra cada adaptador:
 
 El `zip` se abre en el [reproductor `show-trace`](/docs/devtools/trace-player) propio o en el [reproductor alojado](/docs/devtools/trace-player#hosted-player) en trace.webdriver.io. Una traza `ndjson-directory` se abre en otros visores de trazas compatibles; también puedes comprimirla primero para abrirla en `show-trace`.
 
-## Granularidad de la traza — `traceGranularity`
+## Granularidad de la traza — `traceGranularity` {#trace-granularity--tracegranularity}
 
 Cuántos artefactos de traza produce una ejecución:
 
@@ -153,7 +153,7 @@ Por ejemplo, `test-results/login_e2e-logs-in-chrome/trace.zip`, con un primer re
 
 Abre toda la ejecución de una vez con `npx show-trace test-results/`. El reproductor lista cada prueba con su resultado, con los fallos primero (consulta [Abrir una ejecución completa](/docs/devtools/trace-player#opening-a-whole-run)).
 
-## Retención — `tracePolicy`
+## Retención — `tracePolicy` {#retention--tracepolicy}
 
 Por defecto se conservan todas las trazas (`'on'`). Para conservar solo las interesantes, lo ideal es combinarla con `traceGranularity: 'test'`:
 
@@ -185,7 +185,7 @@ Hay dos casos en los que las políticas se comportan de otra forma:
 
 > La retención con reintentos está verificada de extremo a extremo para **WebdriverIO** (mocha / cucumber) y **Selenium** (mocha). En **Nightwatch**, `retain-on-failure` funciona, pero las demás políticas con reintentos se degradan a ella. El motivo es que `--retries` de Nightwatch vuelve a ejecutar un caso de prueba internamente sin volver a lanzar los hooks por prueba. Los `specFileRetries` entre procesos de WDIO también quedan fuera del registro (que es por worker). Consulta la [página del adaptador de Nightwatch](/docs/devtools/nightwatch#trace-mode) para los detalles.
 
-## Tira de película densa — `filmstrip`
+## Tira de película densa — `filmstrip` {#dense-filmstrip--filmstrip}
 
 **Por defecto**, la traza graba un screencast **denso y continuo**, para que el reproductor ofrezca una reproducción fluida en lugar de saltar de fotograma en fotograma. Los fotogramas densos se guardan junto a los fotogramas por acción (que llevan las instantáneas del DOM). Establece `filmstrip: false` para grabar solo un fotograma por acción, lo que da una traza más pequeña sin grabador continuo:
 
@@ -208,7 +208,7 @@ Hay dos casos en los que las políticas se comportan de otra forma:
 
 `filmstrip` está disponible en los tres adaptadores (WebdriverIO / Selenium / Nightwatch).
 
-## Hojas de estilo y fuentes: `traceResources`
+## Hojas de estilo y fuentes: `traceResources` {#stylesheets-and-fonts-traceresources}
 
 Por defecto, una traza almacena las hojas de estilo y fuentes que usaron sus páginas. El reproductor vuelve a reproducir la página con ellas desde el archivo en lugar de cargarlas del sitio bajo prueba. Por tanto, una página reproducida se renderiza igual aunque el sitio cambie, y también para un espectador que no pueda acceder al sitio. Las imágenes siguen cargándose desde el sitio.
 
@@ -249,7 +249,7 @@ Lo que no cubre:
 - Una fila de red solo se descarta cuando es con certeza una lectura. Se conservan las filas sin la hora de inicio propia del navegador y las que el navegador marcó como carga de hoja de estilo o fuente. Por eso, una lectura puede aparecer ocasionalmente como una segunda fila.
 - Una app nativa no tiene documento, así que no se almacena nada.
 
-## Captura de pantalla y vídeo por prueba — `screenshot` / `video`
+## Captura de pantalla y vídeo por prueba — `screenshot` / `video` {#per-test-screenshot--video--screenshot--video}
 
 Con `traceGranularity: 'test'`, cada prueba también puede producir una captura de pantalla independiente y/o un fragmento de vídeo por prueba. Esto replica la ergonomía habitual de captura de pantalla/vídeo en caso de fallo:
 
@@ -275,7 +275,7 @@ Ambas opciones solo funcionan en modo de traza con `traceGranularity: 'test'` (e
 
 > `screencast.enabled` es la grabación `.webm` continua del **modo en vivo**, que es independiente y se ignora en modo de traza. En modo de traza usa `filmstrip` (fotogramas densos en la traza) o `video` por prueba. Los campos de ajuste del screencast (`quality`, `maxWidth`, `pollIntervalMs`, …) siguen aplicándose al grabador que se ejecute.
 
-## Manifiesto de artefactos — `emitArtifactsManifest`
+## Manifiesto de artefactos — `emitArtifactsManifest` {#artifacts-manifest--emitartifactsmanifest}
 
 Escribe un `devtools-artifacts-<sessionId>.json` junto a la traza. Es un índice genérico que los reporters y la CI consumen para descubrir los artefactos producidos (cada traza / captura de pantalla / vídeo, más el estado de cada prueba):
 
@@ -299,7 +299,7 @@ Detalles del manifiesto:
 
 Referencia a nivel de campo: [`artifacts-manifest.ts`](https://github.com/webdriverio/devtools/blob/main/packages/shared/src/artifacts-manifest.ts).
 
-## Aserciones — `captureAssertions`
+## Aserciones — `captureAssertions` {#assertions--captureassertions}
 
 Las aserciones aparecen como filas de acción de primera clase en la traza. Están activadas por defecto; establece `captureAssertions: false` para desactivarlas.
 
@@ -326,7 +326,7 @@ Se aplican dos reglas:
 
 En WebdriverIO, `browser.getTitle()` es una fila `Page.getTitle` propia, y `expect(browser).toHaveTitle(...)` se integra en esa lectura como una única fila `expect.toHaveTitle`.
 
-## Medir el coste de captura
+## Medir el coste de captura {#measuring-capture-cost}
 
 Una ejecución en modo de traza es más lenta que una en vivo. Por cada acción capturada, el adaptador lee la página a través del driver: url, título, árbol de accesibilidad, lista de elementos y una captura de pantalla.
 
@@ -363,7 +363,7 @@ Notas por adaptador:
 
 La variable solo mide: no cambia cómo se captura nada, y si no está establecida no se mide ni se escribe nada. Funciona igual en todos los adaptadores.
 
-## Pruebas en móviles
+## Pruebas en móviles {#mobile-testing}
 
 Las sesiones de Appium se capturan en modo en vivo y en modo de traza. Lo que las distingue es el **nombre del navegador** en las capabilities, no el dispositivo:
 
@@ -373,7 +373,7 @@ Las sesiones de Appium se capturan en modo en vivo y en modo de traza. Lo que la
 
 El `context-options` de la traza registra la plataforma, el modelo y la versión del sistema operativo, para que el visor etiquete los fotogramas correctamente. Ejecuta los ejemplos con `pnpm demo:wdio:mobile` (también `:selenium:mobile`, `:nightwatch:mobile`, `:python:mobile`). Consulta **[Pruebas en móviles](/docs/devtools/mobile)** para la referencia completa.
 
-## Ver el artefacto
+## Ver el artefacto {#viewing-the-artifact}
 
 Abre una traza en el **[Reproductor de trazas](/docs/devtools/trace-player)** propio: la interfaz de WebdriverIO DevTools en un modo de reproductor dedicado de solo lectura.
 
@@ -399,7 +399,7 @@ Para abrir una traza sin instalar nada, o para compartir un enlace a una, usa el
 - Abre un zip desde una URL con `?trace=<url>`.
 - Un [enlace](/docs/devtools/trace-player#links) puede indicar la acción y la pestaña con las que abrir.
 
-## Localizadores en la pestaña A11y
+## Localizadores en la pestaña A11y {#locators-in-the-a11y-tab}
 
 El binario `show-trace` que incluye cada adaptador abre el mismo archivo en el reproductor de DevTools. Además, el reproductor expone una **pestaña A11y**: el árbol de accesibilidad capturado por acción, donde al hacer clic en una fila se copia el localizador de ese elemento.
 
@@ -413,7 +413,7 @@ Todos los demás localizadores son CSS portátil.
 
 Para el consumo por LLM / agentes, lee `transcript.md` directamente: es una representación compacta en Markdown de las acciones con sus selectores y valores.
 
-## Más información
+## Más información {#learn-more}
 
 - **[Reproductor de trazas](/docs/devtools/trace-player)**: el recorrido completo del reproductor `show-trace`, sus funciones y atajos de teclado.
 - **[Integración con Allure](/docs/devtools/allure)**: cómo se adjuntan los artefactos de traza / captura de pantalla / vídeo a un informe de Allure.

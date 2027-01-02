@@ -10,16 +10,16 @@ import TabItem from '@theme/TabItem';
 > wdio-zafira-listener-service є пакетом стороннього розробника, для отримання додаткової інформації див. [GitHub](https://github.com/shashidharus/wdio-zafira-listener-service) | [npm](https://www.npmjs.com/package/wdio-zafira-listener-service)
 Спеціальний сервіс для WDIO для звітування тестів до [Zafira Dashboard](http://demo.qaprosoft.com/zafira/)
 
-## Як використовувати
-### Вимоги
+## Як використовувати {#how-to-use}
+### Вимоги {#requirements}
 
 - Node.js 10.x +
 
-### Встановлення
+### Встановлення {#install}
 
 - npm install wdio-zafira-listener-service
 
-### Приклад конфігурації wdio
+### Приклад конфігурації wdio {#example-wdio-config}
 
 ```
 const ZfService = require('wdio-zafira-listener-service')

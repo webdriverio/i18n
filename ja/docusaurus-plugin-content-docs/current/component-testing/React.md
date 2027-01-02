@@ -6,7 +6,7 @@ description: "reactプリセットを使用してReactプロジェクト向け�
 
 [React](https://reactjs.org/)を使えば、インタラクティブなUIを簡単に作成できます。アプリケーションの各状態に対応するシンプルなビューを設計すれば、データが変更されたときにReactが適切なコンポーネントだけを効率的に更新・レンダリングします。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Reactコンポーネントを実際のブラウザで直接テストできます。
 
-## セットアップ
+## セットアップ {#setup}
 
 ReactプロジェクトにWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`react`を選択してください。例：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/react @vitejs/plugin-react
 npx wdio run ./wdio.conf.js
 ```
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 次のようなReactコンポーネントがあるとします：
 

@@ -13,7 +13,7 @@ custom_edit_url: https://github.com/Jnegrier/wdio-novus-visual-regression-servic
 
 Basado en el trabajo de Jan-André Zinser en [wdio-visual-regression-service](https://github.com/zinserjan/wdio-visual-regression-service) y [wdio-screenshot](https://github.com/zinserjan/wdio-screenshot)
 
-## Instalación
+## Instalación {#installation}
 
 Puedes instalar wdio-novus-visual-regression-service vía NPM como de costumbre:
 
@@ -23,7 +23,7 @@ $ npm install wdio-novus-visual-regression-service --save-dev
 
 Las instrucciones sobre cómo instalar `WebdriverIO` se pueden encontrar [aquí.](https://webdriver.io/docs/gettingstarted)
 
-## Configuración
+## Configuración {#configuration}
 Configura wdio-novus-visual-regression-service añadiendo `novus-visual-regression` a la sección de servicios de tu configuración de WebdriverIO y define tu estrategia de comparación deseada en las opciones de servicio.
 
 ```js
@@ -68,7 +68,7 @@ exports.config = {
 };
 ```
 
-### Opciones
+### Opciones {#options}
 Bajo la clave `visualRegression` en tu wdio.config.js puedes pasar un objeto de configuración con la siguiente estructura:
 
 * **compare** `Object` <br />
@@ -83,10 +83,10 @@ espera x milisegundos después del cambio de viewport. Puede llevar un tiempo pa
 * **orientations** `String[] {landscape, portrait}`  ( predeterminado: *[orientación-actual]* ) (**solo móvil**)<br />
     todas las capturas de pantalla se tomarán en diferentes orientaciones de pantalla (por ejemplo, para pruebas de diseño responsivo)
 
-### Métodos de Comparación
+### Métodos de Comparación {#compare-methods}
 wdio-novus-visual-regression-service permite el uso de diferentes métodos de comparación de capturas de pantalla.
 
-#### VisualRegressionCompare.LocalCompare
+#### VisualRegressionCompare.LocalCompare {#visualregressioncomparelocalcompare}
 Como su nombre sugiere, *LocalCompare* captura screenshots localmente en tu computadora y los compara con ejecuciones previas.
 
 Puedes pasar las siguientes opciones a su constructor como objeto:
@@ -108,7 +108,7 @@ pasa una cadena con valor de `nothing`, `colors` o `antialiasing` para ajustar e
 
 Para un ejemplo de generación de nombres de archivo de capturas de pantalla dependiendo del nombre de prueba actual, mira el código de muestra de [Configuración](#configuration).
 
-#### VisualRegressionCompare.SaveScreenshot
+#### VisualRegressionCompare.SaveScreenshot {#visualregressioncomparesavescreenshot}
 Este método es una variante simplificada de `VisualRegressionCompare.LocalCompare` para capturar solo capturas de pantalla. Esto es bastante útil cuando solo quieres crear capturas de pantalla de referencia y sobrescribir la anterior sin comparar.
 
 Puedes pasar las siguientes opciones a su constructor como objeto:
@@ -116,7 +116,7 @@ Puedes pasar las siguientes opciones a su constructor como objeto:
 * **screenshotName** `Function` <br />
 pasa una función que devuelve el nombre de archivo para la captura de pantalla actual. La función recibe un objeto *context* como primer parámetro con toda la información relevante sobre el comando.
 
-#### VisualRegressionCompare.Spectre
+#### VisualRegressionCompare.Spectre {#visualregressioncomparespectre}
 Este método se utiliza para subir capturas de pantalla a la aplicación web [Spectre](https://github.com/wearefriday/spectre).
 Spectre es una interfaz de usuario para pruebas de regresión visual. Almacena las capturas de pantalla y las compara, lo que es bastante útil para la Integración Continua.
 
@@ -181,7 +181,7 @@ exports.config = {
 };
 ```
 
-## Uso
+## Uso {#usage}
 wdio-novus-visual-regression-service mejora una instancia de WebdriverIO con los siguientes comandos:
 * `browser.checkViewport([{options}]);`
 * `browser.checkDocument([{options}]);`
@@ -219,6 +219,6 @@ Todos estos proporcionan opciones que te ayudarán a capturar capturas de pantal
 * **viewportChangePause**  `Number` <br />
     Anula el valor global *viewportChangePause* para este comando. Espera x milisegundos después del cambio de viewport.
 
-### Licencia
+### Licencia {#license}
 
 MIT

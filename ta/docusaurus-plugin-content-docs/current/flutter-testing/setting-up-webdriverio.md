@@ -12,7 +12,7 @@ description: "Android மற்றும் iOS-இல் Appium Flutter Driver 
 வரம்புகள், ஆதரிக்கப்படும் கட்டளைகள் மற்றும் protocol extensions ஆகியவற்றை முழுமையாகப் புரிந்துகொள்ள, இந்தக் கருவியின் அதிகாரப்பூர்வ repository-ஐப் பார்க்கவும்: [Appium Flutter Driver on GitHub](https://github.com/appium/appium-flutter-driver).
 :::
 
-### Capabilities உள்ளமைவு (Android & iOS)
+### Capabilities உள்ளமைவு (Android & iOS) {#capabilities-configuration-android--ios}
 
 ```typescript
 export const config: WebdriverIO.Config = {
@@ -59,7 +59,7 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-### கோப்பு பாதைகள் (appium:app) பற்றிய முக்கியக் குறிப்புகள்
+### கோப்பு பாதைகள் (appium:app) பற்றிய முக்கியக் குறிப்புகள் {#important-observations-on-file-paths-appium}
 
 `appium:app` property-க்குள் binary செயலியின் பாதையை (Android-க்கு `.apk`, iOS-க்கு `.app` அல்லது `.ipa`) வரையறுப்பதற்கு, இயக்க முறைமை மற்றும் இலக்குச் சூழலைப் பொறுத்து கவனமாகச் செயல்பட வேண்டும்:
 

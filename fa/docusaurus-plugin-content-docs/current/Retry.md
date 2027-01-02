@@ -6,7 +6,7 @@ description: "تست‌های ناپایدار را در Mocha، Jasmine یا Cu
 
 شما می‌توانید با testrunner در WebdriverIO تست‌های خاصی را که به دلایلی مانند شبکه ناپایدار یا شرایط رقابتی (race conditions) ناپایدار از آب درمی‌آیند، مجدداً اجرا کنید. (با این حال، توصیه نمی‌شود که در صورت ناپایدار شدن تست‌ها، صرفاً تعداد اجرای مجدد را افزایش دهید!)
 
-## اجرای مجدد suiteها در Mocha
+## اجرای مجدد suiteها در Mocha {#rerun-suites-in-mocha}
 
 از نسخه ۳ Mocha، می‌توانید کل test suiteها (همه چیز داخل یک بلوک `describe`) را مجدداً اجرا کنید. اگر از Mocha استفاده می‌کنید، بهتر است از این مکانیزم تکرار به جای پیاده‌سازی WebdriverIO استفاده کنید که فقط امکان اجرای مجدد بلوک‌های تست خاص (همه چیز داخل یک بلوک `it`) را فراهم می‌کند. برای استفاده از متد `this.retries()`، بلوک suite یعنی `describe` باید از یک تابع unbound یعنی `function(){}` به جای تابع پیکانی (fat arrow) `() => {}` استفاده کند، همان‌طور که در [مستندات Mocha](https://mochajs.org/#arrow-functions) توضیح داده شده است. با استفاده از Mocha همچنین می‌توانید تعداد تکرار را برای همه specها با استفاده از `mochaOpts.retries` در فایل `wdio.conf.js` خود تنظیم کنید.
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## اجرای مجدد تست‌های تکی در Jasmine یا Mocha
+## اجرای مجدد تست‌های تکی در Jasmine یا Mocha {#rerun-single-tests-in-jasmine-or-mocha}
 
 برای اجرای مجدد یک بلوک تست خاص، کافی است تعداد اجراهای مجدد را به عنوان آخرین پارامتر بعد از تابع بلوک تست قرار دهید:
 
@@ -109,13 +109,13 @@ describe('my flaky app', () => {
 
 در Mocha، همه تلاش‌های یک تست یا hook از timeout مشترک آن استفاده می‌کنند: Mocha تایمر را یک بار شروع می‌کند و زمانی که مجموع همه تلاش‌ها بیشتر از timeout طول بکشد، تست را ناموفق اعلام می‌کند. بنابراین این مکانیزم تست یا hookی را که ناموفق می‌شود (برای مثال یک assertion یا دستور ناموفق) تکرار می‌کند، اما تست یا hookی را که به timeout خود می‌رسد تکرار نمی‌کند، زیرا تلاش بعدی نمی‌تواند به موقع به پایان برسد. خطای timeout یک تست یا hook با تکرارهای WebdriverIO، تلاشی را که دچار timeout شده است نام می‌برد، برای مثال `(WDIO attempt 2/3)`. برای تست‌هایی که ممکن است دچار timeout شوند، از [تکرارهای Mocha](https://mochajs.org/#retry-tests) (`this.retries()`) استفاده کنید: Mocha هر تلاش را دوباره با یک timeout کامل اجرا می‌کند.
 
-## اجرای مجدد در Cucumber
+## اجرای مجدد در Cucumber {#rerunning-in-cucumber}
 
-### اجرای مجدد کامل suiteها در Cucumber
+### اجرای مجدد کامل suiteها در Cucumber {#rerun-full-suites-in-cucumber}
 
 برای cucumber >=6 می‌توانید گزینه پیکربندی [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) را همراه با پارامتر اختیاری `retryTagFilter` ارائه دهید تا همه یا برخی از سناریوهای ناموفق شما تکرارهای اضافی دریافت کنند تا زمانی که موفق شوند.
 
-### اجرای مجدد Step Definitionها در Cucumber
+### اجرای مجدد Step Definitionها در Cucumber {#rerun-step-definitions-in-cucumber}
 
 برای تعریف نرخ اجرای مجدد برای step definitionهای خاص، کافی است یک گزینه retry به آن اعمال کنید، مانند:
 
@@ -133,7 +133,7 @@ export default function () {
 
 اجراهای مجدد فقط می‌توانند در فایل step definitionهای شما تعریف شوند، هرگز در فایل feature شما.
 
-## افزودن تکرار به ازای هر فایل spec
+## افزودن تکرار به ازای هر فایل spec {#add-retries-on-a-per-specfile-basis}
 
 پیش از این، فقط تکرارهای سطح تست و سطح suite در دسترس بودند که در بیشتر موارد کافی هستند.
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## اجرای یک تست خاص به دفعات متعدد
+## اجرای یک تست خاص به دفعات متعدد {#run-a-specific-test-multiple-times}
 
 این کار به جلوگیری از ورود تست‌های ناپایدار به کدبیس کمک می‌کند. با افزودن گزینه cli `--repeat`، specها یا suiteهای مشخص شده N بار اجرا می‌شوند. هنگام استفاده از این فلگ cli، فلگ `--spec` یا `--suite` نیز باید مشخص شود.
 

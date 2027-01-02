@@ -6,7 +6,7 @@ description: "Mocha、Jasmine、Cucumberで不安定なテストを再試行し�
 
 WebdriverIOテストランナーでは、不安定なネットワークや競合状態などの理由で不安定になる特定のテストを再実行できます。（ただし、テストが不安定になった場合に単純に再実行回数を増やすことは推奨されません！）
 
-## Mochaでスイートを再実行する
+## Mochaでスイートを再実行する {#rerun-suites-in-mocha}
 
 Mochaのバージョン3以降、テストスイート全体（`describe`ブロック内のすべて）を再実行できます。Mochaを使用している場合は、特定のテストブロック（`it`ブロック内のすべて）の再実行のみを可能にするWebdriverIOの実装ではなく、この再試行メカニズムを優先して使用してください。`this.retries()`メソッドを使用するには、[Mochaのドキュメント](https://mochajs.org/#arrow-functions)に記載されているように、スイートブロック`describe`でアロー関数`() => {}`ではなく、バインドされていない関数`function(){}`を使用する必要があります。Mochaを使用する場合、`wdio.conf.js`の`mochaOpts.retries`を使用して、すべてのスペックに対する再試行回数を設定することもできます。
 
@@ -30,7 +30,7 @@ describe('retries', function () {
 })
 ```
 
-## JasmineまたはMochaで単一のテストを再実行する
+## JasmineまたはMochaで単一のテストを再実行する {#rerun-single-tests-in-jasmine-or-mocha}
 
 特定のテストブロックを再実行するには、テストブロック関数の後の最後のパラメータとして再実行回数を指定するだけです：
 
@@ -109,13 +109,13 @@ Jasmineを使用している場合、2番目のパラメータはタイムアウ
 
 Mochaでは、テストまたはフックのすべての試行がそのタイムアウトを共有します。Mochaはタイマーを一度だけ開始し、すべての試行の合計時間がタイムアウトを超えるとテストを失敗させます。そのため、このメカニズムは失敗したテストやフック（例えば、アサーションやコマンドの失敗）を再試行しますが、タイムアウトに達したものは再試行しません。後続の試行が時間内に完了できないためです。WebdriverIOの再試行を使用するテストまたはフックのタイムアウトエラーには、タイムアウトした試行が示されます（例：`(WDIO attempt 2/3)`）。タイムアウトする可能性のあるテストには、[Mochaの再試行](https://mochajs.org/#retry-tests)（`this.retries()`）を使用してください。Mochaは各試行を完全なタイムアウトで再実行します。
 
-## Cucumberでの再実行
+## Cucumberでの再実行 {#rerunning-in-cucumber}
 
-### Cucumberでスイート全体を再実行する
+### Cucumberでスイート全体を再実行する {#rerun-full-suites-in-cucumber}
 
 cucumber 6以上では、[`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests)設定オプションとオプションパラメータ`retryTagFilter`を指定することで、失敗したシナリオのすべてまたは一部を成功するまで追加で再試行させることができます。
 
-### Cucumberでステップ定義を再実行する
+### Cucumberでステップ定義を再実行する {#rerun-step-definitions-in-cucumber}
 
 特定のステップ定義に再実行回数を定義するには、次のように再試行オプションを適用するだけです：
 
@@ -133,7 +133,7 @@ export default function () {
 
 再実行はステップ定義ファイルでのみ定義でき、フィーチャーファイルでは定義できません。
 
-## スペックファイル単位で再試行を追加する
+## スペックファイル単位で再試行を追加する {#add-retries-on-a-per-specfile-basis}
 
 以前は、テストレベルとスイートレベルの再試行のみが利用可能で、ほとんどの場合はそれで十分でした。
 
@@ -161,7 +161,7 @@ export const config = {
 }
 ```
 
-## 特定のテストを複数回実行する
+## 特定のテストを複数回実行する {#run-a-specific-test-multiple-times}
 
 これは、不安定なテストがコードベースに導入されるのを防ぐのに役立ちます。`--repeat` CLIオプションを追加すると、指定したスペックまたはスイートをN回実行します。このCLIフラグを使用する場合は、`--spec`または`--suite`フラグも指定する必要があります。
 

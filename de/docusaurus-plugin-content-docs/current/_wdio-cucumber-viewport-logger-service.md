@@ -6,13 +6,13 @@ custom_edit_url: https://github.com/viktor-silakov/wdio-cucumber-viewport-logger
 
 
 > wdio-cucumber-viewport-logger-service ist ein Paket von Drittanbietern. Weitere Informationen finden Sie auf [GitHub](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service) | [npm](https://www.npmjs.com/package/wdio-cucumber-viewport-logger-service)
-## Cucumber Viewport Logger Service für WebdriverIO
+## Cucumber Viewport Logger Service für WebdriverIO {#cucumber-viewport-logger-service-for-webdriverio}
 
 Dieser Service bietet die Möglichkeit, Ihre Cucumber-Schritte und andere Debug-Informationen direkt im Browserfenster Ihrer WebdriverIO-basierten Lösung anzuzeigen. Besonders nützlich kann dies in Fällen sein, in denen Geräte oder virtuelle Maschinen ohne direkten *physischen* Zugriff verwendet werden und keine Möglichkeit besteht, eine interaktive Sitzung für tiefgehendes Debugging Ihrer E2E-Tests einzurichten.
 
 ![demo](https://github.com/viktor-silakov/wdio-cucumber-viewport-logger-service/raw/main/img/demo.gif)
 
-### Schnellstart
+### Schnellstart {#quick-start}
 
 Installieren Sie das Paket:
 
@@ -30,7 +30,7 @@ Fügen Sie den Service zu Ihrem `services`-Konfigurationsabschnitt hinzu, z.B.:
 ]
 ```
 
-### Service-Optionen
+### Service-Optionen {#service-options}
 
 | Option  | Beschreibung | Typ |Standardwert |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ exports.config = {
 };
 ```
 
-### API
+### API {#api}
 
 > `logToViewport(message, styles)` - zeigt eine benutzerdefinierte Nachricht mit benutzerdefiniertem CSS-Stil (nicht obligatorisch) an. Sie können dies in Ihren Step-Definitionen verwenden
 z.B.:
@@ -77,7 +77,7 @@ z.B.:
 
 > `removeViewportLogMessage()` - entfernt den Viewport-Nachrichtenbereich, kann zum Beispiel für visuelle Überprüfungen nützlich sein
 
-### pointerEvents: 'none'
+### pointerEvents: 'none' {#pointerevents-none}
 
 Standardmäßig gehen alle Mausereignisse (Klicken, Hover usw.) durch den Nachrichtenbereich. Zum Beispiel: Anstatt auf den Nachrichtenbereich zu klicken, "passiert" Ihr Klick zum Element neben der Nachricht (Ihr App-Element). Wenn Sie dieses Verhalten ändern möchten, setzen Sie die Wrapper-Style-Option 'pointerEvents' auf 'auto', z.B.:
 ```js

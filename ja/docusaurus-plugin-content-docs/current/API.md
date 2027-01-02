@@ -10,6 +10,6 @@ WebdriverIO API ドキュメントへようこそ。これらのページには�
 これは WebdriverIO __v10__ のドキュメントです。まだ v9 をお使いですか？[v9 のドキュメント](https://v9.webdriver.io)を参照するか、[v10 移行ガイド](/docs/v10-migration)に従ってください。
 :::
 
-## 貢献する
+## 貢献する {#contribute}
 
 コマンドの良い例をお持ちでしたら、遠慮なく PR を作成して提出してください。左下にある _「Edit this page」_ というラベルのオレンジ色のリンクをクリックするだけです。[Contributing](https://github.com/webdriverio/webdriverio/blob/main/CONTRIBUTING.md) セクションを確認して、これらのドキュメントの書き方を理解しておいてください。

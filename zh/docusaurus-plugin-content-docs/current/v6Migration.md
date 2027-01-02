@@ -50,7 +50,7 @@ title: 从v5到v6
 
 虽然我们希望有一个完全自动化的迁移过程，但现实情况有所不同。每个人都有不同的设置。每个步骤应该被视为指导，而不是一步一步的指示。如果您在迁移过程中遇到问题，请不要犹豫，[联系我们](https://github.com/webdriverio/codemod/discussions/new)。
 
-## 设置
+## 设置 {#setup}
 
 与其他迁移类似，我们可以使用WebdriverIO [codemod](https://github.com/webdriverio/codemod)。要安装codemod，请运行：
 
@@ -58,7 +58,7 @@ title: 从v5到v6
 npm install jscodeshift @wdio/codemod
 ```
 
-## 升级WebdriverIO依赖
+## 升级WebdriverIO依赖 {#upgrade-webdriverio-dependencies}
 
 鉴于所有WebdriverIO版本都相互紧密关联，最好总是升级到特定的标签，例如`6.12.0`。如果您决定直接从`v5`升级到`v7`，您可以省略标签并安装所有包的最新版本。为此，我们从`package.json`中复制所有WebdriverIO相关依赖，并通过以下方式重新安装：
 
@@ -74,7 +74,7 @@ npm show webdriverio versions
 
 尝试为所有核心WebdriverIO包安装可用的最新版本6。对于社区包，这可能因包而异。在这里，我们建议查看更新日志，了解哪个版本仍与v6兼容。
 
-## 转换配置文件
+## 转换配置文件 {#transform-config-file}
 
 一个好的第一步是从配置文件开始。所有破坏性变更都可以使用codemod全自动解决：
 
@@ -88,7 +88,7 @@ codemod尚不支持TypeScript项目。请参阅[`@webdriverio/codemod#10`](https
 
 :::
 
-## 更新规范文件和页面对象
+## 更新规范文件和页面对象 {#update-spec-files-and-page-objects}
 
 为了更新所有命令更改，请在所有包含WebdriverIO命令的e2e文件上运行codemod，例如：
 
@@ -98,7 +98,7 @@ npx jscodeshift -t ./node_modules/@wdio/codemod/v6 ./e2e/*
 
 就是这样！不需要更多更改了🎉
 
-## 结论
+## 结论 {#conclusion}
 
 我们希望本教程能够指导您完成迁移到WebdriverIO `v6`的过程。我们强烈建议继续升级到最新版本，因为由于几乎没有破坏性更改，升级到`v7`非常简单。请查看[升级到v7](v7-migration)的迁移指南。
 

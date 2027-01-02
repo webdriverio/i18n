@@ -25,7 +25,7 @@ export const config = {
 
 این قابلیت، اشکال‌زدایی خطاهای JavaScript، پیگیری رفتار برنامه و مشاهده عملیات داخلی WebDriverIO در حین اجرای تست را آسان می‌کند.
 
-## نمایش
+## نمایش {#demo}
 
-### >_ لاگ‌های کنسول
+### >_ لاگ‌های کنسول {#_-console-logs}
 ![Console Logs](/img/devtools/console-logs.gif)

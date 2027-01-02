@@ -12,7 +12,7 @@ Chrome、Android 和 Electron 播放器驱动的是同一个 [WebdriverIO 演示
 
 <a id="postcard"></a>
 
-## 浏览器
+## 浏览器 {#browsers}
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -23,7 +23,7 @@ npx wdio session open safari http://localhost:3000
 
 Chrome 默认以无头模式打开。添加 `--headed` 可显示窗口。Chrome、Firefox 和 Edge 如果未安装，会在首次使用时下载。本地 Safari 需要 macOS。云端或远程 Safari 可在任何主机上使用。
 
-### 无头模式下的用户代理
+### 无头模式下的用户代理 {#user-agent-in-headless-mode}
 
 无头模式的 Chrome 和 Edge 会在用户代理中将自己标识为 `HeadlessChrome/<version>`。同一浏览器的可见窗口则发送 `Chrome/<version>`。许多网站会拒绝带有无头标记的请求：Akamai 返回 "Access Denied"，Cloudflare 显示 "Just a moment..."。它们在任何页面脚本运行之前就根据请求做出判断。这样一来，代理会看到一个拦截页面，而普通人打开同一网站时永远不会遇到。
 
@@ -79,7 +79,7 @@ npx wdio session drag "aria/drag-l2" "aria/drop-l2"
 <a id="on-your-laptop"></a>
 <a id="on-a-phone"></a>
 
-## Android 和 iOS
+## Android 和 iOS {#android-and-ios}
 
 Android 和 iOS 通过 Appium 3 运行。`doctor android` 会报告缺失的服务器或驱动，并给出安装命令。
 
@@ -94,7 +94,7 @@ iOS：`open ios --bundle-id com.example.shop`。已安装的 Android 包使用 `
 
 <a id="native-boarding-pass"></a>
 
-### 原生演示应用
+### 原生演示应用 {#native-demo-app}
 
 在模拟器或真机上，同一个测试样例应用是 v2.2.0 apk：
 
@@ -132,7 +132,7 @@ npx wdio session -s android drag "~drag-l2" "~drop-l2"
 
 <SessionTarget id="android" />
 
-### iOS 模拟器
+### iOS 模拟器 {#ios-simulator}
 
 v2.2.0 模拟器构建中包含相同的界面：[ios.simulator.wdio.native.app.v2.2.0.zip](https://github.com/webdriverio/native-demo-app/releases/download/v2.2.0/ios.simulator.wdio.native.app.v2.2.0.zip)。解压后将 `wdiodemoapp.app` 安装到已启动的模拟器上（`xcrun simctl install booted`）。Bundle id 为 `org.wdiodemoapp`。该二进制文件是 iPhone 模拟器应用（arm64，iOS 15.1 或更高版本），需要 macOS 和 Xcode。本页面没有 iOS 播放器。
 
@@ -159,7 +159,7 @@ npx wdio session -s ios drag "~drag-l2" "~drop-l2"
 
 按照与 Android 相同的托盘顺序，对其余八块拼图重复执行 `drag`。
 
-## 桌面应用
+## 桌面应用 {#desktop-apps}
 
 ```sh
 npx wdio session open macos --bundle-id com.example.shop
@@ -170,7 +170,7 @@ npx wdio session open windows --app Root
 
 <a id="launch-console"></a>
 
-## Electron、Tauri 和 Dioxus
+## Electron、Tauri 和 Dioxus {#electron-tauri-and-dioxus}
 
 ```sh
 npx wdio session open electron ./main.js
@@ -233,7 +233,7 @@ npx wdio session -s electron drag "aria/drag-l2" "aria/drop-l2"
 
 <SessionTarget id="electron" />
 
-## 云端设备
+## 云端设备 {#cloud-devices}
 
 ```sh
 npx wdio session open chrome https://webdriver.io --provider browserstack
@@ -243,7 +243,7 @@ npx wdio session open chrome https://webdriver.io --provider browserstack
 
 不带名称的 `--tunnel true` 会为隧道生成一个名称（`wdio-session-<id>`），从而避免两个会话意外共享同一隧道。同一进程中指定相同隧道名称的会话会共享该隧道，并在最后一个会话关闭后停止。每个 CLI 会话都在各自的守护进程中运行并启动自己的隧道，因此请为并发的 CLI 会话指定不同的隧道名称。BrowserStack Local 在使用生成名称时不带 `force` 启动，因此并发的未命名会话各自保留自己的隧道。命名的 BrowserStack 隧道（`--tunnel <name>` 或 `--tunnel-name <name>`）会带 `force` 启动，这会让 BrowserStack 在启动前终止使用同一密钥运行的其他 Local 实例；仅当这些实例已失效时才使用命名隧道。
 
-## WebdriverIO 配置
+## WebdriverIO 配置 {#a-webdriverio-config}
 
 `open` 可以接受一个配置文件和一个 capability 索引来代替目标名称：
 
@@ -255,7 +255,7 @@ npx wdio session open ./wdio.conf.ts 0
 
 `--hostname`、`--port`、`--path` 和 `--protocol` 可将会话指向一个已在运行的 WebDriver 端点。关闭会话不会停止该端点。
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 | 消息 | 处理方法 |
 | --- | --- |
@@ -272,7 +272,7 @@ npx wdio session open ./wdio.conf.ts 0
 | `App not found:` | 传入一个存在的 apk 路径，或对已安装的应用使用 `--package` 和 `--activity`。 |
 | `Pass --package <id>.` | 在 Android 上，`deeplink` 需要 `--package`。 |
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [快照和引用](/docs/session/snapshots) — 在 `open` 之后读取屏幕
 - [命令](/docs/session-commands) — 所有 `open` 标志

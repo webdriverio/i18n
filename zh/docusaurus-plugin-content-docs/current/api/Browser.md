@@ -10,7 +10,7 @@ Browser 对象是你用来控制浏览器或移动设备的会话实例。如果
 
 会话由测试运行器初始化，会话的结束同样由测试运行器进程完成。
 
-## 属性
+## 属性 {#properties}
 
 browser 对象具有以下属性：
 
@@ -35,7 +35,7 @@ browser 对象具有以下属性：
 | `mobileContext` | `string`  | 提供驱动当前所处的**当前**上下文，例如 `NATIVE_APP`、Android 的 `WEBVIEW_<packageName>` 或 iOS 的 `WEBVIEW_<pid>`。它可以为你节省一次额外的 WebDriver `driver.getContext()` 调用。详见[移动端标志](#mobile-flags)。 |
 
 
-## 方法
+## 方法 {#methods}
 
 根据会话所使用的自动化后端，WebdriverIO 会识别哪些[协议命令](/docs/api/protocols)将被附加到 [browser 对象](/docs/api/browser)上。例如，如果你在 Chrome 中运行自动化会话，你将可以使用 Chromium 特定的命令，如 [`elementHover`](/docs/api/chromium#elementhover)，但无法使用任何 [Appium 命令](/docs/api/appium)。Appium 命令会附加到每个由 Appium 驱动的会话上，参见 [Appium 标志](#appium-flag)。
 
@@ -49,9 +49,9 @@ browser 对象具有以下属性：
 | `overwriteCommand` | - `commandName`（类型：`String`）<br />- `fn`（类型：`Function`）<br />- `attachToElement`（类型：`boolean`） | 允许使用自定义功能覆盖任何浏览器命令。请谨慎使用，因为这可能会让框架用户感到困惑。详情请参阅[自定义命令](/docs/customcommands#overwriting-native-commands)指南。 |
 | `addLocatorStrategy` | - `strategyName`（类型：`String`）<br />- `fn`（类型：`Function`） | 允许定义自定义选择器策略，详情请参阅[选择器](/docs/selectors#custom-selector-strategies)指南。 |
 
-## 备注
+## 备注 {#remarks}
 
-### 移动端标志
+### 移动端标志 {#mobile-flags}
 
 如果你需要根据会话是否运行在移动设备上来调整测试，可以通过移动端标志进行检查。
 
@@ -117,7 +117,7 @@ describe('my test', () => {
 })
 ```
 
-### Appium 标志
+### Appium 标志 {#appium-flag}
 
 对于每个由 Appium 驱动的会话，`isAppium` 标志均为 `true`。这包括所有移动端会话，也包括那些不自动化移动设备、且 `isMobile` 为 `false` 的 Appium 驱动会话，例如 Appium 的 `safari`、`gecko` 或 `chromium` 驱动：
 
@@ -146,13 +146,13 @@ if (driver.isAppium) {
 }
 ```
 
-### 事件
+### 事件 {#events}
 browser 对象是一个 EventEmitter，会针对你的使用场景触发一些事件。
 
 以下是事件列表。请注意，这还不是可用事件的完整列表。
 欢迎在此添加更多事件的描述，为更新文档做出贡献。
 
-#### `command`
+#### `command` {#command}
 
 每当 WebdriverIO 发送 WebDriver Classic 命令时，都会触发此事件。它包含以下信息：
 
@@ -161,13 +161,13 @@ browser 对象是一个 EventEmitter，会针对你的使用场景触发一些�
 - `endpoint`：命令端点，例如 `/session/fc8dbda381a8bea36a225bd5fd0c069b/url`
 - `body`：命令负载，例如 `{ url: 'https://webdriver.io' }`
 
-#### `result`
+#### `result` {#result}
 
 每当 WebdriverIO 收到 WebDriver Classic 命令的结果时，都会触发此事件。它包含与 `command` 事件相同的信息，此外还包含以下信息：
 
 - `result`：命令结果
 
-#### `bidiCommand`
+#### `bidiCommand` {#bidicommand}
 
 每当 WebdriverIO 向浏览器驱动发送 WebDriver Bidi 命令时，都会触发此事件。它包含以下信息：
 
@@ -175,7 +175,7 @@ browser 对象是一个 EventEmitter，会针对你的使用场景触发一些�
 - `params`：相关的命令参数（参见 [API](/docs/api/webdriverBidi)）
 - `id`：命令 ID，与该命令的 `bidiResult` 事件中的 ID 相同
 
-#### `bidiResult`
+#### `bidiResult` {#bidiresult}
 
 命令执行成功时，事件负载为：
 
@@ -191,7 +191,7 @@ browser 对象是一个 EventEmitter，会针对你的使用场景触发一些�
 - `message`：错误详情
 - `stacktrace`：堆栈跟踪
 
-#### `request.start`
+#### `request.start` {#requeststart}
 此事件在 WebDriver 请求发送到驱动之前触发。它包含有关请求及其负载的信息。
 
 ```ts
@@ -200,7 +200,7 @@ browser.on('request.start', (ev: RequestInit) => {
 })
 ```
 
-#### `request.end`
+#### `request.end` {#requestend}
 此事件在发往驱动的请求收到响应后触发。事件对象要么包含作为结果的响应体，要么在 WebDriver 命令失败时包含一个错误。
 
 ```ts
@@ -209,7 +209,7 @@ browser.on('request.end', (ev: { result: unknown, error?: Error }) => {
 })
 ```
 
-#### `request.retry`
+#### `request.retry` {#requestretry}
 当 WebdriverIO 尝试重试运行命令时（例如由于网络问题），retry 事件可以通知你。它包含导致重试的错误信息以及已完成的重试次数。
 
 ```ts
@@ -218,7 +218,7 @@ browser.on('request.retry', (ev: { error: Error, retryCount: number }) => {
 })
 ```
 
-#### `request.performance`
+#### `request.performance` {#requestperformance}
 这是一个用于衡量 WebDriver 级别操作的事件。每当 WebdriverIO 向 WebDriver 后端发送请求时，都会触发此事件，并附带一些有用的信息：
 
 - `durationMillisecond`：请求的持续时间，单位为毫秒。
@@ -238,6 +238,6 @@ Object {
 },
 ```
 
-### 自定义命令
+### 自定义命令 {#custom-commands}
 
 你可以在浏览器作用域上设置自定义命令，以抽象出常用的工作流程。更多信息请查看我们的[自定义命令](/docs/customcommands#adding-custom-commands)指南。

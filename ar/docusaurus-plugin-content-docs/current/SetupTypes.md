@@ -6,7 +6,7 @@ description: "قارن بين طرق استخدام WebdriverIO، بدءًا م�
 
 يمكن استخدام WebdriverIO لأغراض متعددة. فهو يطبّق واجهة برمجة تطبيقات بروتوكول WebDriver ويمكنه تشغيل متصفح بطريقة آلية. صُمّم إطار العمل ليعمل في أي بيئة ولأي نوع من المهام. وهو مستقل عن أي أطر عمل خارجية ولا يتطلب سوى Node.js للتشغيل.
 
-## روابط البروتوكول
+## روابط البروتوكول {#protocol-bindings}
 
 للتفاعلات الأساسية مع بروتوكول WebDriver، يستخدم WebdriverIO روابط البروتوكول الخاصة به المبنية على حزمة NPM [`webdriver`](https://www.npmjs.com/package/webdriver):
 
@@ -22,7 +22,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 [WebdriverIO DevTools](/docs/devtools) ليس بروتوكول أتمتة، بل هو واجهة مستخدم لتصحيح الأخطاء تتيح مشاهدة التشغيل مباشرةً وإعادة تشغيل التتبعات بعد ذلك.
 
-## الوضع المستقل
+## الوضع المستقل {#standalone-mode}
 
 لتبسيط التفاعل مع بروتوكول WebDriver، تطبّق حزمة `webdriverio` مجموعة متنوعة من الأوامر فوق البروتوكول (مثل أمر [`dragAndDrop`](api/element/dragAndDrop)) ومفاهيم أساسية مثل [المحددات الذكية](selectors) أو [الانتظار التلقائي](autowait). يمكن تبسيط المثال أعلاه على النحو التالي:
 
@@ -36,7 +36,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 لمزيد من المعلومات حول واجهات حزمة `webdriverio`، راجع [واجهة برمجة تطبيقات الوحدات](/docs/api/modules).
 
-## مشغل اختبارات WDIO
+## مشغل اختبارات WDIO {#the-wdio-testrunner}
 
 ومع ذلك، فإن الغرض الرئيسي من WebdriverIO هو الاختبار الشامل (end-to-end) على نطاق واسع. لذلك قمنا بتطبيق مشغل اختبارات يساعدك على بناء مجموعة اختبارات موثوقة يسهل قراءتها وصيانتها.
 

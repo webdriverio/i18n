@@ -12,17 +12,17 @@ import TabItem from '@theme/TabItem';
 Denna tjänst är avsedd att användas med [WebdriverIO](http://webdriver.io/) och hjälper till att köra funktionella/integrationstester 
 mot/med containeriserade applikationer. Den använder den populära [Docker](https://www.docker.com/) tjänsten (installeras separat) för att köra containrar.
 
-## Varför använda den?
+## Varför använda den? {#why-use-it}
 Idealt skulle dina tester köras i någon form av CI/CD-pipeline där det ofta inte finns några "riktiga" webbläsare och andra resurser
 som din applikation är beroende av. Med Docker kan praktiskt taget alla nödvändiga applikationsberoenden containeriseras.
 Med denna tjänst kan du köra din applikationscontainer eller en [docker-selenium](https://github.com/SeleniumHQ/docker-selenium) i din CI och i fullständig isolering 
 (förutsatt att CI kan ha Docker installerat som ett beroende). Samma kan gälla för lokal utveckling om din applikation behöver ha en nivå
 av isolering från ditt huvudsakliga operativsystem.
 
-## Hur det fungerar
+## Hur det fungerar {#how-it-works}
 Tjänsten kommer att köra en befintlig docker-image och när den är redo, kommer den att initiera WebdriverIO-tester som ska köras mot din containeriserade applikation.
 
-## Installation
+## Installation {#installation}
 
 Kör:
 
@@ -32,7 +32,7 @@ npm install wdio-docker-service --save-dev
 
 Instruktioner om hur man installerar WebdriverIO finns [här](https://webdriver.io/docs/gettingstarted).
 
-## Konfiguration
+## Konfiguration {#configuration}
 Som standard är Google Chrome, Firefox och PhantomJS tillgängliga när de är installerade på värdsystemet. 
 För att använda tjänsten behöver du lägga till `docker` i din service-array:
 
@@ -45,9 +45,9 @@ exports.config = {
 };
 ```
 
-## Alternativ
+## Alternativ {#options}
 
-### dockerOptions
+### dockerOptions {#dockeroptions}
 Olika alternativ som krävs för att köra docker-container
 
 Typ: `Object`
@@ -71,14 +71,14 @@ dockerOptions: {
 }
 ```
 
-### dockerOptions.image
+### dockerOptions.image {#dockeroptionsimage}
 Docker-containerns namntagg. Kan vara lokal eller från Docker HUB.
 
 Typ: `String`
 
 Krävs: `true`
 
-### dockerOptions.healthCheck
+### dockerOptions.healthCheck {#dockeroptionshealthcheck}
 Konfiguration som kontrollerar dina containrars beredskap innan tester initieras. Normalt skulle detta vara en localhost-url.
 Om healthCheck inte är konfigurerad, kommer Webdriver att börja köra tester omedelbart efter att Docker-containern startar, vilket
 kan vara för tidigt med tanke på att det tar tid för en webbtjänst att starta inne i en Docker-container.
@@ -104,7 +104,7 @@ healthCheck: {
 }
 ```
 
-### dockerOptions.options
+### dockerOptions.options {#dockeroptionsoptions}
 Karta över alternativ som används av kommandot `docker run`. För mer information om kommandot `run`, klicka [här](https://docs.docker.com/edge/engine/reference/commandline/run/).
 
 Alla alternativ med en bokstav kommer att konverteras till `-[alternativ]` (d.v.s. `d: true` -> `-d`). 
@@ -127,25 +127,25 @@ options: {
 }
 ```
 
-### dockerOptions.args
+### dockerOptions.args {#dockeroptionsargs}
 Alla argument du vill skicka in i containern. Motsvarar `[ARG...]` i Docker run CLI.
 
 Typ: `String`
 
-### dockerOptions.command
+### dockerOptions.command {#dockeroptionscommand}
 Alla kommandon du vill skicka in i containern. Motsvarar `[COMMAND]` i Docker run CLI.
 
 Typ: `String`
 
-### onDockerReady
+### onDockerReady {#ondockerready}
 En callback-metod som anropas när Docker-applikationen är redo. Beredskap bestäms av möjligheten att pinga `healthCheck`-url.
 
 Typ: `Function`
 
-### dockerLogs
+### dockerLogs {#dockerlogs}
 Sökväg till var loggar från docker-containern ska lagras
 
 Typ: `String`
 
-## Testningsfall / Recept
+## Testningsfall / Recept {#testing-use-cases--recipes}
 Besök vår [Wiki](https://github.com/stsvilik/wdio-docker-service/wiki) för mer information.

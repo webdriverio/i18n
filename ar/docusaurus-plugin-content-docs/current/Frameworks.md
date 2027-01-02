@@ -17,7 +17,7 @@ description: "قم بتكوين Mocha أو Jasmine أو Cucumber.js أو Vitest 
 لاحظ أن WebdriverIO سيتولى أيضًا إنشاء جلسة Selenium وإنهاءها، لذلك لا تحتاج إلى القيام بذلك
 بنفسك.
 
-## استخدام Mocha
+## استخدام Mocha {#using-mocha}
 
 أولاً، قم بتثبيت حزمة المحوّل من NPM:
 
@@ -59,7 +59,7 @@ it('should test something', (done) => {
 })
 ```
 
-### خيارات Mocha
+### خيارات Mocha {#mocha-options}
 
 يمكن تطبيق الخيارات التالية في ملف `wdio.conf.js` لتكوين بيئة Mocha الخاصة بك. __ملاحظة:__ ليست جميع خيارات Mocha مدعومة. لا يزال الخيار `parallel` تابعًا لمجموعة العمال (worker pool) الخاصة بـ Mocha وسيؤدي إلى خطأ هنا — إذ يقوم مشغل اختبارات WDIO بالفعل بتشغيل المواصفات بالتوازي عبر القدرات (capabilities) والعمال. لتشغيل اختبارات ملف مواصفات واحد في نفس الوقت، استخدم [`parallelMode`](#parallelmode). كما انتقلت واجهة سطر الأوامر في Mocha 12 من yargs إلى `util.parseArgs` الخاصة بـ Node؛ وهذا يؤثر فقط على الاستدعاء المباشر لـ `mocha`، وليس على `mochaOpts` الممررة عبر `wdio`. يمكنك تمرير خيارات إطار العمل هذه كوسائط، على سبيل المثال:
 
@@ -79,7 +79,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 خيارات Mocha التالية مدعومة:
 
-#### require
+#### require {#require}
 
 <Option type="string|string[]" default="[]">
 
@@ -87,7 +87,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### allowUncaught
+#### allowUncaught {#allowuncaught}
 
 <Option type="boolean" default="false">
 
@@ -95,7 +95,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### bail
+#### bail {#bail}
 
 <Option type="boolean" default="false">
 
@@ -103,7 +103,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### checkLeaks
+#### checkLeaks {#checkleaks}
 
 <Option type="boolean" default="false">
 
@@ -111,7 +111,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### delay
+#### delay {#delay}
 
 <Option type="boolean" default="false">
 
@@ -119,7 +119,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### failHookAffectedTests
+#### failHookAffectedTests {#failhookaffectedtests}
 
 <Option type="boolean" default="true">
 
@@ -127,7 +127,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fgrep
+#### fgrep {#fgrep}
 
 <Option type="string" default="null">
 
@@ -135,7 +135,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidOnly
+#### forbidOnly {#forbidonly}
 
 <Option type="boolean" default="false">
 
@@ -143,7 +143,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### forbidPending
+#### forbidPending {#forbidpending}
 
 <Option type="boolean" default="false">
 
@@ -151,7 +151,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### fullTrace
+#### fullTrace {#fulltrace}
 
 <Option type="boolean" default="false">
 
@@ -159,7 +159,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### global
+#### global {#global}
 
 <Option type="string[]" default="[]">
 
@@ -167,7 +167,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### grep
+#### grep {#grep}
 
 <Option type="RegExp|string" default="null">
 
@@ -175,7 +175,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### invert
+#### invert {#invert}
 
 <Option type="boolean" default="false">
 
@@ -183,7 +183,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts}
 
 <Option type="number" default="os.cpus().length">
 
@@ -191,7 +191,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### parallelMode
+#### parallelMode {#parallelmode}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -199,7 +199,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### retries
+#### retries {#retries}
 
 <Option type="number" default="0">
 
@@ -207,7 +207,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-#### timeout
+#### timeout {#timeout}
 
 <Option type="number" default="30000">
 
@@ -215,7 +215,7 @@ wdio run wdio.conf.ts --mochaOpts.grep "my test" --mochaOpts.bail --no-mochaOpts
 
 </Option>
 
-## استخدام Jasmine
+## استخدام Jasmine {#using-jasmine}
 
 أولاً، قم بتثبيت حزمة المحوّل من NPM:
 
@@ -225,7 +225,7 @@ npm install @wdio/jasmine-framework --save-dev
 
 يمكنك بعد ذلك تكوين بيئة Jasmine الخاصة بك عن طريق ضبط خاصية `jasmineOpts` في ملف الإعدادات. يمكن العثور على قائمة بجميع الخيارات على [موقع مشروع Jasmine](https://jasmine.github.io/api/edge/Configuration.html).
 
-### خيارات Jasmine
+### خيارات Jasmine {#jasmine-options}
 
 يمكن تطبيق الخيارات التالية في ملف `wdio.conf.js` لتكوين بيئة Jasmine الخاصة بك باستخدام خاصية `jasmineOpts`. لمزيد من المعلومات حول خيارات التكوين هذه، راجع [وثائق Jasmine](https://jasmine.github.io/api/edge/Configuration). يمكنك تمرير خيارات إطار العمل هذه كوسائط، على سبيل المثال:
 
@@ -245,7 +245,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 خيارات Jasmine التالية مدعومة:
 
-#### defaultTimeoutInterval
+#### defaultTimeoutInterval {#defaulttimeoutinterval}
 
 <Option type="number" default="60000">
 
@@ -253,7 +253,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### helpers
+#### helpers {#helpers}
 
 <Option type="string[]" default="[]">
 
@@ -261,7 +261,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### requires
+#### requires {#requires}
 
 <Option type="string[]" default="[]">
 
@@ -269,7 +269,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### random
+#### random {#random}
 
 <Option type="boolean" default="false">
 
@@ -277,7 +277,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### seed
+#### seed {#seed}
 
 <Option type="Function" default="null">
 
@@ -285,7 +285,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### failSpecWithNoExpectations
+#### failSpecWithNoExpectations {#failspecwithnoexpectations}
 
 <Option type="boolean" default="false">
 
@@ -293,7 +293,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### oneFailurePerSpec
+#### oneFailurePerSpec {#onefailureperspec}
 
 <Option type="boolean" default="false">
 
@@ -301,7 +301,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### specFilter
+#### specFilter {#specfilter}
 
 <Option type="Function" default="(spec) => true">
 
@@ -309,7 +309,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### grep
+#### grep {#grep-1}
 
 <Option type="string|Regexp" default="null">
 
@@ -317,7 +317,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### invertGrep
+#### invertGrep {#invertgrep}
 
 <Option type="boolean" default="false">
 
@@ -325,7 +325,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### stopOnSpecFailure
+#### stopOnSpecFailure {#stoponspecfailure}
 
 <Option type="boolean" default="false">
 
@@ -333,7 +333,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### cleanStack
+#### cleanStack {#cleanstack}
 
 <Option type="boolean" default="true">
 
@@ -341,7 +341,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-#### expectationResultHandler
+#### expectationResultHandler {#expectationresulthandler}
 
 <Option type="Function" default="null">
 
@@ -349,7 +349,7 @@ wdio run wdio.conf.ts --jasmineOpts.grep "my test" --jasmineOpts.failSpecWithNoE
 
 </Option>
 
-### التأكيدات
+### التأكيدات {#assertions}
 
 مع Jasmine، تجمع الدالة العامة `expect` بين أدوات المطابقة الخاصة بـ Jasmine و[أدوات مطابقة WebdriverIO](/docs/api/expect-webdriverio):
 
@@ -380,7 +380,7 @@ await expect(some($$('li'))).toHaveAttribute('data-state', 'on')
 
 بالنسبة لـ TypeScript، أضف `jasmine` إلى `types`، راجع [إعداد TypeScript](/docs/typescript).
 
-## استخدام Cucumber
+## استخدام Cucumber {#using-cucumber}
 
 أولاً، قم بتثبيت حزمة المحوّل من NPM:
 
@@ -394,7 +394,7 @@ npm install @wdio/cucumber-framework --save-dev
 
 للبدء بسرعة مع Cucumber، ألقِ نظرة على مشروع [`cucumber-boilerplate`](https://github.com/webdriverio/cucumber-boilerplate) الخاص بنا الذي يأتي مع جميع تعريفات الخطوات التي تحتاجها للبدء، وستتمكن من كتابة ملفات الميزات (feature files) على الفور.
 
-### خيارات Cucumber
+### خيارات Cucumber {#cucumber-options}
 
 يمكن تطبيق الخيارات التالية في ملف `wdio.conf.js` لتكوين بيئة Cucumber الخاصة بك باستخدام خاصية `cucumberOpts`:
 
@@ -413,7 +413,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 :::
 
-#### backtrace
+#### backtrace {#backtrace}
 
 <Option type="Boolean" default="false">
 
@@ -421,7 +421,7 @@ npx wdio run ./wdio.conf.js --cucumberOpts.name="some scenario name" --cucumberO
 
 </Option>
 
-#### requireModule
+#### requireModule {#requiremodule}
 
 <Option type="string[]" default="[]">
 
@@ -446,7 +446,7 @@ cucumberOpts: {
  }
  ```
 
-#### failFast
+#### failFast {#failfast}
 
 <Option type="boolean" default="false">
 
@@ -454,7 +454,7 @@ cucumberOpts: {
 
 </Option>
 
-#### name
+#### name {#name}
 
 <Option type="RegExp[]" default="[]">
 
@@ -462,7 +462,7 @@ cucumberOpts: {
 
 </Option>
 
-#### require
+#### require {#require-1}
 
 <Option type="string[]" default="[]">
 
@@ -477,7 +477,7 @@ cucumberOpts: {
 }
 ```
 
-#### import
+#### import {#import}
 
 <Option type="String[]" default="[]">
 
@@ -492,7 +492,7 @@ cucumberOpts: {
 }
 ```
 
-#### strict
+#### strict {#strict}
 
 <Option type="boolean" default="true">
 
@@ -500,7 +500,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tags
+#### tags {#tags}
 
 <Option type="String" default="">
 
@@ -509,7 +509,7 @@ cucumberOpts: {
 
 </Option>
 
-#### timeout
+#### timeout {#timeout-1}
 
 <Option type="Number" default="60000">
 
@@ -517,7 +517,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retry
+#### retry {#retry}
 
 <Option type="Number" default="0">
 
@@ -525,7 +525,7 @@ cucumberOpts: {
 
 </Option>
 
-#### retryTagFilter
+#### retryTagFilter {#retrytagfilter}
 
 <Option type="String">
 
@@ -533,7 +533,7 @@ cucumberOpts: {
 
 </Option>
 
-#### language
+#### language {#language}
 
 <Option type="String" default="en">
 
@@ -541,7 +541,7 @@ cucumberOpts: {
 
 </Option>
 
-#### order
+#### order {#order}
 
 <Option type="String" default="defined">
 
@@ -549,7 +549,7 @@ cucumberOpts: {
 
 </Option>
 
-#### format
+#### format {#format}
 
 <Option type="string[]">
 
@@ -558,7 +558,7 @@ cucumberOpts: {
 
 </Option>
 
-#### formatOptions
+#### formatOptions {#formatoptions}
 
 <Option type="object">
 
@@ -566,7 +566,7 @@ cucumberOpts: {
 
 </Option>
 
-#### tagsInTitle
+#### tagsInTitle {#tagsintitle}
 
 <Option type="Boolean" default="false">
 
@@ -575,7 +575,7 @@ cucumberOpts: {
 </Option>
 ***يرجى ملاحظة أن هذا خيار خاص بـ @wdio/cucumber-framework ولا يتعرف عليه cucumber-js نفسه***<br/>
 
-#### ignoreUndefinedDefinitions
+#### ignoreUndefinedDefinitions {#ignoreundefineddefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -584,7 +584,7 @@ cucumberOpts: {
 </Option>
 ***يرجى ملاحظة أن هذا خيار خاص بـ @wdio/cucumber-framework ولا يتعرف عليه cucumber-js نفسه***<br/>
 
-#### failAmbiguousDefinitions
+#### failAmbiguousDefinitions {#failambiguousdefinitions}
 
 <Option type="Boolean" default="false">
 
@@ -593,7 +593,7 @@ cucumberOpts: {
 </Option>
 ***يرجى ملاحظة أن هذا خيار خاص بـ @wdio/cucumber-framework ولا يتعرف عليه cucumber-js نفسه***<br/>
 
-#### profiles
+#### profiles {#profiles}
 
 <Option type="string[]" default="[]">
 
@@ -602,7 +602,7 @@ cucumberOpts: {
 </Option>
 يدمج Cucumber القيم بهذا الترتيب: القيم الافتراضية لـ Cucumber، ثم الملفات الشخصية أو ملف الإعدادات (بدون [`file`](#file)، ملف Cucumber الافتراضي في مجلد العمل، على سبيل المثال `cucumber.js`)، ثم `cucumberOpts`. لذا فإن القيمة في `cucumberOpts` تتغلب على الملف الشخصي، وقيمة الملف الشخصي تتغلب على القيمة الافتراضية لـ Cucumber. يتم ربط `tags` و`retryTagFilter` من كليهما باستخدام `and`، وتتم إضافة القوائم (على سبيل المثال `require` و`import` و`name`) معًا. لا يتم تحميل المجلد الموجود في `require` أو `import` الخاص بملف شخصي (استخدم نمط glob). لا يتم استخدام `paths` و`requireModule` و`loader` الخاصة بملف شخصي أو ملف إعدادات: إذ تأتي ملفات الميزات من `specs`، والوحدات من `cucumberOpts.requireModule`، ويسجّل العامل تحذيرًا. كما لا يتم استخدام `parallel` و`shard` الخاصة بملف شخصي (فـ WebdriverIO هو من يشغّل العمال)، ولا يقوم الملف الشخصي بتفعيل `publish`: اضبطه في `cucumberOpts`.
 
-#### file
+#### file {#file}
 
 <Option type="string | false" default="undefined">
 
@@ -610,7 +610,7 @@ cucumberOpts: {
 
 </Option>
 
-#### dryRun
+#### dryRun {#dryrun}
 
 <Option type="Boolean" default="false">
 
@@ -618,7 +618,7 @@ cucumberOpts: {
 
 </Option>
 
-#### worldParameters
+#### worldParameters {#worldparameters}
 
 <Option type="object" default="{}">
 
@@ -626,7 +626,7 @@ cucumberOpts: {
 
 </Option>
 
-#### scenarioLevelReporter
+#### scenarioLevelReporter {#scenariolevelreporter}
 
 <Option type="Boolean" default="false">
 
@@ -635,7 +635,7 @@ cucumberOpts: {
 </Option>
 ***يرجى ملاحظة أن هذا خيار خاص بـ @wdio/cucumber-framework ولا يتعرف عليه cucumber-js نفسه***<br/>
 
-#### parallelMode
+#### parallelMode {#parallelmode-1}
 
 <Option type="'contexts' | 'userContexts'" default="undefined">
 
@@ -644,7 +644,7 @@ cucumberOpts: {
 </Option>
 ***يرجى ملاحظة أن هذا خيار خاص بـ @wdio/cucumber-framework ولا يتعرف عليه cucumber-js نفسه***<br/>
 
-#### maxParallelContexts
+#### maxParallelContexts {#maxparallelcontexts-1}
 
 <Option type="number" default="os.cpus().length">
 
@@ -653,7 +653,7 @@ cucumberOpts: {
 </Option>
 ***يرجى ملاحظة أن هذا خيار خاص بـ @wdio/cucumber-framework ولا يتعرف عليه cucumber-js نفسه***<br/>
 
-### تخطي الاختبارات في cucumber
+### تخطي الاختبارات في cucumber {#skipping-tests-in-cucumber}
 
 لاحظ أنه إذا كنت تريد تخطي اختبار باستخدام إمكانيات التصفية العادية لاختبارات cucumber المتاحة في `cucumberOpts`، فستقوم بذلك لجميع المتصفحات والأجهزة المكوّنة في القدرات. لتتمكن من تخطي السيناريوهات فقط لتركيبات قدرات معينة دون بدء جلسة إذا لم تكن ضرورية، يوفر webdriverio صيغة الوسم الخاصة التالية لـ cucumber:
 
@@ -670,7 +670,7 @@ cucumberOpts: {
 - `@skip(browserName=["chrome","firefox"])`: سيتم تخطي العناصر الموسومة لكل من متصفحي chrome وfirefox.
 - `@skip(browserName=/i.*explorer/)`: سيتم تخطي القدرات التي تحتوي على متصفحات تطابق التعبير النمطي (مثل `iexplorer` و`internet explorer` و`internet-explorer`، ...).
 
-### استيراد مساعد تعريف الخطوات
+### استيراد مساعد تعريف الخطوات {#import-step-definition-helper}
 
 لاستخدام مساعدات تعريف الخطوات مثل `Given` أو `When` أو `Then` أو الخطافات، من المفترض أن تقوم باستيرادها من `@cucumber/cucumber`، على سبيل المثال كالتالي:
 
@@ -686,7 +686,7 @@ import { Given, When, Then, world, context } from '@wdio/cucumber-framework'
 
 يضمن ذلك استخدامك للمساعدات الصحيحة داخل إطار عمل WebdriverIO ويتيح لك استخدام إصدار مستقل من Cucumber لأنواع أخرى من الاختبارات.
 
-### نشر التقرير
+### نشر التقرير {#publishing-report}
 
 يوفر Cucumber ميزة لنشر تقارير تشغيل الاختبارات الخاصة بك إلى `https://reports.cucumber.io/`، والتي يمكن التحكم فيها إما عن طريق ضبط العلم `publish` في `cucumberOpts` أو عن طريق تكوين متغير البيئة `CUCUMBER_PUBLISH_TOKEN`. ومع ذلك، عند استخدام `WebdriverIO` لتنفيذ الاختبارات، هناك قيد في هذا النهج. فهو يحدّث التقارير بشكل منفصل لكل ملف ميزة، مما يجعل من الصعب عرض تقرير موحّد.
 
@@ -721,7 +721,7 @@ export const config = {
 
 يرجى ملاحظة أن `./reports/` هو المجلد الذي سيتم فيه تخزين تقارير `cucumber message`.
 
-## استخدام Vitest
+## استخدام Vitest {#using-vitest}
 
 تقوم `@wdio/vitest-framework` بتشغيل المواصفات المكتوبة بصيغة [Vitest](https://vitest.dev/) عبر مشغل اختبارات WDIO. استخدمها عندما تريد واجهة برمجة Vitest، وخاصةً [التجهيزات (fixtures)](pageobjects#page-objects-as-fixtures) و`test.concurrent`. وبخلاف ذلك، يكون Mocha هو الخيار الافتراضي. يغطي دليل [إطار عمل Vitest](vitest-framework) الخيارات والمتغيرات العامة والخطافات والمحاكاة واللقطات (snapshots) وإعادة المحاولات والقيود.
 
@@ -751,7 +751,7 @@ export const config: WebdriverIO.Config = {
 
 شغّله باستخدام `npx wdio run wdio.conf.ts`.
 
-## استخدام Serenity/JS
+## استخدام Serenity/JS {#using-serenityjs}
 
 [Serenity/JS](https://serenity-js.org?pk_campaign=wdio8&pk_source=webdriver.io) هو إطار عمل مفتوح المصدر مصمم لجعل اختبارات القبول والانحدار للأنظمة البرمجية المعقدة أسرع وأكثر تعاونًا وأسهل في التوسع.
 
@@ -766,7 +766,7 @@ export const config: WebdriverIO.Config = {
 
 ![Serenity BDD Report Example](/img/serenity-bdd-reporter.png)
 
-### تثبيت Serenity/JS
+### تثبيت Serenity/JS {#installing-serenityjs}
 
 لإضافة Serenity/JS إلى [مشروع WebdriverIO قائم](https://webdriver.io/docs/gettingstarted)، قم بتثبيت وحدات Serenity/JS التالية من NPM:
 
@@ -782,7 +782,7 @@ npm install @serenity-js/{core,web,webdriverio,assertions,console-reporter,seren
 - [`@serenity-js/console-reporter`](https://serenity-js.org/api/console-reporter/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io)
 
-### تكوين Serenity/JS
+### تكوين Serenity/JS {#configuring-serenityjs}
 
 لتفعيل التكامل مع Serenity/JS، قم بتكوين WebdriverIO على النحو التالي:
 
@@ -894,7 +894,7 @@ export const config = {
 - [خيارات إعدادات Mocha في Serenity/JS](https://serenity-js.org/api/mocha-adapter/interface/MochaConfig/?pk_campaign=wdio8&pk_source=webdriver.io)
 - [ملف إعدادات WebdriverIO](configurationfile)
 
-### إنتاج تقارير Serenity BDD والوثائق الحية
+### إنتاج تقارير Serenity BDD والوثائق الحية {#producing-serenity-bdd-reports-and-living-documentation}
 
 يتم إنشاء [تقارير Serenity BDD والوثائق الحية](https://serenity-bdd.github.io/docs/reporting/the_serenity_reports) بواسطة [Serenity BDD CLI](https://github.com/serenity-bdd/serenity-core/tree/main/serenity-cli)،
 وهو برنامج Java يتم تنزيله وإدارته بواسطة الوحدة [`@serenity-js/serenity-bdd`](https://serenity-js.org/api/serenity-bdd/?pk_campaign=wdio8&pk_source=webdriver.io).
@@ -927,7 +927,7 @@ export const config = {
 - أمثلة التكوين في [وثائق API الخاصة بـ `SerenityBDDReporter`](https://serenity-js.org/api/serenity-bdd/class/SerenityBDDReporter/?pk_campaign=wdio8&pk_source=webdriver.io)،
 - [أمثلة Serenity/JS على GitHub](https://github.com/serenity-js/serenity-js/tree/main/examples).
 
-### استخدام واجهات برمجة نمط Screenplay في Serenity/JS
+### استخدام واجهات برمجة نمط Screenplay في Serenity/JS {#using-serenityjs-screenplay-pattern-apis}
 
 يُعد [نمط Screenplay](https://serenity-js.org/handbook/design/screenplay-pattern/?pk_campaign=wdio8&pk_source=webdriver.io) نهجًا مبتكرًا يتمحور حول المستخدم لكتابة اختبارات قبول مؤتمتة عالية الجودة. فهو يوجهك نحو الاستخدام الفعّال لطبقات التجريد،
 ويساعد سيناريوهات الاختبار الخاصة بك على التقاط المصطلحات التجارية لمجالك، ويشجع على عادات جيدة في الاختبار وهندسة البرمجيات لدى فريقك.

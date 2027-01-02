@@ -14,7 +14,7 @@ Följande anpassade kommandon tillhandahålls och läggs till i `browser/driver`
 -   [`await browser.ocrClickOnText`](./ocr-click-on-text.md)
 -   [`await browser.ocrSetValue`](./ocr-set-value.md)
 
-### Hur fungerar det
+### Hur fungerar det {#how-does-it-work}
 
 Den här tjänsten kommer att
 

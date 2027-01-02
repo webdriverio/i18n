@@ -6,7 +6,7 @@ description: "Thiết lập browser runner của WebdriverIO cho dự án React 
 
 [React](https://reactjs.org/) giúp việc tạo giao diện người dùng tương tác trở nên dễ dàng. Hãy thiết kế các view đơn giản cho từng trạng thái trong ứng dụng của bạn, và React sẽ cập nhật và render hiệu quả đúng những component cần thiết khi dữ liệu của bạn thay đổi. Bạn có thể kiểm thử các component React trực tiếp trong một trình duyệt thực bằng WebdriverIO và [browser runner](/docs/runner#browser-runner) của nó.
 
-## Thiết lập
+## Thiết lập {#setup}
 
 Để thiết lập WebdriverIO trong dự án React của bạn, hãy làm theo [hướng dẫn](/docs/component-testing#set-up) trong tài liệu về component testing của chúng tôi. Hãy đảm bảo chọn `react` làm preset trong các tùy chọn runner của bạn, ví dụ:
 
@@ -39,7 +39,7 @@ Sau đó, bạn có thể bắt đầu chạy kiểm thử bằng lệnh:
 npx wdio run ./wdio.conf.js
 ```
 
-## Viết kiểm thử
+## Viết kiểm thử {#writing-tests}
 
 Giả sử bạn có component React sau:
 

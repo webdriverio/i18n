@@ -13,7 +13,7 @@ Todas as ações do `wdio session`. As flags globais se aplicam a todas elas. O 
 npx wdio session <action> [arguments] [flags]
 ```
 
-## Flags globais
+## Flags globais {#global-flags}
 
 | Flag | Descrição |
 | --- | --- |
@@ -25,7 +25,7 @@ npx wdio session <action> [arguments] [flags]
 
 Códigos de saída: 0 sucesso, 1 a ação ou seu código falhou, 2 erro de uso, 3 dependência ou credenciais ausentes, 4 nenhuma sessão com esse nome.
 
-## `open`
+## `open` {#open}
 
 Inicia uma sessão: browser, android, ios, macos, windows, electron, tauri, dioxus ou um arquivo de configuração do wdio.
 
@@ -124,7 +124,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 Veja também: [`snapshot`](#snapshot), [`close`](#close), [`doctor`](#doctor).
 
-## `close`
+## `close` {#close}
 
 Encerra a sessão e para o seu daemon.
 
@@ -153,7 +153,7 @@ npx wdio session close --all --clean
 
 Veja também: [`open`](#open), [`list`](#list).
 
-## `list`
+## `list` {#list}
 
 Lista as sessões em execução.
 
@@ -172,7 +172,7 @@ npx wdio session list
 
 Veja também: [`info`](#info), [`status`](#status).
 
-## `info`
+## `info` {#info}
 
 Mostra os detalhes da sessão.
 
@@ -191,7 +191,7 @@ npx wdio session info
 
 Veja também: [`list`](#list), [`get`](#get).
 
-## `restart`
+## `restart` {#restart}
 
 Fecha e reabre com o mesmo target e as mesmas flags.
 
@@ -210,7 +210,7 @@ npx wdio session restart
 
 Veja também: [`open`](#open), [`close`](#close).
 
-## `status`
+## `status` {#status}
 
 Sai com 0 se a sessão estiver em execução, 4 se não estiver.
 
@@ -227,7 +227,7 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 Veja também: [`list`](#list), [`open`](#open).
 
-## `exec`
+## `exec` {#exec}
 
 Executa código WebdriverIO a partir do stdin, de -e ou de um arquivo.
 
@@ -279,7 +279,7 @@ npx wdio session exec ./scripts/login.ts
 
 Veja também: [`helpers`](#helpers), [`history`](#history), [`export`](#export).
 
-## `helpers`
+## `helpers` {#helpers}
 
 Lista os helpers do projeto em .wdio/helpers.
 
@@ -307,7 +307,7 @@ npx wdio session helpers --reload
 
 Veja também: [`exec`](#exec), [`export`](#export).
 
-## `snapshot`
+## `snapshot` {#snapshot}
 
 Snapshot de acessibilidade com refs. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -368,7 +368,7 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 Veja também: [`find`](#find), [`diff`](#diff), [`screenshot`](#screenshot).
 
-## `read`
+## `read` {#read}
 
 Lê o texto da página como Markdown. Aplica-se a web.
 
@@ -398,7 +398,7 @@ npx wdio session read --scope e12
 
 Veja também: [`find`](#find), [`snapshot`](#snapshot), [`get`](#get).
 
-## `find`
+## `find` {#find}
 
 Pesquisa texto em um snapshot novo. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -437,7 +437,7 @@ npx wdio session find "^\s*link" --regex --context 0
 
 Veja também: [`snapshot`](#snapshot), [`wait`](#wait).
 
-## `diff`
+## `diff` {#diff}
 
 Compara um snapshot novo com o anterior. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -467,7 +467,7 @@ npx wdio session diff --baseline before.yml
 
 Veja também: [`snapshot`](#snapshot), [`find`](#find).
 
-## `screenshot`
+## `screenshot` {#screenshot}
 
 Salva um PNG do viewport, de um elemento ou da página inteira. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -505,7 +505,7 @@ npx wdio session screenshot --full
 
 Veja também: [`visual`](#visual), [`pdf`](#pdf), [`snapshot`](#snapshot).
 
-## `pdf`
+## `pdf` {#pdf}
 
 Salva a página atual como PDF. Aplica-se a web.
 
@@ -536,7 +536,7 @@ npx wdio session pdf report.pdf
 
 Veja também: [`screenshot`](#screenshot).
 
-## `source`
+## `source` {#source}
 
 Salva o HTML da página ou o XML do app. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -561,7 +561,7 @@ npx wdio session source --path page.html
 
 Veja também: [`snapshot`](#snapshot), [`get`](#get).
 
-## `get`
+## `get` {#get}
 
 Lê texto, html, valor, um atributo, o título, a URL, uma contagem ou uma box. Aplica-se a web.
 
@@ -600,7 +600,7 @@ npx wdio session get count "aria/Remove"
 
 Veja também: [`is`](#is), [`wait`](#wait), [`exec`](#exec).
 
-## `is`
+## `is` {#is}
 
 Verifica se um elemento está visível, habilitado ou marcado. Aplica-se a web.
 
@@ -629,7 +629,7 @@ npx wdio session is enabled "aria/Place order"
 
 Veja também: [`get`](#get), [`wait`](#wait).
 
-## `logs`
+## `logs` {#logs}
 
 Exibe logs do console, erros de página, rede e dispositivo desde a última chamada. Aplica-se a web, mobile nativo.
 
@@ -661,7 +661,7 @@ npx wdio session logs --since 30s --peek
 
 Veja também: [`requests`](#requests).
 
-## `navigate`
+## `navigate` {#navigate}
 
 Abre uma URL. Aplica-se a web.
 
@@ -689,7 +689,7 @@ npx wdio session navigate example.com
 
 Veja também: [`back`](#back), [`reload`](#reload), [`wait`](#wait).
 
-## `back`
+## `back` {#back}
 
 Volta. Aplica-se a web.
 
@@ -706,7 +706,7 @@ npx wdio session back
 
 Veja também: [`forward`](#forward), [`navigate`](#navigate).
 
-## `forward`
+## `forward` {#forward}
 
 Avança. Aplica-se a web.
 
@@ -723,7 +723,7 @@ npx wdio session forward
 
 Veja também: [`back`](#back), [`navigate`](#navigate).
 
-## `reload`
+## `reload` {#reload}
 
 Recarrega a página. Aplica-se a web.
 
@@ -740,7 +740,7 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 Veja também: [`navigate`](#navigate), [`wait`](#wait).
 
-## `wait`
+## `wait` {#wait}
 
 Espera por um elemento, texto, uma URL, um estado de carregamento, uma condição ou alguns milissegundos. Aplica-se a web.
 
@@ -793,7 +793,7 @@ npx wdio session wait 500
 
 Veja também: [`find`](#find), [`is`](#is), [`get`](#get).
 
-## `click`
+## `click` {#click}
 
 Clica em um elemento. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -838,7 +838,7 @@ npx wdio session click 320,480
 
 Veja também: [`tap`](#tap), [`fill`](#fill), [`wait`](#wait), [`snapshot`](#snapshot).
 
-## `tap`
+## `tap` {#tap}
 
 Toca em um elemento (mobile). Aplica-se a mobile nativo.
 
@@ -861,7 +861,7 @@ npx wdio session tap e2
 
 Veja também: [`click`](#click), [`long-press`](#long-press), [`swipe`](#swipe).
 
-## `fill`
+## `fill` {#fill}
 
 Substitui o valor de um input. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -890,7 +890,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 Veja também: [`type`](#type), [`press`](#press), [`select`](#select), [`check`](#check).
 
-## `type`
+## `type` {#type}
 
 Digita em um elemento ou no elemento com foco. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -918,7 +918,7 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 Veja também: [`fill`](#fill), [`press`](#press), [`focus`](#focus).
 
-## `press`
+## `press` {#press}
 
 Pressiona teclas, ex.: Enter, Control+a. Aplica-se a web, desktop nativo.
 
@@ -958,7 +958,7 @@ npx wdio session press Shift+Tab
 
 Veja também: [`type`](#type), [`fill`](#fill).
 
-## `select`
+## `select` {#select}
 
 Seleciona uma opção de um `<select>`. Aplica-se a web.
 
@@ -991,7 +991,7 @@ npx wdio session select e6 de --by value
 
 Veja também: [`fill`](#fill), [`check`](#check).
 
-## `upload`
+## `upload` {#upload}
 
 Define um input de arquivo. Aplica-se a web.
 
@@ -1017,7 +1017,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 Veja também: [`fill`](#fill).
 
-## `hover`
+## `hover` {#hover}
 
 Move o ponteiro sobre um elemento. Aplica-se a web, desktop nativo.
 
@@ -1040,7 +1040,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 Veja também: [`click`](#click).
 
-## `focus`
+## `focus` {#focus}
 
 Coloca o foco em um elemento. Aplica-se a web.
 
@@ -1063,7 +1063,7 @@ npx wdio session focus e5
 
 Veja também: [`type`](#type), [`press`](#press).
 
-## `check`
+## `check` {#check}
 
 Marca um checkbox ou radio. Aplica-se a web.
 
@@ -1088,7 +1088,7 @@ npx wdio session check e7
 
 Veja também: [`uncheck`](#uncheck), [`is`](#is).
 
-## `uncheck`
+## `uncheck` {#uncheck}
 
 Desmarca um checkbox. Aplica-se a web.
 
@@ -1113,7 +1113,7 @@ npx wdio session uncheck e7
 
 Veja também: [`check`](#check), [`is`](#is).
 
-## `drag`
+## `drag` {#drag}
 
 Arrasta um elemento sobre outro. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -1137,7 +1137,7 @@ npx wdio session drag e3 e9
 
 Veja também: [`scroll`](#scroll).
 
-## `scroll`
+## `scroll` {#scroll}
 
 Rola um elemento até ficar visível ou rola a página. Aplica-se a web.
 
@@ -1174,7 +1174,7 @@ npx wdio session scroll down --px 1200
 
 Veja também: [`swipe`](#swipe), [`snapshot`](#snapshot).
 
-## `swipe`
+## `swipe` {#swipe}
 
 Desliza na tela (mobile). Aplica-se a mobile nativo.
 
@@ -1203,7 +1203,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 Veja também: [`scroll`](#scroll), [`tap`](#tap).
 
-## `long-press`
+## `long-press` {#long-press}
 
 Pressiona um elemento por um longo tempo (mobile). Aplica-se a mobile nativo.
 
@@ -1232,7 +1232,7 @@ npx wdio session long-press e4 --duration 1500
 
 Veja também: [`tap`](#tap).
 
-## `tabs`
+## `tabs` {#tabs}
 
 Lista, abre, alterna ou fecha abas. Aplica-se a web.
 
@@ -1267,7 +1267,7 @@ npx wdio session tabs close 1
 
 Veja também: [`windows`](#windows), [`frame`](#frame).
 
-## `windows`
+## `windows` {#windows}
 
 Lista ou alterna janelas. Aplica-se a web, desktop nativo.
 
@@ -1294,7 +1294,7 @@ npx wdio session windows switch 1
 
 Veja também: [`tabs`](#tabs).
 
-## `frame`
+## `frame` {#frame}
 
 Entra em um iframe, no frame pai ou no topo. Aplica-se a web.
 
@@ -1322,7 +1322,7 @@ npx wdio session frame top
 
 Veja também: [`tabs`](#tabs), [`snapshot`](#snapshot).
 
-## `contexts`
+## `contexts` {#contexts}
 
 Lista ou alterna contextos native/webview. Aplica-se a mobile nativo.
 
@@ -1349,7 +1349,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 Veja também: [`snapshot`](#snapshot).
 
-## `dialog`
+## `dialog` {#dialog}
 
 Aceita, descarta ou reporta um diálogo aberto. Aplica-se a web, mobile nativo.
 
@@ -1386,7 +1386,7 @@ npx wdio session dialog accept --text "Ada"
 
 Veja também: [`click`](#click).
 
-## `app`
+## `app` {#app}
 
 Inicia, encerra, instala ou consulta um app. Aplica-se a mobile nativo, desktop nativo.
 
@@ -1413,7 +1413,7 @@ npx wdio session app state com.example.shop
 
 Veja também: [`deeplink`](#deeplink), [`background`](#background).
 
-## `deeplink`
+## `deeplink` {#deeplink}
 
 Abre um deep link. Aplica-se a mobile nativo.
 
@@ -1442,7 +1442,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 Veja também: [`app`](#app).
 
-## `rotate`
+## `rotate` {#rotate}
 
 Gira o dispositivo. Aplica-se a mobile nativo.
 
@@ -1463,7 +1463,7 @@ npx wdio session rotate <orientation>
 npx wdio session rotate landscape
 ```
 
-## `keyboard`
+## `keyboard` {#keyboard}
 
 Oculta o teclado na tela. Aplica-se a mobile nativo.
 
@@ -1484,7 +1484,7 @@ npx wdio session keyboard <sub>
 npx wdio session keyboard hide
 ```
 
-## `background`
+## `background` {#background}
 
 Envia o app para segundo plano. Aplica-se a mobile nativo.
 
@@ -1507,7 +1507,7 @@ npx wdio session background 3
 
 Veja também: [`app`](#app).
 
-## `lock`
+## `lock` {#lock}
 
 Bloqueia o dispositivo. Aplica-se a mobile nativo.
 
@@ -1524,7 +1524,7 @@ npx wdio session lock
 
 Veja também: [`unlock`](#unlock).
 
-## `unlock`
+## `unlock` {#unlock}
 
 Desbloqueia o dispositivo. Aplica-se a mobile nativo.
 
@@ -1541,7 +1541,7 @@ npx wdio session unlock
 
 Veja também: [`lock`](#lock).
 
-## `geolocation`
+## `geolocation` {#geolocation}
 
 Define a geolocalização. Aplica-se a web, mobile nativo.
 
@@ -1571,7 +1571,7 @@ npx wdio session geolocation 52.52 13.405
 
 Veja também: [`emulate`](#emulate).
 
-## `emulate`
+## `emulate` {#emulate}
 
 Emula um dispositivo, viewport, rede, cpu, relógio ou um escopo de emulação BiDi. Aplica-se a web.
 
@@ -1622,7 +1622,7 @@ npx wdio session emulate reset
 
 Veja também: [`geolocation`](#geolocation), [`screenshot`](#screenshot).
 
-## `requests`
+## `requests` {#requests}
 
 Lista as requisições de rede capturadas (BiDi). Aplica-se a web.
 
@@ -1651,7 +1651,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 Veja também: [`mock`](#mock), [`logs`](#logs).
 
-## `mock`
+## `mock` {#mock}
 
 Simula respostas para um padrão de URL (BiDi). Aplica-se a web.
 
@@ -1693,7 +1693,7 @@ npx wdio session mock "**/*.png" --abort
 
 Veja também: [`unmock`](#unmock), [`requests`](#requests).
 
-## `unmock`
+## `unmock` {#unmock}
 
 Remove mocks. Aplica-se a web.
 
@@ -1725,7 +1725,7 @@ npx wdio session unmock --all
 
 Veja também: [`mock`](#mock).
 
-## `cookies`
+## `cookies` {#cookies}
 
 Obtém, define ou limpa cookies. Aplica-se a web.
 
@@ -1772,7 +1772,7 @@ npx wdio session cookies clear
 
 Veja também: [`storage`](#storage), [`state`](#state).
 
-## `storage`
+## `storage` {#storage}
 
 Obtém, define ou limpa o localStorage (ou sessionStorage). Aplica-se a web.
 
@@ -1811,7 +1811,7 @@ npx wdio session storage clear --session-storage
 
 Veja também: [`cookies`](#cookies), [`state`](#state).
 
-## `state`
+## `state` {#state}
 
 Salva ou carrega cookies e armazenamento. Aplica-se a web.
 
@@ -1840,7 +1840,7 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 Veja também: [`cookies`](#cookies), [`storage`](#storage).
 
-## `visual`
+## `visual` {#visual}
 
 Snapshots visuais por meio do @wdio/visual-service. Aplica-se a web, mobile nativo, desktop nativo.
 
@@ -1882,7 +1882,7 @@ npx wdio session visual accept cart
 
 Veja também: [`screenshot`](#screenshot).
 
-## `trace`
+## `trace` {#trace}
 
 Grava cada passo com screenshots e snapshots.
 
@@ -1917,7 +1917,7 @@ npx wdio session trace stop
 
 Veja também: [`record`](#record), [`history`](#history).
 
-## `record`
+## `record` {#record}
 
 Grava um vídeo. Aplica-se a web, mobile nativo.
 
@@ -1950,7 +1950,7 @@ npx wdio session record stop --path checkout.mp4
 
 Veja também: [`trace`](#trace), [`screenshot`](#screenshot).
 
-## `history`
+## `history` {#history}
 
 Exibe os passos gravados.
 
@@ -1978,7 +1978,7 @@ npx wdio session history --clear
 
 Veja também: [`export`](#export), [`exec`](#exec).
 
-## `export`
+## `export` {#export}
 
 Gera uma spec a partir do histórico.
 
@@ -2009,7 +2009,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 Veja também: [`history`](#history), [`helpers`](#helpers).
 
-## `resume`
+## `resume` {#resume}
 
 Continua um teste pausado por wdio run --debug=agent.
 
@@ -2028,7 +2028,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 Veja também: [`close`](#close), [`list`](#list).
 
-## `doctor`
+## `doctor` {#doctor}
 
 Verifica o seu ambiente.
 
@@ -2056,7 +2056,7 @@ npx wdio session doctor android
 
 Veja também: [`open`](#open).
 
-## `skill`
+## `skill` {#skill}
 
 Exibe a skill do agente.
 

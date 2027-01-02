@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools は、エンドツーエンドのブラウザテストに、自動化の実行・デバッグ・検査のための開発者ツール UI を提供します。DOM リプレイ、コマンドごとのスクリーンショット、ネットワークとコンソールのキャプチャ、セッションのスクリーンキャストなどの機能を備えています。DevTools には 2 つのモードがあります。**ライブモード**では、テストの実行中にインタラクティブな[ダッシュボード](/docs/devtools/dashboard)がブラウザウィンドウで開き、テストをリアルタイムで確認したり再実行したりできます。**トレースモード**では UI を使用せず、ポータブルでオフラインの[トレースアーティファクト](/docs/devtools/wdio/trace-mode)（`trace.zip`）を書き出します。これは後で `show-trace` プレーヤーで開くことができ、CI に最適です。このページではライブモードをすぐに使い始める方法を紹介します。トレースモードはオプションを 1 つ変えるだけで利用できます。
 
-## インストールと最初の実行
+## インストールと最初の実行 {#install--first-run}
 
 使用するアダプターを選んでインストールし、以下の最小限の設定を追加してください。いつもどおりテストを実行すると、DevTools ダッシュボードが新しいブラウザウィンドウで自動的に開きます。
 
@@ -150,7 +150,7 @@ pytest --devtools-trace tests/    # 代わりにトレースアーカイブを�
 </TabItem>
 </Tabs>
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - **失敗したテストをデバッグする**：[WebdriverIO](/docs/devtools/debug-webdriverio-tests)、[Selenium](/docs/devtools/debug-selenium-tests)、[Nightwatch](/docs/devtools/debug-nightwatch-tests) 向けの、ローカル環境および CI でのステップバイステップガイド。
 - **[トレースモード](/docs/devtools/wdio/trace-mode)** — `mode: 'trace'` を設定すると UI を使用せず、CI 向けにポータブルでオフラインのトレースアーティファクトを生成します。

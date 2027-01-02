@@ -25,7 +25,7 @@ O layout de texto de um snapshot, e o formato que `--json` imprime para ele, sã
 
 :::
 
-## O que executar
+## O que executar {#what-to-run}
 
 | Comando | Use para |
 | --- | --- |
@@ -37,7 +37,7 @@ O layout de texto de um snapshot, e o formato que `--json` imprime para ele, sã
 
 `snapshot` sem `--interactive` inclui mais da árvore. Prefira `--interactive` quando estiver prestes a clicar ou digitar.
 
-## O que uma ação alterou
+## O que uma ação alterou {#what-an-action-changed}
 
 Em uma sessão web, `open` imprime o snapshot interativo da página que abriu, e toda ação que pode alterar a página (`click`, `fill`, `type`, `press`, `select`, `check`, `navigate`, `frame`, …) informa o que mudou:
 
@@ -51,7 +51,7 @@ Quando a ação abriu uma aba, o relatório informa isso (`Opened a new tab [1]:
 
 Na mesma página, você recebe as linhas novas ou alteradas com suas refs, incluindo texto que não é interativo, como o status acima. Após uma navegação, você recebe os elementos interativos da nova página ou, no caso de uma página grande, um resumo de uma linha que aponta para `find`. Assim, você raramente precisa de um `snapshot` separado após uma ação. Defina `WDIO_SESSION_CHANGES=0` para desativar o relatório e passe `open --no-snapshot` para pular o snapshot após `open`.
 
-## Frames
+## Frames {#frames}
 
 Em uma sessão WebDriver BiDi, o snapshot mostra o conteúdo dos iframes da página, incluindo os cross-origin, abaixo do iframe em que estão:
 
@@ -63,7 +63,7 @@ Em uma sessão WebDriver BiDi, o snapshot mostra o conteúdo dos iframes da pág
 
 Ações sobre essas refs entram no frame, agem e voltam para a página, e o código impresso faz o mesmo. São mostrados até cinco iframes, cada um cortado em 300 elementos; `frame e4` e `snapshot` mostram todo o conteúdo de um frame que foi cortado. Iframes menores que 100 pixels quadrados, como pixels de rastreamento, são omitidos.
 
-## Shadow DOM e elementos clicáveis sem role
+## Shadow DOM e elementos clicáveis sem role {#shadow-dom-and-clickable-elements-without-a-role}
 
 Com WebDriver BiDi, o snapshot também abrange shadow roots fechadas, e elementos que têm apenas um listener de clique (um ícone conectado com `addEventListener`) recebem uma ref. Esse tipo de elemento não tem nome acessível, então o snapshot o descreve:
 
@@ -73,7 +73,7 @@ Com WebDriver BiDi, o snapshot também abrange shadow roots fechadas, e elemento
 
 No Android, iOS, macOS e Windows, o snapshot vem do page source do Appium. Dois controles que compartilham um accessibility id permanecem como refs separadas quando o restante de seus seletores difere. `snapshot --scope e3` limita a árvore a essa ref.
 
-## Controles repetidos
+## Controles repetidos {#repeated-controls}
 
 Quando vários controles compartilham um role e um nome, como o botão "Add to cart" de cada linha em uma tabela de produtos, a linha da ref termina com `∈ "<text>"`, o texto da linha, card ou item de lista que contém esse controle e nenhum outro com o mesmo nome:
 
@@ -83,7 +83,7 @@ Quando vários controles compartilham um role e um nome, como o botão "Add to c
 
 O texto é cortado em 80 caracteres. Um controle cujo item é um landmark da página (um link "Sign in" tanto no cabeçalho quanto no rodapé) não recebe nenhum. O rótulo de um controle de formulário visível não é listado: o controle carrega o nome.
 
-## Toques nativos
+## Toques nativos {#native-taps}
 
 Sessões web usam `click`. Sessões mobile e de desktop nativo usam `tap` na mesma ref:
 
@@ -93,7 +93,7 @@ npx wdio session snapshot --interactive
 npx wdio session tap e3
 ```
 
-## Solução de problemas
+## Solução de problemas {#troubleshooting}
 
 | Mensagem | O que fazer |
 | --- | --- |
@@ -102,7 +102,7 @@ npx wdio session tap e3
 | `NO_MATCH` | `find` não encontrou esse texto. Tire um snapshot e leia os nomes que realmente estão lá. |
 | `NOT_EDITABLE` | O alvo do `fill` não é um campo editável e não tem um único campo editável dentro dele (ou por trás de `aria-controls`/`aria-owns`/label). Execute `snapshot --scope <target>` e preencha a ref do campo. |
 
-## Próximos passos
+## Próximos passos {#next-steps}
 
 - [Executar código](/docs/session/exec) — asserções e etapas que são mais do que um comando
 - [Comandos](/docs/session-commands) — flags de `snapshot`, `find`, `diff`, `screenshot` e `source`

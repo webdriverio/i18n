@@ -14,7 +14,7 @@ description: "DevToolsのMetadataタブで各ブラウザセッションのケ�
 
 これは、環境固有の失敗の診断、正しいケイパビリティが適用されたかの検証、そしてマルチセッションテストがどのように動作したかを理解するうえで非常に役立ちます。
 
-## デモ
+## デモ {#demo}
 
-### 📋 メタデータ
+### 📋 メタデータ {#-metadata}
 ![Metadata Demo](/img/devtools/metadata.gif)

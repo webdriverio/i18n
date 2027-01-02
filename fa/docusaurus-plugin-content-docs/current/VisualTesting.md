@@ -7,7 +7,7 @@ description: "مقایسه اسکرین‌شات‌های صفحه‌نمایش�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## چه کاری می‌تواند انجام دهد؟
+## چه کاری می‌تواند انجام دهد؟ {#what-can-it-do}
 
 WebdriverIO مقایسه تصاویر را برای صفحه‌نمایش‌ها، المان‌ها یا صفحه کامل برای موارد زیر فراهم می‌کند
 
@@ -64,7 +64,7 @@ v11 رنگ‌ها را به جای YIQ با pixelmatch 8 (فضای رنگی OKLa
 
 :::
 
-## نصب
+## نصب {#installation}
 
 ساده‌ترین راه این است که `@wdio/visual-service` را به عنوان یک dev-dependency در `package.json` خود نگه دارید، از طریق:
 
@@ -78,7 +78,7 @@ npm install --save-dev @wdio/visual-service
 npm install --save-dev @wdio/visual-service@10
 ```
 
-## استفاده
+## استفاده {#usage}
 
 `@wdio/visual-service` را می‌توان به عنوان یک سرویس معمولی استفاده کرد. می‌توانید آن را در فایل پیکربندی خود به صورت زیر تنظیم کنید:
 
@@ -112,7 +112,7 @@ export const config = {
 
 پس از تنظیم در پیکربندی WebdriverIO خود، می‌توانید به [تست‌های خود](/docs/visual-testing/writing-tests) assertionهای بصری اضافه کنید.
 
-### Capabilities
+### Capabilities {#capabilities}
 برای استفاده از ماژول تست بصری، **نیازی به افزودن هیچ گزینه اضافی به capabilities خود ندارید**. با این حال، در برخی موارد ممکن است بخواهید فراداده‌های اضافی مانند `logName` را به تست‌های بصری خود اضافه کنید.
 
 `logName` به شما امکان می‌دهد یک نام سفارشی به هر capability اختصاص دهید که سپس می‌تواند در نام فایل‌های تصویر گنجانده شود. این به ویژه برای تمایز اسکرین‌شات‌های گرفته شده در مرورگرها، دستگاه‌ها یا پیکربندی‌های مختلف مفید است.
@@ -159,7 +159,7 @@ export const config = {
 };
 ```
 
-#### نحوه کار
+#### نحوه کار {#how-it-works}
 1. تنظیم `logName`:
 
     - در بخش `capabilities`، یک `logName` منحصر به فرد به هر مرورگر یا دستگاه اختصاص دهید. به عنوان مثال، `chrome-mac-15` تست‌هایی را که روی Chrome در macOS نسخه 15 اجرا می‌شوند مشخص می‌کند.
@@ -178,7 +178,7 @@ export const config = {
 
     -اگر `logName` در capabilities تنظیم نشده باشد، گزینه `formatImageName` آن را به صورت یک رشته خالی در نام فایل‌ها نشان می‌دهد (`homepage--15-1920x1080.png`)
 
-### WebdriverIO multi-remote
+### WebdriverIO multi-remote {#webdriverio-multi-remote}
 
 ما همچنین از [multi-remote](https://webdriver.io/docs/multiremote/) پشتیبانی می‌کنیم. برای اینکه این به درستی کار کند، مطمئن شوید که `wdio-ics:options` را به
 capabilities خود اضافه می‌کنید، همانطور که در زیر می‌بینید. این اطمینان حاصل می‌کند که هر اسکرین‌شات نام منحصر به فرد خود را خواهد داشت.
@@ -217,7 +217,7 @@ export const config = {
 };
 ```
 
-### اجرای برنامه‌نویسی‌شده
+### اجرای برنامه‌نویسی‌شده {#running-programmatically}
 
 در اینجا یک مثال حداقلی از نحوه استفاده از `@wdio/visual-service` از طریق گزینه‌های `remote` آورده شده است:
 
@@ -250,7 +250,7 @@ await browser.checkFullPageScreen("examplePaged", {});
 await browser.deleteSession();
 ```
 
-### پیمایش با تب در یک وب‌سایت
+### پیمایش با تب در یک وب‌سایت {#tabbing-through-a-website}
 
 می‌توانید بررسی کنید که آیا یک وب‌سایت با استفاده از کلید <kbd>TAB</kbd> صفحه‌کلید قابل دسترسی است یا خیر. تست این بخش از دسترس‌پذیری همیشه یک کار زمان‌بر (دستی) و انجام آن از طریق اتوماسیون بسیار دشوار بوده است.
 با متدهای `saveTabbablePage` و `checkTabbablePage`، اکنون می‌توانید خطوط و نقاطی را روی وب‌سایت خود رسم کنید تا ترتیب پیمایش با تب را تأیید کنید.
@@ -265,7 +265,7 @@ await browser.deleteSession();
 
 :::
 
-#### چگونه کار می‌کند
+#### چگونه کار می‌کند {#how-does-it-work}
 
 هر دو متد یک المان `canvas` روی وب‌سایت شما ایجاد می‌کنند و خطوط و نقاطی رسم می‌کنند تا به شما نشان دهند اگر کاربر نهایی از TAB استفاده کند به کجا می‌رود. پس از آن، یک اسکرین‌شات صفحه کامل ایجاد می‌کند تا نمای کلی خوبی از جریان به شما بدهد.
 
@@ -278,17 +278,17 @@ await browser.deleteSession();
 هنگامی که می‌خواهید جریان پیمایش با تب را با یک تصویر پایه مقایسه کنید، می‌توانید از متد `checkTabbablePage` استفاده کنید. شما **نیازی ندارید** که دو متد را با هم استفاده کنید. اگر قبلاً یک تصویر پایه ایجاد شده باشد، که می‌تواند به طور خودکار با ارائه `autoSaveBaseline: true` هنگام نمونه‌سازی سرویس انجام شود،
 `checkTabbablePage` ابتدا تصویر _واقعی_ را ایجاد می‌کند و سپس آن را با تصویر پایه مقایسه می‌کند.
 
-##### گزینه‌ها
+##### گزینه‌ها {#options}
 
 هر دو متد از همان گزینه‌های `saveFullPageScreen` یا `compareFullPageScreen` استفاده می‌کنند.
 
-#### مثال
+#### مثال {#example}
 
 این مثالی از نحوه کار پیمایش با تب در [وب‌سایت آزمایشی](https://guinea-pig.webdriver.io/image-compare.html) ما است:
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### به‌روزرسانی خودکار اسنپ‌شات‌های بصری ناموفق
+### به‌روزرسانی خودکار اسنپ‌شات‌های بصری ناموفق {#automatically-update-failed-visual-snapshots}
 
 تصاویر پایه را از طریق خط فرمان با افزودن آرگومان `--update-visual-baseline` به‌روزرسانی کنید. این کار
 
@@ -313,11 +313,11 @@ npm run test.local.desktop  --update-visual-baseline
 [0-0] ..........
 ```
 
-## پشتیبانی از Typescript
+## پشتیبانی از Typescript {#typescript-support}
 
 این ماژول شامل پشتیبانی از TypeScript است و به شما امکان می‌دهد هنگام استفاده از سرویس تست بصری از تکمیل خودکار، ایمنی نوع (type safety) و تجربه توسعه‌دهنده بهتر بهره‌مند شوید.
 
-### مرحله ۱: افزودن تعاریف نوع
+### مرحله ۱: افزودن تعاریف نوع {#step-1-add-type-definitions}
 برای اطمینان از اینکه TypeScript انواع ماژول را تشخیص می‌دهد، ورودی زیر را به فیلد types در tsconfig.json خود اضافه کنید:
 
 ```json
@@ -328,7 +328,7 @@ npm run test.local.desktop  --update-visual-baseline
 }
 ```
 
-### مرحله ۲: فعال‌سازی ایمنی نوع برای گزینه‌های سرویس
+### مرحله ۲: فعال‌سازی ایمنی نوع برای گزینه‌های سرویس {#step-2-enable-type-safety-for-service-options}
 برای اعمال بررسی نوع روی گزینه‌های سرویس، پیکربندی WebdriverIO خود را به‌روزرسانی کنید:
 
 ```ts
@@ -357,23 +357,23 @@ export const config = {
 };
 ```
 
-## نیازمندی‌های سیستم
+## نیازمندی‌های سیستم {#system-requirements}
 
-### نسخه ۱۰ و بالاتر (فعلی)
+### نسخه ۱۰ و بالاتر (فعلی) {#version-10-and-up-current}
 
 برای نسخه ۱۰ و بالاتر، این ماژول هیچ وابستگی سیستمی اضافی فراتر از [نیازمندی‌های عمومی پروژه](/docs/gettingstarted#system-requirements) ندارد. از [Pixelmatch](https://github.com/mapbox/pixelmatch) برای مقایسه ادراکی تصاویر و از [fast-png](https://github.com/image-js/fast-png) برای رمزگذاری/رمزگشایی تصاویر استفاده می‌کند. هر دو به طور کامل با JavaScript نوشته شده‌اند و هیچ وابستگی نیتیو ندارند.
 
 نسخه ۱۱ به WebdriverIO v10 و Node.js نسخه 22.23.4+، 24.22.1+ یا 26.12.1+ نیاز دارد. نسخه ۱۰ با WebdriverIO v9 (9.29.1 یا بالاتر) و v10 کار می‌کند.
 
-### نسخه ۵ تا ۹ (قدیمی)
+### نسخه ۵ تا ۹ (قدیمی) {#version-5-to-9-legacy}
 
 نسخه‌های ۵ تا ۹ از [Jimp](https://github.com/jimp-dev/jimp) استفاده می‌کردند، یک کتابخانه پردازش تصویر برای Node که به طور کامل با JavaScript نوشته شده و هیچ وابستگی نیتیو ندارد. هیچ وابستگی سیستمی اضافی مورد نیاز نبود.
 
-### نسخه ۴ و پایین‌تر
+### نسخه ۴ و پایین‌تر {#version-4-and-lower}
 
 برای نسخه ۴ و پایین‌تر، این ماژول به [Canvas](https://github.com/Automattic/node-canvas) متکی است، یک پیاده‌سازی canvas برای Node.js. Canvas به [Cairo](https://cairographics.org/) وابسته است.
 
-#### جزئیات نصب
+#### جزئیات نصب {#installation-details}
 
 به طور پیش‌فرض، فایل‌های باینری برای macOS، Linux و Windows در طول `npm install` پروژه شما دانلود می‌شوند. اگر سیستم‌عامل یا معماری پردازنده پشتیبانی‌شده ندارید، ماژول روی سیستم شما کامپایل خواهد شد. این کار به چندین وابستگی از جمله Cairo و Pango نیاز دارد.
 

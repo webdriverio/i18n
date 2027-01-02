@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 :speech_balloon: [Канал #wdi5 в Slack](https://openui5.slack.com/) - это место для дружеского общения и обсуждения `wdi5` ([ссылка для регистрации](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/))  
 :mega: следите за [Discussions](https://github.com/ui5-community/wdi5/discussions), аккаунтом [@\_wdi5\_ в Twitter](https://twitter.com/_wdi5_) и аккаунтом [@\_wdi5\_ в FOSStodon](https://fosstodon.org/@_wdi5_) для получения объявлений  
 
-## Руководящий комитет
+## Руководящий комитет {#steering-committee}
 
 `wdi5` управляется отличной группой людей, которые принимают решения о стратегии и следующих шагах для инструмента (в алфавитном порядке фамилий):
 
@@ -31,7 +31,7 @@ import TabItem from '@theme/TabItem';
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### Бывшие члены комитета
+### Бывшие члены комитета {#former-committee-members}
 
 Спасибо за то, что сопровождали наш путь! 🏅
 
@@ -39,7 +39,7 @@ import TabItem from '@theme/TabItem';
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - Июль 2022..Октябрь 2022
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - Октябрь 2022..Октябрь 2023
 
-## Благодарности
+## Благодарности {#credits}
 
 :raised_hands: за предоставление инфраструктуры:
 
@@ -48,7 +48,7 @@ import TabItem from '@theme/TabItem';
 
 (обратная связь на <a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>)
 
-## Лицензия
+## Лицензия {#license}
 
 Этот проект имеет двойную лицензию - Apache 2.0 и производную лицензию Beer-ware 🍺. Официальной лицензией является Apache 2.0, но в конечном итоге вы можете выбрать одну из них, если используете эту работу.
 

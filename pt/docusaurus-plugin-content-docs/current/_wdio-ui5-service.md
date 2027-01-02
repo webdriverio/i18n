@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 :speech_balloon: O [canal #wdi5 no slack](https://openui5.slack.com/) é um lugar para conversas amigáveis motivadas pela curiosidade sobre o `wdi5` ([link de inscrição](https://ui5-slack-invite.cfapps.eu10.hana.ondemand.com/))  
 :mega: acompanhe as [Discussões](https://github.com/ui5-community/wdi5/discussions), a [conta do twitter @\_wdi5\_](https://twitter.com/_wdi5_) e a [conta do FOSStodon @\_wdi5\_](https://fosstodon.org/@_wdi5_) para anúncios  
 
-## Comitê Diretor
+## Comitê Diretor {#steering-committee}
 
 O `wdi5` é governado por um ótimo grupo de pessoas que decidem sobre a estratégia e os próximos passos para a ferramenta (em ordem alfabética de sobrenome):
 
@@ -31,7 +31,7 @@ O `wdi5` é governado por um ótimo grupo de pessoas que decidem sobre a estrat�
 - Sebastian Wolf [@SebastianWolf-SAP](https://github.com/SebastianWolf-SAP)
 - Marian Zeis [@marianfoo](https://github.com/marianfoo)
 
-### Ex-Membros do Comitê
+### Ex-Membros do Comitê {#former-committee-members}
 
 Obrigado por terem acompanhado nossa jornada! 🏅
 
@@ -39,7 +39,7 @@ Obrigado por terem acompanhado nossa jornada! 🏅
 - Peder Hveem Alsvik [@ph-alsvik](https://github.com/ph-alsvik) - Julho 2022..Outubro 2022
 - Nicholas O'Malley [@aiopa](https://github.com/aiopa) - Outubro 2022..Outubro 2023
 
-## Créditos
+## Créditos {#credits}
 
 :raised_hands: por nos fornecer infraestrutura:
 
@@ -48,7 +48,7 @@ Obrigado por terem acompanhado nossa jornada! 🏅
 
 (ping de volta para <a rel="me" href="https://fosstodon.org/@_wdi5_">Mastodon</a>)
 
-## Licença
+## Licença {#license}
 
 Este trabalho possui licença dupla sob Apache 2.0 e a Derived Beer-ware 🍺 License. A licença oficial será Apache 2.0, mas finalmente você pode escolher entre uma delas se usar este trabalho.
 

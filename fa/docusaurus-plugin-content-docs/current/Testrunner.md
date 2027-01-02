@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 برای مشاهده همه گزینه‌های `wdio.conf.ts` به [فایل پیکربندی](/docs/configurationfile) مراجعه کنید.
 
-## دستورات
+## دستورات {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 هر دستور گزینه‌های خود را با `--help` نمایش می‌دهد، برای مثال `npx wdio run --help`.
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 دستور `config` ویزارد پیکربندی را اجرا می‌کند و بر اساس پاسخ‌های شما یک فایل `wdio.conf.ts` (یا `wdio.conf.js`) ایجاد می‌کند.
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 `npx wdio config --help` فهرست flagهای ویزارد و مقادیری که می‌پذیرند را نمایش می‌دهد. استفاده از flag برای سؤالی که ویزارد در تنظیمات شما نمی‌پرسد خطا محسوب می‌شود، و همین‌طور مقداری که ویزارد ارائه نمی‌دهد. برای مثال‌ها به [پاسخ به ویزارد با flagها](/docs/gettingstarted#answer-the-wizard-with-flags) مراجعه کنید.
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > این دستور پیش‌فرض برای اجرای پیکربندی شماست.
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` تنظیم [`tsConfigPath`](/docs/configurationfile) در پیکربندی شما را بازنویسی می‌کند. برای اینکه ببینید WebdriverIO چگونه specهای شما را با `tsx` کامپایل می‌کند، به [TypeScript](/docs/typescript) مراجعه کنید.
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 دستور `install` یک گزارش‌دهنده، سرویس، فریمورک، افزونه یا runner را به یک پروژه موجود اضافه می‌کند. این دستور بسته را نصب می‌کند، آن را به `package.json` شما اضافه می‌کند و فایل پیکربندی شما را به‌روزرسانی می‌کند.
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` همه بسته‌های پشتیبانی‌شده را همراه با نام npm آن‌ها نمایش می‌دهد.
 
-#### فهرست سرویس‌های پشتیبانی‌شده
+#### فهرست سرویس‌های پشتیبانی‌شده {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### فهرست گزارش‌دهنده‌های پشتیبانی‌شده
+#### فهرست گزارش‌دهنده‌های پشتیبانی‌شده {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### فهرست فریمورک‌های پشتیبانی‌شده
+#### فهرست فریمورک‌های پشتیبانی‌شده {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### فهرست افزونه‌ها و runnerهای پشتیبانی‌شده
+#### فهرست افزونه‌ها و runnerهای پشتیبانی‌شده {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 دستور `repl` یک WebDriver session را آغاز می‌کند و یک prompt تعاملی باز می‌کند که در آن دستورات WebdriverIO را اجرا می‌کنید. از آن برای امتحان selectorها و دستورات بدون نوشتن spec استفاده کنید. برای اطلاعات بیشتر به [رابط REPL](/docs/repl) مراجعه کنید.
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 دستور `session` یک مرورگر، اپلیکیشن موبایل یا اپلیکیشن دسکتاپ را از طریق shell کنترل می‌کند، با یک دستور در هر فراخوانی. این دستور برای عامل‌های کدنویسی ساخته شده است: آن‌ها یک session باز می‌کنند، snapshot می‌گیرند، کلیک و تایپ می‌کنند و کارهایی را که انجام داده‌اند به صورت یک تست export می‌کنند. برای روند کار به [wdio session](/docs/session) و برای همه اقدامات به [دستورات wdio session](/docs/session-commands) مراجعه کنید.
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## گام‌های بعدی
+## گام‌های بعدی {#next-steps}
 
 - [فایل پیکربندی](/docs/configurationfile): همه گزینه‌های `wdio.conf.ts`
 - [شروع به کار](/docs/gettingstarted): راه‌اندازی یک پروژه با ویزارد

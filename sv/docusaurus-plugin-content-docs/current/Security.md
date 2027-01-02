@@ -6,7 +6,7 @@ description: "Skydda känslig testdata genom att följa bästa praxis för säke
 
 WebdriverIO har säkerhetsaspekten i åtanke när lösningar tillhandahålls. Nedan följer några sätt att bättre säkra dina tester.
 
-## Bästa praxis
+## Bästa praxis {#best-practice}
 
 - Hårdkoda aldrig känslig data som kan skada din organisation om den exponeras i klartext.
 - Använd en mekanism (till exempel ett valv) för att säkert lagra nycklar och lösenord och hämta dem när du startar dina end-to-end-tester.
@@ -18,13 +18,13 @@ WebdriverIO har säkerhetsaspekten i åtanke när lösningar tillhandahålls. Ne
 
 :::
 
-## Maskera känslig data
+## Maskera känslig data {#masking-sensitive-data}
 
 Om du använder känslig data under dina tester är det viktigt att säkerställa att den inte är synlig för alla, till exempel i loggar. När man använder en molnleverantör är dessutom privata nycklar ofta inblandade. Denna information måste maskeras i loggar, rapportörer och andra beröringspunkter. Nedan följer några maskeringslösningar för att köra tester utan att exponera dessa värden.
 
-### WebDriverIO
+### WebDriverIO {#webdriverio}
 
-#### Maskera kommandons textvärde
+#### Maskera kommandons textvärde {#mask-commands-text-value}
 
 Kommandona `addValue` och `setValue` stöder ett booleskt mask-värde för att maskera i loggar samt i rapportörer. Dessutom kommer andra verktyg, såsom prestandaverktyg och tredjepartsverktyg, också att ta emot den maskerade versionen, vilket förbättrar säkerheten.
 
@@ -64,7 +64,7 @@ Lägsta version som krävs:
 
 :::
 
-#### Maskera i WDIO-loggar
+#### Maskera i WDIO-loggar {#mask-in-wdio-logs}
 
 Med konfigurationen `maskingPatterns` kan vi maskera känslig information i WDIO-loggar. Appium-loggar omfattas dock inte.
 
@@ -116,7 +116,7 @@ Lägsta version som krävs:
 För hemligheter som skickas via kommandoraden kan maskeringen misslyckas eftersom filen wdio.conf.ts tolkas senare i exekveringscykeln. Att använda miljövariabler i dessa fall rekommenderas starkt och är mycket säkrare.
 :::
 
-#### Inaktivera WDIO-loggare
+#### Inaktivera WDIO-loggare {#disable-wdio-loggers}
 
 Ett annat sätt att förhindra loggning av känslig data är att sänka eller tysta loggnivån eller inaktivera loggaren.
 Det kan uppnås på följande sätt:
@@ -139,9 +139,9 @@ export const withSilentLogger = async <T>(promise: () => Promise<T>): Promise<T>
 };
 ```
 
-### Tredjepartslösningar
+### Tredjepartslösningar {#thirds-party-solutions}
 
-#### Appium
+#### Appium {#appium}
 Appium erbjuder sin egen maskeringslösning; se [Log filter](https://appium.io/docs/en/latest/guides/log-filters/)
  - Det kan vara knepigt att använda deras lösning. Ett sätt, om möjligt, är att skicka med en token i din sträng, till exempel `@mask@`, och använda den som ett reguljärt uttryck
  - I vissa Appium-versioner loggas värdena också med varje tecken kommaseparerat, så vi behöver vara försiktiga.
@@ -179,7 +179,7 @@ const appium = [
 ] satisfies ServiceEntry;
 ```
 
-#### BrowserStack
+#### BrowserStack {#browserstack}
 
 BrowserStack erbjuder också en viss nivå av maskering för att dölja viss data; se [hide sensitive data](https://www.browserstack.com/docs/automate/selenium/hide-sensitive-data)
  - Tyvärr är lösningen allt-eller-inget, så alla textvärden för de angivna kommandona kommer att maskeras.

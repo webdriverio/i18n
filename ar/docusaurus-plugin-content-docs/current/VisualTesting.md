@@ -7,7 +7,7 @@ description: "قارن لقطات الشاشة للشاشات أو العناص�
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## ما الذي يمكنه فعله؟
+## ما الذي يمكنه فعله؟ {#what-can-it-do}
 
 يوفر WebdriverIO مقارنات للصور على الشاشات أو العناصر أو الصفحة الكاملة لـ
 
@@ -64,7 +64,7 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-## التثبيت
+## التثبيت {#installation}
 
 أسهل طريقة هي الاحتفاظ بـ `@wdio/visual-service` كاعتمادية تطوير (dev-dependency) في ملف `package.json` الخاص بك، عبر:
 
@@ -78,7 +78,7 @@ npm install --save-dev @wdio/visual-service
 npm install --save-dev @wdio/visual-service@10
 ```
 
-## الاستخدام
+## الاستخدام {#usage}
 
 يمكن استخدام `@wdio/visual-service` كخدمة عادية. يمكنك إعدادها في ملف التكوين الخاص بك كما يلي:
 
@@ -112,7 +112,7 @@ export const config = {
 
 بمجرد إعدادها في تكوين WebdriverIO الخاص بك، يمكنك المتابعة وإضافة تأكيدات مرئية إلى [اختباراتك](/docs/visual-testing/writing-tests).
 
-### القدرات (Capabilities)
+### القدرات (Capabilities) {#capabilities}
 لاستخدام وحدة الاختبار المرئي، **لا تحتاج إلى إضافة أي خيارات إضافية إلى القدرات (capabilities) الخاصة بك**. ومع ذلك، في بعض الحالات، قد ترغب في إضافة بيانات وصفية إضافية إلى اختباراتك المرئية، مثل `logName`.
 
 يتيح لك `logName` تعيين اسم مخصص لكل قدرة، والذي يمكن بعد ذلك تضمينه في أسماء ملفات الصور. وهذا مفيد بشكل خاص للتمييز بين لقطات الشاشة الملتقطة عبر متصفحات أو أجهزة أو تكوينات مختلفة.
@@ -159,7 +159,7 @@ export const config = {
 };
 ```
 
-#### كيف يعمل
+#### كيف يعمل {#how-it-works}
 1. إعداد `logName`:
 
     - في قسم `capabilities`، قم بتعيين `logName` فريد لكل متصفح أو جهاز. على سبيل المثال، يحدد `chrome-mac-15` الاختبارات التي تعمل على Chrome على نظام macOS الإصدار 15.
@@ -178,7 +178,7 @@ export const config = {
 
     -إذا لم يتم تعيين `logName` في القدرات، فسيعرضه خيار `formatImageName` كسلسلة فارغة في أسماء الملفات (`homepage--15-1920x1080.png`)
 
-### WebdriverIO متعدد الاتصال عن بُعد (multi-remote)
+### WebdriverIO متعدد الاتصال عن بُعد (multi-remote) {#webdriverio-multi-remote}
 
 ندعم أيضًا [multi-remote](https://webdriver.io/docs/multiremote/). لكي يعمل هذا بشكل صحيح، تأكد من إضافة `wdio-ics:options` إلى
 القدرات الخاصة بك كما هو موضح أدناه. سيضمن ذلك أن يكون لكل لقطة شاشة اسمها الفريد.
@@ -217,7 +217,7 @@ export const config = {
 };
 ```
 
-### التشغيل برمجيًا
+### التشغيل برمجيًا {#running-programmatically}
 
 إليك مثال بسيط على كيفية استخدام `@wdio/visual-service` عبر خيارات `remote`:
 
@@ -250,7 +250,7 @@ await browser.checkFullPageScreen("examplePaged", {});
 await browser.deleteSession();
 ```
 
-### التنقل عبر موقع ويب باستخدام Tab
+### التنقل عبر موقع ويب باستخدام Tab {#tabbing-through-a-website}
 
 يمكنك التحقق مما إذا كان موقع الويب قابلًا للوصول باستخدام مفتاح <kbd>TAB</kbd> في لوحة المفاتيح. لطالما كان اختبار هذا الجزء من إمكانية الوصول مهمة (يدوية) تستغرق وقتًا طويلًا ومن الصعب جدًا القيام بها من خلال الأتمتة.
 باستخدام الطريقتين `saveTabbablePage` و`checkTabbablePage`، يمكنك الآن رسم خطوط ونقاط على موقعك للتحقق من ترتيب التنقل باستخدام Tab.
@@ -265,7 +265,7 @@ await browser.deleteSession();
 
 :::
 
-#### كيف يعمل
+#### كيف يعمل {#how-does-it-work}
 
 ستُنشئ كلتا الطريقتين عنصر `canvas` على موقعك وترسم خطوطًا ونقاطًا لتُظهر لك أين سينتقل مفتاح TAB إذا استخدمه المستخدم النهائي. بعد ذلك، ستُنشئ لقطة شاشة للصفحة الكاملة لتمنحك نظرة عامة جيدة على التسلسل.
 
@@ -278,17 +278,17 @@ await browser.deleteSession();
 عندما تريد مقارنة تسلسل التنقل بـ Tab مع صورة مرجعية، يمكنك استخدام الطريقة `checkTabbablePage`. **لا** تحتاج إلى استخدام الطريقتين معًا. إذا كانت هناك صورة مرجعية تم إنشاؤها بالفعل، وهو ما يمكن القيام به تلقائيًا عن طريق توفير `autoSaveBaseline: true` عند إنشاء مثيل الخدمة،
 فستقوم `checkTabbablePage` أولًا بإنشاء الصورة _الفعلية_ ثم مقارنتها مع الصورة المرجعية.
 
-##### الخيارات
+##### الخيارات {#options}
 
 تستخدم كلتا الطريقتين نفس خيارات `saveFullPageScreen` أو `compareFullPageScreen`.
 
-#### مثال
+#### مثال {#example}
 
 هذا مثال على كيفية عمل التنقل بـ Tab على [موقع الاختبار التجريبي](https://guinea-pig.webdriver.io/image-compare.html) الخاص بنا:
 
 ![WDIO tabbing example](/img/visual/tabbable-chrome-latest-1366x768.png)
 
-### التحديث التلقائي للقطات المرئية الفاشلة
+### التحديث التلقائي للقطات المرئية الفاشلة {#automatically-update-failed-visual-snapshots}
 
 قم بتحديث الصور المرجعية من خلال سطر الأوامر بإضافة الوسيط `--update-visual-baseline`. سيؤدي هذا إلى
 
@@ -313,11 +313,11 @@ npm run test.local.desktop  --update-visual-baseline
 [0-0] ..........
 ```
 
-## دعم Typescript
+## دعم Typescript {#typescript-support}
 
 تتضمن هذه الوحدة دعم TypeScript، مما يتيح لك الاستفادة من الإكمال التلقائي وأمان الأنواع وتجربة مطور محسّنة عند استخدام خدمة الاختبار المرئي.
 
-### الخطوة 1: إضافة تعريفات الأنواع
+### الخطوة 1: إضافة تعريفات الأنواع {#step-1-add-type-definitions}
 لضمان تعرّف TypeScript على أنواع الوحدة، أضف الإدخال التالي إلى حقل types في ملف tsconfig.json الخاص بك:
 
 ```json
@@ -328,7 +328,7 @@ npm run test.local.desktop  --update-visual-baseline
 }
 ```
 
-### الخطوة 2: تفعيل أمان الأنواع لخيارات الخدمة
+### الخطوة 2: تفعيل أمان الأنواع لخيارات الخدمة {#step-2-enable-type-safety-for-service-options}
 لفرض التحقق من الأنواع على خيارات الخدمة، قم بتحديث تكوين WebdriverIO الخاص بك:
 
 ```ts
@@ -357,23 +357,23 @@ export const config = {
 };
 ```
 
-## متطلبات النظام
+## متطلبات النظام {#system-requirements}
 
-### الإصدار 10 وما فوق (الحالي)
+### الإصدار 10 وما فوق (الحالي) {#version-10-and-up-current}
 
 بالنسبة للإصدار 10 وما فوق، لا تحتوي هذه الوحدة على أي اعتماديات نظام إضافية تتجاوز [متطلبات المشروع](/docs/gettingstarted#system-requirements) العامة. تستخدم [Pixelmatch](https://github.com/mapbox/pixelmatch) للمقارنة الإدراكية للصور و[fast-png](https://github.com/image-js/fast-png) لترميز/فك ترميز الصور. كلاهما مكتوب بلغة JavaScript بالكامل بدون أي اعتماديات أصلية.
 
 يحتاج الإصدار 11 إلى WebdriverIO v10 و Node.js 22.23.4+‎ أو 24.22.1+‎ أو 26.12.1+‎. يعمل الإصدار 10 مع WebdriverIO v9 (‏9.29.1 أو أحدث) و v10.
 
-### الإصدارات من 5 إلى 9 (القديمة)
+### الإصدارات من 5 إلى 9 (القديمة) {#version-5-to-9-legacy}
 
 استخدمت الإصدارات من 5 إلى 9 مكتبة [Jimp](https://github.com/jimp-dev/jimp)، وهي مكتبة لمعالجة الصور لـ Node مكتوبة بالكامل بلغة JavaScript، بدون أي اعتماديات أصلية. لم تكن هناك حاجة إلى أي اعتماديات نظام إضافية.
 
-### الإصدار 4 وما دونه
+### الإصدار 4 وما دونه {#version-4-and-lower}
 
 بالنسبة للإصدار 4 وما دونه، تعتمد هذه الوحدة على [Canvas](https://github.com/Automattic/node-canvas)، وهو تطبيق لـ canvas لـ Node.js. يعتمد Canvas على [Cairo](https://cairographics.org/).
 
-#### تفاصيل التثبيت
+#### تفاصيل التثبيت {#installation-details}
 
 افتراضيًا، سيتم تنزيل الملفات الثنائية لأنظمة macOS وLinux وWindows أثناء تنفيذ `npm install` لمشروعك. إذا لم يكن لديك نظام تشغيل أو بنية معالج مدعومة، فسيتم تجميع الوحدة على نظامك. يتطلب هذا عدة اعتماديات، بما في ذلك Cairo وPango.
 

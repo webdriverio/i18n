@@ -6,14 +6,14 @@ description: "Scopri cosa la modalità trace di DevTools non acquisisce delibera
 
 Cosa la [Modalità trace](/docs/devtools/wdio/trace-mode) salta deliberatamente, oltre alle lacune note nei vari adapter.
 
-## Cosa salta la modalità trace
+## Cosa salta la modalità trace {#what-trace-mode-skips}
 
 - **Finestra dell'interfaccia DevTools**: non viene aperta alcuna istanza di Chrome per la dashboard.
 - **Binding della porta del backend**: gli adapter JavaScript non riservano alcuna porta localhost. L'adapter Python avvia comunque il backend (o vi si collega), perché è il backend a costruire l'archivio, ma non apre alcuna finestra.
 - **`screencast.enabled`**: la registrazione continua `.webm` della modalità live viene ignorata in modalità trace (viene registrato un avviso nel log). La modalità trace registra invece nell'archivio una [`filmstrip`](/docs/devtools/wdio/trace-mode#dense-filmstrip--filmstrip) densa **per impostazione predefinita** (imposta `filmstrip: false` per ottenere un fotogramma per azione), oltre a segmenti [`video`](/docs/devtools/wdio/trace-mode#per-test-screenshot--video--screenshot--video) per singolo test quando abilitati. I campi di **ottimizzazione** dello screencast (`quality`, `maxWidth`, `pollIntervalMs`, …) si applicano comunque a qualunque registratore sia in esecuzione.
 - **Dump `wdio-trace-<sessionId>.json`**: rimosso completamente. Il JSON monolitico legacy che la modalità live di WDIO scriveva in passato non esiste più; la modalità live ora trasmette i dati in streaming alla dashboard e non scrive nulla su disco, e il file `trace.zip` è l'unico artefatto di trace.
 
-## Limitazioni note
+## Limitazioni note {#known-limitations}
 
 - **`describe/it` BDD di Nightwatch**: `traceGranularity: 'test'` si riduce a un **unico segmento con ambito di sessione**: Nightwatch esegue internamente i singoli `it` senza un hook per singolo test visibile al plugin, quindi il segmento viene associato al primo test. L'acquisizione dei metadati (lo stato di ciascun testcase nel manifest) non è influenzata, ma l'associazione di trace/screenshot/video per singolo `it` e la conservazione consapevole dei retry si riducono all'ambito di sessione per questa interfaccia. Le interfacce **exports-object** e **Cucumber** di Nightwatch espongono hook per scenario/per test e ottengono una vera segmentazione per singolo test. (WebdriverIO mocha/cucumber e Selenium mocha non sono influenzati.)
 - **Conservazione consapevole dei retry in Nightwatch**: funziona solo `retain-on-failure`; le altre policy consapevoli dei retry si degradano perché Nightwatch riesegue internamente un testcase con `--retries` senza riattivare gli hook per singolo test. Vedi [Conservazione](/docs/devtools/wdio/trace-mode#retention--tracepolicy).

@@ -12,7 +12,7 @@ Lưu ý rằng việc sử dụng lệnh `mock` yêu cầu hỗ trợ WebDriver 
 
 :::
 
-## Tạo một mock
+## Tạo một mock {#creating-a-mock}
 
 Trước khi có thể sửa đổi bất kỳ response nào, bạn cần định nghĩa một mock trước. Mock này được mô tả bởi url của tài nguyên và có thể được lọc theo [request method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) hoặc [headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Tài nguyên được so khớp bằng [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), trong đó `*` khớp với bất kỳ chuỗi ký tự nào. Một url không có protocol chỉ được so khớp với path của request, vì vậy `*/users/list` khớp với path đó trên bất kỳ origin nào:
 
@@ -51,11 +51,11 @@ Trong component test, hãy dùng protocol và hostname cố định để giữ 
 
 :::
 
-## Chỉ định response tùy chỉnh
+## Chỉ định response tùy chỉnh {#specifying-custom-responses}
 
 Sau khi đã định nghĩa một mock, bạn có thể định nghĩa response tùy chỉnh cho nó. Các response tùy chỉnh này có thể là một đối tượng để trả về JSON, một file cục bộ để trả về một fixture tùy chỉnh, hoặc một tài nguyên web để thay thế response bằng một tài nguyên từ internet.
 
-### Mock API Request
+### Mock API Request {#mocking-api-requests}
 
 Để mock các API request mà bạn mong đợi một JSON response, tất cả những gì bạn cần làm là gọi `respond` trên đối tượng mock với một đối tượng tùy ý mà bạn muốn trả về, ví dụ:
 
@@ -113,7 +113,7 @@ import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json
 mock.respond(responseFixture)
 ```
 
-### Mock tài nguyên văn bản
+### Mock tài nguyên văn bản {#mocking-text-resources}
 
 Nếu bạn muốn sửa đổi các tài nguyên văn bản như JavaScript, file CSS hoặc các tài nguyên dạng văn bản khác, bạn chỉ cần truyền vào một đường dẫn file và WebdriverIO sẽ thay thế tài nguyên gốc bằng nó, ví dụ:
 
@@ -125,7 +125,7 @@ scriptMock.respond('./tests/fixtures/script.js')
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
-### Chuyển hướng tài nguyên web
+### Chuyển hướng tài nguyên web {#redirect-web-resources}
 
 Bạn cũng có thể thay thế một tài nguyên web bằng một tài nguyên web khác nếu response mong muốn của bạn đã được lưu trữ trên web. Cách này hoạt động với từng tài nguyên riêng lẻ của trang cũng như với chính trang web, ví dụ:
 
@@ -136,7 +136,7 @@ await browser.url('https://google.com')
 console.log(await browser.getTitle()) // trả về "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### Response động
+### Response động {#dynamic-responses}
 
 Nếu mock response của bạn phụ thuộc vào response gốc của tài nguyên, bạn cũng có thể sửa đổi tài nguyên một cách động bằng cách truyền vào một hàm nhận response gốc làm tham số và thiết lập mock dựa trên giá trị trả về, ví dụ:
 
@@ -164,7 +164,7 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## Hủy mock
+## Hủy mock {#aborting-mocks}
 
 Thay vì trả về một response tùy chỉnh, bạn cũng có thể hủy request với một trong các lỗi HTTP sau:
 
@@ -190,7 +190,7 @@ const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## Spy
+## Spy {#spies}
 
 Mỗi mock tự động là một spy đếm số lượng request mà trình duyệt đã gửi tới tài nguyên đó. Nếu bạn không áp dụng response tùy chỉnh hoặc lý do hủy cho mock, nó sẽ tiếp tục với response mặc định mà bạn thường nhận được. Điều này cho phép bạn kiểm tra trình duyệt đã gửi request bao nhiêu lần, ví dụ tới một API endpoint nhất định.
 
@@ -213,7 +213,7 @@ expect(mock.calls[0].body).toEqual({ success: true })
 
 Nếu bạn cần đợi cho đến khi một request khớp nhận được response, hãy dùng `mock.waitForResponse(options)`. Xem tài liệu API: [waitForResponse](/docs/api/mock/waitForResponse).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Trên một trình duyệt [multi-remote](/docs/multiremote), `mock()` trả về một `MultiRemoteMock` thay vì một `Mock`. Các phương thức như `respond()` và `restore()` chạy trên mọi instance. `waitForResponse()` đợi cho đến khi mọi instance đều có một response khớp. Các request được ghi lại vẫn nằm trên mock của trình duyệt tương ứng:
 

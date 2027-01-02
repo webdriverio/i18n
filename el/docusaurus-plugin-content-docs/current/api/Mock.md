@@ -17,13 +17,13 @@ description: Το αντικείμενο mock αναπαριστά ένα networ
 
 Μπορείτε να διαβάσετε περισσότερα σχετικά με το mocking αιτημάτων και αποκρίσεων στο WebdriverIO στον οδηγό μας [Mocks και Spies](/docs/mocksandspies).
 
-## Multi-remote
+## Multi-remote {#multi-remote}
 
 Σε έναν [multi-remote](/docs/multiremote) browser, η [`browser.mock()`](/docs/api/browser/mock) επιστρέφει ένα `MultiRemoteMock` αντί για αυτό το αντικείμενο. Το `instances` παραθέτει τα ονόματα των browsers και το `getInstance(name)` επιστρέφει το `Mock` για αυτόν τον browser. Οι `respond()`, `restore()` και οι υπόλοιπες μέθοδοι παρακάτω εκτελούνται σε κάθε instance. Το `calls` παραμένει στο mock κάθε instance: `mock.getInstance('myChromeBrowser').calls`.
 
 Το `getInstance` πετάει το σφάλμα `Multi-remote object has no instance named "<name>"` όταν το `name` δεν είναι ένα από τα `instances`.
 
-## Ιδιότητες
+## Ιδιότητες {#properties}
 
 Ένα αντικείμενο mock περιέχει τις ακόλουθες ιδιότητες:
 
@@ -34,7 +34,7 @@ description: Το αντικείμενο mock αναπαριστά ένα networ
 | `browser` | `Object` | Το [Αντικείμενο Browser](/docs/api/browser) που χρησιμοποιήθηκε για τη λήψη του αντικειμένου mock. |
 | `calls` | `Object[]` | Πληροφορίες σχετικά με τα αιτήματα του browser που ταιριάζουν, οι οποίες περιέχουν ιδιότητες όπως `url`, `method`, `headers`, `initialPriority`, `referrerPolic`, `statusCode`, `responseHeaders` και `body` |
 
-## Μέθοδοι
+## Μέθοδοι {#methods}
 
 Τα αντικείμενα mock παρέχουν διάφορες εντολές, που παρατίθενται στην ενότητα `mock`, οι οποίες επιτρέπουν στους χρήστες να τροποποιήσουν τη συμπεριφορά του αιτήματος ή της απόκρισης.
 
@@ -48,13 +48,13 @@ description: Το αντικείμενο mock αναπαριστά ένα networ
 - [`restore`](/docs/api/mock/restore)
 - [`waitForResponse`](/docs/api/mock/waitForResponse)
 
-## Events
+## Events {#events}
 
 Το αντικείμενο mock είναι ένας EventEmitter και εκπέμπονται ορισμένα events για τις περιπτώσεις χρήσης σας.
 
 Ακολουθεί μια λίστα με τα events.
 
-### `request`
+### `request` {#request}
 
 Αυτό το event εκπέμπεται όταν ξεκινά ένα αίτημα δικτύου που ταιριάζει με τα μοτίβα του mock. Το αίτημα περνιέται στο callback του event.
 
@@ -68,7 +68,7 @@ interface RequestEvent {
 }
 ```
 
-### `overwrite`
+### `overwrite` {#overwrite}
 
 Αυτό το event εκπέμπεται όταν η απόκριση δικτύου αντικαθίσταται με [`respond`](/docs/api/mock/respond) ή [`respondOnce`](/docs/api/mock/respondOnce). Η απόκριση περνιέται στο callback του event.
 
@@ -82,7 +82,7 @@ interface OverwriteEvent {
 }
 ```
 
-### `fail`
+### `fail` {#fail}
 
 Αυτό το event εκπέμπεται όταν το αίτημα δικτύου ακυρώνεται με [`abort`](/docs/api/mock/abort) ή [`abortOnce`](/docs/api/mock/abortOnce). Η αποτυχία περνιέται στο callback του event.
 
@@ -94,7 +94,7 @@ interface FailEvent {
 }
 ```
 
-### `match`
+### `match` {#match}
 
 Αυτό το event εκπέμπεται όταν προστίθεται ένα νέο ταίριασμα, πριν από το `continue` ή το `overwrite`. Το ταίριασμα περνιέται στο callback του event.
 
@@ -118,11 +118,11 @@ interface MatchEvent {
 }
 ```
 
-### `continue`
+### `continue` {#continue}
 
 Αυτό το event εκπέμπεται όταν η απόκριση δικτύου ούτε αντικαταστάθηκε ούτε διακόπηκε, ή αν η απόκριση είχε ήδη σταλεί από άλλο mock. Το `requestId` περνιέται στο callback του event.
 
-## Ποιο mock απαντά σε ένα αίτημα
+## Ποιο mock απαντά σε ένα αίτημα {#which-mock-answers-a-request}
 
 Πολλά mocks μπορούν να ταιριάζουν με ένα αίτημα. Σε κάθε φάση του αιτήματος (πριν σταλεί το αίτημα και όταν ξεκινά η απόκριση), ένα mock ενεργεί σε αυτό, με την εξής σειρά:
 
@@ -144,7 +144,7 @@ interface MatchEvent {
 
 Αυτή η σειρά ισχύει για τα mocks ενός αντικειμένου browser. Δύο clients `attach()` του ίδιου session δεν τη μοιράζονται: ένα mock του ενός client δεν υποχωρεί σε ένα mock του άλλου client. Όμως ένα `browser.mock()` με τον ίδιο ορισμό URL σε έναν client αντικαθιστά το mock του άλλου client, επειδή και οι δύο clients χρησιμοποιούν το ίδιο session.
 
-## Παραδείγματα
+## Παραδείγματα {#examples}
 
 Λήψη του αριθμού των εκκρεμών αιτημάτων:
 

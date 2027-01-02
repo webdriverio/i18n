@@ -6,7 +6,7 @@ description: "سرویس WebdriverIO DevTools را نصب و پیکربندی ک
 
 یک سرویس WebdriverIO برای دیباگ تست‌های WebdriverIO: یک داشبورد زنده و فایل‌های trace قابل بازپخش همراه با اسکرین‌شات هر مرحله، به‌علاوه DOM، درخواست‌های شبکه و کنسول در مرورگرها، یا درخت عناصر در اپلیکیشن‌های بومی Appium. همچنین از هر نشست یک اسکرین‌کست ضبط می‌کند و امکان اجرای مجدد یک تست واحد از داشبورد را فراهم می‌کند.
 
-## نصب
+## نصب {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 به Node.js نسخه 22.23.4+، 24.22.1+ یا 26.15.1+ و همچنین WebdriverIO v9 نیاز دارد.
 
-## استفاده
+## استفاده {#usage}
 
-### Test Runner
+### Test Runner {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### Standalone
+### Standalone {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 به یک نشست مرورگر با WebDriver BiDi (Chrome 114+، Firefox 130+) نیاز دارد که WebdriverIO آن را به‌طور خودکار فعال می‌کند. نشست‌های Appium ثبت صفحه‌ای را که به آن نیاز دارد نادیده می‌گیرند؛ در بلوک capability مربوط به Appium مقدار `'wdio:enforceWebDriverClassic': true` را تنظیم کنید (به [تست موبایل](/docs/devtools/mobile) مراجعه کنید).
 
-## گزینه‌های سرویس
+## گزینه‌های سرویس {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | مقادیری که در هر آنچه داشبورد و trace دریافت می‌کنند با `••••` جایگزین می‌شوند، علاوه بر رمزهای عبور تایپ‌شده‌ای که `maskInputs` حذف می‌کند: ردیف‌های دستور، کنسول، شبکه، DOM، منابع. `{ env: 'NAME' }` مقدار را هنگام شروع از آن متغیر می‌خواند؛ مقداری کمتر از ۴ کاراکتر با یک هشدار نادیده گرفته می‌شود ([به حذف اطلاعات محرمانه مراجعه کنید](/docs/devtools/dashboard#secret-redaction)) |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | حالت‌های trace و telemetry؛ در حالت live با یک هشدار نادیده گرفته می‌شود. manifestهای این اجرا را در پایان اجرا، از طریق peer اختیاری `@wdio/opentelemetry`، به OpenTelemetry ارسال می‌کند. `pushTimeoutMs` مدت زمانی است که اجرا منتظر ارسال می‌ماند (پیش‌فرض `30000`). به [OpenTelemetry](/docs/devtools/opentelemetry) مراجعه کنید. |
 
-## درخت تست
+## درخت تست {#test-tree}
 
 نوار کناری suiteها و تست‌های هر spec (سناریوها و stepهای هر feature در Cucumber) را در حین اجرا فهرست می‌کند، که در WebdriverIO 9 و 10 یکسان است.
 
 - **تلاش‌های مجدد.** یک تست تکرارشده یک ردیف است. تلاش بعدی آن جایگزین تلاش ناموفق در همان جا می‌شود، و ردیف نتیجه تلاش نهایی را همراه با تعداد تلاش‌های مجدد نشان می‌دهد؛ برای سناریوی Cucumber که با `cucumberOpts.retry` تکرار شده، این تعداد روی سناریو نمایش داده می‌شود. تلاش ناموفق همچنان ثبت می‌شود، بنابراین مقادیر `tracePolicy` آگاه از تلاش مجدد آن را می‌بینند.
 - **hookهای ناموفق Cucumber.** یک hook هیچ stepی را ناموفق نمی‌کند، بنابراین یک `BeforeAll` یا `AfterAll` ناموفق به‌صورت یک ردیف ناموفق از feature آن نمایش داده می‌شود (یک `AfterAll` زیر سناریوها)، و یک `Before` یا `After` ناموفق به‌صورت یک ردیف ناموفق از سناریوی آن، که خطای hook را در بر دارد. هر hook ناموفق ردیف مخصوص به خود را دارد و عنوان آن بر اساس جایگاهش در میان hookهای همان نوع روی همان feature یا سناریو است، چه آن‌ها موفق بوده باشند چه ناموفق: دومین hook از نوع `After` حتی زمانی که اولی موفق بوده، `After #2` است. وقتی یک سناریوی تکرارشده دوباره اجرا می‌شود، hookهای ناموفق تلاش قبلی همراه با بقیه آن تلاش از درخت حذف می‌شوند. hookهای Mocha و Jasmine به گزارش‌دهی خود framework واگذار می‌شوند.
 
-## Snapshot زمان اجرا
+## Snapshot زمان اجرا {#runtime-snapshot}
 
 این سرویس یک دستور `browser.getSnapshot()` اضافه می‌کند که یک درخت دسترسی‌پذیری قابل خواندن توسط هوش مصنوعی از صفحه فعلی (`text`) به‌علاوه یک نگاشت `elements` از ارجاع‌های کوتاه (`e1`، `e2`، …) به selectorها برمی‌گرداند:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 این دستور صفحه زنده را مستقیماً و بدون سربار حالت trace می‌خواند. locatorهای آن همیشه از CSS / XPath قابل حمل استفاده می‌کنند، بنابراین یک locator متنی ممکن است با locator گویش WebdriverIO که تب A11y در trace player نشان می‌دهد متفاوت باشد.
 
-## شروع به کار
+## شروع به کار {#getting-started}
 
 1. تست‌های WebdriverIO خود را اجرا کنید
 2. رابط کاربری DevTools به‌طور خودکار در یک پنجره مرورگر خارجی باز می‌شود
@@ -96,7 +96,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 6. هر زمان که خواستید، روی دکمه stop کلیک کنید تا تست‌های در حال اجرا متوقف شوند
 7. actionها، metadata، لاگ‌های کنسول و کد منبع را در تب‌های workbench بررسی کنید
 
-## ویژگی‌ها
+## ویژگی‌ها {#features}
 
 ویژگی‌های WebDriverIO DevTools را با جزئیات بررسی کنید:
 
@@ -110,19 +110,19 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 - **[اسکرین‌کست نشست](/docs/devtools/wdio/screencast)** - ضبط خودکار ویدیوی نشست‌های مرورگر
 - **[Trace Mode](/docs/devtools/wdio/trace-mode)** - مسیر ثبت headless که یک artifact قابل حمل `trace.zip` تولید می‌کند (بدون پنجره رابط کاربری)؛ از فرمت‌های خروجی `zip` و `ndjson-directory`، دانه‌بندی به ازای نشست/spec/تست، سیاست‌های نگهداری آگاه از تلاش مجدد و یک `filmstrip` متراکم اختیاری پشتیبانی می‌کند که همگی در player رسمی `show-trace` قابل مشاهده هستند. `DEVTOOLS_CAPTURE_TIMING=1` گزارش می‌دهد که زمان ثبت صرف چه چیزی می‌شود؛ به [اندازه‌گیری هزینه ثبت](/docs/devtools/wdio/trace-mode#measuring-capture-cost) مراجعه کنید
 
-## Trace Player
+## Trace Player {#trace-player}
 
 یک trace ضبط‌شده با `mode: 'trace'` در player رسمی `show-trace` باز می‌شود (`npx show-trace path/to/trace.zip`) — سفر در زمان DOM، تب A11y و overlay عنصر برای انتخاب locator، تب Transcript همراه با Copy-for-LLM، تب‌های Errors / Console / Network / Source و یک timeline قابل پیمایش (filmstrip متراکم، تودرتویی Scenario → Step در Cucumber).
 
 برای راهنمای کامل و سایر نمایشگرهای سازگار، به صفحه **[Trace Player](/docs/devtools/trace-player)** مراجعه کنید.
 
-## گزارش‌دهی Allure
+## گزارش‌دهی Allure {#allure-reporting}
 
 با وجود `@wdio/allure-reporter` در پیکربندی، artifactهای حالت trace (فایل zip مربوط به trace، به‌علاوه اسکرین‌شات و ویدیوی هر تست در `traceGranularity: 'test'`) به‌طور خودکار به گزارش Allure پیوست می‌شوند و `emitArtifactsManifest` به‌طور خودکار فعال می‌شود.
 
 برای جزئیات پیوست‌ها و گزینه‌های خاموش کردن stepهای reporter، به **[یکپارچه‌سازی با Allure](/docs/devtools/allure)** مراجعه کنید.
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 `otel` را تنظیم کنید تا هر تلاش تست در پایان اجرا به‌صورت یک span به یک backend مربوط به OpenTelemetry ارسال شود. این قابلیت به نصب `@wdio/opentelemetry` (یک peer اختیاری) نیاز دارد و در حالت‌های trace و telemetry کار می‌کند.
 

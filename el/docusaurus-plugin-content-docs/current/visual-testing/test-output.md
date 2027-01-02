@@ -10,7 +10,7 @@ description: "Κατανοήστε την έξοδο και τις εικόνε�
 
 :::
 
-## `enableLayoutTesting`
+## `enableLayoutTesting` {#enablelayouttesting}
 
 Αυτό μπορεί να οριστεί τόσο στις [Επιλογές Υπηρεσίας](./service-options#enablelayouttesting) όσο και σε επίπεδο [Μεθόδου](./method-options).
 
@@ -35,7 +35,7 @@ export const config = {
 
 Η έξοδος εικόνων για τις [Επιλογές Υπηρεσίας](./service-options#enablelayouttesting) είναι ίδια με αυτή της [Μεθόδου](./method-options), δείτε παρακάτω.
 
-### Έξοδος Εικόνων
+### Έξοδος Εικόνων {#image-output}
 
 <Tabs
     defaultValue="saveelement"
@@ -94,9 +94,9 @@ await browser.checkTabbablePage("tabbable-page-tag", {enableLayoutTesting: true}
 </Tabs>
 
 
-## save(Screen/Element/FullPageScreen)
+## save(Screen/Element/FullPageScreen) {#savescreenelementfullpagescreen}
 
-### Έξοδος Κονσόλας
+### Έξοδος Κονσόλας {#console-output}
 
 Οι μέθοδοι `save(Screen/Element/FullPageScreen)` θα παρέχουν τις ακόλουθες πληροφορίες μετά την εκτέλεσή τους:
 
@@ -115,7 +115,7 @@ console.log(saveResults)
  */
 ```
 
-### Έξοδος Εικόνων
+### Έξοδος Εικόνων {#image-output-1}
 
 <Tabs
     defaultValue="saveelement"
@@ -213,9 +213,9 @@ await browser.saveFullPageScreen("full-page-tag")
 </TabItem>
 </Tabs>
 
-## check(Screen/Element/FullPageScreen)
+## check(Screen/Element/FullPageScreen) {#checkscreenelementfullpagescreen}
 
-### Έξοδος Κονσόλας
+### Έξοδος Κονσόλας {#console-output-1}
 
 Από προεπιλογή, οι μέθοδοι `check(Screen/Element/FullPageScreen)` θα παρέχουν μόνο ένα ποσοστό αναντιστοιχίας όπως `1.23`, αλλά όταν το plugin έχει την επιλογή `returnAllCompareData: true`, παρέχονται οι ακόλουθες πληροφορίες μετά την εκτέλεση της μεθόδου:
 
@@ -242,7 +242,7 @@ console.log(checkResult)
  */
 ```
 
-### Έξοδος Εικόνων
+### Έξοδος Εικόνων {#image-output-2}
 
 :::info
 Οι παρακάτω εικόνες δείχνουν μόνο διαφορές ως αποτέλεσμα της εκτέλεσης των εντολών check. Εμφανίζεται μόνο η διαφορά σε έναν browser, αλλά η έξοδος για Android και iOS είναι ίδια.
@@ -299,7 +299,7 @@ await browser.checkFullPageScreen("full-page-tag")
 
 </Tabs>
 
-## Block-Outs
+## Block-Outs {#block-outs}
 
 Εδώ θα βρείτε ένα παράδειγμα εξόδου για block-outs σε Android NativeWebScreenshot και iOS, όπου η γραμμή κατάστασης+διεύθυνσης και η γραμμή εργαλείων έχουν αποκλειστεί (blocked out).
 

@@ -41,7 +41,7 @@ describe('webdriver.io', () => {
 
 `wdio.conf.ts` のすべてのオプションについては、[設定ファイル](/docs/configurationfile)を参照してください。
 
-## コマンド
+## コマンド {#commands}
 
 ```sh
 $ npx wdio --help
@@ -66,7 +66,7 @@ Options:
 
 各コマンドは `--help` で独自のオプションを表示します。例: `npx wdio run --help`
 
-### `wdio config`
+### `wdio config` {#wdio-config}
 
 `config` コマンドは設定ウィザードを実行し、回答に基づいて `wdio.conf.ts`(または `wdio.conf.js`)を作成します。
 
@@ -94,7 +94,7 @@ npx wdio config --yes --framework cucumber --no-typescript --reporters spec,juni
 
 `npx wdio config --help` は、ウィザードのフラグと受け付ける値を一覧表示します。お使いのセットアップでウィザードが尋ねない質問のフラグを指定するとエラーになり、ウィザードが提供しない値を指定した場合もエラーになります。例については、[フラグでウィザードに回答する](/docs/gettingstarted#answer-the-wizard-with-flags)を参照してください。
 
-### `wdio run`
+### `wdio run` {#wdio-run}
 
 > これは設定を実行するためのデフォルトコマンドです。
 
@@ -180,7 +180,7 @@ npx wdio run wdio.conf.ts --debug=agent
 
 `--tsConfigPath` は、設定の [`tsConfigPath`](/docs/configurationfile) 設定を上書きします。WebdriverIO が `tsx` で spec をコンパイルする方法については、[TypeScript](/docs/typescript) を参照してください。
 
-### `wdio install`
+### `wdio install` {#wdio-install}
 
 `install` コマンドは、既存のプロジェクトにレポーター、サービス、フレームワーク、プラグイン、またはランナーを追加します。パッケージをインストールし、`package.json` に追加して、設定ファイルを更新します。
 
@@ -200,7 +200,7 @@ npx wdio install service sauce --config="./path/to/wdio.conf.ts"
 
 `npx wdio install --help` は、サポートされているすべてのパッケージとその npm 名を表示します。
 
-#### サポートされているサービスの一覧
+#### サポートされているサービスの一覧 {#list-of-supported-services}
 
 ```
 visual, ai, vite, nuxt, firefox-profile, gmail, sauce, testingbot,
@@ -212,7 +212,7 @@ cleanuptotal, aws-device-farm, ms-teams, tesults, azure-devops, google-chat,
 qmate-service, robonut, qunit, roku, obsidian, null-driver
 ```
 
-#### サポートされているレポーターの一覧
+#### サポートされているレポーターの一覧 {#list-of-supported-reporters}
 
 ```
 spec, dot, junit, allure, sumologic, concise, json, reportportal, video,
@@ -220,20 +220,20 @@ cucumberjs-json, mochawesome, timeline, html, slack, teamcity, delta,
 testrail, light, jsonhtml
 ```
 
-#### サポートされているフレームワークの一覧
+#### サポートされているフレームワークの一覧 {#list-of-supported-frameworks}
 
 ```
 mocha, jasmine, cucumber
 ```
 
-#### サポートされているプラグインとランナーの一覧
+#### サポートされているプラグインとランナーの一覧 {#list-of-supported-plugins-and-runners}
 
 ```
 plugin: wait-for, harness, testing-library
 runner: local, browser
 ```
 
-### `wdio repl`
+### `wdio repl` {#wdio-repl}
 
 `repl` コマンドは WebDriver セッションを開始し、WebdriverIO コマンドを実行できる対話型プロンプトを開きます。spec を書かずにセレクターやコマンドを試すために使用します。詳細は [REPL インターフェース](/docs/repl)を参照してください。
 
@@ -271,7 +271,7 @@ npx wdio repl --session default
                        browser                                          [string]
 ```
 
-### `wdio session`
+### `wdio session` {#wdio-session}
 
 `session` コマンドは、シェルからブラウザ、モバイルアプリ、またはデスクトップアプリを、1 回の呼び出しにつき 1 つのコマンドで操作します。これはコーディングエージェント向けに作られており、エージェントはセッションを開き、スナップショットを取得し、クリックや入力を行い、その操作をテストとしてエクスポートできます。ワークフローについては [wdio session](/docs/session) を、すべてのアクションについては [wdio session コマンド](/docs/session-commands)を参照してください。
 
@@ -279,7 +279,7 @@ npx wdio repl --session default
 npx wdio session --help
 ```
 
-## 次のステップ
+## 次のステップ {#next-steps}
 
 - [設定ファイル](/docs/configurationfile): `wdio.conf.ts` のすべてのオプション
 - [はじめに](/docs/gettingstarted): ウィザードでプロジェクトをセットアップする

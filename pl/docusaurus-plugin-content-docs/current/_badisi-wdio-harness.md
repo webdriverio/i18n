@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-#### Uchwyty testowe komponentów
+#### Uchwyty testowe komponentów {#component-test-harnesses}
 
 > Uchwyt komponentu to klasa, która pozwala testowi wchodzić w interakcje z komponentem za pomocą wspieranego API. API każdego uchwytu współdziała z komponentem w taki sam sposób, w jaki zrobiłby to użytkownik. Używając API uchwytu, test izoluje się od aktualizacji wewnętrznych struktur komponentu, takich jak zmiana struktury DOM. Pomysł na uchwyty komponentów pochodzi ze wzorca [PageObject](https://martinfowler.com/bliki/PageObject.html) powszechnie używanego w testach integracyjnych.
 
@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-## Instalacja
+## Instalacja {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -53,7 +53,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## Użycie
+## Użycie {#usage}
 
 __Metody__
 
@@ -93,20 +93,20 @@ describe('Angular Material Harness', () => {
 Więcej przykładów [tutaj][examples].
 
 
-## Rozwój
+## Rozwój {#development}
 
 Zobacz [dokumentację dla deweloperów][developer].
 
 
-## Współpraca
+## Współpraca {#contributing}
 
-#### > Chcesz pomóc?
+#### > Chcesz pomóc? {#-want-to-help-}
 
 Chcesz zgłosić błąd, przyczynić się do kodu lub ulepszyć dokumentację? Świetnie!
 
 Ale najpierw przeczytaj [wytyczne dotyczące współpracy][contributing] i dowiedz się więcej o procesie zgłaszania, zasadach kodowania i więcej.
 
-#### > Kodeks Postępowania
+#### > Kodeks Postępowania {#-code-of-conduct}
 
 Przeczytaj i przestrzegaj [Kodeksu Postępowania][codeofconduct] i pomóż mi utrzymać ten projekt otwartym i inkluzywnym.
 

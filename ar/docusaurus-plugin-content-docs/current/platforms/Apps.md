@@ -6,7 +6,7 @@ description: حمّل إضافة متصفح أو إضافة VS Code في جلس�
 
 يختبر WebdriverIO إضافات المتصفح وإضافات المحررات عن طريق تحميلها في التطبيق المضيف الحقيقي. تعمل إضافات المتصفح (الويب) داخل Chrome أو Firefox. يمكنك تحميلها من خلال قدرات المتصفح (capabilities): باستخدام `--load-extension` أو ملف `.crx` مُرمَّز بـ base64 عبر `goog:chromeOptions` في Chrome، أو باستخدام `browser.installAddOn()` لملف `.xpi` في Firefox. في جلسة WebDriver BiDi، يمكنك أيضًا تثبيت إضافة وإزالتها أثناء الجلسة باستخدام `browser.installExtension()` و`browser.uninstallExtension()`. لا يدعم Safari جلسات BiDi، لذا لا يشمل هذا الأمر Safari. بعد ذلك، يمكنك اختبار سكربتات المحتوى (content scripts) وصفحات النوافذ المنبثقة (popup) باستخدام أوامر WebDriver المعتادة. تُختبر إضافات VS Code باستخدام الخدمة المجتمعية [`wdio-vscode-service`](/docs/wdio-vscode-service). تقوم هذه الخدمة بتنزيل VS Code (الإصدار المستقر أو insiders أو إصدار محدد) وChromedriver المطابق له، ثم تشغّل VS Code مع إضافتك وإعدادات المستخدم المخصصة. تتوفر كائنات الصفحات (page objects) الخاصة بمنطقة العمل (workbench) من خلال `browser.getWorkbench()`، ويقوم `browser.executeWorkbench()` بتشغيل التعليمات البرمجية على واجهة VS Code البرمجية (API). يمكن للخدمة نفسها أيضًا تقديم VS Code داخل متصفح لاختبار إضافات الويب. كما تتوفر خدمة مجتمعية لإضافات Obsidian أيضًا.
 
-## البدء السريع
+## البدء السريع {#quick-start}
 
 ثبّت أولًا مشغّل الاختبارات ودعم TypeScript:
 
@@ -22,7 +22,7 @@ npm install --save-dev @wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/
 }
 ```
 
-### إضافة Chrome
+### إضافة Chrome {#chrome-extension}
 
 ابنِ إضافتك في مجلد (هنا `./dist`) وحمّلها باستخدام وسيط Chrome `--load-extension`:
 
@@ -64,7 +64,7 @@ describe('My Web Extension', () => {
 
 النقر على أيقونة الإضافة في شريط الأدوات لا يعمل. لاختبار `default_popup`، ابحث عن معرّف الإضافة في `chrome://extensions/` وافتح `chrome-extension://<id>/<popup>.html` باستخدام `browser.url()`. يحتوي [دليل إضافات الويب](/docs/extension-testing/web-extensions#test-popup-modal-in-chrome) على أمر مخصص جاهز `openExtensionPopup` لهذا الغرض.
 
-### إضافة VS Code
+### إضافة VS Code {#vs-code-extension}
 
 ```sh
 npm install --save-dev wdio-vscode-service
@@ -115,7 +115,7 @@ describe('VS Code Extension Testing', () => {
 
 لاختبار الإضافة كإضافة ويب لـ VS Code، اضبط `browserName: 'chrome'` وأبقِ على `wdio:vscodeOptions`. في هذا الوضع، يمكن أن تكون قيمة `browserVersion` إما `stable` أو `insiders` فقط. يُنشئ الأمر `npm create wdio@latest ./` مع خيار "VS Code Extension Testing" هذا الإعداد لك.
 
-## اختر مسارك
+## اختر مسارك {#choose-your-path}
 
 - [اختبار إضافات الويب](/docs/extension-testing/web-extensions): حمّل الإضافات في Chrome (مجلد أو ملف `.crx`) وFirefox (ملف `.xpi` عبر [`installAddOn`](/docs/api/gecko#installaddon))، أو ثبّت إضافة وأزلها أثناء الجلسة باستخدام [`installExtension`](/docs/api/browser/installExtension). إضافات الويب في Safari غير مشمولة.
 - [خدمة ملف تعريف Firefox](/docs/firefox-profile-service): أنشئ ملف تعريف Firefox يتضمن إضافات.
@@ -126,14 +126,14 @@ describe('VS Code Extension Testing', () => {
 
 تعمل اختبارات إضافات الويب في جلسة Chrome أو Firefox عادية، لذا ينطبق كل ما ورد في [متصفحات الويب](/docs/platforms/web)، بما في ذلك المحددات (selectors)، ومحاكاة الشبكة (network mocking)، والاختبار المرئي.
 
-## استكشاف الأخطاء وإصلاحها
+## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
 - يرفض Firefox إضافة مبنية محليًا بسبب التوقيع: ثبّتها في خطاف `before` باستخدام `browser.installAddOn(extension.toString('base64'), true)` بدلًا من تثبيتها عبر ملف تعريف. ابنِ ملف `.xpi` باستخدام `npx web-ext build`.
 - استخدام Edge أو Brave أو Opera بدلًا من Chrome: عادةً ما تعمل الوسائط نفسها مع قدرة الخيارات الخاصة بذلك المتصفح، مثل `ms:edgeOptions`.
 - يتم تنزيل الملفات التنفيذية لـ VS Code وChromedriver في مجلد ذاكرة تخزين مؤقت. للتحكم في مكان تخزينها، على سبيل المثال لتخزينها مؤقتًا في CI، اضبط `services: [['vscode', { cachePath: __dirname }]]`.
 - لا يستطيع TypeScript العثور على `getWorkbench` أو `executeWorkbench`: أضف `wdio-vscode-service` إلى `compilerOptions.types`.
 
-## الخطوات التالية
+## الخطوات التالية {#next-steps}
 
 - مرجع [الإعداد](/docs/configuration) لكل خيار من خيارات `wdio.conf.ts`.
 - [Electron](/docs/desktop-testing/electron) لاختبار تطبيقات سطح المكتب الكاملة المبنية على Chromium.

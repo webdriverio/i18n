@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 இந்த சேவை [WDIO testrunner](https://webdriver.io/guide/testrunner/gettingstarted.html) உடன் சோதனைகளை இயக்கும்போது WinAppDriver சேவையகத்தை தடையின்றி இயக்க உதவுகிறது. இது [WinAppDriver](https://github.com/Microsoft/WinAppDriver) ஐ ஒரு துணை செயல்முறையில் தொடங்குகிறது.
 
-## நிறுவல்
+## நிறுவல் {#installation}
 
 ```bash
 npm install wdio-winappdriver-service --save-dev
@@ -19,7 +19,7 @@ npm install wdio-winappdriver-service --save-dev
 
 `WebdriverIO` எவ்வாறு நிறுவுவது என்பதற்கான வழிமுறைகள் [இங்கே](https://webdriver.io/docs/gettingstarted.html) காணலாம்.
 
-## கட்டமைப்பு
+## கட்டமைப்பு {#configuration}
 
 சேவையைப் பயன்படுத்த உங்கள் சேவை வரிசையில் `winappdriver` சேர்க்க வேண்டும்:
 
@@ -32,7 +32,7 @@ export.config = {
 };
 ```
 
-## விருப்பங்கள்
+## விருப்பங்கள் {#options}
 
 பின்வரும் விருப்பங்களை wdio.conf.js கோப்பில் சேர்க்கலாம். சேவைக்கான விருப்பங்களை வரையறுக்க, பின்வரும் வழியில் சேவையை `services` பட்டியலில் சேர்க்க வேண்டும்:
 
@@ -50,7 +50,7 @@ export.config = {
 };
 ```
 
-### logPath
+### logPath {#logpath}
 
 winappdriver சேவையகத்திலிருந்து அனைத்து பதிவுகளும் சேமிக்கப்பட வேண்டிய பாதை.
 
@@ -70,7 +70,7 @@ export.config = {
 }
 ```
 
-### command
+### command {#command}
 
 உங்கள் சொந்த WinAppDriver நிறுவலைப் பயன்படுத்த, எ.கா. உலகளாவிய நிறுவப்பட்ட, தொடங்க வேண்டிய கட்டளையை குறிப்பிடவும்.
 
@@ -90,7 +90,7 @@ export.config = {
 }
 ```
 
-### args
+### args {#args}
 
 `WinAppDriver`க்கு நேரடியாக அனுப்பப்படும் வாதங்களின் பட்டியல்.
 

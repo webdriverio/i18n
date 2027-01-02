@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 > wdio-wait-for 是一个为 [WebdriverIO](http://webdriver.io/) 提供的 Node.js 库，它提供了一组常见条件，用于提供等待特定条件直到定义的任务完成的功能。
 
-## 安装
+## 安装 {#installation}
 要在项目中使用 `wdio-wait-for`，请运行：
 
 ```shell
@@ -24,7 +24,7 @@ npm i -D wdio-wait-for
 yarn add --dev wdio-wait-for
 ```
 
-## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md)
+## [API](https://github.com/webdriverio/wdio-wait-for/blob/main/./docs/modules.md) {#api}
 
 - [alertIsPresent](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_alertispresent.md)
 - [numberOfWindowsToBe​](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/browser_numberofwindowstobe_.md)
@@ -49,10 +49,10 @@ yarn add --dev wdio-wait-for
 - [not](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_not.md)
 - [or](https://github.com/webdriverio/wdio-wait-for/blob/main/docs/modules/logical_or.md)
 
-## 示例
+## 示例 {#examples}
 
-### 导入
-#### CommonJS
+### 导入 {#import}
+#### CommonJS {#commonjs}
 
 如果你使用的是 WebdriverIO v7 及更低版本，并使用 [CommonJS](https://en.wikipedia.org/wiki/CommonJS)，你必须使用 `require` 来导入包，例如：
 
@@ -70,7 +70,7 @@ const { alertIsPresent } = require('wdio-wait-for');
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-#### ESM
+#### ESM {#esm}
 
 使用 TypeScript 或 WebdriverIO v8 及更高版本，你可以使用 `import` 语句导入所有辅助方法，例如：
 
@@ -90,14 +90,14 @@ import { elementToBeEnabled } from 'wdio-wait-for';
 browser.waitUntil(elementToBeEnabled('input'), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the element to be enabled' })
 ```
 
-### 等待警告框
+### 等待警告框 {#wait-for-alert}
 此代码片段展示了如何使用条件
 
 ```typescript
 browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the alert to be present' })
 ```
 
-### 等待元素
+### 等待元素 {#wait-for-elements}
 
 此代码片段展示了如何使用条件来等待，例如等待特定数量的元素存在：
 
@@ -105,11 +105,11 @@ browser.waitUntil(alertIsPresent(), { timeout: 5000, timeoutMsg: 'Failed, after 
 browser.waitUntil(numberOfElementsToBe('.links', 2), { timeout: 5000, timeoutMsg: 'Failed, after waiting for the 2 elements' })
 ```
 
-## 许可证
+## 许可证 {#license}
 
 [MIT 许可](https://github.com/webdriverio/wdio-wait-for/blob/main/./LICENSE)。
 
-## 作者
+## 作者 {#author}
 
 Yevhen Laichenkov - `elaichenkov@gmail.com`<br />
 Christian Bromann - `mail@bromann.dev`

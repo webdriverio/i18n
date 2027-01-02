@@ -6,7 +6,7 @@ description: "إعداد مشغل المتصفح في WebdriverIO لمشروع P
 
 [Preact](https://preactjs.com/) هو بديل سريع لـ React بحجم 3 كيلوبايت فقط مع نفس واجهة البرمجة الحديثة. يمكنك اختبار مكونات Preact مباشرة في متصفح حقيقي باستخدام WebdriverIO و[مشغل المتصفح](/docs/runner#browser-runner) الخاص به.
 
-## الإعداد
+## الإعداد {#setup}
 
 لإعداد WebdriverIO ضمن مشروع Preact الخاص بك، اتبع [التعليمات](/docs/component-testing#set-up) الموجودة في وثائق اختبار المكونات لدينا. تأكد من اختيار `preact` كإعداد مسبق (preset) ضمن خيارات المشغل، على سبيل المثال:
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/preact @preact/preset-vite
 npx wdio run ./wdio.conf.js
 ```
 
-## كتابة الاختبارات
+## كتابة الاختبارات {#writing-tests}
 
 بافتراض أن لديك مكون Preact التالي:
 

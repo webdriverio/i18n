@@ -13,7 +13,7 @@ Puoi modificare l'orologio di sistema del browser utilizzando il comando [`emula
 
 L'orologio inizia dall'epoca unix (timestamp 0). Ciò significa che quando istanzi un nuovo oggetto Date nella tua applicazione, avrà come orario il 1° gennaio 1970 se non passi altre opzioni al comando `emulate`.
 
-## Esempio
+## Esempio {#example}
 
 Quando chiami `browser.emulate('clock', { ... })` sovrascriverà immediatamente le funzioni globali per la pagina corrente e per tutte le pagine successive, ad esempio:
 

@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Επιλέξτε τη γλώσσα σας στις καρτέλες παρακάτω· η επιλογή σας ακολουθεί σε όλη τη σελίδα.
 
-## Εγκατάσταση
+## Εγκατάσταση {#installation}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -48,7 +48,7 @@ selenium-devtools install-backend
 </TabItem>
 </Tabs>
 
-## Ρύθμιση
+## Ρύθμιση {#setup}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -57,7 +57,7 @@ selenium-devtools install-backend
 
 Κάθε μπλοκ παρακάτω είναι ένα **πλήρες παράδειγμα, έτοιμο για αντιγραφή-επικόλληση**, συμπεριλαμβανομένης της κλήσης `DevTools.configure(...)`. Επιλέξτε τον runner που χρησιμοποιείτε, προσθέστε το απόσπασμα στο project σας και εκτελέστε το.
 
-### Mocha
+### Mocha {#mocha}
 
 ```js
 // tests/example.test.js
@@ -98,7 +98,7 @@ mocha --timeout 60000 tests/example.test.js
 
 > Εναλλακτικά: παραλείψτε το import ανά αρχείο και χρησιμοποιήστε `mocha --require @wdio/selenium-devtools` για να φορτώσετε το plugin μία φορά για όλη την εκτέλεση. Χρειάζεστε ακόμα μια εφάπαξ κλήση `DevTools.configure(...)` κάπου, αν θέλετε μη προεπιλεγμένες επιλογές.
 
-### Jest
+### Jest {#jest}
 
 ```js
 // test/example.js
@@ -152,7 +152,7 @@ describe('login flow', () => {
 NODE_OPTIONS=--experimental-vm-modules jest --config jest.config.json
 ```
 
-### Cucumber
+### Cucumber {#cucumber}
 
 Η διαχωρισμένη δομή του Cucumber σημαίνει τρία μικρά αρχεία - ένα για τη φόρτωση του plugin, ένα για το World/hooks και ένα για τους ορισμούς των βημάτων.
 
@@ -223,7 +223,7 @@ After(async function () {
 cucumber-js --config cucumber.json
 ```
 
-### Απλό script Node (χωρίς test runner)
+### Απλό script Node (χωρίς test runner) {#plain-node-script-no-test-runner}
 
 Αν εκτελείτε απευθείας `node tests/google.test.js`, δεν υπάρχει runner στον οποίο να συνδεθεί αυτόματα το plugin. Από προεπιλογή παίρνετε ένα μόνο τεστ "Selenium Session" στον πίνακα ελέγχου, που αντιπροσωπεύει ολόκληρο το script: όταν τελειώσει το script, κλείνει ως επιτυχές (ή διατηρεί την κατάσταση που ήδη είχε) και η suite του ολοκληρώνεται, ώστε ο πίνακας ελέγχου να δείχνει την εκτέλεση ως τελειωμένη. Ένα script που τερματίζει τον driver του και δημιουργεί άλλον παραμένει αυτό το ένα τεστ. Για να αποκτήσετε ένα ονομασμένο όριο τεστ, καλέστε `DevTools.startTest` / `endTest` γύρω από τη δουλειά σας· ένα τεστ που ανοίγει με `startTest` κλείνει από το δικό σας `endTest`, όχι στο τέλος του script:
 
@@ -267,7 +267,7 @@ node tests/google.test.js
 </TabItem>
 <TabItem value="python" label="Python">
 
-### pytest
+### pytest {#pytest}
 
 Δεν μπαίνει τίποτα στα αρχεία των τεστ σας - το plugin ανακαλύπτεται αυτόματα, και ένα flag το ενεργοποιεί για την εκτέλεση:
 
@@ -300,7 +300,7 @@ devtools = true
 
 Στη ζωντανή λειτουργία ο πίνακας ελέγχου ανοίγει σε ξεχωριστό παράθυρο προγράμματος περιήγησης και **παραμένει ανοιχτός μετά την εκτέλεση**, ώστε να εξετάσετε τι συνέβη· κλείστε τον (ή `Ctrl-C`) για να τελειώσετε. Δύο είδη εκτελέσεων μένουν χωρίς καταγραφή ακόμη κι όταν την ενεργοποιήσετε: το `--collect-only`, όπου δεν εκτελείται τίποτα, και μια εκτέλεση που δεν συνέλεξε κανένα τεστ - διαφορετικά μια λάθος πληκτρολογημένη διαδρομή θα άφηνε το τερματικό σας κολλημένο σε έναν κενό πίνακα ελέγχου.
 
-### Απλό script Python (χωρίς test runner)
+### Απλό script Python (χωρίς test runner) {#plain-python-script-no-test-runner}
 
 Δύο γραμμές γύρω από τον υπάρχοντα κώδικα Selenium σας:
 
@@ -322,13 +322,13 @@ devtools.disable()
 
 Αν το backend δεν μπορεί να εκκινηθεί ή να προσεγγιστεί, το `enable()` καταγράφει μια προειδοποίηση και επιστρέφει `None`. Η καταγραφή παραλείπεται και τα τεστ σας εκτελούνται κανονικά - ένας πίνακας ελέγχου που λείπει δεν προκαλεί ποτέ αποτυχία σε μια suite.
 
-### Παράλληλες εκτελέσεις (`pytest -n`)
+### Παράλληλες εκτελέσεις (`pytest -n`) {#parallel-runs-pytest--n}
 
 **Το pytest-xdist λειτουργεί χωρίς επιπλέον ρύθμιση.** Κάθε διεργασία που αναφέρει σε μία εκτέλεση πρέπει να συμφωνεί σε ένα run id, αλλιώς το backend αντιμετωπίζει κάθε σύνδεση ως νέα εκτέλεση και σβήνει ό,τι κατέγραψε η προηγούμενη. Με το xdist συμφωνούν: το plugin φορτώνεται και στον **controller**, και η ενεργοποίηση της καταγραφής εκεί επιλύει το id πριν το xdist δημιουργήσει οποιονδήποτε worker - οι workers είναι θυγατρικές διεργασίες, οπότε το κληρονομούν.
 
 Αυτό που πραγματικά εμφανίζεται ως ξεχωριστές εκτελέσεις: δύο ανεξάρτητες κλήσεις `pytest`, ή ένας worker που ξεκίνησε χωρίς το περιβάλλον. Εξάγετε μόνοι σας το `DEVTOOLS_RUN_ID` για να ενώσετε τέτοιες διεργασίες σε μία εκτέλεση.
 
-### Έλεγχοι εκτέλεσης (Run, Rerun, Run-all)
+### Έλεγχοι εκτέλεσης (Run, Rerun, Run-all) {#run-controls-run-rerun-run-all}
 
 Και οι τρεις λειτουργούν με pytest και για απλό script. Μια επανεκτέλεση δεν είναι μήνυμα προς τη διεργασία που εκτελείται: το backend δημιουργεί μια νέα από μια εντολή που δημοσιεύει ο adapter κατά την εκκίνηση, και ένας έλεγχος που δεν μπορεί να εξυπηρετήσει παραμένει απενεργοποιημένος με αιτιολογία.
 
@@ -339,7 +339,7 @@ devtools.disable()
 
 Δύο περιορισμοί: ένας πίνακας ελέγχου που ήδη εκτελούνταν όταν συνδεθήκατε διατηρεί τον κατάλογο στον οποίο ξεκίνησε, και με `pytest -n` η κατάσταση του πίνακα ελέγχου ανήκει σε όποιον worker συνδέθηκε τελευταίος.
 
-### Preserve & Rerun
+### Preserve & Rerun {#preserve--rerun}
 
 Μια αποτυχημένη γραμμή έχει ένα δεύτερο κουμπί δίπλα στο Rerun. Αποθηκεύει ένα στιγμιότυπο της προσπάθειας, επανεκτελεί το τεστ, και η καρτέλα **Compare** συγκρίνει τις δύο: εντολές, κονσόλα και δίκτυο δίπλα-δίπλα. Το στιγμιότυπο λαμβάνεται πριν ξεκινήσει η επανεκτέλεση· η διατήρηση αφού έχει συνδεθεί μια νέα εκτέλεση απορρίπτεται (HTTP 409). Ένα απλό Rerun απορρίπτει κάθε baseline, οπότε η καρτέλα Compare εξαφανίζεται μετά από μια συνηθισμένη επανεκτέλεση.
 
@@ -441,7 +441,7 @@ DevTools.configure({
 
 Το backend είναι εφαρμογή Node, οπότε **το Node.js 22.23.4+, 24.22.1+ ή 26.15.1+ πρέπει να είναι διαθέσιμο σε κάθε λειτουργία** (οι πρώτες εκδόσεις με τη διόρθωση του CA store για την παραβίαση του ενδιάμεσου CA της eMudhra, και στην 26 η πρώτη με τη διόρθωση του `JSON.parse` για το CVE-2026-143945· οι μονές σειρές 23 και 25 απορρίπτονται) - ακόμη και σε λειτουργία trace, όπου δεν ανοίγει ποτέ παράθυρο πίνακα ελέγχου. Δεν είναι μόνο το UI: ο συλλέκτης σελίδας εξυπηρετείται από το backend, ολόκληρη η ροή γεγονότων περνά από το WebSocket του, και σε λειτουργία trace είναι επίσης αυτό που κατασκευάζει το αρχείο. Το `enable()` ελέγχει για Node εξαρχής και ονομάζει τι λείπει, αντί να αποτύχει αργότερα ως timeout εκκίνησης. Ο adapter βρίσκει ή εκκινεί το backend για εσάς, με αυτή τη σειρά: ένα backend που ξεκίνησε αυτή την εκτέλεση ως επανεκτέλεση, μετά `DEVTOOLS_PORT` (σύνδεση), μετά `DEVTOOLS_BACKEND_CMD`, μετά το backend που εγκαταστάθηκε με `selenium-devtools install-backend`, μετά `npx @wdio/devtools-backend@<pinned version>`. Η καρφωμένη έκδοση είναι σταθερή ανά έκδοση του adapter, ώστε το backend να μιλά πάντα το wire contract του adapter. Το backend εξυπηρετεί επίσης τα scripts σελίδας που εκτελεί ο adapter μετά από κάθε εντολή (τον έλεγχο ετοιμότητας του συλλέκτη, την εισαγωγή και εκκένωσή του, και την ανάγνωση των χρονισμών πλοήγησης), οπότε τα scripts είναι τα ίδια με αυτά που εκτελούν οι JavaScript adapters. Ένα backend που ξεκινάτε μόνοι σας ή στο οποίο συνδέεστε με `DEVTOOLS_PORT` ή `DEVTOOLS_BACKEND_CMD` πρέπει να είναι τουλάχιστον τόσο νέο όσο η καρφωμένη έκδοση του adapter: με παλαιότερο, η εκτέλεση καταγράφει προειδοποίηση και συνεχίζει με απενεργοποιημένα το DOM replay και τους χρονισμούς πλοήγησης. Δείτε [εκτέλεση του backend ανεξάρτητα](/docs/devtools/dashboard#running-the-backend-on-its-own) αν προτιμάτε να το διαχειρίζεστε μόνοι σας, ή κατευθύνετε το `DEVTOOLS_PORT` σε ένα που ήδη εκτελείτε, οπότε δεν χρειάζεται τοπικό Node.
 
-### Assertions
+### Assertions {#assertions-1}
 
 Τα επιτυχή και αποτυχημένα statements `assert` εμφανίζονται ως γραμμές που φέρουν **expected** και **actual**, και οι αποτυχίες φτάνουν στην καρτέλα Errors. Το `assert` της Python είναι statement και όχι κλήση, οπότε σε αντίθεση με την τροποποίηση του `node:assert` στον Node adapter δεν υπάρχει τίποτα να τυλιχτεί - το αποτέλεσμα προέρχεται από τον runner.
 
@@ -474,7 +474,7 @@ DevTools.configure({
 
 Η δέσμευση θύρας του backend, το παράθυρο UI και η επιλογή `screencast` παραλείπονται όλα σε λειτουργία trace. Για την πλήρη αναφορά λειτουργιών (περιεχόμενα αρχείου, viewer, τεστ σε κινητά, πότε να επιλέξετε `zip` έναντι `ndjson-directory`), δείτε τη [σελίδα Λειτουργίας Trace](/docs/devtools/wdio/trace-mode).
 
-### Αρχεία ανά τεστ και διατήρηση
+### Αρχεία ανά τεστ και διατήρηση {#per-test-artifacts-and-retention}
 
 Με `traceGranularity: 'test'` κάθε τεστ αποκτά τον δικό του φάκελο αρχείων, και το `tracePolicy` αποφασίζει ποια διατηρούνται (π.χ. `retain-on-failure`). Σε αυτή τη λειτουργία μπορείτε επίσης να καταγράψετε `screenshot` (PNG) και `video` (`.webm`) ανά τεστ, και να ενεργοποιήσετε ένα πυκνό `filmstrip` εγγεγραμμένο στο trace για μετακίνηση καρέ-καρέ. Όταν είναι ενεργός ένας runner adapter `allure-js-commons`, τα traces / στιγμιότυπα οθόνης / βίντεο ανά τεστ επισυνάπτονται ενσωματωμένα στην αναφορά Allure (και το `emitArtifactsManifest` ενεργοποιείται αυτόματα)· διαφορετικά γράφονται στο `test-results/` και καταγράφονται στο manifest.
 
@@ -597,7 +597,7 @@ devtools.enable(trace_granularity='test', trace_policy='retain-on-failure')
 </TabItem>
 </Tabs>
 
-### Προβολή του trace
+### Προβολή του trace {#viewing-the-trace}
 
 Ανοίξτε οποιοδήποτε trace `.zip` στον επίσημο player — το ίδιο UI του DevTools σε ειδική λειτουργία **player**:
 
@@ -615,7 +615,7 @@ pnpm show-trace path/to/trace.zip     # από το monorepo του devtools
 
 Για να ανοίξετε ένα trace χωρίς να εγκαταστήσετε τίποτα, ή για να μοιραστείτε σύνδεσμο προς ένα, χρησιμοποιήστε τον [φιλοξενούμενο player](/docs/devtools/trace-player#hosted-player) στο [trace.webdriver.io](https://trace.webdriver.io): αναλύει το zip στην καρτέλα του προγράμματος περιήγησής σας και δεν ανεβάζει τίποτα, ανοίγει ένα zip από URL με `?trace=<url>`, και ένας [σύνδεσμος](/docs/devtools/trace-player#links) μπορεί να ορίσει την ενέργεια και την καρτέλα στην οποία θα ανοίξει.
 
-## Δημόσιο API
+## Δημόσιο API {#public-api}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -661,7 +661,7 @@ devtools.enable(trace_policy='retain-on-failure')      # ... διατήρηση 
 </TabItem>
 </Tabs>
 
-## Παραδείγματα
+## Παραδείγματα {#examples}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -691,7 +691,7 @@ devtools.enable(trace_policy='retain-on-failure')      # ... διατήρηση 
 </TabItem>
 </Tabs>
 
-## Δυνατότητες
+## Δυνατότητες {#features}
 
 Ο Selenium adapter παρέχει την ίδια εμπειρία UI του DevTools με το WebdriverIO, και στις δύο γλώσσες. Κάθε δυνατότητα παρακάτω καταγράφεται αυτόματα χωρίς ρύθμιση ανά δυνατότητα — το βασικό `DevTools.configure({})` σε JavaScript, ή `pytest --devtools` σε Python. Η κονσόλα και το δίκτυο μεταδίδονται μέσω των BiDi handlers του Selenium, με εναλλακτικό injected collector σε JavaScript. Οι σύνδεσμοι οδηγούν στην πλήρη αναφορά κάθε δυνατότητας.
 
@@ -716,7 +716,7 @@ DevTools.configure({ screencast: { enabled: true, quality: 70, maxWidth: 1280, m
 
 Σε Python το screencast δεν χρειάζεται ρύθμιση: το Chrome μεταδίδει καρέ μέσω CDP, τα άλλα προγράμματα περιήγησης καταφεύγουν στο στιγμιότυπο οθόνης κάθε εντολής, και η κωδικοποίηση του `.webm` χρειάζεται το `ffmpeg` στο `PATH`. Σε λειτουργία trace τα ίδια καρέ γίνονται το πυκνό filmstrip του αρχείου αντί για `.webm`, οπότε δεν κωδικοποιείται τίποτα και δεν χρειάζεται `ffmpeg`· χωρίς προωθούμενη ροή, το filmstrip κατασκευάζεται από τα στιγμιότυπα οθόνης των καταγεγραμμένων εντολών συν τα polls αναμονής και τις αναγνώσεις το πολύ κάθε 200 ms (δείτε [Λειτουργία trace](#trace-mode)).
 
-## Πώς λειτουργεί
+## Πώς λειτουργεί {#how-it-works}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -750,13 +750,13 @@ DevTools.configure({ screencast: { enabled: true, quality: 70, maxWidth: 1280, m
 </TabItem>
 </Tabs>
 
-## Κινητά (Appium)
+## Κινητά (Appium) {#mobile-appium}
 
 Οι συνεδρίες Appium καταγράφονται σε ζωντανή λειτουργία και λειτουργία trace, και στις δύο γλώσσες. Μια συνεδρία προγράμματος περιήγησης σε κινητό καταγράφεται όπως μια συνεδρία σε υπολογιστή· μια native εφαρμογή παίρνει εντολές, στιγμιότυπα οθόνης και δεδομένα στοιχείων από το XML δέντρο της πλατφόρμας, χωρίς DOM: σε λειτουργία trace η λίστα στοιχείων και το δέντρο προσβασιμότητας κάθε ενέργειας κατασκευάζονται από τον πηγαίο κώδικα σελίδας της εφαρμογής, που διαβάζεται δίπλα στο στιγμιότυπο οθόνης της, κάτι που στο iOS αποτελεί το μεγαλύτερο μέρος του κόστους καταγραφής. Ο Python adapter στέλνει τον πηγαίο κώδικα σελίδας στο backend του πίνακα ελέγχου, το οποίο τα κατασκευάζει όταν γράφει το trace. Αυτός ο adapter αποφασίζει από τα capabilities εκκίνησης, οπότε το webview μέρος μιας υβριδικής εφαρμογής καταγράφεται σαν να ήταν ακόμη native (μόνο η υπηρεσία WebdriverIO ακολουθεί τις αλλαγές context).
 
 Δοκιμάστε το με `pnpm demo:selenium:mobile` (JavaScript) ή `pnpm demo:python:mobile` (Python), εκτελώντας από τη ρίζα ενός checkout του repo devtools που έχει γίνει build (βήματα ρύθμισης στο [Εκτέλεση παραδείγματος](/docs/devtools/mobile#running-an-example)). Το `DEVTOOLS_MOBILE_PLATFORM=ios` εκτελεί το spec του iOS, και το `DEVTOOLS_MOBILE=web` οδηγεί το ίδιο το πρόγραμμα περιήγησης της συσκευής. Οι προαπαιτήσεις βρίσκονται στο [`examples/MOBILE.md`](https://github.com/webdriverio/devtools/blob/main/examples/MOBILE.md)· δείτε τη [σελίδα Τεστ σε κινητά](/docs/devtools/mobile) για την πλήρη αναφορά για κινητά. Το δίκτυο μιας native εφαρμογής καταγράφεται όταν η συνεδρία ορίζει `appium:intercept: true` και το Appium εκτελεί το plugin appium-interceptor· δείτε [Δίκτυο native εφαρμογής](/docs/devtools/mobile#native-app-network).
 
-## Περιορισμοί
+## Περιορισμοί {#limitations}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>

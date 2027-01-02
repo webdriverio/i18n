@@ -14,7 +14,7 @@ description: Создайте проект WebdriverIO с помощью npm ini
 Укажите ему [`https://webdriver.io/llms.txt`](https://webdriver.io/llms.txt) или подключите MCP-сервер документации по адресу `https://webdriver.io/mcp`. См. [WebdriverIO для ИИ-агентов](/docs/ai-agents).
 :::
 
-## Инициализация настройки WebdriverIO
+## Инициализация настройки WebdriverIO {#initiate-a-webdriverio-setup}
 
 [WebdriverIO Starter Toolkit](https://www.npmjs.com/package/create-wdio) добавляет полную настройку WebdriverIO в существующий или новый проект. В корневой директории существующего проекта выполните:
 
@@ -142,7 +142,7 @@ bun create wdio@latest . --yes
 </TabItem>
 </Tabs>
 
-### Ответы на вопросы мастера с помощью флагов
+### Ответы на вопросы мастера с помощью флагов {#answer-the-wizard-with-flags}
 
 Для каждого вопроса мастера существует флаг командной строки. Флаг отвечает на свой вопрос, и мастер задаёт только оставшиеся. В сочетании с `--yes` мастер использует значения по умолчанию для остальных вопросов и ничего не спрашивает — именно это нужно ИИ-агенту или CI-задаче:
 
@@ -189,7 +189,7 @@ npm init wdio@latest . -- --yes --no-npm-install
 Error: --preset does not apply to this setup. UI framework of your components (with --runner component).
 ```
 
-## Ручная установка CLI
+## Ручная установка CLI {#install-cli-manually}
 
 Вы также можете добавить пакет CLI в свой проект вручную:
 
@@ -209,7 +209,7 @@ allowBuilds:
   geckodriver: false
 ```
 
-## Запуск тестов
+## Запуск тестов {#run-test}
 
 Вы можете запустить свой набор тестов с помощью команды `run`, указав только что созданный конфигурационный файл WebdriverIO:
 
@@ -229,7 +229,7 @@ npx wdio run ./wdio.conf.js --spec example.e2e.js
 npx wdio run ./wdio.conf.js --suite exampleSuiteName
 ```
 
-## Запуск в скрипте
+## Запуск в скрипте {#run-in-a-script}
 
 Если вы хотите использовать WebdriverIO как движок автоматизации в [автономном режиме](/docs/setuptypes#standalone-mode) внутри скрипта Node.JS, вы также можете установить WebdriverIO напрямую и использовать его как пакет, например, чтобы сделать скриншот веб-сайта:
 
@@ -239,11 +239,11 @@ https://github.com/webdriverio/example-recipes/blob/fc362f2f8dd823d294b9bb5f92bd
 
 __Примечание:__ все команды WebdriverIO асинхронны и должны корректно обрабатываться с помощью [`async/await`](https://javascript.info/async-await).
 
-## Запись тестов
+## Запись тестов {#record-tests}
 
 WebdriverIO предоставляет инструменты, которые помогут вам начать работу, записывая ваши действия на экране и автоматически генерируя тестовые скрипты WebdriverIO. Подробнее см. [Запись тестов с помощью Chrome DevTools Recorder](/docs/record).
 
-## Системные требования
+## Системные требования {#system-requirements}
 
 Вам потребуется установленный [Node.js](http://nodejs.org).
 
@@ -252,7 +252,7 @@ WebdriverIO предоставляет инструменты, которые п
 
 Если Node в данный момент не установлен в вашей системе, рекомендуем использовать такие инструменты, как [NVM](https://github.com/creationix/nvm) или [Volta](https://volta.sh/), для управления несколькими активными версиями Node.js. NVM — популярный выбор, но Volta также является хорошей альтернативой.
 
-## Смотрите вводное видео
+## Смотрите вводное видео {#watch-the-introduction}
 
 <LiteYouTubeEmbed
     id="rA4IFNyW54c"
@@ -261,7 +261,7 @@ WebdriverIO предоставляет инструменты, которые п
 
 Больше видео на [официальном YouTube-канале](https://youtube.com/@webdriverio).
 
-## Следующие шаги
+## Следующие шаги {#next-steps}
 
 - Выберите свою платформу: [веб-браузеры](/docs/platforms/web), [мобильные приложения](/docs/platforms/mobile), [десктопные приложения](/docs/platforms/desktop) или [расширения и редакторы](/docs/platforms/apps-and-extensions)
 - Узнайте, как [выбирать элементы](/docs/selectors) и писать [утверждения](/docs/assertion)

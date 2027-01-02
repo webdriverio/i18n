@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-#### 组件测试工具
+#### 组件测试工具 {#component-test-harnesses}
 
 > 组件测试工具是一个类，它允许测试通过支持的API与组件进行交互。每个测试工具的API都以用户的方式与组件进行交互。通过使用测试工具API，测试可以隔离自己免受组件内部更新的影响，例如更改其DOM结构。组件测试工具的想法来自于集成测试中常用的[PageObject](https://martinfowler.com/bliki/PageObject.html)模式。
 
@@ -42,7 +42,7 @@ import TabItem from '@theme/TabItem';
 
 <hr/>
 
-## 安装
+## 安装 {#installation}
 
 ```sh
 npm install @badisi/wdio-harness --save-dev
@@ -53,7 +53,7 @@ yarn add @badisi/wdio-harness --dev
 ```
 
 
-## 使用方法
+## 使用方法 {#usage}
 
 __方法__
 
@@ -93,20 +93,20 @@ describe('Angular Material Harness', () => {
 更多示例[点击这里][examples]。
 
 
-## 开发
+## 开发 {#development}
 
 查看[开发者文档][developer]。
 
 
-## 贡献
+## 贡献 {#contributing}
 
-#### > 想要帮忙？
+#### > 想要帮忙？ {#-want-to-help-}
 
 想要提交bug、贡献代码或改进文档？太好了！
 
 但是请先阅读[贡献][contributing]指南，了解提交流程、编码规则等更多信息。
 
-#### > 行为准则
+#### > 行为准则 {#-code-of-conduct}
 
 请阅读并遵循[行为准则][codeofconduct]，帮助我保持这个项目的开放性和包容性。
 

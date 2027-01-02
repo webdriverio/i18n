@@ -25,7 +25,7 @@ export const config = {
 
 이를 통해 테스트 실행 중 JavaScript 오류를 쉽게 디버깅하고, 애플리케이션 동작을 추적하며, WebDriverIO의 내부 작업을 확인할 수 있습니다.
 
-## 데모
+## 데모 {#demo}
 
-### >_ 콘솔 로그
+### >_ 콘솔 로그 {#_-console-logs}
 ![Console Logs](/img/devtools/console-logs.gif)

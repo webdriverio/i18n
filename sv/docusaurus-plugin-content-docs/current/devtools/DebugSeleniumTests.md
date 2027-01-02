@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 Ett misslyckat Selenium-test ger dig en stackspårning, till exempel ett `NoSuchElementException` eller en väntan som överskridit tidsgränsen, men inte hur sidan såg ut, vilket anrop som misslyckades eller vad webbläsarens konsol sa i just det ögonblicket. [WebdriverIO DevTools](/docs/devtools) registrerar allt detta för varje WebDriver-kommando i ett Selenium-test, i JavaScript (Mocha, Jest, Cucumber eller ett vanligt skript) och Python (pytest eller ett vanligt skript). Använd **live-läge** för att följa ett misslyckat test, granska varje steg och köra om det på din dator, och **trace-läge** för att spara en uppspelningsbar fil för varje fel i CI. Du behöver inte skriva om dina tester eller byta till WebdriverIO.
 
-## Felsök ett misslyckat Selenium-test i Python med pytest
+## Felsök ett misslyckat Selenium-test i Python med pytest {#debug-a-failing-selenium-test-in-python-with-pytest}
 
 Python-användare installerar `selenium-devtools-py` från PyPI, inte npm-paketet `@wdio/selenium-devtools`. Hela flödet består av tre kommandon, och dina testfiler förblir som de är:
 
@@ -21,7 +21,7 @@ pytest --devtools tests/test_login.py
 
 `--devtools` öppnar instrumentpanelen medan testerna körs. I CI lägger du i stället till `--devtools-trace-granularity test --devtools-trace-policy retain-on-failure` för att spara en uppspelningsbar trace för varje misslyckat test. Välj **Python** i flikarna nedan för detaljer om varje steg.
 
-## Konfigurera DevTools
+## Konfigurera DevTools {#set-up-devtools}
 
 <Tabs groupId="devtools-language">
 <TabItem value="node" label="JavaScript" default>
@@ -104,7 +104,7 @@ Adaptern kräver Python 3.10+, `selenium>=4.44` samt Node.js 22.23.4+, 24.22.1+ 
 </TabItem>
 </Tabs>
 
-## Felsök ett misslyckat test på din dator
+## Felsök ett misslyckat test på din dator {#debug-a-failing-test-on-your-machine}
 
 Kör testet som misslyckas:
 
@@ -142,7 +142,7 @@ DevTools-instrumentpanelen öppnas i ett nytt webbläsarfönster och fylls på m
 
 Assertions, från `node:assert` i JavaScript och vanlig `assert` under pytest, får egna rader med förväntat och faktiskt värde, så ett felaktigt värde syns i listan bredvid kommandona som läste det.
 
-## Felsök ett test som lyckas lokalt men misslyckas i CI
+## Felsök ett test som lyckas lokalt men misslyckas i CI {#debug-a-test-that-passes-locally-but-fails-in-ci}
 
 CI har ingen skärm att öppna en instrumentpanel på, så registrera i stället en trace och behåll bara de tester som misslyckades.
 
@@ -222,7 +222,7 @@ npx -p @wdio/devtools-backend show-trace test-results/
 
 Traces maskerar lösenordsfält samt headers `Authorization`, `Cookie` och `Set-Cookie` som standard. Lägg till [hemligheter](/docs/devtools/dashboard#secret-redaction) för andra värden, som API-tokens, innan du delar en trace: inställningen `secrets` i JavaScript, `--devtools-secret-env <NAME>` under pytest.
 
-## Felsök ett instabilt test
+## Felsök ett instabilt test {#debug-a-flaky-test}
 
 Ett instabilt (flaky) test misslyckas i en körning och lyckas i nästa. Jämför de två körningarna i stället för att läsa två loggar sida vid sida.
 
@@ -267,11 +267,11 @@ pytest --devtools-trace-granularity test --devtools-trace-policy on tests/
 </TabItem>
 </Tabs>
 
-## Lämna över ett fel till en kodagent
+## Lämna över ett fel till en kodagent {#hand-a-failure-to-a-coding-agent}
 
 Varje trace innehåller `transcript.md`, en Markdown-sammanfattning av testets kommandon med deras selektorer, värden och fel. Peka din agent mot det misslyckade testets trace och be den läsa `transcript.md` först, eller klicka på **Copy** på spelarens flik **Transcript** för att klistra in transkriptet och de aktuella felen i en chatt.
 
-## Felsökning
+## Felsökning {#troubleshooting}
 
 **`Chrome binary not found. Open manually: <url>`** (JavaScript). Adaptern kunde inte hitta Chrome att öppna instrumentpanelens fönster i. Körningen fortsätter; öppna den utskrivna URL:en i valfri webbläsare.
 
@@ -281,7 +281,7 @@ Varje trace innehåller `transcript.md`, en Markdown-sammanfattning av testets k
 
 **Två rader visas för ett test.** `DevTools.startTest()` och `DevTools.endTest()` är endast avsedda för vanliga skript. Under Mocha, Jest eller Cucumber vet adaptern redan var varje test börjar och slutar; ta bort anropen.
 
-## Nästa steg
+## Nästa steg {#next-steps}
 
 - [Selenium DevTools](/docs/devtools/selenium): alla inställningar för JavaScript och Python, samt konfigurationerna för Jest, Cucumber och vanliga skript.
 - [Trace Mode](/docs/devtools/wdio/trace-mode): vad en trace innehåller och hur granularitet och bevarande fungerar.

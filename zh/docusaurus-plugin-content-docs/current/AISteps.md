@@ -6,7 +6,7 @@ description: 借助 @wdio/ai-service，使用 browser.act() 以意图的形式�
 
 `@wdio/ai-service` 让测试可以描述一个步骤，而不必为其编写脚本：`browser.act('Add a blue shirt to the cart')` 会请求你的模型执行该步骤，记录它所运行的 WebdriverIO 命令，并在之后的每次运行中从缓存文件回放这些命令。只有当页面发生变化、且已记录的步骤无法在不借助模型的情况下修复时，才会再次调用模型。它适用于标记结构经常变化的流程，或在你还不知道选择器时先让测试跑起来。对于你已经知道如何编写脚本的部分，请使用普通的 WebdriverIO 命令。
 
-## 设置服务
+## 设置服务 {#set-up-the-service}
 
 安装该服务以及你的模型提供商对应的 LangChain 包：
 
@@ -32,7 +32,7 @@ export const config: WebdriverIO.Config = {
 
 `webSocketUrl: true` 会开启一个 WebDriver BiDi 会话。该服务也可以在 WebDriver Classic 上工作，但 BiDi 能让它检查每个步骤实际做了什么，并读取页面的 API 响应。有关所有选项和提供商（包括通过 Ollama 使用本地模型），请参阅 [AI Service](/docs/ai-service) 页面。
 
-## 编写测试
+## 编写测试 {#write-a-test}
 
 ```ts title="test/specs/cart.e2e.ts"
 import { browser, expect } from '@wdio/globals'
@@ -68,7 +68,7 @@ await browser.act('Log in as {{email}} with password {{password}}', {
 await $('form#billing').act('Fill in a valid German address')
 ```
 
-## 记录一次，无需模型即可回放
+## 记录一次，无需模型即可回放 {#record-once-replay-without-a-model}
 
 首次运行时，会将每次 `act` 调用的步骤记录到 spec 旁边的 `__act__/<spec file>.json` 中：
 
@@ -88,7 +88,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 
 运行 `npx wdio run wdio.conf.ts -s` 可重新记录每一次 `act` 调用。
 
-## 审查修复
+## 审查修复 {#review-heals}
 
 当已记录的步骤失败时，服务会先尝试为该元素记录的其他选择器，然后尝试其角色和可访问名称。只有这些都失败时，模型才会从失败的步骤开始继续执行。每个回放或修复的步骤都必须与记录时的行为一致：发送相同的请求、导航到相同的页面、并改变页面的相同部分。修复到一个相似但错误的按钮上会被拒绝。
 
@@ -103,7 +103,7 @@ Healed:
 
 证据文件夹中包含步骤失败时的页面截图、每个修复步骤之后的截图，以及在支持录制 WebDriver BiDi 屏幕录像的浏览器中（目前为 Firefox）录制的修复视频。审查修复内容后，再提交更新后的缓存文件。
 
-## 将步骤转换为普通代码
+## 将步骤转换为普通代码 {#turn-steps-into-plain-code}
 
 当某个流程稳定后，可以用已记录的命令替换其中的 `act` 调用：
 
@@ -118,7 +118,7 @@ await $('role/combobox[name="Size"]').selectByVisibleText('M')
 await $('role/button[name="Add to cart"]').click()
 ```
 
-## 故障排除
+## 故障排除 {#troubleshooting}
 
 | 错误 | 解决方法 |
 | --- | --- |
@@ -129,7 +129,7 @@ await $('role/button[name="Add to cart"]').click()
 | `act("…") failed: cached step 1 (…) ran, but the step no longer causes POST /api/cart → 2xx. The app may have changed behavior, not just markup.` | 元素仍然存在，但行为已经不同：这是一个回归问题，而不是标记结构的变化。请检查应用。 |
 | `act("…") failed: …` 后跟 `Evidence: <folder>` | 模型无法完成该指令。该文件夹包含它拍摄的所有快照、控制台和网络事件，以及已运行的步骤。 |
 
-## 后续步骤
+## 后续步骤 {#next-steps}
 
 - [AI Service](/docs/ai-service)：所有选项、缓存格式、步骤效果以及工作区
 - [选择器](/docs/selectors#role-selector)：已记录步骤所使用的 `role/` 选择器

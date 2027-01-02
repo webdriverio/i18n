@@ -7,7 +7,7 @@ description: "Escreva testes visuais com Mocha, Jasmine ou Cucumber que salvam c
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Suporte a Frameworks de Testrunner
+## Suporte a Frameworks de Testrunner {#testrunner-framework-support}
 
 `@wdio/visual-service` é agnóstico em relação ao framework de test-runner, o que significa que você pode usá-lo com todos os frameworks que o WebdriverIO suporta, como:
 

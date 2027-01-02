@@ -6,7 +6,7 @@ description: "Installera och konfigurera WebdriverIO DevTools-tjänsten för att
 
 En WebdriverIO-tjänst för felsökning av WebdriverIO-tester: en live-instrumentpanel och uppspelningsbara spårfiler med en skärmbild för varje steg, plus DOM, nätverksförfrågningar och konsol i webbläsare, eller elementträdet i native Appium-appar. Den spelar också in en skärminspelning av varje session och kör om ett enskilt test från instrumentpanelen.
 
-## Installation
+## Installation {#installation}
 
 ```sh
 npm install @wdio/devtools-service --save-dev
@@ -14,9 +14,9 @@ npm install @wdio/devtools-service --save-dev
 
 Kräver Node.js 22.23.4+, 24.22.1+ eller 26.15.1+, samt WebdriverIO v9.
 
-## Användning
+## Användning {#usage}
 
-### Testkörare
+### Testkörare {#test-runner}
 
 ```ts
 // wdio.conf.ts
@@ -25,7 +25,7 @@ export const config = {
 }
 ```
 
-### Fristående
+### Fristående {#standalone}
 
 ```ts
 import { remote } from 'webdriverio'
@@ -40,7 +40,7 @@ await browser.deleteSession()
 
 Kräver en webbläsarsession med WebDriver BiDi (Chrome 114+, Firefox 130+), vilket WebdriverIO aktiverar automatiskt. Appium-sessioner hoppar över den sidinsamling som kräver det; ange `'wdio:enforceWebDriverClassic': true` i ett Appium-capability-block (se [Mobiltestning](/docs/devtools/mobile)).
 
-## Tjänstalternativ
+## Tjänstalternativ {#service-options}
 
 ```ts
 services: [['devtools', options]]
@@ -69,14 +69,14 @@ services: [['devtools', options]]
 | `secrets` | `Array<string \| { env: string }>` | `[]` | Värden som ersätts med `••••` i allt som instrumentpanelen och spåret tar emot, utöver de inskrivna lösenord som `maskInputs` döljer: kommandorader, konsol, nätverk, DOM, källkod. `{ env: 'NAME' }` läser värdet från den variabeln vid start; ett värde med färre än 4 tecken ignoreras med en varning ([se Döljning av hemligheter](/docs/devtools/dashboard#secret-redaction)) |
 | `otel` | `{ artifactBaseUrl?: string; traceZips?: boolean; pushTimeoutMs?: number }` | - | Spår- och telemetrilägen; ignoreras med en varning i live-läge. Pushar den här körningens manifest till OpenTelemetry i slutet av körningen, via den valfria peer-beroendet `@wdio/opentelemetry`. `pushTimeoutMs` anger hur länge körningen väntar på pushen (standard `30000`). Se [OpenTelemetry](/docs/devtools/opentelemetry). |
 
-## Testträd
+## Testträd {#test-tree}
 
 Sidopanelen listar varje specs sviter och tester (varje Cucumber-features scenarier och steg) medan de körs, likadant i WebdriverIO 9 och 10.
 
 - **Omförsök.** Ett test som körs om är en rad. Dess nästa försök ersätter det misslyckade på samma plats, och raden visar det sista försökets resultat med antalet omförsök; för ett Cucumber-scenario som körs om med `cucumberOpts.retry` visas antalet på scenariot. Det misslyckade försöket registreras fortfarande, så att de omförsöksmedvetna `tracePolicy`-värdena ser det.
 - **Misslyckade Cucumber-hooks.** En hook får inget steg att misslyckas, så en misslyckad `BeforeAll` eller `AfterAll` visas som en misslyckad rad i sin feature (en `AfterAll` under scenarierna), och en misslyckad `Before` eller `After` som en misslyckad rad i sitt scenario, med hookens fel. Varje misslyckad hook är en egen rad, namngiven efter sin position bland hooks av samma typ i samma feature eller scenario, oavsett om de lyckades eller misslyckades: den andra `After`-hooken är `After #2` även när den första lyckades. När ett omkört scenario körs igen försvinner de misslyckade hooksen från det tidigare försöket ur trädet tillsammans med resten av det försöket. Mocha- och Jasmine-hooks lämnas åt ramverkets egen rapportering.
 
-## Ögonblicksbild under körning
+## Ögonblicksbild under körning {#runtime-snapshot}
 
 Tjänsten lägger till ett `browser.getSnapshot()`-kommando som returnerar ett AI-läsbart tillgänglighetsträd för den aktuella sidan (`text`) samt en `elements`-mappning från korta referenser (`e1`, `e2`, …) till selektorer:
 
@@ -86,7 +86,7 @@ const { text, elements } = await browser.getSnapshot({ inViewportOnly: true })
 
 Den läser den levande sidan direkt, utan overhead från spårläget. Dess lokaliserare använder alltid portabel CSS / XPath, så en textlokaliserare kan skilja sig från den i WebdriverIO-dialekt som spårspelarens A11y-flik visar.
 
-## Kom igång
+## Kom igång {#getting-started}
 
 1. Kör dina WebdriverIO-tester
 2. DevTools UI öppnas automatiskt i ett externt webbläsarfönster
@@ -96,7 +96,7 @@ Den läser den levande sidan direkt, utan overhead från spårläget. Dess lokal
 6. Klicka på stoppknappen när som helst för att avbryta pågående tester
 7. Utforska åtgärder, metadata, konsolloggar och källkod i arbetsytans flikar
 
-## Funktioner
+## Funktioner {#features}
 
 Utforska WebDriverIO DevTools funktioner i detalj:
 
@@ -110,19 +110,19 @@ Utforska WebDriverIO DevTools funktioner i detalj:
 - **[Skärminspelning av session](/docs/devtools/wdio/screencast)** - Automatisk videoinspelning av webbläsarsessioner
 - **[Spårläge](/docs/devtools/wdio/trace-mode)** - Headless insamlingsväg som producerar en portabel `trace.zip`-artefakt (inget UI-fönster); stöder utdataformaten `zip` och `ndjson-directory`, granularitet per session/spec/test, omförsöksmedvetna lagringspolicyer och en valfri tät `filmstrip`, allt visningsbart i den förstapartsutvecklade `show-trace`-spelaren. `DEVTOOLS_CAPTURE_TIMING=1` rapporterar var insamlingstiden går åt; se [Mäta insamlingskostnad](/docs/devtools/wdio/trace-mode#measuring-capture-cost)
 
-## Spårspelare
+## Spårspelare {#trace-player}
 
 Ett spår som spelats in med `mode: 'trace'` öppnas i den förstapartsutvecklade `show-trace`-spelaren (`npx show-trace path/to/trace.zip`) — DOM-tidsresor, A11y-fliken och elementöverlägget för att välja lokaliserare, Transcript-fliken med Copy-for-LLM, flikarna Errors / Console / Network / Source samt en bläddringsbar tidslinje (tät filmremsa, Cucumber-nästling Scenario → Step).
 
 Se sidan **[Spårspelare](/docs/devtools/trace-player)** för en fullständig genomgång och andra kompatibla visare.
 
-## Allure-rapportering
+## Allure-rapportering {#allure-reporting}
 
 Med `@wdio/allure-reporter` i konfigurationen bifogas artefakter från spårläget (spår-zip-filen, samt skärmbilden och videon per test vid `traceGranularity: 'test'`) automatiskt till Allure-rapporten, och `emitArtifactsManifest` aktiveras automatiskt.
 
 Se **[Allure-integration](/docs/devtools/allure)** för detaljer om bilagorna och rapportörens alternativ för att tysta steg.
 
-## OpenTelemetry
+## OpenTelemetry {#opentelemetry}
 
 Ange `otel` för att pusha varje testförsök till en OpenTelemetry-backend som ett span när körningen avslutas. Det kräver att `@wdio/opentelemetry` är installerat (ett valfritt peer-beroende) och fungerar i spår- och telemetrilägen.
 

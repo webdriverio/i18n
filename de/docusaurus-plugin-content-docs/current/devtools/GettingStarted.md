@@ -9,7 +9,7 @@ import TabItem from '@theme/TabItem';
 
 WebdriverIO DevTools stattet deine End-to-End-Browsertests mit einer Developer-Tools-Oberfläche zum Ausführen, Debuggen und Untersuchen der Automatisierung aus – DOM-Replay, Screenshots pro Befehl, Erfassung von Netzwerk- und Konsolenausgaben sowie Session-Screencasts. Es läuft in zwei Modi. Der **Live-Modus** öffnet ein interaktives [Dashboard](/docs/devtools/dashboard) in einem Browserfenster, während deine Tests ausgeführt werden, sodass du sie in Echtzeit beobachten und erneut ausführen kannst. Der **Trace-Modus** verzichtet auf die Oberfläche und schreibt ein portables, offline nutzbares [Trace-Artefakt](/docs/devtools/wdio/trace-mode) (`trace.zip`), das du später im `show-trace`-Player öffnen kannst – ideal für CI. Diese Seite bringt dich schnell in den Live-Modus; der Trace-Modus ist nur eine Option entfernt.
 
-## Installation & erster Durchlauf
+## Installation & erster Durchlauf {#install--first-run}
 
 Wähle deinen Adapter, installiere ihn und füge die minimale Konfiguration unten hinzu. Führe deine Tests wie gewohnt aus – das DevTools-Dashboard öffnet sich automatisch in einem neuen Browserfenster.
 
@@ -150,7 +150,7 @@ In den Python-Tabs auf der [Selenium-Seite](/docs/devtools/selenium) findest du 
 </TabItem>
 </Tabs>
 
-## Nächste Schritte
+## Nächste Schritte {#next-steps}
 
 - **Einen fehlschlagenden Test debuggen**: Schritt-für-Schritt-Anleitungen für [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) und [Nightwatch](/docs/devtools/debug-nightwatch-tests), auf deinem Rechner und in CI.
 - **[Trace-Modus](/docs/devtools/wdio/trace-mode)** – setze `mode: 'trace'`, um die Oberfläche zu überspringen und ein portables, offline nutzbares Trace-Artefakt für CI zu erzeugen.

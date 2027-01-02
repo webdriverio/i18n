@@ -8,10 +8,10 @@ custom_edit_url: https://github.com/ng-apimock/webdriverio-plugin/edit/master/RE
 > wdio-ng-apimock-service یک بسته شخص ثالث است، برای اطلاعات بیشتر لطفاً به [GitHub](https://github.com/ng-apimock/webdriverio-plugin) | [npm](https://www.npmjs.com/package/wdio-ng-apimock-service) مراجعه کنید
 پلاگین وب درایور برای @ng-apimock/core
 
-## شروع کار
+## شروع کار {#getting-started}
 [شروع کار با wdio-ng-apimock-service][gettingStarted].
 
-## تغییرات
+## تغییرات {#changelog}
 [درباره آخرین بهبودها بیاموزید][changelog].
 
  

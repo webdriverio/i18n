@@ -18,16 +18,16 @@ Al termine dell'esecuzione iniziale dei test, fai clic su qualsiasi test case o 
 - **Cronologia scorrevole** - Rivedi qualsiasi momento dell'esecuzione dei test
 - **Modalità watch** - Con `wdio run wdio.conf.ts --watch`, ogni esecuzione successiva alla modifica di un file di spec invia i risultati alla stessa dashboard: la riesecuzione si collega alla sessione del browser lasciata aperta dall'ultima esecuzione e viene mostrata come una nuova esecuzione
 
-## Demo
+## Demo {#demo}
 
-### ▶️ Test Runner
+### ▶️ Test Runner {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ Test Rerunner
+### 🛠️ Test Rerunner {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 Arresto del Test Runner
+### 🛑 Arresto del Test Runner {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ Azioni, snapshot e log dei comandi
+### ⚡ Azioni, snapshot e log dei comandi {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

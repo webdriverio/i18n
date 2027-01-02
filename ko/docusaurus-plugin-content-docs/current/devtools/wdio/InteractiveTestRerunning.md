@@ -18,16 +18,16 @@ description: "실시간 브라우저 미리보기와 명령별 스크린샷으�
 - **스크롤 가능한 기록** - 테스트 실행의 어느 시점이든 검토 가능
 - **감시 모드(Watch mode)** - `wdio run wdio.conf.ts --watch`에서 스펙 파일이 변경된 후의 모든 실행은 동일한 대시보드로 보고됩니다. 재실행은 마지막 실행이 열어 둔 브라우저 세션에 연결되며 새로운 실행으로 표시됩니다
 
-## 데모
+## 데모 {#demo}
 
-### ▶️ 테스트 러너
+### ▶️ 테스트 러너 {#️-test-runner}
 ![Test Runner Demo](/img/devtools/test-runner.gif)
 
-### 🛠️ 테스트 재실행기
+### 🛠️ 테스트 재실행기 {#️-test-rerunner}
 ![Test Rerunner Demo](/img/devtools/test-rerunner.gif)
 
-### 🛑 테스트 러너 중지
+### 🛑 테스트 러너 중지 {#-stop-test-runner}
 ![Stop Test Runner Demo](/img/devtools/stop-runner.gif)
 
-### ⚡ 액션, 스냅샷 및 명령 로그
+### ⚡ 액션, 스냅샷 및 명령 로그 {#-actions-snapshot--command-logs}
 ![Actions, Snapshot & Command Logs Demo](/img/devtools/actions-command-logs.gif)

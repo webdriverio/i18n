@@ -12,17 +12,17 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 
 :::
 
-## القدرات المخصصة
+## القدرات المخصصة {#custom-capabilities}
 
 بينما يكون عدد القدرات المحددة الثابتة منخفضًا جدًا، يمكن لأي شخص توفير وقبول قدرات مخصصة خاصة بمشغل الأتمتة أو الواجهة البعيدة:
 
-### امتدادات القدرات الخاصة بالمتصفح
+### امتدادات القدرات الخاصة بالمتصفح {#browser-specific-capability-extensions}
 
 - `goog:chromeOptions`: امتدادات [Chromedriver](https://chromedriver.chromium.org/capabilities)، قابلة للتطبيق فقط للاختبار في Chrome
 - `moz:firefoxOptions`: امتدادات [Geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)، قابلة للتطبيق فقط للاختبار في Firefox
 - `ms:edgeOptions`: [EdgeOptions](https://learn.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options) لتحديد البيئة عند استخدام EdgeDriver لاختبار Chromium Edge
 
-### امتدادات القدرات الخاصة بمزودي الخدمات السحابية
+### امتدادات القدرات الخاصة بمزودي الخدمات السحابية {#cloud-vendor-capability-extensions}
 
 - `sauce:options`: [Sauce Labs](https://docs.saucelabs.com/dev/test-configuration-options/#w3c-webdriver-browser-capabilities--optional)
 - `bstack:options`: [BrowserStack](https://www.browserstack.com/docs/automate/selenium/organize-tests)
@@ -30,33 +30,33 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 - `LT:Options`: [TestMu AI (المعروفة سابقًا باسم LambdaTest)](https://www.testmuai.com/support/docs/javascript-with-selenium-running-javascript-automation-scripts-on-testmu-selenium-grid/?framework=webdriverio)
 - والعديد غيرها...
 
-### امتدادات القدرات الخاصة بمحركات الأتمتة
+### امتدادات القدرات الخاصة بمحركات الأتمتة {#automation-engine-capability-extensions}
 
 - `appium:xxx`: [Appium](https://appium.io/docs/en/latest/guides/caps/)
 - `selenoid:xxx`: [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 - والعديد غيرها...
 
-### قدرات WebdriverIO لإدارة خيارات مشغل المتصفح
+### قدرات WebdriverIO لإدارة خيارات مشغل المتصفح {#webdriverio-capabilities-to-manage-browser-driver-options}
 
 تتولى WebdriverIO تثبيت مشغل المتصفح وتشغيله نيابةً عنك. تستخدم WebdriverIO قدرة مخصصة تتيح لك تمرير معلمات إلى المشغل.
 
-#### `wdio:chromedriverOptions`
+#### `wdio:chromedriverOptions` {#wdiochromedriveroptions}
 
 خيارات محددة يتم تمريرها إلى Chromedriver عند بدء تشغيله.
 
-#### `wdio:geckodriverOptions`
+#### `wdio:geckodriverOptions` {#wdiogeckodriveroptions}
 
 خيارات محددة يتم تمريرها إلى Geckodriver عند بدء تشغيله. على سبيل المثال، `profileRoot` هو المجلد الذي ينشئ فيه Geckodriver ملف تعريف Firefox المؤقت. على نظام Windows في GitHub Actions، تضبطه WebdriverIO على `RUNNER_TEMP`؛ راجع [Firefox على مشغلات Windows](githubactions#firefox-on-windows-runners).
 
-#### `wdio:edgedriverOptions`
+#### `wdio:edgedriverOptions` {#wdioedgedriveroptions}
 
 خيارات محددة يتم تمريرها إلى Edgedriver عند بدء تشغيله.
 
-#### `wdio:safaridriverOptions`
+#### `wdio:safaridriverOptions` {#wdiosafaridriveroptions}
 
 خيارات محددة يتم تمريرها إلى Safari عند بدء تشغيله.
 
-#### `wdio:maxInstances`
+#### `wdio:maxInstances` {#wdiomaxinstances}
 
 <Option type="number">
 
@@ -64,7 +64,7 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 
 </Option>
 
-#### `wdio:specs`
+#### `wdio:specs` {#wdiospecs}
 
 <Option type="(String | String[])[]">
 
@@ -72,7 +72,7 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 
 </Option>
 
-#### `wdio:exclude`
+#### `wdio:exclude` {#wdioexclude}
 
 <Option type="String[]">
 
@@ -80,7 +80,7 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 
 </Option>
 
-#### `wdio:enforceWebDriverClassic`
+#### `wdio:enforceWebDriverClassic` {#wdioenforcewebdriverclassic}
 
 <Option type="boolean">
 
@@ -90,7 +90,7 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 
 </Option>
 
-#### `wdio:experimentalBiDiCommands`
+#### `wdio:experimentalBiDiCommands` {#wdioexperimentalbidicommands}
 
 <Option type="boolean" default="false">
 
@@ -107,7 +107,7 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 
 </Option>
 
-#### `wdio:electronVersion`
+#### `wdio:electronVersion` {#wdioelectronversion}
 
 <Option type="string">
 
@@ -127,7 +127,7 @@ description: "حدّد القدرات لاختيار بيئة المتصفح أ�
 
 </Option>
 
-#### استخدام Chromium الخاص بـ Playwright
+#### استخدام Chromium الخاص بـ Playwright {#use-playwrights-chromium}
 
 مع تثبيت `playwright-core` وتنزيل متصفحه (`npx playwright-core install chromium`)، وجّه ملف Chrome التنفيذي إلى Chromium الذي ثبّته Playwright:
 
@@ -147,11 +147,11 @@ export const config: WebdriverIO.Config = {
 
 على Windows، لا تستطيع WebdriverIO قراءة إصدار هذا الملف التنفيذي، لذا تختار Chromedriver الخاص بمتصفح Chrome المثبت لديك إن وُجد، وإلا فأحدث إصدار مستقر. اضبط `browserVersion` على الإصدار الذي يطبعه الأمر `npx playwright-core install --dry-run chromium`، مثل `browserVersion: '160.0.8195.19'`، للحصول على Chromedriver المطابق.
 
-#### خيارات المشغل الشائعة
+#### خيارات المشغل الشائعة {#common-driver-options}
 
 بينما تقدم جميع المشغلات معلمات مختلفة للإعداد، هناك بعض المعلمات الشائعة التي تفهمها WebdriverIO وتستخدمها لإعداد المشغل أو المتصفح الخاص بك:
 
-##### `cacheDir`
+##### `cacheDir` {#cachedir}
 
 <Option type="string" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
@@ -159,7 +159,7 @@ export const config: WebdriverIO.Config = {
 
 </Option>
 
-##### `binary`
+##### `binary` {#binary}
 
 <Option type="string">
 
@@ -174,7 +174,7 @@ export const config: WebdriverIO.Config = {
 
 :::
 
-#### مضيف مخصص لتنزيل المشغل
+#### مضيف مخصص لتنزيل المشغل {#custom-driver-download-host}
 
 إذا تعذّر الوصول إلى شبكات CDN العامة للمشغلات من بيئتك، على سبيل المثال لأنك تشغّل اختباراتك خلف وكيل (proxy) خاص بالشركة أو تنسخ المشغلات في سجل داخلي للحزم، يمكنك توجيه التنزيل إلى مضيف مخصص باستخدام متغيرات البيئة التالية:
 
@@ -200,7 +200,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 :::
 
-#### خيارات المشغل الخاصة بالمتصفح
+#### خيارات المشغل الخاصة بالمتصفح {#browser-specific-driver-options}
 
 لتمرير الخيارات إلى المشغل، يمكنك استخدام القدرات المخصصة التالية:
 
@@ -220,7 +220,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 }>
 <TabItem value="chrome">
 
-##### adbPort
+##### adbPort {#adbport}
 
 <Option type="number">
 
@@ -230,7 +230,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### urlBase
+##### urlBase {#urlbase}
 
 <Option type="string">
 
@@ -240,7 +240,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logPath
+##### logPath {#logpath}
 
 <Option type="string">
 
@@ -248,7 +248,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### logLevel
+##### logLevel {#loglevel}
 
 <Option type="string">
 
@@ -256,7 +256,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### verbose
+##### verbose {#verbose}
 
 <Option type="boolean">
 
@@ -264,7 +264,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### silent
+##### silent {#silent}
 
 <Option type="boolean">
 
@@ -272,7 +272,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### appendLog
+##### appendLog {#appendlog}
 
 <Option type="boolean">
 
@@ -280,7 +280,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### replayable
+##### replayable {#replayable}
 
 <Option type="boolean">
 
@@ -288,7 +288,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### readableTimestamp
+##### readableTimestamp {#readabletimestamp}
 
 <Option type="boolean">
 
@@ -296,7 +296,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### enableChromeLogs
+##### enableChromeLogs {#enablechromelogs}
 
 <Option type="boolean">
 
@@ -304,7 +304,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### bidiMapperPath
+##### bidiMapperPath {#bidimapperpath}
 
 <Option type="string">
 
@@ -312,7 +312,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedIps
+##### allowedIps {#allowedips}
 
 <Option type="string[]" default="['']">
 
@@ -320,7 +320,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### allowedOrigins
+##### allowedOrigins {#allowedorigins}
 
 <Option type="string[]" default="['*']">
 
@@ -328,7 +328,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 
 </Option>
 
-##### spawnOpts
+##### spawnOpts {#spawnopts}
 
 <Option type="SpawnOptionsWithoutStdio | SpawnOptionsWithStdioTuple<StdioOption, StdioOption, StdioOption>" default="undefined">
 
@@ -353,11 +353,11 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-## قدرات خاصة لحالات استخدام محددة
+## قدرات خاصة لحالات استخدام محددة {#special-capabilities-for-specific-use-cases}
 
 هذه قائمة بأمثلة توضح القدرات التي يجب تطبيقها لتحقيق حالة استخدام معينة.
 
-### تشغيل المتصفح بدون واجهة (Headless)
+### تشغيل المتصفح بدون واجهة (Headless) {#run-browser-headless}
 
 يعني تشغيل متصفح بدون واجهة تشغيل نسخة من المتصفح دون نافذة أو واجهة مستخدم. يُستخدم هذا غالبًا في بيئات CI/CD حيث لا توجد شاشة عرض. لتشغيل متصفح في الوضع بدون واجهة، طبّق القدرات التالية:
 
@@ -409,7 +409,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-### أتمتة قنوات المتصفح المختلفة
+### أتمتة قنوات المتصفح المختلفة {#automate-different-browser-channels}
 
 إذا كنت ترغب في اختبار إصدار متصفح لم يُطلق بعد كإصدار مستقر، مثل Chrome Canary، يمكنك القيام بذلك عن طريق ضبط القدرات والإشارة إلى المتصفح الذي ترغب في تشغيله، على سبيل المثال:
 
@@ -537,7 +537,7 @@ CHROMEDRIVER_CDNURL=https://artifactory.company.com/chrome-for-testing npx wdio 
 </TabItem>
 </Tabs>
 
-## توسيع القدرات المخصصة
+## توسيع القدرات المخصصة {#extend-custom-capabilities}
 
 إذا كنت ترغب في تحديد مجموعتك الخاصة من القدرات، على سبيل المثال لتخزين بيانات عشوائية لاستخدامها داخل الاختبارات لتلك القدرة المحددة، يمكنك القيام بذلك على سبيل المثال عن طريق ضبط:
 

@@ -36,7 +36,7 @@ WebdriverIO MCP サーバーは、機能別に整理された 42 個のツール
 
 **すべてを最初から表示する。** 一部のクライアントは、ツールリストの変更通知を無視します。そのようなクライアントでは、サーバーの環境で `WDIO_MCP_TOOLS=all` を設定してください。この設定では、すべてのツールが最初から一覧に表示されます。上記のプラットフォームとグループのルールによってツールが非表示になることもありません。このモードでは `enable_tools` 自体が登録されないため、サーバーが提供するツールは 42 個ではなく 41 個になります。ただし、アクティブなセッションに適用されないツールを呼び出した場合は、引き続きエラーが返されます。
 
-### `enable_tools`
+### `enable_tools` {#enable_tools}
 
 1 つ以上のグループのツールを一覧に追加します。有効にしたグループは、サーバープロセスが終了するまで有効なままです。ツールリストの変更に対応しているクライアントでは、ツールがすぐに表示されます。読み取り専用で、セッションを使用しません。
 
@@ -51,9 +51,9 @@ WebdriverIO MCP サーバーは、機能別に整理された 42 個のツール
 enable_tools({ groups: ["mocks", "cookies"] })
 ```
 
-## セッション管理
+## セッション管理 {#session-management}
 
-### `start_session`
+### `start_session` {#start_session}
 
 ブラウザ、Electron アプリ、またはモバイルアプリのセッションを開始します。デフォルトでは、先にアクティブなセッションを閉じます。`onExisting: "keep"` を指定すると、新しいセッションは既存のライブセッションと並行して実行されます。その場合は、`session` 引数に `name` を指定して新しいセッションを対象にします。ブラウザはデフォルトで 1280×800 のヘッドレスモードで実行されます。すぐにページを開くには `navigationUrl` を指定してください。
 
@@ -139,7 +139,7 @@ start_session({ platform: "browser", browser: "chrome", attach: true })
 
 ---
 
-### `attach_session`
+### `attach_session` {#attach_session}
 
 新しいセッションを作成せずに、ID を指定して既存のリモート WebDriver または Appium セッションにアタッチします。`onExisting: "keep"` を指定しない限り、アクティブなセッションは閉じられます。`sessionId` を指定せずに `name` だけを指定した場合は、その名前ですでにライブになっているセッションを検索します。名前のスコープは、このサーバープロセス内に限られます。デフォルトでは、外部で管理されているセッションは、閉じる際に終了されずにデタッチされます。セッションを使用せず、`enable_tools({ groups: ["attach"] })` を実行するまで非表示です。Electron セッションにはアタッチできません。
 
@@ -168,7 +168,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `close_session`
+### `close_session` {#close_session}
 
 現在のセッションを閉じるか、セッションからデタッチします。
 
@@ -180,7 +180,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `launch_chrome`
+### `launch_chrome` {#launch_chrome}
 
 `start_session({ attach: true })` で接続できるように、リモートデバッグを有効にした Chrome インスタンスを準備します。セッションを使用せず、`enable_tools({ groups: ["attach"] })` を実行するまで非表示です。次の 2 つのモードがあります。
 
@@ -195,9 +195,9 @@ attach_session({ name: "device" })
 
 このツールが成功したら、`start_session({ platform: "browser", browser: "chrome", attach: true })` を呼び出します。
 
-## ナビゲーションとタブ
+## ナビゲーションとタブ {#navigation--tabs}
 
-### `navigate`
+### `navigate` {#navigate}
 
 現在のタブで URL を読み込み、ページの load イベントを待機します。ページの状態(DOM、JS ランタイム)はリセットされます。**ブラウザのみ。**
 
@@ -207,7 +207,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `get_tabs`
+### `get_tabs` {#get_tabs}
 
 すべてのブラウザタブを、ハンドル、タイトル、URL、アクティブかどうかとともに一覧表示します。`switch_tab` の前に使い、対象のハンドルを確認してください。**ブラウザのみ。**
 
@@ -215,7 +215,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_tab`
+### `switch_tab` {#switch_tab}
 
 ウィンドウハンドルまたは 0 始まりのインデックスで、ブラウザタブにフォーカスを移します。以降のツール呼び出しは、すべて新しくアクティブになったタブに対して実行されます。**ブラウザのみ。**
 
@@ -228,7 +228,7 @@ attach_session({ name: "device" })
 
 ---
 
-### `switch_frame`
+### `switch_frame` {#switch_frame}
 
 CSS/XPath セレクターで指定した iframe に WebDriver のフレームコンテキストを切り替えます。セレクターを省略すると、トップレベルに戻ります。切り替えは維持されます。元に戻すまで、以降の `click_element`、`set_value`、`get_elements` の呼び出しはすべて切り替え先のフレーム内で実行されます。iframe が現れるまで最大 5 秒待機します。**ブラウザのみ。**
 
@@ -247,9 +247,9 @@ click_element({ selector: "button.submit" })
 switch_frame()
 ```
 
-## 要素の操作
+## 要素の操作 {#element-interaction}
 
-### `click_element`
+### `click_element` {#click_element}
 
 要素をクリックします。Web ページでは、結果に変更内容(ref 付きの新しい要素、または新しいページ)が表示されます。アプリでは変更内容は表示されないため、スナップショットを取得して新しい画面を確認してください。複数のステップを続けて実行する場合は、1 回の `perform_actions` 呼び出しにまとめてください。
 
@@ -259,7 +259,7 @@ switch_frame()
 
 ---
 
-### `set_value`
+### `set_value` {#set_value}
 
 input または textarea のテキストを置き換えます。Web ページでは、結果に変更内容が表示されます。アプリでは変更内容は表示されないため、スナップショットを取得して新しい画面を確認してください。複数のフィールドに入力する場合や、入力してからクリックする場合は、1 回の `perform_actions` 呼び出しを使用してください。
 
@@ -270,7 +270,7 @@ input または textarea のテキストを置き換えます。Web ページで
 
 ---
 
-### `select_option`
+### `select_option` {#select_option}
 
 `<select>` のオプションをテキストで選択します。結果には、ページの変更内容が表示されます。**ブラウザのみ。**
 
@@ -281,7 +281,7 @@ input または textarea のテキストを置き換えます。Web ページで
 
 ---
 
-### `press_key`
+### `press_key` {#press_key}
 
 フォーカスされている要素で、`Enter`、`Tab`、`Escape`、`Control+a` などのキーまたはキーの組み合わせを押します。結果には、ページの変更内容が表示されます。**ブラウザのみ。**
 
@@ -292,7 +292,7 @@ input または textarea のテキストを置き換えます。Web ページで
 
 ---
 
-### `perform_actions`
+### `perform_actions` {#perform_actions}
 
 ページまたはアプリの画面で、フォームへの入力とその送信など、複数のアクションを 1 回の呼び出しで実行します。Web ページでは、各ステップの変更内容が返されます。一連の操作では、ステップごとにツールを呼び出すのではなく、すべてのステップを 1 回の呼び出しにまとめてください。
 
@@ -318,7 +318,7 @@ perform_actions({ actions: [
 
 ---
 
-### `scroll`
+### `scroll` {#scroll}
 
 指定したピクセル数だけページをスクロールします。**ブラウザのみ。** モバイルでは `swipe` を使用してください。
 
@@ -327,9 +327,9 @@ perform_actions({ actions: [
 | `direction` | `"up" \| "down"` | ✓        | —       | スクロール方向 |
 | `pixels`    | number           | —        | `500`   | スクロールするピクセル数 |
 
-## 要素の分析
+## 要素の分析 {#element-analysis}
 
-### `snapshot`
+### `snapshot` {#snapshot}
 
 ページまたはアプリの画面を、`button "Save" [ref=e3]` のような ref 付きのアクセシビリティツリーとして返します。これがページを読み取る主な方法です。スナップショットを取得し、`e12` などの ref を `click_element`、`set_value`、`select_option`、`perform_actions` に渡します。最新の結果に含まれる ref は、ページが変わるまで有効です。
 
@@ -353,7 +353,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_elements`
+### `get_elements` {#get_elements}
 
 現在のページ上の操作可能な要素を、すぐに使えるセレクター付きで返します。周辺の状況を把握するには `wdio://session/current/elements` リソースを優先して使用し、フィルタリングやページネーションが必要な場合にこのツールを使用してください。
 
@@ -369,7 +369,7 @@ snapshot({ find: "Shipping address" })
 
 ---
 
-### `get_accessibility_tree`
+### `get_accessibility_tree` {#get_accessibility_tree}
 
 ロール、名前、セレクターを含むアクセシビリティツリーを返します。フィルタリングとページネーションに対応しています。**Electron セッションで表示されます:** [ツールの表示](#tool-visibility)のプラットフォーム制限により、`electron` セッションでのみ一覧に表示されます。このツールはどの Web コンテキストでも動作するため、`WDIO_MCP_TOOLS=all` を設定した場合はブラウザセッションでも実行できます。ネイティブの iOS と Android では拒否されます。
 
@@ -379,19 +379,19 @@ snapshot({ find: "Shipping address" })
 | `offset`  | number   | —        | `0`     | スキップするノード数(ページネーション)                                 |
 | `roles`   | string[] | —        | —       | ARIA ロールでフィルタリングします(例: `["button", "link", "heading"]`) |
 
-## スクリーンショット
+## スクリーンショット {#screenshots}
 
-### `get_screenshot`
+### `get_screenshot` {#get_screenshot}
 
 現在のページまたは画面のスクリーンショットを撮影します。モデルのコンテキスト制限内に収まるよう自動的にリサイズ・圧縮された(最大 1 MB、最大 2000px)、base64 エンコードの画像を返します。
 
 パラメーターはありません。要素を探す場合は、スクリーンショットよりも `wdio://session/current/elements` を優先して使用してください。より高速で、使用するトークンも大幅に少なくなります。スクリーンショットは、見た目の確認やレイアウトのデバッグに使用してください。
 
-## Cookie の管理
+## Cookie の管理 {#cookie-management}
 
 Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するまで非表示です。
 
-### `get_cookies`
+### `get_cookies` {#get_cookies}
 
 現在のセッションのすべての Cookie、または名前で指定した 1 つの Cookie を返します。**ブラウザのみ。**
 
@@ -401,7 +401,7 @@ Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するま
 
 ---
 
-### `set_cookie`
+### `set_cookie` {#set_cookie}
 
 ブラウザの Cookie を設定します。ブラウザはあらかじめ対象のドメインを開いている必要があります。Cookie はドメインをまたいで設定できません。ログインフローを経由せずに、セッショントークンや機能フラグを注入する場合に使用します。**ブラウザのみ。**
 
@@ -418,7 +418,7 @@ Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するま
 
 ---
 
-### `delete_cookies`
+### `delete_cookies` {#delete_cookies}
 
 すべての Cookie、または名前で指定した特定の Cookie を削除します。**ブラウザのみ。**
 
@@ -426,9 +426,9 @@ Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するま
 | --------- | ------ | -------- | -------------------------------------------------- |
 | `name`    | string | —        | 削除する Cookie の名前。省略するとすべての Cookie を削除します。 |
 
-## タッチジェスチャー(モバイル)
+## タッチジェスチャー(モバイル) {#touch-gestures-mobile}
 
-### `tap_element`
+### `tap_element` {#tap_element}
 
 一致した要素に対して `element.tap()` を呼び出すか、画面上の絶対座標をタップします。iOS で `click_element` が無視される場合に使用してください。タップは iOS が反応するネイティブのジェスチャーです。**モバイルのみ。**
 
@@ -442,7 +442,7 @@ Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するま
 
 ---
 
-### `swipe`
+### `swipe` {#swipe}
 
 画面全体のスワイプジェスチャーを実行します。方向はコンテンツが移動する方向です(例: `"up"` はリストを上方向にスクロールします)。表示範囲を超えてスクロールする場合に使用します。特定の要素を移動するには、`drag_and_drop` を使用してください。**モバイルのみ。** ブラウザでは `scroll` を使用してください。
 
@@ -454,7 +454,7 @@ Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するま
 
 ---
 
-### `drag_and_drop`
+### `drag_and_drop` {#drag_and_drop}
 
 要素を別の要素または座標までドラッグします。**モバイルのみ。**
 
@@ -466,9 +466,9 @@ Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するま
 | `y`              | number | —        | —       | ドロップ先の Y オフセット(targetSelector がない場合) |
 | `duration`       | number | —        | —       | ドラッグの所要時間(ms、100–5000)           |
 
-## コンテキストの切り替え(モバイル)
+## コンテキストの切り替え(モバイル) {#context-switching-mobile}
 
-### `get_contexts`
+### `get_contexts` {#get_contexts}
 
 利用可能な自動化コンテキストと、現在アクティブなコンテキストを返します。`switch_context` の前に使い、`NATIVE_APP` や `WEBVIEW_*` のターゲットを確認してください。**モバイルのみ。**
 
@@ -476,7 +476,7 @@ Cookie ツールは、`enable_tools({ groups: ["cookies"] })` を実行するま
 
 ---
 
-### `switch_context`
+### `switch_context` {#switch_context}
 
 ハイブリッドモバイルアプリで、ネイティブと WebView の自動化コンテキストを切り替えます。埋め込み WebView 内で CSS/XPath セレクターを使う前に必要です。**モバイルのみ。**
 
@@ -501,9 +501,9 @@ click_element({ selector: "#login-button" })
 switch_context({ context: "NATIVE_APP" })
 ```
 
-## デバイスの制御(モバイル)
+## デバイスの制御(モバイル) {#device-control-mobile}
 
-### `rotate_device`
+### `rotate_device` {#rotate_device}
 
 デバイスを縦向きまたは横向きに回転し、OS の回転処理が完了するまで待機します。画面の向きに依存するレイアウトのテストに使用します。**モバイルのみ。**
 
@@ -513,7 +513,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `hide_keyboard`
+### `hide_keyboard` {#hide_keyboard}
 
 ソフトウェアキーボードを閉じます。テキスト入力後、次に必要な要素がキーボードで隠れている場合に呼び出してください。すでに非表示の場合は何もしません。**モバイルのみ。**
 
@@ -521,7 +521,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `set_geolocation`
+### `set_geolocation` {#set_geolocation}
 
 セッションのデバイスの GPS 座標を上書きします。Web では `navigator.geolocation` に、モバイルでは位置情報サービスに影響します。事前にアプリへ位置情報の権限を付与しておく必要があります。`enable_tools({ groups: ["device"] })` を実行するまで非表示です。
 
@@ -531,9 +531,9 @@ switch_context({ context: "NATIVE_APP" })
 | `longitude` | number | ✓        | 経度(−180〜180) |
 | `altitude`  | number | —        | 高度(メートル)      |
 
-## アプリのライフサイクル(モバイル)
+## アプリのライフサイクル(モバイル) {#app-lifecycle-mobile}
 
-### `get_app_state`
+### `get_app_state` {#get_app_state}
 
 モバイルアプリの現在のライフサイクル状態を返します。**モバイルのみ。**
 
@@ -543,9 +543,9 @@ switch_context({ context: "NATIVE_APP" })
 
 `not installed`、`not running`、`background (suspended)`、`background`、`foreground` のいずれかを返します。
 
-## ブラウザユーティリティ
+## ブラウザユーティリティ {#browser-utilities}
 
-### `emulate_device`
+### `emulate_device` {#emulate_device}
 
 現在のブラウザセッションで、モバイルまたはタブレットのデバイスをエミュレートします(ビューポート、DPR、ユーザーエージェント、タッチイベントを設定します)。BiDi を有効にしたセッションが必要です: `start_session({ capabilities: { webSocketUrl: true } })`。**ブラウザのみ。** `enable_tools({ groups: ["device"] })` を実行するまで非表示です。
 
@@ -555,7 +555,7 @@ switch_context({ context: "NATIVE_APP" })
 
 ---
 
-### `execute_script`
+### `execute_script` {#execute_script}
 
 ブラウザで JavaScript を実行するか、Appium 経由でモバイルコマンドを実行します。
 
@@ -589,7 +589,7 @@ execute_script({ script: "mobile: deepLink", args: [{ url: "myapp://route", bund
 
 ---
 
-### `open_web_extension`
+### `open_web_extension` {#open_web_extension}
 
 WebDriver BiDi を通じて Web 拡張機能をインストールし、その拡張機能のページの 1 つを開きます。これにより、他のツールで拡張機能の UI を調査・操作できるようになります。**ブラウザのみ。** BiDi を有効にしたセッションが必要です: `start_session({ capabilities: { webSocketUrl: true } })`。`enable_tools({ groups: ["extensions"] })` を実行するまで非表示です。
 
@@ -605,11 +605,11 @@ WebDriver BiDi を通じて Web 拡張機能をインストールし、その拡
 open_web_extension({ extensionData: { type: "path", path: "/tmp/my-extension" }, path: "options.html" })
 ```
 
-## Electron
+## Electron {#electron}
 
 Electron ツールは、`start_session({ platform: "electron" })` で開始した Electron セッションでのみ実行できます。このようなセッションがアクティブな間だけ一覧に表示されます。
 
-### `execute_electron_script`
+### `execute_electron_script` {#execute_electron_script}
 
 Electron API にアクセスできる Electron のメインプロセスで JavaScript を実行します。これは特権的なコード実行なので、信頼できるスクリプトでのみ使用してください。**Electron のみ。**
 
@@ -626,7 +626,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 
 ---
 
-### `trigger_electron_deeplink`
+### `trigger_electron_deeplink` {#trigger_electron_deeplink}
 
 実行中の Electron アプリを通じてディープリンクをトリガーします。セッションは `electronDeeplinkScheme` を指定して開始されている必要があり、URL のスキームがそれと一致している必要があります。Windows と Linux でディープリンクを使うには、パッケージ化されたバイナリが必要です。**Electron のみ。**
 
@@ -634,7 +634,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | --------- | ------ | -------- | ---------------------------------------------------------------------------------- |
 | `url`     | string | ✓        | ディープリンクの URI(例: `myapp://route/settings`)。セッションのスキームを持つ有効な URL である必要があります |
 
-## モック
+## モック {#mocking}
 
 モックのスコープは、それを作成したセッションに限られます。3 つのモックツールは、`enable_tools({ groups: ["mocks"] })` を実行するまで非表示です。モックの対象はブラウザまたは Electron API で、`mockType` で選択します。`mockType` は WebDriver セッションではデフォルトで `browser` になり、Electron セッションでは必須です。Appium セッションはモックをサポートしていません。
 
@@ -646,7 +646,7 @@ execute_electron_script({ script: "return args[0] + 1", args: [41] })
 | `url`        | string                  | `browser` モック           | インターセプトする URL の glob(例: `**/api/todos`)                                      |
 | `method`     | string                  | —                         | ブラウザモックのみ: リクエストメソッドのフィルター(例: `get`)                          |
 
-### `mock`
+### `mock` {#mock}
 
 セッションスコープのモックを設定します。ブラウザモックは、`url` に一致するネットワークリクエストをインターセプトします。`capabilities: { webSocketUrl: true }` で開始した、BiDi を有効にしたセッションが必要です。Electron モックはメインプロセスの Electron API 関数を置き換え、Electron セッションが必要です。
 
@@ -675,7 +675,7 @@ mock({ mockType: "electron", apiName: "dialog", funcName: "showOpenDialog", beha
 
 ---
 
-### `get_mock_calls`
+### `get_mock_calls` {#get_mock_calls}
 
 モックに記録されたすべての呼び出しの引数を読み取ります。対象の指定には `mock` と同じフィールドを使います。`{ "calls": [...], "callCount": n }` を JSON で返します。その対象のモックがまだ存在しない場合は失敗します。**読み取り専用。**
 
@@ -685,7 +685,7 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 
 ---
 
-### `manage_mock`
+### `manage_mock` {#manage_mock}
 
 既存のモックを管理します。対象の指定には `mock` と同じフィールドを使います。`action` によって、クリーンアップの範囲が決まります。
 
@@ -699,9 +699,9 @@ get_mock_calls({ mockType: "electron", apiName: "dialog", funcName: "showOpenDia
 manage_mock({ url: "**/api/todos", action: "restore" })
 ```
 
-## クラウドプロバイダー
+## クラウドプロバイダー {#cloud-providers}
 
-### `list_apps`
+### `list_apps` {#list_apps}
 
 クラウドプロバイダー(BrowserStack App Automate、Sauce Labs App Storage、TestMu、TestingBot Storage、または Digital.ai Applications)にアップロードされたアプリを一覧表示します。プロバイダー固有の認証情報を環境変数から読み取ります。セッションを使用せず、`enable_tools({ groups: ["cloud-apps"] })` を実行するまで非表示です。
 
@@ -724,7 +724,7 @@ list_apps({ provider: "digitalai" })
 
 ---
 
-### `upload_app`
+### `upload_app` {#upload_app}
 
 ローカルの `.apk` または `.ipa` をクラウドプロバイダー(BrowserStack、Sauce Labs、TestMu、TestingBot、または Digital.ai)にアップロードします。`start_session` で使用するアプリの URL を返します。セッションを使用せず、`enable_tools({ groups: ["cloud-apps"] })` を実行するまで非表示です。
 
@@ -744,9 +744,9 @@ upload_app({ provider: "testingbot", path: "/path/to/app.apk" })
 upload_app({ provider: "digitalai", path: "/path/to/app.apk" })
 ```
 
-## ドキュメント
+## ドキュメント {#documentation}
 
-### `query_docs`
+### `query_docs` {#query_docs}
 
 WebdriverIO の公式ドキュメントを検索し、関連性の高い抜粋を返します。各抜粋には、ページタイトル、セクションの階層、`path`、スコアが含まれます。コーパスは初回使用時に取得され、ローカルにキャッシュされます。セッションを使用せず、読み取り専用で、すべてのプラットフォームで一覧に表示されます。結果は TOON 形式で返されます。
 

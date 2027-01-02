@@ -6,17 +6,17 @@ description: "Använd save- och check-metoderna i den visuella tjänsten för at
 
 Följande metoder läggs till i det globala WebdriverIO-objektet [`browser`](/docs/api/browser).
 
-## Save-metoder
+## Save-metoder {#save-methods}
 
 :::info TIPS
 Använd endast Save-metoderna när du **inte** vill jämföra skärmar, utan bara vill ha en element-/skärmdump.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 Sparar en bild av ett element.
 
-#### Användning
+#### Användning {#usage}
 
 ```ts
 await browser.saveElement(
@@ -31,14 +31,14 @@ await browser.saveElement(
 );
 ```
 
-#### Stöd
+#### Stöd {#support}
 
 - Webbläsare för dator
 - Mobila webbläsare
 - Mobila hybridappar
 - Mobila native-appar
 
-#### Parametrar
+#### Parametrar {#parameters}
 
 -   **`element`:**
     -   **Obligatorisk:** Ja
@@ -50,15 +50,15 @@ await browser.saveElement(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Save-alternativ](./method-options#save-options)
 
-#### Utdata:
+#### Utdata: {#output}
 
 Se sidan [Testutdata](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 Sparar en bild av en viewport.
 
-#### Användning
+#### Användning {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -71,14 +71,14 @@ await browser.saveScreen(
 );
 ```
 
-#### Stöd
+#### Stöd {#support-1}
 
 - Webbläsare för dator
 - Mobila webbläsare
 - Mobila hybridappar
 - Mobila native-appar
 
-#### Parametrar
+#### Parametrar {#parameters-1}
 -   **`tag`:**
     -   **Obligatorisk:** Ja
     -   **Typ:** string
@@ -86,13 +86,13 @@ await browser.saveScreen(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Save-alternativ](./method-options#save-options)
 
-#### Utdata:
+#### Utdata: {#output-1}
 
 Se sidan [Testutdata](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### Användning
+#### Användning {#usage-2}
 
 Sparar en bild av hela skärmen.
 
@@ -107,12 +107,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### Stöd
+#### Stöd {#support-2}
 
 - Webbläsare för dator
 - Mobila webbläsare
 
-#### Parametrar
+#### Parametrar {#parameters-2}
 -   **`tag`:**
     -   **Obligatorisk:** Ja
     -   **Typ:** string
@@ -120,15 +120,15 @@ await browser.saveFullPageScreen(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Save-alternativ](./method-options#save-options)
 
-#### Utdata:
+#### Utdata: {#output-2}
 
 Se sidan [Testutdata](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 Sparar en bild av hela skärmen med tabbningslinjerna och punkterna.
 
-#### Användning
+#### Användning {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -141,11 +141,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### Stöd
+#### Stöd {#support-3}
 
 - Webbläsare för dator
 
-#### Parametrar
+#### Parametrar {#parameters-3}
 -   **`tag`:**
     -   **Obligatorisk:** Ja
     -   **Typ:** string
@@ -153,11 +153,11 @@ await browser.saveTabbablePage(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Save-alternativ](./method-options#save-options)
 
-#### Utdata:
+#### Utdata: {#output-3}
 
 Se sidan [Testutdata](./test-output#savescreenelementfullpagescreen).
 
-## Check-metoder
+## Check-metoder {#check-methods}
 
 :::info TIPS
 När `check`-metoderna används för första gången kommer du att se varningen nedan i loggarna. Det innebär att du inte behöver kombinera `save`- och `check`-metoderna om du vill skapa din baslinje.
@@ -174,11 +174,11 @@ När `check`-metoderna används för första gången kommer du att se varningen 
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 Jämför en bild av ett element mot en baslinjebild.
 
-#### Användning
+#### Användning {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -193,14 +193,14 @@ await browser.checkElement(
 );
 ```
 
-#### Stöd
+#### Stöd {#support-4}
 
 - Webbläsare för dator
 - Mobila webbläsare
 - Mobila hybridappar
 - Mobila native-appar
 
-#### Parametrar
+#### Parametrar {#parameters-4}
 -   **`element`:**
     -   **Obligatorisk:** Ja
     -   **Typ:** WebdriverIO Element
@@ -211,15 +211,15 @@ await browser.checkElement(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Compare/Check-alternativ](./method-options#compare-check-options)
 
-#### Utdata:
+#### Utdata: {#output-4}
 
 Se sidan [Testutdata](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 Jämför en bild av en viewport mot en baslinjebild.
 
-#### Användning
+#### Användning {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -232,14 +232,14 @@ await browser.checkScreen(
 );
 ```
 
-#### Stöd
+#### Stöd {#support-5}
 
 - Webbläsare för dator
 - Mobila webbläsare
 - Mobila hybridappar
 - Mobila native-appar
 
-#### Parametrar
+#### Parametrar {#parameters-5}
 -   **`tag`:**
     -   **Obligatorisk:** Ja
     -   **Typ:** string
@@ -247,15 +247,15 @@ await browser.checkScreen(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Compare/Check-alternativ](./method-options#compare-check-options)
 
-#### Utdata:
+#### Utdata: {#output-5}
 
 Se sidan [Testutdata](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 Jämför en bild av hela skärmen mot en baslinjebild.
 
-#### Användning
+#### Användning {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -268,12 +268,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### Stöd
+#### Stöd {#support-6}
 
 - Webbläsare för dator
 - Mobila webbläsare
 
-#### Parametrar
+#### Parametrar {#parameters-6}
 -   **`tag`:**
     -   **Obligatorisk:** Ja
     -   **Typ:** string
@@ -281,15 +281,15 @@ await browser.checkFullPageScreen(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Compare/Check-alternativ](./method-options#compare-check-options)
 
-#### Utdata:
+#### Utdata: {#output-6}
 
 Se sidan [Testutdata](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 Jämför en bild av hela skärmen med tabbningslinjerna och punkterna mot en baslinjebild.
 
-#### Användning
+#### Användning {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -302,11 +302,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### Stöd
+#### Stöd {#support-7}
 
 - Webbläsare för dator
 
-#### Parametrar
+#### Parametrar {#parameters-7}
 -   **`tag`:**
     -   **Obligatorisk:** Ja
     -   **Typ:** string
@@ -314,6 +314,6 @@ await browser.checkTabbablePage(
     -   **Obligatorisk:** Nej
     -   **Typ:** ett objekt med alternativ, se [Compare/Check-alternativ](./method-options#compare-check-options)
 
-#### Utdata:
+#### Utdata: {#output-7}
 
 Se sidan [Testutdata](./test-output#checkscreenelementfullpagescreen).

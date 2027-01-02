@@ -6,7 +6,7 @@ description: "Vue.js向けにWebdriverIOのブラウザランナーをセット�
 
 [Vue.js](https://vuejs.org/)は、Webユーザーインターフェースを構築するための、親しみやすく、高性能で汎用性の高いフレームワークです。WebdriverIOとその[ブラウザランナー](/docs/runner#browser-runner)を使用すると、Vue.jsコンポーネントを実際のブラウザで直接テストできます。
 
-## セットアップ
+## セットアップ {#setup}
 
 Vue.jsプロジェクトにWebdriverIOをセットアップするには、コンポーネントテストのドキュメントにある[手順](/docs/component-testing#set-up)に従ってください。ランナーオプションでプリセットとして`vue`を選択してください。例：
 
@@ -39,7 +39,7 @@ npm install --save-dev @testing-library/vue @vitejs/plugin-vue
 npx wdio run ./wdio.conf.js
 ```
 
-## テストの作成
+## テストの作成 {#writing-tests}
 
 次のようなVue.jsコンポーネントがあるとします：
 
@@ -135,7 +135,7 @@ describe('Vue Component Testing', () => {
 
 Vue.js向けのWebdriverIOコンポーネントテストスイートの完全な例は、[サンプルリポジトリ](https://github.com/webdriverio/component-testing-examples/tree/main/vue-typescript-vite)で確認できます。
 
-## Vue3での非同期コンポーネントのテスト
+## Vue3での非同期コンポーネントのテスト {#testing-async-components-in-vue3}
 
 Vue v3を使用していて、次のような[非同期コンポーネント](https://vuejs.org/guide/built-ins/suspense.html#async-setup)をテストする場合：
 
@@ -215,7 +215,7 @@ describe('Testing Async Components', () => {
 })
 ```
 
-## NuxtでのVueコンポーネントのテスト
+## NuxtでのVueコンポーネントのテスト {#testing-vue-components-in-nuxt}
 
 Webフレームワーク[Nuxt](https://nuxt.com/)を使用している場合、WebdriverIOは自動的に[自動インポート](https://nuxt.com/docs/guide/concepts/auto-imports)機能を有効にし、VueコンポーネントやNuxtページのテストを簡単にします。ただし、設定で定義している[Nuxtモジュール](https://nuxt.com/modules)のうち、Nuxtアプリケーションのコンテキストを必要とするものはサポートできません。
 
@@ -229,7 +229,7 @@ WebdriverIOは、Nuxtアプリケーションでe2eテストを実行するた�
 
 :::
 
-### 組み込みコンポーザブルのモック
+### 組み込みコンポーザブルのモック {#mocking-built-in-composables}
 
 コンポーネントが[`useNuxtData`](https://nuxt.com/docs/api/composables/use-nuxt-data)などのNuxtネイティブのコンポーザブルを使用している場合、WebdriverIOはこれらの関数を自動的にモックし、その動作を変更したり、それらに対してアサーションを行ったりできるようにします。例：
 
@@ -246,7 +246,7 @@ mocked(useNuxtData).mockReturnValue({
 })
 ```
 
-### サードパーティのコンポーザブルの扱い
+### サードパーティのコンポーザブルの扱い {#handling-3rd-party-composables}
 
 Nuxtプロジェクトを強化する[サードパーティモジュール](https://nuxt.com/modules)は、すべて自動的にモックすることはできません。その場合は手動でモックする必要があります。例えば、アプリケーションが[Supabase](https://nuxt.com/modules/supabase)モジュールプラグインを使用している場合：
 

@@ -5,17 +5,17 @@ title: Phương thức
 
 Các phương thức sau được thêm vào đối tượng toàn cục WebdriverIO [`browser`](/docs/api/browser).
 
-## Phương thức Lưu
+## Phương thức Lưu {#save-methods}
 
 :::info MẸO
 Chỉ sử dụng các Phương thức Lưu khi bạn **không** muốn so sánh màn hình, mà chỉ muốn có ảnh chụp của một phần tử/màn hình.
 :::
 
-### `saveElement`
+### `saveElement` {#saveelement}
 
 Lưu hình ảnh của một phần tử.
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage}
 
 ```ts
 await browser.saveElement(
@@ -30,14 +30,14 @@ await browser.saveElement(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support}
 
 - Trình duyệt Desktop
 - Trình duyệt Di động
 - Ứng dụng Hybrid Di động
 - Ứng dụng Native Di động
 
-#### Tham số
+#### Tham số {#parameters}
 
 -   **`element`:**
     -   **Bắt buộc:** Có
@@ -49,15 +49,15 @@ await browser.saveElement(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Save Options](./method-options#save-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output}
 
 Xem trang [Test Output](./test-output#savescreenelementfullpagescreen).
 
-### `saveScreen`
+### `saveScreen` {#savescreen}
 
 Lưu hình ảnh của viewport.
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage-1}
 
 ```ts
 await browser.saveScreen(
@@ -70,14 +70,14 @@ await browser.saveScreen(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support-1}
 
 - Trình duyệt Desktop
 - Trình duyệt Di động
 - Ứng dụng Hybrid Di động
 - Ứng dụng Native Di động
 
-#### Tham số
+#### Tham số {#parameters-1}
 -   **`tag`:**
     -   **Bắt buộc:** Có
     -   **Kiểu:** string
@@ -85,13 +85,13 @@ await browser.saveScreen(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Save Options](./method-options#save-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output-1}
 
 Xem trang [Test Output](./test-output#savescreenelementfullpagescreen).
 
-### `saveFullPageScreen`
+### `saveFullPageScreen` {#savefullpagescreen}
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage-2}
 
 Lưu hình ảnh của toàn bộ màn hình.
 
@@ -106,12 +106,12 @@ await browser.saveFullPageScreen(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support-2}
 
 - Trình duyệt Desktop
 - Trình duyệt Di động
 
-#### Tham số
+#### Tham số {#parameters-2}
 -   **`tag`:**
     -   **Bắt buộc:** Có
     -   **Kiểu:** string
@@ -119,15 +119,15 @@ await browser.saveFullPageScreen(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Save Options](./method-options#save-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output-2}
 
 Xem trang [Test Output](./test-output#savescreenelementfullpagescreen).
 
-### `saveTabbablePage`
+### `saveTabbablePage` {#savetabbablepage}
 
 Lưu hình ảnh của toàn bộ màn hình với các đường và điểm tabbable.
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage-3}
 
 ```ts
 await browser.saveTabbablePage(
@@ -140,11 +140,11 @@ await browser.saveTabbablePage(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support-3}
 
 - Trình duyệt Desktop
 
-#### Tham số
+#### Tham số {#parameters-3}
 -   **`tag`:**
     -   **Bắt buộc:** Có
     -   **Kiểu:** string
@@ -152,11 +152,11 @@ await browser.saveTabbablePage(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Save Options](./method-options#save-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output-3}
 
 Xem trang [Test Output](./test-output#savescreenelementfullpagescreen).
 
-## Phương thức Kiểm tra
+## Phương thức Kiểm tra {#check-methods}
 
 :::info MẸO
 Khi các phương thức `check` được sử dụng lần đầu tiên, bạn sẽ thấy cảnh báo dưới đây trong logs. Điều này có nghĩa là bạn không cần kết hợp phương thức `save` và `check` nếu bạn muốn tạo baseline của mình.
@@ -173,11 +173,11 @@ Khi các phương thức `check` được sử dụng lần đầu tiên, bạn 
 
 :::
 
-### `checkElement`
+### `checkElement` {#checkelement}
 
 So sánh hình ảnh của một phần tử với hình ảnh baseline.
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage-4}
 
 ```ts
 await browser.checkElement(
@@ -192,14 +192,14 @@ await browser.checkElement(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support-4}
 
 - Trình duyệt Desktop
 - Trình duyệt Di động
 - Ứng dụng Hybrid Di động
 - Ứng dụng Native Di động
 
-#### Tham số
+#### Tham số {#parameters-4}
 -   **`element`:**
     -   **Bắt buộc:** Có
     -   **Kiểu:** WebdriverIO Element
@@ -210,15 +210,15 @@ await browser.checkElement(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Compare/Check Options](./method-options#compare-check-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output-4}
 
 Xem trang [Test Output](./test-output#checkscreenelementfullpagescreen).
 
-### `checkScreen`
+### `checkScreen` {#checkscreen}
 
 So sánh hình ảnh của viewport với hình ảnh baseline.
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage-5}
 
 ```ts
 await browser.checkScreen(
@@ -231,14 +231,14 @@ await browser.checkScreen(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support-5}
 
 - Trình duyệt Desktop
 - Trình duyệt Di động
 - Ứng dụng Hybrid Di động
 - Ứng dụng Native Di động
 
-#### Tham số
+#### Tham số {#parameters-5}
 -   **`tag`:**
     -   **Bắt buộc:** Có
     -   **Kiểu:** string
@@ -246,15 +246,15 @@ await browser.checkScreen(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Compare/Check Options](./method-options#compare-check-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output-5}
 
 Xem trang [Test Output](./test-output#checkscreenelementfullpagescreen).
 
-### `checkFullPageScreen`
+### `checkFullPageScreen` {#checkfullpagescreen}
 
 So sánh hình ảnh của toàn bộ màn hình với hình ảnh baseline.
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage-6}
 
 ```ts
 await browser.checkFullPageScreen(
@@ -267,12 +267,12 @@ await browser.checkFullPageScreen(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support-6}
 
 - Trình duyệt Desktop
 - Trình duyệt Di động
 
-#### Tham số
+#### Tham số {#parameters-6}
 -   **`tag`:**
     -   **Bắt buộc:** Có
     -   **Kiểu:** string
@@ -280,15 +280,15 @@ await browser.checkFullPageScreen(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Compare/Check Options](./method-options#compare-check-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output-6}
 
 Xem trang [Test Output](./test-output#checkscreenelementfullpagescreen).
 
-### `checkTabbablePage`
+### `checkTabbablePage` {#checktabbablepage}
 
 So sánh hình ảnh của toàn bộ màn hình với các đường và điểm tabbable với hình ảnh baseline.
 
-#### Cách sử dụng
+#### Cách sử dụng {#usage-7}
 
 ```ts
 await browser.checkTabbablePage(
@@ -301,11 +301,11 @@ await browser.checkTabbablePage(
 );
 ```
 
-#### Hỗ trợ
+#### Hỗ trợ {#support-7}
 
 - Trình duyệt Desktop
 
-#### Tham số
+#### Tham số {#parameters-7}
 -   **`tag`:**
     -   **Bắt buộc:** Có
     -   **Kiểu:** string
@@ -313,6 +313,6 @@ await browser.checkTabbablePage(
     -   **Bắt buộc:** Không
     -   **Kiểu:** đối tượng chứa các tùy chọn, xem [Compare/Check Options](./method-options#compare-check-options)
 
-#### Đầu ra:
+#### Đầu ra: {#output-7}
 
 Xem trang [Test Output](./test-output#checkscreenelementfullpagescreen).

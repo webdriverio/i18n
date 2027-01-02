@@ -13,7 +13,7 @@ O DevTools funciona automaticamente com Mocha, Jasmine e Cucumber sem exigir nen
 
 A mesma interface de depuração, reexecução de testes e recursos de visualização funcionam de forma consistente em todos os frameworks.
 
-## Configuração
+## Configuração {#configuration}
 
 ```js
 // wdio.conf.js

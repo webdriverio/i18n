@@ -6,7 +6,7 @@ description: "Thiết lập trình chạy trình duyệt WebdriverIO cho các we
 
 Lit là một thư viện đơn giản để xây dựng các web component nhanh và nhẹ. Việc kiểm thử các web component Lit với WebdriverIO rất dễ dàng nhờ vào [bộ chọn shadow DOM](/docs/selectors#deep-selectors) của WebdriverIO, bạn có thể truy vấn các phần tử lồng nhau trong shadow root chỉ với một lệnh duy nhất.
 
-## Thiết lập
+## Thiết lập {#setup}
 
 Để thiết lập WebdriverIO trong dự án Lit của bạn, hãy làm theo [hướng dẫn](/docs/component-testing#set-up) trong tài liệu kiểm thử component của chúng tôi. Đối với Lit, bạn không cần preset vì các web component Lit không cần chạy qua trình biên dịch, chúng là các phần mở rộng web component thuần túy.
 
@@ -16,7 +16,7 @@ Sau khi thiết lập xong, bạn có thể bắt đầu chạy các bài kiểm
 npx wdio run ./wdio.conf.js
 ```
 
-## Viết bài kiểm thử
+## Viết bài kiểm thử {#writing-tests}
 
 Giả sử bạn có component Lit sau:
 

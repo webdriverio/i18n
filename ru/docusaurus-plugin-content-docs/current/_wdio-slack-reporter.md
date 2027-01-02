@@ -16,20 +16,20 @@ import TabItem from '@theme/TabItem';
 
 Репортер от [WebdriverIO](https://webdriver.io/), использующий [Incoming webhook](https://api.slack.com/incoming-webhooks) и [Web API](https://api.slack.com/web) для отправки результатов в [Slack](https://slack.com/).
 
-## 📢 Важное уведомление
+## 📢 Важное уведомление {#-important-notice}
 
-### Миграция на [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) из-за [устаревания files.upload](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay)
+### Миграция на [filesUploadV2](https://tools.slack.dev/node-slack-sdk/web-api/#upload-a-file) из-за [устаревания files.upload](https://api.slack.com/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay) {#migration-to-filesuploadv2-due-to-filesupload-deprecation}
 
-## Скриншот уведомления Slack
+## Скриншот уведомления Slack {#slack-notification-screenshot}
 
 <img src="https://raw.githubusercontent.com/morooLee/wdio-slack-reporter/master/docs/Notification.png" width="80%" height="80%" title="Notification Image" alt="Notification"></img>
 
-## Политика поддержки версий WebdriverIO
+## Политика поддержки версий WebdriverIO {#webdriverio-version-support-policy}
 
 > Версии WebdriverIO, поддерживаемые в этом проекте, следуют политике поддержки WebdriverIO.
 > Политику поддержки WebdriverIO можно проверить [здесь](https://webdriver.io/versions).
 
-## Установка
+## Установка {#installation}
 
 Самый простой способ - сохранить `@moroo/wdio-slack-reporter` как devDependency в вашем `package.json`.
 
@@ -57,7 +57,7 @@ yarn add -D @moroo/wdio-slack-reporter
 
 Инструкции по установке `WebdriverIO` можно найти [здесь](https://webdriver.io/docs/gettingstarted.html).
 
-## Конфигурация
+## Конфигурация {#configuration}
 
 Чтобы использовать репортер, вам нужно добавить slack в массив reporters в файле wdio.conf.js
 
@@ -81,22 +81,22 @@ export const config: WebdriverIO.Config = {
 };
 ```
 
-## Параметры конфигурации
+## Параметры конфигурации {#configuration-options}
 
 Поддерживаются следующие параметры конфигурации.
 Для отправки уведомлений необходимо настроить `webhook` или `web-api`.
 Если настроены и `web-api`, и `webhook`, используется `web-api`.
 
-### Webhook (Incoming Webhook)
+### Webhook (Incoming Webhook) {#webhook-incoming-webhook}
 
-#### **webhook (`Обязательно`)**
+#### **webhook (`Обязательно`)** {#webhook-required}
 
 [**Incoming Webhook**](https://api.slack.com/incoming-webhooks) канала slack, в который должны отправляться уведомления. Если URL не настроен, уведомления не будут отправляться.
 
 - Область: `webhook`
 - Тип: `string`
 
-#### **username (`Опционально`)**
+#### **username (`Опционально`)** {#username-optional}
 
 Значение username появится в уведомлении slack как пользователь, отправивший его.
 
@@ -104,7 +104,7 @@ export const config: WebdriverIO.Config = {
 - Тип: `string`
 - По умолчанию: `"WebdriverIO Reporter"`
 
-#### **icon_url (`Опционально`)**
+#### **icon_url (`Опционально`)** {#icon_url-optional}
 
 URL иконки, отображаемой в slack
 
@@ -115,9 +115,9 @@ URL иконки, отображаемой в slack
 > [!TIP]
 > Помимо этих, все параметры, определенные в спецификации [Slack Incoming Webhook](https://www.npmjs.com/package/@slack/webhook), также могут использоваться.
 
-### Web API (Slack Bot)
+### Web API (Slack Bot) {#web-api-slack-bot}
 
-#### **token (`Обязательно`)**
+#### **token (`Обязательно`)** {#token-required}
 
 [**Web API**](https://api.slack.com/web) канала slack, в который должны отправляться уведомления. Требуется [токен бот-пользователя](https://api.slack.com/legacy/oauth#bots). Токены доступа бота всегда начинаются с `xoxb`.
 Токен бота требует область действия OAuth [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write).
@@ -126,7 +126,7 @@ URL иконки, отображаемой в slack
 - Область: `web-api`
 - Тип: `string`
 
-#### **channel (`Обязательно`)**
+#### **channel (`Обязательно`)** {#channel-required}
 
 Канал, приватная группа или IM-канал для отправки сообщения. Может быть закодированным ID или именем. [Смотрите ниже](https://api.slack.com/legacy/oauth-scopes) для получения дополнительной информации.
 [_`"Как найти ID канала" - stackoverflow -`_](https://stackoverflow.com/questions/57139545/how-can-i-see-slack-bot-info-like-user-id-and-bot-id-without-making-api-call)
@@ -137,7 +137,7 @@ URL иконки, отображаемой в slack
 > [!TIP]
 > Помимо этих, все параметры, определенные в спецификации [Slack Web API](https://www.npmjs.com/package/@slack/web-api), также могут использоваться.
 
-#### **uploadScreenshotOfFailedCase (`Опционально`)**
+#### **uploadScreenshotOfFailedCase (`Опционально`)** {#uploadscreenshotoffailedcase-optional}
 
 Установите этот параметр в true, чтобы прикрепить скриншот к проваленному случаю.
 
@@ -145,7 +145,7 @@ URL иконки, отображаемой в slack
 - Тип: `boolean`
 - По умолчанию: `true`
 
-#### **notifyDetailResultThread (`Опционально`)**
+#### **notifyDetailResultThread (`Опционально`)** {#notifydetailresultthread-optional}
 
 > Этот параметр работает только если параметр notifyTestFinishMessage установлен в true.
 
@@ -155,7 +155,7 @@ URL иконки, отображаемой в slack
 - Тип: `boolean`
 - По умолчанию: `true`
 
-#### **filterForDetailResults (`Опционально`)**
+#### **filterForDetailResults (`Опционально`)** {#filterfordetailresults-optional}
 
 > Этот параметр работает только если параметр notifyDetailResultThread установлен в true.
 
@@ -167,37 +167,37 @@ _(Если нет фильтров (массив пуст или не опред
 - Тип: `array (passed | failed | pending | skipped)`
 - По умолчанию: `['passed', 'failed', 'pending', 'skipped']`
 
-#### **createScreenshotPayload (`Опционально`)**
+#### **createScreenshotPayload (`Опционально`)** {#createscreenshotpayload-optional}
 
 Этот параметр настраивает полезную нагрузку, которая загружается со скриншотом для неудачного теста.
 
 - Область: `web-api`
 - Тип: `function`
 
-#### **createResultDetailPayload (`Опционально`)**
+#### **createResultDetailPayload (`Опционально`)** {#createresultdetailpayload-optional}
 
 Этот параметр настраивает полезную нагрузку, которая уведомляет о подробных результатах теста.
 
 - Область: `web-api`
 - Тип: `function`
 
-### Общие
+### Общие {#common}
 
-#### **title (`Опционально`)**
+#### **title (`Опционально`)** {#title-optional}
 
 Установите этот параметр в заголовок теста.
 
 - Область: `webhook`, `web-api`
 - Тип: `string`
 
-#### **resultsUrl (`Опционально`)**
+#### **resultsUrl (`Опционально`)** {#resultsurl-optional}
 
 Предоставьте ссылку на результаты теста. Это кликабельная ссылка в уведомлении.
 
 - Область: `webhook`, `web-api`
 - Тип: `string`
 
-#### **notifyTestStartMessage (`Опционально`)**
+#### **notifyTestStartMessage (`Опционально`)** {#notifyteststartmessage-optional}
 
 Установите этот параметр в true, чтобы отправлять уведомления о начале теста.
 
@@ -205,7 +205,7 @@ _(Если нет фильтров (массив пуст или не опред
 - Тип: `boolean`
 - По умолчанию: `true`
 
-#### **notifyFailedCase (`Опционально`)**
+#### **notifyFailedCase (`Опционально`)** {#notifyfailedcase-optional}
 
 Установите этот параметр в true, чтобы прикрепить проваленные случаи к результатам теста, отправляемым в Slack.
 
@@ -213,7 +213,7 @@ _(Если нет фильтров (массив пуст или не опред
 - Тип: `boolean`
 - По умолчанию: `true`
 
-#### **notifyTestFinishMessage (`Опционально`)**
+#### **notifyTestFinishMessage (`Опционально`)** {#notifytestfinishmessage-optional}
 
 Установите этот параметр в true, чтобы отправлять уведомления о завершении теста.
 
@@ -221,7 +221,7 @@ _(Если нет фильтров (массив пуст или не опред
 - Тип: `boolean`
 - По умолчанию: `true`
 
-#### **useScenarioBasedStateCounts (`Опционально`) - Только Cucumber**
+#### **useScenarioBasedStateCounts (`Опционально`) - Только Cucumber** {#usescenariobasedstatecounts-optional---only-cucumber}
 
 Установите этот параметр в true, чтобы изменить подсчет состояний с теста (шагов) на сценарий. (Только Cucumber)
 
@@ -229,7 +229,7 @@ _(Если нет фильтров (массив пуст или не опред
 - Тип: `boolean`
 - По умолчанию: `false`
 
-#### **emojiSymbols (`Опционально`)**
+#### **emojiSymbols (`Опционально`)** {#emojisymbols-optional}
 
 Этот параметр изменяет набор эмодзи по умолчанию.
 
@@ -244,33 +244,33 @@ _(Если нет фильтров (массив пуст или не опред
   - finished - 🏁 `:checkered_flag:`
   - watch - ⏱ `:stopwatch:`
 
-#### **createStartPayload (`Опционально`)**
+#### **createStartPayload (`Опционально`)** {#createstartpayload-optional}
 
 Этот параметр настраивает полезную нагрузку, которая уведомляет о начале теста.
 
 - Область: `webhook`, `web-api`
 - Тип: `function`
 
-#### **createFailedTestPayload (`Опционально`)**
+#### **createFailedTestPayload (`Опционально`)** {#createfailedtestpayload-optional}
 
 Этот параметр настраивает полезную нагрузку, которая уведомляет о неудаче теста.
 
 - Область: `webhook`, `web-api`
 - Тип: `function`
 
-#### **createResultPayload (`Опционально`)**
+#### **createResultPayload (`Опционально`)** {#createresultpayload-optional}
 
 Этот параметр настраивает полезную нагрузку, которая уведомляет о результатах теста.
 
 - Область: `webhook`, `web-api`
 - Тип: `function`
 
-## Использование Incoming Webhook
+## Использование Incoming Webhook {#use-the-incoming-webhook}
 
 Если вы используете webhook, невозможно создавать нити и загружать файлы.  
 Поэтому функции, связанные с `upload` и `thread`, недоступны.
 
-### Пример конфигурации
+### Пример конфигурации {#configuration-example}
 
 ```js
 // wdio.conf.js
@@ -332,12 +332,12 @@ export.config = {
 };
 ```
 
-## Использование Web API
+## Использование Web API {#use-the-web-api}
 
 Для использования API вам нужны разрешения, такие как указанные ниже.  
 [`chat:write`](https://api.slack.com/scopes/chat:write), [`files:write`](https://api.slack.com/scopes/files:write). [Смотрите ниже](https://api.slack.com/legacy/oauth-scopes) для получения дополнительной информации.  
 
-### Пример конфигурации
+### Пример конфигурации {#configuration-example-1}
 
 ```js
 // wdio.conf.js
@@ -423,9 +423,9 @@ export.config = {
 };
 ```
 
-## Поддерживаемый API
+## Поддерживаемый API {#supported-api}
 
-### getResultsUrl
+### getResultsUrl {#getresultsurl}
 
 > **тип**: `() => string | undefined`
 
@@ -448,7 +448,7 @@ describe('Get the resultsUrl value', function () {
 });
 ```
 
-### setResultsUrl
+### setResultsUrl {#setresultsurl}
 
 > **тип**: `(url: string) => void`
 
@@ -471,7 +471,7 @@ describe('Set the resultsUrl value', function () {
 });
 ```
 
-### uploadFailedTestScreenshot
+### uploadFailedTestScreenshot {#uploadfailedtestscreenshot}
 
 > **тип**: `(data: string | Buffer<ArrayBufferLike>) => void`
 
@@ -495,7 +495,7 @@ export.config = {
 }
 ```
 
-### postMessage
+### postMessage {#postmessage}
 
 > **тип**: `(payload: ChatPostMessageArguments) => Promise<WebAPICallResult>`
 
@@ -524,7 +524,7 @@ describe('Post Function Test', function () {
 });
 ```
 
-### upload
+### upload {#upload}
 
 > **тип**: `({ payload: FilesUploadArguments; options: FilesUploadV2Options }) => Promise<WebAPICallResult & {files: FilesCompleteUploadExternalResponse[];}>`
 
@@ -561,7 +561,7 @@ describe('Upload Function Test', function () {
 });
 ```
 
-### send
+### send {#send}
 
 > **тип**: `(payload: IncomingWebhookSendArguments) => Promise<IncomingWebhookResult>`
 
@@ -590,7 +590,7 @@ describe('Sand Function Test', function () {
 });
 ```
 
-## Добавление скриншота
+## Добавление скриншота {#add-screenshot}
 
 Если вы хотите добавить скриншот как нить к уведомлению о проваленном тесте, добавьте функцию `uploadFailedTestScreenshot` после создания скриншота.
 
@@ -606,9 +606,9 @@ export.config = {
 }
 ```
 
-## Известные проблемы
+## Известные проблемы {#known-issues}
 
-### Не синхронизировано
+### Не синхронизировано {#unsynced}
 
 Если возникает следующая ошибка, установите `reporterSyncInterval`, `reporterSyncTimeout` в `wdio.conf.js`.
 
@@ -627,7 +627,7 @@ export.config = {
 }
 ```
 
-### Опция Jasmine - expectationResultHandler
+### Опция Jasmine - expectationResultHandler {#jasmine-option---expectationresulthandler}
 
 Добавление функции uploadFailedTestScreenshot здесь также не работает.  
 Это происходит потому, что функция работает после каждого теста, поэтому текущий тест неизвестен.

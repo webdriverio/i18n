@@ -6,9 +6,9 @@ description: "Lägg till egna webbläsar- och elementkommandon med addCommand, s
 
 Om du vill utöka `browser`-instansen med dina egna kommandon finns webbläsarmetoden `addCommand` till för dig. Du kan skriva ditt kommando asynkront, precis som i dina specs.
 
-## Parametrar
+## Parametrar {#parameters}
 
-### Kommandonamn
+### Kommandonamn {#command-name}
 
 <Option type="String">
 
@@ -16,7 +16,7 @@ Ett namn som definierar kommandot och som kopplas till webbläsar- eller element
 
 </Option>
 
-### Anpassad funktion
+### Anpassad funktion {#custom-function}
 
 <Option type="Function">
 
@@ -24,11 +24,11 @@ En funktion som körs när kommandot anropas. `this`-scopet är [`WebdriverIO.Br
 
 </Option>
 
-### Alternativ
+### Alternativ {#options}
 
 Objekt med konfigurationsalternativ som ändrar det anpassade kommandots beteende
 
-#### Målscope
+#### Målscope {#target-scope}
 
 <Option type="Boolean" default="false" name="attachToElement">
 
@@ -42,7 +42,7 @@ Flagga för att koppla kommandot till varje webbläsarkontext: de flikar, fönst
 
 </Option>
 
-#### Inaktivera implicitWait
+#### Inaktivera implicitWait {#disable-implicitwait}
 
 <Option type="Boolean" default="false" name="disableElementImplicitWait">
 
@@ -50,7 +50,7 @@ Flagga som avgör om det implicit ska väntas på att elementet existerar innan 
 
 </Option>
 
-## Exempel
+## Exempel {#examples}
 
 Det här exemplet visar hur man lägger till ett nytt kommando som returnerar aktuell URL och titel som ett resultat. Scopet (`this`) är ett [`WebdriverIO.Browser`](/docs/api/browser)-objekt.
 
@@ -152,7 +152,7 @@ Kommandot är tillgängligt på kontexter som redan finns och på varje kontext 
 
 `addCommand` och `overwriteCommand` på själva webbläsarkontexten kastar ett fel. Registrera kommandot på webbläsaren.
 
-### Multi-remote
+### Multi-remote {#multi-remote}
 
 `addCommand` fungerar på liknande sätt för multi-remote, förutom att det nya kommandot sprids ned till barninstanserna. Du måste vara uppmärksam när du använder `this`-objektet, eftersom multi-remote-`browser` och dess barninstanser har olika `this`.
 
@@ -194,7 +194,7 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## Utöka typdefinitioner
+## Utöka typdefinitioner {#extend-type-definitions}
 
 Med TypeScript är det enkelt att utöka WebdriverIO:s gränssnitt. Lägg till typer för dina anpassade kommandon så här:
 
@@ -293,7 +293,7 @@ declare namespace WebdriverIO {
 </TabItem>
 </Tabs>
 
-## Integrera tredjepartsbibliotek
+## Integrera tredjepartsbibliotek {#integrate-3rd-party-libraries}
 
 Om du använder externa bibliotek (t.ex. för att göra databasanrop) som stöder promises är ett bra sätt att integrera dem att omsluta vissa API-metoder med ett anpassat kommando.
 
@@ -318,7 +318,7 @@ it('execute external library in a sync way', async () => {
 
 **Obs:** Resultatet av ditt anpassade kommando är resultatet av det promise du returnerar.
 
-## Skriva över kommandon
+## Skriva över kommandon {#overwriting-commands}
 
 Du kan också skriva över inbyggda kommandon med `overwriteCommand`.
 
@@ -326,7 +326,7 @@ Det rekommenderas inte att göra detta, eftersom det kan leda till oförutsägba
 
 Tillvägagångssättet är i stort sett detsamma som för `addCommand`; den enda skillnaden är att det första argumentet i kommandofunktionen är den ursprungliga funktionen som du ska skriva över. Se några exempel nedan.
 
-### Skriva över webbläsarkommandon
+### Skriva över webbläsarkommandon {#overwriting-browser-commands}
 
 ```js
 /**
@@ -347,7 +347,7 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Skriva över elementkommandon
+### Skriva över elementkommandon {#overwriting-element-commands}
 
 Att skriva över kommandon på elementnivå fungerar nästan likadant. Sätt `attachToElement` till `true`:
 
@@ -399,7 +399,7 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-### Skriva över kommandon för webbläsarkontexter
+### Skriva över kommandon för webbläsarkontexter {#overwriting-browsing-context-commands}
 
 Sätt `attachToBrowsingContext` till `true` för att skriva över ett inbyggt eller anpassat kommando för varje flik, fönster och ram. Det ursprungliga kommandot är bundet till den kontext det anropades på:
 
@@ -414,7 +414,7 @@ const frame = await page.frame('iframe')
 console.log(await frame.getTitle()) // "frame: ..."
 ```
 
-## Lägg till fler WebDriver-kommandon
+## Lägg till fler WebDriver-kommandon {#add-more-webdriver-commands}
 
 Om du använder WebDriver-protokollet och kör tester på en plattform som stöder ytterligare kommandon som inte definieras av någon av protokolldefinitionerna i [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols) kan du lägga till dem manuellt via `addCommand`-gränssnittet. Paketet `webdriver` erbjuder en kommandowrapper som gör det möjligt att registrera dessa nya endpoints på samma sätt som andra kommandon, med samma parameterkontroller och felhantering. För att registrera denna nya endpoint importerar du kommandowrappern och registrerar ett nytt kommando med den enligt följande:
 
