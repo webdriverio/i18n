@@ -8,6 +8,7 @@ import dotenv from 'dotenv';
 
 import { createClient } from './client.js';
 import { Processor } from './processor.js';
+import { addHeadingIds, copyHeadingIds } from './headings.js';
 import { walkThroughTranslationFiles } from './utils.js';
 import cache from './cache.json' with { type: 'json' };
 import { LANGUAGES_TO_TRANSLATE, ROOT_DIR, DOCUMENT_LABELS, TRANSLATION_INSTRUCTIONS, TRANSLATABLE_EXTENSIONS, DocumentType } from './constants.js';
@@ -192,7 +193,11 @@ export async function translateFile(sourcePath: string, targetPath: string, lang
         }
 
         // Translate the body content using Anthropic
-        const translatedContent = await translateContent(content, language, path.extname(sourcePath));
+        const isMarkdown = extension === '.md'
+        // the English heading ids go with the page, and the translation keeps them (#97)
+        const translation = await translateContent(isMarkdown ? addHeadingIds(content) : content, language, extension);
+        // throws when the translation has not the same headings as the English page
+        const translatedContent = isMarkdown ? copyHeadingIds(content, translation) : translation;
 
         // Write the translated content to the target file
         await fs.mkdir(path.dirname(targetPath), { recursive: true });
