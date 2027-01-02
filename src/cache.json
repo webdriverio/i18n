@@ -2667,26 +2667,6 @@
       "el"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/_appium.md": {
-    "hash": "54183436f79b8d8c8bd548af9f7dd5f3d1fceb157965b1e32810c0351c20d699",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/clock/_tick.md": {
     "hash": "8acdef244970c7ebe1023d7c0c02776a29829013ab355675d6afb425eb40d487",
     "languages": [
@@ -2707,228 +2687,8 @@
       "pl"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/_selenium.md": {
-    "hash": "8b84861f2e827341ce7265dc823838dd984e3161201386e9f9bf286a86e91880",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/_saucelabs.md": {
-    "hash": "5f6f6a6e6060f7f914af3603fee3a49dfe2eab96eccef2af30056fc52a14285e",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/dialog/_message.md": {
-    "hash": "8259a647a1be2f1f15702e7c25fd20053c12dda8e32e3b5cee4f2b65093f53b3",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/dialog/_dismiss.md": {
-    "hash": "0d4cc3cbc151aa1c12105b761f8092a71820ca15857b623fbc12c549a00cdf04",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/clock/_setSystemTime.md": {
     "hash": "274c08225a903643749fd4443741fe0f0959479ca12ab4b06c9515307f60da4e",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/dialog/_defaultValue.md": {
-    "hash": "2654c6afb6dc03314de6b858710533b9806758319a0837c5f3296f9fc49a196c",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/_expect-webdriverio.md": {
-    "hash": "3e4064c4c09d8d2c63c197f46d1daa8f3e0e688ba74cd2e6b8d168742dab9ec7",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_action.md": {
-    "hash": "77ab8449250a2c832b363b5f813dd563afa68a0b7a3ed8eff1a35f6c43a92b96",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/_webdriverBidi.md": {
-    "hash": "3a8a01e0012e786a51bb1f56e3c4f059479c2b25b3d847f8ee3964ca37e78e6b",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/_chromium.md": {
-    "hash": "0222ff70b93d2931f4a9494f2d17f8f98786896a733ada42189fca990d440afe",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_addCommand.md": {
-    "hash": "7d2875915408d346e1e36cee6c5ab4e4cf3444b0caee87cca7992e9b10c625a6",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_$$.md": {
-    "hash": "b61010b6b761f80336b54e90d32def62846b757c91055758cfe4f284b7cf02c8",
     "languages": [
       "sv",
       "it",
@@ -2985,26 +2745,6 @@
       "ru",
       "pl",
       "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/dialog/_type.md": {
-    "hash": "460853ec3b7c6c2ea136e251bf2f4f9e6e0329acbd03684ff7a1c3d3a12486b8",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/browser/_downloadFile.md": {
@@ -3087,26 +2827,6 @@
       "pl"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/_webdriver.md": {
-    "hash": "e619bfe8fa695c8226ef69dddcaa2a5fa2d97e083204b4c041a8d5ad0d8cc66d",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/browser/_call.md": {
     "hash": "302b78f8b400146947a3b8348d2e15d6d466b299be5fc0bec2ed2fd3a4e9cd15",
     "languages": [
@@ -3167,48 +2887,8 @@
       "ja"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_keys.md": {
-    "hash": "5ce294a8bc6392f6929703876100d1a82682d909dae6e24099e9c45d094281f3",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/browser/_getCookies.md": {
     "hash": "b47f84db6eee09a3b2379b8b2158f6a27d5cb2696e00214f1015bb0758fee01a",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_mock.md": {
-    "hash": "4c7edc31742a50e860978d61cd22765899230a17bf44fa207f0e0541c96eb514",
     "languages": [
       "sv",
       "it",
@@ -3287,48 +2967,8 @@
       "ja"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/dialog/_accept.md": {
-    "hash": "b9dd5b0e7da7960b7d5b035ca26bd8701e12576e3e446a9f51e39911ac776752",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/browser/_custom$$.md": {
     "hash": "067f5c6c51816554af1b3a83291cf53818e6aef01bff0570a3b316fec6c0236a",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_saveRecordingScreen.md": {
-    "hash": "a652f4e5a598e47c72ca4c4a4158c5696e540f54758f107cbcd34d4fe01caa07",
     "languages": [
       "sv",
       "it",
@@ -3365,126 +3005,6 @@
       "ru",
       "pl",
       "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_getContexts.md": {
-    "hash": "c135b09aa8ad4542140f2d9d34267adb91c6e41eb590188f3e057b80bda4d8fa",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_swipe.md": {
-    "hash": "68efc3b370e3d1297dc9e38107c5c610dde3a27648966b5323afc6f9586cf95e",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_deepLink.md": {
-    "hash": "c0dc5610536cb409fd0d3596acace6d691466a93d87e82bf2e50903f100d6aea",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_tap.md": {
-    "hash": "6de626bfc6c9bf4010d9a3c5e0c6eb86c7ec72325305bef3345ad7a19b0a9fe2",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_switchContext.md": {
-    "hash": "18eba346ee4ce69433ca81c04aa81f71a881f6024e8860644ed7d6af1b03e1c0",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_zoom.md": {
-    "hash": "980265fc8cc52bf2b9a157b6941958a0af5e1fb43c7586af8bf13d031c01abba",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/mock/_restore.md": {
@@ -3525,46 +3045,6 @@
       "ru",
       "pl",
       "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/element/_click.md": {
-    "hash": "a18b769b4fc1c323912bd113b7ec126791b673df9ca432a69a7dc78295c23fb0",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_dragAndDrop.md": {
-    "hash": "87728b6cbb4e2a0f818ed5104f9d513e3c0ea24e15cd9d44280e9c25fac0fc23",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/mock/_abortOnce.md": {
@@ -3665,26 +3145,6 @@
       "ru",
       "pl",
       "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_relaunchActiveApp.md": {
-    "hash": "3cb32dd7b99d0cb1560dc5496ec4482f99b0bcf611c74c19a9d233047716e41f",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/mock/_requestOnce.md": {
@@ -3789,26 +3249,6 @@
   },
   "en/docusaurus-plugin-content-docs/current/api/element/_getComputedRole.md": {
     "hash": "0354684ccc34b2beb39e03d578511bd84c3dccc75d3bdee761a9543d96791e80",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_pinch.md": {
-    "hash": "4e142b6c47b11fe2822023478698b42b841bbce3d89f4e1f87908753e4cf1126",
     "languages": [
       "sv",
       "it",
@@ -4048,66 +3488,6 @@
       "pl"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_longPress.md": {
-    "hash": "ef459b179728f224bd2cbb78cf223a0ec62f385dc262d001de93bcfba76043e8",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/element/_isStable.md": {
-    "hash": "b23c1b9d1b0b6285d3edde60189876144b9f9dcd5affe2e06384186460a0b7c1",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/mobile/_getContext.md": {
-    "hash": "2ea13cd501441f65c15d75eae40fce837c27a3af3d4980b3d620cd44838ae826",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/element/_react$$.md": {
     "hash": "a886e42b95a8c05a2b0ee44501d5e7494930c28acc0115176596eef3c039b9e4",
     "languages": [
@@ -4328,26 +3708,6 @@
       "pl"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/element/_setValue.md": {
-    "hash": "7ebac0dd3ccfa2a2c6e94d2ff75d964893301529417ad13aaced06ac620f302f",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/element/_getCSSProperty.md": {
     "hash": "fed9097bf398e237ec0685403c6f0bc0d0a4c7b30e4e9f5939b1dc8a438a236d",
     "languages": [
@@ -4410,26 +3770,6 @@
   },
   "en/docusaurus-plugin-content-docs/current/api/element/_waitUntil.md": {
     "hash": "f85f388ea94ce56c6cd6feb1d23b91c205ac4e9988fea14a49b07e012106fac6",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/element/_waitForDisplayed.md": {
-    "hash": "112d3cc6367200ab7b543e361cbeef0558c9d93c44c85cfabb117f165ce01895",
     "languages": [
       "sv",
       "it",
@@ -4568,46 +3908,6 @@
       "ja"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_execute.md": {
-    "hash": "1f6834b31aeace20245a4686d641760b1e6eb4f09ea195337d05212d041bb369",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_emulate.md": {
-    "hash": "62d3b40242ecc70d3a8498ee6d1dc85f8637919b22667518aa0856715681698b",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/element/_nextElement.md": {
     "hash": "bea9c9d582ec4a64105a72605a13cf319604b49178c5a54c4686405d444df8c2",
     "languages": [
@@ -4706,46 +4006,6 @@
       "ru",
       "ja",
       "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_overwriteCommand.md": {
-    "hash": "bf211d66dc880cbebdfd1d894b74a3cc152a8c8deed39583005b7a9f09bff2ce",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_newWindow.md": {
-    "hash": "3b2983c725fa9a6147f8a8e0e07b337b3ee3974f05db55ce35038268f8398ca8",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
     ]
   },
   "en/docusaurus-plugin-content-docs/current/api/browser/_scroll.md": {
@@ -4848,26 +4108,6 @@
       "pl"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_switchWindow.md": {
-    "hash": "2f936b22b3b442cefc129a6e285a8f070af0414f87afb24b7ffb21845f840475",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/element/_doubleClick.md": {
     "hash": "07a3e79373802306fd6ec8c7b8f863ef1b4cf24d5d2208727a7f5b4453a3a945",
     "languages": [
@@ -4908,48 +4148,8 @@
       "ja"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/_gecko.md": {
-    "hash": "c45842ba6d79ec414ad58b6432cc9c5513a28dd3c354ccf7f0a2fcacb523a6b8",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "es",
-      "de",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "pl",
-      "ja"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/element/_isEqual.md": {
     "hash": "98360f3fcc370805b1a2092e012c5ff1b77df8823b00ddc25cdbf7531d3d20dd",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_url.md": {
-    "hash": "cd4f5f83150cb4393bf5a544bde4ae9381c3f6f046ea8b97d14fc93b91275b8a",
     "languages": [
       "sv",
       "it",
@@ -5168,46 +4368,6 @@
       "pl"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_savePDF.md": {
-    "hash": "ce4d4f3f5d088ac81a1019f752d5023da2977d38ba0c67bbff49611e158f9e6c",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_switchFrame.md": {
-    "hash": "67140d5d7c887ccc7546c0b93d468947d86d01e242685b9e068240a68b2020a7",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "es",
-      "de",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/api/browser/_setViewport.md": {
     "hash": "426ff0de663157eb5bf37c81fdace4b5ba7cd6eec018fff7897edf68ae7aab77",
     "languages": [
@@ -5230,26 +4390,6 @@
   },
   "en/docusaurus-plugin-content-docs/current/api/browser/_throttleNetwork.md": {
     "hash": "a249ea4dfa29e55297de0632363b3a415fde97ecc4d3968641d941013a689d1c",
-    "languages": [
-      "sv",
-      "it",
-      "fa",
-      "ar",
-      "de",
-      "es",
-      "fr",
-      "hi",
-      "zh",
-      "uk",
-      "ta",
-      "pt",
-      "ru",
-      "ja",
-      "pl"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/api/browser/_setTimeout.md": {
-    "hash": "421add1334dbbd7a7ffaae0d2fd74aa4cba3457a0eae3c2db81cb237d5ac9080",
     "languages": [
       "sv",
       "it",
@@ -5495,25 +4635,6 @@
       "uk"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/_spec-reporter.md": {
-    "hash": "c5d3aec01312970869681a6189e79b2165437213632f5e63e4cd4b4fbb76f2e1",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/_concise-reporter.md": {
     "hash": "242cca4133d5a2f52c0500eb1961dccf5d4568852c3a107376a9157c77dda013",
     "languages": [
@@ -5533,85 +4654,6 @@
       "zh"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/_wdio-aws-device-farm-service.md": {
-    "hash": "e60ecfdc7f1e798485eccd35e9984200b41fac25b60e336d60691811eacaf92a",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_json-reporter.md": {
-    "hash": "874796dd6b59a4209182e56b7014fe65023dd2b9cf85445c9cd97f2e382635b9",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-cleanuptotal-service.md": {
-    "hash": "eda56e68302aea585956c479ced9c8399fc5a343ed4be2f8425635790d5f2f76",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "it",
-      "hi",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_appium-service.md": {
-    "hash": "27be3819c5859782672191b21d67252a564ddfdb65ccb22285f16e4dca979087",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/_badisi-wdio-harness.md": {
     "hash": "d74c28261f828b8e36ff2453c803a418199f17a0d1cd3ba868ef1cf60ef02502",
     "languages": [
@@ -5623,45 +4665,6 @@
       "it",
       "hi",
       "ja",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_sumologic-reporter.md": {
-    "hash": "1fdb9c6a4ed7c8a97aa41ab4c1144e693c6204c52f79024823d68fcc891c616b",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "it",
-      "hi",
-      "ja",
-      "pl",
-      "pt",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-docker-service.md": {
-    "hash": "b59b5186468e8c891837a97be52a9b1f3287bb6655930675bb621853a9460dcf",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "it",
-      "hi",
-      "ja",
-      "pl",
       "pt",
       "ru",
       "sv",
@@ -5750,68 +4753,8 @@
       "zh"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/_allure-reporter.md": {
-    "hash": "9a40dfe7565b17c223f6644a661eacfa8a3183efb3691fb5f231c7dbd26cc2c8",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/_wdio-reportportal-service.md": {
     "hash": "68e1b054cf3efbd3501435df64cd3e327a8141e8c5e7185860708ccf56535f30",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-light-reporter.md": {
-    "hash": "12ed7a444cfbd6b9434032339cab5a3cdaa9f67769ff4b29207ea6ef7bbec980",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "it",
-      "hi",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_junit-reporter.md": {
-    "hash": "676baa0517d1e45d924ce50d3e0829ab6974f7c5a204c4d7310b79992d56e6dd",
     "languages": [
       "ar",
       "de",
@@ -5930,26 +4873,6 @@
       "zh"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/_wdio-performancetotal-service.md": {
-    "hash": "e7bfa330ce3ab7dc4ccadc4e64ed52eaff0d913806256801a0664b30d5d804a4",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/_wdio-robonut-service.md": {
     "hash": "b9ca8e76d3563bfa3ef8e28a9db4b6867e9cbe4ac4098f4977c37bac03e6c94c",
     "languages": [
@@ -5992,46 +4915,6 @@
   },
   "en/docusaurus-plugin-content-docs/current/_wdio-eslinter-service.md": {
     "hash": "c9b8a75a03e34963f7b25ba6d144861c0da91044f478fcc71c497eb4e70eb0c0",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-lambdatest-service.md": {
-    "hash": "10063a63b02f6d4509825348b039120568d9f38a4110c9d747dba1bf925d9d57",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-json-html-reporter.md": {
-    "hash": "4a9a612172f9e3ad6a76494bc2dfdd5f15b739986b40529bbedbcb3d7e0f1649",
     "languages": [
       "ar",
       "de",
@@ -6148,26 +5031,6 @@
       "zh"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/_wdio-tesults-service.md": {
-    "hash": "b21105bd177136555a7c636460a63405c558b3556e0c9b4f3e8dadd6cdfe5a97",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/_webdriver-mock-service.md": {
     "hash": "5ce92b17d5b77feb7c9e9bc557944d08f1fba13523db646cecddc4fe2cad7010",
     "languages": [
@@ -6202,26 +5065,6 @@
       "pl",
       "pt",
       "ru",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-testrail-reporter.md": {
-    "hash": "3da14ba548a1d7b4689543f69b8a0ea4c46f14fc9775ee26a7e0fc99653b5470",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
       "ta",
       "uk",
       "zh"
@@ -6325,128 +5168,8 @@
       "zh"
     ]
   },
-  "en/docusaurus-plugin-content-docs/current/_wdio-ocr-service.md": {
-    "hash": "1862ddcdea87300690ec7ac5d56cfd3a0e3cb97cbebae159e99da691773a35f8",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-vscode-service.md": {
-    "hash": "0d91dce2d25703e2433dad0b74ff5a38a5f544d025ded3bbeb55940212d86da5",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
   "en/docusaurus-plugin-content-docs/current/_wdio-slack-reporter.md": {
     "hash": "583b8eaf6a5f8c5cccbc964f6e53d590f743ddc98f8b4d6253addf702fc411c6",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-visual-service.md": {
-    "hash": "84c7af9082704bcf9b08d9379e77a732ba961d48bc1741f28be6473dbe53b8c0",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-roku-service.md": {
-    "hash": "e51bb884f32b3f5da30ba2a327a9b13ee06a145c2020bf9b911330777c168d78",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_firefox-profile-service.md": {
-    "hash": "237dacd767089b43d59f795dae108b09394e34e2af314ff37e922a32ff0f8479",
-    "languages": [
-      "ar",
-      "de",
-      "es",
-      "fa",
-      "fr",
-      "hi",
-      "it",
-      "ja",
-      "pl",
-      "pt",
-      "ru",
-      "sv",
-      "ta",
-      "uk",
-      "zh"
-    ]
-  },
-  "en/docusaurus-plugin-content-docs/current/_wdio-electron-service.md": {
-    "hash": "e4e4a688cb7e827c1789e071f9d7e287d2f39353468964eea3ab76912d4195af",
     "languages": [
       "ar",
       "de",
