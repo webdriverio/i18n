@@ -137,7 +137,7 @@ test('a Markdown page goes through count_tokens, a batch and its results', TIMEO
     const translated = await translateContent(markdown, 'de', '.md')
 
     // preamble and empty description removed by sanitizeMarkdown
-    assert.equal(translated, ['---', 'id: hello', 'title: Hallo', '---', '', '# Hallo', ''].join('\n'))
+    assert.equal(translated, ['---', 'id: hello', 'title: "Hallo"', '---', '', '# Hallo', ''].join('\n'))
     assert.deepEqual(calls.map(({ method, path }) => `${method} ${path}`), [
         'POST /v1/messages/count_tokens',
         'POST /v1/messages/batches',
@@ -190,7 +190,7 @@ test('a batch status check that the API refuses fails the translation', TIMEOUT,
 
 test('one refused status check does not fail the translation', TIMEOUT, async () => {
     resultType = 'succeeded'
-    answer = ['---', 'id: hello', 'title: Hola', '---', '', '# Hola', ''].join('\n')
+    answer = ['---', 'id: hello', 'title: "Hola"', '---', '', '# Hola', ''].join('\n')
     // for example a short 404 just after the batch was created
     refuseStatusChecks = 1
     try {
@@ -223,7 +223,7 @@ test('translateFile reports a translated file', TIMEOUT, async () => {
     await fs.writeFile(source, markdown)
     await fs.writeFile(process.env.I18N_CACHE_FILE!, '{}')
     resultType = 'succeeded'
-    answer = ['---', 'id: hello', 'title: Ciao', '---', '', '# Ciao', ''].join('\n')
+    answer = ['---', 'id: hello', 'title: "Ciao"', '---', '', '# Ciao', ''].join('\n')
 
     assert.equal(await translateFile(source, target, 'it'), true)
     assert.equal(await fs.readFile(target, 'utf-8'), answer)
