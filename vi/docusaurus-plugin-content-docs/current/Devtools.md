@@ -1,78 +1,39 @@
 ---
 id: devtools
 title: DevTools
+description: "Trực quan hóa, điều khiển và kiểm tra các lần chạy test trong giao diện gỡ lỗi trên trình duyệt, hoạt động với WebdriverIO, Nightwatch.js và Selenium WebDriver."
 ---
 
-Dịch vụ DevTools cung cấp giao diện gỡ lỗi dựa trên trình duyệt mạnh mẽ cho việc thực thi các bài kiểm tra WebdriverIO. Nó cho phép bạn trực quan hóa, gỡ lỗi và kiểm soát các bài kiểm tra của bạn trong thời gian thực thông qua một ứng dụng web tương tác.
+DevTools giúp bạn tìm ra lý do một end-to-end test thất bại. Công cụ này hiển thị ảnh chụp màn hình, trang, các network request và console output của từng bước trên một dashboard trực tiếp trong khi test của bạn chạy, đồng thời lưu giữ những thông tin đó trong các trace file có thể phát lại đối với các lỗi trong CI. Công cụ hoạt động với **WebdriverIO**, **Nightwatch.js**, **Selenium WebDriver** (với bất kỳ runner nào) và **Python Selenium**, trên trình duyệt cũng như trong các ứng dụng Appium.
 
-## Tổng quan
+## Những gì DevTools cung cấp
 
-Dịch vụ này cho phép bạn:
-
-- **Chạy lại các bài kiểm tra có chọn lọc** - Nhấp vào bất kỳ trường hợp kiểm tra hoặc bộ kiểm tra nào để thực thi lại ngay lập tức
-- **Gỡ lỗi trực quan** - Xem bản xem trước trình duyệt trực tiếp với ảnh chụp màn hình tự động
-- **Theo dõi thực thi** - Xem nhật ký lệnh chi tiết với dấu thời gian và kết quả
-- **Giám sát mạng & bảng điều khiển** - Kiểm tra các cuộc gọi API và nhật ký JavaScript
-- **Điều hướng đến mã nguồn** - Chuyển trực tiếp đến các tệp nguồn kiểm tra
-
-## Cài đặt
-
-Cài đặt dịch vụ như một phụ thuộc dev:
-
-```sh
-npm install --save-dev @wdio/devtools-service
-```
-
-## Cấu hình
-
-Thêm dịch vụ vào cấu hình WebDriverIO của bạn:
-
-```js
-// wdio.conf.js
-export const config = {
-    // ...
-    services: ['devtools'],
-    // ...
-};
-```
-
-### Tùy chọn dịch vụ
-
-Cấu hình dịch vụ DevTools với các tùy chọn sau:
-
-```js
-// wdio.conf.js
-export const config = {
-    // ...
-    services: [
-        ['devtools', {
-            port: 3000,      // Cổng cho giao diện devtools (mặc định: 3000)
-        }]
-    ],
-    // ...
-};
-```
-
-#### Các tùy chọn
-
-- **port** (số, mặc định: `3000`) - Số cổng cho máy chủ giao diện devtools
+- **Chạy lại test có chọn lọc** - Nhấp vào bất kỳ test case hoặc suite nào để thực thi lại ngay lập tức ([chi tiết](/docs/devtools/wdio/interactive-test-rerunning))
+- **Preserve & Rerun (So sánh)** - Chụp snapshot một test thất bại, chạy lại nó và so sánh khác biệt giữa hai lần chạy cạnh nhau, được căn chỉnh theo từng command ([chi tiết](/docs/devtools/wdio/preserve-and-rerun))
+- **Gỡ lỗi trực quan** - Xem bản xem trước trình duyệt trực tiếp với ảnh chụp màn hình tự động sau mỗi command
+- **Theo dõi quá trình thực thi** - Xem log command chi tiết kèm timestamp và kết quả
+- **Giám sát network & console** - Kiểm tra các lệnh gọi API và log JavaScript ([network](/docs/devtools/wdio/network-logs) · [console](/docs/devtools/wdio/console-logs))
+- **Điều hướng đến code** - Chuyển thẳng đến file mã nguồn test với TestLens ([chi tiết](/docs/devtools/wdio/testlens))
+- **Ghi lại session** - Video `.webm` liên tục của trình duyệt, theo từng session ([chi tiết](/docs/devtools/wdio/screencast))
+- **Mobile** - Các session Appium (trình duyệt di động, ứng dụng native và hybrid) ở chế độ live và trace ([chi tiết](/docs/devtools/mobile))
+- **Trace mode** - Luồng ghi headless tạo ra một artifact `trace.zip` có thể di chuyển, dùng để phát lại offline hoặc cho agent sử dụng ([chi tiết](/docs/devtools/wdio/trace-mode))
 
 ## Cách hoạt động
 
-Khi bạn chạy các bài kiểm tra WebdriverIO với dịch vụ DevTools được bật:
+1. Khởi chạy test của bạn như bình thường
+2. DevTools tự động mở một cửa sổ trình duyệt tại `http://localhost:3000`
+3. Giao diện hiển thị cấu trúc phân cấp test, bản xem trước trình duyệt, dòng thời gian command và log theo thời gian thực
+4. Sau khi test hoàn tất, nhấp vào bất kỳ test nào để chạy lại; lần chạy lại được thực thi trong một tiến trình test mới và được truyền trực tiếp vào cùng cửa sổ dashboard
 
-1. Dịch vụ mở một cửa sổ trình duyệt tại `http://localhost:3000` (có thể cấu hình)
-2. Các bài kiểm tra của bạn thực thi bình thường trong khi giao diện DevTools hiển thị cập nhật theo thời gian thực
-3. Giao diện hiển thị cấu trúc phân cấp kiểm tra, bản xem trước trình duyệt, dòng thời gian lệnh và nhật ký
-4. Sau khi các bài kiểm tra hoàn tất, bạn có thể nhấp vào bất kỳ bài kiểm tra nào để chạy lại riêng lẻ
-5. Các bài kiểm tra chạy lại trong cùng một phiên trình duyệt để gỡ lỗi nhanh hơn
+## Chọn framework của bạn
 
-## Tính năng
+- **[WebdriverIO](/docs/devtools/wdio)**: `@wdio/devtools-service` gỡ lỗi các test WebdriverIO chạy với Mocha, Jasmine hoặc Cucumber, trên trình duyệt và ứng dụng Appium.
+- **[Nightwatch](/docs/devtools/nightwatch)**: `@wdio/nightwatch-devtools` gỡ lỗi các test Nightwatch.js, trên trình duyệt và ứng dụng Appium, mà không cần thay đổi test của bạn.
+- **[Selenium](/docs/devtools/selenium)**: `@wdio/selenium-devtools` gỡ lỗi các test Selenium WebDriver viết bằng JavaScript chạy với Mocha, Jest, Cucumber hoặc một script thuần.
+- **[Python Selenium](/docs/devtools/selenium)**: `selenium-devtools-py` gỡ lỗi các test Python Selenium chạy với pytest hoặc một script thuần (xem các tab Python).
 
-Khám phá các tính năng DevTools một cách chi tiết:
+Để mở một trace file, hãy chạy `show-trace`. Lệnh này được cung cấp kèm theo mỗi adapter và với `@wdio/devtools-backend`, server đứng sau dashboard ([Trace Player](/docs/devtools/trace-player)).
 
-- **[Chạy lại & Trực quan hóa kiểm tra tương tác](devtools/interactive-test-rerunning)** - Xem trước trình duyệt thời gian thực với tính năng chạy lại kiểm tra
-- **[Hỗ trợ đa framework](devtools/multi-framework-support)** - Hoạt động với Mocha, Jasmine và Cucumber
-- **[Nhật ký bảng điều khiển](devtools/console-logs)** - Ghi lại và kiểm tra đầu ra bảng điều khiển trình duyệt
-- **[Nhật ký mạng](devtools/network-logs)** - Theo dõi các cuộc gọi API và hoạt động mạng
-- **[TestLens](devtools/testlens)** - Điều hướng đến mã nguồn với tính năng điều hướng mã thông minh
+## Gỡ lỗi một test thất bại
+
+Hướng dẫn từng bước để tìm ra lý do một test thất bại, dù là trên máy của bạn, là một flaky test, hay chỉ thất bại trong CI: [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) (JavaScript và Python) và [Nightwatch](/docs/devtools/debug-nightwatch-tests).

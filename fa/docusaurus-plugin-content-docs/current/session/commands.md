@@ -1,13 +1,13 @@
 ---
 id: session-commands
 title: دستورات wdio session
-description: همهٔ اکشن‌ها و فلگ‌های wdio session، از open تا doctor و skill.
+description: تمام اکشن‌ها و فلگ‌های wdio session، از open تا doctor و skill.
 slug: /session-commands
 ---
 
 <!-- Generated from packages/wdio-session/src/actions/specs.ts by `pnpm run docs:session-commands`. Do not edit by hand. -->
 
-همهٔ اکشن‌های `wdio session` در این صفحه آمده‌اند. فلگ‌های سراسری برای همهٔ آن‌ها اعمال می‌شوند. همین متن با `npx wdio session <action> --help` نیز چاپ می‌شود. سایر بخش‌های [WebdriverIO Session](/docs/session) به [targetها](/docs/session/targets)، [snapshotها](/docs/session/snapshots)، [`exec`](/docs/session/exec)، [export](/docs/session/export) و [دیباگ](/docs/session/debug) می‌پردازند.
+این صفحه تمام اکشن‌های `wdio session` را فهرست می‌کند. فلگ‌های سراسری برای همه‌ی آن‌ها اعمال می‌شوند. همین متن با `npx wdio session <action> --help` نیز چاپ می‌شود. بقیه‌ی بخش [WebdriverIO Session](/docs/session) به [اهداف](/docs/session/targets)، [اسنپ‌شات‌ها](/docs/session/snapshots)، [`exec`](/docs/session/exec)، [خروجی گرفتن](/docs/session/export) و [دیباگ](/docs/session/debug) می‌پردازد.
 
 ```sh
 npx wdio session <action> [arguments] [flags]
@@ -17,21 +17,21 @@ npx wdio session <action> [arguments] [flags]
 
 | فلگ | توضیحات |
 | --- | --- |
-| `-s, --session` | نام سشن (متغیر محیطی WDIO_SESSION، پیش‌فرض "default") |
+| `-s, --session` | نام نشست (متغیر محیطی WDIO_SESSION، پیش‌فرض "default") |
 | `--json` | چاپ یک شیء JSON (متغیر محیطی WDIO_SESSION_JSON=1) |
 | `--timeout` | مهلت زمانی درخواست بر حسب میلی‌ثانیه (حداکثر 60000، به‌جز برای wait) |
-| `-q, --quiet` | در صورت موفقیت، به‌جز دادهٔ درخواست‌شده چیزی چاپ نمی‌شود |
+| `-q, --quiet` | در صورت موفقیت، چیزی جز داده‌ی درخواست‌شده چاپ نشود |
 | `--color` | برای غیرفعال کردن رنگ‌ها از --no-color استفاده کنید |
 
-کدهای خروج: 0 موفقیت، 1 شکست اکشن یا کد شما، 2 خطای نحوهٔ استفاده، 3 نبودِ وابستگی یا اعتبارنامه، 4 سشنی با این نام وجود ندارد.
+کدهای خروج: 0 موفقیت، 1 شکست اکشن یا کد شما، 2 خطای نحوه‌ی استفاده، 3 نبودِ وابستگی یا اعتبارنامه، 4 نشستی با آن نام وجود ندارد.
 
 ## `open`
 
-شروع یک سشن: browser، android، ios، macos، windows، electron، tauri، dioxus یا یک فایل پیکربندی wdio.
+شروع یک نشست: browser، android، ios، macos، windows، electron، tauri، dioxus یا یک فایل پیکربندی wdio.
 
-یک daemon پس‌زمینه راه‌اندازی می‌کند که سشن را تا زمان `close`، یا تا زمانی که به اندازهٔ --idle-timeout (پیش‌فرض 30m) بیکار بماند، زنده نگه می‌دارد. مرورگرها به‌صورت headless اجرا می‌شوند مگر اینکه --headed را بدهید. نام سشن، target، پوشهٔ artifacts که snapshotها، اسکرین‌شات‌ها و خروجی‌ها در آن ذخیره می‌شوند، و برای مرورگری که روی یک URL باز شده، snapshot تعاملی آن صفحه را چاپ می‌کند.
+یک daemon پس‌زمینه راه‌اندازی می‌کند که نشست را تا زمان `close`، یا تا وقتی که به مدت --idle-timeout (پیش‌فرض 30m) بیکار بماند، زنده نگه می‌دارد. مرورگرها به‌صورت headless اجرا می‌شوند مگر اینکه --headed را بدهید. نام نشست، هدف، پوشه‌ی artifacts که اسنپ‌شات‌ها، اسکرین‌شات‌ها و خروجی‌ها در آن ذخیره می‌شوند، و برای مرورگری که روی یک URL باز شده، اسنپ‌شات تعاملی آن صفحه را چاپ می‌کند.
 
-برای هر نام یک سشن. باز کردن نامی که در حال اجراست با شکست مواجه می‌شود؛ از آن استفاده کنید، آن را ببندید، یا --replace را بدهید. فقط زمانی `-s <name>` را بدهید که به دو سشن همزمان نیاز دارید.
+برای هر نام فقط یک نشست وجود دارد. باز کردن نامی که در حال اجراست با شکست مواجه می‌شود؛ از آن استفاده کنید، آن را ببندید یا --replace را بدهید. فقط زمانی `-s <name>` را بدهید که به دو نشست هم‌زمان نیاز دارید.
 
 ```sh
 npx wdio session open <target> [url]
@@ -41,16 +41,16 @@ npx wdio session open <target> [url]
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | chrome \| firefox \| edge \| safari \| android \| ios \| macos \| windows \| electron `<app>` \| tauri `<app>` \| dioxus `<app>` \| `<wdio.conf>` |
-| `url` | خیر | URL برای باز کردن (مرورگرها)، مسیر اپ (اپ‌های دسکتاپ) یا capability (پیکربندی) |
+| `target` | بله | chrome \| firefox \| edge \| safari \| android \| ios \| macos \| windows \| electron [app\|dir] \| tauri `<app>` \| dioxus `<app>` \| `<wdio.conf>` |
+| `url` | خیر | URL برای باز کردن (مرورگرها)، مسیر اپ یا پوشه‌ی پروژه (اپ‌های دسکتاپ) یا capability (پیکربندی) |
 
 **فلگ‌ها**
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--replace` | ابتدا سشن در حال اجرا با همین نام را ببندد |
-| `--launch-timeout <n>` | میلی‌ثانیه‌هایی که برای آماده شدن سشن صبر می‌شود |
-| `--idle-timeout <value>` | پس از این مدت بدون درخواست خاموش شود (مثلاً 30m؛ 0 غیرفعال می‌کند) |
+| `--replace` | ابتدا نشست در حال اجرا با همین نام را ببندد |
+| `--launch-timeout <n>` | میلی‌ثانیه‌های انتظار برای آماده شدن نشست |
+| `--idle-timeout <value>` | خاموش شدن پس از این مدت بدون درخواست (مثلاً 30m، مقدار 0 غیرفعال می‌کند) |
 | `--capabilities <value>` | capabilityهای اضافی به‌صورت JSON یا مسیر یک فایل JSON |
 | `--hostname <value>` | میزبان WebDriver راه دور |
 | `--port <n>` | پورت WebDriver راه دور |
@@ -58,40 +58,41 @@ npx wdio session open <target> [url]
 | `--protocol <value>` | پروتکل WebDriver راه دور |
 | `--log-level <value>` | سطح لاگ WebdriverIO که در daemon.log نوشته می‌شود |
 | `--bidi` | درخواست WebDriver BiDi (برای غیرفعال کردن از --no-bidi استفاده کنید) |
-| `--headed` | نمایش پنجرهٔ مرورگر |
-| `--headless` | اجرا بدون پنجره (پیش‌فرض برای مرورگرها؛ --headed را باطل می‌کند) |
-| `--snapshot` | چاپ snapshot تعاملی صفحهٔ باز شده (برای رد کردن از --no-snapshot استفاده کنید) |
-| `--selector-provider <value>` | ماژولی که یک snapshot selector provider صادر می‌کند (قابل تکرار) |
+| `--headed` | نمایش پنجره‌ی مرورگر |
+| `--headless` | اجرا بدون پنجره (پیش‌فرض برای مرورگرها؛ --headed را لغو می‌کند) |
+| `--snapshot` | چاپ اسنپ‌شات تعاملی صفحه‌ی باز شده (برای رد کردن از --no-snapshot استفاده کنید) |
+| `--selector-provider <value>` | ماژولی که یک ارائه‌دهنده‌ی سلکتور اسنپ‌شات را export می‌کند (قابل تکرار) |
 | `--viewport <value>` | viewport اولیه، مثلاً 1280x720 |
-| `--browser-version <value>` | نسخهٔ مرورگر |
+| `--browser-version <value>` | نسخه‌ی مرورگر |
 | `--binary <value>` | فایل اجرایی مرورگر |
 | `--arg <value>` | آرگومان اضافی مرورگر. مقداری که با `-` شروع می‌شود به `=` نیاز دارد، مثلاً `--arg=--disable-gpu` (قابل تکرار) |
-| `--profile <value>` | پوشهٔ پروفایل ماندگار |
+| `--profile <value>` | پوشه‌ی پروفایل ماندگار |
 | `--attach <value>` | اتصال به یک Chrome/Edge در حال اجرا (پورت دیباگ یا URL) |
-| `--app <value>` | فایل اپ یا URL اپ در ابر |
+| `--app <value>` | فایل اپ یا URL اپ ابری |
 | `--package <value>` | package اپ اندروید |
 | `--activity <value>` | activity اپ اندروید |
 | `--bundle-id <value>` | bundle id در iOS/macOS |
 | `--browser <value>` | مرورگر وب موبایل (chrome، safari) |
 | `--device <value>` | نام دستگاه |
-| `--platform-version <value>` | نسخهٔ پلتفرم |
+| `--platform-version <value>` | نسخه‌ی پلتفرم |
 | `--udid <value>` | UDID دستگاه |
 | `--reset` | برای حفظ وضعیت اپ از --no-reset استفاده کنید (appium:noReset) |
 | `--full-reset` | appium:fullReset |
-| `--orientation <portrait\|landscape>` | جهت اولیه |
+| `--orientation <portrait\|landscape>` | جهت اولیه‌ی صفحه |
 | `--appium-url <value>` | استفاده از یک سرور Appium در حال اجرا |
 | `--app-arg <value>` | آرگومانی که به اپ دسکتاپ داده می‌شود. مقداری که با `-` شروع می‌شود به `=` نیاز دارد، مثلاً `--app-arg=--no-sandbox` (قابل تکرار) |
 | `--chromedriver <value>` | Electron: فایل اجرایی Chromedriver |
-| `--electron-version <value>` | Electron: نادیده گرفتن تشخیص خودکار نسخه |
-| `--provider <browserstack\|saucelabs\|testingbot\|testmu>` | ارائه‌دهندهٔ ابری |
-| `--os <value>` | ابر: سیستم‌عامل دسکتاپ |
-| `--os-version <value>` | ابر: نسخهٔ سیستم‌عامل دسکتاپ |
-| `--region <value>` | ابر: منطقهٔ Sauce Labs |
-| `--tunnel <value>` | ابر: راه‌اندازی tunnel ارائه‌دهنده (یا "external") |
-| `--tunnel-name <value>` | ابر: شناسهٔ tunnel |
-| `--project <value>` | ابر: برچسب پروژه |
-| `--build <value>` | ابر: برچسب build |
-| `--name <value>` | ابر: برچسب نام سشن |
+| `--electron-version <value>` | Electron: لغو تشخیص خودکار نسخه |
+| `--root-dir <value>` | Electron: ریشه‌ی پروژه که @wdio/electron-service از آن package.json و پیکربندی Forge یا electron-builder را می‌خواند (پیش‌فرض: پوشه‌ی کاری) |
+| `--provider <browserstack\|saucelabs\|testingbot\|testmu>` | ارائه‌دهنده‌ی ابری |
+| `--os <value>` | ابری: سیستم‌عامل دسکتاپ |
+| `--os-version <value>` | ابری: نسخه‌ی سیستم‌عامل دسکتاپ |
+| `--region <value>` | ابری: منطقه‌ی Sauce Labs |
+| `--tunnel <value>` | ابری: راه‌اندازی تونل ارائه‌دهنده (یا "external") |
+| `--tunnel-name <value>` | ابری: شناسه‌ی تونل |
+| `--project <value>` | ابری: برچسب پروژه |
+| `--build <value>` | ابری: برچسب build |
+| `--name <value>` | ابری: برچسب نام نشست |
 
 **مثال‌ها**
 
@@ -99,7 +100,7 @@ npx wdio session open <target> [url]
 # باز کردن Chrome به‌صورت headless روی یک اپ محلی
 npx wdio session open chrome http://localhost:3000
 
-# باز کردن Firefox با پنجرهٔ قابل مشاهده
+# باز کردن Firefox با پنجره‌ی قابل مشاهده
 npx wdio session open firefox http://localhost:3000 --headed
 
 # باز کردن یک اپ اندروید از طریق Appium
@@ -110,6 +111,9 @@ npx wdio session open ios --bundle-id com.example.shop
 
 # باز کردن یک اپ Electron
 npx wdio session open electron ./main.js
+
+# باز کردن اپ Forge یا electron-builder که از این پروژه ساخته شده
+npx wdio session open electron .
 
 # باز کردن اولین capability یک پیکربندی
 npx wdio session open ./wdio.conf.ts 0
@@ -122,9 +126,9 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 ## `close`
 
-پایان دادن به سشن و متوقف کردن daemon آن.
+پایان دادن به نشست و متوقف کردن daemon آن.
 
-روی سشنی که با `wdio run --debug=agent` باز شده، این کار تست متوقف‌شده را ناموفق می‌کند؛ برای ادامهٔ آن از `resume` استفاده کنید.
+روی نشستی که با `wdio run --debug=agent` باز شده، این کار تست متوقف‌شده را ناموفق می‌کند؛ برای ادامه‌ی آن از `resume` استفاده کنید.
 
 ```sh
 npx wdio session close
@@ -134,16 +138,16 @@ npx wdio session close
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--all` | بستن همهٔ سشن‌ها |
-| `--clean` | پوشهٔ artifacts را نیز حذف می‌کند |
+| `--all` | بستن همه‌ی نشست‌ها |
+| `--clean` | حذف پوشه‌ی artifacts نیز |
 
 **مثال‌ها**
 
 ```sh
-# بستن سشن پیش‌فرض
+# بستن نشست پیش‌فرض
 npx wdio session close
 
-# بستن همهٔ سشن‌ها و حذف artifactهای آن‌ها
+# بستن همه‌ی نشست‌ها و حذف artifactهای آن‌ها
 npx wdio session close --all --clean
 ```
 
@@ -151,9 +155,9 @@ npx wdio session close --all --clean
 
 ## `list`
 
-فهرست سشن‌های در حال اجرا.
+فهرست نشست‌های در حال اجرا.
 
-برای هر سشن یک خط چاپ می‌کند: نام، target، URL و مدت عمر. وضعیت باقی‌مانده از سشن‌هایی که از کار افتاده‌اند را پاک می‌کند.
+برای هر نشست یک خط چاپ می‌کند: نام، هدف، URL و مدت عمر. وضعیت باقی‌مانده از نشست‌هایی که از کار افتاده‌اند را پاک می‌کند.
 
 ```sh
 npx wdio session list
@@ -162,7 +166,7 @@ npx wdio session list
 **مثال‌ها**
 
 ```sh
-# نمایش همهٔ سشن‌های در حال اجرا
+# نمایش همه‌ی نشست‌های در حال اجرا
 npx wdio session list
 ```
 
@@ -170,9 +174,9 @@ npx wdio session list
 
 ## `info`
 
-نمایش جزئیات سشن.
+نمایش جزئیات نشست.
 
-target، مرورگر و نسخهٔ آن، پشتیبانی از BiDi، پوشهٔ artifacts، و URL فعلی، عنوان، اندازهٔ پنجره و frame (وب) یا context و activity (موبایل) را چاپ می‌کند.
+هدف، مرورگر و نسخه‌ی آن، پشتیبانی از BiDi، پوشه‌ی artifacts، و URL فعلی، عنوان، اندازه‌ی پنجره و frame (وب) یا context و activity (موبایل) را چاپ می‌کند.
 
 ```sh
 npx wdio session info
@@ -181,7 +185,7 @@ npx wdio session info
 **مثال‌ها**
 
 ```sh
-# نمایش اینکه سشن کجاست و چه چیزی را اجرا می‌کند
+# نمایش اینکه نشست کجاست و چه چیزی اجرا می‌کند
 npx wdio session info
 ```
 
@@ -189,9 +193,9 @@ npx wdio session info
 
 ## `restart`
 
-بستن و باز کردن دوباره با همان target و فلگ‌ها.
+بستن و باز کردن مجدد با همان هدف و فلگ‌ها.
 
-تاریخچهٔ ثبت‌شده حفظ می‌شود، بنابراین `export` همچنان مراحل قبل از restart را پوشش می‌دهد.
+تاریخچه‌ی ثبت‌شده را حفظ می‌کند، بنابراین `export` همچنان مراحل قبل از راه‌اندازی مجدد را پوشش می‌دهد.
 
 ```sh
 npx wdio session restart
@@ -208,7 +212,7 @@ npx wdio session restart
 
 ## `status`
 
-اگر سشن در حال اجرا باشد با کد 0 و در غیر این صورت با کد 4 خارج می‌شود.
+اگر نشست در حال اجرا باشد با کد 0 خارج می‌شود، در غیر این صورت با کد 4.
 
 ```sh
 npx wdio session status
@@ -217,7 +221,7 @@ npx wdio session status
 **مثال‌ها**
 
 ```sh
-# باز کردن سشن فقط زمانی که هیچ سشنی در حال اجرا نیست
+# باز کردن نشست فقط وقتی هیچ نشستی در حال اجرا نیست
 npx wdio session status || npx wdio session open chrome http://localhost:3000
 ```
 
@@ -225,13 +229,13 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 ## `exec`
 
-اجرای کد WebdriverIO از stdin، ‏-e یا یک فایل.
+اجرای کد WebdriverIO از stdin، -e یا یک فایل.
 
-به‌صورت یک تابع async اجرا می‌شود که `browser`، `$`، `$$`، `expect` و `ref('e3')` در دسترس آن هستند. متغیرهای سطح بالا بین فراخوانی‌ها باقی می‌مانند. اجرای `wdio session` بدون اکشن، وقتی کد از طریق stdin ارسال شود، `exec` را اجرا می‌کند.
+به‌صورت یک تابع async اجرا می‌شود که `browser`، `$`، `$$`، `expect` و `ref('e3')` در دسترس آن هستند. متغیرهای سطح بالا بین فراخوانی‌ها حفظ می‌شوند. اجرای `wdio session` بدون اکشن، وقتی کدی از طریق stdin به آن pipe شود، `exec` را اجرا می‌کند.
 
-همیشه دستورات را `await` کنید. `$` دقیقاً یک المان برمی‌گرداند و وقتی بیش از یکی مطابقت داشته باشد StrictSelectorError پرتاب می‌کند. وقتی یک اکشن واحد (click، fill، …) کار را انجام می‌دهد، آن را ترجیح دهید؛ برای حلقه‌ها، شرط‌ها و assertionها از `exec` استفاده کنید.
+همیشه دستورات را `await` کنید. `$` دقیقاً یک عنصر برمی‌گرداند و وقتی بیش از یک عنصر مطابقت داشته باشد StrictSelectorError پرتاب می‌کند. وقتی یک اکشن تکی (click، fill، …) کار را انجام می‌دهد، آن را ترجیح دهید؛ از `exec` برای حلقه‌ها، شرط‌ها و assertionها استفاده کنید.
 
-با args، ‏`args` آرایه‌ای از مقادیر JSON است؛ در کد ثبت‌شده مقادیر به‌صورت inline قرار می‌گیرند.
+با args، `args` آرایه‌ای از مقادیر JSON است؛ در کد ثبت‌شده، مقادیر به‌صورت inline قرار می‌گیرند.
 
 ```sh
 npx wdio session exec [file]
@@ -247,9 +251,9 @@ npx wdio session exec [file]
 
 | فلگ | توضیحات |
 | --- | --- |
-| `-e, --eval <value>` | کدی که اجرا می‌شود |
+| `-e, --eval <value>` | کدی که باید اجرا شود |
 | `--history` | ثبت کد در تاریخچه (برای رد کردن از --no-history استفاده کنید) |
-| `--args <value>` | آرایهٔ JSON که کد آن را به‌عنوان args می‌خواند، مثلاً --args '["a@b.c", 3]' |
+| `--args <value>` | آرایه‌ی JSON که کد آن را به‌عنوان args می‌خواند، مثلاً --args '["a@b.c", 3]' |
 
 **مثال‌ها**
 
@@ -279,7 +283,7 @@ npx wdio session exec ./scripts/login.ts
 
 فهرست helperهای پروژه از .wdio/helpers.
 
-هر فایل در .wdio/helpers به‌صورت default یک تابع export می‌کند که browser را دریافت کرده و با addCommand دستورات سفارشی ثبت می‌کند. helperها هنگام باز شدن سشن بارگذاری می‌شوند و در تست export‌شده به دستورات سفارشی تبدیل می‌شوند.
+هر فایل در .wdio/helpers به‌صورت default یک تابع export می‌کند که browser را دریافت کرده و با addCommand دستورات سفارشی ثبت می‌کند. helperها هنگام باز شدن نشست بارگذاری می‌شوند و در تست خروجی به دستورات سفارشی تبدیل می‌شوند.
 
 ```sh
 npx wdio session helpers
@@ -289,7 +293,7 @@ npx wdio session helpers
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--reload` | import دوبارهٔ helperها |
+| `--reload` | import مجدد helperها |
 
 **مثال‌ها**
 
@@ -297,7 +301,7 @@ npx wdio session helpers
 # فهرست helperها و دستوراتی که اضافه می‌کنند
 npx wdio session helpers
 
-# اعمال تغییرات انجام‌شده در یک helper
+# اعمال تغییرات یک helper
 npx wdio session helpers --reload
 ```
 
@@ -305,15 +309,15 @@ npx wdio session helpers --reload
 
 ## `snapshot`
 
-snapshot دسترس‌پذیری همراه با refها. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+اسنپ‌شات دسترس‌پذیری همراه با refها. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
-درخت دسترس‌پذیری را چاپ می‌کند، هر گره در یک خط، مثلاً `button "Add to cart" [ref=e3]`. یک ref را به click، fill، get و سایر اکشن‌ها بدهید. refها تا زمانی که المان وجود دارد معتبر می‌مانند؛ اکشن روی المانی که حذف شده با REF_STALE شکست می‌خورد.
+درخت دسترس‌پذیری را، هر گره در یک خط، چاپ می‌کند، مثلاً `button "Add to cart" [ref=e3]`. یک ref را به click، fill، get و سایر اکشن‌ها بدهید. refها تا زمانی که عنصر وجود دارد معتبر می‌مانند؛ اکشن روی یک عنصر حذف‌شده با REF_STALE شکست می‌خورد.
 
-هر snapshot در پوشهٔ artifacts نوشته می‌شود. خروجی‌ای که از --max-chars بلندتر باشد در چند بخش چاپ می‌شود: بخش اول، و سپس `--offset <line>` برای بخش بعدی. `find` در کل آن جستجو می‌کند.
+هر اسنپ‌شات در پوشه‌ی artifacts نوشته می‌شود. خروجی طولانی‌تر از --max-chars در چند بخش چاپ می‌شود: بخش اول، سپس `--offset <line>` برای بخش بعدی. `find` در کل آن جستجو می‌کند.
 
-چیدمان متنی و ساختار --json آزمایشی هستند و ممکن است در یک نسخهٔ minor تغییر کنند. نحو ref و اکشن‌هایی که ref می‌گیرند پایدار می‌مانند.
+چیدمان متن و ساختار --json آزمایشی هستند و ممکن است در یک نسخه‌ی minor تغییر کنند. نحو ref و اکشن‌هایی که ref می‌گیرند پایدار می‌مانند.
 
-`--diff` به‌جای کل درخت، یک unified diff نسبت به snapshot قبلی (همان baseline که `diff` استفاده می‌کند) چاپ می‌کند. این فلگ به همان --scope، ‏-i، ‏--all و --urls آن snapshot نیاز دارد، وگرنه کل درخت چاپ می‌شود. --offset بزرگ‌تر از 1 و --viewport در وب خطای نحوهٔ استفاده هستند. diffی که از --max-chars بلندتر باشد در یک خط بریده می‌شود و نام فایل snapshot را ذکر می‌کند. بدون snapshot قبلی، کل درخت چاپ می‌شود. فایل همچنان کل snapshot را دریافت می‌کند.
+`--diff` به‌جای کل درخت، یک unified diff نسبت به اسنپ‌شات قبلی، یعنی همان baseline که `diff` استفاده می‌کند، چاپ می‌کند. این فلگ به همان --scope، -i، --all و --urls آن اسنپ‌شات نیاز دارد، وگرنه کل درخت چاپ می‌شود. --offset بالاتر از 1 و --viewport در وب خطای نحوه‌ی استفاده هستند. diff طولانی‌تر از --max-chars در یک خط بریده می‌شود و نام فایل اسنپ‌شات را ذکر می‌کند. بدون اسنپ‌شات قبلی، کل درخت چاپ می‌شود. فایل همچنان کل اسنپ‌شات را دریافت می‌کند.
 
 ```sh
 npx wdio session snapshot
@@ -324,23 +328,23 @@ npx wdio session snapshot
 | فلگ | توضیحات |
 | --- | --- |
 | `--depth <n>` | حداکثر عمق |
-| `--scope <value>` | فقط زیر این ref یا selector را snapshot بگیرد |
-| `-i, --interactive` | فقط المان‌های تعاملی |
-| `--all` | شامل المان‌های مخفی |
-| `--boxes` | افزودن bounding boxها |
-| `--viewport` | فقط آنچه در viewport است (وب: baseline مربوط به diff را به‌روز نمی‌کند) |
-| `--selectors` | پایان هر خط ref با بهترین selector آن |
-| `--diff` | فقط تغییرات نسبت به snapshot قبلی را به‌صورت unified diff چاپ می‌کند |
+| `--scope <value>` | فقط اسنپ‌شات زیر این ref یا سلکتور |
+| `-i, --interactive` | فقط عناصر تعاملی |
+| `--all` | شامل عناصر پنهان |
+| `--boxes` | افزودن کادرهای محدوده (bounding box) |
+| `--viewport` | فقط آنچه در viewport است (وب: baseline مربوط به diff را به‌روزرسانی نمی‌کند) |
+| `--selectors` | پایان هر خط ref با بهترین سلکتور آن |
+| `--diff` | فقط چاپ تغییرات از اسنپ‌شات قبلی، به‌صورت unified diff |
 | `--compact` | حذف گره‌های بی‌نامی که محتوایی ندارند |
 | `-u, --urls` | شامل hrefهای لینک‌ها |
-| `--file-only` | فقط فایل را بنویسد |
+| `--file-only` | فقط نوشتن فایل |
 | `--max-chars <n>` | چاپ حداکثر این تعداد کاراکتر در هر بار (پیش‌فرض 8000) |
-| `--offset <n>` | چاپ از این خط به بعد، برای بخش بعدی یک snapshot طولانی |
+| `--offset <n>` | چاپ از این خط به بعد، برای بخش بعدی یک اسنپ‌شات طولانی |
 
 **مثال‌ها**
 
 ```sh
-# فقط المان‌های تعاملی، نگاه اول معمول
+# فقط عناصر تعاملی، نگاه اولیه‌ی معمول
 npx wdio session snapshot -i
 
 # کل صفحه همراه با مقصد لینک‌ها
@@ -352,13 +356,13 @@ npx wdio session snapshot --scope "#checkout" --depth 4
 # آنچه اکنون روی صفحه است
 npx wdio session snapshot --viewport -i
 
-# هر ref همراه با یک selector برای قرار دادن در تست
+# هر ref همراه با سلکتوری برای استفاده در تست
 npx wdio session snapshot --selectors -i
 
 # انجام اکشن، سپس نگاه دوباره
 npx wdio session click e3 && npx wdio session snapshot -i
 
-# انجام اکشن، سپس فقط دیدن تغییرات
+# انجام اکشن، سپس دیدن فقط تغییرات
 npx wdio session click e3 && npx wdio session snapshot -i --diff
 ```
 
@@ -366,9 +370,9 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 ## `read`
 
-خواندن متن صفحه به‌صورت Markdown. برای وب کاربرد دارد.
+خواندن متن صفحه به‌صورت Markdown. قابل اعمال بر: وب.
 
-عنوان‌ها، پاراگراف‌ها، آیتم‌های فهرست، ردیف‌های جدول و لینک‌ها همراه با URL آن‌ها، از محتوای اصلی وقتی صفحه آن را مشخص کرده باشد (main، article)، وگرنه از کل صفحه؛ ناوبری، footerها و متن مخفی کنار گذاشته می‌شوند. در --max-chars (پیش‌فرض 6000) بریده می‌شود؛ محل برش اعلام می‌کند کدام --offset بخش بعدی را می‌خواند. با --scope، آن بخش به داخل دید اسکرول می‌شود. برای پاسخ به «صفحه چه می‌گوید» از آن استفاده کنید؛ برای refهایی که روی آن‌ها اکشن انجام می‌دهید از snapshot یا find استفاده کنید.
+عنوان‌ها، پاراگراف‌ها، آیتم‌های لیست، ردیف‌های جدول و لینک‌ها همراه با URL آن‌ها، از محتوای اصلی وقتی صفحه آن را مشخص کرده باشد (main، article)، وگرنه از کل صفحه؛ ناوبری، فوترها و متن پنهان کنار گذاشته می‌شوند. در --max-chars (پیش‌فرض 6000) بریده می‌شود؛ محل برش مشخص می‌کند کدام --offset بخش بعدی را می‌خواند. با --scope، آن بخش به داخل دید اسکرول می‌شود. از آن برای پاسخ به «صفحه چه می‌گوید» استفاده کنید؛ برای یافتن refهایی که باید روی آن‌ها اکشن انجام دهید از snapshot یا find استفاده کنید.
 
 ```sh
 npx wdio session read
@@ -378,9 +382,9 @@ npx wdio session read
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--scope <value>` | فقط زیر این ref یا selector را بخواند |
+| `--scope <value>` | فقط خواندن زیر این ref یا سلکتور |
 | `--max-chars <n>` | چاپ حداکثر این تعداد کاراکتر (پیش‌فرض 6000) |
-| `--offset <n>` | شروع از این کاراکتر متن، برای بخش بعدی یک صفحهٔ طولانی |
+| `--offset <n>` | شروع از این کاراکتر متن، برای بخش بعدی یک صفحه‌ی طولانی |
 
 **مثال‌ها**
 
@@ -396,9 +400,9 @@ npx wdio session read --scope e12
 
 ## `find`
 
-جستجوی متن در یک snapshot تازه. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+جستجوی متن در یک اسنپ‌شات تازه. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
-یک snapshot جدید می‌گیرد و هر تطابق را همراه با گرهٔ اطراف آن (مثلاً کل آیتم فهرست، تا مقداری که کنار تطابق است هم شامل شود)، با شمارهٔ خطوط و refها چاپ می‌کند و اولین تطابق را به داخل دید اسکرول می‌کند. تطابق ابتدا بزرگی و کوچکی حروف، سپس فاصله‌ها را نادیده می‌گیرد ("SO2" عبارت "SO 2" را پیدا می‌کند)، و سپس به دنبال همهٔ کلمات و کلمات مشابه آن‌ها می‌گردد. متنی که فقط در بخش‌های مخفی صفحه است (منوهای بسته، تب‌ها، "Show more") به همین صورت فهرست می‌شود. از خواندن کل snapshot یک صفحهٔ بزرگ کم‌هزینه‌تر است. ‎-A/-B/-C به‌جای آن، مانند grep، خطوط زمینهٔ ساده چاپ می‌کنند.
+یک اسنپ‌شات جدید می‌گیرد و هر مورد مطابق را همراه با گره‌ی اطراف آن (مثلاً کل آیتم لیست، تا مقداری که کنار مورد مطابق است هم شامل شود)، با شماره‌ی خطوط و refها چاپ می‌کند، و اولین مورد مطابق را به داخل دید اسکرول می‌کند. تطبیق ابتدا حروف بزرگ و کوچک، سپس فاصله‌ها را نادیده می‌گیرد ("SO2" عبارت "SO 2" را پیدا می‌کند)، سپس به دنبال همه‌ی کلمات و کلمات مشابه آن‌ها می‌گردد. متنی که فقط در بخش‌های پنهان صفحه است (منوهای بسته، تب‌ها، "Show more") به همین صورت فهرست می‌شود. از خواندن کل اسنپ‌شات یک صفحه‌ی بزرگ کم‌هزینه‌تر است. -A/-B/-C به‌جای آن، مانند grep، خطوط ساده‌ی اطراف را چاپ می‌کنند.
 
 ```sh
 npx wdio session find <text>
@@ -415,19 +419,19 @@ npx wdio session find <text>
 | فلگ | توضیحات |
 | --- | --- |
 | `--regex` | متن را به‌عنوان یک عبارت منظم در نظر بگیرد |
-| `--scope <value>` | فقط زیر این ref یا selector جستجو کند |
-| `-C, --context <n>` | خطوط زمینه قبل و بعد به‌جای گرهٔ اطراف |
-| `-A, --after-context <n>` | خطوط زمینه بعد از هر تطابق |
-| `-B, --before-context <n>` | خطوط زمینه قبل از هر تطابق |
-| `--offset <n>` | رد شدن از این تعداد تطابق، برای تطابق‌های بعدی وقتی خروجی بریده شده است |
+| `--scope <value>` | فقط جستجو زیر این ref یا سلکتور |
+| `-C, --context <n>` | تعداد خطوط قبل و بعد به‌جای گره‌ی اطراف |
+| `-A, --after-context <n>` | تعداد خطوط پس از هر مورد مطابق |
+| `-B, --before-context <n>` | تعداد خطوط پیش از هر مورد مطابق |
+| `--offset <n>` | رد کردن این تعداد مورد مطابق، برای موارد بعدی وقتی خروجی بریده شده است |
 
 **مثال‌ها**
 
 ```sh
-# پیدا کردن ref یک دکمه
+# یافتن ref یک دکمه
 npx wdio session find "Add to cart"
 
-# فهرست همهٔ لینک‌ها
+# فهرست همه‌ی لینک‌ها
 npx wdio session find "^\s*link" --regex --context 0
 ```
 
@@ -435,9 +439,9 @@ npx wdio session find "^\s*link" --regex --context 0
 
 ## `diff`
 
-مقایسهٔ یک snapshot تازه با snapshot قبلی. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+مقایسه‌ی یک اسنپ‌شات تازه با اسنپ‌شات قبلی. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
-یک unified diff از آنچه از آخرین snapshot تغییر کرده، یا "No changes" چاپ می‌کند. اولین فراخوانی یک baseline ذخیره می‌کند. پس از یک اکشن از آن استفاده کنید تا ببینید اکشن چه کرده، بدون اینکه دوباره کل صفحه را بخوانید. در وب، baseline آخرین snapshotی است که بدون `--viewport` گرفته شده است.
+یک unified diff از تغییرات از آخرین اسنپ‌شات، یا "No changes" چاپ می‌کند. اولین فراخوانی یک baseline ذخیره می‌کند. پس از یک اکشن از آن استفاده کنید تا ببینید اکشن چه کرده، بدون اینکه دوباره کل صفحه را بخوانید. در وب، baseline آخرین اسنپ‌شاتی است که بدون `--viewport` گرفته شده است.
 
 ```sh
 npx wdio session diff
@@ -447,9 +451,9 @@ npx wdio session diff
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--baseline <value>` | فایل snapshot برای مقایسه |
-| `--scope <value>` | فقط داخل این ref یا selector را snapshot بگیرد، مانند `snapshot --scope` |
-| `--interactive` | فقط المان‌های تعاملی، مانند `snapshot -i` |
+| `--baseline <value>` | فایل اسنپ‌شاتی که باید با آن مقایسه شود |
+| `--scope <value>` | فقط اسنپ‌شات درون این ref یا سلکتور، مانند `snapshot --scope` |
+| `--interactive` | فقط عناصر تعاملی، مانند `snapshot -i` |
 
 **مثال‌ها**
 
@@ -457,7 +461,7 @@ npx wdio session diff
 # دیدن اینکه یک کلیک چه چیزی را تغییر داد
 npx wdio session click e7 && npx wdio session diff
 
-# مقایسه با یک snapshot ذخیره‌شده
+# مقایسه با یک اسنپ‌شات ذخیره‌شده
 npx wdio session diff --baseline before.yml
 ```
 
@@ -465,9 +469,9 @@ npx wdio session diff --baseline before.yml
 
 ## `screenshot`
 
-ذخیرهٔ یک PNG از viewport، یک المان یا کل صفحه. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+ذخیره‌ی یک PNG از viewport، یک عنصر یا کل صفحه. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
-مسیر فایل و اندازهٔ تصویر را چاپ می‌کند. وقتی سؤال دربارهٔ چیدمان یا ظاهر است اسکرین‌شات بگیرید؛ متن و وضعیت را با `snapshot` و `get` بخوانید.
+مسیر فایل و اندازه‌ی تصویر را چاپ می‌کند. وقتی سؤال درباره‌ی چیدمان یا ظاهر است اسکرین‌شات بگیرید؛ متن و وضعیت را با `snapshot` و `get` بخوانید.
 
 ```sh
 npx wdio session screenshot [target]
@@ -477,7 +481,7 @@ npx wdio session screenshot [target]
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | خیر | ref یا selector المانی که ثبت می‌شود |
+| `target` | خیر | ref یا سلکتور عنصری که باید ثبت شود |
 
 **فلگ‌ها**
 
@@ -492,7 +496,7 @@ npx wdio session screenshot [target]
 # ثبت viewport
 npx wdio session screenshot
 
-# ثبت یک المان
+# ثبت یک عنصر
 npx wdio session screenshot e5 --path card.png
 
 # ثبت کل صفحه
@@ -503,9 +507,9 @@ npx wdio session screenshot --full
 
 ## `pdf`
 
-ذخیرهٔ صفحهٔ فعلی به‌صورت PDF. برای وب کاربرد دارد.
+ذخیره‌ی صفحه‌ی فعلی به‌صورت PDF. قابل اعمال بر: وب.
 
-`browser.savePDF` را فراخوانی می‌کند. یک سشن BiDi با `browsingContext.print`، به‌صورت headed یا headless، در Chrome، Edge و Firefox چاپ می‌کند. یک سشن Classic از `printPage` استفاده می‌کند که Chrome قدیمی فقط در حالت headless از آن پشتیبانی می‌کند.
+`browser.savePDF` را فراخوانی می‌کند. یک نشست BiDi با `browsingContext.print`، به‌صورت headed یا headless، در Chrome، Edge و Firefox چاپ می‌کند. یک نشست Classic از `printPage` استفاده می‌کند که نسخه‌های قدیمی‌تر Chrome فقط در حالت headless از آن پشتیبانی می‌کنند.
 
 ```sh
 npx wdio session pdf [file]
@@ -515,18 +519,18 @@ npx wdio session pdf [file]
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `file` | خیر | فایل خروجی (باید با ‎.pdf تمام شود) |
+| `file` | خیر | فایل خروجی (باید با .pdf تمام شود) |
 
 **فلگ‌ها**
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--path <value>` | فایل خروجی (باید با ‎.pdf تمام شود) |
+| `--path <value>` | فایل خروجی (باید با .pdf تمام شود) |
 
 **مثال‌ها**
 
 ```sh
-# نوشتن report.pdf در پوشهٔ فعلی
+# نوشتن report.pdf در پوشه‌ی فعلی
 npx wdio session pdf report.pdf
 ```
 
@@ -534,9 +538,9 @@ npx wdio session pdf report.pdf
 
 ## `source`
 
-ذخیرهٔ HTML صفحه یا XML اپ. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+ذخیره‌ی HTML صفحه یا XML اپ. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
-فایل را می‌نویسد و مسیر و اندازهٔ آن را چاپ می‌کند. وقتی snapshot چیزی را که نیاز دارید، مانند attributeها برای یک selector، پنهان می‌کند از آن استفاده کنید.
+فایل را می‌نویسد و مسیر و اندازه‌ی آن را چاپ می‌کند. وقتی اسنپ‌شات چیزی را که نیاز دارید پنهان می‌کند، مانند attributeهایی برای یک سلکتور، از آن استفاده کنید.
 
 ```sh
 npx wdio session source
@@ -551,7 +555,7 @@ npx wdio session source
 **مثال‌ها**
 
 ```sh
-# ذخیرهٔ HTML در پوشهٔ فعلی
+# ذخیره‌ی HTML در پوشه‌ی فعلی
 npx wdio session source --path page.html
 ```
 
@@ -559,9 +563,9 @@ npx wdio session source --path page.html
 
 ## `get`
 
-خواندن text، html، value، یک attribute، عنوان، URL، تعداد یا یک box. برای وب کاربرد دارد.
+خواندن text، html، value، یک attribute، عنوان، URL، تعداد یا یک کادر. قابل اعمال بر: وب.
 
-مقدار را چاپ می‌کند و سپس کد WebdriverIO که اجرا کرده است (`→ …`). برای چاپ فقط مقدار، مثلاً برای ذخیرهٔ آن در یک متغیر shell، ‏-q را بدهید. پیش از نوشتن assertion برای یک مقدار، آن را بخوانید.
+مقدار را چاپ می‌کند، سپس کد WebdriverIO که اجرا کرده (`→ …`). برای چاپ فقط مقدار، -q را بدهید، مثلاً برای ذخیره‌ی آن در یک متغیر shell. پیش از نوشتن assertion برای یک مقدار، آن را بخوانید.
 
 ```sh
 npx wdio session get <sub> [target] [name]
@@ -572,7 +576,7 @@ npx wdio session get <sub> [target] [name]
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
 | `sub` | بله | text \| html \| value \| attr \| title \| url \| count \| box |
-| `target` | خیر | ref یا selector (برای title و url استفاده نمی‌شود) |
+| `target` | خیر | ref یا سلکتور (برای title و url استفاده نمی‌شود) |
 | `name` | خیر | نام attribute (فقط attr) |
 
 **مثال‌ها**
@@ -590,7 +594,7 @@ url=$(npx wdio session get url -q)
 # href یک لینک
 npx wdio session get attr e3 href
 
-# چند المان مطابقت دارند
+# تعداد عناصر مطابق
 npx wdio session get count "aria/Remove"
 ```
 
@@ -598,9 +602,9 @@ npx wdio session get count "aria/Remove"
 
 ## `is`
 
-بررسی اینکه آیا یک المان visible، enabled یا checked است. برای وب کاربرد دارد.
+بررسی اینکه یک عنصر visible، enabled یا checked است. قابل اعمال بر: وب.
 
-true یا false را چاپ می‌کند و سپس کد WebdriverIO که اجرا کرده است؛ برای چاپ فقط مقدار ‏-q را بدهید. کد خروج در هر حالت 0 است.
+true یا false را چاپ می‌کند، سپس کد WebdriverIO که اجرا کرده؛ برای چاپ فقط مقدار، -q را بدهید. کد خروج در هر صورت 0 است.
 
 ```sh
 npx wdio session is <sub> <target>
@@ -611,7 +615,7 @@ npx wdio session is <sub> <target>
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
 | `sub` | بله | visible \| enabled \| checked |
-| `target` | بله | ref یا selector |
+| `target` | بله | ref یا سلکتور |
 
 **مثال‌ها**
 
@@ -619,7 +623,7 @@ npx wdio session is <sub> <target>
 # چاپ true یا false
 npx wdio session is visible e1
 
-# بررسی یک دکمه بر اساس برچسب آن
+# بررسی یک دکمه با برچسب آن
 npx wdio session is enabled "aria/Place order"
 ```
 
@@ -627,9 +631,9 @@ npx wdio session is enabled "aria/Place order"
 
 ## `logs`
 
-چاپ لاگ‌های console، خطاهای صفحه، شبکه و دستگاه از آخرین فراخوانی. برای وب و موبایل نیتیو کاربرد دارد.
+چاپ لاگ‌های console، خطاهای صفحه، شبکه و دستگاه از آخرین فراخوانی. قابل اعمال بر: وب، موبایل بومی.
 
-هر فراخوانی یک نشانگر خواندن را جلو می‌برد، بنابراین فراخوانی بعدی فقط ورودی‌های جدید را نشان می‌دهد. پس از یک اکشن آن را اجرا کنید تا خطاهایی که آن اکشن ایجاد کرده را ببینید.
+هر فراخوانی یک نشانگر خواندن را جلو می‌برد، بنابراین فراخوانی بعدی فقط ورودی‌های جدید را نشان می‌دهد. پس از یک اکشن آن را اجرا کنید تا خطاهایی را که آن اکشن ایجاد کرده ببینید.
 
 ```sh
 npx wdio session logs
@@ -648,10 +652,10 @@ npx wdio session logs
 **مثال‌ها**
 
 ```sh
-# خطاهای ناشی از یک کلیک
+# خطاهایی که یک کلیک ایجاد کرده
 npx wdio session click e4 && npx wdio session logs --errors
 
-# ورودی‌های اخیر، با نگه داشتن آن‌ها برای فراخوانی بعدی
+# ورودی‌های اخیر، با حفظ آن‌ها برای فراخوانی بعدی
 npx wdio session logs --since 30s --peek
 ```
 
@@ -659,9 +663,9 @@ npx wdio session logs --since 30s --peek
 
 ## `navigate`
 
-باز کردن یک URL. برای وب کاربرد دارد.
+باز کردن یک URL. قابل اعمال بر: وب.
 
-`example.com`، URLهای کامل و مسیرهای نسبی به baseUrl را می‌پذیرد. ابتدا از هر frameی خارج می‌شود. URL و عنوان جدید را چاپ می‌کند.
+`example.com`، URLهای کامل و مسیرهای نسبی به baseUrl را می‌پذیرد. ابتدا از هر frame خارج می‌شود. URL و عنوان جدید را چاپ می‌کند.
 
 ```sh
 npx wdio session navigate <url>
@@ -687,7 +691,7 @@ npx wdio session navigate example.com
 
 ## `back`
 
-بازگشت به عقب. برای وب کاربرد دارد.
+بازگشت به عقب. قابل اعمال بر: وب.
 
 ```sh
 npx wdio session back
@@ -704,7 +708,7 @@ npx wdio session back
 
 ## `forward`
 
-رفتن به جلو. برای وب کاربرد دارد.
+رفتن به جلو. قابل اعمال بر: وب.
 
 ```sh
 npx wdio session forward
@@ -721,7 +725,7 @@ npx wdio session forward
 
 ## `reload`
 
-بارگذاری مجدد صفحه. برای وب کاربرد دارد.
+بارگذاری مجدد صفحه. قابل اعمال بر: وب.
 
 ```sh
 npx wdio session reload
@@ -730,7 +734,7 @@ npx wdio session reload
 **مثال‌ها**
 
 ```sh
-# بارگذاری مجدد و صبر تا آرام شدن شبکه
+# بارگذاری مجدد و انتظار تا آرام شدن شبکه
 npx wdio session reload && npx wdio session wait --load networkidle
 ```
 
@@ -738,11 +742,11 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 ## `wait`
 
-صبر برای یک المان، متن، URL، وضعیت بارگذاری، یک شرط یا چند میلی‌ثانیه. برای وب کاربرد دارد.
+انتظار برای یک عنصر، متن، URL، وضعیت بارگذاری، یک شرط یا چند میلی‌ثانیه. قابل اعمال بر: وب.
 
-دقیقاً یکی از این‌ها را بدهید: یک ref یا selector، ‏--text، ‏--url، ‏--load، ‏--fn یا میلی‌ثانیه. پس از --limit با کد خروج 1 شکست می‌خورد.
+دقیقاً یکی از این‌ها را بدهید: یک ref یا سلکتور، --text، --url، --load، --fn، یا میلی‌ثانیه. پس از --limit با کد خروج 1 شکست می‌خورد.
 
-یک شرط را به توقف ترجیح دهید، هم اینجا و هم به‌جای `sleep` در یک زنجیره. توقف بیش از 30 ثانیه پذیرفته نمی‌شود.
+یک شرط را به توقف ترجیح دهید، هم اینجا و هم به‌جای `sleep` در یک زنجیره. توقف بیش از 30 ثانیه رد می‌شود.
 
 ```sh
 npx wdio session wait [target]
@@ -752,35 +756,35 @@ npx wdio session wait [target]
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | خیر | ref، selector یا میلی‌ثانیه |
+| `target` | خیر | ref، سلکتور یا میلی‌ثانیه |
 
 **فلگ‌ها**
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--text <value>` | صبر تا زمانی که صفحه شامل این متن باشد |
-| `--url <value>` | صبر تا زمانی که URL مطابقت کند (زیررشته، یا globهای * و **) |
+| `--text <value>` | انتظار تا زمانی که صفحه شامل این متن شود |
+| `--url <value>` | انتظار تا زمانی که URL مطابقت داشته باشد (زیررشته، یا globهای * و **) |
 | `--load <value>` | domcontentloaded، load یا networkidle |
-| `--fn <value>` | صبر تا زمانی که این عبارت JavaScript درست باشد |
-| `--state <value>` | همراه با target: ‏visible (پیش‌فرض)، hidden، enabled یا disabled |
+| `--fn <value>` | انتظار تا زمانی که این عبارت JavaScript درست شود |
+| `--state <value>` | همراه با یک هدف: visible (پیش‌فرض)، hidden، enabled یا disabled |
 | `--limit <n>` | میلی‌ثانیه‌های انتظار (پیش‌فرض 10000) |
 
 **مثال‌ها**
 
 ```sh
-# صبر تا زمانی که یک ref قابل مشاهده شود
+# انتظار تا قابل مشاهده شدن یک ref
 npx wdio session wait e1
 
-# صبر تا ناپدید شدن یک spinner
+# انتظار تا ناپدید شدن یک spinner
 npx wdio session wait "aria/Loading" --state hidden
 
-# انجام اکشن، صبر برای نتیجه، نگاه دوباره
+# انجام اکشن، انتظار برای نتیجه، نگاه دوباره
 npx wdio session click e3 && npx wdio session wait --text "Cart (1)" && npx wdio session snapshot -i
 
-# صبر برای یک URL
+# انتظار برای یک URL
 npx wdio session wait --url "**/dashboard"
 
-# صبر تا زمانی که هیچ درخواستی در جریان نباشد
+# انتظار تا زمانی که هیچ درخواستی در جریان نباشد
 npx wdio session wait --load networkidle
 
 # توقف 500 میلی‌ثانیه
@@ -791,9 +795,9 @@ npx wdio session wait 500
 
 ## `click`
 
-کلیک روی یک المان. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+کلیک روی یک عنصر. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
-آنچه کلیک شده را چاپ می‌کند و، اگر کلیک منجر به ناوبری شده باشد، URL جدید را. پیش از استفاده از refها در صفحهٔ بعد یک snapshot جدید بگیرید. المان مخفی یا پوشیده بلافاصله شکست می‌خورد و آنچه مانع است را اعلام می‌کند. `x,y` روی نقطه‌ای از viewport کلیک می‌کند (پیکسل از بالا سمت چپ، مانند یک اسکرین‌شات) برای چیزهایی که ref ندارند، مانند canvas یا نقشه.
+چیزی را که روی آن کلیک شده و، اگر کلیک باعث ناوبری شده باشد، URL جدید را چاپ می‌کند. پیش از استفاده از refها در صفحه‌ی بعد، یک اسنپ‌شات جدید بگیرید. عنصر پنهان یا پوشیده فوراً شکست می‌خورد و آنچه مانع شده را اعلام می‌کند. `x,y` روی نقطه‌ای از viewport (پیکسل از گوشه‌ی بالا چپ، مانند یک اسکرین‌شات) کلیک می‌کند، برای چیزهایی که ref ندارند، مانند یک canvas یا نقشه.
 
 ```sh
 npx wdio session click <target>
@@ -803,7 +807,7 @@ npx wdio session click <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12)، selector در WebdriverIO یا مختصات viewport به شکل x,y |
+| `target` | بله | ref (e12)، سلکتور WebdriverIO، یا مختصات x,y در viewport |
 
 **فلگ‌ها**
 
@@ -816,13 +820,13 @@ npx wdio session click <target>
 **مثال‌ها**
 
 ```sh
-# کلیک روی یک ref از آخرین snapshot
+# کلیک روی یک ref از آخرین اسنپ‌شات
 npx wdio session click e3
 
 # کلیک بر اساس نام دسترس‌پذیر
 npx wdio session click "aria/Add to cart"
 
-# کلیک، صبر، نگاه دوباره
+# کلیک، انتظار، نگاه دوباره
 npx wdio session click e3 && npx wdio session wait --load networkidle && npx wdio session snapshot -i
 
 # باز کردن یک لینک در تب جدید
@@ -836,7 +840,7 @@ npx wdio session click 320,480
 
 ## `tap`
 
-لمس یک المان (موبایل). برای موبایل نیتیو کاربرد دارد.
+لمس یک عنصر (موبایل). قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session tap <target>
@@ -846,12 +850,12 @@ npx wdio session tap <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
 
 **مثال‌ها**
 
 ```sh
-# لمس یک ref از آخرین snapshot
+# لمس یک ref از آخرین اسنپ‌شات
 npx wdio session tap e2
 ```
 
@@ -859,7 +863,7 @@ npx wdio session tap e2
 
 ## `fill`
 
-جایگزینی مقدار یک input. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+جایگزینی مقدار یک input. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
 ابتدا فیلد را پاک می‌کند. برای تایپ در هر چیزی که focus دارد از `type` استفاده کنید؛ برای ارسال کلیدهایی مانند Enter از `press` استفاده کنید.
 
@@ -871,8 +875,8 @@ npx wdio session fill <target> <text..>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
-| `text` | بله | متن (کلمات پس از target با فاصله به هم متصل می‌شوند) |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
+| `text` | بله | متن (کلمات پس از هدف با فاصله به هم متصل می‌شوند) |
 
 **مثال‌ها**
 
@@ -888,7 +892,7 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 ## `type`
 
-تایپ در یک المان یا المانی که focus دارد. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+تایپ در یک عنصر یا عنصری که focus دارد. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
 متن را به‌صورت فشردن کلیدها و بدون پاک کردن چیزی ارسال می‌کند: `type e2 Ada` در e2 تایپ می‌کند، `type Ada` در هر چیزی که focus دارد. برای جایگزینی یک مقدار از `fill` استفاده کنید.
 
@@ -900,7 +904,7 @@ npx wdio session type <text..>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `text` | بله | متن (کلمات با فاصله به هم متصل می‌شوند). برای تایپ در یک المان خاص به‌جای المان دارای focus، با یک ref شروع کنید، مثلاً `type e2 Ada` |
+| `text` | بله | متن (کلمات با فاصله به هم متصل می‌شوند). با یک ref شروع کنید، مثلاً `type e2 Ada`، تا به‌جای عنصر دارای focus در آن عنصر تایپ شود |
 
 **مثال‌ها**
 
@@ -916,9 +920,9 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 ## `press`
 
-فشردن کلیدها، مثلاً Enter، ‏Control+a. برای وب و دسکتاپ نیتیو کاربرد دارد.
+فشردن کلیدها، مثلاً Enter، Control+a. قابل اعمال بر: وب، دسکتاپ بومی.
 
-کلیدها را با + ترکیب کنید. نام‌ها به بزرگی و کوچکی حروف حساس نیستند؛ ctrl، cmd، esc، up، down، left و right به‌عنوان شکل‌های کوتاه پذیرفته می‌شوند.
+کلیدها را با + ترکیب کنید. نام‌ها به حروف بزرگ و کوچک حساس نیستند؛ ctrl، cmd، esc، up، down، left و right به‌عنوان شکل‌های کوتاه پذیرفته می‌شوند.
 
 ```sh
 npx wdio session press <keys>
@@ -934,7 +938,7 @@ npx wdio session press <keys>
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--times <n>` | این تعداد بار فشرده شود (تا 100)، مثلاً برای حرکت دادن یک slider |
+| `--times <n>` | این تعداد بار فشرده شود (تا 100)، مثلاً برای جابه‌جا کردن یک اسلایدر |
 
 **مثال‌ها**
 
@@ -942,7 +946,7 @@ npx wdio session press <keys>
 # ارسال یک فرم
 npx wdio session press Enter
 
-# حرکت دادن slider دارای focus به اندازهٔ پنج گام
+# جابه‌جا کردن اسلایدر دارای focus به اندازه‌ی پنج گام
 npx wdio session press ArrowRight --times 5
 
 # انتخاب همه
@@ -956,7 +960,7 @@ npx wdio session press Shift+Tab
 
 ## `select`
 
-انتخاب یک گزینه از `<select>`. برای وب کاربرد دارد.
+انتخاب یک گزینه از یک `<select>`. قابل اعمال بر: وب.
 
 ```sh
 npx wdio session select <target> <value>
@@ -966,14 +970,14 @@ npx wdio session select <target> <value>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
 | `value` | بله | متن، مقدار یا اندیس گزینه |
 
 **فلگ‌ها**
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--by <text\|value\|index>` | نحوهٔ تطابق گزینه (پیش‌فرض text) |
+| `--by <text\|value\|index>` | نحوه‌ی تطبیق گزینه (پیش‌فرض text) |
 
 **مثال‌ها**
 
@@ -981,7 +985,7 @@ npx wdio session select <target> <value>
 # انتخاب بر اساس متن قابل مشاهده
 npx wdio session select e6 Germany
 
-# انتخاب بر اساس value
+# انتخاب بر اساس مقدار
 npx wdio session select e6 de --by value
 ```
 
@@ -989,9 +993,9 @@ npx wdio session select e6 de --by value
 
 ## `upload`
 
-تنظیم یک input فایل. برای وب کاربرد دارد.
+تنظیم یک input فایل. قابل اعمال بر: وب.
 
-مسیر نسبت به پوشهٔ کاری شماست. خود `<input type="file">` را هدف قرار دهید، نه دکمه‌ای که انتخابگر فایل را باز می‌کند.
+مسیر نسبت به پوشه‌ی کاری شماست. خودِ `<input type="file">` را هدف قرار دهید، نه دکمه‌ای که انتخابگر فایل را باز می‌کند.
 
 ```sh
 npx wdio session upload <target> <file>
@@ -1001,8 +1005,8 @@ npx wdio session upload <target> <file>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
-| `file` | بله | فایلی که آپلود می‌شود |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
+| `file` | بله | فایلی که باید آپلود شود |
 
 **مثال‌ها**
 
@@ -1015,7 +1019,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 ## `hover`
 
-بردن نشانگر روی یک المان. برای وب و دسکتاپ نیتیو کاربرد دارد.
+بردن نشانگر روی یک عنصر. قابل اعمال بر: وب، دسکتاپ بومی.
 
 ```sh
 npx wdio session hover <target>
@@ -1025,7 +1029,7 @@ npx wdio session hover <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
 
 **مثال‌ها**
 
@@ -1038,7 +1042,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 ## `focus`
 
-focus کردن یک المان. برای وب کاربرد دارد.
+دادن focus به یک عنصر. قابل اعمال بر: وب.
 
 ```sh
 npx wdio session focus <target>
@@ -1048,12 +1052,12 @@ npx wdio session focus <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
 
 **مثال‌ها**
 
 ```sh
-# focus کردن یک فیلد پیش از `type`
+# دادن focus به یک فیلد پیش از `type`
 npx wdio session focus e5
 ```
 
@@ -1061,9 +1065,9 @@ npx wdio session focus e5
 
 ## `check`
 
-علامت زدن یک checkbox یا radio. برای وب کاربرد دارد.
+علامت زدن یک checkbox یا radio. قابل اعمال بر: وب.
 
-اگر از قبل علامت خورده باشد کاری انجام نمی‌دهد، و اگر در نهایت علامت‌خورده نباشد شکست می‌خورد.
+وقتی از قبل علامت خورده باشد کاری انجام نمی‌دهد، و وقتی در نهایت علامت نخورد شکست می‌خورد.
 
 ```sh
 npx wdio session check <target>
@@ -1073,7 +1077,7 @@ npx wdio session check <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
 
 **مثال‌ها**
 
@@ -1086,9 +1090,9 @@ npx wdio session check e7
 
 ## `uncheck`
 
-برداشتن علامت یک checkbox. برای وب کاربرد دارد.
+برداشتن علامت یک checkbox. قابل اعمال بر: وب.
 
-اگر از قبل بدون علامت باشد کاری انجام نمی‌دهد. علامت یک radio button انتخاب‌شده را نمی‌توان برداشت.
+وقتی از قبل بدون علامت باشد کاری انجام نمی‌دهد. علامت یک دکمه‌ی radio انتخاب‌شده را نمی‌توان برداشت.
 
 ```sh
 npx wdio session uncheck <target>
@@ -1098,7 +1102,7 @@ npx wdio session uncheck <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
 
 **مثال‌ها**
 
@@ -1111,7 +1115,7 @@ npx wdio session uncheck e7
 
 ## `drag`
 
-کشیدن یک المان روی المانی دیگر. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+کشیدن یک عنصر روی عنصری دیگر. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
 ```sh
 npx wdio session drag <from> <to>
@@ -1121,13 +1125,13 @@ npx wdio session drag <from> <to>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `from` | بله | ref یا selector برای کشیدن |
-| `to` | بله | ref یا selector برای رها کردن روی آن |
+| `from` | بله | ref یا سلکتوری که باید کشیده شود |
+| `to` | بله | ref یا سلکتوری که باید روی آن رها شود |
 
 **مثال‌ها**
 
 ```sh
-# انتقال یک کارت به ستونی دیگر
+# جابه‌جا کردن یک کارت به ستونی دیگر
 npx wdio session drag e3 e9
 ```
 
@@ -1135,9 +1139,9 @@ npx wdio session drag e3 e9
 
 ## `scroll`
 
-اسکرول کردن یک المان به داخل دید یا اسکرول صفحه. برای وب کاربرد دارد.
+اسکرول کردن یک عنصر به داخل دید یا اسکرول صفحه. قابل اعمال بر: وب.
 
-بدون target، ‏600px به پایین اسکرول می‌کند. محتوای lazy-load در snapshot بعدی ظاهر می‌شود.
+بدون هدف، 600px به پایین اسکرول می‌کند. محتوای lazy-load در اسنپ‌شات بعدی ظاهر می‌شود.
 
 ```sh
 npx wdio session scroll [target]
@@ -1147,24 +1151,24 @@ npx wdio session scroll [target]
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | خیر | ref، selector، ‏up، down، top یا bottom |
+| `target` | خیر | ref، سلکتور، up، down، top یا bottom |
 
 **فلگ‌ها**
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--px <n>` | پیکسل‌ها برای up/down (پیش‌فرض 600) |
+| `--px <n>` | تعداد پیکسل برای up/down (پیش‌فرض 600) |
 
 **مثال‌ها**
 
 ```sh
-# آوردن یک المان به داخل دید
+# آوردن یک عنصر به داخل دید
 npx wdio session scroll e40
 
 # بارگذاری نتایج بیشتر و نگاه کردن به آن‌ها
 npx wdio session scroll bottom && npx wdio session snapshot -i
 
-# اسکرول به اندازهٔ دو صفحه
+# اسکرول به اندازه‌ی دو صفحه
 npx wdio session scroll down --px 1200
 ```
 
@@ -1172,7 +1176,7 @@ npx wdio session scroll down --px 1200
 
 ## `swipe`
 
-swipe روی صفحه (موبایل). برای موبایل نیتیو کاربرد دارد.
+کشیدن انگشت روی صفحه (موبایل). قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session swipe <direction>
@@ -1193,7 +1197,7 @@ npx wdio session swipe <direction>
 **مثال‌ها**
 
 ```sh
-# اسکرول یک فهرست و نگاه کردن به آن
+# اسکرول یک لیست و نگاه کردن به آن
 npx wdio session swipe up && npx wdio session snapshot
 ```
 
@@ -1201,7 +1205,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 ## `long-press`
 
-فشردن طولانی یک المان (موبایل). برای موبایل نیتیو کاربرد دارد.
+فشردن طولانی یک عنصر (موبایل). قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session long-press <target>
@@ -1211,7 +1215,7 @@ npx wdio session long-press <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref ‏(e12) یا selector در WebdriverIO |
+| `target` | بله | ref (e12) یا سلکتور WebdriverIO |
 
 **فلگ‌ها**
 
@@ -1230,9 +1234,9 @@ npx wdio session long-press e4 --duration 1500
 
 ## `tabs`
 
-فهرست کردن، باز کردن، جابه‌جایی یا بستن تب‌ها. برای وب کاربرد دارد.
+فهرست کردن، باز کردن، جابه‌جا شدن بین یا بستن تب‌ها. قابل اعمال بر: وب.
 
-بدون زیردستور، تب‌ها را همراه با اندیسشان فهرست می‌کند؛ تب فعلی علامت‌گذاری می‌شود. `new` یک تب باز کرده و به آن می‌رود. `switch` و `close` یک اندیس یا handle می‌گیرند.
+بدون زیردستور، تب‌ها را همراه با اندیس آن‌ها فهرست می‌کند؛ تب فعلی علامت‌گذاری می‌شود. `new` یک تب باز کرده و به آن می‌رود. `switch` و `close` یک اندیس یا handle می‌گیرند.
 
 ```sh
 npx wdio session tabs [sub] [arg]
@@ -1265,7 +1269,7 @@ npx wdio session tabs close 1
 
 ## `windows`
 
-فهرست کردن یا جابه‌جایی بین پنجره‌ها. برای وب و دسکتاپ نیتیو کاربرد دارد.
+فهرست کردن یا جابه‌جا شدن بین پنجره‌ها. قابل اعمال بر: وب، دسکتاپ بومی.
 
 ```sh
 npx wdio session windows [sub] [arg]
@@ -1284,7 +1288,7 @@ npx wdio session windows [sub] [arg]
 # فهرست پنجره‌ها
 npx wdio session windows
 
-# رفتن به پنجرهٔ دوم
+# رفتن به پنجره‌ی دوم
 npx wdio session windows switch 1
 ```
 
@@ -1292,9 +1296,9 @@ npx wdio session windows switch 1
 
 ## `frame`
 
-رفتن به داخل یک iframe، به والد یا به بالاترین سطح. برای وب کاربرد دارد.
+ورود به یک iframe، رفتن به والد یا به بالاترین سطح. قابل اعمال بر: وب.
 
-snapshot صفحه از قبل محتوای iframeهایش را با refهایی که اکشن‌ها مستقیماً استفاده می‌کنند نشان می‌دهد، بنابراین `frame` فقط زمانی لازم است که بخواهید مدتی داخل یک frame کار کنید یا frameی را ببینید که snapshot آن را کوتاه کرده است. snapshotها و اکشن‌ها تا زمانی که برنگردید روی frame فعلی اعمال می‌شوند. `navigate` به سند سطح بالا برمی‌گردد.
+اسنپ‌شات صفحه از قبل محتوای iframeهای آن را همراه با refهایی که اکشن‌ها مستقیماً استفاده می‌کنند نشان می‌دهد، بنابراین `frame` فقط برای کار کردن درون یک frame برای مدتی یا دیدن frameی که اسنپ‌شات آن را کوتاه کرده لازم است. اسنپ‌شات‌ها و اکشن‌ها تا زمانی که برنگردید روی frame فعلی اعمال می‌شوند. `navigate` به سند سطح بالا بازمی‌گردد.
 
 ```sh
 npx wdio session frame <target>
@@ -1304,12 +1308,12 @@ npx wdio session frame <target>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | بله | ref، selector، ‏parent یا top |
+| `target` | بله | ref، سلکتور، parent یا top |
 
 **مثال‌ها**
 
 ```sh
-# ورود به یک iframe و نگاه کردن به داخل آن
+# ورود به یک iframe و نگاه به داخل آن
 npx wdio session frame e12 && npx wdio session snapshot -i
 
 # بازگشت به صفحه
@@ -1320,7 +1324,7 @@ npx wdio session frame top
 
 ## `contexts`
 
-فهرست کردن یا جابه‌جایی بین contextهای native/webview. برای موبایل نیتیو کاربرد دارد.
+فهرست کردن یا جابه‌جا شدن بین contextهای native/webview. قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session contexts [sub] [name]
@@ -1347,7 +1351,7 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 ## `dialog`
 
-پذیرفتن، رد کردن یا گزارش یک دیالوگ باز. برای وب و موبایل نیتیو کاربرد دارد.
+پذیرفتن، رد کردن یا گزارش یک دیالوگ باز. قابل اعمال بر: وب، موبایل بومی.
 
 یک alert، confirm یا prompt باز، سایر اکشن‌ها را مسدود می‌کند و آن‌ها با راهنمایی برای اجرای این دستور شکست می‌خورند.
 
@@ -1384,7 +1388,7 @@ npx wdio session dialog accept --text "Ada"
 
 ## `app`
 
-اجرا، خاتمه، نصب یا پرس‌وجوی یک اپ. برای موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+اجرا، خاتمه، نصب یا پرس‌وجوی یک اپ. قابل اعمال بر: موبایل بومی، دسکتاپ بومی.
 
 ```sh
 npx wdio session app <sub> <id>
@@ -1395,7 +1399,7 @@ npx wdio session app <sub> <id>
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
 | `sub` | بله | launch \| terminate \| install \| state |
-| `id` | بله | شناسهٔ اپ، bundle id یا فایل |
+| `id` | بله | شناسه‌ی اپ، bundle id یا فایل |
 
 **مثال‌ها**
 
@@ -1411,7 +1415,7 @@ npx wdio session app state com.example.shop
 
 ## `deeplink`
 
-باز کردن یک deep link. برای موبایل نیتیو کاربرد دارد.
+باز کردن یک deep link. قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session deeplink <url>
@@ -1432,7 +1436,7 @@ npx wdio session deeplink <url>
 **مثال‌ها**
 
 ```sh
-# باز کردن صفحهٔ یک محصول
+# باز کردن صفحه‌ی یک محصول
 npx wdio session deeplink shop://product/42 --package com.example.shop
 ```
 
@@ -1440,7 +1444,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 ## `rotate`
 
-چرخاندن دستگاه. برای موبایل نیتیو کاربرد دارد.
+چرخاندن دستگاه. قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session rotate <orientation>
@@ -1461,7 +1465,7 @@ npx wdio session rotate landscape
 
 ## `keyboard`
 
-پنهان کردن صفحه‌کلید روی صفحه. برای موبایل نیتیو کاربرد دارد.
+پنهان کردن صفحه‌کلید روی صفحه. قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session keyboard <sub>
@@ -1476,13 +1480,13 @@ npx wdio session keyboard <sub>
 **مثال‌ها**
 
 ```sh
-# آشکار کردن المان‌های زیر صفحه‌کلید
+# آشکار کردن عناصر زیر صفحه‌کلید
 npx wdio session keyboard hide
 ```
 
 ## `background`
 
-فرستادن اپ به پس‌زمینه. برای موبایل نیتیو کاربرد دارد.
+فرستادن اپ به پس‌زمینه. قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session background <seconds>
@@ -1492,7 +1496,7 @@ npx wdio session background <seconds>
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `seconds` | بله | ثانیه (‎-1 آن را در پس‌زمینه نگه می‌دارد) |
+| `seconds` | بله | ثانیه (-1 آن را همان‌جا نگه می‌دارد) |
 
 **مثال‌ها**
 
@@ -1505,7 +1509,7 @@ npx wdio session background 3
 
 ## `lock`
 
-قفل کردن دستگاه. برای موبایل نیتیو کاربرد دارد.
+قفل کردن دستگاه. قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session lock
@@ -1522,7 +1526,7 @@ npx wdio session lock
 
 ## `unlock`
 
-باز کردن قفل دستگاه. برای موبایل نیتیو کاربرد دارد.
+باز کردن قفل دستگاه. قابل اعمال بر: موبایل بومی.
 
 ```sh
 npx wdio session unlock
@@ -1539,7 +1543,7 @@ npx wdio session unlock
 
 ## `geolocation`
 
-تنظیم موقعیت جغرافیایی. برای وب و موبایل نیتیو کاربرد دارد.
+تنظیم موقعیت جغرافیایی. قابل اعمال بر: وب، موبایل بومی.
 
 ```sh
 npx wdio session geolocation <lat> <lon>
@@ -1569,9 +1573,9 @@ npx wdio session geolocation 52.52 13.405
 
 ## `emulate`
 
-شبیه‌سازی یک دستگاه، viewport، شبکه، cpu، ساعت یا یک حوزهٔ شبیه‌سازی BiDi. برای وب کاربرد دارد.
+شبیه‌سازی یک دستگاه، viewport، شبکه، cpu، ساعت یا یک محدوده‌ی شبیه‌سازی BiDi. قابل اعمال بر: وب.
 
-یک شبیه‌سازی تا زمان `emulate reset` یا پایان سشن باقی می‌ماند؛ تنظیم دوبارهٔ همان نوع، جایگزین آن می‌شود. `emulate device` بدون مقدار، نام دستگاه‌ها را فهرست می‌کند. پیش‌تنظیم‌های شبکه و محدودسازی cpu به یک مرورگر Chromium نیاز دارند.
+یک شبیه‌سازی تا `emulate reset` یا پایان نشست باقی می‌ماند؛ تنظیم دوباره‌ی همان نوع، آن را جایگزین می‌کند. `emulate device` بدون مقدار، نام دستگاه‌ها را فهرست می‌کند. پیش‌تنظیم‌های شبکه و محدودسازی cpu به یک مرورگر Chromium نیاز دارند.
 
 ```sh
 npx wdio session emulate <sub> [value]
@@ -1589,7 +1593,7 @@ npx wdio session emulate <sub> [value]
 | فلگ | توضیحات |
 | --- | --- |
 | `--dpr <n>` | نسبت پیکسل دستگاه (viewport) |
-| `--tick <n>` | جلو بردن ساعت شبیه‌سازی‌شده به میلی‌ثانیه (clock) |
+| `--tick <n>` | جلو بردن ساعت شبیه‌سازی‌شده به میزان ms (clock) |
 
 **مثال‌ها**
 
@@ -1612,7 +1616,7 @@ npx wdio session emulate clock 2030-01-01T00:00:00Z
 # کاهش حرکت
 npx wdio session emulate media prefersReducedMotion=reduce
 
-# لغو همهٔ شبیه‌سازی‌ها
+# لغو همه‌ی شبیه‌سازی‌ها
 npx wdio session emulate reset
 ```
 
@@ -1620,7 +1624,7 @@ npx wdio session emulate reset
 
 ## `requests`
 
-فهرست درخواست‌های شبکهٔ ثبت‌شده (BiDi). برای وب کاربرد دارد.
+فهرست درخواست‌های شبکه‌ی ثبت‌شده (BiDi). قابل اعمال بر: وب.
 
 ```sh
 npx wdio session requests
@@ -1649,9 +1653,9 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 ## `mock`
 
-mock کردن پاسخ‌ها برای یک الگوی URL ‏(BiDi). برای وب کاربرد دارد.
+mock کردن پاسخ‌ها برای یک الگوی URL (BiDi). قابل اعمال بر: وب.
 
-شناسهٔ mock ‏(m1، m2، …) را چاپ می‌کند. mock کردن دوبارهٔ همان الگو، mock قبلی را جایگزین می‌کند.
+شناسه‌ی mock (m1، m2، …) را چاپ می‌کند. mock کردن دوباره‌ی همان الگو، mock قبلی را جایگزین می‌کند.
 
 ```sh
 npx wdio session mock <pattern>
@@ -1669,15 +1673,15 @@ npx wdio session mock <pattern>
 | --- | --- |
 | `--status <n>` | کد وضعیت |
 | `--body <value>` | بدنه به‌صورت JSON/متن یا مسیر یک فایل |
-| `--header <value>` | header به شکل k:v (قابل تکرار) |
-| `--abort` | لغو درخواست‌های منطبق |
+| `--header <value>` | هدر k:v (قابل تکرار) |
+| `--abort` | لغو درخواست‌های مطابق |
 | `--method <value>` | فقط این متد |
 | `--once` | فقط درخواست بعدی |
 
 **مثال‌ها**
 
 ```sh
-# برگرداندن JSON ثابت
+# برگرداندن یک JSON ثابت
 npx wdio session mock "**/api/user" --body '{"name":"Mocked"}'
 
 # ناموفق کردن درخواست بعدی
@@ -1691,7 +1695,7 @@ npx wdio session mock "**/*.png" --abort
 
 ## `unmock`
 
-حذف mockها. برای وب کاربرد دارد.
+حذف mockها. قابل اعمال بر: وب.
 
 ```sh
 npx wdio session unmock [pattern]
@@ -1701,13 +1705,13 @@ npx wdio session unmock [pattern]
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `pattern` | خیر | الگو یا شناسهٔ mock |
+| `pattern` | خیر | الگو یا شناسه‌ی mock |
 
 **فلگ‌ها**
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--all` | حذف همهٔ mockها |
+| `--all` | حذف همه‌ی mockها |
 
 **مثال‌ها**
 
@@ -1715,7 +1719,7 @@ npx wdio session unmock [pattern]
 # حذف یک mock
 npx wdio session unmock m1
 
-# حذف همهٔ mockها
+# حذف همه‌ی mockها
 npx wdio session unmock --all
 ```
 
@@ -1723,9 +1727,9 @@ npx wdio session unmock --all
 
 ## `cookies`
 
-دریافت، تنظیم یا پاک کردن کوکی‌ها. برای وب کاربرد دارد.
+دریافت، تنظیم یا پاک کردن کوکی‌ها. قابل اعمال بر: وب.
 
-بدون زیردستور، همهٔ کوکی‌ها را به شکل name=value چاپ می‌کند. `clear` بدون نام، همهٔ کوکی‌ها را حذف می‌کند.
+بدون زیردستور، هر کوکی را به‌صورت name=value چاپ می‌کند. `clear` بدون نام، همه‌ی کوکی‌ها را حذف می‌کند.
 
 ```sh
 npx wdio session cookies [sub] [name] [value]
@@ -1743,12 +1747,12 @@ npx wdio session cookies [sub] [name] [value]
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--domain <value>` | دامنهٔ کوکی (set) |
+| `--domain <value>` | دامنه‌ی کوکی (set) |
 | `--path <value>` | مسیر کوکی (set) |
-| `--http-only` | کوکی HttpOnly ‏(set) |
-| `--secure` | کوکی Secure ‏(set) |
-| `--same-site <value>` | lax، strict، none یا default ‏(set) |
-| `--expiry <n>` | انقضا به‌صورت Unix timestamp بر حسب ثانیه (set) |
+| `--http-only` | کوکی HttpOnly (set) |
+| `--secure` | کوکی Secure (set) |
+| `--same-site <value>` | lax، strict، none یا default (set) |
+| `--expiry <n>` | زمان انقضا به‌صورت Unix timestamp بر حسب ثانیه (set) |
 
 **مثال‌ها**
 
@@ -1762,7 +1766,7 @@ npx wdio session cookies get session
 # تنظیم یک کوکی و بارگذاری مجدد
 npx wdio session cookies set session abc && npx wdio session reload
 
-# حذف همهٔ کوکی‌ها
+# حذف همه‌ی کوکی‌ها
 npx wdio session cookies clear
 ```
 
@@ -1770,9 +1774,9 @@ npx wdio session cookies clear
 
 ## `storage`
 
-دریافت، تنظیم یا پاک کردن localStorage (یا sessionStorage). برای وب کاربرد دارد.
+دریافت، تنظیم یا پاک کردن localStorage (یا sessionStorage). قابل اعمال بر: وب.
 
-بدون زیردستور، همهٔ ورودی‌ها را چاپ می‌کند. `clear` بدون کلید، فضای ذخیره‌سازی را خالی می‌کند.
+بدون زیردستور، همه‌ی ورودی‌ها را چاپ می‌کند. `clear` بدون کلید، کل فضای ذخیره‌سازی را خالی می‌کند.
 
 ```sh
 npx wdio session storage [sub] [key] [value]
@@ -1809,9 +1813,9 @@ npx wdio session storage clear --session-storage
 
 ## `state`
 
-ذخیره یا بارگذاری کوکی‌ها و storage. برای وب کاربرد دارد.
+ذخیره یا بارگذاری کوکی‌ها و فضای ذخیره‌سازی. قابل اعمال بر: وب.
 
-`save` کوکی‌ها، localStorage و sessionStorage مربوط به origin فعلی را در یک فایل JSON می‌نویسد. `load` آن origin را باز کرده و آن‌ها را بازیابی می‌کند، مثلاً برای رد شدن از مرحلهٔ ورود.
+`save` کوکی‌ها، localStorage و sessionStorage مبدأ فعلی را در یک فایل JSON می‌نویسد. `load` آن مبدأ را باز کرده و آن‌ها را بازیابی می‌کند، مثلاً برای رد شدن از مرحله‌ی ورود.
 
 ```sh
 npx wdio session state <sub> <file>
@@ -1822,12 +1826,12 @@ npx wdio session state <sub> <file>
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
 | `sub` | بله | save \| load |
-| `file` | بله | فایل state |
+| `file` | بله | فایل وضعیت |
 
 **مثال‌ها**
 
 ```sh
-# ذخیرهٔ وضعیت واردشده
+# ذخیره‌ی وضعیت واردشده
 npx wdio session state save .wdio/logged-in.json
 
 # شروع در حالت واردشده
@@ -1838,9 +1842,9 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 ## `visual`
 
-snapshotهای بصری از طریق ‎@wdio/visual-service. برای وب، موبایل نیتیو و دسکتاپ نیتیو کاربرد دارد.
+اسنپ‌شات‌های بصری از طریق @wdio/visual-service. قابل اعمال بر: وب، موبایل بومی، دسکتاپ بومی.
 
-`save` یک baseline در .wdio/visual/baseline ذخیره می‌کند، `check` با آن مقایسه کرده و عدم تطابق را چاپ می‌کند، `accept` آخرین تصویر واقعی را به baseline تبدیل می‌کند، `list` برچسب‌ها را نشان می‌دهد. به ‎@wdio/visual-service در پروژه نیاز دارد.
+`save` یک baseline در .wdio/visual/baseline ذخیره می‌کند، `check` با آن مقایسه کرده و عدم تطابق را چاپ می‌کند، `accept` آخرین تصویر واقعی را به baseline تبدیل می‌کند، `list` برچسب‌ها را نشان می‌دهد. به @wdio/visual-service در پروژه نیاز دارد.
 
 ```sh
 npx wdio session visual <sub> [tag]
@@ -1857,16 +1861,16 @@ npx wdio session visual <sub> [tag]
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--element <value>` | فقط این المان |
+| `--element <value>` | فقط این عنصر |
 | `--full` | کل صفحه |
-| `--tabbable` | صفحهٔ tabbable |
+| `--tabbable` | صفحه‌ی tabbable |
 | `--threshold <n>` | عدم تطابق مجاز بر حسب درصد (پیش‌فرض 0) |
-| `--all` | accept: همهٔ برچسب‌ها |
+| `--all` | accept: همه‌ی برچسب‌ها |
 
 **مثال‌ها**
 
 ```sh
-# ذخیرهٔ یک baseline
+# ذخیره‌ی یک baseline
 npx wdio session visual save cart
 
 # مقایسه با آن
@@ -1880,9 +1884,9 @@ npx wdio session visual accept cart
 
 ## `trace`
 
-ثبت همهٔ مراحل همراه با اسکرین‌شات‌ها و snapshotها.
+ثبت هر مرحله همراه با اسکرین‌شات‌ها و اسنپ‌شات‌ها.
 
-`stop` پوشهٔ trace و رونوشتی از مراحل را چاپ می‌کند.
+`stop` پوشه‌ی trace و رونوشتی از مراحل را چاپ می‌کند.
 
 ```sh
 npx wdio session trace <sub>
@@ -1899,7 +1903,7 @@ npx wdio session trace <sub>
 | فلگ | توضیحات |
 | --- | --- |
 | `--screenshots` | اسکرین‌شات پس از هر مرحله (برای رد کردن از --no-screenshots استفاده کنید) |
-| `--snapshots` | snapshot پس از هر مرحله (برای رد کردن از --no-snapshots استفاده کنید) |
+| `--snapshots` | اسنپ‌شات پس از هر مرحله (برای رد کردن از --no-snapshots استفاده کنید) |
 
 **مثال‌ها**
 
@@ -1915,7 +1919,7 @@ npx wdio session trace stop
 
 ## `record`
 
-ضبط ویدیو. برای وب و موبایل نیتیو کاربرد دارد.
+ضبط ویدیو. قابل اعمال بر: وب، موبایل بومی.
 
 ```sh
 npx wdio session record <sub>
@@ -1931,7 +1935,7 @@ npx wdio session record <sub>
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--fps <n>` | فریم در ثانیه (پیش‌فرض 5) |
+| `--fps <n>` | فریم بر ثانیه (پیش‌فرض 5) |
 | `--path <value>` | فایل خروجی |
 
 **مثال‌ها**
@@ -1940,7 +1944,7 @@ npx wdio session record <sub>
 # شروع ضبط
 npx wdio session record start
 
-# توقف و ذخیرهٔ ویدیو
+# توقف و ذخیره‌ی ویدیو
 npx wdio session record stop --path checkout.mp4
 ```
 
@@ -1950,7 +1954,7 @@ npx wdio session record stop --path checkout.mp4
 
 چاپ مراحل ثبت‌شده.
 
-هر اکشنی که صفحه را تغییر می‌دهد، کد WebdriverIO که اجرا کرده را ثبت می‌کند. `export` این تاریخچه را به یک spec تبدیل می‌کند.
+هر اکشنی که صفحه را تغییر دهد، کد WebdriverIO که اجرا کرده را ثبت می‌کند. `export` این تاریخچه را به یک spec تبدیل می‌کند.
 
 ```sh
 npx wdio session history
@@ -1968,7 +1972,7 @@ npx wdio session history
 # نمایش مراحل تا اینجا
 npx wdio session history
 
-# شروع دوبارهٔ ثبت پیش از مراحلی که می‌خواهید نگه دارید
+# شروع دوباره‌ی ثبت پیش از مراحلی که می‌خواهید نگه دارید
 npx wdio session history --clear
 ```
 
@@ -1978,7 +1982,7 @@ npx wdio session history --clear
 
 تولید یک spec از تاریخچه.
 
-یک spec به شکل describe/it با مراحل ثبت‌شده می‌نویسد. refها به selectorهای پایدار و helperها به دستورات سفارشی تبدیل می‌شوند. بدون --out، فایل در پوشهٔ artifacts قرار می‌گیرد. آن را با `wdio run` اجرا کنید تا از موفقیت آن مطمئن شوید.
+یک spec از نوع describe/it با مراحل ثبت‌شده می‌نویسد. refها به سلکتورهای پایدار و helperها به دستورات سفارشی تبدیل می‌شوند. بدون --out، فایل در پوشه‌ی artifacts قرار می‌گیرد. آن را با `wdio run` اجرا کنید تا از موفق بودنش مطمئن شوید.
 
 ```sh
 npx wdio session export
@@ -2007,9 +2011,9 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 ## `resume`
 
-ادامهٔ تستی که با wdio run --debug=agent متوقف شده است.
+ادامه‌ی تستی که با wdio run --debug=agent متوقف شده است.
 
-`wdio run --debug=agent` یک تست ناموفق را متوقف کرده و آن را به‌عنوان سشن debug-`<worker>` در دسترس قرار می‌دهد. آن را با هر اکشنی بررسی کنید، سپس resume کنید. `close` روی آن سشن، به‌جای آن تست را ناموفق می‌کند.
+`wdio run --debug=agent` یک تست ناموفق را متوقف کرده و آن را به‌عنوان نشست debug-`<worker>` در دسترس قرار می‌دهد. با هر اکشنی آن را بررسی کنید، سپس resume کنید. اجرای `close` روی آن نشست، به‌جای آن تست را ناموفق می‌کند.
 
 ```sh
 npx wdio session resume
@@ -2018,7 +2022,7 @@ npx wdio session resume
 **مثال‌ها**
 
 ```sh
-# نگاه به تست متوقف‌شده، سپس اجازهٔ ادامه دادن به آن
+# نگاه کردن به تست متوقف‌شده، سپس اجازه‌ی ادامه به آن
 npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resume
 ```
 
@@ -2028,7 +2032,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 بررسی محیط شما.
 
-برای هر بررسی یک خط چاپ می‌کند و برای هر شکست یک راه‌حل ارائه می‌دهد. وقتی یک بررسی شکست بخورد با کد 1 خارج می‌شود.
+برای هر بررسی یک خط همراه با راه‌حلی برای هر شکست چاپ می‌کند. وقتی یک بررسی شکست بخورد با کد 1 خارج می‌شود.
 
 ```sh
 npx wdio session doctor [target]
@@ -2038,15 +2042,15 @@ npx wdio session doctor [target]
 
 | نام | الزامی | توضیحات |
 | --- | --- | --- |
-| `target` | خیر | فقط آنچه این target نیاز دارد را بررسی کند |
+| `target` | خیر | فقط بررسی آنچه این هدف نیاز دارد |
 
 **مثال‌ها**
 
 ```sh
-# بررسی همه چیز
+# بررسی همه‌چیز
 npx wdio session doctor
 
-# بررسی آنچه یک سشن اندروید نیاز دارد
+# بررسی آنچه یک نشست اندروید نیاز دارد
 npx wdio session doctor android
 ```
 
@@ -2064,7 +2068,7 @@ npx wdio session skill
 
 | فلگ | توضیحات |
 | --- | --- |
-| `--install <value>` | آن را در .agents/skills/wdio-session/SKILL.md (یا این پوشه) می‌نویسد |
+| `--install <value>` | نوشتن آن در .agents/skills/wdio-session/SKILL.md (یا این پوشه) |
 
 **مثال‌ها**
 

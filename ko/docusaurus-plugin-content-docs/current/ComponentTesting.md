@@ -1,48 +1,57 @@
 ---
 id: component-testing
 title: 컴포넌트 테스팅
+description: "Vite 기반의 WebdriverIO 브라우저 러너로 실제 브라우저에서 단위 테스트와 컴포넌트 테스트를 실행하는 방법을 설정, 테스트 하네스, 디버깅을 포함하여 설명합니다."
 ---
 
-WebdriverIO의 [브라우저 러너](/docs/runner#browser-runner)를 사용하면 실제 데스크톱이나 모바일 브라우저에서 테스트를 실행하면서 WebdriverIO와 WebDriver 프로토콜을 사용하여 페이지에 렌더링된 내용을 자동화하고 상호작용할 수 있습니다. 이 접근 방식은 [JSDOM](https://www.npmjs.com/package/jsdom)에서만 테스트를 허용하는 다른 테스트 프레임워크와 비교했을 때 [많은 장점](/docs/runner#browser-runner)이 있습니다.
+WebdriverIO의 [브라우저 러너(Browser Runner)](/docs/runner#browser-runner)를 사용하면 실제 데스크톱 또는 모바일 브라우저 안에서 테스트를 실행하면서, WebdriverIO와 WebDriver 프로토콜을 사용해 페이지에 렌더링된 내용을 자동화하고 상호작용할 수 있습니다. 이 방식은 [JSDOM](https://www.npmjs.com/package/jsdom)에 대해서만 테스트할 수 있는 다른 테스트 프레임워크에 비해 [많은 장점](/docs/runner#browser-runner)이 있습니다.
 
-## 어떻게 작동하나요?
+## 브라우저 지원
 
-브라우저 러너는 [Vite](https://vitejs.dev/)를 사용하여 테스트 페이지를 렌더링하고 브라우저에서, 테스트를 실행하기 위한 테스트 프레임워크를 초기화합니다. 현재는 Mocha만 지원하지만 Jasmine과 Cucumber는 [로드맵](https://github.com/orgs/webdriverio/projects/1)에 있습니다. 이를 통해 Vite를 사용하지 않는 프로젝트에서도 모든 종류의 컴포넌트를 테스트할 수 있습니다.
+브라우저 러너는 테스트 번들을 브라우저에서 실행합니다. 이 번들은 Chrome 90, Edge 90, Firefox 90, Safari 14.1 및 해당 브라우저들의 이후 버전에서 실행됩니다.
 
-Vite 서버는 WebdriverIO 테스트러너에 의해 시작되며, 일반 e2e 테스트에 사용했던 모든 리포터와 서비스를 사용할 수 있도록 구성됩니다. 또한 페이지의 모든 요소와 상호작용할 수 있는 [WebdriverIO API](/docs/api)의 하위 집합에 접근할 수 있는 [`browser`](/docs/api/browser) 인스턴스를 초기화합니다. e2e 테스트와 유사하게 글로벌 스코프에 연결된 `browser` 변수를 통해 또는 [`injectGlobals`](/docs/api/globals) 설정 방식에 따라 `@wdio/globals`에서 가져와서 해당 인스턴스에 접근할 수 있습니다.
+엔드 투 엔드 테스트는 Node.js에서 실행됩니다. 반면 [`browser.execute`](/docs/api/browser/execute)에 전달된 코드는 자동화된 브라우저에서 실행되며, 이 브라우저는 위의 버전보다 오래된 것일 수 있습니다. 해당 코드는 ES2021 수준으로 유지하세요.
+
+## 어떻게 동작하나요?
+
+브라우저 러너는 [Vite](https://vitejs.dev/)를 사용하여 테스트 페이지를 렌더링하고, 브라우저에서 테스트를 실행하기 위한 테스트 프레임워크를 초기화합니다. 현재는 Mocha만 지원하지만 Jasmine과 Cucumber는 [로드맵에 포함](https://github.com/orgs/webdriverio/projects/1)되어 있습니다. 이를 통해 Vite를 사용하지 않는 프로젝트에서도 모든 종류의 컴포넌트를 테스트할 수 있습니다.
+
+Vite 서버는 WebdriverIO 테스트러너에 의해 시작되며, 일반적인 e2e 테스트에서 사용하던 것처럼 모든 리포터와 서비스를 사용할 수 있도록 구성됩니다. 또한 페이지의 모든 요소와 상호작용할 수 있도록 [WebdriverIO API](/docs/api)의 일부에 접근할 수 있는 [`browser`](/docs/api/browser) 인스턴스를 초기화합니다. e2e 테스트와 마찬가지로, [`injectGlobals`](/docs/api/globals) 설정에 따라 전역 스코프에 연결된 `browser` 변수를 통해 또는 `@wdio/globals`에서 import하여 해당 인스턴스에 접근할 수 있습니다.
 
 WebdriverIO는 다음 프레임워크에 대한 기본 지원을 제공합니다:
 
-- [__Nuxt__](https://nuxt.com/): WebdriverIO의 테스트러너는 Nuxt 애플리케이션을 감지하고 자동으로 프로젝트 컴포저블을 설정하고 Nuxt 백엔드를 모킹하는 데 도움을 줍니다. 자세한 내용은 [Nuxt 문서](/docs/component-testing/vue#testing-vue-components-in-nuxt)를 참조하세요.
-- [__TailwindCSS__](https://tailwindcss.com/): WebdriverIO의 테스트러너는 TailwindCSS를 사용하고 있는지 감지하고 테스트 페이지에 환경을 적절히 로드합니다.
+- [__Nuxt__](https://nuxt.com/): WebdriverIO의 테스트러너는 Nuxt 애플리케이션을 감지하여 프로젝트의 컴포저블(composables)을 자동으로 설정하고 Nuxt 백엔드를 모킹하는 데 도움을 줍니다. 자세한 내용은 [Nuxt 문서](/docs/component-testing/vue#testing-vue-components-in-nuxt)를 참고하세요
+- [__TailwindCSS__](https://tailwindcss.com/): WebdriverIO의 테스트러너는 TailwindCSS 사용 여부를 감지하고 테스트 페이지에 환경을 올바르게 로드합니다
 
 ## 설정
 
-브라우저에서 단위 또는 컴포넌트 테스트를 위해 WebdriverIO를 설정하려면 다음과 같이 새 WebdriverIO 프로젝트를 초기화하세요:
+브라우저에서 단위 테스트 또는 컴포넌트 테스트를 위해 WebdriverIO를 설정하려면 다음 명령으로 새 WebdriverIO 프로젝트를 시작하세요:
 
 ```bash
 npm init wdio@latest ./
-# 또는
+# or
 yarn create wdio ./
 ```
 
-구성 마법사가 시작되면, 단위 및 컴포넌트 테스트를 실행하기 위해 `browser`를 선택하고 원하는 경우 사전 설정 중 하나를 선택하거나, 기본 단위 테스트만 실행하려면 _"Other"_를 선택하세요. 프로젝트에서 이미 Vite를 사용하고 있다면 사용자 정의 Vite 구성을 설정할 수도 있습니다. 자세한 정보는 모든 [러너 옵션](/docs/runner#runner-options)을 확인하세요.
+Yarn 2 이상을 사용하는 경우, 먼저 프로젝트의 `.yarnrc.yml` 파일에 `nodeLinker: node-modules`를 추가하세요. Plug'n'Play는 지원되지 않습니다.
+
+구성 마법사가 시작되면 단위 및 컴포넌트 테스트 실행을 위해 `browser`를 선택하고, 원하는 경우 프리셋 중 하나를 선택하세요. 기본적인 단위 테스트만 실행하려면 _"Other"_ 를 선택하면 됩니다. 프로젝트에서 이미 Vite를 사용하고 있다면 사용자 정의 Vite 구성을 설정할 수도 있습니다. 자세한 내용은 모든 [러너 옵션](/docs/runner#runner-options)을 확인하세요.
 
 :::info
 
-__참고:__ WebdriverIO는 기본적으로 CI 환경에서 헤드리스 모드로 브라우저 테스트를 실행합니다(예: `CI` 환경 변수가 `'1'` 또는 `'true'`로 설정된 경우). 러너의 [`headless`](/docs/runner#headless) 옵션을 사용하여 이 동작을 수동으로 구성할 수 있습니다.
+__참고:__ WebdriverIO는 기본적으로 CI 환경에서 브라우저 테스트를 헤드리스로 실행합니다. 예를 들어 `CI` 환경 변수가 `'1'` 또는 `'true'`로 설정된 경우입니다. 러너의 [`headless`](/docs/runner#headless) 옵션을 사용하여 이 동작을 수동으로 구성할 수 있습니다.
 
 :::
 
-이 과정이 끝나면 다양한 WebdriverIO 구성이 포함된 `wdio.conf.js` 파일을 찾을 수 있으며, 여기에는 `runner` 속성이 포함됩니다. 예:
+이 과정이 끝나면 `runner` 속성을 포함한 다양한 WebdriverIO 구성이 담긴 `wdio.conf.js` 파일을 확인할 수 있습니다. 예:
 
-```ts reference useHTTPS runmeRepository="git@github.com:webdriverio/example-recipes.git" runmeFileToOpen="component-testing%2FREADME.md"
+```ts reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164dfe4d6d76b41/wdio.comp.conf.js
 ```
 
-서로 다른 [capabilities](/docs/configuration#capabilities)를 정의하여 다양한 브라우저에서 테스트를 실행할 수 있으며, 원하는 경우 병렬로 실행할 수 있습니다.
+서로 다른 [capabilities](/docs/configuration#capabilities)를 정의하면 여러 브라우저에서, 원한다면 병렬로 테스트를 실행할 수 있습니다.
 
-모든 것이 어떻게 작동하는지 아직 확실하지 않다면, WebdriverIO에서 컴포넌트 테스팅을 시작하는 방법에 대한 다음 튜토리얼을 시청하세요:
+아직 모든 것이 어떻게 동작하는지 확실하지 않다면, WebdriverIO에서 컴포넌트 테스팅을 시작하는 방법에 대한 다음 튜토리얼을 시청하세요:
 
 <LiteYouTubeEmbed
     id="5vp_3tGtnMc"
@@ -51,19 +60,19 @@ https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164
 
 ## 테스트 하네스
 
-테스트에서 무엇을 실행하고 어떻게 컴포넌트를 렌더링할지는 전적으로 사용자의 선택입니다. 그러나 React, Preact, Svelte 및 Vue와 같은 다양한 컴포넌트 프레임워크용 플러그인을 제공하는 [Testing Library](https://testing-library.com/)를 유틸리티 프레임워크로 사용하는 것을 권장합니다. 이는 테스트 페이지에 컴포넌트를 렌더링하는 데 매우 유용하며 각 테스트 후 자동으로 이러한 컴포넌트를 정리합니다.
+테스트에서 무엇을 실행하고 컴포넌트를 어떻게 렌더링할지는 전적으로 여러분에게 달려 있습니다. 다만 React, Preact, Svelte, Vue 등 다양한 컴포넌트 프레임워크용 플러그인을 제공하는 [Testing Library](https://testing-library.com/)를 유틸리티 프레임워크로 사용하는 것을 권장합니다. 이는 컴포넌트를 테스트 페이지에 렌더링하는 데 매우 유용하며, 각 테스트 후에 해당 컴포넌트를 자동으로 정리해 줍니다.
 
-원하는 대로 Testing Library 기본 요소와 WebdriverIO 명령을 혼합하여 사용할 수 있습니다. 예:
+Testing Library의 기본 기능과 WebdriverIO 명령을 원하는 대로 혼합하여 사용할 수 있습니다. 예:
 
 ```js reference useHTTPS
 https://github.com/webdriverio/example-recipes/blob/fd54f94306ed8e7b40f967739164dfe4d6d76b41/component-testing/svelte-example.js
 ```
 
-__참고:__ Testing Library의 렌더 메서드를 사용하면 테스트 간에 생성된 컴포넌트를 제거하는 데 도움이 됩니다. Testing Library를 사용하지 않는 경우 테스트 사이에 정리되는 컨테이너에 테스트 컴포넌트를 연결했는지 확인하세요.
+__참고:__ Testing Library의 render 메서드를 사용하면 테스트 사이에 생성된 컴포넌트를 제거하는 데 도움이 됩니다. Testing Library를 사용하지 않는 경우, 테스트 컴포넌트를 테스트 사이에 정리되는 컨테이너에 연결해야 합니다.
 
 ## 설정 스크립트
 
-Node.js 또는 브라우저에서 임의의 스크립트를 실행하여 테스트를 설정할 수 있습니다. 예를 들어, 스타일 주입, 브라우저 API 모킹 또는 제3자 서비스에 연결하는 등의 작업이 가능합니다. WebdriverIO [훅](/docs/configuration#hooks)은 Node.js에서 코드를 실행하는 데 사용할 수 있고, [`mochaOpts.require`](/docs/frameworks#require)는 테스트가 로드되기 전에 브라우저로 스크립트를 가져올 수 있게 해줍니다. 예:
+Node.js 또는 브라우저에서 임의의 스크립트를 실행하여 테스트를 설정할 수 있습니다. 예를 들어 스타일 주입, 브라우저 API 모킹, 서드파티 서비스 연결 등이 있습니다. WebdriverIO [hooks](/docs/configuration#hooks)를 사용하여 Node.js에서 코드를 실행할 수 있으며, [`mochaOpts.require`](/docs/frameworks#require)를 사용하면 테스트가 로드되기 전에 브라우저로 스크립트를 import할 수 있습니다. 예:
 
 ```js wdio.conf.js
 export const config = {
@@ -80,7 +89,7 @@ export const config = {
 }
 ```
 
-예를 들어, 다음 설정 스크립트로 테스트에서 모든 [`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 호출을 모킹하고 싶다면:
+예를 들어, 다음 설정 스크립트로 테스트의 모든 [`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 호출을 모킹할 수 있습니다:
 
 ```js ./fixtures/setup.js
 import { fn } from '@wdio/browser-runner'
@@ -93,28 +102,28 @@ export const mochaGlobalSetup = () => {
 }
 
 export const mochaGlobalTeardown = () => {
-    // 스펙 파일이 실행된 후 코드 실행
+    // spec 파일이 실행된 후 코드 실행
 }
 
 ```
 
-이제 테스트에서 모든 브라우저 요청에 대한 사용자 정의 응답 값을 제공할 수 있습니다. 글로벌 픽스처에 대한 자세한 내용은 [Mocha 문서](https://mochajs.org/#global-fixtures)를 참조하세요.
+이제 테스트에서 모든 브라우저 요청에 대해 사용자 정의 응답 값을 제공할 수 있습니다. 전역 픽스처에 대한 자세한 내용은 [Mocha 문서](https://mochajs.org/#global-fixtures)를 참고하세요.
 
 ## 테스트 및 애플리케이션 파일 감시
 
-브라우저 테스트를 디버깅하는 방법은 여러 가지가 있습니다. 가장 쉬운 방법은 `--watch` 플래그를 사용하여 WebdriverIO 테스트러너를 시작하는 것입니다. 예:
+브라우저 테스트를 디버깅하는 방법에는 여러 가지가 있습니다. 가장 쉬운 방법은 `--watch` 플래그와 함께 WebdriverIO 테스트러너를 시작하는 것입니다. 예:
 
 ```sh
 $ npx wdio run ./wdio.conf.js --watch
 ```
 
-이렇게 하면 처음에 모든 테스트가 실행되고 모두 실행된 후 중지됩니다. 그런 다음 개별 파일을 변경하면 해당 파일만 다시 실행됩니다. [`filesToWatch`](/docs/configuration#filestowatch)를 애플리케이션 파일을 가리키도록 설정하면 앱이 변경될 때 모든 테스트가 다시 실행됩니다.
+이렇게 하면 처음에 모든 테스트를 실행한 뒤, 모든 테스트가 끝나면 대기 상태가 됩니다. 이후 개별 파일을 변경하면 해당 파일만 개별적으로 다시 실행됩니다. 애플리케이션 파일을 가리키도록 [`filesToWatch`](/docs/configuration#filestowatch)를 설정하면, 앱에 변경 사항이 생길 때 모든 테스트가 다시 실행됩니다.
 
 ## 디버깅
 
-아직 IDE에서 중단점을 설정하고 원격 브라우저에서 이를 인식하도록 하는 것은 불가능하지만, [`debug`](/docs/api/browser/debug) 명령을 사용하여 언제든지 테스트를 중지할 수 있습니다. 이를 통해 DevTools를 열고 [소스 탭](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools)에서 중단점을 설정하여 테스트를 디버깅할 수 있습니다.
+IDE에서 중단점(breakpoint)을 설정하고 원격 브라우저가 이를 인식하도록 하는 것은 (아직) 불가능하지만, [`debug`](/docs/api/browser/debug) 명령을 사용하여 원하는 시점에 테스트를 멈출 수 있습니다. 이를 통해 DevTools를 열고 [sources 탭](https://buddy.works/tutorials/debugging-javascript-efficiently-with-chrome-devtools)에서 중단점을 설정하여 테스트를 디버깅할 수 있습니다.
 
-`debug` 명령이 호출되면 터미널에서 Node.js repl 인터페이스도 표시됩니다:
+`debug` 명령이 호출되면 터미널에 다음과 같은 Node.js repl 인터페이스도 표시됩니다:
 
 ```
 The execution has stopped!
@@ -126,7 +135,7 @@ You can now go into the browser or use the command line as REPL
 
 ## Selenium Grid를 사용하여 실행
 
-[Selenium Grid](https://www.selenium.dev/documentation/grid/)를 설정하고 해당 그리드를 통해 브라우저를 실행하는 경우, 테스트 파일이 제공되는 올바른 호스트에 브라우저가 접근할 수 있도록 `host` 브라우저 러너 옵션을 설정해야 합니다. 예:
+[Selenium Grid](https://www.selenium.dev/documentation/grid/)를 설정하고 해당 그리드를 통해 브라우저를 실행하는 경우, 브라우저가 테스트 파일이 제공되는 올바른 호스트에 접근할 수 있도록 브라우저 러너의 `host` 옵션을 설정해야 합니다. 예:
 
 ```ts title=wdio.conf.ts
 export const config: WebdriverIO.Config = {
@@ -137,8 +146,8 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-이렇게 하면 브라우저가 WebdriverIO 테스트를 실행하는 인스턴스에서 호스팅되는 올바른 서버 인스턴스를 확실히 열 수 있습니다.
+이렇게 하면 브라우저가 WebdriverIO 테스트를 실행하는 인스턴스에서 호스팅되는 올바른 서버 인스턴스를 정확하게 열 수 있습니다.
 
 ## 예제
 
-[예제 저장소](https://github.com/webdriverio/component-testing-examples)에서 인기 있는 컴포넌트 프레임워크를 사용하여 컴포넌트를 테스트하는 다양한 예제를 찾을 수 있습니다.
+인기 있는 컴포넌트 프레임워크를 사용한 다양한 컴포넌트 테스트 예제는 [예제 저장소](https://github.com/webdriverio/component-testing-examples)에서 확인할 수 있습니다.

@@ -1,21 +1,22 @@
 ---
 id: integrate-with-percy
-title: Cho Ứng dụng Web
+title: Dành cho Ứng dụng Web
+description: "Tích hợp các bài kiểm thử WebdriverIO cho ứng dụng web với BrowserStack Percy để kiểm thử trực quan, từ việc tạo dự án đến chạy các bản build."
 ---
 
 ## Tích hợp các bài kiểm thử WebdriverIO của bạn với Percy
 
-Trước khi tích hợp, bạn có thể khám phá [hướng dẫn xây dựng mẫu của Percy cho WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
-Tích hợp các bài kiểm thử tự động WebdriverIO của bạn với BrowserStack Percy và đây là tổng quan các bước tích hợp:
+Trước khi tích hợp, bạn có thể tìm hiểu [hướng dẫn bản build mẫu của Percy cho WebdriverIO](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Dưới đây là tổng quan các bước tích hợp các bài kiểm thử tự động WebdriverIO của bạn với BrowserStack Percy:
 
 ### Bước 1: Tạo một dự án Percy
-[Đăng nhập](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) vào Percy. Trong Percy, tạo một dự án loại Web, sau đó đặt tên cho dự án. Sau khi dự án được tạo, Percy sẽ tạo ra một token. Hãy ghi lại token đó. Bạn phải sử dụng nó để thiết lập biến môi trường trong bước tiếp theo.
+[Đăng nhập](https://percy.io/signup/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) vào Percy. Trong Percy, tạo một dự án thuộc loại Web, sau đó đặt tên cho dự án. Sau khi dự án được tạo, Percy sẽ sinh ra một token. Hãy ghi lại token này. Bạn sẽ cần dùng nó để thiết lập biến môi trường ở bước tiếp theo.
 
-Để biết chi tiết về cách tạo dự án, xem [Tạo dự án Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Để biết chi tiết về cách tạo dự án, xem [Tạo một dự án Percy](https://www.browserstack.com/docs/percy/get-started/create-project/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-### Bước 2: Thiết lập token dự án như một biến môi trường
+### Bước 2: Đặt token của dự án làm biến môi trường
 
-Chạy lệnh sau để thiết lập PERCY_TOKEN như một biến môi trường:
+Chạy lệnh dưới đây để đặt PERCY_TOKEN làm biến môi trường:
 
 ```sh
 export PERCY_TOKEN="<your token here>"   // macOS or Linux
@@ -33,10 +34,10 @@ Cài đặt các thành phần cần thiết để thiết lập môi trường 
 npm install --save-dev @percy/cli @percy/webdriverio
 ```
 
-### Bước 4: Cập nhật kịch bản kiểm thử của bạn
+### Bước 4: Cập nhật script kiểm thử của bạn
 
-Nhập thư viện Percy để sử dụng phương thức và thuộc tính cần thiết để chụp ảnh màn hình.
-Ví dụ sau sử dụng hàm percySnapshot() trong chế độ bất đồng bộ:
+Import thư viện Percy để sử dụng phương thức và các thuộc tính cần thiết cho việc chụp ảnh màn hình.
+Ví dụ sau sử dụng hàm percySnapshot() ở chế độ async:
 
 ```sh
 import percySnapshot from '@percy/webdriverio';
@@ -49,7 +50,7 @@ describe('webdriver.io page', () => {
 });
 ```
 
-Khi sử dụng WebdriverIO trong [chế độ độc lập](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), cung cấp đối tượng trình duyệt làm đối số đầu tiên cho hàm `percySnapshot`:
+Khi sử dụng WebdriverIO ở [chế độ standalone](https://webdriver.io/docs/setuptypes.html/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation), hãy truyền đối tượng browser làm đối số đầu tiên cho hàm `percySnapshot`:
 
 ```sh
 import { remote } from 'webdriverio'
@@ -68,7 +69,7 @@ const inputElem = await browser.$('#search_form_input_homepage');
 await inputElem.setValue('WebdriverIO');
 const submitBtn = await browser.$('#search_button_homepage');
 await submitBtn.click();
-// the browser object is required in standalone mode
+// đối tượng browser là bắt buộc ở chế độ standalone
 percySnapshot(browser, 'WebdriverIO at DuckDuckGo');
 await browser.deleteSession();
 ```
@@ -77,22 +78,22 @@ Các đối số của phương thức snapshot là:
 ```sh
 percySnapshot(name[, options])
 ```
-### Chế độ độc lập
+### Chế độ standalone
 
 ```sh
 percySnapshot(browser, name[, options])
 ```
 
-- browser (bắt buộc) - Đối tượng trình duyệt WebdriverIO
+- browser (bắt buộc) - Đối tượng browser của WebdriverIO
 - name (bắt buộc) - Tên snapshot; phải là duy nhất cho mỗi snapshot
 - options - Xem các tùy chọn cấu hình cho từng snapshot
 
 Để tìm hiểu thêm, xem [Percy snapshot](https://www.browserstack.com/docs/percy/take-percy-snapshots/overview/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
 ### Bước 5: Chạy Percy
-Chạy các bài kiểm thử của bạn bằng lệnh `percy exec` như sau:
+Chạy các bài kiểm thử của bạn bằng lệnh `percy exec` như dưới đây:
 
-Nếu bạn không thể sử dụng lệnh `percy:exec` hoặc muốn chạy các bài kiểm thử bằng tùy chọn chạy IDE, bạn có thể sử dụng các lệnh `percy:exec:start` và `percy:exec:stop`. Để tìm hiểu thêm, truy cập [Chạy Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Nếu bạn không thể sử dụng lệnh `percy:exec` hoặc muốn chạy các bài kiểm thử bằng các tùy chọn chạy của IDE, bạn có thể sử dụng các lệnh `percy:exec:start` và `percy:exec:stop`. Để tìm hiểu thêm, truy cập [Chạy Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
 ```sh
 percy exec -- wdio wdio.conf.js
@@ -116,12 +117,12 @@ percy exec -- wdio wdio.conf.js
 ## Truy cập các trang sau để biết thêm chi tiết:
 - [Tích hợp các bài kiểm thử WebdriverIO của bạn với Percy](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
 - [Trang biến môi trường](https://www.browserstack.com/docs/percy/get-started/set-env-var/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)
-- [Tích hợp sử dụng BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) nếu bạn đang sử dụng BrowserStack Automate.
+- [Tích hợp bằng BrowserStack SDK](https://www.browserstack.com/docs/percy/integrate-bstack-sdk/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) nếu bạn đang sử dụng BrowserStack Automate.
 
 
-| Tài nguyên                                                                                                                                                          | Mô tả                            |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
-| [Tài liệu chính thức](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)       | Tài liệu WebdriverIO của Percy  |
-| [Xây dựng mẫu - Hướng dẫn](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Hướng dẫn WebdriverIO của Percy |
-| [Video chính thức](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                           | Kiểm thử trực quan với Percy    |
-| [Blog](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Giới thiệu Visual Reviews 2.0    |
+| Tài nguyên                                                                                                                                                          | Mô tả                             |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
+| [Tài liệu chính thức](https://www.browserstack.com/docs/percy/integrate/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)       | Tài liệu WebdriverIO của Percy    |
+| [Bản build mẫu - Hướng dẫn](https://www.browserstack.com/docs/percy/sample-build/webdriverio/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation) | Hướng dẫn WebdriverIO của Percy   |
+| [Video chính thức](https://youtu.be/1Sr_h9_3MI0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                                            | Kiểm thử trực quan với Percy      |
+| [Blog](https://www.browserstack.com/blog/introducing-visual-reviews-2-0/?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation)                    | Giới thiệu Visual Reviews 2.0     |

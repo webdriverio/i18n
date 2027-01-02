@@ -1,15 +1,16 @@
 ---
 id: ocr-set-value
 title: ocrSetValue
+description: "Nhập vào một trường input được xác định bằng văn bản hiển thị của nó với ocrSetValue, lệnh này tìm trường bằng OCR và so khớp mờ (fuzzy matching)."
 ---
 
-Gửi một chuỗi phím nhấn đến một phần tử. Nó sẽ:
+Gửi một chuỗi các lần nhấn phím tới một phần tử. Lệnh này sẽ:
 
 -   tự động phát hiện phần tử
 -   đặt focus vào trường bằng cách nhấp vào nó
--   thiết lập giá trị cho trường
+-   đặt giá trị trong trường
 
-Lệnh sẽ tìm kiếm văn bản được cung cấp và cố gắng tìm kết quả phù hợp dựa trên Logic Mờ từ [Fuse.js](https://fusejs.io/). Điều này có nghĩa là nếu bạn cung cấp một bộ chọn có lỗi chính tả, hoặc văn bản được tìm thấy có thể không khớp 100%, nó vẫn sẽ cố gắng trả lại một phần tử. Xem [logs](#logs) bên dưới.
+Lệnh sẽ tìm kiếm văn bản được cung cấp và cố gắng tìm kết quả khớp dựa trên Logic Mờ (Fuzzy Logic) từ [Fuse.js](https://fusejs.io/). Điều này có nghĩa là nếu bạn cung cấp một selector có lỗi chính tả, hoặc văn bản tìm thấy không khớp 100%, lệnh vẫn sẽ cố gắng trả về cho bạn một phần tử. Xem [nhật ký](#logs) bên dưới.
 
 ## Cách sử dụng
 
@@ -20,7 +21,7 @@ await brower.ocrSetValue({
 });
 ```
 
-## Đầu ra
+## Kết quả đầu ra
 
 ### Logs
 
@@ -34,11 +35,11 @@ await brower.ocrSetValue({
 
 ### `text`
 
--   **Kiểu:** `string`
--   **Bắt buộc:** có
+<Option type="string" required="yes">
 
 Văn bản bạn muốn tìm kiếm để nhấp vào.
 
+</Option>
 #### Ví dụ
 
 ```js
@@ -50,11 +51,11 @@ await browser.ocrSetValue({
 
 ### `value`
 
--   **Kiểu:** `string`
--   **Bắt buộc:** có
+<Option type="string" required="yes">
 
-Giá trị được thêm vào.
+Giá trị cần được thêm vào.
 
+</Option>
 #### Ví dụ
 
 ```js
@@ -66,12 +67,11 @@ await browser.ocrSetValue({
 
 ### `submitValue`
 
--   **Kiểu:** `boolean`
--   **Bắt buộc:** không
--   **Mặc định:** `false`
+<Option type="boolean" default="false" required="no">
 
-Nếu giá trị cũng cần được gửi vào trường nhập liệu. Điều này có nghĩa là phím "ENTER" sẽ được gửi ở cuối chuỗi.
+Nếu giá trị cũng cần được gửi (submit) vào trường input. Điều này có nghĩa là một phím "ENTER" sẽ được gửi ở cuối chuỗi.
 
+</Option>
 #### Ví dụ
 
 ```js
@@ -84,12 +84,11 @@ await browser.ocrSetValue({
 
 ### `clickDuration`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
--   **Mặc định:** `500` mili giây
+<Option type="number" default="500 milliseconds" required="no">
 
-Đây là thời lượng của cú nhấp chuột. Nếu muốn, bạn cũng có thể tạo một "nhấp chuột kéo dài" bằng cách tăng thời gian.
+Đây là thời lượng của cú nhấp. Nếu muốn, bạn cũng có thể tạo một "cú nhấp dài" bằng cách tăng thời gian.
 
+</Option>
 #### Ví dụ
 
 ```js
@@ -102,12 +101,11 @@ await browser.ocrSetValue({
 
 ### `contrast`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
--   **Mặc định:** `0.25`
+<Option type="number" default="0.25" required="no">
 
-Độ tương phản càng cao, hình ảnh càng tối và ngược lại. Điều này có thể giúp tìm văn bản trong hình ảnh. Nó chấp nhận giá trị từ `-1` đến `1`.
+Độ tương phản càng cao thì hình ảnh càng tối và ngược lại. Điều này có thể giúp tìm văn bản trong hình ảnh. Tùy chọn này chấp nhận các giá trị từ `-1` đến `1`.
 
+</Option>
 #### Ví dụ
 
 ```js
@@ -120,11 +118,11 @@ await browser.ocrSetValue({
 
 ### `haystack`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** `WebdriverIO.Element | ChainablePromiseElement | Rectangle`
+<Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Đây là khu vực tìm kiếm trên màn hình nơi OCR cần tìm văn bản. Đây có thể là một phần tử hoặc hình chữ nhật có chứa `x`, `y`, `width` và `height`
+Đây là vùng tìm kiếm trên màn hình nơi OCR cần tìm văn bản. Đây có thể là một phần tử hoặc một hình chữ nhật chứa `x`, `y`, `width` và `height`
 
+</Option>
 #### Ví dụ
 
 ```js
@@ -156,12 +154,11 @@ await browser.ocrSetValue({
 
 ### `language`
 
--   **Kiểu:** `string`
--   **Bắt buộc:** Không
--   **Mặc định:** `eng`
+<Option type="string" default="eng" required="No">
 
 Ngôn ngữ mà Tesseract sẽ nhận dạng. Thông tin thêm có thể được tìm thấy [tại đây](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) và các ngôn ngữ được hỗ trợ có thể được tìm thấy [tại đây](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
+</Option>
 #### Ví dụ
 
 ```js
@@ -176,33 +173,33 @@ await browser.ocrSetValue({
 
 ### `relativePosition`
 
--   **Kiểu:** `object`
--   **Bắt buộc:** không
+<Option type="object" required="no">
 
-Bạn có thể nhấp vào màn hình tương đối với phần tử phù hợp. Điều này có thể được thực hiện dựa trên pixel tương đối `above`, `right`, `below` hoặc `left` từ phần tử phù hợp
+Bạn có thể nhấp vào màn hình tương đối so với phần tử khớp. Điều này có thể được thực hiện dựa trên số pixel tương đối `above` (phía trên), `right` (bên phải), `below` (phía dưới) hoặc `left` (bên trái) so với phần tử khớp
 
 :::note
 
 Các kết hợp sau được cho phép
 
--   thuộc tính đơn
+-   các thuộc tính đơn lẻ
 -   `above` + `left` hoặc `above` + `right`
 -   `below` + `left` hoặc `below` + `right`
 
-Các kết hợp sau **KHÔNG** được phép
+Các kết hợp sau **KHÔNG** được cho phép
 
--   `above` cùng với `below`
--   `left` cùng với `right`
+-   `above` cộng với `below`
+-   `left` cộng với `right`
 
 :::
 
+</Option>
 #### `relativePosition.above`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
+<Option type="number" required="no">
 
-Nhấp x pixel `phía trên` phần tử phù hợp.
+Nhấp x pixel `above` (phía trên) phần tử khớp.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -217,11 +214,11 @@ await browser.ocrSetValue({
 
 #### `relativePosition.right`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
+<Option type="number" required="no">
 
-Nhấp x pixel `bên phải` phần tử phù hợp.
+Nhấp x pixel về phía `right` (bên phải) so với phần tử khớp.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -236,11 +233,11 @@ await browser.ocrSetValue({
 
 #### `relativePosition.below`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
+<Option type="number" required="no">
 
-Nhấp x pixel `phía dưới` phần tử phù hợp.
+Nhấp x pixel `below` (phía dưới) phần tử khớp.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -255,11 +252,11 @@ await browser.ocrSetValue({
 
 #### `relativePosition.left`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
+<Option type="number" required="no">
 
-Nhấp x pixel `bên trái` phần tử phù hợp.
+Nhấp x pixel về phía `left` (bên trái) so với phần tử khớp.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -274,16 +271,15 @@ await browser.ocrSetValue({
 
 ### `fuzzyFindOptions`
 
-Bạn có thể thay đổi logic mờ để tìm văn bản với các tùy chọn sau. Điều này có thể giúp tìm kiếm kết quả phù hợp tốt hơn
+Bạn có thể thay đổi logic mờ để tìm văn bản với các tùy chọn sau. Điều này có thể giúp tìm được kết quả khớp tốt hơn
 
 #### `fuzzyFindOptions.distance`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
--   **Mặc định:** 100
+<Option type="number" default="100" required="no">
 
-Xác định mức độ gần với vị trí mờ (được chỉ định bởi location). Một ký tự khớp chính xác cách vị trí mờ khoảng bằng số ký tự distance sẽ được tính là không khớp hoàn toàn. Khoảng cách 0 yêu cầu phải khớp chính xác tại vị trí đã chỉ định. Khoảng cách 1000 sẽ yêu cầu một kết quả khớp hoàn hảo phải nằm trong phạm vi 800 ký tự của vị trí để được tìm thấy bằng ngưỡng 0.8.
+Xác định mức độ gần mà kết quả khớp phải đạt được so với vị trí mờ (được chỉ định bởi location). Một kết quả khớp chính xác từng chữ cái nhưng cách vị trí mờ một khoảng bằng distance ký tự sẽ được tính điểm là hoàn toàn không khớp. Distance bằng 0 yêu cầu kết quả khớp phải nằm ở đúng vị trí được chỉ định. Distance bằng 1000 sẽ yêu cầu một kết quả khớp hoàn hảo phải nằm trong phạm vi 800 ký tự so với vị trí để được tìm thấy khi sử dụng threshold là 0.8.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -298,12 +294,11 @@ await browser.ocrSetValue({
 
 #### `fuzzyFindOptions.location`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
--   **Mặc định:** 0
+<Option type="number" default="0" required="no">
 
-Xác định gần đúng vị trí trong văn bản mà mẫu được kỳ vọng sẽ được tìm thấy.
+Xác định vị trí gần đúng trong văn bản nơi mẫu được kỳ vọng sẽ được tìm thấy.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -318,12 +313,11 @@ await browser.ocrSetValue({
 
 #### `fuzzyFindOptions.threshold`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
--   **Mặc định:** 0.6
+<Option type="number" default="0.6" required="no">
 
-Tại điểm nào thuật toán so khớp sẽ từ bỏ. Ngưỡng 0 yêu cầu khớp hoàn hảo (cả ký tự và vị trí), ngưỡng 1.0 sẽ khớp với bất kỳ thứ gì.
+Thời điểm mà thuật toán so khớp từ bỏ. Threshold bằng 0 yêu cầu một kết quả khớp hoàn hảo (cả về chữ cái lẫn vị trí), threshold bằng 1.0 sẽ khớp với bất cứ thứ gì.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -338,12 +332,11 @@ await browser.ocrSetValue({
 
 #### `fuzzyFindOptions.isCaseSensitive`
 
--   **Kiểu:** `boolean`
--   **Bắt buộc:** không
--   **Mặc định:** false
+<Option type="boolean" default="false" required="no">
 
-Xác định việc tìm kiếm có phân biệt chữ hoa chữ thường hay không.
+Việc tìm kiếm có phân biệt chữ hoa chữ thường hay không.
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -358,12 +351,11 @@ await browser.ocrSetValue({
 
 #### `fuzzyFindOptions.minMatchCharLength`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
--   **Mặc định:** 2
+<Option type="number" default="2" required="no">
 
-Chỉ các kết quả khớp có độ dài vượt quá giá trị này sẽ được trả về. (Ví dụ, nếu bạn muốn bỏ qua các kết quả khớp một ký tự trong kết quả, hãy đặt là 2)
+Chỉ những kết quả khớp có độ dài vượt quá giá trị này mới được trả về. (Ví dụ: nếu bạn muốn bỏ qua các kết quả khớp chỉ có một ký tự, hãy đặt giá trị này thành 2)
 
+</Option>
 ##### Ví dụ
 
 ```js
@@ -378,12 +370,11 @@ await browser.ocrSetValue({
 
 #### `fuzzyFindOptions.findAllMatches`
 
--   **Kiểu:** `number`
--   **Bắt buộc:** không
--   **Mặc định:** false
+<Option type="number" default="false" required="no">
 
-Khi `true`, hàm so khớp sẽ tiếp tục đến cuối mẫu tìm kiếm ngay cả khi đã tìm thấy một kết quả khớp hoàn hảo trong chuỗi.
+Khi là `true`, hàm so khớp sẽ tiếp tục đến cuối mẫu tìm kiếm ngay cả khi một kết quả khớp hoàn hảo đã được tìm thấy trong chuỗi.
 
+</Option>
 ##### Ví dụ
 
 ```js

@@ -1,13 +1,14 @@
 ---
 id: mobile
 title: 移动端命令
+description: 介绍 WebdriverIO 中自定义和增强的移动端命令，帮助简化 Android 和 iOS 上的移动应用及混合应用自动化测试。
 ---
 
-# WebdriverIO中自定义和增强的移动端命令介绍
+# WebdriverIO 中自定义和增强的移动端命令简介
 
-测试移动应用和移动网页应用带来了独特的挑战，特别是在处理Android和iOS之间的平台特定差异时。虽然Appium提供了处理这些差异的灵活性，但它通常要求你深入研究复杂的、平台相关的文档（[Android](https://github.com/appium/appium-uiautomator2-driver/blob/master/docs/android-mobile-gestures.md)，[iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/)）和命令。这可能使编写测试脚本更加耗时、容易出错且难以维护。
+测试移动应用和移动 Web 应用有其独特的挑战，尤其是在处理 Android 和 iOS 之间的平台差异时。虽然 Appium 提供了处理这些差异的灵活性，但它通常需要你深入研究复杂的、依赖于平台的文档（[Android](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/#gestures)、[iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/)）和命令。这会使编写测试脚本更加耗时、容易出错，并且难以维护。
 
-为了简化这个过程，WebdriverIO引入了专门为移动网页和原生应用测试定制的**自定义和增强的移动端命令**。这些命令抽象了底层Appium API的复杂性，使你能够编写简洁、直观且与平台无关的测试脚本。通过专注于易用性，我们旨在减少开发Appium脚本时的额外负担，并使你能够轻松自动化移动应用。
+为了简化这一过程，WebdriverIO 引入了专为移动 Web 和原生应用测试量身定制的**自定义和增强的移动端命令**。这些命令对底层 Appium API 的复杂细节进行了抽象，使你能够编写简洁、直观且与平台无关的测试脚本。我们专注于易用性，旨在减轻开发 Appium 脚本时的额外负担，让你轻松实现移动应用自动化。
 
 <LiteYouTubeEmbed
     id="tN0LmKgWjPw"
@@ -16,8 +17,8 @@ title: 移动端命令
 
 ## 为什么需要自定义移动端命令？
 
-### 1. **简化复杂API**
-一些Appium命令，如手势或元素交互，涉及冗长而复杂的语法。例如，使用原生Appium API执行长按操作需要手动构建一个`action`链：
+### 1. **简化复杂的 API**
+某些 Appium 命令（例如手势或元素交互）涉及冗长且复杂的语法。例如，使用原生 Appium API 执行长按操作需要手动构建一个 `action` 链：
 
 ```ts
 const element = $('~Contacts')
@@ -31,72 +32,72 @@ await browser
     .perform()
 ```
 
-使用WebdriverIO的自定义命令，相同的操作可以用一行简洁的代码完成：
+使用 WebdriverIO 的自定义命令，只需一行富有表现力的代码即可完成相同的操作：
 
 ```ts
 await $('~Contacts').longPress();
 ```
 
-这大大减少了样板代码，使你的脚本更清晰，更容易理解。
+这大大减少了样板代码，使你的脚本更加简洁、易于理解。
 
 ### 2. **跨平台抽象**
-移动应用通常需要特定平台的处理。例如，在原生应用中滚动在[Android](https://github.com/appium/appium-uiautomator2-driver/blob/master/docs/android-mobile-gestures.md#mobile-scrollgesture)和[iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/#mobile-scroll)之间有显著差异。WebdriverIO通过提供像`scrollIntoView()`这样的统一命令来弥合这一差距，这些命令无论底层实现如何，都能在各个平台上无缝工作。
+移动应用通常需要针对特定平台进行处理。例如，原生应用中的滚动在 [Android](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/#mobile-scrollgesture) 和 [iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/#mobile-scroll) 之间存在显著差异。WebdriverIO 通过提供诸如 `scrollIntoView()` 之类的统一命令弥合了这一差距，无论底层实现如何，这些命令都能在各平台上无缝运行。
 
 ```ts
 await $('~element').scrollIntoView();
 ```
 
-这种抽象确保你的测试是可移植的，不需要不断分支或条件逻辑来适应操作系统差异。
+这种抽象确保了你的测试具有可移植性，无需不断地使用分支或条件逻辑来处理操作系统之间的差异。
 
 ### 3. **提高生产力**
-通过减少理解和实现低级Appium命令的需求，WebdriverIO的移动端命令使你能够专注于测试应用的功能，而不是纠结于平台特定的细微差别。这对于在移动自动化方面经验有限的团队或那些寻求加速开发周期的团队特别有益。
+通过减少理解和实现底层 Appium 命令的需要，WebdriverIO 的移动端命令使你能够专注于测试应用的功能，而不是纠结于特定平台的细微差别。这对于移动自动化经验有限的团队或希望加快开发周期的团队尤其有益。
 
 ### 4. **一致性和可维护性**
-自定义命令为你的测试脚本带来一致性。你的团队可以依赖标准化、可重用的命令，而不是为类似的操作使用不同的实现。这不仅使代码库更易维护，还降低了新团队成员的入职障碍。
+自定义命令为你的测试脚本带来了统一性。你的团队可以依赖标准化、可复用的命令，而不必为类似的操作采用各不相同的实现。这不仅使代码库更易于维护，还降低了新团队成员的上手门槛。
 
 ## 为什么要增强某些移动端命令？
 
 ### 1. 增加灵活性
-某些移动端命令得到增强，提供了默认Appium API中不可用的额外选项和参数。例如，WebdriverIO添加了重试逻辑、超时和按特定条件过滤webview的能力，使复杂场景的控制更加灵活。
+某些移动端命令经过增强，提供了默认 Appium API 中所没有的额外选项和参数。例如，WebdriverIO 增加了重试逻辑、超时设置以及按特定条件筛选 webview 的能力，使你能够更好地控制复杂场景。
 
 ```ts
-// 示例：自定义webview检测的重试间隔和超时
+// 示例：自定义 webview 检测的重试间隔和超时时间
 await driver.getContexts({
   returnDetailedContexts: true,
-  androidWebviewConnectionRetryTime: 1000, // 每1秒重试一次
-  androidWebviewConnectTimeout: 10000,    // 10秒后超时
+  androidWebviewConnectionRetryTime: 1000, // 每 1 秒重试一次
+  androidWebviewConnectTimeout: 10000,    // 10 秒后超时
 });
 ```
 
-这些选项帮助适应动态应用行为，无需额外的样板代码。
+这些选项有助于让自动化脚本适应应用的动态行为，而无需额外的样板代码。
 
-### 2. 改善可用性
-增强的命令抽象了原生API中的复杂性和重复模式。它们允许你用更少的代码行执行更多的操作，降低新用户的学习曲线，使脚本更易于阅读和维护。
+### 2. 提升易用性
+增强命令对原生 API 中的复杂性和重复模式进行了抽象。它们让你能够用更少的代码行执行更多操作，降低新用户的学习曲线，并使脚本更易于阅读和维护。
 
 ```ts
-// 示例：通过标题切换上下文的增强命令
+// 示例：按标题切换上下文的增强命令
 await driver.switchContext({
   title: 'My Webview Title',
 });
 ```
 
-与默认的Appium方法相比，增强的命令消除了手动检索可用上下文并过滤它们等额外步骤的需要。
+与默认的 Appium 方法相比，增强命令省去了手动获取可用上下文并进行筛选等额外步骤。
 
 ### 3. 标准化行为
-WebdriverIO确保增强的命令在Android和iOS等平台上行为一致。这种跨平台抽象最小化了基于操作系统的条件分支逻辑需求，从而产生更可维护的测试脚本。
+WebdriverIO 确保增强命令在 Android 和 iOS 等平台上行为一致。这种跨平台抽象最大限度地减少了基于操作系统编写条件分支逻辑的需要，从而使测试脚本更易于维护。
 
 ```ts
-// 示例：两个平台统一的滚动命令
+// 示例：适用于两个平台的统一滚动命令
 await $('~element').scrollIntoView();
 ```
 
-这种标准化简化了代码库，特别是对于在多个平台上自动化测试的团队。
+这种标准化简化了代码库，对于在多个平台上进行自动化测试的团队尤其如此。
 
 ### 4. 提高可靠性
-通过纳入重试机制、智能默认值和详细的错误消息，增强的命令降低了测试不稳定的可能性。这些改进确保你的测试对webview初始化延迟或瞬态应用状态等问题具有弹性。
+通过引入重试机制、智能默认值和详细的错误信息，增强命令降低了测试不稳定的可能性。这些改进确保你的测试能够应对诸如 webview 初始化延迟或应用短暂状态等问题。
 
 ```ts
-// 示例：具有强大匹配逻辑的增强webview切换
+// 示例：具有稳健匹配逻辑的增强型 webview 切换
 await driver.switchContext({
   url: /.*my-app\/dashboard/,
   androidWebviewConnectionRetryTime: 500,
@@ -104,69 +105,67 @@ await driver.switchContext({
 });
 ```
 
-这使测试执行更可预测，不易受环境因素导致的失败影响。
+这使得测试执行更加可预测，更不容易因环境因素而失败。
 
 ### 5. 增强调试能力
-增强的命令通常返回更丰富的元数据，使复杂场景的调试更容易，特别是在混合应用中。例如，getContext和getContexts等命令可以返回有关webview的详细信息，包括标题、URL和可见性状态。
+增强命令通常会返回更丰富的元数据，使调试复杂场景（尤其是混合应用中的场景）变得更加容易。例如，getContext 和 getContexts 等命令可以返回有关 webview 的详细信息，包括标题、url 和可见性状态。
 
 ```ts
-// 示例：检索详细元数据用于调试
+// 示例：获取用于调试的详细元数据
 const contexts = await driver.getContexts({ returnDetailedContexts: true });
 console.log(contexts);
 ```
 
-这些元数据有助于更快地识别和解决问题，改善整体调试体验。
+这些元数据有助于更快地识别和解决问题，从而改善整体调试体验。
 
 
-通过增强移动端命令，WebdriverIO不仅使自动化更容易，还符合其提供强大、可靠且直观使用的工具的使命。
-
----
+通过增强移动端命令，WebdriverIO 不仅让自动化变得更加简单，也契合了其为开发者提供强大、可靠且直观易用工具的使命。
 
 ## 混合应用
 
-混合应用结合了网页内容和原生功能，在自动化过程中需要专门处理。这些应用使用webview在原生应用内渲染网页内容。WebdriverIO提供了增强的方法，用于有效处理混合应用。
+混合应用将 Web 内容与原生功能相结合，在自动化过程中需要专门的处理。这类应用使用 webview 在原生应用中渲染 Web 内容。WebdriverIO 提供了增强的方法，帮助你高效地处理混合应用。
 
-### 理解Webview
-Webview是嵌入原生应用中的类浏览器组件：
+### 理解 Webview
+webview 是嵌入在原生应用中的类浏览器组件：
 
-- **Android:** Webview基于Chrome/System Webview，可能包含多个页面（类似于浏览器标签）。这些webview需要ChromeDriver来自动化交互。Appium可以根据设备上安装的System WebView或Chrome版本自动确定所需的ChromeDriver版本，并在尚未可用时自动下载。这种方法确保了无缝兼容性并最小化了手动设置。参考[Appium UIAutomator2-documentation](https://github.com/appium/appium-uiautomator2-driver?tab=readme-ov-file#automatic-discovery-of-compatible-chromedriver)了解Appium如何自动下载正确的ChromeDriver版本。
-- **iOS:** Webview由Safari（WebKit）提供支持，并由像`WEBVIEW_{id}`这样的通用ID标识。
+- **Android：** Webview 基于 Chrome/System Webview，可能包含多个页面（类似于浏览器标签页）。这些 webview 需要 ChromeDriver 来实现自动化交互。Appium 可以根据设备上安装的 System WebView 或 Chrome 的版本自动确定所需的 ChromeDriver 版本，并在尚未提供时自动下载。这种方式确保了无缝兼容，并最大限度地减少了手动设置。请参阅 [Appium UIAutomator2 文档](https://appium.github.io/appium-uiautomator2-driver/latest/guides/hybrid/#automatic-discovery)，了解 Appium 如何自动下载正确的 ChromeDriver 版本。
+- **iOS：** Webview 由 Safari (WebKit) 驱动，并通过类似 `WEBVIEW_{id}` 的通用 ID 进行标识。
 
-### 混合应用的挑战
-1. 在多个选项中识别正确的webview。
-2. 检索额外的元数据，如标题、URL或包名，以获得更好的上下文。
-3. 处理Android和iOS之间的平台特定差异。
+### 混合应用面临的挑战
+1. 从多个选项中识别出正确的 webview。
+2. 获取额外的元数据（例如标题、URL 或包名）以获得更多上下文信息。
+3. 处理 Android 和 iOS 之间的平台差异。
 4. 在混合应用中可靠地切换到正确的上下文。
 
 ### 混合应用的关键命令
 
 #### 1. `getContext`
-检索会话的当前上下文。默认情况下，它的行为类似于Appium的getContext方法，但在启用`returnDetailedContext`时可以提供详细的上下文信息。更多信息请参阅[`getContext`](/docs/api/mobile/getContext)
+获取会话的当前上下文。默认情况下，它的行为与 Appium 的 getContext 方法相同，但在启用 `returnDetailedContext` 时可以提供详细的上下文信息。更多信息请参阅 [`getContext`](/docs/api/mobile/getContext)
 
 #### 2. `getContexts`
-返回可用上下文的详细列表，改进了Appium的contexts方法。这使得更容易识别正确的webview进行交互，而无需调用额外的命令来确定标题、url或活动的`bundleId|packageName`。更多信息请参阅[`getContexts`](/docs/api/mobile/getContexts)
+返回可用上下文的详细列表，是对 Appium contexts 方法的改进。这使你无需调用额外命令来确定标题、url 或当前活动的 `bundleId|packageName`，就能更轻松地识别出需要交互的正确 webview。更多信息请参阅 [`getContexts`](/docs/api/mobile/getContexts)
 
 #### 3. `switchContext`
-基于名称、标题或url切换到特定的webview。提供额外的灵活性，如使用正则表达式进行匹配。更多信息请参阅[`switchContext`](/docs/api/mobile/switchContext)
+根据名称、标题或 url 切换到特定的 webview。它提供了额外的灵活性，例如使用正则表达式进行匹配。更多信息请参阅 [`switchContext`](/docs/api/mobile/switchContext)
 
 ### 混合应用的关键特性
-1. 详细元数据：检索全面的详细信息用于调试和可靠的上下文切换。
-2. 跨平台一致性：统一的Android和iOS行为，无缝处理平台特定的特性。
-3. 自定义重试逻辑（Android）：调整webview检测的重试间隔和超时。
+1. 详细的元数据：获取全面的详细信息，用于调试和可靠的上下文切换。
+2. 跨平台一致性：Android 和 iOS 行为统一，无缝处理各平台特有的问题。
+3. 自定义重试逻辑（Android）：调整 webview 检测的重试间隔和超时时间。
 
 
-:::info 注意事项和限制
-- Android提供额外的元数据，如`packageName`和`webviewPageId`，而iOS则专注于`bundleId`。
-- 重试逻辑可针对Android进行自定义，但不适用于iOS。
-- 有几种情况下iOS无法找到Webview。Appium为`appium-xcuitest-driver`提供了不同的额外功能，以找到Webview。如果你认为Webview没有被找到，可以尝试设置以下功能之一：
-    - `appium:includeSafariInWebviews`：在原生/webview应用测试期间将Safari网页上下文添加到可用上下文列表中。如果测试打开Safari并需要能够与之交互，这很有用。默认为`false`。
-    - `appium:webviewConnectRetries`：在放弃web视图页面检测之前的最大重试次数。每次重试之间的延迟为500毫秒，默认为`10`次重试。
-    - `appium:webviewConnectTimeout`：等待web视图页面被检测到的最大时间（毫秒）。默认为`5000`毫秒。
+:::info 注意事项与限制
+- Android 提供额外的元数据，例如 `packageName` 和 `webviewPageId`，而 iOS 则侧重于 `bundleId`。
+- 重试逻辑在 Android 上可自定义，但不适用于 iOS。
+- 在多种情况下 iOS 可能无法找到 Webview。Appium 为 `appium-xcuitest-driver` 提供了多种额外的 capabilities 来查找 Webview。如果你认为未能找到 Webview，可以尝试设置以下 capabilities 之一：
+    - `appium:includeSafariInWebviews`：在原生/webview 应用测试期间，将 Safari Web 上下文添加到可用上下文列表中。如果测试会打开 Safari 并需要与之交互，这将非常有用。默认值为 `false`。
+    - `appium:webviewConnectRetries`：放弃检测 webview 页面之前的最大重试次数。每次重试之间的间隔为 500ms，默认为 `10` 次重试。
+    - `appium:webviewConnectTimeout`：等待检测到 webview 页面的最长时间（以毫秒为单位）。默认值为 `5000` ms。
 
-有关高级示例和详细信息，请参阅WebdriverIO移动API文档。
+有关高级示例和详细信息，请参阅 WebdriverIO 移动端 API 文档。
 :::
 
 
 ---
 
-我们不断增长的命令集反映了我们致力于使移动自动化变得易于访问和优雅的承诺。无论你是在执行复杂的手势还是与原生应用元素交互，这些命令都符合WebdriverIO创建无缝自动化体验的理念。而我们不会就此停步——如果你希望看到某个功能，我们欢迎你的反馈。请随时通过[此链接](https://github.com/webdriverio/webdriverio/issues/new/choose)提交你的请求。
+我们不断扩充的命令集体现了我们致力于让移动自动化变得易用且优雅的承诺。无论你是在执行复杂的手势操作，还是在处理原生应用元素，这些命令都契合 WebdriverIO 打造无缝自动化体验的理念。我们不会止步于此——如果你希望看到某项功能，欢迎提供反馈。请随时通过[此链接](https://github.com/webdriverio/webdriverio/issues/new/choose)提交你的需求。

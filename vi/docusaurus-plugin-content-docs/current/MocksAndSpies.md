@@ -1,41 +1,63 @@
 ---
 id: mocksandspies
-title: Giả lập và Theo dõi Yêu cầu
+title: Mock và Spy cho Request
+description: "Mock các network request và response trong bài kiểm thử với browser.mock, hủy request và kiểm tra các lần gọi bằng spy."
 ---
 
-WebdriverIO có hỗ trợ tích hợp sẵn để sửa đổi các phản hồi mạng, giúp bạn tập trung vào việc kiểm thử ứng dụng giao diện mà không cần phải thiết lập backend hoặc máy chủ giả lập. Bạn có thể định nghĩa các phản hồi tùy chỉnh cho các tài nguyên web như các yêu cầu REST API trong bài kiểm thử của mình và sửa đổi chúng một cách linh hoạt.
+WebdriverIO có sẵn hỗ trợ sửa đổi network response, cho phép bạn tập trung kiểm thử ứng dụng frontend mà không cần thiết lập backend hay mock server. Bạn có thể định nghĩa response tùy chỉnh cho các tài nguyên web như REST API request trong bài kiểm thử và sửa đổi chúng một cách linh hoạt.
 
 :::info
 
-Lưu ý rằng việc sử dụng lệnh `mock` yêu cầu hỗ trợ giao thức Chrome DevTools. Hỗ trợ này được cung cấp nếu bạn chạy kiểm thử cục bộ trong trình duyệt dựa trên Chromium, thông qua Selenium Grid v4 trở lên, hoặc thông qua nhà cung cấp đám mây có hỗ trợ giao thức Chrome DevTools (ví dụ: SauceLabs, BrowserStack, TestMu AI (Trước đây là LambdaTest)). Hỗ trợ đầy đủ trên nhiều trình duyệt sẽ có sẵn khi các yếu tố cơ bản cần thiết được triển khai trong [Webdriver Bidi](https://wpt.fyi/results/webdriver/tests/bidi/network?label=experimental&label=master&aligned) và được thực hiện trong các trình duyệt tương ứng.
+Lưu ý rằng việc sử dụng lệnh `mock` yêu cầu hỗ trợ WebDriver Bidi. Điều này thường được đáp ứng khi chạy kiểm thử cục bộ trên trình duyệt dựa trên Chromium hoặc trên Firefox, cũng như khi bạn sử dụng Selenium Grid v4 trở lên. Nếu bạn chạy kiểm thử trên cloud, hãy đảm bảo nhà cung cấp cloud của bạn hỗ trợ WebDriver Bidi.
 
 :::
 
-## Tạo một giả lập
+## Tạo một mock
 
-Trước khi bạn có thể sửa đổi bất kỳ phản hồi nào, bạn phải định nghĩa một giả lập trước. Giả lập này được mô tả bằng URL tài nguyên và có thể được lọc theo [phương thức yêu cầu](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) hoặc [tiêu đề](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Tài nguyên hỗ trợ biểu thức glob bằng [minimatch](https://www.npmjs.com/package/minimatch):
+Trước khi có thể sửa đổi bất kỳ response nào, bạn cần định nghĩa một mock trước. Mock này được mô tả bởi url của tài nguyên và có thể được lọc theo [request method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) hoặc [headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers). Tài nguyên được so khớp bằng [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern), trong đó `*` khớp với bất kỳ chuỗi ký tự nào. Một url không có protocol chỉ được so khớp với path của request, vì vậy `*/users/list` khớp với path đó trên bất kỳ origin nào:
 
 ```js
-// giả lập tất cả tài nguyên kết thúc bằng "/users/list"
-const userListMock = await browser.mock('**/users/list')
+// mock tất cả tài nguyên kết thúc bằng "/users/list"
+const userListMock = await browser.mock('*/users/list')
 
-// hoặc bạn có thể chỉ định giả lập bằng cách lọc tài nguyên theo tiêu đề hoặc
-// mã trạng thái, chỉ giả lập các yêu cầu thành công đến tài nguyên json
-const strictMock = await browser.mock('**', {
-    // giả lập tất cả phản hồi json
+// hoặc bạn có thể chỉ định mock bằng cách lọc tài nguyên theo headers hoặc
+// status code, chỉ mock các request thành công tới tài nguyên json
+const strictMock = await browser.mock('*', {
+    // mock tất cả response json
     requestHeaders: { 'Content-Type': 'application/json' },
     // đã thành công
     statusCode: 200
 })
+
+// thay vì một chuỗi, bạn cũng có thể truyền vào một `URLPattern`; polyfill
+// cũng hoạt động trong các runtime không hỗ trợ URLPattern gốc
+import { URLPattern } from 'urlpattern-polyfill'
+const patternMock = await browser.mock(new URLPattern({ pathname: '/users/list' }))
 ```
 
-## Chỉ định phản hồi tùy chỉnh
+:::info
 
-Sau khi bạn đã định nghĩa một giả lập, bạn có thể định nghĩa phản hồi tùy chỉnh cho nó. Những phản hồi tùy chỉnh này có thể là một đối tượng để phản hồi dạng JSON, một tệp cục bộ để phản hồi với một fixture tùy chỉnh hoặc một tài nguyên web để thay thế phản hồi bằng một tài nguyên từ internet.
+Một dấu `*` đơn khớp với bất kỳ ký tự nào, bao gồm cả `/`. Trong một pattern dạng chuỗi, WebdriverIO đổi `**` thành `*`, vì vậy `'**/api/**'` tương đương với `'*/api/*'`.
 
-### Giả lập Yêu cầu API
+Một mock thứ hai có cùng URL pattern và cùng tùy chọn lọc sẽ thay thế mock đầu tiên: WebdriverIO khôi phục mock đầu tiên, nên nó không còn thay đổi request hay ghi lại các lần gọi nữa. Để giữ cả hai mock, hãy cung cấp cho chúng các tùy chọn lọc khác nhau. Ví dụ, các chuỗi `'**/users'` và `'*/users'` là cùng một mock, trong khi `'*/users'` và `'*/users'` với `{ method: 'POST' }` là hai mock khác nhau.
 
-Để giả lập các yêu cầu API mà bạn mong đợi một phản hồi JSON, tất cả những gì bạn cần làm là gọi `respond` trên đối tượng giả lập với một đối tượng tùy ý mà bạn muốn trả về, ví dụ:
+:::
+
+:::warning
+
+WebdriverIO không thay đổi đối tượng `URLPattern`. Trong một đối tượng, hãy dùng một dấu `*` đơn: các wildcard lặp lại đứng trước phần văn bản cố định, chẳng hạn `{ pathname: '**/api/**' }`, có thể khiến việc so khớp rất chậm trên một URL dài không khớp và làm treo bài kiểm thử. Xem [issue #13548](https://github.com/webdriverio/webdriverio/issues/13548).
+
+Trong component test, hãy dùng protocol và hostname cố định để giữ lưu lượng của runner nằm ngoài phạm vi chặn; xem [mock request trong component testing](/docs/component-testing/mocking#requests).
+
+:::
+
+## Chỉ định response tùy chỉnh
+
+Sau khi đã định nghĩa một mock, bạn có thể định nghĩa response tùy chỉnh cho nó. Các response tùy chỉnh này có thể là một đối tượng để trả về JSON, một file cục bộ để trả về một fixture tùy chỉnh, hoặc một tài nguyên web để thay thế response bằng một tài nguyên từ internet.
+
+### Mock API Request
+
+Để mock các API request mà bạn mong đợi một JSON response, tất cả những gì bạn cần làm là gọi `respond` trên đối tượng mock với một đối tượng tùy ý mà bạn muốn trả về, ví dụ:
 
 ```js
 const mock = await browser.mock('https://todo-backend-express-knex.herokuapp.com/')
@@ -59,63 +81,64 @@ await browser.url('https://todobackend.com/client/index.html?https://todo-backen
 
 await $('#todo-list li').waitForExist()
 console.log(await $$('#todo-list li').map(el => el.getText()))
-// outputs: "[ 'Injected (non) completed Todo', 'Injected completed Todo' ]"
+// kết quả: "[ 'Injected (non) completed Todo', 'Injected completed Todo' ]"
 ```
 
-Bạn cũng có thể sửa đổi tiêu đề phản hồi cũng như mã trạng thái bằng cách truyền vào một số tham số phản hồi giả lập như sau:
+Bạn cũng có thể sửa đổi response headers cũng như status code bằng cách truyền vào một số tham số mock response như sau:
 
 ```js
 mock.respond({ ... }, {
-    // phản hồi với mã trạng thái 404
+    // trả về với status code 404
     statusCode: 404,
-    // kết hợp tiêu đề phản hồi với các tiêu đề sau
+    // gộp response headers với các headers sau
     headers: { 'x-custom-header': 'foobar' }
 })
 ```
 
-Nếu bạn không muốn giả lập gọi đến backend, bạn có thể truyền `false` cho cờ `fetchResponse`.
+Nếu bạn muốn mock hoàn toàn không gọi backend, bạn có thể truyền `false` cho cờ `fetchResponse`.
 
 ```js
 mock.respond({ ... }, {
-    // không gọi đến backend thực tế
+    // không gọi backend thực tế
     fetchResponse: false
 })
 ```
 
-Khuyến nghị lưu trữ phản hồi tùy chỉnh trong các tệp fixture để bạn có thể yêu cầu chúng trong bài kiểm thử của mình như sau:
+`fetchResponse: false` không bao giờ gọi backend. Một mock được tạo với bộ lọc `statusCode` hoặc `responseHeaders` cần response đó để quyết định xem nó có khớp hay không, vì vậy `respond()` và `respondOnce()` sẽ throw lỗi nếu bạn kết hợp chúng. Hãy bỏ bộ lọc response, hoặc không đặt `fetchResponse` để mock có thể đọc response từ backend rồi thay thế nó.
+
+Bạn nên lưu trữ các response tùy chỉnh trong các file fixture để có thể import chúng trong bài kiểm thử như sau:
 
 ```js
-// yêu cầu Node.js v16.14.0 trở lên để hỗ trợ khẳng định import JSON
-import responseFixture from './__fixtures__/apiResponse.json' assert { type: 'json' }
+import responseFixture from './__fixtures__/apiResponse.json' with { type: 'json' }
 mock.respond(responseFixture)
 ```
 
-### Giả lập tài nguyên văn bản
+### Mock tài nguyên văn bản
 
-Nếu bạn muốn sửa đổi tài nguyên văn bản như tệp JavaScript, CSS hoặc các tài nguyên dựa trên văn bản khác, bạn có thể chỉ cần truyền vào một đường dẫn tệp và WebdriverIO sẽ thay thế tài nguyên gốc bằng nó, ví dụ:
+Nếu bạn muốn sửa đổi các tài nguyên văn bản như JavaScript, file CSS hoặc các tài nguyên dạng văn bản khác, bạn chỉ cần truyền vào một đường dẫn file và WebdriverIO sẽ thay thế tài nguyên gốc bằng nó, ví dụ:
 
 ```js
-const scriptMock = await browser.mock('**/script.min.js')
+const scriptMock = await browser.mock('*/script.min.js')
 scriptMock.respond('./tests/fixtures/script.js')
 
-// hoặc phản hồi với JS tùy chỉnh của bạn
+// hoặc trả về với JS tùy chỉnh của bạn
 scriptMock.respond('alert("I am a mocked resource")')
 ```
 
 ### Chuyển hướng tài nguyên web
 
-Bạn cũng có thể thay thế một tài nguyên web bằng một tài nguyên web khác nếu phản hồi mong muốn của bạn đã được lưu trữ trên web. Điều này hoạt động với các tài nguyên trang riêng lẻ cũng như với một trang web, ví dụ:
+Bạn cũng có thể thay thế một tài nguyên web bằng một tài nguyên web khác nếu response mong muốn của bạn đã được lưu trữ trên web. Cách này hoạt động với từng tài nguyên riêng lẻ của trang cũng như với chính trang web, ví dụ:
 
 ```js
 const pageMock = await browser.mock('https://google.com/')
 await pageMock.respond('https://webdriver.io')
 await browser.url('https://google.com')
-console.log(await browser.getTitle()) // returns "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
+console.log(await browser.getTitle()) // trả về "WebdriverIO · Next-gen browser and mobile automation test framework for Node.js"
 ```
 
-### Phản hồi động
+### Response động
 
-Nếu phản hồi giả lập của bạn phụ thuộc vào phản hồi tài nguyên gốc, bạn cũng có thể sửa đổi động tài nguyên bằng cách truyền vào một hàm nhận phản hồi gốc làm tham số và thiết lập giả lập dựa trên giá trị trả về, ví dụ:
+Nếu mock response của bạn phụ thuộc vào response gốc của tài nguyên, bạn cũng có thể sửa đổi tài nguyên một cách động bằng cách truyền vào một hàm nhận response gốc làm tham số và thiết lập mock dựa trên giá trị trả về, ví dụ:
 
 ```js
 const mock = await browser.mock('https://todo-backend-express-knex.herokuapp.com/', {
@@ -131,7 +154,7 @@ await browser.url('https://todobackend.com/client/index.html?https://todo-backen
 
 await $('#todo-list li').waitForExist()
 console.log(await $$('#todo-list li label').map((el) => el.getText()))
-// returns
+// trả về
 // [
 //   '0',  '1',  '2',  '19', '20',
 //   '21', '3',  '4',  '5',  '6',
@@ -141,9 +164,9 @@ console.log(await $$('#todo-list li label').map((el) => el.getText()))
 // ]
 ```
 
-## Hủy bỏ giả lập
+## Hủy mock
 
-Thay vì trả về một phản hồi tùy chỉnh, bạn cũng có thể chỉ hủy bỏ yêu cầu với một trong các lỗi HTTP sau:
+Thay vì trả về một response tùy chỉnh, bạn cũng có thể hủy request với một trong các lỗi HTTP sau:
 
 - Failed
 - Aborted
@@ -160,20 +183,20 @@ Thay vì trả về một phản hồi tùy chỉnh, bạn cũng có thể chỉ
 - BlockedByClient
 - BlockedByResponse
 
-Điều này rất hữu ích nếu bạn muốn chặn các script của bên thứ 3 từ trang của bạn mà có ảnh hưởng tiêu cực đến bài kiểm thử chức năng của bạn. Bạn có thể hủy bỏ một giả lập bằng cách gọi `abort` hoặc `abortOnce`, ví dụ:
+Điều này rất hữu ích nếu bạn muốn chặn các script bên thứ 3 trên trang có ảnh hưởng tiêu cực đến bài kiểm thử chức năng của bạn. Bạn có thể hủy một mock bằng cách gọi `abort` hoặc `abortOnce`, ví dụ:
 
 ```js
-const mock = await browser.mock('https://www.google-analytics.com/**')
+const mock = await browser.mock('https://www.google-analytics.com/*')
 mock.abort('Failed')
 ```
 
-## Theo dõi
+## Spy
 
-Mỗi giả lập tự động là một theo dõi (spy) đếm số lượng yêu cầu mà trình duyệt đã gửi đến tài nguyên đó. Nếu bạn không áp dụng một phản hồi tùy chỉnh hoặc lý do hủy bỏ cho giả lập, nó sẽ tiếp tục với phản hồi mặc định mà bạn thường nhận được. Điều này cho phép bạn kiểm tra bao nhiêu lần trình duyệt đã thực hiện yêu cầu, ví dụ: đến một điểm cuối API nhất định.
+Mỗi mock tự động là một spy đếm số lượng request mà trình duyệt đã gửi tới tài nguyên đó. Nếu bạn không áp dụng response tùy chỉnh hoặc lý do hủy cho mock, nó sẽ tiếp tục với response mặc định mà bạn thường nhận được. Điều này cho phép bạn kiểm tra trình duyệt đã gửi request bao nhiêu lần, ví dụ tới một API endpoint nhất định.
 
 ```js
-const mock = await browser.mock('**/user', { method: 'post' })
-console.log(mock.calls.length) // returns 0
+const mock = await browser.mock('*/user', { method: 'post' })
+console.log(mock.calls.length) // trả về 0
 
 // đăng ký người dùng
 await $('#username').setValue('randomUser')
@@ -181,11 +204,39 @@ await $('password').setValue('password123')
 await $('password_repeat').setValue('password123')
 await $('button[type="submit"]').click()
 
-// kiểm tra xem yêu cầu API đã được thực hiện chưa
+// kiểm tra xem API request đã được gửi chưa
 expect(mock.calls.length).toBe(1)
 
-// khẳng định phản hồi
+// kiểm tra response
 expect(mock.calls[0].body).toEqual({ success: true })
 ```
 
-Nếu bạn cần chờ đến khi một yêu cầu phù hợp đã được phản hồi, sử dụng `mock.waitForResponse(options)`. Xem tài liệu tham khảo API: [waitForResponse](/docs/api/mock/waitForResponse).
+Nếu bạn cần đợi cho đến khi một request khớp nhận được response, hãy dùng `mock.waitForResponse(options)`. Xem tài liệu API: [waitForResponse](/docs/api/mock/waitForResponse).
+
+## Multi-remote
+
+Trên một trình duyệt [multi-remote](/docs/multiremote), `mock()` trả về một `MultiRemoteMock` thay vì một `Mock`. Các phương thức như `respond()` và `restore()` chạy trên mọi instance. `waitForResponse()` đợi cho đến khi mọi instance đều có một response khớp. Các request được ghi lại vẫn nằm trên mock của trình duyệt tương ứng:
+
+```ts
+const mock = await browser.mock('*/user', { method: 'post' })
+mock.respond({ success: true })
+
+// đăng ký người dùng trên mọi trình duyệt để mỗi session đều gửi request
+await browser.$('#username').setValue('randomUser')
+await browser.$('#password').setValue('password123')
+await browser.$('#password_repeat').setValue('password123')
+await browser.$('button[type="submit"]').click()
+
+await mock.waitForResponse()
+
+expect(mock.getInstance('myChromeBrowser').calls).toHaveLength(1)
+expect(mock.getInstance('myFirefoxBrowser').calls).toHaveLength(1)
+```
+
+`mock.instances` liệt kê các tên đó theo thứ tự các mock được tạo. `getInstance` throw lỗi `Multi-remote object has no instance named "<name>"` khi tên không có trong danh sách đó. Một mock được tạo từ `browser.select('myFirefoxBrowser', 'myChromeBrowser')` liệt kê Firefox trước, điều này có thể khác với `browser.instances`.
+
+Để stub chỉ một trình duyệt, hãy gọi `mock()` trên instance đó:
+
+```ts
+const chromeOnly = await browser.getInstance('myChromeBrowser').mock('*/user')
+```

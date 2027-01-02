@@ -1,54 +1,53 @@
 ---
 id: sponsor
-title: Trở thành nhà tài trợ cho WebdriverIO
+title: Trở thành Nhà tài trợ của WebdriverIO
+description: "Hỗ trợ tài chính cho WebdriverIO với tư cách doanh nghiệp hoặc cá nhân thông qua GitHub Sponsors, Tidelift hoặc OpenCollective, và xem các quyền lợi theo từng cấp độ."
 ---
 
-WebdriverIO, một dự án mã nguồn mở theo giấy phép MIT, được cung cấp miễn phí để sử dụng. Tính bền vững của hệ sinh thái rộng lớn này, cùng với việc phát triển các tính năng mới, được thực hiện nhờ vào sự hỗ trợ tài chính hào phóng từ các nhà tài trợ của chúng tôi, những người đóng góp đáng kể vào việc duy trì và phát triển liên tục của dự án.
+WebdriverIO, một dự án mã nguồn mở theo giấy phép MIT, được cung cấp miễn phí để sử dụng. Sự bền vững của hệ sinh thái rộng lớn này, cùng với việc phát triển các tính năng đổi mới, có được là nhờ sự hỗ trợ tài chính hào phóng từ các nhà tài trợ của chúng tôi, những người đóng góp đáng kể vào việc duy trì và phát triển liên tục của dự án.
 
-## Cách để tài trợ​
-Việc tài trợ có thể được thực hiện thông qua [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) hoặc [OpenCollective](https://opencollective.com/webdriverio). Hóa đơn có thể được cung cấp thông qua hệ thống thanh toán của GitHub. Cả tài trợ định kỳ hàng tháng và quyên góp một lần đều được chấp nhận. Tài trợ định kỳ được quyền đặt logo như đã nêu trong Các Cấp Tài Trợ.
+## Cách tài trợ​
+Việc tài trợ có thể được thực hiện qua [GitHub Sponsors](https://github.com/sponsors/webdriverio), [Tidelift](enterprise) hoặc [OpenCollective](https://opencollective.com/webdriverio). Hóa đơn có thể được lấy thông qua hệ thống thanh toán của GitHub. Chúng tôi chấp nhận cả tài trợ định kỳ hàng tháng và quyên góp một lần. Các khoản tài trợ định kỳ được hưởng quyền đặt logo như quy định trong các Cấp độ Tài trợ.
 
-Nếu bạn có thắc mắc về các cấp độ, hậu cần thanh toán, hoặc dữ liệu hiển thị của nhà tài trợ, vui lòng liên hệ [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
+Nếu bạn có câu hỏi về các cấp độ, thủ tục thanh toán hoặc dữ liệu về mức độ hiển thị của nhà tài trợ, vui lòng liên hệ [sponsor@webdriver.io](mailto:sponsor@webdriver.io).
 
-Bạn cũng có thể ghé thăm [Cửa hàng Swag](https://shop.webdriver.io/) của WebdriverIO, nơi tất cả thu nhập từ việc mua hàng sẽ được đưa trở lại vào việc phát triển dự án.
+Bạn cũng có thể ghé thăm [Cửa hàng Swag](https://shop.webdriver.io/) của WebdriverIO, nơi toàn bộ lợi nhuận từ các đơn hàng sẽ được dùng lại cho việc phát triển dự án.
 
-## Tài trợ WebdriverIO với tư cách là một Doanh nghiệp​
-Tài trợ cho WebdriverIO giúp bạn được tiếp cận rộng rãi thông qua trang web của chúng tôi (hơn 60 nghìn lượt xem mỗi tháng) và README của dự án GitHub. Ngoài ra, hỗ trợ OSS cải thiện danh tiếng của thương hiệu của bạn, đây là một tài sản quan trọng đối với bất kỳ công ty nào tương tác với các nhà phát triển.
+## Tài trợ WebdriverIO với tư cách Doanh nghiệp​
+Tài trợ cho WebdriverIO mang lại cho bạn khả năng hiển thị lớn thông qua trang web của chúng tôi (hơn 60 nghìn lượt xem trang mỗi tháng) và các tệp README của dự án trên GitHub. Ngoài ra, việc hỗ trợ OSS giúp nâng cao uy tín thương hiệu của bạn, đây là một tài sản quan trọng đối với bất kỳ công ty nào có tương tác với các nhà phát triển.
 
-Nếu bạn đang sử dụng WebdriverIO để kiểm thử một sản phẩm tạo ra doanh thu, việc tài trợ cho sự phát triển của WebdriverIO là hợp lý về mặt kinh doanh: nó đảm bảo rằng dự án mà sản phẩm của bạn dựa vào vẫn khỏe mạnh và được bảo trì tích cực. Việc xuất hiện và hình ảnh thương hiệu tích cực trong cộng đồng WebdriverIO cũng giúp bạn dễ dàng thu hút và tuyển dụng các nhà phát triển và kỹ sư QA có kinh nghiệm với WebdriverIO.
+Nếu bạn đang sử dụng WebdriverIO để kiểm thử một sản phẩm tạo ra doanh thu, việc tài trợ cho sự phát triển của WebdriverIO là một quyết định kinh doanh hợp lý: nó đảm bảo rằng dự án mà sản phẩm của bạn phụ thuộc vào luôn ổn định và được bảo trì tích cực. Khả năng hiển thị và hình ảnh thương hiệu tích cực trong cộng đồng WebdriverIO cũng giúp bạn dễ dàng thu hút và tuyển dụng các nhà phát triển và kỹ sư QA có kinh nghiệm với WebdriverIO.
 
-__Lưu ý:__ Chúng tôi không chấp nhận đóng góp từ các trang web cờ bạc, dịch vụ viết bài, nhóm chính trị, nhóm thù ghét, trang web giải trí người lớn, hoặc bất kỳ tổ chức nào mà chúng tôi không tin là đang đóng góp cho lợi ích của dự án. Chúng tôi không cung cấp quảng cáo, chúng tôi là một dự án mã nguồn mở đang tìm kiếm hỗ trợ tài chính từ người dùng của mình.
+__Lưu ý:__ Chúng tôi không chấp nhận các khoản quyên góp từ các trang web cờ bạc, dịch vụ viết bài thuê, các nhóm chính trị, các nhóm thù địch, các trang web giải trí người lớn, hoặc bất kỳ tổ chức nào khác mà chúng tôi không tin là đang đóng góp vì lợi ích của dự án. Chúng tôi không cung cấp dịch vụ quảng cáo, chúng tôi là một dự án mã nguồn mở đang tìm kiếm sự hỗ trợ tài chính từ người dùng của mình.
 
-## Tài trợ WebdriverIO với tư cách là Cá nhân​
-Nếu bạn là một người dùng cá nhân và đã thích sự hiệu quả khi sử dụng WebdriverIO, hãy cân nhắc quyên góp như một dấu hiệu đánh giá cao - giống như mời chúng tôi uống cà phê thỉnh thoảng. Nhiều thành viên trong nhóm của chúng tôi chấp nhận tài trợ và quyên góp thông qua GitHub Sponsors.
+## Tài trợ WebdriverIO với tư cách Cá nhân​
+Nếu bạn là người dùng cá nhân và hài lòng với năng suất mà WebdriverIO mang lại, hãy cân nhắc quyên góp như một lời cảm ơn - giống như thỉnh thoảng mời chúng tôi một ly cà phê. Nhiều thành viên trong nhóm của chúng tôi nhận tài trợ và quyên góp qua GitHub Sponsors.
 
-Bạn cũng có thể thử thuyết phục công ty của bạn tài trợ cho WebdriverIO như một doanh nghiệp. Điều này có thể không dễ dàng, nhưng tài trợ doanh nghiệp thường tạo ra tác động lớn hơn nhiều đối với tính bền vững của các dự án OSS so với quyên góp cá nhân, vì vậy bạn sẽ giúp chúng tôi nhiều hơn nếu bạn thành công.
+Bạn cũng có thể thử thuyết phục công ty của mình tài trợ cho WebdriverIO với tư cách doanh nghiệp. Điều này có thể không dễ dàng, nhưng tài trợ từ doanh nghiệp thường có tác động lớn hơn nhiều đến sự bền vững của các dự án OSS so với quyên góp cá nhân, vì vậy bạn sẽ giúp chúng tôi nhiều hơn nếu thành công.
 
-## Lợi ích của các Cấp Tài Trợ​
+## Quyền lợi theo Cấp độ​
 
-- __💎 Premium (USD $1000/tháng hoặc cao hơn):__
-  - Giới hạn hai nhà tài trợ toàn cầu
-  - Đặt logo độc quyền trên nếp gấp trên trang chủ của webdriver.io (~2.8k khách truy cập duy nhất mỗi ngày).
-  - Vị trí logo nổi bật nhất ở tất cả các vị trí từ các cấp độ bên dưới.
-  - Đảm bảo độc quyền trong ít nhất một năm, trong thời gian đó không có đơn vị nào khác có thể "đặt giá cao hơn" hoặc thay thế họ, đảm bảo một khoảng thời gian cố định cho quan hệ đối tác và khả năng hiển thị.
-- __🥇 Gold (USD $500 / tháng):__
-  - Đặt logo lớn trên trang chủ của [webdriver.io](https://webdriver.io/)
-  - Đặt logo lớn trong [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) của kho lưu trữ [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
-- __🥈 Silver (USD $250 / tháng):__
-  - Đặt logo vừa trên trang nhà tài trợ này
-  - Đặt logo vừa trong [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) của kho lưu trữ [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
-- __🥉 Bronze (USD $100 / tháng):__
-  - Tên hoặc logo công ty của bạn (nhỏ) sẽ được đặt trong [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio), [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
-- __🍺 Generous Backer (USD $50 / tháng):__
-  - Tên của bạn sẽ được liệt kê trong mục "Generous Backers" trong [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio), [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
-- __☕️ Individual Backer (USD $5 / tháng):__
+- __<TierIcon tier="premium" /> Premium (USD $1000/tháng hoặc cao hơn):__
+  - Giới hạn hai nhà tài trợ trên toàn cầu
+  - Vị trí logo độc quyền ở phần đầu trang (above-the-fold) trên trang chủ của webdriver.io (~2,8 nghìn khách truy cập duy nhất mỗi ngày).
+  - Vị trí logo nổi bật nhất ở tất cả các vị trí thuộc các cấp độ bên dưới.
+  - Đảm bảo độc quyền trong tối thiểu một năm, trong thời gian đó không có tổ chức nào khác có thể "trả giá cao hơn" hoặc thay thế, đảm bảo một khoảng thời gian hợp tác và hiển thị cố định.
+- __<TierIcon tier="gold" /> Gold (USD $500 / tháng):__
+  - Vị trí logo lớn trên trang chủ của [webdriver.io](https://webdriver.io/)
+  - Vị trí logo lớn trong [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) của kho lưu trữ [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
+- __<TierIcon tier="silver" /> Silver (USD $250 / tháng):__
+  - Vị trí logo cỡ vừa trên trang nhà tài trợ này
+  - Vị trí logo cỡ vừa trong [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) của kho lưu trữ [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
+- __<TierIcon tier="bronze" /> Bronze (USD $100 / tháng):__
+  - Tên hoặc logo công ty của bạn (cỡ nhỏ) sẽ được đặt trong các tệp [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio), [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
+- __<TierIcon tier="backer" /> Generous Backer (USD $50 / tháng):__
+  - Tên của bạn sẽ được liệt kê trong mục "Generous Backers" ở các tệp [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio), [`README.md`](https://github.com/webdriverio/webdriverio/blob/main/README.md) và [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md).
+- __<TierIcon tier="individual" /> Individual Backer (USD $5 / tháng):__
   - Tên được liệt kê trong tệp [`BACKERS.md`](https://github.com/webdriverio/webdriverio/blob/main/BACKERS.md) của kho lưu trữ [`webdriverio/webdriverio`](https://github.com/webdriverio/webdriverio).
 
----
+## Các Nhà tài trợ Hiện tại
 
-## Nhà tài trợ hiện tại
-
-### 💎 Premium
+### Premium <TierIcon tier="premium" /> {#premium}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/browserstack_black.svg"
@@ -58,20 +57,20 @@ Bạn cũng có thể thử thuyết phục công ty của bạn tài trợ cho 
     link="https://www.browserstack.com/automation-webdriverio"
 />
 
-<br />
-<br />
-
-### 🥇 Gold
-
 <ImageSwitcher
-    lightImageSrc="/img/sponsors/jetify_black.png"
-    darkImageSrc="/img/sponsors/jetify_white.png"
-    alt="Jetify"
-    link="https://www.jetify.com/"
-    width="250"
+    lightImageSrc="/img/sponsors/momentic_black.svg"
+    darkImageSrc="/img/sponsors/momentic_white.svg"
+    alt="Momentic"
     target="_blank"
-    style={{ marginRight: '20px', position: 'relative', top: '8px' }}
+    link="https://momentic.ai/"
+    width="300"
+    style={{ marginLeft: '30px', position: 'relative', top: '6px' }}
 />
+
+<br />
+<br />
+
+### Gold <TierIcon tier="gold" /> {#gold}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/testmu_ai_black.svg"
@@ -86,7 +85,7 @@ Trở thành [Nhà tài trợ Gold](https://opencollective.com/webdriverio/contr
 
 <br />
 
-### 🥈 Silver
+### Silver <TierIcon tier="silver" /> {#silver}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/testingbot.svg"
@@ -97,11 +96,20 @@ Trở thành [Nhà tài trợ Gold](https://opencollective.com/webdriverio/contr
     target="_blank"
 />
 
+<ImageSwitcher
+    lightImageSrc="/img/sponsors/sap.png"
+    darkImageSrc="/img/sponsors/sap.png"
+    alt="SAP"
+    link="https://www.sap.com/"
+    width="150"
+    target="_blank"
+/>
+
 Trở thành [Nhà tài trợ Silver](https://opencollective.com/webdriverio/contribute/silver-sponsor-69223/checkout?interval=month&amount=250&contributeAs=me).
 
 <br />
 
-### 🥉 Bronze
+### Bronze <TierIcon tier="bronze" /> {#bronze}
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/eslint_black.svg"
@@ -121,14 +129,32 @@ Trở thành [Nhà tài trợ Silver](https://opencollective.com/webdriverio/con
     width="150"
 />
 
+<ImageSwitcher
+    lightImageSrc="/img/sponsors/rapidproxy.png"
+    darkImageSrc="/img/sponsors/rapidproxy.png"
+    alt="Rapidproxy"
+    target="_blank"
+    link="https://www.rapidproxy.io/?ref=webdriverio"
+    width="200"
+/>
+
+<ImageSwitcher
+    lightImageSrc="/img/sponsors/testrelic_black.svg"
+    darkImageSrc="/img/sponsors/testrelic_white.svg"
+    alt="Testrelic AI"
+    target="_blank"
+    link="https://testrelic.ai/"
+    width="200"
+/>
+
 Trở thành [Nhà tài trợ Bronze](https://opencollective.com/webdriverio/contribute/bronze-sponsor-69224/checkout?interval=month&amount=100&contributeAs=me).
 
 <br />
 <br />
 
-### 🙇 Nhà tài trợ Đáng chú ý trong quá khứ
+### Các Nhà tài trợ Tiêu biểu Trước đây <TierIcon tier="past" /> {#past}
 
-Chúng tôi biết ơn sự hỗ trợ của tất cả các nhà tài trợ! Dưới đây là một số công ty đã hỗ trợ WebdriverIO trong quá khứ.
+Chúng tôi xin chân thành cảm ơn sự hỗ trợ của tất cả các nhà tài trợ! Dưới đây là một số công ty đã từng hỗ trợ WebdriverIO trong quá khứ.
 
 <ImageSwitcher
     lightImageSrc="/img/sponsors/saucelabs_black.svg"

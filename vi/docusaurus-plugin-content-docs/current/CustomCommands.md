@@ -1,43 +1,54 @@
 ---
 id: customcommands
 title: Lệnh Tùy Chỉnh
+description: "Thêm các lệnh browser và element của riêng bạn bằng addCommand, ghi đè các lệnh hiện có và mở rộng các định nghĩa kiểu TypeScript."
 ---
 
-Nếu bạn muốn mở rộng thể hiện `browser` với bộ lệnh riêng của mình, phương thức `addCommand` của trình duyệt sẽ giúp bạn. Bạn có thể viết lệnh của mình theo cách không đồng bộ, giống như trong các thông số kỹ thuật của bạn.
+Nếu bạn muốn mở rộng instance `browser` với bộ lệnh của riêng mình, phương thức `addCommand` của browser sẽ giúp bạn làm điều đó. Bạn có thể viết lệnh theo cách bất đồng bộ, giống như trong các spec của bạn.
 
 ## Tham số
 
 ### Tên Lệnh
 
-Một tên định nghĩa lệnh và sẽ được đính kèm vào phạm vi của trình duyệt hoặc phần tử.
+<Option type="String">
 
-Kiểu: `String`
+Tên định nghĩa lệnh và sẽ được gắn vào phạm vi browser hoặc element.
+
+</Option>
 
 ### Hàm Tùy Chỉnh
 
-Một hàm được thực thi khi lệnh được gọi. Phạm vi `this` là [`WebdriverIO.Browser`](/docs/api/browser) hoặc [`WebdriverIO.Element`](/docs/api/element) tùy thuộc vào việc lệnh được đính kèm vào phạm vi trình duyệt hay phần tử.
+<Option type="Function">
 
-Kiểu: `Function`
+Hàm được thực thi khi lệnh được gọi. Phạm vi `this` là [`WebdriverIO.Browser`](/docs/api/browser), [`WebdriverIO.Element`](/docs/api/element) hoặc `WebdriverIO.BrowsingContext`, tùy thuộc vào việc lệnh được gắn vào browser, vào element hay vào browsing context.
+
+</Option>
 
 ### Tùy chọn
 
-Đối tượng với các tùy chọn cấu hình sửa đổi hành vi của lệnh tùy chỉnh
+Đối tượng chứa các tùy chọn cấu hình để điều chỉnh hành vi của lệnh tùy chỉnh
 
-#### Phạm vi đích
+#### Phạm vi Đích
 
-Cờ để quyết định liệu có nên gắn lệnh vào phạm vi trình duyệt hay phạm vi phần tử. Nếu được đặt thành `true`, lệnh sẽ là lệnh cho phần tử.
+<Option type="Boolean" default="false" name="attachToElement">
 
-Tên Tùy Chọn: `attachToElement`
-Kiểu: `Boolean`<br />
-Mặc định: `false`
+Cờ để quyết định có gắn lệnh vào phạm vi browser hay element. Nếu được đặt thành `true`, lệnh sẽ là một lệnh element.
+
+</Option>
+
+<Option type="Boolean" default="false" name="attachToBrowsingContext">
+
+Cờ để gắn lệnh vào mọi browsing context: các tab, cửa sổ và frame mà `browser.url()`, `browser.newWindow()`, `browser.browsingContexts()` và `context.frame()` trả về trong một phiên WebDriver BiDi. Không thể kết hợp với `attachToElement`. Xem [Browsing contexts](#browsing-contexts).
+
+</Option>
 
 #### Vô hiệu hóa implicitWait
 
-Cờ để quyết định liệu có nên chờ ngầm định cho phần tử tồn tại trước khi gọi lệnh tùy chỉnh hay không.
+<Option type="Boolean" default="false" name="disableElementImplicitWait">
 
-Tên Tùy Chọn: `disableElementImplicitWait`
-Kiểu: `Boolean`<br />
-Mặc định: `false`
+Cờ để quyết định có chờ ngầm định cho element tồn tại trước khi gọi lệnh tùy chỉnh hay không.
+
+</Option>
 
 ## Ví dụ
 
@@ -45,7 +56,7 @@ Ví dụ này cho thấy cách thêm một lệnh mới trả về URL hiện t�
 
 ```js
 browser.addCommand('getUrlAndTitle', async function (customVar) {
-    // `this` đề cập đến phạm vi `browser`
+    // `this` tham chiếu đến phạm vi `browser`
     return {
         url: await this.getUrl(),
         title: await this.getTitle(),
@@ -54,7 +65,7 @@ browser.addCommand('getUrlAndTitle', async function (customVar) {
 })
 ```
 
-Ngoài ra, bạn có thể mở rộng thể hiện phần tử với bộ lệnh riêng của mình, bằng cách truyền `true` làm đối số cuối cùng. Phạm vi (`this`) trong trường hợp này là một đối tượng [`WebdriverIO.Element`](/docs/api/element).
+Ngoài ra, bạn có thể mở rộng instance element với bộ lệnh của riêng mình bằng cách đặt `attachToElement` thành `true`. Phạm vi (`this`) trong trường hợp này là một đối tượng [`WebdriverIO.Element`](/docs/api/element).
 
 ```js
 browser.addCommand("waitAndClick", async function () {
@@ -64,7 +75,7 @@ browser.addCommand("waitAndClick", async function () {
 }, { attachToElement: true })
 ```
 
-Theo mặc định, các lệnh tùy chỉnh cho phần tử sẽ chờ phần tử tồn tại trước khi gọi lệnh tùy chỉnh. Mặc dù hầu hết thời gian điều này là mong muốn, nếu không, nó có thể bị vô hiệu hóa với `disableImplicitWait`:
+Theo mặc định, các lệnh tùy chỉnh của element sẽ chờ element tồn tại trước khi gọi lệnh tùy chỉnh. Mặc dù hầu hết thời gian điều này là mong muốn, nếu không, bạn có thể vô hiệu hóa nó bằng `disableImplicitWait`:
 
 ```js
 browser.addCommand("waitAndClick", async function () {
@@ -74,10 +85,9 @@ browser.addCommand("waitAndClick", async function () {
 }, { attachToElement: true, disableElementImplicitWait: true })
 ```
 
+Lệnh tùy chỉnh cho bạn cơ hội gói một chuỗi lệnh cụ thể mà bạn thường xuyên sử dụng thành một lệnh gọi duy nhất. Bạn có thể định nghĩa lệnh tùy chỉnh ở bất kỳ điểm nào trong bộ test của mình; chỉ cần đảm bảo rằng lệnh được định nghĩa *trước* lần sử dụng đầu tiên. (Hook `before` trong `wdio.conf.js` của bạn là một nơi tốt để tạo chúng.)
 
-Lệnh tùy chỉnh cho bạn cơ hội để gộp một chuỗi lệnh cụ thể mà bạn thường xuyên sử dụng thành một lần gọi. Bạn có thể định nghĩa các lệnh tùy chỉnh tại bất kỳ thời điểm nào trong bộ thử nghiệm của mình; chỉ cần đảm bảo rằng lệnh được định nghĩa *trước* khi sử dụng lần đầu tiên. (Hook `before` trong tệp `wdio.conf.js` của bạn là một nơi tốt để tạo chúng.)
-
-Khi đã được định nghĩa, bạn có thể sử dụng chúng như sau:
+Sau khi được định nghĩa, bạn có thể sử dụng chúng như sau:
 
 ```js
 it('should use my custom command', async () => {
@@ -90,7 +100,7 @@ it('should use my custom command', async () => {
 })
 ```
 
-__Lưu ý:__ Nếu bạn đăng ký một lệnh tùy chỉnh cho phạm vi `browser`, lệnh sẽ không thể truy cập được cho các phần tử. Tương tự, nếu bạn đăng ký một lệnh cho phạm vi phần tử, nó sẽ không thể truy cập được trong phạm vi `browser`:
+__Lưu ý:__ Nếu bạn đăng ký một lệnh tùy chỉnh vào phạm vi `browser`, lệnh đó sẽ không thể truy cập được từ các element. Tương tự, nếu bạn đăng ký một lệnh vào phạm vi element, nó sẽ không thể truy cập được trong phạm vi `browser`:
 
 ```js
 browser.addCommand("myCustomBrowserCommand", () => { return 1 })
@@ -109,7 +119,7 @@ console.log(typeof browser.myCustomElementCommand2) // xuất ra "undefined"
 console.log(await elem3.myCustomElementCommand2('foobar')) // xuất ra "2"
 ```
 
-__Lưu ý:__ Nếu bạn cần liên kết một lệnh tùy chỉnh, lệnh nên kết thúc bằng `$`,
+__Lưu ý:__ Nếu bạn cần xâu chuỗi (chain) một lệnh tùy chỉnh, lệnh đó nên kết thúc bằng `$`,
 
 ```js
 browser.addCommand("user$", (locator) => { return ele })
@@ -117,23 +127,44 @@ browser.addCommand("user$", (locator) => { return ele }, { attachToElement: true
 await browser.user$('foo').user$('bar').click()
 ```
 
-Hãy cẩn thận để không quá tải phạm vi `browser` với quá nhiều lệnh tùy chỉnh.
+Hãy cẩn thận để không làm quá tải phạm vi `browser` với quá nhiều lệnh tùy chỉnh.
 
-Chúng tôi khuyên bạn nên định nghĩa logic tùy chỉnh trong [page objects](pageobjects), để chúng gắn với một trang cụ thể.
+Chúng tôi khuyên bạn nên định nghĩa logic tùy chỉnh trong [page objects](pageobjects), để chúng được gắn với một trang cụ thể.
 
-### Multiremote
+### Browsing contexts
 
-`addCommand` hoạt động tương tự đối với multiremote, ngoại trừ lệnh mới sẽ lan xuống các thể hiện con. Bạn phải cẩn thận khi sử dụng đối tượng `this` vì `browser` multiremote và các thể hiện con của nó có `this` khác nhau.
+Trong một phiên WebDriver BiDi, mỗi tab, cửa sổ và frame đều là một `WebdriverIO.BrowsingContext`. Đặt `attachToBrowsingContext` thành `true` để thêm một lệnh vào tất cả chúng. Phạm vi (`this`) là context mà lệnh được gọi trên đó, và `this.browser` là browser mà context đó thuộc về:
 
-Ví dụ này cho thấy cách thêm một lệnh mới cho multiremote.
+```js
+browser.addCommand('heading', async function () {
+    // `this` là tab, cửa sổ hoặc frame
+    return this.$('h1').getText()
+}, { attachToBrowsingContext: true })
+
+const page = await browser.url('https://webdriver.io')
+console.log(await page.heading())
+
+const frame = await page.frame('iframe')
+console.log(await frame.heading())
+```
+
+Lệnh có sẵn trên các context đã tồn tại và trên mọi context được tạo sau đó, bao gồm cả các frame từ origin khác. Một lệnh chỉ có ý nghĩa đối với tab hoặc cửa sổ có thể kiểm tra `this.isFrame`.
+
+Gọi `addCommand` và `overwriteCommand` trực tiếp trên một browsing context sẽ ném ra lỗi. Hãy đăng ký lệnh trên browser.
+
+### Multi-remote
+
+`addCommand` hoạt động theo cách tương tự cho multi-remote, ngoại trừ việc lệnh mới sẽ được truyền xuống các instance con. Bạn cần chú ý khi sử dụng đối tượng `this` vì `browser` multi-remote và các instance con của nó có `this` khác nhau.
+
+Ví dụ này cho thấy cách thêm một lệnh mới cho multi-remote.
 
 ```js
 import { multiRemoteBrowser } from '@wdio/globals'
 
 multiRemoteBrowser.addCommand('getUrlAndTitle', async function (this: WebdriverIO.MultiRemoteBrowser, customVar: any) {
-    // `this` đề cập đến:
-    //      - Phạm vi MultiRemoteBrowser cho trình duyệt
-    //      - Phạm vi Browser cho các thể hiện
+    // `this` tham chiếu đến:
+    //      - Phạm vi MultiRemoteBrowser đối với browser
+    //      - Phạm vi Browser đối với các instance
     return {
         url: await this.getUrl(),
         title: await this.getTitle(),
@@ -163,14 +194,14 @@ multiRemoteBrowser.getInstance('browserA').getUrlAndTitle()
 */
 ```
 
-## Mở rộng định nghĩa kiểu
+## Mở rộng Định nghĩa Kiểu
 
-Với TypeScript, dễ dàng mở rộng các giao diện WebdriverIO. Thêm kiểu cho các lệnh tùy chỉnh của bạn như sau:
+Với TypeScript, việc mở rộng các interface của WebdriverIO rất dễ dàng. Thêm kiểu cho các lệnh tùy chỉnh của bạn như sau:
 
-1. Tạo một tệp định nghĩa kiểu (ví dụ: `./src/types/wdio.d.ts`)
-2. a. Nếu sử dụng tệp định nghĩa kiểu theo kiểu module (sử dụng import/export và `declare global WebdriverIO` trong tệp định nghĩa kiểu), hãy đảm bảo bao gồm đường dẫn tệp trong thuộc tính `include` của `tsconfig.json`.
+1. Tạo một file định nghĩa kiểu (ví dụ: `./src/types/wdio.d.ts`)
+2. a. Nếu sử dụng file định nghĩa kiểu dạng module (sử dụng import/export và `declare global WebdriverIO` trong file định nghĩa kiểu), hãy đảm bảo bao gồm đường dẫn file trong thuộc tính `include` của `tsconfig.json`.
 
-   b. Nếu sử dụng các tệp định nghĩa kiểu theo kiểu môi trường xung quanh (không có import/export trong các tệp định nghĩa kiểu và `declare namespace WebdriverIO` cho các lệnh tùy chỉnh), hãy đảm bảo `tsconfig.json` *không* chứa bất kỳ phần `include` nào, vì điều này sẽ khiến tất cả các tệp định nghĩa kiểu không được liệt kê trong phần `include` không được TypeScript nhận diện.
+   b. Nếu sử dụng file định nghĩa kiểu dạng ambient (không có import/export trong file định nghĩa kiểu và dùng `declare namespace WebdriverIO` cho các lệnh tùy chỉnh), hãy đảm bảo `tsconfig.json` *không* chứa bất kỳ phần `include` nào, vì điều này sẽ khiến tất cả các file định nghĩa kiểu không được liệt kê trong phần `include` không được TypeScript nhận diện.
 
 <Tabs
   defaultValue="modules"
@@ -203,7 +234,7 @@ Với TypeScript, dễ dàng mở rộng các giao diện WebdriverIO. Thêm ki�
 </TabItem>
 </Tabs>
 
-3. Thêm định nghĩa cho các lệnh của bạn theo chế độ thực thi.
+3. Thêm định nghĩa cho các lệnh của bạn theo chế độ thực thi của bạn.
 
 <Tabs
   defaultValue="modules"
@@ -228,6 +259,10 @@ declare global {
         interface Element {
             elementCustomCommand: (arg: any) => Promise<number>
         }
+
+        interface BrowsingContext {
+            contextCustomCommand: (arg: any) => Promise<string>
+        }
     }
 }
 ```
@@ -248,17 +283,21 @@ declare namespace WebdriverIO {
     interface Element {
         elementCustomCommand: (arg: any) => Promise<number>
     }
+
+    interface BrowsingContext {
+        contextCustomCommand: (arg: any) => Promise<string>
+    }
 }
 ```
 
 </TabItem>
 </Tabs>
 
-## Tích hợp thư viện bên thứ 3
+## Tích hợp Thư viện Bên thứ Ba
 
-Nếu bạn sử dụng các thư viện bên ngoài (ví dụ: để thực hiện các cuộc gọi cơ sở dữ liệu) hỗ trợ promise, một cách tiếp cận tốt để tích hợp chúng là bao bọc các phương thức API nhất định bằng một lệnh tùy chỉnh.
+Nếu bạn sử dụng các thư viện bên ngoài (ví dụ: để thực hiện các lệnh gọi cơ sở dữ liệu) có hỗ trợ promise, một cách tiếp cận hay để tích hợp chúng là bọc một số phương thức API nhất định bằng một lệnh tùy chỉnh.
 
-Khi trả về promise, WebdriverIO đảm bảo rằng nó sẽ không tiếp tục với lệnh tiếp theo cho đến khi promise được giải quyết. Nếu promise bị từ chối, lệnh sẽ đưa ra lỗi.
+Khi trả về promise, WebdriverIO đảm bảo rằng nó không tiếp tục với lệnh tiếp theo cho đến khi promise được resolve. Nếu promise bị reject, lệnh sẽ ném ra lỗi.
 
 ```js
 browser.addCommand('makeRequest', async (url) => {
@@ -267,36 +306,36 @@ browser.addCommand('makeRequest', async (url) => {
 })
 ```
 
-Sau đó, chỉ cần sử dụng nó trong các thông số kỹ thuật WDIO của bạn:
+Sau đó, chỉ cần sử dụng nó trong các spec test WDIO của bạn:
 
 ```js
 it('execute external library in a sync way', async () => {
     await browser.url('...')
     const body = await browser.makeRequest('http://...')
-    console.log(body) // trả về phần thân phản hồi
+    console.log(body) // trả về body của response
 })
 ```
 
-**Lưu ý:** Kết quả của lệnh tùy chỉnh của bạn là kết quả của promise bạn trả về.
+**Lưu ý:** Kết quả của lệnh tùy chỉnh của bạn là kết quả của promise mà bạn trả về.
 
-## Ghi đè lệnh
+## Ghi đè Lệnh
 
-Bạn cũng có thể ghi đè các lệnh có sẵn với `overwriteCommand`.
+Bạn cũng có thể ghi đè các lệnh gốc bằng `overwriteCommand`.
 
 Không khuyến khích làm điều này, vì nó có thể dẫn đến hành vi không thể đoán trước của framework!
 
-Cách tiếp cận tổng thể tương tự như `addCommand`, sự khác biệt duy nhất là đối số đầu tiên trong hàm lệnh là hàm gốc mà bạn sắp ghi đè. Vui lòng xem một số ví dụ dưới đây.
+Cách tiếp cận tổng thể tương tự như `addCommand`, điểm khác biệt duy nhất là đối số đầu tiên trong hàm lệnh là hàm gốc mà bạn sắp ghi đè. Vui lòng xem một số ví dụ dưới đây.
 
-### Ghi đè lệnh trình duyệt
+### Ghi đè Lệnh Browser
 
 ```js
 /**
- * In ra mili giây trước khi tạm dừng và trả về giá trị của nó.
+ * In ra số mili giây trước khi tạm dừng và trả về giá trị của nó.
  *
  * @param pause - tên của lệnh cần ghi đè
- * @param this của func - thể hiện trình duyệt gốc mà trên đó hàm được gọi
- * @param originalPauseFunction của func - hàm tạm dừng gốc
- * @param ms của func - các tham số thực tế được truyền vào
+ * @param this of func - instance browser gốc mà hàm được gọi trên đó
+ * @param originalPauseFunction of func - hàm pause gốc
+ * @param ms of func - các tham số thực tế được truyền vào
   */
 browser.overwriteCommand('pause', async function (this, originalPauseFunction, ms) {
     console.log(`sleeping for ${ms}`)
@@ -304,23 +343,23 @@ browser.overwriteCommand('pause', async function (this, originalPauseFunction, m
     return ms
 })
 
-// sau đó sử dụng nó như trước
+// sau đó sử dụng như trước
 console.log(`was sleeping for ${await browser.pause(1000)}`)
 ```
 
-### Ghi đè lệnh phần tử
+### Ghi đè Lệnh Element
 
-Ghi đè lệnh ở cấp độ phần tử gần như giống nhau. Đơn giản là truyền `true` làm đối số thứ ba cho `overwriteCommand`:
+Việc ghi đè lệnh ở cấp độ element gần như giống hệt. Đặt `attachToElement` thành `true`:
 
 ```js
 /**
- * Cố gắng cuộn đến phần tử nếu nó không thể nhấp vào được.
- * Truyền { force: true } để nhấp với JS ngay cả khi phần tử không hiển thị hoặc không thể nhấp.
- * Hiển thị rằng kiểu đối số hàm gốc có thể được giữ với `options?: ClickOptions`
+ * Thử cuộn đến element nếu nó không thể click được.
+ * Truyền { force: true } để click bằng JS ngay cả khi element không hiển thị hoặc không thể click.
+ * Cho thấy rằng kiểu đối số của hàm gốc có thể được giữ nguyên với `options?: ClickOptions`
  *
- * @param this của func - phần tử mà trên đó hàm gốc được gọi
- * @param originalClickFunction của func - hàm tạm dừng gốc
- * @param options của func - các tham số thực tế được truyền vào
+ * @param this of func - element mà hàm gốc được gọi trên đó
+ * @param originalClickFunction of func - hàm pause gốc
+ * @param options of func - các tham số thực tế được truyền vào
  */
 browser.overwriteCommand(
     'click',
@@ -328,14 +367,14 @@ browser.overwriteCommand(
         const { force, ...restOptions } = options || {}
         if (!force) {
             try {
-                // cố gắng nhấp
+                // thử click
                 await originalClickFunction(options)
                 return
             } catch (err) {
                 if ((err as Error).message.includes('not clickable at point')) {
                     console.warn('WARN: Element', this.selector, 'is not clickable.', 'Scrolling to it before clicking again.')
 
-                    // cuộn đến phần tử và nhấp lại
+                    // cuộn đến element và click lại
                     await this.scrollIntoView()
                     return originalClickFunction(options)
                 }
@@ -343,16 +382,16 @@ browser.overwriteCommand(
             }
         }
 
-        // nhấp bằng js
+        // click bằng js
         console.warn('WARN: Using force click for', this.selector)
         await browser.execute((el) => {
             el.click()
         }, this)
     },
-    { attachToElement: true }, // Đừng quên đính kèm nó vào phần tử
+    { attachToElement: true }, // Đừng quên gắn nó vào element
 )
 
-// sau đó sử dụng nó như trước
+// sau đó sử dụng như trước
 const elem = await $('body')
 await elem.click()
 
@@ -360,9 +399,24 @@ await elem.click()
 await elem.click({ force: true })
 ```
 
-## Thêm nhiều lệnh WebDriver
+### Ghi đè Lệnh Browsing Context
 
-Nếu bạn đang sử dụng giao thức WebDriver và chạy các thử nghiệm trên một nền tảng hỗ trợ các lệnh bổ sung không được định nghĩa bởi bất kỳ định nghĩa giao thức nào trong [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), bạn có thể thêm chúng thủ công thông qua giao diện `addCommand`. Gói `webdriver` cung cấp một bộ bọc lệnh cho phép đăng ký các điểm cuối mới này theo cùng cách như các lệnh khác, cung cấp cùng kiểm tra tham số và xử lý lỗi. Để đăng ký điểm cuối mới này, hãy nhập bộ bọc lệnh và đăng ký một lệnh mới với nó như sau:
+Đặt `attachToBrowsingContext` thành `true` để ghi đè một lệnh có sẵn hoặc lệnh tùy chỉnh của mọi tab, cửa sổ và frame. Lệnh gốc được gắn với context mà nó được gọi trên đó:
+
+```js
+browser.overwriteCommand('getTitle', async function (this, originalGetTitle) {
+    const title = await originalGetTitle()
+    return this.isFrame ? `frame: ${title}` : title
+}, { attachToBrowsingContext: true })
+
+const page = await browser.url('https://webdriver.io')
+const frame = await page.frame('iframe')
+console.log(await frame.getTitle()) // "frame: ..."
+```
+
+## Thêm Lệnh WebDriver Khác
+
+Nếu bạn đang sử dụng giao thức WebDriver và chạy test trên một nền tảng hỗ trợ các lệnh bổ sung không được định nghĩa bởi bất kỳ định nghĩa giao thức nào trong [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols), bạn có thể thêm chúng thủ công thông qua interface `addCommand`. Package `webdriver` cung cấp một command wrapper cho phép đăng ký các endpoint mới này theo cách giống như các lệnh khác, cung cấp cùng cơ chế kiểm tra tham số và xử lý lỗi. Để đăng ký endpoint mới này, hãy import command wrapper và đăng ký một lệnh mới với nó như sau:
 
 ```js
 import { command } from 'webdriver'
@@ -384,10 +438,10 @@ browser.addCommand('myNewCommand', command('POST', '/session/:sessionId/foobar/:
 }))
 ```
 
-Gọi lệnh này với tham số không hợp lệ dẫn đến việc xử lý lỗi giống như các lệnh giao thức được định nghĩa trước đó, ví dụ:
+Gọi lệnh này với các tham số không hợp lệ sẽ dẫn đến cơ chế xử lý lỗi giống như các lệnh giao thức được định nghĩa sẵn, ví dụ:
 
 ```js
-// gọi lệnh không có tham số url bắt buộc và payload
+// gọi lệnh mà không có tham số url bắt buộc và payload
 await browser.myNewCommand()
 
 /**
@@ -405,10 +459,10 @@ await browser.myNewCommand()
  */
 ```
 
-Gọi lệnh một cách chính xác, ví dụ `browser.myNewCommand('foo', 'bar')`, chính xác thực hiện một yêu cầu WebDriver đến ví dụ `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` với payload như `{ foo: 'bar' }`.
+Gọi lệnh đúng cách, ví dụ `browser.myNewCommand('foo', 'bar')`, sẽ thực hiện chính xác một request WebDriver đến ví dụ `http://localhost:4444/session/7bae3c4c55c3bf82f54894ddc83c5f31/foobar/foo` với payload như `{ foo: 'bar' }`.
 
 :::note
-Tham số url `:sessionId` sẽ tự động được thay thế bằng id phiên của phiên WebDriver. Tham số url khác có thể được áp dụng nhưng cần được định nghĩa trong `variables`.
+Tham số url `:sessionId` sẽ được tự động thay thế bằng session id của phiên WebDriver. Các tham số url khác có thể được áp dụng nhưng cần được định nghĩa trong `variables`.
 :::
 
-Xem các ví dụ về cách định nghĩa lệnh giao thức trong gói [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols).
+Xem các ví dụ về cách định nghĩa lệnh giao thức trong package [`@wdio/protocols`](https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-protocols/src/protocols).

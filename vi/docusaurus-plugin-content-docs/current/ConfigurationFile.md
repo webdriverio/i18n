@@ -1,9 +1,10 @@
 ---
 id: configurationfile
-title: Tệp Cấu hình
+title: Tệp Cấu Hình
+description: "Xem một ví dụ wdio.conf.js có chú thích, liệt kê mọi tùy chọn testrunner, capability và hook được hỗ trợ kèm theo giải thích."
 ---
 
-Tệp cấu hình chứa tất cả thông tin cần thiết để chạy bộ kiểm thử của bạn. Đây là một module NodeJS xuất ra một JSON.
+Tệp cấu hình chứa tất cả thông tin cần thiết để chạy bộ test của bạn. Đây là một module NodeJS xuất ra một JSON.
 
 Dưới đây là một ví dụ cấu hình với tất cả các thuộc tính được hỗ trợ và thông tin bổ sung:
 
@@ -11,20 +12,20 @@ Dưới đây là một ví dụ cấu hình với tất cả các thuộc tính
 export const config = {
 
     // ==================================
-    // Where should your test be launched
+    // Nơi test của bạn sẽ được khởi chạy
     // ==================================
     //
     runner: 'local',
     //
     // =====================
-    // Server Configurations
+    // Cấu hình Server
     // =====================
-    // Host address of the running Selenium server. This information is usually obsolete, as
-    // WebdriverIO automatically connects to localhost. Also if you are using one of the
-    // supported cloud services like Sauce Labs, Browserstack, Testing Bot or TestMu AI (Formerly LambdaTest), you also don't
-    // need to define host and port information (because WebdriverIO can figure that out
-    // from your user and key information). However, if you are using a private Selenium
-    // backend, you should define the `hostname`, `port`, and `path` here.
+    // Địa chỉ host của Selenium server đang chạy. Thông tin này thường không cần thiết, vì
+    // WebdriverIO tự động kết nối tới localhost. Ngoài ra, nếu bạn đang sử dụng một trong các
+    // dịch vụ đám mây được hỗ trợ như Sauce Labs, Browserstack, Testing Bot hoặc TestMu AI (trước đây là LambdaTest), bạn cũng không
+    // cần định nghĩa thông tin host và port (vì WebdriverIO có thể tự xác định điều đó
+    // từ thông tin user và key của bạn). Tuy nhiên, nếu bạn đang sử dụng một Selenium
+    // backend riêng, bạn nên định nghĩa `hostname`, `port` và `path` tại đây.
     //
     hostname: 'localhost',
     port: 4444,
@@ -33,45 +34,45 @@ export const config = {
     // protocol: 'http',
     //
     // =================
-    // Service Providers
+    // Nhà cung cấp dịch vụ
     // =================
-    // WebdriverIO supports Sauce Labs, Browserstack, Testing Bot and TestMu AI (Formerly LambdaTest). (Other cloud providers
-    // should work, too.) These services define specific `user` and `key` (or access key)
-    // values you must put here, in order to connect to these services.
+    // WebdriverIO hỗ trợ Sauce Labs, Browserstack, Testing Bot và TestMu AI (trước đây là LambdaTest). (Các nhà cung cấp đám mây khác
+    // cũng sẽ hoạt động.) Các dịch vụ này định nghĩa các giá trị `user` và `key` (hoặc access key) cụ thể
+    // mà bạn phải đặt ở đây để kết nối tới các dịch vụ này.
     //
     user: 'webdriverio',
     key:  'xxxxxxxxxxxxxxxx-xxxxxx-xxxxx-xxxxxxxxx',
 
-    // If you run your tests on Sauce Labs you can specify the region you want to run your tests
-    // in via the `region` property. Available short handles for regions are `us` (default) and `eu`.
-    // These regions are used for the Sauce Labs VM cloud and the Sauce Labs Real Device Cloud.
-    // If you don't provide the region, it defaults to `us`.
+    // Nếu bạn chạy test trên Sauce Labs, bạn có thể chỉ định khu vực (region) muốn chạy test
+    // thông qua thuộc tính `region`. Các tên viết tắt có sẵn cho các khu vực là `us` (mặc định) và `eu`.
+    // Các khu vực này được dùng cho Sauce Labs VM cloud và Sauce Labs Real Device Cloud.
+    // Nếu bạn không cung cấp region, giá trị mặc định là `us`.
     region: 'us',
     //
-    // Sauce Labs provides a [headless offering](https://saucelabs.com/products/web-testing/sauce-headless-testing)
-    // that allows you to run Chrome and Firefox tests headless.
+    // Sauce Labs cung cấp một [giải pháp headless](https://saucelabs.com/products/web-testing/sauce-headless-testing)
+    // cho phép bạn chạy test Chrome và Firefox ở chế độ headless.
     //
     headless: false,
     //
     // ==================
-    // Specify Test Files
+    // Chỉ định các tệp test
     // ==================
-    // Define which test specs should run. The pattern is relative to the directory
-    // of the configuration file being run.
+    // Định nghĩa những test spec nào sẽ chạy. Pattern là tương đối so với thư mục
+    // của tệp cấu hình đang được chạy.
     //
-    // The specs are defined as an array of spec files (optionally using wildcards
-    // that will be expanded). The test for each spec file will be run in a separate
-    // worker process. In order to have a group of spec files run in the same worker
-    // process enclose them in an array within the specs array.
+    // Các spec được định nghĩa dưới dạng một mảng các tệp spec (có thể tùy chọn sử dụng wildcard
+    // sẽ được mở rộng). Test cho mỗi tệp spec sẽ được chạy trong một worker
+    // process riêng biệt. Để một nhóm tệp spec chạy trong cùng một worker
+    // process, hãy đặt chúng trong một mảng bên trong mảng specs.
     //
-    // The path of the spec files will be resolved relative from the directory of
-    // of the config file unless it's absolute.
+    // Đường dẫn của các tệp spec sẽ được phân giải tương đối từ thư mục
+    // của tệp cấu hình trừ khi đó là đường dẫn tuyệt đối.
     //
     specs: [
         'test/spec/**',
         ['group/spec/**']
     ],
-    // Patterns to exclude.
+    // Các pattern cần loại trừ.
     exclude: [
         'test/spec/multibrowser/**',
         'test/spec/mobile/**'
@@ -80,416 +81,423 @@ export const config = {
     // ============
     // Capabilities
     // ============
-    // Define your capabilities here. WebdriverIO can run multiple capabilities at the same
-    // time. Depending on the number of capabilities, WebdriverIO launches several test
-    // sessions. Within your `capabilities`, you can overwrite the `spec` and `exclude`
-    // options in order to group specific specs to a specific capability.
+    // Định nghĩa các capabilities của bạn tại đây. WebdriverIO có thể chạy nhiều capabilities cùng
+    // lúc. Tùy thuộc vào số lượng capabilities, WebdriverIO sẽ khởi chạy nhiều phiên
+    // test. Trong `capabilities`, bạn có thể ghi đè các tệp sẽ chạy bằng
+    // `wdio:specs` và `wdio:exclude` để nhóm các spec cụ thể cho một capability cụ thể.
     //
-    // First, you can define how many instances should be started at the same time. Let's
-    // say you have 3 different capabilities (Chrome, Firefox, and Safari) and you have
-    // set `maxInstances` to 1. wdio will spawn 3 processes.
+    // Đầu tiên, bạn có thể định nghĩa số lượng instance được khởi động cùng lúc. Giả sử
+    // bạn có 3 capabilities khác nhau (Chrome, Firefox và Safari) và bạn đã
+    // đặt `maxInstances` là 1. wdio sẽ tạo ra 3 process.
     //
-    // Therefore, if you have 10 spec files and you set `maxInstances` to 10, all spec files
-    // will be tested at the same time and 30 processes will be spawned.
+    // Do đó, nếu bạn có 10 tệp spec và bạn đặt `maxInstances` là 10, tất cả các tệp spec
+    // sẽ được test cùng lúc và 30 process sẽ được tạo ra.
     //
-    // The property handles how many capabilities from the same test should run tests.
+    // Thuộc tính này xử lý số lượng capabilities từ cùng một test sẽ chạy test.
     //
     maxInstances: 10,
     //
-    // Or set a limit to run tests with a specific capability.
+    // Hoặc đặt giới hạn để chạy test với một capability cụ thể.
     maxInstancesPerCapability: 10,
     //
-    // Inserts WebdriverIO's globals (e.g. `browser`, `$` and `$$`) into the global environment.
-    // If you set to `false`, you should import from `@wdio/globals`. Note: WebdriverIO doesn't
-    // handle injection of test framework specific globals.
+    // Chèn các biến toàn cục của WebdriverIO (ví dụ: `browser`, `$` và `$$`) vào môi trường toàn cục.
+    // Nếu bạn đặt thành `false`, bạn nên import từ `@wdio/globals`. Lưu ý: WebdriverIO không
+    // xử lý việc chèn các biến toàn cục đặc thù của test framework.
     //
     injectGlobals: true,
     //
-    // If you have trouble getting all important capabilities together, check out the
-    // Sauce Labs platform configurator - a great tool to configure your capabilities:
+    // Nếu bạn gặp khó khăn trong việc tập hợp tất cả các capabilities quan trọng, hãy xem
+    // Sauce Labs platform configurator - một công cụ tuyệt vời để cấu hình capabilities của bạn:
     // https://docs.saucelabs.com/basics/platform-configurator
     //
     capabilities: [{
         browserName: 'chrome',
         'goog:chromeOptions': {
-        // to run chrome headless the following flags are required
-        // (see https://developers.google.com/web/updates/2017/04/headless-chrome)
+        // để chạy chrome ở chế độ headless, cần có các flag sau
+        // (xem https://developers.google.com/web/updates/2017/04/headless-chrome)
         // args: ['--headless', '--disable-gpu'],
         }
         //
-        // Parameter to ignore some or all default flags
-        // - if value is true: ignore all DevTools 'default flags' and Puppeteer 'default arguments'
-        // - if value is an array: DevTools filters given default arguments
+        // Tham số để bỏ qua một số hoặc tất cả các flag mặc định
+        // - nếu giá trị là true: bỏ qua tất cả 'default flags' của DevTools và 'default arguments' của Puppeteer
+        // - nếu giá trị là một mảng: DevTools sẽ lọc các đối số mặc định đã cho
         // 'wdio:devtoolsOptions': {
         //    ignoreDefaultArgs: true,
         //    ignoreDefaultArgs: ['--disable-sync', '--disable-extensions'],
         // }
     }, {
-        // maxInstances can get overwritten per capability. So if you have an in house Selenium
-        // grid with only 5 firefox instance available you can make sure that not more than
-        // 5 instance gets started at a time.
+        // maxInstances có thể được ghi đè cho từng capability. Vì vậy, nếu bạn có một Selenium
+        // grid nội bộ chỉ có 5 instance firefox khả dụng, bạn có thể đảm bảo rằng không quá
+        // 5 instance được khởi động cùng lúc.
         'wdio:maxInstances': 5,
         browserName: 'firefox',
         'wdio:specs': [
             'test/ffOnly/*'
         ],
         'moz:firefoxOptions': {
-          // flag to activate Firefox headless mode (see https://github.com/mozilla/geckodriver/blob/master/README.md#firefox-capabilities for more details about moz:firefoxOptions)
+          // flag để kích hoạt chế độ headless của Firefox (xem https://github.com/mozilla/geckodriver/blob/master/README.md#firefox-capabilities để biết thêm chi tiết về moz:firefoxOptions)
           // args: ['-headless']
         },
-        // If outputDir is provided WebdriverIO can capture driver session logs
-        // it is possible to configure which logTypes to exclude.
-        // excludeDriverLogs: ['*'], // pass '*' to exclude all driver session logs
+        // Nếu outputDir được cung cấp, WebdriverIO có thể ghi lại log của driver session
+        // có thể cấu hình các logTypes cần loại trừ.
+        // excludeDriverLogs: ['*'], // truyền '*' để loại trừ tất cả log của driver session
         excludeDriverLogs: ['bugreport', 'server'],
         //
-        // Parameter to ignore some or all Puppeteer default arguments
-        // ignoreDefaultArgs: ['-foreground'], // set value to true to ignore all default arguments
+        // Tham số để bỏ qua một số hoặc tất cả các đối số mặc định của Puppeteer
+        // ignoreDefaultArgs: ['-foreground'], // đặt giá trị là true để bỏ qua tất cả các đối số mặc định
     }],
     //
-    // Additional list of node arguments to use when starting child processes
+    // Danh sách bổ sung các đối số node sử dụng khi khởi động các child process
     execArgv: [],
     //
     // ===================
-    // Test Configurations
+    // Cấu hình Test
     // ===================
-    // Define all options that are relevant for the WebdriverIO instance here
+    // Định nghĩa tất cả các tùy chọn liên quan đến instance WebdriverIO tại đây
     //
-    // Level of logging verbosity: trace | debug | info | warn | error | silent
+    // Mức độ chi tiết của log: trace | debug | info | warn | error | silent
     logLevel: 'info',
     //
-    // Set specific log levels per logger
-    // use 'silent' level to disable logger
+    // Đặt mức log cụ thể cho từng logger
+    // sử dụng mức 'silent' để tắt logger
     logLevels: {
         webdriver: 'info',
         '@wdio/appium-service': 'info'
     },
     //
-    // Set directory to store all logs into
+    // Đặt thư mục để lưu trữ tất cả log
     outputDir: __dirname,
     //
-    // If you only want to run your tests until a specific amount of tests have failed use
-    // bail (default is 0 - don't bail, run all tests).
+    // Nếu bạn chỉ muốn chạy test cho đến khi một số lượng test nhất định thất bại, hãy sử dụng
+    // bail (mặc định là 0 - không dừng, chạy tất cả các test).
     bail: 0,
     //
-    // Set a base URL in order to shorten `url()` command calls. If your `url` parameter starts
-    // with `/`, the `baseUrl` is prepended, not including the path portion of `baseUrl`.
+    // Dừng lần chạy test khi nó kéo dài hơn số mili giây này, tính từ lúc bắt đầu
+    // tệp spec đầu tiên. Các tệp spec đang chạy sẽ bị kết thúc và các hook onComplete vẫn chạy, để
+    // các reporter có thể ghi kết quả trước khi, ví dụ, timeout của CI job kết thúc process
+    // (mặc định là 0 - không giới hạn).
+    globalTimeout: 0,
     //
-    // If your `url` parameter starts without a scheme or `/` (like `some/path`), the `baseUrl`
-    // gets prepended directly.
+    // Đặt base URL để rút gọn các lệnh gọi `url()`. Nếu tham số `url` của bạn bắt đầu
+    // bằng `/`, `baseUrl` sẽ được thêm vào phía trước, không bao gồm phần đường dẫn của `baseUrl`.
+    //
+    // Nếu tham số `url` của bạn bắt đầu mà không có scheme hoặc `/` (như `some/path`), `baseUrl`
+    // sẽ được thêm trực tiếp vào phía trước.
     baseUrl: 'http://localhost:8080',
     //
-    // Default timeout for all waitForXXX commands.
+    // Timeout mặc định cho tất cả các lệnh waitForXXX.
     waitforTimeout: 1000,
     //
-    // Add files to watch (e.g. application code or page objects) when running `wdio` command
-    // with `--watch` flag. Globbing is supported.
+    // Thêm các tệp cần theo dõi (ví dụ: mã ứng dụng hoặc page objects) khi chạy lệnh `wdio`
+    // với flag `--watch`. Hỗ trợ globbing.
     filesToWatch: [
-        // e.g. rerun tests if I change my application code
+        // ví dụ: chạy lại test nếu tôi thay đổi mã ứng dụng
         // './app/**/*.js'
     ],
     //
-    // Framework you want to run your specs with.
-    // The following are supported: 'mocha', 'jasmine', and 'cucumber'
-    // See also: https://webdriver.io/docs/frameworks.html
+    // Framework bạn muốn dùng để chạy các spec.
+    // Các framework sau được hỗ trợ: 'mocha', 'jasmine', 'cucumber' và 'vitest'
+    // Xem thêm: https://webdriver.io/docs/frameworks.html
     //
-    // Make sure you have the wdio adapter package for the specific framework installed before running any tests.
+    // Đảm bảo bạn đã cài đặt gói wdio adapter cho framework cụ thể trước khi chạy bất kỳ test nào.
     framework: 'mocha',
     //
-    // The number of times to retry the entire specfile when it fails as a whole
+    // Số lần thử lại toàn bộ tệp spec khi nó thất bại hoàn toàn
     specFileRetries: 1,
-    // Delay in seconds between the spec file retry attempts
+    // Độ trễ tính bằng giây giữa các lần thử lại tệp spec
     specFileRetriesDelay: 0,
-    // Whether or not retried spec files should be retried immediately or deferred to the end of the queue
+    // Các tệp spec được thử lại sẽ được thử lại ngay lập tức hay được hoãn đến cuối hàng đợi
     specFileRetriesDeferred: false,
     //
-    // Test reporter for stdout.
-    // The only one supported by default is 'dot'
-    // See also: https://webdriver.io/docs/dot-reporter.html , and click on "Reporters" in left column
+    // Test reporter cho stdout.
+    // Reporter duy nhất được hỗ trợ mặc định là 'dot'
+    // Xem thêm: https://webdriver.io/docs/dot-reporter.html , và nhấp vào "Reporters" ở cột bên trái
     reporters: [
         'dot',
         ['allure', {
             //
-            // If you are using the "allure" reporter you should define the directory where
-            // WebdriverIO should save all allure reports.
+            // Nếu bạn đang sử dụng reporter "allure", bạn nên định nghĩa thư mục nơi
+            // WebdriverIO sẽ lưu tất cả các báo cáo allure.
             outputDir: './'
         }]
     ],
     //
-    // Options to be passed to Mocha.
-    // See the full list at: http://mochajs.org
+    // Các tùy chọn được truyền cho Mocha.
+    // Xem danh sách đầy đủ tại: http://mochajs.org
     mochaOpts: {
         ui: 'bdd'
     },
     //
-    // Options to be passed to Jasmine.
-    // See also: https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-jasmine-framework#jasmineopts-options
+    // Các tùy chọn được truyền cho Jasmine.
+    // Xem thêm: https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-jasmine-framework#jasmineopts-options
     jasmineOpts: {
         //
-        // Jasmine default timeout
+        // Timeout mặc định của Jasmine
         defaultTimeoutInterval: 5000,
         //
-        // The Jasmine framework allows it to intercept each assertion in order to log the state of the application
-        // or website depending on the result. For example, it is pretty handy to take a screenshot every time
-        // an assertion fails.
+        // Framework Jasmine cho phép chặn từng assertion để ghi log trạng thái của ứng dụng
+        // hoặc website tùy thuộc vào kết quả. Ví dụ, rất tiện lợi khi chụp ảnh màn hình mỗi khi
+        // một assertion thất bại.
         expectationResultHandler: function(passed, assertion) {
-            // do something
+            // làm gì đó
         },
         //
-        // Make use of Jasmine-specific grep functionality
+        // Sử dụng chức năng grep đặc thù của Jasmine
         grep: null,
         invertGrep: null
     },
     //
-    // If you are using Cucumber you need to specify where your step definitions are located.
-    // See also: https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-cucumber-framework#cucumberopts-options
+    // Nếu bạn đang sử dụng Cucumber, bạn cần chỉ định vị trí các step definitions của bạn.
+    // Xem thêm: https://github.com/webdriverio/webdriverio/tree/main/packages/wdio-cucumber-framework#cucumberopts-options
     cucumberOpts: {
-        require: [],        // <string[]> (file/dir) require files before executing features
-        backtrace: false,   // <boolean> show full backtrace for errors
-        compiler: [],       // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)
-        dryRun: false,      // <boolean> invoke formatters without executing steps
-        failFast: false,    // <boolean> abort the run on first failure
-        snippets: true,     // <boolean> hide step definition snippets for pending steps
-        source: true,       // <boolean> hide source URIs
-        strict: false,      // <boolean> fail if there are any undefined or pending steps
-        tagExpression: '',  // <string> (expression) only execute the features or scenarios with tags matching the expression
-        timeout: 20000,     // <number> timeout for step definitions
-        ignoreUndefinedDefinitions: false, // <boolean> Enable this config to treat undefined definitions as warnings.
-        scenarioLevelReporter: false // Enable this to make webdriver.io behave as if scenarios and not steps were the tests.
+        require: [],        // <string[]> (file/dir) require các tệp trước khi thực thi features
+        backtrace: false,   // <boolean> hiển thị backtrace đầy đủ cho lỗi
+        compiler: [],       // <string[]> ("extension:module") require các tệp có EXTENSION đã cho sau khi require MODULE (có thể lặp lại)
+        dryRun: false,      // <boolean> gọi formatters mà không thực thi các step
+        failFast: false,    // <boolean> hủy lần chạy khi gặp lỗi đầu tiên
+        snippets: true,     // <boolean> ẩn các đoạn step definition cho các step đang chờ xử lý
+        source: true,       // <boolean> ẩn source URIs
+        strict: true,       // <boolean> làm thất bại lần chạy khi có step đang chờ xử lý
+        tags: '',           // <string> (expression) chỉ thực thi các feature hoặc scenario có tag khớp với biểu thức
+        timeout: 60000,     // <number> timeout cho step definitions
+        ignoreUndefinedDefinitions: false, // <boolean> Bật cấu hình này để coi các definition chưa được định nghĩa là cảnh báo.
+        scenarioLevelReporter: false // Bật tùy chọn này để webdriver.io xem các scenario, thay vì các step, là các test.
     },
-    // Specify a custom tsconfig path - WDIO uses `tsx` to compile TypeScript files
-    // Your TSConfig is automatically detected from the current working directory
-    // but you can specify a custom path here or by setting the TSX_TSCONFIG_PATH env var
-    // See the `tsx` docs: https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path
+    // Chỉ định đường dẫn tsconfig tùy chỉnh - WDIO sử dụng `tsx` để biên dịch các tệp TypeScript
+    // TSConfig của bạn được tự động phát hiện từ thư mục làm việc hiện tại
+    // nhưng bạn có thể chỉ định đường dẫn tùy chỉnh tại đây hoặc bằng cách đặt biến môi trường TSX_TSCONFIG_PATH
+    // Xem tài liệu `tsx`: https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path
     //
-    // Note: This setting will be overriden by the TSX_TSCONFIG_PATH env var and/or the cli --tsConfigPath argument if they are specified.
-    // This setting will be ignored if node is unable to parse your wdio.conf.ts file without help from tsx, e.g. if you have path
-    // aliases setup in tsconfig.json and you use those path aliases inside your wdio.config.ts file.
-    // Only use this if you are using a .js config file or your .ts config file is valid JavaScript.
+    // Lưu ý: Cài đặt này sẽ bị ghi đè bởi biến môi trường TSX_TSCONFIG_PATH và/hoặc đối số cli --tsConfigPath nếu chúng được chỉ định.
+    // Cài đặt này sẽ bị bỏ qua nếu node không thể phân tích tệp wdio.conf.ts của bạn mà không có sự trợ giúp của tsx, ví dụ: nếu bạn
+    // thiết lập path alias trong tsconfig.json và sử dụng các path alias đó bên trong tệp wdio.config.ts.
+    // Chỉ sử dụng tùy chọn này nếu bạn đang dùng tệp cấu hình .js hoặc tệp cấu hình .ts của bạn là JavaScript hợp lệ.
     tsConfigPath: 'path/to/tsconfig.json',
     //
     // =====
     // Hooks
     // =====
-    // WebdriverIO provides a several hooks you can use to interfere the test process in order to enhance
-    // it and build services around it. You can either apply a single function to it or an array of
-    // methods. If one of them returns with a promise, WebdriverIO will wait until that promise is
-    // resolved to continue.
+    // WebdriverIO cung cấp một số hook mà bạn có thể sử dụng để can thiệp vào quá trình test nhằm cải thiện
+    // nó và xây dựng các service xung quanh nó. Bạn có thể áp dụng một hàm đơn lẻ hoặc một mảng các
+    // phương thức. Nếu một trong số chúng trả về một promise, WebdriverIO sẽ đợi cho đến khi promise đó
+    // được resolve rồi mới tiếp tục.
     //
     /**
-     * Gets executed once before all workers get launched.
-     * @param {object} config wdio configuration object
-     * @param {Array.<Object>} capabilities list of capabilities details
+     * Được thực thi một lần trước khi tất cả các worker được khởi chạy.
+     * @param {object} config đối tượng cấu hình wdio
+     * @param {Array.<Object>} capabilities danh sách chi tiết các capabilities
      */
     onPrepare: function (config, capabilities) {
     },
     /**
-     * Gets executed before a worker process is spawned and can be used to initialize specific service
-     * for that worker as well as modify runtime environments in an async fashion.
-     * @param  {string} cid      capability id (e.g 0-0)
-     * @param  {object} caps     object containing capabilities for session that will be spawn in the worker
-     * @param  {object} specs    specs to be run in the worker process
-     * @param  {object} args     object that will be merged with the main configuration once worker is initialized
-     * @param  {object} execArgv list of string arguments passed to the worker process
+     * Được thực thi trước khi một worker process được tạo ra và có thể được sử dụng để khởi tạo service cụ thể
+     * cho worker đó cũng như sửa đổi môi trường runtime theo cách bất đồng bộ.
+     * @param  {string} cid      capability id (ví dụ: 0-0)
+     * @param  {object} caps     đối tượng chứa capabilities cho session sẽ được tạo trong worker
+     * @param  {object} specs    các spec sẽ được chạy trong worker process
+     * @param  {object} args     đối tượng sẽ được hợp nhất với cấu hình chính khi worker được khởi tạo
+     * @param  {object} execArgv danh sách các đối số chuỗi được truyền cho worker process
      */
     onWorkerStart: function (cid, caps, specs, args, execArgv) {
     },
     /**
-     * Gets executed after a worker process has exited.
-     * @param  {string} cid      capability id (e.g 0-0)
-     * @param  {number} exitCode 0 - success, 1 - fail
-     * @param  {object} specs    specs to be run in the worker process
-     * @param  {number} retries  number of retries used
+     * Được thực thi sau khi một worker process đã thoát.
+     * @param  {string} cid      capability id (ví dụ: 0-0)
+     * @param  {number} exitCode 0 - thành công, 1 - thất bại
+     * @param  {object} specs    các spec sẽ được chạy trong worker process
+     * @param  {number} retries  số lần thử lại đã sử dụng
      */
     onWorkerEnd: function (cid, exitCode, specs, retries) {
     },
     /**
-     * Gets executed before initializing the webdriver session and test framework. It allows you
-     * to manipulate configurations depending on the capability or spec.
-     * @param {object} config wdio configuration object
-     * @param {Array.<Object>} capabilities list of capabilities details
-     * @param {Array.<String>} specs List of spec file paths that are to be run
+     * Được thực thi trước khi khởi tạo webdriver session và test framework. Nó cho phép bạn
+     * thao tác các cấu hình tùy thuộc vào capability hoặc spec.
+     * @param {object} config đối tượng cấu hình wdio
+     * @param {Array.<Object>} capabilities danh sách chi tiết các capabilities
+     * @param {Array.<String>} specs Danh sách đường dẫn các tệp spec sẽ được chạy
      */
     beforeSession: function (config, capabilities, specs) {
     },
     /**
-     * Gets executed before test execution begins. At this point you can access to all global
-     * variables like `browser`. It is the perfect place to define custom commands.
-     * @param {Array.<Object>} capabilities list of capabilities details
-     * @param {Array.<String>} specs        List of spec file paths that are to be run
-     * @param {object}         browser      instance of created browser/device session
+     * Được thực thi trước khi bắt đầu thực thi test. Tại thời điểm này, bạn có thể truy cập tất cả các biến
+     * toàn cục như `browser`. Đây là nơi hoàn hảo để định nghĩa các lệnh tùy chỉnh.
+     * @param {Array.<Object>} capabilities danh sách chi tiết các capabilities
+     * @param {Array.<String>} specs        Danh sách đường dẫn các tệp spec sẽ được chạy
+     * @param {object}         browser      instance của browser/device session đã được tạo
      */
     before: function (capabilities, specs, browser) {
     },
     /**
-     * Gets executed before the suite starts (in Mocha/Jasmine only).
-     * @param {object} suite suite details
+     * Được thực thi trước khi suite bắt đầu (chỉ trong Mocha/Jasmine).
+     * @param {object} suite chi tiết suite
      */
     beforeSuite: function (suite) {
     },
     /**
-     * This hook gets executed _before_ every hook within the suite starts.
-     * (For example, this runs before calling `before`, `beforeEach`, `after`, `afterEach` in Mocha.). In Cucumber `context` is the World object.
+     * Hook này được thực thi _trước_ khi mỗi hook trong suite bắt đầu.
+     * (Ví dụ, hook này chạy trước khi gọi `before`, `beforeEach`, `after`, `afterEach` trong Mocha.). Trong Cucumber, `context` là đối tượng World.
      *
      */
     beforeHook: function (test, context, hookName) {
     },
     /**
-     * Hook that gets executed _after_ every hook within the suite ends.
-     * (For example, this runs after calling `before`, `beforeEach`, `after`, `afterEach` in Mocha.). In Cucumber `context` is the World object.
+     * Hook được thực thi _sau_ khi mỗi hook trong suite kết thúc.
+     * (Ví dụ, hook này chạy sau khi gọi `before`, `beforeEach`, `after`, `afterEach` trong Mocha.). Trong Cucumber, `context` là đối tượng World.
      */
     afterHook: function (test, context, { error, result, duration, passed, retries }, hookName) {
     },
     /**
-     * Function to be executed before a test (in Mocha/Jasmine only)
-     * @param {object} test    test object
-     * @param {object} context scope object the test was executed with
+     * Hàm được thực thi trước một test (chỉ trong Mocha, Jasmine và Vitest)
+     * @param {object} test    đối tượng test
+     * @param {object} context đối tượng scope mà test được thực thi cùng
      */
     beforeTest: function (test, context) {
     },
     /**
-     * Runs before a WebdriverIO command is executed.
-     * @param {string} commandName hook command name
-     * @param {Array} args arguments that the command would receive
+     * Chạy trước khi một lệnh WebdriverIO được thực thi.
+     * @param {string} commandName tên lệnh hook
+     * @param {Array} args các đối số mà lệnh sẽ nhận
      */
     beforeCommand: function (commandName, args) {
     },
     /**
-     * Runs after a WebdriverIO command gets executed
-     * @param {string} commandName hook command name
-     * @param {Array} args arguments that command would receive
-     * @param {*} result result of the command
-     * @param {Error} error error object, if any
+     * Chạy sau khi một lệnh WebdriverIO được thực thi
+     * @param {string} commandName tên lệnh hook
+     * @param {Array} args các đối số mà lệnh sẽ nhận
+     * @param {*} result kết quả của lệnh
+     * @param {Error} error đối tượng lỗi, nếu có
      */
     afterCommand: function (commandName, args, result, error) {
     },
     /**
-     * Function to be executed after a test (in Mocha/Jasmine only)
-     * @param {object}  test             test object
-     * @param {object}  context          scope object the test was executed with
-     * @param {Error}   result.error     error object in case the test fails, otherwise `undefined`
-     * @param {*}       result.result    return object of test function
-     * @param {number}  result.duration  duration of test
-     * @param {boolean} result.passed    true if test has passed, otherwise false
-     * @param {object}  result.retries   information about spec related retries, e.g. `{ attempts: 0, limit: 0 }`
+     * Hàm được thực thi sau một test (chỉ trong Mocha, Jasmine và Vitest)
+     * @param {object}  test             đối tượng test
+     * @param {object}  context          đối tượng scope mà test được thực thi cùng
+     * @param {Error}   result.error     đối tượng lỗi trong trường hợp test thất bại, nếu không thì là `undefined`
+     * @param {*}       result.result    đối tượng trả về của hàm test
+     * @param {number}  result.duration  thời lượng của test
+     * @param {boolean} result.passed    true nếu test đã thành công, nếu không thì là false
+     * @param {object}  result.retries   thông tin về các lần thử lại liên quan đến spec, ví dụ: `{ attempts: 0, limit: 0 }`
      */
     afterTest: function (test, context, { error, result, duration, passed, retries }) {
     },
     /**
-     * Hook that gets executed after the suite has ended (in Mocha/Jasmine only).
-     * @param {object} suite suite details
+     * Hook được thực thi sau khi suite đã kết thúc (chỉ trong Mocha/Jasmine).
+     * @param {object} suite chi tiết suite
      */
     afterSuite: function (suite) {
     },
     /**
-     * Gets executed after all tests are done. You still have access to all global variables from
-     * the test.
-     * @param {number} result 0 - test pass, 1 - test fail
-     * @param {Array.<Object>} capabilities list of capabilities details
-     * @param {Array.<String>} specs List of spec file paths that ran
+     * Được thực thi sau khi tất cả các test đã hoàn tất. Bạn vẫn có quyền truy cập vào tất cả các biến toàn cục từ
+     * test.
+     * @param {number} result 0 - test thành công, 1 - test thất bại
+     * @param {Array.<Object>} capabilities danh sách chi tiết các capabilities
+     * @param {Array.<String>} specs Danh sách đường dẫn các tệp spec đã chạy
      */
     after: function (result, capabilities, specs) {
     },
     /**
-     * Gets executed right after terminating the webdriver session.
-     * @param {object} config wdio configuration object
-     * @param {Array.<Object>} capabilities list of capabilities details
-     * @param {Array.<String>} specs List of spec file paths that ran
+     * Được thực thi ngay sau khi kết thúc webdriver session.
+     * @param {object} config đối tượng cấu hình wdio
+     * @param {Array.<Object>} capabilities danh sách chi tiết các capabilities
+     * @param {Array.<String>} specs Danh sách đường dẫn các tệp spec đã chạy
      */
     afterSession: function (config, capabilities, specs) {
     },
     /**
-     * Gets executed after all workers have shut down and the process is about to exit.
-     * An error thrown in the `onComplete` hook will result in the test run failing.
-     * @param {object} exitCode 0 - success, 1 - fail
-     * @param {object} config wdio configuration object
-     * @param {Array.<Object>} capabilities list of capabilities details
-     * @param {<Object>} results object containing test results
+     * Được thực thi sau khi tất cả các worker đã tắt và process sắp thoát.
+     * Một lỗi được ném ra trong hook `onComplete` sẽ khiến lần chạy test thất bại.
+     * @param {object} exitCode 0 - thành công, 1 - thất bại
+     * @param {object} config đối tượng cấu hình wdio
+     * @param {Array.<Object>} capabilities danh sách chi tiết các capabilities
+     * @param {<Object>} results đối tượng chứa kết quả test
      */
     onComplete: function (exitCode, config, capabilities, results) {
     },
     /**
-    * Gets executed when a refresh happens.
-    * @param {string} oldSessionId session ID of the old session
-    * @param {string} newSessionId session ID of the new session
+    * Được thực thi khi xảy ra refresh.
+    * @param {string} oldSessionId session ID của session cũ
+    * @param {string} newSessionId session ID của session mới
     */
     onReload: function(oldSessionId, newSessionId) {
     },
     /**
      * Cucumber Hooks
      *
-     * Runs before a Cucumber Feature.
-     * @param {string}                   uri      path to feature file
-     * @param {GherkinDocument.IFeature} feature  Cucumber feature object
+     * Chạy trước một Cucumber Feature.
+     * @param {string}                   uri      đường dẫn tới tệp feature
+     * @param {GherkinDocument.IFeature} feature  đối tượng Cucumber feature
      */
     beforeFeature: function (uri, feature) {
     },
     /**
      *
-     * Runs before a Cucumber Scenario.
-     * @param {ITestCaseHookParameter} world    world object containing information on pickle and test step
-     * @param {object}                 context  Cucumber World object
+     * Chạy trước một Cucumber Scenario.
+     * @param {ITestCaseHookParameter} world    đối tượng world chứa thông tin về pickle và test step
+     * @param {object}                 context  đối tượng Cucumber World
      */
     beforeScenario: function (world, context) {
     },
     /**
      *
-     * Runs before a Cucumber Step.
-     * @param {Pickle.IPickleStep} step     step data
+     * Chạy trước một Cucumber Step.
+     * @param {Pickle.IPickleStep} step     dữ liệu step
      * @param {IPickle}            scenario scenario pickle
-     * @param {object}             context  Cucumber World object
+     * @param {object}             context  đối tượng Cucumber World
      */
     beforeStep: function (step, scenario, context) {
     },
     /**
      *
-     * Runs after a Cucumber Step.
-     * @param {Pickle.IPickleStep} step             step data
+     * Chạy sau một Cucumber Step.
+     * @param {Pickle.IPickleStep} step             dữ liệu step
      * @param {IPickle}            scenario         scenario pickle
-     * @param {object}             result           results object containing scenario results
-     * @param {boolean}            result.passed    true if scenario has passed
-     * @param {string}             result.error     error stack if scenario failed
-     * @param {number}             result.duration  duration of scenario in milliseconds
-     * @param {object}             context          Cucumber World object
+     * @param {object}             result           đối tượng kết quả chứa kết quả scenario
+     * @param {boolean}            result.passed    true nếu scenario đã thành công
+     * @param {string}             result.error     error stack nếu scenario thất bại
+     * @param {number}             result.duration  thời lượng của scenario tính bằng mili giây
+     * @param {object}             context          đối tượng Cucumber World
      */
     afterStep: function (step, scenario, result, context) {
     },
     /**
      *
-     * Runs after a Cucumber Scenario.
-     * @param {ITestCaseHookParameter} world            world object containing information on pickle and test step
-     * @param {object}                 result           results object containing scenario results `{passed: boolean, error: string, duration: number}`
-     * @param {boolean}                result.passed    true if scenario has passed
-     * @param {string}                 result.error     error stack if scenario failed
-     * @param {number}                 result.duration  duration of scenario in milliseconds
-     * @param {object}                 context          Cucumber World object
+     * Chạy sau một Cucumber Scenario.
+     * @param {ITestCaseHookParameter} world            đối tượng world chứa thông tin về pickle và test step
+     * @param {object}                 result           đối tượng kết quả chứa kết quả scenario `{passed: boolean, error: string, duration: number}`
+     * @param {boolean}                result.passed    true nếu scenario đã thành công
+     * @param {string}                 result.error     error stack nếu scenario thất bại
+     * @param {number}                 result.duration  thời lượng của scenario tính bằng mili giây
+     * @param {object}                 context          đối tượng Cucumber World
      */
     afterScenario: function (world, result, context) {
     },
     /**
      *
-     * Runs after a Cucumber Feature.
-     * @param {string}                   uri      path to feature file
-     * @param {GherkinDocument.IFeature} feature  Cucumber feature object
+     * Chạy sau một Cucumber Feature.
+     * @param {string}                   uri      đường dẫn tới tệp feature
+     * @param {GherkinDocument.IFeature} feature  đối tượng Cucumber feature
      */
     afterFeature: function (uri, feature) {
     },
     /**
-     * Runs before a WebdriverIO assertion library makes an assertion.
-     * @param commandName command name
-     * @param args        arguments that command would receive
+     * Chạy trước khi thư viện assertion của WebdriverIO thực hiện một assertion.
+     * @param {object} params                 thông tin assertion
+     * @param {string} params.matcherName     tên của matcher mà test đã gọi (đối với alias, là tên alias)
+     * @param {*}      params.expectedValue   giá trị được truyền vào matcher
+     * @param {object} params.options         các tùy chọn assertion
      */
     beforeAssertion: function (params) {
     },
     /**
-     * Runs after a WebdriverIO command gets executed
-     * @param commandName  command name
-     * @param args         arguments that command would receive
-     * @param result       result of the command
-     * @param error        error in case something went wrong
+     * Chạy sau khi thư viện assertion của WebdriverIO thực hiện một assertion.
+     * @param {object} params                 thông tin assertion, giống như trong `beforeAssertion`
+     * @param {object} params.result          kết quả của matcher, với `pass` (boolean) và `message()`.
+     *                                        `pass` là true khi giá trị khớp, kể cả với `.not`
      */
     afterAssertion: function (params) {
     }
 }
 ```
 
-Bạn cũng có thể tìm thấy một tệp với tất cả các tùy chọn và biến thể có thể trong [thư mục ví dụ](https://github.com/webdriverio/webdriverio/blob/main/examples/wdio.conf.js).
+Bạn cũng có thể tìm thấy một tệp chứa tất cả các tùy chọn và biến thể có thể có trong [thư mục ví dụ](https://github.com/webdriverio/webdriverio/blob/main/examples/wdio.conf.js).

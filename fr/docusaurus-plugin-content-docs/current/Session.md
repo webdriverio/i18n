@@ -4,7 +4,7 @@ title: wdio session
 description: Pilotez un navigateur, une application mobile ou une application de bureau depuis le shell avec de courtes commandes wdio session, puis exportez les étapes sous forme de test.
 ---
 
-`wdio session` maintient une seule session WebdriverIO active à travers de nombreuses commandes shell courtes. Utilisez-la pour explorer une interface, vérifier une modification et transformer les étapes qui ont fonctionné en test. Elle fait partie de `@wdio/cli` (WebdriverIO v10).
+`wdio session` maintient une seule session WebdriverIO active à travers de nombreuses commandes shell courtes. Utilisez-le pour explorer une interface, vérifier une modification et transformer les étapes qui ont fonctionné en test. Il fait partie de `@wdio/cli` (WebdriverIO v10).
 
 ```sh
 npx wdio session open chrome http://localhost:3000
@@ -14,7 +14,7 @@ npx wdio session export --out test/specs/cart.e2e.ts
 npx wdio session close
 ```
 
-La session s'appelle `default`. Passez `-s <name>` uniquement lorsque vous avez besoin de deux sessions en même temps. La page [cibles](/docs/session/targets) pilote une application de démonstration Expo dans une fenêtre Chrome visible et dans une fenêtre Electron, toutes deux à une taille de bureau. Les commandes Android et iOS pour la même application se trouvent sur cette page.
+La session s'appelle `default`. Passez `-s <name>` uniquement lorsque vous avez besoin de deux sessions en même temps. La page [cibles](/docs/session/targets) pilote une même application de démonstration Expo dans une fenêtre Chrome visible et dans une fenêtre Electron, toutes deux à une taille de bureau. Les commandes Android et iOS pour la même application se trouvent sur cette page.
 
 ## Installation
 
@@ -25,15 +25,15 @@ npx wdio session --help
 npx wdio session click --help
 ```
 
-`--help` affiche le flux de travail, les actions par groupe, les options globales et les codes de sortie. `<action> --help` affiche les arguments, les options, les plateformes, les exemples et les actions associées de cette action. Le même texte se trouve sur la page [commandes](/docs/session-commands). Le skill d'agent ne conserve que la boucle principale et renvoie les agents vers `--help` pour le reste, afin de ne pas devenir obsolète lorsque la CLI évolue.
+`--help` affiche le flux de travail, les actions par groupe, les options globales et les codes de sortie. `<action> --help` affiche les arguments, les options, les plateformes, les exemples et les actions associées de cette action. Le même texte se trouve sur la page [commandes](/docs/session-commands). La compétence (skill) pour agents ne conserve que la boucle principale et renvoie les agents vers `--help` pour le reste, afin de ne pas devenir obsolète lorsque la CLI évolue.
 
-Créez la structure d'un projet avec :
+Générez un projet avec :
 
 ```sh
 npm init wdio@latest
 ```
 
-Acceptez « Set up coding agent support » pour écrire `.agents/skills/wdio-session/SKILL.md`, une section `AGENTS.md` et une entrée gitignore `.wdio/session/`. Installez le skill plus tard avec :
+Acceptez « Set up coding agent support » pour écrire `.agents/skills/wdio-session/SKILL.md`, une section dans `AGENTS.md` et une entrée `.wdio/session/` dans le gitignore. Installez la compétence plus tard avec :
 
 ```sh
 npx wdio session skill --install .
@@ -56,11 +56,11 @@ npx wdio session click e3
 npx wdio session exec -e "await expect($('aria/Cart (1)')).toBeDisplayed()"
 ```
 
-`open firefox`, `open edge` et `open safari` prennent la même URL. Chrome, Firefox et Edge sont téléchargés lors de la première utilisation lorsqu'ils ne sont pas installés. Safari nécessite macOS.
+`open firefox`, `open edge` et `open safari` acceptent la même URL. Chrome, Firefox et Edge sont téléchargés lors de la première utilisation s'ils ne sont pas installés. Safari en local nécessite macOS. Safari dans le cloud ou à distance fonctionne depuis n'importe quel hôte.
 
 ### Android
 
-Android et iOS fonctionnent via Appium 3. `doctor android` signale un serveur ou un driver manquant avec la commande d'installation.
+Android et iOS fonctionnent via Appium 3. `doctor android` signale un serveur ou un pilote manquant avec la commande d'installation.
 
 ```sh
 npx wdio session doctor android
@@ -79,15 +79,15 @@ npx wdio session snapshot --interactive
 npx wdio session click e2
 ```
 
-`open tauri ./my-app` et `open dioxus ./my-app` nécessitent que leur driver soit dans le `PATH`. Sous Linux sans `DISPLAY` ni `WAYLAND_DISPLAY`, installez Xvfb ou weston.
+`open tauri ./my-app` et `open dioxus ./my-app` nécessitent que leur pilote soit dans le `PATH`. Sous Linux sans `DISPLAY` ni `WAYLAND_DISPLAY`, installez Xvfb ou weston.
 
 ## Observation et refs
 
 | Commande | Utilisation |
 | --- | --- |
-| `snapshot --interactive` | Les éléments avec lesquels vous pouvez interagir, chacun avec une ref |
-| `snapshot --compact` | Le même arbre sans les conteneurs vides et sans nom |
-| `snapshot --urls` | Les adresses des liens sur chaque lien |
+| `snapshot --interactive` | Les éléments sur lesquels vous pouvez agir, chacun avec une ref |
+| `snapshot --compact` | La même arborescence sans les conteneurs vides sans nom |
+| `snapshot --urls` | L'adresse de chaque lien |
 | `find "Add to cart"` | Une ligne issue d'un nouveau snapshot |
 | `diff`, `snapshot --diff` | Ce qui a changé depuis le snapshot précédent |
 | `screenshot` | La mise en page. Évitez-le lorsqu'un snapshot répond à la question |
@@ -119,7 +119,7 @@ npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 npx wdio session close
 ```
 
-`open firefox`, `open edge` et `open safari` prennent la même URL. Les autres cibles, les snapshots, `exec`, l'export et l'exécution d'un test en pause font l'objet de pages distinctes dans cette section.
+`open firefox`, `open edge` et `open safari` acceptent la même URL. Les autres cibles, les snapshots, `exec`, l'export et une exécution de test en pause font l'objet de pages distinctes dans cette section.
 
 ## Cette section
 
@@ -130,24 +130,24 @@ npx wdio session close
 | [Exécuter du code](/docs/session/exec) | `exec`, assertions et vérifications visuelles |
 | [Exporter un test](/docs/session/export) | Specs, page objects et `.wdio/helpers` |
 | [Déboguer un test](/docs/session/debug) | `wdio run --debug=agent` et `wdio repl --session` |
-| [Commandes](/docs/session-commands) | Toutes les actions et options |
+| [Commandes](/docs/session-commands) | Chaque action et chaque option |
 
 ## Dépannage
 
 | Message | Que faire |
 | --- | --- |
-| `SESSION_EXISTS` | Ce nom est déjà en cours d'exécution. Utilisez `-s` avec un autre nom, ou `open --replace`. |
+| `SESSION_EXISTS` | Ce nom est déjà utilisé. Utilisez `-s` avec un autre nom, ou `open --replace`. |
 | `REF_STALE` / `REF_NOT_FOUND` | Relancez `snapshot` et utilisez une ref issue de cette sortie. |
 | `NOT_EDITABLE` | La cible de `fill` n'est pas un champ modifiable et ne contient pas un unique champ modifiable (ni derrière `aria-controls`/`aria-owns`/label). Lancez `snapshot --scope <target>` et remplissez la ref du champ. |
 | `MISSING_DEPENDENCY` | Installez le paquet indiqué dans l'erreur, ou lancez `wdio session doctor <target>`. |
 | `MISSING_APPIUM_DRIVER` | Exécutez la ligne `npx appium driver install …` indiquée dans l'erreur. |
 | `MISSING_CREDENTIALS` | Exportez les variables indiquées. Doctor n'affiche jamais leurs valeurs. |
-| `Session closed from wdio session` | La session de débogage a été fermée. Reprenez au lieu de fermer lorsque le test doit continuer. |
+| `Session closed from wdio session` | La session de débogage a été fermée. Reprenez-la au lieu de la fermer lorsque le test doit continuer. |
 
-Codes de sortie : 0 succès, 1 l'action a échoué, 2 utilisation incorrecte, 3 une dépendance ou des identifiants manquants, 4 aucune session portant ce nom.
+Codes de sortie : 0 succès, 1 l'action a échoué, 2 utilisation incorrecte, 3 dépendance ou identifiants manquants, 4 aucune session portant ce nom.
 
 ## Étapes suivantes
 
 - [Cibles](/docs/session/targets) — ouvrir un navigateur, une application Android ou iOS, ou une fenêtre Electron
-- [WebdriverIO pour les agents de code](/docs/ai-agents) — skill, documentation et règles de projet
-- [Commandes wdio session](/docs/session-commands) — toutes les actions et options
+- [WebdriverIO pour les agents de code](/docs/ai-agents) — compétence, documentation et règles de projet
+- [Commandes wdio session](/docs/session-commands) — chaque action et chaque option

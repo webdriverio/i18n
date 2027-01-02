@@ -1,26 +1,27 @@
 ---
 id: browserstack
-title: Kiểm Tra Truy Cập BrowserStack
+title: Kiểm thử khả năng truy cập với BrowserStack
+description: "Thêm các lần quét khả năng truy cập tự động vào các bài kiểm thử WebdriverIO chạy trên BrowserStack Automate và xem xét các vấn đề được phát hiện trong báo cáo của BrowserStack."
 ---
 
-# BrowserStack Accessibility Testing
+# Kiểm thử khả năng truy cập với BrowserStack
 
-Bạn có thể dễ dàng tích hợp các bài kiểm tra truy cập trong bộ kiểm tra WebdriverIO bằng cách sử dụng [Tính năng kiểm tra tự động của BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
+Bạn có thể dễ dàng tích hợp các bài kiểm thử khả năng truy cập vào bộ kiểm thử WebdriverIO của mình bằng cách sử dụng [tính năng Automated tests của BrowserStack Accessibility Testing](https://www.browserstack.com/docs/accessibility/automated-tests?utm_source=webdriverio&utm_medium=partnered&utm_campaign=documentation).
 
-## Lợi ích của các bài kiểm tra tự động trong BrowserStack Accessibility Testing
+## Ưu điểm của Automated Tests trong BrowserStack Accessibility Testing
 
-Để sử dụng các bài kiểm tra tự động trong BrowserStack Accessibility Testing, các bài kiểm tra của bạn phải chạy trên BrowserStack Automate.
+Để sử dụng Automated tests trong BrowserStack Accessibility Testing, các bài kiểm thử của bạn cần được chạy trên BrowserStack Automate.
 
-Sau đây là những lợi ích của các bài kiểm tra tự động:
+Sau đây là những ưu điểm của Automated tests:
 
-* Tích hợp liền mạch vào bộ kiểm tra tự động hiện có của bạn.
-* Không cần thay đổi mã trong các trường hợp kiểm tra.
-* Không yêu cầu bảo trì bổ sung cho việc kiểm tra truy cập.
-* Hiểu xu hướng lịch sử và có được những hiểu biết về trường hợp kiểm tra.
+* Tích hợp liền mạch vào bộ kiểm thử tự động hiện có của bạn.
+* Không cần thay đổi mã trong các test case.
+* Không cần bảo trì thêm cho việc kiểm thử khả năng truy cập.
+* Nắm bắt xu hướng theo thời gian và có được thông tin chi tiết về các test case.
 
 ## Bắt đầu với BrowserStack Accessibility Testing
 
-Làm theo các bước sau để tích hợp bộ kiểm tra WebdriverIO của bạn với BrowserStack's Accessibility Testing:
+Làm theo các bước sau để tích hợp bộ kiểm thử WebdriverIO của bạn với Accessibility Testing của BrowserStack:
 
 1. Cài đặt gói npm `@wdio/browserstack-service`.
 
@@ -28,7 +29,7 @@ Làm theo các bước sau để tích hợp bộ kiểm tra WebdriverIO của b
 npm install --save-dev @wdio/browserstack-service
 ```
 
-2. Cập nhật tập tin cấu hình `wdio.conf.js`.
+2. Cập nhật tệp cấu hình `wdio.conf.js`.
 
 ```javascript
 exports.config = {
@@ -44,7 +45,7 @@ exports.config = {
     services: [
       ['browserstack', {
         accessibility: true,
-        // Optional configuration options
+        // Các tùy chọn cấu hình không bắt buộc
         accessibilityOptions: {
           'wcagVersion': 'wcag21a',
           'includeIssueType': {

@@ -18,20 +18,20 @@ npx wdio session <action> [arguments] [flags]
 | フラグ | 説明 |
 | --- | --- |
 | `-s, --session` | セッション名（環境変数 WDIO_SESSION、デフォルトは "default"） |
-| `--json` | JSON オブジェクトを 1 つ出力する（環境変数 WDIO_SESSION_JSON=1） |
-| `--timeout` | リクエストのタイムアウト（ミリ秒、wait 以外は 60000 が上限） |
+| `--json` | 1 つの JSON オブジェクトを出力（環境変数 WDIO_SESSION_JSON=1） |
+| `--timeout` | リクエストのタイムアウト（ミリ秒）。wait を除き 60000 が上限 |
 | `-q, --quiet` | 成功時は要求されたデータ以外何も出力しない |
-| `--color` | 色を無効にするには --no-color を使用 |
+| `--color` | --no-color で色を無効化 |
 
-終了コード: 0 成功、1 アクションまたはユーザーのコードが失敗、2 使用方法のエラー、3 依存関係または認証情報の不足、4 その名前のセッションが存在しない。
+終了コード: 0 は成功、1 はアクションまたはコードの失敗、2 は使用方法のエラー、3 は依存関係または認証情報の不足、4 はその名前のセッションが存在しない。
 
 ## `open`
 
 セッションを開始します: browser、android、ios、macos、windows、electron、tauri、dioxus、または wdio 設定ファイル。
 
-バックグラウンドデーモンを起動し、`close` されるまで、または --idle-timeout（デフォルト 30m）の間アイドル状態が続くまでセッションを維持します。--headed を渡さない限り、ブラウザはヘッドレスで実行されます。セッション名、ターゲット、スナップショット・スクリーンショット・エクスポートが保存されるアーティファクトディレクトリを出力し、URL を指定して開いたブラウザの場合はそのページのインタラクティブスナップショットも出力します。
+`close` されるまで、または --idle-timeout（デフォルト 30m）の間アイドル状態が続くまで、セッションを維持するバックグラウンドデーモンを起動します。--headed を渡さない限り、ブラウザはヘッドレスで実行されます。セッション名、ターゲット、スナップショット・スクリーンショット・エクスポートが保存される成果物ディレクトリ、そして URL を指定して開いたブラウザの場合はそのページのインタラクティブスナップショットを出力します。
 
-1 つの名前につき 1 セッションです。すでに実行中の名前を開こうとすると失敗します。そのセッションを使うか、閉じるか、--replace を渡してください。`-s <name>` は 2 つのセッションを同時に必要とする場合にのみ渡してください。
+1 つの名前につき 1 つのセッションです。既に実行中の名前で開こうとすると失敗します。そのセッションを使用するか、閉じるか、--replace を渡してください。`-s <name>` は 2 つのセッションを同時に必要とする場合にのみ渡してください。
 
 ```sh
 npx wdio session open <target> [url]
@@ -41,34 +41,34 @@ npx wdio session open <target> [url]
 
 | 名前 | 必須 | 説明 |
 | --- | --- | --- |
-| `target` | はい | chrome \| firefox \| edge \| safari \| android \| ios \| macos \| windows \| electron `<app>` \| tauri `<app>` \| dioxus `<app>` \| `<wdio.conf>` |
-| `url` | いいえ | 開く URL（ブラウザ）、アプリのパス（デスクトップアプリ）、または capability（設定ファイル） |
+| `target` | はい | chrome \| firefox \| edge \| safari \| android \| ios \| macos \| windows \| electron [app\|dir] \| tauri `<app>` \| dioxus `<app>` \| `<wdio.conf>` |
+| `url` | いいえ | 開く URL（ブラウザ）、アプリのパスまたはプロジェクトディレクトリ（デスクトップアプリ）、またはケイパビリティ（設定ファイル） |
 
 **フラグ**
 
 | フラグ | 説明 |
 | --- | --- |
 | `--replace` | 同じ名前で実行中のセッションを先に閉じる |
-| `--launch-timeout <n>` | セッションの準備完了を待つミリ秒数 |
-| `--idle-timeout <value>` | リクエストがないままこの時間が経過するとシャットダウンする（例: 30m、0 で無効） |
-| `--capabilities <value>` | 追加の capabilities（JSON または JSON ファイルへのパス） |
+| `--launch-timeout <n>` | セッションの準備が整うまで待機するミリ秒数 |
+| `--idle-timeout <value>` | リクエストがない状態がこの時間続いたらシャットダウン（例: 30m、0 で無効） |
+| `--capabilities <value>` | 追加のケイパビリティ（JSON または JSON ファイルへのパス） |
 | `--hostname <value>` | リモート WebDriver のホスト |
 | `--port <n>` | リモート WebDriver のポート |
 | `--path <value>` | リモート WebDriver のパス |
 | `--protocol <value>` | リモート WebDriver のプロトコル |
 | `--log-level <value>` | daemon.log に書き込まれる WebdriverIO のログレベル |
-| `--bidi` | WebDriver BiDi を要求する（無効にするには --no-bidi を使用） |
-| `--headed` | ブラウザウィンドウを表示する |
-| `--headless` | ウィンドウなしで実行する（ブラウザのデフォルト。--headed より優先） |
-| `--snapshot` | 開いたページのインタラクティブスナップショットを出力する（スキップするには --no-snapshot を使用） |
+| `--bidi` | WebDriver BiDi を要求（--no-bidi で無効化） |
+| `--headed` | ブラウザウィンドウを表示 |
+| `--headless` | ウィンドウなしで実行（ブラウザのデフォルト。--headed より優先） |
+| `--snapshot` | 開いたページのインタラクティブスナップショットを出力（--no-snapshot でスキップ） |
 | `--selector-provider <value>` | スナップショットのセレクタープロバイダーをエクスポートするモジュール（複数指定可） |
 | `--viewport <value>` | 初期ビューポート（例: 1280x720） |
 | `--browser-version <value>` | ブラウザのバージョン |
 | `--binary <value>` | ブラウザのバイナリ |
-| `--arg <value>` | 追加のブラウザ引数。`-` で始まる値には `=` が必要です（例: `--arg=--disable-gpu`）（複数指定可） |
+| `--arg <value>` | 追加のブラウザ引数。`-` で始まる値には `=` が必要です。例: `--arg=--disable-gpu`（複数指定可） |
 | `--profile <value>` | 永続プロファイルのディレクトリ |
-| `--attach <value>` | 実行中の Chrome/Edge にアタッチする（デバッグポートまたは URL） |
-| `--app <value>` | アプリファイルまたはクラウドのアプリ URL |
+| `--attach <value>` | 実行中の Chrome/Edge にアタッチ（デバッグポートまたは URL） |
+| `--app <value>` | アプリファイルまたはクラウドアプリの URL |
 | `--package <value>` | Android アプリのパッケージ |
 | `--activity <value>` | Android アプリのアクティビティ |
 | `--bundle-id <value>` | iOS/macOS のバンドル ID |
@@ -76,22 +76,23 @@ npx wdio session open <target> [url]
 | `--device <value>` | デバイス名 |
 | `--platform-version <value>` | プラットフォームのバージョン |
 | `--udid <value>` | デバイスの UDID |
-| `--reset` | アプリの状態を保持するには --no-reset を使用（appium:noReset） |
+| `--reset` | --no-reset でアプリの状態を保持（appium:noReset） |
 | `--full-reset` | appium:fullReset |
 | `--orientation <portrait\|landscape>` | 初期の画面の向き |
-| `--appium-url <value>` | 実行中の Appium サーバーを使用する |
-| `--app-arg <value>` | デスクトップアプリに渡す引数。`-` で始まる値には `=` が必要です（例: `--app-arg=--no-sandbox`）（複数指定可） |
+| `--appium-url <value>` | 実行中の Appium サーバーを使用 |
+| `--app-arg <value>` | デスクトップアプリに渡す引数。`-` で始まる値には `=` が必要です。例: `--app-arg=--no-sandbox`（複数指定可） |
 | `--chromedriver <value>` | Electron: Chromedriver のバイナリ |
-| `--electron-version <value>` | Electron: バージョン検出を上書きする |
+| `--electron-version <value>` | Electron: バージョン検出を上書き |
+| `--root-dir <value>` | Electron: @wdio/electron-service が package.json と Forge または electron-builder の設定を読み込むプロジェクトルート（デフォルト: 作業ディレクトリ） |
 | `--provider <browserstack\|saucelabs\|testingbot\|testmu>` | クラウドプロバイダー |
 | `--os <value>` | クラウド: デスクトップ OS |
 | `--os-version <value>` | クラウド: デスクトップ OS のバージョン |
 | `--region <value>` | クラウド: Sauce Labs のリージョン |
-| `--tunnel <value>` | クラウド: プロバイダーのトンネルを起動する（または "external"） |
-| `--tunnel-name <value>` | クラウド: トンネルの識別子 |
-| `--project <value>` | クラウド: プロジェクトのラベル |
-| `--build <value>` | クラウド: ビルドのラベル |
-| `--name <value>` | クラウド: セッション名のラベル |
+| `--tunnel <value>` | クラウド: プロバイダーのトンネルを開始（または "external"） |
+| `--tunnel-name <value>` | クラウド: トンネル識別子 |
+| `--project <value>` | クラウド: プロジェクトラベル |
+| `--build <value>` | クラウド: ビルドラベル |
+| `--name <value>` | クラウド: セッション名ラベル |
 
 **例**
 
@@ -111,7 +112,10 @@ npx wdio session open ios --bundle-id com.example.shop
 # Electron アプリを開く
 npx wdio session open electron ./main.js
 
-# 設定ファイルの最初の capability を開く
+# このプロジェクトからビルドされた Forge または electron-builder のアプリを開く
+npx wdio session open electron .
+
+# 設定ファイルの最初のケイパビリティを開く
 npx wdio session open ./wdio.conf.ts 0
 
 # クラウドグリッドで Chrome を開く
@@ -124,7 +128,7 @@ npx wdio session open chrome https://example.com --provider browserstack
 
 セッションを終了し、そのデーモンを停止します。
 
-`wdio run --debug=agent` で開かれたセッションでは、一時停止中のテストが失敗します。テストを続行させるには `resume` を使用してください。
+`wdio run --debug=agent` で開かれたセッションでは、一時停止中のテストを失敗させます。続行させるには `resume` を使用してください。
 
 ```sh
 npx wdio session close
@@ -135,7 +139,7 @@ npx wdio session close
 | フラグ | 説明 |
 | --- | --- |
 | `--all` | すべてのセッションを閉じる |
-| `--clean` | アーティファクトディレクトリも削除する |
+| `--clean` | 成果物ディレクトリも削除する |
 
 **例**
 
@@ -143,7 +147,7 @@ npx wdio session close
 # デフォルトのセッションを閉じる
 npx wdio session close
 
-# すべてのセッションを閉じてアーティファクトを削除する
+# すべてのセッションを閉じ、その成果物を削除する
 npx wdio session close --all --clean
 ```
 
@@ -153,7 +157,7 @@ npx wdio session close --all --clean
 
 実行中のセッションを一覧表示します。
 
-セッションごとに 1 行（名前、ターゲット、URL、経過時間）を出力します。終了したセッションが残した状態を削除します。
+セッションごとに 1 行ずつ、名前、ターゲット、URL、経過時間を出力します。終了したセッションが残した状態は削除されます。
 
 ```sh
 npx wdio session list
@@ -162,7 +166,7 @@ npx wdio session list
 **例**
 
 ```sh
-# 実行中のすべてのセッションを表示する
+# 実行中のすべてのセッションを表示
 npx wdio session list
 ```
 
@@ -172,7 +176,7 @@ npx wdio session list
 
 セッションの詳細を表示します。
 
-ターゲット、ブラウザとバージョン、BiDi のサポート状況、アーティファクトディレクトリ、および現在の URL・タイトル・ウィンドウサイズ・フレーム（Web）またはコンテキスト・アクティビティ（モバイル）を出力します。
+ターゲット、ブラウザとそのバージョン、BiDi サポート、成果物ディレクトリ、そして現在の URL、タイトル、ウィンドウサイズ、フレーム（Web）またはコンテキストとアクティビティ（モバイル）を出力します。
 
 ```sh
 npx wdio session info
@@ -181,7 +185,7 @@ npx wdio session info
 **例**
 
 ```sh
-# セッションの現在地と実行内容を表示する
+# セッションの現在位置と実行対象を表示
 npx wdio session info
 ```
 
@@ -189,9 +193,9 @@ npx wdio session info
 
 ## `restart`
 
-同じターゲットとフラグで閉じて開き直します。
+閉じてから、同じターゲットとフラグで再度開きます。
 
-記録された履歴は保持されるため、`export` は再起動前のステップも引き続き含みます。
+記録された履歴は保持されるため、`export` は再起動前のステップも含みます。
 
 ```sh
 npx wdio session restart
@@ -208,7 +212,7 @@ npx wdio session restart
 
 ## `status`
 
-セッションが実行中なら 0、そうでなければ 4 で終了します。
+セッションが実行中であれば 0、そうでなければ 4 で終了します。
 
 ```sh
 npx wdio session status
@@ -217,7 +221,7 @@ npx wdio session status
 **例**
 
 ```sh
-# 実行中のセッションがない場合にのみセッションを開く
+# 実行中のセッションがない場合のみセッションを開く
 npx wdio session status || npx wdio session open chrome http://localhost:3000
 ```
 
@@ -227,11 +231,11 @@ npx wdio session status || npx wdio session open chrome http://localhost:3000
 
 stdin、-e、またはファイルから WebdriverIO のコードを実行します。
 
-`browser`、`$`、`$$`、`expect`、`ref('e3')` がスコープ内にある非同期関数として実行されます。トップレベルの変数は呼び出し間で保持されます。アクションなしの `wdio session` は、stdin にコードがパイプされた場合に `exec` を実行します。
+`browser`、`$`、`$$`、`expect`、`ref('e3')` がスコープ内にある async 関数として実行されます。トップレベルの変数は呼び出し間で保持されます。アクションを指定せずに `wdio session` を実行し、stdin にコードがパイプされている場合は `exec` が実行されます。
 
-コマンドには常に `await` を付けてください。`$` は要素をちょうど 1 つ返し、複数の要素が一致した場合は StrictSelectorError をスローします。1 つのアクション（click、fill など）で済む場合はそちらを優先し、ループ、条件分岐、アサーションには `exec` を使用してください。
+コマンドには必ず `await` を付けてください。`$` は要素を 1 つだけ返し、複数の要素がマッチした場合は StrictSelectorError をスローします。単一のアクション（click、fill など）で済む場合はそちらを優先し、ループ、条件分岐、アサーションには `exec` を使用してください。
 
-引数を指定した場合、`args` は JSON 値の配列になります。記録されるコードでは値がインライン展開されます。
+引数を指定すると、`args` は JSON 値の配列になります。記録されるコードには値がインライン展開されます。
 
 ```sh
 npx wdio session exec [file]
@@ -248,19 +252,19 @@ npx wdio session exec [file]
 | フラグ | 説明 |
 | --- | --- |
 | `-e, --eval <value>` | 実行するコード |
-| `--history` | コードを履歴に記録する（スキップするには --no-history を使用） |
-| `--args <value>` | コードが args として読み取る JSON 配列（例: --args '["a@b.c", 3]'） |
+| `--history` | コードを履歴に記録（--no-history でスキップ） |
+| `--args <value>` | コードが args として読み込む JSON 配列。例: --args '["a@b.c", 3]' |
 
 **例**
 
 ```sh
-# ワンライナーを実行する
+# ワンライナーを実行
 npx wdio session exec -e "await browser.getTitle()"
 
-# ページに対してアサーションを行う（シングルクォートでシェルによる $ の解釈を防ぐ）
+# ページに対してアサーション（シングルクォートでシェルによる $ の解釈を防ぐ）
 npx wdio session exec -e 'await expect($("h1")).toHaveText("Cart")'
 
-# 複数のステップを stdin にパイプする
+# 複数のステップを stdin にパイプ
 npx wdio session <<'JS'
 await $('aria/Sign in').click()
 await expect(browser).toHaveUrl(expect.stringContaining('/dashboard'))
@@ -269,7 +273,7 @@ JS
 # args で値を渡す
 npx wdio session exec --args '["Cart"]' -e 'await expect($("h1")).toHaveText(args[0])'
 
-# スクリプトファイルを実行する
+# スクリプトファイルを実行
 npx wdio session exec ./scripts/login.ts
 ```
 
@@ -279,7 +283,7 @@ npx wdio session exec ./scripts/login.ts
 
 .wdio/helpers にあるプロジェクトのヘルパーを一覧表示します。
 
-.wdio/helpers 配下の各ファイルは、browser を受け取り addCommand でカスタムコマンドを登録する関数をデフォルトエクスポートします。ヘルパーはセッションを開いたときに読み込まれ、エクスポートされたテストではカスタムコマンドになります。
+.wdio/helpers 配下の各ファイルは、browser を受け取り addCommand でカスタムコマンドを登録する関数を default export します。ヘルパーはセッションを開いたときに読み込まれ、エクスポートされたテストではカスタムコマンドになります。
 
 ```sh
 npx wdio session helpers
@@ -294,10 +298,10 @@ npx wdio session helpers
 **例**
 
 ```sh
-# ヘルパーとそれらが追加するコマンドを一覧表示する
+# ヘルパーと、それらが追加するコマンドを一覧表示
 npx wdio session helpers
 
-# ヘルパーの変更を反映する
+# ヘルパーへの編集を反映する
 npx wdio session helpers --reload
 ```
 
@@ -305,15 +309,15 @@ npx wdio session helpers --reload
 
 ## `snapshot`
 
-ref 付きのアクセシビリティスナップショットです。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+ref 付きのアクセシビリティスナップショットです。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-アクセシビリティツリーを 1 行に 1 ノードずつ出力します（例: `button "Add to cart" [ref=e3]`）。ref を click、fill、get などのアクションに渡します。ref は要素が存在する間は有効です。削除された要素に対するアクションは REF_STALE で失敗します。
+アクセシビリティツリーを 1 行に 1 ノードずつ出力します。例: `button "Add to cart" [ref=e3]`。ref は click、fill、get などのアクションに渡します。ref は要素が存在する間は有効で、削除された要素に対するアクションは REF_STALE で失敗します。
 
-すべてのスナップショットはアーティファクトディレクトリに書き込まれます。--max-chars より長い出力は分割して出力されます。まず最初の部分が出力され、次の部分には `--offset <line>` を使用します。`find` は全体を検索します。
+すべてのスナップショットは成果物ディレクトリに書き込まれます。--max-chars より長い出力は分割して出力されます: 最初の部分が表示され、次の部分には `--offset <line>` を使用します。`find` はスナップショット全体を検索します。
 
-テキストのレイアウトと --json の形式は実験的なもので、マイナーリリースで変更される可能性があります。ref の構文と ref を受け取るアクションは安定しています。
+テキストのレイアウトと --json の形式は実験的なものであり、マイナーリリースで変更される可能性があります。ref の構文と ref を受け取るアクションは安定しています。
 
-`--diff` は、ツリー全体の代わりに、前回のスナップショット（`diff` が使用するベースライン）に対する unified diff を出力します。そのスナップショットと同じ --scope、-i、--all、--urls が必要で、異なる場合はツリー全体が出力されます。1 より大きい --offset と Web での --viewport は使用方法のエラーになります。--max-chars より長い diff は行単位で切り詰められ、スナップショットファイル名が示されます。前回のスナップショットがない場合はツリー全体が出力されます。ファイルにはスナップショット全体が書き込まれます。
+`--diff` はツリー全体の代わりに、前回のスナップショット（`diff` が使用するベースライン）との unified diff を出力します。そのスナップショットと同じ --scope、-i、--all、--urls が必要で、そうでない場合はツリー全体が出力されます。1 より大きい --offset と、Web での --viewport は使用方法のエラーになります。--max-chars より長い diff は行単位で切り詰められ、スナップショットファイル名が示されます。前回のスナップショットがない場合はツリー全体が出力されます。ファイルには常にスナップショット全体が書き込まれます。
 
 ```sh
 npx wdio session snapshot
@@ -324,23 +328,23 @@ npx wdio session snapshot
 | フラグ | 説明 |
 | --- | --- |
 | `--depth <n>` | 最大の深さ |
-| `--scope <value>` | この ref またはセレクター配下のみスナップショットを取る |
+| `--scope <value>` | この ref またはセレクター配下のみをスナップショット |
 | `-i, --interactive` | インタラクティブな要素のみ |
 | `--all` | 非表示の要素を含める |
-| `--boxes` | バウンディングボックスを追加する |
-| `--viewport` | ビューポート内のもののみ（Web: diff のベースラインを更新しない） |
-| `--selectors` | 各 ref 行の末尾に最適なセレクターを付ける |
-| `--diff` | 前回のスナップショットからの変更点のみを unified diff として出力する |
-| `--compact` | 内容のない無名ノードを除外する |
+| `--boxes` | バウンディングボックスを付加 |
+| `--viewport` | ビューポート内にあるもののみ（Web: diff のベースラインを更新しない） |
+| `--selectors` | 各 ref 行の末尾に最適なセレクターを付加 |
+| `--diff` | 前回のスナップショットからの変更のみを unified diff として出力 |
+| `--compact` | コンテンツを持たない名前のないノードを除外 |
 | `-u, --urls` | リンクの href を含める |
 | `--file-only` | ファイルへの書き込みのみ行う |
 | `--max-chars <n>` | 一度に出力する最大文字数（デフォルト 8000） |
-| `--offset <n>` | 長いスナップショットの次の部分として、この行から出力する |
+| `--offset <n>` | この行から出力（長いスナップショットの次の部分用） |
 
 **例**
 
 ```sh
-# インタラクティブな要素のみ（通常の最初の確認）
+# インタラクティブな要素のみ。最初に確認する際の定番
 npx wdio session snapshot -i
 
 # リンク先を含むページ全体
@@ -352,13 +356,13 @@ npx wdio session snapshot --scope "#checkout" --depth 4
 # 現在画面に表示されているもの
 npx wdio session snapshot --viewport -i
 
-# テストに使えるセレクター付きの各 ref
+# テストで使うセレクター付きの各 ref
 npx wdio session snapshot --selectors -i
 
-# 操作してから再確認する
+# 操作してから再度確認
 npx wdio session click e3 && npx wdio session snapshot -i
 
-# 操作してから変更点のみを確認する
+# 操作してから変更点のみを確認
 npx wdio session click e3 && npx wdio session snapshot -i --diff
 ```
 
@@ -366,9 +370,9 @@ npx wdio session click e3 && npx wdio session snapshot -i --diff
 
 ## `read`
 
-ページのテキストを Markdown として読み取ります。対象: Web。
+ページのテキストを Markdown として読み取ります。Web に適用されます。
 
-見出し、段落、リスト項目、テーブルの行、および URL 付きのリンクを、ページがメインコンテンツを示している場合（main、article）はそこから、そうでなければページ全体から取得します。ナビゲーション、フッター、非表示のテキストは除外されます。--max-chars（デフォルト 6000）で切り詰められ、切り詰めた箇所に次の部分を読むための --offset が示されます。--scope を指定すると、そのセクションがスクロールして表示されます。「ページに何が書かれているか」を知るために使用し、操作対象の ref には snapshot または find を使用してください。
+見出し、段落、リスト項目、テーブルの行、URL 付きのリンクを、ページがメインコンテンツ（main、article）を示している場合はそこから、そうでなければページ全体から取得します。ナビゲーション、フッター、非表示のテキストは除外されます。--max-chars（デフォルト 6000）で切り詰められ、切り詰められた箇所には次の部分を読むための --offset が示されます。--scope を指定すると、そのセクションがスクロールして表示されます。「ページに何が書かれているか」を知るために使用し、操作対象の ref が必要な場合は snapshot または find を使用してください。
 
 ```sh
 npx wdio session read
@@ -378,9 +382,9 @@ npx wdio session read
 
 | フラグ | 説明 |
 | --- | --- |
-| `--scope <value>` | この ref またはセレクター配下のみ読み取る |
+| `--scope <value>` | この ref またはセレクター配下のみを読み取る |
 | `--max-chars <n>` | 出力する最大文字数（デフォルト 6000） |
-| `--offset <n>` | 長いページの次の部分として、テキストのこの文字位置から開始する |
+| `--offset <n>` | テキストのこの文字位置から開始（長いページの次の部分用） |
 
 **例**
 
@@ -396,9 +400,9 @@ npx wdio session read --scope e12
 
 ## `find`
 
-新しいスナップショットからテキストを検索します。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+新しいスナップショットからテキストを検索します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-新しいスナップショットを取得し、各一致箇所をその周囲のノード（例: リスト項目全体。一致箇所の隣の値も含まれます）とともに、行番号と ref 付きで出力し、最初の一致箇所をスクロールして表示します。マッチングはまず大文字小文字を無視し、次にスペースを無視し（"SO2" で "SO 2" が見つかります）、さらにすべての単語や類似する単語を探します。ページの非表示部分（閉じたメニュー、タブ、「もっと見る」）にのみ存在するテキストは、その旨が示されます。大きなページのスナップショット全体を読むよりも低コストです。-A/-B/-C を指定すると、grep のように単純な行のコンテキストを出力します。
+新しいスナップショットを取得し、各マッチをその周囲のノード（例: リスト項目全体。マッチの隣にある値も含まれます）とともに、行番号と ref 付きで出力し、最初のマッチをスクロールして表示します。マッチングは大文字小文字を区別せず、次に空白を無視し（"SO2" で "SO 2" が見つかります）、さらにすべての単語とそれに類似する単語を探します。ページの非表示部分（閉じたメニュー、タブ、「もっと見る」）にのみ存在するテキストは、その旨が示されて一覧表示されます。大きなページのスナップショット全体を読むよりも低コストです。-A/-B/-C を指定すると、grep のように単純な行のコンテキストを出力します。
 
 ```sh
 npx wdio session find <text>
@@ -415,19 +419,19 @@ npx wdio session find <text>
 | フラグ | 説明 |
 | --- | --- |
 | `--regex` | テキストを正規表現として扱う |
-| `--scope <value>` | この ref またはセレクター配下のみ検索する |
-| `-C, --context <n>` | 周囲のノードの代わりに、前後のコンテキスト行数 |
-| `-A, --after-context <n>` | 各一致箇所の後のコンテキスト行数 |
-| `-B, --before-context <n>` | 各一致箇所の前のコンテキスト行数 |
-| `--offset <n>` | 出力が切り詰められた際に次の一致を見るため、この数の一致をスキップする |
+| `--scope <value>` | この ref またはセレクター配下のみを検索 |
+| `-C, --context <n>` | 周囲のノードの代わりに、前後のコンテキスト行数を指定 |
+| `-A, --after-context <n>` | 各マッチの後のコンテキスト行数 |
+| `-B, --before-context <n>` | 各マッチの前のコンテキスト行数 |
+| `--offset <n>` | この数のマッチをスキップ（出力が切り詰められた場合の次のマッチ用） |
 
 **例**
 
 ```sh
-# ボタンの ref を探す
+# ボタンの ref を見つける
 npx wdio session find "Add to cart"
 
-# すべてのリンクを一覧表示する
+# すべてのリンクを一覧表示
 npx wdio session find "^\s*link" --regex --context 0
 ```
 
@@ -435,9 +439,9 @@ npx wdio session find "^\s*link" --regex --context 0
 
 ## `diff`
 
-新しいスナップショットを前回のスナップショットと比較します。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+新しいスナップショットを前回のものと比較します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-前回のスナップショット以降の変更点を unified diff で出力するか、"No changes" と出力します。最初の呼び出しでベースラインが保存されます。アクションの後に使用すると、ページ全体を再度読まなくてもアクションの結果を確認できます。Web では、ベースラインは `--viewport` なしで取得された最後のスナップショットです。
+前回のスナップショット以降の変更を unified diff として、または "No changes" を出力します。最初の呼び出しでベースラインが保存されます。アクションの後に使用すると、ページ全体を再度読まずにそのアクションによる変化を確認できます。Web では、ベースラインは `--viewport` なしで取得された最後のスナップショットです。
 
 ```sh
 npx wdio session diff
@@ -448,16 +452,16 @@ npx wdio session diff
 | フラグ | 説明 |
 | --- | --- |
 | `--baseline <value>` | 比較対象のスナップショットファイル |
-| `--scope <value>` | `snapshot --scope` と同様に、この ref またはセレクター内のみスナップショットを取る |
-| `--interactive` | `snapshot -i` と同様に、インタラクティブな要素のみ |
+| `--scope <value>` | この ref またはセレクター内のみをスナップショット（`snapshot --scope` と同様） |
+| `--interactive` | インタラクティブな要素のみ（`snapshot -i` と同様） |
 
 **例**
 
 ```sh
-# クリックで何が変わったかを確認する
+# クリックで何が変わったかを確認
 npx wdio session click e7 && npx wdio session diff
 
-# 保存したスナップショットと比較する
+# 保存済みのスナップショットと比較
 npx wdio session diff --baseline before.yml
 ```
 
@@ -465,9 +469,9 @@ npx wdio session diff --baseline before.yml
 
 ## `screenshot`
 
-ビューポート、要素、またはページ全体の PNG を保存します。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+ビューポート、要素、またはページ全体の PNG を保存します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-ファイルパスと画像サイズを出力します。レイアウトや見た目に関する確認にはスクリーンショットを撮り、テキストや状態の読み取りには `snapshot` と `get` を使用してください。
+ファイルパスと画像サイズを出力します。レイアウトや見た目に関する確認にはスクリーンショットを使用し、テキストや状態の読み取りには `snapshot` と `get` を使用してください。
 
 ```sh
 npx wdio session screenshot [target]
@@ -489,13 +493,13 @@ npx wdio session screenshot [target]
 **例**
 
 ```sh
-# ビューポートをキャプチャする
+# ビューポートをキャプチャ
 npx wdio session screenshot
 
-# 1 つの要素をキャプチャする
+# 1 つの要素をキャプチャ
 npx wdio session screenshot e5 --path card.png
 
-# ページ全体をキャプチャする
+# ページ全体をキャプチャ
 npx wdio session screenshot --full
 ```
 
@@ -503,9 +507,9 @@ npx wdio session screenshot --full
 
 ## `pdf`
 
-現在のページを PDF として保存します。対象: Web。
+現在のページを PDF として保存します。Web に適用されます。
 
-`browser.savePDF` を呼び出します。BiDi セッションでは、Chrome、Edge、Firefox において、ヘッドありでもヘッドレスでも `browsingContext.print` で印刷します。Classic セッションでは `printPage` を使用しますが、古い Chrome ではヘッドレスでのみサポートされています。
+`browser.savePDF` を呼び出します。BiDi セッションでは、Chrome、Edge、Firefox において、ヘッドありでもヘッドレスでも `browsingContext.print` で印刷します。Classic セッションでは `printPage` を使用しますが、古い Chrome ではヘッドレスのみサポートされています。
 
 ```sh
 npx wdio session pdf [file]
@@ -526,7 +530,7 @@ npx wdio session pdf [file]
 **例**
 
 ```sh
-# カレントディレクトリに report.pdf を書き込む
+# カレントディレクトリに report.pdf を書き出す
 npx wdio session pdf report.pdf
 ```
 
@@ -534,9 +538,9 @@ npx wdio session pdf report.pdf
 
 ## `source`
 
-ページの HTML またはアプリの XML を保存します。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+ページの HTML またはアプリの XML を保存します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-ファイルを書き込み、そのパスとサイズを出力します。セレクター用の属性など、スナップショットでは見えない情報が必要な場合に使用してください。
+ファイルを書き込み、そのパスとサイズを出力します。セレクター用の属性など、スナップショットでは見えない情報が必要な場合に使用します。
 
 ```sh
 npx wdio session source
@@ -551,7 +555,7 @@ npx wdio session source
 **例**
 
 ```sh
-# HTML を手元に保存する
+# HTML を手元に保存
 npx wdio session source --path page.html
 ```
 
@@ -559,9 +563,9 @@ npx wdio session source --path page.html
 
 ## `get`
 
-テキスト、HTML、値、属性、タイトル、URL、件数、またはボックスを読み取ります。対象: Web。
+テキスト、html、値、属性、タイトル、URL、件数、またはボックスを読み取ります。Web に適用されます。
 
-値を出力し、続いて実行した WebdriverIO のコード（`→ …`）を出力します。値のみを出力するには -q を渡します（例: シェル変数に取り込む場合）。アサーションを書く前に値を読み取ってください。
+値を出力し、続いて実行した WebdriverIO のコード（`→ …`）を出力します。値のみを出力するには -q を渡します（例: シェル変数に取り込む場合）。アサーションを書く前に、その値を読み取ってください。
 
 ```sh
 npx wdio session get <sub> [target] [name]
@@ -584,13 +588,13 @@ npx wdio session get text e1
 # 現在の URL
 npx wdio session get url
 
-# シェル変数用に値のみを取得する
+# シェル変数用に値のみを取得
 url=$(npx wdio session get url -q)
 
 # リンクの href
 npx wdio session get attr e3 href
 
-# 一致する要素の数
+# マッチする要素の数
 npx wdio session get count "aria/Remove"
 ```
 
@@ -598,7 +602,7 @@ npx wdio session get count "aria/Remove"
 
 ## `is`
 
-要素が表示されているか、有効か、チェックされているかを確認します。対象: Web。
+要素が表示されているか、有効か、チェックされているかを確認します。Web に適用されます。
 
 true または false を出力し、続いて実行した WebdriverIO のコードを出力します。値のみを出力するには -q を渡します。終了コードはどちらの場合も 0 です。
 
@@ -616,10 +620,10 @@ npx wdio session is <sub> <target>
 **例**
 
 ```sh
-# true または false を出力する
+# true または false を出力
 npx wdio session is visible e1
 
-# ラベルでボタンを確認する
+# ラベルでボタンを確認
 npx wdio session is enabled "aria/Place order"
 ```
 
@@ -627,9 +631,9 @@ npx wdio session is enabled "aria/Place order"
 
 ## `logs`
 
-前回の呼び出し以降のコンソール、ページエラー、ネットワーク、デバイスのログを出力します。対象: Web、ネイティブモバイル。
+前回の呼び出し以降のコンソール、ページエラー、ネットワーク、デバイスのログを出力します。Web、ネイティブモバイルに適用されます。
 
-呼び出すたびに読み取りカーソルが進むため、次回の呼び出しでは新しいエントリのみが表示されます。アクションの後に実行して、そのアクションが引き起こしたエラーを確認してください。
+呼び出しごとに読み取りカーソルが進むため、次の呼び出しでは新しいエントリのみが表示されます。アクションの後に実行して、そのアクションが引き起こしたエラーを確認してください。
 
 ```sh
 npx wdio session logs
@@ -651,7 +655,7 @@ npx wdio session logs
 # クリックによって発生したエラー
 npx wdio session click e4 && npx wdio session logs --errors
 
-# 最近のエントリを、次回の呼び出し用に残したまま表示する
+# 最近のエントリを、次の呼び出しのために残したまま表示
 npx wdio session logs --since 30s --peek
 ```
 
@@ -659,9 +663,9 @@ npx wdio session logs --since 30s --peek
 
 ## `navigate`
 
-URL を開きます。対象: Web。
+URL を開きます。Web に適用されます。
 
-`example.com`、完全な URL、baseUrl からの相対パスを受け付けます。まずフレームから抜けます。新しい URL とタイトルを出力します。
+`example.com`、完全な URL、および baseUrl からの相対パスを受け付けます。まずフレームから抜けます。新しい URL とタイトルを出力します。
 
 ```sh
 npx wdio session navigate <url>
@@ -676,7 +680,7 @@ npx wdio session navigate <url>
 **例**
 
 ```sh
-# ページに移動して確認する
+# ページに移動して確認
 npx wdio session navigate /cart && npx wdio session snapshot -i
 
 # 別のサイトを開く
@@ -687,7 +691,7 @@ npx wdio session navigate example.com
 
 ## `back`
 
-前に戻ります。対象: Web。
+戻ります。Web に適用されます。
 
 ```sh
 npx wdio session back
@@ -704,7 +708,7 @@ npx wdio session back
 
 ## `forward`
 
-次に進みます。対象: Web。
+進みます。Web に適用されます。
 
 ```sh
 npx wdio session forward
@@ -721,7 +725,7 @@ npx wdio session forward
 
 ## `reload`
 
-ページを再読み込みします。対象: Web。
+ページを再読み込みします。Web に適用されます。
 
 ```sh
 npx wdio session reload
@@ -730,7 +734,7 @@ npx wdio session reload
 **例**
 
 ```sh
-# 再読み込みしてネットワークが落ち着くまで待つ
+# 再読み込みし、ネットワークが静かになるまで待機
 npx wdio session reload && npx wdio session wait --load networkidle
 ```
 
@@ -738,11 +742,11 @@ npx wdio session reload && npx wdio session wait --load networkidle
 
 ## `wait`
 
-要素、テキスト、URL、読み込み状態、条件、または数ミリ秒を待機します。対象: Web。
+要素、テキスト、URL、読み込み状態、条件、または数ミリ秒を待機します。Web に適用されます。
 
-ref またはセレクター、--text、--url、--load、--fn、ミリ秒のいずれか 1 つだけを渡してください。--limit を過ぎると終了コード 1 で失敗します。
+ref またはセレクター、--text、--url、--load、--fn、またはミリ秒のいずれか 1 つだけを渡してください。--limit を過ぎると終了コード 1 で失敗します。
 
-ここでもチェーン内の `sleep` でも、一時停止より条件を優先してください。30 秒を超える一時停止は拒否されます。
+ここでもチェーン内の `sleep` でも、一時停止より条件を優先してください。30 秒より長い一時停止は拒否されます。
 
 ```sh
 npx wdio session wait [target]
@@ -758,32 +762,32 @@ npx wdio session wait [target]
 
 | フラグ | 説明 |
 | --- | --- |
-| `--text <value>` | ページにこのテキストが含まれるまで待つ |
-| `--url <value>` | URL が一致するまで待つ（部分文字列、または * と ** の glob） |
+| `--text <value>` | ページにこのテキストが含まれるまで待機 |
+| `--url <value>` | URL がマッチするまで待機（部分文字列、または * と ** の glob） |
 | `--load <value>` | domcontentloaded、load、または networkidle |
-| `--fn <value>` | この JavaScript 式が true になるまで待つ |
+| `--fn <value>` | この JavaScript 式が true になるまで待機 |
 | `--state <value>` | ターゲット指定時: visible（デフォルト）、hidden、enabled、または disabled |
 | `--limit <n>` | 待機するミリ秒数（デフォルト 10000） |
 
 **例**
 
 ```sh
-# ref が表示されるまで待つ
+# ref が表示されるまで待機
 npx wdio session wait e1
 
-# スピナーが消えるまで待つ
+# スピナーが消えるまで待機
 npx wdio session wait "aria/Loading" --state hidden
 
-# 操作し、結果を待ち、再確認する
+# 操作し、結果を待ち、再度確認
 npx wdio session click e3 && npx wdio session wait --text "Cart (1)" && npx wdio session snapshot -i
 
-# URL を待つ
+# URL を待機
 npx wdio session wait --url "**/dashboard"
 
-# 処理中のリクエストがなくなるまで待つ
+# 処理中のリクエストがなくなるまで待機
 npx wdio session wait --load networkidle
 
-# 500ms 一時停止する
+# 500ms 一時停止
 npx wdio session wait 500
 ```
 
@@ -791,9 +795,9 @@ npx wdio session wait 500
 
 ## `click`
 
-要素をクリックします。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+要素をクリックします。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-クリックした対象を出力し、クリックによって遷移した場合は新しい URL も出力します。次のページで ref を使う前に、新しいスナップショットを取得してください。非表示の要素や覆われた要素は、何が邪魔をしているかを示して即座に失敗します。`x,y` はビューポート上の点（スクリーンショットと同様に左上からのピクセル）をクリックし、canvas や地図のように ref がないものに使用します。
+クリックしたものと、クリックによってページ遷移した場合は新しい URL を出力します。次のページで ref を使用する前に、新しいスナップショットを取得してください。非表示または覆われている要素は、何が邪魔をしているかを示してすぐに失敗します。`x,y` はビューポート上の点（スクリーンショットと同様に左上からのピクセル）をクリックするもので、canvas や地図など ref を持たないものに使用します。
 
 ```sh
 npx wdio session click <target>
@@ -803,7 +807,7 @@ npx wdio session click <target>
 
 | 名前 | 必須 | 説明 |
 | --- | --- | --- |
-| `target` | はい | ref（e12）、WebdriverIO セレクター、または x,y のビューポート座標 |
+| `target` | はい | ref（e12）、WebdriverIO セレクター、または x,y ビューポート座標 |
 
 **フラグ**
 
@@ -816,19 +820,19 @@ npx wdio session click <target>
 **例**
 
 ```sh
-# 最新のスナップショットの ref をクリックする
+# 最新のスナップショットの ref をクリック
 npx wdio session click e3
 
-# アクセシブルネームでクリックする
+# アクセシブルネームでクリック
 npx wdio session click "aria/Add to cart"
 
-# クリックし、待ち、再確認する
+# クリックし、待機し、再度確認
 npx wdio session click e3 && npx wdio session wait --load networkidle && npx wdio session snapshot -i
 
 # リンクを新しいタブで開く
 npx wdio session click e8 --new-tab
 
-# ビューポート上の点をクリックする（例: 地図上）
+# ビューポート上の点をクリック（例: 地図上）
 npx wdio session click 320,480
 ```
 
@@ -836,7 +840,7 @@ npx wdio session click 320,480
 
 ## `tap`
 
-要素をタップします（モバイル）。対象: ネイティブモバイル。
+要素をタップします（モバイル）。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session tap <target>
@@ -851,7 +855,7 @@ npx wdio session tap <target>
 **例**
 
 ```sh
-# 最新のスナップショットの ref をタップする
+# 最新のスナップショットの ref をタップ
 npx wdio session tap e2
 ```
 
@@ -859,9 +863,9 @@ npx wdio session tap e2
 
 ## `fill`
 
-入力欄の値を置き換えます。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+入力欄の値を置き換えます。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-まずフィールドをクリアします。フォーカスのある要素に入力するには `type` を、Enter などのキーを送信するには `press` を使用してください。
+まずフィールドをクリアします。フォーカスされている要素に入力するには `type` を、Enter などのキーを送信するには `press` を使用してください。
 
 ```sh
 npx wdio session fill <target> <text..>
@@ -872,15 +876,15 @@ npx wdio session fill <target> <text..>
 | 名前 | 必須 | 説明 |
 | --- | --- | --- |
 | `target` | はい | ref（e12）または WebdriverIO セレクター |
-| `text` | はい | テキスト（ターゲットの後の単語はスペースで連結されます） |
+| `text` | はい | テキスト（ターゲットの後の単語は空白で結合されます） |
 
 **例**
 
 ```sh
-# フィールドに入力する
+# フィールドに入力
 npx wdio session fill e2 ada@example.com
 
-# フォームに入力して送信する
+# フォームに入力して送信
 npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && npx wdio session press Enter
 ```
 
@@ -888,9 +892,9 @@ npx wdio session fill e2 ada@example.com && npx wdio session fill e4 secret && n
 
 ## `type`
 
-要素またはフォーカスのある要素に入力します。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+要素またはフォーカスされている要素に入力します。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-何もクリアせずにテキストをキー入力として送信します。`type e2 Ada` は e2 に、`type Ada` はフォーカスのある要素に入力します。値を置き換えるには `fill` を使用してください。
+何もクリアせずにテキストをキー入力として送信します: `type e2 Ada` は e2 に、`type Ada` はフォーカスされている要素に入力します。値を置き換えるには `fill` を使用してください。
 
 ```sh
 npx wdio session type <text..>
@@ -900,15 +904,15 @@ npx wdio session type <text..>
 
 | 名前 | 必須 | 説明 |
 | --- | --- | --- |
-| `text` | はい | テキスト（単語はスペースで連結されます）。フォーカスのある要素ではなく特定の要素に入力するには、`type e2 Ada` のように ref から始めます |
+| `text` | はい | テキスト（単語は空白で結合されます）。フォーカスされている要素ではなく特定の要素に入力するには、`type e2 Ada` のように ref から始めます |
 
 **例**
 
 ```sh
-# フィールドに入力する
+# フィールドに入力
 npx wdio session type e5 hello
 
-# フォーカスのある要素に入力する
+# フォーカスされている要素に入力
 npx wdio session focus e5 && npx wdio session type "hello"
 ```
 
@@ -916,9 +920,9 @@ npx wdio session focus e5 && npx wdio session type "hello"
 
 ## `press`
 
-キーを押します（例: Enter、Control+a）。対象: Web、ネイティブデスクトップ。
+キーを押します（例: Enter、Control+a）。Web、ネイティブデスクトップに適用されます。
 
-キーは + で組み合わせます。名前は大文字小文字を区別せず、ctrl、cmd、esc、up、down、left、right も短縮形として受け付けます。
+キーは + で組み合わせます。名前は大文字小文字を区別せず、ctrl、cmd、esc、up、down、left、right は短縮形として受け付けられます。
 
 ```sh
 npx wdio session press <keys>
@@ -934,18 +938,18 @@ npx wdio session press <keys>
 
 | フラグ | 説明 |
 | --- | --- |
-| `--times <n>` | この回数（最大 100）押す（例: スライダーを動かす場合） |
+| `--times <n>` | この回数だけ押す（最大 100）。例: スライダーを動かす場合 |
 
 **例**
 
 ```sh
-# フォームを送信する
+# フォームを送信
 npx wdio session press Enter
 
-# フォーカスのあるスライダーを 5 段階動かす
+# フォーカスされたスライダーを 5 ステップ動かす
 npx wdio session press ArrowRight --times 5
 
-# すべて選択する
+# すべて選択
 npx wdio session press Control+a
 
 # フォーカスを戻す
@@ -956,7 +960,7 @@ npx wdio session press Shift+Tab
 
 ## `select`
 
-`<select>` のオプションを選択します。対象: Web。
+`<select>` のオプションを選択します。Web に適用されます。
 
 ```sh
 npx wdio session select <target> <value>
@@ -973,15 +977,15 @@ npx wdio session select <target> <value>
 
 | フラグ | 説明 |
 | --- | --- |
-| `--by <text\|value\|index>` | オプションの照合方法（デフォルトは text） |
+| `--by <text\|value\|index>` | オプションのマッチ方法（デフォルト text） |
 
 **例**
 
 ```sh
-# 表示テキストで選択する
+# 表示テキストで選択
 npx wdio session select e6 Germany
 
-# 値で選択する
+# 値で選択
 npx wdio session select e6 de --by value
 ```
 
@@ -989,7 +993,7 @@ npx wdio session select e6 de --by value
 
 ## `upload`
 
-ファイル入力を設定します。対象: Web。
+ファイル入力を設定します。Web に適用されます。
 
 パスは作業ディレクトリからの相対パスです。ファイル選択ダイアログを開くボタンではなく、`<input type="file">` 自体をターゲットにしてください。
 
@@ -1007,7 +1011,7 @@ npx wdio session upload <target> <file>
 **例**
 
 ```sh
-# ファイルを添付する
+# ファイルを添付
 npx wdio session upload e9 ./fixtures/avatar.png
 ```
 
@@ -1015,7 +1019,7 @@ npx wdio session upload e9 ./fixtures/avatar.png
 
 ## `hover`
 
-ポインターを要素の上に移動します。対象: Web、ネイティブデスクトップ。
+ポインターを要素の上に移動します。Web、ネイティブデスクトップに適用されます。
 
 ```sh
 npx wdio session hover <target>
@@ -1030,7 +1034,7 @@ npx wdio session hover <target>
 **例**
 
 ```sh
-# ホバーメニューを開いて確認する
+# ホバーメニューを開いて確認
 npx wdio session hover e4 && npx wdio session snapshot -i
 ```
 
@@ -1038,7 +1042,7 @@ npx wdio session hover e4 && npx wdio session snapshot -i
 
 ## `focus`
 
-要素にフォーカスします。対象: Web。
+要素にフォーカスします。Web に適用されます。
 
 ```sh
 npx wdio session focus <target>
@@ -1053,7 +1057,7 @@ npx wdio session focus <target>
 **例**
 
 ```sh
-# `type` の前にフィールドにフォーカスする
+# `type` の前にフィールドにフォーカス
 npx wdio session focus e5
 ```
 
@@ -1061,9 +1065,9 @@ npx wdio session focus e5
 
 ## `check`
 
-チェックボックスまたはラジオボタンをチェックします。対象: Web。
+チェックボックスまたはラジオボタンをチェックします。Web に適用されます。
 
-すでにチェックされている場合は何もせず、最終的にチェックされなかった場合は失敗します。
+既にチェックされている場合は何もせず、最終的にチェックされなかった場合は失敗します。
 
 ```sh
 npx wdio session check <target>
@@ -1078,7 +1082,7 @@ npx wdio session check <target>
 **例**
 
 ```sh
-# 利用規約に同意する
+# 利用規約に同意
 npx wdio session check e7
 ```
 
@@ -1086,9 +1090,9 @@ npx wdio session check e7
 
 ## `uncheck`
 
-チェックボックスのチェックを外します。対象: Web。
+チェックボックスのチェックを外します。Web に適用されます。
 
-すでにチェックが外れている場合は何もしません。選択されたラジオボタンのチェックを外すことはできません。
+既にチェックが外れている場合は何もしません。選択されたラジオボタンのチェックは外せません。
 
 ```sh
 npx wdio session uncheck <target>
@@ -1103,7 +1107,7 @@ npx wdio session uncheck <target>
 **例**
 
 ```sh
-# ニュースレターの購読を解除する
+# ニュースレターの購読を解除
 npx wdio session uncheck e7
 ```
 
@@ -1111,7 +1115,7 @@ npx wdio session uncheck e7
 
 ## `drag`
 
-要素を別の要素の上にドラッグします。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+要素を別の要素の上にドラッグします。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
 ```sh
 npx wdio session drag <from> <to>
@@ -1121,13 +1125,13 @@ npx wdio session drag <from> <to>
 
 | 名前 | 必須 | 説明 |
 | --- | --- | --- |
-| `from` | はい | ドラッグする ref またはセレクター |
+| `from` | はい | ドラッグする要素の ref またはセレクター |
 | `to` | はい | ドロップ先の ref またはセレクター |
 
 **例**
 
 ```sh
-# カードを別の列に移動する
+# カードを別の列に移動
 npx wdio session drag e3 e9
 ```
 
@@ -1135,9 +1139,9 @@ npx wdio session drag e3 e9
 
 ## `scroll`
 
-要素が表示されるようにスクロールするか、ページをスクロールします。対象: Web。
+要素をスクロールして表示するか、ページをスクロールします。Web に適用されます。
 
-ターゲットを指定しない場合は 600px 下にスクロールします。遅延読み込みされるコンテンツは次のスナップショットに表示されます。
+ターゲットを指定しない場合は 600px 下にスクロールします。遅延読み込みされたコンテンツは次のスナップショットに表示されます。
 
 ```sh
 npx wdio session scroll [target]
@@ -1161,10 +1165,10 @@ npx wdio session scroll [target]
 # 要素を表示領域に入れる
 npx wdio session scroll e40
 
-# さらに結果を読み込んで確認する
+# さらに結果を読み込んで確認
 npx wdio session scroll bottom && npx wdio session snapshot -i
 
-# 2 画面分スクロールする
+# 2 画面分スクロール
 npx wdio session scroll down --px 1200
 ```
 
@@ -1172,7 +1176,7 @@ npx wdio session scroll down --px 1200
 
 ## `swipe`
 
-画面をスワイプします（モバイル）。対象: ネイティブモバイル。
+画面をスワイプします（モバイル）。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session swipe <direction>
@@ -1193,7 +1197,7 @@ npx wdio session swipe <direction>
 **例**
 
 ```sh
-# リストをスクロールして確認する
+# リストをスクロールして確認
 npx wdio session swipe up && npx wdio session snapshot
 ```
 
@@ -1201,7 +1205,7 @@ npx wdio session swipe up && npx wdio session snapshot
 
 ## `long-press`
 
-要素を長押しします（モバイル）。対象: ネイティブモバイル。
+要素を長押しします（モバイル）。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session long-press <target>
@@ -1230,9 +1234,9 @@ npx wdio session long-press e4 --duration 1500
 
 ## `tabs`
 
-タブの一覧表示、オープン、切り替え、クローズを行います。対象: Web。
+タブを一覧表示、開く、切り替え、または閉じます。Web に適用されます。
 
-サブコマンドなしの場合は、インデックス付きでタブを一覧表示し、現在のタブにはマークが付きます。`new` はタブを開いてそのタブに切り替えます。`switch` と `close` はインデックスまたはハンドルを受け取ります。
+サブコマンドを指定しない場合は、インデックス付きでタブを一覧表示し、現在のタブにはマークが付きます。`new` はタブを開いてそのタブに切り替えます。`switch` と `close` はインデックスまたはハンドルを受け取ります。
 
 ```sh
 npx wdio session tabs [sub] [arg]
@@ -1248,7 +1252,7 @@ npx wdio session tabs [sub] [arg]
 **例**
 
 ```sh
-# タブを一覧表示する
+# タブを一覧表示
 npx wdio session tabs
 
 # タブを開く
@@ -1265,7 +1269,7 @@ npx wdio session tabs close 1
 
 ## `windows`
 
-ウィンドウを一覧表示または切り替えます。対象: Web、ネイティブデスクトップ。
+ウィンドウを一覧表示または切り替えます。Web、ネイティブデスクトップに適用されます。
 
 ```sh
 npx wdio session windows [sub] [arg]
@@ -1281,10 +1285,10 @@ npx wdio session windows [sub] [arg]
 **例**
 
 ```sh
-# ウィンドウを一覧表示する
+# ウィンドウを一覧表示
 npx wdio session windows
 
-# 2 番目のウィンドウに切り替える
+# 2 番目のウィンドウに切り替え
 npx wdio session windows switch 1
 ```
 
@@ -1292,9 +1296,9 @@ npx wdio session windows switch 1
 
 ## `frame`
 
-iframe の中、親、またはトップに切り替えます。対象: Web。
+iframe の中、親、またはトップに切り替えます。Web に適用されます。
 
-ページのスナップショットには iframe の内容がすでに含まれており、アクションで直接使える ref も付いているため、`frame` が必要なのは、しばらく 1 つのフレーム内で作業する場合や、スナップショットで省略されたフレームを確認する場合のみです。切り替えて戻るまで、スナップショットとアクションは現在のフレームに適用されます。`navigate` はトップのドキュメントに戻ります。
+ページのスナップショットには既に iframe のコンテンツが、アクションで直接使用できる ref 付きで表示されるため、`frame` が必要なのは、しばらく 1 つのフレーム内で作業する場合や、スナップショットで省略されたフレームを確認する場合のみです。切り替えて戻るまで、スナップショットとアクションは現在のフレームに適用されます。`navigate` はトップドキュメントに戻ります。
 
 ```sh
 npx wdio session frame <target>
@@ -1309,7 +1313,7 @@ npx wdio session frame <target>
 **例**
 
 ```sh
-# iframe に入って中を確認する
+# iframe に入って中を確認
 npx wdio session frame e12 && npx wdio session snapshot -i
 
 # ページに戻る
@@ -1320,7 +1324,7 @@ npx wdio session frame top
 
 ## `contexts`
 
-ネイティブ/WebView コンテキストを一覧表示または切り替えます。対象: ネイティブモバイル。
+ネイティブ/WebView のコンテキストを一覧表示または切り替えます。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session contexts [sub] [name]
@@ -1336,10 +1340,10 @@ npx wdio session contexts [sub] [name]
 **例**
 
 ```sh
-# NATIVE_APP と WEBVIEW のコンテキストを一覧表示する
+# NATIVE_APP と WEBVIEW のコンテキストを一覧表示
 npx wdio session contexts
 
-# WebView を操作する
+# WebView を操作
 npx wdio session contexts switch WEBVIEW_com.example.shop
 ```
 
@@ -1347,9 +1351,9 @@ npx wdio session contexts switch WEBVIEW_com.example.shop
 
 ## `dialog`
 
-開いているダイアログを承諾、却下、または報告します。対象: Web、ネイティブモバイル。
+開いているダイアログを承認、却下、または報告します。Web、ネイティブモバイルに適用されます。
 
-開いている alert、confirm、prompt は他のアクションをブロックし、それらのアクションはこのコマンドを実行するよう促すヒントとともに失敗します。
+alert、confirm、prompt が開いていると他のアクションはブロックされ、これを実行するよう促すヒント付きで失敗します。
 
 ```sh
 npx wdio session dialog <sub>
@@ -1365,18 +1369,18 @@ npx wdio session dialog <sub>
 
 | フラグ | 説明 |
 | --- | --- |
-| `--text <value>` | プロンプトのテキスト（accept のみ） |
+| `--text <value>` | prompt のテキスト（accept のみ） |
 
 **例**
 
 ```sh
-# 開いているダイアログを表示する
+# 開いているダイアログを表示
 npx wdio session dialog status
 
-# 承諾する
+# 承認
 npx wdio session dialog accept
 
-# プロンプトに回答する
+# prompt に回答
 npx wdio session dialog accept --text "Ada"
 ```
 
@@ -1384,7 +1388,7 @@ npx wdio session dialog accept --text "Ada"
 
 ## `app`
 
-アプリの起動、終了、インストール、または状態の照会を行います。対象: ネイティブモバイル、ネイティブデスクトップ。
+アプリを起動、終了、インストール、または状態を照会します。ネイティブモバイル、ネイティブデスクトップに適用されます。
 
 ```sh
 npx wdio session app <sub> <id>
@@ -1400,7 +1404,7 @@ npx wdio session app <sub> <id>
 **例**
 
 ```sh
-# アプリを再起動する
+# アプリを再起動
 npx wdio session app terminate com.example.shop && npx wdio session app launch com.example.shop
 
 # 実行中かどうか
@@ -1411,7 +1415,7 @@ npx wdio session app state com.example.shop
 
 ## `deeplink`
 
-ディープリンクを開きます。対象: ネイティブモバイル。
+ディープリンクを開きます。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session deeplink <url>
@@ -1427,7 +1431,7 @@ npx wdio session deeplink <url>
 
 | フラグ | 説明 |
 | --- | --- |
-| `--package <value>` | Android のパッケージまたは iOS のバンドル ID |
+| `--package <value>` | Android パッケージまたは iOS バンドル ID |
 
 **例**
 
@@ -1440,7 +1444,7 @@ npx wdio session deeplink shop://product/42 --package com.example.shop
 
 ## `rotate`
 
-デバイスを回転します。対象: ネイティブモバイル。
+デバイスを回転させます。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session rotate <orientation>
@@ -1461,7 +1465,7 @@ npx wdio session rotate landscape
 
 ## `keyboard`
 
-オンスクリーンキーボードを非表示にします。対象: ネイティブモバイル。
+画面上のキーボードを非表示にします。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session keyboard <sub>
@@ -1482,7 +1486,7 @@ npx wdio session keyboard hide
 
 ## `background`
 
-アプリをバックグラウンドに送ります。対象: ネイティブモバイル。
+アプリをバックグラウンドに送ります。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session background <seconds>
@@ -1505,7 +1509,7 @@ npx wdio session background 3
 
 ## `lock`
 
-デバイスをロックします。対象: ネイティブモバイル。
+デバイスをロックします。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session lock
@@ -1514,7 +1518,7 @@ npx wdio session lock
 **例**
 
 ```sh
-# 画面をロックする
+# 画面をロック
 npx wdio session lock
 ```
 
@@ -1522,7 +1526,7 @@ npx wdio session lock
 
 ## `unlock`
 
-デバイスのロックを解除します。対象: ネイティブモバイル。
+デバイスのロックを解除します。ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session unlock
@@ -1531,7 +1535,7 @@ npx wdio session unlock
 **例**
 
 ```sh
-# 画面のロックを解除する
+# 画面のロックを解除
 npx wdio session unlock
 ```
 
@@ -1539,7 +1543,7 @@ npx wdio session unlock
 
 ## `geolocation`
 
-位置情報を設定します。対象: Web、ネイティブモバイル。
+位置情報を設定します。Web、ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session geolocation <lat> <lon>
@@ -1569,9 +1573,9 @@ npx wdio session geolocation 52.52 13.405
 
 ## `emulate`
 
-デバイス、ビューポート、ネットワーク、CPU、時計、または BiDi のエミュレーションスコープをエミュレートします。対象: Web。
+デバイス、ビューポート、ネットワーク、CPU、時計、または BiDi のエミュレーションスコープをエミュレートします。Web に適用されます。
 
-エミュレーションは `emulate reset` するかセッションが終了するまで維持されます。同じ種類を再度設定すると置き換えられます。値なしの `emulate device` はデバイス名を一覧表示します。ネットワークのプリセットと CPU スロットリングには Chromium ブラウザが必要です。
+エミュレーションは `emulate reset` またはセッション終了まで維持され、同じ種類を再度設定すると置き換えられます。値なしの `emulate device` はデバイス名を一覧表示します。ネットワークのプリセットと CPU スロットリングには Chromium ブラウザが必要です。
 
 ```sh
 npx wdio session emulate <sub> [value]
@@ -1594,10 +1598,10 @@ npx wdio session emulate <sub> [value]
 **例**
 
 ```sh
-# スマートフォンをエミュレートする
+# スマートフォンをエミュレート
 npx wdio session emulate device "iPhone 15"
 
-# ビューポートを設定する
+# ビューポートを設定
 npx wdio session emulate viewport 375x812 --dpr 3
 
 # オフラインにする
@@ -1606,7 +1610,7 @@ npx wdio session emulate network offline
 # ダークモード
 npx wdio session emulate color-scheme dark
 
-# 日付を固定する
+# 日付を固定
 npx wdio session emulate clock 2030-01-01T00:00:00Z
 
 # 動きを減らす
@@ -1620,7 +1624,7 @@ npx wdio session emulate reset
 
 ## `requests`
 
-キャプチャされたネットワークリクエストを一覧表示します（BiDi）。対象: Web。
+キャプチャされたネットワークリクエストを一覧表示します（BiDi）。Web に適用されます。
 
 ```sh
 npx wdio session requests
@@ -1649,7 +1653,7 @@ npx wdio session click e3 && npx wdio session requests --failed --since 10s
 
 ## `mock`
 
-URL パターンに対するレスポンスをモックします（BiDi）。対象: Web。
+URL パターンに対するレスポンスをモックします（BiDi）。Web に適用されます。
 
 モック ID（m1、m2、…）を出力します。同じパターンを再度モックすると、以前のモックが置き換えられます。
 
@@ -1670,7 +1674,7 @@ npx wdio session mock <pattern>
 | `--status <n>` | ステータスコード |
 | `--body <value>` | JSON/テキストまたはファイルパスとしてのボディ |
 | `--header <value>` | ヘッダー k:v（複数指定可） |
-| `--abort` | 一致するリクエストを中止する |
+| `--abort` | マッチするリクエストを中止 |
 | `--method <value>` | このメソッドのみ |
 | `--once` | 次のリクエストのみ |
 
@@ -1683,7 +1687,7 @@ npx wdio session mock "**/api/user" --body '{"name":"Mocked"}'
 # 次のリクエストを失敗させる
 npx wdio session mock "**/api/cart" --status 500 --once
 
-# 画像をブロックする
+# 画像をブロック
 npx wdio session mock "**/*.png" --abort
 ```
 
@@ -1691,7 +1695,7 @@ npx wdio session mock "**/*.png" --abort
 
 ## `unmock`
 
-モックを削除します。対象: Web。
+モックを削除します。Web に適用されます。
 
 ```sh
 npx wdio session unmock [pattern]
@@ -1707,15 +1711,15 @@ npx wdio session unmock [pattern]
 
 | フラグ | 説明 |
 | --- | --- |
-| `--all` | すべてのモックを削除する |
+| `--all` | すべてのモックを削除 |
 
 **例**
 
 ```sh
-# 1 つのモックを削除する
+# モックを 1 つ削除
 npx wdio session unmock m1
 
-# すべてのモックを削除する
+# すべてのモックを削除
 npx wdio session unmock --all
 ```
 
@@ -1723,9 +1727,9 @@ npx wdio session unmock --all
 
 ## `cookies`
 
-Cookie の取得、設定、またはクリアを行います。対象: Web。
+Cookie を取得、設定、またはクリアします。Web に適用されます。
 
-サブコマンドなしの場合は、すべての Cookie を name=value 形式で出力します。名前なしの `clear` はすべての Cookie を削除します。
+サブコマンドを指定しない場合は、すべての Cookie を name=value の形式で出力します。名前なしの `clear` はすべての Cookie を削除します。
 
 ```sh
 npx wdio session cookies [sub] [name] [value]
@@ -1753,16 +1757,16 @@ npx wdio session cookies [sub] [name] [value]
 **例**
 
 ```sh
-# Cookie を一覧表示する
+# Cookie を一覧表示
 npx wdio session cookies
 
 # 1 つの Cookie の値
 npx wdio session cookies get session
 
-# Cookie を設定して再読み込みする
+# Cookie を設定して再読み込み
 npx wdio session cookies set session abc && npx wdio session reload
 
-# すべての Cookie を削除する
+# すべての Cookie を削除
 npx wdio session cookies clear
 ```
 
@@ -1770,9 +1774,9 @@ npx wdio session cookies clear
 
 ## `storage`
 
-localStorage（または sessionStorage）の取得、設定、またはクリアを行います。対象: Web。
+localStorage（または sessionStorage）を取得、設定、またはクリアします。Web に適用されます。
 
-サブコマンドなしの場合は、すべてのエントリを出力します。キーなしの `clear` はストアを空にします。
+サブコマンドを指定しない場合は、すべてのエントリを出力します。キーなしの `clear` はストアを空にします。
 
 ```sh
 npx wdio session storage [sub] [key] [value]
@@ -1790,15 +1794,15 @@ npx wdio session storage [sub] [key] [value]
 
 | フラグ | 説明 |
 | --- | --- |
-| `--session-storage` | sessionStorage を使用する |
+| `--session-storage` | sessionStorage を使用 |
 
 **例**
 
 ```sh
-# localStorage を一覧表示する
+# localStorage を一覧表示
 npx wdio session storage
 
-# キーを設定する
+# キーを設定
 npx wdio session storage set token abc
 
 # sessionStorage を空にする
@@ -1809,9 +1813,9 @@ npx wdio session storage clear --session-storage
 
 ## `state`
 
-Cookie とストレージを保存または読み込みます。対象: Web。
+Cookie とストレージを保存または読み込みます。Web に適用されます。
 
-`save` は現在のオリジンの Cookie、localStorage、sessionStorage を JSON ファイルに書き込みます。`load` はそのオリジンを開いてそれらを復元します（例: ログインをスキップする場合）。
+`save` は現在のオリジンの Cookie、localStorage、sessionStorage を JSON ファイルに書き込みます。`load` はそのオリジンを開いてそれらを復元します。例えばログインを省略するために使用します。
 
 ```sh
 npx wdio session state <sub> <file>
@@ -1827,10 +1831,10 @@ npx wdio session state <sub> <file>
 **例**
 
 ```sh
-# ログイン済みの状態を保存する
+# ログイン済みの状態を保存
 npx wdio session state save .wdio/logged-in.json
 
-# ログイン済みの状態で開始する
+# ログイン済みの状態で開始
 npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 ```
 
@@ -1838,9 +1842,9 @@ npx wdio session state load .wdio/logged-in.json && npx wdio session reload
 
 ## `visual`
 
-@wdio/visual-service によるビジュアルスナップショットです。対象: Web、ネイティブモバイル、ネイティブデスクトップ。
+@wdio/visual-service によるビジュアルスナップショットです。Web、ネイティブモバイル、ネイティブデスクトップに適用されます。
 
-`save` は .wdio/visual/baseline にベースラインを保存し、`check` はそれと比較して差異を出力し、`accept` は最後の実際の画像をベースラインにし、`list` はタグを表示します。プロジェクトに @wdio/visual-service が必要です。
+`save` はベースラインを .wdio/visual/baseline に保存し、`check` はそれと比較して差異を出力し、`accept` は最後の実際の画像をベースラインにし、`list` はタグを表示します。プロジェクトに @wdio/visual-service が必要です。
 
 ```sh
 npx wdio session visual <sub> [tag]
@@ -1851,7 +1855,7 @@ npx wdio session visual <sub> [tag]
 | 名前 | 必須 | 説明 |
 | --- | --- | --- |
 | `sub` | はい | save \| check \| accept \| list |
-| `tag` | いいえ | 画像のタグ |
+| `tag` | いいえ | 画像タグ |
 
 **フラグ**
 
@@ -1866,13 +1870,13 @@ npx wdio session visual <sub> [tag]
 **例**
 
 ```sh
-# ベースラインを保存する
+# ベースラインを保存
 npx wdio session visual save cart
 
-# ベースラインと比較する
+# それと比較
 npx wdio session visual check cart --threshold 0.5
 
-# 意図した変更を承認する
+# 意図した変更を承認
 npx wdio session visual accept cart
 ```
 
@@ -1882,7 +1886,7 @@ npx wdio session visual accept cart
 
 すべてのステップをスクリーンショットとスナップショット付きで記録します。
 
-`stop` はトレースディレクトリとステップのトランスクリプトを出力します。
+`stop` はトレースディレクトリとステップの記録を出力します。
 
 ```sh
 npx wdio session trace <sub>
@@ -1898,16 +1902,16 @@ npx wdio session trace <sub>
 
 | フラグ | 説明 |
 | --- | --- |
-| `--screenshots` | 各ステップの後にスクリーンショットを撮る（スキップするには --no-screenshots を使用） |
-| `--snapshots` | 各ステップの後にスナップショットを取る（スキップするには --no-snapshots を使用） |
+| `--screenshots` | 各ステップ後にスクリーンショットを取得（--no-screenshots でスキップ） |
+| `--snapshots` | 各ステップ後にスナップショットを取得（--no-snapshots でスキップ） |
 
 **例**
 
 ```sh
-# トレースを開始する
+# トレースを開始
 npx wdio session trace start
 
-# 停止してトランスクリプトを出力する
+# 停止して記録を出力
 npx wdio session trace stop
 ```
 
@@ -1915,7 +1919,7 @@ npx wdio session trace stop
 
 ## `record`
 
-動画を録画します。対象: Web、ネイティブモバイル。
+動画を録画します。Web、ネイティブモバイルに適用されます。
 
 ```sh
 npx wdio session record <sub>
@@ -1937,10 +1941,10 @@ npx wdio session record <sub>
 **例**
 
 ```sh
-# 録画を開始する
+# 録画を開始
 npx wdio session record start
 
-# 停止して動画を保存する
+# 停止して動画を保存
 npx wdio session record stop --path checkout.mp4
 ```
 
@@ -1960,12 +1964,12 @@ npx wdio session history
 
 | フラグ | 説明 |
 | --- | --- |
-| `--clear` | 履歴をクリアする |
+| `--clear` | 履歴をクリア |
 
 **例**
 
 ```sh
-# これまでのステップを表示する
+# これまでのステップを表示
 npx wdio session history
 
 # 残したいステップの前に記録をやり直す
@@ -1978,7 +1982,7 @@ npx wdio session history --clear
 
 履歴からスペックを生成します。
 
-記録されたステップを含む describe/it 形式のスペックを書き込みます。ref は安定したセレクターに、ヘルパーはカスタムコマンドになります。--out を指定しない場合、ファイルはアーティファクトディレクトリに保存されます。`wdio run` で実行して、パスすることを確認してください。
+記録されたステップを含む describe/it 形式のスペックを書き出します。ref は安定したセレクターに、ヘルパーはカスタムコマンドになります。--out を指定しない場合、ファイルは成果物ディレクトリに保存されます。`wdio run` で実行して、パスすることを確認してください。
 
 ```sh
 npx wdio session export
@@ -1990,16 +1994,16 @@ npx wdio session export
 | --- | --- |
 | `--out <value>` | 出力ファイル |
 | `--title <value>` | スイートのタイトル |
-| `--page-objects` | ページオブジェクトを生成する |
-| `--framework <mocha\|jasmine>` | フレームワーク（デフォルトは mocha） |
+| `--page-objects` | ページオブジェクトを生成 |
+| `--framework <mocha\|jasmine>` | フレームワーク（デフォルト mocha） |
 
 **例**
 
 ```sh
-# スペックを書き込む
+# スペックを書き出す
 npx wdio session export --out test/specs/cart.e2e.ts
 
-# スペックを書き込んで実行する
+# スペックを書き出して実行
 npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.ts --spec test/specs/cart.e2e.ts
 ```
 
@@ -2009,7 +2013,7 @@ npx wdio session export --out test/specs/cart.e2e.ts && npx wdio run wdio.conf.t
 
 wdio run --debug=agent によって一時停止されたテストを続行します。
 
-`wdio run --debug=agent` は失敗したテストを一時停止し、セッション debug-`<worker>` として公開します。任意のアクションで調査してから resume してください。そのセッションで `close` を実行すると、代わりにテストが失敗します。
+`wdio run --debug=agent` は失敗したテストを一時停止し、セッション debug-`<worker>` として公開します。任意のアクションで調査してから、resume してください。そのセッションで `close` を実行すると、代わりにテストが失敗します。
 
 ```sh
 npx wdio session resume
@@ -2028,7 +2032,7 @@ npx wdio session -s debug-0-0 snapshot -i && npx wdio session -s debug-0-0 resum
 
 環境をチェックします。
 
-チェックごとに 1 行を出力し、失敗した項目それぞれに修正方法を示します。チェックが失敗した場合は 1 で終了します。
+チェックごとに 1 行ずつ出力し、失敗した項目にはそれぞれ修正方法を示します。いずれかのチェックが失敗すると 1 で終了します。
 
 ```sh
 npx wdio session doctor [target]
@@ -2038,15 +2042,15 @@ npx wdio session doctor [target]
 
 | 名前 | 必須 | 説明 |
 | --- | --- | --- |
-| `target` | いいえ | このターゲットに必要なもののみチェックする |
+| `target` | いいえ | このターゲットに必要なもののみをチェック |
 
 **例**
 
 ```sh
-# すべてをチェックする
+# すべてをチェック
 npx wdio session doctor
 
-# Android セッションに必要なものをチェックする
+# Android セッションに必要なものをチェック
 npx wdio session doctor android
 ```
 
@@ -2069,9 +2073,9 @@ npx wdio session skill
 **例**
 
 ```sh
-# スキルを出力する
+# スキルを出力
 npx wdio session skill
 
-# このプロジェクトに追加する
+# このプロジェクトに追加
 npx wdio session skill --install .
 ```

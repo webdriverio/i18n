@@ -4,11 +4,11 @@
     "description": "The title for the blog used in SEO"
   },
   "description": {
-    "message": "博客",
+    "message": "来自 WebdriverIO 团队的版本说明、指南和项目新闻",
     "description": "The description for the blog used in SEO"
   },
   "sidebar.title": {
-    "message": "最近的文章",
+    "message": "最新文章",
     "description": "The label for the left sidebar"
   }
 }

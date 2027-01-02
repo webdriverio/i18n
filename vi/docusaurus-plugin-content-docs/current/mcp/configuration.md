@@ -1,19 +1,18 @@
 ---
 id: configuration
 title: Cấu hình
+description: "Cấu hình máy chủ WebdriverIO MCP, bao gồm các tùy chọn phiên, trình duyệt, thiết bị di động, nhà cung cấp đám mây, phát hiện phần tử và Appium."
 ---
 
-Trang này mô tả tất cả các tùy chọn cấu hình cho máy chủ MCP của WebdriverIO.
+Trang này ghi lại tất cả các tùy chọn cấu hình cho máy chủ WebdriverIO MCP.
 
-## Cấu hình Máy chủ MCP
+## Cấu hình máy chủ MCP
 
-Máy chủ MCP được cấu hình thông qua tệp cấu hình của Claude Desktop hoặc Claude Code.
+Máy chủ MCP được cấu hình thông qua các tệp cấu hình hoặc các lệnh.
 
-### Cấu hình Cơ bản
+### Cấu hình cơ bản
 
-#### macOS
-
-Chỉnh sửa `~/Library/Application Support/Claude/claude_desktop_config.json`:
+Chỉnh sửa tệp cấu hình MCP của bạn (ví dụ: `./.mcp.json`) và thêm nội dung sau:
 
 ```json
 {
@@ -26,525 +25,517 @@ Chỉnh sửa `~/Library/Application Support/Claude/claude_desktop_config.json`:
 }
 ```
 
-#### Windows
+## Biến môi trường
 
-Chỉnh sửa `%APPDATA%\Claude\claude_desktop_config.json`:
+Máy chủ đọc các biến này từ môi trường khởi động nó.
 
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"]
-        }
-    }
-}
-```
+| Biến                    | Mặc định      | Mô tả                                                                                                                                                                                                                                                                                  |
+| ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WDIO_MCP_TOOLS`        | chưa đặt      | Đặt thành `all` để liệt kê mọi công cụ ngay từ khi khởi động. Theo mặc định, các công cụ không áp dụng cho nền tảng của phiên hiện tại và các công cụ trong nhóm tùy chọn sẽ bị ẩn cho đến khi một phiên phù hợp bắt đầu hoặc client gọi `enable_tools`. Sử dụng `all` cho các client bỏ qua thay đổi danh sách công cụ.    |
+| `WDIO_MCP_NETWORK_LOGS` | `none`        | Giá trị `networkLogs` mặc định cho `start_session`: `none`, `failures` hoặc `all`. Đối số `networkLogs` trong lệnh gọi sẽ ghi đè giá trị này. Giá trị không hợp lệ sẽ khiến máy chủ khởi động thất bại.                                                                                                                           |
+| `WDIO_MCP_CACHE_DIR`    | `~/.wdio-mcp` | Thư mục chứa bộ tài liệu WebdriverIO được lưu đệm, được sử dụng bởi `query_docs` và các tài nguyên `wdio://docs/*`.                                                                                                                                                                                     |
+| `APPIUM_URL`            | `127.0.0.1`   | Tên máy chủ của máy chủ Appium cục bộ, không bao gồm scheme.                                                                                                                                                                                                                                       |
+| `APPIUM_URL_PORT`       | `4723`        | Cổng của máy chủ Appium cục bộ.                                                                                                                                                                                                                                                             |
+| `APPIUM_PATH`           | `/`           | Đường dẫn cơ sở của máy chủ Appium cục bộ.                                                                                                                                                                                                                                                        |
+| `APPIUM_PROTOCOL`       | `http`        | Giao thức của máy chủ Appium cục bộ.                                                                                                                                                                                                                                                         |
 
-#### Claude Code
+`appiumConfig` trong `start_session` sẽ ghi đè các giá trị `APPIUM_*` cho phiên đó.
 
-Chỉnh sửa tệp `.claude/settings.json` trong dự án của bạn:
+## Tùy chọn phiên
 
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"]
-        }
-    }
-}
-```
+Tất cả các tùy chọn phiên được truyền vào công cụ `start_session`. Có một công cụ hợp nhất duy nhất cho cả phiên trình duyệt và phiên di động; tham số `platform` xác định loại phiên.
 
----
-
-## Biến Môi trường
-
-Cấu hình kết nối máy chủ Appium và các thiết lập khác thông qua biến môi trường.
-
-### Kết nối Appium
-
-| Biến | Loại | Mặc định | Mô tả |
-|----------|------|---------|-------------|
-| `APPIUM_URL` | string | `127.0.0.1` | Tên máy chủ Appium |
-| `APPIUM_URL_PORT` | number | `4723` | Cổng máy chủ Appium |
-| `APPIUM_PATH` | string | `/` | Đường dẫn máy chủ Appium |
-
-### Ví dụ với Biến Môi trường
-
-```json
-{
-    "mcpServers": {
-        "wdio-mcp": {
-            "command": "npx",
-            "args": ["-y", "@wdio/mcp"],
-            "env": {
-                "APPIUM_URL": "192.168.1.100",
-                "APPIUM_URL_PORT": "4724",
-                "APPIUM_PATH": "/wd/hub"
-            }
-        }
-    }
-}
-```
-
----
-
-## Tùy chọn Phiên Trình duyệt
-
-Các tùy chọn có sẵn khi bắt đầu một phiên trình duyệt qua công cụ `start_browser`.
-
-### `headless`
-
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `false`
-
-Chạy Chrome ở chế độ headless (không hiển thị cửa sổ trình duyệt). Hữu ích cho môi trường CI/CD hoặc khi bạn không cần nhìn thấy trình duyệt.
-
-### `windowWidth`
-
--   **Loại:** `number`
--   **Bắt buộc:** Không
--   **Mặc định:** `1920`
--   **Phạm vi:** `400` - `3840`
-
-Chiều rộng cửa sổ trình duyệt ban đầu tính bằng pixel.
-
-### `windowHeight`
-
--   **Loại:** `number`
--   **Bắt buộc:** Không
--   **Mặc định:** `1080`
--   **Phạm vi:** `400` - `2160`
-
-Chiều cao cửa sổ trình duyệt ban đầu tính bằng pixel.
-
-### `navigationUrl`
-
--   **Loại:** `string`
--   **Bắt buộc:** Không
-
-URL để điều hướng ngay sau khi khởi động trình duyệt. Điều này hiệu quả hơn so với việc gọi `start_browser` theo sau là `navigate` một cách riêng biệt.
-
-**Ví dụ:** Khởi động trình duyệt và điều hướng trong một lệnh gọi:
-```
-Start Chrome and navigate to https://webdriver.io
-```
-
----
-
-## Tùy chọn Phiên Ứng dụng Di động
-
-Các tùy chọn có sẵn khi bắt đầu một phiên ứng dụng di động qua công cụ `start_app_session`.
-
-### Tùy chọn Nền tảng
+### Tùy chọn chung
 
 #### `platform`
 
--   **Loại:** `string`
--   **Bắt buộc:** Có
--   **Giá trị:** `iOS` | `Android`
+<Option type={`"browser" | "electron" | "ios" | "android"`} required="Có">
 
-Nền tảng di động để tự động hóa.
+Nền tảng cần tự động hóa. Xem [Tùy chọn phiên Electron](#electron-session-options) cho `"electron"`.
 
-#### `platformVersion`
+</Option>
+#### `provider`
 
--   **Loại:** `string`
--   **Bắt buộc:** Không
+<Option type={`"local" | "browserstack" | "saucelabs" | "testmu" | "testingbot" | "digitalai" | "external"`} default={`"local"`} required="Không">
 
-Phiên bản hệ điều hành của thiết bị/máy ảo/giả lập (ví dụ: `17.0` cho iOS, `14` cho Android).
+Nơi phiên chạy. Sử dụng tên nhà cung cấp đám mây cho thiết bị từ xa; mỗi nhà cung cấp yêu cầu các biến môi trường riêng. Sử dụng `external` cho bất kỳ endpoint W3C WebDriver nào. Xem [Nhà cung cấp đám mây](./cloud-providers) để biết chi tiết.
 
-#### `automationName`
+</Option>
+## Tùy chọn phiên trình duyệt
 
--   **Loại:** `string`
--   **Bắt buộc:** Không
--   **Giá trị:** `XCUITest` (iOS), `UiAutomator2` | `Espresso` (Android)
+Các tùy chọn cho phiên `platform: "browser"`.
 
-Trình điều khiển tự động hóa để sử dụng. Mặc định là `XCUITest` cho iOS và `UiAutomator2` cho Android.
+### `browser`
 
-### Tùy chọn Thiết bị
+<Option type={`"chrome" | "firefox" | "edge" | "safari"`} required="Có (cho nền tảng browser)">
 
-#### `deviceName`
+Trình duyệt cần khởi chạy.
 
--   **Loại:** `string`
--   **Bắt buộc:** Có
+</Option>
+### `browserVersion`
 
-Tên của thiết bị, giả lập, hoặc máy ảo để sử dụng.
+<Option type="string" default={`"latest"`} required="Không">
+
+Phiên bản trình duyệt. Chỉ dành cho nhà cung cấp đám mây (mặc định: latest).
+
+</Option>
+### `os` / `osVersion`
+
+<Option type="string" required="Không">
+
+Hệ điều hành cho các phiên trình duyệt của nhà cung cấp đám mây. Các giá trị là giá trị gốc của nhà cung cấp và được truyền qua nguyên vẹn; xem [Giá trị hệ điều hành](./cloud-providers#operating-system-values).
+
+</Option>
+### `headless`
+
+<Option type="boolean" default="true" required="Không">
+
+Chạy trình duyệt ở chế độ headless (không có cửa sổ hiển thị). Đặt thành `false` để xem trình duyệt.
+
+</Option>
+### `windowWidth`
+
+<Option type="number" default="1280" required="Không">
+
+-   **Phạm vi:** `400` - `3840`
+
+Chiều rộng ban đầu của cửa sổ trình duyệt tính bằng pixel.
+
+</Option>
+### `windowHeight`
+
+<Option type="number" default="800" required="Không">
+
+-   **Phạm vi:** `400` - `2160`
+
+Chiều cao ban đầu của cửa sổ trình duyệt tính bằng pixel.
+
+</Option>
+### `navigationUrl`
+
+<Option type="string" required="Không">
+
+URL để điều hướng đến ngay sau khi khởi động trình duyệt. Hiệu quả hơn so với việc gọi `start_session` rồi gọi `navigate` riêng biệt.
+
+</Option>
+### `attach`
+
+<Option type="boolean" default="false" required="Không">
+
+Gắn vào một phiên bản Chrome hiện có thay vì khởi chạy phiên bản mới. Sử dụng sau `launch_chrome` để kết nối qua CDP.
+
+</Option>
+### `attachConfig`
+
+<Option type={`{ port?: number; host?: string }`} default={`{ port: 9222, host: "localhost" }`} required="Không">
+
+Cấu hình kết nối gỡ lỗi từ xa của Chrome. Chỉ áp dụng khi `attach: true`.
+
+</Option>
+## Tùy chọn phiên di động
+
+Các tùy chọn cho phiên `platform: "ios"` hoặc `platform: "android"`.
+
+### `deviceName`
+
+<Option type="string" required="Có (cho nền tảng di động)">
+
+Tên của thiết bị, simulator hoặc emulator.
 
 **Ví dụ:**
--   iOS Simulator: `iPhone 15 Pro`, `iPad Air (5th generation)`
--   Android Emulator: `Pixel 7`, `Nexus 5X`
--   Thiết bị Thực: Tên thiết bị như hiển thị trong hệ thống của bạn
+-   iOS Simulator: `"iPhone 16"`, `"iPad Air (5th generation)"`
+-   Android Emulator: `"Pixel 7"`, `"Nexus 5X"`
+-   Thiết bị thật: Tên thiết bị như hiển thị trong hệ thống của bạn
 
-#### `udid`
+</Option>
+### `platformVersion`
 
--   **Loại:** `string`
--   **Bắt buộc:** Không (Yêu cầu đối với thiết bị iOS thực)
+<Option type="string" required="Không">
 
-Định danh Thiết bị Duy nhất. Bắt buộc cho thiết bị iOS thực (định danh 40 ký tự) và được khuyến nghị cho thiết bị Android thực.
+Phiên bản hệ điều hành của thiết bị/simulator/emulator (ví dụ: `"18.0"` cho iOS, `"14"` cho Android).
+
+</Option>
+### `automationName`
+
+<Option type={`"XCUITest" | "UiAutomator2"`} required="Không">
+
+Driver tự động hóa. Mặc định là `XCUITest` cho iOS và `UiAutomator2` cho Android.
+
+</Option>
+### `udid`
+
+<Option type="string" required="Không (Bắt buộc cho thiết bị iOS thật)">
+
+Mã định danh thiết bị duy nhất (Unique Device Identifier). Bắt buộc cho thiết bị iOS thật (mã định danh 40 ký tự).
 
 **Tìm UDID:**
--   **iOS:** Kết nối thiết bị, mở Finder/iTunes, nhấp vào thiết bị → Số Sê-ri (nhấp để hiển thị UDID)
+-   **iOS:** Kết nối thiết bị, mở Finder, nhấp vào thiết bị → Serial Number (nhấp để hiển thị UDID)
 -   **Android:** Chạy `adb devices` trong terminal
 
-### Tùy chọn Ứng dụng
+</Option>
+### `appPath`
 
-#### `appPath`
-
--   **Loại:** `string`
--   **Bắt buộc:** Không*
+<Option type="string" required="Không">
 
 Đường dẫn đến tệp ứng dụng để cài đặt và khởi chạy.
 
 **Định dạng được hỗ trợ:**
 -   iOS Simulator: thư mục `.app`
--   iOS Real Device: tệp `.ipa`
+-   Thiết bị iOS thật: tệp `.ipa`
 -   Android: tệp `.apk`
 
-*Hoặc phải cung cấp `appPath`, hoặc `noReset: true` để kết nối với ứng dụng đang chạy.
+Phải cung cấp `appPath`, hoặc `noReset: true` để kết nối với một ứng dụng đang chạy.
 
-#### `appWaitActivity`
+</Option>
+### `app`
 
--   **Loại:** `string`
--   **Bắt buộc:** Không (chỉ dành cho Android)
+<Option type="string" required="Không">
 
-Hoạt động để đợi khi khởi chạy ứng dụng. Nếu không được chỉ định, hoạt động chính/khởi chạy của ứng dụng sẽ được sử dụng.
+URL ứng dụng của nhà cung cấp đám mây (`bs://...` cho BrowserStack, `storage:filename=` cho Sauce Labs, `lt://...` cho TestMu, app_url của TestingBot, `cloud:<name>` cho Digital.ai) hoặc `customId`. Được sử dụng thay cho `appPath` trong các phiên di động trên đám mây.
 
-**Ví dụ:** `com.example.app.MainActivity`
+</Option>
+### `appWaitActivity`
 
-### Tùy chọn Trạng thái Phiên
+<Option type="string" required="Không (Chỉ Android)">
+
+Activity cần chờ khi khởi chạy ứng dụng. Nếu không được chỉ định, activity chính/launcher của ứng dụng sẽ được sử dụng.
+
+**Ví dụ:** `"com.example.app.MainActivity"`
+
+</Option>
+### Tùy chọn trạng thái phiên
 
 #### `noReset`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `false`
+<Option type="boolean" required="Không">
 
 Giữ nguyên trạng thái ứng dụng giữa các phiên. Khi `true`:
 -   Dữ liệu ứng dụng được giữ nguyên (trạng thái đăng nhập, tùy chọn, v.v.)
--   Phiên sẽ **tách rời** thay vì đóng (giữ ứng dụng chạy)
--   Hữu ích để kiểm tra hành trình người dùng qua nhiều phiên
--   Có thể được sử dụng mà không cần `appPath` để kết nối với ứng dụng đang chạy
+-   Phiên sẽ **tách ra (detach)** thay vì đóng (giữ ứng dụng tiếp tục chạy)
+-   Có thể sử dụng mà không cần `appPath` để kết nối với một ứng dụng đang chạy
 
+</Option>
 #### `fullReset`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `true`
+<Option type="boolean" required="Không">
 
-Đặt lại hoàn toàn ứng dụng trước phiên. Khi `true`:
+Đặt lại hoàn toàn ứng dụng trước phiên:
 -   iOS: Gỡ cài đặt và cài đặt lại ứng dụng
--   Android: Xóa dữ liệu ứng dụng và bộ nhớ đệm
--   Hữu ích khi bắt đầu với trạng thái sạch
+-   Android: Xóa dữ liệu và bộ nhớ đệm của ứng dụng
 
-Đặt `fullReset: false` với `noReset: true` để giữ nguyên trạng thái ứng dụng hoàn toàn.
+Đặt `fullReset: false` cùng với `noReset: true` để giữ nguyên hoàn toàn trạng thái ứng dụng.
 
-### Thời gian chờ Phiên
+</Option>
+### Thời gian chờ phiên
 
 #### `newCommandTimeout`
 
--   **Loại:** `number`
--   **Bắt buộc:** Không
--   **Mặc định:** `60`
+<Option type="number" default="300" required="Không">
 
-Thời gian (tính bằng giây) mà Appium sẽ đợi một lệnh mới trước khi cho rằng client đã thoát và kết thúc phiên. Tăng giá trị này cho các phiên gỡ lỗi dài hơn.
+Thời gian (tính bằng giây) Appium sẽ chờ lệnh mới trước khi kết thúc phiên. Tăng giá trị này cho các phiên gỡ lỗi dài hơn.
 
-**Ví dụ:**
--   `60` - Mặc định, phù hợp với hầu hết tự động hóa
--   `300` - 5 phút, để gỡ lỗi hoặc hoạt động chậm hơn
--   `600` - 10 phút, cho các bài kiểm tra chạy rất lâu
-
-### Tùy chọn Xử lý Tự động
+</Option>
+### Xử lý tự động
 
 #### `autoGrantPermissions`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `true`
+<Option type="boolean" default="true" required="Không">
 
-Tự động cấp quyền ứng dụng khi cài đặt/khởi chạy. Khi `true`:
--   Quyền camera, micrô, vị trí, v.v. được tự động cấp
--   Không cần xử lý hộp thoại quyền thủ công
--   Hợp lý hóa tự động hóa bằng cách tránh các cửa sổ pop-up quyền
+Tự động cấp quyền cho ứng dụng khi cài đặt/khởi chạy (camera, micro, vị trí, v.v.).
 
-:::note Chỉ dành cho Android
-Tùy chọn này chủ yếu ảnh hưởng đến Android. Quyền iOS phải được xử lý khác do hạn chế của hệ thống.
+:::note Chỉ Android
+Tùy chọn này chủ yếu ảnh hưởng đến Android. Quyền trên iOS phải được xử lý theo cách khác do các hạn chế của hệ thống.
 :::
 
+</Option>
 #### `autoAcceptAlerts`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `true`
+<Option type="boolean" default="true" required="Không">
 
-Tự động chấp nhận cảnh báo hệ thống (hộp thoại) xuất hiện trong quá trình tự động hóa.
+Tự động chấp nhận các cảnh báo hệ thống (hộp thoại) trong quá trình tự động hóa ("Cho phép thông báo?", v.v.).
 
-**Ví dụ về cảnh báo tự động chấp nhận:**
--   "Cho phép thông báo?"
--   "Ứng dụng muốn truy cập vị trí của bạn"
--   "Cho phép ứng dụng truy cập ảnh?"
-
+</Option>
 #### `autoDismissAlerts`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `false`
+<Option type="boolean" default="false" required="Không">
 
-Bỏ qua (hủy) cảnh báo hệ thống thay vì chấp nhận chúng. Ưu tiên hơn `autoAcceptAlerts` khi được đặt thành `true`.
+Bỏ qua các cảnh báo hệ thống thay vì chấp nhận chúng. Được ưu tiên hơn `autoAcceptAlerts` khi `true`.
 
-### Ghi đè Máy chủ Appium
+</Option>
+### Kết nối máy chủ Appium
 
-Bạn có thể ghi đè kết nối máy chủ Appium trên cơ sở từng phiên:
+Ghi đè kết nối máy chủ Appium cho từng phiên bằng `appiumConfig`:
 
-#### `appiumHost`
+```js
+start_session({
+  platform: "ios",
+  deviceName: "iPhone 16",
+  appPath: "/path/to/app.app",
+  appiumConfig: { host: "192.168.1.100", port: 4724, path: "/wd/hub" }
+})
+```
 
--   **Loại:** `string`
--   **Bắt buộc:** Không
+#### `appiumConfig`
 
-Tên máy chủ Appium. Ghi đè biến môi trường `APPIUM_URL`.
+<Option type={`{ host?: string; port?: number; path?: string; protocol?: string }`} required="Không">
 
-#### `appiumPort`
+Kết nối máy chủ Appium. Mặc định sử dụng các biến môi trường `APPIUM_*`, hoặc `{ host: "127.0.0.1", port: 4723, path: "/" }` khi chúng chưa được đặt.
 
--   **Loại:** `number`
--   **Bắt buộc:** Không
+</Option>
+## Tùy chọn phiên Electron
 
-Cổng máy chủ Appium. Ghi đè biến môi trường `APPIUM_URL_PORT`.
+Các tùy chọn cho phiên `platform: "electron"`. Electron chỉ chạy cục bộ (`provider: "local"`), và máy chủ quản lý vòng đời của nó: không thể gắn vào phiên Electron, và `close_session` không thể tách chúng ra.
 
-#### `appiumPath`
+Chỉ định ứng dụng cho phiên bằng `electronRootDir`, hoặc bằng `capabilities` chứa `wdio:electronServiceOptions` với `appBinaryPath` hoặc `appEntryPoint`.
 
--   **Loại:** `string`
--   **Bắt buộc:** Không
+### `electronRootDir`
 
-Đường dẫn máy chủ Appium. Ghi đè biến môi trường `APPIUM_PATH`.
+<Option type="string" required="Có điều kiện">
 
----
+Thư mục gốc của dự án dùng để tìm cấu hình Electron Builder hoặc Forge. Bắt buộc trừ khi `capabilities` đặt `wdio:electronServiceOptions` với `appBinaryPath` hoặc `appEntryPoint`.
 
-## Tùy chọn Phát hiện Phần tử
+</Option>
+### `electronDeeplinkScheme`
 
-Tùy chọn cho công cụ `get_visible_elements`.
+<Option type="string" required="Không">
 
-### `elementType`
+URI scheme không có dấu hai chấm (ví dụ `myapp`) mà `trigger_electron_deeplink` sử dụng. Được lưu ở dạng chữ thường.
 
--   **Loại:** `string`
--   **Bắt buộc:** Không
--   **Mặc định:** `interactable`
--   **Giá trị:** `interactable` | `visual` | `all`
+</Option>
+## Tùy chọn nhà cung cấp đám mây
 
-Loại phần tử để trả về:
--   `interactable`: Nút, liên kết, trường nhập liệu và các phần tử có thể nhấp khác
--   `visual`: Hình ảnh, SVG và các phần tử trực quan
--   `all`: Cả phần tử tương tác và trực quan
+### Thông tin xác thực
+
+Mỗi nhà cung cấp đám mây yêu cầu các biến môi trường riêng:
+
+| Nhà cung cấp | Biến tên người dùng          | Biến khóa truy cập        |
+| ------------ | ---------------------------- | ------------------------- |
+| BrowserStack | `BROWSERSTACK_USERNAME`      | `BROWSERSTACK_ACCESS_KEY` |
+| Sauce Labs   | `SAUCE_USERNAME`             | `SAUCE_ACCESS_KEY`        |
+| TestMu       | `TESTMU_USERNAME`            | `TESTMU_ACCESS_KEY`       |
+| TestingBot   | `TESTINGBOT_KEY`             | `TESTINGBOT_SECRET`       |
+| Digital.ai   | `DIGITALAI_CLOUD_URL` (host) | `DIGITALAI_ACCESS_KEY`    |
+
+Đặt các biến này trước khi khởi động máy chủ MCP.
+
+### `region`
+
+<Option type={`"us-west-1" | "eu-central-1" | "apac-southeast-1"`} default={`"eu-central-1"`} required="Không">
+
+Khu vực trung tâm dữ liệu của Sauce Labs. Bị bỏ qua đối với các nhà cung cấp khác.
+
+</Option>
+### `tunnel`
+
+<Option type={`boolean | "external"`} default="false" required="Không">
+
+Bật định tuyến tunnel cục bộ cho các phiên của nhà cung cấp đám mây (truy cập localhost, môi trường staging, dịch vụ nội bộ). Chỉ BrowserStack, Sauce Labs, TestMu và TestingBot khởi động tunnel; Digital.ai không hỗ trợ tunnel, vì vậy cờ này không có tác dụng ở đó.
+
+-   `true` — Tự động khởi động tunnel trước phiên và dừng nó khi đóng
+-   `"external"` — Tunnel đã chạy bên ngoài; chỉ đặt các cờ phù hợp với nhà cung cấp
+
+Trước khi sử dụng `true`, hãy đọc tài nguyên local-binary của nhà cung cấp (`wdio://browserstack/local-binary`, `wdio://saucelabs/local-binary`, `wdio://testmu/local-binary` hoặc `wdio://testingbot/local-binary`) để biết hướng dẫn thiết lập cụ thể cho hệ điều hành và kiến trúc của bạn.
+
+</Option>
+### `tunnelName`
+
+<Option type="string" required="Không">
+
+Tên định danh tunnel. Bắt buộc khi `tunnel: "external"` để khớp với tunnel đang chạy. Khi `tunnel: true`, một tên duy nhất sẽ được tự động tạo nếu không được cung cấp.
+
+</Option>
+### `reporting`
+
+<Option type={`{ project?: string; build?: string; session?: string }`} required="Không">
+
+Nhãn phiên của nhà cung cấp đám mây hiển thị trong bảng điều khiển của nhà cung cấp. Hoạt động giống nhau trên BrowserStack, Sauce Labs, TestMu và TestingBot. Digital.ai sử dụng nhãn session, hoặc nhãn project khi không có nhãn session, làm tên bài kiểm thử; `build` không được gửi.
+
+</Option>
+### `trace`
+
+<Option type="boolean" default="false" required="Không">
+
+Bật ghi trace. Khi phiên đóng, hoặc khi một lệnh `start_session` sau đó thay thế nó, máy chủ sẽ ghi một tệp zip tương thích với Playwright vào `.trace/` trong thư mục làm việc, có tên `<timestamp>-<id8>.zip`. `<timestamp>` là thời gian ISO với `:` và `.` được thay bằng `-`, và `<id8>` là tám ký tự đầu tiên của ID phiên. Xem [Xem trace](#viewing-traces).
+
+</Option>
+## Tùy chọn phát hiện phần tử
+
+Các tùy chọn cho công cụ `get_elements`.
 
 ### `inViewportOnly`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `true`
+<Option type="boolean" default="false" required="Không">
 
-Chỉ trả về các phần tử hiển thị trong khung nhìn hiện tại. Khi `false`, trả về tất cả các phần tử trong phân cấp chế độ xem (hữu ích để tìm các phần tử ngoài màn hình).
+Chỉ trả về các phần tử hiển thị trong viewport hiện tại. Đặt thành `true` để giảm kết quả trên các trang dài.
 
+</Option>
 ### `includeContainers`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `false`
+<Option type="boolean" default="false" required="Không">
 
-Bao gồm các phần tử container/bố cục trong kết quả. Khi `true`:
+Bao gồm các phần tử container/bố cục trong kết quả:
 
-**Các container Android được bao gồm:**
--   `ViewGroup`, `FrameLayout`, `LinearLayout`
--   `RelativeLayout`, `ConstraintLayout`
--   `ScrollView`, `RecyclerView`
+**Container Android:** `ViewGroup`, `FrameLayout`, `LinearLayout`, `RelativeLayout`, `ConstraintLayout`, `ScrollView`, `RecyclerView`
 
-**Các container iOS được bao gồm:**
--   `View`, `StackView`, `CollectionView`
--   `ScrollView`, `TableView`
+**Container iOS:** `View`, `StackView`, `CollectionView`, `ScrollView`, `TableView`
 
-Hữu ích để gỡ lỗi vấn đề bố cục hoặc hiểu phân cấp chế độ xem.
-
+</Option>
 ### `includeBounds`
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `false`
+<Option type="boolean" default="false" required="Không">
 
-Bao gồm ranh giới/tọa độ phần tử (x, y, chiều rộng, chiều cao) trong phản hồi. Đặt thành `true` cho:
--   Tương tác dựa trên tọa độ
--   Gỡ lỗi bố cục
--   Định vị phần tử trực quan
+Bao gồm tọa độ hộp giới hạn của phần tử (x, y, width, height) trong phản hồi.
 
-### Tùy chọn Phân trang
-
-Đối với các trang lớn có nhiều phần tử, sử dụng phân trang để giảm sử dụng token:
+</Option>
+### Phân trang
 
 #### `limit`
 
--   **Loại:** `number`
--   **Bắt buộc:** Không
--   **Mặc định:** `0` (không giới hạn)
+<Option type="number" default="0 (không giới hạn)" required="Không">
 
-Số lượng phần tử tối đa để trả về.
+Số lượng phần tử tối đa cần trả về.
 
+</Option>
 #### `offset`
 
--   **Loại:** `number`
--   **Bắt buộc:** Không
--   **Mặc định:** `0`
+<Option type="number" default="0" required="Không">
 
 Số lượng phần tử cần bỏ qua trước khi trả về kết quả.
 
-**Ví dụ:** Lấy phần tử 21-40:
+**Ví dụ:** Lấy các phần tử 21–40:
+```text
+Get elements with limit 20 and offset 20
 ```
-Get visible elements with limit 20 and offset 20
-```
 
----
+</Option>
+## Tùy chọn cây trợ năng
 
-## Tùy chọn Cây Khả năng Tiếp cận
-
-Tùy chọn cho công cụ `get_accessibility` (chỉ dành cho trình duyệt).
+Các tùy chọn cho công cụ `get_accessibility_tree`, chỉ được liệt kê cho phiên Electron. Trình duyệt sử dụng `snapshot`.
 
 ### `limit`
 
--   **Loại:** `number`
--   **Bắt buộc:** Không
--   **Mặc định:** `100`
+<Option type="number" default="0 (không giới hạn)" required="Không">
 
-Số lượng nút tối đa để trả về. Sử dụng `0` cho không giới hạn (không được khuyến nghị cho các trang lớn).
+Số lượng nút tối đa cần trả về.
 
+</Option>
 ### `offset`
 
--   **Loại:** `number`
--   **Bắt buộc:** Không
--   **Mặc định:** `0`
+<Option type="number" default="0" required="Không">
 
 Số lượng nút cần bỏ qua để phân trang.
 
+</Option>
 ### `roles`
 
--   **Loại:** `string[]`
--   **Bắt buộc:** Không
--   **Mặc định:** Tất cả các vai trò
+<Option type="string[]" default="Tất cả vai trò" required="Không">
 
-Lọc theo các vai trò truy cập cụ thể.
+Lọc theo các vai trò trợ năng cụ thể.
 
-**Vai trò phổ biến:** `button`, `link`, `textbox`, `checkbox`, `radio`, `heading`, `img`, `listitem`
+**Các vai trò phổ biến:** `button`, `link`, `textbox`, `checkbox`, `radio`, `heading`, `img`, `listitem`
 
-**Ví dụ:** Chỉ nhận nút và liên kết:
-```
+**Ví dụ:** Chỉ lấy nút và liên kết:
+```text
 Get accessibility tree filtered to button and link roles
 ```
 
-### `namedOnly`
+</Option>
+## Ảnh chụp màn hình
 
--   **Loại:** `boolean`
--   **Bắt buộc:** Không
--   **Mặc định:** `true`
+Công cụ `get_screenshot` không nhận tham số nào. Ảnh chụp màn hình được xử lý tự động:
 
-Chỉ trả về các nút có tên/nhãn. Lọc ra các container ẩn danh và giảm nhiễu trong kết quả.
+| Tối ưu hóa           | Giá trị  | Mô tả                                             |
+| -------------------- | -------- | ------------------------------------------------- |
+| Kích thước tối đa    | 2000px   | Ảnh lớn hơn 2000px sẽ được thu nhỏ                |
+| Dung lượng tối đa    | 1MB      | Ảnh được nén để giữ dưới 1MB                      |
+| Định dạng            | PNG/JPEG | PNG với mức nén tối đa; JPEG nếu cần để giảm dung lượng |
 
----
+## Xem trace
 
-## Tùy chọn Ảnh Chụp Màn Hình
+`wdio-show-trace` là một bin của gói `@wdio/mcp`. Nó phục vụ một tệp zip trace trên một cổng cục bộ và mở tệp đó trong trình xem trace tại [player.vibium.dev](https://player.vibium.dev).
 
-Tùy chọn cho công cụ `take_screenshot`.
+```sh
+# Newest zip in ./.trace
+npx -p @wdio/mcp wdio-show-trace
 
-### `outputPath`
+# A specific zip
+npx -p @wdio/mcp wdio-show-trace path/to/trace.zip
+```
 
--   **Loại:** `string`
--   **Bắt buộc:** Không
+Nếu không có đường dẫn, nó sẽ mở tệp `.zip` mới nhất trong `./.trace` theo thời gian sửa đổi. Nhấn Ctrl+C để dừng máy chủ.
 
-Đường dẫn để lưu tệp ảnh chụp màn hình. Nếu không được cung cấp, trả về dữ liệu hình ảnh được mã hóa base64.
+## Hành vi phiên
 
-### Tối ưu hóa Tự động
+### Các loại phiên
 
-Ảnh chụp màn hình được xử lý tự động để tối ưu hóa cho việc tiêu thụ LLM:
+| Loại       | Mô tả                  | Tự động tách                               |
+| ---------- | ---------------------- | ------------------------------------------ |
+| `browser`  | Phiên trình duyệt      | Không                                      |
+| `electron` | Phiên ứng dụng Electron | Không                                     |
+| `ios`      | Phiên ứng dụng iOS     | Có (nếu `noReset: true` hoặc không có `appPath`) |
+| `android`  | Phiên ứng dụng Android | Có (nếu `noReset: true` hoặc không có `appPath`) |
 
-| Tối ưu hóa | Giá trị | Mô tả |
-|--------------|-------|-------------|
-| Kích thước tối đa | 2000px | Hình ảnh lớn hơn 2000px được thu nhỏ lại |
-| Kích thước tệp tối đa | 1MB | Hình ảnh được nén để dưới 1MB |
-| Định dạng | PNG/JPEG | PNG với nén tối đa; JPEG nếu cần thiết về kích thước |
+### Phiên có tên
 
-Việc tối ưu hóa này đảm bảo ảnh chụp màn hình có thể được xử lý hiệu quả mà không vượt quá giới hạn token.
+Máy chủ có thể chạy nhiều phiên cùng lúc. Mỗi phiên có một ID phiên và cũng có thể có một tên.
 
----
+-   Đặt `name` cho phiên trong `start_session` hoặc `attach_session`. Tên phải là duy nhất giữa các phiên đang hoạt động.
+-   `onExisting: "close"` (mặc định) thay thế phiên đang hoạt động. `onExisting: "keep"` giữ các phiên hiện có tiếp tục chạy. Một phiên được giữ sẽ không trở thành phiên mặc định khi đã có một phiên mặc định, vì vậy hãy nhắm đến nó bằng tên.
+-   Truyền `session` (tên hoặc ID phiên) vào bất kỳ công cụ nào để nhắm đến phiên đó. Nếu không có, công cụ sẽ hoạt động trên phiên mặc định.
+-   Kết quả từ một lệnh gọi có chỉ định phiên, hoặc từ bất kỳ lệnh gọi nào khi có nhiều hơn một phiên đang hoạt động, bắt đầu bằng `[session: <name> (<id8>)]`. Các phiên không có tên hiển thị `[session: <id8>]`.
+-   Một công cụ không áp dụng cho nền tảng của phiên sẽ trả về lỗi cho phiên đó.
+-   Tên chỉ tồn tại khi tiến trình máy chủ đang chạy.
 
-## Hành vi Phiên
+```js
+start_session({ name: "shop", platform: "browser", browser: "chrome", navigationUrl: "https://example.com" })
+start_session({ name: "admin", onExisting: "keep", platform: "browser", browser: "firefox" })
+snapshot({ session: "admin" })
+```
 
-### Loại Phiên
+### Tách so với Đóng
 
-Máy chủ MCP theo dõi các loại phiên để cung cấp công cụ và hành vi thích hợp:
+| Hành động       | `detach: false` (Đóng)              | `detach: true` (Tách)                                |
+| --------------- | ----------------------------------- | ---------------------------------------------------- |
+| Trình duyệt     | Đóng hoàn toàn trình duyệt          | Giữ trình duyệt chạy, ngắt kết nối WebDriver         |
+| Ứng dụng di động | Kết thúc ứng dụng                  | Giữ ứng dụng chạy ở trạng thái hiện tại              |
+| Trường hợp sử dụng | Khởi đầu sạch cho phiên tiếp theo | Giữ nguyên trạng thái, kiểm tra thủ công            |
 
-| Loại | Mô tả | Tự động Tách rời |
-|------|-------------|-------------|
-| `browser` | Phiên trình duyệt Chrome | Không |
-| `ios` | Phiên ứng dụng iOS | Có (nếu `noReset: true` hoặc không có `appPath`) |
-| `android` | Phiên ứng dụng Android | Có (nếu `noReset: true` hoặc không có `appPath`) |
+## Cân nhắc về hiệu suất
 
-### Mô hình Đơn Phiên
-
-Máy chủ MCP hoạt động với **mô hình đơn phiên**:
-
--   Chỉ một phiên trình duyệt HOẶC ứng dụng có thể hoạt động tại một thời điểm
--   Bắt đầu một phiên mới sẽ đóng/tách rời phiên hiện tại
--   Trạng thái phiên được duy trì trên toàn cầu qua các lệnh gọi công cụ
-
-### Tách rời vs Đóng
-
-| Hành động | `detach: false` (Đóng) | `detach: true` (Tách rời) |
-|--------|-------------------------|-------------------------|
-| Trình duyệt | Đóng Chrome hoàn toàn | Giữ Chrome chạy, ngắt kết nối WebDriver |
-| Ứng dụng Di động | Chấm dứt ứng dụng | Giữ ứng dụng chạy ở trạng thái hiện tại |
-| Trường hợp Sử dụng | Bắt đầu mới cho phiên tiếp theo | Bảo toàn trạng thái, kiểm tra thủ công |
-
----
-
-## Cân nhắc Hiệu suất
-
-Máy chủ MCP được tối ưu hóa cho giao tiếp LLM hiệu quả bằng cách sử dụng định dạng **TOON (Token-Oriented Object Notation)**, giảm thiểu việc sử dụng token khi gửi dữ liệu đến Claude.
-
-### Tự động hóa Trình duyệt
+### Tự động hóa trình duyệt
 
 -   **Chế độ headless** nhanh hơn nhưng không hiển thị các phần tử trực quan
--   **Kích thước cửa sổ nhỏ hơn** giảm thời gian chụp ảnh màn hình
--   **Phát hiện phần tử** được tối ưu hóa với một lần thực thi script
--   **Tối ưu hóa ảnh chụp màn hình** giữ hình ảnh dưới 1MB để xử lý hiệu quả
--   **`inViewportOnly: true`** (mặc định) chỉ lọc các phần tử hiển thị
+-   **Kích thước cửa sổ nhỏ hơn** giúp giảm thời gian chụp ảnh màn hình
+-   **Phát hiện phần tử** được tối ưu hóa với một lần thực thi script duy nhất
+-   **Tối ưu hóa ảnh chụp màn hình** giữ ảnh dưới 1MB để xử lý hiệu quả
 
-### Tự động hóa Di động
+### Tự động hóa di động
 
--   **Phân tích nguồn trang XML** chỉ sử dụng 2 lệnh gọi HTTP (so với 600+ cho truy vấn phần tử truyền thống)
--   **Bộ chọn Accessibility ID** nhanh nhất và đáng tin cậy nhất
--   **Bộ chọn XPath** chậm nhất - chỉ sử dụng như phương sách cuối cùng
--   **`inViewportOnly: true`** (mặc định) giảm đáng kể số lượng phần tử
--   **Phân trang** (`limit` và `offset`) giảm sử dụng token cho màn hình có nhiều phần tử
--   **`includeBounds: false`** (mặc định) bỏ qua dữ liệu tọa độ trừ khi cần thiết
+-   **Phân tích XML page source** chỉ sử dụng 2 lệnh gọi HTTP (so với hơn 600 cho các truy vấn phần tử truyền thống)
+-   **Selector Accessibility ID** nhanh nhất và đáng tin cậy nhất
+-   **Selector XPath** chậm nhất; chỉ sử dụng như phương án cuối cùng
+-   **Phân trang** (`limit` và `offset`) giảm lượng token sử dụng cho các màn hình có nhiều phần tử
 
-### Mẹo Sử dụng Token
+### Mẹo sử dụng token
 
-| Cài đặt | Tác động |
-|---------|--------|
-| `inViewportOnly: true` | Lọc các phần tử ngoài màn hình, giảm kích thước phản hồi |
-| `includeContainers: false` | Loại trừ các phần tử bố cục (ViewGroup, v.v.) |
-| `includeBounds: false` | Bỏ qua dữ liệu x/y/chiều rộng/chiều cao |
-| `limit` với phân trang | Xử lý phần tử theo lô thay vì tất cả cùng một lúc |
-| `namedOnly: true` (khả năng tiếp cận) | Lọc các nút ẩn danh |
+| Cài đặt                    | Tác động                                            |
+| -------------------------- | --------------------------------------------------- |
+| `inViewportOnly: true`     | Lọc các phần tử ngoài màn hình, giảm kích thước phản hồi |
+| `includeContainers: false` | Loại trừ các phần tử bố cục (ViewGroup, v.v.)       |
+| `includeBounds: false`     | Bỏ qua dữ liệu x/y/width/height                     |
+| `limit` với phân trang     | Xử lý các phần tử theo lô thay vì tất cả cùng lúc   |
 
----
-
-## Thiết lập Máy chủ Appium
+## Thiết lập máy chủ Appium
 
 Trước khi sử dụng tự động hóa di động, hãy đảm bảo Appium được cấu hình đúng cách.
 
-### Thiết lập Cơ bản
+### Thiết lập cơ bản
 
 ```sh
 # Cài đặt Appium toàn cục
 npm install -g appium
 
-# Cài đặt drivers
+# Cài đặt các driver
 appium driver install xcuitest    # iOS
 appium driver install uiautomator2  # Android
 
@@ -552,23 +543,23 @@ appium driver install uiautomator2  # Android
 appium
 ```
 
-### Cấu hình Máy chủ Tùy chỉnh
+### Cấu hình máy chủ tùy chỉnh
 
 ```sh
-# Khởi động với host và cổng tùy chỉnh
+# Khởi động với host và port tùy chỉnh
 appium --address 0.0.0.0 --port 4724
 
-# Khởi động với ghi nhật ký
+# Khởi động với ghi log
 appium --log-level debug
 
-# Khởi động với đường dẫn cơ sở cụ thể
+# Khởi động với base path cụ thể
 appium --base-path /wd/hub
 ```
 
-### Xác minh Cài đặt
+### Xác minh cài đặt
 
 ```sh
-# Kiểm tra drivers đã cài đặt
+# Kiểm tra các driver đã cài đặt
 appium driver list --installed
 
 # Kiểm tra phiên bản Appium
@@ -578,32 +569,30 @@ appium --version
 curl http://localhost:4723/status
 ```
 
----
+## Khắc phục sự cố cấu hình
 
-## Khắc phục sự cố Cấu hình
-
-### Máy chủ MCP Không Khởi động
+### Máy chủ MCP không khởi động
 
 1. Xác minh npm/npx đã được cài đặt: `npm --version`
 2. Thử chạy thủ công: `npx @wdio/mcp`
-3. Kiểm tra nhật ký Claude Desktop để tìm lỗi
+3. Kiểm tra log của harness để tìm lỗi
 
-### Vấn đề Kết nối Appium
+### Sự cố kết nối Appium
 
 1. Xác minh Appium đang chạy: `curl http://localhost:4723/status`
-2. Kiểm tra biến môi trường khớp với cài đặt máy chủ Appium
+2. Kiểm tra `appiumConfig` trong `start_session` khớp với cài đặt máy chủ Appium
 3. Đảm bảo tường lửa cho phép kết nối trên cổng Appium
 
-### Phiên Không Khởi động
+### Phiên không khởi động
 
-1. **Trình duyệt:** Đảm bảo Chrome đã được cài đặt
-2. **iOS:** Xác minh Xcode và máy ảo có sẵn
-3. **Android:** Kiểm tra `ANDROID_HOME` và máy ảo đang chạy
-4. Xem xét nhật ký máy chủ Appium để biết thông báo lỗi chi tiết
+1. **Trình duyệt:** Đảm bảo trình duyệt đích đã được cài đặt
+2. **iOS:** Xác minh Xcode và các simulator có sẵn
+3. **Android:** Kiểm tra `ANDROID_HOME` và emulator đang chạy
+4. Xem lại log máy chủ Appium để biết thông báo lỗi chi tiết
 
-### Phiên Hết thời gian
+### Hết thời gian chờ phiên
 
-Nếu phiên hết thời gian trong quá trình gỡ lỗi:
-1. Tăng `newCommandTimeout` khi bắt đầu phiên
-2. Sử dụng `noReset: true` để giữ trạng thái giữa các phiên
-3. Sử dụng `detach: true` khi đóng để giữ ứng dụng chạy
+Nếu các phiên bị hết thời gian chờ trong quá trình gỡ lỗi:
+1. Tăng `newCommandTimeout` khi khởi động phiên
+2. Sử dụng `noReset: true` để giữ nguyên trạng thái giữa các phiên
+3. Sử dụng `detach: true` khi đóng để giữ ứng dụng tiếp tục chạy

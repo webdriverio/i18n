@@ -1,96 +1,95 @@
 ---
 id: selectors
 title: Bộ chọn
+description: "Chọn bộ chọn (selector) để định vị phần tử trên trang web và ứng dụng di động khi tự động hóa với máy chủ WebdriverIO MCP."
 ---
 
-Máy chủ WebdriverIO MCP hỗ trợ nhiều chiến lược bộ chọn để định vị các phần tử trên trang web và ứng dụng di động.
+Máy chủ WebdriverIO MCP hỗ trợ nhiều chiến lược bộ chọn (selector) để định vị phần tử trên trang web và ứng dụng di động.
 
 :::info
 
-Để xem tài liệu toàn diện về bộ chọn bao gồm tất cả chiến lược bộ chọn WebdriverIO, hãy xem hướng dẫn chính về [Bộ chọn](/docs/selectors). Trang này tập trung vào các bộ chọn thường được sử dụng với máy chủ MCP.
+Để xem tài liệu đầy đủ về bộ chọn, bao gồm tất cả các chiến lược bộ chọn của WebdriverIO, hãy xem hướng dẫn [Selectors](/docs/selectors) chính. Trang này tập trung vào các bộ chọn thường được sử dụng với máy chủ MCP.
 
 :::
 
 ## Bộ chọn Web
 
-Đối với tự động hóa trình duyệt, máy chủ MCP hỗ trợ tất cả bộ chọn WebdriverIO tiêu chuẩn. Những bộ chọn được sử dụng phổ biến nhất bao gồm:
+Đối với tự động hóa trình duyệt, máy chủ MCP hỗ trợ tất cả các bộ chọn tiêu chuẩn của WebdriverIO. Các bộ chọn được sử dụng phổ biến nhất bao gồm:
 
-| Bộ chọn | Ví dụ | Mô tả |
-|----------|---------|-------------|
-| CSS | `#login-button`, `.submit-btn` | Bộ chọn CSS tiêu chuẩn |
-| XPath | `//button[@id='submit']` | Biểu thức XPath |
-| Text | `button=Submit`, `a*=Click` | Bộ chọn văn bản WebdriverIO |
-| ARIA | `aria/Submit Button` | Bộ chọn tên trợ năng |
-| Test ID | `[data-testid="submit"]` | Được khuyến nghị cho kiểm thử |
+| Bộ chọn  | Ví dụ                          | Mô tả                              |
+| -------- | ------------------------------ | ---------------------------------- |
+| CSS      | `#login-button`, `.submit-btn` | Bộ chọn CSS tiêu chuẩn             |
+| XPath    | `//button[@id='submit']`       | Biểu thức XPath                    |
+| Text     | `button=Submit`, `a*=Click`    | Bộ chọn văn bản của WebdriverIO    |
+| ARIA     | `aria/Submit Button`           | Bộ chọn theo tên trợ năng          |
+| Test ID  | `[data-testid="submit"]`       | Được khuyến nghị cho kiểm thử      |
 
-Để biết ví dụ chi tiết và phương pháp hay nhất, xem tài liệu [Bộ chọn](/docs/selectors).
+Để xem ví dụ chi tiết và các phương pháp hay nhất, hãy xem tài liệu [Selectors](/docs/selectors).
 
----
+## Bộ chọn di động
 
-## Bộ chọn Di động
-
-Bộ chọn di động hoạt động với cả nền tảng iOS và Android thông qua Appium.
+Bộ chọn di động hoạt động trên cả nền tảng iOS và Android thông qua Appium.
 
 ### Accessibility ID (Khuyến nghị)
 
 Accessibility ID là **bộ chọn đa nền tảng đáng tin cậy nhất**. Chúng hoạt động trên cả iOS và Android và ổn định qua các bản cập nhật ứng dụng.
 
-```
-# Cú pháp
+```text
+# Syntax
 ~accessibilityId
 
-# Ví dụ
+# Examples
 ~loginButton
 ~submitForm
 ~usernameField
 ```
 
 :::tip Phương pháp hay nhất
-Luôn ưu tiên sử dụng accessibility ID khi có sẵn. Chúng cung cấp:
+Luôn ưu tiên accessibility ID khi có sẵn. Chúng mang lại:
 - Khả năng tương thích đa nền tảng (iOS + Android)
-- Độ ổn định qua các thay đổi UI
+- Tính ổn định khi giao diện thay đổi
 - Khả năng bảo trì kiểm thử tốt hơn
-- Cải thiện khả năng truy cập của ứng dụng
+- Cải thiện khả năng truy cập (accessibility) cho ứng dụng của bạn
 :::
 
 ### Bộ chọn Android
 
 #### UiAutomator
 
-Bộ chọn UiAutomator mạnh mẽ và nhanh cho Android.
+Bộ chọn UiAutomator mạnh mẽ và nhanh trên Android.
 
-```
-# Theo Văn bản
+```text
+# Theo văn bản
 android=new UiSelector().text("Login")
 
-# Theo Văn bản một phần
+# Theo một phần văn bản
 android=new UiSelector().textContains("Log")
 
 # Theo Resource ID
 android=new UiSelector().resourceId("com.example:id/login_button")
 
-# Theo Tên lớp
+# Theo tên lớp
 android=new UiSelector().className("android.widget.Button")
 
-# Theo Mô tả (Accessibility)
+# Theo mô tả (Accessibility)
 android=new UiSelector().description("Login button")
 
-# Điều kiện kết hợp
+# Kết hợp điều kiện
 android=new UiSelector().className("android.widget.Button").text("Login")
 
-# Container có thể cuộn
+# Vùng chứa có thể cuộn
 android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Item"))
 ```
 
 #### Resource ID
 
-Resource ID cung cấp khả năng nhận dạng phần tử ổn định trên Android.
+Resource ID cung cấp cách nhận dạng phần tử ổn định trên Android.
 
-```
+```text
 # Resource ID đầy đủ
 id=com.example.app:id/login_button
 
-# ID một phần (gói ứng dụng được suy ra)
+# ID một phần (tự suy ra package của ứng dụng)
 id=login_button
 ```
 
@@ -98,14 +97,14 @@ id=login_button
 
 XPath hoạt động trên Android nhưng chậm hơn UiAutomator.
 
-```
-# Theo Lớp và Văn bản
+```text
+# Theo lớp và văn bản
 //android.widget.Button[@text='Login']
 
 # Theo Resource ID
 //android.widget.EditText[@resource-id='com.example:id/username']
 
-# Theo Mô tả nội dung
+# Theo Content Description
 //android.widget.ImageButton[@content-desc='Menu']
 
 # Phân cấp
@@ -118,58 +117,58 @@ XPath hoạt động trên Android nhưng chậm hơn UiAutomator.
 
 iOS Predicate String nhanh và mạnh mẽ cho tự động hóa iOS.
 
-```
-# Theo Nhãn
+```text
+# Theo Label
 -ios predicate string:label == "Login"
 
-# Theo Nhãn một phần
+# Theo một phần Label
 -ios predicate string:label CONTAINS "Log"
 
-# Theo Tên
+# Theo Name
 -ios predicate string:name == "loginButton"
 
-# Theo Kiểu
+# Theo Type
 -ios predicate string:type == "XCUIElementTypeButton"
 
-# Theo Giá trị
+# Theo Value
 -ios predicate string:value == "ON"
 
-# Điều kiện kết hợp
+# Kết hợp điều kiện
 -ios predicate string:type == "XCUIElementTypeButton" AND label == "Login"
 
 # Khả năng hiển thị
 -ios predicate string:label == "Login" AND visible == 1
 
-# Không phân biệt chữ hoa chữ thường
+# Không phân biệt hoa thường
 -ios predicate string:label ==[c] "login"
 ```
 
 **Toán tử Predicate:**
 
-| Toán tử | Mô tả |
-|----------|-------------|
-| `==` | Bằng |
-| `!=` | Không bằng |
-| `CONTAINS` | Chứa chuỗi con |
-| `BEGINSWITH` | Bắt đầu với |
-| `ENDSWITH` | Kết thúc với |
-| `LIKE` | Khớp với ký tự đại diện |
-| `MATCHES` | Khớp với regex |
-| `AND` | Phép AND logic |
-| `OR` | Phép OR logic |
+| Toán tử      | Mô tả                     |
+| ------------ | ------------------------- |
+| `==`         | Bằng                      |
+| `!=`         | Không bằng                |
+| `CONTAINS`   | Chứa chuỗi con            |
+| `BEGINSWITH` | Bắt đầu bằng              |
+| `ENDSWITH`   | Kết thúc bằng             |
+| `LIKE`       | Khớp ký tự đại diện       |
+| `MATCHES`    | Khớp biểu thức chính quy  |
+| `AND`        | AND logic                 |
+| `OR`         | OR logic                  |
 
 #### Class Chain
 
-iOS Class Chain cung cấp khả năng định vị phần tử phân cấp với hiệu suất tốt.
+iOS Class Chain cung cấp khả năng định vị phần tử theo phân cấp với hiệu năng tốt.
 
-```
-# Con trực tiếp
+```text
+# Phần tử con trực tiếp
 -ios class chain:**/XCUIElementTypeButton[`label == "Login"`]
 
-# Bất kỳ phần tử con nào
+# Bất kỳ phần tử con cháu nào
 -ios class chain:**/XCUIElementTypeButton
 
-# Theo Index
+# Theo chỉ số
 -ios class chain:**/XCUIElementTypeCell[3]
 
 # Kết hợp với Predicate
@@ -186,209 +185,203 @@ iOS Class Chain cung cấp khả năng định vị phần tử phân cấp vớ
 
 XPath hoạt động trên iOS nhưng chậm hơn predicate string.
 
-```
-# Theo Kiểu và Nhãn
+```text
+# Theo Type và Label
 //XCUIElementTypeButton[@label='Login']
 
-# Theo Tên
+# Theo Name
 //XCUIElementTypeTextField[@name='username']
 
-# Theo Giá trị
+# Theo Value
 //XCUIElementTypeSwitch[@value='1']
 
 # Phân cấp
 //XCUIElementTypeTable/XCUIElementTypeCell[1]
 ```
 
----
+## Chiến lược bộ chọn đa nền tảng
 
-## Chiến lược Bộ chọn Đa nền tảng
-
-Khi viết kiểm thử cần hoạt động trên cả iOS và Android, sử dụng thứ tự ưu tiên này:
+Khi viết kiểm thử cần hoạt động trên cả iOS và Android, hãy sử dụng thứ tự ưu tiên sau:
 
 ### 1. Accessibility ID (Tốt nhất)
 
-```
+```text
 # Hoạt động trên cả hai nền tảng
 ~loginButton
 ```
 
-### 2. Bộ chọn Theo nền tảng với Logic điều kiện
+### 2. Bộ chọn riêng cho từng nền tảng với logic điều kiện
 
-Khi không có accessibility ID, sử dụng bộ chọn theo nền tảng cụ thể:
+Khi không có accessibility ID, hãy sử dụng bộ chọn riêng cho từng nền tảng:
 
 **Android:**
-```
+```text
 android=new UiSelector().text("Login")
 ```
 
 **iOS:**
-```
+```text
 -ios predicate string:label == "Login"
 ```
 
-### 3. XPath (Giải pháp cuối cùng)
+### 3. XPath (Phương án cuối cùng)
 
 XPath hoạt động trên cả hai nền tảng nhưng với các loại phần tử khác nhau:
 
 **Android:**
-```
+```text
 //android.widget.Button[@text='Login']
 ```
 
 **iOS:**
-```
+```text
 //XCUIElementTypeButton[@label='Login']
 ```
 
----
+## Tham khảo các loại phần tử
 
-## Tham khảo Loại phần tử
+### Các loại phần tử Android
 
-### Loại phần tử Android
+| Loại                          | Mô tả              |
+| ----------------------------- | ------------------ |
+| `android.widget.Button`       | Nút                |
+| `android.widget.EditText`     | Ô nhập văn bản     |
+| `android.widget.TextView`     | Nhãn văn bản       |
+| `android.widget.ImageView`    | Hình ảnh           |
+| `android.widget.ImageButton`  | Nút hình ảnh       |
+| `android.widget.CheckBox`     | Hộp kiểm           |
+| `android.widget.RadioButton`  | Nút radio          |
+| `android.widget.Switch`       | Công tắc bật/tắt   |
+| `android.widget.Spinner`      | Danh sách thả xuống |
+| `android.widget.ListView`     | Chế độ xem danh sách |
+| `android.widget.RecyclerView` | Recycler view      |
+| `android.widget.ScrollView`   | Vùng chứa cuộn     |
 
-| Loại | Mô tả |
-|------|-------------|
-| `android.widget.Button` | Nút |
-| `android.widget.EditText` | Ô nhập văn bản |
-| `android.widget.TextView` | Nhãn văn bản |
-| `android.widget.ImageView` | Hình ảnh |
-| `android.widget.ImageButton` | Nút hình ảnh |
-| `android.widget.CheckBox` | Hộp kiểm |
-| `android.widget.RadioButton` | Nút radio |
-| `android.widget.Switch` | Công tắc chuyển đổi |
-| `android.widget.Spinner` | Dropdown |
-| `android.widget.ListView` | List view |
-| `android.widget.RecyclerView` | Recycler view |
-| `android.widget.ScrollView` | Container có thể cuộn |
+### Các loại phần tử iOS
 
-### Loại phần tử iOS
+| Loại                             | Mô tả               |
+| -------------------------------- | ------------------- |
+| `XCUIElementTypeButton`          | Nút                 |
+| `XCUIElementTypeTextField`       | Ô nhập văn bản      |
+| `XCUIElementTypeSecureTextField` | Ô nhập mật khẩu     |
+| `XCUIElementTypeStaticText`      | Nhãn văn bản        |
+| `XCUIElementTypeImage`           | Hình ảnh            |
+| `XCUIElementTypeSwitch`          | Công tắc bật/tắt    |
+| `XCUIElementTypeSlider`          | Thanh trượt         |
+| `XCUIElementTypePicker`          | Bánh xe chọn        |
+| `XCUIElementTypeTable`           | Chế độ xem bảng     |
+| `XCUIElementTypeCell`            | Ô của bảng          |
+| `XCUIElementTypeCollectionView`  | Collection view     |
+| `XCUIElementTypeScrollView`      | Chế độ xem cuộn     |
 
-| Loại | Mô tả |
-|------|-------------|
-| `XCUIElementTypeButton` | Nút |
-| `XCUIElementTypeTextField` | Ô nhập văn bản |
-| `XCUIElementTypeSecureTextField` | Ô nhập mật khẩu |
-| `XCUIElementTypeStaticText` | Nhãn văn bản |
-| `XCUIElementTypeImage` | Hình ảnh |
-| `XCUIElementTypeSwitch` | Công tắc chuyển đổi |
-| `XCUIElementTypeSlider` | Thanh trượt |
-| `XCUIElementTypePicker` | Bánh xe chọn |
-| `XCUIElementTypeTable` | Table view |
-| `XCUIElementTypeCell` | Ô table |
-| `XCUIElementTypeCollectionView` | Collection view |
-| `XCUIElementTypeScrollView` | Khung cuộn |
-
----
-
-## Phương pháp hay nhất
+## Các phương pháp hay nhất
 
 ### Nên
 
-- **Sử dụng accessibility ID** cho bộ chọn ổn định, đa nền tảng
-- **Thêm thuộc tính data-testid** vào phần tử web để kiểm thử
+- **Sử dụng accessibility ID** để có bộ chọn ổn định, đa nền tảng
+- **Thêm thuộc tính data-testid** vào phần tử web để phục vụ kiểm thử
 - **Sử dụng resource ID** trên Android khi không có accessibility ID
-- **Ưu tiên predicate string** hơn XPath trên iOS
+- **Ưu tiên predicate string** thay vì XPath trên iOS
 - **Giữ bộ chọn đơn giản** và cụ thể
 
 ### Không nên
 
-- **Tránh biểu thức XPath dài** - chúng chậm và dễ gãy
+- **Tránh biểu thức XPath dài** - chúng chậm và dễ hỏng
 - **Không dựa vào chỉ số** cho danh sách động
-- **Tránh bộ chọn dựa trên văn bản** cho ứng dụng đa ngôn ngữ
+- **Tránh bộ chọn dựa trên văn bản** cho ứng dụng được bản địa hóa
 - **Không sử dụng XPath tuyệt đối** (bắt đầu từ gốc)
 
-### Ví dụ về Bộ chọn Tốt và Xấu
+### Ví dụ về bộ chọn tốt và xấu
 
-```
-# Tốt - accessibility ID ổn định
+```text
+# Tốt - Accessibility ID ổn định
 ~loginButton
 
-# Xấu - XPath dễ gãy với chỉ số
+# Xấu - XPath dễ hỏng với chỉ số
 //div[3]/form/button[2]
 
 # Tốt - CSS cụ thể với test ID
 [data-testid="submit-button"]
 
-# Xấu - Class có thể thay đổi
+# Xấu - Lớp có thể thay đổi
 .btn-primary-lg-v2
 
 # Tốt - UiAutomator với resource ID
 android=new UiSelector().resourceId("com.app:id/submit")
 
-# Xấu - Văn bản có thể được dịch
+# Xấu - Văn bản có thể bị bản địa hóa
 android=new UiSelector().text("Submit")
 ```
 
----
-
-## Gỡ lỗi Bộ chọn
+## Gỡ lỗi bộ chọn
 
 ### Web (Chrome DevTools)
 
 1. Mở Chrome DevTools (F12)
-2. Sử dụng panel Elements để kiểm tra phần tử
+2. Sử dụng bảng Elements để kiểm tra phần tử
 3. Nhấp chuột phải vào phần tử → Copy → Copy selector
 4. Kiểm tra bộ chọn trong Console: `document.querySelector('your-selector')`
 
 ### Di động (Appium Inspector)
 
 1. Khởi động Appium Inspector
-2. Kết nối với phiên đang chạy
-3. Nhấp vào phần tử để xem tất cả thuộc tính có sẵn
+2. Kết nối với phiên đang chạy của bạn
+3. Nhấp vào các phần tử để xem tất cả các thuộc tính có sẵn
 4. Sử dụng tính năng "Search for element" để kiểm tra bộ chọn
 
-### Sử dụng `get_visible_elements`
+### Sử dụng `get_elements`
 
-Công cụ `get_visible_elements` của máy chủ MCP trả về nhiều chiến lược bộ chọn cho mỗi phần tử:
+Trên các phiên iOS, Android và Electron, công cụ `get_elements` trả về nhiều chiến lược bộ chọn cho mỗi phần tử:
 
+```text
+Ask: "Get all visible elements on the screen"
 ```
-Ask Claude: "Get all visible elements on the screen"
-```
 
-Điều này trả về các phần tử với bộ chọn đã được tạo sẵn mà bạn có thể sử dụng trực tiếp.
+Lệnh này trả về các phần tử kèm bộ chọn được tạo sẵn mà bạn có thể sử dụng trực tiếp.
 
 #### Tùy chọn nâng cao
 
-Để kiểm soát tốt hơn việc khám phá phần tử:
+Để kiểm soát tốt hơn việc tìm kiếm phần tử:
 
-```
-# Chỉ lấy hình ảnh và phần tử trực quan
-Get visible elements with elementType "visual"
-
-# Lấy phần tử với tọa độ để gỡ lỗi bố cục
+```text
+# Lấy các phần tử kèm tọa độ để gỡ lỗi bố cục
 Get visible elements with includeBounds enabled
 
 # Lấy 20 phần tử tiếp theo (phân trang)
 Get visible elements with limit 20 and offset 20
 
-# Bao gồm container bố cục để gỡ lỗi
+# Bao gồm các vùng chứa bố cục để gỡ lỗi
 Get visible elements with includeContainers enabled
 ```
 
-Công cụ trả về phản hồi phân trang:
-```json
-{
-  "total": 42,
-  "showing": 20,
-  "hasMore": true,
-  "elements": [...]
-}
+Phản hồi được phân trang: một đối tượng với các trường `total`, `showing`, `hasMore` và `elements`, được mã hóa dưới dạng TOON thay vì JSON.
+
+### Sử dụng `snapshot` (Trình duyệt)
+
+Trong trình duyệt, `get_elements` không được liệt kê, vì vậy hãy sử dụng `snapshot`. Công cụ này trả về trang dưới dạng cây trợ năng (accessibility tree) kèm các ref, chẳng hạn như `button "Save" [ref=e3]`. Truyền một ref cho `click_element`, `set_value` hoặc `select_option`, hoặc nhiều ref cho `perform_actions`.
+
+```text
+# Các phần tử tương tác (mặc định)
+Take a snapshot
+
+# Chỉ những phần của trang có chứa "Save"
+Take a snapshot with find "Save"
+
+# Bao gồm cả văn bản lẫn các phần tử tương tác
+Take a snapshot with full enabled
 ```
 
-### Sử dụng `get_accessibility` (Chỉ trình duyệt)
+### Sử dụng `get_accessibility_tree` (Phiên Electron)
 
-Đối với tự động hóa trình duyệt, công cụ `get_accessibility` cung cấp thông tin ngữ nghĩa về phần tử trang:
+`get_accessibility_tree` chỉ được liệt kê cho các phiên Electron. Công cụ này lọc theo vai trò ARIA và hỗ trợ phân trang:
 
-```
-# Lấy tất cả nút trợ năng có tên
+```text
+# Lấy tất cả các nút trợ năng có tên
 Get accessibility tree
 
-# Lọc chỉ nút và liên kết
+# Chỉ lọc các vai trò button và link
 Get accessibility tree filtered to button and link roles
 
 # Lấy trang kết quả tiếp theo
 Get accessibility tree with limit 50 and offset 50
 ```
-
-Điều này hữu ích khi `get_visible_elements` không trả về phần tử mong đợi, vì nó truy vấn API trợ năng gốc của trình duyệt.

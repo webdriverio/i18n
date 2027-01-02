@@ -1,19 +1,20 @@
 ---
 id: mocking
-title: 목킹
+title: 모킹
+description: "@wdio/browser-runner의 fn, spyOn, mock을 사용하여 브라우저 러너 컴포넌트 테스트에서 함수, 모듈 및 네트워크 요청을 모킹합니다."
 ---
 
-테스트를 작성할 때 내부 또는 외부 서비스의 "가짜" 버전을 만들어야 할 필요가 있습니다. 이것을 일반적으로 목킹이라고 합니다. WebdriverIO는 이를 돕기 위한 유틸리티 함수를 제공합니다. `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'`를 통해 접근할 수 있습니다. 사용 가능한 목킹 유틸리티에 대한 자세한 정보는 [API 문서](/docs/api/modules#wdiobrowser-runner)에서 확인할 수 있습니다.
+테스트를 작성하다 보면 내부 또는 외부 서비스의 "가짜" 버전을 만들어야 하는 상황이 반드시 찾아옵니다. 이를 일반적으로 모킹(mocking)이라고 합니다. WebdriverIO는 이를 돕기 위한 유틸리티 함수를 제공합니다. `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'`를 통해 사용할 수 있습니다. 사용 가능한 모킹 유틸리티에 대한 자세한 내용은 [API 문서](/docs/api/modules#wdiobrowser-runner)를 참조하세요.
 
 ## 함수
 
-컴포넌트 테스트의 일부로 특정 함수 핸들러가 호출되었는지 검증하기 위해, `@wdio/browser-runner` 모듈은 이러한 함수가 호출되었는지 테스트할 수 있는 목킹 기본 요소를 제공합니다. 다음과 같이 이러한 메서드를 가져올 수 있습니다:
+컴포넌트 테스트의 일부로 특정 함수 핸들러가 호출되는지 검증하기 위해, `@wdio/browser-runner` 모듈은 이러한 함수가 호출되었는지 테스트하는 데 사용할 수 있는 모킹 프리미티브를 내보냅니다. 다음과 같이 이 메서드들을 가져올 수 있습니다:
 
 ```js
 import { fn, spyOn } from '@wdio/browser-runner'
 ```
 
-`fn`을 가져오면 실행을 추적하기 위한 스파이 함수(목)를 만들 수 있고, `spyOn`으로 이미 생성된 객체의 메서드를 추적할 수 있습니다.
+`fn`을 가져오면 실행을 추적하는 스파이 함수(mock)를 만들 수 있으며, `spyOn`을 사용하면 이미 생성된 객체의 메서드를 추적할 수 있습니다.
 
 <Tabs
   defaultValue="mocks"
@@ -24,7 +25,7 @@ import { fn, spyOn } from '@wdio/browser-runner'
 }>
 <TabItem value="mocks">
 
-전체 예제는 [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx) 저장소에서 찾을 수 있습니다.
+전체 예제는 [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx) 저장소에서 확인할 수 있습니다.
 
 ```ts
 import React from 'react'
@@ -44,7 +45,7 @@ describe('LoginForm', () => {
         await browser.keys(Key.Enter)
 
         /**
-         * verify the handler was called
+         * 핸들러가 호출되었는지 검증
          */
         expect(onLogin).toBeCalledTimes(1)
         expect(onLogin).toBeCalledWith(expect.equal({
@@ -58,7 +59,7 @@ describe('LoginForm', () => {
 </TabItem>
 <TabItem value="spies">
 
-전체 예제는 [examples](https://github.com/webdriverio/webdriverio/blob/main/examples/wdio/browser-runner/lit.test.js) 디렉토리에서 찾을 수 있습니다.
+전체 예제는 [examples](https://github.com/webdriverio/webdriverio/blob/main/examples/wdio/browser-runner/lit.test.js) 디렉터리에서 확인할 수 있습니다.
 
 ```js
 import { expect, $ } from '@wdio/globals'
@@ -95,27 +96,27 @@ describe('Lit Component testing', () => {
 </TabItem>
 </Tabs>
 
-WebdriverIO는 여기서 [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy)를 다시 내보냅니다. 이것은 WebdriverIO의 [`expect`](/docs/api/expect-webdriverio) 매처와 함께 사용할 수 있는 가벼운 Jest 호환 스파이 구현입니다. 이러한 목 함수에 대한 자세한 설명은 [Vitest 프로젝트 페이지](https://vitest.dev/api/mock.html)에서 찾을 수 있습니다.
+WebdriverIO는 여기서 [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy)를 그대로 다시 내보냅니다. 이는 WebdriverIO의 [`expect`](/docs/api/expect-webdriverio) 매처와 함께 사용할 수 있는 가벼운 Jest 호환 스파이 구현체입니다. 이러한 모의 함수에 대한 자세한 문서는 [Vitest 프로젝트 페이지](https://vitest.dev/api/mock.html)에서 확인할 수 있습니다.
 
-물론 브라우저 환경을 지원하는 한 [SinonJS](https://sinonjs.org/)와 같은 다른 스파이 프레임워크를 설치하고 가져올 수도 있습니다.
+물론 브라우저 환경을 지원하기만 한다면 [SinonJS](https://sinonjs.org/) 등 다른 스파이 프레임워크를 설치하여 가져와 사용할 수도 있습니다.
 
 ## 모듈
 
-로컬 모듈을 모의하거나 다른 코드에서 호출되는 타사 라이브러리를 관찰하여 인수, 출력을 테스트하거나 구현을 재정의할 수 있습니다.
+다른 코드에서 호출되는 로컬 모듈을 모킹하거나 서드파티 라이브러리를 관찰하여, 인수와 출력을 테스트하거나 구현을 재정의할 수도 있습니다.
 
-함수를 모의하는 두 가지 방법이 있습니다: 테스트 코드에서 사용할 모의 함수를 만들거나 모듈 종속성을 재정의하는 수동 모의를 작성하는 것입니다.
+함수를 모킹하는 방법은 두 가지입니다. 테스트 코드에서 사용할 모의 함수를 만들거나, 모듈 의존성을 재정의하는 수동 모킹을 작성하는 것입니다.
 
-### 파일 임포트 모킹
+### 파일 임포트 모킹하기
 
-컴포넌트가 클릭을 처리하기 위해 파일에서 유틸리티 메서드를 가져온다고 상상해 봅시다.
+컴포넌트가 클릭을 처리하기 위해 파일에서 유틸리티 메서드를 가져온다고 가정해 봅시다.
 
 ```js title=utils.js
 export function handleClick () {
-    // handler implementation
+    // 핸들러 구현
 }
 ```
 
-우리 컴포넌트에서 클릭 핸들러는 다음과 같이 사용됩니다:
+컴포넌트에서는 클릭 핸들러가 다음과 같이 사용됩니다:
 
 ```ts title=LitComponent.js
 import { handleClick } from './utils.js'
@@ -128,7 +129,7 @@ export class SimpleButton extends LitElement {
 }
 ```
 
-`utils.js`에서 `handleClick`을 모의하기 위해 테스트에서 `mock` 메서드를 다음과 같이 사용할 수 있습니다:
+`utils.js`의 `handleClick`을 모킹하려면 테스트에서 다음과 같이 `mock` 메서드를 사용할 수 있습니다:
 
 ```js title=LitComponent.test.js
 import { expect, $ } from '@wdio/globals'
@@ -139,7 +140,7 @@ import { SimpleButton } from './LitComponent.ts'
 import { handleClick } from './utils.js'
 
 /**
- * mock named export "handleClick" of `utils.ts` file
+ * `utils.ts` 파일의 named export "handleClick"을 모킹
  */
 mock('./utils.ts', () => ({
     handleClick: fn()
@@ -154,9 +155,9 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### 종속성 모킹
+### 의존성 모킹하기
 
-API에서 사용자를 가져오는 클래스가 있다고 가정해 봅시다. 이 클래스는 API를 호출하기 위해 [`axios`](https://github.com/axios/axios)를 사용한 다음 모든 사용자를 포함하는 데이터 속성을 반환합니다:
+API에서 사용자를 가져오는 클래스가 있다고 가정해 봅시다. 이 클래스는 [`axios`](https://github.com/axios/axios)를 사용하여 API를 호출한 다음 모든 사용자를 포함하는 data 속성을 반환합니다:
 
 ```js title=users.js
 import axios from 'axios';
@@ -170,18 +171,18 @@ class Users {
 export default Users
 ```
 
-이제 실제로 API를 호출하지 않고(느리고 취약한 테스트를 만드는 것을 방지하기 위해) 이 메서드를 테스트하기 위해 `mock(...)` 함수를 사용하여 axios 모듈을 자동으로 모의할 수 있습니다.
+이제 실제로 API를 호출하지 않고(느리고 깨지기 쉬운 테스트를 만들지 않고) 이 메서드를 테스트하기 위해, `mock(...)` 함수를 사용하여 axios 모듈을 자동으로 모킹할 수 있습니다.
 
-모듈을 모의한 후에는 테스트가 검증하려는 데이터를 반환하는 `.get`에 대한 [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue)를 제공할 수 있습니다. 효과적으로 `axios.get('/users.json')`가 가짜 응답을 반환하기를 원한다고 말하는 것입니다.
+모듈을 모킹하고 나면 `.get`에 대해 테스트에서 검증하려는 데이터를 반환하는 [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue)를 제공할 수 있습니다. 사실상 `axios.get('/users.json')`이 가짜 응답을 반환하도록 지정하는 것입니다.
 
 ```js title=users.test.js
-import axios from 'axios'; // imports defined mock
+import axios from 'axios'; // 정의된 mock을 가져옴
 import { mock, fn } from '@wdio/browser-runner'
 
 import Users from './users.js'
 
 /**
- * mock default export of `axios` dependency
+ * `axios` 의존성의 default export를 모킹
  */
 mock('axios', () => ({
     default: {
@@ -195,7 +196,7 @@ describe('User API', () => {
         const resp = {data: users}
         axios.get.mockResolvedValue(resp)
 
-        // or you could use the following depending on your use case:
+        // 사용 사례에 따라 다음과 같이 사용할 수도 있습니다:
         // axios.get.mockImplementation(() => Promise.resolve(resp))
 
         const data = await Users.all()
@@ -204,9 +205,9 @@ describe('User API', () => {
 })
 ```
 
-## 부분적 모킹
+## 부분 모킹
 
-모듈의 일부만 모의하고 나머지는 실제 구현을 유지할 수 있습니다:
+모듈의 일부만 모킹하고 나머지는 실제 구현을 유지할 수 있습니다:
 
 ```js title=foo-bar-baz.js
 export const foo = 'foo';
@@ -214,15 +215,15 @@ export const bar = () => 'bar';
 export default () => 'baz';
 ```
 
-원본 모듈이 모의 팩토리에 전달되어 예를 들어 종속성의 일부를 모의할 수 있습니다:
+원본 모듈이 mock 팩토리에 전달되므로, 이를 사용하여 의존성을 부분적으로 모킹할 수 있습니다:
 
 ```js
 import { mock, fn } from '@wdio/browser-runner'
 import defaultExport, { bar, foo } from './foo-bar-baz.js';
 
 mock('./foo-bar-baz.js', async (originalModule) => {
-    // Mock the default export and named export 'foo'
-    // and propagate named export from the original module
+    // default export와 named export 'foo'를 모킹하고
+    // 원본 모듈의 named export를 전달
     return {
         __esModule: true,
         ...originalModule,
@@ -245,9 +246,9 @@ describe('partial mock', () => {
 
 ## 수동 모킹
 
-수동 모의는 `__mocks__/` (`automockDir` 옵션 참조) 하위 디렉토리에 모듈을 작성하여 정의됩니다. 모의하려는 모듈이 Node 모듈인 경우(예: `lodash`), 모의는 `__mocks__` 디렉토리에 배치되어야 하며 자동으로 모의됩니다. 명시적으로 `mock('module_name')`을 호출할 필요가 없습니다.
+수동 모킹은 `__mocks__/` 하위 디렉터리(`automockDir` 옵션도 참조)에 모듈을 작성하여 정의합니다. 모킹하려는 모듈이 Node 모듈(예: `lodash`)인 경우, mock을 `__mocks__` 디렉터리에 배치하면 자동으로 모킹됩니다. `mock('module_name')`을 명시적으로 호출할 필요가 없습니다.
 
-스코프가 지정된 모듈(스코프가 지정된 패키지라고도 함)은 스코프가 지정된 모듈 이름과 일치하는 디렉토리 구조에 파일을 만들어 모의할 수 있습니다. 예를 들어 `@scope/project-name`이라는 스코프가 지정된 모듈을 모의하려면 `__mocks__/@scope/project-name.js` 경로에 파일을 만들고 그에 따라 `@scope/` 디렉토리를 만듭니다.
+스코프 모듈(스코프 패키지라고도 함)은 스코프 모듈의 이름과 일치하는 디렉터리 구조에 파일을 만들어 모킹할 수 있습니다. 예를 들어 `@scope/project-name`이라는 스코프 모듈을 모킹하려면 `@scope/` 디렉터리를 적절히 생성하여 `__mocks__/@scope/project-name.js`에 파일을 만드세요.
 
 ```
 .
@@ -261,7 +262,7 @@ describe('partial mock', () => {
 └── views
 ```
 
-주어진 모듈에 대한 수동 모의가 존재하면 WebdriverIO는 명시적으로 `mock('moduleName')`을 호출할 때 해당 모듈을 사용합니다. 그러나 automock이 true로 설정되면 `mock('moduleName')`이 호출되지 않더라도 자동으로 생성된 모의 대신 수동 모의 구현이 사용됩니다. 이 동작을 거부하려면 실제 모듈 구현을 사용해야 하는 테스트에서 명시적으로 `unmock('moduleName')`을 호출해야 합니다. 예:
+특정 모듈에 대한 수동 mock이 존재하면, WebdriverIO는 `mock('moduleName')`을 명시적으로 호출할 때 해당 모듈을 사용합니다. 하지만 automock이 true로 설정된 경우, `mock('moduleName')`이 호출되지 않더라도 자동으로 생성된 mock 대신 수동 mock 구현이 사용됩니다. 이 동작을 원하지 않는다면 실제 모듈 구현을 사용해야 하는 테스트에서 `unmock('moduleName')`을 명시적으로 호출해야 합니다. 예:
 
 ```js
 import { unmock } from '@wdio/browser-runner'
@@ -271,14 +272,14 @@ unmock('lodash')
 
 ## 호이스팅
 
-브라우저에서 모킹이 작동하도록 하기 위해 WebdriverIO는 테스트 파일을 다시 작성하고 모든 것 위에 모의 호출을 호이스트합니다(Jest에서의 호이스팅 문제에 대한 [이 블로그 포스트](https://www.coolcomputerclub.com/posts/jest-hoist-await/) 참조). 이것은 모의 리졸버에 변수를 전달하는 방식을 제한합니다, 예:
+브라우저에서 모킹이 작동하도록 하기 위해 WebdriverIO는 테스트 파일을 재작성하여 mock 호출을 다른 모든 코드보다 위로 호이스팅합니다(Jest의 호이스팅 문제에 대해서는 [이 블로그 게시물](https://www.coolcomputerclub.com/posts/jest-hoist-await/)도 참조하세요). 이로 인해 mock 리졸버에 변수를 전달하는 방식이 제한됩니다. 예:
 
 ```js title=component.test.js
 import dep from 'dependency'
 const variable = 'foobar'
 
 /**
- * ❌ this fails as `dep` and `variable` are not defined inside the mock resolver
+ * ❌ `dep`와 `variable`이 mock 리졸버 내부에 정의되어 있지 않으므로 실패합니다
  */
 mock('./some/module.ts', () => ({
     exportA: dep,
@@ -286,11 +287,11 @@ mock('./some/module.ts', () => ({
 }))
 ```
 
-이를 해결하려면 리졸버 내에서 사용된 모든 변수를 정의해야 합니다, 예:
+이를 해결하려면 사용하는 모든 변수를 리졸버 내부에 정의해야 합니다. 예:
 
 ```js title=component.test.js
 /**
- * ✔️ this works as all variables are defined within the resolver
+ * ✔️ 모든 변수가 리졸버 내부에 정의되어 있으므로 작동합니다
  */
 mock('./some/module.ts', async () => {
     const dep = await import('dependency')
@@ -305,4 +306,8 @@ mock('./some/module.ts', async () => {
 
 ## 요청
 
-브라우저 요청(예: API 호출)을 모의하는 방법을 찾고 있다면, [Request Mock and Spies](/docs/mocksandspies) 섹션을 참조하세요.
+API 호출과 같은 브라우저 요청을 모킹하려는 경우 [Request Mock and Spies](/docs/mocksandspies) 섹션을 참조하세요.
+
+컴포넌트 테스트에서는 `browser.mock()`에 `https://api.webdriver.io/api/*`와 같이 프로토콜과 호스트 이름이 고정된 절대 URL 패턴을 사용하세요. `*/api/*`와 같이 호스트가 없는 패턴은 브라우저 러너 자체의 Vite 및 드라이버 트래픽을 포함하여 페이지의 모든 요청을 가로챕니다.
+
+단일 `*`는 슬래시와도 일치합니다. 문자열 패턴에서 `**`는 `*`와 동일하며, `URLPattern` 객체에서는 단일 `*`를 사용하세요. [mock 생성하기](/docs/mocksandspies#creating-a-mock)를 참조하세요.

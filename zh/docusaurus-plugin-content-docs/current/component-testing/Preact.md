@@ -1,13 +1,14 @@
 ---
 id: preact
 title: Preact
+description: "使用 preact 预设为 Preact 项目设置 WebdriverIO 浏览器运行器，并使用 Testing Library 编写组件测试。"
 ---
 
-[Preact](https://preactjs.com/) 是一个快速的3kB大小的React替代品，具有相同的现代API。你可以使用WebdriverIO及其[浏览器运行器](/docs/runner#browser-runner)在真实浏览器中直接测试Preact组件。
+[Preact](https://preactjs.com/) 是一个快速的 3kB React 替代方案，拥有相同的现代 API。你可以使用 WebdriverIO 及其[浏览器运行器](/docs/runner#browser-runner)直接在真实浏览器中测试 Preact 组件。
 
 ## 设置
 
-要在Preact项目中设置WebdriverIO，请按照我们组件测试文档中的[说明](/docs/component-testing#set-up)进行操作。确保在运行器选项中选择`preact`作为预设，例如：
+要在你的 Preact 项目中设置 WebdriverIO，请按照我们组件测试文档中的[说明](/docs/component-testing#set-up)进行操作。请确保在运行器选项中选择 `preact` 作为预设，例如：
 
 ```js
 // wdio.conf.js
@@ -22,17 +23,17 @@ export const config = {
 
 :::info
 
-如果你已经在使用[Vite](https://vitejs.dev/)作为开发服务器，你也可以在WebdriverIO配置中重用`vite.config.ts`中的配置。有关更多信息，请参阅[运行器选项](/docs/runner#runner-options)中的`viteConfig`。
+如果你已经在使用 [Vite](https://vitejs.dev/) 作为开发服务器，你也可以直接在 WebdriverIO 配置中复用 `vite.config.ts` 中的配置。更多信息，请参阅[运行器选项](/docs/runner#runner-options)中的 `viteConfig`。
 
 :::
 
-Preact预设需要安装`@preact/preset-vite`。此外，我们建议使用[Testing Library](https://testing-library.com/)将组件渲染到测试页面中。因此，你需要安装以下附加依赖项：
+Preact 预设需要安装 `@preact/preset-vite`。此外，我们建议使用 [Testing Library](https://testing-library.com/) 将组件渲染到测试页面中。因此，你需要安装以下额外的依赖：
 
 ```sh npm2yarn
 npm install --save-dev @testing-library/preact @preact/preset-vite
 ```
 
-然后，你可以通过运行以下命令来启动测试：
+然后你可以通过运行以下命令来启动测试：
 
 ```sh
 npx wdio run ./wdio.conf.js
@@ -40,7 +41,7 @@ npx wdio run ./wdio.conf.js
 
 ## 编写测试
 
-假设你有以下Preact组件：
+假设你有以下 Preact 组件：
 
 ```tsx title="./components/Component.jsx"
 import { h } from 'preact'
@@ -64,7 +65,7 @@ export function Counter({ initialCount }: Props) {
 
 ```
 
-在测试中，使用`@testing-library/preact`中的`render`方法将组件附加到测试页面。为了与组件交互，我们建议使用WebdriverIO命令，因为它们的行为更接近实际用户交互，例如：
+在你的测试中，使用 `@testing-library/preact` 中的 `render` 方法将组件挂载到测试页面。为了与组件进行交互，我们建议使用 WebdriverIO 命令，因为它们的行为更接近真实的用户交互，例如：
 
 ```ts title="app.test.tsx"
 import { expect } from 'expect'
@@ -84,4 +85,4 @@ describe('Preact Component Testing', () => {
 })
 ```
 
-你可以在我们的[示例仓库](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite)中找到一个完整的WebdriverIO Preact组件测试套件示例。
+你可以在我们的[示例仓库](https://github.com/webdriverio/component-testing-examples/tree/main/preact-typescript-vite)中找到一个完整的 Preact WebdriverIO 组件测试套件示例。

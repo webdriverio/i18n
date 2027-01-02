@@ -1,19 +1,20 @@
 ---
 id: retry
-title: Chạy Lại Các Bài Kiểm Tra Không Ổn Định
+title: Chạy lại các bài kiểm thử không ổn định
+description: "Chạy lại các bài kiểm thử không ổn định (flaky) trong Mocha, Jasmine hoặc Cucumber, chạy lại toàn bộ tệp spec và chạy một bài kiểm thử cụ thể nhiều lần để phát hiện tính không ổn định."
 ---
 
-Bạn có thể chạy lại một số bài kiểm tra nhất định với testrunner của WebdriverIO mà trở nên không ổn định do các yếu tố như mạng không ổn định hoặc điều kiện xung đột. (Tuy nhiên, không nên đơn giản chỉ tăng tỷ lệ chạy lại nếu các bài kiểm tra trở nên không ổn định!)
+Bạn có thể chạy lại một số bài kiểm thử nhất định bằng testrunner của WebdriverIO khi chúng tỏ ra không ổn định do những yếu tố như mạng chập chờn hoặc race condition. (Tuy nhiên, không nên chỉ đơn giản tăng số lần chạy lại nếu các bài kiểm thử trở nên không ổn định!)
 
-## Chạy lại bộ kiểm tra trong Mocha
+## Chạy lại các suite trong Mocha
 
-Kể từ phiên bản 3 của Mocha, bạn có thể chạy lại toàn bộ bộ kiểm tra (mọi thứ bên trong khối `describe`). Nếu bạn sử dụng Mocha, bạn nên ưu tiên cơ chế chạy lại này thay vì triển khai của WebdriverIO, chỉ cho phép bạn chạy lại một số khối kiểm tra nhất định (mọi thứ trong khối `it`). Để sử dụng phương thức `this.retries()`, khối bộ kiểm tra `describe` phải sử dụng hàm không ràng buộc `function(){}` thay vì hàm mũi tên `() => {}`, như được mô tả trong [tài liệu Mocha](https://mochajs.org/#arrow-functions). Khi sử dụng Mocha, bạn cũng có thể đặt số lần chạy lại cho tất cả các đặc tả bằng cách sử dụng `mochaOpts.retries` trong tệp `wdio.conf.js`.
+Kể từ phiên bản 3 của Mocha, bạn có thể chạy lại toàn bộ test suite (mọi thứ bên trong một khối `describe`). Nếu bạn sử dụng Mocha, bạn nên ưu tiên cơ chế thử lại này thay vì cách triển khai của WebdriverIO vốn chỉ cho phép bạn chạy lại một số khối kiểm thử nhất định (mọi thứ bên trong một khối `it`). Để sử dụng phương thức `this.retries()`, khối suite `describe` phải sử dụng một hàm không ràng buộc `function(){}` thay vì hàm mũi tên `() => {}`, như được mô tả trong [tài liệu Mocha](https://mochajs.org/#arrow-functions). Khi sử dụng Mocha, bạn cũng có thể đặt số lần thử lại cho tất cả các spec bằng `mochaOpts.retries` trong tệp `wdio.conf.js` của bạn.
 
-Dưới đây là một ví dụ:
+Đây là một ví dụ:
 
 ```js
 describe('retries', function () {
-    // Retry all tests in this suite up to 4 times
+    // Thử lại tất cả các bài kiểm thử trong suite này tối đa 4 lần
     this.retries(4)
 
     beforeEach(async () => {
@@ -21,7 +22,7 @@ describe('retries', function () {
     })
 
     it('should succeed on the 3rd try', async function () {
-        // Specify this test to only retry up to 2 times
+        // Chỉ định bài kiểm thử này chỉ thử lại tối đa 2 lần
         this.retries(2)
         console.log('run')
         await expect($('.foo')).toBeDisplayed()
@@ -29,9 +30,9 @@ describe('retries', function () {
 })
 ```
 
-## Chạy lại các bài kiểm tra đơn lẻ trong Jasmine hoặc Mocha
+## Chạy lại từng bài kiểm thử riêng lẻ trong Jasmine hoặc Mocha
 
-Để chạy lại một khối kiểm tra nhất định, bạn chỉ cần áp dụng số lần chạy lại làm tham số cuối cùng sau hàm khối kiểm tra:
+Để chạy lại một khối kiểm thử nhất định, bạn chỉ cần truyền số lần chạy lại làm tham số cuối cùng sau hàm của khối kiểm thử:
 
 <Tabs
   defaultValue="mocha"
@@ -45,21 +46,21 @@ describe('retries', function () {
 ```js
 describe('my flaky app', () => {
     /**
-     * spec that runs max 4 times (1 actual run + 3 reruns)
+     * spec chạy tối đa 4 lần (1 lần chạy thực tế + 3 lần chạy lại)
      */
     it('should rerun a test at least 3 times', async function () {
-        console.log(this.wdioRetries) // returns number of retries
+        console.log(this.wdioRetries) // trả về số lần thử lại
         // ...
     }, 3)
 })
 ```
 
-Điều tương tự cũng hoạt động cho các hooks:
+Điều tương tự cũng áp dụng cho các hook:
 
 ```js
 describe('my flaky app', () => {
     /**
-     * hook that runs max 2 times (1 actual run + 1 rerun)
+     * hook chạy tối đa 2 lần (1 lần chạy thực tế + 1 lần chạy lại)
      */
     beforeEach(async () => {
         // ...
@@ -75,21 +76,21 @@ describe('my flaky app', () => {
 ```js
 describe('my flaky app', () => {
     /**
-     * spec that runs max 4 times (1 actual run + 3 reruns)
+     * spec chạy tối đa 4 lần (1 lần chạy thực tế + 3 lần chạy lại)
      */
     it('should rerun a test at least 3 times', async function () {
-        console.log(this.wdioRetries) // returns number of retries
+        console.log(this.wdioRetries) // trả về số lần thử lại
         // ...
     }, jasmine.DEFAULT_TIMEOUT_INTERVAL, 3)
 })
 ```
 
-Điều tương tự cũng hoạt động cho các hooks:
+Điều tương tự cũng áp dụng cho các hook:
 
 ```js
 describe('my flaky app', () => {
     /**
-     * hook that runs max 2 times (1 actual run + 1 rerun)
+     * hook chạy tối đa 2 lần (1 lần chạy thực tế + 1 lần chạy lại)
      */
     beforeEach(async () => {
         // ...
@@ -99,27 +100,29 @@ describe('my flaky app', () => {
 })
 ```
 
-Nếu bạn đang sử dụng Jasmine, tham số thứ hai được dành cho thời gian chờ. Để áp dụng tham số chạy lại, bạn cần đặt thời gian chờ thành giá trị mặc định của nó `jasmine.DEFAULT_TIMEOUT_INTERVAL` và sau đó áp dụng số lần chạy lại của bạn.
+Nếu bạn đang sử dụng Jasmine, tham số thứ hai được dành riêng cho timeout. Để áp dụng tham số thử lại, bạn cần đặt timeout về giá trị mặc định `jasmine.DEFAULT_TIMEOUT_INTERVAL` rồi sau đó truyền số lần thử lại của bạn.
 
 </TabItem>
 </Tabs>
 
-Cơ chế chạy lại này chỉ cho phép chạy lại các hook hoặc khối kiểm tra đơn lẻ. Nếu bài kiểm tra của bạn đi kèm với một hook để thiết lập ứng dụng, hook này không được chạy. [Mocha cung cấp](https://mochajs.org/#retry-tests) các lần chạy lại kiểm tra gốc cung cấp hành vi này trong khi Jasmine thì không. Bạn có thể truy cập số lần chạy lại đã thực hiện trong hook `afterTest`.
+Cơ chế thử lại này chỉ cho phép thử lại từng hook hoặc khối kiểm thử riêng lẻ. Nếu bài kiểm thử của bạn đi kèm với một hook để thiết lập ứng dụng, hook đó sẽ không được chạy. [Mocha cung cấp](https://mochajs.org/#retry-tests) cơ chế thử lại bài kiểm thử gốc có hành vi này, trong khi Jasmine thì không. Bạn có thể truy cập số lần thử lại đã thực hiện trong hook `afterTest`.
+
+Với Mocha, tất cả các lần thử của một bài kiểm thử hoặc hook dùng chung timeout của nó: Mocha khởi động bộ đếm thời gian một lần và đánh dấu bài kiểm thử là thất bại khi tổng thời gian của tất cả các lần thử vượt quá timeout. Vì vậy, cơ chế này thử lại một bài kiểm thử hoặc hook bị thất bại (ví dụ như một assertion hoặc lệnh thất bại), nhưng không thử lại khi bị hết timeout, vì lần thử sau sẽ không thể hoàn thành kịp thời gian. Lỗi timeout của một bài kiểm thử hoặc hook có sử dụng cơ chế thử lại của WebdriverIO sẽ ghi rõ lần thử bị hết thời gian, ví dụ `(WDIO attempt 2/3)`. Đối với các bài kiểm thử có thể bị hết timeout, hãy sử dụng [cơ chế thử lại của Mocha](https://mochajs.org/#retry-tests) (`this.retries()`): Mocha chạy lại mỗi lần thử với đầy đủ thời gian timeout.
 
 ## Chạy lại trong Cucumber
 
-### Chạy lại toàn bộ bộ kiểm tra trong Cucumber
+### Chạy lại toàn bộ suite trong Cucumber
 
-Đối với cucumber >=6, bạn có thể cung cấp tùy chọn cấu hình [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) cùng với tham số tùy chọn `retryTagFilter` để có tất cả hoặc một số kịch bản thất bại của bạn nhận được các lần thử lại bổ sung cho đến khi thành công. Để tính năng này hoạt động, bạn cần đặt `scenarioLevelReporter` thành `true`.
+Đối với cucumber >=6, bạn có thể cung cấp tùy chọn cấu hình [`retry`](https://github.com/cucumber/cucumber-js/blob/master/docs/cli.md#retry-failing-tests) cùng với tham số tùy chọn `retryTagFilter` để tất cả hoặc một số kịch bản (scenario) thất bại của bạn được thử lại thêm cho đến khi thành công.
 
-### Chạy lại Định nghĩa Bước trong Cucumber
+### Chạy lại Step Definition trong Cucumber
 
-Để xác định tỷ lệ chạy lại cho một định nghĩa bước nhất định, chỉ cần áp dụng tùy chọn chạy lại cho nó, như:
+Để định nghĩa số lần chạy lại cho một step definition nhất định, chỉ cần áp dụng tùy chọn retry cho nó, như sau:
 
 ```js
 export default function () {
     /**
-     * step definition that runs max 3 times (1 actual run + 2 reruns)
+     * step definition chạy tối đa 3 lần (1 lần chạy thực tế + 2 lần chạy lại)
      */
     this.Given(/^some step definition$/, { wrapperOptions: { retry: 2 } }, async () => {
         // ...
@@ -128,43 +131,45 @@ export default function () {
 })
 ```
 
-Chạy lại chỉ có thể được định nghĩa trong tệp định nghĩa bước của bạn, không bao giờ trong tệp tính năng của bạn.
+Việc chạy lại chỉ có thể được định nghĩa trong tệp step definition của bạn, không bao giờ trong tệp feature.
 
-## Thêm chạy lại trên cơ sở mỗi tệp đặc tả
+## Thêm thử lại theo từng tệp spec
 
-Trước đây, chỉ có sẵn các lần chạy lại ở cấp độ kiểm tra và bộ kiểm tra, điều này tốt trong hầu hết các trường hợp.
+Trước đây, chỉ có cơ chế thử lại ở cấp độ bài kiểm thử và suite, vốn phù hợp trong hầu hết các trường hợp.
 
-Nhưng trong bất kỳ bài kiểm tra nào liên quan đến trạng thái (như trên máy chủ hoặc trong cơ sở dữ liệu), trạng thái có thể được để lại không hợp lệ sau lần thất bại kiểm tra đầu tiên. Bất kỳ lần chạy lại nào tiếp theo có thể không có cơ hội vượt qua, do trạng thái không hợp lệ mà chúng sẽ bắt đầu.
+Nhưng trong bất kỳ bài kiểm thử nào liên quan đến trạng thái (chẳng hạn như trên máy chủ hoặc trong cơ sở dữ liệu), trạng thái có thể bị để lại ở tình trạng không hợp lệ sau lần kiểm thử thất bại đầu tiên. Mọi lần thử lại tiếp theo có thể không có cơ hội vượt qua, do trạng thái không hợp lệ mà chúng bắt đầu cùng.
 
-Một phiên bản `browser` mới được tạo cho mỗi tệp đặc tả, điều này làm cho nó trở thành nơi lý tưởng để hook và thiết lập bất kỳ trạng thái nào khác (máy chủ, cơ sở dữ liệu). Chạy lại ở cấp độ này có nghĩa là toàn bộ quá trình thiết lập sẽ đơn giản được lặp lại, giống như nếu nó dành cho một tệp đặc tả mới.
+Một instance `browser` mới được tạo cho mỗi tệp spec, điều này khiến đây trở thành nơi lý tưởng để hook và thiết lập bất kỳ trạng thái nào khác (máy chủ, cơ sở dữ liệu). Thử lại ở cấp độ này có nghĩa là toàn bộ quá trình thiết lập sẽ đơn giản được lặp lại, giống như thể đó là một tệp spec mới.
+
+Framework Vitest bỏ qua `specFileRetries`: hãy sử dụng `vitestOpts.retry`.
 
 ```js title="wdio.conf.js"
 export const config = {
     // ...
     /**
-     * The number of times to retry the entire specfile when it fails as a whole
+     * Số lần thử lại toàn bộ tệp spec khi nó thất bại
      */
     specFileRetries: 1,
     /**
-     * Delay in seconds between the spec file retry attempts
+     * Độ trễ tính bằng giây giữa các lần thử lại tệp spec
      */
     specFileRetriesDelay: 0,
     /**
-     * Retried specfiles are inserted at the beginning of the queue and retried immediately
+     * Các tệp spec được thử lại sẽ được chèn vào đầu hàng đợi và được thử lại ngay lập tức
      */
     specFileRetriesDeferred: false
 }
 ```
 
-## Chạy một bài kiểm tra cụ thể nhiều lần
+## Chạy một bài kiểm thử cụ thể nhiều lần
 
-Điều này giúp ngăn chặn các bài kiểm tra không ổn định được đưa vào codebase. Bằng cách thêm tùy chọn cli `--repeat`, nó sẽ chạy các đặc tả hoặc bộ kiểm tra được chỉ định N lần. Khi sử dụng cờ cli này, cờ `--spec` hoặc `--suite` cũng phải được chỉ định.
+Điều này giúp ngăn chặn việc đưa các bài kiểm thử không ổn định vào codebase. Bằng cách thêm tùy chọn cli `--repeat`, nó sẽ chạy các spec hoặc suite được chỉ định N lần. Khi sử dụng cờ cli này, cờ `--spec` hoặc `--suite` cũng phải được chỉ định.
 
-Khi thêm các bài kiểm tra mới vào codebase, đặc biệt là thông qua quy trình CI/CD, các bài kiểm tra có thể vượt qua và được hợp nhất nhưng sau đó trở nên không ổn định. Sự không ổn định này có thể đến từ nhiều thứ như vấn đề mạng, tải máy chủ, kích thước cơ sở dữ liệu, v.v. Sử dụng cờ `--repeat` trong quy trình CD/CD của bạn có thể giúp phát hiện các bài kiểm tra không ổn định này trước khi chúng được hợp nhất vào codebase chính.
+Khi thêm các bài kiểm thử mới vào codebase, đặc biệt là thông qua quy trình CI/CD, các bài kiểm thử có thể vượt qua và được merge nhưng sau đó lại trở nên không ổn định. Tính không ổn định này có thể đến từ nhiều nguyên nhân như sự cố mạng, tải máy chủ, kích thước cơ sở dữ liệu, v.v. Sử dụng cờ `--repeat` trong quy trình CD/CD của bạn có thể giúp phát hiện các bài kiểm thử không ổn định này trước khi chúng được merge vào codebase chính.
 
-Một chiến lược sử dụng là chạy các bài kiểm tra của bạn như bình thường trong quy trình CI/CD của bạn, nhưng nếu bạn đang giới thiệu một bài kiểm tra mới, bạn có thể chạy một bộ kiểm tra khác với đặc tả mới được chỉ định trong `--spec` cùng với `--repeat` để nó chạy bài kiểm tra mới x số lần. Nếu bài kiểm tra không thành công bất kỳ lần nào trong số đó, bài kiểm tra sẽ không được hợp nhất và sẽ cần được xem xét lý do tại sao nó thất bại.
+Một chiến lược có thể sử dụng là chạy các bài kiểm thử như bình thường trong quy trình CI/CD, nhưng nếu bạn đang thêm một bài kiểm thử mới, bạn có thể chạy thêm một lượt kiểm thử khác với spec mới được chỉ định trong `--spec` cùng với `--repeat` để nó chạy bài kiểm thử mới x lần. Nếu bài kiểm thử thất bại ở bất kỳ lần nào, bài kiểm thử sẽ không được merge và cần được xem xét lý do tại sao nó thất bại.
 
 ```sh
-# This will run the example.e2e.js spec 5 times
+# Lệnh này sẽ chạy spec example.e2e.js 5 lần
 npx wdio run ./wdio.conf.js --spec example.e2e.js --repeat 5
 ```

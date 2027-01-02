@@ -1,19 +1,20 @@
 ---
 id: mocking
-title: Giả lập
+title: Mocking
+description: "Mock các hàm, module và network request trong component test của browser runner với fn, spyOn và mock từ @wdio/browser-runner."
 ---
 
-Khi viết các bài kiểm thử, chỉ là vấn đề thời gian trước khi bạn cần tạo một phiên bản "giả" của một dịch vụ nội bộ — hoặc bên ngoài. Điều này thường được gọi là mocking (giả lập). WebdriverIO cung cấp các hàm tiện ích để giúp bạn. Bạn có thể `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` để truy cập chúng. Xem thêm thông tin về các tiện ích giả lập có sẵn trong [tài liệu API](/docs/api/modules#wdiobrowser-runner).
+Khi viết test, sớm muộn gì bạn cũng sẽ cần tạo một phiên bản "giả" của một service nội bộ — hoặc bên ngoài. Việc này thường được gọi là mocking. WebdriverIO cung cấp các hàm tiện ích để hỗ trợ bạn. Bạn có thể `import { fn, spyOn, mock, unmock } from '@wdio/browser-runner'` để sử dụng chúng. Xem thêm thông tin về các tiện ích mocking hiện có trong [tài liệu API](/docs/api/modules#wdiobrowser-runner).
 
 ## Hàm
 
-Để xác nhận liệu các hàm xử lý nhất định có được gọi như một phần của các bài kiểm thử thành phần của bạn, module `@wdio/browser-runner` xuất các công cụ giả lập nguyên thủy mà bạn có thể sử dụng để kiểm tra xem các hàm này có được gọi hay không. Bạn có thể nhập các phương thức này thông qua:
+Để xác thực xem một số function handler nhất định có được gọi trong component test của bạn hay không, module `@wdio/browser-runner` export các primitive mocking mà bạn có thể dùng để kiểm tra xem các hàm này đã được gọi hay chưa. Bạn có thể import các phương thức này qua:
 
 ```js
 import { fn, spyOn } from '@wdio/browser-runner'
 ```
 
-Bằng cách nhập `fn`, bạn có thể tạo một hàm spy (giả lập) để theo dõi quá trình thực thi của nó và với `spyOn` theo dõi một phương thức trên một đối tượng đã được tạo.
+Bằng cách import `fn`, bạn có thể tạo một spy function (mock) để theo dõi việc thực thi của nó, và với `spyOn` bạn có thể theo dõi một phương thức trên một object đã được tạo sẵn.
 
 <Tabs
   defaultValue="mocks"
@@ -24,7 +25,7 @@ Bằng cách nhập `fn`, bạn có thể tạo một hàm spy (giả lập) đ�
 }>
 <TabItem value="mocks">
 
-Ví dụ đầy đủ có thể được tìm thấy trong kho lưu trữ [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx).
+Ví dụ đầy đủ có thể được tìm thấy trong repository [Component Testing Example](https://github.com/webdriverio/component-testing-examples/blob/main/react-typescript-vite/src/tests/LoginForm.test.tsx).
 
 ```ts
 import React from 'react'
@@ -44,7 +45,7 @@ describe('LoginForm', () => {
         await browser.keys(Key.Enter)
 
         /**
-         * verify the handler was called
+         * xác minh handler đã được gọi
          */
         expect(onLogin).toBeCalledTimes(1)
         expect(onLogin).toBeCalledWith(expect.equal({
@@ -95,27 +96,27 @@ describe('Lit Component testing', () => {
 </TabItem>
 </Tabs>
 
-WebdriverIO chỉ tái xuất [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy) ở đây, đây là một spy implementation tương thích với Jest nhẹ có thể được sử dụng với các matcher [`expect`](/docs/api/expect-webdriverio) của WebdriverIO. Bạn có thể tìm thêm tài liệu về các hàm giả lập này trên [trang dự án Vitest](https://vitest.dev/api/mock.html).
+Ở đây WebdriverIO chỉ đơn giản re-export [`@vitest/spy`](https://www.npmjs.com/package/@vitest/spy), một triển khai spy nhẹ, tương thích với Jest, có thể được sử dụng cùng với các matcher [`expect`](/docs/api/expect-webdriverio) của WebdriverIO. Bạn có thể tìm thêm tài liệu về các mock function này trên [trang dự án Vitest](https://vitest.dev/api/mock.html).
 
-Tất nhiên, bạn cũng có thể cài đặt và nhập bất kỳ framework spy nào khác, ví dụ như [SinonJS](https://sinonjs.org/), miễn là nó hỗ trợ môi trường trình duyệt.
+Tất nhiên, bạn cũng có thể cài đặt và import bất kỳ framework spy nào khác, ví dụ [SinonJS](https://sinonjs.org/), miễn là nó hỗ trợ môi trường trình duyệt.
 
-## Modules
+## Module
 
-Giả lập các module cục bộ hoặc quan sát các thư viện bên thứ ba, được gọi trong một số mã khác, cho phép bạn kiểm tra đối số, đầu ra hoặc thậm chí khai báo lại cách thực hiện của chúng.
+Mock các module cục bộ hoặc theo dõi các thư viện bên thứ ba được gọi trong một đoạn code khác, cho phép bạn kiểm tra các đối số, kết quả đầu ra hoặc thậm chí khai báo lại phần triển khai của chúng.
 
-Có hai cách để giả lập hàm: Hoặc bằng cách tạo một hàm giả lập để sử dụng trong mã kiểm thử, hoặc viết một giả lập thủ công để ghi đè một phụ thuộc module.
+Có hai cách để mock các hàm: hoặc tạo một mock function để sử dụng trong code test, hoặc viết một manual mock để ghi đè một dependency của module.
 
-### Giả lập Import File
+### Mock các file import
 
 Hãy tưởng tượng component của chúng ta đang import một phương thức tiện ích từ một file để xử lý sự kiện click.
 
 ```js title=utils.js
 export function handleClick () {
-    // handler implementation
+    // triển khai handler
 }
 ```
 
-Trong component của chúng ta, trình xử lý click được sử dụng như sau:
+Trong component của chúng ta, click handler được sử dụng như sau:
 
 ```ts title=LitComponent.js
 import { handleClick } from './utils.js'
@@ -128,7 +129,7 @@ export class SimpleButton extends LitElement {
 }
 ```
 
-Để giả lập `handleClick` từ `utils.js`, chúng ta có thể sử dụng phương thức `mock` trong bài kiểm thử của mình như sau:
+Để mock `handleClick` từ `utils.js`, chúng ta có thể sử dụng phương thức `mock` trong test như sau:
 
 ```js title=LitComponent.test.js
 import { expect, $ } from '@wdio/globals'
@@ -139,7 +140,7 @@ import { SimpleButton } from './LitComponent.ts'
 import { handleClick } from './utils.js'
 
 /**
- * mock named export "handleClick" of `utils.ts` file
+ * mock named export "handleClick" của file `utils.ts`
  */
 mock('./utils.ts', () => ({
     handleClick: fn()
@@ -154,9 +155,9 @@ describe('Simple Button Component Test', () => {
 })
 ```
 
-### Giả lập Phụ thuộc
+### Mock các dependency
 
-Giả sử chúng ta có một lớp lấy người dùng từ API của chúng ta. Lớp này sử dụng [`axios`](https://github.com/axios/axios) để gọi API sau đó trả về thuộc tính data chứa tất cả người dùng:
+Giả sử chúng ta có một class lấy danh sách người dùng từ API. Class này sử dụng [`axios`](https://github.com/axios/axios) để gọi API, sau đó trả về thuộc tính data chứa tất cả người dùng:
 
 ```js title=users.js
 import axios from 'axios';
@@ -170,18 +171,18 @@ class Users {
 export default Users
 ```
 
-Bây giờ, để kiểm tra phương thức này mà không thực sự gọi API (và do đó tạo ra các bài kiểm thử chậm và dễ vỡ), chúng ta có thể sử dụng hàm `mock(...)` để tự động giả lập module axios.
+Bây giờ, để test phương thức này mà không thực sự gọi đến API (và do đó tạo ra các test chậm và dễ hỏng), chúng ta có thể sử dụng hàm `mock(...)` để tự động mock module axios.
 
-Khi chúng ta giả lập module, chúng ta có thể cung cấp một [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue) cho `.get` trả về dữ liệu mà chúng ta muốn bài kiểm thử của mình kiểm tra. Về bản chất, chúng ta đang nói rằng chúng ta muốn `axios.get('/users.json')` trả về một phản hồi giả.
+Sau khi mock module, chúng ta có thể cung cấp một [`mockResolvedValue`](https://vitest.dev/api/mock.html#mockresolvedvalue) cho `.get` để trả về dữ liệu mà chúng ta muốn test kiểm tra. Thực chất, chúng ta đang nói rằng chúng ta muốn `axios.get('/users.json')` trả về một response giả.
 
 ```js title=users.test.js
-import axios from 'axios'; // imports defined mock
+import axios from 'axios'; // import mock đã được định nghĩa
 import { mock, fn } from '@wdio/browser-runner'
 
 import Users from './users.js'
 
 /**
- * mock default export of `axios` dependency
+ * mock default export của dependency `axios`
  */
 mock('axios', () => ({
     default: {
@@ -195,7 +196,7 @@ describe('User API', () => {
         const resp = {data: users}
         axios.get.mockResolvedValue(resp)
 
-        // or you could use the following depending on your use case:
+        // hoặc bạn có thể sử dụng cách sau tùy vào trường hợp sử dụng:
         // axios.get.mockImplementation(() => Promise.resolve(resp))
 
         const data = await Users.all()
@@ -204,9 +205,9 @@ describe('User API', () => {
 })
 ```
 
-## Partials
+## Mock một phần
 
-Các tập con của một module có thể được giả lập và phần còn lại của module có thể giữ nguyên cách thực hiện thực tế của chúng:
+Có thể mock một phần của module trong khi phần còn lại của module vẫn giữ nguyên triển khai thực tế:
 
 ```js title=foo-bar-baz.js
 export const foo = 'foo';
@@ -214,15 +215,15 @@ export const bar = () => 'bar';
 export default () => 'baz';
 ```
 
-Module gốc sẽ được truyền vào nhà máy giả lập mà bạn có thể sử dụng để ví dụ như giả lập một phần phụ thuộc:
+Module gốc sẽ được truyền vào mock factory, bạn có thể sử dụng nó để, ví dụ, mock một phần của dependency:
 
 ```js
 import { mock, fn } from '@wdio/browser-runner'
 import defaultExport, { bar, foo } from './foo-bar-baz.js';
 
 mock('./foo-bar-baz.js', async (originalModule) => {
-    // Mock the default export and named export 'foo'
-    // and propagate named export from the original module
+    // Mock default export và named export 'foo'
+    // và giữ lại named export từ module gốc
     return {
         __esModule: true,
         ...originalModule,
@@ -243,11 +244,11 @@ describe('partial mock', () => {
 })
 ```
 
-## Giả lập Thủ công
+## Manual Mock
 
-Giả lập thủ công được định nghĩa bằng cách viết một module trong thư mục con `__mocks__/` (xem thêm tùy chọn `automockDir`). Nếu module bạn đang giả lập là một module Node (ví dụ: `lodash`), thì giả lập nên được đặt trong thư mục `__mocks__` và sẽ được tự động giả lập. Không cần phải gọi rõ ràng `mock('module_name')`.
+Manual mock được định nghĩa bằng cách viết một module trong thư mục con `__mocks__/` (xem thêm tùy chọn `automockDir`). Nếu module bạn đang mock là một Node module (ví dụ: `lodash`), mock nên được đặt trong thư mục `__mocks__` và sẽ được mock tự động. Không cần phải gọi `mock('module_name')` một cách tường minh.
 
-Các module có phạm vi (còn được gọi là các gói có phạm vi) có thể được giả lập bằng cách tạo một file trong cấu trúc thư mục khớp với tên của module có phạm vi. Ví dụ, để giả lập một module có phạm vi có tên `@scope/project-name`, hãy tạo một file tại `__mocks__/@scope/project-name.js`, tạo thư mục `@scope/` tương ứng.
+Các scoped module (còn được gọi là scoped package) có thể được mock bằng cách tạo một file trong cấu trúc thư mục khớp với tên của scoped module. Ví dụ, để mock một scoped module có tên `@scope/project-name`, hãy tạo một file tại `__mocks__/@scope/project-name.js`, đồng thời tạo thư mục `@scope/` tương ứng.
 
 ```
 .
@@ -261,7 +262,7 @@ Các module có phạm vi (còn được gọi là các gói có phạm vi) có 
 └── views
 ```
 
-Khi một giả lập thủ công tồn tại cho một module nhất định, WebdriverIO sẽ sử dụng module đó khi gọi rõ ràng `mock('moduleName')`. Tuy nhiên, khi automock được đặt thành true, thì cách triển khai giả lập thủ công sẽ được sử dụng thay vì giả lập được tạo tự động, ngay cả khi `mock('moduleName')` không được gọi. Để từ chối hành vi này, bạn sẽ cần phải gọi rõ ràng `unmock('moduleName')` trong các bài kiểm thử nên sử dụng cách triển khai module thực tế, ví dụ:
+Khi tồn tại một manual mock cho một module nhất định, WebdriverIO sẽ sử dụng module đó khi gọi `mock('moduleName')` một cách tường minh. Tuy nhiên, khi automock được đặt là true, phần triển khai manual mock sẽ được sử dụng thay cho mock được tạo tự động, ngay cả khi `mock('moduleName')` không được gọi. Để không sử dụng hành vi này, bạn cần gọi `unmock('moduleName')` một cách tường minh trong các test cần sử dụng phần triển khai thực tế của module, ví dụ:
 
 ```js
 import { unmock } from '@wdio/browser-runner'
@@ -271,14 +272,14 @@ unmock('lodash')
 
 ## Hoisting
 
-Để có thể giả lập hoạt động trong trình duyệt, WebdriverIO viết lại các file kiểm thử và nâng các lệnh gọi giả lập lên trên mọi thứ khác (xem thêm [bài đăng blog này](https://www.coolcomputerclub.com/posts/jest-hoist-await/) về vấn đề nâng trong Jest). Điều này giới hạn cách bạn có thể truyền biến vào bộ phân giải giả lập, ví dụ:
+Để mocking hoạt động được trong trình duyệt, WebdriverIO viết lại các file test và hoist các lời gọi mock lên trên tất cả mọi thứ khác (xem thêm [bài blog này](https://www.coolcomputerclub.com/posts/jest-hoist-await/) về vấn đề hoisting trong Jest). Điều này giới hạn cách bạn có thể truyền biến vào mock resolver, ví dụ:
 
 ```js title=component.test.js
 import dep from 'dependency'
 const variable = 'foobar'
 
 /**
- * ❌ this fails as `dep` and `variable` are not defined inside the mock resolver
+ * ❌ cách này thất bại vì `dep` và `variable` không được định nghĩa bên trong mock resolver
  */
 mock('./some/module.ts', () => ({
     exportA: dep,
@@ -286,11 +287,11 @@ mock('./some/module.ts', () => ({
 }))
 ```
 
-Để khắc phục điều này, bạn phải định nghĩa tất cả các biến được sử dụng bên trong bộ phân giải, ví dụ:
+Để khắc phục điều này, bạn phải định nghĩa tất cả các biến được sử dụng bên trong resolver, ví dụ:
 
 ```js title=component.test.js
 /**
- * ✔️ this works as all variables are defined within the resolver
+ * ✔️ cách này hoạt động vì tất cả các biến đều được định nghĩa bên trong resolver
  */
 mock('./some/module.ts', async () => {
     const dep = await import('dependency')
@@ -303,6 +304,10 @@ mock('./some/module.ts', async () => {
 })
 ```
 
-## Requests
+## Request
 
-Nếu bạn đang tìm kiếm cách giả lập các yêu cầu trình duyệt, ví dụ: các cuộc gọi API, hãy chuyển đến phần [Giả lập và Theo dõi Yêu cầu](/docs/mocksandspies).
+Nếu bạn đang tìm cách mock các request của trình duyệt, ví dụ như các lời gọi API, hãy xem phần [Request Mock và Spy](/docs/mocksandspies).
+
+Trong component test, hãy sử dụng một URL pattern tuyệt đối với protocol và hostname cố định cho `browser.mock()`, chẳng hạn như `https://api.webdriver.io/api/*`. Một pattern không có host như `*/api/*` sẽ chặn mọi request của trang, bao gồm cả lưu lượng Vite và driver của chính browser runner.
+
+Một dấu `*` đơn cũng khớp với dấu gạch chéo. Trong một string pattern, `**` tương đương với `*`; trong một object `URLPattern`, hãy sử dụng một dấu `*` đơn. Xem [tạo một mock](/docs/mocksandspies#creating-a-mock).

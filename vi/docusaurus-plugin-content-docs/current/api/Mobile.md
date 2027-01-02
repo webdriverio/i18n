@@ -1,23 +1,24 @@
 ---
 id: mobile
-title: Các Lệnh Di Động
+title: Lệnh di động
+description: Giới thiệu các lệnh di động tùy chỉnh và nâng cao trong WebdriverIO giúp đơn giản hóa việc kiểm thử ứng dụng di động gốc, web di động và ứng dụng lai trên Android và iOS.
 ---
 
-# Giới thiệu về các Lệnh Di Động tùy chỉnh và nâng cao trong WebdriverIO
+# Giới thiệu về các lệnh di động tùy chỉnh và nâng cao trong WebdriverIO
 
-Việc kiểm thử ứng dụng di động và ứng dụng web trên di động đi kèm với những thách thức riêng, đặc biệt khi xử lý các khác biệt giữa nền tảng Android và iOS. Mặc dù Appium cung cấp sự linh hoạt để xử lý những khác biệt này, nhưng thường yêu cầu bạn phải đào sâu vào tài liệu và lệnh phức tạp, phụ thuộc vào nền tảng ([Android](https://github.com/appium/appium-uiautomator2-driver/blob/master/docs/android-mobile-gestures.md), [iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/)). Điều này có thể làm cho việc viết script kiểm thử tốn nhiều thời gian hơn, dễ gặp lỗi và khó bảo trì.
+Kiểm thử ứng dụng di động và ứng dụng web di động đi kèm với những thách thức riêng, đặc biệt là khi xử lý sự khác biệt theo từng nền tảng giữa Android và iOS. Mặc dù Appium cung cấp sự linh hoạt để xử lý những khác biệt này, nó thường đòi hỏi bạn phải tìm hiểu sâu vào các tài liệu phức tạp, phụ thuộc vào nền tảng ([Android](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/#gestures), [iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/)) và các lệnh. Điều này có thể khiến việc viết kịch bản kiểm thử tốn nhiều thời gian hơn, dễ xảy ra lỗi và khó bảo trì.
 
-Để đơn giản hóa quy trình, WebdriverIO giới thiệu **các lệnh di động tùy chỉnh và nâng cao** được thiết kế đặc biệt cho việc kiểm thử web di động và ứng dụng gốc. Các lệnh này trừu tượng hóa những phức tạp của API Appium cơ bản, cho phép bạn viết script kiểm thử ngắn gọn, trực quan và không phụ thuộc vào nền tảng. Bằng cách tập trung vào sự dễ sử dụng, chúng tôi hướng đến việc giảm tải công việc phát triển script Appium và giúp bạn tự động hóa ứng dụng di động một cách dễ dàng.
+Để đơn giản hóa quy trình, WebdriverIO giới thiệu **các lệnh di động tùy chỉnh và nâng cao** được thiết kế riêng cho việc kiểm thử web di động và ứng dụng gốc. Các lệnh này trừu tượng hóa những phức tạp của các API Appium bên dưới, cho phép bạn viết các kịch bản kiểm thử ngắn gọn, trực quan và không phụ thuộc vào nền tảng. Bằng cách tập trung vào tính dễ sử dụng, chúng tôi hướng đến việc giảm bớt gánh nặng khi phát triển các kịch bản Appium và giúp bạn tự động hóa ứng dụng di động một cách dễ dàng.
 
 <LiteYouTubeEmbed
     id="tN0LmKgWjPw"
     title="WebdriverIO Tutorials - Enhanced Mobile Commands"
 />
 
-## Tại sao cần Lệnh Di Động Tùy chỉnh?
+## Tại sao cần các lệnh di động tùy chỉnh?
 
-### 1. **Đơn giản hóa API Phức tạp**
-Một số lệnh Appium, như cử chỉ hoặc tương tác với phần tử, liên quan đến cú pháp dài dòng và phức tạp. Ví dụ, để thực hiện hành động nhấn giữ với API Appium gốc, bạn cần tạo chuỗi `action` theo cách thủ công:
+### 1. **Đơn giản hóa các API phức tạp**
+Một số lệnh Appium, như cử chỉ hoặc tương tác với phần tử, có cú pháp dài dòng và phức tạp. Ví dụ, thực hiện thao tác nhấn giữ (long press) với API Appium gốc đòi hỏi phải xây dựng chuỗi `action` một cách thủ công:
 
 ```ts
 const element = $('~Contacts')
@@ -31,72 +32,72 @@ await browser
     .perform()
 ```
 
-Với lệnh tùy chỉnh của WebdriverIO, cùng một hành động có thể được thực hiện với một dòng mã biểu cảm:
+Với các lệnh tùy chỉnh của WebdriverIO, cùng một thao tác có thể được thực hiện chỉ với một dòng mã duy nhất, rõ ràng:
 
 ```ts
 await $('~Contacts').longPress();
 ```
 
-Điều này giảm đáng kể mã soạn sẵn, làm cho script của bạn rõ ràng và dễ hiểu hơn.
+Điều này giúp giảm đáng kể mã lặp lại (boilerplate), làm cho kịch bản của bạn gọn gàng và dễ hiểu hơn.
 
-### 2. **Trừu tượng hóa Đa Nền tảng**
-Ứng dụng di động thường yêu cầu xử lý cụ thể cho từng nền tảng. Ví dụ, việc cuộn trong ứng dụng gốc khác nhau đáng kể giữa [Android](https://github.com/appium/appium-uiautomator2-driver/blob/master/docs/android-mobile-gestures.md#mobile-scrollgesture) và [iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/#mobile-scroll). WebdriverIO thu hẹp khoảng cách này bằng cách cung cấp các lệnh thống nhất như `scrollIntoView()` hoạt động liền mạch trên các nền tảng, bất kể cách triển khai cơ bản.
+### 2. **Trừu tượng hóa đa nền tảng**
+Ứng dụng di động thường yêu cầu xử lý riêng cho từng nền tảng. Ví dụ, việc cuộn trong ứng dụng gốc khác biệt đáng kể giữa [Android](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/#mobile-scrollgesture) và [iOS](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/#mobile-scroll). WebdriverIO thu hẹp khoảng cách này bằng cách cung cấp các lệnh thống nhất như `scrollIntoView()` hoạt động liền mạch trên các nền tảng, bất kể cách triển khai bên dưới.
 
 ```ts
 await $('~element').scrollIntoView();
 ```
 
-Sự trừu tượng hóa này đảm bảo các bài kiểm tra của bạn có tính di động và không yêu cầu rẽ nhánh hoặc logic điều kiện liên tục để tính đến sự khác biệt của hệ điều hành.
+Sự trừu tượng hóa này đảm bảo các bài kiểm thử của bạn có tính di động và không cần phân nhánh liên tục hay logic điều kiện để xử lý sự khác biệt giữa các hệ điều hành.
 
-### 3. **Tăng Năng suất**
-Bằng cách giảm nhu cầu hiểu và triển khai các lệnh Appium cấp thấp, các lệnh di động của WebdriverIO cho phép bạn tập trung vào việc kiểm tra chức năng của ứng dụng thay vì vật lộn với những nét riêng của từng nền tảng. Điều này đặc biệt có lợi cho các nhóm có kinh nghiệm hạn chế trong tự động hóa di động hoặc những nhóm tìm cách đẩy nhanh chu kỳ phát triển của họ.
+### 3. **Tăng năng suất**
+Bằng cách giảm nhu cầu hiểu và triển khai các lệnh Appium cấp thấp, các lệnh di động của WebdriverIO cho phép bạn tập trung vào việc kiểm thử chức năng của ứng dụng thay vì vật lộn với các chi tiết riêng của từng nền tảng. Điều này đặc biệt có lợi cho các nhóm có ít kinh nghiệm về tự động hóa di động hoặc những nhóm muốn đẩy nhanh chu kỳ phát triển.
 
-### 4. **Tính Nhất quán và Khả năng Bảo trì**
-Các lệnh tùy chỉnh mang lại sự đồng nhất cho script kiểm thử của bạn. Thay vì có các triển khai khác nhau cho các hành động tương tự, nhóm của bạn có thể dựa vào các lệnh được chuẩn hóa, có thể tái sử dụng. Điều này không chỉ làm cho mã nguồn dễ bảo trì hơn mà còn giảm rào cản cho việc đưa thành viên mới vào nhóm.
+### 4. **Tính nhất quán và khả năng bảo trì**
+Các lệnh tùy chỉnh mang lại sự đồng nhất cho các kịch bản kiểm thử của bạn. Thay vì có nhiều cách triển khai khác nhau cho các thao tác tương tự, nhóm của bạn có thể dựa vào các lệnh được chuẩn hóa và có thể tái sử dụng. Điều này không chỉ giúp mã nguồn dễ bảo trì hơn mà còn giảm rào cản khi tiếp nhận thành viên mới vào nhóm.
 
-## Tại sao nâng cao một số lệnh di động?
+## Tại sao cần nâng cao một số lệnh di động?
 
-### 1. Tăng tính Linh hoạt
-Một số lệnh di động được nâng cao để cung cấp các tùy chọn và tham số bổ sung không có sẵn trong API Appium mặc định. Ví dụ, WebdriverIO thêm logic thử lại, thời gian chờ, và khả năng lọc webview theo tiêu chí cụ thể, cho phép kiểm soát tốt hơn đối với các kịch bản phức tạp.
+### 1. Tăng tính linh hoạt
+Một số lệnh di động được nâng cao để cung cấp thêm các tùy chọn và tham số không có sẵn trong các API Appium mặc định. Ví dụ, WebdriverIO bổ sung logic thử lại, thời gian chờ (timeout) và khả năng lọc webview theo các tiêu chí cụ thể, cho phép kiểm soát tốt hơn các tình huống phức tạp.
 
 ```ts
-// Ví dụ: Tùy chỉnh khoảng thời gian thử lại và thời gian chờ cho việc phát hiện webview
+// Example: Customizing retry intervals and timeouts for webview detection
 await driver.getContexts({
   returnDetailedContexts: true,
-  androidWebviewConnectionRetryTime: 1000, // Thử lại mỗi 1 giây
-  androidWebviewConnectTimeout: 10000,    // Hết thời gian sau 10 giây
+  androidWebviewConnectionRetryTime: 1000, // Retry every 1 second
+  androidWebviewConnectTimeout: 10000,    // Timeout after 10 seconds
 });
 ```
 
-Các tùy chọn này giúp điều chỉnh script tự động hóa với hành vi ứng dụng động mà không cần mã soạn sẵn bổ sung.
+Các tùy chọn này giúp kịch bản tự động hóa thích ứng với hành vi động của ứng dụng mà không cần thêm mã lặp lại.
 
-### 2. Cải thiện Khả năng Sử dụng
-Các lệnh nâng cao trừu tượng hóa các phức tạp và mẫu lặp lại được tìm thấy trong API gốc. Chúng cho phép bạn thực hiện nhiều hành động với ít dòng mã hơn, giảm đường cong học tập cho người dùng mới và làm cho script dễ đọc và bảo trì hơn.
+### 2. Cải thiện tính dễ sử dụng
+Các lệnh nâng cao trừu tượng hóa những phức tạp và các mẫu lặp lại trong API gốc. Chúng cho phép bạn thực hiện nhiều thao tác hơn với ít dòng mã hơn, giảm thời gian học cho người dùng mới và giúp kịch bản dễ đọc, dễ bảo trì hơn.
 
 ```ts
-// Ví dụ: Lệnh nâng cao để chuyển đổi ngữ cảnh theo tiêu đề
+// Example: Enhanced command for switching context by title
 await driver.switchContext({
   title: 'My Webview Title',
 });
 ```
 
-So với các phương thức Appium mặc định, các lệnh nâng cao loại bỏ nhu cầu thực hiện các bước bổ sung như lấy các ngữ cảnh có sẵn theo cách thủ công và lọc qua chúng.
+So với các phương thức Appium mặc định, các lệnh nâng cao loại bỏ nhu cầu thực hiện các bước bổ sung như truy xuất thủ công các context có sẵn và lọc qua chúng.
 
-### 3. Chuẩn hóa Hành vi
-WebdriverIO đảm bảo rằng các lệnh nâng cao hoạt động nhất quán trên các nền tảng như Android và iOS. Sự trừu tượng hóa đa nền tảng này giảm thiểu nhu cầu về logic rẽ nhánh có điều kiện dựa trên hệ điều hành, dẫn đến các script kiểm thử dễ bảo trì hơn.
+### 3. Chuẩn hóa hành vi
+WebdriverIO đảm bảo rằng các lệnh nâng cao hoạt động nhất quán trên các nền tảng như Android và iOS. Sự trừu tượng hóa đa nền tảng này giảm thiểu nhu cầu phân nhánh logic theo điều kiện dựa trên hệ điều hành, giúp kịch bản kiểm thử dễ bảo trì hơn.
 
 ```ts
-// Ví dụ: Lệnh cuộn thống nhất cho cả hai nền tảng
+// Example: Unified scroll command for both platforms
 await $('~element').scrollIntoView();
 ```
 
-Sự chuẩn hóa này đơn giản hóa mã nguồn, đặc biệt là cho các nhóm tự động hóa kiểm thử trên nhiều nền tảng.
+Việc chuẩn hóa này giúp đơn giản hóa mã nguồn, đặc biệt đối với các nhóm tự động hóa kiểm thử trên nhiều nền tảng.
 
-### 4. Tăng Độ tin cậy
-Bằng cách kết hợp cơ chế thử lại, các giá trị mặc định thông minh và thông báo lỗi chi tiết, các lệnh nâng cao giảm khả năng xảy ra các bài kiểm tra không ổn định. Những cải tiến này đảm bảo các bài kiểm tra của bạn có khả năng phục hồi đối với các vấn đề như độ trễ trong khởi tạo webview hoặc trạng thái ứng dụng tạm thời.
+### 4. Tăng độ tin cậy
+Bằng cách tích hợp cơ chế thử lại, các giá trị mặc định thông minh và thông báo lỗi chi tiết, các lệnh nâng cao giảm khả năng xảy ra các bài kiểm thử không ổn định (flaky). Những cải tiến này đảm bảo các bài kiểm thử của bạn có khả năng chống chịu trước các vấn đề như độ trễ khi khởi tạo webview hoặc các trạng thái tạm thời của ứng dụng.
 
 ```ts
-// Ví dụ: Chuyển đổi webview nâng cao với logic khớp mạnh mẽ
+// Example: Enhanced webview switching with robust matching logic
 await driver.switchContext({
   url: /.*my-app\/dashboard/,
   androidWebviewConnectionRetryTime: 500,
@@ -104,13 +105,13 @@ await driver.switchContext({
 });
 ```
 
-Điều này làm cho việc thực thi kiểm tra dễ dự đoán hơn và ít có khả năng thất bại do các yếu tố môi trường.
+Điều này giúp việc thực thi kiểm thử dễ dự đoán hơn và ít bị lỗi do các yếu tố môi trường.
 
-### 5. Nâng cao Khả năng Gỡ lỗi
-Các lệnh nâng cao thường trả về siêu dữ liệu phong phú hơn, cho phép gỡ lỗi dễ dàng hơn trong các tình huống phức tạp, đặc biệt là trong các ứng dụng lai. Ví dụ, các lệnh như getContext và getContexts có thể trả về thông tin chi tiết về webview, bao gồm tiêu đề, url và trạng thái hiển thị.
+### 5. Nâng cao khả năng gỡ lỗi
+Các lệnh nâng cao thường trả về siêu dữ liệu phong phú hơn, giúp gỡ lỗi các tình huống phức tạp dễ dàng hơn, đặc biệt là trong ứng dụng lai. Ví dụ, các lệnh như getContext và getContexts có thể trả về thông tin chi tiết về webview, bao gồm tiêu đề, url và trạng thái hiển thị.
 
 ```ts
-// Ví dụ: Truy xuất siêu dữ liệu chi tiết để gỡ lỗi
+// Example: Retrieving detailed metadata for debugging
 const contexts = await driver.getContexts({ returnDetailedContexts: true });
 console.log(contexts);
 ```
@@ -118,55 +119,53 @@ console.log(contexts);
 Siêu dữ liệu này giúp xác định và giải quyết vấn đề nhanh hơn, cải thiện trải nghiệm gỡ lỗi tổng thể.
 
 
-Bằng cách nâng cao các lệnh di động, WebdriverIO không chỉ làm cho việc tự động hóa dễ dàng hơn mà còn phù hợp với sứ mệnh cung cấp cho các nhà phát triển những công cụ mạnh mẽ, đáng tin cậy và trực quan để sử dụng.
+Bằng cách nâng cao các lệnh di động, WebdriverIO không chỉ giúp tự động hóa dễ dàng hơn mà còn phù hợp với sứ mệnh cung cấp cho nhà phát triển những công cụ mạnh mẽ, đáng tin cậy và trực quan.
 
----
+## Ứng dụng lai (Hybrid Apps)
 
-## Ứng dụng Lai
+Ứng dụng lai kết hợp nội dung web với chức năng gốc và đòi hỏi cách xử lý chuyên biệt trong quá trình tự động hóa. Các ứng dụng này sử dụng webview để hiển thị nội dung web bên trong một ứng dụng gốc. WebdriverIO cung cấp các phương thức nâng cao để làm việc hiệu quả với ứng dụng lai.
 
-Ứng dụng lai kết hợp nội dung web với chức năng gốc và yêu cầu xử lý chuyên biệt trong quá trình tự động hóa. Những ứng dụng này sử dụng webview để hiển thị nội dung web trong ứng dụng gốc. WebdriverIO cung cấp các phương thức nâng cao để làm việc hiệu quả với ứng dụng lai.
-
-### Hiểu về Webview
+### Tìm hiểu về Webview
 Webview là một thành phần giống trình duyệt được nhúng trong ứng dụng gốc:
 
-- **Android:** Webview dựa trên Chrome/System Webview và có thể chứa nhiều trang (tương tự như các tab trình duyệt). Những webview này yêu cầu ChromeDriver để tự động hóa tương tác. Appium có thể tự động xác định phiên bản ChromeDriver cần thiết dựa trên phiên bản của System WebView hoặc Chrome được cài đặt trên thiết bị và tải xuống tự động nếu chưa có sẵn. Cách tiếp cận này đảm bảo tính tương thích liền mạch và giảm thiểu thiết lập thủ công. Tham khảo [tài liệu Appium UIAutomator2](https://github.com/appium/appium-uiautomator2-driver?tab=readme-ov-file#automatic-discovery-of-compatible-chromedriver) để tìm hiểu cách Appium tự động tải xuống phiên bản ChromeDriver chính xác.
-- **iOS:** Webview được hỗ trợ bởi Safari (WebKit) và được nhận dạng bởi các ID chung như `WEBVIEW_{id}`.
+- **Android:** Webview dựa trên Chrome/System Webview và có thể chứa nhiều trang (tương tự như các tab trình duyệt). Các webview này cần ChromeDriver để tự động hóa tương tác. Appium có thể tự động xác định phiên bản ChromeDriver cần thiết dựa trên phiên bản System WebView hoặc Chrome được cài đặt trên thiết bị và tự động tải xuống nếu chưa có sẵn. Cách tiếp cận này đảm bảo khả năng tương thích liền mạch và giảm thiểu việc thiết lập thủ công. Tham khảo [tài liệu Appium UIAutomator2](https://appium.github.io/appium-uiautomator2-driver/latest/guides/hybrid/#automatic-discovery) để tìm hiểu cách Appium tự động tải xuống phiên bản ChromeDriver phù hợp.
+- **iOS:** Webview được vận hành bởi Safari (WebKit) và được xác định bằng các ID chung như `WEBVIEW_{id}`.
 
-### Thách thức với Ứng dụng Lai
-1. Xác định webview chính xác trong số nhiều lựa chọn.
-2. Truy xuất siêu dữ liệu bổ sung như tiêu đề, URL, hoặc tên gói để hiểu rõ hơn ngữ cảnh.
-3. Xử lý sự khác biệt cụ thể giữa Android và iOS.
-4. Chuyển đổi đến ngữ cảnh chính xác trong ứng dụng lai một cách đáng tin cậy.
+### Thách thức với ứng dụng lai
+1. Xác định đúng webview trong số nhiều lựa chọn.
+2. Truy xuất siêu dữ liệu bổ sung như tiêu đề, URL hoặc tên package để có ngữ cảnh tốt hơn.
+3. Xử lý sự khác biệt theo nền tảng giữa Android và iOS.
+4. Chuyển sang đúng context trong ứng dụng lai một cách đáng tin cậy.
 
-### Các Lệnh Chính cho Ứng dụng Lai
+### Các lệnh chính cho ứng dụng lai
 
 #### 1. `getContext`
-Truy xuất ngữ cảnh hiện tại của phiên. Mặc định, nó hoạt động giống như phương thức getContext của Appium nhưng có thể cung cấp thông tin ngữ cảnh chi tiết khi `returnDetailedContext` được bật. Để biết thêm thông tin xem [`getContext`](/docs/api/mobile/getContext)
+Truy xuất context hiện tại của phiên. Theo mặc định, lệnh này hoạt động giống như phương thức getContext của Appium nhưng có thể cung cấp thông tin context chi tiết khi bật `returnDetailedContext`. Để biết thêm thông tin, xem [`getContext`](/docs/api/mobile/getContext)
 
 #### 2. `getContexts`
-Trả về danh sách chi tiết các ngữ cảnh có sẵn, cải thiện phương thức contexts của Appium. Điều này giúp dễ dàng xác định webview chính xác để tương tác mà không cần gọi các lệnh bổ sung để xác định tiêu đề, url hoặc `bundleId|packageName` hoạt động. Để biết thêm thông tin xem [`getContexts`](/docs/api/mobile/getContexts)
+Trả về danh sách chi tiết các context có sẵn, cải tiến so với phương thức contexts của Appium. Điều này giúp dễ dàng xác định đúng webview để tương tác mà không cần gọi thêm các lệnh để xác định tiêu đề, url hoặc `bundleId|packageName` đang hoạt động. Để biết thêm thông tin, xem [`getContexts`](/docs/api/mobile/getContexts)
 
 #### 3. `switchContext`
-Chuyển đến một webview cụ thể dựa trên tên, tiêu đề hoặc url. Cung cấp sự linh hoạt bổ sung, chẳng hạn như sử dụng biểu thức chính quy để khớp. Để biết thêm thông tin xem [`switchContext`](/docs/api/mobile/switchContext)
+Chuyển sang một webview cụ thể dựa trên tên, tiêu đề hoặc url. Cung cấp thêm tính linh hoạt, chẳng hạn như sử dụng biểu thức chính quy để so khớp. Để biết thêm thông tin, xem [`switchContext`](/docs/api/mobile/switchContext)
 
-### Tính năng Chính cho Ứng dụng Lai
-1. Siêu dữ liệu Chi tiết: Truy xuất thông tin toàn diện để gỡ lỗi và chuyển đổi ngữ cảnh đáng tin cậy.
-2. Tính nhất quán Đa nền tảng: Hành vi thống nhất cho Android và iOS, xử lý những điểm khác biệt cụ thể của nền tảng một cách liền mạch.
-3. Logic Thử lại Tùy chỉnh (Android): Điều chỉnh khoảng thời gian thử lại và thời gian chờ cho việc phát hiện webview.
+### Các tính năng chính cho ứng dụng lai
+1. Siêu dữ liệu chi tiết: Truy xuất thông tin toàn diện để gỡ lỗi và chuyển đổi context một cách đáng tin cậy.
+2. Tính nhất quán đa nền tảng: Hành vi thống nhất cho Android và iOS, xử lý liền mạch các đặc thù riêng của từng nền tảng.
+3. Logic thử lại tùy chỉnh (Android): Điều chỉnh khoảng thời gian thử lại và thời gian chờ để phát hiện webview.
 
 
-:::info Ghi chú và Giới hạn
-- Android cung cấp siêu dữ liệu bổ sung, chẳng hạn như `packageName` và `webviewPageId`, trong khi iOS tập trung vào `bundleId`.
-- Logic thử lại có thể tùy chỉnh cho Android nhưng không áp dụng cho iOS.
-- Có một số trường hợp iOS không thể tìm thấy Webview. Appium cung cấp các khả năng bổ sung khác nhau cho `appium-xcuitest-driver` để tìm Webview. Nếu bạn tin rằng Webview không được tìm thấy, bạn có thể thử thiết lập một trong các khả năng sau:
-    - `appium:includeSafariInWebviews`: Thêm ngữ cảnh web Safari vào danh sách các ngữ cảnh có sẵn trong quá trình kiểm tra ứng dụng gốc/webview. Điều này hữu ích nếu bài kiểm tra mở Safari và cần có khả năng tương tác với nó. Mặc định là `false`.
-    - `appium:webviewConnectRetries`: Số lần thử lại tối đa trước khi từ bỏ việc phát hiện trang webview. Độ trễ giữa mỗi lần thử lại là 500ms, mặc định là `10` lần thử lại.
-    - `appium:webviewConnectTimeout`: Thời gian tối đa tính bằng mili giây để đợi phát hiện trang web. Mặc định là `5000` ms.
+:::info Ghi chú và hạn chế
+- Android cung cấp thêm siêu dữ liệu, chẳng hạn như `packageName` và `webviewPageId`, trong khi iOS tập trung vào `bundleId`.
+- Logic thử lại có thể tùy chỉnh trên Android nhưng không áp dụng cho iOS.
+- Có một số trường hợp iOS không thể tìm thấy Webview. Appium cung cấp các capability bổ sung khác nhau cho `appium-xcuitest-driver` để tìm Webview. Nếu bạn cho rằng Webview không được tìm thấy, bạn có thể thử thiết lập một trong các capability sau:
+    - `appium:includeSafariInWebviews`: Thêm các context web của Safari vào danh sách các context có sẵn trong quá trình kiểm thử ứng dụng native/webview. Điều này hữu ích nếu bài kiểm thử mở Safari và cần tương tác với nó. Mặc định là `false`.
+    - `appium:webviewConnectRetries`: Số lần thử lại tối đa trước khi từ bỏ việc phát hiện các trang web view. Độ trễ giữa mỗi lần thử lại là 500ms, mặc định là `10` lần thử lại.
+    - `appium:webviewConnectTimeout`: Khoảng thời gian tối đa tính bằng mili giây để chờ phát hiện một trang web view. Mặc định là `5000` ms.
 
-Để xem ví dụ nâng cao và chi tiết, hãy xem tài liệu API Di động WebdriverIO.
+Để xem các ví dụ nâng cao và chi tiết, hãy xem tài liệu WebdriverIO Mobile API.
 :::
 
 
 ---
 
-Bộ lệnh ngày càng mở rộng của chúng tôi phản ánh cam kết làm cho việc tự động hóa di động trở nên dễ tiếp cận và tao nhã. Cho dù bạn đang thực hiện các cử chỉ phức tạp hay làm việc với các phần tử ứng dụng gốc, các lệnh này phù hợp với triết lý của WebdriverIO về việc tạo ra trải nghiệm tự động hóa liền mạch. Và chúng tôi không dừng lại ở đây—nếu có tính năng bạn muốn thấy, chúng tôi hoan nghênh phản hồi của bạn. Hãy thoải mái gửi yêu cầu của bạn qua [liên kết này](https://github.com/webdriverio/webdriverio/issues/new/choose).
+Bộ lệnh ngày càng phát triển của chúng tôi thể hiện cam kết giúp việc tự động hóa di động trở nên dễ tiếp cận và tinh gọn. Cho dù bạn đang thực hiện các cử chỉ phức tạp hay làm việc với các phần tử của ứng dụng gốc, các lệnh này đều phù hợp với triết lý của WebdriverIO về việc tạo ra trải nghiệm tự động hóa liền mạch. Và chúng tôi sẽ không dừng lại ở đây—nếu có tính năng nào bạn muốn thấy, chúng tôi luôn hoan nghênh phản hồi của bạn. Hãy thoải mái gửi yêu cầu của bạn qua [liên kết này](https://github.com/webdriverio/webdriverio/issues/new/choose).

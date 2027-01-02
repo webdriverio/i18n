@@ -1,78 +1,39 @@
 ---
 id: devtools
-title: 개발자 도구
+title: DevTools
+description: "WebdriverIO, Nightwatch.js, Selenium WebDriver와 함께 작동하는 브라우저 기반 디버깅 UI에서 테스트 실행을 시각화하고, 제어하고, 검사하세요."
 ---
 
-DevTools 서비스는 WebdriverIO 테스트 실행을 위한 강력한 브라우저 기반 디버깅 인터페이스를 제공합니다. 이를 통해 인터랙티브한 웹 애플리케이션을 통해 실시간으로 테스트를 시각화하고, 디버깅하고, 제어할 수 있습니다.
+DevTools는 엔드투엔드 테스트가 실패하는 이유를 찾는 데 도움을 줍니다. 테스트가 실행되는 동안 각 단계의 스크린샷, 페이지, 네트워크 요청 및 콘솔 출력을 실시간 대시보드에 보여주며, CI에서 발생한 실패를 위해 동일한 내용을 재생 가능한 트레이스 파일로 보관합니다. **WebdriverIO**, **Nightwatch.js**, **Selenium WebDriver**(모든 러너) 및 **Python Selenium**과 함께 브라우저와 Appium 앱에서 작동합니다.
 
-## 개요
+## 제공 기능
 
-이 서비스를 통해 다음과 같은 작업을 수행할 수 있습니다:
-
-- **선택적 테스트 재실행** - 모든 테스트 케이스나 스위트를 클릭하여 즉시 재실행
-- **시각적 디버깅** - 자동 스크린샷이 포함된 실시간 브라우저 미리보기
-- **실행 추적** - 타임스탬프와 결과가 포함된 상세한 명령 로그 보기
-- **네트워크 및 콘솔 모니터링** - API 호출 및 JavaScript 로그 검사
-- **코드 탐색** - 테스트 소스 파일로 직접 이동
-
-## 설치
-
-서비스를 개발 의존성으로 설치하세요:
-
-```sh
-npm install --save-dev @wdio/devtools-service
-```
-
-## 구성
-
-WebDriverIO 구성에 서비스를 추가하세요:
-
-```js
-// wdio.conf.js
-export const config = {
-    // ...
-    services: ['devtools'],
-    // ...
-};
-```
-
-### 서비스 옵션
-
-다음 옵션으로 DevTools 서비스를 구성하세요:
-
-```js
-// wdio.conf.js
-export const config = {
-    // ...
-    services: [
-        ['devtools', {
-            port: 3000,      // 개발자 도구 UI를 위한 포트 (기본값: 3000)
-        }]
-    ],
-    // ...
-};
-```
-
-#### 옵션
-
-- **port** (숫자, 기본값: `3000`) - 개발자 도구 UI 서버의 포트 번호
+- **테스트 선택적 재실행** - 테스트 케이스나 스위트를 클릭하여 즉시 다시 실행할 수 있습니다 ([자세히](/docs/devtools/wdio/interactive-test-rerunning))
+- **보존 및 재실행(비교)** - 실패한 테스트의 스냅샷을 저장하고 다시 실행한 후, 두 실행 결과를 명령 단위로 정렬하여 나란히 비교할 수 있습니다 ([자세히](/docs/devtools/wdio/preserve-and-rerun))
+- **시각적 디버깅** - 각 명령 실행 후 자동으로 촬영되는 스크린샷과 함께 실시간 브라우저 미리보기를 확인할 수 있습니다
+- **실행 추적** - 타임스탬프와 결과가 포함된 상세한 명령 로그를 볼 수 있습니다
+- **네트워크 및 콘솔 모니터링** - API 호출과 JavaScript 로그를 검사할 수 있습니다 ([네트워크](/docs/devtools/wdio/network-logs) · [콘솔](/docs/devtools/wdio/console-logs))
+- **코드로 이동** - TestLens를 사용하여 테스트 소스 파일로 바로 이동할 수 있습니다 ([자세히](/docs/devtools/wdio/testlens))
+- **세션 녹화** - 세션별로 브라우저를 연속적인 `.webm` 비디오로 녹화합니다 ([자세히](/docs/devtools/wdio/screencast))
+- **모바일** - 라이브 모드와 트레이스 모드에서 Appium 세션(모바일 브라우저, 네이티브 및 하이브리드 앱)을 지원합니다 ([자세히](/docs/devtools/mobile))
+- **트레이스 모드** - 오프라인 재생이나 에이전트 기반 활용을 위한 이식 가능한 `trace.zip` 아티팩트를 생성하는 헤드리스 캡처 방식입니다 ([자세히](/docs/devtools/wdio/trace-mode))
 
 ## 작동 방식
 
-DevTools 서비스가 활성화된 상태에서 WebdriverIO 테스트를 실행하면:
+1. 평소처럼 테스트를 시작합니다
+2. DevTools가 자동으로 `http://localhost:3000`에서 브라우저 창을 엽니다
+3. UI에 테스트 계층 구조, 브라우저 미리보기, 명령 타임라인 및 로그가 실시간으로 표시됩니다
+4. 테스트가 완료된 후 아무 테스트나 클릭하여 다시 실행할 수 있습니다. 재실행은 새로운 테스트 프로세스에서 실행되며 같은 대시보드 창으로 스트리밍됩니다
 
-1. 서비스는 `http://localhost:3000`(구성 가능)에서 브라우저 창을 엽니다
-2. DevTools UI가 실시간 업데이트를 표시하는 동안 테스트가 정상적으로 실행됩니다
-3. UI는 테스트 계층, 브라우저 미리보기, 명령 타임라인 및 로그를 표시합니다
-4. 테스트가 완료되면 테스트를 클릭하여 개별적으로 재실행할 수 있습니다
-5. 테스트는 더 빠른 디버깅을 위해 동일한 브라우저 세션에서 재실행됩니다
+## 프레임워크 선택
 
-## 기능
+- **[WebdriverIO](/docs/devtools/wdio)**: `@wdio/devtools-service`는 Mocha, Jasmine 또는 Cucumber로 실행되는 WebdriverIO 테스트를 브라우저와 Appium 앱에서 디버깅합니다.
+- **[Nightwatch](/docs/devtools/nightwatch)**: `@wdio/nightwatch-devtools`는 테스트를 변경하지 않고도 Nightwatch.js 테스트를 브라우저와 Appium 앱에서 디버깅합니다.
+- **[Selenium](/docs/devtools/selenium)**: `@wdio/selenium-devtools`는 Mocha, Jest, Cucumber 또는 일반 스크립트로 실행되는 JavaScript Selenium WebDriver 테스트를 디버깅합니다.
+- **[Python Selenium](/docs/devtools/selenium)**: `selenium-devtools-py`는 pytest 또는 일반 스크립트로 실행되는 Python Selenium 테스트를 디버깅합니다 (Python 탭 참조).
 
-DevTools 기능을 자세히 살펴보세요:
+트레이스 파일을 열려면 `show-trace`를 실행하세요. 이 명령은 각 어댑터와 대시보드의 서버인 `@wdio/devtools-backend`에 함께 포함되어 있습니다 ([Trace Player](/docs/devtools/trace-player)).
 
-- **[인터랙티브 테스트 재실행 및 시각화](devtools/interactive-test-rerunning)** - 테스트 재실행을 통한 실시간 브라우저 미리보기
-- **[다중 프레임워크 지원](devtools/multi-framework-support)** - Mocha, Jasmine 및 Cucumber와 함께 작동
-- **[콘솔 로그](devtools/console-logs)** - 브라우저 콘솔 출력 캡처 및 검사
-- **[네트워크 로그](devtools/network-logs)** - API 호출 및 네트워크 활동 모니터링
-- **[TestLens](devtools/testlens)** - 인텔리전트 코드 탐색으로 소스 코드로 이동
+## 실패한 테스트 디버깅
+
+로컬 머신에서, 불안정한(flaky) 테스트로, 또는 CI에서만 테스트가 실패하는 이유를 찾기 위한 단계별 가이드: [WebdriverIO](/docs/devtools/debug-webdriverio-tests), [Selenium](/docs/devtools/debug-selenium-tests) (JavaScript 및 Python), [Nightwatch](/docs/devtools/debug-nightwatch-tests).

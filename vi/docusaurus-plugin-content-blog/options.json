@@ -4,7 +4,7 @@
     "description": "The title for the blog used in SEO"
   },
   "description": {
-    "message": "Blog",
+    "message": "Ghi chú phát hành, hướng dẫn và tin tức dự án từ đội ngũ WebdriverIO",
     "description": "The description for the blog used in SEO"
   },
   "sidebar.title": {

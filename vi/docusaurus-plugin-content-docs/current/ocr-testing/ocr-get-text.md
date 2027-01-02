@@ -1,11 +1,12 @@
 ---
 id: ocr-get-text
 title: ocrGetText
+description: "Đọc văn bản hiển thị trên màn hình hoặc trong một vùng cụ thể bằng ocrGetText từ dịch vụ OCR."
 ---
 
-Lấy văn bản từ hình ảnh.
+Lấy văn bản trên một hình ảnh.
 
-### Usage
+### Cách sử dụng
 
 ```js
 const result = await browser.ocrGetText();
@@ -13,15 +14,15 @@ const result = await browser.ocrGetText();
 console.log("result = ", JSON.stringify(result, null, 2));
 ```
 
-## Output
+## Đầu ra
 
-### Result
+### Kết quả
 
 ```logs
 result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube"
 ```
 
-### Logs
+### Nhật ký
 
 ```log
 [0-0] 2024-05-25T17:38:25.970Z INFO webdriver: COMMAND ocrGetText()
@@ -29,17 +30,16 @@ result = "VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G a
 [0-0] 2024-05-25T17:38:26.738Z INFO webdriver: RESULT VS docs API Blog Contribute Community Sponsor v8 *Engishy CV} Q OQ G asearch Next-gen browser and mobile automation Welcome! How can | help? i test framework for Node.js Get Started Why WebdriverI0? View on GitHub Watch on YouTube
 ```
 
-## Options
+## Tùy chọn
 
 ### `contrast`
 
--   **Type:** `number`
--   **Mandatory:** no
--   **Default:** `0.25`
+<Option type="number" default="0.25" required="no">
 
-Độ tương phản càng cao, hình ảnh càng tối và ngược lại. Điều này có thể giúp tìm văn bản trong hình ảnh. Nó chấp nhận các giá trị từ `-1` đến `1`.
+Độ tương phản càng cao thì hình ảnh càng tối và ngược lại. Điều này có thể giúp tìm văn bản trong hình ảnh. Tùy chọn này chấp nhận các giá trị từ `-1` đến `1`.
 
-#### Example
+</Option>
+#### Ví dụ
 
 ```js
 await browser.ocrGetText({ contrast: 0.5 });
@@ -47,20 +47,20 @@ await browser.ocrGetText({ contrast: 0.5 });
 
 ### `haystack`
 
--   **Type:** `number`
--   **Mandatory:** `WebdriverIO.Element | ChainablePromiseElement | Rectangle`
+<Option type="number" required="WebdriverIO.Element | ChainablePromiseElement | Rectangle">
 
-Đây là vùng tìm kiếm trên màn hình nơi OCR cần tìm văn bản. Đây có thể là một phần tử hoặc một hình chữ nhật chứa `x`, `y`, `width` và `height`
+Đây là vùng tìm kiếm trên màn hình mà OCR cần tìm văn bản. Đây có thể là một phần tử hoặc một hình chữ nhật chứa `x`, `y`, `width` và `height`
 
-#### Example
+</Option>
+#### Ví dụ
 
 ```js
 await browser.ocrGetText({ haystack: $("elementSelector") });
 
-// OR
+// HOẶC
 await browser.ocrGetText({ haystack: await $("elementSelector") });
 
-// OR
+// HOẶC
 await browser.ocrGetText({
     haystack: {
         x: 10,
@@ -73,18 +73,17 @@ await browser.ocrGetText({
 
 ### `language`
 
--   **Type:** `string`
--   **Mandatory:** No
--   **Default:** `eng`
+<Option type="string" default="eng" required="No">
 
-Ngôn ngữ mà Tesseract sẽ nhận dạng. Thông tin chi tiết hơn có thể được tìm thấy [tại đây](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) và các ngôn ngữ được hỗ trợ có thể được tìm thấy [tại đây](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
+Ngôn ngữ mà Tesseract sẽ nhận dạng. Bạn có thể tìm thêm thông tin [tại đây](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions) và danh sách các ngôn ngữ được hỗ trợ [tại đây](https://github.com/webdriverio/visual-testing/blob/main/packages/ocr-service/src/utils/constants.ts).
 
-#### Example
+</Option>
+#### Ví dụ
 
 ```js
 import { SUPPORTED_OCR_LANGUAGES } from "@wdio/ocr-service";
 await browser.ocrGetText({
-    // Use Dutch as a language
+    // Sử dụng tiếng Hà Lan làm ngôn ngữ
     language: SUPPORTED_OCR_LANGUAGES.DUTCH,
 });
 ```

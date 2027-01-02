@@ -1,48 +1,49 @@
 ---
 id: timeouts
 title: Thời gian chờ
+description: "Cấu hình thời gian chờ của phiên WebDriver, thời gian chờ waitfor của WebdriverIO và thời gian chờ của framework kiểm thử để giữ cho các bài kiểm thử ổn định."
 ---
 
-Each command in WebdriverIO is an asynchronous operation. A request is fired to the Selenium server (or a cloud service like [Sauce Labs](https://saucelabs.com)), and its response contains the result once the action has completed or failed.
+Mỗi lệnh trong WebdriverIO là một thao tác bất đồng bộ. Một yêu cầu được gửi đến máy chủ Selenium (hoặc một dịch vụ đám mây như [Sauce Labs](https://saucelabs.com)), và phản hồi của nó chứa kết quả khi hành động đã hoàn tất hoặc thất bại.
 
-Therefore, time is a crucial component in the whole testing process. When a certain action depends on the state of a different action, you need to make sure that they get executed in the right order. Timeouts play an important role when dealing with these issues.
+Do đó, thời gian là một thành phần quan trọng trong toàn bộ quá trình kiểm thử. Khi một hành động nhất định phụ thuộc vào trạng thái của một hành động khác, bạn cần đảm bảo rằng chúng được thực thi theo đúng thứ tự. Thời gian chờ (timeout) đóng vai trò quan trọng khi xử lý những vấn đề này.
 
 <LiteYouTubeEmbed
     id="5oI37h4qxEw"
     title="Timeouts"
 />
 
-## WebDriver Timeouts
+## Thời gian chờ của WebDriver
 
-### Session Script Timeout
+### Thời gian chờ script của phiên
 
-Một phiên làm việc có thời gian chờ kịch bản phiên liên quan, chỉ định thời gian chờ cho các tập lệnh bất đồng bộ chạy. Trừ khi có quy định khác, nó là 30 giây. Bạn có thể thiết lập thời gian chờ này như sau:
+Một phiên có một thời gian chờ script của phiên (session script timeout) đi kèm, chỉ định thời gian chờ để các script bất đồng bộ chạy. Trừ khi có quy định khác, giá trị này là 30 giây. Bạn có thể đặt thời gian chờ này như sau:
 
 ```js
 await browser.setTimeout({ 'script': 60000 })
-await browser.executeAsync((done) => {
+await browser.execute(async () => {
     console.log('this should not fail')
-    setTimeout(done, 59000)
+    await new Promise((resolve) => setTimeout(resolve, 59000))
 })
 ```
 
-### Session Page Load Timeout
+### Thời gian chờ tải trang của phiên
 
-Một phiên làm việc có thời gian chờ tải trang phiên liên quan, chỉ định thời gian chờ để hoàn thành việc tải trang. Trừ khi có quy định khác, nó là 300.000 mili giây.
+Một phiên có một thời gian chờ tải trang của phiên (session page load timeout) đi kèm, chỉ định thời gian chờ để việc tải trang hoàn tất. Trừ khi có quy định khác, giá trị này là 300.000 mili giây.
 
-Bạn có thể thiết lập thời gian chờ này như sau:
+Bạn có thể đặt thời gian chờ này như sau:
 
 ```js
 await browser.setTimeout({ 'pageLoad': 10000 })
 ```
 
-> Từ khóa `pageLoad` là một phần của [thông số kỹ thuật](https://www.w3.org/TR/webdriver/#set-timeouts) WebDriver chính thức, nhưng có thể không được [hỗ trợ](https://github.com/seleniumhq/selenium-google-code-issue-archive/issues/687) cho trình duyệt của bạn (tên trước đây là `page load`).
+> `pageLoad` là tên trong [timeouts](https://www.w3.org/TR/webdriver/#set-timeouts) của WebDriver. WebdriverIO v10 chỉ chấp nhận khóa đó.
 
-### Session Implicit Wait Timeout
+### Thời gian chờ ngầm định của phiên
 
-Một phiên làm việc có thời gian chờ ngầm định liên quan. Điều này chỉ định thời gian chờ cho chiến lược định vị phần tử ngầm định khi định vị các phần tử bằng cách sử dụng các lệnh [`findElement`](/docs/api/webdriver#findelement) hoặc [`findElements`](/docs/api/webdriver#findelements) (tương ứng là [`$`](/docs/api/browser/$) hoặc [`$$`](/docs/api/browser/$$) khi chạy WebdriverIO với hoặc không có WDIO testrunner). Trừ khi có quy định khác, nó là 0 mili giây.
+Một phiên có một thời gian chờ ngầm định của phiên (session implicit wait timeout) đi kèm. Giá trị này chỉ định thời gian chờ cho chiến lược định vị phần tử ngầm định khi định vị phần tử bằng các lệnh [`findElement`](/docs/api/webdriver#findelement) hoặc [`findElements`](/docs/api/webdriver#findelements) (lần lượt là [`$`](/docs/api/browser/$) hoặc [`$$`](/docs/api/browser/$$), khi chạy WebdriverIO có hoặc không có WDIO testrunner). Trừ khi có quy định khác, giá trị này là 0 mili giây.
 
-Bạn có thể thiết lập thời gian chờ này bằng cách:
+Bạn có thể đặt thời gian chờ này bằng cách:
 
 ```js
 await browser.setTimeout({ 'implicit': 5000 })
@@ -52,7 +53,7 @@ await browser.setTimeout({ 'implicit': 5000 })
 
 ### Thời gian chờ `WaitFor*`
 
-WebdriverIO cung cấp nhiều lệnh để chờ các phần tử đạt trạng thái nhất định (ví dụ: được kích hoạt, hiển thị, tồn tại). Các lệnh này nhận một tham số bộ chọn và một số thời gian chờ, xác định thời gian instance nên chờ phần tử đó đạt đến trạng thái. Tùy chọn `waitforTimeout` cho phép bạn thiết lập thời gian chờ toàn cục cho tất cả các lệnh `waitFor*`, vì vậy bạn không cần phải thiết lập cùng một thời gian chờ nhiều lần. _(Lưu ý chữ `f` viết thường!)_
+WebdriverIO cung cấp nhiều lệnh để chờ các phần tử đạt đến một trạng thái nhất định (ví dụ: được bật, hiển thị, tồn tại). Các lệnh này nhận một đối số selector và một số thời gian chờ, xác định thời gian mà phiên bản cần chờ để phần tử đó đạt đến trạng thái. Tùy chọn `waitforTimeout` cho phép bạn đặt thời gian chờ chung cho tất cả các lệnh `waitFor*`, nhờ đó bạn không cần phải đặt cùng một thời gian chờ lặp đi lặp lại. _(Lưu ý chữ `f` viết thường!)_
 
 ```js
 // wdio.conf.js
@@ -63,7 +64,7 @@ export const config = {
 }
 ```
 
-Trong các bài kiểm tra của bạn, bây giờ bạn có thể làm điều này:
+Trong các bài kiểm thử của bạn, giờ đây bạn có thể làm như sau:
 
 ```js
 const myElem = await $('#myElem')
@@ -73,13 +74,37 @@ await myElem.waitForDisplayed()
 await myElem.waitForDisplayed({ timeout: 10000 })
 ```
 
-## Thời gian chờ liên quan đến Framework
+### Một phần tử đã bị trang xóa
 
-Framework kiểm thử mà bạn đang sử dụng với WebdriverIO phải xử lý thời gian chờ, đặc biệt là vì mọi thứ đều bất đồng bộ. Nó đảm bảo rằng quá trình kiểm tra không bị kẹt nếu có sự cố xảy ra.
+Khi trang xóa hoặc hiển thị lại một phần tử, WebdriverIO tìm lại phần tử đó bằng selector của nó và chờ tối đa `waitforTimeout`. Nếu phần tử có ở đó, lệnh sẽ chạy trên phần tử đó. Nếu không, lệnh sẽ thất bại với:
 
-Theo mặc định, thời gian chờ là 10 giây, có nghĩa là một bài kiểm tra đơn lẻ không nên kéo dài hơn thời gian đó.
+- `message`: `Can't call <command> on element with selector "<selector>" because element wasn't found` (một mục của `$$()`: `… "<selector>" at index <n> …`; một phần tử cha đã bị xóa: thông báo sẽ nói về phần tử cha)
+- `cause`: lỗi stale element reference của driver
 
-Một bài kiểm tra đơn lẻ trong Mocha trông như sau:
+`waitUntil` và `waitForEnabled` thất bại với lỗi riêng của chúng, có lỗi này làm `cause`. `isDisplayed` và `isExisting` của phần tử đã bị xóa không chờ: chúng trả về `false`. Đối với phần tử con của một phần tử cha đã bị xóa, chúng sẽ chờ và thất bại với lỗi này.
+
+```ts title="test/specs/removed.e2e.ts"
+import { $, browser, expect } from '@wdio/globals'
+
+describe('a removed element', () => {
+    it('gives the error of an element that was not found again', async () => {
+        await browser.url('https://webdriver.io')
+        const title = await $('h1')
+        await browser.execute(() => document.querySelectorAll('h1').forEach((h1) => h1.remove()))
+
+        const error = await title.getText().then(() => null, (err: Error) => err)
+        expect(error?.message).toContain('because element wasn\'t found')
+    })
+})
+```
+
+## Thời gian chờ liên quan đến framework
+
+Framework kiểm thử mà bạn đang sử dụng cùng WebdriverIO phải xử lý thời gian chờ, đặc biệt là vì mọi thứ đều bất đồng bộ. Nó đảm bảo rằng quá trình kiểm thử không bị treo nếu có sự cố xảy ra.
+
+Theo mặc định, thời gian chờ là 10 giây, nghĩa là một bài kiểm thử đơn lẻ không được kéo dài hơn khoảng thời gian đó.
+
+Một bài kiểm thử đơn lẻ trong Mocha trông như sau:
 
 ```js
 it('should login into the application', async () => {
@@ -97,7 +122,7 @@ it('should login into the application', async () => {
 })
 ```
 
-Trong Cucumber, thời gian chờ áp dụng cho một định nghĩa bước đơn lẻ. Tuy nhiên, nếu bạn muốn tăng thời gian chờ vì bài kiểm tra của bạn mất nhiều thời gian hơn giá trị mặc định, bạn cần thiết lập nó trong tùy chọn framework.
+Trong Cucumber, thời gian chờ áp dụng cho một step definition đơn lẻ. Tuy nhiên, nếu bạn muốn tăng thời gian chờ vì bài kiểm thử của bạn mất nhiều thời gian hơn giá trị mặc định, bạn cần đặt nó trong các tùy chọn của framework.
 
 <Tabs
   defaultValue="mocha"
@@ -153,3 +178,11 @@ export const config = {
 
 </TabItem>
 </Tabs>
+
+### Thời gian chờ của Mocha và các hook của WebdriverIO
+
+Một bài kiểm thử hoặc hook của Mocha có thể thay đổi thời gian chờ của chính nó bằng `this.timeout(ms)`. Hãy dùng `function`, không dùng arrow function, để có được `this`. WebdriverIO theo dõi thay đổi này, kể cả `this.timeout(0)`, lệnh này sẽ tắt thời gian chờ. Với `mochaOpts.parallelMode`, chỉ `mochaOpts.timeout` được áp dụng: `this.timeout()` trong một bài kiểm thử hoặc hook sẽ ném lỗi, và thời gian chờ của một suite hoặc của `it(...).timeout()` sẽ bị bỏ qua, kèm theo một cảnh báo. Xem [Kiểm thử song song trong một tệp Spec](./ParallelTests.md#hooks-and-timeouts).
+
+Thời gian chờ của một bài kiểm thử bao gồm thời gian của hook `beforeTest` của nó, vì Mocha bắt đầu bộ đếm thời gian trước hook. Với [tùy chọn retry](./Retry.md#rerun-single-tests-in-jasmine-or-mocha) của WebdriverIO, tất cả các lần thử của một bài kiểm thử dùng chung một thời gian chờ.
+
+Khi một bài kiểm thử hoặc hook hết thời gian chờ, WebdriverIO chạy `afterTest` (hoặc `afterHook`) trước khi Mocha bắt đầu bài kiểm thử tiếp theo, để hook đó không thể chạy cùng lúc với bài kiểm thử tiếp theo. Mocha chờ các hook này tối đa thêm một khoảng thời gian chờ nữa của bài kiểm thử.

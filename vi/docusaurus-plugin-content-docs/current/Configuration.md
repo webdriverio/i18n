@@ -1,9 +1,10 @@
 ---
 id: configuration
 title: Cấu hình
+description: "Tra cứu mọi tùy chọn cấu hình cho WebDriver, WebdriverIO độc lập và WDIO testrunner, bao gồm tất cả các hook của testrunner."
 ---
 
-Dựa trên [loại thiết lập](/docs/setuptypes) (ví dụ: sử dụng các liên kết giao thức thô, WebdriverIO như một gói độc lập hoặc bộ chạy kiểm thử WDIO), có một tập hợp các tùy chọn khác nhau để kiểm soát môi trường.
+Tùy vào [kiểu thiết lập](/docs/setuptypes) (ví dụ: sử dụng trực tiếp các protocol binding, WebdriverIO dưới dạng gói độc lập hoặc WDIO testrunner), sẽ có một bộ tùy chọn khác nhau để kiểm soát môi trường.
 
 ## Tùy chọn WebDriver
 
@@ -11,58 +12,67 @@ Các tùy chọn sau được định nghĩa khi sử dụng gói giao thức [`
 
 ### protocol
 
-Giao thức để sử dụng khi giao tiếp với máy chủ driver.
+<Option type="String" default="http">
 
-Loại: `String`<br />
-Mặc định: `http`
+Giao thức sử dụng khi giao tiếp với driver server.
+
+</Option>
 
 ### hostname
 
-Máy chủ của driver server của bạn.
+<Option type="String" default="0.0.0.0">
 
-Loại: `String`<br />
-Mặc định: `0.0.0.0`
+Host của driver server.
+
+</Option>
 
 ### port
 
-Cổng máy chủ driver của bạn.
+<Option type="Number" default="undefined">
 
-Loại: `Number`<br />
-Mặc định: `undefined`
+Cổng mà driver server đang chạy.
+
+</Option>
 
 ### path
 
-Đường dẫn đến điểm cuối của máy chủ driver.
+<Option type="String" default="/">
 
-Loại: `String`<br />
-Mặc định: `/`
+Đường dẫn đến endpoint của driver server.
+
+</Option>
 
 ### queryParams
 
-Tham số truy vấn được truyền đến máy chủ driver.
+<Option type="Object" default="undefined">
 
-Loại: `Object`<br />
-Mặc định: `undefined`
+Các tham số truy vấn được truyền đến driver server.
+
+</Option>
 
 ### user
 
-Tên người dùng dịch vụ đám mây của bạn (chỉ hoạt động cho tài khoản [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) hoặc [TestMu AI](https://www.testmuai.com/)). Nếu được đặt, WebdriverIO sẽ tự động thiết lập các tùy chọn kết nối cho bạn. Nếu bạn không sử dụng nhà cung cấp đám mây, điều này có thể được sử dụng để xác thực bất kỳ backend WebDriver nào khác.
+<Option type="String" default="undefined">
 
-Loại: `String`<br />
-Mặc định: `undefined`
+Tên người dùng dịch vụ đám mây của bạn (chỉ hoạt động với tài khoản [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) hoặc [TestMu AI](https://www.testmuai.com/)). Nếu được đặt, WebdriverIO sẽ tự động thiết lập các tùy chọn kết nối cho bạn. Nếu bạn không sử dụng nhà cung cấp đám mây, tùy chọn này có thể được dùng để xác thực với bất kỳ backend WebDriver nào khác.
+
+</Option>
 
 ### key
 
-Khóa truy cập dịch vụ đám mây hoặc khóa bí mật của bạn (chỉ hoạt động cho tài khoản [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) hoặc [TestMu AI](https://www.testmuai.com/)). Nếu được đặt, WebdriverIO sẽ tự động thiết lập các tùy chọn kết nối cho bạn. Nếu bạn không sử dụng nhà cung cấp đám mây, điều này có thể được sử dụng để xác thực bất kỳ backend WebDriver nào khác.
+<Option type="String" default="undefined">
 
-Loại: `String`<br />
-Mặc định: `undefined`
+Access key hoặc secret key của dịch vụ đám mây (chỉ hoạt động với tài khoản [Sauce Labs](https://saucelabs.com), [Browserstack](https://www.browserstack.com), [TestingBot](https://testingbot.com) hoặc [TestMu AI](https://www.testmuai.com/)). Nếu được đặt, WebdriverIO sẽ tự động thiết lập các tùy chọn kết nối cho bạn. Nếu bạn không sử dụng nhà cung cấp đám mây, tùy chọn này có thể được dùng để xác thực với bất kỳ backend WebDriver nào khác.
+
+</Option>
 
 ### capabilities
 
-Xác định khả năng bạn muốn chạy trong phiên WebDriver của mình. Xem [Giao thức WebDriver](https://w3c.github.io/webdriver/#capabilities) để biết thêm chi tiết. Nếu bạn chạy một trình điều khiển cũ không hỗ trợ giao thức WebDriver, bạn cần sử dụng [khả năng JSONWireProtocol](https://github.com/SeleniumHQ/selenium/wiki/DesiredCapabilities) để chạy phiên thành công.
+<Option type="Object" default="null">
 
-Ngoài khả năng dựa trên WebDriver, bạn có thể áp dụng các tùy chọn cụ thể cho trình duyệt và nhà cung cấp cho phép cấu hình sâu hơn cho trình duyệt từ xa hoặc thiết bị. Những tùy chọn này được ghi trong tài liệu của nhà cung cấp tương ứng, ví dụ:
+Định nghĩa các capability bạn muốn chạy trong phiên WebDriver. Xem [WebDriver Protocol](https://w3c.github.io/webdriver/#capabilities) để biết thêm chi tiết.
+
+Bên cạnh các capability dựa trên WebDriver, bạn có thể áp dụng các tùy chọn riêng của trình duyệt và nhà cung cấp, cho phép cấu hình sâu hơn cho trình duyệt hoặc thiết bị từ xa. Các tùy chọn này được mô tả trong tài liệu của nhà cung cấp tương ứng, ví dụ:
 
 - `goog:chromeOptions`: cho [Google Chrome](https://chromedriver.chromium.org/capabilities#h.p_ID_106)
 - `moz:firefoxOptions`: cho [Mozilla Firefox](https://firefox-source-docs.mozilla.org/testing/geckodriver/Capabilities.html)
@@ -71,11 +81,9 @@ Ngoài khả năng dựa trên WebDriver, bạn có thể áp dụng các tùy c
 - `bstack:options`: cho [BrowserStack](https://www.browserstack.com/automate/capabilities?tag=selenium-4#)
 - `selenoid:options`: cho [Selenoid](https://github.com/aerokube/selenoid/blob/master/docs/special-capabilities.adoc)
 
-Ngoài ra, một tiện ích hữu ích là [Bộ cấu hình kiểm thử tự động](https://docs.saucelabs.com/basics/platform-configurator/) của Sauce Labs, giúp bạn tạo đối tượng này bằng cách nhấp vào các khả năng mong muốn.
+Ngoài ra, một tiện ích hữu ích là [Automated Test Configurator](https://docs.saucelabs.com/basics/platform-configurator/) của Sauce Labs, giúp bạn tạo object này bằng cách nhấp chọn các capability mong muốn.
 
-Loại: `Object`<br />
-Mặc định: `null`
-
+</Option>
 **Ví dụ:**
 
 ```js
@@ -90,62 +98,84 @@ Nếu bạn đang chạy kiểm thử web hoặc native trên thiết bị di đ
 
 ### logLevel
 
+<Option type="String" default="info" values="trace | debug | info | warn | error | silent">
+
 Mức độ chi tiết của log.
 
-Loại: `String`<br />
-Mặc định: `info`<br />
-Tùy chọn: `trace` | `debug` | `info` | `warn` | `error` | `silent`
+</Option>
 
 ### outputDir
 
-Thư mục để lưu trữ tất cả các tệp log của trình chạy kiểm thử (bao gồm log của trình báo cáo và log `wdio`). Nếu không được đặt, tất cả các log được gửi đến `stdout`. Vì hầu hết các trình báo cáo được thiết kế để ghi vào `stdout`, nên chỉ nên sử dụng tùy chọn này cho các trình báo cáo cụ thể mà việc đẩy báo cáo vào tệp là hợp lý hơn (như trình báo cáo `junit`).
+<Option type="String" default="null">
 
-Khi chạy ở chế độ độc lập, log duy nhất được tạo bởi WebdriverIO sẽ là log `wdio`.
+Thư mục lưu trữ tất cả các file log của testrunner (bao gồm log của reporter và log `wdio`). Nếu không được đặt, tất cả log sẽ được xuất ra `stdout`. Vì hầu hết các reporter được thiết kế để ghi log ra `stdout`, khuyến nghị chỉ sử dụng tùy chọn này cho các reporter cụ thể mà việc ghi báo cáo vào file hợp lý hơn (ví dụ như reporter `junit`).
 
-Loại: `String`<br />
-Mặc định: `null`
+Khi chạy ở chế độ độc lập, log duy nhất được WebdriverIO tạo ra là log `wdio`.
+
+</Option>
 
 ### connectionRetryTimeout
 
-Thời gian chờ cho bất kỳ yêu cầu WebDriver nào đến driver hoặc grid.
+<Option type="Number" default="120000">
 
-Loại: `Number`<br />
-Mặc định: `120000`
+Thời gian chờ cho bất kỳ request WebDriver nào đến driver hoặc grid.
+
+</Option>
 
 ### connectionRetryCount
 
-Số lần thử lại yêu cầu tối đa đến máy chủ Selenium.
+<Option type="Number" default="3">
 
-Loại: `Number`<br />
-Mặc định: `3`
+Số lần thử lại request tối đa đến WebDriver server. Các lỗi mạng, các mã trạng thái HTTP có thể thử lại và `unknown error` sẽ được thử lại. Hầu hết các lỗi W3C đúng định dạng, như `session not created` hoặc `timeout`, thì không.
+
+</Option>
+
+### bidiResponseTimeout
+
+<Option type="Number" default="180000">
+
+Thời gian chờ (tính bằng ms) để một lệnh WebDriver Bidi nhận được phản hồi từ trình duyệt. Hãy tăng giá trị này nếu bạn chạy các lệnh, ví dụ [`execute`](/docs/api/browser/execute), mà thực sự cần nhiều thời gian hơn mặc định để hoàn thành, nếu không WebdriverIO sẽ ngừng chờ trước khi trình duyệt xử lý xong.
+
+`execute` cũng dừng tại timeout `script` của phiên (mặc định 30 giây, xem [`setTimeout`](/docs/api/browser/setTimeout)). Nếu muốn timeout `script` dài hơn `bidiResponseTimeout`, hãy tăng cả hai.
+
+</Option>
+
+### bidiConnectTimeout
+
+<Option type="Number" default="10000">
+
+Thời gian chờ (tính bằng ms) để trình duyệt chấp nhận kết nối WebDriver Bidi. Sau thời gian này, phiên sẽ tiếp tục với WebDriver Classic, và các lệnh chỉ dành cho Bidi như [`mock`](/docs/api/browser/mock) sẽ thất bại. Hãy tăng giá trị này nếu trình duyệt bận khi khởi động, ví dụ nhiều trình duyệt khởi động cùng lúc trên một CI runner, và chấp nhận kết nối muộn. Cùng timeout này cũng giới hạn việc kiểm tra WebDriver Bidi server trong một phiên trình duyệt Appium: khi server không phản hồi, phiên sẽ tiếp tục với WebDriver Classic và ghi một cảnh báo.
+
+Tùy chọn này áp dụng cho các phiên trong Node.js. Trong trình duyệt, ví dụ với [browser runner](/docs/runner#browser-runner), kết nối sẽ chờ cho đến khi được mở hoặc thất bại.
+
+</Option>
 
 ### agent
 
-Cho phép bạn sử dụng [agent](https://www.npmjs.com/package/got#agent) `http`/`https`/`http2` tùy chỉnh để thực hiện yêu cầu.
-
-Loại: `Object`<br />
-Mặc định:
-
-```js
-{
+<Option type="Object" default={`{
     http: new http.Agent({ keepAlive: true }),
     https: new https.Agent({ keepAlive: true })
-}
-```
+}`}>
+
+Cho phép bạn sử dụng một [agent](https://www.npmjs.com/package/got#agent)` http`/`https`/`http2` tùy chỉnh để thực hiện request.
+
+</Option>
 
 ### headers
 
-Chỉ định `headers` tùy chỉnh để chuyển vào mọi yêu cầu WebDriver. Nếu Selenium Grid của bạn yêu cầu Xác thực Cơ bản, chúng tôi khuyên bạn nên truyền một header `Authorization` qua tùy chọn này để xác thực yêu cầu WebDriver của bạn, ví dụ:
+<Option type="Object" default={`{}`}>
+
+Chỉ định các `headers` tùy chỉnh để truyền vào mọi request WebDriver. Nếu Selenium Grid của bạn yêu cầu Basic Authentication, chúng tôi khuyến nghị truyền header `Authorization` thông qua tùy chọn này để xác thực các request WebDriver, ví dụ:
 
 ```ts wdio.conf.ts
 import { Buffer } from 'buffer';
-// Read the username and password from environment variables
+// Đọc tên người dùng và mật khẩu từ biến môi trường
 const username = process.env.SELENIUM_GRID_USERNAME;
 const password = process.env.SELENIUM_GRID_PASSWORD;
 
-// Combine the username and password with a colon separator
+// Kết hợp tên người dùng và mật khẩu bằng dấu hai chấm
 const credentials = `${username}:${password}`;
-// Encode the credentials using Base64
+// Mã hóa thông tin xác thực bằng Base64
 const encodedCredentials = Buffer.from(credentials).toString('base64');
 
 export const config: WebdriverIO.Config = {
@@ -157,55 +187,58 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-Loại: `Object`<br />
-Mặc định: `{}`
+</Option>
 
 ### transformRequest
 
-Hàm chặn [tùy chọn yêu cầu HTTP](https://github.com/sindresorhus/got#options) trước khi một yêu cầu WebDriver được thực hiện
+<Option type="(RequestOptions) => RequestOptions" default="none">
 
-Loại: `(RequestOptions) => RequestOptions`<br />
-Mặc định: *không có*
+Hàm chặn [các tùy chọn HTTP request](https://github.com/sindresorhus/got#options) trước khi một request WebDriver được thực hiện
+
+</Option>
 
 ### transformResponse
 
-Hàm chặn các đối tượng phản hồi HTTP sau khi phản hồi WebDriver đã đến. Hàm này được truyền đối tượng phản hồi gốc làm đối số đầu tiên và `RequestOptions` tương ứng làm đối số thứ hai.
+<Option type="(Response, RequestOptions) => Response" default="none">
 
-Loại: `(Response, RequestOptions) => Response`<br />
-Mặc định: *không có*
+Hàm chặn các object HTTP response sau khi nhận được phản hồi WebDriver. Hàm nhận object response gốc làm tham số thứ nhất và `RequestOptions` tương ứng làm tham số thứ hai.
+
+</Option>
 
 ### strictSSL
 
-Liệu có yêu cầu chứng chỉ SSL hợp lệ hay không.
-Nó có thể được đặt thông qua biến môi trường như `STRICT_SSL` hoặc `strict_ssl`.
+<Option type="Boolean" default="true">
 
-Loại: `Boolean`<br />
-Mặc định: `true`
+Có yêu cầu chứng chỉ SSL phải hợp lệ hay không.
+
+</Option>
 
 ### enableDirectConnect
 
-Liệu có bật [tính năng kết nối trực tiếp của Appium](https://appiumpro.com/editions/86-connecting-directly-to-appium-hosts-in-distributed-environments) hay không.
-Nó không làm gì cả nếu phản hồi không có khóa thích hợp trong khi cờ được bật.
+<Option type="Boolean" default="true">
 
-Loại: `Boolean`<br />
-Mặc định: `true`
+Có bật [tính năng kết nối trực tiếp của Appium](https://appiumpro.com/editions/86-connecting-directly-to-appium-hosts-in-distributed-environments) hay không.
+Tùy chọn này không có tác dụng nếu response không chứa các key phù hợp khi cờ được bật.
+
+</Option>
 
 ### cacheDir
 
-Đường dẫn đến thư mục gốc của bộ nhớ cache. Thư mục này được sử dụng để lưu trữ tất cả các trình điều khiển được tải xuống khi cố gắng bắt đầu một phiên.
+<Option type="String" default="process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()">
 
-Loại: `String`<br />
-Mặc định: `process.env.WEBDRIVER_CACHE_DIR || os.tmpdir()`
+Đường dẫn đến thư mục gốc của cache. Thư mục này được dùng để lưu trữ tất cả các driver được tải xuống khi khởi tạo phiên.
+
+</Option>
 
 ### maskingPatterns
 
-Để ghi nhật ký an toàn hơn, các biểu thức chính quy được đặt bằng `maskingPatterns` có thể che giấu thông tin nhạy cảm khỏi nhật ký.
- - Định dạng chuỗi là biểu thức chính quy với hoặc không có cờ (ví dụ: `/.../i`) và được phân tách bằng dấu phẩy cho nhiều biểu thức chính quy.
- - Để biết thêm chi tiết về các mẫu che giấu, hãy xem [phần Masking Patterns trong README của WDIO Logger](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-logger/README.md#masking-patterns).
+<Option type="String" default="undefined">
 
-Loại: `String`<br />
-Mặc định: `undefined`
+Để ghi log an toàn hơn, các biểu thức chính quy được đặt bằng `maskingPatterns` có thể che giấu thông tin nhạy cảm trong log.
+ - Định dạng chuỗi là một biểu thức chính quy có hoặc không có cờ (ví dụ `/.../i`) và được phân tách bằng dấu phẩy nếu có nhiều biểu thức chính quy.
+ - Để biết thêm chi tiết về masking pattern, xem [phần Masking Patterns trong README của WDIO Logger](https://github.com/webdriverio/webdriverio/blob/main/packages/wdio-logger/README.md#masking-patterns).
 
+</Option>
 **Ví dụ:**
 
 ```js
@@ -214,17 +247,17 @@ Mặc định: `undefined`
 }
 ```
 
----
-
 ## WebdriverIO
 
-Các tùy chọn sau (bao gồm cả những tùy chọn được liệt kê ở trên) có thể được sử dụng với WebdriverIO ở chế độ độc lập:
+Các tùy chọn sau (bao gồm cả các tùy chọn được liệt kê ở trên) có thể được sử dụng với WebdriverIO ở chế độ độc lập:
 
 ### automationProtocol
 
-Xác định giao thức bạn muốn sử dụng cho tự động hóa trình duyệt của mình. Hiện tại chỉ [`webdriver`](https://www.npmjs.com/package/webdriver) được hỗ trợ, vì đó là công nghệ tự động hóa trình duyệt chính mà WebdriverIO sử dụng.
+<Option type="String" default="webdriver">
 
-Nếu bạn muốn tự động hóa trình duyệt bằng một công nghệ tự động hóa khác, hãy đảm bảo bạn đặt thuộc tính này thành một đường dẫn giải quyết thành một mô-đun tuân thủ giao diện sau:
+Định nghĩa giao thức bạn muốn sử dụng để tự động hóa trình duyệt. Hiện tại chỉ hỗ trợ [`webdriver`](https://www.npmjs.com/package/webdriver), vì đây là công nghệ tự động hóa trình duyệt chính mà WebdriverIO sử dụng.
+
+Nếu bạn muốn tự động hóa trình duyệt bằng một công nghệ tự động hóa khác, hãy đặt thuộc tính này thành một đường dẫn trỏ đến một module tuân theo interface sau:
 
 ```ts
 import type { Capabilities } from '@wdio/types';
@@ -232,15 +265,15 @@ import type { Client, AttachOptions } from 'webdriver';
 
 export default class YourAutomationLibrary {
     /**
-     * Start a automation session and return a WebdriverIO [monad](https://github.com/webdriverio/webdriverio/blob/940cd30939864bdbdacb2e94ee6e8ada9b1cc74c/packages/wdio-utils/src/monad.ts)
-     * with respective automation commands. See the [webdriver](https://www.npmjs.com/package/webdriver) package
-     * as a reference implementation
+     * Bắt đầu một phiên tự động hóa và trả về một [monad](https://github.com/webdriverio/webdriverio/blob/940cd30939864bdbdacb2e94ee6e8ada9b1cc74c/packages/wdio-utils/src/monad.ts) của WebdriverIO
+     * với các lệnh tự động hóa tương ứng. Xem gói [webdriver](https://www.npmjs.com/package/webdriver)
+     * như một bản triển khai tham khảo
      *
-     * @param {Capabilities.RemoteConfig} options WebdriverIO options
-     * @param {Function} hook that allows to modify the client before it gets released from the function
-     * @param {PropertyDescriptorMap} userPrototype allows user to add custom protocol commands
-     * @param {Function} customCommandWrapper allows to modify the command execution
-     * @returns a WebdriverIO compatible client instance
+     * @param {Capabilities.RemoteConfig} options các tùy chọn WebdriverIO
+     * @param {Function} hook cho phép chỉnh sửa client trước khi nó được trả về từ hàm
+     * @param {PropertyDescriptorMap} userPrototype cho phép người dùng thêm các lệnh giao thức tùy chỉnh
+     * @param {Function} customCommandWrapper cho phép chỉnh sửa việc thực thi lệnh
+     * @returns một instance client tương thích với WebdriverIO
      */
     static newSession(
         options: Capabilities.RemoteConfig,
@@ -250,7 +283,7 @@ export default class YourAutomationLibrary {
     ): Promise<Client>;
 
     /**
-     * allows user to attach to existing sessions
+     * cho phép người dùng gắn vào các phiên hiện có
      * @optional
      */
     static attachToSession(
@@ -260,12 +293,12 @@ export default class YourAutomationLibrary {
     ): Client;
 
     /**
-     * Changes The instance session id and browser capabilities for the new session
-     * directly into the passed in browser object
+     * Thay đổi session id của instance và capability của trình duyệt cho phiên mới
+     * trực tiếp trong object trình duyệt được truyền vào
      *
      * @optional
-     * @param   {object} instance  the object we get from a new browser session.
-     * @returns {string}           the new session id of the browser
+     * @param   {object} instance  object nhận được từ một phiên trình duyệt mới.
+     * @returns {string}           session id mới của trình duyệt
      */
     static reloadSession(
         instance: Client,
@@ -274,200 +307,287 @@ export default class YourAutomationLibrary {
 }
 ```
 
-Loại: `String`<br />
-Mặc định: `webdriver`
+</Option>
 
 ### baseUrl
 
-Rút ngắn các lệnh gọi `url` bằng cách đặt URL cơ sở.
-- Nếu tham số `url` của bạn bắt đầu bằng `/`, thì `baseUrl` được thêm vào trước (ngoại trừ đường dẫn `baseUrl`, nếu có).
-- Nếu tham số `url` của bạn bắt đầu mà không có giao thức hoặc `/` (như `some/path`), thì toàn bộ `baseUrl` được thêm trực tiếp vào trước.
+<Option type="String" default="null">
 
-Loại: `String`<br />
-Mặc định: `null`
+Rút gọn các lệnh gọi `url` bằng cách đặt một URL cơ sở.
+- Nếu tham số `url` của bạn bắt đầu bằng `/`, thì `baseUrl` sẽ được thêm vào phía trước (ngoại trừ phần path của `baseUrl`, nếu có).
+- Nếu tham số `url` của bạn không bắt đầu bằng scheme hoặc `/` (như `some/path`), thì toàn bộ `baseUrl` sẽ được thêm trực tiếp vào phía trước.
+
+</Option>
 
 ### waitforTimeout
 
-Thời gian chờ mặc định cho tất cả các lệnh `waitFor*`. (Lưu ý chữ `f` thường trong tên tùy chọn.) Thời gian chờ này __chỉ__ ảnh hưởng đến các lệnh bắt đầu bằng `waitFor*` và thời gian chờ mặc định của chúng.
+<Option type="Number" default="5000">
 
-Để tăng thời gian chờ cho một _bài kiểm thử_, vui lòng xem tài liệu framework.
+Timeout mặc định cho tất cả các lệnh `waitFor*`. (Lưu ý chữ `f` viết thường trong tên tùy chọn.) Timeout này __chỉ__ ảnh hưởng đến các lệnh bắt đầu bằng `waitFor*` và thời gian chờ mặc định của chúng.
 
-Loại: `Number`<br />
-Mặc định: `5000`
+Để tăng timeout cho một _test_, vui lòng xem tài liệu của framework.
+
+</Option>
 
 ### waitforInterval
 
-Khoảng thời gian mặc định cho tất cả các lệnh `waitFor*` để kiểm tra xem trạng thái mong đợi (ví dụ: khả năng hiển thị) đã thay đổi chưa.
+<Option type="Number" default="100">
 
-Loại: `Number`<br />
-Mặc định: `100`
+Khoảng thời gian mặc định để tất cả các lệnh `waitFor*` kiểm tra xem một trạng thái mong đợi (ví dụ: hiển thị) đã thay đổi hay chưa.
+
+</Option>
+
+### strictSelectors
+
+<Option type="Boolean" default="true">
+
+Khiến lệnh [`$`](/docs/api/browser/$) ném ra `StrictSelectorError` khi selector được cung cấp khớp với nhiều hơn một phần tử, thay vì âm thầm sử dụng phần tử khớp đầu tiên. `$$` không bị ảnh hưởng.
+
+Bạn có thể bỏ qua chế độ này cho một truy vấn đơn lẻ bằng cách truyền `{ strict: false }` làm tham số thứ hai, ví dụ `$('button', { strict: false })`.
+
+Xem hướng dẫn [Selectors](/docs/selectors#strict-mode) để biết chi tiết.
+
+</Option>
+
+### maxSpyCollectedBodySize
+
+<Option type="Number" default="10485760 (10MB)">
+
+Kích thước tối đa của response body (tính bằng byte) có thể được trả về khi sử dụng lệnh [`mock`](/docs/api/browser/mock). Sử dụng `0` để tắt việc thu thập dữ liệu của payload được theo dõi.
+
+</Option>
 
 ### region
 
-Nếu chạy trên Sauce Labs, bạn có thể chọn chạy kiểm thử giữa các trung tâm dữ liệu khác nhau: Mỹ hoặc EU.
-Để thay đổi khu vực của bạn sang EU, thêm `region: 'eu'` vào cấu hình của bạn.
+<Option type="String" default="us" values="us | eu | us-west-1 | eu-central-1 | us-east-4 | asia-south-2 | staging">
 
-__Lưu ý:__ Điều này chỉ có tác dụng nếu bạn cung cấp tùy chọn `user` và `key` được kết nối với tài khoản Sauce Labs của bạn.
+Nếu chạy trên Sauce Labs, bạn có thể chọn chạy kiểm thử ở các trung tâm dữ liệu khác nhau.
+Sử dụng các tên vùng rút gọn `us` (mặc định, tương ứng với `us-west-1`) hoặc `eu` (tương ứng với `eu-central-1`), hoặc sử dụng trực tiếp tên vùng đầy đủ.
 
-Loại: `String`<br />
-Mặc định: `us`
+__Lưu ý:__ Tùy chọn này chỉ có tác dụng nếu bạn cung cấp các tùy chọn `user` và `key` được liên kết với tài khoản Sauce Labs của bạn.
 
-*(chỉ dành cho máy ảo và/hoặc giả lập/máy mô phỏng)*
-
----
+</Option>
+*(chỉ dành cho vm và/hoặc em/simulator, ngoại trừ `us-east-4` và `asia-south-2` chỉ lưu trữ thiết bị thật)*
 
 ## Tùy chọn Testrunner
 
-Các tùy chọn sau (bao gồm cả những tùy chọn được liệt kê ở trên) chỉ được định nghĩa khi chạy WebdriverIO với bộ chạy kiểm thử WDIO:
+Các tùy chọn sau (bao gồm cả các tùy chọn được liệt kê ở trên) chỉ được định nghĩa khi chạy WebdriverIO với WDIO testrunner:
 
 ### specs
 
-Xác định các tệp đặc tả cho việc thực thi kiểm thử. Bạn có thể chỉ định một mẫu glob để khớp với nhiều tệp cùng lúc hoặc bọc một glob hoặc tập hợp đường dẫn thành một mảng để chạy chúng trong một quy trình worker duy nhất. Tất cả các đường dẫn được xem là tương đối từ đường dẫn tệp cấu hình.
+<Option type="(String | String[])[]" default="[]">
 
-Loại: `(String | String[])[]`<br />
-Mặc định: `[]`
+Định nghĩa các spec để thực thi kiểm thử. Bạn có thể chỉ định một glob pattern để khớp nhiều file cùng lúc hoặc đặt một glob hay một tập hợp đường dẫn vào trong một mảng để chạy chúng trong cùng một worker process. Tất cả các đường dẫn được coi là tương đối so với đường dẫn của file cấu hình.
+
+</Option>
 
 ### exclude
 
-Loại trừ các tệp đặc tả khỏi việc thực thi kiểm thử. Tất cả các đường dẫn được xem là tương đối từ đường dẫn tệp cấu hình.
+<Option type="String[]" default="[]">
 
-Loại: `String[]`<br />
-Mặc định: `[]`
+Loại trừ các spec khỏi việc thực thi kiểm thử. Tất cả các đường dẫn được coi là tương đối so với đường dẫn của file cấu hình.
+
+</Option>
 
 ### suites
 
-Một đối tượng mô tả các bộ kiểm thử khác nhau, mà bạn có thể chỉ định với tùy chọn `--suite` trên CLI `wdio`.
+<Option type="Object" default={`{}`}>
 
-Loại: `Object`<br />
-Mặc định: `{}`
+Một object mô tả các suite khác nhau, mà bạn có thể chỉ định bằng tùy chọn `--suite` trên CLI `wdio`.
+
+</Option>
 
 ### capabilities
 
-Giống như phần `capabilities` được mô tả ở trên, ngoại trừ tùy chọn chỉ định một đối tượng [`multiremote`](/docs/multiremote), hoặc nhiều phiên WebDriver trong một mảng để thực thi song song.
+<Option type="Object|Object[]" default={`[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`}>
 
-Bạn có thể áp dụng cùng khả năng cụ thể của nhà cung cấp và trình duyệt được định nghĩa [ở trên](/docs/configuration#capabilities).
+Giống như phần `capabilities` được mô tả ở trên, ngoại trừ việc có thể chỉ định một object [multi-remote](/docs/multiremote), hoặc nhiều phiên WebDriver trong một mảng để thực thi song song.
 
-Loại: `Object`|`Object[]`<br />
-Mặc định: `[{ 'wdio:maxInstances': 5, browserName: 'firefox' }]`
+Bạn có thể áp dụng các capability riêng của nhà cung cấp và trình duyệt như đã định nghĩa [ở trên](/docs/configuration#capabilities).
+
+</Option>
 
 ### maxInstances
 
-Số lượng tối đa của tổng worker chạy song song.
+<Option type="Number" default="100">
 
-__Lưu ý:__ đó có thể là một con số cao tới `100`, khi các bài kiểm thử được thực hiện trên một số nhà cung cấp bên ngoài như máy Sauce Labs. Ở đó, các bài kiểm thử không được kiểm tra trên một máy duy nhất, mà là trên nhiều máy ảo. Nếu các bài kiểm thử sẽ được chạy trên máy phát triển cục bộ, hãy sử dụng một số hợp lý hơn, như `3`, `4`, hoặc `5`. Về cơ bản, đây là số lượng trình duyệt sẽ được khởi động đồng thời và chạy các bài kiểm thử của bạn cùng một lúc, vì vậy nó phụ thuộc vào lượng RAM trên máy của bạn và có bao nhiêu ứng dụng khác đang chạy trên máy của bạn.
+Số lượng tối đa các worker chạy song song.
 
-Bạn cũng có thể áp dụng `maxInstances` trong các đối tượng khả năng của mình bằng cách sử dụng khả năng `wdio:maxInstances`. Điều này sẽ giới hạn số lượng phiên song song cho khả năng cụ thể đó.
+__Lưu ý:__ con số này có thể cao đến `100` khi các kiểm thử được thực hiện trên các nhà cung cấp bên ngoài như máy của Sauce Labs. Ở đó, các kiểm thử không chạy trên một máy duy nhất mà trên nhiều VM. Nếu các kiểm thử được chạy trên máy phát triển cục bộ, hãy sử dụng một con số hợp lý hơn, như `3`, `4` hoặc `5`. Về cơ bản, đây là số lượng trình duyệt sẽ được khởi động đồng thời và chạy kiểm thử cùng lúc, vì vậy nó phụ thuộc vào dung lượng RAM trên máy của bạn và số lượng ứng dụng khác đang chạy trên máy.
 
-Loại: `Number`<br />
-Mặc định: `100`
+Bạn cũng có thể áp dụng `maxInstances` trong các object capability bằng capability `wdio:maxInstances`. Điều này sẽ giới hạn số lượng phiên song song cho capability cụ thể đó.
+
+</Option>
 
 ### maxInstancesPerCapability
 
-Số lượng tối đa của tổng worker chạy song song cho mỗi khả năng.
+<Option type="Number" default="100">
 
-Loại: `Number`<br />
-Mặc định: `100`
+Số lượng tối đa các worker chạy song song cho mỗi capability.
+
+</Option>
 
 ### injectGlobals
 
-Chèn các biến toàn cục của WebdriverIO (ví dụ: `browser`, `$` và `$$`) vào môi trường toàn cục.
+<Option type="Boolean" default="true">
+
+Đưa các biến toàn cục của WebdriverIO (ví dụ `browser`, `$` và `$$`) vào môi trường toàn cục.
 Nếu bạn đặt thành `false`, bạn nên import từ `@wdio/globals`, ví dụ:
 
 ```ts
 import { browser, $, $$, expect } from '@wdio/globals'
 ```
 
-Lưu ý: WebdriverIO không xử lý việc chèn các biến toàn cục cụ thể của framework kiểm thử.
+Lưu ý: WebdriverIO không xử lý việc đưa vào các biến toàn cục riêng của test framework.
 
-Loại: `Boolean`<br />
-Mặc định: `true`
+</Option>
 
 ### bail
 
-Nếu bạn muốn việc chạy kiểm thử của mình dừng lại sau một số lượng cụ thể của các lỗi kiểm thử, hãy sử dụng `bail`.
-(Mặc định là `0`, nghĩa là chạy tất cả các bài kiểm thử bất kể kết quả.) **Lưu ý:** Một bài kiểm thử trong ngữ cảnh này là tất cả các bài kiểm thử trong một tệp đặc tả duy nhất (khi sử dụng Mocha hoặc Jasmine) hoặc tất cả các bước trong một tệp tính năng (khi sử dụng Cucumber). Nếu bạn muốn kiểm soát hành vi bail trong các bài kiểm thử của một tệp kiểm thử duy nhất, hãy xem các tùy chọn [framework](frameworks) có sẵn.
+<Option type="Number" default="0 (don't bail; run all tests)">
 
-Loại: `Number`<br />
-Mặc định: `0` (không bail; chạy tất cả các bài kiểm thử)
+Nếu bạn muốn quá trình chạy kiểm thử dừng lại sau một số lần thất bại cụ thể, hãy sử dụng `bail`.
+(Giá trị mặc định là `0`, nghĩa là chạy tất cả các kiểm thử bất kể kết quả.) **Lưu ý:** Một kiểm thử trong ngữ cảnh này là tất cả các kiểm thử trong một file spec (khi sử dụng Mocha hoặc Jasmine) hoặc tất cả các bước trong một file feature (khi sử dụng Cucumber). Nếu bạn muốn kiểm soát hành vi bail trong các kiểm thử của một file kiểm thử, hãy xem các tùy chọn [framework](frameworks) có sẵn.
+
+</Option>
+
+### globalTimeout
+
+<Option type="Number" default="0 (no limit)">
+
+Thời gian tối đa tính bằng mili giây mà quá trình chạy kiểm thử có thể kéo dài. Thời gian được tính từ thời điểm file spec đầu tiên bắt đầu, vì vậy `onPrepare` và việc thiết lập driver không được tính vào.
+
+Khi hết thời gian, WebdriverIO không khởi động thêm file spec nào, kết thúc các phiên WebDriver của các file đang chạy, dừng các worker của chúng, chạy các hook `onComplete` và thoát với mã `1`. Các file spec bị dừng được báo cáo là thất bại và không được thử lại. Hãy đặt giá trị này thấp hơn vài phút so với timeout của CI job, để các reporter tạo báo cáo trong `onComplete`, ví dụ Allure reporter, vẫn kịp ghi báo cáo trước khi CI job bị dừng. Tùy chọn này bị bỏ qua ở chế độ watch.
+
+Một worker bị dừng sẽ có 5 giây để hoàn thành các hook và reporter của nó. Một file spec đang chờ trình duyệt sẽ thất bại ở lệnh tiếp theo và báo cáo lỗi đó. Một file spec không chờ trình duyệt, ví dụ trong một `browser.pause()` dài, sẽ bị ngắt như khi nhấn `Ctrl+C`, và các reporter của nó có thể chưa ghi báo cáo cho file đó. Việc dừng quá trình chạy có thể mất đến 15 giây, vì vậy hãy chừa thời gian cho việc đó.
+
+Với một framework tự chạy các file spec, ví dụ `vitest`, WebdriverIO sẽ hủy quá trình chạy của framework khi hết thời gian. Các kiểm thử chưa hoàn thành không được báo cáo là thất bại, nhưng quá trình chạy vẫn thoát với mã `1`.
+
+```ts
+export const config: WebdriverIO.Config = {
+    // ...
+    // CI job bị dừng sau 60 phút, chừa 5 phút cho việc báo cáo
+    globalTimeout: 55 * 60 * 1000,
+}
+```
+
+Bạn cũng có thể truyền nó qua dòng lệnh: `npx wdio run wdio.conf.ts --globalTimeout 3300000`.
+
+</Option>
 
 ### specFileRetries
 
-Số lần thử lại toàn bộ tệp đặc tả khi nó thất bại hoàn toàn.
+<Option type="Number" default="0">
 
-Loại: `Number`<br />
-Mặc định: `0`
+Số lần thử lại toàn bộ một file spec khi nó thất bại.
+
+</Option>
 
 ### specFileRetriesDelay
 
-Độ trễ tính bằng giây giữa các lần thử lại tệp đặc tả
+<Option type="Number" default="0">
 
-Loại: `Number`<br />
-Mặc định: `0`
+Độ trễ tính bằng giây giữa các lần thử lại file spec
+
+</Option>
 
 ### specFileRetriesDeferred
 
-Liệu các tệp đặc tả được thử lại có nên được thử lại ngay lập tức hay hoãn lại đến cuối hàng đợi.
+<Option type="Boolean" default="true">
 
-Loại: `Boolean`<br />
-Mặc định: `true`
+Các file spec được thử lại sẽ được thử lại ngay lập tức hay được hoãn đến cuối hàng đợi.
+
+</Option>
 
 ### groupLogsByTestSpec
 
-Chọn chế độ xem đầu ra log.
+<Option type="Boolean" default="false">
 
-Nếu đặt thành `false`, log từ các tệp kiểm thử khác nhau sẽ được in theo thời gian thực. Lưu ý rằng điều này có thể dẫn đến việc trộn lẫn đầu ra log từ các tệp khác nhau khi chạy song song.
+Chọn cách hiển thị log đầu ra.
 
-Nếu đặt thành `true`, đầu ra log sẽ được nhóm theo Đặc tả Kiểm thử và chỉ được in khi Đặc tả Kiểm thử hoàn thành.
+Nếu đặt thành `false`, log từ các file kiểm thử khác nhau sẽ được in ra theo thời gian thực. Xin lưu ý rằng điều này có thể dẫn đến việc log đầu ra từ các file khác nhau bị trộn lẫn khi chạy song song.
 
-Mặc định, nó được đặt thành `false` để log được in theo thời gian thực.
+Nếu đặt thành `true`, log đầu ra sẽ được nhóm theo Test Spec và chỉ được in ra khi Test Spec hoàn thành.
 
-Loại: `Boolean`<br />
-Mặc định: `false`
+Mặc định, giá trị được đặt là `false` nên log được in ra theo thời gian thực.
+
+</Option>
 
 ### autoAssertOnTestEnd
 
-Kiểm soát liệu WebdriverIO có tự động xác nhận tất cả các xác nhận mềm vào cuối mỗi bài kiểm thử hay không. Khi được đặt thành `true`, bất kỳ xác nhận mềm nào được tích lũy sẽ được tự động kiểm tra và làm cho bài kiểm thử thất bại nếu bất kỳ xác nhận nào thất bại. Khi được đặt thành `false`, bạn phải gọi phương thức assert theo cách thủ công để kiểm tra các xác nhận mềm.
+<Option type="Boolean" default="true">
 
-Loại: `Boolean`<br />
-Mặc định: `true`
+Kiểm soát việc WebdriverIO có tự động kiểm tra tất cả các soft assertion ở cuối mỗi kiểm thử hay không. Khi đặt thành `true`, mọi soft assertion tích lũy sẽ được tự động kiểm tra và khiến kiểm thử thất bại nếu có assertion nào thất bại. Khi đặt thành `false`, bạn phải gọi `expect.assertSoftFailures()` để kiểm tra các soft assertion.
+
+</Option>
 
 ### services
 
-Dịch vụ đảm nhận một công việc cụ thể mà bạn không muốn quan tâm đến. Chúng nâng cao thiết lập kiểm thử của bạn với gần như không có nỗ lực nào.
+<Option type="String[]|Object[]" default="[]">
 
-Loại: `String[]|Object[]`<br />
-Mặc định: `[]`
+Các service đảm nhận một công việc cụ thể mà bạn không muốn tự xử lý. Chúng nâng cao thiết lập kiểm thử của bạn mà hầu như không tốn công sức.
+
+</Option>
+
+### snapshots
+
+<Option type="(String | [String, Object] | Object)[]" default="[]">
+
+Các selector provider mà `wdio session` sử dụng để xây dựng selector cho phần tử. Test runner không đọc tùy chọn này. Các candidate của provider được xếp hạng trước các candidate tích hợp sẵn. Mỗi mục là một trong các dạng sau:
+
+- một đường dẫn file, tương đối so với file cấu hình, ví dụ `'./selectors/e2e.mjs'`;
+- một tên gói, sẽ tải `<package>/selector-provider`, hoặc default export của gói khi gói không có export đó. Một tên đơn giản như `'e2e-tools'` sẽ thử `@wdio/e2e-tools-service/selector-provider` và `wdio-e2e-tools-service/selector-provider` trước;
+- một tuple `[path, options]`, ví dụ `['./selectors/e2e.mjs', { attribute: 'data-e2e' }]`. Một default export là hàm sẽ được gọi với các tùy chọn và trả về một provider hoặc một mảng các provider;
+- một object provider inline, `{ name, attributes?, candidates?, locator? }`.
+
+Các [`services`](#services) cũng được kiểm tra xem có export `<package>/selector-provider` hay không và sẽ bị bỏ qua nếu không có.
+
+`candidates` và `locator` chạy trong trang, vì vậy chúng phải độc lập: không có closure tham chiếu đến biến bên ngoài và không có import. Các phương thức generator và phương thức có tên được tính toán sẽ bị từ chối khi phiên mở. Một hàm `candidates` có thể trả về một promise; promise nào mất hơn 2 giây sẽ không đóng góp candidate nào.
+
+Một selector dạng `name:arg` được phân giải thông qua `locator` của provider bằng `custom$`, vì vậy chỉ provider có `locator` mới chấp nhận dạng này. Mọi selector khác mà hàm `candidates` trả về phải là CSS khớp với đúng một phần tử; trang kiểm tra điều này bằng `querySelectorAll`, vì vậy các selector WebdriverIO như `aria/Save` hoặc XPath sẽ bị loại bỏ. Thay vào đó, hãy trả về chúng thông qua `name:arg` và một `locator`. Tên provider phải là duy nhất trong `snapshots`, `services` và `--selector-provider`.
+
+```js
+snapshots: [
+    'e2e-tools',
+    ['./selectors/ui5.mjs', { attribute: 'data-ui5' }],
+    { name: 'e2e', attributes: ['data-e2e'] }
+]
+```
+
+</Option>
 
 ### framework
 
-Xác định framework kiểm thử sẽ được sử dụng bởi WDIO testrunner.
+<Option type="String" default="mocha" values="mocha | jasmine | cucumber | vitest">
 
-Loại: `String`<br />
-Mặc định: `mocha`<br />
-Tùy chọn: `mocha` | `jasmine`
+Định nghĩa test framework được WDIO testrunner sử dụng.
 
-### mochaOpts, jasmineOpts và cucumberOpts
+</Option>
 
-Các tùy chọn cụ thể liên quan đến framework. Xem tài liệu bộ điều hợp framework để biết những tùy chọn nào có sẵn. Đọc thêm về điều này trong [Frameworks](frameworks).
+### mochaOpts, jasmineOpts and cucumberOpts
 
-Loại: `Object`<br />
-Mặc định: `{ timeout: 10000 }`
+<Option type="Object" default={`{ timeout: 10000 }`}>
+
+Các tùy chọn riêng liên quan đến framework. Xem tài liệu của framework adapter để biết các tùy chọn có sẵn. Đọc thêm về điều này trong [Frameworks](frameworks). Với Vitest, key là [`vitestOpts`](./VitestFramework.md#configuration).
+
+</Option>
 
 ### cucumberFeaturesWithLineNumbers
 
-Danh sách các tính năng của cucumber với số dòng (khi [sử dụng framework cucumber](./Frameworks.md#using-cucumber)).
+<Option type="String[]" default="[]">
 
-Loại: `String[]`
-Mặc định: `[]`
+Danh sách các feature cucumber kèm số dòng (khi [sử dụng framework cucumber](./Frameworks.md#using-cucumber)).
+
+</Option>
 
 ### reporters
 
-Danh sách các trình báo cáo để sử dụng. Một trình báo cáo có thể là một chuỗi hoặc một mảng của
-`['reporterName', { /* reporter options */}]` trong đó phần tử đầu tiên là một chuỗi với tên trình báo cáo và phần tử thứ hai là một đối tượng với các tùy chọn trình báo cáo.
+<Option type="String[]|Object[]" default="[]">
 
-Loại: `String[]|Object[]`<br />
-Mặc định: `[]`
+Danh sách các reporter được sử dụng. Một reporter có thể là một chuỗi, hoặc một mảng dạng
+`['reporterName', { /* reporter options */}]` trong đó phần tử đầu tiên là chuỗi chứa tên reporter và phần tử thứ hai là object chứa các tùy chọn của reporter.
 
+</Option>
 Ví dụ:
 
 ```js
@@ -483,42 +603,85 @@ reporters: [
 
 ### reporterSyncInterval
 
-Xác định khoảng thời gian mà trình báo cáo nên kiểm tra xem họ có đồng bộ hay không nếu họ báo cáo log của họ không đồng bộ (ví dụ: nếu log được truyền đến một nhà cung cấp bên thứ 3).
+<Option type="Number" default="100 (ms)">
 
-Loại: `Number`<br />
-Mặc định: `100` (ms)
+Xác định khoảng thời gian mà reporter kiểm tra xem chúng đã được đồng bộ hay chưa nếu chúng báo cáo log một cách bất đồng bộ (ví dụ nếu log được truyền đến một nhà cung cấp bên thứ ba).
+
+</Option>
 
 ### reporterSyncTimeout
 
-Xác định thời gian tối đa mà trình báo cáo có để hoàn thành việc tải lên tất cả log của họ cho đến khi một lỗi được ném ra bởi testrunner.
+<Option type="Number" default="5000 (ms)">
 
-Loại: `Number`<br />
-Mặc định: `5000` (ms)
+Xác định thời gian tối đa mà các reporter có để hoàn tất việc tải lên tất cả log trước khi testrunner ném ra lỗi.
+
+</Option>
 
 ### execArgv
 
-Các đối số của Node để chỉ định khi khởi chạy các quy trình con.
+<Option type="String[]" default="null">
 
-Loại: `String[]`<br />
-Mặc định: `null`
+Các tham số Node được chỉ định khi khởi chạy các process con.
+
+</Option>
+
+### cpuProf
+
+<Option type="Boolean" default="false">
+
+Bật CPU profiling cho worker process. Profile sẽ được tạo tự động khi worker process kết thúc.
+
+</Option>
+
+### heapProf
+
+<Option type="Boolean" default="false">
+
+Bật Heap profiling cho worker process. Snapshot sẽ được tạo tự động khi worker process kết thúc (sử dụng sampling heap profiler).
+
+</Option>
+
+### profileOutputDir
+
+<Option type="String" default="./profiles">
+
+Thư mục lưu các CPU profile (`.cpuprofile`) và Heap profile (`.heapprofile`).
+
+</Option>
 
 ### filesToWatch
 
-Danh sách các mẫu chuỗi hỗ trợ glob cho biết testrunner theo dõi các tệp khác, ví dụ: tệp ứng dụng, khi chạy nó với cờ `--watch`. Mặc định, testrunner đã theo dõi tất cả các tệp đặc tả.
+<Option type="String[]" default="[]">
 
-Loại: `String[]`<br />
-Mặc định: `[]`
+Danh sách các pattern chuỗi hỗ trợ glob để testrunner theo dõi thêm các file khác, ví dụ các file ứng dụng, khi chạy với cờ `--watch`. Mặc định testrunner đã theo dõi tất cả các file spec.
+
+</Option>
 
 ### updateSnapshots
 
-Đặt thành true nếu bạn muốn cập nhật snapshots của mình. Lý tưởng nhất là được sử dụng như một phần của tham số CLI, ví dụ: `wdio run wdio.conf.js --s`.
+<Option type="'new' | 'all' | 'none'" default="'none' when the CI environment variable is nonempty, otherwise 'new'">
 
-Loại: `'new' | 'all' | 'none'`<br />
-Mặc định: `none` nếu không cung cấp và kiểm thử chạy trong CI, `new` nếu không cung cấp, nếu không thì là những gì đã được cung cấp
+Tùy chọn này kiểm soát cách các assertion xử lý snapshot bị thiếu hoặc đã thay đổi, bao gồm cả inline snapshot.
+
+- `'new'` thêm các snapshot bị thiếu. Sự không khớp với snapshot hiện có sẽ khiến assertion thất bại.
+- `'all'` thêm các snapshot bị thiếu và cập nhật các snapshot không khớp.
+- `'none'` giữ nguyên các snapshot. Snapshot bị thiếu hoặc không khớp sẽ khiến assertion thất bại.
+
+```ts title="wdio.conf.ts"
+export const config: WebdriverIO.Config = {
+    updateSnapshots: 'none'
+}
+```
+
+Để cập nhật snapshot một cách có chủ đích, hãy chạy `wdio run wdio.conf.ts --updateSnapshots all` (hoặc `-s all`). Truyền `-s` mà không có giá trị sẽ chọn `'all'`.
+
+</Option>
 
 ### resolveSnapshotPath
 
-Ghi đè đường dẫn snapshot mặc định. Ví dụ, để lưu trữ snapshots bên cạnh các tệp kiểm thử.
+<Option type="(testPath: string, snapExtension: string) => string" default="stores snapshot files in __snapshots__ directory next to test file">
+
+Ghi đè đường dẫn snapshot mặc định. Ví dụ, để lưu snapshot cạnh các file kiểm thử.
 
 ```ts title="wdio.conf.ts"
 export const config: WebdriverIO.Config = {
@@ -526,166 +689,237 @@ export const config: WebdriverIO.Config = {
 }
 ```
 
-Loại: `(testPath: string, snapExtension: string) => string`<br />
-Mặc định: lưu trữ tệp snapshot trong thư mục `__snapshots__` bên cạnh tệp kiểm thử
+</Option>
 
 ### tsConfigPath
 
-WDIO sử dụng `tsx` để biên dịch các tệp TypeScript. TSConfig của bạn được tự động phát hiện từ thư mục làm việc hiện tại nhưng bạn có thể chỉ định một đường dẫn tùy chỉnh ở đây hoặc bằng cách thiết lập biến môi trường TSX_TSCONFIG_PATH.
+<Option type="String" default="null">
+
+WDIO sử dụng `tsx` để biên dịch các file TypeScript. TSConfig của bạn được tự động phát hiện từ thư mục làm việc hiện tại, nhưng bạn có thể chỉ định một đường dẫn tùy chỉnh tại đây hoặc bằng cách đặt biến môi trường TSX_TSCONFIG_PATH.
 
 Xem tài liệu `tsx`: https://tsx.is/dev-api/node-cli#custom-tsconfig-json-path
 
-Loại: `String`<br />
-Mặc định: `null`<br />
+</Option>
+
+### displayServerEnabled
+
+<Option type="Boolean" default="true">
+
+Khởi động một màn hình ảo cho quá trình chạy trên Linux khi cả `DISPLAY` lẫn `WAYLAND_DISPLAY` đều không được đặt. Đặt thành `false` khi bạn chạy headless hoặc chỉ chạy trên dịch vụ đám mây hay remote grid. Tùy chọn này chỉ kiểm soát việc có khởi động display server hay không: khi chỉ có `WAYLAND_DISPLAY` được đặt, testrunner vẫn đặt `XDG_SESSION_TYPE`, `GDK_BACKEND` và `ELECTRON_OZONE_PLATFORM_HINT` thành `wayland` cho quá trình chạy. Xem [Headless & Display Servers](/docs/headless-and-display-servers).
+
+</Option>
+
+### displayServer
+
+<Option type="String" default="auto" values="auto | wayland | xvfb">
+
+Display server nào sẽ được khởi động. `auto` thử Weston và chuyển sang Xvfb khi Weston không có hoặc không khởi động được. `wayland` và `xvfb` chỉ thử server tương ứng.
+
+</Option>
+
+### displayServerAutoInstall
+
+<Option type="Boolean" default="false">
+
+Cài đặt display server bị thiếu bằng trình quản lý gói của hệ thống khi không có server nào đã cài đặt khởi động được.
+
+</Option>
+
+### displayServerAutoInstallMode
+
+<Option type="String" default="sudo" values="root | sudo">
+
+Cách thức chạy trình cài đặt tích hợp: `root` chỉ cài đặt khi chạy với quyền root, `sudo` sử dụng `sudo -n` không tương tác khi không phải root, hoặc cài đặt mà không dùng nó khi `sudo` chưa được cài đặt.
+
+</Option>
+
+### displayServerAutoInstallCommand
+
+<Option type="String | String[]">
+
+Một lệnh được chạy thay cho trình cài đặt tích hợp, nguyên trạng và không có `sudo`. Lệnh chỉ chạy khi `displayServerAutoInstall: true`. Một chuỗi sẽ chạy trong shell, một mảng sẽ chạy không qua shell. Với `auto`, lệnh chạy cho Weston trước, và chạy lại cho Xvfb chỉ khi Weston vẫn không khả dụng hoặc không khởi động được, và Xvfb vẫn còn thiếu. Đặt `displayServer` thành server mà lệnh cài đặt để bỏ qua lần thử của server còn lại.
+
+</Option>
+
+### displayServerWidth
+
+<Option type="Number" default="1920">
+
+Chiều rộng màn hình của màn hình ảo tính bằng pixel.
+
+</Option>
+
+### displayServerHeight
+
+<Option type="Number" default="1080">
+
+Chiều cao màn hình của màn hình ảo tính bằng pixel.
+
+</Option>
+
+### displayServerDepth
+
+<Option type="Number" default="24">
+
+Độ sâu màu của màn hình ảo. Chỉ dành cho Xvfb.
+
+</Option>
 
 ## Hooks
 
-WDIO testrunner cho phép bạn đặt hooks để được kích hoạt tại các thời điểm cụ thể trong vòng đời kiểm thử. Điều này cho phép các hành động tùy chỉnh (ví dụ: chụp ảnh màn hình nếu bài kiểm thử thất bại).
+WDIO testrunner cho phép bạn đặt các hook được kích hoạt tại các thời điểm cụ thể trong vòng đời kiểm thử. Điều này cho phép thực hiện các hành động tùy chỉnh (ví dụ: chụp ảnh màn hình nếu kiểm thử thất bại).
 
-Mỗi hook có thông tin cụ thể về vòng đời làm tham số (ví dụ: thông tin về bộ kiểm thử hoặc bài kiểm thử). Đọc thêm về tất cả các thuộc tính hook trong [cấu hình ví dụ của chúng tôi](https://github.com/webdriverio/webdriverio/blob/master/examples/wdio.conf.js#L183-L326).
+Mỗi hook có tham số chứa thông tin cụ thể về vòng đời (ví dụ: thông tin về test suite hoặc test). Đọc thêm về tất cả các thuộc tính của hook trong [cấu hình mẫu của chúng tôi](https://github.com/webdriverio/webdriverio/blob/master/examples/wdio.conf.js#L183-L326).
 
-**Lưu ý:** Một số hook (`onPrepare`, `onWorkerStart`, `onWorkerEnd` và `onComplete`) được thực thi trong một quy trình khác và do đó không thể chia sẻ bất kỳ dữ liệu toàn cục nào với các hook khác sống trong quy trình worker.
+**Lưu ý:** Một số hook (`onPrepare`, `onWorkerStart`, `onWorkerEnd` và `onComplete`) được thực thi trong một process khác và do đó không thể chia sẻ dữ liệu toàn cục với các hook khác nằm trong worker process.
+
+**Các lỗi không được test nào báo cáo:** với Jasmine và Cucumber, một promise bị reject khi không có test hoặc step nào đang chạy, trước khi worker kết thúc (ví dụ một lệnh không có `await` trong hook `afterEach` cuối cùng, hoặc trong hook `after`), sẽ khiến quá trình chạy thất bại, và worker ghi log nó là `Unhandled promise rejection that no test reports`. Worker vẫn tiếp tục, vì vậy các reporter vẫn ghi báo cáo của chúng. Nếu một hook chờ promise đó, worker sẽ kết thúc 60 giây sau hoạt động cuối cùng, cũng kèm theo báo cáo. Một lỗi được ném ra khi không có test hoặc step nào đang chạy (ví dụ trong một timer) sau khi các test đã bắt đầu sẽ kết thúc worker ngay lập tức, kèm theo báo cáo. Khi worker kết thúc theo cách này, các hook chưa chạy (ví dụ `after` hoặc `afterSession`) sẽ không chạy. Trước khi các test bắt đầu (trong các hook `beforeSession` và `before`, hoặc trong khi phiên đang khởi động), một lỗi được ném ra sẽ kết thúc worker ngay lập tức mà không có báo cáo, vì chưa có test nào chạy, và một promise bị reject sẽ tuân theo các quy tắc ở trên. Trong khi các test Mocha đang chạy, Mocha tự xử lý các lỗi này: nó bỏ qua unhandled rejection, và một lỗi được ném ra sau khi chạy xong sẽ kết thúc worker. Browser runner (`runner: 'browser'`) không sử dụng các quy tắc này.
 
 ### onPrepare
 
-Được thực thi một lần trước khi tất cả worker được khởi chạy.
+Được thực thi một lần trước khi tất cả các worker được khởi chạy.
 
 Tham số:
 
-- `config` (`object`): đối tượng cấu hình WebdriverIO
-- `param` (`object[]`): danh sách chi tiết khả năng
+- `config` (`object`): object cấu hình WebdriverIO
+- `param` (`object[]`): danh sách chi tiết các capability
 
 ### onWorkerStart
 
-Được thực thi trước khi một quy trình worker được sinh ra và có thể được sử dụng để khởi tạo dịch vụ cụ thể cho worker đó cũng như sửa đổi môi trường thực thi theo cách không đồng bộ.
+Được thực thi trước khi một worker process được tạo và có thể được dùng để khởi tạo service cụ thể cho worker đó cũng như sửa đổi môi trường runtime theo cách bất đồng bộ.
 
 Tham số:
 
-- `cid` (`string`): id khả năng (ví dụ 0-0)
-- `caps` (`object`): chứa khả năng cho phiên sẽ được sinh ra trong worker
-- `specs` (`string[]`): đặc tả sẽ được chạy trong quy trình worker
-- `args` (`object`): đối tượng sẽ được hợp nhất với cấu hình chính khi worker được khởi tạo
-- `execArgv` (`string[]`): danh sách các đối số chuỗi được truyền cho quy trình worker
+- `cid` (`string`): capability id (ví dụ 0-0)
+- `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
+- `specs` (`string[]`): các spec sẽ được chạy trong worker process
+- `args` (`object`): object sẽ được hợp nhất với cấu hình chính khi worker được khởi tạo
+- `execArgv` (`string[]`): danh sách các tham số chuỗi được truyền vào worker process
 
 ### onWorkerEnd
 
-Được thực thi ngay sau khi quy trình worker đã thoát.
+Được thực thi ngay sau khi một worker process đã kết thúc.
 
 Tham số:
 
-- `cid` (`string`): id khả năng (ví dụ 0-0)
-- `exitCode` (`number`): 0 - thành công, 1 - thất bại
-- `specs` (`string[]`): đặc tả sẽ được chạy trong quy trình worker
-- `retries` (`number`): số lần thử lại cấp đặc tả được sử dụng như được định nghĩa trong [_"Thêm thử lại trên cơ sở từng tệp đặc tả"_](./Retry.md#add-retries-on-a-per-specfile-basis)
+- `cid` (`string`): capability id (ví dụ 0-0)
+- `exitCode` (`number`): 0 - thành công, 1 - thất bại. Một worker bị kết thúc bởi một signal sẽ báo cáo `128` + số hiệu signal thay vào đó, ví dụ `139` cho `SIGSEGV`
+- `specs` (`string[]`): các spec sẽ được chạy trong worker process
+- `retries` (`number`): số lần thử lại ở cấp spec đã được sử dụng như được định nghĩa trong [_"Add retries on a per-specfile basis"_](./Retry.md#add-retries-on-a-per-specfile-basis)
+- `signal` (`string`): signal đã kết thúc worker, ví dụ `SIGSEGV`, hoặc `null` nếu worker tự kết thúc
 
 ### beforeSession
 
-Được thực thi ngay trước khi khởi tạo phiên webdriver và framework kiểm thử. Nó cho phép bạn thao tác với cấu hình tùy thuộc vào khả năng hoặc đặc tả.
+Được thực thi ngay trước khi khởi tạo phiên webdriver và test framework. Nó cho phép bạn điều chỉnh cấu hình tùy theo capability hoặc spec.
 
 Tham số:
 
-- `config` (`object`): đối tượng cấu hình WebdriverIO
-- `caps` (`object`): chứa khả năng cho phiên sẽ được sinh ra trong worker
-- `specs` (`string[]`): đặc tả sẽ được chạy trong quy trình worker
+- `config` (`object`): object cấu hình WebdriverIO
+- `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
+- `specs` (`string[]`): các spec sẽ được chạy trong worker process
 
 ### before
 
-Được thực thi trước khi việc thực thi kiểm thử bắt đầu. Tại thời điểm này, bạn có thể truy cập vào tất cả các biến toàn cục như `browser`. Đây là nơi hoàn hảo để định nghĩa các lệnh tùy chỉnh.
+Được thực thi trước khi bắt đầu thực thi kiểm thử. Tại thời điểm này bạn có thể truy cập tất cả các biến toàn cục như `browser`. Đây là nơi hoàn hảo để định nghĩa các lệnh tùy chỉnh.
 
 Tham số:
 
-- `caps` (`object`): chứa khả năng cho phiên sẽ được sinh ra trong worker
-- `specs` (`string[]`): đặc tả sẽ được chạy trong quy trình worker
-- `browser` (`object`): phiên trình duyệt/thiết bị được tạo ra
+- `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
+- `specs` (`string[]`): các spec sẽ được chạy trong worker process
+- `browser` (`object`): instance của phiên trình duyệt/thiết bị đã được tạo
 
 ### beforeSuite
 
-Hook được thực thi trước khi bộ kiểm thử bắt đầu (chỉ trong Mocha/Jasmine)
+Hook được thực thi trước khi suite bắt đầu (chỉ trong Mocha/Jasmine)
 
 Tham số:
 
-- `suite` (`object`): chi tiết bộ kiểm thử
+- `suite` (`object`): chi tiết suite
 
 ### beforeHook
 
-Hook được thực thi *trước* một hook trong bộ kiểm thử bắt đầu (ví dụ: chạy trước khi gọi beforeEach trong Mocha)
+Hook được thực thi *trước khi* một hook trong suite bắt đầu (ví dụ chạy trước khi gọi beforeEach trong Mocha)
 
 Tham số:
 
-- `test` (`object`): chi tiết bài kiểm thử
-- `context` (`object`): ngữ cảnh kiểm thử (đại diện cho đối tượng World trong Cucumber)
+- `test` (`object`): chi tiết test
+- `context` (`object`): ngữ cảnh test (đại diện cho object World trong Cucumber)
 
 ### afterHook
 
-Hook được thực thi *sau* khi một hook trong bộ kiểm thử kết thúc (ví dụ: chạy sau khi gọi afterEach trong Mocha)
+Hook được thực thi *sau khi* một hook trong suite kết thúc (ví dụ chạy sau khi gọi afterEach trong Mocha)
 
 Tham số:
 
-- `test` (`object`): chi tiết bài kiểm thử
-- `context` (`object`): ngữ cảnh kiểm thử (đại diện cho đối tượng World trong Cucumber)
+- `test` (`object`): chi tiết test
+- `context` (`object`): ngữ cảnh test (đại diện cho object World trong Cucumber)
 - `result` (`object`): kết quả hook (chứa các thuộc tính `error`, `result`, `duration`, `passed`, `retries`)
 
 ### beforeTest
 
-Hàm được thực thi trước một bài kiểm thử (chỉ trong Mocha/Jasmine).
+Hàm được thực thi trước một test (chỉ trong Mocha, Jasmine và Vitest).
 
 Tham số:
 
-- `test` (`object`): chi tiết bài kiểm thử
-- `context` (`object`): đối tượng phạm vi mà bài kiểm thử được thực thi với
+- `test` (`object`): chi tiết test
+- `context` (`object`): object phạm vi mà test được thực thi cùng
+
+Trong Mocha và Jasmine, việc ném ra một [`SevereServiceError`](./CustomServices.md#service-error-handling) trong hook này sẽ khiến test thất bại: phần thân của test không được chạy, trong khi `afterTest` vẫn được gọi kèm theo lỗi.
 
 ### beforeCommand
 
-Chạy trước khi một lệnh WebdriverIO được thực thi.
+Chạy trước khi một lệnh WebdriverIO được thực thi. Với lệnh trên phần tử, hook chạy trước khi WebdriverIO chờ phần tử (xem [Auto-waiting](./AutoWait.md)).
 
 Tham số:
 
 - `commandName` (`string`): tên lệnh
-- `args` (`*`): đối số mà lệnh sẽ nhận
+- `args` (`*`): các tham số mà lệnh sẽ nhận
 
 ### afterCommand
 
-Chạy sau khi một lệnh WebdriverIO được thực thi.
+Chạy sau khi một lệnh WebdriverIO được thực thi. Với lệnh trên phần tử, hook chạy sau khi chờ phần tử. Khi WebdriverIO thử lại một lệnh trên phần tử (ví dụ sau khi gặp stale element), hook nhận kết quả hoặc lỗi của lần thử cuối cùng.
 
 Tham số:
 
 - `commandName` (`string`): tên lệnh
-- `args` (`*`): đối số mà lệnh sẽ nhận
+- `args` (`*`): các tham số mà lệnh sẽ nhận
 - `result` (`*`): kết quả của lệnh
-- `error` (`Error`): đối tượng lỗi nếu có
+- `error` (`Error`): object lỗi nếu có
 
 ### afterTest
 
-Hàm được thực thi sau khi một bài kiểm thử (trong Mocha/Jasmine) kết thúc.
+Hàm được thực thi sau khi một test (trong Mocha, Jasmine và Vitest) kết thúc. Hàm cũng chạy sau khi một test bị timeout. Với Mocha, test tiếp theo bắt đầu sau khi hook này kết thúc (Mocha chờ hook tối đa thêm một khoảng timeout của test, xem [Timeouts](./Timeouts.md#mocha-timeouts-and-the-webdriverio-hooks)).
 
 Tham số:
 
-- `test` (`object`): chi tiết bài kiểm thử
-- `context` (`object`): đối tượng phạm vi mà bài kiểm thử được thực thi với
-- `result.error` (`Error`): đối tượng lỗi trong trường hợp bài kiểm thử thất bại, nếu không là `undefined`
-- `result.result` (`Any`): đối tượng trả về của hàm kiểm thử
-- `result.duration` (`Number`): thời gian của bài kiểm thử
-- `result.passed` (`Boolean`): true nếu bài kiểm thử đã vượt qua, nếu không là false
-- `result.retries` (`Object`): thông tin về các lần thử lại bài kiểm thử đơn lẻ như được định nghĩa cho [Mocha và Jasmine](./Retry.md#rerun-single-tests-in-jasmine-or-mocha) cũng như [Cucumber](./Retry.md#rerunning-in-cucumber), ví dụ: `{ attempts: 0, limit: 0 }`, xem
+- `test` (`object`): chi tiết test
+- `context` (`object`): object phạm vi mà test được thực thi cùng
+- `result.error` (`Error`): object lỗi trong trường hợp test thất bại, ngược lại là `undefined`
+- `result.result` (`Any`): object trả về của hàm test
+- `result.duration` (`Number`): thời lượng của test
+- `result.passed` (`Boolean`): true nếu test đã thành công, ngược lại là false
+- `result.retries` (`Object`): thông tin về các lần thử lại liên quan đến test đơn lẻ như được định nghĩa cho [Mocha và Jasmine](./Retry.md#rerun-single-tests-in-jasmine-or-mocha) cũng như [Cucumber](./Retry.md#rerunning-in-cucumber), ví dụ `{ attempts: 0, limit: 0 }`, xem
 - `result` (`object`): kết quả hook (chứa các thuộc tính `error`, `result`, `duration`, `passed`, `retries`)
+
+Trong Mocha và Jasmine, việc ném ra một [`SevereServiceError`](./CustomServices.md#service-error-handling) trong hook này sẽ khiến một test đã thành công bị thất bại, ví dụ nếu trình duyệt ghi log lỗi trong quá trình test. Một test đã thất bại sẽ giữ nguyên lỗi của nó, và một test bị bỏ qua vẫn giữ trạng thái bị bỏ qua. Tất cả các hook `afterTest` được gọi trước khi test bị đánh dấu thất bại, vì vậy chúng vẫn nhận `result.passed` là `true`.
 
 ### afterSuite
 
-Hook được thực thi sau khi bộ kiểm thử đã kết thúc (chỉ trong Mocha/Jasmine)
+Hook được thực thi sau khi suite đã kết thúc (chỉ trong Mocha/Jasmine)
 
 Tham số:
 
-- `suite` (`object`): chi tiết bộ kiểm thử
+- `suite` (`object`): chi tiết suite
 
 ### after
 
-Được thực thi sau khi tất cả các bài kiểm thử hoàn tất. Bạn vẫn có quyền truy cập vào tất cả các biến toàn cục từ bài kiểm thử.
+Được thực thi sau khi tất cả các test đã hoàn thành. Bạn vẫn có quyền truy cập vào tất cả các biến toàn cục từ test.
 
 Tham số:
 
-- `result` (`number`): 0 - kiểm thử đạt, 1 - kiểm thử thất bại
-- `caps` (`object`): chứa khả năng cho phiên sẽ được sinh ra trong worker
-- `specs` (`string[]`): đặc tả sẽ được chạy trong quy trình worker
+- `result` (`number`): 0 - test thành công, 1 - test thất bại
+- `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
+- `specs` (`string[]`): các spec sẽ được chạy trong worker process
 
 ### afterSession
 
@@ -693,113 +927,113 @@ Tham số:
 
 Tham số:
 
-- `config` (`object`): đối tượng cấu hình WebdriverIO
-- `caps` (`object`): chứa khả năng cho phiên sẽ được sinh ra trong worker
-- `specs` (`string[]`): đặc tả sẽ được chạy trong quy trình worker
+- `config` (`object`): object cấu hình WebdriverIO
+- `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
+- `specs` (`string[]`): các spec sẽ được chạy trong worker process
 
 ### onComplete
 
-Được thực thi sau khi tất cả worker bị tắt và quá trình sắp thoát. Một lỗi được ném trong hook onComplete sẽ dẫn đến việc chạy kiểm thử thất bại.
+Được thực thi sau khi tất cả các worker đã tắt và process sắp thoát. Một lỗi được ném ra trong hook onComplete sẽ khiến quá trình chạy kiểm thử thất bại.
 
 Tham số:
 
 - `exitCode` (`number`): 0 - thành công, 1 - thất bại
-- `config` (`object`): đối tượng cấu hình WebdriverIO
-- `caps` (`object`): chứa khả năng cho phiên sẽ được sinh ra trong worker
-- `result` (`object`): đối tượng kết quả chứa kết quả kiểm thử
+- `config` (`object`): object cấu hình WebdriverIO
+- `caps` (`object`): chứa các capability cho phiên sẽ được tạo trong worker
+- `result` (`object`): object kết quả chứa kết quả kiểm thử
 
 ### onReload
 
-Được thực thi khi có sự làm mới.
+Được thực thi khi xảy ra refresh.
 
 Tham số:
 
-- `oldSessionId` (`string`): ID phiên của phiên cũ
-- `newSessionId` (`string`): ID phiên của phiên mới
+- `oldSessionId` (`string`): session ID của phiên cũ
+- `newSessionId` (`string`): session ID của phiên mới
 
 ### beforeFeature
 
-Chạy trước một Tính năng Cucumber.
+Chạy trước một Cucumber Feature.
 
 Tham số:
 
-- `uri` (`string`): đường dẫn đến tệp tính năng
-- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): đối tượng tính năng Cucumber
+- `uri` (`string`): đường dẫn đến file feature
+- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): object feature của Cucumber
 
 ### afterFeature
 
-Chạy sau một Tính năng Cucumber.
+Chạy sau một Cucumber Feature.
 
 Tham số:
 
-- `uri` (`string`): đường dẫn đến tệp tính năng
-- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): đối tượng tính năng Cucumber
+- `uri` (`string`): đường dẫn đến file feature
+- `feature` ([`GherkinDocument.IFeature`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/json-to-messages/javascript/src/cucumber-generic/JSONSchema.ts#L8-L17)): object feature của Cucumber
 
 ### beforeScenario
 
-Chạy trước một Kịch bản Cucumber.
+Chạy trước một Cucumber Scenario.
 
 Tham số:
 
-- `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): đối tượng world chứa thông tin về pickle và bước kiểm thử
-- `context` (`object`): đối tượng Cucumber World
+- `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): object world chứa thông tin về pickle và test step
+- `context` (`object`): object World của Cucumber
 
 ### afterScenario
 
-Chạy sau một Kịch bản Cucumber.
+Chạy sau một Cucumber Scenario.
 
 Tham số:
 
-- `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): đối tượng world chứa thông tin về pickle và bước kiểm thử
-- `result` (`object`): đối tượng kết quả chứa kết quả kịch bản
-- `result.passed` (`boolean`): true nếu kịch bản đã vượt qua
-- `result.error` (`string`): stack lỗi nếu kịch bản thất bại
-- `result.duration` (`number`): thời gian của kịch bản tính bằng mili giây
-- `context` (`object`): đối tượng Cucumber World
+- `world` ([`ITestCaseHookParameter`](https://github.com/cucumber/cucumber-js/blob/ac124f7b2be5fa54d904c7feac077a2657b19440/src/support_code_library_builder/types.ts#L10-L15)): object world chứa thông tin về pickle và test step
+- `result` (`object`): object kết quả chứa kết quả của scenario
+- `result.passed` (`boolean`): true nếu scenario đã thành công
+- `result.error` (`string`): error stack nếu scenario thất bại
+- `result.duration` (`number`): thời lượng của scenario tính bằng mili giây
+- `context` (`object`): object World của Cucumber
 
 ### beforeStep
 
-Chạy trước một Bước Cucumber.
+Chạy trước một Cucumber Step.
 
 Tham số:
 
-- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): đối tượng bước Cucumber
-- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): đối tượng kịch bản Cucumber
-- `context` (`object`): đối tượng Cucumber World
+- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): object step của Cucumber
+- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): object scenario của Cucumber
+- `context` (`object`): object World của Cucumber
 
 ### afterStep
 
-Chạy sau một Bước Cucumber.
+Chạy sau một Cucumber Step.
 
 Tham số:
 
-- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): đối tượng bước Cucumber
-- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): đối tượng kịch bản Cucumber
-- `result`: (`object`): đối tượng kết quả chứa kết quả bước
-- `result.passed` (`boolean`): true nếu kịch bản đã vượt qua
-- `result.error` (`string`): stack lỗi nếu kịch bản thất bại
-- `result.duration` (`number`): thời gian của kịch bản tính bằng mili giây
-- `context` (`object`): đối tượng Cucumber World
+- `step` ([`Pickle.IPickleStep`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L20-L49)): object step của Cucumber
+- `scenario` ([`IPickle`](https://github.com/cucumber/common/blob/b94ce625967581de78d0fc32d84c35b46aa5a075/messages/jsonschema/Pickle.json#L137-L175)): object scenario của Cucumber
+- `result`: (`object`): object kết quả chứa kết quả của step
+- `result.passed` (`boolean`): true nếu scenario đã thành công
+- `result.error` (`string`): error stack nếu scenario thất bại
+- `result.duration` (`number`): thời lượng của scenario tính bằng mili giây
+- `context` (`object`): object World của Cucumber
 
 ### beforeAssertion
 
-Hook được thực thi trước khi xảy ra xác nhận WebdriverIO.
+Hook được thực thi trước khi một assertion của WebdriverIO diễn ra.
 
 Tham số:
 
-- `params`: thông tin xác nhận
-- `params.matcherName` (`string`): tên của matcher (ví dụ: `toHaveTitle`)
+- `params`: thông tin assertion
+- `params.matcherName` (`string`): tên của matcher mà test đã gọi (ví dụ `toHaveTitle`). Với một alias, đó là tên của alias (ví dụ `toBeExisting`, không phải `toExist`).
 - `params.expectedValue`: giá trị được truyền vào matcher
-- `params.options`: tùy chọn xác nhận
+- `params.options`: các tùy chọn assertion
 
 ### afterAssertion
 
-Hook được thực thi sau khi xảy ra xác nhận WebdriverIO.
+Hook được thực thi sau khi một assertion của WebdriverIO đã diễn ra.
 
 Tham số:
 
-- `params`: thông tin xác nhận
-- `params.matcherName` (`string`): tên của matcher (ví dụ: `toHaveTitle`)
+- `params`: thông tin assertion
+- `params.matcherName` (`string`): tên của matcher mà test đã gọi (ví dụ `toHaveTitle`). Với một alias, đó là tên của alias (ví dụ `toBeExisting`, không phải `toExist`).
 - `params.expectedValue`: giá trị được truyền vào matcher
-- `params.options`: tùy chọn xác nhận
-- `params.result`: kết quả xác nhận
+- `params.options`: các tùy chọn assertion
+- `params.result` (`object`): kết quả của matcher, với `pass` (`boolean`) và `message()`. `pass` là `true` khi giá trị khớp với giá trị mong đợi, kể cả với `.not`: với `.not`, assertion thành công khi `pass` là `false`.

@@ -1,15 +1,16 @@
 ---
 id: axe-core
 title: Axe Core
+description: "Chạy các kiểm tra khả năng truy cập tự động trong bài kiểm thử của bạn với adapter Axe mã nguồn mở từ Deque, ở chế độ standalone hoặc testrunner."
 ---
 
-Bạn có thể bao gồm các bài kiểm tra về khả năng tiếp cận trong bộ kiểm tra WebdriverIO của mình bằng cách sử dụng các công cụ nguồn mở về khả năng tiếp cận [từ Deque có tên là Axe](https://www.deque.com/axe/). Việc thiết lập rất dễ dàng, tất cả những gì bạn cần làm là cài đặt bộ điều hợp WebdriverIO Axe thông qua:
+Bạn có thể đưa các bài kiểm thử khả năng truy cập vào bộ kiểm thử WebdriverIO của mình bằng cách sử dụng các công cụ khả năng truy cập mã nguồn mở [từ Deque có tên là Axe](https://www.deque.com/axe/). Việc thiết lập rất dễ dàng, tất cả những gì bạn cần làm là cài đặt adapter WebdriverIO Axe thông qua:
 
 ```bash npm2yarn
 npm install -g @axe-core/webdriverio
 ```
 
-Bộ điều hợp Axe có thể được sử dụng ở cả chế độ [độc lập hoặc trình chạy kiểm thử](/docs/setuptypes) bằng cách đơn giản nhập và khởi tạo nó với [đối tượng browser](/docs/api/browser), ví dụ:
+Adapter Axe có thể được sử dụng ở chế độ [standalone hoặc testrunner](/docs/setuptypes) chỉ bằng cách import và khởi tạo nó với [đối tượng browser](/docs/api/browser), ví dụ:
 
 ```ts
 import { browser } from '@wdio/globals'
@@ -26,4 +27,4 @@ describe('Accessibility Test', () => {
 })
 ```
 
-Bạn có thể tìm thấy thêm tài liệu về bộ điều hợp Axe WebdriverIO [trên GitHub](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/webdriverio#usage).
+Bạn có thể tìm thêm tài liệu về adapter Axe WebdriverIO [trên GitHub](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/webdriverio#usage).

@@ -1,55 +1,56 @@
 ---
 id: cli-wizard
-title: Trình Trợ Lý CLI
+title: Trình hướng dẫn CLI
+description: "Kiểm tra văn bản nào mà dịch vụ OCR có thể tìm thấy trong một hình ảnh mà không cần chạy test bằng cách sử dụng trình hướng dẫn OCR CLI."
 ---
 
-Bạn có thể xác nhận văn bản nào có thể được tìm thấy trong một hình ảnh mà không cần chạy thử nghiệm bằng cách sử dụng Trình Trợ Lý CLI OCR. Những thứ duy nhất cần thiết là:
+Bạn có thể xác minh văn bản nào có thể được tìm thấy trong một hình ảnh mà không cần chạy test bằng cách sử dụng Trình hướng dẫn OCR CLI. Những điều duy nhất cần có là:
 
--   bạn đã cài đặt `@wdio/ocr-service` như một dependency, xem [Bắt Đầu](./getting-started)
+-   bạn đã cài đặt `@wdio/ocr-service` làm dependency, xem [Bắt đầu](./getting-started)
 -   một hình ảnh mà bạn muốn xử lý
 
-Sau đó chạy lệnh sau để khởi động trình trợ lý
+Sau đó chạy lệnh sau để khởi động trình hướng dẫn
 
 ```sh
 npx ocr-service
 ```
 
-Điều này sẽ khởi động một trình trợ lý hướng dẫn bạn qua các bước để chọn hình ảnh và sử dụng haystack cùng chế độ nâng cao. Các câu hỏi sau được đặt ra
+Lệnh này sẽ khởi động một trình hướng dẫn giúp bạn thực hiện các bước để chọn một hình ảnh và sử dụng haystack cùng với chế độ nâng cao. Các câu hỏi sau sẽ được đặt ra
 
 ## Bạn muốn chỉ định tệp như thế nào?
 
-Các tùy chọn sau đây có thể được chọn
+Có thể chọn các tùy chọn sau
 
 -   Sử dụng "trình duyệt tệp"
 -   Nhập đường dẫn tệp thủ công
 
 ### Sử dụng "trình duyệt tệp"
 
-Trình trợ lý CLI cung cấp tùy chọn sử dụng "trình duyệt tệp" để tìm kiếm tệp trên hệ thống của bạn. Nó bắt đầu từ thư mục bạn gọi lệnh. Sau khi chọn một hình ảnh (sử dụng phím mũi tên và phím ENTER), bạn sẽ chuyển sang câu hỏi tiếp theo
+Trình hướng dẫn CLI cung cấp tùy chọn sử dụng "trình duyệt tệp" để tìm kiếm các tệp trên hệ thống của bạn. Nó bắt đầu từ thư mục nơi bạn gọi lệnh. Sau khi chọn một hình ảnh (sử dụng các phím mũi tên và phím ENTER), bạn sẽ chuyển sang câu hỏi tiếp theo
 
 ### Nhập đường dẫn tệp thủ công
 
-Đây là đường dẫn trực tiếp đến một tệp ở một nơi nào đó trên máy cục bộ của bạn
+Đây là đường dẫn trực tiếp đến một tệp nằm ở đâu đó trên máy cục bộ của bạn
 
 ### Bạn có muốn sử dụng haystack không?
 
-Ở đây bạn có tùy chọn chọn một khu vực cần được xử lý. Điều này có thể tăng tốc quá trình hoặc giảm/thu hẹp lượng văn bản mà công cụ OCR có thể tìm thấy. Bạn cần cung cấp dữ liệu `x`, `y`, `width`, `height` dựa trên các câu hỏi sau:
+Tại đây bạn có tùy chọn chọn một vùng cần được xử lý. Điều này có thể tăng tốc quá trình hoặc giảm/thu hẹp lượng văn bản mà OCR engine có thể tìm thấy. Bạn cần cung cấp dữ liệu `x`, `y`, `width`, `height` dựa trên các câu hỏi sau:
 
--   Nhập tọa độ x:
--   Nhập tọa độ y:
--   Nhập chiều rộng:
--   Nhập chiều cao:
+-   Enter the x coordinate:
+-   Enter the y coordinate:
+-   Enter the width:
+-   Enter the height:
 
 ## Bạn có muốn sử dụng chế độ nâng cao không?
 
-Chế độ nâng cao sẽ có các tính năng bổ sung như:
+Chế độ nâng cao sẽ bao gồm các tính năng bổ sung như:
 
 -   thiết lập độ tương phản
--   nhiều tính năng khác sẽ có trong tương lai
+-   sẽ có thêm nhiều tính năng khác trong tương lai
 
 ## Demo
 
-Đây là một demo
+Đây là một bản demo
 
 <video controls width="100%">
   <source src="/img/ocr/ocr-service-cli.mp4" />

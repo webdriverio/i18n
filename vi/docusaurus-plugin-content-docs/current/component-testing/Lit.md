@@ -1,21 +1,22 @@
 ---
 id: lit
 title: Lit
+description: "Thiết lập trình chạy trình duyệt WebdriverIO cho các web component Lit và viết các bài kiểm thử truy vấn phần tử bên trong các shadow root lồng nhau."
 ---
 
-Lit là một thư viện đơn giản để xây dựng các web component nhanh và nhẹ. Việc kiểm thử các web component Lit với WebdriverIO rất dễ dàng nhờ vào [shadow DOM selectors](/docs/selectors#deep-selectors) của WebdriverIO, bạn có thể truy vấn các phần tử lồng nhau trong shadow root chỉ với một lệnh duy nhất.
+Lit là một thư viện đơn giản để xây dựng các web component nhanh và nhẹ. Việc kiểm thử các web component Lit với WebdriverIO rất dễ dàng nhờ vào [bộ chọn shadow DOM](/docs/selectors#deep-selectors) của WebdriverIO, bạn có thể truy vấn các phần tử lồng nhau trong shadow root chỉ với một lệnh duy nhất.
 
 ## Thiết lập
 
-Để thiết lập WebdriverIO trong dự án Lit của bạn, hãy làm theo [hướng dẫn](/docs/component-testing#set-up) trong tài liệu kiểm thử component của chúng tôi. Đối với Lit, bạn không cần một preset vì các web component Lit không cần chạy qua trình biên dịch, chúng là các bổ sung web component thuần túy.
+Để thiết lập WebdriverIO trong dự án Lit của bạn, hãy làm theo [hướng dẫn](/docs/component-testing#set-up) trong tài liệu kiểm thử component của chúng tôi. Đối với Lit, bạn không cần preset vì các web component Lit không cần chạy qua trình biên dịch, chúng là các phần mở rộng web component thuần túy.
 
-Sau khi thiết lập, bạn có thể bắt đầu các bài kiểm thử bằng cách chạy:
+Sau khi thiết lập xong, bạn có thể bắt đầu chạy các bài kiểm thử bằng lệnh:
 
 ```sh
 npx wdio run ./wdio.conf.js
 ```
 
-## Viết các bài kiểm thử
+## Viết bài kiểm thử
 
 Giả sử bạn có component Lit sau:
 
@@ -28,7 +29,7 @@ export class SimpleGreeting extends LitElement {
     @property()
     name?: string = 'World'
 
-    // Render the UI as a function of component state
+    // Hiển thị giao diện người dùng như một hàm của trạng thái component
     render() {
         return html`<p>Hello, ${this.name}!</p>`
     }
@@ -41,7 +42,7 @@ export class SimpleGreeting extends LitElement {
 import expect from 'expect'
 import { waitFor } from '@testing-library/dom'
 
-// import Lit component
+// import component Lit
 import './components/Component.ts'
 
 describe('Lit Component testing', () => {
@@ -66,4 +67,4 @@ describe('Lit Component testing', () => {
 })
 ```
 
-Bạn có thể tìm thấy một ví dụ đầy đủ về bộ kiểm thử component WebdriverIO cho Lit trong [kho lưu trữ ví dụ](https://github.com/webdriverio/component-testing-examples/tree/main/lit-typescript-vite) của chúng tôi.
+Bạn có thể tìm thấy ví dụ đầy đủ về bộ kiểm thử component WebdriverIO cho Lit trong [kho lưu trữ ví dụ](https://github.com/webdriverio/component-testing-examples/tree/main/lit-typescript-vite) của chúng tôi.

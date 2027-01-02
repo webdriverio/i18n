@@ -1,27 +1,28 @@
 ---
 id: record
-title: Ghi lại các Bài kiểm thử
+title: Ghi lại Test
+description: "Ghi lại các luồng người dùng bằng Chrome DevTools Recorder và xuất chúng thành các test WebdriverIO."
 ---
 
-Chrome DevTools có một bảng điều khiển _Recorder_ cho phép người dùng ghi lại và phát lại các bước tự động trong Chrome. Các bước này có thể được [xuất thành các bài kiểm thử WebdriverIO với một tiện ích mở rộng](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en) giúp việc viết bài kiểm thử trở nên rất dễ dàng.
+Chrome DevTools có một bảng _Recorder_ cho phép người dùng ghi lại và phát lại các bước tự động trong Chrome. Các bước này có thể được [xuất thành các test WebdriverIO bằng một tiện ích mở rộng](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn?hl=en), giúp việc viết test trở nên rất dễ dàng.
 
 ## Chrome DevTools Recorder là gì
 
-[Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) là một công cụ cho phép bạn ghi lại và phát lại các hành động kiểm thử trực tiếp trong trình duyệt, đồng thời xuất chúng dưới dạng JSON (hoặc xuất chúng trong bài kiểm thử e2e), cũng như đo lường hiệu suất kiểm thử.
+[Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) là một công cụ cho phép bạn ghi lại và phát lại các hành động test trực tiếp trong trình duyệt, đồng thời xuất chúng dưới dạng JSON (hoặc xuất chúng thành test e2e), cũng như đo lường hiệu suất test.
 
-Công cụ này đơn giản, và vì nó được tích hợp vào trình duyệt, chúng ta có sự tiện lợi không phải chuyển đổi ngữ cảnh hoặc xử lý bất kỳ công cụ bên thứ ba nào.
+Công cụ này rất đơn giản, và vì nó được tích hợp sẵn vào trình duyệt, chúng ta có được sự tiện lợi khi không phải chuyển đổi ngữ cảnh hay làm việc với bất kỳ công cụ bên thứ ba nào.
 
-## Cách Ghi lại Bài kiểm thử với Chrome DevTools Recorder
+## Cách ghi lại một Test với Chrome DevTools Recorder
 
-Nếu bạn đang sử dụng Chrome phiên bản mới nhất, bạn sẽ có sẵn Recorder đã được cài đặt. Chỉ cần mở bất kỳ trang web nào, nhấp chuột phải và chọn _"Inspect"_. Trong DevTools, bạn có thể mở Recorder bằng cách nhấn `CMD/Control` + `Shift` + `p` và nhập _"Show Recorder"_.
+Nếu bạn có phiên bản Chrome mới nhất, Recorder sẽ được cài đặt sẵn và có sẵn cho bạn. Chỉ cần mở bất kỳ trang web nào, nhấp chuột phải và chọn _"Inspect"_. Trong DevTools, bạn có thể mở Recorder bằng cách nhấn `CMD/Control` + `Shift` + `p` và nhập _"Show Recorder"_.
 
 ![Chrome DevTools Recorder](/img/recorder/recorder.png)
 
-Để bắt đầu ghi lại hành trình người dùng, nhấp vào _"Start new recording"_, đặt tên cho bài kiểm thử của bạn và sau đó sử dụng trình duyệt để ghi lại bài kiểm thử:
+Để bắt đầu ghi lại hành trình người dùng, nhấp vào _"Start new recording"_, đặt tên cho test của bạn rồi sử dụng trình duyệt để ghi lại test:
 
 ![Chrome DevTools Recorder](/img/recorder/demo.gif)
 
-Bước tiếp theo, nhấp vào _"Replay"_ để kiểm tra xem việc ghi lại có thành công và thực hiện đúng những gì bạn muốn làm không. Nếu mọi thứ đều ổn, nhấp vào biểu tượng [export](https://developer.chrome.com/docs/devtools/recorder/reference/#recorder-extension) và chọn _"Export as a WebdriverIO Test Script"_:
+Bước tiếp theo, nhấp vào _"Replay"_ để kiểm tra xem bản ghi có thành công và thực hiện đúng những gì bạn muốn hay không. Nếu mọi thứ đều ổn, nhấp vào biểu tượng [export](https://developer.chrome.com/docs/devtools/recorder/reference/#recorder-extension) và chọn _"Export as a WebdriverIO Test Script"_:
 
 Tùy chọn _"Export as a WebdriverIO Test Script"_ chỉ khả dụng nếu bạn cài đặt tiện ích mở rộng [WebdriverIO Chrome Recorder](https://chrome.google.com/webstore/detail/webdriverio-chrome-record/pllimkccefnbmghgcikpjkmmcadeddfn).
 
@@ -30,9 +31,9 @@ Tùy chọn _"Export as a WebdriverIO Test Script"_ chỉ khả dụng nếu b�
 
 Vậy là xong!
 
-## Xuất Bản Ghi
+## Xuất bản ghi
 
-Nếu bạn xuất luồng dưới dạng tập lệnh kiểm thử WebdriverIO, nó sẽ tải xuống tập lệnh mà bạn có thể sao chép và dán vào bộ kiểm thử của mình. Ví dụ, bản ghi phía trên trông như sau:
+Nếu bạn đã xuất luồng dưới dạng test script WebdriverIO, nó sẽ tải xuống script mà bạn có thể sao chép và dán vào bộ test của mình. Ví dụ, bản ghi ở trên trông như sau:
 
 ```ts
 describe("My WebdriverIO Test", function () {
@@ -50,13 +51,13 @@ describe("My WebdriverIO Test", function () {
 });
 ```
 
-Hãy đảm bảo xem lại một số bộ định vị và thay thế chúng bằng các [loại bộ chọn](/docs/selectors) bền vững hơn nếu cần thiết. Bạn cũng có thể xuất luồng dưới dạng tệp JSON và sử dụng gói [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) để chuyển đổi nó thành tập lệnh kiểm thử thực tế.
+Hãy đảm bảo bạn xem lại một số locator và thay thế chúng bằng các [loại selector](/docs/selectors) ổn định hơn nếu cần thiết. Bạn cũng có thể xuất luồng dưới dạng tệp JSON và sử dụng package [`@wdio/chrome-recorder`](https://github.com/webdriverio/chrome-recorder) để chuyển đổi nó thành một test script thực sự.
 
-## Các Bước Tiếp Theo
+## Các bước tiếp theo
 
-Bạn có thể sử dụng luồng này để dễ dàng tạo các bài kiểm thử cho ứng dụng của mình. Chrome DevTools Recorder có nhiều tính năng bổ sung khác nhau, ví dụ:
+Bạn có thể sử dụng luồng này để dễ dàng tạo test cho các ứng dụng của mình. Chrome DevTools Recorder có nhiều tính năng bổ sung khác, ví dụ:
 
 - [Mô phỏng mạng chậm](https://developer.chrome.com/docs/devtools/recorder/#simulate-slow-network) hoặc
-- [Đo lường hiệu suất của các bài kiểm thử của bạn](https://developer.chrome.com/docs/devtools/recorder/#measure)
+- [Đo lường hiệu suất test của bạn](https://developer.chrome.com/docs/devtools/recorder/#measure)
 
-Hãy nhớ kiểm tra [tài liệu](https://developer.chrome.com/docs/devtools/recorder) của họ.
+Hãy nhớ xem qua [tài liệu](https://developer.chrome.com/docs/devtools/recorder) của họ.
