@@ -1962,7 +1962,7 @@ El comando Execute Async Script hace que JavaScript se ejecute como una función
 
 :::info
 
-Este comando de protocolo está integrado en el siguiente método conveniente: [executeAsync](/docs/api/browser/executeAsync). Se recomienda usar este comando en su lugar.
+Este comando de protocolo está integrado en el siguiente método conveniente: [execute](/docs/api/browser/execute). Se recomienda usar este comando en su lugar.
 
 :::
 

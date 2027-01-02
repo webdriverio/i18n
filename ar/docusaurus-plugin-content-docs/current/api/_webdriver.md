@@ -1962,7 +1962,7 @@ https://github.com/webdriverio/example-recipes/blob/e8b147e88e7a38351b0918b4f7ef
 
 :::info
 
-هذا الأمر البروتوكولي مدمج في الطريقة المريحة التالية: [executeAsync](/docs/api/browser/executeAsync). يوصى باستخدام هذا الأمر بدلاً من ذلك.
+هذا الأمر البروتوكولي مدمج في الطريقة المريحة التالية: [execute](/docs/api/browser/execute). يوصى باستخدام هذا الأمر بدلاً من ذلك.
 
 :::
 
