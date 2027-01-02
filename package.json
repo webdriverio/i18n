@@ -6,6 +6,7 @@
     "scripts": {
         "start": "tsx src/index.ts",
         "test": "tsx --test --test-force-exit test/*.test.ts",
+        "test:translations": "tsx --test --test-force-exit test/translations.test.ts",
         "cancel-all-batches": "tsx src/cancelAllBatches.ts"
     },
     "type": "module",
