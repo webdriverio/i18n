@@ -1,7 +1,7 @@
 ---
 id: why-webdriverio
-title: ¿Por qué WebdriverIO?
-description: Lo que distingue a WebdriverIO de otras herramientas de automatización de pruebas: una API para cada plataforma, estándares web, gobernanza abierta y soporte de primera clase para agentes de programación.
+title: "¿Por qué WebdriverIO?"
+description: "Lo que distingue a WebdriverIO de otras herramientas de automatización de pruebas: una API para cada plataforma, estándares web, gobernanza abierta y soporte de primera clase para agentes de programación."
 ---
 
 WebdriverIO es un framework de automatización de pruebas de código abierto para Node.js. Con un único test runner y una única API puedes automatizar navegadores web, aplicaciones móviles nativas e híbridas, aplicaciones de escritorio y extensiones de editores, y además añadir pruebas visuales, de accesibilidad y de componentes. Está gestionado por su comunidad bajo el paraguas de la [OpenJS Foundation](https://openjsf.org/).
