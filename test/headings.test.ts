@@ -67,3 +67,14 @@ test('copyHeadingIds fails when the translation has other headings', () => {
     assert.throws(() => copyHeadingIds(english, page('## Eins')), /Translation has 1 headings, the English page has 2/)
     assert.throws(() => copyHeadingIds(english, page('## Eins', '### Zwei')), /heading 2 is level 3, the English one is level 2/)
 })
+
+test('copyHeadingIds gives same-page links the English ids', () => {
+    const english = page('## Configuration', 'See [Configuration](#configuration) and [API](/docs/api#configuration).')
+    // the model translated the link fragment as the heading
+    const translated = page('## Konfiguration', 'Siehe [Konfiguration](#konfiguration), [Konfiguration](#configuration) und [API](/docs/api#konfiguration).')
+    assert.equal(copyHeadingIds(english, translated), page(
+        '## Konfiguration {#configuration}',
+        // a link to another page is not changed: its ids are not known here
+        'Siehe [Konfiguration](#configuration), [Konfiguration](#configuration) und [API](/docs/api#konfiguration).',
+    ))
+})

@@ -174,6 +174,15 @@ export function copyHeadingIds (source: string, translated: string): string {
         throw new Error(`Translation has ${headings.length} headings, the English page has ${sourceIds.length}`)
     }
     const sourceLevels = listHeadings(source).map((heading) => heading.level)
+    // the ids the translated headings had: a same-page link can use them
+    const translatedIds = headingIds(translated)
+    const englishIds = new Set(sourceIds)
+    const newId = new Map<string, string>()
+    translatedIds.forEach((id, i) => {
+        if (!englishIds.has(id)) {
+            newId.set(id, sourceIds[i])
+        }
+    })
     const lines = translated.split('\n')
     headings.forEach((heading, i) => {
         if (heading.level !== sourceLevels[i]) {
@@ -183,5 +192,13 @@ export function copyHeadingIds (source: string, translated: string): string {
             lines[heading.line] = `${heading.text.trimEnd()} {#${sourceIds[i]}}${lines[heading.line].endsWith('\r') ? '\r' : ''}`
         }
     })
-    return lines.join('\n')
+    // links to another page stay: the ids of that page are not known here
+    return lines.join('\n').replace(/\]\(#([^)\s]+)\)/g, (link: string, fragment: string) => {
+        let id = fragment
+        try {
+            id = decodeURIComponent(fragment)
+        } catch {}
+        const english = newId.get(id)
+        return english ? `](#${english})` : link
+    })
 }
